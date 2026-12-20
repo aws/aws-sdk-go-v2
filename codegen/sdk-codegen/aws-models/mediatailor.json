@@ -478,6 +478,12 @@
                         "smithy.api#enumValue": "PRE_ADS_REQUEST_FUNCTION_ERROR"
                     }
                 },
+                "BEACON_RECEIVED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "BEACON_RECEIVED"
+                    }
+                },
                 "POST_ADS_RESPONSE_HOOK_ERROR": {
                     "target": "smithy.api#Unit",
                     "traits": {
@@ -766,6 +772,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The duration of the alternateMedia in milliseconds.</p>"
                     }
+                },
+                "Scte35Markers": {
+                    "target": "com.amazonaws.mediatailor#Scte35Markers",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The SCTE-35 marker configuration for this alternate media item. Configured independently of the parent program's markers.</p>"
+                    }
                 }
             },
             "traits": {
@@ -931,6 +943,12 @@
                         "smithy.api#documentation": "<p>A map of HTTP header names to expression values. MediaTailor evaluates each header value expression at runtime and includes the result in the outbound request to the AWS service. Use this to pass any headers required by the target service operation. You can include a maximum of 50 headers.</p>"
                     }
                 },
+                "Cache": {
+                    "target": "com.amazonaws.mediatailor#HttpRequestCacheConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The optional response-caching configuration for the function. When present, MediaTailor caches the responses that the function receives from the AWS service, within the time-to-live (TTL) bounds that you specify. Omit this configuration to disable response caching.</p>"
+                    }
+                },
                 "TargetService": {
                     "target": "com.amazonaws.mediatailor#AwsTargetService",
                     "traits": {
@@ -975,6 +993,58 @@
                 "smithy.api#documentation": "<p>A request contains unexpected data.</p>",
                 "smithy.api#error": "client",
                 "smithy.api#httpError": 400
+            }
+        },
+        "com.amazonaws.mediatailor#BeaconEventType": {
+            "type": "enum",
+            "members": {
+                "MUTE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MUTE"
+                    }
+                },
+                "UNMUTE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "UNMUTE"
+                    }
+                },
+                "PAUSE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PAUSE"
+                    }
+                },
+                "SKIP": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SKIP"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A player operation event that MediaTailor can report on. Only the player can detect when a viewer performs this action, so MediaTailor doesn't send these beacons itself.</p>"
+            }
+        },
+        "com.amazonaws.mediatailor#BeaconEventTypeList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.mediatailor#BeaconEventType"
+            }
+        },
+        "com.amazonaws.mediatailor#BeaconingConfiguration": {
+            "type": "structure",
+            "members": {
+                "ClientSide": {
+                    "target": "com.amazonaws.mediatailor#ClientSideBeaconingConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The beaconing settings for client-side reporting sessions. If you omit this object, MediaTailor uses <code>INSIGHTS</code> reporting mode.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The beaconing configuration for a playback configuration. Beaconing controls whether MediaTailor includes its own beacons in the ad tracking response, in addition to the ad server beacons.</p>"
             }
         },
         "com.amazonaws.mediatailor#Bumper": {
@@ -1218,6 +1288,46 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "STOPPED"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.mediatailor#ClientSideBeaconingConfiguration": {
+            "type": "structure",
+            "members": {
+                "ReportingMode": {
+                    "target": "com.amazonaws.mediatailor#ClientSideBeaconingMode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether MediaTailor includes its beacons in the ad tracking response. Valid values, which are case-sensitive:</p> <ul> <li> <p> <code>INSIGHTS</code> – MediaTailor includes its beacons in the ad tracking response.</p> </li> <li> <p> <code>DISABLED</code> – MediaTailor doesn't include its beacons in the ad tracking response.</p> </li> </ul> <p>If you send a <code>ClientSide</code> object, this setting is required. If you omit <code>BeaconingConfiguration</code> or <code>ClientSide</code> entirely, MediaTailor uses <code>INSIGHTS</code>.</p> <p> <code>PutPlaybackConfiguration</code> replaces the whole playback configuration. To keep beaconing off, include <code>DISABLED</code> in every subsequent write.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "AdditionalEventTypes": {
+                    "target": "com.amazonaws.mediatailor#BeaconEventTypeList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The player operation events to report on, in addition to the ad progress events that MediaTailor always reports on. The default is an empty list. This parameter is valid only when <code>ReportingMode</code> is <code>INSIGHTS</code>. MediaTailor rejects the request if you specify a value while <code>ReportingMode</code> is <code>DISABLED</code>, or if you specify duplicate values.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The beaconing settings that apply to client-side reporting sessions: whether MediaTailor includes its beacons in the ad tracking response, and which player operation events it reports on.</p>"
+            }
+        },
+        "com.amazonaws.mediatailor#ClientSideBeaconingMode": {
+            "type": "enum",
+            "members": {
+                "DISABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "Tracking response returned unmodified.",
+                        "smithy.api#enumValue": "DISABLED"
+                    }
+                },
+                "INSIGHTS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "EMT beacon URLs added alongside the ad server's. Effective default when\nBeaconingConfiguration is absent.",
+                        "smithy.api#enumValue": "INSIGHTS"
                     }
                 }
             }
@@ -2048,6 +2158,12 @@
                         "smithy.api#documentation": "<p>The list of AudienceMedia defined in program.</p>"
                     }
                 },
+                "Scte35Markers": {
+                    "target": "com.amazonaws.mediatailor#Scte35Markers",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The SCTE-35 marker configuration for the program. To emit program start and end boundary markers in the output manifests, specify <code>ProgramStartEndMarkers</code>. To disable markers, omit <code>Scte35Markers</code> or include it without <code>ProgramStartEndMarkers</code>.</p>"
+                    }
+                },
                 "Tags": {
                     "target": "com.amazonaws.mediatailor#__mapOf__string",
                     "traits": {
@@ -2130,6 +2246,12 @@
                     "target": "com.amazonaws.mediatailor#__listOfAudienceMedia",
                     "traits": {
                         "smithy.api#documentation": "<p>The list of AudienceMedia defined in program.</p>"
+                    }
+                },
+                "Scte35Markers": {
+                    "target": "com.amazonaws.mediatailor#Scte35Markers",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The SCTE-35 marker configuration for the program, if configured.</p>"
                     }
                 },
                 "Tags": {
@@ -3342,6 +3464,12 @@
                         "smithy.api#documentation": "<p>The list of AudienceMedia defined in program.</p>"
                     }
                 },
+                "Scte35Markers": {
+                    "target": "com.amazonaws.mediatailor#Scte35Markers",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The SCTE-35 marker configuration for the program, if configured.</p>"
+                    }
+                },
                 "Tags": {
                     "target": "com.amazonaws.mediatailor#__mapOf__string",
                     "traits": {
@@ -3587,6 +3715,12 @@
                     "traits": {
                         "smithy.api#enumValue": "PRE_MANIFEST_INSERTION"
                     }
+                },
+                "POST_ORIGIN_RESPONSE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "POST_ORIGIN_RESPONSE"
+                    }
                 }
             }
         },
@@ -3664,6 +3798,12 @@
                     "target": "com.amazonaws.mediatailor#VastRequestConfiguration",
                     "traits": {
                         "smithy.api#documentation": "<p>The configuration for a <code>VAST_REQUEST</code> function.</p>"
+                    }
+                },
+                "HlsTagProcessorConfiguration": {
+                    "target": "com.amazonaws.mediatailor#HlsTagProcessorConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration for an <code>HLS_TAG_PROCESSOR</code> function.</p>"
                     }
                 },
                 "Tags": {
@@ -3789,6 +3929,12 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "VAST_REQUEST"
+                    }
+                },
+                "HLS_TAG_PROCESSOR": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "HLS_TAG_PROCESSOR"
                     }
                 }
             },
@@ -4045,6 +4191,12 @@
                         "smithy.api#documentation": "<p>The configuration for a <code>VAST_REQUEST</code> function.</p>"
                     }
                 },
+                "HlsTagProcessorConfiguration": {
+                    "target": "com.amazonaws.mediatailor#HlsTagProcessorConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration for an <code>HLS_TAG_PROCESSOR</code> function.</p>"
+                    }
+                },
                 "Tags": {
                     "target": "com.amazonaws.mediatailor#__mapOf__string",
                     "traits": {
@@ -4271,7 +4423,7 @@
                 "FunctionMapping": {
                     "target": "com.amazonaws.mediatailor#FunctionMapping",
                     "traits": {
-                        "smithy.api#documentation": "<p>A map of lifecycle hook event names to function identifiers. The function mapping specifies which function MediaTailor executes at each lifecycle hook during ad insertion. Valid keys are <code>PRE_SESSION_INITIALIZATION</code>, <code>PRE_ADS_REQUEST</code>, <code>POST_ADS_RESPONSE</code>, and <code>PRE_MANIFEST_INSERTION</code>. For more information, see <a href=\"https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions-hooks.html\">Functions lifecycle hooks</a> in the <i>MediaTailor User Guide</i>.</p>"
+                        "smithy.api#documentation": "<p>A map of lifecycle hook event names to function identifiers. The function mapping specifies which function MediaTailor executes at each lifecycle hook during ad insertion. Valid keys are <code>PRE_SESSION_INITIALIZATION</code>, <code>POST_ORIGIN_RESPONSE</code>, <code>PRE_ADS_REQUEST</code>, <code>POST_ADS_RESPONSE</code>, and <code>PRE_MANIFEST_INSERTION</code>. For more information, see <a href=\"https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions-hooks.html\">Functions lifecycle hooks</a> in the <i>MediaTailor User Guide</i>.</p>"
                     }
                 },
                 "AdsPersonalizationTimeouts": {
@@ -4284,6 +4436,12 @@
                     "target": "com.amazonaws.mediatailor#AdsPersonalizationConcurrency",
                     "traits": {
                         "smithy.api#documentation": "<p>The concurrency settings for ad decision server interactions. These settings control how many simultaneous ADS requests MediaTailor makes per manifest request.</p>"
+                    }
+                },
+                "BeaconingConfiguration": {
+                    "target": "com.amazonaws.mediatailor#BeaconingConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The beaconing configuration for this playback configuration, which controls whether MediaTailor includes beacons of its own in the ad tracking response. MediaTailor always returns this setting. If you created the playback configuration before this setting existed, MediaTailor reports <code>ReportingMode</code> as <code>INSIGHTS</code>. This is also the value MediaTailor uses for that configuration at playback time.</p>"
                     }
                 }
             }
@@ -4437,6 +4595,55 @@
                 "smithy.api#documentation": "<p>HLS playlist configuration parameters.</p>"
             }
         },
+        "com.amazonaws.mediatailor#HlsTagName": {
+            "type": "enum",
+            "members": {
+                "EXT_X_DATERANGE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The <code>EXT-X-DATERANGE</code> tag in an HLS media playlist.</p>",
+                        "smithy.api#enumValue": "EXT-X-DATERANGE"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The name of an HLS tag that an <code>HLS_TAG_PROCESSOR</code> function can match. The only supported value is <code>EXT-X-DATERANGE</code>.</p>"
+            }
+        },
+        "com.amazonaws.mediatailor#HlsTagProcessorConfiguration": {
+            "type": "structure",
+            "members": {
+                "Runtime": {
+                    "target": "com.amazonaws.mediatailor#RuntimeType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The expression language used to evaluate expressions in the function configuration. The only supported value is <code>JSONATA</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Output": {
+                    "target": "com.amazonaws.mediatailor#__mapOf__string",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A map of output bindings that MediaTailor evaluates for each HLS tag that matches <code>TagFilter</code> and, when specified, passes <code>RunCondition</code>. The required <code>tag</code> binding must return exactly one tag action: <code>$updateTag</code>, <code>$removeTag</code>, or <code>$passthroughTag</code>. Optional <code>player_params.&lt;name&gt;</code> bindings write strings, numbers, or booleans that persist for the player session. Optional <code>temp.&lt;name&gt;</code> bindings hold any JSON value for the current invocation and are not persisted. For more information about expression syntax, see <a href=\"https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions-jsonata.html\">JSONata expression reference</a> in the <i>MediaTailor User Guide</i>.</p>"
+                    }
+                },
+                "TagFilter": {
+                    "target": "com.amazonaws.mediatailor#TagFilterList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of HLS tag names that trigger function evaluation. Specify <code>[\"EXT-X-DATERANGE\"]</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "RunCondition": {
+                    "target": "com.amazonaws.mediatailor#__string",
+                    "traits": {
+                        "smithy.api#documentation": "JSONata expression that must evaluate to true for the processor to run."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The configuration for an <code>HLS_TAG_PROCESSOR</code> function. Specifies the HLS tags that trigger evaluation, an optional run condition, and output expressions. Each evaluation must update, remove, or pass through the matching tag and can also write player session parameters or temporary values. For more information, see <a href=\"https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions-types-hls-tag-processor.html\">HLS_TAG_PROCESSOR</a> in the <i>MediaTailor User Guide</i>.</p>"
+            }
+        },
         "com.amazonaws.mediatailor#HttpConfiguration": {
             "type": "structure",
             "members": {
@@ -4522,6 +4729,34 @@
                 "smithy.api#documentation": "<p>HTTP request configuration parameters that define how MediaTailor communicates with the ad decision server.</p>"
             }
         },
+        "com.amazonaws.mediatailor#HttpRequestCacheConfiguration": {
+            "type": "structure",
+            "members": {
+                "TtlMinimumSeconds": {
+                    "target": "com.amazonaws.mediatailor#__integerMin1",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The lower bound, in seconds, on how long MediaTailor caches a response. MediaTailor also uses this value as the cache duration when a response has no <code>Cache-Control</code> <code>max-age</code> directive.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TtlMaximumSeconds": {
+                    "target": "com.amazonaws.mediatailor#__integerMin1",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The upper bound, in seconds, on how long MediaTailor caches a response. This value must be greater than or equal to <code>TtlMinimumSeconds</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Key": {
+                    "target": "com.amazonaws.mediatailor#__string",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A JSONata expression that MediaTailor evaluates to a custom cache key. By default, the cache key is a hash of the HTTP URL, the request body, and the HTTP method; request headers are not included. You can specify a custom cache key expression to vary caching by request headers and more. The evaluated key must be smaller than 1 KB; otherwise the HTTP function will fail.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The optional response-caching configuration shared by the HTTP-based function types (<code>HTTP_REQUEST</code>, <code>AWS_SERVICE_REQUEST</code>, and <code>VAST_REQUEST</code>). When you provide this configuration, MediaTailor caches the function's responses that have one of the following HTTP status codes: <code>200</code>, <code>203</code>, <code>204</code>, <code>404</code>, <code>405</code>, <code>410</code>, <code>414</code>, and <code>501</code>. For a cacheable response, MediaTailor caches it for the number of seconds given by the response's <code>Cache-Control</code> <code>max-age</code> directive, limited to the range between <code>TtlMinimumSeconds</code> and <code>TtlMaximumSeconds</code>. If the response has no <code>Cache-Control</code> <code>max-age</code> directive, MediaTailor caches it for <code>TtlMinimumSeconds</code> seconds. Cached HTTP responses are scoped per playback configuration, not per function.</p>"
+            }
+        },
         "com.amazonaws.mediatailor#HttpRequestConfiguration": {
             "type": "structure",
             "members": {
@@ -4569,6 +4804,12 @@
                     "target": "com.amazonaws.mediatailor#__mapOf__string",
                     "traits": {
                         "smithy.api#documentation": "<p>A map of HTTP header names to expression values. MediaTailor evaluates each header value expression at runtime and includes the result in the outbound HTTP request. Maximum 50 headers.</p>"
+                    }
+                },
+                "Cache": {
+                    "target": "com.amazonaws.mediatailor#HttpRequestCacheConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The optional response-caching configuration for the function. When present, MediaTailor caches the responses that the function receives from the HTTP endpoint, within the time-to-live (TTL) bounds that you specify. Omit this configuration to disable response caching.</p>"
                     }
                 }
             },
@@ -5726,6 +5967,18 @@
                     "traits": {
                         "smithy.api#enumValue": "PRE_SESSION_INIT_FUNCTION_ERROR"
                     }
+                },
+                "POST_ORIGIN_RESPONSE_HOOK_ERROR": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "POST_ORIGIN_RESPONSE_HOOK_ERROR"
+                    }
+                },
+                "POST_ORIGIN_RESPONSE_FUNCTION_ERROR": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "POST_ORIGIN_RESPONSE_FUNCTION_ERROR"
+                    }
                 }
             }
         },
@@ -5762,6 +6015,18 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "PRE_SESSION_INIT_FUNCTION_COMPLETED"
+                    }
+                },
+                "POST_ORIGIN_RESPONSE_HOOK_SUMMARY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "POST_ORIGIN_RESPONSE_HOOK_SUMMARY"
+                    }
+                },
+                "POST_ORIGIN_RESPONSE_FUNCTION_COMPLETED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "POST_ORIGIN_RESPONSE_FUNCTION_COMPLETED"
                     }
                 }
             }
@@ -7096,7 +7361,7 @@
                 "FunctionMapping": {
                     "target": "com.amazonaws.mediatailor#FunctionMapping",
                     "traits": {
-                        "smithy.api#documentation": "<p>A map of lifecycle hook event names to function identifiers. The function mapping specifies which function MediaTailor executes at each lifecycle hook during ad insertion. Valid keys are <code>PRE_SESSION_INITIALIZATION</code>, <code>PRE_ADS_REQUEST</code>, <code>POST_ADS_RESPONSE</code>, and <code>PRE_MANIFEST_INSERTION</code>. For more information, see <a href=\"https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions-hooks.html\">Functions lifecycle hooks</a> in the <i>MediaTailor User Guide</i>.</p>"
+                        "smithy.api#documentation": "<p>A map of lifecycle hook event names to function identifiers. The function mapping specifies which function MediaTailor executes at each lifecycle hook during ad insertion. Valid keys are <code>PRE_SESSION_INITIALIZATION</code>, <code>POST_ORIGIN_RESPONSE</code>, <code>PRE_ADS_REQUEST</code>, <code>POST_ADS_RESPONSE</code>, and <code>PRE_MANIFEST_INSERTION</code>. For more information, see <a href=\"https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions-hooks.html\">Functions lifecycle hooks</a> in the <i>MediaTailor User Guide</i>.</p>"
                     }
                 },
                 "AdsPersonalizationTimeouts": {
@@ -7109,6 +7374,12 @@
                     "target": "com.amazonaws.mediatailor#AdsPersonalizationConcurrency",
                     "traits": {
                         "smithy.api#documentation": "<p>The concurrency settings for ad decision server interactions. These settings control how many simultaneous ADS requests MediaTailor makes per manifest request.</p>"
+                    }
+                },
+                "BeaconingConfiguration": {
+                    "target": "com.amazonaws.mediatailor#BeaconingConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The beaconing configuration for this playback configuration, which controls whether MediaTailor includes beacons of its own in the ad tracking response.</p>"
                     }
                 }
             },
@@ -7449,6 +7720,31 @@
                 "smithy.api#noReplace": {}
             }
         },
+        "com.amazonaws.mediatailor#ProgramStartEndMarkers": {
+            "type": "structure",
+            "members": {
+                "SegmentationUpidType": {
+                    "target": "com.amazonaws.mediatailor#SegmentationUpidTypeValue",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An integer from 0 to 17 that identifies the format of the Unique Program Identifier (UPID), as defined in Table 20 of the SCTE-35 specification. If you specify 0 (not used), <code>SegmentationUpid</code> must be an empty string.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "SegmentationUpid": {
+                    "target": "com.amazonaws.mediatailor#__string",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Unique Program Identifier (UPID) value in the SCTE-35 segmentation descriptor. The format depends on <code>SegmentationUpidType</code>. The value can be up to 255 bytes and can contain only printable ASCII characters. If <code>SegmentationUpidType</code> is 0, specify an empty string.</p>",
+                        "smithy.api#length": {
+                            "max": 255
+                        },
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Configuration for SCTE-35 segmentation descriptors with a <code>segmentation_type_id</code> of <code>0x10</code> (program start) and <code>0x11</code> (program end). Both <code>SegmentationUpidType</code> and <code>SegmentationUpid</code> are required.</p>"
+            }
+        },
         "com.amazonaws.mediatailor#PutChannelPolicy": {
             "type": "operation",
             "input": {
@@ -7541,7 +7837,7 @@
                 "FunctionType": {
                     "target": "com.amazonaws.mediatailor#FunctionType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The type of the function, which determines what the function can do at runtime. Valid values:</p> <ul> <li> <p> <code>CUSTOM_OUTPUT</code> – Evaluates expressions and produces output bindings with no external calls.</p> </li> <li> <p> <code>HTTP_REQUEST</code> – Makes an HTTP call to an external service and evaluates output expressions that can reference the response.</p> </li> <li> <p> <code>AWS_SERVICE_REQUEST</code> – Makes an authenticated request to a supported AWS service API and evaluates output expressions that can reference the response.</p> </li> <li> <p> <code>VAST_REQUEST</code> – Calls a VAST endpoint, parses the response as VAST, and makes the parsed ads available to output expressions.</p> </li> <li> <p> <code>SEQUENTIAL_EXECUTOR</code> – Runs a sequence of child functions in order, passing data between steps through temporary data.</p> </li> <li> <p> <code>CONCURRENT_EXECUTOR</code> – Runs a set of child functions in parallel, up to a maximum concurrency, and combines their output when all functions complete.</p> </li> </ul> <p>For more information, see <a href=\"https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions-types.html\">Function types and composition</a> in the <i>MediaTailor User Guide</i>.</p>",
+                        "smithy.api#documentation": "<p>The type of the function, which determines what the function can do at runtime. Valid values:</p> <ul> <li> <p> <code>CUSTOM_OUTPUT</code> – Evaluates expressions and produces output bindings with no external calls.</p> </li> <li> <p> <code>HTTP_REQUEST</code> – Makes an HTTP call to an external service and evaluates output expressions that can reference the response.</p> </li> <li> <p> <code>AWS_SERVICE_REQUEST</code> – Makes an authenticated request to a supported AWS service API and evaluates output expressions that can reference the response.</p> </li> <li> <p> <code>HLS_TAG_PROCESSOR</code> – Reads and changes HLS tags in the origin manifest at the <code>POST_ORIGIN_RESPONSE</code> lifecycle hook.</p> </li> <li> <p> <code>VAST_REQUEST</code> – Calls a VAST endpoint, parses the response as VAST, and makes the parsed ads available to output expressions.</p> </li> <li> <p> <code>SEQUENTIAL_EXECUTOR</code> – Runs a sequence of child functions in order, passing data between steps through temporary data.</p> </li> <li> <p> <code>CONCURRENT_EXECUTOR</code> – Runs a set of child functions in parallel, up to a maximum concurrency, and combines their output when all functions complete.</p> </li> </ul> <p>For more information, see <a href=\"https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions-types.html\">Function types and composition</a> in the <i>MediaTailor User Guide</i>.</p>",
                         "smithy.api#required": {}
                     }
                 },
@@ -7585,6 +7881,12 @@
                     "target": "com.amazonaws.mediatailor#VastRequestConfiguration",
                     "traits": {
                         "smithy.api#documentation": "<p>The configuration for a <code>VAST_REQUEST</code> function. Specifies the HTTP method, URL, headers, body, timeout, and output expressions. Required when <code>FunctionType</code> is <code>VAST_REQUEST</code>.</p>"
+                    }
+                },
+                "HlsTagProcessorConfiguration": {
+                    "target": "com.amazonaws.mediatailor#HlsTagProcessorConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration for an <code>HLS_TAG_PROCESSOR</code> function. Specifies the runtime, tag filter, optional run condition, and output expressions. Required when <code>FunctionType</code> is <code>HLS_TAG_PROCESSOR</code>.</p>"
                     }
                 },
                 "Tags": {
@@ -7662,6 +7964,12 @@
                     "target": "com.amazonaws.mediatailor#VastRequestConfiguration",
                     "traits": {
                         "smithy.api#documentation": "<p>The configuration for a <code>VAST_REQUEST</code> function.</p>"
+                    }
+                },
+                "HlsTagProcessorConfiguration": {
+                    "target": "com.amazonaws.mediatailor#HlsTagProcessorConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration for an <code>HLS_TAG_PROCESSOR</code> function.</p>"
                     }
                 },
                 "Tags": {
@@ -7839,7 +8147,7 @@
                 "FunctionMapping": {
                     "target": "com.amazonaws.mediatailor#FunctionMapping",
                     "traits": {
-                        "smithy.api#documentation": "<p>A map of lifecycle hook event names to function identifiers. The function mapping specifies which function MediaTailor executes at each lifecycle hook during ad insertion. Valid keys are <code>PRE_SESSION_INITIALIZATION</code>, <code>PRE_ADS_REQUEST</code>, <code>POST_ADS_RESPONSE</code>, and <code>PRE_MANIFEST_INSERTION</code>. For more information, see <a href=\"https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions-hooks.html\">Functions lifecycle hooks</a> in the <i>MediaTailor User Guide</i>.</p>"
+                        "smithy.api#documentation": "<p>A map of lifecycle hook event names to function identifiers. The function mapping specifies which function MediaTailor executes at each lifecycle hook during ad insertion. Valid keys are <code>PRE_SESSION_INITIALIZATION</code>, <code>POST_ORIGIN_RESPONSE</code>, <code>PRE_ADS_REQUEST</code>, <code>POST_ADS_RESPONSE</code>, and <code>PRE_MANIFEST_INSERTION</code>. For more information, see <a href=\"https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions-hooks.html\">Functions lifecycle hooks</a> in the <i>MediaTailor User Guide</i>.</p>"
                     }
                 },
                 "AdsPersonalizationTimeouts": {
@@ -7852,6 +8160,12 @@
                     "target": "com.amazonaws.mediatailor#AdsPersonalizationConcurrency",
                     "traits": {
                         "smithy.api#documentation": "<p>The concurrency settings for ad decision server interactions. These settings control how many simultaneous ADS requests MediaTailor makes per manifest request.</p>"
+                    }
+                },
+                "BeaconingConfiguration": {
+                    "target": "com.amazonaws.mediatailor#BeaconingConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The beaconing configuration for this playback configuration, which controls whether MediaTailor includes beacons of its own in the ad tracking response. If you omit this setting, MediaTailor uses <code>INSIGHTS</code>.</p>"
                     }
                 }
             }
@@ -8014,7 +8328,7 @@
                 "FunctionMapping": {
                     "target": "com.amazonaws.mediatailor#FunctionMapping",
                     "traits": {
-                        "smithy.api#documentation": "<p>A map of lifecycle hook event names to function identifiers. The function mapping specifies which function MediaTailor executes at each lifecycle hook during ad insertion. Valid keys are <code>PRE_SESSION_INITIALIZATION</code>, <code>PRE_ADS_REQUEST</code>, <code>POST_ADS_RESPONSE</code>, and <code>PRE_MANIFEST_INSERTION</code>. For more information, see <a href=\"https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions-hooks.html\">Functions lifecycle hooks</a> in the <i>MediaTailor User Guide</i>.</p>"
+                        "smithy.api#documentation": "<p>A map of lifecycle hook event names to function identifiers. The function mapping specifies which function MediaTailor executes at each lifecycle hook during ad insertion. Valid keys are <code>PRE_SESSION_INITIALIZATION</code>, <code>POST_ORIGIN_RESPONSE</code>, <code>PRE_ADS_REQUEST</code>, <code>POST_ADS_RESPONSE</code>, and <code>PRE_MANIFEST_INSERTION</code>. For more information, see <a href=\"https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions-hooks.html\">Functions lifecycle hooks</a> in the <i>MediaTailor User Guide</i>.</p>"
                     }
                 },
                 "AdsPersonalizationTimeouts": {
@@ -8027,6 +8341,12 @@
                     "target": "com.amazonaws.mediatailor#AdsPersonalizationConcurrency",
                     "traits": {
                         "smithy.api#documentation": "<p>The concurrency settings for ad decision server interactions. These settings control how many simultaneous ADS requests MediaTailor makes per manifest request.</p>"
+                    }
+                },
+                "BeaconingConfiguration": {
+                    "target": "com.amazonaws.mediatailor#BeaconingConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The beaconing configuration for this playback configuration, which controls whether MediaTailor includes beacons of its own in the ad tracking response.</p>"
                     }
                 }
             }
@@ -8373,6 +8693,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The list of audiences defined in ScheduleEntry.</p>"
                     }
+                },
+                "Scte35Markers": {
+                    "target": "com.amazonaws.mediatailor#Scte35Markers",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The SCTE-35 marker configuration for the program in this schedule entry, if configured.</p>"
+                    }
                 }
             },
             "traits": {
@@ -8400,6 +8726,20 @@
                         "smithy.api#enumValue": "ALTERNATE_MEDIA"
                     }
                 }
+            }
+        },
+        "com.amazonaws.mediatailor#Scte35Markers": {
+            "type": "structure",
+            "members": {
+                "ProgramStartEndMarkers": {
+                    "target": "com.amazonaws.mediatailor#ProgramStartEndMarkers",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration for program start and end boundary markers. When specified, Channel Assembly emits SCTE-35 segmentation descriptors with a <code>segmentation_type_id</code> of <code>0x10</code> (program start) and <code>0x11</code> (program end) at the content boundaries.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Container for SCTE-35 marker configuration on a program or alternate media item. Markers are emitted only when <code>ProgramStartEndMarkers</code> is specified.</p>"
             }
         },
         "com.amazonaws.mediatailor#SecretsManagerAccessTokenConfiguration": {
@@ -8508,6 +8848,15 @@
             "type": "list",
             "member": {
                 "target": "com.amazonaws.mediatailor#SegmentationDescriptor"
+            }
+        },
+        "com.amazonaws.mediatailor#SegmentationUpidTypeValue": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 0,
+                    "max": 17
+                }
             }
         },
         "com.amazonaws.mediatailor#SequentialExecutorConfiguration": {
@@ -8831,6 +9180,17 @@
             },
             "value": {
                 "target": "com.amazonaws.mediatailor#__string"
+            }
+        },
+        "com.amazonaws.mediatailor#TagFilterList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.mediatailor#HlsTagName"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1
+                }
             }
         },
         "com.amazonaws.mediatailor#TagResource": {
@@ -9499,6 +9859,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The list of AudienceMedia defined in program.</p>"
                     }
+                },
+                "Scte35Markers": {
+                    "target": "com.amazonaws.mediatailor#Scte35Markers",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The SCTE-35 marker configuration for the program. To emit program start and end boundary markers in the output manifests, specify <code>ProgramStartEndMarkers</code>. Omitting <code>Scte35Markers</code> removes any existing marker configuration from the program.</p>"
+                    }
                 }
             }
         },
@@ -9575,6 +9941,12 @@
                     "target": "com.amazonaws.mediatailor#__listOfAudienceMedia",
                     "traits": {
                         "smithy.api#documentation": "<p>The list of AudienceMedia defined in program.</p>"
+                    }
+                },
+                "Scte35Markers": {
+                    "target": "com.amazonaws.mediatailor#Scte35Markers",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The SCTE-35 marker configuration for the program, if configured.</p>"
                     }
                 },
                 "Tags": {
@@ -9909,6 +10281,12 @@
                     "target": "com.amazonaws.mediatailor#__mapOf__string",
                     "traits": {
                         "smithy.api#documentation": "<p>A map of HTTP header names to expression values. MediaTailor evaluates each header value expression at runtime and includes the result in the outbound request. Headers beginning with <code>X-Amz-</code> are reserved by the service, and method override headers are not allowed.</p>"
+                    }
+                },
+                "Cache": {
+                    "target": "com.amazonaws.mediatailor#HttpRequestCacheConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The optional response-caching configuration for the function. When present, MediaTailor caches the responses that the function receives from the HTTP endpoint, within the time-to-live (TTL) bounds that you specify. Omit this configuration to disable response caching.</p>"
                     }
                 }
             },

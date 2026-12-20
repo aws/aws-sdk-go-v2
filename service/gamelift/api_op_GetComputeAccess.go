@@ -37,6 +37,11 @@ import (
 //     with Amazon EC2 Systems Manager (SSM) to start a session with the compute. For
 //     more details, see [Starting a session (CLI)]in the Amazon EC2 Systems Manager User Guide.
 //
+//   - With a managed container fleet, use these credentials and the target value
+//     with SSM to connect to the fleet instance with the container group. When
+//     connected to the instance, use Docker commands to interact with the container
+//     using the container name and runtime ID.
+//
 // [Starting a session (CLI)]: https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-sessions-start.html#sessions-start-cli
 func (c *Client) GetComputeAccess(ctx context.Context, params *GetComputeAccessInput, optFns ...func(*Options)) (*GetComputeAccessOutput, error) {
 	if params == nil {
@@ -142,7 +147,9 @@ func (v *GetComputeAccessOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ComputeName != nil {
 		s.WriteString(schemas.GetComputeAccessOutput_ComputeName, *v.ComputeName)
 	}
-	serializeContainerIdentifierList(s, schemas.GetComputeAccessOutput_ContainerIdentifiers, v.ContainerIdentifiers)
+	if v.ContainerIdentifiers != nil {
+		serializeContainerIdentifierList(s, schemas.GetComputeAccessOutput_ContainerIdentifiers, v.ContainerIdentifiers)
+	}
 	if v.Credentials != nil {
 		s.WriteStruct(schemas.GetComputeAccessOutput_Credentials)
 		v.Credentials.SerializeMembers(s)

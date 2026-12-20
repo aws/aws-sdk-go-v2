@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	"github.com/aws/smithy-go/ptr"
@@ -57,6 +58,20 @@ type DeleteAccessPointPolicyForObjectLambdaInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteAccessPointPolicyForObjectLambdaInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteAccessPointPolicyForObjectLambdaRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteAccessPointPolicyForObjectLambdaInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.DeleteAccessPointPolicyForObjectLambdaRequest_AccountId, *v.AccountId)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.DeleteAccessPointPolicyForObjectLambdaRequest_Name, *v.Name)
+	}
+}
 func (in *DeleteAccessPointPolicyForObjectLambdaInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -70,13 +85,26 @@ type DeleteAccessPointPolicyForObjectLambdaOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteAccessPointPolicyForObjectLambdaOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(nil)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteAccessPointPolicyForObjectLambdaOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *DeleteAccessPointPolicyForObjectLambdaOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, nil, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDeleteAccessPointPolicyForObjectLambdaMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpDeleteAccessPointPolicyForObjectLambda{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteAccessPointPolicyForObjectLambda, schemas.DeleteAccessPointPolicyForObjectLambdaRequest, nil)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpDeleteAccessPointPolicyForObjectLambda{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteAccessPointPolicyForObjectLambda, schemas.DeleteAccessPointPolicyForObjectLambdaRequest, nil), output: &DeleteAccessPointPolicyForObjectLambdaOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

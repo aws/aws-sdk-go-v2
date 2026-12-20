@@ -3,6 +3,8 @@
 package types
 
 import (
+	"github.com/aws/aws-sdk-go-v2/service/observabilityadmin/schemas"
+	smithy "github.com/aws/smithy-go"
 	smithydocument "github.com/aws/smithy-go/document"
 	"time"
 )
@@ -15,6 +17,32 @@ type ActionCondition struct {
 	Action Action
 
 	noSmithyDocumentSerde
+}
+
+func (v *ActionCondition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ActionCondition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ActionCondition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != "" {
+		s.WriteString(schemas.ActionCondition_Action, string(v.Action))
+	}
+}
+func (v *ActionCondition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ActionCondition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ActionCondition_Action:
+			var ev string
+			if err := d.ReadString(schemas.ActionCondition_Action, &ev); err != nil {
+				return err
+			}
+			v.Action = Action(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Advanced event selectors let you create fine-grained selectors for management,
@@ -31,6 +59,33 @@ type AdvancedEventSelector struct {
 	Name *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *AdvancedEventSelector) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AdvancedEventSelector)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AdvancedEventSelector) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FieldSelectors != nil {
+		serializeFieldSelectors(s, schemas.AdvancedEventSelector_FieldSelectors, v.FieldSelectors)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.AdvancedEventSelector_Name, *v.Name)
+	}
+}
+func (v *AdvancedEventSelector) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AdvancedEventSelector, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AdvancedEventSelector_FieldSelectors:
+			return deserializeFieldSelectors(d, schemas.AdvancedEventSelector_FieldSelectors, &v.FieldSelectors)
+		case schemas.AdvancedEventSelector_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AdvancedEventSelector_Name, v.Name)
+		}
+		return nil
+	})
 }
 
 // Defines criteria for selecting resources based on field values.
@@ -62,6 +117,1440 @@ type AdvancedFieldSelector struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AdvancedFieldSelector) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AdvancedFieldSelector)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AdvancedFieldSelector) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EndsWith != nil {
+		serializeStringList(s, schemas.AdvancedFieldSelector_EndsWith, v.EndsWith)
+	}
+	if v.Equals != nil {
+		serializeStringList(s, schemas.AdvancedFieldSelector_Equals, v.Equals)
+	}
+	if v.Field != nil {
+		s.WriteString(schemas.AdvancedFieldSelector_Field, *v.Field)
+	}
+	if v.NotEndsWith != nil {
+		serializeStringList(s, schemas.AdvancedFieldSelector_NotEndsWith, v.NotEndsWith)
+	}
+	if v.NotEquals != nil {
+		serializeStringList(s, schemas.AdvancedFieldSelector_NotEquals, v.NotEquals)
+	}
+	if v.NotStartsWith != nil {
+		serializeStringList(s, schemas.AdvancedFieldSelector_NotStartsWith, v.NotStartsWith)
+	}
+	if v.StartsWith != nil {
+		serializeStringList(s, schemas.AdvancedFieldSelector_StartsWith, v.StartsWith)
+	}
+}
+func (v *AdvancedFieldSelector) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AdvancedFieldSelector, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AdvancedFieldSelector_EndsWith:
+			return deserializeStringList(d, schemas.AdvancedFieldSelector_EndsWith, &v.EndsWith)
+		case schemas.AdvancedFieldSelector_Equals:
+			return deserializeStringList(d, schemas.AdvancedFieldSelector_Equals, &v.Equals)
+		case schemas.AdvancedFieldSelector_Field:
+			v.Field = new(string)
+			return d.ReadString(schemas.AdvancedFieldSelector_Field, v.Field)
+		case schemas.AdvancedFieldSelector_NotEndsWith:
+			return deserializeStringList(d, schemas.AdvancedFieldSelector_NotEndsWith, &v.NotEndsWith)
+		case schemas.AdvancedFieldSelector_NotEquals:
+			return deserializeStringList(d, schemas.AdvancedFieldSelector_NotEquals, &v.NotEquals)
+		case schemas.AdvancedFieldSelector_NotStartsWith:
+			return deserializeStringList(d, schemas.AdvancedFieldSelector_NotStartsWith, &v.NotStartsWith)
+		case schemas.AdvancedFieldSelector_StartsWith:
+			return deserializeStringList(d, schemas.AdvancedFieldSelector_StartsWith, &v.StartsWith)
+		}
+		return nil
+	})
+}
+
+// Selects every Azure subscription that Azure role-based access control (Azure
+// RBAC) allows the connector to read. Subscriptions that the connector can read
+// later are included automatically.
+type AllSubscriptions struct {
+	noSmithyDocumentSerde
+}
+
+func (v *AllSubscriptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AllSubscriptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AllSubscriptions) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *AllSubscriptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AllSubscriptions, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
+// Configuration for Flow Log Storage Accounts that the setup creates, one in each
+// Region that ingests Flow Logs.
+type AzureAwsManagedFlowLogs struct {
+
+	// The number of days that the created Storage Accounts keep Flow Logs.
+	//
+	// This member is required.
+	RetentionDays *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *AzureAwsManagedFlowLogs) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AzureAwsManagedFlowLogs)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AzureAwsManagedFlowLogs) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RetentionDays != nil {
+		s.WriteInt32(schemas.AzureAwsManagedFlowLogs_RetentionDays, *v.RetentionDays)
+	}
+}
+func (v *AzureAwsManagedFlowLogs) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AzureAwsManagedFlowLogs, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AzureAwsManagedFlowLogs_RetentionDays:
+			v.RetentionDays = new(int32)
+			return d.ReadInt32(schemas.AzureAwsManagedFlowLogs_RetentionDays, v.RetentionDays)
+		}
+		return nil
+	})
+}
+
+// The configuration of a connector to Microsoft Azure.
+type AzureConnectorConfiguration struct {
+
+	// The application (client) ID of the Azure app registration. The app registration
+	// must have a federated identity credential that trusts the Amazon Web Services
+	// OpenID Connect (OIDC) issuer for your account.
+	//
+	// This member is required.
+	ClientIdentifier *string
+
+	// The ID of the Microsoft Entra ID tenant.
+	//
+	// This member is required.
+	TenantIdentifier *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AzureConnectorConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AzureConnectorConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AzureConnectorConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientIdentifier != nil {
+		s.WriteString(schemas.AzureConnectorConfiguration_ClientIdentifier, *v.ClientIdentifier)
+	}
+	if v.TenantIdentifier != nil {
+		s.WriteString(schemas.AzureConnectorConfiguration_TenantIdentifier, *v.TenantIdentifier)
+	}
+}
+func (v *AzureConnectorConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AzureConnectorConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AzureConnectorConfiguration_ClientIdentifier:
+			v.ClientIdentifier = new(string)
+			return d.ReadString(schemas.AzureConnectorConfiguration_ClientIdentifier, v.ClientIdentifier)
+		case schemas.AzureConnectorConfiguration_TenantIdentifier:
+			v.TenantIdentifier = new(string)
+			return d.ReadString(schemas.AzureConnectorConfiguration_TenantIdentifier, v.TenantIdentifier)
+		}
+		return nil
+	})
+}
+
+// The type of Azure resource to list. Specify one type.
+//
+// The following types satisfy this interface:
+//
+//	AzureConnectorQueryMemberEventHubs
+//	AzureConnectorQueryMemberManagementGroups
+//	AzureConnectorQueryMemberRegions
+//	AzureConnectorQueryMemberResourceIds
+//	AzureConnectorQueryMemberResourceTypes
+//	AzureConnectorQueryMemberSubscriptions
+type AzureConnectorQuery interface {
+	isAzureConnectorQuery()
+}
+
+// Lists Azure Event Hubs.
+type AzureConnectorQueryMemberEventHubs struct {
+	Value AzureEventHubsQuery
+
+	noSmithyDocumentSerde
+}
+
+func (*AzureConnectorQueryMemberEventHubs) isAzureConnectorQuery() {}
+func (v *AzureConnectorQueryMemberEventHubs) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AzureConnectorQuery_EventHubs)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *AzureConnectorQueryMemberEventHubs) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Lists Azure management groups.
+type AzureConnectorQueryMemberManagementGroups struct {
+	Value AzureManagementGroupsQuery
+
+	noSmithyDocumentSerde
+}
+
+func (*AzureConnectorQueryMemberManagementGroups) isAzureConnectorQuery() {}
+func (v *AzureConnectorQueryMemberManagementGroups) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AzureConnectorQuery_ManagementGroups)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *AzureConnectorQueryMemberManagementGroups) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Lists the Azure Regions that have resources in scope.
+type AzureConnectorQueryMemberRegions struct {
+	Value AzureRegionsQuery
+
+	noSmithyDocumentSerde
+}
+
+func (*AzureConnectorQueryMemberRegions) isAzureConnectorQuery() {}
+func (v *AzureConnectorQueryMemberRegions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AzureConnectorQuery_Regions)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *AzureConnectorQueryMemberRegions) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Lists Azure resources.
+type AzureConnectorQueryMemberResourceIds struct {
+	Value AzureResourceIdsQuery
+
+	noSmithyDocumentSerde
+}
+
+func (*AzureConnectorQueryMemberResourceIds) isAzureConnectorQuery() {}
+func (v *AzureConnectorQueryMemberResourceIds) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AzureConnectorQuery_ResourceIds)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *AzureConnectorQueryMemberResourceIds) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Lists the Azure resource types that have resources in scope.
+type AzureConnectorQueryMemberResourceTypes struct {
+	Value AzureResourceTypesQuery
+
+	noSmithyDocumentSerde
+}
+
+func (*AzureConnectorQueryMemberResourceTypes) isAzureConnectorQuery() {}
+func (v *AzureConnectorQueryMemberResourceTypes) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AzureConnectorQuery_ResourceTypes)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *AzureConnectorQueryMemberResourceTypes) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Lists Azure subscriptions.
+type AzureConnectorQueryMemberSubscriptions struct {
+	Value AzureSubscriptionsQuery
+
+	noSmithyDocumentSerde
+}
+
+func (*AzureConnectorQueryMemberSubscriptions) isAzureConnectorQuery() {}
+func (v *AzureConnectorQueryMemberSubscriptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AzureConnectorQuery_Subscriptions)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *AzureConnectorQueryMemberSubscriptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The results of an Azure discovery query. The populated member matches the
+// member of the query.
+//
+// The following types satisfy this interface:
+//
+//	AzureConnectorQueryResultsMemberEventHubs
+//	AzureConnectorQueryResultsMemberManagementGroups
+//	AzureConnectorQueryResultsMemberRegions
+//	AzureConnectorQueryResultsMemberResourceIds
+//	AzureConnectorQueryResultsMemberResourceTypes
+//	AzureConnectorQueryResultsMemberSubscriptions
+type AzureConnectorQueryResults interface {
+	isAzureConnectorQueryResults()
+}
+
+// The Azure Event Hubs.
+type AzureConnectorQueryResultsMemberEventHubs struct {
+	Value []AzureEventHubSummary
+
+	noSmithyDocumentSerde
+}
+
+func (*AzureConnectorQueryResultsMemberEventHubs) isAzureConnectorQueryResults() {}
+func (v *AzureConnectorQueryResultsMemberEventHubs) Serialize(s smithy.ShapeSerializer) {
+	serializeAzureEventHubSummaries(s, schemas.AzureConnectorQueryResults_EventHubs, v.Value)
+}
+func (v *AzureConnectorQueryResultsMemberEventHubs) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeAzureEventHubSummaries(d, schemas.AzureConnectorQueryResults_EventHubs, &v.Value)
+}
+
+// The Azure management groups.
+type AzureConnectorQueryResultsMemberManagementGroups struct {
+	Value []AzureManagementGroupSummary
+
+	noSmithyDocumentSerde
+}
+
+func (*AzureConnectorQueryResultsMemberManagementGroups) isAzureConnectorQueryResults() {}
+func (v *AzureConnectorQueryResultsMemberManagementGroups) Serialize(s smithy.ShapeSerializer) {
+	serializeAzureManagementGroupSummaries(s, schemas.AzureConnectorQueryResults_ManagementGroups, v.Value)
+}
+func (v *AzureConnectorQueryResultsMemberManagementGroups) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeAzureManagementGroupSummaries(d, schemas.AzureConnectorQueryResults_ManagementGroups, &v.Value)
+}
+
+// The Azure Regions.
+type AzureConnectorQueryResultsMemberRegions struct {
+	Value []string
+
+	noSmithyDocumentSerde
+}
+
+func (*AzureConnectorQueryResultsMemberRegions) isAzureConnectorQueryResults() {}
+func (v *AzureConnectorQueryResultsMemberRegions) Serialize(s smithy.ShapeSerializer) {
+	serializeAzureRegionList(s, schemas.AzureConnectorQueryResults_Regions, v.Value)
+}
+func (v *AzureConnectorQueryResultsMemberRegions) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeAzureRegionList(d, schemas.AzureConnectorQueryResults_Regions, &v.Value)
+}
+
+// The Azure resources.
+type AzureConnectorQueryResultsMemberResourceIds struct {
+	Value []AzureResourceIdentifierSummary
+
+	noSmithyDocumentSerde
+}
+
+func (*AzureConnectorQueryResultsMemberResourceIds) isAzureConnectorQueryResults() {}
+func (v *AzureConnectorQueryResultsMemberResourceIds) Serialize(s smithy.ShapeSerializer) {
+	serializeAzureResourceIdentifierSummaries(s, schemas.AzureConnectorQueryResults_ResourceIds, v.Value)
+}
+func (v *AzureConnectorQueryResultsMemberResourceIds) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeAzureResourceIdentifierSummaries(d, schemas.AzureConnectorQueryResults_ResourceIds, &v.Value)
+}
+
+// The Azure resource types.
+type AzureConnectorQueryResultsMemberResourceTypes struct {
+	Value []string
+
+	noSmithyDocumentSerde
+}
+
+func (*AzureConnectorQueryResultsMemberResourceTypes) isAzureConnectorQueryResults() {}
+func (v *AzureConnectorQueryResultsMemberResourceTypes) Serialize(s smithy.ShapeSerializer) {
+	serializeAzureResourceTypeList(s, schemas.AzureConnectorQueryResults_ResourceTypes, v.Value)
+}
+func (v *AzureConnectorQueryResultsMemberResourceTypes) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeAzureResourceTypeList(d, schemas.AzureConnectorQueryResults_ResourceTypes, &v.Value)
+}
+
+// The Azure subscriptions.
+type AzureConnectorQueryResultsMemberSubscriptions struct {
+	Value []AzureSubscriptionSummary
+
+	noSmithyDocumentSerde
+}
+
+func (*AzureConnectorQueryResultsMemberSubscriptions) isAzureConnectorQueryResults() {}
+func (v *AzureConnectorQueryResultsMemberSubscriptions) Serialize(s smithy.ShapeSerializer) {
+	serializeAzureSubscriptionSummaries(s, schemas.AzureConnectorQueryResults_Subscriptions, v.Value)
+}
+func (v *AzureConnectorQueryResultsMemberSubscriptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeAzureSubscriptionSummaries(d, schemas.AzureConnectorQueryResults_Subscriptions, &v.Value)
+}
+
+// Configuration for existing Azure Storage Accounts that already receive your
+// Flow Logs.
+type AzureCustomerManagedFlowLogs struct {
+
+	// The Storage Accounts that store your Flow Logs, listed by Azure Region. Each
+	// Region can appear only once, and each Storage Account can appear only once
+	// across all Regions.
+	//
+	// This member is required.
+	StorageAccounts []AzureFlowLogStorageAccountScope
+
+	noSmithyDocumentSerde
+}
+
+func (v *AzureCustomerManagedFlowLogs) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AzureCustomerManagedFlowLogs)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AzureCustomerManagedFlowLogs) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.StorageAccounts != nil {
+		serializeAzureFlowLogStorageAccountScopeList(s, schemas.AzureCustomerManagedFlowLogs_StorageAccounts, v.StorageAccounts)
+	}
+}
+func (v *AzureCustomerManagedFlowLogs) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AzureCustomerManagedFlowLogs, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AzureCustomerManagedFlowLogs_StorageAccounts:
+			return deserializeAzureFlowLogStorageAccountScopeList(d, schemas.AzureCustomerManagedFlowLogs_StorageAccounts, &v.StorageAccounts)
+		}
+		return nil
+	})
+}
+
+// Configuration of the Azure Event Hubs that the setup creates to deliver
+// resource logs.
+type AzureEventHubConfiguration struct {
+
+	// The number of partitions in each Event Hub. The Standard tier allows 1–32
+	// partitions and the Premium tier allows 1–100. On the Standard tier, you can't
+	// change this value after the setup creates the Event Hub.
+	//
+	// This member is required.
+	PartitionCount *int32
+
+	// The Event Hubs namespace tier.
+	//
+	// This member is required.
+	Tier AzureEventHubTier
+
+	noSmithyDocumentSerde
+}
+
+func (v *AzureEventHubConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AzureEventHubConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AzureEventHubConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PartitionCount != nil {
+		s.WriteInt32(schemas.AzureEventHubConfiguration_PartitionCount, *v.PartitionCount)
+	}
+	if v.Tier != "" {
+		s.WriteString(schemas.AzureEventHubConfiguration_Tier, string(v.Tier))
+	}
+}
+func (v *AzureEventHubConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AzureEventHubConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AzureEventHubConfiguration_PartitionCount:
+			v.PartitionCount = new(int32)
+			return d.ReadInt32(schemas.AzureEventHubConfiguration_PartitionCount, v.PartitionCount)
+		case schemas.AzureEventHubConfiguration_Tier:
+			var ev string
+			if err := d.ReadString(schemas.AzureEventHubConfiguration_Tier, &ev); err != nil {
+				return err
+			}
+			v.Tier = AzureEventHubTier(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A query that lists Azure Event Hubs.
+type AzureEventHubsQuery struct {
+
+	// Limits the results to Event Hubs in this namespace.
+	NamespaceName *string
+
+	// Limits the results to one Azure Region, for example eastus .
+	Region *string
+
+	// Limits the query to a management group or to specific subscriptions.
+	Scope *AzureQueryScope
+
+	noSmithyDocumentSerde
+}
+
+func (v *AzureEventHubsQuery) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AzureEventHubsQuery)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AzureEventHubsQuery) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NamespaceName != nil {
+		s.WriteString(schemas.AzureEventHubsQuery_NamespaceName, *v.NamespaceName)
+	}
+	if v.Region != nil {
+		s.WriteString(schemas.AzureEventHubsQuery_Region, *v.Region)
+	}
+	if v.Scope != nil {
+		s.WriteStruct(schemas.AzureEventHubsQuery_Scope)
+		v.Scope.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AzureEventHubsQuery) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AzureEventHubsQuery, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AzureEventHubsQuery_NamespaceName:
+			v.NamespaceName = new(string)
+			return d.ReadString(schemas.AzureEventHubsQuery_NamespaceName, v.NamespaceName)
+		case schemas.AzureEventHubsQuery_Region:
+			v.Region = new(string)
+			return d.ReadString(schemas.AzureEventHubsQuery_Region, v.Region)
+		case schemas.AzureEventHubsQuery_Scope:
+			v.Scope = &AzureQueryScope{}
+			return v.Scope.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Information about an Azure Event Hub.
+type AzureEventHubSummary struct {
+
+	// The name of the Event Hub.
+	//
+	// This member is required.
+	EventHubName *string
+
+	// The fully qualified host name of the Event Hubs namespace, for example
+	// <namespace>.servicebus.windows.net . The suffix differs in sovereign clouds.
+	//
+	// This member is required.
+	FullyQualifiedNamespace *string
+
+	// The name of the Event Hubs namespace that contains the Event Hub.
+	//
+	// This member is required.
+	NamespaceName *string
+
+	// The Azure Resource Manager ID of the Event Hub.
+	//
+	// This member is required.
+	ResourceId *string
+
+	// The Azure Region of the Event Hub, for example eastus .
+	Region *string
+
+	// The Azure subscription that contains the Event Hub.
+	SubscriptionId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AzureEventHubSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AzureEventHubSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AzureEventHubSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EventHubName != nil {
+		s.WriteString(schemas.AzureEventHubSummary_EventHubName, *v.EventHubName)
+	}
+	if v.FullyQualifiedNamespace != nil {
+		s.WriteString(schemas.AzureEventHubSummary_FullyQualifiedNamespace, *v.FullyQualifiedNamespace)
+	}
+	if v.NamespaceName != nil {
+		s.WriteString(schemas.AzureEventHubSummary_NamespaceName, *v.NamespaceName)
+	}
+	if v.Region != nil {
+		s.WriteString(schemas.AzureEventHubSummary_Region, *v.Region)
+	}
+	if v.ResourceId != nil {
+		s.WriteString(schemas.AzureEventHubSummary_ResourceId, *v.ResourceId)
+	}
+	if v.SubscriptionId != nil {
+		s.WriteString(schemas.AzureEventHubSummary_SubscriptionId, *v.SubscriptionId)
+	}
+}
+func (v *AzureEventHubSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AzureEventHubSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AzureEventHubSummary_EventHubName:
+			v.EventHubName = new(string)
+			return d.ReadString(schemas.AzureEventHubSummary_EventHubName, v.EventHubName)
+		case schemas.AzureEventHubSummary_FullyQualifiedNamespace:
+			v.FullyQualifiedNamespace = new(string)
+			return d.ReadString(schemas.AzureEventHubSummary_FullyQualifiedNamespace, v.FullyQualifiedNamespace)
+		case schemas.AzureEventHubSummary_NamespaceName:
+			v.NamespaceName = new(string)
+			return d.ReadString(schemas.AzureEventHubSummary_NamespaceName, v.NamespaceName)
+		case schemas.AzureEventHubSummary_Region:
+			v.Region = new(string)
+			return d.ReadString(schemas.AzureEventHubSummary_Region, v.Region)
+		case schemas.AzureEventHubSummary_ResourceId:
+			v.ResourceId = new(string)
+			return d.ReadString(schemas.AzureEventHubSummary_ResourceId, v.ResourceId)
+		case schemas.AzureEventHubSummary_SubscriptionId:
+			v.SubscriptionId = new(string)
+			return d.ReadString(schemas.AzureEventHubSummary_SubscriptionId, v.SubscriptionId)
+		}
+		return nil
+	})
+}
+
+// The location of your Flow Logs: your existing Storage Accounts, or Storage
+// Accounts that the setup creates. Specify one.
+//
+// The following types satisfy this interface:
+//
+//	AzureFlowLogsInfrastructureMemberAwsManaged
+//	AzureFlowLogsInfrastructureMemberCustomerManaged
+type AzureFlowLogsInfrastructure interface {
+	isAzureFlowLogsInfrastructure()
+}
+
+// Create one Storage Account in each Azure Region that ingests Flow Logs, in the
+// subscription specified by SubscriptionId .
+type AzureFlowLogsInfrastructureMemberAwsManaged struct {
+	Value AzureAwsManagedFlowLogs
+
+	noSmithyDocumentSerde
+}
+
+func (*AzureFlowLogsInfrastructureMemberAwsManaged) isAzureFlowLogsInfrastructure() {}
+func (v *AzureFlowLogsInfrastructureMemberAwsManaged) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AzureFlowLogsInfrastructure_AwsManaged)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *AzureFlowLogsInfrastructureMemberAwsManaged) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Use your existing Storage Accounts that already store Flow Logs.
+type AzureFlowLogsInfrastructureMemberCustomerManaged struct {
+	Value AzureCustomerManagedFlowLogs
+
+	noSmithyDocumentSerde
+}
+
+func (*AzureFlowLogsInfrastructureMemberCustomerManaged) isAzureFlowLogsInfrastructure() {}
+func (v *AzureFlowLogsInfrastructureMemberCustomerManaged) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AzureFlowLogsInfrastructure_CustomerManaged)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *AzureFlowLogsInfrastructureMemberCustomerManaged) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The Azure Storage Accounts in one Azure Region that store Flow Logs.
+type AzureFlowLogStorageAccountScope struct {
+
+	// The Azure Region of the Storage Accounts, for example eastus .
+	//
+	// This member is required.
+	Region *string
+
+	// The Azure Resource Manager IDs of the Storage Accounts.
+	//
+	// This member is required.
+	StorageAccountIds []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AzureFlowLogStorageAccountScope) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AzureFlowLogStorageAccountScope)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AzureFlowLogStorageAccountScope) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Region != nil {
+		s.WriteString(schemas.AzureFlowLogStorageAccountScope_Region, *v.Region)
+	}
+	if v.StorageAccountIds != nil {
+		serializeAzureStorageAccountIdList(s, schemas.AzureFlowLogStorageAccountScope_StorageAccountIds, v.StorageAccountIds)
+	}
+}
+func (v *AzureFlowLogStorageAccountScope) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AzureFlowLogStorageAccountScope, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AzureFlowLogStorageAccountScope_Region:
+			v.Region = new(string)
+			return d.ReadString(schemas.AzureFlowLogStorageAccountScope_Region, v.Region)
+		case schemas.AzureFlowLogStorageAccountScope_StorageAccountIds:
+			return deserializeAzureStorageAccountIdList(d, schemas.AzureFlowLogStorageAccountScope_StorageAccountIds, &v.StorageAccountIds)
+		}
+		return nil
+	})
+}
+
+// The choices for the Azure infrastructure that the setup creates.
+type AzureInfrastructure struct {
+
+	// The Event Hubs configuration. Specify exactly one entry, which applies to the
+	// Event Hubs in every Azure Region. This value applies only if an AzureScopeItem
+	// collects ResourceLogs . If you omit it, the setup uses default settings.
+	EventHubs []AzureEventHubConfiguration
+
+	// The location of your Flow Logs. You must specify this value if an AzureScopeItem
+	// collects FlowLogs , and you can specify it only in that case.
+	FlowLogs AzureFlowLogsInfrastructure
+
+	// The Azure subscription in which the setup creates the Event Hubs namespaces
+	// and, for AwsManaged Flow Logs, the Storage Accounts. You must specify this
+	// value if an AzureScopeItem collects ResourceLogs , or if you specify EventHubs
+	// or AwsManaged Flow Logs.
+	SubscriptionId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AzureInfrastructure) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AzureInfrastructure)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AzureInfrastructure) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EventHubs != nil {
+		serializeAzureEventHubConfigurationList(s, schemas.AzureInfrastructure_EventHubs, v.EventHubs)
+	}
+	if v.FlowLogs != nil {
+		serializeAzureFlowLogsInfrastructure(s, schemas.AzureInfrastructure_FlowLogs, v.FlowLogs)
+	}
+	if v.SubscriptionId != nil {
+		s.WriteString(schemas.AzureInfrastructure_SubscriptionId, *v.SubscriptionId)
+	}
+}
+func (v *AzureInfrastructure) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AzureInfrastructure, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AzureInfrastructure_EventHubs:
+			return deserializeAzureEventHubConfigurationList(d, schemas.AzureInfrastructure_EventHubs, &v.EventHubs)
+		case schemas.AzureInfrastructure_FlowLogs:
+			return deserializeAzureFlowLogsInfrastructure(d, schemas.AzureInfrastructure_FlowLogs, &v.FlowLogs)
+		case schemas.AzureInfrastructure_SubscriptionId:
+			v.SubscriptionId = new(string)
+			return d.ReadString(schemas.AzureInfrastructure_SubscriptionId, v.SubscriptionId)
+		}
+		return nil
+	})
+}
+
+// A query that lists Azure management groups.
+type AzureManagementGroupsQuery struct {
+
+	// Lists the management groups under this management group. If you omit this
+	// value, the query starts at the tenant root group.
+	ParentManagementGroupId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AzureManagementGroupsQuery) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AzureManagementGroupsQuery)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AzureManagementGroupsQuery) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ParentManagementGroupId != nil {
+		s.WriteString(schemas.AzureManagementGroupsQuery_ParentManagementGroupId, *v.ParentManagementGroupId)
+	}
+}
+func (v *AzureManagementGroupsQuery) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AzureManagementGroupsQuery, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AzureManagementGroupsQuery_ParentManagementGroupId:
+			v.ParentManagementGroupId = new(string)
+			return d.ReadString(schemas.AzureManagementGroupsQuery_ParentManagementGroupId, v.ParentManagementGroupId)
+		}
+		return nil
+	})
+}
+
+// Information about an Azure management group.
+type AzureManagementGroupSummary struct {
+
+	// The ID of the management group.
+	//
+	// This member is required.
+	Id *string
+
+	// The display name of the management group.
+	DisplayName *string
+
+	// The name of the management group.
+	Name *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AzureManagementGroupSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AzureManagementGroupSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AzureManagementGroupSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DisplayName != nil {
+		s.WriteString(schemas.AzureManagementGroupSummary_DisplayName, *v.DisplayName)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.AzureManagementGroupSummary_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.AzureManagementGroupSummary_Name, *v.Name)
+	}
+}
+func (v *AzureManagementGroupSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AzureManagementGroupSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AzureManagementGroupSummary_DisplayName:
+			v.DisplayName = new(string)
+			return d.ReadString(schemas.AzureManagementGroupSummary_DisplayName, v.DisplayName)
+		case schemas.AzureManagementGroupSummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.AzureManagementGroupSummary_Id, v.Id)
+		case schemas.AzureManagementGroupSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.AzureManagementGroupSummary_Name, v.Name)
+		}
+		return nil
+	})
+}
+
+// Limits a query to a management group or to specific subscriptions.
+type AzureQueryScope struct {
+
+	// Limits the query to resources under this management group.
+	ManagementGroupId *string
+
+	// Limits the query to these subscriptions. You can specify 1–1000 subscriptions.
+	SubscriptionIds []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AzureQueryScope) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AzureQueryScope)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AzureQueryScope) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ManagementGroupId != nil {
+		s.WriteString(schemas.AzureQueryScope_ManagementGroupId, *v.ManagementGroupId)
+	}
+	if v.SubscriptionIds != nil {
+		serializeAzureSubscriptionIdList(s, schemas.AzureQueryScope_SubscriptionIds, v.SubscriptionIds)
+	}
+}
+func (v *AzureQueryScope) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AzureQueryScope, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AzureQueryScope_ManagementGroupId:
+			v.ManagementGroupId = new(string)
+			return d.ReadString(schemas.AzureQueryScope_ManagementGroupId, v.ManagementGroupId)
+		case schemas.AzureQueryScope_SubscriptionIds:
+			return deserializeAzureSubscriptionIdList(d, schemas.AzureQueryScope_SubscriptionIds, &v.SubscriptionIds)
+		}
+		return nil
+	})
+}
+
+// A query that lists the Azure Regions that have resources in scope.
+type AzureRegionsQuery struct {
+
+	// Limits the query to a management group or to specific subscriptions.
+	Scope *AzureQueryScope
+
+	noSmithyDocumentSerde
+}
+
+func (v *AzureRegionsQuery) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AzureRegionsQuery)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AzureRegionsQuery) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Scope != nil {
+		s.WriteStruct(schemas.AzureRegionsQuery_Scope)
+		v.Scope.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AzureRegionsQuery) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AzureRegionsQuery, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AzureRegionsQuery_Scope:
+			v.Scope = &AzureQueryScope{}
+			return v.Scope.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Information about an Azure resource.
+type AzureResourceIdentifierSummary struct {
+
+	// The Azure Resource Manager ID of the resource.
+	//
+	// This member is required.
+	ResourceId *string
+
+	// The Azure Region of the resource, for example eastus .
+	Region *string
+
+	// The Azure resource type, for example Microsoft.Compute/virtualMachines .
+	ResourceType *string
+
+	// The Azure subscription that contains the resource.
+	SubscriptionId *string
+
+	// The tags on the resource. Absent if the resource has no tags.
+	Tags map[string]string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AzureResourceIdentifierSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AzureResourceIdentifierSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AzureResourceIdentifierSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Region != nil {
+		s.WriteString(schemas.AzureResourceIdentifierSummary_Region, *v.Region)
+	}
+	if v.ResourceId != nil {
+		s.WriteString(schemas.AzureResourceIdentifierSummary_ResourceId, *v.ResourceId)
+	}
+	if v.ResourceType != nil {
+		s.WriteString(schemas.AzureResourceIdentifierSummary_ResourceType, *v.ResourceType)
+	}
+	if v.SubscriptionId != nil {
+		s.WriteString(schemas.AzureResourceIdentifierSummary_SubscriptionId, *v.SubscriptionId)
+	}
+	if v.Tags != nil {
+		serializeAzureResourceTags(s, schemas.AzureResourceIdentifierSummary_Tags, v.Tags)
+	}
+}
+func (v *AzureResourceIdentifierSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AzureResourceIdentifierSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AzureResourceIdentifierSummary_Region:
+			v.Region = new(string)
+			return d.ReadString(schemas.AzureResourceIdentifierSummary_Region, v.Region)
+		case schemas.AzureResourceIdentifierSummary_ResourceId:
+			v.ResourceId = new(string)
+			return d.ReadString(schemas.AzureResourceIdentifierSummary_ResourceId, v.ResourceId)
+		case schemas.AzureResourceIdentifierSummary_ResourceType:
+			v.ResourceType = new(string)
+			return d.ReadString(schemas.AzureResourceIdentifierSummary_ResourceType, v.ResourceType)
+		case schemas.AzureResourceIdentifierSummary_SubscriptionId:
+			v.SubscriptionId = new(string)
+			return d.ReadString(schemas.AzureResourceIdentifierSummary_SubscriptionId, v.SubscriptionId)
+		case schemas.AzureResourceIdentifierSummary_Tags:
+			return deserializeAzureResourceTags(d, schemas.AzureResourceIdentifierSummary_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
+
+// Azure resources in one Azure Region.
+type AzureResourceIdScope struct {
+
+	// The Azure Region of the resources, for example eastus . Required because an
+	// Azure resource ID doesn't include the Region.
+	//
+	// This member is required.
+	Region *string
+
+	// The Azure Resource Manager IDs of the resources.
+	//
+	// This member is required.
+	ResourceIds []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AzureResourceIdScope) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AzureResourceIdScope)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AzureResourceIdScope) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Region != nil {
+		s.WriteString(schemas.AzureResourceIdScope_Region, *v.Region)
+	}
+	if v.ResourceIds != nil {
+		serializeAzureResourceIdList(s, schemas.AzureResourceIdScope_ResourceIds, v.ResourceIds)
+	}
+}
+func (v *AzureResourceIdScope) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AzureResourceIdScope, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AzureResourceIdScope_Region:
+			v.Region = new(string)
+			return d.ReadString(schemas.AzureResourceIdScope_Region, v.Region)
+		case schemas.AzureResourceIdScope_ResourceIds:
+			return deserializeAzureResourceIdList(d, schemas.AzureResourceIdScope_ResourceIds, &v.ResourceIds)
+		}
+		return nil
+	})
+}
+
+// A query that lists Azure resources.
+type AzureResourceIdsQuery struct {
+
+	// Limits the results to one Azure Region, for example eastus .
+	Region *string
+
+	// Limits the results to one Azure resource type, for example
+	// Microsoft.Compute/virtualMachines .
+	ResourceType *string
+
+	// Limits the query to a management group or to specific subscriptions.
+	Scope *AzureQueryScope
+
+	// Limits the results to resources that have these tags. A resource must match the
+	// filters for all tag keys, and any of the values for each key. The service
+	// matches tag keys and values case-insensitively, as Azure does.
+	TagFilters []TagFilter
+
+	noSmithyDocumentSerde
+}
+
+func (v *AzureResourceIdsQuery) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AzureResourceIdsQuery)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AzureResourceIdsQuery) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Region != nil {
+		s.WriteString(schemas.AzureResourceIdsQuery_Region, *v.Region)
+	}
+	if v.ResourceType != nil {
+		s.WriteString(schemas.AzureResourceIdsQuery_ResourceType, *v.ResourceType)
+	}
+	if v.Scope != nil {
+		s.WriteStruct(schemas.AzureResourceIdsQuery_Scope)
+		v.Scope.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TagFilters != nil {
+		serializeTagFilterList(s, schemas.AzureResourceIdsQuery_TagFilters, v.TagFilters)
+	}
+}
+func (v *AzureResourceIdsQuery) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AzureResourceIdsQuery, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AzureResourceIdsQuery_Region:
+			v.Region = new(string)
+			return d.ReadString(schemas.AzureResourceIdsQuery_Region, v.Region)
+		case schemas.AzureResourceIdsQuery_ResourceType:
+			v.ResourceType = new(string)
+			return d.ReadString(schemas.AzureResourceIdsQuery_ResourceType, v.ResourceType)
+		case schemas.AzureResourceIdsQuery_Scope:
+			v.Scope = &AzureQueryScope{}
+			return v.Scope.Deserialize(d)
+		case schemas.AzureResourceIdsQuery_TagFilters:
+			return deserializeTagFilterList(d, schemas.AzureResourceIdsQuery_TagFilters, &v.TagFilters)
+		}
+		return nil
+	})
+}
+
+// A query that lists the Azure resource types that have resources in scope.
+type AzureResourceTypesQuery struct {
+
+	// Limits the query to a management group or to specific subscriptions.
+	Scope *AzureQueryScope
+
+	noSmithyDocumentSerde
+}
+
+func (v *AzureResourceTypesQuery) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AzureResourceTypesQuery)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AzureResourceTypesQuery) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Scope != nil {
+		s.WriteStruct(schemas.AzureResourceTypesQuery_Scope)
+		v.Scope.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AzureResourceTypesQuery) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AzureResourceTypesQuery, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AzureResourceTypesQuery_Scope:
+			v.Scope = &AzureQueryScope{}
+			return v.Scope.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The Azure resources to collect telemetry from. These are the resources found by
+// Subscriptions , Regions , and ResourceTypes , optionally narrowed by TagFilters
+// , plus any resources listed in Resources . You can specify:
+//
+//   - Subscriptions , Regions , and ResourceTypes together
+//
+//   - Resources
+//
+//   - Both
+type AzureScope struct {
+
+	// The Azure Regions to find resources in. Required when you use Subscriptions and
+	// ResourceTypes .
+	Regions []string
+
+	// The Azure resource types to find. Required when you use Subscriptions and
+	// Regions .
+	ResourceTypes []string
+
+	// Specific Azure resources, listed by Azure Region.
+	Resources []AzureResourceIdScope
+
+	// The subscriptions to find resources in: all subscriptions that the connector
+	// can read, or a list of subscriptions. Required when you use Regions and
+	// ResourceTypes .
+	Subscriptions AzureSubscriptionScope
+
+	// Limits the resources found by Subscriptions , Regions , and ResourceTypes to
+	// those that have these tags. You can specify up to 50 filters.
+	TagFilters []TagFilter
+
+	noSmithyDocumentSerde
+}
+
+func (v *AzureScope) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AzureScope)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AzureScope) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Regions != nil {
+		serializeAzureRegionList(s, schemas.AzureScope_Regions, v.Regions)
+	}
+	if v.ResourceTypes != nil {
+		serializeAzureResourceTypeList(s, schemas.AzureScope_ResourceTypes, v.ResourceTypes)
+	}
+	if v.Resources != nil {
+		serializeAzureResourceIdScopeList(s, schemas.AzureScope_Resources, v.Resources)
+	}
+	if v.Subscriptions != nil {
+		serializeAzureSubscriptionScope(s, schemas.AzureScope_Subscriptions, v.Subscriptions)
+	}
+	if v.TagFilters != nil {
+		serializeTagFilterList(s, schemas.AzureScope_TagFilters, v.TagFilters)
+	}
+}
+func (v *AzureScope) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AzureScope, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AzureScope_Regions:
+			return deserializeAzureRegionList(d, schemas.AzureScope_Regions, &v.Regions)
+		case schemas.AzureScope_ResourceTypes:
+			return deserializeAzureResourceTypeList(d, schemas.AzureScope_ResourceTypes, &v.ResourceTypes)
+		case schemas.AzureScope_Resources:
+			return deserializeAzureResourceIdScopeList(d, schemas.AzureScope_Resources, &v.Resources)
+		case schemas.AzureScope_Subscriptions:
+			return deserializeAzureSubscriptionScope(d, schemas.AzureScope_Subscriptions, &v.Subscriptions)
+		case schemas.AzureScope_TagFilters:
+			return deserializeTagFilterList(d, schemas.AzureScope_TagFilters, &v.TagFilters)
+		}
+		return nil
+	})
+}
+
+// The telemetry types to collect from a set of Azure resources.
+type AzureScopeItem struct {
+
+	// The Azure resources to collect telemetry from.
+	//
+	// This member is required.
+	Scope *AzureScope
+
+	// The telemetry types to collect.
+	//
+	// This member is required.
+	TelemetryTypes []AzureTelemetryType
+
+	noSmithyDocumentSerde
+}
+
+func (v *AzureScopeItem) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AzureScopeItem)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AzureScopeItem) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Scope != nil {
+		s.WriteStruct(schemas.AzureScopeItem_Scope)
+		v.Scope.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TelemetryTypes != nil {
+		serializeAzureTelemetryTypeList(s, schemas.AzureScopeItem_TelemetryTypes, v.TelemetryTypes)
+	}
+}
+func (v *AzureScopeItem) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AzureScopeItem, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AzureScopeItem_Scope:
+			v.Scope = &AzureScope{}
+			return v.Scope.Deserialize(d)
+		case schemas.AzureScopeItem_TelemetryTypes:
+			return deserializeAzureTelemetryTypeList(d, schemas.AzureScopeItem_TelemetryTypes, &v.TelemetryTypes)
+		}
+		return nil
+	})
+}
+
+// The subscriptions to find resources in: all subscriptions that the connector
+// can read, or a list of subscriptions. Specify one.
+//
+// The following types satisfy this interface:
+//
+//	AzureSubscriptionScopeMemberAll
+//	AzureSubscriptionScopeMemberIds
+type AzureSubscriptionScope interface {
+	isAzureSubscriptionScope()
+}
+
+// All subscriptions that Azure role-based access control (Azure RBAC) allows the
+// connector to read. Subscriptions that the connector can read later are included
+// automatically.
+type AzureSubscriptionScopeMemberAll struct {
+	Value AllSubscriptions
+
+	noSmithyDocumentSerde
+}
+
+func (*AzureSubscriptionScopeMemberAll) isAzureSubscriptionScope() {}
+func (v *AzureSubscriptionScopeMemberAll) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AzureSubscriptionScope_All)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *AzureSubscriptionScopeMemberAll) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A list of 1–1000 subscription IDs.
+type AzureSubscriptionScopeMemberIds struct {
+	Value []string
+
+	noSmithyDocumentSerde
+}
+
+func (*AzureSubscriptionScopeMemberIds) isAzureSubscriptionScope() {}
+func (v *AzureSubscriptionScopeMemberIds) Serialize(s smithy.ShapeSerializer) {
+	serializeAzureSubscriptionIdList(s, schemas.AzureSubscriptionScope_Ids, v.Value)
+}
+func (v *AzureSubscriptionScopeMemberIds) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeAzureSubscriptionIdList(d, schemas.AzureSubscriptionScope_Ids, &v.Value)
+}
+
+// A query that lists Azure subscriptions.
+type AzureSubscriptionsQuery struct {
+
+	// Limits the results to subscriptions under this management group.
+	ManagementGroupId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AzureSubscriptionsQuery) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AzureSubscriptionsQuery)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AzureSubscriptionsQuery) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ManagementGroupId != nil {
+		s.WriteString(schemas.AzureSubscriptionsQuery_ManagementGroupId, *v.ManagementGroupId)
+	}
+}
+func (v *AzureSubscriptionsQuery) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AzureSubscriptionsQuery, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AzureSubscriptionsQuery_ManagementGroupId:
+			v.ManagementGroupId = new(string)
+			return d.ReadString(schemas.AzureSubscriptionsQuery_ManagementGroupId, v.ManagementGroupId)
+		}
+		return nil
+	})
+}
+
+// Information about an Azure subscription.
+type AzureSubscriptionSummary struct {
+
+	// The ID of the subscription.
+	//
+	// This member is required.
+	SubscriptionId *string
+
+	// The display name of the subscription.
+	DisplayName *string
+
+	// The ID of the management group that contains the subscription.
+	ManagementGroupId *string
+
+	// The state of the subscription in Azure, for example Enabled .
+	State *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AzureSubscriptionSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AzureSubscriptionSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AzureSubscriptionSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DisplayName != nil {
+		s.WriteString(schemas.AzureSubscriptionSummary_DisplayName, *v.DisplayName)
+	}
+	if v.ManagementGroupId != nil {
+		s.WriteString(schemas.AzureSubscriptionSummary_ManagementGroupId, *v.ManagementGroupId)
+	}
+	if v.State != nil {
+		s.WriteString(schemas.AzureSubscriptionSummary_State, *v.State)
+	}
+	if v.SubscriptionId != nil {
+		s.WriteString(schemas.AzureSubscriptionSummary_SubscriptionId, *v.SubscriptionId)
+	}
+}
+func (v *AzureSubscriptionSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AzureSubscriptionSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AzureSubscriptionSummary_DisplayName:
+			v.DisplayName = new(string)
+			return d.ReadString(schemas.AzureSubscriptionSummary_DisplayName, v.DisplayName)
+		case schemas.AzureSubscriptionSummary_ManagementGroupId:
+			v.ManagementGroupId = new(string)
+			return d.ReadString(schemas.AzureSubscriptionSummary_ManagementGroupId, v.ManagementGroupId)
+		case schemas.AzureSubscriptionSummary_State:
+			v.State = new(string)
+			return d.ReadString(schemas.AzureSubscriptionSummary_State, v.State)
+		case schemas.AzureSubscriptionSummary_SubscriptionId:
+			v.SubscriptionId = new(string)
+			return d.ReadString(schemas.AzureSubscriptionSummary_SubscriptionId, v.SubscriptionId)
+		}
+		return nil
+	})
+}
+
+// The Microsoft Azure source configuration for a third-party telemetry enrichment.
+type AzureTelemetrySourceConfigurationInput struct {
+
+	// The Amazon Resource Name (ARN) of the Amazon Web Services Config connector for
+	// the Microsoft Azure tenant to collect resource metadata from.
+	//
+	// This member is required.
+	AwsConfigConnectorArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AzureTelemetrySourceConfigurationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AzureTelemetrySourceConfigurationInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AzureTelemetrySourceConfigurationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AwsConfigConnectorArn != nil {
+		s.WriteString(schemas.AzureTelemetrySourceConfigurationInput_AwsConfigConnectorArn, *v.AwsConfigConnectorArn)
+	}
+}
+func (v *AzureTelemetrySourceConfigurationInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AzureTelemetrySourceConfigurationInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AzureTelemetrySourceConfigurationInput_AwsConfigConnectorArn:
+			v.AwsConfigConnectorArn = new(string)
+			return d.ReadString(schemas.AzureTelemetrySourceConfigurationInput_AwsConfigConnectorArn, v.AwsConfigConnectorArn)
+		}
+		return nil
+	})
+}
+
+// The Microsoft Azure source configuration of a third-party telemetry enrichment.
+type AzureTelemetrySourceConfigurationOutput struct {
+
+	// The Amazon Resource Name (ARN) of the Amazon Web Services Config connector that
+	// the enrichment uses.
+	AwsConfigConnectorArn *string
+
+	// The Amazon Resource Name (ARN) of the service-linked configuration recorder
+	// that CloudWatch created in your account for the enrichment.
+	ServiceLinkedRecorderArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AzureTelemetrySourceConfigurationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AzureTelemetrySourceConfigurationOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AzureTelemetrySourceConfigurationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AwsConfigConnectorArn != nil {
+		s.WriteString(schemas.AzureTelemetrySourceConfigurationOutput_AwsConfigConnectorArn, *v.AwsConfigConnectorArn)
+	}
+	if v.ServiceLinkedRecorderArn != nil {
+		s.WriteString(schemas.AzureTelemetrySourceConfigurationOutput_ServiceLinkedRecorderArn, *v.ServiceLinkedRecorderArn)
+	}
+}
+func (v *AzureTelemetrySourceConfigurationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AzureTelemetrySourceConfigurationOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AzureTelemetrySourceConfigurationOutput_AwsConfigConnectorArn:
+			v.AwsConfigConnectorArn = new(string)
+			return d.ReadString(schemas.AzureTelemetrySourceConfigurationOutput_AwsConfigConnectorArn, v.AwsConfigConnectorArn)
+		case schemas.AzureTelemetrySourceConfigurationOutput_ServiceLinkedRecorderArn:
+			v.ServiceLinkedRecorderArn = new(string)
+			return d.ReadString(schemas.AzureTelemetrySourceConfigurationOutput_ServiceLinkedRecorderArn, v.ServiceLinkedRecorderArn)
+		}
+		return nil
+	})
+}
+
 // Defines how telemetry data should be centralized across an Amazon Web Services
 // Organization, including source and destination configurations.
 type CentralizationRule struct {
@@ -79,6 +1568,38 @@ type CentralizationRule struct {
 	Source *CentralizationRuleSource
 
 	noSmithyDocumentSerde
+}
+
+func (v *CentralizationRule) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CentralizationRule)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CentralizationRule) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Destination != nil {
+		s.WriteStruct(schemas.CentralizationRule_Destination)
+		v.Destination.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Source != nil {
+		s.WriteStruct(schemas.CentralizationRule_Source)
+		v.Source.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CentralizationRule) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CentralizationRule, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CentralizationRule_Destination:
+			v.Destination = &CentralizationRuleDestination{}
+			return v.Destination.Deserialize(d)
+		case schemas.CentralizationRule_Source:
+			v.Source = &CentralizationRuleSource{}
+			return v.Source.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Configuration specifying the primary destination for centralized telemetry data.
@@ -99,7 +1620,62 @@ type CentralizationRuleDestination struct {
 	// Metric specific configuration for centralization destination metrics.
 	DestinationMetricsConfiguration *DestinationMetricsConfiguration
 
+	// Profile-specific configuration for centralization destination profiles.
+	DestinationProfilesConfiguration *DestinationProfilesConfiguration
+
 	noSmithyDocumentSerde
+}
+
+func (v *CentralizationRuleDestination) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CentralizationRuleDestination)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CentralizationRuleDestination) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Account != nil {
+		s.WriteString(schemas.CentralizationRuleDestination_Account, *v.Account)
+	}
+	if v.DestinationLogsConfiguration != nil {
+		s.WriteStruct(schemas.CentralizationRuleDestination_DestinationLogsConfiguration)
+		v.DestinationLogsConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DestinationMetricsConfiguration != nil {
+		s.WriteStruct(schemas.CentralizationRuleDestination_DestinationMetricsConfiguration)
+		v.DestinationMetricsConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DestinationProfilesConfiguration != nil {
+		s.WriteStruct(schemas.CentralizationRuleDestination_DestinationProfilesConfiguration)
+		v.DestinationProfilesConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Region != nil {
+		s.WriteString(schemas.CentralizationRuleDestination_Region, *v.Region)
+	}
+}
+func (v *CentralizationRuleDestination) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CentralizationRuleDestination, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CentralizationRuleDestination_Account:
+			v.Account = new(string)
+			return d.ReadString(schemas.CentralizationRuleDestination_Account, v.Account)
+		case schemas.CentralizationRuleDestination_DestinationLogsConfiguration:
+			v.DestinationLogsConfiguration = &DestinationLogsConfiguration{}
+			return v.DestinationLogsConfiguration.Deserialize(d)
+		case schemas.CentralizationRuleDestination_DestinationMetricsConfiguration:
+			v.DestinationMetricsConfiguration = &DestinationMetricsConfiguration{}
+			return v.DestinationMetricsConfiguration.Deserialize(d)
+		case schemas.CentralizationRuleDestination_DestinationProfilesConfiguration:
+			v.DestinationProfilesConfiguration = &DestinationProfilesConfiguration{}
+			return v.DestinationProfilesConfiguration.Deserialize(d)
+		case schemas.CentralizationRuleDestination_Region:
+			v.Region = new(string)
+			return d.ReadString(schemas.CentralizationRuleDestination_Region, v.Region)
+		}
+		return nil
+	})
 }
 
 // Configuration specifying the source of telemetry data to be centralized.
@@ -125,7 +1701,69 @@ type CentralizationRuleSource struct {
 	// Metric specific configuration for centralization source metrics.
 	SourceMetricsConfiguration *SourceMetricsConfiguration
 
+	// Profile-specific configuration for centralization source profiles.
+	SourceProfilesConfiguration *SourceProfilesConfiguration
+
 	noSmithyDocumentSerde
+}
+
+func (v *CentralizationRuleSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CentralizationRuleSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CentralizationRuleSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Regions != nil {
+		serializeRegions(s, schemas.CentralizationRuleSource_Regions, v.Regions)
+	}
+	if v.Scope != nil {
+		s.WriteString(schemas.CentralizationRuleSource_Scope, *v.Scope)
+	}
+	if v.SourceContextGraphConfiguration != nil {
+		s.WriteStruct(schemas.CentralizationRuleSource_SourceContextGraphConfiguration)
+		v.SourceContextGraphConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SourceLogsConfiguration != nil {
+		s.WriteStruct(schemas.CentralizationRuleSource_SourceLogsConfiguration)
+		v.SourceLogsConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SourceMetricsConfiguration != nil {
+		s.WriteStruct(schemas.CentralizationRuleSource_SourceMetricsConfiguration)
+		v.SourceMetricsConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SourceProfilesConfiguration != nil {
+		s.WriteStruct(schemas.CentralizationRuleSource_SourceProfilesConfiguration)
+		v.SourceProfilesConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CentralizationRuleSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CentralizationRuleSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CentralizationRuleSource_Regions:
+			return deserializeRegions(d, schemas.CentralizationRuleSource_Regions, &v.Regions)
+		case schemas.CentralizationRuleSource_Scope:
+			v.Scope = new(string)
+			return d.ReadString(schemas.CentralizationRuleSource_Scope, v.Scope)
+		case schemas.CentralizationRuleSource_SourceContextGraphConfiguration:
+			v.SourceContextGraphConfiguration = &SourceContextGraphConfiguration{}
+			return v.SourceContextGraphConfiguration.Deserialize(d)
+		case schemas.CentralizationRuleSource_SourceLogsConfiguration:
+			v.SourceLogsConfiguration = &SourceLogsConfiguration{}
+			return v.SourceLogsConfiguration.Deserialize(d)
+		case schemas.CentralizationRuleSource_SourceMetricsConfiguration:
+			v.SourceMetricsConfiguration = &SourceMetricsConfiguration{}
+			return v.SourceMetricsConfiguration.Deserialize(d)
+		case schemas.CentralizationRuleSource_SourceProfilesConfiguration:
+			v.SourceProfilesConfiguration = &SourceProfilesConfiguration{}
+			return v.SourceProfilesConfiguration.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // A summary of a centralization rule's key properties and status.
@@ -182,6 +1820,120 @@ type CentralizationRuleSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CentralizationRuleSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CentralizationRuleSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CentralizationRuleSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContextGraphStatus != "" {
+		s.WriteString(schemas.CentralizationRuleSummary_ContextGraphStatus, string(v.ContextGraphStatus))
+	}
+	if v.CreatedRegion != nil {
+		s.WriteString(schemas.CentralizationRuleSummary_CreatedRegion, *v.CreatedRegion)
+	}
+	if v.CreatedTimeStamp != nil {
+		s.WriteInt64(schemas.CentralizationRuleSummary_CreatedTimeStamp, *v.CreatedTimeStamp)
+	}
+	if v.CreatorAccountId != nil {
+		s.WriteString(schemas.CentralizationRuleSummary_CreatorAccountId, *v.CreatorAccountId)
+	}
+	if v.DestinationAccountId != nil {
+		s.WriteString(schemas.CentralizationRuleSummary_DestinationAccountId, *v.DestinationAccountId)
+	}
+	if v.DestinationRegion != nil {
+		s.WriteString(schemas.CentralizationRuleSummary_DestinationRegion, *v.DestinationRegion)
+	}
+	if v.FailureReason != "" {
+		s.WriteString(schemas.CentralizationRuleSummary_FailureReason, string(v.FailureReason))
+	}
+	if v.LastUpdateTimeStamp != nil {
+		s.WriteInt64(schemas.CentralizationRuleSummary_LastUpdateTimeStamp, *v.LastUpdateTimeStamp)
+	}
+	if v.RuleArn != nil {
+		s.WriteString(schemas.CentralizationRuleSummary_RuleArn, *v.RuleArn)
+	}
+	if v.RuleHealth != "" {
+		s.WriteString(schemas.CentralizationRuleSummary_RuleHealth, string(v.RuleHealth))
+	}
+	if v.RuleName != nil {
+		s.WriteString(schemas.CentralizationRuleSummary_RuleName, *v.RuleName)
+	}
+	if v.TagPropagationFailureReason != "" {
+		s.WriteString(schemas.CentralizationRuleSummary_TagPropagationFailureReason, string(v.TagPropagationFailureReason))
+	}
+	if v.TagPropagationStatus != "" {
+		s.WriteString(schemas.CentralizationRuleSummary_TagPropagationStatus, string(v.TagPropagationStatus))
+	}
+}
+func (v *CentralizationRuleSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CentralizationRuleSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CentralizationRuleSummary_ContextGraphStatus:
+			var ev string
+			if err := d.ReadString(schemas.CentralizationRuleSummary_ContextGraphStatus, &ev); err != nil {
+				return err
+			}
+			v.ContextGraphStatus = ContextGraphStatus(ev)
+			return nil
+		case schemas.CentralizationRuleSummary_CreatedRegion:
+			v.CreatedRegion = new(string)
+			return d.ReadString(schemas.CentralizationRuleSummary_CreatedRegion, v.CreatedRegion)
+		case schemas.CentralizationRuleSummary_CreatedTimeStamp:
+			v.CreatedTimeStamp = new(int64)
+			return d.ReadInt64(schemas.CentralizationRuleSummary_CreatedTimeStamp, v.CreatedTimeStamp)
+		case schemas.CentralizationRuleSummary_CreatorAccountId:
+			v.CreatorAccountId = new(string)
+			return d.ReadString(schemas.CentralizationRuleSummary_CreatorAccountId, v.CreatorAccountId)
+		case schemas.CentralizationRuleSummary_DestinationAccountId:
+			v.DestinationAccountId = new(string)
+			return d.ReadString(schemas.CentralizationRuleSummary_DestinationAccountId, v.DestinationAccountId)
+		case schemas.CentralizationRuleSummary_DestinationRegion:
+			v.DestinationRegion = new(string)
+			return d.ReadString(schemas.CentralizationRuleSummary_DestinationRegion, v.DestinationRegion)
+		case schemas.CentralizationRuleSummary_FailureReason:
+			var ev string
+			if err := d.ReadString(schemas.CentralizationRuleSummary_FailureReason, &ev); err != nil {
+				return err
+			}
+			v.FailureReason = CentralizationFailureReason(ev)
+			return nil
+		case schemas.CentralizationRuleSummary_LastUpdateTimeStamp:
+			v.LastUpdateTimeStamp = new(int64)
+			return d.ReadInt64(schemas.CentralizationRuleSummary_LastUpdateTimeStamp, v.LastUpdateTimeStamp)
+		case schemas.CentralizationRuleSummary_RuleArn:
+			v.RuleArn = new(string)
+			return d.ReadString(schemas.CentralizationRuleSummary_RuleArn, v.RuleArn)
+		case schemas.CentralizationRuleSummary_RuleHealth:
+			var ev string
+			if err := d.ReadString(schemas.CentralizationRuleSummary_RuleHealth, &ev); err != nil {
+				return err
+			}
+			v.RuleHealth = RuleHealth(ev)
+			return nil
+		case schemas.CentralizationRuleSummary_RuleName:
+			v.RuleName = new(string)
+			return d.ReadString(schemas.CentralizationRuleSummary_RuleName, v.RuleName)
+		case schemas.CentralizationRuleSummary_TagPropagationFailureReason:
+			var ev string
+			if err := d.ReadString(schemas.CentralizationRuleSummary_TagPropagationFailureReason, &ev); err != nil {
+				return err
+			}
+			v.TagPropagationFailureReason = TagPropagationFailureReason(ev)
+			return nil
+		case schemas.CentralizationRuleSummary_TagPropagationStatus:
+			var ev string
+			if err := d.ReadString(schemas.CentralizationRuleSummary_TagPropagationStatus, &ev); err != nil {
+				return err
+			}
+			v.TagPropagationStatus = TagPropagationStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Parameters specific to Amazon Web Services CloudTrail telemetry configuration.
 type CloudtrailParameters struct {
 
@@ -192,6 +1944,27 @@ type CloudtrailParameters struct {
 	AdvancedEventSelectors []AdvancedEventSelector
 
 	noSmithyDocumentSerde
+}
+
+func (v *CloudtrailParameters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CloudtrailParameters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CloudtrailParameters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AdvancedEventSelectors != nil {
+		serializeAdvancedEventSelectors(s, schemas.CloudtrailParameters_AdvancedEventSelectors, v.AdvancedEventSelectors)
+	}
+}
+func (v *CloudtrailParameters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CloudtrailParameters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CloudtrailParameters_AdvancedEventSelectors:
+			return deserializeAdvancedEventSelectors(d, schemas.CloudtrailParameters_AdvancedEventSelectors, &v.AdvancedEventSelectors)
+		}
+		return nil
+	})
 }
 
 // A single condition that can match based on WAF rule action or label name.
@@ -205,6 +1978,38 @@ type Condition struct {
 	LabelNameCondition *LabelNameCondition
 
 	noSmithyDocumentSerde
+}
+
+func (v *Condition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Condition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Condition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ActionCondition != nil {
+		s.WriteStruct(schemas.Condition_ActionCondition)
+		v.ActionCondition.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LabelNameCondition != nil {
+		s.WriteStruct(schemas.Condition_LabelNameCondition)
+		v.LabelNameCondition.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *Condition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Condition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Condition_ActionCondition:
+			v.ActionCondition = &ActionCondition{}
+			return v.ActionCondition.Deserialize(d)
+		case schemas.Condition_LabelNameCondition:
+			v.LabelNameCondition = &LabelNameCondition{}
+			return v.LabelNameCondition.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 // Provides a summary of pipeline configuration components including sources,
@@ -227,6 +2032,278 @@ type ConfigurationSummary struct {
 	Sources []Source
 
 	noSmithyDocumentSerde
+}
+
+func (v *ConfigurationSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConfigurationSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConfigurationSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DataSources != nil {
+		serializeDataSources(s, schemas.ConfigurationSummary_DataSources, v.DataSources)
+	}
+	if v.ProcessorCount != nil {
+		s.WriteInt32(schemas.ConfigurationSummary_ProcessorCount, *v.ProcessorCount)
+	}
+	if v.Processors != nil {
+		serializeProcessors(s, schemas.ConfigurationSummary_Processors, v.Processors)
+	}
+	if v.Sinks != nil {
+		serializeSinks(s, schemas.ConfigurationSummary_Sinks, v.Sinks)
+	}
+	if v.Sources != nil {
+		serializeSources(s, schemas.ConfigurationSummary_Sources, v.Sources)
+	}
+}
+func (v *ConfigurationSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConfigurationSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConfigurationSummary_DataSources:
+			return deserializeDataSources(d, schemas.ConfigurationSummary_DataSources, &v.DataSources)
+		case schemas.ConfigurationSummary_ProcessorCount:
+			v.ProcessorCount = new(int32)
+			return d.ReadInt32(schemas.ConfigurationSummary_ProcessorCount, v.ProcessorCount)
+		case schemas.ConfigurationSummary_Processors:
+			return deserializeProcessors(d, schemas.ConfigurationSummary_Processors, &v.Processors)
+		case schemas.ConfigurationSummary_Sinks:
+			return deserializeSinks(d, schemas.ConfigurationSummary_Sinks, &v.Sinks)
+		case schemas.ConfigurationSummary_Sources:
+			return deserializeSources(d, schemas.ConfigurationSummary_Sources, &v.Sources)
+		}
+		return nil
+	})
+}
+
+// A connector to a third-party cloud provider.
+type Connector struct {
+
+	// The Amazon Resource Name (ARN) of the connector.
+	//
+	// This member is required.
+	Arn *string
+
+	// The configuration for connecting to the third-party cloud provider.
+	//
+	// This member is required.
+	ConnectorConfiguration ConnectorConfiguration
+
+	// The cloud provider that the connector connects to.
+	//
+	// This member is required.
+	Provider ConnectorProvider
+
+	// The Amazon Resource Name (ARN) of the Amazon Web Services Identity and Access
+	// Management (IAM) role that CloudWatch assumes to obtain credentials for the
+	// third-party cloud provider.
+	//
+	// This member is required.
+	RoleArn *string
+
+	// The time when the connector was created, in milliseconds since the Unix epoch.
+	CreatedTimeStamp *int64
+
+	// The name of the connector.
+	Name *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *Connector) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Connector)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Connector) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.Connector_Arn, *v.Arn)
+	}
+	if v.ConnectorConfiguration != nil {
+		serializeConnectorConfiguration(s, schemas.Connector_ConnectorConfiguration, v.ConnectorConfiguration)
+	}
+	if v.CreatedTimeStamp != nil {
+		s.WriteInt64(schemas.Connector_CreatedTimeStamp, *v.CreatedTimeStamp)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.Connector_Name, *v.Name)
+	}
+	if v.Provider != "" {
+		s.WriteString(schemas.Connector_Provider, string(v.Provider))
+	}
+	if v.RoleArn != nil {
+		s.WriteString(schemas.Connector_RoleArn, *v.RoleArn)
+	}
+}
+func (v *Connector) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Connector, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Connector_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.Connector_Arn, v.Arn)
+		case schemas.Connector_ConnectorConfiguration:
+			return deserializeConnectorConfiguration(d, schemas.Connector_ConnectorConfiguration, &v.ConnectorConfiguration)
+		case schemas.Connector_CreatedTimeStamp:
+			v.CreatedTimeStamp = new(int64)
+			return d.ReadInt64(schemas.Connector_CreatedTimeStamp, v.CreatedTimeStamp)
+		case schemas.Connector_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.Connector_Name, v.Name)
+		case schemas.Connector_Provider:
+			var ev string
+			if err := d.ReadString(schemas.Connector_Provider, &ev); err != nil {
+				return err
+			}
+			v.Provider = ConnectorProvider(ev)
+			return nil
+		case schemas.Connector_RoleArn:
+			v.RoleArn = new(string)
+			return d.ReadString(schemas.Connector_RoleArn, v.RoleArn)
+		}
+		return nil
+	})
+}
+
+// The configuration for connecting to a third-party cloud provider. Specify one
+// provider.
+//
+// The following types satisfy this interface:
+//
+//	ConnectorConfigurationMemberAzure
+type ConnectorConfiguration interface {
+	isConnectorConfiguration()
+}
+
+// The configuration of a connector to Microsoft Azure.
+type ConnectorConfigurationMemberAzure struct {
+	Value AzureConnectorConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*ConnectorConfigurationMemberAzure) isConnectorConfiguration() {}
+func (v *ConnectorConfigurationMemberAzure) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConnectorConfiguration_Azure)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ConnectorConfigurationMemberAzure) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// What to list in a cloud provider. Specify one provider.
+//
+// The following types satisfy this interface:
+//
+//	ConnectorQueryMemberAzure
+type ConnectorQuery interface {
+	isConnectorQuery()
+}
+
+// The type of Azure resource to list.
+type ConnectorQueryMemberAzure struct {
+	Value AzureConnectorQuery
+
+	noSmithyDocumentSerde
+}
+
+func (*ConnectorQueryMemberAzure) isConnectorQuery() {}
+func (v *ConnectorQueryMemberAzure) Serialize(s smithy.ShapeSerializer) {
+	serializeAzureConnectorQuery(s, schemas.ConnectorQuery_Azure, v.Value)
+}
+func (v *ConnectorQueryMemberAzure) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeAzureConnectorQuery(d, schemas.ConnectorQuery_Azure, &v.Value)
+}
+
+// The results of a query. The populated member matches the member of the query.
+//
+// The following types satisfy this interface:
+//
+//	ConnectorQueryResultsMemberAzure
+type ConnectorQueryResults interface {
+	isConnectorQueryResults()
+}
+
+// The results of an Azure discovery query.
+type ConnectorQueryResultsMemberAzure struct {
+	Value AzureConnectorQueryResults
+
+	noSmithyDocumentSerde
+}
+
+func (*ConnectorQueryResultsMemberAzure) isConnectorQueryResults() {}
+func (v *ConnectorQueryResultsMemberAzure) Serialize(s smithy.ShapeSerializer) {
+	serializeAzureConnectorQueryResults(s, schemas.ConnectorQueryResults_Azure, v.Value)
+}
+func (v *ConnectorQueryResultsMemberAzure) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeAzureConnectorQueryResults(d, schemas.ConnectorQueryResults_Azure, &v.Value)
+}
+
+// Summary information about a connector.
+type ConnectorSummary struct {
+
+	// The Amazon Resource Name (ARN) of the connector.
+	//
+	// This member is required.
+	Arn *string
+
+	// The cloud provider that the connector connects to.
+	//
+	// This member is required.
+	Provider ConnectorProvider
+
+	// The time when the connector was created, in milliseconds since the Unix epoch.
+	CreatedTimeStamp *int64
+
+	// The name of the connector.
+	Name *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ConnectorSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConnectorSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ConnectorSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.ConnectorSummary_Arn, *v.Arn)
+	}
+	if v.CreatedTimeStamp != nil {
+		s.WriteInt64(schemas.ConnectorSummary_CreatedTimeStamp, *v.CreatedTimeStamp)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ConnectorSummary_Name, *v.Name)
+	}
+	if v.Provider != "" {
+		s.WriteString(schemas.ConnectorSummary_Provider, string(v.Provider))
+	}
+}
+func (v *ConnectorSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ConnectorSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ConnectorSummary_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.ConnectorSummary_Arn, v.Arn)
+		case schemas.ConnectorSummary_CreatedTimeStamp:
+			v.CreatedTimeStamp = new(int64)
+			return d.ReadInt64(schemas.ConnectorSummary_CreatedTimeStamp, v.CreatedTimeStamp)
+		case schemas.ConnectorSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ConnectorSummary_Name, v.Name)
+		case schemas.ConnectorSummary_Provider:
+			var ev string
+			if err := d.ReadString(schemas.ConnectorSummary_Provider, &ev); err != nil {
+				return err
+			}
+			v.Provider = ConnectorProvider(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Contains summary information about a dataset integration, including its ARN,
@@ -252,6 +2329,46 @@ type DatasetIntegrationSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DatasetIntegrationSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DatasetIntegrationSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DatasetIntegrationSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.DatasetIntegrationSummary_Arn, *v.Arn)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.DatasetIntegrationSummary_CreatedAt, *v.CreatedAt)
+	}
+	if v.RoleArn != nil {
+		s.WriteString(schemas.DatasetIntegrationSummary_RoleArn, *v.RoleArn)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.DatasetIntegrationSummary_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *DatasetIntegrationSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DatasetIntegrationSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DatasetIntegrationSummary_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.DatasetIntegrationSummary_Arn, v.Arn)
+		case schemas.DatasetIntegrationSummary_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.DatasetIntegrationSummary_CreatedAt, v.CreatedAt)
+		case schemas.DatasetIntegrationSummary_RoleArn:
+			v.RoleArn = new(string)
+			return d.ReadString(schemas.DatasetIntegrationSummary_RoleArn, v.RoleArn)
+		case schemas.DatasetIntegrationSummary_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.DatasetIntegrationSummary_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
 // Information about a data source associated with the telemetry pipeline. For
 // CloudWatch Logs sources, this includes both a name and type extracted from the
 // log event metadata. For third-party sources (such as S3), this includes only a
@@ -272,6 +2389,34 @@ type DataSource struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DataSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DataSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DataSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.DataSource_Name, *v.Name)
+	}
+	if v.Type != nil {
+		s.WriteString(schemas.DataSource_Type, *v.Type)
+	}
+}
+func (v *DataSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DataSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DataSource_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.DataSource_Name, v.Name)
+		case schemas.DataSource_Type:
+			v.Type = new(string)
+			return d.ReadString(schemas.DataSource_Type, v.Type)
+		}
+		return nil
+	})
+}
+
 // Configuration for centralization destination log groups, including encryption
 // and backup settings.
 type DestinationLogsConfiguration struct {
@@ -279,6 +2424,22 @@ type DestinationLogsConfiguration struct {
 	// Configuration defining the backup region and an optional KMS key for the backup
 	// destination.
 	BackupConfiguration *LogsBackupConfiguration
+
+	// Specifies whether this centralization rule enables deletion protection on the
+	// destination log groups that it creates. If you don't specify this setting, the
+	// rule doesn't enable deletion protection on the log groups that it creates. If
+	// you specify a backup Region in BackupConfiguration , the setting also applies to
+	// the log groups that the rule creates in the backup Region.
+	//
+	// When you set this to ENABLED , the rule enables deletion protection only on log
+	// groups that it creates after you enable the setting. It does not add deletion
+	// protection to log groups the rule created before you enabled the setting.
+	//
+	// If you remove this setting from the rule or delete the rule, deletion
+	// protection stays enabled on log groups that already have it. To delete one of
+	// these log groups, first disable deletion protection on the log group in the
+	// destination account.
+	LogGroupDeletionProtection DeletionProtection
 
 	// Configuration that specifies a naming pattern for destination log groups
 	// created during centralization. The pattern supports static text and dynamic
@@ -296,6 +2457,64 @@ type DestinationLogsConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DestinationLogsConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DestinationLogsConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DestinationLogsConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BackupConfiguration != nil {
+		s.WriteStruct(schemas.DestinationLogsConfiguration_BackupConfiguration)
+		v.BackupConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LogGroupDeletionProtection != "" {
+		s.WriteString(schemas.DestinationLogsConfiguration_LogGroupDeletionProtection, string(v.LogGroupDeletionProtection))
+	}
+	if v.LogGroupNameConfiguration != nil {
+		s.WriteStruct(schemas.DestinationLogsConfiguration_LogGroupNameConfiguration)
+		v.LogGroupNameConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LogsEncryptionConfiguration != nil {
+		s.WriteStruct(schemas.DestinationLogsConfiguration_LogsEncryptionConfiguration)
+		v.LogsEncryptionConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TagPropagationConfiguration != nil {
+		s.WriteStruct(schemas.DestinationLogsConfiguration_TagPropagationConfiguration)
+		v.TagPropagationConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DestinationLogsConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DestinationLogsConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DestinationLogsConfiguration_BackupConfiguration:
+			v.BackupConfiguration = &LogsBackupConfiguration{}
+			return v.BackupConfiguration.Deserialize(d)
+		case schemas.DestinationLogsConfiguration_LogGroupDeletionProtection:
+			var ev string
+			if err := d.ReadString(schemas.DestinationLogsConfiguration_LogGroupDeletionProtection, &ev); err != nil {
+				return err
+			}
+			v.LogGroupDeletionProtection = DeletionProtection(ev)
+			return nil
+		case schemas.DestinationLogsConfiguration_LogGroupNameConfiguration:
+			v.LogGroupNameConfiguration = &LogGroupNameConfiguration{}
+			return v.LogGroupNameConfiguration.Deserialize(d)
+		case schemas.DestinationLogsConfiguration_LogsEncryptionConfiguration:
+			v.LogsEncryptionConfiguration = &LogsEncryptionConfiguration{}
+			return v.LogsEncryptionConfiguration.Deserialize(d)
+		case schemas.DestinationLogsConfiguration_TagPropagationConfiguration:
+			v.TagPropagationConfiguration = &TagPropagationConfiguration{}
+			return v.TagPropagationConfiguration.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Configuration for centralization destination metrics, including backup settings.
 type DestinationMetricsConfiguration struct {
 
@@ -303,6 +2522,65 @@ type DestinationMetricsConfiguration struct {
 	BackupConfiguration *MetricsBackupConfiguration
 
 	noSmithyDocumentSerde
+}
+
+func (v *DestinationMetricsConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DestinationMetricsConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DestinationMetricsConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BackupConfiguration != nil {
+		s.WriteStruct(schemas.DestinationMetricsConfiguration_BackupConfiguration)
+		v.BackupConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DestinationMetricsConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DestinationMetricsConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DestinationMetricsConfiguration_BackupConfiguration:
+			v.BackupConfiguration = &MetricsBackupConfiguration{}
+			return v.BackupConfiguration.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Configuration for centralization destination profiles, including backup
+// settings.
+type DestinationProfilesConfiguration struct {
+
+	// Configuration that defines the backup Region for the profiles backup
+	// destination.
+	BackupConfiguration *ProfilesBackupConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (v *DestinationProfilesConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DestinationProfilesConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DestinationProfilesConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BackupConfiguration != nil {
+		s.WriteStruct(schemas.DestinationProfilesConfiguration_BackupConfiguration)
+		v.BackupConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DestinationProfilesConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DestinationProfilesConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DestinationProfilesConfiguration_BackupConfiguration:
+			v.BackupConfiguration = &ProfilesBackupConfiguration{}
+			return v.BackupConfiguration.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 //	Configuration parameters for ELB load balancer logging, including output
@@ -320,6 +2598,38 @@ type ELBLoadBalancerLoggingParameters struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ELBLoadBalancerLoggingParameters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ELBLoadBalancerLoggingParameters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ELBLoadBalancerLoggingParameters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FieldDelimiter != nil {
+		s.WriteString(schemas.ELBLoadBalancerLoggingParameters_FieldDelimiter, *v.FieldDelimiter)
+	}
+	if v.OutputFormat != "" {
+		s.WriteString(schemas.ELBLoadBalancerLoggingParameters_OutputFormat, string(v.OutputFormat))
+	}
+}
+func (v *ELBLoadBalancerLoggingParameters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ELBLoadBalancerLoggingParameters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ELBLoadBalancerLoggingParameters_FieldDelimiter:
+			v.FieldDelimiter = new(string)
+			return d.ReadString(schemas.ELBLoadBalancerLoggingParameters_FieldDelimiter, v.FieldDelimiter)
+		case schemas.ELBLoadBalancerLoggingParameters_OutputFormat:
+			var ev string
+			if err := d.ReadString(schemas.ELBLoadBalancerLoggingParameters_OutputFormat, &ev); err != nil {
+				return err
+			}
+			v.OutputFormat = OutputFormat(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Defines the encryption configuration for S3 Table integrations, including the
 // encryption algorithm and KMS key settings.
 type Encryption struct {
@@ -335,6 +2645,38 @@ type Encryption struct {
 	KmsKeyArn *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *Encryption) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Encryption)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Encryption) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.KmsKeyArn != nil {
+		s.WriteString(schemas.Encryption_KmsKeyArn, *v.KmsKeyArn)
+	}
+	if v.SseAlgorithm != "" {
+		s.WriteString(schemas.Encryption_SseAlgorithm, string(v.SseAlgorithm))
+	}
+}
+func (v *Encryption) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Encryption, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Encryption_KmsKeyArn:
+			v.KmsKeyArn = new(string)
+			return d.ReadString(schemas.Encryption_KmsKeyArn, v.KmsKeyArn)
+		case schemas.Encryption_SseAlgorithm:
+			var ev string
+			if err := d.ReadString(schemas.Encryption_SseAlgorithm, &ev); err != nil {
+				return err
+			}
+			v.SseAlgorithm = SSEAlgorithm(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 //	Specifies a field in the request to redact from WAF logs, such as headers,
@@ -357,6 +2699,48 @@ type FieldToMatch struct {
 	noSmithyDocumentSerde
 }
 
+func (v *FieldToMatch) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FieldToMatch)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FieldToMatch) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Method != nil {
+		s.WriteString(schemas.FieldToMatch_Method, *v.Method)
+	}
+	if v.QueryString != nil {
+		s.WriteString(schemas.FieldToMatch_QueryString, *v.QueryString)
+	}
+	if v.SingleHeader != nil {
+		s.WriteStruct(schemas.FieldToMatch_SingleHeader)
+		v.SingleHeader.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.UriPath != nil {
+		s.WriteString(schemas.FieldToMatch_UriPath, *v.UriPath)
+	}
+}
+func (v *FieldToMatch) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FieldToMatch, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FieldToMatch_Method:
+			v.Method = new(string)
+			return d.ReadString(schemas.FieldToMatch_Method, v.Method)
+		case schemas.FieldToMatch_QueryString:
+			v.QueryString = new(string)
+			return d.ReadString(schemas.FieldToMatch_QueryString, v.QueryString)
+		case schemas.FieldToMatch_SingleHeader:
+			v.SingleHeader = &SingleHeader{}
+			return v.SingleHeader.Deserialize(d)
+		case schemas.FieldToMatch_UriPath:
+			v.UriPath = new(string)
+			return d.ReadString(schemas.FieldToMatch_UriPath, v.UriPath)
+		}
+		return nil
+	})
+}
+
 //	A single filter condition that specifies behavior, requirement, and matching
 //
 // conditions for WAF log records.
@@ -375,6 +2759,47 @@ type Filter struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Filter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Filter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Filter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Behavior != "" {
+		s.WriteString(schemas.Filter_Behavior, string(v.Behavior))
+	}
+	if v.Conditions != nil {
+		serializeConditions(s, schemas.Filter_Conditions, v.Conditions)
+	}
+	if v.Requirement != "" {
+		s.WriteString(schemas.Filter_Requirement, string(v.Requirement))
+	}
+}
+func (v *Filter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Filter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Filter_Behavior:
+			var ev string
+			if err := d.ReadString(schemas.Filter_Behavior, &ev); err != nil {
+				return err
+			}
+			v.Behavior = FilterBehavior(ev)
+			return nil
+		case schemas.Filter_Conditions:
+			return deserializeConditions(d, schemas.Filter_Conditions, &v.Conditions)
+		case schemas.Filter_Requirement:
+			var ev string
+			if err := d.ReadString(schemas.Filter_Requirement, &ev); err != nil {
+				return err
+			}
+			v.Requirement = FilterRequirement(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Contains summary information about an S3 Table integration for listing
 // operations.
 type IntegrationSummary struct {
@@ -388,27 +2813,104 @@ type IntegrationSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *IntegrationSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IntegrationSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IntegrationSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.IntegrationSummary_Arn, *v.Arn)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.IntegrationSummary_Status, string(v.Status))
+	}
+}
+func (v *IntegrationSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IntegrationSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IntegrationSummary_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.IntegrationSummary_Arn, v.Arn)
+		case schemas.IntegrationSummary_Status:
+			var ev string
+			if err := d.ReadString(schemas.IntegrationSummary_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = IntegrationStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 //	Condition that matches based on WAF rule labels, with label names limited to
 //
 // 1024 characters.
 type LabelNameCondition struct {
 
 	//  The label name to match, supporting alphanumeric characters, underscores,
-	// hyphens, and colons.
+	// hyphens, colons, and periods.
 	LabelName *string
 
 	noSmithyDocumentSerde
 }
 
+func (v *LabelNameCondition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LabelNameCondition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LabelNameCondition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LabelName != nil {
+		s.WriteString(schemas.LabelNameCondition_LabelName, *v.LabelName)
+	}
+}
+func (v *LabelNameCondition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LabelNameCondition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LabelNameCondition_LabelName:
+			v.LabelName = new(string)
+			return d.ReadString(schemas.LabelNameCondition_LabelName, v.LabelName)
+		}
+		return nil
+	})
+}
+
 // The configuration parameters for log delivery, including logType settings.
 // Applies to resource types that support configurable log delivery, such as Amazon
-// Bedrock Knowledge Bases and Elastic Load Balancing Application Load Balancers.
+// Bedrock Knowledge Bases, Amazon Bedrock AgentCore payment managers, Amazon Web
+// Services Network Firewall firewalls, Amazon Web Services Config configuration
+// recorders, and Elastic Load Balancing Application Load Balancers.
 type LogDeliveryParameters struct {
 
 	// The types of logs to collect from the resource.
 	LogTypes []LogType
 
 	noSmithyDocumentSerde
+}
+
+func (v *LogDeliveryParameters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LogDeliveryParameters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LogDeliveryParameters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LogTypes != nil {
+		serializeLogTypes(s, schemas.LogDeliveryParameters_LogTypes, v.LogTypes)
+	}
+}
+func (v *LogDeliveryParameters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LogDeliveryParameters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LogDeliveryParameters_LogTypes:
+			return deserializeLogTypes(d, schemas.LogDeliveryParameters_LogTypes, &v.LogTypes)
+		}
+		return nil
+	})
 }
 
 //	Configuration that determines which WAF log records to keep or drop based on
@@ -424,6 +2926,37 @@ type LoggingFilter struct {
 	Filters []Filter
 
 	noSmithyDocumentSerde
+}
+
+func (v *LoggingFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LoggingFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LoggingFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DefaultBehavior != "" {
+		s.WriteString(schemas.LoggingFilter_DefaultBehavior, string(v.DefaultBehavior))
+	}
+	if v.Filters != nil {
+		serializeFilters(s, schemas.LoggingFilter_Filters, v.Filters)
+	}
+}
+func (v *LoggingFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LoggingFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LoggingFilter_DefaultBehavior:
+			var ev string
+			if err := d.ReadString(schemas.LoggingFilter_DefaultBehavior, &ev); err != nil {
+				return err
+			}
+			v.DefaultBehavior = FilterBehavior(ev)
+			return nil
+		case schemas.LoggingFilter_Filters:
+			return deserializeFilters(d, schemas.LoggingFilter_Filters, &v.Filters)
+		}
+		return nil
+	})
 }
 
 // Configuration that specifies a naming pattern for destination log groups
@@ -461,6 +2994,28 @@ type LogGroupNameConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *LogGroupNameConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LogGroupNameConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LogGroupNameConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LogGroupNamePattern != nil {
+		s.WriteString(schemas.LogGroupNameConfiguration_LogGroupNamePattern, *v.LogGroupNamePattern)
+	}
+}
+func (v *LogGroupNameConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LogGroupNameConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LogGroupNameConfiguration_LogGroupNamePattern:
+			v.LogGroupNamePattern = new(string)
+			return d.ReadString(schemas.LogGroupNameConfiguration_LogGroupNamePattern, v.LogGroupNamePattern)
+		}
+		return nil
+	})
+}
+
 // Configuration for backing up centralized log data to a secondary region.
 type LogsBackupConfiguration struct {
 
@@ -475,6 +3030,34 @@ type LogsBackupConfiguration struct {
 	KmsKeyArn *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *LogsBackupConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LogsBackupConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LogsBackupConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.KmsKeyArn != nil {
+		s.WriteString(schemas.LogsBackupConfiguration_KmsKeyArn, *v.KmsKeyArn)
+	}
+	if v.Region != nil {
+		s.WriteString(schemas.LogsBackupConfiguration_Region, *v.Region)
+	}
+}
+func (v *LogsBackupConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LogsBackupConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LogsBackupConfiguration_KmsKeyArn:
+			v.KmsKeyArn = new(string)
+			return d.ReadString(schemas.LogsBackupConfiguration_KmsKeyArn, v.KmsKeyArn)
+		case schemas.LogsBackupConfiguration_Region:
+			v.Region = new(string)
+			return d.ReadString(schemas.LogsBackupConfiguration_Region, v.Region)
+		}
+		return nil
+	})
 }
 
 // Configuration for encrypting centralized destination log groups. By default,
@@ -520,6 +3103,58 @@ type LogsEncryptionConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *LogsEncryptionConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LogsEncryptionConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LogsEncryptionConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EncryptionConflictResolutionStrategy != "" {
+		s.WriteString(schemas.LogsEncryptionConfiguration_EncryptionConflictResolutionStrategy, string(v.EncryptionConflictResolutionStrategy))
+	}
+	if v.EncryptionScope != "" {
+		s.WriteString(schemas.LogsEncryptionConfiguration_EncryptionScope, string(v.EncryptionScope))
+	}
+	if v.EncryptionStrategy != "" {
+		s.WriteString(schemas.LogsEncryptionConfiguration_EncryptionStrategy, string(v.EncryptionStrategy))
+	}
+	if v.KmsKeyArn != nil {
+		s.WriteString(schemas.LogsEncryptionConfiguration_KmsKeyArn, *v.KmsKeyArn)
+	}
+}
+func (v *LogsEncryptionConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LogsEncryptionConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LogsEncryptionConfiguration_EncryptionConflictResolutionStrategy:
+			var ev string
+			if err := d.ReadString(schemas.LogsEncryptionConfiguration_EncryptionConflictResolutionStrategy, &ev); err != nil {
+				return err
+			}
+			v.EncryptionConflictResolutionStrategy = EncryptionConflictResolutionStrategy(ev)
+			return nil
+		case schemas.LogsEncryptionConfiguration_EncryptionScope:
+			var ev string
+			if err := d.ReadString(schemas.LogsEncryptionConfiguration_EncryptionScope, &ev); err != nil {
+				return err
+			}
+			v.EncryptionScope = EncryptionScope(ev)
+			return nil
+		case schemas.LogsEncryptionConfiguration_EncryptionStrategy:
+			var ev string
+			if err := d.ReadString(schemas.LogsEncryptionConfiguration_EncryptionStrategy, &ev); err != nil {
+				return err
+			}
+			v.EncryptionStrategy = EncryptionStrategy(ev)
+			return nil
+		case schemas.LogsEncryptionConfiguration_KmsKeyArn:
+			v.KmsKeyArn = new(string)
+			return d.ReadString(schemas.LogsEncryptionConfiguration_KmsKeyArn, v.KmsKeyArn)
+		}
+		return nil
+	})
+}
+
 // Configuration for backing up centralized metrics data to a secondary region.
 type MetricsBackupConfiguration struct {
 
@@ -532,6 +3167,28 @@ type MetricsBackupConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *MetricsBackupConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MetricsBackupConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MetricsBackupConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Region != nil {
+		s.WriteString(schemas.MetricsBackupConfiguration_Region, *v.Region)
+	}
+}
+func (v *MetricsBackupConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MetricsBackupConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MetricsBackupConfiguration_Region:
+			v.Region = new(string)
+			return d.ReadString(schemas.MetricsBackupConfiguration_Region, v.Region)
+		}
+		return nil
+	})
+}
+
 //	Configuration parameters for Amazon MSK cluster monitoring, including enhanced
 //
 // monitoring level settings.
@@ -541,6 +3198,32 @@ type MskMonitoringParameters struct {
 	EnhancedMonitoring MskEnhancedMonitoringLevel
 
 	noSmithyDocumentSerde
+}
+
+func (v *MskMonitoringParameters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MskMonitoringParameters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MskMonitoringParameters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EnhancedMonitoring != "" {
+		s.WriteString(schemas.MskMonitoringParameters_EnhancedMonitoring, string(v.EnhancedMonitoring))
+	}
+}
+func (v *MskMonitoringParameters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MskMonitoringParameters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MskMonitoringParameters_EnhancedMonitoring:
+			var ev string
+			if err := d.ReadString(schemas.MskMonitoringParameters_EnhancedMonitoring, &ev); err != nil {
+				return err
+			}
+			v.EnhancedMonitoring = MskEnhancedMonitoringLevel(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Contains the output from pipeline test operations, including processed records
@@ -556,6 +3239,38 @@ type PipelineOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *PipelineOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PipelineOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PipelineOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Error != nil {
+		s.WriteStruct(schemas.PipelineOutput_Error)
+		v.Error.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Record != nil {
+		s.WriteStruct(schemas.PipelineOutput_Record)
+		v.Record.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *PipelineOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PipelineOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PipelineOutput_Error:
+			v.Error = &PipelineOutputError{}
+			return v.Error.Deserialize(d)
+		case schemas.PipelineOutput_Record:
+			v.Record = &Record{}
+			return v.Record.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Contains detailed error information from pipeline test operations, providing
 // structured error responses for better debugging and troubleshooting
 // capabilities.
@@ -566,6 +3281,62 @@ type PipelineOutputError struct {
 	Message *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *PipelineOutputError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PipelineOutputError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PipelineOutputError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.PipelineOutputError_Message, *v.Message)
+	}
+}
+func (v *PipelineOutputError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PipelineOutputError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PipelineOutputError_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.PipelineOutputError_Message, v.Message)
+		}
+		return nil
+	})
+}
+
+// Configuration for backing up centralized profiles data to a secondary Region.
+type ProfilesBackupConfiguration struct {
+
+	// The backup Region for profiles, within the primary destination account, to
+	// which the service centralizes profiles data.
+	//
+	// This member is required.
+	Region *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ProfilesBackupConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProfilesBackupConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ProfilesBackupConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Region != nil {
+		s.WriteString(schemas.ProfilesBackupConfiguration_Region, *v.Region)
+	}
+}
+func (v *ProfilesBackupConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ProfilesBackupConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ProfilesBackupConfiguration_Region:
+			v.Region = new(string)
+			return d.ReadString(schemas.ProfilesBackupConfiguration_Region, v.Region)
+		}
+		return nil
+	})
 }
 
 // Represents a test record structure used for pipeline testing operations to
@@ -579,6 +3350,38 @@ type Record struct {
 	Type RecordFormat
 
 	noSmithyDocumentSerde
+}
+
+func (v *Record) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Record)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Record) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Data != nil {
+		s.WriteString(schemas.Record_Data, *v.Data)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.Record_Type, string(v.Type))
+	}
+}
+func (v *Record) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Record, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Record_Data:
+			v.Data = new(string)
+			return d.ReadString(schemas.Record_Data, v.Data)
+		case schemas.Record_Type:
+			var ev string
+			if err := d.ReadString(schemas.Record_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = RecordFormat(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 //	Represents the status of a multi-region operation in a specific Amazon Web
@@ -609,6 +3412,114 @@ type RegionStatus struct {
 	noSmithyDocumentSerde
 }
 
+func (v *RegionStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RegionStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RegionStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FailureReason != nil {
+		s.WriteString(schemas.RegionStatus_FailureReason, *v.FailureReason)
+	}
+	if v.Region != nil {
+		s.WriteString(schemas.RegionStatus_Region, *v.Region)
+	}
+	if v.RuleArn != nil {
+		s.WriteString(schemas.RegionStatus_RuleArn, *v.RuleArn)
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.RegionStatus_Status, *v.Status)
+	}
+}
+func (v *RegionStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RegionStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RegionStatus_FailureReason:
+			v.FailureReason = new(string)
+			return d.ReadString(schemas.RegionStatus_FailureReason, v.FailureReason)
+		case schemas.RegionStatus_Region:
+			v.Region = new(string)
+			return d.ReadString(schemas.RegionStatus_Region, v.Region)
+		case schemas.RegionStatus_RuleArn:
+			v.RuleArn = new(string)
+			return d.ReadString(schemas.RegionStatus_RuleArn, v.RuleArn)
+		case schemas.RegionStatus_Status:
+			v.Status = new(string)
+			return d.ReadString(schemas.RegionStatus_Status, v.Status)
+		}
+		return nil
+	})
+}
+
+// A setup artifact, which is one file in the requested format.
+type SetupArtifact struct {
+
+	// The content of the artifact.
+	//
+	// This member is required.
+	Content *string
+
+	// The suggested file name, for example main.bicep .
+	//
+	// This member is required.
+	FileName *string
+
+	// The format of the artifact.
+	//
+	// This member is required.
+	Format SetupFormat
+
+	// The content type of the artifact, for example text/plain .
+	ContentType *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SetupArtifact) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SetupArtifact)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SetupArtifact) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Content != nil {
+		s.WriteString(schemas.SetupArtifact_Content, *v.Content)
+	}
+	if v.ContentType != nil {
+		s.WriteString(schemas.SetupArtifact_ContentType, *v.ContentType)
+	}
+	if v.FileName != nil {
+		s.WriteString(schemas.SetupArtifact_FileName, *v.FileName)
+	}
+	if v.Format != "" {
+		s.WriteString(schemas.SetupArtifact_Format, string(v.Format))
+	}
+}
+func (v *SetupArtifact) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SetupArtifact, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SetupArtifact_Content:
+			v.Content = new(string)
+			return d.ReadString(schemas.SetupArtifact_Content, v.Content)
+		case schemas.SetupArtifact_ContentType:
+			v.ContentType = new(string)
+			return d.ReadString(schemas.SetupArtifact_ContentType, v.ContentType)
+		case schemas.SetupArtifact_FileName:
+			v.FileName = new(string)
+			return d.ReadString(schemas.SetupArtifact_FileName, v.FileName)
+		case schemas.SetupArtifact_Format:
+			var ev string
+			if err := d.ReadString(schemas.SetupArtifact_Format, &ev); err != nil {
+				return err
+			}
+			v.Format = SetupFormat(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 //	Structure containing a name field limited to 64 characters for header or query
 //
 // parameter identification.
@@ -618,6 +3529,28 @@ type SingleHeader struct {
 	Name *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *SingleHeader) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SingleHeader)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SingleHeader) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.SingleHeader_Name, *v.Name)
+	}
+}
+func (v *SingleHeader) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SingleHeader, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SingleHeader_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.SingleHeader_Name, v.Name)
+		}
+		return nil
+	})
 }
 
 // A list of source plugin types used in the pipeline configuration (such as
@@ -631,11 +3564,49 @@ type Source struct {
 	noSmithyDocumentSerde
 }
 
+func (v *Source) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Source)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Source) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Type != nil {
+		s.WriteString(schemas.Source_Type, *v.Type)
+	}
+}
+func (v *Source) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Source, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Source_Type:
+			v.Type = new(string)
+			return d.ReadString(schemas.Source_Type, v.Type)
+		}
+		return nil
+	})
+}
+
 // Configuration that enables centralization of the context graph for the selected
 // sources. Including this configuration in a rule's source opts the rule into
 // centralizing the context graph for the selected sources.
 type SourceContextGraphConfiguration struct {
 	noSmithyDocumentSerde
+}
+
+func (v *SourceContextGraphConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SourceContextGraphConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SourceContextGraphConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *SourceContextGraphConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SourceContextGraphConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
 }
 
 // Configuration for selecting and handling source log groups for centralization.
@@ -648,6 +3619,21 @@ type SourceLogsConfiguration struct {
 	//
 	// This member is required.
 	EncryptedLogGroupStrategy EncryptedLogGroupStrategy
+
+	// Specifies whether this centralization rule centralizes log events with data
+	// protection applied. If you don't specify this setting, or you set it to DISABLED
+	// , the rule centralizes the original log events, including any sensitive data
+	// that a data protection policy on the source log group masks.
+	//
+	// When you set this to ENABLED , the rule centralizes the same masked data that
+	// anyone in the source account without the logs:Unmask permission sees. The rule
+	// doesn't copy the original values to the destination, so you can't unmask them in
+	// the destination account. The rule centralizes log events from source log groups
+	// that don't have a data protection policy without changes.
+	//
+	// The setting applies only to log events that the rule centralizes after you
+	// enable it. It doesn't change log events that the rule already centralized.
+	CentralizeWithDataProtection CentralizeWithDataProtection
 
 	// The selection criteria that specifies which data sources to centralize. The
 	// selection criteria uses the same filter expression format as
@@ -663,6 +3649,54 @@ type SourceLogsConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SourceLogsConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SourceLogsConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SourceLogsConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CentralizeWithDataProtection != "" {
+		s.WriteString(schemas.SourceLogsConfiguration_CentralizeWithDataProtection, string(v.CentralizeWithDataProtection))
+	}
+	if v.DataSourceSelectionCriteria != nil {
+		s.WriteString(schemas.SourceLogsConfiguration_DataSourceSelectionCriteria, *v.DataSourceSelectionCriteria)
+	}
+	if v.EncryptedLogGroupStrategy != "" {
+		s.WriteString(schemas.SourceLogsConfiguration_EncryptedLogGroupStrategy, string(v.EncryptedLogGroupStrategy))
+	}
+	if v.LogGroupSelectionCriteria != nil {
+		s.WriteString(schemas.SourceLogsConfiguration_LogGroupSelectionCriteria, *v.LogGroupSelectionCriteria)
+	}
+}
+func (v *SourceLogsConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SourceLogsConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SourceLogsConfiguration_CentralizeWithDataProtection:
+			var ev string
+			if err := d.ReadString(schemas.SourceLogsConfiguration_CentralizeWithDataProtection, &ev); err != nil {
+				return err
+			}
+			v.CentralizeWithDataProtection = CentralizeWithDataProtection(ev)
+			return nil
+		case schemas.SourceLogsConfiguration_DataSourceSelectionCriteria:
+			v.DataSourceSelectionCriteria = new(string)
+			return d.ReadString(schemas.SourceLogsConfiguration_DataSourceSelectionCriteria, v.DataSourceSelectionCriteria)
+		case schemas.SourceLogsConfiguration_EncryptedLogGroupStrategy:
+			var ev string
+			if err := d.ReadString(schemas.SourceLogsConfiguration_EncryptedLogGroupStrategy, &ev); err != nil {
+				return err
+			}
+			v.EncryptedLogGroupStrategy = EncryptedLogGroupStrategy(ev)
+			return nil
+		case schemas.SourceLogsConfiguration_LogGroupSelectionCriteria:
+			v.LogGroupSelectionCriteria = new(string)
+			return d.ReadString(schemas.SourceLogsConfiguration_LogGroupSelectionCriteria, v.LogGroupSelectionCriteria)
+		}
+		return nil
+	})
+}
+
 // Configuration for selecting source metrics for centralization.
 type SourceMetricsConfiguration struct {
 
@@ -672,6 +3706,147 @@ type SourceMetricsConfiguration struct {
 	MetricsSelectionCriteria *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *SourceMetricsConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SourceMetricsConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SourceMetricsConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MetricsSelectionCriteria != nil {
+		s.WriteString(schemas.SourceMetricsConfiguration_MetricsSelectionCriteria, *v.MetricsSelectionCriteria)
+	}
+}
+func (v *SourceMetricsConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SourceMetricsConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SourceMetricsConfiguration_MetricsSelectionCriteria:
+			v.MetricsSelectionCriteria = new(string)
+			return d.ReadString(schemas.SourceMetricsConfiguration_MetricsSelectionCriteria, v.MetricsSelectionCriteria)
+		}
+		return nil
+	})
+}
+
+// Configuration for selecting source profiles for centralization.
+type SourceProfilesConfiguration struct {
+
+	// The filter expression that selects which source profiles to centralize.
+	ProfilesSelectionCriteria *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SourceProfilesConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SourceProfilesConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SourceProfilesConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ProfilesSelectionCriteria != nil {
+		s.WriteString(schemas.SourceProfilesConfiguration_ProfilesSelectionCriteria, *v.ProfilesSelectionCriteria)
+	}
+}
+func (v *SourceProfilesConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SourceProfilesConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SourceProfilesConfiguration_ProfilesSelectionCriteria:
+			v.ProfilesSelectionCriteria = new(string)
+			return d.ReadString(schemas.SourceProfilesConfiguration_ProfilesSelectionCriteria, v.ProfilesSelectionCriteria)
+		}
+		return nil
+	})
+}
+
+// A summary of source activation for an external-cloud telemetry pipeline, with
+// the number of active sources and the total number of discovered sources.
+type SourceProgress struct {
+
+	// The number of discovered sources that are active and sending telemetry to the
+	// pipeline.
+	Active *int32
+
+	// The total number of sources discovered for the pipeline.
+	Total *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *SourceProgress) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SourceProgress)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SourceProgress) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Active != nil {
+		s.WriteInt32(schemas.SourceProgress_Active, *v.Active)
+	}
+	if v.Total != nil {
+		s.WriteInt32(schemas.SourceProgress_Total, *v.Total)
+	}
+}
+func (v *SourceProgress) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SourceProgress, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SourceProgress_Active:
+			v.Active = new(int32)
+			return d.ReadInt32(schemas.SourceProgress_Active, v.Active)
+		case schemas.SourceProgress_Total:
+			v.Total = new(int32)
+			return d.ReadInt32(schemas.SourceProgress_Total, v.Total)
+		}
+		return nil
+	})
+}
+
+// A tag filter. A resource matches only if it has the tag. Filters for different
+// tag keys must all match; for one tag key, any of the values can match.
+type TagFilter struct {
+
+	// The tag key. Up to 512 characters. The characters < > % & \ ? / $ { } ' " `
+	// and control characters aren't allowed.
+	//
+	// This member is required.
+	Key *string
+
+	// The tag values to match. A resource matches if it has any of these values for
+	// the tag key.
+	//
+	// This member is required.
+	Values []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *TagFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TagFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TagFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.TagFilter_Key, *v.Key)
+	}
+	if v.Values != nil {
+		serializeTagFilterValues(s, schemas.TagFilter_Values, v.Values)
+	}
+}
+func (v *TagFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TagFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TagFilter_Key:
+			v.Key = new(string)
+			return d.ReadString(schemas.TagFilter_Key, v.Key)
+		case schemas.TagFilter_Values:
+			return deserializeTagFilterValues(d, schemas.TagFilter_Values, &v.Values)
+		}
+		return nil
+	})
 }
 
 // Specifies configuration for propagating resource tags from source log groups to
@@ -703,6 +3878,38 @@ type TagPropagationConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *TagPropagationConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TagPropagationConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TagPropagationConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationRoleArn != nil {
+		s.WriteString(schemas.TagPropagationConfiguration_DestinationRoleArn, *v.DestinationRoleArn)
+	}
+	if v.TagConflictResolutionStrategy != "" {
+		s.WriteString(schemas.TagPropagationConfiguration_TagConflictResolutionStrategy, string(v.TagConflictResolutionStrategy))
+	}
+}
+func (v *TagPropagationConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TagPropagationConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TagPropagationConfiguration_DestinationRoleArn:
+			v.DestinationRoleArn = new(string)
+			return d.ReadString(schemas.TagPropagationConfiguration_DestinationRoleArn, v.DestinationRoleArn)
+		case schemas.TagPropagationConfiguration_TagConflictResolutionStrategy:
+			var ev string
+			if err := d.ReadString(schemas.TagPropagationConfiguration_TagConflictResolutionStrategy, &ev); err != nil {
+				return err
+			}
+			v.TagConflictResolutionStrategy = TagConflictResolutionStrategy(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 //	A model representing the state of a resource within an account according to
 //
 // telemetry config.
@@ -729,7 +3936,7 @@ type TelemetryConfiguration struct {
 	ResourceType ResourceType
 
 	//  The configuration state for the resource, for example { Logs: NotApplicable;
-	// Metrics: Enabled; Traces: NotApplicable; } .
+	// Metrics: Enabled; Traces: NotApplicable; Insights: NotApplicable; } .
 	TelemetryConfigurationState map[string]TelemetryState
 
 	//  Specifies the type of telemetry source for a resource, such as EKS cluster
@@ -737,6 +3944,70 @@ type TelemetryConfiguration struct {
 	TelemetrySourceType TelemetrySourceType
 
 	noSmithyDocumentSerde
+}
+
+func (v *TelemetryConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TelemetryConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TelemetryConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountIdentifier != nil {
+		s.WriteString(schemas.TelemetryConfiguration_AccountIdentifier, *v.AccountIdentifier)
+	}
+	if v.LastUpdateTimeStamp != nil {
+		s.WriteInt64(schemas.TelemetryConfiguration_LastUpdateTimeStamp, *v.LastUpdateTimeStamp)
+	}
+	if v.ResourceIdentifier != nil {
+		s.WriteString(schemas.TelemetryConfiguration_ResourceIdentifier, *v.ResourceIdentifier)
+	}
+	if v.ResourceTags != nil {
+		serializeTagMapOutput(s, schemas.TelemetryConfiguration_ResourceTags, v.ResourceTags)
+	}
+	if v.ResourceType != "" {
+		s.WriteString(schemas.TelemetryConfiguration_ResourceType, string(v.ResourceType))
+	}
+	if v.TelemetryConfigurationState != nil {
+		serializeTelemetryConfigurationState(s, schemas.TelemetryConfiguration_TelemetryConfigurationState, v.TelemetryConfigurationState)
+	}
+	if v.TelemetrySourceType != "" {
+		s.WriteString(schemas.TelemetryConfiguration_TelemetrySourceType, string(v.TelemetrySourceType))
+	}
+}
+func (v *TelemetryConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TelemetryConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TelemetryConfiguration_AccountIdentifier:
+			v.AccountIdentifier = new(string)
+			return d.ReadString(schemas.TelemetryConfiguration_AccountIdentifier, v.AccountIdentifier)
+		case schemas.TelemetryConfiguration_LastUpdateTimeStamp:
+			v.LastUpdateTimeStamp = new(int64)
+			return d.ReadInt64(schemas.TelemetryConfiguration_LastUpdateTimeStamp, v.LastUpdateTimeStamp)
+		case schemas.TelemetryConfiguration_ResourceIdentifier:
+			v.ResourceIdentifier = new(string)
+			return d.ReadString(schemas.TelemetryConfiguration_ResourceIdentifier, v.ResourceIdentifier)
+		case schemas.TelemetryConfiguration_ResourceTags:
+			return deserializeTagMapOutput(d, schemas.TelemetryConfiguration_ResourceTags, &v.ResourceTags)
+		case schemas.TelemetryConfiguration_ResourceType:
+			var ev string
+			if err := d.ReadString(schemas.TelemetryConfiguration_ResourceType, &ev); err != nil {
+				return err
+			}
+			v.ResourceType = ResourceType(ev)
+			return nil
+		case schemas.TelemetryConfiguration_TelemetryConfigurationState:
+			return deserializeTelemetryConfigurationState(d, schemas.TelemetryConfiguration_TelemetryConfigurationState, &v.TelemetryConfigurationState)
+		case schemas.TelemetryConfiguration_TelemetrySourceType:
+			var ev string
+			if err := d.ReadString(schemas.TelemetryConfiguration_TelemetrySourceType, &ev); err != nil {
+				return err
+			}
+			v.TelemetrySourceType = TelemetrySourceType(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 //	Configuration specifying where and how telemetry data should be delivered for
@@ -765,8 +4036,10 @@ type TelemetryDestinationConfiguration struct {
 	KmsKeyArn *string
 
 	// The configuration parameters for log delivery when the resource type supports
-	// configurable log types, such as Amazon Bedrock Knowledge Bases or Elastic Load
-	// Balancing Application Load Balancers.
+	// configurable log types, such as Amazon Bedrock Knowledge Bases, Amazon Bedrock
+	// AgentCore payment managers, Amazon Web Services Network Firewall firewalls,
+	// Amazon Web Services Config configuration recorders, or Elastic Load Balancing
+	// Application Load Balancers.
 	LogDeliveryParameters *LogDeliveryParameters
 
 	//  Configuration parameters specific to MSK monitoring when MSK is the resource
@@ -787,6 +4060,196 @@ type TelemetryDestinationConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *TelemetryDestinationConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TelemetryDestinationConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TelemetryDestinationConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CloudtrailParameters != nil {
+		s.WriteStruct(schemas.TelemetryDestinationConfiguration_CloudtrailParameters)
+		v.CloudtrailParameters.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DestinationPattern != nil {
+		s.WriteString(schemas.TelemetryDestinationConfiguration_DestinationPattern, *v.DestinationPattern)
+	}
+	if v.DestinationType != "" {
+		s.WriteString(schemas.TelemetryDestinationConfiguration_DestinationType, string(v.DestinationType))
+	}
+	if v.ELBLoadBalancerLoggingParameters != nil {
+		s.WriteStruct(schemas.TelemetryDestinationConfiguration_ELBLoadBalancerLoggingParameters)
+		v.ELBLoadBalancerLoggingParameters.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.KmsKeyArn != nil {
+		s.WriteString(schemas.TelemetryDestinationConfiguration_KmsKeyArn, *v.KmsKeyArn)
+	}
+	if v.LogDeliveryParameters != nil {
+		s.WriteStruct(schemas.TelemetryDestinationConfiguration_LogDeliveryParameters)
+		v.LogDeliveryParameters.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MskMonitoringParameters != nil {
+		s.WriteStruct(schemas.TelemetryDestinationConfiguration_MskMonitoringParameters)
+		v.MskMonitoringParameters.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RetentionInDays != nil {
+		s.WriteInt32(schemas.TelemetryDestinationConfiguration_RetentionInDays, *v.RetentionInDays)
+	}
+	if v.VPCFlowLogParameters != nil {
+		s.WriteStruct(schemas.TelemetryDestinationConfiguration_VPCFlowLogParameters)
+		v.VPCFlowLogParameters.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.WAFLoggingParameters != nil {
+		s.WriteStruct(schemas.TelemetryDestinationConfiguration_WAFLoggingParameters)
+		v.WAFLoggingParameters.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *TelemetryDestinationConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TelemetryDestinationConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TelemetryDestinationConfiguration_CloudtrailParameters:
+			v.CloudtrailParameters = &CloudtrailParameters{}
+			return v.CloudtrailParameters.Deserialize(d)
+		case schemas.TelemetryDestinationConfiguration_DestinationPattern:
+			v.DestinationPattern = new(string)
+			return d.ReadString(schemas.TelemetryDestinationConfiguration_DestinationPattern, v.DestinationPattern)
+		case schemas.TelemetryDestinationConfiguration_DestinationType:
+			var ev string
+			if err := d.ReadString(schemas.TelemetryDestinationConfiguration_DestinationType, &ev); err != nil {
+				return err
+			}
+			v.DestinationType = DestinationType(ev)
+			return nil
+		case schemas.TelemetryDestinationConfiguration_ELBLoadBalancerLoggingParameters:
+			v.ELBLoadBalancerLoggingParameters = &ELBLoadBalancerLoggingParameters{}
+			return v.ELBLoadBalancerLoggingParameters.Deserialize(d)
+		case schemas.TelemetryDestinationConfiguration_KmsKeyArn:
+			v.KmsKeyArn = new(string)
+			return d.ReadString(schemas.TelemetryDestinationConfiguration_KmsKeyArn, v.KmsKeyArn)
+		case schemas.TelemetryDestinationConfiguration_LogDeliveryParameters:
+			v.LogDeliveryParameters = &LogDeliveryParameters{}
+			return v.LogDeliveryParameters.Deserialize(d)
+		case schemas.TelemetryDestinationConfiguration_MskMonitoringParameters:
+			v.MskMonitoringParameters = &MskMonitoringParameters{}
+			return v.MskMonitoringParameters.Deserialize(d)
+		case schemas.TelemetryDestinationConfiguration_RetentionInDays:
+			v.RetentionInDays = new(int32)
+			return d.ReadInt32(schemas.TelemetryDestinationConfiguration_RetentionInDays, v.RetentionInDays)
+		case schemas.TelemetryDestinationConfiguration_VPCFlowLogParameters:
+			v.VPCFlowLogParameters = &VPCFlowLogParameters{}
+			return v.VPCFlowLogParameters.Deserialize(d)
+		case schemas.TelemetryDestinationConfiguration_WAFLoggingParameters:
+			v.WAFLoggingParameters = &WAFLoggingParameters{}
+			return v.WAFLoggingParameters.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Declares which resources in a cloud provider to collect telemetry from and
+// which telemetry types to collect.
+type TelemetryManifest struct {
+
+	// The resources to collect telemetry from and the telemetry types to collect.
+	//
+	// This member is required.
+	Source TelemetryManifestSource
+
+	// The choices for the infrastructure that the setup creates in your cloud
+	// provider, such as the subscription that contains the Event Hubs and their size.
+	// If you omit this value, the setup uses default settings. If an AzureScopeItem
+	// collects ResourceLogs , you must specify at least the Azure SubscriptionId .
+	Infrastructure TelemetryManifestInfrastructure
+
+	noSmithyDocumentSerde
+}
+
+func (v *TelemetryManifest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TelemetryManifest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TelemetryManifest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Infrastructure != nil {
+		serializeTelemetryManifestInfrastructure(s, schemas.TelemetryManifest_Infrastructure, v.Infrastructure)
+	}
+	if v.Source != nil {
+		serializeTelemetryManifestSource(s, schemas.TelemetryManifest_Source, v.Source)
+	}
+}
+func (v *TelemetryManifest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TelemetryManifest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TelemetryManifest_Infrastructure:
+			return deserializeTelemetryManifestInfrastructure(d, schemas.TelemetryManifest_Infrastructure, &v.Infrastructure)
+		case schemas.TelemetryManifest_Source:
+			return deserializeTelemetryManifestSource(d, schemas.TelemetryManifest_Source, &v.Source)
+		}
+		return nil
+	})
+}
+
+// The choices for the infrastructure that the setup creates. Specify one
+// provider, which must match the provider in Source .
+//
+// The following types satisfy this interface:
+//
+//	TelemetryManifestInfrastructureMemberAzure
+type TelemetryManifestInfrastructure interface {
+	isTelemetryManifestInfrastructure()
+}
+
+// The choices for the Azure infrastructure that the setup creates.
+type TelemetryManifestInfrastructureMemberAzure struct {
+	Value AzureInfrastructure
+
+	noSmithyDocumentSerde
+}
+
+func (*TelemetryManifestInfrastructureMemberAzure) isTelemetryManifestInfrastructure() {}
+func (v *TelemetryManifestInfrastructureMemberAzure) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TelemetryManifestInfrastructure_Azure)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *TelemetryManifestInfrastructureMemberAzure) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The resources to collect telemetry from, for one cloud provider. Specify one
+// provider.
+//
+// The following types satisfy this interface:
+//
+//	TelemetryManifestSourceMemberAzure
+type TelemetryManifestSource interface {
+	isTelemetryManifestSource()
+}
+
+// The Azure scope items. Each AzureScopeItem specifies a set of Azure resources
+// and the telemetry types to collect from them. You can specify up to 100 scope
+// items.
+type TelemetryManifestSourceMemberAzure struct {
+	Value []AzureScopeItem
+
+	noSmithyDocumentSerde
+}
+
+func (*TelemetryManifestSourceMemberAzure) isTelemetryManifestSource() {}
+func (v *TelemetryManifestSourceMemberAzure) Serialize(s smithy.ShapeSerializer) {
+	serializeAzureSources(s, schemas.TelemetryManifestSource_Azure, v.Value)
+}
+func (v *TelemetryManifestSourceMemberAzure) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeAzureSources(d, schemas.TelemetryManifestSource_Azure, &v.Value)
+}
+
 // Represents a complete telemetry pipeline resource with configuration, status,
 // and metadata for data processing and transformation.
 type TelemetryPipeline struct {
@@ -797,14 +4260,25 @@ type TelemetryPipeline struct {
 	// The configuration that defines how the telemetry pipeline processes data.
 	Configuration *TelemetryPipelineConfiguration
 
+	// A summary of the pipeline configuration components.
+	ConfigurationSummary *ConfigurationSummary
+
 	// The timestamp when the telemetry pipeline was created.
 	CreatedTimeStamp *int64
+
+	// The timestamp when the most recent refresh of the telemetry pipeline started.
+	// This field is only present for external-cloud pipelines that you have refreshed.
+	LastRefreshTimeStamp *int64
 
 	// The timestamp when the telemetry pipeline was last updated.
 	LastUpdateTimeStamp *int64
 
 	// The name of the telemetry pipeline.
 	Name *string
+
+	// The progress of source activation for the telemetry pipeline. This field is
+	// only present for external-cloud pipelines.
+	SourceProgress *SourceProgress
 
 	// The current status of the telemetry pipeline.
 	Status TelemetryPipelineStatus
@@ -817,6 +4291,99 @@ type TelemetryPipeline struct {
 	Tags map[string]string
 
 	noSmithyDocumentSerde
+}
+
+func (v *TelemetryPipeline) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TelemetryPipeline)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TelemetryPipeline) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.TelemetryPipeline_Arn, *v.Arn)
+	}
+	if v.Configuration != nil {
+		s.WriteStruct(schemas.TelemetryPipeline_Configuration)
+		v.Configuration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ConfigurationSummary != nil {
+		s.WriteStruct(schemas.TelemetryPipeline_ConfigurationSummary)
+		v.ConfigurationSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CreatedTimeStamp != nil {
+		s.WriteInt64(schemas.TelemetryPipeline_CreatedTimeStamp, *v.CreatedTimeStamp)
+	}
+	if v.LastRefreshTimeStamp != nil {
+		s.WriteInt64(schemas.TelemetryPipeline_LastRefreshTimeStamp, *v.LastRefreshTimeStamp)
+	}
+	if v.LastUpdateTimeStamp != nil {
+		s.WriteInt64(schemas.TelemetryPipeline_LastUpdateTimeStamp, *v.LastUpdateTimeStamp)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.TelemetryPipeline_Name, *v.Name)
+	}
+	if v.SourceProgress != nil {
+		s.WriteStruct(schemas.TelemetryPipeline_SourceProgress)
+		v.SourceProgress.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.TelemetryPipeline_Status, string(v.Status))
+	}
+	if v.StatusReason != nil {
+		s.WriteStruct(schemas.TelemetryPipeline_StatusReason)
+		v.StatusReason.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tags != nil {
+		serializeTagMapOutput(s, schemas.TelemetryPipeline_Tags, v.Tags)
+	}
+}
+func (v *TelemetryPipeline) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TelemetryPipeline, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TelemetryPipeline_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.TelemetryPipeline_Arn, v.Arn)
+		case schemas.TelemetryPipeline_Configuration:
+			v.Configuration = &TelemetryPipelineConfiguration{}
+			return v.Configuration.Deserialize(d)
+		case schemas.TelemetryPipeline_ConfigurationSummary:
+			v.ConfigurationSummary = &ConfigurationSummary{}
+			return v.ConfigurationSummary.Deserialize(d)
+		case schemas.TelemetryPipeline_CreatedTimeStamp:
+			v.CreatedTimeStamp = new(int64)
+			return d.ReadInt64(schemas.TelemetryPipeline_CreatedTimeStamp, v.CreatedTimeStamp)
+		case schemas.TelemetryPipeline_LastRefreshTimeStamp:
+			v.LastRefreshTimeStamp = new(int64)
+			return d.ReadInt64(schemas.TelemetryPipeline_LastRefreshTimeStamp, v.LastRefreshTimeStamp)
+		case schemas.TelemetryPipeline_LastUpdateTimeStamp:
+			v.LastUpdateTimeStamp = new(int64)
+			return d.ReadInt64(schemas.TelemetryPipeline_LastUpdateTimeStamp, v.LastUpdateTimeStamp)
+		case schemas.TelemetryPipeline_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.TelemetryPipeline_Name, v.Name)
+		case schemas.TelemetryPipeline_SourceProgress:
+			v.SourceProgress = &SourceProgress{}
+			return v.SourceProgress.Deserialize(d)
+		case schemas.TelemetryPipeline_Status:
+			var ev string
+			if err := d.ReadString(schemas.TelemetryPipeline_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = TelemetryPipelineStatus(ev)
+			return nil
+		case schemas.TelemetryPipeline_StatusReason:
+			v.StatusReason = &TelemetryPipelineStatusReason{}
+			return v.StatusReason.Deserialize(d)
+		case schemas.TelemetryPipeline_Tags:
+			return deserializeTagMapOutput(d, schemas.TelemetryPipeline_Tags, &v.Tags)
+		}
+		return nil
+	})
 }
 
 // Defines the configuration for a pipeline, including how data flows from sources
@@ -857,6 +4424,28 @@ type TelemetryPipelineConfiguration struct {
 	noSmithyDocumentSerde
 }
 
+func (v *TelemetryPipelineConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TelemetryPipelineConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TelemetryPipelineConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Body != nil {
+		s.WriteString(schemas.TelemetryPipelineConfiguration_Body, *v.Body)
+	}
+}
+func (v *TelemetryPipelineConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TelemetryPipelineConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TelemetryPipelineConfiguration_Body:
+			v.Body = new(string)
+			return d.ReadString(schemas.TelemetryPipelineConfiguration_Body, v.Body)
+		}
+		return nil
+	})
+}
+
 // Provides detailed information about the status of a telemetry pipeline,
 // including reasons for specific states.
 type TelemetryPipelineStatusReason struct {
@@ -866,6 +4455,28 @@ type TelemetryPipelineStatusReason struct {
 	Description *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *TelemetryPipelineStatusReason) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TelemetryPipelineStatusReason)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TelemetryPipelineStatusReason) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.TelemetryPipelineStatusReason_Description, *v.Description)
+	}
+}
+func (v *TelemetryPipelineStatusReason) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TelemetryPipelineStatusReason, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TelemetryPipelineStatusReason_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.TelemetryPipelineStatusReason_Description, v.Description)
+		}
+		return nil
+	})
 }
 
 // Contains summary information about a telemetry pipeline for listing operations.
@@ -895,12 +4506,75 @@ type TelemetryPipelineSummary struct {
 	noSmithyDocumentSerde
 }
 
+func (v *TelemetryPipelineSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TelemetryPipelineSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TelemetryPipelineSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.TelemetryPipelineSummary_Arn, *v.Arn)
+	}
+	if v.ConfigurationSummary != nil {
+		s.WriteStruct(schemas.TelemetryPipelineSummary_ConfigurationSummary)
+		v.ConfigurationSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CreatedTimeStamp != nil {
+		s.WriteInt64(schemas.TelemetryPipelineSummary_CreatedTimeStamp, *v.CreatedTimeStamp)
+	}
+	if v.LastUpdateTimeStamp != nil {
+		s.WriteInt64(schemas.TelemetryPipelineSummary_LastUpdateTimeStamp, *v.LastUpdateTimeStamp)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.TelemetryPipelineSummary_Name, *v.Name)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.TelemetryPipelineSummary_Status, string(v.Status))
+	}
+	if v.Tags != nil {
+		serializeTagMapOutput(s, schemas.TelemetryPipelineSummary_Tags, v.Tags)
+	}
+}
+func (v *TelemetryPipelineSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TelemetryPipelineSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TelemetryPipelineSummary_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.TelemetryPipelineSummary_Arn, v.Arn)
+		case schemas.TelemetryPipelineSummary_ConfigurationSummary:
+			v.ConfigurationSummary = &ConfigurationSummary{}
+			return v.ConfigurationSummary.Deserialize(d)
+		case schemas.TelemetryPipelineSummary_CreatedTimeStamp:
+			v.CreatedTimeStamp = new(int64)
+			return d.ReadInt64(schemas.TelemetryPipelineSummary_CreatedTimeStamp, v.CreatedTimeStamp)
+		case schemas.TelemetryPipelineSummary_LastUpdateTimeStamp:
+			v.LastUpdateTimeStamp = new(int64)
+			return d.ReadInt64(schemas.TelemetryPipelineSummary_LastUpdateTimeStamp, v.LastUpdateTimeStamp)
+		case schemas.TelemetryPipelineSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.TelemetryPipelineSummary_Name, v.Name)
+		case schemas.TelemetryPipelineSummary_Status:
+			var ev string
+			if err := d.ReadString(schemas.TelemetryPipelineSummary_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = TelemetryPipelineStatus(ev)
+			return nil
+		case schemas.TelemetryPipelineSummary_Tags:
+			return deserializeTagMapOutput(d, schemas.TelemetryPipelineSummary_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
+
 //	Defines how telemetry should be configured for specific Amazon Web Services
 //
 // resources.
 type TelemetryRule struct {
 
-	//  The type of telemetry to collect (Logs, Metrics, or Traces).
+	//  The type of telemetry to collect (Logs, Metrics, Traces, or Insights).
 	//
 	// This member is required.
 	TelemetryType TelemetryType
@@ -931,7 +4605,10 @@ type TelemetryRule struct {
 
 	//  The type of Amazon Web Services resource to configure telemetry for (for
 	// example, AWS::EC2::VPC , AWS::EKS::Cluster ,
-	// AWS::ElasticLoadBalancingV2::LoadBalancer , or AWS::Bedrock::KnowledgeBase ).
+	// AWS::ElasticLoadBalancingV2::LoadBalancer , AWS::Bedrock::KnowledgeBase ,
+	// AWS::BedrockAgentCore::PaymentManager , AWS::XRay::TransactionSearchConfig ,
+	// AWS::CloudWatchOmni , AWS::NetworkFirewall::Firewall , or
+	// AWS::Config::ConfigurationRecorder ).
 	ResourceType ResourceType
 
 	//  The organizational scope to which the rule applies, specified using accounts
@@ -948,6 +4625,84 @@ type TelemetryRule struct {
 	TelemetrySourceTypes []TelemetrySourceType
 
 	noSmithyDocumentSerde
+}
+
+func (v *TelemetryRule) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TelemetryRule)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TelemetryRule) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AllRegions != nil {
+		s.WriteBool(schemas.TelemetryRule_AllRegions, *v.AllRegions)
+	}
+	if v.AllowFieldUpdates != nil {
+		s.WriteBool(schemas.TelemetryRule_AllowFieldUpdates, *v.AllowFieldUpdates)
+	}
+	if v.DestinationConfiguration != nil {
+		s.WriteStruct(schemas.TelemetryRule_DestinationConfiguration)
+		v.DestinationConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Regions != nil {
+		serializeRegions(s, schemas.TelemetryRule_Regions, v.Regions)
+	}
+	if v.ResourceType != "" {
+		s.WriteString(schemas.TelemetryRule_ResourceType, string(v.ResourceType))
+	}
+	if v.Scope != nil {
+		s.WriteString(schemas.TelemetryRule_Scope, *v.Scope)
+	}
+	if v.SelectionCriteria != nil {
+		s.WriteString(schemas.TelemetryRule_SelectionCriteria, *v.SelectionCriteria)
+	}
+	if v.TelemetrySourceTypes != nil {
+		serializeTelemetrySourceTypes(s, schemas.TelemetryRule_TelemetrySourceTypes, v.TelemetrySourceTypes)
+	}
+	if v.TelemetryType != "" {
+		s.WriteString(schemas.TelemetryRule_TelemetryType, string(v.TelemetryType))
+	}
+}
+func (v *TelemetryRule) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TelemetryRule, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TelemetryRule_AllRegions:
+			v.AllRegions = new(bool)
+			return d.ReadBool(schemas.TelemetryRule_AllRegions, v.AllRegions)
+		case schemas.TelemetryRule_AllowFieldUpdates:
+			v.AllowFieldUpdates = new(bool)
+			return d.ReadBool(schemas.TelemetryRule_AllowFieldUpdates, v.AllowFieldUpdates)
+		case schemas.TelemetryRule_DestinationConfiguration:
+			v.DestinationConfiguration = &TelemetryDestinationConfiguration{}
+			return v.DestinationConfiguration.Deserialize(d)
+		case schemas.TelemetryRule_Regions:
+			return deserializeRegions(d, schemas.TelemetryRule_Regions, &v.Regions)
+		case schemas.TelemetryRule_ResourceType:
+			var ev string
+			if err := d.ReadString(schemas.TelemetryRule_ResourceType, &ev); err != nil {
+				return err
+			}
+			v.ResourceType = ResourceType(ev)
+			return nil
+		case schemas.TelemetryRule_Scope:
+			v.Scope = new(string)
+			return d.ReadString(schemas.TelemetryRule_Scope, v.Scope)
+		case schemas.TelemetryRule_SelectionCriteria:
+			v.SelectionCriteria = new(string)
+			return d.ReadString(schemas.TelemetryRule_SelectionCriteria, v.SelectionCriteria)
+		case schemas.TelemetryRule_TelemetrySourceTypes:
+			return deserializeTelemetrySourceTypes(d, schemas.TelemetryRule_TelemetrySourceTypes, &v.TelemetrySourceTypes)
+		case schemas.TelemetryRule_TelemetryType:
+			var ev string
+			if err := d.ReadString(schemas.TelemetryRule_TelemetryType, &ev); err != nil {
+				return err
+			}
+			v.TelemetryType = TelemetryType(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // A summary of a telemetry rule's key properties.
@@ -973,10 +4728,196 @@ type TelemetryRuleSummary struct {
 	// resource type.
 	TelemetrySourceTypes []TelemetrySourceType
 
-	//  The type of telemetry (Logs, Metrics, or Traces) the rule configures.
+	//  The type of telemetry (Logs, Metrics, Traces, or Insights) the rule
+	// configures.
 	TelemetryType TelemetryType
 
 	noSmithyDocumentSerde
+}
+
+func (v *TelemetryRuleSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TelemetryRuleSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TelemetryRuleSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedTimeStamp != nil {
+		s.WriteInt64(schemas.TelemetryRuleSummary_CreatedTimeStamp, *v.CreatedTimeStamp)
+	}
+	if v.LastUpdateTimeStamp != nil {
+		s.WriteInt64(schemas.TelemetryRuleSummary_LastUpdateTimeStamp, *v.LastUpdateTimeStamp)
+	}
+	if v.ResourceType != "" {
+		s.WriteString(schemas.TelemetryRuleSummary_ResourceType, string(v.ResourceType))
+	}
+	if v.RuleArn != nil {
+		s.WriteString(schemas.TelemetryRuleSummary_RuleArn, *v.RuleArn)
+	}
+	if v.RuleName != nil {
+		s.WriteString(schemas.TelemetryRuleSummary_RuleName, *v.RuleName)
+	}
+	if v.TelemetrySourceTypes != nil {
+		serializeTelemetrySourceTypes(s, schemas.TelemetryRuleSummary_TelemetrySourceTypes, v.TelemetrySourceTypes)
+	}
+	if v.TelemetryType != "" {
+		s.WriteString(schemas.TelemetryRuleSummary_TelemetryType, string(v.TelemetryType))
+	}
+}
+func (v *TelemetryRuleSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TelemetryRuleSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TelemetryRuleSummary_CreatedTimeStamp:
+			v.CreatedTimeStamp = new(int64)
+			return d.ReadInt64(schemas.TelemetryRuleSummary_CreatedTimeStamp, v.CreatedTimeStamp)
+		case schemas.TelemetryRuleSummary_LastUpdateTimeStamp:
+			v.LastUpdateTimeStamp = new(int64)
+			return d.ReadInt64(schemas.TelemetryRuleSummary_LastUpdateTimeStamp, v.LastUpdateTimeStamp)
+		case schemas.TelemetryRuleSummary_ResourceType:
+			var ev string
+			if err := d.ReadString(schemas.TelemetryRuleSummary_ResourceType, &ev); err != nil {
+				return err
+			}
+			v.ResourceType = ResourceType(ev)
+			return nil
+		case schemas.TelemetryRuleSummary_RuleArn:
+			v.RuleArn = new(string)
+			return d.ReadString(schemas.TelemetryRuleSummary_RuleArn, v.RuleArn)
+		case schemas.TelemetryRuleSummary_RuleName:
+			v.RuleName = new(string)
+			return d.ReadString(schemas.TelemetryRuleSummary_RuleName, v.RuleName)
+		case schemas.TelemetryRuleSummary_TelemetrySourceTypes:
+			return deserializeTelemetrySourceTypes(d, schemas.TelemetryRuleSummary_TelemetrySourceTypes, &v.TelemetrySourceTypes)
+		case schemas.TelemetryRuleSummary_TelemetryType:
+			var ev string
+			if err := d.ReadString(schemas.TelemetryRuleSummary_TelemetryType, &ev); err != nil {
+				return err
+			}
+			v.TelemetryType = TelemetryType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The configuration of the third-party telemetry source that a new enrichment
+// collects resource metadata from. Specify exactly one member.
+//
+// The following types satisfy this interface:
+//
+//	TelemetrySourceConfigurationInputMemberAzure
+type TelemetrySourceConfigurationInput interface {
+	isTelemetrySourceConfigurationInput()
+}
+
+// The configuration for a Microsoft Azure source.
+type TelemetrySourceConfigurationInputMemberAzure struct {
+	Value AzureTelemetrySourceConfigurationInput
+
+	noSmithyDocumentSerde
+}
+
+func (*TelemetrySourceConfigurationInputMemberAzure) isTelemetrySourceConfigurationInput() {}
+func (v *TelemetrySourceConfigurationInputMemberAzure) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TelemetrySourceConfigurationInput_Azure)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *TelemetrySourceConfigurationInputMemberAzure) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The third-party source configuration of an enrichment.
+//
+// The following types satisfy this interface:
+//
+//	TelemetrySourceConfigurationOutputMemberAzure
+type TelemetrySourceConfigurationOutput interface {
+	isTelemetrySourceConfigurationOutput()
+}
+
+// The configuration of the Microsoft Azure source.
+type TelemetrySourceConfigurationOutputMemberAzure struct {
+	Value AzureTelemetrySourceConfigurationOutput
+
+	noSmithyDocumentSerde
+}
+
+func (*TelemetrySourceConfigurationOutputMemberAzure) isTelemetrySourceConfigurationOutput() {}
+func (v *TelemetrySourceConfigurationOutputMemberAzure) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TelemetrySourceConfigurationOutput_Azure)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *TelemetrySourceConfigurationOutputMemberAzure) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Summary information about a third-party telemetry enrichment, as returned by
+// ListThirdPartyTelemetryEnrichments .
+type ThirdPartyTelemetryEnrichmentSummary struct {
+
+	// The name of the enrichment.
+	Name *string
+
+	// The current status of the enrichment. Valid values:
+	//
+	//   - Initializing - CloudWatch is setting up the enrichment. Some telemetry can
+	//   be enriched before setup completes.
+	//
+	//   - Running - The enrichment is active.
+	//
+	//   - Stopped - The enrichment is stopped.
+	//
+	//   - Impaired - The enrichment has a problem. StatusReason describes the problem.
+	Status ThirdPartyTelemetryEnrichmentStatus
+
+	// The third-party telemetry source of the enrichment.
+	TelemetrySource ThirdPartyTelemetrySource
+
+	noSmithyDocumentSerde
+}
+
+func (v *ThirdPartyTelemetryEnrichmentSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ThirdPartyTelemetryEnrichmentSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ThirdPartyTelemetryEnrichmentSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.ThirdPartyTelemetryEnrichmentSummary_Name, *v.Name)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ThirdPartyTelemetryEnrichmentSummary_Status, string(v.Status))
+	}
+	if v.TelemetrySource != "" {
+		s.WriteString(schemas.ThirdPartyTelemetryEnrichmentSummary_TelemetrySource, string(v.TelemetrySource))
+	}
+}
+func (v *ThirdPartyTelemetryEnrichmentSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ThirdPartyTelemetryEnrichmentSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ThirdPartyTelemetryEnrichmentSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ThirdPartyTelemetryEnrichmentSummary_Name, v.Name)
+		case schemas.ThirdPartyTelemetryEnrichmentSummary_Status:
+			var ev string
+			if err := d.ReadString(schemas.ThirdPartyTelemetryEnrichmentSummary_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = ThirdPartyTelemetryEnrichmentStatus(ev)
+			return nil
+		case schemas.ThirdPartyTelemetryEnrichmentSummary_TelemetrySource:
+			var ev string
+			if err := d.ReadString(schemas.ThirdPartyTelemetryEnrichmentSummary_TelemetrySource, &ev); err != nil {
+				return err
+			}
+			v.TelemetrySource = ThirdPartyTelemetrySource(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Represents a detailed validation error with message, reason, and field mapping
@@ -995,6 +4936,39 @@ type ValidationError struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ValidationError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ValidationError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ValidationError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FieldMap != nil {
+		serializeFieldMap(s, schemas.ValidationError_FieldMap, v.FieldMap)
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.ValidationError_Message, *v.Message)
+	}
+	if v.Reason != nil {
+		s.WriteString(schemas.ValidationError_Reason, *v.Reason)
+	}
+}
+func (v *ValidationError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ValidationError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ValidationError_FieldMap:
+			return deserializeFieldMap(d, schemas.ValidationError_FieldMap, &v.FieldMap)
+		case schemas.ValidationError_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ValidationError_Message, v.Message)
+		case schemas.ValidationError_Reason:
+			v.Reason = new(string)
+			return d.ReadString(schemas.ValidationError_Reason, v.Reason)
+		}
+		return nil
+	})
+}
+
 // Configuration parameters specific to VPC Flow Logs.
 type VPCFlowLogParameters struct {
 
@@ -1004,10 +4978,122 @@ type VPCFlowLogParameters struct {
 	//  The maximum interval in seconds between the capture of flow log records.
 	MaxAggregationInterval *int32
 
+	//  The tag keys whose values are used to populate the Amazon EC2 tag fields in
+	// the flow log records. This parameter is required when LogFormat includes any of
+	// the following fields: ${interface-tag} , ${interface-tag-2} , ${instance-tag} ,
+	// ${instance-tag-2} , ${asg-tag} , or ${asg-tag-2} .
+	//
+	// Specify one entry for each resource type whose tag fields are used in LogFormat
+	// . Don't specify entries for resource types whose tag fields aren't used.
+	TagFieldSpecifications []VPCFlowLogTagFieldSpecification
+
 	//  The type of traffic to log (ACCEPT, REJECT, or ALL).
 	TrafficType *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *VPCFlowLogParameters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VPCFlowLogParameters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VPCFlowLogParameters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LogFormat != nil {
+		s.WriteString(schemas.VPCFlowLogParameters_LogFormat, *v.LogFormat)
+	}
+	if v.MaxAggregationInterval != nil {
+		s.WriteInt32(schemas.VPCFlowLogParameters_MaxAggregationInterval, *v.MaxAggregationInterval)
+	}
+	if v.TagFieldSpecifications != nil {
+		serializeVPCFlowLogTagFieldSpecifications(s, schemas.VPCFlowLogParameters_TagFieldSpecifications, v.TagFieldSpecifications)
+	}
+	if v.TrafficType != nil {
+		s.WriteString(schemas.VPCFlowLogParameters_TrafficType, *v.TrafficType)
+	}
+}
+func (v *VPCFlowLogParameters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VPCFlowLogParameters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VPCFlowLogParameters_LogFormat:
+			v.LogFormat = new(string)
+			return d.ReadString(schemas.VPCFlowLogParameters_LogFormat, v.LogFormat)
+		case schemas.VPCFlowLogParameters_MaxAggregationInterval:
+			v.MaxAggregationInterval = new(int32)
+			return d.ReadInt32(schemas.VPCFlowLogParameters_MaxAggregationInterval, v.MaxAggregationInterval)
+		case schemas.VPCFlowLogParameters_TagFieldSpecifications:
+			return deserializeVPCFlowLogTagFieldSpecifications(d, schemas.VPCFlowLogParameters_TagFieldSpecifications, &v.TagFieldSpecifications)
+		case schemas.VPCFlowLogParameters_TrafficType:
+			v.TrafficType = new(string)
+			return d.ReadString(schemas.VPCFlowLogParameters_TrafficType, v.TrafficType)
+		}
+		return nil
+	})
+}
+
+//	Specifies the tag keys to include in the flow log records for one resource
+//
+// type. The ResourceType field identifies the resource type, and the TagKeys
+// field lists the tag keys whose values are included.
+type VPCFlowLogTagFieldSpecification struct {
+
+	//  Specify the resource type whose tags are included in the flow log records.
+	// Each resource type can appear only once. Valid values are the following:
+	//
+	//   - network-interface - Used for ${interface-tag} and ${interface-tag-2} .
+	//
+	//   - instance - Used for ${instance-tag} and ${instance-tag-2} .
+	//
+	//   - auto-scaling-group - Used for ${asg-tag} and ${asg-tag-2} .
+	//
+	// This member is required.
+	ResourceType VPCFlowLogTagFieldResourceType
+
+	//  Specify one or two tag keys whose values are included in the flow log records.
+	// The first key populates the first tag field of the resource type, for example
+	// ${instance-tag} . The second key populates the second tag field, for example
+	// ${instance-tag-2} .
+	//
+	// The number of keys must equal the number of tag fields for the resource type in
+	// LogFormat . You can use the second tag field only together with the first. Each
+	// key must be unique within the entry.
+	//
+	// This member is required.
+	TagKeys []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *VPCFlowLogTagFieldSpecification) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VPCFlowLogTagFieldSpecification)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VPCFlowLogTagFieldSpecification) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ResourceType != "" {
+		s.WriteString(schemas.VPCFlowLogTagFieldSpecification_ResourceType, string(v.ResourceType))
+	}
+	if v.TagKeys != nil {
+		serializeVPCFlowLogTagKeys(s, schemas.VPCFlowLogTagFieldSpecification_TagKeys, v.TagKeys)
+	}
+}
+func (v *VPCFlowLogTagFieldSpecification) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VPCFlowLogTagFieldSpecification, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VPCFlowLogTagFieldSpecification_ResourceType:
+			var ev string
+			if err := d.ReadString(schemas.VPCFlowLogTagFieldSpecification_ResourceType, &ev); err != nil {
+				return err
+			}
+			v.ResourceType = VPCFlowLogTagFieldResourceType(ev)
+			return nil
+		case schemas.VPCFlowLogTagFieldSpecification_TagKeys:
+			return deserializeVPCFlowLogTagKeys(d, schemas.VPCFlowLogTagFieldSpecification_TagKeys, &v.TagKeys)
+		}
+		return nil
+	})
 }
 
 //	Configuration parameters for WAF logging, including redacted fields and
@@ -1028,4 +5114,64 @@ type WAFLoggingParameters struct {
 	noSmithyDocumentSerde
 }
 
+func (v *WAFLoggingParameters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WAFLoggingParameters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WAFLoggingParameters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LogType != "" {
+		s.WriteString(schemas.WAFLoggingParameters_LogType, string(v.LogType))
+	}
+	if v.LoggingFilter != nil {
+		s.WriteStruct(schemas.WAFLoggingParameters_LoggingFilter)
+		v.LoggingFilter.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RedactedFields != nil {
+		serializeRedactedFields(s, schemas.WAFLoggingParameters_RedactedFields, v.RedactedFields)
+	}
+}
+func (v *WAFLoggingParameters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WAFLoggingParameters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WAFLoggingParameters_LogType:
+			var ev string
+			if err := d.ReadString(schemas.WAFLoggingParameters_LogType, &ev); err != nil {
+				return err
+			}
+			v.LogType = WAFLogType(ev)
+			return nil
+		case schemas.WAFLoggingParameters_LoggingFilter:
+			v.LoggingFilter = &LoggingFilter{}
+			return v.LoggingFilter.Deserialize(d)
+		case schemas.WAFLoggingParameters_RedactedFields:
+			return deserializeRedactedFields(d, schemas.WAFLoggingParameters_RedactedFields, &v.RedactedFields)
+		}
+		return nil
+	})
+}
+
 type noSmithyDocumentSerde = smithydocument.NoSerde
+
+// UnknownUnionMember is returned when a union member is returned over the wire,
+// but has an unknown tag.
+type UnknownUnionMember struct {
+	Tag   string
+	Value []byte
+
+	noSmithyDocumentSerde
+}
+
+func (*UnknownUnionMember) isAzureConnectorQuery()                {}
+func (*UnknownUnionMember) isAzureConnectorQueryResults()         {}
+func (*UnknownUnionMember) isAzureFlowLogsInfrastructure()        {}
+func (*UnknownUnionMember) isAzureSubscriptionScope()             {}
+func (*UnknownUnionMember) isConnectorConfiguration()             {}
+func (*UnknownUnionMember) isConnectorQuery()                     {}
+func (*UnknownUnionMember) isConnectorQueryResults()              {}
+func (*UnknownUnionMember) isTelemetryManifestInfrastructure()    {}
+func (*UnknownUnionMember) isTelemetryManifestSource()            {}
+func (*UnknownUnionMember) isTelemetrySourceConfigurationInput()  {}
+func (*UnknownUnionMember) isTelemetrySourceConfigurationOutput() {}

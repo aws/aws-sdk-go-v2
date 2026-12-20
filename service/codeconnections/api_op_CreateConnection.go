@@ -40,6 +40,11 @@ type CreateConnectionInput struct {
 	// created.
 	HostArn *string
 
+	// The endpoint of the ghe.com tenant where your organization resides. Provide
+	// this parameter only when ProviderType is GitHubEnterpriseCloudDataResidency .
+	// Leave this parameter empty for all other provider types.
+	ProviderEndpoint *string
+
 	// The name of the external provider where your third-party code repository is
 	// configured.
 	ProviderType types.ProviderType
@@ -63,10 +68,15 @@ func (v *CreateConnectionInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.HostArn != nil {
 		s.WriteString(schemas.CreateConnectionInput_HostArn, *v.HostArn)
 	}
+	if v.ProviderEndpoint != nil {
+		s.WriteString(schemas.CreateConnectionInput_ProviderEndpoint, *v.ProviderEndpoint)
+	}
 	if v.ProviderType != "" {
 		s.WriteString(schemas.CreateConnectionInput_ProviderType, string(v.ProviderType))
 	}
-	serializeTagList(s, schemas.CreateConnectionInput_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateConnectionInput_Tags, v.Tags)
+	}
 }
 
 type CreateConnectionOutput struct {
@@ -99,7 +109,9 @@ func (v *CreateConnectionOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ConnectionArn != nil {
 		s.WriteString(schemas.CreateConnectionOutput_ConnectionArn, *v.ConnectionArn)
 	}
-	serializeTagList(s, schemas.CreateConnectionOutput_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateConnectionOutput_Tags, v.Tags)
+	}
 }
 func (v *CreateConnectionOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CreateConnectionOutput, func(s *smithy.Schema) error {
@@ -128,6 +140,9 @@ func (c *Client) addOperationCreateConnectionMiddlewares(stack *middleware.Stack
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

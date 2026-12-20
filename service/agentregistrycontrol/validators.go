@@ -10,6 +10,46 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
+type validateOpAssociatePublisher struct {
+}
+
+func (*validateOpAssociatePublisher) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpAssociatePublisher) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*AssociatePublisherInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpAssociatePublisherInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreatePublisher struct {
+}
+
+func (*validateOpCreatePublisher) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreatePublisher) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreatePublisherInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreatePublisherInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCreateRegistry struct {
 }
 
@@ -50,6 +90,26 @@ func (m *validateOpCreateRegistryRecord) HandleInitialize(ctx context.Context, i
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDeletePublisher struct {
+}
+
+func (*validateOpDeletePublisher) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeletePublisher) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeletePublisherInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeletePublisherInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeleteRegistry struct {
 }
 
@@ -85,6 +145,46 @@ func (m *validateOpDeleteRegistryRecord) HandleInitialize(ctx context.Context, i
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDeleteRegistryRecordInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDisassociatePublisher struct {
+}
+
+func (*validateOpDisassociatePublisher) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDisassociatePublisher) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DisassociatePublisherInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDisassociatePublisherInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetPublisher struct {
+}
+
+func (*validateOpGetPublisher) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetPublisher) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetPublisherInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetPublisherInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -190,6 +290,26 @@ func (m *validateOpListTagsForResource) HandleInitialize(ctx context.Context, in
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpQuarantineRegisteredWorkload struct {
+}
+
+func (*validateOpQuarantineRegisteredWorkload) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpQuarantineRegisteredWorkload) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*QuarantineRegisteredWorkloadInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpQuarantineRegisteredWorkloadInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpSubmitRegistryRecordForApproval struct {
 }
 
@@ -230,6 +350,26 @@ func (m *validateOpTagResource) HandleInitialize(ctx context.Context, in middlew
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUnquarantineRegisteredWorkload struct {
+}
+
+func (*validateOpUnquarantineRegisteredWorkload) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUnquarantineRegisteredWorkload) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UnquarantineRegisteredWorkloadInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUnquarantineRegisteredWorkloadInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUntagResource struct {
 }
 
@@ -245,6 +385,26 @@ func (m *validateOpUntagResource) HandleInitialize(ctx context.Context, in middl
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpUntagResourceInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUpdatePublisherAssociationApprovalStatus struct {
+}
+
+func (*validateOpUpdatePublisherAssociationApprovalStatus) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdatePublisherAssociationApprovalStatus) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdatePublisherAssociationApprovalStatusInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdatePublisherAssociationApprovalStatusInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -310,6 +470,34 @@ func (m *validateOpUpdateRegistryRecordStatus) HandleInitialize(ctx context.Cont
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpValidatePublisher struct {
+}
+
+func (*validateOpValidatePublisher) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpValidatePublisher) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ValidatePublisherInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpValidatePublisherInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+func addOpAssociatePublisherValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpAssociatePublisher{}, middleware.After)
+}
+
+func addOpCreatePublisherValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreatePublisher{}, middleware.After)
+}
+
 func addOpCreateRegistryValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateRegistry{}, middleware.After)
 }
@@ -318,12 +506,24 @@ func addOpCreateRegistryRecordValidationMiddleware(stack *middleware.Stack) erro
 	return stack.Initialize.Add(&validateOpCreateRegistryRecord{}, middleware.After)
 }
 
+func addOpDeletePublisherValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeletePublisher{}, middleware.After)
+}
+
 func addOpDeleteRegistryValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteRegistry{}, middleware.After)
 }
 
 func addOpDeleteRegistryRecordValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteRegistryRecord{}, middleware.After)
+}
+
+func addOpDisassociatePublisherValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDisassociatePublisher{}, middleware.After)
+}
+
+func addOpGetPublisherValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetPublisher{}, middleware.After)
 }
 
 func addOpGetRegistryValidationMiddleware(stack *middleware.Stack) error {
@@ -346,6 +546,10 @@ func addOpListTagsForResourceValidationMiddleware(stack *middleware.Stack) error
 	return stack.Initialize.Add(&validateOpListTagsForResource{}, middleware.After)
 }
 
+func addOpQuarantineRegisteredWorkloadValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpQuarantineRegisteredWorkload{}, middleware.After)
+}
+
 func addOpSubmitRegistryRecordForApprovalValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpSubmitRegistryRecordForApproval{}, middleware.After)
 }
@@ -354,8 +558,16 @@ func addOpTagResourceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpTagResource{}, middleware.After)
 }
 
+func addOpUnquarantineRegisteredWorkloadValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUnquarantineRegisteredWorkload{}, middleware.After)
+}
+
 func addOpUntagResourceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUntagResource{}, middleware.After)
+}
+
+func addOpUpdatePublisherAssociationApprovalStatusValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdatePublisherAssociationApprovalStatus{}, middleware.After)
 }
 
 func addOpUpdateRegistryValidationMiddleware(stack *middleware.Stack) error {
@@ -368,6 +580,10 @@ func addOpUpdateRegistryRecordValidationMiddleware(stack *middleware.Stack) erro
 
 func addOpUpdateRegistryRecordStatusValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateRegistryRecordStatus{}, middleware.After)
+}
+
+func addOpValidatePublisherValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpValidatePublisher{}, middleware.After)
 }
 
 func validateA2aAgentCardDescriptor(v *types.A2aAgentCardDescriptor) error {
@@ -441,6 +657,11 @@ func validateAgentSkillsAdditionalData(v *types.AgentSkillsAdditionalData) error
 			invalidParams.AddNested("SkillMd", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.SkillPackage != nil {
+		if err := validateAgentSkillsPackageDescriptor(v.SkillPackage); err != nil {
+			invalidParams.AddNested("SkillPackage", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -470,6 +691,23 @@ func validateAgentSkillsMdDescriptor(v *types.AgentSkillsMdDescriptor) error {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "AgentSkillsMdDescriptor"}
+	if v.Source != nil {
+		if err := validateDescriptorSource(v.Source); err != nil {
+			invalidParams.AddNested("Source", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAgentSkillsPackageDescriptor(v *types.AgentSkillsPackageDescriptor) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AgentSkillsPackageDescriptor"}
 	if v.Source != nil {
 		if err := validateDescriptorSource(v.Source); err != nil {
 			invalidParams.AddNested("Source", err.(smithy.InvalidParamsError))
@@ -673,6 +911,11 @@ func validateDescriptors(v *types.Descriptors) error {
 			invalidParams.AddNested("Agui", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.SignatureAgentCard != nil {
+		if err := validateSignatureAgentCardDescriptor(v.SignatureAgentCard); err != nil {
+			invalidParams.AddNested("SignatureAgentCard", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -726,6 +969,30 @@ func validateDiscoveryConfiguration(v *types.DiscoveryConfiguration) error {
 		if err := validateAuthorizerConfiguration(v.AuthorizerConfiguration); err != nil {
 			invalidParams.AddNested("AuthorizerConfiguration", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateEksDeploymentSourceDetails(v *types.EksDeploymentSourceDetails) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "EksDeploymentSourceDetails"}
+	if v.ClusterArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ClusterArn"))
+	}
+	if v.Namespace == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Namespace"))
+	}
+	if v.DeploymentName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DeploymentName"))
+	}
+	if v.WorkloadType == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("WorkloadType"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -937,6 +1204,40 @@ func validateRecordTypeSchemaOverrideList(v []types.RecordTypeSchemaOverride) er
 	}
 }
 
+func validateRecordVisibilityConfigurationPut(v *types.RecordVisibilityConfigurationPut) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RecordVisibilityConfigurationPut"}
+	if v.Document == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Document"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateRecordVisibilityConfigurationUpdate(v types.RecordVisibilityConfigurationUpdate) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RecordVisibilityConfigurationUpdate"}
+	switch uv := v.(type) {
+	case *types.RecordVisibilityConfigurationUpdateMemberPut:
+		if err := validateRecordVisibilityConfigurationPut(&uv.Value); err != nil {
+			invalidParams.AddNested("[put]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateRegistryFilter(v *types.RegistryFilter) error {
 	if v == nil {
 		return nil
@@ -964,6 +1265,21 @@ func validateRegistryFilterList(v []types.RegistryFilter) error {
 		if err := validateRegistryFilter(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateRegistryRecordArtifactUpload(v *types.RegistryRecordArtifactUpload) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RegistryRecordArtifactUpload"}
+	if v.Content == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Content"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1080,6 +1396,23 @@ func validateRegistryRecordOAuthCredentialProvider(v *types.RegistryRecordOAuthC
 	}
 }
 
+func validateSignatureAgentCardDescriptor(v *types.SignatureAgentCardDescriptor) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SignatureAgentCardDescriptor"}
+	if v.Source != nil {
+		if err := validateDescriptorSource(v.Source); err != nil {
+			invalidParams.AddNested("Source", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateSourceDetails(v types.SourceDetails) error {
 	if v == nil {
 		return nil
@@ -1094,6 +1427,11 @@ func validateSourceDetails(v types.SourceDetails) error {
 	case *types.SourceDetailsMemberAgentcoreRuntime:
 		if err := validateAgentCoreRuntimeSourceDetails(&uv.Value); err != nil {
 			invalidParams.AddNested("[agentcoreRuntime]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.SourceDetailsMemberEksDeployment:
+		if err := validateEksDeploymentSourceDetails(&uv.Value); err != nil {
+			invalidParams.AddNested("[eksDeployment]", err.(smithy.InvalidParamsError))
 		}
 
 	}
@@ -1165,6 +1503,11 @@ func validateUpdatedAgentSkillsAdditionalDataFields(v *types.UpdatedAgentSkillsA
 			invalidParams.AddNested("SkillMd", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.SkillPackage != nil {
+		if err := validateUpdatedAgentSkillsPackageDescriptor(v.SkillPackage); err != nil {
+			invalidParams.AddNested("SkillPackage", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -1231,6 +1574,23 @@ func validateUpdatedAgentSkillsMdDescriptorFields(v *types.UpdatedAgentSkillsMdD
 	if v.Source != nil {
 		if err := validateUpdatedDescriptorSource(v.Source); err != nil {
 			invalidParams.AddNested("Source", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateUpdatedAgentSkillsPackageDescriptor(v *types.UpdatedAgentSkillsPackageDescriptor) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdatedAgentSkillsPackageDescriptor"}
+	if v.OptionalValue != nil {
+		if err := validateAgentSkillsPackageDescriptor(v.OptionalValue); err != nil {
+			invalidParams.AddNested("OptionalValue", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -1372,6 +1732,11 @@ func validateUpdatedDescriptorsFields(v *types.UpdatedDescriptorsFields) error {
 			invalidParams.AddNested("Agui", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.SignatureAgentCard != nil {
+		if err := validateUpdatedSignatureAgentCardDescriptor(v.SignatureAgentCard); err != nil {
+			invalidParams.AddNested("SignatureAgentCard", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -1481,6 +1846,57 @@ func validateUpdatedMcpServerDescriptorFields(v *types.UpdatedMcpServerDescripto
 	}
 }
 
+func validateUpdatedRegistryRecordArtifact(v *types.UpdatedRegistryRecordArtifact) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdatedRegistryRecordArtifact"}
+	if v.OptionalValue != nil {
+		if err := validateRegistryRecordArtifactUpload(v.OptionalValue); err != nil {
+			invalidParams.AddNested("OptionalValue", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateUpdatedSignatureAgentCardDescriptor(v *types.UpdatedSignatureAgentCardDescriptor) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdatedSignatureAgentCardDescriptor"}
+	if v.OptionalValue != nil {
+		if err := validateUpdatedSignatureAgentCardDescriptorFields(v.OptionalValue); err != nil {
+			invalidParams.AddNested("OptionalValue", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateUpdatedSignatureAgentCardDescriptorFields(v *types.UpdatedSignatureAgentCardDescriptorFields) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdatedSignatureAgentCardDescriptorFields"}
+	if v.Source != nil {
+		if err := validateUpdatedDescriptorSource(v.Source); err != nil {
+			invalidParams.AddNested("Source", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateWorkloadIdentityDetails(v *types.WorkloadIdentityDetails) error {
 	if v == nil {
 		return nil
@@ -1488,6 +1904,39 @@ func validateWorkloadIdentityDetails(v *types.WorkloadIdentityDetails) error {
 	invalidParams := smithy.InvalidParamsError{Context: "WorkloadIdentityDetails"}
 	if v.WorkloadIdentityArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("WorkloadIdentityArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpAssociatePublisherInput(v *AssociatePublisherInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AssociatePublisherInput"}
+	if v.RecordArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RecordArn"))
+	}
+	if v.PublisherArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PublisherArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreatePublisherInput(v *CreatePublisherInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreatePublisherInput"}
+	if v.Value == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Value"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1545,17 +1994,35 @@ func validateOpCreateRegistryRecordInput(v *CreateRegistryRecordInput) error {
 	if len(v.RecordType) == 0 {
 		invalidParams.Add(smithy.NewErrParamRequired("RecordType"))
 	}
-	if v.Descriptors == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("Descriptors"))
-	} else if v.Descriptors != nil {
+	if v.Descriptors != nil {
 		if err := validateDescriptors(v.Descriptors); err != nil {
 			invalidParams.AddNested("Descriptors", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Artifact != nil {
+		if err := validateRegistryRecordArtifactUpload(v.Artifact); err != nil {
+			invalidParams.AddNested("Artifact", err.(smithy.InvalidParamsError))
 		}
 	}
 	if v.Provenance != nil {
 		if err := validateProvenanceList(v.Provenance); err != nil {
 			invalidParams.AddNested("Provenance", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeletePublisherInput(v *DeletePublisherInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeletePublisherInput"}
+	if v.PublisherArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PublisherArn"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1589,6 +2056,36 @@ func validateOpDeleteRegistryRecordInput(v *DeleteRegistryRecordInput) error {
 	}
 	if v.RecordId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("RecordId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDisassociatePublisherInput(v *DisassociatePublisherInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DisassociatePublisherInput"}
+	if v.RecordArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RecordArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetPublisherInput(v *GetPublisherInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetPublisherInput"}
+	if v.PublisherArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PublisherArn"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1682,6 +2179,27 @@ func validateOpListTagsForResourceInput(v *ListTagsForResourceInput) error {
 	}
 }
 
+func validateOpQuarantineRegisteredWorkloadInput(v *QuarantineRegisteredWorkloadInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "QuarantineRegisteredWorkloadInput"}
+	if v.RegistryId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RegistryId"))
+	}
+	if v.RecordId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RecordId"))
+	}
+	if v.Reason == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Reason"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpSubmitRegistryRecordForApprovalInput(v *SubmitRegistryRecordForApprovalInput) error {
 	if v == nil {
 		return nil
@@ -1718,6 +2236,24 @@ func validateOpTagResourceInput(v *TagResourceInput) error {
 	}
 }
 
+func validateOpUnquarantineRegisteredWorkloadInput(v *UnquarantineRegisteredWorkloadInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UnquarantineRegisteredWorkloadInput"}
+	if v.RegistryId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RegistryId"))
+	}
+	if v.RecordId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RecordId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpUntagResourceInput(v *UntagResourceInput) error {
 	if v == nil {
 		return nil
@@ -1728,6 +2264,27 @@ func validateOpUntagResourceInput(v *UntagResourceInput) error {
 	}
 	if v.TagKeys == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("TagKeys"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdatePublisherAssociationApprovalStatusInput(v *UpdatePublisherAssociationApprovalStatusInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdatePublisherAssociationApprovalStatusInput"}
+	if v.RecordArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RecordArn"))
+	}
+	if len(v.ApprovalStatus) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("ApprovalStatus"))
+	}
+	if v.ApprovalStatusReason == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ApprovalStatusReason"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1759,6 +2316,11 @@ func validateOpUpdateRegistryInput(v *UpdateRegistryInput) error {
 			invalidParams.AddNested("AutoDetectionConfiguration", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.RecordVisibilityConfiguration != nil {
+		if err := validateRecordVisibilityConfigurationUpdate(v.RecordVisibilityConfiguration); err != nil {
+			invalidParams.AddNested("RecordVisibilityConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -1780,6 +2342,11 @@ func validateOpUpdateRegistryRecordInput(v *UpdateRegistryRecordInput) error {
 	if v.Descriptors != nil {
 		if err := validateUpdatedDescriptors(v.Descriptors); err != nil {
 			invalidParams.AddNested("Descriptors", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Artifact != nil {
+		if err := validateUpdatedRegistryRecordArtifact(v.Artifact); err != nil {
+			invalidParams.AddNested("Artifact", err.(smithy.InvalidParamsError))
 		}
 	}
 	if v.Provenance != nil {
@@ -1810,6 +2377,21 @@ func validateOpUpdateRegistryRecordStatusInput(v *UpdateRegistryRecordStatusInpu
 	}
 	if v.StatusReason == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("StatusReason"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpValidatePublisherInput(v *ValidatePublisherInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ValidatePublisherInput"}
+	if v.PublisherArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PublisherArn"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

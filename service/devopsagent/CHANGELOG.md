@@ -1,3 +1,125 @@
+# v1.30.0 (2026-12-17)
+
+* **Feature**: AWS DevOps Agent is now AWS Ops Agent. This release updates the service name in the SDK and API documentation. Service identifiers, endpoints, and SDK client names are unchanged.
+* **Dependency Update**: Bump minimum Go version to 1.25.
+* **Dependency Update**: Update to smithy-go v1.31.2.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.29.0 (2026-12-15)
+
+* **Feature**: Adds notification policies. Set notificationPolicy on AssociateService or UpdateAssociation to turn off an integration's notifications or filter them by priority, triage outcome and source.
+* **Dependency Update**: Update to smithy-go v1.31.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.28.0 (2026-12-14)
+
+* **Feature**: Add new cred caching refresh/invalidate behavior for in scope credential providers
+* **Dependency Update**: Update to smithy-go v1.30.0.
+* **Dependency Update**: Update to smithy-go v1.30.1.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.27.0 (2026-12-09)
+
+* **Feature**: Build the legacy endpoint partition tables and region regular expressions lazily on first use instead of at package initialization, which reduces startup allocations and binary size.
+* **Feature**: Reduce the size of generated schema code. This does not change client behavior or the exported API.
+
+# v1.26.1 (2026-12-08)
+
+* **Dependency Update**: Update to smithy-go v1.29.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.26.0 (2026-12-02)
+
+* **Feature**: AWS DevOps Agent adds Agent Space constellations, letting you link Agent Spaces as lead, member, dependency, or consumer so their agents can coordinate investigations across teams.
+
+# v1.25.3 (2026-12-01)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.25.2 (2026-11-27)
+
+* **Dependency Update**: Update smithy-go to v1.28.11
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.25.1 (2026-11-25)
+
+* **Dependency Update**: Update to smithy-go v1.28.10.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.25.0 (2026-11-19)
+
+* **Feature**: AWS DevOps Agent adds AWS Organizations support so that agent spaces can monitor member accounts across an organizational unit.
+
+# v1.24.0 (2026-11-17)
+
+* **Feature**: AWS DevOps Agent adds Code Change Risk Analysis capability and task types, and GetChat and UpdateChat operations to rename, archive, and unarchive chats and filter ListChats by archive status.
+
+# v1.23.0 (2026-11-13)
+
+* **Feature**: AWS DevOps Agent adds bidirectional communication for Microsoft Teams associations. Set msteams.bidirectional with an IAM role so the agent answers mentions in your Teams channels.
+
+# v1.22.6 (2026-11-10)
+
+* **Dependency Update**: Update to smithy-go v1.28.9.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.22.5 (2026-11-06)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.22.4 (2026-11-05)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.22.3 (2026-11-04)
+
+* **Dependency Update**: Update to smithy-go v1.28.8.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.22.2 (2026-10-30)
+
+* **Bug Fix**: Fix malformed JSON when serializing nil lists or maps in union members, map values, and list elements.
+
+# v1.22.1 (2026-10-27)
+
+* **Dependency Update**: Update to smithy-go v1.28.7.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.22.0 (2026-10-22)
+
+* **Feature**: Enable schema-based (de)serialization for this service.
+* **Bug Fix**: Update smithy-go to v1.28.6
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.21.0 (2026-10-21)
+
+* **Feature**: Adds support for Microsoft Teams as a notification service. Associations can now be created and updated with a Microsoft Teams team and channel configuration using the DevOps Agent API and SDKs.
+* **Feature**: Enable schema-based (de)serialization for this service.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.20.0 (2026-10-20)
+
+* **Feature**: Enable schema-based (de)serialization for this service.
+
+# v1.19.0 (2026-10-12)
+
+* **Feature**: Adds support for the includedData field in GetAgentSpace and ListAgentSpaces APIs
+
+# v1.18.1 (2026-10-09.2)
+
+* **Dependency Update**: Update to smithy-go v1.28.5.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.18.0 (2026-10-08)
+
+* **Feature**: Adds release management associations with private network access to AWS DevOps Agent, and a releaseManagementAssociationId field on GitHub and GitLab associations. This helps release management agents (Release-readiness review and Release Testing) access customer resources that are behind a VPC.
+* **Dependency Update**: Update to smithy-go v1.28.4.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.17.2 (2026-10-06)
+
+* No change notes available for this release.
+
 # v1.17.1 (2026-09-24)
 
 * **Dependency Update**: Updated to the latest SDK module versions

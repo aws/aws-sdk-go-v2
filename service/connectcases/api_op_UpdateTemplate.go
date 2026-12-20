@@ -60,6 +60,10 @@ type UpdateTemplateInput struct {
 	// A brief description of the template.
 	Description *string
 
+	// Specifies how to read templateId . To identify the template by its name, set
+	// this to NAME . The default is ID .
+	IdentifierType types.IdentifierType
+
 	// Configuration of layouts associated to the template.
 	LayoutConfiguration *types.LayoutConfiguration
 
@@ -68,6 +72,10 @@ type UpdateTemplateInput struct {
 
 	// A list of fields that must contain a value for a case to be successfully
 	// created with this template.
+	//
+	// To require a Customer Profile when creating cases, include customer_id in this
+	// list. If customer_id is omitted, the Customer Profile field is optional and can
+	// be added, changed, or removed after case creation.
 	RequiredFields []types.RequiredField
 
 	// A list of case rules (also known as [case field conditions]) on a template.
@@ -99,6 +107,9 @@ func (v *UpdateTemplateInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DomainId != nil {
 		s.WriteString(schemas.UpdateTemplateRequest_domainId, *v.DomainId)
 	}
+	if v.IdentifierType != "" {
+		s.WriteString(schemas.UpdateTemplateRequest_identifierType, string(v.IdentifierType))
+	}
 	if v.LayoutConfiguration != nil {
 		s.WriteStruct(schemas.UpdateTemplateRequest_layoutConfiguration)
 		v.LayoutConfiguration.SerializeMembers(s)
@@ -107,12 +118,18 @@ func (v *UpdateTemplateInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.UpdateTemplateRequest_name, *v.Name)
 	}
-	serializeRequiredFieldList(s, schemas.UpdateTemplateRequest_requiredFields, v.RequiredFields)
-	serializeTemplateCaseRuleList(s, schemas.UpdateTemplateRequest_rules, v.Rules)
+	if v.RequiredFields != nil {
+		serializeRequiredFieldList(s, schemas.UpdateTemplateRequest_requiredFields, v.RequiredFields)
+	}
+	if v.Rules != nil {
+		serializeTemplateCaseRuleList(s, schemas.UpdateTemplateRequest_rules, v.Rules)
+	}
 	if v.Status != "" {
 		s.WriteString(schemas.UpdateTemplateRequest_status, string(v.Status))
 	}
-	serializeTagPropagationConfigurationList(s, schemas.UpdateTemplateRequest_tagPropagationConfigurations, v.TagPropagationConfigurations)
+	if v.TagPropagationConfigurations != nil {
+		serializeTagPropagationConfigurationList(s, schemas.UpdateTemplateRequest_tagPropagationConfigurations, v.TagPropagationConfigurations)
+	}
 	if v.TemplateId != nil {
 		s.WriteString(schemas.UpdateTemplateRequest_templateId, *v.TemplateId)
 	}
@@ -126,6 +143,13 @@ func (v *UpdateTemplateInput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.UpdateTemplateRequest_domainId:
 			v.DomainId = new(string)
 			return d.ReadString(schemas.UpdateTemplateRequest_domainId, v.DomainId)
+		case schemas.UpdateTemplateRequest_identifierType:
+			var ev string
+			if err := d.ReadString(schemas.UpdateTemplateRequest_identifierType, &ev); err != nil {
+				return err
+			}
+			v.IdentifierType = types.IdentifierType(ev)
+			return nil
 		case schemas.UpdateTemplateRequest_layoutConfiguration:
 			v.LayoutConfiguration = &types.LayoutConfiguration{}
 			return v.LayoutConfiguration.Deserialize(d)

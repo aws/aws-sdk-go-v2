@@ -88,7 +88,8 @@ type UpdateRegexPatternSetInput struct {
 	RegularExpressionList []types.Regex
 
 	// Specifies whether this is for a global resource type, such as a Amazon
-	// CloudFront distribution. For an Amplify application, use CLOUDFRONT .
+	// CloudFront distribution. For an Amplify or Amazon Web Services Amplify Gen 3
+	// application, use CLOUDFRONT .
 	//
 	// To work with CloudFront, you must also specify the Region US East (N. Virginia)
 	// as follows:
@@ -126,7 +127,9 @@ func (v *UpdateRegexPatternSetInput) SerializeMembers(s smithy.ShapeSerializer) 
 	if v.Name != nil {
 		s.WriteString(schemas.UpdateRegexPatternSetRequest_Name, *v.Name)
 	}
-	serializeRegularExpressionList(s, schemas.UpdateRegexPatternSetRequest_RegularExpressionList, v.RegularExpressionList)
+	if v.RegularExpressionList != nil {
+		serializeRegularExpressionList(s, schemas.UpdateRegexPatternSetRequest_RegularExpressionList, v.RegularExpressionList)
+	}
 	if v.Scope != "" {
 		s.WriteString(schemas.UpdateRegexPatternSetRequest_Scope, string(v.Scope))
 	}

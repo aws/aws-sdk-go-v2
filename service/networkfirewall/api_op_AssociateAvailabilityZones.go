@@ -52,6 +52,19 @@ type AssociateAvailabilityZonesInput struct {
 	// You must specify the ARN or the name, and you can specify both.
 	FirewallName *string
 
+	// The type of firewall that the request targets. Network Firewall supports the
+	// following firewall types:
+	//
+	//   - IGW_FIREWALL - An internet gateway firewall, which Amazon Web Services
+	//   Network Security Manager creates and manages for a VPC.
+	//
+	//   - FIREWALL - A standard Network Firewall firewall.
+	//
+	// If you specify the firewall ARN, the type must match the resource type in the
+	// ARN. If you specify only the firewall name, Network Firewall uses this value to
+	// identify the firewall. If you don't specify a type, the default is FIREWALL .
+	FirewallType types.FirewallType
+
 	// An optional token that you can use for optimistic locking. Network Firewall
 	// returns a token to your requests that access the firewall. The token marks the
 	// state of the firewall resource at the time of the request.
@@ -78,12 +91,17 @@ func (v *AssociateAvailabilityZonesInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AssociateAvailabilityZonesInput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAvailabilityZoneMappings(s, schemas.AssociateAvailabilityZonesRequest_AvailabilityZoneMappings, v.AvailabilityZoneMappings)
+	if v.AvailabilityZoneMappings != nil {
+		serializeAvailabilityZoneMappings(s, schemas.AssociateAvailabilityZonesRequest_AvailabilityZoneMappings, v.AvailabilityZoneMappings)
+	}
 	if v.FirewallArn != nil {
 		s.WriteString(schemas.AssociateAvailabilityZonesRequest_FirewallArn, *v.FirewallArn)
 	}
 	if v.FirewallName != nil {
 		s.WriteString(schemas.AssociateAvailabilityZonesRequest_FirewallName, *v.FirewallName)
+	}
+	if v.FirewallType != "" {
+		s.WriteString(schemas.AssociateAvailabilityZonesRequest_FirewallType, string(v.FirewallType))
 	}
 	if v.UpdateToken != nil {
 		s.WriteString(schemas.AssociateAvailabilityZonesRequest_UpdateToken, *v.UpdateToken)
@@ -132,7 +150,9 @@ func (v *AssociateAvailabilityZonesOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AssociateAvailabilityZonesOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAvailabilityZoneMappings(s, schemas.AssociateAvailabilityZonesResponse_AvailabilityZoneMappings, v.AvailabilityZoneMappings)
+	if v.AvailabilityZoneMappings != nil {
+		serializeAvailabilityZoneMappings(s, schemas.AssociateAvailabilityZonesResponse_AvailabilityZoneMappings, v.AvailabilityZoneMappings)
+	}
 	if v.FirewallArn != nil {
 		s.WriteString(schemas.AssociateAvailabilityZonesResponse_FirewallArn, *v.FirewallArn)
 	}
@@ -176,6 +196,9 @@ func (c *Client) addOperationAssociateAvailabilityZonesMiddlewares(stack *middle
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

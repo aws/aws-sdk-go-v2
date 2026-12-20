@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeVpcAttributeResponse><enableDnsHostnames><value>true</value></enableDnsHostnames><enableDnsSupport><value>true</value></enableDnsSupport><enableNetworkAddressUsageMetrics><value>true</value></enableNetworkAddressUsageMetrics><vpcId>__VpcId__</vpcId></DescribeVpcAttributeResponse>

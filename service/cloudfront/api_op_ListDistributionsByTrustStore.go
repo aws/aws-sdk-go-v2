@@ -5,7 +5,9 @@ package cloudfront
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -44,6 +46,24 @@ type ListDistributionsByTrustStoreInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListDistributionsByTrustStoreInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListDistributionsByTrustStoreRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListDistributionsByTrustStoreInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Marker != nil {
+		s.WriteString(schemas.ListDistributionsByTrustStoreRequest_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListDistributionsByTrustStoreRequest_MaxItems, *v.MaxItems)
+	}
+	if v.TrustStoreIdentifier != nil {
+		s.WriteString(schemas.ListDistributionsByTrustStoreRequest_TrustStoreIdentifier, *v.TrustStoreIdentifier)
+	}
+}
+
 type ListDistributionsByTrustStoreOutput struct {
 
 	// A distribution list.
@@ -55,13 +75,34 @@ type ListDistributionsByTrustStoreOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListDistributionsByTrustStoreOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListDistributionsByTrustStoreResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListDistributionsByTrustStoreOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DistributionList != nil {
+		s.WriteStruct(schemas.ListDistributionsByTrustStoreResult_DistributionList)
+		v.DistributionList.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ListDistributionsByTrustStoreOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListDistributionsByTrustStoreResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListDistributionsByTrustStoreResult_DistributionList:
+			v.DistributionList = &types.DistributionList{}
+			return v.DistributionList.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListDistributionsByTrustStoreMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListDistributionsByTrustStore{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListDistributionsByTrustStore, schemas.ListDistributionsByTrustStoreRequest, schemas.ListDistributionsByTrustStoreResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListDistributionsByTrustStore{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListDistributionsByTrustStore, schemas.ListDistributionsByTrustStoreRequest, schemas.ListDistributionsByTrustStoreResult), output: &ListDistributionsByTrustStoreOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

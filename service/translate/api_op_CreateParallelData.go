@@ -91,7 +91,9 @@ func (v *CreateParallelDataInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.ParallelDataConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTagList(s, schemas.CreateParallelDataRequest_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateParallelDataRequest_Tags, v.Tags)
+	}
 }
 
 type CreateParallelDataOutput struct {
@@ -155,6 +157,9 @@ func (c *Client) addOperationCreateParallelDataMiddlewares(stack *middleware.Sta
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

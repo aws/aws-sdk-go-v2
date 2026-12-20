@@ -298,6 +298,32 @@ func TestUpdateResponseSnapshot_DeleteProcurementPortalPreference(t *testing.T) 
 	}
 }
 
+func TestUpdateResponseSnapshot_GetEinvoiceDocument(t *testing.T) {
+	want := &GetEinvoiceDocumentOutput{
+		EinvoiceId:     ptr.String("__EinvoiceId__"),
+		DocumentFormat: types.DocumentFormat("UBL_2_1"),
+		Document:       ptr.String("__Document__"),
+	}
+	proto := awsjson.New10(schemas.Invoicing)
+	opSchema := smithy.NewOperationSchema(schemas.GetEinvoiceDocument, schemas.GetEinvoiceDocumentResponse, schemas.GetEinvoiceDocumentResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetEinvoiceDocument.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_GetInvoicePDF(t *testing.T) {
 	want := &GetInvoicePDFOutput{
 		InvoicePDF: &types.InvoicePDF{
@@ -387,6 +413,7 @@ func TestUpdateResponseSnapshot_GetProcurementPortalPreference(t *testing.T) {
 			ProcurementPortalName:          types.ProcurementPortalName("SAP_BUSINESS_NETWORK"),
 			BuyerDomain:                    types.BuyerDomain("NetworkID"),
 			BuyerIdentifier:                ptr.String("__BuyerIdentifier__"),
+			EinvoiceDeliveryEmail:          ptr.String("__EinvoiceDeliveryEmail__"),
 			SupplierDomain:                 types.SupplierDomain("NetworkID"),
 			SupplierIdentifier:             ptr.String("__SupplierIdentifier__"),
 			Selector: &types.ProcurementPortalPreferenceSelector{
@@ -410,6 +437,7 @@ func TestUpdateResponseSnapshot_GetProcurementPortalPreference(t *testing.T) {
 				ProcurementPortalSharedSecret:     ptr.String("__ProcurementPortalSharedSecret__"),
 				ProcurementPortalInstanceEndpoint: ptr.String("__ProcurementPortalInstanceEndpoint__"),
 				PurchaseOrderRetrievalEndpoint:    ptr.String("__PurchaseOrderRetrievalEndpoint__"),
+				EinvoiceDeliveryEmail:             ptr.String("__EinvoiceDeliveryEmail__"),
 			},
 			EinvoiceDeliveryEnabled: ptr.Bool(true),
 			EinvoiceDeliveryPreference: &types.EinvoiceDeliveryPreference{
@@ -436,6 +464,10 @@ func TestUpdateResponseSnapshot_GetProcurementPortalPreference(t *testing.T) {
 				EinvoiceDeliveryActivationDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 			PurchaseOrderRetrievalEnabled: ptr.Bool(true),
+			MarketplacePunchOutEnabled:    ptr.Bool(true),
+			MarketplacePunchOutPreference: &types.MarketplacePunchOutPreference{
+				ApprovalRequestRedirectUrl: ptr.String("__ApprovalRequestRedirectUrl__"),
+			},
 			Contacts: []types.Contact{
 				{
 					Name:  ptr.String("__Name__"),
@@ -990,6 +1022,7 @@ func TestUpdateResponseSnapshot_ListProcurementPortalPreferences(t *testing.T) {
 				},
 				EinvoiceDeliveryEnabled:                      ptr.Bool(true),
 				PurchaseOrderRetrievalEnabled:                ptr.Bool(true),
+				MarketplacePunchOutEnabled:                   ptr.Bool(true),
 				EinvoiceDeliveryPreferenceStatus:             types.ProcurementPortalPreferenceStatus("PENDING_VERIFICATION"),
 				EinvoiceDeliveryPreferenceStatusReason:       ptr.String("__EinvoiceDeliveryPreferenceStatusReason__"),
 				PurchaseOrderRetrievalPreferenceStatus:       types.ProcurementPortalPreferenceStatus("PENDING_VERIFICATION"),
@@ -1018,6 +1051,7 @@ func TestUpdateResponseSnapshot_ListProcurementPortalPreferences(t *testing.T) {
 				},
 				EinvoiceDeliveryEnabled:                      ptr.Bool(true),
 				PurchaseOrderRetrievalEnabled:                ptr.Bool(true),
+				MarketplacePunchOutEnabled:                   ptr.Bool(true),
 				EinvoiceDeliveryPreferenceStatus:             types.ProcurementPortalPreferenceStatus("PENDING_VERIFICATION"),
 				EinvoiceDeliveryPreferenceStatusReason:       ptr.String("__EinvoiceDeliveryPreferenceStatusReason__"),
 				PurchaseOrderRetrievalPreferenceStatus:       types.ProcurementPortalPreferenceStatus("PENDING_VERIFICATION"),

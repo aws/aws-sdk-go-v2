@@ -6,13 +6,42 @@ import (
 	"context"
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/service/cloudwatchomni/schemas"
+	"github.com/aws/aws-sdk-go-v2/service/cloudwatchomni/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	"time"
 )
 
-// Creates or updates the intelligence configuration for the calling account.
-// Account is identified via FAS (caller identity).
+// Creates or updates the intelligence configuration for the calling account in
+// the current Region. The account is the account of the caller's credentials; the
+// request does not name it. Set intelligenceEnabled to true to enable
+// Observations, or to false to disable it. A request that sets no setting fails
+// with ValidationException. Each setting that the request sends replaces the
+// stored value, and each setting that it omits stays unchanged. An
+// automatic-investigation entry for the stored integration sent without
+// minimumSeverity keeps the stored minimumSeverity.
+//
+// The service does not check whether the configuration changed after the caller
+// last read it. The request carries no version, so a request based on an earlier
+// GetIntelligenceConfiguration response replaces any change saved after that read,
+// and no error is returned. One exception is a notification target sent with a
+// targetId that is no longer stored, for example because another save removed it,
+// which fails with ValidationException. ConflictException means only that another
+// update was saved while this request was being processed, after the service read
+// the configuration for this request and before it saved the result. The service
+// checks for such a change to the notification targets when the request carries
+// notificationTargets, to the automatic-investigation entries when it carries
+// autoInvestigations, and to the KMS key when it sets a new key or removes the
+// key. A request that adds a notification target or changes its filter also fails
+// with ConflictException if Observations is turned off while the request is being
+// processed. Other updates saved while the request is being processed can also
+// cause ConflictException. When the request fails with ConflictException, nothing
+// is saved. To lower the chance of replacing another caller's change, call
+// GetIntelligenceConfiguration right before saving, and omit each setting that you
+// do not mean to change.
+//
+// The service does not use clientToken to recognize a retry, so a retried request
+// is processed again like a new one (see clientToken).
 func (c *Client) PutIntelligenceConfiguration(ctx context.Context, params *PutIntelligenceConfigurationInput, optFns ...func(*Options)) (*PutIntelligenceConfigurationOutput, error) {
 	if params == nil {
 		params = &PutIntelligenceConfigurationInput{}
@@ -31,12 +60,78 @@ func (c *Client) PutIntelligenceConfiguration(ctx context.Context, params *PutIn
 // The request for updating the intelligence configuration of the calling account.
 type PutIntelligenceConfigurationInput struct {
 
-	// Idempotency token for safe retries. Repeating a request with the same token
-	// applies the update at most once instead of reprocessing it.
+	// The automatic-investigation entries for the account in this Region. Omit it to
+	// leave the stored entries unchanged, send an empty list to turn automatic
+	// investigations off, and send any other list to replace the stored entries in
+	// full. An entry for the stored integration sent without minimumSeverity keeps the
+	// stored minimumSeverity.
+	//
+	// Each entry names the ARN of an active AWS DevOps Agent integration in the
+	// account and Region. For each entry that the request adds, or whose integration
+	// or effective minimumSeverity it changes, the caller needs permission to view and
+	// to invoke that integration. At most one entry is accepted, and it covers the
+	// entire account. If any check fails, the request fails and nothing is stored. If
+	// the stored entries change while the request is being saved, the request fails
+	// with ConflictException and nothing is stored, so the caller reads the
+	// configuration again and retries. There is no version member to send for these
+	// entries: the service compares against the entries it read for this request.
+	//
+	// Observations is in preview release and is subject to change.
+	AutoInvestigations []types.AutoInvestigationEntry
+
+	// A token that identifies the request: 1 to 64 printable ASCII characters, with
+	// no spaces. For this operation, the token does not make a retry safe: the service
+	// checks only its format, and does not store the token or compare it with earlier
+	// requests, so a request sent again with the same token is processed again as a
+	// new request, not answered with the first result. Sending the same settings again
+	// saves them again, and a notification target sent without a targetId is added
+	// again with a new targetId. A retry fails with ConflictException only if another
+	// update of the configuration is saved while the retry is being processed. To find
+	// out whether an earlier attempt was saved, call GetIntelligenceConfiguration.
 	ClientToken *string
 
+	// Whether to enable Observations, which detects anomalies and correlates them
+	// into observations, for the calling account. Set it to true to enable and to
+	// false to disable.
+	//
+	// Observations is in preview release and is subject to change.
+	IntelligenceEnabled *bool
+
 	// Optional KMS key ARN to configure customer-managed encryption for anomaly data.
+	// The key must be in the calling account and in the current Region. A key in
+	// another account or another Region fails with ValidationException and nothing is
+	// saved.
 	KmsKeyArn *string
+
+	// The destinations Intelligence notifications are sent to. Omit it to leave the
+	// stored targets unchanged, send an empty list to remove all targets, and send any
+	// other list to replace the stored list in full.
+	//
+	// Send a new entry without a targetId; the service assigns one. For an existing
+	// entry, echo its targetId and its target, including metadata, unchanged; its
+	// filter may change. Every write that changes the list re-validates all of its
+	// targets, and if any target fails, the request fails with ValidationException and
+	// nothing is stored.
+	//
+	// A save that adds a target, or changes the filter of a stored target, needs
+	// Intelligence already enabled on the account and not turned off by the same
+	// request, permission to view observations (cloudwatch:ListObservations), and
+	// kms:Decrypt on the configuration's customer managed key when one is set. A save
+	// that adds a slack or pagerduty target, or changes its filter, also needs
+	// cloudwatch:InvokeIntegration on its integration. A save that adds an sns target
+	// also needs sns:GetTopicAttributes on its topic. Removing targets and sending an
+	// empty list need none of these.
+	//
+	// The list replaces the targets stored when the service reads the configuration
+	// for this request, so of two requests that change the targets one after the
+	// other, the later one replaces the list the earlier one saved. If the stored
+	// targets change while the request is being saved, the request fails with
+	// ConflictException and nothing is stored, so the caller reads the configuration
+	// again and retries. There is no version member to send for the targets: the
+	// service compares against the targets it read for this request.
+	//
+	// Observations is in preview release and is subject to change.
+	NotificationTargets []types.IntelligenceNotificationTargetEntry
 
 	// Set to true to disassociate the configured KMS key. Mutually exclusive with
 	// kmsKeyArn; the service returns ValidationException if both are provided.
@@ -52,11 +147,20 @@ func (v *PutIntelligenceConfigurationInput) Serialize(s smithy.ShapeSerializer) 
 }
 
 func (v *PutIntelligenceConfigurationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AutoInvestigations != nil {
+		serializeAutoInvestigationEntryList(s, schemas.PutIntelligenceConfigurationInput_autoInvestigations, v.AutoInvestigations)
+	}
 	if v.ClientToken != nil {
 		s.WriteString(schemas.PutIntelligenceConfigurationInput_clientToken, *v.ClientToken)
 	}
+	if v.IntelligenceEnabled != nil {
+		s.WriteBool(schemas.PutIntelligenceConfigurationInput_intelligenceEnabled, *v.IntelligenceEnabled)
+	}
 	if v.KmsKeyArn != nil {
 		s.WriteString(schemas.PutIntelligenceConfigurationInput_kmsKeyArn, *v.KmsKeyArn)
+	}
+	if v.NotificationTargets != nil {
+		serializeIntelligenceNotificationTargetList(s, schemas.PutIntelligenceConfigurationInput_notificationTargets, v.NotificationTargets)
 	}
 	if v.RemoveKmsKey != nil {
 		s.WriteBool(schemas.PutIntelligenceConfigurationInput_removeKmsKey, *v.RemoveKmsKey)
@@ -81,8 +185,27 @@ type PutIntelligenceConfigurationOutput struct {
 	// This member is required.
 	UpdatedAt *time.Time
 
+	// The automatic-investigation entries for the account in this Region. Absent or
+	// empty means automatic investigations are off.
+	//
+	// Observations is in preview release and is subject to change.
+	AutoInvestigations []types.AutoInvestigationEntry
+
+	// Whether Observations, which detects anomalies and correlates them into
+	// observations, is enabled for the account. It is false when the account has not
+	// enabled it.
+	//
+	// Observations is in preview release and is subject to change.
+	IntelligenceEnabled *bool
+
 	// The currently active KMS key ARN for customer-managed encryption, if configured.
 	KmsKeyArn *string
+
+	// The destinations Intelligence notifications are sent to. Every entry carries
+	// its service-assigned targetId.
+	//
+	// Observations is in preview release and is subject to change.
+	NotificationTargets []types.IntelligenceNotificationTargetEntry
 
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -100,11 +223,20 @@ func (v *PutIntelligenceConfigurationOutput) SerializeMembers(s smithy.ShapeSeri
 	if v.AccountId != nil {
 		s.WriteString(schemas.PutIntelligenceConfigurationOutput_accountId, *v.AccountId)
 	}
+	if v.AutoInvestigations != nil {
+		serializeAutoInvestigationEntryList(s, schemas.PutIntelligenceConfigurationOutput_autoInvestigations, v.AutoInvestigations)
+	}
 	if v.CreatedAt != nil {
 		s.WriteTime(schemas.PutIntelligenceConfigurationOutput_createdAt, *v.CreatedAt)
 	}
+	if v.IntelligenceEnabled != nil {
+		s.WriteBool(schemas.PutIntelligenceConfigurationOutput_intelligenceEnabled, *v.IntelligenceEnabled)
+	}
 	if v.KmsKeyArn != nil {
 		s.WriteString(schemas.PutIntelligenceConfigurationOutput_kmsKeyArn, *v.KmsKeyArn)
+	}
+	if v.NotificationTargets != nil {
+		serializeIntelligenceNotificationTargetList(s, schemas.PutIntelligenceConfigurationOutput_notificationTargets, v.NotificationTargets)
 	}
 	if v.UpdatedAt != nil {
 		s.WriteTime(schemas.PutIntelligenceConfigurationOutput_updatedAt, *v.UpdatedAt)
@@ -116,12 +248,19 @@ func (v *PutIntelligenceConfigurationOutput) Deserialize(d smithy.ShapeDeseriali
 		case schemas.PutIntelligenceConfigurationOutput_accountId:
 			v.AccountId = new(string)
 			return d.ReadString(schemas.PutIntelligenceConfigurationOutput_accountId, v.AccountId)
+		case schemas.PutIntelligenceConfigurationOutput_autoInvestigations:
+			return deserializeAutoInvestigationEntryList(d, schemas.PutIntelligenceConfigurationOutput_autoInvestigations, &v.AutoInvestigations)
 		case schemas.PutIntelligenceConfigurationOutput_createdAt:
 			v.CreatedAt = new(time.Time)
 			return d.ReadTime(schemas.PutIntelligenceConfigurationOutput_createdAt, v.CreatedAt)
+		case schemas.PutIntelligenceConfigurationOutput_intelligenceEnabled:
+			v.IntelligenceEnabled = new(bool)
+			return d.ReadBool(schemas.PutIntelligenceConfigurationOutput_intelligenceEnabled, v.IntelligenceEnabled)
 		case schemas.PutIntelligenceConfigurationOutput_kmsKeyArn:
 			v.KmsKeyArn = new(string)
 			return d.ReadString(schemas.PutIntelligenceConfigurationOutput_kmsKeyArn, v.KmsKeyArn)
+		case schemas.PutIntelligenceConfigurationOutput_notificationTargets:
+			return deserializeIntelligenceNotificationTargetList(d, schemas.PutIntelligenceConfigurationOutput_notificationTargets, &v.NotificationTargets)
 		case schemas.PutIntelligenceConfigurationOutput_updatedAt:
 			v.UpdatedAt = new(time.Time)
 			return d.ReadTime(schemas.PutIntelligenceConfigurationOutput_updatedAt, v.UpdatedAt)
@@ -153,6 +292,9 @@ func (c *Client) addOperationPutIntelligenceConfigurationMiddlewares(stack *midd
 		return err
 	}
 	if err = addIdempotencyToken_opPutIntelligenceConfigurationMiddleware(stack, options); err != nil {
+		return err
+	}
+	if err = addOpPutIntelligenceConfigurationValidationMiddleware(stack); err != nil {
 		return err
 	}
 	if err = addRequestIDRetrieverMiddleware(stack); err != nil {

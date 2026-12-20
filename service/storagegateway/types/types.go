@@ -32,7 +32,9 @@ func (v *AutomaticTapeCreationPolicyInfo) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AutomaticTapeCreationPolicyInfo) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAutomaticTapeCreationRules(s, schemas.AutomaticTapeCreationPolicyInfo_AutomaticTapeCreationRules, v.AutomaticTapeCreationRules)
+	if v.AutomaticTapeCreationRules != nil {
+		serializeAutomaticTapeCreationRules(s, schemas.AutomaticTapeCreationPolicyInfo_AutomaticTapeCreationRules, v.AutomaticTapeCreationRules)
+	}
 	if v.GatewayARN != nil {
 		s.WriteString(schemas.AutomaticTapeCreationPolicyInfo_GatewayARN, *v.GatewayARN)
 	}
@@ -215,7 +217,9 @@ func (v *BandwidthRateLimitInterval) SerializeMembers(s smithy.ShapeSerializer) 
 	if v.AverageUploadRateLimitInBitsPerSec != nil {
 		s.WriteInt64(schemas.BandwidthRateLimitInterval_AverageUploadRateLimitInBitsPerSec, *v.AverageUploadRateLimitInBitsPerSec)
 	}
-	serializeDaysOfWeek(s, schemas.BandwidthRateLimitInterval_DaysOfWeek, v.DaysOfWeek)
+	if v.DaysOfWeek != nil {
+		serializeDaysOfWeek(s, schemas.BandwidthRateLimitInterval_DaysOfWeek, v.DaysOfWeek)
+	}
 	if v.EndHourOfDay != nil {
 		s.WriteInt32(schemas.BandwidthRateLimitInterval_EndHourOfDay, *v.EndHourOfDay)
 	}
@@ -300,10 +304,10 @@ type CachediSCSIVolume struct {
 	// have this timestamp.
 	CreatedDate *time.Time
 
-	// Optional. The Amazon Resource Name (ARN) of a symmetric customer master key
-	// (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not
-	// support asymmetric CMKs. This value must be set if KMSEncrypted is true , or if
-	// EncryptionType is SseKms or DsseKms .
+	// Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon
+	// S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys.
+	// This value must be set if KMSEncrypted is true , or if EncryptionType is SseKms
+	// or DsseKms .
 	KMSKey *string
 
 	// If the cached volume was created from a snapshot, this field contains the
@@ -508,7 +512,9 @@ func (v *CacheReportFilter) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != "" {
 		s.WriteString(schemas.CacheReportFilter_Name, string(v.Name))
 	}
-	serializeCacheReportFilterValues(s, schemas.CacheReportFilter_Values, v.Values)
+	if v.Values != nil {
+		serializeCacheReportFilterValues(s, schemas.CacheReportFilter_Values, v.Values)
+	}
 }
 func (v *CacheReportFilter) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CacheReportFilter, func(s *smithy.Schema) error {
@@ -590,11 +596,15 @@ func (v *CacheReportInfo) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.EndTime != nil {
 		s.WriteTime(schemas.CacheReportInfo_EndTime, *v.EndTime)
 	}
-	serializeCacheReportFilterList(s, schemas.CacheReportInfo_ExclusionFilters, v.ExclusionFilters)
+	if v.ExclusionFilters != nil {
+		serializeCacheReportFilterList(s, schemas.CacheReportInfo_ExclusionFilters, v.ExclusionFilters)
+	}
 	if v.FileShareARN != nil {
 		s.WriteString(schemas.CacheReportInfo_FileShareARN, *v.FileShareARN)
 	}
-	serializeCacheReportFilterList(s, schemas.CacheReportInfo_InclusionFilters, v.InclusionFilters)
+	if v.InclusionFilters != nil {
+		serializeCacheReportFilterList(s, schemas.CacheReportInfo_InclusionFilters, v.InclusionFilters)
+	}
 	if v.LocationARN != nil {
 		s.WriteString(schemas.CacheReportInfo_LocationARN, *v.LocationARN)
 	}
@@ -610,7 +620,9 @@ func (v *CacheReportInfo) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.StartTime != nil {
 		s.WriteTime(schemas.CacheReportInfo_StartTime, *v.StartTime)
 	}
-	serializeTags(s, schemas.CacheReportInfo_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTags(s, schemas.CacheReportInfo_Tags, v.Tags)
+	}
 }
 func (v *CacheReportInfo) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CacheReportInfo, func(s *smithy.Schema) error {
@@ -826,7 +838,9 @@ func (v *Disk) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DiskAllocationType != nil {
 		s.WriteString(schemas.Disk_DiskAllocationType, *v.DiskAllocationType)
 	}
-	serializeDiskAttributeList(s, schemas.Disk_DiskAttributeList, v.DiskAttributeList)
+	if v.DiskAttributeList != nil {
+		serializeDiskAttributeList(s, schemas.Disk_DiskAttributeList, v.DiskAttributeList)
+	}
 	if v.DiskId != nil {
 		s.WriteString(schemas.Disk_DiskId, *v.DiskId)
 	}
@@ -894,7 +908,9 @@ func (v *EndpointNetworkConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *EndpointNetworkConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeIpAddressList(s, schemas.EndpointNetworkConfiguration_IpAddresses, v.IpAddresses)
+	if v.IpAddresses != nil {
+		serializeIpAddressList(s, schemas.EndpointNetworkConfiguration_IpAddresses, v.IpAddresses)
+	}
 }
 func (v *EndpointNetworkConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.EndpointNetworkConfiguration, func(s *smithy.Schema) error {
@@ -1051,14 +1067,18 @@ func (v *FileSystemAssociationInfo) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FileSystemAssociationStatus != nil {
 		s.WriteString(schemas.FileSystemAssociationInfo_FileSystemAssociationStatus, *v.FileSystemAssociationStatus)
 	}
-	serializeFileSystemAssociationStatusDetails(s, schemas.FileSystemAssociationInfo_FileSystemAssociationStatusDetails, v.FileSystemAssociationStatusDetails)
+	if v.FileSystemAssociationStatusDetails != nil {
+		serializeFileSystemAssociationStatusDetails(s, schemas.FileSystemAssociationInfo_FileSystemAssociationStatusDetails, v.FileSystemAssociationStatusDetails)
+	}
 	if v.GatewayARN != nil {
 		s.WriteString(schemas.FileSystemAssociationInfo_GatewayARN, *v.GatewayARN)
 	}
 	if v.LocationARN != nil {
 		s.WriteString(schemas.FileSystemAssociationInfo_LocationARN, *v.LocationARN)
 	}
-	serializeTags(s, schemas.FileSystemAssociationInfo_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTags(s, schemas.FileSystemAssociationInfo_Tags, v.Tags)
+	}
 }
 func (v *FileSystemAssociationInfo) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.FileSystemAssociationInfo, func(s *smithy.Schema) error {
@@ -1533,10 +1553,10 @@ type NFSFileShareInfo struct {
 	// Deprecated: KMSEncrypted is deprecated, use EncryptionType instead.
 	KMSEncrypted bool
 
-	// Optional. The Amazon Resource Name (ARN) of a symmetric customer master key
-	// (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not
-	// support asymmetric CMKs. This value must be set if KMSEncrypted is true , or if
-	// EncryptionType is SseKms or DsseKms .
+	// Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon
+	// S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys.
+	// This value must be set if KMSEncrypted is true , or if EncryptionType is SseKms
+	// or DsseKms .
 	KMSKey *string
 
 	// A custom ARN for the backend storage used for storing data for file shares. It
@@ -1669,7 +1689,9 @@ func (v *NFSFileShareInfo) SerializeMembers(s smithy.ShapeSerializer) {
 		v.CacheAttributes.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeFileShareClientList(s, schemas.NFSFileShareInfo_ClientList, v.ClientList)
+	if v.ClientList != nil {
+		serializeFileShareClientList(s, schemas.NFSFileShareInfo_ClientList, v.ClientList)
+	}
 	if v.DefaultStorageClass != nil {
 		s.WriteString(schemas.NFSFileShareInfo_DefaultStorageClass, *v.DefaultStorageClass)
 	}
@@ -1729,7 +1751,9 @@ func (v *NFSFileShareInfo) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Squash != nil {
 		s.WriteString(schemas.NFSFileShareInfo_Squash, *v.Squash)
 	}
-	serializeTags(s, schemas.NFSFileShareInfo_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTags(s, schemas.NFSFileShareInfo_Tags, v.Tags)
+	}
 	if v.VPCEndpointDNSName != nil {
 		s.WriteString(schemas.NFSFileShareInfo_VPCEndpointDNSName, *v.VPCEndpointDNSName)
 	}
@@ -2028,10 +2052,10 @@ type SMBFileShareInfo struct {
 	// Deprecated: KMSEncrypted is deprecated, use EncryptionType instead.
 	KMSEncrypted bool
 
-	// Optional. The Amazon Resource Name (ARN) of a symmetric customer master key
-	// (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not
-	// support asymmetric CMKs. This value must be set if KMSEncrypted is true , or if
-	// EncryptionType is SseKms or DsseKms .
+	// Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon
+	// S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys.
+	// This value must be set if KMSEncrypted is true , or if EncryptionType is SseKms
+	// or DsseKms .
 	KMSKey *string
 
 	// A custom ARN for the backend storage used for storing data for file shares. It
@@ -2163,7 +2187,9 @@ func (v *SMBFileShareInfo) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AccessBasedEnumeration != nil {
 		s.WriteBool(schemas.SMBFileShareInfo_AccessBasedEnumeration, *v.AccessBasedEnumeration)
 	}
-	serializeUserList(s, schemas.SMBFileShareInfo_AdminUserList, v.AdminUserList)
+	if v.AdminUserList != nil {
+		serializeUserList(s, schemas.SMBFileShareInfo_AdminUserList, v.AdminUserList)
+	}
 	if v.AuditDestinationARN != nil {
 		s.WriteString(schemas.SMBFileShareInfo_AuditDestinationARN, *v.AuditDestinationARN)
 	}
@@ -2205,7 +2231,9 @@ func (v *SMBFileShareInfo) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.GuessMIMETypeEnabled != nil {
 		s.WriteBool(schemas.SMBFileShareInfo_GuessMIMETypeEnabled, *v.GuessMIMETypeEnabled)
 	}
-	serializeUserList(s, schemas.SMBFileShareInfo_InvalidUserList, v.InvalidUserList)
+	if v.InvalidUserList != nil {
+		serializeUserList(s, schemas.SMBFileShareInfo_InvalidUserList, v.InvalidUserList)
+	}
 	if v.KMSEncrypted != false {
 		s.WriteBool(schemas.SMBFileShareInfo_KMSEncrypted, v.KMSEncrypted)
 	}
@@ -2239,11 +2267,15 @@ func (v *SMBFileShareInfo) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SMBACLEnabled != nil {
 		s.WriteBool(schemas.SMBFileShareInfo_SMBACLEnabled, *v.SMBACLEnabled)
 	}
-	serializeTags(s, schemas.SMBFileShareInfo_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTags(s, schemas.SMBFileShareInfo_Tags, v.Tags)
+	}
 	if v.VPCEndpointDNSName != nil {
 		s.WriteString(schemas.SMBFileShareInfo_VPCEndpointDNSName, *v.VPCEndpointDNSName)
 	}
-	serializeUserList(s, schemas.SMBFileShareInfo_ValidUserList, v.ValidUserList)
+	if v.ValidUserList != nil {
+		serializeUserList(s, schemas.SMBFileShareInfo_ValidUserList, v.ValidUserList)
+	}
 }
 func (v *SMBFileShareInfo) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SMBFileShareInfo, func(s *smithy.Schema) error {
@@ -2350,6 +2382,115 @@ func (v *SMBFileShareInfo) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Contains the common name, issuer, and expiry of one certificate in the bundle
+// that the gateway stores for LDAPS, and when the gateway accepted that bundle.
+type SMBLdapsCertificateInfo struct {
+
+	// The common name (CN) of the certificate subject, or the full subject
+	// distinguished name if the subject has no CN.
+	CommonName *string
+
+	// The date and time when the certificate expires.
+	ExpiresAt *time.Time
+
+	// The date and time when the gateway accepted the bundle that contains this
+	// certificate. All certificates in one bundle have the same value.
+	ImportedAt *time.Time
+
+	// The common name (CN) of the certificate issuer, or the full issuer
+	// distinguished name if the issuer has no CN.
+	Issuer *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SMBLdapsCertificateInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SMBLdapsCertificateInfo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SMBLdapsCertificateInfo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CommonName != nil {
+		s.WriteString(schemas.SMBLdapsCertificateInfo_CommonName, *v.CommonName)
+	}
+	if v.ExpiresAt != nil {
+		s.WriteTime(schemas.SMBLdapsCertificateInfo_ExpiresAt, *v.ExpiresAt)
+	}
+	if v.ImportedAt != nil {
+		s.WriteTime(schemas.SMBLdapsCertificateInfo_ImportedAt, *v.ImportedAt)
+	}
+	if v.Issuer != nil {
+		s.WriteString(schemas.SMBLdapsCertificateInfo_Issuer, *v.Issuer)
+	}
+}
+func (v *SMBLdapsCertificateInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SMBLdapsCertificateInfo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SMBLdapsCertificateInfo_CommonName:
+			v.CommonName = new(string)
+			return d.ReadString(schemas.SMBLdapsCertificateInfo_CommonName, v.CommonName)
+		case schemas.SMBLdapsCertificateInfo_ExpiresAt:
+			v.ExpiresAt = new(time.Time)
+			return d.ReadTime(schemas.SMBLdapsCertificateInfo_ExpiresAt, v.ExpiresAt)
+		case schemas.SMBLdapsCertificateInfo_ImportedAt:
+			v.ImportedAt = new(time.Time)
+			return d.ReadTime(schemas.SMBLdapsCertificateInfo_ImportedAt, v.ImportedAt)
+		case schemas.SMBLdapsCertificateInfo_Issuer:
+			v.Issuer = new(string)
+			return d.ReadString(schemas.SMBLdapsCertificateInfo_Issuer, v.Issuer)
+		}
+		return nil
+	})
+}
+
+// Describes how an Amazon S3 file gateway communicates with your Active Directory
+// domain controllers, as configured by UpdateSMBLdapsSettings .
+type SMBLdapsSettings struct {
+
+	// One entry for each certificate in the bundle that the gateway stores. This
+	// field is absent if the gateway has no stored bundle, or if DescribeSMBSettings
+	// can't reach the gateway. The certificate contents are never returned.
+	Certificates []SMBLdapsCertificateInfo
+
+	// The transport set by your last successful UpdateSMBLdapsSettings call: LDAP or
+	// LDAPS . It's LDAP if you have never set the transport.
+	Transport LdapTransport
+
+	noSmithyDocumentSerde
+}
+
+func (v *SMBLdapsSettings) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SMBLdapsSettings)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SMBLdapsSettings) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Certificates != nil {
+		serializeSMBLdapsCertificateInfoList(s, schemas.SMBLdapsSettings_Certificates, v.Certificates)
+	}
+	if v.Transport != "" {
+		s.WriteString(schemas.SMBLdapsSettings_Transport, string(v.Transport))
+	}
+}
+func (v *SMBLdapsSettings) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SMBLdapsSettings, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SMBLdapsSettings_Certificates:
+			return deserializeSMBLdapsCertificateInfoList(d, schemas.SMBLdapsSettings_Certificates, &v.Certificates)
+		case schemas.SMBLdapsSettings_Transport:
+			var ev string
+			if err := d.ReadString(schemas.SMBLdapsSettings_Transport, &ev); err != nil {
+				return err
+			}
+			v.Transport = LdapTransport(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // A list of Active Directory users and groups that have special permissions for
 // SMB file shares on the gateway.
 type SMBLocalGroups struct {
@@ -2372,7 +2513,9 @@ func (v *SMBLocalGroups) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SMBLocalGroups) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeUserList(s, schemas.SMBLocalGroups_GatewayAdmins, v.GatewayAdmins)
+	if v.GatewayAdmins != nil {
+		serializeUserList(s, schemas.SMBLocalGroups_GatewayAdmins, v.GatewayAdmins)
+	}
 }
 func (v *SMBLocalGroups) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SMBLocalGroups, func(s *smithy.Schema) error {
@@ -2451,7 +2594,9 @@ func (v *StorageGatewayError) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ErrorCode != "" {
 		s.WriteString(schemas.StorageGatewayError_errorCode, string(v.ErrorCode))
 	}
-	serializeerrorDetails(s, schemas.StorageGatewayError_errorDetails, v.ErrorDetails)
+	if v.ErrorDetails != nil {
+		serializeerrorDetails(s, schemas.StorageGatewayError_errorDetails, v.ErrorDetails)
+	}
 }
 func (v *StorageGatewayError) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.StorageGatewayError, func(s *smithy.Schema) error {
@@ -2477,10 +2622,10 @@ type StorediSCSIVolume struct {
 	// have this timestamp.
 	CreatedDate *time.Time
 
-	// Optional. The Amazon Resource Name (ARN) of a symmetric customer master key
-	// (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not
-	// support asymmetric CMKs. This value must be set if KMSEncrypted is true , or if
-	// EncryptionType is SseKms or DsseKms .
+	// Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon
+	// S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys.
+	// This value must be set if KMSEncrypted is true , or if EncryptionType is SseKms
+	// or DsseKms .
 	KMSKey *string
 
 	// Indicates if when the stored volume was created, existing data on the
@@ -2705,10 +2850,10 @@ func (v *Tag) Deserialize(d smithy.ShapeDeserializer) error {
 // Describes a virtual tape object.
 type Tape struct {
 
-	// Optional. The Amazon Resource Name (ARN) of a symmetric customer master key
-	// (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not
-	// support asymmetric CMKs. This value must be set if KMSEncrypted is true , or if
-	// EncryptionType is SseKms or DsseKms .
+	// Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon
+	// S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys.
+	// This value must be set if KMSEncrypted is true , or if EncryptionType is SseKms
+	// or DsseKms .
 	KMSKey *string
 
 	// The date that the tape enters a custom tape pool.
@@ -2861,10 +3006,10 @@ type TapeArchive struct {
 	// YYYY-MM-DD'T'HH:MM:SS'Z' format.
 	CompletionTime *time.Time
 
-	// Optional. The Amazon Resource Name (ARN) of a symmetric customer master key
-	// (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not
-	// support asymmetric CMKs. This value must be set if KMSEncrypted is true , or if
-	// EncryptionType is SseKms or DsseKms .
+	// Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon
+	// S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys.
+	// This value must be set if KMSEncrypted is true , or if EncryptionType is SseKms
+	// or DsseKms .
 	KMSKey *string
 
 	// The time that the tape entered the custom tape pool.

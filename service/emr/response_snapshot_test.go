@@ -1751,6 +1751,13 @@ func TestCheckResponseSnapshot_DescribeStep(t *testing.T) {
 			ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
 			LogUri:           ptr.String("__LogUri__"),
 			EncryptionKeyArn: ptr.String("__EncryptionKeyArn__"),
+			AdditionalInfo: &types.StepAdditionalInfo{
+				ResourceManagerApplicationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ResourceManager: ptr.String("__ResourceManager__"),
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DescribeStep.response")
@@ -2202,6 +2209,72 @@ func TestCheckResponseSnapshot_GetStudioSessionMapping(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetStudioSessionMapping.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetSystemTablesConfiguration(t *testing.T) {
+	want := &GetSystemTablesConfigurationOutput{
+		Configurations: []types.SystemTablesConfigurationSummary{
+			{
+				Platform: types.SystemTablesPlatform("EMR_EC2"),
+				SystemTables: &types.SystemTablesSelection{
+					Mode: types.SystemTablesMode("ALL"),
+				},
+				EncryptionConfiguration: &types.SystemTablesEncryptionConfiguration{
+					KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				},
+				Tables: []types.SystemTable{
+					{
+						TableType:    types.SystemTableType("JOB_RUNS"),
+						Status:       types.SystemTableStatus("DISABLED"),
+						StatusReason: ptr.String("__StatusReason__"),
+					},
+					{
+						TableType:    types.SystemTableType("JOB_RUNS"),
+						Status:       types.SystemTableStatus("DISABLED"),
+						StatusReason: ptr.String("__StatusReason__"),
+					},
+				},
+			},
+			{
+				Platform: types.SystemTablesPlatform("EMR_EC2"),
+				SystemTables: &types.SystemTablesSelection{
+					Mode: types.SystemTablesMode("ALL"),
+				},
+				EncryptionConfiguration: &types.SystemTablesEncryptionConfiguration{
+					KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				},
+				Tables: []types.SystemTable{
+					{
+						TableType:    types.SystemTableType("JOB_RUNS"),
+						Status:       types.SystemTableStatus("DISABLED"),
+						StatusReason: ptr.String("__StatusReason__"),
+					},
+					{
+						TableType:    types.SystemTableType("JOB_RUNS"),
+						Status:       types.SystemTableStatus("DISABLED"),
+						StatusReason: ptr.String("__StatusReason__"),
+					},
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetSystemTablesConfiguration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetSystemTablesConfiguration(context.Background(), &GetSystemTablesConfigurationInput{
+		Platform: types.SystemTablesPlatform("EMR_EC2"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetSystemTablesConfiguration.response", err)
 	}
 }
 
@@ -3560,6 +3633,13 @@ func TestCheckResponseSnapshot_ListSteps(t *testing.T) {
 				},
 				LogUri:           ptr.String("__LogUri__"),
 				EncryptionKeyArn: ptr.String("__EncryptionKeyArn__"),
+				AdditionalInfo: &types.StepAdditionalInfo{
+					ResourceManagerApplicationIds: []string{
+						"__Member__",
+						"__Member__",
+					},
+					ResourceManager: ptr.String("__ResourceManager__"),
+				},
 			},
 			{
 				Id:   ptr.String("__Id__"),
@@ -3595,6 +3675,13 @@ func TestCheckResponseSnapshot_ListSteps(t *testing.T) {
 				},
 				LogUri:           ptr.String("__LogUri__"),
 				EncryptionKeyArn: ptr.String("__EncryptionKeyArn__"),
+				AdditionalInfo: &types.StepAdditionalInfo{
+					ResourceManagerApplicationIds: []string{
+						"__Member__",
+						"__Member__",
+					},
+					ResourceManager: ptr.String("__ResourceManager__"),
+				},
 			},
 		},
 		Marker: ptr.String("__Marker__"),
@@ -4351,6 +4438,91 @@ func TestCheckResponseSnapshot_PutManagedScalingPolicy(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "PutManagedScalingPolicy.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_PutSystemTablesConfiguration(t *testing.T) {
+	want := &PutSystemTablesConfigurationOutput{
+		Configurations: []types.SystemTablesConfigurationSummary{
+			{
+				Platform: types.SystemTablesPlatform("EMR_EC2"),
+				SystemTables: &types.SystemTablesSelection{
+					Mode: types.SystemTablesMode("ALL"),
+				},
+				EncryptionConfiguration: &types.SystemTablesEncryptionConfiguration{
+					KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				},
+				Tables: []types.SystemTable{
+					{
+						TableType:    types.SystemTableType("JOB_RUNS"),
+						Status:       types.SystemTableStatus("DISABLED"),
+						StatusReason: ptr.String("__StatusReason__"),
+					},
+					{
+						TableType:    types.SystemTableType("JOB_RUNS"),
+						Status:       types.SystemTableStatus("DISABLED"),
+						StatusReason: ptr.String("__StatusReason__"),
+					},
+				},
+			},
+			{
+				Platform: types.SystemTablesPlatform("EMR_EC2"),
+				SystemTables: &types.SystemTablesSelection{
+					Mode: types.SystemTablesMode("ALL"),
+				},
+				EncryptionConfiguration: &types.SystemTablesEncryptionConfiguration{
+					KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				},
+				Tables: []types.SystemTable{
+					{
+						TableType:    types.SystemTableType("JOB_RUNS"),
+						Status:       types.SystemTableStatus("DISABLED"),
+						StatusReason: ptr.String("__StatusReason__"),
+					},
+					{
+						TableType:    types.SystemTableType("JOB_RUNS"),
+						Status:       types.SystemTableStatus("DISABLED"),
+						StatusReason: ptr.String("__StatusReason__"),
+					},
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("PutSystemTablesConfiguration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.PutSystemTablesConfiguration(context.Background(), &PutSystemTablesConfigurationInput{
+		Platforms: []types.SystemTablesConfiguration{
+			{
+				Platform: types.SystemTablesPlatform("EMR_EC2"),
+				SystemTables: &types.SystemTablesSelection{
+					Mode: types.SystemTablesMode("ALL"),
+				},
+				EncryptionConfiguration: &types.SystemTablesEncryptionConfiguration{
+					KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				},
+			},
+			{
+				Platform: types.SystemTablesPlatform("EMR_EC2"),
+				SystemTables: &types.SystemTablesSelection{
+					Mode: types.SystemTablesMode("ALL"),
+				},
+				EncryptionConfiguration: &types.SystemTablesEncryptionConfiguration{
+					KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				},
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "PutSystemTablesConfiguration.response", err)
 	}
 }
 
@@ -5657,6 +5829,79 @@ func TestCheckResponseSnapshot_UpdateStudioSessionMapping(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
+	want := &types.AccessDeniedException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("AccessDeniedException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.GetSystemTablesConfiguration(context.Background(), &GetSystemTablesConfigurationInput{
+		Platform: types.SystemTablesPlatform("EMR_EC2"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.AccessDeniedException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.AccessDeniedException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "AccessDeniedException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_ConflictException(t *testing.T) {
+	want := &types.ConflictException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ConflictException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.PutSystemTablesConfiguration(context.Background(), &PutSystemTablesConfigurationInput{
+		Platforms: []types.SystemTablesConfiguration{
+			{
+				Platform: types.SystemTablesPlatform("EMR_EC2"),
+				SystemTables: &types.SystemTablesSelection{
+					Mode: types.SystemTablesMode("ALL"),
+				},
+				EncryptionConfiguration: &types.SystemTablesEncryptionConfiguration{
+					KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				},
+			},
+			{
+				Platform: types.SystemTablesPlatform("EMR_EC2"),
+				SystemTables: &types.SystemTablesSelection{
+					Mode: types.SystemTablesMode("ALL"),
+				},
+				EncryptionConfiguration: &types.SystemTablesEncryptionConfiguration{
+					KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				},
+			},
+		},
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.ConflictException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.ConflictException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "ConflictException.error", err)
+	}
+}
+
 func TestCheckResponseSnapshot_Error_InternalServerError(t *testing.T) {
 	want := &types.InternalServerError{}
 	status, header, body, err := serdeRespReadSnapshot("InternalServerError.error")
@@ -6288,5 +6533,59 @@ func TestCheckResponseSnapshot_Error_InvalidRequestException(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("error response snapshot mismatch for %s: %v", "InvalidRequestException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_ThrottlingException(t *testing.T) {
+	want := &types.ThrottlingException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ThrottlingException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.GetSystemTablesConfiguration(context.Background(), &GetSystemTablesConfigurationInput{
+		Platform: types.SystemTablesPlatform("EMR_EC2"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.ThrottlingException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.ThrottlingException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "ThrottlingException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_ValidationException(t *testing.T) {
+	want := &types.ValidationException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ValidationException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.GetSystemTablesConfiguration(context.Background(), &GetSystemTablesConfigurationInput{
+		Platform: types.SystemTablesPlatform("EMR_EC2"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.ValidationException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.ValidationException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "ValidationException.error", err)
 	}
 }

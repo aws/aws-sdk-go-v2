@@ -334,11 +334,15 @@ func (v *RespondToAuthChallengeInput) SerializeMembers(s smithy.ShapeSerializer)
 	if v.ChallengeName != "" {
 		s.WriteString(schemas.RespondToAuthChallengeRequest_ChallengeName, string(v.ChallengeName))
 	}
-	serializeChallengeResponsesType(s, schemas.RespondToAuthChallengeRequest_ChallengeResponses, v.ChallengeResponses)
+	if v.ChallengeResponses != nil {
+		serializeChallengeResponsesType(s, schemas.RespondToAuthChallengeRequest_ChallengeResponses, v.ChallengeResponses)
+	}
 	if v.ClientId != nil {
 		s.WriteString(schemas.RespondToAuthChallengeRequest_ClientId, *v.ClientId)
 	}
-	serializeClientMetadataType(s, schemas.RespondToAuthChallengeRequest_ClientMetadata, v.ClientMetadata)
+	if v.ClientMetadata != nil {
+		serializeClientMetadataType(s, schemas.RespondToAuthChallengeRequest_ClientMetadata, v.ClientMetadata)
+	}
 	if v.Session != nil {
 		s.WriteString(schemas.RespondToAuthChallengeRequest_Session, *v.Session)
 	}
@@ -356,6 +360,14 @@ type RespondToAuthChallengeOutput struct {
 	// passed all challenges, Amazon Cognito returns an AuthenticationResult with the
 	// JSON web tokens (JWTs) that indicate successful sign-in.
 	AuthenticationResult *types.AuthenticationResultType
+
+	// This response parameter lists the available authentication challenges that
+	// users can select from in [choice-based authentication]. For example, they might be able to choose between
+	// passkey authentication, a one-time password from an SMS message, and a
+	// traditional password.
+	//
+	// [choice-based authentication]: https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flows-selection-sdk.html#authentication-flows-selection-choice
+	AvailableChallenges []types.ChallengeNameType
 
 	// The name of the next challenge that you must respond to.
 	//
@@ -466,10 +478,15 @@ func (v *RespondToAuthChallengeOutput) SerializeMembers(s smithy.ShapeSerializer
 		v.AuthenticationResult.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.AvailableChallenges != nil {
+		serializeAvailableChallengeListType(s, schemas.RespondToAuthChallengeResponse_AvailableChallenges, v.AvailableChallenges)
+	}
 	if v.ChallengeName != "" {
 		s.WriteString(schemas.RespondToAuthChallengeResponse_ChallengeName, string(v.ChallengeName))
 	}
-	serializeChallengeParametersType(s, schemas.RespondToAuthChallengeResponse_ChallengeParameters, v.ChallengeParameters)
+	if v.ChallengeParameters != nil {
+		serializeChallengeParametersType(s, schemas.RespondToAuthChallengeResponse_ChallengeParameters, v.ChallengeParameters)
+	}
 	if v.Session != nil {
 		s.WriteString(schemas.RespondToAuthChallengeResponse_Session, *v.Session)
 	}
@@ -480,6 +497,8 @@ func (v *RespondToAuthChallengeOutput) Deserialize(d smithy.ShapeDeserializer) e
 		case schemas.RespondToAuthChallengeResponse_AuthenticationResult:
 			v.AuthenticationResult = &types.AuthenticationResultType{}
 			return v.AuthenticationResult.Deserialize(d)
+		case schemas.RespondToAuthChallengeResponse_AvailableChallenges:
+			return deserializeAvailableChallengeListType(d, schemas.RespondToAuthChallengeResponse_AvailableChallenges, &v.AvailableChallenges)
 		case schemas.RespondToAuthChallengeResponse_ChallengeName:
 			var ev string
 			if err := d.ReadString(schemas.RespondToAuthChallengeResponse_ChallengeName, &ev); err != nil {

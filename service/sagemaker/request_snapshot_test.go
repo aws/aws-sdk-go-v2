@@ -235,6 +235,116 @@ func TestCheckRequestSnapshot_AddAssociation(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_AddCandidate(t *testing.T) {
+	input := &AddCandidateInput{
+		LeaderboardArn: ptr.String("__LeaderboardArn__"),
+		DisplayName:    ptr.String("__DisplayName__"),
+		Labels: map[string]string{
+			"key0": "__Value__",
+		},
+		CandidateConfig: &types.LeaderboardCandidateConfig{
+			CustomerModelConfig: &types.LeaderboardCustomerModelConfig{
+				ModelRef:          ptr.String("__ModelRef__"),
+				DatasetArn:        ptr.String("__DatasetArn__"),
+				EvalCriteriaArn:   ptr.String("__EvalCriteriaArn__"),
+				PromptTemplateArn: ptr.String("__PromptTemplateArn__"),
+				Dimensions: []types.LeaderboardCandidateDimension{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		EvaluationResults: []types.LeaderboardEvaluationResult{
+			{
+				CriterionName: ptr.String("__CriterionName__"),
+				Metrics: map[string]float64{
+					"key0": 1.0,
+				},
+				Producer:  types.LeaderboardCandidateProducer("MLFLOW"),
+				SourceId:  ptr.String("__SourceId__"),
+				SourceUrl: ptr.String("__SourceUrl__"),
+				References: map[string]string{
+					"key0": "__Value__",
+				},
+				RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				IngestedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				CriterionName: ptr.String("__CriterionName__"),
+				Metrics: map[string]float64{
+					"key0": 1.0,
+				},
+				Producer:  types.LeaderboardCandidateProducer("MLFLOW"),
+				SourceId:  ptr.String("__SourceId__"),
+				SourceUrl: ptr.String("__SourceUrl__"),
+				References: map[string]string{
+					"key0": "__Value__",
+				},
+				RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				IngestedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.AddCandidate(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AddCandidate"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_AddInferenceGateway(t *testing.T) {
+	input := &AddInferenceGatewayInput{
+		Identifier: ptr.String("__Identifier__"),
+		ClusterArn: ptr.String("__ClusterArn__"),
+		Namespace:  ptr.String("__Namespace__"),
+		Name:       ptr.String("__Name__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.AddInferenceGateway(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AddInferenceGateway"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_AddTags(t *testing.T) {
 	input := &AddTagsInput{
 		ResourceArn: ptr.String("__ResourceArn__"),
@@ -696,9 +806,13 @@ func TestCheckRequestSnapshot_CreateAIRecommendationJob(t *testing.T) {
 			Constraints: []types.AIRecommendationConstraint{
 				{
 					Metric: types.AIRecommendationMetric("ttft-ms"),
+					Stat:   types.AIRecommendationStat("average"),
+					Target: ptr.Float32(1.0),
 				},
 				{
 					Metric: types.AIRecommendationMetric("ttft-ms"),
+					Stat:   types.AIRecommendationStat("average"),
+					Target: ptr.Float32(1.0),
 				},
 			},
 		},
@@ -717,6 +831,44 @@ func TestCheckRequestSnapshot_CreateAIRecommendationJob(t *testing.T) {
 				MlReservationArns: []string{
 					"__Member__",
 					"__Member__",
+				},
+			},
+			ClusterConfig: &types.AIRecommendationClusterConfig{
+				ClusterArn:        ptr.String("__ClusterArn__"),
+				Namespace:         ptr.String("__Namespace__"),
+				QueueName:         ptr.String("__QueueName__"),
+				PriorityClassName: ptr.String("__PriorityClassName__"),
+				ComputeAllowance: &types.AIRecommendationComputeAllowance{
+					NodeLimits: []types.AIRecommendationNodeLimit{
+						{
+							Selector: &types.AIRecommendationNodeSelector{
+								InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+							},
+							MaxNodes: ptr.Int32(1),
+						},
+						{
+							Selector: &types.AIRecommendationNodeSelector{
+								InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+							},
+							MaxNodes: ptr.Int32(1),
+						},
+					},
+				},
+			},
+			ResourceLimits: &types.AIRecommendationResourceLimits{
+				AcceleratorLimits: []types.AIRecommendationAcceleratorLimit{
+					{
+						Selector: &types.AIRecommendationNodeSelector{
+							InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+						},
+						MaxAcceleratorDevices: ptr.Int32(1),
+					},
+					{
+						Selector: &types.AIRecommendationNodeSelector{
+							InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+						},
+						MaxAcceleratorDevices: ptr.Int32(1),
+					},
 				},
 			},
 		},
@@ -2078,6 +2230,11 @@ func TestCheckRequestSnapshot_CreateCluster(t *testing.T) {
 							},
 						},
 					},
+					IdleWaitWindowInSeconds: ptr.Int32(1),
+					DrainPolicy: &types.ClusterDrainPolicy{
+						DrainTimeoutInSeconds: ptr.Int32(1),
+						OnDrainTimeout:        types.ClusterOnDrainTimeout("Force"),
+					},
 				},
 				ImageReleaseVersion: ptr.String("__ImageReleaseVersion__"),
 				KubernetesConfig: &types.ClusterKubernetesConfig{
@@ -2211,6 +2368,11 @@ func TestCheckRequestSnapshot_CreateCluster(t *testing.T) {
 								AlarmName: ptr.String("__AlarmName__"),
 							},
 						},
+					},
+					IdleWaitWindowInSeconds: ptr.Int32(1),
+					DrainPolicy: &types.ClusterDrainPolicy{
+						DrainTimeoutInSeconds: ptr.Int32(1),
+						OnDrainTimeout:        types.ClusterOnDrainTimeout("Force"),
 					},
 				},
 				ImageReleaseVersion: ptr.String("__ImageReleaseVersion__"),
@@ -2420,6 +2582,12 @@ func TestCheckRequestSnapshot_CreateCluster(t *testing.T) {
 			},
 			Slurm: &types.ClusterOrchestratorSlurmConfig{
 				SlurmConfigStrategy: types.ClusterSlurmConfigStrategy("Overwrite"),
+				AccountingDatabase: &types.ClusterAccountingDatabase{
+					Endpoint:  ptr.String("__Endpoint__"),
+					Port:      ptr.Int32(1),
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+				},
 			},
 		},
 		NodeRecovery: types.ClusterNodeRecovery("Automatic"),
@@ -2453,6 +2621,47 @@ func TestCheckRequestSnapshot_CreateCluster(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateCluster"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateClusterExtension(t *testing.T) {
+	input := &CreateClusterExtensionInput{
+		ClusterArn:          ptr.String("__ClusterArn__"),
+		ExtensionName:       ptr.String("__ExtensionName__"),
+		ExtensionVersion:    ptr.String("__ExtensionVersion__"),
+		ConfigurationValues: ptr.String("__ConfigurationValues__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateClusterExtension(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateClusterExtension"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3241,6 +3450,10 @@ func TestCheckRequestSnapshot_CreateDomain(t *testing.T) {
 					},
 				},
 				ExecutionRoleSessionNameMode: types.ExecutionRoleSessionNameMode("STATIC"),
+				HiddenSpaceFeatures: []types.SpaceFeature{
+					types.SpaceFeature("RemoteAccess"),
+					types.SpaceFeature("RemoteAccess"),
+				},
 			},
 			AutoMountHomeEFS: types.AutoMountHomeEFS("Enabled"),
 		},
@@ -3791,6 +4004,20 @@ func TestCheckRequestSnapshot_CreateEndpointConfig(t *testing.T) {
 					CapacityReservationPreference: types.CapacityReservationPreference("capacity-reservations-only"),
 					MlReservationArn:              ptr.String("__MlReservationArn__"),
 				},
+				AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
 			},
 			{
 				VariantName:          ptr.String("__VariantName__"),
@@ -3846,6 +4073,20 @@ func TestCheckRequestSnapshot_CreateEndpointConfig(t *testing.T) {
 				CapacityReservationConfig: &types.ProductionVariantCapacityReservationConfig{
 					CapacityReservationPreference: types.CapacityReservationPreference("capacity-reservations-only"),
 					MlReservationArn:              ptr.String("__MlReservationArn__"),
+				},
+				AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 			},
 		},
@@ -3999,6 +4240,20 @@ func TestCheckRequestSnapshot_CreateEndpointConfig(t *testing.T) {
 					CapacityReservationPreference: types.CapacityReservationPreference("capacity-reservations-only"),
 					MlReservationArn:              ptr.String("__MlReservationArn__"),
 				},
+				AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
 			},
 			{
 				VariantName:          ptr.String("__VariantName__"),
@@ -4055,6 +4310,20 @@ func TestCheckRequestSnapshot_CreateEndpointConfig(t *testing.T) {
 					CapacityReservationPreference: types.CapacityReservationPreference("capacity-reservations-only"),
 					MlReservationArn:              ptr.String("__MlReservationArn__"),
 				},
+				AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
 			},
 		},
 		ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
@@ -4073,6 +4342,16 @@ func TestCheckRequestSnapshot_CreateEndpointConfig(t *testing.T) {
 			EnableEnhancedMetrics:           ptr.Bool(true),
 			EnableDetailedObservability:     ptr.Bool(true),
 			MetricPublishFrequencyInSeconds: types.MetricPublishFrequencyInSeconds(10),
+		},
+		TracingConfig: &types.TracingConfig{
+			EnableTracing:             ptr.Bool(true),
+			InitialSamplingPercentage: ptr.Int32(1),
+			LargePayloadDeliveryS3Uri: ptr.String("__LargePayloadDeliveryS3Uri__"),
+			KmsKeyId:                  ptr.String("__KmsKeyId__"),
+		},
+		CrossRegionTrafficConfig: &types.CrossRegionTrafficConfig{
+			MaxInvocationsPerSecondPerInstance: ptr.Int32(1),
+			MaxCrossRegionPercentPerEndpoint:   ptr.Int32(1),
 		},
 	}
 	body := &bytes.Buffer{}
@@ -4296,6 +4575,65 @@ func TestCheckRequestSnapshot_CreateFlowDefinition(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateFlowDefinition"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateGlobalInferenceGateway(t *testing.T) {
+	input := &CreateGlobalInferenceGatewayInput{
+		Name: ptr.String("__Name__"),
+		Routing: &types.GlobalInferenceGatewayRouting{
+			Weights: &types.GlobalInferenceGatewayRoutingWeights{
+				KVHeadroom:      ptr.Float32(1.0),
+				QueueDepth:      ptr.Float32(1.0),
+				RegionProximity: ptr.Float32(1.0),
+				ErrorRate:       ptr.Float32(1.0),
+			},
+		},
+		ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
+		Gateways: []types.GlobalInferenceGatewayMember{
+			{
+				Name:       ptr.String("__Name__"),
+				Namespace:  ptr.String("__Namespace__"),
+				ClusterArn: ptr.String("__ClusterArn__"),
+			},
+			{
+				Name:       ptr.String("__Name__"),
+				Namespace:  ptr.String("__Namespace__"),
+				ClusterArn: ptr.String("__ClusterArn__"),
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateGlobalInferenceGateway(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateGlobalInferenceGateway"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -5523,6 +5861,7 @@ func TestCheckRequestSnapshot_CreateInferenceComponent(t *testing.T) {
 				NumberOfAcceleratorDevicesRequired: ptr.Float32(1.0),
 				MinMemoryRequiredInMb:              ptr.Int32(1),
 				MaxMemoryRequiredInMb:              ptr.Int32(1),
+				AcceleratorPartitionType:           ptr.String("__AcceleratorPartitionType__"),
 			},
 			BaseInferenceComponentName: ptr.String("__BaseInferenceComponentName__"),
 			DataCacheConfig: &types.InferenceComponentDataCacheConfig{
@@ -5568,6 +5907,7 @@ func TestCheckRequestSnapshot_CreateInferenceComponent(t *testing.T) {
 					NumberOfAcceleratorDevicesRequired: ptr.Float32(1.0),
 					MinMemoryRequiredInMb:              ptr.Int32(1),
 					MaxMemoryRequiredInMb:              ptr.Int32(1),
+					AcceleratorPartitionType:           ptr.String("__AcceleratorPartitionType__"),
 				},
 				BaseInferenceComponentName: ptr.String("__BaseInferenceComponentName__"),
 				DataCacheConfig: &types.InferenceComponentDataCacheConfig{
@@ -5612,6 +5952,7 @@ func TestCheckRequestSnapshot_CreateInferenceComponent(t *testing.T) {
 					NumberOfAcceleratorDevicesRequired: ptr.Float32(1.0),
 					MinMemoryRequiredInMb:              ptr.Int32(1),
 					MaxMemoryRequiredInMb:              ptr.Int32(1),
+					AcceleratorPartitionType:           ptr.String("__AcceleratorPartitionType__"),
 				},
 				BaseInferenceComponentName: ptr.String("__BaseInferenceComponentName__"),
 				DataCacheConfig: &types.InferenceComponentDataCacheConfig{
@@ -5948,6 +6289,102 @@ func TestCheckRequestSnapshot_CreateInferenceRecommendationsJob(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_CreateInferenceRouter(t *testing.T) {
+	input := &CreateInferenceRouterInput{
+		InferenceRouterName: ptr.String("__InferenceRouterName__"),
+		RoutingTargets: []types.RoutingTarget{
+			{
+				Name: ptr.String("__Name__"),
+				Destinations: []types.Destination{
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+				},
+				AsyncInferenceConfig: &types.RoutingTargetAsyncInferenceConfig{
+					OutputConfig: &types.RoutingTargetAsyncInferenceOutputConfig{
+						S3OutputPath:  ptr.String("__S3OutputPath__"),
+						S3FailurePath: ptr.String("__S3FailurePath__"),
+						KmsKeyId:      ptr.String("__KmsKeyId__"),
+						NotificationConfig: &types.RoutingTargetAsyncInferenceNotificationConfig{
+							SuccessTopic: ptr.String("__SuccessTopic__"),
+							ErrorTopic:   ptr.String("__ErrorTopic__"),
+						},
+					},
+					ClientConfig: &types.RoutingTargetAsyncInferenceClientConfig{
+						MaxTimeInBacklogSeconds: ptr.Int32(1),
+					},
+				},
+				RoutingPreference: types.InferenceRouterRoutingPreference("LocalRegionFirst"),
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Destinations: []types.Destination{
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+				},
+				AsyncInferenceConfig: &types.RoutingTargetAsyncInferenceConfig{
+					OutputConfig: &types.RoutingTargetAsyncInferenceOutputConfig{
+						S3OutputPath:  ptr.String("__S3OutputPath__"),
+						S3FailurePath: ptr.String("__S3FailurePath__"),
+						KmsKeyId:      ptr.String("__KmsKeyId__"),
+						NotificationConfig: &types.RoutingTargetAsyncInferenceNotificationConfig{
+							SuccessTopic: ptr.String("__SuccessTopic__"),
+							ErrorTopic:   ptr.String("__ErrorTopic__"),
+						},
+					},
+					ClientConfig: &types.RoutingTargetAsyncInferenceClientConfig{
+						MaxTimeInBacklogSeconds: ptr.Int32(1),
+					},
+				},
+				RoutingPreference: types.InferenceRouterRoutingPreference("LocalRegionFirst"),
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateInferenceRouter(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateInferenceRouter"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_CreateJob(t *testing.T) {
 	input := &CreateJobInput{
 		JobName:                ptr.String("__JobName__"),
@@ -6099,12 +6536,72 @@ func TestCheckRequestSnapshot_CreateLabelingJob(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_CreateLeaderboard(t *testing.T) {
+	input := &CreateLeaderboardInput{
+		Name:        ptr.String("__Name__"),
+		Type:        types.LeaderboardType("CUSTOMER_MODEL"),
+		Description: ptr.String("__Description__"),
+		RequiredMetrics: []types.LeaderboardRequiredMetric{
+			{
+				CriterionName: ptr.String("__CriterionName__"),
+				MetricNames: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				CriterionName: ptr.String("__CriterionName__"),
+				MetricNames: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateLeaderboard(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateLeaderboard"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_CreateMlflowApp(t *testing.T) {
 	input := &CreateMlflowAppInput{
-		Name:                         ptr.String("__Name__"),
-		ArtifactStoreUri:             ptr.String("__ArtifactStoreUri__"),
-		RoleArn:                      ptr.String("__RoleArn__"),
-		KmsKeyId:                     ptr.String("__KmsKeyId__"),
+		Name:             ptr.String("__Name__"),
+		ArtifactStoreUri: ptr.String("__ArtifactStoreUri__"),
+		RoleArn:          ptr.String("__RoleArn__"),
+		KmsKeyId:         ptr.String("__KmsKeyId__"),
+		AccessControlConfiguration: &types.AccessControlConfiguration{
+			Status:            types.AccessControlStatus("ENABLED"),
+			AdminPrincipalArn: ptr.String("__AdminPrincipalArn__"),
+		},
 		ModelRegistrationMode:        types.ModelRegistrationMode("AutoModelRegistrationEnabled"),
 		WeeklyMaintenanceWindowStart: ptr.String("__WeeklyMaintenanceWindowStart__"),
 		AccountDefaultStatus:         types.AccountDefaultStatus("ENABLED"),
@@ -6834,6 +7331,64 @@ func TestCheckRequestSnapshot_CreateModelExplainabilityJobDefinition(t *testing.
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateModelExplainabilityJobDefinition"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateModelMonitorConfig(t *testing.T) {
+	input := &CreateModelMonitorConfigInput{
+		ModelMonitorConfigName: ptr.String("__ModelMonitorConfigName__"),
+		MonitoringSource: &types.MonitoringSourceMemberSageMakerEndpoint{
+			Value: types.SageMakerEndpointSource{
+				EndpointName: ptr.String("__EndpointName__"),
+				VariantName:  ptr.String("__VariantName__"),
+			},
+		},
+		EvaluationConfig: &types.EvaluationConfigMemberEvalCriteria{
+			Value: types.EvalCriteriaConfig{
+				EvalCriteriaArn:     ptr.String("__EvalCriteriaArn__"),
+				EvalCriteriaVersion: ptr.String("__EvalCriteriaVersion__"),
+				Sampling: &types.ModelMonitorSampling{
+					SamplingPercentage: ptr.Float64(1.0),
+					MaxRecords:         ptr.Int32(1),
+				},
+			},
+		},
+		ScheduleConfig: &types.ModelMonitorScheduleConfig{
+			ScheduleExpression: ptr.String("__ScheduleExpression__"),
+		},
+		RoleArn: ptr.String("__RoleArn__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateModelMonitorConfig(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateModelMonitorConfig"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -8316,6 +8871,9 @@ func TestCheckRequestSnapshot_CreatePartnerApp(t *testing.T) {
 					},
 				},
 			},
+			EventBridgeConfiguration: &types.PartnerAppEventBridgeConfiguration{
+				EventBusName: ptr.String("__EventBusName__"),
+			},
 		},
 		IdcConfig: &types.IdcConfigInput{
 			InstanceArn: ptr.String("__InstanceArn__"),
@@ -8412,6 +8970,10 @@ func TestCheckRequestSnapshot_CreatePipeline(t *testing.T) {
 		},
 		ParallelismConfiguration: &types.ParallelismConfiguration{
 			MaxParallelExecutionSteps: ptr.Int32(1),
+		},
+		PipelineVersionAliases: []string{
+			"__Member__",
+			"__Member__",
 		},
 	}
 	body := &bytes.Buffer{}
@@ -8821,6 +9383,14 @@ func TestCheckRequestSnapshot_CreateProject(t *testing.T) {
 					},
 				},
 			},
+		},
+		ProjectConfig: &types.ProjectConfig{
+			RepositoryConfig: &types.RepositoryConfig{
+				CodeCommitConfig: &types.CodeCommitConfig{
+					RepositoryName: ptr.String("__RepositoryName__"),
+				},
+			},
+			LeaderboardArn: ptr.String("__LeaderboardArn__"),
 		},
 	}
 	body := &bytes.Buffer{}
@@ -9368,6 +9938,20 @@ func TestCheckRequestSnapshot_CreateTrainingJob(t *testing.T) {
 			ModelPackageGroupArn:  ptr.String("__ModelPackageGroupArn__"),
 			SourceModelPackageArn: ptr.String("__SourceModelPackageArn__"),
 		},
+		DetailedObservabilityConfig: &types.DetailedObservabilityConfig{
+			DcgmMetrics: &types.DcgmMetrics{
+				MetricLevel: types.DcgmMetricLevel("DISABLED"),
+			},
+			HostMetrics: &types.HostMetrics{
+				MetricLevel: types.HostMetricLevel("DISABLED"),
+			},
+			NcclMetrics: &types.NcclMetrics{
+				MetricLevel: types.NcclMetricLevel("DISABLED"),
+			},
+			NetworkMetrics: &types.NetworkMetrics{
+				MetricLevel: types.NetworkMetricLevel("DISABLED"),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -9427,6 +10011,69 @@ func TestCheckRequestSnapshot_CreateTrainingPlan(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateTrainingPlan"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateTrainingSession(t *testing.T) {
+	input := &CreateTrainingSessionInput{
+		TrainingSessionName:  ptr.String("__TrainingSessionName__"),
+		ModelPackageGroupArn: ptr.String("__ModelPackageGroupArn__"),
+		LoraConfig: &types.LoraConfig{
+			Rank:  ptr.Int32(1),
+			Alpha: ptr.Int32(1),
+		},
+		RoleArn: ptr.String("__RoleArn__"),
+		VpcConfig: &types.VpcConfig{
+			SecurityGroupIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			Subnets: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		ModelConfig: &types.TrainingSessionModelConfig{
+			BaseModelArn: ptr.String("__BaseModelArn__"),
+			AcceptEula:   ptr.Bool(true),
+		},
+		OutputConfig: &types.TrainingSessionOutputConfig{
+			S3Location: &types.TrainingSessionS3Location{
+				Path:      ptr.String("__Path__"),
+				KmsKeyArn: ptr.String("__KmsKeyArn__"),
+			},
+		},
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateTrainingSession(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateTrainingSession"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -9924,6 +10571,10 @@ func TestCheckRequestSnapshot_CreateUserProfile(t *testing.T) {
 					},
 				},
 				ExecutionRoleSessionNameMode: types.ExecutionRoleSessionNameMode("STATIC"),
+				HiddenSpaceFeatures: []types.SpaceFeature{
+					types.SpaceFeature("RemoteAccess"),
+					types.SpaceFeature("RemoteAccess"),
+				},
 			},
 			AutoMountHomeEFS: types.AutoMountHomeEFS("Enabled"),
 		},
@@ -10363,6 +11014,34 @@ func TestCheckRequestSnapshot_DeleteAssociation(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DeleteCandidate(t *testing.T) {
+	input := &DeleteCandidateInput{
+		LeaderboardArn: ptr.String("__LeaderboardArn__"),
+		CandidateId:    ptr.String("__CandidateId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteCandidate(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteCandidate"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DeleteCluster(t *testing.T) {
 	input := &DeleteClusterInput{
 		ClusterName: ptr.String("__ClusterName__"),
@@ -10386,6 +11065,34 @@ func TestCheckRequestSnapshot_DeleteCluster(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteCluster"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteClusterExtension(t *testing.T) {
+	input := &DeleteClusterExtensionInput{
+		ClusterArn:   ptr.String("__ClusterArn__"),
+		ExtensionArn: ptr.String("__ExtensionArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteClusterExtension(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteClusterExtension"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -10718,6 +11425,33 @@ func TestCheckRequestSnapshot_DeleteEndpointConfig(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DeleteEndpointPolicy(t *testing.T) {
+	input := &DeleteEndpointPolicyInput{
+		EndpointName: ptr.String("__EndpointName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteEndpointPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteEndpointPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DeleteExperiment(t *testing.T) {
 	input := &DeleteExperimentInput{
 		ExperimentName: ptr.String("__ExperimentName__"),
@@ -10795,6 +11529,33 @@ func TestCheckRequestSnapshot_DeleteFlowDefinition(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteFlowDefinition"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteGlobalInferenceGateway(t *testing.T) {
+	input := &DeleteGlobalInferenceGatewayInput{
+		Identifier: ptr.String("__Identifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteGlobalInferenceGateway(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteGlobalInferenceGateway"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -11049,6 +11810,33 @@ func TestCheckRequestSnapshot_DeleteInferenceExperiment(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DeleteInferenceRouter(t *testing.T) {
+	input := &DeleteInferenceRouterInput{
+		InferenceRouterName: ptr.String("__InferenceRouterName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteInferenceRouter(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteInferenceRouter"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DeleteJob(t *testing.T) {
 	input := &DeleteJobInput{
 		JobName:     ptr.String("__JobName__"),
@@ -11073,6 +11861,33 @@ func TestCheckRequestSnapshot_DeleteJob(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteJob"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteLeaderboard(t *testing.T) {
+	input := &DeleteLeaderboardInput{
+		Arn: ptr.String("__Arn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteLeaderboard(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteLeaderboard"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -11235,6 +12050,33 @@ func TestCheckRequestSnapshot_DeleteModelExplainabilityJobDefinition(t *testing.
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteModelExplainabilityJobDefinition"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteModelMonitorConfig(t *testing.T) {
+	input := &DeleteModelMonitorConfigInput{
+		ModelMonitorConfigNameOrArn: ptr.String("__ModelMonitorConfigNameOrArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteModelMonitorConfig(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteModelMonitorConfig"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -11674,6 +12516,33 @@ func TestCheckRequestSnapshot_DeleteTrainingJob(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteTrainingJob"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteTrainingSession(t *testing.T) {
+	input := &DeleteTrainingSessionInput{
+		TrainingSessionName: ptr.String("__TrainingSessionName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteTrainingSession(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteTrainingSession"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -12119,6 +12988,33 @@ func TestCheckRequestSnapshot_DescribeAutoMLJobV2(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DescribeCapacityReservation(t *testing.T) {
+	input := &DescribeCapacityReservationInput{
+		SMCapacityReservationArn: ptr.String("__SMCapacityReservationArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeCapacityReservation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeCapacityReservation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DescribeCluster(t *testing.T) {
 	input := &DescribeClusterInput{
 		ClusterName: ptr.String("__ClusterName__"),
@@ -12174,6 +13070,34 @@ func TestCheckRequestSnapshot_DescribeClusterEvent(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DescribeClusterExtension(t *testing.T) {
+	input := &DescribeClusterExtensionInput{
+		ClusterArn:   ptr.String("__ClusterArn__"),
+		ExtensionArn: ptr.String("__ExtensionArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeClusterExtension(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeClusterExtension"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DescribeClusterNode(t *testing.T) {
 	input := &DescribeClusterNodeInput{
 		ClusterName:   ptr.String("__ClusterName__"),
@@ -12199,6 +13123,34 @@ func TestCheckRequestSnapshot_DescribeClusterNode(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeClusterNode"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeClusterOperation(t *testing.T) {
+	input := &DescribeClusterOperationInput{
+		ClusterName: ptr.String("__ClusterName__"),
+		OperationId: ptr.String("__OperationId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeClusterOperation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeClusterOperation"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -12670,6 +13622,33 @@ func TestCheckRequestSnapshot_DescribeFlowDefinition(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DescribeGlobalInferenceGateway(t *testing.T) {
+	input := &DescribeGlobalInferenceGatewayInput{
+		Identifier: ptr.String("__Identifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeGlobalInferenceGateway(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeGlobalInferenceGateway"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DescribeHub(t *testing.T) {
 	input := &DescribeHubInput{
 		HubName: ptr.String("__HubName__"),
@@ -12914,6 +13893,33 @@ func TestCheckRequestSnapshot_DescribeInferenceRecommendationsJob(t *testing.T) 
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeInferenceRecommendationsJob"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeInferenceRouter(t *testing.T) {
+	input := &DescribeInferenceRouterInput{
+		InferenceRouterName: ptr.String("__InferenceRouterName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeInferenceRouter(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeInferenceRouter"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -13439,8 +14445,9 @@ func TestCheckRequestSnapshot_DescribePartnerApp(t *testing.T) {
 
 func TestCheckRequestSnapshot_DescribePipeline(t *testing.T) {
 	input := &DescribePipelineInput{
-		PipelineName:      ptr.String("__PipelineName__"),
-		PipelineVersionId: ptr.Int64(1),
+		PipelineName:         ptr.String("__PipelineName__"),
+		PipelineVersionId:    ptr.Int64(1),
+		PipelineVersionAlias: ptr.String("__PipelineVersionAlias__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -13596,6 +14603,35 @@ func TestCheckRequestSnapshot_DescribeReservedCapacity(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeReservedCapacity"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeResourceAssociations(t *testing.T) {
+	input := &DescribeResourceAssociationsInput{
+		SMCapacityReservationArn: ptr.String("__SMCapacityReservationArn__"),
+		MaxResults:               ptr.Int32(1),
+		NextToken:                ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeResourceAssociations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeResourceAssociations"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -13761,6 +14797,33 @@ func TestCheckRequestSnapshot_DescribeTrainingPlanExtensionHistory(t *testing.T)
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeTrainingPlanExtensionHistory"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeTrainingSession(t *testing.T) {
+	input := &DescribeTrainingSessionInput{
+		TrainingSessionName: ptr.String("__TrainingSessionName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeTrainingSession(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeTrainingSession"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -14062,6 +15125,63 @@ func TestCheckRequestSnapshot_ExtendTrainingPlan(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetCandidate(t *testing.T) {
+	input := &GetCandidateInput{
+		LeaderboardArn: ptr.String("__LeaderboardArn__"),
+		CandidateId:    ptr.String("__CandidateId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetCandidate(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetCandidate"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetCapacityReservationUsage(t *testing.T) {
+	input := &GetCapacityReservationUsageInput{
+		SMCapacityReservationArn: ptr.String("__SMCapacityReservationArn__"),
+		MaxResults:               ptr.Int32(1),
+		NextToken:                ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetCapacityReservationUsage(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetCapacityReservationUsage"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_GetDeviceFleetReport(t *testing.T) {
 	input := &GetDeviceFleetReportInput{
 		DeviceFleetName: ptr.String("__DeviceFleetName__"),
@@ -14089,6 +15209,60 @@ func TestCheckRequestSnapshot_GetDeviceFleetReport(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetEndpointPolicy(t *testing.T) {
+	input := &GetEndpointPolicyInput{
+		EndpointName: ptr.String("__EndpointName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetEndpointPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetEndpointPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetLeaderboard(t *testing.T) {
+	input := &GetLeaderboardInput{
+		Arn: ptr.String("__Arn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetLeaderboard(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetLeaderboard"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_GetLineageGroupPolicy(t *testing.T) {
 	input := &GetLineageGroupPolicyInput{
 		LineageGroupName: ptr.String("__LineageGroupName__"),
@@ -14112,6 +15286,61 @@ func TestCheckRequestSnapshot_GetLineageGroupPolicy(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetLineageGroupPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetModelMonitorConfig(t *testing.T) {
+	input := &GetModelMonitorConfigInput{
+		ModelMonitorConfigNameOrArn: ptr.String("__ModelMonitorConfigNameOrArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetModelMonitorConfig(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetModelMonitorConfig"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetModelMonitorExecution(t *testing.T) {
+	input := &GetModelMonitorExecutionInput{
+		ModelMonitorConfigNameOrArn: ptr.String("__ModelMonitorConfigNameOrArn__"),
+		ScheduledAt:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetModelMonitorExecution(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetModelMonitorExecution"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -14658,6 +15887,45 @@ func TestCheckRequestSnapshot_ListAutoMLJobs(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ListCandidates(t *testing.T) {
+	input := &ListCandidatesInput{
+		LeaderboardArn: ptr.String("__LeaderboardArn__"),
+		Filters: &types.LeaderboardCandidateFilters{
+			DatasetArn:      ptr.String("__DatasetArn__"),
+			EvalCriteriaArn: ptr.String("__EvalCriteriaArn__"),
+		},
+		SortBy: types.LeaderboardSortBy("CREATION_TIME"),
+		SortMetric: &types.LeaderboardSortMetric{
+			CriterionName: ptr.String("__CriterionName__"),
+			MetricName:    ptr.String("__MetricName__"),
+		},
+		SortOrder:  types.LeaderboardSortOrder("ASCENDING"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListCandidates(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListCandidates"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ListCandidatesForAutoMLJob(t *testing.T) {
 	input := &ListCandidatesForAutoMLJobInput{
 		AutoMLJobName:       ptr.String("__AutoMLJobName__"),
@@ -14691,6 +15959,50 @@ func TestCheckRequestSnapshot_ListCandidatesForAutoMLJob(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ListCapacityReservations(t *testing.T) {
+	input := &ListCapacityReservationsInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		Filters: []types.CapacityReservationFilter{
+			{
+				Name: types.CapacityReservationFilterName("Status"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: types.CapacityReservationFilterName("Status"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListCapacityReservations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListCapacityReservations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ListClusterEvents(t *testing.T) {
 	input := &ListClusterEventsInput{
 		ClusterName:       ptr.String("__ClusterName__"),
@@ -14701,6 +16013,7 @@ func TestCheckRequestSnapshot_ListClusterEvents(t *testing.T) {
 		SortBy:            types.EventSortBy("EventTime"),
 		SortOrder:         types.SortOrder("Ascending"),
 		ResourceType:      types.ClusterEventResourceType("Cluster"),
+		OperationId:       ptr.String("__OperationId__"),
 		MaxResults:        ptr.Int32(1),
 		NextToken:         ptr.String("__NextToken__"),
 	}
@@ -14723,6 +16036,66 @@ func TestCheckRequestSnapshot_ListClusterEvents(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListClusterEvents"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListClusterExtensions(t *testing.T) {
+	input := &ListClusterExtensionsInput{
+		ClusterArn:         ptr.String("__ClusterArn__"),
+		MaxResults:         ptr.Int32(1),
+		NextToken:          ptr.String("__NextToken__"),
+		CreationTimeAfter:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CreationTimeBefore: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListClusterExtensions(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListClusterExtensions"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListClusterExtensionVersions(t *testing.T) {
+	input := &ListClusterExtensionVersionsInput{
+		ExtensionName: ptr.String("__ExtensionName__"),
+		MaxResults:    ptr.Int32(1),
+		NextToken:     ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListClusterExtensionVersions(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListClusterExtensionVersions"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -14758,6 +16131,41 @@ func TestCheckRequestSnapshot_ListClusterNodes(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListClusterNodes"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListClusterOperations(t *testing.T) {
+	input := &ListClusterOperationsInput{
+		ClusterName:        ptr.String("__ClusterName__"),
+		Status:             types.ClusterOperationStatus("InProgress"),
+		Type:               types.ClusterOperationType("Scaling"),
+		CreationTimeAfter:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CreationTimeBefore: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		SortBy:             types.ClusterOperationSortBy("CreationTime"),
+		SortOrder:          types.SortOrder("Ascending"),
+		MaxResults:         ptr.Int32(1),
+		NextToken:          ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListClusterOperations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListClusterOperations"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -15339,6 +16747,44 @@ func TestCheckRequestSnapshot_ListFlowDefinitions(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ListGlobalInferenceGateways(t *testing.T) {
+	input := &ListGlobalInferenceGatewaysInput{
+		Filters: []types.GlobalInferenceGatewayFilter{
+			{
+				Name:  types.GlobalInferenceGatewayFilterName("Status"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Name:  types.GlobalInferenceGatewayFilterName("Status"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListGlobalInferenceGateways(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListGlobalInferenceGateways"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ListHubContents(t *testing.T) {
 	input := &ListHubContentsInput{
 		HubName:            ptr.String("__HubName__"),
@@ -15659,6 +17105,45 @@ func TestCheckRequestSnapshot_ListInferenceExperiments(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ListInferenceGateways(t *testing.T) {
+	input := &ListInferenceGatewaysInput{
+		Identifier: ptr.String("__Identifier__"),
+		Filters: []types.GlobalInferenceGatewayMemberFilter{
+			{
+				Name:  types.GlobalInferenceGatewayMemberFilterName("Status"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Name:  types.GlobalInferenceGatewayMemberFilterName("Status"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListInferenceGateways(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListInferenceGateways"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ListInferenceRecommendationsJobs(t *testing.T) {
 	input := &ListInferenceRecommendationsJobsInput{
 		CreationTimeAfter:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -15724,6 +17209,34 @@ func TestCheckRequestSnapshot_ListInferenceRecommendationsJobSteps(t *testing.T)
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListInferenceRecommendationsJobSteps"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListInferenceRouters(t *testing.T) {
+	input := &ListInferenceRoutersInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListInferenceRouters(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListInferenceRouters"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -15860,6 +17373,34 @@ func TestCheckRequestSnapshot_ListLabelingJobsForWorkteam(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListLabelingJobsForWorkteam"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListLeaderboards(t *testing.T) {
+	input := &ListLeaderboardsInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListLeaderboards(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListLeaderboards"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -16174,6 +17715,68 @@ func TestCheckRequestSnapshot_ListModelMetadata(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListModelMetadata"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListModelMonitorConfigs(t *testing.T) {
+	input := &ListModelMonitorConfigsInput{
+		TargetType: types.ModelMonitorTargetType("SageMakerEndpoint"),
+		TargetName: ptr.String("__TargetName__"),
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListModelMonitorConfigs(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListModelMonitorConfigs"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListModelMonitorExecutions(t *testing.T) {
+	input := &ListModelMonitorExecutionsInput{
+		ModelMonitorConfigNameOrArn: ptr.String("__ModelMonitorConfigNameOrArn__"),
+		StatusEquals:                types.ModelMonitorExecutionStatus("Pending"),
+		ScheduledAfter:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ScheduledBefore:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		NextToken:                   ptr.String("__NextToken__"),
+		MaxResults:                  ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListModelMonitorExecutions(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListModelMonitorExecutions"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -16600,13 +18203,14 @@ func TestCheckRequestSnapshot_ListPartnerApps(t *testing.T) {
 
 func TestCheckRequestSnapshot_ListPipelineExecutions(t *testing.T) {
 	input := &ListPipelineExecutionsInput{
-		PipelineName:  ptr.String("__PipelineName__"),
-		CreatedAfter:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		CreatedBefore: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		SortBy:        types.SortPipelineExecutionsBy("CreationTime"),
-		SortOrder:     types.SortOrder("Ascending"),
-		NextToken:     ptr.String("__NextToken__"),
-		MaxResults:    ptr.Int32(1),
+		PipelineName:         ptr.String("__PipelineName__"),
+		CreatedAfter:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CreatedBefore:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		SortBy:               types.SortPipelineExecutionsBy("CreationTime"),
+		SortOrder:            types.SortOrder("Ascending"),
+		NextToken:            ptr.String("__NextToken__"),
+		MaxResults:           ptr.Int32(1),
+		PipelineVersionAlias: ptr.String("__PipelineVersionAlias__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -16699,6 +18303,7 @@ func TestCheckRequestSnapshot_ListPipelines(t *testing.T) {
 		SortOrder:          types.SortOrder("Ascending"),
 		NextToken:          ptr.String("__NextToken__"),
 		MaxResults:         ptr.Int32(1),
+		ManagedBy:          types.PipelineManagedBy("AWS"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -16800,6 +18405,7 @@ func TestCheckRequestSnapshot_ListProjects(t *testing.T) {
 		NextToken:          ptr.String("__NextToken__"),
 		SortBy:             types.ProjectSortBy("Name"),
 		SortOrder:          types.ProjectSortOrder("Ascending"),
+		ProjectType:        types.ProjectType("CLASSIC"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -17126,6 +18732,38 @@ func TestCheckRequestSnapshot_ListTrainingPlans(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ListTrainingSessions(t *testing.T) {
+	input := &ListTrainingSessionsInput{
+		NextToken:          ptr.String("__NextToken__"),
+		MaxResults:         ptr.Int32(1),
+		CreationTimeAfter:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CreationTimeBefore: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		NameContains:       ptr.String("__NameContains__"),
+		StatusEquals:       types.TrainingSessionStatus("Created"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListTrainingSessions(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListTrainingSessions"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ListTransformJobs(t *testing.T) {
 	input := &ListTransformJobsInput{
 		CreationTimeAfter:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -17354,6 +18992,74 @@ func TestCheckRequestSnapshot_ListWorkteams(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_MoveClusterNodes(t *testing.T) {
+	input := &MoveClusterNodesInput{
+		SourceClusterArn:        ptr.String("__SourceClusterArn__"),
+		SourceInstanceGroupName: ptr.String("__SourceInstanceGroupName__"),
+		TargetClusterArn:        ptr.String("__TargetClusterArn__"),
+		TargetInstanceGroupName: ptr.String("__TargetInstanceGroupName__"),
+		InstanceCount:           ptr.Int32(1),
+		NodeIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		NodeLogicalIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.MoveClusterNodes(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "MoveClusterNodes"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_PutEndpointPolicy(t *testing.T) {
+	input := &PutEndpointPolicyInput{
+		EndpointName:   ptr.String("__EndpointName__"),
+		ResourcePolicy: ptr.String("__ResourcePolicy__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutEndpointPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutEndpointPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_PutModelPackageGroupPolicy(t *testing.T) {
 	input := &PutModelPackageGroupPolicyInput{
 		ModelPackageGroupName: ptr.String("__ModelPackageGroupName__"),
@@ -17388,8 +19094,9 @@ func TestCheckRequestSnapshot_QueryLineage(t *testing.T) {
 			"__Member__",
 			"__Member__",
 		},
-		Direction:    types.Direction("Both"),
-		IncludeEdges: ptr.Bool(true),
+		Direction:     types.Direction("Both"),
+		IncludeEdges:  ptr.Bool(true),
+		IncludeSource: ptr.Bool(true),
 		Filters: &types.QueryFilters{
 			Types: []string{
 				"__Member__",
@@ -17479,6 +19186,36 @@ func TestCheckRequestSnapshot_RegisterDevices(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RegisterDevices"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_RemoveInferenceGateway(t *testing.T) {
+	input := &RemoveInferenceGatewayInput{
+		Identifier: ptr.String("__Identifier__"),
+		ClusterArn: ptr.String("__ClusterArn__"),
+		Namespace:  ptr.String("__Namespace__"),
+		Name:       ptr.String("__Name__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.RemoveInferenceGateway(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RemoveInferenceGateway"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -17965,6 +19702,8 @@ func TestCheckRequestSnapshot_StartPipelineExecution(t *testing.T) {
 		},
 		PipelineVersionId:    ptr.Int64(1),
 		MlflowExperimentName: ptr.String("__MlflowExperimentName__"),
+		PipelineVersionAlias: ptr.String("__PipelineVersionAlias__"),
+		RoleArn:              ptr.String("__RoleArn__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -18534,6 +20273,33 @@ func TestCheckRequestSnapshot_StopTrainingJob(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_StopTrainingSession(t *testing.T) {
+	input := &StopTrainingSessionInput{
+		TrainingSessionName: ptr.String("__TrainingSessionName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.StopTrainingSession(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StopTrainingSession"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_StopTransformJob(t *testing.T) {
 	input := &StopTransformJobInput{
 		TransformJobName: ptr.String("__TransformJobName__"),
@@ -18820,6 +20586,11 @@ func TestCheckRequestSnapshot_UpdateCluster(t *testing.T) {
 							},
 						},
 					},
+					IdleWaitWindowInSeconds: ptr.Int32(1),
+					DrainPolicy: &types.ClusterDrainPolicy{
+						DrainTimeoutInSeconds: ptr.Int32(1),
+						OnDrainTimeout:        types.ClusterOnDrainTimeout("Force"),
+					},
 				},
 				ImageReleaseVersion: ptr.String("__ImageReleaseVersion__"),
 				KubernetesConfig: &types.ClusterKubernetesConfig{
@@ -18953,6 +20724,11 @@ func TestCheckRequestSnapshot_UpdateCluster(t *testing.T) {
 								AlarmName: ptr.String("__AlarmName__"),
 							},
 						},
+					},
+					IdleWaitWindowInSeconds: ptr.Int32(1),
+					DrainPolicy: &types.ClusterDrainPolicy{
+						DrainTimeoutInSeconds: ptr.Int32(1),
+						OnDrainTimeout:        types.ClusterOnDrainTimeout("Force"),
 					},
 				},
 				ImageReleaseVersion: ptr.String("__ImageReleaseVersion__"),
@@ -19157,6 +20933,12 @@ func TestCheckRequestSnapshot_UpdateCluster(t *testing.T) {
 			},
 			Slurm: &types.ClusterOrchestratorSlurmConfig{
 				SlurmConfigStrategy: types.ClusterSlurmConfigStrategy("Overwrite"),
+				AccountingDatabase: &types.ClusterAccountingDatabase{
+					Endpoint:  ptr.String("__Endpoint__"),
+					Port:      ptr.Int32(1),
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+				},
 			},
 		},
 	}
@@ -19179,6 +20961,37 @@ func TestCheckRequestSnapshot_UpdateCluster(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateCluster"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_UpdateClusterExtension(t *testing.T) {
+	input := &UpdateClusterExtensionInput{
+		ClusterArn:          ptr.String("__ClusterArn__"),
+		ExtensionArn:        ptr.String("__ExtensionArn__"),
+		ExtensionVersion:    ptr.String("__ExtensionVersion__"),
+		ConfigurationValues: ptr.String("__ConfigurationValues__"),
+		ClientToken:         ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateClusterExtension(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateClusterExtension"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -19795,6 +21608,10 @@ func TestCheckRequestSnapshot_UpdateDomain(t *testing.T) {
 					},
 				},
 				ExecutionRoleSessionNameMode: types.ExecutionRoleSessionNameMode("STATIC"),
+				HiddenSpaceFeatures: []types.SpaceFeature{
+					types.SpaceFeature("RemoteAccess"),
+					types.SpaceFeature("RemoteAccess"),
+				},
 			},
 			AutoMountHomeEFS: types.AutoMountHomeEFS("Enabled"),
 		},
@@ -20267,6 +22084,41 @@ func TestCheckRequestSnapshot_UpdateFeatureMetadata(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_UpdateGlobalInferenceGateway(t *testing.T) {
+	input := &UpdateGlobalInferenceGatewayInput{
+		Identifier: ptr.String("__Identifier__"),
+		Routing: &types.GlobalInferenceGatewayRouting{
+			Weights: &types.GlobalInferenceGatewayRoutingWeights{
+				KVHeadroom:      ptr.Float32(1.0),
+				QueueDepth:      ptr.Float32(1.0),
+				RegionProximity: ptr.Float32(1.0),
+				ErrorRate:       ptr.Float32(1.0),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateGlobalInferenceGateway(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateGlobalInferenceGateway"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_UpdateHub(t *testing.T) {
 	input := &UpdateHubInput{
 		HubName:        ptr.String("__HubName__"),
@@ -20480,6 +22332,7 @@ func TestCheckRequestSnapshot_UpdateInferenceComponent(t *testing.T) {
 				NumberOfAcceleratorDevicesRequired: ptr.Float32(1.0),
 				MinMemoryRequiredInMb:              ptr.Int32(1),
 				MaxMemoryRequiredInMb:              ptr.Int32(1),
+				AcceleratorPartitionType:           ptr.String("__AcceleratorPartitionType__"),
 			},
 			BaseInferenceComponentName: ptr.String("__BaseInferenceComponentName__"),
 			DataCacheConfig: &types.InferenceComponentDataCacheConfig{
@@ -20525,6 +22378,7 @@ func TestCheckRequestSnapshot_UpdateInferenceComponent(t *testing.T) {
 					NumberOfAcceleratorDevicesRequired: ptr.Float32(1.0),
 					MinMemoryRequiredInMb:              ptr.Int32(1),
 					MaxMemoryRequiredInMb:              ptr.Int32(1),
+					AcceleratorPartitionType:           ptr.String("__AcceleratorPartitionType__"),
 				},
 				BaseInferenceComponentName: ptr.String("__BaseInferenceComponentName__"),
 				DataCacheConfig: &types.InferenceComponentDataCacheConfig{
@@ -20569,6 +22423,7 @@ func TestCheckRequestSnapshot_UpdateInferenceComponent(t *testing.T) {
 					NumberOfAcceleratorDevicesRequired: ptr.Float32(1.0),
 					MinMemoryRequiredInMb:              ptr.Int32(1),
 					MaxMemoryRequiredInMb:              ptr.Int32(1),
+					AcceleratorPartitionType:           ptr.String("__AcceleratorPartitionType__"),
 				},
 				BaseInferenceComponentName: ptr.String("__BaseInferenceComponentName__"),
 				DataCacheConfig: &types.InferenceComponentDataCacheConfig{
@@ -20747,6 +22602,91 @@ func TestCheckRequestSnapshot_UpdateInferenceExperiment(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_UpdateInferenceRouter(t *testing.T) {
+	input := &UpdateInferenceRouterInput{
+		InferenceRouterName: ptr.String("__InferenceRouterName__"),
+		RoutingTargets: []types.RoutingTarget{
+			{
+				Name: ptr.String("__Name__"),
+				Destinations: []types.Destination{
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+				},
+				AsyncInferenceConfig: &types.RoutingTargetAsyncInferenceConfig{
+					OutputConfig: &types.RoutingTargetAsyncInferenceOutputConfig{
+						S3OutputPath:  ptr.String("__S3OutputPath__"),
+						S3FailurePath: ptr.String("__S3FailurePath__"),
+						KmsKeyId:      ptr.String("__KmsKeyId__"),
+						NotificationConfig: &types.RoutingTargetAsyncInferenceNotificationConfig{
+							SuccessTopic: ptr.String("__SuccessTopic__"),
+							ErrorTopic:   ptr.String("__ErrorTopic__"),
+						},
+					},
+					ClientConfig: &types.RoutingTargetAsyncInferenceClientConfig{
+						MaxTimeInBacklogSeconds: ptr.Int32(1),
+					},
+				},
+				RoutingPreference: types.InferenceRouterRoutingPreference("LocalRegionFirst"),
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Destinations: []types.Destination{
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+				},
+				AsyncInferenceConfig: &types.RoutingTargetAsyncInferenceConfig{
+					OutputConfig: &types.RoutingTargetAsyncInferenceOutputConfig{
+						S3OutputPath:  ptr.String("__S3OutputPath__"),
+						S3FailurePath: ptr.String("__S3FailurePath__"),
+						KmsKeyId:      ptr.String("__KmsKeyId__"),
+						NotificationConfig: &types.RoutingTargetAsyncInferenceNotificationConfig{
+							SuccessTopic: ptr.String("__SuccessTopic__"),
+							ErrorTopic:   ptr.String("__ErrorTopic__"),
+						},
+					},
+					ClientConfig: &types.RoutingTargetAsyncInferenceClientConfig{
+						MaxTimeInBacklogSeconds: ptr.Int32(1),
+					},
+				},
+				RoutingPreference: types.InferenceRouterRoutingPreference("LocalRegionFirst"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateInferenceRouter(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateInferenceRouter"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_UpdateMlflowApp(t *testing.T) {
 	input := &UpdateMlflowAppInput{
 		Arn:                          ptr.String("__Arn__"),
@@ -20759,6 +22699,10 @@ func TestCheckRequestSnapshot_UpdateMlflowApp(t *testing.T) {
 			"__Member__",
 		},
 		AccountDefaultStatus: types.AccountDefaultStatus("ENABLED"),
+		AccessControlConfiguration: &types.AccessControlConfiguration{
+			Status:            types.AccessControlStatus("ENABLED"),
+			AdminPrincipalArn: ptr.String("__AdminPrincipalArn__"),
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -20841,6 +22785,49 @@ func TestCheckRequestSnapshot_UpdateModelCard(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateModelCard"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_UpdateModelMonitorConfig(t *testing.T) {
+	input := &UpdateModelMonitorConfigInput{
+		ModelMonitorConfigNameOrArn: ptr.String("__ModelMonitorConfigNameOrArn__"),
+		EvaluationConfig: &types.EvaluationConfigMemberEvalCriteria{
+			Value: types.EvalCriteriaConfig{
+				EvalCriteriaArn:     ptr.String("__EvalCriteriaArn__"),
+				EvalCriteriaVersion: ptr.String("__EvalCriteriaVersion__"),
+				Sampling: &types.ModelMonitorSampling{
+					SamplingPercentage: ptr.Float64(1.0),
+					MaxRecords:         ptr.Int32(1),
+				},
+			},
+		},
+		ScheduleConfig: &types.ModelMonitorScheduleConfig{
+			ScheduleExpression: ptr.String("__ScheduleExpression__"),
+		},
+		RoleArn:     ptr.String("__RoleArn__"),
+		Enabled:     ptr.Bool(true),
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateModelMonitorConfig(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateModelMonitorConfig"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -21787,6 +23774,9 @@ func TestCheckRequestSnapshot_UpdatePartnerApp(t *testing.T) {
 					},
 				},
 			},
+			EventBridgeConfiguration: &types.PartnerAppEventBridgeConfiguration{
+				EventBusName: ptr.String("__EventBusName__"),
+			},
 		},
 		IdcConfig: &types.IdcConfigInput{
 			InstanceArn: ptr.String("__InstanceArn__"),
@@ -21844,6 +23834,10 @@ func TestCheckRequestSnapshot_UpdatePipeline(t *testing.T) {
 		RoleArn:             ptr.String("__RoleArn__"),
 		ParallelismConfiguration: &types.ParallelismConfiguration{
 			MaxParallelExecutionSteps: ptr.Int32(1),
+		},
+		PipelineVersionAliases: []string{
+			"__Member__",
+			"__Member__",
 		},
 	}
 	body := &bytes.Buffer{}
@@ -21907,6 +23901,16 @@ func TestCheckRequestSnapshot_UpdatePipelineVersion(t *testing.T) {
 		PipelineVersionId:          ptr.Int64(1),
 		PipelineVersionDisplayName: ptr.String("__PipelineVersionDisplayName__"),
 		PipelineVersionDescription: ptr.String("__PipelineVersionDescription__"),
+		PipelineVersionAliasOperations: &types.AliasOperations{
+			Add: []string{
+				"__Member__",
+				"__Member__",
+			},
+			Remove: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -22214,6 +24218,37 @@ func TestCheckRequestSnapshot_UpdateTrainingJob(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateTrainingJob"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_UpdateTrainingPlan(t *testing.T) {
+	input := &UpdateTrainingPlanInput{
+		TrainingPlanArn: ptr.String("__TrainingPlanArn__"),
+		TargetResources: []types.SageMakerResourceName{
+			types.SageMakerResourceName("training-job"),
+			types.SageMakerResourceName("training-job"),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateTrainingPlan(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateTrainingPlan"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -22591,6 +24626,10 @@ func TestCheckRequestSnapshot_UpdateUserProfile(t *testing.T) {
 					},
 				},
 				ExecutionRoleSessionNameMode: types.ExecutionRoleSessionNameMode("STATIC"),
+				HiddenSpaceFeatures: []types.SpaceFeature{
+					types.SpaceFeature("RemoteAccess"),
+					types.SpaceFeature("RemoteAccess"),
+				},
 			},
 			AutoMountHomeEFS: types.AutoMountHomeEFS("Enabled"),
 		},
@@ -22768,6 +24807,116 @@ func TestUpdateRequestSnapshot_AddAssociation(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AddAssociation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_AddCandidate(t *testing.T) {
+	input := &AddCandidateInput{
+		LeaderboardArn: ptr.String("__LeaderboardArn__"),
+		DisplayName:    ptr.String("__DisplayName__"),
+		Labels: map[string]string{
+			"key0": "__Value__",
+		},
+		CandidateConfig: &types.LeaderboardCandidateConfig{
+			CustomerModelConfig: &types.LeaderboardCustomerModelConfig{
+				ModelRef:          ptr.String("__ModelRef__"),
+				DatasetArn:        ptr.String("__DatasetArn__"),
+				EvalCriteriaArn:   ptr.String("__EvalCriteriaArn__"),
+				PromptTemplateArn: ptr.String("__PromptTemplateArn__"),
+				Dimensions: []types.LeaderboardCandidateDimension{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		EvaluationResults: []types.LeaderboardEvaluationResult{
+			{
+				CriterionName: ptr.String("__CriterionName__"),
+				Metrics: map[string]float64{
+					"key0": 1.0,
+				},
+				Producer:  types.LeaderboardCandidateProducer("MLFLOW"),
+				SourceId:  ptr.String("__SourceId__"),
+				SourceUrl: ptr.String("__SourceUrl__"),
+				References: map[string]string{
+					"key0": "__Value__",
+				},
+				RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				IngestedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				CriterionName: ptr.String("__CriterionName__"),
+				Metrics: map[string]float64{
+					"key0": 1.0,
+				},
+				Producer:  types.LeaderboardCandidateProducer("MLFLOW"),
+				SourceId:  ptr.String("__SourceId__"),
+				SourceUrl: ptr.String("__SourceUrl__"),
+				References: map[string]string{
+					"key0": "__Value__",
+				},
+				RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				IngestedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.AddCandidate(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AddCandidate"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_AddInferenceGateway(t *testing.T) {
+	input := &AddInferenceGatewayInput{
+		Identifier: ptr.String("__Identifier__"),
+		ClusterArn: ptr.String("__ClusterArn__"),
+		Namespace:  ptr.String("__Namespace__"),
+		Name:       ptr.String("__Name__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.AddInferenceGateway(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AddInferenceGateway"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -23233,9 +25382,13 @@ func TestUpdateRequestSnapshot_CreateAIRecommendationJob(t *testing.T) {
 			Constraints: []types.AIRecommendationConstraint{
 				{
 					Metric: types.AIRecommendationMetric("ttft-ms"),
+					Stat:   types.AIRecommendationStat("average"),
+					Target: ptr.Float32(1.0),
 				},
 				{
 					Metric: types.AIRecommendationMetric("ttft-ms"),
+					Stat:   types.AIRecommendationStat("average"),
+					Target: ptr.Float32(1.0),
 				},
 			},
 		},
@@ -23254,6 +25407,44 @@ func TestUpdateRequestSnapshot_CreateAIRecommendationJob(t *testing.T) {
 				MlReservationArns: []string{
 					"__Member__",
 					"__Member__",
+				},
+			},
+			ClusterConfig: &types.AIRecommendationClusterConfig{
+				ClusterArn:        ptr.String("__ClusterArn__"),
+				Namespace:         ptr.String("__Namespace__"),
+				QueueName:         ptr.String("__QueueName__"),
+				PriorityClassName: ptr.String("__PriorityClassName__"),
+				ComputeAllowance: &types.AIRecommendationComputeAllowance{
+					NodeLimits: []types.AIRecommendationNodeLimit{
+						{
+							Selector: &types.AIRecommendationNodeSelector{
+								InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+							},
+							MaxNodes: ptr.Int32(1),
+						},
+						{
+							Selector: &types.AIRecommendationNodeSelector{
+								InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+							},
+							MaxNodes: ptr.Int32(1),
+						},
+					},
+				},
+			},
+			ResourceLimits: &types.AIRecommendationResourceLimits{
+				AcceleratorLimits: []types.AIRecommendationAcceleratorLimit{
+					{
+						Selector: &types.AIRecommendationNodeSelector{
+							InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+						},
+						MaxAcceleratorDevices: ptr.Int32(1),
+					},
+					{
+						Selector: &types.AIRecommendationNodeSelector{
+							InstanceType: types.AIRecommendationInstanceType("ml.g5.xlarge"),
+						},
+						MaxAcceleratorDevices: ptr.Int32(1),
+					},
 				},
 			},
 		},
@@ -24615,6 +26806,11 @@ func TestUpdateRequestSnapshot_CreateCluster(t *testing.T) {
 							},
 						},
 					},
+					IdleWaitWindowInSeconds: ptr.Int32(1),
+					DrainPolicy: &types.ClusterDrainPolicy{
+						DrainTimeoutInSeconds: ptr.Int32(1),
+						OnDrainTimeout:        types.ClusterOnDrainTimeout("Force"),
+					},
 				},
 				ImageReleaseVersion: ptr.String("__ImageReleaseVersion__"),
 				KubernetesConfig: &types.ClusterKubernetesConfig{
@@ -24748,6 +26944,11 @@ func TestUpdateRequestSnapshot_CreateCluster(t *testing.T) {
 								AlarmName: ptr.String("__AlarmName__"),
 							},
 						},
+					},
+					IdleWaitWindowInSeconds: ptr.Int32(1),
+					DrainPolicy: &types.ClusterDrainPolicy{
+						DrainTimeoutInSeconds: ptr.Int32(1),
+						OnDrainTimeout:        types.ClusterOnDrainTimeout("Force"),
 					},
 				},
 				ImageReleaseVersion: ptr.String("__ImageReleaseVersion__"),
@@ -24957,6 +27158,12 @@ func TestUpdateRequestSnapshot_CreateCluster(t *testing.T) {
 			},
 			Slurm: &types.ClusterOrchestratorSlurmConfig{
 				SlurmConfigStrategy: types.ClusterSlurmConfigStrategy("Overwrite"),
+				AccountingDatabase: &types.ClusterAccountingDatabase{
+					Endpoint:  ptr.String("__Endpoint__"),
+					Port:      ptr.Int32(1),
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+				},
 			},
 		},
 		NodeRecovery: types.ClusterNodeRecovery("Automatic"),
@@ -24990,6 +27197,47 @@ func TestUpdateRequestSnapshot_CreateCluster(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateCluster"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateClusterExtension(t *testing.T) {
+	input := &CreateClusterExtensionInput{
+		ClusterArn:          ptr.String("__ClusterArn__"),
+		ExtensionName:       ptr.String("__ExtensionName__"),
+		ExtensionVersion:    ptr.String("__ExtensionVersion__"),
+		ConfigurationValues: ptr.String("__ConfigurationValues__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateClusterExtension(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateClusterExtension"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -25778,6 +28026,10 @@ func TestUpdateRequestSnapshot_CreateDomain(t *testing.T) {
 					},
 				},
 				ExecutionRoleSessionNameMode: types.ExecutionRoleSessionNameMode("STATIC"),
+				HiddenSpaceFeatures: []types.SpaceFeature{
+					types.SpaceFeature("RemoteAccess"),
+					types.SpaceFeature("RemoteAccess"),
+				},
 			},
 			AutoMountHomeEFS: types.AutoMountHomeEFS("Enabled"),
 		},
@@ -26328,6 +28580,20 @@ func TestUpdateRequestSnapshot_CreateEndpointConfig(t *testing.T) {
 					CapacityReservationPreference: types.CapacityReservationPreference("capacity-reservations-only"),
 					MlReservationArn:              ptr.String("__MlReservationArn__"),
 				},
+				AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
 			},
 			{
 				VariantName:          ptr.String("__VariantName__"),
@@ -26383,6 +28649,20 @@ func TestUpdateRequestSnapshot_CreateEndpointConfig(t *testing.T) {
 				CapacityReservationConfig: &types.ProductionVariantCapacityReservationConfig{
 					CapacityReservationPreference: types.CapacityReservationPreference("capacity-reservations-only"),
 					MlReservationArn:              ptr.String("__MlReservationArn__"),
+				},
+				AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 			},
 		},
@@ -26536,6 +28816,20 @@ func TestUpdateRequestSnapshot_CreateEndpointConfig(t *testing.T) {
 					CapacityReservationPreference: types.CapacityReservationPreference("capacity-reservations-only"),
 					MlReservationArn:              ptr.String("__MlReservationArn__"),
 				},
+				AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
 			},
 			{
 				VariantName:          ptr.String("__VariantName__"),
@@ -26592,6 +28886,20 @@ func TestUpdateRequestSnapshot_CreateEndpointConfig(t *testing.T) {
 					CapacityReservationPreference: types.CapacityReservationPreference("capacity-reservations-only"),
 					MlReservationArn:              ptr.String("__MlReservationArn__"),
 				},
+				AcceleratorPartitionLayouts: []types.AcceleratorPartitionLayout{
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						AcceleratorPartitionTypes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
 			},
 		},
 		ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
@@ -26610,6 +28918,16 @@ func TestUpdateRequestSnapshot_CreateEndpointConfig(t *testing.T) {
 			EnableEnhancedMetrics:           ptr.Bool(true),
 			EnableDetailedObservability:     ptr.Bool(true),
 			MetricPublishFrequencyInSeconds: types.MetricPublishFrequencyInSeconds(10),
+		},
+		TracingConfig: &types.TracingConfig{
+			EnableTracing:             ptr.Bool(true),
+			InitialSamplingPercentage: ptr.Int32(1),
+			LargePayloadDeliveryS3Uri: ptr.String("__LargePayloadDeliveryS3Uri__"),
+			KmsKeyId:                  ptr.String("__KmsKeyId__"),
+		},
+		CrossRegionTrafficConfig: &types.CrossRegionTrafficConfig{
+			MaxInvocationsPerSecondPerInstance: ptr.Int32(1),
+			MaxCrossRegionPercentPerEndpoint:   ptr.Int32(1),
 		},
 	}
 	body := &bytes.Buffer{}
@@ -26833,6 +29151,65 @@ func TestUpdateRequestSnapshot_CreateFlowDefinition(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateFlowDefinition"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateGlobalInferenceGateway(t *testing.T) {
+	input := &CreateGlobalInferenceGatewayInput{
+		Name: ptr.String("__Name__"),
+		Routing: &types.GlobalInferenceGatewayRouting{
+			Weights: &types.GlobalInferenceGatewayRoutingWeights{
+				KVHeadroom:      ptr.Float32(1.0),
+				QueueDepth:      ptr.Float32(1.0),
+				RegionProximity: ptr.Float32(1.0),
+				ErrorRate:       ptr.Float32(1.0),
+			},
+		},
+		ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
+		Gateways: []types.GlobalInferenceGatewayMember{
+			{
+				Name:       ptr.String("__Name__"),
+				Namespace:  ptr.String("__Namespace__"),
+				ClusterArn: ptr.String("__ClusterArn__"),
+			},
+			{
+				Name:       ptr.String("__Name__"),
+				Namespace:  ptr.String("__Namespace__"),
+				ClusterArn: ptr.String("__ClusterArn__"),
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateGlobalInferenceGateway(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateGlobalInferenceGateway"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -28060,6 +30437,7 @@ func TestUpdateRequestSnapshot_CreateInferenceComponent(t *testing.T) {
 				NumberOfAcceleratorDevicesRequired: ptr.Float32(1.0),
 				MinMemoryRequiredInMb:              ptr.Int32(1),
 				MaxMemoryRequiredInMb:              ptr.Int32(1),
+				AcceleratorPartitionType:           ptr.String("__AcceleratorPartitionType__"),
 			},
 			BaseInferenceComponentName: ptr.String("__BaseInferenceComponentName__"),
 			DataCacheConfig: &types.InferenceComponentDataCacheConfig{
@@ -28105,6 +30483,7 @@ func TestUpdateRequestSnapshot_CreateInferenceComponent(t *testing.T) {
 					NumberOfAcceleratorDevicesRequired: ptr.Float32(1.0),
 					MinMemoryRequiredInMb:              ptr.Int32(1),
 					MaxMemoryRequiredInMb:              ptr.Int32(1),
+					AcceleratorPartitionType:           ptr.String("__AcceleratorPartitionType__"),
 				},
 				BaseInferenceComponentName: ptr.String("__BaseInferenceComponentName__"),
 				DataCacheConfig: &types.InferenceComponentDataCacheConfig{
@@ -28149,6 +30528,7 @@ func TestUpdateRequestSnapshot_CreateInferenceComponent(t *testing.T) {
 					NumberOfAcceleratorDevicesRequired: ptr.Float32(1.0),
 					MinMemoryRequiredInMb:              ptr.Int32(1),
 					MaxMemoryRequiredInMb:              ptr.Int32(1),
+					AcceleratorPartitionType:           ptr.String("__AcceleratorPartitionType__"),
 				},
 				BaseInferenceComponentName: ptr.String("__BaseInferenceComponentName__"),
 				DataCacheConfig: &types.InferenceComponentDataCacheConfig{
@@ -28485,6 +30865,102 @@ func TestUpdateRequestSnapshot_CreateInferenceRecommendationsJob(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_CreateInferenceRouter(t *testing.T) {
+	input := &CreateInferenceRouterInput{
+		InferenceRouterName: ptr.String("__InferenceRouterName__"),
+		RoutingTargets: []types.RoutingTarget{
+			{
+				Name: ptr.String("__Name__"),
+				Destinations: []types.Destination{
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+				},
+				AsyncInferenceConfig: &types.RoutingTargetAsyncInferenceConfig{
+					OutputConfig: &types.RoutingTargetAsyncInferenceOutputConfig{
+						S3OutputPath:  ptr.String("__S3OutputPath__"),
+						S3FailurePath: ptr.String("__S3FailurePath__"),
+						KmsKeyId:      ptr.String("__KmsKeyId__"),
+						NotificationConfig: &types.RoutingTargetAsyncInferenceNotificationConfig{
+							SuccessTopic: ptr.String("__SuccessTopic__"),
+							ErrorTopic:   ptr.String("__ErrorTopic__"),
+						},
+					},
+					ClientConfig: &types.RoutingTargetAsyncInferenceClientConfig{
+						MaxTimeInBacklogSeconds: ptr.Int32(1),
+					},
+				},
+				RoutingPreference: types.InferenceRouterRoutingPreference("LocalRegionFirst"),
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Destinations: []types.Destination{
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+				},
+				AsyncInferenceConfig: &types.RoutingTargetAsyncInferenceConfig{
+					OutputConfig: &types.RoutingTargetAsyncInferenceOutputConfig{
+						S3OutputPath:  ptr.String("__S3OutputPath__"),
+						S3FailurePath: ptr.String("__S3FailurePath__"),
+						KmsKeyId:      ptr.String("__KmsKeyId__"),
+						NotificationConfig: &types.RoutingTargetAsyncInferenceNotificationConfig{
+							SuccessTopic: ptr.String("__SuccessTopic__"),
+							ErrorTopic:   ptr.String("__ErrorTopic__"),
+						},
+					},
+					ClientConfig: &types.RoutingTargetAsyncInferenceClientConfig{
+						MaxTimeInBacklogSeconds: ptr.Int32(1),
+					},
+				},
+				RoutingPreference: types.InferenceRouterRoutingPreference("LocalRegionFirst"),
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateInferenceRouter(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateInferenceRouter"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_CreateJob(t *testing.T) {
 	input := &CreateJobInput{
 		JobName:                ptr.String("__JobName__"),
@@ -28636,12 +31112,72 @@ func TestUpdateRequestSnapshot_CreateLabelingJob(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_CreateLeaderboard(t *testing.T) {
+	input := &CreateLeaderboardInput{
+		Name:        ptr.String("__Name__"),
+		Type:        types.LeaderboardType("CUSTOMER_MODEL"),
+		Description: ptr.String("__Description__"),
+		RequiredMetrics: []types.LeaderboardRequiredMetric{
+			{
+				CriterionName: ptr.String("__CriterionName__"),
+				MetricNames: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				CriterionName: ptr.String("__CriterionName__"),
+				MetricNames: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateLeaderboard(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateLeaderboard"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_CreateMlflowApp(t *testing.T) {
 	input := &CreateMlflowAppInput{
-		Name:                         ptr.String("__Name__"),
-		ArtifactStoreUri:             ptr.String("__ArtifactStoreUri__"),
-		RoleArn:                      ptr.String("__RoleArn__"),
-		KmsKeyId:                     ptr.String("__KmsKeyId__"),
+		Name:             ptr.String("__Name__"),
+		ArtifactStoreUri: ptr.String("__ArtifactStoreUri__"),
+		RoleArn:          ptr.String("__RoleArn__"),
+		KmsKeyId:         ptr.String("__KmsKeyId__"),
+		AccessControlConfiguration: &types.AccessControlConfiguration{
+			Status:            types.AccessControlStatus("ENABLED"),
+			AdminPrincipalArn: ptr.String("__AdminPrincipalArn__"),
+		},
 		ModelRegistrationMode:        types.ModelRegistrationMode("AutoModelRegistrationEnabled"),
 		WeeklyMaintenanceWindowStart: ptr.String("__WeeklyMaintenanceWindowStart__"),
 		AccountDefaultStatus:         types.AccountDefaultStatus("ENABLED"),
@@ -29371,6 +31907,64 @@ func TestUpdateRequestSnapshot_CreateModelExplainabilityJobDefinition(t *testing
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateModelExplainabilityJobDefinition"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateModelMonitorConfig(t *testing.T) {
+	input := &CreateModelMonitorConfigInput{
+		ModelMonitorConfigName: ptr.String("__ModelMonitorConfigName__"),
+		MonitoringSource: &types.MonitoringSourceMemberSageMakerEndpoint{
+			Value: types.SageMakerEndpointSource{
+				EndpointName: ptr.String("__EndpointName__"),
+				VariantName:  ptr.String("__VariantName__"),
+			},
+		},
+		EvaluationConfig: &types.EvaluationConfigMemberEvalCriteria{
+			Value: types.EvalCriteriaConfig{
+				EvalCriteriaArn:     ptr.String("__EvalCriteriaArn__"),
+				EvalCriteriaVersion: ptr.String("__EvalCriteriaVersion__"),
+				Sampling: &types.ModelMonitorSampling{
+					SamplingPercentage: ptr.Float64(1.0),
+					MaxRecords:         ptr.Int32(1),
+				},
+			},
+		},
+		ScheduleConfig: &types.ModelMonitorScheduleConfig{
+			ScheduleExpression: ptr.String("__ScheduleExpression__"),
+		},
+		RoleArn: ptr.String("__RoleArn__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateModelMonitorConfig(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateModelMonitorConfig"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -30853,6 +33447,9 @@ func TestUpdateRequestSnapshot_CreatePartnerApp(t *testing.T) {
 					},
 				},
 			},
+			EventBridgeConfiguration: &types.PartnerAppEventBridgeConfiguration{
+				EventBusName: ptr.String("__EventBusName__"),
+			},
 		},
 		IdcConfig: &types.IdcConfigInput{
 			InstanceArn: ptr.String("__InstanceArn__"),
@@ -30949,6 +33546,10 @@ func TestUpdateRequestSnapshot_CreatePipeline(t *testing.T) {
 		},
 		ParallelismConfiguration: &types.ParallelismConfiguration{
 			MaxParallelExecutionSteps: ptr.Int32(1),
+		},
+		PipelineVersionAliases: []string{
+			"__Member__",
+			"__Member__",
 		},
 	}
 	body := &bytes.Buffer{}
@@ -31358,6 +33959,14 @@ func TestUpdateRequestSnapshot_CreateProject(t *testing.T) {
 					},
 				},
 			},
+		},
+		ProjectConfig: &types.ProjectConfig{
+			RepositoryConfig: &types.RepositoryConfig{
+				CodeCommitConfig: &types.CodeCommitConfig{
+					RepositoryName: ptr.String("__RepositoryName__"),
+				},
+			},
+			LeaderboardArn: ptr.String("__LeaderboardArn__"),
 		},
 	}
 	body := &bytes.Buffer{}
@@ -31905,6 +34514,20 @@ func TestUpdateRequestSnapshot_CreateTrainingJob(t *testing.T) {
 			ModelPackageGroupArn:  ptr.String("__ModelPackageGroupArn__"),
 			SourceModelPackageArn: ptr.String("__SourceModelPackageArn__"),
 		},
+		DetailedObservabilityConfig: &types.DetailedObservabilityConfig{
+			DcgmMetrics: &types.DcgmMetrics{
+				MetricLevel: types.DcgmMetricLevel("DISABLED"),
+			},
+			HostMetrics: &types.HostMetrics{
+				MetricLevel: types.HostMetricLevel("DISABLED"),
+			},
+			NcclMetrics: &types.NcclMetrics{
+				MetricLevel: types.NcclMetricLevel("DISABLED"),
+			},
+			NetworkMetrics: &types.NetworkMetrics{
+				MetricLevel: types.NetworkMetricLevel("DISABLED"),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -31964,6 +34587,69 @@ func TestUpdateRequestSnapshot_CreateTrainingPlan(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateTrainingPlan"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateTrainingSession(t *testing.T) {
+	input := &CreateTrainingSessionInput{
+		TrainingSessionName:  ptr.String("__TrainingSessionName__"),
+		ModelPackageGroupArn: ptr.String("__ModelPackageGroupArn__"),
+		LoraConfig: &types.LoraConfig{
+			Rank:  ptr.Int32(1),
+			Alpha: ptr.Int32(1),
+		},
+		RoleArn: ptr.String("__RoleArn__"),
+		VpcConfig: &types.VpcConfig{
+			SecurityGroupIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			Subnets: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		ModelConfig: &types.TrainingSessionModelConfig{
+			BaseModelArn: ptr.String("__BaseModelArn__"),
+			AcceptEula:   ptr.Bool(true),
+		},
+		OutputConfig: &types.TrainingSessionOutputConfig{
+			S3Location: &types.TrainingSessionS3Location{
+				Path:      ptr.String("__Path__"),
+				KmsKeyArn: ptr.String("__KmsKeyArn__"),
+			},
+		},
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateTrainingSession(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateTrainingSession"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -32461,6 +35147,10 @@ func TestUpdateRequestSnapshot_CreateUserProfile(t *testing.T) {
 					},
 				},
 				ExecutionRoleSessionNameMode: types.ExecutionRoleSessionNameMode("STATIC"),
+				HiddenSpaceFeatures: []types.SpaceFeature{
+					types.SpaceFeature("RemoteAccess"),
+					types.SpaceFeature("RemoteAccess"),
+				},
 			},
 			AutoMountHomeEFS: types.AutoMountHomeEFS("Enabled"),
 		},
@@ -32900,6 +35590,34 @@ func TestUpdateRequestSnapshot_DeleteAssociation(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DeleteCandidate(t *testing.T) {
+	input := &DeleteCandidateInput{
+		LeaderboardArn: ptr.String("__LeaderboardArn__"),
+		CandidateId:    ptr.String("__CandidateId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteCandidate(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteCandidate"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DeleteCluster(t *testing.T) {
 	input := &DeleteClusterInput{
 		ClusterName: ptr.String("__ClusterName__"),
@@ -32923,6 +35641,34 @@ func TestUpdateRequestSnapshot_DeleteCluster(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteCluster"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteClusterExtension(t *testing.T) {
+	input := &DeleteClusterExtensionInput{
+		ClusterArn:   ptr.String("__ClusterArn__"),
+		ExtensionArn: ptr.String("__ExtensionArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteClusterExtension(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteClusterExtension"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -33255,6 +36001,33 @@ func TestUpdateRequestSnapshot_DeleteEndpointConfig(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DeleteEndpointPolicy(t *testing.T) {
+	input := &DeleteEndpointPolicyInput{
+		EndpointName: ptr.String("__EndpointName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteEndpointPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteEndpointPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DeleteExperiment(t *testing.T) {
 	input := &DeleteExperimentInput{
 		ExperimentName: ptr.String("__ExperimentName__"),
@@ -33332,6 +36105,33 @@ func TestUpdateRequestSnapshot_DeleteFlowDefinition(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteFlowDefinition"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteGlobalInferenceGateway(t *testing.T) {
+	input := &DeleteGlobalInferenceGatewayInput{
+		Identifier: ptr.String("__Identifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteGlobalInferenceGateway(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteGlobalInferenceGateway"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -33586,6 +36386,33 @@ func TestUpdateRequestSnapshot_DeleteInferenceExperiment(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DeleteInferenceRouter(t *testing.T) {
+	input := &DeleteInferenceRouterInput{
+		InferenceRouterName: ptr.String("__InferenceRouterName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteInferenceRouter(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteInferenceRouter"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DeleteJob(t *testing.T) {
 	input := &DeleteJobInput{
 		JobName:     ptr.String("__JobName__"),
@@ -33610,6 +36437,33 @@ func TestUpdateRequestSnapshot_DeleteJob(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteJob"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteLeaderboard(t *testing.T) {
+	input := &DeleteLeaderboardInput{
+		Arn: ptr.String("__Arn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteLeaderboard(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteLeaderboard"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -33772,6 +36626,33 @@ func TestUpdateRequestSnapshot_DeleteModelExplainabilityJobDefinition(t *testing
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteModelExplainabilityJobDefinition"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteModelMonitorConfig(t *testing.T) {
+	input := &DeleteModelMonitorConfigInput{
+		ModelMonitorConfigNameOrArn: ptr.String("__ModelMonitorConfigNameOrArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteModelMonitorConfig(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteModelMonitorConfig"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -34211,6 +37092,33 @@ func TestUpdateRequestSnapshot_DeleteTrainingJob(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteTrainingJob"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteTrainingSession(t *testing.T) {
+	input := &DeleteTrainingSessionInput{
+		TrainingSessionName: ptr.String("__TrainingSessionName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteTrainingSession(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteTrainingSession"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -34656,6 +37564,33 @@ func TestUpdateRequestSnapshot_DescribeAutoMLJobV2(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DescribeCapacityReservation(t *testing.T) {
+	input := &DescribeCapacityReservationInput{
+		SMCapacityReservationArn: ptr.String("__SMCapacityReservationArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeCapacityReservation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeCapacityReservation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DescribeCluster(t *testing.T) {
 	input := &DescribeClusterInput{
 		ClusterName: ptr.String("__ClusterName__"),
@@ -34711,6 +37646,34 @@ func TestUpdateRequestSnapshot_DescribeClusterEvent(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DescribeClusterExtension(t *testing.T) {
+	input := &DescribeClusterExtensionInput{
+		ClusterArn:   ptr.String("__ClusterArn__"),
+		ExtensionArn: ptr.String("__ExtensionArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeClusterExtension(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeClusterExtension"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DescribeClusterNode(t *testing.T) {
 	input := &DescribeClusterNodeInput{
 		ClusterName:   ptr.String("__ClusterName__"),
@@ -34736,6 +37699,34 @@ func TestUpdateRequestSnapshot_DescribeClusterNode(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeClusterNode"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeClusterOperation(t *testing.T) {
+	input := &DescribeClusterOperationInput{
+		ClusterName: ptr.String("__ClusterName__"),
+		OperationId: ptr.String("__OperationId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeClusterOperation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeClusterOperation"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -35207,6 +38198,33 @@ func TestUpdateRequestSnapshot_DescribeFlowDefinition(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DescribeGlobalInferenceGateway(t *testing.T) {
+	input := &DescribeGlobalInferenceGatewayInput{
+		Identifier: ptr.String("__Identifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeGlobalInferenceGateway(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeGlobalInferenceGateway"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DescribeHub(t *testing.T) {
 	input := &DescribeHubInput{
 		HubName: ptr.String("__HubName__"),
@@ -35451,6 +38469,33 @@ func TestUpdateRequestSnapshot_DescribeInferenceRecommendationsJob(t *testing.T)
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeInferenceRecommendationsJob"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeInferenceRouter(t *testing.T) {
+	input := &DescribeInferenceRouterInput{
+		InferenceRouterName: ptr.String("__InferenceRouterName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeInferenceRouter(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeInferenceRouter"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -35976,8 +39021,9 @@ func TestUpdateRequestSnapshot_DescribePartnerApp(t *testing.T) {
 
 func TestUpdateRequestSnapshot_DescribePipeline(t *testing.T) {
 	input := &DescribePipelineInput{
-		PipelineName:      ptr.String("__PipelineName__"),
-		PipelineVersionId: ptr.Int64(1),
+		PipelineName:         ptr.String("__PipelineName__"),
+		PipelineVersionId:    ptr.Int64(1),
+		PipelineVersionAlias: ptr.String("__PipelineVersionAlias__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -36133,6 +39179,35 @@ func TestUpdateRequestSnapshot_DescribeReservedCapacity(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeReservedCapacity"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeResourceAssociations(t *testing.T) {
+	input := &DescribeResourceAssociationsInput{
+		SMCapacityReservationArn: ptr.String("__SMCapacityReservationArn__"),
+		MaxResults:               ptr.Int32(1),
+		NextToken:                ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeResourceAssociations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeResourceAssociations"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -36298,6 +39373,33 @@ func TestUpdateRequestSnapshot_DescribeTrainingPlanExtensionHistory(t *testing.T
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeTrainingPlanExtensionHistory"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeTrainingSession(t *testing.T) {
+	input := &DescribeTrainingSessionInput{
+		TrainingSessionName: ptr.String("__TrainingSessionName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeTrainingSession(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeTrainingSession"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -36599,6 +39701,63 @@ func TestUpdateRequestSnapshot_ExtendTrainingPlan(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_GetCandidate(t *testing.T) {
+	input := &GetCandidateInput{
+		LeaderboardArn: ptr.String("__LeaderboardArn__"),
+		CandidateId:    ptr.String("__CandidateId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetCandidate(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetCandidate"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetCapacityReservationUsage(t *testing.T) {
+	input := &GetCapacityReservationUsageInput{
+		SMCapacityReservationArn: ptr.String("__SMCapacityReservationArn__"),
+		MaxResults:               ptr.Int32(1),
+		NextToken:                ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetCapacityReservationUsage(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetCapacityReservationUsage"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_GetDeviceFleetReport(t *testing.T) {
 	input := &GetDeviceFleetReportInput{
 		DeviceFleetName: ptr.String("__DeviceFleetName__"),
@@ -36626,6 +39785,60 @@ func TestUpdateRequestSnapshot_GetDeviceFleetReport(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_GetEndpointPolicy(t *testing.T) {
+	input := &GetEndpointPolicyInput{
+		EndpointName: ptr.String("__EndpointName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetEndpointPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetEndpointPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetLeaderboard(t *testing.T) {
+	input := &GetLeaderboardInput{
+		Arn: ptr.String("__Arn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetLeaderboard(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetLeaderboard"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_GetLineageGroupPolicy(t *testing.T) {
 	input := &GetLineageGroupPolicyInput{
 		LineageGroupName: ptr.String("__LineageGroupName__"),
@@ -36649,6 +39862,61 @@ func TestUpdateRequestSnapshot_GetLineageGroupPolicy(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetLineageGroupPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetModelMonitorConfig(t *testing.T) {
+	input := &GetModelMonitorConfigInput{
+		ModelMonitorConfigNameOrArn: ptr.String("__ModelMonitorConfigNameOrArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetModelMonitorConfig(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetModelMonitorConfig"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetModelMonitorExecution(t *testing.T) {
+	input := &GetModelMonitorExecutionInput{
+		ModelMonitorConfigNameOrArn: ptr.String("__ModelMonitorConfigNameOrArn__"),
+		ScheduledAt:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetModelMonitorExecution(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetModelMonitorExecution"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -37195,6 +40463,45 @@ func TestUpdateRequestSnapshot_ListAutoMLJobs(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_ListCandidates(t *testing.T) {
+	input := &ListCandidatesInput{
+		LeaderboardArn: ptr.String("__LeaderboardArn__"),
+		Filters: &types.LeaderboardCandidateFilters{
+			DatasetArn:      ptr.String("__DatasetArn__"),
+			EvalCriteriaArn: ptr.String("__EvalCriteriaArn__"),
+		},
+		SortBy: types.LeaderboardSortBy("CREATION_TIME"),
+		SortMetric: &types.LeaderboardSortMetric{
+			CriterionName: ptr.String("__CriterionName__"),
+			MetricName:    ptr.String("__MetricName__"),
+		},
+		SortOrder:  types.LeaderboardSortOrder("ASCENDING"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListCandidates(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListCandidates"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ListCandidatesForAutoMLJob(t *testing.T) {
 	input := &ListCandidatesForAutoMLJobInput{
 		AutoMLJobName:       ptr.String("__AutoMLJobName__"),
@@ -37228,6 +40535,50 @@ func TestUpdateRequestSnapshot_ListCandidatesForAutoMLJob(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_ListCapacityReservations(t *testing.T) {
+	input := &ListCapacityReservationsInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		Filters: []types.CapacityReservationFilter{
+			{
+				Name: types.CapacityReservationFilterName("Status"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: types.CapacityReservationFilterName("Status"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListCapacityReservations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListCapacityReservations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ListClusterEvents(t *testing.T) {
 	input := &ListClusterEventsInput{
 		ClusterName:       ptr.String("__ClusterName__"),
@@ -37238,6 +40589,7 @@ func TestUpdateRequestSnapshot_ListClusterEvents(t *testing.T) {
 		SortBy:            types.EventSortBy("EventTime"),
 		SortOrder:         types.SortOrder("Ascending"),
 		ResourceType:      types.ClusterEventResourceType("Cluster"),
+		OperationId:       ptr.String("__OperationId__"),
 		MaxResults:        ptr.Int32(1),
 		NextToken:         ptr.String("__NextToken__"),
 	}
@@ -37260,6 +40612,66 @@ func TestUpdateRequestSnapshot_ListClusterEvents(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListClusterEvents"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListClusterExtensions(t *testing.T) {
+	input := &ListClusterExtensionsInput{
+		ClusterArn:         ptr.String("__ClusterArn__"),
+		MaxResults:         ptr.Int32(1),
+		NextToken:          ptr.String("__NextToken__"),
+		CreationTimeAfter:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CreationTimeBefore: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListClusterExtensions(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListClusterExtensions"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListClusterExtensionVersions(t *testing.T) {
+	input := &ListClusterExtensionVersionsInput{
+		ExtensionName: ptr.String("__ExtensionName__"),
+		MaxResults:    ptr.Int32(1),
+		NextToken:     ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListClusterExtensionVersions(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListClusterExtensionVersions"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -37295,6 +40707,41 @@ func TestUpdateRequestSnapshot_ListClusterNodes(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListClusterNodes"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListClusterOperations(t *testing.T) {
+	input := &ListClusterOperationsInput{
+		ClusterName:        ptr.String("__ClusterName__"),
+		Status:             types.ClusterOperationStatus("InProgress"),
+		Type:               types.ClusterOperationType("Scaling"),
+		CreationTimeAfter:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CreationTimeBefore: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		SortBy:             types.ClusterOperationSortBy("CreationTime"),
+		SortOrder:          types.SortOrder("Ascending"),
+		MaxResults:         ptr.Int32(1),
+		NextToken:          ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListClusterOperations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListClusterOperations"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -37876,6 +41323,44 @@ func TestUpdateRequestSnapshot_ListFlowDefinitions(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_ListGlobalInferenceGateways(t *testing.T) {
+	input := &ListGlobalInferenceGatewaysInput{
+		Filters: []types.GlobalInferenceGatewayFilter{
+			{
+				Name:  types.GlobalInferenceGatewayFilterName("Status"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Name:  types.GlobalInferenceGatewayFilterName("Status"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListGlobalInferenceGateways(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListGlobalInferenceGateways"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ListHubContents(t *testing.T) {
 	input := &ListHubContentsInput{
 		HubName:            ptr.String("__HubName__"),
@@ -38196,6 +41681,45 @@ func TestUpdateRequestSnapshot_ListInferenceExperiments(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_ListInferenceGateways(t *testing.T) {
+	input := &ListInferenceGatewaysInput{
+		Identifier: ptr.String("__Identifier__"),
+		Filters: []types.GlobalInferenceGatewayMemberFilter{
+			{
+				Name:  types.GlobalInferenceGatewayMemberFilterName("Status"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Name:  types.GlobalInferenceGatewayMemberFilterName("Status"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListInferenceGateways(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListInferenceGateways"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ListInferenceRecommendationsJobs(t *testing.T) {
 	input := &ListInferenceRecommendationsJobsInput{
 		CreationTimeAfter:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -38261,6 +41785,34 @@ func TestUpdateRequestSnapshot_ListInferenceRecommendationsJobSteps(t *testing.T
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListInferenceRecommendationsJobSteps"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListInferenceRouters(t *testing.T) {
+	input := &ListInferenceRoutersInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListInferenceRouters(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListInferenceRouters"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -38397,6 +41949,34 @@ func TestUpdateRequestSnapshot_ListLabelingJobsForWorkteam(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListLabelingJobsForWorkteam"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListLeaderboards(t *testing.T) {
+	input := &ListLeaderboardsInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListLeaderboards(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListLeaderboards"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -38711,6 +42291,68 @@ func TestUpdateRequestSnapshot_ListModelMetadata(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListModelMetadata"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListModelMonitorConfigs(t *testing.T) {
+	input := &ListModelMonitorConfigsInput{
+		TargetType: types.ModelMonitorTargetType("SageMakerEndpoint"),
+		TargetName: ptr.String("__TargetName__"),
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListModelMonitorConfigs(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListModelMonitorConfigs"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListModelMonitorExecutions(t *testing.T) {
+	input := &ListModelMonitorExecutionsInput{
+		ModelMonitorConfigNameOrArn: ptr.String("__ModelMonitorConfigNameOrArn__"),
+		StatusEquals:                types.ModelMonitorExecutionStatus("Pending"),
+		ScheduledAfter:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ScheduledBefore:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		NextToken:                   ptr.String("__NextToken__"),
+		MaxResults:                  ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListModelMonitorExecutions(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListModelMonitorExecutions"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -39137,13 +42779,14 @@ func TestUpdateRequestSnapshot_ListPartnerApps(t *testing.T) {
 
 func TestUpdateRequestSnapshot_ListPipelineExecutions(t *testing.T) {
 	input := &ListPipelineExecutionsInput{
-		PipelineName:  ptr.String("__PipelineName__"),
-		CreatedAfter:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		CreatedBefore: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		SortBy:        types.SortPipelineExecutionsBy("CreationTime"),
-		SortOrder:     types.SortOrder("Ascending"),
-		NextToken:     ptr.String("__NextToken__"),
-		MaxResults:    ptr.Int32(1),
+		PipelineName:         ptr.String("__PipelineName__"),
+		CreatedAfter:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CreatedBefore:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		SortBy:               types.SortPipelineExecutionsBy("CreationTime"),
+		SortOrder:            types.SortOrder("Ascending"),
+		NextToken:            ptr.String("__NextToken__"),
+		MaxResults:           ptr.Int32(1),
+		PipelineVersionAlias: ptr.String("__PipelineVersionAlias__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -39236,6 +42879,7 @@ func TestUpdateRequestSnapshot_ListPipelines(t *testing.T) {
 		SortOrder:          types.SortOrder("Ascending"),
 		NextToken:          ptr.String("__NextToken__"),
 		MaxResults:         ptr.Int32(1),
+		ManagedBy:          types.PipelineManagedBy("AWS"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -39337,6 +42981,7 @@ func TestUpdateRequestSnapshot_ListProjects(t *testing.T) {
 		NextToken:          ptr.String("__NextToken__"),
 		SortBy:             types.ProjectSortBy("Name"),
 		SortOrder:          types.ProjectSortOrder("Ascending"),
+		ProjectType:        types.ProjectType("CLASSIC"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -39663,6 +43308,38 @@ func TestUpdateRequestSnapshot_ListTrainingPlans(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_ListTrainingSessions(t *testing.T) {
+	input := &ListTrainingSessionsInput{
+		NextToken:          ptr.String("__NextToken__"),
+		MaxResults:         ptr.Int32(1),
+		CreationTimeAfter:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CreationTimeBefore: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		NameContains:       ptr.String("__NameContains__"),
+		StatusEquals:       types.TrainingSessionStatus("Created"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListTrainingSessions(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListTrainingSessions"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ListTransformJobs(t *testing.T) {
 	input := &ListTransformJobsInput{
 		CreationTimeAfter:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -39891,6 +43568,74 @@ func TestUpdateRequestSnapshot_ListWorkteams(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_MoveClusterNodes(t *testing.T) {
+	input := &MoveClusterNodesInput{
+		SourceClusterArn:        ptr.String("__SourceClusterArn__"),
+		SourceInstanceGroupName: ptr.String("__SourceInstanceGroupName__"),
+		TargetClusterArn:        ptr.String("__TargetClusterArn__"),
+		TargetInstanceGroupName: ptr.String("__TargetInstanceGroupName__"),
+		InstanceCount:           ptr.Int32(1),
+		NodeIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		NodeLogicalIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.MoveClusterNodes(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "MoveClusterNodes"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_PutEndpointPolicy(t *testing.T) {
+	input := &PutEndpointPolicyInput{
+		EndpointName:   ptr.String("__EndpointName__"),
+		ResourcePolicy: ptr.String("__ResourcePolicy__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutEndpointPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutEndpointPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_PutModelPackageGroupPolicy(t *testing.T) {
 	input := &PutModelPackageGroupPolicyInput{
 		ModelPackageGroupName: ptr.String("__ModelPackageGroupName__"),
@@ -39925,8 +43670,9 @@ func TestUpdateRequestSnapshot_QueryLineage(t *testing.T) {
 			"__Member__",
 			"__Member__",
 		},
-		Direction:    types.Direction("Both"),
-		IncludeEdges: ptr.Bool(true),
+		Direction:     types.Direction("Both"),
+		IncludeEdges:  ptr.Bool(true),
+		IncludeSource: ptr.Bool(true),
 		Filters: &types.QueryFilters{
 			Types: []string{
 				"__Member__",
@@ -40016,6 +43762,36 @@ func TestUpdateRequestSnapshot_RegisterDevices(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RegisterDevices"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_RemoveInferenceGateway(t *testing.T) {
+	input := &RemoveInferenceGatewayInput{
+		Identifier: ptr.String("__Identifier__"),
+		ClusterArn: ptr.String("__ClusterArn__"),
+		Namespace:  ptr.String("__Namespace__"),
+		Name:       ptr.String("__Name__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.RemoveInferenceGateway(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RemoveInferenceGateway"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -40502,6 +44278,8 @@ func TestUpdateRequestSnapshot_StartPipelineExecution(t *testing.T) {
 		},
 		PipelineVersionId:    ptr.Int64(1),
 		MlflowExperimentName: ptr.String("__MlflowExperimentName__"),
+		PipelineVersionAlias: ptr.String("__PipelineVersionAlias__"),
+		RoleArn:              ptr.String("__RoleArn__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -41071,6 +44849,33 @@ func TestUpdateRequestSnapshot_StopTrainingJob(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_StopTrainingSession(t *testing.T) {
+	input := &StopTrainingSessionInput{
+		TrainingSessionName: ptr.String("__TrainingSessionName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.StopTrainingSession(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StopTrainingSession"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_StopTransformJob(t *testing.T) {
 	input := &StopTransformJobInput{
 		TransformJobName: ptr.String("__TransformJobName__"),
@@ -41357,6 +45162,11 @@ func TestUpdateRequestSnapshot_UpdateCluster(t *testing.T) {
 							},
 						},
 					},
+					IdleWaitWindowInSeconds: ptr.Int32(1),
+					DrainPolicy: &types.ClusterDrainPolicy{
+						DrainTimeoutInSeconds: ptr.Int32(1),
+						OnDrainTimeout:        types.ClusterOnDrainTimeout("Force"),
+					},
 				},
 				ImageReleaseVersion: ptr.String("__ImageReleaseVersion__"),
 				KubernetesConfig: &types.ClusterKubernetesConfig{
@@ -41490,6 +45300,11 @@ func TestUpdateRequestSnapshot_UpdateCluster(t *testing.T) {
 								AlarmName: ptr.String("__AlarmName__"),
 							},
 						},
+					},
+					IdleWaitWindowInSeconds: ptr.Int32(1),
+					DrainPolicy: &types.ClusterDrainPolicy{
+						DrainTimeoutInSeconds: ptr.Int32(1),
+						OnDrainTimeout:        types.ClusterOnDrainTimeout("Force"),
 					},
 				},
 				ImageReleaseVersion: ptr.String("__ImageReleaseVersion__"),
@@ -41694,6 +45509,12 @@ func TestUpdateRequestSnapshot_UpdateCluster(t *testing.T) {
 			},
 			Slurm: &types.ClusterOrchestratorSlurmConfig{
 				SlurmConfigStrategy: types.ClusterSlurmConfigStrategy("Overwrite"),
+				AccountingDatabase: &types.ClusterAccountingDatabase{
+					Endpoint:  ptr.String("__Endpoint__"),
+					Port:      ptr.Int32(1),
+					Name:      ptr.String("__Name__"),
+					SecretArn: ptr.String("__SecretArn__"),
+				},
 			},
 		},
 	}
@@ -41716,6 +45537,37 @@ func TestUpdateRequestSnapshot_UpdateCluster(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateCluster"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateClusterExtension(t *testing.T) {
+	input := &UpdateClusterExtensionInput{
+		ClusterArn:          ptr.String("__ClusterArn__"),
+		ExtensionArn:        ptr.String("__ExtensionArn__"),
+		ExtensionVersion:    ptr.String("__ExtensionVersion__"),
+		ConfigurationValues: ptr.String("__ConfigurationValues__"),
+		ClientToken:         ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateClusterExtension(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateClusterExtension"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -42332,6 +46184,10 @@ func TestUpdateRequestSnapshot_UpdateDomain(t *testing.T) {
 					},
 				},
 				ExecutionRoleSessionNameMode: types.ExecutionRoleSessionNameMode("STATIC"),
+				HiddenSpaceFeatures: []types.SpaceFeature{
+					types.SpaceFeature("RemoteAccess"),
+					types.SpaceFeature("RemoteAccess"),
+				},
 			},
 			AutoMountHomeEFS: types.AutoMountHomeEFS("Enabled"),
 		},
@@ -42804,6 +46660,41 @@ func TestUpdateRequestSnapshot_UpdateFeatureMetadata(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_UpdateGlobalInferenceGateway(t *testing.T) {
+	input := &UpdateGlobalInferenceGatewayInput{
+		Identifier: ptr.String("__Identifier__"),
+		Routing: &types.GlobalInferenceGatewayRouting{
+			Weights: &types.GlobalInferenceGatewayRoutingWeights{
+				KVHeadroom:      ptr.Float32(1.0),
+				QueueDepth:      ptr.Float32(1.0),
+				RegionProximity: ptr.Float32(1.0),
+				ErrorRate:       ptr.Float32(1.0),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateGlobalInferenceGateway(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateGlobalInferenceGateway"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_UpdateHub(t *testing.T) {
 	input := &UpdateHubInput{
 		HubName:        ptr.String("__HubName__"),
@@ -43017,6 +46908,7 @@ func TestUpdateRequestSnapshot_UpdateInferenceComponent(t *testing.T) {
 				NumberOfAcceleratorDevicesRequired: ptr.Float32(1.0),
 				MinMemoryRequiredInMb:              ptr.Int32(1),
 				MaxMemoryRequiredInMb:              ptr.Int32(1),
+				AcceleratorPartitionType:           ptr.String("__AcceleratorPartitionType__"),
 			},
 			BaseInferenceComponentName: ptr.String("__BaseInferenceComponentName__"),
 			DataCacheConfig: &types.InferenceComponentDataCacheConfig{
@@ -43062,6 +46954,7 @@ func TestUpdateRequestSnapshot_UpdateInferenceComponent(t *testing.T) {
 					NumberOfAcceleratorDevicesRequired: ptr.Float32(1.0),
 					MinMemoryRequiredInMb:              ptr.Int32(1),
 					MaxMemoryRequiredInMb:              ptr.Int32(1),
+					AcceleratorPartitionType:           ptr.String("__AcceleratorPartitionType__"),
 				},
 				BaseInferenceComponentName: ptr.String("__BaseInferenceComponentName__"),
 				DataCacheConfig: &types.InferenceComponentDataCacheConfig{
@@ -43106,6 +46999,7 @@ func TestUpdateRequestSnapshot_UpdateInferenceComponent(t *testing.T) {
 					NumberOfAcceleratorDevicesRequired: ptr.Float32(1.0),
 					MinMemoryRequiredInMb:              ptr.Int32(1),
 					MaxMemoryRequiredInMb:              ptr.Int32(1),
+					AcceleratorPartitionType:           ptr.String("__AcceleratorPartitionType__"),
 				},
 				BaseInferenceComponentName: ptr.String("__BaseInferenceComponentName__"),
 				DataCacheConfig: &types.InferenceComponentDataCacheConfig{
@@ -43284,6 +47178,91 @@ func TestUpdateRequestSnapshot_UpdateInferenceExperiment(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_UpdateInferenceRouter(t *testing.T) {
+	input := &UpdateInferenceRouterInput{
+		InferenceRouterName: ptr.String("__InferenceRouterName__"),
+		RoutingTargets: []types.RoutingTarget{
+			{
+				Name: ptr.String("__Name__"),
+				Destinations: []types.Destination{
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+				},
+				AsyncInferenceConfig: &types.RoutingTargetAsyncInferenceConfig{
+					OutputConfig: &types.RoutingTargetAsyncInferenceOutputConfig{
+						S3OutputPath:  ptr.String("__S3OutputPath__"),
+						S3FailurePath: ptr.String("__S3FailurePath__"),
+						KmsKeyId:      ptr.String("__KmsKeyId__"),
+						NotificationConfig: &types.RoutingTargetAsyncInferenceNotificationConfig{
+							SuccessTopic: ptr.String("__SuccessTopic__"),
+							ErrorTopic:   ptr.String("__ErrorTopic__"),
+						},
+					},
+					ClientConfig: &types.RoutingTargetAsyncInferenceClientConfig{
+						MaxTimeInBacklogSeconds: ptr.Int32(1),
+					},
+				},
+				RoutingPreference: types.InferenceRouterRoutingPreference("LocalRegionFirst"),
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Destinations: []types.Destination{
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+					{
+						ResourceArn:   ptr.String("__ResourceArn__"),
+						RoutingStatus: types.RoutingStatus("Routable"),
+					},
+				},
+				AsyncInferenceConfig: &types.RoutingTargetAsyncInferenceConfig{
+					OutputConfig: &types.RoutingTargetAsyncInferenceOutputConfig{
+						S3OutputPath:  ptr.String("__S3OutputPath__"),
+						S3FailurePath: ptr.String("__S3FailurePath__"),
+						KmsKeyId:      ptr.String("__KmsKeyId__"),
+						NotificationConfig: &types.RoutingTargetAsyncInferenceNotificationConfig{
+							SuccessTopic: ptr.String("__SuccessTopic__"),
+							ErrorTopic:   ptr.String("__ErrorTopic__"),
+						},
+					},
+					ClientConfig: &types.RoutingTargetAsyncInferenceClientConfig{
+						MaxTimeInBacklogSeconds: ptr.Int32(1),
+					},
+				},
+				RoutingPreference: types.InferenceRouterRoutingPreference("LocalRegionFirst"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateInferenceRouter(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateInferenceRouter"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_UpdateMlflowApp(t *testing.T) {
 	input := &UpdateMlflowAppInput{
 		Arn:                          ptr.String("__Arn__"),
@@ -43296,6 +47275,10 @@ func TestUpdateRequestSnapshot_UpdateMlflowApp(t *testing.T) {
 			"__Member__",
 		},
 		AccountDefaultStatus: types.AccountDefaultStatus("ENABLED"),
+		AccessControlConfiguration: &types.AccessControlConfiguration{
+			Status:            types.AccessControlStatus("ENABLED"),
+			AdminPrincipalArn: ptr.String("__AdminPrincipalArn__"),
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -43378,6 +47361,49 @@ func TestUpdateRequestSnapshot_UpdateModelCard(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateModelCard"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateModelMonitorConfig(t *testing.T) {
+	input := &UpdateModelMonitorConfigInput{
+		ModelMonitorConfigNameOrArn: ptr.String("__ModelMonitorConfigNameOrArn__"),
+		EvaluationConfig: &types.EvaluationConfigMemberEvalCriteria{
+			Value: types.EvalCriteriaConfig{
+				EvalCriteriaArn:     ptr.String("__EvalCriteriaArn__"),
+				EvalCriteriaVersion: ptr.String("__EvalCriteriaVersion__"),
+				Sampling: &types.ModelMonitorSampling{
+					SamplingPercentage: ptr.Float64(1.0),
+					MaxRecords:         ptr.Int32(1),
+				},
+			},
+		},
+		ScheduleConfig: &types.ModelMonitorScheduleConfig{
+			ScheduleExpression: ptr.String("__ScheduleExpression__"),
+		},
+		RoleArn:     ptr.String("__RoleArn__"),
+		Enabled:     ptr.Bool(true),
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateModelMonitorConfig(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateModelMonitorConfig"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -44324,6 +48350,9 @@ func TestUpdateRequestSnapshot_UpdatePartnerApp(t *testing.T) {
 					},
 				},
 			},
+			EventBridgeConfiguration: &types.PartnerAppEventBridgeConfiguration{
+				EventBusName: ptr.String("__EventBusName__"),
+			},
 		},
 		IdcConfig: &types.IdcConfigInput{
 			InstanceArn: ptr.String("__InstanceArn__"),
@@ -44381,6 +48410,10 @@ func TestUpdateRequestSnapshot_UpdatePipeline(t *testing.T) {
 		RoleArn:             ptr.String("__RoleArn__"),
 		ParallelismConfiguration: &types.ParallelismConfiguration{
 			MaxParallelExecutionSteps: ptr.Int32(1),
+		},
+		PipelineVersionAliases: []string{
+			"__Member__",
+			"__Member__",
 		},
 	}
 	body := &bytes.Buffer{}
@@ -44444,6 +48477,16 @@ func TestUpdateRequestSnapshot_UpdatePipelineVersion(t *testing.T) {
 		PipelineVersionId:          ptr.Int64(1),
 		PipelineVersionDisplayName: ptr.String("__PipelineVersionDisplayName__"),
 		PipelineVersionDescription: ptr.String("__PipelineVersionDescription__"),
+		PipelineVersionAliasOperations: &types.AliasOperations{
+			Add: []string{
+				"__Member__",
+				"__Member__",
+			},
+			Remove: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -44751,6 +48794,37 @@ func TestUpdateRequestSnapshot_UpdateTrainingJob(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateTrainingJob"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateTrainingPlan(t *testing.T) {
+	input := &UpdateTrainingPlanInput{
+		TrainingPlanArn: ptr.String("__TrainingPlanArn__"),
+		TargetResources: []types.SageMakerResourceName{
+			types.SageMakerResourceName("training-job"),
+			types.SageMakerResourceName("training-job"),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateTrainingPlan(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateTrainingPlan"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -45128,6 +49202,10 @@ func TestUpdateRequestSnapshot_UpdateUserProfile(t *testing.T) {
 					},
 				},
 				ExecutionRoleSessionNameMode: types.ExecutionRoleSessionNameMode("STATIC"),
+				HiddenSpaceFeatures: []types.SpaceFeature{
+					types.SpaceFeature("RemoteAccess"),
+					types.SpaceFeature("RemoteAccess"),
+				},
 			},
 			AutoMountHomeEFS: types.AutoMountHomeEFS("Enabled"),
 		},

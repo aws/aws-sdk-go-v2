@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"approvedCapabilities":{"key0":{"filesystem":{"accessMode":"READ_ONLY","createMode":"PRIVATE","directory":"__Directory__","paths":["__Member__","__Member__"]}}},"arn":"__Arn__","createdAt":"2000-01-01T00:00:00Z","description":"__Description__","effectiveSettings":"__Document__","executionRole":"__ExecutionRole__","extensionDisplayName":"__ExtensionDisplayName__","extensionId":"__ExtensionId__","id":"__Id__","inherited":{"executionRole":"__ExecutionRole__","interfaceDefaults":{"http":{"authentication":{"none":true}}}},"interfaces":{"key0":{"http":{"authentication":{"none":true},"basePath":"__BasePath__"}}},"latestVersion":"__LatestVersion__","name":"__Name__","profileId":"__ProfileId__","profileName":"__ProfileName__","resolvedVersion":"__ResolvedVersion__","updatedAt":"2000-01-01T00:00:00Z","versionPolicy":{"updateStrategy":"AUTOMATIC","versionSelector":"__VersionSelector__"}}

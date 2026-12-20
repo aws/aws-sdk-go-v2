@@ -4,1446 +4,1214 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreateEnvironment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "CreateEnvironment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/environments",
-	Code: 201})
-
-var DeleteDevice = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "DeleteDevice",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/devices/{id}",
-	Code: 204})
-
-var DeleteEnvironment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "DeleteEnvironment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/environments/{id}",
-	Code: 204})
-
-var DeregisterDevice = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "DeregisterDevice",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/deregister-device/{id}",
-	Code: 202})
-
-var GetDevice = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "GetDevice",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/devices/{id}",
-	Code: 200})
-
-var GetEnvironment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "GetEnvironment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/environments/{id}",
-	Code: 200})
-
-var GetSoftwareSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "GetSoftwareSet",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/softwaresets/{id}",
-	Code: 200})
-
-var ListDevices = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "ListDevices",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/devices",
-	Code: 200})
-
-var ListEnvironments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "ListEnvironments",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/environments",
-	Code: 200})
-
-var ListSoftwareSets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "ListSoftwareSets",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/softwaresets",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var UpdateDevice = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "UpdateDevice",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/devices/{id}",
-	Code: 200})
-
-var UpdateEnvironment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "UpdateEnvironment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/environments/{id}",
-	Code: 200})
-
-var UpdateSoftwareSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "UpdateSoftwareSet",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/softwaresets/{id}",
-	Code: 204})
-
-var _ThinClient = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "ThinClient",
-}, smithy.ShapeTypeService, 0)
-
-var ThinClient = smithy.NewServiceSchema(_ThinClient, "2023-08-22")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_message *smithy.Schema
-
-var _ActivationCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "ActivationCode",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ApplyTimeOf = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "ApplyTimeOf",
-}, smithy.ShapeTypeEnum, 2)
-var ApplyTimeOf_UTC *smithy.Schema
-
-var ApplyTimeOf_DEVICE *smithy.Schema
-
-var _Arn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "Arn",
-}, smithy.ShapeTypeString, 0)
-
-var _ClientToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "ClientToken",
-}, smithy.ShapeTypeString, 0)
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 409})
-var ConflictException_message *smithy.Schema
-
-var ConflictException_resourceId *smithy.Schema
-
-var ConflictException_resourceType *smithy.Schema
-
-var DayOfWeek = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "DayOfWeek",
-}, smithy.ShapeTypeEnum, 7)
-var DayOfWeek_MONDAY *smithy.Schema
-
-var DayOfWeek_TUESDAY *smithy.Schema
-
-var DayOfWeek_WEDNESDAY *smithy.Schema
-
-var DayOfWeek_THURSDAY *smithy.Schema
-
-var DayOfWeek_FRIDAY *smithy.Schema
-
-var DayOfWeek_SATURDAY *smithy.Schema
-
-var DayOfWeek_SUNDAY *smithy.Schema
-
-var _DayOfWeekList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "DayOfWeekList",
-}, smithy.ShapeTypeList, 1)
-var _DayOfWeekList_member *smithy.Schema
-
-var _DesktopEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "DesktopEndpoint",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var DesktopType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "DesktopType",
-}, smithy.ShapeTypeEnum, 3)
-var DesktopType_WORKSPACES *smithy.Schema
-
-var DesktopType_APPSTREAM *smithy.Schema
-
-var DesktopType_WORKSPACES_WEB *smithy.Schema
-
-var Device = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "Device",
-}, smithy.ShapeTypeStructure, 21)
-var Device_id *smithy.Schema
-
-var Device_serialNumber *smithy.Schema
-
-var Device_name *smithy.Schema
-
-var Device_model *smithy.Schema
-
-var Device_environmentId *smithy.Schema
-
-var Device_status *smithy.Schema
-
-var Device_currentSoftwareSetId *smithy.Schema
-
-var Device_currentSoftwareSetVersion *smithy.Schema
-
-var Device_desiredSoftwareSetId *smithy.Schema
-
-var Device_pendingSoftwareSetId *smithy.Schema
-
-var Device_pendingSoftwareSetVersion *smithy.Schema
-
-var Device_softwareSetUpdateSchedule *smithy.Schema
-
-var Device_softwareSetComplianceStatus *smithy.Schema
-
-var Device_softwareSetUpdateStatus *smithy.Schema
-
-var Device_lastConnectedAt *smithy.Schema
-
-var Device_lastPostureAt *smithy.Schema
-
-var Device_createdAt *smithy.Schema
-
-var Device_updatedAt *smithy.Schema
-
-var Device_arn *smithy.Schema
-
-var Device_kmsKeyArn *smithy.Schema
-
-var Device_lastUserId *smithy.Schema
-
-var _DeviceCreationTagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "DeviceCreationTagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _DeviceCreationTagsMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "DeviceCreationTagsMap",
-}, smithy.ShapeTypeMap, 2, &smithytraits.Sensitive{})
-var _DeviceCreationTagsMap_key *smithy.Schema
-
-var _DeviceCreationTagsMap_value *smithy.Schema
-
-var _DeviceCreationTagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "DeviceCreationTagValue",
-}, smithy.ShapeTypeString, 0)
-
-var _DeviceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "DeviceId",
-}, smithy.ShapeTypeString, 0)
-
-var _DeviceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "DeviceList",
-}, smithy.ShapeTypeList, 1)
-var _DeviceList_member *smithy.Schema
-
-var _DeviceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "DeviceName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var DeviceSoftwareSetComplianceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "DeviceSoftwareSetComplianceStatus",
-}, smithy.ShapeTypeEnum, 3)
-var DeviceSoftwareSetComplianceStatus_NONE *smithy.Schema
-
-var DeviceSoftwareSetComplianceStatus_COMPLIANT *smithy.Schema
-
-var DeviceSoftwareSetComplianceStatus_NOT_COMPLIANT *smithy.Schema
-
-var DeviceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "DeviceStatus",
-}, smithy.ShapeTypeEnum, 4)
-var DeviceStatus_REGISTERED *smithy.Schema
-
-var DeviceStatus_DEREGISTERING *smithy.Schema
-
-var DeviceStatus_DEREGISTERED *smithy.Schema
-
-var DeviceStatus_ARCHIVED *smithy.Schema
-
-var DeviceSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "DeviceSummary",
-}, smithy.ShapeTypeStructure, 16)
-var DeviceSummary_id *smithy.Schema
-
-var DeviceSummary_serialNumber *smithy.Schema
-
-var DeviceSummary_name *smithy.Schema
-
-var DeviceSummary_model *smithy.Schema
-
-var DeviceSummary_environmentId *smithy.Schema
-
-var DeviceSummary_status *smithy.Schema
-
-var DeviceSummary_currentSoftwareSetId *smithy.Schema
-
-var DeviceSummary_desiredSoftwareSetId *smithy.Schema
-
-var DeviceSummary_pendingSoftwareSetId *smithy.Schema
-
-var DeviceSummary_softwareSetUpdateSchedule *smithy.Schema
-
-var DeviceSummary_lastConnectedAt *smithy.Schema
-
-var DeviceSummary_lastPostureAt *smithy.Schema
-
-var DeviceSummary_createdAt *smithy.Schema
-
-var DeviceSummary_updatedAt *smithy.Schema
-
-var DeviceSummary_arn *smithy.Schema
-
-var DeviceSummary_lastUserId *smithy.Schema
-
-var Environment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "Environment",
-}, smithy.ShapeTypeStructure, 19)
-var Environment_id *smithy.Schema
-
-var Environment_name *smithy.Schema
-
-var Environment_desktopArn *smithy.Schema
-
-var Environment_desktopEndpoint *smithy.Schema
-
-var Environment_desktopType *smithy.Schema
-
-var Environment_activationCode *smithy.Schema
-
-var Environment_registeredDevicesCount *smithy.Schema
-
-var Environment_softwareSetUpdateSchedule *smithy.Schema
-
-var Environment_maintenanceWindow *smithy.Schema
-
-var Environment_softwareSetUpdateMode *smithy.Schema
-
-var Environment_desiredSoftwareSetId *smithy.Schema
-
-var Environment_pendingSoftwareSetId *smithy.Schema
-
-var Environment_pendingSoftwareSetVersion *smithy.Schema
-
-var Environment_softwareSetComplianceStatus *smithy.Schema
-
-var Environment_createdAt *smithy.Schema
-
-var Environment_updatedAt *smithy.Schema
-
-var Environment_arn *smithy.Schema
-
-var Environment_kmsKeyArn *smithy.Schema
-
-var Environment_deviceCreationTags *smithy.Schema
-
-var _EnvironmentId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "EnvironmentId",
-}, smithy.ShapeTypeString, 0)
-
-var _EnvironmentList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "EnvironmentList",
-}, smithy.ShapeTypeList, 1)
-var _EnvironmentList_member *smithy.Schema
-
-var _EnvironmentName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "EnvironmentName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var EnvironmentSoftwareSetComplianceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "EnvironmentSoftwareSetComplianceStatus",
-}, smithy.ShapeTypeEnum, 3)
-var EnvironmentSoftwareSetComplianceStatus_NO_REGISTERED_DEVICES *smithy.Schema
-
-var EnvironmentSoftwareSetComplianceStatus_COMPLIANT *smithy.Schema
-
-var EnvironmentSoftwareSetComplianceStatus_NOT_COMPLIANT *smithy.Schema
-
-var EnvironmentSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "EnvironmentSummary",
-}, smithy.ShapeTypeStructure, 14)
-var EnvironmentSummary_id *smithy.Schema
-
-var EnvironmentSummary_name *smithy.Schema
-
-var EnvironmentSummary_desktopArn *smithy.Schema
-
-var EnvironmentSummary_desktopEndpoint *smithy.Schema
-
-var EnvironmentSummary_desktopType *smithy.Schema
-
-var EnvironmentSummary_activationCode *smithy.Schema
-
-var EnvironmentSummary_softwareSetUpdateSchedule *smithy.Schema
-
-var EnvironmentSummary_maintenanceWindow *smithy.Schema
-
-var EnvironmentSummary_softwareSetUpdateMode *smithy.Schema
-
-var EnvironmentSummary_desiredSoftwareSetId *smithy.Schema
-
-var EnvironmentSummary_pendingSoftwareSetId *smithy.Schema
-
-var EnvironmentSummary_createdAt *smithy.Schema
-
-var EnvironmentSummary_updatedAt *smithy.Schema
-
-var EnvironmentSummary_arn *smithy.Schema
-
-var _ExceptionMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "ExceptionMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _FieldName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "FieldName",
-}, smithy.ShapeTypeString, 0)
-
-var _Hour = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "Hour",
-}, smithy.ShapeTypeInteger, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_message *smithy.Schema
-
-var InternalServerException_retryAfterSeconds *smithy.Schema
-
-var _KmsKeyArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "KmsKeyArn",
-}, smithy.ShapeTypeString, 0)
-
-var MaintenanceWindow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "MaintenanceWindow",
-}, smithy.ShapeTypeStructure, 7)
-var MaintenanceWindow_type *smithy.Schema
-
-var MaintenanceWindow_startTimeHour *smithy.Schema
-
-var MaintenanceWindow_startTimeMinute *smithy.Schema
-
-var MaintenanceWindow_endTimeHour *smithy.Schema
-
-var MaintenanceWindow_endTimeMinute *smithy.Schema
-
-var MaintenanceWindow_daysOfTheWeek *smithy.Schema
-
-var MaintenanceWindow_applyTimeOf *smithy.Schema
-
-var MaintenanceWindowType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "MaintenanceWindowType",
-}, smithy.ShapeTypeEnum, 2)
-var MaintenanceWindowType_SYSTEM *smithy.Schema
-
-var MaintenanceWindowType_CUSTOM *smithy.Schema
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _Minute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "Minute",
-}, smithy.ShapeTypeInteger, 0)
-
-var _PaginationToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "PaginationToken",
-}, smithy.ShapeTypeString, 0)
-
-var _QuotaCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "QuotaCode",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "ResourceId",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var ResourceNotFoundException_resourceId *smithy.Schema
-
-var ResourceNotFoundException_resourceType *smithy.Schema
-
-var _ResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "ResourceType",
-}, smithy.ShapeTypeString, 0)
-
-var _RetryAfterSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "RetryAfterSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ServiceCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "ServiceCode",
-}, smithy.ShapeTypeString, 0)
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 5, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_message *smithy.Schema
-
-var ServiceQuotaExceededException_resourceId *smithy.Schema
-
-var ServiceQuotaExceededException_resourceType *smithy.Schema
-
-var ServiceQuotaExceededException_serviceCode *smithy.Schema
-
-var ServiceQuotaExceededException_quotaCode *smithy.Schema
-
-var Software = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "Software",
-}, smithy.ShapeTypeStructure, 2)
-var Software_name *smithy.Schema
-
-var Software_version *smithy.Schema
-
-var _SoftwareList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "SoftwareList",
-}, smithy.ShapeTypeList, 1)
-var _SoftwareList_member *smithy.Schema
-
-var SoftwareSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "SoftwareSet",
-}, smithy.ShapeTypeStructure, 7)
-var SoftwareSet_id *smithy.Schema
-
-var SoftwareSet_version *smithy.Schema
-
-var SoftwareSet_releasedAt *smithy.Schema
-
-var SoftwareSet_supportedUntil *smithy.Schema
-
-var SoftwareSet_validationStatus *smithy.Schema
-
-var SoftwareSet_software *smithy.Schema
-
-var SoftwareSet_arn *smithy.Schema
-
-var _SoftwareSetId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "SoftwareSetId",
-}, smithy.ShapeTypeString, 0)
-
-var _SoftwareSetIdOrEmptyString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "SoftwareSetIdOrEmptyString",
-}, smithy.ShapeTypeString, 0)
-
-var _SoftwareSetList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "SoftwareSetList",
-}, smithy.ShapeTypeList, 1)
-var _SoftwareSetList_member *smithy.Schema
-
-var SoftwareSetSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "SoftwareSetSummary",
-}, smithy.ShapeTypeStructure, 6)
-var SoftwareSetSummary_id *smithy.Schema
-
-var SoftwareSetSummary_version *smithy.Schema
-
-var SoftwareSetSummary_releasedAt *smithy.Schema
-
-var SoftwareSetSummary_supportedUntil *smithy.Schema
-
-var SoftwareSetSummary_validationStatus *smithy.Schema
-
-var SoftwareSetSummary_arn *smithy.Schema
-
-var SoftwareSetUpdateMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "SoftwareSetUpdateMode",
-}, smithy.ShapeTypeEnum, 2)
-var SoftwareSetUpdateMode_USE_LATEST *smithy.Schema
-
-var SoftwareSetUpdateMode_USE_DESIRED *smithy.Schema
-
-var SoftwareSetUpdateSchedule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "SoftwareSetUpdateSchedule",
-}, smithy.ShapeTypeEnum, 2)
-var SoftwareSetUpdateSchedule_USE_MAINTENANCE_WINDOW *smithy.Schema
-
-var SoftwareSetUpdateSchedule_APPLY_IMMEDIATELY *smithy.Schema
-
-var SoftwareSetUpdateStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "SoftwareSetUpdateStatus",
-}, smithy.ShapeTypeEnum, 3)
-var SoftwareSetUpdateStatus_AVAILABLE *smithy.Schema
-
-var SoftwareSetUpdateStatus_IN_PROGRESS *smithy.Schema
-
-var SoftwareSetUpdateStatus_UP_TO_DATE *smithy.Schema
-
-var SoftwareSetValidationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "SoftwareSetValidationStatus",
-}, smithy.ShapeTypeEnum, 2)
-var SoftwareSetValidationStatus_VALIDATED *smithy.Schema
-
-var SoftwareSetValidationStatus_NOT_VALIDATED *smithy.Schema
-
-var _TagKeys = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "TagKeys",
-}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
-var _TagKeys_member *smithy.Schema
-
-var _TagsMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "TagsMap",
-}, smithy.ShapeTypeMap, 2, &smithytraits.Sensitive{})
-var _TagsMap_key *smithy.Schema
-
-var _TagsMap_value *smithy.Schema
-
-var TargetDeviceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "TargetDeviceStatus",
-}, smithy.ShapeTypeEnum, 2)
-var TargetDeviceStatus_DEREGISTERED *smithy.Schema
-
-var TargetDeviceStatus_ARCHIVED *smithy.Schema
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_message *smithy.Schema
-
-var ThrottlingException_serviceCode *smithy.Schema
-
-var ThrottlingException_quotaCode *smithy.Schema
-
-var ThrottlingException_retryAfterSeconds *smithy.Schema
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _UserId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "UserId",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 400})
-var ValidationException_message *smithy.Schema
-
-var ValidationException_reason *smithy.Schema
-
-var ValidationException_fieldList *smithy.Schema
-
-var ValidationExceptionField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "ValidationExceptionField",
-}, smithy.ShapeTypeStructure, 2)
-var ValidationExceptionField_name *smithy.Schema
-
-var ValidationExceptionField_message *smithy.Schema
-
-var _ValidationExceptionFieldList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "ValidationExceptionFieldList",
-}, smithy.ShapeTypeList, 1)
-var _ValidationExceptionFieldList_member *smithy.Schema
-
-var ValidationExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "ValidationExceptionReason",
-}, smithy.ShapeTypeEnum, 4)
-var ValidationExceptionReason_UNKNOWN_OPERATION *smithy.Schema
-
-var ValidationExceptionReason_CANNOT_PARSE *smithy.Schema
-
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED *smithy.Schema
-
-var ValidationExceptionReason_OTHER *smithy.Schema
-
-var CreateEnvironmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "CreateEnvironmentRequest",
-}, smithy.ShapeTypeStructure, 11)
-var CreateEnvironmentRequest_name *smithy.Schema
-
-var CreateEnvironmentRequest_desktopArn *smithy.Schema
-
-var CreateEnvironmentRequest_desktopEndpoint *smithy.Schema
-
-var CreateEnvironmentRequest_softwareSetUpdateSchedule *smithy.Schema
-
-var CreateEnvironmentRequest_maintenanceWindow *smithy.Schema
-
-var CreateEnvironmentRequest_softwareSetUpdateMode *smithy.Schema
-
-var CreateEnvironmentRequest_desiredSoftwareSetId *smithy.Schema
-
-var CreateEnvironmentRequest_kmsKeyArn *smithy.Schema
-
-var CreateEnvironmentRequest_clientToken *smithy.Schema
-
-var CreateEnvironmentRequest_tags *smithy.Schema
-
-var CreateEnvironmentRequest_deviceCreationTags *smithy.Schema
-
-var CreateEnvironmentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "CreateEnvironmentResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateEnvironmentResponse_environment *smithy.Schema
-
-var DeleteDeviceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "DeleteDeviceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteDeviceRequest_id *smithy.Schema
-
-var DeleteDeviceRequest_clientToken *smithy.Schema
-
-var DeleteDeviceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "DeleteDeviceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteEnvironmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "DeleteEnvironmentRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteEnvironmentRequest_id *smithy.Schema
-
-var DeleteEnvironmentRequest_clientToken *smithy.Schema
-
-var DeleteEnvironmentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "DeleteEnvironmentResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeregisterDeviceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "DeregisterDeviceRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeregisterDeviceRequest_id *smithy.Schema
-
-var DeregisterDeviceRequest_targetDeviceStatus *smithy.Schema
-
-var DeregisterDeviceRequest_clientToken *smithy.Schema
-
-var DeregisterDeviceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "DeregisterDeviceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetDeviceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "GetDeviceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetDeviceRequest_id *smithy.Schema
-
-var GetDeviceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "GetDeviceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetDeviceResponse_device *smithy.Schema
-
-var GetEnvironmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "GetEnvironmentRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetEnvironmentRequest_id *smithy.Schema
-
-var GetEnvironmentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "GetEnvironmentResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetEnvironmentResponse_environment *smithy.Schema
-
-var GetSoftwareSetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "GetSoftwareSetRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetSoftwareSetRequest_id *smithy.Schema
-
-var GetSoftwareSetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "GetSoftwareSetResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetSoftwareSetResponse_softwareSet *smithy.Schema
-
-var ListDevicesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "ListDevicesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListDevicesRequest_nextToken *smithy.Schema
-
-var ListDevicesRequest_maxResults *smithy.Schema
-
-var ListDevicesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "ListDevicesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListDevicesResponse_devices *smithy.Schema
-
-var ListDevicesResponse_nextToken *smithy.Schema
-
-var ListEnvironmentsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "ListEnvironmentsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListEnvironmentsRequest_nextToken *smithy.Schema
-
-var ListEnvironmentsRequest_maxResults *smithy.Schema
-
-var ListEnvironmentsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "ListEnvironmentsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListEnvironmentsResponse_environments *smithy.Schema
-
-var ListEnvironmentsResponse_nextToken *smithy.Schema
-
-var ListSoftwareSetsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "ListSoftwareSetsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListSoftwareSetsRequest_nextToken *smithy.Schema
-
-var ListSoftwareSetsRequest_maxResults *smithy.Schema
-
-var ListSoftwareSetsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "ListSoftwareSetsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListSoftwareSetsResponse_softwareSets *smithy.Schema
-
-var ListSoftwareSetsResponse_nextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_resourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_tags *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_resourceArn *smithy.Schema
-
-var TagResourceRequest_tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_resourceArn *smithy.Schema
-
-var UntagResourceRequest_tagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateDeviceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "UpdateDeviceRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateDeviceRequest_id *smithy.Schema
-
-var UpdateDeviceRequest_name *smithy.Schema
-
-var UpdateDeviceRequest_desiredSoftwareSetId *smithy.Schema
-
-var UpdateDeviceRequest_softwareSetUpdateSchedule *smithy.Schema
-
-var UpdateDeviceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "UpdateDeviceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateDeviceResponse_device *smithy.Schema
-
-var UpdateEnvironmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "UpdateEnvironmentRequest",
-}, smithy.ShapeTypeStructure, 9)
-var UpdateEnvironmentRequest_id *smithy.Schema
-
-var UpdateEnvironmentRequest_name *smithy.Schema
-
-var UpdateEnvironmentRequest_desktopArn *smithy.Schema
-
-var UpdateEnvironmentRequest_desktopEndpoint *smithy.Schema
-
-var UpdateEnvironmentRequest_softwareSetUpdateSchedule *smithy.Schema
-
-var UpdateEnvironmentRequest_maintenanceWindow *smithy.Schema
-
-var UpdateEnvironmentRequest_softwareSetUpdateMode *smithy.Schema
-
-var UpdateEnvironmentRequest_desiredSoftwareSetId *smithy.Schema
-
-var UpdateEnvironmentRequest_deviceCreationTags *smithy.Schema
-
-var UpdateEnvironmentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "UpdateEnvironmentResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateEnvironmentResponse_environment *smithy.Schema
-
-var UpdateSoftwareSetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "UpdateSoftwareSetRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateSoftwareSetRequest_id *smithy.Schema
-
-var UpdateSoftwareSetRequest_validationStatus *smithy.Schema
-
-var UpdateSoftwareSetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.workspacesthinclient",
-	Name:      "UpdateSoftwareSetResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_message = AccessDeniedException.AddMember("message", _ExceptionMessage)
-
-	ApplyTimeOf_UTC = ApplyTimeOf.AddMember("UTC", smithyprelude.Unit)
-
-	ApplyTimeOf_DEVICE = ApplyTimeOf.AddMember("DEVICE", smithyprelude.Unit)
-
-	ConflictException_message = ConflictException.AddMember("message", _ExceptionMessage)
-
-	ConflictException_resourceId = ConflictException.AddMember("resourceId", _ResourceId)
-
-	ConflictException_resourceType = ConflictException.AddMember("resourceType", _ResourceType)
-
-	DayOfWeek_MONDAY = DayOfWeek.AddMember("MONDAY", smithyprelude.Unit)
-
-	DayOfWeek_TUESDAY = DayOfWeek.AddMember("TUESDAY", smithyprelude.Unit)
-
-	DayOfWeek_WEDNESDAY = DayOfWeek.AddMember("WEDNESDAY", smithyprelude.Unit)
-
-	DayOfWeek_THURSDAY = DayOfWeek.AddMember("THURSDAY", smithyprelude.Unit)
-
-	DayOfWeek_FRIDAY = DayOfWeek.AddMember("FRIDAY", smithyprelude.Unit)
-
-	DayOfWeek_SATURDAY = DayOfWeek.AddMember("SATURDAY", smithyprelude.Unit)
-
-	DayOfWeek_SUNDAY = DayOfWeek.AddMember("SUNDAY", smithyprelude.Unit)
-
-	_DayOfWeekList_member = _DayOfWeekList.AddMember("member", DayOfWeek)
-
-	DesktopType_WORKSPACES = DesktopType.AddMember("WORKSPACES", smithyprelude.Unit)
-
-	DesktopType_APPSTREAM = DesktopType.AddMember("APPSTREAM", smithyprelude.Unit)
-
-	DesktopType_WORKSPACES_WEB = DesktopType.AddMember("WORKSPACES_WEB", smithyprelude.Unit)
-
-	DeviceStatus_REGISTERED = DeviceStatus.AddMember("REGISTERED", smithyprelude.Unit)
-
-	DeviceStatus_DEREGISTERING = DeviceStatus.AddMember("DEREGISTERING", smithyprelude.Unit)
-
-	DeviceStatus_DEREGISTERED = DeviceStatus.AddMember("DEREGISTERED", smithyprelude.Unit)
-
-	DeviceStatus_ARCHIVED = DeviceStatus.AddMember("ARCHIVED", smithyprelude.Unit)
-
-	SoftwareSetUpdateSchedule_USE_MAINTENANCE_WINDOW = SoftwareSetUpdateSchedule.AddMember("USE_MAINTENANCE_WINDOW", smithyprelude.Unit)
-
-	SoftwareSetUpdateSchedule_APPLY_IMMEDIATELY = SoftwareSetUpdateSchedule.AddMember("APPLY_IMMEDIATELY", smithyprelude.Unit)
-
-	DeviceSoftwareSetComplianceStatus_NONE = DeviceSoftwareSetComplianceStatus.AddMember("NONE", smithyprelude.Unit)
-
-	DeviceSoftwareSetComplianceStatus_COMPLIANT = DeviceSoftwareSetComplianceStatus.AddMember("COMPLIANT", smithyprelude.Unit)
-
-	DeviceSoftwareSetComplianceStatus_NOT_COMPLIANT = DeviceSoftwareSetComplianceStatus.AddMember("NOT_COMPLIANT", smithyprelude.Unit)
-
-	SoftwareSetUpdateStatus_AVAILABLE = SoftwareSetUpdateStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	SoftwareSetUpdateStatus_IN_PROGRESS = SoftwareSetUpdateStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	SoftwareSetUpdateStatus_UP_TO_DATE = SoftwareSetUpdateStatus.AddMember("UP_TO_DATE", smithyprelude.Unit)
-
-	Device_id = Device.AddMember("id", _DeviceId)
-
-	Device_serialNumber = Device.AddMember("serialNumber", smithyprelude.String)
-
-	Device_name = Device.AddMember("name", _DeviceName)
-
-	Device_model = Device.AddMember("model", smithyprelude.String)
-
-	Device_environmentId = Device.AddMember("environmentId", _EnvironmentId)
-
-	Device_status = Device.AddMember("status", DeviceStatus)
-
-	Device_currentSoftwareSetId = Device.AddMember("currentSoftwareSetId", _SoftwareSetId)
-
-	Device_currentSoftwareSetVersion = Device.AddMember("currentSoftwareSetVersion", smithyprelude.String)
-
-	Device_desiredSoftwareSetId = Device.AddMember("desiredSoftwareSetId", _SoftwareSetId)
-
-	Device_pendingSoftwareSetId = Device.AddMember("pendingSoftwareSetId", _SoftwareSetId)
-
-	Device_pendingSoftwareSetVersion = Device.AddMember("pendingSoftwareSetVersion", smithyprelude.String)
-
-	Device_softwareSetUpdateSchedule = Device.AddMember("softwareSetUpdateSchedule", SoftwareSetUpdateSchedule)
-
-	Device_softwareSetComplianceStatus = Device.AddMember("softwareSetComplianceStatus", DeviceSoftwareSetComplianceStatus)
-
-	Device_softwareSetUpdateStatus = Device.AddMember("softwareSetUpdateStatus", SoftwareSetUpdateStatus)
-
-	Device_lastConnectedAt = Device.AddMember("lastConnectedAt", _Timestamp)
-
-	Device_lastPostureAt = Device.AddMember("lastPostureAt", _Timestamp)
-
-	Device_createdAt = Device.AddMember("createdAt", _Timestamp)
-
-	Device_updatedAt = Device.AddMember("updatedAt", _Timestamp)
-
-	Device_arn = Device.AddMember("arn", _Arn)
-
-	Device_kmsKeyArn = Device.AddMember("kmsKeyArn", _KmsKeyArn)
-
-	Device_lastUserId = Device.AddMember("lastUserId", _UserId)
-
-	_DeviceCreationTagsMap_key = _DeviceCreationTagsMap.AddMember("key", _DeviceCreationTagKey)
-
-	_DeviceCreationTagsMap_value = _DeviceCreationTagsMap.AddMember("value", _DeviceCreationTagValue)
-
-	DeviceSummary_id = DeviceSummary.AddMember("id", _DeviceId)
-
-	DeviceSummary_serialNumber = DeviceSummary.AddMember("serialNumber", smithyprelude.String)
-
-	DeviceSummary_name = DeviceSummary.AddMember("name", _DeviceName)
-
-	DeviceSummary_model = DeviceSummary.AddMember("model", smithyprelude.String)
-
-	DeviceSummary_environmentId = DeviceSummary.AddMember("environmentId", _EnvironmentId)
-
-	DeviceSummary_status = DeviceSummary.AddMember("status", DeviceStatus)
-
-	DeviceSummary_currentSoftwareSetId = DeviceSummary.AddMember("currentSoftwareSetId", _SoftwareSetId)
-
-	DeviceSummary_desiredSoftwareSetId = DeviceSummary.AddMember("desiredSoftwareSetId", _SoftwareSetId)
-
-	DeviceSummary_pendingSoftwareSetId = DeviceSummary.AddMember("pendingSoftwareSetId", _SoftwareSetId)
-
-	DeviceSummary_softwareSetUpdateSchedule = DeviceSummary.AddMember("softwareSetUpdateSchedule", SoftwareSetUpdateSchedule)
-
-	DeviceSummary_lastConnectedAt = DeviceSummary.AddMember("lastConnectedAt", _Timestamp)
-
-	DeviceSummary_lastPostureAt = DeviceSummary.AddMember("lastPostureAt", _Timestamp)
-
-	DeviceSummary_createdAt = DeviceSummary.AddMember("createdAt", _Timestamp)
-
-	DeviceSummary_updatedAt = DeviceSummary.AddMember("updatedAt", _Timestamp)
-
-	DeviceSummary_arn = DeviceSummary.AddMember("arn", _Arn)
-
-	DeviceSummary_lastUserId = DeviceSummary.AddMember("lastUserId", _UserId)
-
-	_DeviceList_member = _DeviceList.AddMember("member", DeviceSummary)
-
-	MaintenanceWindowType_SYSTEM = MaintenanceWindowType.AddMember("SYSTEM", smithyprelude.Unit)
-
-	MaintenanceWindowType_CUSTOM = MaintenanceWindowType.AddMember("CUSTOM", smithyprelude.Unit)
-
-	MaintenanceWindow_type = MaintenanceWindow.AddMember("type", MaintenanceWindowType)
-
-	MaintenanceWindow_startTimeHour = MaintenanceWindow.AddMember("startTimeHour", _Hour)
-
-	MaintenanceWindow_startTimeMinute = MaintenanceWindow.AddMember("startTimeMinute", _Minute)
-
-	MaintenanceWindow_endTimeHour = MaintenanceWindow.AddMember("endTimeHour", _Hour)
-
-	MaintenanceWindow_endTimeMinute = MaintenanceWindow.AddMember("endTimeMinute", _Minute)
-
-	MaintenanceWindow_daysOfTheWeek = MaintenanceWindow.AddMember("daysOfTheWeek", _DayOfWeekList)
-
-	MaintenanceWindow_applyTimeOf = MaintenanceWindow.AddMember("applyTimeOf", ApplyTimeOf)
-
-	SoftwareSetUpdateMode_USE_LATEST = SoftwareSetUpdateMode.AddMember("USE_LATEST", smithyprelude.Unit)
-
-	SoftwareSetUpdateMode_USE_DESIRED = SoftwareSetUpdateMode.AddMember("USE_DESIRED", smithyprelude.Unit)
-
-	EnvironmentSoftwareSetComplianceStatus_NO_REGISTERED_DEVICES = EnvironmentSoftwareSetComplianceStatus.AddMember("NO_REGISTERED_DEVICES", smithyprelude.Unit)
-
-	EnvironmentSoftwareSetComplianceStatus_COMPLIANT = EnvironmentSoftwareSetComplianceStatus.AddMember("COMPLIANT", smithyprelude.Unit)
-
-	EnvironmentSoftwareSetComplianceStatus_NOT_COMPLIANT = EnvironmentSoftwareSetComplianceStatus.AddMember("NOT_COMPLIANT", smithyprelude.Unit)
-
-	Environment_id = Environment.AddMember("id", _EnvironmentId)
-
-	Environment_name = Environment.AddMember("name", _EnvironmentName)
-
-	Environment_desktopArn = Environment.AddMember("desktopArn", _Arn)
-
-	Environment_desktopEndpoint = Environment.AddMember("desktopEndpoint", _DesktopEndpoint)
-
-	Environment_desktopType = Environment.AddMember("desktopType", DesktopType)
-
-	Environment_activationCode = Environment.AddMember("activationCode", _ActivationCode)
-
-	Environment_registeredDevicesCount = Environment.AddMember("registeredDevicesCount", smithyprelude.Integer)
-
-	Environment_softwareSetUpdateSchedule = Environment.AddMember("softwareSetUpdateSchedule", SoftwareSetUpdateSchedule)
-
-	Environment_maintenanceWindow = Environment.AddMember("maintenanceWindow", MaintenanceWindow)
-
-	Environment_softwareSetUpdateMode = Environment.AddMember("softwareSetUpdateMode", SoftwareSetUpdateMode)
-
-	Environment_desiredSoftwareSetId = Environment.AddMember("desiredSoftwareSetId", _SoftwareSetId)
-
-	Environment_pendingSoftwareSetId = Environment.AddMember("pendingSoftwareSetId", _SoftwareSetId)
-
-	Environment_pendingSoftwareSetVersion = Environment.AddMember("pendingSoftwareSetVersion", smithyprelude.String)
-
-	Environment_softwareSetComplianceStatus = Environment.AddMember("softwareSetComplianceStatus", EnvironmentSoftwareSetComplianceStatus)
-
-	Environment_createdAt = Environment.AddMember("createdAt", _Timestamp)
-
-	Environment_updatedAt = Environment.AddMember("updatedAt", _Timestamp)
-
-	Environment_arn = Environment.AddMember("arn", _Arn)
-
-	Environment_kmsKeyArn = Environment.AddMember("kmsKeyArn", _KmsKeyArn)
-
-	Environment_deviceCreationTags = Environment.AddMember("deviceCreationTags", _DeviceCreationTagsMap)
-
-	EnvironmentSummary_id = EnvironmentSummary.AddMember("id", _EnvironmentId)
-
-	EnvironmentSummary_name = EnvironmentSummary.AddMember("name", _EnvironmentName)
-
-	EnvironmentSummary_desktopArn = EnvironmentSummary.AddMember("desktopArn", _Arn)
-
-	EnvironmentSummary_desktopEndpoint = EnvironmentSummary.AddMember("desktopEndpoint", _DesktopEndpoint)
-
-	EnvironmentSummary_desktopType = EnvironmentSummary.AddMember("desktopType", DesktopType)
-
-	EnvironmentSummary_activationCode = EnvironmentSummary.AddMember("activationCode", _ActivationCode)
-
-	EnvironmentSummary_softwareSetUpdateSchedule = EnvironmentSummary.AddMember("softwareSetUpdateSchedule", SoftwareSetUpdateSchedule)
-
-	EnvironmentSummary_maintenanceWindow = EnvironmentSummary.AddMember("maintenanceWindow", MaintenanceWindow)
-
-	EnvironmentSummary_softwareSetUpdateMode = EnvironmentSummary.AddMember("softwareSetUpdateMode", SoftwareSetUpdateMode)
-
-	EnvironmentSummary_desiredSoftwareSetId = EnvironmentSummary.AddMember("desiredSoftwareSetId", _SoftwareSetId)
-
-	EnvironmentSummary_pendingSoftwareSetId = EnvironmentSummary.AddMember("pendingSoftwareSetId", _SoftwareSetId)
-
-	EnvironmentSummary_createdAt = EnvironmentSummary.AddMember("createdAt", _Timestamp)
-
-	EnvironmentSummary_updatedAt = EnvironmentSummary.AddMember("updatedAt", _Timestamp)
-
-	EnvironmentSummary_arn = EnvironmentSummary.AddMember("arn", _Arn)
-
-	_EnvironmentList_member = _EnvironmentList.AddMember("member", EnvironmentSummary)
-
-	InternalServerException_message = InternalServerException.AddMember("message", _ExceptionMessage)
-
-	InternalServerException_retryAfterSeconds = InternalServerException.AddMember("retryAfterSeconds", _RetryAfterSeconds, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", _ExceptionMessage)
-
-	ResourceNotFoundException_resourceId = ResourceNotFoundException.AddMember("resourceId", _ResourceId)
-
-	ResourceNotFoundException_resourceType = ResourceNotFoundException.AddMember("resourceType", _ResourceType)
-
-	ServiceQuotaExceededException_message = ServiceQuotaExceededException.AddMember("message", _ExceptionMessage)
-
-	ServiceQuotaExceededException_resourceId = ServiceQuotaExceededException.AddMember("resourceId", _ResourceId)
-
-	ServiceQuotaExceededException_resourceType = ServiceQuotaExceededException.AddMember("resourceType", _ResourceType)
-
-	ServiceQuotaExceededException_serviceCode = ServiceQuotaExceededException.AddMember("serviceCode", _ServiceCode)
-
-	ServiceQuotaExceededException_quotaCode = ServiceQuotaExceededException.AddMember("quotaCode", _QuotaCode)
-
-	Software_name = Software.AddMember("name", smithyprelude.String)
-
-	Software_version = Software.AddMember("version", smithyprelude.String)
-
-	_SoftwareList_member = _SoftwareList.AddMember("member", Software)
-
-	SoftwareSetValidationStatus_VALIDATED = SoftwareSetValidationStatus.AddMember("VALIDATED", smithyprelude.Unit)
-
-	SoftwareSetValidationStatus_NOT_VALIDATED = SoftwareSetValidationStatus.AddMember("NOT_VALIDATED", smithyprelude.Unit)
-
-	SoftwareSet_id = SoftwareSet.AddMember("id", _SoftwareSetId)
-
-	SoftwareSet_version = SoftwareSet.AddMember("version", smithyprelude.String)
-
-	SoftwareSet_releasedAt = SoftwareSet.AddMember("releasedAt", _Timestamp)
-
-	SoftwareSet_supportedUntil = SoftwareSet.AddMember("supportedUntil", _Timestamp)
-
-	SoftwareSet_validationStatus = SoftwareSet.AddMember("validationStatus", SoftwareSetValidationStatus)
-
-	SoftwareSet_software = SoftwareSet.AddMember("software", _SoftwareList)
-
-	SoftwareSet_arn = SoftwareSet.AddMember("arn", _Arn)
-
-	SoftwareSetSummary_id = SoftwareSetSummary.AddMember("id", _SoftwareSetId)
-
-	SoftwareSetSummary_version = SoftwareSetSummary.AddMember("version", smithyprelude.String)
-
-	SoftwareSetSummary_releasedAt = SoftwareSetSummary.AddMember("releasedAt", _Timestamp)
-
-	SoftwareSetSummary_supportedUntil = SoftwareSetSummary.AddMember("supportedUntil", _Timestamp)
-
-	SoftwareSetSummary_validationStatus = SoftwareSetSummary.AddMember("validationStatus", SoftwareSetValidationStatus)
-
-	SoftwareSetSummary_arn = SoftwareSetSummary.AddMember("arn", _Arn)
-
-	_SoftwareSetList_member = _SoftwareSetList.AddMember("member", SoftwareSetSummary)
-
-	_TagKeys_member = _TagKeys.AddMember("member", smithyprelude.String)
-
-	_TagsMap_key = _TagsMap.AddMember("key", smithyprelude.String)
-
-	_TagsMap_value = _TagsMap.AddMember("value", smithyprelude.String)
-
-	TargetDeviceStatus_DEREGISTERED = TargetDeviceStatus.AddMember("DEREGISTERED", smithyprelude.Unit)
-
-	TargetDeviceStatus_ARCHIVED = TargetDeviceStatus.AddMember("ARCHIVED", smithyprelude.Unit)
-
-	ThrottlingException_message = ThrottlingException.AddMember("message", _ExceptionMessage)
-
-	ThrottlingException_serviceCode = ThrottlingException.AddMember("serviceCode", _ServiceCode)
-
-	ThrottlingException_quotaCode = ThrottlingException.AddMember("quotaCode", _QuotaCode)
-
-	ThrottlingException_retryAfterSeconds = ThrottlingException.AddMember("retryAfterSeconds", _RetryAfterSeconds, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	ValidationExceptionReason_UNKNOWN_OPERATION = ValidationExceptionReason.AddMember("UNKNOWN_OPERATION", smithyprelude.Unit)
-
-	ValidationExceptionReason_CANNOT_PARSE = ValidationExceptionReason.AddMember("CANNOT_PARSE", smithyprelude.Unit)
-
-	ValidationExceptionReason_FIELD_VALIDATION_FAILED = ValidationExceptionReason.AddMember("FIELD_VALIDATION_FAILED", smithyprelude.Unit)
-
-	ValidationExceptionReason_OTHER = ValidationExceptionReason.AddMember("OTHER", smithyprelude.Unit)
-
-	ValidationExceptionField_name = ValidationExceptionField.AddMember("name", _FieldName)
-
-	ValidationExceptionField_message = ValidationExceptionField.AddMember("message", _ExceptionMessage)
-
-	_ValidationExceptionFieldList_member = _ValidationExceptionFieldList.AddMember("member", ValidationExceptionField)
-
-	ValidationException_message = ValidationException.AddMember("message", _ExceptionMessage)
-
-	ValidationException_reason = ValidationException.AddMember("reason", ValidationExceptionReason)
-
-	ValidationException_fieldList = ValidationException.AddMember("fieldList", _ValidationExceptionFieldList)
-
-	CreateEnvironmentRequest_name = CreateEnvironmentRequest.AddMember("name", _EnvironmentName)
-
-	CreateEnvironmentRequest_desktopArn = CreateEnvironmentRequest.AddMember("desktopArn", _Arn)
-
-	CreateEnvironmentRequest_desktopEndpoint = CreateEnvironmentRequest.AddMember("desktopEndpoint", _DesktopEndpoint)
-
-	CreateEnvironmentRequest_softwareSetUpdateSchedule = CreateEnvironmentRequest.AddMember("softwareSetUpdateSchedule", SoftwareSetUpdateSchedule)
-
-	CreateEnvironmentRequest_maintenanceWindow = CreateEnvironmentRequest.AddMember("maintenanceWindow", MaintenanceWindow)
-
-	CreateEnvironmentRequest_softwareSetUpdateMode = CreateEnvironmentRequest.AddMember("softwareSetUpdateMode", SoftwareSetUpdateMode)
-
-	CreateEnvironmentRequest_desiredSoftwareSetId = CreateEnvironmentRequest.AddMember("desiredSoftwareSetId", _SoftwareSetId)
-
-	CreateEnvironmentRequest_kmsKeyArn = CreateEnvironmentRequest.AddMember("kmsKeyArn", _KmsKeyArn)
-
-	CreateEnvironmentRequest_clientToken = CreateEnvironmentRequest.AddMember("clientToken", _ClientToken)
-
-	CreateEnvironmentRequest_tags = CreateEnvironmentRequest.AddMember("tags", _TagsMap)
-
-	CreateEnvironmentRequest_deviceCreationTags = CreateEnvironmentRequest.AddMember("deviceCreationTags", _DeviceCreationTagsMap)
-
-	CreateEnvironmentResponse_environment = CreateEnvironmentResponse.AddMember("environment", EnvironmentSummary)
-
-	DeleteDeviceRequest_id = DeleteDeviceRequest.AddMember("id", _DeviceId, &smithytraits.HTTPLabel{})
-
-	DeleteDeviceRequest_clientToken = DeleteDeviceRequest.AddMember("clientToken", _ClientToken, &smithytraits.HTTPQuery{Name: "clientToken"})
-
-	DeleteEnvironmentRequest_id = DeleteEnvironmentRequest.AddMember("id", _EnvironmentId, &smithytraits.HTTPLabel{})
-
-	DeleteEnvironmentRequest_clientToken = DeleteEnvironmentRequest.AddMember("clientToken", _ClientToken, &smithytraits.HTTPQuery{Name: "clientToken"})
-
-	DeregisterDeviceRequest_id = DeregisterDeviceRequest.AddMember("id", _DeviceId, &smithytraits.HTTPLabel{})
-
-	DeregisterDeviceRequest_targetDeviceStatus = DeregisterDeviceRequest.AddMember("targetDeviceStatus", TargetDeviceStatus)
-
-	DeregisterDeviceRequest_clientToken = DeregisterDeviceRequest.AddMember("clientToken", _ClientToken)
-
-	GetDeviceRequest_id = GetDeviceRequest.AddMember("id", _DeviceId, &smithytraits.HTTPLabel{})
-
-	GetDeviceResponse_device = GetDeviceResponse.AddMember("device", Device)
-
-	GetEnvironmentRequest_id = GetEnvironmentRequest.AddMember("id", _EnvironmentId, &smithytraits.HTTPLabel{})
-
-	GetEnvironmentResponse_environment = GetEnvironmentResponse.AddMember("environment", Environment)
-
-	GetSoftwareSetRequest_id = GetSoftwareSetRequest.AddMember("id", _SoftwareSetId, &smithytraits.HTTPLabel{})
-
-	GetSoftwareSetResponse_softwareSet = GetSoftwareSetResponse.AddMember("softwareSet", SoftwareSet)
-
-	ListDevicesRequest_nextToken = ListDevicesRequest.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListDevicesRequest_maxResults = ListDevicesRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListDevicesResponse_devices = ListDevicesResponse.AddMember("devices", _DeviceList)
-
-	ListDevicesResponse_nextToken = ListDevicesResponse.AddMember("nextToken", _PaginationToken)
-
-	ListEnvironmentsRequest_nextToken = ListEnvironmentsRequest.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListEnvironmentsRequest_maxResults = ListEnvironmentsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListEnvironmentsResponse_environments = ListEnvironmentsResponse.AddMember("environments", _EnvironmentList)
-
-	ListEnvironmentsResponse_nextToken = ListEnvironmentsResponse.AddMember("nextToken", _PaginationToken)
-
-	ListSoftwareSetsRequest_nextToken = ListSoftwareSetsRequest.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListSoftwareSetsRequest_maxResults = ListSoftwareSetsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListSoftwareSetsResponse_softwareSets = ListSoftwareSetsResponse.AddMember("softwareSets", _SoftwareSetList)
-
-	ListSoftwareSetsResponse_nextToken = ListSoftwareSetsResponse.AddMember("nextToken", _PaginationToken)
-
-	ListTagsForResourceRequest_resourceArn = ListTagsForResourceRequest.AddMember("resourceArn", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	ListTagsForResourceResponse_tags = ListTagsForResourceResponse.AddMember("tags", _TagsMap)
-
-	TagResourceRequest_resourceArn = TagResourceRequest.AddMember("resourceArn", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	TagResourceRequest_tags = TagResourceRequest.AddMember("tags", _TagsMap)
-
-	UntagResourceRequest_resourceArn = UntagResourceRequest.AddMember("resourceArn", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	UntagResourceRequest_tagKeys = UntagResourceRequest.AddMember("tagKeys", _TagKeys, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdateDeviceRequest_id = UpdateDeviceRequest.AddMember("id", _DeviceId, &smithytraits.HTTPLabel{})
-
-	UpdateDeviceRequest_name = UpdateDeviceRequest.AddMember("name", _DeviceName)
-
-	UpdateDeviceRequest_desiredSoftwareSetId = UpdateDeviceRequest.AddMember("desiredSoftwareSetId", _SoftwareSetId)
-
-	UpdateDeviceRequest_softwareSetUpdateSchedule = UpdateDeviceRequest.AddMember("softwareSetUpdateSchedule", SoftwareSetUpdateSchedule)
-
-	UpdateDeviceResponse_device = UpdateDeviceResponse.AddMember("device", DeviceSummary)
-
-	UpdateEnvironmentRequest_id = UpdateEnvironmentRequest.AddMember("id", _EnvironmentId, &smithytraits.HTTPLabel{})
-
-	UpdateEnvironmentRequest_name = UpdateEnvironmentRequest.AddMember("name", _EnvironmentName)
-
-	UpdateEnvironmentRequest_desktopArn = UpdateEnvironmentRequest.AddMember("desktopArn", _Arn)
-
-	UpdateEnvironmentRequest_desktopEndpoint = UpdateEnvironmentRequest.AddMember("desktopEndpoint", _DesktopEndpoint)
-
-	UpdateEnvironmentRequest_softwareSetUpdateSchedule = UpdateEnvironmentRequest.AddMember("softwareSetUpdateSchedule", SoftwareSetUpdateSchedule)
-
-	UpdateEnvironmentRequest_maintenanceWindow = UpdateEnvironmentRequest.AddMember("maintenanceWindow", MaintenanceWindow)
-
-	UpdateEnvironmentRequest_softwareSetUpdateMode = UpdateEnvironmentRequest.AddMember("softwareSetUpdateMode", SoftwareSetUpdateMode)
-
-	UpdateEnvironmentRequest_desiredSoftwareSetId = UpdateEnvironmentRequest.AddMember("desiredSoftwareSetId", _SoftwareSetIdOrEmptyString)
-
-	UpdateEnvironmentRequest_deviceCreationTags = UpdateEnvironmentRequest.AddMember("deviceCreationTags", _DeviceCreationTagsMap)
-
-	UpdateEnvironmentResponse_environment = UpdateEnvironmentResponse.AddMember("environment", EnvironmentSummary)
-
-	UpdateSoftwareSetRequest_id = UpdateSoftwareSetRequest.AddMember("id", _SoftwareSetId, &smithytraits.HTTPLabel{})
-
-	UpdateSoftwareSetRequest_validationStatus = UpdateSoftwareSetRequest.AddMember("validationStatus", SoftwareSetValidationStatus)
-
+const ns = "com.amazonaws.workspacesthinclient"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var erm17,
+	erUoi,
+	e6PRf,
+	eZwDP,
+	eeegu,
+	e8Qmn,
+	eQts0,
+	enkyP,
+	enuhj,
+	eYRKg,
+	eM9Sf,
+	eTF9d,
+	edZFM,
+	ef0p5,
+	eAwjC,
+	enqsZ,
+	eY5Cb,
+	erhKV, eeVOu,
+	eLROG,
+	einSV, erb35, efB8O,
+	ec9eP,
+	eMQq9,
+	erXRE, eXdI4, euFRI, erLQn,
+	em5JB, efB2T, eOkN5, eiGe0, eVcLM, eeg2Y, eNM6q, exloF,
+	eSL9N, eMw2c,
+	e4tT6,
+	eTjZl, e0607, eETjn, eJvhN,
+	eESkr, e9Pc7, eN53j, e7z5B, eXHMq, eWaCN, e2CuT, eJ3jv, ekiN6, em7h8, eF6oE, eQfER, eyVu3, emqnS, eNIXw, egt3C, ea3N1, eU7n1, e3n47, e5Nvb, ecqyI, eri2O,
+	eMDBV,
+	eRohO, e9Cti, exosQ,
+	esa6c,
+	ezueZ,
+	eox5w, eIn2C,
+	esalA,
+	e0gbT, eTenB, emNcG, e9i6l,
+	eIFap, ei6hm, evqN5, e4x9h, e8qD5,
+	ekjqQ, eSHYv, emzp5, eAIPe, e5dMR, eKknm, epIOC, eULl7, efPC6, eBjDm, e7wpQ, ejXHY, eDnHI, ej7zS, eCrD6, equkp, eHBFc,
+	ePFhA, eLuqB, edjKp, eA42e, esJlz, eKKbq, eAuld, eelFj, elrag, eKfty, ewOzT, e3J6A, eoe4D, ekNE9, efL34, e09Co, eSpHk, eTCpN, eh2pb, eBhxU,
+	eRgdw,
+	e1XVE, ejMht,
+	eGJ2L,
+	eCTPG, eUnhi, eUsfK, ewOwA,
+	eh7QT, e8g27, eVrpp, ejAkF, e1jlB, eSmjv, egac3, ejdh7, eyZRV, eRB5T, eLrX1, emGWK, eJ3js, erGkF, eqsEZ,
+	e9iqi,
+	esd5f,
+	eSvC1,
+	ew1MU, eFXmQ, eYgVK,
+	eNyb9,
+	e73Tx, ebNH4, exLyq, e8mTd, eazaC, ekwae, ebBHN, el3T7,
+	e0y81, ekkKC, e1HLZ,
+	eXYwW,
+	eGy5Z,
+	eMfLZ,
+	ezv3o,
+	eeUog,
+	evunP, ezfzD, eZmpz, eG52Y,
+	egfo9,
+	eidPf,
+	eVWJv,
+	e0a0b, eqpX5, ee4zS, es6ug, ecihz, eIfFT,
+	evGx0, ehz3Q, eMwai,
+	eDbeC, e3LTc,
+	eDXRY, e8geo, erlYr, eb1Ty, e41D9, es9HK, eKOFI, eS1jB,
+	egR0g,
+	e0aJe,
+	etgvv, eWSIR,
+	e5UWT, eorXO, eKrKJ, eT8Jk, eMDYk, eawbq, eFlvB,
+	enAB2, epxUt, evQg5,
+	eN0b7, eSdsy, ee0h5,
+	eImJK, eAmAM, eqh4Z, ef20m,
+	eO5LI, evl9N, esQrj,
+	eZ7sN, eliN7,
+	eKRKN, eH8Qe, er0GT,
+	ebBYo, erCVJ, emDxT,
+	eOkKV, eJb8b, e5seQ, egRGk, ezMF9,
+	enIVj,
+	eS4SE,
+	eOfYK, eCVAt, epjkU, egzqr,
+	eaupK, eAgyP, efV2R,
+	ein10, efRly,
+	eKUWJ, eSppT, e8IQy, eY0BF, eaUct,
+	e2igb, eFb5L, e8apU, edhSy, eGxG6, eUcWf, ehtPx, eSbx5, e1W5N, erFrm, eZ8az, eOomV,
+	eHWKI, eGTQH,
+	eh08G, eryHF, eIgJV,
+	etn0y,
+	eNATt, eIehV, eYX8T,
+	erT1t,
+	eVCQs, eIFPw, eYysJ, eaxGY,
+	eUl2Z,
+	eCkcv, eBHBM,
+	eBbyo, erBuR,
+	e2a79, enVbo,
+	ePjle, epN1J,
+	erfOt, eH5ho,
+	edlzf, eZw74,
+	eOU9C, ekNaW, eodKy,
+	eUT2c, eJ7hC, ert3U,
+	enBNF, eZV8U, eOd5S,
+	eIC2g, eoAlg, e9qHO,
+	eZZAl, eRnSW, eac0B,
+	er8Lo, eHTuZ, ecSMW,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	eDdAv, eX1I3, e64gd, e1avA, eAtAl,
+	eR4W1, emn3S,
+	eiNsE, e9Xs7, eBmEb, elk90, eS5e2, euEzM, eU192, eh3nx, et69w, efcUn,
+	er3d0, eW2Bp,
+	eupVA, eSiMS, eRLtV,
+	eixz7 smithy.SchemaExtensions
+
+var irm17 = n("CreateEnvironment")
+var irUoi = n("DeleteDevice")
+var i6PRf = n("DeleteEnvironment")
+var iZwDP = n("DeregisterDevice")
+var ieegu = n("GetDevice")
+var i8Qmn = n("GetEnvironment")
+var iQts0 = n("GetSoftwareSet")
+var inkyP = n("ListDevices")
+var inuhj = n("ListEnvironments")
+var iYRKg = n("ListSoftwareSets")
+var iM9Sf = n("ListTagsForResource")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var if0p5 = n("UpdateDevice")
+var iAwjC = n("UpdateEnvironment")
+var inqsZ = n("UpdateSoftwareSet")
+var iY5Cb = n("ThinClient")
+var irhKV = n("AccessDeniedException")
+var iLROG = n("ActivationCode")
+var iinSV = n("ApplyTimeOf")
+var ic9eP = n("Arn")
+var iMQq9 = n("ClientToken")
+var irXRE = n("ConflictException")
+var im5JB = n("DayOfWeek")
+var iSL9N = n("DayOfWeekList")
+var i4tT6 = n("DesktopEndpoint")
+var iTjZl = n("DesktopType")
+var iESkr = n("Device")
+var iMDBV = n("DeviceCreationTagKey")
+var iRohO = n("DeviceCreationTagsMap")
+var isa6c = n("DeviceCreationTagValue")
+var izueZ = n("DeviceId")
+var iox5w = n("DeviceList")
+var isalA = n("DeviceName")
+var i0gbT = n("DeviceSoftwareSetComplianceStatus")
+var iIFap = n("DeviceStatus")
+var ikjqQ = n("DeviceSummary")
+var iPFhA = n("Environment")
+var iRgdw = n("EnvironmentId")
+var i1XVE = n("EnvironmentList")
+var iGJ2L = n("EnvironmentName")
+var iCTPG = n("EnvironmentSoftwareSetComplianceStatus")
+var ih7QT = n("EnvironmentSummary")
+var i9iqi = n("ExceptionMessage")
+var isd5f = n("FieldName")
+var iSvC1 = n("Hour")
+var iw1MU = n("InternalServerException")
+var iNyb9 = n("KmsKeyArn")
+var i73Tx = n("MaintenanceWindow")
+var i0y81 = n("MaintenanceWindowType")
+var iXYwW = n("MaxResults")
+var iGy5Z = n("Minute")
+var iMfLZ = n("PaginationToken")
+var izv3o = n("QuotaCode")
+var ieUog = n("ResourceId")
+var ivunP = n("ResourceNotFoundException")
+var igfo9 = n("ResourceType")
+var iidPf = n("RetryAfterSeconds")
+var iVWJv = n("ServiceCode")
+var i0a0b = n("ServiceQuotaExceededException")
+var ivGx0 = n("Software")
+var iDbeC = n("SoftwareList")
+var iDXRY = n("SoftwareSet")
+var igR0g = n("SoftwareSetId")
+var i0aJe = n("SoftwareSetIdOrEmptyString")
+var itgvv = n("SoftwareSetList")
+var i5UWT = n("SoftwareSetSummary")
+var inAB2 = n("SoftwareSetUpdateMode")
+var iN0b7 = n("SoftwareSetUpdateSchedule")
+var iImJK = n("SoftwareSetUpdateStatus")
+var iO5LI = n("SoftwareSetValidationStatus")
+var iZ7sN = n("TagKeys")
+var iKRKN = n("TagsMap")
+var ibBYo = n("TargetDeviceStatus")
+var iOkKV = n("ThrottlingException")
+var inIVj = n("Timestamp")
+var iS4SE = n("UserId")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iKUWJ = n("ValidationExceptionReason")
+var i2igb = n("CreateEnvironmentRequest")
+var iHWKI = n("CreateEnvironmentResponse")
+var ih08G = n("DeleteDeviceRequest")
+var itn0y = n("DeleteDeviceResponse")
+var iNATt = n("DeleteEnvironmentRequest")
+var irT1t = n("DeleteEnvironmentResponse")
+var iVCQs = n("DeregisterDeviceRequest")
+var iUl2Z = n("DeregisterDeviceResponse")
+var iCkcv = n("GetDeviceRequest")
+var iBbyo = n("GetDeviceResponse")
+var i2a79 = n("GetEnvironmentRequest")
+var iPjle = n("GetEnvironmentResponse")
+var irfOt = n("GetSoftwareSetRequest")
+var idlzf = n("GetSoftwareSetResponse")
+var iOU9C = n("ListDevicesRequest")
+var iUT2c = n("ListDevicesResponse")
+var inBNF = n("ListEnvironmentsRequest")
+var iIC2g = n("ListEnvironmentsResponse")
+var iZZAl = n("ListSoftwareSetsRequest")
+var ir8Lo = n("ListSoftwareSetsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iDdAv = n("UpdateDeviceRequest")
+var iR4W1 = n("UpdateDeviceResponse")
+var iiNsE = n("UpdateEnvironmentRequest")
+var ir3d0 = n("UpdateEnvironmentResponse")
+var iupVA = n("UpdateSoftwareSetRequest")
+var iixz7 = n("UpdateSoftwareSetResponse")
+var pUnit = p("Unit")
+var pString = p("String")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/environments",
+	Code: 201}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/devices/{id}",
+	Code: 204}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/environments/{id}",
+	Code: 204}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/deregister-device/{id}",
+	Code: 202}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/devices/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/environments/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/softwaresets/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/devices",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/environments",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/softwaresets",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/devices/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/environments/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/softwaresets/{id}",
+	Code: 204}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "clientToken"}}, DirectMask: 0x10}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+
+var mrhKV = l(&seVOu)
+var minSV = l(&srb35, &sfB8O)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn)
+var mm5JB = l(&sfB2T, &sOkN5, &siGe0, &sVcLM, &seg2Y, &sNM6q, &sxloF)
+var mSL9N = l(&sMw2c)
+var mTjZl = l(&s0607, &sETjn, &sJvhN)
+var mESkr = lh(&hESkr, &s9Pc7, &sN53j, &s7z5B, &sXHMq, &sWaCN, &s2CuT, &sJ3jv, &skiN6, &sm7h8, &sF6oE, &sQfER, &syVu3, &smqnS, &sNIXw, &sgt3C, &sa3N1, &sU7n1, &s3n47, &s5Nvb, &scqyI, &sri2O)
+var mRohO = l(&s9Cti, &sxosQ)
+var mox5w = l(&sIn2C)
+var m0gbT = l(&sTenB, &smNcG, &s9i6l)
+var mIFap = l(&si6hm, &svqN5, &s4x9h, &s8qD5)
+var mkjqQ = lh(&hkjqQ, &sSHYv, &smzp5, &sAIPe, &s5dMR, &sKknm, &spIOC, &sULl7, &sfPC6, &sBjDm, &s7wpQ, &sjXHY, &sDnHI, &sj7zS, &sCrD6, &squkp, &sHBFc)
+var mPFhA = lh(&hPFhA, &sLuqB, &sdjKp, &sA42e, &ssJlz, &sKKbq, &sAuld, &selFj, &slrag, &sKfty, &swOzT, &s3J6A, &soe4D, &skNE9, &sfL34, &s09Co, &sSpHk, &sTCpN, &sh2pb, &sBhxU)
+var m1XVE = l(&sjMht)
+var mCTPG = l(&sUnhi, &sUsfK, &swOwA)
+var mh7QT = lh(&hh7QT, &s8g27, &sVrpp, &sjAkF, &s1jlB, &sSmjv, &sgac3, &sjdh7, &syZRV, &sRB5T, &sLrX1, &smGWK, &sJ3js, &srGkF, &sqsEZ)
+var mw1MU = l(&sFXmQ, &sYgVK)
+var m73Tx = l(&sbNH4, &sxLyq, &s8mTd, &sazaC, &skwae, &sbBHN, &sl3T7)
+var m0y81 = l(&skkKC, &s1HLZ)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var m0a0b = l(&sqpX5, &se4zS, &ss6ug, &scihz, &sIfFT)
+var mvGx0 = l(&shz3Q, &sMwai)
+var mDbeC = l(&s3LTc)
+var mDXRY = l(&s8geo, &srlYr, &sb1Ty, &s41D9, &ss9HK, &sKOFI, &sS1jB)
+var mtgvv = l(&sWSIR)
+var m5UWT = l(&sorXO, &sKrKJ, &sT8Jk, &sMDYk, &sawbq, &sFlvB)
+var mnAB2 = l(&spxUt, &svQg5)
+var mN0b7 = l(&sSdsy, &se0h5)
+var mImJK = l(&sAmAM, &sqh4Z, &sf20m)
+var mO5LI = l(&svl9N, &ssQrj)
+var mZ7sN = l(&sliN7)
+var mKRKN = l(&sH8Qe, &sr0GT)
+var mbBYo = l(&srCVJ, &smDxT)
+var mOkKV = l(&sJb8b, &s5seQ, &sgRGk, &szMF9)
+var mOfYK = l(&sCVAt, &spjkU, &sgzqr)
+var maupK = l(&sAgyP, &sfV2R)
+var min10 = l(&sfRly)
+var mKUWJ = l(&sSppT, &s8IQy, &sY0BF, &saUct)
+var m2igb = lh(&h2igb, &sFb5L, &s8apU, &sdhSy, &sGxG6, &sUcWf, &shtPx, &sSbx5, &s1W5N, &srFrm, &sZ8az, &sOomV)
+var mHWKI = l(&sGTQH)
+var mh08G = l(&sryHF, &sIgJV)
+var mNATt = l(&sIehV, &sYX8T)
+var mVCQs = l(&sIFPw, &sYysJ, &saxGY)
+var mCkcv = l(&sBHBM)
+var mBbyo = l(&srBuR)
+var m2a79 = l(&snVbo)
+var mPjle = l(&spN1J)
+var mrfOt = l(&sH5ho)
+var mdlzf = l(&sZw74)
+var mOU9C = l(&skNaW, &sodKy)
+var mUT2c = l(&sJ7hC, &srt3U)
+var mnBNF = l(&sZV8U, &sOd5S)
+var mIC2g = l(&soAlg, &s9qHO)
+var mZZAl = l(&sRnSW, &sac0B)
+var mr8Lo = l(&sHTuZ, &scSMW)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mDdAv = l(&sX1I3, &s64gd, &s1avA, &sAtAl)
+var mR4W1 = l(&smn3S)
+var miNsE = lh(&hiNsE, &s9Xs7, &sBmEb, &slk90, &sS5e2, &suEzM, &sU192, &sh3nx, &st69w, &sfcUn)
+var mr3d0 = l(&sW2Bp)
+var mupVA = l(&sSiMS, &sRLtV)
+
+var hESkr = smithy.MemberHash{Seed: 18, Slots: []uint16{
+	0, 12, 0, 0, 17, 0, 0, 4, 1, 0, 16, 0, 14, 0, 0, 8, 0, 0, 0, 20, 13, 9, 7, 5,
+	0, 3, 0, 0, 0, 0, 19, 10, 21, 0, 0, 0, 18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 15, 2, 6, 0, 0, 0, 11, 0, 0, 0,
+}}
+var hkjqQ = smithy.MemberHash{Seed: 49, Slots: []uint16{
+	6, 5, 0, 14, 0, 0, 0, 1, 9, 7, 0, 4, 0, 16, 15, 0, 0, 10, 0, 0, 3, 0, 0, 11,
+	0, 0, 0, 12, 2, 0, 13, 8,
+}}
+var hPFhA = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	17, 0, 0, 2, 0, 0, 7, 0, 0, 0, 0, 11, 0, 3, 0, 0, 0, 0, 6, 0, 14, 19, 15, 4,
+	0, 0, 0, 0, 0, 0, 0, 9, 18, 0, 0, 0, 0, 0, 5, 0, 0, 0, 8, 0, 0, 10, 1, 0,
+	0, 0, 16, 13, 0, 0, 0, 0, 12, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hh7QT = smithy.MemberHash{Seed: 21, Slots: []uint16{
+	0, 0, 0, 11, 0, 0, 3, 0, 0, 6, 7, 0, 13, 4, 12, 0, 1, 10, 0, 0, 0, 5, 9, 0,
+	0, 2, 0, 14, 0, 0, 0, 8,
+}}
+var h2igb = smithy.MemberHash{Seed: 17, Slots: []uint16{
+	4, 0, 10, 0, 6, 0, 0, 2, 0, 7, 0, 0, 11, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0,
+	1, 5, 0, 0, 0, 3, 8, 0,
+}}
+var hiNsE = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 1, 0, 0, 9, 0, 2, 0, 0, 3, 0, 0, 0, 0, 8, 5, 0, 0, 0, 4, 0, 0, 0, 0,
+	0, 0, 0, 6, 0, 0, 0, 7,
+}}
+
+var srm17 = s(&irm17, nil, &t1, kO, &erm17)
+var srUoi = s(&irUoi, nil, &t2, kO, &erUoi)
+var s6PRf = s(&i6PRf, nil, &t3, kO, &e6PRf)
+var sZwDP = s(&iZwDP, nil, &t4, kO, &eZwDP)
+var seegu = s(&ieegu, nil, &t5, kO, &eeegu)
+var s8Qmn = s(&i8Qmn, nil, &t6, kO, &e8Qmn)
+var sQts0 = s(&iQts0, nil, &t7, kO, &eQts0)
+var snkyP = s(&inkyP, nil, &t8, kO, &enkyP)
+var snuhj = s(&inuhj, nil, &t9, kO, &enuhj)
+var sYRKg = s(&iYRKg, nil, &t10, kO, &eYRKg)
+var sM9Sf = s(&iM9Sf, nil, &t11, kO, &eM9Sf)
+var sTF9d = s(&iTF9d, nil, &t12, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t13, kO, &edZFM)
+var sf0p5 = s(&if0p5, nil, &t14, kO, &ef0p5)
+var sAwjC = s(&iAwjC, nil, &t15, kO, &eAwjC)
+var snqsZ = s(&inqsZ, nil, &t16, kO, &enqsZ)
+var sY5Cb = s(&iY5Cb, nil, nil, kV, &eY5Cb)
+var srhKV = s(&irhKV, &mrhKV, &t17, kT, &erhKV)
+var seVOu = f("message", &i9iqi, nil, nil, ks, &eeVOu)
+var sLROG = s(&iLROG, nil, &t18, ks, &eLROG)
+var sinSV = s(&iinSV, &minSV, nil, ke, &einSV)
+var srb35 = f("UTC", &pUnit, nil, nil, kT, &erb35)
+var sfB8O = f("DEVICE", &pUnit, nil, nil, kT, &efB8O)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var srXRE = s(&irXRE, &mrXRE, &t19, kT, &erXRE)
+var sXdI4 = f("message", &i9iqi, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &ieUog, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &igfo9, nil, nil, ks, &erLQn)
+var sm5JB = s(&im5JB, &mm5JB, nil, ke, &em5JB)
+var sfB2T = f("MONDAY", &pUnit, nil, nil, kT, &efB2T)
+var sOkN5 = f("TUESDAY", &pUnit, nil, nil, kT, &eOkN5)
+var siGe0 = f("WEDNESDAY", &pUnit, nil, nil, kT, &eiGe0)
+var sVcLM = f("THURSDAY", &pUnit, nil, nil, kT, &eVcLM)
+var seg2Y = f("FRIDAY", &pUnit, nil, nil, kT, &eeg2Y)
+var sNM6q = f("SATURDAY", &pUnit, nil, nil, kT, &eNM6q)
+var sxloF = f("SUNDAY", &pUnit, nil, nil, kT, &exloF)
+var sSL9N = s(&iSL9N, &mSL9N, nil, kL, &eSL9N)
+var sMw2c = f("member", &im5JB, &mm5JB, nil, ke, &eMw2c)
+var s4tT6 = s(&i4tT6, nil, &t18, ks, &e4tT6)
+var sTjZl = s(&iTjZl, &mTjZl, nil, ke, &eTjZl)
+var s0607 = f("WORKSPACES", &pUnit, nil, nil, kT, &e0607)
+var sETjn = f("APPSTREAM", &pUnit, nil, nil, kT, &eETjn)
+var sJvhN = f("WORKSPACES_WEB", &pUnit, nil, nil, kT, &eJvhN)
+var sESkr = s(&iESkr, &mESkr, nil, kT, &eESkr)
+var s9Pc7 = f("id", &izueZ, nil, nil, ks, &e9Pc7)
+var sN53j = f("serialNumber", &pString, nil, nil, ks, &eN53j)
+var s7z5B = f("name", &isalA, nil, &t20, ks, &e7z5B)
+var sXHMq = f("model", &pString, nil, nil, ks, &eXHMq)
+var sWaCN = f("environmentId", &iRgdw, nil, nil, ks, &eWaCN)
+var s2CuT = f("status", &iIFap, &mIFap, nil, ke, &e2CuT)
+var sJ3jv = f("currentSoftwareSetId", &igR0g, nil, nil, ks, &eJ3jv)
+var skiN6 = f("currentSoftwareSetVersion", &pString, nil, nil, ks, &ekiN6)
+var sm7h8 = f("desiredSoftwareSetId", &igR0g, nil, nil, ks, &em7h8)
+var sF6oE = f("pendingSoftwareSetId", &igR0g, nil, nil, ks, &eF6oE)
+var sQfER = f("pendingSoftwareSetVersion", &pString, nil, nil, ks, &eQfER)
+var syVu3 = f("softwareSetUpdateSchedule", &iN0b7, &mN0b7, nil, ke, &eyVu3)
+var smqnS = f("softwareSetComplianceStatus", &i0gbT, &m0gbT, nil, ke, &emqnS)
+var sNIXw = f("softwareSetUpdateStatus", &iImJK, &mImJK, nil, ke, &eNIXw)
+var sgt3C = f("lastConnectedAt", &inIVj, nil, nil, kt, &egt3C)
+var sa3N1 = f("lastPostureAt", &inIVj, nil, nil, kt, &ea3N1)
+var sU7n1 = f("createdAt", &inIVj, nil, nil, kt, &eU7n1)
+var s3n47 = f("updatedAt", &inIVj, nil, nil, kt, &e3n47)
+var s5Nvb = f("arn", &ic9eP, nil, nil, ks, &e5Nvb)
+var scqyI = f("kmsKeyArn", &iNyb9, nil, nil, ks, &ecqyI)
+var sri2O = f("lastUserId", &iS4SE, nil, &t20, ks, &eri2O)
+var sMDBV = s(&iMDBV, nil, nil, ks, &eMDBV)
+var sRohO = s(&iRohO, &mRohO, &t18, kM, &eRohO)
+var s9Cti = f("key", &iMDBV, nil, nil, ks, &e9Cti)
+var sxosQ = f("value", &isa6c, nil, nil, ks, &exosQ)
+var ssa6c = s(&isa6c, nil, nil, ks, &esa6c)
+var szueZ = s(&izueZ, nil, nil, ks, &ezueZ)
+var sox5w = s(&iox5w, &mox5w, nil, kL, &eox5w)
+var sIn2C = f("member", &ikjqQ, &mkjqQ, nil, kT, &eIn2C)
+var ssalA = s(&isalA, nil, &t18, ks, &esalA)
+var s0gbT = s(&i0gbT, &m0gbT, nil, ke, &e0gbT)
+var sTenB = f("NONE", &pUnit, nil, nil, kT, &eTenB)
+var smNcG = f("COMPLIANT", &pUnit, nil, nil, kT, &emNcG)
+var s9i6l = f("NOT_COMPLIANT", &pUnit, nil, nil, kT, &e9i6l)
+var sIFap = s(&iIFap, &mIFap, nil, ke, &eIFap)
+var si6hm = f("REGISTERED", &pUnit, nil, nil, kT, &ei6hm)
+var svqN5 = f("DEREGISTERING", &pUnit, nil, nil, kT, &evqN5)
+var s4x9h = f("DEREGISTERED", &pUnit, nil, nil, kT, &e4x9h)
+var s8qD5 = f("ARCHIVED", &pUnit, nil, nil, kT, &e8qD5)
+var skjqQ = s(&ikjqQ, &mkjqQ, nil, kT, &ekjqQ)
+var sSHYv = f("id", &izueZ, nil, nil, ks, &eSHYv)
+var smzp5 = f("serialNumber", &pString, nil, nil, ks, &emzp5)
+var sAIPe = f("name", &isalA, nil, &t20, ks, &eAIPe)
+var s5dMR = f("model", &pString, nil, nil, ks, &e5dMR)
+var sKknm = f("environmentId", &iRgdw, nil, nil, ks, &eKknm)
+var spIOC = f("status", &iIFap, &mIFap, nil, ke, &epIOC)
+var sULl7 = f("currentSoftwareSetId", &igR0g, nil, nil, ks, &eULl7)
+var sfPC6 = f("desiredSoftwareSetId", &igR0g, nil, nil, ks, &efPC6)
+var sBjDm = f("pendingSoftwareSetId", &igR0g, nil, nil, ks, &eBjDm)
+var s7wpQ = f("softwareSetUpdateSchedule", &iN0b7, &mN0b7, nil, ke, &e7wpQ)
+var sjXHY = f("lastConnectedAt", &inIVj, nil, nil, kt, &ejXHY)
+var sDnHI = f("lastPostureAt", &inIVj, nil, nil, kt, &eDnHI)
+var sj7zS = f("createdAt", &inIVj, nil, nil, kt, &ej7zS)
+var sCrD6 = f("updatedAt", &inIVj, nil, nil, kt, &eCrD6)
+var squkp = f("arn", &ic9eP, nil, nil, ks, &equkp)
+var sHBFc = f("lastUserId", &iS4SE, nil, &t20, ks, &eHBFc)
+var sPFhA = s(&iPFhA, &mPFhA, nil, kT, &ePFhA)
+var sLuqB = f("id", &iRgdw, nil, nil, ks, &eLuqB)
+var sdjKp = f("name", &iGJ2L, nil, &t20, ks, &edjKp)
+var sA42e = f("desktopArn", &ic9eP, nil, nil, ks, &eA42e)
+var ssJlz = f("desktopEndpoint", &i4tT6, nil, &t20, ks, &esJlz)
+var sKKbq = f("desktopType", &iTjZl, &mTjZl, nil, ke, &eKKbq)
+var sAuld = f("activationCode", &iLROG, nil, &t20, ks, &eAuld)
+var selFj = f("registeredDevicesCount", &pInteger, nil, nil, ki, &eelFj)
+var slrag = f("softwareSetUpdateSchedule", &iN0b7, &mN0b7, nil, ke, &elrag)
+var sKfty = f("maintenanceWindow", &i73Tx, &m73Tx, nil, kT, &eKfty)
+var swOzT = f("softwareSetUpdateMode", &inAB2, &mnAB2, nil, ke, &ewOzT)
+var s3J6A = f("desiredSoftwareSetId", &igR0g, nil, nil, ks, &e3J6A)
+var soe4D = f("pendingSoftwareSetId", &igR0g, nil, nil, ks, &eoe4D)
+var skNE9 = f("pendingSoftwareSetVersion", &pString, nil, nil, ks, &ekNE9)
+var sfL34 = f("softwareSetComplianceStatus", &iCTPG, &mCTPG, nil, ke, &efL34)
+var s09Co = f("createdAt", &inIVj, nil, nil, kt, &e09Co)
+var sSpHk = f("updatedAt", &inIVj, nil, nil, kt, &eSpHk)
+var sTCpN = f("arn", &ic9eP, nil, nil, ks, &eTCpN)
+var sh2pb = f("kmsKeyArn", &iNyb9, nil, nil, ks, &eh2pb)
+var sBhxU = f("deviceCreationTags", &iRohO, &mRohO, &t20, kM, &eBhxU)
+var sRgdw = s(&iRgdw, nil, nil, ks, &eRgdw)
+var s1XVE = s(&i1XVE, &m1XVE, nil, kL, &e1XVE)
+var sjMht = f("member", &ih7QT, &mh7QT, nil, kT, &ejMht)
+var sGJ2L = s(&iGJ2L, nil, &t18, ks, &eGJ2L)
+var sCTPG = s(&iCTPG, &mCTPG, nil, ke, &eCTPG)
+var sUnhi = f("NO_REGISTERED_DEVICES", &pUnit, nil, nil, kT, &eUnhi)
+var sUsfK = f("COMPLIANT", &pUnit, nil, nil, kT, &eUsfK)
+var swOwA = f("NOT_COMPLIANT", &pUnit, nil, nil, kT, &ewOwA)
+var sh7QT = s(&ih7QT, &mh7QT, nil, kT, &eh7QT)
+var s8g27 = f("id", &iRgdw, nil, nil, ks, &e8g27)
+var sVrpp = f("name", &iGJ2L, nil, &t20, ks, &eVrpp)
+var sjAkF = f("desktopArn", &ic9eP, nil, nil, ks, &ejAkF)
+var s1jlB = f("desktopEndpoint", &i4tT6, nil, &t20, ks, &e1jlB)
+var sSmjv = f("desktopType", &iTjZl, &mTjZl, nil, ke, &eSmjv)
+var sgac3 = f("activationCode", &iLROG, nil, &t20, ks, &egac3)
+var sjdh7 = f("softwareSetUpdateSchedule", &iN0b7, &mN0b7, nil, ke, &ejdh7)
+var syZRV = f("maintenanceWindow", &i73Tx, &m73Tx, nil, kT, &eyZRV)
+var sRB5T = f("softwareSetUpdateMode", &inAB2, &mnAB2, nil, ke, &eRB5T)
+var sLrX1 = f("desiredSoftwareSetId", &igR0g, nil, nil, ks, &eLrX1)
+var smGWK = f("pendingSoftwareSetId", &igR0g, nil, nil, ks, &emGWK)
+var sJ3js = f("createdAt", &inIVj, nil, nil, kt, &eJ3js)
+var srGkF = f("updatedAt", &inIVj, nil, nil, kt, &erGkF)
+var sqsEZ = f("arn", &ic9eP, nil, nil, ks, &eqsEZ)
+var s9iqi = s(&i9iqi, nil, nil, ks, &e9iqi)
+var ssd5f = s(&isd5f, nil, nil, ks, &esd5f)
+var sSvC1 = s(&iSvC1, nil, nil, ki, &eSvC1)
+var sw1MU = s(&iw1MU, &mw1MU, &t21, kT, &ew1MU)
+var sFXmQ = f("message", &i9iqi, nil, nil, ks, &eFXmQ)
+var sYgVK = f("retryAfterSeconds", &iidPf, nil, &t22, ki, &eYgVK)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var s73Tx = s(&i73Tx, &m73Tx, nil, kT, &e73Tx)
+var sbNH4 = f("type", &i0y81, &m0y81, nil, ke, &ebNH4)
+var sxLyq = f("startTimeHour", &iSvC1, nil, nil, ki, &exLyq)
+var s8mTd = f("startTimeMinute", &iGy5Z, nil, nil, ki, &e8mTd)
+var sazaC = f("endTimeHour", &iSvC1, nil, nil, ki, &eazaC)
+var skwae = f("endTimeMinute", &iGy5Z, nil, nil, ki, &ekwae)
+var sbBHN = f("daysOfTheWeek", &iSL9N, &mSL9N, nil, kL, &ebBHN)
+var sl3T7 = f("applyTimeOf", &iinSV, &minSV, nil, ke, &el3T7)
+var s0y81 = s(&i0y81, &m0y81, nil, ke, &e0y81)
+var skkKC = f("SYSTEM", &pUnit, nil, nil, kT, &ekkKC)
+var s1HLZ = f("CUSTOM", &pUnit, nil, nil, kT, &e1HLZ)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sGy5Z = s(&iGy5Z, nil, nil, ki, &eGy5Z)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var szv3o = s(&izv3o, nil, nil, ks, &ezv3o)
+var seUog = s(&ieUog, nil, nil, ks, &eeUog)
+var svunP = s(&ivunP, &mvunP, &t23, kT, &evunP)
+var szfzD = f("message", &i9iqi, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &ieUog, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &igfo9, nil, nil, ks, &eG52Y)
+var sgfo9 = s(&igfo9, nil, nil, ks, &egfo9)
+var sidPf = s(&iidPf, nil, nil, ki, &eidPf)
+var sVWJv = s(&iVWJv, nil, nil, ks, &eVWJv)
+var s0a0b = s(&i0a0b, &m0a0b, &t24, kT, &e0a0b)
+var sqpX5 = f("message", &i9iqi, nil, nil, ks, &eqpX5)
+var se4zS = f("resourceId", &ieUog, nil, nil, ks, &ee4zS)
+var ss6ug = f("resourceType", &igfo9, nil, nil, ks, &es6ug)
+var scihz = f("serviceCode", &iVWJv, nil, nil, ks, &ecihz)
+var sIfFT = f("quotaCode", &izv3o, nil, nil, ks, &eIfFT)
+var svGx0 = s(&ivGx0, &mvGx0, nil, kT, &evGx0)
+var shz3Q = f("name", &pString, nil, nil, ks, &ehz3Q)
+var sMwai = f("version", &pString, nil, nil, ks, &eMwai)
+var sDbeC = s(&iDbeC, &mDbeC, nil, kL, &eDbeC)
+var s3LTc = f("member", &ivGx0, &mvGx0, nil, kT, &e3LTc)
+var sDXRY = s(&iDXRY, &mDXRY, nil, kT, &eDXRY)
+var s8geo = f("id", &igR0g, nil, nil, ks, &e8geo)
+var srlYr = f("version", &pString, nil, nil, ks, &erlYr)
+var sb1Ty = f("releasedAt", &inIVj, nil, nil, kt, &eb1Ty)
+var s41D9 = f("supportedUntil", &inIVj, nil, nil, kt, &e41D9)
+var ss9HK = f("validationStatus", &iO5LI, &mO5LI, nil, ke, &es9HK)
+var sKOFI = f("software", &iDbeC, &mDbeC, nil, kL, &eKOFI)
+var sS1jB = f("arn", &ic9eP, nil, nil, ks, &eS1jB)
+var sgR0g = s(&igR0g, nil, nil, ks, &egR0g)
+var s0aJe = s(&i0aJe, nil, nil, ks, &e0aJe)
+var stgvv = s(&itgvv, &mtgvv, nil, kL, &etgvv)
+var sWSIR = f("member", &i5UWT, &m5UWT, nil, kT, &eWSIR)
+var s5UWT = s(&i5UWT, &m5UWT, nil, kT, &e5UWT)
+var sorXO = f("id", &igR0g, nil, nil, ks, &eorXO)
+var sKrKJ = f("version", &pString, nil, nil, ks, &eKrKJ)
+var sT8Jk = f("releasedAt", &inIVj, nil, nil, kt, &eT8Jk)
+var sMDYk = f("supportedUntil", &inIVj, nil, nil, kt, &eMDYk)
+var sawbq = f("validationStatus", &iO5LI, &mO5LI, nil, ke, &eawbq)
+var sFlvB = f("arn", &ic9eP, nil, nil, ks, &eFlvB)
+var snAB2 = s(&inAB2, &mnAB2, nil, ke, &enAB2)
+var spxUt = f("USE_LATEST", &pUnit, nil, nil, kT, &epxUt)
+var svQg5 = f("USE_DESIRED", &pUnit, nil, nil, kT, &evQg5)
+var sN0b7 = s(&iN0b7, &mN0b7, nil, ke, &eN0b7)
+var sSdsy = f("USE_MAINTENANCE_WINDOW", &pUnit, nil, nil, kT, &eSdsy)
+var se0h5 = f("APPLY_IMMEDIATELY", &pUnit, nil, nil, kT, &ee0h5)
+var sImJK = s(&iImJK, &mImJK, nil, ke, &eImJK)
+var sAmAM = f("AVAILABLE", &pUnit, nil, nil, kT, &eAmAM)
+var sqh4Z = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eqh4Z)
+var sf20m = f("UP_TO_DATE", &pUnit, nil, nil, kT, &ef20m)
+var sO5LI = s(&iO5LI, &mO5LI, nil, ke, &eO5LI)
+var svl9N = f("VALIDATED", &pUnit, nil, nil, kT, &evl9N)
+var ssQrj = f("NOT_VALIDATED", &pUnit, nil, nil, kT, &esQrj)
+var sZ7sN = s(&iZ7sN, &mZ7sN, &t18, kL, &eZ7sN)
+var sliN7 = f("member", &pString, nil, nil, ks, &eliN7)
+var sKRKN = s(&iKRKN, &mKRKN, &t18, kM, &eKRKN)
+var sH8Qe = f("key", &pString, nil, nil, ks, &eH8Qe)
+var sr0GT = f("value", &pString, nil, nil, ks, &er0GT)
+var sbBYo = s(&ibBYo, &mbBYo, nil, ke, &ebBYo)
+var srCVJ = f("DEREGISTERED", &pUnit, nil, nil, kT, &erCVJ)
+var smDxT = f("ARCHIVED", &pUnit, nil, nil, kT, &emDxT)
+var sOkKV = s(&iOkKV, &mOkKV, &t25, kT, &eOkKV)
+var sJb8b = f("message", &i9iqi, nil, nil, ks, &eJb8b)
+var s5seQ = f("serviceCode", &iVWJv, nil, nil, ks, &e5seQ)
+var sgRGk = f("quotaCode", &izv3o, nil, nil, ks, &egRGk)
+var szMF9 = f("retryAfterSeconds", &iidPf, nil, &t22, ki, &ezMF9)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sS4SE = s(&iS4SE, nil, &t18, ks, &eS4SE)
+var sOfYK = s(&iOfYK, &mOfYK, &t26, kT, &eOfYK)
+var sCVAt = f("message", &i9iqi, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iKUWJ, &mKUWJ, nil, ke, &epjkU)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &isd5f, nil, nil, ks, &eAgyP)
+var sfV2R = f("message", &i9iqi, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sSppT = f("UNKNOWN_OPERATION", &pUnit, nil, nil, kT, &eSppT)
+var s8IQy = f("CANNOT_PARSE", &pUnit, nil, nil, kT, &e8IQy)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
+var s2igb = s(&i2igb, &m2igb, nil, kT, &e2igb)
+var sFb5L = f("name", &iGJ2L, nil, &t20, ks, &eFb5L)
+var s8apU = f("desktopArn", &ic9eP, nil, nil, ks, &e8apU)
+var sdhSy = f("desktopEndpoint", &i4tT6, nil, &t20, ks, &edhSy)
+var sGxG6 = f("softwareSetUpdateSchedule", &iN0b7, &mN0b7, nil, ke, &eGxG6)
+var sUcWf = f("maintenanceWindow", &i73Tx, &m73Tx, nil, kT, &eUcWf)
+var shtPx = f("softwareSetUpdateMode", &inAB2, &mnAB2, nil, ke, &ehtPx)
+var sSbx5 = f("desiredSoftwareSetId", &igR0g, nil, nil, ks, &eSbx5)
+var s1W5N = f("kmsKeyArn", &iNyb9, nil, nil, ks, &e1W5N)
+var srFrm = f("clientToken", &iMQq9, nil, nil, ks, &erFrm)
+var sZ8az = f("tags", &iKRKN, &mKRKN, &t20, kM, &eZ8az)
+var sOomV = f("deviceCreationTags", &iRohO, &mRohO, &t20, kM, &eOomV)
+var sHWKI = s(&iHWKI, &mHWKI, nil, kT, &eHWKI)
+var sGTQH = f("environment", &ih7QT, &mh7QT, nil, kT, &eGTQH)
+var sh08G = s(&ih08G, &mh08G, nil, kT, &eh08G)
+var sryHF = f("id", &izueZ, nil, &t27, ks, &eryHF)
+var sIgJV = f("clientToken", &iMQq9, nil, &t28, ks, &eIgJV)
+var stn0y = s(&itn0y, nil, nil, kT, &etn0y)
+var sNATt = s(&iNATt, &mNATt, nil, kT, &eNATt)
+var sIehV = f("id", &iRgdw, nil, &t27, ks, &eIehV)
+var sYX8T = f("clientToken", &iMQq9, nil, &t28, ks, &eYX8T)
+var srT1t = s(&irT1t, nil, nil, kT, &erT1t)
+var sVCQs = s(&iVCQs, &mVCQs, nil, kT, &eVCQs)
+var sIFPw = f("id", &izueZ, nil, &t27, ks, &eIFPw)
+var sYysJ = f("targetDeviceStatus", &ibBYo, &mbBYo, nil, ke, &eYysJ)
+var saxGY = f("clientToken", &iMQq9, nil, nil, ks, &eaxGY)
+var sUl2Z = s(&iUl2Z, nil, nil, kT, &eUl2Z)
+var sCkcv = s(&iCkcv, &mCkcv, nil, kT, &eCkcv)
+var sBHBM = f("id", &izueZ, nil, &t27, ks, &eBHBM)
+var sBbyo = s(&iBbyo, &mBbyo, nil, kT, &eBbyo)
+var srBuR = f("device", &iESkr, &mESkr, nil, kT, &erBuR)
+var s2a79 = s(&i2a79, &m2a79, nil, kT, &e2a79)
+var snVbo = f("id", &iRgdw, nil, &t27, ks, &enVbo)
+var sPjle = s(&iPjle, &mPjle, nil, kT, &ePjle)
+var spN1J = f("environment", &iPFhA, &mPFhA, nil, kT, &epN1J)
+var srfOt = s(&irfOt, &mrfOt, nil, kT, &erfOt)
+var sH5ho = f("id", &igR0g, nil, &t27, ks, &eH5ho)
+var sdlzf = s(&idlzf, &mdlzf, nil, kT, &edlzf)
+var sZw74 = f("softwareSet", &iDXRY, &mDXRY, nil, kT, &eZw74)
+var sOU9C = s(&iOU9C, &mOU9C, nil, kT, &eOU9C)
+var skNaW = f("nextToken", &iMfLZ, nil, &t29, ks, &ekNaW)
+var sodKy = f("maxResults", &iXYwW, nil, &t30, ki, &eodKy)
+var sUT2c = s(&iUT2c, &mUT2c, nil, kT, &eUT2c)
+var sJ7hC = f("devices", &iox5w, &mox5w, nil, kL, &eJ7hC)
+var srt3U = f("nextToken", &iMfLZ, nil, nil, ks, &ert3U)
+var snBNF = s(&inBNF, &mnBNF, nil, kT, &enBNF)
+var sZV8U = f("nextToken", &iMfLZ, nil, &t29, ks, &eZV8U)
+var sOd5S = f("maxResults", &iXYwW, nil, &t30, ki, &eOd5S)
+var sIC2g = s(&iIC2g, &mIC2g, nil, kT, &eIC2g)
+var soAlg = f("environments", &i1XVE, &m1XVE, nil, kL, &eoAlg)
+var s9qHO = f("nextToken", &iMfLZ, nil, nil, ks, &e9qHO)
+var sZZAl = s(&iZZAl, &mZZAl, nil, kT, &eZZAl)
+var sRnSW = f("nextToken", &iMfLZ, nil, &t29, ks, &eRnSW)
+var sac0B = f("maxResults", &iXYwW, nil, &t30, ki, &eac0B)
+var sr8Lo = s(&ir8Lo, &mr8Lo, nil, kT, &er8Lo)
+var sHTuZ = f("softwareSets", &itgvv, &mtgvv, nil, kL, &eHTuZ)
+var scSMW = f("nextToken", &iMfLZ, nil, nil, ks, &ecSMW)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &pString, nil, &t27, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &iKRKN, &mKRKN, &t20, kM, &eHWdi)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &pString, nil, &t27, ks, &eyYnI)
+var sTwZT = f("tags", &iKRKN, &mKRKN, &t20, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &pString, nil, &t27, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iZ7sN, &mZ7sN, &t31, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sDdAv = s(&iDdAv, &mDdAv, nil, kT, &eDdAv)
+var sX1I3 = f("id", &izueZ, nil, &t27, ks, &eX1I3)
+var s64gd = f("name", &isalA, nil, &t20, ks, &e64gd)
+var s1avA = f("desiredSoftwareSetId", &igR0g, nil, nil, ks, &e1avA)
+var sAtAl = f("softwareSetUpdateSchedule", &iN0b7, &mN0b7, nil, ke, &eAtAl)
+var sR4W1 = s(&iR4W1, &mR4W1, nil, kT, &eR4W1)
+var smn3S = f("device", &ikjqQ, &mkjqQ, nil, kT, &emn3S)
+var siNsE = s(&iiNsE, &miNsE, nil, kT, &eiNsE)
+var s9Xs7 = f("id", &iRgdw, nil, &t27, ks, &e9Xs7)
+var sBmEb = f("name", &iGJ2L, nil, &t20, ks, &eBmEb)
+var slk90 = f("desktopArn", &ic9eP, nil, nil, ks, &elk90)
+var sS5e2 = f("desktopEndpoint", &i4tT6, nil, &t20, ks, &eS5e2)
+var suEzM = f("softwareSetUpdateSchedule", &iN0b7, &mN0b7, nil, ke, &euEzM)
+var sU192 = f("maintenanceWindow", &i73Tx, &m73Tx, nil, kT, &eU192)
+var sh3nx = f("softwareSetUpdateMode", &inAB2, &mnAB2, nil, ke, &eh3nx)
+var st69w = f("desiredSoftwareSetId", &i0aJe, nil, nil, ks, &et69w)
+var sfcUn = f("deviceCreationTags", &iRohO, &mRohO, &t20, kM, &efcUn)
+var sr3d0 = s(&ir3d0, &mr3d0, nil, kT, &er3d0)
+var sW2Bp = f("environment", &ih7QT, &mh7QT, nil, kT, &eW2Bp)
+var supVA = s(&iupVA, &mupVA, nil, kT, &eupVA)
+var sSiMS = f("id", &igR0g, nil, &t27, ks, &eSiMS)
+var sRLtV = f("validationStatus", &iO5LI, &mO5LI, nil, ke, &eRLtV)
+var sixz7 = s(&iixz7, nil, nil, kT, &eixz7)
+
+var CreateEnvironment = &srm17
+
+var DeleteDevice = &srUoi
+
+var DeleteEnvironment = &s6PRf
+
+var DeregisterDevice = &sZwDP
+
+var GetDevice = &seegu
+
+var GetEnvironment = &s8Qmn
+
+var GetSoftwareSet = &sQts0
+
+var ListDevices = &snkyP
+
+var ListEnvironments = &snuhj
+
+var ListSoftwareSets = &sYRKg
+
+var ListTagsForResource = &sM9Sf
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateDevice = &sf0p5
+
+var UpdateEnvironment = &sAwjC
+
+var UpdateSoftwareSet = &snqsZ
+
+var _ThinClient = &sY5Cb
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _ActivationCode = &sLROG
+
+var ApplyTimeOf = &sinSV
+var ApplyTimeOf_UTC = &srb35
+var ApplyTimeOf_DEVICE = &sfB8O
+
+var _Arn = &sc9eP
+
+var _ClientToken = &sMQq9
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+
+var DayOfWeek = &sm5JB
+var DayOfWeek_MONDAY = &sfB2T
+var DayOfWeek_TUESDAY = &sOkN5
+var DayOfWeek_WEDNESDAY = &siGe0
+var DayOfWeek_THURSDAY = &sVcLM
+var DayOfWeek_FRIDAY = &seg2Y
+var DayOfWeek_SATURDAY = &sNM6q
+var DayOfWeek_SUNDAY = &sxloF
+
+var _DayOfWeekList = &sSL9N
+var _DayOfWeekList_member = &sMw2c
+
+var _DesktopEndpoint = &s4tT6
+
+var DesktopType = &sTjZl
+var DesktopType_WORKSPACES = &s0607
+var DesktopType_APPSTREAM = &sETjn
+var DesktopType_WORKSPACES_WEB = &sJvhN
+
+var Device = &sESkr
+var Device_id = &s9Pc7
+var Device_serialNumber = &sN53j
+var Device_name = &s7z5B
+var Device_model = &sXHMq
+var Device_environmentId = &sWaCN
+var Device_status = &s2CuT
+var Device_currentSoftwareSetId = &sJ3jv
+var Device_currentSoftwareSetVersion = &skiN6
+var Device_desiredSoftwareSetId = &sm7h8
+var Device_pendingSoftwareSetId = &sF6oE
+var Device_pendingSoftwareSetVersion = &sQfER
+var Device_softwareSetUpdateSchedule = &syVu3
+var Device_softwareSetComplianceStatus = &smqnS
+var Device_softwareSetUpdateStatus = &sNIXw
+var Device_lastConnectedAt = &sgt3C
+var Device_lastPostureAt = &sa3N1
+var Device_createdAt = &sU7n1
+var Device_updatedAt = &s3n47
+var Device_arn = &s5Nvb
+var Device_kmsKeyArn = &scqyI
+var Device_lastUserId = &sri2O
+
+var _DeviceCreationTagKey = &sMDBV
+
+var _DeviceCreationTagsMap = &sRohO
+var _DeviceCreationTagsMap_key = &s9Cti
+var _DeviceCreationTagsMap_value = &sxosQ
+
+var _DeviceCreationTagValue = &ssa6c
+
+var _DeviceId = &szueZ
+
+var _DeviceList = &sox5w
+var _DeviceList_member = &sIn2C
+
+var _DeviceName = &ssalA
+
+var DeviceSoftwareSetComplianceStatus = &s0gbT
+var DeviceSoftwareSetComplianceStatus_NONE = &sTenB
+var DeviceSoftwareSetComplianceStatus_COMPLIANT = &smNcG
+var DeviceSoftwareSetComplianceStatus_NOT_COMPLIANT = &s9i6l
+
+var DeviceStatus = &sIFap
+var DeviceStatus_REGISTERED = &si6hm
+var DeviceStatus_DEREGISTERING = &svqN5
+var DeviceStatus_DEREGISTERED = &s4x9h
+var DeviceStatus_ARCHIVED = &s8qD5
+
+var DeviceSummary = &skjqQ
+var DeviceSummary_id = &sSHYv
+var DeviceSummary_serialNumber = &smzp5
+var DeviceSummary_name = &sAIPe
+var DeviceSummary_model = &s5dMR
+var DeviceSummary_environmentId = &sKknm
+var DeviceSummary_status = &spIOC
+var DeviceSummary_currentSoftwareSetId = &sULl7
+var DeviceSummary_desiredSoftwareSetId = &sfPC6
+var DeviceSummary_pendingSoftwareSetId = &sBjDm
+var DeviceSummary_softwareSetUpdateSchedule = &s7wpQ
+var DeviceSummary_lastConnectedAt = &sjXHY
+var DeviceSummary_lastPostureAt = &sDnHI
+var DeviceSummary_createdAt = &sj7zS
+var DeviceSummary_updatedAt = &sCrD6
+var DeviceSummary_arn = &squkp
+var DeviceSummary_lastUserId = &sHBFc
+
+var Environment = &sPFhA
+var Environment_id = &sLuqB
+var Environment_name = &sdjKp
+var Environment_desktopArn = &sA42e
+var Environment_desktopEndpoint = &ssJlz
+var Environment_desktopType = &sKKbq
+var Environment_activationCode = &sAuld
+var Environment_registeredDevicesCount = &selFj
+var Environment_softwareSetUpdateSchedule = &slrag
+var Environment_maintenanceWindow = &sKfty
+var Environment_softwareSetUpdateMode = &swOzT
+var Environment_desiredSoftwareSetId = &s3J6A
+var Environment_pendingSoftwareSetId = &soe4D
+var Environment_pendingSoftwareSetVersion = &skNE9
+var Environment_softwareSetComplianceStatus = &sfL34
+var Environment_createdAt = &s09Co
+var Environment_updatedAt = &sSpHk
+var Environment_arn = &sTCpN
+var Environment_kmsKeyArn = &sh2pb
+var Environment_deviceCreationTags = &sBhxU
+
+var _EnvironmentId = &sRgdw
+
+var _EnvironmentList = &s1XVE
+var _EnvironmentList_member = &sjMht
+
+var _EnvironmentName = &sGJ2L
+
+var EnvironmentSoftwareSetComplianceStatus = &sCTPG
+var EnvironmentSoftwareSetComplianceStatus_NO_REGISTERED_DEVICES = &sUnhi
+var EnvironmentSoftwareSetComplianceStatus_COMPLIANT = &sUsfK
+var EnvironmentSoftwareSetComplianceStatus_NOT_COMPLIANT = &swOwA
+
+var EnvironmentSummary = &sh7QT
+var EnvironmentSummary_id = &s8g27
+var EnvironmentSummary_name = &sVrpp
+var EnvironmentSummary_desktopArn = &sjAkF
+var EnvironmentSummary_desktopEndpoint = &s1jlB
+var EnvironmentSummary_desktopType = &sSmjv
+var EnvironmentSummary_activationCode = &sgac3
+var EnvironmentSummary_softwareSetUpdateSchedule = &sjdh7
+var EnvironmentSummary_maintenanceWindow = &syZRV
+var EnvironmentSummary_softwareSetUpdateMode = &sRB5T
+var EnvironmentSummary_desiredSoftwareSetId = &sLrX1
+var EnvironmentSummary_pendingSoftwareSetId = &smGWK
+var EnvironmentSummary_createdAt = &sJ3js
+var EnvironmentSummary_updatedAt = &srGkF
+var EnvironmentSummary_arn = &sqsEZ
+
+var _ExceptionMessage = &s9iqi
+
+var _FieldName = &ssd5f
+
+var _Hour = &sSvC1
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+var InternalServerException_retryAfterSeconds = &sYgVK
+
+var _KmsKeyArn = &sNyb9
+
+var MaintenanceWindow = &s73Tx
+var MaintenanceWindow_type = &sbNH4
+var MaintenanceWindow_startTimeHour = &sxLyq
+var MaintenanceWindow_startTimeMinute = &s8mTd
+var MaintenanceWindow_endTimeHour = &sazaC
+var MaintenanceWindow_endTimeMinute = &skwae
+var MaintenanceWindow_daysOfTheWeek = &sbBHN
+var MaintenanceWindow_applyTimeOf = &sl3T7
+
+var MaintenanceWindowType = &s0y81
+var MaintenanceWindowType_SYSTEM = &skkKC
+var MaintenanceWindowType_CUSTOM = &s1HLZ
+
+var _MaxResults = &sXYwW
+
+var _Minute = &sGy5Z
+
+var _PaginationToken = &sMfLZ
+
+var _QuotaCode = &szv3o
+
+var _ResourceId = &seUog
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var _ResourceType = &sgfo9
+
+var _RetryAfterSeconds = &sidPf
+
+var _ServiceCode = &sVWJv
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_resourceType = &ss6ug
+var ServiceQuotaExceededException_serviceCode = &scihz
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+
+var Software = &svGx0
+var Software_name = &shz3Q
+var Software_version = &sMwai
+
+var _SoftwareList = &sDbeC
+var _SoftwareList_member = &s3LTc
+
+var SoftwareSet = &sDXRY
+var SoftwareSet_id = &s8geo
+var SoftwareSet_version = &srlYr
+var SoftwareSet_releasedAt = &sb1Ty
+var SoftwareSet_supportedUntil = &s41D9
+var SoftwareSet_validationStatus = &ss9HK
+var SoftwareSet_software = &sKOFI
+var SoftwareSet_arn = &sS1jB
+
+var _SoftwareSetId = &sgR0g
+
+var _SoftwareSetIdOrEmptyString = &s0aJe
+
+var _SoftwareSetList = &stgvv
+var _SoftwareSetList_member = &sWSIR
+
+var SoftwareSetSummary = &s5UWT
+var SoftwareSetSummary_id = &sorXO
+var SoftwareSetSummary_version = &sKrKJ
+var SoftwareSetSummary_releasedAt = &sT8Jk
+var SoftwareSetSummary_supportedUntil = &sMDYk
+var SoftwareSetSummary_validationStatus = &sawbq
+var SoftwareSetSummary_arn = &sFlvB
+
+var SoftwareSetUpdateMode = &snAB2
+var SoftwareSetUpdateMode_USE_LATEST = &spxUt
+var SoftwareSetUpdateMode_USE_DESIRED = &svQg5
+
+var SoftwareSetUpdateSchedule = &sN0b7
+var SoftwareSetUpdateSchedule_USE_MAINTENANCE_WINDOW = &sSdsy
+var SoftwareSetUpdateSchedule_APPLY_IMMEDIATELY = &se0h5
+
+var SoftwareSetUpdateStatus = &sImJK
+var SoftwareSetUpdateStatus_AVAILABLE = &sAmAM
+var SoftwareSetUpdateStatus_IN_PROGRESS = &sqh4Z
+var SoftwareSetUpdateStatus_UP_TO_DATE = &sf20m
+
+var SoftwareSetValidationStatus = &sO5LI
+var SoftwareSetValidationStatus_VALIDATED = &svl9N
+var SoftwareSetValidationStatus_NOT_VALIDATED = &ssQrj
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _TagsMap = &sKRKN
+var _TagsMap_key = &sH8Qe
+var _TagsMap_value = &sr0GT
+
+var TargetDeviceStatus = &sbBYo
+var TargetDeviceStatus_DEREGISTERED = &srCVJ
+var TargetDeviceStatus_ARCHIVED = &smDxT
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_serviceCode = &s5seQ
+var ThrottlingException_quotaCode = &sgRGk
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var _Timestamp = &snIVj
+
+var _UserId = &sS4SE
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+var ValidationException_fieldList = &sgzqr
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_UNKNOWN_OPERATION = &sSppT
+var ValidationExceptionReason_CANNOT_PARSE = &s8IQy
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_OTHER = &saUct
+
+var CreateEnvironmentRequest = &s2igb
+var CreateEnvironmentRequest_name = &sFb5L
+var CreateEnvironmentRequest_desktopArn = &s8apU
+var CreateEnvironmentRequest_desktopEndpoint = &sdhSy
+var CreateEnvironmentRequest_softwareSetUpdateSchedule = &sGxG6
+var CreateEnvironmentRequest_maintenanceWindow = &sUcWf
+var CreateEnvironmentRequest_softwareSetUpdateMode = &shtPx
+var CreateEnvironmentRequest_desiredSoftwareSetId = &sSbx5
+var CreateEnvironmentRequest_kmsKeyArn = &s1W5N
+var CreateEnvironmentRequest_clientToken = &srFrm
+var CreateEnvironmentRequest_tags = &sZ8az
+var CreateEnvironmentRequest_deviceCreationTags = &sOomV
+
+var CreateEnvironmentResponse = &sHWKI
+var CreateEnvironmentResponse_environment = &sGTQH
+
+var DeleteDeviceRequest = &sh08G
+var DeleteDeviceRequest_id = &sryHF
+var DeleteDeviceRequest_clientToken = &sIgJV
+
+var DeleteDeviceResponse = &stn0y
+
+var DeleteEnvironmentRequest = &sNATt
+var DeleteEnvironmentRequest_id = &sIehV
+var DeleteEnvironmentRequest_clientToken = &sYX8T
+
+var DeleteEnvironmentResponse = &srT1t
+
+var DeregisterDeviceRequest = &sVCQs
+var DeregisterDeviceRequest_id = &sIFPw
+var DeregisterDeviceRequest_targetDeviceStatus = &sYysJ
+var DeregisterDeviceRequest_clientToken = &saxGY
+
+var DeregisterDeviceResponse = &sUl2Z
+
+var GetDeviceRequest = &sCkcv
+var GetDeviceRequest_id = &sBHBM
+
+var GetDeviceResponse = &sBbyo
+var GetDeviceResponse_device = &srBuR
+
+var GetEnvironmentRequest = &s2a79
+var GetEnvironmentRequest_id = &snVbo
+
+var GetEnvironmentResponse = &sPjle
+var GetEnvironmentResponse_environment = &spN1J
+
+var GetSoftwareSetRequest = &srfOt
+var GetSoftwareSetRequest_id = &sH5ho
+
+var GetSoftwareSetResponse = &sdlzf
+var GetSoftwareSetResponse_softwareSet = &sZw74
+
+var ListDevicesRequest = &sOU9C
+var ListDevicesRequest_nextToken = &skNaW
+var ListDevicesRequest_maxResults = &sodKy
+
+var ListDevicesResponse = &sUT2c
+var ListDevicesResponse_devices = &sJ7hC
+var ListDevicesResponse_nextToken = &srt3U
+
+var ListEnvironmentsRequest = &snBNF
+var ListEnvironmentsRequest_nextToken = &sZV8U
+var ListEnvironmentsRequest_maxResults = &sOd5S
+
+var ListEnvironmentsResponse = &sIC2g
+var ListEnvironmentsResponse_environments = &soAlg
+var ListEnvironmentsResponse_nextToken = &s9qHO
+
+var ListSoftwareSetsRequest = &sZZAl
+var ListSoftwareSetsRequest_nextToken = &sRnSW
+var ListSoftwareSetsRequest_maxResults = &sac0B
+
+var ListSoftwareSetsResponse = &sr8Lo
+var ListSoftwareSetsResponse_softwareSets = &sHTuZ
+var ListSoftwareSetsResponse_nextToken = &scSMW
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateDeviceRequest = &sDdAv
+var UpdateDeviceRequest_id = &sX1I3
+var UpdateDeviceRequest_name = &s64gd
+var UpdateDeviceRequest_desiredSoftwareSetId = &s1avA
+var UpdateDeviceRequest_softwareSetUpdateSchedule = &sAtAl
+
+var UpdateDeviceResponse = &sR4W1
+var UpdateDeviceResponse_device = &smn3S
+
+var UpdateEnvironmentRequest = &siNsE
+var UpdateEnvironmentRequest_id = &s9Xs7
+var UpdateEnvironmentRequest_name = &sBmEb
+var UpdateEnvironmentRequest_desktopArn = &slk90
+var UpdateEnvironmentRequest_desktopEndpoint = &sS5e2
+var UpdateEnvironmentRequest_softwareSetUpdateSchedule = &suEzM
+var UpdateEnvironmentRequest_maintenanceWindow = &sU192
+var UpdateEnvironmentRequest_softwareSetUpdateMode = &sh3nx
+var UpdateEnvironmentRequest_desiredSoftwareSetId = &st69w
+var UpdateEnvironmentRequest_deviceCreationTags = &sfcUn
+
+var UpdateEnvironmentResponse = &sr3d0
+var UpdateEnvironmentResponse_environment = &sW2Bp
+
+var UpdateSoftwareSetRequest = &supVA
+var UpdateSoftwareSetRequest_id = &sSiMS
+var UpdateSoftwareSetRequest_validationStatus = &sRLtV
+
+var UpdateSoftwareSetResponse = &sixz7
+
+var ThinClient = &smithy.ServiceSchema{Schema: &sY5Cb, Version: "2023-08-22"}

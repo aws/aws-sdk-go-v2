@@ -125,6 +125,8 @@ func TestCheckResponseSnapshot_AssociateWhatsAppBusinessAccount(t *testing.T) {
 							DisplayPhoneNumber:     ptr.String("__DisplayPhoneNumber__"),
 							QualityRating:          ptr.String("__QualityRating__"),
 							DataLocalizationRegion: ptr.String("__DataLocalizationRegion__"),
+							Username:               ptr.String("__Username__"),
+							UsernameStatus:         ptr.String("__UsernameStatus__"),
 						},
 						{
 							Arn:                    ptr.String("__Arn__"),
@@ -135,6 +137,8 @@ func TestCheckResponseSnapshot_AssociateWhatsAppBusinessAccount(t *testing.T) {
 							DisplayPhoneNumber:     ptr.String("__DisplayPhoneNumber__"),
 							QualityRating:          ptr.String("__QualityRating__"),
 							DataLocalizationRegion: ptr.String("__DataLocalizationRegion__"),
+							Username:               ptr.String("__Username__"),
+							UsernameStatus:         ptr.String("__UsernameStatus__"),
 						},
 					},
 					WabaId: ptr.String("__WabaId__"),
@@ -481,6 +485,27 @@ func TestCheckResponseSnapshot_DeleteWhatsAppMessageTemplate(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DeleteWhatsAppUsername(t *testing.T) {
+	want := &DeleteWhatsAppUsernameOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteWhatsAppUsername.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteWhatsAppUsername(context.Background(), &DeleteWhatsAppUsernameInput{
+		OriginationPhoneNumberId: ptr.String("__OriginationPhoneNumberId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteWhatsAppUsername.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DeprecateWhatsAppFlow(t *testing.T) {
 	want := &DeprecateWhatsAppFlowOutput{}
 	status, header, body, err := serdeRespReadSnapshot("DeprecateWhatsAppFlow.response")
@@ -543,8 +568,10 @@ func TestCheckResponseSnapshot_GetLinkedWhatsAppBusinessAccount(t *testing.T) {
 					RoleArn:             ptr.String("__RoleArn__"),
 				},
 			},
-			MarketingMessagesOnboardingStatus: ptr.String("__MarketingMessagesOnboardingStatus__"),
-			DatasetId:                         ptr.String("__DatasetId__"),
+			MarketingMessagesOnboardingStatus:    ptr.String("__MarketingMessagesOnboardingStatus__"),
+			DirectSendEnforcementStatus:          ptr.String("__DirectSendEnforcementStatus__"),
+			DirectSendEnforcementStatusExpiresAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DatasetId:                            ptr.String("__DatasetId__"),
 			PhoneNumbers: []types.WhatsAppPhoneNumberSummary{
 				{
 					Arn:                    ptr.String("__Arn__"),
@@ -599,6 +626,8 @@ func TestCheckResponseSnapshot_GetLinkedWhatsAppBusinessAccountPhoneNumber(t *te
 			DisplayPhoneNumber:     ptr.String("__DisplayPhoneNumber__"),
 			QualityRating:          ptr.String("__QualityRating__"),
 			DataLocalizationRegion: ptr.String("__DataLocalizationRegion__"),
+			Username:               ptr.String("__Username__"),
+			UsernameStatus:         ptr.String("__UsernameStatus__"),
 		},
 		LinkedWhatsAppBusinessAccountId: ptr.String("__LinkedWhatsAppBusinessAccountId__"),
 		CallSettings: &types.WhatsAppCallSettings{
@@ -947,8 +976,10 @@ func TestCheckResponseSnapshot_ListLinkedWhatsAppBusinessAccounts(t *testing.T) 
 						RoleArn:             ptr.String("__RoleArn__"),
 					},
 				},
-				MarketingMessagesOnboardingStatus: ptr.String("__MarketingMessagesOnboardingStatus__"),
-				DatasetId:                         ptr.String("__DatasetId__"),
+				MarketingMessagesOnboardingStatus:    ptr.String("__MarketingMessagesOnboardingStatus__"),
+				DirectSendEnforcementStatus:          ptr.String("__DirectSendEnforcementStatus__"),
+				DirectSendEnforcementStatusExpiresAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DatasetId:                            ptr.String("__DatasetId__"),
 			},
 			{
 				Arn:                ptr.String("__Arn__"),
@@ -967,8 +998,10 @@ func TestCheckResponseSnapshot_ListLinkedWhatsAppBusinessAccounts(t *testing.T) 
 						RoleArn:             ptr.String("__RoleArn__"),
 					},
 				},
-				MarketingMessagesOnboardingStatus: ptr.String("__MarketingMessagesOnboardingStatus__"),
-				DatasetId:                         ptr.String("__DatasetId__"),
+				MarketingMessagesOnboardingStatus:    ptr.String("__MarketingMessagesOnboardingStatus__"),
+				DirectSendEnforcementStatus:          ptr.String("__DirectSendEnforcementStatus__"),
+				DirectSendEnforcementStatusExpiresAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DatasetId:                            ptr.String("__DatasetId__"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -1127,6 +1160,8 @@ func TestCheckResponseSnapshot_ListWhatsAppMessageTemplates(t *testing.T) {
 				TemplateQualityScore: ptr.String("__TemplateQualityScore__"),
 				TemplateLanguage:     ptr.String("__TemplateLanguage__"),
 				TemplateCategory:     ptr.String("__TemplateCategory__"),
+				TemplateSource:       ptr.String("__TemplateSource__"),
+				CorrectCategory:      ptr.String("__CorrectCategory__"),
 			},
 			{
 				TemplateName:         ptr.String("__TemplateName__"),
@@ -1135,6 +1170,8 @@ func TestCheckResponseSnapshot_ListWhatsAppMessageTemplates(t *testing.T) {
 				TemplateQualityScore: ptr.String("__TemplateQualityScore__"),
 				TemplateLanguage:     ptr.String("__TemplateLanguage__"),
 				TemplateCategory:     ptr.String("__TemplateCategory__"),
+				TemplateSource:       ptr.String("__TemplateSource__"),
+				CorrectCategory:      ptr.String("__CorrectCategory__"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -1291,6 +1328,32 @@ func TestCheckResponseSnapshot_ListWhatsAppTemplateLibrary(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListWhatsAppTemplateLibrary.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListWhatsAppUsernameSuggestions(t *testing.T) {
+	want := &ListWhatsAppUsernameSuggestionsOutput{
+		MetaUsernameSuggestions: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListWhatsAppUsernameSuggestions.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListWhatsAppUsernameSuggestions(context.Background(), &ListWhatsAppUsernameSuggestionsInput{
+		OriginationPhoneNumberId: ptr.String("__OriginationPhoneNumberId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListWhatsAppUsernameSuggestions.response", err)
 	}
 }
 
@@ -1700,6 +1763,31 @@ func TestCheckResponseSnapshot_UpdateWhatsAppMessageTemplate(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "UpdateWhatsAppMessageTemplate.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateWhatsAppUsername(t *testing.T) {
+	want := &UpdateWhatsAppUsernameOutput{
+		Status: ptr.String("__Status__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateWhatsAppUsername.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateWhatsAppUsername(context.Background(), &UpdateWhatsAppUsernameInput{
+		OriginationPhoneNumberId: ptr.String("__OriginationPhoneNumberId__"),
+		Username:                 ptr.String("__Username__"),
+		TransferAction:           ptr.String("__TransferAction__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateWhatsAppUsername.response", err)
 	}
 }
 

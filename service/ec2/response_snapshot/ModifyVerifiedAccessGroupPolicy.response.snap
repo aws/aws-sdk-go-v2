@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ModifyVerifiedAccessGroupPolicyResponse><policyDocument>__PolicyDocument__</policyDocument><policyEnabled>true</policyEnabled><sseSpecification><customerManagedKeyEnabled>true</customerManagedKeyEnabled><kmsKeyArn>__KmsKeyArn__</kmsKeyArn></sseSpecification></ModifyVerifiedAccessGroupPolicyResponse>

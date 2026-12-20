@@ -509,10 +509,11 @@ func TestCheckResponseSnapshot_CreateAgentRuntime(t *testing.T) {
 		WorkloadIdentityDetails: &types.WorkloadIdentityDetails{
 			WorkloadIdentityArn: ptr.String("__WorkloadIdentityArn__"),
 		},
-		AgentRuntimeId:      ptr.String("__AgentRuntimeId__"),
-		AgentRuntimeVersion: ptr.String("__AgentRuntimeVersion__"),
-		CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		Status:              types.AgentRuntimeStatus("CREATING"),
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
+		AgentRuntimeId:              ptr.String("__AgentRuntimeId__"),
+		AgentRuntimeVersion:         ptr.String("__AgentRuntimeVersion__"),
+		CreatedAt:                   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Status:                      types.AgentRuntimeStatus("CREATING"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateAgentRuntime.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -609,6 +610,20 @@ func TestCheckResponseSnapshot_CreateAgentRuntime(t *testing.T) {
 						},
 					},
 				},
+				CertificateConfigurations: []types.CertificateConfiguration{
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+				},
 				AllowedWorkloadConfiguration: &types.AllowedWorkloadConfiguration{
 					HostingEnvironments: []types.HostingEnvironment{
 						{
@@ -633,10 +648,24 @@ func TestCheckResponseSnapshot_CreateAgentRuntime(t *testing.T) {
 		},
 		ProtocolConfiguration: &types.ProtocolConfiguration{
 			ServerProtocol: types.ServerProtocol("MCP"),
+			Port:           ptr.Int32(1),
+			Path:           ptr.String("__Path__"),
 		},
 		LifecycleConfiguration: &types.LifecycleConfiguration{
 			IdleRuntimeSessionTimeout: ptr.Int32(1),
 			MaxLifetime:               ptr.Int32(1),
+		},
+		HooksConfiguration: &types.RuntimeHooksConfiguration{
+			Build: &types.BuildLifecycleHooks{
+				Warmup: &types.LifecycleHook{
+					Action: &types.LifecycleHookActionMemberHttpPost{
+						Value: types.HttpPostLifecycleHookAction{
+							Path: ptr.String("__Path__"),
+							Port: ptr.Int32(1),
+						},
+					},
+				},
+			},
 		},
 		EnvironmentVariables: map[string]string{
 			"key0": "__Value__",
@@ -655,11 +684,41 @@ func TestCheckResponseSnapshot_CreateAgentRuntime(t *testing.T) {
 		},
 		CapacityProviderConfiguration: &types.CapacityProviderConfiguration{
 			CapacityProviderArn: ptr.String("__CapacityProviderArn__"),
+			OperatingSystemConfiguration: &types.OperatingSystemConfigurationMemberLinux{
+				Value: types.LinuxOperatingSystemConfiguration{
+					PrivilegeMode: types.PrivilegeMode("STANDARD"),
+				},
+			},
+		},
+		CpuConfigurations: []types.CpuConfiguration{
+			{
+				Architecture: types.AgentRuntimeArchitecture("ARM64"),
+			},
+			{
+				Architecture: types.AgentRuntimeArchitecture("ARM64"),
+			},
 		},
 		Tags: map[string]string{
 			"key0": "__Value__",
 		},
 		PlatformVersion: ptr.String("__PlatformVersion__"),
+		AllowedPorts: []types.AllowedPort{
+			&types.AllowedPortMemberPort{
+				Value: 1,
+			},
+			&types.AllowedPortMemberPort{
+				Value: 1,
+			},
+		},
+		ResourceConfigurations: []types.ResourceConfiguration{
+			{
+				MinimumMemoryInMiB: ptr.Int32(1),
+			},
+			{
+				MinimumMemoryInMiB: ptr.Int32(1),
+			},
+		},
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -973,6 +1032,9 @@ func TestCheckResponseSnapshot_CreateCapacityProvider(t *testing.T) {
 						InstanceProfileArn: ptr.String("__InstanceProfileArn__"),
 						PropagatedTags: map[string]string{
 							"key0": "__Value__",
+						},
+						CpuOptions: &types.CpuOptions{
+							NestedVirtualization: types.NestedVirtualization("ENABLED"),
 						},
 					},
 				},
@@ -1396,6 +1458,7 @@ func TestCheckResponseSnapshot_CreateGateway(t *testing.T) {
 					EnableResponseStreaming: ptr.Bool(true),
 				},
 				DisableMcpListToolsPagination: ptr.Bool(true),
+				ListingFailureMode:            types.ListingFailureMode("FAIL_FAST"),
 			},
 		},
 		AuthorizerType: types.AuthorizerType("CUSTOM_JWT"),
@@ -1459,6 +1522,20 @@ func TestCheckResponseSnapshot_CreateGateway(t *testing.T) {
 							Value: &types.SelfManagedLatticeResourceMemberResourceConfigurationIdentifier{
 								Value: "__SelfManagedLatticeResourceMemberResourceConfigurationIdentifier__",
 							},
+						},
+					},
+				},
+				CertificateConfigurations: []types.CertificateConfiguration{
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
 						},
 					},
 				},
@@ -1508,6 +1585,10 @@ func TestCheckResponseSnapshot_CreateGateway(t *testing.T) {
 						},
 					},
 				},
+				ResponseInterceptionMode: types.ResponseInterceptionMode("BUFFERED"),
+				ResponseStreamingConfiguration: &types.ResponseStreamingConfiguration{
+					MaxEventsPerInvocation: ptr.Int32(1),
+				},
 			},
 			{
 				Interceptor: &types.InterceptorConfigurationMemberLambda{
@@ -1532,6 +1613,10 @@ func TestCheckResponseSnapshot_CreateGateway(t *testing.T) {
 						},
 					},
 				},
+				ResponseInterceptionMode: types.ResponseInterceptionMode("BUFFERED"),
+				ResponseStreamingConfiguration: &types.ResponseStreamingConfiguration{
+					MaxEventsPerInvocation: ptr.Int32(1),
+				},
 			},
 		},
 		PolicyEngineConfiguration: &types.GatewayPolicyEngineConfiguration{
@@ -1546,6 +1631,14 @@ func TestCheckResponseSnapshot_CreateGateway(t *testing.T) {
 		WafConfiguration: &types.WafConfiguration{
 			FailureMode: types.WafFailureMode("FAIL_CLOSE"),
 		},
+		DomainOverride: &types.DomainOverride{
+			DefaultDomain: ptr.String("__DefaultDomain__"),
+			AlternateDomains: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateGateway.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -1576,6 +1669,7 @@ func TestCheckResponseSnapshot_CreateGateway(t *testing.T) {
 					EnableResponseStreaming: ptr.Bool(true),
 				},
 				DisableMcpListToolsPagination: ptr.Bool(true),
+				ListingFailureMode:            types.ListingFailureMode("FAIL_FAST"),
 			},
 		},
 		AuthorizerType: types.AuthorizerType("CUSTOM_JWT"),
@@ -1642,6 +1736,20 @@ func TestCheckResponseSnapshot_CreateGateway(t *testing.T) {
 						},
 					},
 				},
+				CertificateConfigurations: []types.CertificateConfiguration{
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+				},
 				AllowedWorkloadConfiguration: &types.AllowedWorkloadConfiguration{
 					HostingEnvironments: []types.HostingEnvironment{
 						{
@@ -1683,6 +1791,10 @@ func TestCheckResponseSnapshot_CreateGateway(t *testing.T) {
 						},
 					},
 				},
+				ResponseInterceptionMode: types.ResponseInterceptionMode("BUFFERED"),
+				ResponseStreamingConfiguration: &types.ResponseStreamingConfiguration{
+					MaxEventsPerInvocation: ptr.Int32(1),
+				},
 			},
 			{
 				Interceptor: &types.InterceptorConfigurationMemberLambda{
@@ -1707,6 +1819,10 @@ func TestCheckResponseSnapshot_CreateGateway(t *testing.T) {
 						},
 					},
 				},
+				ResponseInterceptionMode: types.ResponseInterceptionMode("BUFFERED"),
+				ResponseStreamingConfiguration: &types.ResponseStreamingConfiguration{
+					MaxEventsPerInvocation: ptr.Int32(1),
+				},
 			},
 		},
 		PolicyEngineConfiguration: &types.GatewayPolicyEngineConfiguration{
@@ -1717,6 +1833,14 @@ func TestCheckResponseSnapshot_CreateGateway(t *testing.T) {
 		Tags: map[string]string{
 			"key0": "__Value__",
 		},
+		DomainOverride: &types.DomainOverride{
+			DefaultDomain: ptr.String("__DefaultDomain__"),
+			AlternateDomains: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -2091,8 +2215,9 @@ func TestCheckResponseSnapshot_CreateGatewayTarget(t *testing.T) {
 						CustomParameters: map[string]string{
 							"key0": "__Value__",
 						},
-						GrantType:        types.OAuthGrantType("CLIENT_CREDENTIALS"),
-						DefaultReturnUrl: ptr.String("__DefaultReturnUrl__"),
+						GrantType:            types.OAuthGrantType("CLIENT_CREDENTIALS"),
+						DefaultReturnUrl:     ptr.String("__DefaultReturnUrl__"),
+						EnableScopeDiscovery: ptr.Bool(true),
 					},
 				},
 			},
@@ -2108,8 +2233,9 @@ func TestCheckResponseSnapshot_CreateGatewayTarget(t *testing.T) {
 						CustomParameters: map[string]string{
 							"key0": "__Value__",
 						},
-						GrantType:        types.OAuthGrantType("CLIENT_CREDENTIALS"),
-						DefaultReturnUrl: ptr.String("__DefaultReturnUrl__"),
+						GrantType:            types.OAuthGrantType("CLIENT_CREDENTIALS"),
+						DefaultReturnUrl:     ptr.String("__DefaultReturnUrl__"),
+						EnableScopeDiscovery: ptr.Bool(true),
 					},
 				},
 			},
@@ -2153,6 +2279,20 @@ func TestCheckResponseSnapshot_CreateGatewayTarget(t *testing.T) {
 			},
 		},
 		ProtocolType: types.TargetProtocolType("MCP"),
+		CertificateConfigurations: []types.CertificateConfiguration{
+			&types.CertificateConfigurationMemberS3{
+				Value: types.S3CertificateConfiguration{
+					Uri:                  ptr.String("__Uri__"),
+					BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+				},
+			},
+			&types.CertificateConfigurationMemberS3{
+				Value: types.S3CertificateConfiguration{
+					Uri:                  ptr.String("__Uri__"),
+					BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+				},
+			},
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateGatewayTarget.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -2190,8 +2330,9 @@ func TestCheckResponseSnapshot_CreateGatewayTarget(t *testing.T) {
 						CustomParameters: map[string]string{
 							"key0": "__Value__",
 						},
-						GrantType:        types.OAuthGrantType("CLIENT_CREDENTIALS"),
-						DefaultReturnUrl: ptr.String("__DefaultReturnUrl__"),
+						GrantType:            types.OAuthGrantType("CLIENT_CREDENTIALS"),
+						DefaultReturnUrl:     ptr.String("__DefaultReturnUrl__"),
+						EnableScopeDiscovery: ptr.Bool(true),
 					},
 				},
 			},
@@ -2207,8 +2348,9 @@ func TestCheckResponseSnapshot_CreateGatewayTarget(t *testing.T) {
 						CustomParameters: map[string]string{
 							"key0": "__Value__",
 						},
-						GrantType:        types.OAuthGrantType("CLIENT_CREDENTIALS"),
-						DefaultReturnUrl: ptr.String("__DefaultReturnUrl__"),
+						GrantType:            types.OAuthGrantType("CLIENT_CREDENTIALS"),
+						DefaultReturnUrl:     ptr.String("__DefaultReturnUrl__"),
+						EnableScopeDiscovery: ptr.Bool(true),
 					},
 				},
 			},
@@ -2230,6 +2372,20 @@ func TestCheckResponseSnapshot_CreateGatewayTarget(t *testing.T) {
 		PrivateEndpoint: &types.PrivateEndpointMemberSelfManagedLatticeResource{
 			Value: &types.SelfManagedLatticeResourceMemberResourceConfigurationIdentifier{
 				Value: "__SelfManagedLatticeResourceMemberResourceConfigurationIdentifier__",
+			},
+		},
+		CertificateConfigurations: []types.CertificateConfiguration{
+			&types.CertificateConfigurationMemberS3{
+				Value: types.S3CertificateConfiguration{
+					Uri:                  ptr.String("__Uri__"),
+					BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+				},
+			},
+			&types.CertificateConfigurationMemberS3{
+				Value: types.S3CertificateConfiguration{
+					Uri:                  ptr.String("__Uri__"),
+					BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+				},
 			},
 		},
 	})
@@ -2280,6 +2436,12 @@ func TestCheckResponseSnapshot_CreateHarness(t *testing.T) {
 							Headers: map[string]string{
 								"key0": "__Value__",
 							},
+							OutboundAuth: &types.HarnessRemoteMcpOutboundAuthMemberAwsIam{
+								Value: types.IamCredentialProvider{
+									Service: ptr.String("__Service__"),
+									Region:  ptr.String("__Region__"),
+								},
+							},
 						},
 					},
 				},
@@ -2291,6 +2453,12 @@ func TestCheckResponseSnapshot_CreateHarness(t *testing.T) {
 							Url: ptr.String("__Url__"),
 							Headers: map[string]string{
 								"key0": "__Value__",
+							},
+							OutboundAuth: &types.HarnessRemoteMcpOutboundAuthMemberAwsIam{
+								Value: types.IamCredentialProvider{
+									Service: ptr.String("__Service__"),
+									Region:  ptr.String("__Region__"),
+								},
 							},
 						},
 					},
@@ -2421,6 +2589,20 @@ func TestCheckResponseSnapshot_CreateHarness(t *testing.T) {
 								Value: &types.SelfManagedLatticeResourceMemberResourceConfigurationIdentifier{
 									Value: "__SelfManagedLatticeResourceMemberResourceConfigurationIdentifier__",
 								},
+							},
+						},
+					},
+					CertificateConfigurations: []types.CertificateConfiguration{
+						&types.CertificateConfigurationMemberS3{
+							Value: types.S3CertificateConfiguration{
+								Uri:                  ptr.String("__Uri__"),
+								BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+							},
+						},
+						&types.CertificateConfigurationMemberS3{
+							Value: types.S3CertificateConfiguration{
+								Uri:                  ptr.String("__Uri__"),
+								BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
 							},
 						},
 					},
@@ -2603,6 +2785,20 @@ func TestCheckResponseSnapshot_CreateHarness(t *testing.T) {
 						},
 					},
 				},
+				CertificateConfigurations: []types.CertificateConfiguration{
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+				},
 				AllowedWorkloadConfiguration: &types.AllowedWorkloadConfiguration{
 					HostingEnvironments: []types.HostingEnvironment{
 						{
@@ -2647,6 +2843,12 @@ func TestCheckResponseSnapshot_CreateHarness(t *testing.T) {
 						Headers: map[string]string{
 							"key0": "__Value__",
 						},
+						OutboundAuth: &types.HarnessRemoteMcpOutboundAuthMemberAwsIam{
+							Value: types.IamCredentialProvider{
+								Service: ptr.String("__Service__"),
+								Region:  ptr.String("__Region__"),
+							},
+						},
 					},
 				},
 			},
@@ -2658,6 +2860,12 @@ func TestCheckResponseSnapshot_CreateHarness(t *testing.T) {
 						Url: ptr.String("__Url__"),
 						Headers: map[string]string{
 							"key0": "__Value__",
+						},
+						OutboundAuth: &types.HarnessRemoteMcpOutboundAuthMemberAwsIam{
+							Value: types.IamCredentialProvider{
+								Service: ptr.String("__Service__"),
+								Region:  ptr.String("__Region__"),
+							},
 						},
 					},
 				},
@@ -2905,6 +3113,7 @@ func TestCheckResponseSnapshot_CreateMemory(t *testing.T) {
 							},
 						},
 					},
+					RecordExpiryDurationDays: ptr.Int32(1),
 				},
 				{
 					StrategyId:  ptr.String("__StrategyId__"),
@@ -3016,6 +3225,7 @@ func TestCheckResponseSnapshot_CreateMemory(t *testing.T) {
 							},
 						},
 					},
+					RecordExpiryDurationDays: ptr.Int32(1),
 				},
 			},
 			IndexedKeys: []types.IndexedKey{
@@ -3157,6 +3367,9 @@ func TestCheckResponseSnapshot_CreateMemory(t *testing.T) {
 							},
 						},
 					},
+					RecordExpirySpecification: &types.RecordExpirySpecificationMemberRecordExpiryDurationDays{
+						Value: 1,
+					},
 				},
 			},
 			&types.MemoryStrategyInputMemberSemanticMemoryStrategy{
@@ -3212,6 +3425,9 @@ func TestCheckResponseSnapshot_CreateMemory(t *testing.T) {
 								},
 							},
 						},
+					},
+					RecordExpirySpecification: &types.RecordExpirySpecificationMemberRecordExpiryDurationDays{
+						Value: 1,
 					},
 				},
 			},
@@ -3319,6 +3535,12 @@ func TestCheckResponseSnapshot_CreateOauth2CredentialProvider(t *testing.T) {
 							"__Member__",
 						},
 					},
+					OnBehalfOfAuthenticationConfig: &types.OnBehalfOfAuthenticationConfig{
+						ClientAuthenticationMethod: types.OnBehalfOfClientAuthenticationMethod("NO_CLIENT"),
+					},
+				},
+				TokenRefreshConfig: &types.TokenRefreshConfigType{
+					RefreshBeforeExpirySeconds: ptr.Int32(1),
 				},
 				ClientAuthenticationMethod: types.ClientAuthenticationMethodType("CLIENT_SECRET_BASIC"),
 				PrivateEndpoint: &types.PrivateEndpointMemberSelfManagedLatticeResource{
@@ -3341,6 +3563,20 @@ func TestCheckResponseSnapshot_CreateOauth2CredentialProvider(t *testing.T) {
 							Value: &types.SelfManagedLatticeResourceMemberResourceConfigurationIdentifier{
 								Value: "__SelfManagedLatticeResourceMemberResourceConfigurationIdentifier__",
 							},
+						},
+					},
+				},
+				CertificateConfigurations: []types.CertificateConfiguration{
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
 						},
 					},
 				},
@@ -3394,6 +3630,12 @@ func TestCheckResponseSnapshot_CreateOauth2CredentialProvider(t *testing.T) {
 							"__Member__",
 						},
 					},
+					OnBehalfOfAuthenticationConfig: &types.OnBehalfOfAuthenticationConfig{
+						ClientAuthenticationMethod: types.OnBehalfOfClientAuthenticationMethod("NO_CLIENT"),
+					},
+				},
+				TokenRefreshConfig: &types.TokenRefreshConfigType{
+					RefreshBeforeExpirySeconds: ptr.Int32(1),
 				},
 				ClientAuthenticationMethod: types.ClientAuthenticationMethodType("CLIENT_SECRET_BASIC"),
 				PrivateKeyJwtConfig: &types.PrivateKeyJwtConfig{
@@ -3430,6 +3672,20 @@ func TestCheckResponseSnapshot_CreateOauth2CredentialProvider(t *testing.T) {
 							Value: &types.SelfManagedLatticeResourceMemberResourceConfigurationIdentifier{
 								Value: "__SelfManagedLatticeResourceMemberResourceConfigurationIdentifier__",
 							},
+						},
+					},
+				},
+				CertificateConfigurations: []types.CertificateConfiguration{
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
 						},
 					},
 				},
@@ -3746,6 +4002,20 @@ func TestCheckResponseSnapshot_CreatePaymentManager(t *testing.T) {
 						},
 					},
 				},
+				CertificateConfigurations: []types.CertificateConfiguration{
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+				},
 				AllowedWorkloadConfiguration: &types.AllowedWorkloadConfiguration{
 					HostingEnvironments: []types.HostingEnvironment{
 						{
@@ -3848,6 +4118,20 @@ func TestCheckResponseSnapshot_CreatePaymentManager(t *testing.T) {
 						},
 					},
 				},
+				CertificateConfigurations: []types.CertificateConfiguration{
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+				},
 				AllowedWorkloadConfiguration: &types.AllowedWorkloadConfiguration{
 					HostingEnvironments: []types.HostingEnvironment{
 						{
@@ -3943,6 +4227,108 @@ func TestCheckResponseSnapshot_CreatePolicyEngine(t *testing.T) {
 			"__Member__",
 			"__Member__",
 		},
+		PolicyInformationProviderConfiguration: map[string]types.PolicyInformationProviderConfiguration{
+			"key0": {
+				CredentialProvider: &types.PolicyInformationProviderCredentialProviderMemberApiKey{
+					Value: types.PolicyInformationProviderApiKeyCredentialProvider{
+						Arn: ptr.String("__Arn__"),
+					},
+				},
+				Url: ptr.String("__Url__"),
+				Settings: map[string]document.Interface{
+					"key0": document.NewLazyDocument("__Document__"),
+				},
+				ProviderCapabilities: map[string]types.PolicyInformationProviderCapability{
+					"key0": {
+						ArgumentTypes: []types.PolicyInformationProviderParameterType{
+							{
+								ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+								Items:         nil,
+								Fields: map[string]types.PolicyInformationProviderParameterType{
+									"key0": {},
+								},
+								Required: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							{
+								ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+								Items:         nil,
+								Fields: map[string]types.PolicyInformationProviderParameterType{
+									"key0": {},
+								},
+								Required: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+						},
+						OutputType: &types.PolicyInformationProviderParameterType{
+							ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+							Items:         nil,
+							Fields: map[string]types.PolicyInformationProviderParameterType{
+								"key0": {},
+							},
+							Required: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						AvailableMethods: map[string]types.PolicyInformationProviderMethod{
+							"key0": {
+								InputType: &types.PolicyInformationProviderParameterType{
+									ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+									Items:         nil,
+									Fields: map[string]types.PolicyInformationProviderParameterType{
+										"key0": {},
+									},
+									Required: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								ArgumentTypes: []types.PolicyInformationProviderParameterType{
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+								},
+								OutputType: &types.PolicyInformationProviderParameterType{
+									ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+									Items:         nil,
+									Fields: map[string]types.PolicyInformationProviderParameterType{
+										"key0": {},
+									},
+									Required: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreatePolicyEngine.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -3959,6 +4345,16 @@ func TestCheckResponseSnapshot_CreatePolicyEngine(t *testing.T) {
 		EncryptionKeyArn: ptr.String("__EncryptionKeyArn__"),
 		Tags: map[string]string{
 			"key0": "__Value__",
+		},
+		PolicyInformationProviderConfiguration: map[string]types.CreatePolicyInformationProviderConfiguration{
+			"key0": {
+				CredentialProvider: &types.PolicyInformationProviderCredentialProviderMemberApiKey{
+					Value: types.PolicyInformationProviderApiKeyCredentialProvider{
+						Arn: ptr.String("__Arn__"),
+					},
+				},
+				Url: ptr.String("__Url__"),
+			},
 		},
 	})
 	if err != nil {
@@ -4045,6 +4441,20 @@ func TestCheckResponseSnapshot_CreateRegistry(t *testing.T) {
 							Value: &types.SelfManagedLatticeResourceMemberResourceConfigurationIdentifier{
 								Value: "__SelfManagedLatticeResourceMemberResourceConfigurationIdentifier__",
 							},
+						},
+					},
+				},
+				CertificateConfigurations: []types.CertificateConfiguration{
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
 						},
 					},
 				},
@@ -4393,8 +4803,9 @@ func TestCheckResponseSnapshot_DeleteCodeInterpreter(t *testing.T) {
 
 func TestCheckResponseSnapshot_DeleteConfigurationBundle(t *testing.T) {
 	want := &DeleteConfigurationBundleOutput{
-		BundleId: ptr.String("__BundleId__"),
-		Status:   types.ConfigurationBundleStatus("ACTIVE"),
+		BundleArn: ptr.String("__BundleArn__"),
+		BundleId:  ptr.String("__BundleId__"),
+		Status:    types.ConfigurationBundleStatus("ACTIVE"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("DeleteConfigurationBundle.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -4668,6 +5079,12 @@ func TestCheckResponseSnapshot_DeleteHarness(t *testing.T) {
 							Headers: map[string]string{
 								"key0": "__Value__",
 							},
+							OutboundAuth: &types.HarnessRemoteMcpOutboundAuthMemberAwsIam{
+								Value: types.IamCredentialProvider{
+									Service: ptr.String("__Service__"),
+									Region:  ptr.String("__Region__"),
+								},
+							},
 						},
 					},
 				},
@@ -4679,6 +5096,12 @@ func TestCheckResponseSnapshot_DeleteHarness(t *testing.T) {
 							Url: ptr.String("__Url__"),
 							Headers: map[string]string{
 								"key0": "__Value__",
+							},
+							OutboundAuth: &types.HarnessRemoteMcpOutboundAuthMemberAwsIam{
+								Value: types.IamCredentialProvider{
+									Service: ptr.String("__Service__"),
+									Region:  ptr.String("__Region__"),
+								},
 							},
 						},
 					},
@@ -4809,6 +5232,20 @@ func TestCheckResponseSnapshot_DeleteHarness(t *testing.T) {
 								Value: &types.SelfManagedLatticeResourceMemberResourceConfigurationIdentifier{
 									Value: "__SelfManagedLatticeResourceMemberResourceConfigurationIdentifier__",
 								},
+							},
+						},
+					},
+					CertificateConfigurations: []types.CertificateConfiguration{
+						&types.CertificateConfigurationMemberS3{
+							Value: types.S3CertificateConfiguration{
+								Uri:                  ptr.String("__Uri__"),
+								BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+							},
+						},
+						&types.CertificateConfigurationMemberS3{
+							Value: types.S3CertificateConfiguration{
+								Uri:                  ptr.String("__Uri__"),
+								BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
 							},
 						},
 					},
@@ -5130,6 +5567,108 @@ func TestCheckResponseSnapshot_DeletePolicyEngine(t *testing.T) {
 			"__Member__",
 			"__Member__",
 		},
+		PolicyInformationProviderConfiguration: map[string]types.PolicyInformationProviderConfiguration{
+			"key0": {
+				CredentialProvider: &types.PolicyInformationProviderCredentialProviderMemberApiKey{
+					Value: types.PolicyInformationProviderApiKeyCredentialProvider{
+						Arn: ptr.String("__Arn__"),
+					},
+				},
+				Url: ptr.String("__Url__"),
+				Settings: map[string]document.Interface{
+					"key0": document.NewLazyDocument("__Document__"),
+				},
+				ProviderCapabilities: map[string]types.PolicyInformationProviderCapability{
+					"key0": {
+						ArgumentTypes: []types.PolicyInformationProviderParameterType{
+							{
+								ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+								Items:         nil,
+								Fields: map[string]types.PolicyInformationProviderParameterType{
+									"key0": {},
+								},
+								Required: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							{
+								ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+								Items:         nil,
+								Fields: map[string]types.PolicyInformationProviderParameterType{
+									"key0": {},
+								},
+								Required: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+						},
+						OutputType: &types.PolicyInformationProviderParameterType{
+							ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+							Items:         nil,
+							Fields: map[string]types.PolicyInformationProviderParameterType{
+								"key0": {},
+							},
+							Required: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						AvailableMethods: map[string]types.PolicyInformationProviderMethod{
+							"key0": {
+								InputType: &types.PolicyInformationProviderParameterType{
+									ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+									Items:         nil,
+									Fields: map[string]types.PolicyInformationProviderParameterType{
+										"key0": {},
+									},
+									Required: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								ArgumentTypes: []types.PolicyInformationProviderParameterType{
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+								},
+								OutputType: &types.PolicyInformationProviderParameterType{
+									ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+									Items:         nil,
+									Fields: map[string]types.PolicyInformationProviderParameterType{
+										"key0": {},
+									},
+									Required: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DeletePolicyEngine.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -5237,6 +5776,39 @@ func TestCheckResponseSnapshot_DeleteWorkloadIdentity(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetAgentInsightStore(t *testing.T) {
+	want := &GetAgentInsightStoreOutput{
+		AgentInsightStoreArn: ptr.String("__AgentInsightStoreArn__"),
+		AgentInsightStoreId:  ptr.String("__AgentInsightStoreId__"),
+		Status:               types.AgentInsightStoreStatus("ACTIVE"),
+		EnablementStatus:     types.AgentInsightStoreEnablementStatus("ENABLED"),
+		EncryptionConfiguration: &types.AgentInsightStoreEncryptionConfiguration{
+			Mode:      types.AgentInsightStoreEncryptionMode("AWS_OWNED_KMS_KEY"),
+			KmsKeyArn: ptr.String("__KmsKeyArn__"),
+		},
+		CreatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		FailureReason: ptr.String("__FailureReason__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetAgentInsightStore.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetAgentInsightStore(context.Background(), &GetAgentInsightStoreInput{
+		AgentInsightStoreId: ptr.String("__AgentInsightStoreId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetAgentInsightStore.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetAgentRuntime(t *testing.T) {
 	want := &GetAgentRuntimeOutput{
 		AgentRuntimeArn:     ptr.String("__AgentRuntimeArn__"),
@@ -5265,11 +5837,24 @@ func TestCheckResponseSnapshot_GetAgentRuntime(t *testing.T) {
 			IdleRuntimeSessionTimeout: ptr.Int32(1),
 			MaxLifetime:               ptr.Int32(1),
 		},
+		HooksConfiguration: &types.RuntimeHooksConfiguration{
+			Build: &types.BuildLifecycleHooks{
+				Warmup: &types.LifecycleHook{
+					Action: &types.LifecycleHookActionMemberHttpPost{
+						Value: types.HttpPostLifecycleHookAction{
+							Path: ptr.String("__Path__"),
+							Port: ptr.Int32(1),
+						},
+					},
+				},
+			},
+		},
 		FailureReason: ptr.String("__FailureReason__"),
 		Description:   ptr.String("__Description__"),
 		WorkloadIdentityDetails: &types.WorkloadIdentityDetails{
 			WorkloadIdentityArn: ptr.String("__WorkloadIdentityArn__"),
 		},
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 		AgentRuntimeArtifact: &types.AgentRuntimeArtifactMemberContainerConfiguration{
 			Value: types.ContainerConfiguration{
 				ContainerUri: ptr.String("__ContainerUri__"),
@@ -5277,6 +5862,8 @@ func TestCheckResponseSnapshot_GetAgentRuntime(t *testing.T) {
 		},
 		ProtocolConfiguration: &types.ProtocolConfiguration{
 			ServerProtocol: types.ServerProtocol("MCP"),
+			Port:           ptr.Int32(1),
+			Path:           ptr.String("__Path__"),
 		},
 		EnvironmentVariables: map[string]string{
 			"key0": "__Value__",
@@ -5344,6 +5931,20 @@ func TestCheckResponseSnapshot_GetAgentRuntime(t *testing.T) {
 						},
 					},
 				},
+				CertificateConfigurations: []types.CertificateConfiguration{
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+				},
 				AllowedWorkloadConfiguration: &types.AllowedWorkloadConfiguration{
 					HostingEnvironments: []types.HostingEnvironment{
 						{
@@ -5383,8 +5984,38 @@ func TestCheckResponseSnapshot_GetAgentRuntime(t *testing.T) {
 		},
 		CapacityProviderConfiguration: &types.CapacityProviderConfiguration{
 			CapacityProviderArn: ptr.String("__CapacityProviderArn__"),
+			OperatingSystemConfiguration: &types.OperatingSystemConfigurationMemberLinux{
+				Value: types.LinuxOperatingSystemConfiguration{
+					PrivilegeMode: types.PrivilegeMode("STANDARD"),
+				},
+			},
 		},
 		PlatformVersion: ptr.String("__PlatformVersion__"),
+		AllowedPorts: []types.AllowedPort{
+			&types.AllowedPortMemberPort{
+				Value: 1,
+			},
+			&types.AllowedPortMemberPort{
+				Value: 1,
+			},
+		},
+		ResourceConfigurations: []types.ResourceConfiguration{
+			{
+				MinimumMemoryInMiB: ptr.Int32(1),
+			},
+			{
+				MinimumMemoryInMiB: ptr.Int32(1),
+			},
+		},
+		CpuConfigurations: []types.CpuConfiguration{
+			{
+				Architecture: types.AgentRuntimeArchitecture("ARM64"),
+			},
+			{
+				Architecture: types.AgentRuntimeArchitecture("ARM64"),
+			},
+		},
+		QuarantineStatus: types.AgentRuntimeQuarantineStatus("QUARANTINING"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetAgentRuntime.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -5419,6 +6050,7 @@ func TestCheckResponseSnapshot_GetAgentRuntimeEndpoint(t *testing.T) {
 		FailureReason:           ptr.String("__FailureReason__"),
 		Name:                    ptr.String("__Name__"),
 		Id:                      ptr.String("__Id__"),
+		QuarantineStatus:        types.AgentRuntimeQuarantineStatus("QUARANTINING"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetAgentRuntimeEndpoint.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -5688,6 +6320,9 @@ func TestCheckResponseSnapshot_GetCapacityProvider(t *testing.T) {
 						InstanceProfileArn: ptr.String("__InstanceProfileArn__"),
 						PropagatedTags: map[string]string{
 							"key0": "__Value__",
+						},
+						CpuOptions: &types.CpuOptions{
+							NestedVirtualization: types.NestedVirtualization("ENABLED"),
 						},
 					},
 				},
@@ -5988,17 +6623,22 @@ func TestCheckResponseSnapshot_GetConsentPortal(t *testing.T) {
 
 func TestCheckResponseSnapshot_GetDataset(t *testing.T) {
 	want := &GetDatasetOutput{
-		DatasetArn:           ptr.String("__DatasetArn__"),
-		DatasetId:            ptr.String("__DatasetId__"),
-		DatasetVersion:       ptr.String("__DatasetVersion__"),
-		DatasetName:          ptr.String("__DatasetName__"),
-		Description:          ptr.String("__Description__"),
-		Status:               types.DatasetStatus("CREATING"),
-		DraftStatus:          types.DraftStatus("MODIFIED"),
-		FailureReason:        ptr.String("__FailureReason__"),
-		SchemaType:           types.DatasetSchemaType("AGENTCORE_EVALUATION_PREDEFINED_V1"),
-		KmsKeyArn:            ptr.String("__KmsKeyArn__"),
-		ExampleCount:         ptr.Int64(1),
+		DatasetArn:     ptr.String("__DatasetArn__"),
+		DatasetId:      ptr.String("__DatasetId__"),
+		DatasetVersion: ptr.String("__DatasetVersion__"),
+		DatasetName:    ptr.String("__DatasetName__"),
+		Description:    ptr.String("__Description__"),
+		Status:         types.DatasetStatus("CREATING"),
+		DraftStatus:    types.DraftStatus("MODIFIED"),
+		FailureReason:  ptr.String("__FailureReason__"),
+		SchemaType:     types.DatasetSchemaType("AGENTCORE_EVALUATION_PREDEFINED_V1"),
+		KmsKeyArn:      ptr.String("__KmsKeyArn__"),
+		ExampleCount:   ptr.Int64(1),
+		ExampleCountByField: &types.ExampleCountByField{
+			Turns:        ptr.Int64(1),
+			Input:        ptr.Int64(1),
+			ActorProfile: ptr.Int64(1),
+		},
 		DownloadUrl:          ptr.String("__DownloadUrl__"),
 		DownloadUrlExpiresAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		CreatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -6127,6 +6767,7 @@ func TestCheckResponseSnapshot_GetGateway(t *testing.T) {
 					EnableResponseStreaming: ptr.Bool(true),
 				},
 				DisableMcpListToolsPagination: ptr.Bool(true),
+				ListingFailureMode:            types.ListingFailureMode("FAIL_FAST"),
 			},
 		},
 		AuthorizerType: types.AuthorizerType("CUSTOM_JWT"),
@@ -6193,6 +6834,20 @@ func TestCheckResponseSnapshot_GetGateway(t *testing.T) {
 						},
 					},
 				},
+				CertificateConfigurations: []types.CertificateConfiguration{
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+				},
 				AllowedWorkloadConfiguration: &types.AllowedWorkloadConfiguration{
 					HostingEnvironments: []types.HostingEnvironment{
 						{
@@ -6239,6 +6894,10 @@ func TestCheckResponseSnapshot_GetGateway(t *testing.T) {
 						},
 					},
 				},
+				ResponseInterceptionMode: types.ResponseInterceptionMode("BUFFERED"),
+				ResponseStreamingConfiguration: &types.ResponseStreamingConfiguration{
+					MaxEventsPerInvocation: ptr.Int32(1),
+				},
 			},
 			{
 				Interceptor: &types.InterceptorConfigurationMemberLambda{
@@ -6263,6 +6922,10 @@ func TestCheckResponseSnapshot_GetGateway(t *testing.T) {
 						},
 					},
 				},
+				ResponseInterceptionMode: types.ResponseInterceptionMode("BUFFERED"),
+				ResponseStreamingConfiguration: &types.ResponseStreamingConfiguration{
+					MaxEventsPerInvocation: ptr.Int32(1),
+				},
 			},
 		},
 		PolicyEngineConfiguration: &types.GatewayPolicyEngineConfiguration{
@@ -6277,6 +6940,14 @@ func TestCheckResponseSnapshot_GetGateway(t *testing.T) {
 		WafConfiguration: &types.WafConfiguration{
 			FailureMode: types.WafFailureMode("FAIL_CLOSE"),
 		},
+		DomainOverride: &types.DomainOverride{
+			DefaultDomain: ptr.String("__DefaultDomain__"),
+			AlternateDomains: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetGateway.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -6527,8 +7198,9 @@ func TestCheckResponseSnapshot_GetGatewayTarget(t *testing.T) {
 						CustomParameters: map[string]string{
 							"key0": "__Value__",
 						},
-						GrantType:        types.OAuthGrantType("CLIENT_CREDENTIALS"),
-						DefaultReturnUrl: ptr.String("__DefaultReturnUrl__"),
+						GrantType:            types.OAuthGrantType("CLIENT_CREDENTIALS"),
+						DefaultReturnUrl:     ptr.String("__DefaultReturnUrl__"),
+						EnableScopeDiscovery: ptr.Bool(true),
 					},
 				},
 			},
@@ -6544,8 +7216,9 @@ func TestCheckResponseSnapshot_GetGatewayTarget(t *testing.T) {
 						CustomParameters: map[string]string{
 							"key0": "__Value__",
 						},
-						GrantType:        types.OAuthGrantType("CLIENT_CREDENTIALS"),
-						DefaultReturnUrl: ptr.String("__DefaultReturnUrl__"),
+						GrantType:            types.OAuthGrantType("CLIENT_CREDENTIALS"),
+						DefaultReturnUrl:     ptr.String("__DefaultReturnUrl__"),
+						EnableScopeDiscovery: ptr.Bool(true),
 					},
 				},
 			},
@@ -6589,6 +7262,20 @@ func TestCheckResponseSnapshot_GetGatewayTarget(t *testing.T) {
 			},
 		},
 		ProtocolType: types.TargetProtocolType("MCP"),
+		CertificateConfigurations: []types.CertificateConfiguration{
+			&types.CertificateConfigurationMemberS3{
+				Value: types.S3CertificateConfiguration{
+					Uri:                  ptr.String("__Uri__"),
+					BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+				},
+			},
+			&types.CertificateConfigurationMemberS3{
+				Value: types.S3CertificateConfiguration{
+					Uri:                  ptr.String("__Uri__"),
+					BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+				},
+			},
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetGatewayTarget.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -6649,6 +7336,12 @@ func TestCheckResponseSnapshot_GetHarness(t *testing.T) {
 							Headers: map[string]string{
 								"key0": "__Value__",
 							},
+							OutboundAuth: &types.HarnessRemoteMcpOutboundAuthMemberAwsIam{
+								Value: types.IamCredentialProvider{
+									Service: ptr.String("__Service__"),
+									Region:  ptr.String("__Region__"),
+								},
+							},
 						},
 					},
 				},
@@ -6660,6 +7353,12 @@ func TestCheckResponseSnapshot_GetHarness(t *testing.T) {
 							Url: ptr.String("__Url__"),
 							Headers: map[string]string{
 								"key0": "__Value__",
+							},
+							OutboundAuth: &types.HarnessRemoteMcpOutboundAuthMemberAwsIam{
+								Value: types.IamCredentialProvider{
+									Service: ptr.String("__Service__"),
+									Region:  ptr.String("__Region__"),
+								},
 							},
 						},
 					},
@@ -6790,6 +7489,20 @@ func TestCheckResponseSnapshot_GetHarness(t *testing.T) {
 								Value: &types.SelfManagedLatticeResourceMemberResourceConfigurationIdentifier{
 									Value: "__SelfManagedLatticeResourceMemberResourceConfigurationIdentifier__",
 								},
+							},
+						},
+					},
+					CertificateConfigurations: []types.CertificateConfiguration{
+						&types.CertificateConfigurationMemberS3{
+							Value: types.S3CertificateConfiguration{
+								Uri:                  ptr.String("__Uri__"),
+								BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+							},
+						},
+						&types.CertificateConfigurationMemberS3{
+							Value: types.S3CertificateConfiguration{
+								Uri:                  ptr.String("__Uri__"),
+								BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
 							},
 						},
 					},
@@ -7036,6 +7749,7 @@ func TestCheckResponseSnapshot_GetMemory(t *testing.T) {
 							},
 						},
 					},
+					RecordExpiryDurationDays: ptr.Int32(1),
 				},
 				{
 					StrategyId:  ptr.String("__StrategyId__"),
@@ -7147,6 +7861,7 @@ func TestCheckResponseSnapshot_GetMemory(t *testing.T) {
 							},
 						},
 					},
+					RecordExpiryDurationDays: ptr.Int32(1),
 				},
 			},
 			IndexedKeys: []types.IndexedKey{
@@ -7264,6 +7979,12 @@ func TestCheckResponseSnapshot_GetOauth2CredentialProvider(t *testing.T) {
 							"__Member__",
 						},
 					},
+					OnBehalfOfAuthenticationConfig: &types.OnBehalfOfAuthenticationConfig{
+						ClientAuthenticationMethod: types.OnBehalfOfClientAuthenticationMethod("NO_CLIENT"),
+					},
+				},
+				TokenRefreshConfig: &types.TokenRefreshConfigType{
+					RefreshBeforeExpirySeconds: ptr.Int32(1),
 				},
 				ClientAuthenticationMethod: types.ClientAuthenticationMethodType("CLIENT_SECRET_BASIC"),
 				PrivateEndpoint: &types.PrivateEndpointMemberSelfManagedLatticeResource{
@@ -7286,6 +8007,20 @@ func TestCheckResponseSnapshot_GetOauth2CredentialProvider(t *testing.T) {
 							Value: &types.SelfManagedLatticeResourceMemberResourceConfigurationIdentifier{
 								Value: "__SelfManagedLatticeResourceMemberResourceConfigurationIdentifier__",
 							},
+						},
+					},
+				},
+				CertificateConfigurations: []types.CertificateConfiguration{
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
 						},
 					},
 				},
@@ -7590,6 +8325,20 @@ func TestCheckResponseSnapshot_GetPaymentManager(t *testing.T) {
 						},
 					},
 				},
+				CertificateConfigurations: []types.CertificateConfiguration{
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+				},
 				AllowedWorkloadConfiguration: &types.AllowedWorkloadConfiguration{
 					HostingEnvironments: []types.HostingEnvironment{
 						{
@@ -7691,6 +8440,108 @@ func TestCheckResponseSnapshot_GetPolicyEngine(t *testing.T) {
 		StatusReasons: []string{
 			"__Member__",
 			"__Member__",
+		},
+		PolicyInformationProviderConfiguration: map[string]types.PolicyInformationProviderConfiguration{
+			"key0": {
+				CredentialProvider: &types.PolicyInformationProviderCredentialProviderMemberApiKey{
+					Value: types.PolicyInformationProviderApiKeyCredentialProvider{
+						Arn: ptr.String("__Arn__"),
+					},
+				},
+				Url: ptr.String("__Url__"),
+				Settings: map[string]document.Interface{
+					"key0": document.NewLazyDocument("__Document__"),
+				},
+				ProviderCapabilities: map[string]types.PolicyInformationProviderCapability{
+					"key0": {
+						ArgumentTypes: []types.PolicyInformationProviderParameterType{
+							{
+								ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+								Items:         nil,
+								Fields: map[string]types.PolicyInformationProviderParameterType{
+									"key0": {},
+								},
+								Required: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							{
+								ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+								Items:         nil,
+								Fields: map[string]types.PolicyInformationProviderParameterType{
+									"key0": {},
+								},
+								Required: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+						},
+						OutputType: &types.PolicyInformationProviderParameterType{
+							ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+							Items:         nil,
+							Fields: map[string]types.PolicyInformationProviderParameterType{
+								"key0": {},
+							},
+							Required: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						AvailableMethods: map[string]types.PolicyInformationProviderMethod{
+							"key0": {
+								InputType: &types.PolicyInformationProviderParameterType{
+									ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+									Items:         nil,
+									Fields: map[string]types.PolicyInformationProviderParameterType{
+										"key0": {},
+									},
+									Required: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								ArgumentTypes: []types.PolicyInformationProviderParameterType{
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+								},
+								OutputType: &types.PolicyInformationProviderParameterType{
+									ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+									Items:         nil,
+									Fields: map[string]types.PolicyInformationProviderParameterType{
+										"key0": {},
+									},
+									Required: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetPolicyEngine.response")
@@ -7911,6 +8762,20 @@ func TestCheckResponseSnapshot_GetRegistry(t *testing.T) {
 							Value: &types.SelfManagedLatticeResourceMemberResourceConfigurationIdentifier{
 								Value: "__SelfManagedLatticeResourceMemberResourceConfigurationIdentifier__",
 							},
+						},
+					},
+				},
+				CertificateConfigurations: []types.CertificateConfiguration{
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
 						},
 					},
 				},
@@ -8139,6 +9004,56 @@ func TestCheckResponseSnapshot_GetWorkloadIdentity(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetWorkloadIdentity.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListAgentInsightStores(t *testing.T) {
+	want := &ListAgentInsightStoresOutput{
+		AgentInsightStores: []types.AgentInsightStoreSummary{
+			{
+				AgentInsightStoreArn: ptr.String("__AgentInsightStoreArn__"),
+				AgentInsightStoreId:  ptr.String("__AgentInsightStoreId__"),
+				Status:               types.AgentInsightStoreStatus("ACTIVE"),
+				EnablementStatus:     types.AgentInsightStoreEnablementStatus("ENABLED"),
+				EncryptionConfiguration: &types.AgentInsightStoreEncryptionConfiguration{
+					Mode:      types.AgentInsightStoreEncryptionMode("AWS_OWNED_KMS_KEY"),
+					KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				},
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				AgentInsightStoreArn: ptr.String("__AgentInsightStoreArn__"),
+				AgentInsightStoreId:  ptr.String("__AgentInsightStoreId__"),
+				Status:               types.AgentInsightStoreStatus("ACTIVE"),
+				EnablementStatus:     types.AgentInsightStoreEnablementStatus("ENABLED"),
+				EncryptionConfiguration: &types.AgentInsightStoreEncryptionConfiguration{
+					Mode:      types.AgentInsightStoreEncryptionMode("AWS_OWNED_KMS_KEY"),
+					KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				},
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListAgentInsightStores.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListAgentInsightStores(context.Background(), &ListAgentInsightStoresInput{
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListAgentInsightStores.response", err)
 	}
 }
 
@@ -8734,8 +9649,28 @@ func TestCheckResponseSnapshot_ListDatasetExamples(t *testing.T) {
 	got, err := svc.ListDatasetExamples(context.Background(), &ListDatasetExamplesInput{
 		DatasetId:      ptr.String("__DatasetId__"),
 		DatasetVersion: ptr.String("__DatasetVersion__"),
-		MaxResults:     ptr.Int32(1),
-		NextToken:      ptr.String("__NextToken__"),
+		Filter: &types.ListDatasetExamplesFilter{
+			GenerationIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			ExampleFields: []types.ExampleFieldCondition{
+				{
+					AnyOf: []types.ExampleField{
+						types.ExampleField("TURNS"),
+						types.ExampleField("TURNS"),
+					},
+				},
+				{
+					AnyOf: []types.ExampleField{
+						types.ExampleField("TURNS"),
+						types.ExampleField("TURNS"),
+					},
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -8751,12 +9686,22 @@ func TestCheckResponseSnapshot_ListDatasetVersions(t *testing.T) {
 			{
 				DatasetVersion: ptr.String("__DatasetVersion__"),
 				ExampleCount:   ptr.Int64(1),
-				CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExampleCountByField: &types.ExampleCountByField{
+					Turns:        ptr.Int64(1),
+					Input:        ptr.Int64(1),
+					ActorProfile: ptr.Int64(1),
+				},
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 			{
 				DatasetVersion: ptr.String("__DatasetVersion__"),
 				ExampleCount:   ptr.Int64(1),
-				CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExampleCountByField: &types.ExampleCountByField{
+					Turns:        ptr.Int64(1),
+					Input:        ptr.Int64(1),
+					ActorProfile: ptr.Int64(1),
+				},
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -8770,7 +9715,27 @@ func TestCheckResponseSnapshot_ListDatasetVersions(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.ListDatasetVersions(context.Background(), &ListDatasetVersionsInput{
-		DatasetId:  ptr.String("__DatasetId__"),
+		DatasetId: ptr.String("__DatasetId__"),
+		Filter: &types.ListDatasetVersionsFilter{
+			ExampleCountByField: []types.ExampleCountByFieldCondition{
+				{
+					AnyOf: []types.ExampleField{
+						types.ExampleField("TURNS"),
+						types.ExampleField("TURNS"),
+					},
+					Min: ptr.Int64(1),
+					Max: ptr.Int64(1),
+				},
+				{
+					AnyOf: []types.ExampleField{
+						types.ExampleField("TURNS"),
+						types.ExampleField("TURNS"),
+					},
+					Min: ptr.Int64(1),
+					Max: ptr.Int64(1),
+				},
+			},
+		},
 		NextToken:  ptr.String("__NextToken__"),
 		MaxResults: ptr.Int32(1),
 	})
@@ -8794,8 +9759,13 @@ func TestCheckResponseSnapshot_ListDatasets(t *testing.T) {
 				DraftStatus:  types.DraftStatus("MODIFIED"),
 				SchemaType:   types.DatasetSchemaType("AGENTCORE_EVALUATION_PREDEFINED_V1"),
 				ExampleCount: ptr.Int64(1),
-				CreatedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				UpdatedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExampleCountByField: &types.ExampleCountByField{
+					Turns:        ptr.Int64(1),
+					Input:        ptr.Int64(1),
+					ActorProfile: ptr.Int64(1),
+				},
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 			{
 				DatasetArn:   ptr.String("__DatasetArn__"),
@@ -8806,8 +9776,13 @@ func TestCheckResponseSnapshot_ListDatasets(t *testing.T) {
 				DraftStatus:  types.DraftStatus("MODIFIED"),
 				SchemaType:   types.DatasetSchemaType("AGENTCORE_EVALUATION_PREDEFINED_V1"),
 				ExampleCount: ptr.Int64(1),
-				CreatedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				UpdatedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExampleCountByField: &types.ExampleCountByField{
+					Turns:        ptr.Int64(1),
+					Input:        ptr.Int64(1),
+					ActorProfile: ptr.Int64(1),
+				},
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -8821,6 +9796,26 @@ func TestCheckResponseSnapshot_ListDatasets(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.ListDatasets(context.Background(), &ListDatasetsInput{
+		Filter: &types.ListDatasetsFilter{
+			ExampleCountByField: []types.ExampleCountByFieldCondition{
+				{
+					AnyOf: []types.ExampleField{
+						types.ExampleField("TURNS"),
+						types.ExampleField("TURNS"),
+					},
+					Min: ptr.Int64(1),
+					Max: ptr.Int64(1),
+				},
+				{
+					AnyOf: []types.ExampleField{
+						types.ExampleField("TURNS"),
+						types.ExampleField("TURNS"),
+					},
+					Min: ptr.Int64(1),
+					Max: ptr.Int64(1),
+				},
+			},
+		},
 		NextToken:  ptr.String("__NextToken__"),
 		MaxResults: ptr.Int32(1),
 	})
@@ -9311,24 +10306,26 @@ func TestCheckResponseSnapshot_ListGateways(t *testing.T) {
 	want := &ListGatewaysOutput{
 		Items: []types.GatewaySummary{
 			{
-				GatewayId:      ptr.String("__GatewayId__"),
-				Name:           ptr.String("__Name__"),
-				Status:         types.GatewayStatus("CREATING"),
-				Description:    ptr.String("__Description__"),
-				CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				UpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				AuthorizerType: types.AuthorizerType("CUSTOM_JWT"),
-				ProtocolType:   types.GatewayProtocolType("MCP"),
+				GatewayId:                   ptr.String("__GatewayId__"),
+				Name:                        ptr.String("__Name__"),
+				Status:                      types.GatewayStatus("CREATING"),
+				Description:                 ptr.String("__Description__"),
+				CreatedAt:                   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:                   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				AuthorizerType:              types.AuthorizerType("CUSTOM_JWT"),
+				ProtocolType:                types.GatewayProtocolType("MCP"),
+				WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 			},
 			{
-				GatewayId:      ptr.String("__GatewayId__"),
-				Name:           ptr.String("__Name__"),
-				Status:         types.GatewayStatus("CREATING"),
-				Description:    ptr.String("__Description__"),
-				CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				UpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				AuthorizerType: types.AuthorizerType("CUSTOM_JWT"),
-				ProtocolType:   types.GatewayProtocolType("MCP"),
+				GatewayId:                   ptr.String("__GatewayId__"),
+				Name:                        ptr.String("__Name__"),
+				Status:                      types.GatewayStatus("CREATING"),
+				Description:                 ptr.String("__Description__"),
+				CreatedAt:                   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:                   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				AuthorizerType:              types.AuthorizerType("CUSTOM_JWT"),
+				ProtocolType:                types.GatewayProtocolType("MCP"),
+				WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -9916,6 +10913,108 @@ func TestCheckResponseSnapshot_ListPolicyEngines(t *testing.T) {
 					"__Member__",
 					"__Member__",
 				},
+				PolicyInformationProviderConfiguration: map[string]types.PolicyInformationProviderConfiguration{
+					"key0": {
+						CredentialProvider: &types.PolicyInformationProviderCredentialProviderMemberApiKey{
+							Value: types.PolicyInformationProviderApiKeyCredentialProvider{
+								Arn: ptr.String("__Arn__"),
+							},
+						},
+						Url: ptr.String("__Url__"),
+						Settings: map[string]document.Interface{
+							"key0": document.NewLazyDocument("__Document__"),
+						},
+						ProviderCapabilities: map[string]types.PolicyInformationProviderCapability{
+							"key0": {
+								ArgumentTypes: []types.PolicyInformationProviderParameterType{
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+								},
+								OutputType: &types.PolicyInformationProviderParameterType{
+									ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+									Items:         nil,
+									Fields: map[string]types.PolicyInformationProviderParameterType{
+										"key0": {},
+									},
+									Required: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								AvailableMethods: map[string]types.PolicyInformationProviderMethod{
+									"key0": {
+										InputType: &types.PolicyInformationProviderParameterType{
+											ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+											Items:         nil,
+											Fields: map[string]types.PolicyInformationProviderParameterType{
+												"key0": {},
+											},
+											Required: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+										ArgumentTypes: []types.PolicyInformationProviderParameterType{
+											{
+												ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+												Items:         nil,
+												Fields: map[string]types.PolicyInformationProviderParameterType{
+													"key0": {},
+												},
+												Required: []string{
+													"__Member__",
+													"__Member__",
+												},
+											},
+											{
+												ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+												Items:         nil,
+												Fields: map[string]types.PolicyInformationProviderParameterType{
+													"key0": {},
+												},
+												Required: []string{
+													"__Member__",
+													"__Member__",
+												},
+											},
+										},
+										OutputType: &types.PolicyInformationProviderParameterType{
+											ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+											Items:         nil,
+											Fields: map[string]types.PolicyInformationProviderParameterType{
+												"key0": {},
+											},
+											Required: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
 			},
 			{
 				PolicyEngineId:   ptr.String("__PolicyEngineId__"),
@@ -9929,6 +11028,108 @@ func TestCheckResponseSnapshot_ListPolicyEngines(t *testing.T) {
 				StatusReasons: []string{
 					"__Member__",
 					"__Member__",
+				},
+				PolicyInformationProviderConfiguration: map[string]types.PolicyInformationProviderConfiguration{
+					"key0": {
+						CredentialProvider: &types.PolicyInformationProviderCredentialProviderMemberApiKey{
+							Value: types.PolicyInformationProviderApiKeyCredentialProvider{
+								Arn: ptr.String("__Arn__"),
+							},
+						},
+						Url: ptr.String("__Url__"),
+						Settings: map[string]document.Interface{
+							"key0": document.NewLazyDocument("__Document__"),
+						},
+						ProviderCapabilities: map[string]types.PolicyInformationProviderCapability{
+							"key0": {
+								ArgumentTypes: []types.PolicyInformationProviderParameterType{
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+								},
+								OutputType: &types.PolicyInformationProviderParameterType{
+									ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+									Items:         nil,
+									Fields: map[string]types.PolicyInformationProviderParameterType{
+										"key0": {},
+									},
+									Required: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								AvailableMethods: map[string]types.PolicyInformationProviderMethod{
+									"key0": {
+										InputType: &types.PolicyInformationProviderParameterType{
+											ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+											Items:         nil,
+											Fields: map[string]types.PolicyInformationProviderParameterType{
+												"key0": {},
+											},
+											Required: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+										ArgumentTypes: []types.PolicyInformationProviderParameterType{
+											{
+												ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+												Items:         nil,
+												Fields: map[string]types.PolicyInformationProviderParameterType{
+													"key0": {},
+												},
+												Required: []string{
+													"__Member__",
+													"__Member__",
+												},
+											},
+											{
+												ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+												Items:         nil,
+												Fields: map[string]types.PolicyInformationProviderParameterType{
+													"key0": {},
+												},
+												Required: []string{
+													"__Member__",
+													"__Member__",
+												},
+											},
+										},
+										OutputType: &types.PolicyInformationProviderParameterType{
+											ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+											Items:         nil,
+											Fields: map[string]types.PolicyInformationProviderParameterType{
+												"key0": {},
+											},
+											Required: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+									},
+								},
+							},
+						},
+					},
 				},
 			},
 		},
@@ -10369,6 +11570,34 @@ func TestCheckResponseSnapshot_PutResourcePolicy(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ResetTokenVaultKeyMaterial(t *testing.T) {
+	want := &ResetTokenVaultKeyMaterialOutput{
+		TokenVaultId: ptr.String("__TokenVaultId__"),
+		KmsConfiguration: &types.KmsConfiguration{
+			KeyType:   types.KeyType("CustomerManagedKey"),
+			KmsKeyArn: ptr.String("__KmsKeyArn__"),
+		},
+		LastModifiedDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ResetTokenVaultKeyMaterial.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ResetTokenVaultKeyMaterial(context.Background(), &ResetTokenVaultKeyMaterialInput{
+		TokenVaultId: ptr.String("__TokenVaultId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ResetTokenVaultKeyMaterial.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_RotatePaymentConnectorCredentials(t *testing.T) {
 	want := &RotatePaymentConnectorCredentialsOutput{
 		PaymentConnectorId: ptr.String("__PaymentConnectorId__"),
@@ -10548,8 +11777,9 @@ func TestCheckResponseSnapshot_SynchronizeGatewayTargets(t *testing.T) {
 								CustomParameters: map[string]string{
 									"key0": "__Value__",
 								},
-								GrantType:        types.OAuthGrantType("CLIENT_CREDENTIALS"),
-								DefaultReturnUrl: ptr.String("__DefaultReturnUrl__"),
+								GrantType:            types.OAuthGrantType("CLIENT_CREDENTIALS"),
+								DefaultReturnUrl:     ptr.String("__DefaultReturnUrl__"),
+								EnableScopeDiscovery: ptr.Bool(true),
 							},
 						},
 					},
@@ -10565,8 +11795,9 @@ func TestCheckResponseSnapshot_SynchronizeGatewayTargets(t *testing.T) {
 								CustomParameters: map[string]string{
 									"key0": "__Value__",
 								},
-								GrantType:        types.OAuthGrantType("CLIENT_CREDENTIALS"),
-								DefaultReturnUrl: ptr.String("__DefaultReturnUrl__"),
+								GrantType:            types.OAuthGrantType("CLIENT_CREDENTIALS"),
+								DefaultReturnUrl:     ptr.String("__DefaultReturnUrl__"),
+								EnableScopeDiscovery: ptr.Bool(true),
 							},
 						},
 					},
@@ -10610,6 +11841,20 @@ func TestCheckResponseSnapshot_SynchronizeGatewayTargets(t *testing.T) {
 					},
 				},
 				ProtocolType: types.TargetProtocolType("MCP"),
+				CertificateConfigurations: []types.CertificateConfiguration{
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+				},
 			},
 			{
 				GatewayArn: ptr.String("__GatewayArn__"),
@@ -10646,8 +11891,9 @@ func TestCheckResponseSnapshot_SynchronizeGatewayTargets(t *testing.T) {
 								CustomParameters: map[string]string{
 									"key0": "__Value__",
 								},
-								GrantType:        types.OAuthGrantType("CLIENT_CREDENTIALS"),
-								DefaultReturnUrl: ptr.String("__DefaultReturnUrl__"),
+								GrantType:            types.OAuthGrantType("CLIENT_CREDENTIALS"),
+								DefaultReturnUrl:     ptr.String("__DefaultReturnUrl__"),
+								EnableScopeDiscovery: ptr.Bool(true),
 							},
 						},
 					},
@@ -10663,8 +11909,9 @@ func TestCheckResponseSnapshot_SynchronizeGatewayTargets(t *testing.T) {
 								CustomParameters: map[string]string{
 									"key0": "__Value__",
 								},
-								GrantType:        types.OAuthGrantType("CLIENT_CREDENTIALS"),
-								DefaultReturnUrl: ptr.String("__DefaultReturnUrl__"),
+								GrantType:            types.OAuthGrantType("CLIENT_CREDENTIALS"),
+								DefaultReturnUrl:     ptr.String("__DefaultReturnUrl__"),
+								EnableScopeDiscovery: ptr.Bool(true),
 							},
 						},
 					},
@@ -10708,6 +11955,20 @@ func TestCheckResponseSnapshot_SynchronizeGatewayTargets(t *testing.T) {
 					},
 				},
 				ProtocolType: types.TargetProtocolType("MCP"),
+				CertificateConfigurations: []types.CertificateConfiguration{
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+				},
 			},
 		},
 	}
@@ -10783,6 +12044,40 @@ func TestCheckResponseSnapshot_UntagResource(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_UpdateAgentInsightStore(t *testing.T) {
+	want := &UpdateAgentInsightStoreOutput{
+		AgentInsightStoreArn: ptr.String("__AgentInsightStoreArn__"),
+		AgentInsightStoreId:  ptr.String("__AgentInsightStoreId__"),
+		Status:               types.AgentInsightStoreStatus("ACTIVE"),
+		EnablementStatus:     types.AgentInsightStoreEnablementStatus("ENABLED"),
+		UpdatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		FailureReason:        ptr.String("__FailureReason__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateAgentInsightStore.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateAgentInsightStore(context.Background(), &UpdateAgentInsightStoreInput{
+		ClientToken:         ptr.String("__ClientToken__"),
+		AgentInsightStoreId: ptr.String("__AgentInsightStoreId__"),
+		EnablementStatus:    types.AgentInsightStoreEnablementStatus("ENABLED"),
+		EncryptionConfiguration: &types.AgentInsightStoreEncryptionConfiguration{
+			Mode:      types.AgentInsightStoreEncryptionMode("AWS_OWNED_KMS_KEY"),
+			KmsKeyArn: ptr.String("__KmsKeyArn__"),
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateAgentInsightStore.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_UpdateAgentRuntime(t *testing.T) {
 	want := &UpdateAgentRuntimeOutput{
 		AgentRuntimeArn: ptr.String("__AgentRuntimeArn__"),
@@ -10790,10 +12085,11 @@ func TestCheckResponseSnapshot_UpdateAgentRuntime(t *testing.T) {
 		WorkloadIdentityDetails: &types.WorkloadIdentityDetails{
 			WorkloadIdentityArn: ptr.String("__WorkloadIdentityArn__"),
 		},
-		AgentRuntimeVersion: ptr.String("__AgentRuntimeVersion__"),
-		CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		LastUpdatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		Status:              types.AgentRuntimeStatus("CREATING"),
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
+		AgentRuntimeVersion:         ptr.String("__AgentRuntimeVersion__"),
+		CreatedAt:                   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		LastUpdatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Status:                      types.AgentRuntimeStatus("CREATING"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdateAgentRuntime.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -10889,6 +12185,20 @@ func TestCheckResponseSnapshot_UpdateAgentRuntime(t *testing.T) {
 						},
 					},
 				},
+				CertificateConfigurations: []types.CertificateConfiguration{
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+				},
 				AllowedWorkloadConfiguration: &types.AllowedWorkloadConfiguration{
 					HostingEnvironments: []types.HostingEnvironment{
 						{
@@ -10913,10 +12223,24 @@ func TestCheckResponseSnapshot_UpdateAgentRuntime(t *testing.T) {
 		},
 		ProtocolConfiguration: &types.ProtocolConfiguration{
 			ServerProtocol: types.ServerProtocol("MCP"),
+			Port:           ptr.Int32(1),
+			Path:           ptr.String("__Path__"),
 		},
 		LifecycleConfiguration: &types.LifecycleConfiguration{
 			IdleRuntimeSessionTimeout: ptr.Int32(1),
 			MaxLifetime:               ptr.Int32(1),
+		},
+		HooksConfiguration: &types.RuntimeHooksConfiguration{
+			Build: &types.BuildLifecycleHooks{
+				Warmup: &types.LifecycleHook{
+					Action: &types.LifecycleHookActionMemberHttpPost{
+						Value: types.HttpPostLifecycleHookAction{
+							Path: ptr.String("__Path__"),
+							Port: ptr.Int32(1),
+						},
+					},
+				},
+			},
 		},
 		MetadataConfiguration: &types.RuntimeMetadataConfiguration{
 			RequireMMDSV2: ptr.Bool(true),
@@ -10938,9 +12262,39 @@ func TestCheckResponseSnapshot_UpdateAgentRuntime(t *testing.T) {
 		},
 		CapacityProviderConfiguration: &types.CapacityProviderConfiguration{
 			CapacityProviderArn: ptr.String("__CapacityProviderArn__"),
+			OperatingSystemConfiguration: &types.OperatingSystemConfigurationMemberLinux{
+				Value: types.LinuxOperatingSystemConfiguration{
+					PrivilegeMode: types.PrivilegeMode("STANDARD"),
+				},
+			},
 		},
 		PlatformVersion: ptr.String("__PlatformVersion__"),
-		ClientToken:     ptr.String("__ClientToken__"),
+		AllowedPorts: []types.AllowedPort{
+			&types.AllowedPortMemberPort{
+				Value: 1,
+			},
+			&types.AllowedPortMemberPort{
+				Value: 1,
+			},
+		},
+		ResourceConfigurations: []types.ResourceConfiguration{
+			{
+				MinimumMemoryInMiB: ptr.Int32(1),
+			},
+			{
+				MinimumMemoryInMiB: ptr.Int32(1),
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+		CpuConfigurations: []types.CpuConfiguration{
+			{
+				Architecture: types.AgentRuntimeArchitecture("ARM64"),
+			},
+			{
+				Architecture: types.AgentRuntimeArchitecture("ARM64"),
+			},
+		},
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -11311,6 +12665,7 @@ func TestCheckResponseSnapshot_UpdateGateway(t *testing.T) {
 					EnableResponseStreaming: ptr.Bool(true),
 				},
 				DisableMcpListToolsPagination: ptr.Bool(true),
+				ListingFailureMode:            types.ListingFailureMode("FAIL_FAST"),
 			},
 		},
 		AuthorizerType: types.AuthorizerType("CUSTOM_JWT"),
@@ -11377,6 +12732,20 @@ func TestCheckResponseSnapshot_UpdateGateway(t *testing.T) {
 						},
 					},
 				},
+				CertificateConfigurations: []types.CertificateConfiguration{
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+				},
 				AllowedWorkloadConfiguration: &types.AllowedWorkloadConfiguration{
 					HostingEnvironments: []types.HostingEnvironment{
 						{
@@ -11423,6 +12792,10 @@ func TestCheckResponseSnapshot_UpdateGateway(t *testing.T) {
 						},
 					},
 				},
+				ResponseInterceptionMode: types.ResponseInterceptionMode("BUFFERED"),
+				ResponseStreamingConfiguration: &types.ResponseStreamingConfiguration{
+					MaxEventsPerInvocation: ptr.Int32(1),
+				},
 			},
 			{
 				Interceptor: &types.InterceptorConfigurationMemberLambda{
@@ -11447,6 +12820,10 @@ func TestCheckResponseSnapshot_UpdateGateway(t *testing.T) {
 						},
 					},
 				},
+				ResponseInterceptionMode: types.ResponseInterceptionMode("BUFFERED"),
+				ResponseStreamingConfiguration: &types.ResponseStreamingConfiguration{
+					MaxEventsPerInvocation: ptr.Int32(1),
+				},
 			},
 		},
 		PolicyEngineConfiguration: &types.GatewayPolicyEngineConfiguration{
@@ -11461,6 +12838,14 @@ func TestCheckResponseSnapshot_UpdateGateway(t *testing.T) {
 		WafConfiguration: &types.WafConfiguration{
 			FailureMode: types.WafFailureMode("FAIL_CLOSE"),
 		},
+		DomainOverride: &types.DomainOverride{
+			DefaultDomain: ptr.String("__DefaultDomain__"),
+			AlternateDomains: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdateGateway.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -11491,6 +12876,7 @@ func TestCheckResponseSnapshot_UpdateGateway(t *testing.T) {
 					EnableResponseStreaming: ptr.Bool(true),
 				},
 				DisableMcpListToolsPagination: ptr.Bool(true),
+				ListingFailureMode:            types.ListingFailureMode("FAIL_FAST"),
 			},
 		},
 		AuthorizerType: types.AuthorizerType("CUSTOM_JWT"),
@@ -11557,6 +12943,20 @@ func TestCheckResponseSnapshot_UpdateGateway(t *testing.T) {
 						},
 					},
 				},
+				CertificateConfigurations: []types.CertificateConfiguration{
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+				},
 				AllowedWorkloadConfiguration: &types.AllowedWorkloadConfiguration{
 					HostingEnvironments: []types.HostingEnvironment{
 						{
@@ -11603,6 +13003,10 @@ func TestCheckResponseSnapshot_UpdateGateway(t *testing.T) {
 						},
 					},
 				},
+				ResponseInterceptionMode: types.ResponseInterceptionMode("BUFFERED"),
+				ResponseStreamingConfiguration: &types.ResponseStreamingConfiguration{
+					MaxEventsPerInvocation: ptr.Int32(1),
+				},
 			},
 			{
 				Interceptor: &types.InterceptorConfigurationMemberLambda{
@@ -11627,6 +13031,10 @@ func TestCheckResponseSnapshot_UpdateGateway(t *testing.T) {
 						},
 					},
 				},
+				ResponseInterceptionMode: types.ResponseInterceptionMode("BUFFERED"),
+				ResponseStreamingConfiguration: &types.ResponseStreamingConfiguration{
+					MaxEventsPerInvocation: ptr.Int32(1),
+				},
 			},
 		},
 		PolicyEngineConfiguration: &types.GatewayPolicyEngineConfiguration{
@@ -11637,6 +13045,14 @@ func TestCheckResponseSnapshot_UpdateGateway(t *testing.T) {
 		WafConfiguration: &types.WafConfiguration{
 			FailureMode: types.WafFailureMode("FAIL_CLOSE"),
 		},
+		DomainOverride: &types.DomainOverride{
+			DefaultDomain: ptr.String("__DefaultDomain__"),
+			AlternateDomains: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -12007,8 +13423,9 @@ func TestCheckResponseSnapshot_UpdateGatewayTarget(t *testing.T) {
 						CustomParameters: map[string]string{
 							"key0": "__Value__",
 						},
-						GrantType:        types.OAuthGrantType("CLIENT_CREDENTIALS"),
-						DefaultReturnUrl: ptr.String("__DefaultReturnUrl__"),
+						GrantType:            types.OAuthGrantType("CLIENT_CREDENTIALS"),
+						DefaultReturnUrl:     ptr.String("__DefaultReturnUrl__"),
+						EnableScopeDiscovery: ptr.Bool(true),
 					},
 				},
 			},
@@ -12024,8 +13441,9 @@ func TestCheckResponseSnapshot_UpdateGatewayTarget(t *testing.T) {
 						CustomParameters: map[string]string{
 							"key0": "__Value__",
 						},
-						GrantType:        types.OAuthGrantType("CLIENT_CREDENTIALS"),
-						DefaultReturnUrl: ptr.String("__DefaultReturnUrl__"),
+						GrantType:            types.OAuthGrantType("CLIENT_CREDENTIALS"),
+						DefaultReturnUrl:     ptr.String("__DefaultReturnUrl__"),
+						EnableScopeDiscovery: ptr.Bool(true),
 					},
 				},
 			},
@@ -12069,6 +13487,20 @@ func TestCheckResponseSnapshot_UpdateGatewayTarget(t *testing.T) {
 			},
 		},
 		ProtocolType: types.TargetProtocolType("MCP"),
+		CertificateConfigurations: []types.CertificateConfiguration{
+			&types.CertificateConfigurationMemberS3{
+				Value: types.S3CertificateConfiguration{
+					Uri:                  ptr.String("__Uri__"),
+					BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+				},
+			},
+			&types.CertificateConfigurationMemberS3{
+				Value: types.S3CertificateConfiguration{
+					Uri:                  ptr.String("__Uri__"),
+					BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+				},
+			},
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdateGatewayTarget.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -12106,8 +13538,9 @@ func TestCheckResponseSnapshot_UpdateGatewayTarget(t *testing.T) {
 						CustomParameters: map[string]string{
 							"key0": "__Value__",
 						},
-						GrantType:        types.OAuthGrantType("CLIENT_CREDENTIALS"),
-						DefaultReturnUrl: ptr.String("__DefaultReturnUrl__"),
+						GrantType:            types.OAuthGrantType("CLIENT_CREDENTIALS"),
+						DefaultReturnUrl:     ptr.String("__DefaultReturnUrl__"),
+						EnableScopeDiscovery: ptr.Bool(true),
 					},
 				},
 			},
@@ -12123,8 +13556,9 @@ func TestCheckResponseSnapshot_UpdateGatewayTarget(t *testing.T) {
 						CustomParameters: map[string]string{
 							"key0": "__Value__",
 						},
-						GrantType:        types.OAuthGrantType("CLIENT_CREDENTIALS"),
-						DefaultReturnUrl: ptr.String("__DefaultReturnUrl__"),
+						GrantType:            types.OAuthGrantType("CLIENT_CREDENTIALS"),
+						DefaultReturnUrl:     ptr.String("__DefaultReturnUrl__"),
+						EnableScopeDiscovery: ptr.Bool(true),
 					},
 				},
 			},
@@ -12146,6 +13580,20 @@ func TestCheckResponseSnapshot_UpdateGatewayTarget(t *testing.T) {
 		PrivateEndpoint: &types.PrivateEndpointMemberSelfManagedLatticeResource{
 			Value: &types.SelfManagedLatticeResourceMemberResourceConfigurationIdentifier{
 				Value: "__SelfManagedLatticeResourceMemberResourceConfigurationIdentifier__",
+			},
+		},
+		CertificateConfigurations: []types.CertificateConfiguration{
+			&types.CertificateConfigurationMemberS3{
+				Value: types.S3CertificateConfiguration{
+					Uri:                  ptr.String("__Uri__"),
+					BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+				},
+			},
+			&types.CertificateConfigurationMemberS3{
+				Value: types.S3CertificateConfiguration{
+					Uri:                  ptr.String("__Uri__"),
+					BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+				},
 			},
 		},
 	})
@@ -12196,6 +13644,12 @@ func TestCheckResponseSnapshot_UpdateHarness(t *testing.T) {
 							Headers: map[string]string{
 								"key0": "__Value__",
 							},
+							OutboundAuth: &types.HarnessRemoteMcpOutboundAuthMemberAwsIam{
+								Value: types.IamCredentialProvider{
+									Service: ptr.String("__Service__"),
+									Region:  ptr.String("__Region__"),
+								},
+							},
 						},
 					},
 				},
@@ -12207,6 +13661,12 @@ func TestCheckResponseSnapshot_UpdateHarness(t *testing.T) {
 							Url: ptr.String("__Url__"),
 							Headers: map[string]string{
 								"key0": "__Value__",
+							},
+							OutboundAuth: &types.HarnessRemoteMcpOutboundAuthMemberAwsIam{
+								Value: types.IamCredentialProvider{
+									Service: ptr.String("__Service__"),
+									Region:  ptr.String("__Region__"),
+								},
 							},
 						},
 					},
@@ -12337,6 +13797,20 @@ func TestCheckResponseSnapshot_UpdateHarness(t *testing.T) {
 								Value: &types.SelfManagedLatticeResourceMemberResourceConfigurationIdentifier{
 									Value: "__SelfManagedLatticeResourceMemberResourceConfigurationIdentifier__",
 								},
+							},
+						},
+					},
+					CertificateConfigurations: []types.CertificateConfiguration{
+						&types.CertificateConfigurationMemberS3{
+							Value: types.S3CertificateConfiguration{
+								Uri:                  ptr.String("__Uri__"),
+								BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+							},
+						},
+						&types.CertificateConfigurationMemberS3{
+							Value: types.S3CertificateConfiguration{
+								Uri:                  ptr.String("__Uri__"),
+								BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
 							},
 						},
 					},
@@ -12522,6 +13996,20 @@ func TestCheckResponseSnapshot_UpdateHarness(t *testing.T) {
 							},
 						},
 					},
+					CertificateConfigurations: []types.CertificateConfiguration{
+						&types.CertificateConfigurationMemberS3{
+							Value: types.S3CertificateConfiguration{
+								Uri:                  ptr.String("__Uri__"),
+								BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+							},
+						},
+						&types.CertificateConfigurationMemberS3{
+							Value: types.S3CertificateConfiguration{
+								Uri:                  ptr.String("__Uri__"),
+								BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+							},
+						},
+					},
 					AllowedWorkloadConfiguration: &types.AllowedWorkloadConfiguration{
 						HostingEnvironments: []types.HostingEnvironment{
 							{
@@ -12567,6 +14055,12 @@ func TestCheckResponseSnapshot_UpdateHarness(t *testing.T) {
 						Headers: map[string]string{
 							"key0": "__Value__",
 						},
+						OutboundAuth: &types.HarnessRemoteMcpOutboundAuthMemberAwsIam{
+							Value: types.IamCredentialProvider{
+								Service: ptr.String("__Service__"),
+								Region:  ptr.String("__Region__"),
+							},
+						},
 					},
 				},
 			},
@@ -12578,6 +14072,12 @@ func TestCheckResponseSnapshot_UpdateHarness(t *testing.T) {
 						Url: ptr.String("__Url__"),
 						Headers: map[string]string{
 							"key0": "__Value__",
+						},
+						OutboundAuth: &types.HarnessRemoteMcpOutboundAuthMemberAwsIam{
+							Value: types.IamCredentialProvider{
+								Service: ptr.String("__Service__"),
+								Region:  ptr.String("__Region__"),
+							},
 						},
 					},
 				},
@@ -12821,6 +14321,7 @@ func TestCheckResponseSnapshot_UpdateMemory(t *testing.T) {
 							},
 						},
 					},
+					RecordExpiryDurationDays: ptr.Int32(1),
 				},
 				{
 					StrategyId:  ptr.String("__StrategyId__"),
@@ -12932,6 +14433,7 @@ func TestCheckResponseSnapshot_UpdateMemory(t *testing.T) {
 							},
 						},
 					},
+					RecordExpiryDurationDays: ptr.Int32(1),
 				},
 			},
 			IndexedKeys: []types.IndexedKey{
@@ -13073,6 +14575,9 @@ func TestCheckResponseSnapshot_UpdateMemory(t *testing.T) {
 								},
 							},
 						},
+						RecordExpirySpecification: &types.RecordExpirySpecificationMemberRecordExpiryDurationDays{
+							Value: 1,
+						},
 					},
 				},
 				&types.MemoryStrategyInputMemberSemanticMemoryStrategy{
@@ -13128,6 +14633,9 @@ func TestCheckResponseSnapshot_UpdateMemory(t *testing.T) {
 									},
 								},
 							},
+						},
+						RecordExpirySpecification: &types.RecordExpirySpecificationMemberRecordExpiryDurationDays{
+							Value: 1,
 						},
 					},
 				},
@@ -13239,6 +14747,9 @@ func TestCheckResponseSnapshot_UpdateMemory(t *testing.T) {
 							},
 						},
 					},
+					RecordExpirySpecification: &types.RecordExpirySpecificationMemberRecordExpiryDurationDays{
+						Value: 1,
+					},
 				},
 				{
 					MemoryStrategyId: ptr.String("__MemoryStrategyId__"),
@@ -13339,6 +14850,9 @@ func TestCheckResponseSnapshot_UpdateMemory(t *testing.T) {
 								},
 							},
 						},
+					},
+					RecordExpirySpecification: &types.RecordExpirySpecificationMemberRecordExpiryDurationDays{
+						Value: 1,
 					},
 				},
 			},
@@ -13452,6 +14966,12 @@ func TestCheckResponseSnapshot_UpdateOauth2CredentialProvider(t *testing.T) {
 							"__Member__",
 						},
 					},
+					OnBehalfOfAuthenticationConfig: &types.OnBehalfOfAuthenticationConfig{
+						ClientAuthenticationMethod: types.OnBehalfOfClientAuthenticationMethod("NO_CLIENT"),
+					},
+				},
+				TokenRefreshConfig: &types.TokenRefreshConfigType{
+					RefreshBeforeExpirySeconds: ptr.Int32(1),
 				},
 				ClientAuthenticationMethod: types.ClientAuthenticationMethodType("CLIENT_SECRET_BASIC"),
 				PrivateEndpoint: &types.PrivateEndpointMemberSelfManagedLatticeResource{
@@ -13474,6 +14994,20 @@ func TestCheckResponseSnapshot_UpdateOauth2CredentialProvider(t *testing.T) {
 							Value: &types.SelfManagedLatticeResourceMemberResourceConfigurationIdentifier{
 								Value: "__SelfManagedLatticeResourceMemberResourceConfigurationIdentifier__",
 							},
+						},
+					},
+				},
+				CertificateConfigurations: []types.CertificateConfiguration{
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
 						},
 					},
 				},
@@ -13529,6 +15063,12 @@ func TestCheckResponseSnapshot_UpdateOauth2CredentialProvider(t *testing.T) {
 							"__Member__",
 						},
 					},
+					OnBehalfOfAuthenticationConfig: &types.OnBehalfOfAuthenticationConfig{
+						ClientAuthenticationMethod: types.OnBehalfOfClientAuthenticationMethod("NO_CLIENT"),
+					},
+				},
+				TokenRefreshConfig: &types.TokenRefreshConfigType{
+					RefreshBeforeExpirySeconds: ptr.Int32(1),
 				},
 				ClientAuthenticationMethod: types.ClientAuthenticationMethodType("CLIENT_SECRET_BASIC"),
 				PrivateKeyJwtConfig: &types.PrivateKeyJwtConfig{
@@ -13565,6 +15105,20 @@ func TestCheckResponseSnapshot_UpdateOauth2CredentialProvider(t *testing.T) {
 							Value: &types.SelfManagedLatticeResourceMemberResourceConfigurationIdentifier{
 								Value: "__SelfManagedLatticeResourceMemberResourceConfigurationIdentifier__",
 							},
+						},
+					},
+				},
+				CertificateConfigurations: []types.CertificateConfiguration{
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
 						},
 					},
 				},
@@ -13886,6 +15440,20 @@ func TestCheckResponseSnapshot_UpdatePaymentManager(t *testing.T) {
 						},
 					},
 				},
+				CertificateConfigurations: []types.CertificateConfiguration{
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+				},
 				AllowedWorkloadConfiguration: &types.AllowedWorkloadConfiguration{
 					HostingEnvironments: []types.HostingEnvironment{
 						{
@@ -13979,6 +15547,108 @@ func TestCheckResponseSnapshot_UpdatePolicyEngine(t *testing.T) {
 			"__Member__",
 			"__Member__",
 		},
+		PolicyInformationProviderConfiguration: map[string]types.PolicyInformationProviderConfiguration{
+			"key0": {
+				CredentialProvider: &types.PolicyInformationProviderCredentialProviderMemberApiKey{
+					Value: types.PolicyInformationProviderApiKeyCredentialProvider{
+						Arn: ptr.String("__Arn__"),
+					},
+				},
+				Url: ptr.String("__Url__"),
+				Settings: map[string]document.Interface{
+					"key0": document.NewLazyDocument("__Document__"),
+				},
+				ProviderCapabilities: map[string]types.PolicyInformationProviderCapability{
+					"key0": {
+						ArgumentTypes: []types.PolicyInformationProviderParameterType{
+							{
+								ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+								Items:         nil,
+								Fields: map[string]types.PolicyInformationProviderParameterType{
+									"key0": {},
+								},
+								Required: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							{
+								ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+								Items:         nil,
+								Fields: map[string]types.PolicyInformationProviderParameterType{
+									"key0": {},
+								},
+								Required: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+						},
+						OutputType: &types.PolicyInformationProviderParameterType{
+							ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+							Items:         nil,
+							Fields: map[string]types.PolicyInformationProviderParameterType{
+								"key0": {},
+							},
+							Required: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						AvailableMethods: map[string]types.PolicyInformationProviderMethod{
+							"key0": {
+								InputType: &types.PolicyInformationProviderParameterType{
+									ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+									Items:         nil,
+									Fields: map[string]types.PolicyInformationProviderParameterType{
+										"key0": {},
+									},
+									Required: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								ArgumentTypes: []types.PolicyInformationProviderParameterType{
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+								},
+								OutputType: &types.PolicyInformationProviderParameterType{
+									ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+									Items:         nil,
+									Fields: map[string]types.PolicyInformationProviderParameterType{
+										"key0": {},
+									},
+									Required: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdatePolicyEngine.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -13992,6 +15662,20 @@ func TestCheckResponseSnapshot_UpdatePolicyEngine(t *testing.T) {
 		PolicyEngineId: ptr.String("__PolicyEngineId__"),
 		Description: &types.UpdatedDescription{
 			OptionalValue: ptr.String("__OptionalValue__"),
+		},
+		PolicyInformationProviderConfiguration: map[string]types.UpdatedPolicyInformationProviderConfiguration{
+			"key0": {
+				ProviderConfiguration: &types.UpdatePolicyInformationProviderConfiguration{
+					CredentialProvider: &types.PolicyInformationProviderCredentialProviderMemberApiKey{
+						Value: types.PolicyInformationProviderApiKeyCredentialProvider{
+							Arn: ptr.String("__Arn__"),
+						},
+					},
+					Url: &types.UpdatedPolicyInformationProviderUrl{
+						OptionalValue: ptr.String("__OptionalValue__"),
+					},
+				},
+			},
 		},
 	})
 	if err != nil {
@@ -14069,6 +15753,20 @@ func TestCheckResponseSnapshot_UpdateRegistry(t *testing.T) {
 							Value: &types.SelfManagedLatticeResourceMemberResourceConfigurationIdentifier{
 								Value: "__SelfManagedLatticeResourceMemberResourceConfigurationIdentifier__",
 							},
+						},
+					},
+				},
+				CertificateConfigurations: []types.CertificateConfiguration{
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						},
+					},
+					&types.CertificateConfigurationMemberS3{
+						Value: types.S3CertificateConfiguration{
+							Uri:                  ptr.String("__Uri__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
 						},
 					},
 				},
@@ -14171,6 +15869,20 @@ func TestCheckResponseSnapshot_UpdateRegistry(t *testing.T) {
 								Value: &types.SelfManagedLatticeResourceMemberResourceConfigurationIdentifier{
 									Value: "__SelfManagedLatticeResourceMemberResourceConfigurationIdentifier__",
 								},
+							},
+						},
+					},
+					CertificateConfigurations: []types.CertificateConfiguration{
+						&types.CertificateConfigurationMemberS3{
+							Value: types.S3CertificateConfiguration{
+								Uri:                  ptr.String("__Uri__"),
+								BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+							},
+						},
+						&types.CertificateConfigurationMemberS3{
+							Value: types.S3CertificateConfiguration{
+								Uri:                  ptr.String("__Uri__"),
+								BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
 							},
 						},
 					},
@@ -14842,6 +16554,9 @@ func TestCheckResponseSnapshot_Error_RetryableConflictException(t *testing.T) {
 						PropagatedTags: map[string]string{
 							"key0": "__Value__",
 						},
+						CpuOptions: &types.CpuOptions{
+							NestedVirtualization: types.NestedVirtualization("ENABLED"),
+						},
 					},
 				},
 				VpcConfiguration: &types.VpcConfiguration{
@@ -14981,6 +16696,9 @@ func TestCheckResponseSnapshot_Error_ServiceException(t *testing.T) {
 							},
 						},
 					},
+					RecordExpirySpecification: &types.RecordExpirySpecificationMemberRecordExpiryDurationDays{
+						Value: 1,
+					},
 				},
 			},
 			&types.MemoryStrategyInputMemberSemanticMemoryStrategy{
@@ -15036,6 +16754,9 @@ func TestCheckResponseSnapshot_Error_ServiceException(t *testing.T) {
 								},
 							},
 						},
+					},
+					RecordExpirySpecification: &types.RecordExpirySpecificationMemberRecordExpiryDurationDays{
+						Value: 1,
 					},
 				},
 			},
@@ -15278,6 +16999,9 @@ func TestCheckResponseSnapshot_Error_ThrottledException(t *testing.T) {
 							},
 						},
 					},
+					RecordExpirySpecification: &types.RecordExpirySpecificationMemberRecordExpiryDurationDays{
+						Value: 1,
+					},
 				},
 			},
 			&types.MemoryStrategyInputMemberSemanticMemoryStrategy{
@@ -15333,6 +17057,9 @@ func TestCheckResponseSnapshot_Error_ThrottledException(t *testing.T) {
 								},
 							},
 						},
+					},
+					RecordExpirySpecification: &types.RecordExpirySpecificationMemberRecordExpiryDurationDays{
+						Value: 1,
 					},
 				},
 			},

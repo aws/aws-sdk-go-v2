@@ -18,6 +18,10 @@ import (
 // to verify a DUPKT, CMAC, HMAC or EMV MAC by setting generation attributes and
 // algorithm to the associated values.
 //
+// To verify a MAC using DK (ZKA) session key derivation, you must already have a
+// DK (ZKA) key in your account with KeyUsage set to TR31_11_ZKA_MASTER_KEY ,
+// KeyAlgorithm set to TDES_2KEY , and KeyModesOfUse set to DeriveKey .
+//
 // For information about valid keys for this operation, see [Understanding key attributes] and [Key types for specific data operations] in the Amazon
 // Web Services Payment Cryptography User Guide.
 //
@@ -70,7 +74,31 @@ type VerifyMacInput struct {
 	// This member is required.
 	VerificationAttributes types.MacAttributes
 
-	// The length of the MAC.
+	// The length of the MAC. The unit and valid values depend on the MAC algorithm:
+	//
+	//   - ISO9797_ALGORITHM1 , ISO9797_ALGORITHM3 , and CMAC with a TDES key: 8 or 16
+	//   hexadecimal characters.
+	//
+	//   - CMAC with an AES key: 8, 16, or 32 hexadecimal characters.
+	//
+	//   - AS2805_4_1 : 8 hexadecimal characters.
+	//
+	//   - DukptCmac , DukptIso9797Algorithm1 , and DukptIso9797Algorithm3 :
+	//
+	//   - TDES working key: 8 or 16 hexadecimal characters.
+	//
+	//   - AES working key: 8, 16, or 32 hexadecimal characters.
+	//
+	//   - EmvMac : 4 or 8 bytes.
+	//
+	//   - ZkaVerify : 8 or 16 hexadecimal characters.
+	//
+	//   - HMAC: this value is currently ignored. Mac must be the full output of the
+	//   hash algorithm: 56, 64, 96, or 128 hexadecimal characters for SHA-224, SHA-256,
+	//   SHA-384, or SHA-512.
+	//
+	// For ISO9797_ALGORITHM1 , ISO9797_ALGORITHM3 , CMAC , and ZkaVerify , the number
+	// of hexadecimal characters in Mac must equal this value.
 	MacLength *int32
 
 	noSmithyDocumentSerde
@@ -95,7 +123,9 @@ func (v *VerifyMacInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.MessageData != nil {
 		s.WriteString(schemas.VerifyMacInput_MessageData, *v.MessageData)
 	}
-	serializeMacAttributes(s, schemas.VerifyMacInput_VerificationAttributes, v.VerificationAttributes)
+	if v.VerificationAttributes != nil {
+		serializeMacAttributes(s, schemas.VerifyMacInput_VerificationAttributes, v.VerificationAttributes)
+	}
 }
 
 type VerifyMacOutput struct {

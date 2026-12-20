@@ -24,6 +24,9 @@ import (
 //   - Retrieve a list of all computes in a specific fleet location. Specify a
 //     fleet ID and location.
 //
+//   - Retrieve a list of managed container fleets based on compute status.
+//     Specify a fleet ID, status, and (optionally) location.
+//
 // # Results
 //
 // If successful, this operation returns information on a set of computes.
@@ -36,6 +39,10 @@ import (
 //     compute names and details from when the compute was registered with
 //     RegisterCompute . This includes GameLiftServiceSdkEndpoint or
 //     GameLiftAgentEndpoint .
+//
+//   - For a managed container fleet, this operation returns information about the
+//     fleet's container groups and the instances they're running on. Compute names
+//     refer to game server container groups, which can include multiple containers.
 func (c *Client) ListCompute(ctx context.Context, params *ListComputeInput, optFns ...func(*Options)) (*ListComputeOutput, error) {
 	if params == nil {
 		params = &ListComputeInput{}
@@ -140,7 +147,9 @@ func (v *ListComputeOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ListComputeOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeComputeList(s, schemas.ListComputeOutput_ComputeList, v.ComputeList)
+	if v.ComputeList != nil {
+		serializeComputeList(s, schemas.ListComputeOutput_ComputeList, v.ComputeList)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListComputeOutput_NextToken, *v.NextToken)
 	}

@@ -51,18 +51,24 @@ func (v *AgentDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AgentDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAgentCpuCoresList(s, schemas.AgentDetails_agentCpuCores, v.AgentCpuCores)
+	if v.AgentCpuCores != nil {
+		serializeAgentCpuCoresList(s, schemas.AgentDetails_agentCpuCores, v.AgentCpuCores)
+	}
 	if v.AgentVersion != nil {
 		s.WriteString(schemas.AgentDetails_agentVersion, *v.AgentVersion)
 	}
-	serializeComponentVersionList(s, schemas.AgentDetails_componentVersions, v.ComponentVersions)
+	if v.ComponentVersions != nil {
+		serializeComponentVersionList(s, schemas.AgentDetails_componentVersions, v.ComponentVersions)
+	}
 	if v.InstanceId != nil {
 		s.WriteString(schemas.AgentDetails_instanceId, *v.InstanceId)
 	}
 	if v.InstanceType != nil {
 		s.WriteString(schemas.AgentDetails_instanceType, *v.InstanceType)
 	}
-	serializeAgentCpuCoresList(s, schemas.AgentDetails_reservedCpuCores, v.ReservedCpuCores)
+	if v.ReservedCpuCores != nil {
+		serializeAgentCpuCoresList(s, schemas.AgentDetails_reservedCpuCores, v.ReservedCpuCores)
+	}
 }
 func (v *AgentDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AgentDetails, func(s *smithy.Schema) error {
@@ -108,7 +114,9 @@ func (v *AggregateStatus) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AggregateStatus) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSignatureMap(s, schemas.AggregateStatus_signatureMap, v.SignatureMap)
+	if v.SignatureMap != nil {
+		serializeSignatureMap(s, schemas.AggregateStatus_signatureMap, v.SignatureMap)
+	}
 	if v.Status != "" {
 		s.WriteString(schemas.AggregateStatus_status, string(v.Status))
 	}
@@ -504,7 +512,9 @@ func (v *AzElEphemeris) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AzElEphemeris) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAzElSegmentsData(s, schemas.AzElEphemeris_data, v.Data)
+	if v.Data != nil {
+		serializeAzElSegmentsData(s, schemas.AzElEphemeris_data, v.Data)
+	}
 	if v.GroundStation != nil {
 		s.WriteString(schemas.AzElEphemeris_groundStation, *v.GroundStation)
 	}
@@ -633,7 +643,9 @@ func (v *AzElSegment) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AzElSegment) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeTimeAzElList(s, schemas.AzElSegment_azElList, v.AzElList)
+	if v.AzElList != nil {
+		serializeTimeAzElList(s, schemas.AzElSegment_azElList, v.AzElList)
+	}
 	if v.ReferenceEpoch != nil {
 		s.WriteTime(schemas.AzElSegment_referenceEpoch, *v.ReferenceEpoch)
 	}
@@ -692,7 +704,9 @@ func (v *AzElSegments) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AngleUnit != "" {
 		s.WriteString(schemas.AzElSegments_angleUnit, string(v.AngleUnit))
 	}
-	serializeAzElSegmentList(s, schemas.AzElSegments_azElSegmentList, v.AzElSegmentList)
+	if v.AzElSegmentList != nil {
+		serializeAzElSegmentList(s, schemas.AzElSegments_azElSegmentList, v.AzElSegmentList)
+	}
 }
 func (v *AzElSegments) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AzElSegments, func(s *smithy.Schema) error {
@@ -885,7 +899,9 @@ func (v *ComponentVersion) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ComponentType != nil {
 		s.WriteString(schemas.ComponentVersion_componentType, *v.ComponentType)
 	}
-	serializeVersionStringList(s, schemas.ComponentVersion_versions, v.Versions)
+	if v.Versions != nil {
+		serializeVersionStringList(s, schemas.ComponentVersion_versions, v.Versions)
+	}
 }
 func (v *ComponentVersion) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ComponentVersion, func(s *smithy.Schema) error {
@@ -1349,7 +1365,9 @@ func (v *ContactData) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.StartTime != nil {
 		s.WriteTime(schemas.ContactData_startTime, *v.StartTime)
 	}
-	serializeTagsMap(s, schemas.ContactData_tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagsMap(s, schemas.ContactData_tags, v.Tags)
+	}
 	if v.Version != nil {
 		s.WriteStruct(schemas.ContactData_version)
 		v.Version.SerializeMembers(s)
@@ -1500,7 +1518,9 @@ func (v *ContactVersion) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Created != nil {
 		s.WriteTime(schemas.ContactVersion_created, *v.Created)
 	}
-	serializeVersionFailureReasonCodes(s, schemas.ContactVersion_failureCodes, v.FailureCodes)
+	if v.FailureCodes != nil {
+		serializeVersionFailureReasonCodes(s, schemas.ContactVersion_failureCodes, v.FailureCodes)
+	}
 	if v.FailureMessage != nil {
 		s.WriteString(schemas.ContactVersion_failureMessage, *v.FailureMessage)
 	}
@@ -1599,6 +1619,9 @@ func (v *CreateEndpointDetailsMemberUplinkAwsGroundStationAgentEndpoint) Deseria
 // Information about a dataflow edge used in a contact.
 type DataflowDetail struct {
 
+	// The UUID of the dataflow.
+	DataflowId *string
+
 	// Dataflow details for the destination side.
 	Destination *Destination
 
@@ -1618,6 +1641,9 @@ func (v *DataflowDetail) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DataflowDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DataflowId != nil {
+		s.WriteString(schemas.DataflowDetail_dataflowId, *v.DataflowId)
+	}
 	if v.Destination != nil {
 		s.WriteStruct(schemas.DataflowDetail_destination)
 		v.Destination.SerializeMembers(s)
@@ -1635,6 +1661,9 @@ func (v *DataflowDetail) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *DataflowDetail) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DataflowDetail, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.DataflowDetail_dataflowId:
+			v.DataflowId = new(string)
+			return d.ReadString(schemas.DataflowDetail_dataflowId, v.DataflowId)
 		case schemas.DataflowDetail_destination:
 			v.Destination = &Destination{}
 			return v.Destination.Deserialize(d)
@@ -1887,7 +1916,9 @@ func (v *Destination) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Destination) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeConfigDetails(s, schemas.Destination_configDetails, v.ConfigDetails)
+	if v.ConfigDetails != nil {
+		serializeConfigDetails(s, schemas.Destination_configDetails, v.ConfigDetails)
+	}
 	if v.ConfigId != nil {
 		s.WriteString(schemas.Destination_configId, *v.ConfigId)
 	}
@@ -1949,9 +1980,15 @@ func (v *DiscoveryData) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DiscoveryData) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCapabilityArnList(s, schemas.DiscoveryData_capabilityArns, v.CapabilityArns)
-	serializeIpAddressList(s, schemas.DiscoveryData_privateIpAddresses, v.PrivateIpAddresses)
-	serializeIpAddressList(s, schemas.DiscoveryData_publicIpAddresses, v.PublicIpAddresses)
+	if v.CapabilityArns != nil {
+		serializeCapabilityArnList(s, schemas.DiscoveryData_capabilityArns, v.CapabilityArns)
+	}
+	if v.PrivateIpAddresses != nil {
+		serializeIpAddressList(s, schemas.DiscoveryData_privateIpAddresses, v.PrivateIpAddresses)
+	}
+	if v.PublicIpAddresses != nil {
+		serializeIpAddressList(s, schemas.DiscoveryData_publicIpAddresses, v.PublicIpAddresses)
+	}
 }
 func (v *DiscoveryData) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DiscoveryData, func(s *smithy.Schema) error {
@@ -1990,7 +2027,9 @@ func (v *DownlinkAwsGroundStationAgentEndpoint) Serialize(s smithy.ShapeSerializ
 }
 
 func (v *DownlinkAwsGroundStationAgentEndpoint) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDownlinkDataflowDetails(s, schemas.DownlinkAwsGroundStationAgentEndpoint_dataflowDetails, v.DataflowDetails)
+	if v.DataflowDetails != nil {
+		serializeDownlinkDataflowDetails(s, schemas.DownlinkAwsGroundStationAgentEndpoint_dataflowDetails, v.DataflowDetails)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.DownlinkAwsGroundStationAgentEndpoint_name, *v.Name)
 	}
@@ -2043,7 +2082,9 @@ func (v *DownlinkAwsGroundStationAgentEndpointDetails) SerializeMembers(s smithy
 	if v.AuditResults != "" {
 		s.WriteString(schemas.DownlinkAwsGroundStationAgentEndpointDetails_auditResults, string(v.AuditResults))
 	}
-	serializeDownlinkDataflowDetails(s, schemas.DownlinkAwsGroundStationAgentEndpointDetails_dataflowDetails, v.DataflowDetails)
+	if v.DataflowDetails != nil {
+		serializeDownlinkDataflowDetails(s, schemas.DownlinkAwsGroundStationAgentEndpointDetails_dataflowDetails, v.DataflowDetails)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.DownlinkAwsGroundStationAgentEndpointDetails_name, *v.Name)
 	}
@@ -2132,7 +2173,7 @@ type DownlinkDataflowDetails interface {
 	isDownlinkDataflowDetails()
 }
 
-// Downlink connection details for customer to Agent and Agent to Ground Station
+// Downlink connection details for Ground Station to Agent and Agent to customer
 type DownlinkDataflowDetailsMemberAgentConnectionDetails struct {
 	Value DownlinkConnectionDetails
 
@@ -2297,7 +2338,9 @@ func (v *EndpointDetails) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Endpoint.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeCapabilityHealthReasonList(s, schemas.EndpointDetails_healthReasons, v.HealthReasons)
+	if v.HealthReasons != nil {
+		serializeCapabilityHealthReasonList(s, schemas.EndpointDetails_healthReasons, v.HealthReasons)
+	}
 	if v.HealthStatus != "" {
 		s.WriteString(schemas.EndpointDetails_healthStatus, string(v.HealthStatus))
 	}
@@ -2848,7 +2891,7 @@ func (v *EphemerisTypeDescriptionMemberTle) Deserialize(d smithy.ShapeDeserializ
 	return v.Value.Deserialize(d)
 }
 
-// Object that describes the frequency.
+// Describes the frequency.
 type Frequency struct {
 
 	// Frequency units.
@@ -2856,8 +2899,12 @@ type Frequency struct {
 	// This member is required.
 	Units FrequencyUnits
 
-	// Frequency value. Valid values are between 2200 to 2300 MHz and 7750 to 8400 MHz
-	// for downlink and 2025 to 2120 MHz for uplink.
+	// Specifies the frequency value. Valid values depend on the antenna capabilities
+	// at the ground station used for the contact. For the frequency ranges supported
+	// at public ground stations, see the [AWS Ground Station Site Capabilities]. If you have access to a Dedicated Antenna,
+	// the Dedicated Antenna contract holder can provide this information.
+	//
+	// [AWS Ground Station Site Capabilities]: https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html
 	//
 	// This member is required.
 	Value *float64
@@ -2897,23 +2944,21 @@ func (v *Frequency) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Object that describes the frequency bandwidth.
+// Describes the signal bandwidth.
 type FrequencyBandwidth struct {
 
-	// Frequency bandwidth units.
+	// Signal bandwidth units.
 	//
 	// This member is required.
 	Units BandwidthUnits
 
-	// Frequency bandwidth value. AWS Ground Station currently has the following
-	// bandwidth limitations:
+	// Specifies the signal bandwidth value. Valid values depend on the Config type
+	// and on the antenna capabilities at the ground station used for the contact. For
+	// the bandwidths supported at public ground stations, see the [AWS Ground Station Site Capabilities]. If you have
+	// access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide
+	// this information.
 	//
-	//   - For AntennaDownlinkDemodDecodeconfig , valid values are between 125 kHz to
-	//   650 MHz.
-	//
-	//   - For AntennaDownlinkconfig , valid values are between 10 kHz to 54 MHz.
-	//
-	//   - For AntennaUplinkConfig , valid values are between 10 kHz to 54 MHz.
+	// [AWS Ground Station Site Capabilities]: https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html
 	//
 	// This member is required.
 	Value *float64
@@ -3054,7 +3099,9 @@ func (v *GroundStationReservationListItem) SerializeMembers(s smithy.ShapeSerial
 	if v.GroundStationId != nil {
 		s.WriteString(schemas.GroundStationReservationListItem_groundStationId, *v.GroundStationId)
 	}
-	serializeReservationDetails(s, schemas.GroundStationReservationListItem_reservationDetails, v.ReservationDetails)
+	if v.ReservationDetails != nil {
+		serializeReservationDetails(s, schemas.GroundStationReservationListItem_reservationDetails, v.ReservationDetails)
+	}
 	if v.ReservationType != "" {
 		s.WriteString(schemas.GroundStationReservationListItem_reservationType, string(v.ReservationType))
 	}
@@ -3832,7 +3879,9 @@ func (v *SatelliteListItem) SerializeMembers(s smithy.ShapeSerializer) {
 		v.CurrentEphemeris.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeGroundStationIdList(s, schemas.SatelliteListItem_groundStations, v.GroundStations)
+	if v.GroundStations != nil {
+		serializeGroundStationIdList(s, schemas.SatelliteListItem_groundStations, v.GroundStations)
+	}
 	if v.NoradSatelliteID != 0 {
 		s.WriteInt32(schemas.SatelliteListItem_noradSatelliteID, v.NoradSatelliteID)
 	}
@@ -3896,8 +3945,12 @@ func (v *SecurityDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.RoleArn != nil {
 		s.WriteString(schemas.SecurityDetails_roleArn, *v.RoleArn)
 	}
-	serializeSecurityGroupIdList(s, schemas.SecurityDetails_securityGroupIds, v.SecurityGroupIds)
-	serializeSubnetList(s, schemas.SecurityDetails_subnetIds, v.SubnetIds)
+	if v.SecurityGroupIds != nil {
+		serializeSecurityGroupIdList(s, schemas.SecurityDetails_securityGroupIds, v.SecurityGroupIds)
+	}
+	if v.SubnetIds != nil {
+		serializeSubnetList(s, schemas.SecurityDetails_subnetIds, v.SubnetIds)
+	}
 }
 func (v *SecurityDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SecurityDetails, func(s *smithy.Schema) error {
@@ -3984,7 +4037,9 @@ func (v *Source) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Source) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeConfigDetails(s, schemas.Source_configDetails, v.ConfigDetails)
+	if v.ConfigDetails != nil {
+		serializeConfigDetails(s, schemas.Source_configDetails, v.ConfigDetails)
+	}
 	if v.ConfigId != nil {
 		s.WriteString(schemas.Source_configId, *v.ConfigId)
 	}
@@ -4021,21 +4076,26 @@ func (v *Source) Deserialize(d smithy.ShapeDeserializer) error {
 // Object that describes a spectral Config .
 type SpectrumConfig struct {
 
-	// Bandwidth of a spectral Config . AWS Ground Station currently has the following
-	// bandwidth limitations:
+	// Specifies the signal bandwidth of a spectral Config . Valid values depend on the
+	// Config type and on the antenna capabilities at the ground station used for the
+	// contact. For the bandwidths supported at public ground stations, see the [AWS Ground Station Site Capabilities]. If
+	// you have access to a Dedicated Antenna, the Dedicated Antenna contract holder
+	// can provide this information.
 	//
-	//   - For AntennaDownlinkDemodDecodeconfig , valid values are between 125 kHz to
-	//   650 MHz.
+	// For the uplink bandwidth, use the bandwidth field of UplinkSpectrumConfig .
 	//
-	//   - For AntennaDownlinkconfig valid values are between 10 kHz to 54 MHz.
-	//
-	//   - For AntennaUplinkConfig , valid values are between 10 kHz to 54 MHz.
+	// [AWS Ground Station Site Capabilities]: https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html
 	//
 	// This member is required.
 	Bandwidth *FrequencyBandwidth
 
-	// Center frequency of a spectral Config . Valid values are between 2200 to 2300
-	// MHz and 7750 to 8400 MHz for downlink and 2025 to 2120 MHz for uplink.
+	// Specifies the center frequency of a spectral Config . Valid values depend on the
+	// antenna capabilities at the ground station used for the contact. For the
+	// frequency ranges supported at public ground stations, see the [AWS Ground Station Site Capabilities]. If you have
+	// access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide
+	// this information.
+	//
+	// [AWS Ground Station Site Capabilities]: https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html
 	//
 	// This member is required.
 	CenterFrequency *Frequency
@@ -4112,7 +4172,9 @@ func (v *TelemetrySinkConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TelemetrySinkConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeTelemetrySinkData(s, schemas.TelemetrySinkConfig_telemetrySinkData, v.TelemetrySinkData)
+	if v.TelemetrySinkData != nil {
+		serializeTelemetrySinkData(s, schemas.TelemetrySinkConfig_telemetrySinkData, v.TelemetrySinkData)
+	}
 	if v.TelemetrySinkType != "" {
 		s.WriteString(schemas.TelemetrySinkConfig_telemetrySinkType, string(v.TelemetrySinkType))
 	}
@@ -4373,7 +4435,9 @@ func (v *TLEEphemeris) SerializeMembers(s smithy.ShapeSerializer) {
 		v.S3Object.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTLEDataList(s, schemas.TLEEphemeris_tleData, v.TleData)
+	if v.TleData != nil {
+		serializeTLEDataList(s, schemas.TLEEphemeris_tleData, v.TleData)
+	}
 }
 func (v *TLEEphemeris) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TLEEphemeris, func(s *smithy.Schema) error {
@@ -4475,7 +4539,9 @@ func (v *TrackingOverrides) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TrackingOverrides) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeProgramTrackSettings(s, schemas.TrackingOverrides_programTrackSettings, v.ProgramTrackSettings)
+	if v.ProgramTrackSettings != nil {
+		serializeProgramTrackSettings(s, schemas.TrackingOverrides_programTrackSettings, v.ProgramTrackSettings)
+	}
 }
 func (v *TrackingOverrides) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TrackingOverrides, func(s *smithy.Schema) error {
@@ -4510,7 +4576,9 @@ func (v *UplinkAwsGroundStationAgentEndpoint) Serialize(s smithy.ShapeSerializer
 }
 
 func (v *UplinkAwsGroundStationAgentEndpoint) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeUplinkDataflowDetails(s, schemas.UplinkAwsGroundStationAgentEndpoint_dataflowDetails, v.DataflowDetails)
+	if v.DataflowDetails != nil {
+		serializeUplinkDataflowDetails(s, schemas.UplinkAwsGroundStationAgentEndpoint_dataflowDetails, v.DataflowDetails)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.UplinkAwsGroundStationAgentEndpoint_name, *v.Name)
 	}
@@ -4563,7 +4631,9 @@ func (v *UplinkAwsGroundStationAgentEndpointDetails) SerializeMembers(s smithy.S
 	if v.AuditResults != "" {
 		s.WriteString(schemas.UplinkAwsGroundStationAgentEndpointDetails_auditResults, string(v.AuditResults))
 	}
-	serializeUplinkDataflowDetails(s, schemas.UplinkAwsGroundStationAgentEndpointDetails_dataflowDetails, v.DataflowDetails)
+	if v.DataflowDetails != nil {
+		serializeUplinkDataflowDetails(s, schemas.UplinkAwsGroundStationAgentEndpointDetails_dataflowDetails, v.DataflowDetails)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.UplinkAwsGroundStationAgentEndpointDetails_name, *v.Name)
 	}
@@ -4720,11 +4790,35 @@ func (v *UplinkEchoConfig) Deserialize(d smithy.ShapeDeserializer) error {
 // Information about the uplink spectral Config .
 type UplinkSpectrumConfig struct {
 
-	// Center frequency of an uplink spectral Config . Valid values are between 2025 to
-	// 2120 MHz.
+	// Specifies the center frequency of an uplink spectral Config . Valid values
+	// depend on the antenna capabilities at the ground station used for the contact.
+	// For the frequency ranges supported at public ground stations, see the [AWS Ground Station Site Capabilities]. If you
+	// have access to a Dedicated Antenna, the Dedicated Antenna contract holder can
+	// provide this information.
+	//
+	// [AWS Ground Station Site Capabilities]: https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html
 	//
 	// This member is required.
 	CenterFrequency *Frequency
+
+	// Specifies the signal bandwidth of an uplink spectral Config . Valid values
+	// depend on the antenna capabilities at the ground station used for the contact.
+	// For the bandwidths supported at public ground stations, see the [AWS Ground Station Site Capabilities]. If you have
+	// access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide
+	// this information.
+	//
+	// If you don't provide a value, AWS Ground Station uses an effective bandwidth of
+	// 15 MHz for provisioning.
+	//
+	// Provide the bandwidth field so that AWS Ground Station validates your request
+	// against the antenna capabilities at scheduling time. If the bandwidth isn't
+	// supported at the selected ground station, the contact ends in FAILED_TO_SCHEDULE
+	// status. This lets you correct the configuration before the contact runs. The
+	// service can also use this value to configure the data streams, which further
+	// reduces the likelihood of data loss.
+	//
+	// [AWS Ground Station Site Capabilities]: https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html
+	Bandwidth *FrequencyBandwidth
 
 	// Polarization of an uplink spectral Config . Capturing both "RIGHT_HAND" and
 	// "LEFT_HAND" polarization requires two separate configs.
@@ -4740,6 +4834,11 @@ func (v *UplinkSpectrumConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *UplinkSpectrumConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Bandwidth != nil {
+		s.WriteStruct(schemas.UplinkSpectrumConfig_bandwidth)
+		v.Bandwidth.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.CenterFrequency != nil {
 		s.WriteStruct(schemas.UplinkSpectrumConfig_centerFrequency)
 		v.CenterFrequency.SerializeMembers(s)
@@ -4752,6 +4851,9 @@ func (v *UplinkSpectrumConfig) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *UplinkSpectrumConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.UplinkSpectrumConfig, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.UplinkSpectrumConfig_bandwidth:
+			v.Bandwidth = &FrequencyBandwidth{}
+			return v.Bandwidth.Deserialize(d)
 		case schemas.UplinkSpectrumConfig_centerFrequency:
 			v.CenterFrequency = &Frequency{}
 			return v.CenterFrequency.Deserialize(d)

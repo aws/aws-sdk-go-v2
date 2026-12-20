@@ -566,6 +566,18 @@ func TestCheckSnapshot_DeletePipeline(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DeletePipelineExecutionArtifacts(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeletePipelineExecutionArtifacts(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeletePipelineExecutionArtifacts")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeletePortal(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeletePortal(context.Background(), nil, func(o *Options) {
@@ -1610,6 +1622,18 @@ func TestCheckSnapshot_PutStorageConfiguration(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_RedrivePipelineExecution(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.RedrivePipelineExecution(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "RedrivePipelineExecution")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_StartPipelineExecution(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.StartPipelineExecution(context.Background(), nil, func(o *Options) {
@@ -2346,6 +2370,18 @@ func TestUpdateSnapshot_DeletePipeline(t *testing.T) {
 	_, err := svc.DeletePipeline(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DeletePipeline")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeletePipelineExecutionArtifacts(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeletePipelineExecutionArtifacts(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeletePipelineExecutionArtifacts")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -3390,6 +3426,18 @@ func TestUpdateSnapshot_PutStorageConfiguration(t *testing.T) {
 	_, err := svc.PutStorageConfiguration(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "PutStorageConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_RedrivePipelineExecution(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.RedrivePipelineExecution(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "RedrivePipelineExecution")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

@@ -5,7 +5,9 @@ package cloudfront
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -41,6 +43,21 @@ type ListCloudFrontOriginAccessIdentitiesInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListCloudFrontOriginAccessIdentitiesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListCloudFrontOriginAccessIdentitiesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListCloudFrontOriginAccessIdentitiesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Marker != nil {
+		s.WriteString(schemas.ListCloudFrontOriginAccessIdentitiesRequest_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListCloudFrontOriginAccessIdentitiesRequest_MaxItems, *v.MaxItems)
+	}
+}
+
 // The returned result of the corresponding request.
 type ListCloudFrontOriginAccessIdentitiesOutput struct {
 
@@ -53,13 +70,34 @@ type ListCloudFrontOriginAccessIdentitiesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListCloudFrontOriginAccessIdentitiesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListCloudFrontOriginAccessIdentitiesResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListCloudFrontOriginAccessIdentitiesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CloudFrontOriginAccessIdentityList != nil {
+		s.WriteStruct(schemas.ListCloudFrontOriginAccessIdentitiesResult_CloudFrontOriginAccessIdentityList)
+		v.CloudFrontOriginAccessIdentityList.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ListCloudFrontOriginAccessIdentitiesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListCloudFrontOriginAccessIdentitiesResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListCloudFrontOriginAccessIdentitiesResult_CloudFrontOriginAccessIdentityList:
+			v.CloudFrontOriginAccessIdentityList = &types.CloudFrontOriginAccessIdentityList{}
+			return v.CloudFrontOriginAccessIdentityList.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListCloudFrontOriginAccessIdentitiesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListCloudFrontOriginAccessIdentities{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListCloudFrontOriginAccessIdentities, schemas.ListCloudFrontOriginAccessIdentitiesRequest, schemas.ListCloudFrontOriginAccessIdentitiesResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListCloudFrontOriginAccessIdentities{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListCloudFrontOriginAccessIdentities, schemas.ListCloudFrontOriginAccessIdentitiesRequest, schemas.ListCloudFrontOriginAccessIdentitiesResult), output: &ListCloudFrontOriginAccessIdentitiesOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

@@ -38,6 +38,10 @@ type DescribeBudgetNotificationsForAccountInput struct {
 	// default is 50.
 	MaxResults *int32
 
+	// The metrics to filter by. If you specify this parameter, the response includes
+	// only the notifications for budgets that use one of the specified metrics.
+	Metrics []types.Metric
+
 	//  A generic string.
 	NextToken *string
 
@@ -56,6 +60,9 @@ func (v *DescribeBudgetNotificationsForAccountInput) SerializeMembers(s smithy.S
 	}
 	if v.MaxResults != nil {
 		s.WriteInt32(schemas.DescribeBudgetNotificationsForAccountRequest_MaxResults, *v.MaxResults)
+	}
+	if v.Metrics != nil {
+		serializeMetricsFilter(s, schemas.DescribeBudgetNotificationsForAccountRequest_Metrics, v.Metrics)
 	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.DescribeBudgetNotificationsForAccountRequest_NextToken, *v.NextToken)
@@ -83,7 +90,9 @@ func (v *DescribeBudgetNotificationsForAccountOutput) Serialize(s smithy.ShapeSe
 }
 
 func (v *DescribeBudgetNotificationsForAccountOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeBudgetNotificationsForAccountList(s, schemas.DescribeBudgetNotificationsForAccountResponse_BudgetNotificationsForAccount, v.BudgetNotificationsForAccount)
+	if v.BudgetNotificationsForAccount != nil {
+		serializeBudgetNotificationsForAccountList(s, schemas.DescribeBudgetNotificationsForAccountResponse_BudgetNotificationsForAccount, v.BudgetNotificationsForAccount)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.DescribeBudgetNotificationsForAccountResponse_NextToken, *v.NextToken)
 	}

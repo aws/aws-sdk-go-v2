@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"IngestionStreamSummaries":[{"Arn":"__Arn__","CreatedAt":946684800,"IndexName":"__IndexName__","IngestionStreamId":"__IngestionStreamId__","IngestionStreamName":"__IngestionStreamName__","Status":"CREATING","UpdatedAt":946684800},{"Arn":"__Arn__","CreatedAt":946684800,"IndexName":"__IndexName__","IngestionStreamId":"__IngestionStreamId__","IngestionStreamName":"__IngestionStreamName__","Status":"CREATING","UpdatedAt":946684800}],"NextToken":"__NextToken__"}

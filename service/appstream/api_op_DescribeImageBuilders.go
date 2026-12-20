@@ -13,6 +13,9 @@ import (
 // Retrieves a list that describes one or more specified image builders, if the
 // image builder names are provided. Otherwise, all image builders in the account
 // are described.
+//
+// The description of each image builder includes its agent access configuration,
+// if agent access is enabled.
 func (c *Client) DescribeImageBuilders(ctx context.Context, params *DescribeImageBuildersInput, optFns ...func(*Options)) (*DescribeImageBuildersOutput, error) {
 	if params == nil {
 		params = &DescribeImageBuildersInput{}
@@ -53,7 +56,9 @@ func (v *DescribeImageBuildersInput) SerializeMembers(s smithy.ShapeSerializer) 
 	if v.MaxResults != nil {
 		s.WriteInt32(schemas.DescribeImageBuildersRequest_MaxResults, *v.MaxResults)
 	}
-	serializeStringList(s, schemas.DescribeImageBuildersRequest_Names, v.Names)
+	if v.Names != nil {
+		serializeStringList(s, schemas.DescribeImageBuildersRequest_Names, v.Names)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.DescribeImageBuildersRequest_NextToken, *v.NextToken)
 	}
@@ -81,7 +86,9 @@ func (v *DescribeImageBuildersOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DescribeImageBuildersOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeImageBuilderList(s, schemas.DescribeImageBuildersResult_ImageBuilders, v.ImageBuilders)
+	if v.ImageBuilders != nil {
+		serializeImageBuilderList(s, schemas.DescribeImageBuildersResult_ImageBuilders, v.ImageBuilders)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.DescribeImageBuildersResult_NextToken, *v.NextToken)
 	}

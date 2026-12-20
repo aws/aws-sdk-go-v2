@@ -190,6 +190,32 @@ func TestUpdateResponseSnapshot_AddPermission(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_CancelDurableExecutionJob(t *testing.T) {
+	want := &CancelDurableExecutionJobOutput{
+		JobId:     ptr.String("__JobId__"),
+		JobStatus: types.DurableExecutionJobStatus("IN_PROGRESS"),
+		JobType:   types.DurableExecutionJobType("StopDurableExecutionsByFunction"),
+	}
+	proto := restjson1.New(schemas.AWSGirApiService)
+	opSchema := smithy.NewOperationSchema(schemas.CancelDurableExecutionJob, schemas.CancelDurableExecutionJobResponse, schemas.CancelDurableExecutionJobResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CancelDurableExecutionJob.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_CheckpointDurableExecution(t *testing.T) {
 	want := &CheckpointDurableExecutionOutput{
 		CheckpointToken: ptr.String("__CheckpointToken__"),
@@ -640,6 +666,7 @@ func TestUpdateResponseSnapshot_CreateEventSourceMapping(t *testing.T) {
 					},
 				},
 			},
+			ConsumptionMode: types.KafkaEventSourceMappingConsumptionMode("Stream"),
 		},
 		DocumentDBEventSourceConfig: &types.DocumentDBEventSourceConfig{
 			DatabaseName:   ptr.String("__DatabaseName__"),
@@ -813,6 +840,13 @@ func TestUpdateResponseSnapshot_CreateFunction(t *testing.T) {
 			RetentionPeriodInDays: ptr.Int32(1),
 			ExecutionTimeout:      ptr.Int32(1),
 		},
+		RuntimeConfig: &types.FunctionRuntimeConfig{
+			RuntimeArn:   ptr.String("__RuntimeArn__"),
+			RuntimeAlias: ptr.String("__RuntimeAlias__"),
+		},
+		AcceleratorConfig: &types.AcceleratorConfig{
+			AcceleratorMemorySize: types.AcceleratorMemoryGB(3),
+		},
 	}
 	proto := restjson1.New(schemas.AWSGirApiService)
 	opSchema := smithy.NewOperationSchema(schemas.CreateFunction, schemas.FunctionConfiguration, schemas.FunctionConfiguration)
@@ -878,6 +912,39 @@ func TestUpdateResponseSnapshot_CreateFunctionUrlConfig(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("CreateFunctionUrlConfig.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_CreateLayer(t *testing.T) {
+	want := &CreateLayerOutput{
+		LayerName:                  ptr.String("__LayerName__"),
+		LayerArn:                   ptr.String("__LayerArn__"),
+		Description:                ptr.String("__Description__"),
+		State:                      types.LayerState("Active"),
+		LastModified:               ptr.String("__LastModified__"),
+		StateReason:                ptr.String("__StateReason__"),
+		StateReasonCode:            types.LayerStateReasonCode("InternalError"),
+		LastUpdateStatus:           types.LastUpdateStatus("Successful"),
+		LastUpdateStatusReason:     ptr.String("__LastUpdateStatusReason__"),
+		LastUpdateStatusReasonCode: types.LayerLastUpdateStatusReasonCode("InternalError"),
+	}
+	proto := restjson1.New(schemas.AWSGirApiService)
+	opSchema := smithy.NewOperationSchema(schemas.CreateLayer, schemas.CreateLayerResponse, schemas.CreateLayerResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateLayer.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1004,6 +1071,30 @@ func TestUpdateResponseSnapshot_DeleteCodeSigningConfig(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("DeleteCodeSigningConfig.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeleteDurableExecution(t *testing.T) {
+	want := &DeleteDurableExecutionOutput{
+		DeletionRequestTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := restjson1.New(schemas.AWSGirApiService)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteDurableExecution, schemas.DeleteDurableExecutionResponse, schemas.DeleteDurableExecutionResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteDurableExecution.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1140,6 +1231,7 @@ func TestUpdateResponseSnapshot_DeleteEventSourceMapping(t *testing.T) {
 					},
 				},
 			},
+			ConsumptionMode: types.KafkaEventSourceMappingConsumptionMode("Stream"),
 		},
 		DocumentDBEventSourceConfig: &types.DocumentDBEventSourceConfig{
 			DatabaseName:   ptr.String("__DatabaseName__"),
@@ -1281,6 +1373,34 @@ func TestUpdateResponseSnapshot_DeleteFunctionUrlConfig(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("DeleteFunctionUrlConfig.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeleteLayer(t *testing.T) {
+	want := &DeleteLayerOutput{
+		LayerName:    ptr.String("__LayerName__"),
+		LayerArn:     ptr.String("__LayerArn__"),
+		Description:  ptr.String("__Description__"),
+		State:        types.LayerState("Active"),
+		LastModified: ptr.String("__LastModified__"),
+	}
+	proto := restjson1.New(schemas.AWSGirApiService)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteLayer, schemas.DeleteLayerResponse, schemas.DeleteLayerResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteLayer.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1567,6 +1687,12 @@ func TestUpdateResponseSnapshot_GetDurableExecution(t *testing.T) {
 			RetentionPeriodInDays: ptr.Int32(1),
 			ExecutionTimeout:      ptr.Int32(1),
 		},
+		PauseDetails: &types.PauseDetails{
+			PauseRequestTimestamp:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Reason:                 ptr.String("__Reason__"),
+			ExecutionTimeoutPaused: ptr.Bool(true),
+		},
+		ExpectedExecutionTimeoutTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
 	proto := restjson1.New(schemas.AWSGirApiService)
 	opSchema := smithy.NewOperationSchema(schemas.GetDurableExecution, schemas.GetDurableExecutionResponse, schemas.GetDurableExecutionResponse)
@@ -1839,6 +1965,21 @@ func TestUpdateResponseSnapshot_GetDurableExecutionHistory(t *testing.T) {
 						Truncated: ptr.Bool(true),
 					},
 				},
+				ExecutionPausedDetails: &types.ExecutionPausedDetails{
+					PauseRequestTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Reason: &types.EventPauseReason{
+						Payload:   ptr.String("__Payload__"),
+						Truncated: ptr.Bool(true),
+					},
+					ExecutionTimeoutPaused: ptr.Bool(true),
+				},
+				ExecutionResumedDetails: &types.ExecutionResumedDetails{
+					ResumeRequestTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Reason: &types.EventResumeReason{
+						Payload:   ptr.String("__Payload__"),
+						Truncated: ptr.Bool(true),
+					},
+				},
 			},
 			{
 				EventType:      types.EventType("ExecutionStarted"),
@@ -2088,6 +2229,21 @@ func TestUpdateResponseSnapshot_GetDurableExecutionHistory(t *testing.T) {
 						Truncated: ptr.Bool(true),
 					},
 				},
+				ExecutionPausedDetails: &types.ExecutionPausedDetails{
+					PauseRequestTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Reason: &types.EventPauseReason{
+						Payload:   ptr.String("__Payload__"),
+						Truncated: ptr.Bool(true),
+					},
+					ExecutionTimeoutPaused: ptr.Bool(true),
+				},
+				ExecutionResumedDetails: &types.ExecutionResumedDetails{
+					ResumeRequestTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Reason: &types.EventResumeReason{
+						Payload:   ptr.String("__Payload__"),
+						Truncated: ptr.Bool(true),
+					},
+				},
 			},
 		},
 		NextMarker: ptr.String("__NextMarker__"),
@@ -2108,6 +2264,47 @@ func TestUpdateResponseSnapshot_GetDurableExecutionHistory(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("GetDurableExecutionHistory.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetDurableExecutionJob(t *testing.T) {
+	want := &GetDurableExecutionJobOutput{
+		JobId:          ptr.String("__JobId__"),
+		JobStatus:      types.DurableExecutionJobStatus("IN_PROGRESS"),
+		JobType:        types.DurableExecutionJobType("StopDurableExecutionsByFunction"),
+		StartTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		EndTimestamp:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		FailureReason:  ptr.String("__FailureReason__"),
+		StopDurableExecutionsByFunctionDetails: &types.StopDurableExecutionsByFunctionDetails{
+			Qualifier: ptr.String("__Qualifier__"),
+			ExecutionStatuses: []types.StopDurableExecutionsByFunctionStatusFilter{
+				types.StopDurableExecutionsByFunctionStatusFilter("RUNNING"),
+				types.StopDurableExecutionsByFunctionStatusFilter("RUNNING"),
+			},
+			StartedBefore:                    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DryRun:                           true,
+			ApproximateExecutionsToStopCount: 1,
+			StoppedExecutionCount:            1,
+			StopReason:                       ptr.String("__StopReason__"),
+		},
+	}
+	proto := restjson1.New(schemas.AWSGirApiService)
+	opSchema := smithy.NewOperationSchema(schemas.GetDurableExecutionJob, schemas.GetDurableExecutionJobResponse, schemas.GetDurableExecutionJobResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetDurableExecutionJob.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2406,6 +2603,7 @@ func TestUpdateResponseSnapshot_GetEventSourceMapping(t *testing.T) {
 					},
 				},
 			},
+			ConsumptionMode: types.KafkaEventSourceMappingConsumptionMode("Stream"),
 		},
 		DocumentDBEventSourceConfig: &types.DocumentDBEventSourceConfig{
 			DatabaseName:   ptr.String("__DatabaseName__"),
@@ -2579,6 +2777,13 @@ func TestUpdateResponseSnapshot_GetFunction(t *testing.T) {
 				KMSKeyArn:             ptr.String("__KMSKeyArn__"),
 				RetentionPeriodInDays: ptr.Int32(1),
 				ExecutionTimeout:      ptr.Int32(1),
+			},
+			RuntimeConfig: &types.FunctionRuntimeConfig{
+				RuntimeArn:   ptr.String("__RuntimeArn__"),
+				RuntimeAlias: ptr.String("__RuntimeAlias__"),
+			},
+			AcceleratorConfig: &types.AcceleratorConfig{
+				AcceleratorMemorySize: types.AcceleratorMemoryGB(3),
 			},
 		},
 		Code: &types.FunctionCodeLocation{
@@ -2817,6 +3022,13 @@ func TestUpdateResponseSnapshot_GetFunctionConfiguration(t *testing.T) {
 			RetentionPeriodInDays: ptr.Int32(1),
 			ExecutionTimeout:      ptr.Int32(1),
 		},
+		RuntimeConfig: &types.FunctionRuntimeConfig{
+			RuntimeArn:   ptr.String("__RuntimeArn__"),
+			RuntimeAlias: ptr.String("__RuntimeAlias__"),
+		},
+		AcceleratorConfig: &types.AcceleratorConfig{
+			AcceleratorMemorySize: types.AcceleratorMemoryGB(3),
+		},
 	}
 	proto := restjson1.New(schemas.AWSGirApiService)
 	opSchema := smithy.NewOperationSchema(schemas.GetFunctionConfiguration, schemas.FunctionConfiguration, schemas.FunctionConfiguration)
@@ -2974,6 +3186,39 @@ func TestUpdateResponseSnapshot_GetFunctionUrlConfig(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("GetFunctionUrlConfig.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetLayer(t *testing.T) {
+	want := &GetLayerOutput{
+		LayerName:                  ptr.String("__LayerName__"),
+		LayerArn:                   ptr.String("__LayerArn__"),
+		Description:                ptr.String("__Description__"),
+		State:                      types.LayerState("Active"),
+		LastModified:               ptr.String("__LastModified__"),
+		StateReason:                ptr.String("__StateReason__"),
+		StateReasonCode:            types.LayerStateReasonCode("InternalError"),
+		LastUpdateStatus:           types.LastUpdateStatus("Successful"),
+		LastUpdateStatusReason:     ptr.String("__LastUpdateStatusReason__"),
+		LastUpdateStatusReasonCode: types.LayerLastUpdateStatusReasonCode("InternalError"),
+	}
+	proto := restjson1.New(schemas.AWSGirApiService)
+	opSchema := smithy.NewOperationSchema(schemas.GetLayer, schemas.GetLayerResponse, schemas.GetLayerResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetLayer.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3509,6 +3754,50 @@ func TestUpdateResponseSnapshot_ListCodeSigningConfigs(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ListDurableExecutionJobs(t *testing.T) {
+	want := &ListDurableExecutionJobsOutput{
+		Jobs: []types.DurableExecutionJob{
+			{
+				JobId:          ptr.String("__JobId__"),
+				JobStatus:      types.DurableExecutionJobStatus("IN_PROGRESS"),
+				JobType:        types.DurableExecutionJobType("StopDurableExecutionsByFunction"),
+				StartTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndTimestamp:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Qualifier:      ptr.String("__Qualifier__"),
+				DryRun:         true,
+			},
+			{
+				JobId:          ptr.String("__JobId__"),
+				JobStatus:      types.DurableExecutionJobStatus("IN_PROGRESS"),
+				JobType:        types.DurableExecutionJobType("StopDurableExecutionsByFunction"),
+				StartTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndTimestamp:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Qualifier:      ptr.String("__Qualifier__"),
+				DryRun:         true,
+			},
+		},
+		NextMarker: ptr.String("__NextMarker__"),
+	}
+	proto := restjson1.New(schemas.AWSGirApiService)
+	opSchema := smithy.NewOperationSchema(schemas.ListDurableExecutionJobs, schemas.ListDurableExecutionJobsResponse, schemas.ListDurableExecutionJobsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListDurableExecutionJobs.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_ListDurableExecutionsByFunction(t *testing.T) {
 	want := &ListDurableExecutionsByFunctionOutput{
 		DurableExecutions: []types.Execution{
@@ -3688,6 +3977,7 @@ func TestUpdateResponseSnapshot_ListEventSourceMappings(t *testing.T) {
 							},
 						},
 					},
+					ConsumptionMode: types.KafkaEventSourceMappingConsumptionMode("Stream"),
 				},
 				DocumentDBEventSourceConfig: &types.DocumentDBEventSourceConfig{
 					DatabaseName:   ptr.String("__DatabaseName__"),
@@ -3832,6 +4122,7 @@ func TestUpdateResponseSnapshot_ListEventSourceMappings(t *testing.T) {
 							},
 						},
 					},
+					ConsumptionMode: types.KafkaEventSourceMappingConsumptionMode("Stream"),
 				},
 				DocumentDBEventSourceConfig: &types.DocumentDBEventSourceConfig{
 					DatabaseName:   ptr.String("__DatabaseName__"),
@@ -4181,6 +4472,13 @@ func TestUpdateResponseSnapshot_ListFunctions(t *testing.T) {
 					RetentionPeriodInDays: ptr.Int32(1),
 					ExecutionTimeout:      ptr.Int32(1),
 				},
+				RuntimeConfig: &types.FunctionRuntimeConfig{
+					RuntimeArn:   ptr.String("__RuntimeArn__"),
+					RuntimeAlias: ptr.String("__RuntimeAlias__"),
+				},
+				AcceleratorConfig: &types.AcceleratorConfig{
+					AcceleratorMemorySize: types.AcceleratorMemoryGB(3),
+				},
 			},
 			{
 				FunctionName: ptr.String("__FunctionName__"),
@@ -4321,6 +4619,13 @@ func TestUpdateResponseSnapshot_ListFunctions(t *testing.T) {
 					RetentionPeriodInDays: ptr.Int32(1),
 					ExecutionTimeout:      ptr.Int32(1),
 				},
+				RuntimeConfig: &types.FunctionRuntimeConfig{
+					RuntimeArn:   ptr.String("__RuntimeArn__"),
+					RuntimeAlias: ptr.String("__RuntimeAlias__"),
+				},
+				AcceleratorConfig: &types.AcceleratorConfig{
+					AcceleratorMemorySize: types.AcceleratorMemoryGB(3),
+				},
 			},
 		},
 	}
@@ -4433,8 +4738,10 @@ func TestUpdateResponseSnapshot_ListLayers(t *testing.T) {
 		NextMarker: ptr.String("__NextMarker__"),
 		Layers: []types.LayersListItem{
 			{
-				LayerName: ptr.String("__LayerName__"),
-				LayerArn:  ptr.String("__LayerArn__"),
+				LayerName:   ptr.String("__LayerName__"),
+				LayerArn:    ptr.String("__LayerArn__"),
+				Description: ptr.String("__Description__"),
+				State:       types.LayerState("Active"),
 				LatestMatchingVersion: &types.LayerVersionsListItem{
 					LayerVersionArn: ptr.String("__LayerVersionArn__"),
 					Version:         1,
@@ -4452,8 +4759,10 @@ func TestUpdateResponseSnapshot_ListLayers(t *testing.T) {
 				},
 			},
 			{
-				LayerName: ptr.String("__LayerName__"),
-				LayerArn:  ptr.String("__LayerArn__"),
+				LayerName:   ptr.String("__LayerName__"),
+				LayerArn:    ptr.String("__LayerArn__"),
+				Description: ptr.String("__Description__"),
+				State:       types.LayerState("Active"),
 				LatestMatchingVersion: &types.LayerVersionsListItem{
 					LayerVersionArn: ptr.String("__LayerVersionArn__"),
 					Version:         1,
@@ -4705,6 +5014,13 @@ func TestUpdateResponseSnapshot_ListVersionsByFunction(t *testing.T) {
 					RetentionPeriodInDays: ptr.Int32(1),
 					ExecutionTimeout:      ptr.Int32(1),
 				},
+				RuntimeConfig: &types.FunctionRuntimeConfig{
+					RuntimeArn:   ptr.String("__RuntimeArn__"),
+					RuntimeAlias: ptr.String("__RuntimeAlias__"),
+				},
+				AcceleratorConfig: &types.AcceleratorConfig{
+					AcceleratorMemorySize: types.AcceleratorMemoryGB(3),
+				},
 			},
 			{
 				FunctionName: ptr.String("__FunctionName__"),
@@ -4845,6 +5161,13 @@ func TestUpdateResponseSnapshot_ListVersionsByFunction(t *testing.T) {
 					RetentionPeriodInDays: ptr.Int32(1),
 					ExecutionTimeout:      ptr.Int32(1),
 				},
+				RuntimeConfig: &types.FunctionRuntimeConfig{
+					RuntimeArn:   ptr.String("__RuntimeArn__"),
+					RuntimeAlias: ptr.String("__RuntimeAlias__"),
+				},
+				AcceleratorConfig: &types.AcceleratorConfig{
+					AcceleratorMemorySize: types.AcceleratorMemoryGB(3),
+				},
 			},
 		},
 	}
@@ -4864,6 +5187,28 @@ func TestUpdateResponseSnapshot_ListVersionsByFunction(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("ListVersionsByFunction.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_PauseDurableExecution(t *testing.T) {
+	want := &PauseDurableExecutionOutput{}
+	proto := restjson1.New(schemas.AWSGirApiService)
+	opSchema := smithy.NewOperationSchema(schemas.PauseDurableExecution, schemas.PauseDurableExecutionResponse, schemas.PauseDurableExecutionResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("PauseDurableExecution.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -5056,6 +5401,13 @@ func TestUpdateResponseSnapshot_PublishVersion(t *testing.T) {
 			KMSKeyArn:             ptr.String("__KMSKeyArn__"),
 			RetentionPeriodInDays: ptr.Int32(1),
 			ExecutionTimeout:      ptr.Int32(1),
+		},
+		RuntimeConfig: &types.FunctionRuntimeConfig{
+			RuntimeArn:   ptr.String("__RuntimeArn__"),
+			RuntimeAlias: ptr.String("__RuntimeAlias__"),
+		},
+		AcceleratorConfig: &types.AcceleratorConfig{
+			AcceleratorMemorySize: types.AcceleratorMemoryGB(3),
 		},
 	}
 	proto := restjson1.New(schemas.AWSGirApiService)
@@ -5334,6 +5686,28 @@ func TestUpdateResponseSnapshot_RemovePermission(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ResumeDurableExecution(t *testing.T) {
+	want := &ResumeDurableExecutionOutput{}
+	proto := restjson1.New(schemas.AWSGirApiService)
+	opSchema := smithy.NewOperationSchema(schemas.ResumeDurableExecution, schemas.ResumeDurableExecutionResponse, schemas.ResumeDurableExecutionResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ResumeDurableExecution.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_SendDurableExecutionCallbackFailure(t *testing.T) {
 	want := &SendDurableExecutionCallbackFailureOutput{}
 	proto := restjson1.New(schemas.AWSGirApiService)
@@ -5420,6 +5794,33 @@ func TestUpdateResponseSnapshot_StopDurableExecution(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("StopDurableExecution.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_StopDurableExecutionsByFunction(t *testing.T) {
+	want := &StopDurableExecutionsByFunctionOutput{
+		JobId:          ptr.String("__JobId__"),
+		JobStatus:      types.DurableExecutionJobStatus("IN_PROGRESS"),
+		JobType:        types.DurableExecutionJobType("StopDurableExecutionsByFunction"),
+		StartTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := restjson1.New(schemas.AWSGirApiService)
+	opSchema := smithy.NewOperationSchema(schemas.StopDurableExecutionsByFunction, schemas.StopDurableExecutionsByFunctionResponse, schemas.StopDurableExecutionsByFunctionResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("StopDurableExecutionsByFunction.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -5753,6 +6154,7 @@ func TestUpdateResponseSnapshot_UpdateEventSourceMapping(t *testing.T) {
 					},
 				},
 			},
+			ConsumptionMode: types.KafkaEventSourceMappingConsumptionMode("Stream"),
 		},
 		DocumentDBEventSourceConfig: &types.DocumentDBEventSourceConfig{
 			DatabaseName:   ptr.String("__DatabaseName__"),
@@ -5926,6 +6328,13 @@ func TestUpdateResponseSnapshot_UpdateFunctionCode(t *testing.T) {
 			RetentionPeriodInDays: ptr.Int32(1),
 			ExecutionTimeout:      ptr.Int32(1),
 		},
+		RuntimeConfig: &types.FunctionRuntimeConfig{
+			RuntimeArn:   ptr.String("__RuntimeArn__"),
+			RuntimeAlias: ptr.String("__RuntimeAlias__"),
+		},
+		AcceleratorConfig: &types.AcceleratorConfig{
+			AcceleratorMemorySize: types.AcceleratorMemoryGB(3),
+		},
 	}
 	proto := restjson1.New(schemas.AWSGirApiService)
 	opSchema := smithy.NewOperationSchema(schemas.UpdateFunctionCode, schemas.FunctionConfiguration, schemas.FunctionConfiguration)
@@ -6087,6 +6496,13 @@ func TestUpdateResponseSnapshot_UpdateFunctionConfiguration(t *testing.T) {
 			RetentionPeriodInDays: ptr.Int32(1),
 			ExecutionTimeout:      ptr.Int32(1),
 		},
+		RuntimeConfig: &types.FunctionRuntimeConfig{
+			RuntimeArn:   ptr.String("__RuntimeArn__"),
+			RuntimeAlias: ptr.String("__RuntimeAlias__"),
+		},
+		AcceleratorConfig: &types.AcceleratorConfig{
+			AcceleratorMemorySize: types.AcceleratorMemoryGB(3),
+		},
 	}
 	proto := restjson1.New(schemas.AWSGirApiService)
 	opSchema := smithy.NewOperationSchema(schemas.UpdateFunctionConfiguration, schemas.FunctionConfiguration, schemas.FunctionConfiguration)
@@ -6188,6 +6604,39 @@ func TestUpdateResponseSnapshot_UpdateFunctionUrlConfig(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("UpdateFunctionUrlConfig.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_UpdateLayer(t *testing.T) {
+	want := &UpdateLayerOutput{
+		LayerName:                  ptr.String("__LayerName__"),
+		LayerArn:                   ptr.String("__LayerArn__"),
+		Description:                ptr.String("__Description__"),
+		State:                      types.LayerState("Active"),
+		LastModified:               ptr.String("__LastModified__"),
+		StateReason:                ptr.String("__StateReason__"),
+		StateReasonCode:            types.LayerStateReasonCode("InternalError"),
+		LastUpdateStatus:           types.LastUpdateStatus("Successful"),
+		LastUpdateStatusReason:     ptr.String("__LastUpdateStatusReason__"),
+		LastUpdateStatusReasonCode: types.LayerLastUpdateStatusReasonCode("InternalError"),
+	}
+	proto := restjson1.New(schemas.AWSGirApiService)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateLayer, schemas.UpdateLayerResponse, schemas.UpdateLayerResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateLayer.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -7307,6 +7756,58 @@ func TestUpdateResponseSnapshot_Error_ResourceNotReadyException(t *testing.T) {
 	}
 	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("ResourceNotReadyException.error", 502, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_RuntimeAliasDeletedException(t *testing.T) {
+	want := &types.RuntimeAliasDeletedException{
+		Type:    ptr.String("__Type__"),
+		Message: ptr.String("__Message__"),
+	}
+	proto := restjson1.New(schemas.AWSGirApiService)
+	opSchema := smithy.NewOperationSchema(schemas.Invoke, schemas.RuntimeAliasDeletedException, schemas.RuntimeAliasDeletedException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("RuntimeAliasDeletedException.error", 409, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_RuntimeVersionDeletedException(t *testing.T) {
+	want := &types.RuntimeVersionDeletedException{
+		Type:    ptr.String("__Type__"),
+		Message: ptr.String("__Message__"),
+	}
+	proto := restjson1.New(schemas.AWSGirApiService)
+	opSchema := smithy.NewOperationSchema(schemas.Invoke, schemas.RuntimeVersionDeletedException, schemas.RuntimeVersionDeletedException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("RuntimeVersionDeletedException.error", 409, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }

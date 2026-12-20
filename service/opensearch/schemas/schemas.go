@@ -4,9621 +4,9102 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AcceptInboundConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AcceptInboundConnection",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/2021-01-01/opensearch/cc/inboundConnection/{ConnectionId}/accept",
-	Code: 200})
-
-var AddDataSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AddDataSource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/opensearch/domain/{DomainName}/dataSource",
-	Code: 200})
-
-var AddDirectQueryDataSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AddDirectQueryDataSource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/opensearch/directQueryDataSource",
-	Code: 200})
-
-var AddTags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AddTags",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/tags",
-	Code: 200})
-
-var AssociatePackage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AssociatePackage",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/packages/associate/{PackageID}/{DomainName}",
-	Code: 200})
-
-var AssociatePackages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AssociatePackages",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/packages/associateMultiple",
-	Code: 200})
-
-var AttachDataSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AttachDataSource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/opensearch/application/{id}/attachDataSource",
-	Code: 200})
-
-var AuthorizeVpcEndpointAccess = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AuthorizeVpcEndpointAccess",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/opensearch/domain/{DomainName}/authorizeVpcEndpointAccess",
-	Code: 200})
-
-var CancelDomainConfigChange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CancelDomainConfigChange",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/opensearch/domain/{DomainName}/config/cancel",
-	Code: 200})
-
-var CancelServiceSoftwareUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CancelServiceSoftwareUpdate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/opensearch/serviceSoftwareUpdate/cancel",
-	Code: 200})
-
-var CreateApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CreateApplication",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/opensearch/application",
-	Code: 200})
-
-var CreateDomain = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CreateDomain",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/opensearch/domain",
-	Code: 200})
-
-var CreateIndex = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CreateIndex",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/opensearch/domain/{DomainName}/index",
-	Code: 200})
-
-var CreateOutboundConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CreateOutboundConnection",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/opensearch/cc/outboundConnection",
-	Code: 200})
-
-var CreatePackage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CreatePackage",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/packages",
-	Code: 200})
-
-var CreateVpcEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CreateVpcEndpoint",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/opensearch/vpcEndpoints",
-	Code: 200})
-
-var DeleteApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeleteApplication",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2021-01-01/opensearch/application/{id}",
-	Code: 200})
-
-var DeleteDataSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeleteDataSource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2021-01-01/opensearch/domain/{DomainName}/dataSource/{Name}",
-	Code: 200})
-
-var DeleteDirectQueryDataSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeleteDirectQueryDataSource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2021-01-01/opensearch/directQueryDataSource/{DataSourceName}",
-	Code: 200})
-
-var DeleteDomain = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeleteDomain",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2021-01-01/opensearch/domain/{DomainName}",
-	Code: 200})
-
-var DeleteInboundConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeleteInboundConnection",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2021-01-01/opensearch/cc/inboundConnection/{ConnectionId}",
-	Code: 200})
-
-var DeleteIndex = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeleteIndex",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2021-01-01/opensearch/domain/{DomainName}/index/{IndexName}",
-	Code: 200})
-
-var DeleteOutboundConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeleteOutboundConnection",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2021-01-01/opensearch/cc/outboundConnection/{ConnectionId}",
-	Code: 200})
-
-var DeletePackage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeletePackage",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2021-01-01/packages/{PackageID}",
-	Code: 200})
-
-var DeleteVpcEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeleteVpcEndpoint",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2021-01-01/opensearch/vpcEndpoints/{VpcEndpointId}",
-	Code: 200})
-
-var DeregisterCapability = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeregisterCapability",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2021-01-01/opensearch/application/{applicationId}/capability/deregister/{capabilityName}",
-	Code: 200})
-
-var DescribeDataSourceAttachment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeDataSourceAttachment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/opensearch/application/{id}/describeDataSourceAttachment",
-	Code: 200})
-
-var DescribeDomain = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeDomain",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/opensearch/domain/{DomainName}",
-	Code: 200})
-
-var DescribeDomainAutoTunes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeDomainAutoTunes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/opensearch/domain/{DomainName}/autoTunes",
-	Code: 200})
-
-var DescribeDomainChangeProgress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeDomainChangeProgress",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/opensearch/domain/{DomainName}/progress",
-	Code: 200})
-
-var DescribeDomainConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeDomainConfig",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/opensearch/domain/{DomainName}/config",
-	Code: 200})
-
-var DescribeDomainHealth = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeDomainHealth",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/opensearch/domain/{DomainName}/health",
-	Code: 200})
-
-var DescribeDomainNodes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeDomainNodes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/opensearch/domain/{DomainName}/nodes",
-	Code: 200})
-
-var DescribeDomains = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeDomains",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/opensearch/domain-info",
-	Code: 200})
-
-var DescribeDryRunProgress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeDryRunProgress",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/opensearch/domain/{DomainName}/dryRun",
-	Code: 200})
-
-var DescribeInboundConnections = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeInboundConnections",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/opensearch/cc/inboundConnection/search",
-	Code: 200})
-
-var DescribeInsightDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeInsightDetails",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/opensearch/insight-details",
-	Code: 200})
-
-var DescribeInstanceTypeLimits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeInstanceTypeLimits",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/opensearch/instanceTypeLimits/{EngineVersion}/{InstanceType}",
-	Code: 200})
-
-var DescribeOutboundConnections = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeOutboundConnections",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/opensearch/cc/outboundConnection/search",
-	Code: 200})
-
-var DescribePackages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribePackages",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/packages/describe",
-	Code: 200})
-
-var DescribeReservedInstanceOfferings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeReservedInstanceOfferings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/opensearch/reservedInstanceOfferings",
-	Code: 200})
-
-var DescribeReservedInstances = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeReservedInstances",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/opensearch/reservedInstances",
-	Code: 200})
-
-var DescribeVpcEndpoints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeVpcEndpoints",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/opensearch/vpcEndpoints/describe",
-	Code: 200})
-
-var DetachDataSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DetachDataSource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/opensearch/application/{id}/detachDataSource",
-	Code: 200})
-
-var DissociatePackage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DissociatePackage",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/packages/dissociate/{PackageID}/{DomainName}",
-	Code: 200})
-
-var DissociatePackages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DissociatePackages",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/packages/dissociateMultiple",
-	Code: 200})
-
-var GetApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetApplication",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/opensearch/application/{id}",
-	Code: 200})
-
-var GetCapability = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetCapability",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/opensearch/application/{applicationId}/capability/{capabilityName}",
-	Code: 200})
-
-var GetCompatibleVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetCompatibleVersions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/opensearch/compatibleVersions",
-	Code: 200})
-
-var GetDataSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetDataSource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/opensearch/domain/{DomainName}/dataSource/{Name}",
-	Code: 200})
-
-var GetDefaultApplicationSetting = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetDefaultApplicationSetting",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/opensearch/defaultApplicationSetting",
-	Code: 200})
-
-var GetDirectQueryDataSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetDirectQueryDataSource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/opensearch/directQueryDataSource/{DataSourceName}",
-	Code: 200})
-
-var GetDomainMaintenanceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetDomainMaintenanceStatus",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/opensearch/domain/{DomainName}/domainMaintenance",
-	Code: 200})
-
-var GetIndex = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetIndex",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/opensearch/domain/{DomainName}/index/{IndexName}",
-	Code: 200})
-
-var GetMigration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetMigration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/opensearch/app-migrations/{migrationId}",
-	Code: 200})
-
-var GetPackageVersionHistory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetPackageVersionHistory",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/packages/{PackageID}/history",
-	Code: 200})
-
-var GetUpgradeHistory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetUpgradeHistory",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/opensearch/upgradeDomain/{DomainName}/history",
-	Code: 200})
-
-var GetUpgradeStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetUpgradeStatus",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/opensearch/upgradeDomain/{DomainName}/status",
-	Code: 200})
-
-var InsightFeedback = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InsightFeedback",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/opensearch/insight-feedback",
-	Code: 200})
-
-var ListApplications = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListApplications",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/opensearch/list-applications",
-	Code: 200})
-
-var ListDataSourceAttachments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListDataSourceAttachments",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/opensearch/application/{id}/listDataSourceAttachments",
-	Code: 200})
-
-var ListDataSources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListDataSources",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/opensearch/domain/{DomainName}/dataSource",
-	Code: 200})
-
-var ListDirectQueryDataSources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListDirectQueryDataSources",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/opensearch/directQueryDataSource",
-	Code: 200})
-
-var ListDomainMaintenances = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListDomainMaintenances",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/opensearch/domain/{DomainName}/domainMaintenances",
-	Code: 200})
-
-var ListDomainNames = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListDomainNames",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/domain",
-	Code: 200})
-
-var ListDomainsForPackage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListDomainsForPackage",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/packages/{PackageID}/domains",
-	Code: 200})
-
-var ListInsights = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListInsights",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/opensearch/insights",
-	Code: 200})
-
-var ListInstanceTypeDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListInstanceTypeDetails",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/opensearch/instanceTypeDetails/{EngineVersion}",
-	Code: 200})
-
-var ListMigrations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListMigrations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/opensearch/app-migrations",
-	Code: 200})
-
-var ListPackagesForDomain = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListPackagesForDomain",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/domain/{DomainName}/packages",
-	Code: 200})
-
-var ListScheduledActions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListScheduledActions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/opensearch/domain/{DomainName}/scheduledActions",
-	Code: 200})
-
-var ListTags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListTags",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/tags",
-	Code: 200})
-
-var ListVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListVersions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/opensearch/versions",
-	Code: 200})
-
-var ListVpcEndpointAccess = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListVpcEndpointAccess",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/opensearch/domain/{DomainName}/listVpcEndpointAccess",
-	Code: 200})
-
-var ListVpcEndpoints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListVpcEndpoints",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/opensearch/vpcEndpoints",
-	Code: 200})
-
-var ListVpcEndpointsForDomain = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListVpcEndpointsForDomain",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2021-01-01/opensearch/domain/{DomainName}/vpcEndpoints",
-	Code: 200})
-
-var PurchaseReservedInstanceOffering = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PurchaseReservedInstanceOffering",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/opensearch/purchaseReservedInstanceOffering",
-	Code: 200})
-
-var PutDefaultApplicationSetting = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PutDefaultApplicationSetting",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/2021-01-01/opensearch/defaultApplicationSetting",
-	Code: 200})
-
-var RegisterCapability = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "RegisterCapability",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/opensearch/application/{applicationId}/capability/register",
-	Code: 200})
-
-var RejectInboundConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "RejectInboundConnection",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/2021-01-01/opensearch/cc/inboundConnection/{ConnectionId}/reject",
-	Code: 200})
-
-var RemoveTags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "RemoveTags",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/tags-removal",
-	Code: 200})
-
-var RevokeVpcEndpointAccess = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "RevokeVpcEndpointAccess",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/opensearch/domain/{DomainName}/revokeVpcEndpointAccess",
-	Code: 200})
-
-var RollbackServiceSoftwareUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "RollbackServiceSoftwareUpdate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/opensearch/serviceSoftwareUpdate/rollback",
-	Code: 200})
-
-var StartDomainMaintenance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "StartDomainMaintenance",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/opensearch/domain/{DomainName}/domainMaintenance",
-	Code: 200})
-
-var StartMigration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "StartMigration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/opensearch/app-migrations",
-	Code: 200})
-
-var StartServiceSoftwareUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "StartServiceSoftwareUpdate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/opensearch/serviceSoftwareUpdate/start",
-	Code: 200})
-
-var UpdateApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpdateApplication",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/2021-01-01/opensearch/application/{id}",
-	Code: 200})
-
-var UpdateDataSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpdateDataSource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/2021-01-01/opensearch/domain/{DomainName}/dataSource/{Name}",
-	Code: 200})
-
-var UpdateDirectQueryDataSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpdateDirectQueryDataSource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/2021-01-01/opensearch/directQueryDataSource/{DataSourceName}",
-	Code: 200})
-
-var UpdateDomainConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpdateDomainConfig",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/opensearch/domain/{DomainName}/config",
-	Code: 200})
-
-var UpdateIndex = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpdateIndex",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/2021-01-01/opensearch/domain/{DomainName}/index/{IndexName}",
-	Code: 200})
-
-var UpdatePackage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpdatePackage",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/packages/update",
-	Code: 200})
-
-var UpdatePackageScope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpdatePackageScope",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/packages/updateScope",
-	Code: 200})
-
-var UpdateScheduledAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpdateScheduledAction",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/2021-01-01/opensearch/domain/{DomainName}/scheduledAction/update",
-	Code: 200})
-
-var UpdateVpcEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpdateVpcEndpoint",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/opensearch/vpcEndpoints/update",
-	Code: 200})
-
-var UpgradeDomain = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpgradeDomain",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2021-01-01/opensearch/upgradeDomain",
-	Code: 200})
-
-var _AmazonOpenSearchService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AmazonOpenSearchService",
-}, smithy.ShapeTypeService, 0, &smithytraits.XMLNamespace{URI: "http://es.amazonaws.com/doc/2021-01-01/"})
-
-var AmazonOpenSearchService = smithy.NewServiceSchema(_AmazonOpenSearchService, "2021-01-01")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_message *smithy.Schema
-
-var AccessPoliciesStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AccessPoliciesStatus",
-}, smithy.ShapeTypeStructure, 2)
-var AccessPoliciesStatus_Options *smithy.Schema
-
-var AccessPoliciesStatus_Status *smithy.Schema
-
-var ActionSeverity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ActionSeverity",
-}, smithy.ShapeTypeEnum, 3)
-var ActionSeverity_HIGH *smithy.Schema
-
-var ActionSeverity_MEDIUM *smithy.Schema
-
-var ActionSeverity_LOW *smithy.Schema
-
-var ActionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ActionStatus",
-}, smithy.ShapeTypeEnum, 6)
-var ActionStatus_PENDING_UPDATE *smithy.Schema
-
-var ActionStatus_IN_PROGRESS *smithy.Schema
-
-var ActionStatus_FAILED *smithy.Schema
-
-var ActionStatus_COMPLETED *smithy.Schema
-
-var ActionStatus_NOT_ELIGIBLE *smithy.Schema
-
-var ActionStatus_ELIGIBLE *smithy.Schema
-
-var ActionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ActionType",
-}, smithy.ShapeTypeEnum, 3)
-var ActionType_SERVICE_SOFTWARE_UPDATE *smithy.Schema
-
-var ActionType_JVM_HEAP_SIZE_TUNING *smithy.Schema
-
-var ActionType_JVM_YOUNG_GEN_TUNING *smithy.Schema
-
-var AdditionalLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AdditionalLimit",
-}, smithy.ShapeTypeStructure, 2)
-var AdditionalLimit_LimitName *smithy.Schema
-
-var AdditionalLimit_LimitValues *smithy.Schema
-
-var _AdditionalLimitList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AdditionalLimitList",
-}, smithy.ShapeTypeList, 1)
-var _AdditionalLimitList_member *smithy.Schema
-
-var _AdvancedOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AdvancedOptions",
-}, smithy.ShapeTypeMap, 2)
-var _AdvancedOptions_key *smithy.Schema
-
-var _AdvancedOptions_value *smithy.Schema
-
-var AdvancedOptionsStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AdvancedOptionsStatus",
-}, smithy.ShapeTypeStructure, 2)
-var AdvancedOptionsStatus_Options *smithy.Schema
-
-var AdvancedOptionsStatus_Status *smithy.Schema
-
-var AdvancedSecurityOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AdvancedSecurityOptions",
-}, smithy.ShapeTypeStructure, 7)
-var AdvancedSecurityOptions_Enabled *smithy.Schema
-
-var AdvancedSecurityOptions_InternalUserDatabaseEnabled *smithy.Schema
-
-var AdvancedSecurityOptions_SAMLOptions *smithy.Schema
-
-var AdvancedSecurityOptions_JWTOptions *smithy.Schema
-
-var AdvancedSecurityOptions_IAMFederationOptions *smithy.Schema
-
-var AdvancedSecurityOptions_AnonymousAuthDisableDate *smithy.Schema
-
-var AdvancedSecurityOptions_AnonymousAuthEnabled *smithy.Schema
-
-var AdvancedSecurityOptionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AdvancedSecurityOptionsInput",
-}, smithy.ShapeTypeStructure, 7)
-var AdvancedSecurityOptionsInput_Enabled *smithy.Schema
-
-var AdvancedSecurityOptionsInput_InternalUserDatabaseEnabled *smithy.Schema
-
-var AdvancedSecurityOptionsInput_MasterUserOptions *smithy.Schema
-
-var AdvancedSecurityOptionsInput_SAMLOptions *smithy.Schema
-
-var AdvancedSecurityOptionsInput_JWTOptions *smithy.Schema
-
-var AdvancedSecurityOptionsInput_IAMFederationOptions *smithy.Schema
-
-var AdvancedSecurityOptionsInput_AnonymousAuthEnabled *smithy.Schema
-
-var AdvancedSecurityOptionsStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AdvancedSecurityOptionsStatus",
-}, smithy.ShapeTypeStructure, 2)
-var AdvancedSecurityOptionsStatus_Options *smithy.Schema
-
-var AdvancedSecurityOptionsStatus_Status *smithy.Schema
-
-var AIConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AIConfig",
-}, smithy.ShapeTypeStructure, 0)
-
-var AIMLOptionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AIMLOptionsInput",
-}, smithy.ShapeTypeStructure, 3)
-var AIMLOptionsInput_NaturalLanguageQueryGenerationOptions *smithy.Schema
-
-var AIMLOptionsInput_S3VectorsEngine *smithy.Schema
-
-var AIMLOptionsInput_ServerlessVectorAcceleration *smithy.Schema
-
-var AIMLOptionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AIMLOptionsOutput",
-}, smithy.ShapeTypeStructure, 3)
-var AIMLOptionsOutput_NaturalLanguageQueryGenerationOptions *smithy.Schema
-
-var AIMLOptionsOutput_S3VectorsEngine *smithy.Schema
-
-var AIMLOptionsOutput_ServerlessVectorAcceleration *smithy.Schema
-
-var AIMLOptionsStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AIMLOptionsStatus",
-}, smithy.ShapeTypeStructure, 2)
-var AIMLOptionsStatus_Options *smithy.Schema
-
-var AIMLOptionsStatus_Status *smithy.Schema
-
-var _AMPWorkspaceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AMPWorkspaceArn",
-}, smithy.ShapeTypeString, 0)
-
-var AppConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AppConfig",
-}, smithy.ShapeTypeStructure, 2)
-var AppConfig_key *smithy.Schema
-
-var AppConfig_value *smithy.Schema
-
-var _AppConfigs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AppConfigs",
-}, smithy.ShapeTypeList, 1)
-var _AppConfigs_member *smithy.Schema
-
-var AppConfigType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AppConfigType",
-}, smithy.ShapeTypeEnum, 2)
-var AppConfigType_OpensearchDashboardAdminUsers *smithy.Schema
-
-var AppConfigType_OpensearchDashboardAdminGroups *smithy.Schema
-
-var _AppConfigValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AppConfigValue",
-}, smithy.ShapeTypeString, 0)
-
-var _ApplicationId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ApplicationId",
-}, smithy.ShapeTypeString, 0)
-
-var _ApplicationName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ApplicationName",
-}, smithy.ShapeTypeString, 0)
-
-var ApplicationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ApplicationStatus",
-}, smithy.ShapeTypeEnum, 5)
-var ApplicationStatus_CREATING *smithy.Schema
-
-var ApplicationStatus_UPDATING *smithy.Schema
-
-var ApplicationStatus_DELETING *smithy.Schema
-
-var ApplicationStatus_ACTIVE *smithy.Schema
-
-var ApplicationStatus_FAILED *smithy.Schema
-
-var _ApplicationStatuses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ApplicationStatuses",
-}, smithy.ShapeTypeList, 1)
-var _ApplicationStatuses_member *smithy.Schema
-
-var _ApplicationSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ApplicationSummaries",
-}, smithy.ShapeTypeList, 1)
-var _ApplicationSummaries_member *smithy.Schema
-
-var ApplicationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ApplicationSummary",
-}, smithy.ShapeTypeStructure, 7)
-var ApplicationSummary_id *smithy.Schema
-
-var ApplicationSummary_arn *smithy.Schema
-
-var ApplicationSummary_name *smithy.Schema
-
-var ApplicationSummary_endpoint *smithy.Schema
-
-var ApplicationSummary_status *smithy.Schema
-
-var ApplicationSummary_createdAt *smithy.Schema
-
-var ApplicationSummary_lastUpdatedAt *smithy.Schema
-
-var _ARN = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ARN",
-}, smithy.ShapeTypeString, 0)
-
-var AuthorizedPrincipal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AuthorizedPrincipal",
-}, smithy.ShapeTypeStructure, 3)
-var AuthorizedPrincipal_PrincipalType *smithy.Schema
-
-var AuthorizedPrincipal_Principal *smithy.Schema
-
-var AuthorizedPrincipal_ServiceOptions *smithy.Schema
-
-var _AuthorizedPrincipalList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AuthorizedPrincipalList",
-}, smithy.ShapeTypeList, 1)
-var _AuthorizedPrincipalList_member *smithy.Schema
-
-var AutomatedSnapshotPauseOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AutomatedSnapshotPauseOptions",
-}, smithy.ShapeTypeStructure, 4)
-var AutomatedSnapshotPauseOptions_Enabled *smithy.Schema
-
-var AutomatedSnapshotPauseOptions_StartTime *smithy.Schema
-
-var AutomatedSnapshotPauseOptions_EndTime *smithy.Schema
-
-var AutomatedSnapshotPauseOptions_State *smithy.Schema
-
-var AutomatedSnapshotPauseOptionsStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AutomatedSnapshotPauseOptionsStatus",
-}, smithy.ShapeTypeStructure, 2)
-var AutomatedSnapshotPauseOptionsStatus_Options *smithy.Schema
-
-var AutomatedSnapshotPauseOptionsStatus_Status *smithy.Schema
-
-var AutomatedSnapshotPauseRequestOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AutomatedSnapshotPauseRequestOptions",
-}, smithy.ShapeTypeStructure, 3)
-var AutomatedSnapshotPauseRequestOptions_Enabled *smithy.Schema
-
-var AutomatedSnapshotPauseRequestOptions_StartTime *smithy.Schema
-
-var AutomatedSnapshotPauseRequestOptions_EndTime *smithy.Schema
-
-var AutoTune = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AutoTune",
-}, smithy.ShapeTypeStructure, 2)
-var AutoTune_AutoTuneType *smithy.Schema
-
-var AutoTune_AutoTuneDetails *smithy.Schema
-
-var _AutoTuneDate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AutoTuneDate",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var AutoTuneDesiredState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AutoTuneDesiredState",
-}, smithy.ShapeTypeEnum, 2)
-var AutoTuneDesiredState_ENABLED *smithy.Schema
-
-var AutoTuneDesiredState_DISABLED *smithy.Schema
-
-var AutoTuneDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AutoTuneDetails",
-}, smithy.ShapeTypeStructure, 1)
-var AutoTuneDetails_ScheduledAutoTuneDetails *smithy.Schema
-
-var _AutoTuneList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AutoTuneList",
-}, smithy.ShapeTypeList, 1)
-var _AutoTuneList_member *smithy.Schema
-
-var AutoTuneMaintenanceSchedule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AutoTuneMaintenanceSchedule",
-}, smithy.ShapeTypeStructure, 3)
-var AutoTuneMaintenanceSchedule_StartAt *smithy.Schema
-
-var AutoTuneMaintenanceSchedule_Duration *smithy.Schema
-
-var AutoTuneMaintenanceSchedule_CronExpressionForRecurrence *smithy.Schema
-
-var _AutoTuneMaintenanceScheduleList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AutoTuneMaintenanceScheduleList",
-}, smithy.ShapeTypeList, 1)
-var _AutoTuneMaintenanceScheduleList_member *smithy.Schema
-
-var AutoTuneOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AutoTuneOptions",
-}, smithy.ShapeTypeStructure, 4)
-var AutoTuneOptions_DesiredState *smithy.Schema
-
-var AutoTuneOptions_RollbackOnDisable *smithy.Schema
-
-var AutoTuneOptions_MaintenanceSchedules *smithy.Schema
-
-var AutoTuneOptions_UseOffPeakWindow *smithy.Schema
-
-var AutoTuneOptionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AutoTuneOptionsInput",
-}, smithy.ShapeTypeStructure, 3)
-var AutoTuneOptionsInput_DesiredState *smithy.Schema
-
-var AutoTuneOptionsInput_MaintenanceSchedules *smithy.Schema
-
-var AutoTuneOptionsInput_UseOffPeakWindow *smithy.Schema
-
-var AutoTuneOptionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AutoTuneOptionsOutput",
-}, smithy.ShapeTypeStructure, 3)
-var AutoTuneOptionsOutput_State *smithy.Schema
-
-var AutoTuneOptionsOutput_ErrorMessage *smithy.Schema
-
-var AutoTuneOptionsOutput_UseOffPeakWindow *smithy.Schema
-
-var AutoTuneOptionsStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AutoTuneOptionsStatus",
-}, smithy.ShapeTypeStructure, 2)
-var AutoTuneOptionsStatus_Options *smithy.Schema
-
-var AutoTuneOptionsStatus_Status *smithy.Schema
-
-var AutoTuneState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AutoTuneState",
-}, smithy.ShapeTypeEnum, 9)
-var AutoTuneState_ENABLED *smithy.Schema
-
-var AutoTuneState_DISABLED *smithy.Schema
-
-var AutoTuneState_ENABLE_IN_PROGRESS *smithy.Schema
-
-var AutoTuneState_DISABLE_IN_PROGRESS *smithy.Schema
-
-var AutoTuneState_DISABLED_AND_ROLLBACK_SCHEDULED *smithy.Schema
-
-var AutoTuneState_DISABLED_AND_ROLLBACK_IN_PROGRESS *smithy.Schema
-
-var AutoTuneState_DISABLED_AND_ROLLBACK_COMPLETE *smithy.Schema
-
-var AutoTuneState_DISABLED_AND_ROLLBACK_ERROR *smithy.Schema
-
-var AutoTuneState_ERROR *smithy.Schema
-
-var AutoTuneStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AutoTuneStatus",
-}, smithy.ShapeTypeStructure, 6)
-var AutoTuneStatus_CreationDate *smithy.Schema
-
-var AutoTuneStatus_UpdateDate *smithy.Schema
-
-var AutoTuneStatus_UpdateVersion *smithy.Schema
-
-var AutoTuneStatus_State *smithy.Schema
-
-var AutoTuneStatus_ErrorMessage *smithy.Schema
-
-var AutoTuneStatus_PendingDeletion *smithy.Schema
-
-var AutoTuneType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AutoTuneType",
-}, smithy.ShapeTypeEnum, 1)
-var AutoTuneType_SCHEDULED_ACTION *smithy.Schema
-
-var _AvailabilityZone = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AvailabilityZone",
-}, smithy.ShapeTypeString, 0)
-
-var AvailabilityZoneInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AvailabilityZoneInfo",
-}, smithy.ShapeTypeStructure, 6)
-var AvailabilityZoneInfo_AvailabilityZoneName *smithy.Schema
-
-var AvailabilityZoneInfo_ZoneStatus *smithy.Schema
-
-var AvailabilityZoneInfo_ConfiguredDataNodeCount *smithy.Schema
-
-var AvailabilityZoneInfo_AvailableDataNodeCount *smithy.Schema
-
-var AvailabilityZoneInfo_TotalShards *smithy.Schema
-
-var AvailabilityZoneInfo_TotalUnAssignedShards *smithy.Schema
-
-var _AvailabilityZoneInfoList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AvailabilityZoneInfoList",
-}, smithy.ShapeTypeList, 1)
-var _AvailabilityZoneInfoList_member *smithy.Schema
-
-var _AvailabilityZoneList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AvailabilityZoneList",
-}, smithy.ShapeTypeList, 1)
-var _AvailabilityZoneList_member *smithy.Schema
-
-var _AWSAccount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AWSAccount",
-}, smithy.ShapeTypeString, 0)
-
-var AWSDomainInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AWSDomainInformation",
-}, smithy.ShapeTypeStructure, 3)
-var AWSDomainInformation_OwnerId *smithy.Schema
-
-var AWSDomainInformation_DomainName *smithy.Schema
-
-var AWSDomainInformation_Region *smithy.Schema
-
-var AWSServicePrincipal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AWSServicePrincipal",
-}, smithy.ShapeTypeEnum, 1)
-var AWSServicePrincipal_application_opensearchservice_amazonaws_com *smithy.Schema
-
-var _BackendRole = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "BackendRole",
-}, smithy.ShapeTypeString, 0)
-
-var BaseException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "BaseException",
-}, smithy.ShapeTypeStructure, 1)
-var BaseException_message *smithy.Schema
-
-var _Boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "Boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var CancelledChangeProperty = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CancelledChangeProperty",
-}, smithy.ShapeTypeStructure, 3)
-var CancelledChangeProperty_PropertyName *smithy.Schema
-
-var CancelledChangeProperty_CancelledValue *smithy.Schema
-
-var CancelledChangeProperty_ActiveValue *smithy.Schema
-
-var _CancelledChangePropertyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CancelledChangePropertyList",
-}, smithy.ShapeTypeList, 1)
-var _CancelledChangePropertyList_member *smithy.Schema
-
-var CapabilityBaseRequestConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CapabilityBaseRequestConfig",
-}, smithy.ShapeTypeUnion, 1)
-var CapabilityBaseRequestConfig_aiConfig *smithy.Schema
-
-var CapabilityBaseResponseConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CapabilityBaseResponseConfig",
-}, smithy.ShapeTypeUnion, 1)
-var CapabilityBaseResponseConfig_aiConfig *smithy.Schema
-
-var CapabilityExtendedResponseConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CapabilityExtendedResponseConfig",
-}, smithy.ShapeTypeUnion, 1)
-var CapabilityExtendedResponseConfig_aiConfig *smithy.Schema
-
-var CapabilityFailure = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CapabilityFailure",
-}, smithy.ShapeTypeStructure, 2)
-var CapabilityFailure_reason *smithy.Schema
-
-var CapabilityFailure_details *smithy.Schema
-
-var _CapabilityFailureDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CapabilityFailureDetails",
-}, smithy.ShapeTypeString, 0)
-
-var CapabilityFailureReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CapabilityFailureReason",
-}, smithy.ShapeTypeEnum, 1)
-var CapabilityFailureReason_KMS_KEY_INSUFFICIENT_PERMISSION *smithy.Schema
-
-var _CapabilityFailures = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CapabilityFailures",
-}, smithy.ShapeTypeList, 1)
-var _CapabilityFailures_member *smithy.Schema
-
-var _CapabilityName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CapabilityName",
-}, smithy.ShapeTypeString, 0)
-
-var CapabilityStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CapabilityStatus",
-}, smithy.ShapeTypeEnum, 7)
-var CapabilityStatus_CREATING *smithy.Schema
-
-var CapabilityStatus_CREATE_FAILED *smithy.Schema
-
-var CapabilityStatus_ACTIVE *smithy.Schema
-
-var CapabilityStatus_UPDATING *smithy.Schema
-
-var CapabilityStatus_UPDATE_FAILED *smithy.Schema
-
-var CapabilityStatus_DELETING *smithy.Schema
-
-var CapabilityStatus_DELETE_FAILED *smithy.Schema
-
-var ChangeProgressDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ChangeProgressDetails",
-}, smithy.ShapeTypeStructure, 6)
-var ChangeProgressDetails_ChangeId *smithy.Schema
-
-var ChangeProgressDetails_Message *smithy.Schema
-
-var ChangeProgressDetails_ConfigChangeStatus *smithy.Schema
-
-var ChangeProgressDetails_InitiatedBy *smithy.Schema
-
-var ChangeProgressDetails_StartTime *smithy.Schema
-
-var ChangeProgressDetails_LastUpdatedTime *smithy.Schema
-
-var ChangeProgressStage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ChangeProgressStage",
-}, smithy.ShapeTypeStructure, 4)
-var ChangeProgressStage_Name *smithy.Schema
-
-var ChangeProgressStage_Status *smithy.Schema
-
-var ChangeProgressStage_Description *smithy.Schema
-
-var ChangeProgressStage_LastUpdated *smithy.Schema
-
-var _ChangeProgressStageList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ChangeProgressStageList",
-}, smithy.ShapeTypeList, 1)
-var _ChangeProgressStageList_member *smithy.Schema
-
-var _ChangeProgressStageName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ChangeProgressStageName",
-}, smithy.ShapeTypeString, 0)
-
-var _ChangeProgressStageStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ChangeProgressStageStatus",
-}, smithy.ShapeTypeString, 0)
-
-var ChangeProgressStatusDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ChangeProgressStatusDetails",
-}, smithy.ShapeTypeStructure, 10)
-var ChangeProgressStatusDetails_ChangeId *smithy.Schema
-
-var ChangeProgressStatusDetails_StartTime *smithy.Schema
-
-var ChangeProgressStatusDetails_Status *smithy.Schema
-
-var ChangeProgressStatusDetails_PendingProperties *smithy.Schema
-
-var ChangeProgressStatusDetails_CompletedProperties *smithy.Schema
-
-var ChangeProgressStatusDetails_TotalNumberOfStages *smithy.Schema
-
-var ChangeProgressStatusDetails_ChangeProgressStages *smithy.Schema
-
-var ChangeProgressStatusDetails_LastUpdatedTime *smithy.Schema
-
-var ChangeProgressStatusDetails_ConfigChangeStatus *smithy.Schema
-
-var ChangeProgressStatusDetails_InitiatedBy *smithy.Schema
-
-var _ClientToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ClientToken",
-}, smithy.ShapeTypeString, 0)
-
-var CloudWatchDirectQueryDataSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CloudWatchDirectQueryDataSource",
-}, smithy.ShapeTypeStructure, 1)
-var CloudWatchDirectQueryDataSource_RoleArn *smithy.Schema
-
-var _CloudWatchLogsLogGroupArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CloudWatchLogsLogGroupArn",
-}, smithy.ShapeTypeString, 0)
-
-var ClusterConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ClusterConfig",
-}, smithy.ShapeTypeStructure, 13)
-var ClusterConfig_InstanceType *smithy.Schema
-
-var ClusterConfig_InstanceCount *smithy.Schema
-
-var ClusterConfig_DedicatedMasterEnabled *smithy.Schema
-
-var ClusterConfig_ZoneAwarenessEnabled *smithy.Schema
-
-var ClusterConfig_ZoneAwarenessConfig *smithy.Schema
-
-var ClusterConfig_DedicatedMasterType *smithy.Schema
-
-var ClusterConfig_DedicatedMasterCount *smithy.Schema
-
-var ClusterConfig_WarmEnabled *smithy.Schema
-
-var ClusterConfig_WarmType *smithy.Schema
-
-var ClusterConfig_WarmCount *smithy.Schema
-
-var ClusterConfig_ColdStorageOptions *smithy.Schema
-
-var ClusterConfig_MultiAZWithStandbyEnabled *smithy.Schema
-
-var ClusterConfig_NodeOptions *smithy.Schema
-
-var ClusterConfigStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ClusterConfigStatus",
-}, smithy.ShapeTypeStructure, 2)
-var ClusterConfigStatus_Options *smithy.Schema
-
-var ClusterConfigStatus_Status *smithy.Schema
-
-var CognitoOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CognitoOptions",
-}, smithy.ShapeTypeStructure, 4)
-var CognitoOptions_Enabled *smithy.Schema
-
-var CognitoOptions_UserPoolId *smithy.Schema
-
-var CognitoOptions_IdentityPoolId *smithy.Schema
-
-var CognitoOptions_RoleArn *smithy.Schema
-
-var CognitoOptionsStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CognitoOptionsStatus",
-}, smithy.ShapeTypeStructure, 2)
-var CognitoOptionsStatus_Options *smithy.Schema
-
-var CognitoOptionsStatus_Status *smithy.Schema
-
-var ColdStorageOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ColdStorageOptions",
-}, smithy.ShapeTypeStructure, 1)
-var ColdStorageOptions_Enabled *smithy.Schema
-
-var _CommitMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CommitMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _CompatibleVersionsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CompatibleVersionsList",
-}, smithy.ShapeTypeList, 1)
-var _CompatibleVersionsList_member *smithy.Schema
-
-var CompatibleVersionsMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CompatibleVersionsMap",
-}, smithy.ShapeTypeStructure, 2)
-var CompatibleVersionsMap_SourceVersion *smithy.Schema
-
-var CompatibleVersionsMap_TargetVersions *smithy.Schema
-
-var ConfigChangeStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ConfigChangeStatus",
-}, smithy.ShapeTypeEnum, 8)
-var ConfigChangeStatus_PENDING *smithy.Schema
-
-var ConfigChangeStatus_INITIALIZING *smithy.Schema
-
-var ConfigChangeStatus_VALIDATING *smithy.Schema
-
-var ConfigChangeStatus_VALIDATION_FAILED *smithy.Schema
-
-var ConfigChangeStatus_APPLYING_CHANGES *smithy.Schema
-
-var ConfigChangeStatus_COMPLETED *smithy.Schema
-
-var ConfigChangeStatus_PENDING_USER_INPUT *smithy.Schema
-
-var ConfigChangeStatus_CANCELLED *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConflictException_message *smithy.Schema
-
-var _ConnectionAlias = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ConnectionAlias",
-}, smithy.ShapeTypeString, 0)
-
-var _ConnectionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ConnectionId",
-}, smithy.ShapeTypeString, 0)
-
-var ConnectionMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ConnectionMode",
-}, smithy.ShapeTypeEnum, 2)
-var ConnectionMode_DIRECT *smithy.Schema
-
-var ConnectionMode_VPC_ENDPOINT *smithy.Schema
-
-var ConnectionProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ConnectionProperties",
-}, smithy.ShapeTypeStructure, 2)
-var ConnectionProperties_Endpoint *smithy.Schema
-
-var ConnectionProperties_CrossClusterSearch *smithy.Schema
-
-var _ConnectionStatusMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ConnectionStatusMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _CreatedAt = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CreatedAt",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var CrossClusterSearchConnectionProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CrossClusterSearchConnectionProperties",
-}, smithy.ShapeTypeStructure, 1)
-var CrossClusterSearchConnectionProperties_SkipUnavailable *smithy.Schema
-
-var DataSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DataSource",
-}, smithy.ShapeTypeStructure, 3)
-var DataSource_dataSourceArn *smithy.Schema
-
-var DataSource_dataSourceDescription *smithy.Schema
-
-var DataSource_iamRoleForDataSourceArn *smithy.Schema
-
-var DataSourceAttachmentStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DataSourceAttachmentStatus",
-}, smithy.ShapeTypeEnum, 3)
-var DataSourceAttachmentStatus_PENDING *smithy.Schema
-
-var DataSourceAttachmentStatus_ATTACHED *smithy.Schema
-
-var DataSourceAttachmentStatus_FAILED *smithy.Schema
-
-var DataSourceAttachmentSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DataSourceAttachmentSummary",
-}, smithy.ShapeTypeStructure, 3)
-var DataSourceAttachmentSummary_attachmentId *smithy.Schema
-
-var DataSourceAttachmentSummary_dataSourceArn *smithy.Schema
-
-var DataSourceAttachmentSummary_status *smithy.Schema
-
-var _DataSourceAttachmentSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DataSourceAttachmentSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _DataSourceAttachmentSummaryList_member *smithy.Schema
-
-var _DataSourceDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DataSourceDescription",
-}, smithy.ShapeTypeString, 0)
-
-var DataSourceDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DataSourceDetails",
-}, smithy.ShapeTypeStructure, 4)
-var DataSourceDetails_DataSourceType *smithy.Schema
-
-var DataSourceDetails_Name *smithy.Schema
-
-var DataSourceDetails_Description *smithy.Schema
-
-var DataSourceDetails_Status *smithy.Schema
-
-var _DataSourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DataSourceList",
-}, smithy.ShapeTypeList, 1)
-var _DataSourceList_member *smithy.Schema
-
-var _DataSourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DataSourceName",
-}, smithy.ShapeTypeString, 0)
-
-var _DataSources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DataSources",
-}, smithy.ShapeTypeList, 1)
-var _DataSources_member *smithy.Schema
-
-var DataSourceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DataSourceStatus",
-}, smithy.ShapeTypeEnum, 2)
-var DataSourceStatus_ACTIVE *smithy.Schema
-
-var DataSourceStatus_DISABLED *smithy.Schema
-
-var DataSourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DataSourceType",
-}, smithy.ShapeTypeUnion, 1)
-var DataSourceType_S3GlueDataCatalog *smithy.Schema
-
-var DependencyFailureException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DependencyFailureException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 424})
-var DependencyFailureException_message *smithy.Schema
-
-var _DeploymentCloseDateTimeStamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeploymentCloseDateTimeStamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var DeploymentStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeploymentStatus",
-}, smithy.ShapeTypeEnum, 5)
-var DeploymentStatus_PENDING_UPDATE *smithy.Schema
-
-var DeploymentStatus_IN_PROGRESS *smithy.Schema
-
-var DeploymentStatus_COMPLETED *smithy.Schema
-
-var DeploymentStatus_NOT_ELIGIBLE *smithy.Schema
-
-var DeploymentStatus_ELIGIBLE *smithy.Schema
-
-var DeploymentStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeploymentStrategy",
-}, smithy.ShapeTypeEnum, 2)
-var DeploymentStrategy_DEFAULT *smithy.Schema
-
-var DeploymentStrategy_CAPACITY_OPTIMIZED *smithy.Schema
-
-var DeploymentStrategyOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeploymentStrategyOptions",
-}, smithy.ShapeTypeStructure, 1)
-var DeploymentStrategyOptions_DeploymentStrategy *smithy.Schema
-
-var DeploymentStrategyOptionsStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeploymentStrategyOptionsStatus",
-}, smithy.ShapeTypeStructure, 2)
-var DeploymentStrategyOptionsStatus_Options *smithy.Schema
-
-var DeploymentStrategyOptionsStatus_Status *smithy.Schema
-
-var _DeploymentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeploymentType",
-}, smithy.ShapeTypeString, 0)
-
-var DescribePackagesFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribePackagesFilter",
-}, smithy.ShapeTypeStructure, 2)
-var DescribePackagesFilter_Name *smithy.Schema
-
-var DescribePackagesFilter_Value *smithy.Schema
-
-var _DescribePackagesFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribePackagesFilterList",
-}, smithy.ShapeTypeList, 1)
-var _DescribePackagesFilterList_member *smithy.Schema
-
-var DescribePackagesFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribePackagesFilterName",
-}, smithy.ShapeTypeEnum, 6)
-var DescribePackagesFilterName_PackageID *smithy.Schema
-
-var DescribePackagesFilterName_PackageName *smithy.Schema
-
-var DescribePackagesFilterName_PackageStatus *smithy.Schema
-
-var DescribePackagesFilterName_PackageType *smithy.Schema
-
-var DescribePackagesFilterName_EngineVersion *smithy.Schema
-
-var DescribePackagesFilterName_PackageOwner *smithy.Schema
-
-var _DescribePackagesFilterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribePackagesFilterValue",
-}, smithy.ShapeTypeString, 0)
-
-var _DescribePackagesFilterValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribePackagesFilterValues",
-}, smithy.ShapeTypeList, 1)
-var _DescribePackagesFilterValues_member *smithy.Schema
-
-var _Description = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "Description",
-}, smithy.ShapeTypeString, 0)
-
-var DirectQueryDataSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DirectQueryDataSource",
-}, smithy.ShapeTypeStructure, 6)
-var DirectQueryDataSource_DataSourceName *smithy.Schema
-
-var DirectQueryDataSource_DataSourceType *smithy.Schema
-
-var DirectQueryDataSource_Description *smithy.Schema
-
-var DirectQueryDataSource_OpenSearchArns *smithy.Schema
-
-var DirectQueryDataSource_DataSourceArn *smithy.Schema
-
-var DirectQueryDataSource_TagList *smithy.Schema
-
-var _DirectQueryDataSourceDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DirectQueryDataSourceDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _DirectQueryDataSourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DirectQueryDataSourceList",
-}, smithy.ShapeTypeList, 1)
-var _DirectQueryDataSourceList_member *smithy.Schema
-
-var _DirectQueryDataSourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DirectQueryDataSourceName",
-}, smithy.ShapeTypeString, 0)
-
-var _DirectQueryDataSourceRoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DirectQueryDataSourceRoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var DirectQueryDataSourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DirectQueryDataSourceType",
-}, smithy.ShapeTypeUnion, 3)
-var DirectQueryDataSourceType_CloudWatchLog *smithy.Schema
-
-var DirectQueryDataSourceType_SecurityLake *smithy.Schema
-
-var DirectQueryDataSourceType_Prometheus *smithy.Schema
-
-var _DirectQueryOpenSearchARNList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DirectQueryOpenSearchARNList",
-}, smithy.ShapeTypeList, 1)
-var _DirectQueryOpenSearchARNList_member *smithy.Schema
-
-var DisabledOperationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DisabledOperationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var DisabledOperationException_message *smithy.Schema
-
-var _DisableTimestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DisableTimestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _DomainArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DomainArn",
-}, smithy.ShapeTypeString, 0)
-
-var DomainConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DomainConfig",
-}, smithy.ShapeTypeStructure, 25)
-var DomainConfig_EngineVersion *smithy.Schema
-
-var DomainConfig_ClusterConfig *smithy.Schema
-
-var DomainConfig_EBSOptions *smithy.Schema
-
-var DomainConfig_AccessPolicies *smithy.Schema
-
-var DomainConfig_IPAddressType *smithy.Schema
-
-var DomainConfig_SnapshotOptions *smithy.Schema
-
-var DomainConfig_VPCOptions *smithy.Schema
-
-var DomainConfig_CognitoOptions *smithy.Schema
-
-var DomainConfig_EncryptionAtRestOptions *smithy.Schema
-
-var DomainConfig_NodeToNodeEncryptionOptions *smithy.Schema
-
-var DomainConfig_AdvancedOptions *smithy.Schema
-
-var DomainConfig_LogPublishingOptions *smithy.Schema
-
-var DomainConfig_DomainEndpointOptions *smithy.Schema
-
-var DomainConfig_AdvancedSecurityOptions *smithy.Schema
-
-var DomainConfig_IdentityCenterOptions *smithy.Schema
-
-var DomainConfig_AutoTuneOptions *smithy.Schema
-
-var DomainConfig_ChangeProgressDetails *smithy.Schema
-
-var DomainConfig_OffPeakWindowOptions *smithy.Schema
-
-var DomainConfig_SoftwareUpdateOptions *smithy.Schema
-
-var DomainConfig_ModifyingProperties *smithy.Schema
-
-var DomainConfig_AIMLOptions *smithy.Schema
-
-var DomainConfig_DeploymentStrategyOptions *smithy.Schema
-
-var DomainConfig_AutomatedSnapshotPauseOptions *smithy.Schema
-
-var DomainConfig_UseCase *smithy.Schema
-
-var DomainConfig_EngineMode *smithy.Schema
-
-var DomainEndpointOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DomainEndpointOptions",
-}, smithy.ShapeTypeStructure, 5)
-var DomainEndpointOptions_EnforceHTTPS *smithy.Schema
-
-var DomainEndpointOptions_TLSSecurityPolicy *smithy.Schema
-
-var DomainEndpointOptions_CustomEndpointEnabled *smithy.Schema
-
-var DomainEndpointOptions_CustomEndpoint *smithy.Schema
-
-var DomainEndpointOptions_CustomEndpointCertificateArn *smithy.Schema
-
-var DomainEndpointOptionsStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DomainEndpointOptionsStatus",
-}, smithy.ShapeTypeStructure, 2)
-var DomainEndpointOptionsStatus_Options *smithy.Schema
-
-var DomainEndpointOptionsStatus_Status *smithy.Schema
-
-var DomainHealth = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DomainHealth",
-}, smithy.ShapeTypeEnum, 4)
-var DomainHealth_Red *smithy.Schema
-
-var DomainHealth_Yellow *smithy.Schema
-
-var DomainHealth_Green *smithy.Schema
-
-var DomainHealth_NotAvailable *smithy.Schema
-
-var _DomainId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DomainId",
-}, smithy.ShapeTypeString, 0)
-
-var DomainInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DomainInfo",
-}, smithy.ShapeTypeStructure, 2)
-var DomainInfo_DomainName *smithy.Schema
-
-var DomainInfo_EngineType *smithy.Schema
-
-var _DomainInfoList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DomainInfoList",
-}, smithy.ShapeTypeList, 1)
-var _DomainInfoList_member *smithy.Schema
-
-var DomainInformationContainer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DomainInformationContainer",
-}, smithy.ShapeTypeStructure, 1)
-var DomainInformationContainer_AWSDomainInformation *smithy.Schema
-
-var DomainMaintenanceDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DomainMaintenanceDetails",
-}, smithy.ShapeTypeStructure, 8)
-var DomainMaintenanceDetails_MaintenanceId *smithy.Schema
-
-var DomainMaintenanceDetails_DomainName *smithy.Schema
-
-var DomainMaintenanceDetails_Action *smithy.Schema
-
-var DomainMaintenanceDetails_NodeId *smithy.Schema
-
-var DomainMaintenanceDetails_Status *smithy.Schema
-
-var DomainMaintenanceDetails_StatusMessage *smithy.Schema
-
-var DomainMaintenanceDetails_CreatedAt *smithy.Schema
-
-var DomainMaintenanceDetails_UpdatedAt *smithy.Schema
-
-var _DomainMaintenanceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DomainMaintenanceList",
-}, smithy.ShapeTypeList, 1)
-var _DomainMaintenanceList_member *smithy.Schema
-
-var _DomainName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DomainName",
-}, smithy.ShapeTypeString, 0)
-
-var _DomainNameFqdn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DomainNameFqdn",
-}, smithy.ShapeTypeString, 0)
-
-var _DomainNameList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DomainNameList",
-}, smithy.ShapeTypeList, 1)
-var _DomainNameList_member *smithy.Schema
-
-var DomainNodesStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DomainNodesStatus",
-}, smithy.ShapeTypeStructure, 8)
-var DomainNodesStatus_NodeId *smithy.Schema
-
-var DomainNodesStatus_NodeType *smithy.Schema
-
-var DomainNodesStatus_AvailabilityZone *smithy.Schema
-
-var DomainNodesStatus_InstanceType *smithy.Schema
-
-var DomainNodesStatus_NodeStatus *smithy.Schema
-
-var DomainNodesStatus_StorageType *smithy.Schema
-
-var DomainNodesStatus_StorageVolumeType *smithy.Schema
-
-var DomainNodesStatus_StorageSize *smithy.Schema
-
-var _DomainNodesStatusList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DomainNodesStatusList",
-}, smithy.ShapeTypeList, 1)
-var _DomainNodesStatusList_member *smithy.Schema
-
-var DomainPackageDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DomainPackageDetails",
-}, smithy.ShapeTypeStructure, 11)
-var DomainPackageDetails_PackageID *smithy.Schema
-
-var DomainPackageDetails_PackageName *smithy.Schema
-
-var DomainPackageDetails_PackageType *smithy.Schema
-
-var DomainPackageDetails_LastUpdated *smithy.Schema
-
-var DomainPackageDetails_DomainName *smithy.Schema
-
-var DomainPackageDetails_DomainPackageStatus *smithy.Schema
-
-var DomainPackageDetails_PackageVersion *smithy.Schema
-
-var DomainPackageDetails_PrerequisitePackageIDList *smithy.Schema
-
-var DomainPackageDetails_ReferencePath *smithy.Schema
-
-var DomainPackageDetails_ErrorDetails *smithy.Schema
-
-var DomainPackageDetails_AssociationConfiguration *smithy.Schema
-
-var _DomainPackageDetailsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DomainPackageDetailsList",
-}, smithy.ShapeTypeList, 1)
-var _DomainPackageDetailsList_member *smithy.Schema
-
-var DomainPackageStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DomainPackageStatus",
-}, smithy.ShapeTypeEnum, 5)
-var DomainPackageStatus_ASSOCIATING *smithy.Schema
-
-var DomainPackageStatus_ASSOCIATION_FAILED *smithy.Schema
-
-var DomainPackageStatus_ACTIVE *smithy.Schema
-
-var DomainPackageStatus_DISSOCIATING *smithy.Schema
-
-var DomainPackageStatus_DISSOCIATION_FAILED *smithy.Schema
-
-var DomainProcessingStatusType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DomainProcessingStatusType",
-}, smithy.ShapeTypeEnum, 7)
-var DomainProcessingStatusType_CREATING *smithy.Schema
-
-var DomainProcessingStatusType_ACTIVE *smithy.Schema
-
-var DomainProcessingStatusType_MODIFYING *smithy.Schema
-
-var DomainProcessingStatusType_UPGRADING *smithy.Schema
-
-var DomainProcessingStatusType_UPDATING *smithy.Schema
-
-var DomainProcessingStatusType_ISOLATED *smithy.Schema
-
-var DomainProcessingStatusType_DELETING *smithy.Schema
-
-var DomainState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DomainState",
-}, smithy.ShapeTypeEnum, 3)
-var DomainState_Active *smithy.Schema
-
-var DomainState_Processing *smithy.Schema
-
-var DomainState_NotAvailable *smithy.Schema
-
-var DomainStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DomainStatus",
-}, smithy.ShapeTypeStructure, 38)
-var DomainStatus_DomainId *smithy.Schema
-
-var DomainStatus_DomainName *smithy.Schema
-
-var DomainStatus_ARN *smithy.Schema
-
-var DomainStatus_Created *smithy.Schema
-
-var DomainStatus_Deleted *smithy.Schema
-
-var DomainStatus_Endpoint *smithy.Schema
-
-var DomainStatus_EndpointV2 *smithy.Schema
-
-var DomainStatus_Endpoints *smithy.Schema
-
-var DomainStatus_DomainEndpointV2HostedZoneId *smithy.Schema
-
-var DomainStatus_Processing *smithy.Schema
-
-var DomainStatus_UpgradeProcessing *smithy.Schema
-
-var DomainStatus_EngineVersion *smithy.Schema
-
-var DomainStatus_ClusterConfig *smithy.Schema
-
-var DomainStatus_EBSOptions *smithy.Schema
-
-var DomainStatus_AccessPolicies *smithy.Schema
-
-var DomainStatus_IPAddressType *smithy.Schema
-
-var DomainStatus_SnapshotOptions *smithy.Schema
-
-var DomainStatus_VPCOptions *smithy.Schema
-
-var DomainStatus_CognitoOptions *smithy.Schema
-
-var DomainStatus_EncryptionAtRestOptions *smithy.Schema
-
-var DomainStatus_NodeToNodeEncryptionOptions *smithy.Schema
-
-var DomainStatus_AdvancedOptions *smithy.Schema
-
-var DomainStatus_LogPublishingOptions *smithy.Schema
-
-var DomainStatus_ServiceSoftwareOptions *smithy.Schema
-
-var DomainStatus_DomainEndpointOptions *smithy.Schema
-
-var DomainStatus_AdvancedSecurityOptions *smithy.Schema
-
-var DomainStatus_IdentityCenterOptions *smithy.Schema
-
-var DomainStatus_AutoTuneOptions *smithy.Schema
-
-var DomainStatus_ChangeProgressDetails *smithy.Schema
-
-var DomainStatus_OffPeakWindowOptions *smithy.Schema
-
-var DomainStatus_SoftwareUpdateOptions *smithy.Schema
-
-var DomainStatus_DomainProcessingStatus *smithy.Schema
-
-var DomainStatus_ModifyingProperties *smithy.Schema
-
-var DomainStatus_AIMLOptions *smithy.Schema
-
-var DomainStatus_DeploymentStrategyOptions *smithy.Schema
-
-var DomainStatus_AutomatedSnapshotPauseOptions *smithy.Schema
-
-var DomainStatus_UseCase *smithy.Schema
-
-var DomainStatus_EngineMode *smithy.Schema
-
-var _DomainStatusList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DomainStatusList",
-}, smithy.ShapeTypeList, 1)
-var _DomainStatusList_member *smithy.Schema
-
-var DomainUseCase = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DomainUseCase",
-}, smithy.ShapeTypeEnum, 4)
-var DomainUseCase_SEARCH *smithy.Schema
-
-var DomainUseCase_VECTOR *smithy.Schema
-
-var DomainUseCase_OBSERVABILITY *smithy.Schema
-
-var DomainUseCase_MIXED *smithy.Schema
-
-var _Double = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "Double",
-}, smithy.ShapeTypeDouble, 0)
-
-var _DryRun = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DryRun",
-}, smithy.ShapeTypeBoolean, 0)
-
-var DryRunMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DryRunMode",
-}, smithy.ShapeTypeEnum, 2)
-var DryRunMode_Basic *smithy.Schema
-
-var DryRunMode_Verbose *smithy.Schema
-
-var DryRunProgressStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DryRunProgressStatus",
-}, smithy.ShapeTypeStructure, 5)
-var DryRunProgressStatus_DryRunId *smithy.Schema
-
-var DryRunProgressStatus_DryRunStatus *smithy.Schema
-
-var DryRunProgressStatus_CreationDate *smithy.Schema
-
-var DryRunProgressStatus_UpdateDate *smithy.Schema
-
-var DryRunProgressStatus_ValidationFailures *smithy.Schema
-
-var DryRunResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DryRunResults",
-}, smithy.ShapeTypeStructure, 2)
-var DryRunResults_DeploymentType *smithy.Schema
-
-var DryRunResults_Message *smithy.Schema
-
-var Duration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "Duration",
-}, smithy.ShapeTypeStructure, 2)
-var Duration_Value *smithy.Schema
-
-var Duration_Unit *smithy.Schema
-
-var _DurationValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DurationValue",
-}, smithy.ShapeTypeLong, 0)
-
-var EBSOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "EBSOptions",
-}, smithy.ShapeTypeStructure, 5)
-var EBSOptions_EBSEnabled *smithy.Schema
-
-var EBSOptions_VolumeType *smithy.Schema
-
-var EBSOptions_VolumeSize *smithy.Schema
-
-var EBSOptions_Iops *smithy.Schema
-
-var EBSOptions_Throughput *smithy.Schema
-
-var EBSOptionsStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "EBSOptionsStatus",
-}, smithy.ShapeTypeStructure, 2)
-var EBSOptionsStatus_Options *smithy.Schema
-
-var EBSOptionsStatus_Status *smithy.Schema
-
-var EncryptionAtRestOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "EncryptionAtRestOptions",
-}, smithy.ShapeTypeStructure, 2)
-var EncryptionAtRestOptions_Enabled *smithy.Schema
-
-var EncryptionAtRestOptions_KmsKeyId *smithy.Schema
-
-var EncryptionAtRestOptionsStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "EncryptionAtRestOptionsStatus",
-}, smithy.ShapeTypeStructure, 2)
-var EncryptionAtRestOptionsStatus_Options *smithy.Schema
-
-var EncryptionAtRestOptionsStatus_Status *smithy.Schema
-
-var _Endpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "Endpoint",
-}, smithy.ShapeTypeString, 0)
-
-var _EndpointsMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "EndpointsMap",
-}, smithy.ShapeTypeMap, 2)
-var _EndpointsMap_key *smithy.Schema
-
-var _EndpointsMap_value *smithy.Schema
-
-var EngineMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "EngineMode",
-}, smithy.ShapeTypeEnum, 2)
-var EngineMode_GENERAL *smithy.Schema
-
-var EngineMode_OPTIMIZED *smithy.Schema
-
-var EngineModeStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "EngineModeStatus",
-}, smithy.ShapeTypeStructure, 2)
-var EngineModeStatus_Options *smithy.Schema
-
-var EngineModeStatus_Status *smithy.Schema
-
-var EngineType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "EngineType",
-}, smithy.ShapeTypeEnum, 2)
-var EngineType_OpenSearch *smithy.Schema
-
-var EngineType_Elasticsearch *smithy.Schema
-
-var _EngineVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "EngineVersion",
-}, smithy.ShapeTypeString, 0)
-
-var EnvironmentInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "EnvironmentInfo",
-}, smithy.ShapeTypeStructure, 1)
-var EnvironmentInfo_AvailabilityZoneInformation *smithy.Schema
-
-var _EnvironmentInfoList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "EnvironmentInfoList",
-}, smithy.ShapeTypeList, 1)
-var _EnvironmentInfoList_member *smithy.Schema
-
-var ErrorDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ErrorDetails",
-}, smithy.ShapeTypeStructure, 2)
-var ErrorDetails_ErrorType *smithy.Schema
-
-var ErrorDetails_ErrorMessage *smithy.Schema
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _ErrorType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ErrorType",
-}, smithy.ShapeTypeString, 0)
-
-var ExportOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ExportOptions",
-}, smithy.ShapeTypeStructure, 3)
-var ExportOptions_types *smithy.Schema
-
-var ExportOptions_objects *smithy.Schema
-
-var ExportOptions_includeReferencesDeep *smithy.Schema
-
-var Filter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "Filter",
-}, smithy.ShapeTypeStructure, 2)
-var Filter_Name *smithy.Schema
-
-var Filter_Values *smithy.Schema
-
-var _FilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "FilterList",
-}, smithy.ShapeTypeList, 1)
-var _FilterList_member *smithy.Schema
-
-var _GUID = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GUID",
-}, smithy.ShapeTypeString, 0)
-
-var _GUIDList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GUIDList",
-}, smithy.ShapeTypeList, 1)
-var _GUIDList_member *smithy.Schema
-
-var _HostedZoneId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "HostedZoneId",
-}, smithy.ShapeTypeString, 0)
-
-var IAMFederationOptionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "IAMFederationOptionsInput",
-}, smithy.ShapeTypeStructure, 3)
-var IAMFederationOptionsInput_Enabled *smithy.Schema
-
-var IAMFederationOptionsInput_SubjectKey *smithy.Schema
-
-var IAMFederationOptionsInput_RolesKey *smithy.Schema
-
-var IAMFederationOptionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "IAMFederationOptionsOutput",
-}, smithy.ShapeTypeStructure, 3)
-var IAMFederationOptionsOutput_Enabled *smithy.Schema
-
-var IAMFederationOptionsOutput_SubjectKey *smithy.Schema
-
-var IAMFederationOptionsOutput_RolesKey *smithy.Schema
-
-var _IAMFederationRolesKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "IAMFederationRolesKey",
-}, smithy.ShapeTypeString, 0)
-
-var _IAMFederationSubjectKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "IAMFederationSubjectKey",
-}, smithy.ShapeTypeString, 0)
-
-var IamIdentityCenterOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "IamIdentityCenterOptions",
-}, smithy.ShapeTypeStructure, 4)
-var IamIdentityCenterOptions_enabled *smithy.Schema
-
-var IamIdentityCenterOptions_iamIdentityCenterInstanceArn *smithy.Schema
-
-var IamIdentityCenterOptions_iamRoleForIdentityCenterApplicationArn *smithy.Schema
-
-var IamIdentityCenterOptions_iamIdentityCenterApplicationArn *smithy.Schema
-
-var IamIdentityCenterOptionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "IamIdentityCenterOptionsInput",
-}, smithy.ShapeTypeStructure, 3)
-var IamIdentityCenterOptionsInput_enabled *smithy.Schema
-
-var IamIdentityCenterOptionsInput_iamIdentityCenterInstanceArn *smithy.Schema
-
-var IamIdentityCenterOptionsInput_iamRoleForIdentityCenterApplicationArn *smithy.Schema
-
-var _Id = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "Id",
-}, smithy.ShapeTypeString, 0)
-
-var _IdentityCenterApplicationARN = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "IdentityCenterApplicationARN",
-}, smithy.ShapeTypeString, 0)
-
-var _IdentityCenterInstanceARN = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "IdentityCenterInstanceARN",
-}, smithy.ShapeTypeString, 0)
-
-var IdentityCenterOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "IdentityCenterOptions",
-}, smithy.ShapeTypeStructure, 7)
-var IdentityCenterOptions_EnabledAPIAccess *smithy.Schema
-
-var IdentityCenterOptions_IdentityCenterInstanceARN *smithy.Schema
-
-var IdentityCenterOptions_IdentityCenterInstanceRegion *smithy.Schema
-
-var IdentityCenterOptions_SubjectKey *smithy.Schema
-
-var IdentityCenterOptions_RolesKey *smithy.Schema
-
-var IdentityCenterOptions_IdentityCenterApplicationARN *smithy.Schema
-
-var IdentityCenterOptions_IdentityStoreId *smithy.Schema
-
-var IdentityCenterOptionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "IdentityCenterOptionsInput",
-}, smithy.ShapeTypeStructure, 5)
-var IdentityCenterOptionsInput_EnabledAPIAccess *smithy.Schema
-
-var IdentityCenterOptionsInput_IdentityCenterInstanceARN *smithy.Schema
-
-var IdentityCenterOptionsInput_IdentityCenterInstanceRegion *smithy.Schema
-
-var IdentityCenterOptionsInput_SubjectKey *smithy.Schema
-
-var IdentityCenterOptionsInput_RolesKey *smithy.Schema
-
-var IdentityCenterOptionsStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "IdentityCenterOptionsStatus",
-}, smithy.ShapeTypeStructure, 2)
-var IdentityCenterOptionsStatus_Options *smithy.Schema
-
-var IdentityCenterOptionsStatus_Status *smithy.Schema
-
-var _IdentityPoolId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "IdentityPoolId",
-}, smithy.ShapeTypeString, 0)
-
-var _IdentityStoreId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "IdentityStoreId",
-}, smithy.ShapeTypeString, 0)
-
-var InboundConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InboundConnection",
-}, smithy.ShapeTypeStructure, 5)
-var InboundConnection_LocalDomainInfo *smithy.Schema
-
-var InboundConnection_RemoteDomainInfo *smithy.Schema
-
-var InboundConnection_ConnectionId *smithy.Schema
-
-var InboundConnection_ConnectionStatus *smithy.Schema
-
-var InboundConnection_ConnectionMode *smithy.Schema
-
-var _InboundConnections = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InboundConnections",
-}, smithy.ShapeTypeList, 1)
-var _InboundConnections_member *smithy.Schema
-
-var InboundConnectionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InboundConnectionStatus",
-}, smithy.ShapeTypeStructure, 2)
-var InboundConnectionStatus_StatusCode *smithy.Schema
-
-var InboundConnectionStatus_Message *smithy.Schema
-
-var InboundConnectionStatusCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InboundConnectionStatusCode",
-}, smithy.ShapeTypeEnum, 8)
-var InboundConnectionStatusCode_PENDING_ACCEPTANCE *smithy.Schema
-
-var InboundConnectionStatusCode_APPROVED *smithy.Schema
-
-var InboundConnectionStatusCode_PROVISIONING *smithy.Schema
-
-var InboundConnectionStatusCode_ACTIVE *smithy.Schema
-
-var InboundConnectionStatusCode_REJECTING *smithy.Schema
-
-var InboundConnectionStatusCode_REJECTED *smithy.Schema
-
-var InboundConnectionStatusCode_DELETING *smithy.Schema
-
-var InboundConnectionStatusCode_DELETED *smithy.Schema
-
-var _IndexName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "IndexName",
-}, smithy.ShapeTypeString, 0)
-
-var _IndexSchema = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "IndexSchema",
-}, smithy.ShapeTypeDocument, 0)
-
-var IndexStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "IndexStatus",
-}, smithy.ShapeTypeEnum, 3)
-var IndexStatus_CREATED *smithy.Schema
-
-var IndexStatus_UPDATED *smithy.Schema
-
-var IndexStatus_DELETED *smithy.Schema
-
-var InitiatedBy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InitiatedBy",
-}, smithy.ShapeTypeEnum, 2)
-var InitiatedBy_CUSTOMER *smithy.Schema
-
-var InitiatedBy_SERVICE *smithy.Schema
-
-var Insight = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "Insight",
-}, smithy.ShapeTypeStructure, 8)
-var Insight_InsightId *smithy.Schema
-
-var Insight_DisplayName *smithy.Schema
-
-var Insight_Type *smithy.Schema
-
-var Insight_Priority *smithy.Schema
-
-var Insight_Status *smithy.Schema
-
-var Insight_CreationTime *smithy.Schema
-
-var Insight_UpdateTime *smithy.Schema
-
-var Insight_IsExperimental *smithy.Schema
-
-var InsightEntity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InsightEntity",
-}, smithy.ShapeTypeStructure, 2)
-var InsightEntity_Type *smithy.Schema
-
-var InsightEntity_Value *smithy.Schema
-
-var InsightEntityType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InsightEntityType",
-}, smithy.ShapeTypeEnum, 2)
-var InsightEntityType_ACCOUNT *smithy.Schema
-
-var InsightEntityType_DOMAIN *smithy.Schema
-
-var _InsightEntityValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InsightEntityValue",
-}, smithy.ShapeTypeString, 0)
-
-var InsightFeedbackEntity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InsightFeedbackEntity",
-}, smithy.ShapeTypeStructure, 2)
-var InsightFeedbackEntity_Type *smithy.Schema
-
-var InsightFeedbackEntity_Value *smithy.Schema
-
-var InsightFeedbackEntityType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InsightFeedbackEntityType",
-}, smithy.ShapeTypeEnum, 1)
-var InsightFeedbackEntityType_DOMAIN *smithy.Schema
-
-var _InsightFeedbackText = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InsightFeedbackText",
-}, smithy.ShapeTypeString, 0)
-
-var InsightFeedbackThumbs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InsightFeedbackThumbs",
-}, smithy.ShapeTypeEnum, 2)
-var InsightFeedbackThumbs_UP *smithy.Schema
-
-var InsightFeedbackThumbs_DOWN *smithy.Schema
-
-var InsightField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InsightField",
-}, smithy.ShapeTypeStructure, 3)
-var InsightField_Name *smithy.Schema
-
-var InsightField_Type *smithy.Schema
-
-var InsightField_Value *smithy.Schema
-
-var _InsightFieldList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InsightFieldList",
-}, smithy.ShapeTypeList, 1)
-var _InsightFieldList_member *smithy.Schema
-
-var InsightFieldType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InsightFieldType",
-}, smithy.ShapeTypeEnum, 2)
-var InsightFieldType_TEXT *smithy.Schema
-
-var InsightFieldType_METRIC *smithy.Schema
-
-var _InsightList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InsightList",
-}, smithy.ShapeTypeList, 1)
-var _InsightList_member *smithy.Schema
-
-var _InsightPageSize = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InsightPageSize",
-}, smithy.ShapeTypeInteger, 0)
-
-var InsightPriorityLevel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InsightPriorityLevel",
-}, smithy.ShapeTypeEnum, 4)
-var InsightPriorityLevel_CRITICAL *smithy.Schema
-
-var InsightPriorityLevel_HIGH *smithy.Schema
-
-var InsightPriorityLevel_MEDIUM *smithy.Schema
-
-var InsightPriorityLevel_LOW *smithy.Schema
-
-var InsightResponseStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InsightResponseStatus",
-}, smithy.ShapeTypeEnum, 2)
-var InsightResponseStatus_SUCCESS *smithy.Schema
-
-var InsightResponseStatus_ERROR *smithy.Schema
-
-var InsightSortOrder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InsightSortOrder",
-}, smithy.ShapeTypeEnum, 2)
-var InsightSortOrder_ASC *smithy.Schema
-
-var InsightSortOrder_DESC *smithy.Schema
-
-var InsightStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InsightStatus",
-}, smithy.ShapeTypeEnum, 3)
-var InsightStatus_ACTIVE *smithy.Schema
-
-var InsightStatus_RESOLVED *smithy.Schema
-
-var InsightStatus_DISMISSED *smithy.Schema
-
-var InsightTimeRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InsightTimeRange",
-}, smithy.ShapeTypeStructure, 2)
-var InsightTimeRange_From *smithy.Schema
-
-var InsightTimeRange_To *smithy.Schema
-
-var InsightType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InsightType",
-}, smithy.ShapeTypeEnum, 2)
-var InsightType_EVENT *smithy.Schema
-
-var InsightType_RECOMMENDATION *smithy.Schema
-
-var _InstanceCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InstanceCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var InstanceCountLimits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InstanceCountLimits",
-}, smithy.ShapeTypeStructure, 2)
-var InstanceCountLimits_MinimumInstanceCount *smithy.Schema
-
-var InstanceCountLimits_MaximumInstanceCount *smithy.Schema
-
-var InstanceLimits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InstanceLimits",
-}, smithy.ShapeTypeStructure, 1)
-var InstanceLimits_InstanceCountLimits *smithy.Schema
-
-var _InstanceRole = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InstanceRole",
-}, smithy.ShapeTypeString, 0)
-
-var _InstanceRoleList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InstanceRoleList",
-}, smithy.ShapeTypeList, 1)
-var _InstanceRoleList_member *smithy.Schema
-
-var InstanceTypeDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InstanceTypeDetails",
-}, smithy.ShapeTypeStructure, 8)
-var InstanceTypeDetails_InstanceType *smithy.Schema
-
-var InstanceTypeDetails_EncryptionEnabled *smithy.Schema
-
-var InstanceTypeDetails_CognitoEnabled *smithy.Schema
-
-var InstanceTypeDetails_AppLogsEnabled *smithy.Schema
-
-var InstanceTypeDetails_AdvancedSecurityEnabled *smithy.Schema
-
-var InstanceTypeDetails_WarmEnabled *smithy.Schema
-
-var InstanceTypeDetails_InstanceRole *smithy.Schema
-
-var InstanceTypeDetails_AvailabilityZones *smithy.Schema
-
-var _InstanceTypeDetailsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InstanceTypeDetailsList",
-}, smithy.ShapeTypeList, 1)
-var _InstanceTypeDetailsList_member *smithy.Schema
-
-var _InstanceTypeString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InstanceTypeString",
-}, smithy.ShapeTypeString, 0)
-
-var _Integer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "Integer",
-}, smithy.ShapeTypeInteger, 0)
-
-var _IntegerClass = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "IntegerClass",
-}, smithy.ShapeTypeInteger, 0)
-
-var InternalException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InternalException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalException_message *smithy.Schema
-
-var InvalidPaginationTokenException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InvalidPaginationTokenException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidPaginationTokenException_message *smithy.Schema
-
-var InvalidTypeException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InvalidTypeException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var InvalidTypeException_message *smithy.Schema
-
-var IPAddressType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "IPAddressType",
-}, smithy.ShapeTypeEnum, 2)
-var IPAddressType_IPV4 *smithy.Schema
-
-var IPAddressType_DUALSTACK *smithy.Schema
-
-var IPAddressTypeStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "IPAddressTypeStatus",
-}, smithy.ShapeTypeStructure, 2)
-var IPAddressTypeStatus_Options *smithy.Schema
-
-var IPAddressTypeStatus_Status *smithy.Schema
-
-var _Issue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "Issue",
-}, smithy.ShapeTypeString, 0)
-
-var _Issues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "Issues",
-}, smithy.ShapeTypeList, 1)
-var _Issues_member *smithy.Schema
-
-var _JwksUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "JwksUrl",
-}, smithy.ShapeTypeString, 0)
-
-var JWTOptionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "JWTOptionsInput",
-}, smithy.ShapeTypeStructure, 5)
-var JWTOptionsInput_Enabled *smithy.Schema
-
-var JWTOptionsInput_SubjectKey *smithy.Schema
-
-var JWTOptionsInput_RolesKey *smithy.Schema
-
-var JWTOptionsInput_JwksUrl *smithy.Schema
-
-var JWTOptionsInput_PublicKey *smithy.Schema
-
-var JWTOptionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "JWTOptionsOutput",
-}, smithy.ShapeTypeStructure, 5)
-var JWTOptionsOutput_Enabled *smithy.Schema
-
-var JWTOptionsOutput_SubjectKey *smithy.Schema
-
-var JWTOptionsOutput_RolesKey *smithy.Schema
-
-var JWTOptionsOutput_JwksUrl *smithy.Schema
-
-var JWTOptionsOutput_PublicKey *smithy.Schema
-
-var KeyStoreAccessOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "KeyStoreAccessOption",
-}, smithy.ShapeTypeStructure, 2)
-var KeyStoreAccessOption_KeyAccessRoleArn *smithy.Schema
-
-var KeyStoreAccessOption_KeyStoreAccessEnabled *smithy.Schema
-
-var _KmsKeyArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "KmsKeyArn",
-}, smithy.ShapeTypeString, 0)
-
-var _KmsKeyId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "KmsKeyId",
-}, smithy.ShapeTypeString, 0)
-
-var _LastUpdated = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "LastUpdated",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _LicenseFilepath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "LicenseFilepath",
-}, smithy.ShapeTypeString, 0)
-
-var LimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "LimitExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var LimitExceededException_message *smithy.Schema
-
-var _LimitName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "LimitName",
-}, smithy.ShapeTypeString, 0)
-
-var Limits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "Limits",
-}, smithy.ShapeTypeStructure, 3)
-var Limits_StorageTypes *smithy.Schema
-
-var Limits_InstanceLimits *smithy.Schema
-
-var Limits_AdditionalLimits *smithy.Schema
-
-var _LimitsByRole = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "LimitsByRole",
-}, smithy.ShapeTypeMap, 2)
-var _LimitsByRole_key *smithy.Schema
-
-var _LimitsByRole_value *smithy.Schema
-
-var _LimitValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "LimitValue",
-}, smithy.ShapeTypeString, 0)
-
-var _LimitValueList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "LimitValueList",
-}, smithy.ShapeTypeList, 1)
-var _LimitValueList_member *smithy.Schema
-
-var LogPublishingOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "LogPublishingOption",
-}, smithy.ShapeTypeStructure, 2)
-var LogPublishingOption_CloudWatchLogsLogGroupArn *smithy.Schema
-
-var LogPublishingOption_Enabled *smithy.Schema
-
-var _LogPublishingOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "LogPublishingOptions",
-}, smithy.ShapeTypeMap, 2)
-var _LogPublishingOptions_key *smithy.Schema
-
-var _LogPublishingOptions_value *smithy.Schema
-
-var LogPublishingOptionsStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "LogPublishingOptionsStatus",
-}, smithy.ShapeTypeStructure, 2)
-var LogPublishingOptionsStatus_Options *smithy.Schema
-
-var LogPublishingOptionsStatus_Status *smithy.Schema
-
-var LogType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "LogType",
-}, smithy.ShapeTypeEnum, 4)
-var LogType_INDEX_SLOW_LOGS *smithy.Schema
-
-var LogType_SEARCH_SLOW_LOGS *smithy.Schema
-
-var LogType_ES_APPLICATION_LOGS *smithy.Schema
-
-var LogType_AUDIT_LOGS *smithy.Schema
-
-var _Long = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "Long",
-}, smithy.ShapeTypeLong, 0)
-
-var MaintenanceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "MaintenanceStatus",
-}, smithy.ShapeTypeEnum, 5)
-var MaintenanceStatus_PENDING *smithy.Schema
-
-var MaintenanceStatus_IN_PROGRESS *smithy.Schema
-
-var MaintenanceStatus_COMPLETED *smithy.Schema
-
-var MaintenanceStatus_FAILED *smithy.Schema
-
-var MaintenanceStatus_TIMED_OUT *smithy.Schema
-
-var _MaintenanceStatusMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "MaintenanceStatusMessage",
-}, smithy.ShapeTypeString, 0)
-
-var MaintenanceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "MaintenanceType",
-}, smithy.ShapeTypeEnum, 3)
-var MaintenanceType_REBOOT_NODE *smithy.Schema
-
-var MaintenanceType_RESTART_SEARCH_PROCESS *smithy.Schema
-
-var MaintenanceType_RESTART_DASHBOARD *smithy.Schema
-
-var MasterNodeStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "MasterNodeStatus",
-}, smithy.ShapeTypeEnum, 2)
-var MasterNodeStatus_Available *smithy.Schema
-
-var MasterNodeStatus_UnAvailable *smithy.Schema
-
-var MasterUserOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "MasterUserOptions",
-}, smithy.ShapeTypeStructure, 3)
-var MasterUserOptions_MasterUserARN *smithy.Schema
-
-var MasterUserOptions_MasterUserName *smithy.Schema
-
-var MasterUserOptions_MasterUserPassword *smithy.Schema
-
-var _MaximumInstanceCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "MaximumInstanceCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _Message = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "Message",
-}, smithy.ShapeTypeString, 0)
-
-var MigrationError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "MigrationError",
-}, smithy.ShapeTypeStructure, 2)
-var MigrationError_code *smithy.Schema
-
-var MigrationError_message *smithy.Schema
-
-var MigrationOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "MigrationOptions",
-}, smithy.ShapeTypeStructure, 4)
-var MigrationOptions_source *smithy.Schema
-
-var MigrationOptions_workspace *smithy.Schema
-
-var MigrationOptions_exportOptions *smithy.Schema
-
-var MigrationOptions_conflictResolution *smithy.Schema
-
-var MigrationSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "MigrationSource",
-}, smithy.ShapeTypeStructure, 1)
-var MigrationSource_datasourceArn *smithy.Schema
-
-var MigrationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "MigrationSummary",
-}, smithy.ShapeTypeStructure, 9)
-var MigrationSummary_migrationId *smithy.Schema
-
-var MigrationSummary_status *smithy.Schema
-
-var MigrationSummary_applicationId *smithy.Schema
-
-var MigrationSummary_source *smithy.Schema
-
-var MigrationSummary_exportedCount *smithy.Schema
-
-var MigrationSummary_importedCount *smithy.Schema
-
-var MigrationSummary_error *smithy.Schema
-
-var MigrationSummary_createdAt *smithy.Schema
-
-var MigrationSummary_updatedAt *smithy.Schema
-
-var _MigrationSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "MigrationSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _MigrationSummaryList_member *smithy.Schema
-
-var MigrationWorkspace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "MigrationWorkspace",
-}, smithy.ShapeTypeStructure, 4)
-var MigrationWorkspace_workspaceId *smithy.Schema
-
-var MigrationWorkspace_createWorkspace *smithy.Schema
-
-var MigrationWorkspace_name *smithy.Schema
-
-var MigrationWorkspace_type *smithy.Schema
-
-var _MinimumInstanceCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "MinimumInstanceCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var ModifyingProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ModifyingProperties",
-}, smithy.ShapeTypeStructure, 4)
-var ModifyingProperties_Name *smithy.Schema
-
-var ModifyingProperties_ActiveValue *smithy.Schema
-
-var ModifyingProperties_PendingValue *smithy.Schema
-
-var ModifyingProperties_ValueType *smithy.Schema
-
-var _ModifyingPropertiesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ModifyingPropertiesList",
-}, smithy.ShapeTypeList, 1)
-var _ModifyingPropertiesList_member *smithy.Schema
-
-var NaturalLanguageQueryGenerationCurrentState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "NaturalLanguageQueryGenerationCurrentState",
-}, smithy.ShapeTypeEnum, 7)
-var NaturalLanguageQueryGenerationCurrentState_NotEnabled *smithy.Schema
-
-var NaturalLanguageQueryGenerationCurrentState_EnableComplete *smithy.Schema
-
-var NaturalLanguageQueryGenerationCurrentState_EnableInProgress *smithy.Schema
-
-var NaturalLanguageQueryGenerationCurrentState_EnableFailed *smithy.Schema
-
-var NaturalLanguageQueryGenerationCurrentState_DisableComplete *smithy.Schema
-
-var NaturalLanguageQueryGenerationCurrentState_DisableInProgress *smithy.Schema
-
-var NaturalLanguageQueryGenerationCurrentState_DisableFailed *smithy.Schema
-
-var NaturalLanguageQueryGenerationDesiredState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "NaturalLanguageQueryGenerationDesiredState",
-}, smithy.ShapeTypeEnum, 2)
-var NaturalLanguageQueryGenerationDesiredState_Enabled *smithy.Schema
-
-var NaturalLanguageQueryGenerationDesiredState_Disabled *smithy.Schema
-
-var NaturalLanguageQueryGenerationOptionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "NaturalLanguageQueryGenerationOptionsInput",
-}, smithy.ShapeTypeStructure, 1)
-var NaturalLanguageQueryGenerationOptionsInput_DesiredState *smithy.Schema
-
-var NaturalLanguageQueryGenerationOptionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "NaturalLanguageQueryGenerationOptionsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var NaturalLanguageQueryGenerationOptionsOutput_DesiredState *smithy.Schema
-
-var NaturalLanguageQueryGenerationOptionsOutput_CurrentState *smithy.Schema
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var NodeConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "NodeConfig",
-}, smithy.ShapeTypeStructure, 3)
-var NodeConfig_Enabled *smithy.Schema
-
-var NodeConfig_Type *smithy.Schema
-
-var NodeConfig_Count *smithy.Schema
-
-var _NodeId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "NodeId",
-}, smithy.ShapeTypeString, 0)
-
-var NodeOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "NodeOption",
-}, smithy.ShapeTypeStructure, 2)
-var NodeOption_NodeType *smithy.Schema
-
-var NodeOption_NodeConfig *smithy.Schema
-
-var _NodeOptionsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "NodeOptionsList",
-}, smithy.ShapeTypeList, 1)
-var _NodeOptionsList_member *smithy.Schema
-
-var NodeOptionsNodeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "NodeOptionsNodeType",
-}, smithy.ShapeTypeEnum, 1)
-var NodeOptionsNodeType_COORDINATOR *smithy.Schema
-
-var NodeStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "NodeStatus",
-}, smithy.ShapeTypeEnum, 3)
-var NodeStatus_Active *smithy.Schema
-
-var NodeStatus_StandBy *smithy.Schema
-
-var NodeStatus_NotAvailable *smithy.Schema
-
-var NodeToNodeEncryptionOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "NodeToNodeEncryptionOptions",
-}, smithy.ShapeTypeStructure, 1)
-var NodeToNodeEncryptionOptions_Enabled *smithy.Schema
-
-var NodeToNodeEncryptionOptionsStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "NodeToNodeEncryptionOptionsStatus",
-}, smithy.ShapeTypeStructure, 2)
-var NodeToNodeEncryptionOptionsStatus_Options *smithy.Schema
-
-var NodeToNodeEncryptionOptionsStatus_Status *smithy.Schema
-
-var NodeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "NodeType",
-}, smithy.ShapeTypeEnum, 4)
-var NodeType_Data *smithy.Schema
-
-var NodeType_Ultrawarm *smithy.Schema
-
-var NodeType_Master *smithy.Schema
-
-var NodeType_Warm *smithy.Schema
-
-var _NonEmptyString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "NonEmptyString",
-}, smithy.ShapeTypeString, 0)
-
-var _NumberOfAZs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "NumberOfAZs",
-}, smithy.ShapeTypeString, 0)
-
-var _NumberOfNodes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "NumberOfNodes",
-}, smithy.ShapeTypeString, 0)
-
-var _NumberOfShards = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "NumberOfShards",
-}, smithy.ShapeTypeString, 0)
-
-var OffPeakWindow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "OffPeakWindow",
-}, smithy.ShapeTypeStructure, 1)
-var OffPeakWindow_WindowStartTime *smithy.Schema
-
-var OffPeakWindowOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "OffPeakWindowOptions",
-}, smithy.ShapeTypeStructure, 2)
-var OffPeakWindowOptions_Enabled *smithy.Schema
-
-var OffPeakWindowOptions_OffPeakWindow *smithy.Schema
-
-var OffPeakWindowOptionsStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "OffPeakWindowOptionsStatus",
-}, smithy.ShapeTypeStructure, 2)
-var OffPeakWindowOptionsStatus_Options *smithy.Schema
-
-var OffPeakWindowOptionsStatus_Status *smithy.Schema
-
-var OpenSearchPartitionInstanceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "OpenSearchPartitionInstanceType",
-}, smithy.ShapeTypeEnum, 103)
-var OpenSearchPartitionInstanceType_m3_medium_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_m3_large_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_m3_xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_m3_2xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_m4_large_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_m4_xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_m4_2xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_m4_4xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_m4_10xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_m5_large_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_m5_xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_m5_2xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_m5_4xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_m5_12xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_m5_24xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_r5_large_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_r5_xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_r5_2xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_r5_4xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_r5_12xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_r5_24xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_c5_large_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_c5_xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_c5_2xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_c5_4xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_c5_9xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_c5_18xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_t3_nano_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_t3_micro_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_t3_small_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_t3_medium_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_t3_large_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_t3_xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_t3_2xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_or1_medium_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_or1_large_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_or1_xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_or1_2xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_or1_4xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_or1_8xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_or1_12xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_or1_16xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_ultrawarm1_medium_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_ultrawarm1_large_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_ultrawarm1_xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_t2_micro_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_t2_small_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_t2_medium_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_r3_large_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_r3_xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_r3_2xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_r3_4xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_r3_8xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_i2_xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_i2_2xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_d2_xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_d2_2xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_d2_4xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_d2_8xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_c4_large_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_c4_xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_c4_2xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_c4_4xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_c4_8xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_r4_large_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_r4_xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_r4_2xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_r4_4xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_r4_8xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_r4_16xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_i3_large_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_i3_xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_i3_2xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_i3_4xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_i3_8xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_i3_16xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_r6g_large_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_r6g_xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_r6g_2xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_r6g_4xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_r6g_8xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_r6g_12xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_m6g_large_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_m6g_xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_m6g_2xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_m6g_4xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_m6g_8xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_m6g_12xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_c6g_large_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_c6g_xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_c6g_2xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_c6g_4xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_c6g_8xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_c6g_12xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_r6gd_large_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_r6gd_xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_r6gd_2xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_r6gd_4xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_r6gd_8xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_r6gd_12xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_r6gd_16xlarge_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_t4g_small_search *smithy.Schema
-
-var OpenSearchPartitionInstanceType_t4g_medium_search *smithy.Schema
-
-var OpenSearchWarmPartitionInstanceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "OpenSearchWarmPartitionInstanceType",
-}, smithy.ShapeTypeEnum, 3)
-var OpenSearchWarmPartitionInstanceType_ultrawarm1_medium_search *smithy.Schema
-
-var OpenSearchWarmPartitionInstanceType_ultrawarm1_large_search *smithy.Schema
-
-var OpenSearchWarmPartitionInstanceType_ultrawarm1_xlarge_search *smithy.Schema
-
-var OptionState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "OptionState",
-}, smithy.ShapeTypeEnum, 3)
-var OptionState_RequiresIndexDocuments *smithy.Schema
-
-var OptionState_Processing *smithy.Schema
-
-var OptionState_Active *smithy.Schema
-
-var OptionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "OptionStatus",
-}, smithy.ShapeTypeStructure, 5)
-var OptionStatus_CreationDate *smithy.Schema
-
-var OptionStatus_UpdateDate *smithy.Schema
-
-var OptionStatus_UpdateVersion *smithy.Schema
-
-var OptionStatus_State *smithy.Schema
-
-var OptionStatus_PendingDeletion *smithy.Schema
-
-var OutboundConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "OutboundConnection",
-}, smithy.ShapeTypeStructure, 7)
-var OutboundConnection_LocalDomainInfo *smithy.Schema
-
-var OutboundConnection_RemoteDomainInfo *smithy.Schema
-
-var OutboundConnection_ConnectionId *smithy.Schema
-
-var OutboundConnection_ConnectionAlias *smithy.Schema
-
-var OutboundConnection_ConnectionStatus *smithy.Schema
-
-var OutboundConnection_ConnectionMode *smithy.Schema
-
-var OutboundConnection_ConnectionProperties *smithy.Schema
-
-var _OutboundConnections = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "OutboundConnections",
-}, smithy.ShapeTypeList, 1)
-var _OutboundConnections_member *smithy.Schema
-
-var OutboundConnectionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "OutboundConnectionStatus",
-}, smithy.ShapeTypeStructure, 2)
-var OutboundConnectionStatus_StatusCode *smithy.Schema
-
-var OutboundConnectionStatus_Message *smithy.Schema
-
-var OutboundConnectionStatusCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "OutboundConnectionStatusCode",
-}, smithy.ShapeTypeEnum, 10)
-var OutboundConnectionStatusCode_VALIDATING *smithy.Schema
-
-var OutboundConnectionStatusCode_VALIDATION_FAILED *smithy.Schema
-
-var OutboundConnectionStatusCode_PENDING_ACCEPTANCE *smithy.Schema
-
-var OutboundConnectionStatusCode_APPROVED *smithy.Schema
-
-var OutboundConnectionStatusCode_PROVISIONING *smithy.Schema
-
-var OutboundConnectionStatusCode_ACTIVE *smithy.Schema
-
-var OutboundConnectionStatusCode_REJECTING *smithy.Schema
-
-var OutboundConnectionStatusCode_REJECTED *smithy.Schema
-
-var OutboundConnectionStatusCode_DELETING *smithy.Schema
-
-var OutboundConnectionStatusCode_DELETED *smithy.Schema
-
-var OverallChangeStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "OverallChangeStatus",
-}, smithy.ShapeTypeEnum, 4)
-var OverallChangeStatus_PENDING *smithy.Schema
-
-var OverallChangeStatus_PROCESSING *smithy.Schema
-
-var OverallChangeStatus_COMPLETED *smithy.Schema
-
-var OverallChangeStatus_FAILED *smithy.Schema
-
-var _OwnerId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "OwnerId",
-}, smithy.ShapeTypeString, 0)
-
-var PackageAssociationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PackageAssociationConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var PackageAssociationConfiguration_KeyStoreAccessOption *smithy.Schema
-
-var PackageConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PackageConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var PackageConfiguration_LicenseRequirement *smithy.Schema
-
-var PackageConfiguration_LicenseFilepath *smithy.Schema
-
-var PackageConfiguration_ConfigurationRequirement *smithy.Schema
-
-var PackageConfiguration_RequiresRestartForConfigurationUpdate *smithy.Schema
-
-var _PackageDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PackageDescription",
-}, smithy.ShapeTypeString, 0)
-
-var PackageDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PackageDetails",
-}, smithy.ShapeTypeStructure, 16)
-var PackageDetails_PackageID *smithy.Schema
-
-var PackageDetails_PackageName *smithy.Schema
-
-var PackageDetails_PackageType *smithy.Schema
-
-var PackageDetails_PackageDescription *smithy.Schema
-
-var PackageDetails_PackageStatus *smithy.Schema
-
-var PackageDetails_CreatedAt *smithy.Schema
-
-var PackageDetails_LastUpdatedAt *smithy.Schema
-
-var PackageDetails_AvailablePackageVersion *smithy.Schema
-
-var PackageDetails_ErrorDetails *smithy.Schema
-
-var PackageDetails_EngineVersion *smithy.Schema
-
-var PackageDetails_AvailablePluginProperties *smithy.Schema
-
-var PackageDetails_AvailablePackageConfiguration *smithy.Schema
-
-var PackageDetails_AllowListedUserList *smithy.Schema
-
-var PackageDetails_PackageOwner *smithy.Schema
-
-var PackageDetails_PackageVendingOptions *smithy.Schema
-
-var PackageDetails_PackageEncryptionOptions *smithy.Schema
-
-var PackageDetailsForAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PackageDetailsForAssociation",
-}, smithy.ShapeTypeStructure, 3)
-var PackageDetailsForAssociation_PackageID *smithy.Schema
-
-var PackageDetailsForAssociation_PrerequisitePackageIDList *smithy.Schema
-
-var PackageDetailsForAssociation_AssociationConfiguration *smithy.Schema
-
-var _PackageDetailsForAssociationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PackageDetailsForAssociationList",
-}, smithy.ShapeTypeList, 1)
-var _PackageDetailsForAssociationList_member *smithy.Schema
-
-var _PackageDetailsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PackageDetailsList",
-}, smithy.ShapeTypeList, 1)
-var _PackageDetailsList_member *smithy.Schema
-
-var PackageEncryptionOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PackageEncryptionOptions",
-}, smithy.ShapeTypeStructure, 2)
-var PackageEncryptionOptions_KmsKeyIdentifier *smithy.Schema
-
-var PackageEncryptionOptions_EncryptionEnabled *smithy.Schema
-
-var _PackageID = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PackageID",
-}, smithy.ShapeTypeString, 0)
-
-var _PackageIDList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PackageIDList",
-}, smithy.ShapeTypeList, 1)
-var _PackageIDList_member *smithy.Schema
-
-var _PackageName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PackageName",
-}, smithy.ShapeTypeString, 0)
-
-var _PackageOwner = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PackageOwner",
-}, smithy.ShapeTypeString, 0)
-
-var PackageScopeOperationEnum = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PackageScopeOperationEnum",
-}, smithy.ShapeTypeEnum, 3)
-var PackageScopeOperationEnum_ADD *smithy.Schema
-
-var PackageScopeOperationEnum_OVERRIDE *smithy.Schema
-
-var PackageScopeOperationEnum_REMOVE *smithy.Schema
-
-var PackageSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PackageSource",
-}, smithy.ShapeTypeStructure, 2)
-var PackageSource_S3BucketName *smithy.Schema
-
-var PackageSource_S3Key *smithy.Schema
-
-var PackageStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PackageStatus",
-}, smithy.ShapeTypeEnum, 8)
-var PackageStatus_COPYING *smithy.Schema
-
-var PackageStatus_COPY_FAILED *smithy.Schema
-
-var PackageStatus_VALIDATING *smithy.Schema
-
-var PackageStatus_VALIDATION_FAILED *smithy.Schema
-
-var PackageStatus_AVAILABLE *smithy.Schema
-
-var PackageStatus_DELETING *smithy.Schema
-
-var PackageStatus_DELETED *smithy.Schema
-
-var PackageStatus_DELETE_FAILED *smithy.Schema
-
-var PackageType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PackageType",
-}, smithy.ShapeTypeEnum, 4)
-var PackageType_TXT_DICTIONARY *smithy.Schema
-
-var PackageType_ZIP_PLUGIN *smithy.Schema
-
-var PackageType_PACKAGE_LICENSE *smithy.Schema
-
-var PackageType_PACKAGE_CONFIG *smithy.Schema
-
-var _PackageUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PackageUser",
-}, smithy.ShapeTypeString, 0)
-
-var _PackageUserList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PackageUserList",
-}, smithy.ShapeTypeList, 1)
-var _PackageUserList_member *smithy.Schema
-
-var PackageVendingOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PackageVendingOptions",
-}, smithy.ShapeTypeStructure, 1)
-var PackageVendingOptions_VendingEnabled *smithy.Schema
-
-var _PackageVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PackageVersion",
-}, smithy.ShapeTypeString, 0)
-
-var PackageVersionHistory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PackageVersionHistory",
-}, smithy.ShapeTypeStructure, 5)
-var PackageVersionHistory_PackageVersion *smithy.Schema
-
-var PackageVersionHistory_CommitMessage *smithy.Schema
-
-var PackageVersionHistory_CreatedAt *smithy.Schema
-
-var PackageVersionHistory_PluginProperties *smithy.Schema
-
-var PackageVersionHistory_PackageConfiguration *smithy.Schema
-
-var _PackageVersionHistoryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PackageVersionHistoryList",
-}, smithy.ShapeTypeList, 1)
-var _PackageVersionHistoryList_member *smithy.Schema
-
-var _Password = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "Password",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var PauseState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PauseState",
-}, smithy.ShapeTypeEnum, 4)
-var PauseState_ACTIVE *smithy.Schema
-
-var PauseState_COMPLETED *smithy.Schema
-
-var PauseState_SCHEDULED *smithy.Schema
-
-var PauseState_DISABLED *smithy.Schema
-
-var _PluginClassName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PluginClassName",
-}, smithy.ShapeTypeString, 0)
-
-var _PluginDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PluginDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _PluginName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PluginName",
-}, smithy.ShapeTypeString, 0)
-
-var PluginProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PluginProperties",
-}, smithy.ShapeTypeStructure, 5)
-var PluginProperties_Name *smithy.Schema
-
-var PluginProperties_Description *smithy.Schema
-
-var PluginProperties_Version *smithy.Schema
-
-var PluginProperties_ClassName *smithy.Schema
-
-var PluginProperties_UncompressedSizeInBytes *smithy.Schema
-
-var _PluginVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PluginVersion",
-}, smithy.ShapeTypeString, 0)
-
-var _PolicyDocument = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PolicyDocument",
-}, smithy.ShapeTypeString, 0)
-
-var PrincipalType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PrincipalType",
-}, smithy.ShapeTypeEnum, 2)
-var PrincipalType_AWS_ACCOUNT *smithy.Schema
-
-var PrincipalType_AWS_SERVICE *smithy.Schema
-
-var PrometheusDirectQueryDataSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PrometheusDirectQueryDataSource",
-}, smithy.ShapeTypeStructure, 2)
-var PrometheusDirectQueryDataSource_RoleArn *smithy.Schema
-
-var PrometheusDirectQueryDataSource_WorkspaceArn *smithy.Schema
-
-var PropertyValueType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PropertyValueType",
-}, smithy.ShapeTypeEnum, 2)
-var PropertyValueType_PLAIN_TEXT *smithy.Schema
-
-var PropertyValueType_STRINGIFIED_JSON *smithy.Schema
-
-var RecurringCharge = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "RecurringCharge",
-}, smithy.ShapeTypeStructure, 2)
-var RecurringCharge_RecurringChargeAmount *smithy.Schema
-
-var RecurringCharge_RecurringChargeFrequency *smithy.Schema
-
-var _RecurringChargeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "RecurringChargeList",
-}, smithy.ShapeTypeList, 1)
-var _RecurringChargeList_member *smithy.Schema
-
-var _ReferencePath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ReferencePath",
-}, smithy.ShapeTypeString, 0)
-
-var _Region = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "Region",
-}, smithy.ShapeTypeString, 0)
-
-var _RegionsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "RegionsList",
-}, smithy.ShapeTypeList, 1)
-var _RegionsList_member *smithy.Schema
-
-var _RequestId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "RequestId",
-}, smithy.ShapeTypeString, 0)
-
-var RequirementLevel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "RequirementLevel",
-}, smithy.ShapeTypeEnum, 3)
-var RequirementLevel_REQUIRED *smithy.Schema
-
-var RequirementLevel_OPTIONAL *smithy.Schema
-
-var RequirementLevel_NONE *smithy.Schema
-
-var _ReservationToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ReservationToken",
-}, smithy.ShapeTypeString, 0)
-
-var ReservedInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ReservedInstance",
-}, smithy.ShapeTypeStructure, 14)
-var ReservedInstance_ReservationName *smithy.Schema
-
-var ReservedInstance_ReservedInstanceId *smithy.Schema
-
-var ReservedInstance_BillingSubscriptionId *smithy.Schema
-
-var ReservedInstance_ReservedInstanceOfferingId *smithy.Schema
-
-var ReservedInstance_InstanceType *smithy.Schema
-
-var ReservedInstance_StartTime *smithy.Schema
-
-var ReservedInstance_Duration *smithy.Schema
-
-var ReservedInstance_FixedPrice *smithy.Schema
-
-var ReservedInstance_UsagePrice *smithy.Schema
-
-var ReservedInstance_CurrencyCode *smithy.Schema
-
-var ReservedInstance_InstanceCount *smithy.Schema
-
-var ReservedInstance_State *smithy.Schema
-
-var ReservedInstance_PaymentOption *smithy.Schema
-
-var ReservedInstance_RecurringCharges *smithy.Schema
-
-var _ReservedInstanceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ReservedInstanceList",
-}, smithy.ShapeTypeList, 1)
-var _ReservedInstanceList_member *smithy.Schema
-
-var ReservedInstanceOffering = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ReservedInstanceOffering",
-}, smithy.ShapeTypeStructure, 8)
-var ReservedInstanceOffering_ReservedInstanceOfferingId *smithy.Schema
-
-var ReservedInstanceOffering_InstanceType *smithy.Schema
-
-var ReservedInstanceOffering_Duration *smithy.Schema
-
-var ReservedInstanceOffering_FixedPrice *smithy.Schema
-
-var ReservedInstanceOffering_UsagePrice *smithy.Schema
-
-var ReservedInstanceOffering_CurrencyCode *smithy.Schema
-
-var ReservedInstanceOffering_PaymentOption *smithy.Schema
-
-var ReservedInstanceOffering_RecurringCharges *smithy.Schema
-
-var _ReservedInstanceOfferingList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ReservedInstanceOfferingList",
-}, smithy.ShapeTypeList, 1)
-var _ReservedInstanceOfferingList_member *smithy.Schema
-
-var ReservedInstancePaymentOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ReservedInstancePaymentOption",
-}, smithy.ShapeTypeEnum, 3)
-var ReservedInstancePaymentOption_ALL_UPFRONT *smithy.Schema
-
-var ReservedInstancePaymentOption_PARTIAL_UPFRONT *smithy.Schema
-
-var ReservedInstancePaymentOption_NO_UPFRONT *smithy.Schema
-
-var ResourceAlreadyExistsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ResourceAlreadyExistsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ResourceAlreadyExistsException_message *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ResourceNotFoundException_message *smithy.Schema
-
-var _RoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "RoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var _RolesKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "RolesKey",
-}, smithy.ShapeTypeString, 0)
-
-var RolesKeyIdCOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "RolesKeyIdCOption",
-}, smithy.ShapeTypeEnum, 2)
-var RolesKeyIdCOption_GroupName *smithy.Schema
-
-var RolesKeyIdCOption_GroupId *smithy.Schema
-
-var RollbackOnDisable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "RollbackOnDisable",
-}, smithy.ShapeTypeEnum, 2)
-var RollbackOnDisable_NO_ROLLBACK *smithy.Schema
-
-var RollbackOnDisable_DEFAULT_ROLLBACK *smithy.Schema
-
-var RollbackServiceSoftwareOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "RollbackServiceSoftwareOptions",
-}, smithy.ShapeTypeStructure, 4)
-var RollbackServiceSoftwareOptions_CurrentVersion *smithy.Schema
-
-var RollbackServiceSoftwareOptions_NewVersion *smithy.Schema
-
-var RollbackServiceSoftwareOptions_RollbackAvailable *smithy.Schema
-
-var RollbackServiceSoftwareOptions_Description *smithy.Schema
-
-var _S3BucketName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "S3BucketName",
-}, smithy.ShapeTypeString, 0)
-
-var S3GlueDataCatalog = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "S3GlueDataCatalog",
-}, smithy.ShapeTypeStructure, 1)
-var S3GlueDataCatalog_RoleArn *smithy.Schema
-
-var _S3Key = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "S3Key",
-}, smithy.ShapeTypeString, 0)
-
-var S3VectorsEngine = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "S3VectorsEngine",
-}, smithy.ShapeTypeStructure, 1)
-var S3VectorsEngine_Enabled *smithy.Schema
-
-var _SAMLEntityId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "SAMLEntityId",
-}, smithy.ShapeTypeString, 0)
-
-var SAMLIdp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "SAMLIdp",
-}, smithy.ShapeTypeStructure, 2)
-var SAMLIdp_MetadataContent *smithy.Schema
-
-var SAMLIdp_EntityId *smithy.Schema
-
-var _SAMLMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "SAMLMetadata",
-}, smithy.ShapeTypeString, 0)
-
-var SAMLOptionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "SAMLOptionsInput",
-}, smithy.ShapeTypeStructure, 7)
-var SAMLOptionsInput_Enabled *smithy.Schema
-
-var SAMLOptionsInput_Idp *smithy.Schema
-
-var SAMLOptionsInput_MasterUserName *smithy.Schema
-
-var SAMLOptionsInput_MasterBackendRole *smithy.Schema
-
-var SAMLOptionsInput_SubjectKey *smithy.Schema
-
-var SAMLOptionsInput_RolesKey *smithy.Schema
-
-var SAMLOptionsInput_SessionTimeoutMinutes *smithy.Schema
-
-var SAMLOptionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "SAMLOptionsOutput",
-}, smithy.ShapeTypeStructure, 5)
-var SAMLOptionsOutput_Enabled *smithy.Schema
-
-var SAMLOptionsOutput_Idp *smithy.Schema
-
-var SAMLOptionsOutput_SubjectKey *smithy.Schema
-
-var SAMLOptionsOutput_RolesKey *smithy.Schema
-
-var SAMLOptionsOutput_SessionTimeoutMinutes *smithy.Schema
-
-var SavedObjectIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "SavedObjectIdentifier",
-}, smithy.ShapeTypeStructure, 2)
-var SavedObjectIdentifier_type *smithy.Schema
-
-var SavedObjectIdentifier_id *smithy.Schema
-
-var _SavedObjectIdentifierList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "SavedObjectIdentifierList",
-}, smithy.ShapeTypeList, 1)
-var _SavedObjectIdentifierList_member *smithy.Schema
-
-var ScheduleAt = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ScheduleAt",
-}, smithy.ShapeTypeEnum, 3)
-var ScheduleAt_NOW *smithy.Schema
-
-var ScheduleAt_TIMESTAMP *smithy.Schema
-
-var ScheduleAt_OFF_PEAK_WINDOW *smithy.Schema
-
-var ScheduledAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ScheduledAction",
-}, smithy.ShapeTypeStructure, 9)
-var ScheduledAction_Id *smithy.Schema
-
-var ScheduledAction_Type *smithy.Schema
-
-var ScheduledAction_Severity *smithy.Schema
-
-var ScheduledAction_ScheduledTime *smithy.Schema
-
-var ScheduledAction_Description *smithy.Schema
-
-var ScheduledAction_ScheduledBy *smithy.Schema
-
-var ScheduledAction_Status *smithy.Schema
-
-var ScheduledAction_Mandatory *smithy.Schema
-
-var ScheduledAction_Cancellable *smithy.Schema
-
-var _ScheduledActionsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ScheduledActionsList",
-}, smithy.ShapeTypeList, 1)
-var _ScheduledActionsList_member *smithy.Schema
-
-var ScheduledAutoTuneActionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ScheduledAutoTuneActionType",
-}, smithy.ShapeTypeEnum, 2)
-var ScheduledAutoTuneActionType_JVM_HEAP_SIZE_TUNING *smithy.Schema
-
-var ScheduledAutoTuneActionType_JVM_YOUNG_GEN_TUNING *smithy.Schema
-
-var _ScheduledAutoTuneDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ScheduledAutoTuneDescription",
-}, smithy.ShapeTypeString, 0)
-
-var ScheduledAutoTuneDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ScheduledAutoTuneDetails",
-}, smithy.ShapeTypeStructure, 4)
-var ScheduledAutoTuneDetails_Date *smithy.Schema
-
-var ScheduledAutoTuneDetails_ActionType *smithy.Schema
-
-var ScheduledAutoTuneDetails_Action *smithy.Schema
-
-var ScheduledAutoTuneDetails_Severity *smithy.Schema
-
-var ScheduledAutoTuneSeverityType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ScheduledAutoTuneSeverityType",
-}, smithy.ShapeTypeEnum, 3)
-var ScheduledAutoTuneSeverityType_LOW *smithy.Schema
-
-var ScheduledAutoTuneSeverityType_MEDIUM *smithy.Schema
-
-var ScheduledAutoTuneSeverityType_HIGH *smithy.Schema
-
-var ScheduledBy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ScheduledBy",
-}, smithy.ShapeTypeEnum, 2)
-var ScheduledBy_CUSTOMER *smithy.Schema
-
-var ScheduledBy_SYSTEM *smithy.Schema
-
-var SecurityLakeDirectQueryDataSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "SecurityLakeDirectQueryDataSource",
-}, smithy.ShapeTypeStructure, 1)
-var SecurityLakeDirectQueryDataSource_RoleArn *smithy.Schema
-
-var ServerlessVectorAcceleration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ServerlessVectorAcceleration",
-}, smithy.ShapeTypeStructure, 1)
-var ServerlessVectorAcceleration_Enabled *smithy.Schema
-
-var ServiceOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ServiceOptions",
-}, smithy.ShapeTypeStructure, 1)
-var ServiceOptions_SupportedRegions *smithy.Schema
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_message *smithy.Schema
-
-var ServiceSoftwareOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ServiceSoftwareOptions",
-}, smithy.ShapeTypeStructure, 8)
-var ServiceSoftwareOptions_CurrentVersion *smithy.Schema
-
-var ServiceSoftwareOptions_NewVersion *smithy.Schema
-
-var ServiceSoftwareOptions_UpdateAvailable *smithy.Schema
-
-var ServiceSoftwareOptions_Cancellable *smithy.Schema
-
-var ServiceSoftwareOptions_UpdateStatus *smithy.Schema
-
-var ServiceSoftwareOptions_Description *smithy.Schema
-
-var ServiceSoftwareOptions_AutomatedUpdateDate *smithy.Schema
-
-var ServiceSoftwareOptions_OptionalDeployment *smithy.Schema
-
-var _ServiceUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ServiceUrl",
-}, smithy.ShapeTypeString, 0)
-
-var SkipUnavailableStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "SkipUnavailableStatus",
-}, smithy.ShapeTypeEnum, 2)
-var SkipUnavailableStatus_ENABLED *smithy.Schema
-
-var SkipUnavailableStatus_DISABLED *smithy.Schema
-
-var _SlotList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "SlotList",
-}, smithy.ShapeTypeList, 1)
-var _SlotList_member *smithy.Schema
-
-var SlotNotAvailableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "SlotNotAvailableException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 409})
-var SlotNotAvailableException_SlotSuggestions *smithy.Schema
-
-var SlotNotAvailableException_message *smithy.Schema
-
-var SnapshotOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "SnapshotOptions",
-}, smithy.ShapeTypeStructure, 1)
-var SnapshotOptions_AutomatedSnapshotStartHour *smithy.Schema
-
-var SnapshotOptionsStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "SnapshotOptionsStatus",
-}, smithy.ShapeTypeStructure, 2)
-var SnapshotOptionsStatus_Options *smithy.Schema
-
-var SnapshotOptionsStatus_Status *smithy.Schema
-
-var SoftwareUpdateOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "SoftwareUpdateOptions",
-}, smithy.ShapeTypeStructure, 2)
-var SoftwareUpdateOptions_AutoSoftwareUpdateEnabled *smithy.Schema
-
-var SoftwareUpdateOptions_UseLatestServiceSoftwareForBlueGreen *smithy.Schema
-
-var SoftwareUpdateOptionsStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "SoftwareUpdateOptionsStatus",
-}, smithy.ShapeTypeStructure, 2)
-var SoftwareUpdateOptionsStatus_Options *smithy.Schema
-
-var SoftwareUpdateOptionsStatus_Status *smithy.Schema
-
-var _StartAt = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "StartAt",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _StartTimeHours = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "StartTimeHours",
-}, smithy.ShapeTypeLong, 0)
-
-var _StartTimeMinutes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "StartTimeMinutes",
-}, smithy.ShapeTypeLong, 0)
-
-var _StartTimestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "StartTimestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _StorageSubTypeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "StorageSubTypeName",
-}, smithy.ShapeTypeString, 0)
-
-var StorageType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "StorageType",
-}, smithy.ShapeTypeStructure, 3)
-var StorageType_StorageTypeName *smithy.Schema
-
-var StorageType_StorageSubTypeName *smithy.Schema
-
-var StorageType_StorageTypeLimits *smithy.Schema
-
-var StorageTypeLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "StorageTypeLimit",
-}, smithy.ShapeTypeStructure, 2)
-var StorageTypeLimit_LimitName *smithy.Schema
-
-var StorageTypeLimit_LimitValues *smithy.Schema
-
-var _StorageTypeLimitList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "StorageTypeLimitList",
-}, smithy.ShapeTypeList, 1)
-var _StorageTypeLimitList_member *smithy.Schema
-
-var _StorageTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "StorageTypeList",
-}, smithy.ShapeTypeList, 1)
-var _StorageTypeList_member *smithy.Schema
-
-var _StorageTypeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "StorageTypeName",
-}, smithy.ShapeTypeString, 0)
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var _StringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "StringList",
-}, smithy.ShapeTypeList, 1)
-var _StringList_member *smithy.Schema
-
-var _SubjectKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "SubjectKey",
-}, smithy.ShapeTypeString, 0)
-
-var SubjectKeyIdCOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "SubjectKeyIdCOption",
-}, smithy.ShapeTypeEnum, 3)
-var SubjectKeyIdCOption_UserName *smithy.Schema
-
-var SubjectKeyIdCOption_UserId *smithy.Schema
-
-var SubjectKeyIdCOption_Email *smithy.Schema
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_message *smithy.Schema
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var TimeUnit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "TimeUnit",
-}, smithy.ShapeTypeEnum, 1)
-var TimeUnit_HOURS *smithy.Schema
-
-var TLSSecurityPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "TLSSecurityPolicy",
-}, smithy.ShapeTypeEnum, 4)
-var TLSSecurityPolicy_POLICY_MIN_TLS_1_0_2019_07 *smithy.Schema
-
-var TLSSecurityPolicy_POLICY_MIN_TLS_1_2_2019_07 *smithy.Schema
-
-var TLSSecurityPolicy_POLICY_MIN_TLS_1_2_PFS_2023_10 *smithy.Schema
-
-var TLSSecurityPolicy_POLICY_MIN_TLS_1_2_RFC9151_FIPS_2024_08 *smithy.Schema
-
-var _TotalNumberOfStages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "TotalNumberOfStages",
-}, smithy.ShapeTypeInteger, 0)
-
-var _UIntValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UIntValue",
-}, smithy.ShapeTypeInteger, 0)
-
-var _UncompressedPluginSizeInBytes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UncompressedPluginSizeInBytes",
-}, smithy.ShapeTypeLong, 0)
-
-var _UpdateTimestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpdateTimestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var UpgradeHistory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpgradeHistory",
-}, smithy.ShapeTypeStructure, 4)
-var UpgradeHistory_UpgradeName *smithy.Schema
-
-var UpgradeHistory_StartTimestamp *smithy.Schema
-
-var UpgradeHistory_UpgradeStatus *smithy.Schema
-
-var UpgradeHistory_StepsList *smithy.Schema
-
-var _UpgradeHistoryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpgradeHistoryList",
-}, smithy.ShapeTypeList, 1)
-var _UpgradeHistoryList_member *smithy.Schema
-
-var _UpgradeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpgradeName",
-}, smithy.ShapeTypeString, 0)
-
-var UpgradeStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpgradeStatus",
-}, smithy.ShapeTypeEnum, 4)
-var UpgradeStatus_IN_PROGRESS *smithy.Schema
-
-var UpgradeStatus_SUCCEEDED *smithy.Schema
-
-var UpgradeStatus_SUCCEEDED_WITH_ISSUES *smithy.Schema
-
-var UpgradeStatus_FAILED *smithy.Schema
-
-var UpgradeStep = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpgradeStep",
-}, smithy.ShapeTypeEnum, 3)
-var UpgradeStep_PRE_UPGRADE_CHECK *smithy.Schema
-
-var UpgradeStep_SNAPSHOT *smithy.Schema
-
-var UpgradeStep_UPGRADE *smithy.Schema
-
-var UpgradeStepItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpgradeStepItem",
-}, smithy.ShapeTypeStructure, 4)
-var UpgradeStepItem_UpgradeStep *smithy.Schema
-
-var UpgradeStepItem_UpgradeStepStatus *smithy.Schema
-
-var UpgradeStepItem_Issues *smithy.Schema
-
-var UpgradeStepItem_ProgressPercent *smithy.Schema
-
-var _UpgradeStepsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpgradeStepsList",
-}, smithy.ShapeTypeList, 1)
-var _UpgradeStepsList_member *smithy.Schema
-
-var UseCaseStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UseCaseStatus",
-}, smithy.ShapeTypeStructure, 2)
-var UseCaseStatus_Options *smithy.Schema
-
-var UseCaseStatus_Status *smithy.Schema
-
-var _Username = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "Username",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _UserPoolId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UserPoolId",
-}, smithy.ShapeTypeString, 0)
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ValidationException_message *smithy.Schema
-
-var ValidationFailure = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ValidationFailure",
-}, smithy.ShapeTypeStructure, 2)
-var ValidationFailure_Code *smithy.Schema
-
-var ValidationFailure_Message *smithy.Schema
-
-var _ValidationFailures = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ValidationFailures",
-}, smithy.ShapeTypeList, 1)
-var _ValidationFailures_member *smithy.Schema
-
-var _ValueStringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ValueStringList",
-}, smithy.ShapeTypeList, 1)
-var _ValueStringList_member *smithy.Schema
-
-var _VersionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "VersionList",
-}, smithy.ShapeTypeList, 1)
-var _VersionList_member *smithy.Schema
-
-var VersionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "VersionStatus",
-}, smithy.ShapeTypeStructure, 2)
-var VersionStatus_Options *smithy.Schema
-
-var VersionStatus_Status *smithy.Schema
-
-var _VersionString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "VersionString",
-}, smithy.ShapeTypeString, 0)
-
-var _VolumeSize = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "VolumeSize",
-}, smithy.ShapeTypeString, 0)
-
-var VolumeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "VolumeType",
-}, smithy.ShapeTypeEnum, 4)
-var VolumeType_standard *smithy.Schema
-
-var VolumeType_gp2 *smithy.Schema
-
-var VolumeType_io1 *smithy.Schema
-
-var VolumeType_gp3 *smithy.Schema
-
-var VPCDerivedInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "VPCDerivedInfo",
-}, smithy.ShapeTypeStructure, 5)
-var VPCDerivedInfo_VPCId *smithy.Schema
-
-var VPCDerivedInfo_SubnetIds *smithy.Schema
-
-var VPCDerivedInfo_AvailabilityZones *smithy.Schema
-
-var VPCDerivedInfo_SecurityGroupIds *smithy.Schema
-
-var VPCDerivedInfo_EgressEnabled *smithy.Schema
-
-var VPCDerivedInfoStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "VPCDerivedInfoStatus",
-}, smithy.ShapeTypeStructure, 2)
-var VPCDerivedInfoStatus_Options *smithy.Schema
-
-var VPCDerivedInfoStatus_Status *smithy.Schema
-
-var VpcEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "VpcEndpoint",
-}, smithy.ShapeTypeStructure, 6)
-var VpcEndpoint_VpcEndpointId *smithy.Schema
-
-var VpcEndpoint_VpcEndpointOwner *smithy.Schema
-
-var VpcEndpoint_DomainArn *smithy.Schema
-
-var VpcEndpoint_VpcOptions *smithy.Schema
-
-var VpcEndpoint_Status *smithy.Schema
-
-var VpcEndpoint_Endpoint *smithy.Schema
-
-var VpcEndpointError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "VpcEndpointError",
-}, smithy.ShapeTypeStructure, 3)
-var VpcEndpointError_VpcEndpointId *smithy.Schema
-
-var VpcEndpointError_ErrorCode *smithy.Schema
-
-var VpcEndpointError_ErrorMessage *smithy.Schema
-
-var VpcEndpointErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "VpcEndpointErrorCode",
-}, smithy.ShapeTypeEnum, 2)
-var VpcEndpointErrorCode_ENDPOINT_NOT_FOUND *smithy.Schema
-
-var VpcEndpointErrorCode_SERVER_ERROR *smithy.Schema
-
-var _VpcEndpointErrorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "VpcEndpointErrorList",
-}, smithy.ShapeTypeList, 1)
-var _VpcEndpointErrorList_member *smithy.Schema
-
-var _VpcEndpointId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "VpcEndpointId",
-}, smithy.ShapeTypeString, 0)
-
-var _VpcEndpointIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "VpcEndpointIdList",
-}, smithy.ShapeTypeList, 1)
-var _VpcEndpointIdList_member *smithy.Schema
-
-var _VpcEndpoints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "VpcEndpoints",
-}, smithy.ShapeTypeList, 1)
-var _VpcEndpoints_member *smithy.Schema
-
-var VpcEndpointStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "VpcEndpointStatus",
-}, smithy.ShapeTypeEnum, 7)
-var VpcEndpointStatus_CREATING *smithy.Schema
-
-var VpcEndpointStatus_CREATE_FAILED *smithy.Schema
-
-var VpcEndpointStatus_ACTIVE *smithy.Schema
-
-var VpcEndpointStatus_UPDATING *smithy.Schema
-
-var VpcEndpointStatus_UPDATE_FAILED *smithy.Schema
-
-var VpcEndpointStatus_DELETING *smithy.Schema
-
-var VpcEndpointStatus_DELETE_FAILED *smithy.Schema
-
-var VpcEndpointSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "VpcEndpointSummary",
-}, smithy.ShapeTypeStructure, 4)
-var VpcEndpointSummary_VpcEndpointId *smithy.Schema
-
-var VpcEndpointSummary_VpcEndpointOwner *smithy.Schema
-
-var VpcEndpointSummary_DomainArn *smithy.Schema
-
-var VpcEndpointSummary_Status *smithy.Schema
-
-var _VpcEndpointSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "VpcEndpointSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _VpcEndpointSummaryList_member *smithy.Schema
-
-var VPCOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "VPCOptions",
-}, smithy.ShapeTypeStructure, 3)
-var VPCOptions_SubnetIds *smithy.Schema
-
-var VPCOptions_SecurityGroupIds *smithy.Schema
-
-var VPCOptions_EgressEnabled *smithy.Schema
-
-var WindowStartTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "WindowStartTime",
-}, smithy.ShapeTypeStructure, 2)
-var WindowStartTime_Hours *smithy.Schema
-
-var WindowStartTime_Minutes *smithy.Schema
-
-var WorkspaceConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "WorkspaceConfigurationInput",
-}, smithy.ShapeTypeStructure, 2)
-var WorkspaceConfigurationInput_name *smithy.Schema
-
-var WorkspaceConfigurationInput_workspaceType *smithy.Schema
-
-var ZoneAwarenessConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ZoneAwarenessConfig",
-}, smithy.ShapeTypeStructure, 1)
-var ZoneAwarenessConfig_AvailabilityZoneCount *smithy.Schema
-
-var ZoneStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ZoneStatus",
-}, smithy.ShapeTypeEnum, 3)
-var ZoneStatus_Active *smithy.Schema
-
-var ZoneStatus_StandBy *smithy.Schema
-
-var ZoneStatus_NotAvailable *smithy.Schema
-
-var AcceptInboundConnectionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AcceptInboundConnectionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var AcceptInboundConnectionRequest_ConnectionId *smithy.Schema
-
-var AcceptInboundConnectionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AcceptInboundConnectionResponse",
-}, smithy.ShapeTypeStructure, 1)
-var AcceptInboundConnectionResponse_Connection *smithy.Schema
-
-var AddDataSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AddDataSourceRequest",
-}, smithy.ShapeTypeStructure, 4)
-var AddDataSourceRequest_DomainName *smithy.Schema
-
-var AddDataSourceRequest_Name *smithy.Schema
-
-var AddDataSourceRequest_DataSourceType *smithy.Schema
-
-var AddDataSourceRequest_Description *smithy.Schema
-
-var AddDataSourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AddDataSourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var AddDataSourceResponse_Message *smithy.Schema
-
-var AddDirectQueryDataSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AddDirectQueryDataSourceRequest",
-}, smithy.ShapeTypeStructure, 6)
-var AddDirectQueryDataSourceRequest_DataSourceName *smithy.Schema
-
-var AddDirectQueryDataSourceRequest_DataSourceType *smithy.Schema
-
-var AddDirectQueryDataSourceRequest_Description *smithy.Schema
-
-var AddDirectQueryDataSourceRequest_OpenSearchArns *smithy.Schema
-
-var AddDirectQueryDataSourceRequest_DataSourceAccessPolicy *smithy.Schema
-
-var AddDirectQueryDataSourceRequest_TagList *smithy.Schema
-
-var AddDirectQueryDataSourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AddDirectQueryDataSourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var AddDirectQueryDataSourceResponse_DataSourceArn *smithy.Schema
-
-var AddTagsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AddTagsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AddTagsRequest_ARN *smithy.Schema
-
-var AddTagsRequest_TagList *smithy.Schema
-
-var AssociatePackageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AssociatePackageRequest",
-}, smithy.ShapeTypeStructure, 4)
-var AssociatePackageRequest_PackageID *smithy.Schema
-
-var AssociatePackageRequest_DomainName *smithy.Schema
-
-var AssociatePackageRequest_PrerequisitePackageIDList *smithy.Schema
-
-var AssociatePackageRequest_AssociationConfiguration *smithy.Schema
-
-var AssociatePackageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AssociatePackageResponse",
-}, smithy.ShapeTypeStructure, 1)
-var AssociatePackageResponse_DomainPackageDetails *smithy.Schema
-
-var AssociatePackagesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AssociatePackagesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AssociatePackagesRequest_PackageList *smithy.Schema
-
-var AssociatePackagesRequest_DomainName *smithy.Schema
-
-var AssociatePackagesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AssociatePackagesResponse",
-}, smithy.ShapeTypeStructure, 1)
-var AssociatePackagesResponse_DomainPackageDetailsList *smithy.Schema
-
-var AttachDataSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AttachDataSourceRequest",
-}, smithy.ShapeTypeStructure, 5)
-var AttachDataSourceRequest_id *smithy.Schema
-
-var AttachDataSourceRequest_dataSourceArn *smithy.Schema
-
-var AttachDataSourceRequest_workspaceId *smithy.Schema
-
-var AttachDataSourceRequest_workspaceConfiguration *smithy.Schema
-
-var AttachDataSourceRequest_clientToken *smithy.Schema
-
-var AttachDataSourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AttachDataSourceResponse",
-}, smithy.ShapeTypeStructure, 5)
-var AttachDataSourceResponse_attachmentId *smithy.Schema
-
-var AttachDataSourceResponse_id *smithy.Schema
-
-var AttachDataSourceResponse_arn *smithy.Schema
-
-var AttachDataSourceResponse_dataSourceArn *smithy.Schema
-
-var AttachDataSourceResponse_status *smithy.Schema
-
-var AuthorizeVpcEndpointAccessRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AuthorizeVpcEndpointAccessRequest",
-}, smithy.ShapeTypeStructure, 4)
-var AuthorizeVpcEndpointAccessRequest_DomainName *smithy.Schema
-
-var AuthorizeVpcEndpointAccessRequest_Account *smithy.Schema
-
-var AuthorizeVpcEndpointAccessRequest_Service *smithy.Schema
-
-var AuthorizeVpcEndpointAccessRequest_ServiceOptions *smithy.Schema
-
-var AuthorizeVpcEndpointAccessResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "AuthorizeVpcEndpointAccessResponse",
-}, smithy.ShapeTypeStructure, 1)
-var AuthorizeVpcEndpointAccessResponse_AuthorizedPrincipal *smithy.Schema
-
-var CancelDomainConfigChangeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CancelDomainConfigChangeRequest",
-}, smithy.ShapeTypeStructure, 2)
-var CancelDomainConfigChangeRequest_DomainName *smithy.Schema
-
-var CancelDomainConfigChangeRequest_DryRun *smithy.Schema
-
-var CancelDomainConfigChangeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CancelDomainConfigChangeResponse",
-}, smithy.ShapeTypeStructure, 3)
-var CancelDomainConfigChangeResponse_CancelledChangeIds *smithy.Schema
-
-var CancelDomainConfigChangeResponse_CancelledChangeProperties *smithy.Schema
-
-var CancelDomainConfigChangeResponse_DryRun *smithy.Schema
-
-var CancelServiceSoftwareUpdateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CancelServiceSoftwareUpdateRequest",
-}, smithy.ShapeTypeStructure, 1)
-var CancelServiceSoftwareUpdateRequest_DomainName *smithy.Schema
-
-var CancelServiceSoftwareUpdateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CancelServiceSoftwareUpdateResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CancelServiceSoftwareUpdateResponse_ServiceSoftwareOptions *smithy.Schema
-
-var CreateApplicationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CreateApplicationRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateApplicationRequest_clientToken *smithy.Schema
-
-var CreateApplicationRequest_name *smithy.Schema
-
-var CreateApplicationRequest_dataSources *smithy.Schema
-
-var CreateApplicationRequest_iamIdentityCenterOptions *smithy.Schema
-
-var CreateApplicationRequest_appConfigs *smithy.Schema
-
-var CreateApplicationRequest_tagList *smithy.Schema
-
-var CreateApplicationRequest_kmsKeyArn *smithy.Schema
-
-var CreateApplicationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CreateApplicationResponse",
-}, smithy.ShapeTypeStructure, 9)
-var CreateApplicationResponse_id *smithy.Schema
-
-var CreateApplicationResponse_name *smithy.Schema
-
-var CreateApplicationResponse_arn *smithy.Schema
-
-var CreateApplicationResponse_dataSources *smithy.Schema
-
-var CreateApplicationResponse_iamIdentityCenterOptions *smithy.Schema
-
-var CreateApplicationResponse_appConfigs *smithy.Schema
-
-var CreateApplicationResponse_tagList *smithy.Schema
-
-var CreateApplicationResponse_createdAt *smithy.Schema
-
-var CreateApplicationResponse_kmsKeyArn *smithy.Schema
-
-var CreateDomainRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CreateDomainRequest",
-}, smithy.ShapeTypeStructure, 25)
-var CreateDomainRequest_DomainName *smithy.Schema
-
-var CreateDomainRequest_EngineVersion *smithy.Schema
-
-var CreateDomainRequest_ClusterConfig *smithy.Schema
-
-var CreateDomainRequest_EBSOptions *smithy.Schema
-
-var CreateDomainRequest_AccessPolicies *smithy.Schema
-
-var CreateDomainRequest_IPAddressType *smithy.Schema
-
-var CreateDomainRequest_SnapshotOptions *smithy.Schema
-
-var CreateDomainRequest_VPCOptions *smithy.Schema
-
-var CreateDomainRequest_CognitoOptions *smithy.Schema
-
-var CreateDomainRequest_EncryptionAtRestOptions *smithy.Schema
-
-var CreateDomainRequest_NodeToNodeEncryptionOptions *smithy.Schema
-
-var CreateDomainRequest_AdvancedOptions *smithy.Schema
-
-var CreateDomainRequest_LogPublishingOptions *smithy.Schema
-
-var CreateDomainRequest_DomainEndpointOptions *smithy.Schema
-
-var CreateDomainRequest_AdvancedSecurityOptions *smithy.Schema
-
-var CreateDomainRequest_IdentityCenterOptions *smithy.Schema
-
-var CreateDomainRequest_TagList *smithy.Schema
-
-var CreateDomainRequest_AutoTuneOptions *smithy.Schema
-
-var CreateDomainRequest_OffPeakWindowOptions *smithy.Schema
-
-var CreateDomainRequest_SoftwareUpdateOptions *smithy.Schema
-
-var CreateDomainRequest_AIMLOptions *smithy.Schema
-
-var CreateDomainRequest_DeploymentStrategyOptions *smithy.Schema
-
-var CreateDomainRequest_AutomatedSnapshotPauseOptions *smithy.Schema
-
-var CreateDomainRequest_UseCase *smithy.Schema
-
-var CreateDomainRequest_EngineMode *smithy.Schema
-
-var CreateDomainResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CreateDomainResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateDomainResponse_DomainStatus *smithy.Schema
-
-var CreateIndexRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CreateIndexRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateIndexRequest_DomainName *smithy.Schema
-
-var CreateIndexRequest_IndexName *smithy.Schema
-
-var CreateIndexRequest_IndexSchema *smithy.Schema
-
-var CreateIndexResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CreateIndexResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateIndexResponse_Status *smithy.Schema
-
-var CreateOutboundConnectionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CreateOutboundConnectionRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateOutboundConnectionRequest_LocalDomainInfo *smithy.Schema
-
-var CreateOutboundConnectionRequest_RemoteDomainInfo *smithy.Schema
-
-var CreateOutboundConnectionRequest_ConnectionAlias *smithy.Schema
-
-var CreateOutboundConnectionRequest_ConnectionMode *smithy.Schema
-
-var CreateOutboundConnectionRequest_ConnectionProperties *smithy.Schema
-
-var CreateOutboundConnectionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CreateOutboundConnectionResponse",
-}, smithy.ShapeTypeStructure, 7)
-var CreateOutboundConnectionResponse_LocalDomainInfo *smithy.Schema
-
-var CreateOutboundConnectionResponse_RemoteDomainInfo *smithy.Schema
-
-var CreateOutboundConnectionResponse_ConnectionAlias *smithy.Schema
-
-var CreateOutboundConnectionResponse_ConnectionStatus *smithy.Schema
-
-var CreateOutboundConnectionResponse_ConnectionId *smithy.Schema
-
-var CreateOutboundConnectionResponse_ConnectionMode *smithy.Schema
-
-var CreateOutboundConnectionResponse_ConnectionProperties *smithy.Schema
-
-var CreatePackageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CreatePackageRequest",
-}, smithy.ShapeTypeStructure, 8)
-var CreatePackageRequest_PackageName *smithy.Schema
-
-var CreatePackageRequest_PackageType *smithy.Schema
-
-var CreatePackageRequest_PackageDescription *smithy.Schema
-
-var CreatePackageRequest_PackageSource *smithy.Schema
-
-var CreatePackageRequest_PackageConfiguration *smithy.Schema
-
-var CreatePackageRequest_EngineVersion *smithy.Schema
-
-var CreatePackageRequest_PackageVendingOptions *smithy.Schema
-
-var CreatePackageRequest_PackageEncryptionOptions *smithy.Schema
-
-var CreatePackageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CreatePackageResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreatePackageResponse_PackageDetails *smithy.Schema
-
-var CreateVpcEndpointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CreateVpcEndpointRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateVpcEndpointRequest_DomainArn *smithy.Schema
-
-var CreateVpcEndpointRequest_VpcOptions *smithy.Schema
-
-var CreateVpcEndpointRequest_ClientToken *smithy.Schema
-
-var CreateVpcEndpointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "CreateVpcEndpointResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateVpcEndpointResponse_VpcEndpoint *smithy.Schema
-
-var DeleteApplicationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeleteApplicationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteApplicationRequest_id *smithy.Schema
-
-var DeleteApplicationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeleteApplicationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteDataSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeleteDataSourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteDataSourceRequest_DomainName *smithy.Schema
-
-var DeleteDataSourceRequest_Name *smithy.Schema
-
-var DeleteDataSourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeleteDataSourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteDataSourceResponse_Message *smithy.Schema
-
-var DeleteDirectQueryDataSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeleteDirectQueryDataSourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteDirectQueryDataSourceRequest_DataSourceName *smithy.Schema
-
-var DeleteDomainRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeleteDomainRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteDomainRequest_DomainName *smithy.Schema
-
-var DeleteDomainResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeleteDomainResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteDomainResponse_DomainStatus *smithy.Schema
-
-var DeleteInboundConnectionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeleteInboundConnectionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteInboundConnectionRequest_ConnectionId *smithy.Schema
-
-var DeleteInboundConnectionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeleteInboundConnectionResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteInboundConnectionResponse_Connection *smithy.Schema
-
-var DeleteIndexRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeleteIndexRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteIndexRequest_DomainName *smithy.Schema
-
-var DeleteIndexRequest_IndexName *smithy.Schema
-
-var DeleteIndexResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeleteIndexResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteIndexResponse_Status *smithy.Schema
-
-var DeleteOutboundConnectionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeleteOutboundConnectionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteOutboundConnectionRequest_ConnectionId *smithy.Schema
-
-var DeleteOutboundConnectionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeleteOutboundConnectionResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteOutboundConnectionResponse_Connection *smithy.Schema
-
-var DeletePackageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeletePackageRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeletePackageRequest_PackageID *smithy.Schema
-
-var DeletePackageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeletePackageResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeletePackageResponse_PackageDetails *smithy.Schema
-
-var DeleteVpcEndpointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeleteVpcEndpointRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteVpcEndpointRequest_VpcEndpointId *smithy.Schema
-
-var DeleteVpcEndpointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeleteVpcEndpointResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteVpcEndpointResponse_VpcEndpointSummary *smithy.Schema
-
-var DeregisterCapabilityRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeregisterCapabilityRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeregisterCapabilityRequest_applicationId *smithy.Schema
-
-var DeregisterCapabilityRequest_capabilityName *smithy.Schema
-
-var DeregisterCapabilityResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DeregisterCapabilityResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeregisterCapabilityResponse_status *smithy.Schema
-
-var DescribeDataSourceAttachmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeDataSourceAttachmentRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeDataSourceAttachmentRequest_id *smithy.Schema
-
-var DescribeDataSourceAttachmentRequest_dataSourceArn *smithy.Schema
-
-var DescribeDataSourceAttachmentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeDataSourceAttachmentResponse",
-}, smithy.ShapeTypeStructure, 5)
-var DescribeDataSourceAttachmentResponse_attachmentId *smithy.Schema
-
-var DescribeDataSourceAttachmentResponse_id *smithy.Schema
-
-var DescribeDataSourceAttachmentResponse_arn *smithy.Schema
-
-var DescribeDataSourceAttachmentResponse_dataSourceArn *smithy.Schema
-
-var DescribeDataSourceAttachmentResponse_status *smithy.Schema
-
-var DescribeDomainAutoTunesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeDomainAutoTunesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeDomainAutoTunesRequest_DomainName *smithy.Schema
-
-var DescribeDomainAutoTunesRequest_MaxResults *smithy.Schema
-
-var DescribeDomainAutoTunesRequest_NextToken *smithy.Schema
-
-var DescribeDomainAutoTunesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeDomainAutoTunesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeDomainAutoTunesResponse_AutoTunes *smithy.Schema
-
-var DescribeDomainAutoTunesResponse_NextToken *smithy.Schema
-
-var DescribeDomainChangeProgressRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeDomainChangeProgressRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeDomainChangeProgressRequest_DomainName *smithy.Schema
-
-var DescribeDomainChangeProgressRequest_ChangeId *smithy.Schema
-
-var DescribeDomainChangeProgressResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeDomainChangeProgressResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeDomainChangeProgressResponse_ChangeProgressStatus *smithy.Schema
-
-var DescribeDomainConfigRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeDomainConfigRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeDomainConfigRequest_DomainName *smithy.Schema
-
-var DescribeDomainConfigResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeDomainConfigResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeDomainConfigResponse_DomainConfig *smithy.Schema
-
-var DescribeDomainHealthRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeDomainHealthRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeDomainHealthRequest_DomainName *smithy.Schema
-
-var DescribeDomainHealthResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeDomainHealthResponse",
-}, smithy.ShapeTypeStructure, 13)
-var DescribeDomainHealthResponse_DomainState *smithy.Schema
-
-var DescribeDomainHealthResponse_AvailabilityZoneCount *smithy.Schema
-
-var DescribeDomainHealthResponse_ActiveAvailabilityZoneCount *smithy.Schema
-
-var DescribeDomainHealthResponse_StandByAvailabilityZoneCount *smithy.Schema
-
-var DescribeDomainHealthResponse_DataNodeCount *smithy.Schema
-
-var DescribeDomainHealthResponse_DedicatedMaster *smithy.Schema
-
-var DescribeDomainHealthResponse_MasterEligibleNodeCount *smithy.Schema
-
-var DescribeDomainHealthResponse_WarmNodeCount *smithy.Schema
-
-var DescribeDomainHealthResponse_MasterNode *smithy.Schema
-
-var DescribeDomainHealthResponse_ClusterHealth *smithy.Schema
-
-var DescribeDomainHealthResponse_TotalShards *smithy.Schema
-
-var DescribeDomainHealthResponse_TotalUnAssignedShards *smithy.Schema
-
-var DescribeDomainHealthResponse_EnvironmentInformation *smithy.Schema
-
-var DescribeDomainRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeDomainRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeDomainRequest_DomainName *smithy.Schema
-
-var DescribeDomainNodesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeDomainNodesRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeDomainNodesRequest_DomainName *smithy.Schema
-
-var DescribeDomainNodesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeDomainNodesResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeDomainNodesResponse_DomainNodesStatusList *smithy.Schema
-
-var DescribeDomainResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeDomainResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeDomainResponse_DomainStatus *smithy.Schema
-
-var DescribeDomainsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeDomainsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeDomainsRequest_DomainNames *smithy.Schema
-
-var DescribeDomainsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeDomainsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeDomainsResponse_DomainStatusList *smithy.Schema
-
-var DescribeDryRunProgressRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeDryRunProgressRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeDryRunProgressRequest_DomainName *smithy.Schema
-
-var DescribeDryRunProgressRequest_DryRunId *smithy.Schema
-
-var DescribeDryRunProgressRequest_LoadDryRunConfig *smithy.Schema
-
-var DescribeDryRunProgressResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeDryRunProgressResponse",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeDryRunProgressResponse_DryRunProgressStatus *smithy.Schema
-
-var DescribeDryRunProgressResponse_DryRunConfig *smithy.Schema
-
-var DescribeDryRunProgressResponse_DryRunResults *smithy.Schema
-
-var DescribeInboundConnectionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeInboundConnectionsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeInboundConnectionsRequest_Filters *smithy.Schema
-
-var DescribeInboundConnectionsRequest_MaxResults *smithy.Schema
-
-var DescribeInboundConnectionsRequest_NextToken *smithy.Schema
-
-var DescribeInboundConnectionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeInboundConnectionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeInboundConnectionsResponse_Connections *smithy.Schema
-
-var DescribeInboundConnectionsResponse_NextToken *smithy.Schema
-
-var DescribeInsightDetailsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeInsightDetailsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeInsightDetailsRequest_Entity *smithy.Schema
-
-var DescribeInsightDetailsRequest_InsightId *smithy.Schema
-
-var DescribeInsightDetailsRequest_ShowHtmlContent *smithy.Schema
-
-var DescribeInsightDetailsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeInsightDetailsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeInsightDetailsResponse_Fields *smithy.Schema
-
-var DescribeInstanceTypeLimitsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeInstanceTypeLimitsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeInstanceTypeLimitsRequest_DomainName *smithy.Schema
-
-var DescribeInstanceTypeLimitsRequest_InstanceType *smithy.Schema
-
-var DescribeInstanceTypeLimitsRequest_EngineVersion *smithy.Schema
-
-var DescribeInstanceTypeLimitsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeInstanceTypeLimitsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeInstanceTypeLimitsResponse_LimitsByRole *smithy.Schema
-
-var DescribeOutboundConnectionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeOutboundConnectionsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeOutboundConnectionsRequest_Filters *smithy.Schema
-
-var DescribeOutboundConnectionsRequest_MaxResults *smithy.Schema
-
-var DescribeOutboundConnectionsRequest_NextToken *smithy.Schema
-
-var DescribeOutboundConnectionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeOutboundConnectionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeOutboundConnectionsResponse_Connections *smithy.Schema
-
-var DescribeOutboundConnectionsResponse_NextToken *smithy.Schema
-
-var DescribePackagesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribePackagesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribePackagesRequest_Filters *smithy.Schema
-
-var DescribePackagesRequest_MaxResults *smithy.Schema
-
-var DescribePackagesRequest_NextToken *smithy.Schema
-
-var DescribePackagesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribePackagesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribePackagesResponse_PackageDetailsList *smithy.Schema
-
-var DescribePackagesResponse_NextToken *smithy.Schema
-
-var DescribeReservedInstanceOfferingsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeReservedInstanceOfferingsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeReservedInstanceOfferingsRequest_ReservedInstanceOfferingId *smithy.Schema
-
-var DescribeReservedInstanceOfferingsRequest_MaxResults *smithy.Schema
-
-var DescribeReservedInstanceOfferingsRequest_NextToken *smithy.Schema
-
-var DescribeReservedInstanceOfferingsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeReservedInstanceOfferingsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeReservedInstanceOfferingsResponse_NextToken *smithy.Schema
-
-var DescribeReservedInstanceOfferingsResponse_ReservedInstanceOfferings *smithy.Schema
-
-var DescribeReservedInstancesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeReservedInstancesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeReservedInstancesRequest_ReservedInstanceId *smithy.Schema
-
-var DescribeReservedInstancesRequest_MaxResults *smithy.Schema
-
-var DescribeReservedInstancesRequest_NextToken *smithy.Schema
-
-var DescribeReservedInstancesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeReservedInstancesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeReservedInstancesResponse_NextToken *smithy.Schema
-
-var DescribeReservedInstancesResponse_ReservedInstances *smithy.Schema
-
-var DescribeVpcEndpointsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeVpcEndpointsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeVpcEndpointsRequest_VpcEndpointIds *smithy.Schema
-
-var DescribeVpcEndpointsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DescribeVpcEndpointsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeVpcEndpointsResponse_VpcEndpoints *smithy.Schema
-
-var DescribeVpcEndpointsResponse_VpcEndpointErrors *smithy.Schema
-
-var DetachDataSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DetachDataSourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DetachDataSourceRequest_id *smithy.Schema
-
-var DetachDataSourceRequest_dataSourceArn *smithy.Schema
-
-var DetachDataSourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DetachDataSourceResponse",
-}, smithy.ShapeTypeStructure, 3)
-var DetachDataSourceResponse_id *smithy.Schema
-
-var DetachDataSourceResponse_arn *smithy.Schema
-
-var DetachDataSourceResponse_dataSourceArn *smithy.Schema
-
-var DissociatePackageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DissociatePackageRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DissociatePackageRequest_PackageID *smithy.Schema
-
-var DissociatePackageRequest_DomainName *smithy.Schema
-
-var DissociatePackageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DissociatePackageResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DissociatePackageResponse_DomainPackageDetails *smithy.Schema
-
-var DissociatePackagesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DissociatePackagesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DissociatePackagesRequest_PackageList *smithy.Schema
-
-var DissociatePackagesRequest_DomainName *smithy.Schema
-
-var DissociatePackagesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "DissociatePackagesResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DissociatePackagesResponse_DomainPackageDetailsList *smithy.Schema
-
-var GetApplicationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetApplicationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetApplicationRequest_id *smithy.Schema
-
-var GetApplicationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetApplicationResponse",
-}, smithy.ShapeTypeStructure, 11)
-var GetApplicationResponse_id *smithy.Schema
-
-var GetApplicationResponse_arn *smithy.Schema
-
-var GetApplicationResponse_name *smithy.Schema
-
-var GetApplicationResponse_endpoint *smithy.Schema
-
-var GetApplicationResponse_status *smithy.Schema
-
-var GetApplicationResponse_iamIdentityCenterOptions *smithy.Schema
-
-var GetApplicationResponse_dataSources *smithy.Schema
-
-var GetApplicationResponse_appConfigs *smithy.Schema
-
-var GetApplicationResponse_createdAt *smithy.Schema
-
-var GetApplicationResponse_lastUpdatedAt *smithy.Schema
-
-var GetApplicationResponse_kmsKeyArn *smithy.Schema
-
-var GetCapabilityRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetCapabilityRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetCapabilityRequest_applicationId *smithy.Schema
-
-var GetCapabilityRequest_capabilityName *smithy.Schema
-
-var GetCapabilityResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetCapabilityResponse",
-}, smithy.ShapeTypeStructure, 5)
-var GetCapabilityResponse_capabilityName *smithy.Schema
-
-var GetCapabilityResponse_applicationId *smithy.Schema
-
-var GetCapabilityResponse_status *smithy.Schema
-
-var GetCapabilityResponse_capabilityConfig *smithy.Schema
-
-var GetCapabilityResponse_failures *smithy.Schema
-
-var GetCompatibleVersionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetCompatibleVersionsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetCompatibleVersionsRequest_DomainName *smithy.Schema
-
-var GetCompatibleVersionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetCompatibleVersionsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetCompatibleVersionsResponse_CompatibleVersions *smithy.Schema
-
-var GetDataSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetDataSourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetDataSourceRequest_DomainName *smithy.Schema
-
-var GetDataSourceRequest_Name *smithy.Schema
-
-var GetDataSourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetDataSourceResponse",
-}, smithy.ShapeTypeStructure, 4)
-var GetDataSourceResponse_DataSourceType *smithy.Schema
-
-var GetDataSourceResponse_Name *smithy.Schema
-
-var GetDataSourceResponse_Description *smithy.Schema
-
-var GetDataSourceResponse_Status *smithy.Schema
-
-var GetDefaultApplicationSettingRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetDefaultApplicationSettingRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetDefaultApplicationSettingResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetDefaultApplicationSettingResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetDefaultApplicationSettingResponse_applicationArn *smithy.Schema
-
-var GetDirectQueryDataSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetDirectQueryDataSourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetDirectQueryDataSourceRequest_DataSourceName *smithy.Schema
-
-var GetDirectQueryDataSourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetDirectQueryDataSourceResponse",
-}, smithy.ShapeTypeStructure, 6)
-var GetDirectQueryDataSourceResponse_DataSourceName *smithy.Schema
-
-var GetDirectQueryDataSourceResponse_DataSourceType *smithy.Schema
-
-var GetDirectQueryDataSourceResponse_Description *smithy.Schema
-
-var GetDirectQueryDataSourceResponse_OpenSearchArns *smithy.Schema
-
-var GetDirectQueryDataSourceResponse_DataSourceAccessPolicy *smithy.Schema
-
-var GetDirectQueryDataSourceResponse_DataSourceArn *smithy.Schema
-
-var GetDomainMaintenanceStatusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetDomainMaintenanceStatusRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetDomainMaintenanceStatusRequest_DomainName *smithy.Schema
-
-var GetDomainMaintenanceStatusRequest_MaintenanceId *smithy.Schema
-
-var GetDomainMaintenanceStatusResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetDomainMaintenanceStatusResponse",
-}, smithy.ShapeTypeStructure, 6)
-var GetDomainMaintenanceStatusResponse_Status *smithy.Schema
-
-var GetDomainMaintenanceStatusResponse_StatusMessage *smithy.Schema
-
-var GetDomainMaintenanceStatusResponse_NodeId *smithy.Schema
-
-var GetDomainMaintenanceStatusResponse_Action *smithy.Schema
-
-var GetDomainMaintenanceStatusResponse_CreatedAt *smithy.Schema
-
-var GetDomainMaintenanceStatusResponse_UpdatedAt *smithy.Schema
-
-var GetIndexRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetIndexRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetIndexRequest_DomainName *smithy.Schema
-
-var GetIndexRequest_IndexName *smithy.Schema
-
-var GetIndexResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetIndexResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetIndexResponse_IndexSchema *smithy.Schema
-
-var GetMigrationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetMigrationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetMigrationRequest_migrationId *smithy.Schema
-
-var GetMigrationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetMigrationResponse",
-}, smithy.ShapeTypeStructure, 9)
-var GetMigrationResponse_migrationId *smithy.Schema
-
-var GetMigrationResponse_status *smithy.Schema
-
-var GetMigrationResponse_applicationId *smithy.Schema
-
-var GetMigrationResponse_source *smithy.Schema
-
-var GetMigrationResponse_exportedCount *smithy.Schema
-
-var GetMigrationResponse_importedCount *smithy.Schema
-
-var GetMigrationResponse_error *smithy.Schema
-
-var GetMigrationResponse_createdAt *smithy.Schema
-
-var GetMigrationResponse_updatedAt *smithy.Schema
-
-var GetPackageVersionHistoryRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetPackageVersionHistoryRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetPackageVersionHistoryRequest_PackageID *smithy.Schema
-
-var GetPackageVersionHistoryRequest_MaxResults *smithy.Schema
-
-var GetPackageVersionHistoryRequest_NextToken *smithy.Schema
-
-var GetPackageVersionHistoryResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetPackageVersionHistoryResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetPackageVersionHistoryResponse_PackageID *smithy.Schema
-
-var GetPackageVersionHistoryResponse_PackageVersionHistoryList *smithy.Schema
-
-var GetPackageVersionHistoryResponse_NextToken *smithy.Schema
-
-var GetUpgradeHistoryRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetUpgradeHistoryRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetUpgradeHistoryRequest_DomainName *smithy.Schema
-
-var GetUpgradeHistoryRequest_MaxResults *smithy.Schema
-
-var GetUpgradeHistoryRequest_NextToken *smithy.Schema
-
-var GetUpgradeHistoryResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetUpgradeHistoryResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetUpgradeHistoryResponse_UpgradeHistories *smithy.Schema
-
-var GetUpgradeHistoryResponse_NextToken *smithy.Schema
-
-var GetUpgradeStatusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetUpgradeStatusRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetUpgradeStatusRequest_DomainName *smithy.Schema
-
-var GetUpgradeStatusResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "GetUpgradeStatusResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetUpgradeStatusResponse_UpgradeStep *smithy.Schema
-
-var GetUpgradeStatusResponse_StepStatus *smithy.Schema
-
-var GetUpgradeStatusResponse_UpgradeName *smithy.Schema
-
-var InsightFeedbackRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InsightFeedbackRequest",
-}, smithy.ShapeTypeStructure, 4)
-var InsightFeedbackRequest_Entity *smithy.Schema
-
-var InsightFeedbackRequest_InsightId *smithy.Schema
-
-var InsightFeedbackRequest_Thumbs *smithy.Schema
-
-var InsightFeedbackRequest_FeedbackText *smithy.Schema
-
-var InsightFeedbackResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "InsightFeedbackResponse",
-}, smithy.ShapeTypeStructure, 1)
-var InsightFeedbackResponse_Status *smithy.Schema
-
-var ListApplicationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListApplicationsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListApplicationsRequest_nextToken *smithy.Schema
-
-var ListApplicationsRequest_statuses *smithy.Schema
-
-var ListApplicationsRequest_maxResults *smithy.Schema
-
-var ListApplicationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListApplicationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListApplicationsResponse_ApplicationSummaries *smithy.Schema
-
-var ListApplicationsResponse_nextToken *smithy.Schema
-
-var ListDataSourceAttachmentsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListDataSourceAttachmentsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListDataSourceAttachmentsRequest_id *smithy.Schema
-
-var ListDataSourceAttachmentsRequest_nextToken *smithy.Schema
-
-var ListDataSourceAttachmentsRequest_maxResults *smithy.Schema
-
-var ListDataSourceAttachmentsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListDataSourceAttachmentsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListDataSourceAttachmentsResponse_attachments *smithy.Schema
-
-var ListDataSourceAttachmentsResponse_nextToken *smithy.Schema
-
-var ListDataSourcesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListDataSourcesRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListDataSourcesRequest_DomainName *smithy.Schema
-
-var ListDataSourcesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListDataSourcesResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListDataSourcesResponse_DataSources *smithy.Schema
-
-var ListDirectQueryDataSourcesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListDirectQueryDataSourcesRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListDirectQueryDataSourcesRequest_NextToken *smithy.Schema
-
-var ListDirectQueryDataSourcesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListDirectQueryDataSourcesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListDirectQueryDataSourcesResponse_NextToken *smithy.Schema
-
-var ListDirectQueryDataSourcesResponse_DirectQueryDataSources *smithy.Schema
-
-var ListDomainMaintenancesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListDomainMaintenancesRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListDomainMaintenancesRequest_DomainName *smithy.Schema
-
-var ListDomainMaintenancesRequest_Action *smithy.Schema
-
-var ListDomainMaintenancesRequest_Status *smithy.Schema
-
-var ListDomainMaintenancesRequest_MaxResults *smithy.Schema
-
-var ListDomainMaintenancesRequest_NextToken *smithy.Schema
-
-var ListDomainMaintenancesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListDomainMaintenancesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListDomainMaintenancesResponse_DomainMaintenances *smithy.Schema
-
-var ListDomainMaintenancesResponse_NextToken *smithy.Schema
-
-var ListDomainNamesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListDomainNamesRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListDomainNamesRequest_EngineType *smithy.Schema
-
-var ListDomainNamesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListDomainNamesResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListDomainNamesResponse_DomainNames *smithy.Schema
-
-var ListDomainsForPackageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListDomainsForPackageRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListDomainsForPackageRequest_PackageID *smithy.Schema
-
-var ListDomainsForPackageRequest_MaxResults *smithy.Schema
-
-var ListDomainsForPackageRequest_NextToken *smithy.Schema
-
-var ListDomainsForPackageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListDomainsForPackageResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListDomainsForPackageResponse_DomainPackageDetailsList *smithy.Schema
-
-var ListDomainsForPackageResponse_NextToken *smithy.Schema
-
-var ListInsightsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListInsightsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListInsightsRequest_Entity *smithy.Schema
-
-var ListInsightsRequest_TimeRange *smithy.Schema
-
-var ListInsightsRequest_SortOrder *smithy.Schema
-
-var ListInsightsRequest_MaxResults *smithy.Schema
-
-var ListInsightsRequest_NextToken *smithy.Schema
-
-var ListInsightsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListInsightsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListInsightsResponse_Insights *smithy.Schema
-
-var ListInsightsResponse_NextToken *smithy.Schema
-
-var ListInstanceTypeDetailsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListInstanceTypeDetailsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ListInstanceTypeDetailsRequest_EngineVersion *smithy.Schema
-
-var ListInstanceTypeDetailsRequest_DomainName *smithy.Schema
-
-var ListInstanceTypeDetailsRequest_MaxResults *smithy.Schema
-
-var ListInstanceTypeDetailsRequest_NextToken *smithy.Schema
-
-var ListInstanceTypeDetailsRequest_RetrieveAZs *smithy.Schema
-
-var ListInstanceTypeDetailsRequest_InstanceType *smithy.Schema
-
-var ListInstanceTypeDetailsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListInstanceTypeDetailsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListInstanceTypeDetailsResponse_InstanceTypeDetails *smithy.Schema
-
-var ListInstanceTypeDetailsResponse_NextToken *smithy.Schema
-
-var ListMigrationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListMigrationsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListMigrationsRequest_applicationId *smithy.Schema
-
-var ListMigrationsRequest_status *smithy.Schema
-
-var ListMigrationsRequest_maxResults *smithy.Schema
-
-var ListMigrationsRequest_nextToken *smithy.Schema
-
-var ListMigrationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListMigrationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListMigrationsResponse_migrations *smithy.Schema
-
-var ListMigrationsResponse_nextToken *smithy.Schema
-
-var ListPackagesForDomainRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListPackagesForDomainRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListPackagesForDomainRequest_DomainName *smithy.Schema
-
-var ListPackagesForDomainRequest_MaxResults *smithy.Schema
-
-var ListPackagesForDomainRequest_NextToken *smithy.Schema
-
-var ListPackagesForDomainResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListPackagesForDomainResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListPackagesForDomainResponse_DomainPackageDetailsList *smithy.Schema
-
-var ListPackagesForDomainResponse_NextToken *smithy.Schema
-
-var ListScheduledActionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListScheduledActionsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListScheduledActionsRequest_DomainName *smithy.Schema
-
-var ListScheduledActionsRequest_MaxResults *smithy.Schema
-
-var ListScheduledActionsRequest_NextToken *smithy.Schema
-
-var ListScheduledActionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListScheduledActionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListScheduledActionsResponse_ScheduledActions *smithy.Schema
-
-var ListScheduledActionsResponse_NextToken *smithy.Schema
-
-var ListTagsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListTagsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsRequest_ARN *smithy.Schema
-
-var ListTagsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListTagsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsResponse_TagList *smithy.Schema
-
-var ListVersionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListVersionsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListVersionsRequest_MaxResults *smithy.Schema
-
-var ListVersionsRequest_NextToken *smithy.Schema
-
-var ListVersionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListVersionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListVersionsResponse_Versions *smithy.Schema
-
-var ListVersionsResponse_NextToken *smithy.Schema
-
-var ListVpcEndpointAccessRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListVpcEndpointAccessRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListVpcEndpointAccessRequest_DomainName *smithy.Schema
-
-var ListVpcEndpointAccessRequest_NextToken *smithy.Schema
-
-var ListVpcEndpointAccessResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListVpcEndpointAccessResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListVpcEndpointAccessResponse_AuthorizedPrincipalList *smithy.Schema
-
-var ListVpcEndpointAccessResponse_NextToken *smithy.Schema
-
-var ListVpcEndpointsForDomainRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListVpcEndpointsForDomainRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListVpcEndpointsForDomainRequest_DomainName *smithy.Schema
-
-var ListVpcEndpointsForDomainRequest_NextToken *smithy.Schema
-
-var ListVpcEndpointsForDomainResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListVpcEndpointsForDomainResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListVpcEndpointsForDomainResponse_VpcEndpointSummaryList *smithy.Schema
-
-var ListVpcEndpointsForDomainResponse_NextToken *smithy.Schema
-
-var ListVpcEndpointsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListVpcEndpointsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListVpcEndpointsRequest_NextToken *smithy.Schema
-
-var ListVpcEndpointsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "ListVpcEndpointsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListVpcEndpointsResponse_VpcEndpointSummaryList *smithy.Schema
-
-var ListVpcEndpointsResponse_NextToken *smithy.Schema
-
-var PurchaseReservedInstanceOfferingRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PurchaseReservedInstanceOfferingRequest",
-}, smithy.ShapeTypeStructure, 3)
-var PurchaseReservedInstanceOfferingRequest_ReservedInstanceOfferingId *smithy.Schema
-
-var PurchaseReservedInstanceOfferingRequest_ReservationName *smithy.Schema
-
-var PurchaseReservedInstanceOfferingRequest_InstanceCount *smithy.Schema
-
-var PurchaseReservedInstanceOfferingResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PurchaseReservedInstanceOfferingResponse",
-}, smithy.ShapeTypeStructure, 2)
-var PurchaseReservedInstanceOfferingResponse_ReservedInstanceId *smithy.Schema
-
-var PurchaseReservedInstanceOfferingResponse_ReservationName *smithy.Schema
-
-var PutDefaultApplicationSettingRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PutDefaultApplicationSettingRequest",
-}, smithy.ShapeTypeStructure, 2)
-var PutDefaultApplicationSettingRequest_applicationArn *smithy.Schema
-
-var PutDefaultApplicationSettingRequest_setAsDefault *smithy.Schema
-
-var PutDefaultApplicationSettingResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "PutDefaultApplicationSettingResponse",
-}, smithy.ShapeTypeStructure, 1)
-var PutDefaultApplicationSettingResponse_applicationArn *smithy.Schema
-
-var RegisterCapabilityRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "RegisterCapabilityRequest",
-}, smithy.ShapeTypeStructure, 3)
-var RegisterCapabilityRequest_applicationId *smithy.Schema
-
-var RegisterCapabilityRequest_capabilityName *smithy.Schema
-
-var RegisterCapabilityRequest_capabilityConfig *smithy.Schema
-
-var RegisterCapabilityResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "RegisterCapabilityResponse",
-}, smithy.ShapeTypeStructure, 4)
-var RegisterCapabilityResponse_capabilityName *smithy.Schema
-
-var RegisterCapabilityResponse_applicationId *smithy.Schema
-
-var RegisterCapabilityResponse_status *smithy.Schema
-
-var RegisterCapabilityResponse_capabilityConfig *smithy.Schema
-
-var RejectInboundConnectionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "RejectInboundConnectionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var RejectInboundConnectionRequest_ConnectionId *smithy.Schema
-
-var RejectInboundConnectionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "RejectInboundConnectionResponse",
-}, smithy.ShapeTypeStructure, 1)
-var RejectInboundConnectionResponse_Connection *smithy.Schema
-
-var RemoveTagsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "RemoveTagsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var RemoveTagsRequest_ARN *smithy.Schema
-
-var RemoveTagsRequest_TagKeys *smithy.Schema
-
-var RevokeVpcEndpointAccessRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "RevokeVpcEndpointAccessRequest",
-}, smithy.ShapeTypeStructure, 4)
-var RevokeVpcEndpointAccessRequest_DomainName *smithy.Schema
-
-var RevokeVpcEndpointAccessRequest_Account *smithy.Schema
-
-var RevokeVpcEndpointAccessRequest_Service *smithy.Schema
-
-var RevokeVpcEndpointAccessRequest_ServiceOptions *smithy.Schema
-
-var RevokeVpcEndpointAccessResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "RevokeVpcEndpointAccessResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var RollbackServiceSoftwareUpdateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "RollbackServiceSoftwareUpdateRequest",
-}, smithy.ShapeTypeStructure, 1)
-var RollbackServiceSoftwareUpdateRequest_DomainName *smithy.Schema
-
-var RollbackServiceSoftwareUpdateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "RollbackServiceSoftwareUpdateResponse",
-}, smithy.ShapeTypeStructure, 1)
-var RollbackServiceSoftwareUpdateResponse_RollbackServiceSoftwareOptions *smithy.Schema
-
-var StartDomainMaintenanceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "StartDomainMaintenanceRequest",
-}, smithy.ShapeTypeStructure, 3)
-var StartDomainMaintenanceRequest_DomainName *smithy.Schema
-
-var StartDomainMaintenanceRequest_Action *smithy.Schema
-
-var StartDomainMaintenanceRequest_NodeId *smithy.Schema
-
-var StartDomainMaintenanceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "StartDomainMaintenanceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartDomainMaintenanceResponse_MaintenanceId *smithy.Schema
-
-var StartMigrationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "StartMigrationRequest",
-}, smithy.ShapeTypeStructure, 3)
-var StartMigrationRequest_applicationId *smithy.Schema
-
-var StartMigrationRequest_migrationOptions *smithy.Schema
-
-var StartMigrationRequest_clientToken *smithy.Schema
-
-var StartMigrationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "StartMigrationResponse",
-}, smithy.ShapeTypeStructure, 2)
-var StartMigrationResponse_migrationId *smithy.Schema
-
-var StartMigrationResponse_status *smithy.Schema
-
-var StartServiceSoftwareUpdateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "StartServiceSoftwareUpdateRequest",
-}, smithy.ShapeTypeStructure, 3)
-var StartServiceSoftwareUpdateRequest_DomainName *smithy.Schema
-
-var StartServiceSoftwareUpdateRequest_ScheduleAt *smithy.Schema
-
-var StartServiceSoftwareUpdateRequest_DesiredStartTime *smithy.Schema
-
-var StartServiceSoftwareUpdateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "StartServiceSoftwareUpdateResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartServiceSoftwareUpdateResponse_ServiceSoftwareOptions *smithy.Schema
-
-var UpdateApplicationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpdateApplicationRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateApplicationRequest_id *smithy.Schema
-
-var UpdateApplicationRequest_dataSources *smithy.Schema
-
-var UpdateApplicationRequest_appConfigs *smithy.Schema
-
-var UpdateApplicationRequest_iamIdentityCenterOptions *smithy.Schema
-
-var UpdateApplicationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpdateApplicationResponse",
-}, smithy.ShapeTypeStructure, 8)
-var UpdateApplicationResponse_id *smithy.Schema
-
-var UpdateApplicationResponse_name *smithy.Schema
-
-var UpdateApplicationResponse_arn *smithy.Schema
-
-var UpdateApplicationResponse_dataSources *smithy.Schema
-
-var UpdateApplicationResponse_iamIdentityCenterOptions *smithy.Schema
-
-var UpdateApplicationResponse_appConfigs *smithy.Schema
-
-var UpdateApplicationResponse_createdAt *smithy.Schema
-
-var UpdateApplicationResponse_lastUpdatedAt *smithy.Schema
-
-var UpdateDataSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpdateDataSourceRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateDataSourceRequest_DomainName *smithy.Schema
-
-var UpdateDataSourceRequest_Name *smithy.Schema
-
-var UpdateDataSourceRequest_DataSourceType *smithy.Schema
-
-var UpdateDataSourceRequest_Description *smithy.Schema
-
-var UpdateDataSourceRequest_Status *smithy.Schema
-
-var UpdateDataSourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpdateDataSourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateDataSourceResponse_Message *smithy.Schema
-
-var UpdateDirectQueryDataSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpdateDirectQueryDataSourceRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateDirectQueryDataSourceRequest_DataSourceName *smithy.Schema
-
-var UpdateDirectQueryDataSourceRequest_DataSourceType *smithy.Schema
-
-var UpdateDirectQueryDataSourceRequest_Description *smithy.Schema
-
-var UpdateDirectQueryDataSourceRequest_OpenSearchArns *smithy.Schema
-
-var UpdateDirectQueryDataSourceRequest_DataSourceAccessPolicy *smithy.Schema
-
-var UpdateDirectQueryDataSourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpdateDirectQueryDataSourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateDirectQueryDataSourceResponse_DataSourceArn *smithy.Schema
-
-var UpdateDomainConfigRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpdateDomainConfigRequest",
-}, smithy.ShapeTypeStructure, 25)
-var UpdateDomainConfigRequest_DomainName *smithy.Schema
-
-var UpdateDomainConfigRequest_ClusterConfig *smithy.Schema
-
-var UpdateDomainConfigRequest_EBSOptions *smithy.Schema
-
-var UpdateDomainConfigRequest_SnapshotOptions *smithy.Schema
-
-var UpdateDomainConfigRequest_VPCOptions *smithy.Schema
-
-var UpdateDomainConfigRequest_CognitoOptions *smithy.Schema
-
-var UpdateDomainConfigRequest_AdvancedOptions *smithy.Schema
-
-var UpdateDomainConfigRequest_AccessPolicies *smithy.Schema
-
-var UpdateDomainConfigRequest_IPAddressType *smithy.Schema
-
-var UpdateDomainConfigRequest_LogPublishingOptions *smithy.Schema
-
-var UpdateDomainConfigRequest_EncryptionAtRestOptions *smithy.Schema
-
-var UpdateDomainConfigRequest_DomainEndpointOptions *smithy.Schema
-
-var UpdateDomainConfigRequest_NodeToNodeEncryptionOptions *smithy.Schema
-
-var UpdateDomainConfigRequest_AdvancedSecurityOptions *smithy.Schema
-
-var UpdateDomainConfigRequest_IdentityCenterOptions *smithy.Schema
-
-var UpdateDomainConfigRequest_AutoTuneOptions *smithy.Schema
-
-var UpdateDomainConfigRequest_DryRun *smithy.Schema
-
-var UpdateDomainConfigRequest_DryRunMode *smithy.Schema
-
-var UpdateDomainConfigRequest_OffPeakWindowOptions *smithy.Schema
-
-var UpdateDomainConfigRequest_SoftwareUpdateOptions *smithy.Schema
-
-var UpdateDomainConfigRequest_AIMLOptions *smithy.Schema
-
-var UpdateDomainConfigRequest_DeploymentStrategyOptions *smithy.Schema
-
-var UpdateDomainConfigRequest_AutomatedSnapshotPauseOptions *smithy.Schema
-
-var UpdateDomainConfigRequest_UseCase *smithy.Schema
-
-var UpdateDomainConfigRequest_EngineMode *smithy.Schema
-
-var UpdateDomainConfigResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpdateDomainConfigResponse",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateDomainConfigResponse_DomainConfig *smithy.Schema
-
-var UpdateDomainConfigResponse_DryRunResults *smithy.Schema
-
-var UpdateDomainConfigResponse_DryRunProgressStatus *smithy.Schema
-
-var UpdateIndexRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpdateIndexRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateIndexRequest_DomainName *smithy.Schema
-
-var UpdateIndexRequest_IndexName *smithy.Schema
-
-var UpdateIndexRequest_IndexSchema *smithy.Schema
-
-var UpdateIndexResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpdateIndexResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateIndexResponse_Status *smithy.Schema
-
-var UpdatePackageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpdatePackageRequest",
-}, smithy.ShapeTypeStructure, 6)
-var UpdatePackageRequest_PackageID *smithy.Schema
-
-var UpdatePackageRequest_PackageSource *smithy.Schema
-
-var UpdatePackageRequest_PackageDescription *smithy.Schema
-
-var UpdatePackageRequest_CommitMessage *smithy.Schema
-
-var UpdatePackageRequest_PackageConfiguration *smithy.Schema
-
-var UpdatePackageRequest_PackageEncryptionOptions *smithy.Schema
-
-var UpdatePackageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpdatePackageResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdatePackageResponse_PackageDetails *smithy.Schema
-
-var UpdatePackageScopeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpdatePackageScopeRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdatePackageScopeRequest_PackageID *smithy.Schema
-
-var UpdatePackageScopeRequest_Operation *smithy.Schema
-
-var UpdatePackageScopeRequest_PackageUserList *smithy.Schema
-
-var UpdatePackageScopeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpdatePackageScopeResponse",
-}, smithy.ShapeTypeStructure, 3)
-var UpdatePackageScopeResponse_PackageID *smithy.Schema
-
-var UpdatePackageScopeResponse_Operation *smithy.Schema
-
-var UpdatePackageScopeResponse_PackageUserList *smithy.Schema
-
-var UpdateScheduledActionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpdateScheduledActionRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateScheduledActionRequest_DomainName *smithy.Schema
-
-var UpdateScheduledActionRequest_ActionID *smithy.Schema
-
-var UpdateScheduledActionRequest_ActionType *smithy.Schema
-
-var UpdateScheduledActionRequest_ScheduleAt *smithy.Schema
-
-var UpdateScheduledActionRequest_DesiredStartTime *smithy.Schema
-
-var UpdateScheduledActionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpdateScheduledActionResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateScheduledActionResponse_ScheduledAction *smithy.Schema
-
-var UpdateVpcEndpointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpdateVpcEndpointRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateVpcEndpointRequest_VpcEndpointId *smithy.Schema
-
-var UpdateVpcEndpointRequest_VpcOptions *smithy.Schema
-
-var UpdateVpcEndpointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpdateVpcEndpointResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateVpcEndpointResponse_VpcEndpoint *smithy.Schema
-
-var UpgradeDomainRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpgradeDomainRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpgradeDomainRequest_DomainName *smithy.Schema
-
-var UpgradeDomainRequest_TargetVersion *smithy.Schema
-
-var UpgradeDomainRequest_PerformCheckOnly *smithy.Schema
-
-var UpgradeDomainRequest_AdvancedOptions *smithy.Schema
-
-var UpgradeDomainResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.opensearch",
-	Name:      "UpgradeDomainResponse",
-}, smithy.ShapeTypeStructure, 6)
-var UpgradeDomainResponse_UpgradeId *smithy.Schema
-
-var UpgradeDomainResponse_DomainName *smithy.Schema
-
-var UpgradeDomainResponse_TargetVersion *smithy.Schema
-
-var UpgradeDomainResponse_PerformCheckOnly *smithy.Schema
-
-var UpgradeDomainResponse_AdvancedOptions *smithy.Schema
-
-var UpgradeDomainResponse_ChangeProgressDetails *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_message = AccessDeniedException.AddMember("message", _ErrorMessage)
-
-	OptionState_RequiresIndexDocuments = OptionState.AddMember("RequiresIndexDocuments", smithyprelude.Unit)
-
-	OptionState_Processing = OptionState.AddMember("Processing", smithyprelude.Unit)
-
-	OptionState_Active = OptionState.AddMember("Active", smithyprelude.Unit)
-
-	OptionStatus_CreationDate = OptionStatus.AddMember("CreationDate", _UpdateTimestamp)
-
-	OptionStatus_UpdateDate = OptionStatus.AddMember("UpdateDate", _UpdateTimestamp)
-
-	OptionStatus_UpdateVersion = OptionStatus.AddMember("UpdateVersion", _UIntValue)
-
-	OptionStatus_State = OptionStatus.AddMember("State", OptionState)
-
-	OptionStatus_PendingDeletion = OptionStatus.AddMember("PendingDeletion", _Boolean)
-
-	AccessPoliciesStatus_Options = AccessPoliciesStatus.AddMember("Options", _PolicyDocument)
-
-	AccessPoliciesStatus_Status = AccessPoliciesStatus.AddMember("Status", OptionStatus)
-
-	ActionSeverity_HIGH = ActionSeverity.AddMember("HIGH", smithyprelude.Unit)
-
-	ActionSeverity_MEDIUM = ActionSeverity.AddMember("MEDIUM", smithyprelude.Unit)
-
-	ActionSeverity_LOW = ActionSeverity.AddMember("LOW", smithyprelude.Unit)
-
-	ActionStatus_PENDING_UPDATE = ActionStatus.AddMember("PENDING_UPDATE", smithyprelude.Unit)
-
-	ActionStatus_IN_PROGRESS = ActionStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	ActionStatus_FAILED = ActionStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	ActionStatus_COMPLETED = ActionStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	ActionStatus_NOT_ELIGIBLE = ActionStatus.AddMember("NOT_ELIGIBLE", smithyprelude.Unit)
-
-	ActionStatus_ELIGIBLE = ActionStatus.AddMember("ELIGIBLE", smithyprelude.Unit)
-
-	ActionType_SERVICE_SOFTWARE_UPDATE = ActionType.AddMember("SERVICE_SOFTWARE_UPDATE", smithyprelude.Unit)
-
-	ActionType_JVM_HEAP_SIZE_TUNING = ActionType.AddMember("JVM_HEAP_SIZE_TUNING", smithyprelude.Unit)
-
-	ActionType_JVM_YOUNG_GEN_TUNING = ActionType.AddMember("JVM_YOUNG_GEN_TUNING", smithyprelude.Unit)
-
-	_LimitValueList_member = _LimitValueList.AddMember("member", _LimitValue)
-
-	AdditionalLimit_LimitName = AdditionalLimit.AddMember("LimitName", _LimitName)
-
-	AdditionalLimit_LimitValues = AdditionalLimit.AddMember("LimitValues", _LimitValueList)
-
-	_AdditionalLimitList_member = _AdditionalLimitList.AddMember("member", AdditionalLimit)
-
-	_AdvancedOptions_key = _AdvancedOptions.AddMember("key", _String)
-
-	_AdvancedOptions_value = _AdvancedOptions.AddMember("value", _String)
-
-	AdvancedOptionsStatus_Options = AdvancedOptionsStatus.AddMember("Options", _AdvancedOptions)
-
-	AdvancedOptionsStatus_Status = AdvancedOptionsStatus.AddMember("Status", OptionStatus)
-
-	SAMLIdp_MetadataContent = SAMLIdp.AddMember("MetadataContent", _SAMLMetadata)
-
-	SAMLIdp_EntityId = SAMLIdp.AddMember("EntityId", _SAMLEntityId)
-
-	SAMLOptionsOutput_Enabled = SAMLOptionsOutput.AddMember("Enabled", _Boolean)
-
-	SAMLOptionsOutput_Idp = SAMLOptionsOutput.AddMember("Idp", SAMLIdp)
-
-	SAMLOptionsOutput_SubjectKey = SAMLOptionsOutput.AddMember("SubjectKey", _String)
-
-	SAMLOptionsOutput_RolesKey = SAMLOptionsOutput.AddMember("RolesKey", _String)
-
-	SAMLOptionsOutput_SessionTimeoutMinutes = SAMLOptionsOutput.AddMember("SessionTimeoutMinutes", _IntegerClass)
-
-	JWTOptionsOutput_Enabled = JWTOptionsOutput.AddMember("Enabled", _Boolean)
-
-	JWTOptionsOutput_SubjectKey = JWTOptionsOutput.AddMember("SubjectKey", _String)
-
-	JWTOptionsOutput_RolesKey = JWTOptionsOutput.AddMember("RolesKey", _String)
-
-	JWTOptionsOutput_JwksUrl = JWTOptionsOutput.AddMember("JwksUrl", _JwksUrl)
-
-	JWTOptionsOutput_PublicKey = JWTOptionsOutput.AddMember("PublicKey", _String)
-
-	IAMFederationOptionsOutput_Enabled = IAMFederationOptionsOutput.AddMember("Enabled", _Boolean)
-
-	IAMFederationOptionsOutput_SubjectKey = IAMFederationOptionsOutput.AddMember("SubjectKey", _IAMFederationSubjectKey)
-
-	IAMFederationOptionsOutput_RolesKey = IAMFederationOptionsOutput.AddMember("RolesKey", _IAMFederationRolesKey)
-
-	AdvancedSecurityOptions_Enabled = AdvancedSecurityOptions.AddMember("Enabled", _Boolean)
-
-	AdvancedSecurityOptions_InternalUserDatabaseEnabled = AdvancedSecurityOptions.AddMember("InternalUserDatabaseEnabled", _Boolean)
-
-	AdvancedSecurityOptions_SAMLOptions = AdvancedSecurityOptions.AddMember("SAMLOptions", SAMLOptionsOutput)
-
-	AdvancedSecurityOptions_JWTOptions = AdvancedSecurityOptions.AddMember("JWTOptions", JWTOptionsOutput)
-
-	AdvancedSecurityOptions_IAMFederationOptions = AdvancedSecurityOptions.AddMember("IAMFederationOptions", IAMFederationOptionsOutput)
-
-	AdvancedSecurityOptions_AnonymousAuthDisableDate = AdvancedSecurityOptions.AddMember("AnonymousAuthDisableDate", _DisableTimestamp)
-
-	AdvancedSecurityOptions_AnonymousAuthEnabled = AdvancedSecurityOptions.AddMember("AnonymousAuthEnabled", _Boolean)
-
-	MasterUserOptions_MasterUserARN = MasterUserOptions.AddMember("MasterUserARN", _ARN)
-
-	MasterUserOptions_MasterUserName = MasterUserOptions.AddMember("MasterUserName", _Username)
-
-	MasterUserOptions_MasterUserPassword = MasterUserOptions.AddMember("MasterUserPassword", _Password)
-
-	SAMLOptionsInput_Enabled = SAMLOptionsInput.AddMember("Enabled", _Boolean)
-
-	SAMLOptionsInput_Idp = SAMLOptionsInput.AddMember("Idp", SAMLIdp)
-
-	SAMLOptionsInput_MasterUserName = SAMLOptionsInput.AddMember("MasterUserName", _Username)
-
-	SAMLOptionsInput_MasterBackendRole = SAMLOptionsInput.AddMember("MasterBackendRole", _BackendRole)
-
-	SAMLOptionsInput_SubjectKey = SAMLOptionsInput.AddMember("SubjectKey", _String)
-
-	SAMLOptionsInput_RolesKey = SAMLOptionsInput.AddMember("RolesKey", _String)
-
-	SAMLOptionsInput_SessionTimeoutMinutes = SAMLOptionsInput.AddMember("SessionTimeoutMinutes", _IntegerClass)
-
-	JWTOptionsInput_Enabled = JWTOptionsInput.AddMember("Enabled", _Boolean)
-
-	JWTOptionsInput_SubjectKey = JWTOptionsInput.AddMember("SubjectKey", _SubjectKey)
-
-	JWTOptionsInput_RolesKey = JWTOptionsInput.AddMember("RolesKey", _RolesKey)
-
-	JWTOptionsInput_JwksUrl = JWTOptionsInput.AddMember("JwksUrl", _JwksUrl)
-
-	JWTOptionsInput_PublicKey = JWTOptionsInput.AddMember("PublicKey", _String)
-
-	IAMFederationOptionsInput_Enabled = IAMFederationOptionsInput.AddMember("Enabled", _Boolean)
-
-	IAMFederationOptionsInput_SubjectKey = IAMFederationOptionsInput.AddMember("SubjectKey", _IAMFederationSubjectKey)
-
-	IAMFederationOptionsInput_RolesKey = IAMFederationOptionsInput.AddMember("RolesKey", _IAMFederationRolesKey)
-
-	AdvancedSecurityOptionsInput_Enabled = AdvancedSecurityOptionsInput.AddMember("Enabled", _Boolean)
-
-	AdvancedSecurityOptionsInput_InternalUserDatabaseEnabled = AdvancedSecurityOptionsInput.AddMember("InternalUserDatabaseEnabled", _Boolean)
-
-	AdvancedSecurityOptionsInput_MasterUserOptions = AdvancedSecurityOptionsInput.AddMember("MasterUserOptions", MasterUserOptions)
-
-	AdvancedSecurityOptionsInput_SAMLOptions = AdvancedSecurityOptionsInput.AddMember("SAMLOptions", SAMLOptionsInput)
-
-	AdvancedSecurityOptionsInput_JWTOptions = AdvancedSecurityOptionsInput.AddMember("JWTOptions", JWTOptionsInput)
-
-	AdvancedSecurityOptionsInput_IAMFederationOptions = AdvancedSecurityOptionsInput.AddMember("IAMFederationOptions", IAMFederationOptionsInput)
-
-	AdvancedSecurityOptionsInput_AnonymousAuthEnabled = AdvancedSecurityOptionsInput.AddMember("AnonymousAuthEnabled", _Boolean)
-
-	AdvancedSecurityOptionsStatus_Options = AdvancedSecurityOptionsStatus.AddMember("Options", AdvancedSecurityOptions)
-
-	AdvancedSecurityOptionsStatus_Status = AdvancedSecurityOptionsStatus.AddMember("Status", OptionStatus)
-
-	NaturalLanguageQueryGenerationDesiredState_Enabled = NaturalLanguageQueryGenerationDesiredState.AddMember("Enabled", smithyprelude.Unit)
-
-	NaturalLanguageQueryGenerationDesiredState_Disabled = NaturalLanguageQueryGenerationDesiredState.AddMember("Disabled", smithyprelude.Unit)
-
-	NaturalLanguageQueryGenerationOptionsInput_DesiredState = NaturalLanguageQueryGenerationOptionsInput.AddMember("DesiredState", NaturalLanguageQueryGenerationDesiredState)
-
-	S3VectorsEngine_Enabled = S3VectorsEngine.AddMember("Enabled", _Boolean)
-
-	ServerlessVectorAcceleration_Enabled = ServerlessVectorAcceleration.AddMember("Enabled", _Boolean)
-
-	AIMLOptionsInput_NaturalLanguageQueryGenerationOptions = AIMLOptionsInput.AddMember("NaturalLanguageQueryGenerationOptions", NaturalLanguageQueryGenerationOptionsInput)
-
-	AIMLOptionsInput_S3VectorsEngine = AIMLOptionsInput.AddMember("S3VectorsEngine", S3VectorsEngine)
-
-	AIMLOptionsInput_ServerlessVectorAcceleration = AIMLOptionsInput.AddMember("ServerlessVectorAcceleration", ServerlessVectorAcceleration)
-
-	NaturalLanguageQueryGenerationCurrentState_NotEnabled = NaturalLanguageQueryGenerationCurrentState.AddMember("NotEnabled", smithyprelude.Unit)
-
-	NaturalLanguageQueryGenerationCurrentState_EnableComplete = NaturalLanguageQueryGenerationCurrentState.AddMember("EnableComplete", smithyprelude.Unit)
-
-	NaturalLanguageQueryGenerationCurrentState_EnableInProgress = NaturalLanguageQueryGenerationCurrentState.AddMember("EnableInProgress", smithyprelude.Unit)
-
-	NaturalLanguageQueryGenerationCurrentState_EnableFailed = NaturalLanguageQueryGenerationCurrentState.AddMember("EnableFailed", smithyprelude.Unit)
-
-	NaturalLanguageQueryGenerationCurrentState_DisableComplete = NaturalLanguageQueryGenerationCurrentState.AddMember("DisableComplete", smithyprelude.Unit)
-
-	NaturalLanguageQueryGenerationCurrentState_DisableInProgress = NaturalLanguageQueryGenerationCurrentState.AddMember("DisableInProgress", smithyprelude.Unit)
-
-	NaturalLanguageQueryGenerationCurrentState_DisableFailed = NaturalLanguageQueryGenerationCurrentState.AddMember("DisableFailed", smithyprelude.Unit)
-
-	NaturalLanguageQueryGenerationOptionsOutput_DesiredState = NaturalLanguageQueryGenerationOptionsOutput.AddMember("DesiredState", NaturalLanguageQueryGenerationDesiredState)
-
-	NaturalLanguageQueryGenerationOptionsOutput_CurrentState = NaturalLanguageQueryGenerationOptionsOutput.AddMember("CurrentState", NaturalLanguageQueryGenerationCurrentState)
-
-	AIMLOptionsOutput_NaturalLanguageQueryGenerationOptions = AIMLOptionsOutput.AddMember("NaturalLanguageQueryGenerationOptions", NaturalLanguageQueryGenerationOptionsOutput)
-
-	AIMLOptionsOutput_S3VectorsEngine = AIMLOptionsOutput.AddMember("S3VectorsEngine", S3VectorsEngine)
-
-	AIMLOptionsOutput_ServerlessVectorAcceleration = AIMLOptionsOutput.AddMember("ServerlessVectorAcceleration", ServerlessVectorAcceleration)
-
-	AIMLOptionsStatus_Options = AIMLOptionsStatus.AddMember("Options", AIMLOptionsOutput)
-
-	AIMLOptionsStatus_Status = AIMLOptionsStatus.AddMember("Status", OptionStatus)
-
-	AppConfigType_OpensearchDashboardAdminUsers = AppConfigType.AddMember("OpensearchDashboardAdminUsers", smithyprelude.Unit)
-
-	AppConfigType_OpensearchDashboardAdminGroups = AppConfigType.AddMember("OpensearchDashboardAdminGroups", smithyprelude.Unit)
-
-	AppConfig_key = AppConfig.AddMember("key", AppConfigType)
-
-	AppConfig_value = AppConfig.AddMember("value", _AppConfigValue)
-
-	_AppConfigs_member = _AppConfigs.AddMember("member", AppConfig)
-
-	ApplicationStatus_CREATING = ApplicationStatus.AddMember("CREATING", smithyprelude.Unit)
-
-	ApplicationStatus_UPDATING = ApplicationStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	ApplicationStatus_DELETING = ApplicationStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	ApplicationStatus_ACTIVE = ApplicationStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	ApplicationStatus_FAILED = ApplicationStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	_ApplicationStatuses_member = _ApplicationStatuses.AddMember("member", ApplicationStatus)
-
-	ApplicationSummary_id = ApplicationSummary.AddMember("id", _Id)
-
-	ApplicationSummary_arn = ApplicationSummary.AddMember("arn", _ARN)
-
-	ApplicationSummary_name = ApplicationSummary.AddMember("name", _ApplicationName)
-
-	ApplicationSummary_endpoint = ApplicationSummary.AddMember("endpoint", _String)
-
-	ApplicationSummary_status = ApplicationSummary.AddMember("status", ApplicationStatus)
-
-	ApplicationSummary_createdAt = ApplicationSummary.AddMember("createdAt", _Timestamp)
-
-	ApplicationSummary_lastUpdatedAt = ApplicationSummary.AddMember("lastUpdatedAt", _Timestamp)
-
-	_ApplicationSummaries_member = _ApplicationSummaries.AddMember("member", ApplicationSummary)
-
-	PrincipalType_AWS_ACCOUNT = PrincipalType.AddMember("AWS_ACCOUNT", smithyprelude.Unit)
-
-	PrincipalType_AWS_SERVICE = PrincipalType.AddMember("AWS_SERVICE", smithyprelude.Unit)
-
-	_RegionsList_member = _RegionsList.AddMember("member", _Region)
-
-	ServiceOptions_SupportedRegions = ServiceOptions.AddMember("SupportedRegions", _RegionsList)
-
-	AuthorizedPrincipal_PrincipalType = AuthorizedPrincipal.AddMember("PrincipalType", PrincipalType)
-
-	AuthorizedPrincipal_Principal = AuthorizedPrincipal.AddMember("Principal", _String)
-
-	AuthorizedPrincipal_ServiceOptions = AuthorizedPrincipal.AddMember("ServiceOptions", ServiceOptions)
-
-	_AuthorizedPrincipalList_member = _AuthorizedPrincipalList.AddMember("member", AuthorizedPrincipal)
-
-	PauseState_ACTIVE = PauseState.AddMember("ACTIVE", smithyprelude.Unit)
-
-	PauseState_COMPLETED = PauseState.AddMember("COMPLETED", smithyprelude.Unit)
-
-	PauseState_SCHEDULED = PauseState.AddMember("SCHEDULED", smithyprelude.Unit)
-
-	PauseState_DISABLED = PauseState.AddMember("DISABLED", smithyprelude.Unit)
-
-	AutomatedSnapshotPauseOptions_Enabled = AutomatedSnapshotPauseOptions.AddMember("Enabled", _Boolean)
-
-	AutomatedSnapshotPauseOptions_StartTime = AutomatedSnapshotPauseOptions.AddMember("StartTime", _Timestamp)
-
-	AutomatedSnapshotPauseOptions_EndTime = AutomatedSnapshotPauseOptions.AddMember("EndTime", _Timestamp)
-
-	AutomatedSnapshotPauseOptions_State = AutomatedSnapshotPauseOptions.AddMember("State", PauseState)
-
-	AutomatedSnapshotPauseOptionsStatus_Options = AutomatedSnapshotPauseOptionsStatus.AddMember("Options", AutomatedSnapshotPauseOptions)
-
-	AutomatedSnapshotPauseOptionsStatus_Status = AutomatedSnapshotPauseOptionsStatus.AddMember("Status", OptionStatus)
-
-	AutomatedSnapshotPauseRequestOptions_Enabled = AutomatedSnapshotPauseRequestOptions.AddMember("Enabled", _Boolean)
-
-	AutomatedSnapshotPauseRequestOptions_StartTime = AutomatedSnapshotPauseRequestOptions.AddMember("StartTime", _Timestamp)
-
-	AutomatedSnapshotPauseRequestOptions_EndTime = AutomatedSnapshotPauseRequestOptions.AddMember("EndTime", _Timestamp)
-
-	AutoTuneType_SCHEDULED_ACTION = AutoTuneType.AddMember("SCHEDULED_ACTION", smithyprelude.Unit)
-
-	ScheduledAutoTuneActionType_JVM_HEAP_SIZE_TUNING = ScheduledAutoTuneActionType.AddMember("JVM_HEAP_SIZE_TUNING", smithyprelude.Unit)
-
-	ScheduledAutoTuneActionType_JVM_YOUNG_GEN_TUNING = ScheduledAutoTuneActionType.AddMember("JVM_YOUNG_GEN_TUNING", smithyprelude.Unit)
-
-	ScheduledAutoTuneSeverityType_LOW = ScheduledAutoTuneSeverityType.AddMember("LOW", smithyprelude.Unit)
-
-	ScheduledAutoTuneSeverityType_MEDIUM = ScheduledAutoTuneSeverityType.AddMember("MEDIUM", smithyprelude.Unit)
-
-	ScheduledAutoTuneSeverityType_HIGH = ScheduledAutoTuneSeverityType.AddMember("HIGH", smithyprelude.Unit)
-
-	ScheduledAutoTuneDetails_Date = ScheduledAutoTuneDetails.AddMember("Date", _AutoTuneDate)
-
-	ScheduledAutoTuneDetails_ActionType = ScheduledAutoTuneDetails.AddMember("ActionType", ScheduledAutoTuneActionType)
-
-	ScheduledAutoTuneDetails_Action = ScheduledAutoTuneDetails.AddMember("Action", _ScheduledAutoTuneDescription)
-
-	ScheduledAutoTuneDetails_Severity = ScheduledAutoTuneDetails.AddMember("Severity", ScheduledAutoTuneSeverityType)
-
-	AutoTuneDetails_ScheduledAutoTuneDetails = AutoTuneDetails.AddMember("ScheduledAutoTuneDetails", ScheduledAutoTuneDetails)
-
-	AutoTune_AutoTuneType = AutoTune.AddMember("AutoTuneType", AutoTuneType)
-
-	AutoTune_AutoTuneDetails = AutoTune.AddMember("AutoTuneDetails", AutoTuneDetails)
-
-	AutoTuneDesiredState_ENABLED = AutoTuneDesiredState.AddMember("ENABLED", smithyprelude.Unit)
-
-	AutoTuneDesiredState_DISABLED = AutoTuneDesiredState.AddMember("DISABLED", smithyprelude.Unit)
-
-	_AutoTuneList_member = _AutoTuneList.AddMember("member", AutoTune)
-
-	TimeUnit_HOURS = TimeUnit.AddMember("HOURS", smithyprelude.Unit)
-
-	Duration_Value = Duration.AddMember("Value", _DurationValue)
-
-	Duration_Unit = Duration.AddMember("Unit", TimeUnit)
-
-	AutoTuneMaintenanceSchedule_StartAt = AutoTuneMaintenanceSchedule.AddMember("StartAt", _StartAt)
-
-	AutoTuneMaintenanceSchedule_Duration = AutoTuneMaintenanceSchedule.AddMember("Duration", Duration)
-
-	AutoTuneMaintenanceSchedule_CronExpressionForRecurrence = AutoTuneMaintenanceSchedule.AddMember("CronExpressionForRecurrence", _String)
-
-	_AutoTuneMaintenanceScheduleList_member = _AutoTuneMaintenanceScheduleList.AddMember("member", AutoTuneMaintenanceSchedule)
-
-	RollbackOnDisable_NO_ROLLBACK = RollbackOnDisable.AddMember("NO_ROLLBACK", smithyprelude.Unit)
-
-	RollbackOnDisable_DEFAULT_ROLLBACK = RollbackOnDisable.AddMember("DEFAULT_ROLLBACK", smithyprelude.Unit)
-
-	AutoTuneOptions_DesiredState = AutoTuneOptions.AddMember("DesiredState", AutoTuneDesiredState)
-
-	AutoTuneOptions_RollbackOnDisable = AutoTuneOptions.AddMember("RollbackOnDisable", RollbackOnDisable)
-
-	AutoTuneOptions_MaintenanceSchedules = AutoTuneOptions.AddMember("MaintenanceSchedules", _AutoTuneMaintenanceScheduleList)
-
-	AutoTuneOptions_UseOffPeakWindow = AutoTuneOptions.AddMember("UseOffPeakWindow", _Boolean)
-
-	AutoTuneOptionsInput_DesiredState = AutoTuneOptionsInput.AddMember("DesiredState", AutoTuneDesiredState)
-
-	AutoTuneOptionsInput_MaintenanceSchedules = AutoTuneOptionsInput.AddMember("MaintenanceSchedules", _AutoTuneMaintenanceScheduleList)
-
-	AutoTuneOptionsInput_UseOffPeakWindow = AutoTuneOptionsInput.AddMember("UseOffPeakWindow", _Boolean)
-
-	AutoTuneState_ENABLED = AutoTuneState.AddMember("ENABLED", smithyprelude.Unit)
-
-	AutoTuneState_DISABLED = AutoTuneState.AddMember("DISABLED", smithyprelude.Unit)
-
-	AutoTuneState_ENABLE_IN_PROGRESS = AutoTuneState.AddMember("ENABLE_IN_PROGRESS", smithyprelude.Unit)
-
-	AutoTuneState_DISABLE_IN_PROGRESS = AutoTuneState.AddMember("DISABLE_IN_PROGRESS", smithyprelude.Unit)
-
-	AutoTuneState_DISABLED_AND_ROLLBACK_SCHEDULED = AutoTuneState.AddMember("DISABLED_AND_ROLLBACK_SCHEDULED", smithyprelude.Unit)
-
-	AutoTuneState_DISABLED_AND_ROLLBACK_IN_PROGRESS = AutoTuneState.AddMember("DISABLED_AND_ROLLBACK_IN_PROGRESS", smithyprelude.Unit)
-
-	AutoTuneState_DISABLED_AND_ROLLBACK_COMPLETE = AutoTuneState.AddMember("DISABLED_AND_ROLLBACK_COMPLETE", smithyprelude.Unit)
-
-	AutoTuneState_DISABLED_AND_ROLLBACK_ERROR = AutoTuneState.AddMember("DISABLED_AND_ROLLBACK_ERROR", smithyprelude.Unit)
-
-	AutoTuneState_ERROR = AutoTuneState.AddMember("ERROR", smithyprelude.Unit)
-
-	AutoTuneOptionsOutput_State = AutoTuneOptionsOutput.AddMember("State", AutoTuneState)
-
-	AutoTuneOptionsOutput_ErrorMessage = AutoTuneOptionsOutput.AddMember("ErrorMessage", _String)
-
-	AutoTuneOptionsOutput_UseOffPeakWindow = AutoTuneOptionsOutput.AddMember("UseOffPeakWindow", _Boolean)
-
-	AutoTuneStatus_CreationDate = AutoTuneStatus.AddMember("CreationDate", _UpdateTimestamp)
-
-	AutoTuneStatus_UpdateDate = AutoTuneStatus.AddMember("UpdateDate", _UpdateTimestamp)
-
-	AutoTuneStatus_UpdateVersion = AutoTuneStatus.AddMember("UpdateVersion", _UIntValue)
-
-	AutoTuneStatus_State = AutoTuneStatus.AddMember("State", AutoTuneState)
-
-	AutoTuneStatus_ErrorMessage = AutoTuneStatus.AddMember("ErrorMessage", _String)
-
-	AutoTuneStatus_PendingDeletion = AutoTuneStatus.AddMember("PendingDeletion", _Boolean)
-
-	AutoTuneOptionsStatus_Options = AutoTuneOptionsStatus.AddMember("Options", AutoTuneOptions)
-
-	AutoTuneOptionsStatus_Status = AutoTuneOptionsStatus.AddMember("Status", AutoTuneStatus)
-
-	ZoneStatus_Active = ZoneStatus.AddMember("Active", smithyprelude.Unit)
-
-	ZoneStatus_StandBy = ZoneStatus.AddMember("StandBy", smithyprelude.Unit)
-
-	ZoneStatus_NotAvailable = ZoneStatus.AddMember("NotAvailable", smithyprelude.Unit)
-
-	AvailabilityZoneInfo_AvailabilityZoneName = AvailabilityZoneInfo.AddMember("AvailabilityZoneName", _AvailabilityZone)
-
-	AvailabilityZoneInfo_ZoneStatus = AvailabilityZoneInfo.AddMember("ZoneStatus", ZoneStatus)
-
-	AvailabilityZoneInfo_ConfiguredDataNodeCount = AvailabilityZoneInfo.AddMember("ConfiguredDataNodeCount", _NumberOfNodes)
-
-	AvailabilityZoneInfo_AvailableDataNodeCount = AvailabilityZoneInfo.AddMember("AvailableDataNodeCount", _NumberOfNodes)
-
-	AvailabilityZoneInfo_TotalShards = AvailabilityZoneInfo.AddMember("TotalShards", _NumberOfShards)
-
-	AvailabilityZoneInfo_TotalUnAssignedShards = AvailabilityZoneInfo.AddMember("TotalUnAssignedShards", _NumberOfShards)
-
-	_AvailabilityZoneInfoList_member = _AvailabilityZoneInfoList.AddMember("member", AvailabilityZoneInfo)
-
-	_AvailabilityZoneList_member = _AvailabilityZoneList.AddMember("member", _AvailabilityZone)
-
-	AWSDomainInformation_OwnerId = AWSDomainInformation.AddMember("OwnerId", _OwnerId)
-
-	AWSDomainInformation_DomainName = AWSDomainInformation.AddMember("DomainName", _DomainName)
-
-	AWSDomainInformation_Region = AWSDomainInformation.AddMember("Region", _Region)
-
-	AWSServicePrincipal_application_opensearchservice_amazonaws_com = AWSServicePrincipal.AddMember("application_opensearchservice_amazonaws_com", smithyprelude.Unit)
-
-	BaseException_message = BaseException.AddMember("message", _ErrorMessage)
-
-	CancelledChangeProperty_PropertyName = CancelledChangeProperty.AddMember("PropertyName", _String)
-
-	CancelledChangeProperty_CancelledValue = CancelledChangeProperty.AddMember("CancelledValue", _String)
-
-	CancelledChangeProperty_ActiveValue = CancelledChangeProperty.AddMember("ActiveValue", _String)
-
-	_CancelledChangePropertyList_member = _CancelledChangePropertyList.AddMember("member", CancelledChangeProperty)
-
-	CapabilityBaseRequestConfig_aiConfig = CapabilityBaseRequestConfig.AddMember("aiConfig", AIConfig)
-
-	CapabilityBaseResponseConfig_aiConfig = CapabilityBaseResponseConfig.AddMember("aiConfig", AIConfig)
-
-	CapabilityExtendedResponseConfig_aiConfig = CapabilityExtendedResponseConfig.AddMember("aiConfig", AIConfig)
-
-	CapabilityFailureReason_KMS_KEY_INSUFFICIENT_PERMISSION = CapabilityFailureReason.AddMember("KMS_KEY_INSUFFICIENT_PERMISSION", smithyprelude.Unit)
-
-	CapabilityFailure_reason = CapabilityFailure.AddMember("reason", CapabilityFailureReason)
-
-	CapabilityFailure_details = CapabilityFailure.AddMember("details", _CapabilityFailureDetails)
-
-	_CapabilityFailures_member = _CapabilityFailures.AddMember("member", CapabilityFailure)
-
-	CapabilityStatus_CREATING = CapabilityStatus.AddMember("CREATING", smithyprelude.Unit)
-
-	CapabilityStatus_CREATE_FAILED = CapabilityStatus.AddMember("CREATE_FAILED", smithyprelude.Unit)
-
-	CapabilityStatus_ACTIVE = CapabilityStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	CapabilityStatus_UPDATING = CapabilityStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	CapabilityStatus_UPDATE_FAILED = CapabilityStatus.AddMember("UPDATE_FAILED", smithyprelude.Unit)
-
-	CapabilityStatus_DELETING = CapabilityStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	CapabilityStatus_DELETE_FAILED = CapabilityStatus.AddMember("DELETE_FAILED", smithyprelude.Unit)
-
-	ConfigChangeStatus_PENDING = ConfigChangeStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	ConfigChangeStatus_INITIALIZING = ConfigChangeStatus.AddMember("INITIALIZING", smithyprelude.Unit)
-
-	ConfigChangeStatus_VALIDATING = ConfigChangeStatus.AddMember("VALIDATING", smithyprelude.Unit)
-
-	ConfigChangeStatus_VALIDATION_FAILED = ConfigChangeStatus.AddMember("VALIDATION_FAILED", smithyprelude.Unit)
-
-	ConfigChangeStatus_APPLYING_CHANGES = ConfigChangeStatus.AddMember("APPLYING_CHANGES", smithyprelude.Unit)
-
-	ConfigChangeStatus_COMPLETED = ConfigChangeStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	ConfigChangeStatus_PENDING_USER_INPUT = ConfigChangeStatus.AddMember("PENDING_USER_INPUT", smithyprelude.Unit)
-
-	ConfigChangeStatus_CANCELLED = ConfigChangeStatus.AddMember("CANCELLED", smithyprelude.Unit)
-
-	InitiatedBy_CUSTOMER = InitiatedBy.AddMember("CUSTOMER", smithyprelude.Unit)
-
-	InitiatedBy_SERVICE = InitiatedBy.AddMember("SERVICE", smithyprelude.Unit)
-
-	ChangeProgressDetails_ChangeId = ChangeProgressDetails.AddMember("ChangeId", _GUID)
-
-	ChangeProgressDetails_Message = ChangeProgressDetails.AddMember("Message", _Message)
-
-	ChangeProgressDetails_ConfigChangeStatus = ChangeProgressDetails.AddMember("ConfigChangeStatus", ConfigChangeStatus)
-
-	ChangeProgressDetails_InitiatedBy = ChangeProgressDetails.AddMember("InitiatedBy", InitiatedBy)
-
-	ChangeProgressDetails_StartTime = ChangeProgressDetails.AddMember("StartTime", _UpdateTimestamp)
-
-	ChangeProgressDetails_LastUpdatedTime = ChangeProgressDetails.AddMember("LastUpdatedTime", _UpdateTimestamp)
-
-	ChangeProgressStage_Name = ChangeProgressStage.AddMember("Name", _ChangeProgressStageName)
-
-	ChangeProgressStage_Status = ChangeProgressStage.AddMember("Status", _ChangeProgressStageStatus)
-
-	ChangeProgressStage_Description = ChangeProgressStage.AddMember("Description", _Description)
-
-	ChangeProgressStage_LastUpdated = ChangeProgressStage.AddMember("LastUpdated", _LastUpdated)
-
-	_ChangeProgressStageList_member = _ChangeProgressStageList.AddMember("member", ChangeProgressStage)
-
-	OverallChangeStatus_PENDING = OverallChangeStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	OverallChangeStatus_PROCESSING = OverallChangeStatus.AddMember("PROCESSING", smithyprelude.Unit)
-
-	OverallChangeStatus_COMPLETED = OverallChangeStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	OverallChangeStatus_FAILED = OverallChangeStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	_StringList_member = _StringList.AddMember("member", _String)
-
-	ChangeProgressStatusDetails_ChangeId = ChangeProgressStatusDetails.AddMember("ChangeId", _GUID)
-
-	ChangeProgressStatusDetails_StartTime = ChangeProgressStatusDetails.AddMember("StartTime", _UpdateTimestamp)
-
-	ChangeProgressStatusDetails_Status = ChangeProgressStatusDetails.AddMember("Status", OverallChangeStatus)
-
-	ChangeProgressStatusDetails_PendingProperties = ChangeProgressStatusDetails.AddMember("PendingProperties", _StringList)
-
-	ChangeProgressStatusDetails_CompletedProperties = ChangeProgressStatusDetails.AddMember("CompletedProperties", _StringList)
-
-	ChangeProgressStatusDetails_TotalNumberOfStages = ChangeProgressStatusDetails.AddMember("TotalNumberOfStages", _TotalNumberOfStages)
-
-	ChangeProgressStatusDetails_ChangeProgressStages = ChangeProgressStatusDetails.AddMember("ChangeProgressStages", _ChangeProgressStageList)
-
-	ChangeProgressStatusDetails_LastUpdatedTime = ChangeProgressStatusDetails.AddMember("LastUpdatedTime", _UpdateTimestamp)
-
-	ChangeProgressStatusDetails_ConfigChangeStatus = ChangeProgressStatusDetails.AddMember("ConfigChangeStatus", ConfigChangeStatus)
-
-	ChangeProgressStatusDetails_InitiatedBy = ChangeProgressStatusDetails.AddMember("InitiatedBy", InitiatedBy)
-
-	CloudWatchDirectQueryDataSource_RoleArn = CloudWatchDirectQueryDataSource.AddMember("RoleArn", _DirectQueryDataSourceRoleArn)
-
-	OpenSearchPartitionInstanceType_m3_medium_search = OpenSearchPartitionInstanceType.AddMember("m3_medium_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_m3_large_search = OpenSearchPartitionInstanceType.AddMember("m3_large_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_m3_xlarge_search = OpenSearchPartitionInstanceType.AddMember("m3_xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_m3_2xlarge_search = OpenSearchPartitionInstanceType.AddMember("m3_2xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_m4_large_search = OpenSearchPartitionInstanceType.AddMember("m4_large_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_m4_xlarge_search = OpenSearchPartitionInstanceType.AddMember("m4_xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_m4_2xlarge_search = OpenSearchPartitionInstanceType.AddMember("m4_2xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_m4_4xlarge_search = OpenSearchPartitionInstanceType.AddMember("m4_4xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_m4_10xlarge_search = OpenSearchPartitionInstanceType.AddMember("m4_10xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_m5_large_search = OpenSearchPartitionInstanceType.AddMember("m5_large_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_m5_xlarge_search = OpenSearchPartitionInstanceType.AddMember("m5_xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_m5_2xlarge_search = OpenSearchPartitionInstanceType.AddMember("m5_2xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_m5_4xlarge_search = OpenSearchPartitionInstanceType.AddMember("m5_4xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_m5_12xlarge_search = OpenSearchPartitionInstanceType.AddMember("m5_12xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_m5_24xlarge_search = OpenSearchPartitionInstanceType.AddMember("m5_24xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_r5_large_search = OpenSearchPartitionInstanceType.AddMember("r5_large_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_r5_xlarge_search = OpenSearchPartitionInstanceType.AddMember("r5_xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_r5_2xlarge_search = OpenSearchPartitionInstanceType.AddMember("r5_2xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_r5_4xlarge_search = OpenSearchPartitionInstanceType.AddMember("r5_4xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_r5_12xlarge_search = OpenSearchPartitionInstanceType.AddMember("r5_12xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_r5_24xlarge_search = OpenSearchPartitionInstanceType.AddMember("r5_24xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_c5_large_search = OpenSearchPartitionInstanceType.AddMember("c5_large_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_c5_xlarge_search = OpenSearchPartitionInstanceType.AddMember("c5_xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_c5_2xlarge_search = OpenSearchPartitionInstanceType.AddMember("c5_2xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_c5_4xlarge_search = OpenSearchPartitionInstanceType.AddMember("c5_4xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_c5_9xlarge_search = OpenSearchPartitionInstanceType.AddMember("c5_9xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_c5_18xlarge_search = OpenSearchPartitionInstanceType.AddMember("c5_18xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_t3_nano_search = OpenSearchPartitionInstanceType.AddMember("t3_nano_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_t3_micro_search = OpenSearchPartitionInstanceType.AddMember("t3_micro_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_t3_small_search = OpenSearchPartitionInstanceType.AddMember("t3_small_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_t3_medium_search = OpenSearchPartitionInstanceType.AddMember("t3_medium_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_t3_large_search = OpenSearchPartitionInstanceType.AddMember("t3_large_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_t3_xlarge_search = OpenSearchPartitionInstanceType.AddMember("t3_xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_t3_2xlarge_search = OpenSearchPartitionInstanceType.AddMember("t3_2xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_or1_medium_search = OpenSearchPartitionInstanceType.AddMember("or1_medium_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_or1_large_search = OpenSearchPartitionInstanceType.AddMember("or1_large_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_or1_xlarge_search = OpenSearchPartitionInstanceType.AddMember("or1_xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_or1_2xlarge_search = OpenSearchPartitionInstanceType.AddMember("or1_2xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_or1_4xlarge_search = OpenSearchPartitionInstanceType.AddMember("or1_4xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_or1_8xlarge_search = OpenSearchPartitionInstanceType.AddMember("or1_8xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_or1_12xlarge_search = OpenSearchPartitionInstanceType.AddMember("or1_12xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_or1_16xlarge_search = OpenSearchPartitionInstanceType.AddMember("or1_16xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_ultrawarm1_medium_search = OpenSearchPartitionInstanceType.AddMember("ultrawarm1_medium_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_ultrawarm1_large_search = OpenSearchPartitionInstanceType.AddMember("ultrawarm1_large_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_ultrawarm1_xlarge_search = OpenSearchPartitionInstanceType.AddMember("ultrawarm1_xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_t2_micro_search = OpenSearchPartitionInstanceType.AddMember("t2_micro_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_t2_small_search = OpenSearchPartitionInstanceType.AddMember("t2_small_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_t2_medium_search = OpenSearchPartitionInstanceType.AddMember("t2_medium_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_r3_large_search = OpenSearchPartitionInstanceType.AddMember("r3_large_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_r3_xlarge_search = OpenSearchPartitionInstanceType.AddMember("r3_xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_r3_2xlarge_search = OpenSearchPartitionInstanceType.AddMember("r3_2xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_r3_4xlarge_search = OpenSearchPartitionInstanceType.AddMember("r3_4xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_r3_8xlarge_search = OpenSearchPartitionInstanceType.AddMember("r3_8xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_i2_xlarge_search = OpenSearchPartitionInstanceType.AddMember("i2_xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_i2_2xlarge_search = OpenSearchPartitionInstanceType.AddMember("i2_2xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_d2_xlarge_search = OpenSearchPartitionInstanceType.AddMember("d2_xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_d2_2xlarge_search = OpenSearchPartitionInstanceType.AddMember("d2_2xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_d2_4xlarge_search = OpenSearchPartitionInstanceType.AddMember("d2_4xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_d2_8xlarge_search = OpenSearchPartitionInstanceType.AddMember("d2_8xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_c4_large_search = OpenSearchPartitionInstanceType.AddMember("c4_large_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_c4_xlarge_search = OpenSearchPartitionInstanceType.AddMember("c4_xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_c4_2xlarge_search = OpenSearchPartitionInstanceType.AddMember("c4_2xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_c4_4xlarge_search = OpenSearchPartitionInstanceType.AddMember("c4_4xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_c4_8xlarge_search = OpenSearchPartitionInstanceType.AddMember("c4_8xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_r4_large_search = OpenSearchPartitionInstanceType.AddMember("r4_large_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_r4_xlarge_search = OpenSearchPartitionInstanceType.AddMember("r4_xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_r4_2xlarge_search = OpenSearchPartitionInstanceType.AddMember("r4_2xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_r4_4xlarge_search = OpenSearchPartitionInstanceType.AddMember("r4_4xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_r4_8xlarge_search = OpenSearchPartitionInstanceType.AddMember("r4_8xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_r4_16xlarge_search = OpenSearchPartitionInstanceType.AddMember("r4_16xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_i3_large_search = OpenSearchPartitionInstanceType.AddMember("i3_large_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_i3_xlarge_search = OpenSearchPartitionInstanceType.AddMember("i3_xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_i3_2xlarge_search = OpenSearchPartitionInstanceType.AddMember("i3_2xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_i3_4xlarge_search = OpenSearchPartitionInstanceType.AddMember("i3_4xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_i3_8xlarge_search = OpenSearchPartitionInstanceType.AddMember("i3_8xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_i3_16xlarge_search = OpenSearchPartitionInstanceType.AddMember("i3_16xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_r6g_large_search = OpenSearchPartitionInstanceType.AddMember("r6g_large_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_r6g_xlarge_search = OpenSearchPartitionInstanceType.AddMember("r6g_xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_r6g_2xlarge_search = OpenSearchPartitionInstanceType.AddMember("r6g_2xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_r6g_4xlarge_search = OpenSearchPartitionInstanceType.AddMember("r6g_4xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_r6g_8xlarge_search = OpenSearchPartitionInstanceType.AddMember("r6g_8xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_r6g_12xlarge_search = OpenSearchPartitionInstanceType.AddMember("r6g_12xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_m6g_large_search = OpenSearchPartitionInstanceType.AddMember("m6g_large_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_m6g_xlarge_search = OpenSearchPartitionInstanceType.AddMember("m6g_xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_m6g_2xlarge_search = OpenSearchPartitionInstanceType.AddMember("m6g_2xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_m6g_4xlarge_search = OpenSearchPartitionInstanceType.AddMember("m6g_4xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_m6g_8xlarge_search = OpenSearchPartitionInstanceType.AddMember("m6g_8xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_m6g_12xlarge_search = OpenSearchPartitionInstanceType.AddMember("m6g_12xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_c6g_large_search = OpenSearchPartitionInstanceType.AddMember("c6g_large_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_c6g_xlarge_search = OpenSearchPartitionInstanceType.AddMember("c6g_xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_c6g_2xlarge_search = OpenSearchPartitionInstanceType.AddMember("c6g_2xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_c6g_4xlarge_search = OpenSearchPartitionInstanceType.AddMember("c6g_4xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_c6g_8xlarge_search = OpenSearchPartitionInstanceType.AddMember("c6g_8xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_c6g_12xlarge_search = OpenSearchPartitionInstanceType.AddMember("c6g_12xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_r6gd_large_search = OpenSearchPartitionInstanceType.AddMember("r6gd_large_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_r6gd_xlarge_search = OpenSearchPartitionInstanceType.AddMember("r6gd_xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_r6gd_2xlarge_search = OpenSearchPartitionInstanceType.AddMember("r6gd_2xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_r6gd_4xlarge_search = OpenSearchPartitionInstanceType.AddMember("r6gd_4xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_r6gd_8xlarge_search = OpenSearchPartitionInstanceType.AddMember("r6gd_8xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_r6gd_12xlarge_search = OpenSearchPartitionInstanceType.AddMember("r6gd_12xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_r6gd_16xlarge_search = OpenSearchPartitionInstanceType.AddMember("r6gd_16xlarge_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_t4g_small_search = OpenSearchPartitionInstanceType.AddMember("t4g_small_search", smithyprelude.Unit)
-
-	OpenSearchPartitionInstanceType_t4g_medium_search = OpenSearchPartitionInstanceType.AddMember("t4g_medium_search", smithyprelude.Unit)
-
-	ZoneAwarenessConfig_AvailabilityZoneCount = ZoneAwarenessConfig.AddMember("AvailabilityZoneCount", _IntegerClass)
-
-	OpenSearchWarmPartitionInstanceType_ultrawarm1_medium_search = OpenSearchWarmPartitionInstanceType.AddMember("ultrawarm1_medium_search", smithyprelude.Unit)
-
-	OpenSearchWarmPartitionInstanceType_ultrawarm1_large_search = OpenSearchWarmPartitionInstanceType.AddMember("ultrawarm1_large_search", smithyprelude.Unit)
-
-	OpenSearchWarmPartitionInstanceType_ultrawarm1_xlarge_search = OpenSearchWarmPartitionInstanceType.AddMember("ultrawarm1_xlarge_search", smithyprelude.Unit)
-
-	ColdStorageOptions_Enabled = ColdStorageOptions.AddMember("Enabled", _Boolean)
-
-	NodeOptionsNodeType_COORDINATOR = NodeOptionsNodeType.AddMember("COORDINATOR", smithyprelude.Unit)
-
-	NodeConfig_Enabled = NodeConfig.AddMember("Enabled", _Boolean)
-
-	NodeConfig_Type = NodeConfig.AddMember("Type", OpenSearchPartitionInstanceType)
-
-	NodeConfig_Count = NodeConfig.AddMember("Count", _IntegerClass)
-
-	NodeOption_NodeType = NodeOption.AddMember("NodeType", NodeOptionsNodeType)
-
-	NodeOption_NodeConfig = NodeOption.AddMember("NodeConfig", NodeConfig)
-
-	_NodeOptionsList_member = _NodeOptionsList.AddMember("member", NodeOption)
-
-	ClusterConfig_InstanceType = ClusterConfig.AddMember("InstanceType", OpenSearchPartitionInstanceType)
-
-	ClusterConfig_InstanceCount = ClusterConfig.AddMember("InstanceCount", _IntegerClass)
-
-	ClusterConfig_DedicatedMasterEnabled = ClusterConfig.AddMember("DedicatedMasterEnabled", _Boolean)
-
-	ClusterConfig_ZoneAwarenessEnabled = ClusterConfig.AddMember("ZoneAwarenessEnabled", _Boolean)
-
-	ClusterConfig_ZoneAwarenessConfig = ClusterConfig.AddMember("ZoneAwarenessConfig", ZoneAwarenessConfig)
-
-	ClusterConfig_DedicatedMasterType = ClusterConfig.AddMember("DedicatedMasterType", OpenSearchPartitionInstanceType)
-
-	ClusterConfig_DedicatedMasterCount = ClusterConfig.AddMember("DedicatedMasterCount", _IntegerClass)
-
-	ClusterConfig_WarmEnabled = ClusterConfig.AddMember("WarmEnabled", _Boolean)
-
-	ClusterConfig_WarmType = ClusterConfig.AddMember("WarmType", OpenSearchWarmPartitionInstanceType)
-
-	ClusterConfig_WarmCount = ClusterConfig.AddMember("WarmCount", _IntegerClass)
-
-	ClusterConfig_ColdStorageOptions = ClusterConfig.AddMember("ColdStorageOptions", ColdStorageOptions)
-
-	ClusterConfig_MultiAZWithStandbyEnabled = ClusterConfig.AddMember("MultiAZWithStandbyEnabled", _Boolean)
-
-	ClusterConfig_NodeOptions = ClusterConfig.AddMember("NodeOptions", _NodeOptionsList)
-
-	ClusterConfigStatus_Options = ClusterConfigStatus.AddMember("Options", ClusterConfig)
-
-	ClusterConfigStatus_Status = ClusterConfigStatus.AddMember("Status", OptionStatus)
-
-	CognitoOptions_Enabled = CognitoOptions.AddMember("Enabled", _Boolean)
-
-	CognitoOptions_UserPoolId = CognitoOptions.AddMember("UserPoolId", _UserPoolId)
-
-	CognitoOptions_IdentityPoolId = CognitoOptions.AddMember("IdentityPoolId", _IdentityPoolId)
-
-	CognitoOptions_RoleArn = CognitoOptions.AddMember("RoleArn", _RoleArn)
-
-	CognitoOptionsStatus_Options = CognitoOptionsStatus.AddMember("Options", CognitoOptions)
-
-	CognitoOptionsStatus_Status = CognitoOptionsStatus.AddMember("Status", OptionStatus)
-
-	_VersionList_member = _VersionList.AddMember("member", _VersionString)
-
-	CompatibleVersionsMap_SourceVersion = CompatibleVersionsMap.AddMember("SourceVersion", _VersionString)
-
-	CompatibleVersionsMap_TargetVersions = CompatibleVersionsMap.AddMember("TargetVersions", _VersionList)
-
-	_CompatibleVersionsList_member = _CompatibleVersionsList.AddMember("member", CompatibleVersionsMap)
-
-	ConflictException_message = ConflictException.AddMember("message", _ErrorMessage)
-
-	ConnectionMode_DIRECT = ConnectionMode.AddMember("DIRECT", smithyprelude.Unit)
-
-	ConnectionMode_VPC_ENDPOINT = ConnectionMode.AddMember("VPC_ENDPOINT", smithyprelude.Unit)
-
-	SkipUnavailableStatus_ENABLED = SkipUnavailableStatus.AddMember("ENABLED", smithyprelude.Unit)
-
-	SkipUnavailableStatus_DISABLED = SkipUnavailableStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	CrossClusterSearchConnectionProperties_SkipUnavailable = CrossClusterSearchConnectionProperties.AddMember("SkipUnavailable", SkipUnavailableStatus)
-
-	ConnectionProperties_Endpoint = ConnectionProperties.AddMember("Endpoint", _Endpoint)
-
-	ConnectionProperties_CrossClusterSearch = ConnectionProperties.AddMember("CrossClusterSearch", CrossClusterSearchConnectionProperties)
-
-	DataSource_dataSourceArn = DataSource.AddMember("dataSourceArn", _ARN)
-
-	DataSource_dataSourceDescription = DataSource.AddMember("dataSourceDescription", _DataSourceDescription)
-
-	DataSource_iamRoleForDataSourceArn = DataSource.AddMember("iamRoleForDataSourceArn", _RoleArn)
-
-	DataSourceAttachmentStatus_PENDING = DataSourceAttachmentStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	DataSourceAttachmentStatus_ATTACHED = DataSourceAttachmentStatus.AddMember("ATTACHED", smithyprelude.Unit)
-
-	DataSourceAttachmentStatus_FAILED = DataSourceAttachmentStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	DataSourceAttachmentSummary_attachmentId = DataSourceAttachmentSummary.AddMember("attachmentId", _String)
-
-	DataSourceAttachmentSummary_dataSourceArn = DataSourceAttachmentSummary.AddMember("dataSourceArn", _ARN)
-
-	DataSourceAttachmentSummary_status = DataSourceAttachmentSummary.AddMember("status", DataSourceAttachmentStatus)
-
-	_DataSourceAttachmentSummaryList_member = _DataSourceAttachmentSummaryList.AddMember("member", DataSourceAttachmentSummary)
-
-	S3GlueDataCatalog_RoleArn = S3GlueDataCatalog.AddMember("RoleArn", _RoleArn)
-
-	DataSourceType_S3GlueDataCatalog = DataSourceType.AddMember("S3GlueDataCatalog", S3GlueDataCatalog)
-
-	DataSourceStatus_ACTIVE = DataSourceStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	DataSourceStatus_DISABLED = DataSourceStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	DataSourceDetails_DataSourceType = DataSourceDetails.AddMember("DataSourceType", DataSourceType)
-
-	DataSourceDetails_Name = DataSourceDetails.AddMember("Name", _DataSourceName)
-
-	DataSourceDetails_Description = DataSourceDetails.AddMember("Description", _DataSourceDescription)
-
-	DataSourceDetails_Status = DataSourceDetails.AddMember("Status", DataSourceStatus)
-
-	_DataSourceList_member = _DataSourceList.AddMember("member", DataSourceDetails)
-
-	_DataSources_member = _DataSources.AddMember("member", DataSource)
-
-	DependencyFailureException_message = DependencyFailureException.AddMember("message", _ErrorMessage)
-
-	DeploymentStatus_PENDING_UPDATE = DeploymentStatus.AddMember("PENDING_UPDATE", smithyprelude.Unit)
-
-	DeploymentStatus_IN_PROGRESS = DeploymentStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	DeploymentStatus_COMPLETED = DeploymentStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	DeploymentStatus_NOT_ELIGIBLE = DeploymentStatus.AddMember("NOT_ELIGIBLE", smithyprelude.Unit)
-
-	DeploymentStatus_ELIGIBLE = DeploymentStatus.AddMember("ELIGIBLE", smithyprelude.Unit)
-
-	DeploymentStrategy_DEFAULT = DeploymentStrategy.AddMember("DEFAULT", smithyprelude.Unit)
-
-	DeploymentStrategy_CAPACITY_OPTIMIZED = DeploymentStrategy.AddMember("CAPACITY_OPTIMIZED", smithyprelude.Unit)
-
-	DeploymentStrategyOptions_DeploymentStrategy = DeploymentStrategyOptions.AddMember("DeploymentStrategy", DeploymentStrategy)
-
-	DeploymentStrategyOptionsStatus_Options = DeploymentStrategyOptionsStatus.AddMember("Options", DeploymentStrategyOptions)
-
-	DeploymentStrategyOptionsStatus_Status = DeploymentStrategyOptionsStatus.AddMember("Status", OptionStatus)
-
-	DescribePackagesFilterName_PackageID = DescribePackagesFilterName.AddMember("PackageID", smithyprelude.Unit)
-
-	DescribePackagesFilterName_PackageName = DescribePackagesFilterName.AddMember("PackageName", smithyprelude.Unit)
-
-	DescribePackagesFilterName_PackageStatus = DescribePackagesFilterName.AddMember("PackageStatus", smithyprelude.Unit)
-
-	DescribePackagesFilterName_PackageType = DescribePackagesFilterName.AddMember("PackageType", smithyprelude.Unit)
-
-	DescribePackagesFilterName_EngineVersion = DescribePackagesFilterName.AddMember("EngineVersion", smithyprelude.Unit)
-
-	DescribePackagesFilterName_PackageOwner = DescribePackagesFilterName.AddMember("PackageOwner", smithyprelude.Unit)
-
-	_DescribePackagesFilterValues_member = _DescribePackagesFilterValues.AddMember("member", _DescribePackagesFilterValue)
-
-	DescribePackagesFilter_Name = DescribePackagesFilter.AddMember("Name", DescribePackagesFilterName)
-
-	DescribePackagesFilter_Value = DescribePackagesFilter.AddMember("Value", _DescribePackagesFilterValues)
-
-	_DescribePackagesFilterList_member = _DescribePackagesFilterList.AddMember("member", DescribePackagesFilter)
-
-	SecurityLakeDirectQueryDataSource_RoleArn = SecurityLakeDirectQueryDataSource.AddMember("RoleArn", _DirectQueryDataSourceRoleArn)
-
-	PrometheusDirectQueryDataSource_RoleArn = PrometheusDirectQueryDataSource.AddMember("RoleArn", _DirectQueryDataSourceRoleArn)
-
-	PrometheusDirectQueryDataSource_WorkspaceArn = PrometheusDirectQueryDataSource.AddMember("WorkspaceArn", _AMPWorkspaceArn)
-
-	DirectQueryDataSourceType_CloudWatchLog = DirectQueryDataSourceType.AddMember("CloudWatchLog", CloudWatchDirectQueryDataSource)
-
-	DirectQueryDataSourceType_SecurityLake = DirectQueryDataSourceType.AddMember("SecurityLake", SecurityLakeDirectQueryDataSource)
-
-	DirectQueryDataSourceType_Prometheus = DirectQueryDataSourceType.AddMember("Prometheus", PrometheusDirectQueryDataSource)
-
-	_DirectQueryOpenSearchARNList_member = _DirectQueryOpenSearchARNList.AddMember("member", _ARN)
-
-	Tag_Key = Tag.AddMember("Key", _TagKey)
-
-	Tag_Value = Tag.AddMember("Value", _TagValue)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
-	DirectQueryDataSource_DataSourceName = DirectQueryDataSource.AddMember("DataSourceName", _DirectQueryDataSourceName)
-
-	DirectQueryDataSource_DataSourceType = DirectQueryDataSource.AddMember("DataSourceType", DirectQueryDataSourceType)
-
-	DirectQueryDataSource_Description = DirectQueryDataSource.AddMember("Description", _DirectQueryDataSourceDescription)
-
-	DirectQueryDataSource_OpenSearchArns = DirectQueryDataSource.AddMember("OpenSearchArns", _DirectQueryOpenSearchARNList)
-
-	DirectQueryDataSource_DataSourceArn = DirectQueryDataSource.AddMember("DataSourceArn", _String)
-
-	DirectQueryDataSource_TagList = DirectQueryDataSource.AddMember("TagList", _TagList)
-
-	_DirectQueryDataSourceList_member = _DirectQueryDataSourceList.AddMember("member", DirectQueryDataSource)
-
-	DisabledOperationException_message = DisabledOperationException.AddMember("message", _ErrorMessage)
-
-	VersionStatus_Options = VersionStatus.AddMember("Options", _VersionString)
-
-	VersionStatus_Status = VersionStatus.AddMember("Status", OptionStatus)
-
-	VolumeType_standard = VolumeType.AddMember("standard", smithyprelude.Unit)
-
-	VolumeType_gp2 = VolumeType.AddMember("gp2", smithyprelude.Unit)
-
-	VolumeType_io1 = VolumeType.AddMember("io1", smithyprelude.Unit)
-
-	VolumeType_gp3 = VolumeType.AddMember("gp3", smithyprelude.Unit)
-
-	EBSOptions_EBSEnabled = EBSOptions.AddMember("EBSEnabled", _Boolean)
-
-	EBSOptions_VolumeType = EBSOptions.AddMember("VolumeType", VolumeType)
-
-	EBSOptions_VolumeSize = EBSOptions.AddMember("VolumeSize", _IntegerClass)
-
-	EBSOptions_Iops = EBSOptions.AddMember("Iops", _IntegerClass)
-
-	EBSOptions_Throughput = EBSOptions.AddMember("Throughput", _IntegerClass)
-
-	EBSOptionsStatus_Options = EBSOptionsStatus.AddMember("Options", EBSOptions)
-
-	EBSOptionsStatus_Status = EBSOptionsStatus.AddMember("Status", OptionStatus)
-
-	IPAddressType_IPV4 = IPAddressType.AddMember("IPV4", smithyprelude.Unit)
-
-	IPAddressType_DUALSTACK = IPAddressType.AddMember("DUALSTACK", smithyprelude.Unit)
-
-	IPAddressTypeStatus_Options = IPAddressTypeStatus.AddMember("Options", IPAddressType)
-
-	IPAddressTypeStatus_Status = IPAddressTypeStatus.AddMember("Status", OptionStatus)
-
-	SnapshotOptions_AutomatedSnapshotStartHour = SnapshotOptions.AddMember("AutomatedSnapshotStartHour", _IntegerClass)
-
-	SnapshotOptionsStatus_Options = SnapshotOptionsStatus.AddMember("Options", SnapshotOptions)
-
-	SnapshotOptionsStatus_Status = SnapshotOptionsStatus.AddMember("Status", OptionStatus)
-
-	VPCDerivedInfo_VPCId = VPCDerivedInfo.AddMember("VPCId", _String)
-
-	VPCDerivedInfo_SubnetIds = VPCDerivedInfo.AddMember("SubnetIds", _StringList)
-
-	VPCDerivedInfo_AvailabilityZones = VPCDerivedInfo.AddMember("AvailabilityZones", _StringList)
-
-	VPCDerivedInfo_SecurityGroupIds = VPCDerivedInfo.AddMember("SecurityGroupIds", _StringList)
-
-	VPCDerivedInfo_EgressEnabled = VPCDerivedInfo.AddMember("EgressEnabled", _Boolean)
-
-	VPCDerivedInfoStatus_Options = VPCDerivedInfoStatus.AddMember("Options", VPCDerivedInfo)
-
-	VPCDerivedInfoStatus_Status = VPCDerivedInfoStatus.AddMember("Status", OptionStatus)
-
-	EncryptionAtRestOptions_Enabled = EncryptionAtRestOptions.AddMember("Enabled", _Boolean)
-
-	EncryptionAtRestOptions_KmsKeyId = EncryptionAtRestOptions.AddMember("KmsKeyId", _KmsKeyId)
-
-	EncryptionAtRestOptionsStatus_Options = EncryptionAtRestOptionsStatus.AddMember("Options", EncryptionAtRestOptions)
-
-	EncryptionAtRestOptionsStatus_Status = EncryptionAtRestOptionsStatus.AddMember("Status", OptionStatus)
-
-	NodeToNodeEncryptionOptions_Enabled = NodeToNodeEncryptionOptions.AddMember("Enabled", _Boolean)
-
-	NodeToNodeEncryptionOptionsStatus_Options = NodeToNodeEncryptionOptionsStatus.AddMember("Options", NodeToNodeEncryptionOptions)
-
-	NodeToNodeEncryptionOptionsStatus_Status = NodeToNodeEncryptionOptionsStatus.AddMember("Status", OptionStatus)
-
-	LogType_INDEX_SLOW_LOGS = LogType.AddMember("INDEX_SLOW_LOGS", smithyprelude.Unit)
-
-	LogType_SEARCH_SLOW_LOGS = LogType.AddMember("SEARCH_SLOW_LOGS", smithyprelude.Unit)
-
-	LogType_ES_APPLICATION_LOGS = LogType.AddMember("ES_APPLICATION_LOGS", smithyprelude.Unit)
-
-	LogType_AUDIT_LOGS = LogType.AddMember("AUDIT_LOGS", smithyprelude.Unit)
-
-	LogPublishingOption_CloudWatchLogsLogGroupArn = LogPublishingOption.AddMember("CloudWatchLogsLogGroupArn", _CloudWatchLogsLogGroupArn)
-
-	LogPublishingOption_Enabled = LogPublishingOption.AddMember("Enabled", _Boolean)
-
-	_LogPublishingOptions_key = _LogPublishingOptions.AddMember("key", LogType)
-
-	_LogPublishingOptions_value = _LogPublishingOptions.AddMember("value", LogPublishingOption)
-
-	LogPublishingOptionsStatus_Options = LogPublishingOptionsStatus.AddMember("Options", _LogPublishingOptions)
-
-	LogPublishingOptionsStatus_Status = LogPublishingOptionsStatus.AddMember("Status", OptionStatus)
-
-	TLSSecurityPolicy_POLICY_MIN_TLS_1_0_2019_07 = TLSSecurityPolicy.AddMember("POLICY_MIN_TLS_1_0_2019_07", smithyprelude.Unit)
-
-	TLSSecurityPolicy_POLICY_MIN_TLS_1_2_2019_07 = TLSSecurityPolicy.AddMember("POLICY_MIN_TLS_1_2_2019_07", smithyprelude.Unit)
-
-	TLSSecurityPolicy_POLICY_MIN_TLS_1_2_PFS_2023_10 = TLSSecurityPolicy.AddMember("POLICY_MIN_TLS_1_2_PFS_2023_10", smithyprelude.Unit)
-
-	TLSSecurityPolicy_POLICY_MIN_TLS_1_2_RFC9151_FIPS_2024_08 = TLSSecurityPolicy.AddMember("POLICY_MIN_TLS_1_2_RFC9151_FIPS_2024_08", smithyprelude.Unit)
-
-	DomainEndpointOptions_EnforceHTTPS = DomainEndpointOptions.AddMember("EnforceHTTPS", _Boolean)
-
-	DomainEndpointOptions_TLSSecurityPolicy = DomainEndpointOptions.AddMember("TLSSecurityPolicy", TLSSecurityPolicy)
-
-	DomainEndpointOptions_CustomEndpointEnabled = DomainEndpointOptions.AddMember("CustomEndpointEnabled", _Boolean)
-
-	DomainEndpointOptions_CustomEndpoint = DomainEndpointOptions.AddMember("CustomEndpoint", _DomainNameFqdn)
-
-	DomainEndpointOptions_CustomEndpointCertificateArn = DomainEndpointOptions.AddMember("CustomEndpointCertificateArn", _ARN)
-
-	DomainEndpointOptionsStatus_Options = DomainEndpointOptionsStatus.AddMember("Options", DomainEndpointOptions)
-
-	DomainEndpointOptionsStatus_Status = DomainEndpointOptionsStatus.AddMember("Status", OptionStatus)
-
-	SubjectKeyIdCOption_UserName = SubjectKeyIdCOption.AddMember("UserName", smithyprelude.Unit)
-
-	SubjectKeyIdCOption_UserId = SubjectKeyIdCOption.AddMember("UserId", smithyprelude.Unit)
-
-	SubjectKeyIdCOption_Email = SubjectKeyIdCOption.AddMember("Email", smithyprelude.Unit)
-
-	RolesKeyIdCOption_GroupName = RolesKeyIdCOption.AddMember("GroupName", smithyprelude.Unit)
-
-	RolesKeyIdCOption_GroupId = RolesKeyIdCOption.AddMember("GroupId", smithyprelude.Unit)
-
-	IdentityCenterOptions_EnabledAPIAccess = IdentityCenterOptions.AddMember("EnabledAPIAccess", _Boolean)
-
-	IdentityCenterOptions_IdentityCenterInstanceARN = IdentityCenterOptions.AddMember("IdentityCenterInstanceARN", _IdentityCenterInstanceARN)
-
-	IdentityCenterOptions_IdentityCenterInstanceRegion = IdentityCenterOptions.AddMember("IdentityCenterInstanceRegion", _Region)
-
-	IdentityCenterOptions_SubjectKey = IdentityCenterOptions.AddMember("SubjectKey", SubjectKeyIdCOption)
-
-	IdentityCenterOptions_RolesKey = IdentityCenterOptions.AddMember("RolesKey", RolesKeyIdCOption)
-
-	IdentityCenterOptions_IdentityCenterApplicationARN = IdentityCenterOptions.AddMember("IdentityCenterApplicationARN", _IdentityCenterApplicationARN)
-
-	IdentityCenterOptions_IdentityStoreId = IdentityCenterOptions.AddMember("IdentityStoreId", _IdentityStoreId)
-
-	IdentityCenterOptionsStatus_Options = IdentityCenterOptionsStatus.AddMember("Options", IdentityCenterOptions)
-
-	IdentityCenterOptionsStatus_Status = IdentityCenterOptionsStatus.AddMember("Status", OptionStatus)
-
-	WindowStartTime_Hours = WindowStartTime.AddMember("Hours", _StartTimeHours)
-
-	WindowStartTime_Minutes = WindowStartTime.AddMember("Minutes", _StartTimeMinutes)
-
-	OffPeakWindow_WindowStartTime = OffPeakWindow.AddMember("WindowStartTime", WindowStartTime)
-
-	OffPeakWindowOptions_Enabled = OffPeakWindowOptions.AddMember("Enabled", _Boolean)
-
-	OffPeakWindowOptions_OffPeakWindow = OffPeakWindowOptions.AddMember("OffPeakWindow", OffPeakWindow)
-
-	OffPeakWindowOptionsStatus_Options = OffPeakWindowOptionsStatus.AddMember("Options", OffPeakWindowOptions)
-
-	OffPeakWindowOptionsStatus_Status = OffPeakWindowOptionsStatus.AddMember("Status", OptionStatus)
-
-	SoftwareUpdateOptions_AutoSoftwareUpdateEnabled = SoftwareUpdateOptions.AddMember("AutoSoftwareUpdateEnabled", _Boolean)
-
-	SoftwareUpdateOptions_UseLatestServiceSoftwareForBlueGreen = SoftwareUpdateOptions.AddMember("UseLatestServiceSoftwareForBlueGreen", _Boolean)
-
-	SoftwareUpdateOptionsStatus_Options = SoftwareUpdateOptionsStatus.AddMember("Options", SoftwareUpdateOptions)
-
-	SoftwareUpdateOptionsStatus_Status = SoftwareUpdateOptionsStatus.AddMember("Status", OptionStatus)
-
-	PropertyValueType_PLAIN_TEXT = PropertyValueType.AddMember("PLAIN_TEXT", smithyprelude.Unit)
-
-	PropertyValueType_STRINGIFIED_JSON = PropertyValueType.AddMember("STRINGIFIED_JSON", smithyprelude.Unit)
-
-	ModifyingProperties_Name = ModifyingProperties.AddMember("Name", _String)
-
-	ModifyingProperties_ActiveValue = ModifyingProperties.AddMember("ActiveValue", _String)
-
-	ModifyingProperties_PendingValue = ModifyingProperties.AddMember("PendingValue", _String)
-
-	ModifyingProperties_ValueType = ModifyingProperties.AddMember("ValueType", PropertyValueType)
-
-	_ModifyingPropertiesList_member = _ModifyingPropertiesList.AddMember("member", ModifyingProperties)
-
-	DomainUseCase_SEARCH = DomainUseCase.AddMember("SEARCH", smithyprelude.Unit)
-
-	DomainUseCase_VECTOR = DomainUseCase.AddMember("VECTOR", smithyprelude.Unit)
-
-	DomainUseCase_OBSERVABILITY = DomainUseCase.AddMember("OBSERVABILITY", smithyprelude.Unit)
-
-	DomainUseCase_MIXED = DomainUseCase.AddMember("MIXED", smithyprelude.Unit)
-
-	UseCaseStatus_Options = UseCaseStatus.AddMember("Options", DomainUseCase)
-
-	UseCaseStatus_Status = UseCaseStatus.AddMember("Status", OptionStatus)
-
-	EngineMode_GENERAL = EngineMode.AddMember("GENERAL", smithyprelude.Unit)
-
-	EngineMode_OPTIMIZED = EngineMode.AddMember("OPTIMIZED", smithyprelude.Unit)
-
-	EngineModeStatus_Options = EngineModeStatus.AddMember("Options", EngineMode)
-
-	EngineModeStatus_Status = EngineModeStatus.AddMember("Status", OptionStatus)
-
-	DomainConfig_EngineVersion = DomainConfig.AddMember("EngineVersion", VersionStatus)
-
-	DomainConfig_ClusterConfig = DomainConfig.AddMember("ClusterConfig", ClusterConfigStatus)
-
-	DomainConfig_EBSOptions = DomainConfig.AddMember("EBSOptions", EBSOptionsStatus)
-
-	DomainConfig_AccessPolicies = DomainConfig.AddMember("AccessPolicies", AccessPoliciesStatus)
-
-	DomainConfig_IPAddressType = DomainConfig.AddMember("IPAddressType", IPAddressTypeStatus)
-
-	DomainConfig_SnapshotOptions = DomainConfig.AddMember("SnapshotOptions", SnapshotOptionsStatus)
-
-	DomainConfig_VPCOptions = DomainConfig.AddMember("VPCOptions", VPCDerivedInfoStatus)
-
-	DomainConfig_CognitoOptions = DomainConfig.AddMember("CognitoOptions", CognitoOptionsStatus)
-
-	DomainConfig_EncryptionAtRestOptions = DomainConfig.AddMember("EncryptionAtRestOptions", EncryptionAtRestOptionsStatus)
-
-	DomainConfig_NodeToNodeEncryptionOptions = DomainConfig.AddMember("NodeToNodeEncryptionOptions", NodeToNodeEncryptionOptionsStatus)
-
-	DomainConfig_AdvancedOptions = DomainConfig.AddMember("AdvancedOptions", AdvancedOptionsStatus)
-
-	DomainConfig_LogPublishingOptions = DomainConfig.AddMember("LogPublishingOptions", LogPublishingOptionsStatus)
-
-	DomainConfig_DomainEndpointOptions = DomainConfig.AddMember("DomainEndpointOptions", DomainEndpointOptionsStatus)
-
-	DomainConfig_AdvancedSecurityOptions = DomainConfig.AddMember("AdvancedSecurityOptions", AdvancedSecurityOptionsStatus)
-
-	DomainConfig_IdentityCenterOptions = DomainConfig.AddMember("IdentityCenterOptions", IdentityCenterOptionsStatus)
-
-	DomainConfig_AutoTuneOptions = DomainConfig.AddMember("AutoTuneOptions", AutoTuneOptionsStatus)
-
-	DomainConfig_ChangeProgressDetails = DomainConfig.AddMember("ChangeProgressDetails", ChangeProgressDetails)
-
-	DomainConfig_OffPeakWindowOptions = DomainConfig.AddMember("OffPeakWindowOptions", OffPeakWindowOptionsStatus)
-
-	DomainConfig_SoftwareUpdateOptions = DomainConfig.AddMember("SoftwareUpdateOptions", SoftwareUpdateOptionsStatus)
-
-	DomainConfig_ModifyingProperties = DomainConfig.AddMember("ModifyingProperties", _ModifyingPropertiesList)
-
-	DomainConfig_AIMLOptions = DomainConfig.AddMember("AIMLOptions", AIMLOptionsStatus)
-
-	DomainConfig_DeploymentStrategyOptions = DomainConfig.AddMember("DeploymentStrategyOptions", DeploymentStrategyOptionsStatus)
-
-	DomainConfig_AutomatedSnapshotPauseOptions = DomainConfig.AddMember("AutomatedSnapshotPauseOptions", AutomatedSnapshotPauseOptionsStatus)
-
-	DomainConfig_UseCase = DomainConfig.AddMember("UseCase", UseCaseStatus)
-
-	DomainConfig_EngineMode = DomainConfig.AddMember("EngineMode", EngineModeStatus)
-
-	DomainHealth_Red = DomainHealth.AddMember("Red", smithyprelude.Unit)
-
-	DomainHealth_Yellow = DomainHealth.AddMember("Yellow", smithyprelude.Unit)
-
-	DomainHealth_Green = DomainHealth.AddMember("Green", smithyprelude.Unit)
-
-	DomainHealth_NotAvailable = DomainHealth.AddMember("NotAvailable", smithyprelude.Unit)
-
-	EngineType_OpenSearch = EngineType.AddMember("OpenSearch", smithyprelude.Unit)
-
-	EngineType_Elasticsearch = EngineType.AddMember("Elasticsearch", smithyprelude.Unit)
-
-	DomainInfo_DomainName = DomainInfo.AddMember("DomainName", _DomainName)
-
-	DomainInfo_EngineType = DomainInfo.AddMember("EngineType", EngineType)
-
-	_DomainInfoList_member = _DomainInfoList.AddMember("member", DomainInfo)
-
-	DomainInformationContainer_AWSDomainInformation = DomainInformationContainer.AddMember("AWSDomainInformation", AWSDomainInformation)
-
-	MaintenanceType_REBOOT_NODE = MaintenanceType.AddMember("REBOOT_NODE", smithyprelude.Unit)
-
-	MaintenanceType_RESTART_SEARCH_PROCESS = MaintenanceType.AddMember("RESTART_SEARCH_PROCESS", smithyprelude.Unit)
-
-	MaintenanceType_RESTART_DASHBOARD = MaintenanceType.AddMember("RESTART_DASHBOARD", smithyprelude.Unit)
-
-	MaintenanceStatus_PENDING = MaintenanceStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	MaintenanceStatus_IN_PROGRESS = MaintenanceStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	MaintenanceStatus_COMPLETED = MaintenanceStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	MaintenanceStatus_FAILED = MaintenanceStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	MaintenanceStatus_TIMED_OUT = MaintenanceStatus.AddMember("TIMED_OUT", smithyprelude.Unit)
-
-	DomainMaintenanceDetails_MaintenanceId = DomainMaintenanceDetails.AddMember("MaintenanceId", _RequestId)
-
-	DomainMaintenanceDetails_DomainName = DomainMaintenanceDetails.AddMember("DomainName", _DomainName)
-
-	DomainMaintenanceDetails_Action = DomainMaintenanceDetails.AddMember("Action", MaintenanceType)
-
-	DomainMaintenanceDetails_NodeId = DomainMaintenanceDetails.AddMember("NodeId", _NodeId)
-
-	DomainMaintenanceDetails_Status = DomainMaintenanceDetails.AddMember("Status", MaintenanceStatus)
-
-	DomainMaintenanceDetails_StatusMessage = DomainMaintenanceDetails.AddMember("StatusMessage", _MaintenanceStatusMessage)
-
-	DomainMaintenanceDetails_CreatedAt = DomainMaintenanceDetails.AddMember("CreatedAt", _UpdateTimestamp)
-
-	DomainMaintenanceDetails_UpdatedAt = DomainMaintenanceDetails.AddMember("UpdatedAt", _UpdateTimestamp)
-
-	_DomainMaintenanceList_member = _DomainMaintenanceList.AddMember("member", DomainMaintenanceDetails)
-
-	_DomainNameList_member = _DomainNameList.AddMember("member", _DomainName)
-
-	NodeType_Data = NodeType.AddMember("Data", smithyprelude.Unit)
-
-	NodeType_Ultrawarm = NodeType.AddMember("Ultrawarm", smithyprelude.Unit)
-
-	NodeType_Master = NodeType.AddMember("Master", smithyprelude.Unit)
-
-	NodeType_Warm = NodeType.AddMember("Warm", smithyprelude.Unit)
-
-	NodeStatus_Active = NodeStatus.AddMember("Active", smithyprelude.Unit)
-
-	NodeStatus_StandBy = NodeStatus.AddMember("StandBy", smithyprelude.Unit)
-
-	NodeStatus_NotAvailable = NodeStatus.AddMember("NotAvailable", smithyprelude.Unit)
-
-	DomainNodesStatus_NodeId = DomainNodesStatus.AddMember("NodeId", _NodeId)
-
-	DomainNodesStatus_NodeType = DomainNodesStatus.AddMember("NodeType", NodeType)
-
-	DomainNodesStatus_AvailabilityZone = DomainNodesStatus.AddMember("AvailabilityZone", _AvailabilityZone)
-
-	DomainNodesStatus_InstanceType = DomainNodesStatus.AddMember("InstanceType", OpenSearchPartitionInstanceType)
-
-	DomainNodesStatus_NodeStatus = DomainNodesStatus.AddMember("NodeStatus", NodeStatus)
-
-	DomainNodesStatus_StorageType = DomainNodesStatus.AddMember("StorageType", _StorageTypeName)
-
-	DomainNodesStatus_StorageVolumeType = DomainNodesStatus.AddMember("StorageVolumeType", VolumeType)
-
-	DomainNodesStatus_StorageSize = DomainNodesStatus.AddMember("StorageSize", _VolumeSize)
-
-	_DomainNodesStatusList_member = _DomainNodesStatusList.AddMember("member", DomainNodesStatus)
-
-	PackageType_TXT_DICTIONARY = PackageType.AddMember("TXT_DICTIONARY", smithyprelude.Unit)
-
-	PackageType_ZIP_PLUGIN = PackageType.AddMember("ZIP_PLUGIN", smithyprelude.Unit)
-
-	PackageType_PACKAGE_LICENSE = PackageType.AddMember("PACKAGE_LICENSE", smithyprelude.Unit)
-
-	PackageType_PACKAGE_CONFIG = PackageType.AddMember("PACKAGE_CONFIG", smithyprelude.Unit)
-
-	DomainPackageStatus_ASSOCIATING = DomainPackageStatus.AddMember("ASSOCIATING", smithyprelude.Unit)
-
-	DomainPackageStatus_ASSOCIATION_FAILED = DomainPackageStatus.AddMember("ASSOCIATION_FAILED", smithyprelude.Unit)
-
-	DomainPackageStatus_ACTIVE = DomainPackageStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	DomainPackageStatus_DISSOCIATING = DomainPackageStatus.AddMember("DISSOCIATING", smithyprelude.Unit)
-
-	DomainPackageStatus_DISSOCIATION_FAILED = DomainPackageStatus.AddMember("DISSOCIATION_FAILED", smithyprelude.Unit)
-
-	_PackageIDList_member = _PackageIDList.AddMember("member", _PackageID)
-
-	ErrorDetails_ErrorType = ErrorDetails.AddMember("ErrorType", _ErrorType)
-
-	ErrorDetails_ErrorMessage = ErrorDetails.AddMember("ErrorMessage", _ErrorMessage)
-
-	KeyStoreAccessOption_KeyAccessRoleArn = KeyStoreAccessOption.AddMember("KeyAccessRoleArn", _RoleArn)
-
-	KeyStoreAccessOption_KeyStoreAccessEnabled = KeyStoreAccessOption.AddMember("KeyStoreAccessEnabled", _Boolean)
-
-	PackageAssociationConfiguration_KeyStoreAccessOption = PackageAssociationConfiguration.AddMember("KeyStoreAccessOption", KeyStoreAccessOption)
-
-	DomainPackageDetails_PackageID = DomainPackageDetails.AddMember("PackageID", _PackageID)
-
-	DomainPackageDetails_PackageName = DomainPackageDetails.AddMember("PackageName", _PackageName)
-
-	DomainPackageDetails_PackageType = DomainPackageDetails.AddMember("PackageType", PackageType)
-
-	DomainPackageDetails_LastUpdated = DomainPackageDetails.AddMember("LastUpdated", _LastUpdated)
-
-	DomainPackageDetails_DomainName = DomainPackageDetails.AddMember("DomainName", _DomainName)
-
-	DomainPackageDetails_DomainPackageStatus = DomainPackageDetails.AddMember("DomainPackageStatus", DomainPackageStatus)
-
-	DomainPackageDetails_PackageVersion = DomainPackageDetails.AddMember("PackageVersion", _PackageVersion)
-
-	DomainPackageDetails_PrerequisitePackageIDList = DomainPackageDetails.AddMember("PrerequisitePackageIDList", _PackageIDList)
-
-	DomainPackageDetails_ReferencePath = DomainPackageDetails.AddMember("ReferencePath", _ReferencePath)
-
-	DomainPackageDetails_ErrorDetails = DomainPackageDetails.AddMember("ErrorDetails", ErrorDetails)
-
-	DomainPackageDetails_AssociationConfiguration = DomainPackageDetails.AddMember("AssociationConfiguration", PackageAssociationConfiguration)
-
-	_DomainPackageDetailsList_member = _DomainPackageDetailsList.AddMember("member", DomainPackageDetails)
-
-	DomainProcessingStatusType_CREATING = DomainProcessingStatusType.AddMember("CREATING", smithyprelude.Unit)
-
-	DomainProcessingStatusType_ACTIVE = DomainProcessingStatusType.AddMember("ACTIVE", smithyprelude.Unit)
-
-	DomainProcessingStatusType_MODIFYING = DomainProcessingStatusType.AddMember("MODIFYING", smithyprelude.Unit)
-
-	DomainProcessingStatusType_UPGRADING = DomainProcessingStatusType.AddMember("UPGRADING", smithyprelude.Unit)
-
-	DomainProcessingStatusType_UPDATING = DomainProcessingStatusType.AddMember("UPDATING", smithyprelude.Unit)
-
-	DomainProcessingStatusType_ISOLATED = DomainProcessingStatusType.AddMember("ISOLATED", smithyprelude.Unit)
-
-	DomainProcessingStatusType_DELETING = DomainProcessingStatusType.AddMember("DELETING", smithyprelude.Unit)
-
-	DomainState_Active = DomainState.AddMember("Active", smithyprelude.Unit)
-
-	DomainState_Processing = DomainState.AddMember("Processing", smithyprelude.Unit)
-
-	DomainState_NotAvailable = DomainState.AddMember("NotAvailable", smithyprelude.Unit)
-
-	_EndpointsMap_key = _EndpointsMap.AddMember("key", _String)
-
-	_EndpointsMap_value = _EndpointsMap.AddMember("value", _ServiceUrl)
-
-	ServiceSoftwareOptions_CurrentVersion = ServiceSoftwareOptions.AddMember("CurrentVersion", _String)
-
-	ServiceSoftwareOptions_NewVersion = ServiceSoftwareOptions.AddMember("NewVersion", _String)
-
-	ServiceSoftwareOptions_UpdateAvailable = ServiceSoftwareOptions.AddMember("UpdateAvailable", _Boolean)
-
-	ServiceSoftwareOptions_Cancellable = ServiceSoftwareOptions.AddMember("Cancellable", _Boolean)
-
-	ServiceSoftwareOptions_UpdateStatus = ServiceSoftwareOptions.AddMember("UpdateStatus", DeploymentStatus)
-
-	ServiceSoftwareOptions_Description = ServiceSoftwareOptions.AddMember("Description", _String)
-
-	ServiceSoftwareOptions_AutomatedUpdateDate = ServiceSoftwareOptions.AddMember("AutomatedUpdateDate", _DeploymentCloseDateTimeStamp)
-
-	ServiceSoftwareOptions_OptionalDeployment = ServiceSoftwareOptions.AddMember("OptionalDeployment", _Boolean)
-
-	DomainStatus_DomainId = DomainStatus.AddMember("DomainId", _DomainId)
-
-	DomainStatus_DomainName = DomainStatus.AddMember("DomainName", _DomainName)
-
-	DomainStatus_ARN = DomainStatus.AddMember("ARN", _ARN)
-
-	DomainStatus_Created = DomainStatus.AddMember("Created", _Boolean)
-
-	DomainStatus_Deleted = DomainStatus.AddMember("Deleted", _Boolean)
-
-	DomainStatus_Endpoint = DomainStatus.AddMember("Endpoint", _ServiceUrl)
-
-	DomainStatus_EndpointV2 = DomainStatus.AddMember("EndpointV2", _ServiceUrl)
-
-	DomainStatus_Endpoints = DomainStatus.AddMember("Endpoints", _EndpointsMap)
-
-	DomainStatus_DomainEndpointV2HostedZoneId = DomainStatus.AddMember("DomainEndpointV2HostedZoneId", _HostedZoneId)
-
-	DomainStatus_Processing = DomainStatus.AddMember("Processing", _Boolean)
-
-	DomainStatus_UpgradeProcessing = DomainStatus.AddMember("UpgradeProcessing", _Boolean)
-
-	DomainStatus_EngineVersion = DomainStatus.AddMember("EngineVersion", _VersionString)
-
-	DomainStatus_ClusterConfig = DomainStatus.AddMember("ClusterConfig", ClusterConfig)
-
-	DomainStatus_EBSOptions = DomainStatus.AddMember("EBSOptions", EBSOptions)
-
-	DomainStatus_AccessPolicies = DomainStatus.AddMember("AccessPolicies", _PolicyDocument)
-
-	DomainStatus_IPAddressType = DomainStatus.AddMember("IPAddressType", IPAddressType)
-
-	DomainStatus_SnapshotOptions = DomainStatus.AddMember("SnapshotOptions", SnapshotOptions)
-
-	DomainStatus_VPCOptions = DomainStatus.AddMember("VPCOptions", VPCDerivedInfo)
-
-	DomainStatus_CognitoOptions = DomainStatus.AddMember("CognitoOptions", CognitoOptions)
-
-	DomainStatus_EncryptionAtRestOptions = DomainStatus.AddMember("EncryptionAtRestOptions", EncryptionAtRestOptions)
-
-	DomainStatus_NodeToNodeEncryptionOptions = DomainStatus.AddMember("NodeToNodeEncryptionOptions", NodeToNodeEncryptionOptions)
-
-	DomainStatus_AdvancedOptions = DomainStatus.AddMember("AdvancedOptions", _AdvancedOptions)
-
-	DomainStatus_LogPublishingOptions = DomainStatus.AddMember("LogPublishingOptions", _LogPublishingOptions)
-
-	DomainStatus_ServiceSoftwareOptions = DomainStatus.AddMember("ServiceSoftwareOptions", ServiceSoftwareOptions)
-
-	DomainStatus_DomainEndpointOptions = DomainStatus.AddMember("DomainEndpointOptions", DomainEndpointOptions)
-
-	DomainStatus_AdvancedSecurityOptions = DomainStatus.AddMember("AdvancedSecurityOptions", AdvancedSecurityOptions)
-
-	DomainStatus_IdentityCenterOptions = DomainStatus.AddMember("IdentityCenterOptions", IdentityCenterOptions)
-
-	DomainStatus_AutoTuneOptions = DomainStatus.AddMember("AutoTuneOptions", AutoTuneOptionsOutput)
-
-	DomainStatus_ChangeProgressDetails = DomainStatus.AddMember("ChangeProgressDetails", ChangeProgressDetails)
-
-	DomainStatus_OffPeakWindowOptions = DomainStatus.AddMember("OffPeakWindowOptions", OffPeakWindowOptions)
-
-	DomainStatus_SoftwareUpdateOptions = DomainStatus.AddMember("SoftwareUpdateOptions", SoftwareUpdateOptions)
-
-	DomainStatus_DomainProcessingStatus = DomainStatus.AddMember("DomainProcessingStatus", DomainProcessingStatusType)
-
-	DomainStatus_ModifyingProperties = DomainStatus.AddMember("ModifyingProperties", _ModifyingPropertiesList)
-
-	DomainStatus_AIMLOptions = DomainStatus.AddMember("AIMLOptions", AIMLOptionsOutput)
-
-	DomainStatus_DeploymentStrategyOptions = DomainStatus.AddMember("DeploymentStrategyOptions", DeploymentStrategyOptions)
-
-	DomainStatus_AutomatedSnapshotPauseOptions = DomainStatus.AddMember("AutomatedSnapshotPauseOptions", AutomatedSnapshotPauseOptions)
-
-	DomainStatus_UseCase = DomainStatus.AddMember("UseCase", DomainUseCase)
-
-	DomainStatus_EngineMode = DomainStatus.AddMember("EngineMode", EngineMode)
-
-	_DomainStatusList_member = _DomainStatusList.AddMember("member", DomainStatus)
-
-	DryRunMode_Basic = DryRunMode.AddMember("Basic", smithyprelude.Unit)
-
-	DryRunMode_Verbose = DryRunMode.AddMember("Verbose", smithyprelude.Unit)
-
-	ValidationFailure_Code = ValidationFailure.AddMember("Code", _String)
-
-	ValidationFailure_Message = ValidationFailure.AddMember("Message", _String)
-
-	_ValidationFailures_member = _ValidationFailures.AddMember("member", ValidationFailure)
-
-	DryRunProgressStatus_DryRunId = DryRunProgressStatus.AddMember("DryRunId", _GUID)
-
-	DryRunProgressStatus_DryRunStatus = DryRunProgressStatus.AddMember("DryRunStatus", _String)
-
-	DryRunProgressStatus_CreationDate = DryRunProgressStatus.AddMember("CreationDate", _String)
-
-	DryRunProgressStatus_UpdateDate = DryRunProgressStatus.AddMember("UpdateDate", _String)
-
-	DryRunProgressStatus_ValidationFailures = DryRunProgressStatus.AddMember("ValidationFailures", _ValidationFailures)
-
-	DryRunResults_DeploymentType = DryRunResults.AddMember("DeploymentType", _DeploymentType)
-
-	DryRunResults_Message = DryRunResults.AddMember("Message", _Message)
-
-	EnvironmentInfo_AvailabilityZoneInformation = EnvironmentInfo.AddMember("AvailabilityZoneInformation", _AvailabilityZoneInfoList)
-
-	_EnvironmentInfoList_member = _EnvironmentInfoList.AddMember("member", EnvironmentInfo)
-
-	SavedObjectIdentifier_type = SavedObjectIdentifier.AddMember("type", _String)
-
-	SavedObjectIdentifier_id = SavedObjectIdentifier.AddMember("id", _String)
-
-	_SavedObjectIdentifierList_member = _SavedObjectIdentifierList.AddMember("member", SavedObjectIdentifier)
-
-	ExportOptions_types = ExportOptions.AddMember("types", _StringList)
-
-	ExportOptions_objects = ExportOptions.AddMember("objects", _SavedObjectIdentifierList)
-
-	ExportOptions_includeReferencesDeep = ExportOptions.AddMember("includeReferencesDeep", _Boolean)
-
-	_ValueStringList_member = _ValueStringList.AddMember("member", _NonEmptyString)
-
-	Filter_Name = Filter.AddMember("Name", _NonEmptyString)
-
-	Filter_Values = Filter.AddMember("Values", _ValueStringList)
-
-	_FilterList_member = _FilterList.AddMember("member", Filter)
-
-	_GUIDList_member = _GUIDList.AddMember("member", _GUID)
-
-	IamIdentityCenterOptions_enabled = IamIdentityCenterOptions.AddMember("enabled", _Boolean)
-
-	IamIdentityCenterOptions_iamIdentityCenterInstanceArn = IamIdentityCenterOptions.AddMember("iamIdentityCenterInstanceArn", _ARN)
-
-	IamIdentityCenterOptions_iamRoleForIdentityCenterApplicationArn = IamIdentityCenterOptions.AddMember("iamRoleForIdentityCenterApplicationArn", _RoleArn)
-
-	IamIdentityCenterOptions_iamIdentityCenterApplicationArn = IamIdentityCenterOptions.AddMember("iamIdentityCenterApplicationArn", _ARN)
-
-	IamIdentityCenterOptionsInput_enabled = IamIdentityCenterOptionsInput.AddMember("enabled", _Boolean)
-
-	IamIdentityCenterOptionsInput_iamIdentityCenterInstanceArn = IamIdentityCenterOptionsInput.AddMember("iamIdentityCenterInstanceArn", _ARN)
-
-	IamIdentityCenterOptionsInput_iamRoleForIdentityCenterApplicationArn = IamIdentityCenterOptionsInput.AddMember("iamRoleForIdentityCenterApplicationArn", _RoleArn)
-
-	IdentityCenterOptionsInput_EnabledAPIAccess = IdentityCenterOptionsInput.AddMember("EnabledAPIAccess", _Boolean)
-
-	IdentityCenterOptionsInput_IdentityCenterInstanceARN = IdentityCenterOptionsInput.AddMember("IdentityCenterInstanceARN", _IdentityCenterInstanceARN)
-
-	IdentityCenterOptionsInput_IdentityCenterInstanceRegion = IdentityCenterOptionsInput.AddMember("IdentityCenterInstanceRegion", _Region)
-
-	IdentityCenterOptionsInput_SubjectKey = IdentityCenterOptionsInput.AddMember("SubjectKey", SubjectKeyIdCOption)
-
-	IdentityCenterOptionsInput_RolesKey = IdentityCenterOptionsInput.AddMember("RolesKey", RolesKeyIdCOption)
-
-	InboundConnectionStatusCode_PENDING_ACCEPTANCE = InboundConnectionStatusCode.AddMember("PENDING_ACCEPTANCE", smithyprelude.Unit)
-
-	InboundConnectionStatusCode_APPROVED = InboundConnectionStatusCode.AddMember("APPROVED", smithyprelude.Unit)
-
-	InboundConnectionStatusCode_PROVISIONING = InboundConnectionStatusCode.AddMember("PROVISIONING", smithyprelude.Unit)
-
-	InboundConnectionStatusCode_ACTIVE = InboundConnectionStatusCode.AddMember("ACTIVE", smithyprelude.Unit)
-
-	InboundConnectionStatusCode_REJECTING = InboundConnectionStatusCode.AddMember("REJECTING", smithyprelude.Unit)
-
-	InboundConnectionStatusCode_REJECTED = InboundConnectionStatusCode.AddMember("REJECTED", smithyprelude.Unit)
-
-	InboundConnectionStatusCode_DELETING = InboundConnectionStatusCode.AddMember("DELETING", smithyprelude.Unit)
-
-	InboundConnectionStatusCode_DELETED = InboundConnectionStatusCode.AddMember("DELETED", smithyprelude.Unit)
-
-	InboundConnectionStatus_StatusCode = InboundConnectionStatus.AddMember("StatusCode", InboundConnectionStatusCode)
-
-	InboundConnectionStatus_Message = InboundConnectionStatus.AddMember("Message", _ConnectionStatusMessage)
-
-	InboundConnection_LocalDomainInfo = InboundConnection.AddMember("LocalDomainInfo", DomainInformationContainer)
-
-	InboundConnection_RemoteDomainInfo = InboundConnection.AddMember("RemoteDomainInfo", DomainInformationContainer)
-
-	InboundConnection_ConnectionId = InboundConnection.AddMember("ConnectionId", _ConnectionId)
-
-	InboundConnection_ConnectionStatus = InboundConnection.AddMember("ConnectionStatus", InboundConnectionStatus)
-
-	InboundConnection_ConnectionMode = InboundConnection.AddMember("ConnectionMode", ConnectionMode)
-
-	_InboundConnections_member = _InboundConnections.AddMember("member", InboundConnection)
-
-	IndexStatus_CREATED = IndexStatus.AddMember("CREATED", smithyprelude.Unit)
-
-	IndexStatus_UPDATED = IndexStatus.AddMember("UPDATED", smithyprelude.Unit)
-
-	IndexStatus_DELETED = IndexStatus.AddMember("DELETED", smithyprelude.Unit)
-
-	InsightType_EVENT = InsightType.AddMember("EVENT", smithyprelude.Unit)
-
-	InsightType_RECOMMENDATION = InsightType.AddMember("RECOMMENDATION", smithyprelude.Unit)
-
-	InsightPriorityLevel_CRITICAL = InsightPriorityLevel.AddMember("CRITICAL", smithyprelude.Unit)
-
-	InsightPriorityLevel_HIGH = InsightPriorityLevel.AddMember("HIGH", smithyprelude.Unit)
-
-	InsightPriorityLevel_MEDIUM = InsightPriorityLevel.AddMember("MEDIUM", smithyprelude.Unit)
-
-	InsightPriorityLevel_LOW = InsightPriorityLevel.AddMember("LOW", smithyprelude.Unit)
-
-	InsightStatus_ACTIVE = InsightStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	InsightStatus_RESOLVED = InsightStatus.AddMember("RESOLVED", smithyprelude.Unit)
-
-	InsightStatus_DISMISSED = InsightStatus.AddMember("DISMISSED", smithyprelude.Unit)
-
-	Insight_InsightId = Insight.AddMember("InsightId", _GUID)
-
-	Insight_DisplayName = Insight.AddMember("DisplayName", _String)
-
-	Insight_Type = Insight.AddMember("Type", InsightType)
-
-	Insight_Priority = Insight.AddMember("Priority", InsightPriorityLevel)
-
-	Insight_Status = Insight.AddMember("Status", InsightStatus)
-
-	Insight_CreationTime = Insight.AddMember("CreationTime", _UpdateTimestamp)
-
-	Insight_UpdateTime = Insight.AddMember("UpdateTime", _UpdateTimestamp)
-
-	Insight_IsExperimental = Insight.AddMember("IsExperimental", _Boolean)
-
-	InsightEntityType_ACCOUNT = InsightEntityType.AddMember("ACCOUNT", smithyprelude.Unit)
-
-	InsightEntityType_DOMAIN = InsightEntityType.AddMember("DOMAIN", smithyprelude.Unit)
-
-	InsightEntity_Type = InsightEntity.AddMember("Type", InsightEntityType)
-
-	InsightEntity_Value = InsightEntity.AddMember("Value", _InsightEntityValue)
-
-	InsightFeedbackEntityType_DOMAIN = InsightFeedbackEntityType.AddMember("DOMAIN", smithyprelude.Unit)
-
-	InsightFeedbackEntity_Type = InsightFeedbackEntity.AddMember("Type", InsightFeedbackEntityType)
-
-	InsightFeedbackEntity_Value = InsightFeedbackEntity.AddMember("Value", _InsightEntityValue)
-
-	InsightFeedbackThumbs_UP = InsightFeedbackThumbs.AddMember("UP", smithyprelude.Unit)
-
-	InsightFeedbackThumbs_DOWN = InsightFeedbackThumbs.AddMember("DOWN", smithyprelude.Unit)
-
-	InsightFieldType_TEXT = InsightFieldType.AddMember("TEXT", smithyprelude.Unit)
-
-	InsightFieldType_METRIC = InsightFieldType.AddMember("METRIC", smithyprelude.Unit)
-
-	InsightField_Name = InsightField.AddMember("Name", _String)
-
-	InsightField_Type = InsightField.AddMember("Type", InsightFieldType)
-
-	InsightField_Value = InsightField.AddMember("Value", _String)
-
-	_InsightFieldList_member = _InsightFieldList.AddMember("member", InsightField)
-
-	_InsightList_member = _InsightList.AddMember("member", Insight)
-
-	InsightResponseStatus_SUCCESS = InsightResponseStatus.AddMember("SUCCESS", smithyprelude.Unit)
-
-	InsightResponseStatus_ERROR = InsightResponseStatus.AddMember("ERROR", smithyprelude.Unit)
-
-	InsightSortOrder_ASC = InsightSortOrder.AddMember("ASC", smithyprelude.Unit)
-
-	InsightSortOrder_DESC = InsightSortOrder.AddMember("DESC", smithyprelude.Unit)
-
-	InsightTimeRange_From = InsightTimeRange.AddMember("From", _Long)
-
-	InsightTimeRange_To = InsightTimeRange.AddMember("To", _Long)
-
-	InstanceCountLimits_MinimumInstanceCount = InstanceCountLimits.AddMember("MinimumInstanceCount", _MinimumInstanceCount)
-
-	InstanceCountLimits_MaximumInstanceCount = InstanceCountLimits.AddMember("MaximumInstanceCount", _MaximumInstanceCount)
-
-	InstanceLimits_InstanceCountLimits = InstanceLimits.AddMember("InstanceCountLimits", InstanceCountLimits)
-
-	_InstanceRoleList_member = _InstanceRoleList.AddMember("member", _InstanceRole)
-
-	InstanceTypeDetails_InstanceType = InstanceTypeDetails.AddMember("InstanceType", OpenSearchPartitionInstanceType)
-
-	InstanceTypeDetails_EncryptionEnabled = InstanceTypeDetails.AddMember("EncryptionEnabled", _Boolean)
-
-	InstanceTypeDetails_CognitoEnabled = InstanceTypeDetails.AddMember("CognitoEnabled", _Boolean)
-
-	InstanceTypeDetails_AppLogsEnabled = InstanceTypeDetails.AddMember("AppLogsEnabled", _Boolean)
-
-	InstanceTypeDetails_AdvancedSecurityEnabled = InstanceTypeDetails.AddMember("AdvancedSecurityEnabled", _Boolean)
-
-	InstanceTypeDetails_WarmEnabled = InstanceTypeDetails.AddMember("WarmEnabled", _Boolean)
-
-	InstanceTypeDetails_InstanceRole = InstanceTypeDetails.AddMember("InstanceRole", _InstanceRoleList)
-
-	InstanceTypeDetails_AvailabilityZones = InstanceTypeDetails.AddMember("AvailabilityZones", _AvailabilityZoneList)
-
-	_InstanceTypeDetailsList_member = _InstanceTypeDetailsList.AddMember("member", InstanceTypeDetails)
-
-	InternalException_message = InternalException.AddMember("message", _ErrorMessage)
-
-	InvalidPaginationTokenException_message = InvalidPaginationTokenException.AddMember("message", _ErrorMessage)
-
-	InvalidTypeException_message = InvalidTypeException.AddMember("message", _ErrorMessage)
-
-	_Issues_member = _Issues.AddMember("member", _Issue)
-
-	LimitExceededException_message = LimitExceededException.AddMember("message", _ErrorMessage)
-
-	StorageTypeLimit_LimitName = StorageTypeLimit.AddMember("LimitName", _LimitName)
-
-	StorageTypeLimit_LimitValues = StorageTypeLimit.AddMember("LimitValues", _LimitValueList)
-
-	_StorageTypeLimitList_member = _StorageTypeLimitList.AddMember("member", StorageTypeLimit)
-
-	StorageType_StorageTypeName = StorageType.AddMember("StorageTypeName", _StorageTypeName)
-
-	StorageType_StorageSubTypeName = StorageType.AddMember("StorageSubTypeName", _StorageSubTypeName)
-
-	StorageType_StorageTypeLimits = StorageType.AddMember("StorageTypeLimits", _StorageTypeLimitList)
-
-	_StorageTypeList_member = _StorageTypeList.AddMember("member", StorageType)
-
-	Limits_StorageTypes = Limits.AddMember("StorageTypes", _StorageTypeList)
-
-	Limits_InstanceLimits = Limits.AddMember("InstanceLimits", InstanceLimits)
-
-	Limits_AdditionalLimits = Limits.AddMember("AdditionalLimits", _AdditionalLimitList)
-
-	_LimitsByRole_key = _LimitsByRole.AddMember("key", _InstanceRole)
-
-	_LimitsByRole_value = _LimitsByRole.AddMember("value", Limits)
-
-	MasterNodeStatus_Available = MasterNodeStatus.AddMember("Available", smithyprelude.Unit)
-
-	MasterNodeStatus_UnAvailable = MasterNodeStatus.AddMember("UnAvailable", smithyprelude.Unit)
-
-	MigrationError_code = MigrationError.AddMember("code", _String)
-
-	MigrationError_message = MigrationError.AddMember("message", _String)
-
-	MigrationSource_datasourceArn = MigrationSource.AddMember("datasourceArn", _ARN)
-
-	MigrationWorkspace_workspaceId = MigrationWorkspace.AddMember("workspaceId", _String)
-
-	MigrationWorkspace_createWorkspace = MigrationWorkspace.AddMember("createWorkspace", _Boolean)
-
-	MigrationWorkspace_name = MigrationWorkspace.AddMember("name", _String)
-
-	MigrationWorkspace_type = MigrationWorkspace.AddMember("type", _String)
-
-	MigrationOptions_source = MigrationOptions.AddMember("source", MigrationSource)
-
-	MigrationOptions_workspace = MigrationOptions.AddMember("workspace", MigrationWorkspace)
-
-	MigrationOptions_exportOptions = MigrationOptions.AddMember("exportOptions", ExportOptions)
-
-	MigrationOptions_conflictResolution = MigrationOptions.AddMember("conflictResolution", _String)
-
-	MigrationSummary_migrationId = MigrationSummary.AddMember("migrationId", _String)
-
-	MigrationSummary_status = MigrationSummary.AddMember("status", _String)
-
-	MigrationSummary_applicationId = MigrationSummary.AddMember("applicationId", _ApplicationId)
-
-	MigrationSummary_source = MigrationSummary.AddMember("source", MigrationSource)
-
-	MigrationSummary_exportedCount = MigrationSummary.AddMember("exportedCount", _Integer)
-
-	MigrationSummary_importedCount = MigrationSummary.AddMember("importedCount", _Integer)
-
-	MigrationSummary_error = MigrationSummary.AddMember("error", MigrationError)
-
-	MigrationSummary_createdAt = MigrationSummary.AddMember("createdAt", _UpdateTimestamp)
-
-	MigrationSummary_updatedAt = MigrationSummary.AddMember("updatedAt", _UpdateTimestamp)
-
-	_MigrationSummaryList_member = _MigrationSummaryList.AddMember("member", MigrationSummary)
-
-	OutboundConnectionStatusCode_VALIDATING = OutboundConnectionStatusCode.AddMember("VALIDATING", smithyprelude.Unit)
-
-	OutboundConnectionStatusCode_VALIDATION_FAILED = OutboundConnectionStatusCode.AddMember("VALIDATION_FAILED", smithyprelude.Unit)
-
-	OutboundConnectionStatusCode_PENDING_ACCEPTANCE = OutboundConnectionStatusCode.AddMember("PENDING_ACCEPTANCE", smithyprelude.Unit)
-
-	OutboundConnectionStatusCode_APPROVED = OutboundConnectionStatusCode.AddMember("APPROVED", smithyprelude.Unit)
-
-	OutboundConnectionStatusCode_PROVISIONING = OutboundConnectionStatusCode.AddMember("PROVISIONING", smithyprelude.Unit)
-
-	OutboundConnectionStatusCode_ACTIVE = OutboundConnectionStatusCode.AddMember("ACTIVE", smithyprelude.Unit)
-
-	OutboundConnectionStatusCode_REJECTING = OutboundConnectionStatusCode.AddMember("REJECTING", smithyprelude.Unit)
-
-	OutboundConnectionStatusCode_REJECTED = OutboundConnectionStatusCode.AddMember("REJECTED", smithyprelude.Unit)
-
-	OutboundConnectionStatusCode_DELETING = OutboundConnectionStatusCode.AddMember("DELETING", smithyprelude.Unit)
-
-	OutboundConnectionStatusCode_DELETED = OutboundConnectionStatusCode.AddMember("DELETED", smithyprelude.Unit)
-
-	OutboundConnectionStatus_StatusCode = OutboundConnectionStatus.AddMember("StatusCode", OutboundConnectionStatusCode)
-
-	OutboundConnectionStatus_Message = OutboundConnectionStatus.AddMember("Message", _ConnectionStatusMessage)
-
-	OutboundConnection_LocalDomainInfo = OutboundConnection.AddMember("LocalDomainInfo", DomainInformationContainer)
-
-	OutboundConnection_RemoteDomainInfo = OutboundConnection.AddMember("RemoteDomainInfo", DomainInformationContainer)
-
-	OutboundConnection_ConnectionId = OutboundConnection.AddMember("ConnectionId", _ConnectionId)
-
-	OutboundConnection_ConnectionAlias = OutboundConnection.AddMember("ConnectionAlias", _ConnectionAlias)
-
-	OutboundConnection_ConnectionStatus = OutboundConnection.AddMember("ConnectionStatus", OutboundConnectionStatus)
-
-	OutboundConnection_ConnectionMode = OutboundConnection.AddMember("ConnectionMode", ConnectionMode)
-
-	OutboundConnection_ConnectionProperties = OutboundConnection.AddMember("ConnectionProperties", ConnectionProperties)
-
-	_OutboundConnections_member = _OutboundConnections.AddMember("member", OutboundConnection)
-
-	RequirementLevel_REQUIRED = RequirementLevel.AddMember("REQUIRED", smithyprelude.Unit)
-
-	RequirementLevel_OPTIONAL = RequirementLevel.AddMember("OPTIONAL", smithyprelude.Unit)
-
-	RequirementLevel_NONE = RequirementLevel.AddMember("NONE", smithyprelude.Unit)
-
-	PackageConfiguration_LicenseRequirement = PackageConfiguration.AddMember("LicenseRequirement", RequirementLevel)
-
-	PackageConfiguration_LicenseFilepath = PackageConfiguration.AddMember("LicenseFilepath", _LicenseFilepath)
-
-	PackageConfiguration_ConfigurationRequirement = PackageConfiguration.AddMember("ConfigurationRequirement", RequirementLevel)
-
-	PackageConfiguration_RequiresRestartForConfigurationUpdate = PackageConfiguration.AddMember("RequiresRestartForConfigurationUpdate", _Boolean)
-
-	PackageStatus_COPYING = PackageStatus.AddMember("COPYING", smithyprelude.Unit)
-
-	PackageStatus_COPY_FAILED = PackageStatus.AddMember("COPY_FAILED", smithyprelude.Unit)
-
-	PackageStatus_VALIDATING = PackageStatus.AddMember("VALIDATING", smithyprelude.Unit)
-
-	PackageStatus_VALIDATION_FAILED = PackageStatus.AddMember("VALIDATION_FAILED", smithyprelude.Unit)
-
-	PackageStatus_AVAILABLE = PackageStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	PackageStatus_DELETING = PackageStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	PackageStatus_DELETED = PackageStatus.AddMember("DELETED", smithyprelude.Unit)
-
-	PackageStatus_DELETE_FAILED = PackageStatus.AddMember("DELETE_FAILED", smithyprelude.Unit)
-
-	PluginProperties_Name = PluginProperties.AddMember("Name", _PluginName)
-
-	PluginProperties_Description = PluginProperties.AddMember("Description", _PluginDescription)
-
-	PluginProperties_Version = PluginProperties.AddMember("Version", _PluginVersion)
-
-	PluginProperties_ClassName = PluginProperties.AddMember("ClassName", _PluginClassName)
-
-	PluginProperties_UncompressedSizeInBytes = PluginProperties.AddMember("UncompressedSizeInBytes", _UncompressedPluginSizeInBytes)
-
-	_PackageUserList_member = _PackageUserList.AddMember("member", _PackageUser)
-
-	PackageVendingOptions_VendingEnabled = PackageVendingOptions.AddMember("VendingEnabled", _Boolean)
-
-	PackageEncryptionOptions_KmsKeyIdentifier = PackageEncryptionOptions.AddMember("KmsKeyIdentifier", _KmsKeyId)
-
-	PackageEncryptionOptions_EncryptionEnabled = PackageEncryptionOptions.AddMember("EncryptionEnabled", _Boolean)
-
-	PackageDetails_PackageID = PackageDetails.AddMember("PackageID", _PackageID)
-
-	PackageDetails_PackageName = PackageDetails.AddMember("PackageName", _PackageName)
-
-	PackageDetails_PackageType = PackageDetails.AddMember("PackageType", PackageType)
-
-	PackageDetails_PackageDescription = PackageDetails.AddMember("PackageDescription", _PackageDescription)
-
-	PackageDetails_PackageStatus = PackageDetails.AddMember("PackageStatus", PackageStatus)
-
-	PackageDetails_CreatedAt = PackageDetails.AddMember("CreatedAt", _CreatedAt)
-
-	PackageDetails_LastUpdatedAt = PackageDetails.AddMember("LastUpdatedAt", _LastUpdated)
-
-	PackageDetails_AvailablePackageVersion = PackageDetails.AddMember("AvailablePackageVersion", _PackageVersion)
-
-	PackageDetails_ErrorDetails = PackageDetails.AddMember("ErrorDetails", ErrorDetails)
-
-	PackageDetails_EngineVersion = PackageDetails.AddMember("EngineVersion", _EngineVersion)
-
-	PackageDetails_AvailablePluginProperties = PackageDetails.AddMember("AvailablePluginProperties", PluginProperties)
-
-	PackageDetails_AvailablePackageConfiguration = PackageDetails.AddMember("AvailablePackageConfiguration", PackageConfiguration)
-
-	PackageDetails_AllowListedUserList = PackageDetails.AddMember("AllowListedUserList", _PackageUserList)
-
-	PackageDetails_PackageOwner = PackageDetails.AddMember("PackageOwner", _PackageOwner)
-
-	PackageDetails_PackageVendingOptions = PackageDetails.AddMember("PackageVendingOptions", PackageVendingOptions)
-
-	PackageDetails_PackageEncryptionOptions = PackageDetails.AddMember("PackageEncryptionOptions", PackageEncryptionOptions)
-
-	PackageDetailsForAssociation_PackageID = PackageDetailsForAssociation.AddMember("PackageID", _PackageID)
-
-	PackageDetailsForAssociation_PrerequisitePackageIDList = PackageDetailsForAssociation.AddMember("PrerequisitePackageIDList", _PackageIDList)
-
-	PackageDetailsForAssociation_AssociationConfiguration = PackageDetailsForAssociation.AddMember("AssociationConfiguration", PackageAssociationConfiguration)
-
-	_PackageDetailsForAssociationList_member = _PackageDetailsForAssociationList.AddMember("member", PackageDetailsForAssociation)
-
-	_PackageDetailsList_member = _PackageDetailsList.AddMember("member", PackageDetails)
-
-	PackageScopeOperationEnum_ADD = PackageScopeOperationEnum.AddMember("ADD", smithyprelude.Unit)
-
-	PackageScopeOperationEnum_OVERRIDE = PackageScopeOperationEnum.AddMember("OVERRIDE", smithyprelude.Unit)
-
-	PackageScopeOperationEnum_REMOVE = PackageScopeOperationEnum.AddMember("REMOVE", smithyprelude.Unit)
-
-	PackageSource_S3BucketName = PackageSource.AddMember("S3BucketName", _S3BucketName)
-
-	PackageSource_S3Key = PackageSource.AddMember("S3Key", _S3Key)
-
-	PackageVersionHistory_PackageVersion = PackageVersionHistory.AddMember("PackageVersion", _PackageVersion)
-
-	PackageVersionHistory_CommitMessage = PackageVersionHistory.AddMember("CommitMessage", _CommitMessage)
-
-	PackageVersionHistory_CreatedAt = PackageVersionHistory.AddMember("CreatedAt", _CreatedAt)
-
-	PackageVersionHistory_PluginProperties = PackageVersionHistory.AddMember("PluginProperties", PluginProperties)
-
-	PackageVersionHistory_PackageConfiguration = PackageVersionHistory.AddMember("PackageConfiguration", PackageConfiguration)
-
-	_PackageVersionHistoryList_member = _PackageVersionHistoryList.AddMember("member", PackageVersionHistory)
-
-	RecurringCharge_RecurringChargeAmount = RecurringCharge.AddMember("RecurringChargeAmount", _Double)
-
-	RecurringCharge_RecurringChargeFrequency = RecurringCharge.AddMember("RecurringChargeFrequency", _String)
-
-	_RecurringChargeList_member = _RecurringChargeList.AddMember("member", RecurringCharge, &smithytraits.XMLName{Name: "RecurringCharge"})
-
-	ReservedInstancePaymentOption_ALL_UPFRONT = ReservedInstancePaymentOption.AddMember("ALL_UPFRONT", smithyprelude.Unit)
-
-	ReservedInstancePaymentOption_PARTIAL_UPFRONT = ReservedInstancePaymentOption.AddMember("PARTIAL_UPFRONT", smithyprelude.Unit)
-
-	ReservedInstancePaymentOption_NO_UPFRONT = ReservedInstancePaymentOption.AddMember("NO_UPFRONT", smithyprelude.Unit)
-
-	ReservedInstance_ReservationName = ReservedInstance.AddMember("ReservationName", _ReservationToken)
-
-	ReservedInstance_ReservedInstanceId = ReservedInstance.AddMember("ReservedInstanceId", _GUID)
-
-	ReservedInstance_BillingSubscriptionId = ReservedInstance.AddMember("BillingSubscriptionId", _Long)
-
-	ReservedInstance_ReservedInstanceOfferingId = ReservedInstance.AddMember("ReservedInstanceOfferingId", _String)
-
-	ReservedInstance_InstanceType = ReservedInstance.AddMember("InstanceType", OpenSearchPartitionInstanceType)
-
-	ReservedInstance_StartTime = ReservedInstance.AddMember("StartTime", _UpdateTimestamp)
-
-	ReservedInstance_Duration = ReservedInstance.AddMember("Duration", _Integer)
-
-	ReservedInstance_FixedPrice = ReservedInstance.AddMember("FixedPrice", _Double)
-
-	ReservedInstance_UsagePrice = ReservedInstance.AddMember("UsagePrice", _Double)
-
-	ReservedInstance_CurrencyCode = ReservedInstance.AddMember("CurrencyCode", _String)
-
-	ReservedInstance_InstanceCount = ReservedInstance.AddMember("InstanceCount", _Integer)
-
-	ReservedInstance_State = ReservedInstance.AddMember("State", _String)
-
-	ReservedInstance_PaymentOption = ReservedInstance.AddMember("PaymentOption", ReservedInstancePaymentOption)
-
-	ReservedInstance_RecurringCharges = ReservedInstance.AddMember("RecurringCharges", _RecurringChargeList)
-
-	_ReservedInstanceList_member = _ReservedInstanceList.AddMember("member", ReservedInstance)
-
-	ReservedInstanceOffering_ReservedInstanceOfferingId = ReservedInstanceOffering.AddMember("ReservedInstanceOfferingId", _GUID)
-
-	ReservedInstanceOffering_InstanceType = ReservedInstanceOffering.AddMember("InstanceType", OpenSearchPartitionInstanceType)
-
-	ReservedInstanceOffering_Duration = ReservedInstanceOffering.AddMember("Duration", _Integer)
-
-	ReservedInstanceOffering_FixedPrice = ReservedInstanceOffering.AddMember("FixedPrice", _Double)
-
-	ReservedInstanceOffering_UsagePrice = ReservedInstanceOffering.AddMember("UsagePrice", _Double)
-
-	ReservedInstanceOffering_CurrencyCode = ReservedInstanceOffering.AddMember("CurrencyCode", _String)
-
-	ReservedInstanceOffering_PaymentOption = ReservedInstanceOffering.AddMember("PaymentOption", ReservedInstancePaymentOption)
-
-	ReservedInstanceOffering_RecurringCharges = ReservedInstanceOffering.AddMember("RecurringCharges", _RecurringChargeList)
-
-	_ReservedInstanceOfferingList_member = _ReservedInstanceOfferingList.AddMember("member", ReservedInstanceOffering, &smithytraits.XMLName{Name: "ReservedInstanceOffering"})
-
-	ResourceAlreadyExistsException_message = ResourceAlreadyExistsException.AddMember("message", _ErrorMessage)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", _ErrorMessage)
-
-	RollbackServiceSoftwareOptions_CurrentVersion = RollbackServiceSoftwareOptions.AddMember("CurrentVersion", _String)
-
-	RollbackServiceSoftwareOptions_NewVersion = RollbackServiceSoftwareOptions.AddMember("NewVersion", _String)
-
-	RollbackServiceSoftwareOptions_RollbackAvailable = RollbackServiceSoftwareOptions.AddMember("RollbackAvailable", _Boolean)
-
-	RollbackServiceSoftwareOptions_Description = RollbackServiceSoftwareOptions.AddMember("Description", _String)
-
-	ScheduleAt_NOW = ScheduleAt.AddMember("NOW", smithyprelude.Unit)
-
-	ScheduleAt_TIMESTAMP = ScheduleAt.AddMember("TIMESTAMP", smithyprelude.Unit)
-
-	ScheduleAt_OFF_PEAK_WINDOW = ScheduleAt.AddMember("OFF_PEAK_WINDOW", smithyprelude.Unit)
-
-	ScheduledBy_CUSTOMER = ScheduledBy.AddMember("CUSTOMER", smithyprelude.Unit)
-
-	ScheduledBy_SYSTEM = ScheduledBy.AddMember("SYSTEM", smithyprelude.Unit)
-
-	ScheduledAction_Id = ScheduledAction.AddMember("Id", _String)
-
-	ScheduledAction_Type = ScheduledAction.AddMember("Type", ActionType)
-
-	ScheduledAction_Severity = ScheduledAction.AddMember("Severity", ActionSeverity)
-
-	ScheduledAction_ScheduledTime = ScheduledAction.AddMember("ScheduledTime", _Long)
-
-	ScheduledAction_Description = ScheduledAction.AddMember("Description", _String)
-
-	ScheduledAction_ScheduledBy = ScheduledAction.AddMember("ScheduledBy", ScheduledBy)
-
-	ScheduledAction_Status = ScheduledAction.AddMember("Status", ActionStatus)
-
-	ScheduledAction_Mandatory = ScheduledAction.AddMember("Mandatory", _Boolean)
-
-	ScheduledAction_Cancellable = ScheduledAction.AddMember("Cancellable", _Boolean)
-
-	_ScheduledActionsList_member = _ScheduledActionsList.AddMember("member", ScheduledAction)
-
-	ServiceQuotaExceededException_message = ServiceQuotaExceededException.AddMember("message", _ErrorMessage)
-
-	_SlotList_member = _SlotList.AddMember("member", _Long)
-
-	SlotNotAvailableException_SlotSuggestions = SlotNotAvailableException.AddMember("SlotSuggestions", _SlotList)
-
-	SlotNotAvailableException_message = SlotNotAvailableException.AddMember("message", _ErrorMessage)
-
-	ThrottlingException_message = ThrottlingException.AddMember("message", _ErrorMessage)
-
-	UpgradeStatus_IN_PROGRESS = UpgradeStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	UpgradeStatus_SUCCEEDED = UpgradeStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	UpgradeStatus_SUCCEEDED_WITH_ISSUES = UpgradeStatus.AddMember("SUCCEEDED_WITH_ISSUES", smithyprelude.Unit)
-
-	UpgradeStatus_FAILED = UpgradeStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	UpgradeStep_PRE_UPGRADE_CHECK = UpgradeStep.AddMember("PRE_UPGRADE_CHECK", smithyprelude.Unit)
-
-	UpgradeStep_SNAPSHOT = UpgradeStep.AddMember("SNAPSHOT", smithyprelude.Unit)
-
-	UpgradeStep_UPGRADE = UpgradeStep.AddMember("UPGRADE", smithyprelude.Unit)
-
-	UpgradeStepItem_UpgradeStep = UpgradeStepItem.AddMember("UpgradeStep", UpgradeStep)
-
-	UpgradeStepItem_UpgradeStepStatus = UpgradeStepItem.AddMember("UpgradeStepStatus", UpgradeStatus)
-
-	UpgradeStepItem_Issues = UpgradeStepItem.AddMember("Issues", _Issues)
-
-	UpgradeStepItem_ProgressPercent = UpgradeStepItem.AddMember("ProgressPercent", _Double)
-
-	_UpgradeStepsList_member = _UpgradeStepsList.AddMember("member", UpgradeStepItem)
-
-	UpgradeHistory_UpgradeName = UpgradeHistory.AddMember("UpgradeName", _UpgradeName)
-
-	UpgradeHistory_StartTimestamp = UpgradeHistory.AddMember("StartTimestamp", _StartTimestamp)
-
-	UpgradeHistory_UpgradeStatus = UpgradeHistory.AddMember("UpgradeStatus", UpgradeStatus)
-
-	UpgradeHistory_StepsList = UpgradeHistory.AddMember("StepsList", _UpgradeStepsList)
-
-	_UpgradeHistoryList_member = _UpgradeHistoryList.AddMember("member", UpgradeHistory)
-
-	ValidationException_message = ValidationException.AddMember("message", _ErrorMessage)
-
-	VpcEndpointStatus_CREATING = VpcEndpointStatus.AddMember("CREATING", smithyprelude.Unit)
-
-	VpcEndpointStatus_CREATE_FAILED = VpcEndpointStatus.AddMember("CREATE_FAILED", smithyprelude.Unit)
-
-	VpcEndpointStatus_ACTIVE = VpcEndpointStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	VpcEndpointStatus_UPDATING = VpcEndpointStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	VpcEndpointStatus_UPDATE_FAILED = VpcEndpointStatus.AddMember("UPDATE_FAILED", smithyprelude.Unit)
-
-	VpcEndpointStatus_DELETING = VpcEndpointStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	VpcEndpointStatus_DELETE_FAILED = VpcEndpointStatus.AddMember("DELETE_FAILED", smithyprelude.Unit)
-
-	VpcEndpoint_VpcEndpointId = VpcEndpoint.AddMember("VpcEndpointId", _VpcEndpointId)
-
-	VpcEndpoint_VpcEndpointOwner = VpcEndpoint.AddMember("VpcEndpointOwner", _AWSAccount)
-
-	VpcEndpoint_DomainArn = VpcEndpoint.AddMember("DomainArn", _DomainArn)
-
-	VpcEndpoint_VpcOptions = VpcEndpoint.AddMember("VpcOptions", VPCDerivedInfo)
-
-	VpcEndpoint_Status = VpcEndpoint.AddMember("Status", VpcEndpointStatus)
-
-	VpcEndpoint_Endpoint = VpcEndpoint.AddMember("Endpoint", _Endpoint)
-
-	VpcEndpointErrorCode_ENDPOINT_NOT_FOUND = VpcEndpointErrorCode.AddMember("ENDPOINT_NOT_FOUND", smithyprelude.Unit)
-
-	VpcEndpointErrorCode_SERVER_ERROR = VpcEndpointErrorCode.AddMember("SERVER_ERROR", smithyprelude.Unit)
-
-	VpcEndpointError_VpcEndpointId = VpcEndpointError.AddMember("VpcEndpointId", _VpcEndpointId)
-
-	VpcEndpointError_ErrorCode = VpcEndpointError.AddMember("ErrorCode", VpcEndpointErrorCode)
-
-	VpcEndpointError_ErrorMessage = VpcEndpointError.AddMember("ErrorMessage", _String)
-
-	_VpcEndpointErrorList_member = _VpcEndpointErrorList.AddMember("member", VpcEndpointError)
-
-	_VpcEndpointIdList_member = _VpcEndpointIdList.AddMember("member", _VpcEndpointId)
-
-	_VpcEndpoints_member = _VpcEndpoints.AddMember("member", VpcEndpoint)
-
-	VpcEndpointSummary_VpcEndpointId = VpcEndpointSummary.AddMember("VpcEndpointId", _VpcEndpointId)
-
-	VpcEndpointSummary_VpcEndpointOwner = VpcEndpointSummary.AddMember("VpcEndpointOwner", _String)
-
-	VpcEndpointSummary_DomainArn = VpcEndpointSummary.AddMember("DomainArn", _DomainArn)
-
-	VpcEndpointSummary_Status = VpcEndpointSummary.AddMember("Status", VpcEndpointStatus)
-
-	_VpcEndpointSummaryList_member = _VpcEndpointSummaryList.AddMember("member", VpcEndpointSummary)
-
-	VPCOptions_SubnetIds = VPCOptions.AddMember("SubnetIds", _StringList)
-
-	VPCOptions_SecurityGroupIds = VPCOptions.AddMember("SecurityGroupIds", _StringList)
-
-	VPCOptions_EgressEnabled = VPCOptions.AddMember("EgressEnabled", _Boolean)
-
-	WorkspaceConfigurationInput_name = WorkspaceConfigurationInput.AddMember("name", _String)
-
-	WorkspaceConfigurationInput_workspaceType = WorkspaceConfigurationInput.AddMember("workspaceType", _String)
-
-	AcceptInboundConnectionRequest_ConnectionId = AcceptInboundConnectionRequest.AddMember("ConnectionId", _ConnectionId, &smithytraits.HTTPLabel{})
-
-	AcceptInboundConnectionResponse_Connection = AcceptInboundConnectionResponse.AddMember("Connection", InboundConnection)
-
-	AddDataSourceRequest_DomainName = AddDataSourceRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	AddDataSourceRequest_Name = AddDataSourceRequest.AddMember("Name", _DataSourceName)
-
-	AddDataSourceRequest_DataSourceType = AddDataSourceRequest.AddMember("DataSourceType", DataSourceType)
-
-	AddDataSourceRequest_Description = AddDataSourceRequest.AddMember("Description", _DataSourceDescription)
-
-	AddDataSourceResponse_Message = AddDataSourceResponse.AddMember("Message", _String)
-
-	AddDirectQueryDataSourceRequest_DataSourceName = AddDirectQueryDataSourceRequest.AddMember("DataSourceName", _DirectQueryDataSourceName)
-
-	AddDirectQueryDataSourceRequest_DataSourceType = AddDirectQueryDataSourceRequest.AddMember("DataSourceType", DirectQueryDataSourceType)
-
-	AddDirectQueryDataSourceRequest_Description = AddDirectQueryDataSourceRequest.AddMember("Description", _DirectQueryDataSourceDescription)
-
-	AddDirectQueryDataSourceRequest_OpenSearchArns = AddDirectQueryDataSourceRequest.AddMember("OpenSearchArns", _DirectQueryOpenSearchARNList)
-
-	AddDirectQueryDataSourceRequest_DataSourceAccessPolicy = AddDirectQueryDataSourceRequest.AddMember("DataSourceAccessPolicy", _PolicyDocument)
-
-	AddDirectQueryDataSourceRequest_TagList = AddDirectQueryDataSourceRequest.AddMember("TagList", _TagList)
-
-	AddDirectQueryDataSourceResponse_DataSourceArn = AddDirectQueryDataSourceResponse.AddMember("DataSourceArn", _String)
-
-	AddTagsRequest_ARN = AddTagsRequest.AddMember("ARN", _ARN)
-
-	AddTagsRequest_TagList = AddTagsRequest.AddMember("TagList", _TagList)
-
-	AssociatePackageRequest_PackageID = AssociatePackageRequest.AddMember("PackageID", _PackageID, &smithytraits.HTTPLabel{})
-
-	AssociatePackageRequest_DomainName = AssociatePackageRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	AssociatePackageRequest_PrerequisitePackageIDList = AssociatePackageRequest.AddMember("PrerequisitePackageIDList", _PackageIDList)
-
-	AssociatePackageRequest_AssociationConfiguration = AssociatePackageRequest.AddMember("AssociationConfiguration", PackageAssociationConfiguration)
-
-	AssociatePackageResponse_DomainPackageDetails = AssociatePackageResponse.AddMember("DomainPackageDetails", DomainPackageDetails)
-
-	AssociatePackagesRequest_PackageList = AssociatePackagesRequest.AddMember("PackageList", _PackageDetailsForAssociationList)
-
-	AssociatePackagesRequest_DomainName = AssociatePackagesRequest.AddMember("DomainName", _DomainName)
-
-	AssociatePackagesResponse_DomainPackageDetailsList = AssociatePackagesResponse.AddMember("DomainPackageDetailsList", _DomainPackageDetailsList)
-
-	AttachDataSourceRequest_id = AttachDataSourceRequest.AddMember("id", _Id, &smithytraits.HTTPLabel{})
-
-	AttachDataSourceRequest_dataSourceArn = AttachDataSourceRequest.AddMember("dataSourceArn", _ARN)
-
-	AttachDataSourceRequest_workspaceId = AttachDataSourceRequest.AddMember("workspaceId", _String)
-
-	AttachDataSourceRequest_workspaceConfiguration = AttachDataSourceRequest.AddMember("workspaceConfiguration", WorkspaceConfigurationInput)
-
-	AttachDataSourceRequest_clientToken = AttachDataSourceRequest.AddMember("clientToken", _ClientToken)
-
-	AttachDataSourceResponse_attachmentId = AttachDataSourceResponse.AddMember("attachmentId", _String)
-
-	AttachDataSourceResponse_id = AttachDataSourceResponse.AddMember("id", _Id)
-
-	AttachDataSourceResponse_arn = AttachDataSourceResponse.AddMember("arn", _ARN)
-
-	AttachDataSourceResponse_dataSourceArn = AttachDataSourceResponse.AddMember("dataSourceArn", _ARN)
-
-	AttachDataSourceResponse_status = AttachDataSourceResponse.AddMember("status", DataSourceAttachmentStatus)
-
-	AuthorizeVpcEndpointAccessRequest_DomainName = AuthorizeVpcEndpointAccessRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	AuthorizeVpcEndpointAccessRequest_Account = AuthorizeVpcEndpointAccessRequest.AddMember("Account", _AWSAccount)
-
-	AuthorizeVpcEndpointAccessRequest_Service = AuthorizeVpcEndpointAccessRequest.AddMember("Service", AWSServicePrincipal)
-
-	AuthorizeVpcEndpointAccessRequest_ServiceOptions = AuthorizeVpcEndpointAccessRequest.AddMember("ServiceOptions", ServiceOptions)
-
-	AuthorizeVpcEndpointAccessResponse_AuthorizedPrincipal = AuthorizeVpcEndpointAccessResponse.AddMember("AuthorizedPrincipal", AuthorizedPrincipal)
-
-	CancelDomainConfigChangeRequest_DomainName = CancelDomainConfigChangeRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	CancelDomainConfigChangeRequest_DryRun = CancelDomainConfigChangeRequest.AddMember("DryRun", _DryRun)
-
-	CancelDomainConfigChangeResponse_CancelledChangeIds = CancelDomainConfigChangeResponse.AddMember("CancelledChangeIds", _GUIDList)
-
-	CancelDomainConfigChangeResponse_CancelledChangeProperties = CancelDomainConfigChangeResponse.AddMember("CancelledChangeProperties", _CancelledChangePropertyList)
-
-	CancelDomainConfigChangeResponse_DryRun = CancelDomainConfigChangeResponse.AddMember("DryRun", _DryRun)
-
-	CancelServiceSoftwareUpdateRequest_DomainName = CancelServiceSoftwareUpdateRequest.AddMember("DomainName", _DomainName)
-
-	CancelServiceSoftwareUpdateResponse_ServiceSoftwareOptions = CancelServiceSoftwareUpdateResponse.AddMember("ServiceSoftwareOptions", ServiceSoftwareOptions)
-
-	CreateApplicationRequest_clientToken = CreateApplicationRequest.AddMember("clientToken", _ClientToken)
-
-	CreateApplicationRequest_name = CreateApplicationRequest.AddMember("name", _ApplicationName)
-
-	CreateApplicationRequest_dataSources = CreateApplicationRequest.AddMember("dataSources", _DataSources)
-
-	CreateApplicationRequest_iamIdentityCenterOptions = CreateApplicationRequest.AddMember("iamIdentityCenterOptions", IamIdentityCenterOptionsInput)
-
-	CreateApplicationRequest_appConfigs = CreateApplicationRequest.AddMember("appConfigs", _AppConfigs)
-
-	CreateApplicationRequest_tagList = CreateApplicationRequest.AddMember("tagList", _TagList)
-
-	CreateApplicationRequest_kmsKeyArn = CreateApplicationRequest.AddMember("kmsKeyArn", _KmsKeyArn)
-
-	CreateApplicationResponse_id = CreateApplicationResponse.AddMember("id", _Id)
-
-	CreateApplicationResponse_name = CreateApplicationResponse.AddMember("name", _ApplicationName)
-
-	CreateApplicationResponse_arn = CreateApplicationResponse.AddMember("arn", _ARN)
-
-	CreateApplicationResponse_dataSources = CreateApplicationResponse.AddMember("dataSources", _DataSources)
-
-	CreateApplicationResponse_iamIdentityCenterOptions = CreateApplicationResponse.AddMember("iamIdentityCenterOptions", IamIdentityCenterOptions)
-
-	CreateApplicationResponse_appConfigs = CreateApplicationResponse.AddMember("appConfigs", _AppConfigs)
-
-	CreateApplicationResponse_tagList = CreateApplicationResponse.AddMember("tagList", _TagList)
-
-	CreateApplicationResponse_createdAt = CreateApplicationResponse.AddMember("createdAt", _Timestamp)
-
-	CreateApplicationResponse_kmsKeyArn = CreateApplicationResponse.AddMember("kmsKeyArn", _KmsKeyArn)
-
-	CreateDomainRequest_DomainName = CreateDomainRequest.AddMember("DomainName", _DomainName)
-
-	CreateDomainRequest_EngineVersion = CreateDomainRequest.AddMember("EngineVersion", _VersionString)
-
-	CreateDomainRequest_ClusterConfig = CreateDomainRequest.AddMember("ClusterConfig", ClusterConfig)
-
-	CreateDomainRequest_EBSOptions = CreateDomainRequest.AddMember("EBSOptions", EBSOptions)
-
-	CreateDomainRequest_AccessPolicies = CreateDomainRequest.AddMember("AccessPolicies", _PolicyDocument)
-
-	CreateDomainRequest_IPAddressType = CreateDomainRequest.AddMember("IPAddressType", IPAddressType)
-
-	CreateDomainRequest_SnapshotOptions = CreateDomainRequest.AddMember("SnapshotOptions", SnapshotOptions)
-
-	CreateDomainRequest_VPCOptions = CreateDomainRequest.AddMember("VPCOptions", VPCOptions)
-
-	CreateDomainRequest_CognitoOptions = CreateDomainRequest.AddMember("CognitoOptions", CognitoOptions)
-
-	CreateDomainRequest_EncryptionAtRestOptions = CreateDomainRequest.AddMember("EncryptionAtRestOptions", EncryptionAtRestOptions)
-
-	CreateDomainRequest_NodeToNodeEncryptionOptions = CreateDomainRequest.AddMember("NodeToNodeEncryptionOptions", NodeToNodeEncryptionOptions)
-
-	CreateDomainRequest_AdvancedOptions = CreateDomainRequest.AddMember("AdvancedOptions", _AdvancedOptions)
-
-	CreateDomainRequest_LogPublishingOptions = CreateDomainRequest.AddMember("LogPublishingOptions", _LogPublishingOptions)
-
-	CreateDomainRequest_DomainEndpointOptions = CreateDomainRequest.AddMember("DomainEndpointOptions", DomainEndpointOptions)
-
-	CreateDomainRequest_AdvancedSecurityOptions = CreateDomainRequest.AddMember("AdvancedSecurityOptions", AdvancedSecurityOptionsInput)
-
-	CreateDomainRequest_IdentityCenterOptions = CreateDomainRequest.AddMember("IdentityCenterOptions", IdentityCenterOptionsInput)
-
-	CreateDomainRequest_TagList = CreateDomainRequest.AddMember("TagList", _TagList)
-
-	CreateDomainRequest_AutoTuneOptions = CreateDomainRequest.AddMember("AutoTuneOptions", AutoTuneOptionsInput)
-
-	CreateDomainRequest_OffPeakWindowOptions = CreateDomainRequest.AddMember("OffPeakWindowOptions", OffPeakWindowOptions)
-
-	CreateDomainRequest_SoftwareUpdateOptions = CreateDomainRequest.AddMember("SoftwareUpdateOptions", SoftwareUpdateOptions)
-
-	CreateDomainRequest_AIMLOptions = CreateDomainRequest.AddMember("AIMLOptions", AIMLOptionsInput)
-
-	CreateDomainRequest_DeploymentStrategyOptions = CreateDomainRequest.AddMember("DeploymentStrategyOptions", DeploymentStrategyOptions)
-
-	CreateDomainRequest_AutomatedSnapshotPauseOptions = CreateDomainRequest.AddMember("AutomatedSnapshotPauseOptions", AutomatedSnapshotPauseRequestOptions)
-
-	CreateDomainRequest_UseCase = CreateDomainRequest.AddMember("UseCase", DomainUseCase)
-
-	CreateDomainRequest_EngineMode = CreateDomainRequest.AddMember("EngineMode", EngineMode)
-
-	CreateDomainResponse_DomainStatus = CreateDomainResponse.AddMember("DomainStatus", DomainStatus)
-
-	CreateIndexRequest_DomainName = CreateIndexRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	CreateIndexRequest_IndexName = CreateIndexRequest.AddMember("IndexName", _IndexName)
-
-	CreateIndexRequest_IndexSchema = CreateIndexRequest.AddMember("IndexSchema", _IndexSchema)
-
-	CreateIndexResponse_Status = CreateIndexResponse.AddMember("Status", IndexStatus)
-
-	CreateOutboundConnectionRequest_LocalDomainInfo = CreateOutboundConnectionRequest.AddMember("LocalDomainInfo", DomainInformationContainer)
-
-	CreateOutboundConnectionRequest_RemoteDomainInfo = CreateOutboundConnectionRequest.AddMember("RemoteDomainInfo", DomainInformationContainer)
-
-	CreateOutboundConnectionRequest_ConnectionAlias = CreateOutboundConnectionRequest.AddMember("ConnectionAlias", _ConnectionAlias)
-
-	CreateOutboundConnectionRequest_ConnectionMode = CreateOutboundConnectionRequest.AddMember("ConnectionMode", ConnectionMode)
-
-	CreateOutboundConnectionRequest_ConnectionProperties = CreateOutboundConnectionRequest.AddMember("ConnectionProperties", ConnectionProperties)
-
-	CreateOutboundConnectionResponse_LocalDomainInfo = CreateOutboundConnectionResponse.AddMember("LocalDomainInfo", DomainInformationContainer)
-
-	CreateOutboundConnectionResponse_RemoteDomainInfo = CreateOutboundConnectionResponse.AddMember("RemoteDomainInfo", DomainInformationContainer)
-
-	CreateOutboundConnectionResponse_ConnectionAlias = CreateOutboundConnectionResponse.AddMember("ConnectionAlias", _ConnectionAlias)
-
-	CreateOutboundConnectionResponse_ConnectionStatus = CreateOutboundConnectionResponse.AddMember("ConnectionStatus", OutboundConnectionStatus)
-
-	CreateOutboundConnectionResponse_ConnectionId = CreateOutboundConnectionResponse.AddMember("ConnectionId", _ConnectionId)
-
-	CreateOutboundConnectionResponse_ConnectionMode = CreateOutboundConnectionResponse.AddMember("ConnectionMode", ConnectionMode)
-
-	CreateOutboundConnectionResponse_ConnectionProperties = CreateOutboundConnectionResponse.AddMember("ConnectionProperties", ConnectionProperties)
-
-	CreatePackageRequest_PackageName = CreatePackageRequest.AddMember("PackageName", _PackageName)
-
-	CreatePackageRequest_PackageType = CreatePackageRequest.AddMember("PackageType", PackageType)
-
-	CreatePackageRequest_PackageDescription = CreatePackageRequest.AddMember("PackageDescription", _PackageDescription)
-
-	CreatePackageRequest_PackageSource = CreatePackageRequest.AddMember("PackageSource", PackageSource)
-
-	CreatePackageRequest_PackageConfiguration = CreatePackageRequest.AddMember("PackageConfiguration", PackageConfiguration)
-
-	CreatePackageRequest_EngineVersion = CreatePackageRequest.AddMember("EngineVersion", _EngineVersion)
-
-	CreatePackageRequest_PackageVendingOptions = CreatePackageRequest.AddMember("PackageVendingOptions", PackageVendingOptions)
-
-	CreatePackageRequest_PackageEncryptionOptions = CreatePackageRequest.AddMember("PackageEncryptionOptions", PackageEncryptionOptions)
-
-	CreatePackageResponse_PackageDetails = CreatePackageResponse.AddMember("PackageDetails", PackageDetails)
-
-	CreateVpcEndpointRequest_DomainArn = CreateVpcEndpointRequest.AddMember("DomainArn", _DomainArn)
-
-	CreateVpcEndpointRequest_VpcOptions = CreateVpcEndpointRequest.AddMember("VpcOptions", VPCOptions)
-
-	CreateVpcEndpointRequest_ClientToken = CreateVpcEndpointRequest.AddMember("ClientToken", _ClientToken)
-
-	CreateVpcEndpointResponse_VpcEndpoint = CreateVpcEndpointResponse.AddMember("VpcEndpoint", VpcEndpoint)
-
-	DeleteApplicationRequest_id = DeleteApplicationRequest.AddMember("id", _Id, &smithytraits.HTTPLabel{})
-
-	DeleteDataSourceRequest_DomainName = DeleteDataSourceRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	DeleteDataSourceRequest_Name = DeleteDataSourceRequest.AddMember("Name", _DataSourceName, &smithytraits.HTTPLabel{})
-
-	DeleteDataSourceResponse_Message = DeleteDataSourceResponse.AddMember("Message", _String)
-
-	DeleteDirectQueryDataSourceRequest_DataSourceName = DeleteDirectQueryDataSourceRequest.AddMember("DataSourceName", _DirectQueryDataSourceName, &smithytraits.HTTPLabel{})
-
-	DeleteDomainRequest_DomainName = DeleteDomainRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	DeleteDomainResponse_DomainStatus = DeleteDomainResponse.AddMember("DomainStatus", DomainStatus)
-
-	DeleteInboundConnectionRequest_ConnectionId = DeleteInboundConnectionRequest.AddMember("ConnectionId", _ConnectionId, &smithytraits.HTTPLabel{})
-
-	DeleteInboundConnectionResponse_Connection = DeleteInboundConnectionResponse.AddMember("Connection", InboundConnection)
-
-	DeleteIndexRequest_DomainName = DeleteIndexRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	DeleteIndexRequest_IndexName = DeleteIndexRequest.AddMember("IndexName", _IndexName, &smithytraits.HTTPLabel{})
-
-	DeleteIndexResponse_Status = DeleteIndexResponse.AddMember("Status", IndexStatus)
-
-	DeleteOutboundConnectionRequest_ConnectionId = DeleteOutboundConnectionRequest.AddMember("ConnectionId", _ConnectionId, &smithytraits.HTTPLabel{})
-
-	DeleteOutboundConnectionResponse_Connection = DeleteOutboundConnectionResponse.AddMember("Connection", OutboundConnection)
-
-	DeletePackageRequest_PackageID = DeletePackageRequest.AddMember("PackageID", _PackageID, &smithytraits.HTTPLabel{})
-
-	DeletePackageResponse_PackageDetails = DeletePackageResponse.AddMember("PackageDetails", PackageDetails)
-
-	DeleteVpcEndpointRequest_VpcEndpointId = DeleteVpcEndpointRequest.AddMember("VpcEndpointId", _VpcEndpointId, &smithytraits.HTTPLabel{})
-
-	DeleteVpcEndpointResponse_VpcEndpointSummary = DeleteVpcEndpointResponse.AddMember("VpcEndpointSummary", VpcEndpointSummary)
-
-	DeregisterCapabilityRequest_applicationId = DeregisterCapabilityRequest.AddMember("applicationId", _ApplicationId, &smithytraits.HTTPLabel{})
-
-	DeregisterCapabilityRequest_capabilityName = DeregisterCapabilityRequest.AddMember("capabilityName", _CapabilityName, &smithytraits.HTTPLabel{})
-
-	DeregisterCapabilityResponse_status = DeregisterCapabilityResponse.AddMember("status", CapabilityStatus)
-
-	DescribeDataSourceAttachmentRequest_id = DescribeDataSourceAttachmentRequest.AddMember("id", _Id, &smithytraits.HTTPLabel{})
-
-	DescribeDataSourceAttachmentRequest_dataSourceArn = DescribeDataSourceAttachmentRequest.AddMember("dataSourceArn", _ARN)
-
-	DescribeDataSourceAttachmentResponse_attachmentId = DescribeDataSourceAttachmentResponse.AddMember("attachmentId", _String)
-
-	DescribeDataSourceAttachmentResponse_id = DescribeDataSourceAttachmentResponse.AddMember("id", _Id)
-
-	DescribeDataSourceAttachmentResponse_arn = DescribeDataSourceAttachmentResponse.AddMember("arn", _ARN)
-
-	DescribeDataSourceAttachmentResponse_dataSourceArn = DescribeDataSourceAttachmentResponse.AddMember("dataSourceArn", _ARN)
-
-	DescribeDataSourceAttachmentResponse_status = DescribeDataSourceAttachmentResponse.AddMember("status", DataSourceAttachmentStatus)
-
-	DescribeDomainAutoTunesRequest_DomainName = DescribeDomainAutoTunesRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	DescribeDomainAutoTunesRequest_MaxResults = DescribeDomainAutoTunesRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	DescribeDomainAutoTunesRequest_NextToken = DescribeDomainAutoTunesRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	DescribeDomainAutoTunesResponse_AutoTunes = DescribeDomainAutoTunesResponse.AddMember("AutoTunes", _AutoTuneList)
-
-	DescribeDomainAutoTunesResponse_NextToken = DescribeDomainAutoTunesResponse.AddMember("NextToken", _NextToken)
-
-	DescribeDomainChangeProgressRequest_DomainName = DescribeDomainChangeProgressRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	DescribeDomainChangeProgressRequest_ChangeId = DescribeDomainChangeProgressRequest.AddMember("ChangeId", _GUID, &smithytraits.HTTPQuery{Name: "changeid"})
-
-	DescribeDomainChangeProgressResponse_ChangeProgressStatus = DescribeDomainChangeProgressResponse.AddMember("ChangeProgressStatus", ChangeProgressStatusDetails)
-
-	DescribeDomainConfigRequest_DomainName = DescribeDomainConfigRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	DescribeDomainConfigResponse_DomainConfig = DescribeDomainConfigResponse.AddMember("DomainConfig", DomainConfig)
-
-	DescribeDomainHealthRequest_DomainName = DescribeDomainHealthRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	DescribeDomainHealthResponse_DomainState = DescribeDomainHealthResponse.AddMember("DomainState", DomainState)
-
-	DescribeDomainHealthResponse_AvailabilityZoneCount = DescribeDomainHealthResponse.AddMember("AvailabilityZoneCount", _NumberOfAZs)
-
-	DescribeDomainHealthResponse_ActiveAvailabilityZoneCount = DescribeDomainHealthResponse.AddMember("ActiveAvailabilityZoneCount", _NumberOfAZs)
-
-	DescribeDomainHealthResponse_StandByAvailabilityZoneCount = DescribeDomainHealthResponse.AddMember("StandByAvailabilityZoneCount", _NumberOfAZs)
-
-	DescribeDomainHealthResponse_DataNodeCount = DescribeDomainHealthResponse.AddMember("DataNodeCount", _NumberOfNodes)
-
-	DescribeDomainHealthResponse_DedicatedMaster = DescribeDomainHealthResponse.AddMember("DedicatedMaster", _Boolean)
-
-	DescribeDomainHealthResponse_MasterEligibleNodeCount = DescribeDomainHealthResponse.AddMember("MasterEligibleNodeCount", _NumberOfNodes)
-
-	DescribeDomainHealthResponse_WarmNodeCount = DescribeDomainHealthResponse.AddMember("WarmNodeCount", _NumberOfNodes)
-
-	DescribeDomainHealthResponse_MasterNode = DescribeDomainHealthResponse.AddMember("MasterNode", MasterNodeStatus)
-
-	DescribeDomainHealthResponse_ClusterHealth = DescribeDomainHealthResponse.AddMember("ClusterHealth", DomainHealth)
-
-	DescribeDomainHealthResponse_TotalShards = DescribeDomainHealthResponse.AddMember("TotalShards", _NumberOfShards)
-
-	DescribeDomainHealthResponse_TotalUnAssignedShards = DescribeDomainHealthResponse.AddMember("TotalUnAssignedShards", _NumberOfShards)
-
-	DescribeDomainHealthResponse_EnvironmentInformation = DescribeDomainHealthResponse.AddMember("EnvironmentInformation", _EnvironmentInfoList)
-
-	DescribeDomainRequest_DomainName = DescribeDomainRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	DescribeDomainNodesRequest_DomainName = DescribeDomainNodesRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	DescribeDomainNodesResponse_DomainNodesStatusList = DescribeDomainNodesResponse.AddMember("DomainNodesStatusList", _DomainNodesStatusList)
-
-	DescribeDomainResponse_DomainStatus = DescribeDomainResponse.AddMember("DomainStatus", DomainStatus)
-
-	DescribeDomainsRequest_DomainNames = DescribeDomainsRequest.AddMember("DomainNames", _DomainNameList)
-
-	DescribeDomainsResponse_DomainStatusList = DescribeDomainsResponse.AddMember("DomainStatusList", _DomainStatusList)
-
-	DescribeDryRunProgressRequest_DomainName = DescribeDryRunProgressRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	DescribeDryRunProgressRequest_DryRunId = DescribeDryRunProgressRequest.AddMember("DryRunId", _GUID, &smithytraits.HTTPQuery{Name: "dryRunId"})
-
-	DescribeDryRunProgressRequest_LoadDryRunConfig = DescribeDryRunProgressRequest.AddMember("LoadDryRunConfig", _Boolean, &smithytraits.HTTPQuery{Name: "loadDryRunConfig"})
-
-	DescribeDryRunProgressResponse_DryRunProgressStatus = DescribeDryRunProgressResponse.AddMember("DryRunProgressStatus", DryRunProgressStatus)
-
-	DescribeDryRunProgressResponse_DryRunConfig = DescribeDryRunProgressResponse.AddMember("DryRunConfig", DomainStatus)
-
-	DescribeDryRunProgressResponse_DryRunResults = DescribeDryRunProgressResponse.AddMember("DryRunResults", DryRunResults)
-
-	DescribeInboundConnectionsRequest_Filters = DescribeInboundConnectionsRequest.AddMember("Filters", _FilterList)
-
-	DescribeInboundConnectionsRequest_MaxResults = DescribeInboundConnectionsRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeInboundConnectionsRequest_NextToken = DescribeInboundConnectionsRequest.AddMember("NextToken", _NextToken)
-
-	DescribeInboundConnectionsResponse_Connections = DescribeInboundConnectionsResponse.AddMember("Connections", _InboundConnections)
-
-	DescribeInboundConnectionsResponse_NextToken = DescribeInboundConnectionsResponse.AddMember("NextToken", _NextToken)
-
-	DescribeInsightDetailsRequest_Entity = DescribeInsightDetailsRequest.AddMember("Entity", InsightEntity)
-
-	DescribeInsightDetailsRequest_InsightId = DescribeInsightDetailsRequest.AddMember("InsightId", _GUID)
-
-	DescribeInsightDetailsRequest_ShowHtmlContent = DescribeInsightDetailsRequest.AddMember("ShowHtmlContent", _Boolean)
-
-	DescribeInsightDetailsResponse_Fields = DescribeInsightDetailsResponse.AddMember("Fields", _InsightFieldList)
-
-	DescribeInstanceTypeLimitsRequest_DomainName = DescribeInstanceTypeLimitsRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPQuery{Name: "domainName"})
-
-	DescribeInstanceTypeLimitsRequest_InstanceType = DescribeInstanceTypeLimitsRequest.AddMember("InstanceType", OpenSearchPartitionInstanceType, &smithytraits.HTTPLabel{})
-
-	DescribeInstanceTypeLimitsRequest_EngineVersion = DescribeInstanceTypeLimitsRequest.AddMember("EngineVersion", _VersionString, &smithytraits.HTTPLabel{})
-
-	DescribeInstanceTypeLimitsResponse_LimitsByRole = DescribeInstanceTypeLimitsResponse.AddMember("LimitsByRole", _LimitsByRole)
-
-	DescribeOutboundConnectionsRequest_Filters = DescribeOutboundConnectionsRequest.AddMember("Filters", _FilterList)
-
-	DescribeOutboundConnectionsRequest_MaxResults = DescribeOutboundConnectionsRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeOutboundConnectionsRequest_NextToken = DescribeOutboundConnectionsRequest.AddMember("NextToken", _NextToken)
-
-	DescribeOutboundConnectionsResponse_Connections = DescribeOutboundConnectionsResponse.AddMember("Connections", _OutboundConnections)
-
-	DescribeOutboundConnectionsResponse_NextToken = DescribeOutboundConnectionsResponse.AddMember("NextToken", _NextToken)
-
-	DescribePackagesRequest_Filters = DescribePackagesRequest.AddMember("Filters", _DescribePackagesFilterList)
-
-	DescribePackagesRequest_MaxResults = DescribePackagesRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribePackagesRequest_NextToken = DescribePackagesRequest.AddMember("NextToken", _NextToken)
-
-	DescribePackagesResponse_PackageDetailsList = DescribePackagesResponse.AddMember("PackageDetailsList", _PackageDetailsList)
-
-	DescribePackagesResponse_NextToken = DescribePackagesResponse.AddMember("NextToken", _String)
-
-	DescribeReservedInstanceOfferingsRequest_ReservedInstanceOfferingId = DescribeReservedInstanceOfferingsRequest.AddMember("ReservedInstanceOfferingId", _GUID, &smithytraits.HTTPQuery{Name: "offeringId"})
-
-	DescribeReservedInstanceOfferingsRequest_MaxResults = DescribeReservedInstanceOfferingsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	DescribeReservedInstanceOfferingsRequest_NextToken = DescribeReservedInstanceOfferingsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	DescribeReservedInstanceOfferingsResponse_NextToken = DescribeReservedInstanceOfferingsResponse.AddMember("NextToken", _NextToken)
-
-	DescribeReservedInstanceOfferingsResponse_ReservedInstanceOfferings = DescribeReservedInstanceOfferingsResponse.AddMember("ReservedInstanceOfferings", _ReservedInstanceOfferingList)
-
-	DescribeReservedInstancesRequest_ReservedInstanceId = DescribeReservedInstancesRequest.AddMember("ReservedInstanceId", _GUID, &smithytraits.HTTPQuery{Name: "reservationId"})
-
-	DescribeReservedInstancesRequest_MaxResults = DescribeReservedInstancesRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	DescribeReservedInstancesRequest_NextToken = DescribeReservedInstancesRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	DescribeReservedInstancesResponse_NextToken = DescribeReservedInstancesResponse.AddMember("NextToken", _String)
-
-	DescribeReservedInstancesResponse_ReservedInstances = DescribeReservedInstancesResponse.AddMember("ReservedInstances", _ReservedInstanceList)
-
-	DescribeVpcEndpointsRequest_VpcEndpointIds = DescribeVpcEndpointsRequest.AddMember("VpcEndpointIds", _VpcEndpointIdList)
-
-	DescribeVpcEndpointsResponse_VpcEndpoints = DescribeVpcEndpointsResponse.AddMember("VpcEndpoints", _VpcEndpoints)
-
-	DescribeVpcEndpointsResponse_VpcEndpointErrors = DescribeVpcEndpointsResponse.AddMember("VpcEndpointErrors", _VpcEndpointErrorList)
-
-	DetachDataSourceRequest_id = DetachDataSourceRequest.AddMember("id", _Id, &smithytraits.HTTPLabel{})
-
-	DetachDataSourceRequest_dataSourceArn = DetachDataSourceRequest.AddMember("dataSourceArn", _ARN)
-
-	DetachDataSourceResponse_id = DetachDataSourceResponse.AddMember("id", _Id)
-
-	DetachDataSourceResponse_arn = DetachDataSourceResponse.AddMember("arn", _ARN)
-
-	DetachDataSourceResponse_dataSourceArn = DetachDataSourceResponse.AddMember("dataSourceArn", _ARN)
-
-	DissociatePackageRequest_PackageID = DissociatePackageRequest.AddMember("PackageID", _PackageID, &smithytraits.HTTPLabel{})
-
-	DissociatePackageRequest_DomainName = DissociatePackageRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	DissociatePackageResponse_DomainPackageDetails = DissociatePackageResponse.AddMember("DomainPackageDetails", DomainPackageDetails)
-
-	DissociatePackagesRequest_PackageList = DissociatePackagesRequest.AddMember("PackageList", _PackageIDList)
-
-	DissociatePackagesRequest_DomainName = DissociatePackagesRequest.AddMember("DomainName", _DomainName)
-
-	DissociatePackagesResponse_DomainPackageDetailsList = DissociatePackagesResponse.AddMember("DomainPackageDetailsList", _DomainPackageDetailsList)
-
-	GetApplicationRequest_id = GetApplicationRequest.AddMember("id", _Id, &smithytraits.HTTPLabel{})
-
-	GetApplicationResponse_id = GetApplicationResponse.AddMember("id", _Id)
-
-	GetApplicationResponse_arn = GetApplicationResponse.AddMember("arn", _ARN)
-
-	GetApplicationResponse_name = GetApplicationResponse.AddMember("name", _ApplicationName)
-
-	GetApplicationResponse_endpoint = GetApplicationResponse.AddMember("endpoint", _String)
-
-	GetApplicationResponse_status = GetApplicationResponse.AddMember("status", ApplicationStatus)
-
-	GetApplicationResponse_iamIdentityCenterOptions = GetApplicationResponse.AddMember("iamIdentityCenterOptions", IamIdentityCenterOptions)
-
-	GetApplicationResponse_dataSources = GetApplicationResponse.AddMember("dataSources", _DataSources)
-
-	GetApplicationResponse_appConfigs = GetApplicationResponse.AddMember("appConfigs", _AppConfigs)
-
-	GetApplicationResponse_createdAt = GetApplicationResponse.AddMember("createdAt", _Timestamp)
-
-	GetApplicationResponse_lastUpdatedAt = GetApplicationResponse.AddMember("lastUpdatedAt", _Timestamp)
-
-	GetApplicationResponse_kmsKeyArn = GetApplicationResponse.AddMember("kmsKeyArn", _KmsKeyArn)
-
-	GetCapabilityRequest_applicationId = GetCapabilityRequest.AddMember("applicationId", _ApplicationId, &smithytraits.HTTPLabel{})
-
-	GetCapabilityRequest_capabilityName = GetCapabilityRequest.AddMember("capabilityName", _CapabilityName, &smithytraits.HTTPLabel{})
-
-	GetCapabilityResponse_capabilityName = GetCapabilityResponse.AddMember("capabilityName", _CapabilityName)
-
-	GetCapabilityResponse_applicationId = GetCapabilityResponse.AddMember("applicationId", _ApplicationId)
-
-	GetCapabilityResponse_status = GetCapabilityResponse.AddMember("status", CapabilityStatus)
-
-	GetCapabilityResponse_capabilityConfig = GetCapabilityResponse.AddMember("capabilityConfig", CapabilityExtendedResponseConfig)
-
-	GetCapabilityResponse_failures = GetCapabilityResponse.AddMember("failures", _CapabilityFailures)
-
-	GetCompatibleVersionsRequest_DomainName = GetCompatibleVersionsRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPQuery{Name: "domainName"})
-
-	GetCompatibleVersionsResponse_CompatibleVersions = GetCompatibleVersionsResponse.AddMember("CompatibleVersions", _CompatibleVersionsList)
-
-	GetDataSourceRequest_DomainName = GetDataSourceRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	GetDataSourceRequest_Name = GetDataSourceRequest.AddMember("Name", _DataSourceName, &smithytraits.HTTPLabel{})
-
-	GetDataSourceResponse_DataSourceType = GetDataSourceResponse.AddMember("DataSourceType", DataSourceType)
-
-	GetDataSourceResponse_Name = GetDataSourceResponse.AddMember("Name", _DataSourceName)
-
-	GetDataSourceResponse_Description = GetDataSourceResponse.AddMember("Description", _DataSourceDescription)
-
-	GetDataSourceResponse_Status = GetDataSourceResponse.AddMember("Status", DataSourceStatus)
-
-	GetDefaultApplicationSettingResponse_applicationArn = GetDefaultApplicationSettingResponse.AddMember("applicationArn", _ARN)
-
-	GetDirectQueryDataSourceRequest_DataSourceName = GetDirectQueryDataSourceRequest.AddMember("DataSourceName", _DirectQueryDataSourceName, &smithytraits.HTTPLabel{})
-
-	GetDirectQueryDataSourceResponse_DataSourceName = GetDirectQueryDataSourceResponse.AddMember("DataSourceName", _DirectQueryDataSourceName)
-
-	GetDirectQueryDataSourceResponse_DataSourceType = GetDirectQueryDataSourceResponse.AddMember("DataSourceType", DirectQueryDataSourceType)
-
-	GetDirectQueryDataSourceResponse_Description = GetDirectQueryDataSourceResponse.AddMember("Description", _DirectQueryDataSourceDescription)
-
-	GetDirectQueryDataSourceResponse_OpenSearchArns = GetDirectQueryDataSourceResponse.AddMember("OpenSearchArns", _DirectQueryOpenSearchARNList)
-
-	GetDirectQueryDataSourceResponse_DataSourceAccessPolicy = GetDirectQueryDataSourceResponse.AddMember("DataSourceAccessPolicy", _PolicyDocument)
-
-	GetDirectQueryDataSourceResponse_DataSourceArn = GetDirectQueryDataSourceResponse.AddMember("DataSourceArn", _String)
-
-	GetDomainMaintenanceStatusRequest_DomainName = GetDomainMaintenanceStatusRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	GetDomainMaintenanceStatusRequest_MaintenanceId = GetDomainMaintenanceStatusRequest.AddMember("MaintenanceId", _RequestId, &smithytraits.HTTPQuery{Name: "maintenanceId"})
-
-	GetDomainMaintenanceStatusResponse_Status = GetDomainMaintenanceStatusResponse.AddMember("Status", MaintenanceStatus)
-
-	GetDomainMaintenanceStatusResponse_StatusMessage = GetDomainMaintenanceStatusResponse.AddMember("StatusMessage", _MaintenanceStatusMessage)
-
-	GetDomainMaintenanceStatusResponse_NodeId = GetDomainMaintenanceStatusResponse.AddMember("NodeId", _NodeId)
-
-	GetDomainMaintenanceStatusResponse_Action = GetDomainMaintenanceStatusResponse.AddMember("Action", MaintenanceType)
-
-	GetDomainMaintenanceStatusResponse_CreatedAt = GetDomainMaintenanceStatusResponse.AddMember("CreatedAt", _UpdateTimestamp)
-
-	GetDomainMaintenanceStatusResponse_UpdatedAt = GetDomainMaintenanceStatusResponse.AddMember("UpdatedAt", _UpdateTimestamp)
-
-	GetIndexRequest_DomainName = GetIndexRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	GetIndexRequest_IndexName = GetIndexRequest.AddMember("IndexName", _IndexName, &smithytraits.HTTPLabel{})
-
-	GetIndexResponse_IndexSchema = GetIndexResponse.AddMember("IndexSchema", _IndexSchema)
-
-	GetMigrationRequest_migrationId = GetMigrationRequest.AddMember("migrationId", _String, &smithytraits.HTTPLabel{})
-
-	GetMigrationResponse_migrationId = GetMigrationResponse.AddMember("migrationId", _String)
-
-	GetMigrationResponse_status = GetMigrationResponse.AddMember("status", _String)
-
-	GetMigrationResponse_applicationId = GetMigrationResponse.AddMember("applicationId", _ApplicationId)
-
-	GetMigrationResponse_source = GetMigrationResponse.AddMember("source", MigrationSource)
-
-	GetMigrationResponse_exportedCount = GetMigrationResponse.AddMember("exportedCount", _Integer)
-
-	GetMigrationResponse_importedCount = GetMigrationResponse.AddMember("importedCount", _Integer)
-
-	GetMigrationResponse_error = GetMigrationResponse.AddMember("error", MigrationError)
-
-	GetMigrationResponse_createdAt = GetMigrationResponse.AddMember("createdAt", _UpdateTimestamp)
-
-	GetMigrationResponse_updatedAt = GetMigrationResponse.AddMember("updatedAt", _UpdateTimestamp)
-
-	GetPackageVersionHistoryRequest_PackageID = GetPackageVersionHistoryRequest.AddMember("PackageID", _PackageID, &smithytraits.HTTPLabel{})
-
-	GetPackageVersionHistoryRequest_MaxResults = GetPackageVersionHistoryRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetPackageVersionHistoryRequest_NextToken = GetPackageVersionHistoryRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetPackageVersionHistoryResponse_PackageID = GetPackageVersionHistoryResponse.AddMember("PackageID", _PackageID)
-
-	GetPackageVersionHistoryResponse_PackageVersionHistoryList = GetPackageVersionHistoryResponse.AddMember("PackageVersionHistoryList", _PackageVersionHistoryList)
-
-	GetPackageVersionHistoryResponse_NextToken = GetPackageVersionHistoryResponse.AddMember("NextToken", _String)
-
-	GetUpgradeHistoryRequest_DomainName = GetUpgradeHistoryRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	GetUpgradeHistoryRequest_MaxResults = GetUpgradeHistoryRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetUpgradeHistoryRequest_NextToken = GetUpgradeHistoryRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetUpgradeHistoryResponse_UpgradeHistories = GetUpgradeHistoryResponse.AddMember("UpgradeHistories", _UpgradeHistoryList)
-
-	GetUpgradeHistoryResponse_NextToken = GetUpgradeHistoryResponse.AddMember("NextToken", _String)
-
-	GetUpgradeStatusRequest_DomainName = GetUpgradeStatusRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	GetUpgradeStatusResponse_UpgradeStep = GetUpgradeStatusResponse.AddMember("UpgradeStep", UpgradeStep)
-
-	GetUpgradeStatusResponse_StepStatus = GetUpgradeStatusResponse.AddMember("StepStatus", UpgradeStatus)
-
-	GetUpgradeStatusResponse_UpgradeName = GetUpgradeStatusResponse.AddMember("UpgradeName", _UpgradeName)
-
-	InsightFeedbackRequest_Entity = InsightFeedbackRequest.AddMember("Entity", InsightFeedbackEntity)
-
-	InsightFeedbackRequest_InsightId = InsightFeedbackRequest.AddMember("InsightId", _GUID)
-
-	InsightFeedbackRequest_Thumbs = InsightFeedbackRequest.AddMember("Thumbs", InsightFeedbackThumbs)
-
-	InsightFeedbackRequest_FeedbackText = InsightFeedbackRequest.AddMember("FeedbackText", _InsightFeedbackText)
-
-	InsightFeedbackResponse_Status = InsightFeedbackResponse.AddMember("Status", InsightResponseStatus)
-
-	ListApplicationsRequest_nextToken = ListApplicationsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListApplicationsRequest_statuses = ListApplicationsRequest.AddMember("statuses", _ApplicationStatuses, &smithytraits.HTTPQuery{Name: "statuses"})
-
-	ListApplicationsRequest_maxResults = ListApplicationsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListApplicationsResponse_ApplicationSummaries = ListApplicationsResponse.AddMember("ApplicationSummaries", _ApplicationSummaries)
-
-	ListApplicationsResponse_nextToken = ListApplicationsResponse.AddMember("nextToken", _NextToken)
-
-	ListDataSourceAttachmentsRequest_id = ListDataSourceAttachmentsRequest.AddMember("id", _Id, &smithytraits.HTTPLabel{})
-
-	ListDataSourceAttachmentsRequest_nextToken = ListDataSourceAttachmentsRequest.AddMember("nextToken", _String)
-
-	ListDataSourceAttachmentsRequest_maxResults = ListDataSourceAttachmentsRequest.AddMember("maxResults", _Integer)
-
-	ListDataSourceAttachmentsResponse_attachments = ListDataSourceAttachmentsResponse.AddMember("attachments", _DataSourceAttachmentSummaryList)
-
-	ListDataSourceAttachmentsResponse_nextToken = ListDataSourceAttachmentsResponse.AddMember("nextToken", _String)
-
-	ListDataSourcesRequest_DomainName = ListDataSourcesRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	ListDataSourcesResponse_DataSources = ListDataSourcesResponse.AddMember("DataSources", _DataSourceList)
-
-	ListDirectQueryDataSourcesRequest_NextToken = ListDirectQueryDataSourcesRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nexttoken"})
-
-	ListDirectQueryDataSourcesResponse_NextToken = ListDirectQueryDataSourcesResponse.AddMember("NextToken", _NextToken)
-
-	ListDirectQueryDataSourcesResponse_DirectQueryDataSources = ListDirectQueryDataSourcesResponse.AddMember("DirectQueryDataSources", _DirectQueryDataSourceList)
-
-	ListDomainMaintenancesRequest_DomainName = ListDomainMaintenancesRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	ListDomainMaintenancesRequest_Action = ListDomainMaintenancesRequest.AddMember("Action", MaintenanceType, &smithytraits.HTTPQuery{Name: "action"})
-
-	ListDomainMaintenancesRequest_Status = ListDomainMaintenancesRequest.AddMember("Status", MaintenanceStatus, &smithytraits.HTTPQuery{Name: "status"})
-
-	ListDomainMaintenancesRequest_MaxResults = ListDomainMaintenancesRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListDomainMaintenancesRequest_NextToken = ListDomainMaintenancesRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListDomainMaintenancesResponse_DomainMaintenances = ListDomainMaintenancesResponse.AddMember("DomainMaintenances", _DomainMaintenanceList)
-
-	ListDomainMaintenancesResponse_NextToken = ListDomainMaintenancesResponse.AddMember("NextToken", _NextToken)
-
-	ListDomainNamesRequest_EngineType = ListDomainNamesRequest.AddMember("EngineType", EngineType, &smithytraits.HTTPQuery{Name: "engineType"})
-
-	ListDomainNamesResponse_DomainNames = ListDomainNamesResponse.AddMember("DomainNames", _DomainInfoList)
-
-	ListDomainsForPackageRequest_PackageID = ListDomainsForPackageRequest.AddMember("PackageID", _PackageID, &smithytraits.HTTPLabel{})
-
-	ListDomainsForPackageRequest_MaxResults = ListDomainsForPackageRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListDomainsForPackageRequest_NextToken = ListDomainsForPackageRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListDomainsForPackageResponse_DomainPackageDetailsList = ListDomainsForPackageResponse.AddMember("DomainPackageDetailsList", _DomainPackageDetailsList)
-
-	ListDomainsForPackageResponse_NextToken = ListDomainsForPackageResponse.AddMember("NextToken", _String)
-
-	ListInsightsRequest_Entity = ListInsightsRequest.AddMember("Entity", InsightEntity)
-
-	ListInsightsRequest_TimeRange = ListInsightsRequest.AddMember("TimeRange", InsightTimeRange)
-
-	ListInsightsRequest_SortOrder = ListInsightsRequest.AddMember("SortOrder", InsightSortOrder)
-
-	ListInsightsRequest_MaxResults = ListInsightsRequest.AddMember("MaxResults", _InsightPageSize)
-
-	ListInsightsRequest_NextToken = ListInsightsRequest.AddMember("NextToken", _String)
-
-	ListInsightsResponse_Insights = ListInsightsResponse.AddMember("Insights", _InsightList)
-
-	ListInsightsResponse_NextToken = ListInsightsResponse.AddMember("NextToken", _NextToken)
-
-	ListInstanceTypeDetailsRequest_EngineVersion = ListInstanceTypeDetailsRequest.AddMember("EngineVersion", _VersionString, &smithytraits.HTTPLabel{})
-
-	ListInstanceTypeDetailsRequest_DomainName = ListInstanceTypeDetailsRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPQuery{Name: "domainName"})
-
-	ListInstanceTypeDetailsRequest_MaxResults = ListInstanceTypeDetailsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListInstanceTypeDetailsRequest_NextToken = ListInstanceTypeDetailsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListInstanceTypeDetailsRequest_RetrieveAZs = ListInstanceTypeDetailsRequest.AddMember("RetrieveAZs", _Boolean, &smithytraits.HTTPQuery{Name: "retrieveAZs"})
-
-	ListInstanceTypeDetailsRequest_InstanceType = ListInstanceTypeDetailsRequest.AddMember("InstanceType", _InstanceTypeString, &smithytraits.HTTPQuery{Name: "instanceType"})
-
-	ListInstanceTypeDetailsResponse_InstanceTypeDetails = ListInstanceTypeDetailsResponse.AddMember("InstanceTypeDetails", _InstanceTypeDetailsList)
-
-	ListInstanceTypeDetailsResponse_NextToken = ListInstanceTypeDetailsResponse.AddMember("NextToken", _NextToken)
-
-	ListMigrationsRequest_applicationId = ListMigrationsRequest.AddMember("applicationId", _ApplicationId, &smithytraits.HTTPQuery{Name: "applicationId"})
-
-	ListMigrationsRequest_status = ListMigrationsRequest.AddMember("status", _String, &smithytraits.HTTPQuery{Name: "status"})
-
-	ListMigrationsRequest_maxResults = ListMigrationsRequest.AddMember("maxResults", _Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListMigrationsRequest_nextToken = ListMigrationsRequest.AddMember("nextToken", _String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListMigrationsResponse_migrations = ListMigrationsResponse.AddMember("migrations", _MigrationSummaryList)
-
-	ListMigrationsResponse_nextToken = ListMigrationsResponse.AddMember("nextToken", _String)
-
-	ListPackagesForDomainRequest_DomainName = ListPackagesForDomainRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	ListPackagesForDomainRequest_MaxResults = ListPackagesForDomainRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListPackagesForDomainRequest_NextToken = ListPackagesForDomainRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListPackagesForDomainResponse_DomainPackageDetailsList = ListPackagesForDomainResponse.AddMember("DomainPackageDetailsList", _DomainPackageDetailsList)
-
-	ListPackagesForDomainResponse_NextToken = ListPackagesForDomainResponse.AddMember("NextToken", _String)
-
-	ListScheduledActionsRequest_DomainName = ListScheduledActionsRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	ListScheduledActionsRequest_MaxResults = ListScheduledActionsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListScheduledActionsRequest_NextToken = ListScheduledActionsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListScheduledActionsResponse_ScheduledActions = ListScheduledActionsResponse.AddMember("ScheduledActions", _ScheduledActionsList)
-
-	ListScheduledActionsResponse_NextToken = ListScheduledActionsResponse.AddMember("NextToken", _NextToken)
-
-	ListTagsRequest_ARN = ListTagsRequest.AddMember("ARN", _ARN, &smithytraits.HTTPQuery{Name: "arn"})
-
-	ListTagsResponse_TagList = ListTagsResponse.AddMember("TagList", _TagList)
-
-	ListVersionsRequest_MaxResults = ListVersionsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListVersionsRequest_NextToken = ListVersionsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListVersionsResponse_Versions = ListVersionsResponse.AddMember("Versions", _VersionList)
-
-	ListVersionsResponse_NextToken = ListVersionsResponse.AddMember("NextToken", _NextToken)
-
-	ListVpcEndpointAccessRequest_DomainName = ListVpcEndpointAccessRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	ListVpcEndpointAccessRequest_NextToken = ListVpcEndpointAccessRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListVpcEndpointAccessResponse_AuthorizedPrincipalList = ListVpcEndpointAccessResponse.AddMember("AuthorizedPrincipalList", _AuthorizedPrincipalList)
-
-	ListVpcEndpointAccessResponse_NextToken = ListVpcEndpointAccessResponse.AddMember("NextToken", _NextToken)
-
-	ListVpcEndpointsForDomainRequest_DomainName = ListVpcEndpointsForDomainRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	ListVpcEndpointsForDomainRequest_NextToken = ListVpcEndpointsForDomainRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListVpcEndpointsForDomainResponse_VpcEndpointSummaryList = ListVpcEndpointsForDomainResponse.AddMember("VpcEndpointSummaryList", _VpcEndpointSummaryList)
-
-	ListVpcEndpointsForDomainResponse_NextToken = ListVpcEndpointsForDomainResponse.AddMember("NextToken", _NextToken)
-
-	ListVpcEndpointsRequest_NextToken = ListVpcEndpointsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListVpcEndpointsResponse_VpcEndpointSummaryList = ListVpcEndpointsResponse.AddMember("VpcEndpointSummaryList", _VpcEndpointSummaryList)
-
-	ListVpcEndpointsResponse_NextToken = ListVpcEndpointsResponse.AddMember("NextToken", _NextToken)
-
-	PurchaseReservedInstanceOfferingRequest_ReservedInstanceOfferingId = PurchaseReservedInstanceOfferingRequest.AddMember("ReservedInstanceOfferingId", _GUID)
-
-	PurchaseReservedInstanceOfferingRequest_ReservationName = PurchaseReservedInstanceOfferingRequest.AddMember("ReservationName", _ReservationToken)
-
-	PurchaseReservedInstanceOfferingRequest_InstanceCount = PurchaseReservedInstanceOfferingRequest.AddMember("InstanceCount", _InstanceCount)
-
-	PurchaseReservedInstanceOfferingResponse_ReservedInstanceId = PurchaseReservedInstanceOfferingResponse.AddMember("ReservedInstanceId", _GUID)
-
-	PurchaseReservedInstanceOfferingResponse_ReservationName = PurchaseReservedInstanceOfferingResponse.AddMember("ReservationName", _ReservationToken)
-
-	PutDefaultApplicationSettingRequest_applicationArn = PutDefaultApplicationSettingRequest.AddMember("applicationArn", _ARN)
-
-	PutDefaultApplicationSettingRequest_setAsDefault = PutDefaultApplicationSettingRequest.AddMember("setAsDefault", _Boolean)
-
-	PutDefaultApplicationSettingResponse_applicationArn = PutDefaultApplicationSettingResponse.AddMember("applicationArn", _ARN)
-
-	RegisterCapabilityRequest_applicationId = RegisterCapabilityRequest.AddMember("applicationId", _ApplicationId, &smithytraits.HTTPLabel{})
-
-	RegisterCapabilityRequest_capabilityName = RegisterCapabilityRequest.AddMember("capabilityName", _CapabilityName)
-
-	RegisterCapabilityRequest_capabilityConfig = RegisterCapabilityRequest.AddMember("capabilityConfig", CapabilityBaseRequestConfig)
-
-	RegisterCapabilityResponse_capabilityName = RegisterCapabilityResponse.AddMember("capabilityName", _CapabilityName)
-
-	RegisterCapabilityResponse_applicationId = RegisterCapabilityResponse.AddMember("applicationId", _ApplicationId)
-
-	RegisterCapabilityResponse_status = RegisterCapabilityResponse.AddMember("status", CapabilityStatus)
-
-	RegisterCapabilityResponse_capabilityConfig = RegisterCapabilityResponse.AddMember("capabilityConfig", CapabilityBaseResponseConfig)
-
-	RejectInboundConnectionRequest_ConnectionId = RejectInboundConnectionRequest.AddMember("ConnectionId", _ConnectionId, &smithytraits.HTTPLabel{})
-
-	RejectInboundConnectionResponse_Connection = RejectInboundConnectionResponse.AddMember("Connection", InboundConnection)
-
-	RemoveTagsRequest_ARN = RemoveTagsRequest.AddMember("ARN", _ARN)
-
-	RemoveTagsRequest_TagKeys = RemoveTagsRequest.AddMember("TagKeys", _StringList)
-
-	RevokeVpcEndpointAccessRequest_DomainName = RevokeVpcEndpointAccessRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	RevokeVpcEndpointAccessRequest_Account = RevokeVpcEndpointAccessRequest.AddMember("Account", _AWSAccount)
-
-	RevokeVpcEndpointAccessRequest_Service = RevokeVpcEndpointAccessRequest.AddMember("Service", AWSServicePrincipal)
-
-	RevokeVpcEndpointAccessRequest_ServiceOptions = RevokeVpcEndpointAccessRequest.AddMember("ServiceOptions", ServiceOptions)
-
-	RollbackServiceSoftwareUpdateRequest_DomainName = RollbackServiceSoftwareUpdateRequest.AddMember("DomainName", _DomainName)
-
-	RollbackServiceSoftwareUpdateResponse_RollbackServiceSoftwareOptions = RollbackServiceSoftwareUpdateResponse.AddMember("RollbackServiceSoftwareOptions", RollbackServiceSoftwareOptions)
-
-	StartDomainMaintenanceRequest_DomainName = StartDomainMaintenanceRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	StartDomainMaintenanceRequest_Action = StartDomainMaintenanceRequest.AddMember("Action", MaintenanceType)
-
-	StartDomainMaintenanceRequest_NodeId = StartDomainMaintenanceRequest.AddMember("NodeId", _NodeId)
-
-	StartDomainMaintenanceResponse_MaintenanceId = StartDomainMaintenanceResponse.AddMember("MaintenanceId", _RequestId)
-
-	StartMigrationRequest_applicationId = StartMigrationRequest.AddMember("applicationId", _ApplicationId)
-
-	StartMigrationRequest_migrationOptions = StartMigrationRequest.AddMember("migrationOptions", MigrationOptions)
-
-	StartMigrationRequest_clientToken = StartMigrationRequest.AddMember("clientToken", _ClientToken)
-
-	StartMigrationResponse_migrationId = StartMigrationResponse.AddMember("migrationId", _String)
-
-	StartMigrationResponse_status = StartMigrationResponse.AddMember("status", _String)
-
-	StartServiceSoftwareUpdateRequest_DomainName = StartServiceSoftwareUpdateRequest.AddMember("DomainName", _DomainName)
-
-	StartServiceSoftwareUpdateRequest_ScheduleAt = StartServiceSoftwareUpdateRequest.AddMember("ScheduleAt", ScheduleAt)
-
-	StartServiceSoftwareUpdateRequest_DesiredStartTime = StartServiceSoftwareUpdateRequest.AddMember("DesiredStartTime", _Long)
-
-	StartServiceSoftwareUpdateResponse_ServiceSoftwareOptions = StartServiceSoftwareUpdateResponse.AddMember("ServiceSoftwareOptions", ServiceSoftwareOptions)
-
-	UpdateApplicationRequest_id = UpdateApplicationRequest.AddMember("id", _Id, &smithytraits.HTTPLabel{})
-
-	UpdateApplicationRequest_dataSources = UpdateApplicationRequest.AddMember("dataSources", _DataSources)
-
-	UpdateApplicationRequest_appConfigs = UpdateApplicationRequest.AddMember("appConfigs", _AppConfigs)
-
-	UpdateApplicationRequest_iamIdentityCenterOptions = UpdateApplicationRequest.AddMember("iamIdentityCenterOptions", IamIdentityCenterOptionsInput)
-
-	UpdateApplicationResponse_id = UpdateApplicationResponse.AddMember("id", _Id)
-
-	UpdateApplicationResponse_name = UpdateApplicationResponse.AddMember("name", _ApplicationName)
-
-	UpdateApplicationResponse_arn = UpdateApplicationResponse.AddMember("arn", _ARN)
-
-	UpdateApplicationResponse_dataSources = UpdateApplicationResponse.AddMember("dataSources", _DataSources)
-
-	UpdateApplicationResponse_iamIdentityCenterOptions = UpdateApplicationResponse.AddMember("iamIdentityCenterOptions", IamIdentityCenterOptions)
-
-	UpdateApplicationResponse_appConfigs = UpdateApplicationResponse.AddMember("appConfigs", _AppConfigs)
-
-	UpdateApplicationResponse_createdAt = UpdateApplicationResponse.AddMember("createdAt", _Timestamp)
-
-	UpdateApplicationResponse_lastUpdatedAt = UpdateApplicationResponse.AddMember("lastUpdatedAt", _Timestamp)
-
-	UpdateDataSourceRequest_DomainName = UpdateDataSourceRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	UpdateDataSourceRequest_Name = UpdateDataSourceRequest.AddMember("Name", _DataSourceName, &smithytraits.HTTPLabel{})
-
-	UpdateDataSourceRequest_DataSourceType = UpdateDataSourceRequest.AddMember("DataSourceType", DataSourceType)
-
-	UpdateDataSourceRequest_Description = UpdateDataSourceRequest.AddMember("Description", _DataSourceDescription)
-
-	UpdateDataSourceRequest_Status = UpdateDataSourceRequest.AddMember("Status", DataSourceStatus)
-
-	UpdateDataSourceResponse_Message = UpdateDataSourceResponse.AddMember("Message", _String)
-
-	UpdateDirectQueryDataSourceRequest_DataSourceName = UpdateDirectQueryDataSourceRequest.AddMember("DataSourceName", _DirectQueryDataSourceName, &smithytraits.HTTPLabel{})
-
-	UpdateDirectQueryDataSourceRequest_DataSourceType = UpdateDirectQueryDataSourceRequest.AddMember("DataSourceType", DirectQueryDataSourceType)
-
-	UpdateDirectQueryDataSourceRequest_Description = UpdateDirectQueryDataSourceRequest.AddMember("Description", _DirectQueryDataSourceDescription)
-
-	UpdateDirectQueryDataSourceRequest_OpenSearchArns = UpdateDirectQueryDataSourceRequest.AddMember("OpenSearchArns", _DirectQueryOpenSearchARNList)
-
-	UpdateDirectQueryDataSourceRequest_DataSourceAccessPolicy = UpdateDirectQueryDataSourceRequest.AddMember("DataSourceAccessPolicy", _PolicyDocument)
-
-	UpdateDirectQueryDataSourceResponse_DataSourceArn = UpdateDirectQueryDataSourceResponse.AddMember("DataSourceArn", _String)
-
-	UpdateDomainConfigRequest_DomainName = UpdateDomainConfigRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	UpdateDomainConfigRequest_ClusterConfig = UpdateDomainConfigRequest.AddMember("ClusterConfig", ClusterConfig)
-
-	UpdateDomainConfigRequest_EBSOptions = UpdateDomainConfigRequest.AddMember("EBSOptions", EBSOptions)
-
-	UpdateDomainConfigRequest_SnapshotOptions = UpdateDomainConfigRequest.AddMember("SnapshotOptions", SnapshotOptions)
-
-	UpdateDomainConfigRequest_VPCOptions = UpdateDomainConfigRequest.AddMember("VPCOptions", VPCOptions)
-
-	UpdateDomainConfigRequest_CognitoOptions = UpdateDomainConfigRequest.AddMember("CognitoOptions", CognitoOptions)
-
-	UpdateDomainConfigRequest_AdvancedOptions = UpdateDomainConfigRequest.AddMember("AdvancedOptions", _AdvancedOptions)
-
-	UpdateDomainConfigRequest_AccessPolicies = UpdateDomainConfigRequest.AddMember("AccessPolicies", _PolicyDocument)
-
-	UpdateDomainConfigRequest_IPAddressType = UpdateDomainConfigRequest.AddMember("IPAddressType", IPAddressType)
-
-	UpdateDomainConfigRequest_LogPublishingOptions = UpdateDomainConfigRequest.AddMember("LogPublishingOptions", _LogPublishingOptions)
-
-	UpdateDomainConfigRequest_EncryptionAtRestOptions = UpdateDomainConfigRequest.AddMember("EncryptionAtRestOptions", EncryptionAtRestOptions)
-
-	UpdateDomainConfigRequest_DomainEndpointOptions = UpdateDomainConfigRequest.AddMember("DomainEndpointOptions", DomainEndpointOptions)
-
-	UpdateDomainConfigRequest_NodeToNodeEncryptionOptions = UpdateDomainConfigRequest.AddMember("NodeToNodeEncryptionOptions", NodeToNodeEncryptionOptions)
-
-	UpdateDomainConfigRequest_AdvancedSecurityOptions = UpdateDomainConfigRequest.AddMember("AdvancedSecurityOptions", AdvancedSecurityOptionsInput)
-
-	UpdateDomainConfigRequest_IdentityCenterOptions = UpdateDomainConfigRequest.AddMember("IdentityCenterOptions", IdentityCenterOptionsInput)
-
-	UpdateDomainConfigRequest_AutoTuneOptions = UpdateDomainConfigRequest.AddMember("AutoTuneOptions", AutoTuneOptions)
-
-	UpdateDomainConfigRequest_DryRun = UpdateDomainConfigRequest.AddMember("DryRun", _DryRun)
-
-	UpdateDomainConfigRequest_DryRunMode = UpdateDomainConfigRequest.AddMember("DryRunMode", DryRunMode)
-
-	UpdateDomainConfigRequest_OffPeakWindowOptions = UpdateDomainConfigRequest.AddMember("OffPeakWindowOptions", OffPeakWindowOptions)
-
-	UpdateDomainConfigRequest_SoftwareUpdateOptions = UpdateDomainConfigRequest.AddMember("SoftwareUpdateOptions", SoftwareUpdateOptions)
-
-	UpdateDomainConfigRequest_AIMLOptions = UpdateDomainConfigRequest.AddMember("AIMLOptions", AIMLOptionsInput)
-
-	UpdateDomainConfigRequest_DeploymentStrategyOptions = UpdateDomainConfigRequest.AddMember("DeploymentStrategyOptions", DeploymentStrategyOptions)
-
-	UpdateDomainConfigRequest_AutomatedSnapshotPauseOptions = UpdateDomainConfigRequest.AddMember("AutomatedSnapshotPauseOptions", AutomatedSnapshotPauseRequestOptions)
-
-	UpdateDomainConfigRequest_UseCase = UpdateDomainConfigRequest.AddMember("UseCase", DomainUseCase)
-
-	UpdateDomainConfigRequest_EngineMode = UpdateDomainConfigRequest.AddMember("EngineMode", EngineMode)
-
-	UpdateDomainConfigResponse_DomainConfig = UpdateDomainConfigResponse.AddMember("DomainConfig", DomainConfig)
-
-	UpdateDomainConfigResponse_DryRunResults = UpdateDomainConfigResponse.AddMember("DryRunResults", DryRunResults)
-
-	UpdateDomainConfigResponse_DryRunProgressStatus = UpdateDomainConfigResponse.AddMember("DryRunProgressStatus", DryRunProgressStatus)
-
-	UpdateIndexRequest_DomainName = UpdateIndexRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	UpdateIndexRequest_IndexName = UpdateIndexRequest.AddMember("IndexName", _IndexName, &smithytraits.HTTPLabel{})
-
-	UpdateIndexRequest_IndexSchema = UpdateIndexRequest.AddMember("IndexSchema", _IndexSchema)
-
-	UpdateIndexResponse_Status = UpdateIndexResponse.AddMember("Status", IndexStatus)
-
-	UpdatePackageRequest_PackageID = UpdatePackageRequest.AddMember("PackageID", _PackageID)
-
-	UpdatePackageRequest_PackageSource = UpdatePackageRequest.AddMember("PackageSource", PackageSource)
-
-	UpdatePackageRequest_PackageDescription = UpdatePackageRequest.AddMember("PackageDescription", _PackageDescription)
-
-	UpdatePackageRequest_CommitMessage = UpdatePackageRequest.AddMember("CommitMessage", _CommitMessage)
-
-	UpdatePackageRequest_PackageConfiguration = UpdatePackageRequest.AddMember("PackageConfiguration", PackageConfiguration)
-
-	UpdatePackageRequest_PackageEncryptionOptions = UpdatePackageRequest.AddMember("PackageEncryptionOptions", PackageEncryptionOptions)
-
-	UpdatePackageResponse_PackageDetails = UpdatePackageResponse.AddMember("PackageDetails", PackageDetails)
-
-	UpdatePackageScopeRequest_PackageID = UpdatePackageScopeRequest.AddMember("PackageID", _PackageID)
-
-	UpdatePackageScopeRequest_Operation = UpdatePackageScopeRequest.AddMember("Operation", PackageScopeOperationEnum)
-
-	UpdatePackageScopeRequest_PackageUserList = UpdatePackageScopeRequest.AddMember("PackageUserList", _PackageUserList)
-
-	UpdatePackageScopeResponse_PackageID = UpdatePackageScopeResponse.AddMember("PackageID", _PackageID)
-
-	UpdatePackageScopeResponse_Operation = UpdatePackageScopeResponse.AddMember("Operation", PackageScopeOperationEnum)
-
-	UpdatePackageScopeResponse_PackageUserList = UpdatePackageScopeResponse.AddMember("PackageUserList", _PackageUserList)
-
-	UpdateScheduledActionRequest_DomainName = UpdateScheduledActionRequest.AddMember("DomainName", _DomainName, &smithytraits.HTTPLabel{})
-
-	UpdateScheduledActionRequest_ActionID = UpdateScheduledActionRequest.AddMember("ActionID", _String)
-
-	UpdateScheduledActionRequest_ActionType = UpdateScheduledActionRequest.AddMember("ActionType", ActionType)
-
-	UpdateScheduledActionRequest_ScheduleAt = UpdateScheduledActionRequest.AddMember("ScheduleAt", ScheduleAt)
-
-	UpdateScheduledActionRequest_DesiredStartTime = UpdateScheduledActionRequest.AddMember("DesiredStartTime", _Long)
-
-	UpdateScheduledActionResponse_ScheduledAction = UpdateScheduledActionResponse.AddMember("ScheduledAction", ScheduledAction)
-
-	UpdateVpcEndpointRequest_VpcEndpointId = UpdateVpcEndpointRequest.AddMember("VpcEndpointId", _VpcEndpointId)
-
-	UpdateVpcEndpointRequest_VpcOptions = UpdateVpcEndpointRequest.AddMember("VpcOptions", VPCOptions)
-
-	UpdateVpcEndpointResponse_VpcEndpoint = UpdateVpcEndpointResponse.AddMember("VpcEndpoint", VpcEndpoint)
-
-	UpgradeDomainRequest_DomainName = UpgradeDomainRequest.AddMember("DomainName", _DomainName)
-
-	UpgradeDomainRequest_TargetVersion = UpgradeDomainRequest.AddMember("TargetVersion", _VersionString)
-
-	UpgradeDomainRequest_PerformCheckOnly = UpgradeDomainRequest.AddMember("PerformCheckOnly", _Boolean)
-
-	UpgradeDomainRequest_AdvancedOptions = UpgradeDomainRequest.AddMember("AdvancedOptions", _AdvancedOptions)
-
-	UpgradeDomainResponse_UpgradeId = UpgradeDomainResponse.AddMember("UpgradeId", _String)
-
-	UpgradeDomainResponse_DomainName = UpgradeDomainResponse.AddMember("DomainName", _DomainName)
-
-	UpgradeDomainResponse_TargetVersion = UpgradeDomainResponse.AddMember("TargetVersion", _VersionString)
-
-	UpgradeDomainResponse_PerformCheckOnly = UpgradeDomainResponse.AddMember("PerformCheckOnly", _Boolean)
-
-	UpgradeDomainResponse_AdvancedOptions = UpgradeDomainResponse.AddMember("AdvancedOptions", _AdvancedOptions)
-
-	UpgradeDomainResponse_ChangeProgressDetails = UpgradeDomainResponse.AddMember("ChangeProgressDetails", ChangeProgressDetails)
-
+const ns = "com.amazonaws.opensearch"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kd = smithy.ShapeTypeDocument
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eVzN7,
+	eTEaY,
+	etyK6,
+	esXmP,
+	eJ5jq,
+	eTkax,
+	ezeST,
+	epjHU,
+	eO1eA,
+	ejKAw,
+	eqyoT,
+	eX628,
+	elE0Y,
+	e3gdN,
+	etkBq,
+	e9Wwg,
+	eBn6u,
+	e76St,
+	eyGWQ,
+	elpbb,
+	e7MPx,
+	eE6nC,
+	eeuwb,
+	eUVxx,
+	eaace,
+	eNf4N,
+	ecWTi,
+	eoh7M,
+	eLtgN,
+	erHxM,
+	eHqu7,
+	eYKaw,
+	ekMLj,
+	eU0Jn,
+	eDmSE,
+	eI5d5,
+	eXEbF,
+	eYGtr,
+	e1fEG,
+	e9Nxt,
+	egRzR,
+	erXVr,
+	eNzqg,
+	e8JbV,
+	eJLId,
+	eKVGp,
+	eOoUc,
+	eDH2T,
+	eX62w,
+	ej0bq,
+	ewrog,
+	est7T,
+	ewuIv,
+	enA5b,
+	e6YBE,
+	eE7NK,
+	ed0nE,
+	ex9A6,
+	eoMBG,
+	e5dSC,
+	eNWTb,
+	ehCKr,
+	ezmnj,
+	er4nm,
+	eK5fV,
+	eVEeX,
+	eDtnt,
+	e4ttL,
+	eOc0L,
+	evyQH,
+	eIShf,
+	eCsyE,
+	eqTLT,
+	emfII,
+	esrNJ,
+	e7EH7,
+	efp2l,
+	eJBMc,
+	eqKL1,
+	elIXH,
+	eo2Iu,
+	ehN5r,
+	eCkzq,
+	eBNHD,
+	eYDcW,
+	ejky5,
+	ehmpS,
+	e2tM2,
+	eCmbF,
+	ex9at,
+	eGIAI,
+	eKp9G,
+	evd3H,
+	eFwM0,
+	eqTwr,
+	eUdHv,
+	eFYy8,
+	eBW0C,
+	eNMzF,
+	e7wro,
+	emJVB,
+	eGSfx,
+	e0GnD,
+	eezyK,
+	eSAWj,
+	e6j6D,
+	e730Z,
+	eNlNC,
+	e11gh,
+	ekpVu,
+	emEct,
+	esYVL,
+	ePpN7, eSB6V,
+	erhKV, eeVOu,
+	eNiGO, ewfQi, eey0X,
+	eCKAe, exNxa, ehWNe, eTqur,
+	e9LU2, eI2SS, eg6kR, eX4uO, egYvv, ev5KE, eWaVL,
+	ei7lp, eCnTA, emfmI, eCEje,
+	eCl69, ehQ2f, eUp5K,
+	ewK7h, ed9Rv,
+	e6lIv, e80OX, e1oUa,
+	ecUKK, erGdz, ebdLz,
+	ec5wf, eIS4I, e297v, eKUfI, eDasc, ek6IO, eI35S, exisc,
+	emT5O, ecPSt, ejDp8, eakY9, e1Viy, eBC9I, eIb6Y, epPso,
+	eiqMN, eGOmi, e1T8z,
+	es4NW,
+	eRzW5, eC1ov, e4kXB, ege07,
+	enLgO, ePzty, e8TYu, eGxHo,
+	eA34w, enqUw, eQ9rE,
+	euR8Z,
+	er6pR, eVxnu, esIZx,
+	ePOvK, einQ7,
+	efM0K, eMHBl, eJQPK,
+	elnQV,
+	eDU8A,
+	evCPf,
+	eU6g2, ecD6s, eyKzt, ecHWa, e69as, ejjsi,
+	eUw1V, eMaao,
+	eJx5Y, evvTW,
+	ennph, emBeH, eFbom, emmhK, e8IDx, edPOc, eatoc, eu2bt,
+	ev8pW,
+	eGz2N, eVNKD, eLPAZ, eAzgs,
+	eVGjc, e7gTW,
+	eHLOP, eif2C, eAGH0, egMuF, eJTpD,
+	efbFz, eQGSn, ehuLR,
+	etkjJ, eXpmd, epfRY, ed8gb,
+	egVxB, e6Mdw, eSyR9,
+	ey0DH,
+	exd8u, e6jez, eal4B,
+	eFOO7, em2Kw,
+	evwL6, eIf5q,
+	eUmVW, eRsxz, eFt0y, e1rUd,
+	eF8fK, egYix,
+	eKyz3, eobvb, eDBKz, eNF4T, eBBnK,
+	eT8xo, e7esX, e0ZHK, eTgNd,
+	eyq4j, eXzd4, ea1vB, eXrl9,
+	e2mZk, eHIgr, erAgW,
+	ewtBj, ewrYH, edCKr, eLcX7, eVldG, epDhY, eO9kC, erpIe, epMeN, eTa9i,
+	eTUeY, ekFXN, elGGy, e4yOU, eOVgJ, eml1e, eWfx7,
+	exC3z, eDGAm,
+	e9WlG,
+	eALih, eicOo, ezrV0, e0AGM, ezT1a, eLrWr, e8PEG,
+	esHIh, eQfuX,
+	efiTh, eIK6h,
+	eYXbp,
+	es5ok, e6v3d, epTdF, ePJUc,
+	ei1Om, ej8pR,
+	eimjX,
+	e5ViY, eM1jO,
+	eQ92R,
+	e92Hq, erX8J, etLja, eXNad,
+	eltST, eEF1N,
+	eukmj, ezu0j,
+	ejtU8, e6Epm,
+	ebXHS, el2N2,
+	ect6i, eMX6g, eyQ9V,
+	eRZvI,
+	et5eK, emC9N,
+	eqysc, eQZGA,
+	eVBIA,
+	e4D0A, ezZfM, exlh7, eB1xT, eBEdg, eQGu6, eClpm, eTNdF,
+	eRqrB, eS8Qu,
+	eXT7b, eKsKj, ecv7l,
+	e3Qj1, ecTxO, eqkHa,
+	eqf5j, e9yYj, e3TOm, ed5BU, eS7r4, emJ0P, eugfq, ewTRe,
+	ef0J8, eUTVK, eHHg7, e1Cg1, eDxKr, eslIJ, euShs,
+	enn2V, etJvR, emvvX, eWBA6, engbW,
+	eao4E, eUWLu,
+	eho4u,
+	eLcLk,
+	eMGH5, eOzB8, eOenR, eKgN5, eA058, eccyo, ePKcI, ek7rN, esgZE, ehIbm, eiPNy, eUHP7, erlE3, e7yN9,
+	eMQq9,
+	eIntx, ePpjd,
+	equwQ, eX2qv, evFkW,
+	eNhoC, eoHhb, ejQ7O,
+	eJPFy, ejUeT, e70pS, e8q7d,
+	elQqC, eDL16,
+	eitGn,
+	emHnQ, et4bQ, enaIK, e5AY7, eUfpc, e4e1Q, eucI2, eIL4P, eQdtw, e6RBA, e05Zo, eiN2q, eCBuX, eFTui,
+	eYRZC, e1fLi, e2AyD,
+	eqNf5, eit4o, eKgLO, eN5uU, e8cRS,
+	eJ8ay, ewMLB, e2skQ,
+	eRI6P, eFV0O,
+	e7Z22,
+	eg4mp, eOENo, eIa0p,
+	eN4ly, eYZvh,
+	ewZsx, efwPD, eUmB1,
+	ef3oJ, eM1Di, eietU, ef4ne, e1nNV, estpb, eFxky, eF4MH, eOPXK,
+	erXRE, eXdI4,
+	ewRdR,
+	eNIDC,
+	ejwQK, eFA9z, esfBr,
+	eLmdM, eCQG2, eIFqz,
+	e0T3Y,
+	e03K6,
+	eE975, etKji,
+	ebw5y, ehhgI, eA8xG,
+	evLoz, eZ95W,
+	eM6WD, e5J9s, eAjYA, eLiHQ,
+	eLh3I, eo1ur, eSIjx,
+	eVaEN, eXRcm, eawhV, eY4ml,
+	eygKN, emBwz, enJtT, e9fB3,
+	e41sg, eyOnQ, e6cEM, eRVT4,
+	eJ0Jg, e33U4,
+	e3HPs,
+	eG9RC, eU0Zy, eRHpu, eyuuR, enKRH,
+	enjRf, eh2As,
+	eQuNw,
+	eqqth, edTCI,
+	en9tU, ejmib, e2LkV,
+	e1nGy, elJ36,
+	eVgEv, eCY85,
+	e80yL,
+	ePj2I, esA7M, ewkb7, eThcw, eGYJ4, eopBW,
+	ewRdr, ecQhs, eJYej,
+	eI5AL, ehBqv,
+	eOapk, e8Kmj, e8msO,
+	e6xqy, ewWeE,
+	er1bg, eQBiD, eMGKr,
+	ej0hn,
+	eJN5q, eQLZ1, emENa,
+	eLvZ3, eTtqh,
+	efbXT, eIqoL, elbmn, eKkmF, ejEbo, eBHRp, ezNWN,
+	eXfSw,
+	ewLDm, e814A,
+	eaKgY,
+	ewIYb,
+	eDnhm,
+	eOgAK, eocDz,
+	eQXFQ,
+	e8hzq,
+	eXSl0, eiFOT,
+	eVF5j, ef06D, eifiY, eb6WM,
+	eY3Ft, eXCiT, e8Dvd,
+	eQ3Zi, eGDZ8, eBvW4, eDSjN, eHm3D, eKT9w, ee874,
+	eIwIi,
+	e2atc, e6HiB,
+	ekx1J,
+	ehZYs,
+	eKhof, e1AKK, e41CZ, eSs2K,
+	etVCA, eUefy,
+	e2VXT, ee50D,
+	eJwxq,
+	esnr1, efcNq, eQTEM, ebd73, eU2fd,
+	eZCP2, e73Q5,
+	e9GLv, e6DDe, eMvZu,
+	evZUR, eKYqd,
+	e6NtM,
+	ep1wP, e2GxF, eqZyX, exiHP, eSfvm, ePz6R, eZDho, eUzoX, e7VBa, ehSzq, eudge, eAFCl, eydzX, enWsd, eYmju, ei6N5, eDFjg, eu3V1, eTnB9, eudyK, eNKvq, e0UcQ, eRsH0, e9TdK, e9rnM, eg69I, edrmY,
+	emX54, eC4U5, eESra, eC7Nj, eQXC5, eiSar,
+	eZKSN, eorDo, eafMb,
+	eaO9P, eyOR4, eUx2W, eRkOQ, eAX3n,
+	e3z67,
+	eDGBW, eLHck, eRW3r,
+	eRCnz, eJLVd,
+	eaqEb, eOqK4,
+	eEPMi, efnIU, esTFW, ehGc7, eFDnG, eRc1G, eyjfd, eQ1gH, e21u3,
+	esueX, evjEN,
+	evlIr,
+	esKmj,
+	e8MSJ, enB5v,
+	esuZr, eHo1o, ewpzA, ezzcp, e8Cpq, edmYE, eOf7d, e7mGL, eLicB,
+	eYvHE, es3pg,
+	eK6C3, eMIy0, elV3r, e1gLC, erMqh, eCbj0, e5HJS, eZath, eXMd6, eHFPz, ebZhR, eICe2,
+	ePoMG, etWIB,
+	egaw3, egVA8, e0WSW, eXJFS, e4ceg, e5uvr,
+	ePdfb, egPyi, eewkd, eFdaI, eLzZn, eIien, ejZCM, egshA,
+	ebxRH, etwmD, edKNk, e3RpI,
+	e1DPe, eyoxH, eDnvY, e0jZj, eQZEq, eq4Ye, egXtZ, epG4u, evHQG, eUlit, ezMFq, eRuzf, e0ldA, ebbmY, esh5X, eJqww, eLDZc, eew8x, eF0hU, e9xge, eMNvy, eRvsz, ecoC5, eLyua, e3hd4, eBkGU, emuDl, edAcE, e4vQb, eluBf, ezTZt, eLOJu, elcya, e5FSM, eJ2oa, enh3t, eoVm7, eB9d7, emdWX, egPrZ,
+	erTN4, e7juY,
+	e9MA8, eKVso, eeq0P, emGm9, eo7Nf,
+	ey7ad,
+	er4yL,
+	eb5rk, eGwQv, eQ8hy,
+	epntU, eDmE2, eWdxF, eGdFj, erBeJ, eo8Nj, e5ipY,
+	eI5bt, eyfEP, eiGDu,
+	e1XJ7, eYDAu, epv58,
+	e4emy,
+	eUsiW, eZxti, eNa0L, e0b8h, eXjtp, e80ib,
+	euZkI, eCp4F, elbYf,
+	eOSaK, esPBk, eVh60, eFRd3,
+	eS8MK, enO6q, eO5R0,
+	earUL, eNX7p, ewC8d,
+	efruU,
+	e48XQ, eLsbJ, e7sXG,
+	eALnw, eczzC, ehaVn,
+	eHMcp, eEWtO, eiFAi,
+	e52ON, eFT0g, egdqb,
+	e5lJn,
+	eg82g, eM2oX,
+	ezOkL, euyH4,
+	e3WN5, eYm6v, ez1Up,
+	euPT3,
+	eCaIG,
+	eYVsB, eQDEH, eFlOY, eICKC,
+	eq2Rq, eioYp, eezw1,
+	eWXeG, eYLE4,
+	eP1wE,
+	ecsjt, eDQqz,
+	egJfa,
+	eifsc, etpTH, eUWsC, e41mV,
+	e2uJo, etSuL, eaiSF, etEwU,
+	eiqEE,
+	e8Fn8,
+	eJbjj, edS6p, e6sAB, eJsyk, eyRbJ,
+	e0RnS, eSlIm, e00Su, e3HIe,
+	etlYD,
+	eso2G,
+	eePbR,
+	et5FI, e8NAP, ePXGF, eeAmT, em2ey, egxkP, eCt85, ePxoY,
+	e4y5o, e2h0a, eiJVE, eDZ5n, eL7bv, e8Hkw,
+	e1aZl, ei81l, e3CyQ,
+	eBXzg,
+	ekdoH,
+	eGHX5, eUg6U, eMzVE, e47g7, eYl7B, e0Pys,
+	eoGmo, eA9h3,
+	eNJvA, eiE7K, eh7CN,
+	ettZr, emOSZ, e86Fz, e32X4, ehv2P, eLZp1, eg279, eCVwt, eMk7y,
+	ev9iN,
+	e2LEP,
+	e3VvC, eWAKz, ejfAS, eZ7BT,
+	eaUnB,
+	ed6ng,
+	eZRgS, eAqz3, e5f8M,
+	eJ9lo, ebvBa, eP5Zx,
+	eZhqQ, e9Abf, e5dvM, e7HK1, eQdSe, eRFdy,
+	ec8fP, ePP9f,
+	eHFDM,
+	etmjA, eUaqw, eHNcX, eRHnJ, eP4EJ, eCxK4, eCAFW, eGVDV, e1bZr, eIFSr, eZIFb, eQYlh, eExlK, eZBT6, e3dXg, ex33b,
+	euf87,
+	eQmtv,
+	eAcEe, ewS0r, eIYOz, efV5z,
+	eyvwi, ew4vZ,
+	ewYgG, eYJGO, e8mFh, eYbea, ebFsf, ewZPq, eAP1t, eGwjK, ertjA,
+	ex1u5, eZAG5,
+	eyYn1, ejg0n, eT5ho, eSL6E, eYYV8, exsvp, eeHTm, ekKFB,
+	edJ5F,
+	e3fjh,
+	eqXJc,
+	eEu1f,
+	eBBgT, e4mAV, e49aJ, eRL9I,
+	ej6jf,
+	eLg8g, ebCfz, e41NS, eDS7M, eyDmY, eOucH, ei69i,
+	em0Yk, eNOR5,
+	ebORB,
+	egjtp, eeeeV, er14Y, e7Ytm,
+	eCDyl, egkOE,
+	eBvsg, eaJtB, eCZAj, ebhM2, eAtwF, e3MBJ, e8NfE, egwON, eAwUW, eOiSB, eZDAS, eRmnW, ebwpm, euZj1, eV0S6, eAJPM, ev27E,
+	eF3yc,
+	ezgtR,
+	em9qb, eESnl, e1wKL,
+	eNuJB, eVg5S,
+	eDdn5, eSOi1, eENnE, eSydi, eAdZF, ejGvd, efQKS,
+	e2LC7, e2Vvw,
+	eyaa9, eumgA, eZ2bh, ecN2x, eMP3I, ekGqO, ejJyv, ePAvS,
+	e7zCg, e73yj, e3i85,
+	eLUzf, ezEJa, ePWIF, evlfK, e1bJj, esoj6, eCELQ, eXZHe, ejT5l,
+	eXTW8, eDueX, eT1B9,
+	eCipt, emese, eBghI,
+	eDTyd,
+	eFjwt, e1XfA, e0TPi,
+	eCdzK, er9VZ,
+	e4hXe,
+	eY7gO, eW2mG, eVFvx,
+	eP9mI, eB6vF, eo3vp, eI0bV,
+	eeycu, eLwdX,
+	eB9ZH, eT3oI, ex1O3,
+	eyog5, eO77e,
+	eptDU,
+	ed0q5, ejAxQ, eIQAC, ejbbN, e5QWW,
+	eTQvw, euIs4, etyLc,
+	eApcv, egbXD, eBgTw,
+	e7vIh, eaI5u, erxEk, errXb,
+	eVARh, ebqX0, e71qm,
+	eryLN, e1vpf, ebDBB,
+	eERT7,
+	eGHB1, eMXie, euTRm,
+	ebwJg, eJ561,
+	eIC7W,
+	edb1U, eTHuS,
+	eNTtm, eIN7h, eHE7F, ecdzp, eWv68, eRKHt, ePum2, eHjPe, ewwkK,
+	eiNli, ecX0j,
+	epyjj,
+	eaffA,
+	epZMC,
+	eWH49, elXjA,
+	ekE7r, ejrKw,
+	eauym, eqANR,
+	eBWs9, evKFH, eAmOo,
+	eGGLn, eXK0a, e6DB2,
+	ey0dF,
+	eWDZN, ei4jU,
+	eMTjQ,
+	eQAT3, evZmI, eIx3u, e3Oc6, excOt, eZRQl,
+	eLYm0, e5Xmk, e7sxU, enxhc, eSL3r, eU2an,
+	eNK68, eJW5j, ehj9c,
+	eNyb9,
+	eKbe2,
+	eMZ75,
+	eAwD6,
+	eeC8n, ejZ9s,
+	eDLBp,
+	ewyBx, e83w6, erMM8, e3aiy,
+	e2na6, eMg21, eITwd,
+	eGxy4,
+	e8DIu, eEnRW,
+	ebDYc, eAHMU, e19lH,
+	eUNlZ, ecHiY, eMUS1,
+	eCH8i, ed4hn, eDdKr,
+	eRHSF, e20xl, efveH, e4XiC, e8MiG,
+	ehAv0,
+	e6wQC, eK0qa, eO4fa, eiBN0, epfWq, eQ2c1,
+	esQhB,
+	eD7XY, eosai, exBTs, ejpBP,
+	enrDq, ehq7t, exg2v,
+	e3zOj, eBR32, e8yXm, etFYt,
+	eM1aV,
+	eXYwW,
+	eJJJN,
+	etVjU,
+	esecV, ej2Xj,
+	eRxfG, ewjjS, eV9Sh,
+	eiuPQ, ed17W, e0e5g, e4Tkq, eGgeo,
+	epydz, et6Ga,
+	e3qgg, eHerO, eLBTP, eG8G8, eZz5X, ed7x5, eV3xC, eEWnz, ePbVg, eVnLP,
+	e649V, eLWAI,
+	eACt1, es0oL, eXaHo, eMRLs, eqalZ,
+	ej4OG,
+	eO1NK, eWsmc, ebOLt, euH6x, ex6nF,
+	epBAi, eTYJE,
+	e4i1W, eSbFl, exK7l, elLhf, eD4Le, ec8Tw, ezV7R, eEgcC,
+	eXLD0, eEPS5, eSTPJ,
+	etLhg, eAZUM,
+	euxAZ, e12tP, eNXrF,
+	eEW8R,
+	eccGt, eNk2O, e7x70, e93pS,
+	ecHY2,
+	eKaLY, ex0ra, e9Lhr,
+	eF2EX, enjgZ,
+	ebLFE, ezDn6,
+	eB8Gf, e8wHR, eSvfo, ez3yc,
+	eXIbC, eBRvc,
+	e8bnt, e5Fsp, eOPnx,
+	eDWgb, eYCNF, eJppk, ecjbg, eKY2O,
+	e5PaG,
+	e0pMO,
+	eH4t4,
+	e6FGt,
+	eq3NL, eVNN4,
+	eF84A, e3jGf, eSHzt,
+	ekaKr, esZFM, eHON3,
+	etQGO, eaItr, ev11K, exKHR, enHKQ, e0uOz, eKGfF, eoe1A, eiLM7, eDrq7, epz2m, eP1Xb, eXxHX, eTk3t, ecAF5, e475m, efajZ, e8GlZ, eVl6z, eoub5, e710g, ez8GX, eDBSL, eoRyE, eDJuH, e67WS, e2jWN, elzMY, e54Kh, eBESd, ezfrX, ew6ds, exWOV, eL5Gb, ejzxG, eqYdb, e1njW, e1kPf, eHR99, eeNif, es1Jt, ehSAV, eCcBa, easEm, eJx0U, euVi3, eHbmo, eSOiW, etxZq, eOd8S, e6PyY, epqLS, eJ4y1, el0l5, e4W0z, ecUpX, eh3Im, edJkP, eujx6, eM68F, e0lgV, eVLgd, eY2u5, eqDYk, e2ZCQ, eynWN, e1XK9, ehTUN, eIrIW, eb4BX, eyuRS, eKLfS, eaf0v, ekAlt, elK7s, eTptV, eyXnS, ereWm, ezvRu, eS5Cx, eFbq9, ew994, e15Hx, e47f5, e9GKq, eOzhE, enQd8, eyACM, eJrKu, eWsKy, ennwq, e3veN, eQhHG, e4FVB, e6Wpd, eEgMU, espcO, ePyue, e7qCj, etpQh, ejitI, e3adQ, eq6Pg, egVkQ,
+	emj9I, eiCiO, ewjf4, eSCoi,
+	eUaBo, eu3eO, eVjm7, ej0W4,
+	eYQ2c, ewzmE, evqFg, eyfN1, ePtlF, ed4gp,
+	eR4Yp, eieLu, ezbGI, eiQv1, euffr, eti1A, e7Ftj, eHV7f,
+	eXfSx, e0HnY,
+	eCa9V, e2l4v, eQUoV,
+	eARJd, eMHqY, e6hWg, ea92t, eLdSf, e8JvF, eajyG, ep7eH, eojNp, e3Wsv, eoKTV,
+	ehmeQ, e23I4, eB76k, eOMwM, evIRO,
+	eDYTt,
+	eqAyG, ehNgB,
+	eW4HS, e8tEj, eIZQQ, eTTmH, eTFkC,
+	eGIjz,
+	ez0Wh, eWdx0, e8FOF, ewYii, eozw2, eZ7kE, eQteT, eLdq6, eFqJD, ejj18, evVYu, eGqqz, elyz6, epKX0, esTDj, e3q9g, eoAW7,
+	eRsoa, elQ3g, eiRTt, exJRl,
+	e8iHf, eIOU6,
+	e5VVL, eG7Jx,
+	eLAif, eOzBd, eqbmB,
+	eERfe,
+	ecGns, egQjh,
+	ejV4I,
+	erd3K,
+	e4E8P, e6wda, eUmzl, esf1X,
+	eznrp, eP4EA, eo7kR,
+	e49SE, eYA7c, eZOXJ, e09BV, eqww3, ejMvs, e9ND5, e9MWp, eNpJV,
+	e8lNG, ezUaa, eGtWC, eGz8B, eOPVN,
+	eB9zf,
+	eyh9D, eqtVW,
+	ebkWj, eZ6hA,
+	eetJC,
+	eR2Rr, evcQb, egdBQ, emYMM, eF1BC, eGXPf,
+	erJDz, eQqK1,
+	ek0cx,
+	e7GJU, enk3Z, evUki, e07Os, e9d2p,
+	eu8JK,
+	enTwH,
+	eEFoJ,
+	eA4Cf, eem8l, efVQV, eMT8v, eOJdi, enJRt,
+	eH19W,
+	eYAeA,
+	etfxZ, eDod0, eM2rN,
+	eoQaM, eQEE6, eqOsM,
+	e9s3T, eBeog, eSFan,
+	eM3Ep, eSZLQ, eEj63,
+	e8i1e, ei6Jy,
+	eyVIJ,
+	esvEb,
+	eyP7y, e14nb,
+	e2Ag1, e3N4A, ed98Z, eJt6E, enr84,
+	euJ18, e8thq,
+	ea60s, ectHG, eWinO,
+	enHC0, evdoi, eXMQh, eeOtu, eAqpj, eYEYD, eN0Y9, eFkAW, eeEtA,
+	efAQW,
+	eq0Uy,
+	egzWT, e9nqv, eygCy, eq8M0,
+	ejJS3,
+	ex8iK, eiv0e, eVkDj, e0q8H, eVrmj, efktT, ePlZP, eEK6y, e8hTV, ehzBY, ePfWf, eQoUJ, e0QuE, eAvq8, egWU1,
+	eEgWR, e45P9,
+	e4b59, ea40w, eUji3, edBT7, eNipG, epYYv, eF0mI, eq2vI, eD2RS,
+	eURmd, ev5OU,
+	eFubK, eqhEP, eEUbD, e0J8K,
+	emHkZ, ec2lS,
+	evunP, ezfzD,
+	eqdrh, ezxNR, ePlWj,
+	eDmMM, eWRfN, eVtAq,
+	eRsV6,
+	emFix,
+	ebhjY, eCyxC, e1KOH,
+	eQrtH, et6TI, eZRxU,
+	eOO3k, etHFz, eqQkf, e6uIn, edYFW,
+	eoY9E,
+	edTYB, eF1CK,
+	ey6pM,
+	ef0ve, eOT9r, ebsDZ,
+	e1l43, eBKr7,
+	eUGoL,
+	e9Fr3, eB6oJ, eikLt,
+	eKGIN,
+	e8jc8, e3H3A, eThT8, e1c9u, eZXZR, efARQ, e5P9t, eG5iF,
+	eZtRE, eyAvO, eHlWY, eaV9w, e6Fat, excfe,
+	erGIs, enBK4, ekVTJ,
+	eHv7o, eLedL,
+	etUu8, eJdmt, ewEH2, eoKmq,
+	ePuZM, eeIub, eQraB, epqAs, eyEXS, esdCQ, eIpuS, elavS, evgkL, eG47k,
+	e41l2, e2e2P,
+	eeeX4, eXhYy, emg5M,
+	e27NO,
+	eI8wD, eouBM, eJlNW, ej6q0, eEyAh,
+	enTYT, eoRd3, eUF0e, eVPsN,
+	ekUQ4, eAeJq, eg4G0,
+	ecLZB, eAmoM,
+	eA91j, eD2NN,
+	eKuVC, eDTB3,
+	eO8k2, e5Kvd,
+	e0a0b, eqpX5,
+	eGvMu, e0TZA, e6Swh, egWOT, e58Fx, eKt8T, evEpf, e1iYh, ef7mH,
+	ezdw4,
+	e86CY, exWej, eEzlO,
+	eiCiI, erpzd,
+	eV4qW, eyBZG, eMLWD,
+	egsqU, evzQR,
+	e5WPJ, er01b, erChE,
+	eq9mi, eVJBy, eCJQZ,
+	enuv4, eRMGa, eqLdD,
+	efQ0X,
+	eAflM,
+	eoVlc,
+	eH8dw,
+	ej4SN,
+	eTJng, eRnOc, ersKT, emLPr,
+	e9x4i, eysSm, eMWYd,
+	elDMe, e6eGd,
+	ezzgG, eRBKn,
+	eBNQ0,
+	eLdlk,
+	e8AwC, eC1Gl,
+	exhkW,
+	eO25g, eNwle, eHWZ7, eGt23,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	evT8A, euvtv,
+	eH8rv,
+	eOkKV, eJb8b,
+	enIVj,
+	eCt3N, eUagw,
+	evi4T, e3a9g, ed4Lq, ebXAp, eNGNG, edhec,
+	evq28,
+	ei6qE,
+	ePPfD, eKa1s, eE8qi,
+	eJWFJ, e582S, eTNxi, esRZr,
+	ehKlc, exNZY, eUHfW,
+	ewOnl, eH5Xr, eAi0M, eXtx4,
+	e7ZoW, eg7Gm,
+	eWXyL,
+	ezBRg,
+	exzYD,
+	eCdtr, eRd8z, eh7rJ, ezjgx, eso1q,
+	eJSaI, e5qfo,
+	eLsXo,
+	ep0mc, e4dMr, e7QnB, evTtl, emNNS,
+	eO2wX, enQZK, eNG3p, eFTG8,
+	e9ssd, eJpZj, ecSMm, emnWo, enLAr,
+	eXeF9, eUnnD,
+	e5J5D, eVaWG, e8YbW,
+	eDHqJ,
+	e08sP,
+	eOfYK, eCVAt,
+	eXd9u, eBeKe, eUEXQ, evXI1,
+	eOd2V, ewixA,
+	eRZ7i, eYK3g, eytC0,
+	e1sgq, eG6dd,
+	epoml, eXki9,
+	exzji, en5HG, eQkSp,
+	eAXAy,
+	elIpj,
+	eTMdS, eEai5, eS6Xg, eVu1C, e9eNl,
+	et0eR, eMuum, eO0EQ, epjDF, eT5Dq, ePDtO,
+	ega11, eaHJi, eBZyA,
+	erFqE, eoRYl, eqnNP, eJlOG, eEOkO, ebqo7, e7r5G,
+	etcKD, eGM4K, e6nl2, eC6pw,
+	eyh27, eVH5T, edzAy,
+	eJJzp, eGaRK,
+	eFV0Q,
+	eZcUT, eTbob,
+	ea0D6, eqBce,
+	ePF2U, ekCHE, ekmRt, eHX6c, eyN26, edWaT, eKZav, enbfC,
+	eMpG1, eDvYw, ePYeu, efiSM, eHDK0,
+	eZVhU, eLEDT,
+	eXSHb, eDfRl, eaEWE, elFdH,
+	ejmxA, e6SpV, ekjSq,
+	ectWq, e6Z5K, eSvRj,
+	eZQPB, eDij0,
+	ecxmC, ecUJv, eOcLp, eh2ht,
+	euu0t, eGbkj,
+	euc3N, etTdl,
+	eZlc2, eDfT2, eiGJr, e0000, ef6EN,
+	eLkLY, eiU39,
+	euQ1z, ek14d, eYrmA, elDyk, eTnW8, eK4ZQ, ebcAd,
+	eUYfp, eE0hv,
+	eYDa6, eFI5e, esXC8, eLjsE,
+	euiIp, eqQ4n, ezrVG,
+	eWLDu, e813X, eeqFf,
+	eDwxn, eWAEv, eCFah, epzdr, ecplO,
+	eee1o, etniK,
+	e6NwP, eogIz, eTowy,
+	eMNf5, eiDDN,
+	eCmWA, e0BBm, eNr1o, exF08, eFjDG, eallZ,
+	er5Tu, e05tS, eYW0i, euUax, ezsyn, ejTHV,
+	eKwM2, ekMs9, e9MmY, ewFlY, ePfee,
+	eaTam, eYuqB,
+	eZmpu, eqQ7j, ePBy7,
+	eo4ur, eGR5z, erOkc, ekJtJ,
+	efLaj, eHczC, esZsi,
+	ejCwr, eM3K6, efAb6, eYdZu, ee1OS,
+	ejnGG, e5W9O,
+	ewCiA, eBnOr,
+	epacn, e7xbM, elVX3, ezQnx,
+	eMuIy, eWb51, edLz7, eb7Ii,
+	extqj, eshiD, eWN0f, exxAw, ez7f9, eqR67, exuYF, etNyw,
+	eRjpK, ej2Bv, eoF1S, eFE1g, ew6I3, evBNX, e45yQ, eyauC, ececQ, ew3f5,
+	e1D69, ehox2, ehDYg, eVTzX, eY1nP, eyNvC, ejUs1, eBQgM, ejZ9H, e53nB, e4GM9, efmsq, eHrXz, eFBbG, eS0Pj, ePLdS, eIrnD, enC2U, eCiSm, eZZ7Y, ewJsU, eUDMR, eRfMm, eSjER, ezPPb, eFjoD, eLq4b,
+	exWSa, e2CZj,
+	etwiM, eF3w1, eDR6B, erHA6,
+	eePCL, e0Vbb,
+	eL60C, e8UPr, eyjgq, e6IEj, eDl8R, eqpQl, ehVKH,
+	eKlh4, eUfnX,
+	eNwyG, eNvhG, epixP, er8Pg, enMqp, eQYhh, eTiPu, eYfDv,
+	e8Bnr, eoXGx,
+	eJF0e, elZoW, ecy9p, e43Ol, eFsPv, eRDyo,
+	epD0n, eVUUL, eBIJY, eJywL, eMOcV, eKoql, e0WKj, eqimg,
+	ew7Rh, eVElj, ezApL, eDFq7, exXbi, ejFmr, eUMOl, eZiti, eJ1KS,
+	em4Wg, eqxFv,
+	edFjv, ersUI, eiZOW, egT62,
+	e0mp6, eVU0i,
+	eU60K, e1tCi,
+	ehn6N,
+	eqCrS, eOMDK, eZGvZ,
+	ez46x, eL6XY,
+	ePtk8, er8xU,
+	ekbba, eZol1,
+	eM4bT, eZTGv,
+	e9kMa, eu6fZ,
+	ea3hN, exEiq,
+	e2mF4, ea3ZM, edcNh,
+	egbjW, edxbt,
+	ex2dR, eOSXy, ehUWE,
+	eXiUE, e1Wah, eibFL, ejYfp, e12tF,
+	eQr9W, eXR8y,
+	eDMr6, eXTDC,
+	eE69o, ewwVt,
+	eF8fl, e9oB6,
+	ejKeF, emKnX,
+	eOKtQ, eQ3aQ,
+	eupnx, eooZq, e04YE,
+	eK0su, exxtP,
+	ezdGj, eFWC9, e7q1b,
+	eeqKe, ewA5h, elzLy, e02zp, erBTn, eR3zn,
+	e6Q19, eDMBM, eWTWf, eRKLN,
+	eSw7K, eqE2Q, eETh9,
+	eqYWq, ei92d, e09iK,
+	eP2Aa, edZA0,
+	ef7cI, ewU4v,
+	ecTAF, eIRiO,
+	eWmde, eVLUk,
+	e2IAk, eXocL, eRYQV, e7D98, eGkK7, ec9Vf, ePceV, ehhrg, ej0iY, ekGks, eU4RX, elg5T, eCORg, eZs86,
+	eAFsI, eTzWG,
+	erdPC, ew2eF,
+	eiu3O, edwFb,
+	eTXYx, eazLc,
+	eaHhT, edGVE,
+	eQ6xW, ehW7w, eucOL, ePDbY,
+	eVQKl, efMI0,
+	eymjT, eyKCp,
+	e1w8m, eNb5E, evyXr, eOHBO,
+	eHbJi, etwOn, e4d9T, e2Oin,
+	euhPi, eNmMY, ep7Cj, enuCK,
+	e4w6z, ec9gv, eDOLI,
+	eUwUy, eyPHP, ecisC, ehez1,
+	e7kUi, eV1at,
+	ebTpt, eIsni, e9RmT, ebIma,
+	eQszM, eWZlP,
+	eMQ6s, eSqX8, eGXsz, eDxvE,
+	eOsiy, eCr9Q, ekKiO,
+	ewzsG, e850D, ex4ee, e6777,
+	eUnrO, eH81d, et1S3,
+	eBies, ebryt, eEMvP, egHvU,
+	eLthG, excbz, eVcNV,
+	eftE0, eneSi, entx0, e0JiR,
+	eb7MQ, e2MSn, eSYkX,
+	eTpny, eWNSx,
+	eKiAf, eViUR, eEHJT,
+	eHOZ4, elBhX, ett2j,
+	eis76, eNnSf, ezzIM, eleqg,
+	esy5X, eAtNJ, eUeFg,
+	ecvYU, eUCh4,
+	ePntz, eDg80, edln9,
+	e6wAK, e05lb,
+	en8yc, eFQ7w, eUKGZ, elBHz,
+	eqMcF, eLWeX, eCM7x,
+	eOhYn, eMS7s,
+	ezCWs, eg0Mz, eI4qB, eb64G, eFoBw, ePXjt, egkPo, etavn, e2ySW, e7GUk, e0IdF, eHjUL,
+	e8xw3, eBGgi, eDHb4,
+	eTp83, eeIMi, eBo4F, encNO, eOWpn, e9os8,
+	eMD1K, eKtOD,
+	ePQ8P, ew4N6,
+	eJakv, eSVyR, eGMNu,
+	eh9om, eUe3A, eyxxh, e38Ij, eC9Cq,
+	eQcjJ,
+	eOF1R, eZI9p,
+	enREd, eKk7c,
+	eWx0y, e91GZ, e77Ow, efjy9, eJbS7, eYjyC, eqBfb,
+	eiriw, eAt2w, eXHiC,
+	ePxkj, eSuTM, em3Hm, eTact, ePjb5, ewD7q, eu936,
+	eIg7c, e9hwS, enu93,
+	eoT7w, e4v6k,
+	eiBN4, e07Cy, eoZhd,
+	e2I2N, e2coK,
+	ezKNV, eORvX, eI3Z0,
+	eLUeU, e0ANU,
+	edieJ, eMPQu,
+	ecoot, enKfv, ecoj6, ehSw2, eCiqR, evSSs, epHnI, eUb5t, e0YIH, e8rLd,
+	eeD05, eZkKc, eCnzn, eJzlQ,
+	enWPm, ecYh1, eRL2f, ek4AY,
+	eYLKr, eYMPF, ekAU5, e5MkD,
+	ejhy7, egcmw, e4ojJ,
+	ePaIA, eKZKi,
+	e10bp, enYB0, edoU3, e319c,
+	e2a49, e6OxH, ecOVh, eRPvP, eyNTs,
+	en1Ze, erwJm,
+	elCNQ, eIrVy, eoApm, etAs7,
+	em9f6, eCtXT, edl0T,
+	eLFGm, epadR, ezB2G, eGepu,
+	ec2Gj, esujc, em26Y,
+	eG6ff, eSb5Y,
+	euCoS, eUMB3,
+	eA0Lv, esKb4,
+	enIcx, ed8CB, eTC4B,
+	efmCp, ejeVc, elWfw, e1U0I, ePUYC, eZRki,
+	ezzCI, emELx, e92PT,
+	eqsQO, eHTWB,
+	eeXdp, euL2R,
+	ekGs3, eLqgx, eQjk7, eRMrE,
+	eNKIt, eZ8V0, eJjWH,
+	eeIeJ, eK6Dx, eKreS, e8jcD,
+	exJ2s, edSVj, etKdb,
+	eKK6O, ewlbL, ewjmI, ebF2G,
+	eHVaI, e3bWh, e46op,
+	eGc5k, eFh7v, ei90Y, e1DwZ, eP9DU, er2oV,
+	eu0yw, eYRtg, e98Y8,
+	ekqpX, easvp, e91w2, e1rV4, eyoIO, eG8qg, ef7Ae,
+	ec0SS, eQGIq, eGD2R,
+	esngK, eo2Nj, eQho4, eM05q, eyhDF,
+	eYQhI, eKthT, ewvM4,
+	eQCRc, esTYk, eXEPR, eoewp,
+	ecUfJ, ePQ7O, eq4HT,
+	eWvMj, eE5r5, ezW8R, eWTbX,
+	efWk8, eXlXp, eG6i8,
+	epODk, eXtGV,
+	exbUj, eDfDY,
+	eQCe5, e6rsE, eVdEu,
+	eQ46X, eQoL3, ejC2K,
+	ejofe, eatZb, e7TiX,
+	ekHMx, edk56, eHjor,
+	eavWT, eaQ2k, eRAL7,
+	eTxh3, etqde, eT03X,
+	eOKsb, e47mT,
+	eEQr3, eeVy4, eqa1g,
+	eXvTk, eN0vA, eFHsN, e7xV3,
+	eY6Al, exthf, eRbUU,
+	eicrI, ePFPl, e9MAs,
+	e6tiv, eMO0o,
+	eOYyP, exQAY, eXs0I, e4dGD,
+	e9bRi, e8uNn, euARi, eiDgm, enwP1,
+	eXTGu, eVDT2,
+	ei88F, evaeF,
+	e5s8E, esFIZ, eTcjj,
+	e4ORZ, eMypv, e1FyG,
+	ezi64, eEEBV, e6LyH,
+	evZA9, e2aiQ, e0FVB, eFeEh, eFQpQ,
+	eKMtj,
+	eVtCi, ewrox,
+	e26E1, eMtWt,
+	eduNt, exbJ4, eRmgl, eFpJm,
+	eNxLw, eIE8I,
+	eGCMu, etunT, ebZ2c, ey10I,
+	e41Va, ewOJ0, eLuy0,
+	eipeD, ecGjv, ejFWA, eFULA,
+	e6TOT, eKhW0,
+	eeYOp, eIVWC, eXrwu,
+	eRVlT, ejDBu, eFDe0,
+	eS3Ed, ew9Rj, eXwDH, eW6Tz, et7ZZ,
+	e2lom, ejwsc, e6erw, eQG9F, ezWUM, e32zh, e0Mbi, efpfM, ePpkA,
+	eSENg, ei1YR, ehvYr, eKv6R, exBbd,
+	eJXj0, er6XZ, el1jF, eYy3Z, eQRQr, egmq4,
+	euv11, evmbS, e2pWo, eQi2A, eq2yL, epi8o,
+	emay9, exj5o,
+	eEcux, eL4Aa, etv6r, eUyJe, eh9Zk, eVSq1,
+	eMrAw, exTqp,
+	ebS0f, eO2X1, e7sHu, ee1h7, eYn02, elf12, eTYZ0, eBJWD, eDHmt, eIaDc, eTutO, eE8F2, ekXjb, eVWhj, ep9Ba, ebokG, eEkQr, eAbkj, ekNWN, eTRNu, eaPKx, ef2O4, eNHcS, etrTS, ePsfI, eFAXF, eHxaz, ejPpl,
+	eDLKH, eh1Lf, eM5wj, ea5v6,
+	ed2sR, eDNKG, e73Yu, enZRs,
+	eZ9WD, eTAWU,
+	ewLx8, eF9Ea, eyaYu, evWBS, eesH8, eQcLa, eYnY1,
+	eBLuu, egPaK,
+	eQR8M, evcDJ, eqrKg, eqRef,
+	edjYL, eO6sk, eL3kZ, eoAhA,
+	elI5Z, eckri, eirww, ezbTA, eX7ys, eOhrw,
+	eQgs7, ew8DX,
+	eXecD, eAMBN, e3hz2,
+	eVbDq, e6rsA,
+	e0FIt, eJeT5, eZC4a, ew1Zq, eEjip, e5onN,
+	e89QQ, eOw7y, eVqYm, eIMnG, eG0Ju, eEeYS, eRM69, e0yqa smithy.SchemaExtensions
+
+var iVzN7 = n("AcceptInboundConnection")
+var iTEaY = n("AddDataSource")
+var ityK6 = n("AddDirectQueryDataSource")
+var isXmP = n("AddReplicationPeer")
+var iJ5jq = n("AddTags")
+var iTkax = n("AssociatePackage")
+var izeST = n("AssociatePackages")
+var ipjHU = n("AttachDataSource")
+var iO1eA = n("AuthorizeVpcEndpointAccess")
+var ijKAw = n("CancelDomainConfigChange")
+var iqyoT = n("CancelIngestionJob")
+var iX628 = n("CancelServiceSoftwareUpdate")
+var ilE0Y = n("CompareDomainConfiguration")
+var i3gdN = n("CreateApplication")
+var itkBq = n("CreateDomain")
+var i9Wwg = n("CreateIndex")
+var iBn6u = n("CreateIngestionJob")
+var i76St = n("CreateIngestionStream")
+var iyGWQ = n("CreateOutboundConnection")
+var ilpbb = n("CreatePackage")
+var i7MPx = n("CreateVpcEndpoint")
+var iE6nC = n("DeleteApplication")
+var ieuwb = n("DeleteDataSource")
+var iUVxx = n("DeleteDirectQueryDataSource")
+var iaace = n("DeleteDomain")
+var iNf4N = n("DeleteInboundConnection")
+var icWTi = n("DeleteIndex")
+var ioh7M = n("DeleteIngestionStream")
+var iLtgN = n("DeleteOutboundConnection")
+var irHxM = n("DeletePackage")
+var iHqu7 = n("DeleteVpcEndpoint")
+var iYKaw = n("DeregisterCapability")
+var ikMLj = n("DescribeDataSourceAttachment")
+var iU0Jn = n("DescribeDomain")
+var iDmSE = n("DescribeDomainAutoTunes")
+var iI5d5 = n("DescribeDomainChangeProgress")
+var iXEbF = n("DescribeDomainConfig")
+var iYGtr = n("DescribeDomainHealth")
+var i1fEG = n("DescribeDomainNodes")
+var i9Nxt = n("DescribeDomainReplication")
+var igRzR = n("DescribeDomains")
+var irXVr = n("DescribeDryRunProgress")
+var iNzqg = n("DescribeInboundConnections")
+var i8JbV = n("DescribeInsightDetails")
+var iJLId = n("DescribeInstanceTypeLimits")
+var iKVGp = n("DescribeOutboundConnections")
+var iOoUc = n("DescribePackages")
+var iDH2T = n("DescribeReservedInstanceOfferings")
+var iX62w = n("DescribeReservedInstances")
+var ij0bq = n("DescribeVpcEndpoints")
+var iwrog = n("DetachDataSource")
+var ist7T = n("DissociatePackage")
+var iwuIv = n("DissociatePackages")
+var inA5b = n("FailoverReplication")
+var i6YBE = n("GetApplication")
+var iE7NK = n("GetCapability")
+var id0nE = n("GetCompatibleVersions")
+var ix9A6 = n("GetDataSource")
+var ioMBG = n("GetDefaultApplicationSetting")
+var i5dSC = n("GetDirectQueryDataSource")
+var iNWTb = n("GetDomainMaintenanceStatus")
+var ihCKr = n("GetIndex")
+var izmnj = n("GetIngestionJob")
+var ir4nm = n("GetIngestionStream")
+var iK5fV = n("GetMigration")
+var iVEeX = n("GetPackageVersionHistory")
+var iDtnt = n("GetUpgradeHistory")
+var i4ttL = n("GetUpgradeStatus")
+var iOc0L = n("InsightFeedback")
+var ivyQH = n("ListApplications")
+var iIShf = n("ListDataSourceAttachments")
+var iCsyE = n("ListDataSources")
+var iqTLT = n("ListDirectQueryDataSources")
+var imfII = n("ListDomainMaintenances")
+var isrNJ = n("ListDomainNames")
+var i7EH7 = n("ListDomainsForPackage")
+var ifp2l = n("ListIngestionJobs")
+var iJBMc = n("ListIngestionStreams")
+var iqKL1 = n("ListInsights")
+var ilIXH = n("ListInstanceTypeDetails")
+var io2Iu = n("ListMigrations")
+var ihN5r = n("ListPackagesForDomain")
+var iCkzq = n("ListScheduledActions")
+var iBNHD = n("ListTags")
+var iYDcW = n("ListVersions")
+var ijky5 = n("ListVpcEndpointAccess")
+var ihmpS = n("ListVpcEndpoints")
+var i2tM2 = n("ListVpcEndpointsForDomain")
+var iCmbF = n("PurchaseReservedInstanceOffering")
+var ix9at = n("PutDefaultApplicationSetting")
+var iGIAI = n("RegisterCapability")
+var iKp9G = n("RejectInboundConnection")
+var ivd3H = n("RemoveReplicationPeer")
+var iFwM0 = n("RemoveTags")
+var iqTwr = n("RevokeVpcEndpointAccess")
+var iUdHv = n("RollbackServiceSoftwareUpdate")
+var iFYy8 = n("StartDomainMaintenance")
+var iBW0C = n("StartMigration")
+var iNMzF = n("StartServiceSoftwareUpdate")
+var i7wro = n("SwitchoverReplication")
+var imJVB = n("UpdateApplication")
+var iGSfx = n("UpdateClone")
+var i0GnD = n("UpdateDataSource")
+var iezyK = n("UpdateDirectQueryDataSource")
+var iSAWj = n("UpdateDomainConfig")
+var i6j6D = n("UpdateIndex")
+var i730Z = n("UpdatePackage")
+var iNlNC = n("UpdatePackageScope")
+var i11gh = n("UpdateScheduledAction")
+var ikpVu = n("UpdateVpcEndpoint")
+var imEct = n("UpgradeDomain")
+var isYVL = n("AmazonOpenSearchService")
+var iPpN7 = n("AcceptedWarningsList")
+var irhKV = n("AccessDeniedException")
+var iNiGO = n("AccessPoliciesStatus")
+var iCKAe = n("ActionSeverity")
+var i9LU2 = n("ActionStatus")
+var ii7lp = n("ActionType")
+var iCl69 = n("AdditionalLimit")
+var iwK7h = n("AdditionalLimitList")
+var i6lIv = n("AdvancedOptions")
+var icUKK = n("AdvancedOptionsStatus")
+var ic5wf = n("AdvancedSecurityOptions")
+var imT5O = n("AdvancedSecurityOptionsInput")
+var iiqMN = n("AdvancedSecurityOptionsStatus")
+var is4NW = n("AIConfig")
+var iRzW5 = n("AIMLOptionsInput")
+var inLgO = n("AIMLOptionsOutput")
+var iA34w = n("AIMLOptionsStatus")
+var iuR8Z = n("AMPWorkspaceArn")
+var ir6pR = n("AppConfig")
+var iPOvK = n("AppConfigs")
+var ifM0K = n("AppConfigType")
+var ilnQV = n("AppConfigValue")
+var iDU8A = n("ApplicationId")
+var ivCPf = n("ApplicationName")
+var iU6g2 = n("ApplicationStatus")
+var iUw1V = n("ApplicationStatuses")
+var iJx5Y = n("ApplicationSummaries")
+var innph = n("ApplicationSummary")
+var iv8pW = n("ARN")
+var iGz2N = n("AuthorizedPrincipal")
+var iVGjc = n("AuthorizedPrincipalList")
+var iHLOP = n("AutomatedSnapshotPauseOptions")
+var ifbFz = n("AutomatedSnapshotPauseOptionsStatus")
+var itkjJ = n("AutomatedSnapshotPauseRequestOptions")
+var igVxB = n("AutoTune")
+var iy0DH = n("AutoTuneDate")
+var ixd8u = n("AutoTuneDesiredState")
+var iFOO7 = n("AutoTuneDetails")
+var ivwL6 = n("AutoTuneList")
+var iUmVW = n("AutoTuneMaintenanceSchedule")
+var iF8fK = n("AutoTuneMaintenanceScheduleList")
+var iKyz3 = n("AutoTuneOptions")
+var iT8xo = n("AutoTuneOptionsInput")
+var iyq4j = n("AutoTuneOptionsOutput")
+var i2mZk = n("AutoTuneOptionsStatus")
+var iwtBj = n("AutoTuneState")
+var iTUeY = n("AutoTuneStatus")
+var ixC3z = n("AutoTuneType")
+var i9WlG = n("AvailabilityZone")
+var iALih = n("AvailabilityZoneInfo")
+var isHIh = n("AvailabilityZoneInfoList")
+var ifiTh = n("AvailabilityZoneList")
+var iYXbp = n("AWSAccount")
+var is5ok = n("AWSDomainInformation")
+var ii1Om = n("AWSServicePrincipal")
+var iimjX = n("BackendRole")
+var i5ViY = n("BaseException")
+var iQ92R = n("Boolean")
+var i92Hq = n("CancelledChangeProperty")
+var iltST = n("CancelledChangePropertyList")
+var iukmj = n("CapabilityBaseRequestConfig")
+var ijtU8 = n("CapabilityBaseResponseConfig")
+var ibXHS = n("CapabilityExtendedResponseConfig")
+var ict6i = n("CapabilityFailure")
+var iRZvI = n("CapabilityFailureDetails")
+var it5eK = n("CapabilityFailureReason")
+var iqysc = n("CapabilityFailures")
+var iVBIA = n("CapabilityName")
+var i4D0A = n("CapabilityStatus")
+var iRqrB = n("CatalogConfiguration")
+var iXT7b = n("CatalogOptions")
+var i3Qj1 = n("CatalogOptionsStatus")
+var iqf5j = n("CategoryDiffResult")
+var if0J8 = n("ChangeProgressDetails")
+var inn2V = n("ChangeProgressStage")
+var iao4E = n("ChangeProgressStageList")
+var iho4u = n("ChangeProgressStageName")
+var iLcLk = n("ChangeProgressStageStatus")
+var iMGH5 = n("ChangeProgressStatusDetails")
+var iMQq9 = n("ClientToken")
+var iIntx = n("ClonedBlueGreenOptions")
+var iquwQ = n("ClonedBlueGreenScheduledAction")
+var iNhoC = n("ClonedBlueGreenScheduledActionType")
+var iJPFy = n("ClonedBlueGreenUpgradeDetails")
+var ilQqC = n("CloudWatchDirectQueryDataSource")
+var iitGn = n("CloudWatchLogsLogGroupArn")
+var imHnQ = n("ClusterConfig")
+var iYRZC = n("ClusterConfigStatus")
+var iqNf5 = n("CognitoOptions")
+var iJ8ay = n("CognitoOptionsStatus")
+var iRI6P = n("ColdStorageOptions")
+var i7Z22 = n("CommitMessage")
+var ig4mp = n("CompareDomainConfigurationCategoryMap")
+var iN4ly = n("CompatibleVersionsList")
+var iwZsx = n("CompatibleVersionsMap")
+var if3oJ = n("ConfigChangeStatus")
+var irXRE = n("ConflictException")
+var iwRdR = n("ConnectionAlias")
+var iNIDC = n("ConnectionId")
+var ijwQK = n("ConnectionMode")
+var iLmdM = n("ConnectionProperties")
+var i0T3Y = n("ConnectionStatusMessage")
+var i03K6 = n("CreatedAt")
+var iE975 = n("CrossClusterSearchConnectionProperties")
+var ibw5y = n("CutoverOptions")
+var ivLoz = n("CutoverRequestOptions")
+var iM6WD = n("CutoverStatus")
+var iLh3I = n("CutoverTarget")
+var iVaEN = n("DataSource")
+var iygKN = n("DataSourceAttachmentStatus")
+var i41sg = n("DataSourceAttachmentSummary")
+var iJ0Jg = n("DataSourceAttachmentSummaryList")
+var i3HPs = n("DataSourceDescription")
+var iG9RC = n("DataSourceDetails")
+var injRf = n("DataSourceList")
+var iQuNw = n("DataSourceName")
+var iqqth = n("DataSources")
+var in9tU = n("DataSourceStatus")
+var i1nGy = n("DataSourceType")
+var iVgEv = n("DependencyFailureException")
+var i80yL = n("DeploymentCloseDateTimeStamp")
+var iPj2I = n("DeploymentStatus")
+var iwRdr = n("DeploymentStrategy")
+var iI5AL = n("DeploymentStrategyOptions")
+var iOapk = n("DeploymentStrategyOptionsStatus")
+var i6xqy = n("DeploymentStrategyOverride")
+var ir1bg = n("DeploymentStrategyOverrideOptions")
+var ij0hn = n("DeploymentType")
+var iJN5q = n("DescribePackagesFilter")
+var iLvZ3 = n("DescribePackagesFilterList")
+var ifbXT = n("DescribePackagesFilterName")
+var iXfSw = n("DescribePackagesFilterValue")
+var iwLDm = n("DescribePackagesFilterValues")
+var iaKgY = n("Description")
+var iwIYb = n("DiffCount")
+var iDnhm = n("DiffFieldPath")
+var iOgAK = n("DiffFieldPolicy")
+var iQXFQ = n("DiffFieldValue")
+var i8hzq = n("DiffItemName")
+var iXSl0 = n("DiffItemNameList")
+var iVF5j = n("DiffItems")
+var iY3Ft = n("DiffStatus")
+var iQ3Zi = n("DirectQueryDataSource")
+var iIwIi = n("DirectQueryDataSourceDescription")
+var i2atc = n("DirectQueryDataSourceList")
+var ikx1J = n("DirectQueryDataSourceName")
+var ihZYs = n("DirectQueryDataSourceRoleArn")
+var iKhof = n("DirectQueryDataSourceType")
+var itVCA = n("DirectQueryOpenSearchARNList")
+var i2VXT = n("DisabledOperationException")
+var iJwxq = n("DisableTimestamp")
+var isnr1 = n("DivergentField")
+var iZCP2 = n("DivergentFieldList")
+var i9GLv = n("DivergentItem")
+var ivZUR = n("DivergentItemList")
+var i6NtM = n("DomainArn")
+var ip1wP = n("DomainConfig")
+var imX54 = n("DomainEndpointOptions")
+var iZKSN = n("DomainEndpointOptionsStatus")
+var iaO9P = n("DomainHealth")
+var i3z67 = n("DomainId")
+var iDGBW = n("DomainInfo")
+var iRCnz = n("DomainInfoList")
+var iaqEb = n("DomainInformationContainer")
+var iEPMi = n("DomainMaintenanceDetails")
+var isueX = n("DomainMaintenanceList")
+var ivlIr = n("DomainName")
+var isKmj = n("DomainNameFqdn")
+var i8MSJ = n("DomainNameList")
+var isuZr = n("DomainNodesStatus")
+var iYvHE = n("DomainNodesStatusList")
+var iK6C3 = n("DomainPackageDetails")
+var iPoMG = n("DomainPackageDetailsList")
+var igaw3 = n("DomainPackageStatus")
+var iPdfb = n("DomainProcessingStatusType")
+var ibxRH = n("DomainState")
+var i1DPe = n("DomainStatus")
+var irTN4 = n("DomainStatusList")
+var i9MA8 = n("DomainUseCase")
+var iy7ad = n("Double")
+var ir4yL = n("DryRun")
+var ib5rk = n("DryRunMode")
+var ipntU = n("DryRunProgressStatus")
+var iI5bt = n("DryRunResults")
+var i1XJ7 = n("Duration")
+var i4emy = n("DurationValue")
+var iUsiW = n("EBSOptions")
+var iuZkI = n("EBSOptionsStatus")
+var iOSaK = n("EncryptionAtRestOptions")
+var iS8MK = n("EncryptionAtRestOptionsStatus")
+var iarUL = n("EncryptionMode")
+var ifruU = n("Endpoint")
+var i48XQ = n("EndpointsMap")
+var iALnw = n("EngineMode")
+var iHMcp = n("EngineModeStatus")
+var i52ON = n("EngineType")
+var i5lJn = n("EngineVersion")
+var ig82g = n("EnvironmentInfo")
+var izOkL = n("EnvironmentInfoList")
+var i3WN5 = n("ErrorDetails")
+var iuPT3 = n("ErrorMessage")
+var iCaIG = n("ErrorType")
+var iYVsB = n("ExportOptions")
+var iq2Rq = n("Filter")
+var iWXeG = n("FilterList")
+var iP1wE = n("GUID")
+var icsjt = n("GUIDList")
+var igJfa = n("HostedZoneId")
+var iifsc = n("IAMFederationOptionsInput")
+var i2uJo = n("IAMFederationOptionsOutput")
+var iiqEE = n("IAMFederationRolesKey")
+var i8Fn8 = n("IAMFederationSubjectKey")
+var iJbjj = n("IamIdentityCenterOptions")
+var i0RnS = n("IamIdentityCenterOptionsInput")
+var itlYD = n("Id")
+var iso2G = n("IdentityCenterApplicationARN")
+var iePbR = n("IdentityCenterInstanceARN")
+var it5FI = n("IdentityCenterOptions")
+var i4y5o = n("IdentityCenterOptionsInput")
+var i1aZl = n("IdentityCenterOptionsStatus")
+var iBXzg = n("IdentityPoolId")
+var ikdoH = n("IdentityStoreId")
+var iGHX5 = n("InboundConnection")
+var ioGmo = n("InboundConnections")
+var iNJvA = n("InboundConnectionStatus")
+var ittZr = n("InboundConnectionStatusCode")
+var iv9iN = n("IndexName")
+var i2LEP = n("IndexSchema")
+var i3VvC = n("IndexStatus")
+var iaUnB = n("IngestionBucketOwnerAccountId")
+var id6ng = n("IngestionIndexName")
+var iZRgS = n("IngestionInitialScan")
+var iJ9lo = n("IngestionIssue")
+var iZhqQ = n("IngestionIssueCode")
+var ic8fP = n("IngestionIssues")
+var iHFDM = n("IngestionJobArn")
+var itmjA = n("IngestionJobDetail")
+var iuf87 = n("IngestionJobId")
+var iQmtv = n("IngestionJobName")
+var iAcEe = n("IngestionJobS3Source")
+var iyvwi = n("IngestionJobSource")
+var iwYgG = n("IngestionJobStatus")
+var ix1u5 = n("IngestionJobSummaries")
+var iyYn1 = n("IngestionJobSummary")
+var idJ5F = n("IngestionMaxResults")
+var i3fjh = n("IngestionRoleArn")
+var iqXJc = n("IngestionS3BucketNameOrArn")
+var iEu1f = n("IngestionS3KeyPrefix")
+var iBBgT = n("IngestionS3Statistics")
+var ij6jf = n("IngestionSqsArn")
+var iLg8g = n("IngestionState")
+var im0Yk = n("IngestionStatistics")
+var ibORB = n("IngestionStreamArn")
+var igjtp = n("IngestionStreamBucketConfig")
+var iCDyl = n("IngestionStreamBucketConfigs")
+var iBvsg = n("IngestionStreamDetail")
+var iF3yc = n("IngestionStreamId")
+var izgtR = n("IngestionStreamName")
+var im9qb = n("IngestionStreamS3Source")
+var iNuJB = n("IngestionStreamSource")
+var iDdn5 = n("IngestionStreamStatus")
+var i2LC7 = n("IngestionStreamSummaries")
+var iyaa9 = n("IngestionStreamSummary")
+var i7zCg = n("InitiatedBy")
+var iLUzf = n("Insight")
+var iXTW8 = n("InsightEntity")
+var iCipt = n("InsightEntityType")
+var iDTyd = n("InsightEntityValue")
+var iFjwt = n("InsightFeedbackEntity")
+var iCdzK = n("InsightFeedbackEntityType")
+var i4hXe = n("InsightFeedbackText")
+var iY7gO = n("InsightFeedbackThumbs")
+var iP9mI = n("InsightField")
+var ieycu = n("InsightFieldList")
+var iB9ZH = n("InsightFieldType")
+var iyog5 = n("InsightList")
+var iptDU = n("InsightPageSize")
+var id0q5 = n("InsightPriorityLevel")
+var iTQvw = n("InsightResponseStatus")
+var iApcv = n("InsightSortOrder")
+var i7vIh = n("InsightStatus")
+var iVARh = n("InsightTimeRange")
+var iryLN = n("InsightType")
+var iERT7 = n("InstanceCount")
+var iGHB1 = n("InstanceCountLimits")
+var ibwJg = n("InstanceLimits")
+var iIC7W = n("InstanceRole")
+var idb1U = n("InstanceRoleList")
+var iNTtm = n("InstanceTypeDetails")
+var iiNli = n("InstanceTypeDetailsList")
+var ipyjj = n("InstanceTypeString")
+var iaffA = n("Integer")
+var ipZMC = n("IntegerClass")
+var iWH49 = n("InternalException")
+var ikE7r = n("InvalidPaginationTokenException")
+var iauym = n("InvalidTypeException")
+var iBWs9 = n("IPAddressType")
+var iGGLn = n("IPAddressTypeStatus")
+var iy0dF = n("Issue")
+var iWDZN = n("Issues")
+var iMTjQ = n("JwksUrl")
+var iQAT3 = n("JWTOptionsInput")
+var iLYm0 = n("JWTOptionsOutput")
+var iNK68 = n("KeyStoreAccessOption")
+var iNyb9 = n("KmsKeyArn")
+var iKbe2 = n("KmsKeyId")
+var iMZ75 = n("LastUpdated")
+var iAwD6 = n("LicenseFilepath")
+var ieC8n = n("LimitExceededException")
+var iDLBp = n("LimitName")
+var iwyBx = n("Limits")
+var i2na6 = n("LimitsByRole")
+var iGxy4 = n("LimitValue")
+var i8DIu = n("LimitValueList")
+var ibDYc = n("LogPublishingOption")
+var iUNlZ = n("LogPublishingOptions")
+var iCH8i = n("LogPublishingOptionsStatus")
+var iRHSF = n("LogType")
+var ihAv0 = n("Long")
+var i6wQC = n("MaintenanceStatus")
+var isQhB = n("MaintenanceStatusMessage")
+var iD7XY = n("MaintenanceType")
+var inrDq = n("MasterNodeStatus")
+var i3zOj = n("MasterUserOptions")
+var iM1aV = n("MaximumInstanceCount")
+var iXYwW = n("MaxResults")
+var iJJJN = n("Message")
+var itVjU = n("MetadataCategory")
+var isecV = n("MetadataCategoryList")
+var iRxfG = n("MigrationError")
+var iiuPQ = n("MigrationOptions")
+var ipydz = n("MigrationSource")
+var i3qgg = n("MigrationSummary")
+var i649V = n("MigrationSummaryList")
+var iACt1 = n("MigrationWorkspace")
+var ij4OG = n("MinimumInstanceCount")
+var iO1NK = n("ModifyingProperties")
+var ipBAi = n("ModifyingPropertiesList")
+var i4i1W = n("NaturalLanguageQueryGenerationCurrentState")
+var iXLD0 = n("NaturalLanguageQueryGenerationDesiredState")
+var itLhg = n("NaturalLanguageQueryGenerationOptionsInput")
+var iuxAZ = n("NaturalLanguageQueryGenerationOptionsOutput")
+var iEW8R = n("NextToken")
+var iccGt = n("NodeConfig")
+var icHY2 = n("NodeId")
+var iKaLY = n("NodeOption")
+var iF2EX = n("NodeOptionsList")
+var ibLFE = n("NodeOptionsNodeType")
+var iB8Gf = n("NodeStatus")
+var iXIbC = n("NodeToNodeEncryptionOptions")
+var i8bnt = n("NodeToNodeEncryptionOptionsStatus")
+var iDWgb = n("NodeType")
+var i5PaG = n("NonEmptyString")
+var i0pMO = n("NumberOfAZs")
+var iH4t4 = n("NumberOfNodes")
+var i6FGt = n("NumberOfShards")
+var iq3NL = n("OffPeakWindow")
+var iF84A = n("OffPeakWindowOptions")
+var ikaKr = n("OffPeakWindowOptionsStatus")
+var itQGO = n("OpenSearchPartitionInstanceType")
+var imj9I = n("OpenSearchWarmPartitionInstanceType")
+var iUaBo = n("OptionState")
+var iYQ2c = n("OptionStatus")
+var iR4Yp = n("OutboundConnection")
+var iXfSx = n("OutboundConnections")
+var iCa9V = n("OutboundConnectionStatus")
+var iARJd = n("OutboundConnectionStatusCode")
+var ihmeQ = n("OverallChangeStatus")
+var iDYTt = n("OwnerId")
+var iqAyG = n("PackageAssociationConfiguration")
+var iW4HS = n("PackageConfiguration")
+var iGIjz = n("PackageDescription")
+var iz0Wh = n("PackageDetails")
+var iRsoa = n("PackageDetailsForAssociation")
+var i8iHf = n("PackageDetailsForAssociationList")
+var i5VVL = n("PackageDetailsList")
+var iLAif = n("PackageEncryptionOptions")
+var iERfe = n("PackageID")
+var icGns = n("PackageIDList")
+var ijV4I = n("PackageName")
+var ird3K = n("PackageOwner")
+var i4E8P = n("PackageScopeOperationEnum")
+var iznrp = n("PackageSource")
+var i49SE = n("PackageStatus")
+var i8lNG = n("PackageType")
+var iB9zf = n("PackageUser")
+var iyh9D = n("PackageUserList")
+var ibkWj = n("PackageVendingOptions")
+var ietJC = n("PackageVersion")
+var iR2Rr = n("PackageVersionHistory")
+var irJDz = n("PackageVersionHistoryList")
+var ik0cx = n("Password")
+var i7GJU = n("PauseState")
+var iu8JK = n("PluginClassName")
+var inTwH = n("PluginDescription")
+var iEFoJ = n("PluginName")
+var iA4Cf = n("PluginProperties")
+var iH19W = n("PluginVersion")
+var iYAeA = n("PolicyDocument")
+var itfxZ = n("PrincipalType")
+var ioQaM = n("PrometheusDirectQueryDataSource")
+var i9s3T = n("PropertyValueType")
+var iM3Ep = n("RecurringCharge")
+var i8i1e = n("RecurringChargeList")
+var iyVIJ = n("ReferencePath")
+var isvEb = n("Region")
+var iyP7y = n("RegionsList")
+var i2Ag1 = n("ReplicationPeer")
+var iuJ18 = n("ReplicationPeerList")
+var ia60s = n("ReplicationRole")
+var inHC0 = n("ReplicationStatus")
+var ifAQW = n("ReplicationStatusMessage")
+var iq0Uy = n("RequestId")
+var igzWT = n("RequirementLevel")
+var ijJS3 = n("ReservationToken")
+var ix8iK = n("ReservedInstance")
+var iEgWR = n("ReservedInstanceList")
+var i4b59 = n("ReservedInstanceOffering")
+var iURmd = n("ReservedInstanceOfferingList")
+var iFubK = n("ReservedInstancePaymentOption")
+var imHkZ = n("ResourceAlreadyExistsException")
+var ivunP = n("ResourceNotFoundException")
+var iqdrh = n("RetentionAction")
+var iDmMM = n("RetentionOptions")
+var iRsV6 = n("RoleArn")
+var imFix = n("RolesKey")
+var ibhjY = n("RolesKeyIdCOption")
+var iQrtH = n("RollbackOnDisable")
+var iOO3k = n("RollbackServiceSoftwareOptions")
+var ioY9E = n("S3BucketName")
+var idTYB = n("S3GlueDataCatalog")
+var iy6pM = n("S3Key")
+var if0ve = n("S3TablesEncryptionConfiguration")
+var i1l43 = n("S3VectorsEngine")
+var iUGoL = n("SAMLEntityId")
+var i9Fr3 = n("SAMLIdp")
+var iKGIN = n("SAMLMetadata")
+var i8jc8 = n("SAMLOptionsInput")
+var iZtRE = n("SAMLOptionsOutput")
+var irGIs = n("SavedObjectIdentifier")
+var iHv7o = n("SavedObjectIdentifierList")
+var itUu8 = n("ScheduleAt")
+var iPuZM = n("ScheduledAction")
+var i41l2 = n("ScheduledActionsList")
+var ieeX4 = n("ScheduledAutoTuneActionType")
+var i27NO = n("ScheduledAutoTuneDescription")
+var iI8wD = n("ScheduledAutoTuneDetails")
+var inTYT = n("ScheduledAutoTuneSeverityType")
+var ikUQ4 = n("ScheduledBy")
+var icLZB = n("SecurityLakeDirectQueryDataSource")
+var iA91j = n("ServerlessVectorAcceleration")
+var iKuVC = n("ServiceManagedS3TablesCatalog")
+var iO8k2 = n("ServiceOptions")
+var i0a0b = n("ServiceQuotaExceededException")
+var iGvMu = n("ServiceSoftwareOptions")
+var izdw4 = n("ServiceUrl")
+var i86CY = n("SkipUnavailableStatus")
+var iiCiI = n("SlotList")
+var iV4qW = n("SlotNotAvailableException")
+var igsqU = n("SnapshotOptions")
+var i5WPJ = n("SnapshotOptionsStatus")
+var iq9mi = n("SoftwareUpdateOptions")
+var inuv4 = n("SoftwareUpdateOptionsStatus")
+var ifQ0X = n("StartAt")
+var iAflM = n("StartTimeHours")
+var ioVlc = n("StartTimeMinutes")
+var iH8dw = n("StartTimestamp")
+var ij4SN = n("StorageSubTypeName")
+var iTJng = n("StorageType")
+var i9x4i = n("StorageTypeLimit")
+var ilDMe = n("StorageTypeLimitList")
+var izzgG = n("StorageTypeList")
+var iBNQ0 = n("StorageTypeName")
+var iLdlk = n("String")
+var i8AwC = n("StringList")
+var ixhkW = n("SubjectKey")
+var iO25g = n("SubjectKeyIdCOption")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var inIVj = n("Timestamp")
+var iCt3N = n("TimeUnit")
+var ivi4T = n("TLSSecurityPolicy")
+var ivq28 = n("TotalNumberOfStages")
+var ii6qE = n("TrafficPercent")
+var iPPfD = n("TrafficPercents")
+var iJWFJ = n("TrafficSplitOptions")
+var ihKlc = n("TrafficSplitRequestOptions")
+var iwOnl = n("TrafficSplitStatus")
+var i7ZoW = n("TrafficStrategy")
+var iWXyL = n("UIntValue")
+var izBRg = n("UncompressedPluginSizeInBytes")
+var ixzYD = n("UpdateTimestamp")
+var iCdtr = n("UpgradeHistory")
+var iJSaI = n("UpgradeHistoryList")
+var iLsXo = n("UpgradeName")
+var ip0mc = n("UpgradeStatus")
+var iO2wX = n("UpgradeStep")
+var i9ssd = n("UpgradeStepItem")
+var iXeF9 = n("UpgradeStepsList")
+var i5J5D = n("UseCaseStatus")
+var iDHqJ = n("Username")
+var i08sP = n("UserPoolId")
+var iOfYK = n("ValidationException")
+var iXd9u = n("ValidationFailure")
+var iOd2V = n("ValidationFailures")
+var iRZ7i = n("ValidationFailureSeverity")
+var i1sgq = n("ValueStringList")
+var ipoml = n("VersionList")
+var ixzji = n("VersionStatus")
+var iAXAy = n("VersionString")
+var ilIpj = n("VolumeSize")
+var iTMdS = n("VolumeType")
+var it0eR = n("VPCDerivedInfo")
+var iga11 = n("VPCDerivedInfoStatus")
+var irFqE = n("VpcEndpoint")
+var itcKD = n("VpcEndpointError")
+var iyh27 = n("VpcEndpointErrorCode")
+var iJJzp = n("VpcEndpointErrorList")
+var iFV0Q = n("VpcEndpointId")
+var iZcUT = n("VpcEndpointIdList")
+var ia0D6 = n("VpcEndpoints")
+var iPF2U = n("VpcEndpointStatus")
+var iMpG1 = n("VpcEndpointSummary")
+var iZVhU = n("VpcEndpointSummaryList")
+var iXSHb = n("VPCOptions")
+var ijmxA = n("WindowStartTime")
+var ictWq = n("WorkspaceConfigurationInput")
+var iZQPB = n("ZoneAwarenessConfig")
+var icxmC = n("ZoneStatus")
+var iuu0t = n("AcceptInboundConnectionRequest")
+var iuc3N = n("AcceptInboundConnectionResponse")
+var iZlc2 = n("AddDataSourceRequest")
+var iLkLY = n("AddDataSourceResponse")
+var iuQ1z = n("AddDirectQueryDataSourceRequest")
+var iUYfp = n("AddDirectQueryDataSourceResponse")
+var iYDa6 = n("AddReplicationPeerRequest")
+var iuiIp = n("AddReplicationPeerResponse")
+var iWLDu = n("AddTagsRequest")
+var iDwxn = n("AssociatePackageRequest")
+var iee1o = n("AssociatePackageResponse")
+var i6NwP = n("AssociatePackagesRequest")
+var iMNf5 = n("AssociatePackagesResponse")
+var iCmWA = n("AttachDataSourceRequest")
+var ir5Tu = n("AttachDataSourceResponse")
+var iKwM2 = n("AuthorizeVpcEndpointAccessRequest")
+var iaTam = n("AuthorizeVpcEndpointAccessResponse")
+var iZmpu = n("CancelDomainConfigChangeRequest")
+var io4ur = n("CancelDomainConfigChangeResponse")
+var ifLaj = n("CancelIngestionJobRequest")
+var ijCwr = n("CancelIngestionJobResponse")
+var ijnGG = n("CancelServiceSoftwareUpdateRequest")
+var iwCiA = n("CancelServiceSoftwareUpdateResponse")
+var ipacn = n("CompareDomainConfigurationRequest")
+var iMuIy = n("CompareDomainConfigurationResponse")
+var ixtqj = n("CreateApplicationRequest")
+var iRjpK = n("CreateApplicationResponse")
+var i1D69 = n("CreateDomainRequest")
+var ixWSa = n("CreateDomainResponse")
+var itwiM = n("CreateIndexRequest")
+var iePCL = n("CreateIndexResponse")
+var iL60C = n("CreateIngestionJobRequest")
+var iKlh4 = n("CreateIngestionJobResponse")
+var iNwyG = n("CreateIngestionStreamRequest")
+var i8Bnr = n("CreateIngestionStreamResponse")
+var iJF0e = n("CreateOutboundConnectionRequest")
+var ipD0n = n("CreateOutboundConnectionResponse")
+var iw7Rh = n("CreatePackageRequest")
+var im4Wg = n("CreatePackageResponse")
+var idFjv = n("CreateVpcEndpointRequest")
+var i0mp6 = n("CreateVpcEndpointResponse")
+var iU60K = n("DeleteApplicationRequest")
+var ihn6N = n("DeleteApplicationResponse")
+var iqCrS = n("DeleteDataSourceRequest")
+var iz46x = n("DeleteDataSourceResponse")
+var iPtk8 = n("DeleteDirectQueryDataSourceRequest")
+var ikbba = n("DeleteDomainRequest")
+var iM4bT = n("DeleteDomainResponse")
+var i9kMa = n("DeleteInboundConnectionRequest")
+var ia3hN = n("DeleteInboundConnectionResponse")
+var i2mF4 = n("DeleteIndexRequest")
+var igbjW = n("DeleteIndexResponse")
+var ix2dR = n("DeleteIngestionStreamRequest")
+var iXiUE = n("DeleteIngestionStreamResponse")
+var iQr9W = n("DeleteOutboundConnectionRequest")
+var iDMr6 = n("DeleteOutboundConnectionResponse")
+var iE69o = n("DeletePackageRequest")
+var iF8fl = n("DeletePackageResponse")
+var ijKeF = n("DeleteVpcEndpointRequest")
+var iOKtQ = n("DeleteVpcEndpointResponse")
+var iupnx = n("DeregisterCapabilityRequest")
+var iK0su = n("DeregisterCapabilityResponse")
+var izdGj = n("DescribeDataSourceAttachmentRequest")
+var ieqKe = n("DescribeDataSourceAttachmentResponse")
+var i6Q19 = n("DescribeDomainAutoTunesRequest")
+var iSw7K = n("DescribeDomainAutoTunesResponse")
+var iqYWq = n("DescribeDomainChangeProgressRequest")
+var iP2Aa = n("DescribeDomainChangeProgressResponse")
+var if7cI = n("DescribeDomainConfigRequest")
+var icTAF = n("DescribeDomainConfigResponse")
+var iWmde = n("DescribeDomainHealthRequest")
+var i2IAk = n("DescribeDomainHealthResponse")
+var iAFsI = n("DescribeDomainRequest")
+var irdPC = n("DescribeDomainNodesRequest")
+var iiu3O = n("DescribeDomainNodesResponse")
+var iTXYx = n("DescribeDomainResponse")
+var iaHhT = n("DescribeDomainReplicationRequest")
+var iQ6xW = n("DescribeDomainReplicationResponse")
+var iVQKl = n("DescribeDomainsRequest")
+var iymjT = n("DescribeDomainsResponse")
+var i1w8m = n("DescribeDryRunProgressRequest")
+var iHbJi = n("DescribeDryRunProgressResponse")
+var iuhPi = n("DescribeInboundConnectionsRequest")
+var i4w6z = n("DescribeInboundConnectionsResponse")
+var iUwUy = n("DescribeInsightDetailsRequest")
+var i7kUi = n("DescribeInsightDetailsResponse")
+var ibTpt = n("DescribeInstanceTypeLimitsRequest")
+var iQszM = n("DescribeInstanceTypeLimitsResponse")
+var iMQ6s = n("DescribeOutboundConnectionsRequest")
+var iOsiy = n("DescribeOutboundConnectionsResponse")
+var iwzsG = n("DescribePackagesRequest")
+var iUnrO = n("DescribePackagesResponse")
+var iBies = n("DescribeReservedInstanceOfferingsRequest")
+var iLthG = n("DescribeReservedInstanceOfferingsResponse")
+var iftE0 = n("DescribeReservedInstancesRequest")
+var ib7MQ = n("DescribeReservedInstancesResponse")
+var iTpny = n("DescribeVpcEndpointsRequest")
+var iKiAf = n("DescribeVpcEndpointsResponse")
+var iHOZ4 = n("DetachDataSourceRequest")
+var iis76 = n("DetachDataSourceResponse")
+var isy5X = n("DissociatePackageRequest")
+var icvYU = n("DissociatePackageResponse")
+var iPntz = n("DissociatePackagesRequest")
+var i6wAK = n("DissociatePackagesResponse")
+var in8yc = n("FailoverReplicationRequest")
+var iqMcF = n("FailoverReplicationResponse")
+var iOhYn = n("GetApplicationRequest")
+var izCWs = n("GetApplicationResponse")
+var i8xw3 = n("GetCapabilityRequest")
+var iTp83 = n("GetCapabilityResponse")
+var iMD1K = n("GetCompatibleVersionsRequest")
+var iPQ8P = n("GetCompatibleVersionsResponse")
+var iJakv = n("GetDataSourceRequest")
+var ih9om = n("GetDataSourceResponse")
+var iQcjJ = n("GetDefaultApplicationSettingRequest")
+var iOF1R = n("GetDefaultApplicationSettingResponse")
+var inREd = n("GetDirectQueryDataSourceRequest")
+var iWx0y = n("GetDirectQueryDataSourceResponse")
+var iiriw = n("GetDomainMaintenanceStatusRequest")
+var iPxkj = n("GetDomainMaintenanceStatusResponse")
+var iIg7c = n("GetIndexRequest")
+var ioT7w = n("GetIndexResponse")
+var iiBN4 = n("GetIngestionJobRequest")
+var i2I2N = n("GetIngestionJobResponse")
+var izKNV = n("GetIngestionStreamRequest")
+var iLUeU = n("GetIngestionStreamResponse")
+var idieJ = n("GetMigrationRequest")
+var icoot = n("GetMigrationResponse")
+var ieD05 = n("GetPackageVersionHistoryRequest")
+var inWPm = n("GetPackageVersionHistoryResponse")
+var iYLKr = n("GetUpgradeHistoryRequest")
+var ijhy7 = n("GetUpgradeHistoryResponse")
+var iPaIA = n("GetUpgradeStatusRequest")
+var i10bp = n("GetUpgradeStatusResponse")
+var i2a49 = n("InsightFeedbackRequest")
+var in1Ze = n("InsightFeedbackResponse")
+var ilCNQ = n("ListApplicationsRequest")
+var im9f6 = n("ListApplicationsResponse")
+var iLFGm = n("ListDataSourceAttachmentsRequest")
+var ic2Gj = n("ListDataSourceAttachmentsResponse")
+var iG6ff = n("ListDataSourcesRequest")
+var iuCoS = n("ListDataSourcesResponse")
+var iA0Lv = n("ListDirectQueryDataSourcesRequest")
+var inIcx = n("ListDirectQueryDataSourcesResponse")
+var ifmCp = n("ListDomainMaintenancesRequest")
+var izzCI = n("ListDomainMaintenancesResponse")
+var iqsQO = n("ListDomainNamesRequest")
+var ieXdp = n("ListDomainNamesResponse")
+var ikGs3 = n("ListDomainsForPackageRequest")
+var iNKIt = n("ListDomainsForPackageResponse")
+var ieIeJ = n("ListIngestionJobsRequest")
+var ixJ2s = n("ListIngestionJobsResponse")
+var iKK6O = n("ListIngestionStreamsRequest")
+var iHVaI = n("ListIngestionStreamsResponse")
+var iGc5k = n("ListInsightsRequest")
+var iu0yw = n("ListInsightsResponse")
+var ikqpX = n("ListInstanceTypeDetailsRequest")
+var ic0SS = n("ListInstanceTypeDetailsResponse")
+var isngK = n("ListMigrationsRequest")
+var iYQhI = n("ListMigrationsResponse")
+var iQCRc = n("ListPackagesForDomainRequest")
+var icUfJ = n("ListPackagesForDomainResponse")
+var iWvMj = n("ListScheduledActionsRequest")
+var ifWk8 = n("ListScheduledActionsResponse")
+var ipODk = n("ListTagsRequest")
+var ixbUj = n("ListTagsResponse")
+var iQCe5 = n("ListVersionsRequest")
+var iQ46X = n("ListVersionsResponse")
+var ijofe = n("ListVpcEndpointAccessRequest")
+var ikHMx = n("ListVpcEndpointAccessResponse")
+var iavWT = n("ListVpcEndpointsForDomainRequest")
+var iTxh3 = n("ListVpcEndpointsForDomainResponse")
+var iOKsb = n("ListVpcEndpointsRequest")
+var iEQr3 = n("ListVpcEndpointsResponse")
+var iXvTk = n("PurchaseReservedInstanceOfferingRequest")
+var iY6Al = n("PurchaseReservedInstanceOfferingResponse")
+var iicrI = n("PutDefaultApplicationSettingRequest")
+var i6tiv = n("PutDefaultApplicationSettingResponse")
+var iOYyP = n("RegisterCapabilityRequest")
+var i9bRi = n("RegisterCapabilityResponse")
+var iXTGu = n("RejectInboundConnectionRequest")
+var ii88F = n("RejectInboundConnectionResponse")
+var i5s8E = n("RemoveReplicationPeerRequest")
+var i4ORZ = n("RemoveReplicationPeerResponse")
+var izi64 = n("RemoveTagsRequest")
+var ivZA9 = n("RevokeVpcEndpointAccessRequest")
+var iKMtj = n("RevokeVpcEndpointAccessResponse")
+var iVtCi = n("RollbackServiceSoftwareUpdateRequest")
+var i26E1 = n("RollbackServiceSoftwareUpdateResponse")
+var iduNt = n("StartDomainMaintenanceRequest")
+var iNxLw = n("StartDomainMaintenanceResponse")
+var iGCMu = n("StartMigrationRequest")
+var i41Va = n("StartMigrationResponse")
+var iipeD = n("StartServiceSoftwareUpdateRequest")
+var i6TOT = n("StartServiceSoftwareUpdateResponse")
+var ieYOp = n("SwitchoverReplicationRequest")
+var iRVlT = n("SwitchoverReplicationResponse")
+var iS3Ed = n("UpdateApplicationRequest")
+var i2lom = n("UpdateApplicationResponse")
+var iSENg = n("UpdateCloneRequest")
+var iJXj0 = n("UpdateCloneResponse")
+var iuv11 = n("UpdateDataSourceRequest")
+var imay9 = n("UpdateDataSourceResponse")
+var iEcux = n("UpdateDirectQueryDataSourceRequest")
+var iMrAw = n("UpdateDirectQueryDataSourceResponse")
+var ibS0f = n("UpdateDomainConfigRequest")
+var iDLKH = n("UpdateDomainConfigResponse")
+var id2sR = n("UpdateIndexRequest")
+var iZ9WD = n("UpdateIndexResponse")
+var iwLx8 = n("UpdatePackageRequest")
+var iBLuu = n("UpdatePackageResponse")
+var iQR8M = n("UpdatePackageScopeRequest")
+var idjYL = n("UpdatePackageScopeResponse")
+var ilI5Z = n("UpdateScheduledActionRequest")
+var iQgs7 = n("UpdateScheduledActionResponse")
+var iXecD = n("UpdateVpcEndpointRequest")
+var iVbDq = n("UpdateVpcEndpointResponse")
+var i0FIt = n("UpgradeDomainRequest")
+var i89QQ = n("UpgradeDomainResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/2021-01-01/opensearch/cc/inboundConnection/{ConnectionId}/accept",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/dataSource",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/directQueryDataSource",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/replication/addPeer",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/tags",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/packages/associate/{PackageID}/{DomainName}",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/packages/associateMultiple",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/application/{id}/attachDataSource",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/authorizeVpcEndpointAccess",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/config/cancel",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/ingestionJob/{IngestionJobId}/cancel",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/serviceSoftwareUpdate/cancel",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/compareDomainConfiguration",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/application",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/domain",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/index",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/ingestionJob",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/ingestionStream",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/cc/outboundConnection",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/packages",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/vpcEndpoints",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2021-01-01/opensearch/application/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/dataSource/{Name}",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2021-01-01/opensearch/directQueryDataSource/{DataSourceName}",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2021-01-01/opensearch/cc/inboundConnection/{ConnectionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/index/{IndexName}",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/ingestionStream/{IngestionStreamId}",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2021-01-01/opensearch/cc/outboundConnection/{ConnectionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2021-01-01/packages/{PackageID}",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2021-01-01/opensearch/vpcEndpoints/{VpcEndpointId}",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2021-01-01/opensearch/application/{applicationId}/capability/deregister/{capabilityName}",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/application/{id}/describeDataSourceAttachment",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/autoTunes",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/progress",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/config",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/health",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/nodes",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/replication",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/domain-info",
+	Code: 200}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/dryRun",
+	Code: 200}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/cc/inboundConnection/search",
+	Code: 200}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/insight-details",
+	Code: 200}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/instanceTypeLimits/{EngineVersion}/{InstanceType}",
+	Code: 200}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/cc/outboundConnection/search",
+	Code: 200}}, DirectMask: 0x2}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/packages/describe",
+	Code: 200}}, DirectMask: 0x2}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/reservedInstanceOfferings",
+	Code: 200}}, DirectMask: 0x2}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/reservedInstances",
+	Code: 200}}, DirectMask: 0x2}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/vpcEndpoints/describe",
+	Code: 200}}, DirectMask: 0x2}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/application/{id}/detachDataSource",
+	Code: 200}}, DirectMask: 0x2}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/packages/dissociate/{PackageID}/{DomainName}",
+	Code: 200}}, DirectMask: 0x2}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/packages/dissociateMultiple",
+	Code: 200}}, DirectMask: 0x2}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/replication/failover",
+	Code: 200}}, DirectMask: 0x2}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/application/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/application/{applicationId}/capability/{capabilityName}",
+	Code: 200}}, DirectMask: 0x2}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/compatibleVersions",
+	Code: 200}}, DirectMask: 0x2}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/dataSource/{Name}",
+	Code: 200}}, DirectMask: 0x2}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/defaultApplicationSetting",
+	Code: 200}}, DirectMask: 0x2}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/directQueryDataSource/{DataSourceName}",
+	Code: 200}}, DirectMask: 0x2}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/domainMaintenance",
+	Code: 200}}, DirectMask: 0x2}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/index/{IndexName}",
+	Code: 200}}, DirectMask: 0x2}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/ingestionJob/{IngestionJobId}",
+	Code: 200}}, DirectMask: 0x2}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/ingestionStream/{IngestionStreamId}",
+	Code: 200}}, DirectMask: 0x2}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/app-migrations/{migrationId}",
+	Code: 200}}, DirectMask: 0x2}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/packages/{PackageID}/history",
+	Code: 200}}, DirectMask: 0x2}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/upgradeDomain/{DomainName}/history",
+	Code: 200}}, DirectMask: 0x2}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/upgradeDomain/{DomainName}/status",
+	Code: 200}}, DirectMask: 0x2}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/insight-feedback",
+	Code: 200}}, DirectMask: 0x2}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/list-applications",
+	Code: 200}}, DirectMask: 0x2}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/application/{id}/listDataSourceAttachments",
+	Code: 200}}, DirectMask: 0x2}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/dataSource",
+	Code: 200}}, DirectMask: 0x2}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/directQueryDataSource",
+	Code: 200}}, DirectMask: 0x2}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/domainMaintenances",
+	Code: 200}}, DirectMask: 0x2}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/domain",
+	Code: 200}}, DirectMask: 0x2}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/packages/{PackageID}/domains",
+	Code: 200}}, DirectMask: 0x2}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/ingestionJobs",
+	Code: 200}}, DirectMask: 0x2}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/ingestionStreams",
+	Code: 200}}, DirectMask: 0x2}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/insights",
+	Code: 200}}, DirectMask: 0x2}
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/instanceTypeDetails/{EngineVersion}",
+	Code: 200}}, DirectMask: 0x2}
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/app-migrations",
+	Code: 200}}, DirectMask: 0x2}
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/domain/{DomainName}/packages",
+	Code: 200}}, DirectMask: 0x2}
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/scheduledActions",
+	Code: 200}}, DirectMask: 0x2}
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/tags",
+	Code: 200}}, DirectMask: 0x2}
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/listVpcEndpointAccess",
+	Code: 200}}, DirectMask: 0x2}
+var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/vpcEndpoints",
+	Code: 200}}, DirectMask: 0x2}
+var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/vpcEndpoints",
+	Code: 200}}, DirectMask: 0x2}
+var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/purchaseReservedInstanceOffering",
+	Code: 200}}, DirectMask: 0x2}
+var t90 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/2021-01-01/opensearch/defaultApplicationSetting",
+	Code: 200}}, DirectMask: 0x2}
+var t91 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/application/{applicationId}/capability/register",
+	Code: 200}}, DirectMask: 0x2}
+var t92 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/2021-01-01/opensearch/cc/inboundConnection/{ConnectionId}/reject",
+	Code: 200}}, DirectMask: 0x2}
+var t93 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/replication/removePeer",
+	Code: 200}}, DirectMask: 0x2}
+var t94 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/tags-removal",
+	Code: 200}}, DirectMask: 0x2}
+var t95 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/revokeVpcEndpointAccess",
+	Code: 200}}, DirectMask: 0x2}
+var t96 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/serviceSoftwareUpdate/rollback",
+	Code: 200}}, DirectMask: 0x2}
+var t97 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/domainMaintenance",
+	Code: 200}}, DirectMask: 0x2}
+var t98 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/app-migrations",
+	Code: 200}}, DirectMask: 0x2}
+var t99 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/serviceSoftwareUpdate/start",
+	Code: 200}}, DirectMask: 0x2}
+var t100 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/replication/switchover",
+	Code: 200}}, DirectMask: 0x2}
+var t101 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/2021-01-01/opensearch/application/{id}",
+	Code: 200}}, DirectMask: 0x2}
+var t102 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/clone",
+	Code: 200}}, DirectMask: 0x2}
+var t103 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/dataSource/{Name}",
+	Code: 200}}, DirectMask: 0x2}
+var t104 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/2021-01-01/opensearch/directQueryDataSource/{DataSourceName}",
+	Code: 200}}, DirectMask: 0x2}
+var t105 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/config",
+	Code: 200}}, DirectMask: 0x2}
+var t106 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/index/{IndexName}",
+	Code: 200}}, DirectMask: 0x2}
+var t107 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/packages/update",
+	Code: 200}}, DirectMask: 0x2}
+var t108 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/packages/updateScope",
+	Code: 200}}, DirectMask: 0x2}
+var t109 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/2021-01-01/opensearch/domain/{DomainName}/scheduledAction/update",
+	Code: 200}}, DirectMask: 0x2}
+var t110 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/vpcEndpoints/update",
+	Code: 200}}, DirectMask: 0x2}
+var t111 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2021-01-01/opensearch/upgradeDomain",
+	Code: 200}}, DirectMask: 0x2}
+var t112 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://es.amazonaws.com/doc/2021-01-01/"}}, DirectMask: 0x8000}
+var t113 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t114 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t115 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t116 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 424}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t117 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t118 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t119 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t120 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t121 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "RecurringCharge"}}, DirectMask: 0x8}
+var t122 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "ReservedInstanceOffering"}}, DirectMask: 0x8}
+var t123 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t124 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t125 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t126 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t127 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t128 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "changeid"}}, DirectMask: 0x10}
+var t129 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "dryRunId"}}, DirectMask: 0x10}
+var t130 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "loadDryRunConfig"}}, DirectMask: 0x10}
+var t131 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "domainName"}}, DirectMask: 0x10}
+var t132 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "offeringId"}}, DirectMask: 0x10}
+var t133 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "reservationId"}}, DirectMask: 0x10}
+var t134 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maintenanceId"}}, DirectMask: 0x10}
+var t135 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "statuses"}}, DirectMask: 0x10}
+var t136 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nexttoken"}}, DirectMask: 0x10}
+var t137 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "action"}}, DirectMask: 0x10}
+var t138 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
+var t139 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "engineType"}}, DirectMask: 0x10}
+var t140 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "retrieveAZs"}}, DirectMask: 0x10}
+var t141 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "instanceType"}}, DirectMask: 0x10}
+var t142 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "applicationId"}}, DirectMask: 0x10}
+var t143 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "arn"}}, DirectMask: 0x10}
+
+var mPpN7 = l(&sSB6V)
+var mrhKV = l(&seVOu)
+var mNiGO = l(&swfQi, &sey0X)
+var mCKAe = l(&sxNxa, &shWNe, &sTqur)
+var m9LU2 = l(&sI2SS, &sg6kR, &sX4uO, &sgYvv, &sv5KE, &sWaVL)
+var mi7lp = l(&sCnTA, &smfmI, &sCEje)
+var mCl69 = l(&shQ2f, &sUp5K)
+var mwK7h = l(&sd9Rv)
+var m6lIv = l(&s80OX, &s1oUa)
+var mcUKK = l(&srGdz, &sbdLz)
+var mc5wf = l(&sIS4I, &s297v, &sKUfI, &sDasc, &sk6IO, &sI35S, &sxisc)
+var mmT5O = l(&scPSt, &sjDp8, &sakY9, &s1Viy, &sBC9I, &sIb6Y, &spPso)
+var miqMN = l(&sGOmi, &s1T8z)
+var mRzW5 = l(&sC1ov, &s4kXB, &sge07)
+var mnLgO = l(&sPzty, &s8TYu, &sGxHo)
+var mA34w = l(&snqUw, &sQ9rE)
+var mr6pR = l(&sVxnu, &ssIZx)
+var mPOvK = l(&sinQ7)
+var mfM0K = l(&sMHBl, &sJQPK)
+var mU6g2 = l(&scD6s, &syKzt, &scHWa, &s69as, &sjjsi)
+var mUw1V = l(&sMaao)
+var mJx5Y = l(&svvTW)
+var mnnph = l(&smBeH, &sFbom, &smmhK, &s8IDx, &sdPOc, &satoc, &su2bt)
+var mGz2N = l(&sVNKD, &sLPAZ, &sAzgs)
+var mVGjc = l(&s7gTW)
+var mHLOP = l(&sif2C, &sAGH0, &sgMuF, &sJTpD)
+var mfbFz = l(&sQGSn, &shuLR)
+var mtkjJ = l(&sXpmd, &spfRY, &sd8gb)
+var mgVxB = l(&s6Mdw, &sSyR9)
+var mxd8u = l(&s6jez, &sal4B)
+var mFOO7 = l(&sm2Kw)
+var mvwL6 = l(&sIf5q)
+var mUmVW = l(&sRsxz, &sFt0y, &s1rUd)
+var mF8fK = l(&sgYix)
+var mKyz3 = l(&sobvb, &sDBKz, &sNF4T, &sBBnK)
+var mT8xo = l(&s7esX, &s0ZHK, &sTgNd)
+var myq4j = l(&sXzd4, &sa1vB, &sXrl9)
+var m2mZk = l(&sHIgr, &srAgW)
+var mwtBj = lh(&hwtBj, &swrYH, &sdCKr, &sLcX7, &sVldG, &spDhY, &sO9kC, &srpIe, &spMeN, &sTa9i)
+var mTUeY = l(&skFXN, &slGGy, &s4yOU, &sOVgJ, &sml1e, &sWfx7)
+var mxC3z = l(&sDGAm)
+var mALih = l(&sicOo, &szrV0, &s0AGM, &szT1a, &sLrWr, &s8PEG)
+var msHIh = l(&sQfuX)
+var mfiTh = l(&sIK6h)
+var ms5ok = l(&s6v3d, &spTdF, &sPJUc)
+var mi1Om = l(&sj8pR)
+var m5ViY = l(&sM1jO)
+var m92Hq = l(&srX8J, &stLja, &sXNad)
+var mltST = l(&sEF1N)
+var mukmj = l(&szu0j)
+var mjtU8 = l(&s6Epm)
+var mbXHS = l(&sl2N2)
+var mct6i = l(&sMX6g, &syQ9V)
+var mt5eK = l(&smC9N)
+var mqysc = l(&sQZGA)
+var m4D0A = l(&szZfM, &sxlh7, &sB1xT, &sBEdg, &sQGu6, &sClpm, &sTNdF)
+var mRqrB = l(&sS8Qu)
+var mXT7b = l(&sKsKj, &scv7l)
+var m3Qj1 = l(&scTxO, &sqkHa)
+var mqf5j = l(&s9yYj, &s3TOm, &sd5BU, &sS7r4, &smJ0P, &sugfq, &swTRe)
+var mf0J8 = l(&sUTVK, &sHHg7, &s1Cg1, &sDxKr, &sslIJ, &suShs)
+var mnn2V = l(&stJvR, &smvvX, &sWBA6, &sngbW)
+var mao4E = l(&sUWLu)
+var mMGH5 = lh(&hMGH5, &sOzB8, &sOenR, &sKgN5, &sA058, &sccyo, &sPKcI, &sk7rN, &ssgZE, &shIbm, &siPNy, &sUHP7, &srlE3, &s7yN9)
+var mIntx = l(&sPpjd)
+var mquwQ = l(&sX2qv, &svFkW)
+var mNhoC = l(&soHhb, &sjQ7O)
+var mJPFy = l(&sjUeT, &s70pS, &s8q7d)
+var mlQqC = l(&sDL16)
+var mmHnQ = lh(&hmHnQ, &st4bQ, &snaIK, &s5AY7, &sUfpc, &s4e1Q, &sucI2, &sIL4P, &sQdtw, &s6RBA, &s05Zo, &siN2q, &sCBuX, &sFTui)
+var mYRZC = l(&s1fLi, &s2AyD)
+var mqNf5 = l(&sit4o, &sKgLO, &sN5uU, &s8cRS)
+var mJ8ay = l(&swMLB, &s2skQ)
+var mRI6P = l(&sFV0O)
+var mg4mp = l(&sOENo, &sIa0p)
+var mN4ly = l(&sYZvh)
+var mwZsx = l(&sfwPD, &sUmB1)
+var mf3oJ = l(&sM1Di, &sietU, &sf4ne, &s1nNV, &sstpb, &sFxky, &sF4MH, &sOPXK)
+var mrXRE = l(&sXdI4)
+var mjwQK = l(&sFA9z, &ssfBr)
+var mLmdM = l(&sCQG2, &sIFqz)
+var mE975 = l(&stKji)
+var mbw5y = l(&shhgI, &sA8xG)
+var mvLoz = l(&sZ95W)
+var mM6WD = l(&s5J9s, &sAjYA, &sLiHQ)
+var mLh3I = l(&so1ur, &sSIjx)
+var mVaEN = l(&sXRcm, &sawhV, &sY4ml)
+var mygKN = l(&smBwz, &snJtT, &s9fB3)
+var m41sg = l(&syOnQ, &s6cEM, &sRVT4)
+var mJ0Jg = l(&s33U4)
+var mG9RC = l(&sU0Zy, &sRHpu, &syuuR, &snKRH)
+var mnjRf = l(&sh2As)
+var mqqth = l(&sdTCI)
+var mn9tU = l(&sjmib, &s2LkV)
+var m1nGy = l(&slJ36)
+var mVgEv = l(&sCY85)
+var mPj2I = l(&ssA7M, &swkb7, &sThcw, &sGYJ4, &sopBW)
+var mwRdr = l(&scQhs, &sJYej)
+var mI5AL = l(&shBqv)
+var mOapk = l(&s8Kmj, &s8msO)
+var m6xqy = l(&swWeE)
+var mr1bg = l(&sQBiD, &sMGKr)
+var mJN5q = l(&sQLZ1, &smENa)
+var mLvZ3 = l(&sTtqh)
+var mfbXT = l(&sIqoL, &slbmn, &sKkmF, &sjEbo, &sBHRp, &szNWN)
+var mwLDm = l(&s814A)
+var mOgAK = l(&socDz)
+var mXSl0 = l(&siFOT)
+var mVF5j = l(&sf06D, &sifiY, &sb6WM)
+var mY3Ft = l(&sXCiT, &s8Dvd)
+var mQ3Zi = l(&sGDZ8, &sBvW4, &sDSjN, &sHm3D, &sKT9w, &se874)
+var m2atc = l(&s6HiB)
+var mKhof = l(&s1AKK, &s41CZ, &sSs2K)
+var mtVCA = l(&sUefy)
+var m2VXT = l(&se50D)
+var msnr1 = l(&sfcNq, &sQTEM, &sbd73, &sU2fd)
+var mZCP2 = l(&s73Q5)
+var m9GLv = l(&s6DDe, &sMvZu)
+var mvZUR = l(&sKYqd)
+var mp1wP = lh(&hp1wP, &s2GxF, &sqZyX, &sxiHP, &sSfvm, &sPz6R, &sZDho, &sUzoX, &s7VBa, &shSzq, &sudge, &sAFCl, &sydzX, &snWsd, &sYmju, &si6N5, &sDFjg, &su3V1, &sTnB9, &sudyK, &sNKvq, &s0UcQ, &sRsH0, &s9TdK, &s9rnM, &sg69I, &sdrmY)
+var mmX54 = l(&sC4U5, &sESra, &sC7Nj, &sQXC5, &siSar)
+var mZKSN = l(&sorDo, &safMb)
+var maO9P = l(&syOR4, &sUx2W, &sRkOQ, &sAX3n)
+var mDGBW = l(&sLHck, &sRW3r)
+var mRCnz = l(&sJLVd)
+var maqEb = l(&sOqK4)
+var mEPMi = l(&sfnIU, &ssTFW, &shGc7, &sFDnG, &sRc1G, &syjfd, &sQ1gH, &s21u3)
+var msueX = l(&svjEN)
+var m8MSJ = l(&snB5v)
+var msuZr = l(&sHo1o, &swpzA, &szzcp, &s8Cpq, &sdmYE, &sOf7d, &s7mGL, &sLicB)
+var mYvHE = l(&ss3pg)
+var mK6C3 = lh(&hK6C3, &sMIy0, &slV3r, &s1gLC, &srMqh, &sCbj0, &s5HJS, &sZath, &sXMd6, &sHFPz, &sbZhR, &sICe2)
+var mPoMG = l(&stWIB)
+var mgaw3 = l(&sgVA8, &s0WSW, &sXJFS, &s4ceg, &s5uvr)
+var mPdfb = l(&sgPyi, &sewkd, &sFdaI, &sLzZn, &sIien, &sjZCM, &sgshA)
+var mbxRH = l(&stwmD, &sdKNk, &s3RpI)
+var m1DPe = lh(&h1DPe, &syoxH, &sDnvY, &s0jZj, &sQZEq, &sq4Ye, &sgXtZ, &spG4u, &svHQG, &sUlit, &szMFq, &sRuzf, &s0ldA, &sbbmY, &ssh5X, &sJqww, &sLDZc, &sew8x, &sF0hU, &s9xge, &sMNvy, &sRvsz, &scoC5, &sLyua, &s3hd4, &sBkGU, &smuDl, &sdAcE, &s4vQb, &sluBf, &szTZt, &sLOJu, &slcya, &s5FSM, &sJ2oa, &snh3t, &soVm7, &sB9d7, &smdWX, &sgPrZ)
+var mrTN4 = l(&s7juY)
+var m9MA8 = l(&sKVso, &seq0P, &smGm9, &so7Nf)
+var mb5rk = l(&sGwQv, &sQ8hy)
+var mpntU = l(&sDmE2, &sWdxF, &sGdFj, &srBeJ, &so8Nj, &s5ipY)
+var mI5bt = l(&syfEP, &siGDu)
+var m1XJ7 = l(&sYDAu, &spv58)
+var mUsiW = l(&sZxti, &sNa0L, &s0b8h, &sXjtp, &s80ib)
+var muZkI = l(&sCp4F, &slbYf)
+var mOSaK = l(&ssPBk, &sVh60, &sFRd3)
+var mS8MK = l(&snO6q, &sO5R0)
+var marUL = l(&sNX7p, &swC8d)
+var m48XQ = l(&sLsbJ, &s7sXG)
+var mALnw = l(&sczzC, &shaVn)
+var mHMcp = l(&sEWtO, &siFAi)
+var m52ON = l(&sFT0g, &sgdqb)
+var mg82g = l(&sM2oX)
+var mzOkL = l(&suyH4)
+var m3WN5 = l(&sYm6v, &sz1Up)
+var mYVsB = l(&sQDEH, &sFlOY, &sICKC)
+var mq2Rq = l(&sioYp, &sezw1)
+var mWXeG = l(&sYLE4)
+var mcsjt = l(&sDQqz)
+var mifsc = l(&stpTH, &sUWsC, &s41mV)
+var m2uJo = l(&stSuL, &saiSF, &stEwU)
+var mJbjj = l(&sdS6p, &s6sAB, &sJsyk, &syRbJ)
+var m0RnS = l(&sSlIm, &s00Su, &s3HIe)
+var mt5FI = l(&s8NAP, &sPXGF, &seAmT, &sm2ey, &sgxkP, &sCt85, &sPxoY)
+var m4y5o = l(&s2h0a, &siJVE, &sDZ5n, &sL7bv, &s8Hkw)
+var m1aZl = l(&si81l, &s3CyQ)
+var mGHX5 = l(&sUg6U, &sMzVE, &s47g7, &sYl7B, &s0Pys)
+var moGmo = l(&sA9h3)
+var mNJvA = l(&siE7K, &sh7CN)
+var mttZr = l(&smOSZ, &s86Fz, &s32X4, &shv2P, &sLZp1, &sg279, &sCVwt, &sMk7y)
+var m3VvC = l(&sWAKz, &sjfAS, &sZ7BT)
+var mZRgS = l(&sAqz3, &s5f8M)
+var mJ9lo = l(&sbvBa, &sP5Zx)
+var mZhqQ = l(&s9Abf, &s5dvM, &s7HK1, &sQdSe, &sRFdy)
+var mc8fP = l(&sPP9f)
+var mtmjA = lh(&htmjA, &sUaqw, &sHNcX, &sRHnJ, &sP4EJ, &sCxK4, &sCAFW, &sGVDV, &s1bZr, &sIFSr, &sZIFb, &sQYlh, &sExlK, &sZBT6, &s3dXg, &sx33b)
+var mAcEe = l(&swS0r, &sIYOz, &sfV5z)
+var myvwi = l(&sw4vZ)
+var mwYgG = l(&sYJGO, &s8mFh, &sYbea, &sbFsf, &swZPq, &sAP1t, &sGwjK, &srtjA)
+var mx1u5 = l(&sZAG5)
+var myYn1 = l(&sjg0n, &sT5ho, &sSL6E, &sYYV8, &sxsvp, &seHTm, &skKFB)
+var mBBgT = l(&s4mAV, &s49aJ, &sRL9I)
+var mLg8g = l(&sbCfz, &s41NS, &sDS7M, &syDmY, &sOucH, &si69i)
+var mm0Yk = l(&sNOR5)
+var mgjtp = l(&seeeV, &sr14Y, &s7Ytm)
+var mCDyl = l(&sgkOE)
+var mBvsg = lh(&hBvsg, &saJtB, &sCZAj, &sbhM2, &sAtwF, &s3MBJ, &s8NfE, &sgwON, &sAwUW, &sOiSB, &sZDAS, &sRmnW, &sbwpm, &suZj1, &sV0S6, &sAJPM, &sv27E)
+var mm9qb = l(&sESnl, &s1wKL)
+var mNuJB = l(&sVg5S)
+var mDdn5 = l(&sSOi1, &sENnE, &sSydi, &sAdZF, &sjGvd, &sfQKS)
+var m2LC7 = l(&s2Vvw)
+var myaa9 = l(&sumgA, &sZ2bh, &scN2x, &sMP3I, &skGqO, &sjJyv, &sPAvS)
+var m7zCg = l(&s73yj, &s3i85)
+var mLUzf = l(&szEJa, &sPWIF, &svlfK, &s1bJj, &ssoj6, &sCELQ, &sXZHe, &sjT5l)
+var mXTW8 = l(&sDueX, &sT1B9)
+var mCipt = l(&smese, &sBghI)
+var mFjwt = l(&s1XfA, &s0TPi)
+var mCdzK = l(&sr9VZ)
+var mY7gO = l(&sW2mG, &sVFvx)
+var mP9mI = l(&sB6vF, &so3vp, &sI0bV)
+var meycu = l(&sLwdX)
+var mB9ZH = l(&sT3oI, &sx1O3)
+var myog5 = l(&sO77e)
+var md0q5 = l(&sjAxQ, &sIQAC, &sjbbN, &s5QWW)
+var mTQvw = l(&suIs4, &styLc)
+var mApcv = l(&sgbXD, &sBgTw)
+var m7vIh = l(&saI5u, &srxEk, &srrXb)
+var mVARh = l(&sbqX0, &s71qm)
+var mryLN = l(&s1vpf, &sbDBB)
+var mGHB1 = l(&sMXie, &suTRm)
+var mbwJg = l(&sJ561)
+var mdb1U = l(&sTHuS)
+var mNTtm = l(&sIN7h, &sHE7F, &scdzp, &sWv68, &sRKHt, &sPum2, &sHjPe, &swwkK)
+var miNli = l(&scX0j)
+var mWH49 = l(&slXjA)
+var mkE7r = l(&sjrKw)
+var mauym = l(&sqANR)
+var mBWs9 = l(&svKFH, &sAmOo)
+var mGGLn = l(&sXK0a, &s6DB2)
+var mWDZN = l(&si4jU)
+var mQAT3 = l(&svZmI, &sIx3u, &s3Oc6, &sxcOt, &sZRQl)
+var mLYm0 = l(&s5Xmk, &s7sxU, &snxhc, &sSL3r, &sU2an)
+var mNK68 = l(&sJW5j, &shj9c)
+var meC8n = l(&sjZ9s)
+var mwyBx = l(&s83w6, &srMM8, &s3aiy)
+var m2na6 = l(&sMg21, &sITwd)
+var m8DIu = l(&sEnRW)
+var mbDYc = l(&sAHMU, &s19lH)
+var mUNlZ = l(&scHiY, &sMUS1)
+var mCH8i = l(&sd4hn, &sDdKr)
+var mRHSF = l(&s20xl, &sfveH, &s4XiC, &s8MiG)
+var m6wQC = l(&sK0qa, &sO4fa, &siBN0, &spfWq, &sQ2c1)
+var mD7XY = l(&sosai, &sxBTs, &sjpBP)
+var mnrDq = l(&shq7t, &sxg2v)
+var m3zOj = l(&sBR32, &s8yXm, &stFYt)
+var msecV = l(&sj2Xj)
+var mRxfG = l(&swjjS, &sV9Sh)
+var miuPQ = l(&sd17W, &s0e5g, &s4Tkq, &sGgeo)
+var mpydz = l(&st6Ga)
+var m3qgg = lh(&h3qgg, &sHerO, &sLBTP, &sG8G8, &sZz5X, &sd7x5, &sV3xC, &sEWnz, &sPbVg, &sVnLP)
+var m649V = l(&sLWAI)
+var mACt1 = l(&ss0oL, &sXaHo, &sMRLs, &sqalZ)
+var mO1NK = l(&sWsmc, &sbOLt, &suH6x, &sx6nF)
+var mpBAi = l(&sTYJE)
+var m4i1W = l(&sSbFl, &sxK7l, &slLhf, &sD4Le, &sc8Tw, &szV7R, &sEgcC)
+var mXLD0 = l(&sEPS5, &sSTPJ)
+var mtLhg = l(&sAZUM)
+var muxAZ = l(&s12tP, &sNXrF)
+var mccGt = l(&sNk2O, &s7x70, &s93pS)
+var mKaLY = l(&sx0ra, &s9Lhr)
+var mF2EX = l(&snjgZ)
+var mbLFE = l(&szDn6)
+var mB8Gf = l(&s8wHR, &sSvfo, &sz3yc)
+var mXIbC = l(&sBRvc)
+var m8bnt = l(&s5Fsp, &sOPnx)
+var mDWgb = l(&sYCNF, &sJppk, &scjbg, &sKY2O)
+var mq3NL = l(&sVNN4)
+var mF84A = l(&s3jGf, &sSHzt)
+var mkaKr = l(&ssZFM, &sHON3)
+var mtQGO = lh(&htQGO, &saItr, &sv11K, &sxKHR, &snHKQ, &s0uOz, &sKGfF, &soe1A, &siLM7, &sDrq7, &spz2m, &sP1Xb, &sXxHX, &sTk3t, &scAF5, &s475m, &sfajZ, &s8GlZ, &sVl6z, &soub5, &s710g, &sz8GX, &sDBSL, &soRyE, &sDJuH, &s67WS, &s2jWN, &slzMY, &s54Kh, &sBESd, &szfrX, &sw6ds, &sxWOV, &sL5Gb, &sjzxG, &sqYdb, &s1njW, &s1kPf, &sHR99, &seNif, &ss1Jt, &shSAV, &sCcBa, &sasEm, &sJx0U, &suVi3, &sHbmo, &sSOiW, &stxZq, &sOd8S, &s6PyY, &spqLS, &sJ4y1, &sl0l5, &s4W0z, &scUpX, &sh3Im, &sdJkP, &sujx6, &sM68F, &s0lgV, &sVLgd, &sY2u5, &sqDYk, &s2ZCQ, &synWN, &s1XK9, &shTUN, &sIrIW, &sb4BX, &syuRS, &sKLfS, &saf0v, &skAlt, &slK7s, &sTptV, &syXnS, &sreWm, &szvRu, &sS5Cx, &sFbq9, &sw994, &s15Hx, &s47f5, &s9GKq, &sOzhE, &snQd8, &syACM, &sJrKu, &sWsKy, &snnwq, &s3veN, &sQhHG, &s4FVB, &s6Wpd, &sEgMU, &sspcO, &sPyue, &s7qCj, &stpQh, &sjitI, &s3adQ, &sq6Pg, &sgVkQ)
+var mmj9I = l(&siCiO, &swjf4, &sSCoi)
+var mUaBo = l(&su3eO, &sVjm7, &sj0W4)
+var mYQ2c = l(&swzmE, &svqFg, &syfN1, &sPtlF, &sd4gp)
+var mR4Yp = l(&sieLu, &szbGI, &siQv1, &suffr, &sti1A, &s7Ftj, &sHV7f)
+var mXfSx = l(&s0HnY)
+var mCa9V = l(&s2l4v, &sQUoV)
+var mARJd = lh(&hARJd, &sMHqY, &s6hWg, &sa92t, &sLdSf, &s8JvF, &sajyG, &sp7eH, &sojNp, &s3Wsv, &soKTV)
+var mhmeQ = l(&s23I4, &sB76k, &sOMwM, &svIRO)
+var mqAyG = l(&shNgB)
+var mW4HS = l(&s8tEj, &sIZQQ, &sTTmH, &sTFkC)
+var mz0Wh = lh(&hz0Wh, &sWdx0, &s8FOF, &swYii, &sozw2, &sZ7kE, &sQteT, &sLdq6, &sFqJD, &sjj18, &svVYu, &sGqqz, &slyz6, &spKX0, &ssTDj, &s3q9g, &soAW7)
+var mRsoa = l(&slQ3g, &siRTt, &sxJRl)
+var m8iHf = l(&sIOU6)
+var m5VVL = l(&sG7Jx)
+var mLAif = l(&sOzBd, &sqbmB)
+var mcGns = l(&sgQjh)
+var m4E8P = l(&s6wda, &sUmzl, &ssf1X)
+var mznrp = l(&sP4EA, &so7kR)
+var m49SE = l(&sYA7c, &sZOXJ, &s09BV, &sqww3, &sjMvs, &s9ND5, &s9MWp, &sNpJV)
+var m8lNG = l(&szUaa, &sGtWC, &sGz8B, &sOPVN)
+var myh9D = l(&sqtVW)
+var mbkWj = l(&sZ6hA)
+var mR2Rr = l(&svcQb, &sgdBQ, &smYMM, &sF1BC, &sGXPf)
+var mrJDz = l(&sQqK1)
+var m7GJU = l(&snk3Z, &svUki, &s07Os, &s9d2p)
+var mA4Cf = l(&sem8l, &sfVQV, &sMT8v, &sOJdi, &snJRt)
+var mtfxZ = l(&sDod0, &sM2rN)
+var moQaM = l(&sQEE6, &sqOsM)
+var m9s3T = l(&sBeog, &sSFan)
+var mM3Ep = l(&sSZLQ, &sEj63)
+var m8i1e = l(&si6Jy)
+var myP7y = l(&s14nb)
+var m2Ag1 = l(&s3N4A, &sd98Z, &sJt6E, &snr84)
+var muJ18 = l(&s8thq)
+var ma60s = l(&sctHG, &sWinO)
+var mnHC0 = l(&svdoi, &sXMQh, &seOtu, &sAqpj, &sYEYD, &sN0Y9, &sFkAW, &seEtA)
+var mgzWT = l(&s9nqv, &sygCy, &sq8M0)
+var mx8iK = lh(&hx8iK, &siv0e, &sVkDj, &s0q8H, &sVrmj, &sfktT, &sPlZP, &sEK6y, &s8hTV, &shzBY, &sPfWf, &sQoUJ, &s0QuE, &sAvq8, &sgWU1)
+var mEgWR = l(&s45P9)
+var m4b59 = l(&sa40w, &sUji3, &sdBT7, &sNipG, &spYYv, &sF0mI, &sq2vI, &sD2RS)
+var mURmd = l(&sv5OU)
+var mFubK = l(&sqhEP, &sEUbD, &s0J8K)
+var mmHkZ = l(&sc2lS)
+var mvunP = l(&szfzD)
+var mqdrh = l(&szxNR, &sPlWj)
+var mDmMM = l(&sWRfN, &sVtAq)
+var mbhjY = l(&sCyxC, &s1KOH)
+var mQrtH = l(&st6TI, &sZRxU)
+var mOO3k = l(&stHFz, &sqQkf, &s6uIn, &sdYFW)
+var mdTYB = l(&sF1CK)
+var mf0ve = l(&sOT9r, &sbsDZ)
+var m1l43 = l(&sBKr7)
+var m9Fr3 = l(&sB6oJ, &sikLt)
+var m8jc8 = l(&s3H3A, &sThT8, &s1c9u, &sZXZR, &sfARQ, &s5P9t, &sG5iF)
+var mZtRE = l(&syAvO, &sHlWY, &saV9w, &s6Fat, &sxcfe)
+var mrGIs = l(&snBK4, &skVTJ)
+var mHv7o = l(&sLedL)
+var mtUu8 = l(&sJdmt, &swEH2, &soKmq)
+var mPuZM = lh(&hPuZM, &seIub, &sQraB, &spqAs, &syEXS, &ssdCQ, &sIpuS, &slavS, &svgkL, &sG47k)
+var m41l2 = l(&s2e2P)
+var meeX4 = l(&sXhYy, &smg5M)
+var mI8wD = l(&souBM, &sJlNW, &sj6q0, &sEyAh)
+var mnTYT = l(&soRd3, &sUF0e, &sVPsN)
+var mkUQ4 = l(&sAeJq, &sg4G0)
+var mcLZB = l(&sAmoM)
+var mA91j = l(&sD2NN)
+var mKuVC = l(&sDTB3)
+var mO8k2 = l(&s5Kvd)
+var m0a0b = l(&sqpX5)
+var mGvMu = l(&s0TZA, &s6Swh, &sgWOT, &s58Fx, &sKt8T, &svEpf, &s1iYh, &sf7mH)
+var m86CY = l(&sxWej, &sEzlO)
+var miCiI = l(&srpzd)
+var mV4qW = l(&syBZG, &sMLWD)
+var mgsqU = l(&svzQR)
+var m5WPJ = l(&sr01b, &srChE)
+var mq9mi = l(&sVJBy, &sCJQZ)
+var mnuv4 = l(&sRMGa, &sqLdD)
+var mTJng = l(&sRnOc, &srsKT, &smLPr)
+var m9x4i = l(&sysSm, &sMWYd)
+var mlDMe = l(&s6eGd)
+var mzzgG = l(&sRBKn)
+var m8AwC = l(&sC1Gl)
+var mO25g = l(&sNwle, &sHWZ7, &sGt23)
+var m40B7 = l(&stmIz, &sevSQ)
+var mvT8A = l(&suvtv)
+var mOkKV = l(&sJb8b)
+var mCt3N = l(&sUagw)
+var mvi4T = l(&s3a9g, &sd4Lq, &sbXAp, &sNGNG, &sdhec)
+var mPPfD = l(&sKa1s, &sE8qi)
+var mJWFJ = l(&s582S, &sTNxi, &ssRZr)
+var mhKlc = l(&sxNZY, &sUHfW)
+var mwOnl = l(&sH5Xr, &sAi0M, &sXtx4)
+var m7ZoW = l(&sg7Gm)
+var mCdtr = l(&sRd8z, &sh7rJ, &szjgx, &sso1q)
+var mJSaI = l(&s5qfo)
+var mp0mc = l(&s4dMr, &s7QnB, &svTtl, &smNNS)
+var mO2wX = l(&snQZK, &sNG3p, &sFTG8)
+var m9ssd = l(&sJpZj, &scSMm, &smnWo, &snLAr)
+var mXeF9 = l(&sUnnD)
+var m5J5D = l(&sVaWG, &s8YbW)
+var mOfYK = l(&sCVAt)
+var mXd9u = l(&sBeKe, &sUEXQ, &svXI1)
+var mOd2V = l(&swixA)
+var mRZ7i = l(&sYK3g, &sytC0)
+var m1sgq = l(&sG6dd)
+var mpoml = l(&sXki9)
+var mxzji = l(&sn5HG, &sQkSp)
+var mTMdS = l(&sEai5, &sS6Xg, &sVu1C, &s9eNl)
+var mt0eR = l(&sMuum, &sO0EQ, &spjDF, &sT5Dq, &sPDtO)
+var mga11 = l(&saHJi, &sBZyA)
+var mrFqE = l(&soRYl, &sqnNP, &sJlOG, &sEOkO, &sbqo7, &s7r5G)
+var mtcKD = l(&sGM4K, &s6nl2, &sC6pw)
+var myh27 = l(&sVH5T, &sdzAy)
+var mJJzp = l(&sGaRK)
+var mZcUT = l(&sTbob)
+var ma0D6 = l(&sqBce)
+var mPF2U = l(&skCHE, &skmRt, &sHX6c, &syN26, &sdWaT, &sKZav, &snbfC)
+var mMpG1 = l(&sDvYw, &sPYeu, &sfiSM, &sHDK0)
+var mZVhU = l(&sLEDT)
+var mXSHb = l(&sDfRl, &saEWE, &slFdH)
+var mjmxA = l(&s6SpV, &skjSq)
+var mctWq = l(&s6Z5K, &sSvRj)
+var mZQPB = l(&sDij0)
+var mcxmC = l(&scUJv, &sOcLp, &sh2ht)
+var muu0t = l(&sGbkj)
+var muc3N = l(&stTdl)
+var mZlc2 = l(&sDfT2, &siGJr, &s0000, &sf6EN)
+var mLkLY = l(&siU39)
+var muQ1z = l(&sk14d, &sYrmA, &slDyk, &sTnW8, &sK4ZQ, &sbcAd)
+var mUYfp = l(&sE0hv)
+var mYDa6 = l(&sFI5e, &ssXC8, &sLjsE)
+var muiIp = l(&sqQ4n, &szrVG)
+var mWLDu = l(&s813X, &seqFf)
+var mDwxn = l(&sWAEv, &sCFah, &spzdr, &scplO)
+var mee1o = l(&stniK)
+var m6NwP = l(&sogIz, &sTowy)
+var mMNf5 = l(&siDDN)
+var mCmWA = l(&s0BBm, &sNr1o, &sxF08, &sFjDG, &sallZ)
+var mr5Tu = l(&s05tS, &sYW0i, &suUax, &szsyn, &sjTHV)
+var mKwM2 = l(&skMs9, &s9MmY, &swFlY, &sPfee)
+var maTam = l(&sYuqB)
+var mZmpu = l(&sqQ7j, &sPBy7)
+var mo4ur = l(&sGR5z, &srOkc, &skJtJ)
+var mfLaj = l(&sHczC, &ssZsi)
+var mjCwr = l(&sM3K6, &sfAb6, &sYdZu, &se1OS)
+var mjnGG = l(&s5W9O)
+var mwCiA = l(&sBnOr)
+var mpacn = l(&s7xbM, &slVX3, &szQnx)
+var mMuIy = l(&sWb51, &sdLz7, &sb7Ii)
+var mxtqj = l(&sshiD, &sWN0f, &sxxAw, &sz7f9, &sqR67, &sxuYF, &stNyw)
+var mRjpK = lh(&hRjpK, &sj2Bv, &soF1S, &sFE1g, &sw6I3, &svBNX, &s45yQ, &syauC, &scecQ, &sw3f5)
+var m1D69 = lh(&h1D69, &shox2, &shDYg, &sVTzX, &sY1nP, &syNvC, &sjUs1, &sBQgM, &sjZ9H, &s53nB, &s4GM9, &sfmsq, &sHrXz, &sFBbG, &sS0Pj, &sPLdS, &sIrnD, &snC2U, &sCiSm, &sZZ7Y, &swJsU, &sUDMR, &sRfMm, &sSjER, &szPPb, &sFjoD, &sLq4b)
+var mxWSa = l(&s2CZj)
+var mtwiM = l(&sF3w1, &sDR6B, &srHA6)
+var mePCL = l(&s0Vbb)
+var mL60C = l(&s8UPr, &syjgq, &s6IEj, &sDl8R, &sqpQl, &shVKH)
+var mKlh4 = l(&sUfnX)
+var mNwyG = l(&sNvhG, &spixP, &sr8Pg, &snMqp, &sQYhh, &sTiPu, &sYfDv)
+var m8Bnr = l(&soXGx)
+var mJF0e = l(&slZoW, &scy9p, &s43Ol, &sFsPv, &sRDyo)
+var mpD0n = l(&sVUUL, &sBIJY, &sJywL, &sMOcV, &sKoql, &s0WKj, &sqimg)
+var mw7Rh = l(&sVElj, &szApL, &sDFq7, &sxXbi, &sjFmr, &sUMOl, &sZiti, &sJ1KS)
+var mm4Wg = l(&sqxFv)
+var mdFjv = l(&srsUI, &siZOW, &sgT62)
+var m0mp6 = l(&sVU0i)
+var mU60K = l(&s1tCi)
+var mqCrS = l(&sOMDK, &sZGvZ)
+var mz46x = l(&sL6XY)
+var mPtk8 = l(&sr8xU)
+var mkbba = l(&sZol1)
+var mM4bT = l(&sZTGv)
+var m9kMa = l(&su6fZ)
+var ma3hN = l(&sxEiq)
+var m2mF4 = l(&sa3ZM, &sdcNh)
+var mgbjW = l(&sdxbt)
+var mx2dR = l(&sOSXy, &shUWE)
+var mXiUE = l(&s1Wah, &sibFL, &sjYfp, &s12tF)
+var mQr9W = l(&sXR8y)
+var mDMr6 = l(&sXTDC)
+var mE69o = l(&swwVt)
+var mF8fl = l(&s9oB6)
+var mjKeF = l(&smKnX)
+var mOKtQ = l(&sQ3aQ)
+var mupnx = l(&sooZq, &s04YE)
+var mK0su = l(&sxxtP)
+var mzdGj = l(&sFWC9, &s7q1b)
+var meqKe = l(&swA5h, &slzLy, &s02zp, &srBTn, &sR3zn)
+var m6Q19 = l(&sDMBM, &sWTWf, &sRKLN)
+var mSw7K = l(&sqE2Q, &sETh9)
+var mqYWq = l(&si92d, &s09iK)
+var mP2Aa = l(&sdZA0)
+var mf7cI = l(&swU4v)
+var mcTAF = l(&sIRiO)
+var mWmde = l(&sVLUk)
+var m2IAk = lh(&h2IAk, &sXocL, &sRYQV, &s7D98, &sGkK7, &sc9Vf, &sPceV, &shhrg, &sj0iY, &skGks, &sU4RX, &slg5T, &sCORg, &sZs86)
+var mAFsI = l(&sTzWG)
+var mrdPC = l(&sw2eF)
+var miu3O = l(&sdwFb)
+var mTXYx = l(&sazLc)
+var maHhT = l(&sdGVE)
+var mQ6xW = l(&shW7w, &sucOL, &sPDbY)
+var mVQKl = l(&sfMI0)
+var mymjT = l(&syKCp)
+var m1w8m = l(&sNb5E, &svyXr, &sOHBO)
+var mHbJi = l(&stwOn, &s4d9T, &s2Oin)
+var muhPi = l(&sNmMY, &sp7Cj, &snuCK)
+var m4w6z = l(&sc9gv, &sDOLI)
+var mUwUy = l(&syPHP, &scisC, &shez1)
+var m7kUi = l(&sV1at)
+var mbTpt = l(&sIsni, &s9RmT, &sbIma)
+var mQszM = l(&sWZlP)
+var mMQ6s = l(&sSqX8, &sGXsz, &sDxvE)
+var mOsiy = l(&sCr9Q, &skKiO)
+var mwzsG = l(&s850D, &sx4ee, &s6777)
+var mUnrO = l(&sH81d, &st1S3)
+var mBies = l(&sbryt, &sEMvP, &sgHvU)
+var mLthG = l(&sxcbz, &sVcNV)
+var mftE0 = l(&sneSi, &sntx0, &s0JiR)
+var mb7MQ = l(&s2MSn, &sSYkX)
+var mTpny = l(&sWNSx)
+var mKiAf = l(&sViUR, &sEHJT)
+var mHOZ4 = l(&slBhX, &stt2j)
+var mis76 = l(&sNnSf, &szzIM, &sleqg)
+var msy5X = l(&sAtNJ, &sUeFg)
+var mcvYU = l(&sUCh4)
+var mPntz = l(&sDg80, &sdln9)
+var m6wAK = l(&s05lb)
+var mn8yc = l(&sFQ7w, &sUKGZ, &slBHz)
+var mqMcF = l(&sLWeX, &sCM7x)
+var mOhYn = l(&sMS7s)
+var mzCWs = lh(&hzCWs, &sg0Mz, &sI4qB, &sb64G, &sFoBw, &sPXjt, &sgkPo, &stavn, &s2ySW, &s7GUk, &s0IdF, &sHjUL)
+var m8xw3 = l(&sBGgi, &sDHb4)
+var mTp83 = l(&seIMi, &sBo4F, &sncNO, &sOWpn, &s9os8)
+var mMD1K = l(&sKtOD)
+var mPQ8P = l(&sw4N6)
+var mJakv = l(&sSVyR, &sGMNu)
+var mh9om = l(&sUe3A, &syxxh, &s38Ij, &sC9Cq)
+var mOF1R = l(&sZI9p)
+var mnREd = l(&sKk7c)
+var mWx0y = l(&s91GZ, &s77Ow, &sfjy9, &sJbS7, &sYjyC, &sqBfb)
+var miriw = l(&sAt2w, &sXHiC)
+var mPxkj = l(&sSuTM, &sm3Hm, &sTact, &sPjb5, &swD7q, &su936)
+var mIg7c = l(&s9hwS, &snu93)
+var moT7w = l(&s4v6k)
+var miBN4 = l(&s07Cy, &soZhd)
+var m2I2N = l(&s2coK)
+var mzKNV = l(&sORvX, &sI3Z0)
+var mLUeU = l(&s0ANU)
+var mdieJ = l(&sMPQu)
+var mcoot = lh(&hcoot, &snKfv, &scoj6, &shSw2, &sCiqR, &svSSs, &spHnI, &sUb5t, &s0YIH, &s8rLd)
+var meD05 = l(&sZkKc, &sCnzn, &sJzlQ)
+var mnWPm = l(&scYh1, &sRL2f, &sk4AY)
+var mYLKr = l(&sYMPF, &skAU5, &s5MkD)
+var mjhy7 = l(&sgcmw, &s4ojJ)
+var mPaIA = l(&sKZKi)
+var m10bp = l(&snYB0, &sdoU3, &s319c)
+var m2a49 = l(&s6OxH, &scOVh, &sRPvP, &syNTs)
+var mn1Ze = l(&srwJm)
+var mlCNQ = l(&sIrVy, &soApm, &stAs7)
+var mm9f6 = l(&sCtXT, &sdl0T)
+var mLFGm = l(&spadR, &szB2G, &sGepu)
+var mc2Gj = l(&ssujc, &sm26Y)
+var mG6ff = l(&sSb5Y)
+var muCoS = l(&sUMB3)
+var mA0Lv = l(&ssKb4)
+var mnIcx = l(&sd8CB, &sTC4B)
+var mfmCp = l(&sjeVc, &slWfw, &s1U0I, &sPUYC, &sZRki)
+var mzzCI = l(&smELx, &s92PT)
+var mqsQO = l(&sHTWB)
+var meXdp = l(&suL2R)
+var mkGs3 = l(&sLqgx, &sQjk7, &sRMrE)
+var mNKIt = l(&sZ8V0, &sJjWH)
+var meIeJ = l(&sK6Dx, &sKreS, &s8jcD)
+var mxJ2s = l(&sdSVj, &stKdb)
+var mKK6O = l(&swlbL, &swjmI, &sbF2G)
+var mHVaI = l(&s3bWh, &s46op)
+var mGc5k = l(&sFh7v, &si90Y, &s1DwZ, &sP9DU, &sr2oV)
+var mu0yw = l(&sYRtg, &s98Y8)
+var mkqpX = l(&sasvp, &s91w2, &s1rV4, &syoIO, &sG8qg, &sf7Ae)
+var mc0SS = l(&sQGIq, &sGD2R)
+var msngK = l(&so2Nj, &sQho4, &sM05q, &syhDF)
+var mYQhI = l(&sKthT, &swvM4)
+var mQCRc = l(&ssTYk, &sXEPR, &soewp)
+var mcUfJ = l(&sPQ7O, &sq4HT)
+var mWvMj = l(&sE5r5, &szW8R, &sWTbX)
+var mfWk8 = l(&sXlXp, &sG6i8)
+var mpODk = l(&sXtGV)
+var mxbUj = l(&sDfDY)
+var mQCe5 = l(&s6rsE, &sVdEu)
+var mQ46X = l(&sQoL3, &sjC2K)
+var mjofe = l(&satZb, &s7TiX)
+var mkHMx = l(&sdk56, &sHjor)
+var mavWT = l(&saQ2k, &sRAL7)
+var mTxh3 = l(&stqde, &sT03X)
+var mOKsb = l(&s47mT)
+var mEQr3 = l(&seVy4, &sqa1g)
+var mXvTk = l(&sN0vA, &sFHsN, &s7xV3)
+var mY6Al = l(&sxthf, &sRbUU)
+var micrI = l(&sPFPl, &s9MAs)
+var m6tiv = l(&sMO0o)
+var mOYyP = l(&sxQAY, &sXs0I, &s4dGD)
+var m9bRi = l(&s8uNn, &suARi, &siDgm, &snwP1)
+var mXTGu = l(&sVDT2)
+var mi88F = l(&svaeF)
+var m5s8E = l(&ssFIZ, &sTcjj)
+var m4ORZ = l(&sMypv, &s1FyG)
+var mzi64 = l(&sEEBV, &s6LyH)
+var mvZA9 = l(&s2aiQ, &s0FVB, &sFeEh, &sFQpQ)
+var mVtCi = l(&swrox)
+var m26E1 = l(&sMtWt)
+var mduNt = l(&sxbJ4, &sRmgl, &sFpJm)
+var mNxLw = l(&sIE8I)
+var mGCMu = l(&stunT, &sbZ2c, &sy10I)
+var m41Va = l(&swOJ0, &sLuy0)
+var mipeD = l(&scGjv, &sjFWA, &sFULA)
+var m6TOT = l(&sKhW0)
+var meYOp = l(&sIVWC, &sXrwu)
+var mRVlT = l(&sjDBu, &sFDe0)
+var mS3Ed = l(&sw9Rj, &sXwDH, &sW6Tz, &st7ZZ)
+var m2lom = l(&sjwsc, &s6erw, &sQG9F, &szWUM, &s32zh, &s0Mbi, &sfpfM, &sPpkA)
+var mSENg = l(&si1YR, &shvYr, &sKv6R, &sxBbd)
+var mJXj0 = l(&sr6XZ, &sl1jF, &sYy3Z, &sQRQr, &sgmq4)
+var muv11 = l(&svmbS, &s2pWo, &sQi2A, &sq2yL, &spi8o)
+var mmay9 = l(&sxj5o)
+var mEcux = l(&sL4Aa, &stv6r, &sUyJe, &sh9Zk, &sVSq1)
+var mMrAw = l(&sxTqp)
+var mbS0f = lh(&hbS0f, &sO2X1, &s7sHu, &se1h7, &sYn02, &slf12, &sTYZ0, &sBJWD, &sDHmt, &sIaDc, &sTutO, &sE8F2, &skXjb, &sVWhj, &sp9Ba, &sbokG, &sEkQr, &sAbkj, &skNWN, &sTRNu, &saPKx, &sf2O4, &sNHcS, &strTS, &sPsfI, &sFAXF, &sHxaz, &sjPpl)
+var mDLKH = l(&sh1Lf, &sM5wj, &sa5v6)
+var md2sR = l(&sDNKG, &s73Yu, &snZRs)
+var mZ9WD = l(&sTAWU)
+var mwLx8 = l(&sF9Ea, &syaYu, &svWBS, &sesH8, &sQcLa, &sYnY1)
+var mBLuu = l(&sgPaK)
+var mQR8M = l(&svcDJ, &sqrKg, &sqRef)
+var mdjYL = l(&sO6sk, &sL3kZ, &soAhA)
+var mlI5Z = l(&sckri, &sirww, &szbTA, &sX7ys, &sOhrw)
+var mQgs7 = l(&sw8DX)
+var mXecD = l(&sAMBN, &s3hz2)
+var mVbDq = l(&s6rsA)
+var m0FIt = l(&sJeT5, &sZC4a, &sw1Zq, &sEjip, &s5onN)
+var m89QQ = l(&sOw7y, &sVqYm, &sIMnG, &sG0Ju, &sEeYS, &sRM69, &s0yqa)
+
+var hwtBj = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	0, 8, 0, 1, 0, 0, 0, 0, 5, 0, 0, 6, 9, 0, 7, 0, 0, 0, 0, 0, 0, 0, 4, 0,
+	0, 0, 0, 2, 0, 0, 0, 3,
+}}
+var hMGH5 = smithy.MemberHash{Seed: 11, Slots: []uint16{
+	2, 0, 12, 13, 0, 10, 4, 1, 0, 0, 0, 0, 0, 0, 7, 0, 9, 0, 0, 11, 8, 0, 0, 0,
+	5, 0, 0, 0, 0, 0, 6, 3,
+}}
+var hmHnQ = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 9, 11, 0, 0, 8, 3, 6, 0, 0, 12, 0, 0, 4, 0, 0, 2, 0, 0, 0, 13,
+	10, 0, 0, 0, 5, 7, 0, 1,
+}}
+var hp1wP = smithy.MemberHash{Seed: 239, Slots: []uint16{
+	19, 0, 0, 18, 13, 0, 0, 0, 0, 4, 0, 12, 0, 0, 0, 24, 5, 0, 17, 14, 0, 23, 8, 0,
+	15, 0, 10, 0, 1, 0, 0, 0, 11, 0, 0, 0, 0, 22, 6, 0, 0, 0, 0, 0, 0, 0, 16, 0,
+	26, 0, 0, 0, 21, 0, 20, 3, 9, 0, 0, 25, 7, 0, 0, 2,
+}}
+var hK6C3 = smithy.MemberHash{Seed: 10, Slots: []uint16{
+	0, 0, 3, 0, 0, 11, 0, 0, 0, 5, 8, 0, 0, 0, 0, 0, 0, 4, 9, 0, 0, 0, 2, 1,
+	0, 10, 7, 0, 0, 0, 6, 0,
+}}
+var h1DPe = smithy.MemberHash{Seed: 27, Slots: []uint16{
+	0, 0, 0, 5, 0, 0, 18, 36, 19, 0, 0, 0, 0, 0, 0, 3, 0, 35, 0, 0, 0, 9, 0, 0,
+	0, 0, 0, 14, 0, 0, 11, 0, 13, 0, 0, 0, 0, 0, 12, 6, 23, 0, 0, 38, 0, 0, 0, 29,
+	0, 0, 37, 0, 39, 0, 0, 34, 0, 0, 10, 0, 0, 0, 25, 0, 0, 0, 0, 0, 0, 15, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 22, 0, 17, 16, 0, 0, 8, 0, 21, 0, 0,
+	0, 0, 26, 0, 0, 24, 0, 0, 0, 0, 0, 30, 0, 0, 2, 28, 0, 0, 0, 32, 31, 7, 0, 0,
+	20, 0, 27, 0, 0, 33, 4, 0,
+}}
+var htmjA = smithy.MemberHash{Seed: 39, Slots: []uint16{
+	13, 8, 10, 0, 0, 9, 0, 0, 0, 0, 0, 5, 2, 0, 0, 11, 12, 4, 1, 0, 14, 3, 7, 0,
+	15, 6, 0, 0, 0, 0, 0, 0,
+}}
+var hBvsg = smithy.MemberHash{Seed: 58, Slots: []uint16{
+	12, 5, 15, 0, 0, 0, 0, 7, 0, 8, 0, 0, 9, 2, 6, 0, 16, 11, 0, 0, 0, 0, 10, 0,
+	13, 0, 1, 14, 0, 4, 0, 3,
+}}
+var h3qgg = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	7, 0, 0, 8, 0, 0, 0, 0, 0, 9, 0, 0, 0, 1, 5, 0, 0, 0, 0, 0, 0, 0, 2, 0,
+	0, 6, 0, 0, 0, 4, 3, 0,
+}}
+var htQGO = smithy.MemberHash{Seed: 127516, Slots: []uint16{
+	0, 0, 0, 0, 66, 0, 0, 0, 0, 0, 43, 0, 0, 0, 0, 0, 0, 77, 0, 0, 60, 0, 0, 0,
+	79, 74, 56, 0, 35, 0, 0, 0, 0, 22, 47, 0, 0, 0, 0, 0, 0, 0, 0, 21, 0, 0, 0, 0,
+	0, 0, 19, 0, 0, 0, 0, 0, 44, 0, 0, 0, 53, 0, 101, 0, 6, 1, 0, 0, 0, 0, 16, 0,
+	0, 0, 7, 34, 0, 0, 23, 0, 13, 0, 0, 0, 0, 0, 0, 103, 0, 0, 0, 0, 0, 0, 0, 96,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 85, 0, 59, 78, 0, 0, 0, 0, 0, 51, 0, 0, 65, 0, 83,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100, 0, 0, 0, 0, 0, 17, 0, 0, 0, 0, 5, 0,
+	0, 0, 81, 0, 72, 0, 0, 0, 86, 0, 0, 0, 0, 28, 67, 0, 73, 69, 0, 18, 0, 75, 0, 26,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 84, 0, 0, 0, 89, 0, 0, 0, 71, 98, 91, 93, 11, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 40, 0, 0, 92, 0, 0, 64, 0, 0, 24, 0, 0, 0, 0, 0, 95, 94, 0, 0, 0, 0, 38, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 57, 0, 0, 61, 0, 48, 0, 0, 0, 0, 0, 0, 0, 0, 102, 0,
+	0, 0, 0, 97, 0, 87, 8, 0, 0, 30, 0, 0, 0, 45, 80, 0, 0, 0, 0, 0, 0, 46, 0, 0,
+	0, 54, 0, 0, 4, 0, 63, 0, 0, 0, 29, 0, 0, 0, 0, 0, 0, 49, 3, 0, 0, 0, 0, 0,
+	0, 15, 0, 0, 0, 0, 33, 90, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 50, 0, 0, 0, 0,
+	20, 0, 0, 0, 12, 0, 0, 99, 25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 68, 0, 0, 0, 0,
+	0, 0, 31, 0, 0, 55, 0, 0, 0, 52, 0, 0, 0, 0, 0, 0, 37, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 88, 0, 0, 0, 0, 0, 0, 0, 0, 0, 82, 0, 9, 14, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 58, 0, 0, 0, 0, 39, 0, 0, 0, 36, 0, 0, 27,
+	0, 0, 0, 0, 0, 0, 62, 0, 0, 0, 0, 0, 0, 32, 0, 0, 0, 0, 2, 0, 0, 0, 0, 70,
+	0, 76, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 41, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 42, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hARJd = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	10, 0, 0, 0, 0, 0, 0, 4, 2, 0, 9, 0, 7, 0, 0, 0, 0, 0, 8, 1, 3, 5, 0, 0,
+	0, 0, 0, 0, 0, 0, 6, 0,
+}}
+var hz0Wh = smithy.MemberHash{Seed: 38, Slots: []uint16{
+	0, 0, 0, 14, 5, 0, 0, 0, 0, 16, 13, 0, 3, 10, 4, 6, 12, 11, 7, 0, 0, 0, 0, 15,
+	1, 0, 8, 2, 0, 0, 9, 0,
+}}
+var hx8iK = smithy.MemberHash{Seed: 60, Slots: []uint16{
+	10, 5, 11, 0, 12, 14, 3, 0, 2, 0, 0, 0, 0, 6, 0, 0, 0, 7, 4, 0, 9, 0, 8, 13,
+	0, 0, 0, 0, 1, 0, 0, 0,
+}}
+var hPuZM = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 6, 0, 0, 4, 5, 8, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	7, 0, 0, 3, 0, 0, 0, 9,
+}}
+var hRjpK = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	0, 0, 3, 2, 0, 4, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 7, 0, 0, 1, 5, 0,
+	6, 0, 0, 0, 0, 0, 0, 0,
+}}
+var h1D69 = smithy.MemberHash{Seed: 1001, Slots: []uint16{
+	0, 0, 0, 16, 0, 0, 0, 0, 3, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 0, 0, 13, 14,
+	11, 4, 1, 0, 22, 26, 0, 0, 0, 0, 21, 24, 0, 0, 2, 0, 0, 9, 0, 0, 6, 0, 0, 0,
+	25, 0, 18, 20, 12, 23, 0, 0, 8, 19, 0, 15, 0, 0, 5, 7,
+}}
+var h2IAk = smithy.MemberHash{Seed: 11, Slots: []uint16{
+	0, 3, 0, 0, 0, 10, 9, 4, 0, 0, 0, 12, 0, 2, 0, 0, 8, 0, 0, 0, 0, 0, 5, 13,
+	0, 6, 11, 0, 0, 0, 1, 7,
+}}
+var hzCWs = smithy.MemberHash{Seed: 20, Slots: []uint16{
+	0, 0, 0, 0, 0, 10, 0, 5, 4, 0, 0, 0, 11, 0, 1, 0, 0, 0, 0, 9, 0, 0, 6, 0,
+	0, 2, 7, 3, 0, 0, 0, 8,
+}}
+var hcoot = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	7, 0, 0, 8, 0, 0, 0, 0, 0, 9, 0, 0, 0, 1, 5, 0, 0, 0, 0, 0, 0, 0, 2, 0,
+	0, 6, 0, 0, 0, 4, 3, 0,
+}}
+var hbS0f = smithy.MemberHash{Seed: 301, Slots: []uint16{
+	0, 25, 0, 0, 0, 0, 0, 21, 0, 5, 0, 0, 0, 11, 8, 0, 0, 0, 0, 22, 0, 1, 16, 0,
+	24, 0, 0, 17, 13, 15, 23, 0, 6, 0, 0, 14, 0, 0, 3, 26, 7, 19, 27, 0, 9, 0, 12, 0,
+	0, 18, 2, 0, 0, 0, 20, 0, 0, 0, 0, 10, 0, 0, 0, 4,
+}}
+
+var sVzN7 = s(&iVzN7, nil, &t1, kO, &eVzN7)
+var sTEaY = s(&iTEaY, nil, &t2, kO, &eTEaY)
+var styK6 = s(&ityK6, nil, &t3, kO, &etyK6)
+var ssXmP = s(&isXmP, nil, &t4, kO, &esXmP)
+var sJ5jq = s(&iJ5jq, nil, &t5, kO, &eJ5jq)
+var sTkax = s(&iTkax, nil, &t6, kO, &eTkax)
+var szeST = s(&izeST, nil, &t7, kO, &ezeST)
+var spjHU = s(&ipjHU, nil, &t8, kO, &epjHU)
+var sO1eA = s(&iO1eA, nil, &t9, kO, &eO1eA)
+var sjKAw = s(&ijKAw, nil, &t10, kO, &ejKAw)
+var sqyoT = s(&iqyoT, nil, &t11, kO, &eqyoT)
+var sX628 = s(&iX628, nil, &t12, kO, &eX628)
+var slE0Y = s(&ilE0Y, nil, &t13, kO, &elE0Y)
+var s3gdN = s(&i3gdN, nil, &t14, kO, &e3gdN)
+var stkBq = s(&itkBq, nil, &t15, kO, &etkBq)
+var s9Wwg = s(&i9Wwg, nil, &t16, kO, &e9Wwg)
+var sBn6u = s(&iBn6u, nil, &t17, kO, &eBn6u)
+var s76St = s(&i76St, nil, &t18, kO, &e76St)
+var syGWQ = s(&iyGWQ, nil, &t19, kO, &eyGWQ)
+var slpbb = s(&ilpbb, nil, &t20, kO, &elpbb)
+var s7MPx = s(&i7MPx, nil, &t21, kO, &e7MPx)
+var sE6nC = s(&iE6nC, nil, &t22, kO, &eE6nC)
+var seuwb = s(&ieuwb, nil, &t23, kO, &eeuwb)
+var sUVxx = s(&iUVxx, nil, &t24, kO, &eUVxx)
+var saace = s(&iaace, nil, &t25, kO, &eaace)
+var sNf4N = s(&iNf4N, nil, &t26, kO, &eNf4N)
+var scWTi = s(&icWTi, nil, &t27, kO, &ecWTi)
+var soh7M = s(&ioh7M, nil, &t28, kO, &eoh7M)
+var sLtgN = s(&iLtgN, nil, &t29, kO, &eLtgN)
+var srHxM = s(&irHxM, nil, &t30, kO, &erHxM)
+var sHqu7 = s(&iHqu7, nil, &t31, kO, &eHqu7)
+var sYKaw = s(&iYKaw, nil, &t32, kO, &eYKaw)
+var skMLj = s(&ikMLj, nil, &t33, kO, &ekMLj)
+var sU0Jn = s(&iU0Jn, nil, &t34, kO, &eU0Jn)
+var sDmSE = s(&iDmSE, nil, &t35, kO, &eDmSE)
+var sI5d5 = s(&iI5d5, nil, &t36, kO, &eI5d5)
+var sXEbF = s(&iXEbF, nil, &t37, kO, &eXEbF)
+var sYGtr = s(&iYGtr, nil, &t38, kO, &eYGtr)
+var s1fEG = s(&i1fEG, nil, &t39, kO, &e1fEG)
+var s9Nxt = s(&i9Nxt, nil, &t40, kO, &e9Nxt)
+var sgRzR = s(&igRzR, nil, &t41, kO, &egRzR)
+var srXVr = s(&irXVr, nil, &t42, kO, &erXVr)
+var sNzqg = s(&iNzqg, nil, &t43, kO, &eNzqg)
+var s8JbV = s(&i8JbV, nil, &t44, kO, &e8JbV)
+var sJLId = s(&iJLId, nil, &t45, kO, &eJLId)
+var sKVGp = s(&iKVGp, nil, &t46, kO, &eKVGp)
+var sOoUc = s(&iOoUc, nil, &t47, kO, &eOoUc)
+var sDH2T = s(&iDH2T, nil, &t48, kO, &eDH2T)
+var sX62w = s(&iX62w, nil, &t49, kO, &eX62w)
+var sj0bq = s(&ij0bq, nil, &t50, kO, &ej0bq)
+var swrog = s(&iwrog, nil, &t51, kO, &ewrog)
+var sst7T = s(&ist7T, nil, &t52, kO, &est7T)
+var swuIv = s(&iwuIv, nil, &t53, kO, &ewuIv)
+var snA5b = s(&inA5b, nil, &t54, kO, &enA5b)
+var s6YBE = s(&i6YBE, nil, &t55, kO, &e6YBE)
+var sE7NK = s(&iE7NK, nil, &t56, kO, &eE7NK)
+var sd0nE = s(&id0nE, nil, &t57, kO, &ed0nE)
+var sx9A6 = s(&ix9A6, nil, &t58, kO, &ex9A6)
+var soMBG = s(&ioMBG, nil, &t59, kO, &eoMBG)
+var s5dSC = s(&i5dSC, nil, &t60, kO, &e5dSC)
+var sNWTb = s(&iNWTb, nil, &t61, kO, &eNWTb)
+var shCKr = s(&ihCKr, nil, &t62, kO, &ehCKr)
+var szmnj = s(&izmnj, nil, &t63, kO, &ezmnj)
+var sr4nm = s(&ir4nm, nil, &t64, kO, &er4nm)
+var sK5fV = s(&iK5fV, nil, &t65, kO, &eK5fV)
+var sVEeX = s(&iVEeX, nil, &t66, kO, &eVEeX)
+var sDtnt = s(&iDtnt, nil, &t67, kO, &eDtnt)
+var s4ttL = s(&i4ttL, nil, &t68, kO, &e4ttL)
+var sOc0L = s(&iOc0L, nil, &t69, kO, &eOc0L)
+var svyQH = s(&ivyQH, nil, &t70, kO, &evyQH)
+var sIShf = s(&iIShf, nil, &t71, kO, &eIShf)
+var sCsyE = s(&iCsyE, nil, &t72, kO, &eCsyE)
+var sqTLT = s(&iqTLT, nil, &t73, kO, &eqTLT)
+var smfII = s(&imfII, nil, &t74, kO, &emfII)
+var ssrNJ = s(&isrNJ, nil, &t75, kO, &esrNJ)
+var s7EH7 = s(&i7EH7, nil, &t76, kO, &e7EH7)
+var sfp2l = s(&ifp2l, nil, &t77, kO, &efp2l)
+var sJBMc = s(&iJBMc, nil, &t78, kO, &eJBMc)
+var sqKL1 = s(&iqKL1, nil, &t79, kO, &eqKL1)
+var slIXH = s(&ilIXH, nil, &t80, kO, &elIXH)
+var so2Iu = s(&io2Iu, nil, &t81, kO, &eo2Iu)
+var shN5r = s(&ihN5r, nil, &t82, kO, &ehN5r)
+var sCkzq = s(&iCkzq, nil, &t83, kO, &eCkzq)
+var sBNHD = s(&iBNHD, nil, &t84, kO, &eBNHD)
+var sYDcW = s(&iYDcW, nil, &t85, kO, &eYDcW)
+var sjky5 = s(&ijky5, nil, &t86, kO, &ejky5)
+var shmpS = s(&ihmpS, nil, &t87, kO, &ehmpS)
+var s2tM2 = s(&i2tM2, nil, &t88, kO, &e2tM2)
+var sCmbF = s(&iCmbF, nil, &t89, kO, &eCmbF)
+var sx9at = s(&ix9at, nil, &t90, kO, &ex9at)
+var sGIAI = s(&iGIAI, nil, &t91, kO, &eGIAI)
+var sKp9G = s(&iKp9G, nil, &t92, kO, &eKp9G)
+var svd3H = s(&ivd3H, nil, &t93, kO, &evd3H)
+var sFwM0 = s(&iFwM0, nil, &t94, kO, &eFwM0)
+var sqTwr = s(&iqTwr, nil, &t95, kO, &eqTwr)
+var sUdHv = s(&iUdHv, nil, &t96, kO, &eUdHv)
+var sFYy8 = s(&iFYy8, nil, &t97, kO, &eFYy8)
+var sBW0C = s(&iBW0C, nil, &t98, kO, &eBW0C)
+var sNMzF = s(&iNMzF, nil, &t99, kO, &eNMzF)
+var s7wro = s(&i7wro, nil, &t100, kO, &e7wro)
+var smJVB = s(&imJVB, nil, &t101, kO, &emJVB)
+var sGSfx = s(&iGSfx, nil, &t102, kO, &eGSfx)
+var s0GnD = s(&i0GnD, nil, &t103, kO, &e0GnD)
+var sezyK = s(&iezyK, nil, &t104, kO, &eezyK)
+var sSAWj = s(&iSAWj, nil, &t105, kO, &eSAWj)
+var s6j6D = s(&i6j6D, nil, &t106, kO, &e6j6D)
+var s730Z = s(&i730Z, nil, &t107, kO, &e730Z)
+var sNlNC = s(&iNlNC, nil, &t108, kO, &eNlNC)
+var s11gh = s(&i11gh, nil, &t109, kO, &e11gh)
+var skpVu = s(&ikpVu, nil, &t110, kO, &ekpVu)
+var smEct = s(&imEct, nil, &t111, kO, &emEct)
+var ssYVL = s(&isYVL, nil, &t112, kV, &esYVL)
+var sPpN7 = s(&iPpN7, &mPpN7, nil, kL, &ePpN7)
+var sSB6V = f("member", &iLdlk, nil, nil, ks, &eSB6V)
+var srhKV = s(&irhKV, &mrhKV, &t113, kT, &erhKV)
+var seVOu = f("message", &iuPT3, nil, nil, ks, &eeVOu)
+var sNiGO = s(&iNiGO, &mNiGO, nil, kT, &eNiGO)
+var swfQi = f("Options", &iYAeA, nil, nil, ks, &ewfQi)
+var sey0X = f("Status", &iYQ2c, &mYQ2c, nil, kT, &eey0X)
+var sCKAe = s(&iCKAe, &mCKAe, nil, ke, &eCKAe)
+var sxNxa = f("HIGH", &pUnit, nil, nil, kT, &exNxa)
+var shWNe = f("MEDIUM", &pUnit, nil, nil, kT, &ehWNe)
+var sTqur = f("LOW", &pUnit, nil, nil, kT, &eTqur)
+var s9LU2 = s(&i9LU2, &m9LU2, nil, ke, &e9LU2)
+var sI2SS = f("PENDING_UPDATE", &pUnit, nil, nil, kT, &eI2SS)
+var sg6kR = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eg6kR)
+var sX4uO = f("FAILED", &pUnit, nil, nil, kT, &eX4uO)
+var sgYvv = f("COMPLETED", &pUnit, nil, nil, kT, &egYvv)
+var sv5KE = f("NOT_ELIGIBLE", &pUnit, nil, nil, kT, &ev5KE)
+var sWaVL = f("ELIGIBLE", &pUnit, nil, nil, kT, &eWaVL)
+var si7lp = s(&ii7lp, &mi7lp, nil, ke, &ei7lp)
+var sCnTA = f("SERVICE_SOFTWARE_UPDATE", &pUnit, nil, nil, kT, &eCnTA)
+var smfmI = f("JVM_HEAP_SIZE_TUNING", &pUnit, nil, nil, kT, &emfmI)
+var sCEje = f("JVM_YOUNG_GEN_TUNING", &pUnit, nil, nil, kT, &eCEje)
+var sCl69 = s(&iCl69, &mCl69, nil, kT, &eCl69)
+var shQ2f = f("LimitName", &iDLBp, nil, nil, ks, &ehQ2f)
+var sUp5K = f("LimitValues", &i8DIu, &m8DIu, nil, kL, &eUp5K)
+var swK7h = s(&iwK7h, &mwK7h, nil, kL, &ewK7h)
+var sd9Rv = f("member", &iCl69, &mCl69, nil, kT, &ed9Rv)
+var s6lIv = s(&i6lIv, &m6lIv, nil, kM, &e6lIv)
+var s80OX = f("key", &iLdlk, nil, nil, ks, &e80OX)
+var s1oUa = f("value", &iLdlk, nil, nil, ks, &e1oUa)
+var scUKK = s(&icUKK, &mcUKK, nil, kT, &ecUKK)
+var srGdz = f("Options", &i6lIv, &m6lIv, nil, kM, &erGdz)
+var sbdLz = f("Status", &iYQ2c, &mYQ2c, nil, kT, &ebdLz)
+var sc5wf = s(&ic5wf, &mc5wf, nil, kT, &ec5wf)
+var sIS4I = f("Enabled", &iQ92R, nil, nil, kz, &eIS4I)
+var s297v = f("InternalUserDatabaseEnabled", &iQ92R, nil, nil, kz, &e297v)
+var sKUfI = f("SAMLOptions", &iZtRE, &mZtRE, nil, kT, &eKUfI)
+var sDasc = f("JWTOptions", &iLYm0, &mLYm0, nil, kT, &eDasc)
+var sk6IO = f("IAMFederationOptions", &i2uJo, &m2uJo, nil, kT, &ek6IO)
+var sI35S = f("AnonymousAuthDisableDate", &iJwxq, nil, nil, kt, &eI35S)
+var sxisc = f("AnonymousAuthEnabled", &iQ92R, nil, nil, kz, &exisc)
+var smT5O = s(&imT5O, &mmT5O, nil, kT, &emT5O)
+var scPSt = f("Enabled", &iQ92R, nil, nil, kz, &ecPSt)
+var sjDp8 = f("InternalUserDatabaseEnabled", &iQ92R, nil, nil, kz, &ejDp8)
+var sakY9 = f("MasterUserOptions", &i3zOj, &m3zOj, nil, kT, &eakY9)
+var s1Viy = f("SAMLOptions", &i8jc8, &m8jc8, nil, kT, &e1Viy)
+var sBC9I = f("JWTOptions", &iQAT3, &mQAT3, nil, kT, &eBC9I)
+var sIb6Y = f("IAMFederationOptions", &iifsc, &mifsc, nil, kT, &eIb6Y)
+var spPso = f("AnonymousAuthEnabled", &iQ92R, nil, nil, kz, &epPso)
+var siqMN = s(&iiqMN, &miqMN, nil, kT, &eiqMN)
+var sGOmi = f("Options", &ic5wf, &mc5wf, nil, kT, &eGOmi)
+var s1T8z = f("Status", &iYQ2c, &mYQ2c, nil, kT, &e1T8z)
+var ss4NW = s(&is4NW, nil, nil, kT, &es4NW)
+var sRzW5 = s(&iRzW5, &mRzW5, nil, kT, &eRzW5)
+var sC1ov = f("NaturalLanguageQueryGenerationOptions", &itLhg, &mtLhg, nil, kT, &eC1ov)
+var s4kXB = f("S3VectorsEngine", &i1l43, &m1l43, nil, kT, &e4kXB)
+var sge07 = f("ServerlessVectorAcceleration", &iA91j, &mA91j, nil, kT, &ege07)
+var snLgO = s(&inLgO, &mnLgO, nil, kT, &enLgO)
+var sPzty = f("NaturalLanguageQueryGenerationOptions", &iuxAZ, &muxAZ, nil, kT, &ePzty)
+var s8TYu = f("S3VectorsEngine", &i1l43, &m1l43, nil, kT, &e8TYu)
+var sGxHo = f("ServerlessVectorAcceleration", &iA91j, &mA91j, nil, kT, &eGxHo)
+var sA34w = s(&iA34w, &mA34w, nil, kT, &eA34w)
+var snqUw = f("Options", &inLgO, &mnLgO, nil, kT, &enqUw)
+var sQ9rE = f("Status", &iYQ2c, &mYQ2c, nil, kT, &eQ9rE)
+var suR8Z = s(&iuR8Z, nil, nil, ks, &euR8Z)
+var sr6pR = s(&ir6pR, &mr6pR, nil, kT, &er6pR)
+var sVxnu = f("key", &ifM0K, &mfM0K, nil, ke, &eVxnu)
+var ssIZx = f("value", &ilnQV, nil, nil, ks, &esIZx)
+var sPOvK = s(&iPOvK, &mPOvK, nil, kL, &ePOvK)
+var sinQ7 = f("member", &ir6pR, &mr6pR, nil, kT, &einQ7)
+var sfM0K = s(&ifM0K, &mfM0K, nil, ke, &efM0K)
+var sMHBl = f("OpensearchDashboardAdminUsers", &pUnit, nil, nil, kT, &eMHBl)
+var sJQPK = f("OpensearchDashboardAdminGroups", &pUnit, nil, nil, kT, &eJQPK)
+var slnQV = s(&ilnQV, nil, nil, ks, &elnQV)
+var sDU8A = s(&iDU8A, nil, nil, ks, &eDU8A)
+var svCPf = s(&ivCPf, nil, nil, ks, &evCPf)
+var sU6g2 = s(&iU6g2, &mU6g2, nil, ke, &eU6g2)
+var scD6s = f("CREATING", &pUnit, nil, nil, kT, &ecD6s)
+var syKzt = f("UPDATING", &pUnit, nil, nil, kT, &eyKzt)
+var scHWa = f("DELETING", &pUnit, nil, nil, kT, &ecHWa)
+var s69as = f("ACTIVE", &pUnit, nil, nil, kT, &e69as)
+var sjjsi = f("FAILED", &pUnit, nil, nil, kT, &ejjsi)
+var sUw1V = s(&iUw1V, &mUw1V, nil, kL, &eUw1V)
+var sMaao = f("member", &iU6g2, &mU6g2, nil, ke, &eMaao)
+var sJx5Y = s(&iJx5Y, &mJx5Y, nil, kL, &eJx5Y)
+var svvTW = f("member", &innph, &mnnph, nil, kT, &evvTW)
+var snnph = s(&innph, &mnnph, nil, kT, &ennph)
+var smBeH = f("id", &itlYD, nil, nil, ks, &emBeH)
+var sFbom = f("arn", &iv8pW, nil, nil, ks, &eFbom)
+var smmhK = f("name", &ivCPf, nil, nil, ks, &emmhK)
+var s8IDx = f("endpoint", &iLdlk, nil, nil, ks, &e8IDx)
+var sdPOc = f("status", &iU6g2, &mU6g2, nil, ke, &edPOc)
+var satoc = f("createdAt", &inIVj, nil, nil, kt, &eatoc)
+var su2bt = f("lastUpdatedAt", &inIVj, nil, nil, kt, &eu2bt)
+var sv8pW = s(&iv8pW, nil, nil, ks, &ev8pW)
+var sGz2N = s(&iGz2N, &mGz2N, nil, kT, &eGz2N)
+var sVNKD = f("PrincipalType", &itfxZ, &mtfxZ, nil, ke, &eVNKD)
+var sLPAZ = f("Principal", &iLdlk, nil, nil, ks, &eLPAZ)
+var sAzgs = f("ServiceOptions", &iO8k2, &mO8k2, nil, kT, &eAzgs)
+var sVGjc = s(&iVGjc, &mVGjc, nil, kL, &eVGjc)
+var s7gTW = f("member", &iGz2N, &mGz2N, nil, kT, &e7gTW)
+var sHLOP = s(&iHLOP, &mHLOP, nil, kT, &eHLOP)
+var sif2C = f("Enabled", &iQ92R, nil, nil, kz, &eif2C)
+var sAGH0 = f("StartTime", &inIVj, nil, nil, kt, &eAGH0)
+var sgMuF = f("EndTime", &inIVj, nil, nil, kt, &egMuF)
+var sJTpD = f("State", &i7GJU, &m7GJU, nil, ke, &eJTpD)
+var sfbFz = s(&ifbFz, &mfbFz, nil, kT, &efbFz)
+var sQGSn = f("Options", &iHLOP, &mHLOP, nil, kT, &eQGSn)
+var shuLR = f("Status", &iYQ2c, &mYQ2c, nil, kT, &ehuLR)
+var stkjJ = s(&itkjJ, &mtkjJ, nil, kT, &etkjJ)
+var sXpmd = f("Enabled", &iQ92R, nil, nil, kz, &eXpmd)
+var spfRY = f("StartTime", &inIVj, nil, nil, kt, &epfRY)
+var sd8gb = f("EndTime", &inIVj, nil, nil, kt, &ed8gb)
+var sgVxB = s(&igVxB, &mgVxB, nil, kT, &egVxB)
+var s6Mdw = f("AutoTuneType", &ixC3z, &mxC3z, nil, ke, &e6Mdw)
+var sSyR9 = f("AutoTuneDetails", &iFOO7, &mFOO7, nil, kT, &eSyR9)
+var sy0DH = s(&iy0DH, nil, nil, kt, &ey0DH)
+var sxd8u = s(&ixd8u, &mxd8u, nil, ke, &exd8u)
+var s6jez = f("ENABLED", &pUnit, nil, nil, kT, &e6jez)
+var sal4B = f("DISABLED", &pUnit, nil, nil, kT, &eal4B)
+var sFOO7 = s(&iFOO7, &mFOO7, nil, kT, &eFOO7)
+var sm2Kw = f("ScheduledAutoTuneDetails", &iI8wD, &mI8wD, nil, kT, &em2Kw)
+var svwL6 = s(&ivwL6, &mvwL6, nil, kL, &evwL6)
+var sIf5q = f("member", &igVxB, &mgVxB, nil, kT, &eIf5q)
+var sUmVW = s(&iUmVW, &mUmVW, nil, kT, &eUmVW)
+var sRsxz = f("StartAt", &ifQ0X, nil, nil, kt, &eRsxz)
+var sFt0y = f("Duration", &i1XJ7, &m1XJ7, nil, kT, &eFt0y)
+var s1rUd = f("CronExpressionForRecurrence", &iLdlk, nil, nil, ks, &e1rUd)
+var sF8fK = s(&iF8fK, &mF8fK, nil, kL, &eF8fK)
+var sgYix = f("member", &iUmVW, &mUmVW, nil, kT, &egYix)
+var sKyz3 = s(&iKyz3, &mKyz3, nil, kT, &eKyz3)
+var sobvb = f("DesiredState", &ixd8u, &mxd8u, nil, ke, &eobvb)
+var sDBKz = f("RollbackOnDisable", &iQrtH, &mQrtH, nil, ke, &eDBKz)
+var sNF4T = f("MaintenanceSchedules", &iF8fK, &mF8fK, nil, kL, &eNF4T)
+var sBBnK = f("UseOffPeakWindow", &iQ92R, nil, nil, kz, &eBBnK)
+var sT8xo = s(&iT8xo, &mT8xo, nil, kT, &eT8xo)
+var s7esX = f("DesiredState", &ixd8u, &mxd8u, nil, ke, &e7esX)
+var s0ZHK = f("MaintenanceSchedules", &iF8fK, &mF8fK, nil, kL, &e0ZHK)
+var sTgNd = f("UseOffPeakWindow", &iQ92R, nil, nil, kz, &eTgNd)
+var syq4j = s(&iyq4j, &myq4j, nil, kT, &eyq4j)
+var sXzd4 = f("State", &iwtBj, &mwtBj, nil, ke, &eXzd4)
+var sa1vB = f("ErrorMessage", &iLdlk, nil, nil, ks, &ea1vB)
+var sXrl9 = f("UseOffPeakWindow", &iQ92R, nil, nil, kz, &eXrl9)
+var s2mZk = s(&i2mZk, &m2mZk, nil, kT, &e2mZk)
+var sHIgr = f("Options", &iKyz3, &mKyz3, nil, kT, &eHIgr)
+var srAgW = f("Status", &iTUeY, &mTUeY, nil, kT, &erAgW)
+var swtBj = s(&iwtBj, &mwtBj, nil, ke, &ewtBj)
+var swrYH = f("ENABLED", &pUnit, nil, nil, kT, &ewrYH)
+var sdCKr = f("DISABLED", &pUnit, nil, nil, kT, &edCKr)
+var sLcX7 = f("ENABLE_IN_PROGRESS", &pUnit, nil, nil, kT, &eLcX7)
+var sVldG = f("DISABLE_IN_PROGRESS", &pUnit, nil, nil, kT, &eVldG)
+var spDhY = f("DISABLED_AND_ROLLBACK_SCHEDULED", &pUnit, nil, nil, kT, &epDhY)
+var sO9kC = f("DISABLED_AND_ROLLBACK_IN_PROGRESS", &pUnit, nil, nil, kT, &eO9kC)
+var srpIe = f("DISABLED_AND_ROLLBACK_COMPLETE", &pUnit, nil, nil, kT, &erpIe)
+var spMeN = f("DISABLED_AND_ROLLBACK_ERROR", &pUnit, nil, nil, kT, &epMeN)
+var sTa9i = f("ERROR", &pUnit, nil, nil, kT, &eTa9i)
+var sTUeY = s(&iTUeY, &mTUeY, nil, kT, &eTUeY)
+var skFXN = f("CreationDate", &ixzYD, nil, nil, kt, &ekFXN)
+var slGGy = f("UpdateDate", &ixzYD, nil, nil, kt, &elGGy)
+var s4yOU = f("UpdateVersion", &iWXyL, nil, nil, ki, &e4yOU)
+var sOVgJ = f("State", &iwtBj, &mwtBj, nil, ke, &eOVgJ)
+var sml1e = f("ErrorMessage", &iLdlk, nil, nil, ks, &eml1e)
+var sWfx7 = f("PendingDeletion", &iQ92R, nil, nil, kz, &eWfx7)
+var sxC3z = s(&ixC3z, &mxC3z, nil, ke, &exC3z)
+var sDGAm = f("SCHEDULED_ACTION", &pUnit, nil, nil, kT, &eDGAm)
+var s9WlG = s(&i9WlG, nil, nil, ks, &e9WlG)
+var sALih = s(&iALih, &mALih, nil, kT, &eALih)
+var sicOo = f("AvailabilityZoneName", &i9WlG, nil, nil, ks, &eicOo)
+var szrV0 = f("ZoneStatus", &icxmC, &mcxmC, nil, ke, &ezrV0)
+var s0AGM = f("ConfiguredDataNodeCount", &iH4t4, nil, nil, ks, &e0AGM)
+var szT1a = f("AvailableDataNodeCount", &iH4t4, nil, nil, ks, &ezT1a)
+var sLrWr = f("TotalShards", &i6FGt, nil, nil, ks, &eLrWr)
+var s8PEG = f("TotalUnAssignedShards", &i6FGt, nil, nil, ks, &e8PEG)
+var ssHIh = s(&isHIh, &msHIh, nil, kL, &esHIh)
+var sQfuX = f("member", &iALih, &mALih, nil, kT, &eQfuX)
+var sfiTh = s(&ifiTh, &mfiTh, nil, kL, &efiTh)
+var sIK6h = f("member", &i9WlG, nil, nil, ks, &eIK6h)
+var sYXbp = s(&iYXbp, nil, nil, ks, &eYXbp)
+var ss5ok = s(&is5ok, &ms5ok, nil, kT, &es5ok)
+var s6v3d = f("OwnerId", &iDYTt, nil, nil, ks, &e6v3d)
+var spTdF = f("DomainName", &ivlIr, nil, nil, ks, &epTdF)
+var sPJUc = f("Region", &isvEb, nil, nil, ks, &ePJUc)
+var si1Om = s(&ii1Om, &mi1Om, nil, ke, &ei1Om)
+var sj8pR = f("application_opensearchservice_amazonaws_com", &pUnit, nil, nil, kT, &ej8pR)
+var simjX = s(&iimjX, nil, nil, ks, &eimjX)
+var s5ViY = s(&i5ViY, &m5ViY, &t114, kT, &e5ViY)
+var sM1jO = f("message", &iuPT3, nil, nil, ks, &eM1jO)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var s92Hq = s(&i92Hq, &m92Hq, nil, kT, &e92Hq)
+var srX8J = f("PropertyName", &iLdlk, nil, nil, ks, &erX8J)
+var stLja = f("CancelledValue", &iLdlk, nil, nil, ks, &etLja)
+var sXNad = f("ActiveValue", &iLdlk, nil, nil, ks, &eXNad)
+var sltST = s(&iltST, &mltST, nil, kL, &eltST)
+var sEF1N = f("member", &i92Hq, &m92Hq, nil, kT, &eEF1N)
+var sukmj = s(&iukmj, &mukmj, nil, kU, &eukmj)
+var szu0j = f("aiConfig", &is4NW, nil, nil, kT, &ezu0j)
+var sjtU8 = s(&ijtU8, &mjtU8, nil, kU, &ejtU8)
+var s6Epm = f("aiConfig", &is4NW, nil, nil, kT, &e6Epm)
+var sbXHS = s(&ibXHS, &mbXHS, nil, kU, &ebXHS)
+var sl2N2 = f("aiConfig", &is4NW, nil, nil, kT, &el2N2)
+var sct6i = s(&ict6i, &mct6i, nil, kT, &ect6i)
+var sMX6g = f("reason", &it5eK, &mt5eK, nil, ke, &eMX6g)
+var syQ9V = f("details", &iRZvI, nil, nil, ks, &eyQ9V)
+var sRZvI = s(&iRZvI, nil, nil, ks, &eRZvI)
+var st5eK = s(&it5eK, &mt5eK, nil, ke, &et5eK)
+var smC9N = f("KMS_KEY_INSUFFICIENT_PERMISSION", &pUnit, nil, nil, kT, &emC9N)
+var sqysc = s(&iqysc, &mqysc, nil, kL, &eqysc)
+var sQZGA = f("member", &ict6i, &mct6i, nil, kT, &eQZGA)
+var sVBIA = s(&iVBIA, nil, nil, ks, &eVBIA)
+var s4D0A = s(&i4D0A, &m4D0A, nil, ke, &e4D0A)
+var szZfM = f("CREATING", &pUnit, nil, nil, kT, &ezZfM)
+var sxlh7 = f("CREATE_FAILED", &pUnit, nil, nil, kT, &exlh7)
+var sB1xT = f("ACTIVE", &pUnit, nil, nil, kT, &eB1xT)
+var sBEdg = f("UPDATING", &pUnit, nil, nil, kT, &eBEdg)
+var sQGu6 = f("UPDATE_FAILED", &pUnit, nil, nil, kT, &eQGu6)
+var sClpm = f("DELETING", &pUnit, nil, nil, kT, &eClpm)
+var sTNdF = f("DELETE_FAILED", &pUnit, nil, nil, kT, &eTNdF)
+var sRqrB = s(&iRqrB, &mRqrB, nil, kU, &eRqrB)
+var sS8Qu = f("ServiceManagedS3Tables", &iKuVC, &mKuVC, nil, kT, &eS8Qu)
+var sXT7b = s(&iXT7b, &mXT7b, nil, kT, &eXT7b)
+var sKsKj = f("Enabled", &iQ92R, nil, nil, kz, &eKsKj)
+var scv7l = f("Catalog", &iRqrB, &mRqrB, nil, kU, &ecv7l)
+var s3Qj1 = s(&i3Qj1, &m3Qj1, nil, kT, &e3Qj1)
+var scTxO = f("Options", &iXT7b, &mXT7b, nil, kT, &ecTxO)
+var sqkHa = f("Status", &iYQ2c, &mYQ2c, nil, kT, &eqkHa)
+var sqf5j = s(&iqf5j, &mqf5j, nil, kT, &eqf5j)
+var s9yYj = f("Status", &iY3Ft, &mY3Ft, nil, ke, &e9yYj)
+var s3TOm = f("InSync", &iwIYb, nil, nil, ki, &e3TOm)
+var sd5BU = f("SourceOnly", &iwIYb, nil, nil, ki, &ed5BU)
+var sS7r4 = f("TargetOnly", &iwIYb, nil, nil, ki, &eS7r4)
+var smJ0P = f("Diverged", &iwIYb, nil, nil, ki, &emJ0P)
+var sugfq = f("Items", &iVF5j, &mVF5j, nil, kT, &eugfq)
+var swTRe = f("Truncated", &iQ92R, nil, nil, kz, &ewTRe)
+var sf0J8 = s(&if0J8, &mf0J8, nil, kT, &ef0J8)
+var sUTVK = f("ChangeId", &iP1wE, nil, nil, ks, &eUTVK)
+var sHHg7 = f("Message", &iJJJN, nil, nil, ks, &eHHg7)
+var s1Cg1 = f("ConfigChangeStatus", &if3oJ, &mf3oJ, nil, ke, &e1Cg1)
+var sDxKr = f("InitiatedBy", &i7zCg, &m7zCg, nil, ke, &eDxKr)
+var sslIJ = f("StartTime", &ixzYD, nil, nil, kt, &eslIJ)
+var suShs = f("LastUpdatedTime", &ixzYD, nil, nil, kt, &euShs)
+var snn2V = s(&inn2V, &mnn2V, nil, kT, &enn2V)
+var stJvR = f("Name", &iho4u, nil, nil, ks, &etJvR)
+var smvvX = f("Status", &iLcLk, nil, nil, ks, &emvvX)
+var sWBA6 = f("Description", &iaKgY, nil, nil, ks, &eWBA6)
+var sngbW = f("LastUpdated", &iMZ75, nil, nil, kt, &engbW)
+var sao4E = s(&iao4E, &mao4E, nil, kL, &eao4E)
+var sUWLu = f("member", &inn2V, &mnn2V, nil, kT, &eUWLu)
+var sho4u = s(&iho4u, nil, nil, ks, &eho4u)
+var sLcLk = s(&iLcLk, nil, nil, ks, &eLcLk)
+var sMGH5 = s(&iMGH5, &mMGH5, nil, kT, &eMGH5)
+var sOzB8 = f("ChangeId", &iP1wE, nil, nil, ks, &eOzB8)
+var sOenR = f("StartTime", &ixzYD, nil, nil, kt, &eOenR)
+var sKgN5 = f("Status", &ihmeQ, &mhmeQ, nil, ke, &eKgN5)
+var sA058 = f("PendingProperties", &i8AwC, &m8AwC, nil, kL, &eA058)
+var sccyo = f("CompletedProperties", &i8AwC, &m8AwC, nil, kL, &eccyo)
+var sPKcI = f("TotalNumberOfStages", &ivq28, nil, nil, ki, &ePKcI)
+var sk7rN = f("ChangeProgressStages", &iao4E, &mao4E, nil, kL, &ek7rN)
+var ssgZE = f("LastUpdatedTime", &ixzYD, nil, nil, kt, &esgZE)
+var shIbm = f("ConfigChangeStatus", &if3oJ, &mf3oJ, nil, ke, &ehIbm)
+var siPNy = f("InitiatedBy", &i7zCg, &m7zCg, nil, ke, &eiPNy)
+var sUHP7 = f("ClonedBlueGreenUpgradeDetails", &iJPFy, &mJPFy, nil, kT, &eUHP7)
+var srlE3 = f("ValidationFailures", &iOd2V, &mOd2V, nil, kL, &erlE3)
+var s7yN9 = f("AcceptedWarnings", &iPpN7, &mPpN7, nil, kL, &e7yN9)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var sIntx = s(&iIntx, &mIntx, nil, kT, &eIntx)
+var sPpjd = f("RetentionOptions", &iDmMM, &mDmMM, nil, kU, &ePpjd)
+var squwQ = s(&iquwQ, &mquwQ, nil, kT, &equwQ)
+var sX2qv = f("Action", &iNhoC, &mNhoC, nil, ke, &eX2qv)
+var svFkW = f("ScheduledTime", &ixzYD, nil, nil, kt, &evFkW)
+var sNhoC = s(&iNhoC, &mNhoC, nil, ke, &eNhoC)
+var soHhb = f("AUTOMATIC_CUTOVER_TO_PRIMARY", &pUnit, nil, nil, kT, &eoHhb)
+var sjQ7O = f("DELETE_PRIMARY_CLUSTER", &pUnit, nil, nil, kT, &ejQ7O)
+var sJPFy = s(&iJPFy, &mJPFy, nil, kT, &eJPFy)
+var sjUeT = f("TrafficSplit", &iPPfD, &mPPfD, nil, kT, &ejUeT)
+var s70pS = f("ScheduledAction", &iquwQ, &mquwQ, nil, kT, &e70pS)
+var s8q7d = f("RetentionInHours", &ipZMC, nil, nil, ki, &e8q7d)
+var slQqC = s(&ilQqC, &mlQqC, nil, kT, &elQqC)
+var sDL16 = f("RoleArn", &ihZYs, nil, nil, ks, &eDL16)
+var sitGn = s(&iitGn, nil, nil, ks, &eitGn)
+var smHnQ = s(&imHnQ, &mmHnQ, nil, kT, &emHnQ)
+var st4bQ = f("InstanceType", &itQGO, &mtQGO, nil, ke, &et4bQ)
+var snaIK = f("InstanceCount", &ipZMC, nil, nil, ki, &enaIK)
+var s5AY7 = f("DedicatedMasterEnabled", &iQ92R, nil, nil, kz, &e5AY7)
+var sUfpc = f("ZoneAwarenessEnabled", &iQ92R, nil, nil, kz, &eUfpc)
+var s4e1Q = f("ZoneAwarenessConfig", &iZQPB, &mZQPB, nil, kT, &e4e1Q)
+var sucI2 = f("DedicatedMasterType", &itQGO, &mtQGO, nil, ke, &eucI2)
+var sIL4P = f("DedicatedMasterCount", &ipZMC, nil, nil, ki, &eIL4P)
+var sQdtw = f("WarmEnabled", &iQ92R, nil, nil, kz, &eQdtw)
+var s6RBA = f("WarmType", &imj9I, &mmj9I, nil, ke, &e6RBA)
+var s05Zo = f("WarmCount", &ipZMC, nil, nil, ki, &e05Zo)
+var siN2q = f("ColdStorageOptions", &iRI6P, &mRI6P, nil, kT, &eiN2q)
+var sCBuX = f("MultiAZWithStandbyEnabled", &iQ92R, nil, nil, kz, &eCBuX)
+var sFTui = f("NodeOptions", &iF2EX, &mF2EX, nil, kL, &eFTui)
+var sYRZC = s(&iYRZC, &mYRZC, nil, kT, &eYRZC)
+var s1fLi = f("Options", &imHnQ, &mmHnQ, nil, kT, &e1fLi)
+var s2AyD = f("Status", &iYQ2c, &mYQ2c, nil, kT, &e2AyD)
+var sqNf5 = s(&iqNf5, &mqNf5, nil, kT, &eqNf5)
+var sit4o = f("Enabled", &iQ92R, nil, nil, kz, &eit4o)
+var sKgLO = f("UserPoolId", &i08sP, nil, nil, ks, &eKgLO)
+var sN5uU = f("IdentityPoolId", &iBXzg, nil, nil, ks, &eN5uU)
+var s8cRS = f("RoleArn", &iRsV6, nil, nil, ks, &e8cRS)
+var sJ8ay = s(&iJ8ay, &mJ8ay, nil, kT, &eJ8ay)
+var swMLB = f("Options", &iqNf5, &mqNf5, nil, kT, &ewMLB)
+var s2skQ = f("Status", &iYQ2c, &mYQ2c, nil, kT, &e2skQ)
+var sRI6P = s(&iRI6P, &mRI6P, nil, kT, &eRI6P)
+var sFV0O = f("Enabled", &iQ92R, nil, nil, kz, &eFV0O)
+var s7Z22 = s(&i7Z22, nil, nil, ks, &e7Z22)
+var sg4mp = s(&ig4mp, &mg4mp, nil, kM, &eg4mp)
+var sOENo = f("key", &itVjU, nil, nil, ks, &eOENo)
+var sIa0p = f("value", &iqf5j, &mqf5j, nil, kT, &eIa0p)
+var sN4ly = s(&iN4ly, &mN4ly, nil, kL, &eN4ly)
+var sYZvh = f("member", &iwZsx, &mwZsx, nil, kT, &eYZvh)
+var swZsx = s(&iwZsx, &mwZsx, nil, kT, &ewZsx)
+var sfwPD = f("SourceVersion", &iAXAy, nil, nil, ks, &efwPD)
+var sUmB1 = f("TargetVersions", &ipoml, &mpoml, nil, kL, &eUmB1)
+var sf3oJ = s(&if3oJ, &mf3oJ, nil, ke, &ef3oJ)
+var sM1Di = f("PENDING", &pUnit, nil, nil, kT, &eM1Di)
+var sietU = f("INITIALIZING", &pUnit, nil, nil, kT, &eietU)
+var sf4ne = f("VALIDATING", &pUnit, nil, nil, kT, &ef4ne)
+var s1nNV = f("VALIDATION_FAILED", &pUnit, nil, nil, kT, &e1nNV)
+var sstpb = f("APPLYING_CHANGES", &pUnit, nil, nil, kT, &estpb)
+var sFxky = f("COMPLETED", &pUnit, nil, nil, kT, &eFxky)
+var sF4MH = f("PENDING_USER_INPUT", &pUnit, nil, nil, kT, &eF4MH)
+var sOPXK = f("CANCELLED", &pUnit, nil, nil, kT, &eOPXK)
+var srXRE = s(&irXRE, &mrXRE, &t115, kT, &erXRE)
+var sXdI4 = f("message", &iuPT3, nil, nil, ks, &eXdI4)
+var swRdR = s(&iwRdR, nil, nil, ks, &ewRdR)
+var sNIDC = s(&iNIDC, nil, nil, ks, &eNIDC)
+var sjwQK = s(&ijwQK, &mjwQK, nil, ke, &ejwQK)
+var sFA9z = f("DIRECT", &pUnit, nil, nil, kT, &eFA9z)
+var ssfBr = f("VPC_ENDPOINT", &pUnit, nil, nil, kT, &esfBr)
+var sLmdM = s(&iLmdM, &mLmdM, nil, kT, &eLmdM)
+var sCQG2 = f("Endpoint", &ifruU, nil, nil, ks, &eCQG2)
+var sIFqz = f("CrossClusterSearch", &iE975, &mE975, nil, kT, &eIFqz)
+var s0T3Y = s(&i0T3Y, nil, nil, ks, &e0T3Y)
+var s03K6 = s(&i03K6, nil, nil, kt, &e03K6)
+var sE975 = s(&iE975, &mE975, nil, kT, &eE975)
+var stKji = f("SkipUnavailable", &i86CY, &m86CY, nil, ke, &etKji)
+var sbw5y = s(&ibw5y, &mbw5y, nil, kT, &ebw5y)
+var shhgI = f("Target", &iLh3I, &mLh3I, nil, ke, &ehhgI)
+var sA8xG = f("Status", &iM6WD, &mM6WD, nil, ke, &eA8xG)
+var svLoz = s(&ivLoz, &mvLoz, nil, kT, &evLoz)
+var sZ95W = f("Target", &iLh3I, &mLh3I, nil, ke, &eZ95W)
+var sM6WD = s(&iM6WD, &mM6WD, nil, ke, &eM6WD)
+var s5J9s = f("IN_PROGRESS", &pUnit, nil, nil, kT, &e5J9s)
+var sAjYA = f("COMPLETED", &pUnit, nil, nil, kT, &eAjYA)
+var sLiHQ = f("FAILED", &pUnit, nil, nil, kT, &eLiHQ)
+var sLh3I = s(&iLh3I, &mLh3I, nil, ke, &eLh3I)
+var so1ur = f("CLONED_CLUSTER", &pUnit, nil, nil, kT, &eo1ur)
+var sSIjx = f("PRIMARY_CLUSTER", &pUnit, nil, nil, kT, &eSIjx)
+var sVaEN = s(&iVaEN, &mVaEN, nil, kT, &eVaEN)
+var sXRcm = f("dataSourceArn", &iv8pW, nil, nil, ks, &eXRcm)
+var sawhV = f("dataSourceDescription", &i3HPs, nil, nil, ks, &eawhV)
+var sY4ml = f("iamRoleForDataSourceArn", &iRsV6, nil, nil, ks, &eY4ml)
+var sygKN = s(&iygKN, &mygKN, nil, ke, &eygKN)
+var smBwz = f("PENDING", &pUnit, nil, nil, kT, &emBwz)
+var snJtT = f("ATTACHED", &pUnit, nil, nil, kT, &enJtT)
+var s9fB3 = f("FAILED", &pUnit, nil, nil, kT, &e9fB3)
+var s41sg = s(&i41sg, &m41sg, nil, kT, &e41sg)
+var syOnQ = f("attachmentId", &iLdlk, nil, nil, ks, &eyOnQ)
+var s6cEM = f("dataSourceArn", &iv8pW, nil, nil, ks, &e6cEM)
+var sRVT4 = f("status", &iygKN, &mygKN, nil, ke, &eRVT4)
+var sJ0Jg = s(&iJ0Jg, &mJ0Jg, nil, kL, &eJ0Jg)
+var s33U4 = f("member", &i41sg, &m41sg, nil, kT, &e33U4)
+var s3HPs = s(&i3HPs, nil, nil, ks, &e3HPs)
+var sG9RC = s(&iG9RC, &mG9RC, nil, kT, &eG9RC)
+var sU0Zy = f("DataSourceType", &i1nGy, &m1nGy, nil, kU, &eU0Zy)
+var sRHpu = f("Name", &iQuNw, nil, nil, ks, &eRHpu)
+var syuuR = f("Description", &i3HPs, nil, nil, ks, &eyuuR)
+var snKRH = f("Status", &in9tU, &mn9tU, nil, ke, &enKRH)
+var snjRf = s(&injRf, &mnjRf, nil, kL, &enjRf)
+var sh2As = f("member", &iG9RC, &mG9RC, nil, kT, &eh2As)
+var sQuNw = s(&iQuNw, nil, nil, ks, &eQuNw)
+var sqqth = s(&iqqth, &mqqth, nil, kL, &eqqth)
+var sdTCI = f("member", &iVaEN, &mVaEN, nil, kT, &edTCI)
+var sn9tU = s(&in9tU, &mn9tU, nil, ke, &en9tU)
+var sjmib = f("ACTIVE", &pUnit, nil, nil, kT, &ejmib)
+var s2LkV = f("DISABLED", &pUnit, nil, nil, kT, &e2LkV)
+var s1nGy = s(&i1nGy, &m1nGy, nil, kU, &e1nGy)
+var slJ36 = f("S3GlueDataCatalog", &idTYB, &mdTYB, nil, kT, &elJ36)
+var sVgEv = s(&iVgEv, &mVgEv, &t116, kT, &eVgEv)
+var sCY85 = f("message", &iuPT3, nil, nil, ks, &eCY85)
+var s80yL = s(&i80yL, nil, nil, kt, &e80yL)
+var sPj2I = s(&iPj2I, &mPj2I, nil, ke, &ePj2I)
+var ssA7M = f("PENDING_UPDATE", &pUnit, nil, nil, kT, &esA7M)
+var swkb7 = f("IN_PROGRESS", &pUnit, nil, nil, kT, &ewkb7)
+var sThcw = f("COMPLETED", &pUnit, nil, nil, kT, &eThcw)
+var sGYJ4 = f("NOT_ELIGIBLE", &pUnit, nil, nil, kT, &eGYJ4)
+var sopBW = f("ELIGIBLE", &pUnit, nil, nil, kT, &eopBW)
+var swRdr = s(&iwRdr, &mwRdr, nil, ke, &ewRdr)
+var scQhs = f("DEFAULT", &pUnit, nil, nil, kT, &ecQhs)
+var sJYej = f("CAPACITY_OPTIMIZED", &pUnit, nil, nil, kT, &eJYej)
+var sI5AL = s(&iI5AL, &mI5AL, nil, kT, &eI5AL)
+var shBqv = f("DeploymentStrategy", &iwRdr, &mwRdr, nil, ke, &ehBqv)
+var sOapk = s(&iOapk, &mOapk, nil, kT, &eOapk)
+var s8Kmj = f("Options", &iI5AL, &mI5AL, nil, kT, &e8Kmj)
+var s8msO = f("Status", &iYQ2c, &mYQ2c, nil, kT, &e8msO)
+var s6xqy = s(&i6xqy, &m6xqy, nil, ke, &e6xqy)
+var swWeE = f("CLONED_BLUE_GREEN", &pUnit, nil, nil, kT, &ewWeE)
+var sr1bg = s(&ir1bg, &mr1bg, nil, kT, &er1bg)
+var sQBiD = f("DeploymentStrategy", &i6xqy, &m6xqy, nil, ke, &eQBiD)
+var sMGKr = f("ClonedBlueGreenOptions", &iIntx, &mIntx, nil, kT, &eMGKr)
+var sj0hn = s(&ij0hn, nil, nil, ks, &ej0hn)
+var sJN5q = s(&iJN5q, &mJN5q, nil, kT, &eJN5q)
+var sQLZ1 = f("Name", &ifbXT, &mfbXT, nil, ke, &eQLZ1)
+var smENa = f("Value", &iwLDm, &mwLDm, nil, kL, &emENa)
+var sLvZ3 = s(&iLvZ3, &mLvZ3, nil, kL, &eLvZ3)
+var sTtqh = f("member", &iJN5q, &mJN5q, nil, kT, &eTtqh)
+var sfbXT = s(&ifbXT, &mfbXT, nil, ke, &efbXT)
+var sIqoL = f("PackageID", &pUnit, nil, nil, kT, &eIqoL)
+var slbmn = f("PackageName", &pUnit, nil, nil, kT, &elbmn)
+var sKkmF = f("PackageStatus", &pUnit, nil, nil, kT, &eKkmF)
+var sjEbo = f("PackageType", &pUnit, nil, nil, kT, &ejEbo)
+var sBHRp = f("EngineVersion", &pUnit, nil, nil, kT, &eBHRp)
+var szNWN = f("PackageOwner", &pUnit, nil, nil, kT, &ezNWN)
+var sXfSw = s(&iXfSw, nil, nil, ks, &eXfSw)
+var swLDm = s(&iwLDm, &mwLDm, nil, kL, &ewLDm)
+var s814A = f("member", &iXfSw, nil, nil, ks, &e814A)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var swIYb = s(&iwIYb, nil, nil, ki, &ewIYb)
+var sDnhm = s(&iDnhm, nil, nil, ks, &eDnhm)
+var sOgAK = s(&iOgAK, &mOgAK, nil, ke, &eOgAK)
+var socDz = f("REDACTED", &pUnit, nil, nil, kT, &eocDz)
+var sQXFQ = s(&iQXFQ, nil, nil, ks, &eQXFQ)
+var s8hzq = s(&i8hzq, nil, nil, ks, &e8hzq)
+var sXSl0 = s(&iXSl0, &mXSl0, nil, kL, &eXSl0)
+var siFOT = f("member", &i8hzq, nil, nil, ks, &eiFOT)
+var sVF5j = s(&iVF5j, &mVF5j, nil, kT, &eVF5j)
+var sf06D = f("SourceOnly", &iXSl0, &mXSl0, nil, kL, &ef06D)
+var sifiY = f("TargetOnly", &iXSl0, &mXSl0, nil, kL, &eifiY)
+var sb6WM = f("Diverged", &ivZUR, &mvZUR, nil, kL, &eb6WM)
+var sY3Ft = s(&iY3Ft, &mY3Ft, nil, ke, &eY3Ft)
+var sXCiT = f("COMPARED", &pUnit, nil, nil, kT, &eXCiT)
+var s8Dvd = f("ERROR", &pUnit, nil, nil, kT, &e8Dvd)
+var sQ3Zi = s(&iQ3Zi, &mQ3Zi, nil, kT, &eQ3Zi)
+var sGDZ8 = f("DataSourceName", &ikx1J, nil, nil, ks, &eGDZ8)
+var sBvW4 = f("DataSourceType", &iKhof, &mKhof, nil, kU, &eBvW4)
+var sDSjN = f("Description", &iIwIi, nil, nil, ks, &eDSjN)
+var sHm3D = f("OpenSearchArns", &itVCA, &mtVCA, nil, kL, &eHm3D)
+var sKT9w = f("DataSourceArn", &iLdlk, nil, nil, ks, &eKT9w)
+var se874 = f("TagList", &ivT8A, &mvT8A, nil, kL, &ee874)
+var sIwIi = s(&iIwIi, nil, nil, ks, &eIwIi)
+var s2atc = s(&i2atc, &m2atc, nil, kL, &e2atc)
+var s6HiB = f("member", &iQ3Zi, &mQ3Zi, nil, kT, &e6HiB)
+var skx1J = s(&ikx1J, nil, nil, ks, &ekx1J)
+var shZYs = s(&ihZYs, nil, nil, ks, &ehZYs)
+var sKhof = s(&iKhof, &mKhof, nil, kU, &eKhof)
+var s1AKK = f("CloudWatchLog", &ilQqC, &mlQqC, nil, kT, &e1AKK)
+var s41CZ = f("SecurityLake", &icLZB, &mcLZB, nil, kT, &e41CZ)
+var sSs2K = f("Prometheus", &ioQaM, &moQaM, nil, kT, &eSs2K)
+var stVCA = s(&itVCA, &mtVCA, nil, kL, &etVCA)
+var sUefy = f("member", &iv8pW, nil, nil, ks, &eUefy)
+var s2VXT = s(&i2VXT, &m2VXT, &t115, kT, &e2VXT)
+var se50D = f("message", &iuPT3, nil, nil, ks, &ee50D)
+var sJwxq = s(&iJwxq, nil, nil, kt, &eJwxq)
+var ssnr1 = s(&isnr1, &msnr1, nil, kT, &esnr1)
+var sfcNq = f("Path", &iDnhm, nil, nil, ks, &efcNq)
+var sQTEM = f("SourceValue", &iQXFQ, nil, nil, ks, &eQTEM)
+var sbd73 = f("TargetValue", &iQXFQ, nil, nil, ks, &ebd73)
+var sU2fd = f("Policy", &iOgAK, &mOgAK, nil, ke, &eU2fd)
+var sZCP2 = s(&iZCP2, &mZCP2, nil, kL, &eZCP2)
+var s73Q5 = f("member", &isnr1, &msnr1, nil, kT, &e73Q5)
+var s9GLv = s(&i9GLv, &m9GLv, nil, kT, &e9GLv)
+var s6DDe = f("Name", &i8hzq, nil, nil, ks, &e6DDe)
+var sMvZu = f("Fields", &iZCP2, &mZCP2, nil, kL, &eMvZu)
+var svZUR = s(&ivZUR, &mvZUR, nil, kL, &evZUR)
+var sKYqd = f("member", &i9GLv, &m9GLv, nil, kT, &eKYqd)
+var s6NtM = s(&i6NtM, nil, nil, ks, &e6NtM)
+var sp1wP = s(&ip1wP, &mp1wP, nil, kT, &ep1wP)
+var s2GxF = f("EngineVersion", &ixzji, &mxzji, nil, kT, &e2GxF)
+var sqZyX = f("ClusterConfig", &iYRZC, &mYRZC, nil, kT, &eqZyX)
+var sxiHP = f("EBSOptions", &iuZkI, &muZkI, nil, kT, &exiHP)
+var sSfvm = f("AccessPolicies", &iNiGO, &mNiGO, nil, kT, &eSfvm)
+var sPz6R = f("IPAddressType", &iGGLn, &mGGLn, nil, kT, &ePz6R)
+var sZDho = f("SnapshotOptions", &i5WPJ, &m5WPJ, nil, kT, &eZDho)
+var sUzoX = f("VPCOptions", &iga11, &mga11, nil, kT, &eUzoX)
+var s7VBa = f("CognitoOptions", &iJ8ay, &mJ8ay, nil, kT, &e7VBa)
+var shSzq = f("EncryptionAtRestOptions", &iS8MK, &mS8MK, nil, kT, &ehSzq)
+var sudge = f("NodeToNodeEncryptionOptions", &i8bnt, &m8bnt, nil, kT, &eudge)
+var sAFCl = f("AdvancedOptions", &icUKK, &mcUKK, nil, kT, &eAFCl)
+var sydzX = f("LogPublishingOptions", &iCH8i, &mCH8i, nil, kT, &eydzX)
+var snWsd = f("CatalogOptions", &i3Qj1, &m3Qj1, nil, kT, &enWsd)
+var sYmju = f("DomainEndpointOptions", &iZKSN, &mZKSN, nil, kT, &eYmju)
+var si6N5 = f("AdvancedSecurityOptions", &iiqMN, &miqMN, nil, kT, &ei6N5)
+var sDFjg = f("IdentityCenterOptions", &i1aZl, &m1aZl, nil, kT, &eDFjg)
+var su3V1 = f("AutoTuneOptions", &i2mZk, &m2mZk, nil, kT, &eu3V1)
+var sTnB9 = f("ChangeProgressDetails", &if0J8, &mf0J8, nil, kT, &eTnB9)
+var sudyK = f("OffPeakWindowOptions", &ikaKr, &mkaKr, nil, kT, &eudyK)
+var sNKvq = f("SoftwareUpdateOptions", &inuv4, &mnuv4, nil, kT, &eNKvq)
+var s0UcQ = f("ModifyingProperties", &ipBAi, &mpBAi, nil, kL, &e0UcQ)
+var sRsH0 = f("AIMLOptions", &iA34w, &mA34w, nil, kT, &eRsH0)
+var s9TdK = f("DeploymentStrategyOptions", &iOapk, &mOapk, nil, kT, &e9TdK)
+var s9rnM = f("AutomatedSnapshotPauseOptions", &ifbFz, &mfbFz, nil, kT, &e9rnM)
+var sg69I = f("UseCase", &i5J5D, &m5J5D, nil, kT, &eg69I)
+var sdrmY = f("EngineMode", &iHMcp, &mHMcp, nil, kT, &edrmY)
+var smX54 = s(&imX54, &mmX54, nil, kT, &emX54)
+var sC4U5 = f("EnforceHTTPS", &iQ92R, nil, nil, kz, &eC4U5)
+var sESra = f("TLSSecurityPolicy", &ivi4T, &mvi4T, nil, ke, &eESra)
+var sC7Nj = f("CustomEndpointEnabled", &iQ92R, nil, nil, kz, &eC7Nj)
+var sQXC5 = f("CustomEndpoint", &isKmj, nil, nil, ks, &eQXC5)
+var siSar = f("CustomEndpointCertificateArn", &iv8pW, nil, nil, ks, &eiSar)
+var sZKSN = s(&iZKSN, &mZKSN, nil, kT, &eZKSN)
+var sorDo = f("Options", &imX54, &mmX54, nil, kT, &eorDo)
+var safMb = f("Status", &iYQ2c, &mYQ2c, nil, kT, &eafMb)
+var saO9P = s(&iaO9P, &maO9P, nil, ke, &eaO9P)
+var syOR4 = f("Red", &pUnit, nil, nil, kT, &eyOR4)
+var sUx2W = f("Yellow", &pUnit, nil, nil, kT, &eUx2W)
+var sRkOQ = f("Green", &pUnit, nil, nil, kT, &eRkOQ)
+var sAX3n = f("NotAvailable", &pUnit, nil, nil, kT, &eAX3n)
+var s3z67 = s(&i3z67, nil, nil, ks, &e3z67)
+var sDGBW = s(&iDGBW, &mDGBW, nil, kT, &eDGBW)
+var sLHck = f("DomainName", &ivlIr, nil, nil, ks, &eLHck)
+var sRW3r = f("EngineType", &i52ON, &m52ON, nil, ke, &eRW3r)
+var sRCnz = s(&iRCnz, &mRCnz, nil, kL, &eRCnz)
+var sJLVd = f("member", &iDGBW, &mDGBW, nil, kT, &eJLVd)
+var saqEb = s(&iaqEb, &maqEb, nil, kT, &eaqEb)
+var sOqK4 = f("AWSDomainInformation", &is5ok, &ms5ok, nil, kT, &eOqK4)
+var sEPMi = s(&iEPMi, &mEPMi, nil, kT, &eEPMi)
+var sfnIU = f("MaintenanceId", &iq0Uy, nil, nil, ks, &efnIU)
+var ssTFW = f("DomainName", &ivlIr, nil, nil, ks, &esTFW)
+var shGc7 = f("Action", &iD7XY, &mD7XY, nil, ke, &ehGc7)
+var sFDnG = f("NodeId", &icHY2, nil, nil, ks, &eFDnG)
+var sRc1G = f("Status", &i6wQC, &m6wQC, nil, ke, &eRc1G)
+var syjfd = f("StatusMessage", &isQhB, nil, nil, ks, &eyjfd)
+var sQ1gH = f("CreatedAt", &ixzYD, nil, nil, kt, &eQ1gH)
+var s21u3 = f("UpdatedAt", &ixzYD, nil, nil, kt, &e21u3)
+var ssueX = s(&isueX, &msueX, nil, kL, &esueX)
+var svjEN = f("member", &iEPMi, &mEPMi, nil, kT, &evjEN)
+var svlIr = s(&ivlIr, nil, nil, ks, &evlIr)
+var ssKmj = s(&isKmj, nil, nil, ks, &esKmj)
+var s8MSJ = s(&i8MSJ, &m8MSJ, nil, kL, &e8MSJ)
+var snB5v = f("member", &ivlIr, nil, nil, ks, &enB5v)
+var ssuZr = s(&isuZr, &msuZr, nil, kT, &esuZr)
+var sHo1o = f("NodeId", &icHY2, nil, nil, ks, &eHo1o)
+var swpzA = f("NodeType", &iDWgb, &mDWgb, nil, ke, &ewpzA)
+var szzcp = f("AvailabilityZone", &i9WlG, nil, nil, ks, &ezzcp)
+var s8Cpq = f("InstanceType", &itQGO, &mtQGO, nil, ke, &e8Cpq)
+var sdmYE = f("NodeStatus", &iB8Gf, &mB8Gf, nil, ke, &edmYE)
+var sOf7d = f("StorageType", &iBNQ0, nil, nil, ks, &eOf7d)
+var s7mGL = f("StorageVolumeType", &iTMdS, &mTMdS, nil, ke, &e7mGL)
+var sLicB = f("StorageSize", &ilIpj, nil, nil, ks, &eLicB)
+var sYvHE = s(&iYvHE, &mYvHE, nil, kL, &eYvHE)
+var ss3pg = f("member", &isuZr, &msuZr, nil, kT, &es3pg)
+var sK6C3 = s(&iK6C3, &mK6C3, nil, kT, &eK6C3)
+var sMIy0 = f("PackageID", &iERfe, nil, nil, ks, &eMIy0)
+var slV3r = f("PackageName", &ijV4I, nil, nil, ks, &elV3r)
+var s1gLC = f("PackageType", &i8lNG, &m8lNG, nil, ke, &e1gLC)
+var srMqh = f("LastUpdated", &iMZ75, nil, nil, kt, &erMqh)
+var sCbj0 = f("DomainName", &ivlIr, nil, nil, ks, &eCbj0)
+var s5HJS = f("DomainPackageStatus", &igaw3, &mgaw3, nil, ke, &e5HJS)
+var sZath = f("PackageVersion", &ietJC, nil, nil, ks, &eZath)
+var sXMd6 = f("PrerequisitePackageIDList", &icGns, &mcGns, nil, kL, &eXMd6)
+var sHFPz = f("ReferencePath", &iyVIJ, nil, nil, ks, &eHFPz)
+var sbZhR = f("ErrorDetails", &i3WN5, &m3WN5, nil, kT, &ebZhR)
+var sICe2 = f("AssociationConfiguration", &iqAyG, &mqAyG, nil, kT, &eICe2)
+var sPoMG = s(&iPoMG, &mPoMG, nil, kL, &ePoMG)
+var stWIB = f("member", &iK6C3, &mK6C3, nil, kT, &etWIB)
+var sgaw3 = s(&igaw3, &mgaw3, nil, ke, &egaw3)
+var sgVA8 = f("ASSOCIATING", &pUnit, nil, nil, kT, &egVA8)
+var s0WSW = f("ASSOCIATION_FAILED", &pUnit, nil, nil, kT, &e0WSW)
+var sXJFS = f("ACTIVE", &pUnit, nil, nil, kT, &eXJFS)
+var s4ceg = f("DISSOCIATING", &pUnit, nil, nil, kT, &e4ceg)
+var s5uvr = f("DISSOCIATION_FAILED", &pUnit, nil, nil, kT, &e5uvr)
+var sPdfb = s(&iPdfb, &mPdfb, nil, ke, &ePdfb)
+var sgPyi = f("CREATING", &pUnit, nil, nil, kT, &egPyi)
+var sewkd = f("ACTIVE", &pUnit, nil, nil, kT, &eewkd)
+var sFdaI = f("MODIFYING", &pUnit, nil, nil, kT, &eFdaI)
+var sLzZn = f("UPGRADING", &pUnit, nil, nil, kT, &eLzZn)
+var sIien = f("UPDATING", &pUnit, nil, nil, kT, &eIien)
+var sjZCM = f("ISOLATED", &pUnit, nil, nil, kT, &ejZCM)
+var sgshA = f("DELETING", &pUnit, nil, nil, kT, &egshA)
+var sbxRH = s(&ibxRH, &mbxRH, nil, ke, &ebxRH)
+var stwmD = f("Active", &pUnit, nil, nil, kT, &etwmD)
+var sdKNk = f("Processing", &pUnit, nil, nil, kT, &edKNk)
+var s3RpI = f("NotAvailable", &pUnit, nil, nil, kT, &e3RpI)
+var s1DPe = s(&i1DPe, &m1DPe, nil, kT, &e1DPe)
+var syoxH = f("DomainId", &i3z67, nil, nil, ks, &eyoxH)
+var sDnvY = f("DomainName", &ivlIr, nil, nil, ks, &eDnvY)
+var s0jZj = f("ARN", &iv8pW, nil, nil, ks, &e0jZj)
+var sQZEq = f("Created", &iQ92R, nil, nil, kz, &eQZEq)
+var sq4Ye = f("Deleted", &iQ92R, nil, nil, kz, &eq4Ye)
+var sgXtZ = f("Endpoint", &izdw4, nil, nil, ks, &egXtZ)
+var spG4u = f("EndpointV2", &izdw4, nil, nil, ks, &epG4u)
+var svHQG = f("Endpoints", &i48XQ, &m48XQ, nil, kM, &evHQG)
+var sUlit = f("DomainEndpointV2HostedZoneId", &igJfa, nil, nil, ks, &eUlit)
+var szMFq = f("Processing", &iQ92R, nil, nil, kz, &ezMFq)
+var sRuzf = f("UpgradeProcessing", &iQ92R, nil, nil, kz, &eRuzf)
+var s0ldA = f("EngineVersion", &iAXAy, nil, nil, ks, &e0ldA)
+var sbbmY = f("ClusterConfig", &imHnQ, &mmHnQ, nil, kT, &ebbmY)
+var ssh5X = f("EBSOptions", &iUsiW, &mUsiW, nil, kT, &esh5X)
+var sJqww = f("AccessPolicies", &iYAeA, nil, nil, ks, &eJqww)
+var sLDZc = f("IPAddressType", &iBWs9, &mBWs9, nil, ke, &eLDZc)
+var sew8x = f("SnapshotOptions", &igsqU, &mgsqU, nil, kT, &eew8x)
+var sF0hU = f("VPCOptions", &it0eR, &mt0eR, nil, kT, &eF0hU)
+var s9xge = f("CognitoOptions", &iqNf5, &mqNf5, nil, kT, &e9xge)
+var sMNvy = f("EncryptionAtRestOptions", &iOSaK, &mOSaK, nil, kT, &eMNvy)
+var sRvsz = f("NodeToNodeEncryptionOptions", &iXIbC, &mXIbC, nil, kT, &eRvsz)
+var scoC5 = f("AdvancedOptions", &i6lIv, &m6lIv, nil, kM, &ecoC5)
+var sLyua = f("LogPublishingOptions", &iUNlZ, &mUNlZ, nil, kM, &eLyua)
+var s3hd4 = f("CatalogOptions", &iXT7b, &mXT7b, nil, kT, &e3hd4)
+var sBkGU = f("ServiceSoftwareOptions", &iGvMu, &mGvMu, nil, kT, &eBkGU)
+var smuDl = f("DomainEndpointOptions", &imX54, &mmX54, nil, kT, &emuDl)
+var sdAcE = f("AdvancedSecurityOptions", &ic5wf, &mc5wf, nil, kT, &edAcE)
+var s4vQb = f("IdentityCenterOptions", &it5FI, &mt5FI, nil, kT, &e4vQb)
+var sluBf = f("AutoTuneOptions", &iyq4j, &myq4j, nil, kT, &eluBf)
+var szTZt = f("ChangeProgressDetails", &if0J8, &mf0J8, nil, kT, &ezTZt)
+var sLOJu = f("OffPeakWindowOptions", &iF84A, &mF84A, nil, kT, &eLOJu)
+var slcya = f("SoftwareUpdateOptions", &iq9mi, &mq9mi, nil, kT, &elcya)
+var s5FSM = f("DomainProcessingStatus", &iPdfb, &mPdfb, nil, ke, &e5FSM)
+var sJ2oa = f("ModifyingProperties", &ipBAi, &mpBAi, nil, kL, &eJ2oa)
+var snh3t = f("AIMLOptions", &inLgO, &mnLgO, nil, kT, &enh3t)
+var soVm7 = f("DeploymentStrategyOptions", &iI5AL, &mI5AL, nil, kT, &eoVm7)
+var sB9d7 = f("AutomatedSnapshotPauseOptions", &iHLOP, &mHLOP, nil, kT, &eB9d7)
+var smdWX = f("UseCase", &i9MA8, &m9MA8, nil, ke, &emdWX)
+var sgPrZ = f("EngineMode", &iALnw, &mALnw, nil, ke, &egPrZ)
+var srTN4 = s(&irTN4, &mrTN4, nil, kL, &erTN4)
+var s7juY = f("member", &i1DPe, &m1DPe, nil, kT, &e7juY)
+var s9MA8 = s(&i9MA8, &m9MA8, nil, ke, &e9MA8)
+var sKVso = f("SEARCH", &pUnit, nil, nil, kT, &eKVso)
+var seq0P = f("VECTOR", &pUnit, nil, nil, kT, &eeq0P)
+var smGm9 = f("OBSERVABILITY", &pUnit, nil, nil, kT, &emGm9)
+var so7Nf = f("MIXED", &pUnit, nil, nil, kT, &eo7Nf)
+var sy7ad = s(&iy7ad, nil, nil, kx, &ey7ad)
+var sr4yL = s(&ir4yL, nil, nil, kz, &er4yL)
+var sb5rk = s(&ib5rk, &mb5rk, nil, ke, &eb5rk)
+var sGwQv = f("Basic", &pUnit, nil, nil, kT, &eGwQv)
+var sQ8hy = f("Verbose", &pUnit, nil, nil, kT, &eQ8hy)
+var spntU = s(&ipntU, &mpntU, nil, kT, &epntU)
+var sDmE2 = f("DryRunId", &iP1wE, nil, nil, ks, &eDmE2)
+var sWdxF = f("DryRunStatus", &iLdlk, nil, nil, ks, &eWdxF)
+var sGdFj = f("CreationDate", &iLdlk, nil, nil, ks, &eGdFj)
+var srBeJ = f("UpdateDate", &iLdlk, nil, nil, ks, &erBeJ)
+var so8Nj = f("ValidationFailures", &iOd2V, &mOd2V, nil, kL, &eo8Nj)
+var s5ipY = f("AcceptedWarnings", &iPpN7, &mPpN7, nil, kL, &e5ipY)
+var sI5bt = s(&iI5bt, &mI5bt, nil, kT, &eI5bt)
+var syfEP = f("DeploymentType", &ij0hn, nil, nil, ks, &eyfEP)
+var siGDu = f("Message", &iJJJN, nil, nil, ks, &eiGDu)
+var s1XJ7 = s(&i1XJ7, &m1XJ7, nil, kT, &e1XJ7)
+var sYDAu = f("Value", &i4emy, nil, nil, kl, &eYDAu)
+var spv58 = f("Unit", &iCt3N, &mCt3N, nil, ke, &epv58)
+var s4emy = s(&i4emy, nil, nil, kl, &e4emy)
+var sUsiW = s(&iUsiW, &mUsiW, nil, kT, &eUsiW)
+var sZxti = f("EBSEnabled", &iQ92R, nil, nil, kz, &eZxti)
+var sNa0L = f("VolumeType", &iTMdS, &mTMdS, nil, ke, &eNa0L)
+var s0b8h = f("VolumeSize", &ipZMC, nil, nil, ki, &e0b8h)
+var sXjtp = f("Iops", &ipZMC, nil, nil, ki, &eXjtp)
+var s80ib = f("Throughput", &ipZMC, nil, nil, ki, &e80ib)
+var suZkI = s(&iuZkI, &muZkI, nil, kT, &euZkI)
+var sCp4F = f("Options", &iUsiW, &mUsiW, nil, kT, &eCp4F)
+var slbYf = f("Status", &iYQ2c, &mYQ2c, nil, kT, &elbYf)
+var sOSaK = s(&iOSaK, &mOSaK, nil, kT, &eOSaK)
+var ssPBk = f("Enabled", &iQ92R, nil, nil, kz, &esPBk)
+var sVh60 = f("KmsKeyId", &iKbe2, nil, nil, ks, &eVh60)
+var sFRd3 = f("EncryptionMode", &iarUL, &marUL, nil, ke, &eFRd3)
+var sS8MK = s(&iS8MK, &mS8MK, nil, kT, &eS8MK)
+var snO6q = f("Options", &iOSaK, &mOSaK, nil, kT, &enO6q)
+var sO5R0 = f("Status", &iYQ2c, &mYQ2c, nil, kT, &eO5R0)
+var sarUL = s(&iarUL, &marUL, nil, ke, &earUL)
+var sNX7p = f("Disk", &pUnit, nil, nil, kT, &eNX7p)
+var swC8d = f("Native", &pUnit, nil, nil, kT, &ewC8d)
+var sfruU = s(&ifruU, nil, nil, ks, &efruU)
+var s48XQ = s(&i48XQ, &m48XQ, nil, kM, &e48XQ)
+var sLsbJ = f("key", &iLdlk, nil, nil, ks, &eLsbJ)
+var s7sXG = f("value", &izdw4, nil, nil, ks, &e7sXG)
+var sALnw = s(&iALnw, &mALnw, nil, ke, &eALnw)
+var sczzC = f("GENERAL", &pUnit, nil, nil, kT, &eczzC)
+var shaVn = f("OPTIMIZED", &pUnit, nil, nil, kT, &ehaVn)
+var sHMcp = s(&iHMcp, &mHMcp, nil, kT, &eHMcp)
+var sEWtO = f("Options", &iALnw, &mALnw, nil, ke, &eEWtO)
+var siFAi = f("Status", &iYQ2c, &mYQ2c, nil, kT, &eiFAi)
+var s52ON = s(&i52ON, &m52ON, nil, ke, &e52ON)
+var sFT0g = f("OpenSearch", &pUnit, nil, nil, kT, &eFT0g)
+var sgdqb = f("Elasticsearch", &pUnit, nil, nil, kT, &egdqb)
+var s5lJn = s(&i5lJn, nil, nil, ks, &e5lJn)
+var sg82g = s(&ig82g, &mg82g, nil, kT, &eg82g)
+var sM2oX = f("AvailabilityZoneInformation", &isHIh, &msHIh, nil, kL, &eM2oX)
+var szOkL = s(&izOkL, &mzOkL, nil, kL, &ezOkL)
+var suyH4 = f("member", &ig82g, &mg82g, nil, kT, &euyH4)
+var s3WN5 = s(&i3WN5, &m3WN5, nil, kT, &e3WN5)
+var sYm6v = f("ErrorType", &iCaIG, nil, nil, ks, &eYm6v)
+var sz1Up = f("ErrorMessage", &iuPT3, nil, nil, ks, &ez1Up)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sCaIG = s(&iCaIG, nil, nil, ks, &eCaIG)
+var sYVsB = s(&iYVsB, &mYVsB, nil, kT, &eYVsB)
+var sQDEH = f("types", &i8AwC, &m8AwC, nil, kL, &eQDEH)
+var sFlOY = f("objects", &iHv7o, &mHv7o, nil, kL, &eFlOY)
+var sICKC = f("includeReferencesDeep", &iQ92R, nil, nil, kz, &eICKC)
+var sq2Rq = s(&iq2Rq, &mq2Rq, nil, kT, &eq2Rq)
+var sioYp = f("Name", &i5PaG, nil, nil, ks, &eioYp)
+var sezw1 = f("Values", &i1sgq, &m1sgq, nil, kL, &eezw1)
+var sWXeG = s(&iWXeG, &mWXeG, nil, kL, &eWXeG)
+var sYLE4 = f("member", &iq2Rq, &mq2Rq, nil, kT, &eYLE4)
+var sP1wE = s(&iP1wE, nil, nil, ks, &eP1wE)
+var scsjt = s(&icsjt, &mcsjt, nil, kL, &ecsjt)
+var sDQqz = f("member", &iP1wE, nil, nil, ks, &eDQqz)
+var sgJfa = s(&igJfa, nil, nil, ks, &egJfa)
+var sifsc = s(&iifsc, &mifsc, nil, kT, &eifsc)
+var stpTH = f("Enabled", &iQ92R, nil, nil, kz, &etpTH)
+var sUWsC = f("SubjectKey", &i8Fn8, nil, nil, ks, &eUWsC)
+var s41mV = f("RolesKey", &iiqEE, nil, nil, ks, &e41mV)
+var s2uJo = s(&i2uJo, &m2uJo, nil, kT, &e2uJo)
+var stSuL = f("Enabled", &iQ92R, nil, nil, kz, &etSuL)
+var saiSF = f("SubjectKey", &i8Fn8, nil, nil, ks, &eaiSF)
+var stEwU = f("RolesKey", &iiqEE, nil, nil, ks, &etEwU)
+var siqEE = s(&iiqEE, nil, nil, ks, &eiqEE)
+var s8Fn8 = s(&i8Fn8, nil, nil, ks, &e8Fn8)
+var sJbjj = s(&iJbjj, &mJbjj, nil, kT, &eJbjj)
+var sdS6p = f("enabled", &iQ92R, nil, nil, kz, &edS6p)
+var s6sAB = f("iamIdentityCenterInstanceArn", &iv8pW, nil, nil, ks, &e6sAB)
+var sJsyk = f("iamRoleForIdentityCenterApplicationArn", &iRsV6, nil, nil, ks, &eJsyk)
+var syRbJ = f("iamIdentityCenterApplicationArn", &iv8pW, nil, nil, ks, &eyRbJ)
+var s0RnS = s(&i0RnS, &m0RnS, nil, kT, &e0RnS)
+var sSlIm = f("enabled", &iQ92R, nil, nil, kz, &eSlIm)
+var s00Su = f("iamIdentityCenterInstanceArn", &iv8pW, nil, nil, ks, &e00Su)
+var s3HIe = f("iamRoleForIdentityCenterApplicationArn", &iRsV6, nil, nil, ks, &e3HIe)
+var stlYD = s(&itlYD, nil, nil, ks, &etlYD)
+var sso2G = s(&iso2G, nil, nil, ks, &eso2G)
+var sePbR = s(&iePbR, nil, nil, ks, &eePbR)
+var st5FI = s(&it5FI, &mt5FI, nil, kT, &et5FI)
+var s8NAP = f("EnabledAPIAccess", &iQ92R, nil, nil, kz, &e8NAP)
+var sPXGF = f("IdentityCenterInstanceARN", &iePbR, nil, nil, ks, &ePXGF)
+var seAmT = f("IdentityCenterInstanceRegion", &isvEb, nil, nil, ks, &eeAmT)
+var sm2ey = f("SubjectKey", &iO25g, &mO25g, nil, ke, &em2ey)
+var sgxkP = f("RolesKey", &ibhjY, &mbhjY, nil, ke, &egxkP)
+var sCt85 = f("IdentityCenterApplicationARN", &iso2G, nil, nil, ks, &eCt85)
+var sPxoY = f("IdentityStoreId", &ikdoH, nil, nil, ks, &ePxoY)
+var s4y5o = s(&i4y5o, &m4y5o, nil, kT, &e4y5o)
+var s2h0a = f("EnabledAPIAccess", &iQ92R, nil, nil, kz, &e2h0a)
+var siJVE = f("IdentityCenterInstanceARN", &iePbR, nil, nil, ks, &eiJVE)
+var sDZ5n = f("IdentityCenterInstanceRegion", &isvEb, nil, nil, ks, &eDZ5n)
+var sL7bv = f("SubjectKey", &iO25g, &mO25g, nil, ke, &eL7bv)
+var s8Hkw = f("RolesKey", &ibhjY, &mbhjY, nil, ke, &e8Hkw)
+var s1aZl = s(&i1aZl, &m1aZl, nil, kT, &e1aZl)
+var si81l = f("Options", &it5FI, &mt5FI, nil, kT, &ei81l)
+var s3CyQ = f("Status", &iYQ2c, &mYQ2c, nil, kT, &e3CyQ)
+var sBXzg = s(&iBXzg, nil, nil, ks, &eBXzg)
+var skdoH = s(&ikdoH, nil, nil, ks, &ekdoH)
+var sGHX5 = s(&iGHX5, &mGHX5, nil, kT, &eGHX5)
+var sUg6U = f("LocalDomainInfo", &iaqEb, &maqEb, nil, kT, &eUg6U)
+var sMzVE = f("RemoteDomainInfo", &iaqEb, &maqEb, nil, kT, &eMzVE)
+var s47g7 = f("ConnectionId", &iNIDC, nil, nil, ks, &e47g7)
+var sYl7B = f("ConnectionStatus", &iNJvA, &mNJvA, nil, kT, &eYl7B)
+var s0Pys = f("ConnectionMode", &ijwQK, &mjwQK, nil, ke, &e0Pys)
+var soGmo = s(&ioGmo, &moGmo, nil, kL, &eoGmo)
+var sA9h3 = f("member", &iGHX5, &mGHX5, nil, kT, &eA9h3)
+var sNJvA = s(&iNJvA, &mNJvA, nil, kT, &eNJvA)
+var siE7K = f("StatusCode", &ittZr, &mttZr, nil, ke, &eiE7K)
+var sh7CN = f("Message", &i0T3Y, nil, nil, ks, &eh7CN)
+var sttZr = s(&ittZr, &mttZr, nil, ke, &ettZr)
+var smOSZ = f("PENDING_ACCEPTANCE", &pUnit, nil, nil, kT, &emOSZ)
+var s86Fz = f("APPROVED", &pUnit, nil, nil, kT, &e86Fz)
+var s32X4 = f("PROVISIONING", &pUnit, nil, nil, kT, &e32X4)
+var shv2P = f("ACTIVE", &pUnit, nil, nil, kT, &ehv2P)
+var sLZp1 = f("REJECTING", &pUnit, nil, nil, kT, &eLZp1)
+var sg279 = f("REJECTED", &pUnit, nil, nil, kT, &eg279)
+var sCVwt = f("DELETING", &pUnit, nil, nil, kT, &eCVwt)
+var sMk7y = f("DELETED", &pUnit, nil, nil, kT, &eMk7y)
+var sv9iN = s(&iv9iN, nil, nil, ks, &ev9iN)
+var s2LEP = s(&i2LEP, nil, nil, kd, &e2LEP)
+var s3VvC = s(&i3VvC, &m3VvC, nil, ke, &e3VvC)
+var sWAKz = f("CREATED", &pUnit, nil, nil, kT, &eWAKz)
+var sjfAS = f("UPDATED", &pUnit, nil, nil, kT, &ejfAS)
+var sZ7BT = f("DELETED", &pUnit, nil, nil, kT, &eZ7BT)
+var saUnB = s(&iaUnB, nil, nil, ks, &eaUnB)
+var sd6ng = s(&id6ng, nil, nil, ks, &ed6ng)
+var sZRgS = s(&iZRgS, &mZRgS, nil, ke, &eZRgS)
+var sAqz3 = f("ENABLED", &pUnit, nil, nil, kT, &eAqz3)
+var s5f8M = f("DISABLED", &pUnit, nil, nil, kT, &e5f8M)
+var sJ9lo = s(&iJ9lo, &mJ9lo, nil, kT, &eJ9lo)
+var sbvBa = f("Code", &iZhqQ, &mZhqQ, nil, ke, &ebvBa)
+var sP5Zx = f("Message", &iLdlk, nil, nil, ks, &eP5Zx)
+var sZhqQ = s(&iZhqQ, &mZhqQ, nil, ke, &eZhqQ)
+var s9Abf = f("SOURCE_ACCESS_DENIED", &pUnit, nil, nil, kT, &e9Abf)
+var s5dvM = f("SOURCE_RESOURCE_NOT_FOUND", &pUnit, nil, nil, kT, &e5dvM)
+var s7HK1 = f("DESTINATION_ACCESS_DENIED", &pUnit, nil, nil, kT, &e7HK1)
+var sQdSe = f("DESTINATION_RESOURCE_NOT_FOUND", &pUnit, nil, nil, kT, &eQdSe)
+var sRFdy = f("INTERNAL_SERVER_ERROR", &pUnit, nil, nil, kT, &eRFdy)
+var sc8fP = s(&ic8fP, &mc8fP, nil, kL, &ec8fP)
+var sPP9f = f("member", &iJ9lo, &mJ9lo, nil, kT, &ePP9f)
+var sHFDM = s(&iHFDM, nil, nil, ks, &eHFDM)
+var stmjA = s(&itmjA, &mtmjA, nil, kT, &etmjA)
+var sUaqw = f("IngestionJobId", &iuf87, nil, nil, ks, &eUaqw)
+var sHNcX = f("Arn", &iHFDM, nil, nil, ks, &eHNcX)
+var sRHnJ = f("DomainArn", &i6NtM, nil, nil, ks, &eRHnJ)
+var sP4EJ = f("DomainName", &ivlIr, nil, nil, ks, &eP4EJ)
+var sCxK4 = f("IngestionJobName", &iQmtv, nil, nil, ks, &eCxK4)
+var sCAFW = f("IndexName", &id6ng, nil, nil, ks, &eCAFW)
+var sGVDV = f("FailureIndexName", &id6ng, nil, nil, ks, &eGVDV)
+var s1bZr = f("Source", &iyvwi, &myvwi, nil, kT, &e1bZr)
+var sIFSr = f("Status", &iwYgG, &mwYgG, nil, ke, &eIFSr)
+var sZIFb = f("CreatedAt", &inIVj, nil, nil, kt, &eZIFb)
+var sQYlh = f("UpdatedAt", &inIVj, nil, nil, kt, &eQYlh)
+var sExlK = f("State", &iLg8g, &mLg8g, nil, ke, &eExlK)
+var sZBT6 = f("Statistics", &im0Yk, &mm0Yk, nil, kT, &eZBT6)
+var s3dXg = f("FailureReasons", &ic8fP, &mc8fP, nil, kL, &e3dXg)
+var sx33b = f("ActiveAlerts", &ic8fP, &mc8fP, nil, kL, &ex33b)
+var suf87 = s(&iuf87, nil, nil, ks, &euf87)
+var sQmtv = s(&iQmtv, nil, nil, ks, &eQmtv)
+var sAcEe = s(&iAcEe, &mAcEe, nil, kT, &eAcEe)
+var swS0r = f("Bucket", &iqXJc, nil, nil, ks, &ewS0r)
+var sIYOz = f("BucketOwnerAccountId", &iaUnB, nil, nil, ks, &eIYOz)
+var sfV5z = f("KeyPrefix", &iEu1f, nil, nil, ks, &efV5z)
+var syvwi = s(&iyvwi, &myvwi, nil, kT, &eyvwi)
+var sw4vZ = f("S3", &iAcEe, &mAcEe, nil, kT, &ew4vZ)
+var swYgG = s(&iwYgG, &mwYgG, nil, ke, &ewYgG)
+var sYJGO = f("CREATING", &pUnit, nil, nil, kT, &eYJGO)
+var s8mFh = f("ACTIVE", &pUnit, nil, nil, kT, &e8mFh)
+var sYbea = f("COMPLETED", &pUnit, nil, nil, kT, &eYbea)
+var sbFsf = f("CANCELLING", &pUnit, nil, nil, kT, &ebFsf)
+var swZPq = f("CANCELLED", &pUnit, nil, nil, kT, &ewZPq)
+var sAP1t = f("FAILED", &pUnit, nil, nil, kT, &eAP1t)
+var sGwjK = f("CREATE_FAILED", &pUnit, nil, nil, kT, &eGwjK)
+var srtjA = f("CANCEL_FAILED", &pUnit, nil, nil, kT, &ertjA)
+var sx1u5 = s(&ix1u5, &mx1u5, nil, kL, &ex1u5)
+var sZAG5 = f("member", &iyYn1, &myYn1, nil, kT, &eZAG5)
+var syYn1 = s(&iyYn1, &myYn1, nil, kT, &eyYn1)
+var sjg0n = f("IngestionJobId", &iuf87, nil, nil, ks, &ejg0n)
+var sT5ho = f("Arn", &iHFDM, nil, nil, ks, &eT5ho)
+var sSL6E = f("IngestionJobName", &iQmtv, nil, nil, ks, &eSL6E)
+var sYYV8 = f("IndexName", &id6ng, nil, nil, ks, &eYYV8)
+var sxsvp = f("Status", &iwYgG, &mwYgG, nil, ke, &exsvp)
+var seHTm = f("CreatedAt", &inIVj, nil, nil, kt, &eeHTm)
+var skKFB = f("UpdatedAt", &inIVj, nil, nil, kt, &ekKFB)
+var sdJ5F = s(&idJ5F, nil, nil, ki, &edJ5F)
+var s3fjh = s(&i3fjh, nil, nil, ks, &e3fjh)
+var sqXJc = s(&iqXJc, nil, nil, ks, &eqXJc)
+var sEu1f = s(&iEu1f, nil, nil, ks, &eEu1f)
+var sBBgT = s(&iBBgT, &mBBgT, nil, kT, &eBBgT)
+var s4mAV = f("ObjectsDiscovered", &ihAv0, nil, nil, kl, &e4mAV)
+var s49aJ = f("ObjectsIngested", &ihAv0, nil, nil, kl, &e49aJ)
+var sRL9I = f("ObjectsFailed", &ihAv0, nil, nil, kl, &eRL9I)
+var sj6jf = s(&ij6jf, nil, nil, ks, &ej6jf)
+var sLg8g = s(&iLg8g, &mLg8g, nil, ke, &eLg8g)
+var sbCfz = f("STARTING", &pUnit, nil, nil, kT, &ebCfz)
+var s41NS = f("SCANNING", &pUnit, nil, nil, kT, &e41NS)
+var sDS7M = f("INGESTION_IN_PROGRESS", &pUnit, nil, nil, kT, &eDS7M)
+var syDmY = f("INGESTION_COMPLETE", &pUnit, nil, nil, kT, &eyDmY)
+var sOucH = f("STOPPED", &pUnit, nil, nil, kT, &eOucH)
+var si69i = f("FAILED", &pUnit, nil, nil, kT, &ei69i)
+var sm0Yk = s(&im0Yk, &mm0Yk, nil, kT, &em0Yk)
+var sNOR5 = f("S3", &iBBgT, &mBBgT, nil, kT, &eNOR5)
+var sbORB = s(&ibORB, nil, nil, ks, &ebORB)
+var sgjtp = s(&igjtp, &mgjtp, nil, kT, &egjtp)
+var seeeV = f("Bucket", &iqXJc, nil, nil, ks, &eeeeV)
+var sr14Y = f("BucketOwnerAccountId", &iaUnB, nil, nil, ks, &er14Y)
+var s7Ytm = f("InitialScan", &iZRgS, &mZRgS, nil, ke, &e7Ytm)
+var sCDyl = s(&iCDyl, &mCDyl, nil, kL, &eCDyl)
+var sgkOE = f("member", &igjtp, &mgjtp, nil, kT, &egkOE)
+var sBvsg = s(&iBvsg, &mBvsg, nil, kT, &eBvsg)
+var saJtB = f("IngestionStreamId", &iF3yc, nil, nil, ks, &eaJtB)
+var sCZAj = f("Arn", &ibORB, nil, nil, ks, &eCZAj)
+var sbhM2 = f("DomainArn", &i6NtM, nil, nil, ks, &ebhM2)
+var sAtwF = f("DomainName", &ivlIr, nil, nil, ks, &eAtwF)
+var s3MBJ = f("IngestionStreamName", &izgtR, nil, nil, ks, &e3MBJ)
+var s8NfE = f("IndexName", &id6ng, nil, nil, ks, &e8NfE)
+var sgwON = f("FailureIndexName", &id6ng, nil, nil, ks, &egwON)
+var sAwUW = f("Source", &iNuJB, &mNuJB, nil, kT, &eAwUW)
+var sOiSB = f("RoleArn", &i3fjh, nil, nil, ks, &eOiSB)
+var sZDAS = f("Status", &iDdn5, &mDdn5, nil, ke, &eZDAS)
+var sRmnW = f("CreatedAt", &inIVj, nil, nil, kt, &eRmnW)
+var sbwpm = f("UpdatedAt", &inIVj, nil, nil, kt, &ebwpm)
+var suZj1 = f("State", &iLg8g, &mLg8g, nil, ke, &euZj1)
+var sV0S6 = f("Statistics", &im0Yk, &mm0Yk, nil, kT, &eV0S6)
+var sAJPM = f("FailureReasons", &ic8fP, &mc8fP, nil, kL, &eAJPM)
+var sv27E = f("ActiveAlerts", &ic8fP, &mc8fP, nil, kL, &ev27E)
+var sF3yc = s(&iF3yc, nil, nil, ks, &eF3yc)
+var szgtR = s(&izgtR, nil, nil, ks, &ezgtR)
+var sm9qb = s(&im9qb, &mm9qb, nil, kT, &em9qb)
+var sESnl = f("SqsArn", &ij6jf, nil, nil, ks, &eESnl)
+var s1wKL = f("Buckets", &iCDyl, &mCDyl, nil, kL, &e1wKL)
+var sNuJB = s(&iNuJB, &mNuJB, nil, kT, &eNuJB)
+var sVg5S = f("S3", &im9qb, &mm9qb, nil, kT, &eVg5S)
+var sDdn5 = s(&iDdn5, &mDdn5, nil, ke, &eDdn5)
+var sSOi1 = f("CREATING", &pUnit, nil, nil, kT, &eSOi1)
+var sENnE = f("ACTIVE", &pUnit, nil, nil, kT, &eENnE)
+var sSydi = f("DELETING", &pUnit, nil, nil, kT, &eSydi)
+var sAdZF = f("DELETED", &pUnit, nil, nil, kT, &eAdZF)
+var sjGvd = f("CREATE_FAILED", &pUnit, nil, nil, kT, &ejGvd)
+var sfQKS = f("DELETE_FAILED", &pUnit, nil, nil, kT, &efQKS)
+var s2LC7 = s(&i2LC7, &m2LC7, nil, kL, &e2LC7)
+var s2Vvw = f("member", &iyaa9, &myaa9, nil, kT, &e2Vvw)
+var syaa9 = s(&iyaa9, &myaa9, nil, kT, &eyaa9)
+var sumgA = f("IngestionStreamId", &iF3yc, nil, nil, ks, &eumgA)
+var sZ2bh = f("Arn", &ibORB, nil, nil, ks, &eZ2bh)
+var scN2x = f("IngestionStreamName", &izgtR, nil, nil, ks, &ecN2x)
+var sMP3I = f("IndexName", &id6ng, nil, nil, ks, &eMP3I)
+var skGqO = f("Status", &iDdn5, &mDdn5, nil, ke, &ekGqO)
+var sjJyv = f("CreatedAt", &inIVj, nil, nil, kt, &ejJyv)
+var sPAvS = f("UpdatedAt", &inIVj, nil, nil, kt, &ePAvS)
+var s7zCg = s(&i7zCg, &m7zCg, nil, ke, &e7zCg)
+var s73yj = f("CUSTOMER", &pUnit, nil, nil, kT, &e73yj)
+var s3i85 = f("SERVICE", &pUnit, nil, nil, kT, &e3i85)
+var sLUzf = s(&iLUzf, &mLUzf, nil, kT, &eLUzf)
+var szEJa = f("InsightId", &iP1wE, nil, nil, ks, &ezEJa)
+var sPWIF = f("DisplayName", &iLdlk, nil, nil, ks, &ePWIF)
+var svlfK = f("Type", &iryLN, &mryLN, nil, ke, &evlfK)
+var s1bJj = f("Priority", &id0q5, &md0q5, nil, ke, &e1bJj)
+var ssoj6 = f("Status", &i7vIh, &m7vIh, nil, ke, &esoj6)
+var sCELQ = f("CreationTime", &ixzYD, nil, nil, kt, &eCELQ)
+var sXZHe = f("UpdateTime", &ixzYD, nil, nil, kt, &eXZHe)
+var sjT5l = f("IsExperimental", &iQ92R, nil, nil, kz, &ejT5l)
+var sXTW8 = s(&iXTW8, &mXTW8, nil, kT, &eXTW8)
+var sDueX = f("Type", &iCipt, &mCipt, nil, ke, &eDueX)
+var sT1B9 = f("Value", &iDTyd, nil, nil, ks, &eT1B9)
+var sCipt = s(&iCipt, &mCipt, nil, ke, &eCipt)
+var smese = f("ACCOUNT", &pUnit, nil, nil, kT, &emese)
+var sBghI = f("DOMAIN", &pUnit, nil, nil, kT, &eBghI)
+var sDTyd = s(&iDTyd, nil, nil, ks, &eDTyd)
+var sFjwt = s(&iFjwt, &mFjwt, nil, kT, &eFjwt)
+var s1XfA = f("Type", &iCdzK, &mCdzK, nil, ke, &e1XfA)
+var s0TPi = f("Value", &iDTyd, nil, nil, ks, &e0TPi)
+var sCdzK = s(&iCdzK, &mCdzK, nil, ke, &eCdzK)
+var sr9VZ = f("DOMAIN", &pUnit, nil, nil, kT, &er9VZ)
+var s4hXe = s(&i4hXe, nil, nil, ks, &e4hXe)
+var sY7gO = s(&iY7gO, &mY7gO, nil, ke, &eY7gO)
+var sW2mG = f("UP", &pUnit, nil, nil, kT, &eW2mG)
+var sVFvx = f("DOWN", &pUnit, nil, nil, kT, &eVFvx)
+var sP9mI = s(&iP9mI, &mP9mI, nil, kT, &eP9mI)
+var sB6vF = f("Name", &iLdlk, nil, nil, ks, &eB6vF)
+var so3vp = f("Type", &iB9ZH, &mB9ZH, nil, ke, &eo3vp)
+var sI0bV = f("Value", &iLdlk, nil, nil, ks, &eI0bV)
+var seycu = s(&ieycu, &meycu, nil, kL, &eeycu)
+var sLwdX = f("member", &iP9mI, &mP9mI, nil, kT, &eLwdX)
+var sB9ZH = s(&iB9ZH, &mB9ZH, nil, ke, &eB9ZH)
+var sT3oI = f("TEXT", &pUnit, nil, nil, kT, &eT3oI)
+var sx1O3 = f("METRIC", &pUnit, nil, nil, kT, &ex1O3)
+var syog5 = s(&iyog5, &myog5, nil, kL, &eyog5)
+var sO77e = f("member", &iLUzf, &mLUzf, nil, kT, &eO77e)
+var sptDU = s(&iptDU, nil, nil, ki, &eptDU)
+var sd0q5 = s(&id0q5, &md0q5, nil, ke, &ed0q5)
+var sjAxQ = f("CRITICAL", &pUnit, nil, nil, kT, &ejAxQ)
+var sIQAC = f("HIGH", &pUnit, nil, nil, kT, &eIQAC)
+var sjbbN = f("MEDIUM", &pUnit, nil, nil, kT, &ejbbN)
+var s5QWW = f("LOW", &pUnit, nil, nil, kT, &e5QWW)
+var sTQvw = s(&iTQvw, &mTQvw, nil, ke, &eTQvw)
+var suIs4 = f("SUCCESS", &pUnit, nil, nil, kT, &euIs4)
+var styLc = f("ERROR", &pUnit, nil, nil, kT, &etyLc)
+var sApcv = s(&iApcv, &mApcv, nil, ke, &eApcv)
+var sgbXD = f("ASC", &pUnit, nil, nil, kT, &egbXD)
+var sBgTw = f("DESC", &pUnit, nil, nil, kT, &eBgTw)
+var s7vIh = s(&i7vIh, &m7vIh, nil, ke, &e7vIh)
+var saI5u = f("ACTIVE", &pUnit, nil, nil, kT, &eaI5u)
+var srxEk = f("RESOLVED", &pUnit, nil, nil, kT, &erxEk)
+var srrXb = f("DISMISSED", &pUnit, nil, nil, kT, &errXb)
+var sVARh = s(&iVARh, &mVARh, nil, kT, &eVARh)
+var sbqX0 = f("From", &ihAv0, nil, nil, kl, &ebqX0)
+var s71qm = f("To", &ihAv0, nil, nil, kl, &e71qm)
+var sryLN = s(&iryLN, &mryLN, nil, ke, &eryLN)
+var s1vpf = f("EVENT", &pUnit, nil, nil, kT, &e1vpf)
+var sbDBB = f("RECOMMENDATION", &pUnit, nil, nil, kT, &ebDBB)
+var sERT7 = s(&iERT7, nil, nil, ki, &eERT7)
+var sGHB1 = s(&iGHB1, &mGHB1, nil, kT, &eGHB1)
+var sMXie = f("MinimumInstanceCount", &ij4OG, nil, nil, ki, &eMXie)
+var suTRm = f("MaximumInstanceCount", &iM1aV, nil, nil, ki, &euTRm)
+var sbwJg = s(&ibwJg, &mbwJg, nil, kT, &ebwJg)
+var sJ561 = f("InstanceCountLimits", &iGHB1, &mGHB1, nil, kT, &eJ561)
+var sIC7W = s(&iIC7W, nil, nil, ks, &eIC7W)
+var sdb1U = s(&idb1U, &mdb1U, nil, kL, &edb1U)
+var sTHuS = f("member", &iIC7W, nil, nil, ks, &eTHuS)
+var sNTtm = s(&iNTtm, &mNTtm, nil, kT, &eNTtm)
+var sIN7h = f("InstanceType", &itQGO, &mtQGO, nil, ke, &eIN7h)
+var sHE7F = f("EncryptionEnabled", &iQ92R, nil, nil, kz, &eHE7F)
+var scdzp = f("CognitoEnabled", &iQ92R, nil, nil, kz, &ecdzp)
+var sWv68 = f("AppLogsEnabled", &iQ92R, nil, nil, kz, &eWv68)
+var sRKHt = f("AdvancedSecurityEnabled", &iQ92R, nil, nil, kz, &eRKHt)
+var sPum2 = f("WarmEnabled", &iQ92R, nil, nil, kz, &ePum2)
+var sHjPe = f("InstanceRole", &idb1U, &mdb1U, nil, kL, &eHjPe)
+var swwkK = f("AvailabilityZones", &ifiTh, &mfiTh, nil, kL, &ewwkK)
+var siNli = s(&iiNli, &miNli, nil, kL, &eiNli)
+var scX0j = f("member", &iNTtm, &mNTtm, nil, kT, &ecX0j)
+var spyjj = s(&ipyjj, nil, nil, ks, &epyjj)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var spZMC = s(&ipZMC, nil, nil, ki, &epZMC)
+var sWH49 = s(&iWH49, &mWH49, &t117, kT, &eWH49)
+var slXjA = f("message", &iuPT3, nil, nil, ks, &elXjA)
+var skE7r = s(&ikE7r, &mkE7r, &t118, kT, &ekE7r)
+var sjrKw = f("message", &iuPT3, nil, nil, ks, &ejrKw)
+var sauym = s(&iauym, &mauym, &t115, kT, &eauym)
+var sqANR = f("message", &iuPT3, nil, nil, ks, &eqANR)
+var sBWs9 = s(&iBWs9, &mBWs9, nil, ke, &eBWs9)
+var svKFH = f("IPV4", &pUnit, nil, nil, kT, &evKFH)
+var sAmOo = f("DUALSTACK", &pUnit, nil, nil, kT, &eAmOo)
+var sGGLn = s(&iGGLn, &mGGLn, nil, kT, &eGGLn)
+var sXK0a = f("Options", &iBWs9, &mBWs9, nil, ke, &eXK0a)
+var s6DB2 = f("Status", &iYQ2c, &mYQ2c, nil, kT, &e6DB2)
+var sy0dF = s(&iy0dF, nil, nil, ks, &ey0dF)
+var sWDZN = s(&iWDZN, &mWDZN, nil, kL, &eWDZN)
+var si4jU = f("member", &iy0dF, nil, nil, ks, &ei4jU)
+var sMTjQ = s(&iMTjQ, nil, nil, ks, &eMTjQ)
+var sQAT3 = s(&iQAT3, &mQAT3, nil, kT, &eQAT3)
+var svZmI = f("Enabled", &iQ92R, nil, nil, kz, &evZmI)
+var sIx3u = f("SubjectKey", &ixhkW, nil, nil, ks, &eIx3u)
+var s3Oc6 = f("RolesKey", &imFix, nil, nil, ks, &e3Oc6)
+var sxcOt = f("JwksUrl", &iMTjQ, nil, nil, ks, &excOt)
+var sZRQl = f("PublicKey", &iLdlk, nil, nil, ks, &eZRQl)
+var sLYm0 = s(&iLYm0, &mLYm0, nil, kT, &eLYm0)
+var s5Xmk = f("Enabled", &iQ92R, nil, nil, kz, &e5Xmk)
+var s7sxU = f("SubjectKey", &iLdlk, nil, nil, ks, &e7sxU)
+var snxhc = f("RolesKey", &iLdlk, nil, nil, ks, &enxhc)
+var sSL3r = f("JwksUrl", &iMTjQ, nil, nil, ks, &eSL3r)
+var sU2an = f("PublicKey", &iLdlk, nil, nil, ks, &eU2an)
+var sNK68 = s(&iNK68, &mNK68, nil, kT, &eNK68)
+var sJW5j = f("KeyAccessRoleArn", &iRsV6, nil, nil, ks, &eJW5j)
+var shj9c = f("KeyStoreAccessEnabled", &iQ92R, nil, nil, kz, &ehj9c)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var sKbe2 = s(&iKbe2, nil, nil, ks, &eKbe2)
+var sMZ75 = s(&iMZ75, nil, nil, kt, &eMZ75)
+var sAwD6 = s(&iAwD6, nil, nil, ks, &eAwD6)
+var seC8n = s(&ieC8n, &meC8n, &t115, kT, &eeC8n)
+var sjZ9s = f("message", &iuPT3, nil, nil, ks, &ejZ9s)
+var sDLBp = s(&iDLBp, nil, nil, ks, &eDLBp)
+var swyBx = s(&iwyBx, &mwyBx, nil, kT, &ewyBx)
+var s83w6 = f("StorageTypes", &izzgG, &mzzgG, nil, kL, &e83w6)
+var srMM8 = f("InstanceLimits", &ibwJg, &mbwJg, nil, kT, &erMM8)
+var s3aiy = f("AdditionalLimits", &iwK7h, &mwK7h, nil, kL, &e3aiy)
+var s2na6 = s(&i2na6, &m2na6, nil, kM, &e2na6)
+var sMg21 = f("key", &iIC7W, nil, nil, ks, &eMg21)
+var sITwd = f("value", &iwyBx, &mwyBx, nil, kT, &eITwd)
+var sGxy4 = s(&iGxy4, nil, nil, ks, &eGxy4)
+var s8DIu = s(&i8DIu, &m8DIu, nil, kL, &e8DIu)
+var sEnRW = f("member", &iGxy4, nil, nil, ks, &eEnRW)
+var sbDYc = s(&ibDYc, &mbDYc, nil, kT, &ebDYc)
+var sAHMU = f("CloudWatchLogsLogGroupArn", &iitGn, nil, nil, ks, &eAHMU)
+var s19lH = f("Enabled", &iQ92R, nil, nil, kz, &e19lH)
+var sUNlZ = s(&iUNlZ, &mUNlZ, nil, kM, &eUNlZ)
+var scHiY = f("key", &iRHSF, &mRHSF, nil, ke, &ecHiY)
+var sMUS1 = f("value", &ibDYc, &mbDYc, nil, kT, &eMUS1)
+var sCH8i = s(&iCH8i, &mCH8i, nil, kT, &eCH8i)
+var sd4hn = f("Options", &iUNlZ, &mUNlZ, nil, kM, &ed4hn)
+var sDdKr = f("Status", &iYQ2c, &mYQ2c, nil, kT, &eDdKr)
+var sRHSF = s(&iRHSF, &mRHSF, nil, ke, &eRHSF)
+var s20xl = f("INDEX_SLOW_LOGS", &pUnit, nil, nil, kT, &e20xl)
+var sfveH = f("SEARCH_SLOW_LOGS", &pUnit, nil, nil, kT, &efveH)
+var s4XiC = f("ES_APPLICATION_LOGS", &pUnit, nil, nil, kT, &e4XiC)
+var s8MiG = f("AUDIT_LOGS", &pUnit, nil, nil, kT, &e8MiG)
+var shAv0 = s(&ihAv0, nil, nil, kl, &ehAv0)
+var s6wQC = s(&i6wQC, &m6wQC, nil, ke, &e6wQC)
+var sK0qa = f("PENDING", &pUnit, nil, nil, kT, &eK0qa)
+var sO4fa = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eO4fa)
+var siBN0 = f("COMPLETED", &pUnit, nil, nil, kT, &eiBN0)
+var spfWq = f("FAILED", &pUnit, nil, nil, kT, &epfWq)
+var sQ2c1 = f("TIMED_OUT", &pUnit, nil, nil, kT, &eQ2c1)
+var ssQhB = s(&isQhB, nil, nil, ks, &esQhB)
+var sD7XY = s(&iD7XY, &mD7XY, nil, ke, &eD7XY)
+var sosai = f("REBOOT_NODE", &pUnit, nil, nil, kT, &eosai)
+var sxBTs = f("RESTART_SEARCH_PROCESS", &pUnit, nil, nil, kT, &exBTs)
+var sjpBP = f("RESTART_DASHBOARD", &pUnit, nil, nil, kT, &ejpBP)
+var snrDq = s(&inrDq, &mnrDq, nil, ke, &enrDq)
+var shq7t = f("Available", &pUnit, nil, nil, kT, &ehq7t)
+var sxg2v = f("UnAvailable", &pUnit, nil, nil, kT, &exg2v)
+var s3zOj = s(&i3zOj, &m3zOj, nil, kT, &e3zOj)
+var sBR32 = f("MasterUserARN", &iv8pW, nil, nil, ks, &eBR32)
+var s8yXm = f("MasterUserName", &iDHqJ, nil, &t119, ks, &e8yXm)
+var stFYt = f("MasterUserPassword", &ik0cx, nil, &t119, ks, &etFYt)
+var sM1aV = s(&iM1aV, nil, nil, ki, &eM1aV)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sJJJN = s(&iJJJN, nil, nil, ks, &eJJJN)
+var stVjU = s(&itVjU, nil, nil, ks, &etVjU)
+var ssecV = s(&isecV, &msecV, nil, kL, &esecV)
+var sj2Xj = f("member", &itVjU, nil, nil, ks, &ej2Xj)
+var sRxfG = s(&iRxfG, &mRxfG, nil, kT, &eRxfG)
+var swjjS = f("code", &iLdlk, nil, nil, ks, &ewjjS)
+var sV9Sh = f("message", &iLdlk, nil, nil, ks, &eV9Sh)
+var siuPQ = s(&iiuPQ, &miuPQ, nil, kT, &eiuPQ)
+var sd17W = f("source", &ipydz, &mpydz, nil, kT, &ed17W)
+var s0e5g = f("workspace", &iACt1, &mACt1, nil, kT, &e0e5g)
+var s4Tkq = f("exportOptions", &iYVsB, &mYVsB, nil, kT, &e4Tkq)
+var sGgeo = f("conflictResolution", &iLdlk, nil, nil, ks, &eGgeo)
+var spydz = s(&ipydz, &mpydz, nil, kT, &epydz)
+var st6Ga = f("datasourceArn", &iv8pW, nil, nil, ks, &et6Ga)
+var s3qgg = s(&i3qgg, &m3qgg, nil, kT, &e3qgg)
+var sHerO = f("migrationId", &iLdlk, nil, nil, ks, &eHerO)
+var sLBTP = f("status", &iLdlk, nil, nil, ks, &eLBTP)
+var sG8G8 = f("applicationId", &iDU8A, nil, nil, ks, &eG8G8)
+var sZz5X = f("source", &ipydz, &mpydz, nil, kT, &eZz5X)
+var sd7x5 = f("exportedCount", &iaffA, nil, nil, ki, &ed7x5)
+var sV3xC = f("importedCount", &iaffA, nil, nil, ki, &eV3xC)
+var sEWnz = f("error", &iRxfG, &mRxfG, nil, kT, &eEWnz)
+var sPbVg = f("createdAt", &ixzYD, nil, nil, kt, &ePbVg)
+var sVnLP = f("updatedAt", &ixzYD, nil, nil, kt, &eVnLP)
+var s649V = s(&i649V, &m649V, nil, kL, &e649V)
+var sLWAI = f("member", &i3qgg, &m3qgg, nil, kT, &eLWAI)
+var sACt1 = s(&iACt1, &mACt1, nil, kT, &eACt1)
+var ss0oL = f("workspaceId", &iLdlk, nil, nil, ks, &es0oL)
+var sXaHo = f("createWorkspace", &iQ92R, nil, nil, kz, &eXaHo)
+var sMRLs = f("name", &iLdlk, nil, nil, ks, &eMRLs)
+var sqalZ = f("type", &iLdlk, nil, nil, ks, &eqalZ)
+var sj4OG = s(&ij4OG, nil, nil, ki, &ej4OG)
+var sO1NK = s(&iO1NK, &mO1NK, nil, kT, &eO1NK)
+var sWsmc = f("Name", &iLdlk, nil, nil, ks, &eWsmc)
+var sbOLt = f("ActiveValue", &iLdlk, nil, nil, ks, &ebOLt)
+var suH6x = f("PendingValue", &iLdlk, nil, nil, ks, &euH6x)
+var sx6nF = f("ValueType", &i9s3T, &m9s3T, nil, ke, &ex6nF)
+var spBAi = s(&ipBAi, &mpBAi, nil, kL, &epBAi)
+var sTYJE = f("member", &iO1NK, &mO1NK, nil, kT, &eTYJE)
+var s4i1W = s(&i4i1W, &m4i1W, nil, ke, &e4i1W)
+var sSbFl = f("NotEnabled", &pUnit, nil, nil, kT, &eSbFl)
+var sxK7l = f("EnableComplete", &pUnit, nil, nil, kT, &exK7l)
+var slLhf = f("EnableInProgress", &pUnit, nil, nil, kT, &elLhf)
+var sD4Le = f("EnableFailed", &pUnit, nil, nil, kT, &eD4Le)
+var sc8Tw = f("DisableComplete", &pUnit, nil, nil, kT, &ec8Tw)
+var szV7R = f("DisableInProgress", &pUnit, nil, nil, kT, &ezV7R)
+var sEgcC = f("DisableFailed", &pUnit, nil, nil, kT, &eEgcC)
+var sXLD0 = s(&iXLD0, &mXLD0, nil, ke, &eXLD0)
+var sEPS5 = f("Enabled", &pUnit, nil, nil, kT, &eEPS5)
+var sSTPJ = f("Disabled", &pUnit, nil, nil, kT, &eSTPJ)
+var stLhg = s(&itLhg, &mtLhg, nil, kT, &etLhg)
+var sAZUM = f("DesiredState", &iXLD0, &mXLD0, nil, ke, &eAZUM)
+var suxAZ = s(&iuxAZ, &muxAZ, nil, kT, &euxAZ)
+var s12tP = f("DesiredState", &iXLD0, &mXLD0, nil, ke, &e12tP)
+var sNXrF = f("CurrentState", &i4i1W, &m4i1W, nil, ke, &eNXrF)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sccGt = s(&iccGt, &mccGt, nil, kT, &eccGt)
+var sNk2O = f("Enabled", &iQ92R, nil, nil, kz, &eNk2O)
+var s7x70 = f("Type", &itQGO, &mtQGO, nil, ke, &e7x70)
+var s93pS = f("Count", &ipZMC, nil, nil, ki, &e93pS)
+var scHY2 = s(&icHY2, nil, nil, ks, &ecHY2)
+var sKaLY = s(&iKaLY, &mKaLY, nil, kT, &eKaLY)
+var sx0ra = f("NodeType", &ibLFE, &mbLFE, nil, ke, &ex0ra)
+var s9Lhr = f("NodeConfig", &iccGt, &mccGt, nil, kT, &e9Lhr)
+var sF2EX = s(&iF2EX, &mF2EX, nil, kL, &eF2EX)
+var snjgZ = f("member", &iKaLY, &mKaLY, nil, kT, &enjgZ)
+var sbLFE = s(&ibLFE, &mbLFE, nil, ke, &ebLFE)
+var szDn6 = f("COORDINATOR", &pUnit, nil, nil, kT, &ezDn6)
+var sB8Gf = s(&iB8Gf, &mB8Gf, nil, ke, &eB8Gf)
+var s8wHR = f("Active", &pUnit, nil, nil, kT, &e8wHR)
+var sSvfo = f("StandBy", &pUnit, nil, nil, kT, &eSvfo)
+var sz3yc = f("NotAvailable", &pUnit, nil, nil, kT, &ez3yc)
+var sXIbC = s(&iXIbC, &mXIbC, nil, kT, &eXIbC)
+var sBRvc = f("Enabled", &iQ92R, nil, nil, kz, &eBRvc)
+var s8bnt = s(&i8bnt, &m8bnt, nil, kT, &e8bnt)
+var s5Fsp = f("Options", &iXIbC, &mXIbC, nil, kT, &e5Fsp)
+var sOPnx = f("Status", &iYQ2c, &mYQ2c, nil, kT, &eOPnx)
+var sDWgb = s(&iDWgb, &mDWgb, nil, ke, &eDWgb)
+var sYCNF = f("Data", &pUnit, nil, nil, kT, &eYCNF)
+var sJppk = f("Ultrawarm", &pUnit, nil, nil, kT, &eJppk)
+var scjbg = f("Master", &pUnit, nil, nil, kT, &ecjbg)
+var sKY2O = f("Warm", &pUnit, nil, nil, kT, &eKY2O)
+var s5PaG = s(&i5PaG, nil, nil, ks, &e5PaG)
+var s0pMO = s(&i0pMO, nil, nil, ks, &e0pMO)
+var sH4t4 = s(&iH4t4, nil, nil, ks, &eH4t4)
+var s6FGt = s(&i6FGt, nil, nil, ks, &e6FGt)
+var sq3NL = s(&iq3NL, &mq3NL, nil, kT, &eq3NL)
+var sVNN4 = f("WindowStartTime", &ijmxA, &mjmxA, nil, kT, &eVNN4)
+var sF84A = s(&iF84A, &mF84A, nil, kT, &eF84A)
+var s3jGf = f("Enabled", &iQ92R, nil, nil, kz, &e3jGf)
+var sSHzt = f("OffPeakWindow", &iq3NL, &mq3NL, nil, kT, &eSHzt)
+var skaKr = s(&ikaKr, &mkaKr, nil, kT, &ekaKr)
+var ssZFM = f("Options", &iF84A, &mF84A, nil, kT, &esZFM)
+var sHON3 = f("Status", &iYQ2c, &mYQ2c, nil, kT, &eHON3)
+var stQGO = s(&itQGO, &mtQGO, nil, ke, &etQGO)
+var saItr = f("m3_medium_search", &pUnit, nil, nil, kT, &eaItr)
+var sv11K = f("m3_large_search", &pUnit, nil, nil, kT, &ev11K)
+var sxKHR = f("m3_xlarge_search", &pUnit, nil, nil, kT, &exKHR)
+var snHKQ = f("m3_2xlarge_search", &pUnit, nil, nil, kT, &enHKQ)
+var s0uOz = f("m4_large_search", &pUnit, nil, nil, kT, &e0uOz)
+var sKGfF = f("m4_xlarge_search", &pUnit, nil, nil, kT, &eKGfF)
+var soe1A = f("m4_2xlarge_search", &pUnit, nil, nil, kT, &eoe1A)
+var siLM7 = f("m4_4xlarge_search", &pUnit, nil, nil, kT, &eiLM7)
+var sDrq7 = f("m4_10xlarge_search", &pUnit, nil, nil, kT, &eDrq7)
+var spz2m = f("m5_large_search", &pUnit, nil, nil, kT, &epz2m)
+var sP1Xb = f("m5_xlarge_search", &pUnit, nil, nil, kT, &eP1Xb)
+var sXxHX = f("m5_2xlarge_search", &pUnit, nil, nil, kT, &eXxHX)
+var sTk3t = f("m5_4xlarge_search", &pUnit, nil, nil, kT, &eTk3t)
+var scAF5 = f("m5_12xlarge_search", &pUnit, nil, nil, kT, &ecAF5)
+var s475m = f("m5_24xlarge_search", &pUnit, nil, nil, kT, &e475m)
+var sfajZ = f("r5_large_search", &pUnit, nil, nil, kT, &efajZ)
+var s8GlZ = f("r5_xlarge_search", &pUnit, nil, nil, kT, &e8GlZ)
+var sVl6z = f("r5_2xlarge_search", &pUnit, nil, nil, kT, &eVl6z)
+var soub5 = f("r5_4xlarge_search", &pUnit, nil, nil, kT, &eoub5)
+var s710g = f("r5_12xlarge_search", &pUnit, nil, nil, kT, &e710g)
+var sz8GX = f("r5_24xlarge_search", &pUnit, nil, nil, kT, &ez8GX)
+var sDBSL = f("c5_large_search", &pUnit, nil, nil, kT, &eDBSL)
+var soRyE = f("c5_xlarge_search", &pUnit, nil, nil, kT, &eoRyE)
+var sDJuH = f("c5_2xlarge_search", &pUnit, nil, nil, kT, &eDJuH)
+var s67WS = f("c5_4xlarge_search", &pUnit, nil, nil, kT, &e67WS)
+var s2jWN = f("c5_9xlarge_search", &pUnit, nil, nil, kT, &e2jWN)
+var slzMY = f("c5_18xlarge_search", &pUnit, nil, nil, kT, &elzMY)
+var s54Kh = f("t3_nano_search", &pUnit, nil, nil, kT, &e54Kh)
+var sBESd = f("t3_micro_search", &pUnit, nil, nil, kT, &eBESd)
+var szfrX = f("t3_small_search", &pUnit, nil, nil, kT, &ezfrX)
+var sw6ds = f("t3_medium_search", &pUnit, nil, nil, kT, &ew6ds)
+var sxWOV = f("t3_large_search", &pUnit, nil, nil, kT, &exWOV)
+var sL5Gb = f("t3_xlarge_search", &pUnit, nil, nil, kT, &eL5Gb)
+var sjzxG = f("t3_2xlarge_search", &pUnit, nil, nil, kT, &ejzxG)
+var sqYdb = f("or1_medium_search", &pUnit, nil, nil, kT, &eqYdb)
+var s1njW = f("or1_large_search", &pUnit, nil, nil, kT, &e1njW)
+var s1kPf = f("or1_xlarge_search", &pUnit, nil, nil, kT, &e1kPf)
+var sHR99 = f("or1_2xlarge_search", &pUnit, nil, nil, kT, &eHR99)
+var seNif = f("or1_4xlarge_search", &pUnit, nil, nil, kT, &eeNif)
+var ss1Jt = f("or1_8xlarge_search", &pUnit, nil, nil, kT, &es1Jt)
+var shSAV = f("or1_12xlarge_search", &pUnit, nil, nil, kT, &ehSAV)
+var sCcBa = f("or1_16xlarge_search", &pUnit, nil, nil, kT, &eCcBa)
+var sasEm = f("ultrawarm1_medium_search", &pUnit, nil, nil, kT, &easEm)
+var sJx0U = f("ultrawarm1_large_search", &pUnit, nil, nil, kT, &eJx0U)
+var suVi3 = f("ultrawarm1_xlarge_search", &pUnit, nil, nil, kT, &euVi3)
+var sHbmo = f("t2_micro_search", &pUnit, nil, nil, kT, &eHbmo)
+var sSOiW = f("t2_small_search", &pUnit, nil, nil, kT, &eSOiW)
+var stxZq = f("t2_medium_search", &pUnit, nil, nil, kT, &etxZq)
+var sOd8S = f("r3_large_search", &pUnit, nil, nil, kT, &eOd8S)
+var s6PyY = f("r3_xlarge_search", &pUnit, nil, nil, kT, &e6PyY)
+var spqLS = f("r3_2xlarge_search", &pUnit, nil, nil, kT, &epqLS)
+var sJ4y1 = f("r3_4xlarge_search", &pUnit, nil, nil, kT, &eJ4y1)
+var sl0l5 = f("r3_8xlarge_search", &pUnit, nil, nil, kT, &el0l5)
+var s4W0z = f("i2_xlarge_search", &pUnit, nil, nil, kT, &e4W0z)
+var scUpX = f("i2_2xlarge_search", &pUnit, nil, nil, kT, &ecUpX)
+var sh3Im = f("d2_xlarge_search", &pUnit, nil, nil, kT, &eh3Im)
+var sdJkP = f("d2_2xlarge_search", &pUnit, nil, nil, kT, &edJkP)
+var sujx6 = f("d2_4xlarge_search", &pUnit, nil, nil, kT, &eujx6)
+var sM68F = f("d2_8xlarge_search", &pUnit, nil, nil, kT, &eM68F)
+var s0lgV = f("c4_large_search", &pUnit, nil, nil, kT, &e0lgV)
+var sVLgd = f("c4_xlarge_search", &pUnit, nil, nil, kT, &eVLgd)
+var sY2u5 = f("c4_2xlarge_search", &pUnit, nil, nil, kT, &eY2u5)
+var sqDYk = f("c4_4xlarge_search", &pUnit, nil, nil, kT, &eqDYk)
+var s2ZCQ = f("c4_8xlarge_search", &pUnit, nil, nil, kT, &e2ZCQ)
+var synWN = f("r4_large_search", &pUnit, nil, nil, kT, &eynWN)
+var s1XK9 = f("r4_xlarge_search", &pUnit, nil, nil, kT, &e1XK9)
+var shTUN = f("r4_2xlarge_search", &pUnit, nil, nil, kT, &ehTUN)
+var sIrIW = f("r4_4xlarge_search", &pUnit, nil, nil, kT, &eIrIW)
+var sb4BX = f("r4_8xlarge_search", &pUnit, nil, nil, kT, &eb4BX)
+var syuRS = f("r4_16xlarge_search", &pUnit, nil, nil, kT, &eyuRS)
+var sKLfS = f("i3_large_search", &pUnit, nil, nil, kT, &eKLfS)
+var saf0v = f("i3_xlarge_search", &pUnit, nil, nil, kT, &eaf0v)
+var skAlt = f("i3_2xlarge_search", &pUnit, nil, nil, kT, &ekAlt)
+var slK7s = f("i3_4xlarge_search", &pUnit, nil, nil, kT, &elK7s)
+var sTptV = f("i3_8xlarge_search", &pUnit, nil, nil, kT, &eTptV)
+var syXnS = f("i3_16xlarge_search", &pUnit, nil, nil, kT, &eyXnS)
+var sreWm = f("r6g_large_search", &pUnit, nil, nil, kT, &ereWm)
+var szvRu = f("r6g_xlarge_search", &pUnit, nil, nil, kT, &ezvRu)
+var sS5Cx = f("r6g_2xlarge_search", &pUnit, nil, nil, kT, &eS5Cx)
+var sFbq9 = f("r6g_4xlarge_search", &pUnit, nil, nil, kT, &eFbq9)
+var sw994 = f("r6g_8xlarge_search", &pUnit, nil, nil, kT, &ew994)
+var s15Hx = f("r6g_12xlarge_search", &pUnit, nil, nil, kT, &e15Hx)
+var s47f5 = f("m6g_large_search", &pUnit, nil, nil, kT, &e47f5)
+var s9GKq = f("m6g_xlarge_search", &pUnit, nil, nil, kT, &e9GKq)
+var sOzhE = f("m6g_2xlarge_search", &pUnit, nil, nil, kT, &eOzhE)
+var snQd8 = f("m6g_4xlarge_search", &pUnit, nil, nil, kT, &enQd8)
+var syACM = f("m6g_8xlarge_search", &pUnit, nil, nil, kT, &eyACM)
+var sJrKu = f("m6g_12xlarge_search", &pUnit, nil, nil, kT, &eJrKu)
+var sWsKy = f("c6g_large_search", &pUnit, nil, nil, kT, &eWsKy)
+var snnwq = f("c6g_xlarge_search", &pUnit, nil, nil, kT, &ennwq)
+var s3veN = f("c6g_2xlarge_search", &pUnit, nil, nil, kT, &e3veN)
+var sQhHG = f("c6g_4xlarge_search", &pUnit, nil, nil, kT, &eQhHG)
+var s4FVB = f("c6g_8xlarge_search", &pUnit, nil, nil, kT, &e4FVB)
+var s6Wpd = f("c6g_12xlarge_search", &pUnit, nil, nil, kT, &e6Wpd)
+var sEgMU = f("r6gd_large_search", &pUnit, nil, nil, kT, &eEgMU)
+var sspcO = f("r6gd_xlarge_search", &pUnit, nil, nil, kT, &espcO)
+var sPyue = f("r6gd_2xlarge_search", &pUnit, nil, nil, kT, &ePyue)
+var s7qCj = f("r6gd_4xlarge_search", &pUnit, nil, nil, kT, &e7qCj)
+var stpQh = f("r6gd_8xlarge_search", &pUnit, nil, nil, kT, &etpQh)
+var sjitI = f("r6gd_12xlarge_search", &pUnit, nil, nil, kT, &ejitI)
+var s3adQ = f("r6gd_16xlarge_search", &pUnit, nil, nil, kT, &e3adQ)
+var sq6Pg = f("t4g_small_search", &pUnit, nil, nil, kT, &eq6Pg)
+var sgVkQ = f("t4g_medium_search", &pUnit, nil, nil, kT, &egVkQ)
+var smj9I = s(&imj9I, &mmj9I, nil, ke, &emj9I)
+var siCiO = f("ultrawarm1_medium_search", &pUnit, nil, nil, kT, &eiCiO)
+var swjf4 = f("ultrawarm1_large_search", &pUnit, nil, nil, kT, &ewjf4)
+var sSCoi = f("ultrawarm1_xlarge_search", &pUnit, nil, nil, kT, &eSCoi)
+var sUaBo = s(&iUaBo, &mUaBo, nil, ke, &eUaBo)
+var su3eO = f("RequiresIndexDocuments", &pUnit, nil, nil, kT, &eu3eO)
+var sVjm7 = f("Processing", &pUnit, nil, nil, kT, &eVjm7)
+var sj0W4 = f("Active", &pUnit, nil, nil, kT, &ej0W4)
+var sYQ2c = s(&iYQ2c, &mYQ2c, nil, kT, &eYQ2c)
+var swzmE = f("CreationDate", &ixzYD, nil, nil, kt, &ewzmE)
+var svqFg = f("UpdateDate", &ixzYD, nil, nil, kt, &evqFg)
+var syfN1 = f("UpdateVersion", &iWXyL, nil, nil, ki, &eyfN1)
+var sPtlF = f("State", &iUaBo, &mUaBo, nil, ke, &ePtlF)
+var sd4gp = f("PendingDeletion", &iQ92R, nil, nil, kz, &ed4gp)
+var sR4Yp = s(&iR4Yp, &mR4Yp, nil, kT, &eR4Yp)
+var sieLu = f("LocalDomainInfo", &iaqEb, &maqEb, nil, kT, &eieLu)
+var szbGI = f("RemoteDomainInfo", &iaqEb, &maqEb, nil, kT, &ezbGI)
+var siQv1 = f("ConnectionId", &iNIDC, nil, nil, ks, &eiQv1)
+var suffr = f("ConnectionAlias", &iwRdR, nil, nil, ks, &euffr)
+var sti1A = f("ConnectionStatus", &iCa9V, &mCa9V, nil, kT, &eti1A)
+var s7Ftj = f("ConnectionMode", &ijwQK, &mjwQK, nil, ke, &e7Ftj)
+var sHV7f = f("ConnectionProperties", &iLmdM, &mLmdM, nil, kT, &eHV7f)
+var sXfSx = s(&iXfSx, &mXfSx, nil, kL, &eXfSx)
+var s0HnY = f("member", &iR4Yp, &mR4Yp, nil, kT, &e0HnY)
+var sCa9V = s(&iCa9V, &mCa9V, nil, kT, &eCa9V)
+var s2l4v = f("StatusCode", &iARJd, &mARJd, nil, ke, &e2l4v)
+var sQUoV = f("Message", &i0T3Y, nil, nil, ks, &eQUoV)
+var sARJd = s(&iARJd, &mARJd, nil, ke, &eARJd)
+var sMHqY = f("VALIDATING", &pUnit, nil, nil, kT, &eMHqY)
+var s6hWg = f("VALIDATION_FAILED", &pUnit, nil, nil, kT, &e6hWg)
+var sa92t = f("PENDING_ACCEPTANCE", &pUnit, nil, nil, kT, &ea92t)
+var sLdSf = f("APPROVED", &pUnit, nil, nil, kT, &eLdSf)
+var s8JvF = f("PROVISIONING", &pUnit, nil, nil, kT, &e8JvF)
+var sajyG = f("ACTIVE", &pUnit, nil, nil, kT, &eajyG)
+var sp7eH = f("REJECTING", &pUnit, nil, nil, kT, &ep7eH)
+var sojNp = f("REJECTED", &pUnit, nil, nil, kT, &eojNp)
+var s3Wsv = f("DELETING", &pUnit, nil, nil, kT, &e3Wsv)
+var soKTV = f("DELETED", &pUnit, nil, nil, kT, &eoKTV)
+var shmeQ = s(&ihmeQ, &mhmeQ, nil, ke, &ehmeQ)
+var s23I4 = f("PENDING", &pUnit, nil, nil, kT, &e23I4)
+var sB76k = f("PROCESSING", &pUnit, nil, nil, kT, &eB76k)
+var sOMwM = f("COMPLETED", &pUnit, nil, nil, kT, &eOMwM)
+var svIRO = f("FAILED", &pUnit, nil, nil, kT, &evIRO)
+var sDYTt = s(&iDYTt, nil, nil, ks, &eDYTt)
+var sqAyG = s(&iqAyG, &mqAyG, nil, kT, &eqAyG)
+var shNgB = f("KeyStoreAccessOption", &iNK68, &mNK68, nil, kT, &ehNgB)
+var sW4HS = s(&iW4HS, &mW4HS, nil, kT, &eW4HS)
+var s8tEj = f("LicenseRequirement", &igzWT, &mgzWT, nil, ke, &e8tEj)
+var sIZQQ = f("LicenseFilepath", &iAwD6, nil, nil, ks, &eIZQQ)
+var sTTmH = f("ConfigurationRequirement", &igzWT, &mgzWT, nil, ke, &eTTmH)
+var sTFkC = f("RequiresRestartForConfigurationUpdate", &iQ92R, nil, nil, kz, &eTFkC)
+var sGIjz = s(&iGIjz, nil, nil, ks, &eGIjz)
+var sz0Wh = s(&iz0Wh, &mz0Wh, nil, kT, &ez0Wh)
+var sWdx0 = f("PackageID", &iERfe, nil, nil, ks, &eWdx0)
+var s8FOF = f("PackageName", &ijV4I, nil, nil, ks, &e8FOF)
+var swYii = f("PackageType", &i8lNG, &m8lNG, nil, ke, &ewYii)
+var sozw2 = f("PackageDescription", &iGIjz, nil, nil, ks, &eozw2)
+var sZ7kE = f("PackageStatus", &i49SE, &m49SE, nil, ke, &eZ7kE)
+var sQteT = f("CreatedAt", &i03K6, nil, nil, kt, &eQteT)
+var sLdq6 = f("LastUpdatedAt", &iMZ75, nil, nil, kt, &eLdq6)
+var sFqJD = f("AvailablePackageVersion", &ietJC, nil, nil, ks, &eFqJD)
+var sjj18 = f("ErrorDetails", &i3WN5, &m3WN5, nil, kT, &ejj18)
+var svVYu = f("EngineVersion", &i5lJn, nil, nil, ks, &evVYu)
+var sGqqz = f("AvailablePluginProperties", &iA4Cf, &mA4Cf, nil, kT, &eGqqz)
+var slyz6 = f("AvailablePackageConfiguration", &iW4HS, &mW4HS, nil, kT, &elyz6)
+var spKX0 = f("AllowListedUserList", &iyh9D, &myh9D, nil, kL, &epKX0)
+var ssTDj = f("PackageOwner", &ird3K, nil, nil, ks, &esTDj)
+var s3q9g = f("PackageVendingOptions", &ibkWj, &mbkWj, nil, kT, &e3q9g)
+var soAW7 = f("PackageEncryptionOptions", &iLAif, &mLAif, nil, kT, &eoAW7)
+var sRsoa = s(&iRsoa, &mRsoa, nil, kT, &eRsoa)
+var slQ3g = f("PackageID", &iERfe, nil, nil, ks, &elQ3g)
+var siRTt = f("PrerequisitePackageIDList", &icGns, &mcGns, nil, kL, &eiRTt)
+var sxJRl = f("AssociationConfiguration", &iqAyG, &mqAyG, nil, kT, &exJRl)
+var s8iHf = s(&i8iHf, &m8iHf, nil, kL, &e8iHf)
+var sIOU6 = f("member", &iRsoa, &mRsoa, nil, kT, &eIOU6)
+var s5VVL = s(&i5VVL, &m5VVL, nil, kL, &e5VVL)
+var sG7Jx = f("member", &iz0Wh, &mz0Wh, nil, kT, &eG7Jx)
+var sLAif = s(&iLAif, &mLAif, nil, kT, &eLAif)
+var sOzBd = f("KmsKeyIdentifier", &iKbe2, nil, nil, ks, &eOzBd)
+var sqbmB = f("EncryptionEnabled", &iQ92R, nil, nil, kz, &eqbmB)
+var sERfe = s(&iERfe, nil, nil, ks, &eERfe)
+var scGns = s(&icGns, &mcGns, nil, kL, &ecGns)
+var sgQjh = f("member", &iERfe, nil, nil, ks, &egQjh)
+var sjV4I = s(&ijV4I, nil, nil, ks, &ejV4I)
+var srd3K = s(&ird3K, nil, nil, ks, &erd3K)
+var s4E8P = s(&i4E8P, &m4E8P, nil, ke, &e4E8P)
+var s6wda = f("ADD", &pUnit, nil, nil, kT, &e6wda)
+var sUmzl = f("OVERRIDE", &pUnit, nil, nil, kT, &eUmzl)
+var ssf1X = f("REMOVE", &pUnit, nil, nil, kT, &esf1X)
+var sznrp = s(&iznrp, &mznrp, nil, kT, &eznrp)
+var sP4EA = f("S3BucketName", &ioY9E, nil, nil, ks, &eP4EA)
+var so7kR = f("S3Key", &iy6pM, nil, nil, ks, &eo7kR)
+var s49SE = s(&i49SE, &m49SE, nil, ke, &e49SE)
+var sYA7c = f("COPYING", &pUnit, nil, nil, kT, &eYA7c)
+var sZOXJ = f("COPY_FAILED", &pUnit, nil, nil, kT, &eZOXJ)
+var s09BV = f("VALIDATING", &pUnit, nil, nil, kT, &e09BV)
+var sqww3 = f("VALIDATION_FAILED", &pUnit, nil, nil, kT, &eqww3)
+var sjMvs = f("AVAILABLE", &pUnit, nil, nil, kT, &ejMvs)
+var s9ND5 = f("DELETING", &pUnit, nil, nil, kT, &e9ND5)
+var s9MWp = f("DELETED", &pUnit, nil, nil, kT, &e9MWp)
+var sNpJV = f("DELETE_FAILED", &pUnit, nil, nil, kT, &eNpJV)
+var s8lNG = s(&i8lNG, &m8lNG, nil, ke, &e8lNG)
+var szUaa = f("TXT_DICTIONARY", &pUnit, nil, nil, kT, &ezUaa)
+var sGtWC = f("ZIP_PLUGIN", &pUnit, nil, nil, kT, &eGtWC)
+var sGz8B = f("PACKAGE_LICENSE", &pUnit, nil, nil, kT, &eGz8B)
+var sOPVN = f("PACKAGE_CONFIG", &pUnit, nil, nil, kT, &eOPVN)
+var sB9zf = s(&iB9zf, nil, nil, ks, &eB9zf)
+var syh9D = s(&iyh9D, &myh9D, nil, kL, &eyh9D)
+var sqtVW = f("member", &iB9zf, nil, nil, ks, &eqtVW)
+var sbkWj = s(&ibkWj, &mbkWj, nil, kT, &ebkWj)
+var sZ6hA = f("VendingEnabled", &iQ92R, nil, nil, kz, &eZ6hA)
+var setJC = s(&ietJC, nil, nil, ks, &eetJC)
+var sR2Rr = s(&iR2Rr, &mR2Rr, nil, kT, &eR2Rr)
+var svcQb = f("PackageVersion", &ietJC, nil, nil, ks, &evcQb)
+var sgdBQ = f("CommitMessage", &i7Z22, nil, nil, ks, &egdBQ)
+var smYMM = f("CreatedAt", &i03K6, nil, nil, kt, &emYMM)
+var sF1BC = f("PluginProperties", &iA4Cf, &mA4Cf, nil, kT, &eF1BC)
+var sGXPf = f("PackageConfiguration", &iW4HS, &mW4HS, nil, kT, &eGXPf)
+var srJDz = s(&irJDz, &mrJDz, nil, kL, &erJDz)
+var sQqK1 = f("member", &iR2Rr, &mR2Rr, nil, kT, &eQqK1)
+var sk0cx = s(&ik0cx, nil, &t120, ks, &ek0cx)
+var s7GJU = s(&i7GJU, &m7GJU, nil, ke, &e7GJU)
+var snk3Z = f("ACTIVE", &pUnit, nil, nil, kT, &enk3Z)
+var svUki = f("COMPLETED", &pUnit, nil, nil, kT, &evUki)
+var s07Os = f("SCHEDULED", &pUnit, nil, nil, kT, &e07Os)
+var s9d2p = f("DISABLED", &pUnit, nil, nil, kT, &e9d2p)
+var su8JK = s(&iu8JK, nil, nil, ks, &eu8JK)
+var snTwH = s(&inTwH, nil, nil, ks, &enTwH)
+var sEFoJ = s(&iEFoJ, nil, nil, ks, &eEFoJ)
+var sA4Cf = s(&iA4Cf, &mA4Cf, nil, kT, &eA4Cf)
+var sem8l = f("Name", &iEFoJ, nil, nil, ks, &eem8l)
+var sfVQV = f("Description", &inTwH, nil, nil, ks, &efVQV)
+var sMT8v = f("Version", &iH19W, nil, nil, ks, &eMT8v)
+var sOJdi = f("ClassName", &iu8JK, nil, nil, ks, &eOJdi)
+var snJRt = f("UncompressedSizeInBytes", &izBRg, nil, nil, kl, &enJRt)
+var sH19W = s(&iH19W, nil, nil, ks, &eH19W)
+var sYAeA = s(&iYAeA, nil, nil, ks, &eYAeA)
+var stfxZ = s(&itfxZ, &mtfxZ, nil, ke, &etfxZ)
+var sDod0 = f("AWS_ACCOUNT", &pUnit, nil, nil, kT, &eDod0)
+var sM2rN = f("AWS_SERVICE", &pUnit, nil, nil, kT, &eM2rN)
+var soQaM = s(&ioQaM, &moQaM, nil, kT, &eoQaM)
+var sQEE6 = f("RoleArn", &ihZYs, nil, nil, ks, &eQEE6)
+var sqOsM = f("WorkspaceArn", &iuR8Z, nil, nil, ks, &eqOsM)
+var s9s3T = s(&i9s3T, &m9s3T, nil, ke, &e9s3T)
+var sBeog = f("PLAIN_TEXT", &pUnit, nil, nil, kT, &eBeog)
+var sSFan = f("STRINGIFIED_JSON", &pUnit, nil, nil, kT, &eSFan)
+var sM3Ep = s(&iM3Ep, &mM3Ep, nil, kT, &eM3Ep)
+var sSZLQ = f("RecurringChargeAmount", &iy7ad, nil, nil, kx, &eSZLQ)
+var sEj63 = f("RecurringChargeFrequency", &iLdlk, nil, nil, ks, &eEj63)
+var s8i1e = s(&i8i1e, &m8i1e, nil, kL, &e8i1e)
+var si6Jy = f("member", &iM3Ep, &mM3Ep, &t121, kT, &ei6Jy)
+var syVIJ = s(&iyVIJ, nil, nil, ks, &eyVIJ)
+var ssvEb = s(&isvEb, nil, nil, ks, &esvEb)
+var syP7y = s(&iyP7y, &myP7y, nil, kL, &eyP7y)
+var s14nb = f("member", &isvEb, nil, nil, ks, &e14nb)
+var s2Ag1 = s(&i2Ag1, &m2Ag1, nil, kT, &e2Ag1)
+var s3N4A = f("PeerDomainArn", &i6NtM, nil, nil, ks, &e3N4A)
+var sd98Z = f("PeerRole", &ia60s, &ma60s, nil, ke, &ed98Z)
+var sJt6E = f("Status", &inHC0, &mnHC0, nil, ke, &eJt6E)
+var snr84 = f("StatusMessage", &ifAQW, nil, nil, ks, &enr84)
+var suJ18 = s(&iuJ18, &muJ18, nil, kL, &euJ18)
+var s8thq = f("member", &i2Ag1, &m2Ag1, nil, kT, &e8thq)
+var sa60s = s(&ia60s, &ma60s, nil, ke, &ea60s)
+var sctHG = f("PRIMARY", &pUnit, nil, nil, kT, &ectHG)
+var sWinO = f("SECONDARY", &pUnit, nil, nil, kT, &eWinO)
+var snHC0 = s(&inHC0, &mnHC0, nil, ke, &enHC0)
+var svdoi = f("PENDING_SETUP", &pUnit, nil, nil, kT, &evdoi)
+var sXMQh = f("ACTIVE", &pUnit, nil, nil, kT, &eXMQh)
+var seOtu = f("SWITCHING_OVER", &pUnit, nil, nil, kT, &eeOtu)
+var sAqpj = f("FAILING_OVER", &pUnit, nil, nil, kT, &eAqpj)
+var sYEYD = f("PENDING_REMOVAL", &pUnit, nil, nil, kT, &eYEYD)
+var sN0Y9 = f("DETACHED", &pUnit, nil, nil, kT, &eN0Y9)
+var sFkAW = f("EJECTED", &pUnit, nil, nil, kT, &eFkAW)
+var seEtA = f("FAILED", &pUnit, nil, nil, kT, &eeEtA)
+var sfAQW = s(&ifAQW, nil, nil, ks, &efAQW)
+var sq0Uy = s(&iq0Uy, nil, nil, ks, &eq0Uy)
+var sgzWT = s(&igzWT, &mgzWT, nil, ke, &egzWT)
+var s9nqv = f("REQUIRED", &pUnit, nil, nil, kT, &e9nqv)
+var sygCy = f("OPTIONAL", &pUnit, nil, nil, kT, &eygCy)
+var sq8M0 = f("NONE", &pUnit, nil, nil, kT, &eq8M0)
+var sjJS3 = s(&ijJS3, nil, nil, ks, &ejJS3)
+var sx8iK = s(&ix8iK, &mx8iK, nil, kT, &ex8iK)
+var siv0e = f("ReservationName", &ijJS3, nil, nil, ks, &eiv0e)
+var sVkDj = f("ReservedInstanceId", &iP1wE, nil, nil, ks, &eVkDj)
+var s0q8H = f("BillingSubscriptionId", &ihAv0, nil, nil, kl, &e0q8H)
+var sVrmj = f("ReservedInstanceOfferingId", &iLdlk, nil, nil, ks, &eVrmj)
+var sfktT = f("InstanceType", &itQGO, &mtQGO, nil, ke, &efktT)
+var sPlZP = f("StartTime", &ixzYD, nil, nil, kt, &ePlZP)
+var sEK6y = f("Duration", &iaffA, nil, nil, ki, &eEK6y)
+var s8hTV = f("FixedPrice", &iy7ad, nil, nil, kx, &e8hTV)
+var shzBY = f("UsagePrice", &iy7ad, nil, nil, kx, &ehzBY)
+var sPfWf = f("CurrencyCode", &iLdlk, nil, nil, ks, &ePfWf)
+var sQoUJ = f("InstanceCount", &iaffA, nil, nil, ki, &eQoUJ)
+var s0QuE = f("State", &iLdlk, nil, nil, ks, &e0QuE)
+var sAvq8 = f("PaymentOption", &iFubK, &mFubK, nil, ke, &eAvq8)
+var sgWU1 = f("RecurringCharges", &i8i1e, &m8i1e, nil, kL, &egWU1)
+var sEgWR = s(&iEgWR, &mEgWR, nil, kL, &eEgWR)
+var s45P9 = f("member", &ix8iK, &mx8iK, nil, kT, &e45P9)
+var s4b59 = s(&i4b59, &m4b59, nil, kT, &e4b59)
+var sa40w = f("ReservedInstanceOfferingId", &iP1wE, nil, nil, ks, &ea40w)
+var sUji3 = f("InstanceType", &itQGO, &mtQGO, nil, ke, &eUji3)
+var sdBT7 = f("Duration", &iaffA, nil, nil, ki, &edBT7)
+var sNipG = f("FixedPrice", &iy7ad, nil, nil, kx, &eNipG)
+var spYYv = f("UsagePrice", &iy7ad, nil, nil, kx, &epYYv)
+var sF0mI = f("CurrencyCode", &iLdlk, nil, nil, ks, &eF0mI)
+var sq2vI = f("PaymentOption", &iFubK, &mFubK, nil, ke, &eq2vI)
+var sD2RS = f("RecurringCharges", &i8i1e, &m8i1e, nil, kL, &eD2RS)
+var sURmd = s(&iURmd, &mURmd, nil, kL, &eURmd)
+var sv5OU = f("member", &i4b59, &m4b59, &t122, kT, &ev5OU)
+var sFubK = s(&iFubK, &mFubK, nil, ke, &eFubK)
+var sqhEP = f("ALL_UPFRONT", &pUnit, nil, nil, kT, &eqhEP)
+var sEUbD = f("PARTIAL_UPFRONT", &pUnit, nil, nil, kT, &eEUbD)
+var s0J8K = f("NO_UPFRONT", &pUnit, nil, nil, kT, &e0J8K)
+var smHkZ = s(&imHkZ, &mmHkZ, &t115, kT, &emHkZ)
+var sc2lS = f("message", &iuPT3, nil, nil, ks, &ec2lS)
+var svunP = s(&ivunP, &mvunP, &t115, kT, &evunP)
+var szfzD = f("message", &iuPT3, nil, nil, ks, &ezfzD)
+var sqdrh = s(&iqdrh, &mqdrh, nil, ke, &eqdrh)
+var szxNR = f("ROLLBACK_TO_PRIMARY_CLUSTER", &pUnit, nil, nil, kT, &ezxNR)
+var sPlWj = f("DELETE_PRIMARY_CLUSTER", &pUnit, nil, nil, kT, &ePlWj)
+var sDmMM = s(&iDmMM, &mDmMM, nil, kU, &eDmMM)
+var sWRfN = f("RetentionInHours", &ipZMC, nil, nil, ki, &eWRfN)
+var sVtAq = f("RetentionAction", &iqdrh, &mqdrh, nil, ke, &eVtAq)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var smFix = s(&imFix, nil, nil, ks, &emFix)
+var sbhjY = s(&ibhjY, &mbhjY, nil, ke, &ebhjY)
+var sCyxC = f("GroupName", &pUnit, nil, nil, kT, &eCyxC)
+var s1KOH = f("GroupId", &pUnit, nil, nil, kT, &e1KOH)
+var sQrtH = s(&iQrtH, &mQrtH, nil, ke, &eQrtH)
+var st6TI = f("NO_ROLLBACK", &pUnit, nil, nil, kT, &et6TI)
+var sZRxU = f("DEFAULT_ROLLBACK", &pUnit, nil, nil, kT, &eZRxU)
+var sOO3k = s(&iOO3k, &mOO3k, nil, kT, &eOO3k)
+var stHFz = f("CurrentVersion", &iLdlk, nil, nil, ks, &etHFz)
+var sqQkf = f("NewVersion", &iLdlk, nil, nil, ks, &eqQkf)
+var s6uIn = f("RollbackAvailable", &iQ92R, nil, nil, kz, &e6uIn)
+var sdYFW = f("Description", &iLdlk, nil, nil, ks, &edYFW)
+var soY9E = s(&ioY9E, nil, nil, ks, &eoY9E)
+var sdTYB = s(&idTYB, &mdTYB, nil, kT, &edTYB)
+var sF1CK = f("RoleArn", &iRsV6, nil, nil, ks, &eF1CK)
+var sy6pM = s(&iy6pM, nil, nil, ks, &ey6pM)
+var sf0ve = s(&if0ve, &mf0ve, nil, kT, &ef0ve)
+var sOT9r = f("Enabled", &iQ92R, nil, nil, kz, &eOT9r)
+var sbsDZ = f("KmsKeyArn", &iNyb9, nil, nil, ks, &ebsDZ)
+var s1l43 = s(&i1l43, &m1l43, nil, kT, &e1l43)
+var sBKr7 = f("Enabled", &iQ92R, nil, nil, kz, &eBKr7)
+var sUGoL = s(&iUGoL, nil, nil, ks, &eUGoL)
+var s9Fr3 = s(&i9Fr3, &m9Fr3, nil, kT, &e9Fr3)
+var sB6oJ = f("MetadataContent", &iKGIN, nil, nil, ks, &eB6oJ)
+var sikLt = f("EntityId", &iUGoL, nil, nil, ks, &eikLt)
+var sKGIN = s(&iKGIN, nil, nil, ks, &eKGIN)
+var s8jc8 = s(&i8jc8, &m8jc8, nil, kT, &e8jc8)
+var s3H3A = f("Enabled", &iQ92R, nil, nil, kz, &e3H3A)
+var sThT8 = f("Idp", &i9Fr3, &m9Fr3, nil, kT, &eThT8)
+var s1c9u = f("MasterUserName", &iDHqJ, nil, &t119, ks, &e1c9u)
+var sZXZR = f("MasterBackendRole", &iimjX, nil, nil, ks, &eZXZR)
+var sfARQ = f("SubjectKey", &iLdlk, nil, nil, ks, &efARQ)
+var s5P9t = f("RolesKey", &iLdlk, nil, nil, ks, &e5P9t)
+var sG5iF = f("SessionTimeoutMinutes", &ipZMC, nil, nil, ki, &eG5iF)
+var sZtRE = s(&iZtRE, &mZtRE, nil, kT, &eZtRE)
+var syAvO = f("Enabled", &iQ92R, nil, nil, kz, &eyAvO)
+var sHlWY = f("Idp", &i9Fr3, &m9Fr3, nil, kT, &eHlWY)
+var saV9w = f("SubjectKey", &iLdlk, nil, nil, ks, &eaV9w)
+var s6Fat = f("RolesKey", &iLdlk, nil, nil, ks, &e6Fat)
+var sxcfe = f("SessionTimeoutMinutes", &ipZMC, nil, nil, ki, &excfe)
+var srGIs = s(&irGIs, &mrGIs, nil, kT, &erGIs)
+var snBK4 = f("type", &iLdlk, nil, nil, ks, &enBK4)
+var skVTJ = f("id", &iLdlk, nil, nil, ks, &ekVTJ)
+var sHv7o = s(&iHv7o, &mHv7o, nil, kL, &eHv7o)
+var sLedL = f("member", &irGIs, &mrGIs, nil, kT, &eLedL)
+var stUu8 = s(&itUu8, &mtUu8, nil, ke, &etUu8)
+var sJdmt = f("NOW", &pUnit, nil, nil, kT, &eJdmt)
+var swEH2 = f("TIMESTAMP", &pUnit, nil, nil, kT, &ewEH2)
+var soKmq = f("OFF_PEAK_WINDOW", &pUnit, nil, nil, kT, &eoKmq)
+var sPuZM = s(&iPuZM, &mPuZM, nil, kT, &ePuZM)
+var seIub = f("Id", &iLdlk, nil, nil, ks, &eeIub)
+var sQraB = f("Type", &ii7lp, &mi7lp, nil, ke, &eQraB)
+var spqAs = f("Severity", &iCKAe, &mCKAe, nil, ke, &epqAs)
+var syEXS = f("ScheduledTime", &ihAv0, nil, nil, kl, &eyEXS)
+var ssdCQ = f("Description", &iLdlk, nil, nil, ks, &esdCQ)
+var sIpuS = f("ScheduledBy", &ikUQ4, &mkUQ4, nil, ke, &eIpuS)
+var slavS = f("Status", &i9LU2, &m9LU2, nil, ke, &elavS)
+var svgkL = f("Mandatory", &iQ92R, nil, nil, kz, &evgkL)
+var sG47k = f("Cancellable", &iQ92R, nil, nil, kz, &eG47k)
+var s41l2 = s(&i41l2, &m41l2, nil, kL, &e41l2)
+var s2e2P = f("member", &iPuZM, &mPuZM, nil, kT, &e2e2P)
+var seeX4 = s(&ieeX4, &meeX4, nil, ke, &eeeX4)
+var sXhYy = f("JVM_HEAP_SIZE_TUNING", &pUnit, nil, nil, kT, &eXhYy)
+var smg5M = f("JVM_YOUNG_GEN_TUNING", &pUnit, nil, nil, kT, &emg5M)
+var s27NO = s(&i27NO, nil, nil, ks, &e27NO)
+var sI8wD = s(&iI8wD, &mI8wD, nil, kT, &eI8wD)
+var souBM = f("Date", &iy0DH, nil, nil, kt, &eouBM)
+var sJlNW = f("ActionType", &ieeX4, &meeX4, nil, ke, &eJlNW)
+var sj6q0 = f("Action", &i27NO, nil, nil, ks, &ej6q0)
+var sEyAh = f("Severity", &inTYT, &mnTYT, nil, ke, &eEyAh)
+var snTYT = s(&inTYT, &mnTYT, nil, ke, &enTYT)
+var soRd3 = f("LOW", &pUnit, nil, nil, kT, &eoRd3)
+var sUF0e = f("MEDIUM", &pUnit, nil, nil, kT, &eUF0e)
+var sVPsN = f("HIGH", &pUnit, nil, nil, kT, &eVPsN)
+var skUQ4 = s(&ikUQ4, &mkUQ4, nil, ke, &ekUQ4)
+var sAeJq = f("CUSTOMER", &pUnit, nil, nil, kT, &eAeJq)
+var sg4G0 = f("SYSTEM", &pUnit, nil, nil, kT, &eg4G0)
+var scLZB = s(&icLZB, &mcLZB, nil, kT, &ecLZB)
+var sAmoM = f("RoleArn", &ihZYs, nil, nil, ks, &eAmoM)
+var sA91j = s(&iA91j, &mA91j, nil, kT, &eA91j)
+var sD2NN = f("Enabled", &iQ92R, nil, nil, kz, &eD2NN)
+var sKuVC = s(&iKuVC, &mKuVC, nil, kT, &eKuVC)
+var sDTB3 = f("EncryptionConfiguration", &if0ve, &mf0ve, nil, kT, &eDTB3)
+var sO8k2 = s(&iO8k2, &mO8k2, nil, kT, &eO8k2)
+var s5Kvd = f("SupportedRegions", &iyP7y, &myP7y, nil, kL, &e5Kvd)
+var s0a0b = s(&i0a0b, &m0a0b, &t123, kT, &e0a0b)
+var sqpX5 = f("message", &iuPT3, nil, nil, ks, &eqpX5)
+var sGvMu = s(&iGvMu, &mGvMu, nil, kT, &eGvMu)
+var s0TZA = f("CurrentVersion", &iLdlk, nil, nil, ks, &e0TZA)
+var s6Swh = f("NewVersion", &iLdlk, nil, nil, ks, &e6Swh)
+var sgWOT = f("UpdateAvailable", &iQ92R, nil, nil, kz, &egWOT)
+var s58Fx = f("Cancellable", &iQ92R, nil, nil, kz, &e58Fx)
+var sKt8T = f("UpdateStatus", &iPj2I, &mPj2I, nil, ke, &eKt8T)
+var svEpf = f("Description", &iLdlk, nil, nil, ks, &evEpf)
+var s1iYh = f("AutomatedUpdateDate", &i80yL, nil, nil, kt, &e1iYh)
+var sf7mH = f("OptionalDeployment", &iQ92R, nil, nil, kz, &ef7mH)
+var szdw4 = s(&izdw4, nil, nil, ks, &ezdw4)
+var s86CY = s(&i86CY, &m86CY, nil, ke, &e86CY)
+var sxWej = f("ENABLED", &pUnit, nil, nil, kT, &exWej)
+var sEzlO = f("DISABLED", &pUnit, nil, nil, kT, &eEzlO)
+var siCiI = s(&iiCiI, &miCiI, nil, kL, &eiCiI)
+var srpzd = f("member", &ihAv0, nil, nil, kl, &erpzd)
+var sV4qW = s(&iV4qW, &mV4qW, &t115, kT, &eV4qW)
+var syBZG = f("SlotSuggestions", &iiCiI, &miCiI, nil, kL, &eyBZG)
+var sMLWD = f("message", &iuPT3, nil, nil, ks, &eMLWD)
+var sgsqU = s(&igsqU, &mgsqU, nil, kT, &egsqU)
+var svzQR = f("AutomatedSnapshotStartHour", &ipZMC, nil, nil, ki, &evzQR)
+var s5WPJ = s(&i5WPJ, &m5WPJ, nil, kT, &e5WPJ)
+var sr01b = f("Options", &igsqU, &mgsqU, nil, kT, &er01b)
+var srChE = f("Status", &iYQ2c, &mYQ2c, nil, kT, &erChE)
+var sq9mi = s(&iq9mi, &mq9mi, nil, kT, &eq9mi)
+var sVJBy = f("AutoSoftwareUpdateEnabled", &iQ92R, nil, nil, kz, &eVJBy)
+var sCJQZ = f("UseLatestServiceSoftwareForBlueGreen", &iQ92R, nil, nil, kz, &eCJQZ)
+var snuv4 = s(&inuv4, &mnuv4, nil, kT, &enuv4)
+var sRMGa = f("Options", &iq9mi, &mq9mi, nil, kT, &eRMGa)
+var sqLdD = f("Status", &iYQ2c, &mYQ2c, nil, kT, &eqLdD)
+var sfQ0X = s(&ifQ0X, nil, nil, kt, &efQ0X)
+var sAflM = s(&iAflM, nil, nil, kl, &eAflM)
+var soVlc = s(&ioVlc, nil, nil, kl, &eoVlc)
+var sH8dw = s(&iH8dw, nil, nil, kt, &eH8dw)
+var sj4SN = s(&ij4SN, nil, nil, ks, &ej4SN)
+var sTJng = s(&iTJng, &mTJng, nil, kT, &eTJng)
+var sRnOc = f("StorageTypeName", &iBNQ0, nil, nil, ks, &eRnOc)
+var srsKT = f("StorageSubTypeName", &ij4SN, nil, nil, ks, &ersKT)
+var smLPr = f("StorageTypeLimits", &ilDMe, &mlDMe, nil, kL, &emLPr)
+var s9x4i = s(&i9x4i, &m9x4i, nil, kT, &e9x4i)
+var sysSm = f("LimitName", &iDLBp, nil, nil, ks, &eysSm)
+var sMWYd = f("LimitValues", &i8DIu, &m8DIu, nil, kL, &eMWYd)
+var slDMe = s(&ilDMe, &mlDMe, nil, kL, &elDMe)
+var s6eGd = f("member", &i9x4i, &m9x4i, nil, kT, &e6eGd)
+var szzgG = s(&izzgG, &mzzgG, nil, kL, &ezzgG)
+var sRBKn = f("member", &iTJng, &mTJng, nil, kT, &eRBKn)
+var sBNQ0 = s(&iBNQ0, nil, nil, ks, &eBNQ0)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &iLdlk, nil, nil, ks, &eC1Gl)
+var sxhkW = s(&ixhkW, nil, nil, ks, &exhkW)
+var sO25g = s(&iO25g, &mO25g, nil, ke, &eO25g)
+var sNwle = f("UserName", &pUnit, nil, nil, kT, &eNwle)
+var sHWZ7 = f("UserId", &pUnit, nil, nil, kT, &eHWZ7)
+var sGt23 = f("Email", &pUnit, nil, nil, kT, &eGt23)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t124, kT, &eOkKV)
+var sJb8b = f("message", &iuPT3, nil, nil, ks, &eJb8b)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sCt3N = s(&iCt3N, &mCt3N, nil, ke, &eCt3N)
+var sUagw = f("HOURS", &pUnit, nil, nil, kT, &eUagw)
+var svi4T = s(&ivi4T, &mvi4T, nil, ke, &evi4T)
+var s3a9g = f("POLICY_MIN_TLS_1_0_2019_07", &pUnit, nil, nil, kT, &e3a9g)
+var sd4Lq = f("POLICY_MIN_TLS_1_2_2019_07", &pUnit, nil, nil, kT, &ed4Lq)
+var sbXAp = f("POLICY_MIN_TLS_1_2_PFS_2023_10", &pUnit, nil, nil, kT, &ebXAp)
+var sNGNG = f("POLICY_MIN_TLS_1_2_RFC9151_FIPS_2024_08", &pUnit, nil, nil, kT, &eNGNG)
+var sdhec = f("POLICY_MIN_TLS_1_2_FIPS_PQ_2026_10", &pUnit, nil, nil, kT, &edhec)
+var svq28 = s(&ivq28, nil, nil, ki, &evq28)
+var si6qE = s(&ii6qE, nil, nil, ki, &ei6qE)
+var sPPfD = s(&iPPfD, &mPPfD, nil, kT, &ePPfD)
+var sKa1s = f("PrimaryReadTrafficPercent", &ii6qE, nil, nil, ki, &eKa1s)
+var sE8qi = f("CloneReadTrafficPercent", &ii6qE, nil, nil, ki, &eE8qi)
+var sJWFJ = s(&iJWFJ, &mJWFJ, nil, kT, &eJWFJ)
+var s582S = f("Current", &iPPfD, &mPPfD, nil, kT, &e582S)
+var sTNxi = f("Target", &iPPfD, &mPPfD, nil, kT, &eTNxi)
+var ssRZr = f("Status", &iwOnl, &mwOnl, nil, ke, &esRZr)
+var shKlc = s(&ihKlc, &mhKlc, nil, kT, &ehKlc)
+var sxNZY = f("Strategy", &i7ZoW, &m7ZoW, nil, ke, &exNZY)
+var sUHfW = f("CloneReadTrafficPercent", &ii6qE, nil, nil, ki, &eUHfW)
+var swOnl = s(&iwOnl, &mwOnl, nil, ke, &ewOnl)
+var sH5Xr = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eH5Xr)
+var sAi0M = f("COMPLETED", &pUnit, nil, nil, kT, &eAi0M)
+var sXtx4 = f("FAILED", &pUnit, nil, nil, kT, &eXtx4)
+var s7ZoW = s(&i7ZoW, &m7ZoW, nil, ke, &e7ZoW)
+var sg7Gm = f("SHIFT_READ_TRAFFIC_PERCENT", &pUnit, nil, nil, kT, &eg7Gm)
+var sWXyL = s(&iWXyL, nil, nil, ki, &eWXyL)
+var szBRg = s(&izBRg, nil, nil, kl, &ezBRg)
+var sxzYD = s(&ixzYD, nil, nil, kt, &exzYD)
+var sCdtr = s(&iCdtr, &mCdtr, nil, kT, &eCdtr)
+var sRd8z = f("UpgradeName", &iLsXo, nil, nil, ks, &eRd8z)
+var sh7rJ = f("StartTimestamp", &iH8dw, nil, nil, kt, &eh7rJ)
+var szjgx = f("UpgradeStatus", &ip0mc, &mp0mc, nil, ke, &ezjgx)
+var sso1q = f("StepsList", &iXeF9, &mXeF9, nil, kL, &eso1q)
+var sJSaI = s(&iJSaI, &mJSaI, nil, kL, &eJSaI)
+var s5qfo = f("member", &iCdtr, &mCdtr, nil, kT, &e5qfo)
+var sLsXo = s(&iLsXo, nil, nil, ks, &eLsXo)
+var sp0mc = s(&ip0mc, &mp0mc, nil, ke, &ep0mc)
+var s4dMr = f("IN_PROGRESS", &pUnit, nil, nil, kT, &e4dMr)
+var s7QnB = f("SUCCEEDED", &pUnit, nil, nil, kT, &e7QnB)
+var svTtl = f("SUCCEEDED_WITH_ISSUES", &pUnit, nil, nil, kT, &evTtl)
+var smNNS = f("FAILED", &pUnit, nil, nil, kT, &emNNS)
+var sO2wX = s(&iO2wX, &mO2wX, nil, ke, &eO2wX)
+var snQZK = f("PRE_UPGRADE_CHECK", &pUnit, nil, nil, kT, &enQZK)
+var sNG3p = f("SNAPSHOT", &pUnit, nil, nil, kT, &eNG3p)
+var sFTG8 = f("UPGRADE", &pUnit, nil, nil, kT, &eFTG8)
+var s9ssd = s(&i9ssd, &m9ssd, nil, kT, &e9ssd)
+var sJpZj = f("UpgradeStep", &iO2wX, &mO2wX, nil, ke, &eJpZj)
+var scSMm = f("UpgradeStepStatus", &ip0mc, &mp0mc, nil, ke, &ecSMm)
+var smnWo = f("Issues", &iWDZN, &mWDZN, nil, kL, &emnWo)
+var snLAr = f("ProgressPercent", &iy7ad, nil, nil, kx, &enLAr)
+var sXeF9 = s(&iXeF9, &mXeF9, nil, kL, &eXeF9)
+var sUnnD = f("member", &i9ssd, &m9ssd, nil, kT, &eUnnD)
+var s5J5D = s(&i5J5D, &m5J5D, nil, kT, &e5J5D)
+var sVaWG = f("Options", &i9MA8, &m9MA8, nil, ke, &eVaWG)
+var s8YbW = f("Status", &iYQ2c, &mYQ2c, nil, kT, &e8YbW)
+var sDHqJ = s(&iDHqJ, nil, &t120, ks, &eDHqJ)
+var s08sP = s(&i08sP, nil, nil, ks, &e08sP)
+var sOfYK = s(&iOfYK, &mOfYK, &t118, kT, &eOfYK)
+var sCVAt = f("message", &iuPT3, nil, nil, ks, &eCVAt)
+var sXd9u = s(&iXd9u, &mXd9u, nil, kT, &eXd9u)
+var sBeKe = f("Code", &iLdlk, nil, nil, ks, &eBeKe)
+var sUEXQ = f("Message", &iLdlk, nil, nil, ks, &eUEXQ)
+var svXI1 = f("Severity", &iRZ7i, &mRZ7i, nil, ke, &evXI1)
+var sOd2V = s(&iOd2V, &mOd2V, nil, kL, &eOd2V)
+var swixA = f("member", &iXd9u, &mXd9u, nil, kT, &ewixA)
+var sRZ7i = s(&iRZ7i, &mRZ7i, nil, ke, &eRZ7i)
+var sYK3g = f("CRITICAL", &pUnit, nil, nil, kT, &eYK3g)
+var sytC0 = f("WARNING", &pUnit, nil, nil, kT, &eytC0)
+var s1sgq = s(&i1sgq, &m1sgq, nil, kL, &e1sgq)
+var sG6dd = f("member", &i5PaG, nil, nil, ks, &eG6dd)
+var spoml = s(&ipoml, &mpoml, nil, kL, &epoml)
+var sXki9 = f("member", &iAXAy, nil, nil, ks, &eXki9)
+var sxzji = s(&ixzji, &mxzji, nil, kT, &exzji)
+var sn5HG = f("Options", &iAXAy, nil, nil, ks, &en5HG)
+var sQkSp = f("Status", &iYQ2c, &mYQ2c, nil, kT, &eQkSp)
+var sAXAy = s(&iAXAy, nil, nil, ks, &eAXAy)
+var slIpj = s(&ilIpj, nil, nil, ks, &elIpj)
+var sTMdS = s(&iTMdS, &mTMdS, nil, ke, &eTMdS)
+var sEai5 = f("standard", &pUnit, nil, nil, kT, &eEai5)
+var sS6Xg = f("gp2", &pUnit, nil, nil, kT, &eS6Xg)
+var sVu1C = f("io1", &pUnit, nil, nil, kT, &eVu1C)
+var s9eNl = f("gp3", &pUnit, nil, nil, kT, &e9eNl)
+var st0eR = s(&it0eR, &mt0eR, nil, kT, &et0eR)
+var sMuum = f("VPCId", &iLdlk, nil, nil, ks, &eMuum)
+var sO0EQ = f("SubnetIds", &i8AwC, &m8AwC, nil, kL, &eO0EQ)
+var spjDF = f("AvailabilityZones", &i8AwC, &m8AwC, nil, kL, &epjDF)
+var sT5Dq = f("SecurityGroupIds", &i8AwC, &m8AwC, nil, kL, &eT5Dq)
+var sPDtO = f("EgressEnabled", &iQ92R, nil, nil, kz, &ePDtO)
+var sga11 = s(&iga11, &mga11, nil, kT, &ega11)
+var saHJi = f("Options", &it0eR, &mt0eR, nil, kT, &eaHJi)
+var sBZyA = f("Status", &iYQ2c, &mYQ2c, nil, kT, &eBZyA)
+var srFqE = s(&irFqE, &mrFqE, nil, kT, &erFqE)
+var soRYl = f("VpcEndpointId", &iFV0Q, nil, nil, ks, &eoRYl)
+var sqnNP = f("VpcEndpointOwner", &iYXbp, nil, nil, ks, &eqnNP)
+var sJlOG = f("DomainArn", &i6NtM, nil, nil, ks, &eJlOG)
+var sEOkO = f("VpcOptions", &it0eR, &mt0eR, nil, kT, &eEOkO)
+var sbqo7 = f("Status", &iPF2U, &mPF2U, nil, ke, &ebqo7)
+var s7r5G = f("Endpoint", &ifruU, nil, nil, ks, &e7r5G)
+var stcKD = s(&itcKD, &mtcKD, nil, kT, &etcKD)
+var sGM4K = f("VpcEndpointId", &iFV0Q, nil, nil, ks, &eGM4K)
+var s6nl2 = f("ErrorCode", &iyh27, &myh27, nil, ke, &e6nl2)
+var sC6pw = f("ErrorMessage", &iLdlk, nil, nil, ks, &eC6pw)
+var syh27 = s(&iyh27, &myh27, nil, ke, &eyh27)
+var sVH5T = f("ENDPOINT_NOT_FOUND", &pUnit, nil, nil, kT, &eVH5T)
+var sdzAy = f("SERVER_ERROR", &pUnit, nil, nil, kT, &edzAy)
+var sJJzp = s(&iJJzp, &mJJzp, nil, kL, &eJJzp)
+var sGaRK = f("member", &itcKD, &mtcKD, nil, kT, &eGaRK)
+var sFV0Q = s(&iFV0Q, nil, nil, ks, &eFV0Q)
+var sZcUT = s(&iZcUT, &mZcUT, nil, kL, &eZcUT)
+var sTbob = f("member", &iFV0Q, nil, nil, ks, &eTbob)
+var sa0D6 = s(&ia0D6, &ma0D6, nil, kL, &ea0D6)
+var sqBce = f("member", &irFqE, &mrFqE, nil, kT, &eqBce)
+var sPF2U = s(&iPF2U, &mPF2U, nil, ke, &ePF2U)
+var skCHE = f("CREATING", &pUnit, nil, nil, kT, &ekCHE)
+var skmRt = f("CREATE_FAILED", &pUnit, nil, nil, kT, &ekmRt)
+var sHX6c = f("ACTIVE", &pUnit, nil, nil, kT, &eHX6c)
+var syN26 = f("UPDATING", &pUnit, nil, nil, kT, &eyN26)
+var sdWaT = f("UPDATE_FAILED", &pUnit, nil, nil, kT, &edWaT)
+var sKZav = f("DELETING", &pUnit, nil, nil, kT, &eKZav)
+var snbfC = f("DELETE_FAILED", &pUnit, nil, nil, kT, &enbfC)
+var sMpG1 = s(&iMpG1, &mMpG1, nil, kT, &eMpG1)
+var sDvYw = f("VpcEndpointId", &iFV0Q, nil, nil, ks, &eDvYw)
+var sPYeu = f("VpcEndpointOwner", &iLdlk, nil, nil, ks, &ePYeu)
+var sfiSM = f("DomainArn", &i6NtM, nil, nil, ks, &efiSM)
+var sHDK0 = f("Status", &iPF2U, &mPF2U, nil, ke, &eHDK0)
+var sZVhU = s(&iZVhU, &mZVhU, nil, kL, &eZVhU)
+var sLEDT = f("member", &iMpG1, &mMpG1, nil, kT, &eLEDT)
+var sXSHb = s(&iXSHb, &mXSHb, nil, kT, &eXSHb)
+var sDfRl = f("SubnetIds", &i8AwC, &m8AwC, nil, kL, &eDfRl)
+var saEWE = f("SecurityGroupIds", &i8AwC, &m8AwC, nil, kL, &eaEWE)
+var slFdH = f("EgressEnabled", &iQ92R, nil, nil, kz, &elFdH)
+var sjmxA = s(&ijmxA, &mjmxA, nil, kT, &ejmxA)
+var s6SpV = f("Hours", &iAflM, nil, nil, kl, &e6SpV)
+var skjSq = f("Minutes", &ioVlc, nil, nil, kl, &ekjSq)
+var sctWq = s(&ictWq, &mctWq, nil, kT, &ectWq)
+var s6Z5K = f("name", &iLdlk, nil, nil, ks, &e6Z5K)
+var sSvRj = f("workspaceType", &iLdlk, nil, nil, ks, &eSvRj)
+var sZQPB = s(&iZQPB, &mZQPB, nil, kT, &eZQPB)
+var sDij0 = f("AvailabilityZoneCount", &ipZMC, nil, nil, ki, &eDij0)
+var scxmC = s(&icxmC, &mcxmC, nil, ke, &ecxmC)
+var scUJv = f("Active", &pUnit, nil, nil, kT, &ecUJv)
+var sOcLp = f("StandBy", &pUnit, nil, nil, kT, &eOcLp)
+var sh2ht = f("NotAvailable", &pUnit, nil, nil, kT, &eh2ht)
+var suu0t = s(&iuu0t, &muu0t, nil, kT, &euu0t)
+var sGbkj = f("ConnectionId", &iNIDC, nil, &t125, ks, &eGbkj)
+var suc3N = s(&iuc3N, &muc3N, nil, kT, &euc3N)
+var stTdl = f("Connection", &iGHX5, &mGHX5, nil, kT, &etTdl)
+var sZlc2 = s(&iZlc2, &mZlc2, nil, kT, &eZlc2)
+var sDfT2 = f("DomainName", &ivlIr, nil, &t125, ks, &eDfT2)
+var siGJr = f("Name", &iQuNw, nil, nil, ks, &eiGJr)
+var s0000 = f("DataSourceType", &i1nGy, &m1nGy, nil, kU, &e0000)
+var sf6EN = f("Description", &i3HPs, nil, nil, ks, &ef6EN)
+var sLkLY = s(&iLkLY, &mLkLY, nil, kT, &eLkLY)
+var siU39 = f("Message", &iLdlk, nil, nil, ks, &eiU39)
+var suQ1z = s(&iuQ1z, &muQ1z, nil, kT, &euQ1z)
+var sk14d = f("DataSourceName", &ikx1J, nil, nil, ks, &ek14d)
+var sYrmA = f("DataSourceType", &iKhof, &mKhof, nil, kU, &eYrmA)
+var slDyk = f("Description", &iIwIi, nil, nil, ks, &elDyk)
+var sTnW8 = f("OpenSearchArns", &itVCA, &mtVCA, nil, kL, &eTnW8)
+var sK4ZQ = f("DataSourceAccessPolicy", &iYAeA, nil, nil, ks, &eK4ZQ)
+var sbcAd = f("TagList", &ivT8A, &mvT8A, nil, kL, &ebcAd)
+var sUYfp = s(&iUYfp, &mUYfp, nil, kT, &eUYfp)
+var sE0hv = f("DataSourceArn", &iLdlk, nil, nil, ks, &eE0hv)
+var sYDa6 = s(&iYDa6, &mYDa6, nil, kT, &eYDa6)
+var sFI5e = f("DomainName", &ivlIr, nil, &t125, ks, &eFI5e)
+var ssXC8 = f("PeerDomainArn", &i6NtM, nil, nil, ks, &esXC8)
+var sLjsE = f("DryRun", &iQ92R, nil, nil, kz, &eLjsE)
+var suiIp = s(&iuiIp, &muiIp, nil, kT, &euiIp)
+var sqQ4n = f("DomainArn", &i6NtM, nil, nil, ks, &eqQ4n)
+var szrVG = f("Status", &inHC0, &mnHC0, nil, ke, &ezrVG)
+var sWLDu = s(&iWLDu, &mWLDu, nil, kT, &eWLDu)
+var s813X = f("ARN", &iv8pW, nil, nil, ks, &e813X)
+var seqFf = f("TagList", &ivT8A, &mvT8A, nil, kL, &eeqFf)
+var sDwxn = s(&iDwxn, &mDwxn, nil, kT, &eDwxn)
+var sWAEv = f("PackageID", &iERfe, nil, &t125, ks, &eWAEv)
+var sCFah = f("DomainName", &ivlIr, nil, &t125, ks, &eCFah)
+var spzdr = f("PrerequisitePackageIDList", &icGns, &mcGns, nil, kL, &epzdr)
+var scplO = f("AssociationConfiguration", &iqAyG, &mqAyG, nil, kT, &ecplO)
+var see1o = s(&iee1o, &mee1o, nil, kT, &eee1o)
+var stniK = f("DomainPackageDetails", &iK6C3, &mK6C3, nil, kT, &etniK)
+var s6NwP = s(&i6NwP, &m6NwP, nil, kT, &e6NwP)
+var sogIz = f("PackageList", &i8iHf, &m8iHf, nil, kL, &eogIz)
+var sTowy = f("DomainName", &ivlIr, nil, nil, ks, &eTowy)
+var sMNf5 = s(&iMNf5, &mMNf5, nil, kT, &eMNf5)
+var siDDN = f("DomainPackageDetailsList", &iPoMG, &mPoMG, nil, kL, &eiDDN)
+var sCmWA = s(&iCmWA, &mCmWA, nil, kT, &eCmWA)
+var s0BBm = f("id", &itlYD, nil, &t125, ks, &e0BBm)
+var sNr1o = f("dataSourceArn", &iv8pW, nil, nil, ks, &eNr1o)
+var sxF08 = f("workspaceId", &iLdlk, nil, nil, ks, &exF08)
+var sFjDG = f("workspaceConfiguration", &ictWq, &mctWq, nil, kT, &eFjDG)
+var sallZ = f("clientToken", &iMQq9, nil, nil, ks, &eallZ)
+var sr5Tu = s(&ir5Tu, &mr5Tu, nil, kT, &er5Tu)
+var s05tS = f("attachmentId", &iLdlk, nil, nil, ks, &e05tS)
+var sYW0i = f("id", &itlYD, nil, nil, ks, &eYW0i)
+var suUax = f("arn", &iv8pW, nil, nil, ks, &euUax)
+var szsyn = f("dataSourceArn", &iv8pW, nil, nil, ks, &ezsyn)
+var sjTHV = f("status", &iygKN, &mygKN, nil, ke, &ejTHV)
+var sKwM2 = s(&iKwM2, &mKwM2, nil, kT, &eKwM2)
+var skMs9 = f("DomainName", &ivlIr, nil, &t125, ks, &ekMs9)
+var s9MmY = f("Account", &iYXbp, nil, nil, ks, &e9MmY)
+var swFlY = f("Service", &ii1Om, &mi1Om, nil, ke, &ewFlY)
+var sPfee = f("ServiceOptions", &iO8k2, &mO8k2, nil, kT, &ePfee)
+var saTam = s(&iaTam, &maTam, nil, kT, &eaTam)
+var sYuqB = f("AuthorizedPrincipal", &iGz2N, &mGz2N, nil, kT, &eYuqB)
+var sZmpu = s(&iZmpu, &mZmpu, nil, kT, &eZmpu)
+var sqQ7j = f("DomainName", &ivlIr, nil, &t125, ks, &eqQ7j)
+var sPBy7 = f("DryRun", &ir4yL, nil, nil, kz, &ePBy7)
+var so4ur = s(&io4ur, &mo4ur, nil, kT, &eo4ur)
+var sGR5z = f("CancelledChangeIds", &icsjt, &mcsjt, nil, kL, &eGR5z)
+var srOkc = f("CancelledChangeProperties", &iltST, &mltST, nil, kL, &erOkc)
+var skJtJ = f("DryRun", &ir4yL, nil, nil, kz, &ekJtJ)
+var sfLaj = s(&ifLaj, &mfLaj, nil, kT, &efLaj)
+var sHczC = f("DomainName", &ivlIr, nil, &t125, ks, &eHczC)
+var ssZsi = f("IngestionJobId", &iuf87, nil, &t125, ks, &esZsi)
+var sjCwr = s(&ijCwr, &mjCwr, nil, kT, &ejCwr)
+var sM3K6 = f("IngestionJobId", &iuf87, nil, nil, ks, &eM3K6)
+var sfAb6 = f("DomainName", &ivlIr, nil, nil, ks, &efAb6)
+var sYdZu = f("IngestionJobName", &iQmtv, nil, nil, ks, &eYdZu)
+var se1OS = f("Status", &iwYgG, &mwYgG, nil, ke, &ee1OS)
+var sjnGG = s(&ijnGG, &mjnGG, nil, kT, &ejnGG)
+var s5W9O = f("DomainName", &ivlIr, nil, nil, ks, &e5W9O)
+var swCiA = s(&iwCiA, &mwCiA, nil, kT, &ewCiA)
+var sBnOr = f("ServiceSoftwareOptions", &iGvMu, &mGvMu, nil, kT, &eBnOr)
+var spacn = s(&ipacn, &mpacn, nil, kT, &epacn)
+var s7xbM = f("SourceDomainArn", &i6NtM, nil, nil, ks, &e7xbM)
+var slVX3 = f("TargetDomainArn", &i6NtM, nil, nil, ks, &elVX3)
+var szQnx = f("Categories", &isecV, &msecV, nil, kL, &ezQnx)
+var sMuIy = s(&iMuIy, &mMuIy, nil, kT, &eMuIy)
+var sWb51 = f("SourceDomainArn", &i6NtM, nil, nil, ks, &eWb51)
+var sdLz7 = f("TargetDomainArn", &i6NtM, nil, nil, ks, &edLz7)
+var sb7Ii = f("Categories", &ig4mp, &mg4mp, nil, kM, &eb7Ii)
+var sxtqj = s(&ixtqj, &mxtqj, nil, kT, &extqj)
+var sshiD = f("clientToken", &iMQq9, nil, nil, ks, &eshiD)
+var sWN0f = f("name", &ivCPf, nil, nil, ks, &eWN0f)
+var sxxAw = f("dataSources", &iqqth, &mqqth, nil, kL, &exxAw)
+var sz7f9 = f("iamIdentityCenterOptions", &i0RnS, &m0RnS, nil, kT, &ez7f9)
+var sqR67 = f("appConfigs", &iPOvK, &mPOvK, nil, kL, &eqR67)
+var sxuYF = f("tagList", &ivT8A, &mvT8A, nil, kL, &exuYF)
+var stNyw = f("kmsKeyArn", &iNyb9, nil, nil, ks, &etNyw)
+var sRjpK = s(&iRjpK, &mRjpK, nil, kT, &eRjpK)
+var sj2Bv = f("id", &itlYD, nil, nil, ks, &ej2Bv)
+var soF1S = f("name", &ivCPf, nil, nil, ks, &eoF1S)
+var sFE1g = f("arn", &iv8pW, nil, nil, ks, &eFE1g)
+var sw6I3 = f("dataSources", &iqqth, &mqqth, nil, kL, &ew6I3)
+var svBNX = f("iamIdentityCenterOptions", &iJbjj, &mJbjj, nil, kT, &evBNX)
+var s45yQ = f("appConfigs", &iPOvK, &mPOvK, nil, kL, &e45yQ)
+var syauC = f("tagList", &ivT8A, &mvT8A, nil, kL, &eyauC)
+var scecQ = f("createdAt", &inIVj, nil, nil, kt, &ececQ)
+var sw3f5 = f("kmsKeyArn", &iNyb9, nil, nil, ks, &ew3f5)
+var s1D69 = s(&i1D69, &m1D69, nil, kT, &e1D69)
+var shox2 = f("DomainName", &ivlIr, nil, nil, ks, &ehox2)
+var shDYg = f("EngineVersion", &iAXAy, nil, nil, ks, &ehDYg)
+var sVTzX = f("ClusterConfig", &imHnQ, &mmHnQ, nil, kT, &eVTzX)
+var sY1nP = f("EBSOptions", &iUsiW, &mUsiW, nil, kT, &eY1nP)
+var syNvC = f("AccessPolicies", &iYAeA, nil, nil, ks, &eyNvC)
+var sjUs1 = f("IPAddressType", &iBWs9, &mBWs9, nil, ke, &ejUs1)
+var sBQgM = f("SnapshotOptions", &igsqU, &mgsqU, nil, kT, &eBQgM)
+var sjZ9H = f("VPCOptions", &iXSHb, &mXSHb, nil, kT, &ejZ9H)
+var s53nB = f("CognitoOptions", &iqNf5, &mqNf5, nil, kT, &e53nB)
+var s4GM9 = f("EncryptionAtRestOptions", &iOSaK, &mOSaK, nil, kT, &e4GM9)
+var sfmsq = f("NodeToNodeEncryptionOptions", &iXIbC, &mXIbC, nil, kT, &efmsq)
+var sHrXz = f("AdvancedOptions", &i6lIv, &m6lIv, nil, kM, &eHrXz)
+var sFBbG = f("LogPublishingOptions", &iUNlZ, &mUNlZ, nil, kM, &eFBbG)
+var sS0Pj = f("CatalogOptions", &iXT7b, &mXT7b, nil, kT, &eS0Pj)
+var sPLdS = f("DomainEndpointOptions", &imX54, &mmX54, nil, kT, &ePLdS)
+var sIrnD = f("AdvancedSecurityOptions", &imT5O, &mmT5O, nil, kT, &eIrnD)
+var snC2U = f("IdentityCenterOptions", &i4y5o, &m4y5o, nil, kT, &enC2U)
+var sCiSm = f("TagList", &ivT8A, &mvT8A, nil, kL, &eCiSm)
+var sZZ7Y = f("AutoTuneOptions", &iT8xo, &mT8xo, nil, kT, &eZZ7Y)
+var swJsU = f("OffPeakWindowOptions", &iF84A, &mF84A, nil, kT, &ewJsU)
+var sUDMR = f("SoftwareUpdateOptions", &iq9mi, &mq9mi, nil, kT, &eUDMR)
+var sRfMm = f("AIMLOptions", &iRzW5, &mRzW5, nil, kT, &eRfMm)
+var sSjER = f("DeploymentStrategyOptions", &iI5AL, &mI5AL, nil, kT, &eSjER)
+var szPPb = f("AutomatedSnapshotPauseOptions", &itkjJ, &mtkjJ, nil, kT, &ezPPb)
+var sFjoD = f("UseCase", &i9MA8, &m9MA8, nil, ke, &eFjoD)
+var sLq4b = f("EngineMode", &iALnw, &mALnw, nil, ke, &eLq4b)
+var sxWSa = s(&ixWSa, &mxWSa, nil, kT, &exWSa)
+var s2CZj = f("DomainStatus", &i1DPe, &m1DPe, nil, kT, &e2CZj)
+var stwiM = s(&itwiM, &mtwiM, nil, kT, &etwiM)
+var sF3w1 = f("DomainName", &ivlIr, nil, &t125, ks, &eF3w1)
+var sDR6B = f("IndexName", &iv9iN, nil, nil, ks, &eDR6B)
+var srHA6 = f("IndexSchema", &i2LEP, nil, nil, kd, &erHA6)
+var sePCL = s(&iePCL, &mePCL, nil, kT, &eePCL)
+var s0Vbb = f("Status", &i3VvC, &m3VvC, nil, ke, &e0Vbb)
+var sL60C = s(&iL60C, &mL60C, nil, kT, &eL60C)
+var s8UPr = f("DomainName", &ivlIr, nil, &t125, ks, &e8UPr)
+var syjgq = f("IngestionJobName", &iQmtv, nil, nil, ks, &eyjgq)
+var s6IEj = f("IndexName", &id6ng, nil, nil, ks, &e6IEj)
+var sDl8R = f("FailureIndexName", &id6ng, nil, nil, ks, &eDl8R)
+var sqpQl = f("Source", &iyvwi, &myvwi, nil, kT, &eqpQl)
+var shVKH = f("TagList", &ivT8A, &mvT8A, nil, kL, &ehVKH)
+var sKlh4 = s(&iKlh4, &mKlh4, nil, kT, &eKlh4)
+var sUfnX = f("IngestionJobDetail", &itmjA, &mtmjA, nil, kT, &eUfnX)
+var sNwyG = s(&iNwyG, &mNwyG, nil, kT, &eNwyG)
+var sNvhG = f("DomainName", &ivlIr, nil, &t125, ks, &eNvhG)
+var spixP = f("IngestionStreamName", &izgtR, nil, nil, ks, &epixP)
+var sr8Pg = f("IndexName", &id6ng, nil, nil, ks, &er8Pg)
+var snMqp = f("FailureIndexName", &id6ng, nil, nil, ks, &enMqp)
+var sQYhh = f("Source", &iNuJB, &mNuJB, nil, kT, &eQYhh)
+var sTiPu = f("RoleArn", &i3fjh, nil, nil, ks, &eTiPu)
+var sYfDv = f("TagList", &ivT8A, &mvT8A, nil, kL, &eYfDv)
+var s8Bnr = s(&i8Bnr, &m8Bnr, nil, kT, &e8Bnr)
+var soXGx = f("IngestionStreamDetail", &iBvsg, &mBvsg, nil, kT, &eoXGx)
+var sJF0e = s(&iJF0e, &mJF0e, nil, kT, &eJF0e)
+var slZoW = f("LocalDomainInfo", &iaqEb, &maqEb, nil, kT, &elZoW)
+var scy9p = f("RemoteDomainInfo", &iaqEb, &maqEb, nil, kT, &ecy9p)
+var s43Ol = f("ConnectionAlias", &iwRdR, nil, nil, ks, &e43Ol)
+var sFsPv = f("ConnectionMode", &ijwQK, &mjwQK, nil, ke, &eFsPv)
+var sRDyo = f("ConnectionProperties", &iLmdM, &mLmdM, nil, kT, &eRDyo)
+var spD0n = s(&ipD0n, &mpD0n, nil, kT, &epD0n)
+var sVUUL = f("LocalDomainInfo", &iaqEb, &maqEb, nil, kT, &eVUUL)
+var sBIJY = f("RemoteDomainInfo", &iaqEb, &maqEb, nil, kT, &eBIJY)
+var sJywL = f("ConnectionAlias", &iwRdR, nil, nil, ks, &eJywL)
+var sMOcV = f("ConnectionStatus", &iCa9V, &mCa9V, nil, kT, &eMOcV)
+var sKoql = f("ConnectionId", &iNIDC, nil, nil, ks, &eKoql)
+var s0WKj = f("ConnectionMode", &ijwQK, &mjwQK, nil, ke, &e0WKj)
+var sqimg = f("ConnectionProperties", &iLmdM, &mLmdM, nil, kT, &eqimg)
+var sw7Rh = s(&iw7Rh, &mw7Rh, nil, kT, &ew7Rh)
+var sVElj = f("PackageName", &ijV4I, nil, nil, ks, &eVElj)
+var szApL = f("PackageType", &i8lNG, &m8lNG, nil, ke, &ezApL)
+var sDFq7 = f("PackageDescription", &iGIjz, nil, nil, ks, &eDFq7)
+var sxXbi = f("PackageSource", &iznrp, &mznrp, nil, kT, &exXbi)
+var sjFmr = f("PackageConfiguration", &iW4HS, &mW4HS, nil, kT, &ejFmr)
+var sUMOl = f("EngineVersion", &i5lJn, nil, nil, ks, &eUMOl)
+var sZiti = f("PackageVendingOptions", &ibkWj, &mbkWj, nil, kT, &eZiti)
+var sJ1KS = f("PackageEncryptionOptions", &iLAif, &mLAif, nil, kT, &eJ1KS)
+var sm4Wg = s(&im4Wg, &mm4Wg, nil, kT, &em4Wg)
+var sqxFv = f("PackageDetails", &iz0Wh, &mz0Wh, nil, kT, &eqxFv)
+var sdFjv = s(&idFjv, &mdFjv, nil, kT, &edFjv)
+var srsUI = f("DomainArn", &i6NtM, nil, nil, ks, &ersUI)
+var siZOW = f("VpcOptions", &iXSHb, &mXSHb, nil, kT, &eiZOW)
+var sgT62 = f("ClientToken", &iMQq9, nil, nil, ks, &egT62)
+var s0mp6 = s(&i0mp6, &m0mp6, nil, kT, &e0mp6)
+var sVU0i = f("VpcEndpoint", &irFqE, &mrFqE, nil, kT, &eVU0i)
+var sU60K = s(&iU60K, &mU60K, nil, kT, &eU60K)
+var s1tCi = f("id", &itlYD, nil, &t125, ks, &e1tCi)
+var shn6N = s(&ihn6N, nil, nil, kT, &ehn6N)
+var sqCrS = s(&iqCrS, &mqCrS, nil, kT, &eqCrS)
+var sOMDK = f("DomainName", &ivlIr, nil, &t125, ks, &eOMDK)
+var sZGvZ = f("Name", &iQuNw, nil, &t125, ks, &eZGvZ)
+var sz46x = s(&iz46x, &mz46x, nil, kT, &ez46x)
+var sL6XY = f("Message", &iLdlk, nil, nil, ks, &eL6XY)
+var sPtk8 = s(&iPtk8, &mPtk8, nil, kT, &ePtk8)
+var sr8xU = f("DataSourceName", &ikx1J, nil, &t125, ks, &er8xU)
+var skbba = s(&ikbba, &mkbba, nil, kT, &ekbba)
+var sZol1 = f("DomainName", &ivlIr, nil, &t125, ks, &eZol1)
+var sM4bT = s(&iM4bT, &mM4bT, nil, kT, &eM4bT)
+var sZTGv = f("DomainStatus", &i1DPe, &m1DPe, nil, kT, &eZTGv)
+var s9kMa = s(&i9kMa, &m9kMa, nil, kT, &e9kMa)
+var su6fZ = f("ConnectionId", &iNIDC, nil, &t125, ks, &eu6fZ)
+var sa3hN = s(&ia3hN, &ma3hN, nil, kT, &ea3hN)
+var sxEiq = f("Connection", &iGHX5, &mGHX5, nil, kT, &exEiq)
+var s2mF4 = s(&i2mF4, &m2mF4, nil, kT, &e2mF4)
+var sa3ZM = f("DomainName", &ivlIr, nil, &t125, ks, &ea3ZM)
+var sdcNh = f("IndexName", &iv9iN, nil, &t125, ks, &edcNh)
+var sgbjW = s(&igbjW, &mgbjW, nil, kT, &egbjW)
+var sdxbt = f("Status", &i3VvC, &m3VvC, nil, ke, &edxbt)
+var sx2dR = s(&ix2dR, &mx2dR, nil, kT, &ex2dR)
+var sOSXy = f("DomainName", &ivlIr, nil, &t125, ks, &eOSXy)
+var shUWE = f("IngestionStreamId", &iF3yc, nil, &t125, ks, &ehUWE)
+var sXiUE = s(&iXiUE, &mXiUE, nil, kT, &eXiUE)
+var s1Wah = f("IngestionStreamId", &iF3yc, nil, nil, ks, &e1Wah)
+var sibFL = f("DomainName", &ivlIr, nil, nil, ks, &eibFL)
+var sjYfp = f("IngestionStreamName", &izgtR, nil, nil, ks, &ejYfp)
+var s12tF = f("Status", &iDdn5, &mDdn5, nil, ke, &e12tF)
+var sQr9W = s(&iQr9W, &mQr9W, nil, kT, &eQr9W)
+var sXR8y = f("ConnectionId", &iNIDC, nil, &t125, ks, &eXR8y)
+var sDMr6 = s(&iDMr6, &mDMr6, nil, kT, &eDMr6)
+var sXTDC = f("Connection", &iR4Yp, &mR4Yp, nil, kT, &eXTDC)
+var sE69o = s(&iE69o, &mE69o, nil, kT, &eE69o)
+var swwVt = f("PackageID", &iERfe, nil, &t125, ks, &ewwVt)
+var sF8fl = s(&iF8fl, &mF8fl, nil, kT, &eF8fl)
+var s9oB6 = f("PackageDetails", &iz0Wh, &mz0Wh, nil, kT, &e9oB6)
+var sjKeF = s(&ijKeF, &mjKeF, nil, kT, &ejKeF)
+var smKnX = f("VpcEndpointId", &iFV0Q, nil, &t125, ks, &emKnX)
+var sOKtQ = s(&iOKtQ, &mOKtQ, nil, kT, &eOKtQ)
+var sQ3aQ = f("VpcEndpointSummary", &iMpG1, &mMpG1, nil, kT, &eQ3aQ)
+var supnx = s(&iupnx, &mupnx, nil, kT, &eupnx)
+var sooZq = f("applicationId", &iDU8A, nil, &t125, ks, &eooZq)
+var s04YE = f("capabilityName", &iVBIA, nil, &t125, ks, &e04YE)
+var sK0su = s(&iK0su, &mK0su, nil, kT, &eK0su)
+var sxxtP = f("status", &i4D0A, &m4D0A, nil, ke, &exxtP)
+var szdGj = s(&izdGj, &mzdGj, nil, kT, &ezdGj)
+var sFWC9 = f("id", &itlYD, nil, &t125, ks, &eFWC9)
+var s7q1b = f("dataSourceArn", &iv8pW, nil, nil, ks, &e7q1b)
+var seqKe = s(&ieqKe, &meqKe, nil, kT, &eeqKe)
+var swA5h = f("attachmentId", &iLdlk, nil, nil, ks, &ewA5h)
+var slzLy = f("id", &itlYD, nil, nil, ks, &elzLy)
+var s02zp = f("arn", &iv8pW, nil, nil, ks, &e02zp)
+var srBTn = f("dataSourceArn", &iv8pW, nil, nil, ks, &erBTn)
+var sR3zn = f("status", &iygKN, &mygKN, nil, ke, &eR3zn)
+var s6Q19 = s(&i6Q19, &m6Q19, nil, kT, &e6Q19)
+var sDMBM = f("DomainName", &ivlIr, nil, &t125, ks, &eDMBM)
+var sWTWf = f("MaxResults", &iXYwW, nil, &t126, ki, &eWTWf)
+var sRKLN = f("NextToken", &iEW8R, nil, &t127, ks, &eRKLN)
+var sSw7K = s(&iSw7K, &mSw7K, nil, kT, &eSw7K)
+var sqE2Q = f("AutoTunes", &ivwL6, &mvwL6, nil, kL, &eqE2Q)
+var sETh9 = f("NextToken", &iEW8R, nil, nil, ks, &eETh9)
+var sqYWq = s(&iqYWq, &mqYWq, nil, kT, &eqYWq)
+var si92d = f("DomainName", &ivlIr, nil, &t125, ks, &ei92d)
+var s09iK = f("ChangeId", &iP1wE, nil, &t128, ks, &e09iK)
+var sP2Aa = s(&iP2Aa, &mP2Aa, nil, kT, &eP2Aa)
+var sdZA0 = f("ChangeProgressStatus", &iMGH5, &mMGH5, nil, kT, &edZA0)
+var sf7cI = s(&if7cI, &mf7cI, nil, kT, &ef7cI)
+var swU4v = f("DomainName", &ivlIr, nil, &t125, ks, &ewU4v)
+var scTAF = s(&icTAF, &mcTAF, nil, kT, &ecTAF)
+var sIRiO = f("DomainConfig", &ip1wP, &mp1wP, nil, kT, &eIRiO)
+var sWmde = s(&iWmde, &mWmde, nil, kT, &eWmde)
+var sVLUk = f("DomainName", &ivlIr, nil, &t125, ks, &eVLUk)
+var s2IAk = s(&i2IAk, &m2IAk, nil, kT, &e2IAk)
+var sXocL = f("DomainState", &ibxRH, &mbxRH, nil, ke, &eXocL)
+var sRYQV = f("AvailabilityZoneCount", &i0pMO, nil, nil, ks, &eRYQV)
+var s7D98 = f("ActiveAvailabilityZoneCount", &i0pMO, nil, nil, ks, &e7D98)
+var sGkK7 = f("StandByAvailabilityZoneCount", &i0pMO, nil, nil, ks, &eGkK7)
+var sc9Vf = f("DataNodeCount", &iH4t4, nil, nil, ks, &ec9Vf)
+var sPceV = f("DedicatedMaster", &iQ92R, nil, nil, kz, &ePceV)
+var shhrg = f("MasterEligibleNodeCount", &iH4t4, nil, nil, ks, &ehhrg)
+var sj0iY = f("WarmNodeCount", &iH4t4, nil, nil, ks, &ej0iY)
+var skGks = f("MasterNode", &inrDq, &mnrDq, nil, ke, &ekGks)
+var sU4RX = f("ClusterHealth", &iaO9P, &maO9P, nil, ke, &eU4RX)
+var slg5T = f("TotalShards", &i6FGt, nil, nil, ks, &elg5T)
+var sCORg = f("TotalUnAssignedShards", &i6FGt, nil, nil, ks, &eCORg)
+var sZs86 = f("EnvironmentInformation", &izOkL, &mzOkL, nil, kL, &eZs86)
+var sAFsI = s(&iAFsI, &mAFsI, nil, kT, &eAFsI)
+var sTzWG = f("DomainName", &ivlIr, nil, &t125, ks, &eTzWG)
+var srdPC = s(&irdPC, &mrdPC, nil, kT, &erdPC)
+var sw2eF = f("DomainName", &ivlIr, nil, &t125, ks, &ew2eF)
+var siu3O = s(&iiu3O, &miu3O, nil, kT, &eiu3O)
+var sdwFb = f("DomainNodesStatusList", &iYvHE, &mYvHE, nil, kL, &edwFb)
+var sTXYx = s(&iTXYx, &mTXYx, nil, kT, &eTXYx)
+var sazLc = f("DomainStatus", &i1DPe, &m1DPe, nil, kT, &eazLc)
+var saHhT = s(&iaHhT, &maHhT, nil, kT, &eaHhT)
+var sdGVE = f("DomainName", &ivlIr, nil, &t125, ks, &edGVE)
+var sQ6xW = s(&iQ6xW, &mQ6xW, nil, kT, &eQ6xW)
+var shW7w = f("DomainArn", &i6NtM, nil, nil, ks, &ehW7w)
+var sucOL = f("Role", &ia60s, &ma60s, nil, ke, &eucOL)
+var sPDbY = f("Peers", &iuJ18, &muJ18, nil, kL, &ePDbY)
+var sVQKl = s(&iVQKl, &mVQKl, nil, kT, &eVQKl)
+var sfMI0 = f("DomainNames", &i8MSJ, &m8MSJ, nil, kL, &efMI0)
+var symjT = s(&iymjT, &mymjT, nil, kT, &eymjT)
+var syKCp = f("DomainStatusList", &irTN4, &mrTN4, nil, kL, &eyKCp)
+var s1w8m = s(&i1w8m, &m1w8m, nil, kT, &e1w8m)
+var sNb5E = f("DomainName", &ivlIr, nil, &t125, ks, &eNb5E)
+var svyXr = f("DryRunId", &iP1wE, nil, &t129, ks, &evyXr)
+var sOHBO = f("LoadDryRunConfig", &iQ92R, nil, &t130, kz, &eOHBO)
+var sHbJi = s(&iHbJi, &mHbJi, nil, kT, &eHbJi)
+var stwOn = f("DryRunProgressStatus", &ipntU, &mpntU, nil, kT, &etwOn)
+var s4d9T = f("DryRunConfig", &i1DPe, &m1DPe, nil, kT, &e4d9T)
+var s2Oin = f("DryRunResults", &iI5bt, &mI5bt, nil, kT, &e2Oin)
+var suhPi = s(&iuhPi, &muhPi, nil, kT, &euhPi)
+var sNmMY = f("Filters", &iWXeG, &mWXeG, nil, kL, &eNmMY)
+var sp7Cj = f("MaxResults", &iXYwW, nil, nil, ki, &ep7Cj)
+var snuCK = f("NextToken", &iEW8R, nil, nil, ks, &enuCK)
+var s4w6z = s(&i4w6z, &m4w6z, nil, kT, &e4w6z)
+var sc9gv = f("Connections", &ioGmo, &moGmo, nil, kL, &ec9gv)
+var sDOLI = f("NextToken", &iEW8R, nil, nil, ks, &eDOLI)
+var sUwUy = s(&iUwUy, &mUwUy, nil, kT, &eUwUy)
+var syPHP = f("Entity", &iXTW8, &mXTW8, nil, kT, &eyPHP)
+var scisC = f("InsightId", &iP1wE, nil, nil, ks, &ecisC)
+var shez1 = f("ShowHtmlContent", &iQ92R, nil, nil, kz, &ehez1)
+var s7kUi = s(&i7kUi, &m7kUi, nil, kT, &e7kUi)
+var sV1at = f("Fields", &ieycu, &meycu, nil, kL, &eV1at)
+var sbTpt = s(&ibTpt, &mbTpt, nil, kT, &ebTpt)
+var sIsni = f("DomainName", &ivlIr, nil, &t131, ks, &eIsni)
+var s9RmT = f("InstanceType", &itQGO, &mtQGO, &t125, ke, &e9RmT)
+var sbIma = f("EngineVersion", &iAXAy, nil, &t125, ks, &ebIma)
+var sQszM = s(&iQszM, &mQszM, nil, kT, &eQszM)
+var sWZlP = f("LimitsByRole", &i2na6, &m2na6, nil, kM, &eWZlP)
+var sMQ6s = s(&iMQ6s, &mMQ6s, nil, kT, &eMQ6s)
+var sSqX8 = f("Filters", &iWXeG, &mWXeG, nil, kL, &eSqX8)
+var sGXsz = f("MaxResults", &iXYwW, nil, nil, ki, &eGXsz)
+var sDxvE = f("NextToken", &iEW8R, nil, nil, ks, &eDxvE)
+var sOsiy = s(&iOsiy, &mOsiy, nil, kT, &eOsiy)
+var sCr9Q = f("Connections", &iXfSx, &mXfSx, nil, kL, &eCr9Q)
+var skKiO = f("NextToken", &iEW8R, nil, nil, ks, &ekKiO)
+var swzsG = s(&iwzsG, &mwzsG, nil, kT, &ewzsG)
+var s850D = f("Filters", &iLvZ3, &mLvZ3, nil, kL, &e850D)
+var sx4ee = f("MaxResults", &iXYwW, nil, nil, ki, &ex4ee)
+var s6777 = f("NextToken", &iEW8R, nil, nil, ks, &e6777)
+var sUnrO = s(&iUnrO, &mUnrO, nil, kT, &eUnrO)
+var sH81d = f("PackageDetailsList", &i5VVL, &m5VVL, nil, kL, &eH81d)
+var st1S3 = f("NextToken", &iLdlk, nil, nil, ks, &et1S3)
+var sBies = s(&iBies, &mBies, nil, kT, &eBies)
+var sbryt = f("ReservedInstanceOfferingId", &iP1wE, nil, &t132, ks, &ebryt)
+var sEMvP = f("MaxResults", &iXYwW, nil, &t126, ki, &eEMvP)
+var sgHvU = f("NextToken", &iEW8R, nil, &t127, ks, &egHvU)
+var sLthG = s(&iLthG, &mLthG, nil, kT, &eLthG)
+var sxcbz = f("NextToken", &iEW8R, nil, nil, ks, &excbz)
+var sVcNV = f("ReservedInstanceOfferings", &iURmd, &mURmd, nil, kL, &eVcNV)
+var sftE0 = s(&iftE0, &mftE0, nil, kT, &eftE0)
+var sneSi = f("ReservedInstanceId", &iP1wE, nil, &t133, ks, &eneSi)
+var sntx0 = f("MaxResults", &iXYwW, nil, &t126, ki, &entx0)
+var s0JiR = f("NextToken", &iEW8R, nil, &t127, ks, &e0JiR)
+var sb7MQ = s(&ib7MQ, &mb7MQ, nil, kT, &eb7MQ)
+var s2MSn = f("NextToken", &iLdlk, nil, nil, ks, &e2MSn)
+var sSYkX = f("ReservedInstances", &iEgWR, &mEgWR, nil, kL, &eSYkX)
+var sTpny = s(&iTpny, &mTpny, nil, kT, &eTpny)
+var sWNSx = f("VpcEndpointIds", &iZcUT, &mZcUT, nil, kL, &eWNSx)
+var sKiAf = s(&iKiAf, &mKiAf, nil, kT, &eKiAf)
+var sViUR = f("VpcEndpoints", &ia0D6, &ma0D6, nil, kL, &eViUR)
+var sEHJT = f("VpcEndpointErrors", &iJJzp, &mJJzp, nil, kL, &eEHJT)
+var sHOZ4 = s(&iHOZ4, &mHOZ4, nil, kT, &eHOZ4)
+var slBhX = f("id", &itlYD, nil, &t125, ks, &elBhX)
+var stt2j = f("dataSourceArn", &iv8pW, nil, nil, ks, &ett2j)
+var sis76 = s(&iis76, &mis76, nil, kT, &eis76)
+var sNnSf = f("id", &itlYD, nil, nil, ks, &eNnSf)
+var szzIM = f("arn", &iv8pW, nil, nil, ks, &ezzIM)
+var sleqg = f("dataSourceArn", &iv8pW, nil, nil, ks, &eleqg)
+var ssy5X = s(&isy5X, &msy5X, nil, kT, &esy5X)
+var sAtNJ = f("PackageID", &iERfe, nil, &t125, ks, &eAtNJ)
+var sUeFg = f("DomainName", &ivlIr, nil, &t125, ks, &eUeFg)
+var scvYU = s(&icvYU, &mcvYU, nil, kT, &ecvYU)
+var sUCh4 = f("DomainPackageDetails", &iK6C3, &mK6C3, nil, kT, &eUCh4)
+var sPntz = s(&iPntz, &mPntz, nil, kT, &ePntz)
+var sDg80 = f("PackageList", &icGns, &mcGns, nil, kL, &eDg80)
+var sdln9 = f("DomainName", &ivlIr, nil, nil, ks, &edln9)
+var s6wAK = s(&i6wAK, &m6wAK, nil, kT, &e6wAK)
+var s05lb = f("DomainPackageDetailsList", &iPoMG, &mPoMG, nil, kL, &e05lb)
+var sn8yc = s(&in8yc, &mn8yc, nil, kT, &en8yc)
+var sFQ7w = f("DomainName", &ivlIr, nil, &t125, ks, &eFQ7w)
+var sUKGZ = f("PeerDomainArn", &i6NtM, nil, nil, ks, &eUKGZ)
+var slBHz = f("AllowDataLoss", &iQ92R, nil, nil, kz, &elBHz)
+var sqMcF = s(&iqMcF, &mqMcF, nil, kT, &eqMcF)
+var sLWeX = f("DomainArn", &i6NtM, nil, nil, ks, &eLWeX)
+var sCM7x = f("Status", &inHC0, &mnHC0, nil, ke, &eCM7x)
+var sOhYn = s(&iOhYn, &mOhYn, nil, kT, &eOhYn)
+var sMS7s = f("id", &itlYD, nil, &t125, ks, &eMS7s)
+var szCWs = s(&izCWs, &mzCWs, nil, kT, &ezCWs)
+var sg0Mz = f("id", &itlYD, nil, nil, ks, &eg0Mz)
+var sI4qB = f("arn", &iv8pW, nil, nil, ks, &eI4qB)
+var sb64G = f("name", &ivCPf, nil, nil, ks, &eb64G)
+var sFoBw = f("endpoint", &iLdlk, nil, nil, ks, &eFoBw)
+var sPXjt = f("status", &iU6g2, &mU6g2, nil, ke, &ePXjt)
+var sgkPo = f("iamIdentityCenterOptions", &iJbjj, &mJbjj, nil, kT, &egkPo)
+var stavn = f("dataSources", &iqqth, &mqqth, nil, kL, &etavn)
+var s2ySW = f("appConfigs", &iPOvK, &mPOvK, nil, kL, &e2ySW)
+var s7GUk = f("createdAt", &inIVj, nil, nil, kt, &e7GUk)
+var s0IdF = f("lastUpdatedAt", &inIVj, nil, nil, kt, &e0IdF)
+var sHjUL = f("kmsKeyArn", &iNyb9, nil, nil, ks, &eHjUL)
+var s8xw3 = s(&i8xw3, &m8xw3, nil, kT, &e8xw3)
+var sBGgi = f("applicationId", &iDU8A, nil, &t125, ks, &eBGgi)
+var sDHb4 = f("capabilityName", &iVBIA, nil, &t125, ks, &eDHb4)
+var sTp83 = s(&iTp83, &mTp83, nil, kT, &eTp83)
+var seIMi = f("capabilityName", &iVBIA, nil, nil, ks, &eeIMi)
+var sBo4F = f("applicationId", &iDU8A, nil, nil, ks, &eBo4F)
+var sncNO = f("status", &i4D0A, &m4D0A, nil, ke, &encNO)
+var sOWpn = f("capabilityConfig", &ibXHS, &mbXHS, nil, kU, &eOWpn)
+var s9os8 = f("failures", &iqysc, &mqysc, nil, kL, &e9os8)
+var sMD1K = s(&iMD1K, &mMD1K, nil, kT, &eMD1K)
+var sKtOD = f("DomainName", &ivlIr, nil, &t131, ks, &eKtOD)
+var sPQ8P = s(&iPQ8P, &mPQ8P, nil, kT, &ePQ8P)
+var sw4N6 = f("CompatibleVersions", &iN4ly, &mN4ly, nil, kL, &ew4N6)
+var sJakv = s(&iJakv, &mJakv, nil, kT, &eJakv)
+var sSVyR = f("DomainName", &ivlIr, nil, &t125, ks, &eSVyR)
+var sGMNu = f("Name", &iQuNw, nil, &t125, ks, &eGMNu)
+var sh9om = s(&ih9om, &mh9om, nil, kT, &eh9om)
+var sUe3A = f("DataSourceType", &i1nGy, &m1nGy, nil, kU, &eUe3A)
+var syxxh = f("Name", &iQuNw, nil, nil, ks, &eyxxh)
+var s38Ij = f("Description", &i3HPs, nil, nil, ks, &e38Ij)
+var sC9Cq = f("Status", &in9tU, &mn9tU, nil, ke, &eC9Cq)
+var sQcjJ = s(&iQcjJ, nil, nil, kT, &eQcjJ)
+var sOF1R = s(&iOF1R, &mOF1R, nil, kT, &eOF1R)
+var sZI9p = f("applicationArn", &iv8pW, nil, nil, ks, &eZI9p)
+var snREd = s(&inREd, &mnREd, nil, kT, &enREd)
+var sKk7c = f("DataSourceName", &ikx1J, nil, &t125, ks, &eKk7c)
+var sWx0y = s(&iWx0y, &mWx0y, nil, kT, &eWx0y)
+var s91GZ = f("DataSourceName", &ikx1J, nil, nil, ks, &e91GZ)
+var s77Ow = f("DataSourceType", &iKhof, &mKhof, nil, kU, &e77Ow)
+var sfjy9 = f("Description", &iIwIi, nil, nil, ks, &efjy9)
+var sJbS7 = f("OpenSearchArns", &itVCA, &mtVCA, nil, kL, &eJbS7)
+var sYjyC = f("DataSourceAccessPolicy", &iYAeA, nil, nil, ks, &eYjyC)
+var sqBfb = f("DataSourceArn", &iLdlk, nil, nil, ks, &eqBfb)
+var siriw = s(&iiriw, &miriw, nil, kT, &eiriw)
+var sAt2w = f("DomainName", &ivlIr, nil, &t125, ks, &eAt2w)
+var sXHiC = f("MaintenanceId", &iq0Uy, nil, &t134, ks, &eXHiC)
+var sPxkj = s(&iPxkj, &mPxkj, nil, kT, &ePxkj)
+var sSuTM = f("Status", &i6wQC, &m6wQC, nil, ke, &eSuTM)
+var sm3Hm = f("StatusMessage", &isQhB, nil, nil, ks, &em3Hm)
+var sTact = f("NodeId", &icHY2, nil, nil, ks, &eTact)
+var sPjb5 = f("Action", &iD7XY, &mD7XY, nil, ke, &ePjb5)
+var swD7q = f("CreatedAt", &ixzYD, nil, nil, kt, &ewD7q)
+var su936 = f("UpdatedAt", &ixzYD, nil, nil, kt, &eu936)
+var sIg7c = s(&iIg7c, &mIg7c, nil, kT, &eIg7c)
+var s9hwS = f("DomainName", &ivlIr, nil, &t125, ks, &e9hwS)
+var snu93 = f("IndexName", &iv9iN, nil, &t125, ks, &enu93)
+var soT7w = s(&ioT7w, &moT7w, nil, kT, &eoT7w)
+var s4v6k = f("IndexSchema", &i2LEP, nil, nil, kd, &e4v6k)
+var siBN4 = s(&iiBN4, &miBN4, nil, kT, &eiBN4)
+var s07Cy = f("DomainName", &ivlIr, nil, &t125, ks, &e07Cy)
+var soZhd = f("IngestionJobId", &iuf87, nil, &t125, ks, &eoZhd)
+var s2I2N = s(&i2I2N, &m2I2N, nil, kT, &e2I2N)
+var s2coK = f("IngestionJobDetail", &itmjA, &mtmjA, nil, kT, &e2coK)
+var szKNV = s(&izKNV, &mzKNV, nil, kT, &ezKNV)
+var sORvX = f("DomainName", &ivlIr, nil, &t125, ks, &eORvX)
+var sI3Z0 = f("IngestionStreamId", &iF3yc, nil, &t125, ks, &eI3Z0)
+var sLUeU = s(&iLUeU, &mLUeU, nil, kT, &eLUeU)
+var s0ANU = f("IngestionStreamDetail", &iBvsg, &mBvsg, nil, kT, &e0ANU)
+var sdieJ = s(&idieJ, &mdieJ, nil, kT, &edieJ)
+var sMPQu = f("migrationId", &iLdlk, nil, &t125, ks, &eMPQu)
+var scoot = s(&icoot, &mcoot, nil, kT, &ecoot)
+var snKfv = f("migrationId", &iLdlk, nil, nil, ks, &enKfv)
+var scoj6 = f("status", &iLdlk, nil, nil, ks, &ecoj6)
+var shSw2 = f("applicationId", &iDU8A, nil, nil, ks, &ehSw2)
+var sCiqR = f("source", &ipydz, &mpydz, nil, kT, &eCiqR)
+var svSSs = f("exportedCount", &iaffA, nil, nil, ki, &evSSs)
+var spHnI = f("importedCount", &iaffA, nil, nil, ki, &epHnI)
+var sUb5t = f("error", &iRxfG, &mRxfG, nil, kT, &eUb5t)
+var s0YIH = f("createdAt", &ixzYD, nil, nil, kt, &e0YIH)
+var s8rLd = f("updatedAt", &ixzYD, nil, nil, kt, &e8rLd)
+var seD05 = s(&ieD05, &meD05, nil, kT, &eeD05)
+var sZkKc = f("PackageID", &iERfe, nil, &t125, ks, &eZkKc)
+var sCnzn = f("MaxResults", &iXYwW, nil, &t126, ki, &eCnzn)
+var sJzlQ = f("NextToken", &iEW8R, nil, &t127, ks, &eJzlQ)
+var snWPm = s(&inWPm, &mnWPm, nil, kT, &enWPm)
+var scYh1 = f("PackageID", &iERfe, nil, nil, ks, &ecYh1)
+var sRL2f = f("PackageVersionHistoryList", &irJDz, &mrJDz, nil, kL, &eRL2f)
+var sk4AY = f("NextToken", &iLdlk, nil, nil, ks, &ek4AY)
+var sYLKr = s(&iYLKr, &mYLKr, nil, kT, &eYLKr)
+var sYMPF = f("DomainName", &ivlIr, nil, &t125, ks, &eYMPF)
+var skAU5 = f("MaxResults", &iXYwW, nil, &t126, ki, &ekAU5)
+var s5MkD = f("NextToken", &iEW8R, nil, &t127, ks, &e5MkD)
+var sjhy7 = s(&ijhy7, &mjhy7, nil, kT, &ejhy7)
+var sgcmw = f("UpgradeHistories", &iJSaI, &mJSaI, nil, kL, &egcmw)
+var s4ojJ = f("NextToken", &iLdlk, nil, nil, ks, &e4ojJ)
+var sPaIA = s(&iPaIA, &mPaIA, nil, kT, &ePaIA)
+var sKZKi = f("DomainName", &ivlIr, nil, &t125, ks, &eKZKi)
+var s10bp = s(&i10bp, &m10bp, nil, kT, &e10bp)
+var snYB0 = f("UpgradeStep", &iO2wX, &mO2wX, nil, ke, &enYB0)
+var sdoU3 = f("StepStatus", &ip0mc, &mp0mc, nil, ke, &edoU3)
+var s319c = f("UpgradeName", &iLsXo, nil, nil, ks, &e319c)
+var s2a49 = s(&i2a49, &m2a49, nil, kT, &e2a49)
+var s6OxH = f("Entity", &iFjwt, &mFjwt, nil, kT, &e6OxH)
+var scOVh = f("InsightId", &iP1wE, nil, nil, ks, &ecOVh)
+var sRPvP = f("Thumbs", &iY7gO, &mY7gO, nil, ke, &eRPvP)
+var syNTs = f("FeedbackText", &i4hXe, nil, nil, ks, &eyNTs)
+var sn1Ze = s(&in1Ze, &mn1Ze, nil, kT, &en1Ze)
+var srwJm = f("Status", &iTQvw, &mTQvw, nil, ke, &erwJm)
+var slCNQ = s(&ilCNQ, &mlCNQ, nil, kT, &elCNQ)
+var sIrVy = f("nextToken", &iEW8R, nil, &t127, ks, &eIrVy)
+var soApm = f("statuses", &iUw1V, &mUw1V, &t135, kL, &eoApm)
+var stAs7 = f("maxResults", &iXYwW, nil, &t126, ki, &etAs7)
+var sm9f6 = s(&im9f6, &mm9f6, nil, kT, &em9f6)
+var sCtXT = f("ApplicationSummaries", &iJx5Y, &mJx5Y, nil, kL, &eCtXT)
+var sdl0T = f("nextToken", &iEW8R, nil, nil, ks, &edl0T)
+var sLFGm = s(&iLFGm, &mLFGm, nil, kT, &eLFGm)
+var spadR = f("id", &itlYD, nil, &t125, ks, &epadR)
+var szB2G = f("nextToken", &iLdlk, nil, nil, ks, &ezB2G)
+var sGepu = f("maxResults", &iaffA, nil, nil, ki, &eGepu)
+var sc2Gj = s(&ic2Gj, &mc2Gj, nil, kT, &ec2Gj)
+var ssujc = f("attachments", &iJ0Jg, &mJ0Jg, nil, kL, &esujc)
+var sm26Y = f("nextToken", &iLdlk, nil, nil, ks, &em26Y)
+var sG6ff = s(&iG6ff, &mG6ff, nil, kT, &eG6ff)
+var sSb5Y = f("DomainName", &ivlIr, nil, &t125, ks, &eSb5Y)
+var suCoS = s(&iuCoS, &muCoS, nil, kT, &euCoS)
+var sUMB3 = f("DataSources", &injRf, &mnjRf, nil, kL, &eUMB3)
+var sA0Lv = s(&iA0Lv, &mA0Lv, nil, kT, &eA0Lv)
+var ssKb4 = f("NextToken", &iEW8R, nil, &t136, ks, &esKb4)
+var snIcx = s(&inIcx, &mnIcx, nil, kT, &enIcx)
+var sd8CB = f("NextToken", &iEW8R, nil, nil, ks, &ed8CB)
+var sTC4B = f("DirectQueryDataSources", &i2atc, &m2atc, nil, kL, &eTC4B)
+var sfmCp = s(&ifmCp, &mfmCp, nil, kT, &efmCp)
+var sjeVc = f("DomainName", &ivlIr, nil, &t125, ks, &ejeVc)
+var slWfw = f("Action", &iD7XY, &mD7XY, &t137, ke, &elWfw)
+var s1U0I = f("Status", &i6wQC, &m6wQC, &t138, ke, &e1U0I)
+var sPUYC = f("MaxResults", &iXYwW, nil, &t126, ki, &ePUYC)
+var sZRki = f("NextToken", &iEW8R, nil, &t127, ks, &eZRki)
+var szzCI = s(&izzCI, &mzzCI, nil, kT, &ezzCI)
+var smELx = f("DomainMaintenances", &isueX, &msueX, nil, kL, &emELx)
+var s92PT = f("NextToken", &iEW8R, nil, nil, ks, &e92PT)
+var sqsQO = s(&iqsQO, &mqsQO, nil, kT, &eqsQO)
+var sHTWB = f("EngineType", &i52ON, &m52ON, &t139, ke, &eHTWB)
+var seXdp = s(&ieXdp, &meXdp, nil, kT, &eeXdp)
+var suL2R = f("DomainNames", &iRCnz, &mRCnz, nil, kL, &euL2R)
+var skGs3 = s(&ikGs3, &mkGs3, nil, kT, &ekGs3)
+var sLqgx = f("PackageID", &iERfe, nil, &t125, ks, &eLqgx)
+var sQjk7 = f("MaxResults", &iXYwW, nil, &t126, ki, &eQjk7)
+var sRMrE = f("NextToken", &iEW8R, nil, &t127, ks, &eRMrE)
+var sNKIt = s(&iNKIt, &mNKIt, nil, kT, &eNKIt)
+var sZ8V0 = f("DomainPackageDetailsList", &iPoMG, &mPoMG, nil, kL, &eZ8V0)
+var sJjWH = f("NextToken", &iLdlk, nil, nil, ks, &eJjWH)
+var seIeJ = s(&ieIeJ, &meIeJ, nil, kT, &eeIeJ)
+var sK6Dx = f("DomainName", &ivlIr, nil, &t125, ks, &eK6Dx)
+var sKreS = f("MaxResults", &idJ5F, nil, &t126, ki, &eKreS)
+var s8jcD = f("NextToken", &iEW8R, nil, &t127, ks, &e8jcD)
+var sxJ2s = s(&ixJ2s, &mxJ2s, nil, kT, &exJ2s)
+var sdSVj = f("IngestionJobSummaries", &ix1u5, &mx1u5, nil, kL, &edSVj)
+var stKdb = f("NextToken", &iEW8R, nil, nil, ks, &etKdb)
+var sKK6O = s(&iKK6O, &mKK6O, nil, kT, &eKK6O)
+var swlbL = f("DomainName", &ivlIr, nil, &t125, ks, &ewlbL)
+var swjmI = f("MaxResults", &idJ5F, nil, &t126, ki, &ewjmI)
+var sbF2G = f("NextToken", &iEW8R, nil, &t127, ks, &ebF2G)
+var sHVaI = s(&iHVaI, &mHVaI, nil, kT, &eHVaI)
+var s3bWh = f("IngestionStreamSummaries", &i2LC7, &m2LC7, nil, kL, &e3bWh)
+var s46op = f("NextToken", &iEW8R, nil, nil, ks, &e46op)
+var sGc5k = s(&iGc5k, &mGc5k, nil, kT, &eGc5k)
+var sFh7v = f("Entity", &iXTW8, &mXTW8, nil, kT, &eFh7v)
+var si90Y = f("TimeRange", &iVARh, &mVARh, nil, kT, &ei90Y)
+var s1DwZ = f("SortOrder", &iApcv, &mApcv, nil, ke, &e1DwZ)
+var sP9DU = f("MaxResults", &iptDU, nil, nil, ki, &eP9DU)
+var sr2oV = f("NextToken", &iLdlk, nil, nil, ks, &er2oV)
+var su0yw = s(&iu0yw, &mu0yw, nil, kT, &eu0yw)
+var sYRtg = f("Insights", &iyog5, &myog5, nil, kL, &eYRtg)
+var s98Y8 = f("NextToken", &iEW8R, nil, nil, ks, &e98Y8)
+var skqpX = s(&ikqpX, &mkqpX, nil, kT, &ekqpX)
+var sasvp = f("EngineVersion", &iAXAy, nil, &t125, ks, &easvp)
+var s91w2 = f("DomainName", &ivlIr, nil, &t131, ks, &e91w2)
+var s1rV4 = f("MaxResults", &iXYwW, nil, &t126, ki, &e1rV4)
+var syoIO = f("NextToken", &iEW8R, nil, &t127, ks, &eyoIO)
+var sG8qg = f("RetrieveAZs", &iQ92R, nil, &t140, kz, &eG8qg)
+var sf7Ae = f("InstanceType", &ipyjj, nil, &t141, ks, &ef7Ae)
+var sc0SS = s(&ic0SS, &mc0SS, nil, kT, &ec0SS)
+var sQGIq = f("InstanceTypeDetails", &iiNli, &miNli, nil, kL, &eQGIq)
+var sGD2R = f("NextToken", &iEW8R, nil, nil, ks, &eGD2R)
+var ssngK = s(&isngK, &msngK, nil, kT, &esngK)
+var so2Nj = f("applicationId", &iDU8A, nil, &t142, ks, &eo2Nj)
+var sQho4 = f("status", &iLdlk, nil, &t138, ks, &eQho4)
+var sM05q = f("maxResults", &iaffA, nil, &t126, ki, &eM05q)
+var syhDF = f("nextToken", &iLdlk, nil, &t127, ks, &eyhDF)
+var sYQhI = s(&iYQhI, &mYQhI, nil, kT, &eYQhI)
+var sKthT = f("migrations", &i649V, &m649V, nil, kL, &eKthT)
+var swvM4 = f("nextToken", &iLdlk, nil, nil, ks, &ewvM4)
+var sQCRc = s(&iQCRc, &mQCRc, nil, kT, &eQCRc)
+var ssTYk = f("DomainName", &ivlIr, nil, &t125, ks, &esTYk)
+var sXEPR = f("MaxResults", &iXYwW, nil, &t126, ki, &eXEPR)
+var soewp = f("NextToken", &iEW8R, nil, &t127, ks, &eoewp)
+var scUfJ = s(&icUfJ, &mcUfJ, nil, kT, &ecUfJ)
+var sPQ7O = f("DomainPackageDetailsList", &iPoMG, &mPoMG, nil, kL, &ePQ7O)
+var sq4HT = f("NextToken", &iLdlk, nil, nil, ks, &eq4HT)
+var sWvMj = s(&iWvMj, &mWvMj, nil, kT, &eWvMj)
+var sE5r5 = f("DomainName", &ivlIr, nil, &t125, ks, &eE5r5)
+var szW8R = f("MaxResults", &iXYwW, nil, &t126, ki, &ezW8R)
+var sWTbX = f("NextToken", &iEW8R, nil, &t127, ks, &eWTbX)
+var sfWk8 = s(&ifWk8, &mfWk8, nil, kT, &efWk8)
+var sXlXp = f("ScheduledActions", &i41l2, &m41l2, nil, kL, &eXlXp)
+var sG6i8 = f("NextToken", &iEW8R, nil, nil, ks, &eG6i8)
+var spODk = s(&ipODk, &mpODk, nil, kT, &epODk)
+var sXtGV = f("ARN", &iv8pW, nil, &t143, ks, &eXtGV)
+var sxbUj = s(&ixbUj, &mxbUj, nil, kT, &exbUj)
+var sDfDY = f("TagList", &ivT8A, &mvT8A, nil, kL, &eDfDY)
+var sQCe5 = s(&iQCe5, &mQCe5, nil, kT, &eQCe5)
+var s6rsE = f("MaxResults", &iXYwW, nil, &t126, ki, &e6rsE)
+var sVdEu = f("NextToken", &iEW8R, nil, &t127, ks, &eVdEu)
+var sQ46X = s(&iQ46X, &mQ46X, nil, kT, &eQ46X)
+var sQoL3 = f("Versions", &ipoml, &mpoml, nil, kL, &eQoL3)
+var sjC2K = f("NextToken", &iEW8R, nil, nil, ks, &ejC2K)
+var sjofe = s(&ijofe, &mjofe, nil, kT, &ejofe)
+var satZb = f("DomainName", &ivlIr, nil, &t125, ks, &eatZb)
+var s7TiX = f("NextToken", &iEW8R, nil, &t127, ks, &e7TiX)
+var skHMx = s(&ikHMx, &mkHMx, nil, kT, &ekHMx)
+var sdk56 = f("AuthorizedPrincipalList", &iVGjc, &mVGjc, nil, kL, &edk56)
+var sHjor = f("NextToken", &iEW8R, nil, nil, ks, &eHjor)
+var savWT = s(&iavWT, &mavWT, nil, kT, &eavWT)
+var saQ2k = f("DomainName", &ivlIr, nil, &t125, ks, &eaQ2k)
+var sRAL7 = f("NextToken", &iEW8R, nil, &t127, ks, &eRAL7)
+var sTxh3 = s(&iTxh3, &mTxh3, nil, kT, &eTxh3)
+var stqde = f("VpcEndpointSummaryList", &iZVhU, &mZVhU, nil, kL, &etqde)
+var sT03X = f("NextToken", &iEW8R, nil, nil, ks, &eT03X)
+var sOKsb = s(&iOKsb, &mOKsb, nil, kT, &eOKsb)
+var s47mT = f("NextToken", &iEW8R, nil, &t127, ks, &e47mT)
+var sEQr3 = s(&iEQr3, &mEQr3, nil, kT, &eEQr3)
+var seVy4 = f("VpcEndpointSummaryList", &iZVhU, &mZVhU, nil, kL, &eeVy4)
+var sqa1g = f("NextToken", &iEW8R, nil, nil, ks, &eqa1g)
+var sXvTk = s(&iXvTk, &mXvTk, nil, kT, &eXvTk)
+var sN0vA = f("ReservedInstanceOfferingId", &iP1wE, nil, nil, ks, &eN0vA)
+var sFHsN = f("ReservationName", &ijJS3, nil, nil, ks, &eFHsN)
+var s7xV3 = f("InstanceCount", &iERT7, nil, nil, ki, &e7xV3)
+var sY6Al = s(&iY6Al, &mY6Al, nil, kT, &eY6Al)
+var sxthf = f("ReservedInstanceId", &iP1wE, nil, nil, ks, &exthf)
+var sRbUU = f("ReservationName", &ijJS3, nil, nil, ks, &eRbUU)
+var sicrI = s(&iicrI, &micrI, nil, kT, &eicrI)
+var sPFPl = f("applicationArn", &iv8pW, nil, nil, ks, &ePFPl)
+var s9MAs = f("setAsDefault", &iQ92R, nil, nil, kz, &e9MAs)
+var s6tiv = s(&i6tiv, &m6tiv, nil, kT, &e6tiv)
+var sMO0o = f("applicationArn", &iv8pW, nil, nil, ks, &eMO0o)
+var sOYyP = s(&iOYyP, &mOYyP, nil, kT, &eOYyP)
+var sxQAY = f("applicationId", &iDU8A, nil, &t125, ks, &exQAY)
+var sXs0I = f("capabilityName", &iVBIA, nil, nil, ks, &eXs0I)
+var s4dGD = f("capabilityConfig", &iukmj, &mukmj, nil, kU, &e4dGD)
+var s9bRi = s(&i9bRi, &m9bRi, nil, kT, &e9bRi)
+var s8uNn = f("capabilityName", &iVBIA, nil, nil, ks, &e8uNn)
+var suARi = f("applicationId", &iDU8A, nil, nil, ks, &euARi)
+var siDgm = f("status", &i4D0A, &m4D0A, nil, ke, &eiDgm)
+var snwP1 = f("capabilityConfig", &ijtU8, &mjtU8, nil, kU, &enwP1)
+var sXTGu = s(&iXTGu, &mXTGu, nil, kT, &eXTGu)
+var sVDT2 = f("ConnectionId", &iNIDC, nil, &t125, ks, &eVDT2)
+var si88F = s(&ii88F, &mi88F, nil, kT, &ei88F)
+var svaeF = f("Connection", &iGHX5, &mGHX5, nil, kT, &evaeF)
+var s5s8E = s(&i5s8E, &m5s8E, nil, kT, &e5s8E)
+var ssFIZ = f("DomainName", &ivlIr, nil, &t125, ks, &esFIZ)
+var sTcjj = f("PeerDomainArn", &i6NtM, nil, nil, ks, &eTcjj)
+var s4ORZ = s(&i4ORZ, &m4ORZ, nil, kT, &e4ORZ)
+var sMypv = f("DomainArn", &i6NtM, nil, nil, ks, &eMypv)
+var s1FyG = f("Status", &inHC0, &mnHC0, nil, ke, &e1FyG)
+var szi64 = s(&izi64, &mzi64, nil, kT, &ezi64)
+var sEEBV = f("ARN", &iv8pW, nil, nil, ks, &eEEBV)
+var s6LyH = f("TagKeys", &i8AwC, &m8AwC, nil, kL, &e6LyH)
+var svZA9 = s(&ivZA9, &mvZA9, nil, kT, &evZA9)
+var s2aiQ = f("DomainName", &ivlIr, nil, &t125, ks, &e2aiQ)
+var s0FVB = f("Account", &iYXbp, nil, nil, ks, &e0FVB)
+var sFeEh = f("Service", &ii1Om, &mi1Om, nil, ke, &eFeEh)
+var sFQpQ = f("ServiceOptions", &iO8k2, &mO8k2, nil, kT, &eFQpQ)
+var sKMtj = s(&iKMtj, nil, nil, kT, &eKMtj)
+var sVtCi = s(&iVtCi, &mVtCi, nil, kT, &eVtCi)
+var swrox = f("DomainName", &ivlIr, nil, nil, ks, &ewrox)
+var s26E1 = s(&i26E1, &m26E1, nil, kT, &e26E1)
+var sMtWt = f("RollbackServiceSoftwareOptions", &iOO3k, &mOO3k, nil, kT, &eMtWt)
+var sduNt = s(&iduNt, &mduNt, nil, kT, &eduNt)
+var sxbJ4 = f("DomainName", &ivlIr, nil, &t125, ks, &exbJ4)
+var sRmgl = f("Action", &iD7XY, &mD7XY, nil, ke, &eRmgl)
+var sFpJm = f("NodeId", &icHY2, nil, nil, ks, &eFpJm)
+var sNxLw = s(&iNxLw, &mNxLw, nil, kT, &eNxLw)
+var sIE8I = f("MaintenanceId", &iq0Uy, nil, nil, ks, &eIE8I)
+var sGCMu = s(&iGCMu, &mGCMu, nil, kT, &eGCMu)
+var stunT = f("applicationId", &iDU8A, nil, nil, ks, &etunT)
+var sbZ2c = f("migrationOptions", &iiuPQ, &miuPQ, nil, kT, &ebZ2c)
+var sy10I = f("clientToken", &iMQq9, nil, nil, ks, &ey10I)
+var s41Va = s(&i41Va, &m41Va, nil, kT, &e41Va)
+var swOJ0 = f("migrationId", &iLdlk, nil, nil, ks, &ewOJ0)
+var sLuy0 = f("status", &iLdlk, nil, nil, ks, &eLuy0)
+var sipeD = s(&iipeD, &mipeD, nil, kT, &eipeD)
+var scGjv = f("DomainName", &ivlIr, nil, nil, ks, &ecGjv)
+var sjFWA = f("ScheduleAt", &itUu8, &mtUu8, nil, ke, &ejFWA)
+var sFULA = f("DesiredStartTime", &ihAv0, nil, nil, kl, &eFULA)
+var s6TOT = s(&i6TOT, &m6TOT, nil, kT, &e6TOT)
+var sKhW0 = f("ServiceSoftwareOptions", &iGvMu, &mGvMu, nil, kT, &eKhW0)
+var seYOp = s(&ieYOp, &meYOp, nil, kT, &eeYOp)
+var sIVWC = f("DomainName", &ivlIr, nil, &t125, ks, &eIVWC)
+var sXrwu = f("PeerDomainArn", &i6NtM, nil, nil, ks, &eXrwu)
+var sRVlT = s(&iRVlT, &mRVlT, nil, kT, &eRVlT)
+var sjDBu = f("DomainArn", &i6NtM, nil, nil, ks, &ejDBu)
+var sFDe0 = f("Status", &inHC0, &mnHC0, nil, ke, &eFDe0)
+var sS3Ed = s(&iS3Ed, &mS3Ed, nil, kT, &eS3Ed)
+var sw9Rj = f("id", &itlYD, nil, &t125, ks, &ew9Rj)
+var sXwDH = f("dataSources", &iqqth, &mqqth, nil, kL, &eXwDH)
+var sW6Tz = f("appConfigs", &iPOvK, &mPOvK, nil, kL, &eW6Tz)
+var st7ZZ = f("iamIdentityCenterOptions", &i0RnS, &m0RnS, nil, kT, &et7ZZ)
+var s2lom = s(&i2lom, &m2lom, nil, kT, &e2lom)
+var sjwsc = f("id", &itlYD, nil, nil, ks, &ejwsc)
+var s6erw = f("name", &ivCPf, nil, nil, ks, &e6erw)
+var sQG9F = f("arn", &iv8pW, nil, nil, ks, &eQG9F)
+var szWUM = f("dataSources", &iqqth, &mqqth, nil, kL, &ezWUM)
+var s32zh = f("iamIdentityCenterOptions", &iJbjj, &mJbjj, nil, kT, &e32zh)
+var s0Mbi = f("appConfigs", &iPOvK, &mPOvK, nil, kL, &e0Mbi)
+var sfpfM = f("createdAt", &inIVj, nil, nil, kt, &efpfM)
+var sPpkA = f("lastUpdatedAt", &inIVj, nil, nil, kt, &ePpkA)
+var sSENg = s(&iSENg, &mSENg, nil, kT, &eSENg)
+var si1YR = f("DomainName", &ivlIr, nil, &t125, ks, &ei1YR)
+var shvYr = f("TrafficSplitOptions", &ihKlc, &mhKlc, nil, kT, &ehvYr)
+var sKv6R = f("CutoverOptions", &ivLoz, &mvLoz, nil, kT, &eKv6R)
+var sxBbd = f("RetentionOptions", &iDmMM, &mDmMM, nil, kU, &exBbd)
+var sJXj0 = s(&iJXj0, &mJXj0, nil, kT, &eJXj0)
+var sr6XZ = f("DomainName", &ivlIr, nil, nil, ks, &er6XZ)
+var sl1jF = f("ChangeId", &iP1wE, nil, nil, ks, &el1jF)
+var sYy3Z = f("CutoverOptions", &ibw5y, &mbw5y, nil, kT, &eYy3Z)
+var sQRQr = f("TrafficSplitOptions", &iJWFJ, &mJWFJ, nil, kT, &eQRQr)
+var sgmq4 = f("RetentionOptions", &iDmMM, &mDmMM, nil, kU, &egmq4)
+var suv11 = s(&iuv11, &muv11, nil, kT, &euv11)
+var svmbS = f("DomainName", &ivlIr, nil, &t125, ks, &evmbS)
+var s2pWo = f("Name", &iQuNw, nil, &t125, ks, &e2pWo)
+var sQi2A = f("DataSourceType", &i1nGy, &m1nGy, nil, kU, &eQi2A)
+var sq2yL = f("Description", &i3HPs, nil, nil, ks, &eq2yL)
+var spi8o = f("Status", &in9tU, &mn9tU, nil, ke, &epi8o)
+var smay9 = s(&imay9, &mmay9, nil, kT, &emay9)
+var sxj5o = f("Message", &iLdlk, nil, nil, ks, &exj5o)
+var sEcux = s(&iEcux, &mEcux, nil, kT, &eEcux)
+var sL4Aa = f("DataSourceName", &ikx1J, nil, &t125, ks, &eL4Aa)
+var stv6r = f("DataSourceType", &iKhof, &mKhof, nil, kU, &etv6r)
+var sUyJe = f("Description", &iIwIi, nil, nil, ks, &eUyJe)
+var sh9Zk = f("OpenSearchArns", &itVCA, &mtVCA, nil, kL, &eh9Zk)
+var sVSq1 = f("DataSourceAccessPolicy", &iYAeA, nil, nil, ks, &eVSq1)
+var sMrAw = s(&iMrAw, &mMrAw, nil, kT, &eMrAw)
+var sxTqp = f("DataSourceArn", &iLdlk, nil, nil, ks, &exTqp)
+var sbS0f = s(&ibS0f, &mbS0f, nil, kT, &ebS0f)
+var sO2X1 = f("DomainName", &ivlIr, nil, &t125, ks, &eO2X1)
+var s7sHu = f("ClusterConfig", &imHnQ, &mmHnQ, nil, kT, &e7sHu)
+var se1h7 = f("EBSOptions", &iUsiW, &mUsiW, nil, kT, &ee1h7)
+var sYn02 = f("SnapshotOptions", &igsqU, &mgsqU, nil, kT, &eYn02)
+var slf12 = f("VPCOptions", &iXSHb, &mXSHb, nil, kT, &elf12)
+var sTYZ0 = f("CognitoOptions", &iqNf5, &mqNf5, nil, kT, &eTYZ0)
+var sBJWD = f("AdvancedOptions", &i6lIv, &m6lIv, nil, kM, &eBJWD)
+var sDHmt = f("AccessPolicies", &iYAeA, nil, nil, ks, &eDHmt)
+var sIaDc = f("IPAddressType", &iBWs9, &mBWs9, nil, ke, &eIaDc)
+var sTutO = f("LogPublishingOptions", &iUNlZ, &mUNlZ, nil, kM, &eTutO)
+var sE8F2 = f("CatalogOptions", &iXT7b, &mXT7b, nil, kT, &eE8F2)
+var skXjb = f("EncryptionAtRestOptions", &iOSaK, &mOSaK, nil, kT, &ekXjb)
+var sVWhj = f("DomainEndpointOptions", &imX54, &mmX54, nil, kT, &eVWhj)
+var sp9Ba = f("NodeToNodeEncryptionOptions", &iXIbC, &mXIbC, nil, kT, &ep9Ba)
+var sbokG = f("AdvancedSecurityOptions", &imT5O, &mmT5O, nil, kT, &ebokG)
+var sEkQr = f("IdentityCenterOptions", &i4y5o, &m4y5o, nil, kT, &eEkQr)
+var sAbkj = f("AutoTuneOptions", &iKyz3, &mKyz3, nil, kT, &eAbkj)
+var skNWN = f("DryRun", &ir4yL, nil, nil, kz, &ekNWN)
+var sTRNu = f("DryRunMode", &ib5rk, &mb5rk, nil, ke, &eTRNu)
+var saPKx = f("OffPeakWindowOptions", &iF84A, &mF84A, nil, kT, &eaPKx)
+var sf2O4 = f("SoftwareUpdateOptions", &iq9mi, &mq9mi, nil, kT, &ef2O4)
+var sNHcS = f("AIMLOptions", &iRzW5, &mRzW5, nil, kT, &eNHcS)
+var strTS = f("DeploymentStrategyOptions", &iI5AL, &mI5AL, nil, kT, &etrTS)
+var sPsfI = f("AutomatedSnapshotPauseOptions", &itkjJ, &mtkjJ, nil, kT, &ePsfI)
+var sFAXF = f("UseCase", &i9MA8, &m9MA8, nil, ke, &eFAXF)
+var sHxaz = f("EngineMode", &iALnw, &mALnw, nil, ke, &eHxaz)
+var sjPpl = f("AcceptedWarnings", &iPpN7, &mPpN7, nil, kL, &ejPpl)
+var sDLKH = s(&iDLKH, &mDLKH, nil, kT, &eDLKH)
+var sh1Lf = f("DomainConfig", &ip1wP, &mp1wP, nil, kT, &eh1Lf)
+var sM5wj = f("DryRunResults", &iI5bt, &mI5bt, nil, kT, &eM5wj)
+var sa5v6 = f("DryRunProgressStatus", &ipntU, &mpntU, nil, kT, &ea5v6)
+var sd2sR = s(&id2sR, &md2sR, nil, kT, &ed2sR)
+var sDNKG = f("DomainName", &ivlIr, nil, &t125, ks, &eDNKG)
+var s73Yu = f("IndexName", &iv9iN, nil, &t125, ks, &e73Yu)
+var snZRs = f("IndexSchema", &i2LEP, nil, nil, kd, &enZRs)
+var sZ9WD = s(&iZ9WD, &mZ9WD, nil, kT, &eZ9WD)
+var sTAWU = f("Status", &i3VvC, &m3VvC, nil, ke, &eTAWU)
+var swLx8 = s(&iwLx8, &mwLx8, nil, kT, &ewLx8)
+var sF9Ea = f("PackageID", &iERfe, nil, nil, ks, &eF9Ea)
+var syaYu = f("PackageSource", &iznrp, &mznrp, nil, kT, &eyaYu)
+var svWBS = f("PackageDescription", &iGIjz, nil, nil, ks, &evWBS)
+var sesH8 = f("CommitMessage", &i7Z22, nil, nil, ks, &eesH8)
+var sQcLa = f("PackageConfiguration", &iW4HS, &mW4HS, nil, kT, &eQcLa)
+var sYnY1 = f("PackageEncryptionOptions", &iLAif, &mLAif, nil, kT, &eYnY1)
+var sBLuu = s(&iBLuu, &mBLuu, nil, kT, &eBLuu)
+var sgPaK = f("PackageDetails", &iz0Wh, &mz0Wh, nil, kT, &egPaK)
+var sQR8M = s(&iQR8M, &mQR8M, nil, kT, &eQR8M)
+var svcDJ = f("PackageID", &iERfe, nil, nil, ks, &evcDJ)
+var sqrKg = f("Operation", &i4E8P, &m4E8P, nil, ke, &eqrKg)
+var sqRef = f("PackageUserList", &iyh9D, &myh9D, nil, kL, &eqRef)
+var sdjYL = s(&idjYL, &mdjYL, nil, kT, &edjYL)
+var sO6sk = f("PackageID", &iERfe, nil, nil, ks, &eO6sk)
+var sL3kZ = f("Operation", &i4E8P, &m4E8P, nil, ke, &eL3kZ)
+var soAhA = f("PackageUserList", &iyh9D, &myh9D, nil, kL, &eoAhA)
+var slI5Z = s(&ilI5Z, &mlI5Z, nil, kT, &elI5Z)
+var sckri = f("DomainName", &ivlIr, nil, &t125, ks, &eckri)
+var sirww = f("ActionID", &iLdlk, nil, nil, ks, &eirww)
+var szbTA = f("ActionType", &ii7lp, &mi7lp, nil, ke, &ezbTA)
+var sX7ys = f("ScheduleAt", &itUu8, &mtUu8, nil, ke, &eX7ys)
+var sOhrw = f("DesiredStartTime", &ihAv0, nil, nil, kl, &eOhrw)
+var sQgs7 = s(&iQgs7, &mQgs7, nil, kT, &eQgs7)
+var sw8DX = f("ScheduledAction", &iPuZM, &mPuZM, nil, kT, &ew8DX)
+var sXecD = s(&iXecD, &mXecD, nil, kT, &eXecD)
+var sAMBN = f("VpcEndpointId", &iFV0Q, nil, nil, ks, &eAMBN)
+var s3hz2 = f("VpcOptions", &iXSHb, &mXSHb, nil, kT, &e3hz2)
+var sVbDq = s(&iVbDq, &mVbDq, nil, kT, &eVbDq)
+var s6rsA = f("VpcEndpoint", &irFqE, &mrFqE, nil, kT, &e6rsA)
+var s0FIt = s(&i0FIt, &m0FIt, nil, kT, &e0FIt)
+var sJeT5 = f("DomainName", &ivlIr, nil, nil, ks, &eJeT5)
+var sZC4a = f("TargetVersion", &iAXAy, nil, nil, ks, &eZC4a)
+var sw1Zq = f("PerformCheckOnly", &iQ92R, nil, nil, kz, &ew1Zq)
+var sEjip = f("AdvancedOptions", &i6lIv, &m6lIv, nil, kM, &eEjip)
+var s5onN = f("DeploymentStrategyOptions", &ir1bg, &mr1bg, nil, kT, &e5onN)
+var s89QQ = s(&i89QQ, &m89QQ, nil, kT, &e89QQ)
+var sOw7y = f("UpgradeId", &iLdlk, nil, nil, ks, &eOw7y)
+var sVqYm = f("DomainName", &ivlIr, nil, nil, ks, &eVqYm)
+var sIMnG = f("TargetVersion", &iAXAy, nil, nil, ks, &eIMnG)
+var sG0Ju = f("PerformCheckOnly", &iQ92R, nil, nil, kz, &eG0Ju)
+var sEeYS = f("AdvancedOptions", &i6lIv, &m6lIv, nil, kM, &eEeYS)
+var sRM69 = f("DeploymentStrategyOptions", &ir1bg, &mr1bg, nil, kT, &eRM69)
+var s0yqa = f("ChangeProgressDetails", &if0J8, &mf0J8, nil, kT, &e0yqa)
+
+var AcceptInboundConnection = &sVzN7
+
+var AddDataSource = &sTEaY
+
+var AddDirectQueryDataSource = &styK6
+
+var AddReplicationPeer = &ssXmP
+
+var AddTags = &sJ5jq
+
+var AssociatePackage = &sTkax
+
+var AssociatePackages = &szeST
+
+var AttachDataSource = &spjHU
+
+var AuthorizeVpcEndpointAccess = &sO1eA
+
+var CancelDomainConfigChange = &sjKAw
+
+var CancelIngestionJob = &sqyoT
+
+var CancelServiceSoftwareUpdate = &sX628
+
+var CompareDomainConfiguration = &slE0Y
+
+var CreateApplication = &s3gdN
+
+var CreateDomain = &stkBq
+
+var CreateIndex = &s9Wwg
+
+var CreateIngestionJob = &sBn6u
+
+var CreateIngestionStream = &s76St
+
+var CreateOutboundConnection = &syGWQ
+
+var CreatePackage = &slpbb
+
+var CreateVpcEndpoint = &s7MPx
+
+var DeleteApplication = &sE6nC
+
+var DeleteDataSource = &seuwb
+
+var DeleteDirectQueryDataSource = &sUVxx
+
+var DeleteDomain = &saace
+
+var DeleteInboundConnection = &sNf4N
+
+var DeleteIndex = &scWTi
+
+var DeleteIngestionStream = &soh7M
+
+var DeleteOutboundConnection = &sLtgN
+
+var DeletePackage = &srHxM
+
+var DeleteVpcEndpoint = &sHqu7
+
+var DeregisterCapability = &sYKaw
+
+var DescribeDataSourceAttachment = &skMLj
+
+var DescribeDomain = &sU0Jn
+
+var DescribeDomainAutoTunes = &sDmSE
+
+var DescribeDomainChangeProgress = &sI5d5
+
+var DescribeDomainConfig = &sXEbF
+
+var DescribeDomainHealth = &sYGtr
+
+var DescribeDomainNodes = &s1fEG
+
+var DescribeDomainReplication = &s9Nxt
+
+var DescribeDomains = &sgRzR
+
+var DescribeDryRunProgress = &srXVr
+
+var DescribeInboundConnections = &sNzqg
+
+var DescribeInsightDetails = &s8JbV
+
+var DescribeInstanceTypeLimits = &sJLId
+
+var DescribeOutboundConnections = &sKVGp
+
+var DescribePackages = &sOoUc
+
+var DescribeReservedInstanceOfferings = &sDH2T
+
+var DescribeReservedInstances = &sX62w
+
+var DescribeVpcEndpoints = &sj0bq
+
+var DetachDataSource = &swrog
+
+var DissociatePackage = &sst7T
+
+var DissociatePackages = &swuIv
+
+var FailoverReplication = &snA5b
+
+var GetApplication = &s6YBE
+
+var GetCapability = &sE7NK
+
+var GetCompatibleVersions = &sd0nE
+
+var GetDataSource = &sx9A6
+
+var GetDefaultApplicationSetting = &soMBG
+
+var GetDirectQueryDataSource = &s5dSC
+
+var GetDomainMaintenanceStatus = &sNWTb
+
+var GetIndex = &shCKr
+
+var GetIngestionJob = &szmnj
+
+var GetIngestionStream = &sr4nm
+
+var GetMigration = &sK5fV
+
+var GetPackageVersionHistory = &sVEeX
+
+var GetUpgradeHistory = &sDtnt
+
+var GetUpgradeStatus = &s4ttL
+
+var InsightFeedback = &sOc0L
+
+var ListApplications = &svyQH
+
+var ListDataSourceAttachments = &sIShf
+
+var ListDataSources = &sCsyE
+
+var ListDirectQueryDataSources = &sqTLT
+
+var ListDomainMaintenances = &smfII
+
+var ListDomainNames = &ssrNJ
+
+var ListDomainsForPackage = &s7EH7
+
+var ListIngestionJobs = &sfp2l
+
+var ListIngestionStreams = &sJBMc
+
+var ListInsights = &sqKL1
+
+var ListInstanceTypeDetails = &slIXH
+
+var ListMigrations = &so2Iu
+
+var ListPackagesForDomain = &shN5r
+
+var ListScheduledActions = &sCkzq
+
+var ListTags = &sBNHD
+
+var ListVersions = &sYDcW
+
+var ListVpcEndpointAccess = &sjky5
+
+var ListVpcEndpoints = &shmpS
+
+var ListVpcEndpointsForDomain = &s2tM2
+
+var PurchaseReservedInstanceOffering = &sCmbF
+
+var PutDefaultApplicationSetting = &sx9at
+
+var RegisterCapability = &sGIAI
+
+var RejectInboundConnection = &sKp9G
+
+var RemoveReplicationPeer = &svd3H
+
+var RemoveTags = &sFwM0
+
+var RevokeVpcEndpointAccess = &sqTwr
+
+var RollbackServiceSoftwareUpdate = &sUdHv
+
+var StartDomainMaintenance = &sFYy8
+
+var StartMigration = &sBW0C
+
+var StartServiceSoftwareUpdate = &sNMzF
+
+var SwitchoverReplication = &s7wro
+
+var UpdateApplication = &smJVB
+
+var UpdateClone = &sGSfx
+
+var UpdateDataSource = &s0GnD
+
+var UpdateDirectQueryDataSource = &sezyK
+
+var UpdateDomainConfig = &sSAWj
+
+var UpdateIndex = &s6j6D
+
+var UpdatePackage = &s730Z
+
+var UpdatePackageScope = &sNlNC
+
+var UpdateScheduledAction = &s11gh
+
+var UpdateVpcEndpoint = &skpVu
+
+var UpgradeDomain = &smEct
+
+var _AmazonOpenSearchService = &ssYVL
+
+var _AcceptedWarningsList = &sPpN7
+var _AcceptedWarningsList_member = &sSB6V
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var AccessPoliciesStatus = &sNiGO
+var AccessPoliciesStatus_Options = &swfQi
+var AccessPoliciesStatus_Status = &sey0X
+
+var ActionSeverity = &sCKAe
+var ActionSeverity_HIGH = &sxNxa
+var ActionSeverity_MEDIUM = &shWNe
+var ActionSeverity_LOW = &sTqur
+
+var ActionStatus = &s9LU2
+var ActionStatus_PENDING_UPDATE = &sI2SS
+var ActionStatus_IN_PROGRESS = &sg6kR
+var ActionStatus_FAILED = &sX4uO
+var ActionStatus_COMPLETED = &sgYvv
+var ActionStatus_NOT_ELIGIBLE = &sv5KE
+var ActionStatus_ELIGIBLE = &sWaVL
+
+var ActionType = &si7lp
+var ActionType_SERVICE_SOFTWARE_UPDATE = &sCnTA
+var ActionType_JVM_HEAP_SIZE_TUNING = &smfmI
+var ActionType_JVM_YOUNG_GEN_TUNING = &sCEje
+
+var AdditionalLimit = &sCl69
+var AdditionalLimit_LimitName = &shQ2f
+var AdditionalLimit_LimitValues = &sUp5K
+
+var _AdditionalLimitList = &swK7h
+var _AdditionalLimitList_member = &sd9Rv
+
+var _AdvancedOptions = &s6lIv
+var _AdvancedOptions_key = &s80OX
+var _AdvancedOptions_value = &s1oUa
+
+var AdvancedOptionsStatus = &scUKK
+var AdvancedOptionsStatus_Options = &srGdz
+var AdvancedOptionsStatus_Status = &sbdLz
+
+var AdvancedSecurityOptions = &sc5wf
+var AdvancedSecurityOptions_Enabled = &sIS4I
+var AdvancedSecurityOptions_InternalUserDatabaseEnabled = &s297v
+var AdvancedSecurityOptions_SAMLOptions = &sKUfI
+var AdvancedSecurityOptions_JWTOptions = &sDasc
+var AdvancedSecurityOptions_IAMFederationOptions = &sk6IO
+var AdvancedSecurityOptions_AnonymousAuthDisableDate = &sI35S
+var AdvancedSecurityOptions_AnonymousAuthEnabled = &sxisc
+
+var AdvancedSecurityOptionsInput = &smT5O
+var AdvancedSecurityOptionsInput_Enabled = &scPSt
+var AdvancedSecurityOptionsInput_InternalUserDatabaseEnabled = &sjDp8
+var AdvancedSecurityOptionsInput_MasterUserOptions = &sakY9
+var AdvancedSecurityOptionsInput_SAMLOptions = &s1Viy
+var AdvancedSecurityOptionsInput_JWTOptions = &sBC9I
+var AdvancedSecurityOptionsInput_IAMFederationOptions = &sIb6Y
+var AdvancedSecurityOptionsInput_AnonymousAuthEnabled = &spPso
+
+var AdvancedSecurityOptionsStatus = &siqMN
+var AdvancedSecurityOptionsStatus_Options = &sGOmi
+var AdvancedSecurityOptionsStatus_Status = &s1T8z
+
+var AIConfig = &ss4NW
+
+var AIMLOptionsInput = &sRzW5
+var AIMLOptionsInput_NaturalLanguageQueryGenerationOptions = &sC1ov
+var AIMLOptionsInput_S3VectorsEngine = &s4kXB
+var AIMLOptionsInput_ServerlessVectorAcceleration = &sge07
+
+var AIMLOptionsOutput = &snLgO
+var AIMLOptionsOutput_NaturalLanguageQueryGenerationOptions = &sPzty
+var AIMLOptionsOutput_S3VectorsEngine = &s8TYu
+var AIMLOptionsOutput_ServerlessVectorAcceleration = &sGxHo
+
+var AIMLOptionsStatus = &sA34w
+var AIMLOptionsStatus_Options = &snqUw
+var AIMLOptionsStatus_Status = &sQ9rE
+
+var _AMPWorkspaceArn = &suR8Z
+
+var AppConfig = &sr6pR
+var AppConfig_key = &sVxnu
+var AppConfig_value = &ssIZx
+
+var _AppConfigs = &sPOvK
+var _AppConfigs_member = &sinQ7
+
+var AppConfigType = &sfM0K
+var AppConfigType_OpensearchDashboardAdminUsers = &sMHBl
+var AppConfigType_OpensearchDashboardAdminGroups = &sJQPK
+
+var _AppConfigValue = &slnQV
+
+var _ApplicationId = &sDU8A
+
+var _ApplicationName = &svCPf
+
+var ApplicationStatus = &sU6g2
+var ApplicationStatus_CREATING = &scD6s
+var ApplicationStatus_UPDATING = &syKzt
+var ApplicationStatus_DELETING = &scHWa
+var ApplicationStatus_ACTIVE = &s69as
+var ApplicationStatus_FAILED = &sjjsi
+
+var _ApplicationStatuses = &sUw1V
+var _ApplicationStatuses_member = &sMaao
+
+var _ApplicationSummaries = &sJx5Y
+var _ApplicationSummaries_member = &svvTW
+
+var ApplicationSummary = &snnph
+var ApplicationSummary_id = &smBeH
+var ApplicationSummary_arn = &sFbom
+var ApplicationSummary_name = &smmhK
+var ApplicationSummary_endpoint = &s8IDx
+var ApplicationSummary_status = &sdPOc
+var ApplicationSummary_createdAt = &satoc
+var ApplicationSummary_lastUpdatedAt = &su2bt
+
+var _ARN = &sv8pW
+
+var AuthorizedPrincipal = &sGz2N
+var AuthorizedPrincipal_PrincipalType = &sVNKD
+var AuthorizedPrincipal_Principal = &sLPAZ
+var AuthorizedPrincipal_ServiceOptions = &sAzgs
+
+var _AuthorizedPrincipalList = &sVGjc
+var _AuthorizedPrincipalList_member = &s7gTW
+
+var AutomatedSnapshotPauseOptions = &sHLOP
+var AutomatedSnapshotPauseOptions_Enabled = &sif2C
+var AutomatedSnapshotPauseOptions_StartTime = &sAGH0
+var AutomatedSnapshotPauseOptions_EndTime = &sgMuF
+var AutomatedSnapshotPauseOptions_State = &sJTpD
+
+var AutomatedSnapshotPauseOptionsStatus = &sfbFz
+var AutomatedSnapshotPauseOptionsStatus_Options = &sQGSn
+var AutomatedSnapshotPauseOptionsStatus_Status = &shuLR
+
+var AutomatedSnapshotPauseRequestOptions = &stkjJ
+var AutomatedSnapshotPauseRequestOptions_Enabled = &sXpmd
+var AutomatedSnapshotPauseRequestOptions_StartTime = &spfRY
+var AutomatedSnapshotPauseRequestOptions_EndTime = &sd8gb
+
+var AutoTune = &sgVxB
+var AutoTune_AutoTuneType = &s6Mdw
+var AutoTune_AutoTuneDetails = &sSyR9
+
+var _AutoTuneDate = &sy0DH
+
+var AutoTuneDesiredState = &sxd8u
+var AutoTuneDesiredState_ENABLED = &s6jez
+var AutoTuneDesiredState_DISABLED = &sal4B
+
+var AutoTuneDetails = &sFOO7
+var AutoTuneDetails_ScheduledAutoTuneDetails = &sm2Kw
+
+var _AutoTuneList = &svwL6
+var _AutoTuneList_member = &sIf5q
+
+var AutoTuneMaintenanceSchedule = &sUmVW
+var AutoTuneMaintenanceSchedule_StartAt = &sRsxz
+var AutoTuneMaintenanceSchedule_Duration = &sFt0y
+var AutoTuneMaintenanceSchedule_CronExpressionForRecurrence = &s1rUd
+
+var _AutoTuneMaintenanceScheduleList = &sF8fK
+var _AutoTuneMaintenanceScheduleList_member = &sgYix
+
+var AutoTuneOptions = &sKyz3
+var AutoTuneOptions_DesiredState = &sobvb
+var AutoTuneOptions_RollbackOnDisable = &sDBKz
+var AutoTuneOptions_MaintenanceSchedules = &sNF4T
+var AutoTuneOptions_UseOffPeakWindow = &sBBnK
+
+var AutoTuneOptionsInput = &sT8xo
+var AutoTuneOptionsInput_DesiredState = &s7esX
+var AutoTuneOptionsInput_MaintenanceSchedules = &s0ZHK
+var AutoTuneOptionsInput_UseOffPeakWindow = &sTgNd
+
+var AutoTuneOptionsOutput = &syq4j
+var AutoTuneOptionsOutput_State = &sXzd4
+var AutoTuneOptionsOutput_ErrorMessage = &sa1vB
+var AutoTuneOptionsOutput_UseOffPeakWindow = &sXrl9
+
+var AutoTuneOptionsStatus = &s2mZk
+var AutoTuneOptionsStatus_Options = &sHIgr
+var AutoTuneOptionsStatus_Status = &srAgW
+
+var AutoTuneState = &swtBj
+var AutoTuneState_ENABLED = &swrYH
+var AutoTuneState_DISABLED = &sdCKr
+var AutoTuneState_ENABLE_IN_PROGRESS = &sLcX7
+var AutoTuneState_DISABLE_IN_PROGRESS = &sVldG
+var AutoTuneState_DISABLED_AND_ROLLBACK_SCHEDULED = &spDhY
+var AutoTuneState_DISABLED_AND_ROLLBACK_IN_PROGRESS = &sO9kC
+var AutoTuneState_DISABLED_AND_ROLLBACK_COMPLETE = &srpIe
+var AutoTuneState_DISABLED_AND_ROLLBACK_ERROR = &spMeN
+var AutoTuneState_ERROR = &sTa9i
+
+var AutoTuneStatus = &sTUeY
+var AutoTuneStatus_CreationDate = &skFXN
+var AutoTuneStatus_UpdateDate = &slGGy
+var AutoTuneStatus_UpdateVersion = &s4yOU
+var AutoTuneStatus_State = &sOVgJ
+var AutoTuneStatus_ErrorMessage = &sml1e
+var AutoTuneStatus_PendingDeletion = &sWfx7
+
+var AutoTuneType = &sxC3z
+var AutoTuneType_SCHEDULED_ACTION = &sDGAm
+
+var _AvailabilityZone = &s9WlG
+
+var AvailabilityZoneInfo = &sALih
+var AvailabilityZoneInfo_AvailabilityZoneName = &sicOo
+var AvailabilityZoneInfo_ZoneStatus = &szrV0
+var AvailabilityZoneInfo_ConfiguredDataNodeCount = &s0AGM
+var AvailabilityZoneInfo_AvailableDataNodeCount = &szT1a
+var AvailabilityZoneInfo_TotalShards = &sLrWr
+var AvailabilityZoneInfo_TotalUnAssignedShards = &s8PEG
+
+var _AvailabilityZoneInfoList = &ssHIh
+var _AvailabilityZoneInfoList_member = &sQfuX
+
+var _AvailabilityZoneList = &sfiTh
+var _AvailabilityZoneList_member = &sIK6h
+
+var _AWSAccount = &sYXbp
+
+var AWSDomainInformation = &ss5ok
+var AWSDomainInformation_OwnerId = &s6v3d
+var AWSDomainInformation_DomainName = &spTdF
+var AWSDomainInformation_Region = &sPJUc
+
+var AWSServicePrincipal = &si1Om
+var AWSServicePrincipal_application_opensearchservice_amazonaws_com = &sj8pR
+
+var _BackendRole = &simjX
+
+var BaseException = &s5ViY
+var BaseException_message = &sM1jO
+
+var _Boolean = &sQ92R
+
+var CancelledChangeProperty = &s92Hq
+var CancelledChangeProperty_PropertyName = &srX8J
+var CancelledChangeProperty_CancelledValue = &stLja
+var CancelledChangeProperty_ActiveValue = &sXNad
+
+var _CancelledChangePropertyList = &sltST
+var _CancelledChangePropertyList_member = &sEF1N
+
+var CapabilityBaseRequestConfig = &sukmj
+var CapabilityBaseRequestConfig_aiConfig = &szu0j
+
+var CapabilityBaseResponseConfig = &sjtU8
+var CapabilityBaseResponseConfig_aiConfig = &s6Epm
+
+var CapabilityExtendedResponseConfig = &sbXHS
+var CapabilityExtendedResponseConfig_aiConfig = &sl2N2
+
+var CapabilityFailure = &sct6i
+var CapabilityFailure_reason = &sMX6g
+var CapabilityFailure_details = &syQ9V
+
+var _CapabilityFailureDetails = &sRZvI
+
+var CapabilityFailureReason = &st5eK
+var CapabilityFailureReason_KMS_KEY_INSUFFICIENT_PERMISSION = &smC9N
+
+var _CapabilityFailures = &sqysc
+var _CapabilityFailures_member = &sQZGA
+
+var _CapabilityName = &sVBIA
+
+var CapabilityStatus = &s4D0A
+var CapabilityStatus_CREATING = &szZfM
+var CapabilityStatus_CREATE_FAILED = &sxlh7
+var CapabilityStatus_ACTIVE = &sB1xT
+var CapabilityStatus_UPDATING = &sBEdg
+var CapabilityStatus_UPDATE_FAILED = &sQGu6
+var CapabilityStatus_DELETING = &sClpm
+var CapabilityStatus_DELETE_FAILED = &sTNdF
+
+var CatalogConfiguration = &sRqrB
+var CatalogConfiguration_ServiceManagedS3Tables = &sS8Qu
+
+var CatalogOptions = &sXT7b
+var CatalogOptions_Enabled = &sKsKj
+var CatalogOptions_Catalog = &scv7l
+
+var CatalogOptionsStatus = &s3Qj1
+var CatalogOptionsStatus_Options = &scTxO
+var CatalogOptionsStatus_Status = &sqkHa
+
+var CategoryDiffResult = &sqf5j
+var CategoryDiffResult_Status = &s9yYj
+var CategoryDiffResult_InSync = &s3TOm
+var CategoryDiffResult_SourceOnly = &sd5BU
+var CategoryDiffResult_TargetOnly = &sS7r4
+var CategoryDiffResult_Diverged = &smJ0P
+var CategoryDiffResult_Items = &sugfq
+var CategoryDiffResult_Truncated = &swTRe
+
+var ChangeProgressDetails = &sf0J8
+var ChangeProgressDetails_ChangeId = &sUTVK
+var ChangeProgressDetails_Message = &sHHg7
+var ChangeProgressDetails_ConfigChangeStatus = &s1Cg1
+var ChangeProgressDetails_InitiatedBy = &sDxKr
+var ChangeProgressDetails_StartTime = &sslIJ
+var ChangeProgressDetails_LastUpdatedTime = &suShs
+
+var ChangeProgressStage = &snn2V
+var ChangeProgressStage_Name = &stJvR
+var ChangeProgressStage_Status = &smvvX
+var ChangeProgressStage_Description = &sWBA6
+var ChangeProgressStage_LastUpdated = &sngbW
+
+var _ChangeProgressStageList = &sao4E
+var _ChangeProgressStageList_member = &sUWLu
+
+var _ChangeProgressStageName = &sho4u
+
+var _ChangeProgressStageStatus = &sLcLk
+
+var ChangeProgressStatusDetails = &sMGH5
+var ChangeProgressStatusDetails_ChangeId = &sOzB8
+var ChangeProgressStatusDetails_StartTime = &sOenR
+var ChangeProgressStatusDetails_Status = &sKgN5
+var ChangeProgressStatusDetails_PendingProperties = &sA058
+var ChangeProgressStatusDetails_CompletedProperties = &sccyo
+var ChangeProgressStatusDetails_TotalNumberOfStages = &sPKcI
+var ChangeProgressStatusDetails_ChangeProgressStages = &sk7rN
+var ChangeProgressStatusDetails_LastUpdatedTime = &ssgZE
+var ChangeProgressStatusDetails_ConfigChangeStatus = &shIbm
+var ChangeProgressStatusDetails_InitiatedBy = &siPNy
+var ChangeProgressStatusDetails_ClonedBlueGreenUpgradeDetails = &sUHP7
+var ChangeProgressStatusDetails_ValidationFailures = &srlE3
+var ChangeProgressStatusDetails_AcceptedWarnings = &s7yN9
+
+var _ClientToken = &sMQq9
+
+var ClonedBlueGreenOptions = &sIntx
+var ClonedBlueGreenOptions_RetentionOptions = &sPpjd
+
+var ClonedBlueGreenScheduledAction = &squwQ
+var ClonedBlueGreenScheduledAction_Action = &sX2qv
+var ClonedBlueGreenScheduledAction_ScheduledTime = &svFkW
+
+var ClonedBlueGreenScheduledActionType = &sNhoC
+var ClonedBlueGreenScheduledActionType_AUTOMATIC_CUTOVER_TO_PRIMARY = &soHhb
+var ClonedBlueGreenScheduledActionType_DELETE_PRIMARY_CLUSTER = &sjQ7O
+
+var ClonedBlueGreenUpgradeDetails = &sJPFy
+var ClonedBlueGreenUpgradeDetails_TrafficSplit = &sjUeT
+var ClonedBlueGreenUpgradeDetails_ScheduledAction = &s70pS
+var ClonedBlueGreenUpgradeDetails_RetentionInHours = &s8q7d
+
+var CloudWatchDirectQueryDataSource = &slQqC
+var CloudWatchDirectQueryDataSource_RoleArn = &sDL16
+
+var _CloudWatchLogsLogGroupArn = &sitGn
+
+var ClusterConfig = &smHnQ
+var ClusterConfig_InstanceType = &st4bQ
+var ClusterConfig_InstanceCount = &snaIK
+var ClusterConfig_DedicatedMasterEnabled = &s5AY7
+var ClusterConfig_ZoneAwarenessEnabled = &sUfpc
+var ClusterConfig_ZoneAwarenessConfig = &s4e1Q
+var ClusterConfig_DedicatedMasterType = &sucI2
+var ClusterConfig_DedicatedMasterCount = &sIL4P
+var ClusterConfig_WarmEnabled = &sQdtw
+var ClusterConfig_WarmType = &s6RBA
+var ClusterConfig_WarmCount = &s05Zo
+var ClusterConfig_ColdStorageOptions = &siN2q
+var ClusterConfig_MultiAZWithStandbyEnabled = &sCBuX
+var ClusterConfig_NodeOptions = &sFTui
+
+var ClusterConfigStatus = &sYRZC
+var ClusterConfigStatus_Options = &s1fLi
+var ClusterConfigStatus_Status = &s2AyD
+
+var CognitoOptions = &sqNf5
+var CognitoOptions_Enabled = &sit4o
+var CognitoOptions_UserPoolId = &sKgLO
+var CognitoOptions_IdentityPoolId = &sN5uU
+var CognitoOptions_RoleArn = &s8cRS
+
+var CognitoOptionsStatus = &sJ8ay
+var CognitoOptionsStatus_Options = &swMLB
+var CognitoOptionsStatus_Status = &s2skQ
+
+var ColdStorageOptions = &sRI6P
+var ColdStorageOptions_Enabled = &sFV0O
+
+var _CommitMessage = &s7Z22
+
+var _CompareDomainConfigurationCategoryMap = &sg4mp
+var _CompareDomainConfigurationCategoryMap_key = &sOENo
+var _CompareDomainConfigurationCategoryMap_value = &sIa0p
+
+var _CompatibleVersionsList = &sN4ly
+var _CompatibleVersionsList_member = &sYZvh
+
+var CompatibleVersionsMap = &swZsx
+var CompatibleVersionsMap_SourceVersion = &sfwPD
+var CompatibleVersionsMap_TargetVersions = &sUmB1
+
+var ConfigChangeStatus = &sf3oJ
+var ConfigChangeStatus_PENDING = &sM1Di
+var ConfigChangeStatus_INITIALIZING = &sietU
+var ConfigChangeStatus_VALIDATING = &sf4ne
+var ConfigChangeStatus_VALIDATION_FAILED = &s1nNV
+var ConfigChangeStatus_APPLYING_CHANGES = &sstpb
+var ConfigChangeStatus_COMPLETED = &sFxky
+var ConfigChangeStatus_PENDING_USER_INPUT = &sF4MH
+var ConfigChangeStatus_CANCELLED = &sOPXK
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var _ConnectionAlias = &swRdR
+
+var _ConnectionId = &sNIDC
+
+var ConnectionMode = &sjwQK
+var ConnectionMode_DIRECT = &sFA9z
+var ConnectionMode_VPC_ENDPOINT = &ssfBr
+
+var ConnectionProperties = &sLmdM
+var ConnectionProperties_Endpoint = &sCQG2
+var ConnectionProperties_CrossClusterSearch = &sIFqz
+
+var _ConnectionStatusMessage = &s0T3Y
+
+var _CreatedAt = &s03K6
+
+var CrossClusterSearchConnectionProperties = &sE975
+var CrossClusterSearchConnectionProperties_SkipUnavailable = &stKji
+
+var CutoverOptions = &sbw5y
+var CutoverOptions_Target = &shhgI
+var CutoverOptions_Status = &sA8xG
+
+var CutoverRequestOptions = &svLoz
+var CutoverRequestOptions_Target = &sZ95W
+
+var CutoverStatus = &sM6WD
+var CutoverStatus_IN_PROGRESS = &s5J9s
+var CutoverStatus_COMPLETED = &sAjYA
+var CutoverStatus_FAILED = &sLiHQ
+
+var CutoverTarget = &sLh3I
+var CutoverTarget_CLONED_CLUSTER = &so1ur
+var CutoverTarget_PRIMARY_CLUSTER = &sSIjx
+
+var DataSource = &sVaEN
+var DataSource_dataSourceArn = &sXRcm
+var DataSource_dataSourceDescription = &sawhV
+var DataSource_iamRoleForDataSourceArn = &sY4ml
+
+var DataSourceAttachmentStatus = &sygKN
+var DataSourceAttachmentStatus_PENDING = &smBwz
+var DataSourceAttachmentStatus_ATTACHED = &snJtT
+var DataSourceAttachmentStatus_FAILED = &s9fB3
+
+var DataSourceAttachmentSummary = &s41sg
+var DataSourceAttachmentSummary_attachmentId = &syOnQ
+var DataSourceAttachmentSummary_dataSourceArn = &s6cEM
+var DataSourceAttachmentSummary_status = &sRVT4
+
+var _DataSourceAttachmentSummaryList = &sJ0Jg
+var _DataSourceAttachmentSummaryList_member = &s33U4
+
+var _DataSourceDescription = &s3HPs
+
+var DataSourceDetails = &sG9RC
+var DataSourceDetails_DataSourceType = &sU0Zy
+var DataSourceDetails_Name = &sRHpu
+var DataSourceDetails_Description = &syuuR
+var DataSourceDetails_Status = &snKRH
+
+var _DataSourceList = &snjRf
+var _DataSourceList_member = &sh2As
+
+var _DataSourceName = &sQuNw
+
+var _DataSources = &sqqth
+var _DataSources_member = &sdTCI
+
+var DataSourceStatus = &sn9tU
+var DataSourceStatus_ACTIVE = &sjmib
+var DataSourceStatus_DISABLED = &s2LkV
+
+var DataSourceType = &s1nGy
+var DataSourceType_S3GlueDataCatalog = &slJ36
+
+var DependencyFailureException = &sVgEv
+var DependencyFailureException_message = &sCY85
+
+var _DeploymentCloseDateTimeStamp = &s80yL
+
+var DeploymentStatus = &sPj2I
+var DeploymentStatus_PENDING_UPDATE = &ssA7M
+var DeploymentStatus_IN_PROGRESS = &swkb7
+var DeploymentStatus_COMPLETED = &sThcw
+var DeploymentStatus_NOT_ELIGIBLE = &sGYJ4
+var DeploymentStatus_ELIGIBLE = &sopBW
+
+var DeploymentStrategy = &swRdr
+var DeploymentStrategy_DEFAULT = &scQhs
+var DeploymentStrategy_CAPACITY_OPTIMIZED = &sJYej
+
+var DeploymentStrategyOptions = &sI5AL
+var DeploymentStrategyOptions_DeploymentStrategy = &shBqv
+
+var DeploymentStrategyOptionsStatus = &sOapk
+var DeploymentStrategyOptionsStatus_Options = &s8Kmj
+var DeploymentStrategyOptionsStatus_Status = &s8msO
+
+var DeploymentStrategyOverride = &s6xqy
+var DeploymentStrategyOverride_CLONED_BLUE_GREEN = &swWeE
+
+var DeploymentStrategyOverrideOptions = &sr1bg
+var DeploymentStrategyOverrideOptions_DeploymentStrategy = &sQBiD
+var DeploymentStrategyOverrideOptions_ClonedBlueGreenOptions = &sMGKr
+
+var _DeploymentType = &sj0hn
+
+var DescribePackagesFilter = &sJN5q
+var DescribePackagesFilter_Name = &sQLZ1
+var DescribePackagesFilter_Value = &smENa
+
+var _DescribePackagesFilterList = &sLvZ3
+var _DescribePackagesFilterList_member = &sTtqh
+
+var DescribePackagesFilterName = &sfbXT
+var DescribePackagesFilterName_PackageID = &sIqoL
+var DescribePackagesFilterName_PackageName = &slbmn
+var DescribePackagesFilterName_PackageStatus = &sKkmF
+var DescribePackagesFilterName_PackageType = &sjEbo
+var DescribePackagesFilterName_EngineVersion = &sBHRp
+var DescribePackagesFilterName_PackageOwner = &szNWN
+
+var _DescribePackagesFilterValue = &sXfSw
+
+var _DescribePackagesFilterValues = &swLDm
+var _DescribePackagesFilterValues_member = &s814A
+
+var _Description = &saKgY
+
+var _DiffCount = &swIYb
+
+var _DiffFieldPath = &sDnhm
+
+var DiffFieldPolicy = &sOgAK
+var DiffFieldPolicy_REDACTED = &socDz
+
+var _DiffFieldValue = &sQXFQ
+
+var _DiffItemName = &s8hzq
+
+var _DiffItemNameList = &sXSl0
+var _DiffItemNameList_member = &siFOT
+
+var DiffItems = &sVF5j
+var DiffItems_SourceOnly = &sf06D
+var DiffItems_TargetOnly = &sifiY
+var DiffItems_Diverged = &sb6WM
+
+var DiffStatus = &sY3Ft
+var DiffStatus_COMPARED = &sXCiT
+var DiffStatus_ERROR = &s8Dvd
+
+var DirectQueryDataSource = &sQ3Zi
+var DirectQueryDataSource_DataSourceName = &sGDZ8
+var DirectQueryDataSource_DataSourceType = &sBvW4
+var DirectQueryDataSource_Description = &sDSjN
+var DirectQueryDataSource_OpenSearchArns = &sHm3D
+var DirectQueryDataSource_DataSourceArn = &sKT9w
+var DirectQueryDataSource_TagList = &se874
+
+var _DirectQueryDataSourceDescription = &sIwIi
+
+var _DirectQueryDataSourceList = &s2atc
+var _DirectQueryDataSourceList_member = &s6HiB
+
+var _DirectQueryDataSourceName = &skx1J
+
+var _DirectQueryDataSourceRoleArn = &shZYs
+
+var DirectQueryDataSourceType = &sKhof
+var DirectQueryDataSourceType_CloudWatchLog = &s1AKK
+var DirectQueryDataSourceType_SecurityLake = &s41CZ
+var DirectQueryDataSourceType_Prometheus = &sSs2K
+
+var _DirectQueryOpenSearchARNList = &stVCA
+var _DirectQueryOpenSearchARNList_member = &sUefy
+
+var DisabledOperationException = &s2VXT
+var DisabledOperationException_message = &se50D
+
+var _DisableTimestamp = &sJwxq
+
+var DivergentField = &ssnr1
+var DivergentField_Path = &sfcNq
+var DivergentField_SourceValue = &sQTEM
+var DivergentField_TargetValue = &sbd73
+var DivergentField_Policy = &sU2fd
+
+var _DivergentFieldList = &sZCP2
+var _DivergentFieldList_member = &s73Q5
+
+var DivergentItem = &s9GLv
+var DivergentItem_Name = &s6DDe
+var DivergentItem_Fields = &sMvZu
+
+var _DivergentItemList = &svZUR
+var _DivergentItemList_member = &sKYqd
+
+var _DomainArn = &s6NtM
+
+var DomainConfig = &sp1wP
+var DomainConfig_EngineVersion = &s2GxF
+var DomainConfig_ClusterConfig = &sqZyX
+var DomainConfig_EBSOptions = &sxiHP
+var DomainConfig_AccessPolicies = &sSfvm
+var DomainConfig_IPAddressType = &sPz6R
+var DomainConfig_SnapshotOptions = &sZDho
+var DomainConfig_VPCOptions = &sUzoX
+var DomainConfig_CognitoOptions = &s7VBa
+var DomainConfig_EncryptionAtRestOptions = &shSzq
+var DomainConfig_NodeToNodeEncryptionOptions = &sudge
+var DomainConfig_AdvancedOptions = &sAFCl
+var DomainConfig_LogPublishingOptions = &sydzX
+var DomainConfig_CatalogOptions = &snWsd
+var DomainConfig_DomainEndpointOptions = &sYmju
+var DomainConfig_AdvancedSecurityOptions = &si6N5
+var DomainConfig_IdentityCenterOptions = &sDFjg
+var DomainConfig_AutoTuneOptions = &su3V1
+var DomainConfig_ChangeProgressDetails = &sTnB9
+var DomainConfig_OffPeakWindowOptions = &sudyK
+var DomainConfig_SoftwareUpdateOptions = &sNKvq
+var DomainConfig_ModifyingProperties = &s0UcQ
+var DomainConfig_AIMLOptions = &sRsH0
+var DomainConfig_DeploymentStrategyOptions = &s9TdK
+var DomainConfig_AutomatedSnapshotPauseOptions = &s9rnM
+var DomainConfig_UseCase = &sg69I
+var DomainConfig_EngineMode = &sdrmY
+
+var DomainEndpointOptions = &smX54
+var DomainEndpointOptions_EnforceHTTPS = &sC4U5
+var DomainEndpointOptions_TLSSecurityPolicy = &sESra
+var DomainEndpointOptions_CustomEndpointEnabled = &sC7Nj
+var DomainEndpointOptions_CustomEndpoint = &sQXC5
+var DomainEndpointOptions_CustomEndpointCertificateArn = &siSar
+
+var DomainEndpointOptionsStatus = &sZKSN
+var DomainEndpointOptionsStatus_Options = &sorDo
+var DomainEndpointOptionsStatus_Status = &safMb
+
+var DomainHealth = &saO9P
+var DomainHealth_Red = &syOR4
+var DomainHealth_Yellow = &sUx2W
+var DomainHealth_Green = &sRkOQ
+var DomainHealth_NotAvailable = &sAX3n
+
+var _DomainId = &s3z67
+
+var DomainInfo = &sDGBW
+var DomainInfo_DomainName = &sLHck
+var DomainInfo_EngineType = &sRW3r
+
+var _DomainInfoList = &sRCnz
+var _DomainInfoList_member = &sJLVd
+
+var DomainInformationContainer = &saqEb
+var DomainInformationContainer_AWSDomainInformation = &sOqK4
+
+var DomainMaintenanceDetails = &sEPMi
+var DomainMaintenanceDetails_MaintenanceId = &sfnIU
+var DomainMaintenanceDetails_DomainName = &ssTFW
+var DomainMaintenanceDetails_Action = &shGc7
+var DomainMaintenanceDetails_NodeId = &sFDnG
+var DomainMaintenanceDetails_Status = &sRc1G
+var DomainMaintenanceDetails_StatusMessage = &syjfd
+var DomainMaintenanceDetails_CreatedAt = &sQ1gH
+var DomainMaintenanceDetails_UpdatedAt = &s21u3
+
+var _DomainMaintenanceList = &ssueX
+var _DomainMaintenanceList_member = &svjEN
+
+var _DomainName = &svlIr
+
+var _DomainNameFqdn = &ssKmj
+
+var _DomainNameList = &s8MSJ
+var _DomainNameList_member = &snB5v
+
+var DomainNodesStatus = &ssuZr
+var DomainNodesStatus_NodeId = &sHo1o
+var DomainNodesStatus_NodeType = &swpzA
+var DomainNodesStatus_AvailabilityZone = &szzcp
+var DomainNodesStatus_InstanceType = &s8Cpq
+var DomainNodesStatus_NodeStatus = &sdmYE
+var DomainNodesStatus_StorageType = &sOf7d
+var DomainNodesStatus_StorageVolumeType = &s7mGL
+var DomainNodesStatus_StorageSize = &sLicB
+
+var _DomainNodesStatusList = &sYvHE
+var _DomainNodesStatusList_member = &ss3pg
+
+var DomainPackageDetails = &sK6C3
+var DomainPackageDetails_PackageID = &sMIy0
+var DomainPackageDetails_PackageName = &slV3r
+var DomainPackageDetails_PackageType = &s1gLC
+var DomainPackageDetails_LastUpdated = &srMqh
+var DomainPackageDetails_DomainName = &sCbj0
+var DomainPackageDetails_DomainPackageStatus = &s5HJS
+var DomainPackageDetails_PackageVersion = &sZath
+var DomainPackageDetails_PrerequisitePackageIDList = &sXMd6
+var DomainPackageDetails_ReferencePath = &sHFPz
+var DomainPackageDetails_ErrorDetails = &sbZhR
+var DomainPackageDetails_AssociationConfiguration = &sICe2
+
+var _DomainPackageDetailsList = &sPoMG
+var _DomainPackageDetailsList_member = &stWIB
+
+var DomainPackageStatus = &sgaw3
+var DomainPackageStatus_ASSOCIATING = &sgVA8
+var DomainPackageStatus_ASSOCIATION_FAILED = &s0WSW
+var DomainPackageStatus_ACTIVE = &sXJFS
+var DomainPackageStatus_DISSOCIATING = &s4ceg
+var DomainPackageStatus_DISSOCIATION_FAILED = &s5uvr
+
+var DomainProcessingStatusType = &sPdfb
+var DomainProcessingStatusType_CREATING = &sgPyi
+var DomainProcessingStatusType_ACTIVE = &sewkd
+var DomainProcessingStatusType_MODIFYING = &sFdaI
+var DomainProcessingStatusType_UPGRADING = &sLzZn
+var DomainProcessingStatusType_UPDATING = &sIien
+var DomainProcessingStatusType_ISOLATED = &sjZCM
+var DomainProcessingStatusType_DELETING = &sgshA
+
+var DomainState = &sbxRH
+var DomainState_Active = &stwmD
+var DomainState_Processing = &sdKNk
+var DomainState_NotAvailable = &s3RpI
+
+var DomainStatus = &s1DPe
+var DomainStatus_DomainId = &syoxH
+var DomainStatus_DomainName = &sDnvY
+var DomainStatus_ARN = &s0jZj
+var DomainStatus_Created = &sQZEq
+var DomainStatus_Deleted = &sq4Ye
+var DomainStatus_Endpoint = &sgXtZ
+var DomainStatus_EndpointV2 = &spG4u
+var DomainStatus_Endpoints = &svHQG
+var DomainStatus_DomainEndpointV2HostedZoneId = &sUlit
+var DomainStatus_Processing = &szMFq
+var DomainStatus_UpgradeProcessing = &sRuzf
+var DomainStatus_EngineVersion = &s0ldA
+var DomainStatus_ClusterConfig = &sbbmY
+var DomainStatus_EBSOptions = &ssh5X
+var DomainStatus_AccessPolicies = &sJqww
+var DomainStatus_IPAddressType = &sLDZc
+var DomainStatus_SnapshotOptions = &sew8x
+var DomainStatus_VPCOptions = &sF0hU
+var DomainStatus_CognitoOptions = &s9xge
+var DomainStatus_EncryptionAtRestOptions = &sMNvy
+var DomainStatus_NodeToNodeEncryptionOptions = &sRvsz
+var DomainStatus_AdvancedOptions = &scoC5
+var DomainStatus_LogPublishingOptions = &sLyua
+var DomainStatus_CatalogOptions = &s3hd4
+var DomainStatus_ServiceSoftwareOptions = &sBkGU
+var DomainStatus_DomainEndpointOptions = &smuDl
+var DomainStatus_AdvancedSecurityOptions = &sdAcE
+var DomainStatus_IdentityCenterOptions = &s4vQb
+var DomainStatus_AutoTuneOptions = &sluBf
+var DomainStatus_ChangeProgressDetails = &szTZt
+var DomainStatus_OffPeakWindowOptions = &sLOJu
+var DomainStatus_SoftwareUpdateOptions = &slcya
+var DomainStatus_DomainProcessingStatus = &s5FSM
+var DomainStatus_ModifyingProperties = &sJ2oa
+var DomainStatus_AIMLOptions = &snh3t
+var DomainStatus_DeploymentStrategyOptions = &soVm7
+var DomainStatus_AutomatedSnapshotPauseOptions = &sB9d7
+var DomainStatus_UseCase = &smdWX
+var DomainStatus_EngineMode = &sgPrZ
+
+var _DomainStatusList = &srTN4
+var _DomainStatusList_member = &s7juY
+
+var DomainUseCase = &s9MA8
+var DomainUseCase_SEARCH = &sKVso
+var DomainUseCase_VECTOR = &seq0P
+var DomainUseCase_OBSERVABILITY = &smGm9
+var DomainUseCase_MIXED = &so7Nf
+
+var _Double = &sy7ad
+
+var _DryRun = &sr4yL
+
+var DryRunMode = &sb5rk
+var DryRunMode_Basic = &sGwQv
+var DryRunMode_Verbose = &sQ8hy
+
+var DryRunProgressStatus = &spntU
+var DryRunProgressStatus_DryRunId = &sDmE2
+var DryRunProgressStatus_DryRunStatus = &sWdxF
+var DryRunProgressStatus_CreationDate = &sGdFj
+var DryRunProgressStatus_UpdateDate = &srBeJ
+var DryRunProgressStatus_ValidationFailures = &so8Nj
+var DryRunProgressStatus_AcceptedWarnings = &s5ipY
+
+var DryRunResults = &sI5bt
+var DryRunResults_DeploymentType = &syfEP
+var DryRunResults_Message = &siGDu
+
+var Duration = &s1XJ7
+var Duration_Value = &sYDAu
+var Duration_Unit = &spv58
+
+var _DurationValue = &s4emy
+
+var EBSOptions = &sUsiW
+var EBSOptions_EBSEnabled = &sZxti
+var EBSOptions_VolumeType = &sNa0L
+var EBSOptions_VolumeSize = &s0b8h
+var EBSOptions_Iops = &sXjtp
+var EBSOptions_Throughput = &s80ib
+
+var EBSOptionsStatus = &suZkI
+var EBSOptionsStatus_Options = &sCp4F
+var EBSOptionsStatus_Status = &slbYf
+
+var EncryptionAtRestOptions = &sOSaK
+var EncryptionAtRestOptions_Enabled = &ssPBk
+var EncryptionAtRestOptions_KmsKeyId = &sVh60
+var EncryptionAtRestOptions_EncryptionMode = &sFRd3
+
+var EncryptionAtRestOptionsStatus = &sS8MK
+var EncryptionAtRestOptionsStatus_Options = &snO6q
+var EncryptionAtRestOptionsStatus_Status = &sO5R0
+
+var EncryptionMode = &sarUL
+var EncryptionMode_Disk = &sNX7p
+var EncryptionMode_Native = &swC8d
+
+var _Endpoint = &sfruU
+
+var _EndpointsMap = &s48XQ
+var _EndpointsMap_key = &sLsbJ
+var _EndpointsMap_value = &s7sXG
+
+var EngineMode = &sALnw
+var EngineMode_GENERAL = &sczzC
+var EngineMode_OPTIMIZED = &shaVn
+
+var EngineModeStatus = &sHMcp
+var EngineModeStatus_Options = &sEWtO
+var EngineModeStatus_Status = &siFAi
+
+var EngineType = &s52ON
+var EngineType_OpenSearch = &sFT0g
+var EngineType_Elasticsearch = &sgdqb
+
+var _EngineVersion = &s5lJn
+
+var EnvironmentInfo = &sg82g
+var EnvironmentInfo_AvailabilityZoneInformation = &sM2oX
+
+var _EnvironmentInfoList = &szOkL
+var _EnvironmentInfoList_member = &suyH4
+
+var ErrorDetails = &s3WN5
+var ErrorDetails_ErrorType = &sYm6v
+var ErrorDetails_ErrorMessage = &sz1Up
+
+var _ErrorMessage = &suPT3
+
+var _ErrorType = &sCaIG
+
+var ExportOptions = &sYVsB
+var ExportOptions_types = &sQDEH
+var ExportOptions_objects = &sFlOY
+var ExportOptions_includeReferencesDeep = &sICKC
+
+var Filter = &sq2Rq
+var Filter_Name = &sioYp
+var Filter_Values = &sezw1
+
+var _FilterList = &sWXeG
+var _FilterList_member = &sYLE4
+
+var _GUID = &sP1wE
+
+var _GUIDList = &scsjt
+var _GUIDList_member = &sDQqz
+
+var _HostedZoneId = &sgJfa
+
+var IAMFederationOptionsInput = &sifsc
+var IAMFederationOptionsInput_Enabled = &stpTH
+var IAMFederationOptionsInput_SubjectKey = &sUWsC
+var IAMFederationOptionsInput_RolesKey = &s41mV
+
+var IAMFederationOptionsOutput = &s2uJo
+var IAMFederationOptionsOutput_Enabled = &stSuL
+var IAMFederationOptionsOutput_SubjectKey = &saiSF
+var IAMFederationOptionsOutput_RolesKey = &stEwU
+
+var _IAMFederationRolesKey = &siqEE
+
+var _IAMFederationSubjectKey = &s8Fn8
+
+var IamIdentityCenterOptions = &sJbjj
+var IamIdentityCenterOptions_enabled = &sdS6p
+var IamIdentityCenterOptions_iamIdentityCenterInstanceArn = &s6sAB
+var IamIdentityCenterOptions_iamRoleForIdentityCenterApplicationArn = &sJsyk
+var IamIdentityCenterOptions_iamIdentityCenterApplicationArn = &syRbJ
+
+var IamIdentityCenterOptionsInput = &s0RnS
+var IamIdentityCenterOptionsInput_enabled = &sSlIm
+var IamIdentityCenterOptionsInput_iamIdentityCenterInstanceArn = &s00Su
+var IamIdentityCenterOptionsInput_iamRoleForIdentityCenterApplicationArn = &s3HIe
+
+var _Id = &stlYD
+
+var _IdentityCenterApplicationARN = &sso2G
+
+var _IdentityCenterInstanceARN = &sePbR
+
+var IdentityCenterOptions = &st5FI
+var IdentityCenterOptions_EnabledAPIAccess = &s8NAP
+var IdentityCenterOptions_IdentityCenterInstanceARN = &sPXGF
+var IdentityCenterOptions_IdentityCenterInstanceRegion = &seAmT
+var IdentityCenterOptions_SubjectKey = &sm2ey
+var IdentityCenterOptions_RolesKey = &sgxkP
+var IdentityCenterOptions_IdentityCenterApplicationARN = &sCt85
+var IdentityCenterOptions_IdentityStoreId = &sPxoY
+
+var IdentityCenterOptionsInput = &s4y5o
+var IdentityCenterOptionsInput_EnabledAPIAccess = &s2h0a
+var IdentityCenterOptionsInput_IdentityCenterInstanceARN = &siJVE
+var IdentityCenterOptionsInput_IdentityCenterInstanceRegion = &sDZ5n
+var IdentityCenterOptionsInput_SubjectKey = &sL7bv
+var IdentityCenterOptionsInput_RolesKey = &s8Hkw
+
+var IdentityCenterOptionsStatus = &s1aZl
+var IdentityCenterOptionsStatus_Options = &si81l
+var IdentityCenterOptionsStatus_Status = &s3CyQ
+
+var _IdentityPoolId = &sBXzg
+
+var _IdentityStoreId = &skdoH
+
+var InboundConnection = &sGHX5
+var InboundConnection_LocalDomainInfo = &sUg6U
+var InboundConnection_RemoteDomainInfo = &sMzVE
+var InboundConnection_ConnectionId = &s47g7
+var InboundConnection_ConnectionStatus = &sYl7B
+var InboundConnection_ConnectionMode = &s0Pys
+
+var _InboundConnections = &soGmo
+var _InboundConnections_member = &sA9h3
+
+var InboundConnectionStatus = &sNJvA
+var InboundConnectionStatus_StatusCode = &siE7K
+var InboundConnectionStatus_Message = &sh7CN
+
+var InboundConnectionStatusCode = &sttZr
+var InboundConnectionStatusCode_PENDING_ACCEPTANCE = &smOSZ
+var InboundConnectionStatusCode_APPROVED = &s86Fz
+var InboundConnectionStatusCode_PROVISIONING = &s32X4
+var InboundConnectionStatusCode_ACTIVE = &shv2P
+var InboundConnectionStatusCode_REJECTING = &sLZp1
+var InboundConnectionStatusCode_REJECTED = &sg279
+var InboundConnectionStatusCode_DELETING = &sCVwt
+var InboundConnectionStatusCode_DELETED = &sMk7y
+
+var _IndexName = &sv9iN
+
+var _IndexSchema = &s2LEP
+
+var IndexStatus = &s3VvC
+var IndexStatus_CREATED = &sWAKz
+var IndexStatus_UPDATED = &sjfAS
+var IndexStatus_DELETED = &sZ7BT
+
+var _IngestionBucketOwnerAccountId = &saUnB
+
+var _IngestionIndexName = &sd6ng
+
+var IngestionInitialScan = &sZRgS
+var IngestionInitialScan_ENABLED = &sAqz3
+var IngestionInitialScan_DISABLED = &s5f8M
+
+var IngestionIssue = &sJ9lo
+var IngestionIssue_Code = &sbvBa
+var IngestionIssue_Message = &sP5Zx
+
+var IngestionIssueCode = &sZhqQ
+var IngestionIssueCode_SOURCE_ACCESS_DENIED = &s9Abf
+var IngestionIssueCode_SOURCE_RESOURCE_NOT_FOUND = &s5dvM
+var IngestionIssueCode_DESTINATION_ACCESS_DENIED = &s7HK1
+var IngestionIssueCode_DESTINATION_RESOURCE_NOT_FOUND = &sQdSe
+var IngestionIssueCode_INTERNAL_SERVER_ERROR = &sRFdy
+
+var _IngestionIssues = &sc8fP
+var _IngestionIssues_member = &sPP9f
+
+var _IngestionJobArn = &sHFDM
+
+var IngestionJobDetail = &stmjA
+var IngestionJobDetail_IngestionJobId = &sUaqw
+var IngestionJobDetail_Arn = &sHNcX
+var IngestionJobDetail_DomainArn = &sRHnJ
+var IngestionJobDetail_DomainName = &sP4EJ
+var IngestionJobDetail_IngestionJobName = &sCxK4
+var IngestionJobDetail_IndexName = &sCAFW
+var IngestionJobDetail_FailureIndexName = &sGVDV
+var IngestionJobDetail_Source = &s1bZr
+var IngestionJobDetail_Status = &sIFSr
+var IngestionJobDetail_CreatedAt = &sZIFb
+var IngestionJobDetail_UpdatedAt = &sQYlh
+var IngestionJobDetail_State = &sExlK
+var IngestionJobDetail_Statistics = &sZBT6
+var IngestionJobDetail_FailureReasons = &s3dXg
+var IngestionJobDetail_ActiveAlerts = &sx33b
+
+var _IngestionJobId = &suf87
+
+var _IngestionJobName = &sQmtv
+
+var IngestionJobS3Source = &sAcEe
+var IngestionJobS3Source_Bucket = &swS0r
+var IngestionJobS3Source_BucketOwnerAccountId = &sIYOz
+var IngestionJobS3Source_KeyPrefix = &sfV5z
+
+var IngestionJobSource = &syvwi
+var IngestionJobSource_S3 = &sw4vZ
+
+var IngestionJobStatus = &swYgG
+var IngestionJobStatus_CREATING = &sYJGO
+var IngestionJobStatus_ACTIVE = &s8mFh
+var IngestionJobStatus_COMPLETED = &sYbea
+var IngestionJobStatus_CANCELLING = &sbFsf
+var IngestionJobStatus_CANCELLED = &swZPq
+var IngestionJobStatus_FAILED = &sAP1t
+var IngestionJobStatus_CREATE_FAILED = &sGwjK
+var IngestionJobStatus_CANCEL_FAILED = &srtjA
+
+var _IngestionJobSummaries = &sx1u5
+var _IngestionJobSummaries_member = &sZAG5
+
+var IngestionJobSummary = &syYn1
+var IngestionJobSummary_IngestionJobId = &sjg0n
+var IngestionJobSummary_Arn = &sT5ho
+var IngestionJobSummary_IngestionJobName = &sSL6E
+var IngestionJobSummary_IndexName = &sYYV8
+var IngestionJobSummary_Status = &sxsvp
+var IngestionJobSummary_CreatedAt = &seHTm
+var IngestionJobSummary_UpdatedAt = &skKFB
+
+var _IngestionMaxResults = &sdJ5F
+
+var _IngestionRoleArn = &s3fjh
+
+var _IngestionS3BucketNameOrArn = &sqXJc
+
+var _IngestionS3KeyPrefix = &sEu1f
+
+var IngestionS3Statistics = &sBBgT
+var IngestionS3Statistics_ObjectsDiscovered = &s4mAV
+var IngestionS3Statistics_ObjectsIngested = &s49aJ
+var IngestionS3Statistics_ObjectsFailed = &sRL9I
+
+var _IngestionSqsArn = &sj6jf
+
+var IngestionState = &sLg8g
+var IngestionState_STARTING = &sbCfz
+var IngestionState_SCANNING = &s41NS
+var IngestionState_INGESTION_IN_PROGRESS = &sDS7M
+var IngestionState_INGESTION_COMPLETE = &syDmY
+var IngestionState_STOPPED = &sOucH
+var IngestionState_FAILED = &si69i
+
+var IngestionStatistics = &sm0Yk
+var IngestionStatistics_S3 = &sNOR5
+
+var _IngestionStreamArn = &sbORB
+
+var IngestionStreamBucketConfig = &sgjtp
+var IngestionStreamBucketConfig_Bucket = &seeeV
+var IngestionStreamBucketConfig_BucketOwnerAccountId = &sr14Y
+var IngestionStreamBucketConfig_InitialScan = &s7Ytm
+
+var _IngestionStreamBucketConfigs = &sCDyl
+var _IngestionStreamBucketConfigs_member = &sgkOE
+
+var IngestionStreamDetail = &sBvsg
+var IngestionStreamDetail_IngestionStreamId = &saJtB
+var IngestionStreamDetail_Arn = &sCZAj
+var IngestionStreamDetail_DomainArn = &sbhM2
+var IngestionStreamDetail_DomainName = &sAtwF
+var IngestionStreamDetail_IngestionStreamName = &s3MBJ
+var IngestionStreamDetail_IndexName = &s8NfE
+var IngestionStreamDetail_FailureIndexName = &sgwON
+var IngestionStreamDetail_Source = &sAwUW
+var IngestionStreamDetail_RoleArn = &sOiSB
+var IngestionStreamDetail_Status = &sZDAS
+var IngestionStreamDetail_CreatedAt = &sRmnW
+var IngestionStreamDetail_UpdatedAt = &sbwpm
+var IngestionStreamDetail_State = &suZj1
+var IngestionStreamDetail_Statistics = &sV0S6
+var IngestionStreamDetail_FailureReasons = &sAJPM
+var IngestionStreamDetail_ActiveAlerts = &sv27E
+
+var _IngestionStreamId = &sF3yc
+
+var _IngestionStreamName = &szgtR
+
+var IngestionStreamS3Source = &sm9qb
+var IngestionStreamS3Source_SqsArn = &sESnl
+var IngestionStreamS3Source_Buckets = &s1wKL
+
+var IngestionStreamSource = &sNuJB
+var IngestionStreamSource_S3 = &sVg5S
+
+var IngestionStreamStatus = &sDdn5
+var IngestionStreamStatus_CREATING = &sSOi1
+var IngestionStreamStatus_ACTIVE = &sENnE
+var IngestionStreamStatus_DELETING = &sSydi
+var IngestionStreamStatus_DELETED = &sAdZF
+var IngestionStreamStatus_CREATE_FAILED = &sjGvd
+var IngestionStreamStatus_DELETE_FAILED = &sfQKS
+
+var _IngestionStreamSummaries = &s2LC7
+var _IngestionStreamSummaries_member = &s2Vvw
+
+var IngestionStreamSummary = &syaa9
+var IngestionStreamSummary_IngestionStreamId = &sumgA
+var IngestionStreamSummary_Arn = &sZ2bh
+var IngestionStreamSummary_IngestionStreamName = &scN2x
+var IngestionStreamSummary_IndexName = &sMP3I
+var IngestionStreamSummary_Status = &skGqO
+var IngestionStreamSummary_CreatedAt = &sjJyv
+var IngestionStreamSummary_UpdatedAt = &sPAvS
+
+var InitiatedBy = &s7zCg
+var InitiatedBy_CUSTOMER = &s73yj
+var InitiatedBy_SERVICE = &s3i85
+
+var Insight = &sLUzf
+var Insight_InsightId = &szEJa
+var Insight_DisplayName = &sPWIF
+var Insight_Type = &svlfK
+var Insight_Priority = &s1bJj
+var Insight_Status = &ssoj6
+var Insight_CreationTime = &sCELQ
+var Insight_UpdateTime = &sXZHe
+var Insight_IsExperimental = &sjT5l
+
+var InsightEntity = &sXTW8
+var InsightEntity_Type = &sDueX
+var InsightEntity_Value = &sT1B9
+
+var InsightEntityType = &sCipt
+var InsightEntityType_ACCOUNT = &smese
+var InsightEntityType_DOMAIN = &sBghI
+
+var _InsightEntityValue = &sDTyd
+
+var InsightFeedbackEntity = &sFjwt
+var InsightFeedbackEntity_Type = &s1XfA
+var InsightFeedbackEntity_Value = &s0TPi
+
+var InsightFeedbackEntityType = &sCdzK
+var InsightFeedbackEntityType_DOMAIN = &sr9VZ
+
+var _InsightFeedbackText = &s4hXe
+
+var InsightFeedbackThumbs = &sY7gO
+var InsightFeedbackThumbs_UP = &sW2mG
+var InsightFeedbackThumbs_DOWN = &sVFvx
+
+var InsightField = &sP9mI
+var InsightField_Name = &sB6vF
+var InsightField_Type = &so3vp
+var InsightField_Value = &sI0bV
+
+var _InsightFieldList = &seycu
+var _InsightFieldList_member = &sLwdX
+
+var InsightFieldType = &sB9ZH
+var InsightFieldType_TEXT = &sT3oI
+var InsightFieldType_METRIC = &sx1O3
+
+var _InsightList = &syog5
+var _InsightList_member = &sO77e
+
+var _InsightPageSize = &sptDU
+
+var InsightPriorityLevel = &sd0q5
+var InsightPriorityLevel_CRITICAL = &sjAxQ
+var InsightPriorityLevel_HIGH = &sIQAC
+var InsightPriorityLevel_MEDIUM = &sjbbN
+var InsightPriorityLevel_LOW = &s5QWW
+
+var InsightResponseStatus = &sTQvw
+var InsightResponseStatus_SUCCESS = &suIs4
+var InsightResponseStatus_ERROR = &styLc
+
+var InsightSortOrder = &sApcv
+var InsightSortOrder_ASC = &sgbXD
+var InsightSortOrder_DESC = &sBgTw
+
+var InsightStatus = &s7vIh
+var InsightStatus_ACTIVE = &saI5u
+var InsightStatus_RESOLVED = &srxEk
+var InsightStatus_DISMISSED = &srrXb
+
+var InsightTimeRange = &sVARh
+var InsightTimeRange_From = &sbqX0
+var InsightTimeRange_To = &s71qm
+
+var InsightType = &sryLN
+var InsightType_EVENT = &s1vpf
+var InsightType_RECOMMENDATION = &sbDBB
+
+var _InstanceCount = &sERT7
+
+var InstanceCountLimits = &sGHB1
+var InstanceCountLimits_MinimumInstanceCount = &sMXie
+var InstanceCountLimits_MaximumInstanceCount = &suTRm
+
+var InstanceLimits = &sbwJg
+var InstanceLimits_InstanceCountLimits = &sJ561
+
+var _InstanceRole = &sIC7W
+
+var _InstanceRoleList = &sdb1U
+var _InstanceRoleList_member = &sTHuS
+
+var InstanceTypeDetails = &sNTtm
+var InstanceTypeDetails_InstanceType = &sIN7h
+var InstanceTypeDetails_EncryptionEnabled = &sHE7F
+var InstanceTypeDetails_CognitoEnabled = &scdzp
+var InstanceTypeDetails_AppLogsEnabled = &sWv68
+var InstanceTypeDetails_AdvancedSecurityEnabled = &sRKHt
+var InstanceTypeDetails_WarmEnabled = &sPum2
+var InstanceTypeDetails_InstanceRole = &sHjPe
+var InstanceTypeDetails_AvailabilityZones = &swwkK
+
+var _InstanceTypeDetailsList = &siNli
+var _InstanceTypeDetailsList_member = &scX0j
+
+var _InstanceTypeString = &spyjj
+
+var _Integer = &saffA
+
+var _IntegerClass = &spZMC
+
+var InternalException = &sWH49
+var InternalException_message = &slXjA
+
+var InvalidPaginationTokenException = &skE7r
+var InvalidPaginationTokenException_message = &sjrKw
+
+var InvalidTypeException = &sauym
+var InvalidTypeException_message = &sqANR
+
+var IPAddressType = &sBWs9
+var IPAddressType_IPV4 = &svKFH
+var IPAddressType_DUALSTACK = &sAmOo
+
+var IPAddressTypeStatus = &sGGLn
+var IPAddressTypeStatus_Options = &sXK0a
+var IPAddressTypeStatus_Status = &s6DB2
+
+var _Issue = &sy0dF
+
+var _Issues = &sWDZN
+var _Issues_member = &si4jU
+
+var _JwksUrl = &sMTjQ
+
+var JWTOptionsInput = &sQAT3
+var JWTOptionsInput_Enabled = &svZmI
+var JWTOptionsInput_SubjectKey = &sIx3u
+var JWTOptionsInput_RolesKey = &s3Oc6
+var JWTOptionsInput_JwksUrl = &sxcOt
+var JWTOptionsInput_PublicKey = &sZRQl
+
+var JWTOptionsOutput = &sLYm0
+var JWTOptionsOutput_Enabled = &s5Xmk
+var JWTOptionsOutput_SubjectKey = &s7sxU
+var JWTOptionsOutput_RolesKey = &snxhc
+var JWTOptionsOutput_JwksUrl = &sSL3r
+var JWTOptionsOutput_PublicKey = &sU2an
+
+var KeyStoreAccessOption = &sNK68
+var KeyStoreAccessOption_KeyAccessRoleArn = &sJW5j
+var KeyStoreAccessOption_KeyStoreAccessEnabled = &shj9c
+
+var _KmsKeyArn = &sNyb9
+
+var _KmsKeyId = &sKbe2
+
+var _LastUpdated = &sMZ75
+
+var _LicenseFilepath = &sAwD6
+
+var LimitExceededException = &seC8n
+var LimitExceededException_message = &sjZ9s
+
+var _LimitName = &sDLBp
+
+var Limits = &swyBx
+var Limits_StorageTypes = &s83w6
+var Limits_InstanceLimits = &srMM8
+var Limits_AdditionalLimits = &s3aiy
+
+var _LimitsByRole = &s2na6
+var _LimitsByRole_key = &sMg21
+var _LimitsByRole_value = &sITwd
+
+var _LimitValue = &sGxy4
+
+var _LimitValueList = &s8DIu
+var _LimitValueList_member = &sEnRW
+
+var LogPublishingOption = &sbDYc
+var LogPublishingOption_CloudWatchLogsLogGroupArn = &sAHMU
+var LogPublishingOption_Enabled = &s19lH
+
+var _LogPublishingOptions = &sUNlZ
+var _LogPublishingOptions_key = &scHiY
+var _LogPublishingOptions_value = &sMUS1
+
+var LogPublishingOptionsStatus = &sCH8i
+var LogPublishingOptionsStatus_Options = &sd4hn
+var LogPublishingOptionsStatus_Status = &sDdKr
+
+var LogType = &sRHSF
+var LogType_INDEX_SLOW_LOGS = &s20xl
+var LogType_SEARCH_SLOW_LOGS = &sfveH
+var LogType_ES_APPLICATION_LOGS = &s4XiC
+var LogType_AUDIT_LOGS = &s8MiG
+
+var _Long = &shAv0
+
+var MaintenanceStatus = &s6wQC
+var MaintenanceStatus_PENDING = &sK0qa
+var MaintenanceStatus_IN_PROGRESS = &sO4fa
+var MaintenanceStatus_COMPLETED = &siBN0
+var MaintenanceStatus_FAILED = &spfWq
+var MaintenanceStatus_TIMED_OUT = &sQ2c1
+
+var _MaintenanceStatusMessage = &ssQhB
+
+var MaintenanceType = &sD7XY
+var MaintenanceType_REBOOT_NODE = &sosai
+var MaintenanceType_RESTART_SEARCH_PROCESS = &sxBTs
+var MaintenanceType_RESTART_DASHBOARD = &sjpBP
+
+var MasterNodeStatus = &snrDq
+var MasterNodeStatus_Available = &shq7t
+var MasterNodeStatus_UnAvailable = &sxg2v
+
+var MasterUserOptions = &s3zOj
+var MasterUserOptions_MasterUserARN = &sBR32
+var MasterUserOptions_MasterUserName = &s8yXm
+var MasterUserOptions_MasterUserPassword = &stFYt
+
+var _MaximumInstanceCount = &sM1aV
+
+var _MaxResults = &sXYwW
+
+var _Message = &sJJJN
+
+var _MetadataCategory = &stVjU
+
+var _MetadataCategoryList = &ssecV
+var _MetadataCategoryList_member = &sj2Xj
+
+var MigrationError = &sRxfG
+var MigrationError_code = &swjjS
+var MigrationError_message = &sV9Sh
+
+var MigrationOptions = &siuPQ
+var MigrationOptions_source = &sd17W
+var MigrationOptions_workspace = &s0e5g
+var MigrationOptions_exportOptions = &s4Tkq
+var MigrationOptions_conflictResolution = &sGgeo
+
+var MigrationSource = &spydz
+var MigrationSource_datasourceArn = &st6Ga
+
+var MigrationSummary = &s3qgg
+var MigrationSummary_migrationId = &sHerO
+var MigrationSummary_status = &sLBTP
+var MigrationSummary_applicationId = &sG8G8
+var MigrationSummary_source = &sZz5X
+var MigrationSummary_exportedCount = &sd7x5
+var MigrationSummary_importedCount = &sV3xC
+var MigrationSummary_error = &sEWnz
+var MigrationSummary_createdAt = &sPbVg
+var MigrationSummary_updatedAt = &sVnLP
+
+var _MigrationSummaryList = &s649V
+var _MigrationSummaryList_member = &sLWAI
+
+var MigrationWorkspace = &sACt1
+var MigrationWorkspace_workspaceId = &ss0oL
+var MigrationWorkspace_createWorkspace = &sXaHo
+var MigrationWorkspace_name = &sMRLs
+var MigrationWorkspace_type = &sqalZ
+
+var _MinimumInstanceCount = &sj4OG
+
+var ModifyingProperties = &sO1NK
+var ModifyingProperties_Name = &sWsmc
+var ModifyingProperties_ActiveValue = &sbOLt
+var ModifyingProperties_PendingValue = &suH6x
+var ModifyingProperties_ValueType = &sx6nF
+
+var _ModifyingPropertiesList = &spBAi
+var _ModifyingPropertiesList_member = &sTYJE
+
+var NaturalLanguageQueryGenerationCurrentState = &s4i1W
+var NaturalLanguageQueryGenerationCurrentState_NotEnabled = &sSbFl
+var NaturalLanguageQueryGenerationCurrentState_EnableComplete = &sxK7l
+var NaturalLanguageQueryGenerationCurrentState_EnableInProgress = &slLhf
+var NaturalLanguageQueryGenerationCurrentState_EnableFailed = &sD4Le
+var NaturalLanguageQueryGenerationCurrentState_DisableComplete = &sc8Tw
+var NaturalLanguageQueryGenerationCurrentState_DisableInProgress = &szV7R
+var NaturalLanguageQueryGenerationCurrentState_DisableFailed = &sEgcC
+
+var NaturalLanguageQueryGenerationDesiredState = &sXLD0
+var NaturalLanguageQueryGenerationDesiredState_Enabled = &sEPS5
+var NaturalLanguageQueryGenerationDesiredState_Disabled = &sSTPJ
+
+var NaturalLanguageQueryGenerationOptionsInput = &stLhg
+var NaturalLanguageQueryGenerationOptionsInput_DesiredState = &sAZUM
+
+var NaturalLanguageQueryGenerationOptionsOutput = &suxAZ
+var NaturalLanguageQueryGenerationOptionsOutput_DesiredState = &s12tP
+var NaturalLanguageQueryGenerationOptionsOutput_CurrentState = &sNXrF
+
+var _NextToken = &sEW8R
+
+var NodeConfig = &sccGt
+var NodeConfig_Enabled = &sNk2O
+var NodeConfig_Type = &s7x70
+var NodeConfig_Count = &s93pS
+
+var _NodeId = &scHY2
+
+var NodeOption = &sKaLY
+var NodeOption_NodeType = &sx0ra
+var NodeOption_NodeConfig = &s9Lhr
+
+var _NodeOptionsList = &sF2EX
+var _NodeOptionsList_member = &snjgZ
+
+var NodeOptionsNodeType = &sbLFE
+var NodeOptionsNodeType_COORDINATOR = &szDn6
+
+var NodeStatus = &sB8Gf
+var NodeStatus_Active = &s8wHR
+var NodeStatus_StandBy = &sSvfo
+var NodeStatus_NotAvailable = &sz3yc
+
+var NodeToNodeEncryptionOptions = &sXIbC
+var NodeToNodeEncryptionOptions_Enabled = &sBRvc
+
+var NodeToNodeEncryptionOptionsStatus = &s8bnt
+var NodeToNodeEncryptionOptionsStatus_Options = &s5Fsp
+var NodeToNodeEncryptionOptionsStatus_Status = &sOPnx
+
+var NodeType = &sDWgb
+var NodeType_Data = &sYCNF
+var NodeType_Ultrawarm = &sJppk
+var NodeType_Master = &scjbg
+var NodeType_Warm = &sKY2O
+
+var _NonEmptyString = &s5PaG
+
+var _NumberOfAZs = &s0pMO
+
+var _NumberOfNodes = &sH4t4
+
+var _NumberOfShards = &s6FGt
+
+var OffPeakWindow = &sq3NL
+var OffPeakWindow_WindowStartTime = &sVNN4
+
+var OffPeakWindowOptions = &sF84A
+var OffPeakWindowOptions_Enabled = &s3jGf
+var OffPeakWindowOptions_OffPeakWindow = &sSHzt
+
+var OffPeakWindowOptionsStatus = &skaKr
+var OffPeakWindowOptionsStatus_Options = &ssZFM
+var OffPeakWindowOptionsStatus_Status = &sHON3
+
+var OpenSearchPartitionInstanceType = &stQGO
+var OpenSearchPartitionInstanceType_m3_medium_search = &saItr
+var OpenSearchPartitionInstanceType_m3_large_search = &sv11K
+var OpenSearchPartitionInstanceType_m3_xlarge_search = &sxKHR
+var OpenSearchPartitionInstanceType_m3_2xlarge_search = &snHKQ
+var OpenSearchPartitionInstanceType_m4_large_search = &s0uOz
+var OpenSearchPartitionInstanceType_m4_xlarge_search = &sKGfF
+var OpenSearchPartitionInstanceType_m4_2xlarge_search = &soe1A
+var OpenSearchPartitionInstanceType_m4_4xlarge_search = &siLM7
+var OpenSearchPartitionInstanceType_m4_10xlarge_search = &sDrq7
+var OpenSearchPartitionInstanceType_m5_large_search = &spz2m
+var OpenSearchPartitionInstanceType_m5_xlarge_search = &sP1Xb
+var OpenSearchPartitionInstanceType_m5_2xlarge_search = &sXxHX
+var OpenSearchPartitionInstanceType_m5_4xlarge_search = &sTk3t
+var OpenSearchPartitionInstanceType_m5_12xlarge_search = &scAF5
+var OpenSearchPartitionInstanceType_m5_24xlarge_search = &s475m
+var OpenSearchPartitionInstanceType_r5_large_search = &sfajZ
+var OpenSearchPartitionInstanceType_r5_xlarge_search = &s8GlZ
+var OpenSearchPartitionInstanceType_r5_2xlarge_search = &sVl6z
+var OpenSearchPartitionInstanceType_r5_4xlarge_search = &soub5
+var OpenSearchPartitionInstanceType_r5_12xlarge_search = &s710g
+var OpenSearchPartitionInstanceType_r5_24xlarge_search = &sz8GX
+var OpenSearchPartitionInstanceType_c5_large_search = &sDBSL
+var OpenSearchPartitionInstanceType_c5_xlarge_search = &soRyE
+var OpenSearchPartitionInstanceType_c5_2xlarge_search = &sDJuH
+var OpenSearchPartitionInstanceType_c5_4xlarge_search = &s67WS
+var OpenSearchPartitionInstanceType_c5_9xlarge_search = &s2jWN
+var OpenSearchPartitionInstanceType_c5_18xlarge_search = &slzMY
+var OpenSearchPartitionInstanceType_t3_nano_search = &s54Kh
+var OpenSearchPartitionInstanceType_t3_micro_search = &sBESd
+var OpenSearchPartitionInstanceType_t3_small_search = &szfrX
+var OpenSearchPartitionInstanceType_t3_medium_search = &sw6ds
+var OpenSearchPartitionInstanceType_t3_large_search = &sxWOV
+var OpenSearchPartitionInstanceType_t3_xlarge_search = &sL5Gb
+var OpenSearchPartitionInstanceType_t3_2xlarge_search = &sjzxG
+var OpenSearchPartitionInstanceType_or1_medium_search = &sqYdb
+var OpenSearchPartitionInstanceType_or1_large_search = &s1njW
+var OpenSearchPartitionInstanceType_or1_xlarge_search = &s1kPf
+var OpenSearchPartitionInstanceType_or1_2xlarge_search = &sHR99
+var OpenSearchPartitionInstanceType_or1_4xlarge_search = &seNif
+var OpenSearchPartitionInstanceType_or1_8xlarge_search = &ss1Jt
+var OpenSearchPartitionInstanceType_or1_12xlarge_search = &shSAV
+var OpenSearchPartitionInstanceType_or1_16xlarge_search = &sCcBa
+var OpenSearchPartitionInstanceType_ultrawarm1_medium_search = &sasEm
+var OpenSearchPartitionInstanceType_ultrawarm1_large_search = &sJx0U
+var OpenSearchPartitionInstanceType_ultrawarm1_xlarge_search = &suVi3
+var OpenSearchPartitionInstanceType_t2_micro_search = &sHbmo
+var OpenSearchPartitionInstanceType_t2_small_search = &sSOiW
+var OpenSearchPartitionInstanceType_t2_medium_search = &stxZq
+var OpenSearchPartitionInstanceType_r3_large_search = &sOd8S
+var OpenSearchPartitionInstanceType_r3_xlarge_search = &s6PyY
+var OpenSearchPartitionInstanceType_r3_2xlarge_search = &spqLS
+var OpenSearchPartitionInstanceType_r3_4xlarge_search = &sJ4y1
+var OpenSearchPartitionInstanceType_r3_8xlarge_search = &sl0l5
+var OpenSearchPartitionInstanceType_i2_xlarge_search = &s4W0z
+var OpenSearchPartitionInstanceType_i2_2xlarge_search = &scUpX
+var OpenSearchPartitionInstanceType_d2_xlarge_search = &sh3Im
+var OpenSearchPartitionInstanceType_d2_2xlarge_search = &sdJkP
+var OpenSearchPartitionInstanceType_d2_4xlarge_search = &sujx6
+var OpenSearchPartitionInstanceType_d2_8xlarge_search = &sM68F
+var OpenSearchPartitionInstanceType_c4_large_search = &s0lgV
+var OpenSearchPartitionInstanceType_c4_xlarge_search = &sVLgd
+var OpenSearchPartitionInstanceType_c4_2xlarge_search = &sY2u5
+var OpenSearchPartitionInstanceType_c4_4xlarge_search = &sqDYk
+var OpenSearchPartitionInstanceType_c4_8xlarge_search = &s2ZCQ
+var OpenSearchPartitionInstanceType_r4_large_search = &synWN
+var OpenSearchPartitionInstanceType_r4_xlarge_search = &s1XK9
+var OpenSearchPartitionInstanceType_r4_2xlarge_search = &shTUN
+var OpenSearchPartitionInstanceType_r4_4xlarge_search = &sIrIW
+var OpenSearchPartitionInstanceType_r4_8xlarge_search = &sb4BX
+var OpenSearchPartitionInstanceType_r4_16xlarge_search = &syuRS
+var OpenSearchPartitionInstanceType_i3_large_search = &sKLfS
+var OpenSearchPartitionInstanceType_i3_xlarge_search = &saf0v
+var OpenSearchPartitionInstanceType_i3_2xlarge_search = &skAlt
+var OpenSearchPartitionInstanceType_i3_4xlarge_search = &slK7s
+var OpenSearchPartitionInstanceType_i3_8xlarge_search = &sTptV
+var OpenSearchPartitionInstanceType_i3_16xlarge_search = &syXnS
+var OpenSearchPartitionInstanceType_r6g_large_search = &sreWm
+var OpenSearchPartitionInstanceType_r6g_xlarge_search = &szvRu
+var OpenSearchPartitionInstanceType_r6g_2xlarge_search = &sS5Cx
+var OpenSearchPartitionInstanceType_r6g_4xlarge_search = &sFbq9
+var OpenSearchPartitionInstanceType_r6g_8xlarge_search = &sw994
+var OpenSearchPartitionInstanceType_r6g_12xlarge_search = &s15Hx
+var OpenSearchPartitionInstanceType_m6g_large_search = &s47f5
+var OpenSearchPartitionInstanceType_m6g_xlarge_search = &s9GKq
+var OpenSearchPartitionInstanceType_m6g_2xlarge_search = &sOzhE
+var OpenSearchPartitionInstanceType_m6g_4xlarge_search = &snQd8
+var OpenSearchPartitionInstanceType_m6g_8xlarge_search = &syACM
+var OpenSearchPartitionInstanceType_m6g_12xlarge_search = &sJrKu
+var OpenSearchPartitionInstanceType_c6g_large_search = &sWsKy
+var OpenSearchPartitionInstanceType_c6g_xlarge_search = &snnwq
+var OpenSearchPartitionInstanceType_c6g_2xlarge_search = &s3veN
+var OpenSearchPartitionInstanceType_c6g_4xlarge_search = &sQhHG
+var OpenSearchPartitionInstanceType_c6g_8xlarge_search = &s4FVB
+var OpenSearchPartitionInstanceType_c6g_12xlarge_search = &s6Wpd
+var OpenSearchPartitionInstanceType_r6gd_large_search = &sEgMU
+var OpenSearchPartitionInstanceType_r6gd_xlarge_search = &sspcO
+var OpenSearchPartitionInstanceType_r6gd_2xlarge_search = &sPyue
+var OpenSearchPartitionInstanceType_r6gd_4xlarge_search = &s7qCj
+var OpenSearchPartitionInstanceType_r6gd_8xlarge_search = &stpQh
+var OpenSearchPartitionInstanceType_r6gd_12xlarge_search = &sjitI
+var OpenSearchPartitionInstanceType_r6gd_16xlarge_search = &s3adQ
+var OpenSearchPartitionInstanceType_t4g_small_search = &sq6Pg
+var OpenSearchPartitionInstanceType_t4g_medium_search = &sgVkQ
+
+var OpenSearchWarmPartitionInstanceType = &smj9I
+var OpenSearchWarmPartitionInstanceType_ultrawarm1_medium_search = &siCiO
+var OpenSearchWarmPartitionInstanceType_ultrawarm1_large_search = &swjf4
+var OpenSearchWarmPartitionInstanceType_ultrawarm1_xlarge_search = &sSCoi
+
+var OptionState = &sUaBo
+var OptionState_RequiresIndexDocuments = &su3eO
+var OptionState_Processing = &sVjm7
+var OptionState_Active = &sj0W4
+
+var OptionStatus = &sYQ2c
+var OptionStatus_CreationDate = &swzmE
+var OptionStatus_UpdateDate = &svqFg
+var OptionStatus_UpdateVersion = &syfN1
+var OptionStatus_State = &sPtlF
+var OptionStatus_PendingDeletion = &sd4gp
+
+var OutboundConnection = &sR4Yp
+var OutboundConnection_LocalDomainInfo = &sieLu
+var OutboundConnection_RemoteDomainInfo = &szbGI
+var OutboundConnection_ConnectionId = &siQv1
+var OutboundConnection_ConnectionAlias = &suffr
+var OutboundConnection_ConnectionStatus = &sti1A
+var OutboundConnection_ConnectionMode = &s7Ftj
+var OutboundConnection_ConnectionProperties = &sHV7f
+
+var _OutboundConnections = &sXfSx
+var _OutboundConnections_member = &s0HnY
+
+var OutboundConnectionStatus = &sCa9V
+var OutboundConnectionStatus_StatusCode = &s2l4v
+var OutboundConnectionStatus_Message = &sQUoV
+
+var OutboundConnectionStatusCode = &sARJd
+var OutboundConnectionStatusCode_VALIDATING = &sMHqY
+var OutboundConnectionStatusCode_VALIDATION_FAILED = &s6hWg
+var OutboundConnectionStatusCode_PENDING_ACCEPTANCE = &sa92t
+var OutboundConnectionStatusCode_APPROVED = &sLdSf
+var OutboundConnectionStatusCode_PROVISIONING = &s8JvF
+var OutboundConnectionStatusCode_ACTIVE = &sajyG
+var OutboundConnectionStatusCode_REJECTING = &sp7eH
+var OutboundConnectionStatusCode_REJECTED = &sojNp
+var OutboundConnectionStatusCode_DELETING = &s3Wsv
+var OutboundConnectionStatusCode_DELETED = &soKTV
+
+var OverallChangeStatus = &shmeQ
+var OverallChangeStatus_PENDING = &s23I4
+var OverallChangeStatus_PROCESSING = &sB76k
+var OverallChangeStatus_COMPLETED = &sOMwM
+var OverallChangeStatus_FAILED = &svIRO
+
+var _OwnerId = &sDYTt
+
+var PackageAssociationConfiguration = &sqAyG
+var PackageAssociationConfiguration_KeyStoreAccessOption = &shNgB
+
+var PackageConfiguration = &sW4HS
+var PackageConfiguration_LicenseRequirement = &s8tEj
+var PackageConfiguration_LicenseFilepath = &sIZQQ
+var PackageConfiguration_ConfigurationRequirement = &sTTmH
+var PackageConfiguration_RequiresRestartForConfigurationUpdate = &sTFkC
+
+var _PackageDescription = &sGIjz
+
+var PackageDetails = &sz0Wh
+var PackageDetails_PackageID = &sWdx0
+var PackageDetails_PackageName = &s8FOF
+var PackageDetails_PackageType = &swYii
+var PackageDetails_PackageDescription = &sozw2
+var PackageDetails_PackageStatus = &sZ7kE
+var PackageDetails_CreatedAt = &sQteT
+var PackageDetails_LastUpdatedAt = &sLdq6
+var PackageDetails_AvailablePackageVersion = &sFqJD
+var PackageDetails_ErrorDetails = &sjj18
+var PackageDetails_EngineVersion = &svVYu
+var PackageDetails_AvailablePluginProperties = &sGqqz
+var PackageDetails_AvailablePackageConfiguration = &slyz6
+var PackageDetails_AllowListedUserList = &spKX0
+var PackageDetails_PackageOwner = &ssTDj
+var PackageDetails_PackageVendingOptions = &s3q9g
+var PackageDetails_PackageEncryptionOptions = &soAW7
+
+var PackageDetailsForAssociation = &sRsoa
+var PackageDetailsForAssociation_PackageID = &slQ3g
+var PackageDetailsForAssociation_PrerequisitePackageIDList = &siRTt
+var PackageDetailsForAssociation_AssociationConfiguration = &sxJRl
+
+var _PackageDetailsForAssociationList = &s8iHf
+var _PackageDetailsForAssociationList_member = &sIOU6
+
+var _PackageDetailsList = &s5VVL
+var _PackageDetailsList_member = &sG7Jx
+
+var PackageEncryptionOptions = &sLAif
+var PackageEncryptionOptions_KmsKeyIdentifier = &sOzBd
+var PackageEncryptionOptions_EncryptionEnabled = &sqbmB
+
+var _PackageID = &sERfe
+
+var _PackageIDList = &scGns
+var _PackageIDList_member = &sgQjh
+
+var _PackageName = &sjV4I
+
+var _PackageOwner = &srd3K
+
+var PackageScopeOperationEnum = &s4E8P
+var PackageScopeOperationEnum_ADD = &s6wda
+var PackageScopeOperationEnum_OVERRIDE = &sUmzl
+var PackageScopeOperationEnum_REMOVE = &ssf1X
+
+var PackageSource = &sznrp
+var PackageSource_S3BucketName = &sP4EA
+var PackageSource_S3Key = &so7kR
+
+var PackageStatus = &s49SE
+var PackageStatus_COPYING = &sYA7c
+var PackageStatus_COPY_FAILED = &sZOXJ
+var PackageStatus_VALIDATING = &s09BV
+var PackageStatus_VALIDATION_FAILED = &sqww3
+var PackageStatus_AVAILABLE = &sjMvs
+var PackageStatus_DELETING = &s9ND5
+var PackageStatus_DELETED = &s9MWp
+var PackageStatus_DELETE_FAILED = &sNpJV
+
+var PackageType = &s8lNG
+var PackageType_TXT_DICTIONARY = &szUaa
+var PackageType_ZIP_PLUGIN = &sGtWC
+var PackageType_PACKAGE_LICENSE = &sGz8B
+var PackageType_PACKAGE_CONFIG = &sOPVN
+
+var _PackageUser = &sB9zf
+
+var _PackageUserList = &syh9D
+var _PackageUserList_member = &sqtVW
+
+var PackageVendingOptions = &sbkWj
+var PackageVendingOptions_VendingEnabled = &sZ6hA
+
+var _PackageVersion = &setJC
+
+var PackageVersionHistory = &sR2Rr
+var PackageVersionHistory_PackageVersion = &svcQb
+var PackageVersionHistory_CommitMessage = &sgdBQ
+var PackageVersionHistory_CreatedAt = &smYMM
+var PackageVersionHistory_PluginProperties = &sF1BC
+var PackageVersionHistory_PackageConfiguration = &sGXPf
+
+var _PackageVersionHistoryList = &srJDz
+var _PackageVersionHistoryList_member = &sQqK1
+
+var _Password = &sk0cx
+
+var PauseState = &s7GJU
+var PauseState_ACTIVE = &snk3Z
+var PauseState_COMPLETED = &svUki
+var PauseState_SCHEDULED = &s07Os
+var PauseState_DISABLED = &s9d2p
+
+var _PluginClassName = &su8JK
+
+var _PluginDescription = &snTwH
+
+var _PluginName = &sEFoJ
+
+var PluginProperties = &sA4Cf
+var PluginProperties_Name = &sem8l
+var PluginProperties_Description = &sfVQV
+var PluginProperties_Version = &sMT8v
+var PluginProperties_ClassName = &sOJdi
+var PluginProperties_UncompressedSizeInBytes = &snJRt
+
+var _PluginVersion = &sH19W
+
+var _PolicyDocument = &sYAeA
+
+var PrincipalType = &stfxZ
+var PrincipalType_AWS_ACCOUNT = &sDod0
+var PrincipalType_AWS_SERVICE = &sM2rN
+
+var PrometheusDirectQueryDataSource = &soQaM
+var PrometheusDirectQueryDataSource_RoleArn = &sQEE6
+var PrometheusDirectQueryDataSource_WorkspaceArn = &sqOsM
+
+var PropertyValueType = &s9s3T
+var PropertyValueType_PLAIN_TEXT = &sBeog
+var PropertyValueType_STRINGIFIED_JSON = &sSFan
+
+var RecurringCharge = &sM3Ep
+var RecurringCharge_RecurringChargeAmount = &sSZLQ
+var RecurringCharge_RecurringChargeFrequency = &sEj63
+
+var _RecurringChargeList = &s8i1e
+var _RecurringChargeList_member = &si6Jy
+
+var _ReferencePath = &syVIJ
+
+var _Region = &ssvEb
+
+var _RegionsList = &syP7y
+var _RegionsList_member = &s14nb
+
+var ReplicationPeer = &s2Ag1
+var ReplicationPeer_PeerDomainArn = &s3N4A
+var ReplicationPeer_PeerRole = &sd98Z
+var ReplicationPeer_Status = &sJt6E
+var ReplicationPeer_StatusMessage = &snr84
+
+var _ReplicationPeerList = &suJ18
+var _ReplicationPeerList_member = &s8thq
+
+var ReplicationRole = &sa60s
+var ReplicationRole_PRIMARY = &sctHG
+var ReplicationRole_SECONDARY = &sWinO
+
+var ReplicationStatus = &snHC0
+var ReplicationStatus_PENDING_SETUP = &svdoi
+var ReplicationStatus_ACTIVE = &sXMQh
+var ReplicationStatus_SWITCHING_OVER = &seOtu
+var ReplicationStatus_FAILING_OVER = &sAqpj
+var ReplicationStatus_PENDING_REMOVAL = &sYEYD
+var ReplicationStatus_DETACHED = &sN0Y9
+var ReplicationStatus_EJECTED = &sFkAW
+var ReplicationStatus_FAILED = &seEtA
+
+var _ReplicationStatusMessage = &sfAQW
+
+var _RequestId = &sq0Uy
+
+var RequirementLevel = &sgzWT
+var RequirementLevel_REQUIRED = &s9nqv
+var RequirementLevel_OPTIONAL = &sygCy
+var RequirementLevel_NONE = &sq8M0
+
+var _ReservationToken = &sjJS3
+
+var ReservedInstance = &sx8iK
+var ReservedInstance_ReservationName = &siv0e
+var ReservedInstance_ReservedInstanceId = &sVkDj
+var ReservedInstance_BillingSubscriptionId = &s0q8H
+var ReservedInstance_ReservedInstanceOfferingId = &sVrmj
+var ReservedInstance_InstanceType = &sfktT
+var ReservedInstance_StartTime = &sPlZP
+var ReservedInstance_Duration = &sEK6y
+var ReservedInstance_FixedPrice = &s8hTV
+var ReservedInstance_UsagePrice = &shzBY
+var ReservedInstance_CurrencyCode = &sPfWf
+var ReservedInstance_InstanceCount = &sQoUJ
+var ReservedInstance_State = &s0QuE
+var ReservedInstance_PaymentOption = &sAvq8
+var ReservedInstance_RecurringCharges = &sgWU1
+
+var _ReservedInstanceList = &sEgWR
+var _ReservedInstanceList_member = &s45P9
+
+var ReservedInstanceOffering = &s4b59
+var ReservedInstanceOffering_ReservedInstanceOfferingId = &sa40w
+var ReservedInstanceOffering_InstanceType = &sUji3
+var ReservedInstanceOffering_Duration = &sdBT7
+var ReservedInstanceOffering_FixedPrice = &sNipG
+var ReservedInstanceOffering_UsagePrice = &spYYv
+var ReservedInstanceOffering_CurrencyCode = &sF0mI
+var ReservedInstanceOffering_PaymentOption = &sq2vI
+var ReservedInstanceOffering_RecurringCharges = &sD2RS
+
+var _ReservedInstanceOfferingList = &sURmd
+var _ReservedInstanceOfferingList_member = &sv5OU
+
+var ReservedInstancePaymentOption = &sFubK
+var ReservedInstancePaymentOption_ALL_UPFRONT = &sqhEP
+var ReservedInstancePaymentOption_PARTIAL_UPFRONT = &sEUbD
+var ReservedInstancePaymentOption_NO_UPFRONT = &s0J8K
+
+var ResourceAlreadyExistsException = &smHkZ
+var ResourceAlreadyExistsException_message = &sc2lS
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var RetentionAction = &sqdrh
+var RetentionAction_ROLLBACK_TO_PRIMARY_CLUSTER = &szxNR
+var RetentionAction_DELETE_PRIMARY_CLUSTER = &sPlWj
+
+var RetentionOptions = &sDmMM
+var RetentionOptions_RetentionInHours = &sWRfN
+var RetentionOptions_RetentionAction = &sVtAq
+
+var _RoleArn = &sRsV6
+
+var _RolesKey = &smFix
+
+var RolesKeyIdCOption = &sbhjY
+var RolesKeyIdCOption_GroupName = &sCyxC
+var RolesKeyIdCOption_GroupId = &s1KOH
+
+var RollbackOnDisable = &sQrtH
+var RollbackOnDisable_NO_ROLLBACK = &st6TI
+var RollbackOnDisable_DEFAULT_ROLLBACK = &sZRxU
+
+var RollbackServiceSoftwareOptions = &sOO3k
+var RollbackServiceSoftwareOptions_CurrentVersion = &stHFz
+var RollbackServiceSoftwareOptions_NewVersion = &sqQkf
+var RollbackServiceSoftwareOptions_RollbackAvailable = &s6uIn
+var RollbackServiceSoftwareOptions_Description = &sdYFW
+
+var _S3BucketName = &soY9E
+
+var S3GlueDataCatalog = &sdTYB
+var S3GlueDataCatalog_RoleArn = &sF1CK
+
+var _S3Key = &sy6pM
+
+var S3TablesEncryptionConfiguration = &sf0ve
+var S3TablesEncryptionConfiguration_Enabled = &sOT9r
+var S3TablesEncryptionConfiguration_KmsKeyArn = &sbsDZ
+
+var S3VectorsEngine = &s1l43
+var S3VectorsEngine_Enabled = &sBKr7
+
+var _SAMLEntityId = &sUGoL
+
+var SAMLIdp = &s9Fr3
+var SAMLIdp_MetadataContent = &sB6oJ
+var SAMLIdp_EntityId = &sikLt
+
+var _SAMLMetadata = &sKGIN
+
+var SAMLOptionsInput = &s8jc8
+var SAMLOptionsInput_Enabled = &s3H3A
+var SAMLOptionsInput_Idp = &sThT8
+var SAMLOptionsInput_MasterUserName = &s1c9u
+var SAMLOptionsInput_MasterBackendRole = &sZXZR
+var SAMLOptionsInput_SubjectKey = &sfARQ
+var SAMLOptionsInput_RolesKey = &s5P9t
+var SAMLOptionsInput_SessionTimeoutMinutes = &sG5iF
+
+var SAMLOptionsOutput = &sZtRE
+var SAMLOptionsOutput_Enabled = &syAvO
+var SAMLOptionsOutput_Idp = &sHlWY
+var SAMLOptionsOutput_SubjectKey = &saV9w
+var SAMLOptionsOutput_RolesKey = &s6Fat
+var SAMLOptionsOutput_SessionTimeoutMinutes = &sxcfe
+
+var SavedObjectIdentifier = &srGIs
+var SavedObjectIdentifier_type = &snBK4
+var SavedObjectIdentifier_id = &skVTJ
+
+var _SavedObjectIdentifierList = &sHv7o
+var _SavedObjectIdentifierList_member = &sLedL
+
+var ScheduleAt = &stUu8
+var ScheduleAt_NOW = &sJdmt
+var ScheduleAt_TIMESTAMP = &swEH2
+var ScheduleAt_OFF_PEAK_WINDOW = &soKmq
+
+var ScheduledAction = &sPuZM
+var ScheduledAction_Id = &seIub
+var ScheduledAction_Type = &sQraB
+var ScheduledAction_Severity = &spqAs
+var ScheduledAction_ScheduledTime = &syEXS
+var ScheduledAction_Description = &ssdCQ
+var ScheduledAction_ScheduledBy = &sIpuS
+var ScheduledAction_Status = &slavS
+var ScheduledAction_Mandatory = &svgkL
+var ScheduledAction_Cancellable = &sG47k
+
+var _ScheduledActionsList = &s41l2
+var _ScheduledActionsList_member = &s2e2P
+
+var ScheduledAutoTuneActionType = &seeX4
+var ScheduledAutoTuneActionType_JVM_HEAP_SIZE_TUNING = &sXhYy
+var ScheduledAutoTuneActionType_JVM_YOUNG_GEN_TUNING = &smg5M
+
+var _ScheduledAutoTuneDescription = &s27NO
+
+var ScheduledAutoTuneDetails = &sI8wD
+var ScheduledAutoTuneDetails_Date = &souBM
+var ScheduledAutoTuneDetails_ActionType = &sJlNW
+var ScheduledAutoTuneDetails_Action = &sj6q0
+var ScheduledAutoTuneDetails_Severity = &sEyAh
+
+var ScheduledAutoTuneSeverityType = &snTYT
+var ScheduledAutoTuneSeverityType_LOW = &soRd3
+var ScheduledAutoTuneSeverityType_MEDIUM = &sUF0e
+var ScheduledAutoTuneSeverityType_HIGH = &sVPsN
+
+var ScheduledBy = &skUQ4
+var ScheduledBy_CUSTOMER = &sAeJq
+var ScheduledBy_SYSTEM = &sg4G0
+
+var SecurityLakeDirectQueryDataSource = &scLZB
+var SecurityLakeDirectQueryDataSource_RoleArn = &sAmoM
+
+var ServerlessVectorAcceleration = &sA91j
+var ServerlessVectorAcceleration_Enabled = &sD2NN
+
+var ServiceManagedS3TablesCatalog = &sKuVC
+var ServiceManagedS3TablesCatalog_EncryptionConfiguration = &sDTB3
+
+var ServiceOptions = &sO8k2
+var ServiceOptions_SupportedRegions = &s5Kvd
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var ServiceSoftwareOptions = &sGvMu
+var ServiceSoftwareOptions_CurrentVersion = &s0TZA
+var ServiceSoftwareOptions_NewVersion = &s6Swh
+var ServiceSoftwareOptions_UpdateAvailable = &sgWOT
+var ServiceSoftwareOptions_Cancellable = &s58Fx
+var ServiceSoftwareOptions_UpdateStatus = &sKt8T
+var ServiceSoftwareOptions_Description = &svEpf
+var ServiceSoftwareOptions_AutomatedUpdateDate = &s1iYh
+var ServiceSoftwareOptions_OptionalDeployment = &sf7mH
+
+var _ServiceUrl = &szdw4
+
+var SkipUnavailableStatus = &s86CY
+var SkipUnavailableStatus_ENABLED = &sxWej
+var SkipUnavailableStatus_DISABLED = &sEzlO
+
+var _SlotList = &siCiI
+var _SlotList_member = &srpzd
+
+var SlotNotAvailableException = &sV4qW
+var SlotNotAvailableException_SlotSuggestions = &syBZG
+var SlotNotAvailableException_message = &sMLWD
+
+var SnapshotOptions = &sgsqU
+var SnapshotOptions_AutomatedSnapshotStartHour = &svzQR
+
+var SnapshotOptionsStatus = &s5WPJ
+var SnapshotOptionsStatus_Options = &sr01b
+var SnapshotOptionsStatus_Status = &srChE
+
+var SoftwareUpdateOptions = &sq9mi
+var SoftwareUpdateOptions_AutoSoftwareUpdateEnabled = &sVJBy
+var SoftwareUpdateOptions_UseLatestServiceSoftwareForBlueGreen = &sCJQZ
+
+var SoftwareUpdateOptionsStatus = &snuv4
+var SoftwareUpdateOptionsStatus_Options = &sRMGa
+var SoftwareUpdateOptionsStatus_Status = &sqLdD
+
+var _StartAt = &sfQ0X
+
+var _StartTimeHours = &sAflM
+
+var _StartTimeMinutes = &soVlc
+
+var _StartTimestamp = &sH8dw
+
+var _StorageSubTypeName = &sj4SN
+
+var StorageType = &sTJng
+var StorageType_StorageTypeName = &sRnOc
+var StorageType_StorageSubTypeName = &srsKT
+var StorageType_StorageTypeLimits = &smLPr
+
+var StorageTypeLimit = &s9x4i
+var StorageTypeLimit_LimitName = &sysSm
+var StorageTypeLimit_LimitValues = &sMWYd
+
+var _StorageTypeLimitList = &slDMe
+var _StorageTypeLimitList_member = &s6eGd
+
+var _StorageTypeList = &szzgG
+var _StorageTypeList_member = &sRBKn
+
+var _StorageTypeName = &sBNQ0
+
+var _String = &sLdlk
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var _SubjectKey = &sxhkW
+
+var SubjectKeyIdCOption = &sO25g
+var SubjectKeyIdCOption_UserName = &sNwle
+var SubjectKeyIdCOption_UserId = &sHWZ7
+var SubjectKeyIdCOption_Email = &sGt23
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var _Timestamp = &snIVj
+
+var TimeUnit = &sCt3N
+var TimeUnit_HOURS = &sUagw
+
+var TLSSecurityPolicy = &svi4T
+var TLSSecurityPolicy_POLICY_MIN_TLS_1_0_2019_07 = &s3a9g
+var TLSSecurityPolicy_POLICY_MIN_TLS_1_2_2019_07 = &sd4Lq
+var TLSSecurityPolicy_POLICY_MIN_TLS_1_2_PFS_2023_10 = &sbXAp
+var TLSSecurityPolicy_POLICY_MIN_TLS_1_2_RFC9151_FIPS_2024_08 = &sNGNG
+var TLSSecurityPolicy_POLICY_MIN_TLS_1_2_FIPS_PQ_2026_10 = &sdhec
+
+var _TotalNumberOfStages = &svq28
+
+var _TrafficPercent = &si6qE
+
+var TrafficPercents = &sPPfD
+var TrafficPercents_PrimaryReadTrafficPercent = &sKa1s
+var TrafficPercents_CloneReadTrafficPercent = &sE8qi
+
+var TrafficSplitOptions = &sJWFJ
+var TrafficSplitOptions_Current = &s582S
+var TrafficSplitOptions_Target = &sTNxi
+var TrafficSplitOptions_Status = &ssRZr
+
+var TrafficSplitRequestOptions = &shKlc
+var TrafficSplitRequestOptions_Strategy = &sxNZY
+var TrafficSplitRequestOptions_CloneReadTrafficPercent = &sUHfW
+
+var TrafficSplitStatus = &swOnl
+var TrafficSplitStatus_IN_PROGRESS = &sH5Xr
+var TrafficSplitStatus_COMPLETED = &sAi0M
+var TrafficSplitStatus_FAILED = &sXtx4
+
+var TrafficStrategy = &s7ZoW
+var TrafficStrategy_SHIFT_READ_TRAFFIC_PERCENT = &sg7Gm
+
+var _UIntValue = &sWXyL
+
+var _UncompressedPluginSizeInBytes = &szBRg
+
+var _UpdateTimestamp = &sxzYD
+
+var UpgradeHistory = &sCdtr
+var UpgradeHistory_UpgradeName = &sRd8z
+var UpgradeHistory_StartTimestamp = &sh7rJ
+var UpgradeHistory_UpgradeStatus = &szjgx
+var UpgradeHistory_StepsList = &sso1q
+
+var _UpgradeHistoryList = &sJSaI
+var _UpgradeHistoryList_member = &s5qfo
+
+var _UpgradeName = &sLsXo
+
+var UpgradeStatus = &sp0mc
+var UpgradeStatus_IN_PROGRESS = &s4dMr
+var UpgradeStatus_SUCCEEDED = &s7QnB
+var UpgradeStatus_SUCCEEDED_WITH_ISSUES = &svTtl
+var UpgradeStatus_FAILED = &smNNS
+
+var UpgradeStep = &sO2wX
+var UpgradeStep_PRE_UPGRADE_CHECK = &snQZK
+var UpgradeStep_SNAPSHOT = &sNG3p
+var UpgradeStep_UPGRADE = &sFTG8
+
+var UpgradeStepItem = &s9ssd
+var UpgradeStepItem_UpgradeStep = &sJpZj
+var UpgradeStepItem_UpgradeStepStatus = &scSMm
+var UpgradeStepItem_Issues = &smnWo
+var UpgradeStepItem_ProgressPercent = &snLAr
+
+var _UpgradeStepsList = &sXeF9
+var _UpgradeStepsList_member = &sUnnD
+
+var UseCaseStatus = &s5J5D
+var UseCaseStatus_Options = &sVaWG
+var UseCaseStatus_Status = &s8YbW
+
+var _Username = &sDHqJ
+
+var _UserPoolId = &s08sP
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var ValidationFailure = &sXd9u
+var ValidationFailure_Code = &sBeKe
+var ValidationFailure_Message = &sUEXQ
+var ValidationFailure_Severity = &svXI1
+
+var _ValidationFailures = &sOd2V
+var _ValidationFailures_member = &swixA
+
+var ValidationFailureSeverity = &sRZ7i
+var ValidationFailureSeverity_CRITICAL = &sYK3g
+var ValidationFailureSeverity_WARNING = &sytC0
+
+var _ValueStringList = &s1sgq
+var _ValueStringList_member = &sG6dd
+
+var _VersionList = &spoml
+var _VersionList_member = &sXki9
+
+var VersionStatus = &sxzji
+var VersionStatus_Options = &sn5HG
+var VersionStatus_Status = &sQkSp
+
+var _VersionString = &sAXAy
+
+var _VolumeSize = &slIpj
+
+var VolumeType = &sTMdS
+var VolumeType_standard = &sEai5
+var VolumeType_gp2 = &sS6Xg
+var VolumeType_io1 = &sVu1C
+var VolumeType_gp3 = &s9eNl
+
+var VPCDerivedInfo = &st0eR
+var VPCDerivedInfo_VPCId = &sMuum
+var VPCDerivedInfo_SubnetIds = &sO0EQ
+var VPCDerivedInfo_AvailabilityZones = &spjDF
+var VPCDerivedInfo_SecurityGroupIds = &sT5Dq
+var VPCDerivedInfo_EgressEnabled = &sPDtO
+
+var VPCDerivedInfoStatus = &sga11
+var VPCDerivedInfoStatus_Options = &saHJi
+var VPCDerivedInfoStatus_Status = &sBZyA
+
+var VpcEndpoint = &srFqE
+var VpcEndpoint_VpcEndpointId = &soRYl
+var VpcEndpoint_VpcEndpointOwner = &sqnNP
+var VpcEndpoint_DomainArn = &sJlOG
+var VpcEndpoint_VpcOptions = &sEOkO
+var VpcEndpoint_Status = &sbqo7
+var VpcEndpoint_Endpoint = &s7r5G
+
+var VpcEndpointError = &stcKD
+var VpcEndpointError_VpcEndpointId = &sGM4K
+var VpcEndpointError_ErrorCode = &s6nl2
+var VpcEndpointError_ErrorMessage = &sC6pw
+
+var VpcEndpointErrorCode = &syh27
+var VpcEndpointErrorCode_ENDPOINT_NOT_FOUND = &sVH5T
+var VpcEndpointErrorCode_SERVER_ERROR = &sdzAy
+
+var _VpcEndpointErrorList = &sJJzp
+var _VpcEndpointErrorList_member = &sGaRK
+
+var _VpcEndpointId = &sFV0Q
+
+var _VpcEndpointIdList = &sZcUT
+var _VpcEndpointIdList_member = &sTbob
+
+var _VpcEndpoints = &sa0D6
+var _VpcEndpoints_member = &sqBce
+
+var VpcEndpointStatus = &sPF2U
+var VpcEndpointStatus_CREATING = &skCHE
+var VpcEndpointStatus_CREATE_FAILED = &skmRt
+var VpcEndpointStatus_ACTIVE = &sHX6c
+var VpcEndpointStatus_UPDATING = &syN26
+var VpcEndpointStatus_UPDATE_FAILED = &sdWaT
+var VpcEndpointStatus_DELETING = &sKZav
+var VpcEndpointStatus_DELETE_FAILED = &snbfC
+
+var VpcEndpointSummary = &sMpG1
+var VpcEndpointSummary_VpcEndpointId = &sDvYw
+var VpcEndpointSummary_VpcEndpointOwner = &sPYeu
+var VpcEndpointSummary_DomainArn = &sfiSM
+var VpcEndpointSummary_Status = &sHDK0
+
+var _VpcEndpointSummaryList = &sZVhU
+var _VpcEndpointSummaryList_member = &sLEDT
+
+var VPCOptions = &sXSHb
+var VPCOptions_SubnetIds = &sDfRl
+var VPCOptions_SecurityGroupIds = &saEWE
+var VPCOptions_EgressEnabled = &slFdH
+
+var WindowStartTime = &sjmxA
+var WindowStartTime_Hours = &s6SpV
+var WindowStartTime_Minutes = &skjSq
+
+var WorkspaceConfigurationInput = &sctWq
+var WorkspaceConfigurationInput_name = &s6Z5K
+var WorkspaceConfigurationInput_workspaceType = &sSvRj
+
+var ZoneAwarenessConfig = &sZQPB
+var ZoneAwarenessConfig_AvailabilityZoneCount = &sDij0
+
+var ZoneStatus = &scxmC
+var ZoneStatus_Active = &scUJv
+var ZoneStatus_StandBy = &sOcLp
+var ZoneStatus_NotAvailable = &sh2ht
+
+var AcceptInboundConnectionRequest = &suu0t
+var AcceptInboundConnectionRequest_ConnectionId = &sGbkj
+
+var AcceptInboundConnectionResponse = &suc3N
+var AcceptInboundConnectionResponse_Connection = &stTdl
+
+var AddDataSourceRequest = &sZlc2
+var AddDataSourceRequest_DomainName = &sDfT2
+var AddDataSourceRequest_Name = &siGJr
+var AddDataSourceRequest_DataSourceType = &s0000
+var AddDataSourceRequest_Description = &sf6EN
+
+var AddDataSourceResponse = &sLkLY
+var AddDataSourceResponse_Message = &siU39
+
+var AddDirectQueryDataSourceRequest = &suQ1z
+var AddDirectQueryDataSourceRequest_DataSourceName = &sk14d
+var AddDirectQueryDataSourceRequest_DataSourceType = &sYrmA
+var AddDirectQueryDataSourceRequest_Description = &slDyk
+var AddDirectQueryDataSourceRequest_OpenSearchArns = &sTnW8
+var AddDirectQueryDataSourceRequest_DataSourceAccessPolicy = &sK4ZQ
+var AddDirectQueryDataSourceRequest_TagList = &sbcAd
+
+var AddDirectQueryDataSourceResponse = &sUYfp
+var AddDirectQueryDataSourceResponse_DataSourceArn = &sE0hv
+
+var AddReplicationPeerRequest = &sYDa6
+var AddReplicationPeerRequest_DomainName = &sFI5e
+var AddReplicationPeerRequest_PeerDomainArn = &ssXC8
+var AddReplicationPeerRequest_DryRun = &sLjsE
+
+var AddReplicationPeerResponse = &suiIp
+var AddReplicationPeerResponse_DomainArn = &sqQ4n
+var AddReplicationPeerResponse_Status = &szrVG
+
+var AddTagsRequest = &sWLDu
+var AddTagsRequest_ARN = &s813X
+var AddTagsRequest_TagList = &seqFf
+
+var AssociatePackageRequest = &sDwxn
+var AssociatePackageRequest_PackageID = &sWAEv
+var AssociatePackageRequest_DomainName = &sCFah
+var AssociatePackageRequest_PrerequisitePackageIDList = &spzdr
+var AssociatePackageRequest_AssociationConfiguration = &scplO
+
+var AssociatePackageResponse = &see1o
+var AssociatePackageResponse_DomainPackageDetails = &stniK
+
+var AssociatePackagesRequest = &s6NwP
+var AssociatePackagesRequest_PackageList = &sogIz
+var AssociatePackagesRequest_DomainName = &sTowy
+
+var AssociatePackagesResponse = &sMNf5
+var AssociatePackagesResponse_DomainPackageDetailsList = &siDDN
+
+var AttachDataSourceRequest = &sCmWA
+var AttachDataSourceRequest_id = &s0BBm
+var AttachDataSourceRequest_dataSourceArn = &sNr1o
+var AttachDataSourceRequest_workspaceId = &sxF08
+var AttachDataSourceRequest_workspaceConfiguration = &sFjDG
+var AttachDataSourceRequest_clientToken = &sallZ
+
+var AttachDataSourceResponse = &sr5Tu
+var AttachDataSourceResponse_attachmentId = &s05tS
+var AttachDataSourceResponse_id = &sYW0i
+var AttachDataSourceResponse_arn = &suUax
+var AttachDataSourceResponse_dataSourceArn = &szsyn
+var AttachDataSourceResponse_status = &sjTHV
+
+var AuthorizeVpcEndpointAccessRequest = &sKwM2
+var AuthorizeVpcEndpointAccessRequest_DomainName = &skMs9
+var AuthorizeVpcEndpointAccessRequest_Account = &s9MmY
+var AuthorizeVpcEndpointAccessRequest_Service = &swFlY
+var AuthorizeVpcEndpointAccessRequest_ServiceOptions = &sPfee
+
+var AuthorizeVpcEndpointAccessResponse = &saTam
+var AuthorizeVpcEndpointAccessResponse_AuthorizedPrincipal = &sYuqB
+
+var CancelDomainConfigChangeRequest = &sZmpu
+var CancelDomainConfigChangeRequest_DomainName = &sqQ7j
+var CancelDomainConfigChangeRequest_DryRun = &sPBy7
+
+var CancelDomainConfigChangeResponse = &so4ur
+var CancelDomainConfigChangeResponse_CancelledChangeIds = &sGR5z
+var CancelDomainConfigChangeResponse_CancelledChangeProperties = &srOkc
+var CancelDomainConfigChangeResponse_DryRun = &skJtJ
+
+var CancelIngestionJobRequest = &sfLaj
+var CancelIngestionJobRequest_DomainName = &sHczC
+var CancelIngestionJobRequest_IngestionJobId = &ssZsi
+
+var CancelIngestionJobResponse = &sjCwr
+var CancelIngestionJobResponse_IngestionJobId = &sM3K6
+var CancelIngestionJobResponse_DomainName = &sfAb6
+var CancelIngestionJobResponse_IngestionJobName = &sYdZu
+var CancelIngestionJobResponse_Status = &se1OS
+
+var CancelServiceSoftwareUpdateRequest = &sjnGG
+var CancelServiceSoftwareUpdateRequest_DomainName = &s5W9O
+
+var CancelServiceSoftwareUpdateResponse = &swCiA
+var CancelServiceSoftwareUpdateResponse_ServiceSoftwareOptions = &sBnOr
+
+var CompareDomainConfigurationRequest = &spacn
+var CompareDomainConfigurationRequest_SourceDomainArn = &s7xbM
+var CompareDomainConfigurationRequest_TargetDomainArn = &slVX3
+var CompareDomainConfigurationRequest_Categories = &szQnx
+
+var CompareDomainConfigurationResponse = &sMuIy
+var CompareDomainConfigurationResponse_SourceDomainArn = &sWb51
+var CompareDomainConfigurationResponse_TargetDomainArn = &sdLz7
+var CompareDomainConfigurationResponse_Categories = &sb7Ii
+
+var CreateApplicationRequest = &sxtqj
+var CreateApplicationRequest_clientToken = &sshiD
+var CreateApplicationRequest_name = &sWN0f
+var CreateApplicationRequest_dataSources = &sxxAw
+var CreateApplicationRequest_iamIdentityCenterOptions = &sz7f9
+var CreateApplicationRequest_appConfigs = &sqR67
+var CreateApplicationRequest_tagList = &sxuYF
+var CreateApplicationRequest_kmsKeyArn = &stNyw
+
+var CreateApplicationResponse = &sRjpK
+var CreateApplicationResponse_id = &sj2Bv
+var CreateApplicationResponse_name = &soF1S
+var CreateApplicationResponse_arn = &sFE1g
+var CreateApplicationResponse_dataSources = &sw6I3
+var CreateApplicationResponse_iamIdentityCenterOptions = &svBNX
+var CreateApplicationResponse_appConfigs = &s45yQ
+var CreateApplicationResponse_tagList = &syauC
+var CreateApplicationResponse_createdAt = &scecQ
+var CreateApplicationResponse_kmsKeyArn = &sw3f5
+
+var CreateDomainRequest = &s1D69
+var CreateDomainRequest_DomainName = &shox2
+var CreateDomainRequest_EngineVersion = &shDYg
+var CreateDomainRequest_ClusterConfig = &sVTzX
+var CreateDomainRequest_EBSOptions = &sY1nP
+var CreateDomainRequest_AccessPolicies = &syNvC
+var CreateDomainRequest_IPAddressType = &sjUs1
+var CreateDomainRequest_SnapshotOptions = &sBQgM
+var CreateDomainRequest_VPCOptions = &sjZ9H
+var CreateDomainRequest_CognitoOptions = &s53nB
+var CreateDomainRequest_EncryptionAtRestOptions = &s4GM9
+var CreateDomainRequest_NodeToNodeEncryptionOptions = &sfmsq
+var CreateDomainRequest_AdvancedOptions = &sHrXz
+var CreateDomainRequest_LogPublishingOptions = &sFBbG
+var CreateDomainRequest_CatalogOptions = &sS0Pj
+var CreateDomainRequest_DomainEndpointOptions = &sPLdS
+var CreateDomainRequest_AdvancedSecurityOptions = &sIrnD
+var CreateDomainRequest_IdentityCenterOptions = &snC2U
+var CreateDomainRequest_TagList = &sCiSm
+var CreateDomainRequest_AutoTuneOptions = &sZZ7Y
+var CreateDomainRequest_OffPeakWindowOptions = &swJsU
+var CreateDomainRequest_SoftwareUpdateOptions = &sUDMR
+var CreateDomainRequest_AIMLOptions = &sRfMm
+var CreateDomainRequest_DeploymentStrategyOptions = &sSjER
+var CreateDomainRequest_AutomatedSnapshotPauseOptions = &szPPb
+var CreateDomainRequest_UseCase = &sFjoD
+var CreateDomainRequest_EngineMode = &sLq4b
+
+var CreateDomainResponse = &sxWSa
+var CreateDomainResponse_DomainStatus = &s2CZj
+
+var CreateIndexRequest = &stwiM
+var CreateIndexRequest_DomainName = &sF3w1
+var CreateIndexRequest_IndexName = &sDR6B
+var CreateIndexRequest_IndexSchema = &srHA6
+
+var CreateIndexResponse = &sePCL
+var CreateIndexResponse_Status = &s0Vbb
+
+var CreateIngestionJobRequest = &sL60C
+var CreateIngestionJobRequest_DomainName = &s8UPr
+var CreateIngestionJobRequest_IngestionJobName = &syjgq
+var CreateIngestionJobRequest_IndexName = &s6IEj
+var CreateIngestionJobRequest_FailureIndexName = &sDl8R
+var CreateIngestionJobRequest_Source = &sqpQl
+var CreateIngestionJobRequest_TagList = &shVKH
+
+var CreateIngestionJobResponse = &sKlh4
+var CreateIngestionJobResponse_IngestionJobDetail = &sUfnX
+
+var CreateIngestionStreamRequest = &sNwyG
+var CreateIngestionStreamRequest_DomainName = &sNvhG
+var CreateIngestionStreamRequest_IngestionStreamName = &spixP
+var CreateIngestionStreamRequest_IndexName = &sr8Pg
+var CreateIngestionStreamRequest_FailureIndexName = &snMqp
+var CreateIngestionStreamRequest_Source = &sQYhh
+var CreateIngestionStreamRequest_RoleArn = &sTiPu
+var CreateIngestionStreamRequest_TagList = &sYfDv
+
+var CreateIngestionStreamResponse = &s8Bnr
+var CreateIngestionStreamResponse_IngestionStreamDetail = &soXGx
+
+var CreateOutboundConnectionRequest = &sJF0e
+var CreateOutboundConnectionRequest_LocalDomainInfo = &slZoW
+var CreateOutboundConnectionRequest_RemoteDomainInfo = &scy9p
+var CreateOutboundConnectionRequest_ConnectionAlias = &s43Ol
+var CreateOutboundConnectionRequest_ConnectionMode = &sFsPv
+var CreateOutboundConnectionRequest_ConnectionProperties = &sRDyo
+
+var CreateOutboundConnectionResponse = &spD0n
+var CreateOutboundConnectionResponse_LocalDomainInfo = &sVUUL
+var CreateOutboundConnectionResponse_RemoteDomainInfo = &sBIJY
+var CreateOutboundConnectionResponse_ConnectionAlias = &sJywL
+var CreateOutboundConnectionResponse_ConnectionStatus = &sMOcV
+var CreateOutboundConnectionResponse_ConnectionId = &sKoql
+var CreateOutboundConnectionResponse_ConnectionMode = &s0WKj
+var CreateOutboundConnectionResponse_ConnectionProperties = &sqimg
+
+var CreatePackageRequest = &sw7Rh
+var CreatePackageRequest_PackageName = &sVElj
+var CreatePackageRequest_PackageType = &szApL
+var CreatePackageRequest_PackageDescription = &sDFq7
+var CreatePackageRequest_PackageSource = &sxXbi
+var CreatePackageRequest_PackageConfiguration = &sjFmr
+var CreatePackageRequest_EngineVersion = &sUMOl
+var CreatePackageRequest_PackageVendingOptions = &sZiti
+var CreatePackageRequest_PackageEncryptionOptions = &sJ1KS
+
+var CreatePackageResponse = &sm4Wg
+var CreatePackageResponse_PackageDetails = &sqxFv
+
+var CreateVpcEndpointRequest = &sdFjv
+var CreateVpcEndpointRequest_DomainArn = &srsUI
+var CreateVpcEndpointRequest_VpcOptions = &siZOW
+var CreateVpcEndpointRequest_ClientToken = &sgT62
+
+var CreateVpcEndpointResponse = &s0mp6
+var CreateVpcEndpointResponse_VpcEndpoint = &sVU0i
+
+var DeleteApplicationRequest = &sU60K
+var DeleteApplicationRequest_id = &s1tCi
+
+var DeleteApplicationResponse = &shn6N
+
+var DeleteDataSourceRequest = &sqCrS
+var DeleteDataSourceRequest_DomainName = &sOMDK
+var DeleteDataSourceRequest_Name = &sZGvZ
+
+var DeleteDataSourceResponse = &sz46x
+var DeleteDataSourceResponse_Message = &sL6XY
+
+var DeleteDirectQueryDataSourceRequest = &sPtk8
+var DeleteDirectQueryDataSourceRequest_DataSourceName = &sr8xU
+
+var DeleteDomainRequest = &skbba
+var DeleteDomainRequest_DomainName = &sZol1
+
+var DeleteDomainResponse = &sM4bT
+var DeleteDomainResponse_DomainStatus = &sZTGv
+
+var DeleteInboundConnectionRequest = &s9kMa
+var DeleteInboundConnectionRequest_ConnectionId = &su6fZ
+
+var DeleteInboundConnectionResponse = &sa3hN
+var DeleteInboundConnectionResponse_Connection = &sxEiq
+
+var DeleteIndexRequest = &s2mF4
+var DeleteIndexRequest_DomainName = &sa3ZM
+var DeleteIndexRequest_IndexName = &sdcNh
+
+var DeleteIndexResponse = &sgbjW
+var DeleteIndexResponse_Status = &sdxbt
+
+var DeleteIngestionStreamRequest = &sx2dR
+var DeleteIngestionStreamRequest_DomainName = &sOSXy
+var DeleteIngestionStreamRequest_IngestionStreamId = &shUWE
+
+var DeleteIngestionStreamResponse = &sXiUE
+var DeleteIngestionStreamResponse_IngestionStreamId = &s1Wah
+var DeleteIngestionStreamResponse_DomainName = &sibFL
+var DeleteIngestionStreamResponse_IngestionStreamName = &sjYfp
+var DeleteIngestionStreamResponse_Status = &s12tF
+
+var DeleteOutboundConnectionRequest = &sQr9W
+var DeleteOutboundConnectionRequest_ConnectionId = &sXR8y
+
+var DeleteOutboundConnectionResponse = &sDMr6
+var DeleteOutboundConnectionResponse_Connection = &sXTDC
+
+var DeletePackageRequest = &sE69o
+var DeletePackageRequest_PackageID = &swwVt
+
+var DeletePackageResponse = &sF8fl
+var DeletePackageResponse_PackageDetails = &s9oB6
+
+var DeleteVpcEndpointRequest = &sjKeF
+var DeleteVpcEndpointRequest_VpcEndpointId = &smKnX
+
+var DeleteVpcEndpointResponse = &sOKtQ
+var DeleteVpcEndpointResponse_VpcEndpointSummary = &sQ3aQ
+
+var DeregisterCapabilityRequest = &supnx
+var DeregisterCapabilityRequest_applicationId = &sooZq
+var DeregisterCapabilityRequest_capabilityName = &s04YE
+
+var DeregisterCapabilityResponse = &sK0su
+var DeregisterCapabilityResponse_status = &sxxtP
+
+var DescribeDataSourceAttachmentRequest = &szdGj
+var DescribeDataSourceAttachmentRequest_id = &sFWC9
+var DescribeDataSourceAttachmentRequest_dataSourceArn = &s7q1b
+
+var DescribeDataSourceAttachmentResponse = &seqKe
+var DescribeDataSourceAttachmentResponse_attachmentId = &swA5h
+var DescribeDataSourceAttachmentResponse_id = &slzLy
+var DescribeDataSourceAttachmentResponse_arn = &s02zp
+var DescribeDataSourceAttachmentResponse_dataSourceArn = &srBTn
+var DescribeDataSourceAttachmentResponse_status = &sR3zn
+
+var DescribeDomainAutoTunesRequest = &s6Q19
+var DescribeDomainAutoTunesRequest_DomainName = &sDMBM
+var DescribeDomainAutoTunesRequest_MaxResults = &sWTWf
+var DescribeDomainAutoTunesRequest_NextToken = &sRKLN
+
+var DescribeDomainAutoTunesResponse = &sSw7K
+var DescribeDomainAutoTunesResponse_AutoTunes = &sqE2Q
+var DescribeDomainAutoTunesResponse_NextToken = &sETh9
+
+var DescribeDomainChangeProgressRequest = &sqYWq
+var DescribeDomainChangeProgressRequest_DomainName = &si92d
+var DescribeDomainChangeProgressRequest_ChangeId = &s09iK
+
+var DescribeDomainChangeProgressResponse = &sP2Aa
+var DescribeDomainChangeProgressResponse_ChangeProgressStatus = &sdZA0
+
+var DescribeDomainConfigRequest = &sf7cI
+var DescribeDomainConfigRequest_DomainName = &swU4v
+
+var DescribeDomainConfigResponse = &scTAF
+var DescribeDomainConfigResponse_DomainConfig = &sIRiO
+
+var DescribeDomainHealthRequest = &sWmde
+var DescribeDomainHealthRequest_DomainName = &sVLUk
+
+var DescribeDomainHealthResponse = &s2IAk
+var DescribeDomainHealthResponse_DomainState = &sXocL
+var DescribeDomainHealthResponse_AvailabilityZoneCount = &sRYQV
+var DescribeDomainHealthResponse_ActiveAvailabilityZoneCount = &s7D98
+var DescribeDomainHealthResponse_StandByAvailabilityZoneCount = &sGkK7
+var DescribeDomainHealthResponse_DataNodeCount = &sc9Vf
+var DescribeDomainHealthResponse_DedicatedMaster = &sPceV
+var DescribeDomainHealthResponse_MasterEligibleNodeCount = &shhrg
+var DescribeDomainHealthResponse_WarmNodeCount = &sj0iY
+var DescribeDomainHealthResponse_MasterNode = &skGks
+var DescribeDomainHealthResponse_ClusterHealth = &sU4RX
+var DescribeDomainHealthResponse_TotalShards = &slg5T
+var DescribeDomainHealthResponse_TotalUnAssignedShards = &sCORg
+var DescribeDomainHealthResponse_EnvironmentInformation = &sZs86
+
+var DescribeDomainRequest = &sAFsI
+var DescribeDomainRequest_DomainName = &sTzWG
+
+var DescribeDomainNodesRequest = &srdPC
+var DescribeDomainNodesRequest_DomainName = &sw2eF
+
+var DescribeDomainNodesResponse = &siu3O
+var DescribeDomainNodesResponse_DomainNodesStatusList = &sdwFb
+
+var DescribeDomainResponse = &sTXYx
+var DescribeDomainResponse_DomainStatus = &sazLc
+
+var DescribeDomainReplicationRequest = &saHhT
+var DescribeDomainReplicationRequest_DomainName = &sdGVE
+
+var DescribeDomainReplicationResponse = &sQ6xW
+var DescribeDomainReplicationResponse_DomainArn = &shW7w
+var DescribeDomainReplicationResponse_Role = &sucOL
+var DescribeDomainReplicationResponse_Peers = &sPDbY
+
+var DescribeDomainsRequest = &sVQKl
+var DescribeDomainsRequest_DomainNames = &sfMI0
+
+var DescribeDomainsResponse = &symjT
+var DescribeDomainsResponse_DomainStatusList = &syKCp
+
+var DescribeDryRunProgressRequest = &s1w8m
+var DescribeDryRunProgressRequest_DomainName = &sNb5E
+var DescribeDryRunProgressRequest_DryRunId = &svyXr
+var DescribeDryRunProgressRequest_LoadDryRunConfig = &sOHBO
+
+var DescribeDryRunProgressResponse = &sHbJi
+var DescribeDryRunProgressResponse_DryRunProgressStatus = &stwOn
+var DescribeDryRunProgressResponse_DryRunConfig = &s4d9T
+var DescribeDryRunProgressResponse_DryRunResults = &s2Oin
+
+var DescribeInboundConnectionsRequest = &suhPi
+var DescribeInboundConnectionsRequest_Filters = &sNmMY
+var DescribeInboundConnectionsRequest_MaxResults = &sp7Cj
+var DescribeInboundConnectionsRequest_NextToken = &snuCK
+
+var DescribeInboundConnectionsResponse = &s4w6z
+var DescribeInboundConnectionsResponse_Connections = &sc9gv
+var DescribeInboundConnectionsResponse_NextToken = &sDOLI
+
+var DescribeInsightDetailsRequest = &sUwUy
+var DescribeInsightDetailsRequest_Entity = &syPHP
+var DescribeInsightDetailsRequest_InsightId = &scisC
+var DescribeInsightDetailsRequest_ShowHtmlContent = &shez1
+
+var DescribeInsightDetailsResponse = &s7kUi
+var DescribeInsightDetailsResponse_Fields = &sV1at
+
+var DescribeInstanceTypeLimitsRequest = &sbTpt
+var DescribeInstanceTypeLimitsRequest_DomainName = &sIsni
+var DescribeInstanceTypeLimitsRequest_InstanceType = &s9RmT
+var DescribeInstanceTypeLimitsRequest_EngineVersion = &sbIma
+
+var DescribeInstanceTypeLimitsResponse = &sQszM
+var DescribeInstanceTypeLimitsResponse_LimitsByRole = &sWZlP
+
+var DescribeOutboundConnectionsRequest = &sMQ6s
+var DescribeOutboundConnectionsRequest_Filters = &sSqX8
+var DescribeOutboundConnectionsRequest_MaxResults = &sGXsz
+var DescribeOutboundConnectionsRequest_NextToken = &sDxvE
+
+var DescribeOutboundConnectionsResponse = &sOsiy
+var DescribeOutboundConnectionsResponse_Connections = &sCr9Q
+var DescribeOutboundConnectionsResponse_NextToken = &skKiO
+
+var DescribePackagesRequest = &swzsG
+var DescribePackagesRequest_Filters = &s850D
+var DescribePackagesRequest_MaxResults = &sx4ee
+var DescribePackagesRequest_NextToken = &s6777
+
+var DescribePackagesResponse = &sUnrO
+var DescribePackagesResponse_PackageDetailsList = &sH81d
+var DescribePackagesResponse_NextToken = &st1S3
+
+var DescribeReservedInstanceOfferingsRequest = &sBies
+var DescribeReservedInstanceOfferingsRequest_ReservedInstanceOfferingId = &sbryt
+var DescribeReservedInstanceOfferingsRequest_MaxResults = &sEMvP
+var DescribeReservedInstanceOfferingsRequest_NextToken = &sgHvU
+
+var DescribeReservedInstanceOfferingsResponse = &sLthG
+var DescribeReservedInstanceOfferingsResponse_NextToken = &sxcbz
+var DescribeReservedInstanceOfferingsResponse_ReservedInstanceOfferings = &sVcNV
+
+var DescribeReservedInstancesRequest = &sftE0
+var DescribeReservedInstancesRequest_ReservedInstanceId = &sneSi
+var DescribeReservedInstancesRequest_MaxResults = &sntx0
+var DescribeReservedInstancesRequest_NextToken = &s0JiR
+
+var DescribeReservedInstancesResponse = &sb7MQ
+var DescribeReservedInstancesResponse_NextToken = &s2MSn
+var DescribeReservedInstancesResponse_ReservedInstances = &sSYkX
+
+var DescribeVpcEndpointsRequest = &sTpny
+var DescribeVpcEndpointsRequest_VpcEndpointIds = &sWNSx
+
+var DescribeVpcEndpointsResponse = &sKiAf
+var DescribeVpcEndpointsResponse_VpcEndpoints = &sViUR
+var DescribeVpcEndpointsResponse_VpcEndpointErrors = &sEHJT
+
+var DetachDataSourceRequest = &sHOZ4
+var DetachDataSourceRequest_id = &slBhX
+var DetachDataSourceRequest_dataSourceArn = &stt2j
+
+var DetachDataSourceResponse = &sis76
+var DetachDataSourceResponse_id = &sNnSf
+var DetachDataSourceResponse_arn = &szzIM
+var DetachDataSourceResponse_dataSourceArn = &sleqg
+
+var DissociatePackageRequest = &ssy5X
+var DissociatePackageRequest_PackageID = &sAtNJ
+var DissociatePackageRequest_DomainName = &sUeFg
+
+var DissociatePackageResponse = &scvYU
+var DissociatePackageResponse_DomainPackageDetails = &sUCh4
+
+var DissociatePackagesRequest = &sPntz
+var DissociatePackagesRequest_PackageList = &sDg80
+var DissociatePackagesRequest_DomainName = &sdln9
+
+var DissociatePackagesResponse = &s6wAK
+var DissociatePackagesResponse_DomainPackageDetailsList = &s05lb
+
+var FailoverReplicationRequest = &sn8yc
+var FailoverReplicationRequest_DomainName = &sFQ7w
+var FailoverReplicationRequest_PeerDomainArn = &sUKGZ
+var FailoverReplicationRequest_AllowDataLoss = &slBHz
+
+var FailoverReplicationResponse = &sqMcF
+var FailoverReplicationResponse_DomainArn = &sLWeX
+var FailoverReplicationResponse_Status = &sCM7x
+
+var GetApplicationRequest = &sOhYn
+var GetApplicationRequest_id = &sMS7s
+
+var GetApplicationResponse = &szCWs
+var GetApplicationResponse_id = &sg0Mz
+var GetApplicationResponse_arn = &sI4qB
+var GetApplicationResponse_name = &sb64G
+var GetApplicationResponse_endpoint = &sFoBw
+var GetApplicationResponse_status = &sPXjt
+var GetApplicationResponse_iamIdentityCenterOptions = &sgkPo
+var GetApplicationResponse_dataSources = &stavn
+var GetApplicationResponse_appConfigs = &s2ySW
+var GetApplicationResponse_createdAt = &s7GUk
+var GetApplicationResponse_lastUpdatedAt = &s0IdF
+var GetApplicationResponse_kmsKeyArn = &sHjUL
+
+var GetCapabilityRequest = &s8xw3
+var GetCapabilityRequest_applicationId = &sBGgi
+var GetCapabilityRequest_capabilityName = &sDHb4
+
+var GetCapabilityResponse = &sTp83
+var GetCapabilityResponse_capabilityName = &seIMi
+var GetCapabilityResponse_applicationId = &sBo4F
+var GetCapabilityResponse_status = &sncNO
+var GetCapabilityResponse_capabilityConfig = &sOWpn
+var GetCapabilityResponse_failures = &s9os8
+
+var GetCompatibleVersionsRequest = &sMD1K
+var GetCompatibleVersionsRequest_DomainName = &sKtOD
+
+var GetCompatibleVersionsResponse = &sPQ8P
+var GetCompatibleVersionsResponse_CompatibleVersions = &sw4N6
+
+var GetDataSourceRequest = &sJakv
+var GetDataSourceRequest_DomainName = &sSVyR
+var GetDataSourceRequest_Name = &sGMNu
+
+var GetDataSourceResponse = &sh9om
+var GetDataSourceResponse_DataSourceType = &sUe3A
+var GetDataSourceResponse_Name = &syxxh
+var GetDataSourceResponse_Description = &s38Ij
+var GetDataSourceResponse_Status = &sC9Cq
+
+var GetDefaultApplicationSettingRequest = &sQcjJ
+
+var GetDefaultApplicationSettingResponse = &sOF1R
+var GetDefaultApplicationSettingResponse_applicationArn = &sZI9p
+
+var GetDirectQueryDataSourceRequest = &snREd
+var GetDirectQueryDataSourceRequest_DataSourceName = &sKk7c
+
+var GetDirectQueryDataSourceResponse = &sWx0y
+var GetDirectQueryDataSourceResponse_DataSourceName = &s91GZ
+var GetDirectQueryDataSourceResponse_DataSourceType = &s77Ow
+var GetDirectQueryDataSourceResponse_Description = &sfjy9
+var GetDirectQueryDataSourceResponse_OpenSearchArns = &sJbS7
+var GetDirectQueryDataSourceResponse_DataSourceAccessPolicy = &sYjyC
+var GetDirectQueryDataSourceResponse_DataSourceArn = &sqBfb
+
+var GetDomainMaintenanceStatusRequest = &siriw
+var GetDomainMaintenanceStatusRequest_DomainName = &sAt2w
+var GetDomainMaintenanceStatusRequest_MaintenanceId = &sXHiC
+
+var GetDomainMaintenanceStatusResponse = &sPxkj
+var GetDomainMaintenanceStatusResponse_Status = &sSuTM
+var GetDomainMaintenanceStatusResponse_StatusMessage = &sm3Hm
+var GetDomainMaintenanceStatusResponse_NodeId = &sTact
+var GetDomainMaintenanceStatusResponse_Action = &sPjb5
+var GetDomainMaintenanceStatusResponse_CreatedAt = &swD7q
+var GetDomainMaintenanceStatusResponse_UpdatedAt = &su936
+
+var GetIndexRequest = &sIg7c
+var GetIndexRequest_DomainName = &s9hwS
+var GetIndexRequest_IndexName = &snu93
+
+var GetIndexResponse = &soT7w
+var GetIndexResponse_IndexSchema = &s4v6k
+
+var GetIngestionJobRequest = &siBN4
+var GetIngestionJobRequest_DomainName = &s07Cy
+var GetIngestionJobRequest_IngestionJobId = &soZhd
+
+var GetIngestionJobResponse = &s2I2N
+var GetIngestionJobResponse_IngestionJobDetail = &s2coK
+
+var GetIngestionStreamRequest = &szKNV
+var GetIngestionStreamRequest_DomainName = &sORvX
+var GetIngestionStreamRequest_IngestionStreamId = &sI3Z0
+
+var GetIngestionStreamResponse = &sLUeU
+var GetIngestionStreamResponse_IngestionStreamDetail = &s0ANU
+
+var GetMigrationRequest = &sdieJ
+var GetMigrationRequest_migrationId = &sMPQu
+
+var GetMigrationResponse = &scoot
+var GetMigrationResponse_migrationId = &snKfv
+var GetMigrationResponse_status = &scoj6
+var GetMigrationResponse_applicationId = &shSw2
+var GetMigrationResponse_source = &sCiqR
+var GetMigrationResponse_exportedCount = &svSSs
+var GetMigrationResponse_importedCount = &spHnI
+var GetMigrationResponse_error = &sUb5t
+var GetMigrationResponse_createdAt = &s0YIH
+var GetMigrationResponse_updatedAt = &s8rLd
+
+var GetPackageVersionHistoryRequest = &seD05
+var GetPackageVersionHistoryRequest_PackageID = &sZkKc
+var GetPackageVersionHistoryRequest_MaxResults = &sCnzn
+var GetPackageVersionHistoryRequest_NextToken = &sJzlQ
+
+var GetPackageVersionHistoryResponse = &snWPm
+var GetPackageVersionHistoryResponse_PackageID = &scYh1
+var GetPackageVersionHistoryResponse_PackageVersionHistoryList = &sRL2f
+var GetPackageVersionHistoryResponse_NextToken = &sk4AY
+
+var GetUpgradeHistoryRequest = &sYLKr
+var GetUpgradeHistoryRequest_DomainName = &sYMPF
+var GetUpgradeHistoryRequest_MaxResults = &skAU5
+var GetUpgradeHistoryRequest_NextToken = &s5MkD
+
+var GetUpgradeHistoryResponse = &sjhy7
+var GetUpgradeHistoryResponse_UpgradeHistories = &sgcmw
+var GetUpgradeHistoryResponse_NextToken = &s4ojJ
+
+var GetUpgradeStatusRequest = &sPaIA
+var GetUpgradeStatusRequest_DomainName = &sKZKi
+
+var GetUpgradeStatusResponse = &s10bp
+var GetUpgradeStatusResponse_UpgradeStep = &snYB0
+var GetUpgradeStatusResponse_StepStatus = &sdoU3
+var GetUpgradeStatusResponse_UpgradeName = &s319c
+
+var InsightFeedbackRequest = &s2a49
+var InsightFeedbackRequest_Entity = &s6OxH
+var InsightFeedbackRequest_InsightId = &scOVh
+var InsightFeedbackRequest_Thumbs = &sRPvP
+var InsightFeedbackRequest_FeedbackText = &syNTs
+
+var InsightFeedbackResponse = &sn1Ze
+var InsightFeedbackResponse_Status = &srwJm
+
+var ListApplicationsRequest = &slCNQ
+var ListApplicationsRequest_nextToken = &sIrVy
+var ListApplicationsRequest_statuses = &soApm
+var ListApplicationsRequest_maxResults = &stAs7
+
+var ListApplicationsResponse = &sm9f6
+var ListApplicationsResponse_ApplicationSummaries = &sCtXT
+var ListApplicationsResponse_nextToken = &sdl0T
+
+var ListDataSourceAttachmentsRequest = &sLFGm
+var ListDataSourceAttachmentsRequest_id = &spadR
+var ListDataSourceAttachmentsRequest_nextToken = &szB2G
+var ListDataSourceAttachmentsRequest_maxResults = &sGepu
+
+var ListDataSourceAttachmentsResponse = &sc2Gj
+var ListDataSourceAttachmentsResponse_attachments = &ssujc
+var ListDataSourceAttachmentsResponse_nextToken = &sm26Y
+
+var ListDataSourcesRequest = &sG6ff
+var ListDataSourcesRequest_DomainName = &sSb5Y
+
+var ListDataSourcesResponse = &suCoS
+var ListDataSourcesResponse_DataSources = &sUMB3
+
+var ListDirectQueryDataSourcesRequest = &sA0Lv
+var ListDirectQueryDataSourcesRequest_NextToken = &ssKb4
+
+var ListDirectQueryDataSourcesResponse = &snIcx
+var ListDirectQueryDataSourcesResponse_NextToken = &sd8CB
+var ListDirectQueryDataSourcesResponse_DirectQueryDataSources = &sTC4B
+
+var ListDomainMaintenancesRequest = &sfmCp
+var ListDomainMaintenancesRequest_DomainName = &sjeVc
+var ListDomainMaintenancesRequest_Action = &slWfw
+var ListDomainMaintenancesRequest_Status = &s1U0I
+var ListDomainMaintenancesRequest_MaxResults = &sPUYC
+var ListDomainMaintenancesRequest_NextToken = &sZRki
+
+var ListDomainMaintenancesResponse = &szzCI
+var ListDomainMaintenancesResponse_DomainMaintenances = &smELx
+var ListDomainMaintenancesResponse_NextToken = &s92PT
+
+var ListDomainNamesRequest = &sqsQO
+var ListDomainNamesRequest_EngineType = &sHTWB
+
+var ListDomainNamesResponse = &seXdp
+var ListDomainNamesResponse_DomainNames = &suL2R
+
+var ListDomainsForPackageRequest = &skGs3
+var ListDomainsForPackageRequest_PackageID = &sLqgx
+var ListDomainsForPackageRequest_MaxResults = &sQjk7
+var ListDomainsForPackageRequest_NextToken = &sRMrE
+
+var ListDomainsForPackageResponse = &sNKIt
+var ListDomainsForPackageResponse_DomainPackageDetailsList = &sZ8V0
+var ListDomainsForPackageResponse_NextToken = &sJjWH
+
+var ListIngestionJobsRequest = &seIeJ
+var ListIngestionJobsRequest_DomainName = &sK6Dx
+var ListIngestionJobsRequest_MaxResults = &sKreS
+var ListIngestionJobsRequest_NextToken = &s8jcD
+
+var ListIngestionJobsResponse = &sxJ2s
+var ListIngestionJobsResponse_IngestionJobSummaries = &sdSVj
+var ListIngestionJobsResponse_NextToken = &stKdb
+
+var ListIngestionStreamsRequest = &sKK6O
+var ListIngestionStreamsRequest_DomainName = &swlbL
+var ListIngestionStreamsRequest_MaxResults = &swjmI
+var ListIngestionStreamsRequest_NextToken = &sbF2G
+
+var ListIngestionStreamsResponse = &sHVaI
+var ListIngestionStreamsResponse_IngestionStreamSummaries = &s3bWh
+var ListIngestionStreamsResponse_NextToken = &s46op
+
+var ListInsightsRequest = &sGc5k
+var ListInsightsRequest_Entity = &sFh7v
+var ListInsightsRequest_TimeRange = &si90Y
+var ListInsightsRequest_SortOrder = &s1DwZ
+var ListInsightsRequest_MaxResults = &sP9DU
+var ListInsightsRequest_NextToken = &sr2oV
+
+var ListInsightsResponse = &su0yw
+var ListInsightsResponse_Insights = &sYRtg
+var ListInsightsResponse_NextToken = &s98Y8
+
+var ListInstanceTypeDetailsRequest = &skqpX
+var ListInstanceTypeDetailsRequest_EngineVersion = &sasvp
+var ListInstanceTypeDetailsRequest_DomainName = &s91w2
+var ListInstanceTypeDetailsRequest_MaxResults = &s1rV4
+var ListInstanceTypeDetailsRequest_NextToken = &syoIO
+var ListInstanceTypeDetailsRequest_RetrieveAZs = &sG8qg
+var ListInstanceTypeDetailsRequest_InstanceType = &sf7Ae
+
+var ListInstanceTypeDetailsResponse = &sc0SS
+var ListInstanceTypeDetailsResponse_InstanceTypeDetails = &sQGIq
+var ListInstanceTypeDetailsResponse_NextToken = &sGD2R
+
+var ListMigrationsRequest = &ssngK
+var ListMigrationsRequest_applicationId = &so2Nj
+var ListMigrationsRequest_status = &sQho4
+var ListMigrationsRequest_maxResults = &sM05q
+var ListMigrationsRequest_nextToken = &syhDF
+
+var ListMigrationsResponse = &sYQhI
+var ListMigrationsResponse_migrations = &sKthT
+var ListMigrationsResponse_nextToken = &swvM4
+
+var ListPackagesForDomainRequest = &sQCRc
+var ListPackagesForDomainRequest_DomainName = &ssTYk
+var ListPackagesForDomainRequest_MaxResults = &sXEPR
+var ListPackagesForDomainRequest_NextToken = &soewp
+
+var ListPackagesForDomainResponse = &scUfJ
+var ListPackagesForDomainResponse_DomainPackageDetailsList = &sPQ7O
+var ListPackagesForDomainResponse_NextToken = &sq4HT
+
+var ListScheduledActionsRequest = &sWvMj
+var ListScheduledActionsRequest_DomainName = &sE5r5
+var ListScheduledActionsRequest_MaxResults = &szW8R
+var ListScheduledActionsRequest_NextToken = &sWTbX
+
+var ListScheduledActionsResponse = &sfWk8
+var ListScheduledActionsResponse_ScheduledActions = &sXlXp
+var ListScheduledActionsResponse_NextToken = &sG6i8
+
+var ListTagsRequest = &spODk
+var ListTagsRequest_ARN = &sXtGV
+
+var ListTagsResponse = &sxbUj
+var ListTagsResponse_TagList = &sDfDY
+
+var ListVersionsRequest = &sQCe5
+var ListVersionsRequest_MaxResults = &s6rsE
+var ListVersionsRequest_NextToken = &sVdEu
+
+var ListVersionsResponse = &sQ46X
+var ListVersionsResponse_Versions = &sQoL3
+var ListVersionsResponse_NextToken = &sjC2K
+
+var ListVpcEndpointAccessRequest = &sjofe
+var ListVpcEndpointAccessRequest_DomainName = &satZb
+var ListVpcEndpointAccessRequest_NextToken = &s7TiX
+
+var ListVpcEndpointAccessResponse = &skHMx
+var ListVpcEndpointAccessResponse_AuthorizedPrincipalList = &sdk56
+var ListVpcEndpointAccessResponse_NextToken = &sHjor
+
+var ListVpcEndpointsForDomainRequest = &savWT
+var ListVpcEndpointsForDomainRequest_DomainName = &saQ2k
+var ListVpcEndpointsForDomainRequest_NextToken = &sRAL7
+
+var ListVpcEndpointsForDomainResponse = &sTxh3
+var ListVpcEndpointsForDomainResponse_VpcEndpointSummaryList = &stqde
+var ListVpcEndpointsForDomainResponse_NextToken = &sT03X
+
+var ListVpcEndpointsRequest = &sOKsb
+var ListVpcEndpointsRequest_NextToken = &s47mT
+
+var ListVpcEndpointsResponse = &sEQr3
+var ListVpcEndpointsResponse_VpcEndpointSummaryList = &seVy4
+var ListVpcEndpointsResponse_NextToken = &sqa1g
+
+var PurchaseReservedInstanceOfferingRequest = &sXvTk
+var PurchaseReservedInstanceOfferingRequest_ReservedInstanceOfferingId = &sN0vA
+var PurchaseReservedInstanceOfferingRequest_ReservationName = &sFHsN
+var PurchaseReservedInstanceOfferingRequest_InstanceCount = &s7xV3
+
+var PurchaseReservedInstanceOfferingResponse = &sY6Al
+var PurchaseReservedInstanceOfferingResponse_ReservedInstanceId = &sxthf
+var PurchaseReservedInstanceOfferingResponse_ReservationName = &sRbUU
+
+var PutDefaultApplicationSettingRequest = &sicrI
+var PutDefaultApplicationSettingRequest_applicationArn = &sPFPl
+var PutDefaultApplicationSettingRequest_setAsDefault = &s9MAs
+
+var PutDefaultApplicationSettingResponse = &s6tiv
+var PutDefaultApplicationSettingResponse_applicationArn = &sMO0o
+
+var RegisterCapabilityRequest = &sOYyP
+var RegisterCapabilityRequest_applicationId = &sxQAY
+var RegisterCapabilityRequest_capabilityName = &sXs0I
+var RegisterCapabilityRequest_capabilityConfig = &s4dGD
+
+var RegisterCapabilityResponse = &s9bRi
+var RegisterCapabilityResponse_capabilityName = &s8uNn
+var RegisterCapabilityResponse_applicationId = &suARi
+var RegisterCapabilityResponse_status = &siDgm
+var RegisterCapabilityResponse_capabilityConfig = &snwP1
+
+var RejectInboundConnectionRequest = &sXTGu
+var RejectInboundConnectionRequest_ConnectionId = &sVDT2
+
+var RejectInboundConnectionResponse = &si88F
+var RejectInboundConnectionResponse_Connection = &svaeF
+
+var RemoveReplicationPeerRequest = &s5s8E
+var RemoveReplicationPeerRequest_DomainName = &ssFIZ
+var RemoveReplicationPeerRequest_PeerDomainArn = &sTcjj
+
+var RemoveReplicationPeerResponse = &s4ORZ
+var RemoveReplicationPeerResponse_DomainArn = &sMypv
+var RemoveReplicationPeerResponse_Status = &s1FyG
+
+var RemoveTagsRequest = &szi64
+var RemoveTagsRequest_ARN = &sEEBV
+var RemoveTagsRequest_TagKeys = &s6LyH
+
+var RevokeVpcEndpointAccessRequest = &svZA9
+var RevokeVpcEndpointAccessRequest_DomainName = &s2aiQ
+var RevokeVpcEndpointAccessRequest_Account = &s0FVB
+var RevokeVpcEndpointAccessRequest_Service = &sFeEh
+var RevokeVpcEndpointAccessRequest_ServiceOptions = &sFQpQ
+
+var RevokeVpcEndpointAccessResponse = &sKMtj
+
+var RollbackServiceSoftwareUpdateRequest = &sVtCi
+var RollbackServiceSoftwareUpdateRequest_DomainName = &swrox
+
+var RollbackServiceSoftwareUpdateResponse = &s26E1
+var RollbackServiceSoftwareUpdateResponse_RollbackServiceSoftwareOptions = &sMtWt
+
+var StartDomainMaintenanceRequest = &sduNt
+var StartDomainMaintenanceRequest_DomainName = &sxbJ4
+var StartDomainMaintenanceRequest_Action = &sRmgl
+var StartDomainMaintenanceRequest_NodeId = &sFpJm
+
+var StartDomainMaintenanceResponse = &sNxLw
+var StartDomainMaintenanceResponse_MaintenanceId = &sIE8I
+
+var StartMigrationRequest = &sGCMu
+var StartMigrationRequest_applicationId = &stunT
+var StartMigrationRequest_migrationOptions = &sbZ2c
+var StartMigrationRequest_clientToken = &sy10I
+
+var StartMigrationResponse = &s41Va
+var StartMigrationResponse_migrationId = &swOJ0
+var StartMigrationResponse_status = &sLuy0
+
+var StartServiceSoftwareUpdateRequest = &sipeD
+var StartServiceSoftwareUpdateRequest_DomainName = &scGjv
+var StartServiceSoftwareUpdateRequest_ScheduleAt = &sjFWA
+var StartServiceSoftwareUpdateRequest_DesiredStartTime = &sFULA
+
+var StartServiceSoftwareUpdateResponse = &s6TOT
+var StartServiceSoftwareUpdateResponse_ServiceSoftwareOptions = &sKhW0
+
+var SwitchoverReplicationRequest = &seYOp
+var SwitchoverReplicationRequest_DomainName = &sIVWC
+var SwitchoverReplicationRequest_PeerDomainArn = &sXrwu
+
+var SwitchoverReplicationResponse = &sRVlT
+var SwitchoverReplicationResponse_DomainArn = &sjDBu
+var SwitchoverReplicationResponse_Status = &sFDe0
+
+var UpdateApplicationRequest = &sS3Ed
+var UpdateApplicationRequest_id = &sw9Rj
+var UpdateApplicationRequest_dataSources = &sXwDH
+var UpdateApplicationRequest_appConfigs = &sW6Tz
+var UpdateApplicationRequest_iamIdentityCenterOptions = &st7ZZ
+
+var UpdateApplicationResponse = &s2lom
+var UpdateApplicationResponse_id = &sjwsc
+var UpdateApplicationResponse_name = &s6erw
+var UpdateApplicationResponse_arn = &sQG9F
+var UpdateApplicationResponse_dataSources = &szWUM
+var UpdateApplicationResponse_iamIdentityCenterOptions = &s32zh
+var UpdateApplicationResponse_appConfigs = &s0Mbi
+var UpdateApplicationResponse_createdAt = &sfpfM
+var UpdateApplicationResponse_lastUpdatedAt = &sPpkA
+
+var UpdateCloneRequest = &sSENg
+var UpdateCloneRequest_DomainName = &si1YR
+var UpdateCloneRequest_TrafficSplitOptions = &shvYr
+var UpdateCloneRequest_CutoverOptions = &sKv6R
+var UpdateCloneRequest_RetentionOptions = &sxBbd
+
+var UpdateCloneResponse = &sJXj0
+var UpdateCloneResponse_DomainName = &sr6XZ
+var UpdateCloneResponse_ChangeId = &sl1jF
+var UpdateCloneResponse_CutoverOptions = &sYy3Z
+var UpdateCloneResponse_TrafficSplitOptions = &sQRQr
+var UpdateCloneResponse_RetentionOptions = &sgmq4
+
+var UpdateDataSourceRequest = &suv11
+var UpdateDataSourceRequest_DomainName = &svmbS
+var UpdateDataSourceRequest_Name = &s2pWo
+var UpdateDataSourceRequest_DataSourceType = &sQi2A
+var UpdateDataSourceRequest_Description = &sq2yL
+var UpdateDataSourceRequest_Status = &spi8o
+
+var UpdateDataSourceResponse = &smay9
+var UpdateDataSourceResponse_Message = &sxj5o
+
+var UpdateDirectQueryDataSourceRequest = &sEcux
+var UpdateDirectQueryDataSourceRequest_DataSourceName = &sL4Aa
+var UpdateDirectQueryDataSourceRequest_DataSourceType = &stv6r
+var UpdateDirectQueryDataSourceRequest_Description = &sUyJe
+var UpdateDirectQueryDataSourceRequest_OpenSearchArns = &sh9Zk
+var UpdateDirectQueryDataSourceRequest_DataSourceAccessPolicy = &sVSq1
+
+var UpdateDirectQueryDataSourceResponse = &sMrAw
+var UpdateDirectQueryDataSourceResponse_DataSourceArn = &sxTqp
+
+var UpdateDomainConfigRequest = &sbS0f
+var UpdateDomainConfigRequest_DomainName = &sO2X1
+var UpdateDomainConfigRequest_ClusterConfig = &s7sHu
+var UpdateDomainConfigRequest_EBSOptions = &se1h7
+var UpdateDomainConfigRequest_SnapshotOptions = &sYn02
+var UpdateDomainConfigRequest_VPCOptions = &slf12
+var UpdateDomainConfigRequest_CognitoOptions = &sTYZ0
+var UpdateDomainConfigRequest_AdvancedOptions = &sBJWD
+var UpdateDomainConfigRequest_AccessPolicies = &sDHmt
+var UpdateDomainConfigRequest_IPAddressType = &sIaDc
+var UpdateDomainConfigRequest_LogPublishingOptions = &sTutO
+var UpdateDomainConfigRequest_CatalogOptions = &sE8F2
+var UpdateDomainConfigRequest_EncryptionAtRestOptions = &skXjb
+var UpdateDomainConfigRequest_DomainEndpointOptions = &sVWhj
+var UpdateDomainConfigRequest_NodeToNodeEncryptionOptions = &sp9Ba
+var UpdateDomainConfigRequest_AdvancedSecurityOptions = &sbokG
+var UpdateDomainConfigRequest_IdentityCenterOptions = &sEkQr
+var UpdateDomainConfigRequest_AutoTuneOptions = &sAbkj
+var UpdateDomainConfigRequest_DryRun = &skNWN
+var UpdateDomainConfigRequest_DryRunMode = &sTRNu
+var UpdateDomainConfigRequest_OffPeakWindowOptions = &saPKx
+var UpdateDomainConfigRequest_SoftwareUpdateOptions = &sf2O4
+var UpdateDomainConfigRequest_AIMLOptions = &sNHcS
+var UpdateDomainConfigRequest_DeploymentStrategyOptions = &strTS
+var UpdateDomainConfigRequest_AutomatedSnapshotPauseOptions = &sPsfI
+var UpdateDomainConfigRequest_UseCase = &sFAXF
+var UpdateDomainConfigRequest_EngineMode = &sHxaz
+var UpdateDomainConfigRequest_AcceptedWarnings = &sjPpl
+
+var UpdateDomainConfigResponse = &sDLKH
+var UpdateDomainConfigResponse_DomainConfig = &sh1Lf
+var UpdateDomainConfigResponse_DryRunResults = &sM5wj
+var UpdateDomainConfigResponse_DryRunProgressStatus = &sa5v6
+
+var UpdateIndexRequest = &sd2sR
+var UpdateIndexRequest_DomainName = &sDNKG
+var UpdateIndexRequest_IndexName = &s73Yu
+var UpdateIndexRequest_IndexSchema = &snZRs
+
+var UpdateIndexResponse = &sZ9WD
+var UpdateIndexResponse_Status = &sTAWU
+
+var UpdatePackageRequest = &swLx8
+var UpdatePackageRequest_PackageID = &sF9Ea
+var UpdatePackageRequest_PackageSource = &syaYu
+var UpdatePackageRequest_PackageDescription = &svWBS
+var UpdatePackageRequest_CommitMessage = &sesH8
+var UpdatePackageRequest_PackageConfiguration = &sQcLa
+var UpdatePackageRequest_PackageEncryptionOptions = &sYnY1
+
+var UpdatePackageResponse = &sBLuu
+var UpdatePackageResponse_PackageDetails = &sgPaK
+
+var UpdatePackageScopeRequest = &sQR8M
+var UpdatePackageScopeRequest_PackageID = &svcDJ
+var UpdatePackageScopeRequest_Operation = &sqrKg
+var UpdatePackageScopeRequest_PackageUserList = &sqRef
+
+var UpdatePackageScopeResponse = &sdjYL
+var UpdatePackageScopeResponse_PackageID = &sO6sk
+var UpdatePackageScopeResponse_Operation = &sL3kZ
+var UpdatePackageScopeResponse_PackageUserList = &soAhA
+
+var UpdateScheduledActionRequest = &slI5Z
+var UpdateScheduledActionRequest_DomainName = &sckri
+var UpdateScheduledActionRequest_ActionID = &sirww
+var UpdateScheduledActionRequest_ActionType = &szbTA
+var UpdateScheduledActionRequest_ScheduleAt = &sX7ys
+var UpdateScheduledActionRequest_DesiredStartTime = &sOhrw
+
+var UpdateScheduledActionResponse = &sQgs7
+var UpdateScheduledActionResponse_ScheduledAction = &sw8DX
+
+var UpdateVpcEndpointRequest = &sXecD
+var UpdateVpcEndpointRequest_VpcEndpointId = &sAMBN
+var UpdateVpcEndpointRequest_VpcOptions = &s3hz2
+
+var UpdateVpcEndpointResponse = &sVbDq
+var UpdateVpcEndpointResponse_VpcEndpoint = &s6rsA
+
+var UpgradeDomainRequest = &s0FIt
+var UpgradeDomainRequest_DomainName = &sJeT5
+var UpgradeDomainRequest_TargetVersion = &sZC4a
+var UpgradeDomainRequest_PerformCheckOnly = &sw1Zq
+var UpgradeDomainRequest_AdvancedOptions = &sEjip
+var UpgradeDomainRequest_DeploymentStrategyOptions = &s5onN
+
+var UpgradeDomainResponse = &s89QQ
+var UpgradeDomainResponse_UpgradeId = &sOw7y
+var UpgradeDomainResponse_DomainName = &sVqYm
+var UpgradeDomainResponse_TargetVersion = &sIMnG
+var UpgradeDomainResponse_PerformCheckOnly = &sG0Ju
+var UpgradeDomainResponse_AdvancedOptions = &sEeYS
+var UpgradeDomainResponse_DeploymentStrategyOptions = &sRM69
+var UpgradeDomainResponse_ChangeProgressDetails = &s0yqa
+
+var AmazonOpenSearchService = &smithy.ServiceSchema{Schema: &ssYVL, Version: "2021-01-01"}

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DisassociateVpcCidrBlockResponse><cidrBlockAssociation><associationId>__AssociationId__</associationId><cidrBlock>__CidrBlock__</cidrBlock><cidrBlockState><state>associating</state><statusMessage>__StatusMessage__</statusMessage></cidrBlockState></cidrBlockAssociation><ipv6CidrBlockAssociation><associationId>__AssociationId__</associationId><ipSource>amazon</ipSource><ipv6AddressAttribute>public</ipv6AddressAttribute><ipv6CidrBlock>__Ipv6CidrBlock__</ipv6CidrBlock><ipv6CidrBlockState><state>associating</state><statusMessage>__StatusMessage__</statusMessage></ipv6CidrBlockState><ipv6Pool>__Ipv6Pool__</ipv6Pool><networkBorderGroup>__NetworkBorderGroup__</networkBorderGroup></ipv6CidrBlockAssociation><vpcId>__VpcId__</vpcId></DisassociateVpcCidrBlockResponse>

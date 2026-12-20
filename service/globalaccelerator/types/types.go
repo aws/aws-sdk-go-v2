@@ -24,8 +24,8 @@ type Accelerator struct {
 	// to an accelerator's static IPv4 addresses.
 	//
 	// The naming convention for the DNS name for an accelerator is the following: A
-	// lowercase letter a, followed by a 16-bit random hex string, followed by
-	// .awsglobalaccelerator.com. For example:
+	// lowercase letter a, followed by a 16-character random hexadecimal string,
+	// followed by .awsglobalaccelerator.com. For example:
 	// a1234567890abcdef.awsglobalaccelerator.com.
 	//
 	// If you have a dual-stack accelerator, you also have a second DNS name,
@@ -44,7 +44,7 @@ type Accelerator struct {
 	// two IPv6 addresses.
 	//
 	// The naming convention for the dual-stack DNS name is the following: A lowercase
-	// letter a, followed by a 16-bit random hex string, followed by
+	// letter a, followed by a 16-character random hexadecimal string, followed by
 	// .dualstack.awsglobalaccelerator.com. For example:
 	// a1234567890abcdef.dualstack.awsglobalaccelerator.com.
 	//
@@ -108,11 +108,15 @@ func (v *Accelerator) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Enabled != nil {
 		s.WriteBool(schemas.Accelerator_Enabled, *v.Enabled)
 	}
-	serializeAcceleratorEvents(s, schemas.Accelerator_Events, v.Events)
+	if v.Events != nil {
+		serializeAcceleratorEvents(s, schemas.Accelerator_Events, v.Events)
+	}
 	if v.IpAddressType != "" {
 		s.WriteString(schemas.Accelerator_IpAddressType, string(v.IpAddressType))
 	}
-	serializeIpSets(s, schemas.Accelerator_IpSets, v.IpSets)
+	if v.IpSets != nil {
+		serializeIpSets(s, schemas.Accelerator_IpSets, v.IpSets)
+	}
 	if v.LastModifiedTime != nil {
 		s.WriteTime(schemas.Accelerator_LastModifiedTime, *v.LastModifiedTime)
 	}
@@ -324,8 +328,12 @@ func (v *Attachment) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.Attachment_Name, *v.Name)
 	}
-	serializePrincipals(s, schemas.Attachment_Principals, v.Principals)
-	serializeResources(s, schemas.Attachment_Resources, v.Resources)
+	if v.Principals != nil {
+		serializePrincipals(s, schemas.Attachment_Principals, v.Principals)
+	}
+	if v.Resources != nil {
+		serializeResources(s, schemas.Attachment_Resources, v.Resources)
+	}
 }
 func (v *Attachment) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Attachment, func(s *smithy.Schema) error {
@@ -424,7 +432,9 @@ func (v *ByoipCidr) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Cidr != nil {
 		s.WriteString(schemas.ByoipCidr_Cidr, *v.Cidr)
 	}
-	serializeByoipCidrEvents(s, schemas.ByoipCidr_Events, v.Events)
+	if v.Events != nil {
+		serializeByoipCidrEvents(s, schemas.ByoipCidr_Events, v.Events)
+	}
 	if v.State != "" {
 		s.WriteString(schemas.ByoipCidr_State, string(v.State))
 	}
@@ -622,8 +632,9 @@ type CustomRoutingAccelerator struct {
 	// to an accelerator's static IPv4 addresses.
 	//
 	// The naming convention for the DNS name is the following: A lowercase letter a,
-	// followed by a 16-bit random hex string, followed by .awsglobalaccelerator.com.
-	// For example: a1234567890abcdef.awsglobalaccelerator.com.
+	// followed by a 16-character random hexadecimal string, followed by
+	// .awsglobalaccelerator.com. For example:
+	// a1234567890abcdef.awsglobalaccelerator.com.
 	//
 	// If you have a dual-stack accelerator, you also have a second DNS name,
 	// DualStackDnsName , that points to both the A record and the AAAA record for all
@@ -685,7 +696,9 @@ func (v *CustomRoutingAccelerator) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.IpAddressType != "" {
 		s.WriteString(schemas.CustomRoutingAccelerator_IpAddressType, string(v.IpAddressType))
 	}
-	serializeIpSets(s, schemas.CustomRoutingAccelerator_IpSets, v.IpSets)
+	if v.IpSets != nil {
+		serializeIpSets(s, schemas.CustomRoutingAccelerator_IpSets, v.IpSets)
+	}
 	if v.LastModifiedTime != nil {
 		s.WriteTime(schemas.CustomRoutingAccelerator_LastModifiedTime, *v.LastModifiedTime)
 	}
@@ -757,9 +770,8 @@ type CustomRoutingAcceleratorAttributes struct {
 	// The prefix for the location in the Amazon S3 bucket for the flow logs.
 	// Attribute is required if FlowLogsEnabled is true .
 	//
-	// If you don’t specify a prefix, the flow logs are stored in the root of the
-	// bucket. If you specify slash (/) for the S3 bucket prefix, the log file bucket
-	// folder structure will include a double slash (//), like the following:
+	// If you specify slash (/) for the S3 bucket prefix, the log file bucket folder
+	// structure will include a double slash (//), like the following:
 	//
 	// DOC-EXAMPLE-BUCKET//AWSLogs/aws_account_id
 	FlowLogsS3Prefix *string
@@ -837,7 +849,9 @@ func (v *CustomRoutingDestinationConfiguration) SerializeMembers(s smithy.ShapeS
 	if v.FromPort != nil {
 		s.WriteInt32(schemas.CustomRoutingDestinationConfiguration_FromPort, *v.FromPort)
 	}
-	serializeCustomRoutingProtocols(s, schemas.CustomRoutingDestinationConfiguration_Protocols, v.Protocols)
+	if v.Protocols != nil {
+		serializeCustomRoutingProtocols(s, schemas.CustomRoutingDestinationConfiguration_Protocols, v.Protocols)
+	}
 	if v.ToPort != nil {
 		s.WriteInt32(schemas.CustomRoutingDestinationConfiguration_ToPort, *v.ToPort)
 	}
@@ -888,7 +902,9 @@ func (v *CustomRoutingDestinationDescription) SerializeMembers(s smithy.ShapeSer
 	if v.FromPort != nil {
 		s.WriteInt32(schemas.CustomRoutingDestinationDescription_FromPort, *v.FromPort)
 	}
-	serializeProtocols(s, schemas.CustomRoutingDestinationDescription_Protocols, v.Protocols)
+	if v.Protocols != nil {
+		serializeProtocols(s, schemas.CustomRoutingDestinationDescription_Protocols, v.Protocols)
+	}
 	if v.ToPort != nil {
 		s.WriteInt32(schemas.CustomRoutingDestinationDescription_ToPort, *v.ToPort)
 	}
@@ -1017,8 +1033,12 @@ func (v *CustomRoutingEndpointGroup) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CustomRoutingEndpointGroup) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCustomRoutingDestinationDescriptions(s, schemas.CustomRoutingEndpointGroup_DestinationDescriptions, v.DestinationDescriptions)
-	serializeCustomRoutingEndpointDescriptions(s, schemas.CustomRoutingEndpointGroup_EndpointDescriptions, v.EndpointDescriptions)
+	if v.DestinationDescriptions != nil {
+		serializeCustomRoutingDestinationDescriptions(s, schemas.CustomRoutingEndpointGroup_DestinationDescriptions, v.DestinationDescriptions)
+	}
+	if v.EndpointDescriptions != nil {
+		serializeCustomRoutingEndpointDescriptions(s, schemas.CustomRoutingEndpointGroup_EndpointDescriptions, v.EndpointDescriptions)
+	}
 	if v.EndpointGroupArn != nil {
 		s.WriteString(schemas.CustomRoutingEndpointGroup_EndpointGroupArn, *v.EndpointGroupArn)
 	}
@@ -1070,7 +1090,9 @@ func (v *CustomRoutingListener) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ListenerArn != nil {
 		s.WriteString(schemas.CustomRoutingListener_ListenerArn, *v.ListenerArn)
 	}
-	serializePortRanges(s, schemas.CustomRoutingListener_PortRanges, v.PortRanges)
+	if v.PortRanges != nil {
+		serializePortRanges(s, schemas.CustomRoutingListener_PortRanges, v.PortRanges)
+	}
 }
 func (v *CustomRoutingListener) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CustomRoutingListener, func(s *smithy.Schema) error {
@@ -1131,7 +1153,9 @@ func (v *DestinationPortMapping) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AcceleratorArn != nil {
 		s.WriteString(schemas.DestinationPortMapping_AcceleratorArn, *v.AcceleratorArn)
 	}
-	serializeSocketAddresses(s, schemas.DestinationPortMapping_AcceleratorSocketAddresses, v.AcceleratorSocketAddresses)
+	if v.AcceleratorSocketAddresses != nil {
+		serializeSocketAddresses(s, schemas.DestinationPortMapping_AcceleratorSocketAddresses, v.AcceleratorSocketAddresses)
+	}
 	if v.DestinationSocketAddress != nil {
 		s.WriteStruct(schemas.DestinationPortMapping_DestinationSocketAddress)
 		v.DestinationSocketAddress.SerializeMembers(s)
@@ -1205,15 +1229,17 @@ type EndpointConfiguration struct {
 	// The value is true or false. The default value is true for Application Load
 	// Balancer endpoints.
 	//
-	// If the value is set to true, the client's IP address is preserved in the
-	// X-Forwarded-For request header as traffic travels to applications on the
-	// endpoint fronted by the accelerator.
+	// If the value is set to true, the client's IP address is preserved in packets
+	// that arrive at the endpoint. For Amazon EC2 instance and Network Load Balancer
+	// endpoints, the client IP address is the source address in the IP header of the
+	// packet. For Application Load Balancer endpoints, because the Application Load
+	// Balancer terminates the incoming TCP connection, the client IP address is
+	// available in the X-Forwarded-For request header.
 	//
-	// Client IP address preservation is supported, in specific Amazon Web Services
-	// Regions, for endpoints that are Application Load Balancers, Amazon EC2
-	// instances, and Network Load Balancers with security groups. IMPORTANT: You
-	// cannot use client IP address preservation with Network Load Balancers with TLS
-	// listeners.
+	// Client IP address preservation is supported in all Amazon Web Services Regions
+	// where Global Accelerator is supported, for endpoints that are Application Load
+	// Balancers, Amazon EC2 instances, and Network Load Balancers with security
+	// groups. This includes Network Load Balancers that have TLS listeners.
 	//
 	// For more information, see [Preserve client IP addresses in Global Accelerator] in the Global Accelerator Developer Guide.
 	//
@@ -1291,15 +1317,17 @@ type EndpointDescription struct {
 	// The value is true or false. The default value is true for Application Load
 	// Balancers endpoints.
 	//
-	// If the value is set to true, the client's IP address is preserved in the
-	// X-Forwarded-For request header as traffic travels to applications on the
-	// endpoint fronted by the accelerator.
+	// If the value is set to true, the client's IP address is preserved in packets
+	// that arrive at the endpoint. For Amazon EC2 instance and Network Load Balancer
+	// endpoints, the client IP address is the source address in the IP header of the
+	// packet. For Application Load Balancer endpoints, because the Application Load
+	// Balancer terminates the incoming TCP connection, the client IP address is
+	// available in the X-Forwarded-For request header.
 	//
-	// Client IP address preservation is supported, in specific Amazon Web Services
-	// Regions, for endpoints that are Application Load Balancers, Amazon EC2
-	// instances, and Network Load Balancers with security groups. IMPORTANT: You
-	// cannot use client IP address preservation with Network Load Balancers with TLS
-	// listeners.
+	// Client IP address preservation is supported in all Amazon Web Services Regions
+	// where Global Accelerator is supported, for endpoints that are Application Load
+	// Balancers, Amazon EC2 instances, and Network Load Balancers with security
+	// groups. This includes Network Load Balancers that have TLS listeners.
 	//
 	// For more information, see [Preserve client IP addresses in Global Accelerator] in the Global Accelerator Developer Guide.
 	//
@@ -1449,7 +1477,9 @@ func (v *EndpointGroup) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *EndpointGroup) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeEndpointDescriptions(s, schemas.EndpointGroup_EndpointDescriptions, v.EndpointDescriptions)
+	if v.EndpointDescriptions != nil {
+		serializeEndpointDescriptions(s, schemas.EndpointGroup_EndpointDescriptions, v.EndpointDescriptions)
+	}
 	if v.EndpointGroupArn != nil {
 		s.WriteString(schemas.EndpointGroup_EndpointGroupArn, *v.EndpointGroupArn)
 	}
@@ -1468,7 +1498,9 @@ func (v *EndpointGroup) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.HealthCheckProtocol != "" {
 		s.WriteString(schemas.EndpointGroup_HealthCheckProtocol, string(v.HealthCheckProtocol))
 	}
-	serializePortOverrides(s, schemas.EndpointGroup_PortOverrides, v.PortOverrides)
+	if v.PortOverrides != nil {
+		serializePortOverrides(s, schemas.EndpointGroup_PortOverrides, v.PortOverrides)
+	}
 	if v.ThresholdCount != nil {
 		s.WriteInt32(schemas.EndpointGroup_ThresholdCount, *v.ThresholdCount)
 	}
@@ -1533,9 +1565,12 @@ type EndpointIdentifier struct {
 	// Indicates whether client IP address preservation is enabled for an endpoint.
 	// The value is true or false.
 	//
-	// If the value is set to true, the client's IP address is preserved in the
-	// X-Forwarded-For request header as traffic travels to applications on the
-	// endpoint fronted by the accelerator.
+	// If the value is set to true, the client's IP address is preserved in packets
+	// that arrive at the endpoint. For Amazon EC2 instance and Network Load Balancer
+	// endpoints, the client IP address is the source address in the IP header of the
+	// packet. For Application Load Balancer endpoints, because the Application Load
+	// Balancer terminates the incoming TCP connection, the client IP address is
+	// available in the X-Forwarded-For request header.
 	ClientIPPreservationEnabled *bool
 
 	noSmithyDocumentSerde
@@ -1569,8 +1604,53 @@ func (v *EndpointIdentifier) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Detailed information for the IP addresses assigned to the Global Accelerator.
+type IpAddressDetail struct {
+
+	// The static IP address.
+	IpAddress *string
+
+	// The network zone that the specified IP address is located on.
+	NetworkZone *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *IpAddressDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IpAddressDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IpAddressDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IpAddress != nil {
+		s.WriteString(schemas.IpAddressDetail_IpAddress, *v.IpAddress)
+	}
+	if v.NetworkZone != nil {
+		s.WriteString(schemas.IpAddressDetail_NetworkZone, *v.NetworkZone)
+	}
+}
+func (v *IpAddressDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IpAddressDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IpAddressDetail_IpAddress:
+			v.IpAddress = new(string)
+			return d.ReadString(schemas.IpAddressDetail_IpAddress, v.IpAddress)
+		case schemas.IpAddressDetail_NetworkZone:
+			v.NetworkZone = new(string)
+			return d.ReadString(schemas.IpAddressDetail_NetworkZone, v.NetworkZone)
+		}
+		return nil
+	})
+}
+
 // A complex type for the set of IP addresses for an accelerator.
 type IpSet struct {
+
+	// The array of IP addresses in the IP address set, with detailed information
+	// about the IP addresses. An IP address set can have a maximum of two IP
+	// addresses.
+	IpAddressDetails []IpAddressDetail
 
 	// The types of IP addresses included in this IP set.
 	IpAddressFamily IpAddressFamily
@@ -1594,10 +1674,15 @@ func (v *IpSet) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *IpSet) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IpAddressDetails != nil {
+		serializeIpAddressDetails(s, schemas.IpSet_IpAddressDetails, v.IpAddressDetails)
+	}
 	if v.IpAddressFamily != "" {
 		s.WriteString(schemas.IpSet_IpAddressFamily, string(v.IpAddressFamily))
 	}
-	serializeIpAddresses(s, schemas.IpSet_IpAddresses, v.IpAddresses)
+	if v.IpAddresses != nil {
+		serializeIpAddresses(s, schemas.IpSet_IpAddresses, v.IpAddresses)
+	}
 	if v.IpFamily != nil {
 		s.WriteString(schemas.IpSet_IpFamily, *v.IpFamily)
 	}
@@ -1605,6 +1690,8 @@ func (v *IpSet) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *IpSet) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.IpSet, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.IpSet_IpAddressDetails:
+			return deserializeIpAddressDetails(d, schemas.IpSet_IpAddressDetails, &v.IpAddressDetails)
 		case schemas.IpSet_IpAddressFamily:
 			var ev string
 			if err := d.ReadString(schemas.IpSet_IpAddressFamily, &ev); err != nil {
@@ -1671,7 +1758,9 @@ func (v *Listener) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ListenerArn != nil {
 		s.WriteString(schemas.Listener_ListenerArn, *v.ListenerArn)
 	}
-	serializePortRanges(s, schemas.Listener_PortRanges, v.PortRanges)
+	if v.PortRanges != nil {
+		serializePortRanges(s, schemas.Listener_PortRanges, v.PortRanges)
+	}
 	if v.Protocol != "" {
 		s.WriteString(schemas.Listener_Protocol, string(v.Protocol))
 	}
@@ -1725,7 +1814,7 @@ type PortMapping struct {
 	// The Amazon Resource Name (ARN) of the endpoint group.
 	EndpointGroupArn *string
 
-	// The IP address of the VPC subnet (the subnet ID).
+	// The ID of the virtual private cloud (VPC) subnet.
 	EndpointId *string
 
 	// The protocols supported by the endpoint group.
@@ -1758,7 +1847,9 @@ func (v *PortMapping) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.EndpointId != nil {
 		s.WriteString(schemas.PortMapping_EndpointId, *v.EndpointId)
 	}
-	serializeCustomRoutingProtocols(s, schemas.PortMapping_Protocols, v.Protocols)
+	if v.Protocols != nil {
+		serializeCustomRoutingProtocols(s, schemas.PortMapping_Protocols, v.Protocols)
+	}
 }
 func (v *PortMapping) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.PortMapping, func(s *smithy.Schema) error {
@@ -1884,9 +1975,9 @@ func (v *PortRange) Deserialize(d smithy.ShapeDeserializer) error {
 // range that specifies a bring your own IP (BYOIP) address pool.
 type Resource struct {
 
-	// An IP address range, in CIDR format, that is specified as resource. The address
-	// must be provisioned and advertised in Global Accelerator by following the bring
-	// your own IP address (BYOIP) process for Global Accelerator
+	// An IP address range, in CIDR format, that is specified as a resource. The
+	// address must be provisioned and advertised in Global Accelerator by following
+	// the bring your own IP address (BYOIP) process for Global Accelerator
 	//
 	// For more information, see [Bring your own IP addresses (BYOIP)] in the Global Accelerator Developer Guide.
 	//

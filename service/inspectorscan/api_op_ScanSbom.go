@@ -5,19 +5,30 @@ package inspectorscan
 import (
 	"context"
 	"github.com/aws/aws-sdk-go-v2/service/inspectorscan/document"
+	internaldocument "github.com/aws/aws-sdk-go-v2/service/inspectorscan/internal/document"
+	"github.com/aws/aws-sdk-go-v2/service/inspectorscan/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/inspectorscan/types"
+	smithy "github.com/aws/smithy-go"
+	smithydocument "github.com/aws/smithy-go/document"
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Scans a provided CycloneDX 1.5 SBOM and reports on any vulnerabilities
-// discovered in that SBOM. You can generate compatible SBOMs for your resources
-// using the [Amazon Inspector SBOM generator].
+//	Scans a provided CycloneDX 1.5 SBOM and reports on any discovered
+//
+// vulnerabilities. You can generate compatible SBOMs for resources using the [Amazon Inspector SBOM generator].
 //
 // The output of this action reports NVD and CVSS scores when NVD and CVSS scores
 // are available. Because the output reports both scores, you might notice a
 // discrepency between them. However, you can triage the severity of either score
-// depending on the vendor of your choosing.
+// depending on your chosen vendor.
 //
+// This action supports a maximum of 5,000 components per request and supports a
+// maximum response size of 10MB (compressed or uncompressed).
+//
+// For information about the operating systems this API supports, see [Supported operating systems: Amazon Inspector Scans] in the
+// Amazon Inspector User Guide.
+//
+// [Supported operating systems: Amazon Inspector Scans]: https://docs.aws.amazon.com/inspector/latest/user/supported.html#supported-os
 // [Amazon Inspector SBOM generator]: https://docs.aws.amazon.com/inspector/latest/user/sbom-generator.html
 func (c *Client) ScanSbom(ctx context.Context, params *ScanSbomInput, optFns ...func(*Options)) (*ScanSbomOutput, error) {
 	if params == nil {
@@ -37,7 +48,7 @@ func (c *Client) ScanSbom(ctx context.Context, params *ScanSbomInput, optFns ...
 type ScanSbomInput struct {
 
 	// The JSON file for the SBOM you want to scan. The SBOM must be in CycloneDX 1.5
-	// format. This format limits you to passing 2000 components before throwing a
+	// format. This format limits you to passing 5000 components before throwing a
 	// ValidException error.
 	//
 	// This member is required.
@@ -46,7 +57,43 @@ type ScanSbomInput struct {
 	// The output format for the vulnerability report.
 	OutputFormat types.OutputFormat
 
+	// Specifies whether to scan components that the SBOM identifies as duplicates. If
+	// true , the scan includes them. If false or not set, the scan skips them.
+	ScanDuplicates *bool
+
+	// Specifies whether to return only the ID and affected components for each
+	// vulnerability. The default is false .
+	Truncated *bool
+
+	// Specifies whether to return vendor advisory IDs as vulnerabilities when
+	// available. Currently supported for Amazon Linux 2023 only. The default is false .
+	UseVendorAdvisories *bool
+
 	noSmithyDocumentSerde
+}
+
+func (v *ScanSbomInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScanSbomRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ScanSbomInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.OutputFormat != "" {
+		s.WriteString(schemas.ScanSbomRequest_outputFormat, string(v.OutputFormat))
+	}
+	if v.Sbom != nil {
+		s.WriteDocument(schemas.ScanSbomRequest_sbom, &smithydocument.Opaque{Value: v.Sbom})
+	}
+	if v.ScanDuplicates != nil {
+		s.WriteBool(schemas.ScanSbomRequest_scanDuplicates, *v.ScanDuplicates)
+	}
+	if v.Truncated != nil {
+		s.WriteBool(schemas.ScanSbomRequest_truncated, *v.Truncated)
+	}
+	if v.UseVendorAdvisories != nil {
+		s.WriteBool(schemas.ScanSbomRequest_useVendorAdvisories, *v.UseVendorAdvisories)
+	}
 }
 
 type ScanSbomOutput struct {
@@ -60,13 +107,38 @@ type ScanSbomOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ScanSbomOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScanSbomResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ScanSbomOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Sbom != nil {
+		s.WriteDocument(schemas.ScanSbomResponse_sbom, &smithydocument.Opaque{Value: v.Sbom})
+	}
+}
+func (v *ScanSbomOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ScanSbomResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ScanSbomResponse_sbom:
+			var dv smithydocument.Value
+			if err := d.ReadDocument(schemas.ScanSbomResponse_sbom, &dv); err != nil {
+				return err
+			}
+			if ov, ok := dv.(smithydocument.Opaque); ok {
+				v.Sbom = internaldocument.NewDocumentUnmarshaler(ov.Value)
+			}
+			return nil
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationScanSbomMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpScanSbom{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ScanSbom, schemas.ScanSbomRequest, schemas.ScanSbomResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpScanSbom{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ScanSbom, schemas.ScanSbomRequest, schemas.ScanSbomResponse), output: &ScanSbomOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

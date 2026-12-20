@@ -7,9 +7,6 @@ import (
 )
 
 func serializeApplicationIds(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -18,9 +15,6 @@ func serializeApplicationIds(s smithy.ShapeSerializer, schema *smithy.Schema, v 
 }
 
 func serializeApplicationStateList(s smithy.ShapeSerializer, schema *smithy.Schema, v []ApplicationState) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -31,9 +25,6 @@ func serializeApplicationStateList(s smithy.ShapeSerializer, schema *smithy.Sche
 }
 
 func serializeCreatedArtifactList(s smithy.ShapeSerializer, schema *smithy.Schema, v []CreatedArtifact) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -44,9 +35,6 @@ func serializeCreatedArtifactList(s smithy.ShapeSerializer, schema *smithy.Schem
 }
 
 func serializeDiscoveredResourceList(s smithy.ShapeSerializer, schema *smithy.Schema, v []DiscoveredResource) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -57,9 +45,6 @@ func serializeDiscoveredResourceList(s smithy.ShapeSerializer, schema *smithy.Sc
 }
 
 func serializeLatestResourceAttributeList(s smithy.ShapeSerializer, schema *smithy.Schema, v []ResourceAttribute) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -70,9 +55,6 @@ func serializeLatestResourceAttributeList(s smithy.ShapeSerializer, schema *smit
 }
 
 func serializeMigrationTaskSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []MigrationTaskSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -83,9 +65,6 @@ func serializeMigrationTaskSummaryList(s smithy.ShapeSerializer, schema *smithy.
 }
 
 func serializeMigrationTaskUpdateList(s smithy.ShapeSerializer, schema *smithy.Schema, v []MigrationTaskUpdate) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -96,9 +75,6 @@ func serializeMigrationTaskUpdateList(s smithy.ShapeSerializer, schema *smithy.S
 }
 
 func serializeProgressUpdateStreamSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []ProgressUpdateStreamSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -109,9 +85,6 @@ func serializeProgressUpdateStreamSummaryList(s smithy.ShapeSerializer, schema *
 }
 
 func serializeResourceAttributeList(s smithy.ShapeSerializer, schema *smithy.Schema, v []ResourceAttribute) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -122,9 +95,6 @@ func serializeResourceAttributeList(s smithy.ShapeSerializer, schema *smithy.Sch
 }
 
 func serializeSourceResourceList(s smithy.ShapeSerializer, schema *smithy.Schema, v []SourceResource) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -138,6 +108,13 @@ func deserializeApplicationIds(d smithy.ShapeDeserializer, s *smithy.Schema, v *
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -152,6 +129,14 @@ func deserializeApplicationStateList(d smithy.ShapeDeserializer, s *smithy.Schem
 	*v = make([]ApplicationState, 0)
 	var vv ApplicationState
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero ApplicationState
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = ApplicationState{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -166,6 +151,14 @@ func deserializeCreatedArtifactList(d smithy.ShapeDeserializer, s *smithy.Schema
 	*v = make([]CreatedArtifact, 0)
 	var vv CreatedArtifact
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero CreatedArtifact
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = CreatedArtifact{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -180,6 +173,14 @@ func deserializeDiscoveredResourceList(d smithy.ShapeDeserializer, s *smithy.Sch
 	*v = make([]DiscoveredResource, 0)
 	var vv DiscoveredResource
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DiscoveredResource
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = DiscoveredResource{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -194,6 +195,14 @@ func deserializeLatestResourceAttributeList(d smithy.ShapeDeserializer, s *smith
 	*v = make([]ResourceAttribute, 0)
 	var vv ResourceAttribute
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero ResourceAttribute
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = ResourceAttribute{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -208,6 +217,14 @@ func deserializeMigrationTaskSummaryList(d smithy.ShapeDeserializer, s *smithy.S
 	*v = make([]MigrationTaskSummary, 0)
 	var vv MigrationTaskSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero MigrationTaskSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = MigrationTaskSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -222,6 +239,14 @@ func deserializeMigrationTaskUpdateList(d smithy.ShapeDeserializer, s *smithy.Sc
 	*v = make([]MigrationTaskUpdate, 0)
 	var vv MigrationTaskUpdate
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero MigrationTaskUpdate
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = MigrationTaskUpdate{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -236,6 +261,14 @@ func deserializeProgressUpdateStreamSummaryList(d smithy.ShapeDeserializer, s *s
 	*v = make([]ProgressUpdateStreamSummary, 0)
 	var vv ProgressUpdateStreamSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero ProgressUpdateStreamSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = ProgressUpdateStreamSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -250,6 +283,14 @@ func deserializeResourceAttributeList(d smithy.ShapeDeserializer, s *smithy.Sche
 	*v = make([]ResourceAttribute, 0)
 	var vv ResourceAttribute
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero ResourceAttribute
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = ResourceAttribute{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -264,6 +305,14 @@ func deserializeSourceResourceList(d smithy.ShapeDeserializer, s *smithy.Schema,
 	*v = make([]SourceResource, 0)
 	var vv SourceResource
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero SourceResource
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = SourceResource{}
 		if err := vv.Deserialize(d); err != nil {
 			return err

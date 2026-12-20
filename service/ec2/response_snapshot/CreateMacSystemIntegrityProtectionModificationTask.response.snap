@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CreateMacSystemIntegrityProtectionModificationTaskResponse><macModificationTask><instanceId>__InstanceId__</instanceId><macModificationTaskId>__MacModificationTaskId__</macModificationTaskId><macSystemIntegrityProtectionConfig><appleInternal>enabled</appleInternal><baseSystem>enabled</baseSystem><dTraceRestrictions>enabled</dTraceRestrictions><debuggingRestrictions>enabled</debuggingRestrictions><filesystemProtections>enabled</filesystemProtections><kextSigning>enabled</kextSigning><nvramProtections>enabled</nvramProtections><status>enabled</status></macSystemIntegrityProtectionConfig><startTime>2000-01-01T00:00:00Z</startTime><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet><taskState>successful</taskState><taskType>sip-modification</taskType></macModificationTask></CreateMacSystemIntegrityProtectionModificationTaskResponse>

@@ -6,8 +6,10 @@ import (
 	"context"
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
 	presignedurlcust "github.com/aws/aws-sdk-go-v2/service/internal/presigned-url"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -134,20 +136,7 @@ type CopySnapshotInput struct {
 	// complete, but eventually fails.
 	KmsKeyId *string
 
-	// When you copy an encrypted source snapshot using the Amazon EC2 Query API, you
-	// must supply a pre-signed URL. This parameter is optional for unencrypted
-	// snapshots. For more information, see [Query requests].
-	//
-	// The PresignedUrl should use the snapshot source endpoint, the CopySnapshot
-	// action, and include the SourceRegion , SourceSnapshotId , and DestinationRegion
-	// parameters. The PresignedUrl must be signed using Amazon Web Services Signature
-	// Version 4. Because EBS snapshots are stored in Amazon S3, the signing algorithm
-	// for this parameter uses the same logic that is described in [Authenticating Requests: Using Query Parameters (Amazon Web Services Signature Version 4)]in the Amazon S3
-	// API Reference. An invalid or improperly signed PresignedUrl will cause the copy
-	// operation to fail asynchronously, and the snapshot will move to an error state.
-	//
-	// [Authenticating Requests: Using Query Parameters (Amazon Web Services Signature Version 4)]: https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html
-	// [Query requests]: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html
+	// Deprecated.
 	PresignedUrl *string
 
 	// The tags to apply to the new snapshot.
@@ -158,6 +147,51 @@ type CopySnapshotInput struct {
 	destinationRegion *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *CopySnapshotInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CopySnapshotRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CopySnapshotInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CompletionDurationMinutes != nil {
+		s.WriteInt32(schemas.CopySnapshotRequest_CompletionDurationMinutes, *v.CompletionDurationMinutes)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CopySnapshotRequest_Description, *v.Description)
+	}
+	if v.DestinationAvailabilityZone != nil {
+		s.WriteString(schemas.CopySnapshotRequest_DestinationAvailabilityZone, *v.DestinationAvailabilityZone)
+	}
+	if v.DestinationOutpostArn != nil {
+		s.WriteString(schemas.CopySnapshotRequest_DestinationOutpostArn, *v.DestinationOutpostArn)
+	}
+	if v.destinationRegion != nil {
+		s.WriteString(schemas.CopySnapshotRequest_DestinationRegion, *v.destinationRegion)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.CopySnapshotRequest_DryRun, *v.DryRun)
+	}
+	if v.Encrypted != nil {
+		s.WriteBool(schemas.CopySnapshotRequest_Encrypted, *v.Encrypted)
+	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.CopySnapshotRequest_KmsKeyId, *v.KmsKeyId)
+	}
+	if v.PresignedUrl != nil {
+		s.WriteString(schemas.CopySnapshotRequest_PresignedUrl, *v.PresignedUrl)
+	}
+	if v.SourceRegion != nil {
+		s.WriteString(schemas.CopySnapshotRequest_SourceRegion, *v.SourceRegion)
+	}
+	if v.SourceSnapshotId != nil {
+		s.WriteString(schemas.CopySnapshotRequest_SourceSnapshotId, *v.SourceSnapshotId)
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.CopySnapshotRequest_TagSpecifications, v.TagSpecifications)
+	}
 }
 
 type CopySnapshotOutput struct {
@@ -174,13 +208,37 @@ type CopySnapshotOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CopySnapshotOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CopySnapshotResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CopySnapshotOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SnapshotId != nil {
+		s.WriteString(schemas.CopySnapshotResult_SnapshotId, *v.SnapshotId)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CopySnapshotResult_Tags, v.Tags)
+	}
+}
+func (v *CopySnapshotOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CopySnapshotResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CopySnapshotResult_SnapshotId:
+			v.SnapshotId = new(string)
+			return d.ReadString(schemas.CopySnapshotResult_SnapshotId, v.SnapshotId)
+		case schemas.CopySnapshotResult_Tags:
+			return deserializeTagList(d, schemas.CopySnapshotResult_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCopySnapshotMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsEc2query_serializeOpCopySnapshot{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CopySnapshot, schemas.CopySnapshotRequest, schemas.CopySnapshotResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpCopySnapshot{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CopySnapshot, schemas.CopySnapshotRequest, schemas.CopySnapshotResult), output: &CopySnapshotOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

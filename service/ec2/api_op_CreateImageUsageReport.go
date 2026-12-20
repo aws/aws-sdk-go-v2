@@ -5,14 +5,17 @@ package ec2
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
 // Creates a report that shows how your image is used across other Amazon Web
 // Services accounts. The report provides visibility into which accounts are using
-// the specified image, and how many resources (EC2 instances or launch templates)
-// are referencing it.
+// the specified image, and how many resources (EC2 instances, EC2 launch
+// templates, Image Builder image recipes, or Image Builder container recipes) are
+// referencing it.
 //
 // For more information, see [View your AMI usage] in the Amazon EC2 User Guide.
 //
@@ -69,6 +72,33 @@ type CreateImageUsageReportInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateImageUsageReportInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateImageUsageReportRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateImageUsageReportInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountIds != nil {
+		serializeImageUsageReportUserIdStringList(s, schemas.CreateImageUsageReportRequest_AccountIds, v.AccountIds)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateImageUsageReportRequest_ClientToken, *v.ClientToken)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.CreateImageUsageReportRequest_DryRun, *v.DryRun)
+	}
+	if v.ImageId != nil {
+		s.WriteString(schemas.CreateImageUsageReportRequest_ImageId, *v.ImageId)
+	}
+	if v.ResourceTypes != nil {
+		serializeImageUsageResourceTypeRequestList(s, schemas.CreateImageUsageReportRequest_ResourceTypes, v.ResourceTypes)
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.CreateImageUsageReportRequest_TagSpecifications, v.TagSpecifications)
+	}
+}
+
 type CreateImageUsageReportOutput struct {
 
 	// The ID of the report.
@@ -80,13 +110,32 @@ type CreateImageUsageReportOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateImageUsageReportOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateImageUsageReportResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateImageUsageReportOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ReportId != nil {
+		s.WriteString(schemas.CreateImageUsageReportResult_ReportId, *v.ReportId)
+	}
+}
+func (v *CreateImageUsageReportOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateImageUsageReportResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateImageUsageReportResult_ReportId:
+			v.ReportId = new(string)
+			return d.ReadString(schemas.CreateImageUsageReportResult_ReportId, v.ReportId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateImageUsageReportMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsEc2query_serializeOpCreateImageUsageReport{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateImageUsageReport, schemas.CreateImageUsageReportRequest, schemas.CreateImageUsageReportResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpCreateImageUsageReport{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateImageUsageReport, schemas.CreateImageUsageReportRequest, schemas.CreateImageUsageReportResult), output: &CreateImageUsageReportOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

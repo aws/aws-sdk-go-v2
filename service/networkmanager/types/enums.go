@@ -6,19 +6,25 @@ type AttachmentErrorCode string
 
 // Enum values for AttachmentErrorCode
 const (
-	AttachmentErrorCodeVpcNotFound                             AttachmentErrorCode = "VPC_NOT_FOUND"
-	AttachmentErrorCodeSubnetNotFound                          AttachmentErrorCode = "SUBNET_NOT_FOUND"
-	AttachmentErrorCodeSubnetDuplicatedInAvailabilityZone      AttachmentErrorCode = "SUBNET_DUPLICATED_IN_AVAILABILITY_ZONE"
-	AttachmentErrorCodeSubnetNoFreeAddresses                   AttachmentErrorCode = "SUBNET_NO_FREE_ADDRESSES"
-	AttachmentErrorCodeSubnetUnsupportedAvailabilityZone       AttachmentErrorCode = "SUBNET_UNSUPPORTED_AVAILABILITY_ZONE"
-	AttachmentErrorCodeSubnetNoIpv6Cidrs                       AttachmentErrorCode = "SUBNET_NO_IPV6_CIDRS"
-	AttachmentErrorCodeVpnConnectionNotFound                   AttachmentErrorCode = "VPN_CONNECTION_NOT_FOUND"
-	AttachmentErrorCodeMaximumNoEncapLimitExceeded             AttachmentErrorCode = "MAXIMUM_NO_ENCAP_LIMIT_EXCEEDED"
-	AttachmentErrorCodeDirectConnectGatewayNotFound            AttachmentErrorCode = "DIRECT_CONNECT_GATEWAY_NOT_FOUND"
-	AttachmentErrorCodeDirectConnectGatewayExistingAttachments AttachmentErrorCode = "DIRECT_CONNECT_GATEWAY_EXISTING_ATTACHMENTS"
-	AttachmentErrorCodeDirectConnectGatewayNoPrivateVif        AttachmentErrorCode = "DIRECT_CONNECT_GATEWAY_NO_PRIVATE_VIF"
-	AttachmentErrorCodeVpnExistingAssociations                 AttachmentErrorCode = "VPN_EXISTING_ASSOCIATIONS"
-	AttachmentErrorCodeVpcUnsupportedFeatures                  AttachmentErrorCode = "VPC_UNSUPPORTED_FEATURES"
+	AttachmentErrorCodeVpcNotFound                                         AttachmentErrorCode = "VPC_NOT_FOUND"
+	AttachmentErrorCodeSubnetNotFound                                      AttachmentErrorCode = "SUBNET_NOT_FOUND"
+	AttachmentErrorCodeSubnetDuplicatedInAvailabilityZone                  AttachmentErrorCode = "SUBNET_DUPLICATED_IN_AVAILABILITY_ZONE"
+	AttachmentErrorCodeSubnetNoFreeAddresses                               AttachmentErrorCode = "SUBNET_NO_FREE_ADDRESSES"
+	AttachmentErrorCodeSubnetUnsupportedAvailabilityZone                   AttachmentErrorCode = "SUBNET_UNSUPPORTED_AVAILABILITY_ZONE"
+	AttachmentErrorCodeSubnetNoIpv6Cidrs                                   AttachmentErrorCode = "SUBNET_NO_IPV6_CIDRS"
+	AttachmentErrorCodeSecurityGroupReferencingUnsupportedAvailabilityZone AttachmentErrorCode = "SECURITY_GROUP_REFERENCING_UNSUPPORTED_AVAILABILITY_ZONE"
+	AttachmentErrorCodeVpnConnectionNotFound                               AttachmentErrorCode = "VPN_CONNECTION_NOT_FOUND"
+	AttachmentErrorCodeMaximumNoEncapLimitExceeded                         AttachmentErrorCode = "MAXIMUM_NO_ENCAP_LIMIT_EXCEEDED"
+	AttachmentErrorCodeDirectConnectGatewayNotFound                        AttachmentErrorCode = "DIRECT_CONNECT_GATEWAY_NOT_FOUND"
+	AttachmentErrorCodeDirectConnectGatewayExistingAttachments             AttachmentErrorCode = "DIRECT_CONNECT_GATEWAY_EXISTING_ATTACHMENTS"
+	AttachmentErrorCodeDirectConnectGatewayNoPrivateVif                    AttachmentErrorCode = "DIRECT_CONNECT_GATEWAY_NO_PRIVATE_VIF"
+	AttachmentErrorCodeVpnExistingAssociations                             AttachmentErrorCode = "VPN_EXISTING_ASSOCIATIONS"
+	AttachmentErrorCodeVpnStaticRoutesNatUnsupported                       AttachmentErrorCode = "VPN_STATIC_ROUTES_NAT_UNSUPPORTED"
+	AttachmentErrorCodeVpcUnsupportedFeatures                              AttachmentErrorCode = "VPC_UNSUPPORTED_FEATURES"
+	AttachmentErrorCodeDirectConnectGatewayTopologyRestrictions            AttachmentErrorCode = "DIRECT_CONNECT_GATEWAY_TOPOLOGY_RESTRICTIONS"
+	AttachmentErrorCodeCreationFailed                                      AttachmentErrorCode = "CREATION_FAILED"
+	AttachmentErrorCodeUpdateFailed                                        AttachmentErrorCode = "UPDATE_FAILED"
+	AttachmentErrorCodeDeletionFailed                                      AttachmentErrorCode = "DELETION_FAILED"
 )
 
 // Values returns all known values for AttachmentErrorCode. Note that this can be
@@ -33,13 +39,19 @@ func (AttachmentErrorCode) Values() []AttachmentErrorCode {
 		"SUBNET_NO_FREE_ADDRESSES",
 		"SUBNET_UNSUPPORTED_AVAILABILITY_ZONE",
 		"SUBNET_NO_IPV6_CIDRS",
+		"SECURITY_GROUP_REFERENCING_UNSUPPORTED_AVAILABILITY_ZONE",
 		"VPN_CONNECTION_NOT_FOUND",
 		"MAXIMUM_NO_ENCAP_LIMIT_EXCEEDED",
 		"DIRECT_CONNECT_GATEWAY_NOT_FOUND",
 		"DIRECT_CONNECT_GATEWAY_EXISTING_ATTACHMENTS",
 		"DIRECT_CONNECT_GATEWAY_NO_PRIVATE_VIF",
 		"VPN_EXISTING_ASSOCIATIONS",
+		"VPN_STATIC_ROUTES_NAT_UNSUPPORTED",
 		"VPC_UNSUPPORTED_FEATURES",
+		"DIRECT_CONNECT_GATEWAY_TOPOLOGY_RESTRICTIONS",
+		"CREATION_FAILED",
+		"UPDATE_FAILED",
+		"DELETION_FAILED",
 	}
 }
 
@@ -309,6 +321,8 @@ const (
 	ConnectPeerErrorCodeIpOutsideSubnetCidrRange  ConnectPeerErrorCode = "IP_OUTSIDE_SUBNET_CIDR_RANGE"
 	ConnectPeerErrorCodeInvalidInsideCidrBlock    ConnectPeerErrorCode = "INVALID_INSIDE_CIDR_BLOCK"
 	ConnectPeerErrorCodeNoAssociatedCidrBlock     ConnectPeerErrorCode = "NO_ASSOCIATED_CIDR_BLOCK"
+	ConnectPeerErrorCodeCreationFailed            ConnectPeerErrorCode = "CREATION_FAILED"
+	ConnectPeerErrorCodeDeletionFailed            ConnectPeerErrorCode = "DELETION_FAILED"
 )
 
 // Values returns all known values for ConnectPeerErrorCode. Note that this can be
@@ -323,6 +337,8 @@ func (ConnectPeerErrorCode) Values() []ConnectPeerErrorCode {
 		"IP_OUTSIDE_SUBNET_CIDR_RANGE",
 		"INVALID_INSIDE_CIDR_BLOCK",
 		"NO_ASSOCIATED_CIDR_BLOCK",
+		"CREATION_FAILED",
+		"DELETION_FAILED",
 	}
 }
 
@@ -346,6 +362,74 @@ func (ConnectPeerState) Values() []ConnectPeerState {
 		"FAILED",
 		"AVAILABLE",
 		"DELETING",
+	}
+}
+
+type ContextChangeType string
+
+// Enum values for ContextChangeType
+const (
+	ContextChangeTypeAdded   ContextChangeType = "ADDED"
+	ContextChangeTypeRemoved ContextChangeType = "REMOVED"
+)
+
+// Values returns all known values for ContextChangeType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ContextChangeType) Values() []ContextChangeType {
+	return []ContextChangeType{
+		"ADDED",
+		"REMOVED",
+	}
+}
+
+type ContextStoreAssociationState string
+
+// Enum values for ContextStoreAssociationState
+const (
+	ContextStoreAssociationStateAssociating    ContextStoreAssociationState = "ASSOCIATING"
+	ContextStoreAssociationStateAssociated     ContextStoreAssociationState = "ASSOCIATED"
+	ContextStoreAssociationStateDisassociating ContextStoreAssociationState = "DISASSOCIATING"
+	ContextStoreAssociationStateFailed         ContextStoreAssociationState = "FAILED"
+)
+
+// Values returns all known values for ContextStoreAssociationState. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ContextStoreAssociationState) Values() []ContextStoreAssociationState {
+	return []ContextStoreAssociationState{
+		"ASSOCIATING",
+		"ASSOCIATED",
+		"DISASSOCIATING",
+		"FAILED",
+	}
+}
+
+type ContextStoreState string
+
+// Enum values for ContextStoreState
+const (
+	ContextStoreStatePending   ContextStoreState = "PENDING"
+	ContextStoreStateAvailable ContextStoreState = "AVAILABLE"
+	ContextStoreStateUpdating  ContextStoreState = "UPDATING"
+	ContextStoreStateDeleting  ContextStoreState = "DELETING"
+	ContextStoreStateDeleted   ContextStoreState = "DELETED"
+)
+
+// Values returns all known values for ContextStoreState. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ContextStoreState) Values() []ContextStoreState {
+	return []ContextStoreState{
+		"PENDING",
+		"AVAILABLE",
+		"UPDATING",
+		"DELETING",
+		"DELETED",
 	}
 }
 
@@ -438,6 +522,83 @@ func (DeviceState) Values() []DeviceState {
 	}
 }
 
+type DryRunChangeState string
+
+// Enum values for DryRunChangeState
+const (
+	DryRunChangeStateAdded     DryRunChangeState = "ADDED"
+	DryRunChangeStateRemoved   DryRunChangeState = "REMOVED"
+	DryRunChangeStateUpdated   DryRunChangeState = "UPDATED"
+	DryRunChangeStateNoChanges DryRunChangeState = "NO_CHANGES"
+)
+
+// Values returns all known values for DryRunChangeState. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DryRunChangeState) Values() []DryRunChangeState {
+	return []DryRunChangeState{
+		"ADDED",
+		"REMOVED",
+		"UPDATED",
+		"NO_CHANGES",
+	}
+}
+
+type DryRunState string
+
+// Enum values for DryRunState
+const (
+	DryRunStatePending   DryRunState = "PENDING"
+	DryRunStateAvailable DryRunState = "AVAILABLE"
+	DryRunStateStale     DryRunState = "STALE"
+	DryRunStateFailed    DryRunState = "FAILED"
+)
+
+// Values returns all known values for DryRunState. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DryRunState) Values() []DryRunState {
+	return []DryRunState{
+		"PENDING",
+		"AVAILABLE",
+		"STALE",
+		"FAILED",
+	}
+}
+
+type ErrorReasonCode string
+
+// Enum values for ErrorReasonCode
+const (
+	ErrorReasonCodeScopeOwnerNotOrganizationMember                     ErrorReasonCode = "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER"
+	ErrorReasonCodeScopeOwnerNotNetworkManagerDelegatedAdministrator   ErrorReasonCode = "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR"
+	ErrorReasonCodeNetworkManagerServiceAccessNotEnabled               ErrorReasonCode = "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED"
+	ErrorReasonCodeNetworkSecurityAnalysisServiceAccessNotEnabled      ErrorReasonCode = "NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED"
+	ErrorReasonCodeNetworkSecurityAnalysisPolicyTypeNotEnabled         ErrorReasonCode = "NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED"
+	ErrorReasonCodeNetworkSecurityAnalysisPolicyManagementNotDelegated ErrorReasonCode = "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED"
+	ErrorReasonCodeNotInOwnerOrganization                              ErrorReasonCode = "NOT_IN_OWNER_ORGANIZATION"
+	ErrorReasonCodeNetworkManagerServiceLinkedRoleNotAssumable         ErrorReasonCode = "NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE"
+)
+
+// Values returns all known values for ErrorReasonCode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ErrorReasonCode) Values() []ErrorReasonCode {
+	return []ErrorReasonCode{
+		"SCOPE_OWNER_NOT_ORGANIZATION_MEMBER",
+		"SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR",
+		"NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED",
+		"NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED",
+		"NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED",
+		"NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED",
+		"NOT_IN_OWNER_ORGANIZATION",
+		"NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE",
+	}
+}
+
 type GlobalNetworkState string
 
 // Enum values for GlobalNetworkState
@@ -507,16 +668,253 @@ func (LinkState) Values() []LinkState {
 	}
 }
 
+type MultipathResilienceMode string
+
+// Enum values for MultipathResilienceMode
+const (
+	MultipathResilienceModeBestEffort MultipathResilienceMode = "best-effort"
+	MultipathResilienceModeDisabled   MultipathResilienceMode = "disabled"
+)
+
+// Values returns all known values for MultipathResilienceMode. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (MultipathResilienceMode) Values() []MultipathResilienceMode {
+	return []MultipathResilienceMode{
+		"best-effort",
+		"disabled",
+	}
+}
+
+type NatGatewaySupportState string
+
+// Enum values for NatGatewaySupportState
+const (
+	NatGatewaySupportStateEnabled                     NatGatewaySupportState = "ENABLED"
+	NatGatewaySupportStateEnabling                    NatGatewaySupportState = "ENABLING"
+	NatGatewaySupportStateDisabled                    NatGatewaySupportState = "DISABLED"
+	NatGatewaySupportStateDisabling                   NatGatewaySupportState = "DISABLING"
+	NatGatewaySupportStatePendingAttachmentAcceptance NatGatewaySupportState = "PENDING_ATTACHMENT_ACCEPTANCE"
+)
+
+// Values returns all known values for NatGatewaySupportState. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NatGatewaySupportState) Values() []NatGatewaySupportState {
+	return []NatGatewaySupportState{
+		"ENABLED",
+		"ENABLING",
+		"DISABLED",
+		"DISABLING",
+		"PENDING_ATTACHMENT_ACCEPTANCE",
+	}
+}
+
+type NatGatewaySupportValue string
+
+// Enum values for NatGatewaySupportValue
+const (
+	NatGatewaySupportValueEnable  NatGatewaySupportValue = "ENABLE"
+	NatGatewaySupportValueDisable NatGatewaySupportValue = "DISABLE"
+)
+
+// Values returns all known values for NatGatewaySupportValue. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NatGatewaySupportValue) Values() []NatGatewaySupportValue {
+	return []NatGatewaySupportValue{
+		"ENABLE",
+		"DISABLE",
+	}
+}
+
+type NatRuleState string
+
+// Enum values for NatRuleState
+const (
+	NatRuleStateCreating                    NatRuleState = "CREATING"
+	NatRuleStateModifying                   NatRuleState = "MODIFYING"
+	NatRuleStateDeleting                    NatRuleState = "DELETING"
+	NatRuleStateActivated                   NatRuleState = "ACTIVATED"
+	NatRuleStateActivating                  NatRuleState = "ACTIVATING"
+	NatRuleStateDeactivated                 NatRuleState = "DEACTIVATED"
+	NatRuleStateDeactivating                NatRuleState = "DEACTIVATING"
+	NatRuleStateFailed                      NatRuleState = "FAILED"
+	NatRuleStatePendingAttachmentAcceptance NatRuleState = "PENDING_ATTACHMENT_ACCEPTANCE"
+)
+
+// Values returns all known values for NatRuleState. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NatRuleState) Values() []NatRuleState {
+	return []NatRuleState{
+		"CREATING",
+		"MODIFYING",
+		"DELETING",
+		"ACTIVATED",
+		"ACTIVATING",
+		"DEACTIVATED",
+		"DEACTIVATING",
+		"FAILED",
+		"PENDING_ATTACHMENT_ACCEPTANCE",
+	}
+}
+
+type NetworkScopeAccessMode string
+
+// Enum values for NetworkScopeAccessMode
+const (
+	NetworkScopeAccessModeAccounts      NetworkScopeAccessMode = "ACCOUNTS"
+	NetworkScopeAccessModeOrganizations NetworkScopeAccessMode = "ORGANIZATIONS"
+)
+
+// Values returns all known values for NetworkScopeAccessMode. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NetworkScopeAccessMode) Values() []NetworkScopeAccessMode {
+	return []NetworkScopeAccessMode{
+		"ACCOUNTS",
+		"ORGANIZATIONS",
+	}
+}
+
+type NetworkScopePrincipalState string
+
+// Enum values for NetworkScopePrincipalState
+const (
+	NetworkScopePrincipalStateAssociating    NetworkScopePrincipalState = "ASSOCIATING"
+	NetworkScopePrincipalStateAssociated     NetworkScopePrincipalState = "ASSOCIATED"
+	NetworkScopePrincipalStateFailed         NetworkScopePrincipalState = "FAILED"
+	NetworkScopePrincipalStateDisassociating NetworkScopePrincipalState = "DISASSOCIATING"
+	NetworkScopePrincipalStateDisassociated  NetworkScopePrincipalState = "DISASSOCIATED"
+	NetworkScopePrincipalStateInactive       NetworkScopePrincipalState = "INACTIVE"
+)
+
+// Values returns all known values for NetworkScopePrincipalState. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NetworkScopePrincipalState) Values() []NetworkScopePrincipalState {
+	return []NetworkScopePrincipalState{
+		"ASSOCIATING",
+		"ASSOCIATED",
+		"FAILED",
+		"DISASSOCIATING",
+		"DISASSOCIATED",
+		"INACTIVE",
+	}
+}
+
+type NetworkScopePrincipalStateReasonCode string
+
+// Enum values for NetworkScopePrincipalStateReasonCode
+const (
+	NetworkScopePrincipalStateReasonCodeOrganizationAccessLost                               NetworkScopePrincipalStateReasonCode = "ORGANIZATION_ACCESS_LOST"
+	NetworkScopePrincipalStateReasonCodeScopeOwnerNotOrganizationMember                      NetworkScopePrincipalStateReasonCode = "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER"
+	NetworkScopePrincipalStateReasonCodeNetworkManagerServiceAccessNotEnabled                NetworkScopePrincipalStateReasonCode = "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED"
+	NetworkScopePrincipalStateReasonCodeScopeOwnerNotNetworkManagerDelegatedAdministrator    NetworkScopePrincipalStateReasonCode = "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR"
+	NetworkScopePrincipalStateReasonCodeNotInOwnerOrganization                               NetworkScopePrincipalStateReasonCode = "NOT_IN_OWNER_ORGANIZATION"
+	NetworkScopePrincipalStateReasonCodeOrganizationalUnitDeleted                            NetworkScopePrincipalStateReasonCode = "ORGANIZATIONAL_UNIT_DELETED"
+	NetworkScopePrincipalStateReasonCodeNetworkManagerServiceLinkedRoleNotAssumable          NetworkScopePrincipalStateReasonCode = "NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE"
+	NetworkScopePrincipalStateReasonCodeRegionNotEnabled                                     NetworkScopePrincipalStateReasonCode = "REGION_NOT_ENABLED"
+	NetworkScopePrincipalStateReasonCodeNetworkSecurityAnalysisPolicyManagementNotDelegated  NetworkScopePrincipalStateReasonCode = "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED"
+	NetworkScopePrincipalStateReasonCodeNetworkSecurityAnalysisPolicyAttachmentLimitExceeded NetworkScopePrincipalStateReasonCode = "NETWORK_SECURITY_ANALYSIS_POLICY_ATTACHMENT_LIMIT_EXCEEDED"
+)
+
+// Values returns all known values for NetworkScopePrincipalStateReasonCode. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NetworkScopePrincipalStateReasonCode) Values() []NetworkScopePrincipalStateReasonCode {
+	return []NetworkScopePrincipalStateReasonCode{
+		"ORGANIZATION_ACCESS_LOST",
+		"SCOPE_OWNER_NOT_ORGANIZATION_MEMBER",
+		"NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED",
+		"SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR",
+		"NOT_IN_OWNER_ORGANIZATION",
+		"ORGANIZATIONAL_UNIT_DELETED",
+		"NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE",
+		"REGION_NOT_ENABLED",
+		"NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED",
+		"NETWORK_SECURITY_ANALYSIS_POLICY_ATTACHMENT_LIMIT_EXCEEDED",
+	}
+}
+
+type NetworkScopeState string
+
+// Enum values for NetworkScopeState
+const (
+	NetworkScopeStatePending   NetworkScopeState = "PENDING"
+	NetworkScopeStateAvailable NetworkScopeState = "AVAILABLE"
+	NetworkScopeStateUpdating  NetworkScopeState = "UPDATING"
+	NetworkScopeStateDeleting  NetworkScopeState = "DELETING"
+	NetworkScopeStateDeleted   NetworkScopeState = "DELETED"
+	NetworkScopeStateFailed    NetworkScopeState = "FAILED"
+)
+
+// Values returns all known values for NetworkScopeState. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NetworkScopeState) Values() []NetworkScopeState {
+	return []NetworkScopeState{
+		"PENDING",
+		"AVAILABLE",
+		"UPDATING",
+		"DELETING",
+		"DELETED",
+		"FAILED",
+	}
+}
+
+type NetworkScopeStateReasonCode string
+
+// Enum values for NetworkScopeStateReasonCode
+const (
+	NetworkScopeStateReasonCodeScopeOwnerNotOrganizationMember                     NetworkScopeStateReasonCode = "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER"
+	NetworkScopeStateReasonCodeNetworkManagerServiceAccessNotEnabled               NetworkScopeStateReasonCode = "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED"
+	NetworkScopeStateReasonCodeScopeOwnerNotNetworkManagerDelegatedAdministrator   NetworkScopeStateReasonCode = "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR"
+	NetworkScopeStateReasonCodeNetworkSecurityAnalysisServiceAccessNotEnabled      NetworkScopeStateReasonCode = "NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED"
+	NetworkScopeStateReasonCodeNetworkSecurityAnalysisPolicyTypeNotEnabled         NetworkScopeStateReasonCode = "NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED"
+	NetworkScopeStateReasonCodeNetworkSecurityAnalysisPolicyManagementNotDelegated NetworkScopeStateReasonCode = "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED"
+	NetworkScopeStateReasonCodePrincipalsNotFullyCovered                           NetworkScopeStateReasonCode = "PRINCIPALS_NOT_FULLY_COVERED"
+)
+
+// Values returns all known values for NetworkScopeStateReasonCode. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NetworkScopeStateReasonCode) Values() []NetworkScopeStateReasonCode {
+	return []NetworkScopeStateReasonCode{
+		"SCOPE_OWNER_NOT_ORGANIZATION_MEMBER",
+		"NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED",
+		"SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR",
+		"NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED",
+		"NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED",
+		"NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED",
+		"PRINCIPALS_NOT_FULLY_COVERED",
+	}
+}
+
 type PeeringErrorCode string
 
 // Enum values for PeeringErrorCode
 const (
-	PeeringErrorCodeTransitGatewayNotFound           PeeringErrorCode = "TRANSIT_GATEWAY_NOT_FOUND"
-	PeeringErrorCodeTransitGatewayPeersLimitExceeded PeeringErrorCode = "TRANSIT_GATEWAY_PEERS_LIMIT_EXCEEDED"
-	PeeringErrorCodeMissingRequiredPermissions       PeeringErrorCode = "MISSING_PERMISSIONS"
-	PeeringErrorCodeInternalError                    PeeringErrorCode = "INTERNAL_ERROR"
-	PeeringErrorCodeEdgeLocationPeerDuplicate        PeeringErrorCode = "EDGE_LOCATION_PEER_DUPLICATE"
-	PeeringErrorCodeInvalidTransitGatewayState       PeeringErrorCode = "INVALID_TRANSIT_GATEWAY_STATE"
+	PeeringErrorCodeTransitGatewayNotFound               PeeringErrorCode = "TRANSIT_GATEWAY_NOT_FOUND"
+	PeeringErrorCodeTransitGatewayPeersLimitExceeded     PeeringErrorCode = "TRANSIT_GATEWAY_PEERS_LIMIT_EXCEEDED"
+	PeeringErrorCodeMissingRequiredPermissions           PeeringErrorCode = "MISSING_PERMISSIONS"
+	PeeringErrorCodeInternalError                        PeeringErrorCode = "INTERNAL_ERROR"
+	PeeringErrorCodeEdgeLocationPeerDuplicate            PeeringErrorCode = "EDGE_LOCATION_PEER_DUPLICATE"
+	PeeringErrorCodeInvalidTransitGatewayState           PeeringErrorCode = "INVALID_TRANSIT_GATEWAY_STATE"
+	PeeringErrorCodeTransitGatewayEncryptionNotSupported PeeringErrorCode = "TRANSIT_GATEWAY_ENCRYPTION_NOT_SUPPORTED"
+	PeeringErrorCodeCreationFailed                       PeeringErrorCode = "CREATION_FAILED"
+	PeeringErrorCodeDeletionFailed                       PeeringErrorCode = "DELETION_FAILED"
 )
 
 // Values returns all known values for PeeringErrorCode. Note that this can be
@@ -531,6 +929,9 @@ func (PeeringErrorCode) Values() []PeeringErrorCode {
 		"INTERNAL_ERROR",
 		"EDGE_LOCATION_PEER_DUPLICATE",
 		"INVALID_TRANSIT_GATEWAY_STATE",
+		"TRANSIT_GATEWAY_ENCRYPTION_NOT_SUPPORTED",
+		"CREATION_FAILED",
+		"DELETION_FAILED",
 	}
 }
 
@@ -657,8 +1058,9 @@ type RouteState string
 
 // Enum values for RouteState
 const (
-	RouteStateActive    RouteState = "ACTIVE"
-	RouteStateBlackhole RouteState = "BLACKHOLE"
+	RouteStateActive            RouteState = "ACTIVE"
+	RouteStateBlackhole         RouteState = "BLACKHOLE"
+	RouteStatePendingDeployment RouteState = "PENDING_DEPLOYMENT"
 )
 
 // Values returns all known values for RouteState. Note that this can be expanded
@@ -669,6 +1071,7 @@ func (RouteState) Values() []RouteState {
 	return []RouteState{
 		"ACTIVE",
 		"BLACKHOLE",
+		"PENDING_DEPLOYMENT",
 	}
 }
 
@@ -699,6 +1102,7 @@ type RouteType string
 const (
 	RouteTypePropagated RouteType = "PROPAGATED"
 	RouteTypeStatic     RouteType = "STATIC"
+	RouteTypeSystem     RouteType = "SYSTEM"
 )
 
 // Values returns all known values for RouteType. Note that this can be expanded
@@ -709,6 +1113,7 @@ func (RouteType) Values() []RouteType {
 	return []RouteType{
 		"PROPAGATED",
 		"STATIC",
+		"SYSTEM",
 	}
 }
 
@@ -790,6 +1195,180 @@ func (SiteState) Values() []SiteState {
 		"AVAILABLE",
 		"DELETING",
 		"UPDATING",
+	}
+}
+
+type SseConnectPartnerLinkStatus string
+
+// Enum values for SseConnectPartnerLinkStatus
+const (
+	SseConnectPartnerLinkStatusPending   SseConnectPartnerLinkStatus = "PENDING"
+	SseConnectPartnerLinkStatusLinked    SseConnectPartnerLinkStatus = "LINKED"
+	SseConnectPartnerLinkStatusNotLinked SseConnectPartnerLinkStatus = "NOT_LINKED"
+)
+
+// Values returns all known values for SseConnectPartnerLinkStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SseConnectPartnerLinkStatus) Values() []SseConnectPartnerLinkStatus {
+	return []SseConnectPartnerLinkStatus{
+		"PENDING",
+		"LINKED",
+		"NOT_LINKED",
+	}
+}
+
+type SseConnectPeerHealthStatus string
+
+// Enum values for SseConnectPeerHealthStatus
+const (
+	SseConnectPeerHealthStatusHealthy   SseConnectPeerHealthStatus = "HEALTHY"
+	SseConnectPeerHealthStatusUnhealthy SseConnectPeerHealthStatus = "UNHEALTHY"
+)
+
+// Values returns all known values for SseConnectPeerHealthStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SseConnectPeerHealthStatus) Values() []SseConnectPeerHealthStatus {
+	return []SseConnectPeerHealthStatus{
+		"HEALTHY",
+		"UNHEALTHY",
+	}
+}
+
+type SseConnectRouteSource string
+
+// Enum values for SseConnectRouteSource
+const (
+	SseConnectRouteSourceSse             SseConnectRouteSource = "SSE"
+	SseConnectRouteSourceAttachedNetwork SseConnectRouteSource = "ATTACHED_NETWORK"
+)
+
+// Values returns all known values for SseConnectRouteSource. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SseConnectRouteSource) Values() []SseConnectRouteSource {
+	return []SseConnectRouteSource{
+		"SSE",
+		"ATTACHED_NETWORK",
+	}
+}
+
+type SseConnectState string
+
+// Enum values for SseConnectState
+const (
+	SseConnectStateCreating  SseConnectState = "CREATING"
+	SseConnectStateAvailable SseConnectState = "AVAILABLE"
+	SseConnectStateUpdating  SseConnectState = "UPDATING"
+	SseConnectStateFailed    SseConnectState = "FAILED"
+	SseConnectStateDeleting  SseConnectState = "DELETING"
+	SseConnectStateDeleted   SseConnectState = "DELETED"
+)
+
+// Values returns all known values for SseConnectState. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SseConnectState) Values() []SseConnectState {
+	return []SseConnectState{
+		"CREATING",
+		"AVAILABLE",
+		"UPDATING",
+		"FAILED",
+		"DELETING",
+		"DELETED",
+	}
+}
+
+type SseConnectTransitGatewayAttachmentState string
+
+// Enum values for SseConnectTransitGatewayAttachmentState
+const (
+	SseConnectTransitGatewayAttachmentStateCreating                    SseConnectTransitGatewayAttachmentState = "CREATING"
+	SseConnectTransitGatewayAttachmentStatePendingAttachmentAcceptance SseConnectTransitGatewayAttachmentState = "PENDING_ATTACHMENT_ACCEPTANCE"
+	SseConnectTransitGatewayAttachmentStateAvailable                   SseConnectTransitGatewayAttachmentState = "AVAILABLE"
+	SseConnectTransitGatewayAttachmentStateUpdating                    SseConnectTransitGatewayAttachmentState = "UPDATING"
+	SseConnectTransitGatewayAttachmentStateFailed                      SseConnectTransitGatewayAttachmentState = "FAILED"
+	SseConnectTransitGatewayAttachmentStateRejected                    SseConnectTransitGatewayAttachmentState = "REJECTED"
+	SseConnectTransitGatewayAttachmentStateDeleting                    SseConnectTransitGatewayAttachmentState = "DELETING"
+	SseConnectTransitGatewayAttachmentStateDeleted                     SseConnectTransitGatewayAttachmentState = "DELETED"
+)
+
+// Values returns all known values for SseConnectTransitGatewayAttachmentState.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SseConnectTransitGatewayAttachmentState) Values() []SseConnectTransitGatewayAttachmentState {
+	return []SseConnectTransitGatewayAttachmentState{
+		"CREATING",
+		"PENDING_ATTACHMENT_ACCEPTANCE",
+		"AVAILABLE",
+		"UPDATING",
+		"FAILED",
+		"REJECTED",
+		"DELETING",
+		"DELETED",
+	}
+}
+
+type SseConnectTransitGatewayAttachmentStateReasonCode string
+
+// Enum values for SseConnectTransitGatewayAttachmentStateReasonCode
+const (
+	SseConnectTransitGatewayAttachmentStateReasonCodeTransitGatewayOwnerRejected SseConnectTransitGatewayAttachmentStateReasonCode = "TRANSIT_GATEWAY_OWNER_REJECTED"
+)
+
+// Values returns all known values for
+// SseConnectTransitGatewayAttachmentStateReasonCode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SseConnectTransitGatewayAttachmentStateReasonCode) Values() []SseConnectTransitGatewayAttachmentStateReasonCode {
+	return []SseConnectTransitGatewayAttachmentStateReasonCode{
+		"TRANSIT_GATEWAY_OWNER_REJECTED",
+	}
+}
+
+type SseLicenseModel string
+
+// Enum values for SseLicenseModel
+const (
+	SseLicenseModelBringYourOwnLicense SseLicenseModel = "BRING_YOUR_OWN_LICENSE"
+	SseLicenseModelAwsMarketplace      SseLicenseModel = "AWS_MARKETPLACE"
+)
+
+// Values returns all known values for SseLicenseModel. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SseLicenseModel) Values() []SseLicenseModel {
+	return []SseLicenseModel{
+		"BRING_YOUR_OWN_LICENSE",
+		"AWS_MARKETPLACE",
+	}
+}
+
+type SseRouteType string
+
+// Enum values for SseRouteType
+const (
+	SseRouteTypeSnat    SseRouteType = "SNAT"
+	SseRouteTypeDefault SseRouteType = "DEFAULT"
+)
+
+// Values returns all known values for SseRouteType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SseRouteType) Values() []SseRouteType {
+	return []SseRouteType{
+		"SNAT",
+		"DEFAULT",
 	}
 }
 

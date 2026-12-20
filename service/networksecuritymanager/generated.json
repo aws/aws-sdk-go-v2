@@ -35,8 +35,10 @@
         "api_op_ListAggregateResourceSynchronizationStatuses.go",
         "api_op_ListDeploymentSnapshots.go",
         "api_op_ListDeployments.go",
+        "api_op_ListEntityCoverages.go",
         "api_op_ListPolicies.go",
         "api_op_ListPolicySnapshots.go",
+        "api_op_ListProtectedResourceCoverages.go",
         "api_op_ListResourceAssociations.go",
         "api_op_ListResourceSynchronizationStatuses.go",
         "api_op_ListRuleSnapshots.go",
@@ -82,7 +84,7 @@
         "types/types_exported_test.go",
         "validators.go"
     ],
-    "go": "1.24",
+    "go": "1.25",
     "module": "github.com/aws/aws-sdk-go-v2/service/networksecuritymanager",
     "unstable": false
 }

@@ -1,3 +1,121 @@
+# v1.79.1 (2026-12-17)
+
+* **Dependency Update**: Bump minimum Go version to 1.25.
+* **Dependency Update**: Update to smithy-go v1.31.2.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.79.0 (2026-12-15)
+
+* **Feature**: Adds WNO (Workspace Network Optimizer) Stack Level Setting to Workspaces Applications
+* **Dependency Update**: Update to smithy-go v1.31.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.78.0 (2026-12-14)
+
+* **Feature**: Add new cred caching refresh/invalidate behavior for in scope credential providers
+* **Dependency Update**: Update to smithy-go v1.30.0.
+* **Dependency Update**: Update to smithy-go v1.30.1.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.77.0 (2026-12-09)
+
+* **Feature**: Build the legacy endpoint partition tables and region regular expressions lazily on first use instead of at package initialization, which reduces startup allocations and binary size.
+* **Feature**: Reduce the size of generated schema code. This does not change client behavior or the exported API.
+
+# v1.76.4 (2026-12-08)
+
+* **Dependency Update**: Update to smithy-go v1.29.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.76.3 (2026-12-01)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.76.2 (2026-11-27)
+
+* **Dependency Update**: Update smithy-go to v1.28.11
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.76.1 (2026-11-25)
+
+* **Dependency Update**: Update to smithy-go v1.28.10.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.76.0 (2026-11-19)
+
+* **Feature**: Enable stack-level WebAuthn redirection to relay passkey and security-key authentication from a WorkSpaces Applications streaming session to the user's local device.
+
+# v1.75.0 (2026-11-17)
+
+* **Feature**: Adds support for In-Session SmartCard Redirection for Windows Multi-Session fleets
+
+# v1.74.0 (2026-11-13)
+
+* **Feature**: Amazon WorkSpaces Agent Access now supports image builders, so AI agents can install, configure, and test applications before you create an image. New Replay Session delivers a video of screenshots, a transcript, and a report for each agent session, optionally encrypted with your own KMS key.
+
+# v1.73.6 (2026-11-10)
+
+* **Dependency Update**: Update to smithy-go v1.28.9.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.73.5 (2026-11-06)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.73.4 (2026-11-05)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.73.3 (2026-11-04)
+
+* **Dependency Update**: Update to smithy-go v1.28.8.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.73.2 (2026-10-30)
+
+* **Bug Fix**: Fix malformed JSON when serializing nil lists or maps in union members, map values, and list elements.
+
+# v1.73.1 (2026-10-27)
+
+* **Dependency Update**: Update to smithy-go v1.28.7.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.73.0 (2026-10-26)
+
+* **Feature**: Add Windows 11 to PlatformType enum
+
+# v1.72.2 (2026-10-22)
+
+* **Bug Fix**: Update smithy-go to v1.28.6
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.72.1 (2026-10-19)
+
+* **Bug Fix**: Allow lists with null values to deserialize into its zero value instead of failing
+
+# v1.72.0 (2026-10-13)
+
+* **Feature**: Adds support for administrators to require users to re-authenticate OneDrive and Google Drive storage connectors when a streaming session is reused.
+
+# v1.71.3 (2026-10-09.2)
+
+* **Bug Fix**: Fix deserialization failure when `Application.Metadata` contains a null value.
+* **Dependency Update**: Update to smithy-go v1.28.5.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.71.2 (2026-10-08)
+
+* **Dependency Update**: Update to smithy-go v1.28.4.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.71.1 (2026-10-06)
+
+* No change notes available for this release.
+
+# v1.71.0 (2026-09-29)
+
+* **Feature**: Add support for NVIDIA GRID driver version metadata in Workspace Applications image responses through the new ImageSoftwareMetadata field.
+
 # v1.70.1 (2026-09-24)
 
 * **Dependency Update**: Updated to the latest SDK module versions

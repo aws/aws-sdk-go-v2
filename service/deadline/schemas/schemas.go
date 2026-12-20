@@ -4,12314 +4,10020 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AssociateMemberToFarm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssociateMemberToFarm",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/2023-10-12/farms/{farmId}/members/{principalId}",
-	Code: 200})
-
-var AssociateMemberToFleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssociateMemberToFleet",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/members/{principalId}",
-	Code: 200})
-
-var AssociateMemberToJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssociateMemberToJob",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/members/{principalId}",
-	Code: 200})
-
-var AssociateMemberToQueue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssociateMemberToQueue",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/members/{principalId}",
-	Code: 200})
-
-var AssumeFleetRoleForRead = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssumeFleetRoleForRead",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/read-roles",
-	Code: 200})
-
-var AssumeFleetRoleForWorker = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssumeFleetRoleForWorker",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}/fleet-roles",
-	Code: 200})
-
-var AssumeQueueRoleForRead = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssumeQueueRoleForRead",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/read-roles",
-	Code: 200})
-
-var AssumeQueueRoleForUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssumeQueueRoleForUser",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/user-roles",
-	Code: 200})
-
-var AssumeQueueRoleForWorker = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssumeQueueRoleForWorker",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}/queue-roles",
-	Code: 200})
-
-var BatchGetJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetJob",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2023-10-12/batch-get-job",
-	Code: 200})
-
-var BatchGetJobEntity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetJobEntity",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}/batchGetJobEntity",
-	Code: 200})
-
-var BatchGetSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetSession",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2023-10-12/batch-get-session",
-	Code: 200})
-
-var BatchGetSessionAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetSessionAction",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2023-10-12/batch-get-session-action",
-	Code: 200})
-
-var BatchGetStep = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetStep",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2023-10-12/batch-get-step",
-	Code: 200})
-
-var BatchGetTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetTask",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2023-10-12/batch-get-task",
-	Code: 200})
-
-var BatchGetWorker = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetWorker",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2023-10-12/batch-get-worker",
-	Code: 200})
-
-var BatchUpdateJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchUpdateJob",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/2023-10-12/batch-update-job",
-	Code: 200})
-
-var BatchUpdateTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchUpdateTask",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/2023-10-12/batch-update-task",
-	Code: 200})
-
-var CopyJobTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CopyJobTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/template",
-	Code: 200})
-
-var CreateBudget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateBudget",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2023-10-12/farms/{farmId}/budgets",
-	Code: 200})
-
-var CreateFarm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateFarm",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2023-10-12/farms",
-	Code: 200})
-
-var CreateFleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateFleet",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2023-10-12/farms/{farmId}/fleets",
-	Code: 200})
-
-var CreateJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateJob",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs",
-	Code: 201})
-
-var CreateLicenseEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateLicenseEndpoint",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2023-10-12/license-endpoints",
-	Code: 200})
-
-var CreateLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateLimit",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2023-10-12/farms/{farmId}/limits",
-	Code: 200})
-
-var CreateMonitor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateMonitor",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2023-10-12/monitors",
-	Code: 200})
-
-var CreateQueue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateQueue",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2023-10-12/farms/{farmId}/queues",
-	Code: 200})
-
-var CreateQueueEnvironment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateQueueEnvironment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/environments",
-	Code: 200})
-
-var CreateQueueFleetAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateQueueFleetAssociation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/2023-10-12/farms/{farmId}/queue-fleet-associations",
-	Code: 200})
-
-var CreateQueueLimitAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateQueueLimitAssociation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/2023-10-12/farms/{farmId}/queue-limit-associations",
-	Code: 200})
-
-var CreateStorageProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateStorageProfile",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2023-10-12/farms/{farmId}/storage-profiles",
-	Code: 200})
-
-var CreateWorker = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateWorker",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers",
-	Code: 200})
-
-var DeleteBudget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteBudget",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2023-10-12/farms/{farmId}/budgets/{budgetId}",
-	Code: 200})
-
-var DeleteFarm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteFarm",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2023-10-12/farms/{farmId}",
-	Code: 200})
-
-var DeleteFleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteFleet",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}",
-	Code: 200})
-
-var DeleteLicenseEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteLicenseEndpoint",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2023-10-12/license-endpoints/{licenseEndpointId}",
-	Code: 200})
-
-var DeleteLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteLimit",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2023-10-12/farms/{farmId}/limits/{limitId}",
-	Code: 200})
-
-var DeleteMeteredProduct = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteMeteredProduct",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2023-10-12/license-endpoints/{licenseEndpointId}/metered-products/{productId}",
-	Code: 200})
-
-var DeleteMonitor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteMonitor",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2023-10-12/monitors/{monitorId}",
-	Code: 200})
-
-var DeleteQueue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteQueue",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}",
-	Code: 200})
-
-var DeleteQueueEnvironment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteQueueEnvironment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/environments/{queueEnvironmentId}",
-	Code: 200})
-
-var DeleteQueueFleetAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteQueueFleetAssociation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2023-10-12/farms/{farmId}/queue-fleet-associations/{queueId}/{fleetId}",
-	Code: 200})
-
-var DeleteQueueLimitAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteQueueLimitAssociation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2023-10-12/farms/{farmId}/queue-limit-associations/{queueId}/{limitId}",
-	Code: 200})
-
-var DeleteStorageProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteStorageProfile",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2023-10-12/farms/{farmId}/storage-profiles/{storageProfileId}",
-	Code: 200})
-
-var DeleteVolume = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteVolume",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/volumes/{volumeId}",
-	Code: 200})
-
-var DeleteWorker = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteWorker",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}",
-	Code: 200})
-
-var DisassociateMemberFromFarm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DisassociateMemberFromFarm",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2023-10-12/farms/{farmId}/members/{principalId}",
-	Code: 200})
-
-var DisassociateMemberFromFleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DisassociateMemberFromFleet",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/members/{principalId}",
-	Code: 200})
-
-var DisassociateMemberFromJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DisassociateMemberFromJob",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/members/{principalId}",
-	Code: 200})
-
-var DisassociateMemberFromQueue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DisassociateMemberFromQueue",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/members/{principalId}",
-	Code: 200})
-
-var GetBudget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetBudget",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/budgets/{budgetId}",
-	Code: 200})
-
-var GetFarm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetFarm",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}",
-	Code: 200})
-
-var GetFleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetFleet",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}",
-	Code: 200})
-
-var GetJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetJob",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}",
-	Code: 200})
-
-var GetLicenseEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetLicenseEndpoint",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/license-endpoints/{licenseEndpointId}",
-	Code: 200})
-
-var GetLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetLimit",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/limits/{limitId}",
-	Code: 200})
-
-var GetMonitor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetMonitor",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/monitors/{monitorId}",
-	Code: 200})
-
-var GetMonitorSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetMonitorSettings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/monitors/{monitorId}/settings",
-	Code: 200})
-
-var GetQueue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetQueue",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}",
-	Code: 200})
-
-var GetQueueEnvironment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetQueueEnvironment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/environments/{queueEnvironmentId}",
-	Code: 200})
-
-var GetQueueFleetAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetQueueFleetAssociation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/queue-fleet-associations/{queueId}/{fleetId}",
-	Code: 200})
-
-var GetQueueLimitAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetQueueLimitAssociation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/queue-limit-associations/{queueId}/{limitId}",
-	Code: 200})
-
-var GetSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetSession",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/sessions/{sessionId}",
-	Code: 200})
-
-var GetSessionAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetSessionAction",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/session-actions/{sessionActionId}",
-	Code: 200})
-
-var GetSessionsStatisticsAggregation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetSessionsStatisticsAggregation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/sessions-statistics-aggregation",
-	Code: 200})
-
-var GetStep = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetStep",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps/{stepId}",
-	Code: 200})
-
-var GetStorageProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetStorageProfile",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/storage-profiles/{storageProfileId}",
-	Code: 200})
-
-var GetStorageProfileForQueue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetStorageProfileForQueue",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/storage-profiles/{storageProfileId}",
-	Code: 200})
-
-var GetTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetTask",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps/{stepId}/tasks/{taskId}",
-	Code: 200})
-
-var GetVolume = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetVolume",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/volumes/{volumeId}",
-	Code: 200})
-
-var GetWorker = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetWorker",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}",
-	Code: 200})
-
-var ListAvailableMeteredProducts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListAvailableMeteredProducts",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/metered-products",
-	Code: 200})
-
-var ListBudgets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListBudgets",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/budgets",
-	Code: 200})
-
-var ListFarmMembers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListFarmMembers",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/members",
-	Code: 200})
-
-var ListFarms = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListFarms",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms",
-	Code: 200})
-
-var ListFleetMembers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListFleetMembers",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/members",
-	Code: 200})
-
-var ListFleets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListFleets",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/fleets",
-	Code: 200})
-
-var ListJobMembers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListJobMembers",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/members",
-	Code: 200})
-
-var ListJobParameterDefinitions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListJobParameterDefinitions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/parameter-definitions",
-	Code: 200})
-
-var ListJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListJobs",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs",
-	Code: 200})
-
-var ListLicenseEndpoints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListLicenseEndpoints",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/license-endpoints",
-	Code: 200})
-
-var ListLimits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListLimits",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/limits",
-	Code: 200})
-
-var ListMeteredProducts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListMeteredProducts",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/license-endpoints/{licenseEndpointId}/metered-products",
-	Code: 200})
-
-var ListMonitors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListMonitors",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/monitors",
-	Code: 200})
-
-var ListQueueEnvironments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListQueueEnvironments",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/environments",
-	Code: 200})
-
-var ListQueueFleetAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListQueueFleetAssociations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/queue-fleet-associations",
-	Code: 200})
-
-var ListQueueLimitAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListQueueLimitAssociations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/queue-limit-associations",
-	Code: 200})
-
-var ListQueueMembers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListQueueMembers",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/members",
-	Code: 200})
-
-var ListQueues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListQueues",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/queues",
-	Code: 200})
-
-var ListSessionActions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListSessionActions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/session-actions",
-	Code: 200})
-
-var ListSessions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListSessions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/sessions",
-	Code: 200})
-
-var ListSessionsForWorker = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListSessionsForWorker",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}/sessions",
-	Code: 200})
-
-var ListStepConsumers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListStepConsumers",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps/{stepId}/consumers",
-	Code: 200})
-
-var ListStepDependencies = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListStepDependencies",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps/{stepId}/dependencies",
-	Code: 200})
-
-var ListSteps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListSteps",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps",
-	Code: 200})
-
-var ListStorageProfiles = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListStorageProfiles",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/storage-profiles",
-	Code: 200})
-
-var ListStorageProfilesForQueue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListStorageProfilesForQueue",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/storage-profiles",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/tags/{resourceArn}",
-	Code: 200})
-
-var ListTasks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListTasks",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps/{stepId}/tasks",
-	Code: 200})
-
-var ListVolumes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListVolumes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/volumes",
-	Code: 200})
-
-var ListWorkers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListWorkers",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers",
-	Code: 200})
-
-var PutMeteredProduct = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "PutMeteredProduct",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/2023-10-12/license-endpoints/{licenseEndpointId}/metered-products/{productId}",
-	Code: 200})
-
-var SearchJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SearchJobs",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2023-10-12/farms/{farmId}/search/jobs",
-	Code: 200})
-
-var SearchSteps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SearchSteps",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2023-10-12/farms/{farmId}/search/steps",
-	Code: 200})
-
-var SearchTasks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SearchTasks",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2023-10-12/farms/{farmId}/search/tasks",
-	Code: 200})
-
-var SearchWorkers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SearchWorkers",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2023-10-12/farms/{farmId}/search/workers",
-	Code: 200})
-
-var StartSessionsStatisticsAggregation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StartSessionsStatisticsAggregation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2023-10-12/farms/{farmId}/sessions-statistics-aggregation",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2023-10-12/tags/{resourceArn}",
-	Code: 204})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/2023-10-12/tags/{resourceArn}",
-	Code: 204})
-
-var UpdateBudget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateBudget",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/2023-10-12/farms/{farmId}/budgets/{budgetId}",
-	Code: 200})
-
-var UpdateFarm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateFarm",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/2023-10-12/farms/{farmId}",
-	Code: 200})
-
-var UpdateFleet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateFleet",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}",
-	Code: 200})
-
-var UpdateJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateJob",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}",
-	Code: 200})
-
-var UpdateLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateLimit",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/2023-10-12/farms/{farmId}/limits/{limitId}",
-	Code: 200})
-
-var UpdateMonitor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateMonitor",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/2023-10-12/monitors/{monitorId}",
-	Code: 200})
-
-var UpdateMonitorSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateMonitorSettings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/2023-10-12/monitors/{monitorId}/settings",
-	Code: 200})
-
-var UpdateQueue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateQueue",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}",
-	Code: 200})
-
-var UpdateQueueEnvironment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateQueueEnvironment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/environments/{queueEnvironmentId}",
-	Code: 200})
-
-var UpdateQueueFleetAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateQueueFleetAssociation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/2023-10-12/farms/{farmId}/queue-fleet-associations/{queueId}/{fleetId}",
-	Code: 200})
-
-var UpdateQueueLimitAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateQueueLimitAssociation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/2023-10-12/farms/{farmId}/queue-limit-associations/{queueId}/{limitId}",
-	Code: 200})
-
-var UpdateSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateSession",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/sessions/{sessionId}",
-	Code: 200})
-
-var UpdateStep = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateStep",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps/{stepId}",
-	Code: 200})
-
-var UpdateStorageProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateStorageProfile",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/2023-10-12/farms/{farmId}/storage-profiles/{storageProfileId}",
-	Code: 200})
-
-var UpdateTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateTask",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps/{stepId}/tasks/{taskId}",
-	Code: 200})
-
-var UpdateWorker = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateWorker",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}",
-	Code: 200})
-
-var UpdateWorkerSchedule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateWorkerSchedule",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}/schedule",
-	Code: 200})
-
-var _Deadline = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "Deadline",
-}, smithy.ShapeTypeService, 0)
-
-var Deadline = smithy.NewServiceSchema(_Deadline, "2023-10-12")
-
-var AcceleratorCapabilities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AcceleratorCapabilities",
-}, smithy.ShapeTypeStructure, 2)
-var AcceleratorCapabilities_selections *smithy.Schema
-
-var AcceleratorCapabilities_count *smithy.Schema
-
-var AcceleratorCountRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AcceleratorCountRange",
-}, smithy.ShapeTypeStructure, 2)
-var AcceleratorCountRange_min *smithy.Schema
-
-var AcceleratorCountRange_max *smithy.Schema
-
-var AcceleratorName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AcceleratorName",
-}, smithy.ShapeTypeEnum, 5)
-var AcceleratorName_T4 *smithy.Schema
-
-var AcceleratorName_A10G *smithy.Schema
-
-var AcceleratorName_L4 *smithy.Schema
-
-var AcceleratorName_L40S *smithy.Schema
-
-var AcceleratorName_RTX_PRO_SERVER_6000 *smithy.Schema
-
-var _AcceleratorRuntime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AcceleratorRuntime",
-}, smithy.ShapeTypeString, 0)
-
-var AcceleratorSelection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AcceleratorSelection",
-}, smithy.ShapeTypeStructure, 2)
-var AcceleratorSelection_name *smithy.Schema
-
-var AcceleratorSelection_runtime *smithy.Schema
-
-var _AcceleratorSelections = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AcceleratorSelections",
-}, smithy.ShapeTypeList, 1)
-var _AcceleratorSelections_member *smithy.Schema
-
-var AcceleratorTotalMemoryMiBRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AcceleratorTotalMemoryMiBRange",
-}, smithy.ShapeTypeStructure, 2)
-var AcceleratorTotalMemoryMiBRange_min *smithy.Schema
-
-var AcceleratorTotalMemoryMiBRange_max *smithy.Schema
-
-var AcceleratorType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AcceleratorType",
-}, smithy.ShapeTypeEnum, 1)
-var AcceleratorType_GPU *smithy.Schema
-
-var _AcceleratorTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AcceleratorTypes",
-}, smithy.ShapeTypeList, 1)
-var _AcceleratorTypes_member *smithy.Schema
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_message *smithy.Schema
-
-var AccessDeniedException_context *smithy.Schema
-
-var _AccessKeyId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AccessKeyId",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var AcquiredLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AcquiredLimit",
-}, smithy.ShapeTypeStructure, 2)
-var AcquiredLimit_limitId *smithy.Schema
-
-var AcquiredLimit_count *smithy.Schema
-
-var _AcquiredLimits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AcquiredLimits",
-}, smithy.ShapeTypeList, 1)
-var _AcquiredLimits_member *smithy.Schema
-
-var _AggregationId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AggregationId",
-}, smithy.ShapeTypeString, 0)
-
-var _AllowedStorageProfileIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AllowedStorageProfileIds",
-}, smithy.ShapeTypeList, 1)
-var _AllowedStorageProfileIds_member *smithy.Schema
-
-var _AmountCapabilityName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AmountCapabilityName",
-}, smithy.ShapeTypeString, 0)
-
-var _AmountRequirementName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AmountRequirementName",
-}, smithy.ShapeTypeString, 0)
-
-var AssignedEnvironmentEnterSessionActionDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssignedEnvironmentEnterSessionActionDefinition",
-}, smithy.ShapeTypeStructure, 1)
-var AssignedEnvironmentEnterSessionActionDefinition_environmentId *smithy.Schema
-
-var AssignedEnvironmentExitSessionActionDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssignedEnvironmentExitSessionActionDefinition",
-}, smithy.ShapeTypeStructure, 1)
-var AssignedEnvironmentExitSessionActionDefinition_environmentId *smithy.Schema
-
-var AssignedSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssignedSession",
-}, smithy.ShapeTypeStructure, 4)
-var AssignedSession_queueId *smithy.Schema
-
-var AssignedSession_jobId *smithy.Schema
-
-var AssignedSession_sessionActions *smithy.Schema
-
-var AssignedSession_logConfiguration *smithy.Schema
-
-var AssignedSessionAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssignedSessionAction",
-}, smithy.ShapeTypeStructure, 2)
-var AssignedSessionAction_sessionActionId *smithy.Schema
-
-var AssignedSessionAction_definition *smithy.Schema
-
-var AssignedSessionActionDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssignedSessionActionDefinition",
-}, smithy.ShapeTypeUnion, 4)
-var AssignedSessionActionDefinition_envEnter *smithy.Schema
-
-var AssignedSessionActionDefinition_envExit *smithy.Schema
-
-var AssignedSessionActionDefinition_taskRun *smithy.Schema
-
-var AssignedSessionActionDefinition_syncInputJobAttachments *smithy.Schema
-
-var _AssignedSessionActions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssignedSessionActions",
-}, smithy.ShapeTypeList, 1)
-var _AssignedSessionActions_member *smithy.Schema
-
-var _AssignedSessions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssignedSessions",
-}, smithy.ShapeTypeMap, 2)
-var _AssignedSessions_key *smithy.Schema
-
-var _AssignedSessions_value *smithy.Schema
-
-var AssignedSyncInputJobAttachmentsSessionActionDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssignedSyncInputJobAttachmentsSessionActionDefinition",
-}, smithy.ShapeTypeStructure, 1)
-var AssignedSyncInputJobAttachmentsSessionActionDefinition_stepId *smithy.Schema
-
-var AssignedTaskRunSessionActionDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssignedTaskRunSessionActionDefinition",
-}, smithy.ShapeTypeStructure, 3)
-var AssignedTaskRunSessionActionDefinition_taskId *smithy.Schema
-
-var AssignedTaskRunSessionActionDefinition_stepId *smithy.Schema
-
-var AssignedTaskRunSessionActionDefinition_parameters *smithy.Schema
-
-var Attachments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "Attachments",
-}, smithy.ShapeTypeStructure, 2)
-var Attachments_manifests *smithy.Schema
-
-var Attachments_fileSystem *smithy.Schema
-
-var _AttributeCapabilityName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AttributeCapabilityName",
-}, smithy.ShapeTypeString, 0)
-
-var _AttributeCapabilityValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AttributeCapabilityValue",
-}, smithy.ShapeTypeString, 0)
-
-var _AttributeCapabilityValuesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AttributeCapabilityValuesList",
-}, smithy.ShapeTypeList, 1)
-var _AttributeCapabilityValuesList_member *smithy.Schema
-
-var AutoScalingMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AutoScalingMode",
-}, smithy.ShapeTypeEnum, 2)
-var AutoScalingMode_NO_SCALING *smithy.Schema
-
-var AutoScalingMode_EVENT_BASED_AUTO_SCALING *smithy.Schema
-
-var AutoScalingStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AutoScalingStatus",
-}, smithy.ShapeTypeEnum, 3)
-var AutoScalingStatus_GROWING *smithy.Schema
-
-var AutoScalingStatus_STEADY *smithy.Schema
-
-var AutoScalingStatus_SHRINKING *smithy.Schema
-
-var AwsCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AwsCredentials",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.Sensitive{})
-var AwsCredentials_accessKeyId *smithy.Schema
-
-var AwsCredentials_secretAccessKey *smithy.Schema
-
-var AwsCredentials_sessionToken *smithy.Schema
-
-var AwsCredentials_expiration *smithy.Schema
-
-var _BatchGetJobEntityErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetJobEntityErrors",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetJobEntityErrors_member *smithy.Schema
-
-var _BatchGetJobEntityList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetJobEntityList",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetJobEntityList_member *smithy.Schema
-
-var BatchGetJobError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetJobError",
-}, smithy.ShapeTypeStructure, 5)
-var BatchGetJobError_farmId *smithy.Schema
-
-var BatchGetJobError_queueId *smithy.Schema
-
-var BatchGetJobError_jobId *smithy.Schema
-
-var BatchGetJobError_code *smithy.Schema
-
-var BatchGetJobError_message *smithy.Schema
-
-var BatchGetJobErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetJobErrorCode",
-}, smithy.ShapeTypeEnum, 5)
-var BatchGetJobErrorCode_InternalServerErrorException *smithy.Schema
-
-var BatchGetJobErrorCode_ResourceNotFoundException *smithy.Schema
-
-var BatchGetJobErrorCode_ValidationException *smithy.Schema
-
-var BatchGetJobErrorCode_AccessDeniedException *smithy.Schema
-
-var BatchGetJobErrorCode_ThrottlingException *smithy.Schema
-
-var _BatchGetJobErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetJobErrors",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetJobErrors_member *smithy.Schema
-
-var BatchGetJobIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetJobIdentifier",
-}, smithy.ShapeTypeStructure, 3)
-var BatchGetJobIdentifier_farmId *smithy.Schema
-
-var BatchGetJobIdentifier_queueId *smithy.Schema
-
-var BatchGetJobIdentifier_jobId *smithy.Schema
-
-var _BatchGetJobIdentifiers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetJobIdentifiers",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetJobIdentifiers_member *smithy.Schema
-
-var BatchGetJobItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetJobItem",
-}, smithy.ShapeTypeStructure, 25)
-var BatchGetJobItem_farmId *smithy.Schema
-
-var BatchGetJobItem_queueId *smithy.Schema
-
-var BatchGetJobItem_jobId *smithy.Schema
-
-var BatchGetJobItem_name *smithy.Schema
-
-var BatchGetJobItem_lifecycleStatus *smithy.Schema
-
-var BatchGetJobItem_lifecycleStatusMessage *smithy.Schema
-
-var BatchGetJobItem_priority *smithy.Schema
-
-var BatchGetJobItem_createdAt *smithy.Schema
-
-var BatchGetJobItem_createdBy *smithy.Schema
-
-var BatchGetJobItem_updatedAt *smithy.Schema
-
-var BatchGetJobItem_updatedBy *smithy.Schema
-
-var BatchGetJobItem_startedAt *smithy.Schema
-
-var BatchGetJobItem_endedAt *smithy.Schema
-
-var BatchGetJobItem_taskRunStatus *smithy.Schema
-
-var BatchGetJobItem_targetTaskRunStatus *smithy.Schema
-
-var BatchGetJobItem_taskRunStatusCounts *smithy.Schema
-
-var BatchGetJobItem_taskFailureRetryCount *smithy.Schema
-
-var BatchGetJobItem_storageProfileId *smithy.Schema
-
-var BatchGetJobItem_maxFailedTasksCount *smithy.Schema
-
-var BatchGetJobItem_maxRetriesPerTask *smithy.Schema
-
-var BatchGetJobItem_parameters *smithy.Schema
-
-var BatchGetJobItem_attachments *smithy.Schema
-
-var BatchGetJobItem_description *smithy.Schema
-
-var BatchGetJobItem_maxWorkerCount *smithy.Schema
-
-var BatchGetJobItem_sourceJobId *smithy.Schema
-
-var _BatchGetJobItems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetJobItems",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetJobItems_member *smithy.Schema
-
-var BatchGetSessionActionError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetSessionActionError",
-}, smithy.ShapeTypeStructure, 6)
-var BatchGetSessionActionError_farmId *smithy.Schema
-
-var BatchGetSessionActionError_queueId *smithy.Schema
-
-var BatchGetSessionActionError_jobId *smithy.Schema
-
-var BatchGetSessionActionError_sessionActionId *smithy.Schema
-
-var BatchGetSessionActionError_code *smithy.Schema
-
-var BatchGetSessionActionError_message *smithy.Schema
-
-var BatchGetSessionActionErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetSessionActionErrorCode",
-}, smithy.ShapeTypeEnum, 3)
-var BatchGetSessionActionErrorCode_InternalServerErrorException *smithy.Schema
-
-var BatchGetSessionActionErrorCode_ResourceNotFoundException *smithy.Schema
-
-var BatchGetSessionActionErrorCode_ValidationException *smithy.Schema
-
-var _BatchGetSessionActionErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetSessionActionErrors",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetSessionActionErrors_member *smithy.Schema
-
-var BatchGetSessionActionIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetSessionActionIdentifier",
-}, smithy.ShapeTypeStructure, 4)
-var BatchGetSessionActionIdentifier_farmId *smithy.Schema
-
-var BatchGetSessionActionIdentifier_queueId *smithy.Schema
-
-var BatchGetSessionActionIdentifier_jobId *smithy.Schema
-
-var BatchGetSessionActionIdentifier_sessionActionId *smithy.Schema
-
-var _BatchGetSessionActionIdentifiers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetSessionActionIdentifiers",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetSessionActionIdentifiers_member *smithy.Schema
-
-var BatchGetSessionActionItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetSessionActionItem",
-}, smithy.ShapeTypeStructure, 15)
-var BatchGetSessionActionItem_farmId *smithy.Schema
-
-var BatchGetSessionActionItem_queueId *smithy.Schema
-
-var BatchGetSessionActionItem_jobId *smithy.Schema
-
-var BatchGetSessionActionItem_sessionActionId *smithy.Schema
-
-var BatchGetSessionActionItem_status *smithy.Schema
-
-var BatchGetSessionActionItem_startedAt *smithy.Schema
-
-var BatchGetSessionActionItem_endedAt *smithy.Schema
-
-var BatchGetSessionActionItem_workerUpdatedAt *smithy.Schema
-
-var BatchGetSessionActionItem_progressPercent *smithy.Schema
-
-var BatchGetSessionActionItem_manifests *smithy.Schema
-
-var BatchGetSessionActionItem_sessionId *smithy.Schema
-
-var BatchGetSessionActionItem_processExitCode *smithy.Schema
-
-var BatchGetSessionActionItem_progressMessage *smithy.Schema
-
-var BatchGetSessionActionItem_acquiredLimits *smithy.Schema
-
-var BatchGetSessionActionItem_definition *smithy.Schema
-
-var _BatchGetSessionActionItems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetSessionActionItems",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetSessionActionItems_member *smithy.Schema
-
-var BatchGetSessionError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetSessionError",
-}, smithy.ShapeTypeStructure, 6)
-var BatchGetSessionError_farmId *smithy.Schema
-
-var BatchGetSessionError_queueId *smithy.Schema
-
-var BatchGetSessionError_jobId *smithy.Schema
-
-var BatchGetSessionError_sessionId *smithy.Schema
-
-var BatchGetSessionError_code *smithy.Schema
-
-var BatchGetSessionError_message *smithy.Schema
-
-var BatchGetSessionErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetSessionErrorCode",
-}, smithy.ShapeTypeEnum, 3)
-var BatchGetSessionErrorCode_InternalServerErrorException *smithy.Schema
-
-var BatchGetSessionErrorCode_ResourceNotFoundException *smithy.Schema
-
-var BatchGetSessionErrorCode_ValidationException *smithy.Schema
-
-var _BatchGetSessionErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetSessionErrors",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetSessionErrors_member *smithy.Schema
-
-var BatchGetSessionIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetSessionIdentifier",
-}, smithy.ShapeTypeStructure, 4)
-var BatchGetSessionIdentifier_farmId *smithy.Schema
-
-var BatchGetSessionIdentifier_queueId *smithy.Schema
-
-var BatchGetSessionIdentifier_jobId *smithy.Schema
-
-var BatchGetSessionIdentifier_sessionId *smithy.Schema
-
-var _BatchGetSessionIdentifiers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetSessionIdentifiers",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetSessionIdentifiers_member *smithy.Schema
-
-var BatchGetSessionItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetSessionItem",
-}, smithy.ShapeTypeStructure, 15)
-var BatchGetSessionItem_farmId *smithy.Schema
-
-var BatchGetSessionItem_queueId *smithy.Schema
-
-var BatchGetSessionItem_jobId *smithy.Schema
-
-var BatchGetSessionItem_sessionId *smithy.Schema
-
-var BatchGetSessionItem_fleetId *smithy.Schema
-
-var BatchGetSessionItem_workerId *smithy.Schema
-
-var BatchGetSessionItem_startedAt *smithy.Schema
-
-var BatchGetSessionItem_lifecycleStatus *smithy.Schema
-
-var BatchGetSessionItem_endedAt *smithy.Schema
-
-var BatchGetSessionItem_targetLifecycleStatus *smithy.Schema
-
-var BatchGetSessionItem_updatedAt *smithy.Schema
-
-var BatchGetSessionItem_updatedBy *smithy.Schema
-
-var BatchGetSessionItem_log *smithy.Schema
-
-var BatchGetSessionItem_hostProperties *smithy.Schema
-
-var BatchGetSessionItem_workerLog *smithy.Schema
-
-var _BatchGetSessionItems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetSessionItems",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetSessionItems_member *smithy.Schema
-
-var BatchGetStepError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetStepError",
-}, smithy.ShapeTypeStructure, 6)
-var BatchGetStepError_farmId *smithy.Schema
-
-var BatchGetStepError_queueId *smithy.Schema
-
-var BatchGetStepError_jobId *smithy.Schema
-
-var BatchGetStepError_stepId *smithy.Schema
-
-var BatchGetStepError_code *smithy.Schema
-
-var BatchGetStepError_message *smithy.Schema
-
-var BatchGetStepErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetStepErrorCode",
-}, smithy.ShapeTypeEnum, 5)
-var BatchGetStepErrorCode_InternalServerErrorException *smithy.Schema
-
-var BatchGetStepErrorCode_ResourceNotFoundException *smithy.Schema
-
-var BatchGetStepErrorCode_ValidationException *smithy.Schema
-
-var BatchGetStepErrorCode_AccessDeniedException *smithy.Schema
-
-var BatchGetStepErrorCode_ThrottlingException *smithy.Schema
-
-var _BatchGetStepErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetStepErrors",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetStepErrors_member *smithy.Schema
-
-var BatchGetStepIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetStepIdentifier",
-}, smithy.ShapeTypeStructure, 4)
-var BatchGetStepIdentifier_farmId *smithy.Schema
-
-var BatchGetStepIdentifier_queueId *smithy.Schema
-
-var BatchGetStepIdentifier_jobId *smithy.Schema
-
-var BatchGetStepIdentifier_stepId *smithy.Schema
-
-var _BatchGetStepIdentifiers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetStepIdentifiers",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetStepIdentifiers_member *smithy.Schema
-
-var BatchGetStepItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetStepItem",
-}, smithy.ShapeTypeStructure, 21)
-var BatchGetStepItem_farmId *smithy.Schema
-
-var BatchGetStepItem_queueId *smithy.Schema
-
-var BatchGetStepItem_jobId *smithy.Schema
-
-var BatchGetStepItem_stepId *smithy.Schema
-
-var BatchGetStepItem_name *smithy.Schema
-
-var BatchGetStepItem_lifecycleStatus *smithy.Schema
-
-var BatchGetStepItem_lifecycleStatusMessage *smithy.Schema
-
-var BatchGetStepItem_taskRunStatus *smithy.Schema
-
-var BatchGetStepItem_taskRunStatusCounts *smithy.Schema
-
-var BatchGetStepItem_taskFailureRetryCount *smithy.Schema
-
-var BatchGetStepItem_targetTaskRunStatus *smithy.Schema
-
-var BatchGetStepItem_createdAt *smithy.Schema
-
-var BatchGetStepItem_createdBy *smithy.Schema
-
-var BatchGetStepItem_updatedAt *smithy.Schema
-
-var BatchGetStepItem_updatedBy *smithy.Schema
-
-var BatchGetStepItem_startedAt *smithy.Schema
-
-var BatchGetStepItem_endedAt *smithy.Schema
-
-var BatchGetStepItem_dependencyCounts *smithy.Schema
-
-var BatchGetStepItem_requiredCapabilities *smithy.Schema
-
-var BatchGetStepItem_parameterSpace *smithy.Schema
-
-var BatchGetStepItem_description *smithy.Schema
-
-var _BatchGetStepItems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetStepItems",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetStepItems_member *smithy.Schema
-
-var BatchGetTaskError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetTaskError",
-}, smithy.ShapeTypeStructure, 7)
-var BatchGetTaskError_farmId *smithy.Schema
-
-var BatchGetTaskError_queueId *smithy.Schema
-
-var BatchGetTaskError_jobId *smithy.Schema
-
-var BatchGetTaskError_stepId *smithy.Schema
-
-var BatchGetTaskError_taskId *smithy.Schema
-
-var BatchGetTaskError_code *smithy.Schema
-
-var BatchGetTaskError_message *smithy.Schema
-
-var BatchGetTaskErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetTaskErrorCode",
-}, smithy.ShapeTypeEnum, 5)
-var BatchGetTaskErrorCode_InternalServerErrorException *smithy.Schema
-
-var BatchGetTaskErrorCode_ResourceNotFoundException *smithy.Schema
-
-var BatchGetTaskErrorCode_ValidationException *smithy.Schema
-
-var BatchGetTaskErrorCode_AccessDeniedException *smithy.Schema
-
-var BatchGetTaskErrorCode_ThrottlingException *smithy.Schema
-
-var _BatchGetTaskErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetTaskErrors",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetTaskErrors_member *smithy.Schema
-
-var BatchGetTaskIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetTaskIdentifier",
-}, smithy.ShapeTypeStructure, 5)
-var BatchGetTaskIdentifier_farmId *smithy.Schema
-
-var BatchGetTaskIdentifier_queueId *smithy.Schema
-
-var BatchGetTaskIdentifier_jobId *smithy.Schema
-
-var BatchGetTaskIdentifier_stepId *smithy.Schema
-
-var BatchGetTaskIdentifier_taskId *smithy.Schema
-
-var _BatchGetTaskIdentifiers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetTaskIdentifiers",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetTaskIdentifiers_member *smithy.Schema
-
-var BatchGetTaskItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetTaskItem",
-}, smithy.ShapeTypeStructure, 16)
-var BatchGetTaskItem_farmId *smithy.Schema
-
-var BatchGetTaskItem_queueId *smithy.Schema
-
-var BatchGetTaskItem_jobId *smithy.Schema
-
-var BatchGetTaskItem_stepId *smithy.Schema
-
-var BatchGetTaskItem_taskId *smithy.Schema
-
-var BatchGetTaskItem_createdAt *smithy.Schema
-
-var BatchGetTaskItem_createdBy *smithy.Schema
-
-var BatchGetTaskItem_runStatus *smithy.Schema
-
-var BatchGetTaskItem_targetRunStatus *smithy.Schema
-
-var BatchGetTaskItem_failureRetryCount *smithy.Schema
-
-var BatchGetTaskItem_startedAt *smithy.Schema
-
-var BatchGetTaskItem_endedAt *smithy.Schema
-
-var BatchGetTaskItem_updatedAt *smithy.Schema
-
-var BatchGetTaskItem_updatedBy *smithy.Schema
-
-var BatchGetTaskItem_latestSessionActionId *smithy.Schema
-
-var BatchGetTaskItem_parameters *smithy.Schema
-
-var _BatchGetTaskItems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetTaskItems",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetTaskItems_member *smithy.Schema
-
-var BatchGetWorkerError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetWorkerError",
-}, smithy.ShapeTypeStructure, 5)
-var BatchGetWorkerError_farmId *smithy.Schema
-
-var BatchGetWorkerError_fleetId *smithy.Schema
-
-var BatchGetWorkerError_workerId *smithy.Schema
-
-var BatchGetWorkerError_code *smithy.Schema
-
-var BatchGetWorkerError_message *smithy.Schema
-
-var BatchGetWorkerErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetWorkerErrorCode",
-}, smithy.ShapeTypeEnum, 3)
-var BatchGetWorkerErrorCode_InternalServerErrorException *smithy.Schema
-
-var BatchGetWorkerErrorCode_ResourceNotFoundException *smithy.Schema
-
-var BatchGetWorkerErrorCode_ValidationException *smithy.Schema
-
-var _BatchGetWorkerErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetWorkerErrors",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetWorkerErrors_member *smithy.Schema
-
-var BatchGetWorkerIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetWorkerIdentifier",
-}, smithy.ShapeTypeStructure, 3)
-var BatchGetWorkerIdentifier_farmId *smithy.Schema
-
-var BatchGetWorkerIdentifier_fleetId *smithy.Schema
-
-var BatchGetWorkerIdentifier_workerId *smithy.Schema
-
-var _BatchGetWorkerIdentifiers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetWorkerIdentifiers",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetWorkerIdentifiers_member *smithy.Schema
-
-var BatchGetWorkerItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetWorkerItem",
-}, smithy.ShapeTypeStructure, 10)
-var BatchGetWorkerItem_farmId *smithy.Schema
-
-var BatchGetWorkerItem_fleetId *smithy.Schema
-
-var BatchGetWorkerItem_workerId *smithy.Schema
-
-var BatchGetWorkerItem_hostProperties *smithy.Schema
-
-var BatchGetWorkerItem_status *smithy.Schema
-
-var BatchGetWorkerItem_log *smithy.Schema
-
-var BatchGetWorkerItem_createdAt *smithy.Schema
-
-var BatchGetWorkerItem_createdBy *smithy.Schema
-
-var BatchGetWorkerItem_updatedAt *smithy.Schema
-
-var BatchGetWorkerItem_updatedBy *smithy.Schema
-
-var _BatchGetWorkerItems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetWorkerItems",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetWorkerItems_member *smithy.Schema
-
-var BatchUpdateJobError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchUpdateJobError",
-}, smithy.ShapeTypeStructure, 5)
-var BatchUpdateJobError_farmId *smithy.Schema
-
-var BatchUpdateJobError_queueId *smithy.Schema
-
-var BatchUpdateJobError_jobId *smithy.Schema
-
-var BatchUpdateJobError_code *smithy.Schema
-
-var BatchUpdateJobError_message *smithy.Schema
-
-var BatchUpdateJobErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchUpdateJobErrorCode",
-}, smithy.ShapeTypeEnum, 6)
-var BatchUpdateJobErrorCode_ConflictException *smithy.Schema
-
-var BatchUpdateJobErrorCode_InternalServerErrorException *smithy.Schema
-
-var BatchUpdateJobErrorCode_ResourceNotFoundException *smithy.Schema
-
-var BatchUpdateJobErrorCode_ValidationException *smithy.Schema
-
-var BatchUpdateJobErrorCode_AccessDeniedException *smithy.Schema
-
-var BatchUpdateJobErrorCode_ThrottlingException *smithy.Schema
-
-var _BatchUpdateJobErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchUpdateJobErrors",
-}, smithy.ShapeTypeList, 1)
-var _BatchUpdateJobErrors_member *smithy.Schema
-
-var BatchUpdateJobItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchUpdateJobItem",
-}, smithy.ShapeTypeStructure, 11)
-var BatchUpdateJobItem_farmId *smithy.Schema
-
-var BatchUpdateJobItem_queueId *smithy.Schema
-
-var BatchUpdateJobItem_jobId *smithy.Schema
-
-var BatchUpdateJobItem_targetTaskRunStatus *smithy.Schema
-
-var BatchUpdateJobItem_priority *smithy.Schema
-
-var BatchUpdateJobItem_maxFailedTasksCount *smithy.Schema
-
-var BatchUpdateJobItem_maxRetriesPerTask *smithy.Schema
-
-var BatchUpdateJobItem_lifecycleStatus *smithy.Schema
-
-var BatchUpdateJobItem_maxWorkerCount *smithy.Schema
-
-var BatchUpdateJobItem_name *smithy.Schema
-
-var BatchUpdateJobItem_description *smithy.Schema
-
-var _BatchUpdateJobItems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchUpdateJobItems",
-}, smithy.ShapeTypeList, 1)
-var _BatchUpdateJobItems_member *smithy.Schema
-
-var BatchUpdateTaskError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchUpdateTaskError",
-}, smithy.ShapeTypeStructure, 7)
-var BatchUpdateTaskError_farmId *smithy.Schema
-
-var BatchUpdateTaskError_queueId *smithy.Schema
-
-var BatchUpdateTaskError_jobId *smithy.Schema
-
-var BatchUpdateTaskError_stepId *smithy.Schema
-
-var BatchUpdateTaskError_taskId *smithy.Schema
-
-var BatchUpdateTaskError_code *smithy.Schema
-
-var BatchUpdateTaskError_message *smithy.Schema
-
-var BatchUpdateTaskErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchUpdateTaskErrorCode",
-}, smithy.ShapeTypeEnum, 6)
-var BatchUpdateTaskErrorCode_ConflictException *smithy.Schema
-
-var BatchUpdateTaskErrorCode_InternalServerErrorException *smithy.Schema
-
-var BatchUpdateTaskErrorCode_ResourceNotFoundException *smithy.Schema
-
-var BatchUpdateTaskErrorCode_ValidationException *smithy.Schema
-
-var BatchUpdateTaskErrorCode_AccessDeniedException *smithy.Schema
-
-var BatchUpdateTaskErrorCode_ThrottlingException *smithy.Schema
-
-var _BatchUpdateTaskErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchUpdateTaskErrors",
-}, smithy.ShapeTypeList, 1)
-var _BatchUpdateTaskErrors_member *smithy.Schema
-
-var BatchUpdateTaskItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchUpdateTaskItem",
-}, smithy.ShapeTypeStructure, 6)
-var BatchUpdateTaskItem_farmId *smithy.Schema
-
-var BatchUpdateTaskItem_queueId *smithy.Schema
-
-var BatchUpdateTaskItem_jobId *smithy.Schema
-
-var BatchUpdateTaskItem_stepId *smithy.Schema
-
-var BatchUpdateTaskItem_taskId *smithy.Schema
-
-var BatchUpdateTaskItem_targetRunStatus *smithy.Schema
-
-var _BatchUpdateTaskItems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchUpdateTaskItems",
-}, smithy.ShapeTypeList, 1)
-var _BatchUpdateTaskItems_member *smithy.Schema
-
-var _BoundedString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BoundedString",
-}, smithy.ShapeTypeString, 0)
-
-var _BudgetActionsToAdd = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BudgetActionsToAdd",
-}, smithy.ShapeTypeList, 1)
-var _BudgetActionsToAdd_member *smithy.Schema
-
-var _BudgetActionsToRemove = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BudgetActionsToRemove",
-}, smithy.ShapeTypeList, 1)
-var _BudgetActionsToRemove_member *smithy.Schema
-
-var BudgetActionToAdd = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BudgetActionToAdd",
-}, smithy.ShapeTypeStructure, 3)
-var BudgetActionToAdd_type *smithy.Schema
-
-var BudgetActionToAdd_thresholdPercentage *smithy.Schema
-
-var BudgetActionToAdd_description *smithy.Schema
-
-var BudgetActionToRemove = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BudgetActionToRemove",
-}, smithy.ShapeTypeStructure, 2)
-var BudgetActionToRemove_type *smithy.Schema
-
-var BudgetActionToRemove_thresholdPercentage *smithy.Schema
-
-var BudgetActionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BudgetActionType",
-}, smithy.ShapeTypeEnum, 2)
-var BudgetActionType_STOP_SCHEDULING_AND_COMPLETE_TASKS *smithy.Schema
-
-var BudgetActionType_STOP_SCHEDULING_AND_CANCEL_TASKS *smithy.Schema
-
-var _BudgetId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BudgetId",
-}, smithy.ShapeTypeString, 0)
-
-var BudgetSchedule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BudgetSchedule",
-}, smithy.ShapeTypeUnion, 1)
-var BudgetSchedule_fixed *smithy.Schema
-
-var BudgetStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BudgetStatus",
-}, smithy.ShapeTypeEnum, 2)
-var BudgetStatus_ACTIVE *smithy.Schema
-
-var BudgetStatus_INACTIVE *smithy.Schema
-
-var _BudgetSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BudgetSummaries",
-}, smithy.ShapeTypeList, 1)
-var _BudgetSummaries_member *smithy.Schema
-
-var BudgetSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BudgetSummary",
-}, smithy.ShapeTypeStructure, 11)
-var BudgetSummary_budgetId *smithy.Schema
-
-var BudgetSummary_usageTrackingResource *smithy.Schema
-
-var BudgetSummary_status *smithy.Schema
-
-var BudgetSummary_displayName *smithy.Schema
-
-var BudgetSummary_approximateDollarLimit *smithy.Schema
-
-var BudgetSummary_usages *smithy.Schema
-
-var BudgetSummary_createdBy *smithy.Schema
-
-var BudgetSummary_createdAt *smithy.Schema
-
-var BudgetSummary_updatedBy *smithy.Schema
-
-var BudgetSummary_updatedAt *smithy.Schema
-
-var BudgetSummary_description *smithy.Schema
-
-var _CancelSessionActions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CancelSessionActions",
-}, smithy.ShapeTypeMap, 2)
-var _CancelSessionActions_key *smithy.Schema
-
-var _CancelSessionActions_value *smithy.Schema
-
-var _ClientToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ClientToken",
-}, smithy.ShapeTypeString, 0)
-
-var _CombinationExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CombinationExpression",
-}, smithy.ShapeTypeString, 0)
-
-var ComparisonOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ComparisonOperator",
-}, smithy.ShapeTypeEnum, 8)
-var ComparisonOperator_EQUAL *smithy.Schema
-
-var ComparisonOperator_NOT_EQUAL *smithy.Schema
-
-var ComparisonOperator_GREATER_THAN_EQUAL_TO *smithy.Schema
-
-var ComparisonOperator_GREATER_THAN *smithy.Schema
-
-var ComparisonOperator_LESS_THAN_EQUAL_TO *smithy.Schema
-
-var ComparisonOperator_LESS_THAN *smithy.Schema
-
-var ComparisonOperator_ANY_EQUALS *smithy.Schema
-
-var ComparisonOperator_ALL_NOT_EQUALS *smithy.Schema
-
-var CompletedStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CompletedStatus",
-}, smithy.ShapeTypeEnum, 5)
-var CompletedStatus_SUCCEEDED *smithy.Schema
-
-var CompletedStatus_FAILED *smithy.Schema
-
-var CompletedStatus_INTERRUPTED *smithy.Schema
-
-var CompletedStatus_CANCELED *smithy.Schema
-
-var CompletedStatus_NEVER_ATTEMPTED *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 5, &smithytraits.HTTPError{Code: 409})
-var ConflictException_message *smithy.Schema
-
-var ConflictException_reason *smithy.Schema
-
-var ConflictException_resourceId *smithy.Schema
-
-var ConflictException_resourceType *smithy.Schema
-
-var ConflictException_context *smithy.Schema
-
-var ConflictExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ConflictExceptionReason",
-}, smithy.ShapeTypeEnum, 5)
-var ConflictExceptionReason_CONFLICT_EXCEPTION *smithy.Schema
-
-var ConflictExceptionReason_CONCURRENT_MODIFICATION *smithy.Schema
-
-var ConflictExceptionReason_RESOURCE_ALREADY_EXISTS *smithy.Schema
-
-var ConflictExceptionReason_RESOURCE_IN_USE *smithy.Schema
-
-var ConflictExceptionReason_STATUS_CONFLICT *smithy.Schema
-
-var _ConsumedUsageLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ConsumedUsageLimit",
-}, smithy.ShapeTypeFloat, 0)
-
-var ConsumedUsages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ConsumedUsages",
-}, smithy.ShapeTypeStructure, 1)
-var ConsumedUsages_approximateDollarUsage *smithy.Schema
-
-var _CostScaleFactor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CostScaleFactor",
-}, smithy.ShapeTypeFloat, 0)
-
-var CpuArchitectureType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CpuArchitectureType",
-}, smithy.ShapeTypeEnum, 2)
-var CpuArchitectureType_X86_64 *smithy.Schema
-
-var CpuArchitectureType_ARM64 *smithy.Schema
-
-var _CreatedAt = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreatedAt",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var _CreatedBy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreatedBy",
-}, smithy.ShapeTypeString, 0)
-
-var CreateJobTargetTaskRunStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateJobTargetTaskRunStatus",
-}, smithy.ShapeTypeEnum, 2)
-var CreateJobTargetTaskRunStatus_READY *smithy.Schema
-
-var CreateJobTargetTaskRunStatus_SUSPENDED *smithy.Schema
-
-var CustomerManagedAutoScalingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CustomerManagedAutoScalingConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var CustomerManagedAutoScalingConfiguration_standbyWorkerCount *smithy.Schema
-
-var CustomerManagedAutoScalingConfiguration_workerIdleDurationSeconds *smithy.Schema
-
-var CustomerManagedAutoScalingConfiguration_scaleOutWorkersPerMinute *smithy.Schema
-
-var CustomerManagedFleetConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CustomerManagedFleetConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var CustomerManagedFleetConfiguration_mode *smithy.Schema
-
-var CustomerManagedFleetConfiguration_autoScalingConfiguration *smithy.Schema
-
-var CustomerManagedFleetConfiguration_workerCapabilities *smithy.Schema
-
-var CustomerManagedFleetConfiguration_storageProfileId *smithy.Schema
-
-var CustomerManagedFleetConfiguration_tagPropagationMode *smithy.Schema
-
-var CustomerManagedFleetOperatingSystemFamily = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CustomerManagedFleetOperatingSystemFamily",
-}, smithy.ShapeTypeEnum, 3)
-var CustomerManagedFleetOperatingSystemFamily_WINDOWS *smithy.Schema
-
-var CustomerManagedFleetOperatingSystemFamily_LINUX *smithy.Schema
-
-var CustomerManagedFleetOperatingSystemFamily_MACOS *smithy.Schema
-
-var CustomerManagedWorkerCapabilities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CustomerManagedWorkerCapabilities",
-}, smithy.ShapeTypeStructure, 9)
-var CustomerManagedWorkerCapabilities_vCpuCount *smithy.Schema
-
-var CustomerManagedWorkerCapabilities_memoryMiB *smithy.Schema
-
-var CustomerManagedWorkerCapabilities_acceleratorTypes *smithy.Schema
-
-var CustomerManagedWorkerCapabilities_acceleratorCount *smithy.Schema
-
-var CustomerManagedWorkerCapabilities_acceleratorTotalMemoryMiB *smithy.Schema
-
-var CustomerManagedWorkerCapabilities_osFamily *smithy.Schema
-
-var CustomerManagedWorkerCapabilities_cpuArchitectureType *smithy.Schema
-
-var CustomerManagedWorkerCapabilities_customAmounts *smithy.Schema
-
-var CustomerManagedWorkerCapabilities_customAttributes *smithy.Schema
-
-var _CustomFleetAmountCapabilities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CustomFleetAmountCapabilities",
-}, smithy.ShapeTypeList, 1)
-var _CustomFleetAmountCapabilities_member *smithy.Schema
-
-var _CustomFleetAttributeCapabilities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CustomFleetAttributeCapabilities",
-}, smithy.ShapeTypeList, 1)
-var _CustomFleetAttributeCapabilities_member *smithy.Schema
-
-var DateTimeFilterExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DateTimeFilterExpression",
-}, smithy.ShapeTypeStructure, 3)
-var DateTimeFilterExpression_name *smithy.Schema
-
-var DateTimeFilterExpression_operator *smithy.Schema
-
-var DateTimeFilterExpression_dateTime *smithy.Schema
-
-var DeadlinePrincipalType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeadlinePrincipalType",
-}, smithy.ShapeTypeEnum, 2)
-var DeadlinePrincipalType_USER *smithy.Schema
-
-var DeadlinePrincipalType_GROUP *smithy.Schema
-
-var DefaultQueueBudgetAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DefaultQueueBudgetAction",
-}, smithy.ShapeTypeEnum, 3)
-var DefaultQueueBudgetAction_NONE *smithy.Schema
-
-var DefaultQueueBudgetAction_STOP_SCHEDULING_AND_COMPLETE_TASKS *smithy.Schema
-
-var DefaultQueueBudgetAction_STOP_SCHEDULING_AND_CANCEL_TASKS *smithy.Schema
-
-var _DefaultTaskCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DefaultTaskCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var _DependenciesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DependenciesList",
-}, smithy.ShapeTypeList, 1)
-var _DependenciesList_member *smithy.Schema
-
-var DependencyConsumerResolutionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DependencyConsumerResolutionStatus",
-}, smithy.ShapeTypeEnum, 2)
-var DependencyConsumerResolutionStatus_RESOLVED *smithy.Schema
-
-var DependencyConsumerResolutionStatus_UNRESOLVED *smithy.Schema
-
-var DependencyCounts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DependencyCounts",
-}, smithy.ShapeTypeStructure, 4)
-var DependencyCounts_dependenciesResolved *smithy.Schema
-
-var DependencyCounts_dependenciesUnresolved *smithy.Schema
-
-var DependencyCounts_consumersResolved *smithy.Schema
-
-var DependencyCounts_consumersUnresolved *smithy.Schema
-
-var _Description = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "Description",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var DesiredWorkerStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DesiredWorkerStatus",
-}, smithy.ShapeTypeEnum, 1)
-var DesiredWorkerStatus_STOPPED *smithy.Schema
-
-var _DnsName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DnsName",
-}, smithy.ShapeTypeString, 0)
-
-var _Document = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "Document",
-}, smithy.ShapeTypeDocument, 0, &smithytraits.Sensitive{})
-
-var _Double = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "Double",
-}, smithy.ShapeTypeDouble, 0)
-
-var _EbsIops = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "EbsIops",
-}, smithy.ShapeTypeInteger, 0)
-
-var _EbsThroughputMiB = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "EbsThroughputMiB",
-}, smithy.ShapeTypeInteger, 0)
-
-var EbsVolumeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "EbsVolumeType",
-}, smithy.ShapeTypeEnum, 1)
-var EbsVolumeType_GP3 *smithy.Schema
-
-var Ec2EbsVolume = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "Ec2EbsVolume",
-}, smithy.ShapeTypeStructure, 3)
-var Ec2EbsVolume_sizeGiB *smithy.Schema
-
-var Ec2EbsVolume_iops *smithy.Schema
-
-var Ec2EbsVolume_throughputMiB *smithy.Schema
-
-var Ec2MarketType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "Ec2MarketType",
-}, smithy.ShapeTypeEnum, 3)
-var Ec2MarketType_ON_DEMAND *smithy.Schema
-
-var Ec2MarketType_SPOT *smithy.Schema
-
-var Ec2MarketType_WAIT_AND_SAVE *smithy.Schema
-
-var _EndedAt = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "EndedAt",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var _EndsAt = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "EndsAt",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var EnvironmentDetailsEntity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "EnvironmentDetailsEntity",
-}, smithy.ShapeTypeStructure, 4)
-var EnvironmentDetailsEntity_jobId *smithy.Schema
-
-var EnvironmentDetailsEntity_environmentId *smithy.Schema
-
-var EnvironmentDetailsEntity_schemaVersion *smithy.Schema
-
-var EnvironmentDetailsEntity_template *smithy.Schema
-
-var EnvironmentDetailsError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "EnvironmentDetailsError",
-}, smithy.ShapeTypeStructure, 4)
-var EnvironmentDetailsError_jobId *smithy.Schema
-
-var EnvironmentDetailsError_environmentId *smithy.Schema
-
-var EnvironmentDetailsError_code *smithy.Schema
-
-var EnvironmentDetailsError_message *smithy.Schema
-
-var EnvironmentDetailsIdentifiers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "EnvironmentDetailsIdentifiers",
-}, smithy.ShapeTypeStructure, 2)
-var EnvironmentDetailsIdentifiers_jobId *smithy.Schema
-
-var EnvironmentDetailsIdentifiers_environmentId *smithy.Schema
-
-var EnvironmentEnterSessionActionDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "EnvironmentEnterSessionActionDefinition",
-}, smithy.ShapeTypeStructure, 1)
-var EnvironmentEnterSessionActionDefinition_environmentId *smithy.Schema
-
-var EnvironmentEnterSessionActionDefinitionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "EnvironmentEnterSessionActionDefinitionSummary",
-}, smithy.ShapeTypeStructure, 1)
-var EnvironmentEnterSessionActionDefinitionSummary_environmentId *smithy.Schema
-
-var EnvironmentExitSessionActionDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "EnvironmentExitSessionActionDefinition",
-}, smithy.ShapeTypeStructure, 1)
-var EnvironmentExitSessionActionDefinition_environmentId *smithy.Schema
-
-var EnvironmentExitSessionActionDefinitionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "EnvironmentExitSessionActionDefinitionSummary",
-}, smithy.ShapeTypeStructure, 1)
-var EnvironmentExitSessionActionDefinitionSummary_environmentId *smithy.Schema
-
-var _EnvironmentId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "EnvironmentId",
-}, smithy.ShapeTypeString, 0)
-
-var _EnvironmentName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "EnvironmentName",
-}, smithy.ShapeTypeString, 0)
-
-var _EnvironmentTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "EnvironmentTemplate",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var EnvironmentTemplateType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "EnvironmentTemplateType",
-}, smithy.ShapeTypeEnum, 2)
-var EnvironmentTemplateType_JSON *smithy.Schema
-
-var EnvironmentTemplateType_YAML *smithy.Schema
-
-var _ExceptionContext = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ExceptionContext",
-}, smithy.ShapeTypeMap, 2)
-var _ExceptionContext_key *smithy.Schema
-
-var _ExceptionContext_value *smithy.Schema
-
-var _FarmId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "FarmId",
-}, smithy.ShapeTypeString, 0)
-
-var FarmMember = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "FarmMember",
-}, smithy.ShapeTypeStructure, 5)
-var FarmMember_farmId *smithy.Schema
-
-var FarmMember_principalId *smithy.Schema
-
-var FarmMember_principalType *smithy.Schema
-
-var FarmMember_identityStoreId *smithy.Schema
-
-var FarmMember_membershipLevel *smithy.Schema
-
-var _FarmMembers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "FarmMembers",
-}, smithy.ShapeTypeList, 1)
-var _FarmMembers_member *smithy.Schema
-
-var _FarmSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "FarmSummaries",
-}, smithy.ShapeTypeList, 1)
-var _FarmSummaries_member *smithy.Schema
-
-var FarmSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "FarmSummary",
-}, smithy.ShapeTypeStructure, 7)
-var FarmSummary_farmId *smithy.Schema
-
-var FarmSummary_displayName *smithy.Schema
-
-var FarmSummary_kmsKeyArn *smithy.Schema
-
-var FarmSummary_createdAt *smithy.Schema
-
-var FarmSummary_createdBy *smithy.Schema
-
-var FarmSummary_updatedAt *smithy.Schema
-
-var FarmSummary_updatedBy *smithy.Schema
-
-var FieldSortExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "FieldSortExpression",
-}, smithy.ShapeTypeStructure, 2)
-var FieldSortExpression_sortOrder *smithy.Schema
-
-var FieldSortExpression_name *smithy.Schema
-
-var FileSystemLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "FileSystemLocation",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var FileSystemLocation_name *smithy.Schema
-
-var FileSystemLocation_path *smithy.Schema
-
-var FileSystemLocation_type *smithy.Schema
-
-var _FileSystemLocationName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "FileSystemLocationName",
-}, smithy.ShapeTypeString, 0)
-
-var _FileSystemLocationsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "FileSystemLocationsList",
-}, smithy.ShapeTypeList, 1)
-var _FileSystemLocationsList_member *smithy.Schema
-
-var FileSystemLocationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "FileSystemLocationType",
-}, smithy.ShapeTypeEnum, 2)
-var FileSystemLocationType_SHARED *smithy.Schema
-
-var FileSystemLocationType_LOCAL *smithy.Schema
-
-var FixedBudgetSchedule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "FixedBudgetSchedule",
-}, smithy.ShapeTypeStructure, 2)
-var FixedBudgetSchedule_startTime *smithy.Schema
-
-var FixedBudgetSchedule_endTime *smithy.Schema
-
-var _FleetAmountCapabilities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "FleetAmountCapabilities",
-}, smithy.ShapeTypeList, 1)
-var _FleetAmountCapabilities_member *smithy.Schema
-
-var FleetAmountCapability = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "FleetAmountCapability",
-}, smithy.ShapeTypeStructure, 3)
-var FleetAmountCapability_name *smithy.Schema
-
-var FleetAmountCapability_min *smithy.Schema
-
-var FleetAmountCapability_max *smithy.Schema
-
-var _FleetAttributeCapabilities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "FleetAttributeCapabilities",
-}, smithy.ShapeTypeList, 1)
-var _FleetAttributeCapabilities_member *smithy.Schema
-
-var FleetAttributeCapability = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "FleetAttributeCapability",
-}, smithy.ShapeTypeStructure, 2)
-var FleetAttributeCapability_name *smithy.Schema
-
-var FleetAttributeCapability_values *smithy.Schema
-
-var FleetCapabilities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "FleetCapabilities",
-}, smithy.ShapeTypeStructure, 2)
-var FleetCapabilities_amounts *smithy.Schema
-
-var FleetCapabilities_attributes *smithy.Schema
-
-var FleetConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "FleetConfiguration",
-}, smithy.ShapeTypeUnion, 2)
-var FleetConfiguration_customerManaged *smithy.Schema
-
-var FleetConfiguration_serviceManagedEc2 *smithy.Schema
-
-var _FleetId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "FleetId",
-}, smithy.ShapeTypeString, 0)
-
-var _FleetIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "FleetIds",
-}, smithy.ShapeTypeList, 1)
-var _FleetIds_member *smithy.Schema
-
-var FleetMember = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "FleetMember",
-}, smithy.ShapeTypeStructure, 6)
-var FleetMember_farmId *smithy.Schema
-
-var FleetMember_fleetId *smithy.Schema
-
-var FleetMember_principalId *smithy.Schema
-
-var FleetMember_principalType *smithy.Schema
-
-var FleetMember_identityStoreId *smithy.Schema
-
-var FleetMember_membershipLevel *smithy.Schema
-
-var _FleetMembers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "FleetMembers",
-}, smithy.ShapeTypeList, 1)
-var _FleetMembers_member *smithy.Schema
-
-var FleetStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "FleetStatus",
-}, smithy.ShapeTypeEnum, 6)
-var FleetStatus_ACTIVE *smithy.Schema
-
-var FleetStatus_CREATE_IN_PROGRESS *smithy.Schema
-
-var FleetStatus_UPDATE_IN_PROGRESS *smithy.Schema
-
-var FleetStatus_CREATE_FAILED *smithy.Schema
-
-var FleetStatus_UPDATE_FAILED *smithy.Schema
-
-var FleetStatus_SUSPENDED *smithy.Schema
-
-var _FleetSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "FleetSummaries",
-}, smithy.ShapeTypeList, 1)
-var _FleetSummaries_member *smithy.Schema
-
-var FleetSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "FleetSummary",
-}, smithy.ShapeTypeStructure, 15)
-var FleetSummary_fleetId *smithy.Schema
-
-var FleetSummary_farmId *smithy.Schema
-
-var FleetSummary_displayName *smithy.Schema
-
-var FleetSummary_status *smithy.Schema
-
-var FleetSummary_statusMessage *smithy.Schema
-
-var FleetSummary_autoScalingStatus *smithy.Schema
-
-var FleetSummary_targetWorkerCount *smithy.Schema
-
-var FleetSummary_workerCount *smithy.Schema
-
-var FleetSummary_minWorkerCount *smithy.Schema
-
-var FleetSummary_maxWorkerCount *smithy.Schema
-
-var FleetSummary_configuration *smithy.Schema
-
-var FleetSummary_createdAt *smithy.Schema
-
-var FleetSummary_createdBy *smithy.Schema
-
-var FleetSummary_updatedAt *smithy.Schema
-
-var FleetSummary_updatedBy *smithy.Schema
-
-var _FloatString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "FloatString",
-}, smithy.ShapeTypeString, 0)
-
-var GetJobEntityError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetJobEntityError",
-}, smithy.ShapeTypeUnion, 4)
-var GetJobEntityError_jobDetails *smithy.Schema
-
-var GetJobEntityError_jobAttachmentDetails *smithy.Schema
-
-var GetJobEntityError_stepDetails *smithy.Schema
-
-var GetJobEntityError_environmentDetails *smithy.Schema
-
-var HostConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "HostConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var HostConfiguration_scriptBody *smithy.Schema
-
-var HostConfiguration_scriptTimeoutSeconds *smithy.Schema
-
-var _HostConfigurationScript = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "HostConfigurationScript",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _HostConfigurationScriptTimeoutSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "HostConfigurationScriptTimeoutSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var _HostName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "HostName",
-}, smithy.ShapeTypeString, 0)
-
-var HostPropertiesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "HostPropertiesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var HostPropertiesRequest_ipAddresses *smithy.Schema
-
-var HostPropertiesRequest_hostName *smithy.Schema
-
-var HostPropertiesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "HostPropertiesResponse",
-}, smithy.ShapeTypeStructure, 4)
-var HostPropertiesResponse_ipAddresses *smithy.Schema
-
-var HostPropertiesResponse_hostName *smithy.Schema
-
-var HostPropertiesResponse_ec2InstanceArn *smithy.Schema
-
-var HostPropertiesResponse_ec2InstanceType *smithy.Schema
-
-var _IamRoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "IamRoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var _IdentityCenterApplicationArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "IdentityCenterApplicationArn",
-}, smithy.ShapeTypeString, 0)
-
-var _IdentityCenterInstanceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "IdentityCenterInstanceArn",
-}, smithy.ShapeTypeString, 0)
-
-var _IdentityCenterPrincipalId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "IdentityCenterPrincipalId",
-}, smithy.ShapeTypeString, 0)
-
-var _IdentityStoreId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "IdentityStoreId",
-}, smithy.ShapeTypeString, 0)
-
-var _InstanceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "InstanceType",
-}, smithy.ShapeTypeString, 0)
-
-var _InstanceTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "InstanceTypes",
-}, smithy.ShapeTypeList, 1)
-var _InstanceTypes_member *smithy.Schema
-
-var _Integer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "Integer",
-}, smithy.ShapeTypeInteger, 0)
-
-var InternalServerErrorException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "InternalServerErrorException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 500})
-var InternalServerErrorException_message *smithy.Schema
-
-var InternalServerErrorException_retryAfterSeconds *smithy.Schema
-
-var _IntString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "IntString",
-}, smithy.ShapeTypeString, 0)
-
-var IpAddresses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "IpAddresses",
-}, smithy.ShapeTypeStructure, 2)
-var IpAddresses_ipV4Addresses *smithy.Schema
-
-var IpAddresses_ipV6Addresses *smithy.Schema
-
-var _IpV4Address = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "IpV4Address",
-}, smithy.ShapeTypeString, 0)
-
-var _IpV4Addresses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "IpV4Addresses",
-}, smithy.ShapeTypeList, 1)
-var _IpV4Addresses_member *smithy.Schema
-
-var _IpV6Address = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "IpV6Address",
-}, smithy.ShapeTypeString, 0)
-
-var _IpV6Addresses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "IpV6Addresses",
-}, smithy.ShapeTypeList, 1)
-var _IpV6Addresses_member *smithy.Schema
-
-var JobAttachmentDetailsEntity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobAttachmentDetailsEntity",
-}, smithy.ShapeTypeStructure, 2)
-var JobAttachmentDetailsEntity_jobId *smithy.Schema
-
-var JobAttachmentDetailsEntity_attachments *smithy.Schema
-
-var JobAttachmentDetailsError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobAttachmentDetailsError",
-}, smithy.ShapeTypeStructure, 3)
-var JobAttachmentDetailsError_jobId *smithy.Schema
-
-var JobAttachmentDetailsError_code *smithy.Schema
-
-var JobAttachmentDetailsError_message *smithy.Schema
-
-var JobAttachmentDetailsIdentifiers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobAttachmentDetailsIdentifiers",
-}, smithy.ShapeTypeStructure, 1)
-var JobAttachmentDetailsIdentifiers_jobId *smithy.Schema
-
-var JobAttachmentSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobAttachmentSettings",
-}, smithy.ShapeTypeStructure, 2)
-var JobAttachmentSettings_s3BucketName *smithy.Schema
-
-var JobAttachmentSettings_rootPrefix *smithy.Schema
-
-var JobAttachmentsFileSystem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobAttachmentsFileSystem",
-}, smithy.ShapeTypeEnum, 2)
-var JobAttachmentsFileSystem_COPIED *smithy.Schema
-
-var JobAttachmentsFileSystem_VIRTUAL *smithy.Schema
-
-var _JobDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobDescription",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _JobDescriptionOverride = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobDescriptionOverride",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var JobDetailsEntity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobDetailsEntity",
-}, smithy.ShapeTypeStructure, 8)
-var JobDetailsEntity_jobId *smithy.Schema
-
-var JobDetailsEntity_jobAttachmentSettings *smithy.Schema
-
-var JobDetailsEntity_jobRunAsUser *smithy.Schema
-
-var JobDetailsEntity_logGroupName *smithy.Schema
-
-var JobDetailsEntity_queueRoleArn *smithy.Schema
-
-var JobDetailsEntity_parameters *smithy.Schema
-
-var JobDetailsEntity_schemaVersion *smithy.Schema
-
-var JobDetailsEntity_pathMappingRules *smithy.Schema
-
-var JobDetailsError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobDetailsError",
-}, smithy.ShapeTypeStructure, 3)
-var JobDetailsError_jobId *smithy.Schema
-
-var JobDetailsError_code *smithy.Schema
-
-var JobDetailsError_message *smithy.Schema
-
-var JobDetailsIdentifiers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobDetailsIdentifiers",
-}, smithy.ShapeTypeStructure, 1)
-var JobDetailsIdentifiers_jobId *smithy.Schema
-
-var JobDetailsJobAttachmentSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobDetailsJobAttachmentSettings",
-}, smithy.ShapeTypeStructure, 2)
-var JobDetailsJobAttachmentSettings_s3BucketName *smithy.Schema
-
-var JobDetailsJobAttachmentSettings_rootPrefix *smithy.Schema
-
-var JobEntity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobEntity",
-}, smithy.ShapeTypeUnion, 4)
-var JobEntity_jobDetails *smithy.Schema
-
-var JobEntity_jobAttachmentDetails *smithy.Schema
-
-var JobEntity_stepDetails *smithy.Schema
-
-var JobEntity_environmentDetails *smithy.Schema
-
-var JobEntityErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobEntityErrorCode",
-}, smithy.ShapeTypeEnum, 6)
-var JobEntityErrorCode_AccessDeniedException *smithy.Schema
-
-var JobEntityErrorCode_InternalServerException *smithy.Schema
-
-var JobEntityErrorCode_ValidationException *smithy.Schema
-
-var JobEntityErrorCode_ResourceNotFoundException *smithy.Schema
-
-var JobEntityErrorCode_MaxPayloadSizeExceeded *smithy.Schema
-
-var JobEntityErrorCode_ConflictException *smithy.Schema
-
-var _JobEntityIdentifiers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobEntityIdentifiers",
-}, smithy.ShapeTypeList, 1)
-var _JobEntityIdentifiers_member *smithy.Schema
-
-var JobEntityIdentifiersUnion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobEntityIdentifiersUnion",
-}, smithy.ShapeTypeUnion, 4)
-var JobEntityIdentifiersUnion_jobDetails *smithy.Schema
-
-var JobEntityIdentifiersUnion_jobAttachmentDetails *smithy.Schema
-
-var JobEntityIdentifiersUnion_stepDetails *smithy.Schema
-
-var JobEntityIdentifiersUnion_environmentDetails *smithy.Schema
-
-var _JobId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobId",
-}, smithy.ShapeTypeString, 0)
-
-var JobLifecycleStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobLifecycleStatus",
-}, smithy.ShapeTypeEnum, 9)
-var JobLifecycleStatus_CREATE_IN_PROGRESS *smithy.Schema
-
-var JobLifecycleStatus_CREATE_FAILED *smithy.Schema
-
-var JobLifecycleStatus_CREATE_COMPLETE *smithy.Schema
-
-var JobLifecycleStatus_UPLOAD_IN_PROGRESS *smithy.Schema
-
-var JobLifecycleStatus_UPLOAD_FAILED *smithy.Schema
-
-var JobLifecycleStatus_UPDATE_IN_PROGRESS *smithy.Schema
-
-var JobLifecycleStatus_UPDATE_FAILED *smithy.Schema
-
-var JobLifecycleStatus_UPDATE_SUCCEEDED *smithy.Schema
-
-var JobLifecycleStatus_ARCHIVED *smithy.Schema
-
-var JobMember = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobMember",
-}, smithy.ShapeTypeStructure, 7)
-var JobMember_farmId *smithy.Schema
-
-var JobMember_queueId *smithy.Schema
-
-var JobMember_jobId *smithy.Schema
-
-var JobMember_principalId *smithy.Schema
-
-var JobMember_principalType *smithy.Schema
-
-var JobMember_identityStoreId *smithy.Schema
-
-var JobMember_membershipLevel *smithy.Schema
-
-var _JobMembers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobMembers",
-}, smithy.ShapeTypeList, 1)
-var _JobMembers_member *smithy.Schema
-
-var _JobName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobName",
-}, smithy.ShapeTypeString, 0)
-
-var JobParameter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobParameter",
-}, smithy.ShapeTypeUnion, 4)
-var JobParameter_int *smithy.Schema
-
-var JobParameter_float *smithy.Schema
-
-var JobParameter_string *smithy.Schema
-
-var JobParameter_path *smithy.Schema
-
-var _JobParameterDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobParameterDefinition",
-}, smithy.ShapeTypeDocument, 0)
-
-var _JobParameterDefinitions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobParameterDefinitions",
-}, smithy.ShapeTypeList, 1)
-var _JobParameterDefinitions_member *smithy.Schema
-
-var _JobParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobParameters",
-}, smithy.ShapeTypeMap, 2, &smithytraits.Sensitive{})
-var _JobParameters_key *smithy.Schema
-
-var _JobParameters_value *smithy.Schema
-
-var _JobPriority = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobPriority",
-}, smithy.ShapeTypeInteger, 0)
-
-var JobRunAsUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobRunAsUser",
-}, smithy.ShapeTypeStructure, 3)
-var JobRunAsUser_posix *smithy.Schema
-
-var JobRunAsUser_windows *smithy.Schema
-
-var JobRunAsUser_runAs *smithy.Schema
-
-var _JobSearchSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobSearchSummaries",
-}, smithy.ShapeTypeList, 1)
-var _JobSearchSummaries_member *smithy.Schema
-
-var JobSearchSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobSearchSummary",
-}, smithy.ShapeTypeStructure, 21)
-var JobSearchSummary_jobId *smithy.Schema
-
-var JobSearchSummary_queueId *smithy.Schema
-
-var JobSearchSummary_name *smithy.Schema
-
-var JobSearchSummary_lifecycleStatus *smithy.Schema
-
-var JobSearchSummary_lifecycleStatusMessage *smithy.Schema
-
-var JobSearchSummary_taskRunStatus *smithy.Schema
-
-var JobSearchSummary_targetTaskRunStatus *smithy.Schema
-
-var JobSearchSummary_taskRunStatusCounts *smithy.Schema
-
-var JobSearchSummary_taskFailureRetryCount *smithy.Schema
-
-var JobSearchSummary_priority *smithy.Schema
-
-var JobSearchSummary_maxFailedTasksCount *smithy.Schema
-
-var JobSearchSummary_maxRetriesPerTask *smithy.Schema
-
-var JobSearchSummary_createdBy *smithy.Schema
-
-var JobSearchSummary_createdAt *smithy.Schema
-
-var JobSearchSummary_endedAt *smithy.Schema
-
-var JobSearchSummary_startedAt *smithy.Schema
-
-var JobSearchSummary_updatedAt *smithy.Schema
-
-var JobSearchSummary_updatedBy *smithy.Schema
-
-var JobSearchSummary_jobParameters *smithy.Schema
-
-var JobSearchSummary_maxWorkerCount *smithy.Schema
-
-var JobSearchSummary_sourceJobId *smithy.Schema
-
-var _JobSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobSummaries",
-}, smithy.ShapeTypeList, 1)
-var _JobSummaries_member *smithy.Schema
-
-var JobSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobSummary",
-}, smithy.ShapeTypeStructure, 19)
-var JobSummary_jobId *smithy.Schema
-
-var JobSummary_name *smithy.Schema
-
-var JobSummary_lifecycleStatus *smithy.Schema
-
-var JobSummary_lifecycleStatusMessage *smithy.Schema
-
-var JobSummary_priority *smithy.Schema
-
-var JobSummary_createdAt *smithy.Schema
-
-var JobSummary_createdBy *smithy.Schema
-
-var JobSummary_updatedAt *smithy.Schema
-
-var JobSummary_updatedBy *smithy.Schema
-
-var JobSummary_startedAt *smithy.Schema
-
-var JobSummary_endedAt *smithy.Schema
-
-var JobSummary_taskRunStatus *smithy.Schema
-
-var JobSummary_targetTaskRunStatus *smithy.Schema
-
-var JobSummary_taskRunStatusCounts *smithy.Schema
-
-var JobSummary_taskFailureRetryCount *smithy.Schema
-
-var JobSummary_maxFailedTasksCount *smithy.Schema
-
-var JobSummary_maxRetriesPerTask *smithy.Schema
-
-var JobSummary_maxWorkerCount *smithy.Schema
-
-var JobSummary_sourceJobId *smithy.Schema
-
-var JobTargetTaskRunStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobTargetTaskRunStatus",
-}, smithy.ShapeTypeEnum, 6)
-var JobTargetTaskRunStatus_READY *smithy.Schema
-
-var JobTargetTaskRunStatus_FAILED *smithy.Schema
-
-var JobTargetTaskRunStatus_SUCCEEDED *smithy.Schema
-
-var JobTargetTaskRunStatus_CANCELED *smithy.Schema
-
-var JobTargetTaskRunStatus_SUSPENDED *smithy.Schema
-
-var JobTargetTaskRunStatus_PENDING *smithy.Schema
-
-var _JobTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobTemplate",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var JobTemplateType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "JobTemplateType",
-}, smithy.ShapeTypeEnum, 2)
-var JobTemplateType_JSON *smithy.Schema
-
-var JobTemplateType_YAML *smithy.Schema
-
-var _KmsKeyArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "KmsKeyArn",
-}, smithy.ShapeTypeString, 0)
-
-var _LicenseEndpointId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "LicenseEndpointId",
-}, smithy.ShapeTypeString, 0)
-
-var LicenseEndpointStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "LicenseEndpointStatus",
-}, smithy.ShapeTypeEnum, 4)
-var LicenseEndpointStatus_CREATE_IN_PROGRESS *smithy.Schema
-
-var LicenseEndpointStatus_DELETE_IN_PROGRESS *smithy.Schema
-
-var LicenseEndpointStatus_READY *smithy.Schema
-
-var LicenseEndpointStatus_NOT_READY *smithy.Schema
-
-var _LicenseEndpointSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "LicenseEndpointSummaries",
-}, smithy.ShapeTypeList, 1)
-var _LicenseEndpointSummaries_member *smithy.Schema
-
-var LicenseEndpointSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "LicenseEndpointSummary",
-}, smithy.ShapeTypeStructure, 4)
-var LicenseEndpointSummary_licenseEndpointId *smithy.Schema
-
-var LicenseEndpointSummary_status *smithy.Schema
-
-var LicenseEndpointSummary_statusMessage *smithy.Schema
-
-var LicenseEndpointSummary_vpcId *smithy.Schema
-
-var _LicenseProduct = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "LicenseProduct",
-}, smithy.ShapeTypeString, 0)
-
-var _LimitId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "LimitId",
-}, smithy.ShapeTypeString, 0)
-
-var _LimitSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "LimitSummaries",
-}, smithy.ShapeTypeList, 1)
-var _LimitSummaries_member *smithy.Schema
-
-var LimitSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "LimitSummary",
-}, smithy.ShapeTypeStructure, 10)
-var LimitSummary_farmId *smithy.Schema
-
-var LimitSummary_limitId *smithy.Schema
-
-var LimitSummary_currentCount *smithy.Schema
-
-var LimitSummary_createdAt *smithy.Schema
-
-var LimitSummary_createdBy *smithy.Schema
-
-var LimitSummary_updatedAt *smithy.Schema
-
-var LimitSummary_updatedBy *smithy.Schema
-
-var LimitSummary_displayName *smithy.Schema
-
-var LimitSummary_amountRequirementName *smithy.Schema
-
-var LimitSummary_maxCount *smithy.Schema
-
-var _ListAttributeCapabilityValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListAttributeCapabilityValue",
-}, smithy.ShapeTypeList, 1)
-var _ListAttributeCapabilityValue_member *smithy.Schema
-
-var _ListSessionsForWorkerSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListSessionsForWorkerSummaries",
-}, smithy.ShapeTypeList, 1)
-var _ListSessionsForWorkerSummaries_member *smithy.Schema
-
-var LogConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "LogConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var LogConfiguration_logDriver *smithy.Schema
-
-var LogConfiguration_options *smithy.Schema
-
-var LogConfiguration_parameters *smithy.Schema
-
-var LogConfiguration_error *smithy.Schema
-
-var _LogDriver = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "LogDriver",
-}, smithy.ShapeTypeString, 0)
-
-var _LogError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "LogError",
-}, smithy.ShapeTypeString, 0)
-
-var LogicalOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "LogicalOperator",
-}, smithy.ShapeTypeEnum, 2)
-var LogicalOperator_AND *smithy.Schema
-
-var LogicalOperator_OR *smithy.Schema
-
-var _LogOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "LogOptions",
-}, smithy.ShapeTypeMap, 2)
-var _LogOptions_key *smithy.Schema
-
-var _LogOptions_value *smithy.Schema
-
-var _LogParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "LogParameters",
-}, smithy.ShapeTypeMap, 2)
-var _LogParameters_key *smithy.Schema
-
-var _LogParameters_value *smithy.Schema
-
-var ManifestProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ManifestProperties",
-}, smithy.ShapeTypeStructure, 6, &smithytraits.Sensitive{})
-var ManifestProperties_fileSystemLocationName *smithy.Schema
-
-var ManifestProperties_rootPath *smithy.Schema
-
-var ManifestProperties_rootPathFormat *smithy.Schema
-
-var ManifestProperties_outputRelativeDirectories *smithy.Schema
-
-var ManifestProperties_inputManifestPath *smithy.Schema
-
-var ManifestProperties_inputManifestHash *smithy.Schema
-
-var _ManifestPropertiesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ManifestPropertiesList",
-}, smithy.ShapeTypeList, 1)
-var _ManifestPropertiesList_member *smithy.Schema
-
-var _MaxCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "MaxCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxFailedTasksCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "MaxFailedTasksCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxRetriesPerTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "MaxRetriesPerTask",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxWorkerCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "MaxWorkerCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var MembershipLevel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "MembershipLevel",
-}, smithy.ShapeTypeEnum, 4)
-var MembershipLevel_VIEWER *smithy.Schema
-
-var MembershipLevel_CONTRIBUTOR *smithy.Schema
-
-var MembershipLevel_OWNER *smithy.Schema
-
-var MembershipLevel_MANAGER *smithy.Schema
-
-var _MemoryAmountMiB = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "MemoryAmountMiB",
-}, smithy.ShapeTypeInteger, 0)
-
-var MemoryMiBRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "MemoryMiBRange",
-}, smithy.ShapeTypeStructure, 2)
-var MemoryMiBRange_min *smithy.Schema
-
-var MemoryMiBRange_max *smithy.Schema
-
-var _MeteredProductId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "MeteredProductId",
-}, smithy.ShapeTypeString, 0)
-
-var MeteredProductSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "MeteredProductSummary",
-}, smithy.ShapeTypeStructure, 4)
-var MeteredProductSummary_productId *smithy.Schema
-
-var MeteredProductSummary_family *smithy.Schema
-
-var MeteredProductSummary_vendor *smithy.Schema
-
-var MeteredProductSummary_port *smithy.Schema
-
-var _MeteredProductSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "MeteredProductSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _MeteredProductSummaryList_member *smithy.Schema
-
-var _MinOneMaxInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "MinOneMaxInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MinOneMaxTenThousand = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "MinOneMaxTenThousand",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MinZeroMaxInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "MinZeroMaxInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MonitorId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "MonitorId",
-}, smithy.ShapeTypeString, 0)
-
-var _MonitorSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "MonitorSummaries",
-}, smithy.ShapeTypeList, 1)
-var _MonitorSummaries_member *smithy.Schema
-
-var MonitorSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "MonitorSummary",
-}, smithy.ShapeTypeStructure, 12)
-var MonitorSummary_monitorId *smithy.Schema
-
-var MonitorSummary_displayName *smithy.Schema
-
-var MonitorSummary_subdomain *smithy.Schema
-
-var MonitorSummary_url *smithy.Schema
-
-var MonitorSummary_roleArn *smithy.Schema
-
-var MonitorSummary_identityCenterInstanceArn *smithy.Schema
-
-var MonitorSummary_identityCenterRegion *smithy.Schema
-
-var MonitorSummary_identityCenterApplicationArn *smithy.Schema
-
-var MonitorSummary_createdAt *smithy.Schema
-
-var MonitorSummary_createdBy *smithy.Schema
-
-var MonitorSummary_updatedAt *smithy.Schema
-
-var MonitorSummary_updatedBy *smithy.Schema
-
-var _MountPath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "MountPath",
-}, smithy.ShapeTypeString, 0)
-
-var _NextItemOffset = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "NextItemOffset",
-}, smithy.ShapeTypeInteger, 0)
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var _OutputRelativeDirectoriesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "OutputRelativeDirectoriesList",
-}, smithy.ShapeTypeList, 1)
-var _OutputRelativeDirectoriesList_member *smithy.Schema
-
-var ParameterFilterExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ParameterFilterExpression",
-}, smithy.ShapeTypeStructure, 3)
-var ParameterFilterExpression_name *smithy.Schema
-
-var ParameterFilterExpression_operator *smithy.Schema
-
-var ParameterFilterExpression_value *smithy.Schema
-
-var ParameterSortExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ParameterSortExpression",
-}, smithy.ShapeTypeStructure, 2)
-var ParameterSortExpression_sortOrder *smithy.Schema
-
-var ParameterSortExpression_name *smithy.Schema
-
-var ParameterSpace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ParameterSpace",
-}, smithy.ShapeTypeStructure, 2)
-var ParameterSpace_parameters *smithy.Schema
-
-var ParameterSpace_combination *smithy.Schema
-
-var _ParameterString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ParameterString",
-}, smithy.ShapeTypeString, 0)
-
-var _ParameterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ParameterValue",
-}, smithy.ShapeTypeString, 0)
-
-var PathFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "PathFormat",
-}, smithy.ShapeTypeEnum, 2)
-var PathFormat_WINDOWS *smithy.Schema
-
-var PathFormat_POSIX *smithy.Schema
-
-var PathMappingRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "PathMappingRule",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var PathMappingRule_sourcePathFormat *smithy.Schema
-
-var PathMappingRule_sourcePath *smithy.Schema
-
-var PathMappingRule_destinationPath *smithy.Schema
-
-var _PathMappingRules = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "PathMappingRules",
-}, smithy.ShapeTypeList, 1)
-var _PathMappingRules_member *smithy.Schema
-
-var _PathString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "PathString",
-}, smithy.ShapeTypeString, 0)
-
-var Period = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "Period",
-}, smithy.ShapeTypeEnum, 4)
-var Period_HOURLY *smithy.Schema
-
-var Period_DAILY *smithy.Schema
-
-var Period_WEEKLY *smithy.Schema
-
-var Period_MONTHLY *smithy.Schema
-
-var PersistentVolumeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "PersistentVolumeConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var PersistentVolumeConfiguration_sizeGiB *smithy.Schema
-
-var PersistentVolumeConfiguration_iops *smithy.Schema
-
-var PersistentVolumeConfiguration_throughputMiB *smithy.Schema
-
-var PersistentVolumeConfiguration_mountPath *smithy.Schema
-
-var PersistentVolumeConfiguration_lastUsedTtlHours *smithy.Schema
-
-var _PersistentVolumeIops = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "PersistentVolumeIops",
-}, smithy.ShapeTypeInteger, 0)
-
-var _PersistentVolumeSizeGiB = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "PersistentVolumeSizeGiB",
-}, smithy.ShapeTypeInteger, 0)
-
-var _PersistentVolumeThroughputMiB = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "PersistentVolumeThroughputMiB",
-}, smithy.ShapeTypeInteger, 0)
-
-var _PersistentVolumeTtlHours = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "PersistentVolumeTtlHours",
-}, smithy.ShapeTypeInteger, 0)
-
-var _PortNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "PortNumber",
-}, smithy.ShapeTypeInteger, 0)
-
-var PosixUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "PosixUser",
-}, smithy.ShapeTypeStructure, 2)
-var PosixUser_user *smithy.Schema
-
-var PosixUser_group *smithy.Schema
-
-var _Priority = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "Priority",
-}, smithy.ShapeTypeInteger, 0)
-
-var PriorityBalancedSchedulingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "PriorityBalancedSchedulingConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var PriorityBalancedSchedulingConfiguration_renderingTaskBuffer *smithy.Schema
-
-var PriorityFifoSchedulingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "PriorityFifoSchedulingConfiguration",
-}, smithy.ShapeTypeStructure, 0)
-
-var _ProcessExitCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ProcessExitCode",
-}, smithy.ShapeTypeInteger, 0)
-
-var QueueBlockedReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "QueueBlockedReason",
-}, smithy.ShapeTypeEnum, 2)
-var QueueBlockedReason_NO_BUDGET_CONFIGURED *smithy.Schema
-
-var QueueBlockedReason_BUDGET_THRESHOLD_REACHED *smithy.Schema
-
-var _QueueEnvironmentId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "QueueEnvironmentId",
-}, smithy.ShapeTypeString, 0)
-
-var _QueueEnvironmentSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "QueueEnvironmentSummaries",
-}, smithy.ShapeTypeList, 1)
-var _QueueEnvironmentSummaries_member *smithy.Schema
-
-var QueueEnvironmentSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "QueueEnvironmentSummary",
-}, smithy.ShapeTypeStructure, 3)
-var QueueEnvironmentSummary_queueEnvironmentId *smithy.Schema
-
-var QueueEnvironmentSummary_name *smithy.Schema
-
-var QueueEnvironmentSummary_priority *smithy.Schema
-
-var QueueFleetAssociationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "QueueFleetAssociationStatus",
-}, smithy.ShapeTypeEnum, 4)
-var QueueFleetAssociationStatus_ACTIVE *smithy.Schema
-
-var QueueFleetAssociationStatus_STOP_SCHEDULING_AND_COMPLETE_TASKS *smithy.Schema
-
-var QueueFleetAssociationStatus_STOP_SCHEDULING_AND_CANCEL_TASKS *smithy.Schema
-
-var QueueFleetAssociationStatus_STOPPED *smithy.Schema
-
-var _QueueFleetAssociationSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "QueueFleetAssociationSummaries",
-}, smithy.ShapeTypeList, 1)
-var _QueueFleetAssociationSummaries_member *smithy.Schema
-
-var QueueFleetAssociationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "QueueFleetAssociationSummary",
-}, smithy.ShapeTypeStructure, 7)
-var QueueFleetAssociationSummary_queueId *smithy.Schema
-
-var QueueFleetAssociationSummary_fleetId *smithy.Schema
-
-var QueueFleetAssociationSummary_status *smithy.Schema
-
-var QueueFleetAssociationSummary_createdAt *smithy.Schema
-
-var QueueFleetAssociationSummary_createdBy *smithy.Schema
-
-var QueueFleetAssociationSummary_updatedAt *smithy.Schema
-
-var QueueFleetAssociationSummary_updatedBy *smithy.Schema
-
-var _QueueId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "QueueId",
-}, smithy.ShapeTypeString, 0)
-
-var _QueueIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "QueueIds",
-}, smithy.ShapeTypeList, 1)
-var _QueueIds_member *smithy.Schema
-
-var QueueLimitAssociationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "QueueLimitAssociationStatus",
-}, smithy.ShapeTypeEnum, 4)
-var QueueLimitAssociationStatus_ACTIVE *smithy.Schema
-
-var QueueLimitAssociationStatus_STOP_LIMIT_USAGE_AND_COMPLETE_TASKS *smithy.Schema
-
-var QueueLimitAssociationStatus_STOP_LIMIT_USAGE_AND_CANCEL_TASKS *smithy.Schema
-
-var QueueLimitAssociationStatus_STOPPED *smithy.Schema
-
-var _QueueLimitAssociationSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "QueueLimitAssociationSummaries",
-}, smithy.ShapeTypeList, 1)
-var _QueueLimitAssociationSummaries_member *smithy.Schema
-
-var QueueLimitAssociationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "QueueLimitAssociationSummary",
-}, smithy.ShapeTypeStructure, 7)
-var QueueLimitAssociationSummary_queueId *smithy.Schema
-
-var QueueLimitAssociationSummary_limitId *smithy.Schema
-
-var QueueLimitAssociationSummary_status *smithy.Schema
-
-var QueueLimitAssociationSummary_createdAt *smithy.Schema
-
-var QueueLimitAssociationSummary_createdBy *smithy.Schema
-
-var QueueLimitAssociationSummary_updatedAt *smithy.Schema
-
-var QueueLimitAssociationSummary_updatedBy *smithy.Schema
-
-var QueueMember = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "QueueMember",
-}, smithy.ShapeTypeStructure, 6)
-var QueueMember_farmId *smithy.Schema
-
-var QueueMember_queueId *smithy.Schema
-
-var QueueMember_principalId *smithy.Schema
-
-var QueueMember_principalType *smithy.Schema
-
-var QueueMember_identityStoreId *smithy.Schema
-
-var QueueMember_membershipLevel *smithy.Schema
-
-var _QueueMemberList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "QueueMemberList",
-}, smithy.ShapeTypeList, 1)
-var _QueueMemberList_member *smithy.Schema
-
-var QueueStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "QueueStatus",
-}, smithy.ShapeTypeEnum, 3)
-var QueueStatus_IDLE *smithy.Schema
-
-var QueueStatus_SCHEDULING *smithy.Schema
-
-var QueueStatus_SCHEDULING_BLOCKED *smithy.Schema
-
-var _QueueSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "QueueSummaries",
-}, smithy.ShapeTypeList, 1)
-var _QueueSummaries_member *smithy.Schema
-
-var QueueSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "QueueSummary",
-}, smithy.ShapeTypeStructure, 10)
-var QueueSummary_farmId *smithy.Schema
-
-var QueueSummary_queueId *smithy.Schema
-
-var QueueSummary_displayName *smithy.Schema
-
-var QueueSummary_status *smithy.Schema
-
-var QueueSummary_defaultBudgetAction *smithy.Schema
-
-var QueueSummary_blockedReason *smithy.Schema
-
-var QueueSummary_createdAt *smithy.Schema
-
-var QueueSummary_createdBy *smithy.Schema
-
-var QueueSummary_updatedAt *smithy.Schema
-
-var QueueSummary_updatedBy *smithy.Schema
-
-var RangeConstraint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "RangeConstraint",
-}, smithy.ShapeTypeEnum, 2)
-var RangeConstraint_CONTIGUOUS *smithy.Schema
-
-var RangeConstraint_NONCONTIGUOUS *smithy.Schema
-
-var _Region = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "Region",
-}, smithy.ShapeTypeString, 0)
-
-var _RequiredFileSystemLocationNames = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "RequiredFileSystemLocationNames",
-}, smithy.ShapeTypeList, 1)
-var _RequiredFileSystemLocationNames_member *smithy.Schema
-
-var _ResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ResourceName",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var ResourceNotFoundException_resourceId *smithy.Schema
-
-var ResourceNotFoundException_resourceType *smithy.Schema
-
-var ResourceNotFoundException_context *smithy.Schema
-
-var ResponseBudgetAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ResponseBudgetAction",
-}, smithy.ShapeTypeStructure, 3)
-var ResponseBudgetAction_type *smithy.Schema
-
-var ResponseBudgetAction_thresholdPercentage *smithy.Schema
-
-var ResponseBudgetAction_description *smithy.Schema
-
-var _ResponseBudgetActionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ResponseBudgetActionList",
-}, smithy.ShapeTypeList, 1)
-var _ResponseBudgetActionList_member *smithy.Schema
-
-var RunAs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "RunAs",
-}, smithy.ShapeTypeEnum, 2)
-var RunAs_QUEUE_CONFIGURED_USER *smithy.Schema
-
-var RunAs_WORKER_AGENT_USER *smithy.Schema
-
-var _S3BucketName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "S3BucketName",
-}, smithy.ShapeTypeString, 0)
-
-var _S3Key = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "S3Key",
-}, smithy.ShapeTypeString, 0)
-
-var S3Location = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "S3Location",
-}, smithy.ShapeTypeStructure, 2)
-var S3Location_bucketName *smithy.Schema
-
-var S3Location_key *smithy.Schema
-
-var _S3Prefix = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "S3Prefix",
-}, smithy.ShapeTypeString, 0)
-
-var SchedulingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SchedulingConfiguration",
-}, smithy.ShapeTypeUnion, 3)
-var SchedulingConfiguration_priorityFifo *smithy.Schema
-
-var SchedulingConfiguration_priorityBalanced *smithy.Schema
-
-var SchedulingConfiguration_weightedBalanced *smithy.Schema
-
-var _SchedulingErrorWeight = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SchedulingErrorWeight",
-}, smithy.ShapeTypeDouble, 0)
-
-var SchedulingMaxPriorityOverride = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SchedulingMaxPriorityOverride",
-}, smithy.ShapeTypeUnion, 1)
-var SchedulingMaxPriorityOverride_alwaysScheduleFirst *smithy.Schema
-
-var SchedulingMaxPriorityOverrideAlwaysScheduleFirst = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SchedulingMaxPriorityOverrideAlwaysScheduleFirst",
-}, smithy.ShapeTypeStructure, 0)
-
-var SchedulingMinPriorityOverride = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SchedulingMinPriorityOverride",
-}, smithy.ShapeTypeUnion, 1)
-var SchedulingMinPriorityOverride_alwaysScheduleLast *smithy.Schema
-
-var SchedulingMinPriorityOverrideAlwaysScheduleLast = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SchedulingMinPriorityOverrideAlwaysScheduleLast",
-}, smithy.ShapeTypeStructure, 0)
-
-var _SchedulingPriorityWeight = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SchedulingPriorityWeight",
-}, smithy.ShapeTypeDouble, 0)
-
-var _SchedulingRenderingTaskBuffer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SchedulingRenderingTaskBuffer",
-}, smithy.ShapeTypeInteger, 0)
-
-var _SchedulingRenderingTaskWeight = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SchedulingRenderingTaskWeight",
-}, smithy.ShapeTypeDouble, 0)
-
-var _SchedulingSubmissionTimeWeight = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SchedulingSubmissionTimeWeight",
-}, smithy.ShapeTypeDouble, 0)
-
-var SearchFilterExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SearchFilterExpression",
-}, smithy.ShapeTypeUnion, 6)
-var SearchFilterExpression_dateTimeFilter *smithy.Schema
-
-var SearchFilterExpression_parameterFilter *smithy.Schema
-
-var SearchFilterExpression_searchTermFilter *smithy.Schema
-
-var SearchFilterExpression_stringFilter *smithy.Schema
-
-var SearchFilterExpression_stringListFilter *smithy.Schema
-
-var SearchFilterExpression_groupFilter *smithy.Schema
-
-var _SearchFilterExpressions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SearchFilterExpressions",
-}, smithy.ShapeTypeList, 1)
-var _SearchFilterExpressions_member *smithy.Schema
-
-var SearchGroupedFilterExpressions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SearchGroupedFilterExpressions",
-}, smithy.ShapeTypeStructure, 2)
-var SearchGroupedFilterExpressions_filters *smithy.Schema
-
-var SearchGroupedFilterExpressions_operator *smithy.Schema
-
-var SearchSortExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SearchSortExpression",
-}, smithy.ShapeTypeUnion, 3)
-var SearchSortExpression_userJobsFirst *smithy.Schema
-
-var SearchSortExpression_fieldSort *smithy.Schema
-
-var SearchSortExpression_parameterSort *smithy.Schema
-
-var _SearchSortExpressions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SearchSortExpressions",
-}, smithy.ShapeTypeList, 1)
-var _SearchSortExpressions_member *smithy.Schema
-
-var _SearchTerm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SearchTerm",
-}, smithy.ShapeTypeString, 0)
-
-var SearchTermFilterExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SearchTermFilterExpression",
-}, smithy.ShapeTypeStructure, 2)
-var SearchTermFilterExpression_searchTerm *smithy.Schema
-
-var SearchTermFilterExpression_matchType *smithy.Schema
-
-var SearchTermMatchingType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SearchTermMatchingType",
-}, smithy.ShapeTypeEnum, 2)
-var SearchTermMatchingType_FUZZY_MATCH *smithy.Schema
-
-var SearchTermMatchingType_CONTAINS *smithy.Schema
-
-var _SecretAccessKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SecretAccessKey",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _SecurityGroupId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SecurityGroupId",
-}, smithy.ShapeTypeString, 0)
-
-var _SecurityGroupIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SecurityGroupIdList",
-}, smithy.ShapeTypeList, 1)
-var _SecurityGroupIdList_member *smithy.Schema
-
-var ServiceManagedEc2AutoScalingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ServiceManagedEc2AutoScalingConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var ServiceManagedEc2AutoScalingConfiguration_standbyWorkerCount *smithy.Schema
-
-var ServiceManagedEc2AutoScalingConfiguration_workerIdleDurationSeconds *smithy.Schema
-
-var ServiceManagedEc2AutoScalingConfiguration_scaleOutWorkersPerMinute *smithy.Schema
-
-var ServiceManagedEc2FleetConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ServiceManagedEc2FleetConfiguration",
-}, smithy.ShapeTypeStructure, 6)
-var ServiceManagedEc2FleetConfiguration_instanceCapabilities *smithy.Schema
-
-var ServiceManagedEc2FleetConfiguration_instanceMarketOptions *smithy.Schema
-
-var ServiceManagedEc2FleetConfiguration_vpcConfiguration *smithy.Schema
-
-var ServiceManagedEc2FleetConfiguration_storageProfileId *smithy.Schema
-
-var ServiceManagedEc2FleetConfiguration_persistentVolumeConfiguration *smithy.Schema
-
-var ServiceManagedEc2FleetConfiguration_autoScalingConfiguration *smithy.Schema
-
-var ServiceManagedEc2InstanceCapabilities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ServiceManagedEc2InstanceCapabilities",
-}, smithy.ShapeTypeStructure, 10)
-var ServiceManagedEc2InstanceCapabilities_vCpuCount *smithy.Schema
-
-var ServiceManagedEc2InstanceCapabilities_memoryMiB *smithy.Schema
-
-var ServiceManagedEc2InstanceCapabilities_osFamily *smithy.Schema
-
-var ServiceManagedEc2InstanceCapabilities_cpuArchitectureType *smithy.Schema
-
-var ServiceManagedEc2InstanceCapabilities_rootEbsVolume *smithy.Schema
-
-var ServiceManagedEc2InstanceCapabilities_acceleratorCapabilities *smithy.Schema
-
-var ServiceManagedEc2InstanceCapabilities_allowedInstanceTypes *smithy.Schema
-
-var ServiceManagedEc2InstanceCapabilities_excludedInstanceTypes *smithy.Schema
-
-var ServiceManagedEc2InstanceCapabilities_customAmounts *smithy.Schema
-
-var ServiceManagedEc2InstanceCapabilities_customAttributes *smithy.Schema
-
-var ServiceManagedEc2InstanceMarketOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ServiceManagedEc2InstanceMarketOptions",
-}, smithy.ShapeTypeStructure, 1)
-var ServiceManagedEc2InstanceMarketOptions_type *smithy.Schema
-
-var _ServiceManagedEc2WorkerIdleDurationSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ServiceManagedEc2WorkerIdleDurationSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var ServiceManagedFleetOperatingSystemFamily = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ServiceManagedFleetOperatingSystemFamily",
-}, smithy.ShapeTypeEnum, 2)
-var ServiceManagedFleetOperatingSystemFamily_WINDOWS *smithy.Schema
-
-var ServiceManagedFleetOperatingSystemFamily_LINUX *smithy.Schema
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 7, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_message *smithy.Schema
-
-var ServiceQuotaExceededException_reason *smithy.Schema
-
-var ServiceQuotaExceededException_resourceType *smithy.Schema
-
-var ServiceQuotaExceededException_serviceCode *smithy.Schema
-
-var ServiceQuotaExceededException_quotaCode *smithy.Schema
-
-var ServiceQuotaExceededException_resourceId *smithy.Schema
-
-var ServiceQuotaExceededException_context *smithy.Schema
-
-var ServiceQuotaExceededExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ServiceQuotaExceededExceptionReason",
-}, smithy.ShapeTypeEnum, 3)
-var ServiceQuotaExceededExceptionReason_SERVICE_QUOTA_EXCEEDED_EXCEPTION *smithy.Schema
-
-var ServiceQuotaExceededExceptionReason_KMS_KEY_LIMIT_EXCEEDED *smithy.Schema
-
-var ServiceQuotaExceededExceptionReason_DEPENDENCY_LIMIT_EXCEEDED *smithy.Schema
-
-var SessionActionDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SessionActionDefinition",
-}, smithy.ShapeTypeUnion, 4)
-var SessionActionDefinition_envEnter *smithy.Schema
-
-var SessionActionDefinition_envExit *smithy.Schema
-
-var SessionActionDefinition_taskRun *smithy.Schema
-
-var SessionActionDefinition_syncInputJobAttachments *smithy.Schema
-
-var SessionActionDefinitionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SessionActionDefinitionSummary",
-}, smithy.ShapeTypeUnion, 4)
-var SessionActionDefinitionSummary_envEnter *smithy.Schema
-
-var SessionActionDefinitionSummary_envExit *smithy.Schema
-
-var SessionActionDefinitionSummary_taskRun *smithy.Schema
-
-var SessionActionDefinitionSummary_syncInputJobAttachments *smithy.Schema
-
-var _SessionActionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SessionActionId",
-}, smithy.ShapeTypeString, 0)
-
-var _SessionActionIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SessionActionIdList",
-}, smithy.ShapeTypeList, 1)
-var _SessionActionIdList_member *smithy.Schema
-
-var _SessionActionProgressMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SessionActionProgressMessage",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _SessionActionProgressPercent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SessionActionProgressPercent",
-}, smithy.ShapeTypeFloat, 0)
-
-var SessionActionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SessionActionStatus",
-}, smithy.ShapeTypeEnum, 11)
-var SessionActionStatus_ASSIGNED *smithy.Schema
-
-var SessionActionStatus_RUNNING *smithy.Schema
-
-var SessionActionStatus_CANCELING *smithy.Schema
-
-var SessionActionStatus_SUCCEEDED *smithy.Schema
-
-var SessionActionStatus_FAILED *smithy.Schema
-
-var SessionActionStatus_INTERRUPTED *smithy.Schema
-
-var SessionActionStatus_CANCELED *smithy.Schema
-
-var SessionActionStatus_NEVER_ATTEMPTED *smithy.Schema
-
-var SessionActionStatus_SCHEDULED *smithy.Schema
-
-var SessionActionStatus_RECLAIMING *smithy.Schema
-
-var SessionActionStatus_RECLAIMED *smithy.Schema
-
-var _SessionActionSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SessionActionSummaries",
-}, smithy.ShapeTypeList, 1)
-var _SessionActionSummaries_member *smithy.Schema
-
-var SessionActionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SessionActionSummary",
-}, smithy.ShapeTypeStructure, 8)
-var SessionActionSummary_sessionActionId *smithy.Schema
-
-var SessionActionSummary_status *smithy.Schema
-
-var SessionActionSummary_startedAt *smithy.Schema
-
-var SessionActionSummary_endedAt *smithy.Schema
-
-var SessionActionSummary_workerUpdatedAt *smithy.Schema
-
-var SessionActionSummary_progressPercent *smithy.Schema
-
-var SessionActionSummary_manifests *smithy.Schema
-
-var SessionActionSummary_definition *smithy.Schema
-
-var _SessionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SessionId",
-}, smithy.ShapeTypeString, 0)
-
-var SessionLifecycleStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SessionLifecycleStatus",
-}, smithy.ShapeTypeEnum, 5)
-var SessionLifecycleStatus_STARTED *smithy.Schema
-
-var SessionLifecycleStatus_UPDATE_IN_PROGRESS *smithy.Schema
-
-var SessionLifecycleStatus_UPDATE_SUCCEEDED *smithy.Schema
-
-var SessionLifecycleStatus_UPDATE_FAILED *smithy.Schema
-
-var SessionLifecycleStatus_ENDED *smithy.Schema
-
-var SessionLifecycleTargetStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SessionLifecycleTargetStatus",
-}, smithy.ShapeTypeEnum, 1)
-var SessionLifecycleTargetStatus_ENDED *smithy.Schema
-
-var SessionsStatisticsAggregationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SessionsStatisticsAggregationStatus",
-}, smithy.ShapeTypeEnum, 4)
-var SessionsStatisticsAggregationStatus_IN_PROGRESS *smithy.Schema
-
-var SessionsStatisticsAggregationStatus_TIMEOUT *smithy.Schema
-
-var SessionsStatisticsAggregationStatus_FAILED *smithy.Schema
-
-var SessionsStatisticsAggregationStatus_COMPLETED *smithy.Schema
-
-var SessionsStatisticsResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SessionsStatisticsResources",
-}, smithy.ShapeTypeUnion, 2)
-var SessionsStatisticsResources_queueIds *smithy.Schema
-
-var SessionsStatisticsResources_fleetIds *smithy.Schema
-
-var _SessionSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SessionSummaries",
-}, smithy.ShapeTypeList, 1)
-var _SessionSummaries_member *smithy.Schema
-
-var SessionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SessionSummary",
-}, smithy.ShapeTypeStructure, 9)
-var SessionSummary_sessionId *smithy.Schema
-
-var SessionSummary_fleetId *smithy.Schema
-
-var SessionSummary_workerId *smithy.Schema
-
-var SessionSummary_startedAt *smithy.Schema
-
-var SessionSummary_lifecycleStatus *smithy.Schema
-
-var SessionSummary_endedAt *smithy.Schema
-
-var SessionSummary_targetLifecycleStatus *smithy.Schema
-
-var SessionSummary_updatedAt *smithy.Schema
-
-var SessionSummary_updatedBy *smithy.Schema
-
-var _SessionToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SessionToken",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _SettingKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SettingKey",
-}, smithy.ShapeTypeString, 0)
-
-var _SettingsMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SettingsMap",
-}, smithy.ShapeTypeMap, 2)
-var _SettingsMap_key *smithy.Schema
-
-var _SettingsMap_value *smithy.Schema
-
-var _SettingValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SettingValue",
-}, smithy.ShapeTypeString, 0)
-
-var SortOrder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SortOrder",
-}, smithy.ShapeTypeEnum, 2)
-var SortOrder_ASCENDING *smithy.Schema
-
-var SortOrder_DESCENDING *smithy.Schema
-
-var _StartedAt = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StartedAt",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var _StartsAt = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StartsAt",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var Statistics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "Statistics",
-}, smithy.ShapeTypeStructure, 13)
-var Statistics_queueId *smithy.Schema
-
-var Statistics_fleetId *smithy.Schema
-
-var Statistics_jobId *smithy.Schema
-
-var Statistics_jobName *smithy.Schema
-
-var Statistics_userId *smithy.Schema
-
-var Statistics_usageType *smithy.Schema
-
-var Statistics_licenseProduct *smithy.Schema
-
-var Statistics_instanceType *smithy.Schema
-
-var Statistics_count *smithy.Schema
-
-var Statistics_costInUsd *smithy.Schema
-
-var Statistics_runtimeInSeconds *smithy.Schema
-
-var Statistics_aggregationStartTime *smithy.Schema
-
-var Statistics_aggregationEndTime *smithy.Schema
-
-var _StatisticsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StatisticsList",
-}, smithy.ShapeTypeList, 1)
-var _StatisticsList_member *smithy.Schema
-
-var Stats = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "Stats",
-}, smithy.ShapeTypeStructure, 4)
-var Stats_min *smithy.Schema
-
-var Stats_max *smithy.Schema
-
-var Stats_avg *smithy.Schema
-
-var Stats_sum *smithy.Schema
-
-var _StatusMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StatusMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _StepAmountCapabilities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StepAmountCapabilities",
-}, smithy.ShapeTypeList, 1)
-var _StepAmountCapabilities_member *smithy.Schema
-
-var StepAmountCapability = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StepAmountCapability",
-}, smithy.ShapeTypeStructure, 4)
-var StepAmountCapability_name *smithy.Schema
-
-var StepAmountCapability_min *smithy.Schema
-
-var StepAmountCapability_max *smithy.Schema
-
-var StepAmountCapability_value *smithy.Schema
-
-var _StepAttributeCapabilities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StepAttributeCapabilities",
-}, smithy.ShapeTypeList, 1)
-var _StepAttributeCapabilities_member *smithy.Schema
-
-var StepAttributeCapability = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StepAttributeCapability",
-}, smithy.ShapeTypeStructure, 3)
-var StepAttributeCapability_name *smithy.Schema
-
-var StepAttributeCapability_anyOf *smithy.Schema
-
-var StepAttributeCapability_allOf *smithy.Schema
-
-var StepConsumer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StepConsumer",
-}, smithy.ShapeTypeStructure, 2)
-var StepConsumer_stepId *smithy.Schema
-
-var StepConsumer_status *smithy.Schema
-
-var _StepConsumers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StepConsumers",
-}, smithy.ShapeTypeList, 1)
-var _StepConsumers_member *smithy.Schema
-
-var _StepDependencies = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StepDependencies",
-}, smithy.ShapeTypeList, 1)
-var _StepDependencies_member *smithy.Schema
-
-var StepDependency = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StepDependency",
-}, smithy.ShapeTypeStructure, 2)
-var StepDependency_stepId *smithy.Schema
-
-var StepDependency_status *smithy.Schema
-
-var _StepDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StepDescription",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var StepDetailsEntity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StepDetailsEntity",
-}, smithy.ShapeTypeStructure, 5)
-var StepDetailsEntity_jobId *smithy.Schema
-
-var StepDetailsEntity_stepId *smithy.Schema
-
-var StepDetailsEntity_schemaVersion *smithy.Schema
-
-var StepDetailsEntity_template *smithy.Schema
-
-var StepDetailsEntity_dependencies *smithy.Schema
-
-var StepDetailsError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StepDetailsError",
-}, smithy.ShapeTypeStructure, 4)
-var StepDetailsError_jobId *smithy.Schema
-
-var StepDetailsError_stepId *smithy.Schema
-
-var StepDetailsError_code *smithy.Schema
-
-var StepDetailsError_message *smithy.Schema
-
-var StepDetailsIdentifiers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StepDetailsIdentifiers",
-}, smithy.ShapeTypeStructure, 2)
-var StepDetailsIdentifiers_jobId *smithy.Schema
-
-var StepDetailsIdentifiers_stepId *smithy.Schema
-
-var _StepId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StepId",
-}, smithy.ShapeTypeString, 0)
-
-var StepLifecycleStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StepLifecycleStatus",
-}, smithy.ShapeTypeEnum, 4)
-var StepLifecycleStatus_CREATE_COMPLETE *smithy.Schema
-
-var StepLifecycleStatus_UPDATE_IN_PROGRESS *smithy.Schema
-
-var StepLifecycleStatus_UPDATE_FAILED *smithy.Schema
-
-var StepLifecycleStatus_UPDATE_SUCCEEDED *smithy.Schema
-
-var _StepName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StepName",
-}, smithy.ShapeTypeString, 0)
-
-var StepParameter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StepParameter",
-}, smithy.ShapeTypeStructure, 3)
-var StepParameter_name *smithy.Schema
-
-var StepParameter_type *smithy.Schema
-
-var StepParameter_chunks *smithy.Schema
-
-var StepParameterChunks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StepParameterChunks",
-}, smithy.ShapeTypeStructure, 3)
-var StepParameterChunks_defaultTaskCount *smithy.Schema
-
-var StepParameterChunks_targetRuntimeSeconds *smithy.Schema
-
-var StepParameterChunks_rangeConstraint *smithy.Schema
-
-var _StepParameterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StepParameterList",
-}, smithy.ShapeTypeList, 1)
-var _StepParameterList_member *smithy.Schema
-
-var _StepParameterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StepParameterName",
-}, smithy.ShapeTypeString, 0)
-
-var StepParameterType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StepParameterType",
-}, smithy.ShapeTypeEnum, 5)
-var StepParameterType_INT *smithy.Schema
-
-var StepParameterType_FLOAT *smithy.Schema
-
-var StepParameterType_STRING *smithy.Schema
-
-var StepParameterType_PATH *smithy.Schema
-
-var StepParameterType_CHUNK_INT *smithy.Schema
-
-var StepRequiredCapabilities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StepRequiredCapabilities",
-}, smithy.ShapeTypeStructure, 2)
-var StepRequiredCapabilities_attributes *smithy.Schema
-
-var StepRequiredCapabilities_amounts *smithy.Schema
-
-var _StepSearchSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StepSearchSummaries",
-}, smithy.ShapeTypeList, 1)
-var _StepSearchSummaries_member *smithy.Schema
-
-var StepSearchSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StepSearchSummary",
-}, smithy.ShapeTypeStructure, 17)
-var StepSearchSummary_stepId *smithy.Schema
-
-var StepSearchSummary_jobId *smithy.Schema
-
-var StepSearchSummary_queueId *smithy.Schema
-
-var StepSearchSummary_name *smithy.Schema
-
-var StepSearchSummary_lifecycleStatus *smithy.Schema
-
-var StepSearchSummary_lifecycleStatusMessage *smithy.Schema
-
-var StepSearchSummary_taskRunStatus *smithy.Schema
-
-var StepSearchSummary_targetTaskRunStatus *smithy.Schema
-
-var StepSearchSummary_taskRunStatusCounts *smithy.Schema
-
-var StepSearchSummary_taskFailureRetryCount *smithy.Schema
-
-var StepSearchSummary_createdAt *smithy.Schema
-
-var StepSearchSummary_createdBy *smithy.Schema
-
-var StepSearchSummary_startedAt *smithy.Schema
-
-var StepSearchSummary_endedAt *smithy.Schema
-
-var StepSearchSummary_updatedAt *smithy.Schema
-
-var StepSearchSummary_updatedBy *smithy.Schema
-
-var StepSearchSummary_parameterSpace *smithy.Schema
-
-var _StepSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StepSummaries",
-}, smithy.ShapeTypeList, 1)
-var _StepSummaries_member *smithy.Schema
-
-var StepSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StepSummary",
-}, smithy.ShapeTypeStructure, 15)
-var StepSummary_stepId *smithy.Schema
-
-var StepSummary_name *smithy.Schema
-
-var StepSummary_lifecycleStatus *smithy.Schema
-
-var StepSummary_lifecycleStatusMessage *smithy.Schema
-
-var StepSummary_taskRunStatus *smithy.Schema
-
-var StepSummary_taskRunStatusCounts *smithy.Schema
-
-var StepSummary_taskFailureRetryCount *smithy.Schema
-
-var StepSummary_targetTaskRunStatus *smithy.Schema
-
-var StepSummary_createdAt *smithy.Schema
-
-var StepSummary_createdBy *smithy.Schema
-
-var StepSummary_updatedAt *smithy.Schema
-
-var StepSummary_updatedBy *smithy.Schema
-
-var StepSummary_startedAt *smithy.Schema
-
-var StepSummary_endedAt *smithy.Schema
-
-var StepSummary_dependencyCounts *smithy.Schema
-
-var StepTargetTaskRunStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StepTargetTaskRunStatus",
-}, smithy.ShapeTypeEnum, 6)
-var StepTargetTaskRunStatus_READY *smithy.Schema
-
-var StepTargetTaskRunStatus_FAILED *smithy.Schema
-
-var StepTargetTaskRunStatus_SUCCEEDED *smithy.Schema
-
-var StepTargetTaskRunStatus_CANCELED *smithy.Schema
-
-var StepTargetTaskRunStatus_SUSPENDED *smithy.Schema
-
-var StepTargetTaskRunStatus_PENDING *smithy.Schema
-
-var _StorageProfileId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StorageProfileId",
-}, smithy.ShapeTypeString, 0)
-
-var StorageProfileOperatingSystemFamily = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StorageProfileOperatingSystemFamily",
-}, smithy.ShapeTypeEnum, 3)
-var StorageProfileOperatingSystemFamily_WINDOWS *smithy.Schema
-
-var StorageProfileOperatingSystemFamily_LINUX *smithy.Schema
-
-var StorageProfileOperatingSystemFamily_MACOS *smithy.Schema
-
-var _StorageProfileSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StorageProfileSummaries",
-}, smithy.ShapeTypeList, 1)
-var _StorageProfileSummaries_member *smithy.Schema
-
-var StorageProfileSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StorageProfileSummary",
-}, smithy.ShapeTypeStructure, 3)
-var StorageProfileSummary_storageProfileId *smithy.Schema
-
-var StorageProfileSummary_displayName *smithy.Schema
-
-var StorageProfileSummary_osFamily *smithy.Schema
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var _StringFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StringFilter",
-}, smithy.ShapeTypeString, 0)
-
-var StringFilterExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StringFilterExpression",
-}, smithy.ShapeTypeStructure, 3)
-var StringFilterExpression_name *smithy.Schema
-
-var StringFilterExpression_operator *smithy.Schema
-
-var StringFilterExpression_value *smithy.Schema
-
-var _StringFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StringFilterList",
-}, smithy.ShapeTypeList, 1)
-var _StringFilterList_member *smithy.Schema
-
-var _StringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StringList",
-}, smithy.ShapeTypeList, 1)
-var _StringList_member *smithy.Schema
-
-var StringListFilterExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StringListFilterExpression",
-}, smithy.ShapeTypeStructure, 3)
-var StringListFilterExpression_name *smithy.Schema
-
-var StringListFilterExpression_operator *smithy.Schema
-
-var StringListFilterExpression_values *smithy.Schema
-
-var _Subdomain = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "Subdomain",
-}, smithy.ShapeTypeString, 0)
-
-var _SubnetId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SubnetId",
-}, smithy.ShapeTypeString, 0)
-
-var _SubnetIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SubnetIdList",
-}, smithy.ShapeTypeList, 1)
-var _SubnetIdList_member *smithy.Schema
-
-var SyncInputJobAttachmentsSessionActionDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SyncInputJobAttachmentsSessionActionDefinition",
-}, smithy.ShapeTypeStructure, 1)
-var SyncInputJobAttachmentsSessionActionDefinition_stepId *smithy.Schema
-
-var SyncInputJobAttachmentsSessionActionDefinitionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SyncInputJobAttachmentsSessionActionDefinitionSummary",
-}, smithy.ShapeTypeStructure, 1)
-var SyncInputJobAttachmentsSessionActionDefinitionSummary_stepId *smithy.Schema
-
-var TagPropagationMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "TagPropagationMode",
-}, smithy.ShapeTypeEnum, 2)
-var TagPropagationMode_NO_PROPAGATION *smithy.Schema
-
-var TagPropagationMode_PROPAGATE_TAGS_TO_WORKERS_AT_LAUNCH *smithy.Schema
-
-var _Tags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "Tags",
-}, smithy.ShapeTypeMap, 2)
-var _Tags_key *smithy.Schema
-
-var _Tags_value *smithy.Schema
-
-var _TargetRuntimeSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "TargetRuntimeSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var _TaskFailureRetryCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "TaskFailureRetryCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var _TaskId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "TaskId",
-}, smithy.ShapeTypeString, 0)
-
-var _TaskParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "TaskParameters",
-}, smithy.ShapeTypeMap, 2, &smithytraits.Sensitive{})
-var _TaskParameters_key *smithy.Schema
-
-var _TaskParameters_value *smithy.Schema
-
-var TaskParameterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "TaskParameterValue",
-}, smithy.ShapeTypeUnion, 5, &smithytraits.Sensitive{})
-var TaskParameterValue_int *smithy.Schema
-
-var TaskParameterValue_float *smithy.Schema
-
-var TaskParameterValue_string *smithy.Schema
-
-var TaskParameterValue_path *smithy.Schema
-
-var TaskParameterValue_chunkInt *smithy.Schema
-
-var _TaskRetryCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "TaskRetryCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var _TaskRunManifestPropertiesListRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "TaskRunManifestPropertiesListRequest",
-}, smithy.ShapeTypeList, 1)
-var _TaskRunManifestPropertiesListRequest_member *smithy.Schema
-
-var _TaskRunManifestPropertiesListResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "TaskRunManifestPropertiesListResponse",
-}, smithy.ShapeTypeList, 1)
-var _TaskRunManifestPropertiesListResponse_member *smithy.Schema
-
-var TaskRunManifestPropertiesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "TaskRunManifestPropertiesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TaskRunManifestPropertiesRequest_outputManifestPath *smithy.Schema
-
-var TaskRunManifestPropertiesRequest_outputManifestHash *smithy.Schema
-
-var TaskRunManifestPropertiesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "TaskRunManifestPropertiesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var TaskRunManifestPropertiesResponse_outputManifestPath *smithy.Schema
-
-var TaskRunManifestPropertiesResponse_outputManifestHash *smithy.Schema
-
-var TaskRunSessionActionDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "TaskRunSessionActionDefinition",
-}, smithy.ShapeTypeStructure, 3)
-var TaskRunSessionActionDefinition_taskId *smithy.Schema
-
-var TaskRunSessionActionDefinition_stepId *smithy.Schema
-
-var TaskRunSessionActionDefinition_parameters *smithy.Schema
-
-var TaskRunSessionActionDefinitionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "TaskRunSessionActionDefinitionSummary",
-}, smithy.ShapeTypeStructure, 3)
-var TaskRunSessionActionDefinitionSummary_taskId *smithy.Schema
-
-var TaskRunSessionActionDefinitionSummary_stepId *smithy.Schema
-
-var TaskRunSessionActionDefinitionSummary_parameters *smithy.Schema
-
-var TaskRunStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "TaskRunStatus",
-}, smithy.ShapeTypeEnum, 12)
-var TaskRunStatus_PENDING *smithy.Schema
-
-var TaskRunStatus_READY *smithy.Schema
-
-var TaskRunStatus_ASSIGNED *smithy.Schema
-
-var TaskRunStatus_STARTING *smithy.Schema
-
-var TaskRunStatus_SCHEDULED *smithy.Schema
-
-var TaskRunStatus_INTERRUPTING *smithy.Schema
-
-var TaskRunStatus_RUNNING *smithy.Schema
-
-var TaskRunStatus_SUSPENDED *smithy.Schema
-
-var TaskRunStatus_CANCELED *smithy.Schema
-
-var TaskRunStatus_FAILED *smithy.Schema
-
-var TaskRunStatus_SUCCEEDED *smithy.Schema
-
-var TaskRunStatus_NOT_COMPATIBLE *smithy.Schema
-
-var _TaskRunStatusCounts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "TaskRunStatusCounts",
-}, smithy.ShapeTypeMap, 2)
-var _TaskRunStatusCounts_key *smithy.Schema
-
-var _TaskRunStatusCounts_value *smithy.Schema
-
-var _TaskSearchSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "TaskSearchSummaries",
-}, smithy.ShapeTypeList, 1)
-var _TaskSearchSummaries_member *smithy.Schema
-
-var TaskSearchSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "TaskSearchSummary",
-}, smithy.ShapeTypeStructure, 13)
-var TaskSearchSummary_taskId *smithy.Schema
-
-var TaskSearchSummary_stepId *smithy.Schema
-
-var TaskSearchSummary_jobId *smithy.Schema
-
-var TaskSearchSummary_queueId *smithy.Schema
-
-var TaskSearchSummary_runStatus *smithy.Schema
-
-var TaskSearchSummary_targetRunStatus *smithy.Schema
-
-var TaskSearchSummary_parameters *smithy.Schema
-
-var TaskSearchSummary_failureRetryCount *smithy.Schema
-
-var TaskSearchSummary_startedAt *smithy.Schema
-
-var TaskSearchSummary_endedAt *smithy.Schema
-
-var TaskSearchSummary_updatedAt *smithy.Schema
-
-var TaskSearchSummary_updatedBy *smithy.Schema
-
-var TaskSearchSummary_latestSessionActionId *smithy.Schema
-
-var _TaskSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "TaskSummaries",
-}, smithy.ShapeTypeList, 1)
-var _TaskSummaries_member *smithy.Schema
-
-var TaskSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "TaskSummary",
-}, smithy.ShapeTypeStructure, 12)
-var TaskSummary_taskId *smithy.Schema
-
-var TaskSummary_createdAt *smithy.Schema
-
-var TaskSummary_createdBy *smithy.Schema
-
-var TaskSummary_runStatus *smithy.Schema
-
-var TaskSummary_targetRunStatus *smithy.Schema
-
-var TaskSummary_failureRetryCount *smithy.Schema
-
-var TaskSummary_startedAt *smithy.Schema
-
-var TaskSummary_endedAt *smithy.Schema
-
-var TaskSummary_updatedAt *smithy.Schema
-
-var TaskSummary_updatedBy *smithy.Schema
-
-var TaskSummary_latestSessionActionId *smithy.Schema
-
-var TaskSummary_parameters *smithy.Schema
-
-var TaskTargetRunStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "TaskTargetRunStatus",
-}, smithy.ShapeTypeEnum, 6)
-var TaskTargetRunStatus_READY *smithy.Schema
-
-var TaskTargetRunStatus_FAILED *smithy.Schema
-
-var TaskTargetRunStatus_SUCCEEDED *smithy.Schema
-
-var TaskTargetRunStatus_CANCELED *smithy.Schema
-
-var TaskTargetRunStatus_SUSPENDED *smithy.Schema
-
-var TaskTargetRunStatus_PENDING *smithy.Schema
-
-var _ThresholdPercentage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ThresholdPercentage",
-}, smithy.ShapeTypeFloat, 0)
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 5, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_message *smithy.Schema
-
-var ThrottlingException_serviceCode *smithy.Schema
-
-var ThrottlingException_quotaCode *smithy.Schema
-
-var ThrottlingException_retryAfterSeconds *smithy.Schema
-
-var ThrottlingException_context *smithy.Schema
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var _Timezone = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "Timezone",
-}, smithy.ShapeTypeString, 0)
-
-var _TotalResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "TotalResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _UpdatedAt = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdatedAt",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var _UpdatedBy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdatedBy",
-}, smithy.ShapeTypeString, 0)
-
-var UpdatedSessionActionInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdatedSessionActionInfo",
-}, smithy.ShapeTypeStructure, 8)
-var UpdatedSessionActionInfo_completedStatus *smithy.Schema
-
-var UpdatedSessionActionInfo_processExitCode *smithy.Schema
-
-var UpdatedSessionActionInfo_progressMessage *smithy.Schema
-
-var UpdatedSessionActionInfo_startedAt *smithy.Schema
-
-var UpdatedSessionActionInfo_endedAt *smithy.Schema
-
-var UpdatedSessionActionInfo_updatedAt *smithy.Schema
-
-var UpdatedSessionActionInfo_progressPercent *smithy.Schema
-
-var UpdatedSessionActionInfo_manifests *smithy.Schema
-
-var _UpdatedSessionActions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdatedSessionActions",
-}, smithy.ShapeTypeMap, 2)
-var _UpdatedSessionActions_key *smithy.Schema
-
-var _UpdatedSessionActions_value *smithy.Schema
-
-var UpdatedWorkerStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdatedWorkerStatus",
-}, smithy.ShapeTypeEnum, 3)
-var UpdatedWorkerStatus_STARTED *smithy.Schema
-
-var UpdatedWorkerStatus_STOPPING *smithy.Schema
-
-var UpdatedWorkerStatus_STOPPED *smithy.Schema
-
-var UpdateJobLifecycleStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateJobLifecycleStatus",
-}, smithy.ShapeTypeEnum, 1)
-var UpdateJobLifecycleStatus_ARCHIVED *smithy.Schema
-
-var UpdateQueueFleetAssociationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateQueueFleetAssociationStatus",
-}, smithy.ShapeTypeEnum, 3)
-var UpdateQueueFleetAssociationStatus_ACTIVE *smithy.Schema
-
-var UpdateQueueFleetAssociationStatus_STOP_SCHEDULING_AND_COMPLETE_TASKS *smithy.Schema
-
-var UpdateQueueFleetAssociationStatus_STOP_SCHEDULING_AND_CANCEL_TASKS *smithy.Schema
-
-var UpdateQueueLimitAssociationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateQueueLimitAssociationStatus",
-}, smithy.ShapeTypeEnum, 3)
-var UpdateQueueLimitAssociationStatus_ACTIVE *smithy.Schema
-
-var UpdateQueueLimitAssociationStatus_STOP_LIMIT_USAGE_AND_COMPLETE_TASKS *smithy.Schema
-
-var UpdateQueueLimitAssociationStatus_STOP_LIMIT_USAGE_AND_CANCEL_TASKS *smithy.Schema
-
-var _UpdateWorkerScheduleInterval = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateWorkerScheduleInterval",
-}, smithy.ShapeTypeInteger, 0)
-
-var _Url = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "Url",
-}, smithy.ShapeTypeString, 0)
-
-var _UsageGroupBy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UsageGroupBy",
-}, smithy.ShapeTypeList, 1)
-var _UsageGroupBy_member *smithy.Schema
-
-var UsageGroupByField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UsageGroupByField",
-}, smithy.ShapeTypeEnum, 7)
-var UsageGroupByField_QUEUE_ID *smithy.Schema
-
-var UsageGroupByField_FLEET_ID *smithy.Schema
-
-var UsageGroupByField_JOB_ID *smithy.Schema
-
-var UsageGroupByField_USER_ID *smithy.Schema
-
-var UsageGroupByField_USAGE_TYPE *smithy.Schema
-
-var UsageGroupByField_INSTANCE_TYPE *smithy.Schema
-
-var UsageGroupByField_LICENSE_PRODUCT *smithy.Schema
-
-var UsageStatistic = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UsageStatistic",
-}, smithy.ShapeTypeEnum, 4)
-var UsageStatistic_SUM *smithy.Schema
-
-var UsageStatistic_MIN *smithy.Schema
-
-var UsageStatistic_MAX *smithy.Schema
-
-var UsageStatistic_AVG *smithy.Schema
-
-var _UsageStatistics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UsageStatistics",
-}, smithy.ShapeTypeList, 1)
-var _UsageStatistics_member *smithy.Schema
-
-var UsageTrackingResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UsageTrackingResource",
-}, smithy.ShapeTypeUnion, 1)
-var UsageTrackingResource_queueId *smithy.Schema
-
-var UsageType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UsageType",
-}, smithy.ShapeTypeEnum, 3)
-var UsageType_COMPUTE *smithy.Schema
-
-var UsageType_LICENSE *smithy.Schema
-
-var UsageType_PERSISTENT_VOLUME *smithy.Schema
-
-var _UserId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UserId",
-}, smithy.ShapeTypeString, 0)
-
-var UserJobsFirst = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UserJobsFirst",
-}, smithy.ShapeTypeStructure, 1)
-var UserJobsFirst_userIdentityId *smithy.Schema
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.HTTPError{Code: 400})
-var ValidationException_message *smithy.Schema
-
-var ValidationException_reason *smithy.Schema
-
-var ValidationException_fieldList *smithy.Schema
-
-var ValidationException_context *smithy.Schema
-
-var ValidationExceptionField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ValidationExceptionField",
-}, smithy.ShapeTypeStructure, 2)
-var ValidationExceptionField_name *smithy.Schema
-
-var ValidationExceptionField_message *smithy.Schema
-
-var _ValidationExceptionFieldList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ValidationExceptionFieldList",
-}, smithy.ShapeTypeList, 1)
-var _ValidationExceptionFieldList_member *smithy.Schema
-
-var ValidationExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ValidationExceptionReason",
-}, smithy.ShapeTypeEnum, 4)
-var ValidationExceptionReason_UNKNOWN_OPERATION *smithy.Schema
-
-var ValidationExceptionReason_CANNOT_PARSE *smithy.Schema
-
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED *smithy.Schema
-
-var ValidationExceptionReason_OTHER *smithy.Schema
-
-var VCpuCountRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "VCpuCountRange",
-}, smithy.ShapeTypeStructure, 2)
-var VCpuCountRange_min *smithy.Schema
-
-var VCpuCountRange_max *smithy.Schema
-
-var _VolumeId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "VolumeId",
-}, smithy.ShapeTypeString, 0)
-
-var VolumeState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "VolumeState",
-}, smithy.ShapeTypeEnum, 5)
-var VolumeState_PENDING_CREATION *smithy.Schema
-
-var VolumeState_PENDING_ATTACHMENT *smithy.Schema
-
-var VolumeState_IN_USE *smithy.Schema
-
-var VolumeState_AVAILABLE *smithy.Schema
-
-var VolumeState_PENDING_DELETION *smithy.Schema
-
-var _VolumeSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "VolumeSummaries",
-}, smithy.ShapeTypeList, 1)
-var _VolumeSummaries_member *smithy.Schema
-
-var VolumeSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "VolumeSummary",
-}, smithy.ShapeTypeStructure, 7)
-var VolumeSummary_volumeId *smithy.Schema
-
-var VolumeSummary_farmId *smithy.Schema
-
-var VolumeSummary_fleetId *smithy.Schema
-
-var VolumeSummary_state *smithy.Schema
-
-var VolumeSummary_sizeGiB *smithy.Schema
-
-var VolumeSummary_availabilityZoneId *smithy.Schema
-
-var VolumeSummary_attachedWorkerId *smithy.Schema
-
-var VpcConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "VpcConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var VpcConfiguration_resourceConfigurationArns *smithy.Schema
-
-var _VpcId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "VpcId",
-}, smithy.ShapeTypeString, 0)
-
-var _VpcResourceConfigurationArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "VpcResourceConfigurationArn",
-}, smithy.ShapeTypeString, 0)
-
-var _VpcResourceConfigurationArns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "VpcResourceConfigurationArns",
-}, smithy.ShapeTypeList, 1)
-var _VpcResourceConfigurationArns_member *smithy.Schema
-
-var WeightedBalancedSchedulingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "WeightedBalancedSchedulingConfiguration",
-}, smithy.ShapeTypeStructure, 7)
-var WeightedBalancedSchedulingConfiguration_priorityWeight *smithy.Schema
-
-var WeightedBalancedSchedulingConfiguration_errorWeight *smithy.Schema
-
-var WeightedBalancedSchedulingConfiguration_submissionTimeWeight *smithy.Schema
-
-var WeightedBalancedSchedulingConfiguration_renderingTaskWeight *smithy.Schema
-
-var WeightedBalancedSchedulingConfiguration_renderingTaskBuffer *smithy.Schema
-
-var WeightedBalancedSchedulingConfiguration_maxPriorityOverride *smithy.Schema
-
-var WeightedBalancedSchedulingConfiguration_minPriorityOverride *smithy.Schema
-
-var WindowsUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "WindowsUser",
-}, smithy.ShapeTypeStructure, 2)
-var WindowsUser_user *smithy.Schema
-
-var WindowsUser_passwordArn *smithy.Schema
-
-var WorkerAmountCapability = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "WorkerAmountCapability",
-}, smithy.ShapeTypeStructure, 2)
-var WorkerAmountCapability_name *smithy.Schema
-
-var WorkerAmountCapability_value *smithy.Schema
-
-var _WorkerAmountCapabilityList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "WorkerAmountCapabilityList",
-}, smithy.ShapeTypeList, 1)
-var _WorkerAmountCapabilityList_member *smithy.Schema
-
-var WorkerAttributeCapability = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "WorkerAttributeCapability",
-}, smithy.ShapeTypeStructure, 2)
-var WorkerAttributeCapability_name *smithy.Schema
-
-var WorkerAttributeCapability_values *smithy.Schema
-
-var _WorkerAttributeCapabilityList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "WorkerAttributeCapabilityList",
-}, smithy.ShapeTypeList, 1)
-var _WorkerAttributeCapabilityList_member *smithy.Schema
-
-var WorkerCapabilities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "WorkerCapabilities",
-}, smithy.ShapeTypeStructure, 2)
-var WorkerCapabilities_amounts *smithy.Schema
-
-var WorkerCapabilities_attributes *smithy.Schema
-
-var _WorkerId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "WorkerId",
-}, smithy.ShapeTypeString, 0)
-
-var _WorkerSearchSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "WorkerSearchSummaries",
-}, smithy.ShapeTypeList, 1)
-var _WorkerSearchSummaries_member *smithy.Schema
-
-var WorkerSearchSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "WorkerSearchSummary",
-}, smithy.ShapeTypeStructure, 8)
-var WorkerSearchSummary_fleetId *smithy.Schema
-
-var WorkerSearchSummary_workerId *smithy.Schema
-
-var WorkerSearchSummary_status *smithy.Schema
-
-var WorkerSearchSummary_hostProperties *smithy.Schema
-
-var WorkerSearchSummary_createdBy *smithy.Schema
-
-var WorkerSearchSummary_createdAt *smithy.Schema
-
-var WorkerSearchSummary_updatedBy *smithy.Schema
-
-var WorkerSearchSummary_updatedAt *smithy.Schema
-
-var WorkerSessionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "WorkerSessionSummary",
-}, smithy.ShapeTypeStructure, 7)
-var WorkerSessionSummary_sessionId *smithy.Schema
-
-var WorkerSessionSummary_queueId *smithy.Schema
-
-var WorkerSessionSummary_jobId *smithy.Schema
-
-var WorkerSessionSummary_startedAt *smithy.Schema
-
-var WorkerSessionSummary_lifecycleStatus *smithy.Schema
-
-var WorkerSessionSummary_endedAt *smithy.Schema
-
-var WorkerSessionSummary_targetLifecycleStatus *smithy.Schema
-
-var WorkerStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "WorkerStatus",
-}, smithy.ShapeTypeEnum, 8)
-var WorkerStatus_CREATED *smithy.Schema
-
-var WorkerStatus_STARTED *smithy.Schema
-
-var WorkerStatus_STOPPING *smithy.Schema
-
-var WorkerStatus_STOPPED *smithy.Schema
-
-var WorkerStatus_NOT_RESPONDING *smithy.Schema
-
-var WorkerStatus_NOT_COMPATIBLE *smithy.Schema
-
-var WorkerStatus_RUNNING *smithy.Schema
-
-var WorkerStatus_IDLE *smithy.Schema
-
-var _WorkerSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "WorkerSummaries",
-}, smithy.ShapeTypeList, 1)
-var _WorkerSummaries_member *smithy.Schema
-
-var WorkerSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "WorkerSummary",
-}, smithy.ShapeTypeStructure, 10)
-var WorkerSummary_farmId *smithy.Schema
-
-var WorkerSummary_fleetId *smithy.Schema
-
-var WorkerSummary_workerId *smithy.Schema
-
-var WorkerSummary_hostProperties *smithy.Schema
-
-var WorkerSummary_status *smithy.Schema
-
-var WorkerSummary_log *smithy.Schema
-
-var WorkerSummary_createdAt *smithy.Schema
-
-var WorkerSummary_createdBy *smithy.Schema
-
-var WorkerSummary_updatedAt *smithy.Schema
-
-var WorkerSummary_updatedBy *smithy.Schema
-
-var AssociateMemberToFarmRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssociateMemberToFarmRequest",
-}, smithy.ShapeTypeStructure, 6)
-var AssociateMemberToFarmRequest_farmId *smithy.Schema
-
-var AssociateMemberToFarmRequest_principalType *smithy.Schema
-
-var AssociateMemberToFarmRequest_identityStoreId *smithy.Schema
-
-var AssociateMemberToFarmRequest_membershipLevel *smithy.Schema
-
-var AssociateMemberToFarmRequest_principalId *smithy.Schema
-
-var AssociateMemberToFarmRequest_identityCenterRegion *smithy.Schema
-
-var AssociateMemberToFarmResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssociateMemberToFarmResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var AssociateMemberToFleetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssociateMemberToFleetRequest",
-}, smithy.ShapeTypeStructure, 7)
-var AssociateMemberToFleetRequest_farmId *smithy.Schema
-
-var AssociateMemberToFleetRequest_fleetId *smithy.Schema
-
-var AssociateMemberToFleetRequest_principalType *smithy.Schema
-
-var AssociateMemberToFleetRequest_identityStoreId *smithy.Schema
-
-var AssociateMemberToFleetRequest_membershipLevel *smithy.Schema
-
-var AssociateMemberToFleetRequest_principalId *smithy.Schema
-
-var AssociateMemberToFleetRequest_identityCenterRegion *smithy.Schema
-
-var AssociateMemberToFleetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssociateMemberToFleetResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var AssociateMemberToJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssociateMemberToJobRequest",
-}, smithy.ShapeTypeStructure, 8)
-var AssociateMemberToJobRequest_farmId *smithy.Schema
-
-var AssociateMemberToJobRequest_queueId *smithy.Schema
-
-var AssociateMemberToJobRequest_jobId *smithy.Schema
-
-var AssociateMemberToJobRequest_principalType *smithy.Schema
-
-var AssociateMemberToJobRequest_identityStoreId *smithy.Schema
-
-var AssociateMemberToJobRequest_membershipLevel *smithy.Schema
-
-var AssociateMemberToJobRequest_principalId *smithy.Schema
-
-var AssociateMemberToJobRequest_identityCenterRegion *smithy.Schema
-
-var AssociateMemberToJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssociateMemberToJobResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var AssociateMemberToQueueRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssociateMemberToQueueRequest",
-}, smithy.ShapeTypeStructure, 7)
-var AssociateMemberToQueueRequest_farmId *smithy.Schema
-
-var AssociateMemberToQueueRequest_queueId *smithy.Schema
-
-var AssociateMemberToQueueRequest_principalType *smithy.Schema
-
-var AssociateMemberToQueueRequest_identityStoreId *smithy.Schema
-
-var AssociateMemberToQueueRequest_membershipLevel *smithy.Schema
-
-var AssociateMemberToQueueRequest_principalId *smithy.Schema
-
-var AssociateMemberToQueueRequest_identityCenterRegion *smithy.Schema
-
-var AssociateMemberToQueueResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssociateMemberToQueueResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var AssumeFleetRoleForReadRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssumeFleetRoleForReadRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AssumeFleetRoleForReadRequest_farmId *smithy.Schema
-
-var AssumeFleetRoleForReadRequest_fleetId *smithy.Schema
-
-var AssumeFleetRoleForReadResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssumeFleetRoleForReadResponse",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Sensitive{})
-var AssumeFleetRoleForReadResponse_credentials *smithy.Schema
-
-var AssumeFleetRoleForWorkerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssumeFleetRoleForWorkerRequest",
-}, smithy.ShapeTypeStructure, 3)
-var AssumeFleetRoleForWorkerRequest_farmId *smithy.Schema
-
-var AssumeFleetRoleForWorkerRequest_fleetId *smithy.Schema
-
-var AssumeFleetRoleForWorkerRequest_workerId *smithy.Schema
-
-var AssumeFleetRoleForWorkerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssumeFleetRoleForWorkerResponse",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Sensitive{})
-var AssumeFleetRoleForWorkerResponse_credentials *smithy.Schema
-
-var AssumeQueueRoleForReadRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssumeQueueRoleForReadRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AssumeQueueRoleForReadRequest_farmId *smithy.Schema
-
-var AssumeQueueRoleForReadRequest_queueId *smithy.Schema
-
-var AssumeQueueRoleForReadResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssumeQueueRoleForReadResponse",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Sensitive{})
-var AssumeQueueRoleForReadResponse_credentials *smithy.Schema
-
-var AssumeQueueRoleForUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssumeQueueRoleForUserRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AssumeQueueRoleForUserRequest_farmId *smithy.Schema
-
-var AssumeQueueRoleForUserRequest_queueId *smithy.Schema
-
-var AssumeQueueRoleForUserResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssumeQueueRoleForUserResponse",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Sensitive{})
-var AssumeQueueRoleForUserResponse_credentials *smithy.Schema
-
-var AssumeQueueRoleForWorkerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssumeQueueRoleForWorkerRequest",
-}, smithy.ShapeTypeStructure, 4)
-var AssumeQueueRoleForWorkerRequest_farmId *smithy.Schema
-
-var AssumeQueueRoleForWorkerRequest_fleetId *smithy.Schema
-
-var AssumeQueueRoleForWorkerRequest_workerId *smithy.Schema
-
-var AssumeQueueRoleForWorkerRequest_queueId *smithy.Schema
-
-var AssumeQueueRoleForWorkerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "AssumeQueueRoleForWorkerResponse",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Sensitive{})
-var AssumeQueueRoleForWorkerResponse_credentials *smithy.Schema
-
-var BatchGetJobEntityRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetJobEntityRequest",
-}, smithy.ShapeTypeStructure, 4)
-var BatchGetJobEntityRequest_farmId *smithy.Schema
-
-var BatchGetJobEntityRequest_fleetId *smithy.Schema
-
-var BatchGetJobEntityRequest_workerId *smithy.Schema
-
-var BatchGetJobEntityRequest_identifiers *smithy.Schema
-
-var BatchGetJobEntityResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetJobEntityResponse",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetJobEntityResponse_entities *smithy.Schema
-
-var BatchGetJobEntityResponse_errors *smithy.Schema
-
-var BatchGetJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var BatchGetJobRequest_identifiers *smithy.Schema
-
-var BatchGetJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetJobResponse",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetJobResponse_jobs *smithy.Schema
-
-var BatchGetJobResponse_errors *smithy.Schema
-
-var BatchGetSessionActionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetSessionActionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var BatchGetSessionActionRequest_identifiers *smithy.Schema
-
-var BatchGetSessionActionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetSessionActionResponse",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetSessionActionResponse_sessionActions *smithy.Schema
-
-var BatchGetSessionActionResponse_errors *smithy.Schema
-
-var BatchGetSessionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetSessionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var BatchGetSessionRequest_identifiers *smithy.Schema
-
-var BatchGetSessionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetSessionResponse",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetSessionResponse_sessions *smithy.Schema
-
-var BatchGetSessionResponse_errors *smithy.Schema
-
-var BatchGetStepRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetStepRequest",
-}, smithy.ShapeTypeStructure, 1)
-var BatchGetStepRequest_identifiers *smithy.Schema
-
-var BatchGetStepResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetStepResponse",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetStepResponse_steps *smithy.Schema
-
-var BatchGetStepResponse_errors *smithy.Schema
-
-var BatchGetTaskRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetTaskRequest",
-}, smithy.ShapeTypeStructure, 1)
-var BatchGetTaskRequest_identifiers *smithy.Schema
-
-var BatchGetTaskResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetTaskResponse",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetTaskResponse_tasks *smithy.Schema
-
-var BatchGetTaskResponse_errors *smithy.Schema
-
-var BatchGetWorkerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetWorkerRequest",
-}, smithy.ShapeTypeStructure, 1)
-var BatchGetWorkerRequest_identifiers *smithy.Schema
-
-var BatchGetWorkerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchGetWorkerResponse",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetWorkerResponse_workers *smithy.Schema
-
-var BatchGetWorkerResponse_errors *smithy.Schema
-
-var BatchUpdateJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchUpdateJobRequest",
-}, smithy.ShapeTypeStructure, 2)
-var BatchUpdateJobRequest_clientToken *smithy.Schema
-
-var BatchUpdateJobRequest_jobs *smithy.Schema
-
-var BatchUpdateJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchUpdateJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var BatchUpdateJobResponse_errors *smithy.Schema
-
-var BatchUpdateTaskRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchUpdateTaskRequest",
-}, smithy.ShapeTypeStructure, 2)
-var BatchUpdateTaskRequest_clientToken *smithy.Schema
-
-var BatchUpdateTaskRequest_tasks *smithy.Schema
-
-var BatchUpdateTaskResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "BatchUpdateTaskResponse",
-}, smithy.ShapeTypeStructure, 1)
-var BatchUpdateTaskResponse_errors *smithy.Schema
-
-var CopyJobTemplateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CopyJobTemplateRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CopyJobTemplateRequest_farmId *smithy.Schema
-
-var CopyJobTemplateRequest_queueId *smithy.Schema
-
-var CopyJobTemplateRequest_jobId *smithy.Schema
-
-var CopyJobTemplateRequest_targetS3Location *smithy.Schema
-
-var CopyJobTemplateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CopyJobTemplateResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CopyJobTemplateResponse_templateType *smithy.Schema
-
-var CreateBudgetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateBudgetRequest",
-}, smithy.ShapeTypeStructure, 9)
-var CreateBudgetRequest_farmId *smithy.Schema
-
-var CreateBudgetRequest_displayName *smithy.Schema
-
-var CreateBudgetRequest_description *smithy.Schema
-
-var CreateBudgetRequest_clientToken *smithy.Schema
-
-var CreateBudgetRequest_usageTrackingResource *smithy.Schema
-
-var CreateBudgetRequest_approximateDollarLimit *smithy.Schema
-
-var CreateBudgetRequest_actions *smithy.Schema
-
-var CreateBudgetRequest_schedule *smithy.Schema
-
-var CreateBudgetRequest_tags *smithy.Schema
-
-var CreateBudgetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateBudgetResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateBudgetResponse_budgetId *smithy.Schema
-
-var CreateFarmRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateFarmRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateFarmRequest_clientToken *smithy.Schema
-
-var CreateFarmRequest_displayName *smithy.Schema
-
-var CreateFarmRequest_description *smithy.Schema
-
-var CreateFarmRequest_kmsKeyArn *smithy.Schema
-
-var CreateFarmRequest_costScaleFactor *smithy.Schema
-
-var CreateFarmRequest_tags *smithy.Schema
-
-var CreateFarmResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateFarmResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateFarmResponse_farmId *smithy.Schema
-
-var CreateFleetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateFleetRequest",
-}, smithy.ShapeTypeStructure, 10)
-var CreateFleetRequest_farmId *smithy.Schema
-
-var CreateFleetRequest_clientToken *smithy.Schema
-
-var CreateFleetRequest_displayName *smithy.Schema
-
-var CreateFleetRequest_description *smithy.Schema
-
-var CreateFleetRequest_roleArn *smithy.Schema
-
-var CreateFleetRequest_minWorkerCount *smithy.Schema
-
-var CreateFleetRequest_maxWorkerCount *smithy.Schema
-
-var CreateFleetRequest_configuration *smithy.Schema
-
-var CreateFleetRequest_tags *smithy.Schema
-
-var CreateFleetRequest_hostConfiguration *smithy.Schema
-
-var CreateFleetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateFleetResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateFleetResponse_fleetId *smithy.Schema
-
-var CreateJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateJobRequest",
-}, smithy.ShapeTypeStructure, 17)
-var CreateJobRequest_farmId *smithy.Schema
-
-var CreateJobRequest_queueId *smithy.Schema
-
-var CreateJobRequest_clientToken *smithy.Schema
-
-var CreateJobRequest_template *smithy.Schema
-
-var CreateJobRequest_templateType *smithy.Schema
-
-var CreateJobRequest_priority *smithy.Schema
-
-var CreateJobRequest_parameters *smithy.Schema
-
-var CreateJobRequest_attachments *smithy.Schema
-
-var CreateJobRequest_storageProfileId *smithy.Schema
-
-var CreateJobRequest_targetTaskRunStatus *smithy.Schema
-
-var CreateJobRequest_maxFailedTasksCount *smithy.Schema
-
-var CreateJobRequest_maxRetriesPerTask *smithy.Schema
-
-var CreateJobRequest_maxWorkerCount *smithy.Schema
-
-var CreateJobRequest_sourceJobId *smithy.Schema
-
-var CreateJobRequest_nameOverride *smithy.Schema
-
-var CreateJobRequest_descriptionOverride *smithy.Schema
-
-var CreateJobRequest_tags *smithy.Schema
-
-var CreateJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateJobResponse_jobId *smithy.Schema
-
-var CreateLicenseEndpointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateLicenseEndpointRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateLicenseEndpointRequest_clientToken *smithy.Schema
-
-var CreateLicenseEndpointRequest_vpcId *smithy.Schema
-
-var CreateLicenseEndpointRequest_subnetIds *smithy.Schema
-
-var CreateLicenseEndpointRequest_securityGroupIds *smithy.Schema
-
-var CreateLicenseEndpointRequest_tags *smithy.Schema
-
-var CreateLicenseEndpointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateLicenseEndpointResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateLicenseEndpointResponse_licenseEndpointId *smithy.Schema
-
-var CreateLimitRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateLimitRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateLimitRequest_farmId *smithy.Schema
-
-var CreateLimitRequest_clientToken *smithy.Schema
-
-var CreateLimitRequest_displayName *smithy.Schema
-
-var CreateLimitRequest_amountRequirementName *smithy.Schema
-
-var CreateLimitRequest_maxCount *smithy.Schema
-
-var CreateLimitRequest_description *smithy.Schema
-
-var CreateLimitResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateLimitResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateLimitResponse_limitId *smithy.Schema
-
-var CreateMonitorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateMonitorRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateMonitorRequest_clientToken *smithy.Schema
-
-var CreateMonitorRequest_displayName *smithy.Schema
-
-var CreateMonitorRequest_identityCenterInstanceArn *smithy.Schema
-
-var CreateMonitorRequest_identityCenterRegion *smithy.Schema
-
-var CreateMonitorRequest_subdomain *smithy.Schema
-
-var CreateMonitorRequest_roleArn *smithy.Schema
-
-var CreateMonitorRequest_tags *smithy.Schema
-
-var CreateMonitorResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateMonitorResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateMonitorResponse_monitorId *smithy.Schema
-
-var CreateMonitorResponse_identityCenterApplicationArn *smithy.Schema
-
-var CreateQueueEnvironmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateQueueEnvironmentRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateQueueEnvironmentRequest_farmId *smithy.Schema
-
-var CreateQueueEnvironmentRequest_queueId *smithy.Schema
-
-var CreateQueueEnvironmentRequest_clientToken *smithy.Schema
-
-var CreateQueueEnvironmentRequest_priority *smithy.Schema
-
-var CreateQueueEnvironmentRequest_templateType *smithy.Schema
-
-var CreateQueueEnvironmentRequest_template *smithy.Schema
-
-var CreateQueueEnvironmentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateQueueEnvironmentResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateQueueEnvironmentResponse_queueEnvironmentId *smithy.Schema
-
-var CreateQueueFleetAssociationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateQueueFleetAssociationRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateQueueFleetAssociationRequest_farmId *smithy.Schema
-
-var CreateQueueFleetAssociationRequest_queueId *smithy.Schema
-
-var CreateQueueFleetAssociationRequest_fleetId *smithy.Schema
-
-var CreateQueueFleetAssociationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateQueueFleetAssociationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var CreateQueueRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateQueueRequest",
-}, smithy.ShapeTypeStructure, 12)
-var CreateQueueRequest_farmId *smithy.Schema
-
-var CreateQueueRequest_clientToken *smithy.Schema
-
-var CreateQueueRequest_displayName *smithy.Schema
-
-var CreateQueueRequest_description *smithy.Schema
-
-var CreateQueueRequest_defaultBudgetAction *smithy.Schema
-
-var CreateQueueRequest_jobAttachmentSettings *smithy.Schema
-
-var CreateQueueRequest_roleArn *smithy.Schema
-
-var CreateQueueRequest_jobRunAsUser *smithy.Schema
-
-var CreateQueueRequest_requiredFileSystemLocationNames *smithy.Schema
-
-var CreateQueueRequest_allowedStorageProfileIds *smithy.Schema
-
-var CreateQueueRequest_tags *smithy.Schema
-
-var CreateQueueRequest_schedulingConfiguration *smithy.Schema
-
-var CreateQueueLimitAssociationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateQueueLimitAssociationRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateQueueLimitAssociationRequest_farmId *smithy.Schema
-
-var CreateQueueLimitAssociationRequest_queueId *smithy.Schema
-
-var CreateQueueLimitAssociationRequest_limitId *smithy.Schema
-
-var CreateQueueLimitAssociationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateQueueLimitAssociationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var CreateQueueResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateQueueResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateQueueResponse_queueId *smithy.Schema
-
-var CreateStorageProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateStorageProfileRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateStorageProfileRequest_farmId *smithy.Schema
-
-var CreateStorageProfileRequest_clientToken *smithy.Schema
-
-var CreateStorageProfileRequest_displayName *smithy.Schema
-
-var CreateStorageProfileRequest_osFamily *smithy.Schema
-
-var CreateStorageProfileRequest_fileSystemLocations *smithy.Schema
-
-var CreateStorageProfileResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateStorageProfileResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateStorageProfileResponse_storageProfileId *smithy.Schema
-
-var CreateWorkerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateWorkerRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateWorkerRequest_farmId *smithy.Schema
-
-var CreateWorkerRequest_fleetId *smithy.Schema
-
-var CreateWorkerRequest_hostProperties *smithy.Schema
-
-var CreateWorkerRequest_clientToken *smithy.Schema
-
-var CreateWorkerRequest_tags *smithy.Schema
-
-var CreateWorkerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "CreateWorkerResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateWorkerResponse_workerId *smithy.Schema
-
-var DeleteBudgetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteBudgetRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteBudgetRequest_farmId *smithy.Schema
-
-var DeleteBudgetRequest_budgetId *smithy.Schema
-
-var DeleteBudgetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteBudgetResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteFarmRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteFarmRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteFarmRequest_farmId *smithy.Schema
-
-var DeleteFarmResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteFarmResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteFleetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteFleetRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteFleetRequest_farmId *smithy.Schema
-
-var DeleteFleetRequest_fleetId *smithy.Schema
-
-var DeleteFleetRequest_clientToken *smithy.Schema
-
-var DeleteFleetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteFleetResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteLicenseEndpointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteLicenseEndpointRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteLicenseEndpointRequest_licenseEndpointId *smithy.Schema
-
-var DeleteLicenseEndpointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteLicenseEndpointResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteLimitRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteLimitRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteLimitRequest_farmId *smithy.Schema
-
-var DeleteLimitRequest_limitId *smithy.Schema
-
-var DeleteLimitResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteLimitResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteMeteredProductRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteMeteredProductRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteMeteredProductRequest_licenseEndpointId *smithy.Schema
-
-var DeleteMeteredProductRequest_productId *smithy.Schema
-
-var DeleteMeteredProductResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteMeteredProductResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteMonitorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteMonitorRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteMonitorRequest_monitorId *smithy.Schema
-
-var DeleteMonitorResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteMonitorResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteQueueEnvironmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteQueueEnvironmentRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteQueueEnvironmentRequest_farmId *smithy.Schema
-
-var DeleteQueueEnvironmentRequest_queueId *smithy.Schema
-
-var DeleteQueueEnvironmentRequest_queueEnvironmentId *smithy.Schema
-
-var DeleteQueueEnvironmentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteQueueEnvironmentResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteQueueFleetAssociationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteQueueFleetAssociationRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteQueueFleetAssociationRequest_farmId *smithy.Schema
-
-var DeleteQueueFleetAssociationRequest_queueId *smithy.Schema
-
-var DeleteQueueFleetAssociationRequest_fleetId *smithy.Schema
-
-var DeleteQueueFleetAssociationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteQueueFleetAssociationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteQueueRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteQueueRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteQueueRequest_farmId *smithy.Schema
-
-var DeleteQueueRequest_queueId *smithy.Schema
-
-var DeleteQueueLimitAssociationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteQueueLimitAssociationRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteQueueLimitAssociationRequest_farmId *smithy.Schema
-
-var DeleteQueueLimitAssociationRequest_queueId *smithy.Schema
-
-var DeleteQueueLimitAssociationRequest_limitId *smithy.Schema
-
-var DeleteQueueLimitAssociationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteQueueLimitAssociationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteQueueResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteQueueResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteStorageProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteStorageProfileRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteStorageProfileRequest_farmId *smithy.Schema
-
-var DeleteStorageProfileRequest_storageProfileId *smithy.Schema
-
-var DeleteStorageProfileResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteStorageProfileResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteVolumeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteVolumeRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteVolumeRequest_farmId *smithy.Schema
-
-var DeleteVolumeRequest_fleetId *smithy.Schema
-
-var DeleteVolumeRequest_volumeId *smithy.Schema
-
-var DeleteVolumeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteVolumeResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteWorkerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteWorkerRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteWorkerRequest_farmId *smithy.Schema
-
-var DeleteWorkerRequest_fleetId *smithy.Schema
-
-var DeleteWorkerRequest_workerId *smithy.Schema
-
-var DeleteWorkerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DeleteWorkerResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DisassociateMemberFromFarmRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DisassociateMemberFromFarmRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DisassociateMemberFromFarmRequest_farmId *smithy.Schema
-
-var DisassociateMemberFromFarmRequest_principalId *smithy.Schema
-
-var DisassociateMemberFromFarmResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DisassociateMemberFromFarmResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DisassociateMemberFromFleetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DisassociateMemberFromFleetRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DisassociateMemberFromFleetRequest_farmId *smithy.Schema
-
-var DisassociateMemberFromFleetRequest_fleetId *smithy.Schema
-
-var DisassociateMemberFromFleetRequest_principalId *smithy.Schema
-
-var DisassociateMemberFromFleetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DisassociateMemberFromFleetResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DisassociateMemberFromJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DisassociateMemberFromJobRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DisassociateMemberFromJobRequest_farmId *smithy.Schema
-
-var DisassociateMemberFromJobRequest_queueId *smithy.Schema
-
-var DisassociateMemberFromJobRequest_jobId *smithy.Schema
-
-var DisassociateMemberFromJobRequest_principalId *smithy.Schema
-
-var DisassociateMemberFromJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DisassociateMemberFromJobResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DisassociateMemberFromQueueRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DisassociateMemberFromQueueRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DisassociateMemberFromQueueRequest_farmId *smithy.Schema
-
-var DisassociateMemberFromQueueRequest_queueId *smithy.Schema
-
-var DisassociateMemberFromQueueRequest_principalId *smithy.Schema
-
-var DisassociateMemberFromQueueResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "DisassociateMemberFromQueueResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetBudgetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetBudgetRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetBudgetRequest_farmId *smithy.Schema
-
-var GetBudgetRequest_budgetId *smithy.Schema
-
-var GetBudgetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetBudgetResponse",
-}, smithy.ShapeTypeStructure, 14)
-var GetBudgetResponse_budgetId *smithy.Schema
-
-var GetBudgetResponse_usageTrackingResource *smithy.Schema
-
-var GetBudgetResponse_status *smithy.Schema
-
-var GetBudgetResponse_displayName *smithy.Schema
-
-var GetBudgetResponse_approximateDollarLimit *smithy.Schema
-
-var GetBudgetResponse_usages *smithy.Schema
-
-var GetBudgetResponse_createdBy *smithy.Schema
-
-var GetBudgetResponse_createdAt *smithy.Schema
-
-var GetBudgetResponse_updatedBy *smithy.Schema
-
-var GetBudgetResponse_updatedAt *smithy.Schema
-
-var GetBudgetResponse_description *smithy.Schema
-
-var GetBudgetResponse_actions *smithy.Schema
-
-var GetBudgetResponse_schedule *smithy.Schema
-
-var GetBudgetResponse_queueStoppedAt *smithy.Schema
-
-var GetFarmRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetFarmRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetFarmRequest_farmId *smithy.Schema
-
-var GetFarmResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetFarmResponse",
-}, smithy.ShapeTypeStructure, 9)
-var GetFarmResponse_farmId *smithy.Schema
-
-var GetFarmResponse_displayName *smithy.Schema
-
-var GetFarmResponse_kmsKeyArn *smithy.Schema
-
-var GetFarmResponse_createdAt *smithy.Schema
-
-var GetFarmResponse_createdBy *smithy.Schema
-
-var GetFarmResponse_updatedAt *smithy.Schema
-
-var GetFarmResponse_updatedBy *smithy.Schema
-
-var GetFarmResponse_description *smithy.Schema
-
-var GetFarmResponse_costScaleFactor *smithy.Schema
-
-var GetFleetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetFleetRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetFleetRequest_farmId *smithy.Schema
-
-var GetFleetRequest_fleetId *smithy.Schema
-
-var GetFleetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetFleetResponse",
-}, smithy.ShapeTypeStructure, 19)
-var GetFleetResponse_fleetId *smithy.Schema
-
-var GetFleetResponse_farmId *smithy.Schema
-
-var GetFleetResponse_displayName *smithy.Schema
-
-var GetFleetResponse_status *smithy.Schema
-
-var GetFleetResponse_statusMessage *smithy.Schema
-
-var GetFleetResponse_autoScalingStatus *smithy.Schema
-
-var GetFleetResponse_targetWorkerCount *smithy.Schema
-
-var GetFleetResponse_workerCount *smithy.Schema
-
-var GetFleetResponse_minWorkerCount *smithy.Schema
-
-var GetFleetResponse_maxWorkerCount *smithy.Schema
-
-var GetFleetResponse_configuration *smithy.Schema
-
-var GetFleetResponse_createdAt *smithy.Schema
-
-var GetFleetResponse_createdBy *smithy.Schema
-
-var GetFleetResponse_updatedAt *smithy.Schema
-
-var GetFleetResponse_updatedBy *smithy.Schema
-
-var GetFleetResponse_description *smithy.Schema
-
-var GetFleetResponse_hostConfiguration *smithy.Schema
-
-var GetFleetResponse_capabilities *smithy.Schema
-
-var GetFleetResponse_roleArn *smithy.Schema
-
-var GetJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetJobRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetJobRequest_farmId *smithy.Schema
-
-var GetJobRequest_queueId *smithy.Schema
-
-var GetJobRequest_jobId *smithy.Schema
-
-var GetJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetJobResponse",
-}, smithy.ShapeTypeStructure, 23)
-var GetJobResponse_jobId *smithy.Schema
-
-var GetJobResponse_name *smithy.Schema
-
-var GetJobResponse_lifecycleStatus *smithy.Schema
-
-var GetJobResponse_lifecycleStatusMessage *smithy.Schema
-
-var GetJobResponse_priority *smithy.Schema
-
-var GetJobResponse_createdAt *smithy.Schema
-
-var GetJobResponse_createdBy *smithy.Schema
-
-var GetJobResponse_updatedAt *smithy.Schema
-
-var GetJobResponse_updatedBy *smithy.Schema
-
-var GetJobResponse_startedAt *smithy.Schema
-
-var GetJobResponse_endedAt *smithy.Schema
-
-var GetJobResponse_taskRunStatus *smithy.Schema
-
-var GetJobResponse_targetTaskRunStatus *smithy.Schema
-
-var GetJobResponse_taskRunStatusCounts *smithy.Schema
-
-var GetJobResponse_taskFailureRetryCount *smithy.Schema
-
-var GetJobResponse_storageProfileId *smithy.Schema
-
-var GetJobResponse_maxFailedTasksCount *smithy.Schema
-
-var GetJobResponse_maxRetriesPerTask *smithy.Schema
-
-var GetJobResponse_parameters *smithy.Schema
-
-var GetJobResponse_attachments *smithy.Schema
-
-var GetJobResponse_description *smithy.Schema
-
-var GetJobResponse_maxWorkerCount *smithy.Schema
-
-var GetJobResponse_sourceJobId *smithy.Schema
-
-var GetLicenseEndpointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetLicenseEndpointRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetLicenseEndpointRequest_licenseEndpointId *smithy.Schema
-
-var GetLicenseEndpointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetLicenseEndpointResponse",
-}, smithy.ShapeTypeStructure, 7)
-var GetLicenseEndpointResponse_licenseEndpointId *smithy.Schema
-
-var GetLicenseEndpointResponse_status *smithy.Schema
-
-var GetLicenseEndpointResponse_statusMessage *smithy.Schema
-
-var GetLicenseEndpointResponse_vpcId *smithy.Schema
-
-var GetLicenseEndpointResponse_dnsName *smithy.Schema
-
-var GetLicenseEndpointResponse_subnetIds *smithy.Schema
-
-var GetLicenseEndpointResponse_securityGroupIds *smithy.Schema
-
-var GetLimitRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetLimitRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetLimitRequest_farmId *smithy.Schema
-
-var GetLimitRequest_limitId *smithy.Schema
-
-var GetLimitResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetLimitResponse",
-}, smithy.ShapeTypeStructure, 11)
-var GetLimitResponse_farmId *smithy.Schema
-
-var GetLimitResponse_limitId *smithy.Schema
-
-var GetLimitResponse_currentCount *smithy.Schema
-
-var GetLimitResponse_createdAt *smithy.Schema
-
-var GetLimitResponse_createdBy *smithy.Schema
-
-var GetLimitResponse_updatedAt *smithy.Schema
-
-var GetLimitResponse_updatedBy *smithy.Schema
-
-var GetLimitResponse_displayName *smithy.Schema
-
-var GetLimitResponse_amountRequirementName *smithy.Schema
-
-var GetLimitResponse_maxCount *smithy.Schema
-
-var GetLimitResponse_description *smithy.Schema
-
-var GetMonitorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetMonitorRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetMonitorRequest_monitorId *smithy.Schema
-
-var GetMonitorResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetMonitorResponse",
-}, smithy.ShapeTypeStructure, 12)
-var GetMonitorResponse_monitorId *smithy.Schema
-
-var GetMonitorResponse_displayName *smithy.Schema
-
-var GetMonitorResponse_subdomain *smithy.Schema
-
-var GetMonitorResponse_url *smithy.Schema
-
-var GetMonitorResponse_roleArn *smithy.Schema
-
-var GetMonitorResponse_identityCenterInstanceArn *smithy.Schema
-
-var GetMonitorResponse_identityCenterRegion *smithy.Schema
-
-var GetMonitorResponse_identityCenterApplicationArn *smithy.Schema
-
-var GetMonitorResponse_createdAt *smithy.Schema
-
-var GetMonitorResponse_createdBy *smithy.Schema
-
-var GetMonitorResponse_updatedAt *smithy.Schema
-
-var GetMonitorResponse_updatedBy *smithy.Schema
-
-var GetMonitorSettingsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetMonitorSettingsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetMonitorSettingsRequest_monitorId *smithy.Schema
-
-var GetMonitorSettingsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetMonitorSettingsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetMonitorSettingsResponse_settings *smithy.Schema
-
-var GetQueueEnvironmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetQueueEnvironmentRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetQueueEnvironmentRequest_farmId *smithy.Schema
-
-var GetQueueEnvironmentRequest_queueId *smithy.Schema
-
-var GetQueueEnvironmentRequest_queueEnvironmentId *smithy.Schema
-
-var GetQueueEnvironmentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetQueueEnvironmentResponse",
-}, smithy.ShapeTypeStructure, 9)
-var GetQueueEnvironmentResponse_queueEnvironmentId *smithy.Schema
-
-var GetQueueEnvironmentResponse_name *smithy.Schema
-
-var GetQueueEnvironmentResponse_priority *smithy.Schema
-
-var GetQueueEnvironmentResponse_templateType *smithy.Schema
-
-var GetQueueEnvironmentResponse_template *smithy.Schema
-
-var GetQueueEnvironmentResponse_createdAt *smithy.Schema
-
-var GetQueueEnvironmentResponse_createdBy *smithy.Schema
-
-var GetQueueEnvironmentResponse_updatedAt *smithy.Schema
-
-var GetQueueEnvironmentResponse_updatedBy *smithy.Schema
-
-var GetQueueFleetAssociationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetQueueFleetAssociationRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetQueueFleetAssociationRequest_farmId *smithy.Schema
-
-var GetQueueFleetAssociationRequest_queueId *smithy.Schema
-
-var GetQueueFleetAssociationRequest_fleetId *smithy.Schema
-
-var GetQueueFleetAssociationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetQueueFleetAssociationResponse",
-}, smithy.ShapeTypeStructure, 7)
-var GetQueueFleetAssociationResponse_queueId *smithy.Schema
-
-var GetQueueFleetAssociationResponse_fleetId *smithy.Schema
-
-var GetQueueFleetAssociationResponse_status *smithy.Schema
-
-var GetQueueFleetAssociationResponse_createdAt *smithy.Schema
-
-var GetQueueFleetAssociationResponse_createdBy *smithy.Schema
-
-var GetQueueFleetAssociationResponse_updatedAt *smithy.Schema
-
-var GetQueueFleetAssociationResponse_updatedBy *smithy.Schema
-
-var GetQueueRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetQueueRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetQueueRequest_farmId *smithy.Schema
-
-var GetQueueRequest_queueId *smithy.Schema
-
-var GetQueueLimitAssociationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetQueueLimitAssociationRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetQueueLimitAssociationRequest_farmId *smithy.Schema
-
-var GetQueueLimitAssociationRequest_queueId *smithy.Schema
-
-var GetQueueLimitAssociationRequest_limitId *smithy.Schema
-
-var GetQueueLimitAssociationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetQueueLimitAssociationResponse",
-}, smithy.ShapeTypeStructure, 7)
-var GetQueueLimitAssociationResponse_queueId *smithy.Schema
-
-var GetQueueLimitAssociationResponse_limitId *smithy.Schema
-
-var GetQueueLimitAssociationResponse_status *smithy.Schema
-
-var GetQueueLimitAssociationResponse_createdAt *smithy.Schema
-
-var GetQueueLimitAssociationResponse_createdBy *smithy.Schema
-
-var GetQueueLimitAssociationResponse_updatedAt *smithy.Schema
-
-var GetQueueLimitAssociationResponse_updatedBy *smithy.Schema
-
-var GetQueueResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetQueueResponse",
-}, smithy.ShapeTypeStructure, 17)
-var GetQueueResponse_farmId *smithy.Schema
-
-var GetQueueResponse_queueId *smithy.Schema
-
-var GetQueueResponse_displayName *smithy.Schema
-
-var GetQueueResponse_status *smithy.Schema
-
-var GetQueueResponse_defaultBudgetAction *smithy.Schema
-
-var GetQueueResponse_blockedReason *smithy.Schema
-
-var GetQueueResponse_createdAt *smithy.Schema
-
-var GetQueueResponse_createdBy *smithy.Schema
-
-var GetQueueResponse_updatedAt *smithy.Schema
-
-var GetQueueResponse_updatedBy *smithy.Schema
-
-var GetQueueResponse_description *smithy.Schema
-
-var GetQueueResponse_jobAttachmentSettings *smithy.Schema
-
-var GetQueueResponse_roleArn *smithy.Schema
-
-var GetQueueResponse_requiredFileSystemLocationNames *smithy.Schema
-
-var GetQueueResponse_allowedStorageProfileIds *smithy.Schema
-
-var GetQueueResponse_jobRunAsUser *smithy.Schema
-
-var GetQueueResponse_schedulingConfiguration *smithy.Schema
-
-var GetSessionActionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetSessionActionRequest",
-}, smithy.ShapeTypeStructure, 4)
-var GetSessionActionRequest_farmId *smithy.Schema
-
-var GetSessionActionRequest_queueId *smithy.Schema
-
-var GetSessionActionRequest_jobId *smithy.Schema
-
-var GetSessionActionRequest_sessionActionId *smithy.Schema
-
-var GetSessionActionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetSessionActionResponse",
-}, smithy.ShapeTypeStructure, 12)
-var GetSessionActionResponse_sessionActionId *smithy.Schema
-
-var GetSessionActionResponse_status *smithy.Schema
-
-var GetSessionActionResponse_startedAt *smithy.Schema
-
-var GetSessionActionResponse_endedAt *smithy.Schema
-
-var GetSessionActionResponse_workerUpdatedAt *smithy.Schema
-
-var GetSessionActionResponse_progressPercent *smithy.Schema
-
-var GetSessionActionResponse_manifests *smithy.Schema
-
-var GetSessionActionResponse_sessionId *smithy.Schema
-
-var GetSessionActionResponse_processExitCode *smithy.Schema
-
-var GetSessionActionResponse_progressMessage *smithy.Schema
-
-var GetSessionActionResponse_acquiredLimits *smithy.Schema
-
-var GetSessionActionResponse_definition *smithy.Schema
-
-var GetSessionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetSessionRequest",
-}, smithy.ShapeTypeStructure, 4)
-var GetSessionRequest_farmId *smithy.Schema
-
-var GetSessionRequest_queueId *smithy.Schema
-
-var GetSessionRequest_jobId *smithy.Schema
-
-var GetSessionRequest_sessionId *smithy.Schema
-
-var GetSessionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetSessionResponse",
-}, smithy.ShapeTypeStructure, 12)
-var GetSessionResponse_sessionId *smithy.Schema
-
-var GetSessionResponse_fleetId *smithy.Schema
-
-var GetSessionResponse_workerId *smithy.Schema
-
-var GetSessionResponse_startedAt *smithy.Schema
-
-var GetSessionResponse_lifecycleStatus *smithy.Schema
-
-var GetSessionResponse_endedAt *smithy.Schema
-
-var GetSessionResponse_targetLifecycleStatus *smithy.Schema
-
-var GetSessionResponse_updatedAt *smithy.Schema
-
-var GetSessionResponse_updatedBy *smithy.Schema
-
-var GetSessionResponse_log *smithy.Schema
-
-var GetSessionResponse_hostProperties *smithy.Schema
-
-var GetSessionResponse_workerLog *smithy.Schema
-
-var GetSessionsStatisticsAggregationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetSessionsStatisticsAggregationRequest",
-}, smithy.ShapeTypeStructure, 4)
-var GetSessionsStatisticsAggregationRequest_farmId *smithy.Schema
-
-var GetSessionsStatisticsAggregationRequest_nextToken *smithy.Schema
-
-var GetSessionsStatisticsAggregationRequest_maxResults *smithy.Schema
-
-var GetSessionsStatisticsAggregationRequest_aggregationId *smithy.Schema
-
-var GetSessionsStatisticsAggregationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetSessionsStatisticsAggregationResponse",
-}, smithy.ShapeTypeStructure, 4)
-var GetSessionsStatisticsAggregationResponse_statistics *smithy.Schema
-
-var GetSessionsStatisticsAggregationResponse_status *smithy.Schema
-
-var GetSessionsStatisticsAggregationResponse_statusMessage *smithy.Schema
-
-var GetSessionsStatisticsAggregationResponse_nextToken *smithy.Schema
-
-var GetStepRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetStepRequest",
-}, smithy.ShapeTypeStructure, 4)
-var GetStepRequest_farmId *smithy.Schema
-
-var GetStepRequest_queueId *smithy.Schema
-
-var GetStepRequest_jobId *smithy.Schema
-
-var GetStepRequest_stepId *smithy.Schema
-
-var GetStepResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetStepResponse",
-}, smithy.ShapeTypeStructure, 18)
-var GetStepResponse_stepId *smithy.Schema
-
-var GetStepResponse_name *smithy.Schema
-
-var GetStepResponse_lifecycleStatus *smithy.Schema
-
-var GetStepResponse_lifecycleStatusMessage *smithy.Schema
-
-var GetStepResponse_taskRunStatus *smithy.Schema
-
-var GetStepResponse_taskRunStatusCounts *smithy.Schema
-
-var GetStepResponse_taskFailureRetryCount *smithy.Schema
-
-var GetStepResponse_targetTaskRunStatus *smithy.Schema
-
-var GetStepResponse_createdAt *smithy.Schema
-
-var GetStepResponse_createdBy *smithy.Schema
-
-var GetStepResponse_updatedAt *smithy.Schema
-
-var GetStepResponse_updatedBy *smithy.Schema
-
-var GetStepResponse_startedAt *smithy.Schema
-
-var GetStepResponse_endedAt *smithy.Schema
-
-var GetStepResponse_dependencyCounts *smithy.Schema
-
-var GetStepResponse_requiredCapabilities *smithy.Schema
-
-var GetStepResponse_parameterSpace *smithy.Schema
-
-var GetStepResponse_description *smithy.Schema
-
-var GetStorageProfileForQueueRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetStorageProfileForQueueRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetStorageProfileForQueueRequest_farmId *smithy.Schema
-
-var GetStorageProfileForQueueRequest_queueId *smithy.Schema
-
-var GetStorageProfileForQueueRequest_storageProfileId *smithy.Schema
-
-var GetStorageProfileForQueueResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetStorageProfileForQueueResponse",
-}, smithy.ShapeTypeStructure, 4)
-var GetStorageProfileForQueueResponse_storageProfileId *smithy.Schema
-
-var GetStorageProfileForQueueResponse_displayName *smithy.Schema
-
-var GetStorageProfileForQueueResponse_osFamily *smithy.Schema
-
-var GetStorageProfileForQueueResponse_fileSystemLocations *smithy.Schema
-
-var GetStorageProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetStorageProfileRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetStorageProfileRequest_farmId *smithy.Schema
-
-var GetStorageProfileRequest_storageProfileId *smithy.Schema
-
-var GetStorageProfileResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetStorageProfileResponse",
-}, smithy.ShapeTypeStructure, 8)
-var GetStorageProfileResponse_storageProfileId *smithy.Schema
-
-var GetStorageProfileResponse_displayName *smithy.Schema
-
-var GetStorageProfileResponse_osFamily *smithy.Schema
-
-var GetStorageProfileResponse_createdAt *smithy.Schema
-
-var GetStorageProfileResponse_createdBy *smithy.Schema
-
-var GetStorageProfileResponse_updatedAt *smithy.Schema
-
-var GetStorageProfileResponse_updatedBy *smithy.Schema
-
-var GetStorageProfileResponse_fileSystemLocations *smithy.Schema
-
-var GetTaskRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetTaskRequest",
-}, smithy.ShapeTypeStructure, 5)
-var GetTaskRequest_farmId *smithy.Schema
-
-var GetTaskRequest_queueId *smithy.Schema
-
-var GetTaskRequest_jobId *smithy.Schema
-
-var GetTaskRequest_stepId *smithy.Schema
-
-var GetTaskRequest_taskId *smithy.Schema
-
-var GetTaskResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetTaskResponse",
-}, smithy.ShapeTypeStructure, 12)
-var GetTaskResponse_taskId *smithy.Schema
-
-var GetTaskResponse_createdAt *smithy.Schema
-
-var GetTaskResponse_createdBy *smithy.Schema
-
-var GetTaskResponse_runStatus *smithy.Schema
-
-var GetTaskResponse_targetRunStatus *smithy.Schema
-
-var GetTaskResponse_failureRetryCount *smithy.Schema
-
-var GetTaskResponse_startedAt *smithy.Schema
-
-var GetTaskResponse_endedAt *smithy.Schema
-
-var GetTaskResponse_updatedAt *smithy.Schema
-
-var GetTaskResponse_updatedBy *smithy.Schema
-
-var GetTaskResponse_latestSessionActionId *smithy.Schema
-
-var GetTaskResponse_parameters *smithy.Schema
-
-var GetVolumeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetVolumeRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetVolumeRequest_farmId *smithy.Schema
-
-var GetVolumeRequest_fleetId *smithy.Schema
-
-var GetVolumeRequest_volumeId *smithy.Schema
-
-var GetVolumeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetVolumeResponse",
-}, smithy.ShapeTypeStructure, 14)
-var GetVolumeResponse_volumeId *smithy.Schema
-
-var GetVolumeResponse_farmId *smithy.Schema
-
-var GetVolumeResponse_fleetId *smithy.Schema
-
-var GetVolumeResponse_state *smithy.Schema
-
-var GetVolumeResponse_sizeGiB *smithy.Schema
-
-var GetVolumeResponse_availabilityZoneId *smithy.Schema
-
-var GetVolumeResponse_attachedWorkerId *smithy.Schema
-
-var GetVolumeResponse_volumeType *smithy.Schema
-
-var GetVolumeResponse_iops *smithy.Schema
-
-var GetVolumeResponse_throughputMiB *smithy.Schema
-
-var GetVolumeResponse_createdAt *smithy.Schema
-
-var GetVolumeResponse_lastAssignedAt *smithy.Schema
-
-var GetVolumeResponse_lastReleasedAt *smithy.Schema
-
-var GetVolumeResponse_expiresAt *smithy.Schema
-
-var GetWorkerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetWorkerRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetWorkerRequest_farmId *smithy.Schema
-
-var GetWorkerRequest_fleetId *smithy.Schema
-
-var GetWorkerRequest_workerId *smithy.Schema
-
-var GetWorkerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "GetWorkerResponse",
-}, smithy.ShapeTypeStructure, 10)
-var GetWorkerResponse_farmId *smithy.Schema
-
-var GetWorkerResponse_fleetId *smithy.Schema
-
-var GetWorkerResponse_workerId *smithy.Schema
-
-var GetWorkerResponse_hostProperties *smithy.Schema
-
-var GetWorkerResponse_status *smithy.Schema
-
-var GetWorkerResponse_log *smithy.Schema
-
-var GetWorkerResponse_createdAt *smithy.Schema
-
-var GetWorkerResponse_createdBy *smithy.Schema
-
-var GetWorkerResponse_updatedAt *smithy.Schema
-
-var GetWorkerResponse_updatedBy *smithy.Schema
-
-var ListAvailableMeteredProductsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListAvailableMeteredProductsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListAvailableMeteredProductsRequest_nextToken *smithy.Schema
-
-var ListAvailableMeteredProductsRequest_maxResults *smithy.Schema
-
-var ListAvailableMeteredProductsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListAvailableMeteredProductsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAvailableMeteredProductsResponse_meteredProducts *smithy.Schema
-
-var ListAvailableMeteredProductsResponse_nextToken *smithy.Schema
-
-var ListBudgetsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListBudgetsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListBudgetsRequest_farmId *smithy.Schema
-
-var ListBudgetsRequest_nextToken *smithy.Schema
-
-var ListBudgetsRequest_maxResults *smithy.Schema
-
-var ListBudgetsRequest_status *smithy.Schema
-
-var ListBudgetsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListBudgetsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListBudgetsResponse_budgets *smithy.Schema
-
-var ListBudgetsResponse_nextToken *smithy.Schema
-
-var ListFarmMembersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListFarmMembersRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListFarmMembersRequest_farmId *smithy.Schema
-
-var ListFarmMembersRequest_nextToken *smithy.Schema
-
-var ListFarmMembersRequest_maxResults *smithy.Schema
-
-var ListFarmMembersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListFarmMembersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListFarmMembersResponse_members *smithy.Schema
-
-var ListFarmMembersResponse_nextToken *smithy.Schema
-
-var ListFarmsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListFarmsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListFarmsRequest_nextToken *smithy.Schema
-
-var ListFarmsRequest_maxResults *smithy.Schema
-
-var ListFarmsRequest_principalId *smithy.Schema
-
-var ListFarmsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListFarmsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListFarmsResponse_farms *smithy.Schema
-
-var ListFarmsResponse_nextToken *smithy.Schema
-
-var ListFleetMembersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListFleetMembersRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListFleetMembersRequest_farmId *smithy.Schema
-
-var ListFleetMembersRequest_fleetId *smithy.Schema
-
-var ListFleetMembersRequest_nextToken *smithy.Schema
-
-var ListFleetMembersRequest_maxResults *smithy.Schema
-
-var ListFleetMembersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListFleetMembersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListFleetMembersResponse_members *smithy.Schema
-
-var ListFleetMembersResponse_nextToken *smithy.Schema
-
-var ListFleetsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListFleetsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ListFleetsRequest_farmId *smithy.Schema
-
-var ListFleetsRequest_nextToken *smithy.Schema
-
-var ListFleetsRequest_maxResults *smithy.Schema
-
-var ListFleetsRequest_principalId *smithy.Schema
-
-var ListFleetsRequest_displayName *smithy.Schema
-
-var ListFleetsRequest_status *smithy.Schema
-
-var ListFleetsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListFleetsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListFleetsResponse_fleets *smithy.Schema
-
-var ListFleetsResponse_nextToken *smithy.Schema
-
-var ListJobMembersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListJobMembersRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListJobMembersRequest_farmId *smithy.Schema
-
-var ListJobMembersRequest_queueId *smithy.Schema
-
-var ListJobMembersRequest_jobId *smithy.Schema
-
-var ListJobMembersRequest_nextToken *smithy.Schema
-
-var ListJobMembersRequest_maxResults *smithy.Schema
-
-var ListJobMembersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListJobMembersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListJobMembersResponse_members *smithy.Schema
-
-var ListJobMembersResponse_nextToken *smithy.Schema
-
-var ListJobParameterDefinitionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListJobParameterDefinitionsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListJobParameterDefinitionsRequest_farmId *smithy.Schema
-
-var ListJobParameterDefinitionsRequest_queueId *smithy.Schema
-
-var ListJobParameterDefinitionsRequest_jobId *smithy.Schema
-
-var ListJobParameterDefinitionsRequest_nextToken *smithy.Schema
-
-var ListJobParameterDefinitionsRequest_maxResults *smithy.Schema
-
-var ListJobParameterDefinitionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListJobParameterDefinitionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListJobParameterDefinitionsResponse_jobParameterDefinitions *smithy.Schema
-
-var ListJobParameterDefinitionsResponse_nextToken *smithy.Schema
-
-var ListJobsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListJobsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListJobsRequest_farmId *smithy.Schema
-
-var ListJobsRequest_queueId *smithy.Schema
-
-var ListJobsRequest_nextToken *smithy.Schema
-
-var ListJobsRequest_maxResults *smithy.Schema
-
-var ListJobsRequest_principalId *smithy.Schema
-
-var ListJobsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListJobsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListJobsResponse_jobs *smithy.Schema
-
-var ListJobsResponse_nextToken *smithy.Schema
-
-var ListLicenseEndpointsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListLicenseEndpointsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListLicenseEndpointsRequest_nextToken *smithy.Schema
-
-var ListLicenseEndpointsRequest_maxResults *smithy.Schema
-
-var ListLicenseEndpointsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListLicenseEndpointsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListLicenseEndpointsResponse_licenseEndpoints *smithy.Schema
-
-var ListLicenseEndpointsResponse_nextToken *smithy.Schema
-
-var ListLimitsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListLimitsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListLimitsRequest_farmId *smithy.Schema
-
-var ListLimitsRequest_nextToken *smithy.Schema
-
-var ListLimitsRequest_maxResults *smithy.Schema
-
-var ListLimitsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListLimitsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListLimitsResponse_limits *smithy.Schema
-
-var ListLimitsResponse_nextToken *smithy.Schema
-
-var ListMeteredProductsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListMeteredProductsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListMeteredProductsRequest_licenseEndpointId *smithy.Schema
-
-var ListMeteredProductsRequest_nextToken *smithy.Schema
-
-var ListMeteredProductsRequest_maxResults *smithy.Schema
-
-var ListMeteredProductsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListMeteredProductsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListMeteredProductsResponse_meteredProducts *smithy.Schema
-
-var ListMeteredProductsResponse_nextToken *smithy.Schema
-
-var ListMonitorsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListMonitorsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListMonitorsRequest_nextToken *smithy.Schema
-
-var ListMonitorsRequest_maxResults *smithy.Schema
-
-var ListMonitorsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListMonitorsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListMonitorsResponse_monitors *smithy.Schema
-
-var ListMonitorsResponse_nextToken *smithy.Schema
-
-var ListQueueEnvironmentsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListQueueEnvironmentsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListQueueEnvironmentsRequest_farmId *smithy.Schema
-
-var ListQueueEnvironmentsRequest_queueId *smithy.Schema
-
-var ListQueueEnvironmentsRequest_nextToken *smithy.Schema
-
-var ListQueueEnvironmentsRequest_maxResults *smithy.Schema
-
-var ListQueueEnvironmentsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListQueueEnvironmentsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListQueueEnvironmentsResponse_environments *smithy.Schema
-
-var ListQueueEnvironmentsResponse_nextToken *smithy.Schema
-
-var ListQueueFleetAssociationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListQueueFleetAssociationsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListQueueFleetAssociationsRequest_farmId *smithy.Schema
-
-var ListQueueFleetAssociationsRequest_nextToken *smithy.Schema
-
-var ListQueueFleetAssociationsRequest_maxResults *smithy.Schema
-
-var ListQueueFleetAssociationsRequest_queueId *smithy.Schema
-
-var ListQueueFleetAssociationsRequest_fleetId *smithy.Schema
-
-var ListQueueFleetAssociationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListQueueFleetAssociationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListQueueFleetAssociationsResponse_queueFleetAssociations *smithy.Schema
-
-var ListQueueFleetAssociationsResponse_nextToken *smithy.Schema
-
-var ListQueueLimitAssociationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListQueueLimitAssociationsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListQueueLimitAssociationsRequest_farmId *smithy.Schema
-
-var ListQueueLimitAssociationsRequest_nextToken *smithy.Schema
-
-var ListQueueLimitAssociationsRequest_maxResults *smithy.Schema
-
-var ListQueueLimitAssociationsRequest_queueId *smithy.Schema
-
-var ListQueueLimitAssociationsRequest_limitId *smithy.Schema
-
-var ListQueueLimitAssociationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListQueueLimitAssociationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListQueueLimitAssociationsResponse_queueLimitAssociations *smithy.Schema
-
-var ListQueueLimitAssociationsResponse_nextToken *smithy.Schema
-
-var ListQueueMembersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListQueueMembersRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListQueueMembersRequest_farmId *smithy.Schema
-
-var ListQueueMembersRequest_queueId *smithy.Schema
-
-var ListQueueMembersRequest_nextToken *smithy.Schema
-
-var ListQueueMembersRequest_maxResults *smithy.Schema
-
-var ListQueueMembersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListQueueMembersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListQueueMembersResponse_members *smithy.Schema
-
-var ListQueueMembersResponse_nextToken *smithy.Schema
-
-var ListQueuesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListQueuesRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListQueuesRequest_farmId *smithy.Schema
-
-var ListQueuesRequest_nextToken *smithy.Schema
-
-var ListQueuesRequest_maxResults *smithy.Schema
-
-var ListQueuesRequest_principalId *smithy.Schema
-
-var ListQueuesRequest_status *smithy.Schema
-
-var ListQueuesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListQueuesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListQueuesResponse_queues *smithy.Schema
-
-var ListQueuesResponse_nextToken *smithy.Schema
-
-var ListSessionActionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListSessionActionsRequest",
-}, smithy.ShapeTypeStructure, 7)
-var ListSessionActionsRequest_farmId *smithy.Schema
-
-var ListSessionActionsRequest_queueId *smithy.Schema
-
-var ListSessionActionsRequest_jobId *smithy.Schema
-
-var ListSessionActionsRequest_nextToken *smithy.Schema
-
-var ListSessionActionsRequest_maxResults *smithy.Schema
-
-var ListSessionActionsRequest_sessionId *smithy.Schema
-
-var ListSessionActionsRequest_taskId *smithy.Schema
-
-var ListSessionActionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListSessionActionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListSessionActionsResponse_sessionActions *smithy.Schema
-
-var ListSessionActionsResponse_nextToken *smithy.Schema
-
-var ListSessionsForWorkerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListSessionsForWorkerRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListSessionsForWorkerRequest_farmId *smithy.Schema
-
-var ListSessionsForWorkerRequest_fleetId *smithy.Schema
-
-var ListSessionsForWorkerRequest_workerId *smithy.Schema
-
-var ListSessionsForWorkerRequest_nextToken *smithy.Schema
-
-var ListSessionsForWorkerRequest_maxResults *smithy.Schema
-
-var ListSessionsForWorkerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListSessionsForWorkerResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListSessionsForWorkerResponse_sessions *smithy.Schema
-
-var ListSessionsForWorkerResponse_nextToken *smithy.Schema
-
-var ListSessionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListSessionsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListSessionsRequest_farmId *smithy.Schema
-
-var ListSessionsRequest_queueId *smithy.Schema
-
-var ListSessionsRequest_jobId *smithy.Schema
-
-var ListSessionsRequest_nextToken *smithy.Schema
-
-var ListSessionsRequest_maxResults *smithy.Schema
-
-var ListSessionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListSessionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListSessionsResponse_sessions *smithy.Schema
-
-var ListSessionsResponse_nextToken *smithy.Schema
-
-var ListStepConsumersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListStepConsumersRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ListStepConsumersRequest_farmId *smithy.Schema
-
-var ListStepConsumersRequest_queueId *smithy.Schema
-
-var ListStepConsumersRequest_jobId *smithy.Schema
-
-var ListStepConsumersRequest_stepId *smithy.Schema
-
-var ListStepConsumersRequest_nextToken *smithy.Schema
-
-var ListStepConsumersRequest_maxResults *smithy.Schema
-
-var ListStepConsumersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListStepConsumersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListStepConsumersResponse_consumers *smithy.Schema
-
-var ListStepConsumersResponse_nextToken *smithy.Schema
-
-var ListStepDependenciesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListStepDependenciesRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ListStepDependenciesRequest_farmId *smithy.Schema
-
-var ListStepDependenciesRequest_queueId *smithy.Schema
-
-var ListStepDependenciesRequest_jobId *smithy.Schema
-
-var ListStepDependenciesRequest_stepId *smithy.Schema
-
-var ListStepDependenciesRequest_nextToken *smithy.Schema
-
-var ListStepDependenciesRequest_maxResults *smithy.Schema
-
-var ListStepDependenciesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListStepDependenciesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListStepDependenciesResponse_dependencies *smithy.Schema
-
-var ListStepDependenciesResponse_nextToken *smithy.Schema
-
-var ListStepsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListStepsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListStepsRequest_farmId *smithy.Schema
-
-var ListStepsRequest_queueId *smithy.Schema
-
-var ListStepsRequest_jobId *smithy.Schema
-
-var ListStepsRequest_nextToken *smithy.Schema
-
-var ListStepsRequest_maxResults *smithy.Schema
-
-var ListStepsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListStepsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListStepsResponse_steps *smithy.Schema
-
-var ListStepsResponse_nextToken *smithy.Schema
-
-var ListStorageProfilesForQueueRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListStorageProfilesForQueueRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListStorageProfilesForQueueRequest_farmId *smithy.Schema
-
-var ListStorageProfilesForQueueRequest_queueId *smithy.Schema
-
-var ListStorageProfilesForQueueRequest_nextToken *smithy.Schema
-
-var ListStorageProfilesForQueueRequest_maxResults *smithy.Schema
-
-var ListStorageProfilesForQueueResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListStorageProfilesForQueueResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListStorageProfilesForQueueResponse_storageProfiles *smithy.Schema
-
-var ListStorageProfilesForQueueResponse_nextToken *smithy.Schema
-
-var ListStorageProfilesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListStorageProfilesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListStorageProfilesRequest_farmId *smithy.Schema
-
-var ListStorageProfilesRequest_nextToken *smithy.Schema
-
-var ListStorageProfilesRequest_maxResults *smithy.Schema
-
-var ListStorageProfilesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListStorageProfilesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListStorageProfilesResponse_storageProfiles *smithy.Schema
-
-var ListStorageProfilesResponse_nextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_resourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_tags *smithy.Schema
-
-var ListTasksRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListTasksRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ListTasksRequest_farmId *smithy.Schema
-
-var ListTasksRequest_queueId *smithy.Schema
-
-var ListTasksRequest_jobId *smithy.Schema
-
-var ListTasksRequest_stepId *smithy.Schema
-
-var ListTasksRequest_nextToken *smithy.Schema
-
-var ListTasksRequest_maxResults *smithy.Schema
-
-var ListTasksResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListTasksResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListTasksResponse_tasks *smithy.Schema
-
-var ListTasksResponse_nextToken *smithy.Schema
-
-var ListVolumesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListVolumesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListVolumesRequest_farmId *smithy.Schema
-
-var ListVolumesRequest_fleetId *smithy.Schema
-
-var ListVolumesRequest_nextToken *smithy.Schema
-
-var ListVolumesRequest_maxResults *smithy.Schema
-
-var ListVolumesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListVolumesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListVolumesResponse_volumes *smithy.Schema
-
-var ListVolumesResponse_nextToken *smithy.Schema
-
-var ListWorkersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListWorkersRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListWorkersRequest_farmId *smithy.Schema
-
-var ListWorkersRequest_fleetId *smithy.Schema
-
-var ListWorkersRequest_nextToken *smithy.Schema
-
-var ListWorkersRequest_maxResults *smithy.Schema
-
-var ListWorkersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "ListWorkersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListWorkersResponse_workers *smithy.Schema
-
-var ListWorkersResponse_nextToken *smithy.Schema
-
-var PutMeteredProductRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "PutMeteredProductRequest",
-}, smithy.ShapeTypeStructure, 2)
-var PutMeteredProductRequest_licenseEndpointId *smithy.Schema
-
-var PutMeteredProductRequest_productId *smithy.Schema
-
-var PutMeteredProductResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "PutMeteredProductResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var SearchJobsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SearchJobsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var SearchJobsRequest_farmId *smithy.Schema
-
-var SearchJobsRequest_filterExpressions *smithy.Schema
-
-var SearchJobsRequest_sortExpressions *smithy.Schema
-
-var SearchJobsRequest_itemOffset *smithy.Schema
-
-var SearchJobsRequest_pageSize *smithy.Schema
-
-var SearchJobsRequest_queueIds *smithy.Schema
-
-var SearchJobsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SearchJobsResponse",
-}, smithy.ShapeTypeStructure, 3)
-var SearchJobsResponse_jobs *smithy.Schema
-
-var SearchJobsResponse_nextItemOffset *smithy.Schema
-
-var SearchJobsResponse_totalResults *smithy.Schema
-
-var SearchStepsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SearchStepsRequest",
-}, smithy.ShapeTypeStructure, 7)
-var SearchStepsRequest_farmId *smithy.Schema
-
-var SearchStepsRequest_filterExpressions *smithy.Schema
-
-var SearchStepsRequest_sortExpressions *smithy.Schema
-
-var SearchStepsRequest_itemOffset *smithy.Schema
-
-var SearchStepsRequest_pageSize *smithy.Schema
-
-var SearchStepsRequest_queueIds *smithy.Schema
-
-var SearchStepsRequest_jobId *smithy.Schema
-
-var SearchStepsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SearchStepsResponse",
-}, smithy.ShapeTypeStructure, 3)
-var SearchStepsResponse_steps *smithy.Schema
-
-var SearchStepsResponse_nextItemOffset *smithy.Schema
-
-var SearchStepsResponse_totalResults *smithy.Schema
-
-var SearchTasksRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SearchTasksRequest",
-}, smithy.ShapeTypeStructure, 7)
-var SearchTasksRequest_farmId *smithy.Schema
-
-var SearchTasksRequest_filterExpressions *smithy.Schema
-
-var SearchTasksRequest_sortExpressions *smithy.Schema
-
-var SearchTasksRequest_itemOffset *smithy.Schema
-
-var SearchTasksRequest_pageSize *smithy.Schema
-
-var SearchTasksRequest_queueIds *smithy.Schema
-
-var SearchTasksRequest_jobId *smithy.Schema
-
-var SearchTasksResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SearchTasksResponse",
-}, smithy.ShapeTypeStructure, 3)
-var SearchTasksResponse_tasks *smithy.Schema
-
-var SearchTasksResponse_nextItemOffset *smithy.Schema
-
-var SearchTasksResponse_totalResults *smithy.Schema
-
-var SearchWorkersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SearchWorkersRequest",
-}, smithy.ShapeTypeStructure, 6)
-var SearchWorkersRequest_farmId *smithy.Schema
-
-var SearchWorkersRequest_filterExpressions *smithy.Schema
-
-var SearchWorkersRequest_sortExpressions *smithy.Schema
-
-var SearchWorkersRequest_itemOffset *smithy.Schema
-
-var SearchWorkersRequest_pageSize *smithy.Schema
-
-var SearchWorkersRequest_fleetIds *smithy.Schema
-
-var SearchWorkersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "SearchWorkersResponse",
-}, smithy.ShapeTypeStructure, 3)
-var SearchWorkersResponse_workers *smithy.Schema
-
-var SearchWorkersResponse_nextItemOffset *smithy.Schema
-
-var SearchWorkersResponse_totalResults *smithy.Schema
-
-var StartSessionsStatisticsAggregationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StartSessionsStatisticsAggregationRequest",
-}, smithy.ShapeTypeStructure, 8)
-var StartSessionsStatisticsAggregationRequest_farmId *smithy.Schema
-
-var StartSessionsStatisticsAggregationRequest_resourceIds *smithy.Schema
-
-var StartSessionsStatisticsAggregationRequest_startTime *smithy.Schema
-
-var StartSessionsStatisticsAggregationRequest_endTime *smithy.Schema
-
-var StartSessionsStatisticsAggregationRequest_timezone *smithy.Schema
-
-var StartSessionsStatisticsAggregationRequest_period *smithy.Schema
-
-var StartSessionsStatisticsAggregationRequest_groupBy *smithy.Schema
-
-var StartSessionsStatisticsAggregationRequest_statistics *smithy.Schema
-
-var StartSessionsStatisticsAggregationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "StartSessionsStatisticsAggregationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartSessionsStatisticsAggregationResponse_aggregationId *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_resourceArn *smithy.Schema
-
-var TagResourceRequest_tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_resourceArn *smithy.Schema
-
-var UntagResourceRequest_tagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateBudgetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateBudgetRequest",
-}, smithy.ShapeTypeStructure, 10)
-var UpdateBudgetRequest_farmId *smithy.Schema
-
-var UpdateBudgetRequest_budgetId *smithy.Schema
-
-var UpdateBudgetRequest_clientToken *smithy.Schema
-
-var UpdateBudgetRequest_displayName *smithy.Schema
-
-var UpdateBudgetRequest_description *smithy.Schema
-
-var UpdateBudgetRequest_status *smithy.Schema
-
-var UpdateBudgetRequest_approximateDollarLimit *smithy.Schema
-
-var UpdateBudgetRequest_actionsToAdd *smithy.Schema
-
-var UpdateBudgetRequest_actionsToRemove *smithy.Schema
-
-var UpdateBudgetRequest_schedule *smithy.Schema
-
-var UpdateBudgetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateBudgetResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateFarmRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateFarmRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateFarmRequest_farmId *smithy.Schema
-
-var UpdateFarmRequest_displayName *smithy.Schema
-
-var UpdateFarmRequest_description *smithy.Schema
-
-var UpdateFarmRequest_costScaleFactor *smithy.Schema
-
-var UpdateFarmResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateFarmResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateFleetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateFleetRequest",
-}, smithy.ShapeTypeStructure, 10)
-var UpdateFleetRequest_farmId *smithy.Schema
-
-var UpdateFleetRequest_fleetId *smithy.Schema
-
-var UpdateFleetRequest_clientToken *smithy.Schema
-
-var UpdateFleetRequest_displayName *smithy.Schema
-
-var UpdateFleetRequest_description *smithy.Schema
-
-var UpdateFleetRequest_roleArn *smithy.Schema
-
-var UpdateFleetRequest_minWorkerCount *smithy.Schema
-
-var UpdateFleetRequest_maxWorkerCount *smithy.Schema
-
-var UpdateFleetRequest_configuration *smithy.Schema
-
-var UpdateFleetRequest_hostConfiguration *smithy.Schema
-
-var UpdateFleetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateFleetResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateJobRequest",
-}, smithy.ShapeTypeStructure, 12)
-var UpdateJobRequest_farmId *smithy.Schema
-
-var UpdateJobRequest_queueId *smithy.Schema
-
-var UpdateJobRequest_jobId *smithy.Schema
-
-var UpdateJobRequest_clientToken *smithy.Schema
-
-var UpdateJobRequest_targetTaskRunStatus *smithy.Schema
-
-var UpdateJobRequest_priority *smithy.Schema
-
-var UpdateJobRequest_maxFailedTasksCount *smithy.Schema
-
-var UpdateJobRequest_maxRetriesPerTask *smithy.Schema
-
-var UpdateJobRequest_lifecycleStatus *smithy.Schema
-
-var UpdateJobRequest_maxWorkerCount *smithy.Schema
-
-var UpdateJobRequest_name *smithy.Schema
-
-var UpdateJobRequest_description *smithy.Schema
-
-var UpdateJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateJobResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateLimitRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateLimitRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateLimitRequest_farmId *smithy.Schema
-
-var UpdateLimitRequest_limitId *smithy.Schema
-
-var UpdateLimitRequest_displayName *smithy.Schema
-
-var UpdateLimitRequest_description *smithy.Schema
-
-var UpdateLimitRequest_maxCount *smithy.Schema
-
-var UpdateLimitResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateLimitResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateMonitorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateMonitorRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateMonitorRequest_monitorId *smithy.Schema
-
-var UpdateMonitorRequest_subdomain *smithy.Schema
-
-var UpdateMonitorRequest_displayName *smithy.Schema
-
-var UpdateMonitorRequest_roleArn *smithy.Schema
-
-var UpdateMonitorResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateMonitorResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateMonitorSettingsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateMonitorSettingsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateMonitorSettingsRequest_monitorId *smithy.Schema
-
-var UpdateMonitorSettingsRequest_settings *smithy.Schema
-
-var UpdateMonitorSettingsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateMonitorSettingsResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateQueueEnvironmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateQueueEnvironmentRequest",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateQueueEnvironmentRequest_farmId *smithy.Schema
-
-var UpdateQueueEnvironmentRequest_queueId *smithy.Schema
-
-var UpdateQueueEnvironmentRequest_queueEnvironmentId *smithy.Schema
-
-var UpdateQueueEnvironmentRequest_clientToken *smithy.Schema
-
-var UpdateQueueEnvironmentRequest_priority *smithy.Schema
-
-var UpdateQueueEnvironmentRequest_templateType *smithy.Schema
-
-var UpdateQueueEnvironmentRequest_template *smithy.Schema
-
-var UpdateQueueEnvironmentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateQueueEnvironmentResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateQueueFleetAssociationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateQueueFleetAssociationRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateQueueFleetAssociationRequest_farmId *smithy.Schema
-
-var UpdateQueueFleetAssociationRequest_queueId *smithy.Schema
-
-var UpdateQueueFleetAssociationRequest_fleetId *smithy.Schema
-
-var UpdateQueueFleetAssociationRequest_status *smithy.Schema
-
-var UpdateQueueFleetAssociationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateQueueFleetAssociationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateQueueRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateQueueRequest",
-}, smithy.ShapeTypeStructure, 14)
-var UpdateQueueRequest_farmId *smithy.Schema
-
-var UpdateQueueRequest_queueId *smithy.Schema
-
-var UpdateQueueRequest_clientToken *smithy.Schema
-
-var UpdateQueueRequest_displayName *smithy.Schema
-
-var UpdateQueueRequest_description *smithy.Schema
-
-var UpdateQueueRequest_defaultBudgetAction *smithy.Schema
-
-var UpdateQueueRequest_jobAttachmentSettings *smithy.Schema
-
-var UpdateQueueRequest_roleArn *smithy.Schema
-
-var UpdateQueueRequest_jobRunAsUser *smithy.Schema
-
-var UpdateQueueRequest_requiredFileSystemLocationNamesToAdd *smithy.Schema
-
-var UpdateQueueRequest_requiredFileSystemLocationNamesToRemove *smithy.Schema
-
-var UpdateQueueRequest_allowedStorageProfileIdsToAdd *smithy.Schema
-
-var UpdateQueueRequest_allowedStorageProfileIdsToRemove *smithy.Schema
-
-var UpdateQueueRequest_schedulingConfiguration *smithy.Schema
-
-var UpdateQueueLimitAssociationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateQueueLimitAssociationRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateQueueLimitAssociationRequest_farmId *smithy.Schema
-
-var UpdateQueueLimitAssociationRequest_queueId *smithy.Schema
-
-var UpdateQueueLimitAssociationRequest_limitId *smithy.Schema
-
-var UpdateQueueLimitAssociationRequest_status *smithy.Schema
-
-var UpdateQueueLimitAssociationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateQueueLimitAssociationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateQueueResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateQueueResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateSessionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateSessionRequest",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateSessionRequest_farmId *smithy.Schema
-
-var UpdateSessionRequest_queueId *smithy.Schema
-
-var UpdateSessionRequest_jobId *smithy.Schema
-
-var UpdateSessionRequest_sessionId *smithy.Schema
-
-var UpdateSessionRequest_clientToken *smithy.Schema
-
-var UpdateSessionRequest_targetLifecycleStatus *smithy.Schema
-
-var UpdateSessionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateSessionResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateStepRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateStepRequest",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateStepRequest_farmId *smithy.Schema
-
-var UpdateStepRequest_queueId *smithy.Schema
-
-var UpdateStepRequest_jobId *smithy.Schema
-
-var UpdateStepRequest_stepId *smithy.Schema
-
-var UpdateStepRequest_clientToken *smithy.Schema
-
-var UpdateStepRequest_targetTaskRunStatus *smithy.Schema
-
-var UpdateStepResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateStepResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateStorageProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateStorageProfileRequest",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateStorageProfileRequest_farmId *smithy.Schema
-
-var UpdateStorageProfileRequest_storageProfileId *smithy.Schema
-
-var UpdateStorageProfileRequest_clientToken *smithy.Schema
-
-var UpdateStorageProfileRequest_displayName *smithy.Schema
-
-var UpdateStorageProfileRequest_osFamily *smithy.Schema
-
-var UpdateStorageProfileRequest_fileSystemLocationsToAdd *smithy.Schema
-
-var UpdateStorageProfileRequest_fileSystemLocationsToRemove *smithy.Schema
-
-var UpdateStorageProfileResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateStorageProfileResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateTaskRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateTaskRequest",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateTaskRequest_farmId *smithy.Schema
-
-var UpdateTaskRequest_queueId *smithy.Schema
-
-var UpdateTaskRequest_jobId *smithy.Schema
-
-var UpdateTaskRequest_stepId *smithy.Schema
-
-var UpdateTaskRequest_taskId *smithy.Schema
-
-var UpdateTaskRequest_clientToken *smithy.Schema
-
-var UpdateTaskRequest_targetRunStatus *smithy.Schema
-
-var UpdateTaskResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateTaskResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateWorkerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateWorkerRequest",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateWorkerRequest_farmId *smithy.Schema
-
-var UpdateWorkerRequest_fleetId *smithy.Schema
-
-var UpdateWorkerRequest_workerId *smithy.Schema
-
-var UpdateWorkerRequest_status *smithy.Schema
-
-var UpdateWorkerRequest_capabilities *smithy.Schema
-
-var UpdateWorkerRequest_hostProperties *smithy.Schema
-
-var UpdateWorkerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateWorkerResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateWorkerResponse_log *smithy.Schema
-
-var UpdateWorkerResponse_hostConfiguration *smithy.Schema
-
-var UpdateWorkerScheduleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateWorkerScheduleRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateWorkerScheduleRequest_farmId *smithy.Schema
-
-var UpdateWorkerScheduleRequest_fleetId *smithy.Schema
-
-var UpdateWorkerScheduleRequest_workerId *smithy.Schema
-
-var UpdateWorkerScheduleRequest_updatedSessionActions *smithy.Schema
-
-var UpdateWorkerScheduleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.deadline",
-	Name:      "UpdateWorkerScheduleResponse",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateWorkerScheduleResponse_assignedSessions *smithy.Schema
-
-var UpdateWorkerScheduleResponse_cancelSessionActions *smithy.Schema
-
-var UpdateWorkerScheduleResponse_desiredWorkerStatus *smithy.Schema
-
-var UpdateWorkerScheduleResponse_updateIntervalSeconds *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AcceleratorName_T4 = AcceleratorName.AddMember("T4", smithyprelude.Unit)
-
-	AcceleratorName_A10G = AcceleratorName.AddMember("A10G", smithyprelude.Unit)
-
-	AcceleratorName_L4 = AcceleratorName.AddMember("L4", smithyprelude.Unit)
-
-	AcceleratorName_L40S = AcceleratorName.AddMember("L40S", smithyprelude.Unit)
-
-	AcceleratorName_RTX_PRO_SERVER_6000 = AcceleratorName.AddMember("RTX_PRO_SERVER_6000", smithyprelude.Unit)
-
-	AcceleratorSelection_name = AcceleratorSelection.AddMember("name", AcceleratorName)
-
-	AcceleratorSelection_runtime = AcceleratorSelection.AddMember("runtime", _AcceleratorRuntime)
-
-	_AcceleratorSelections_member = _AcceleratorSelections.AddMember("member", AcceleratorSelection)
-
-	AcceleratorCountRange_min = AcceleratorCountRange.AddMember("min", _MinZeroMaxInteger)
-
-	AcceleratorCountRange_max = AcceleratorCountRange.AddMember("max", _MinZeroMaxInteger)
-
-	AcceleratorCapabilities_selections = AcceleratorCapabilities.AddMember("selections", _AcceleratorSelections)
-
-	AcceleratorCapabilities_count = AcceleratorCapabilities.AddMember("count", AcceleratorCountRange)
-
-	AcceleratorTotalMemoryMiBRange_min = AcceleratorTotalMemoryMiBRange.AddMember("min", _MinZeroMaxInteger)
-
-	AcceleratorTotalMemoryMiBRange_max = AcceleratorTotalMemoryMiBRange.AddMember("max", _MinZeroMaxInteger)
-
-	AcceleratorType_GPU = AcceleratorType.AddMember("GPU", smithyprelude.Unit)
-
-	_AcceleratorTypes_member = _AcceleratorTypes.AddMember("member", AcceleratorType)
-
-	_ExceptionContext_key = _ExceptionContext.AddMember("key", _String)
-
-	_ExceptionContext_value = _ExceptionContext.AddMember("value", _String)
-
-	AccessDeniedException_message = AccessDeniedException.AddMember("message", _String)
-
-	AccessDeniedException_context = AccessDeniedException.AddMember("context", _ExceptionContext)
-
-	AcquiredLimit_limitId = AcquiredLimit.AddMember("limitId", _LimitId)
-
-	AcquiredLimit_count = AcquiredLimit.AddMember("count", _MinOneMaxInteger)
-
-	_AcquiredLimits_member = _AcquiredLimits.AddMember("member", AcquiredLimit)
-
-	_AllowedStorageProfileIds_member = _AllowedStorageProfileIds.AddMember("member", _StorageProfileId)
-
-	AssignedEnvironmentEnterSessionActionDefinition_environmentId = AssignedEnvironmentEnterSessionActionDefinition.AddMember("environmentId", _EnvironmentId)
-
-	AssignedEnvironmentExitSessionActionDefinition_environmentId = AssignedEnvironmentExitSessionActionDefinition.AddMember("environmentId", _EnvironmentId)
-
-	TaskParameterValue_int = TaskParameterValue.AddMember("int", _IntString)
-
-	TaskParameterValue_float = TaskParameterValue.AddMember("float", _FloatString)
-
-	TaskParameterValue_string = TaskParameterValue.AddMember("string", _ParameterString)
-
-	TaskParameterValue_path = TaskParameterValue.AddMember("path", _PathString)
-
-	TaskParameterValue_chunkInt = TaskParameterValue.AddMember("chunkInt", _String)
-
-	_TaskParameters_key = _TaskParameters.AddMember("key", _String)
-
-	_TaskParameters_value = _TaskParameters.AddMember("value", TaskParameterValue)
-
-	AssignedTaskRunSessionActionDefinition_taskId = AssignedTaskRunSessionActionDefinition.AddMember("taskId", _TaskId)
-
-	AssignedTaskRunSessionActionDefinition_stepId = AssignedTaskRunSessionActionDefinition.AddMember("stepId", _StepId)
-
-	AssignedTaskRunSessionActionDefinition_parameters = AssignedTaskRunSessionActionDefinition.AddMember("parameters", _TaskParameters)
-
-	AssignedSyncInputJobAttachmentsSessionActionDefinition_stepId = AssignedSyncInputJobAttachmentsSessionActionDefinition.AddMember("stepId", _StepId)
-
-	AssignedSessionActionDefinition_envEnter = AssignedSessionActionDefinition.AddMember("envEnter", AssignedEnvironmentEnterSessionActionDefinition)
-
-	AssignedSessionActionDefinition_envExit = AssignedSessionActionDefinition.AddMember("envExit", AssignedEnvironmentExitSessionActionDefinition)
-
-	AssignedSessionActionDefinition_taskRun = AssignedSessionActionDefinition.AddMember("taskRun", AssignedTaskRunSessionActionDefinition)
-
-	AssignedSessionActionDefinition_syncInputJobAttachments = AssignedSessionActionDefinition.AddMember("syncInputJobAttachments", AssignedSyncInputJobAttachmentsSessionActionDefinition)
-
-	AssignedSessionAction_sessionActionId = AssignedSessionAction.AddMember("sessionActionId", _SessionActionId)
-
-	AssignedSessionAction_definition = AssignedSessionAction.AddMember("definition", AssignedSessionActionDefinition)
-
-	_AssignedSessionActions_member = _AssignedSessionActions.AddMember("member", AssignedSessionAction)
-
-	_LogOptions_key = _LogOptions.AddMember("key", _String)
-
-	_LogOptions_value = _LogOptions.AddMember("value", _String)
-
-	_LogParameters_key = _LogParameters.AddMember("key", _String)
-
-	_LogParameters_value = _LogParameters.AddMember("value", _String)
-
-	LogConfiguration_logDriver = LogConfiguration.AddMember("logDriver", _LogDriver)
-
-	LogConfiguration_options = LogConfiguration.AddMember("options", _LogOptions)
-
-	LogConfiguration_parameters = LogConfiguration.AddMember("parameters", _LogParameters)
-
-	LogConfiguration_error = LogConfiguration.AddMember("error", _LogError)
-
-	AssignedSession_queueId = AssignedSession.AddMember("queueId", _QueueId)
-
-	AssignedSession_jobId = AssignedSession.AddMember("jobId", _JobId)
-
-	AssignedSession_sessionActions = AssignedSession.AddMember("sessionActions", _AssignedSessionActions)
-
-	AssignedSession_logConfiguration = AssignedSession.AddMember("logConfiguration", LogConfiguration)
-
-	_AssignedSessions_key = _AssignedSessions.AddMember("key", _SessionId)
-
-	_AssignedSessions_value = _AssignedSessions.AddMember("value", AssignedSession)
-
-	PathFormat_WINDOWS = PathFormat.AddMember("WINDOWS", smithyprelude.Unit)
-
-	PathFormat_POSIX = PathFormat.AddMember("POSIX", smithyprelude.Unit)
-
-	_OutputRelativeDirectoriesList_member = _OutputRelativeDirectoriesList.AddMember("member", _String)
-
-	ManifestProperties_fileSystemLocationName = ManifestProperties.AddMember("fileSystemLocationName", _FileSystemLocationName)
-
-	ManifestProperties_rootPath = ManifestProperties.AddMember("rootPath", _String)
-
-	ManifestProperties_rootPathFormat = ManifestProperties.AddMember("rootPathFormat", PathFormat)
-
-	ManifestProperties_outputRelativeDirectories = ManifestProperties.AddMember("outputRelativeDirectories", _OutputRelativeDirectoriesList)
-
-	ManifestProperties_inputManifestPath = ManifestProperties.AddMember("inputManifestPath", _String)
-
-	ManifestProperties_inputManifestHash = ManifestProperties.AddMember("inputManifestHash", _String)
-
-	_ManifestPropertiesList_member = _ManifestPropertiesList.AddMember("member", ManifestProperties)
-
-	JobAttachmentsFileSystem_COPIED = JobAttachmentsFileSystem.AddMember("COPIED", smithyprelude.Unit)
-
-	JobAttachmentsFileSystem_VIRTUAL = JobAttachmentsFileSystem.AddMember("VIRTUAL", smithyprelude.Unit)
-
-	Attachments_manifests = Attachments.AddMember("manifests", _ManifestPropertiesList)
-
-	Attachments_fileSystem = Attachments.AddMember("fileSystem", JobAttachmentsFileSystem)
-
-	_AttributeCapabilityValuesList_member = _AttributeCapabilityValuesList.AddMember("member", _AttributeCapabilityValue)
-
-	AutoScalingMode_NO_SCALING = AutoScalingMode.AddMember("NO_SCALING", smithyprelude.Unit)
-
-	AutoScalingMode_EVENT_BASED_AUTO_SCALING = AutoScalingMode.AddMember("EVENT_BASED_AUTO_SCALING", smithyprelude.Unit)
-
-	AutoScalingStatus_GROWING = AutoScalingStatus.AddMember("GROWING", smithyprelude.Unit)
-
-	AutoScalingStatus_STEADY = AutoScalingStatus.AddMember("STEADY", smithyprelude.Unit)
-
-	AutoScalingStatus_SHRINKING = AutoScalingStatus.AddMember("SHRINKING", smithyprelude.Unit)
-
-	AwsCredentials_accessKeyId = AwsCredentials.AddMember("accessKeyId", _AccessKeyId)
-
-	AwsCredentials_secretAccessKey = AwsCredentials.AddMember("secretAccessKey", _SecretAccessKey)
-
-	AwsCredentials_sessionToken = AwsCredentials.AddMember("sessionToken", _SessionToken)
-
-	AwsCredentials_expiration = AwsCredentials.AddMember("expiration", _Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	JobEntityErrorCode_AccessDeniedException = JobEntityErrorCode.AddMember("AccessDeniedException", smithyprelude.Unit)
-
-	JobEntityErrorCode_InternalServerException = JobEntityErrorCode.AddMember("InternalServerException", smithyprelude.Unit)
-
-	JobEntityErrorCode_ValidationException = JobEntityErrorCode.AddMember("ValidationException", smithyprelude.Unit)
-
-	JobEntityErrorCode_ResourceNotFoundException = JobEntityErrorCode.AddMember("ResourceNotFoundException", smithyprelude.Unit)
-
-	JobEntityErrorCode_MaxPayloadSizeExceeded = JobEntityErrorCode.AddMember("MaxPayloadSizeExceeded", smithyprelude.Unit)
-
-	JobEntityErrorCode_ConflictException = JobEntityErrorCode.AddMember("ConflictException", smithyprelude.Unit)
-
-	JobDetailsError_jobId = JobDetailsError.AddMember("jobId", _JobId)
-
-	JobDetailsError_code = JobDetailsError.AddMember("code", JobEntityErrorCode)
-
-	JobDetailsError_message = JobDetailsError.AddMember("message", _String)
-
-	JobAttachmentDetailsError_jobId = JobAttachmentDetailsError.AddMember("jobId", _JobId)
-
-	JobAttachmentDetailsError_code = JobAttachmentDetailsError.AddMember("code", JobEntityErrorCode)
-
-	JobAttachmentDetailsError_message = JobAttachmentDetailsError.AddMember("message", _String)
-
-	StepDetailsError_jobId = StepDetailsError.AddMember("jobId", _JobId)
-
-	StepDetailsError_stepId = StepDetailsError.AddMember("stepId", _StepId)
-
-	StepDetailsError_code = StepDetailsError.AddMember("code", JobEntityErrorCode)
-
-	StepDetailsError_message = StepDetailsError.AddMember("message", _String)
-
-	EnvironmentDetailsError_jobId = EnvironmentDetailsError.AddMember("jobId", _JobId)
-
-	EnvironmentDetailsError_environmentId = EnvironmentDetailsError.AddMember("environmentId", _EnvironmentId)
-
-	EnvironmentDetailsError_code = EnvironmentDetailsError.AddMember("code", JobEntityErrorCode)
-
-	EnvironmentDetailsError_message = EnvironmentDetailsError.AddMember("message", _String)
-
-	GetJobEntityError_jobDetails = GetJobEntityError.AddMember("jobDetails", JobDetailsError)
-
-	GetJobEntityError_jobAttachmentDetails = GetJobEntityError.AddMember("jobAttachmentDetails", JobAttachmentDetailsError)
-
-	GetJobEntityError_stepDetails = GetJobEntityError.AddMember("stepDetails", StepDetailsError)
-
-	GetJobEntityError_environmentDetails = GetJobEntityError.AddMember("environmentDetails", EnvironmentDetailsError)
-
-	_BatchGetJobEntityErrors_member = _BatchGetJobEntityErrors.AddMember("member", GetJobEntityError)
-
-	JobDetailsJobAttachmentSettings_s3BucketName = JobDetailsJobAttachmentSettings.AddMember("s3BucketName", _S3BucketName)
-
-	JobDetailsJobAttachmentSettings_rootPrefix = JobDetailsJobAttachmentSettings.AddMember("rootPrefix", _S3Prefix)
-
-	PosixUser_user = PosixUser.AddMember("user", _String)
-
-	PosixUser_group = PosixUser.AddMember("group", _String)
-
-	WindowsUser_user = WindowsUser.AddMember("user", _String)
-
-	WindowsUser_passwordArn = WindowsUser.AddMember("passwordArn", _String)
-
-	RunAs_QUEUE_CONFIGURED_USER = RunAs.AddMember("QUEUE_CONFIGURED_USER", smithyprelude.Unit)
-
-	RunAs_WORKER_AGENT_USER = RunAs.AddMember("WORKER_AGENT_USER", smithyprelude.Unit)
-
-	JobRunAsUser_posix = JobRunAsUser.AddMember("posix", PosixUser)
-
-	JobRunAsUser_windows = JobRunAsUser.AddMember("windows", WindowsUser)
-
-	JobRunAsUser_runAs = JobRunAsUser.AddMember("runAs", RunAs)
-
-	JobParameter_int = JobParameter.AddMember("int", _IntString)
-
-	JobParameter_float = JobParameter.AddMember("float", _FloatString)
-
-	JobParameter_string = JobParameter.AddMember("string", _ParameterString)
-
-	JobParameter_path = JobParameter.AddMember("path", _PathString)
-
-	_JobParameters_key = _JobParameters.AddMember("key", _String)
-
-	_JobParameters_value = _JobParameters.AddMember("value", JobParameter)
-
-	PathMappingRule_sourcePathFormat = PathMappingRule.AddMember("sourcePathFormat", PathFormat)
-
-	PathMappingRule_sourcePath = PathMappingRule.AddMember("sourcePath", _String)
-
-	PathMappingRule_destinationPath = PathMappingRule.AddMember("destinationPath", _String)
-
-	_PathMappingRules_member = _PathMappingRules.AddMember("member", PathMappingRule)
-
-	JobDetailsEntity_jobId = JobDetailsEntity.AddMember("jobId", _JobId)
-
-	JobDetailsEntity_jobAttachmentSettings = JobDetailsEntity.AddMember("jobAttachmentSettings", JobDetailsJobAttachmentSettings)
-
-	JobDetailsEntity_jobRunAsUser = JobDetailsEntity.AddMember("jobRunAsUser", JobRunAsUser)
-
-	JobDetailsEntity_logGroupName = JobDetailsEntity.AddMember("logGroupName", _String)
-
-	JobDetailsEntity_queueRoleArn = JobDetailsEntity.AddMember("queueRoleArn", _IamRoleArn)
-
-	JobDetailsEntity_parameters = JobDetailsEntity.AddMember("parameters", _JobParameters)
-
-	JobDetailsEntity_schemaVersion = JobDetailsEntity.AddMember("schemaVersion", _String)
-
-	JobDetailsEntity_pathMappingRules = JobDetailsEntity.AddMember("pathMappingRules", _PathMappingRules)
-
-	JobAttachmentDetailsEntity_jobId = JobAttachmentDetailsEntity.AddMember("jobId", _JobId)
-
-	JobAttachmentDetailsEntity_attachments = JobAttachmentDetailsEntity.AddMember("attachments", Attachments)
-
-	_DependenciesList_member = _DependenciesList.AddMember("member", _StepId)
-
-	StepDetailsEntity_jobId = StepDetailsEntity.AddMember("jobId", _JobId)
-
-	StepDetailsEntity_stepId = StepDetailsEntity.AddMember("stepId", _StepId)
-
-	StepDetailsEntity_schemaVersion = StepDetailsEntity.AddMember("schemaVersion", _String)
-
-	StepDetailsEntity_template = StepDetailsEntity.AddMember("template", _Document)
-
-	StepDetailsEntity_dependencies = StepDetailsEntity.AddMember("dependencies", _DependenciesList)
-
-	EnvironmentDetailsEntity_jobId = EnvironmentDetailsEntity.AddMember("jobId", _JobId)
-
-	EnvironmentDetailsEntity_environmentId = EnvironmentDetailsEntity.AddMember("environmentId", _EnvironmentId)
-
-	EnvironmentDetailsEntity_schemaVersion = EnvironmentDetailsEntity.AddMember("schemaVersion", _String)
-
-	EnvironmentDetailsEntity_template = EnvironmentDetailsEntity.AddMember("template", _Document)
-
-	JobEntity_jobDetails = JobEntity.AddMember("jobDetails", JobDetailsEntity)
-
-	JobEntity_jobAttachmentDetails = JobEntity.AddMember("jobAttachmentDetails", JobAttachmentDetailsEntity)
-
-	JobEntity_stepDetails = JobEntity.AddMember("stepDetails", StepDetailsEntity)
-
-	JobEntity_environmentDetails = JobEntity.AddMember("environmentDetails", EnvironmentDetailsEntity)
-
-	_BatchGetJobEntityList_member = _BatchGetJobEntityList.AddMember("member", JobEntity)
-
-	BatchGetJobErrorCode_InternalServerErrorException = BatchGetJobErrorCode.AddMember("InternalServerErrorException", smithyprelude.Unit)
-
-	BatchGetJobErrorCode_ResourceNotFoundException = BatchGetJobErrorCode.AddMember("ResourceNotFoundException", smithyprelude.Unit)
-
-	BatchGetJobErrorCode_ValidationException = BatchGetJobErrorCode.AddMember("ValidationException", smithyprelude.Unit)
-
-	BatchGetJobErrorCode_AccessDeniedException = BatchGetJobErrorCode.AddMember("AccessDeniedException", smithyprelude.Unit)
-
-	BatchGetJobErrorCode_ThrottlingException = BatchGetJobErrorCode.AddMember("ThrottlingException", smithyprelude.Unit)
-
-	BatchGetJobError_farmId = BatchGetJobError.AddMember("farmId", _FarmId)
-
-	BatchGetJobError_queueId = BatchGetJobError.AddMember("queueId", _QueueId)
-
-	BatchGetJobError_jobId = BatchGetJobError.AddMember("jobId", _JobId)
-
-	BatchGetJobError_code = BatchGetJobError.AddMember("code", BatchGetJobErrorCode)
-
-	BatchGetJobError_message = BatchGetJobError.AddMember("message", _String)
-
-	_BatchGetJobErrors_member = _BatchGetJobErrors.AddMember("member", BatchGetJobError)
-
-	BatchGetJobIdentifier_farmId = BatchGetJobIdentifier.AddMember("farmId", _FarmId)
-
-	BatchGetJobIdentifier_queueId = BatchGetJobIdentifier.AddMember("queueId", _QueueId)
-
-	BatchGetJobIdentifier_jobId = BatchGetJobIdentifier.AddMember("jobId", _JobId)
-
-	_BatchGetJobIdentifiers_member = _BatchGetJobIdentifiers.AddMember("member", BatchGetJobIdentifier)
-
-	JobLifecycleStatus_CREATE_IN_PROGRESS = JobLifecycleStatus.AddMember("CREATE_IN_PROGRESS", smithyprelude.Unit)
-
-	JobLifecycleStatus_CREATE_FAILED = JobLifecycleStatus.AddMember("CREATE_FAILED", smithyprelude.Unit)
-
-	JobLifecycleStatus_CREATE_COMPLETE = JobLifecycleStatus.AddMember("CREATE_COMPLETE", smithyprelude.Unit)
-
-	JobLifecycleStatus_UPLOAD_IN_PROGRESS = JobLifecycleStatus.AddMember("UPLOAD_IN_PROGRESS", smithyprelude.Unit)
-
-	JobLifecycleStatus_UPLOAD_FAILED = JobLifecycleStatus.AddMember("UPLOAD_FAILED", smithyprelude.Unit)
-
-	JobLifecycleStatus_UPDATE_IN_PROGRESS = JobLifecycleStatus.AddMember("UPDATE_IN_PROGRESS", smithyprelude.Unit)
-
-	JobLifecycleStatus_UPDATE_FAILED = JobLifecycleStatus.AddMember("UPDATE_FAILED", smithyprelude.Unit)
-
-	JobLifecycleStatus_UPDATE_SUCCEEDED = JobLifecycleStatus.AddMember("UPDATE_SUCCEEDED", smithyprelude.Unit)
-
-	JobLifecycleStatus_ARCHIVED = JobLifecycleStatus.AddMember("ARCHIVED", smithyprelude.Unit)
-
-	TaskRunStatus_PENDING = TaskRunStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	TaskRunStatus_READY = TaskRunStatus.AddMember("READY", smithyprelude.Unit)
-
-	TaskRunStatus_ASSIGNED = TaskRunStatus.AddMember("ASSIGNED", smithyprelude.Unit)
-
-	TaskRunStatus_STARTING = TaskRunStatus.AddMember("STARTING", smithyprelude.Unit)
-
-	TaskRunStatus_SCHEDULED = TaskRunStatus.AddMember("SCHEDULED", smithyprelude.Unit)
-
-	TaskRunStatus_INTERRUPTING = TaskRunStatus.AddMember("INTERRUPTING", smithyprelude.Unit)
-
-	TaskRunStatus_RUNNING = TaskRunStatus.AddMember("RUNNING", smithyprelude.Unit)
-
-	TaskRunStatus_SUSPENDED = TaskRunStatus.AddMember("SUSPENDED", smithyprelude.Unit)
-
-	TaskRunStatus_CANCELED = TaskRunStatus.AddMember("CANCELED", smithyprelude.Unit)
-
-	TaskRunStatus_FAILED = TaskRunStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	TaskRunStatus_SUCCEEDED = TaskRunStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	TaskRunStatus_NOT_COMPATIBLE = TaskRunStatus.AddMember("NOT_COMPATIBLE", smithyprelude.Unit)
-
-	JobTargetTaskRunStatus_READY = JobTargetTaskRunStatus.AddMember("READY", smithyprelude.Unit)
-
-	JobTargetTaskRunStatus_FAILED = JobTargetTaskRunStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	JobTargetTaskRunStatus_SUCCEEDED = JobTargetTaskRunStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	JobTargetTaskRunStatus_CANCELED = JobTargetTaskRunStatus.AddMember("CANCELED", smithyprelude.Unit)
-
-	JobTargetTaskRunStatus_SUSPENDED = JobTargetTaskRunStatus.AddMember("SUSPENDED", smithyprelude.Unit)
-
-	JobTargetTaskRunStatus_PENDING = JobTargetTaskRunStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	_TaskRunStatusCounts_key = _TaskRunStatusCounts.AddMember("key", TaskRunStatus)
-
-	_TaskRunStatusCounts_value = _TaskRunStatusCounts.AddMember("value", _Integer)
-
-	BatchGetJobItem_farmId = BatchGetJobItem.AddMember("farmId", _FarmId)
-
-	BatchGetJobItem_queueId = BatchGetJobItem.AddMember("queueId", _QueueId)
-
-	BatchGetJobItem_jobId = BatchGetJobItem.AddMember("jobId", _JobId)
-
-	BatchGetJobItem_name = BatchGetJobItem.AddMember("name", _JobName)
-
-	BatchGetJobItem_lifecycleStatus = BatchGetJobItem.AddMember("lifecycleStatus", JobLifecycleStatus)
-
-	BatchGetJobItem_lifecycleStatusMessage = BatchGetJobItem.AddMember("lifecycleStatusMessage", _String)
-
-	BatchGetJobItem_priority = BatchGetJobItem.AddMember("priority", _JobPriority)
-
-	BatchGetJobItem_createdAt = BatchGetJobItem.AddMember("createdAt", _CreatedAt)
-
-	BatchGetJobItem_createdBy = BatchGetJobItem.AddMember("createdBy", _CreatedBy)
-
-	BatchGetJobItem_updatedAt = BatchGetJobItem.AddMember("updatedAt", _UpdatedAt)
-
-	BatchGetJobItem_updatedBy = BatchGetJobItem.AddMember("updatedBy", _UpdatedBy)
-
-	BatchGetJobItem_startedAt = BatchGetJobItem.AddMember("startedAt", _StartedAt)
-
-	BatchGetJobItem_endedAt = BatchGetJobItem.AddMember("endedAt", _EndedAt)
-
-	BatchGetJobItem_taskRunStatus = BatchGetJobItem.AddMember("taskRunStatus", TaskRunStatus)
-
-	BatchGetJobItem_targetTaskRunStatus = BatchGetJobItem.AddMember("targetTaskRunStatus", JobTargetTaskRunStatus)
-
-	BatchGetJobItem_taskRunStatusCounts = BatchGetJobItem.AddMember("taskRunStatusCounts", _TaskRunStatusCounts)
-
-	BatchGetJobItem_taskFailureRetryCount = BatchGetJobItem.AddMember("taskFailureRetryCount", _TaskFailureRetryCount)
-
-	BatchGetJobItem_storageProfileId = BatchGetJobItem.AddMember("storageProfileId", _StorageProfileId)
-
-	BatchGetJobItem_maxFailedTasksCount = BatchGetJobItem.AddMember("maxFailedTasksCount", _MaxFailedTasksCount)
-
-	BatchGetJobItem_maxRetriesPerTask = BatchGetJobItem.AddMember("maxRetriesPerTask", _MaxRetriesPerTask)
-
-	BatchGetJobItem_parameters = BatchGetJobItem.AddMember("parameters", _JobParameters)
-
-	BatchGetJobItem_attachments = BatchGetJobItem.AddMember("attachments", Attachments)
-
-	BatchGetJobItem_description = BatchGetJobItem.AddMember("description", _JobDescription)
-
-	BatchGetJobItem_maxWorkerCount = BatchGetJobItem.AddMember("maxWorkerCount", _MaxWorkerCount)
-
-	BatchGetJobItem_sourceJobId = BatchGetJobItem.AddMember("sourceJobId", _JobId)
-
-	_BatchGetJobItems_member = _BatchGetJobItems.AddMember("member", BatchGetJobItem)
-
-	BatchGetSessionActionErrorCode_InternalServerErrorException = BatchGetSessionActionErrorCode.AddMember("InternalServerErrorException", smithyprelude.Unit)
-
-	BatchGetSessionActionErrorCode_ResourceNotFoundException = BatchGetSessionActionErrorCode.AddMember("ResourceNotFoundException", smithyprelude.Unit)
-
-	BatchGetSessionActionErrorCode_ValidationException = BatchGetSessionActionErrorCode.AddMember("ValidationException", smithyprelude.Unit)
-
-	BatchGetSessionActionError_farmId = BatchGetSessionActionError.AddMember("farmId", _FarmId)
-
-	BatchGetSessionActionError_queueId = BatchGetSessionActionError.AddMember("queueId", _QueueId)
-
-	BatchGetSessionActionError_jobId = BatchGetSessionActionError.AddMember("jobId", _JobId)
-
-	BatchGetSessionActionError_sessionActionId = BatchGetSessionActionError.AddMember("sessionActionId", _SessionActionId)
-
-	BatchGetSessionActionError_code = BatchGetSessionActionError.AddMember("code", BatchGetSessionActionErrorCode)
-
-	BatchGetSessionActionError_message = BatchGetSessionActionError.AddMember("message", _String)
-
-	_BatchGetSessionActionErrors_member = _BatchGetSessionActionErrors.AddMember("member", BatchGetSessionActionError)
-
-	BatchGetSessionActionIdentifier_farmId = BatchGetSessionActionIdentifier.AddMember("farmId", _FarmId)
-
-	BatchGetSessionActionIdentifier_queueId = BatchGetSessionActionIdentifier.AddMember("queueId", _QueueId)
-
-	BatchGetSessionActionIdentifier_jobId = BatchGetSessionActionIdentifier.AddMember("jobId", _JobId)
-
-	BatchGetSessionActionIdentifier_sessionActionId = BatchGetSessionActionIdentifier.AddMember("sessionActionId", _SessionActionId)
-
-	_BatchGetSessionActionIdentifiers_member = _BatchGetSessionActionIdentifiers.AddMember("member", BatchGetSessionActionIdentifier)
-
-	SessionActionStatus_ASSIGNED = SessionActionStatus.AddMember("ASSIGNED", smithyprelude.Unit)
-
-	SessionActionStatus_RUNNING = SessionActionStatus.AddMember("RUNNING", smithyprelude.Unit)
-
-	SessionActionStatus_CANCELING = SessionActionStatus.AddMember("CANCELING", smithyprelude.Unit)
-
-	SessionActionStatus_SUCCEEDED = SessionActionStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	SessionActionStatus_FAILED = SessionActionStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	SessionActionStatus_INTERRUPTED = SessionActionStatus.AddMember("INTERRUPTED", smithyprelude.Unit)
-
-	SessionActionStatus_CANCELED = SessionActionStatus.AddMember("CANCELED", smithyprelude.Unit)
-
-	SessionActionStatus_NEVER_ATTEMPTED = SessionActionStatus.AddMember("NEVER_ATTEMPTED", smithyprelude.Unit)
-
-	SessionActionStatus_SCHEDULED = SessionActionStatus.AddMember("SCHEDULED", smithyprelude.Unit)
-
-	SessionActionStatus_RECLAIMING = SessionActionStatus.AddMember("RECLAIMING", smithyprelude.Unit)
-
-	SessionActionStatus_RECLAIMED = SessionActionStatus.AddMember("RECLAIMED", smithyprelude.Unit)
-
-	TaskRunManifestPropertiesResponse_outputManifestPath = TaskRunManifestPropertiesResponse.AddMember("outputManifestPath", _String)
-
-	TaskRunManifestPropertiesResponse_outputManifestHash = TaskRunManifestPropertiesResponse.AddMember("outputManifestHash", _String)
-
-	_TaskRunManifestPropertiesListResponse_member = _TaskRunManifestPropertiesListResponse.AddMember("member", TaskRunManifestPropertiesResponse)
-
-	EnvironmentEnterSessionActionDefinition_environmentId = EnvironmentEnterSessionActionDefinition.AddMember("environmentId", _EnvironmentId)
-
-	EnvironmentExitSessionActionDefinition_environmentId = EnvironmentExitSessionActionDefinition.AddMember("environmentId", _EnvironmentId)
-
-	TaskRunSessionActionDefinition_taskId = TaskRunSessionActionDefinition.AddMember("taskId", _TaskId)
-
-	TaskRunSessionActionDefinition_stepId = TaskRunSessionActionDefinition.AddMember("stepId", _StepId)
-
-	TaskRunSessionActionDefinition_parameters = TaskRunSessionActionDefinition.AddMember("parameters", _TaskParameters)
-
-	SyncInputJobAttachmentsSessionActionDefinition_stepId = SyncInputJobAttachmentsSessionActionDefinition.AddMember("stepId", _StepId)
-
-	SessionActionDefinition_envEnter = SessionActionDefinition.AddMember("envEnter", EnvironmentEnterSessionActionDefinition)
-
-	SessionActionDefinition_envExit = SessionActionDefinition.AddMember("envExit", EnvironmentExitSessionActionDefinition)
-
-	SessionActionDefinition_taskRun = SessionActionDefinition.AddMember("taskRun", TaskRunSessionActionDefinition)
-
-	SessionActionDefinition_syncInputJobAttachments = SessionActionDefinition.AddMember("syncInputJobAttachments", SyncInputJobAttachmentsSessionActionDefinition)
-
-	BatchGetSessionActionItem_farmId = BatchGetSessionActionItem.AddMember("farmId", _FarmId)
-
-	BatchGetSessionActionItem_queueId = BatchGetSessionActionItem.AddMember("queueId", _QueueId)
-
-	BatchGetSessionActionItem_jobId = BatchGetSessionActionItem.AddMember("jobId", _JobId)
-
-	BatchGetSessionActionItem_sessionActionId = BatchGetSessionActionItem.AddMember("sessionActionId", _SessionActionId)
-
-	BatchGetSessionActionItem_status = BatchGetSessionActionItem.AddMember("status", SessionActionStatus)
-
-	BatchGetSessionActionItem_startedAt = BatchGetSessionActionItem.AddMember("startedAt", _StartedAt)
-
-	BatchGetSessionActionItem_endedAt = BatchGetSessionActionItem.AddMember("endedAt", _EndedAt)
-
-	BatchGetSessionActionItem_workerUpdatedAt = BatchGetSessionActionItem.AddMember("workerUpdatedAt", _Timestamp)
-
-	BatchGetSessionActionItem_progressPercent = BatchGetSessionActionItem.AddMember("progressPercent", _SessionActionProgressPercent)
-
-	BatchGetSessionActionItem_manifests = BatchGetSessionActionItem.AddMember("manifests", _TaskRunManifestPropertiesListResponse)
-
-	BatchGetSessionActionItem_sessionId = BatchGetSessionActionItem.AddMember("sessionId", _SessionId)
-
-	BatchGetSessionActionItem_processExitCode = BatchGetSessionActionItem.AddMember("processExitCode", _ProcessExitCode)
-
-	BatchGetSessionActionItem_progressMessage = BatchGetSessionActionItem.AddMember("progressMessage", _SessionActionProgressMessage)
-
-	BatchGetSessionActionItem_acquiredLimits = BatchGetSessionActionItem.AddMember("acquiredLimits", _AcquiredLimits)
-
-	BatchGetSessionActionItem_definition = BatchGetSessionActionItem.AddMember("definition", SessionActionDefinition)
-
-	_BatchGetSessionActionItems_member = _BatchGetSessionActionItems.AddMember("member", BatchGetSessionActionItem)
-
-	BatchGetSessionErrorCode_InternalServerErrorException = BatchGetSessionErrorCode.AddMember("InternalServerErrorException", smithyprelude.Unit)
-
-	BatchGetSessionErrorCode_ResourceNotFoundException = BatchGetSessionErrorCode.AddMember("ResourceNotFoundException", smithyprelude.Unit)
-
-	BatchGetSessionErrorCode_ValidationException = BatchGetSessionErrorCode.AddMember("ValidationException", smithyprelude.Unit)
-
-	BatchGetSessionError_farmId = BatchGetSessionError.AddMember("farmId", _FarmId)
-
-	BatchGetSessionError_queueId = BatchGetSessionError.AddMember("queueId", _QueueId)
-
-	BatchGetSessionError_jobId = BatchGetSessionError.AddMember("jobId", _JobId)
-
-	BatchGetSessionError_sessionId = BatchGetSessionError.AddMember("sessionId", _SessionId)
-
-	BatchGetSessionError_code = BatchGetSessionError.AddMember("code", BatchGetSessionErrorCode)
-
-	BatchGetSessionError_message = BatchGetSessionError.AddMember("message", _String)
-
-	_BatchGetSessionErrors_member = _BatchGetSessionErrors.AddMember("member", BatchGetSessionError)
-
-	BatchGetSessionIdentifier_farmId = BatchGetSessionIdentifier.AddMember("farmId", _FarmId)
-
-	BatchGetSessionIdentifier_queueId = BatchGetSessionIdentifier.AddMember("queueId", _QueueId)
-
-	BatchGetSessionIdentifier_jobId = BatchGetSessionIdentifier.AddMember("jobId", _JobId)
-
-	BatchGetSessionIdentifier_sessionId = BatchGetSessionIdentifier.AddMember("sessionId", _SessionId)
-
-	_BatchGetSessionIdentifiers_member = _BatchGetSessionIdentifiers.AddMember("member", BatchGetSessionIdentifier)
-
-	SessionLifecycleStatus_STARTED = SessionLifecycleStatus.AddMember("STARTED", smithyprelude.Unit)
-
-	SessionLifecycleStatus_UPDATE_IN_PROGRESS = SessionLifecycleStatus.AddMember("UPDATE_IN_PROGRESS", smithyprelude.Unit)
-
-	SessionLifecycleStatus_UPDATE_SUCCEEDED = SessionLifecycleStatus.AddMember("UPDATE_SUCCEEDED", smithyprelude.Unit)
-
-	SessionLifecycleStatus_UPDATE_FAILED = SessionLifecycleStatus.AddMember("UPDATE_FAILED", smithyprelude.Unit)
-
-	SessionLifecycleStatus_ENDED = SessionLifecycleStatus.AddMember("ENDED", smithyprelude.Unit)
-
-	SessionLifecycleTargetStatus_ENDED = SessionLifecycleTargetStatus.AddMember("ENDED", smithyprelude.Unit)
-
-	_IpV4Addresses_member = _IpV4Addresses.AddMember("member", _IpV4Address)
-
-	_IpV6Addresses_member = _IpV6Addresses.AddMember("member", _IpV6Address)
-
-	IpAddresses_ipV4Addresses = IpAddresses.AddMember("ipV4Addresses", _IpV4Addresses)
-
-	IpAddresses_ipV6Addresses = IpAddresses.AddMember("ipV6Addresses", _IpV6Addresses)
-
-	HostPropertiesResponse_ipAddresses = HostPropertiesResponse.AddMember("ipAddresses", IpAddresses)
-
-	HostPropertiesResponse_hostName = HostPropertiesResponse.AddMember("hostName", _HostName)
-
-	HostPropertiesResponse_ec2InstanceArn = HostPropertiesResponse.AddMember("ec2InstanceArn", _String)
-
-	HostPropertiesResponse_ec2InstanceType = HostPropertiesResponse.AddMember("ec2InstanceType", _InstanceType)
-
-	BatchGetSessionItem_farmId = BatchGetSessionItem.AddMember("farmId", _FarmId)
-
-	BatchGetSessionItem_queueId = BatchGetSessionItem.AddMember("queueId", _QueueId)
-
-	BatchGetSessionItem_jobId = BatchGetSessionItem.AddMember("jobId", _JobId)
-
-	BatchGetSessionItem_sessionId = BatchGetSessionItem.AddMember("sessionId", _SessionId)
-
-	BatchGetSessionItem_fleetId = BatchGetSessionItem.AddMember("fleetId", _FleetId)
-
-	BatchGetSessionItem_workerId = BatchGetSessionItem.AddMember("workerId", _WorkerId)
-
-	BatchGetSessionItem_startedAt = BatchGetSessionItem.AddMember("startedAt", _StartedAt)
-
-	BatchGetSessionItem_lifecycleStatus = BatchGetSessionItem.AddMember("lifecycleStatus", SessionLifecycleStatus)
-
-	BatchGetSessionItem_endedAt = BatchGetSessionItem.AddMember("endedAt", _EndedAt)
-
-	BatchGetSessionItem_targetLifecycleStatus = BatchGetSessionItem.AddMember("targetLifecycleStatus", SessionLifecycleTargetStatus)
-
-	BatchGetSessionItem_updatedAt = BatchGetSessionItem.AddMember("updatedAt", _UpdatedAt)
-
-	BatchGetSessionItem_updatedBy = BatchGetSessionItem.AddMember("updatedBy", _UpdatedBy)
-
-	BatchGetSessionItem_log = BatchGetSessionItem.AddMember("log", LogConfiguration)
-
-	BatchGetSessionItem_hostProperties = BatchGetSessionItem.AddMember("hostProperties", HostPropertiesResponse)
-
-	BatchGetSessionItem_workerLog = BatchGetSessionItem.AddMember("workerLog", LogConfiguration)
-
-	_BatchGetSessionItems_member = _BatchGetSessionItems.AddMember("member", BatchGetSessionItem)
-
-	BatchGetStepErrorCode_InternalServerErrorException = BatchGetStepErrorCode.AddMember("InternalServerErrorException", smithyprelude.Unit)
-
-	BatchGetStepErrorCode_ResourceNotFoundException = BatchGetStepErrorCode.AddMember("ResourceNotFoundException", smithyprelude.Unit)
-
-	BatchGetStepErrorCode_ValidationException = BatchGetStepErrorCode.AddMember("ValidationException", smithyprelude.Unit)
-
-	BatchGetStepErrorCode_AccessDeniedException = BatchGetStepErrorCode.AddMember("AccessDeniedException", smithyprelude.Unit)
-
-	BatchGetStepErrorCode_ThrottlingException = BatchGetStepErrorCode.AddMember("ThrottlingException", smithyprelude.Unit)
-
-	BatchGetStepError_farmId = BatchGetStepError.AddMember("farmId", _FarmId)
-
-	BatchGetStepError_queueId = BatchGetStepError.AddMember("queueId", _QueueId)
-
-	BatchGetStepError_jobId = BatchGetStepError.AddMember("jobId", _JobId)
-
-	BatchGetStepError_stepId = BatchGetStepError.AddMember("stepId", _StepId)
-
-	BatchGetStepError_code = BatchGetStepError.AddMember("code", BatchGetStepErrorCode)
-
-	BatchGetStepError_message = BatchGetStepError.AddMember("message", _String)
-
-	_BatchGetStepErrors_member = _BatchGetStepErrors.AddMember("member", BatchGetStepError)
-
-	BatchGetStepIdentifier_farmId = BatchGetStepIdentifier.AddMember("farmId", _FarmId)
-
-	BatchGetStepIdentifier_queueId = BatchGetStepIdentifier.AddMember("queueId", _QueueId)
-
-	BatchGetStepIdentifier_jobId = BatchGetStepIdentifier.AddMember("jobId", _JobId)
-
-	BatchGetStepIdentifier_stepId = BatchGetStepIdentifier.AddMember("stepId", _StepId)
-
-	_BatchGetStepIdentifiers_member = _BatchGetStepIdentifiers.AddMember("member", BatchGetStepIdentifier)
-
-	StepLifecycleStatus_CREATE_COMPLETE = StepLifecycleStatus.AddMember("CREATE_COMPLETE", smithyprelude.Unit)
-
-	StepLifecycleStatus_UPDATE_IN_PROGRESS = StepLifecycleStatus.AddMember("UPDATE_IN_PROGRESS", smithyprelude.Unit)
-
-	StepLifecycleStatus_UPDATE_FAILED = StepLifecycleStatus.AddMember("UPDATE_FAILED", smithyprelude.Unit)
-
-	StepLifecycleStatus_UPDATE_SUCCEEDED = StepLifecycleStatus.AddMember("UPDATE_SUCCEEDED", smithyprelude.Unit)
-
-	StepTargetTaskRunStatus_READY = StepTargetTaskRunStatus.AddMember("READY", smithyprelude.Unit)
-
-	StepTargetTaskRunStatus_FAILED = StepTargetTaskRunStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	StepTargetTaskRunStatus_SUCCEEDED = StepTargetTaskRunStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	StepTargetTaskRunStatus_CANCELED = StepTargetTaskRunStatus.AddMember("CANCELED", smithyprelude.Unit)
-
-	StepTargetTaskRunStatus_SUSPENDED = StepTargetTaskRunStatus.AddMember("SUSPENDED", smithyprelude.Unit)
-
-	StepTargetTaskRunStatus_PENDING = StepTargetTaskRunStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	DependencyCounts_dependenciesResolved = DependencyCounts.AddMember("dependenciesResolved", _Integer)
-
-	DependencyCounts_dependenciesUnresolved = DependencyCounts.AddMember("dependenciesUnresolved", _Integer)
-
-	DependencyCounts_consumersResolved = DependencyCounts.AddMember("consumersResolved", _Integer)
-
-	DependencyCounts_consumersUnresolved = DependencyCounts.AddMember("consumersUnresolved", _Integer)
-
-	_ListAttributeCapabilityValue_member = _ListAttributeCapabilityValue.AddMember("member", _AttributeCapabilityValue)
-
-	StepAttributeCapability_name = StepAttributeCapability.AddMember("name", _AttributeCapabilityName)
-
-	StepAttributeCapability_anyOf = StepAttributeCapability.AddMember("anyOf", _ListAttributeCapabilityValue)
-
-	StepAttributeCapability_allOf = StepAttributeCapability.AddMember("allOf", _ListAttributeCapabilityValue)
-
-	_StepAttributeCapabilities_member = _StepAttributeCapabilities.AddMember("member", StepAttributeCapability)
-
-	StepAmountCapability_name = StepAmountCapability.AddMember("name", _AmountCapabilityName)
-
-	StepAmountCapability_min = StepAmountCapability.AddMember("min", _Double)
-
-	StepAmountCapability_max = StepAmountCapability.AddMember("max", _Double)
-
-	StepAmountCapability_value = StepAmountCapability.AddMember("value", _Double)
-
-	_StepAmountCapabilities_member = _StepAmountCapabilities.AddMember("member", StepAmountCapability)
-
-	StepRequiredCapabilities_attributes = StepRequiredCapabilities.AddMember("attributes", _StepAttributeCapabilities)
-
-	StepRequiredCapabilities_amounts = StepRequiredCapabilities.AddMember("amounts", _StepAmountCapabilities)
-
-	StepParameterType_INT = StepParameterType.AddMember("INT", smithyprelude.Unit)
-
-	StepParameterType_FLOAT = StepParameterType.AddMember("FLOAT", smithyprelude.Unit)
-
-	StepParameterType_STRING = StepParameterType.AddMember("STRING", smithyprelude.Unit)
-
-	StepParameterType_PATH = StepParameterType.AddMember("PATH", smithyprelude.Unit)
-
-	StepParameterType_CHUNK_INT = StepParameterType.AddMember("CHUNK_INT", smithyprelude.Unit)
-
-	RangeConstraint_CONTIGUOUS = RangeConstraint.AddMember("CONTIGUOUS", smithyprelude.Unit)
-
-	RangeConstraint_NONCONTIGUOUS = RangeConstraint.AddMember("NONCONTIGUOUS", smithyprelude.Unit)
-
-	StepParameterChunks_defaultTaskCount = StepParameterChunks.AddMember("defaultTaskCount", _DefaultTaskCount)
-
-	StepParameterChunks_targetRuntimeSeconds = StepParameterChunks.AddMember("targetRuntimeSeconds", _TargetRuntimeSeconds)
-
-	StepParameterChunks_rangeConstraint = StepParameterChunks.AddMember("rangeConstraint", RangeConstraint)
-
-	StepParameter_name = StepParameter.AddMember("name", _StepParameterName)
-
-	StepParameter_type = StepParameter.AddMember("type", StepParameterType)
-
-	StepParameter_chunks = StepParameter.AddMember("chunks", StepParameterChunks)
-
-	_StepParameterList_member = _StepParameterList.AddMember("member", StepParameter)
-
-	ParameterSpace_parameters = ParameterSpace.AddMember("parameters", _StepParameterList)
-
-	ParameterSpace_combination = ParameterSpace.AddMember("combination", _CombinationExpression)
-
-	BatchGetStepItem_farmId = BatchGetStepItem.AddMember("farmId", _FarmId)
-
-	BatchGetStepItem_queueId = BatchGetStepItem.AddMember("queueId", _QueueId)
-
-	BatchGetStepItem_jobId = BatchGetStepItem.AddMember("jobId", _JobId)
-
-	BatchGetStepItem_stepId = BatchGetStepItem.AddMember("stepId", _StepId)
-
-	BatchGetStepItem_name = BatchGetStepItem.AddMember("name", _StepName)
-
-	BatchGetStepItem_lifecycleStatus = BatchGetStepItem.AddMember("lifecycleStatus", StepLifecycleStatus)
-
-	BatchGetStepItem_lifecycleStatusMessage = BatchGetStepItem.AddMember("lifecycleStatusMessage", _String)
-
-	BatchGetStepItem_taskRunStatus = BatchGetStepItem.AddMember("taskRunStatus", TaskRunStatus)
-
-	BatchGetStepItem_taskRunStatusCounts = BatchGetStepItem.AddMember("taskRunStatusCounts", _TaskRunStatusCounts)
-
-	BatchGetStepItem_taskFailureRetryCount = BatchGetStepItem.AddMember("taskFailureRetryCount", _TaskFailureRetryCount)
-
-	BatchGetStepItem_targetTaskRunStatus = BatchGetStepItem.AddMember("targetTaskRunStatus", StepTargetTaskRunStatus)
-
-	BatchGetStepItem_createdAt = BatchGetStepItem.AddMember("createdAt", _CreatedAt)
-
-	BatchGetStepItem_createdBy = BatchGetStepItem.AddMember("createdBy", _CreatedBy)
-
-	BatchGetStepItem_updatedAt = BatchGetStepItem.AddMember("updatedAt", _UpdatedAt)
-
-	BatchGetStepItem_updatedBy = BatchGetStepItem.AddMember("updatedBy", _UpdatedBy)
-
-	BatchGetStepItem_startedAt = BatchGetStepItem.AddMember("startedAt", _StartedAt)
-
-	BatchGetStepItem_endedAt = BatchGetStepItem.AddMember("endedAt", _EndedAt)
-
-	BatchGetStepItem_dependencyCounts = BatchGetStepItem.AddMember("dependencyCounts", DependencyCounts)
-
-	BatchGetStepItem_requiredCapabilities = BatchGetStepItem.AddMember("requiredCapabilities", StepRequiredCapabilities)
-
-	BatchGetStepItem_parameterSpace = BatchGetStepItem.AddMember("parameterSpace", ParameterSpace)
-
-	BatchGetStepItem_description = BatchGetStepItem.AddMember("description", _StepDescription)
-
-	_BatchGetStepItems_member = _BatchGetStepItems.AddMember("member", BatchGetStepItem)
-
-	BatchGetTaskErrorCode_InternalServerErrorException = BatchGetTaskErrorCode.AddMember("InternalServerErrorException", smithyprelude.Unit)
-
-	BatchGetTaskErrorCode_ResourceNotFoundException = BatchGetTaskErrorCode.AddMember("ResourceNotFoundException", smithyprelude.Unit)
-
-	BatchGetTaskErrorCode_ValidationException = BatchGetTaskErrorCode.AddMember("ValidationException", smithyprelude.Unit)
-
-	BatchGetTaskErrorCode_AccessDeniedException = BatchGetTaskErrorCode.AddMember("AccessDeniedException", smithyprelude.Unit)
-
-	BatchGetTaskErrorCode_ThrottlingException = BatchGetTaskErrorCode.AddMember("ThrottlingException", smithyprelude.Unit)
-
-	BatchGetTaskError_farmId = BatchGetTaskError.AddMember("farmId", _FarmId)
-
-	BatchGetTaskError_queueId = BatchGetTaskError.AddMember("queueId", _QueueId)
-
-	BatchGetTaskError_jobId = BatchGetTaskError.AddMember("jobId", _JobId)
-
-	BatchGetTaskError_stepId = BatchGetTaskError.AddMember("stepId", _StepId)
-
-	BatchGetTaskError_taskId = BatchGetTaskError.AddMember("taskId", _TaskId)
-
-	BatchGetTaskError_code = BatchGetTaskError.AddMember("code", BatchGetTaskErrorCode)
-
-	BatchGetTaskError_message = BatchGetTaskError.AddMember("message", _String)
-
-	_BatchGetTaskErrors_member = _BatchGetTaskErrors.AddMember("member", BatchGetTaskError)
-
-	BatchGetTaskIdentifier_farmId = BatchGetTaskIdentifier.AddMember("farmId", _FarmId)
-
-	BatchGetTaskIdentifier_queueId = BatchGetTaskIdentifier.AddMember("queueId", _QueueId)
-
-	BatchGetTaskIdentifier_jobId = BatchGetTaskIdentifier.AddMember("jobId", _JobId)
-
-	BatchGetTaskIdentifier_stepId = BatchGetTaskIdentifier.AddMember("stepId", _StepId)
-
-	BatchGetTaskIdentifier_taskId = BatchGetTaskIdentifier.AddMember("taskId", _TaskId)
-
-	_BatchGetTaskIdentifiers_member = _BatchGetTaskIdentifiers.AddMember("member", BatchGetTaskIdentifier)
-
-	TaskTargetRunStatus_READY = TaskTargetRunStatus.AddMember("READY", smithyprelude.Unit)
-
-	TaskTargetRunStatus_FAILED = TaskTargetRunStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	TaskTargetRunStatus_SUCCEEDED = TaskTargetRunStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	TaskTargetRunStatus_CANCELED = TaskTargetRunStatus.AddMember("CANCELED", smithyprelude.Unit)
-
-	TaskTargetRunStatus_SUSPENDED = TaskTargetRunStatus.AddMember("SUSPENDED", smithyprelude.Unit)
-
-	TaskTargetRunStatus_PENDING = TaskTargetRunStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	BatchGetTaskItem_farmId = BatchGetTaskItem.AddMember("farmId", _FarmId)
-
-	BatchGetTaskItem_queueId = BatchGetTaskItem.AddMember("queueId", _QueueId)
-
-	BatchGetTaskItem_jobId = BatchGetTaskItem.AddMember("jobId", _JobId)
-
-	BatchGetTaskItem_stepId = BatchGetTaskItem.AddMember("stepId", _StepId)
-
-	BatchGetTaskItem_taskId = BatchGetTaskItem.AddMember("taskId", _TaskId)
-
-	BatchGetTaskItem_createdAt = BatchGetTaskItem.AddMember("createdAt", _CreatedAt)
-
-	BatchGetTaskItem_createdBy = BatchGetTaskItem.AddMember("createdBy", _CreatedBy)
-
-	BatchGetTaskItem_runStatus = BatchGetTaskItem.AddMember("runStatus", TaskRunStatus)
-
-	BatchGetTaskItem_targetRunStatus = BatchGetTaskItem.AddMember("targetRunStatus", TaskTargetRunStatus)
-
-	BatchGetTaskItem_failureRetryCount = BatchGetTaskItem.AddMember("failureRetryCount", _TaskRetryCount)
-
-	BatchGetTaskItem_startedAt = BatchGetTaskItem.AddMember("startedAt", _StartedAt)
-
-	BatchGetTaskItem_endedAt = BatchGetTaskItem.AddMember("endedAt", _EndedAt)
-
-	BatchGetTaskItem_updatedAt = BatchGetTaskItem.AddMember("updatedAt", _UpdatedAt)
-
-	BatchGetTaskItem_updatedBy = BatchGetTaskItem.AddMember("updatedBy", _UpdatedBy)
-
-	BatchGetTaskItem_latestSessionActionId = BatchGetTaskItem.AddMember("latestSessionActionId", _SessionActionId)
-
-	BatchGetTaskItem_parameters = BatchGetTaskItem.AddMember("parameters", _TaskParameters)
-
-	_BatchGetTaskItems_member = _BatchGetTaskItems.AddMember("member", BatchGetTaskItem)
-
-	BatchGetWorkerErrorCode_InternalServerErrorException = BatchGetWorkerErrorCode.AddMember("InternalServerErrorException", smithyprelude.Unit)
-
-	BatchGetWorkerErrorCode_ResourceNotFoundException = BatchGetWorkerErrorCode.AddMember("ResourceNotFoundException", smithyprelude.Unit)
-
-	BatchGetWorkerErrorCode_ValidationException = BatchGetWorkerErrorCode.AddMember("ValidationException", smithyprelude.Unit)
-
-	BatchGetWorkerError_farmId = BatchGetWorkerError.AddMember("farmId", _FarmId)
-
-	BatchGetWorkerError_fleetId = BatchGetWorkerError.AddMember("fleetId", _FleetId)
-
-	BatchGetWorkerError_workerId = BatchGetWorkerError.AddMember("workerId", _WorkerId)
-
-	BatchGetWorkerError_code = BatchGetWorkerError.AddMember("code", BatchGetWorkerErrorCode)
-
-	BatchGetWorkerError_message = BatchGetWorkerError.AddMember("message", _String)
-
-	_BatchGetWorkerErrors_member = _BatchGetWorkerErrors.AddMember("member", BatchGetWorkerError)
-
-	BatchGetWorkerIdentifier_farmId = BatchGetWorkerIdentifier.AddMember("farmId", _FarmId)
-
-	BatchGetWorkerIdentifier_fleetId = BatchGetWorkerIdentifier.AddMember("fleetId", _FleetId)
-
-	BatchGetWorkerIdentifier_workerId = BatchGetWorkerIdentifier.AddMember("workerId", _WorkerId)
-
-	_BatchGetWorkerIdentifiers_member = _BatchGetWorkerIdentifiers.AddMember("member", BatchGetWorkerIdentifier)
-
-	WorkerStatus_CREATED = WorkerStatus.AddMember("CREATED", smithyprelude.Unit)
-
-	WorkerStatus_STARTED = WorkerStatus.AddMember("STARTED", smithyprelude.Unit)
-
-	WorkerStatus_STOPPING = WorkerStatus.AddMember("STOPPING", smithyprelude.Unit)
-
-	WorkerStatus_STOPPED = WorkerStatus.AddMember("STOPPED", smithyprelude.Unit)
-
-	WorkerStatus_NOT_RESPONDING = WorkerStatus.AddMember("NOT_RESPONDING", smithyprelude.Unit)
-
-	WorkerStatus_NOT_COMPATIBLE = WorkerStatus.AddMember("NOT_COMPATIBLE", smithyprelude.Unit)
-
-	WorkerStatus_RUNNING = WorkerStatus.AddMember("RUNNING", smithyprelude.Unit)
-
-	WorkerStatus_IDLE = WorkerStatus.AddMember("IDLE", smithyprelude.Unit)
-
-	BatchGetWorkerItem_farmId = BatchGetWorkerItem.AddMember("farmId", _FarmId)
-
-	BatchGetWorkerItem_fleetId = BatchGetWorkerItem.AddMember("fleetId", _FleetId)
-
-	BatchGetWorkerItem_workerId = BatchGetWorkerItem.AddMember("workerId", _WorkerId)
-
-	BatchGetWorkerItem_hostProperties = BatchGetWorkerItem.AddMember("hostProperties", HostPropertiesResponse)
-
-	BatchGetWorkerItem_status = BatchGetWorkerItem.AddMember("status", WorkerStatus)
-
-	BatchGetWorkerItem_log = BatchGetWorkerItem.AddMember("log", LogConfiguration)
-
-	BatchGetWorkerItem_createdAt = BatchGetWorkerItem.AddMember("createdAt", _CreatedAt)
-
-	BatchGetWorkerItem_createdBy = BatchGetWorkerItem.AddMember("createdBy", _CreatedBy)
-
-	BatchGetWorkerItem_updatedAt = BatchGetWorkerItem.AddMember("updatedAt", _UpdatedAt)
-
-	BatchGetWorkerItem_updatedBy = BatchGetWorkerItem.AddMember("updatedBy", _UpdatedBy)
-
-	_BatchGetWorkerItems_member = _BatchGetWorkerItems.AddMember("member", BatchGetWorkerItem)
-
-	BatchUpdateJobErrorCode_ConflictException = BatchUpdateJobErrorCode.AddMember("ConflictException", smithyprelude.Unit)
-
-	BatchUpdateJobErrorCode_InternalServerErrorException = BatchUpdateJobErrorCode.AddMember("InternalServerErrorException", smithyprelude.Unit)
-
-	BatchUpdateJobErrorCode_ResourceNotFoundException = BatchUpdateJobErrorCode.AddMember("ResourceNotFoundException", smithyprelude.Unit)
-
-	BatchUpdateJobErrorCode_ValidationException = BatchUpdateJobErrorCode.AddMember("ValidationException", smithyprelude.Unit)
-
-	BatchUpdateJobErrorCode_AccessDeniedException = BatchUpdateJobErrorCode.AddMember("AccessDeniedException", smithyprelude.Unit)
-
-	BatchUpdateJobErrorCode_ThrottlingException = BatchUpdateJobErrorCode.AddMember("ThrottlingException", smithyprelude.Unit)
-
-	BatchUpdateJobError_farmId = BatchUpdateJobError.AddMember("farmId", _FarmId)
-
-	BatchUpdateJobError_queueId = BatchUpdateJobError.AddMember("queueId", _QueueId)
-
-	BatchUpdateJobError_jobId = BatchUpdateJobError.AddMember("jobId", _JobId)
-
-	BatchUpdateJobError_code = BatchUpdateJobError.AddMember("code", BatchUpdateJobErrorCode)
-
-	BatchUpdateJobError_message = BatchUpdateJobError.AddMember("message", _String)
-
-	_BatchUpdateJobErrors_member = _BatchUpdateJobErrors.AddMember("member", BatchUpdateJobError)
-
-	UpdateJobLifecycleStatus_ARCHIVED = UpdateJobLifecycleStatus.AddMember("ARCHIVED", smithyprelude.Unit)
-
-	BatchUpdateJobItem_farmId = BatchUpdateJobItem.AddMember("farmId", _FarmId)
-
-	BatchUpdateJobItem_queueId = BatchUpdateJobItem.AddMember("queueId", _QueueId)
-
-	BatchUpdateJobItem_jobId = BatchUpdateJobItem.AddMember("jobId", _JobId)
-
-	BatchUpdateJobItem_targetTaskRunStatus = BatchUpdateJobItem.AddMember("targetTaskRunStatus", JobTargetTaskRunStatus)
-
-	BatchUpdateJobItem_priority = BatchUpdateJobItem.AddMember("priority", _JobPriority)
-
-	BatchUpdateJobItem_maxFailedTasksCount = BatchUpdateJobItem.AddMember("maxFailedTasksCount", _MaxFailedTasksCount)
-
-	BatchUpdateJobItem_maxRetriesPerTask = BatchUpdateJobItem.AddMember("maxRetriesPerTask", _MaxRetriesPerTask)
-
-	BatchUpdateJobItem_lifecycleStatus = BatchUpdateJobItem.AddMember("lifecycleStatus", UpdateJobLifecycleStatus)
-
-	BatchUpdateJobItem_maxWorkerCount = BatchUpdateJobItem.AddMember("maxWorkerCount", _MaxWorkerCount)
-
-	BatchUpdateJobItem_name = BatchUpdateJobItem.AddMember("name", _JobName)
-
-	BatchUpdateJobItem_description = BatchUpdateJobItem.AddMember("description", _JobDescriptionOverride)
-
-	_BatchUpdateJobItems_member = _BatchUpdateJobItems.AddMember("member", BatchUpdateJobItem)
-
-	BatchUpdateTaskErrorCode_ConflictException = BatchUpdateTaskErrorCode.AddMember("ConflictException", smithyprelude.Unit)
-
-	BatchUpdateTaskErrorCode_InternalServerErrorException = BatchUpdateTaskErrorCode.AddMember("InternalServerErrorException", smithyprelude.Unit)
-
-	BatchUpdateTaskErrorCode_ResourceNotFoundException = BatchUpdateTaskErrorCode.AddMember("ResourceNotFoundException", smithyprelude.Unit)
-
-	BatchUpdateTaskErrorCode_ValidationException = BatchUpdateTaskErrorCode.AddMember("ValidationException", smithyprelude.Unit)
-
-	BatchUpdateTaskErrorCode_AccessDeniedException = BatchUpdateTaskErrorCode.AddMember("AccessDeniedException", smithyprelude.Unit)
-
-	BatchUpdateTaskErrorCode_ThrottlingException = BatchUpdateTaskErrorCode.AddMember("ThrottlingException", smithyprelude.Unit)
-
-	BatchUpdateTaskError_farmId = BatchUpdateTaskError.AddMember("farmId", _FarmId)
-
-	BatchUpdateTaskError_queueId = BatchUpdateTaskError.AddMember("queueId", _QueueId)
-
-	BatchUpdateTaskError_jobId = BatchUpdateTaskError.AddMember("jobId", _JobId)
-
-	BatchUpdateTaskError_stepId = BatchUpdateTaskError.AddMember("stepId", _StepId)
-
-	BatchUpdateTaskError_taskId = BatchUpdateTaskError.AddMember("taskId", _TaskId)
-
-	BatchUpdateTaskError_code = BatchUpdateTaskError.AddMember("code", BatchUpdateTaskErrorCode)
-
-	BatchUpdateTaskError_message = BatchUpdateTaskError.AddMember("message", _String)
-
-	_BatchUpdateTaskErrors_member = _BatchUpdateTaskErrors.AddMember("member", BatchUpdateTaskError)
-
-	BatchUpdateTaskItem_farmId = BatchUpdateTaskItem.AddMember("farmId", _FarmId)
-
-	BatchUpdateTaskItem_queueId = BatchUpdateTaskItem.AddMember("queueId", _QueueId)
-
-	BatchUpdateTaskItem_jobId = BatchUpdateTaskItem.AddMember("jobId", _JobId)
-
-	BatchUpdateTaskItem_stepId = BatchUpdateTaskItem.AddMember("stepId", _StepId)
-
-	BatchUpdateTaskItem_taskId = BatchUpdateTaskItem.AddMember("taskId", _TaskId)
-
-	BatchUpdateTaskItem_targetRunStatus = BatchUpdateTaskItem.AddMember("targetRunStatus", TaskTargetRunStatus)
-
-	_BatchUpdateTaskItems_member = _BatchUpdateTaskItems.AddMember("member", BatchUpdateTaskItem)
-
-	BudgetActionType_STOP_SCHEDULING_AND_COMPLETE_TASKS = BudgetActionType.AddMember("STOP_SCHEDULING_AND_COMPLETE_TASKS", smithyprelude.Unit)
-
-	BudgetActionType_STOP_SCHEDULING_AND_CANCEL_TASKS = BudgetActionType.AddMember("STOP_SCHEDULING_AND_CANCEL_TASKS", smithyprelude.Unit)
-
-	BudgetActionToAdd_type = BudgetActionToAdd.AddMember("type", BudgetActionType)
-
-	BudgetActionToAdd_thresholdPercentage = BudgetActionToAdd.AddMember("thresholdPercentage", _ThresholdPercentage)
-
-	BudgetActionToAdd_description = BudgetActionToAdd.AddMember("description", _Description)
-
-	_BudgetActionsToAdd_member = _BudgetActionsToAdd.AddMember("member", BudgetActionToAdd)
-
-	BudgetActionToRemove_type = BudgetActionToRemove.AddMember("type", BudgetActionType)
-
-	BudgetActionToRemove_thresholdPercentage = BudgetActionToRemove.AddMember("thresholdPercentage", _ThresholdPercentage)
-
-	_BudgetActionsToRemove_member = _BudgetActionsToRemove.AddMember("member", BudgetActionToRemove)
-
-	FixedBudgetSchedule_startTime = FixedBudgetSchedule.AddMember("startTime", _StartsAt)
-
-	FixedBudgetSchedule_endTime = FixedBudgetSchedule.AddMember("endTime", _EndsAt)
-
-	BudgetSchedule_fixed = BudgetSchedule.AddMember("fixed", FixedBudgetSchedule)
-
-	BudgetStatus_ACTIVE = BudgetStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	BudgetStatus_INACTIVE = BudgetStatus.AddMember("INACTIVE", smithyprelude.Unit)
-
-	UsageTrackingResource_queueId = UsageTrackingResource.AddMember("queueId", _QueueId)
-
-	ConsumedUsages_approximateDollarUsage = ConsumedUsages.AddMember("approximateDollarUsage", smithyprelude.Float)
-
-	BudgetSummary_budgetId = BudgetSummary.AddMember("budgetId", _BudgetId)
-
-	BudgetSummary_usageTrackingResource = BudgetSummary.AddMember("usageTrackingResource", UsageTrackingResource)
-
-	BudgetSummary_status = BudgetSummary.AddMember("status", BudgetStatus)
-
-	BudgetSummary_displayName = BudgetSummary.AddMember("displayName", _ResourceName)
-
-	BudgetSummary_approximateDollarLimit = BudgetSummary.AddMember("approximateDollarLimit", _ConsumedUsageLimit)
-
-	BudgetSummary_usages = BudgetSummary.AddMember("usages", ConsumedUsages)
-
-	BudgetSummary_createdBy = BudgetSummary.AddMember("createdBy", _CreatedBy)
-
-	BudgetSummary_createdAt = BudgetSummary.AddMember("createdAt", _CreatedAt)
-
-	BudgetSummary_updatedBy = BudgetSummary.AddMember("updatedBy", _UpdatedBy)
-
-	BudgetSummary_updatedAt = BudgetSummary.AddMember("updatedAt", _UpdatedAt)
-
-	BudgetSummary_description = BudgetSummary.AddMember("description", _Description)
-
-	_BudgetSummaries_member = _BudgetSummaries.AddMember("member", BudgetSummary)
-
-	_SessionActionIdList_member = _SessionActionIdList.AddMember("member", _SessionActionId)
-
-	_CancelSessionActions_key = _CancelSessionActions.AddMember("key", _SessionId)
-
-	_CancelSessionActions_value = _CancelSessionActions.AddMember("value", _SessionActionIdList)
-
-	ComparisonOperator_EQUAL = ComparisonOperator.AddMember("EQUAL", smithyprelude.Unit)
-
-	ComparisonOperator_NOT_EQUAL = ComparisonOperator.AddMember("NOT_EQUAL", smithyprelude.Unit)
-
-	ComparisonOperator_GREATER_THAN_EQUAL_TO = ComparisonOperator.AddMember("GREATER_THAN_EQUAL_TO", smithyprelude.Unit)
-
-	ComparisonOperator_GREATER_THAN = ComparisonOperator.AddMember("GREATER_THAN", smithyprelude.Unit)
-
-	ComparisonOperator_LESS_THAN_EQUAL_TO = ComparisonOperator.AddMember("LESS_THAN_EQUAL_TO", smithyprelude.Unit)
-
-	ComparisonOperator_LESS_THAN = ComparisonOperator.AddMember("LESS_THAN", smithyprelude.Unit)
-
-	ComparisonOperator_ANY_EQUALS = ComparisonOperator.AddMember("ANY_EQUALS", smithyprelude.Unit)
-
-	ComparisonOperator_ALL_NOT_EQUALS = ComparisonOperator.AddMember("ALL_NOT_EQUALS", smithyprelude.Unit)
-
-	CompletedStatus_SUCCEEDED = CompletedStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	CompletedStatus_FAILED = CompletedStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	CompletedStatus_INTERRUPTED = CompletedStatus.AddMember("INTERRUPTED", smithyprelude.Unit)
-
-	CompletedStatus_CANCELED = CompletedStatus.AddMember("CANCELED", smithyprelude.Unit)
-
-	CompletedStatus_NEVER_ATTEMPTED = CompletedStatus.AddMember("NEVER_ATTEMPTED", smithyprelude.Unit)
-
-	ConflictExceptionReason_CONFLICT_EXCEPTION = ConflictExceptionReason.AddMember("CONFLICT_EXCEPTION", smithyprelude.Unit)
-
-	ConflictExceptionReason_CONCURRENT_MODIFICATION = ConflictExceptionReason.AddMember("CONCURRENT_MODIFICATION", smithyprelude.Unit)
-
-	ConflictExceptionReason_RESOURCE_ALREADY_EXISTS = ConflictExceptionReason.AddMember("RESOURCE_ALREADY_EXISTS", smithyprelude.Unit)
-
-	ConflictExceptionReason_RESOURCE_IN_USE = ConflictExceptionReason.AddMember("RESOURCE_IN_USE", smithyprelude.Unit)
-
-	ConflictExceptionReason_STATUS_CONFLICT = ConflictExceptionReason.AddMember("STATUS_CONFLICT", smithyprelude.Unit)
-
-	ConflictException_message = ConflictException.AddMember("message", _String)
-
-	ConflictException_reason = ConflictException.AddMember("reason", ConflictExceptionReason)
-
-	ConflictException_resourceId = ConflictException.AddMember("resourceId", _String)
-
-	ConflictException_resourceType = ConflictException.AddMember("resourceType", _String)
-
-	ConflictException_context = ConflictException.AddMember("context", _ExceptionContext)
-
-	CpuArchitectureType_X86_64 = CpuArchitectureType.AddMember("X86_64", smithyprelude.Unit)
-
-	CpuArchitectureType_ARM64 = CpuArchitectureType.AddMember("ARM64", smithyprelude.Unit)
-
-	CreateJobTargetTaskRunStatus_READY = CreateJobTargetTaskRunStatus.AddMember("READY", smithyprelude.Unit)
-
-	CreateJobTargetTaskRunStatus_SUSPENDED = CreateJobTargetTaskRunStatus.AddMember("SUSPENDED", smithyprelude.Unit)
-
-	CustomerManagedAutoScalingConfiguration_standbyWorkerCount = CustomerManagedAutoScalingConfiguration.AddMember("standbyWorkerCount", _MinZeroMaxInteger)
-
-	CustomerManagedAutoScalingConfiguration_workerIdleDurationSeconds = CustomerManagedAutoScalingConfiguration.AddMember("workerIdleDurationSeconds", _MinZeroMaxInteger)
-
-	CustomerManagedAutoScalingConfiguration_scaleOutWorkersPerMinute = CustomerManagedAutoScalingConfiguration.AddMember("scaleOutWorkersPerMinute", _MinOneMaxInteger)
-
-	VCpuCountRange_min = VCpuCountRange.AddMember("min", _MinOneMaxTenThousand)
-
-	VCpuCountRange_max = VCpuCountRange.AddMember("max", _MinOneMaxTenThousand)
-
-	MemoryMiBRange_min = MemoryMiBRange.AddMember("min", _MemoryAmountMiB)
-
-	MemoryMiBRange_max = MemoryMiBRange.AddMember("max", _MemoryAmountMiB)
-
-	CustomerManagedFleetOperatingSystemFamily_WINDOWS = CustomerManagedFleetOperatingSystemFamily.AddMember("WINDOWS", smithyprelude.Unit)
-
-	CustomerManagedFleetOperatingSystemFamily_LINUX = CustomerManagedFleetOperatingSystemFamily.AddMember("LINUX", smithyprelude.Unit)
-
-	CustomerManagedFleetOperatingSystemFamily_MACOS = CustomerManagedFleetOperatingSystemFamily.AddMember("MACOS", smithyprelude.Unit)
-
-	FleetAmountCapability_name = FleetAmountCapability.AddMember("name", _AmountCapabilityName)
-
-	FleetAmountCapability_min = FleetAmountCapability.AddMember("min", smithyprelude.Float)
-
-	FleetAmountCapability_max = FleetAmountCapability.AddMember("max", smithyprelude.Float)
-
-	_CustomFleetAmountCapabilities_member = _CustomFleetAmountCapabilities.AddMember("member", FleetAmountCapability)
-
-	FleetAttributeCapability_name = FleetAttributeCapability.AddMember("name", _AttributeCapabilityName)
-
-	FleetAttributeCapability_values = FleetAttributeCapability.AddMember("values", _AttributeCapabilityValuesList)
-
-	_CustomFleetAttributeCapabilities_member = _CustomFleetAttributeCapabilities.AddMember("member", FleetAttributeCapability)
-
-	CustomerManagedWorkerCapabilities_vCpuCount = CustomerManagedWorkerCapabilities.AddMember("vCpuCount", VCpuCountRange)
-
-	CustomerManagedWorkerCapabilities_memoryMiB = CustomerManagedWorkerCapabilities.AddMember("memoryMiB", MemoryMiBRange)
-
-	CustomerManagedWorkerCapabilities_acceleratorTypes = CustomerManagedWorkerCapabilities.AddMember("acceleratorTypes", _AcceleratorTypes)
-
-	CustomerManagedWorkerCapabilities_acceleratorCount = CustomerManagedWorkerCapabilities.AddMember("acceleratorCount", AcceleratorCountRange)
-
-	CustomerManagedWorkerCapabilities_acceleratorTotalMemoryMiB = CustomerManagedWorkerCapabilities.AddMember("acceleratorTotalMemoryMiB", AcceleratorTotalMemoryMiBRange)
-
-	CustomerManagedWorkerCapabilities_osFamily = CustomerManagedWorkerCapabilities.AddMember("osFamily", CustomerManagedFleetOperatingSystemFamily)
-
-	CustomerManagedWorkerCapabilities_cpuArchitectureType = CustomerManagedWorkerCapabilities.AddMember("cpuArchitectureType", CpuArchitectureType)
-
-	CustomerManagedWorkerCapabilities_customAmounts = CustomerManagedWorkerCapabilities.AddMember("customAmounts", _CustomFleetAmountCapabilities)
-
-	CustomerManagedWorkerCapabilities_customAttributes = CustomerManagedWorkerCapabilities.AddMember("customAttributes", _CustomFleetAttributeCapabilities)
-
-	TagPropagationMode_NO_PROPAGATION = TagPropagationMode.AddMember("NO_PROPAGATION", smithyprelude.Unit)
-
-	TagPropagationMode_PROPAGATE_TAGS_TO_WORKERS_AT_LAUNCH = TagPropagationMode.AddMember("PROPAGATE_TAGS_TO_WORKERS_AT_LAUNCH", smithyprelude.Unit)
-
-	CustomerManagedFleetConfiguration_mode = CustomerManagedFleetConfiguration.AddMember("mode", AutoScalingMode)
-
-	CustomerManagedFleetConfiguration_autoScalingConfiguration = CustomerManagedFleetConfiguration.AddMember("autoScalingConfiguration", CustomerManagedAutoScalingConfiguration)
-
-	CustomerManagedFleetConfiguration_workerCapabilities = CustomerManagedFleetConfiguration.AddMember("workerCapabilities", CustomerManagedWorkerCapabilities)
-
-	CustomerManagedFleetConfiguration_storageProfileId = CustomerManagedFleetConfiguration.AddMember("storageProfileId", _StorageProfileId)
-
-	CustomerManagedFleetConfiguration_tagPropagationMode = CustomerManagedFleetConfiguration.AddMember("tagPropagationMode", TagPropagationMode)
-
-	DateTimeFilterExpression_name = DateTimeFilterExpression.AddMember("name", _String)
-
-	DateTimeFilterExpression_operator = DateTimeFilterExpression.AddMember("operator", ComparisonOperator)
-
-	DateTimeFilterExpression_dateTime = DateTimeFilterExpression.AddMember("dateTime", _Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	DeadlinePrincipalType_USER = DeadlinePrincipalType.AddMember("USER", smithyprelude.Unit)
-
-	DeadlinePrincipalType_GROUP = DeadlinePrincipalType.AddMember("GROUP", smithyprelude.Unit)
-
-	DefaultQueueBudgetAction_NONE = DefaultQueueBudgetAction.AddMember("NONE", smithyprelude.Unit)
-
-	DefaultQueueBudgetAction_STOP_SCHEDULING_AND_COMPLETE_TASKS = DefaultQueueBudgetAction.AddMember("STOP_SCHEDULING_AND_COMPLETE_TASKS", smithyprelude.Unit)
-
-	DefaultQueueBudgetAction_STOP_SCHEDULING_AND_CANCEL_TASKS = DefaultQueueBudgetAction.AddMember("STOP_SCHEDULING_AND_CANCEL_TASKS", smithyprelude.Unit)
-
-	DependencyConsumerResolutionStatus_RESOLVED = DependencyConsumerResolutionStatus.AddMember("RESOLVED", smithyprelude.Unit)
-
-	DependencyConsumerResolutionStatus_UNRESOLVED = DependencyConsumerResolutionStatus.AddMember("UNRESOLVED", smithyprelude.Unit)
-
-	DesiredWorkerStatus_STOPPED = DesiredWorkerStatus.AddMember("STOPPED", smithyprelude.Unit)
-
-	EbsVolumeType_GP3 = EbsVolumeType.AddMember("GP3", smithyprelude.Unit)
-
-	Ec2EbsVolume_sizeGiB = Ec2EbsVolume.AddMember("sizeGiB", _Integer)
-
-	Ec2EbsVolume_iops = Ec2EbsVolume.AddMember("iops", _EbsIops)
-
-	Ec2EbsVolume_throughputMiB = Ec2EbsVolume.AddMember("throughputMiB", _EbsThroughputMiB)
-
-	Ec2MarketType_ON_DEMAND = Ec2MarketType.AddMember("ON_DEMAND", smithyprelude.Unit)
-
-	Ec2MarketType_SPOT = Ec2MarketType.AddMember("SPOT", smithyprelude.Unit)
-
-	Ec2MarketType_WAIT_AND_SAVE = Ec2MarketType.AddMember("WAIT_AND_SAVE", smithyprelude.Unit)
-
-	EnvironmentDetailsIdentifiers_jobId = EnvironmentDetailsIdentifiers.AddMember("jobId", _JobId)
-
-	EnvironmentDetailsIdentifiers_environmentId = EnvironmentDetailsIdentifiers.AddMember("environmentId", _EnvironmentId)
-
-	EnvironmentEnterSessionActionDefinitionSummary_environmentId = EnvironmentEnterSessionActionDefinitionSummary.AddMember("environmentId", _EnvironmentId)
-
-	EnvironmentExitSessionActionDefinitionSummary_environmentId = EnvironmentExitSessionActionDefinitionSummary.AddMember("environmentId", _EnvironmentId)
-
-	EnvironmentTemplateType_JSON = EnvironmentTemplateType.AddMember("JSON", smithyprelude.Unit)
-
-	EnvironmentTemplateType_YAML = EnvironmentTemplateType.AddMember("YAML", smithyprelude.Unit)
-
-	MembershipLevel_VIEWER = MembershipLevel.AddMember("VIEWER", smithyprelude.Unit)
-
-	MembershipLevel_CONTRIBUTOR = MembershipLevel.AddMember("CONTRIBUTOR", smithyprelude.Unit)
-
-	MembershipLevel_OWNER = MembershipLevel.AddMember("OWNER", smithyprelude.Unit)
-
-	MembershipLevel_MANAGER = MembershipLevel.AddMember("MANAGER", smithyprelude.Unit)
-
-	FarmMember_farmId = FarmMember.AddMember("farmId", _FarmId)
-
-	FarmMember_principalId = FarmMember.AddMember("principalId", _IdentityCenterPrincipalId)
-
-	FarmMember_principalType = FarmMember.AddMember("principalType", DeadlinePrincipalType)
-
-	FarmMember_identityStoreId = FarmMember.AddMember("identityStoreId", _IdentityStoreId)
-
-	FarmMember_membershipLevel = FarmMember.AddMember("membershipLevel", MembershipLevel)
-
-	_FarmMembers_member = _FarmMembers.AddMember("member", FarmMember)
-
-	FarmSummary_farmId = FarmSummary.AddMember("farmId", _FarmId)
-
-	FarmSummary_displayName = FarmSummary.AddMember("displayName", _ResourceName)
-
-	FarmSummary_kmsKeyArn = FarmSummary.AddMember("kmsKeyArn", _KmsKeyArn)
-
-	FarmSummary_createdAt = FarmSummary.AddMember("createdAt", _CreatedAt)
-
-	FarmSummary_createdBy = FarmSummary.AddMember("createdBy", _CreatedBy)
-
-	FarmSummary_updatedAt = FarmSummary.AddMember("updatedAt", _UpdatedAt)
-
-	FarmSummary_updatedBy = FarmSummary.AddMember("updatedBy", _UpdatedBy)
-
-	_FarmSummaries_member = _FarmSummaries.AddMember("member", FarmSummary)
-
-	SortOrder_ASCENDING = SortOrder.AddMember("ASCENDING", smithyprelude.Unit)
-
-	SortOrder_DESCENDING = SortOrder.AddMember("DESCENDING", smithyprelude.Unit)
-
-	FieldSortExpression_sortOrder = FieldSortExpression.AddMember("sortOrder", SortOrder)
-
-	FieldSortExpression_name = FieldSortExpression.AddMember("name", _String)
-
-	FileSystemLocationType_SHARED = FileSystemLocationType.AddMember("SHARED", smithyprelude.Unit)
-
-	FileSystemLocationType_LOCAL = FileSystemLocationType.AddMember("LOCAL", smithyprelude.Unit)
-
-	FileSystemLocation_name = FileSystemLocation.AddMember("name", _FileSystemLocationName)
-
-	FileSystemLocation_path = FileSystemLocation.AddMember("path", _PathString)
-
-	FileSystemLocation_type = FileSystemLocation.AddMember("type", FileSystemLocationType)
-
-	_FileSystemLocationsList_member = _FileSystemLocationsList.AddMember("member", FileSystemLocation)
-
-	_FleetAmountCapabilities_member = _FleetAmountCapabilities.AddMember("member", FleetAmountCapability)
-
-	_FleetAttributeCapabilities_member = _FleetAttributeCapabilities.AddMember("member", FleetAttributeCapability)
-
-	FleetCapabilities_amounts = FleetCapabilities.AddMember("amounts", _FleetAmountCapabilities)
-
-	FleetCapabilities_attributes = FleetCapabilities.AddMember("attributes", _FleetAttributeCapabilities)
-
-	ServiceManagedFleetOperatingSystemFamily_WINDOWS = ServiceManagedFleetOperatingSystemFamily.AddMember("WINDOWS", smithyprelude.Unit)
-
-	ServiceManagedFleetOperatingSystemFamily_LINUX = ServiceManagedFleetOperatingSystemFamily.AddMember("LINUX", smithyprelude.Unit)
-
-	_InstanceTypes_member = _InstanceTypes.AddMember("member", _InstanceType)
-
-	ServiceManagedEc2InstanceCapabilities_vCpuCount = ServiceManagedEc2InstanceCapabilities.AddMember("vCpuCount", VCpuCountRange)
-
-	ServiceManagedEc2InstanceCapabilities_memoryMiB = ServiceManagedEc2InstanceCapabilities.AddMember("memoryMiB", MemoryMiBRange)
-
-	ServiceManagedEc2InstanceCapabilities_osFamily = ServiceManagedEc2InstanceCapabilities.AddMember("osFamily", ServiceManagedFleetOperatingSystemFamily)
-
-	ServiceManagedEc2InstanceCapabilities_cpuArchitectureType = ServiceManagedEc2InstanceCapabilities.AddMember("cpuArchitectureType", CpuArchitectureType)
-
-	ServiceManagedEc2InstanceCapabilities_rootEbsVolume = ServiceManagedEc2InstanceCapabilities.AddMember("rootEbsVolume", Ec2EbsVolume)
-
-	ServiceManagedEc2InstanceCapabilities_acceleratorCapabilities = ServiceManagedEc2InstanceCapabilities.AddMember("acceleratorCapabilities", AcceleratorCapabilities)
-
-	ServiceManagedEc2InstanceCapabilities_allowedInstanceTypes = ServiceManagedEc2InstanceCapabilities.AddMember("allowedInstanceTypes", _InstanceTypes)
-
-	ServiceManagedEc2InstanceCapabilities_excludedInstanceTypes = ServiceManagedEc2InstanceCapabilities.AddMember("excludedInstanceTypes", _InstanceTypes)
-
-	ServiceManagedEc2InstanceCapabilities_customAmounts = ServiceManagedEc2InstanceCapabilities.AddMember("customAmounts", _CustomFleetAmountCapabilities)
-
-	ServiceManagedEc2InstanceCapabilities_customAttributes = ServiceManagedEc2InstanceCapabilities.AddMember("customAttributes", _CustomFleetAttributeCapabilities)
-
-	ServiceManagedEc2InstanceMarketOptions_type = ServiceManagedEc2InstanceMarketOptions.AddMember("type", Ec2MarketType)
-
-	_VpcResourceConfigurationArns_member = _VpcResourceConfigurationArns.AddMember("member", _VpcResourceConfigurationArn)
-
-	VpcConfiguration_resourceConfigurationArns = VpcConfiguration.AddMember("resourceConfigurationArns", _VpcResourceConfigurationArns)
-
-	PersistentVolumeConfiguration_sizeGiB = PersistentVolumeConfiguration.AddMember("sizeGiB", _PersistentVolumeSizeGiB)
-
-	PersistentVolumeConfiguration_iops = PersistentVolumeConfiguration.AddMember("iops", _PersistentVolumeIops)
-
-	PersistentVolumeConfiguration_throughputMiB = PersistentVolumeConfiguration.AddMember("throughputMiB", _PersistentVolumeThroughputMiB)
-
-	PersistentVolumeConfiguration_mountPath = PersistentVolumeConfiguration.AddMember("mountPath", _MountPath)
-
-	PersistentVolumeConfiguration_lastUsedTtlHours = PersistentVolumeConfiguration.AddMember("lastUsedTtlHours", _PersistentVolumeTtlHours)
-
-	ServiceManagedEc2AutoScalingConfiguration_standbyWorkerCount = ServiceManagedEc2AutoScalingConfiguration.AddMember("standbyWorkerCount", _MinZeroMaxInteger)
-
-	ServiceManagedEc2AutoScalingConfiguration_workerIdleDurationSeconds = ServiceManagedEc2AutoScalingConfiguration.AddMember("workerIdleDurationSeconds", _ServiceManagedEc2WorkerIdleDurationSeconds)
-
-	ServiceManagedEc2AutoScalingConfiguration_scaleOutWorkersPerMinute = ServiceManagedEc2AutoScalingConfiguration.AddMember("scaleOutWorkersPerMinute", _MinOneMaxInteger)
-
-	ServiceManagedEc2FleetConfiguration_instanceCapabilities = ServiceManagedEc2FleetConfiguration.AddMember("instanceCapabilities", ServiceManagedEc2InstanceCapabilities)
-
-	ServiceManagedEc2FleetConfiguration_instanceMarketOptions = ServiceManagedEc2FleetConfiguration.AddMember("instanceMarketOptions", ServiceManagedEc2InstanceMarketOptions)
-
-	ServiceManagedEc2FleetConfiguration_vpcConfiguration = ServiceManagedEc2FleetConfiguration.AddMember("vpcConfiguration", VpcConfiguration)
-
-	ServiceManagedEc2FleetConfiguration_storageProfileId = ServiceManagedEc2FleetConfiguration.AddMember("storageProfileId", _StorageProfileId)
-
-	ServiceManagedEc2FleetConfiguration_persistentVolumeConfiguration = ServiceManagedEc2FleetConfiguration.AddMember("persistentVolumeConfiguration", PersistentVolumeConfiguration)
-
-	ServiceManagedEc2FleetConfiguration_autoScalingConfiguration = ServiceManagedEc2FleetConfiguration.AddMember("autoScalingConfiguration", ServiceManagedEc2AutoScalingConfiguration)
-
-	FleetConfiguration_customerManaged = FleetConfiguration.AddMember("customerManaged", CustomerManagedFleetConfiguration)
-
-	FleetConfiguration_serviceManagedEc2 = FleetConfiguration.AddMember("serviceManagedEc2", ServiceManagedEc2FleetConfiguration)
-
-	_FleetIds_member = _FleetIds.AddMember("member", _FleetId)
-
-	FleetMember_farmId = FleetMember.AddMember("farmId", _FarmId)
-
-	FleetMember_fleetId = FleetMember.AddMember("fleetId", _FleetId)
-
-	FleetMember_principalId = FleetMember.AddMember("principalId", _IdentityCenterPrincipalId)
-
-	FleetMember_principalType = FleetMember.AddMember("principalType", DeadlinePrincipalType)
-
-	FleetMember_identityStoreId = FleetMember.AddMember("identityStoreId", _IdentityStoreId)
-
-	FleetMember_membershipLevel = FleetMember.AddMember("membershipLevel", MembershipLevel)
-
-	_FleetMembers_member = _FleetMembers.AddMember("member", FleetMember)
-
-	FleetStatus_ACTIVE = FleetStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	FleetStatus_CREATE_IN_PROGRESS = FleetStatus.AddMember("CREATE_IN_PROGRESS", smithyprelude.Unit)
-
-	FleetStatus_UPDATE_IN_PROGRESS = FleetStatus.AddMember("UPDATE_IN_PROGRESS", smithyprelude.Unit)
-
-	FleetStatus_CREATE_FAILED = FleetStatus.AddMember("CREATE_FAILED", smithyprelude.Unit)
-
-	FleetStatus_UPDATE_FAILED = FleetStatus.AddMember("UPDATE_FAILED", smithyprelude.Unit)
-
-	FleetStatus_SUSPENDED = FleetStatus.AddMember("SUSPENDED", smithyprelude.Unit)
-
-	FleetSummary_fleetId = FleetSummary.AddMember("fleetId", _FleetId)
-
-	FleetSummary_farmId = FleetSummary.AddMember("farmId", _FarmId)
-
-	FleetSummary_displayName = FleetSummary.AddMember("displayName", _ResourceName)
-
-	FleetSummary_status = FleetSummary.AddMember("status", FleetStatus)
-
-	FleetSummary_statusMessage = FleetSummary.AddMember("statusMessage", _String)
-
-	FleetSummary_autoScalingStatus = FleetSummary.AddMember("autoScalingStatus", AutoScalingStatus)
-
-	FleetSummary_targetWorkerCount = FleetSummary.AddMember("targetWorkerCount", _Integer)
-
-	FleetSummary_workerCount = FleetSummary.AddMember("workerCount", _Integer)
-
-	FleetSummary_minWorkerCount = FleetSummary.AddMember("minWorkerCount", _MinZeroMaxInteger)
-
-	FleetSummary_maxWorkerCount = FleetSummary.AddMember("maxWorkerCount", _MinZeroMaxInteger)
-
-	FleetSummary_configuration = FleetSummary.AddMember("configuration", FleetConfiguration)
-
-	FleetSummary_createdAt = FleetSummary.AddMember("createdAt", _CreatedAt)
-
-	FleetSummary_createdBy = FleetSummary.AddMember("createdBy", _CreatedBy)
-
-	FleetSummary_updatedAt = FleetSummary.AddMember("updatedAt", _UpdatedAt)
-
-	FleetSummary_updatedBy = FleetSummary.AddMember("updatedBy", _UpdatedBy)
-
-	_FleetSummaries_member = _FleetSummaries.AddMember("member", FleetSummary)
-
-	HostConfiguration_scriptBody = HostConfiguration.AddMember("scriptBody", _HostConfigurationScript)
-
-	HostConfiguration_scriptTimeoutSeconds = HostConfiguration.AddMember("scriptTimeoutSeconds", _HostConfigurationScriptTimeoutSeconds)
-
-	HostPropertiesRequest_ipAddresses = HostPropertiesRequest.AddMember("ipAddresses", IpAddresses)
-
-	HostPropertiesRequest_hostName = HostPropertiesRequest.AddMember("hostName", _HostName)
-
-	InternalServerErrorException_message = InternalServerErrorException.AddMember("message", _String)
-
-	InternalServerErrorException_retryAfterSeconds = InternalServerErrorException.AddMember("retryAfterSeconds", _Integer, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	JobAttachmentDetailsIdentifiers_jobId = JobAttachmentDetailsIdentifiers.AddMember("jobId", _JobId)
-
-	JobAttachmentSettings_s3BucketName = JobAttachmentSettings.AddMember("s3BucketName", _S3BucketName)
-
-	JobAttachmentSettings_rootPrefix = JobAttachmentSettings.AddMember("rootPrefix", _S3Prefix)
-
-	JobDetailsIdentifiers_jobId = JobDetailsIdentifiers.AddMember("jobId", _JobId)
-
-	StepDetailsIdentifiers_jobId = StepDetailsIdentifiers.AddMember("jobId", _JobId)
-
-	StepDetailsIdentifiers_stepId = StepDetailsIdentifiers.AddMember("stepId", _StepId)
-
-	JobEntityIdentifiersUnion_jobDetails = JobEntityIdentifiersUnion.AddMember("jobDetails", JobDetailsIdentifiers)
-
-	JobEntityIdentifiersUnion_jobAttachmentDetails = JobEntityIdentifiersUnion.AddMember("jobAttachmentDetails", JobAttachmentDetailsIdentifiers)
-
-	JobEntityIdentifiersUnion_stepDetails = JobEntityIdentifiersUnion.AddMember("stepDetails", StepDetailsIdentifiers)
-
-	JobEntityIdentifiersUnion_environmentDetails = JobEntityIdentifiersUnion.AddMember("environmentDetails", EnvironmentDetailsIdentifiers)
-
-	_JobEntityIdentifiers_member = _JobEntityIdentifiers.AddMember("member", JobEntityIdentifiersUnion)
-
-	JobMember_farmId = JobMember.AddMember("farmId", _FarmId)
-
-	JobMember_queueId = JobMember.AddMember("queueId", _QueueId)
-
-	JobMember_jobId = JobMember.AddMember("jobId", _JobId)
-
-	JobMember_principalId = JobMember.AddMember("principalId", _IdentityCenterPrincipalId)
-
-	JobMember_principalType = JobMember.AddMember("principalType", DeadlinePrincipalType)
-
-	JobMember_identityStoreId = JobMember.AddMember("identityStoreId", _IdentityStoreId)
-
-	JobMember_membershipLevel = JobMember.AddMember("membershipLevel", MembershipLevel)
-
-	_JobMembers_member = _JobMembers.AddMember("member", JobMember)
-
-	_JobParameterDefinitions_member = _JobParameterDefinitions.AddMember("member", _JobParameterDefinition)
-
-	JobSearchSummary_jobId = JobSearchSummary.AddMember("jobId", _JobId)
-
-	JobSearchSummary_queueId = JobSearchSummary.AddMember("queueId", _QueueId)
-
-	JobSearchSummary_name = JobSearchSummary.AddMember("name", _JobName)
-
-	JobSearchSummary_lifecycleStatus = JobSearchSummary.AddMember("lifecycleStatus", JobLifecycleStatus)
-
-	JobSearchSummary_lifecycleStatusMessage = JobSearchSummary.AddMember("lifecycleStatusMessage", _String)
-
-	JobSearchSummary_taskRunStatus = JobSearchSummary.AddMember("taskRunStatus", TaskRunStatus)
-
-	JobSearchSummary_targetTaskRunStatus = JobSearchSummary.AddMember("targetTaskRunStatus", JobTargetTaskRunStatus)
-
-	JobSearchSummary_taskRunStatusCounts = JobSearchSummary.AddMember("taskRunStatusCounts", _TaskRunStatusCounts)
-
-	JobSearchSummary_taskFailureRetryCount = JobSearchSummary.AddMember("taskFailureRetryCount", _TaskFailureRetryCount)
-
-	JobSearchSummary_priority = JobSearchSummary.AddMember("priority", _JobPriority)
-
-	JobSearchSummary_maxFailedTasksCount = JobSearchSummary.AddMember("maxFailedTasksCount", _MaxFailedTasksCount)
-
-	JobSearchSummary_maxRetriesPerTask = JobSearchSummary.AddMember("maxRetriesPerTask", _MaxRetriesPerTask)
-
-	JobSearchSummary_createdBy = JobSearchSummary.AddMember("createdBy", _CreatedBy)
-
-	JobSearchSummary_createdAt = JobSearchSummary.AddMember("createdAt", _CreatedAt)
-
-	JobSearchSummary_endedAt = JobSearchSummary.AddMember("endedAt", _EndedAt)
-
-	JobSearchSummary_startedAt = JobSearchSummary.AddMember("startedAt", _StartedAt)
-
-	JobSearchSummary_updatedAt = JobSearchSummary.AddMember("updatedAt", _UpdatedAt)
-
-	JobSearchSummary_updatedBy = JobSearchSummary.AddMember("updatedBy", _UpdatedBy)
-
-	JobSearchSummary_jobParameters = JobSearchSummary.AddMember("jobParameters", _JobParameters)
-
-	JobSearchSummary_maxWorkerCount = JobSearchSummary.AddMember("maxWorkerCount", _MaxWorkerCount)
-
-	JobSearchSummary_sourceJobId = JobSearchSummary.AddMember("sourceJobId", _JobId)
-
-	_JobSearchSummaries_member = _JobSearchSummaries.AddMember("member", JobSearchSummary)
-
-	JobSummary_jobId = JobSummary.AddMember("jobId", _JobId)
-
-	JobSummary_name = JobSummary.AddMember("name", _JobName)
-
-	JobSummary_lifecycleStatus = JobSummary.AddMember("lifecycleStatus", JobLifecycleStatus)
-
-	JobSummary_lifecycleStatusMessage = JobSummary.AddMember("lifecycleStatusMessage", _String)
-
-	JobSummary_priority = JobSummary.AddMember("priority", _JobPriority)
-
-	JobSummary_createdAt = JobSummary.AddMember("createdAt", _CreatedAt)
-
-	JobSummary_createdBy = JobSummary.AddMember("createdBy", _CreatedBy)
-
-	JobSummary_updatedAt = JobSummary.AddMember("updatedAt", _UpdatedAt)
-
-	JobSummary_updatedBy = JobSummary.AddMember("updatedBy", _UpdatedBy)
-
-	JobSummary_startedAt = JobSummary.AddMember("startedAt", _StartedAt)
-
-	JobSummary_endedAt = JobSummary.AddMember("endedAt", _EndedAt)
-
-	JobSummary_taskRunStatus = JobSummary.AddMember("taskRunStatus", TaskRunStatus)
-
-	JobSummary_targetTaskRunStatus = JobSummary.AddMember("targetTaskRunStatus", JobTargetTaskRunStatus)
-
-	JobSummary_taskRunStatusCounts = JobSummary.AddMember("taskRunStatusCounts", _TaskRunStatusCounts)
-
-	JobSummary_taskFailureRetryCount = JobSummary.AddMember("taskFailureRetryCount", _TaskFailureRetryCount)
-
-	JobSummary_maxFailedTasksCount = JobSummary.AddMember("maxFailedTasksCount", _MaxFailedTasksCount)
-
-	JobSummary_maxRetriesPerTask = JobSummary.AddMember("maxRetriesPerTask", _MaxRetriesPerTask)
-
-	JobSummary_maxWorkerCount = JobSummary.AddMember("maxWorkerCount", _MaxWorkerCount)
-
-	JobSummary_sourceJobId = JobSummary.AddMember("sourceJobId", _JobId)
-
-	_JobSummaries_member = _JobSummaries.AddMember("member", JobSummary)
-
-	JobTemplateType_JSON = JobTemplateType.AddMember("JSON", smithyprelude.Unit)
-
-	JobTemplateType_YAML = JobTemplateType.AddMember("YAML", smithyprelude.Unit)
-
-	LicenseEndpointStatus_CREATE_IN_PROGRESS = LicenseEndpointStatus.AddMember("CREATE_IN_PROGRESS", smithyprelude.Unit)
-
-	LicenseEndpointStatus_DELETE_IN_PROGRESS = LicenseEndpointStatus.AddMember("DELETE_IN_PROGRESS", smithyprelude.Unit)
-
-	LicenseEndpointStatus_READY = LicenseEndpointStatus.AddMember("READY", smithyprelude.Unit)
-
-	LicenseEndpointStatus_NOT_READY = LicenseEndpointStatus.AddMember("NOT_READY", smithyprelude.Unit)
-
-	LicenseEndpointSummary_licenseEndpointId = LicenseEndpointSummary.AddMember("licenseEndpointId", _LicenseEndpointId)
-
-	LicenseEndpointSummary_status = LicenseEndpointSummary.AddMember("status", LicenseEndpointStatus)
-
-	LicenseEndpointSummary_statusMessage = LicenseEndpointSummary.AddMember("statusMessage", _StatusMessage)
-
-	LicenseEndpointSummary_vpcId = LicenseEndpointSummary.AddMember("vpcId", _VpcId)
-
-	_LicenseEndpointSummaries_member = _LicenseEndpointSummaries.AddMember("member", LicenseEndpointSummary)
-
-	LimitSummary_farmId = LimitSummary.AddMember("farmId", _FarmId)
-
-	LimitSummary_limitId = LimitSummary.AddMember("limitId", _LimitId)
-
-	LimitSummary_currentCount = LimitSummary.AddMember("currentCount", _MinZeroMaxInteger)
-
-	LimitSummary_createdAt = LimitSummary.AddMember("createdAt", _CreatedAt)
-
-	LimitSummary_createdBy = LimitSummary.AddMember("createdBy", _CreatedBy)
-
-	LimitSummary_updatedAt = LimitSummary.AddMember("updatedAt", _UpdatedAt)
-
-	LimitSummary_updatedBy = LimitSummary.AddMember("updatedBy", _UpdatedBy)
-
-	LimitSummary_displayName = LimitSummary.AddMember("displayName", _ResourceName)
-
-	LimitSummary_amountRequirementName = LimitSummary.AddMember("amountRequirementName", _AmountRequirementName)
-
-	LimitSummary_maxCount = LimitSummary.AddMember("maxCount", _MaxCount)
-
-	_LimitSummaries_member = _LimitSummaries.AddMember("member", LimitSummary)
-
-	WorkerSessionSummary_sessionId = WorkerSessionSummary.AddMember("sessionId", _SessionId)
-
-	WorkerSessionSummary_queueId = WorkerSessionSummary.AddMember("queueId", _QueueId)
-
-	WorkerSessionSummary_jobId = WorkerSessionSummary.AddMember("jobId", _JobId)
-
-	WorkerSessionSummary_startedAt = WorkerSessionSummary.AddMember("startedAt", _StartedAt)
-
-	WorkerSessionSummary_lifecycleStatus = WorkerSessionSummary.AddMember("lifecycleStatus", SessionLifecycleStatus)
-
-	WorkerSessionSummary_endedAt = WorkerSessionSummary.AddMember("endedAt", _EndedAt)
-
-	WorkerSessionSummary_targetLifecycleStatus = WorkerSessionSummary.AddMember("targetLifecycleStatus", SessionLifecycleTargetStatus)
-
-	_ListSessionsForWorkerSummaries_member = _ListSessionsForWorkerSummaries.AddMember("member", WorkerSessionSummary)
-
-	LogicalOperator_AND = LogicalOperator.AddMember("AND", smithyprelude.Unit)
-
-	LogicalOperator_OR = LogicalOperator.AddMember("OR", smithyprelude.Unit)
-
-	MeteredProductSummary_productId = MeteredProductSummary.AddMember("productId", _MeteredProductId)
-
-	MeteredProductSummary_family = MeteredProductSummary.AddMember("family", _BoundedString)
-
-	MeteredProductSummary_vendor = MeteredProductSummary.AddMember("vendor", _BoundedString)
-
-	MeteredProductSummary_port = MeteredProductSummary.AddMember("port", _PortNumber)
-
-	_MeteredProductSummaryList_member = _MeteredProductSummaryList.AddMember("member", MeteredProductSummary)
-
-	MonitorSummary_monitorId = MonitorSummary.AddMember("monitorId", _MonitorId)
-
-	MonitorSummary_displayName = MonitorSummary.AddMember("displayName", _ResourceName)
-
-	MonitorSummary_subdomain = MonitorSummary.AddMember("subdomain", _Subdomain)
-
-	MonitorSummary_url = MonitorSummary.AddMember("url", _Url)
-
-	MonitorSummary_roleArn = MonitorSummary.AddMember("roleArn", _IamRoleArn)
-
-	MonitorSummary_identityCenterInstanceArn = MonitorSummary.AddMember("identityCenterInstanceArn", _IdentityCenterInstanceArn)
-
-	MonitorSummary_identityCenterRegion = MonitorSummary.AddMember("identityCenterRegion", _Region)
-
-	MonitorSummary_identityCenterApplicationArn = MonitorSummary.AddMember("identityCenterApplicationArn", _IdentityCenterApplicationArn)
-
-	MonitorSummary_createdAt = MonitorSummary.AddMember("createdAt", _CreatedAt)
-
-	MonitorSummary_createdBy = MonitorSummary.AddMember("createdBy", _CreatedBy)
-
-	MonitorSummary_updatedAt = MonitorSummary.AddMember("updatedAt", _UpdatedAt)
-
-	MonitorSummary_updatedBy = MonitorSummary.AddMember("updatedBy", _UpdatedBy)
-
-	_MonitorSummaries_member = _MonitorSummaries.AddMember("member", MonitorSummary)
-
-	ParameterFilterExpression_name = ParameterFilterExpression.AddMember("name", _String)
-
-	ParameterFilterExpression_operator = ParameterFilterExpression.AddMember("operator", ComparisonOperator)
-
-	ParameterFilterExpression_value = ParameterFilterExpression.AddMember("value", _ParameterValue)
-
-	ParameterSortExpression_sortOrder = ParameterSortExpression.AddMember("sortOrder", SortOrder)
-
-	ParameterSortExpression_name = ParameterSortExpression.AddMember("name", _String)
-
-	Period_HOURLY = Period.AddMember("HOURLY", smithyprelude.Unit)
-
-	Period_DAILY = Period.AddMember("DAILY", smithyprelude.Unit)
-
-	Period_WEEKLY = Period.AddMember("WEEKLY", smithyprelude.Unit)
-
-	Period_MONTHLY = Period.AddMember("MONTHLY", smithyprelude.Unit)
-
-	PriorityBalancedSchedulingConfiguration_renderingTaskBuffer = PriorityBalancedSchedulingConfiguration.AddMember("renderingTaskBuffer", _SchedulingRenderingTaskBuffer)
-
-	QueueBlockedReason_NO_BUDGET_CONFIGURED = QueueBlockedReason.AddMember("NO_BUDGET_CONFIGURED", smithyprelude.Unit)
-
-	QueueBlockedReason_BUDGET_THRESHOLD_REACHED = QueueBlockedReason.AddMember("BUDGET_THRESHOLD_REACHED", smithyprelude.Unit)
-
-	QueueEnvironmentSummary_queueEnvironmentId = QueueEnvironmentSummary.AddMember("queueEnvironmentId", _QueueEnvironmentId)
-
-	QueueEnvironmentSummary_name = QueueEnvironmentSummary.AddMember("name", _EnvironmentName)
-
-	QueueEnvironmentSummary_priority = QueueEnvironmentSummary.AddMember("priority", _Priority)
-
-	_QueueEnvironmentSummaries_member = _QueueEnvironmentSummaries.AddMember("member", QueueEnvironmentSummary)
-
-	QueueFleetAssociationStatus_ACTIVE = QueueFleetAssociationStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	QueueFleetAssociationStatus_STOP_SCHEDULING_AND_COMPLETE_TASKS = QueueFleetAssociationStatus.AddMember("STOP_SCHEDULING_AND_COMPLETE_TASKS", smithyprelude.Unit)
-
-	QueueFleetAssociationStatus_STOP_SCHEDULING_AND_CANCEL_TASKS = QueueFleetAssociationStatus.AddMember("STOP_SCHEDULING_AND_CANCEL_TASKS", smithyprelude.Unit)
-
-	QueueFleetAssociationStatus_STOPPED = QueueFleetAssociationStatus.AddMember("STOPPED", smithyprelude.Unit)
-
-	QueueFleetAssociationSummary_queueId = QueueFleetAssociationSummary.AddMember("queueId", _QueueId)
-
-	QueueFleetAssociationSummary_fleetId = QueueFleetAssociationSummary.AddMember("fleetId", _FleetId)
-
-	QueueFleetAssociationSummary_status = QueueFleetAssociationSummary.AddMember("status", QueueFleetAssociationStatus)
-
-	QueueFleetAssociationSummary_createdAt = QueueFleetAssociationSummary.AddMember("createdAt", _CreatedAt)
-
-	QueueFleetAssociationSummary_createdBy = QueueFleetAssociationSummary.AddMember("createdBy", _CreatedBy)
-
-	QueueFleetAssociationSummary_updatedAt = QueueFleetAssociationSummary.AddMember("updatedAt", _UpdatedAt)
-
-	QueueFleetAssociationSummary_updatedBy = QueueFleetAssociationSummary.AddMember("updatedBy", _UpdatedBy)
-
-	_QueueFleetAssociationSummaries_member = _QueueFleetAssociationSummaries.AddMember("member", QueueFleetAssociationSummary)
-
-	_QueueIds_member = _QueueIds.AddMember("member", _QueueId)
-
-	QueueLimitAssociationStatus_ACTIVE = QueueLimitAssociationStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	QueueLimitAssociationStatus_STOP_LIMIT_USAGE_AND_COMPLETE_TASKS = QueueLimitAssociationStatus.AddMember("STOP_LIMIT_USAGE_AND_COMPLETE_TASKS", smithyprelude.Unit)
-
-	QueueLimitAssociationStatus_STOP_LIMIT_USAGE_AND_CANCEL_TASKS = QueueLimitAssociationStatus.AddMember("STOP_LIMIT_USAGE_AND_CANCEL_TASKS", smithyprelude.Unit)
-
-	QueueLimitAssociationStatus_STOPPED = QueueLimitAssociationStatus.AddMember("STOPPED", smithyprelude.Unit)
-
-	QueueLimitAssociationSummary_queueId = QueueLimitAssociationSummary.AddMember("queueId", _QueueId)
-
-	QueueLimitAssociationSummary_limitId = QueueLimitAssociationSummary.AddMember("limitId", _LimitId)
-
-	QueueLimitAssociationSummary_status = QueueLimitAssociationSummary.AddMember("status", QueueLimitAssociationStatus)
-
-	QueueLimitAssociationSummary_createdAt = QueueLimitAssociationSummary.AddMember("createdAt", _CreatedAt)
-
-	QueueLimitAssociationSummary_createdBy = QueueLimitAssociationSummary.AddMember("createdBy", _CreatedBy)
-
-	QueueLimitAssociationSummary_updatedAt = QueueLimitAssociationSummary.AddMember("updatedAt", _UpdatedAt)
-
-	QueueLimitAssociationSummary_updatedBy = QueueLimitAssociationSummary.AddMember("updatedBy", _UpdatedBy)
-
-	_QueueLimitAssociationSummaries_member = _QueueLimitAssociationSummaries.AddMember("member", QueueLimitAssociationSummary)
-
-	QueueMember_farmId = QueueMember.AddMember("farmId", _FarmId)
-
-	QueueMember_queueId = QueueMember.AddMember("queueId", _QueueId)
-
-	QueueMember_principalId = QueueMember.AddMember("principalId", _IdentityCenterPrincipalId)
-
-	QueueMember_principalType = QueueMember.AddMember("principalType", DeadlinePrincipalType)
-
-	QueueMember_identityStoreId = QueueMember.AddMember("identityStoreId", _IdentityStoreId)
-
-	QueueMember_membershipLevel = QueueMember.AddMember("membershipLevel", MembershipLevel)
-
-	_QueueMemberList_member = _QueueMemberList.AddMember("member", QueueMember)
-
-	QueueStatus_IDLE = QueueStatus.AddMember("IDLE", smithyprelude.Unit)
-
-	QueueStatus_SCHEDULING = QueueStatus.AddMember("SCHEDULING", smithyprelude.Unit)
-
-	QueueStatus_SCHEDULING_BLOCKED = QueueStatus.AddMember("SCHEDULING_BLOCKED", smithyprelude.Unit)
-
-	QueueSummary_farmId = QueueSummary.AddMember("farmId", _FarmId)
-
-	QueueSummary_queueId = QueueSummary.AddMember("queueId", _QueueId)
-
-	QueueSummary_displayName = QueueSummary.AddMember("displayName", _ResourceName)
-
-	QueueSummary_status = QueueSummary.AddMember("status", QueueStatus)
-
-	QueueSummary_defaultBudgetAction = QueueSummary.AddMember("defaultBudgetAction", DefaultQueueBudgetAction)
-
-	QueueSummary_blockedReason = QueueSummary.AddMember("blockedReason", QueueBlockedReason)
-
-	QueueSummary_createdAt = QueueSummary.AddMember("createdAt", _CreatedAt)
-
-	QueueSummary_createdBy = QueueSummary.AddMember("createdBy", _CreatedBy)
-
-	QueueSummary_updatedAt = QueueSummary.AddMember("updatedAt", _UpdatedAt)
-
-	QueueSummary_updatedBy = QueueSummary.AddMember("updatedBy", _UpdatedBy)
-
-	_QueueSummaries_member = _QueueSummaries.AddMember("member", QueueSummary)
-
-	_RequiredFileSystemLocationNames_member = _RequiredFileSystemLocationNames.AddMember("member", _FileSystemLocationName)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", _String)
-
-	ResourceNotFoundException_resourceId = ResourceNotFoundException.AddMember("resourceId", _String)
-
-	ResourceNotFoundException_resourceType = ResourceNotFoundException.AddMember("resourceType", _String)
-
-	ResourceNotFoundException_context = ResourceNotFoundException.AddMember("context", _ExceptionContext)
-
-	ResponseBudgetAction_type = ResponseBudgetAction.AddMember("type", BudgetActionType)
-
-	ResponseBudgetAction_thresholdPercentage = ResponseBudgetAction.AddMember("thresholdPercentage", _ThresholdPercentage)
-
-	ResponseBudgetAction_description = ResponseBudgetAction.AddMember("description", _Description)
-
-	_ResponseBudgetActionList_member = _ResponseBudgetActionList.AddMember("member", ResponseBudgetAction)
-
-	S3Location_bucketName = S3Location.AddMember("bucketName", _S3BucketName)
-
-	S3Location_key = S3Location.AddMember("key", _S3Key)
-
-	SchedulingMaxPriorityOverride_alwaysScheduleFirst = SchedulingMaxPriorityOverride.AddMember("alwaysScheduleFirst", SchedulingMaxPriorityOverrideAlwaysScheduleFirst)
-
-	SchedulingMinPriorityOverride_alwaysScheduleLast = SchedulingMinPriorityOverride.AddMember("alwaysScheduleLast", SchedulingMinPriorityOverrideAlwaysScheduleLast)
-
-	WeightedBalancedSchedulingConfiguration_priorityWeight = WeightedBalancedSchedulingConfiguration.AddMember("priorityWeight", _SchedulingPriorityWeight)
-
-	WeightedBalancedSchedulingConfiguration_errorWeight = WeightedBalancedSchedulingConfiguration.AddMember("errorWeight", _SchedulingErrorWeight)
-
-	WeightedBalancedSchedulingConfiguration_submissionTimeWeight = WeightedBalancedSchedulingConfiguration.AddMember("submissionTimeWeight", _SchedulingSubmissionTimeWeight)
-
-	WeightedBalancedSchedulingConfiguration_renderingTaskWeight = WeightedBalancedSchedulingConfiguration.AddMember("renderingTaskWeight", _SchedulingRenderingTaskWeight)
-
-	WeightedBalancedSchedulingConfiguration_renderingTaskBuffer = WeightedBalancedSchedulingConfiguration.AddMember("renderingTaskBuffer", _SchedulingRenderingTaskBuffer)
-
-	WeightedBalancedSchedulingConfiguration_maxPriorityOverride = WeightedBalancedSchedulingConfiguration.AddMember("maxPriorityOverride", SchedulingMaxPriorityOverride)
-
-	WeightedBalancedSchedulingConfiguration_minPriorityOverride = WeightedBalancedSchedulingConfiguration.AddMember("minPriorityOverride", SchedulingMinPriorityOverride)
-
-	SchedulingConfiguration_priorityFifo = SchedulingConfiguration.AddMember("priorityFifo", PriorityFifoSchedulingConfiguration)
-
-	SchedulingConfiguration_priorityBalanced = SchedulingConfiguration.AddMember("priorityBalanced", PriorityBalancedSchedulingConfiguration)
-
-	SchedulingConfiguration_weightedBalanced = SchedulingConfiguration.AddMember("weightedBalanced", WeightedBalancedSchedulingConfiguration)
-
-	SearchTermMatchingType_FUZZY_MATCH = SearchTermMatchingType.AddMember("FUZZY_MATCH", smithyprelude.Unit)
-
-	SearchTermMatchingType_CONTAINS = SearchTermMatchingType.AddMember("CONTAINS", smithyprelude.Unit)
-
-	SearchTermFilterExpression_searchTerm = SearchTermFilterExpression.AddMember("searchTerm", _SearchTerm)
-
-	SearchTermFilterExpression_matchType = SearchTermFilterExpression.AddMember("matchType", SearchTermMatchingType)
-
-	StringFilterExpression_name = StringFilterExpression.AddMember("name", _String)
-
-	StringFilterExpression_operator = StringFilterExpression.AddMember("operator", ComparisonOperator)
-
-	StringFilterExpression_value = StringFilterExpression.AddMember("value", _StringFilter)
-
-	_StringFilterList_member = _StringFilterList.AddMember("member", _StringFilter)
-
-	StringListFilterExpression_name = StringListFilterExpression.AddMember("name", _String)
-
-	StringListFilterExpression_operator = StringListFilterExpression.AddMember("operator", ComparisonOperator)
-
-	StringListFilterExpression_values = StringListFilterExpression.AddMember("values", _StringFilterList)
-
-	_SearchFilterExpressions_member = _SearchFilterExpressions.AddMember("member", SearchFilterExpression)
-
-	SearchGroupedFilterExpressions_filters = SearchGroupedFilterExpressions.AddMember("filters", _SearchFilterExpressions)
-
-	SearchGroupedFilterExpressions_operator = SearchGroupedFilterExpressions.AddMember("operator", LogicalOperator)
-
-	SearchFilterExpression_dateTimeFilter = SearchFilterExpression.AddMember("dateTimeFilter", DateTimeFilterExpression)
-
-	SearchFilterExpression_parameterFilter = SearchFilterExpression.AddMember("parameterFilter", ParameterFilterExpression)
-
-	SearchFilterExpression_searchTermFilter = SearchFilterExpression.AddMember("searchTermFilter", SearchTermFilterExpression)
-
-	SearchFilterExpression_stringFilter = SearchFilterExpression.AddMember("stringFilter", StringFilterExpression)
-
-	SearchFilterExpression_stringListFilter = SearchFilterExpression.AddMember("stringListFilter", StringListFilterExpression)
-
-	SearchFilterExpression_groupFilter = SearchFilterExpression.AddMember("groupFilter", SearchGroupedFilterExpressions)
-
-	UserJobsFirst_userIdentityId = UserJobsFirst.AddMember("userIdentityId", _String)
-
-	SearchSortExpression_userJobsFirst = SearchSortExpression.AddMember("userJobsFirst", UserJobsFirst)
-
-	SearchSortExpression_fieldSort = SearchSortExpression.AddMember("fieldSort", FieldSortExpression)
-
-	SearchSortExpression_parameterSort = SearchSortExpression.AddMember("parameterSort", ParameterSortExpression)
-
-	_SearchSortExpressions_member = _SearchSortExpressions.AddMember("member", SearchSortExpression)
-
-	_SecurityGroupIdList_member = _SecurityGroupIdList.AddMember("member", _SecurityGroupId)
-
-	ServiceQuotaExceededExceptionReason_SERVICE_QUOTA_EXCEEDED_EXCEPTION = ServiceQuotaExceededExceptionReason.AddMember("SERVICE_QUOTA_EXCEEDED_EXCEPTION", smithyprelude.Unit)
-
-	ServiceQuotaExceededExceptionReason_KMS_KEY_LIMIT_EXCEEDED = ServiceQuotaExceededExceptionReason.AddMember("KMS_KEY_LIMIT_EXCEEDED", smithyprelude.Unit)
-
-	ServiceQuotaExceededExceptionReason_DEPENDENCY_LIMIT_EXCEEDED = ServiceQuotaExceededExceptionReason.AddMember("DEPENDENCY_LIMIT_EXCEEDED", smithyprelude.Unit)
-
-	ServiceQuotaExceededException_message = ServiceQuotaExceededException.AddMember("message", _String)
-
-	ServiceQuotaExceededException_reason = ServiceQuotaExceededException.AddMember("reason", ServiceQuotaExceededExceptionReason)
-
-	ServiceQuotaExceededException_resourceType = ServiceQuotaExceededException.AddMember("resourceType", _String)
-
-	ServiceQuotaExceededException_serviceCode = ServiceQuotaExceededException.AddMember("serviceCode", _String)
-
-	ServiceQuotaExceededException_quotaCode = ServiceQuotaExceededException.AddMember("quotaCode", _String)
-
-	ServiceQuotaExceededException_resourceId = ServiceQuotaExceededException.AddMember("resourceId", _String)
-
-	ServiceQuotaExceededException_context = ServiceQuotaExceededException.AddMember("context", _ExceptionContext)
-
-	TaskRunSessionActionDefinitionSummary_taskId = TaskRunSessionActionDefinitionSummary.AddMember("taskId", _TaskId)
-
-	TaskRunSessionActionDefinitionSummary_stepId = TaskRunSessionActionDefinitionSummary.AddMember("stepId", _StepId)
-
-	TaskRunSessionActionDefinitionSummary_parameters = TaskRunSessionActionDefinitionSummary.AddMember("parameters", _TaskParameters)
-
-	SyncInputJobAttachmentsSessionActionDefinitionSummary_stepId = SyncInputJobAttachmentsSessionActionDefinitionSummary.AddMember("stepId", _StepId)
-
-	SessionActionDefinitionSummary_envEnter = SessionActionDefinitionSummary.AddMember("envEnter", EnvironmentEnterSessionActionDefinitionSummary)
-
-	SessionActionDefinitionSummary_envExit = SessionActionDefinitionSummary.AddMember("envExit", EnvironmentExitSessionActionDefinitionSummary)
-
-	SessionActionDefinitionSummary_taskRun = SessionActionDefinitionSummary.AddMember("taskRun", TaskRunSessionActionDefinitionSummary)
-
-	SessionActionDefinitionSummary_syncInputJobAttachments = SessionActionDefinitionSummary.AddMember("syncInputJobAttachments", SyncInputJobAttachmentsSessionActionDefinitionSummary)
-
-	SessionActionSummary_sessionActionId = SessionActionSummary.AddMember("sessionActionId", _SessionActionId)
-
-	SessionActionSummary_status = SessionActionSummary.AddMember("status", SessionActionStatus)
-
-	SessionActionSummary_startedAt = SessionActionSummary.AddMember("startedAt", _StartedAt)
-
-	SessionActionSummary_endedAt = SessionActionSummary.AddMember("endedAt", _EndedAt)
-
-	SessionActionSummary_workerUpdatedAt = SessionActionSummary.AddMember("workerUpdatedAt", _Timestamp)
-
-	SessionActionSummary_progressPercent = SessionActionSummary.AddMember("progressPercent", _SessionActionProgressPercent)
-
-	SessionActionSummary_manifests = SessionActionSummary.AddMember("manifests", _TaskRunManifestPropertiesListResponse)
-
-	SessionActionSummary_definition = SessionActionSummary.AddMember("definition", SessionActionDefinitionSummary)
-
-	_SessionActionSummaries_member = _SessionActionSummaries.AddMember("member", SessionActionSummary)
-
-	SessionsStatisticsAggregationStatus_IN_PROGRESS = SessionsStatisticsAggregationStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	SessionsStatisticsAggregationStatus_TIMEOUT = SessionsStatisticsAggregationStatus.AddMember("TIMEOUT", smithyprelude.Unit)
-
-	SessionsStatisticsAggregationStatus_FAILED = SessionsStatisticsAggregationStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	SessionsStatisticsAggregationStatus_COMPLETED = SessionsStatisticsAggregationStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	SessionsStatisticsResources_queueIds = SessionsStatisticsResources.AddMember("queueIds", _QueueIds)
-
-	SessionsStatisticsResources_fleetIds = SessionsStatisticsResources.AddMember("fleetIds", _FleetIds)
-
-	SessionSummary_sessionId = SessionSummary.AddMember("sessionId", _SessionId)
-
-	SessionSummary_fleetId = SessionSummary.AddMember("fleetId", _FleetId)
-
-	SessionSummary_workerId = SessionSummary.AddMember("workerId", _WorkerId)
-
-	SessionSummary_startedAt = SessionSummary.AddMember("startedAt", _StartedAt)
-
-	SessionSummary_lifecycleStatus = SessionSummary.AddMember("lifecycleStatus", SessionLifecycleStatus)
-
-	SessionSummary_endedAt = SessionSummary.AddMember("endedAt", _EndedAt)
-
-	SessionSummary_targetLifecycleStatus = SessionSummary.AddMember("targetLifecycleStatus", SessionLifecycleTargetStatus)
-
-	SessionSummary_updatedAt = SessionSummary.AddMember("updatedAt", _UpdatedAt)
-
-	SessionSummary_updatedBy = SessionSummary.AddMember("updatedBy", _UpdatedBy)
-
-	_SessionSummaries_member = _SessionSummaries.AddMember("member", SessionSummary)
-
-	_SettingsMap_key = _SettingsMap.AddMember("key", _SettingKey)
-
-	_SettingsMap_value = _SettingsMap.AddMember("value", _SettingValue)
-
-	UsageType_COMPUTE = UsageType.AddMember("COMPUTE", smithyprelude.Unit)
-
-	UsageType_LICENSE = UsageType.AddMember("LICENSE", smithyprelude.Unit)
-
-	UsageType_PERSISTENT_VOLUME = UsageType.AddMember("PERSISTENT_VOLUME", smithyprelude.Unit)
-
-	Stats_min = Stats.AddMember("min", _Double)
-
-	Stats_max = Stats.AddMember("max", _Double)
-
-	Stats_avg = Stats.AddMember("avg", _Double)
-
-	Stats_sum = Stats.AddMember("sum", _Double)
-
-	Statistics_queueId = Statistics.AddMember("queueId", _QueueId)
-
-	Statistics_fleetId = Statistics.AddMember("fleetId", _FleetId)
-
-	Statistics_jobId = Statistics.AddMember("jobId", _JobId)
-
-	Statistics_jobName = Statistics.AddMember("jobName", _JobName)
-
-	Statistics_userId = Statistics.AddMember("userId", _UserId)
-
-	Statistics_usageType = Statistics.AddMember("usageType", UsageType)
-
-	Statistics_licenseProduct = Statistics.AddMember("licenseProduct", _LicenseProduct)
-
-	Statistics_instanceType = Statistics.AddMember("instanceType", _InstanceType)
-
-	Statistics_count = Statistics.AddMember("count", _Integer)
-
-	Statistics_costInUsd = Statistics.AddMember("costInUsd", Stats)
-
-	Statistics_runtimeInSeconds = Statistics.AddMember("runtimeInSeconds", Stats)
-
-	Statistics_aggregationStartTime = Statistics.AddMember("aggregationStartTime", _Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	Statistics_aggregationEndTime = Statistics.AddMember("aggregationEndTime", _Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	_StatisticsList_member = _StatisticsList.AddMember("member", Statistics)
-
-	StepConsumer_stepId = StepConsumer.AddMember("stepId", _StepId)
-
-	StepConsumer_status = StepConsumer.AddMember("status", DependencyConsumerResolutionStatus)
-
-	_StepConsumers_member = _StepConsumers.AddMember("member", StepConsumer)
-
-	StepDependency_stepId = StepDependency.AddMember("stepId", _StepId)
-
-	StepDependency_status = StepDependency.AddMember("status", DependencyConsumerResolutionStatus)
-
-	_StepDependencies_member = _StepDependencies.AddMember("member", StepDependency)
-
-	StepSearchSummary_stepId = StepSearchSummary.AddMember("stepId", _StepId)
-
-	StepSearchSummary_jobId = StepSearchSummary.AddMember("jobId", _JobId)
-
-	StepSearchSummary_queueId = StepSearchSummary.AddMember("queueId", _QueueId)
-
-	StepSearchSummary_name = StepSearchSummary.AddMember("name", _StepName)
-
-	StepSearchSummary_lifecycleStatus = StepSearchSummary.AddMember("lifecycleStatus", StepLifecycleStatus)
-
-	StepSearchSummary_lifecycleStatusMessage = StepSearchSummary.AddMember("lifecycleStatusMessage", _String)
-
-	StepSearchSummary_taskRunStatus = StepSearchSummary.AddMember("taskRunStatus", TaskRunStatus)
-
-	StepSearchSummary_targetTaskRunStatus = StepSearchSummary.AddMember("targetTaskRunStatus", StepTargetTaskRunStatus)
-
-	StepSearchSummary_taskRunStatusCounts = StepSearchSummary.AddMember("taskRunStatusCounts", _TaskRunStatusCounts)
-
-	StepSearchSummary_taskFailureRetryCount = StepSearchSummary.AddMember("taskFailureRetryCount", _TaskFailureRetryCount)
-
-	StepSearchSummary_createdAt = StepSearchSummary.AddMember("createdAt", _CreatedAt)
-
-	StepSearchSummary_createdBy = StepSearchSummary.AddMember("createdBy", _CreatedBy)
-
-	StepSearchSummary_startedAt = StepSearchSummary.AddMember("startedAt", _StartedAt)
-
-	StepSearchSummary_endedAt = StepSearchSummary.AddMember("endedAt", _EndedAt)
-
-	StepSearchSummary_updatedAt = StepSearchSummary.AddMember("updatedAt", _UpdatedAt)
-
-	StepSearchSummary_updatedBy = StepSearchSummary.AddMember("updatedBy", _UpdatedBy)
-
-	StepSearchSummary_parameterSpace = StepSearchSummary.AddMember("parameterSpace", ParameterSpace)
-
-	_StepSearchSummaries_member = _StepSearchSummaries.AddMember("member", StepSearchSummary)
-
-	StepSummary_stepId = StepSummary.AddMember("stepId", _StepId)
-
-	StepSummary_name = StepSummary.AddMember("name", _StepName)
-
-	StepSummary_lifecycleStatus = StepSummary.AddMember("lifecycleStatus", StepLifecycleStatus)
-
-	StepSummary_lifecycleStatusMessage = StepSummary.AddMember("lifecycleStatusMessage", _String)
-
-	StepSummary_taskRunStatus = StepSummary.AddMember("taskRunStatus", TaskRunStatus)
-
-	StepSummary_taskRunStatusCounts = StepSummary.AddMember("taskRunStatusCounts", _TaskRunStatusCounts)
-
-	StepSummary_taskFailureRetryCount = StepSummary.AddMember("taskFailureRetryCount", _TaskFailureRetryCount)
-
-	StepSummary_targetTaskRunStatus = StepSummary.AddMember("targetTaskRunStatus", StepTargetTaskRunStatus)
-
-	StepSummary_createdAt = StepSummary.AddMember("createdAt", _CreatedAt)
-
-	StepSummary_createdBy = StepSummary.AddMember("createdBy", _CreatedBy)
-
-	StepSummary_updatedAt = StepSummary.AddMember("updatedAt", _UpdatedAt)
-
-	StepSummary_updatedBy = StepSummary.AddMember("updatedBy", _UpdatedBy)
-
-	StepSummary_startedAt = StepSummary.AddMember("startedAt", _StartedAt)
-
-	StepSummary_endedAt = StepSummary.AddMember("endedAt", _EndedAt)
-
-	StepSummary_dependencyCounts = StepSummary.AddMember("dependencyCounts", DependencyCounts)
-
-	_StepSummaries_member = _StepSummaries.AddMember("member", StepSummary)
-
-	StorageProfileOperatingSystemFamily_WINDOWS = StorageProfileOperatingSystemFamily.AddMember("WINDOWS", smithyprelude.Unit)
-
-	StorageProfileOperatingSystemFamily_LINUX = StorageProfileOperatingSystemFamily.AddMember("LINUX", smithyprelude.Unit)
-
-	StorageProfileOperatingSystemFamily_MACOS = StorageProfileOperatingSystemFamily.AddMember("MACOS", smithyprelude.Unit)
-
-	StorageProfileSummary_storageProfileId = StorageProfileSummary.AddMember("storageProfileId", _StorageProfileId)
-
-	StorageProfileSummary_displayName = StorageProfileSummary.AddMember("displayName", _ResourceName)
-
-	StorageProfileSummary_osFamily = StorageProfileSummary.AddMember("osFamily", StorageProfileOperatingSystemFamily)
-
-	_StorageProfileSummaries_member = _StorageProfileSummaries.AddMember("member", StorageProfileSummary)
-
-	_StringList_member = _StringList.AddMember("member", _String)
-
-	_SubnetIdList_member = _SubnetIdList.AddMember("member", _SubnetId)
-
-	_Tags_key = _Tags.AddMember("key", _String)
-
-	_Tags_value = _Tags.AddMember("value", _String)
-
-	TaskRunManifestPropertiesRequest_outputManifestPath = TaskRunManifestPropertiesRequest.AddMember("outputManifestPath", _String)
-
-	TaskRunManifestPropertiesRequest_outputManifestHash = TaskRunManifestPropertiesRequest.AddMember("outputManifestHash", _String)
-
-	_TaskRunManifestPropertiesListRequest_member = _TaskRunManifestPropertiesListRequest.AddMember("member", TaskRunManifestPropertiesRequest)
-
-	TaskSearchSummary_taskId = TaskSearchSummary.AddMember("taskId", _TaskId)
-
-	TaskSearchSummary_stepId = TaskSearchSummary.AddMember("stepId", _StepId)
-
-	TaskSearchSummary_jobId = TaskSearchSummary.AddMember("jobId", _JobId)
-
-	TaskSearchSummary_queueId = TaskSearchSummary.AddMember("queueId", _QueueId)
-
-	TaskSearchSummary_runStatus = TaskSearchSummary.AddMember("runStatus", TaskRunStatus)
-
-	TaskSearchSummary_targetRunStatus = TaskSearchSummary.AddMember("targetRunStatus", TaskTargetRunStatus)
-
-	TaskSearchSummary_parameters = TaskSearchSummary.AddMember("parameters", _TaskParameters)
-
-	TaskSearchSummary_failureRetryCount = TaskSearchSummary.AddMember("failureRetryCount", _TaskRetryCount)
-
-	TaskSearchSummary_startedAt = TaskSearchSummary.AddMember("startedAt", _StartedAt)
-
-	TaskSearchSummary_endedAt = TaskSearchSummary.AddMember("endedAt", _EndedAt)
-
-	TaskSearchSummary_updatedAt = TaskSearchSummary.AddMember("updatedAt", _UpdatedAt)
-
-	TaskSearchSummary_updatedBy = TaskSearchSummary.AddMember("updatedBy", _UpdatedBy)
-
-	TaskSearchSummary_latestSessionActionId = TaskSearchSummary.AddMember("latestSessionActionId", _SessionActionId)
-
-	_TaskSearchSummaries_member = _TaskSearchSummaries.AddMember("member", TaskSearchSummary)
-
-	TaskSummary_taskId = TaskSummary.AddMember("taskId", _TaskId)
-
-	TaskSummary_createdAt = TaskSummary.AddMember("createdAt", _CreatedAt)
-
-	TaskSummary_createdBy = TaskSummary.AddMember("createdBy", _CreatedBy)
-
-	TaskSummary_runStatus = TaskSummary.AddMember("runStatus", TaskRunStatus)
-
-	TaskSummary_targetRunStatus = TaskSummary.AddMember("targetRunStatus", TaskTargetRunStatus)
-
-	TaskSummary_failureRetryCount = TaskSummary.AddMember("failureRetryCount", _TaskRetryCount)
-
-	TaskSummary_startedAt = TaskSummary.AddMember("startedAt", _StartedAt)
-
-	TaskSummary_endedAt = TaskSummary.AddMember("endedAt", _EndedAt)
-
-	TaskSummary_updatedAt = TaskSummary.AddMember("updatedAt", _UpdatedAt)
-
-	TaskSummary_updatedBy = TaskSummary.AddMember("updatedBy", _UpdatedBy)
-
-	TaskSummary_latestSessionActionId = TaskSummary.AddMember("latestSessionActionId", _SessionActionId)
-
-	TaskSummary_parameters = TaskSummary.AddMember("parameters", _TaskParameters)
-
-	_TaskSummaries_member = _TaskSummaries.AddMember("member", TaskSummary)
-
-	ThrottlingException_message = ThrottlingException.AddMember("message", _String)
-
-	ThrottlingException_serviceCode = ThrottlingException.AddMember("serviceCode", _String)
-
-	ThrottlingException_quotaCode = ThrottlingException.AddMember("quotaCode", _String)
-
-	ThrottlingException_retryAfterSeconds = ThrottlingException.AddMember("retryAfterSeconds", _Integer, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	ThrottlingException_context = ThrottlingException.AddMember("context", _ExceptionContext)
-
-	UpdatedSessionActionInfo_completedStatus = UpdatedSessionActionInfo.AddMember("completedStatus", CompletedStatus)
-
-	UpdatedSessionActionInfo_processExitCode = UpdatedSessionActionInfo.AddMember("processExitCode", _ProcessExitCode)
-
-	UpdatedSessionActionInfo_progressMessage = UpdatedSessionActionInfo.AddMember("progressMessage", _SessionActionProgressMessage)
-
-	UpdatedSessionActionInfo_startedAt = UpdatedSessionActionInfo.AddMember("startedAt", _Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	UpdatedSessionActionInfo_endedAt = UpdatedSessionActionInfo.AddMember("endedAt", _Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	UpdatedSessionActionInfo_updatedAt = UpdatedSessionActionInfo.AddMember("updatedAt", _Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	UpdatedSessionActionInfo_progressPercent = UpdatedSessionActionInfo.AddMember("progressPercent", _SessionActionProgressPercent)
-
-	UpdatedSessionActionInfo_manifests = UpdatedSessionActionInfo.AddMember("manifests", _TaskRunManifestPropertiesListRequest)
-
-	_UpdatedSessionActions_key = _UpdatedSessionActions.AddMember("key", _SessionActionId)
-
-	_UpdatedSessionActions_value = _UpdatedSessionActions.AddMember("value", UpdatedSessionActionInfo)
-
-	UpdatedWorkerStatus_STARTED = UpdatedWorkerStatus.AddMember("STARTED", smithyprelude.Unit)
-
-	UpdatedWorkerStatus_STOPPING = UpdatedWorkerStatus.AddMember("STOPPING", smithyprelude.Unit)
-
-	UpdatedWorkerStatus_STOPPED = UpdatedWorkerStatus.AddMember("STOPPED", smithyprelude.Unit)
-
-	UpdateQueueFleetAssociationStatus_ACTIVE = UpdateQueueFleetAssociationStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	UpdateQueueFleetAssociationStatus_STOP_SCHEDULING_AND_COMPLETE_TASKS = UpdateQueueFleetAssociationStatus.AddMember("STOP_SCHEDULING_AND_COMPLETE_TASKS", smithyprelude.Unit)
-
-	UpdateQueueFleetAssociationStatus_STOP_SCHEDULING_AND_CANCEL_TASKS = UpdateQueueFleetAssociationStatus.AddMember("STOP_SCHEDULING_AND_CANCEL_TASKS", smithyprelude.Unit)
-
-	UpdateQueueLimitAssociationStatus_ACTIVE = UpdateQueueLimitAssociationStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	UpdateQueueLimitAssociationStatus_STOP_LIMIT_USAGE_AND_COMPLETE_TASKS = UpdateQueueLimitAssociationStatus.AddMember("STOP_LIMIT_USAGE_AND_COMPLETE_TASKS", smithyprelude.Unit)
-
-	UpdateQueueLimitAssociationStatus_STOP_LIMIT_USAGE_AND_CANCEL_TASKS = UpdateQueueLimitAssociationStatus.AddMember("STOP_LIMIT_USAGE_AND_CANCEL_TASKS", smithyprelude.Unit)
-
-	UsageGroupByField_QUEUE_ID = UsageGroupByField.AddMember("QUEUE_ID", smithyprelude.Unit)
-
-	UsageGroupByField_FLEET_ID = UsageGroupByField.AddMember("FLEET_ID", smithyprelude.Unit)
-
-	UsageGroupByField_JOB_ID = UsageGroupByField.AddMember("JOB_ID", smithyprelude.Unit)
-
-	UsageGroupByField_USER_ID = UsageGroupByField.AddMember("USER_ID", smithyprelude.Unit)
-
-	UsageGroupByField_USAGE_TYPE = UsageGroupByField.AddMember("USAGE_TYPE", smithyprelude.Unit)
-
-	UsageGroupByField_INSTANCE_TYPE = UsageGroupByField.AddMember("INSTANCE_TYPE", smithyprelude.Unit)
-
-	UsageGroupByField_LICENSE_PRODUCT = UsageGroupByField.AddMember("LICENSE_PRODUCT", smithyprelude.Unit)
-
-	_UsageGroupBy_member = _UsageGroupBy.AddMember("member", UsageGroupByField)
-
-	UsageStatistic_SUM = UsageStatistic.AddMember("SUM", smithyprelude.Unit)
-
-	UsageStatistic_MIN = UsageStatistic.AddMember("MIN", smithyprelude.Unit)
-
-	UsageStatistic_MAX = UsageStatistic.AddMember("MAX", smithyprelude.Unit)
-
-	UsageStatistic_AVG = UsageStatistic.AddMember("AVG", smithyprelude.Unit)
-
-	_UsageStatistics_member = _UsageStatistics.AddMember("member", UsageStatistic)
-
-	ValidationExceptionReason_UNKNOWN_OPERATION = ValidationExceptionReason.AddMember("UNKNOWN_OPERATION", smithyprelude.Unit)
-
-	ValidationExceptionReason_CANNOT_PARSE = ValidationExceptionReason.AddMember("CANNOT_PARSE", smithyprelude.Unit)
-
-	ValidationExceptionReason_FIELD_VALIDATION_FAILED = ValidationExceptionReason.AddMember("FIELD_VALIDATION_FAILED", smithyprelude.Unit)
-
-	ValidationExceptionReason_OTHER = ValidationExceptionReason.AddMember("OTHER", smithyprelude.Unit)
-
-	ValidationExceptionField_name = ValidationExceptionField.AddMember("name", _String)
-
-	ValidationExceptionField_message = ValidationExceptionField.AddMember("message", _String)
-
-	_ValidationExceptionFieldList_member = _ValidationExceptionFieldList.AddMember("member", ValidationExceptionField)
-
-	ValidationException_message = ValidationException.AddMember("message", _String)
-
-	ValidationException_reason = ValidationException.AddMember("reason", ValidationExceptionReason)
-
-	ValidationException_fieldList = ValidationException.AddMember("fieldList", _ValidationExceptionFieldList)
-
-	ValidationException_context = ValidationException.AddMember("context", _ExceptionContext)
-
-	VolumeState_PENDING_CREATION = VolumeState.AddMember("PENDING_CREATION", smithyprelude.Unit)
-
-	VolumeState_PENDING_ATTACHMENT = VolumeState.AddMember("PENDING_ATTACHMENT", smithyprelude.Unit)
-
-	VolumeState_IN_USE = VolumeState.AddMember("IN_USE", smithyprelude.Unit)
-
-	VolumeState_AVAILABLE = VolumeState.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	VolumeState_PENDING_DELETION = VolumeState.AddMember("PENDING_DELETION", smithyprelude.Unit)
-
-	VolumeSummary_volumeId = VolumeSummary.AddMember("volumeId", _VolumeId)
-
-	VolumeSummary_farmId = VolumeSummary.AddMember("farmId", _FarmId)
-
-	VolumeSummary_fleetId = VolumeSummary.AddMember("fleetId", _FleetId)
-
-	VolumeSummary_state = VolumeSummary.AddMember("state", VolumeState)
-
-	VolumeSummary_sizeGiB = VolumeSummary.AddMember("sizeGiB", _PersistentVolumeSizeGiB)
-
-	VolumeSummary_availabilityZoneId = VolumeSummary.AddMember("availabilityZoneId", _String)
-
-	VolumeSummary_attachedWorkerId = VolumeSummary.AddMember("attachedWorkerId", _WorkerId)
-
-	_VolumeSummaries_member = _VolumeSummaries.AddMember("member", VolumeSummary)
-
-	WorkerAmountCapability_name = WorkerAmountCapability.AddMember("name", _AmountCapabilityName)
-
-	WorkerAmountCapability_value = WorkerAmountCapability.AddMember("value", smithyprelude.Float)
-
-	_WorkerAmountCapabilityList_member = _WorkerAmountCapabilityList.AddMember("member", WorkerAmountCapability)
-
-	WorkerAttributeCapability_name = WorkerAttributeCapability.AddMember("name", _AttributeCapabilityName)
-
-	WorkerAttributeCapability_values = WorkerAttributeCapability.AddMember("values", _AttributeCapabilityValuesList)
-
-	_WorkerAttributeCapabilityList_member = _WorkerAttributeCapabilityList.AddMember("member", WorkerAttributeCapability)
-
-	WorkerCapabilities_amounts = WorkerCapabilities.AddMember("amounts", _WorkerAmountCapabilityList)
-
-	WorkerCapabilities_attributes = WorkerCapabilities.AddMember("attributes", _WorkerAttributeCapabilityList)
-
-	WorkerSearchSummary_fleetId = WorkerSearchSummary.AddMember("fleetId", _FleetId)
-
-	WorkerSearchSummary_workerId = WorkerSearchSummary.AddMember("workerId", _WorkerId)
-
-	WorkerSearchSummary_status = WorkerSearchSummary.AddMember("status", WorkerStatus)
-
-	WorkerSearchSummary_hostProperties = WorkerSearchSummary.AddMember("hostProperties", HostPropertiesResponse)
-
-	WorkerSearchSummary_createdBy = WorkerSearchSummary.AddMember("createdBy", _CreatedBy)
-
-	WorkerSearchSummary_createdAt = WorkerSearchSummary.AddMember("createdAt", _CreatedAt)
-
-	WorkerSearchSummary_updatedBy = WorkerSearchSummary.AddMember("updatedBy", _UpdatedBy)
-
-	WorkerSearchSummary_updatedAt = WorkerSearchSummary.AddMember("updatedAt", _UpdatedAt)
-
-	_WorkerSearchSummaries_member = _WorkerSearchSummaries.AddMember("member", WorkerSearchSummary)
-
-	WorkerSummary_farmId = WorkerSummary.AddMember("farmId", _FarmId)
-
-	WorkerSummary_fleetId = WorkerSummary.AddMember("fleetId", _FleetId)
-
-	WorkerSummary_workerId = WorkerSummary.AddMember("workerId", _WorkerId)
-
-	WorkerSummary_hostProperties = WorkerSummary.AddMember("hostProperties", HostPropertiesResponse)
-
-	WorkerSummary_status = WorkerSummary.AddMember("status", WorkerStatus)
-
-	WorkerSummary_log = WorkerSummary.AddMember("log", LogConfiguration)
-
-	WorkerSummary_createdAt = WorkerSummary.AddMember("createdAt", _CreatedAt)
-
-	WorkerSummary_createdBy = WorkerSummary.AddMember("createdBy", _CreatedBy)
-
-	WorkerSummary_updatedAt = WorkerSummary.AddMember("updatedAt", _UpdatedAt)
-
-	WorkerSummary_updatedBy = WorkerSummary.AddMember("updatedBy", _UpdatedBy)
-
-	_WorkerSummaries_member = _WorkerSummaries.AddMember("member", WorkerSummary)
-
-	AssociateMemberToFarmRequest_farmId = AssociateMemberToFarmRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	AssociateMemberToFarmRequest_principalType = AssociateMemberToFarmRequest.AddMember("principalType", DeadlinePrincipalType)
-
-	AssociateMemberToFarmRequest_identityStoreId = AssociateMemberToFarmRequest.AddMember("identityStoreId", _IdentityStoreId)
-
-	AssociateMemberToFarmRequest_membershipLevel = AssociateMemberToFarmRequest.AddMember("membershipLevel", MembershipLevel)
-
-	AssociateMemberToFarmRequest_principalId = AssociateMemberToFarmRequest.AddMember("principalId", _IdentityCenterPrincipalId, &smithytraits.HTTPLabel{})
-
-	AssociateMemberToFarmRequest_identityCenterRegion = AssociateMemberToFarmRequest.AddMember("identityCenterRegion", _Region)
-
-	AssociateMemberToFleetRequest_farmId = AssociateMemberToFleetRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	AssociateMemberToFleetRequest_fleetId = AssociateMemberToFleetRequest.AddMember("fleetId", _FleetId, &smithytraits.HTTPLabel{})
-
-	AssociateMemberToFleetRequest_principalType = AssociateMemberToFleetRequest.AddMember("principalType", DeadlinePrincipalType)
-
-	AssociateMemberToFleetRequest_identityStoreId = AssociateMemberToFleetRequest.AddMember("identityStoreId", _IdentityStoreId)
-
-	AssociateMemberToFleetRequest_membershipLevel = AssociateMemberToFleetRequest.AddMember("membershipLevel", MembershipLevel)
-
-	AssociateMemberToFleetRequest_principalId = AssociateMemberToFleetRequest.AddMember("principalId", _IdentityCenterPrincipalId, &smithytraits.HTTPLabel{})
-
-	AssociateMemberToFleetRequest_identityCenterRegion = AssociateMemberToFleetRequest.AddMember("identityCenterRegion", _Region)
-
-	AssociateMemberToJobRequest_farmId = AssociateMemberToJobRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	AssociateMemberToJobRequest_queueId = AssociateMemberToJobRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	AssociateMemberToJobRequest_jobId = AssociateMemberToJobRequest.AddMember("jobId", _JobId, &smithytraits.HTTPLabel{})
-
-	AssociateMemberToJobRequest_principalType = AssociateMemberToJobRequest.AddMember("principalType", DeadlinePrincipalType)
-
-	AssociateMemberToJobRequest_identityStoreId = AssociateMemberToJobRequest.AddMember("identityStoreId", _IdentityStoreId)
-
-	AssociateMemberToJobRequest_membershipLevel = AssociateMemberToJobRequest.AddMember("membershipLevel", MembershipLevel)
-
-	AssociateMemberToJobRequest_principalId = AssociateMemberToJobRequest.AddMember("principalId", _IdentityCenterPrincipalId, &smithytraits.HTTPLabel{})
-
-	AssociateMemberToJobRequest_identityCenterRegion = AssociateMemberToJobRequest.AddMember("identityCenterRegion", _Region)
-
-	AssociateMemberToQueueRequest_farmId = AssociateMemberToQueueRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	AssociateMemberToQueueRequest_queueId = AssociateMemberToQueueRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	AssociateMemberToQueueRequest_principalType = AssociateMemberToQueueRequest.AddMember("principalType", DeadlinePrincipalType)
-
-	AssociateMemberToQueueRequest_identityStoreId = AssociateMemberToQueueRequest.AddMember("identityStoreId", _IdentityStoreId)
-
-	AssociateMemberToQueueRequest_membershipLevel = AssociateMemberToQueueRequest.AddMember("membershipLevel", MembershipLevel)
-
-	AssociateMemberToQueueRequest_principalId = AssociateMemberToQueueRequest.AddMember("principalId", _IdentityCenterPrincipalId, &smithytraits.HTTPLabel{})
-
-	AssociateMemberToQueueRequest_identityCenterRegion = AssociateMemberToQueueRequest.AddMember("identityCenterRegion", _Region)
-
-	AssumeFleetRoleForReadRequest_farmId = AssumeFleetRoleForReadRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	AssumeFleetRoleForReadRequest_fleetId = AssumeFleetRoleForReadRequest.AddMember("fleetId", _FleetId, &smithytraits.HTTPLabel{})
-
-	AssumeFleetRoleForReadResponse_credentials = AssumeFleetRoleForReadResponse.AddMember("credentials", AwsCredentials)
-
-	AssumeFleetRoleForWorkerRequest_farmId = AssumeFleetRoleForWorkerRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	AssumeFleetRoleForWorkerRequest_fleetId = AssumeFleetRoleForWorkerRequest.AddMember("fleetId", _FleetId, &smithytraits.HTTPLabel{})
-
-	AssumeFleetRoleForWorkerRequest_workerId = AssumeFleetRoleForWorkerRequest.AddMember("workerId", _WorkerId, &smithytraits.HTTPLabel{})
-
-	AssumeFleetRoleForWorkerResponse_credentials = AssumeFleetRoleForWorkerResponse.AddMember("credentials", AwsCredentials)
-
-	AssumeQueueRoleForReadRequest_farmId = AssumeQueueRoleForReadRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	AssumeQueueRoleForReadRequest_queueId = AssumeQueueRoleForReadRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	AssumeQueueRoleForReadResponse_credentials = AssumeQueueRoleForReadResponse.AddMember("credentials", AwsCredentials)
-
-	AssumeQueueRoleForUserRequest_farmId = AssumeQueueRoleForUserRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	AssumeQueueRoleForUserRequest_queueId = AssumeQueueRoleForUserRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	AssumeQueueRoleForUserResponse_credentials = AssumeQueueRoleForUserResponse.AddMember("credentials", AwsCredentials)
-
-	AssumeQueueRoleForWorkerRequest_farmId = AssumeQueueRoleForWorkerRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	AssumeQueueRoleForWorkerRequest_fleetId = AssumeQueueRoleForWorkerRequest.AddMember("fleetId", _FleetId, &smithytraits.HTTPLabel{})
-
-	AssumeQueueRoleForWorkerRequest_workerId = AssumeQueueRoleForWorkerRequest.AddMember("workerId", _WorkerId, &smithytraits.HTTPLabel{})
-
-	AssumeQueueRoleForWorkerRequest_queueId = AssumeQueueRoleForWorkerRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPQuery{Name: "queueId"})
-
-	AssumeQueueRoleForWorkerResponse_credentials = AssumeQueueRoleForWorkerResponse.AddMember("credentials", AwsCredentials)
-
-	BatchGetJobEntityRequest_farmId = BatchGetJobEntityRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	BatchGetJobEntityRequest_fleetId = BatchGetJobEntityRequest.AddMember("fleetId", _FleetId, &smithytraits.HTTPLabel{})
-
-	BatchGetJobEntityRequest_workerId = BatchGetJobEntityRequest.AddMember("workerId", _WorkerId, &smithytraits.HTTPLabel{})
-
-	BatchGetJobEntityRequest_identifiers = BatchGetJobEntityRequest.AddMember("identifiers", _JobEntityIdentifiers)
-
-	BatchGetJobEntityResponse_entities = BatchGetJobEntityResponse.AddMember("entities", _BatchGetJobEntityList)
-
-	BatchGetJobEntityResponse_errors = BatchGetJobEntityResponse.AddMember("errors", _BatchGetJobEntityErrors)
-
-	BatchGetJobRequest_identifiers = BatchGetJobRequest.AddMember("identifiers", _BatchGetJobIdentifiers)
-
-	BatchGetJobResponse_jobs = BatchGetJobResponse.AddMember("jobs", _BatchGetJobItems)
-
-	BatchGetJobResponse_errors = BatchGetJobResponse.AddMember("errors", _BatchGetJobErrors)
-
-	BatchGetSessionActionRequest_identifiers = BatchGetSessionActionRequest.AddMember("identifiers", _BatchGetSessionActionIdentifiers)
-
-	BatchGetSessionActionResponse_sessionActions = BatchGetSessionActionResponse.AddMember("sessionActions", _BatchGetSessionActionItems)
-
-	BatchGetSessionActionResponse_errors = BatchGetSessionActionResponse.AddMember("errors", _BatchGetSessionActionErrors)
-
-	BatchGetSessionRequest_identifiers = BatchGetSessionRequest.AddMember("identifiers", _BatchGetSessionIdentifiers)
-
-	BatchGetSessionResponse_sessions = BatchGetSessionResponse.AddMember("sessions", _BatchGetSessionItems)
-
-	BatchGetSessionResponse_errors = BatchGetSessionResponse.AddMember("errors", _BatchGetSessionErrors)
-
-	BatchGetStepRequest_identifiers = BatchGetStepRequest.AddMember("identifiers", _BatchGetStepIdentifiers)
-
-	BatchGetStepResponse_steps = BatchGetStepResponse.AddMember("steps", _BatchGetStepItems)
-
-	BatchGetStepResponse_errors = BatchGetStepResponse.AddMember("errors", _BatchGetStepErrors)
-
-	BatchGetTaskRequest_identifiers = BatchGetTaskRequest.AddMember("identifiers", _BatchGetTaskIdentifiers)
-
-	BatchGetTaskResponse_tasks = BatchGetTaskResponse.AddMember("tasks", _BatchGetTaskItems)
-
-	BatchGetTaskResponse_errors = BatchGetTaskResponse.AddMember("errors", _BatchGetTaskErrors)
-
-	BatchGetWorkerRequest_identifiers = BatchGetWorkerRequest.AddMember("identifiers", _BatchGetWorkerIdentifiers)
-
-	BatchGetWorkerResponse_workers = BatchGetWorkerResponse.AddMember("workers", _BatchGetWorkerItems)
-
-	BatchGetWorkerResponse_errors = BatchGetWorkerResponse.AddMember("errors", _BatchGetWorkerErrors)
-
-	BatchUpdateJobRequest_clientToken = BatchUpdateJobRequest.AddMember("clientToken", _ClientToken, &smithytraits.HTTPHeader{Name: "X-Amz-Client-Token"})
-
-	BatchUpdateJobRequest_jobs = BatchUpdateJobRequest.AddMember("jobs", _BatchUpdateJobItems)
-
-	BatchUpdateJobResponse_errors = BatchUpdateJobResponse.AddMember("errors", _BatchUpdateJobErrors)
-
-	BatchUpdateTaskRequest_clientToken = BatchUpdateTaskRequest.AddMember("clientToken", _ClientToken, &smithytraits.HTTPHeader{Name: "X-Amz-Client-Token"})
-
-	BatchUpdateTaskRequest_tasks = BatchUpdateTaskRequest.AddMember("tasks", _BatchUpdateTaskItems)
-
-	BatchUpdateTaskResponse_errors = BatchUpdateTaskResponse.AddMember("errors", _BatchUpdateTaskErrors)
-
-	CopyJobTemplateRequest_farmId = CopyJobTemplateRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	CopyJobTemplateRequest_queueId = CopyJobTemplateRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	CopyJobTemplateRequest_jobId = CopyJobTemplateRequest.AddMember("jobId", _JobId, &smithytraits.HTTPLabel{})
-
-	CopyJobTemplateRequest_targetS3Location = CopyJobTemplateRequest.AddMember("targetS3Location", S3Location)
-
-	CopyJobTemplateResponse_templateType = CopyJobTemplateResponse.AddMember("templateType", JobTemplateType)
-
-	CreateBudgetRequest_farmId = CreateBudgetRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	CreateBudgetRequest_displayName = CreateBudgetRequest.AddMember("displayName", _ResourceName)
-
-	CreateBudgetRequest_description = CreateBudgetRequest.AddMember("description", _Description)
-
-	CreateBudgetRequest_clientToken = CreateBudgetRequest.AddMember("clientToken", _ClientToken, &smithytraits.HTTPHeader{Name: "X-Amz-Client-Token"})
-
-	CreateBudgetRequest_usageTrackingResource = CreateBudgetRequest.AddMember("usageTrackingResource", UsageTrackingResource)
-
-	CreateBudgetRequest_approximateDollarLimit = CreateBudgetRequest.AddMember("approximateDollarLimit", _ConsumedUsageLimit)
-
-	CreateBudgetRequest_actions = CreateBudgetRequest.AddMember("actions", _BudgetActionsToAdd)
-
-	CreateBudgetRequest_schedule = CreateBudgetRequest.AddMember("schedule", BudgetSchedule)
-
-	CreateBudgetRequest_tags = CreateBudgetRequest.AddMember("tags", _Tags)
-
-	CreateBudgetResponse_budgetId = CreateBudgetResponse.AddMember("budgetId", _BudgetId)
-
-	CreateFarmRequest_clientToken = CreateFarmRequest.AddMember("clientToken", _ClientToken, &smithytraits.HTTPHeader{Name: "X-Amz-Client-Token"})
-
-	CreateFarmRequest_displayName = CreateFarmRequest.AddMember("displayName", _ResourceName)
-
-	CreateFarmRequest_description = CreateFarmRequest.AddMember("description", _Description)
-
-	CreateFarmRequest_kmsKeyArn = CreateFarmRequest.AddMember("kmsKeyArn", _KmsKeyArn)
-
-	CreateFarmRequest_costScaleFactor = CreateFarmRequest.AddMember("costScaleFactor", _CostScaleFactor)
-
-	CreateFarmRequest_tags = CreateFarmRequest.AddMember("tags", _Tags)
-
-	CreateFarmResponse_farmId = CreateFarmResponse.AddMember("farmId", _FarmId)
-
-	CreateFleetRequest_farmId = CreateFleetRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	CreateFleetRequest_clientToken = CreateFleetRequest.AddMember("clientToken", _ClientToken, &smithytraits.HTTPHeader{Name: "X-Amz-Client-Token"})
-
-	CreateFleetRequest_displayName = CreateFleetRequest.AddMember("displayName", _ResourceName)
-
-	CreateFleetRequest_description = CreateFleetRequest.AddMember("description", _Description)
-
-	CreateFleetRequest_roleArn = CreateFleetRequest.AddMember("roleArn", _IamRoleArn)
-
-	CreateFleetRequest_minWorkerCount = CreateFleetRequest.AddMember("minWorkerCount", _MinZeroMaxInteger)
-
-	CreateFleetRequest_maxWorkerCount = CreateFleetRequest.AddMember("maxWorkerCount", _MinZeroMaxInteger)
-
-	CreateFleetRequest_configuration = CreateFleetRequest.AddMember("configuration", FleetConfiguration)
-
-	CreateFleetRequest_tags = CreateFleetRequest.AddMember("tags", _Tags)
-
-	CreateFleetRequest_hostConfiguration = CreateFleetRequest.AddMember("hostConfiguration", HostConfiguration)
-
-	CreateFleetResponse_fleetId = CreateFleetResponse.AddMember("fleetId", _FleetId)
-
-	CreateJobRequest_farmId = CreateJobRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	CreateJobRequest_queueId = CreateJobRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	CreateJobRequest_clientToken = CreateJobRequest.AddMember("clientToken", _ClientToken, &smithytraits.HTTPHeader{Name: "X-Amz-Client-Token"})
-
-	CreateJobRequest_template = CreateJobRequest.AddMember("template", _JobTemplate)
-
-	CreateJobRequest_templateType = CreateJobRequest.AddMember("templateType", JobTemplateType)
-
-	CreateJobRequest_priority = CreateJobRequest.AddMember("priority", _JobPriority)
-
-	CreateJobRequest_parameters = CreateJobRequest.AddMember("parameters", _JobParameters)
-
-	CreateJobRequest_attachments = CreateJobRequest.AddMember("attachments", Attachments)
-
-	CreateJobRequest_storageProfileId = CreateJobRequest.AddMember("storageProfileId", _StorageProfileId)
-
-	CreateJobRequest_targetTaskRunStatus = CreateJobRequest.AddMember("targetTaskRunStatus", CreateJobTargetTaskRunStatus)
-
-	CreateJobRequest_maxFailedTasksCount = CreateJobRequest.AddMember("maxFailedTasksCount", _MaxFailedTasksCount)
-
-	CreateJobRequest_maxRetriesPerTask = CreateJobRequest.AddMember("maxRetriesPerTask", _MaxRetriesPerTask)
-
-	CreateJobRequest_maxWorkerCount = CreateJobRequest.AddMember("maxWorkerCount", _MaxWorkerCount)
-
-	CreateJobRequest_sourceJobId = CreateJobRequest.AddMember("sourceJobId", _JobId)
-
-	CreateJobRequest_nameOverride = CreateJobRequest.AddMember("nameOverride", _JobName)
-
-	CreateJobRequest_descriptionOverride = CreateJobRequest.AddMember("descriptionOverride", _JobDescriptionOverride)
-
-	CreateJobRequest_tags = CreateJobRequest.AddMember("tags", _Tags)
-
-	CreateJobResponse_jobId = CreateJobResponse.AddMember("jobId", _JobId)
-
-	CreateLicenseEndpointRequest_clientToken = CreateLicenseEndpointRequest.AddMember("clientToken", _ClientToken, &smithytraits.HTTPHeader{Name: "X-Amz-Client-Token"})
-
-	CreateLicenseEndpointRequest_vpcId = CreateLicenseEndpointRequest.AddMember("vpcId", _VpcId)
-
-	CreateLicenseEndpointRequest_subnetIds = CreateLicenseEndpointRequest.AddMember("subnetIds", _SubnetIdList)
-
-	CreateLicenseEndpointRequest_securityGroupIds = CreateLicenseEndpointRequest.AddMember("securityGroupIds", _SecurityGroupIdList)
-
-	CreateLicenseEndpointRequest_tags = CreateLicenseEndpointRequest.AddMember("tags", _Tags)
-
-	CreateLicenseEndpointResponse_licenseEndpointId = CreateLicenseEndpointResponse.AddMember("licenseEndpointId", _LicenseEndpointId)
-
-	CreateLimitRequest_farmId = CreateLimitRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	CreateLimitRequest_clientToken = CreateLimitRequest.AddMember("clientToken", _ClientToken, &smithytraits.HTTPHeader{Name: "X-Amz-Client-Token"})
-
-	CreateLimitRequest_displayName = CreateLimitRequest.AddMember("displayName", _ResourceName)
-
-	CreateLimitRequest_amountRequirementName = CreateLimitRequest.AddMember("amountRequirementName", _AmountRequirementName)
-
-	CreateLimitRequest_maxCount = CreateLimitRequest.AddMember("maxCount", _MaxCount)
-
-	CreateLimitRequest_description = CreateLimitRequest.AddMember("description", _Description)
-
-	CreateLimitResponse_limitId = CreateLimitResponse.AddMember("limitId", _LimitId)
-
-	CreateMonitorRequest_clientToken = CreateMonitorRequest.AddMember("clientToken", _ClientToken, &smithytraits.HTTPHeader{Name: "X-Amz-Client-Token"})
-
-	CreateMonitorRequest_displayName = CreateMonitorRequest.AddMember("displayName", _ResourceName)
-
-	CreateMonitorRequest_identityCenterInstanceArn = CreateMonitorRequest.AddMember("identityCenterInstanceArn", _IdentityCenterInstanceArn)
-
-	CreateMonitorRequest_identityCenterRegion = CreateMonitorRequest.AddMember("identityCenterRegion", _Region)
-
-	CreateMonitorRequest_subdomain = CreateMonitorRequest.AddMember("subdomain", _Subdomain)
-
-	CreateMonitorRequest_roleArn = CreateMonitorRequest.AddMember("roleArn", _IamRoleArn)
-
-	CreateMonitorRequest_tags = CreateMonitorRequest.AddMember("tags", _Tags)
-
-	CreateMonitorResponse_monitorId = CreateMonitorResponse.AddMember("monitorId", _MonitorId)
-
-	CreateMonitorResponse_identityCenterApplicationArn = CreateMonitorResponse.AddMember("identityCenterApplicationArn", _IdentityCenterApplicationArn)
-
-	CreateQueueEnvironmentRequest_farmId = CreateQueueEnvironmentRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	CreateQueueEnvironmentRequest_queueId = CreateQueueEnvironmentRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	CreateQueueEnvironmentRequest_clientToken = CreateQueueEnvironmentRequest.AddMember("clientToken", _ClientToken, &smithytraits.HTTPHeader{Name: "X-Amz-Client-Token"})
-
-	CreateQueueEnvironmentRequest_priority = CreateQueueEnvironmentRequest.AddMember("priority", _Priority)
-
-	CreateQueueEnvironmentRequest_templateType = CreateQueueEnvironmentRequest.AddMember("templateType", EnvironmentTemplateType)
-
-	CreateQueueEnvironmentRequest_template = CreateQueueEnvironmentRequest.AddMember("template", _EnvironmentTemplate)
-
-	CreateQueueEnvironmentResponse_queueEnvironmentId = CreateQueueEnvironmentResponse.AddMember("queueEnvironmentId", _QueueEnvironmentId)
-
-	CreateQueueFleetAssociationRequest_farmId = CreateQueueFleetAssociationRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	CreateQueueFleetAssociationRequest_queueId = CreateQueueFleetAssociationRequest.AddMember("queueId", _QueueId)
-
-	CreateQueueFleetAssociationRequest_fleetId = CreateQueueFleetAssociationRequest.AddMember("fleetId", _FleetId)
-
-	CreateQueueRequest_farmId = CreateQueueRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	CreateQueueRequest_clientToken = CreateQueueRequest.AddMember("clientToken", _ClientToken, &smithytraits.HTTPHeader{Name: "X-Amz-Client-Token"})
-
-	CreateQueueRequest_displayName = CreateQueueRequest.AddMember("displayName", _ResourceName)
-
-	CreateQueueRequest_description = CreateQueueRequest.AddMember("description", _Description)
-
-	CreateQueueRequest_defaultBudgetAction = CreateQueueRequest.AddMember("defaultBudgetAction", DefaultQueueBudgetAction)
-
-	CreateQueueRequest_jobAttachmentSettings = CreateQueueRequest.AddMember("jobAttachmentSettings", JobAttachmentSettings)
-
-	CreateQueueRequest_roleArn = CreateQueueRequest.AddMember("roleArn", _IamRoleArn)
-
-	CreateQueueRequest_jobRunAsUser = CreateQueueRequest.AddMember("jobRunAsUser", JobRunAsUser)
-
-	CreateQueueRequest_requiredFileSystemLocationNames = CreateQueueRequest.AddMember("requiredFileSystemLocationNames", _RequiredFileSystemLocationNames)
-
-	CreateQueueRequest_allowedStorageProfileIds = CreateQueueRequest.AddMember("allowedStorageProfileIds", _AllowedStorageProfileIds)
-
-	CreateQueueRequest_tags = CreateQueueRequest.AddMember("tags", _Tags)
-
-	CreateQueueRequest_schedulingConfiguration = CreateQueueRequest.AddMember("schedulingConfiguration", SchedulingConfiguration)
-
-	CreateQueueLimitAssociationRequest_farmId = CreateQueueLimitAssociationRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	CreateQueueLimitAssociationRequest_queueId = CreateQueueLimitAssociationRequest.AddMember("queueId", _QueueId)
-
-	CreateQueueLimitAssociationRequest_limitId = CreateQueueLimitAssociationRequest.AddMember("limitId", _LimitId)
-
-	CreateQueueResponse_queueId = CreateQueueResponse.AddMember("queueId", _QueueId)
-
-	CreateStorageProfileRequest_farmId = CreateStorageProfileRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	CreateStorageProfileRequest_clientToken = CreateStorageProfileRequest.AddMember("clientToken", _ClientToken, &smithytraits.HTTPHeader{Name: "X-Amz-Client-Token"})
-
-	CreateStorageProfileRequest_displayName = CreateStorageProfileRequest.AddMember("displayName", _ResourceName)
-
-	CreateStorageProfileRequest_osFamily = CreateStorageProfileRequest.AddMember("osFamily", StorageProfileOperatingSystemFamily)
-
-	CreateStorageProfileRequest_fileSystemLocations = CreateStorageProfileRequest.AddMember("fileSystemLocations", _FileSystemLocationsList)
-
-	CreateStorageProfileResponse_storageProfileId = CreateStorageProfileResponse.AddMember("storageProfileId", _StorageProfileId)
-
-	CreateWorkerRequest_farmId = CreateWorkerRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	CreateWorkerRequest_fleetId = CreateWorkerRequest.AddMember("fleetId", _FleetId, &smithytraits.HTTPLabel{})
-
-	CreateWorkerRequest_hostProperties = CreateWorkerRequest.AddMember("hostProperties", HostPropertiesRequest)
-
-	CreateWorkerRequest_clientToken = CreateWorkerRequest.AddMember("clientToken", _ClientToken, &smithytraits.HTTPHeader{Name: "X-Amz-Client-Token"})
-
-	CreateWorkerRequest_tags = CreateWorkerRequest.AddMember("tags", _Tags)
-
-	CreateWorkerResponse_workerId = CreateWorkerResponse.AddMember("workerId", _WorkerId)
-
-	DeleteBudgetRequest_farmId = DeleteBudgetRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	DeleteBudgetRequest_budgetId = DeleteBudgetRequest.AddMember("budgetId", _BudgetId, &smithytraits.HTTPLabel{})
-
-	DeleteFarmRequest_farmId = DeleteFarmRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	DeleteFleetRequest_farmId = DeleteFleetRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	DeleteFleetRequest_fleetId = DeleteFleetRequest.AddMember("fleetId", _FleetId, &smithytraits.HTTPLabel{})
-
-	DeleteFleetRequest_clientToken = DeleteFleetRequest.AddMember("clientToken", _ClientToken, &smithytraits.HTTPHeader{Name: "X-Amz-Client-Token"})
-
-	DeleteLicenseEndpointRequest_licenseEndpointId = DeleteLicenseEndpointRequest.AddMember("licenseEndpointId", _LicenseEndpointId, &smithytraits.HTTPLabel{})
-
-	DeleteLimitRequest_farmId = DeleteLimitRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	DeleteLimitRequest_limitId = DeleteLimitRequest.AddMember("limitId", _LimitId, &smithytraits.HTTPLabel{})
-
-	DeleteMeteredProductRequest_licenseEndpointId = DeleteMeteredProductRequest.AddMember("licenseEndpointId", _LicenseEndpointId, &smithytraits.HTTPLabel{})
-
-	DeleteMeteredProductRequest_productId = DeleteMeteredProductRequest.AddMember("productId", _MeteredProductId, &smithytraits.HTTPLabel{})
-
-	DeleteMonitorRequest_monitorId = DeleteMonitorRequest.AddMember("monitorId", _MonitorId, &smithytraits.HTTPLabel{})
-
-	DeleteQueueEnvironmentRequest_farmId = DeleteQueueEnvironmentRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	DeleteQueueEnvironmentRequest_queueId = DeleteQueueEnvironmentRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	DeleteQueueEnvironmentRequest_queueEnvironmentId = DeleteQueueEnvironmentRequest.AddMember("queueEnvironmentId", _QueueEnvironmentId, &smithytraits.HTTPLabel{})
-
-	DeleteQueueFleetAssociationRequest_farmId = DeleteQueueFleetAssociationRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	DeleteQueueFleetAssociationRequest_queueId = DeleteQueueFleetAssociationRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	DeleteQueueFleetAssociationRequest_fleetId = DeleteQueueFleetAssociationRequest.AddMember("fleetId", _FleetId, &smithytraits.HTTPLabel{})
-
-	DeleteQueueRequest_farmId = DeleteQueueRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	DeleteQueueRequest_queueId = DeleteQueueRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	DeleteQueueLimitAssociationRequest_farmId = DeleteQueueLimitAssociationRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	DeleteQueueLimitAssociationRequest_queueId = DeleteQueueLimitAssociationRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	DeleteQueueLimitAssociationRequest_limitId = DeleteQueueLimitAssociationRequest.AddMember("limitId", _LimitId, &smithytraits.HTTPLabel{})
-
-	DeleteStorageProfileRequest_farmId = DeleteStorageProfileRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	DeleteStorageProfileRequest_storageProfileId = DeleteStorageProfileRequest.AddMember("storageProfileId", _StorageProfileId, &smithytraits.HTTPLabel{})
-
-	DeleteVolumeRequest_farmId = DeleteVolumeRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	DeleteVolumeRequest_fleetId = DeleteVolumeRequest.AddMember("fleetId", _FleetId, &smithytraits.HTTPLabel{})
-
-	DeleteVolumeRequest_volumeId = DeleteVolumeRequest.AddMember("volumeId", _VolumeId, &smithytraits.HTTPLabel{})
-
-	DeleteWorkerRequest_farmId = DeleteWorkerRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	DeleteWorkerRequest_fleetId = DeleteWorkerRequest.AddMember("fleetId", _FleetId, &smithytraits.HTTPLabel{})
-
-	DeleteWorkerRequest_workerId = DeleteWorkerRequest.AddMember("workerId", _WorkerId, &smithytraits.HTTPLabel{})
-
-	DisassociateMemberFromFarmRequest_farmId = DisassociateMemberFromFarmRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	DisassociateMemberFromFarmRequest_principalId = DisassociateMemberFromFarmRequest.AddMember("principalId", _IdentityCenterPrincipalId, &smithytraits.HTTPLabel{})
-
-	DisassociateMemberFromFleetRequest_farmId = DisassociateMemberFromFleetRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	DisassociateMemberFromFleetRequest_fleetId = DisassociateMemberFromFleetRequest.AddMember("fleetId", _FleetId, &smithytraits.HTTPLabel{})
-
-	DisassociateMemberFromFleetRequest_principalId = DisassociateMemberFromFleetRequest.AddMember("principalId", _IdentityCenterPrincipalId, &smithytraits.HTTPLabel{})
-
-	DisassociateMemberFromJobRequest_farmId = DisassociateMemberFromJobRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	DisassociateMemberFromJobRequest_queueId = DisassociateMemberFromJobRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	DisassociateMemberFromJobRequest_jobId = DisassociateMemberFromJobRequest.AddMember("jobId", _JobId, &smithytraits.HTTPLabel{})
-
-	DisassociateMemberFromJobRequest_principalId = DisassociateMemberFromJobRequest.AddMember("principalId", _IdentityCenterPrincipalId, &smithytraits.HTTPLabel{})
-
-	DisassociateMemberFromQueueRequest_farmId = DisassociateMemberFromQueueRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	DisassociateMemberFromQueueRequest_queueId = DisassociateMemberFromQueueRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	DisassociateMemberFromQueueRequest_principalId = DisassociateMemberFromQueueRequest.AddMember("principalId", _IdentityCenterPrincipalId, &smithytraits.HTTPLabel{})
-
-	GetBudgetRequest_farmId = GetBudgetRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	GetBudgetRequest_budgetId = GetBudgetRequest.AddMember("budgetId", _BudgetId, &smithytraits.HTTPLabel{})
-
-	GetBudgetResponse_budgetId = GetBudgetResponse.AddMember("budgetId", _BudgetId)
-
-	GetBudgetResponse_usageTrackingResource = GetBudgetResponse.AddMember("usageTrackingResource", UsageTrackingResource)
-
-	GetBudgetResponse_status = GetBudgetResponse.AddMember("status", BudgetStatus)
-
-	GetBudgetResponse_displayName = GetBudgetResponse.AddMember("displayName", _ResourceName)
-
-	GetBudgetResponse_approximateDollarLimit = GetBudgetResponse.AddMember("approximateDollarLimit", _ConsumedUsageLimit)
-
-	GetBudgetResponse_usages = GetBudgetResponse.AddMember("usages", ConsumedUsages)
-
-	GetBudgetResponse_createdBy = GetBudgetResponse.AddMember("createdBy", _CreatedBy)
-
-	GetBudgetResponse_createdAt = GetBudgetResponse.AddMember("createdAt", _CreatedAt)
-
-	GetBudgetResponse_updatedBy = GetBudgetResponse.AddMember("updatedBy", _UpdatedBy)
-
-	GetBudgetResponse_updatedAt = GetBudgetResponse.AddMember("updatedAt", _UpdatedAt)
-
-	GetBudgetResponse_description = GetBudgetResponse.AddMember("description", _Description)
-
-	GetBudgetResponse_actions = GetBudgetResponse.AddMember("actions", _ResponseBudgetActionList)
-
-	GetBudgetResponse_schedule = GetBudgetResponse.AddMember("schedule", BudgetSchedule)
-
-	GetBudgetResponse_queueStoppedAt = GetBudgetResponse.AddMember("queueStoppedAt", _UpdatedAt)
-
-	GetFarmRequest_farmId = GetFarmRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	GetFarmResponse_farmId = GetFarmResponse.AddMember("farmId", _FarmId)
-
-	GetFarmResponse_displayName = GetFarmResponse.AddMember("displayName", _ResourceName)
-
-	GetFarmResponse_kmsKeyArn = GetFarmResponse.AddMember("kmsKeyArn", _KmsKeyArn)
-
-	GetFarmResponse_createdAt = GetFarmResponse.AddMember("createdAt", _CreatedAt)
-
-	GetFarmResponse_createdBy = GetFarmResponse.AddMember("createdBy", _CreatedBy)
-
-	GetFarmResponse_updatedAt = GetFarmResponse.AddMember("updatedAt", _UpdatedAt)
-
-	GetFarmResponse_updatedBy = GetFarmResponse.AddMember("updatedBy", _UpdatedBy)
-
-	GetFarmResponse_description = GetFarmResponse.AddMember("description", _Description)
-
-	GetFarmResponse_costScaleFactor = GetFarmResponse.AddMember("costScaleFactor", _CostScaleFactor)
-
-	GetFleetRequest_farmId = GetFleetRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	GetFleetRequest_fleetId = GetFleetRequest.AddMember("fleetId", _FleetId, &smithytraits.HTTPLabel{})
-
-	GetFleetResponse_fleetId = GetFleetResponse.AddMember("fleetId", _FleetId)
-
-	GetFleetResponse_farmId = GetFleetResponse.AddMember("farmId", _FarmId)
-
-	GetFleetResponse_displayName = GetFleetResponse.AddMember("displayName", _ResourceName)
-
-	GetFleetResponse_status = GetFleetResponse.AddMember("status", FleetStatus)
-
-	GetFleetResponse_statusMessage = GetFleetResponse.AddMember("statusMessage", _String)
-
-	GetFleetResponse_autoScalingStatus = GetFleetResponse.AddMember("autoScalingStatus", AutoScalingStatus)
-
-	GetFleetResponse_targetWorkerCount = GetFleetResponse.AddMember("targetWorkerCount", _Integer)
-
-	GetFleetResponse_workerCount = GetFleetResponse.AddMember("workerCount", _Integer)
-
-	GetFleetResponse_minWorkerCount = GetFleetResponse.AddMember("minWorkerCount", _MinZeroMaxInteger)
-
-	GetFleetResponse_maxWorkerCount = GetFleetResponse.AddMember("maxWorkerCount", _MinZeroMaxInteger)
-
-	GetFleetResponse_configuration = GetFleetResponse.AddMember("configuration", FleetConfiguration)
-
-	GetFleetResponse_createdAt = GetFleetResponse.AddMember("createdAt", _CreatedAt)
-
-	GetFleetResponse_createdBy = GetFleetResponse.AddMember("createdBy", _CreatedBy)
-
-	GetFleetResponse_updatedAt = GetFleetResponse.AddMember("updatedAt", _UpdatedAt)
-
-	GetFleetResponse_updatedBy = GetFleetResponse.AddMember("updatedBy", _UpdatedBy)
-
-	GetFleetResponse_description = GetFleetResponse.AddMember("description", _Description)
-
-	GetFleetResponse_hostConfiguration = GetFleetResponse.AddMember("hostConfiguration", HostConfiguration)
-
-	GetFleetResponse_capabilities = GetFleetResponse.AddMember("capabilities", FleetCapabilities)
-
-	GetFleetResponse_roleArn = GetFleetResponse.AddMember("roleArn", _IamRoleArn)
-
-	GetJobRequest_farmId = GetJobRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	GetJobRequest_queueId = GetJobRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	GetJobRequest_jobId = GetJobRequest.AddMember("jobId", _JobId, &smithytraits.HTTPLabel{})
-
-	GetJobResponse_jobId = GetJobResponse.AddMember("jobId", _JobId)
-
-	GetJobResponse_name = GetJobResponse.AddMember("name", _JobName)
-
-	GetJobResponse_lifecycleStatus = GetJobResponse.AddMember("lifecycleStatus", JobLifecycleStatus)
-
-	GetJobResponse_lifecycleStatusMessage = GetJobResponse.AddMember("lifecycleStatusMessage", _String)
-
-	GetJobResponse_priority = GetJobResponse.AddMember("priority", _JobPriority)
-
-	GetJobResponse_createdAt = GetJobResponse.AddMember("createdAt", _CreatedAt)
-
-	GetJobResponse_createdBy = GetJobResponse.AddMember("createdBy", _CreatedBy)
-
-	GetJobResponse_updatedAt = GetJobResponse.AddMember("updatedAt", _UpdatedAt)
-
-	GetJobResponse_updatedBy = GetJobResponse.AddMember("updatedBy", _UpdatedBy)
-
-	GetJobResponse_startedAt = GetJobResponse.AddMember("startedAt", _StartedAt)
-
-	GetJobResponse_endedAt = GetJobResponse.AddMember("endedAt", _EndedAt)
-
-	GetJobResponse_taskRunStatus = GetJobResponse.AddMember("taskRunStatus", TaskRunStatus)
-
-	GetJobResponse_targetTaskRunStatus = GetJobResponse.AddMember("targetTaskRunStatus", JobTargetTaskRunStatus)
-
-	GetJobResponse_taskRunStatusCounts = GetJobResponse.AddMember("taskRunStatusCounts", _TaskRunStatusCounts)
-
-	GetJobResponse_taskFailureRetryCount = GetJobResponse.AddMember("taskFailureRetryCount", _TaskFailureRetryCount)
-
-	GetJobResponse_storageProfileId = GetJobResponse.AddMember("storageProfileId", _StorageProfileId)
-
-	GetJobResponse_maxFailedTasksCount = GetJobResponse.AddMember("maxFailedTasksCount", _MaxFailedTasksCount)
-
-	GetJobResponse_maxRetriesPerTask = GetJobResponse.AddMember("maxRetriesPerTask", _MaxRetriesPerTask)
-
-	GetJobResponse_parameters = GetJobResponse.AddMember("parameters", _JobParameters)
-
-	GetJobResponse_attachments = GetJobResponse.AddMember("attachments", Attachments)
-
-	GetJobResponse_description = GetJobResponse.AddMember("description", _JobDescription)
-
-	GetJobResponse_maxWorkerCount = GetJobResponse.AddMember("maxWorkerCount", _MaxWorkerCount)
-
-	GetJobResponse_sourceJobId = GetJobResponse.AddMember("sourceJobId", _JobId)
-
-	GetLicenseEndpointRequest_licenseEndpointId = GetLicenseEndpointRequest.AddMember("licenseEndpointId", _LicenseEndpointId, &smithytraits.HTTPLabel{})
-
-	GetLicenseEndpointResponse_licenseEndpointId = GetLicenseEndpointResponse.AddMember("licenseEndpointId", _LicenseEndpointId)
-
-	GetLicenseEndpointResponse_status = GetLicenseEndpointResponse.AddMember("status", LicenseEndpointStatus)
-
-	GetLicenseEndpointResponse_statusMessage = GetLicenseEndpointResponse.AddMember("statusMessage", _StatusMessage)
-
-	GetLicenseEndpointResponse_vpcId = GetLicenseEndpointResponse.AddMember("vpcId", _VpcId)
-
-	GetLicenseEndpointResponse_dnsName = GetLicenseEndpointResponse.AddMember("dnsName", _DnsName)
-
-	GetLicenseEndpointResponse_subnetIds = GetLicenseEndpointResponse.AddMember("subnetIds", _SubnetIdList)
-
-	GetLicenseEndpointResponse_securityGroupIds = GetLicenseEndpointResponse.AddMember("securityGroupIds", _SecurityGroupIdList)
-
-	GetLimitRequest_farmId = GetLimitRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	GetLimitRequest_limitId = GetLimitRequest.AddMember("limitId", _LimitId, &smithytraits.HTTPLabel{})
-
-	GetLimitResponse_farmId = GetLimitResponse.AddMember("farmId", _FarmId)
-
-	GetLimitResponse_limitId = GetLimitResponse.AddMember("limitId", _LimitId)
-
-	GetLimitResponse_currentCount = GetLimitResponse.AddMember("currentCount", _MinZeroMaxInteger)
-
-	GetLimitResponse_createdAt = GetLimitResponse.AddMember("createdAt", _CreatedAt)
-
-	GetLimitResponse_createdBy = GetLimitResponse.AddMember("createdBy", _CreatedBy)
-
-	GetLimitResponse_updatedAt = GetLimitResponse.AddMember("updatedAt", _UpdatedAt)
-
-	GetLimitResponse_updatedBy = GetLimitResponse.AddMember("updatedBy", _UpdatedBy)
-
-	GetLimitResponse_displayName = GetLimitResponse.AddMember("displayName", _ResourceName)
-
-	GetLimitResponse_amountRequirementName = GetLimitResponse.AddMember("amountRequirementName", _AmountRequirementName)
-
-	GetLimitResponse_maxCount = GetLimitResponse.AddMember("maxCount", _MaxCount)
-
-	GetLimitResponse_description = GetLimitResponse.AddMember("description", _Description)
-
-	GetMonitorRequest_monitorId = GetMonitorRequest.AddMember("monitorId", _MonitorId, &smithytraits.HTTPLabel{})
-
-	GetMonitorResponse_monitorId = GetMonitorResponse.AddMember("monitorId", _MonitorId)
-
-	GetMonitorResponse_displayName = GetMonitorResponse.AddMember("displayName", _ResourceName)
-
-	GetMonitorResponse_subdomain = GetMonitorResponse.AddMember("subdomain", _Subdomain)
-
-	GetMonitorResponse_url = GetMonitorResponse.AddMember("url", _Url)
-
-	GetMonitorResponse_roleArn = GetMonitorResponse.AddMember("roleArn", _IamRoleArn)
-
-	GetMonitorResponse_identityCenterInstanceArn = GetMonitorResponse.AddMember("identityCenterInstanceArn", _IdentityCenterInstanceArn)
-
-	GetMonitorResponse_identityCenterRegion = GetMonitorResponse.AddMember("identityCenterRegion", _Region)
-
-	GetMonitorResponse_identityCenterApplicationArn = GetMonitorResponse.AddMember("identityCenterApplicationArn", _IdentityCenterApplicationArn)
-
-	GetMonitorResponse_createdAt = GetMonitorResponse.AddMember("createdAt", _CreatedAt)
-
-	GetMonitorResponse_createdBy = GetMonitorResponse.AddMember("createdBy", _CreatedBy)
-
-	GetMonitorResponse_updatedAt = GetMonitorResponse.AddMember("updatedAt", _UpdatedAt)
-
-	GetMonitorResponse_updatedBy = GetMonitorResponse.AddMember("updatedBy", _UpdatedBy)
-
-	GetMonitorSettingsRequest_monitorId = GetMonitorSettingsRequest.AddMember("monitorId", _MonitorId, &smithytraits.HTTPLabel{})
-
-	GetMonitorSettingsResponse_settings = GetMonitorSettingsResponse.AddMember("settings", _SettingsMap)
-
-	GetQueueEnvironmentRequest_farmId = GetQueueEnvironmentRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	GetQueueEnvironmentRequest_queueId = GetQueueEnvironmentRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	GetQueueEnvironmentRequest_queueEnvironmentId = GetQueueEnvironmentRequest.AddMember("queueEnvironmentId", _QueueEnvironmentId, &smithytraits.HTTPLabel{})
-
-	GetQueueEnvironmentResponse_queueEnvironmentId = GetQueueEnvironmentResponse.AddMember("queueEnvironmentId", _QueueEnvironmentId)
-
-	GetQueueEnvironmentResponse_name = GetQueueEnvironmentResponse.AddMember("name", _EnvironmentName)
-
-	GetQueueEnvironmentResponse_priority = GetQueueEnvironmentResponse.AddMember("priority", _Priority)
-
-	GetQueueEnvironmentResponse_templateType = GetQueueEnvironmentResponse.AddMember("templateType", EnvironmentTemplateType)
-
-	GetQueueEnvironmentResponse_template = GetQueueEnvironmentResponse.AddMember("template", _EnvironmentTemplate)
-
-	GetQueueEnvironmentResponse_createdAt = GetQueueEnvironmentResponse.AddMember("createdAt", _CreatedAt)
-
-	GetQueueEnvironmentResponse_createdBy = GetQueueEnvironmentResponse.AddMember("createdBy", _CreatedBy)
-
-	GetQueueEnvironmentResponse_updatedAt = GetQueueEnvironmentResponse.AddMember("updatedAt", _UpdatedAt)
-
-	GetQueueEnvironmentResponse_updatedBy = GetQueueEnvironmentResponse.AddMember("updatedBy", _UpdatedBy)
-
-	GetQueueFleetAssociationRequest_farmId = GetQueueFleetAssociationRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	GetQueueFleetAssociationRequest_queueId = GetQueueFleetAssociationRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	GetQueueFleetAssociationRequest_fleetId = GetQueueFleetAssociationRequest.AddMember("fleetId", _FleetId, &smithytraits.HTTPLabel{})
-
-	GetQueueFleetAssociationResponse_queueId = GetQueueFleetAssociationResponse.AddMember("queueId", _QueueId)
-
-	GetQueueFleetAssociationResponse_fleetId = GetQueueFleetAssociationResponse.AddMember("fleetId", _FleetId)
-
-	GetQueueFleetAssociationResponse_status = GetQueueFleetAssociationResponse.AddMember("status", QueueFleetAssociationStatus)
-
-	GetQueueFleetAssociationResponse_createdAt = GetQueueFleetAssociationResponse.AddMember("createdAt", _CreatedAt)
-
-	GetQueueFleetAssociationResponse_createdBy = GetQueueFleetAssociationResponse.AddMember("createdBy", _CreatedBy)
-
-	GetQueueFleetAssociationResponse_updatedAt = GetQueueFleetAssociationResponse.AddMember("updatedAt", _UpdatedAt)
-
-	GetQueueFleetAssociationResponse_updatedBy = GetQueueFleetAssociationResponse.AddMember("updatedBy", _UpdatedBy)
-
-	GetQueueRequest_farmId = GetQueueRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	GetQueueRequest_queueId = GetQueueRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	GetQueueLimitAssociationRequest_farmId = GetQueueLimitAssociationRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	GetQueueLimitAssociationRequest_queueId = GetQueueLimitAssociationRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	GetQueueLimitAssociationRequest_limitId = GetQueueLimitAssociationRequest.AddMember("limitId", _LimitId, &smithytraits.HTTPLabel{})
-
-	GetQueueLimitAssociationResponse_queueId = GetQueueLimitAssociationResponse.AddMember("queueId", _QueueId)
-
-	GetQueueLimitAssociationResponse_limitId = GetQueueLimitAssociationResponse.AddMember("limitId", _LimitId)
-
-	GetQueueLimitAssociationResponse_status = GetQueueLimitAssociationResponse.AddMember("status", QueueLimitAssociationStatus)
-
-	GetQueueLimitAssociationResponse_createdAt = GetQueueLimitAssociationResponse.AddMember("createdAt", _CreatedAt)
-
-	GetQueueLimitAssociationResponse_createdBy = GetQueueLimitAssociationResponse.AddMember("createdBy", _CreatedBy)
-
-	GetQueueLimitAssociationResponse_updatedAt = GetQueueLimitAssociationResponse.AddMember("updatedAt", _UpdatedAt)
-
-	GetQueueLimitAssociationResponse_updatedBy = GetQueueLimitAssociationResponse.AddMember("updatedBy", _UpdatedBy)
-
-	GetQueueResponse_farmId = GetQueueResponse.AddMember("farmId", _FarmId)
-
-	GetQueueResponse_queueId = GetQueueResponse.AddMember("queueId", _QueueId)
-
-	GetQueueResponse_displayName = GetQueueResponse.AddMember("displayName", _ResourceName)
-
-	GetQueueResponse_status = GetQueueResponse.AddMember("status", QueueStatus)
-
-	GetQueueResponse_defaultBudgetAction = GetQueueResponse.AddMember("defaultBudgetAction", DefaultQueueBudgetAction)
-
-	GetQueueResponse_blockedReason = GetQueueResponse.AddMember("blockedReason", QueueBlockedReason)
-
-	GetQueueResponse_createdAt = GetQueueResponse.AddMember("createdAt", _CreatedAt)
-
-	GetQueueResponse_createdBy = GetQueueResponse.AddMember("createdBy", _CreatedBy)
-
-	GetQueueResponse_updatedAt = GetQueueResponse.AddMember("updatedAt", _UpdatedAt)
-
-	GetQueueResponse_updatedBy = GetQueueResponse.AddMember("updatedBy", _UpdatedBy)
-
-	GetQueueResponse_description = GetQueueResponse.AddMember("description", _Description)
-
-	GetQueueResponse_jobAttachmentSettings = GetQueueResponse.AddMember("jobAttachmentSettings", JobAttachmentSettings)
-
-	GetQueueResponse_roleArn = GetQueueResponse.AddMember("roleArn", _IamRoleArn)
-
-	GetQueueResponse_requiredFileSystemLocationNames = GetQueueResponse.AddMember("requiredFileSystemLocationNames", _RequiredFileSystemLocationNames)
-
-	GetQueueResponse_allowedStorageProfileIds = GetQueueResponse.AddMember("allowedStorageProfileIds", _AllowedStorageProfileIds)
-
-	GetQueueResponse_jobRunAsUser = GetQueueResponse.AddMember("jobRunAsUser", JobRunAsUser)
-
-	GetQueueResponse_schedulingConfiguration = GetQueueResponse.AddMember("schedulingConfiguration", SchedulingConfiguration)
-
-	GetSessionActionRequest_farmId = GetSessionActionRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	GetSessionActionRequest_queueId = GetSessionActionRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	GetSessionActionRequest_jobId = GetSessionActionRequest.AddMember("jobId", _JobId, &smithytraits.HTTPLabel{})
-
-	GetSessionActionRequest_sessionActionId = GetSessionActionRequest.AddMember("sessionActionId", _SessionActionId, &smithytraits.HTTPLabel{})
-
-	GetSessionActionResponse_sessionActionId = GetSessionActionResponse.AddMember("sessionActionId", _SessionActionId)
-
-	GetSessionActionResponse_status = GetSessionActionResponse.AddMember("status", SessionActionStatus)
-
-	GetSessionActionResponse_startedAt = GetSessionActionResponse.AddMember("startedAt", _StartedAt)
-
-	GetSessionActionResponse_endedAt = GetSessionActionResponse.AddMember("endedAt", _EndedAt)
-
-	GetSessionActionResponse_workerUpdatedAt = GetSessionActionResponse.AddMember("workerUpdatedAt", _Timestamp)
-
-	GetSessionActionResponse_progressPercent = GetSessionActionResponse.AddMember("progressPercent", _SessionActionProgressPercent)
-
-	GetSessionActionResponse_manifests = GetSessionActionResponse.AddMember("manifests", _TaskRunManifestPropertiesListResponse)
-
-	GetSessionActionResponse_sessionId = GetSessionActionResponse.AddMember("sessionId", _SessionId)
-
-	GetSessionActionResponse_processExitCode = GetSessionActionResponse.AddMember("processExitCode", _ProcessExitCode)
-
-	GetSessionActionResponse_progressMessage = GetSessionActionResponse.AddMember("progressMessage", _SessionActionProgressMessage)
-
-	GetSessionActionResponse_acquiredLimits = GetSessionActionResponse.AddMember("acquiredLimits", _AcquiredLimits)
-
-	GetSessionActionResponse_definition = GetSessionActionResponse.AddMember("definition", SessionActionDefinition)
-
-	GetSessionRequest_farmId = GetSessionRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	GetSessionRequest_queueId = GetSessionRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	GetSessionRequest_jobId = GetSessionRequest.AddMember("jobId", _JobId, &smithytraits.HTTPLabel{})
-
-	GetSessionRequest_sessionId = GetSessionRequest.AddMember("sessionId", _SessionId, &smithytraits.HTTPLabel{})
-
-	GetSessionResponse_sessionId = GetSessionResponse.AddMember("sessionId", _SessionId)
-
-	GetSessionResponse_fleetId = GetSessionResponse.AddMember("fleetId", _FleetId)
-
-	GetSessionResponse_workerId = GetSessionResponse.AddMember("workerId", _WorkerId)
-
-	GetSessionResponse_startedAt = GetSessionResponse.AddMember("startedAt", _StartedAt)
-
-	GetSessionResponse_lifecycleStatus = GetSessionResponse.AddMember("lifecycleStatus", SessionLifecycleStatus)
-
-	GetSessionResponse_endedAt = GetSessionResponse.AddMember("endedAt", _EndedAt)
-
-	GetSessionResponse_targetLifecycleStatus = GetSessionResponse.AddMember("targetLifecycleStatus", SessionLifecycleTargetStatus)
-
-	GetSessionResponse_updatedAt = GetSessionResponse.AddMember("updatedAt", _UpdatedAt)
-
-	GetSessionResponse_updatedBy = GetSessionResponse.AddMember("updatedBy", _UpdatedBy)
-
-	GetSessionResponse_log = GetSessionResponse.AddMember("log", LogConfiguration)
-
-	GetSessionResponse_hostProperties = GetSessionResponse.AddMember("hostProperties", HostPropertiesResponse)
-
-	GetSessionResponse_workerLog = GetSessionResponse.AddMember("workerLog", LogConfiguration)
-
-	GetSessionsStatisticsAggregationRequest_farmId = GetSessionsStatisticsAggregationRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	GetSessionsStatisticsAggregationRequest_nextToken = GetSessionsStatisticsAggregationRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetSessionsStatisticsAggregationRequest_maxResults = GetSessionsStatisticsAggregationRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetSessionsStatisticsAggregationRequest_aggregationId = GetSessionsStatisticsAggregationRequest.AddMember("aggregationId", _AggregationId, &smithytraits.HTTPQuery{Name: "aggregationId"})
-
-	GetSessionsStatisticsAggregationResponse_statistics = GetSessionsStatisticsAggregationResponse.AddMember("statistics", _StatisticsList)
-
-	GetSessionsStatisticsAggregationResponse_status = GetSessionsStatisticsAggregationResponse.AddMember("status", SessionsStatisticsAggregationStatus)
-
-	GetSessionsStatisticsAggregationResponse_statusMessage = GetSessionsStatisticsAggregationResponse.AddMember("statusMessage", _String)
-
-	GetSessionsStatisticsAggregationResponse_nextToken = GetSessionsStatisticsAggregationResponse.AddMember("nextToken", _NextToken)
-
-	GetStepRequest_farmId = GetStepRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	GetStepRequest_queueId = GetStepRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	GetStepRequest_jobId = GetStepRequest.AddMember("jobId", _JobId, &smithytraits.HTTPLabel{})
-
-	GetStepRequest_stepId = GetStepRequest.AddMember("stepId", _StepId, &smithytraits.HTTPLabel{})
-
-	GetStepResponse_stepId = GetStepResponse.AddMember("stepId", _StepId)
-
-	GetStepResponse_name = GetStepResponse.AddMember("name", _StepName)
-
-	GetStepResponse_lifecycleStatus = GetStepResponse.AddMember("lifecycleStatus", StepLifecycleStatus)
-
-	GetStepResponse_lifecycleStatusMessage = GetStepResponse.AddMember("lifecycleStatusMessage", _String)
-
-	GetStepResponse_taskRunStatus = GetStepResponse.AddMember("taskRunStatus", TaskRunStatus)
-
-	GetStepResponse_taskRunStatusCounts = GetStepResponse.AddMember("taskRunStatusCounts", _TaskRunStatusCounts)
-
-	GetStepResponse_taskFailureRetryCount = GetStepResponse.AddMember("taskFailureRetryCount", _TaskFailureRetryCount)
-
-	GetStepResponse_targetTaskRunStatus = GetStepResponse.AddMember("targetTaskRunStatus", StepTargetTaskRunStatus)
-
-	GetStepResponse_createdAt = GetStepResponse.AddMember("createdAt", _CreatedAt)
-
-	GetStepResponse_createdBy = GetStepResponse.AddMember("createdBy", _CreatedBy)
-
-	GetStepResponse_updatedAt = GetStepResponse.AddMember("updatedAt", _UpdatedAt)
-
-	GetStepResponse_updatedBy = GetStepResponse.AddMember("updatedBy", _UpdatedBy)
-
-	GetStepResponse_startedAt = GetStepResponse.AddMember("startedAt", _StartedAt)
-
-	GetStepResponse_endedAt = GetStepResponse.AddMember("endedAt", _EndedAt)
-
-	GetStepResponse_dependencyCounts = GetStepResponse.AddMember("dependencyCounts", DependencyCounts)
-
-	GetStepResponse_requiredCapabilities = GetStepResponse.AddMember("requiredCapabilities", StepRequiredCapabilities)
-
-	GetStepResponse_parameterSpace = GetStepResponse.AddMember("parameterSpace", ParameterSpace)
-
-	GetStepResponse_description = GetStepResponse.AddMember("description", _StepDescription)
-
-	GetStorageProfileForQueueRequest_farmId = GetStorageProfileForQueueRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	GetStorageProfileForQueueRequest_queueId = GetStorageProfileForQueueRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	GetStorageProfileForQueueRequest_storageProfileId = GetStorageProfileForQueueRequest.AddMember("storageProfileId", _StorageProfileId, &smithytraits.HTTPLabel{})
-
-	GetStorageProfileForQueueResponse_storageProfileId = GetStorageProfileForQueueResponse.AddMember("storageProfileId", _StorageProfileId)
-
-	GetStorageProfileForQueueResponse_displayName = GetStorageProfileForQueueResponse.AddMember("displayName", _ResourceName)
-
-	GetStorageProfileForQueueResponse_osFamily = GetStorageProfileForQueueResponse.AddMember("osFamily", StorageProfileOperatingSystemFamily)
-
-	GetStorageProfileForQueueResponse_fileSystemLocations = GetStorageProfileForQueueResponse.AddMember("fileSystemLocations", _FileSystemLocationsList)
-
-	GetStorageProfileRequest_farmId = GetStorageProfileRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	GetStorageProfileRequest_storageProfileId = GetStorageProfileRequest.AddMember("storageProfileId", _StorageProfileId, &smithytraits.HTTPLabel{})
-
-	GetStorageProfileResponse_storageProfileId = GetStorageProfileResponse.AddMember("storageProfileId", _StorageProfileId)
-
-	GetStorageProfileResponse_displayName = GetStorageProfileResponse.AddMember("displayName", _ResourceName)
-
-	GetStorageProfileResponse_osFamily = GetStorageProfileResponse.AddMember("osFamily", StorageProfileOperatingSystemFamily)
-
-	GetStorageProfileResponse_createdAt = GetStorageProfileResponse.AddMember("createdAt", _CreatedAt)
-
-	GetStorageProfileResponse_createdBy = GetStorageProfileResponse.AddMember("createdBy", _CreatedBy)
-
-	GetStorageProfileResponse_updatedAt = GetStorageProfileResponse.AddMember("updatedAt", _UpdatedAt)
-
-	GetStorageProfileResponse_updatedBy = GetStorageProfileResponse.AddMember("updatedBy", _UpdatedBy)
-
-	GetStorageProfileResponse_fileSystemLocations = GetStorageProfileResponse.AddMember("fileSystemLocations", _FileSystemLocationsList)
-
-	GetTaskRequest_farmId = GetTaskRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	GetTaskRequest_queueId = GetTaskRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	GetTaskRequest_jobId = GetTaskRequest.AddMember("jobId", _JobId, &smithytraits.HTTPLabel{})
-
-	GetTaskRequest_stepId = GetTaskRequest.AddMember("stepId", _StepId, &smithytraits.HTTPLabel{})
-
-	GetTaskRequest_taskId = GetTaskRequest.AddMember("taskId", _TaskId, &smithytraits.HTTPLabel{})
-
-	GetTaskResponse_taskId = GetTaskResponse.AddMember("taskId", _TaskId)
-
-	GetTaskResponse_createdAt = GetTaskResponse.AddMember("createdAt", _CreatedAt)
-
-	GetTaskResponse_createdBy = GetTaskResponse.AddMember("createdBy", _CreatedBy)
-
-	GetTaskResponse_runStatus = GetTaskResponse.AddMember("runStatus", TaskRunStatus)
-
-	GetTaskResponse_targetRunStatus = GetTaskResponse.AddMember("targetRunStatus", TaskTargetRunStatus)
-
-	GetTaskResponse_failureRetryCount = GetTaskResponse.AddMember("failureRetryCount", _TaskRetryCount)
-
-	GetTaskResponse_startedAt = GetTaskResponse.AddMember("startedAt", _StartedAt)
-
-	GetTaskResponse_endedAt = GetTaskResponse.AddMember("endedAt", _EndedAt)
-
-	GetTaskResponse_updatedAt = GetTaskResponse.AddMember("updatedAt", _UpdatedAt)
-
-	GetTaskResponse_updatedBy = GetTaskResponse.AddMember("updatedBy", _UpdatedBy)
-
-	GetTaskResponse_latestSessionActionId = GetTaskResponse.AddMember("latestSessionActionId", _SessionActionId)
-
-	GetTaskResponse_parameters = GetTaskResponse.AddMember("parameters", _TaskParameters)
-
-	GetVolumeRequest_farmId = GetVolumeRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	GetVolumeRequest_fleetId = GetVolumeRequest.AddMember("fleetId", _FleetId, &smithytraits.HTTPLabel{})
-
-	GetVolumeRequest_volumeId = GetVolumeRequest.AddMember("volumeId", _VolumeId, &smithytraits.HTTPLabel{})
-
-	GetVolumeResponse_volumeId = GetVolumeResponse.AddMember("volumeId", _VolumeId)
-
-	GetVolumeResponse_farmId = GetVolumeResponse.AddMember("farmId", _FarmId)
-
-	GetVolumeResponse_fleetId = GetVolumeResponse.AddMember("fleetId", _FleetId)
-
-	GetVolumeResponse_state = GetVolumeResponse.AddMember("state", VolumeState)
-
-	GetVolumeResponse_sizeGiB = GetVolumeResponse.AddMember("sizeGiB", _PersistentVolumeSizeGiB)
-
-	GetVolumeResponse_availabilityZoneId = GetVolumeResponse.AddMember("availabilityZoneId", _String)
-
-	GetVolumeResponse_attachedWorkerId = GetVolumeResponse.AddMember("attachedWorkerId", _WorkerId)
-
-	GetVolumeResponse_volumeType = GetVolumeResponse.AddMember("volumeType", EbsVolumeType)
-
-	GetVolumeResponse_iops = GetVolumeResponse.AddMember("iops", _PersistentVolumeIops)
-
-	GetVolumeResponse_throughputMiB = GetVolumeResponse.AddMember("throughputMiB", _PersistentVolumeThroughputMiB)
-
-	GetVolumeResponse_createdAt = GetVolumeResponse.AddMember("createdAt", _CreatedAt)
-
-	GetVolumeResponse_lastAssignedAt = GetVolumeResponse.AddMember("lastAssignedAt", _Timestamp)
-
-	GetVolumeResponse_lastReleasedAt = GetVolumeResponse.AddMember("lastReleasedAt", _Timestamp)
-
-	GetVolumeResponse_expiresAt = GetVolumeResponse.AddMember("expiresAt", _Timestamp)
-
-	GetWorkerRequest_farmId = GetWorkerRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	GetWorkerRequest_fleetId = GetWorkerRequest.AddMember("fleetId", _FleetId, &smithytraits.HTTPLabel{})
-
-	GetWorkerRequest_workerId = GetWorkerRequest.AddMember("workerId", _WorkerId, &smithytraits.HTTPLabel{})
-
-	GetWorkerResponse_farmId = GetWorkerResponse.AddMember("farmId", _FarmId)
-
-	GetWorkerResponse_fleetId = GetWorkerResponse.AddMember("fleetId", _FleetId)
-
-	GetWorkerResponse_workerId = GetWorkerResponse.AddMember("workerId", _WorkerId)
-
-	GetWorkerResponse_hostProperties = GetWorkerResponse.AddMember("hostProperties", HostPropertiesResponse)
-
-	GetWorkerResponse_status = GetWorkerResponse.AddMember("status", WorkerStatus)
-
-	GetWorkerResponse_log = GetWorkerResponse.AddMember("log", LogConfiguration)
-
-	GetWorkerResponse_createdAt = GetWorkerResponse.AddMember("createdAt", _CreatedAt)
-
-	GetWorkerResponse_createdBy = GetWorkerResponse.AddMember("createdBy", _CreatedBy)
-
-	GetWorkerResponse_updatedAt = GetWorkerResponse.AddMember("updatedAt", _UpdatedAt)
-
-	GetWorkerResponse_updatedBy = GetWorkerResponse.AddMember("updatedBy", _UpdatedBy)
-
-	ListAvailableMeteredProductsRequest_nextToken = ListAvailableMeteredProductsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListAvailableMeteredProductsRequest_maxResults = ListAvailableMeteredProductsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListAvailableMeteredProductsResponse_meteredProducts = ListAvailableMeteredProductsResponse.AddMember("meteredProducts", _MeteredProductSummaryList)
-
-	ListAvailableMeteredProductsResponse_nextToken = ListAvailableMeteredProductsResponse.AddMember("nextToken", _NextToken)
-
-	ListBudgetsRequest_farmId = ListBudgetsRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	ListBudgetsRequest_nextToken = ListBudgetsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListBudgetsRequest_maxResults = ListBudgetsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListBudgetsRequest_status = ListBudgetsRequest.AddMember("status", BudgetStatus, &smithytraits.HTTPQuery{Name: "status"})
-
-	ListBudgetsResponse_budgets = ListBudgetsResponse.AddMember("budgets", _BudgetSummaries)
-
-	ListBudgetsResponse_nextToken = ListBudgetsResponse.AddMember("nextToken", _NextToken)
-
-	ListFarmMembersRequest_farmId = ListFarmMembersRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	ListFarmMembersRequest_nextToken = ListFarmMembersRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListFarmMembersRequest_maxResults = ListFarmMembersRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListFarmMembersResponse_members = ListFarmMembersResponse.AddMember("members", _FarmMembers)
-
-	ListFarmMembersResponse_nextToken = ListFarmMembersResponse.AddMember("nextToken", _NextToken)
-
-	ListFarmsRequest_nextToken = ListFarmsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListFarmsRequest_maxResults = ListFarmsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListFarmsRequest_principalId = ListFarmsRequest.AddMember("principalId", _IdentityCenterPrincipalId, &smithytraits.HTTPQuery{Name: "principalId"})
-
-	ListFarmsResponse_farms = ListFarmsResponse.AddMember("farms", _FarmSummaries)
-
-	ListFarmsResponse_nextToken = ListFarmsResponse.AddMember("nextToken", _NextToken)
-
-	ListFleetMembersRequest_farmId = ListFleetMembersRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	ListFleetMembersRequest_fleetId = ListFleetMembersRequest.AddMember("fleetId", _FleetId, &smithytraits.HTTPLabel{})
-
-	ListFleetMembersRequest_nextToken = ListFleetMembersRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListFleetMembersRequest_maxResults = ListFleetMembersRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListFleetMembersResponse_members = ListFleetMembersResponse.AddMember("members", _FleetMembers)
-
-	ListFleetMembersResponse_nextToken = ListFleetMembersResponse.AddMember("nextToken", _NextToken)
-
-	ListFleetsRequest_farmId = ListFleetsRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	ListFleetsRequest_nextToken = ListFleetsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListFleetsRequest_maxResults = ListFleetsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListFleetsRequest_principalId = ListFleetsRequest.AddMember("principalId", _IdentityCenterPrincipalId, &smithytraits.HTTPQuery{Name: "principalId"})
-
-	ListFleetsRequest_displayName = ListFleetsRequest.AddMember("displayName", _ResourceName, &smithytraits.HTTPQuery{Name: "displayName"})
-
-	ListFleetsRequest_status = ListFleetsRequest.AddMember("status", FleetStatus, &smithytraits.HTTPQuery{Name: "status"})
-
-	ListFleetsResponse_fleets = ListFleetsResponse.AddMember("fleets", _FleetSummaries)
-
-	ListFleetsResponse_nextToken = ListFleetsResponse.AddMember("nextToken", _NextToken)
-
-	ListJobMembersRequest_farmId = ListJobMembersRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	ListJobMembersRequest_queueId = ListJobMembersRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	ListJobMembersRequest_jobId = ListJobMembersRequest.AddMember("jobId", _JobId, &smithytraits.HTTPLabel{})
-
-	ListJobMembersRequest_nextToken = ListJobMembersRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListJobMembersRequest_maxResults = ListJobMembersRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListJobMembersResponse_members = ListJobMembersResponse.AddMember("members", _JobMembers)
-
-	ListJobMembersResponse_nextToken = ListJobMembersResponse.AddMember("nextToken", _NextToken)
-
-	ListJobParameterDefinitionsRequest_farmId = ListJobParameterDefinitionsRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	ListJobParameterDefinitionsRequest_queueId = ListJobParameterDefinitionsRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	ListJobParameterDefinitionsRequest_jobId = ListJobParameterDefinitionsRequest.AddMember("jobId", _JobId, &smithytraits.HTTPLabel{})
-
-	ListJobParameterDefinitionsRequest_nextToken = ListJobParameterDefinitionsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListJobParameterDefinitionsRequest_maxResults = ListJobParameterDefinitionsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListJobParameterDefinitionsResponse_jobParameterDefinitions = ListJobParameterDefinitionsResponse.AddMember("jobParameterDefinitions", _JobParameterDefinitions)
-
-	ListJobParameterDefinitionsResponse_nextToken = ListJobParameterDefinitionsResponse.AddMember("nextToken", _NextToken)
-
-	ListJobsRequest_farmId = ListJobsRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	ListJobsRequest_queueId = ListJobsRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	ListJobsRequest_nextToken = ListJobsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListJobsRequest_maxResults = ListJobsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListJobsRequest_principalId = ListJobsRequest.AddMember("principalId", _IdentityCenterPrincipalId, &smithytraits.HTTPQuery{Name: "principalId"})
-
-	ListJobsResponse_jobs = ListJobsResponse.AddMember("jobs", _JobSummaries)
-
-	ListJobsResponse_nextToken = ListJobsResponse.AddMember("nextToken", _NextToken)
-
-	ListLicenseEndpointsRequest_nextToken = ListLicenseEndpointsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListLicenseEndpointsRequest_maxResults = ListLicenseEndpointsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListLicenseEndpointsResponse_licenseEndpoints = ListLicenseEndpointsResponse.AddMember("licenseEndpoints", _LicenseEndpointSummaries)
-
-	ListLicenseEndpointsResponse_nextToken = ListLicenseEndpointsResponse.AddMember("nextToken", _NextToken)
-
-	ListLimitsRequest_farmId = ListLimitsRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	ListLimitsRequest_nextToken = ListLimitsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListLimitsRequest_maxResults = ListLimitsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListLimitsResponse_limits = ListLimitsResponse.AddMember("limits", _LimitSummaries)
-
-	ListLimitsResponse_nextToken = ListLimitsResponse.AddMember("nextToken", _NextToken)
-
-	ListMeteredProductsRequest_licenseEndpointId = ListMeteredProductsRequest.AddMember("licenseEndpointId", _LicenseEndpointId, &smithytraits.HTTPLabel{})
-
-	ListMeteredProductsRequest_nextToken = ListMeteredProductsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListMeteredProductsRequest_maxResults = ListMeteredProductsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListMeteredProductsResponse_meteredProducts = ListMeteredProductsResponse.AddMember("meteredProducts", _MeteredProductSummaryList)
-
-	ListMeteredProductsResponse_nextToken = ListMeteredProductsResponse.AddMember("nextToken", _NextToken)
-
-	ListMonitorsRequest_nextToken = ListMonitorsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListMonitorsRequest_maxResults = ListMonitorsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListMonitorsResponse_monitors = ListMonitorsResponse.AddMember("monitors", _MonitorSummaries)
-
-	ListMonitorsResponse_nextToken = ListMonitorsResponse.AddMember("nextToken", _NextToken)
-
-	ListQueueEnvironmentsRequest_farmId = ListQueueEnvironmentsRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	ListQueueEnvironmentsRequest_queueId = ListQueueEnvironmentsRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	ListQueueEnvironmentsRequest_nextToken = ListQueueEnvironmentsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListQueueEnvironmentsRequest_maxResults = ListQueueEnvironmentsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListQueueEnvironmentsResponse_environments = ListQueueEnvironmentsResponse.AddMember("environments", _QueueEnvironmentSummaries)
-
-	ListQueueEnvironmentsResponse_nextToken = ListQueueEnvironmentsResponse.AddMember("nextToken", _NextToken)
-
-	ListQueueFleetAssociationsRequest_farmId = ListQueueFleetAssociationsRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	ListQueueFleetAssociationsRequest_nextToken = ListQueueFleetAssociationsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListQueueFleetAssociationsRequest_maxResults = ListQueueFleetAssociationsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListQueueFleetAssociationsRequest_queueId = ListQueueFleetAssociationsRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPQuery{Name: "queueId"})
-
-	ListQueueFleetAssociationsRequest_fleetId = ListQueueFleetAssociationsRequest.AddMember("fleetId", _FleetId, &smithytraits.HTTPQuery{Name: "fleetId"})
-
-	ListQueueFleetAssociationsResponse_queueFleetAssociations = ListQueueFleetAssociationsResponse.AddMember("queueFleetAssociations", _QueueFleetAssociationSummaries)
-
-	ListQueueFleetAssociationsResponse_nextToken = ListQueueFleetAssociationsResponse.AddMember("nextToken", _NextToken)
-
-	ListQueueLimitAssociationsRequest_farmId = ListQueueLimitAssociationsRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	ListQueueLimitAssociationsRequest_nextToken = ListQueueLimitAssociationsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListQueueLimitAssociationsRequest_maxResults = ListQueueLimitAssociationsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListQueueLimitAssociationsRequest_queueId = ListQueueLimitAssociationsRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPQuery{Name: "queueId"})
-
-	ListQueueLimitAssociationsRequest_limitId = ListQueueLimitAssociationsRequest.AddMember("limitId", _LimitId, &smithytraits.HTTPQuery{Name: "limitId"})
-
-	ListQueueLimitAssociationsResponse_queueLimitAssociations = ListQueueLimitAssociationsResponse.AddMember("queueLimitAssociations", _QueueLimitAssociationSummaries)
-
-	ListQueueLimitAssociationsResponse_nextToken = ListQueueLimitAssociationsResponse.AddMember("nextToken", _NextToken)
-
-	ListQueueMembersRequest_farmId = ListQueueMembersRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	ListQueueMembersRequest_queueId = ListQueueMembersRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	ListQueueMembersRequest_nextToken = ListQueueMembersRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListQueueMembersRequest_maxResults = ListQueueMembersRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListQueueMembersResponse_members = ListQueueMembersResponse.AddMember("members", _QueueMemberList)
-
-	ListQueueMembersResponse_nextToken = ListQueueMembersResponse.AddMember("nextToken", _NextToken)
-
-	ListQueuesRequest_farmId = ListQueuesRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	ListQueuesRequest_nextToken = ListQueuesRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListQueuesRequest_maxResults = ListQueuesRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListQueuesRequest_principalId = ListQueuesRequest.AddMember("principalId", _IdentityCenterPrincipalId, &smithytraits.HTTPQuery{Name: "principalId"})
-
-	ListQueuesRequest_status = ListQueuesRequest.AddMember("status", QueueStatus, &smithytraits.HTTPQuery{Name: "status"})
-
-	ListQueuesResponse_queues = ListQueuesResponse.AddMember("queues", _QueueSummaries)
-
-	ListQueuesResponse_nextToken = ListQueuesResponse.AddMember("nextToken", _NextToken)
-
-	ListSessionActionsRequest_farmId = ListSessionActionsRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	ListSessionActionsRequest_queueId = ListSessionActionsRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	ListSessionActionsRequest_jobId = ListSessionActionsRequest.AddMember("jobId", _JobId, &smithytraits.HTTPLabel{})
-
-	ListSessionActionsRequest_nextToken = ListSessionActionsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListSessionActionsRequest_maxResults = ListSessionActionsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListSessionActionsRequest_sessionId = ListSessionActionsRequest.AddMember("sessionId", _SessionId, &smithytraits.HTTPQuery{Name: "sessionId"})
-
-	ListSessionActionsRequest_taskId = ListSessionActionsRequest.AddMember("taskId", _TaskId, &smithytraits.HTTPQuery{Name: "taskId"})
-
-	ListSessionActionsResponse_sessionActions = ListSessionActionsResponse.AddMember("sessionActions", _SessionActionSummaries)
-
-	ListSessionActionsResponse_nextToken = ListSessionActionsResponse.AddMember("nextToken", _NextToken)
-
-	ListSessionsForWorkerRequest_farmId = ListSessionsForWorkerRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	ListSessionsForWorkerRequest_fleetId = ListSessionsForWorkerRequest.AddMember("fleetId", _FleetId, &smithytraits.HTTPLabel{})
-
-	ListSessionsForWorkerRequest_workerId = ListSessionsForWorkerRequest.AddMember("workerId", _WorkerId, &smithytraits.HTTPLabel{})
-
-	ListSessionsForWorkerRequest_nextToken = ListSessionsForWorkerRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListSessionsForWorkerRequest_maxResults = ListSessionsForWorkerRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListSessionsForWorkerResponse_sessions = ListSessionsForWorkerResponse.AddMember("sessions", _ListSessionsForWorkerSummaries)
-
-	ListSessionsForWorkerResponse_nextToken = ListSessionsForWorkerResponse.AddMember("nextToken", _NextToken)
-
-	ListSessionsRequest_farmId = ListSessionsRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	ListSessionsRequest_queueId = ListSessionsRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	ListSessionsRequest_jobId = ListSessionsRequest.AddMember("jobId", _JobId, &smithytraits.HTTPLabel{})
-
-	ListSessionsRequest_nextToken = ListSessionsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListSessionsRequest_maxResults = ListSessionsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListSessionsResponse_sessions = ListSessionsResponse.AddMember("sessions", _SessionSummaries)
-
-	ListSessionsResponse_nextToken = ListSessionsResponse.AddMember("nextToken", _NextToken)
-
-	ListStepConsumersRequest_farmId = ListStepConsumersRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	ListStepConsumersRequest_queueId = ListStepConsumersRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	ListStepConsumersRequest_jobId = ListStepConsumersRequest.AddMember("jobId", _JobId, &smithytraits.HTTPLabel{})
-
-	ListStepConsumersRequest_stepId = ListStepConsumersRequest.AddMember("stepId", _StepId, &smithytraits.HTTPLabel{})
-
-	ListStepConsumersRequest_nextToken = ListStepConsumersRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListStepConsumersRequest_maxResults = ListStepConsumersRequest.AddMember("maxResults", _Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListStepConsumersResponse_consumers = ListStepConsumersResponse.AddMember("consumers", _StepConsumers)
-
-	ListStepConsumersResponse_nextToken = ListStepConsumersResponse.AddMember("nextToken", _NextToken)
-
-	ListStepDependenciesRequest_farmId = ListStepDependenciesRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	ListStepDependenciesRequest_queueId = ListStepDependenciesRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	ListStepDependenciesRequest_jobId = ListStepDependenciesRequest.AddMember("jobId", _JobId, &smithytraits.HTTPLabel{})
-
-	ListStepDependenciesRequest_stepId = ListStepDependenciesRequest.AddMember("stepId", _StepId, &smithytraits.HTTPLabel{})
-
-	ListStepDependenciesRequest_nextToken = ListStepDependenciesRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListStepDependenciesRequest_maxResults = ListStepDependenciesRequest.AddMember("maxResults", _Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListStepDependenciesResponse_dependencies = ListStepDependenciesResponse.AddMember("dependencies", _StepDependencies)
-
-	ListStepDependenciesResponse_nextToken = ListStepDependenciesResponse.AddMember("nextToken", _NextToken)
-
-	ListStepsRequest_farmId = ListStepsRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	ListStepsRequest_queueId = ListStepsRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	ListStepsRequest_jobId = ListStepsRequest.AddMember("jobId", _JobId, &smithytraits.HTTPLabel{})
-
-	ListStepsRequest_nextToken = ListStepsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListStepsRequest_maxResults = ListStepsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListStepsResponse_steps = ListStepsResponse.AddMember("steps", _StepSummaries)
-
-	ListStepsResponse_nextToken = ListStepsResponse.AddMember("nextToken", _NextToken)
-
-	ListStorageProfilesForQueueRequest_farmId = ListStorageProfilesForQueueRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	ListStorageProfilesForQueueRequest_queueId = ListStorageProfilesForQueueRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	ListStorageProfilesForQueueRequest_nextToken = ListStorageProfilesForQueueRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListStorageProfilesForQueueRequest_maxResults = ListStorageProfilesForQueueRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListStorageProfilesForQueueResponse_storageProfiles = ListStorageProfilesForQueueResponse.AddMember("storageProfiles", _StorageProfileSummaries)
-
-	ListStorageProfilesForQueueResponse_nextToken = ListStorageProfilesForQueueResponse.AddMember("nextToken", _NextToken)
-
-	ListStorageProfilesRequest_farmId = ListStorageProfilesRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	ListStorageProfilesRequest_nextToken = ListStorageProfilesRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListStorageProfilesRequest_maxResults = ListStorageProfilesRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListStorageProfilesResponse_storageProfiles = ListStorageProfilesResponse.AddMember("storageProfiles", _StorageProfileSummaries)
-
-	ListStorageProfilesResponse_nextToken = ListStorageProfilesResponse.AddMember("nextToken", _NextToken)
-
-	ListTagsForResourceRequest_resourceArn = ListTagsForResourceRequest.AddMember("resourceArn", _String, &smithytraits.HTTPLabel{})
-
-	ListTagsForResourceResponse_tags = ListTagsForResourceResponse.AddMember("tags", _Tags)
-
-	ListTasksRequest_farmId = ListTasksRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	ListTasksRequest_queueId = ListTasksRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	ListTasksRequest_jobId = ListTasksRequest.AddMember("jobId", _JobId, &smithytraits.HTTPLabel{})
-
-	ListTasksRequest_stepId = ListTasksRequest.AddMember("stepId", _StepId, &smithytraits.HTTPLabel{})
-
-	ListTasksRequest_nextToken = ListTasksRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListTasksRequest_maxResults = ListTasksRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListTasksResponse_tasks = ListTasksResponse.AddMember("tasks", _TaskSummaries)
-
-	ListTasksResponse_nextToken = ListTasksResponse.AddMember("nextToken", _NextToken)
-
-	ListVolumesRequest_farmId = ListVolumesRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	ListVolumesRequest_fleetId = ListVolumesRequest.AddMember("fleetId", _FleetId, &smithytraits.HTTPLabel{})
-
-	ListVolumesRequest_nextToken = ListVolumesRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListVolumesRequest_maxResults = ListVolumesRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListVolumesResponse_volumes = ListVolumesResponse.AddMember("volumes", _VolumeSummaries)
-
-	ListVolumesResponse_nextToken = ListVolumesResponse.AddMember("nextToken", _NextToken)
-
-	ListWorkersRequest_farmId = ListWorkersRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	ListWorkersRequest_fleetId = ListWorkersRequest.AddMember("fleetId", _FleetId, &smithytraits.HTTPLabel{})
-
-	ListWorkersRequest_nextToken = ListWorkersRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListWorkersRequest_maxResults = ListWorkersRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListWorkersResponse_workers = ListWorkersResponse.AddMember("workers", _WorkerSummaries)
-
-	ListWorkersResponse_nextToken = ListWorkersResponse.AddMember("nextToken", _NextToken)
-
-	PutMeteredProductRequest_licenseEndpointId = PutMeteredProductRequest.AddMember("licenseEndpointId", _LicenseEndpointId, &smithytraits.HTTPLabel{})
-
-	PutMeteredProductRequest_productId = PutMeteredProductRequest.AddMember("productId", _MeteredProductId, &smithytraits.HTTPLabel{})
-
-	SearchJobsRequest_farmId = SearchJobsRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	SearchJobsRequest_filterExpressions = SearchJobsRequest.AddMember("filterExpressions", SearchGroupedFilterExpressions)
-
-	SearchJobsRequest_sortExpressions = SearchJobsRequest.AddMember("sortExpressions", _SearchSortExpressions)
-
-	SearchJobsRequest_itemOffset = SearchJobsRequest.AddMember("itemOffset", _Integer)
-
-	SearchJobsRequest_pageSize = SearchJobsRequest.AddMember("pageSize", _Integer)
-
-	SearchJobsRequest_queueIds = SearchJobsRequest.AddMember("queueIds", _QueueIds)
-
-	SearchJobsResponse_jobs = SearchJobsResponse.AddMember("jobs", _JobSearchSummaries)
-
-	SearchJobsResponse_nextItemOffset = SearchJobsResponse.AddMember("nextItemOffset", _NextItemOffset)
-
-	SearchJobsResponse_totalResults = SearchJobsResponse.AddMember("totalResults", _TotalResults)
-
-	SearchStepsRequest_farmId = SearchStepsRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	SearchStepsRequest_filterExpressions = SearchStepsRequest.AddMember("filterExpressions", SearchGroupedFilterExpressions)
-
-	SearchStepsRequest_sortExpressions = SearchStepsRequest.AddMember("sortExpressions", _SearchSortExpressions)
-
-	SearchStepsRequest_itemOffset = SearchStepsRequest.AddMember("itemOffset", _Integer)
-
-	SearchStepsRequest_pageSize = SearchStepsRequest.AddMember("pageSize", _Integer)
-
-	SearchStepsRequest_queueIds = SearchStepsRequest.AddMember("queueIds", _QueueIds)
-
-	SearchStepsRequest_jobId = SearchStepsRequest.AddMember("jobId", _JobId)
-
-	SearchStepsResponse_steps = SearchStepsResponse.AddMember("steps", _StepSearchSummaries)
-
-	SearchStepsResponse_nextItemOffset = SearchStepsResponse.AddMember("nextItemOffset", _NextItemOffset)
-
-	SearchStepsResponse_totalResults = SearchStepsResponse.AddMember("totalResults", _TotalResults)
-
-	SearchTasksRequest_farmId = SearchTasksRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	SearchTasksRequest_filterExpressions = SearchTasksRequest.AddMember("filterExpressions", SearchGroupedFilterExpressions)
-
-	SearchTasksRequest_sortExpressions = SearchTasksRequest.AddMember("sortExpressions", _SearchSortExpressions)
-
-	SearchTasksRequest_itemOffset = SearchTasksRequest.AddMember("itemOffset", _Integer)
-
-	SearchTasksRequest_pageSize = SearchTasksRequest.AddMember("pageSize", _Integer)
-
-	SearchTasksRequest_queueIds = SearchTasksRequest.AddMember("queueIds", _QueueIds)
-
-	SearchTasksRequest_jobId = SearchTasksRequest.AddMember("jobId", _JobId)
-
-	SearchTasksResponse_tasks = SearchTasksResponse.AddMember("tasks", _TaskSearchSummaries)
-
-	SearchTasksResponse_nextItemOffset = SearchTasksResponse.AddMember("nextItemOffset", _NextItemOffset)
-
-	SearchTasksResponse_totalResults = SearchTasksResponse.AddMember("totalResults", _TotalResults)
-
-	SearchWorkersRequest_farmId = SearchWorkersRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	SearchWorkersRequest_filterExpressions = SearchWorkersRequest.AddMember("filterExpressions", SearchGroupedFilterExpressions)
-
-	SearchWorkersRequest_sortExpressions = SearchWorkersRequest.AddMember("sortExpressions", _SearchSortExpressions)
-
-	SearchWorkersRequest_itemOffset = SearchWorkersRequest.AddMember("itemOffset", _Integer)
-
-	SearchWorkersRequest_pageSize = SearchWorkersRequest.AddMember("pageSize", _Integer)
-
-	SearchWorkersRequest_fleetIds = SearchWorkersRequest.AddMember("fleetIds", _FleetIds)
-
-	SearchWorkersResponse_workers = SearchWorkersResponse.AddMember("workers", _WorkerSearchSummaries)
-
-	SearchWorkersResponse_nextItemOffset = SearchWorkersResponse.AddMember("nextItemOffset", _NextItemOffset)
-
-	SearchWorkersResponse_totalResults = SearchWorkersResponse.AddMember("totalResults", _TotalResults)
-
-	StartSessionsStatisticsAggregationRequest_farmId = StartSessionsStatisticsAggregationRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	StartSessionsStatisticsAggregationRequest_resourceIds = StartSessionsStatisticsAggregationRequest.AddMember("resourceIds", SessionsStatisticsResources)
-
-	StartSessionsStatisticsAggregationRequest_startTime = StartSessionsStatisticsAggregationRequest.AddMember("startTime", _Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	StartSessionsStatisticsAggregationRequest_endTime = StartSessionsStatisticsAggregationRequest.AddMember("endTime", _Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	StartSessionsStatisticsAggregationRequest_timezone = StartSessionsStatisticsAggregationRequest.AddMember("timezone", _Timezone)
-
-	StartSessionsStatisticsAggregationRequest_period = StartSessionsStatisticsAggregationRequest.AddMember("period", Period)
-
-	StartSessionsStatisticsAggregationRequest_groupBy = StartSessionsStatisticsAggregationRequest.AddMember("groupBy", _UsageGroupBy)
-
-	StartSessionsStatisticsAggregationRequest_statistics = StartSessionsStatisticsAggregationRequest.AddMember("statistics", _UsageStatistics)
-
-	StartSessionsStatisticsAggregationResponse_aggregationId = StartSessionsStatisticsAggregationResponse.AddMember("aggregationId", _AggregationId)
-
-	TagResourceRequest_resourceArn = TagResourceRequest.AddMember("resourceArn", _String, &smithytraits.HTTPLabel{})
-
-	TagResourceRequest_tags = TagResourceRequest.AddMember("tags", _Tags)
-
-	UntagResourceRequest_resourceArn = UntagResourceRequest.AddMember("resourceArn", _String, &smithytraits.HTTPLabel{})
-
-	UntagResourceRequest_tagKeys = UntagResourceRequest.AddMember("tagKeys", _StringList, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdateBudgetRequest_farmId = UpdateBudgetRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	UpdateBudgetRequest_budgetId = UpdateBudgetRequest.AddMember("budgetId", _BudgetId, &smithytraits.HTTPLabel{})
-
-	UpdateBudgetRequest_clientToken = UpdateBudgetRequest.AddMember("clientToken", _ClientToken, &smithytraits.HTTPHeader{Name: "X-Amz-Client-Token"})
-
-	UpdateBudgetRequest_displayName = UpdateBudgetRequest.AddMember("displayName", _ResourceName)
-
-	UpdateBudgetRequest_description = UpdateBudgetRequest.AddMember("description", _Description)
-
-	UpdateBudgetRequest_status = UpdateBudgetRequest.AddMember("status", BudgetStatus)
-
-	UpdateBudgetRequest_approximateDollarLimit = UpdateBudgetRequest.AddMember("approximateDollarLimit", _ConsumedUsageLimit)
-
-	UpdateBudgetRequest_actionsToAdd = UpdateBudgetRequest.AddMember("actionsToAdd", _BudgetActionsToAdd)
-
-	UpdateBudgetRequest_actionsToRemove = UpdateBudgetRequest.AddMember("actionsToRemove", _BudgetActionsToRemove)
-
-	UpdateBudgetRequest_schedule = UpdateBudgetRequest.AddMember("schedule", BudgetSchedule)
-
-	UpdateFarmRequest_farmId = UpdateFarmRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	UpdateFarmRequest_displayName = UpdateFarmRequest.AddMember("displayName", _ResourceName)
-
-	UpdateFarmRequest_description = UpdateFarmRequest.AddMember("description", _Description)
-
-	UpdateFarmRequest_costScaleFactor = UpdateFarmRequest.AddMember("costScaleFactor", _CostScaleFactor)
-
-	UpdateFleetRequest_farmId = UpdateFleetRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	UpdateFleetRequest_fleetId = UpdateFleetRequest.AddMember("fleetId", _FleetId, &smithytraits.HTTPLabel{})
-
-	UpdateFleetRequest_clientToken = UpdateFleetRequest.AddMember("clientToken", _ClientToken, &smithytraits.HTTPHeader{Name: "X-Amz-Client-Token"})
-
-	UpdateFleetRequest_displayName = UpdateFleetRequest.AddMember("displayName", _ResourceName)
-
-	UpdateFleetRequest_description = UpdateFleetRequest.AddMember("description", _Description)
-
-	UpdateFleetRequest_roleArn = UpdateFleetRequest.AddMember("roleArn", _IamRoleArn)
-
-	UpdateFleetRequest_minWorkerCount = UpdateFleetRequest.AddMember("minWorkerCount", _MinZeroMaxInteger)
-
-	UpdateFleetRequest_maxWorkerCount = UpdateFleetRequest.AddMember("maxWorkerCount", _MinZeroMaxInteger)
-
-	UpdateFleetRequest_configuration = UpdateFleetRequest.AddMember("configuration", FleetConfiguration)
-
-	UpdateFleetRequest_hostConfiguration = UpdateFleetRequest.AddMember("hostConfiguration", HostConfiguration)
-
-	UpdateJobRequest_farmId = UpdateJobRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	UpdateJobRequest_queueId = UpdateJobRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	UpdateJobRequest_jobId = UpdateJobRequest.AddMember("jobId", _JobId, &smithytraits.HTTPLabel{})
-
-	UpdateJobRequest_clientToken = UpdateJobRequest.AddMember("clientToken", _ClientToken, &smithytraits.HTTPHeader{Name: "X-Amz-Client-Token"})
-
-	UpdateJobRequest_targetTaskRunStatus = UpdateJobRequest.AddMember("targetTaskRunStatus", JobTargetTaskRunStatus)
-
-	UpdateJobRequest_priority = UpdateJobRequest.AddMember("priority", _JobPriority)
-
-	UpdateJobRequest_maxFailedTasksCount = UpdateJobRequest.AddMember("maxFailedTasksCount", _MaxFailedTasksCount)
-
-	UpdateJobRequest_maxRetriesPerTask = UpdateJobRequest.AddMember("maxRetriesPerTask", _MaxRetriesPerTask)
-
-	UpdateJobRequest_lifecycleStatus = UpdateJobRequest.AddMember("lifecycleStatus", UpdateJobLifecycleStatus)
-
-	UpdateJobRequest_maxWorkerCount = UpdateJobRequest.AddMember("maxWorkerCount", _MaxWorkerCount)
-
-	UpdateJobRequest_name = UpdateJobRequest.AddMember("name", _JobName)
-
-	UpdateJobRequest_description = UpdateJobRequest.AddMember("description", _JobDescriptionOverride)
-
-	UpdateLimitRequest_farmId = UpdateLimitRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	UpdateLimitRequest_limitId = UpdateLimitRequest.AddMember("limitId", _LimitId, &smithytraits.HTTPLabel{})
-
-	UpdateLimitRequest_displayName = UpdateLimitRequest.AddMember("displayName", _ResourceName)
-
-	UpdateLimitRequest_description = UpdateLimitRequest.AddMember("description", _Description)
-
-	UpdateLimitRequest_maxCount = UpdateLimitRequest.AddMember("maxCount", _MaxCount)
-
-	UpdateMonitorRequest_monitorId = UpdateMonitorRequest.AddMember("monitorId", _MonitorId, &smithytraits.HTTPLabel{})
-
-	UpdateMonitorRequest_subdomain = UpdateMonitorRequest.AddMember("subdomain", _Subdomain)
-
-	UpdateMonitorRequest_displayName = UpdateMonitorRequest.AddMember("displayName", _ResourceName)
-
-	UpdateMonitorRequest_roleArn = UpdateMonitorRequest.AddMember("roleArn", _IamRoleArn)
-
-	UpdateMonitorSettingsRequest_monitorId = UpdateMonitorSettingsRequest.AddMember("monitorId", _MonitorId, &smithytraits.HTTPLabel{})
-
-	UpdateMonitorSettingsRequest_settings = UpdateMonitorSettingsRequest.AddMember("settings", _SettingsMap)
-
-	UpdateQueueEnvironmentRequest_farmId = UpdateQueueEnvironmentRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	UpdateQueueEnvironmentRequest_queueId = UpdateQueueEnvironmentRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	UpdateQueueEnvironmentRequest_queueEnvironmentId = UpdateQueueEnvironmentRequest.AddMember("queueEnvironmentId", _QueueEnvironmentId, &smithytraits.HTTPLabel{})
-
-	UpdateQueueEnvironmentRequest_clientToken = UpdateQueueEnvironmentRequest.AddMember("clientToken", _ClientToken, &smithytraits.HTTPHeader{Name: "X-Amz-Client-Token"})
-
-	UpdateQueueEnvironmentRequest_priority = UpdateQueueEnvironmentRequest.AddMember("priority", _Priority)
-
-	UpdateQueueEnvironmentRequest_templateType = UpdateQueueEnvironmentRequest.AddMember("templateType", EnvironmentTemplateType)
-
-	UpdateQueueEnvironmentRequest_template = UpdateQueueEnvironmentRequest.AddMember("template", _EnvironmentTemplate)
-
-	UpdateQueueFleetAssociationRequest_farmId = UpdateQueueFleetAssociationRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	UpdateQueueFleetAssociationRequest_queueId = UpdateQueueFleetAssociationRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	UpdateQueueFleetAssociationRequest_fleetId = UpdateQueueFleetAssociationRequest.AddMember("fleetId", _FleetId, &smithytraits.HTTPLabel{})
-
-	UpdateQueueFleetAssociationRequest_status = UpdateQueueFleetAssociationRequest.AddMember("status", UpdateQueueFleetAssociationStatus)
-
-	UpdateQueueRequest_farmId = UpdateQueueRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	UpdateQueueRequest_queueId = UpdateQueueRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	UpdateQueueRequest_clientToken = UpdateQueueRequest.AddMember("clientToken", _ClientToken, &smithytraits.HTTPHeader{Name: "X-Amz-Client-Token"})
-
-	UpdateQueueRequest_displayName = UpdateQueueRequest.AddMember("displayName", _ResourceName)
-
-	UpdateQueueRequest_description = UpdateQueueRequest.AddMember("description", _Description)
-
-	UpdateQueueRequest_defaultBudgetAction = UpdateQueueRequest.AddMember("defaultBudgetAction", DefaultQueueBudgetAction)
-
-	UpdateQueueRequest_jobAttachmentSettings = UpdateQueueRequest.AddMember("jobAttachmentSettings", JobAttachmentSettings)
-
-	UpdateQueueRequest_roleArn = UpdateQueueRequest.AddMember("roleArn", _IamRoleArn)
-
-	UpdateQueueRequest_jobRunAsUser = UpdateQueueRequest.AddMember("jobRunAsUser", JobRunAsUser)
-
-	UpdateQueueRequest_requiredFileSystemLocationNamesToAdd = UpdateQueueRequest.AddMember("requiredFileSystemLocationNamesToAdd", _RequiredFileSystemLocationNames)
-
-	UpdateQueueRequest_requiredFileSystemLocationNamesToRemove = UpdateQueueRequest.AddMember("requiredFileSystemLocationNamesToRemove", _RequiredFileSystemLocationNames)
-
-	UpdateQueueRequest_allowedStorageProfileIdsToAdd = UpdateQueueRequest.AddMember("allowedStorageProfileIdsToAdd", _AllowedStorageProfileIds)
-
-	UpdateQueueRequest_allowedStorageProfileIdsToRemove = UpdateQueueRequest.AddMember("allowedStorageProfileIdsToRemove", _AllowedStorageProfileIds)
-
-	UpdateQueueRequest_schedulingConfiguration = UpdateQueueRequest.AddMember("schedulingConfiguration", SchedulingConfiguration)
-
-	UpdateQueueLimitAssociationRequest_farmId = UpdateQueueLimitAssociationRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	UpdateQueueLimitAssociationRequest_queueId = UpdateQueueLimitAssociationRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	UpdateQueueLimitAssociationRequest_limitId = UpdateQueueLimitAssociationRequest.AddMember("limitId", _LimitId, &smithytraits.HTTPLabel{})
-
-	UpdateQueueLimitAssociationRequest_status = UpdateQueueLimitAssociationRequest.AddMember("status", UpdateQueueLimitAssociationStatus)
-
-	UpdateSessionRequest_farmId = UpdateSessionRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	UpdateSessionRequest_queueId = UpdateSessionRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	UpdateSessionRequest_jobId = UpdateSessionRequest.AddMember("jobId", _JobId, &smithytraits.HTTPLabel{})
-
-	UpdateSessionRequest_sessionId = UpdateSessionRequest.AddMember("sessionId", _SessionId, &smithytraits.HTTPLabel{})
-
-	UpdateSessionRequest_clientToken = UpdateSessionRequest.AddMember("clientToken", _ClientToken, &smithytraits.HTTPHeader{Name: "X-Amz-Client-Token"})
-
-	UpdateSessionRequest_targetLifecycleStatus = UpdateSessionRequest.AddMember("targetLifecycleStatus", SessionLifecycleTargetStatus)
-
-	UpdateStepRequest_farmId = UpdateStepRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	UpdateStepRequest_queueId = UpdateStepRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	UpdateStepRequest_jobId = UpdateStepRequest.AddMember("jobId", _JobId, &smithytraits.HTTPLabel{})
-
-	UpdateStepRequest_stepId = UpdateStepRequest.AddMember("stepId", _StepId, &smithytraits.HTTPLabel{})
-
-	UpdateStepRequest_clientToken = UpdateStepRequest.AddMember("clientToken", _ClientToken, &smithytraits.HTTPHeader{Name: "X-Amz-Client-Token"})
-
-	UpdateStepRequest_targetTaskRunStatus = UpdateStepRequest.AddMember("targetTaskRunStatus", StepTargetTaskRunStatus)
-
-	UpdateStorageProfileRequest_farmId = UpdateStorageProfileRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	UpdateStorageProfileRequest_storageProfileId = UpdateStorageProfileRequest.AddMember("storageProfileId", _StorageProfileId, &smithytraits.HTTPLabel{})
-
-	UpdateStorageProfileRequest_clientToken = UpdateStorageProfileRequest.AddMember("clientToken", _ClientToken, &smithytraits.HTTPHeader{Name: "X-Amz-Client-Token"})
-
-	UpdateStorageProfileRequest_displayName = UpdateStorageProfileRequest.AddMember("displayName", _ResourceName)
-
-	UpdateStorageProfileRequest_osFamily = UpdateStorageProfileRequest.AddMember("osFamily", StorageProfileOperatingSystemFamily)
-
-	UpdateStorageProfileRequest_fileSystemLocationsToAdd = UpdateStorageProfileRequest.AddMember("fileSystemLocationsToAdd", _FileSystemLocationsList)
-
-	UpdateStorageProfileRequest_fileSystemLocationsToRemove = UpdateStorageProfileRequest.AddMember("fileSystemLocationsToRemove", _FileSystemLocationsList)
-
-	UpdateTaskRequest_farmId = UpdateTaskRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	UpdateTaskRequest_queueId = UpdateTaskRequest.AddMember("queueId", _QueueId, &smithytraits.HTTPLabel{})
-
-	UpdateTaskRequest_jobId = UpdateTaskRequest.AddMember("jobId", _JobId, &smithytraits.HTTPLabel{})
-
-	UpdateTaskRequest_stepId = UpdateTaskRequest.AddMember("stepId", _StepId, &smithytraits.HTTPLabel{})
-
-	UpdateTaskRequest_taskId = UpdateTaskRequest.AddMember("taskId", _TaskId, &smithytraits.HTTPLabel{})
-
-	UpdateTaskRequest_clientToken = UpdateTaskRequest.AddMember("clientToken", _ClientToken, &smithytraits.HTTPHeader{Name: "X-Amz-Client-Token"})
-
-	UpdateTaskRequest_targetRunStatus = UpdateTaskRequest.AddMember("targetRunStatus", TaskTargetRunStatus)
-
-	UpdateWorkerRequest_farmId = UpdateWorkerRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	UpdateWorkerRequest_fleetId = UpdateWorkerRequest.AddMember("fleetId", _FleetId, &smithytraits.HTTPLabel{})
-
-	UpdateWorkerRequest_workerId = UpdateWorkerRequest.AddMember("workerId", _WorkerId, &smithytraits.HTTPLabel{})
-
-	UpdateWorkerRequest_status = UpdateWorkerRequest.AddMember("status", UpdatedWorkerStatus)
-
-	UpdateWorkerRequest_capabilities = UpdateWorkerRequest.AddMember("capabilities", WorkerCapabilities)
-
-	UpdateWorkerRequest_hostProperties = UpdateWorkerRequest.AddMember("hostProperties", HostPropertiesRequest)
-
-	UpdateWorkerResponse_log = UpdateWorkerResponse.AddMember("log", LogConfiguration)
-
-	UpdateWorkerResponse_hostConfiguration = UpdateWorkerResponse.AddMember("hostConfiguration", HostConfiguration)
-
-	UpdateWorkerScheduleRequest_farmId = UpdateWorkerScheduleRequest.AddMember("farmId", _FarmId, &smithytraits.HTTPLabel{})
-
-	UpdateWorkerScheduleRequest_fleetId = UpdateWorkerScheduleRequest.AddMember("fleetId", _FleetId, &smithytraits.HTTPLabel{})
-
-	UpdateWorkerScheduleRequest_workerId = UpdateWorkerScheduleRequest.AddMember("workerId", _WorkerId, &smithytraits.HTTPLabel{})
-
-	UpdateWorkerScheduleRequest_updatedSessionActions = UpdateWorkerScheduleRequest.AddMember("updatedSessionActions", _UpdatedSessionActions)
-
-	UpdateWorkerScheduleResponse_assignedSessions = UpdateWorkerScheduleResponse.AddMember("assignedSessions", _AssignedSessions)
-
-	UpdateWorkerScheduleResponse_cancelSessionActions = UpdateWorkerScheduleResponse.AddMember("cancelSessionActions", _CancelSessionActions)
-
-	UpdateWorkerScheduleResponse_desiredWorkerStatus = UpdateWorkerScheduleResponse.AddMember("desiredWorkerStatus", DesiredWorkerStatus)
-
-	UpdateWorkerScheduleResponse_updateIntervalSeconds = UpdateWorkerScheduleResponse.AddMember("updateIntervalSeconds", _UpdateWorkerScheduleInterval)
-
+const ns = "com.amazonaws.deadline"
+
+const (
+	kd = smithy.ShapeTypeDocument
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eSUVT,
+	eXSWj,
+	e9LX8,
+	e949J,
+	eZsf3,
+	epZ6P,
+	eWmXn,
+	eNfZF,
+	eBbh3,
+	ed6BU,
+	eBtaA,
+	eAAqe,
+	eoiOs,
+	ehpAs,
+	eZJ7u,
+	e5Mlw,
+	evyhj,
+	etnrI,
+	eGYmC,
+	euHAZ,
+	ePWRF,
+	eFrOj,
+	eXBot,
+	eol31,
+	eu2H3,
+	eCvRI,
+	epKcK,
+	eJeKv,
+	emZZx,
+	eDeSc,
+	e1eIV,
+	evoFM,
+	e4OxO,
+	eO5q5,
+	eGvjJ,
+	eeBHJ,
+	edMUC,
+	efsKl,
+	evb5M,
+	eYuqA,
+	ezwIZ,
+	emFxK,
+	eQ9Q8,
+	ep7DI,
+	ewk3N,
+	eLwMi,
+	e1BiP,
+	ezG4J,
+	eplDL,
+	epsw7,
+	edLwg,
+	evRSP,
+	ekyYK,
+	ep1Pl,
+	eVK6M,
+	eAyhS,
+	eJc7W,
+	eJIjo,
+	enoDp,
+	eetiM,
+	egS3w,
+	euJFI,
+	edSlP,
+	eZbKz,
+	e0KoP,
+	etaGE,
+	ehUje,
+	eYbCj,
+	elLPh,
+	eSgFA,
+	elYYd,
+	e6UM0,
+	eWmO5,
+	eK0mN,
+	eFfdD,
+	eH0ey,
+	eJAa1,
+	e9w5y,
+	ec7Ux,
+	eveWg,
+	etOh6,
+	es8fR,
+	e2c38,
+	eygsZ,
+	ewHi9,
+	eqpca,
+	egdJ8,
+	eOfz4,
+	eA9aZ,
+	eMqti,
+	e2BrY,
+	eR5oh,
+	e9pVH,
+	ekgxw,
+	eUhQf,
+	etiBp,
+	ep05v,
+	eD1L2,
+	eM9Sf,
+	eppHE,
+	e2G9P,
+	ex2B1,
+	ehmlF,
+	eURBJ,
+	eZRVh,
+	en45M,
+	etYDC,
+	eTUs3,
+	eTF9d,
+	edZFM,
+	eRoPE,
+	ebOOO,
+	exUwW,
+	eWpEF,
+	eMU33,
+	euvQM,
+	erUTe,
+	ejsqC,
+	eL3OY,
+	ePMsy,
+	eiMNa,
+	eGZaG,
+	eUsgv,
+	ewqdK,
+	edxg4,
+	esLXv,
+	eTwVs,
+	ec5xO,
+	eznaD, eZ1xm, eRotn,
+	e44Y0, edW3Q, eJxi3,
+	e9zwT, ekK9I, eg9tX, ekBQW, eLo6j, e6oYa, eLq7t,
+	e31ZV,
+	e4J0r, e3Wxi, ePbpb,
+	eXL1B, eVMDZ,
+	ehL8c, eKoNo, edpAs,
+	e88LD, eWuMu,
+	ekJQx, e9FLQ,
+	erhKV, eeVOu, ejR2x,
+	eQHAT,
+	e9bhq, e5o9m, eQENq,
+	e8fg3, ez36d,
+	edKZY, ejPEv,
+	eiw9R,
+	evGd1, eZsO3,
+	eKm1p,
+	ebp33,
+	e9VtI, eaSAZ,
+	eH0MA, eSOgh,
+	edgRq, eVCwN, eV9rh, e8QDU, eJpgr, eBrvp,
+	etF7B, emEM3, eMSwG,
+	efeUv, ekBm9, eDHFH, eLsN5, emWs3,
+	e5bjO, eZqMZ,
+	eNJCm, esEXX, eW8j2,
+	eNomr, eAN2u,
+	erZCP, eoNYY, eVCh1, eT6T9,
+	e8sfu, e8OnD, eTMJ0,
+	eMI81,
+	eC8av,
+	e5bNQ, e6hbR,
+	eHo6E, e5y4w, emAVm,
+	eVJ9F, eJAkA, eY9GP, eKphX,
+	exzzn, eFo5q, eBawt, e1r5W, estDp,
+	eWIKK,
+	eXyPp, eJYGm,
+	ek92T, e6AnK,
+	ewfxv, eogws, e9BlA, eFQ6T, emJoy, eppRe,
+	efKgX, e5k35, eNxO7, eyxCx, eEFFd, ez0HZ,
+	eSl0B, eS2iD,
+	eAa6j, eA90s, eJZfu, eerje,
+	euIkD, edbXR,
+	eJfBx, ec1Cd, e2r6q, ebblX, erfNU, efAIc, e57Ia, eBCzS, eVuIp, elYeP, evqUc, e6U9S, eJq31, ezIn4, e1qSd, eiHIH, egvef, eF5Nu, efrIu, eFe20, e8a3a, eLppr, e8F3Z, evOim, eskzl, eWEJO,
+	eEuqr, eYdbM,
+	eq9zy, eKXvk, egCSA, eM3Y9, e7nlo, e8r2V, evJmO,
+	egOcq, eUmVK, elNCi, ebJRE,
+	ecDR3, eRtv2,
+	ed17n, eNZ97, eQbZ2, ebuQQ, ehlGp,
+	eJoM4, ep3eL,
+	eMvbV, eSBt9, e47W5, eiIEZ, ebSyG, emI4j, ezh2L, eyibG, euTPJ, eOPlQ, eoo3a, e7fZA, eQcNl, eZ9Qy, epAUq, eTema,
+	eQj8x, eECyQ,
+	e447X, erAct, eAUwk, e9IgA, eymU5, edwJx, e21OT,
+	enxIY, euidl, ea30F, eLguW,
+	ep16o, e1sG2,
+	ehibK, eyIDh, eFMkp, eKptH, eC4jr,
+	euU8x, ehhu6,
+	emmOy, eDFDR, eUIAk, e5Vks, e9Abe, euDUb, epCR9, eZdkl, ep7AD, e4YDm, eL13N, evDJP, e2UQW, egtyP, e2hC1, ePJrL,
+	eyWZA, eouJl,
+	efeA0, etBGh, ernwq, ePLmb, ejEQE, e8HwX, e9AoS,
+	eecF8, eOqVu, ealdf, eaHsZ, elH8U, eGejO,
+	eLf8P, eKKoO,
+	erovx, eod6Y, er2tM, edanZ, eYznT,
+	eFSsP, etW5l,
+	eBjpt, eqggK, efEFY, eumGA, eS4QE, eXnxy, eOITZ, eKZgl, eEtvj, e4Gx0, eq1z3, esEJ5, e021K, e3FFe, eOeXW, e49Gs, eitS2, eE1wG, eukmY, essPS, eRgNI, e7xZs,
+	ePHTT, eWlJ6,
+	e1O8T, eGfQu, e9O8S, eIEyG, eXdxw, e4UUT, es5ul, eYC52,
+	ed6LE, eewYJ, eky5E, eetOo, emKyN, e5gDX,
+	e0oEU, eAPfu,
+	ezDgs, etH7l, eOJOk, eZmSN, edabi, eI0Jm,
+	en2PN, e6Hl7,
+	eySf7, eui2i, e03Y2, emSzm, esmeC, efJ95, eUviH, e9RId, eLwUL, eUf40, emr7G, enBB6, evXFR, eMRWZ, eGBGP, exagY, eu9o2,
+	eXv9b, eTCup,
+	eZ5fP, e3QcT, e4l3a, euCLG, eslWq, eKB8v,
+	e4Tac, eGLZA, e19cU, ey3ex,
+	ekkbb, eJSWV,
+	eJn7b, eYd37, eBrud, evJcX,
+	eEcMZ, eMRvu,
+	ej0D2, eJZJZ, esIjh, e5LXe, ebcpV, e1iGk, eaIyL, eUZMp, eBu7N, eEAqP, eGF8O,
+	e7NBT, eceNZ,
+	ecftf, e7njc, eCANz, ehQYJ, eLUp0, ewXkT,
+	e42lk, e86nA, eB6vR, eu6So, e80yA, egGnf, eyKfO,
+	ecTjc, eX5bM,
+	eKvSH, e1GrB, eJ5nr, enyEY, edE4E, eBJp3, e13Lv, epywO, eCWPT, eM8Mu, eEAwn, exsYD,
+	eywsm, ej6eX,
+	eznvP, ejfoq, ed6DR, eMVU1, e5rwV, eaMZF, eZ8s2, eQl8x,
+	eyGz8, e0kyj, ehaJd, eT6T3, epIFT, eQP4a, edSZf,
+	eViSy, eWvKS,
+	ebcEj, e25Xv, eMk46, eDRme, erelH, eZub9, eSPRJ,
+	ebi5f, eBhFP,
+	ewvdT,
+	eXDrg, e0XdM,
+	eFXf9,
+	ew4ch, egJ1Q,
+	elWiW, eT2vk,
+	eDIx7, ec6QV, esVRR, eA1Q2,
+	eWd3B, etuTn, eBYlv,
+	elYfK, eRpV1, eTQV4,
+	egTWq,
+	erMiy, enn6b,
+	eF7Fg, e3J1n, eaz7Q,
+	eNNk0, e1qMz,
+	eHLxl, emyok, ef36O, e3c4k, eXWat, e0MYj, etRKL, eLJVo, emZ04, eMUrH, eMjcI, eMd5z,
+	epHEJ, eNQZb, endhb,
+	eMQq9,
+	eGeOE,
+	ebUk0, eAOPE, eTenT, efIb4, eWMIJ, eSejP, ewygN, eSHRt, eFt8R,
+	eQAKF, e6Quj, e7YbT, eQeVD, eIwyR, eVYgr,
+	erXRE, eXdI4, ejEja, euFRI, erLQn, eUT6L,
+	ee7bz, ebHHL, eJV2X, eCgni, eZYm3, eUWWB,
+	eYN9g,
+	eKMiw, eUr9Y,
+	esOJ9,
+	e8Jee, e1bTI, e49ZC,
+	e03K6,
+	ewEVg,
+	eXn0g, eH7Ry, e04nA,
+	eKWe5, ecAsf, ewxO7, eAVtN,
+	eEggn, eesJK, e1wKG, e3vow, eIgyp, ercTq,
+	eYa5k, exhPa, eqsWB, e1exF,
+	eHFBn, eVhnn, evTWP, ebqAL, ePbsS, ew50r, ez4sk, emYyK, ewtgS, e6wOL,
+	eF2qt, eiRHj,
+	eAQhb, es9Oy,
+	eeHv2, e6iJD, eNAt1, elOA1,
+	eUlHL, eSyhD, epUSj,
+	e9Cbf, eMl24, eAO8h, eCuJc,
+	eKGeb,
+	elml7, eneER,
+	ecuj2, eqj2X, ey1YL,
+	enZTg, el5Io, eSunL, eXW1Z, eH8LN,
+	eaKgY,
+	eifvv, e5jKL,
+	eIaCg,
+	eoAB3,
+	ey7ad,
+	el3qQ,
+	ePCEm,
+	e6GoA, e4Gah,
+	eKYTc, eiJvd, eGTFU, eoRTt,
+	et49e, esYfV, eBdEj, eCQpb,
+	eNG2B,
+	eTt9e,
+	eGueP, ekFaS, eqZ1p, ePYgZ, e5Mb9, e9VKd, eAkfj,
+	e4YAV, e110g, eDr97, eB3wk, ewYEH,
+	e6Hrb, eIj55, eb353,
+	eLDHt, eEHqI,
+	ePRzC, edmD9,
+	eaRiE, epH8R,
+	egIEE, elkDn,
+	eRgdw,
+	eGJ2L,
+	eQvWc,
+	e2EzK, ekQR8, eL7dT,
+	e7PY4, el1tr, eRFO0,
+	e7tPt,
+	eHseS, eOLtt, eoVPZ, eoSph, eY7Eb, ezUo6,
+	eGD5D, e8PDE,
+	eyXQy, e49mn,
+	e33B0, eGuYJ, emWIG, es4Ej, e3ZwX, eYotZ, erpQy, eD5la,
+	epFTJ, eNyzN, e62Zo,
+	eOhOB, epVBY, eWc5n, eTrsJ,
+	e1WmU,
+	e62fQ, emMyi,
+	e08Ip, es4dV, eM0j6,
+	edw0u, eTZEa, efKXw,
+	enyYS, eAgRe,
+	eTN3g, eWmzV, e74cd, e5gPe,
+	eofW6, eBPWI,
+	erM1Z, eMZZK, ee0Uc,
+	eAvWC, el1Ti, eWBHP,
+	e57QR, eTjcq, eMKhO,
+	egFJB,
+	eMf0v, eMFKD,
+	ebr3G, eX3te, e4d21, eUTsy, eDEso, egZzD, ekReU,
+	eZyEP, eRzyL,
+	e2wwq, e3tOi,
+	eVGkd, euxPK,
+	epO4t, e9HYW,
+	egg4d, eL2m6, eeW1I, edflv, esuhj, eKNKo, e3Ern,
+	eoAm2, eaGYP,
+	ezCOD, ebLhC, ef2xr, eo5oi, eNDzK, e52NS, e6bba, eLHsO, ep9aX, egVIF, eUoou, eu4a4, eESnm, ejfYb, e4fHi, ecB88,
+	eG7VC,
+	edBhK, eZOsj,
+	epZHM, eIeQH, e2ubc, eOIaO, elYh8,
+	e2ICY, eD4X4, eUDOw,
+	eLuW7,
+	e1aPy,
+	e9OG1,
+	ehGJB, eHRe8, e2BJo,
+	eUWee, ewz2n, exjNy, e6WoI, ewoBA, ekZQZ,
+	eXW48,
+	eKj5w,
+	ev5Zx,
+	eGUj5,
+	ekdoH,
+	enZp0,
+	eCUYX, elpfO,
+	eaffA,
+	eZcOk, eDiXP, eFtb8,
+	eGS9B,
+	ehxh7, esqSF,
+	eGJAC, eJHFp,
+	eeBQb, edssw, e8b1X,
+	eSaqc,
+	esHPO, eo4a3,
+	e9sxI,
+	eb3uK, eXkaX,
+	e6Dlt, ef53R, eig7x,
+	eIqE5, euT6h, eR57O, eFbON,
+	eROGr, er5GT,
+	ePVkv, eTgAu, exVn9, eq0OL,
+	eNWtx, eyhPX, efByK,
+	e9KFk,
+	eDVXE,
+	et1Ng, eUbxh, eY93D, engLJ, eotQH, eyftM, elvRZ, eIV7c, e1QhJ, eXygd,
+	eCzBz, esQdt, egPau, eEKh1,
+	eXJrz, eqa0j,
+	eEwxu, ed9AX, eiGeu,
+	eCSz7, eoLrx, eI2Mf, evIJy, euCPy,
+	eCsk3, eIyIq, exo10, eeEK5, eXWuG, eGpwZ, ek6DG,
+	e9YsG, eiVCu,
+	e8Nt9, emnVe, e0Cvy, e7CSa, eoA0N,
+	e00Ac,
+	e22zS, e2Jcn, e2giG, eCY0o, e2PcG, eCuzT, eKQHc, eCFri, eT90U, eDqyv,
+	eWlZm, e05U3, eWS57, eRVNO, ewCYY, etn58, eKCOT, eHlqd,
+	eqYB8, eT8yQ,
+	ez9PM,
+	eLYtd, efXGz, ehcd2, e4bN6, etRzi, ew0Qi, eeOUB, eQfwW, euxyt, ei4Yb, eP3km, ej82O, eBh5F,
+	esRHP,
+	eVmME, exnG8,
+	e6f0c, e4uZO, e7CzD,
+	ed0Sv,
+	eGLSS, e62tQ, eTAsl, eN0dT,
+	eYtnl, e4oXm,
+	ewfFg, eY8h0, eWiEM, eTX28, esQla, eoCFV, eQFT5, evfI6, eDZo9, eeTOx, eTU7F, exby8, eI7Ia, eODJh, eFYHF, erqS0, e99pY, eqz6U, egbA6, eIwOR, eDzpI, egPpg,
+	e9LIc, eXp1I,
+	ed2x4, e6Ev1, ezvji, eEUOr, eYxxb, e9wQA, eQ4dQ, enF6h, ehbxm, e0LyS, exwx0, e00vl, ep1Jw, e4PPb, eBQUu, es4ZT, eC3eF, epAv7, eIFad, eT4Fj,
+	eRpIK, eFz1P, eNIUo, eHwh7, ekAMd, eefjn, euiM3,
+	enzF7,
+	eq3hp, ePOqY, eetT7,
+	eNyb9,
+	eouNV,
+	e08bo, emfqv, e5dfF, e1GwX, e28yi,
+	eXhmO, eEVDR,
+	el1Rq, e1KUm, e8Xty, eKUdQ, eg3bo,
+	edlgf,
+	eaYcd,
+	ezgrM, eipLP,
+	eTQSV, eCBkR, e2ZDj, eKSwg, eTcug, ebiPx, epZUA, eJUKI, eQRB8, eFPo9, e9Gun,
+	eQmbz, eVDCg,
+	eKgG6, e7ES0,
+	eNHzv, evT1w, eQUIO, ewxEF, edsBR,
+	ezVsI,
+	e7ood,
+	eetqn, epkYH, ehJ1B,
+	eSJAJ, ecgvy, e19Ht,
+	et4xY, eKoUD, e5KwZ,
+	eSu17, eBRSQ, edmXL, eZYmy, eZB0B, eibs9, eP5Q9,
+	eI3cd, e4BR6,
+	e5vW6,
+	eczTx,
+	eXYwW,
+	e7qJT,
+	ePBig,
+	eJeCS, eQCbz, eUaMG, eUj6m, eeFik,
+	ehhuZ, emV0e, e5QUq, e4sux, ei7XV,
+	eyiUQ, eerku,
+	eBQgh, er7Zr,
+	eceI7, exnXS, eLfiw, e7mhq, eDCdS,
+	egeDf,
+	eI0tk, eVTgs, eZLO7,
+	efWs6,
+	eVtKD, ejF1o, ebU0h, eTGmg, e2aft,
+	e0xRe, eaefr,
+	em5hA,
+	ep0X7,
+	ecZLm,
+	eRfOj,
+	eQb6q, e6ewh,
+	elp2h, ehoYZ, eqXxu, e3zTX, eLeFF, evwz2, e5ETb, eJSMn, eYbpG, eVjiN, e9U53, e0qzl, eg7uF,
+	ezXMM,
+	eesoT, eEode,
+	eGc0g, eMjhJ,
+	edMEm, eCaiU,
+	ehezb,
+	eEW8R,
+	ectpC,
+	eoAUS, ekAmP,
+	ejs1S, e5nAE,
+	e0kAs, edV4U, eCN2E, edW20,
+	e6zpS, e5eii, eM6A2,
+	eki2i, eEHo7, eK6qy,
+	eTPQa,
+	eSuPR, eRoSt,
+	eKiVK,
+	eBqn7, eDeS3, elSYk,
+	e8zsT, eaOsy, eVh9c, e9itA,
+	eAqyX, eA6KQ,
+	eZGAL,
+	e5OoC, evVTS,
+	evXqY, e2E4E, eQFJM, eJZPO, eEMsY,
+	e3Jt1, eZo2v, eNuWn, epoi1, e2U8N, eslMV,
+	eOusb,
+	epved,
+	euaYw,
+	epGfS,
+	e6r39,
+	e4ZJ0, edTT0, eHlHC,
+	e4Jsi,
+	em1DI, ehfgs,
+	eVDFl,
+	e4qlu,
+	eDRQU, epzRh, eA5zV,
+	eWxOW,
+	exoy7, eNQd6,
+	eCluf, ebVd4, eQ9XU, eBuJp,
+	e2yDg, eRTMn, efBt4, ezdmE, eegDM,
+	eZrPY, e6xYH,
+	eQxgX, eDzaS, eeQNf, eTU3X, eHirQ, ePMjI, eHLOS, eV3pr,
+	e5V0Q,
+	eGi4o, eNXLO,
+	eRZBV, egqsY, eOY03, eIoFj, ePZLI,
+	edtWC, eDNx8,
+	e5po0, esCCG, e0i5d, eS6FQ, ecFcd, eAu0R, eulGU, edjUT,
+	eTXBU, eHGtL, e9Vtl, e2RyQ, elVKw, eL4RB, eDlT5,
+	ejDDQ, egxwI,
+	eTJT5, eGpun, eOA0T, e3q0P,
+	em6ej, eB9oi,
+	eYm8Q, eONOF, emIAX, eCxgx, eTSt3, ey1Qz, epI5L, eUIYB, eXbN5, eBlrK, eK0Cf,
+	e55aD, evF2C, eSp1S,
+	eurls,
+	esvEb,
+	eGqHZ, egKSa, ej5Lq, eyD3m,
+	etQzp, ePKCH,
+	eThEc, eEquB,
+	ejFLu, eao08,
+	eiixq, edqjK,
+	eSKtp,
+	evunP, ezfzD, eZmpz, eG52Y, eWW82,
+	eFq6O, eJQjI, e0qDB, eEXov,
+	efxd6, ePbe1,
+	eF36f, eOtmv, eR6hf,
+	eoY9E,
+	ey6pM,
+	eKK2D, el9Vm, ejvSC,
+	eHwmy,
+	ewWHS, ezWLz, eCla4, e2wUx,
+	eH8jX,
+	e4az8, eviVd,
+	eYWvT,
+	eJzrq, ens62,
+	eUdEO,
+	eMYya,
+	eQhRS,
+	eBMDC,
+	eRXmm,
+	euWLO, eMRyc, eejQO, e2OVE, erkeX, e2FE0, eTrgo,
+	eF7Gk, e9Wtp,
+	eiGzG, eilH5, e2xwF,
+	eqdJp, ewbfM, e3F9Z, eXhXL,
+	eT5fb, elDwj,
+	e9ibx,
+	e0Rhf, ewqjS, eTVo5,
+	eVMUc, enor9, eKnKj,
+	eqZua,
+	eGTa8,
+	eUtfC, eLJFp,
+	eQ9wZ,
+	eyMnj, eVdz7, eBFxL, eyGdT,
+	erolD, eRbqA, e2ZW0, etWpO, eExDI, eWl9l, eAnDd, eL7cL,
+	eSRXj, eNo6B, eje7J, e2n16, eb7QZ, ekslZ, eKwUV, eb8r3, eeHlC, el3Pc, exs6Z, epkZw,
+	eg3sM, exNi7,
+	eQDpR,
+	ePq9L, eKG9o, eim63,
+	e0a0b, eqpX5, eRVDZ, es6ug, ecihz, eIfFT, ee4zS, eYgP8,
+	eVm8P, e8fpb, eVfvX, edScx,
+	ebYcb, eZDMR, e5YWh, e3KGJ, eDtjC,
+	ebpDi, e7o2C, eXys7, eEndr, efILJ,
+	eceqJ,
+	elvHy, e0HRW,
+	ePzsk,
+	eKkQi,
+	ekbrp, e7lFv, ehleX, e2Ia7, etsEt, e2hOT, eYC9O, e2Wjs, e2RP3, ebmS2, ejtdS, eBQ3X,
+	eW70l, eHFin,
+	esq55, exxKy, elbku, egJJu, egU1x, edTJ6, ewQHy, eJXuE, eNsIF,
+	em8VT,
+	ezSja, ee2De, eM1eC, esnKn, eFvAk, efdBZ,
+	eLQfC, eBtTV,
+	eWbe1, exnWu, endIq,
+	eRYS5,
+	eSC9s,
+	eWkmb, eyYKG, eL995, erp0O, ecyQe,
+	eDkwh, egWE3, e7VuU,
+	e1lrN, egUqk,
+	eusPe, ey2mY, ecOdk, edmXF, e5PZ8, es6kx, eJgjl, eF3k7, e1Zqf, e04lG,
+	e0Oh5,
+	eqFnB,
+	eWNFl, eLmP8, ewZJE,
+	eg8aj,
+	eUAS0, e3j2g, eDAXC,
+	e3YzQ,
+	ee46c,
+	e2fxg, e4xT8, eK0MK, ez3La, e4fMN, e15xz, eOzKP, eMNgx, e86ua, efOkE, ePb3y, exlUP, eKWz4, ehbie, eBBHR,
+	e6B7k, edoqH,
+	eogjN, euiKn, ev0He, eXYwP, eS8wn,
+	ebS30,
+	eLxjY, ewMS3,
+	eNKQY, efsFF, ePBkg, eycob, efGuR,
+	eNbTw, eijR1,
+	esZxu, ecDyr, erJS8, ebVSI,
+	e3Lq0, ejNZq, exyLs,
+	eUfnY, eulPr,
+	eyQOS, e7qlf,
+	e8CH2, e4Tou, elmb7,
+	ectsE,
+	eFQDe, eYdmo, eusEW, e0zN5, eAdN1, enxEF, eDSRE, eBS4d,
+	eohsV, eTvbO, ervj2, eA98m, e0na1,
+	e7Qeo, eRmKS, ehsML,
+	epujO,
+	e450F, eI5Wg, eeQ3L, eF5pP, eoa9B,
+	e2D9i,
+	eV5fT, ea8lS, enUcN, e6zZQ,
+	eHTw6, esP2Z, eaFaR, e2KTr,
+	e4boC, eoSAS,
+	eixdG,
+	eXgyX, epnah, ectDC, eVuNc, efbfi, ewn5V,
+	efq7N, eWjEM, e7yCW,
+	eeZxT, eSuKx,
+	eS7bU, eT9HB, ezisj, euhLy, eF3uF, esSUC, euilV, eIYOG, eubFk, e7FDt, etjjw, e2Lke, eZrVN, eh3Hv, ehufK, eZ3Bl, eW4c0, e5slI,
+	e61mU, e7fUF,
+	eif6A, e0eTO, eF1ri, etNvl, e2iyX, eGJyR, eqOhI, e4nYd, eiw86, eSLMC, eFgUH, e0tKN, em8rO, e6qFo, ehaT5, eC46i,
+	epzLx, ejiRw, ept36, ew2E9, etdQ6, eoECC, ee1Vj,
+	eWJmw,
+	eR4p6, egtrY, e4eow, ey6LV,
+	eu8u3, exdeT,
+	ey90c, eD6Ug, eiGYt, euLc4,
+	eLdlk,
+	eCXiE,
+	emPyr, ea44N, ewxfo, ecBJU,
+	eEFgb, eDsUw,
+	e8AwC, eC1Gl,
+	eCrgf, eevrV, eI5xf, eKJk9,
+	eJhRF,
+	epeDF,
+	ebXvG, exg2m,
+	eZTet, eNyly,
+	esBET, e7acx,
+	ereAX, ecKKx, etQyk,
+	eoKcR, eprvF, edVqP,
+	ehEKv,
+	eGK7y,
+	eHgxQ,
+	eDNpB, eZw5V, ekOk7,
+	eUDpP, eMHlS, eML90, eZpX4, eJCDK, e31CB,
+	eMFI2,
+	eFBnQ, eHpYq,
+	eZpeu, edbb3,
+	ejw0c, eawXA, eYxTk,
+	ezt2L, ezZYU, ePF7h,
+	eqOgM, eQx2h, eBD3b, etbGh,
+	ezVDw, e3K2k, eu3qv, e1wag,
+	eSYpK, exs6H, eXXGK, eWMH2, efD5n, eWbJ9, e002F, eRp48, e0ZaD, eY03S, eAl05, ebs2U, eFDcI,
+	er67l, eLVX9, e1oxs,
+	eqRMy, eg4pW,
+	ea3O8, ed7uL, eb06J, eFrSN, e7IUZ, e029Z, eaogT, eEuD0, eJnb1, ePS0j, etLdg, eGJ6K, eOmWH, emNsF,
+	eiK0a, eou2p,
+	eS2nv, eYlL1, exToK, etPzP, eFodU, eJrrV, eqNGI, eR7q8, eVHSR, eLPMC, em2bb, eW5Hr, eaGqK,
+	ezjtg, eco7r, eeAcm, ebBZP, er7SS, e3krM, exPmb,
+	eElsC,
+	eOkKV, eJb8b, e5seQ, egRGk, ezMF9, eruqx,
+	enIVj,
+	eYBYL,
+	e73MA,
+	eN0WB,
+	exlrl,
+	eQpyr, eQDCd, eYOxw, eAw7c, e8Rbm, e2WtS, eHNgE, eAWmN, eizlJ,
+	eZgi9, eNiKU, ehj2m,
+	eUK3G, eRcyc, eRfyZ, edgcK,
+	ekXiA, eskY7,
+	eeZ9v, eJ6Ir, eDU15, eWkaZ,
+	ef6mg, exrIq, ex2qD, egaO1,
+	eBadm,
+	e0vDA,
+	evDJJ, eyFti,
+	estYb, eLSbz, eShZo, eY2VN, eXfSI, eCztv, ep8oJ, eZGvY, etuXQ,
+	esftC, ebUIO, eNEXe, eQXpb, eQYMJ,
+	e6RFO, eFhJK,
+	ez04v, e6f5O,
+	euhK1, eRcLa, eDhS6, ee3Cm, eH1pm,
+	eS4SE,
+	e2f65, eV0uH,
+	eOfYK, eCVAt, epjkU, egzqr, etRhn,
+	eaupK, eAgyP, efV2R,
+	ein10, efRly,
+	eKUWJ, eSppT, e8IQy, eY0BF, eaUct,
+	eUzMX, euCyl, eDSoi,
+	eGHAY,
+	exb9F, eBdVU, e8ccD, evWhu, ejRtq, e6ULV,
+	eoC5O, eSpBg,
+	egOIg, eJRhm, eFJqL, ez9cH, eXQAN, eFQKT, ekeUc, ejbOY,
+	eMaPT, emXDX,
+	ebhaQ,
+	eCFJU,
+	eQB8y, etbn7,
+	e6QZL, etGhk, e9ZEm, e9lZa, e6upy, eqs6K, essOe, egOvo,
+	eZElt, eufUE, eCY1r,
+	emdLZ, eM703, efovE,
+	e3329, e1gco,
+	eyuAg, eB1wU, eb0jJ,
+	ebSMf, eos9y,
+	eFpem, ePy12, eGylo,
+	et60x,
+	eWXO4, eY56R,
+	e3f3Q, eK2IT, e78yl, evgPh, ejHcr, ev3NZ, emUpM, eXkse, e7g5M,
+	eVrvj, eSWp7, eowWM, eA59R, eM7fB, eb7MB, ewLrZ, ekTH4,
+	e0rX5, eMAeV, eCio5, eJFXL, eCiqw, e9Bm1, eswcM, e3eOS, egcqn,
+	eXhjT, eZEQA,
+	eQv2G, eTwYm, eeCF7, ewjMr, eGIfn, eMJY9, exc1r, ebqPh, eoQUB, e3Zzm, ea3Ye,
+	eutgt, eN63Z, etIcT, eGHg6, e49lr, ewKuL, ee76T,
+	evABg,
+	esmor, eiJav, eND36, eV7Hs, e4xqe, e2JwQ, eBpbn, eJDIZ,
+	eeNMA,
+	eOcoV, eXxN4, e73hv, eChMe, e1wRc, eRPp8, efSTv, ek4qh, eGY7D,
+	eyPRU,
+	eOG9K, emnr4, eky9u, ecpyp, e1VWb, eStjj, eTH5u, eQjNQ,
+	ex2HR,
+	ezn4a, ejHoT, ec0fU,
+	eghxn, eO3De,
+	elbCS, eeSiX, e4siZ, eaTxU,
+	eqqzT, ehbIZ,
+	eLi4j, eDp6h, er5t7,
+	e2Hs3, eD1uO,
+	eIN3o, eUFJq, eTxrw,
+	equer, eBqgT,
+	el4uQ, e6ccT, eKq3Y, eyPLR, e9u1q,
+	eBdgn, eS6Ps,
+	eL20z, eMvwJ, eMNeh, eUnt5, eOh66,
+	eUNSS, eHehm, ePEeg,
+	ewdaz, easMm,
+	enGlr, ePGmH, eZF7d,
+	e8Ph6, e6jQs,
+	ehGQi, e8nbW, erRGL,
+	eLRbj, eqIRo,
+	eHZAg, edOkH, e2Lq9,
+	eiDMT, ec2pn,
+	eo8BE, eFrCV, ecq6m,
+	e2SiK, eLGba,
+	eYFUG, eMNfq, ePtKa,
+	ei91q, eNP9k,
+	efZhG, e4X9i, eNscv,
+	e6X8Q, eiq6x, ewcLE,
+	e7sFt, eVAz1,
+	eJZx3, eHcKB, eJqet,
+	eahd6, eOn6T,
+	eWLmP, ecIQi, eiK1r, enfhY, efca2,
+	e2Fsx, ebn3P,
+	eF9qV, eMGQz, er1yG, e0U7C, eTiQ0, eIKJg, e6nKN, edvqa, eWCx2, eOzcD,
+	eKcGB, eNHc5,
+	ewLmu, e32Xx, eKGfj, ebFR3, eEthu, eSyPL, emtL0,
+	e6slK, e1f2H,
+	enmcW, eSjDQ, eIhyq, ebv2s, eVaux, e9oF7, ewVxx, eacyP, e1CGd, e5r34, eRebg,
+	e0xMf, eIHOK,
+	epVoL, erVNn, ekj0R, es35Y, eQJY2, euYyQ, erObC, e2mWD, eHQTy, edF8C, eF0I6, eXJAS, eR4rG, eXmJF, ekMjJ, eE5yJ, eQ159, efEAQ,
+	eqkAw, ejpmv,
+	eohcO, eK5bq, eSunF, eopQb, eljFB, eM4Ot,
+	eMKNy, eo3mc,
+	efLJl, eACWA, eg4fj, e8OR5, ewozZ, elOqg, eBqAe,
+	eEbHE, ekczo,
+	e7YA3, euSJR, exIbA, eE8x6, ef4nN, eajI6, eD3dH, eJHey,
+	eu7c7, eAjph, eNp92,
+	euqlD, exZ5n, eGupw, eFX4V, elfm1, ewwew, egRPS,
+	ebcbK, e6aGr,
+	eDpkC, eiZWG, ePUn0, ed8rQ,
+	ev7fy,
+	erLzo, eeaOY, eBCvP, eAwm8, eSgzJ, eF2Lc, eKCXy, eFaua, eOysA, eNosc, ed97y, eNHiK, ew9f4,
+	ekRVD, eCx16, ejymd, eE3K3,
+	eCGKb,
+	eTLLu, enLkw,
+	eJ8O6, eGJDR, eeHIr, evy5y, ef3xv, e9gQg,
+	eUhGS, etUi8,
+	eCbmM, eMWuT, eulQb, eqXhJ, ejcGt, eZ7te,
+	eUL4h, e5yy5,
+	erEtV, eW08Z, ebItN,
+	eQfPV,
+	ekHbl, ezYrv,
+	e1h7G,
+	e7UIn, eQG1X, ewCVj, eCrTV,
+	eCCln,
+	eaPA3, eGSS2,
+	ejFaf,
+	eCK2n, eLC3P, eA0YK,
+	eKXuf,
+	eDwYV, ejtgt, eVP81,
+	eRWSv,
+	eieRq, ekk9Y,
+	eLjeF,
+	eWKT5, eKUdb, eIfyx, e3QUE,
+	etEFm,
+	edEV0, ehwO3, eDdbB, epOuC,
+	emPxt,
+	ezn1T, eyKuz, eDhlK,
+	eqTIa, eEGk9, ePnVz, eOTsU,
+	eNLC2,
+	eHJ6F,
+	eEfNm, e72Fx, ebZ89,
+	eZW26,
+	e20Lf, eBDz2, ex8RA, e58q3,
+	eXW1H,
+	eLasv, eM1a8, ey8ZV, egX0F,
+	e6Lw8,
+	eANtX, e01eJ, etI77,
+	e4Mnr,
+	efub2, e6RrL, eObFp, eA6W2,
+	eDXt0,
+	eMelW, eGYPl, eYLqA, eAuYV, e5W5R,
+	ex6c0,
+	eHeJh, e8u4O, e54Ll, eHv6b,
+	eRYo3,
+	eLeL5, erBVf, eloMp,
+	eioPy, e1BGr, elfAl, efv9N, ejYTY, e03Vj, eUsU0, edX92, eObuW, eeDCn, e8edT, eU9GD, emKTl, euuDp, eKZ5Y,
+	eN7Fx, ezC70,
+	e3mIv, e1G7E, etAz4, ePopJ, eAIF7, ewxKH, e3F9D, eZR6d, ezin1, etQEW,
+	eDkxA, eeoZD, eVRuH,
+	etSQv, e6QcY, eGd6o, eix31, e043E, eixuP, eGCWK, eDAil, e8Usw, eCL2X, eeLU9, en4gN, eyo2z, eMLQs, elyeU, eAMkF, eHMwR, eKJeS, eu3XJ, eTDsz,
+	eHXw2, e9WND, eKtNt, eE7uo,
+	eLbPR, eQss3, e495I, eDnkB, ejm1E, e939u, edKFF, eOnQb, ezXsj, eG6qh, e4PaK, eQC5c, e8YKd, eQrYB, eqpLN, ewL2Y, ec9ak, e5Bbb, e3xKQ, e7Ppu, ea0uV, ecPvx, ey60s, eBVWH,
+	exfc3, eNzql,
+	eAwQe, eys4I, eSmVb, eZotP, eI8Mg, esOBK, enTbG, efpgo,
+	eTmGz, eHQ5Y, e1GVu,
+	ekFMz, en075, eBnQx, eUJQ9, eEQ3G, epB8m, ebHOp, ez06r, eTwah, eYX2q, e0dCw, eOcdu,
+	eBzXV, eMFqi,
+	ejsRE, e4A9Q, e0niv, eZSFR, eJejR, et3d4, eRrJ0, edBFz, eHzy9, ecExZ, eCAQf, epNfh, e5LxQ,
+	emwXD, e4C7V,
+	eA5q3, e0YhJ,
+	ecf3r, e3vZL, ePI1c, emn1H,
+	eHea9, elX4w, eEEwh, eUJkO, ez54H, ezqrO, eC5fE, e8GBB, eDMVK, eRbL4,
+	eKsru, eV4aX, eVyQH, eZv2N,
+	eChcU, e2dr3, eMSFH, eLigw, eIomY, e1I6R, eU79D, e8o88,
+	eBhRl, etGYZ, e0Kk3,
+	epohS, emtdt, eg408, e90zp,
+	eTvYD, eRSGc, ekYYS, eNDZs, eTV75, eO84p, ecylV, e6Y9i,
+	edBeb, eu083, e7YSX, eOHYt, eaoVN, eucGw, eqib5, efo4C, eyIyt, ezMjF, eRlQF, eTt37, eDzcU, eDov9, etFFQ, ePcie, ebNLq, eWjqU,
+	ekJEI, ebpBQ, emVf4, exiLC, euXDo,
+	erbfr, ek5JO, eheWw, eacYm, emjlo, eAnlP, eqVWP, eIGEo, eQiND, eFdc1, eIHX9, e7xCh, eHH6S,
+	eNEXQ, eBY8B, epq4L, eayjl, ezJiO,
+	e1wt8, eTeA3, eO8Mz, eSJYJ, eTbri, e2k8w, e3l4T, eTWWB, elMpE, ez7lx, eCHqP, eOC0F, eJ3Jv,
+	eLYIy, e5mSr, ek5lz, ewsDG, e4BkG,
+	eYA2g, ePdzh, e4WIF, e5eeu, eddHw,
+	ea22H, ejduu, e8wgI, eH8ul, eVEsy,
+	eqCFE, ed1wB, eZemh, eCmoe, euF2B, e9I3h, eIDW4, eaC52, e9WQW, eBQs3, eFrz7, eHPEs, egypo, evgAy, eF7Yy, eng6I, exyBD, eqM44, edPU8,
+	ezWkY, e6oXL, e5A97, eiTym,
+	eloHH, e6QXo, exJ4V, eCIG8, esBdV,
+	ettm0, e3zg3, eRzzV,
+	efQZF, eKArc, ebkLG, eCCj2, eEAPG, efVe7, ex5WG, eCVCd, evgc9,
+	eCAn9, eG2LY, e2oWt, eX189, eZ9CA, epc3e,
+	eJhLf, eG6ur, eftRR, eQnXD, e1nby, ed30Y, eFr0M, eHM6Q, efOOd, egs5J, eBVUx, eiqdp, ewode,
+	eN6wZ, ekBLM, erEuO, ejHzY,
+	eotnW, eBsEJ, eLdGh, euIp7, eXov5, eSPA7, eqlPE, eEVrj, ebSO6, eRwuV, eD5lB, eU2ZK, e5LnB, eBCTr, eA86F,
+	ecAb9, ehhau, eZQMB, eNOOB,
+	eMbHL, eij0G, ewIwR, exqLN, ehzjZ, eoZEP, ee4Jk, enI7I, epRr1, ez0PB, eYmOe,
+	e3VzQ, efyA1, evDDM,
+	emnKM, effo4, eDAfj,
+	enTRA, eJiuC, eR9yE, eDfEQ, eOX32,
+	eOAQW, eHpSu, elqAa,
+	ejHk0, eS3L4, eh4cO, eDIni,
+	eFM6e, eSLnA, e3KRD,
+	eFDTs, eJBC8, ezhne, eJYUd,
+	exst5, ez6Pc, eu1ve,
+	eVuEB, ee6S9, ee5am, ei4Ln, eoTbI,
+	eWDnB, e1uZL, eJj4T,
+	eFUyM, eBSIM, eiWJ7, e7T3j, eqdSk, enKWp, eUPTj,
+	ejOqK, ehrBW, eM5ai,
+	eaN5o, evuxh, eaOIZ, ezXTr, e4PjH, enxIF,
+	eUdQh, ead8s, e8TP7,
+	emdik, eirpT, eW5cs, eLtf6, elHm3, egl8H,
+	ehd9p, eVTCF, evJxT,
+	e0pNG, evYX9, ekcnq, eQlPM, eAMEt, ebVqc,
+	evJOM, eLjvJ, ewm0n,
+	eOyTL, eK92s, eWg3O,
+	eHYeA, eCzBF, eYIP4,
+	eykwR, eUCoo, eina8, ez8ER,
+	eIUn5, eDCEe, ebMeZ,
+	eV5R4, e8WIn, evZne, e4ra2, eo26j, eC5L3, etIML,
+	eqmOd, e4Ai2, eXFqE,
+	eiWIZ, emKIV, elvIc, eNnag,
+	ejJdA, eWSil, ecTgn,
+	eCJ8D, evyGA, emTYA,
+	emI9Q, eDcDB, eva6q,
+	ef8Kj, ee5Ec, ey5NV, emcjb, ejWff,
+	e0OxA, e0dCP, eKGpY,
+	eJeA1, eX4jN, eXPXo, eLKOs, eK5pH, elOHU,
+	eYJq5, eYbsO, eSY9K,
+	eqvl8, eqRew, enWNZ, e6cFy, ewcCa, eqlDu,
+	ePihi, ep6r1, eaqQl,
+	eoDRt, eUNhE, eAQIr, eDPun, ebCsv,
+	ezLWC, e36uo, eLI5Q,
+	eibIV, elpUa, euqru, eL0d4, eWrZW, eztXk,
+	eVbTY, eTTcK, e58Us,
+	eDOAW, endxo, eWBTx, eGyQz, ei4i0, e4alg, eXutR, emVwd,
+	e1zKh, e8A77, eHtjB,
+	eBCJ0, ezu89, eBm8Z, eaIJi, ekXkp, eaPU4,
+	ejroy, eU8WB, emkEO,
+	eKRoi, eVQ0C, eJE0F, eukcS, eJJUr, edMrb,
+	eB541, eM0jB, e2Z79,
+	epKd7, ejF41, ebtAa, eihWk, exJ6L, eYkVk, e6ijD,
+	eu0iW, em0T5, edRxN,
+	eMiAc, eph9k, eXGw4, ecE4J, ekTNc, eIAv0, e6eFo,
+	e3ypP, eOY3u, emI0u,
+	e8hxY, enxk6, e29M9, eYgqe, eXnlA, eh0s8,
+	eHZco, eoCtR, eubdR,
+	eOMR3, eI9By, eTcAN, epYFH, eGIQj,
+	en4qg, etJ45, excwr,
+	eJl8U, eFJlB, eZCGS, e5y7s,
+	eiV4r, evrD2, e3pZb,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	eFuLv, eXdc1, eKWhq, eUv3b, eL4mZ, eeMQy, ex1oF,
+	e7vmG, ejxv8, eGquG,
+	ejo3D, ehiGs, e8ic0, eqAg6, eLqx4,
+	ebYOw, eeSdE, etegV,
+	elazM, eYfC6, epYsf, e1GCS, ewnwv,
+	eI1p9, eITeG, e4xUz,
+	e4TVC, e2afS, eV03L,
+	ehpT8,
+	eLR5C, epUs0, ejxFX, eSCbi, eJNwP, e8JdL, e1oMC,
+	esqcX, e9Nh0, eMOG0, e1XNq,
+	eAQy1, eNTZk, et9Xa, ebi8l, ekig0, eHfKl, ewUEM, etfJP,
+	eC2A3, e3XKT, ercxx, eGxCl,
+	eVRpc, eQEju, ewSH3, eWEsy, e1hTZ, eDiJV, ekRqk, eamNm,
+	e04fi, eSfZy, eecap, edb0m,
+	eIK7q, eT23S, e3Ind, eBb2R, eTLtK, ev6uV, ecI9H,
+	eJBx2, eTpIM, edHLO, eyA7L,
+	eqVef, e1FlB, e3ZDo, eAKOG, eaXJT, eyWhM, eLNnz, ecWVK, e1x3Y,
+	euNzM, ewUmY,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	e925T, ea8UP, eh9DN, e1NhZ, eBXl4, eSwEC, ekk3l, ewrLH, e3RAc, eCg3I, edixs,
+	esIZF,
+	elEyT, eBWc4, eITPn, ep732, eI21m,
+	ef8Cg,
+	eNpqK, ewh5r, emRTQ, efEdM, eKlhd, ep449, e2E67, exdcN, eVwgo, eMYIK, ef8SN,
+	e6EdC,
+	eE6HE, eW7eF, elOyL, evojb, eqC54, ezexb, enWRt, evcZ2, easPo, eBIUn, evT2B, ev5pj, euxeV,
+	eVW8N,
+	eVvze, eaCJ6, ekw09, ehvB8, elkop, ed4H8,
+	eDywT,
+	eQSAr, e9OU7, e5flG, euxOy, eeD6m,
+	e4Oj3,
+	e5A3O, e92HO, e73BW,
+	eM4jc,
+	eYjXn, e9g38, ehicj, eAxqd, ef4qe, e7Cr2, eEPfq, eU3m0,
+	eWSHX,
+	eooFW, e8kqE, eYo5D, eUYAl, eSkfU,
+	eQABS,
+	eoAcZ, e6WFp, eq5TI, ee4f5, eBNrX, eHf0v, e2no4, emOkE, enmlW, eDLO8, eMmub, eEKFF, e7yGg, eFdIN, eBvvs,
+	eIPGy, eQKsU, eh2Jg, e8RrM, eFBbL,
+	exQgK,
+	eszqL,
+	eGs4g, eGpwE, ePnl3, ebLEi, eKaUe, ehDxi, eqjKM,
+	eNCvd,
+	e7hw7, epSDr, eQAfj, e70uC, e7U7j, eZtFQ, eNKbC,
+	ecJul,
+	eu9FV, eZfVJ, eVUFH, e79oZ, eRW0U, ecdMu, eSOzW, eXc0Q,
+	ea4Qo,
+	eEntW, eIxWK, eFhkY, e2S0T, eMaH1, egOar, edL6I, es6PC,
+	ezNmF,
+	ez7Ob, e1gUc, e8tMV, eTmYv, e7fgN, eqzdn, erK7t,
+	eEvEh, epNEc, eDwRG,
+	euQcA, e8WMb, e3IfE, eh4Fi, ehWS3,
+	eoWHJ, exrtO, eqLqZ, eDmiE, eNPqZ smithy.SchemaExtensions
+
+var iSUVT = n("AssociateMemberToFarm")
+var iXSWj = n("AssociateMemberToFleet")
+var i9LX8 = n("AssociateMemberToJob")
+var i949J = n("AssociateMemberToQueue")
+var iZsf3 = n("AssumeFleetRoleForRead")
+var ipZ6P = n("AssumeFleetRoleForWorker")
+var iWmXn = n("AssumeQueueRoleForRead")
+var iNfZF = n("AssumeQueueRoleForUser")
+var iBbh3 = n("AssumeQueueRoleForWorker")
+var id6BU = n("BatchGetJob")
+var iBtaA = n("BatchGetJobEntity")
+var iAAqe = n("BatchGetSession")
+var ioiOs = n("BatchGetSessionAction")
+var ihpAs = n("BatchGetStep")
+var iZJ7u = n("BatchGetTask")
+var i5Mlw = n("BatchGetWorker")
+var ivyhj = n("BatchUpdateJob")
+var itnrI = n("BatchUpdateTask")
+var iGYmC = n("CopyJobTemplate")
+var iuHAZ = n("CreateBudget")
+var iPWRF = n("CreateFarm")
+var iFrOj = n("CreateFleet")
+var iXBot = n("CreateJob")
+var iol31 = n("CreateLicenseEndpoint")
+var iu2H3 = n("CreateLimit")
+var iCvRI = n("CreateMonitor")
+var ipKcK = n("CreateQueue")
+var iJeKv = n("CreateQueueEnvironment")
+var imZZx = n("CreateQueueFleetAssociation")
+var iDeSc = n("CreateQueueLimitAssociation")
+var i1eIV = n("CreateStorageProfile")
+var ivoFM = n("CreateWorker")
+var i4OxO = n("DeleteBudget")
+var iO5q5 = n("DeleteFarm")
+var iGvjJ = n("DeleteFleet")
+var ieBHJ = n("DeleteLicenseEndpoint")
+var idMUC = n("DeleteLimit")
+var ifsKl = n("DeleteMeteredProduct")
+var ivb5M = n("DeleteMonitor")
+var iYuqA = n("DeleteQueue")
+var izwIZ = n("DeleteQueueEnvironment")
+var imFxK = n("DeleteQueueFleetAssociation")
+var iQ9Q8 = n("DeleteQueueLimitAssociation")
+var ip7DI = n("DeleteStorageProfile")
+var iwk3N = n("DeleteVolume")
+var iLwMi = n("DeleteWorker")
+var i1BiP = n("DisassociateMemberFromFarm")
+var izG4J = n("DisassociateMemberFromFleet")
+var iplDL = n("DisassociateMemberFromJob")
+var ipsw7 = n("DisassociateMemberFromQueue")
+var idLwg = n("GetBudget")
+var ivRSP = n("GetFarm")
+var ikyYK = n("GetFleet")
+var ip1Pl = n("GetJob")
+var iVK6M = n("GetLicenseEndpoint")
+var iAyhS = n("GetLimit")
+var iJc7W = n("GetMonitor")
+var iJIjo = n("GetMonitorSettings")
+var inoDp = n("GetQueue")
+var ietiM = n("GetQueueEnvironment")
+var igS3w = n("GetQueueFleetAssociation")
+var iuJFI = n("GetQueueLimitAssociation")
+var idSlP = n("GetSession")
+var iZbKz = n("GetSessionAction")
+var i0KoP = n("GetSessionsStatisticsAggregation")
+var itaGE = n("GetStep")
+var ihUje = n("GetStorageProfile")
+var iYbCj = n("GetStorageProfileForQueue")
+var ilLPh = n("GetTask")
+var iSgFA = n("GetVolume")
+var ilYYd = n("GetWorker")
+var i6UM0 = n("ListAvailableMeteredProducts")
+var iWmO5 = n("ListBudgets")
+var iK0mN = n("ListFarmMembers")
+var iFfdD = n("ListFarms")
+var iH0ey = n("ListFleetMembers")
+var iJAa1 = n("ListFleets")
+var i9w5y = n("ListJobMembers")
+var ic7Ux = n("ListJobParameterDefinitions")
+var iveWg = n("ListJobs")
+var itOh6 = n("ListLicenseEndpoints")
+var is8fR = n("ListLimits")
+var i2c38 = n("ListMemberships")
+var iygsZ = n("ListMeteredProducts")
+var iwHi9 = n("ListMonitors")
+var iqpca = n("ListQueueEnvironments")
+var igdJ8 = n("ListQueueFleetAssociations")
+var iOfz4 = n("ListQueueLimitAssociations")
+var iA9aZ = n("ListQueueMembers")
+var iMqti = n("ListQueues")
+var i2BrY = n("ListSessionActions")
+var iR5oh = n("ListSessions")
+var i9pVH = n("ListSessionsForWorker")
+var ikgxw = n("ListStepConsumers")
+var iUhQf = n("ListStepDependencies")
+var itiBp = n("ListSteps")
+var ip05v = n("ListStorageProfiles")
+var iD1L2 = n("ListStorageProfilesForQueue")
+var iM9Sf = n("ListTagsForResource")
+var ippHE = n("ListTasks")
+var i2G9P = n("ListVolumes")
+var ix2B1 = n("ListWorkers")
+var ihmlF = n("PutMeteredProduct")
+var iURBJ = n("SearchJobs")
+var iZRVh = n("SearchSteps")
+var in45M = n("SearchTasks")
+var itYDC = n("SearchWorkers")
+var iTUs3 = n("StartSessionsStatisticsAggregation")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iRoPE = n("UpdateBudget")
+var ibOOO = n("UpdateFarm")
+var ixUwW = n("UpdateFleet")
+var iWpEF = n("UpdateJob")
+var iMU33 = n("UpdateLimit")
+var iuvQM = n("UpdateMonitor")
+var irUTe = n("UpdateMonitorSettings")
+var ijsqC = n("UpdateQueue")
+var iL3OY = n("UpdateQueueEnvironment")
+var iPMsy = n("UpdateQueueFleetAssociation")
+var iiMNa = n("UpdateQueueLimitAssociation")
+var iGZaG = n("UpdateSession")
+var iUsgv = n("UpdateStep")
+var iwqdK = n("UpdateStorageProfile")
+var idxg4 = n("UpdateTask")
+var isLXv = n("UpdateWorker")
+var iTwVs = n("UpdateWorkerSchedule")
+var ic5xO = n("Deadline")
+var iznaD = n("AcceleratorCapabilities")
+var i44Y0 = n("AcceleratorCountRange")
+var i9zwT = n("AcceleratorName")
+var i31ZV = n("AcceleratorRuntime")
+var i4J0r = n("AcceleratorSelection")
+var iXL1B = n("AcceleratorSelections")
+var ihL8c = n("AcceleratorTotalMemoryMiBRange")
+var i88LD = n("AcceleratorType")
+var ikJQx = n("AcceleratorTypes")
+var irhKV = n("AccessDeniedException")
+var iQHAT = n("AccessKeyId")
+var i9bhq = n("AcquiredLimit")
+var i8fg3 = n("AcquiredLimits")
+var idKZY = n("AdditionalFleetRegions")
+var iiw9R = n("AggregationId")
+var ivGd1 = n("AllowedStorageProfileIds")
+var iKm1p = n("AmountCapabilityName")
+var ibp33 = n("AmountRequirementName")
+var i9VtI = n("AssignedEnvironmentEnterSessionActionDefinition")
+var iH0MA = n("AssignedEnvironmentExitSessionActionDefinition")
+var idgRq = n("AssignedSession")
+var itF7B = n("AssignedSessionAction")
+var ifeUv = n("AssignedSessionActionDefinition")
+var i5bjO = n("AssignedSessionActions")
+var iNJCm = n("AssignedSessions")
+var iNomr = n("AssignedSyncInputJobAttachmentsSessionActionDefinition")
+var irZCP = n("AssignedTaskRunSessionActionDefinition")
+var i8sfu = n("Attachments")
+var iMI81 = n("AttributeCapabilityName")
+var iC8av = n("AttributeCapabilityValue")
+var i5bNQ = n("AttributeCapabilityValuesList")
+var iHo6E = n("AutoScalingMode")
+var iVJ9F = n("AutoScalingStatus")
+var ixzzn = n("AwsCredentials")
+var iWIKK = n("AwsRegion")
+var iXyPp = n("BatchGetJobEntityErrors")
+var ik92T = n("BatchGetJobEntityList")
+var iwfxv = n("BatchGetJobError")
+var ifKgX = n("BatchGetJobErrorCode")
+var iSl0B = n("BatchGetJobErrors")
+var iAa6j = n("BatchGetJobIdentifier")
+var iuIkD = n("BatchGetJobIdentifiers")
+var iJfBx = n("BatchGetJobItem")
+var iEuqr = n("BatchGetJobItems")
+var iq9zy = n("BatchGetSessionActionError")
+var igOcq = n("BatchGetSessionActionErrorCode")
+var icDR3 = n("BatchGetSessionActionErrors")
+var id17n = n("BatchGetSessionActionIdentifier")
+var iJoM4 = n("BatchGetSessionActionIdentifiers")
+var iMvbV = n("BatchGetSessionActionItem")
+var iQj8x = n("BatchGetSessionActionItems")
+var i447X = n("BatchGetSessionError")
+var inxIY = n("BatchGetSessionErrorCode")
+var ip16o = n("BatchGetSessionErrors")
+var ihibK = n("BatchGetSessionIdentifier")
+var iuU8x = n("BatchGetSessionIdentifiers")
+var immOy = n("BatchGetSessionItem")
+var iyWZA = n("BatchGetSessionItems")
+var ifeA0 = n("BatchGetStepError")
+var iecF8 = n("BatchGetStepErrorCode")
+var iLf8P = n("BatchGetStepErrors")
+var irovx = n("BatchGetStepIdentifier")
+var iFSsP = n("BatchGetStepIdentifiers")
+var iBjpt = n("BatchGetStepItem")
+var iPHTT = n("BatchGetStepItems")
+var i1O8T = n("BatchGetTaskError")
+var id6LE = n("BatchGetTaskErrorCode")
+var i0oEU = n("BatchGetTaskErrors")
+var izDgs = n("BatchGetTaskIdentifier")
+var in2PN = n("BatchGetTaskIdentifiers")
+var iySf7 = n("BatchGetTaskItem")
+var iXv9b = n("BatchGetTaskItems")
+var iZ5fP = n("BatchGetWorkerError")
+var i4Tac = n("BatchGetWorkerErrorCode")
+var ikkbb = n("BatchGetWorkerErrors")
+var iJn7b = n("BatchGetWorkerIdentifier")
+var iEcMZ = n("BatchGetWorkerIdentifiers")
+var ij0D2 = n("BatchGetWorkerItem")
+var i7NBT = n("BatchGetWorkerItems")
+var icftf = n("BatchUpdateJobError")
+var i42lk = n("BatchUpdateJobErrorCode")
+var icTjc = n("BatchUpdateJobErrors")
+var iKvSH = n("BatchUpdateJobItem")
+var iywsm = n("BatchUpdateJobItems")
+var iznvP = n("BatchUpdateTaskError")
+var iyGz8 = n("BatchUpdateTaskErrorCode")
+var iViSy = n("BatchUpdateTaskErrors")
+var ibcEj = n("BatchUpdateTaskItem")
+var ibi5f = n("BatchUpdateTaskItems")
+var iwvdT = n("BooleanString")
+var iXDrg = n("BooleanStringList")
+var iFXf9 = n("BoundedString")
+var iw4ch = n("BudgetActionsToAdd")
+var ilWiW = n("BudgetActionsToRemove")
+var iDIx7 = n("BudgetActionToAdd")
+var iWd3B = n("BudgetActionToRemove")
+var ilYfK = n("BudgetActionType")
+var igTWq = n("BudgetId")
+var irMiy = n("BudgetSchedule")
+var iF7Fg = n("BudgetStatus")
+var iNNk0 = n("BudgetSummaries")
+var iHLxl = n("BudgetSummary")
+var ipHEJ = n("CancelSessionActions")
+var iMQq9 = n("ClientToken")
+var iGeOE = n("CombinationExpression")
+var ibUk0 = n("ComparisonOperator")
+var iQAKF = n("CompletedStatus")
+var irXRE = n("ConflictException")
+var ie7bz = n("ConflictExceptionReason")
+var iYN9g = n("ConsumedUsageLimit")
+var iKMiw = n("ConsumedUsages")
+var isOJ9 = n("CostScaleFactor")
+var i8Jee = n("CpuArchitectureType")
+var i03K6 = n("CreatedAt")
+var iwEVg = n("CreatedBy")
+var iXn0g = n("CreateJobTargetTaskRunStatus")
+var iKWe5 = n("CustomerManagedAutoScalingConfiguration")
+var iEggn = n("CustomerManagedFleetConfiguration")
+var iYa5k = n("CustomerManagedFleetOperatingSystemFamily")
+var iHFBn = n("CustomerManagedWorkerCapabilities")
+var iF2qt = n("CustomFleetAmountCapabilities")
+var iAQhb = n("CustomFleetAttributeCapabilities")
+var ieHv2 = n("DateTimeFilterExpression")
+var iUlHL = n("DeadlinePrincipalType")
+var i9Cbf = n("DefaultQueueBudgetAction")
+var iKGeb = n("DefaultTaskCount")
+var ilml7 = n("DependenciesList")
+var icuj2 = n("DependencyConsumerResolutionStatus")
+var inZTg = n("DependencyCounts")
+var iaKgY = n("Description")
+var iifvv = n("DesiredWorkerStatus")
+var iIaCg = n("DnsName")
+var ioAB3 = n("Document")
+var iy7ad = n("Double")
+var il3qQ = n("EbsIops")
+var iPCEm = n("EbsThroughputMiB")
+var i6GoA = n("EbsVolumeType")
+var iKYTc = n("Ec2EbsVolume")
+var it49e = n("Ec2MarketType")
+var iNG2B = n("EndedAt")
+var iTt9e = n("EndsAt")
+var iGueP = n("EnvironmentDetailsEntity")
+var i4YAV = n("EnvironmentDetailsError")
+var i6Hrb = n("EnvironmentDetailsIdentifiers")
+var iLDHt = n("EnvironmentEnterSessionActionDefinition")
+var iPRzC = n("EnvironmentEnterSessionActionDefinitionSummary")
+var iaRiE = n("EnvironmentExitSessionActionDefinition")
+var igIEE = n("EnvironmentExitSessionActionDefinitionSummary")
+var iRgdw = n("EnvironmentId")
+var iGJ2L = n("EnvironmentName")
+var iQvWc = n("EnvironmentTemplate")
+var i2EzK = n("EnvironmentTemplateType")
+var i7PY4 = n("ExceptionContext")
+var i7tPt = n("FarmId")
+var iHseS = n("FarmMember")
+var iGD5D = n("FarmMembers")
+var iyXQy = n("FarmSummaries")
+var i33B0 = n("FarmSummary")
+var ipFTJ = n("FieldSortExpression")
+var iOhOB = n("FileSystemLocation")
+var i1WmU = n("FileSystemLocationName")
+var i62fQ = n("FileSystemLocationsList")
+var i08Ip = n("FileSystemLocationType")
+var idw0u = n("FixedBudgetSchedule")
+var inyYS = n("FleetAmountCapabilities")
+var iTN3g = n("FleetAmountCapability")
+var iofW6 = n("FleetAttributeCapabilities")
+var irM1Z = n("FleetAttributeCapability")
+var iAvWC = n("FleetCapabilities")
+var i57QR = n("FleetConfiguration")
+var igFJB = n("FleetId")
+var iMf0v = n("FleetIds")
+var ibr3G = n("FleetMember")
+var iZyEP = n("FleetMembers")
+var i2wwq = n("FleetSoftwareAddOn")
+var iVGkd = n("FleetSoftwareAddOnName")
+var ipO4t = n("FleetSoftwareAddOns")
+var igg4d = n("FleetStatus")
+var ioAm2 = n("FleetSummaries")
+var izCOD = n("FleetSummary")
+var iG7VC = n("FloatString")
+var idBhK = n("FloatStringList")
+var ipZHM = n("GetJobEntityError")
+var i2ICY = n("HostConfiguration")
+var iLuW7 = n("HostConfigurationScript")
+var i1aPy = n("HostConfigurationScriptTimeoutSeconds")
+var i9OG1 = n("HostName")
+var ihGJB = n("HostPropertiesRequest")
+var iUWee = n("HostPropertiesResponse")
+var iXW48 = n("IamRoleArn")
+var iKj5w = n("IdentityCenterApplicationArn")
+var iv5Zx = n("IdentityCenterInstanceArn")
+var iGUj5 = n("IdentityCenterPrincipalId")
+var ikdoH = n("IdentityStoreId")
+var inZp0 = n("InstanceType")
+var iCUYX = n("InstanceTypes")
+var iaffA = n("Integer")
+var iZcOk = n("InternalServerErrorException")
+var iGS9B = n("IntString")
+var ihxh7 = n("IntStringList")
+var iGJAC = n("IntStringListList")
+var ieBQb = n("IpAddresses")
+var iSaqc = n("IpV4Address")
+var isHPO = n("IpV4Addresses")
+var i9sxI = n("IpV6Address")
+var ib3uK = n("IpV6Addresses")
+var i6Dlt = n("JobAttachmentDetailsEntity")
+var iIqE5 = n("JobAttachmentDetailsError")
+var iROGr = n("JobAttachmentDetailsIdentifiers")
+var iPVkv = n("JobAttachmentSettings")
+var iNWtx = n("JobAttachmentsFileSystem")
+var i9KFk = n("JobDescription")
+var iDVXE = n("JobDescriptionOverride")
+var it1Ng = n("JobDetailsEntity")
+var iCzBz = n("JobDetailsError")
+var iXJrz = n("JobDetailsIdentifiers")
+var iEwxu = n("JobDetailsJobAttachmentSettings")
+var iCSz7 = n("JobEntity")
+var iCsk3 = n("JobEntityErrorCode")
+var i9YsG = n("JobEntityIdentifiers")
+var i8Nt9 = n("JobEntityIdentifiersUnion")
+var i00Ac = n("JobId")
+var i22zS = n("JobLifecycleStatus")
+var iWlZm = n("JobMember")
+var iqYB8 = n("JobMembers")
+var iz9PM = n("JobName")
+var iLYtd = n("JobParameter")
+var isRHP = n("JobParameterDefinition")
+var iVmME = n("JobParameterDefinitions")
+var i6f0c = n("JobParameters")
+var id0Sv = n("JobPriority")
+var iGLSS = n("JobRunAsUser")
+var iYtnl = n("JobSearchSummaries")
+var iwfFg = n("JobSearchSummary")
+var i9LIc = n("JobSummaries")
+var id2x4 = n("JobSummary")
+var iRpIK = n("JobTargetTaskRunStatus")
+var inzF7 = n("JobTemplate")
+var iq3hp = n("JobTemplateType")
+var iNyb9 = n("KmsKeyArn")
+var iouNV = n("LicenseEndpointId")
+var i08bo = n("LicenseEndpointStatus")
+var iXhmO = n("LicenseEndpointSummaries")
+var il1Rq = n("LicenseEndpointSummary")
+var idlgf = n("LicenseProduct")
+var iaYcd = n("LimitId")
+var izgrM = n("LimitSummaries")
+var iTQSV = n("LimitSummary")
+var iQmbz = n("ListAttributeCapabilityValue")
+var iKgG6 = n("ListSessionsForWorkerSummaries")
+var iNHzv = n("LogConfiguration")
+var izVsI = n("LogDriver")
+var i7ood = n("LogError")
+var ietqn = n("LogicalOperator")
+var iSJAJ = n("LogOptions")
+var it4xY = n("LogParameters")
+var iSu17 = n("ManifestProperties")
+var iI3cd = n("ManifestPropertiesList")
+var i5vW6 = n("MaxCount")
+var iczTx = n("MaxFailedTasksCount")
+var iXYwW = n("MaxResults")
+var i7qJT = n("MaxRetriesPerTask")
+var iPBig = n("MaxWorkerCount")
+var iJeCS = n("MembershipLevel")
+var ihhuZ = n("MembershipResourceType")
+var iyiUQ = n("MembershipResourceTypes")
+var iBQgh = n("MembershipSummaries")
+var iceI7 = n("MembershipSummary")
+var igeDf = n("MemoryAmountMiB")
+var iI0tk = n("MemoryMiBRange")
+var ifWs6 = n("MeteredProductId")
+var iVtKD = n("MeteredProductSummary")
+var i0xRe = n("MeteredProductSummaryList")
+var im5hA = n("MinOneMaxInteger")
+var ip0X7 = n("MinOneMaxTenThousand")
+var icZLm = n("MinZeroMaxInteger")
+var iRfOj = n("MonitorId")
+var iQb6q = n("MonitorSummaries")
+var ilp2h = n("MonitorSummary")
+var izXMM = n("MountPath")
+var iesoT = n("MultiRegionConfiguration")
+var iGc0g = n("MultiRegionJobAttachmentSettings")
+var idMEm = n("NestedIntStringList")
+var ihezb = n("NextItemOffset")
+var iEW8R = n("NextToken")
+var ictpC = n("OpenjdExtensionName")
+var ioAUS = n("OpenjdExtensionNameList")
+var ijs1S = n("OutputRelativeDirectoriesList")
+var i0kAs = n("ParameterFilterExpression")
+var i6zpS = n("ParameterSortExpression")
+var iki2i = n("ParameterSpace")
+var iTPQa = n("ParameterString")
+var iSuPR = n("ParameterStringList")
+var iKiVK = n("ParameterValue")
+var iBqn7 = n("PathFormat")
+var i8zsT = n("PathMappingRule")
+var iAqyX = n("PathMappingRules")
+var iZGAL = n("PathString")
+var i5OoC = n("PathStringList")
+var ivXqY = n("Period")
+var i3Jt1 = n("PersistentVolumeConfiguration")
+var iOusb = n("PersistentVolumeIops")
+var ipved = n("PersistentVolumeSizeGiB")
+var iuaYw = n("PersistentVolumeThroughputMiB")
+var ipGfS = n("PersistentVolumeTtlHours")
+var i6r39 = n("PortNumber")
+var i4ZJ0 = n("PosixUser")
+var i4Jsi = n("Priority")
+var im1DI = n("PriorityBalancedSchedulingConfiguration")
+var iVDFl = n("PriorityFifoSchedulingConfiguration")
+var i4qlu = n("ProcessExitCode")
+var iDRQU = n("QueueBlockedReason")
+var iWxOW = n("QueueEnvironmentId")
+var ixoy7 = n("QueueEnvironmentSummaries")
+var iCluf = n("QueueEnvironmentSummary")
+var i2yDg = n("QueueFleetAssociationStatus")
+var iZrPY = n("QueueFleetAssociationSummaries")
+var iQxgX = n("QueueFleetAssociationSummary")
+var i5V0Q = n("QueueId")
+var iGi4o = n("QueueIds")
+var iRZBV = n("QueueLimitAssociationStatus")
+var idtWC = n("QueueLimitAssociationSummaries")
+var i5po0 = n("QueueLimitAssociationSummary")
+var iTXBU = n("QueueMember")
+var ijDDQ = n("QueueMemberList")
+var iTJT5 = n("QueueStatus")
+var im6ej = n("QueueSummaries")
+var iYm8Q = n("QueueSummary")
+var i55aD = n("RangeConstraint")
+var iurls = n("RangeExprString")
+var isvEb = n("Region")
+var iGqHZ = n("RegionalJobAttachmentSetting")
+var itQzp = n("RegionalJobAttachmentSettings")
+var iThEc = n("RegionConfiguration")
+var ijFLu = n("RegionSelectionConfiguration")
+var iiixq = n("RequiredFileSystemLocationNames")
+var iSKtp = n("ResourceName")
+var ivunP = n("ResourceNotFoundException")
+var iFq6O = n("ResponseBudgetAction")
+var ifxd6 = n("ResponseBudgetActionList")
+var iF36f = n("RunAs")
+var ioY9E = n("S3BucketName")
+var iy6pM = n("S3Key")
+var iKK2D = n("S3Location")
+var iHwmy = n("S3Prefix")
+var iwWHS = n("SchedulingConfiguration")
+var iH8jX = n("SchedulingErrorWeight")
+var i4az8 = n("SchedulingMaxPriorityOverride")
+var iYWvT = n("SchedulingMaxPriorityOverrideAlwaysScheduleFirst")
+var iJzrq = n("SchedulingMinPriorityOverride")
+var iUdEO = n("SchedulingMinPriorityOverrideAlwaysScheduleLast")
+var iMYya = n("SchedulingPriorityWeight")
+var iQhRS = n("SchedulingRenderingTaskBuffer")
+var iBMDC = n("SchedulingRenderingTaskWeight")
+var iRXmm = n("SchedulingSubmissionTimeWeight")
+var iuWLO = n("SearchFilterExpression")
+var iF7Gk = n("SearchFilterExpressions")
+var iiGzG = n("SearchGroupedFilterExpressions")
+var iqdJp = n("SearchSortExpression")
+var iT5fb = n("SearchSortExpressions")
+var i9ibx = n("SearchTerm")
+var i0Rhf = n("SearchTermFilterExpression")
+var iVMUc = n("SearchTermMatchingType")
+var iqZua = n("SecretAccessKey")
+var iGTa8 = n("SecurityGroupId")
+var iUtfC = n("SecurityGroupIdList")
+var iQ9wZ = n("SerializedSymbolTable")
+var iyMnj = n("ServiceManagedEc2AutoScalingConfiguration")
+var irolD = n("ServiceManagedEc2FleetConfiguration")
+var iSRXj = n("ServiceManagedEc2InstanceCapabilities")
+var ig3sM = n("ServiceManagedEc2InstanceMarketOptions")
+var iQDpR = n("ServiceManagedEc2WorkerIdleDurationSeconds")
+var iPq9L = n("ServiceManagedFleetOperatingSystemFamily")
+var i0a0b = n("ServiceQuotaExceededException")
+var iVm8P = n("ServiceQuotaExceededExceptionReason")
+var ibYcb = n("SessionActionDefinition")
+var ibpDi = n("SessionActionDefinitionSummary")
+var iceqJ = n("SessionActionId")
+var ilvHy = n("SessionActionIdList")
+var iPzsk = n("SessionActionProgressMessage")
+var iKkQi = n("SessionActionProgressPercent")
+var ikbrp = n("SessionActionStatus")
+var iW70l = n("SessionActionSummaries")
+var isq55 = n("SessionActionSummary")
+var im8VT = n("SessionId")
+var izSja = n("SessionLifecycleStatus")
+var iLQfC = n("SessionLifecycleTargetStatus")
+var iWbe1 = n("SessionMetadata")
+var iRYS5 = n("SessionMetadataKey")
+var iSC9s = n("SessionMetadataValue")
+var iWkmb = n("SessionsStatisticsAggregationStatus")
+var iDkwh = n("SessionsStatisticsResources")
+var i1lrN = n("SessionSummaries")
+var iusPe = n("SessionSummary")
+var i0Oh5 = n("SessionToken")
+var iqFnB = n("SettingKey")
+var iWNFl = n("SettingsMap")
+var ig8aj = n("SettingValue")
+var iUAS0 = n("SortOrder")
+var i3YzQ = n("StartedAt")
+var ie46c = n("StartsAt")
+var i2fxg = n("Statistics")
+var i6B7k = n("StatisticsList")
+var iogjN = n("Stats")
+var ibS30 = n("StatusMessage")
+var iLxjY = n("StepAmountCapabilities")
+var iNKQY = n("StepAmountCapability")
+var iNbTw = n("StepAttributeCapabilities")
+var isZxu = n("StepAttributeCapability")
+var i3Lq0 = n("StepConsumer")
+var iUfnY = n("StepConsumers")
+var iyQOS = n("StepDependencies")
+var i8CH2 = n("StepDependency")
+var ictsE = n("StepDescription")
+var iFQDe = n("StepDetailsEntity")
+var iohsV = n("StepDetailsError")
+var i7Qeo = n("StepDetailsIdentifiers")
+var ipujO = n("StepId")
+var i450F = n("StepLifecycleStatus")
+var i2D9i = n("StepName")
+var iV5fT = n("StepParameter")
+var iHTw6 = n("StepParameterChunks")
+var i4boC = n("StepParameterList")
+var iixdG = n("StepParameterName")
+var iXgyX = n("StepParameterType")
+var ifq7N = n("StepRequiredCapabilities")
+var ieZxT = n("StepSearchSummaries")
+var iS7bU = n("StepSearchSummary")
+var i61mU = n("StepSummaries")
+var iif6A = n("StepSummary")
+var ipzLx = n("StepTargetTaskRunStatus")
+var iWJmw = n("StorageProfileId")
+var iR4p6 = n("StorageProfileOperatingSystemFamily")
+var iu8u3 = n("StorageProfileSummaries")
+var iy90c = n("StorageProfileSummary")
+var iLdlk = n("String")
+var iCXiE = n("StringFilter")
+var imPyr = n("StringFilterExpression")
+var iEFgb = n("StringFilterList")
+var i8AwC = n("StringList")
+var iCrgf = n("StringListFilterExpression")
+var iJhRF = n("Subdomain")
+var ipeDF = n("SubnetId")
+var ibXvG = n("SubnetIdList")
+var iZTet = n("SyncInputJobAttachmentsSessionActionDefinition")
+var isBET = n("SyncInputJobAttachmentsSessionActionDefinitionSummary")
+var ireAX = n("TagPropagationMode")
+var ioKcR = n("Tags")
+var ihEKv = n("TargetRuntimeSeconds")
+var iGK7y = n("TaskFailureRetryCount")
+var iHgxQ = n("TaskId")
+var iDNpB = n("TaskParameters")
+var iUDpP = n("TaskParameterValue")
+var iMFI2 = n("TaskRetryCount")
+var iFBnQ = n("TaskRunManifestPropertiesListRequest")
+var iZpeu = n("TaskRunManifestPropertiesListResponse")
+var ijw0c = n("TaskRunManifestPropertiesRequest")
+var izt2L = n("TaskRunManifestPropertiesResponse")
+var iqOgM = n("TaskRunSessionActionDefinition")
+var izVDw = n("TaskRunSessionActionDefinitionSummary")
+var iSYpK = n("TaskRunStatus")
+var ir67l = n("TaskRunStatusCounts")
+var iqRMy = n("TaskSearchSummaries")
+var ia3O8 = n("TaskSearchSummary")
+var iiK0a = n("TaskSummaries")
+var iS2nv = n("TaskSummary")
+var izjtg = n("TaskTargetRunStatus")
+var iElsC = n("ThresholdPercentage")
+var iOkKV = n("ThrottlingException")
+var inIVj = n("Timestamp")
+var iYBYL = n("Timezone")
+var i73MA = n("TotalResults")
+var iN0WB = n("UpdatedAt")
+var ixlrl = n("UpdatedBy")
+var iQpyr = n("UpdatedSessionActionInfo")
+var iZgi9 = n("UpdatedSessionActions")
+var iUK3G = n("UpdatedWorkerStatus")
+var ikXiA = n("UpdateJobLifecycleStatus")
+var ieZ9v = n("UpdateQueueFleetAssociationStatus")
+var if6mg = n("UpdateQueueLimitAssociationStatus")
+var iBadm = n("UpdateWorkerScheduleInterval")
+var i0vDA = n("Url")
+var ivDJJ = n("UsageGroupBy")
+var istYb = n("UsageGroupByField")
+var isftC = n("UsageStatistic")
+var i6RFO = n("UsageStatistics")
+var iz04v = n("UsageTrackingResource")
+var iuhK1 = n("UsageType")
+var iS4SE = n("UserId")
+var i2f65 = n("UserJobsFirst")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iKUWJ = n("ValidationExceptionReason")
+var iUzMX = n("VCpuCountRange")
+var iGHAY = n("VolumeId")
+var ixb9F = n("VolumeState")
+var ioC5O = n("VolumeSummaries")
+var igOIg = n("VolumeSummary")
+var iMaPT = n("VpcConfiguration")
+var ibhaQ = n("VpcId")
+var iCFJU = n("VpcResourceConfigurationArn")
+var iQB8y = n("VpcResourceConfigurationArns")
+var i6QZL = n("WeightedBalancedSchedulingConfiguration")
+var iZElt = n("WindowsUser")
+var imdLZ = n("WorkerAmountCapability")
+var i3329 = n("WorkerAmountCapabilityList")
+var iyuAg = n("WorkerAttributeCapability")
+var ibSMf = n("WorkerAttributeCapabilityList")
+var iFpem = n("WorkerCapabilities")
+var it60x = n("WorkerId")
+var iWXO4 = n("WorkerSearchSummaries")
+var i3f3Q = n("WorkerSearchSummary")
+var iVrvj = n("WorkerSessionSummary")
+var i0rX5 = n("WorkerStatus")
+var iXhjT = n("WorkerSummaries")
+var iQv2G = n("WorkerSummary")
+var iutgt = n("AssociateMemberToFarmRequest")
+var ivABg = n("AssociateMemberToFarmResponse")
+var ismor = n("AssociateMemberToFleetRequest")
+var ieNMA = n("AssociateMemberToFleetResponse")
+var iOcoV = n("AssociateMemberToJobRequest")
+var iyPRU = n("AssociateMemberToJobResponse")
+var iOG9K = n("AssociateMemberToQueueRequest")
+var ix2HR = n("AssociateMemberToQueueResponse")
+var izn4a = n("AssumeFleetRoleForReadRequest")
+var ighxn = n("AssumeFleetRoleForReadResponse")
+var ilbCS = n("AssumeFleetRoleForWorkerRequest")
+var iqqzT = n("AssumeFleetRoleForWorkerResponse")
+var iLi4j = n("AssumeQueueRoleForReadRequest")
+var i2Hs3 = n("AssumeQueueRoleForReadResponse")
+var iIN3o = n("AssumeQueueRoleForUserRequest")
+var iquer = n("AssumeQueueRoleForUserResponse")
+var il4uQ = n("AssumeQueueRoleForWorkerRequest")
+var iBdgn = n("AssumeQueueRoleForWorkerResponse")
+var iL20z = n("BatchGetJobEntityRequest")
+var iUNSS = n("BatchGetJobEntityResponse")
+var iwdaz = n("BatchGetJobRequest")
+var inGlr = n("BatchGetJobResponse")
+var i8Ph6 = n("BatchGetSessionActionRequest")
+var ihGQi = n("BatchGetSessionActionResponse")
+var iLRbj = n("BatchGetSessionRequest")
+var iHZAg = n("BatchGetSessionResponse")
+var iiDMT = n("BatchGetStepRequest")
+var io8BE = n("BatchGetStepResponse")
+var i2SiK = n("BatchGetTaskRequest")
+var iYFUG = n("BatchGetTaskResponse")
+var ii91q = n("BatchGetWorkerRequest")
+var ifZhG = n("BatchGetWorkerResponse")
+var i6X8Q = n("BatchUpdateJobRequest")
+var i7sFt = n("BatchUpdateJobResponse")
+var iJZx3 = n("BatchUpdateTaskRequest")
+var iahd6 = n("BatchUpdateTaskResponse")
+var iWLmP = n("CopyJobTemplateRequest")
+var i2Fsx = n("CopyJobTemplateResponse")
+var iF9qV = n("CreateBudgetRequest")
+var iKcGB = n("CreateBudgetResponse")
+var iwLmu = n("CreateFarmRequest")
+var i6slK = n("CreateFarmResponse")
+var inmcW = n("CreateFleetRequest")
+var i0xMf = n("CreateFleetResponse")
+var ipVoL = n("CreateJobRequest")
+var iqkAw = n("CreateJobResponse")
+var iohcO = n("CreateLicenseEndpointRequest")
+var iMKNy = n("CreateLicenseEndpointResponse")
+var ifLJl = n("CreateLimitRequest")
+var iEbHE = n("CreateLimitResponse")
+var i7YA3 = n("CreateMonitorRequest")
+var iu7c7 = n("CreateMonitorResponse")
+var iuqlD = n("CreateQueueEnvironmentRequest")
+var ibcbK = n("CreateQueueEnvironmentResponse")
+var iDpkC = n("CreateQueueFleetAssociationRequest")
+var iv7fy = n("CreateQueueFleetAssociationResponse")
+var irLzo = n("CreateQueueRequest")
+var ikRVD = n("CreateQueueLimitAssociationRequest")
+var iCGKb = n("CreateQueueLimitAssociationResponse")
+var iTLLu = n("CreateQueueResponse")
+var iJ8O6 = n("CreateStorageProfileRequest")
+var iUhGS = n("CreateStorageProfileResponse")
+var iCbmM = n("CreateWorkerRequest")
+var iUL4h = n("CreateWorkerResponse")
+var irEtV = n("DeleteBudgetRequest")
+var iQfPV = n("DeleteBudgetResponse")
+var ikHbl = n("DeleteFarmRequest")
+var i1h7G = n("DeleteFarmResponse")
+var i7UIn = n("DeleteFleetRequest")
+var iCCln = n("DeleteFleetResponse")
+var iaPA3 = n("DeleteLicenseEndpointRequest")
+var ijFaf = n("DeleteLicenseEndpointResponse")
+var iCK2n = n("DeleteLimitRequest")
+var iKXuf = n("DeleteLimitResponse")
+var iDwYV = n("DeleteMeteredProductRequest")
+var iRWSv = n("DeleteMeteredProductResponse")
+var iieRq = n("DeleteMonitorRequest")
+var iLjeF = n("DeleteMonitorResponse")
+var iWKT5 = n("DeleteQueueEnvironmentRequest")
+var itEFm = n("DeleteQueueEnvironmentResponse")
+var idEV0 = n("DeleteQueueFleetAssociationRequest")
+var imPxt = n("DeleteQueueFleetAssociationResponse")
+var izn1T = n("DeleteQueueRequest")
+var iqTIa = n("DeleteQueueLimitAssociationRequest")
+var iNLC2 = n("DeleteQueueLimitAssociationResponse")
+var iHJ6F = n("DeleteQueueResponse")
+var iEfNm = n("DeleteStorageProfileRequest")
+var iZW26 = n("DeleteStorageProfileResponse")
+var i20Lf = n("DeleteVolumeRequest")
+var iXW1H = n("DeleteVolumeResponse")
+var iLasv = n("DeleteWorkerRequest")
+var i6Lw8 = n("DeleteWorkerResponse")
+var iANtX = n("DisassociateMemberFromFarmRequest")
+var i4Mnr = n("DisassociateMemberFromFarmResponse")
+var ifub2 = n("DisassociateMemberFromFleetRequest")
+var iDXt0 = n("DisassociateMemberFromFleetResponse")
+var iMelW = n("DisassociateMemberFromJobRequest")
+var ix6c0 = n("DisassociateMemberFromJobResponse")
+var iHeJh = n("DisassociateMemberFromQueueRequest")
+var iRYo3 = n("DisassociateMemberFromQueueResponse")
+var iLeL5 = n("GetBudgetRequest")
+var iioPy = n("GetBudgetResponse")
+var iN7Fx = n("GetFarmRequest")
+var i3mIv = n("GetFarmResponse")
+var iDkxA = n("GetFleetRequest")
+var itSQv = n("GetFleetResponse")
+var iHXw2 = n("GetJobRequest")
+var iLbPR = n("GetJobResponse")
+var ixfc3 = n("GetLicenseEndpointRequest")
+var iAwQe = n("GetLicenseEndpointResponse")
+var iTmGz = n("GetLimitRequest")
+var ikFMz = n("GetLimitResponse")
+var iBzXV = n("GetMonitorRequest")
+var ijsRE = n("GetMonitorResponse")
+var imwXD = n("GetMonitorSettingsRequest")
+var iA5q3 = n("GetMonitorSettingsResponse")
+var icf3r = n("GetQueueEnvironmentRequest")
+var iHea9 = n("GetQueueEnvironmentResponse")
+var iKsru = n("GetQueueFleetAssociationRequest")
+var iChcU = n("GetQueueFleetAssociationResponse")
+var iBhRl = n("GetQueueRequest")
+var ipohS = n("GetQueueLimitAssociationRequest")
+var iTvYD = n("GetQueueLimitAssociationResponse")
+var idBeb = n("GetQueueResponse")
+var ikJEI = n("GetSessionActionRequest")
+var irbfr = n("GetSessionActionResponse")
+var iNEXQ = n("GetSessionRequest")
+var i1wt8 = n("GetSessionResponse")
+var iLYIy = n("GetSessionsStatisticsAggregationRequest")
+var iYA2g = n("GetSessionsStatisticsAggregationResponse")
+var ia22H = n("GetStepRequest")
+var iqCFE = n("GetStepResponse")
+var izWkY = n("GetStorageProfileForQueueRequest")
+var iloHH = n("GetStorageProfileForQueueResponse")
+var ittm0 = n("GetStorageProfileRequest")
+var ifQZF = n("GetStorageProfileResponse")
+var iCAn9 = n("GetTaskRequest")
+var iJhLf = n("GetTaskResponse")
+var iN6wZ = n("GetVolumeRequest")
+var iotnW = n("GetVolumeResponse")
+var icAb9 = n("GetWorkerRequest")
+var iMbHL = n("GetWorkerResponse")
+var i3VzQ = n("ListAvailableMeteredProductsRequest")
+var imnKM = n("ListAvailableMeteredProductsResponse")
+var inTRA = n("ListBudgetsRequest")
+var iOAQW = n("ListBudgetsResponse")
+var ijHk0 = n("ListFarmMembersRequest")
+var iFM6e = n("ListFarmMembersResponse")
+var iFDTs = n("ListFarmsRequest")
+var ixst5 = n("ListFarmsResponse")
+var iVuEB = n("ListFleetMembersRequest")
+var iWDnB = n("ListFleetMembersResponse")
+var iFUyM = n("ListFleetsRequest")
+var ijOqK = n("ListFleetsResponse")
+var iaN5o = n("ListJobMembersRequest")
+var iUdQh = n("ListJobMembersResponse")
+var imdik = n("ListJobParameterDefinitionsRequest")
+var ihd9p = n("ListJobParameterDefinitionsResponse")
+var i0pNG = n("ListJobsRequest")
+var ivJOM = n("ListJobsResponse")
+var iOyTL = n("ListLicenseEndpointsRequest")
+var iHYeA = n("ListLicenseEndpointsResponse")
+var iykwR = n("ListLimitsRequest")
+var iIUn5 = n("ListLimitsResponse")
+var iV5R4 = n("ListMembershipsRequest")
+var iqmOd = n("ListMembershipsResponse")
+var iiWIZ = n("ListMeteredProductsRequest")
+var ijJdA = n("ListMeteredProductsResponse")
+var iCJ8D = n("ListMonitorsRequest")
+var imI9Q = n("ListMonitorsResponse")
+var if8Kj = n("ListQueueEnvironmentsRequest")
+var i0OxA = n("ListQueueEnvironmentsResponse")
+var iJeA1 = n("ListQueueFleetAssociationsRequest")
+var iYJq5 = n("ListQueueFleetAssociationsResponse")
+var iqvl8 = n("ListQueueLimitAssociationsRequest")
+var iPihi = n("ListQueueLimitAssociationsResponse")
+var ioDRt = n("ListQueueMembersRequest")
+var izLWC = n("ListQueueMembersResponse")
+var iibIV = n("ListQueuesRequest")
+var iVbTY = n("ListQueuesResponse")
+var iDOAW = n("ListSessionActionsRequest")
+var i1zKh = n("ListSessionActionsResponse")
+var iBCJ0 = n("ListSessionsForWorkerRequest")
+var ijroy = n("ListSessionsForWorkerResponse")
+var iKRoi = n("ListSessionsRequest")
+var iB541 = n("ListSessionsResponse")
+var ipKd7 = n("ListStepConsumersRequest")
+var iu0iW = n("ListStepConsumersResponse")
+var iMiAc = n("ListStepDependenciesRequest")
+var i3ypP = n("ListStepDependenciesResponse")
+var i8hxY = n("ListStepsRequest")
+var iHZco = n("ListStepsResponse")
+var iOMR3 = n("ListStorageProfilesForQueueRequest")
+var in4qg = n("ListStorageProfilesForQueueResponse")
+var iJl8U = n("ListStorageProfilesRequest")
+var iiV4r = n("ListStorageProfilesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iFuLv = n("ListTasksRequest")
+var i7vmG = n("ListTasksResponse")
+var ijo3D = n("ListVolumesRequest")
+var ibYOw = n("ListVolumesResponse")
+var ilazM = n("ListWorkersRequest")
+var iI1p9 = n("ListWorkersResponse")
+var i4TVC = n("PutMeteredProductRequest")
+var ihpT8 = n("PutMeteredProductResponse")
+var iLR5C = n("SearchJobsRequest")
+var isqcX = n("SearchJobsResponse")
+var iAQy1 = n("SearchStepsRequest")
+var iC2A3 = n("SearchStepsResponse")
+var iVRpc = n("SearchTasksRequest")
+var i04fi = n("SearchTasksResponse")
+var iIK7q = n("SearchWorkersRequest")
+var iJBx2 = n("SearchWorkersResponse")
+var iqVef = n("StartSessionsStatisticsAggregationRequest")
+var iuNzM = n("StartSessionsStatisticsAggregationResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var i925T = n("UpdateBudgetRequest")
+var isIZF = n("UpdateBudgetResponse")
+var ilEyT = n("UpdateFarmRequest")
+var if8Cg = n("UpdateFarmResponse")
+var iNpqK = n("UpdateFleetRequest")
+var i6EdC = n("UpdateFleetResponse")
+var iE6HE = n("UpdateJobRequest")
+var iVW8N = n("UpdateJobResponse")
+var iVvze = n("UpdateLimitRequest")
+var iDywT = n("UpdateLimitResponse")
+var iQSAr = n("UpdateMonitorRequest")
+var i4Oj3 = n("UpdateMonitorResponse")
+var i5A3O = n("UpdateMonitorSettingsRequest")
+var iM4jc = n("UpdateMonitorSettingsResponse")
+var iYjXn = n("UpdateQueueEnvironmentRequest")
+var iWSHX = n("UpdateQueueEnvironmentResponse")
+var iooFW = n("UpdateQueueFleetAssociationRequest")
+var iQABS = n("UpdateQueueFleetAssociationResponse")
+var ioAcZ = n("UpdateQueueRequest")
+var iIPGy = n("UpdateQueueLimitAssociationRequest")
+var ixQgK = n("UpdateQueueLimitAssociationResponse")
+var iszqL = n("UpdateQueueResponse")
+var iGs4g = n("UpdateSessionRequest")
+var iNCvd = n("UpdateSessionResponse")
+var i7hw7 = n("UpdateStepRequest")
+var icJul = n("UpdateStepResponse")
+var iu9FV = n("UpdateStorageProfileRequest")
+var ia4Qo = n("UpdateStorageProfileResponse")
+var iEntW = n("UpdateTaskRequest")
+var izNmF = n("UpdateTaskResponse")
+var iz7Ob = n("UpdateWorkerRequest")
+var iEvEh = n("UpdateWorkerResponse")
+var iuQcA = n("UpdateWorkerScheduleRequest")
+var ioWHJ = n("UpdateWorkerScheduleResponse")
+var pUnit = p("Unit")
+var pFloat = p("Float")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/2023-10-12/farms/{farmId}/members/{principalId}",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/members/{principalId}",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/members/{principalId}",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/members/{principalId}",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/read-roles",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}/fleet-roles",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/read-roles",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/user-roles",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}/queue-roles",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2023-10-12/batch-get-job",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}/batchGetJobEntity",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2023-10-12/batch-get-session",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2023-10-12/batch-get-session-action",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2023-10-12/batch-get-step",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2023-10-12/batch-get-task",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2023-10-12/batch-get-worker",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/2023-10-12/batch-update-job",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/2023-10-12/batch-update-task",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/template",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2023-10-12/farms/{farmId}/budgets",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2023-10-12/farms",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2023-10-12/farms/{farmId}/fleets",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs",
+	Code: 201}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2023-10-12/license-endpoints",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2023-10-12/farms/{farmId}/limits",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2023-10-12/monitors",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2023-10-12/farms/{farmId}/queues",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/environments",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/2023-10-12/farms/{farmId}/queue-fleet-associations",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/2023-10-12/farms/{farmId}/queue-limit-associations",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2023-10-12/farms/{farmId}/storage-profiles",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2023-10-12/farms/{farmId}/budgets/{budgetId}",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2023-10-12/farms/{farmId}",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2023-10-12/license-endpoints/{licenseEndpointId}",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2023-10-12/farms/{farmId}/limits/{limitId}",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2023-10-12/license-endpoints/{licenseEndpointId}/metered-products/{productId}",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2023-10-12/monitors/{monitorId}",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/environments/{queueEnvironmentId}",
+	Code: 200}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2023-10-12/farms/{farmId}/queue-fleet-associations/{queueId}/{fleetId}",
+	Code: 200}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2023-10-12/farms/{farmId}/queue-limit-associations/{queueId}/{limitId}",
+	Code: 200}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2023-10-12/farms/{farmId}/storage-profiles/{storageProfileId}",
+	Code: 200}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/volumes/{volumeId}",
+	Code: 200}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}",
+	Code: 200}}, DirectMask: 0x2}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2023-10-12/farms/{farmId}/members/{principalId}",
+	Code: 200}}, DirectMask: 0x2}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/members/{principalId}",
+	Code: 200}}, DirectMask: 0x2}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/members/{principalId}",
+	Code: 200}}, DirectMask: 0x2}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/members/{principalId}",
+	Code: 200}}, DirectMask: 0x2}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/budgets/{budgetId}",
+	Code: 200}}, DirectMask: 0x2}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}",
+	Code: 200}}, DirectMask: 0x2}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}",
+	Code: 200}}, DirectMask: 0x2}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}",
+	Code: 200}}, DirectMask: 0x2}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/license-endpoints/{licenseEndpointId}",
+	Code: 200}}, DirectMask: 0x2}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/limits/{limitId}",
+	Code: 200}}, DirectMask: 0x2}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/monitors/{monitorId}",
+	Code: 200}}, DirectMask: 0x2}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/monitors/{monitorId}/settings",
+	Code: 200}}, DirectMask: 0x2}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}",
+	Code: 200}}, DirectMask: 0x2}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/environments/{queueEnvironmentId}",
+	Code: 200}}, DirectMask: 0x2}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/queue-fleet-associations/{queueId}/{fleetId}",
+	Code: 200}}, DirectMask: 0x2}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/queue-limit-associations/{queueId}/{limitId}",
+	Code: 200}}, DirectMask: 0x2}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/sessions/{sessionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/session-actions/{sessionActionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/sessions-statistics-aggregation",
+	Code: 200}}, DirectMask: 0x2}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps/{stepId}",
+	Code: 200}}, DirectMask: 0x2}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/storage-profiles/{storageProfileId}",
+	Code: 200}}, DirectMask: 0x2}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/storage-profiles/{storageProfileId}",
+	Code: 200}}, DirectMask: 0x2}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps/{stepId}/tasks/{taskId}",
+	Code: 200}}, DirectMask: 0x2}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/volumes/{volumeId}",
+	Code: 200}}, DirectMask: 0x2}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}",
+	Code: 200}}, DirectMask: 0x2}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/metered-products",
+	Code: 200}}, DirectMask: 0x2}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/budgets",
+	Code: 200}}, DirectMask: 0x2}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/members",
+	Code: 200}}, DirectMask: 0x2}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms",
+	Code: 200}}, DirectMask: 0x2}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/members",
+	Code: 200}}, DirectMask: 0x2}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/fleets",
+	Code: 200}}, DirectMask: 0x2}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/members",
+	Code: 200}}, DirectMask: 0x2}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/parameter-definitions",
+	Code: 200}}, DirectMask: 0x2}
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/license-endpoints",
+	Code: 200}}, DirectMask: 0x2}
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/limits",
+	Code: 200}}, DirectMask: 0x2}
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/memberships",
+	Code: 200}}, DirectMask: 0x2}
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/license-endpoints/{licenseEndpointId}/metered-products",
+	Code: 200}}, DirectMask: 0x2}
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/monitors",
+	Code: 200}}, DirectMask: 0x2}
+var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/environments",
+	Code: 200}}, DirectMask: 0x2}
+var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/queue-fleet-associations",
+	Code: 200}}, DirectMask: 0x2}
+var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/queue-limit-associations",
+	Code: 200}}, DirectMask: 0x2}
+var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/members",
+	Code: 200}}, DirectMask: 0x2}
+var t90 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/queues",
+	Code: 200}}, DirectMask: 0x2}
+var t91 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/session-actions",
+	Code: 200}}, DirectMask: 0x2}
+var t92 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/sessions",
+	Code: 200}}, DirectMask: 0x2}
+var t93 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}/sessions",
+	Code: 200}}, DirectMask: 0x2}
+var t94 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps/{stepId}/consumers",
+	Code: 200}}, DirectMask: 0x2}
+var t95 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps/{stepId}/dependencies",
+	Code: 200}}, DirectMask: 0x2}
+var t96 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps",
+	Code: 200}}, DirectMask: 0x2}
+var t97 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/storage-profiles",
+	Code: 200}}, DirectMask: 0x2}
+var t98 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/storage-profiles",
+	Code: 200}}, DirectMask: 0x2}
+var t99 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t100 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps/{stepId}/tasks",
+	Code: 200}}, DirectMask: 0x2}
+var t101 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/volumes",
+	Code: 200}}, DirectMask: 0x2}
+var t102 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers",
+	Code: 200}}, DirectMask: 0x2}
+var t103 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/2023-10-12/license-endpoints/{licenseEndpointId}/metered-products/{productId}",
+	Code: 200}}, DirectMask: 0x2}
+var t104 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2023-10-12/farms/{farmId}/search/jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t105 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2023-10-12/farms/{farmId}/search/steps",
+	Code: 200}}, DirectMask: 0x2}
+var t106 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2023-10-12/farms/{farmId}/search/tasks",
+	Code: 200}}, DirectMask: 0x2}
+var t107 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2023-10-12/farms/{farmId}/search/workers",
+	Code: 200}}, DirectMask: 0x2}
+var t108 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2023-10-12/farms/{farmId}/sessions-statistics-aggregation",
+	Code: 200}}, DirectMask: 0x2}
+var t109 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2023-10-12/tags/{resourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t110 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/2023-10-12/tags/{resourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t111 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/2023-10-12/farms/{farmId}/budgets/{budgetId}",
+	Code: 200}}, DirectMask: 0x2}
+var t112 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/2023-10-12/farms/{farmId}",
+	Code: 200}}, DirectMask: 0x2}
+var t113 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}",
+	Code: 200}}, DirectMask: 0x2}
+var t114 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}",
+	Code: 200}}, DirectMask: 0x2}
+var t115 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/2023-10-12/farms/{farmId}/limits/{limitId}",
+	Code: 200}}, DirectMask: 0x2}
+var t116 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/2023-10-12/monitors/{monitorId}",
+	Code: 200}}, DirectMask: 0x2}
+var t117 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/2023-10-12/monitors/{monitorId}/settings",
+	Code: 200}}, DirectMask: 0x2}
+var t118 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}",
+	Code: 200}}, DirectMask: 0x2}
+var t119 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/environments/{queueEnvironmentId}",
+	Code: 200}}, DirectMask: 0x2}
+var t120 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/2023-10-12/farms/{farmId}/queue-fleet-associations/{queueId}/{fleetId}",
+	Code: 200}}, DirectMask: 0x2}
+var t121 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/2023-10-12/farms/{farmId}/queue-limit-associations/{queueId}/{limitId}",
+	Code: 200}}, DirectMask: 0x2}
+var t122 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/sessions/{sessionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t123 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps/{stepId}",
+	Code: 200}}, DirectMask: 0x2}
+var t124 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/2023-10-12/farms/{farmId}/storage-profiles/{storageProfileId}",
+	Code: 200}}, DirectMask: 0x2}
+var t125 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps/{stepId}/tasks/{taskId}",
+	Code: 200}}, DirectMask: 0x2}
+var t126 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}",
+	Code: 200}}, DirectMask: 0x2}
+var t127 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}/schedule",
+	Code: 200}}, DirectMask: 0x2}
+var t128 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t129 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t130 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t131 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t132 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t133 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t134 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t135 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t136 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t137 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t138 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t139 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t140 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t141 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "queueId"}}, DirectMask: 0x10}
+var t142 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amz-Client-Token"}}, DirectMask: 0x80}
+var t143 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t144 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t145 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "aggregationId"}}, DirectMask: 0x10}
+var t146 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
+var t147 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "principalId"}}, DirectMask: 0x10}
+var t148 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "displayName"}}, DirectMask: 0x10}
+var t149 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "identityStoreId"}}, DirectMask: 0x10}
+var t150 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "identityCenterRegion"}}, DirectMask: 0x10}
+var t151 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceTypes"}}, DirectMask: 0x10}
+var t152 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "fleetId"}}, DirectMask: 0x10}
+var t153 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "limitId"}}, DirectMask: 0x10}
+var t154 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sessionId"}}, DirectMask: 0x10}
+var t155 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "taskId"}}, DirectMask: 0x10}
+var t156 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var mznaD = l(&sZ1xm, &sRotn)
+var m44Y0 = l(&sdW3Q, &sJxi3)
+var m9zwT = l(&skK9I, &sg9tX, &skBQW, &sLo6j, &s6oYa, &sLq7t)
+var m4J0r = l(&s3Wxi, &sPbpb)
+var mXL1B = l(&sVMDZ)
+var mhL8c = l(&sKoNo, &sdpAs)
+var m88LD = l(&sWuMu)
+var mkJQx = l(&s9FLQ)
+var mrhKV = l(&seVOu, &sjR2x)
+var m9bhq = l(&s5o9m, &sQENq)
+var m8fg3 = l(&sz36d)
+var mdKZY = l(&sjPEv)
+var mvGd1 = l(&sZsO3)
+var m9VtI = l(&saSAZ)
+var mH0MA = l(&sSOgh)
+var mdgRq = l(&sVCwN, &sV9rh, &s8QDU, &sJpgr, &sBrvp)
+var mtF7B = l(&smEM3, &sMSwG)
+var mfeUv = l(&skBm9, &sDHFH, &sLsN5, &smWs3)
+var m5bjO = l(&sZqMZ)
+var mNJCm = l(&ssEXX, &sW8j2)
+var mNomr = l(&sAN2u)
+var mrZCP = l(&soNYY, &sVCh1, &sT6T9)
+var m8sfu = l(&s8OnD, &sTMJ0)
+var m5bNQ = l(&s6hbR)
+var mHo6E = l(&s5y4w, &smAVm)
+var mVJ9F = l(&sJAkA, &sY9GP, &sKphX)
+var mxzzn = l(&sFo5q, &sBawt, &s1r5W, &sstDp)
+var mXyPp = l(&sJYGm)
+var mk92T = l(&s6AnK)
+var mwfxv = l(&sogws, &s9BlA, &sFQ6T, &smJoy, &sppRe)
+var mfKgX = l(&s5k35, &sNxO7, &syxCx, &sEFFd, &sz0HZ)
+var mSl0B = l(&sS2iD)
+var mAa6j = l(&sA90s, &sJZfu, &serje)
+var muIkD = l(&sdbXR)
+var mJfBx = lh(&hJfBx, &sc1Cd, &s2r6q, &sbblX, &srfNU, &sfAIc, &s57Ia, &sBCzS, &sVuIp, &slYeP, &svqUc, &s6U9S, &sJq31, &szIn4, &s1qSd, &siHIH, &sgvef, &sF5Nu, &sfrIu, &sFe20, &s8a3a, &sLppr, &s8F3Z, &svOim, &sskzl, &sWEJO)
+var mEuqr = l(&sYdbM)
+var mq9zy = l(&sKXvk, &sgCSA, &sM3Y9, &s7nlo, &s8r2V, &svJmO)
+var mgOcq = l(&sUmVK, &slNCi, &sbJRE)
+var mcDR3 = l(&sRtv2)
+var md17n = l(&sNZ97, &sQbZ2, &sbuQQ, &shlGp)
+var mJoM4 = l(&sp3eL)
+var mMvbV = lh(&hMvbV, &sSBt9, &s47W5, &siIEZ, &sbSyG, &smI4j, &szh2L, &syibG, &suTPJ, &sOPlQ, &soo3a, &s7fZA, &sQcNl, &sZ9Qy, &spAUq, &sTema)
+var mQj8x = l(&sECyQ)
+var m447X = l(&srAct, &sAUwk, &s9IgA, &symU5, &sdwJx, &s21OT)
+var mnxIY = l(&suidl, &sa30F, &sLguW)
+var mp16o = l(&s1sG2)
+var mhibK = l(&syIDh, &sFMkp, &sKptH, &sC4jr)
+var muU8x = l(&shhu6)
+var mmmOy = lh(&hmmOy, &sDFDR, &sUIAk, &s5Vks, &s9Abe, &suDUb, &spCR9, &sZdkl, &sp7AD, &s4YDm, &sL13N, &svDJP, &s2UQW, &sgtyP, &s2hC1, &sPJrL)
+var myWZA = l(&souJl)
+var mfeA0 = l(&stBGh, &srnwq, &sPLmb, &sjEQE, &s8HwX, &s9AoS)
+var mecF8 = l(&sOqVu, &saldf, &saHsZ, &slH8U, &sGejO)
+var mLf8P = l(&sKKoO)
+var mrovx = l(&sod6Y, &sr2tM, &sdanZ, &sYznT)
+var mFSsP = l(&stW5l)
+var mBjpt = lh(&hBjpt, &sqggK, &sfEFY, &sumGA, &sS4QE, &sXnxy, &sOITZ, &sKZgl, &sEtvj, &s4Gx0, &sq1z3, &ssEJ5, &s021K, &s3FFe, &sOeXW, &s49Gs, &sitS2, &sE1wG, &sukmY, &sssPS, &sRgNI, &s7xZs)
+var mPHTT = l(&sWlJ6)
+var m1O8T = l(&sGfQu, &s9O8S, &sIEyG, &sXdxw, &s4UUT, &ss5ul, &sYC52)
+var md6LE = l(&sewYJ, &sky5E, &setOo, &smKyN, &s5gDX)
+var m0oEU = l(&sAPfu)
+var mzDgs = l(&stH7l, &sOJOk, &sZmSN, &sdabi, &sI0Jm)
+var mn2PN = l(&s6Hl7)
+var mySf7 = lh(&hySf7, &sui2i, &s03Y2, &smSzm, &ssmeC, &sfJ95, &sUviH, &s9RId, &sLwUL, &sUf40, &smr7G, &snBB6, &svXFR, &sMRWZ, &sGBGP, &sxagY, &su9o2)
+var mXv9b = l(&sTCup)
+var mZ5fP = l(&s3QcT, &s4l3a, &suCLG, &sslWq, &sKB8v)
+var m4Tac = l(&sGLZA, &s19cU, &sy3ex)
+var mkkbb = l(&sJSWV)
+var mJn7b = l(&sYd37, &sBrud, &svJcX)
+var mEcMZ = l(&sMRvu)
+var mj0D2 = lh(&hj0D2, &sJZJZ, &ssIjh, &s5LXe, &sbcpV, &s1iGk, &saIyL, &sUZMp, &sBu7N, &sEAqP, &sGF8O)
+var m7NBT = l(&sceNZ)
+var mcftf = l(&s7njc, &sCANz, &shQYJ, &sLUp0, &swXkT)
+var m42lk = l(&s86nA, &sB6vR, &su6So, &s80yA, &sgGnf, &syKfO)
+var mcTjc = l(&sX5bM)
+var mKvSH = lh(&hKvSH, &s1GrB, &sJ5nr, &snyEY, &sdE4E, &sBJp3, &s13Lv, &spywO, &sCWPT, &sM8Mu, &sEAwn, &sxsYD)
+var mywsm = l(&sj6eX)
+var mznvP = l(&sjfoq, &sd6DR, &sMVU1, &s5rwV, &saMZF, &sZ8s2, &sQl8x)
+var myGz8 = l(&s0kyj, &shaJd, &sT6T3, &spIFT, &sQP4a, &sdSZf)
+var mViSy = l(&sWvKS)
+var mbcEj = l(&s25Xv, &sMk46, &sDRme, &srelH, &sZub9, &sSPRJ)
+var mbi5f = l(&sBhFP)
+var mXDrg = l(&s0XdM)
+var mw4ch = l(&sgJ1Q)
+var mlWiW = l(&sT2vk)
+var mDIx7 = l(&sc6QV, &ssVRR, &sA1Q2)
+var mWd3B = l(&stuTn, &sBYlv)
+var mlYfK = l(&sRpV1, &sTQV4)
+var mrMiy = l(&snn6b)
+var mF7Fg = l(&s3J1n, &saz7Q)
+var mNNk0 = l(&s1qMz)
+var mHLxl = lh(&hHLxl, &smyok, &sf36O, &s3c4k, &sXWat, &s0MYj, &stRKL, &sLJVo, &smZ04, &sMUrH, &sMjcI, &sMd5z)
+var mpHEJ = l(&sNQZb, &sndhb)
+var mbUk0 = l(&sAOPE, &sTenT, &sfIb4, &sWMIJ, &sSejP, &swygN, &sSHRt, &sFt8R)
+var mQAKF = l(&s6Quj, &s7YbT, &sQeVD, &sIwyR, &sVYgr)
+var mrXRE = l(&sXdI4, &sjEja, &suFRI, &srLQn, &sUT6L)
+var me7bz = l(&sbHHL, &sJV2X, &sCgni, &sZYm3, &sUWWB)
+var mKMiw = l(&sUr9Y)
+var m8Jee = l(&s1bTI, &s49ZC)
+var mXn0g = l(&sH7Ry, &s04nA)
+var mKWe5 = l(&scAsf, &swxO7, &sAVtN)
+var mEggn = l(&sesJK, &s1wKG, &s3vow, &sIgyp, &srcTq)
+var mYa5k = l(&sxhPa, &sqsWB, &s1exF)
+var mHFBn = lh(&hHFBn, &sVhnn, &svTWP, &sbqAL, &sPbsS, &sw50r, &sz4sk, &smYyK, &swtgS, &s6wOL)
+var mF2qt = l(&siRHj)
+var mAQhb = l(&ss9Oy)
+var meHv2 = l(&s6iJD, &sNAt1, &slOA1)
+var mUlHL = l(&sSyhD, &spUSj)
+var m9Cbf = l(&sMl24, &sAO8h, &sCuJc)
+var mlml7 = l(&sneER)
+var mcuj2 = l(&sqj2X, &sy1YL)
+var mnZTg = l(&sl5Io, &sSunL, &sXW1Z, &sH8LN)
+var mifvv = l(&s5jKL)
+var m6GoA = l(&s4Gah)
+var mKYTc = l(&siJvd, &sGTFU, &soRTt)
+var mt49e = l(&ssYfV, &sBdEj, &sCQpb)
+var mGueP = l(&skFaS, &sqZ1p, &sPYgZ, &s5Mb9, &s9VKd, &sAkfj)
+var m4YAV = l(&s110g, &sDr97, &sB3wk, &swYEH)
+var m6Hrb = l(&sIj55, &sb353)
+var mLDHt = l(&sEHqI)
+var mPRzC = l(&sdmD9)
+var maRiE = l(&spH8R)
+var mgIEE = l(&slkDn)
+var m2EzK = l(&skQR8, &sL7dT)
+var m7PY4 = l(&sl1tr, &sRFO0)
+var mHseS = l(&sOLtt, &soVPZ, &soSph, &sY7Eb, &szUo6)
+var mGD5D = l(&s8PDE)
+var myXQy = l(&s49mn)
+var m33B0 = l(&sGuYJ, &smWIG, &ss4Ej, &s3ZwX, &sYotZ, &srpQy, &sD5la)
+var mpFTJ = l(&sNyzN, &s62Zo)
+var mOhOB = l(&spVBY, &sWc5n, &sTrsJ)
+var m62fQ = l(&smMyi)
+var m08Ip = l(&ss4dV, &sM0j6)
+var mdw0u = l(&sTZEa, &sfKXw)
+var mnyYS = l(&sAgRe)
+var mTN3g = l(&sWmzV, &s74cd, &s5gPe)
+var mofW6 = l(&sBPWI)
+var mrM1Z = l(&sMZZK, &se0Uc)
+var mAvWC = l(&sl1Ti, &sWBHP)
+var m57QR = l(&sTjcq, &sMKhO)
+var mMf0v = l(&sMFKD)
+var mbr3G = l(&sX3te, &s4d21, &sUTsy, &sDEso, &sgZzD, &skReU)
+var mZyEP = l(&sRzyL)
+var m2wwq = l(&s3tOi)
+var mVGkd = l(&suxPK)
+var mpO4t = l(&s9HYW)
+var mgg4d = l(&sL2m6, &seW1I, &sdflv, &ssuhj, &sKNKo, &s3Ern)
+var moAm2 = l(&saGYP)
+var mzCOD = lh(&hzCOD, &sbLhC, &sf2xr, &so5oi, &sNDzK, &s52NS, &s6bba, &sLHsO, &sp9aX, &sgVIF, &sUoou, &su4a4, &sESnm, &sjfYb, &s4fHi, &scB88)
+var mdBhK = l(&sZOsj)
+var mpZHM = l(&sIeQH, &s2ubc, &sOIaO, &slYh8)
+var m2ICY = l(&sD4X4, &sUDOw)
+var mhGJB = l(&sHRe8, &s2BJo)
+var mUWee = l(&swz2n, &sxjNy, &s6WoI, &swoBA, &skZQZ)
+var mCUYX = l(&slpfO)
+var mZcOk = l(&sDiXP, &sFtb8)
+var mhxh7 = l(&ssqSF)
+var mGJAC = l(&sJHFp)
+var meBQb = l(&sdssw, &s8b1X)
+var msHPO = l(&so4a3)
+var mb3uK = l(&sXkaX)
+var m6Dlt = l(&sf53R, &sig7x)
+var mIqE5 = l(&suT6h, &sR57O, &sFbON)
+var mROGr = l(&sr5GT)
+var mPVkv = l(&sTgAu, &sxVn9, &sq0OL)
+var mNWtx = l(&syhPX, &sfByK)
+var mt1Ng = lh(&ht1Ng, &sUbxh, &sY93D, &sngLJ, &sotQH, &syftM, &slvRZ, &sIV7c, &s1QhJ, &sXygd)
+var mCzBz = l(&ssQdt, &sgPau, &sEKh1)
+var mXJrz = l(&sqa0j)
+var mEwxu = l(&sd9AX, &siGeu)
+var mCSz7 = l(&soLrx, &sI2Mf, &svIJy, &suCPy)
+var mCsk3 = l(&sIyIq, &sxo10, &seEK5, &sXWuG, &sGpwZ, &sk6DG)
+var m9YsG = l(&siVCu)
+var m8Nt9 = l(&smnVe, &s0Cvy, &s7CSa, &soA0N)
+var m22zS = lh(&h22zS, &s2Jcn, &s2giG, &sCY0o, &s2PcG, &sCuzT, &sKQHc, &sCFri, &sT90U, &sDqyv)
+var mWlZm = l(&s05U3, &sWS57, &sRVNO, &swCYY, &stn58, &sKCOT, &sHlqd)
+var mqYB8 = l(&sT8yQ)
+var mLYtd = lh(&hLYtd, &sfXGz, &shcd2, &s4bN6, &stRzi, &sw0Qi, &seOUB, &sQfwW, &suxyt, &si4Yb, &sP3km, &sj82O, &sBh5F)
+var mVmME = l(&sxnG8)
+var m6f0c = l(&s4uZO, &s7CzD)
+var mGLSS = l(&s62tQ, &sTAsl, &sN0dT)
+var mYtnl = l(&s4oXm)
+var mwfFg = lh(&hwfFg, &sY8h0, &sWiEM, &sTX28, &ssQla, &soCFV, &sQFT5, &svfI6, &sDZo9, &seTOx, &sTU7F, &sxby8, &sI7Ia, &sODJh, &sFYHF, &srqS0, &s99pY, &sqz6U, &sgbA6, &sIwOR, &sDzpI, &sgPpg)
+var m9LIc = l(&sXp1I)
+var md2x4 = lh(&hd2x4, &s6Ev1, &szvji, &sEUOr, &sYxxb, &s9wQA, &sQ4dQ, &snF6h, &shbxm, &s0LyS, &sxwx0, &s00vl, &sp1Jw, &s4PPb, &sBQUu, &ss4ZT, &sC3eF, &spAv7, &sIFad, &sT4Fj)
+var mRpIK = l(&sFz1P, &sNIUo, &sHwh7, &skAMd, &sefjn, &suiM3)
+var mq3hp = l(&sPOqY, &setT7)
+var m08bo = l(&smfqv, &s5dfF, &s1GwX, &s28yi)
+var mXhmO = l(&sEVDR)
+var ml1Rq = l(&s1KUm, &s8Xty, &sKUdQ, &sg3bo)
+var mzgrM = l(&sipLP)
+var mTQSV = lh(&hTQSV, &sCBkR, &s2ZDj, &sKSwg, &sTcug, &sbiPx, &spZUA, &sJUKI, &sQRB8, &sFPo9, &s9Gun)
+var mQmbz = l(&sVDCg)
+var mKgG6 = l(&s7ES0)
+var mNHzv = l(&svT1w, &sQUIO, &swxEF, &sdsBR)
+var metqn = l(&spkYH, &shJ1B)
+var mSJAJ = l(&scgvy, &s19Ht)
+var mt4xY = l(&sKoUD, &s5KwZ)
+var mSu17 = l(&sBRSQ, &sdmXL, &sZYmy, &sZB0B, &sibs9, &sP5Q9)
+var mI3cd = l(&s4BR6)
+var mJeCS = l(&sQCbz, &sUaMG, &sUj6m, &seFik)
+var mhhuZ = l(&smV0e, &s5QUq, &s4sux, &si7XV)
+var myiUQ = l(&serku)
+var mBQgh = l(&sr7Zr)
+var mceI7 = l(&sxnXS, &sLfiw, &s7mhq, &sDCdS)
+var mI0tk = l(&sVTgs, &sZLO7)
+var mVtKD = l(&sjF1o, &sbU0h, &sTGmg, &s2aft)
+var m0xRe = l(&saefr)
+var mQb6q = l(&s6ewh)
+var mlp2h = lh(&hlp2h, &shoYZ, &sqXxu, &s3zTX, &sLeFF, &svwz2, &s5ETb, &sJSMn, &sYbpG, &sVjiN, &s9U53, &s0qzl, &sg7uF)
+var mesoT = l(&sEode)
+var mGc0g = l(&sMjhJ)
+var mdMEm = l(&sCaiU)
+var moAUS = l(&skAmP)
+var mjs1S = l(&s5nAE)
+var m0kAs = l(&sdV4U, &sCN2E, &sdW20)
+var m6zpS = l(&s5eii, &sM6A2)
+var mki2i = l(&sEHo7, &sK6qy)
+var mSuPR = l(&sRoSt)
+var mBqn7 = l(&sDeS3, &slSYk)
+var m8zsT = l(&saOsy, &sVh9c, &s9itA)
+var mAqyX = l(&sA6KQ)
+var m5OoC = l(&svVTS)
+var mvXqY = l(&s2E4E, &sQFJM, &sJZPO, &sEMsY)
+var m3Jt1 = l(&sZo2v, &sNuWn, &spoi1, &s2U8N, &sslMV)
+var m4ZJ0 = l(&sdTT0, &sHlHC)
+var mm1DI = l(&shfgs)
+var mDRQU = l(&spzRh, &sA5zV)
+var mxoy7 = l(&sNQd6)
+var mCluf = l(&sbVd4, &sQ9XU, &sBuJp)
+var m2yDg = l(&sRTMn, &sfBt4, &szdmE, &segDM)
+var mZrPY = l(&s6xYH)
+var mQxgX = l(&sDzaS, &seQNf, &sTU3X, &sHirQ, &sPMjI, &sHLOS, &sV3pr)
+var mGi4o = l(&sNXLO)
+var mRZBV = l(&sgqsY, &sOY03, &sIoFj, &sPZLI)
+var mdtWC = l(&sDNx8)
+var m5po0 = l(&ssCCG, &s0i5d, &sS6FQ, &scFcd, &sAu0R, &sulGU, &sdjUT)
+var mTXBU = l(&sHGtL, &s9Vtl, &s2RyQ, &slVKw, &sL4RB, &sDlT5)
+var mjDDQ = l(&sgxwI)
+var mTJT5 = l(&sGpun, &sOA0T, &s3q0P)
+var mm6ej = l(&sB9oi)
+var mYm8Q = lh(&hYm8Q, &sONOF, &smIAX, &sCxgx, &sTSt3, &sy1Qz, &spI5L, &sUIYB, &sXbN5, &sBlrK, &sK0Cf)
+var m55aD = l(&svF2C, &sSp1S)
+var mGqHZ = l(&sgKSa, &sj5Lq, &syD3m)
+var mtQzp = l(&sPKCH)
+var mThEc = l(&sEquB)
+var mjFLu = l(&sao08)
+var miixq = l(&sdqjK)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y, &sWW82)
+var mFq6O = l(&sJQjI, &s0qDB, &sEXov)
+var mfxd6 = l(&sPbe1)
+var mF36f = l(&sOtmv, &sR6hf)
+var mKK2D = l(&sl9Vm, &sjvSC)
+var mwWHS = l(&szWLz, &sCla4, &s2wUx)
+var m4az8 = l(&sviVd)
+var mJzrq = l(&sns62)
+var muWLO = l(&sMRyc, &sejQO, &s2OVE, &srkeX, &s2FE0, &sTrgo)
+var mF7Gk = l(&s9Wtp)
+var miGzG = l(&silH5, &s2xwF)
+var mqdJp = l(&swbfM, &s3F9Z, &sXhXL)
+var mT5fb = l(&slDwj)
+var m0Rhf = l(&swqjS, &sTVo5)
+var mVMUc = l(&snor9, &sKnKj)
+var mUtfC = l(&sLJFp)
+var myMnj = l(&sVdz7, &sBFxL, &syGdT)
+var mrolD = l(&sRbqA, &s2ZW0, &stWpO, &sExDI, &sWl9l, &sAnDd, &sL7cL)
+var mSRXj = lh(&hSRXj, &sNo6B, &sje7J, &s2n16, &sb7QZ, &skslZ, &sKwUV, &sb8r3, &seHlC, &sl3Pc, &sxs6Z, &spkZw)
+var mg3sM = l(&sxNi7)
+var mPq9L = l(&sKG9o, &sim63)
+var m0a0b = l(&sqpX5, &sRVDZ, &ss6ug, &scihz, &sIfFT, &se4zS, &sYgP8)
+var mVm8P = l(&s8fpb, &sVfvX, &sdScx)
+var mbYcb = l(&sZDMR, &s5YWh, &s3KGJ, &sDtjC)
+var mbpDi = l(&s7o2C, &sXys7, &sEndr, &sfILJ)
+var mlvHy = l(&s0HRW)
+var mkbrp = lh(&hkbrp, &s7lFv, &shleX, &s2Ia7, &stsEt, &s2hOT, &sYC9O, &s2Wjs, &s2RP3, &sbmS2, &sjtdS, &sBQ3X)
+var mW70l = l(&sHFin)
+var msq55 = l(&sxxKy, &slbku, &sgJJu, &sgU1x, &sdTJ6, &swQHy, &sJXuE, &sNsIF)
+var mzSja = l(&se2De, &sM1eC, &ssnKn, &sFvAk, &sfdBZ)
+var mLQfC = l(&sBtTV)
+var mWbe1 = l(&sxnWu, &sndIq)
+var mWkmb = l(&syYKG, &sL995, &srp0O, &scyQe)
+var mDkwh = l(&sgWE3, &s7VuU)
+var m1lrN = l(&sgUqk)
+var musPe = lh(&husPe, &sy2mY, &scOdk, &sdmXF, &s5PZ8, &ss6kx, &sJgjl, &sF3k7, &s1Zqf, &s04lG)
+var mWNFl = l(&sLmP8, &swZJE)
+var mUAS0 = l(&s3j2g, &sDAXC)
+var m2fxg = lh(&h2fxg, &s4xT8, &sK0MK, &sz3La, &s4fMN, &s15xz, &sOzKP, &sMNgx, &s86ua, &sfOkE, &sPb3y, &sxlUP, &sKWz4, &shbie, &sBBHR)
+var m6B7k = l(&sdoqH)
+var mogjN = l(&suiKn, &sv0He, &sXYwP, &sS8wn)
+var mLxjY = l(&swMS3)
+var mNKQY = l(&sfsFF, &sPBkg, &sycob, &sfGuR)
+var mNbTw = l(&sijR1)
+var msZxu = l(&scDyr, &srJS8, &sbVSI)
+var m3Lq0 = l(&sjNZq, &sxyLs)
+var mUfnY = l(&sulPr)
+var myQOS = l(&s7qlf)
+var m8CH2 = l(&s4Tou, &slmb7)
+var mFQDe = l(&sYdmo, &susEW, &s0zN5, &sAdN1, &snxEF, &sDSRE, &sBS4d)
+var mohsV = l(&sTvbO, &srvj2, &sA98m, &s0na1)
+var m7Qeo = l(&sRmKS, &shsML)
+var m450F = l(&sI5Wg, &seQ3L, &sF5pP, &soa9B)
+var mV5fT = l(&sa8lS, &snUcN, &s6zZQ)
+var mHTw6 = l(&ssP2Z, &saFaR, &s2KTr)
+var m4boC = l(&soSAS)
+var mXgyX = l(&spnah, &sctDC, &sVuNc, &sfbfi, &swn5V)
+var mfq7N = l(&sWjEM, &s7yCW)
+var meZxT = l(&sSuKx)
+var mS7bU = lh(&hS7bU, &sT9HB, &szisj, &suhLy, &sF3uF, &ssSUC, &suilV, &sIYOG, &subFk, &s7FDt, &stjjw, &s2Lke, &sZrVN, &sh3Hv, &shufK, &sZ3Bl, &sW4c0, &s5slI)
+var m61mU = l(&s7fUF)
+var mif6A = lh(&hif6A, &s0eTO, &sF1ri, &stNvl, &s2iyX, &sGJyR, &sqOhI, &s4nYd, &siw86, &sSLMC, &sFgUH, &s0tKN, &sm8rO, &s6qFo, &shaT5, &sC46i)
+var mpzLx = l(&sjiRw, &spt36, &sw2E9, &stdQ6, &soECC, &se1Vj)
+var mR4p6 = l(&sgtrY, &s4eow, &sy6LV)
+var mu8u3 = l(&sxdeT)
+var my90c = l(&sD6Ug, &siGYt, &suLc4)
+var mmPyr = l(&sa44N, &swxfo, &scBJU)
+var mEFgb = l(&sDsUw)
+var m8AwC = l(&sC1Gl)
+var mCrgf = l(&sevrV, &sI5xf, &sKJk9)
+var mbXvG = l(&sxg2m)
+var mZTet = l(&sNyly)
+var msBET = l(&s7acx)
+var mreAX = l(&scKKx, &stQyk)
+var moKcR = l(&sprvF, &sdVqP)
+var mDNpB = l(&sZw5V, &skOk7)
+var mUDpP = l(&sMHlS, &sML90, &sZpX4, &sJCDK, &s31CB)
+var mFBnQ = l(&sHpYq)
+var mZpeu = l(&sdbb3)
+var mjw0c = l(&sawXA, &sYxTk)
+var mzt2L = l(&szZYU, &sPF7h)
+var mqOgM = l(&sQx2h, &sBD3b, &stbGh)
+var mzVDw = l(&s3K2k, &su3qv, &s1wag)
+var mSYpK = lh(&hSYpK, &sxs6H, &sXXGK, &sWMH2, &sfD5n, &sWbJ9, &s002F, &sRp48, &s0ZaD, &sY03S, &sAl05, &sbs2U, &sFDcI)
+var mr67l = l(&sLVX9, &s1oxs)
+var mqRMy = l(&sg4pW)
+var ma3O8 = lh(&ha3O8, &sd7uL, &sb06J, &sFrSN, &s7IUZ, &s029Z, &saogT, &sEuD0, &sJnb1, &sPS0j, &stLdg, &sGJ6K, &sOmWH, &smNsF)
+var miK0a = l(&sou2p)
+var mS2nv = lh(&hS2nv, &sYlL1, &sxToK, &stPzP, &sFodU, &sJrrV, &sqNGI, &sR7q8, &sVHSR, &sLPMC, &sm2bb, &sW5Hr, &saGqK)
+var mzjtg = l(&sco7r, &seAcm, &sbBZP, &sr7SS, &s3krM, &sxPmb)
+var mOkKV = l(&sJb8b, &s5seQ, &sgRGk, &szMF9, &sruqx)
+var mQpyr = l(&sQDCd, &sYOxw, &sAw7c, &s8Rbm, &s2WtS, &sHNgE, &sAWmN, &sizlJ)
+var mZgi9 = l(&sNiKU, &shj2m)
+var mUK3G = l(&sRcyc, &sRfyZ, &sdgcK)
+var mkXiA = l(&sskY7)
+var meZ9v = l(&sJ6Ir, &sDU15, &sWkaZ)
+var mf6mg = l(&sxrIq, &sx2qD, &sgaO1)
+var mvDJJ = l(&syFti)
+var mstYb = l(&sLSbz, &sShZo, &sY2VN, &sXfSI, &sCztv, &sp8oJ, &sZGvY, &stuXQ)
+var msftC = l(&sbUIO, &sNEXe, &sQXpb, &sQYMJ)
+var m6RFO = l(&sFhJK)
+var mz04v = l(&s6f5O)
+var muhK1 = l(&sRcLa, &sDhS6, &se3Cm, &sH1pm)
+var m2f65 = l(&sV0uH)
+var mOfYK = l(&sCVAt, &spjkU, &sgzqr, &stRhn)
+var maupK = l(&sAgyP, &sfV2R)
+var min10 = l(&sfRly)
+var mKUWJ = l(&sSppT, &s8IQy, &sY0BF, &saUct)
+var mUzMX = l(&suCyl, &sDSoi)
+var mxb9F = l(&sBdVU, &s8ccD, &svWhu, &sjRtq, &s6ULV)
+var moC5O = l(&sSpBg)
+var mgOIg = l(&sJRhm, &sFJqL, &sz9cH, &sXQAN, &sFQKT, &skeUc, &sjbOY)
+var mMaPT = l(&smXDX)
+var mQB8y = l(&stbn7)
+var m6QZL = l(&stGhk, &s9ZEm, &s9lZa, &s6upy, &sqs6K, &sssOe, &sgOvo)
+var mZElt = l(&sufUE, &sCY1r)
+var mmdLZ = l(&sM703, &sfovE)
+var m3329 = l(&s1gco)
+var myuAg = l(&sB1wU, &sb0jJ)
+var mbSMf = l(&sos9y)
+var mFpem = l(&sPy12, &sGylo)
+var mWXO4 = l(&sY56R)
+var m3f3Q = l(&sK2IT, &s78yl, &svgPh, &sjHcr, &sv3NZ, &smUpM, &sXkse, &s7g5M)
+var mVrvj = l(&sSWp7, &sowWM, &sA59R, &sM7fB, &sb7MB, &swLrZ, &skTH4)
+var m0rX5 = l(&sMAeV, &sCio5, &sJFXL, &sCiqw, &s9Bm1, &sswcM, &s3eOS, &sgcqn)
+var mXhjT = l(&sZEQA)
+var mQv2G = lh(&hQv2G, &sTwYm, &seCF7, &swjMr, &sGIfn, &sMJY9, &sxc1r, &sbqPh, &soQUB, &s3Zzm, &sa3Ye)
+var mutgt = l(&sN63Z, &stIcT, &sGHg6, &s49lr, &swKuL, &se76T)
+var msmor = l(&siJav, &sND36, &sV7Hs, &s4xqe, &s2JwQ, &sBpbn, &sJDIZ)
+var mOcoV = l(&sXxN4, &s73hv, &sChMe, &s1wRc, &sRPp8, &sfSTv, &sk4qh, &sGY7D)
+var mOG9K = l(&smnr4, &sky9u, &scpyp, &s1VWb, &sStjj, &sTH5u, &sQjNQ)
+var mzn4a = l(&sjHoT, &sc0fU)
+var mghxn = l(&sO3De)
+var mlbCS = l(&seSiX, &s4siZ, &saTxU)
+var mqqzT = l(&shbIZ)
+var mLi4j = l(&sDp6h, &sr5t7)
+var m2Hs3 = l(&sD1uO)
+var mIN3o = l(&sUFJq, &sTxrw)
+var mquer = l(&sBqgT)
+var ml4uQ = l(&s6ccT, &sKq3Y, &syPLR, &s9u1q)
+var mBdgn = l(&sS6Ps)
+var mL20z = l(&sMvwJ, &sMNeh, &sUnt5, &sOh66)
+var mUNSS = l(&sHehm, &sPEeg)
+var mwdaz = l(&sasMm)
+var mnGlr = l(&sPGmH, &sZF7d)
+var m8Ph6 = l(&s6jQs)
+var mhGQi = l(&s8nbW, &srRGL)
+var mLRbj = l(&sqIRo)
+var mHZAg = l(&sdOkH, &s2Lq9)
+var miDMT = l(&sc2pn)
+var mo8BE = l(&sFrCV, &scq6m)
+var m2SiK = l(&sLGba)
+var mYFUG = l(&sMNfq, &sPtKa)
+var mi91q = l(&sNP9k)
+var mfZhG = l(&s4X9i, &sNscv)
+var m6X8Q = l(&siq6x, &swcLE)
+var m7sFt = l(&sVAz1)
+var mJZx3 = l(&sHcKB, &sJqet)
+var mahd6 = l(&sOn6T)
+var mWLmP = l(&scIQi, &siK1r, &snfhY, &sfca2)
+var m2Fsx = l(&sbn3P)
+var mF9qV = lh(&hF9qV, &sMGQz, &sr1yG, &s0U7C, &sTiQ0, &sIKJg, &s6nKN, &sdvqa, &sWCx2, &sOzcD)
+var mKcGB = l(&sNHc5)
+var mwLmu = l(&s32Xx, &sKGfj, &sbFR3, &sEthu, &sSyPL, &smtL0)
+var m6slK = l(&s1f2H)
+var mnmcW = lh(&hnmcW, &sSjDQ, &sIhyq, &sbv2s, &sVaux, &s9oF7, &swVxx, &sacyP, &s1CGd, &s5r34, &sRebg)
+var m0xMf = l(&sIHOK)
+var mpVoL = lh(&hpVoL, &srVNn, &skj0R, &ss35Y, &sQJY2, &suYyQ, &srObC, &s2mWD, &sHQTy, &sdF8C, &sF0I6, &sXJAS, &sR4rG, &sXmJF, &skMjJ, &sE5yJ, &sQ159, &sfEAQ)
+var mqkAw = l(&sjpmv)
+var mohcO = l(&sK5bq, &sSunF, &sopQb, &sljFB, &sM4Ot)
+var mMKNy = l(&so3mc)
+var mfLJl = l(&sACWA, &sg4fj, &s8OR5, &swozZ, &slOqg, &sBqAe)
+var mEbHE = l(&skczo)
+var m7YA3 = l(&suSJR, &sxIbA, &sE8x6, &sf4nN, &sajI6, &sD3dH, &sJHey)
+var mu7c7 = l(&sAjph, &sNp92)
+var muqlD = l(&sxZ5n, &sGupw, &sFX4V, &slfm1, &swwew, &sgRPS)
+var mbcbK = l(&s6aGr)
+var mDpkC = l(&siZWG, &sPUn0, &sd8rQ)
+var mrLzo = lh(&hrLzo, &seaOY, &sBCvP, &sAwm8, &sSgzJ, &sF2Lc, &sKCXy, &sFaua, &sOysA, &sNosc, &sd97y, &sNHiK, &sw9f4)
+var mkRVD = l(&sCx16, &sjymd, &sE3K3)
+var mTLLu = l(&snLkw)
+var mJ8O6 = l(&sGJDR, &seHIr, &svy5y, &sf3xv, &s9gQg)
+var mUhGS = l(&stUi8)
+var mCbmM = l(&sMWuT, &sulQb, &sqXhJ, &sjcGt, &sZ7te)
+var mUL4h = l(&s5yy5)
+var mrEtV = l(&sW08Z, &sbItN)
+var mkHbl = l(&szYrv)
+var m7UIn = l(&sQG1X, &swCVj, &sCrTV)
+var maPA3 = l(&sGSS2)
+var mCK2n = l(&sLC3P, &sA0YK)
+var mDwYV = l(&sjtgt, &sVP81)
+var mieRq = l(&skk9Y)
+var mWKT5 = l(&sKUdb, &sIfyx, &s3QUE)
+var mdEV0 = l(&shwO3, &sDdbB, &spOuC)
+var mzn1T = l(&syKuz, &sDhlK)
+var mqTIa = l(&sEGk9, &sPnVz, &sOTsU)
+var mEfNm = l(&s72Fx, &sbZ89)
+var m20Lf = l(&sBDz2, &sx8RA, &s58q3)
+var mLasv = l(&sM1a8, &sy8ZV, &sgX0F)
+var mANtX = l(&s01eJ, &stI77)
+var mfub2 = l(&s6RrL, &sObFp, &sA6W2)
+var mMelW = l(&sGYPl, &sYLqA, &sAuYV, &s5W5R)
+var mHeJh = l(&s8u4O, &s54Ll, &sHv6b)
+var mLeL5 = l(&srBVf, &sloMp)
+var mioPy = lh(&hioPy, &s1BGr, &slfAl, &sfv9N, &sjYTY, &s03Vj, &sUsU0, &sdX92, &sObuW, &seDCn, &s8edT, &sU9GD, &smKTl, &suuDp, &sKZ5Y)
+var mN7Fx = l(&szC70)
+var m3mIv = lh(&h3mIv, &s1G7E, &stAz4, &sPopJ, &sAIF7, &swxKH, &s3F9D, &sZR6d, &szin1, &stQEW)
+var mDkxA = l(&seoZD, &sVRuH)
+var mtSQv = lh(&htSQv, &s6QcY, &sGd6o, &six31, &s043E, &sixuP, &sGCWK, &sDAil, &s8Usw, &sCL2X, &seLU9, &sn4gN, &syo2z, &sMLQs, &slyeU, &sAMkF, &sHMwR, &sKJeS, &su3XJ, &sTDsz)
+var mHXw2 = l(&s9WND, &sKtNt, &sE7uo)
+var mLbPR = lh(&hLbPR, &sQss3, &s495I, &sDnkB, &sjm1E, &s939u, &sdKFF, &sOnQb, &szXsj, &sG6qh, &s4PaK, &sQC5c, &s8YKd, &sQrYB, &sqpLN, &swL2Y, &sc9ak, &s5Bbb, &s3xKQ, &s7Ppu, &sa0uV, &scPvx, &sy60s, &sBVWH)
+var mxfc3 = l(&sNzql)
+var mAwQe = l(&sys4I, &sSmVb, &sZotP, &sI8Mg, &ssOBK, &snTbG, &sfpgo)
+var mTmGz = l(&sHQ5Y, &s1GVu)
+var mkFMz = lh(&hkFMz, &sn075, &sBnQx, &sUJQ9, &sEQ3G, &spB8m, &sbHOp, &sz06r, &sTwah, &sYX2q, &s0dCw, &sOcdu)
+var mBzXV = l(&sMFqi)
+var mjsRE = lh(&hjsRE, &s4A9Q, &s0niv, &sZSFR, &sJejR, &st3d4, &sRrJ0, &sdBFz, &sHzy9, &scExZ, &sCAQf, &spNfh, &s5LxQ)
+var mmwXD = l(&s4C7V)
+var mA5q3 = l(&s0YhJ)
+var mcf3r = l(&s3vZL, &sPI1c, &smn1H)
+var mHea9 = lh(&hHea9, &slX4w, &sEEwh, &sUJkO, &sz54H, &szqrO, &sC5fE, &s8GBB, &sDMVK, &sRbL4)
+var mKsru = l(&sV4aX, &sVyQH, &sZv2N)
+var mChcU = l(&s2dr3, &sMSFH, &sLigw, &sIomY, &s1I6R, &sU79D, &s8o88)
+var mBhRl = l(&stGYZ, &s0Kk3)
+var mpohS = l(&smtdt, &sg408, &s90zp)
+var mTvYD = l(&sRSGc, &skYYS, &sNDZs, &sTV75, &sO84p, &scylV, &s6Y9i)
+var mdBeb = lh(&hdBeb, &su083, &s7YSX, &sOHYt, &saoVN, &sucGw, &sqib5, &sfo4C, &syIyt, &szMjF, &sRlQF, &sTt37, &sDzcU, &sDov9, &stFFQ, &sPcie, &sbNLq, &sWjqU)
+var mkJEI = l(&sbpBQ, &smVf4, &sxiLC, &suXDo)
+var mrbfr = lh(&hrbfr, &sk5JO, &sheWw, &sacYm, &smjlo, &sAnlP, &sqVWP, &sIGEo, &sQiND, &sFdc1, &sIHX9, &s7xCh, &sHH6S)
+var mNEXQ = l(&sBY8B, &spq4L, &sayjl, &szJiO)
+var m1wt8 = lh(&h1wt8, &sTeA3, &sO8Mz, &sSJYJ, &sTbri, &s2k8w, &s3l4T, &sTWWB, &slMpE, &sz7lx, &sCHqP, &sOC0F, &sJ3Jv)
+var mLYIy = l(&s5mSr, &sk5lz, &swsDG, &s4BkG)
+var mYA2g = l(&sPdzh, &s4WIF, &s5eeu, &sddHw)
+var ma22H = l(&sjduu, &s8wgI, &sH8ul, &sVEsy)
+var mqCFE = lh(&hqCFE, &sd1wB, &sZemh, &sCmoe, &suF2B, &s9I3h, &sIDW4, &saC52, &s9WQW, &sBQs3, &sFrz7, &sHPEs, &sgypo, &svgAy, &sF7Yy, &sng6I, &sxyBD, &sqM44, &sdPU8)
+var mzWkY = l(&s6oXL, &s5A97, &siTym)
+var mloHH = l(&s6QXo, &sxJ4V, &sCIG8, &ssBdV)
+var mttm0 = l(&s3zg3, &sRzzV)
+var mfQZF = l(&sKArc, &sbkLG, &sCCj2, &sEAPG, &sfVe7, &sx5WG, &sCVCd, &svgc9)
+var mCAn9 = l(&sG2LY, &s2oWt, &sX189, &sZ9CA, &spc3e)
+var mJhLf = lh(&hJhLf, &sG6ur, &sftRR, &sQnXD, &s1nby, &sd30Y, &sFr0M, &sHM6Q, &sfOOd, &sgs5J, &sBVUx, &siqdp, &swode)
+var mN6wZ = l(&skBLM, &srEuO, &sjHzY)
+var motnW = lh(&hotnW, &sBsEJ, &sLdGh, &suIp7, &sXov5, &sSPA7, &sqlPE, &sEVrj, &sbSO6, &sRwuV, &sD5lB, &sU2ZK, &s5LnB, &sBCTr, &sA86F)
+var mcAb9 = l(&shhau, &sZQMB, &sNOOB)
+var mMbHL = lh(&hMbHL, &sij0G, &swIwR, &sxqLN, &shzjZ, &soZEP, &se4Jk, &snI7I, &spRr1, &sz0PB, &sYmOe)
+var m3VzQ = l(&sfyA1, &svDDM)
+var mmnKM = l(&sffo4, &sDAfj)
+var mnTRA = l(&sJiuC, &sR9yE, &sDfEQ, &sOX32)
+var mOAQW = l(&sHpSu, &slqAa)
+var mjHk0 = l(&sS3L4, &sh4cO, &sDIni)
+var mFM6e = l(&sSLnA, &s3KRD)
+var mFDTs = l(&sJBC8, &szhne, &sJYUd)
+var mxst5 = l(&sz6Pc, &su1ve)
+var mVuEB = l(&se6S9, &se5am, &si4Ln, &soTbI)
+var mWDnB = l(&s1uZL, &sJj4T)
+var mFUyM = l(&sBSIM, &siWJ7, &s7T3j, &sqdSk, &snKWp, &sUPTj)
+var mjOqK = l(&shrBW, &sM5ai)
+var maN5o = l(&svuxh, &saOIZ, &szXTr, &s4PjH, &snxIF)
+var mUdQh = l(&sad8s, &s8TP7)
+var mmdik = l(&sirpT, &sW5cs, &sLtf6, &slHm3, &sgl8H)
+var mhd9p = l(&sVTCF, &svJxT)
+var m0pNG = l(&svYX9, &skcnq, &sQlPM, &sAMEt, &sbVqc)
+var mvJOM = l(&sLjvJ, &swm0n)
+var mOyTL = l(&sK92s, &sWg3O)
+var mHYeA = l(&sCzBF, &sYIP4)
+var mykwR = l(&sUCoo, &sina8, &sz8ER)
+var mIUn5 = l(&sDCEe, &sbMeZ)
+var mV5R4 = l(&s8WIn, &svZne, &s4ra2, &so26j, &sC5L3, &stIML)
+var mqmOd = l(&s4Ai2, &sXFqE)
+var miWIZ = l(&smKIV, &slvIc, &sNnag)
+var mjJdA = l(&sWSil, &scTgn)
+var mCJ8D = l(&svyGA, &smTYA)
+var mmI9Q = l(&sDcDB, &sva6q)
+var mf8Kj = l(&se5Ec, &sy5NV, &smcjb, &sjWff)
+var m0OxA = l(&s0dCP, &sKGpY)
+var mJeA1 = l(&sX4jN, &sXPXo, &sLKOs, &sK5pH, &slOHU)
+var mYJq5 = l(&sYbsO, &sSY9K)
+var mqvl8 = l(&sqRew, &snWNZ, &s6cFy, &swcCa, &sqlDu)
+var mPihi = l(&sp6r1, &saqQl)
+var moDRt = l(&sUNhE, &sAQIr, &sDPun, &sbCsv)
+var mzLWC = l(&s36uo, &sLI5Q)
+var mibIV = l(&slpUa, &suqru, &sL0d4, &sWrZW, &sztXk)
+var mVbTY = l(&sTTcK, &s58Us)
+var mDOAW = l(&sndxo, &sWBTx, &sGyQz, &si4i0, &s4alg, &sXutR, &smVwd)
+var m1zKh = l(&s8A77, &sHtjB)
+var mBCJ0 = l(&szu89, &sBm8Z, &saIJi, &skXkp, &saPU4)
+var mjroy = l(&sU8WB, &smkEO)
+var mKRoi = l(&sVQ0C, &sJE0F, &sukcS, &sJJUr, &sdMrb)
+var mB541 = l(&sM0jB, &s2Z79)
+var mpKd7 = l(&sjF41, &sbtAa, &sihWk, &sxJ6L, &sYkVk, &s6ijD)
+var mu0iW = l(&sm0T5, &sdRxN)
+var mMiAc = l(&sph9k, &sXGw4, &scE4J, &skTNc, &sIAv0, &s6eFo)
+var m3ypP = l(&sOY3u, &smI0u)
+var m8hxY = l(&snxk6, &s29M9, &sYgqe, &sXnlA, &sh0s8)
+var mHZco = l(&soCtR, &subdR)
+var mOMR3 = l(&sI9By, &sTcAN, &spYFH, &sGIQj)
+var mn4qg = l(&stJ45, &sxcwr)
+var mJl8U = l(&sFJlB, &sZCGS, &s5y7s)
+var miV4r = l(&svrD2, &s3pZb)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mFuLv = l(&sXdc1, &sKWhq, &sUv3b, &sL4mZ, &seMQy, &sx1oF)
+var m7vmG = l(&sjxv8, &sGquG)
+var mjo3D = l(&shiGs, &s8ic0, &sqAg6, &sLqx4)
+var mbYOw = l(&seSdE, &stegV)
+var mlazM = l(&sYfC6, &spYsf, &s1GCS, &swnwv)
+var mI1p9 = l(&sITeG, &s4xUz)
+var m4TVC = l(&s2afS, &sV03L)
+var mLR5C = l(&spUs0, &sjxFX, &sSCbi, &sJNwP, &s8JdL, &s1oMC)
+var msqcX = l(&s9Nh0, &sMOG0, &s1XNq)
+var mAQy1 = l(&sNTZk, &st9Xa, &sbi8l, &skig0, &sHfKl, &swUEM, &stfJP)
+var mC2A3 = l(&s3XKT, &srcxx, &sGxCl)
+var mVRpc = l(&sQEju, &swSH3, &sWEsy, &s1hTZ, &sDiJV, &skRqk, &samNm)
+var m04fi = l(&sSfZy, &secap, &sdb0m)
+var mIK7q = l(&sT23S, &s3Ind, &sBb2R, &sTLtK, &sv6uV, &scI9H)
+var mJBx2 = l(&sTpIM, &sdHLO, &syA7L)
+var mqVef = l(&s1FlB, &s3ZDo, &sAKOG, &saXJT, &syWhM, &sLNnz, &scWVK, &s1x3Y)
+var muNzM = l(&swUmY)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var m925T = lh(&h925T, &sa8UP, &sh9DN, &s1NhZ, &sBXl4, &sSwEC, &skk3l, &swrLH, &s3RAc, &sCg3I, &sdixs)
+var mlEyT = l(&sBWc4, &sITPn, &sp732, &sI21m)
+var mNpqK = lh(&hNpqK, &swh5r, &smRTQ, &sfEdM, &sKlhd, &sp449, &s2E67, &sxdcN, &sVwgo, &sMYIK, &sf8SN)
+var mE6HE = lh(&hE6HE, &sW7eF, &slOyL, &svojb, &sqC54, &szexb, &snWRt, &svcZ2, &sasPo, &sBIUn, &svT2B, &sv5pj, &suxeV)
+var mVvze = l(&saCJ6, &skw09, &shvB8, &slkop, &sd4H8)
+var mQSAr = l(&s9OU7, &s5flG, &suxOy, &seD6m)
+var m5A3O = l(&s92HO, &s73BW)
+var mYjXn = l(&s9g38, &shicj, &sAxqd, &sf4qe, &s7Cr2, &sEPfq, &sU3m0)
+var mooFW = l(&s8kqE, &sYo5D, &sUYAl, &sSkfU)
+var moAcZ = lh(&hoAcZ, &s6WFp, &sq5TI, &se4f5, &sBNrX, &sHf0v, &s2no4, &smOkE, &snmlW, &sDLO8, &sMmub, &sEKFF, &s7yGg, &sFdIN, &sBvvs)
+var mIPGy = l(&sQKsU, &sh2Jg, &s8RrM, &sFBbL)
+var mGs4g = l(&sGpwE, &sPnl3, &sbLEi, &sKaUe, &shDxi, &sqjKM)
+var m7hw7 = l(&spSDr, &sQAfj, &s70uC, &s7U7j, &sZtFQ, &sNKbC)
+var mu9FV = l(&sZfVJ, &sVUFH, &s79oZ, &sRW0U, &scdMu, &sSOzW, &sXc0Q)
+var mEntW = l(&sIxWK, &sFhkY, &s2S0T, &sMaH1, &sgOar, &sdL6I, &ss6PC)
+var mz7Ob = l(&s1gUc, &s8tMV, &sTmYv, &s7fgN, &sqzdn, &srK7t)
+var mEvEh = l(&spNEc, &sDwRG)
+var muQcA = l(&s8WMb, &s3IfE, &sh4Fi, &shWS3)
+var moWHJ = l(&sxrtO, &sqLqZ, &sDmiE, &sNPqZ)
+
+var hJfBx = smithy.MemberHash{Seed: 723, Slots: []uint16{
+	7, 2, 4, 21, 0, 0, 3, 0, 22, 0, 0, 0, 0, 0, 15, 0, 16, 0, 0, 0, 0, 0, 10, 0,
+	17, 11, 1, 20, 0, 23, 0, 19, 0, 8, 0, 0, 25, 24, 0, 0, 0, 6, 0, 0, 0, 0, 0, 13,
+	0, 14, 0, 0, 9, 12, 0, 0, 0, 0, 0, 0, 0, 18, 5, 0,
+}}
+var hMvbV = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	9, 15, 0, 6, 0, 0, 7, 0, 10, 0, 12, 0, 11, 3, 0, 0, 0, 0, 0, 14, 2, 0, 5, 0,
+	8, 0, 4, 13, 1, 0, 0, 0,
+}}
+var hmmOy = smithy.MemberHash{Seed: 82, Slots: []uint16{
+	0, 0, 0, 14, 9, 12, 0, 0, 7, 5, 0, 15, 0, 0, 0, 11, 4, 10, 0, 0, 0, 1, 6, 0,
+	0, 0, 8, 3, 0, 13, 2, 0,
+}}
+var hBjpt = smithy.MemberHash{Seed: 74, Slots: []uint16{
+	0, 13, 14, 0, 11, 0, 18, 0, 0, 0, 7, 0, 0, 4, 0, 0, 0, 0, 0, 16, 0, 0, 0, 19,
+	15, 0, 1, 0, 9, 0, 0, 6, 0, 0, 10, 17, 0, 0, 3, 0, 0, 2, 0, 0, 0, 0, 5, 0,
+	0, 21, 0, 0, 0, 0, 0, 12, 0, 0, 8, 0, 20, 0, 0, 0,
+}}
+var hySf7 = smithy.MemberHash{Seed: 21, Slots: []uint16{
+	0, 0, 0, 0, 0, 11, 14, 0, 0, 3, 12, 0, 13, 0, 6, 4, 7, 1, 5, 0, 15, 0, 10, 2,
+	8, 0, 9, 0, 16, 0, 0, 0,
+}}
+var hj0D2 = smithy.MemberHash{Seed: 17, Slots: []uint16{
+	0, 10, 0, 0, 8, 0, 0, 9, 2, 0, 0, 0, 0, 0, 0, 0, 3, 7, 0, 0, 0, 0, 1, 0,
+	4, 0, 0, 0, 5, 0, 6, 0,
+}}
+var hKvSH = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	5, 8, 9, 0, 0, 0, 0, 0, 0, 2, 0, 10, 0, 0, 1, 0, 0, 4, 6, 0, 0, 7, 0, 0,
+	3, 0, 11, 0, 0, 0, 0, 0,
+}}
+var hHLxl = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 9, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 7, 3, 0, 0, 0, 0, 0, 2, 0, 0, 1, 0,
+	0, 6, 8, 5, 0, 11, 0, 10,
+}}
+var hHFBn = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	6, 0, 0, 0, 2, 7, 0, 0, 0, 8, 0, 0, 0, 5, 0, 0, 1, 0, 0, 0, 9, 0, 0, 0,
+	0, 0, 4, 0, 0, 3, 0, 0,
+}}
+var hzCOD = smithy.MemberHash{Seed: 14, Slots: []uint16{
+	0, 0, 9, 7, 8, 0, 0, 14, 0, 0, 4, 0, 12, 15, 5, 10, 2, 0, 0, 0, 0, 0, 11, 3,
+	0, 0, 1, 0, 0, 0, 13, 6,
+}}
+var ht1Ng = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 1, 7, 9, 0, 0, 0, 3, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 4, 0, 8, 6, 0,
+	0, 0, 0, 0, 0, 5, 0, 0,
+}}
+var h22zS = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	2, 0, 0, 6, 0, 3, 0, 1, 0, 0, 8, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 9,
+	0, 0, 0, 5, 0, 0, 7, 0,
+}}
+var hLYtd = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 12, 0, 0, 10, 0, 0, 0, 0, 1, 7, 0, 0, 0, 11, 8, 3, 5, 0, 0, 6, 2,
+	4, 0, 0, 9, 0, 0, 0, 0,
+}}
+var hwfFg = smithy.MemberHash{Seed: 94, Slots: []uint16{
+	0, 0, 20, 7, 13, 5, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 0, 0, 0, 10, 0, 18,
+	2, 1, 14, 0, 16, 0, 0, 0, 0, 19, 21, 4, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0,
+	0, 0, 6, 3, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 9, 15,
+}}
+var hd2x4 = smithy.MemberHash{Seed: 10, Slots: []uint16{
+	0, 0, 18, 0, 0, 0, 2, 12, 0, 0, 7, 0, 0, 0, 1, 0, 0, 9, 0, 0, 0, 14, 19, 0,
+	0, 0, 0, 8, 0, 0, 5, 15, 0, 0, 0, 0, 0, 0, 17, 0, 0, 0, 0, 10, 3, 13, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 4, 0, 16, 6,
+}}
+var hTQSV = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 0, 0, 0, 2, 9, 0, 8, 0, 0, 0, 4, 0, 3, 6, 0, 0, 0, 0, 0, 7, 5, 0, 0,
+	0, 0, 10, 0, 0, 1, 0, 0,
+}}
+var hlp2h = smithy.MemberHash{Seed: 14, Slots: []uint16{
+	0, 0, 0, 0, 4, 0, 0, 11, 0, 3, 0, 0, 9, 12, 0, 0, 0, 0, 0, 0, 1, 7, 0, 2,
+	0, 5, 0, 6, 8, 0, 10, 0,
+}}
+var hYm8Q = smithy.MemberHash{Seed: 12, Slots: []uint16{
+	1, 0, 0, 0, 0, 0, 7, 6, 0, 0, 0, 2, 4, 0, 0, 3, 8, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 5, 10, 0, 9, 0, 0,
+}}
+var hSRXj = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 1, 3, 9, 0, 6, 5, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8,
+	2, 10, 11, 4, 0, 0, 0, 0,
+}}
+var hkbrp = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	1, 0, 6, 0, 0, 0, 0, 0, 8, 2, 0, 0, 0, 0, 0, 0, 3, 0, 7, 0, 10, 11, 0, 0,
+	0, 0, 9, 0, 5, 4, 0, 0,
+}}
+var husPe = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 4, 0, 0, 6, 0, 0, 8, 0, 0, 1, 0, 2, 0, 0, 0, 0, 9, 0, 0, 7, 5,
+	0, 0, 0, 0, 3, 0, 0, 0,
+}}
+var h2fxg = smithy.MemberHash{Seed: 11, Slots: []uint16{
+	2, 0, 7, 9, 0, 0, 0, 0, 12, 11, 6, 0, 0, 0, 0, 1, 13, 5, 14, 3, 0, 0, 0, 10,
+	8, 0, 0, 0, 0, 4, 0, 0,
+}}
+var hS7bU = smithy.MemberHash{Seed: 21, Slots: []uint16{
+	0, 0, 0, 0, 0, 13, 16, 0, 0, 0, 14, 7, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 3,
+	0, 4, 0, 0, 0, 6, 0, 0, 0, 17, 0, 5, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 11, 1,
+	12, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 9,
+}}
+var hif6A = smithy.MemberHash{Seed: 212, Slots: []uint16{
+	15, 13, 8, 2, 1, 0, 0, 12, 0, 0, 9, 0, 5, 7, 0, 14, 3, 0, 0, 4, 0, 0, 0, 0,
+	0, 0, 0, 10, 0, 6, 11, 0,
+}}
+var hSYpK = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 0, 10, 7, 0, 9, 3, 5, 4, 0, 1, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0,
+	6, 11, 0, 12, 0, 0, 2, 0,
+}}
+var ha3O8 = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	0, 1, 11, 0, 5, 0, 0, 13, 0, 4, 0, 0, 12, 0, 8, 6, 0, 2, 0, 10, 0, 0, 0, 0,
+	3, 7, 0, 0, 9, 0, 0, 0,
+}}
+var hS2nv = smithy.MemberHash{Seed: 21, Slots: []uint16{
+	0, 0, 0, 0, 0, 7, 10, 0, 0, 0, 8, 0, 9, 0, 2, 0, 3, 0, 1, 0, 11, 0, 6, 0,
+	4, 0, 5, 0, 12, 0, 0, 0,
+}}
+var hQv2G = smithy.MemberHash{Seed: 17, Slots: []uint16{
+	0, 10, 0, 0, 8, 0, 0, 9, 2, 0, 0, 0, 0, 0, 0, 0, 3, 7, 0, 0, 0, 0, 1, 0,
+	4, 0, 0, 0, 5, 0, 6, 0,
+}}
+var hF9qV = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	4, 0, 7, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 2, 0, 0, 0, 0,
+	3, 5, 8, 0, 1, 0, 0, 0,
+}}
+var hnmcW = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	9, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 5, 0, 0, 0, 8, 10, 0, 0, 0, 2, 0, 0,
+	0, 7, 4, 0, 6, 1, 0, 0,
+}}
+var hpVoL = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 6, 0, 0, 0, 0, 7, 0,
+	0, 0, 0, 16, 2, 0, 0, 0, 0, 12, 3, 0, 0, 8, 0, 0, 14, 0, 0, 10, 0, 0, 0, 0,
+	15, 0, 11, 0, 4, 0, 17, 1, 5, 0, 0, 0, 0, 9, 0, 0,
+}}
+var hrLzo = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	0, 0, 3, 6, 5, 0, 7, 0, 0, 0, 0, 0, 0, 0, 1, 2, 9, 0, 0, 10, 0, 0, 0, 11,
+	0, 0, 4, 8, 12, 0, 0, 0,
+}}
+var hioPy = smithy.MemberHash{Seed: 17, Slots: []uint16{
+	0, 9, 0, 0, 7, 5, 0, 10, 0, 0, 0, 0, 0, 13, 1, 0, 4, 8, 0, 0, 12, 6, 0, 2,
+	14, 0, 0, 11, 3, 0, 0, 0,
+}}
+var h3mIv = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	3, 5, 0, 0, 0, 0, 0, 2, 7, 0, 0, 0, 0, 8, 0, 0, 0, 0, 6, 0, 0, 0, 4, 1,
+	0, 0, 0, 0, 0, 0, 0, 9,
+}}
+var htSQv = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	0, 0, 9, 0, 0, 5, 0, 10, 2, 0, 0, 8, 0, 0, 0, 0, 0, 16, 0, 0, 0, 6, 18, 0,
+	0, 12, 0, 3, 0, 11, 0, 0, 15, 0, 0, 0, 0, 0, 14, 17, 0, 0, 0, 13, 19, 0, 7, 4,
+	0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hLbPR = smithy.MemberHash{Seed: 298, Slots: []uint16{
+	0, 0, 6, 0, 0, 0, 0, 19, 0, 0, 0, 0, 7, 13, 0, 0, 0, 0, 2, 9, 0, 0, 0, 3,
+	18, 23, 0, 0, 8, 0, 20, 21, 0, 15, 0, 0, 22, 0, 0, 17, 11, 0, 5, 0, 0, 0, 10, 0,
+	0, 0, 0, 0, 0, 0, 12, 16, 0, 4, 1, 0, 0, 0, 0, 14,
+}}
+var hkFMz = smithy.MemberHash{Seed: 28, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 8, 6, 0, 2, 0, 9, 4, 7, 11, 0,
+	0, 0, 1, 0, 10, 0, 3, 0,
+}}
+var hjsRE = smithy.MemberHash{Seed: 14, Slots: []uint16{
+	0, 0, 0, 0, 4, 0, 0, 11, 0, 3, 0, 0, 9, 12, 0, 0, 0, 0, 0, 0, 1, 7, 0, 2,
+	0, 5, 0, 6, 8, 0, 10, 0,
+}}
+var hHea9 = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 7, 0, 2, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 1, 0, 0, 3, 8, 0, 5, 0, 6, 0,
+	4, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hdBeb = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 0, 0, 16, 0, 0, 17, 3, 0, 0, 0, 0, 13, 0, 0, 0, 0, 0, 14, 6, 0, 8, 0, 0,
+	0, 0, 0, 0, 0, 1, 0, 0, 0, 2, 15, 0, 0, 0, 0, 4, 0, 0, 0, 7, 0, 0, 9, 0,
+	0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 11, 12, 0, 5, 0, 0,
+}}
+var hrbfr = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	6, 12, 0, 3, 0, 0, 4, 0, 7, 0, 9, 0, 8, 0, 0, 0, 0, 0, 0, 11, 0, 0, 2, 0,
+	5, 0, 1, 10, 0, 0, 0, 0,
+}}
+var h1wt8 = smithy.MemberHash{Seed: 46, Slots: []uint16{
+	0, 0, 3, 1, 0, 0, 0, 0, 0, 0, 0, 8, 0, 11, 0, 12, 0, 9, 0, 0, 10, 0, 2, 0,
+	0, 7, 5, 4, 0, 6, 0, 0,
+}}
+var hqCFE = smithy.MemberHash{Seed: 21, Slots: []uint16{
+	0, 0, 18, 0, 0, 13, 12, 0, 0, 0, 14, 5, 11, 0, 0, 0, 15, 0, 0, 0, 0, 0, 8, 0,
+	0, 2, 0, 0, 0, 4, 0, 0, 0, 17, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 1,
+	10, 16, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 6,
+}}
+var hJhLf = smithy.MemberHash{Seed: 21, Slots: []uint16{
+	0, 0, 0, 0, 0, 7, 10, 0, 0, 0, 8, 0, 9, 0, 2, 0, 3, 0, 1, 0, 11, 0, 6, 0,
+	4, 0, 5, 0, 12, 0, 0, 0,
+}}
+var hotnW = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	0, 6, 0, 8, 0, 0, 0, 0, 1, 5, 0, 12, 11, 7, 2, 14, 0, 3, 0, 9, 0, 13, 0, 0,
+	0, 0, 0, 0, 0, 4, 10, 0,
+}}
+var hMbHL = smithy.MemberHash{Seed: 17, Slots: []uint16{
+	0, 10, 0, 0, 8, 0, 0, 9, 2, 0, 0, 0, 0, 0, 0, 0, 3, 7, 0, 0, 0, 0, 1, 0,
+	4, 0, 0, 0, 5, 0, 6, 0,
+}}
+var h925T = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	5, 0, 0, 0, 6, 0, 9, 0, 0, 0, 0, 2, 0, 10, 0, 0, 0, 0, 7, 3, 0, 0, 0, 1,
+	0, 0, 0, 4, 8, 0, 0, 0,
+}}
+var hNpqK = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 6, 2, 0, 0, 9, 10, 0, 0, 0, 3, 0, 0,
+	0, 8, 5, 0, 7, 1, 0, 0,
+}}
+var hE6HE = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	6, 9, 10, 0, 0, 0, 0, 0, 0, 2, 0, 11, 0, 0, 1, 4, 0, 5, 7, 0, 0, 8, 0, 0,
+	3, 0, 12, 0, 0, 0, 0, 0,
+}}
+var hoAcZ = smithy.MemberHash{Seed: 20, Slots: []uint16{
+	0, 0, 9, 14, 0, 0, 0, 0, 5, 8, 0, 0, 0, 0, 4, 0, 2, 12, 10, 7, 0, 0, 13, 1,
+	6, 0, 0, 0, 3, 11, 0, 0,
+}}
+
+var sSUVT = s(&iSUVT, nil, &t1, kO, &eSUVT)
+var sXSWj = s(&iXSWj, nil, &t2, kO, &eXSWj)
+var s9LX8 = s(&i9LX8, nil, &t3, kO, &e9LX8)
+var s949J = s(&i949J, nil, &t4, kO, &e949J)
+var sZsf3 = s(&iZsf3, nil, &t5, kO, &eZsf3)
+var spZ6P = s(&ipZ6P, nil, &t6, kO, &epZ6P)
+var sWmXn = s(&iWmXn, nil, &t7, kO, &eWmXn)
+var sNfZF = s(&iNfZF, nil, &t8, kO, &eNfZF)
+var sBbh3 = s(&iBbh3, nil, &t9, kO, &eBbh3)
+var sd6BU = s(&id6BU, nil, &t10, kO, &ed6BU)
+var sBtaA = s(&iBtaA, nil, &t11, kO, &eBtaA)
+var sAAqe = s(&iAAqe, nil, &t12, kO, &eAAqe)
+var soiOs = s(&ioiOs, nil, &t13, kO, &eoiOs)
+var shpAs = s(&ihpAs, nil, &t14, kO, &ehpAs)
+var sZJ7u = s(&iZJ7u, nil, &t15, kO, &eZJ7u)
+var s5Mlw = s(&i5Mlw, nil, &t16, kO, &e5Mlw)
+var svyhj = s(&ivyhj, nil, &t17, kO, &evyhj)
+var stnrI = s(&itnrI, nil, &t18, kO, &etnrI)
+var sGYmC = s(&iGYmC, nil, &t19, kO, &eGYmC)
+var suHAZ = s(&iuHAZ, nil, &t20, kO, &euHAZ)
+var sPWRF = s(&iPWRF, nil, &t21, kO, &ePWRF)
+var sFrOj = s(&iFrOj, nil, &t22, kO, &eFrOj)
+var sXBot = s(&iXBot, nil, &t23, kO, &eXBot)
+var sol31 = s(&iol31, nil, &t24, kO, &eol31)
+var su2H3 = s(&iu2H3, nil, &t25, kO, &eu2H3)
+var sCvRI = s(&iCvRI, nil, &t26, kO, &eCvRI)
+var spKcK = s(&ipKcK, nil, &t27, kO, &epKcK)
+var sJeKv = s(&iJeKv, nil, &t28, kO, &eJeKv)
+var smZZx = s(&imZZx, nil, &t29, kO, &emZZx)
+var sDeSc = s(&iDeSc, nil, &t30, kO, &eDeSc)
+var s1eIV = s(&i1eIV, nil, &t31, kO, &e1eIV)
+var svoFM = s(&ivoFM, nil, &t32, kO, &evoFM)
+var s4OxO = s(&i4OxO, nil, &t33, kO, &e4OxO)
+var sO5q5 = s(&iO5q5, nil, &t34, kO, &eO5q5)
+var sGvjJ = s(&iGvjJ, nil, &t35, kO, &eGvjJ)
+var seBHJ = s(&ieBHJ, nil, &t36, kO, &eeBHJ)
+var sdMUC = s(&idMUC, nil, &t37, kO, &edMUC)
+var sfsKl = s(&ifsKl, nil, &t38, kO, &efsKl)
+var svb5M = s(&ivb5M, nil, &t39, kO, &evb5M)
+var sYuqA = s(&iYuqA, nil, &t40, kO, &eYuqA)
+var szwIZ = s(&izwIZ, nil, &t41, kO, &ezwIZ)
+var smFxK = s(&imFxK, nil, &t42, kO, &emFxK)
+var sQ9Q8 = s(&iQ9Q8, nil, &t43, kO, &eQ9Q8)
+var sp7DI = s(&ip7DI, nil, &t44, kO, &ep7DI)
+var swk3N = s(&iwk3N, nil, &t45, kO, &ewk3N)
+var sLwMi = s(&iLwMi, nil, &t46, kO, &eLwMi)
+var s1BiP = s(&i1BiP, nil, &t47, kO, &e1BiP)
+var szG4J = s(&izG4J, nil, &t48, kO, &ezG4J)
+var splDL = s(&iplDL, nil, &t49, kO, &eplDL)
+var spsw7 = s(&ipsw7, nil, &t50, kO, &epsw7)
+var sdLwg = s(&idLwg, nil, &t51, kO, &edLwg)
+var svRSP = s(&ivRSP, nil, &t52, kO, &evRSP)
+var skyYK = s(&ikyYK, nil, &t53, kO, &ekyYK)
+var sp1Pl = s(&ip1Pl, nil, &t54, kO, &ep1Pl)
+var sVK6M = s(&iVK6M, nil, &t55, kO, &eVK6M)
+var sAyhS = s(&iAyhS, nil, &t56, kO, &eAyhS)
+var sJc7W = s(&iJc7W, nil, &t57, kO, &eJc7W)
+var sJIjo = s(&iJIjo, nil, &t58, kO, &eJIjo)
+var snoDp = s(&inoDp, nil, &t59, kO, &enoDp)
+var setiM = s(&ietiM, nil, &t60, kO, &eetiM)
+var sgS3w = s(&igS3w, nil, &t61, kO, &egS3w)
+var suJFI = s(&iuJFI, nil, &t62, kO, &euJFI)
+var sdSlP = s(&idSlP, nil, &t63, kO, &edSlP)
+var sZbKz = s(&iZbKz, nil, &t64, kO, &eZbKz)
+var s0KoP = s(&i0KoP, nil, &t65, kO, &e0KoP)
+var staGE = s(&itaGE, nil, &t66, kO, &etaGE)
+var shUje = s(&ihUje, nil, &t67, kO, &ehUje)
+var sYbCj = s(&iYbCj, nil, &t68, kO, &eYbCj)
+var slLPh = s(&ilLPh, nil, &t69, kO, &elLPh)
+var sSgFA = s(&iSgFA, nil, &t70, kO, &eSgFA)
+var slYYd = s(&ilYYd, nil, &t71, kO, &elYYd)
+var s6UM0 = s(&i6UM0, nil, &t72, kO, &e6UM0)
+var sWmO5 = s(&iWmO5, nil, &t73, kO, &eWmO5)
+var sK0mN = s(&iK0mN, nil, &t74, kO, &eK0mN)
+var sFfdD = s(&iFfdD, nil, &t75, kO, &eFfdD)
+var sH0ey = s(&iH0ey, nil, &t76, kO, &eH0ey)
+var sJAa1 = s(&iJAa1, nil, &t77, kO, &eJAa1)
+var s9w5y = s(&i9w5y, nil, &t78, kO, &e9w5y)
+var sc7Ux = s(&ic7Ux, nil, &t79, kO, &ec7Ux)
+var sveWg = s(&iveWg, nil, &t80, kO, &eveWg)
+var stOh6 = s(&itOh6, nil, &t81, kO, &etOh6)
+var ss8fR = s(&is8fR, nil, &t82, kO, &es8fR)
+var s2c38 = s(&i2c38, nil, &t83, kO, &e2c38)
+var sygsZ = s(&iygsZ, nil, &t84, kO, &eygsZ)
+var swHi9 = s(&iwHi9, nil, &t85, kO, &ewHi9)
+var sqpca = s(&iqpca, nil, &t86, kO, &eqpca)
+var sgdJ8 = s(&igdJ8, nil, &t87, kO, &egdJ8)
+var sOfz4 = s(&iOfz4, nil, &t88, kO, &eOfz4)
+var sA9aZ = s(&iA9aZ, nil, &t89, kO, &eA9aZ)
+var sMqti = s(&iMqti, nil, &t90, kO, &eMqti)
+var s2BrY = s(&i2BrY, nil, &t91, kO, &e2BrY)
+var sR5oh = s(&iR5oh, nil, &t92, kO, &eR5oh)
+var s9pVH = s(&i9pVH, nil, &t93, kO, &e9pVH)
+var skgxw = s(&ikgxw, nil, &t94, kO, &ekgxw)
+var sUhQf = s(&iUhQf, nil, &t95, kO, &eUhQf)
+var stiBp = s(&itiBp, nil, &t96, kO, &etiBp)
+var sp05v = s(&ip05v, nil, &t97, kO, &ep05v)
+var sD1L2 = s(&iD1L2, nil, &t98, kO, &eD1L2)
+var sM9Sf = s(&iM9Sf, nil, &t99, kO, &eM9Sf)
+var sppHE = s(&ippHE, nil, &t100, kO, &eppHE)
+var s2G9P = s(&i2G9P, nil, &t101, kO, &e2G9P)
+var sx2B1 = s(&ix2B1, nil, &t102, kO, &ex2B1)
+var shmlF = s(&ihmlF, nil, &t103, kO, &ehmlF)
+var sURBJ = s(&iURBJ, nil, &t104, kO, &eURBJ)
+var sZRVh = s(&iZRVh, nil, &t105, kO, &eZRVh)
+var sn45M = s(&in45M, nil, &t106, kO, &en45M)
+var stYDC = s(&itYDC, nil, &t107, kO, &etYDC)
+var sTUs3 = s(&iTUs3, nil, &t108, kO, &eTUs3)
+var sTF9d = s(&iTF9d, nil, &t109, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t110, kO, &edZFM)
+var sRoPE = s(&iRoPE, nil, &t111, kO, &eRoPE)
+var sbOOO = s(&ibOOO, nil, &t112, kO, &ebOOO)
+var sxUwW = s(&ixUwW, nil, &t113, kO, &exUwW)
+var sWpEF = s(&iWpEF, nil, &t114, kO, &eWpEF)
+var sMU33 = s(&iMU33, nil, &t115, kO, &eMU33)
+var suvQM = s(&iuvQM, nil, &t116, kO, &euvQM)
+var srUTe = s(&irUTe, nil, &t117, kO, &erUTe)
+var sjsqC = s(&ijsqC, nil, &t118, kO, &ejsqC)
+var sL3OY = s(&iL3OY, nil, &t119, kO, &eL3OY)
+var sPMsy = s(&iPMsy, nil, &t120, kO, &ePMsy)
+var siMNa = s(&iiMNa, nil, &t121, kO, &eiMNa)
+var sGZaG = s(&iGZaG, nil, &t122, kO, &eGZaG)
+var sUsgv = s(&iUsgv, nil, &t123, kO, &eUsgv)
+var swqdK = s(&iwqdK, nil, &t124, kO, &ewqdK)
+var sdxg4 = s(&idxg4, nil, &t125, kO, &edxg4)
+var ssLXv = s(&isLXv, nil, &t126, kO, &esLXv)
+var sTwVs = s(&iTwVs, nil, &t127, kO, &eTwVs)
+var sc5xO = s(&ic5xO, nil, nil, kV, &ec5xO)
+var sznaD = s(&iznaD, &mznaD, nil, kT, &eznaD)
+var sZ1xm = f("selections", &iXL1B, &mXL1B, nil, kL, &eZ1xm)
+var sRotn = f("count", &i44Y0, &m44Y0, nil, kT, &eRotn)
+var s44Y0 = s(&i44Y0, &m44Y0, nil, kT, &e44Y0)
+var sdW3Q = f("min", &icZLm, nil, nil, ki, &edW3Q)
+var sJxi3 = f("max", &icZLm, nil, nil, ki, &eJxi3)
+var s9zwT = s(&i9zwT, &m9zwT, nil, ke, &e9zwT)
+var skK9I = f("T4", &pUnit, nil, nil, kT, &ekK9I)
+var sg9tX = f("A10G", &pUnit, nil, nil, kT, &eg9tX)
+var skBQW = f("L4", &pUnit, nil, nil, kT, &ekBQW)
+var sLo6j = f("L40S", &pUnit, nil, nil, kT, &eLo6j)
+var s6oYa = f("RTX_PRO_SERVER_6000", &pUnit, nil, nil, kT, &e6oYa)
+var sLq7t = f("RTX_PRO_4500", &pUnit, nil, nil, kT, &eLq7t)
+var s31ZV = s(&i31ZV, nil, nil, ks, &e31ZV)
+var s4J0r = s(&i4J0r, &m4J0r, nil, kT, &e4J0r)
+var s3Wxi = f("name", &i9zwT, &m9zwT, nil, ke, &e3Wxi)
+var sPbpb = f("runtime", &i31ZV, nil, nil, ks, &ePbpb)
+var sXL1B = s(&iXL1B, &mXL1B, nil, kL, &eXL1B)
+var sVMDZ = f("member", &i4J0r, &m4J0r, nil, kT, &eVMDZ)
+var shL8c = s(&ihL8c, &mhL8c, nil, kT, &ehL8c)
+var sKoNo = f("min", &icZLm, nil, nil, ki, &eKoNo)
+var sdpAs = f("max", &icZLm, nil, nil, ki, &edpAs)
+var s88LD = s(&i88LD, &m88LD, nil, ke, &e88LD)
+var sWuMu = f("GPU", &pUnit, nil, nil, kT, &eWuMu)
+var skJQx = s(&ikJQx, &mkJQx, nil, kL, &ekJQx)
+var s9FLQ = f("member", &i88LD, &m88LD, nil, ke, &e9FLQ)
+var srhKV = s(&irhKV, &mrhKV, &t128, kT, &erhKV)
+var seVOu = f("message", &iLdlk, nil, nil, ks, &eeVOu)
+var sjR2x = f("context", &i7PY4, &m7PY4, nil, kM, &ejR2x)
+var sQHAT = s(&iQHAT, nil, &t129, ks, &eQHAT)
+var s9bhq = s(&i9bhq, &m9bhq, nil, kT, &e9bhq)
+var s5o9m = f("limitId", &iaYcd, nil, nil, ks, &e5o9m)
+var sQENq = f("count", &im5hA, nil, nil, ki, &eQENq)
+var s8fg3 = s(&i8fg3, &m8fg3, nil, kL, &e8fg3)
+var sz36d = f("member", &i9bhq, &m9bhq, nil, kT, &ez36d)
+var sdKZY = s(&idKZY, &mdKZY, nil, kL, &edKZY)
+var sjPEv = f("member", &iThEc, &mThEc, nil, kT, &ejPEv)
+var siw9R = s(&iiw9R, nil, nil, ks, &eiw9R)
+var svGd1 = s(&ivGd1, &mvGd1, nil, kL, &evGd1)
+var sZsO3 = f("member", &iWJmw, nil, nil, ks, &eZsO3)
+var sKm1p = s(&iKm1p, nil, nil, ks, &eKm1p)
+var sbp33 = s(&ibp33, nil, nil, ks, &ebp33)
+var s9VtI = s(&i9VtI, &m9VtI, nil, kT, &e9VtI)
+var saSAZ = f("environmentId", &iRgdw, nil, nil, ks, &eaSAZ)
+var sH0MA = s(&iH0MA, &mH0MA, nil, kT, &eH0MA)
+var sSOgh = f("environmentId", &iRgdw, nil, nil, ks, &eSOgh)
+var sdgRq = s(&idgRq, &mdgRq, nil, kT, &edgRq)
+var sVCwN = f("queueId", &i5V0Q, nil, nil, ks, &eVCwN)
+var sV9rh = f("jobId", &i00Ac, nil, nil, ks, &eV9rh)
+var s8QDU = f("sessionActions", &i5bjO, &m5bjO, nil, kL, &e8QDU)
+var sJpgr = f("logConfiguration", &iNHzv, &mNHzv, nil, kT, &eJpgr)
+var sBrvp = f("metadata", &iWbe1, &mWbe1, nil, kM, &eBrvp)
+var stF7B = s(&itF7B, &mtF7B, nil, kT, &etF7B)
+var smEM3 = f("sessionActionId", &iceqJ, nil, nil, ks, &emEM3)
+var sMSwG = f("definition", &ifeUv, &mfeUv, nil, kU, &eMSwG)
+var sfeUv = s(&ifeUv, &mfeUv, nil, kU, &efeUv)
+var skBm9 = f("envEnter", &i9VtI, &m9VtI, nil, kT, &ekBm9)
+var sDHFH = f("envExit", &iH0MA, &mH0MA, nil, kT, &eDHFH)
+var sLsN5 = f("taskRun", &irZCP, &mrZCP, nil, kT, &eLsN5)
+var smWs3 = f("syncInputJobAttachments", &iNomr, &mNomr, nil, kT, &emWs3)
+var s5bjO = s(&i5bjO, &m5bjO, nil, kL, &e5bjO)
+var sZqMZ = f("member", &itF7B, &mtF7B, nil, kT, &eZqMZ)
+var sNJCm = s(&iNJCm, &mNJCm, nil, kM, &eNJCm)
+var ssEXX = f("key", &im8VT, nil, nil, ks, &esEXX)
+var sW8j2 = f("value", &idgRq, &mdgRq, nil, kT, &eW8j2)
+var sNomr = s(&iNomr, &mNomr, nil, kT, &eNomr)
+var sAN2u = f("stepId", &ipujO, nil, nil, ks, &eAN2u)
+var srZCP = s(&irZCP, &mrZCP, nil, kT, &erZCP)
+var soNYY = f("taskId", &iHgxQ, nil, nil, ks, &eoNYY)
+var sVCh1 = f("stepId", &ipujO, nil, nil, ks, &eVCh1)
+var sT6T9 = f("parameters", &iDNpB, &mDNpB, &t130, kM, &eT6T9)
+var s8sfu = s(&i8sfu, &m8sfu, nil, kT, &e8sfu)
+var s8OnD = f("manifests", &iI3cd, &mI3cd, nil, kL, &e8OnD)
+var sTMJ0 = f("fileSystem", &iNWtx, &mNWtx, nil, ke, &eTMJ0)
+var sMI81 = s(&iMI81, nil, nil, ks, &eMI81)
+var sC8av = s(&iC8av, nil, nil, ks, &eC8av)
+var s5bNQ = s(&i5bNQ, &m5bNQ, nil, kL, &e5bNQ)
+var s6hbR = f("member", &iC8av, nil, nil, ks, &e6hbR)
+var sHo6E = s(&iHo6E, &mHo6E, nil, ke, &eHo6E)
+var s5y4w = f("NO_SCALING", &pUnit, nil, nil, kT, &e5y4w)
+var smAVm = f("EVENT_BASED_AUTO_SCALING", &pUnit, nil, nil, kT, &emAVm)
+var sVJ9F = s(&iVJ9F, &mVJ9F, nil, ke, &eVJ9F)
+var sJAkA = f("GROWING", &pUnit, nil, nil, kT, &eJAkA)
+var sY9GP = f("STEADY", &pUnit, nil, nil, kT, &eY9GP)
+var sKphX = f("SHRINKING", &pUnit, nil, nil, kT, &eKphX)
+var sxzzn = s(&ixzzn, &mxzzn, &t129, kT, &exzzn)
+var sFo5q = f("accessKeyId", &iQHAT, nil, &t130, ks, &eFo5q)
+var sBawt = f("secretAccessKey", &iqZua, nil, &t130, ks, &eBawt)
+var s1r5W = f("sessionToken", &i0Oh5, nil, &t130, ks, &e1r5W)
+var sstDp = f("expiration", &inIVj, nil, &t131, kt, &estDp)
+var sWIKK = s(&iWIKK, nil, nil, ks, &eWIKK)
+var sXyPp = s(&iXyPp, &mXyPp, nil, kL, &eXyPp)
+var sJYGm = f("member", &ipZHM, &mpZHM, nil, kU, &eJYGm)
+var sk92T = s(&ik92T, &mk92T, nil, kL, &ek92T)
+var s6AnK = f("member", &iCSz7, &mCSz7, nil, kU, &e6AnK)
+var swfxv = s(&iwfxv, &mwfxv, nil, kT, &ewfxv)
+var sogws = f("farmId", &i7tPt, nil, nil, ks, &eogws)
+var s9BlA = f("queueId", &i5V0Q, nil, nil, ks, &e9BlA)
+var sFQ6T = f("jobId", &i00Ac, nil, nil, ks, &eFQ6T)
+var smJoy = f("code", &ifKgX, &mfKgX, nil, ke, &emJoy)
+var sppRe = f("message", &iLdlk, nil, nil, ks, &eppRe)
+var sfKgX = s(&ifKgX, &mfKgX, nil, ke, &efKgX)
+var s5k35 = f("InternalServerErrorException", &pUnit, nil, nil, kT, &e5k35)
+var sNxO7 = f("ResourceNotFoundException", &pUnit, nil, nil, kT, &eNxO7)
+var syxCx = f("ValidationException", &pUnit, nil, nil, kT, &eyxCx)
+var sEFFd = f("AccessDeniedException", &pUnit, nil, nil, kT, &eEFFd)
+var sz0HZ = f("ThrottlingException", &pUnit, nil, nil, kT, &ez0HZ)
+var sSl0B = s(&iSl0B, &mSl0B, nil, kL, &eSl0B)
+var sS2iD = f("member", &iwfxv, &mwfxv, nil, kT, &eS2iD)
+var sAa6j = s(&iAa6j, &mAa6j, nil, kT, &eAa6j)
+var sA90s = f("farmId", &i7tPt, nil, nil, ks, &eA90s)
+var sJZfu = f("queueId", &i5V0Q, nil, nil, ks, &eJZfu)
+var serje = f("jobId", &i00Ac, nil, nil, ks, &eerje)
+var suIkD = s(&iuIkD, &muIkD, nil, kL, &euIkD)
+var sdbXR = f("member", &iAa6j, &mAa6j, nil, kT, &edbXR)
+var sJfBx = s(&iJfBx, &mJfBx, nil, kT, &eJfBx)
+var sc1Cd = f("farmId", &i7tPt, nil, nil, ks, &ec1Cd)
+var s2r6q = f("queueId", &i5V0Q, nil, nil, ks, &e2r6q)
+var sbblX = f("jobId", &i00Ac, nil, nil, ks, &ebblX)
+var srfNU = f("name", &iz9PM, nil, nil, ks, &erfNU)
+var sfAIc = f("lifecycleStatus", &i22zS, &m22zS, nil, ke, &efAIc)
+var s57Ia = f("lifecycleStatusMessage", &iLdlk, nil, nil, ks, &e57Ia)
+var sBCzS = f("priority", &id0Sv, nil, nil, ki, &eBCzS)
+var sVuIp = f("createdAt", &i03K6, nil, &t132, kt, &eVuIp)
+var slYeP = f("createdBy", &iwEVg, nil, nil, ks, &elYeP)
+var svqUc = f("updatedAt", &iN0WB, nil, &t132, kt, &evqUc)
+var s6U9S = f("updatedBy", &ixlrl, nil, nil, ks, &e6U9S)
+var sJq31 = f("startedAt", &i3YzQ, nil, &t132, kt, &eJq31)
+var szIn4 = f("endedAt", &iNG2B, nil, &t132, kt, &ezIn4)
+var s1qSd = f("taskRunStatus", &iSYpK, &mSYpK, nil, ke, &e1qSd)
+var siHIH = f("targetTaskRunStatus", &iRpIK, &mRpIK, nil, ke, &eiHIH)
+var sgvef = f("taskRunStatusCounts", &ir67l, &mr67l, nil, kM, &egvef)
+var sF5Nu = f("taskFailureRetryCount", &iGK7y, nil, nil, ki, &eF5Nu)
+var sfrIu = f("storageProfileId", &iWJmw, nil, nil, ks, &efrIu)
+var sFe20 = f("maxFailedTasksCount", &iczTx, nil, nil, ki, &eFe20)
+var s8a3a = f("maxRetriesPerTask", &i7qJT, nil, nil, ki, &e8a3a)
+var sLppr = f("parameters", &i6f0c, &m6f0c, &t130, kM, &eLppr)
+var s8F3Z = f("attachments", &i8sfu, &m8sfu, nil, kT, &e8F3Z)
+var svOim = f("description", &i9KFk, nil, &t130, ks, &evOim)
+var sskzl = f("maxWorkerCount", &iPBig, nil, nil, ki, &eskzl)
+var sWEJO = f("sourceJobId", &i00Ac, nil, nil, ks, &eWEJO)
+var sEuqr = s(&iEuqr, &mEuqr, nil, kL, &eEuqr)
+var sYdbM = f("member", &iJfBx, &mJfBx, nil, kT, &eYdbM)
+var sq9zy = s(&iq9zy, &mq9zy, nil, kT, &eq9zy)
+var sKXvk = f("farmId", &i7tPt, nil, nil, ks, &eKXvk)
+var sgCSA = f("queueId", &i5V0Q, nil, nil, ks, &egCSA)
+var sM3Y9 = f("jobId", &i00Ac, nil, nil, ks, &eM3Y9)
+var s7nlo = f("sessionActionId", &iceqJ, nil, nil, ks, &e7nlo)
+var s8r2V = f("code", &igOcq, &mgOcq, nil, ke, &e8r2V)
+var svJmO = f("message", &iLdlk, nil, nil, ks, &evJmO)
+var sgOcq = s(&igOcq, &mgOcq, nil, ke, &egOcq)
+var sUmVK = f("InternalServerErrorException", &pUnit, nil, nil, kT, &eUmVK)
+var slNCi = f("ResourceNotFoundException", &pUnit, nil, nil, kT, &elNCi)
+var sbJRE = f("ValidationException", &pUnit, nil, nil, kT, &ebJRE)
+var scDR3 = s(&icDR3, &mcDR3, nil, kL, &ecDR3)
+var sRtv2 = f("member", &iq9zy, &mq9zy, nil, kT, &eRtv2)
+var sd17n = s(&id17n, &md17n, nil, kT, &ed17n)
+var sNZ97 = f("farmId", &i7tPt, nil, nil, ks, &eNZ97)
+var sQbZ2 = f("queueId", &i5V0Q, nil, nil, ks, &eQbZ2)
+var sbuQQ = f("jobId", &i00Ac, nil, nil, ks, &ebuQQ)
+var shlGp = f("sessionActionId", &iceqJ, nil, nil, ks, &ehlGp)
+var sJoM4 = s(&iJoM4, &mJoM4, nil, kL, &eJoM4)
+var sp3eL = f("member", &id17n, &md17n, nil, kT, &ep3eL)
+var sMvbV = s(&iMvbV, &mMvbV, nil, kT, &eMvbV)
+var sSBt9 = f("farmId", &i7tPt, nil, nil, ks, &eSBt9)
+var s47W5 = f("queueId", &i5V0Q, nil, nil, ks, &e47W5)
+var siIEZ = f("jobId", &i00Ac, nil, nil, ks, &eiIEZ)
+var sbSyG = f("sessionActionId", &iceqJ, nil, nil, ks, &ebSyG)
+var smI4j = f("status", &ikbrp, &mkbrp, nil, ke, &emI4j)
+var szh2L = f("startedAt", &i3YzQ, nil, &t132, kt, &ezh2L)
+var syibG = f("endedAt", &iNG2B, nil, &t132, kt, &eyibG)
+var suTPJ = f("workerUpdatedAt", &inIVj, nil, &t132, kt, &euTPJ)
+var sOPlQ = f("progressPercent", &iKkQi, nil, nil, kf, &eOPlQ)
+var soo3a = f("manifests", &iZpeu, &mZpeu, nil, kL, &eoo3a)
+var s7fZA = f("sessionId", &im8VT, nil, nil, ks, &e7fZA)
+var sQcNl = f("processExitCode", &i4qlu, nil, nil, ki, &eQcNl)
+var sZ9Qy = f("progressMessage", &iPzsk, nil, &t130, ks, &eZ9Qy)
+var spAUq = f("acquiredLimits", &i8fg3, &m8fg3, nil, kL, &epAUq)
+var sTema = f("definition", &ibYcb, &mbYcb, nil, kU, &eTema)
+var sQj8x = s(&iQj8x, &mQj8x, nil, kL, &eQj8x)
+var sECyQ = f("member", &iMvbV, &mMvbV, nil, kT, &eECyQ)
+var s447X = s(&i447X, &m447X, nil, kT, &e447X)
+var srAct = f("farmId", &i7tPt, nil, nil, ks, &erAct)
+var sAUwk = f("queueId", &i5V0Q, nil, nil, ks, &eAUwk)
+var s9IgA = f("jobId", &i00Ac, nil, nil, ks, &e9IgA)
+var symU5 = f("sessionId", &im8VT, nil, nil, ks, &eymU5)
+var sdwJx = f("code", &inxIY, &mnxIY, nil, ke, &edwJx)
+var s21OT = f("message", &iLdlk, nil, nil, ks, &e21OT)
+var snxIY = s(&inxIY, &mnxIY, nil, ke, &enxIY)
+var suidl = f("InternalServerErrorException", &pUnit, nil, nil, kT, &euidl)
+var sa30F = f("ResourceNotFoundException", &pUnit, nil, nil, kT, &ea30F)
+var sLguW = f("ValidationException", &pUnit, nil, nil, kT, &eLguW)
+var sp16o = s(&ip16o, &mp16o, nil, kL, &ep16o)
+var s1sG2 = f("member", &i447X, &m447X, nil, kT, &e1sG2)
+var shibK = s(&ihibK, &mhibK, nil, kT, &ehibK)
+var syIDh = f("farmId", &i7tPt, nil, nil, ks, &eyIDh)
+var sFMkp = f("queueId", &i5V0Q, nil, nil, ks, &eFMkp)
+var sKptH = f("jobId", &i00Ac, nil, nil, ks, &eKptH)
+var sC4jr = f("sessionId", &im8VT, nil, nil, ks, &eC4jr)
+var suU8x = s(&iuU8x, &muU8x, nil, kL, &euU8x)
+var shhu6 = f("member", &ihibK, &mhibK, nil, kT, &ehhu6)
+var smmOy = s(&immOy, &mmmOy, nil, kT, &emmOy)
+var sDFDR = f("farmId", &i7tPt, nil, nil, ks, &eDFDR)
+var sUIAk = f("queueId", &i5V0Q, nil, nil, ks, &eUIAk)
+var s5Vks = f("jobId", &i00Ac, nil, nil, ks, &e5Vks)
+var s9Abe = f("sessionId", &im8VT, nil, nil, ks, &e9Abe)
+var suDUb = f("fleetId", &igFJB, nil, nil, ks, &euDUb)
+var spCR9 = f("workerId", &it60x, nil, nil, ks, &epCR9)
+var sZdkl = f("startedAt", &i3YzQ, nil, &t132, kt, &eZdkl)
+var sp7AD = f("lifecycleStatus", &izSja, &mzSja, nil, ke, &ep7AD)
+var s4YDm = f("endedAt", &iNG2B, nil, &t132, kt, &e4YDm)
+var sL13N = f("targetLifecycleStatus", &iLQfC, &mLQfC, nil, ke, &eL13N)
+var svDJP = f("updatedAt", &iN0WB, nil, &t132, kt, &evDJP)
+var s2UQW = f("updatedBy", &ixlrl, nil, nil, ks, &e2UQW)
+var sgtyP = f("log", &iNHzv, &mNHzv, nil, kT, &egtyP)
+var s2hC1 = f("hostProperties", &iUWee, &mUWee, nil, kT, &e2hC1)
+var sPJrL = f("workerLog", &iNHzv, &mNHzv, nil, kT, &ePJrL)
+var syWZA = s(&iyWZA, &myWZA, nil, kL, &eyWZA)
+var souJl = f("member", &immOy, &mmmOy, nil, kT, &eouJl)
+var sfeA0 = s(&ifeA0, &mfeA0, nil, kT, &efeA0)
+var stBGh = f("farmId", &i7tPt, nil, nil, ks, &etBGh)
+var srnwq = f("queueId", &i5V0Q, nil, nil, ks, &ernwq)
+var sPLmb = f("jobId", &i00Ac, nil, nil, ks, &ePLmb)
+var sjEQE = f("stepId", &ipujO, nil, nil, ks, &ejEQE)
+var s8HwX = f("code", &iecF8, &mecF8, nil, ke, &e8HwX)
+var s9AoS = f("message", &iLdlk, nil, nil, ks, &e9AoS)
+var secF8 = s(&iecF8, &mecF8, nil, ke, &eecF8)
+var sOqVu = f("InternalServerErrorException", &pUnit, nil, nil, kT, &eOqVu)
+var saldf = f("ResourceNotFoundException", &pUnit, nil, nil, kT, &ealdf)
+var saHsZ = f("ValidationException", &pUnit, nil, nil, kT, &eaHsZ)
+var slH8U = f("AccessDeniedException", &pUnit, nil, nil, kT, &elH8U)
+var sGejO = f("ThrottlingException", &pUnit, nil, nil, kT, &eGejO)
+var sLf8P = s(&iLf8P, &mLf8P, nil, kL, &eLf8P)
+var sKKoO = f("member", &ifeA0, &mfeA0, nil, kT, &eKKoO)
+var srovx = s(&irovx, &mrovx, nil, kT, &erovx)
+var sod6Y = f("farmId", &i7tPt, nil, nil, ks, &eod6Y)
+var sr2tM = f("queueId", &i5V0Q, nil, nil, ks, &er2tM)
+var sdanZ = f("jobId", &i00Ac, nil, nil, ks, &edanZ)
+var sYznT = f("stepId", &ipujO, nil, nil, ks, &eYznT)
+var sFSsP = s(&iFSsP, &mFSsP, nil, kL, &eFSsP)
+var stW5l = f("member", &irovx, &mrovx, nil, kT, &etW5l)
+var sBjpt = s(&iBjpt, &mBjpt, nil, kT, &eBjpt)
+var sqggK = f("farmId", &i7tPt, nil, nil, ks, &eqggK)
+var sfEFY = f("queueId", &i5V0Q, nil, nil, ks, &efEFY)
+var sumGA = f("jobId", &i00Ac, nil, nil, ks, &eumGA)
+var sS4QE = f("stepId", &ipujO, nil, nil, ks, &eS4QE)
+var sXnxy = f("name", &i2D9i, nil, nil, ks, &eXnxy)
+var sOITZ = f("lifecycleStatus", &i450F, &m450F, nil, ke, &eOITZ)
+var sKZgl = f("lifecycleStatusMessage", &iLdlk, nil, nil, ks, &eKZgl)
+var sEtvj = f("taskRunStatus", &iSYpK, &mSYpK, nil, ke, &eEtvj)
+var s4Gx0 = f("taskRunStatusCounts", &ir67l, &mr67l, nil, kM, &e4Gx0)
+var sq1z3 = f("taskFailureRetryCount", &iGK7y, nil, nil, ki, &eq1z3)
+var ssEJ5 = f("targetTaskRunStatus", &ipzLx, &mpzLx, nil, ke, &esEJ5)
+var s021K = f("createdAt", &i03K6, nil, &t132, kt, &e021K)
+var s3FFe = f("createdBy", &iwEVg, nil, nil, ks, &e3FFe)
+var sOeXW = f("updatedAt", &iN0WB, nil, &t132, kt, &eOeXW)
+var s49Gs = f("updatedBy", &ixlrl, nil, nil, ks, &e49Gs)
+var sitS2 = f("startedAt", &i3YzQ, nil, &t132, kt, &eitS2)
+var sE1wG = f("endedAt", &iNG2B, nil, &t132, kt, &eE1wG)
+var sukmY = f("dependencyCounts", &inZTg, &mnZTg, nil, kT, &eukmY)
+var sssPS = f("requiredCapabilities", &ifq7N, &mfq7N, nil, kT, &essPS)
+var sRgNI = f("parameterSpace", &iki2i, &mki2i, nil, kT, &eRgNI)
+var s7xZs = f("description", &ictsE, nil, &t130, ks, &e7xZs)
+var sPHTT = s(&iPHTT, &mPHTT, nil, kL, &ePHTT)
+var sWlJ6 = f("member", &iBjpt, &mBjpt, nil, kT, &eWlJ6)
+var s1O8T = s(&i1O8T, &m1O8T, nil, kT, &e1O8T)
+var sGfQu = f("farmId", &i7tPt, nil, nil, ks, &eGfQu)
+var s9O8S = f("queueId", &i5V0Q, nil, nil, ks, &e9O8S)
+var sIEyG = f("jobId", &i00Ac, nil, nil, ks, &eIEyG)
+var sXdxw = f("stepId", &ipujO, nil, nil, ks, &eXdxw)
+var s4UUT = f("taskId", &iHgxQ, nil, nil, ks, &e4UUT)
+var ss5ul = f("code", &id6LE, &md6LE, nil, ke, &es5ul)
+var sYC52 = f("message", &iLdlk, nil, nil, ks, &eYC52)
+var sd6LE = s(&id6LE, &md6LE, nil, ke, &ed6LE)
+var sewYJ = f("InternalServerErrorException", &pUnit, nil, nil, kT, &eewYJ)
+var sky5E = f("ResourceNotFoundException", &pUnit, nil, nil, kT, &eky5E)
+var setOo = f("ValidationException", &pUnit, nil, nil, kT, &eetOo)
+var smKyN = f("AccessDeniedException", &pUnit, nil, nil, kT, &emKyN)
+var s5gDX = f("ThrottlingException", &pUnit, nil, nil, kT, &e5gDX)
+var s0oEU = s(&i0oEU, &m0oEU, nil, kL, &e0oEU)
+var sAPfu = f("member", &i1O8T, &m1O8T, nil, kT, &eAPfu)
+var szDgs = s(&izDgs, &mzDgs, nil, kT, &ezDgs)
+var stH7l = f("farmId", &i7tPt, nil, nil, ks, &etH7l)
+var sOJOk = f("queueId", &i5V0Q, nil, nil, ks, &eOJOk)
+var sZmSN = f("jobId", &i00Ac, nil, nil, ks, &eZmSN)
+var sdabi = f("stepId", &ipujO, nil, nil, ks, &edabi)
+var sI0Jm = f("taskId", &iHgxQ, nil, nil, ks, &eI0Jm)
+var sn2PN = s(&in2PN, &mn2PN, nil, kL, &en2PN)
+var s6Hl7 = f("member", &izDgs, &mzDgs, nil, kT, &e6Hl7)
+var sySf7 = s(&iySf7, &mySf7, nil, kT, &eySf7)
+var sui2i = f("farmId", &i7tPt, nil, nil, ks, &eui2i)
+var s03Y2 = f("queueId", &i5V0Q, nil, nil, ks, &e03Y2)
+var smSzm = f("jobId", &i00Ac, nil, nil, ks, &emSzm)
+var ssmeC = f("stepId", &ipujO, nil, nil, ks, &esmeC)
+var sfJ95 = f("taskId", &iHgxQ, nil, nil, ks, &efJ95)
+var sUviH = f("createdAt", &i03K6, nil, &t132, kt, &eUviH)
+var s9RId = f("createdBy", &iwEVg, nil, nil, ks, &e9RId)
+var sLwUL = f("runStatus", &iSYpK, &mSYpK, nil, ke, &eLwUL)
+var sUf40 = f("targetRunStatus", &izjtg, &mzjtg, nil, ke, &eUf40)
+var smr7G = f("failureRetryCount", &iMFI2, nil, nil, ki, &emr7G)
+var snBB6 = f("startedAt", &i3YzQ, nil, &t132, kt, &enBB6)
+var svXFR = f("endedAt", &iNG2B, nil, &t132, kt, &evXFR)
+var sMRWZ = f("updatedAt", &iN0WB, nil, &t132, kt, &eMRWZ)
+var sGBGP = f("updatedBy", &ixlrl, nil, nil, ks, &eGBGP)
+var sxagY = f("latestSessionActionId", &iceqJ, nil, nil, ks, &exagY)
+var su9o2 = f("parameters", &iDNpB, &mDNpB, &t130, kM, &eu9o2)
+var sXv9b = s(&iXv9b, &mXv9b, nil, kL, &eXv9b)
+var sTCup = f("member", &iySf7, &mySf7, nil, kT, &eTCup)
+var sZ5fP = s(&iZ5fP, &mZ5fP, nil, kT, &eZ5fP)
+var s3QcT = f("farmId", &i7tPt, nil, nil, ks, &e3QcT)
+var s4l3a = f("fleetId", &igFJB, nil, nil, ks, &e4l3a)
+var suCLG = f("workerId", &it60x, nil, nil, ks, &euCLG)
+var sslWq = f("code", &i4Tac, &m4Tac, nil, ke, &eslWq)
+var sKB8v = f("message", &iLdlk, nil, nil, ks, &eKB8v)
+var s4Tac = s(&i4Tac, &m4Tac, nil, ke, &e4Tac)
+var sGLZA = f("InternalServerErrorException", &pUnit, nil, nil, kT, &eGLZA)
+var s19cU = f("ResourceNotFoundException", &pUnit, nil, nil, kT, &e19cU)
+var sy3ex = f("ValidationException", &pUnit, nil, nil, kT, &ey3ex)
+var skkbb = s(&ikkbb, &mkkbb, nil, kL, &ekkbb)
+var sJSWV = f("member", &iZ5fP, &mZ5fP, nil, kT, &eJSWV)
+var sJn7b = s(&iJn7b, &mJn7b, nil, kT, &eJn7b)
+var sYd37 = f("farmId", &i7tPt, nil, nil, ks, &eYd37)
+var sBrud = f("fleetId", &igFJB, nil, nil, ks, &eBrud)
+var svJcX = f("workerId", &it60x, nil, nil, ks, &evJcX)
+var sEcMZ = s(&iEcMZ, &mEcMZ, nil, kL, &eEcMZ)
+var sMRvu = f("member", &iJn7b, &mJn7b, nil, kT, &eMRvu)
+var sj0D2 = s(&ij0D2, &mj0D2, nil, kT, &ej0D2)
+var sJZJZ = f("farmId", &i7tPt, nil, nil, ks, &eJZJZ)
+var ssIjh = f("fleetId", &igFJB, nil, nil, ks, &esIjh)
+var s5LXe = f("workerId", &it60x, nil, nil, ks, &e5LXe)
+var sbcpV = f("hostProperties", &iUWee, &mUWee, nil, kT, &ebcpV)
+var s1iGk = f("status", &i0rX5, &m0rX5, nil, ke, &e1iGk)
+var saIyL = f("log", &iNHzv, &mNHzv, nil, kT, &eaIyL)
+var sUZMp = f("createdAt", &i03K6, nil, &t132, kt, &eUZMp)
+var sBu7N = f("createdBy", &iwEVg, nil, nil, ks, &eBu7N)
+var sEAqP = f("updatedAt", &iN0WB, nil, &t132, kt, &eEAqP)
+var sGF8O = f("updatedBy", &ixlrl, nil, nil, ks, &eGF8O)
+var s7NBT = s(&i7NBT, &m7NBT, nil, kL, &e7NBT)
+var sceNZ = f("member", &ij0D2, &mj0D2, nil, kT, &eceNZ)
+var scftf = s(&icftf, &mcftf, nil, kT, &ecftf)
+var s7njc = f("farmId", &i7tPt, nil, nil, ks, &e7njc)
+var sCANz = f("queueId", &i5V0Q, nil, nil, ks, &eCANz)
+var shQYJ = f("jobId", &i00Ac, nil, nil, ks, &ehQYJ)
+var sLUp0 = f("code", &i42lk, &m42lk, nil, ke, &eLUp0)
+var swXkT = f("message", &iLdlk, nil, nil, ks, &ewXkT)
+var s42lk = s(&i42lk, &m42lk, nil, ke, &e42lk)
+var s86nA = f("ConflictException", &pUnit, nil, nil, kT, &e86nA)
+var sB6vR = f("InternalServerErrorException", &pUnit, nil, nil, kT, &eB6vR)
+var su6So = f("ResourceNotFoundException", &pUnit, nil, nil, kT, &eu6So)
+var s80yA = f("ValidationException", &pUnit, nil, nil, kT, &e80yA)
+var sgGnf = f("AccessDeniedException", &pUnit, nil, nil, kT, &egGnf)
+var syKfO = f("ThrottlingException", &pUnit, nil, nil, kT, &eyKfO)
+var scTjc = s(&icTjc, &mcTjc, nil, kL, &ecTjc)
+var sX5bM = f("member", &icftf, &mcftf, nil, kT, &eX5bM)
+var sKvSH = s(&iKvSH, &mKvSH, nil, kT, &eKvSH)
+var s1GrB = f("farmId", &i7tPt, nil, nil, ks, &e1GrB)
+var sJ5nr = f("queueId", &i5V0Q, nil, nil, ks, &eJ5nr)
+var snyEY = f("jobId", &i00Ac, nil, nil, ks, &enyEY)
+var sdE4E = f("targetTaskRunStatus", &iRpIK, &mRpIK, nil, ke, &edE4E)
+var sBJp3 = f("priority", &id0Sv, nil, nil, ki, &eBJp3)
+var s13Lv = f("maxFailedTasksCount", &iczTx, nil, nil, ki, &e13Lv)
+var spywO = f("maxRetriesPerTask", &i7qJT, nil, nil, ki, &epywO)
+var sCWPT = f("lifecycleStatus", &ikXiA, &mkXiA, nil, ke, &eCWPT)
+var sM8Mu = f("maxWorkerCount", &iPBig, nil, nil, ki, &eM8Mu)
+var sEAwn = f("name", &iz9PM, nil, nil, ks, &eEAwn)
+var sxsYD = f("description", &iDVXE, nil, &t130, ks, &exsYD)
+var sywsm = s(&iywsm, &mywsm, nil, kL, &eywsm)
+var sj6eX = f("member", &iKvSH, &mKvSH, nil, kT, &ej6eX)
+var sznvP = s(&iznvP, &mznvP, nil, kT, &eznvP)
+var sjfoq = f("farmId", &i7tPt, nil, nil, ks, &ejfoq)
+var sd6DR = f("queueId", &i5V0Q, nil, nil, ks, &ed6DR)
+var sMVU1 = f("jobId", &i00Ac, nil, nil, ks, &eMVU1)
+var s5rwV = f("stepId", &ipujO, nil, nil, ks, &e5rwV)
+var saMZF = f("taskId", &iHgxQ, nil, nil, ks, &eaMZF)
+var sZ8s2 = f("code", &iyGz8, &myGz8, nil, ke, &eZ8s2)
+var sQl8x = f("message", &iLdlk, nil, nil, ks, &eQl8x)
+var syGz8 = s(&iyGz8, &myGz8, nil, ke, &eyGz8)
+var s0kyj = f("ConflictException", &pUnit, nil, nil, kT, &e0kyj)
+var shaJd = f("InternalServerErrorException", &pUnit, nil, nil, kT, &ehaJd)
+var sT6T3 = f("ResourceNotFoundException", &pUnit, nil, nil, kT, &eT6T3)
+var spIFT = f("ValidationException", &pUnit, nil, nil, kT, &epIFT)
+var sQP4a = f("AccessDeniedException", &pUnit, nil, nil, kT, &eQP4a)
+var sdSZf = f("ThrottlingException", &pUnit, nil, nil, kT, &edSZf)
+var sViSy = s(&iViSy, &mViSy, nil, kL, &eViSy)
+var sWvKS = f("member", &iznvP, &mznvP, nil, kT, &eWvKS)
+var sbcEj = s(&ibcEj, &mbcEj, nil, kT, &ebcEj)
+var s25Xv = f("farmId", &i7tPt, nil, nil, ks, &e25Xv)
+var sMk46 = f("queueId", &i5V0Q, nil, nil, ks, &eMk46)
+var sDRme = f("jobId", &i00Ac, nil, nil, ks, &eDRme)
+var srelH = f("stepId", &ipujO, nil, nil, ks, &erelH)
+var sZub9 = f("taskId", &iHgxQ, nil, nil, ks, &eZub9)
+var sSPRJ = f("targetRunStatus", &izjtg, &mzjtg, nil, ke, &eSPRJ)
+var sbi5f = s(&ibi5f, &mbi5f, nil, kL, &ebi5f)
+var sBhFP = f("member", &ibcEj, &mbcEj, nil, kT, &eBhFP)
+var swvdT = s(&iwvdT, nil, nil, ks, &ewvdT)
+var sXDrg = s(&iXDrg, &mXDrg, nil, kL, &eXDrg)
+var s0XdM = f("member", &iwvdT, nil, nil, ks, &e0XdM)
+var sFXf9 = s(&iFXf9, nil, nil, ks, &eFXf9)
+var sw4ch = s(&iw4ch, &mw4ch, nil, kL, &ew4ch)
+var sgJ1Q = f("member", &iDIx7, &mDIx7, nil, kT, &egJ1Q)
+var slWiW = s(&ilWiW, &mlWiW, nil, kL, &elWiW)
+var sT2vk = f("member", &iWd3B, &mWd3B, nil, kT, &eT2vk)
+var sDIx7 = s(&iDIx7, &mDIx7, nil, kT, &eDIx7)
+var sc6QV = f("type", &ilYfK, &mlYfK, nil, ke, &ec6QV)
+var ssVRR = f("thresholdPercentage", &iElsC, nil, nil, kf, &esVRR)
+var sA1Q2 = f("description", &iaKgY, nil, &t130, ks, &eA1Q2)
+var sWd3B = s(&iWd3B, &mWd3B, nil, kT, &eWd3B)
+var stuTn = f("type", &ilYfK, &mlYfK, nil, ke, &etuTn)
+var sBYlv = f("thresholdPercentage", &iElsC, nil, nil, kf, &eBYlv)
+var slYfK = s(&ilYfK, &mlYfK, nil, ke, &elYfK)
+var sRpV1 = f("STOP_SCHEDULING_AND_COMPLETE_TASKS", &pUnit, nil, nil, kT, &eRpV1)
+var sTQV4 = f("STOP_SCHEDULING_AND_CANCEL_TASKS", &pUnit, nil, nil, kT, &eTQV4)
+var sgTWq = s(&igTWq, nil, nil, ks, &egTWq)
+var srMiy = s(&irMiy, &mrMiy, nil, kU, &erMiy)
+var snn6b = f("fixed", &idw0u, &mdw0u, nil, kT, &enn6b)
+var sF7Fg = s(&iF7Fg, &mF7Fg, nil, ke, &eF7Fg)
+var s3J1n = f("ACTIVE", &pUnit, nil, nil, kT, &e3J1n)
+var saz7Q = f("INACTIVE", &pUnit, nil, nil, kT, &eaz7Q)
+var sNNk0 = s(&iNNk0, &mNNk0, nil, kL, &eNNk0)
+var s1qMz = f("member", &iHLxl, &mHLxl, nil, kT, &e1qMz)
+var sHLxl = s(&iHLxl, &mHLxl, nil, kT, &eHLxl)
+var smyok = f("budgetId", &igTWq, nil, nil, ks, &emyok)
+var sf36O = f("usageTrackingResource", &iz04v, &mz04v, nil, kU, &ef36O)
+var s3c4k = f("status", &iF7Fg, &mF7Fg, nil, ke, &e3c4k)
+var sXWat = f("displayName", &iSKtp, nil, nil, ks, &eXWat)
+var s0MYj = f("approximateDollarLimit", &iYN9g, nil, nil, kf, &e0MYj)
+var stRKL = f("usages", &iKMiw, &mKMiw, nil, kT, &etRKL)
+var sLJVo = f("createdBy", &iwEVg, nil, nil, ks, &eLJVo)
+var smZ04 = f("createdAt", &i03K6, nil, &t132, kt, &emZ04)
+var sMUrH = f("updatedBy", &ixlrl, nil, nil, ks, &eMUrH)
+var sMjcI = f("updatedAt", &iN0WB, nil, &t132, kt, &eMjcI)
+var sMd5z = f("description", &iaKgY, nil, &t130, ks, &eMd5z)
+var spHEJ = s(&ipHEJ, &mpHEJ, nil, kM, &epHEJ)
+var sNQZb = f("key", &im8VT, nil, nil, ks, &eNQZb)
+var sndhb = f("value", &ilvHy, &mlvHy, nil, kL, &endhb)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var sGeOE = s(&iGeOE, nil, nil, ks, &eGeOE)
+var sbUk0 = s(&ibUk0, &mbUk0, nil, ke, &ebUk0)
+var sAOPE = f("EQUAL", &pUnit, nil, nil, kT, &eAOPE)
+var sTenT = f("NOT_EQUAL", &pUnit, nil, nil, kT, &eTenT)
+var sfIb4 = f("GREATER_THAN_EQUAL_TO", &pUnit, nil, nil, kT, &efIb4)
+var sWMIJ = f("GREATER_THAN", &pUnit, nil, nil, kT, &eWMIJ)
+var sSejP = f("LESS_THAN_EQUAL_TO", &pUnit, nil, nil, kT, &eSejP)
+var swygN = f("LESS_THAN", &pUnit, nil, nil, kT, &ewygN)
+var sSHRt = f("ANY_EQUALS", &pUnit, nil, nil, kT, &eSHRt)
+var sFt8R = f("ALL_NOT_EQUALS", &pUnit, nil, nil, kT, &eFt8R)
+var sQAKF = s(&iQAKF, &mQAKF, nil, ke, &eQAKF)
+var s6Quj = f("SUCCEEDED", &pUnit, nil, nil, kT, &e6Quj)
+var s7YbT = f("FAILED", &pUnit, nil, nil, kT, &e7YbT)
+var sQeVD = f("INTERRUPTED", &pUnit, nil, nil, kT, &eQeVD)
+var sIwyR = f("CANCELED", &pUnit, nil, nil, kT, &eIwyR)
+var sVYgr = f("NEVER_ATTEMPTED", &pUnit, nil, nil, kT, &eVYgr)
+var srXRE = s(&irXRE, &mrXRE, &t133, kT, &erXRE)
+var sXdI4 = f("message", &iLdlk, nil, nil, ks, &eXdI4)
+var sjEja = f("reason", &ie7bz, &me7bz, nil, ke, &ejEja)
+var suFRI = f("resourceId", &iLdlk, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &iLdlk, nil, nil, ks, &erLQn)
+var sUT6L = f("context", &i7PY4, &m7PY4, nil, kM, &eUT6L)
+var se7bz = s(&ie7bz, &me7bz, nil, ke, &ee7bz)
+var sbHHL = f("CONFLICT_EXCEPTION", &pUnit, nil, nil, kT, &ebHHL)
+var sJV2X = f("CONCURRENT_MODIFICATION", &pUnit, nil, nil, kT, &eJV2X)
+var sCgni = f("RESOURCE_ALREADY_EXISTS", &pUnit, nil, nil, kT, &eCgni)
+var sZYm3 = f("RESOURCE_IN_USE", &pUnit, nil, nil, kT, &eZYm3)
+var sUWWB = f("STATUS_CONFLICT", &pUnit, nil, nil, kT, &eUWWB)
+var sYN9g = s(&iYN9g, nil, nil, kf, &eYN9g)
+var sKMiw = s(&iKMiw, &mKMiw, nil, kT, &eKMiw)
+var sUr9Y = f("approximateDollarUsage", &pFloat, nil, nil, kf, &eUr9Y)
+var ssOJ9 = s(&isOJ9, nil, nil, kf, &esOJ9)
+var s8Jee = s(&i8Jee, &m8Jee, nil, ke, &e8Jee)
+var s1bTI = f("X86_64", &pUnit, nil, nil, kT, &e1bTI)
+var s49ZC = f("ARM64", &pUnit, nil, nil, kT, &e49ZC)
+var s03K6 = s(&i03K6, nil, &t131, kt, &e03K6)
+var swEVg = s(&iwEVg, nil, nil, ks, &ewEVg)
+var sXn0g = s(&iXn0g, &mXn0g, nil, ke, &eXn0g)
+var sH7Ry = f("READY", &pUnit, nil, nil, kT, &eH7Ry)
+var s04nA = f("SUSPENDED", &pUnit, nil, nil, kT, &e04nA)
+var sKWe5 = s(&iKWe5, &mKWe5, nil, kT, &eKWe5)
+var scAsf = f("standbyWorkerCount", &icZLm, nil, nil, ki, &ecAsf)
+var swxO7 = f("workerIdleDurationSeconds", &icZLm, nil, nil, ki, &ewxO7)
+var sAVtN = f("scaleOutWorkersPerMinute", &im5hA, nil, nil, ki, &eAVtN)
+var sEggn = s(&iEggn, &mEggn, nil, kT, &eEggn)
+var sesJK = f("mode", &iHo6E, &mHo6E, nil, ke, &eesJK)
+var s1wKG = f("autoScalingConfiguration", &iKWe5, &mKWe5, nil, kT, &e1wKG)
+var s3vow = f("workerCapabilities", &iHFBn, &mHFBn, nil, kT, &e3vow)
+var sIgyp = f("storageProfileId", &iWJmw, nil, nil, ks, &eIgyp)
+var srcTq = f("tagPropagationMode", &ireAX, &mreAX, nil, ke, &ercTq)
+var sYa5k = s(&iYa5k, &mYa5k, nil, ke, &eYa5k)
+var sxhPa = f("WINDOWS", &pUnit, nil, nil, kT, &exhPa)
+var sqsWB = f("LINUX", &pUnit, nil, nil, kT, &eqsWB)
+var s1exF = f("MACOS", &pUnit, nil, nil, kT, &e1exF)
+var sHFBn = s(&iHFBn, &mHFBn, nil, kT, &eHFBn)
+var sVhnn = f("vCpuCount", &iUzMX, &mUzMX, nil, kT, &eVhnn)
+var svTWP = f("memoryMiB", &iI0tk, &mI0tk, nil, kT, &evTWP)
+var sbqAL = f("acceleratorTypes", &ikJQx, &mkJQx, nil, kL, &ebqAL)
+var sPbsS = f("acceleratorCount", &i44Y0, &m44Y0, nil, kT, &ePbsS)
+var sw50r = f("acceleratorTotalMemoryMiB", &ihL8c, &mhL8c, nil, kT, &ew50r)
+var sz4sk = f("osFamily", &iYa5k, &mYa5k, nil, ke, &ez4sk)
+var smYyK = f("cpuArchitectureType", &i8Jee, &m8Jee, nil, ke, &emYyK)
+var swtgS = f("customAmounts", &iF2qt, &mF2qt, nil, kL, &ewtgS)
+var s6wOL = f("customAttributes", &iAQhb, &mAQhb, nil, kL, &e6wOL)
+var sF2qt = s(&iF2qt, &mF2qt, nil, kL, &eF2qt)
+var siRHj = f("member", &iTN3g, &mTN3g, nil, kT, &eiRHj)
+var sAQhb = s(&iAQhb, &mAQhb, nil, kL, &eAQhb)
+var ss9Oy = f("member", &irM1Z, &mrM1Z, nil, kT, &es9Oy)
+var seHv2 = s(&ieHv2, &meHv2, nil, kT, &eeHv2)
+var s6iJD = f("name", &iLdlk, nil, nil, ks, &e6iJD)
+var sNAt1 = f("operator", &ibUk0, &mbUk0, nil, ke, &eNAt1)
+var slOA1 = f("dateTime", &inIVj, nil, &t131, kt, &elOA1)
+var sUlHL = s(&iUlHL, &mUlHL, nil, ke, &eUlHL)
+var sSyhD = f("USER", &pUnit, nil, nil, kT, &eSyhD)
+var spUSj = f("GROUP", &pUnit, nil, nil, kT, &epUSj)
+var s9Cbf = s(&i9Cbf, &m9Cbf, nil, ke, &e9Cbf)
+var sMl24 = f("NONE", &pUnit, nil, nil, kT, &eMl24)
+var sAO8h = f("STOP_SCHEDULING_AND_COMPLETE_TASKS", &pUnit, nil, nil, kT, &eAO8h)
+var sCuJc = f("STOP_SCHEDULING_AND_CANCEL_TASKS", &pUnit, nil, nil, kT, &eCuJc)
+var sKGeb = s(&iKGeb, nil, nil, ki, &eKGeb)
+var slml7 = s(&ilml7, &mlml7, nil, kL, &elml7)
+var sneER = f("member", &ipujO, nil, nil, ks, &eneER)
+var scuj2 = s(&icuj2, &mcuj2, nil, ke, &ecuj2)
+var sqj2X = f("RESOLVED", &pUnit, nil, nil, kT, &eqj2X)
+var sy1YL = f("UNRESOLVED", &pUnit, nil, nil, kT, &ey1YL)
+var snZTg = s(&inZTg, &mnZTg, nil, kT, &enZTg)
+var sl5Io = f("dependenciesResolved", &iaffA, nil, nil, ki, &el5Io)
+var sSunL = f("dependenciesUnresolved", &iaffA, nil, nil, ki, &eSunL)
+var sXW1Z = f("consumersResolved", &iaffA, nil, nil, ki, &eXW1Z)
+var sH8LN = f("consumersUnresolved", &iaffA, nil, nil, ki, &eH8LN)
+var saKgY = s(&iaKgY, nil, &t129, ks, &eaKgY)
+var sifvv = s(&iifvv, &mifvv, nil, ke, &eifvv)
+var s5jKL = f("STOPPED", &pUnit, nil, nil, kT, &e5jKL)
+var sIaCg = s(&iIaCg, nil, nil, ks, &eIaCg)
+var soAB3 = s(&ioAB3, nil, &t129, kd, &eoAB3)
+var sy7ad = s(&iy7ad, nil, nil, kx, &ey7ad)
+var sl3qQ = s(&il3qQ, nil, nil, ki, &el3qQ)
+var sPCEm = s(&iPCEm, nil, nil, ki, &ePCEm)
+var s6GoA = s(&i6GoA, &m6GoA, nil, ke, &e6GoA)
+var s4Gah = f("GP3", &pUnit, nil, nil, kT, &e4Gah)
+var sKYTc = s(&iKYTc, &mKYTc, nil, kT, &eKYTc)
+var siJvd = f("sizeGiB", &iaffA, nil, nil, ki, &eiJvd)
+var sGTFU = f("iops", &il3qQ, nil, nil, ki, &eGTFU)
+var soRTt = f("throughputMiB", &iPCEm, nil, nil, ki, &eoRTt)
+var st49e = s(&it49e, &mt49e, nil, ke, &et49e)
+var ssYfV = f("ON_DEMAND", &pUnit, nil, nil, kT, &esYfV)
+var sBdEj = f("SPOT", &pUnit, nil, nil, kT, &eBdEj)
+var sCQpb = f("WAIT_AND_SAVE", &pUnit, nil, nil, kT, &eCQpb)
+var sNG2B = s(&iNG2B, nil, &t131, kt, &eNG2B)
+var sTt9e = s(&iTt9e, nil, &t131, kt, &eTt9e)
+var sGueP = s(&iGueP, &mGueP, nil, kT, &eGueP)
+var skFaS = f("jobId", &i00Ac, nil, nil, ks, &ekFaS)
+var sqZ1p = f("environmentId", &iRgdw, nil, nil, ks, &eqZ1p)
+var sPYgZ = f("schemaVersion", &iLdlk, nil, nil, ks, &ePYgZ)
+var s5Mb9 = f("template", &ioAB3, nil, &t130, kd, &e5Mb9)
+var s9VKd = f("extensions", &ioAUS, &moAUS, nil, kL, &e9VKd)
+var sAkfj = f("resolvedSymbolTable", &iQ9wZ, nil, nil, ks, &eAkfj)
+var s4YAV = s(&i4YAV, &m4YAV, nil, kT, &e4YAV)
+var s110g = f("jobId", &i00Ac, nil, nil, ks, &e110g)
+var sDr97 = f("environmentId", &iRgdw, nil, nil, ks, &eDr97)
+var sB3wk = f("code", &iCsk3, &mCsk3, nil, ke, &eB3wk)
+var swYEH = f("message", &iLdlk, nil, nil, ks, &ewYEH)
+var s6Hrb = s(&i6Hrb, &m6Hrb, nil, kT, &e6Hrb)
+var sIj55 = f("jobId", &i00Ac, nil, nil, ks, &eIj55)
+var sb353 = f("environmentId", &iRgdw, nil, nil, ks, &eb353)
+var sLDHt = s(&iLDHt, &mLDHt, nil, kT, &eLDHt)
+var sEHqI = f("environmentId", &iRgdw, nil, nil, ks, &eEHqI)
+var sPRzC = s(&iPRzC, &mPRzC, nil, kT, &ePRzC)
+var sdmD9 = f("environmentId", &iRgdw, nil, nil, ks, &edmD9)
+var saRiE = s(&iaRiE, &maRiE, nil, kT, &eaRiE)
+var spH8R = f("environmentId", &iRgdw, nil, nil, ks, &epH8R)
+var sgIEE = s(&igIEE, &mgIEE, nil, kT, &egIEE)
+var slkDn = f("environmentId", &iRgdw, nil, nil, ks, &elkDn)
+var sRgdw = s(&iRgdw, nil, nil, ks, &eRgdw)
+var sGJ2L = s(&iGJ2L, nil, nil, ks, &eGJ2L)
+var sQvWc = s(&iQvWc, nil, &t129, ks, &eQvWc)
+var s2EzK = s(&i2EzK, &m2EzK, nil, ke, &e2EzK)
+var skQR8 = f("JSON", &pUnit, nil, nil, kT, &ekQR8)
+var sL7dT = f("YAML", &pUnit, nil, nil, kT, &eL7dT)
+var s7PY4 = s(&i7PY4, &m7PY4, nil, kM, &e7PY4)
+var sl1tr = f("key", &iLdlk, nil, nil, ks, &el1tr)
+var sRFO0 = f("value", &iLdlk, nil, nil, ks, &eRFO0)
+var s7tPt = s(&i7tPt, nil, nil, ks, &e7tPt)
+var sHseS = s(&iHseS, &mHseS, nil, kT, &eHseS)
+var sOLtt = f("farmId", &i7tPt, nil, nil, ks, &eOLtt)
+var soVPZ = f("principalId", &iGUj5, nil, nil, ks, &eoVPZ)
+var soSph = f("principalType", &iUlHL, &mUlHL, nil, ke, &eoSph)
+var sY7Eb = f("identityStoreId", &ikdoH, nil, nil, ks, &eY7Eb)
+var szUo6 = f("membershipLevel", &iJeCS, &mJeCS, nil, ke, &ezUo6)
+var sGD5D = s(&iGD5D, &mGD5D, nil, kL, &eGD5D)
+var s8PDE = f("member", &iHseS, &mHseS, nil, kT, &e8PDE)
+var syXQy = s(&iyXQy, &myXQy, nil, kL, &eyXQy)
+var s49mn = f("member", &i33B0, &m33B0, nil, kT, &e49mn)
+var s33B0 = s(&i33B0, &m33B0, nil, kT, &e33B0)
+var sGuYJ = f("farmId", &i7tPt, nil, nil, ks, &eGuYJ)
+var smWIG = f("displayName", &iSKtp, nil, nil, ks, &emWIG)
+var ss4Ej = f("kmsKeyArn", &iNyb9, nil, nil, ks, &es4Ej)
+var s3ZwX = f("createdAt", &i03K6, nil, &t132, kt, &e3ZwX)
+var sYotZ = f("createdBy", &iwEVg, nil, nil, ks, &eYotZ)
+var srpQy = f("updatedAt", &iN0WB, nil, &t132, kt, &erpQy)
+var sD5la = f("updatedBy", &ixlrl, nil, nil, ks, &eD5la)
+var spFTJ = s(&ipFTJ, &mpFTJ, nil, kT, &epFTJ)
+var sNyzN = f("sortOrder", &iUAS0, &mUAS0, nil, ke, &eNyzN)
+var s62Zo = f("name", &iLdlk, nil, nil, ks, &e62Zo)
+var sOhOB = s(&iOhOB, &mOhOB, &t129, kT, &eOhOB)
+var spVBY = f("name", &i1WmU, nil, nil, ks, &epVBY)
+var sWc5n = f("path", &iZGAL, nil, nil, ks, &eWc5n)
+var sTrsJ = f("type", &i08Ip, &m08Ip, nil, ke, &eTrsJ)
+var s1WmU = s(&i1WmU, nil, nil, ks, &e1WmU)
+var s62fQ = s(&i62fQ, &m62fQ, nil, kL, &e62fQ)
+var smMyi = f("member", &iOhOB, &mOhOB, &t130, kT, &emMyi)
+var s08Ip = s(&i08Ip, &m08Ip, nil, ke, &e08Ip)
+var ss4dV = f("SHARED", &pUnit, nil, nil, kT, &es4dV)
+var sM0j6 = f("LOCAL", &pUnit, nil, nil, kT, &eM0j6)
+var sdw0u = s(&idw0u, &mdw0u, nil, kT, &edw0u)
+var sTZEa = f("startTime", &ie46c, nil, &t132, kt, &eTZEa)
+var sfKXw = f("endTime", &iTt9e, nil, &t132, kt, &efKXw)
+var snyYS = s(&inyYS, &mnyYS, nil, kL, &enyYS)
+var sAgRe = f("member", &iTN3g, &mTN3g, nil, kT, &eAgRe)
+var sTN3g = s(&iTN3g, &mTN3g, nil, kT, &eTN3g)
+var sWmzV = f("name", &iKm1p, nil, nil, ks, &eWmzV)
+var s74cd = f("min", &pFloat, nil, nil, kf, &e74cd)
+var s5gPe = f("max", &pFloat, nil, nil, kf, &e5gPe)
+var sofW6 = s(&iofW6, &mofW6, nil, kL, &eofW6)
+var sBPWI = f("member", &irM1Z, &mrM1Z, nil, kT, &eBPWI)
+var srM1Z = s(&irM1Z, &mrM1Z, nil, kT, &erM1Z)
+var sMZZK = f("name", &iMI81, nil, nil, ks, &eMZZK)
+var se0Uc = f("values", &i5bNQ, &m5bNQ, nil, kL, &ee0Uc)
+var sAvWC = s(&iAvWC, &mAvWC, nil, kT, &eAvWC)
+var sl1Ti = f("amounts", &inyYS, &mnyYS, nil, kL, &el1Ti)
+var sWBHP = f("attributes", &iofW6, &mofW6, nil, kL, &eWBHP)
+var s57QR = s(&i57QR, &m57QR, nil, kU, &e57QR)
+var sTjcq = f("customerManaged", &iEggn, &mEggn, nil, kT, &eTjcq)
+var sMKhO = f("serviceManagedEc2", &irolD, &mrolD, nil, kT, &eMKhO)
+var sgFJB = s(&igFJB, nil, nil, ks, &egFJB)
+var sMf0v = s(&iMf0v, &mMf0v, nil, kL, &eMf0v)
+var sMFKD = f("member", &igFJB, nil, nil, ks, &eMFKD)
+var sbr3G = s(&ibr3G, &mbr3G, nil, kT, &ebr3G)
+var sX3te = f("farmId", &i7tPt, nil, nil, ks, &eX3te)
+var s4d21 = f("fleetId", &igFJB, nil, nil, ks, &e4d21)
+var sUTsy = f("principalId", &iGUj5, nil, nil, ks, &eUTsy)
+var sDEso = f("principalType", &iUlHL, &mUlHL, nil, ke, &eDEso)
+var sgZzD = f("identityStoreId", &ikdoH, nil, nil, ks, &egZzD)
+var skReU = f("membershipLevel", &iJeCS, &mJeCS, nil, ke, &ekReU)
+var sZyEP = s(&iZyEP, &mZyEP, nil, kL, &eZyEP)
+var sRzyL = f("member", &ibr3G, &mbr3G, nil, kT, &eRzyL)
+var s2wwq = s(&i2wwq, &m2wwq, nil, kT, &e2wwq)
+var s3tOi = f("name", &iVGkd, &mVGkd, nil, ke, &e3tOi)
+var sVGkd = s(&iVGkd, &mVGkd, nil, ke, &eVGkd)
+var suxPK = f("DOCKER", &pUnit, nil, nil, kT, &euxPK)
+var spO4t = s(&ipO4t, &mpO4t, nil, kL, &epO4t)
+var s9HYW = f("member", &i2wwq, &m2wwq, nil, kT, &e9HYW)
+var sgg4d = s(&igg4d, &mgg4d, nil, ke, &egg4d)
+var sL2m6 = f("ACTIVE", &pUnit, nil, nil, kT, &eL2m6)
+var seW1I = f("CREATE_IN_PROGRESS", &pUnit, nil, nil, kT, &eeW1I)
+var sdflv = f("UPDATE_IN_PROGRESS", &pUnit, nil, nil, kT, &edflv)
+var ssuhj = f("CREATE_FAILED", &pUnit, nil, nil, kT, &esuhj)
+var sKNKo = f("UPDATE_FAILED", &pUnit, nil, nil, kT, &eKNKo)
+var s3Ern = f("SUSPENDED", &pUnit, nil, nil, kT, &e3Ern)
+var soAm2 = s(&ioAm2, &moAm2, nil, kL, &eoAm2)
+var saGYP = f("member", &izCOD, &mzCOD, nil, kT, &eaGYP)
+var szCOD = s(&izCOD, &mzCOD, nil, kT, &ezCOD)
+var sbLhC = f("fleetId", &igFJB, nil, nil, ks, &ebLhC)
+var sf2xr = f("farmId", &i7tPt, nil, nil, ks, &ef2xr)
+var so5oi = f("displayName", &iSKtp, nil, nil, ks, &eo5oi)
+var sNDzK = f("status", &igg4d, &mgg4d, nil, ke, &eNDzK)
+var s52NS = f("statusMessage", &iLdlk, nil, nil, ks, &e52NS)
+var s6bba = f("autoScalingStatus", &iVJ9F, &mVJ9F, nil, ke, &e6bba)
+var sLHsO = f("targetWorkerCount", &iaffA, nil, nil, ki, &eLHsO)
+var sp9aX = f("workerCount", &iaffA, nil, nil, ki, &ep9aX)
+var sgVIF = f("minWorkerCount", &icZLm, nil, nil, ki, &egVIF)
+var sUoou = f("maxWorkerCount", &icZLm, nil, nil, ki, &eUoou)
+var su4a4 = f("configuration", &i57QR, &m57QR, nil, kU, &eu4a4)
+var sESnm = f("createdAt", &i03K6, nil, &t132, kt, &eESnm)
+var sjfYb = f("createdBy", &iwEVg, nil, nil, ks, &ejfYb)
+var s4fHi = f("updatedAt", &iN0WB, nil, &t132, kt, &e4fHi)
+var scB88 = f("updatedBy", &ixlrl, nil, nil, ks, &ecB88)
+var sG7VC = s(&iG7VC, nil, nil, ks, &eG7VC)
+var sdBhK = s(&idBhK, &mdBhK, nil, kL, &edBhK)
+var sZOsj = f("member", &iG7VC, nil, nil, ks, &eZOsj)
+var spZHM = s(&ipZHM, &mpZHM, nil, kU, &epZHM)
+var sIeQH = f("jobDetails", &iCzBz, &mCzBz, nil, kT, &eIeQH)
+var s2ubc = f("jobAttachmentDetails", &iIqE5, &mIqE5, nil, kT, &e2ubc)
+var sOIaO = f("stepDetails", &iohsV, &mohsV, nil, kT, &eOIaO)
+var slYh8 = f("environmentDetails", &i4YAV, &m4YAV, nil, kT, &elYh8)
+var s2ICY = s(&i2ICY, &m2ICY, nil, kT, &e2ICY)
+var sD4X4 = f("scriptBody", &iLuW7, nil, &t130, ks, &eD4X4)
+var sUDOw = f("scriptTimeoutSeconds", &i1aPy, nil, nil, ki, &eUDOw)
+var sLuW7 = s(&iLuW7, nil, &t129, ks, &eLuW7)
+var s1aPy = s(&i1aPy, nil, nil, ki, &e1aPy)
+var s9OG1 = s(&i9OG1, nil, nil, ks, &e9OG1)
+var shGJB = s(&ihGJB, &mhGJB, nil, kT, &ehGJB)
+var sHRe8 = f("ipAddresses", &ieBQb, &meBQb, nil, kT, &eHRe8)
+var s2BJo = f("hostName", &i9OG1, nil, nil, ks, &e2BJo)
+var sUWee = s(&iUWee, &mUWee, nil, kT, &eUWee)
+var swz2n = f("ipAddresses", &ieBQb, &meBQb, nil, kT, &ewz2n)
+var sxjNy = f("hostName", &i9OG1, nil, nil, ks, &exjNy)
+var s6WoI = f("ec2InstanceArn", &iLdlk, nil, nil, ks, &e6WoI)
+var swoBA = f("ec2InstanceType", &inZp0, nil, nil, ks, &ewoBA)
+var skZQZ = f("region", &iWIKK, nil, nil, ks, &ekZQZ)
+var sXW48 = s(&iXW48, nil, nil, ks, &eXW48)
+var sKj5w = s(&iKj5w, nil, nil, ks, &eKj5w)
+var sv5Zx = s(&iv5Zx, nil, nil, ks, &ev5Zx)
+var sGUj5 = s(&iGUj5, nil, nil, ks, &eGUj5)
+var skdoH = s(&ikdoH, nil, nil, ks, &ekdoH)
+var snZp0 = s(&inZp0, nil, nil, ks, &enZp0)
+var sCUYX = s(&iCUYX, &mCUYX, nil, kL, &eCUYX)
+var slpfO = f("member", &inZp0, nil, nil, ks, &elpfO)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sZcOk = s(&iZcOk, &mZcOk, &t134, kT, &eZcOk)
+var sDiXP = f("message", &iLdlk, nil, nil, ks, &eDiXP)
+var sFtb8 = f("retryAfterSeconds", &iaffA, nil, &t135, ki, &eFtb8)
+var sGS9B = s(&iGS9B, nil, nil, ks, &eGS9B)
+var shxh7 = s(&ihxh7, &mhxh7, nil, kL, &ehxh7)
+var ssqSF = f("member", &iGS9B, nil, nil, ks, &esqSF)
+var sGJAC = s(&iGJAC, &mGJAC, nil, kL, &eGJAC)
+var sJHFp = f("member", &idMEm, &mdMEm, nil, kL, &eJHFp)
+var seBQb = s(&ieBQb, &meBQb, nil, kT, &eeBQb)
+var sdssw = f("ipV4Addresses", &isHPO, &msHPO, nil, kL, &edssw)
+var s8b1X = f("ipV6Addresses", &ib3uK, &mb3uK, nil, kL, &e8b1X)
+var sSaqc = s(&iSaqc, nil, nil, ks, &eSaqc)
+var ssHPO = s(&isHPO, &msHPO, nil, kL, &esHPO)
+var so4a3 = f("member", &iSaqc, nil, nil, ks, &eo4a3)
+var s9sxI = s(&i9sxI, nil, nil, ks, &e9sxI)
+var sb3uK = s(&ib3uK, &mb3uK, nil, kL, &eb3uK)
+var sXkaX = f("member", &i9sxI, nil, nil, ks, &eXkaX)
+var s6Dlt = s(&i6Dlt, &m6Dlt, nil, kT, &e6Dlt)
+var sf53R = f("jobId", &i00Ac, nil, nil, ks, &ef53R)
+var sig7x = f("attachments", &i8sfu, &m8sfu, nil, kT, &eig7x)
+var sIqE5 = s(&iIqE5, &mIqE5, nil, kT, &eIqE5)
+var suT6h = f("jobId", &i00Ac, nil, nil, ks, &euT6h)
+var sR57O = f("code", &iCsk3, &mCsk3, nil, ke, &eR57O)
+var sFbON = f("message", &iLdlk, nil, nil, ks, &eFbON)
+var sROGr = s(&iROGr, &mROGr, nil, kT, &eROGr)
+var sr5GT = f("jobId", &i00Ac, nil, nil, ks, &er5GT)
+var sPVkv = s(&iPVkv, &mPVkv, nil, kT, &ePVkv)
+var sTgAu = f("s3BucketName", &ioY9E, nil, nil, ks, &eTgAu)
+var sxVn9 = f("rootPrefix", &iHwmy, nil, nil, ks, &exVn9)
+var sq0OL = f("multiRegionSettings", &iGc0g, &mGc0g, nil, kT, &eq0OL)
+var sNWtx = s(&iNWtx, &mNWtx, nil, ke, &eNWtx)
+var syhPX = f("COPIED", &pUnit, nil, nil, kT, &eyhPX)
+var sfByK = f("VIRTUAL", &pUnit, nil, nil, kT, &efByK)
+var s9KFk = s(&i9KFk, nil, &t129, ks, &e9KFk)
+var sDVXE = s(&iDVXE, nil, &t129, ks, &eDVXE)
+var st1Ng = s(&it1Ng, &mt1Ng, nil, kT, &et1Ng)
+var sUbxh = f("jobId", &i00Ac, nil, nil, ks, &eUbxh)
+var sY93D = f("jobAttachmentSettings", &iEwxu, &mEwxu, nil, kT, &eY93D)
+var sngLJ = f("jobRunAsUser", &iGLSS, &mGLSS, nil, kT, &engLJ)
+var sotQH = f("logGroupName", &iLdlk, nil, nil, ks, &eotQH)
+var syftM = f("queueRoleArn", &iXW48, nil, nil, ks, &eyftM)
+var slvRZ = f("parameters", &i6f0c, &m6f0c, &t130, kM, &elvRZ)
+var sIV7c = f("schemaVersion", &iLdlk, nil, nil, ks, &eIV7c)
+var s1QhJ = f("extensions", &ioAUS, &moAUS, nil, kL, &e1QhJ)
+var sXygd = f("pathMappingRules", &iAqyX, &mAqyX, nil, kL, &eXygd)
+var sCzBz = s(&iCzBz, &mCzBz, nil, kT, &eCzBz)
+var ssQdt = f("jobId", &i00Ac, nil, nil, ks, &esQdt)
+var sgPau = f("code", &iCsk3, &mCsk3, nil, ke, &egPau)
+var sEKh1 = f("message", &iLdlk, nil, nil, ks, &eEKh1)
+var sXJrz = s(&iXJrz, &mXJrz, nil, kT, &eXJrz)
+var sqa0j = f("jobId", &i00Ac, nil, nil, ks, &eqa0j)
+var sEwxu = s(&iEwxu, &mEwxu, nil, kT, &eEwxu)
+var sd9AX = f("s3BucketName", &ioY9E, nil, nil, ks, &ed9AX)
+var siGeu = f("rootPrefix", &iHwmy, nil, nil, ks, &eiGeu)
+var sCSz7 = s(&iCSz7, &mCSz7, nil, kU, &eCSz7)
+var soLrx = f("jobDetails", &it1Ng, &mt1Ng, nil, kT, &eoLrx)
+var sI2Mf = f("jobAttachmentDetails", &i6Dlt, &m6Dlt, nil, kT, &eI2Mf)
+var svIJy = f("stepDetails", &iFQDe, &mFQDe, nil, kT, &evIJy)
+var suCPy = f("environmentDetails", &iGueP, &mGueP, nil, kT, &euCPy)
+var sCsk3 = s(&iCsk3, &mCsk3, nil, ke, &eCsk3)
+var sIyIq = f("AccessDeniedException", &pUnit, nil, nil, kT, &eIyIq)
+var sxo10 = f("InternalServerException", &pUnit, nil, nil, kT, &exo10)
+var seEK5 = f("ValidationException", &pUnit, nil, nil, kT, &eeEK5)
+var sXWuG = f("ResourceNotFoundException", &pUnit, nil, nil, kT, &eXWuG)
+var sGpwZ = f("MaxPayloadSizeExceeded", &pUnit, nil, nil, kT, &eGpwZ)
+var sk6DG = f("ConflictException", &pUnit, nil, nil, kT, &ek6DG)
+var s9YsG = s(&i9YsG, &m9YsG, nil, kL, &e9YsG)
+var siVCu = f("member", &i8Nt9, &m8Nt9, nil, kU, &eiVCu)
+var s8Nt9 = s(&i8Nt9, &m8Nt9, nil, kU, &e8Nt9)
+var smnVe = f("jobDetails", &iXJrz, &mXJrz, nil, kT, &emnVe)
+var s0Cvy = f("jobAttachmentDetails", &iROGr, &mROGr, nil, kT, &e0Cvy)
+var s7CSa = f("stepDetails", &i7Qeo, &m7Qeo, nil, kT, &e7CSa)
+var soA0N = f("environmentDetails", &i6Hrb, &m6Hrb, nil, kT, &eoA0N)
+var s00Ac = s(&i00Ac, nil, nil, ks, &e00Ac)
+var s22zS = s(&i22zS, &m22zS, nil, ke, &e22zS)
+var s2Jcn = f("CREATE_IN_PROGRESS", &pUnit, nil, nil, kT, &e2Jcn)
+var s2giG = f("CREATE_FAILED", &pUnit, nil, nil, kT, &e2giG)
+var sCY0o = f("CREATE_COMPLETE", &pUnit, nil, nil, kT, &eCY0o)
+var s2PcG = f("UPLOAD_IN_PROGRESS", &pUnit, nil, nil, kT, &e2PcG)
+var sCuzT = f("UPLOAD_FAILED", &pUnit, nil, nil, kT, &eCuzT)
+var sKQHc = f("UPDATE_IN_PROGRESS", &pUnit, nil, nil, kT, &eKQHc)
+var sCFri = f("UPDATE_FAILED", &pUnit, nil, nil, kT, &eCFri)
+var sT90U = f("UPDATE_SUCCEEDED", &pUnit, nil, nil, kT, &eT90U)
+var sDqyv = f("ARCHIVED", &pUnit, nil, nil, kT, &eDqyv)
+var sWlZm = s(&iWlZm, &mWlZm, nil, kT, &eWlZm)
+var s05U3 = f("farmId", &i7tPt, nil, nil, ks, &e05U3)
+var sWS57 = f("queueId", &i5V0Q, nil, nil, ks, &eWS57)
+var sRVNO = f("jobId", &i00Ac, nil, nil, ks, &eRVNO)
+var swCYY = f("principalId", &iGUj5, nil, nil, ks, &ewCYY)
+var stn58 = f("principalType", &iUlHL, &mUlHL, nil, ke, &etn58)
+var sKCOT = f("identityStoreId", &ikdoH, nil, nil, ks, &eKCOT)
+var sHlqd = f("membershipLevel", &iJeCS, &mJeCS, nil, ke, &eHlqd)
+var sqYB8 = s(&iqYB8, &mqYB8, nil, kL, &eqYB8)
+var sT8yQ = f("member", &iWlZm, &mWlZm, nil, kT, &eT8yQ)
+var sz9PM = s(&iz9PM, nil, nil, ks, &ez9PM)
+var sLYtd = s(&iLYtd, &mLYtd, nil, kU, &eLYtd)
+var sfXGz = f("int", &iGS9B, nil, nil, ks, &efXGz)
+var shcd2 = f("float", &iG7VC, nil, nil, ks, &ehcd2)
+var s4bN6 = f("string", &iTPQa, nil, nil, ks, &e4bN6)
+var stRzi = f("path", &iZGAL, nil, nil, ks, &etRzi)
+var sw0Qi = f("bool", &iwvdT, nil, nil, ks, &ew0Qi)
+var seOUB = f("rangeExpr", &iurls, nil, nil, ks, &eeOUB)
+var sQfwW = f("stringList", &iSuPR, &mSuPR, nil, kL, &eQfwW)
+var suxyt = f("pathList", &i5OoC, &m5OoC, nil, kL, &euxyt)
+var si4Yb = f("intList", &ihxh7, &mhxh7, nil, kL, &ei4Yb)
+var sP3km = f("floatList", &idBhK, &mdBhK, nil, kL, &eP3km)
+var sj82O = f("boolList", &iXDrg, &mXDrg, nil, kL, &ej82O)
+var sBh5F = f("intListList", &iGJAC, &mGJAC, nil, kL, &eBh5F)
+var ssRHP = s(&isRHP, nil, nil, kd, &esRHP)
+var sVmME = s(&iVmME, &mVmME, nil, kL, &eVmME)
+var sxnG8 = f("member", &isRHP, nil, nil, kd, &exnG8)
+var s6f0c = s(&i6f0c, &m6f0c, &t129, kM, &e6f0c)
+var s4uZO = f("key", &iLdlk, nil, nil, ks, &e4uZO)
+var s7CzD = f("value", &iLYtd, &mLYtd, nil, kU, &e7CzD)
+var sd0Sv = s(&id0Sv, nil, nil, ki, &ed0Sv)
+var sGLSS = s(&iGLSS, &mGLSS, nil, kT, &eGLSS)
+var s62tQ = f("posix", &i4ZJ0, &m4ZJ0, nil, kT, &e62tQ)
+var sTAsl = f("windows", &iZElt, &mZElt, nil, kT, &eTAsl)
+var sN0dT = f("runAs", &iF36f, &mF36f, nil, ke, &eN0dT)
+var sYtnl = s(&iYtnl, &mYtnl, nil, kL, &eYtnl)
+var s4oXm = f("member", &iwfFg, &mwfFg, nil, kT, &e4oXm)
+var swfFg = s(&iwfFg, &mwfFg, nil, kT, &ewfFg)
+var sY8h0 = f("jobId", &i00Ac, nil, nil, ks, &eY8h0)
+var sWiEM = f("queueId", &i5V0Q, nil, nil, ks, &eWiEM)
+var sTX28 = f("name", &iz9PM, nil, nil, ks, &eTX28)
+var ssQla = f("lifecycleStatus", &i22zS, &m22zS, nil, ke, &esQla)
+var soCFV = f("lifecycleStatusMessage", &iLdlk, nil, nil, ks, &eoCFV)
+var sQFT5 = f("taskRunStatus", &iSYpK, &mSYpK, nil, ke, &eQFT5)
+var svfI6 = f("targetTaskRunStatus", &iRpIK, &mRpIK, nil, ke, &evfI6)
+var sDZo9 = f("taskRunStatusCounts", &ir67l, &mr67l, nil, kM, &eDZo9)
+var seTOx = f("taskFailureRetryCount", &iGK7y, nil, nil, ki, &eeTOx)
+var sTU7F = f("priority", &id0Sv, nil, nil, ki, &eTU7F)
+var sxby8 = f("maxFailedTasksCount", &iczTx, nil, nil, ki, &exby8)
+var sI7Ia = f("maxRetriesPerTask", &i7qJT, nil, nil, ki, &eI7Ia)
+var sODJh = f("createdBy", &iwEVg, nil, nil, ks, &eODJh)
+var sFYHF = f("createdAt", &i03K6, nil, &t132, kt, &eFYHF)
+var srqS0 = f("endedAt", &iNG2B, nil, &t132, kt, &erqS0)
+var s99pY = f("startedAt", &i3YzQ, nil, &t132, kt, &e99pY)
+var sqz6U = f("updatedAt", &iN0WB, nil, &t132, kt, &eqz6U)
+var sgbA6 = f("updatedBy", &ixlrl, nil, nil, ks, &egbA6)
+var sIwOR = f("jobParameters", &i6f0c, &m6f0c, &t130, kM, &eIwOR)
+var sDzpI = f("maxWorkerCount", &iPBig, nil, nil, ki, &eDzpI)
+var sgPpg = f("sourceJobId", &i00Ac, nil, nil, ks, &egPpg)
+var s9LIc = s(&i9LIc, &m9LIc, nil, kL, &e9LIc)
+var sXp1I = f("member", &id2x4, &md2x4, nil, kT, &eXp1I)
+var sd2x4 = s(&id2x4, &md2x4, nil, kT, &ed2x4)
+var s6Ev1 = f("jobId", &i00Ac, nil, nil, ks, &e6Ev1)
+var szvji = f("name", &iz9PM, nil, nil, ks, &ezvji)
+var sEUOr = f("lifecycleStatus", &i22zS, &m22zS, nil, ke, &eEUOr)
+var sYxxb = f("lifecycleStatusMessage", &iLdlk, nil, nil, ks, &eYxxb)
+var s9wQA = f("priority", &id0Sv, nil, nil, ki, &e9wQA)
+var sQ4dQ = f("createdAt", &i03K6, nil, &t132, kt, &eQ4dQ)
+var snF6h = f("createdBy", &iwEVg, nil, nil, ks, &enF6h)
+var shbxm = f("updatedAt", &iN0WB, nil, &t132, kt, &ehbxm)
+var s0LyS = f("updatedBy", &ixlrl, nil, nil, ks, &e0LyS)
+var sxwx0 = f("startedAt", &i3YzQ, nil, &t132, kt, &exwx0)
+var s00vl = f("endedAt", &iNG2B, nil, &t132, kt, &e00vl)
+var sp1Jw = f("taskRunStatus", &iSYpK, &mSYpK, nil, ke, &ep1Jw)
+var s4PPb = f("targetTaskRunStatus", &iRpIK, &mRpIK, nil, ke, &e4PPb)
+var sBQUu = f("taskRunStatusCounts", &ir67l, &mr67l, nil, kM, &eBQUu)
+var ss4ZT = f("taskFailureRetryCount", &iGK7y, nil, nil, ki, &es4ZT)
+var sC3eF = f("maxFailedTasksCount", &iczTx, nil, nil, ki, &eC3eF)
+var spAv7 = f("maxRetriesPerTask", &i7qJT, nil, nil, ki, &epAv7)
+var sIFad = f("maxWorkerCount", &iPBig, nil, nil, ki, &eIFad)
+var sT4Fj = f("sourceJobId", &i00Ac, nil, nil, ks, &eT4Fj)
+var sRpIK = s(&iRpIK, &mRpIK, nil, ke, &eRpIK)
+var sFz1P = f("READY", &pUnit, nil, nil, kT, &eFz1P)
+var sNIUo = f("FAILED", &pUnit, nil, nil, kT, &eNIUo)
+var sHwh7 = f("SUCCEEDED", &pUnit, nil, nil, kT, &eHwh7)
+var skAMd = f("CANCELED", &pUnit, nil, nil, kT, &ekAMd)
+var sefjn = f("SUSPENDED", &pUnit, nil, nil, kT, &eefjn)
+var suiM3 = f("PENDING", &pUnit, nil, nil, kT, &euiM3)
+var snzF7 = s(&inzF7, nil, &t129, ks, &enzF7)
+var sq3hp = s(&iq3hp, &mq3hp, nil, ke, &eq3hp)
+var sPOqY = f("JSON", &pUnit, nil, nil, kT, &ePOqY)
+var setT7 = f("YAML", &pUnit, nil, nil, kT, &eetT7)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var souNV = s(&iouNV, nil, nil, ks, &eouNV)
+var s08bo = s(&i08bo, &m08bo, nil, ke, &e08bo)
+var smfqv = f("CREATE_IN_PROGRESS", &pUnit, nil, nil, kT, &emfqv)
+var s5dfF = f("DELETE_IN_PROGRESS", &pUnit, nil, nil, kT, &e5dfF)
+var s1GwX = f("READY", &pUnit, nil, nil, kT, &e1GwX)
+var s28yi = f("NOT_READY", &pUnit, nil, nil, kT, &e28yi)
+var sXhmO = s(&iXhmO, &mXhmO, nil, kL, &eXhmO)
+var sEVDR = f("member", &il1Rq, &ml1Rq, nil, kT, &eEVDR)
+var sl1Rq = s(&il1Rq, &ml1Rq, nil, kT, &el1Rq)
+var s1KUm = f("licenseEndpointId", &iouNV, nil, nil, ks, &e1KUm)
+var s8Xty = f("status", &i08bo, &m08bo, nil, ke, &e8Xty)
+var sKUdQ = f("statusMessage", &ibS30, nil, nil, ks, &eKUdQ)
+var sg3bo = f("vpcId", &ibhaQ, nil, nil, ks, &eg3bo)
+var sdlgf = s(&idlgf, nil, nil, ks, &edlgf)
+var saYcd = s(&iaYcd, nil, nil, ks, &eaYcd)
+var szgrM = s(&izgrM, &mzgrM, nil, kL, &ezgrM)
+var sipLP = f("member", &iTQSV, &mTQSV, nil, kT, &eipLP)
+var sTQSV = s(&iTQSV, &mTQSV, nil, kT, &eTQSV)
+var sCBkR = f("farmId", &i7tPt, nil, nil, ks, &eCBkR)
+var s2ZDj = f("limitId", &iaYcd, nil, nil, ks, &e2ZDj)
+var sKSwg = f("currentCount", &icZLm, nil, nil, ki, &eKSwg)
+var sTcug = f("createdAt", &i03K6, nil, &t132, kt, &eTcug)
+var sbiPx = f("createdBy", &iwEVg, nil, nil, ks, &ebiPx)
+var spZUA = f("updatedAt", &iN0WB, nil, &t132, kt, &epZUA)
+var sJUKI = f("updatedBy", &ixlrl, nil, nil, ks, &eJUKI)
+var sQRB8 = f("displayName", &iSKtp, nil, nil, ks, &eQRB8)
+var sFPo9 = f("amountRequirementName", &ibp33, nil, nil, ks, &eFPo9)
+var s9Gun = f("maxCount", &i5vW6, nil, nil, ki, &e9Gun)
+var sQmbz = s(&iQmbz, &mQmbz, nil, kL, &eQmbz)
+var sVDCg = f("member", &iC8av, nil, nil, ks, &eVDCg)
+var sKgG6 = s(&iKgG6, &mKgG6, nil, kL, &eKgG6)
+var s7ES0 = f("member", &iVrvj, &mVrvj, nil, kT, &e7ES0)
+var sNHzv = s(&iNHzv, &mNHzv, nil, kT, &eNHzv)
+var svT1w = f("logDriver", &izVsI, nil, nil, ks, &evT1w)
+var sQUIO = f("options", &iSJAJ, &mSJAJ, nil, kM, &eQUIO)
+var swxEF = f("parameters", &it4xY, &mt4xY, nil, kM, &ewxEF)
+var sdsBR = f("error", &i7ood, nil, nil, ks, &edsBR)
+var szVsI = s(&izVsI, nil, nil, ks, &ezVsI)
+var s7ood = s(&i7ood, nil, nil, ks, &e7ood)
+var setqn = s(&ietqn, &metqn, nil, ke, &eetqn)
+var spkYH = f("AND", &pUnit, nil, nil, kT, &epkYH)
+var shJ1B = f("OR", &pUnit, nil, nil, kT, &ehJ1B)
+var sSJAJ = s(&iSJAJ, &mSJAJ, nil, kM, &eSJAJ)
+var scgvy = f("key", &iLdlk, nil, nil, ks, &ecgvy)
+var s19Ht = f("value", &iLdlk, nil, nil, ks, &e19Ht)
+var st4xY = s(&it4xY, &mt4xY, nil, kM, &et4xY)
+var sKoUD = f("key", &iLdlk, nil, nil, ks, &eKoUD)
+var s5KwZ = f("value", &iLdlk, nil, nil, ks, &e5KwZ)
+var sSu17 = s(&iSu17, &mSu17, &t129, kT, &eSu17)
+var sBRSQ = f("fileSystemLocationName", &i1WmU, nil, nil, ks, &eBRSQ)
+var sdmXL = f("rootPath", &iLdlk, nil, nil, ks, &edmXL)
+var sZYmy = f("rootPathFormat", &iBqn7, &mBqn7, nil, ke, &eZYmy)
+var sZB0B = f("outputRelativeDirectories", &ijs1S, &mjs1S, nil, kL, &eZB0B)
+var sibs9 = f("inputManifestPath", &iLdlk, nil, nil, ks, &eibs9)
+var sP5Q9 = f("inputManifestHash", &iLdlk, nil, nil, ks, &eP5Q9)
+var sI3cd = s(&iI3cd, &mI3cd, nil, kL, &eI3cd)
+var s4BR6 = f("member", &iSu17, &mSu17, &t130, kT, &e4BR6)
+var s5vW6 = s(&i5vW6, nil, nil, ki, &e5vW6)
+var sczTx = s(&iczTx, nil, nil, ki, &eczTx)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var s7qJT = s(&i7qJT, nil, nil, ki, &e7qJT)
+var sPBig = s(&iPBig, nil, nil, ki, &ePBig)
+var sJeCS = s(&iJeCS, &mJeCS, nil, ke, &eJeCS)
+var sQCbz = f("VIEWER", &pUnit, nil, nil, kT, &eQCbz)
+var sUaMG = f("CONTRIBUTOR", &pUnit, nil, nil, kT, &eUaMG)
+var sUj6m = f("OWNER", &pUnit, nil, nil, kT, &eUj6m)
+var seFik = f("MANAGER", &pUnit, nil, nil, kT, &eeFik)
+var shhuZ = s(&ihhuZ, &mhhuZ, nil, ke, &ehhuZ)
+var smV0e = f("FARM", &pUnit, nil, nil, kT, &emV0e)
+var s5QUq = f("QUEUE", &pUnit, nil, nil, kT, &e5QUq)
+var s4sux = f("FLEET", &pUnit, nil, nil, kT, &e4sux)
+var si7XV = f("JOB", &pUnit, nil, nil, kT, &ei7XV)
+var syiUQ = s(&iyiUQ, &myiUQ, nil, kL, &eyiUQ)
+var serku = f("member", &ihhuZ, &mhhuZ, nil, ke, &eerku)
+var sBQgh = s(&iBQgh, &mBQgh, nil, kL, &eBQgh)
+var sr7Zr = f("member", &iceI7, &mceI7, nil, kU, &er7Zr)
+var sceI7 = s(&iceI7, &mceI7, nil, kU, &eceI7)
+var sxnXS = f("farm", &iHseS, &mHseS, nil, kT, &exnXS)
+var sLfiw = f("queue", &iTXBU, &mTXBU, nil, kT, &eLfiw)
+var s7mhq = f("fleet", &ibr3G, &mbr3G, nil, kT, &e7mhq)
+var sDCdS = f("job", &iWlZm, &mWlZm, nil, kT, &eDCdS)
+var sgeDf = s(&igeDf, nil, nil, ki, &egeDf)
+var sI0tk = s(&iI0tk, &mI0tk, nil, kT, &eI0tk)
+var sVTgs = f("min", &igeDf, nil, nil, ki, &eVTgs)
+var sZLO7 = f("max", &igeDf, nil, nil, ki, &eZLO7)
+var sfWs6 = s(&ifWs6, nil, nil, ks, &efWs6)
+var sVtKD = s(&iVtKD, &mVtKD, nil, kT, &eVtKD)
+var sjF1o = f("productId", &ifWs6, nil, nil, ks, &ejF1o)
+var sbU0h = f("family", &iFXf9, nil, nil, ks, &ebU0h)
+var sTGmg = f("vendor", &iFXf9, nil, nil, ks, &eTGmg)
+var s2aft = f("port", &i6r39, nil, nil, ki, &e2aft)
+var s0xRe = s(&i0xRe, &m0xRe, nil, kL, &e0xRe)
+var saefr = f("member", &iVtKD, &mVtKD, nil, kT, &eaefr)
+var sm5hA = s(&im5hA, nil, nil, ki, &em5hA)
+var sp0X7 = s(&ip0X7, nil, nil, ki, &ep0X7)
+var scZLm = s(&icZLm, nil, nil, ki, &ecZLm)
+var sRfOj = s(&iRfOj, nil, nil, ks, &eRfOj)
+var sQb6q = s(&iQb6q, &mQb6q, nil, kL, &eQb6q)
+var s6ewh = f("member", &ilp2h, &mlp2h, nil, kT, &e6ewh)
+var slp2h = s(&ilp2h, &mlp2h, nil, kT, &elp2h)
+var shoYZ = f("monitorId", &iRfOj, nil, nil, ks, &ehoYZ)
+var sqXxu = f("displayName", &iSKtp, nil, nil, ks, &eqXxu)
+var s3zTX = f("subdomain", &iJhRF, nil, nil, ks, &e3zTX)
+var sLeFF = f("url", &i0vDA, nil, nil, ks, &eLeFF)
+var svwz2 = f("roleArn", &iXW48, nil, nil, ks, &evwz2)
+var s5ETb = f("identityCenterInstanceArn", &iv5Zx, nil, nil, ks, &e5ETb)
+var sJSMn = f("identityCenterRegion", &isvEb, nil, nil, ks, &eJSMn)
+var sYbpG = f("identityCenterApplicationArn", &iKj5w, nil, nil, ks, &eYbpG)
+var sVjiN = f("createdAt", &i03K6, nil, &t132, kt, &eVjiN)
+var s9U53 = f("createdBy", &iwEVg, nil, nil, ks, &e9U53)
+var s0qzl = f("updatedAt", &iN0WB, nil, &t132, kt, &e0qzl)
+var sg7uF = f("updatedBy", &ixlrl, nil, nil, ks, &eg7uF)
+var szXMM = s(&izXMM, nil, nil, ks, &ezXMM)
+var sesoT = s(&iesoT, &mesoT, nil, kU, &eesoT)
+var sEode = f("regionSelection", &ijFLu, &mjFLu, nil, kT, &eEode)
+var sGc0g = s(&iGc0g, &mGc0g, nil, kT, &eGc0g)
+var sMjhJ = f("regions", &itQzp, &mtQzp, nil, kL, &eMjhJ)
+var sdMEm = s(&idMEm, &mdMEm, nil, kL, &edMEm)
+var sCaiU = f("member", &iGS9B, nil, nil, ks, &eCaiU)
+var shezb = s(&ihezb, nil, nil, ki, &ehezb)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sctpC = s(&ictpC, nil, nil, ks, &ectpC)
+var soAUS = s(&ioAUS, &moAUS, nil, kL, &eoAUS)
+var skAmP = f("member", &ictpC, nil, nil, ks, &ekAmP)
+var sjs1S = s(&ijs1S, &mjs1S, nil, kL, &ejs1S)
+var s5nAE = f("member", &iLdlk, nil, nil, ks, &e5nAE)
+var s0kAs = s(&i0kAs, &m0kAs, nil, kT, &e0kAs)
+var sdV4U = f("name", &iLdlk, nil, nil, ks, &edV4U)
+var sCN2E = f("operator", &ibUk0, &mbUk0, nil, ke, &eCN2E)
+var sdW20 = f("value", &iKiVK, nil, nil, ks, &edW20)
+var s6zpS = s(&i6zpS, &m6zpS, nil, kT, &e6zpS)
+var s5eii = f("sortOrder", &iUAS0, &mUAS0, nil, ke, &e5eii)
+var sM6A2 = f("name", &iLdlk, nil, nil, ks, &eM6A2)
+var ski2i = s(&iki2i, &mki2i, nil, kT, &eki2i)
+var sEHo7 = f("parameters", &i4boC, &m4boC, nil, kL, &eEHo7)
+var sK6qy = f("combination", &iGeOE, nil, nil, ks, &eK6qy)
+var sTPQa = s(&iTPQa, nil, nil, ks, &eTPQa)
+var sSuPR = s(&iSuPR, &mSuPR, nil, kL, &eSuPR)
+var sRoSt = f("member", &iTPQa, nil, nil, ks, &eRoSt)
+var sKiVK = s(&iKiVK, nil, nil, ks, &eKiVK)
+var sBqn7 = s(&iBqn7, &mBqn7, nil, ke, &eBqn7)
+var sDeS3 = f("WINDOWS", &pUnit, nil, nil, kT, &eDeS3)
+var slSYk = f("POSIX", &pUnit, nil, nil, kT, &elSYk)
+var s8zsT = s(&i8zsT, &m8zsT, &t129, kT, &e8zsT)
+var saOsy = f("sourcePathFormat", &iBqn7, &mBqn7, nil, ke, &eaOsy)
+var sVh9c = f("sourcePath", &iLdlk, nil, nil, ks, &eVh9c)
+var s9itA = f("destinationPath", &iLdlk, nil, nil, ks, &e9itA)
+var sAqyX = s(&iAqyX, &mAqyX, nil, kL, &eAqyX)
+var sA6KQ = f("member", &i8zsT, &m8zsT, &t130, kT, &eA6KQ)
+var sZGAL = s(&iZGAL, nil, nil, ks, &eZGAL)
+var s5OoC = s(&i5OoC, &m5OoC, nil, kL, &e5OoC)
+var svVTS = f("member", &iZGAL, nil, nil, ks, &evVTS)
+var svXqY = s(&ivXqY, &mvXqY, nil, ke, &evXqY)
+var s2E4E = f("HOURLY", &pUnit, nil, nil, kT, &e2E4E)
+var sQFJM = f("DAILY", &pUnit, nil, nil, kT, &eQFJM)
+var sJZPO = f("WEEKLY", &pUnit, nil, nil, kT, &eJZPO)
+var sEMsY = f("MONTHLY", &pUnit, nil, nil, kT, &eEMsY)
+var s3Jt1 = s(&i3Jt1, &m3Jt1, nil, kT, &e3Jt1)
+var sZo2v = f("sizeGiB", &ipved, nil, nil, ki, &eZo2v)
+var sNuWn = f("iops", &iOusb, nil, nil, ki, &eNuWn)
+var spoi1 = f("throughputMiB", &iuaYw, nil, nil, ki, &epoi1)
+var s2U8N = f("mountPath", &izXMM, nil, nil, ks, &e2U8N)
+var sslMV = f("lastUsedTtlHours", &ipGfS, nil, nil, ki, &eslMV)
+var sOusb = s(&iOusb, nil, nil, ki, &eOusb)
+var spved = s(&ipved, nil, nil, ki, &epved)
+var suaYw = s(&iuaYw, nil, nil, ki, &euaYw)
+var spGfS = s(&ipGfS, nil, nil, ki, &epGfS)
+var s6r39 = s(&i6r39, nil, nil, ki, &e6r39)
+var s4ZJ0 = s(&i4ZJ0, &m4ZJ0, nil, kT, &e4ZJ0)
+var sdTT0 = f("user", &iLdlk, nil, nil, ks, &edTT0)
+var sHlHC = f("group", &iLdlk, nil, nil, ks, &eHlHC)
+var s4Jsi = s(&i4Jsi, nil, nil, ki, &e4Jsi)
+var sm1DI = s(&im1DI, &mm1DI, nil, kT, &em1DI)
+var shfgs = f("renderingTaskBuffer", &iQhRS, nil, nil, ki, &ehfgs)
+var sVDFl = s(&iVDFl, nil, nil, kT, &eVDFl)
+var s4qlu = s(&i4qlu, nil, nil, ki, &e4qlu)
+var sDRQU = s(&iDRQU, &mDRQU, nil, ke, &eDRQU)
+var spzRh = f("NO_BUDGET_CONFIGURED", &pUnit, nil, nil, kT, &epzRh)
+var sA5zV = f("BUDGET_THRESHOLD_REACHED", &pUnit, nil, nil, kT, &eA5zV)
+var sWxOW = s(&iWxOW, nil, nil, ks, &eWxOW)
+var sxoy7 = s(&ixoy7, &mxoy7, nil, kL, &exoy7)
+var sNQd6 = f("member", &iCluf, &mCluf, nil, kT, &eNQd6)
+var sCluf = s(&iCluf, &mCluf, nil, kT, &eCluf)
+var sbVd4 = f("queueEnvironmentId", &iWxOW, nil, nil, ks, &ebVd4)
+var sQ9XU = f("name", &iGJ2L, nil, nil, ks, &eQ9XU)
+var sBuJp = f("priority", &i4Jsi, nil, nil, ki, &eBuJp)
+var s2yDg = s(&i2yDg, &m2yDg, nil, ke, &e2yDg)
+var sRTMn = f("ACTIVE", &pUnit, nil, nil, kT, &eRTMn)
+var sfBt4 = f("STOP_SCHEDULING_AND_COMPLETE_TASKS", &pUnit, nil, nil, kT, &efBt4)
+var szdmE = f("STOP_SCHEDULING_AND_CANCEL_TASKS", &pUnit, nil, nil, kT, &ezdmE)
+var segDM = f("STOPPED", &pUnit, nil, nil, kT, &eegDM)
+var sZrPY = s(&iZrPY, &mZrPY, nil, kL, &eZrPY)
+var s6xYH = f("member", &iQxgX, &mQxgX, nil, kT, &e6xYH)
+var sQxgX = s(&iQxgX, &mQxgX, nil, kT, &eQxgX)
+var sDzaS = f("queueId", &i5V0Q, nil, nil, ks, &eDzaS)
+var seQNf = f("fleetId", &igFJB, nil, nil, ks, &eeQNf)
+var sTU3X = f("status", &i2yDg, &m2yDg, nil, ke, &eTU3X)
+var sHirQ = f("createdAt", &i03K6, nil, &t132, kt, &eHirQ)
+var sPMjI = f("createdBy", &iwEVg, nil, nil, ks, &ePMjI)
+var sHLOS = f("updatedAt", &iN0WB, nil, &t132, kt, &eHLOS)
+var sV3pr = f("updatedBy", &ixlrl, nil, nil, ks, &eV3pr)
+var s5V0Q = s(&i5V0Q, nil, nil, ks, &e5V0Q)
+var sGi4o = s(&iGi4o, &mGi4o, nil, kL, &eGi4o)
+var sNXLO = f("member", &i5V0Q, nil, nil, ks, &eNXLO)
+var sRZBV = s(&iRZBV, &mRZBV, nil, ke, &eRZBV)
+var sgqsY = f("ACTIVE", &pUnit, nil, nil, kT, &egqsY)
+var sOY03 = f("STOP_LIMIT_USAGE_AND_COMPLETE_TASKS", &pUnit, nil, nil, kT, &eOY03)
+var sIoFj = f("STOP_LIMIT_USAGE_AND_CANCEL_TASKS", &pUnit, nil, nil, kT, &eIoFj)
+var sPZLI = f("STOPPED", &pUnit, nil, nil, kT, &ePZLI)
+var sdtWC = s(&idtWC, &mdtWC, nil, kL, &edtWC)
+var sDNx8 = f("member", &i5po0, &m5po0, nil, kT, &eDNx8)
+var s5po0 = s(&i5po0, &m5po0, nil, kT, &e5po0)
+var ssCCG = f("queueId", &i5V0Q, nil, nil, ks, &esCCG)
+var s0i5d = f("limitId", &iaYcd, nil, nil, ks, &e0i5d)
+var sS6FQ = f("status", &iRZBV, &mRZBV, nil, ke, &eS6FQ)
+var scFcd = f("createdAt", &i03K6, nil, &t132, kt, &ecFcd)
+var sAu0R = f("createdBy", &iwEVg, nil, nil, ks, &eAu0R)
+var sulGU = f("updatedAt", &iN0WB, nil, &t132, kt, &eulGU)
+var sdjUT = f("updatedBy", &ixlrl, nil, nil, ks, &edjUT)
+var sTXBU = s(&iTXBU, &mTXBU, nil, kT, &eTXBU)
+var sHGtL = f("farmId", &i7tPt, nil, nil, ks, &eHGtL)
+var s9Vtl = f("queueId", &i5V0Q, nil, nil, ks, &e9Vtl)
+var s2RyQ = f("principalId", &iGUj5, nil, nil, ks, &e2RyQ)
+var slVKw = f("principalType", &iUlHL, &mUlHL, nil, ke, &elVKw)
+var sL4RB = f("identityStoreId", &ikdoH, nil, nil, ks, &eL4RB)
+var sDlT5 = f("membershipLevel", &iJeCS, &mJeCS, nil, ke, &eDlT5)
+var sjDDQ = s(&ijDDQ, &mjDDQ, nil, kL, &ejDDQ)
+var sgxwI = f("member", &iTXBU, &mTXBU, nil, kT, &egxwI)
+var sTJT5 = s(&iTJT5, &mTJT5, nil, ke, &eTJT5)
+var sGpun = f("IDLE", &pUnit, nil, nil, kT, &eGpun)
+var sOA0T = f("SCHEDULING", &pUnit, nil, nil, kT, &eOA0T)
+var s3q0P = f("SCHEDULING_BLOCKED", &pUnit, nil, nil, kT, &e3q0P)
+var sm6ej = s(&im6ej, &mm6ej, nil, kL, &em6ej)
+var sB9oi = f("member", &iYm8Q, &mYm8Q, nil, kT, &eB9oi)
+var sYm8Q = s(&iYm8Q, &mYm8Q, nil, kT, &eYm8Q)
+var sONOF = f("farmId", &i7tPt, nil, nil, ks, &eONOF)
+var smIAX = f("queueId", &i5V0Q, nil, nil, ks, &emIAX)
+var sCxgx = f("displayName", &iSKtp, nil, nil, ks, &eCxgx)
+var sTSt3 = f("status", &iTJT5, &mTJT5, nil, ke, &eTSt3)
+var sy1Qz = f("defaultBudgetAction", &i9Cbf, &m9Cbf, nil, ke, &ey1Qz)
+var spI5L = f("blockedReason", &iDRQU, &mDRQU, nil, ke, &epI5L)
+var sUIYB = f("createdAt", &i03K6, nil, &t132, kt, &eUIYB)
+var sXbN5 = f("createdBy", &iwEVg, nil, nil, ks, &eXbN5)
+var sBlrK = f("updatedAt", &iN0WB, nil, &t132, kt, &eBlrK)
+var sK0Cf = f("updatedBy", &ixlrl, nil, nil, ks, &eK0Cf)
+var s55aD = s(&i55aD, &m55aD, nil, ke, &e55aD)
+var svF2C = f("CONTIGUOUS", &pUnit, nil, nil, kT, &evF2C)
+var sSp1S = f("NONCONTIGUOUS", &pUnit, nil, nil, kT, &eSp1S)
+var surls = s(&iurls, nil, nil, ks, &eurls)
+var ssvEb = s(&isvEb, nil, nil, ks, &esvEb)
+var sGqHZ = s(&iGqHZ, &mGqHZ, nil, kT, &eGqHZ)
+var sgKSa = f("region", &iWIKK, nil, nil, ks, &egKSa)
+var sj5Lq = f("s3BucketName", &ioY9E, nil, nil, ks, &ej5Lq)
+var syD3m = f("rootPrefix", &iHwmy, nil, nil, ks, &eyD3m)
+var stQzp = s(&itQzp, &mtQzp, nil, kL, &etQzp)
+var sPKCH = f("member", &iGqHZ, &mGqHZ, nil, kT, &ePKCH)
+var sThEc = s(&iThEc, &mThEc, nil, kT, &eThEc)
+var sEquB = f("region", &iWIKK, nil, nil, ks, &eEquB)
+var sjFLu = s(&ijFLu, &mjFLu, nil, kT, &ejFLu)
+var sao08 = f("regions", &idKZY, &mdKZY, nil, kL, &eao08)
+var siixq = s(&iiixq, &miixq, nil, kL, &eiixq)
+var sdqjK = f("member", &i1WmU, nil, nil, ks, &edqjK)
+var sSKtp = s(&iSKtp, nil, nil, ks, &eSKtp)
+var svunP = s(&ivunP, &mvunP, &t136, kT, &evunP)
+var szfzD = f("message", &iLdlk, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &iLdlk, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &iLdlk, nil, nil, ks, &eG52Y)
+var sWW82 = f("context", &i7PY4, &m7PY4, nil, kM, &eWW82)
+var sFq6O = s(&iFq6O, &mFq6O, nil, kT, &eFq6O)
+var sJQjI = f("type", &ilYfK, &mlYfK, nil, ke, &eJQjI)
+var s0qDB = f("thresholdPercentage", &iElsC, nil, nil, kf, &e0qDB)
+var sEXov = f("description", &iaKgY, nil, &t130, ks, &eEXov)
+var sfxd6 = s(&ifxd6, &mfxd6, nil, kL, &efxd6)
+var sPbe1 = f("member", &iFq6O, &mFq6O, nil, kT, &ePbe1)
+var sF36f = s(&iF36f, &mF36f, nil, ke, &eF36f)
+var sOtmv = f("QUEUE_CONFIGURED_USER", &pUnit, nil, nil, kT, &eOtmv)
+var sR6hf = f("WORKER_AGENT_USER", &pUnit, nil, nil, kT, &eR6hf)
+var soY9E = s(&ioY9E, nil, nil, ks, &eoY9E)
+var sy6pM = s(&iy6pM, nil, nil, ks, &ey6pM)
+var sKK2D = s(&iKK2D, &mKK2D, nil, kT, &eKK2D)
+var sl9Vm = f("bucketName", &ioY9E, nil, nil, ks, &el9Vm)
+var sjvSC = f("key", &iy6pM, nil, nil, ks, &ejvSC)
+var sHwmy = s(&iHwmy, nil, nil, ks, &eHwmy)
+var swWHS = s(&iwWHS, &mwWHS, nil, kU, &ewWHS)
+var szWLz = f("priorityFifo", &iVDFl, nil, nil, kT, &ezWLz)
+var sCla4 = f("priorityBalanced", &im1DI, &mm1DI, nil, kT, &eCla4)
+var s2wUx = f("weightedBalanced", &i6QZL, &m6QZL, nil, kT, &e2wUx)
+var sH8jX = s(&iH8jX, nil, nil, kx, &eH8jX)
+var s4az8 = s(&i4az8, &m4az8, nil, kU, &e4az8)
+var sviVd = f("alwaysScheduleFirst", &iYWvT, nil, nil, kT, &eviVd)
+var sYWvT = s(&iYWvT, nil, nil, kT, &eYWvT)
+var sJzrq = s(&iJzrq, &mJzrq, nil, kU, &eJzrq)
+var sns62 = f("alwaysScheduleLast", &iUdEO, nil, nil, kT, &ens62)
+var sUdEO = s(&iUdEO, nil, nil, kT, &eUdEO)
+var sMYya = s(&iMYya, nil, nil, kx, &eMYya)
+var sQhRS = s(&iQhRS, nil, nil, ki, &eQhRS)
+var sBMDC = s(&iBMDC, nil, nil, kx, &eBMDC)
+var sRXmm = s(&iRXmm, nil, nil, kx, &eRXmm)
+var suWLO = s(&iuWLO, &muWLO, nil, kU, &euWLO)
+var sMRyc = f("dateTimeFilter", &ieHv2, &meHv2, nil, kT, &eMRyc)
+var sejQO = f("parameterFilter", &i0kAs, &m0kAs, nil, kT, &eejQO)
+var s2OVE = f("searchTermFilter", &i0Rhf, &m0Rhf, nil, kT, &e2OVE)
+var srkeX = f("stringFilter", &imPyr, &mmPyr, nil, kT, &erkeX)
+var s2FE0 = f("stringListFilter", &iCrgf, &mCrgf, nil, kT, &e2FE0)
+var sTrgo = f("groupFilter", &iiGzG, &miGzG, nil, kT, &eTrgo)
+var sF7Gk = s(&iF7Gk, &mF7Gk, nil, kL, &eF7Gk)
+var s9Wtp = f("member", &iuWLO, nil, nil, kU, &e9Wtp)
+var siGzG = s(&iiGzG, &miGzG, nil, kT, &eiGzG)
+var silH5 = f("filters", &iF7Gk, &mF7Gk, nil, kL, &eilH5)
+var s2xwF = f("operator", &ietqn, &metqn, nil, ke, &e2xwF)
+var sqdJp = s(&iqdJp, &mqdJp, nil, kU, &eqdJp)
+var swbfM = f("userJobsFirst", &i2f65, &m2f65, nil, kT, &ewbfM)
+var s3F9Z = f("fieldSort", &ipFTJ, &mpFTJ, nil, kT, &e3F9Z)
+var sXhXL = f("parameterSort", &i6zpS, &m6zpS, nil, kT, &eXhXL)
+var sT5fb = s(&iT5fb, &mT5fb, nil, kL, &eT5fb)
+var slDwj = f("member", &iqdJp, &mqdJp, nil, kU, &elDwj)
+var s9ibx = s(&i9ibx, nil, nil, ks, &e9ibx)
+var s0Rhf = s(&i0Rhf, &m0Rhf, nil, kT, &e0Rhf)
+var swqjS = f("searchTerm", &i9ibx, nil, nil, ks, &ewqjS)
+var sTVo5 = f("matchType", &iVMUc, &mVMUc, nil, ke, &eTVo5)
+var sVMUc = s(&iVMUc, &mVMUc, nil, ke, &eVMUc)
+var snor9 = f("FUZZY_MATCH", &pUnit, nil, nil, kT, &enor9)
+var sKnKj = f("CONTAINS", &pUnit, nil, nil, kT, &eKnKj)
+var sqZua = s(&iqZua, nil, &t129, ks, &eqZua)
+var sGTa8 = s(&iGTa8, nil, nil, ks, &eGTa8)
+var sUtfC = s(&iUtfC, &mUtfC, nil, kL, &eUtfC)
+var sLJFp = f("member", &iGTa8, nil, nil, ks, &eLJFp)
+var sQ9wZ = s(&iQ9wZ, nil, nil, ks, &eQ9wZ)
+var syMnj = s(&iyMnj, &myMnj, nil, kT, &eyMnj)
+var sVdz7 = f("standbyWorkerCount", &icZLm, nil, nil, ki, &eVdz7)
+var sBFxL = f("workerIdleDurationSeconds", &iQDpR, nil, nil, ki, &eBFxL)
+var syGdT = f("scaleOutWorkersPerMinute", &im5hA, nil, nil, ki, &eyGdT)
+var srolD = s(&irolD, &mrolD, nil, kT, &erolD)
+var sRbqA = f("instanceCapabilities", &iSRXj, &mSRXj, nil, kT, &eRbqA)
+var s2ZW0 = f("instanceMarketOptions", &ig3sM, &mg3sM, nil, kT, &e2ZW0)
+var stWpO = f("vpcConfiguration", &iMaPT, &mMaPT, nil, kT, &etWpO)
+var sExDI = f("storageProfileId", &iWJmw, nil, nil, ks, &eExDI)
+var sWl9l = f("persistentVolumeConfiguration", &i3Jt1, &m3Jt1, nil, kT, &eWl9l)
+var sAnDd = f("autoScalingConfiguration", &iyMnj, &myMnj, nil, kT, &eAnDd)
+var sL7cL = f("multiRegionConfiguration", &iesoT, &mesoT, nil, kU, &eL7cL)
+var sSRXj = s(&iSRXj, &mSRXj, nil, kT, &eSRXj)
+var sNo6B = f("vCpuCount", &iUzMX, &mUzMX, nil, kT, &eNo6B)
+var sje7J = f("memoryMiB", &iI0tk, &mI0tk, nil, kT, &eje7J)
+var s2n16 = f("osFamily", &iPq9L, &mPq9L, nil, ke, &e2n16)
+var sb7QZ = f("cpuArchitectureType", &i8Jee, &m8Jee, nil, ke, &eb7QZ)
+var skslZ = f("rootEbsVolume", &iKYTc, &mKYTc, nil, kT, &ekslZ)
+var sKwUV = f("acceleratorCapabilities", &iznaD, &mznaD, nil, kT, &eKwUV)
+var sb8r3 = f("allowedInstanceTypes", &iCUYX, &mCUYX, nil, kL, &eb8r3)
+var seHlC = f("excludedInstanceTypes", &iCUYX, &mCUYX, nil, kL, &eeHlC)
+var sl3Pc = f("customAmounts", &iF2qt, &mF2qt, nil, kL, &el3Pc)
+var sxs6Z = f("customAttributes", &iAQhb, &mAQhb, nil, kL, &exs6Z)
+var spkZw = f("softwareAddOns", &ipO4t, &mpO4t, nil, kL, &epkZw)
+var sg3sM = s(&ig3sM, &mg3sM, nil, kT, &eg3sM)
+var sxNi7 = f("type", &it49e, &mt49e, nil, ke, &exNi7)
+var sQDpR = s(&iQDpR, nil, nil, ki, &eQDpR)
+var sPq9L = s(&iPq9L, &mPq9L, nil, ke, &ePq9L)
+var sKG9o = f("WINDOWS", &pUnit, nil, nil, kT, &eKG9o)
+var sim63 = f("LINUX", &pUnit, nil, nil, kT, &eim63)
+var s0a0b = s(&i0a0b, &m0a0b, &t137, kT, &e0a0b)
+var sqpX5 = f("message", &iLdlk, nil, nil, ks, &eqpX5)
+var sRVDZ = f("reason", &iVm8P, &mVm8P, nil, ke, &eRVDZ)
+var ss6ug = f("resourceType", &iLdlk, nil, nil, ks, &es6ug)
+var scihz = f("serviceCode", &iLdlk, nil, nil, ks, &ecihz)
+var sIfFT = f("quotaCode", &iLdlk, nil, nil, ks, &eIfFT)
+var se4zS = f("resourceId", &iLdlk, nil, nil, ks, &ee4zS)
+var sYgP8 = f("context", &i7PY4, &m7PY4, nil, kM, &eYgP8)
+var sVm8P = s(&iVm8P, &mVm8P, nil, ke, &eVm8P)
+var s8fpb = f("SERVICE_QUOTA_EXCEEDED_EXCEPTION", &pUnit, nil, nil, kT, &e8fpb)
+var sVfvX = f("KMS_KEY_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &eVfvX)
+var sdScx = f("DEPENDENCY_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &edScx)
+var sbYcb = s(&ibYcb, &mbYcb, nil, kU, &ebYcb)
+var sZDMR = f("envEnter", &iLDHt, &mLDHt, nil, kT, &eZDMR)
+var s5YWh = f("envExit", &iaRiE, &maRiE, nil, kT, &e5YWh)
+var s3KGJ = f("taskRun", &iqOgM, &mqOgM, nil, kT, &e3KGJ)
+var sDtjC = f("syncInputJobAttachments", &iZTet, &mZTet, nil, kT, &eDtjC)
+var sbpDi = s(&ibpDi, &mbpDi, nil, kU, &ebpDi)
+var s7o2C = f("envEnter", &iPRzC, &mPRzC, nil, kT, &e7o2C)
+var sXys7 = f("envExit", &igIEE, &mgIEE, nil, kT, &eXys7)
+var sEndr = f("taskRun", &izVDw, &mzVDw, nil, kT, &eEndr)
+var sfILJ = f("syncInputJobAttachments", &isBET, &msBET, nil, kT, &efILJ)
+var sceqJ = s(&iceqJ, nil, nil, ks, &eceqJ)
+var slvHy = s(&ilvHy, &mlvHy, nil, kL, &elvHy)
+var s0HRW = f("member", &iceqJ, nil, nil, ks, &e0HRW)
+var sPzsk = s(&iPzsk, nil, &t129, ks, &ePzsk)
+var sKkQi = s(&iKkQi, nil, nil, kf, &eKkQi)
+var skbrp = s(&ikbrp, &mkbrp, nil, ke, &ekbrp)
+var s7lFv = f("ASSIGNED", &pUnit, nil, nil, kT, &e7lFv)
+var shleX = f("RUNNING", &pUnit, nil, nil, kT, &ehleX)
+var s2Ia7 = f("CANCELING", &pUnit, nil, nil, kT, &e2Ia7)
+var stsEt = f("SUCCEEDED", &pUnit, nil, nil, kT, &etsEt)
+var s2hOT = f("FAILED", &pUnit, nil, nil, kT, &e2hOT)
+var sYC9O = f("INTERRUPTED", &pUnit, nil, nil, kT, &eYC9O)
+var s2Wjs = f("CANCELED", &pUnit, nil, nil, kT, &e2Wjs)
+var s2RP3 = f("NEVER_ATTEMPTED", &pUnit, nil, nil, kT, &e2RP3)
+var sbmS2 = f("SCHEDULED", &pUnit, nil, nil, kT, &ebmS2)
+var sjtdS = f("RECLAIMING", &pUnit, nil, nil, kT, &ejtdS)
+var sBQ3X = f("RECLAIMED", &pUnit, nil, nil, kT, &eBQ3X)
+var sW70l = s(&iW70l, &mW70l, nil, kL, &eW70l)
+var sHFin = f("member", &isq55, &msq55, nil, kT, &eHFin)
+var ssq55 = s(&isq55, &msq55, nil, kT, &esq55)
+var sxxKy = f("sessionActionId", &iceqJ, nil, nil, ks, &exxKy)
+var slbku = f("status", &ikbrp, &mkbrp, nil, ke, &elbku)
+var sgJJu = f("startedAt", &i3YzQ, nil, &t132, kt, &egJJu)
+var sgU1x = f("endedAt", &iNG2B, nil, &t132, kt, &egU1x)
+var sdTJ6 = f("workerUpdatedAt", &inIVj, nil, &t132, kt, &edTJ6)
+var swQHy = f("progressPercent", &iKkQi, nil, nil, kf, &ewQHy)
+var sJXuE = f("manifests", &iZpeu, &mZpeu, nil, kL, &eJXuE)
+var sNsIF = f("definition", &ibpDi, &mbpDi, nil, kU, &eNsIF)
+var sm8VT = s(&im8VT, nil, nil, ks, &em8VT)
+var szSja = s(&izSja, &mzSja, nil, ke, &ezSja)
+var se2De = f("STARTED", &pUnit, nil, nil, kT, &ee2De)
+var sM1eC = f("UPDATE_IN_PROGRESS", &pUnit, nil, nil, kT, &eM1eC)
+var ssnKn = f("UPDATE_SUCCEEDED", &pUnit, nil, nil, kT, &esnKn)
+var sFvAk = f("UPDATE_FAILED", &pUnit, nil, nil, kT, &eFvAk)
+var sfdBZ = f("ENDED", &pUnit, nil, nil, kT, &efdBZ)
+var sLQfC = s(&iLQfC, &mLQfC, nil, ke, &eLQfC)
+var sBtTV = f("ENDED", &pUnit, nil, nil, kT, &eBtTV)
+var sWbe1 = s(&iWbe1, &mWbe1, nil, kM, &eWbe1)
+var sxnWu = f("key", &iRYS5, nil, nil, ks, &exnWu)
+var sndIq = f("value", &iSC9s, nil, nil, ks, &endIq)
+var sRYS5 = s(&iRYS5, nil, nil, ks, &eRYS5)
+var sSC9s = s(&iSC9s, nil, nil, ks, &eSC9s)
+var sWkmb = s(&iWkmb, &mWkmb, nil, ke, &eWkmb)
+var syYKG = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eyYKG)
+var sL995 = f("TIMEOUT", &pUnit, nil, nil, kT, &eL995)
+var srp0O = f("FAILED", &pUnit, nil, nil, kT, &erp0O)
+var scyQe = f("COMPLETED", &pUnit, nil, nil, kT, &ecyQe)
+var sDkwh = s(&iDkwh, &mDkwh, nil, kU, &eDkwh)
+var sgWE3 = f("queueIds", &iGi4o, &mGi4o, nil, kL, &egWE3)
+var s7VuU = f("fleetIds", &iMf0v, &mMf0v, nil, kL, &e7VuU)
+var s1lrN = s(&i1lrN, &m1lrN, nil, kL, &e1lrN)
+var sgUqk = f("member", &iusPe, &musPe, nil, kT, &egUqk)
+var susPe = s(&iusPe, &musPe, nil, kT, &eusPe)
+var sy2mY = f("sessionId", &im8VT, nil, nil, ks, &ey2mY)
+var scOdk = f("fleetId", &igFJB, nil, nil, ks, &ecOdk)
+var sdmXF = f("workerId", &it60x, nil, nil, ks, &edmXF)
+var s5PZ8 = f("startedAt", &i3YzQ, nil, &t132, kt, &e5PZ8)
+var ss6kx = f("lifecycleStatus", &izSja, &mzSja, nil, ke, &es6kx)
+var sJgjl = f("endedAt", &iNG2B, nil, &t132, kt, &eJgjl)
+var sF3k7 = f("targetLifecycleStatus", &iLQfC, &mLQfC, nil, ke, &eF3k7)
+var s1Zqf = f("updatedAt", &iN0WB, nil, &t132, kt, &e1Zqf)
+var s04lG = f("updatedBy", &ixlrl, nil, nil, ks, &e04lG)
+var s0Oh5 = s(&i0Oh5, nil, &t129, ks, &e0Oh5)
+var sqFnB = s(&iqFnB, nil, nil, ks, &eqFnB)
+var sWNFl = s(&iWNFl, &mWNFl, nil, kM, &eWNFl)
+var sLmP8 = f("key", &iqFnB, nil, nil, ks, &eLmP8)
+var swZJE = f("value", &ig8aj, nil, nil, ks, &ewZJE)
+var sg8aj = s(&ig8aj, nil, nil, ks, &eg8aj)
+var sUAS0 = s(&iUAS0, &mUAS0, nil, ke, &eUAS0)
+var s3j2g = f("ASCENDING", &pUnit, nil, nil, kT, &e3j2g)
+var sDAXC = f("DESCENDING", &pUnit, nil, nil, kT, &eDAXC)
+var s3YzQ = s(&i3YzQ, nil, &t131, kt, &e3YzQ)
+var se46c = s(&ie46c, nil, &t131, kt, &ee46c)
+var s2fxg = s(&i2fxg, &m2fxg, nil, kT, &e2fxg)
+var s4xT8 = f("queueId", &i5V0Q, nil, nil, ks, &e4xT8)
+var sK0MK = f("fleetId", &igFJB, nil, nil, ks, &eK0MK)
+var sz3La = f("jobId", &i00Ac, nil, nil, ks, &ez3La)
+var s4fMN = f("jobName", &iz9PM, nil, nil, ks, &e4fMN)
+var s15xz = f("userId", &iS4SE, nil, nil, ks, &e15xz)
+var sOzKP = f("usageType", &iuhK1, &muhK1, nil, ke, &eOzKP)
+var sMNgx = f("licenseProduct", &idlgf, nil, nil, ks, &eMNgx)
+var s86ua = f("instanceType", &inZp0, nil, nil, ks, &e86ua)
+var sfOkE = f("count", &iaffA, nil, nil, ki, &efOkE)
+var sPb3y = f("costInUsd", &iogjN, &mogjN, nil, kT, &ePb3y)
+var sxlUP = f("runtimeInSeconds", &iogjN, &mogjN, nil, kT, &exlUP)
+var sKWz4 = f("aggregationStartTime", &inIVj, nil, &t131, kt, &eKWz4)
+var shbie = f("aggregationEndTime", &inIVj, nil, &t131, kt, &ehbie)
+var sBBHR = f("region", &iWIKK, nil, nil, ks, &eBBHR)
+var s6B7k = s(&i6B7k, &m6B7k, nil, kL, &e6B7k)
+var sdoqH = f("member", &i2fxg, &m2fxg, nil, kT, &edoqH)
+var sogjN = s(&iogjN, &mogjN, nil, kT, &eogjN)
+var suiKn = f("min", &iy7ad, nil, nil, kx, &euiKn)
+var sv0He = f("max", &iy7ad, nil, nil, kx, &ev0He)
+var sXYwP = f("avg", &iy7ad, nil, nil, kx, &eXYwP)
+var sS8wn = f("sum", &iy7ad, nil, nil, kx, &eS8wn)
+var sbS30 = s(&ibS30, nil, nil, ks, &ebS30)
+var sLxjY = s(&iLxjY, &mLxjY, nil, kL, &eLxjY)
+var swMS3 = f("member", &iNKQY, &mNKQY, nil, kT, &ewMS3)
+var sNKQY = s(&iNKQY, &mNKQY, nil, kT, &eNKQY)
+var sfsFF = f("name", &iKm1p, nil, nil, ks, &efsFF)
+var sPBkg = f("min", &iy7ad, nil, nil, kx, &ePBkg)
+var sycob = f("max", &iy7ad, nil, nil, kx, &eycob)
+var sfGuR = f("value", &iy7ad, nil, nil, kx, &efGuR)
+var sNbTw = s(&iNbTw, &mNbTw, nil, kL, &eNbTw)
+var sijR1 = f("member", &isZxu, &msZxu, nil, kT, &eijR1)
+var ssZxu = s(&isZxu, &msZxu, nil, kT, &esZxu)
+var scDyr = f("name", &iMI81, nil, nil, ks, &ecDyr)
+var srJS8 = f("anyOf", &iQmbz, &mQmbz, nil, kL, &erJS8)
+var sbVSI = f("allOf", &iQmbz, &mQmbz, nil, kL, &ebVSI)
+var s3Lq0 = s(&i3Lq0, &m3Lq0, nil, kT, &e3Lq0)
+var sjNZq = f("stepId", &ipujO, nil, nil, ks, &ejNZq)
+var sxyLs = f("status", &icuj2, &mcuj2, nil, ke, &exyLs)
+var sUfnY = s(&iUfnY, &mUfnY, nil, kL, &eUfnY)
+var sulPr = f("member", &i3Lq0, &m3Lq0, nil, kT, &eulPr)
+var syQOS = s(&iyQOS, &myQOS, nil, kL, &eyQOS)
+var s7qlf = f("member", &i8CH2, &m8CH2, nil, kT, &e7qlf)
+var s8CH2 = s(&i8CH2, &m8CH2, nil, kT, &e8CH2)
+var s4Tou = f("stepId", &ipujO, nil, nil, ks, &e4Tou)
+var slmb7 = f("status", &icuj2, &mcuj2, nil, ke, &elmb7)
+var sctsE = s(&ictsE, nil, &t129, ks, &ectsE)
+var sFQDe = s(&iFQDe, &mFQDe, nil, kT, &eFQDe)
+var sYdmo = f("jobId", &i00Ac, nil, nil, ks, &eYdmo)
+var susEW = f("stepId", &ipujO, nil, nil, ks, &eusEW)
+var s0zN5 = f("schemaVersion", &iLdlk, nil, nil, ks, &e0zN5)
+var sAdN1 = f("template", &ioAB3, nil, &t130, kd, &eAdN1)
+var snxEF = f("dependencies", &ilml7, &mlml7, nil, kL, &enxEF)
+var sDSRE = f("extensions", &ioAUS, &moAUS, nil, kL, &eDSRE)
+var sBS4d = f("resolvedSymbolTable", &iQ9wZ, nil, nil, ks, &eBS4d)
+var sohsV = s(&iohsV, &mohsV, nil, kT, &eohsV)
+var sTvbO = f("jobId", &i00Ac, nil, nil, ks, &eTvbO)
+var srvj2 = f("stepId", &ipujO, nil, nil, ks, &ervj2)
+var sA98m = f("code", &iCsk3, &mCsk3, nil, ke, &eA98m)
+var s0na1 = f("message", &iLdlk, nil, nil, ks, &e0na1)
+var s7Qeo = s(&i7Qeo, &m7Qeo, nil, kT, &e7Qeo)
+var sRmKS = f("jobId", &i00Ac, nil, nil, ks, &eRmKS)
+var shsML = f("stepId", &ipujO, nil, nil, ks, &ehsML)
+var spujO = s(&ipujO, nil, nil, ks, &epujO)
+var s450F = s(&i450F, &m450F, nil, ke, &e450F)
+var sI5Wg = f("CREATE_COMPLETE", &pUnit, nil, nil, kT, &eI5Wg)
+var seQ3L = f("UPDATE_IN_PROGRESS", &pUnit, nil, nil, kT, &eeQ3L)
+var sF5pP = f("UPDATE_FAILED", &pUnit, nil, nil, kT, &eF5pP)
+var soa9B = f("UPDATE_SUCCEEDED", &pUnit, nil, nil, kT, &eoa9B)
+var s2D9i = s(&i2D9i, nil, nil, ks, &e2D9i)
+var sV5fT = s(&iV5fT, &mV5fT, nil, kT, &eV5fT)
+var sa8lS = f("name", &iixdG, nil, nil, ks, &ea8lS)
+var snUcN = f("type", &iXgyX, &mXgyX, nil, ke, &enUcN)
+var s6zZQ = f("chunks", &iHTw6, &mHTw6, nil, kT, &e6zZQ)
+var sHTw6 = s(&iHTw6, &mHTw6, nil, kT, &eHTw6)
+var ssP2Z = f("defaultTaskCount", &iKGeb, nil, nil, ki, &esP2Z)
+var saFaR = f("targetRuntimeSeconds", &ihEKv, nil, nil, ki, &eaFaR)
+var s2KTr = f("rangeConstraint", &i55aD, &m55aD, nil, ke, &e2KTr)
+var s4boC = s(&i4boC, &m4boC, nil, kL, &e4boC)
+var soSAS = f("member", &iV5fT, &mV5fT, nil, kT, &eoSAS)
+var sixdG = s(&iixdG, nil, nil, ks, &eixdG)
+var sXgyX = s(&iXgyX, &mXgyX, nil, ke, &eXgyX)
+var spnah = f("INT", &pUnit, nil, nil, kT, &epnah)
+var sctDC = f("FLOAT", &pUnit, nil, nil, kT, &ectDC)
+var sVuNc = f("STRING", &pUnit, nil, nil, kT, &eVuNc)
+var sfbfi = f("PATH", &pUnit, nil, nil, kT, &efbfi)
+var swn5V = f("CHUNK_INT", &pUnit, nil, nil, kT, &ewn5V)
+var sfq7N = s(&ifq7N, &mfq7N, nil, kT, &efq7N)
+var sWjEM = f("attributes", &iNbTw, &mNbTw, nil, kL, &eWjEM)
+var s7yCW = f("amounts", &iLxjY, &mLxjY, nil, kL, &e7yCW)
+var seZxT = s(&ieZxT, &meZxT, nil, kL, &eeZxT)
+var sSuKx = f("member", &iS7bU, &mS7bU, nil, kT, &eSuKx)
+var sS7bU = s(&iS7bU, &mS7bU, nil, kT, &eS7bU)
+var sT9HB = f("stepId", &ipujO, nil, nil, ks, &eT9HB)
+var szisj = f("jobId", &i00Ac, nil, nil, ks, &ezisj)
+var suhLy = f("queueId", &i5V0Q, nil, nil, ks, &euhLy)
+var sF3uF = f("name", &i2D9i, nil, nil, ks, &eF3uF)
+var ssSUC = f("lifecycleStatus", &i450F, &m450F, nil, ke, &esSUC)
+var suilV = f("lifecycleStatusMessage", &iLdlk, nil, nil, ks, &euilV)
+var sIYOG = f("taskRunStatus", &iSYpK, &mSYpK, nil, ke, &eIYOG)
+var subFk = f("targetTaskRunStatus", &ipzLx, &mpzLx, nil, ke, &eubFk)
+var s7FDt = f("taskRunStatusCounts", &ir67l, &mr67l, nil, kM, &e7FDt)
+var stjjw = f("taskFailureRetryCount", &iGK7y, nil, nil, ki, &etjjw)
+var s2Lke = f("createdAt", &i03K6, nil, &t132, kt, &e2Lke)
+var sZrVN = f("createdBy", &iwEVg, nil, nil, ks, &eZrVN)
+var sh3Hv = f("startedAt", &i3YzQ, nil, &t132, kt, &eh3Hv)
+var shufK = f("endedAt", &iNG2B, nil, &t132, kt, &ehufK)
+var sZ3Bl = f("updatedAt", &iN0WB, nil, &t132, kt, &eZ3Bl)
+var sW4c0 = f("updatedBy", &ixlrl, nil, nil, ks, &eW4c0)
+var s5slI = f("parameterSpace", &iki2i, &mki2i, nil, kT, &e5slI)
+var s61mU = s(&i61mU, &m61mU, nil, kL, &e61mU)
+var s7fUF = f("member", &iif6A, &mif6A, nil, kT, &e7fUF)
+var sif6A = s(&iif6A, &mif6A, nil, kT, &eif6A)
+var s0eTO = f("stepId", &ipujO, nil, nil, ks, &e0eTO)
+var sF1ri = f("name", &i2D9i, nil, nil, ks, &eF1ri)
+var stNvl = f("lifecycleStatus", &i450F, &m450F, nil, ke, &etNvl)
+var s2iyX = f("lifecycleStatusMessage", &iLdlk, nil, nil, ks, &e2iyX)
+var sGJyR = f("taskRunStatus", &iSYpK, &mSYpK, nil, ke, &eGJyR)
+var sqOhI = f("taskRunStatusCounts", &ir67l, &mr67l, nil, kM, &eqOhI)
+var s4nYd = f("taskFailureRetryCount", &iGK7y, nil, nil, ki, &e4nYd)
+var siw86 = f("targetTaskRunStatus", &ipzLx, &mpzLx, nil, ke, &eiw86)
+var sSLMC = f("createdAt", &i03K6, nil, &t132, kt, &eSLMC)
+var sFgUH = f("createdBy", &iwEVg, nil, nil, ks, &eFgUH)
+var s0tKN = f("updatedAt", &iN0WB, nil, &t132, kt, &e0tKN)
+var sm8rO = f("updatedBy", &ixlrl, nil, nil, ks, &em8rO)
+var s6qFo = f("startedAt", &i3YzQ, nil, &t132, kt, &e6qFo)
+var shaT5 = f("endedAt", &iNG2B, nil, &t132, kt, &ehaT5)
+var sC46i = f("dependencyCounts", &inZTg, &mnZTg, nil, kT, &eC46i)
+var spzLx = s(&ipzLx, &mpzLx, nil, ke, &epzLx)
+var sjiRw = f("READY", &pUnit, nil, nil, kT, &ejiRw)
+var spt36 = f("FAILED", &pUnit, nil, nil, kT, &ept36)
+var sw2E9 = f("SUCCEEDED", &pUnit, nil, nil, kT, &ew2E9)
+var stdQ6 = f("CANCELED", &pUnit, nil, nil, kT, &etdQ6)
+var soECC = f("SUSPENDED", &pUnit, nil, nil, kT, &eoECC)
+var se1Vj = f("PENDING", &pUnit, nil, nil, kT, &ee1Vj)
+var sWJmw = s(&iWJmw, nil, nil, ks, &eWJmw)
+var sR4p6 = s(&iR4p6, &mR4p6, nil, ke, &eR4p6)
+var sgtrY = f("WINDOWS", &pUnit, nil, nil, kT, &egtrY)
+var s4eow = f("LINUX", &pUnit, nil, nil, kT, &e4eow)
+var sy6LV = f("MACOS", &pUnit, nil, nil, kT, &ey6LV)
+var su8u3 = s(&iu8u3, &mu8u3, nil, kL, &eu8u3)
+var sxdeT = f("member", &iy90c, &my90c, nil, kT, &exdeT)
+var sy90c = s(&iy90c, &my90c, nil, kT, &ey90c)
+var sD6Ug = f("storageProfileId", &iWJmw, nil, nil, ks, &eD6Ug)
+var siGYt = f("displayName", &iSKtp, nil, nil, ks, &eiGYt)
+var suLc4 = f("osFamily", &iR4p6, &mR4p6, nil, ke, &euLc4)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var sCXiE = s(&iCXiE, nil, nil, ks, &eCXiE)
+var smPyr = s(&imPyr, &mmPyr, nil, kT, &emPyr)
+var sa44N = f("name", &iLdlk, nil, nil, ks, &ea44N)
+var swxfo = f("operator", &ibUk0, &mbUk0, nil, ke, &ewxfo)
+var scBJU = f("value", &iCXiE, nil, nil, ks, &ecBJU)
+var sEFgb = s(&iEFgb, &mEFgb, nil, kL, &eEFgb)
+var sDsUw = f("member", &iCXiE, nil, nil, ks, &eDsUw)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &iLdlk, nil, nil, ks, &eC1Gl)
+var sCrgf = s(&iCrgf, &mCrgf, nil, kT, &eCrgf)
+var sevrV = f("name", &iLdlk, nil, nil, ks, &eevrV)
+var sI5xf = f("operator", &ibUk0, &mbUk0, nil, ke, &eI5xf)
+var sKJk9 = f("values", &iEFgb, &mEFgb, nil, kL, &eKJk9)
+var sJhRF = s(&iJhRF, nil, nil, ks, &eJhRF)
+var speDF = s(&ipeDF, nil, nil, ks, &epeDF)
+var sbXvG = s(&ibXvG, &mbXvG, nil, kL, &ebXvG)
+var sxg2m = f("member", &ipeDF, nil, nil, ks, &exg2m)
+var sZTet = s(&iZTet, &mZTet, nil, kT, &eZTet)
+var sNyly = f("stepId", &ipujO, nil, nil, ks, &eNyly)
+var ssBET = s(&isBET, &msBET, nil, kT, &esBET)
+var s7acx = f("stepId", &ipujO, nil, nil, ks, &e7acx)
+var sreAX = s(&ireAX, &mreAX, nil, ke, &ereAX)
+var scKKx = f("NO_PROPAGATION", &pUnit, nil, nil, kT, &ecKKx)
+var stQyk = f("PROPAGATE_TAGS_TO_WORKERS_AT_LAUNCH", &pUnit, nil, nil, kT, &etQyk)
+var soKcR = s(&ioKcR, &moKcR, nil, kM, &eoKcR)
+var sprvF = f("key", &iLdlk, nil, nil, ks, &eprvF)
+var sdVqP = f("value", &iLdlk, nil, nil, ks, &edVqP)
+var shEKv = s(&ihEKv, nil, nil, ki, &ehEKv)
+var sGK7y = s(&iGK7y, nil, nil, ki, &eGK7y)
+var sHgxQ = s(&iHgxQ, nil, nil, ks, &eHgxQ)
+var sDNpB = s(&iDNpB, &mDNpB, &t129, kM, &eDNpB)
+var sZw5V = f("key", &iLdlk, nil, nil, ks, &eZw5V)
+var skOk7 = f("value", &iUDpP, &mUDpP, &t130, kU, &ekOk7)
+var sUDpP = s(&iUDpP, &mUDpP, &t129, kU, &eUDpP)
+var sMHlS = f("int", &iGS9B, nil, nil, ks, &eMHlS)
+var sML90 = f("float", &iG7VC, nil, nil, ks, &eML90)
+var sZpX4 = f("string", &iTPQa, nil, nil, ks, &eZpX4)
+var sJCDK = f("path", &iZGAL, nil, nil, ks, &eJCDK)
+var s31CB = f("chunkInt", &iLdlk, nil, nil, ks, &e31CB)
+var sMFI2 = s(&iMFI2, nil, nil, ki, &eMFI2)
+var sFBnQ = s(&iFBnQ, &mFBnQ, nil, kL, &eFBnQ)
+var sHpYq = f("member", &ijw0c, &mjw0c, nil, kT, &eHpYq)
+var sZpeu = s(&iZpeu, &mZpeu, nil, kL, &eZpeu)
+var sdbb3 = f("member", &izt2L, &mzt2L, nil, kT, &edbb3)
+var sjw0c = s(&ijw0c, &mjw0c, nil, kT, &ejw0c)
+var sawXA = f("outputManifestPath", &iLdlk, nil, nil, ks, &eawXA)
+var sYxTk = f("outputManifestHash", &iLdlk, nil, nil, ks, &eYxTk)
+var szt2L = s(&izt2L, &mzt2L, nil, kT, &ezt2L)
+var szZYU = f("outputManifestPath", &iLdlk, nil, nil, ks, &ezZYU)
+var sPF7h = f("outputManifestHash", &iLdlk, nil, nil, ks, &ePF7h)
+var sqOgM = s(&iqOgM, &mqOgM, nil, kT, &eqOgM)
+var sQx2h = f("taskId", &iHgxQ, nil, nil, ks, &eQx2h)
+var sBD3b = f("stepId", &ipujO, nil, nil, ks, &eBD3b)
+var stbGh = f("parameters", &iDNpB, &mDNpB, &t130, kM, &etbGh)
+var szVDw = s(&izVDw, &mzVDw, nil, kT, &ezVDw)
+var s3K2k = f("taskId", &iHgxQ, nil, nil, ks, &e3K2k)
+var su3qv = f("stepId", &ipujO, nil, nil, ks, &eu3qv)
+var s1wag = f("parameters", &iDNpB, &mDNpB, &t130, kM, &e1wag)
+var sSYpK = s(&iSYpK, &mSYpK, nil, ke, &eSYpK)
+var sxs6H = f("PENDING", &pUnit, nil, nil, kT, &exs6H)
+var sXXGK = f("READY", &pUnit, nil, nil, kT, &eXXGK)
+var sWMH2 = f("ASSIGNED", &pUnit, nil, nil, kT, &eWMH2)
+var sfD5n = f("STARTING", &pUnit, nil, nil, kT, &efD5n)
+var sWbJ9 = f("SCHEDULED", &pUnit, nil, nil, kT, &eWbJ9)
+var s002F = f("INTERRUPTING", &pUnit, nil, nil, kT, &e002F)
+var sRp48 = f("RUNNING", &pUnit, nil, nil, kT, &eRp48)
+var s0ZaD = f("SUSPENDED", &pUnit, nil, nil, kT, &e0ZaD)
+var sY03S = f("CANCELED", &pUnit, nil, nil, kT, &eY03S)
+var sAl05 = f("FAILED", &pUnit, nil, nil, kT, &eAl05)
+var sbs2U = f("SUCCEEDED", &pUnit, nil, nil, kT, &ebs2U)
+var sFDcI = f("NOT_COMPATIBLE", &pUnit, nil, nil, kT, &eFDcI)
+var sr67l = s(&ir67l, &mr67l, nil, kM, &er67l)
+var sLVX9 = f("key", &iSYpK, &mSYpK, nil, ke, &eLVX9)
+var s1oxs = f("value", &iaffA, nil, nil, ki, &e1oxs)
+var sqRMy = s(&iqRMy, &mqRMy, nil, kL, &eqRMy)
+var sg4pW = f("member", &ia3O8, &ma3O8, nil, kT, &eg4pW)
+var sa3O8 = s(&ia3O8, &ma3O8, nil, kT, &ea3O8)
+var sd7uL = f("taskId", &iHgxQ, nil, nil, ks, &ed7uL)
+var sb06J = f("stepId", &ipujO, nil, nil, ks, &eb06J)
+var sFrSN = f("jobId", &i00Ac, nil, nil, ks, &eFrSN)
+var s7IUZ = f("queueId", &i5V0Q, nil, nil, ks, &e7IUZ)
+var s029Z = f("runStatus", &iSYpK, &mSYpK, nil, ke, &e029Z)
+var saogT = f("targetRunStatus", &izjtg, &mzjtg, nil, ke, &eaogT)
+var sEuD0 = f("parameters", &iDNpB, &mDNpB, &t130, kM, &eEuD0)
+var sJnb1 = f("failureRetryCount", &iMFI2, nil, nil, ki, &eJnb1)
+var sPS0j = f("startedAt", &i3YzQ, nil, &t132, kt, &ePS0j)
+var stLdg = f("endedAt", &iNG2B, nil, &t132, kt, &etLdg)
+var sGJ6K = f("updatedAt", &iN0WB, nil, &t132, kt, &eGJ6K)
+var sOmWH = f("updatedBy", &ixlrl, nil, nil, ks, &eOmWH)
+var smNsF = f("latestSessionActionId", &iceqJ, nil, nil, ks, &emNsF)
+var siK0a = s(&iiK0a, &miK0a, nil, kL, &eiK0a)
+var sou2p = f("member", &iS2nv, &mS2nv, nil, kT, &eou2p)
+var sS2nv = s(&iS2nv, &mS2nv, nil, kT, &eS2nv)
+var sYlL1 = f("taskId", &iHgxQ, nil, nil, ks, &eYlL1)
+var sxToK = f("createdAt", &i03K6, nil, &t132, kt, &exToK)
+var stPzP = f("createdBy", &iwEVg, nil, nil, ks, &etPzP)
+var sFodU = f("runStatus", &iSYpK, &mSYpK, nil, ke, &eFodU)
+var sJrrV = f("targetRunStatus", &izjtg, &mzjtg, nil, ke, &eJrrV)
+var sqNGI = f("failureRetryCount", &iMFI2, nil, nil, ki, &eqNGI)
+var sR7q8 = f("startedAt", &i3YzQ, nil, &t132, kt, &eR7q8)
+var sVHSR = f("endedAt", &iNG2B, nil, &t132, kt, &eVHSR)
+var sLPMC = f("updatedAt", &iN0WB, nil, &t132, kt, &eLPMC)
+var sm2bb = f("updatedBy", &ixlrl, nil, nil, ks, &em2bb)
+var sW5Hr = f("latestSessionActionId", &iceqJ, nil, nil, ks, &eW5Hr)
+var saGqK = f("parameters", &iDNpB, &mDNpB, &t130, kM, &eaGqK)
+var szjtg = s(&izjtg, &mzjtg, nil, ke, &ezjtg)
+var sco7r = f("READY", &pUnit, nil, nil, kT, &eco7r)
+var seAcm = f("FAILED", &pUnit, nil, nil, kT, &eeAcm)
+var sbBZP = f("SUCCEEDED", &pUnit, nil, nil, kT, &ebBZP)
+var sr7SS = f("CANCELED", &pUnit, nil, nil, kT, &er7SS)
+var s3krM = f("SUSPENDED", &pUnit, nil, nil, kT, &e3krM)
+var sxPmb = f("PENDING", &pUnit, nil, nil, kT, &exPmb)
+var sElsC = s(&iElsC, nil, nil, kf, &eElsC)
+var sOkKV = s(&iOkKV, &mOkKV, &t138, kT, &eOkKV)
+var sJb8b = f("message", &iLdlk, nil, nil, ks, &eJb8b)
+var s5seQ = f("serviceCode", &iLdlk, nil, nil, ks, &e5seQ)
+var sgRGk = f("quotaCode", &iLdlk, nil, nil, ks, &egRGk)
+var szMF9 = f("retryAfterSeconds", &iaffA, nil, &t135, ki, &ezMF9)
+var sruqx = f("context", &i7PY4, &m7PY4, nil, kM, &eruqx)
+var snIVj = s(&inIVj, nil, &t131, kt, &enIVj)
+var sYBYL = s(&iYBYL, nil, nil, ks, &eYBYL)
+var s73MA = s(&i73MA, nil, nil, ki, &e73MA)
+var sN0WB = s(&iN0WB, nil, &t131, kt, &eN0WB)
+var sxlrl = s(&ixlrl, nil, nil, ks, &exlrl)
+var sQpyr = s(&iQpyr, &mQpyr, nil, kT, &eQpyr)
+var sQDCd = f("completedStatus", &iQAKF, &mQAKF, nil, ke, &eQDCd)
+var sYOxw = f("processExitCode", &i4qlu, nil, nil, ki, &eYOxw)
+var sAw7c = f("progressMessage", &iPzsk, nil, &t130, ks, &eAw7c)
+var s8Rbm = f("startedAt", &inIVj, nil, &t131, kt, &e8Rbm)
+var s2WtS = f("endedAt", &inIVj, nil, &t131, kt, &e2WtS)
+var sHNgE = f("updatedAt", &inIVj, nil, &t131, kt, &eHNgE)
+var sAWmN = f("progressPercent", &iKkQi, nil, nil, kf, &eAWmN)
+var sizlJ = f("manifests", &iFBnQ, &mFBnQ, nil, kL, &eizlJ)
+var sZgi9 = s(&iZgi9, &mZgi9, nil, kM, &eZgi9)
+var sNiKU = f("key", &iceqJ, nil, nil, ks, &eNiKU)
+var shj2m = f("value", &iQpyr, &mQpyr, nil, kT, &ehj2m)
+var sUK3G = s(&iUK3G, &mUK3G, nil, ke, &eUK3G)
+var sRcyc = f("STARTED", &pUnit, nil, nil, kT, &eRcyc)
+var sRfyZ = f("STOPPING", &pUnit, nil, nil, kT, &eRfyZ)
+var sdgcK = f("STOPPED", &pUnit, nil, nil, kT, &edgcK)
+var skXiA = s(&ikXiA, &mkXiA, nil, ke, &ekXiA)
+var sskY7 = f("ARCHIVED", &pUnit, nil, nil, kT, &eskY7)
+var seZ9v = s(&ieZ9v, &meZ9v, nil, ke, &eeZ9v)
+var sJ6Ir = f("ACTIVE", &pUnit, nil, nil, kT, &eJ6Ir)
+var sDU15 = f("STOP_SCHEDULING_AND_COMPLETE_TASKS", &pUnit, nil, nil, kT, &eDU15)
+var sWkaZ = f("STOP_SCHEDULING_AND_CANCEL_TASKS", &pUnit, nil, nil, kT, &eWkaZ)
+var sf6mg = s(&if6mg, &mf6mg, nil, ke, &ef6mg)
+var sxrIq = f("ACTIVE", &pUnit, nil, nil, kT, &exrIq)
+var sx2qD = f("STOP_LIMIT_USAGE_AND_COMPLETE_TASKS", &pUnit, nil, nil, kT, &ex2qD)
+var sgaO1 = f("STOP_LIMIT_USAGE_AND_CANCEL_TASKS", &pUnit, nil, nil, kT, &egaO1)
+var sBadm = s(&iBadm, nil, nil, ki, &eBadm)
+var s0vDA = s(&i0vDA, nil, nil, ks, &e0vDA)
+var svDJJ = s(&ivDJJ, &mvDJJ, nil, kL, &evDJJ)
+var syFti = f("member", &istYb, &mstYb, nil, ke, &eyFti)
+var sstYb = s(&istYb, &mstYb, nil, ke, &estYb)
+var sLSbz = f("QUEUE_ID", &pUnit, nil, nil, kT, &eLSbz)
+var sShZo = f("FLEET_ID", &pUnit, nil, nil, kT, &eShZo)
+var sY2VN = f("JOB_ID", &pUnit, nil, nil, kT, &eY2VN)
+var sXfSI = f("USER_ID", &pUnit, nil, nil, kT, &eXfSI)
+var sCztv = f("USAGE_TYPE", &pUnit, nil, nil, kT, &eCztv)
+var sp8oJ = f("INSTANCE_TYPE", &pUnit, nil, nil, kT, &ep8oJ)
+var sZGvY = f("LICENSE_PRODUCT", &pUnit, nil, nil, kT, &eZGvY)
+var stuXQ = f("REGION", &pUnit, nil, nil, kT, &etuXQ)
+var ssftC = s(&isftC, &msftC, nil, ke, &esftC)
+var sbUIO = f("SUM", &pUnit, nil, nil, kT, &ebUIO)
+var sNEXe = f("MIN", &pUnit, nil, nil, kT, &eNEXe)
+var sQXpb = f("MAX", &pUnit, nil, nil, kT, &eQXpb)
+var sQYMJ = f("AVG", &pUnit, nil, nil, kT, &eQYMJ)
+var s6RFO = s(&i6RFO, &m6RFO, nil, kL, &e6RFO)
+var sFhJK = f("member", &isftC, &msftC, nil, ke, &eFhJK)
+var sz04v = s(&iz04v, &mz04v, nil, kU, &ez04v)
+var s6f5O = f("queueId", &i5V0Q, nil, nil, ks, &e6f5O)
+var suhK1 = s(&iuhK1, &muhK1, nil, ke, &euhK1)
+var sRcLa = f("COMPUTE", &pUnit, nil, nil, kT, &eRcLa)
+var sDhS6 = f("LICENSE", &pUnit, nil, nil, kT, &eDhS6)
+var se3Cm = f("PERSISTENT_VOLUME", &pUnit, nil, nil, kT, &ee3Cm)
+var sH1pm = f("COMPUTE_IDLE", &pUnit, nil, nil, kT, &eH1pm)
+var sS4SE = s(&iS4SE, nil, nil, ks, &eS4SE)
+var s2f65 = s(&i2f65, &m2f65, nil, kT, &e2f65)
+var sV0uH = f("userIdentityId", &iLdlk, nil, nil, ks, &eV0uH)
+var sOfYK = s(&iOfYK, &mOfYK, &t139, kT, &eOfYK)
+var sCVAt = f("message", &iLdlk, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iKUWJ, &mKUWJ, nil, ke, &epjkU)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var stRhn = f("context", &i7PY4, &m7PY4, nil, kM, &etRhn)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &iLdlk, nil, nil, ks, &eAgyP)
+var sfV2R = f("message", &iLdlk, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sSppT = f("UNKNOWN_OPERATION", &pUnit, nil, nil, kT, &eSppT)
+var s8IQy = f("CANNOT_PARSE", &pUnit, nil, nil, kT, &e8IQy)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
+var sUzMX = s(&iUzMX, &mUzMX, nil, kT, &eUzMX)
+var suCyl = f("min", &ip0X7, nil, nil, ki, &euCyl)
+var sDSoi = f("max", &ip0X7, nil, nil, ki, &eDSoi)
+var sGHAY = s(&iGHAY, nil, nil, ks, &eGHAY)
+var sxb9F = s(&ixb9F, &mxb9F, nil, ke, &exb9F)
+var sBdVU = f("PENDING_CREATION", &pUnit, nil, nil, kT, &eBdVU)
+var s8ccD = f("PENDING_ATTACHMENT", &pUnit, nil, nil, kT, &e8ccD)
+var svWhu = f("IN_USE", &pUnit, nil, nil, kT, &evWhu)
+var sjRtq = f("AVAILABLE", &pUnit, nil, nil, kT, &ejRtq)
+var s6ULV = f("PENDING_DELETION", &pUnit, nil, nil, kT, &e6ULV)
+var soC5O = s(&ioC5O, &moC5O, nil, kL, &eoC5O)
+var sSpBg = f("member", &igOIg, &mgOIg, nil, kT, &eSpBg)
+var sgOIg = s(&igOIg, &mgOIg, nil, kT, &egOIg)
+var sJRhm = f("volumeId", &iGHAY, nil, nil, ks, &eJRhm)
+var sFJqL = f("farmId", &i7tPt, nil, nil, ks, &eFJqL)
+var sz9cH = f("fleetId", &igFJB, nil, nil, ks, &ez9cH)
+var sXQAN = f("state", &ixb9F, &mxb9F, nil, ke, &eXQAN)
+var sFQKT = f("sizeGiB", &ipved, nil, nil, ki, &eFQKT)
+var skeUc = f("availabilityZoneId", &iLdlk, nil, nil, ks, &ekeUc)
+var sjbOY = f("attachedWorkerId", &it60x, nil, nil, ks, &ejbOY)
+var sMaPT = s(&iMaPT, &mMaPT, nil, kT, &eMaPT)
+var smXDX = f("resourceConfigurationArns", &iQB8y, &mQB8y, nil, kL, &emXDX)
+var sbhaQ = s(&ibhaQ, nil, nil, ks, &ebhaQ)
+var sCFJU = s(&iCFJU, nil, nil, ks, &eCFJU)
+var sQB8y = s(&iQB8y, &mQB8y, nil, kL, &eQB8y)
+var stbn7 = f("member", &iCFJU, nil, nil, ks, &etbn7)
+var s6QZL = s(&i6QZL, &m6QZL, nil, kT, &e6QZL)
+var stGhk = f("priorityWeight", &iMYya, nil, nil, kx, &etGhk)
+var s9ZEm = f("errorWeight", &iH8jX, nil, nil, kx, &e9ZEm)
+var s9lZa = f("submissionTimeWeight", &iRXmm, nil, nil, kx, &e9lZa)
+var s6upy = f("renderingTaskWeight", &iBMDC, nil, nil, kx, &e6upy)
+var sqs6K = f("renderingTaskBuffer", &iQhRS, nil, nil, ki, &eqs6K)
+var sssOe = f("maxPriorityOverride", &i4az8, &m4az8, nil, kU, &essOe)
+var sgOvo = f("minPriorityOverride", &iJzrq, &mJzrq, nil, kU, &egOvo)
+var sZElt = s(&iZElt, &mZElt, nil, kT, &eZElt)
+var sufUE = f("user", &iLdlk, nil, nil, ks, &eufUE)
+var sCY1r = f("passwordArn", &iLdlk, nil, nil, ks, &eCY1r)
+var smdLZ = s(&imdLZ, &mmdLZ, nil, kT, &emdLZ)
+var sM703 = f("name", &iKm1p, nil, nil, ks, &eM703)
+var sfovE = f("value", &pFloat, nil, nil, kf, &efovE)
+var s3329 = s(&i3329, &m3329, nil, kL, &e3329)
+var s1gco = f("member", &imdLZ, &mmdLZ, nil, kT, &e1gco)
+var syuAg = s(&iyuAg, &myuAg, nil, kT, &eyuAg)
+var sB1wU = f("name", &iMI81, nil, nil, ks, &eB1wU)
+var sb0jJ = f("values", &i5bNQ, &m5bNQ, nil, kL, &eb0jJ)
+var sbSMf = s(&ibSMf, &mbSMf, nil, kL, &ebSMf)
+var sos9y = f("member", &iyuAg, &myuAg, nil, kT, &eos9y)
+var sFpem = s(&iFpem, &mFpem, nil, kT, &eFpem)
+var sPy12 = f("amounts", &i3329, &m3329, nil, kL, &ePy12)
+var sGylo = f("attributes", &ibSMf, &mbSMf, nil, kL, &eGylo)
+var st60x = s(&it60x, nil, nil, ks, &et60x)
+var sWXO4 = s(&iWXO4, &mWXO4, nil, kL, &eWXO4)
+var sY56R = f("member", &i3f3Q, &m3f3Q, nil, kT, &eY56R)
+var s3f3Q = s(&i3f3Q, &m3f3Q, nil, kT, &e3f3Q)
+var sK2IT = f("fleetId", &igFJB, nil, nil, ks, &eK2IT)
+var s78yl = f("workerId", &it60x, nil, nil, ks, &e78yl)
+var svgPh = f("status", &i0rX5, &m0rX5, nil, ke, &evgPh)
+var sjHcr = f("hostProperties", &iUWee, &mUWee, nil, kT, &ejHcr)
+var sv3NZ = f("createdBy", &iwEVg, nil, nil, ks, &ev3NZ)
+var smUpM = f("createdAt", &i03K6, nil, &t132, kt, &emUpM)
+var sXkse = f("updatedBy", &ixlrl, nil, nil, ks, &eXkse)
+var s7g5M = f("updatedAt", &iN0WB, nil, &t132, kt, &e7g5M)
+var sVrvj = s(&iVrvj, &mVrvj, nil, kT, &eVrvj)
+var sSWp7 = f("sessionId", &im8VT, nil, nil, ks, &eSWp7)
+var sowWM = f("queueId", &i5V0Q, nil, nil, ks, &eowWM)
+var sA59R = f("jobId", &i00Ac, nil, nil, ks, &eA59R)
+var sM7fB = f("startedAt", &i3YzQ, nil, &t132, kt, &eM7fB)
+var sb7MB = f("lifecycleStatus", &izSja, &mzSja, nil, ke, &eb7MB)
+var swLrZ = f("endedAt", &iNG2B, nil, &t132, kt, &ewLrZ)
+var skTH4 = f("targetLifecycleStatus", &iLQfC, &mLQfC, nil, ke, &ekTH4)
+var s0rX5 = s(&i0rX5, &m0rX5, nil, ke, &e0rX5)
+var sMAeV = f("CREATED", &pUnit, nil, nil, kT, &eMAeV)
+var sCio5 = f("STARTED", &pUnit, nil, nil, kT, &eCio5)
+var sJFXL = f("STOPPING", &pUnit, nil, nil, kT, &eJFXL)
+var sCiqw = f("STOPPED", &pUnit, nil, nil, kT, &eCiqw)
+var s9Bm1 = f("NOT_RESPONDING", &pUnit, nil, nil, kT, &e9Bm1)
+var sswcM = f("NOT_COMPATIBLE", &pUnit, nil, nil, kT, &eswcM)
+var s3eOS = f("RUNNING", &pUnit, nil, nil, kT, &e3eOS)
+var sgcqn = f("IDLE", &pUnit, nil, nil, kT, &egcqn)
+var sXhjT = s(&iXhjT, &mXhjT, nil, kL, &eXhjT)
+var sZEQA = f("member", &iQv2G, &mQv2G, nil, kT, &eZEQA)
+var sQv2G = s(&iQv2G, &mQv2G, nil, kT, &eQv2G)
+var sTwYm = f("farmId", &i7tPt, nil, nil, ks, &eTwYm)
+var seCF7 = f("fleetId", &igFJB, nil, nil, ks, &eeCF7)
+var swjMr = f("workerId", &it60x, nil, nil, ks, &ewjMr)
+var sGIfn = f("hostProperties", &iUWee, &mUWee, nil, kT, &eGIfn)
+var sMJY9 = f("status", &i0rX5, &m0rX5, nil, ke, &eMJY9)
+var sxc1r = f("log", &iNHzv, &mNHzv, nil, kT, &exc1r)
+var sbqPh = f("createdAt", &i03K6, nil, &t132, kt, &ebqPh)
+var soQUB = f("createdBy", &iwEVg, nil, nil, ks, &eoQUB)
+var s3Zzm = f("updatedAt", &iN0WB, nil, &t132, kt, &e3Zzm)
+var sa3Ye = f("updatedBy", &ixlrl, nil, nil, ks, &ea3Ye)
+var sutgt = s(&iutgt, &mutgt, nil, kT, &eutgt)
+var sN63Z = f("farmId", &i7tPt, nil, &t140, ks, &eN63Z)
+var stIcT = f("principalType", &iUlHL, &mUlHL, nil, ke, &etIcT)
+var sGHg6 = f("identityStoreId", &ikdoH, nil, nil, ks, &eGHg6)
+var s49lr = f("membershipLevel", &iJeCS, &mJeCS, nil, ke, &e49lr)
+var swKuL = f("principalId", &iGUj5, nil, &t140, ks, &ewKuL)
+var se76T = f("identityCenterRegion", &isvEb, nil, nil, ks, &ee76T)
+var svABg = s(&ivABg, nil, nil, kT, &evABg)
+var ssmor = s(&ismor, &msmor, nil, kT, &esmor)
+var siJav = f("farmId", &i7tPt, nil, &t140, ks, &eiJav)
+var sND36 = f("fleetId", &igFJB, nil, &t140, ks, &eND36)
+var sV7Hs = f("principalType", &iUlHL, &mUlHL, nil, ke, &eV7Hs)
+var s4xqe = f("identityStoreId", &ikdoH, nil, nil, ks, &e4xqe)
+var s2JwQ = f("membershipLevel", &iJeCS, &mJeCS, nil, ke, &e2JwQ)
+var sBpbn = f("principalId", &iGUj5, nil, &t140, ks, &eBpbn)
+var sJDIZ = f("identityCenterRegion", &isvEb, nil, nil, ks, &eJDIZ)
+var seNMA = s(&ieNMA, nil, nil, kT, &eeNMA)
+var sOcoV = s(&iOcoV, &mOcoV, nil, kT, &eOcoV)
+var sXxN4 = f("farmId", &i7tPt, nil, &t140, ks, &eXxN4)
+var s73hv = f("queueId", &i5V0Q, nil, &t140, ks, &e73hv)
+var sChMe = f("jobId", &i00Ac, nil, &t140, ks, &eChMe)
+var s1wRc = f("principalType", &iUlHL, &mUlHL, nil, ke, &e1wRc)
+var sRPp8 = f("identityStoreId", &ikdoH, nil, nil, ks, &eRPp8)
+var sfSTv = f("membershipLevel", &iJeCS, &mJeCS, nil, ke, &efSTv)
+var sk4qh = f("principalId", &iGUj5, nil, &t140, ks, &ek4qh)
+var sGY7D = f("identityCenterRegion", &isvEb, nil, nil, ks, &eGY7D)
+var syPRU = s(&iyPRU, nil, nil, kT, &eyPRU)
+var sOG9K = s(&iOG9K, &mOG9K, nil, kT, &eOG9K)
+var smnr4 = f("farmId", &i7tPt, nil, &t140, ks, &emnr4)
+var sky9u = f("queueId", &i5V0Q, nil, &t140, ks, &eky9u)
+var scpyp = f("principalType", &iUlHL, &mUlHL, nil, ke, &ecpyp)
+var s1VWb = f("identityStoreId", &ikdoH, nil, nil, ks, &e1VWb)
+var sStjj = f("membershipLevel", &iJeCS, &mJeCS, nil, ke, &eStjj)
+var sTH5u = f("principalId", &iGUj5, nil, &t140, ks, &eTH5u)
+var sQjNQ = f("identityCenterRegion", &isvEb, nil, nil, ks, &eQjNQ)
+var sx2HR = s(&ix2HR, nil, nil, kT, &ex2HR)
+var szn4a = s(&izn4a, &mzn4a, nil, kT, &ezn4a)
+var sjHoT = f("farmId", &i7tPt, nil, &t140, ks, &ejHoT)
+var sc0fU = f("fleetId", &igFJB, nil, &t140, ks, &ec0fU)
+var sghxn = s(&ighxn, &mghxn, &t129, kT, &eghxn)
+var sO3De = f("credentials", &ixzzn, &mxzzn, &t130, kT, &eO3De)
+var slbCS = s(&ilbCS, &mlbCS, nil, kT, &elbCS)
+var seSiX = f("farmId", &i7tPt, nil, &t140, ks, &eeSiX)
+var s4siZ = f("fleetId", &igFJB, nil, &t140, ks, &e4siZ)
+var saTxU = f("workerId", &it60x, nil, &t140, ks, &eaTxU)
+var sqqzT = s(&iqqzT, &mqqzT, &t129, kT, &eqqzT)
+var shbIZ = f("credentials", &ixzzn, &mxzzn, &t130, kT, &ehbIZ)
+var sLi4j = s(&iLi4j, &mLi4j, nil, kT, &eLi4j)
+var sDp6h = f("farmId", &i7tPt, nil, &t140, ks, &eDp6h)
+var sr5t7 = f("queueId", &i5V0Q, nil, &t140, ks, &er5t7)
+var s2Hs3 = s(&i2Hs3, &m2Hs3, &t129, kT, &e2Hs3)
+var sD1uO = f("credentials", &ixzzn, &mxzzn, &t130, kT, &eD1uO)
+var sIN3o = s(&iIN3o, &mIN3o, nil, kT, &eIN3o)
+var sUFJq = f("farmId", &i7tPt, nil, &t140, ks, &eUFJq)
+var sTxrw = f("queueId", &i5V0Q, nil, &t140, ks, &eTxrw)
+var squer = s(&iquer, &mquer, &t129, kT, &equer)
+var sBqgT = f("credentials", &ixzzn, &mxzzn, &t130, kT, &eBqgT)
+var sl4uQ = s(&il4uQ, &ml4uQ, nil, kT, &el4uQ)
+var s6ccT = f("farmId", &i7tPt, nil, &t140, ks, &e6ccT)
+var sKq3Y = f("fleetId", &igFJB, nil, &t140, ks, &eKq3Y)
+var syPLR = f("workerId", &it60x, nil, &t140, ks, &eyPLR)
+var s9u1q = f("queueId", &i5V0Q, nil, &t141, ks, &e9u1q)
+var sBdgn = s(&iBdgn, &mBdgn, &t129, kT, &eBdgn)
+var sS6Ps = f("credentials", &ixzzn, &mxzzn, &t130, kT, &eS6Ps)
+var sL20z = s(&iL20z, &mL20z, nil, kT, &eL20z)
+var sMvwJ = f("farmId", &i7tPt, nil, &t140, ks, &eMvwJ)
+var sMNeh = f("fleetId", &igFJB, nil, &t140, ks, &eMNeh)
+var sUnt5 = f("workerId", &it60x, nil, &t140, ks, &eUnt5)
+var sOh66 = f("identifiers", &i9YsG, &m9YsG, nil, kL, &eOh66)
+var sUNSS = s(&iUNSS, &mUNSS, nil, kT, &eUNSS)
+var sHehm = f("entities", &ik92T, &mk92T, nil, kL, &eHehm)
+var sPEeg = f("errors", &iXyPp, &mXyPp, nil, kL, &ePEeg)
+var swdaz = s(&iwdaz, &mwdaz, nil, kT, &ewdaz)
+var sasMm = f("identifiers", &iuIkD, &muIkD, nil, kL, &easMm)
+var snGlr = s(&inGlr, &mnGlr, nil, kT, &enGlr)
+var sPGmH = f("jobs", &iEuqr, &mEuqr, nil, kL, &ePGmH)
+var sZF7d = f("errors", &iSl0B, &mSl0B, nil, kL, &eZF7d)
+var s8Ph6 = s(&i8Ph6, &m8Ph6, nil, kT, &e8Ph6)
+var s6jQs = f("identifiers", &iJoM4, &mJoM4, nil, kL, &e6jQs)
+var shGQi = s(&ihGQi, &mhGQi, nil, kT, &ehGQi)
+var s8nbW = f("sessionActions", &iQj8x, &mQj8x, nil, kL, &e8nbW)
+var srRGL = f("errors", &icDR3, &mcDR3, nil, kL, &erRGL)
+var sLRbj = s(&iLRbj, &mLRbj, nil, kT, &eLRbj)
+var sqIRo = f("identifiers", &iuU8x, &muU8x, nil, kL, &eqIRo)
+var sHZAg = s(&iHZAg, &mHZAg, nil, kT, &eHZAg)
+var sdOkH = f("sessions", &iyWZA, &myWZA, nil, kL, &edOkH)
+var s2Lq9 = f("errors", &ip16o, &mp16o, nil, kL, &e2Lq9)
+var siDMT = s(&iiDMT, &miDMT, nil, kT, &eiDMT)
+var sc2pn = f("identifiers", &iFSsP, &mFSsP, nil, kL, &ec2pn)
+var so8BE = s(&io8BE, &mo8BE, nil, kT, &eo8BE)
+var sFrCV = f("steps", &iPHTT, &mPHTT, nil, kL, &eFrCV)
+var scq6m = f("errors", &iLf8P, &mLf8P, nil, kL, &ecq6m)
+var s2SiK = s(&i2SiK, &m2SiK, nil, kT, &e2SiK)
+var sLGba = f("identifiers", &in2PN, &mn2PN, nil, kL, &eLGba)
+var sYFUG = s(&iYFUG, &mYFUG, nil, kT, &eYFUG)
+var sMNfq = f("tasks", &iXv9b, &mXv9b, nil, kL, &eMNfq)
+var sPtKa = f("errors", &i0oEU, &m0oEU, nil, kL, &ePtKa)
+var si91q = s(&ii91q, &mi91q, nil, kT, &ei91q)
+var sNP9k = f("identifiers", &iEcMZ, &mEcMZ, nil, kL, &eNP9k)
+var sfZhG = s(&ifZhG, &mfZhG, nil, kT, &efZhG)
+var s4X9i = f("workers", &i7NBT, &m7NBT, nil, kL, &e4X9i)
+var sNscv = f("errors", &ikkbb, &mkkbb, nil, kL, &eNscv)
+var s6X8Q = s(&i6X8Q, &m6X8Q, nil, kT, &e6X8Q)
+var siq6x = f("clientToken", &iMQq9, nil, &t142, ks, &eiq6x)
+var swcLE = f("jobs", &iywsm, &mywsm, nil, kL, &ewcLE)
+var s7sFt = s(&i7sFt, &m7sFt, nil, kT, &e7sFt)
+var sVAz1 = f("errors", &icTjc, &mcTjc, nil, kL, &eVAz1)
+var sJZx3 = s(&iJZx3, &mJZx3, nil, kT, &eJZx3)
+var sHcKB = f("clientToken", &iMQq9, nil, &t142, ks, &eHcKB)
+var sJqet = f("tasks", &ibi5f, &mbi5f, nil, kL, &eJqet)
+var sahd6 = s(&iahd6, &mahd6, nil, kT, &eahd6)
+var sOn6T = f("errors", &iViSy, &mViSy, nil, kL, &eOn6T)
+var sWLmP = s(&iWLmP, &mWLmP, nil, kT, &eWLmP)
+var scIQi = f("farmId", &i7tPt, nil, &t140, ks, &ecIQi)
+var siK1r = f("queueId", &i5V0Q, nil, &t140, ks, &eiK1r)
+var snfhY = f("jobId", &i00Ac, nil, &t140, ks, &enfhY)
+var sfca2 = f("targetS3Location", &iKK2D, &mKK2D, nil, kT, &efca2)
+var s2Fsx = s(&i2Fsx, &m2Fsx, nil, kT, &e2Fsx)
+var sbn3P = f("templateType", &iq3hp, &mq3hp, nil, ke, &ebn3P)
+var sF9qV = s(&iF9qV, &mF9qV, nil, kT, &eF9qV)
+var sMGQz = f("farmId", &i7tPt, nil, &t140, ks, &eMGQz)
+var sr1yG = f("displayName", &iSKtp, nil, nil, ks, &er1yG)
+var s0U7C = f("description", &iaKgY, nil, &t130, ks, &e0U7C)
+var sTiQ0 = f("clientToken", &iMQq9, nil, &t142, ks, &eTiQ0)
+var sIKJg = f("usageTrackingResource", &iz04v, &mz04v, nil, kU, &eIKJg)
+var s6nKN = f("approximateDollarLimit", &iYN9g, nil, nil, kf, &e6nKN)
+var sdvqa = f("actions", &iw4ch, &mw4ch, nil, kL, &edvqa)
+var sWCx2 = f("schedule", &irMiy, &mrMiy, nil, kU, &eWCx2)
+var sOzcD = f("tags", &ioKcR, &moKcR, nil, kM, &eOzcD)
+var sKcGB = s(&iKcGB, &mKcGB, nil, kT, &eKcGB)
+var sNHc5 = f("budgetId", &igTWq, nil, nil, ks, &eNHc5)
+var swLmu = s(&iwLmu, &mwLmu, nil, kT, &ewLmu)
+var s32Xx = f("clientToken", &iMQq9, nil, &t142, ks, &e32Xx)
+var sKGfj = f("displayName", &iSKtp, nil, nil, ks, &eKGfj)
+var sbFR3 = f("description", &iaKgY, nil, &t130, ks, &ebFR3)
+var sEthu = f("kmsKeyArn", &iNyb9, nil, nil, ks, &eEthu)
+var sSyPL = f("costScaleFactor", &isOJ9, nil, nil, kf, &eSyPL)
+var smtL0 = f("tags", &ioKcR, &moKcR, nil, kM, &emtL0)
+var s6slK = s(&i6slK, &m6slK, nil, kT, &e6slK)
+var s1f2H = f("farmId", &i7tPt, nil, nil, ks, &e1f2H)
+var snmcW = s(&inmcW, &mnmcW, nil, kT, &enmcW)
+var sSjDQ = f("farmId", &i7tPt, nil, &t140, ks, &eSjDQ)
+var sIhyq = f("clientToken", &iMQq9, nil, &t142, ks, &eIhyq)
+var sbv2s = f("displayName", &iSKtp, nil, nil, ks, &ebv2s)
+var sVaux = f("description", &iaKgY, nil, &t130, ks, &eVaux)
+var s9oF7 = f("roleArn", &iXW48, nil, nil, ks, &e9oF7)
+var swVxx = f("minWorkerCount", &icZLm, nil, nil, ki, &ewVxx)
+var sacyP = f("maxWorkerCount", &icZLm, nil, nil, ki, &eacyP)
+var s1CGd = f("configuration", &i57QR, &m57QR, nil, kU, &e1CGd)
+var s5r34 = f("tags", &ioKcR, &moKcR, nil, kM, &e5r34)
+var sRebg = f("hostConfiguration", &i2ICY, &m2ICY, nil, kT, &eRebg)
+var s0xMf = s(&i0xMf, &m0xMf, nil, kT, &e0xMf)
+var sIHOK = f("fleetId", &igFJB, nil, nil, ks, &eIHOK)
+var spVoL = s(&ipVoL, &mpVoL, nil, kT, &epVoL)
+var srVNn = f("farmId", &i7tPt, nil, &t140, ks, &erVNn)
+var skj0R = f("queueId", &i5V0Q, nil, &t140, ks, &ekj0R)
+var ss35Y = f("clientToken", &iMQq9, nil, &t142, ks, &es35Y)
+var sQJY2 = f("template", &inzF7, nil, &t130, ks, &eQJY2)
+var suYyQ = f("templateType", &iq3hp, &mq3hp, nil, ke, &euYyQ)
+var srObC = f("priority", &id0Sv, nil, nil, ki, &erObC)
+var s2mWD = f("parameters", &i6f0c, &m6f0c, &t130, kM, &e2mWD)
+var sHQTy = f("attachments", &i8sfu, &m8sfu, nil, kT, &eHQTy)
+var sdF8C = f("storageProfileId", &iWJmw, nil, nil, ks, &edF8C)
+var sF0I6 = f("targetTaskRunStatus", &iXn0g, &mXn0g, nil, ke, &eF0I6)
+var sXJAS = f("maxFailedTasksCount", &iczTx, nil, nil, ki, &eXJAS)
+var sR4rG = f("maxRetriesPerTask", &i7qJT, nil, nil, ki, &eR4rG)
+var sXmJF = f("maxWorkerCount", &iPBig, nil, nil, ki, &eXmJF)
+var skMjJ = f("sourceJobId", &i00Ac, nil, nil, ks, &ekMjJ)
+var sE5yJ = f("nameOverride", &iz9PM, nil, nil, ks, &eE5yJ)
+var sQ159 = f("descriptionOverride", &iDVXE, nil, &t130, ks, &eQ159)
+var sfEAQ = f("tags", &ioKcR, &moKcR, nil, kM, &efEAQ)
+var sqkAw = s(&iqkAw, &mqkAw, nil, kT, &eqkAw)
+var sjpmv = f("jobId", &i00Ac, nil, nil, ks, &ejpmv)
+var sohcO = s(&iohcO, &mohcO, nil, kT, &eohcO)
+var sK5bq = f("clientToken", &iMQq9, nil, &t142, ks, &eK5bq)
+var sSunF = f("vpcId", &ibhaQ, nil, nil, ks, &eSunF)
+var sopQb = f("subnetIds", &ibXvG, &mbXvG, nil, kL, &eopQb)
+var sljFB = f("securityGroupIds", &iUtfC, &mUtfC, nil, kL, &eljFB)
+var sM4Ot = f("tags", &ioKcR, &moKcR, nil, kM, &eM4Ot)
+var sMKNy = s(&iMKNy, &mMKNy, nil, kT, &eMKNy)
+var so3mc = f("licenseEndpointId", &iouNV, nil, nil, ks, &eo3mc)
+var sfLJl = s(&ifLJl, &mfLJl, nil, kT, &efLJl)
+var sACWA = f("farmId", &i7tPt, nil, &t140, ks, &eACWA)
+var sg4fj = f("clientToken", &iMQq9, nil, &t142, ks, &eg4fj)
+var s8OR5 = f("displayName", &iSKtp, nil, nil, ks, &e8OR5)
+var swozZ = f("amountRequirementName", &ibp33, nil, nil, ks, &ewozZ)
+var slOqg = f("maxCount", &i5vW6, nil, nil, ki, &elOqg)
+var sBqAe = f("description", &iaKgY, nil, &t130, ks, &eBqAe)
+var sEbHE = s(&iEbHE, &mEbHE, nil, kT, &eEbHE)
+var skczo = f("limitId", &iaYcd, nil, nil, ks, &ekczo)
+var s7YA3 = s(&i7YA3, &m7YA3, nil, kT, &e7YA3)
+var suSJR = f("clientToken", &iMQq9, nil, &t142, ks, &euSJR)
+var sxIbA = f("displayName", &iSKtp, nil, nil, ks, &exIbA)
+var sE8x6 = f("identityCenterInstanceArn", &iv5Zx, nil, nil, ks, &eE8x6)
+var sf4nN = f("identityCenterRegion", &isvEb, nil, nil, ks, &ef4nN)
+var sajI6 = f("subdomain", &iJhRF, nil, nil, ks, &eajI6)
+var sD3dH = f("roleArn", &iXW48, nil, nil, ks, &eD3dH)
+var sJHey = f("tags", &ioKcR, &moKcR, nil, kM, &eJHey)
+var su7c7 = s(&iu7c7, &mu7c7, nil, kT, &eu7c7)
+var sAjph = f("monitorId", &iRfOj, nil, nil, ks, &eAjph)
+var sNp92 = f("identityCenterApplicationArn", &iKj5w, nil, nil, ks, &eNp92)
+var suqlD = s(&iuqlD, &muqlD, nil, kT, &euqlD)
+var sxZ5n = f("farmId", &i7tPt, nil, &t140, ks, &exZ5n)
+var sGupw = f("queueId", &i5V0Q, nil, &t140, ks, &eGupw)
+var sFX4V = f("clientToken", &iMQq9, nil, &t142, ks, &eFX4V)
+var slfm1 = f("priority", &i4Jsi, nil, nil, ki, &elfm1)
+var swwew = f("templateType", &i2EzK, &m2EzK, nil, ke, &ewwew)
+var sgRPS = f("template", &iQvWc, nil, &t130, ks, &egRPS)
+var sbcbK = s(&ibcbK, &mbcbK, nil, kT, &ebcbK)
+var s6aGr = f("queueEnvironmentId", &iWxOW, nil, nil, ks, &e6aGr)
+var sDpkC = s(&iDpkC, &mDpkC, nil, kT, &eDpkC)
+var siZWG = f("farmId", &i7tPt, nil, &t140, ks, &eiZWG)
+var sPUn0 = f("queueId", &i5V0Q, nil, nil, ks, &ePUn0)
+var sd8rQ = f("fleetId", &igFJB, nil, nil, ks, &ed8rQ)
+var sv7fy = s(&iv7fy, nil, nil, kT, &ev7fy)
+var srLzo = s(&irLzo, &mrLzo, nil, kT, &erLzo)
+var seaOY = f("farmId", &i7tPt, nil, &t140, ks, &eeaOY)
+var sBCvP = f("clientToken", &iMQq9, nil, &t142, ks, &eBCvP)
+var sAwm8 = f("displayName", &iSKtp, nil, nil, ks, &eAwm8)
+var sSgzJ = f("description", &iaKgY, nil, &t130, ks, &eSgzJ)
+var sF2Lc = f("defaultBudgetAction", &i9Cbf, &m9Cbf, nil, ke, &eF2Lc)
+var sKCXy = f("jobAttachmentSettings", &iPVkv, &mPVkv, nil, kT, &eKCXy)
+var sFaua = f("roleArn", &iXW48, nil, nil, ks, &eFaua)
+var sOysA = f("jobRunAsUser", &iGLSS, &mGLSS, nil, kT, &eOysA)
+var sNosc = f("requiredFileSystemLocationNames", &iiixq, &miixq, nil, kL, &eNosc)
+var sd97y = f("allowedStorageProfileIds", &ivGd1, &mvGd1, nil, kL, &ed97y)
+var sNHiK = f("tags", &ioKcR, &moKcR, nil, kM, &eNHiK)
+var sw9f4 = f("schedulingConfiguration", &iwWHS, &mwWHS, nil, kU, &ew9f4)
+var skRVD = s(&ikRVD, &mkRVD, nil, kT, &ekRVD)
+var sCx16 = f("farmId", &i7tPt, nil, &t140, ks, &eCx16)
+var sjymd = f("queueId", &i5V0Q, nil, nil, ks, &ejymd)
+var sE3K3 = f("limitId", &iaYcd, nil, nil, ks, &eE3K3)
+var sCGKb = s(&iCGKb, nil, nil, kT, &eCGKb)
+var sTLLu = s(&iTLLu, &mTLLu, nil, kT, &eTLLu)
+var snLkw = f("queueId", &i5V0Q, nil, nil, ks, &enLkw)
+var sJ8O6 = s(&iJ8O6, &mJ8O6, nil, kT, &eJ8O6)
+var sGJDR = f("farmId", &i7tPt, nil, &t140, ks, &eGJDR)
+var seHIr = f("clientToken", &iMQq9, nil, &t142, ks, &eeHIr)
+var svy5y = f("displayName", &iSKtp, nil, nil, ks, &evy5y)
+var sf3xv = f("osFamily", &iR4p6, &mR4p6, nil, ke, &ef3xv)
+var s9gQg = f("fileSystemLocations", &i62fQ, &m62fQ, nil, kL, &e9gQg)
+var sUhGS = s(&iUhGS, &mUhGS, nil, kT, &eUhGS)
+var stUi8 = f("storageProfileId", &iWJmw, nil, nil, ks, &etUi8)
+var sCbmM = s(&iCbmM, &mCbmM, nil, kT, &eCbmM)
+var sMWuT = f("farmId", &i7tPt, nil, &t140, ks, &eMWuT)
+var sulQb = f("fleetId", &igFJB, nil, &t140, ks, &eulQb)
+var sqXhJ = f("hostProperties", &ihGJB, &mhGJB, nil, kT, &eqXhJ)
+var sjcGt = f("clientToken", &iMQq9, nil, &t142, ks, &ejcGt)
+var sZ7te = f("tags", &ioKcR, &moKcR, nil, kM, &eZ7te)
+var sUL4h = s(&iUL4h, &mUL4h, nil, kT, &eUL4h)
+var s5yy5 = f("workerId", &it60x, nil, nil, ks, &e5yy5)
+var srEtV = s(&irEtV, &mrEtV, nil, kT, &erEtV)
+var sW08Z = f("farmId", &i7tPt, nil, &t140, ks, &eW08Z)
+var sbItN = f("budgetId", &igTWq, nil, &t140, ks, &ebItN)
+var sQfPV = s(&iQfPV, nil, nil, kT, &eQfPV)
+var skHbl = s(&ikHbl, &mkHbl, nil, kT, &ekHbl)
+var szYrv = f("farmId", &i7tPt, nil, &t140, ks, &ezYrv)
+var s1h7G = s(&i1h7G, nil, nil, kT, &e1h7G)
+var s7UIn = s(&i7UIn, &m7UIn, nil, kT, &e7UIn)
+var sQG1X = f("farmId", &i7tPt, nil, &t140, ks, &eQG1X)
+var swCVj = f("fleetId", &igFJB, nil, &t140, ks, &ewCVj)
+var sCrTV = f("clientToken", &iMQq9, nil, &t142, ks, &eCrTV)
+var sCCln = s(&iCCln, nil, nil, kT, &eCCln)
+var saPA3 = s(&iaPA3, &maPA3, nil, kT, &eaPA3)
+var sGSS2 = f("licenseEndpointId", &iouNV, nil, &t140, ks, &eGSS2)
+var sjFaf = s(&ijFaf, nil, nil, kT, &ejFaf)
+var sCK2n = s(&iCK2n, &mCK2n, nil, kT, &eCK2n)
+var sLC3P = f("farmId", &i7tPt, nil, &t140, ks, &eLC3P)
+var sA0YK = f("limitId", &iaYcd, nil, &t140, ks, &eA0YK)
+var sKXuf = s(&iKXuf, nil, nil, kT, &eKXuf)
+var sDwYV = s(&iDwYV, &mDwYV, nil, kT, &eDwYV)
+var sjtgt = f("licenseEndpointId", &iouNV, nil, &t140, ks, &ejtgt)
+var sVP81 = f("productId", &ifWs6, nil, &t140, ks, &eVP81)
+var sRWSv = s(&iRWSv, nil, nil, kT, &eRWSv)
+var sieRq = s(&iieRq, &mieRq, nil, kT, &eieRq)
+var skk9Y = f("monitorId", &iRfOj, nil, &t140, ks, &ekk9Y)
+var sLjeF = s(&iLjeF, nil, nil, kT, &eLjeF)
+var sWKT5 = s(&iWKT5, &mWKT5, nil, kT, &eWKT5)
+var sKUdb = f("farmId", &i7tPt, nil, &t140, ks, &eKUdb)
+var sIfyx = f("queueId", &i5V0Q, nil, &t140, ks, &eIfyx)
+var s3QUE = f("queueEnvironmentId", &iWxOW, nil, &t140, ks, &e3QUE)
+var stEFm = s(&itEFm, nil, nil, kT, &etEFm)
+var sdEV0 = s(&idEV0, &mdEV0, nil, kT, &edEV0)
+var shwO3 = f("farmId", &i7tPt, nil, &t140, ks, &ehwO3)
+var sDdbB = f("queueId", &i5V0Q, nil, &t140, ks, &eDdbB)
+var spOuC = f("fleetId", &igFJB, nil, &t140, ks, &epOuC)
+var smPxt = s(&imPxt, nil, nil, kT, &emPxt)
+var szn1T = s(&izn1T, &mzn1T, nil, kT, &ezn1T)
+var syKuz = f("farmId", &i7tPt, nil, &t140, ks, &eyKuz)
+var sDhlK = f("queueId", &i5V0Q, nil, &t140, ks, &eDhlK)
+var sqTIa = s(&iqTIa, &mqTIa, nil, kT, &eqTIa)
+var sEGk9 = f("farmId", &i7tPt, nil, &t140, ks, &eEGk9)
+var sPnVz = f("queueId", &i5V0Q, nil, &t140, ks, &ePnVz)
+var sOTsU = f("limitId", &iaYcd, nil, &t140, ks, &eOTsU)
+var sNLC2 = s(&iNLC2, nil, nil, kT, &eNLC2)
+var sHJ6F = s(&iHJ6F, nil, nil, kT, &eHJ6F)
+var sEfNm = s(&iEfNm, &mEfNm, nil, kT, &eEfNm)
+var s72Fx = f("farmId", &i7tPt, nil, &t140, ks, &e72Fx)
+var sbZ89 = f("storageProfileId", &iWJmw, nil, &t140, ks, &ebZ89)
+var sZW26 = s(&iZW26, nil, nil, kT, &eZW26)
+var s20Lf = s(&i20Lf, &m20Lf, nil, kT, &e20Lf)
+var sBDz2 = f("farmId", &i7tPt, nil, &t140, ks, &eBDz2)
+var sx8RA = f("fleetId", &igFJB, nil, &t140, ks, &ex8RA)
+var s58q3 = f("volumeId", &iGHAY, nil, &t140, ks, &e58q3)
+var sXW1H = s(&iXW1H, nil, nil, kT, &eXW1H)
+var sLasv = s(&iLasv, &mLasv, nil, kT, &eLasv)
+var sM1a8 = f("farmId", &i7tPt, nil, &t140, ks, &eM1a8)
+var sy8ZV = f("fleetId", &igFJB, nil, &t140, ks, &ey8ZV)
+var sgX0F = f("workerId", &it60x, nil, &t140, ks, &egX0F)
+var s6Lw8 = s(&i6Lw8, nil, nil, kT, &e6Lw8)
+var sANtX = s(&iANtX, &mANtX, nil, kT, &eANtX)
+var s01eJ = f("farmId", &i7tPt, nil, &t140, ks, &e01eJ)
+var stI77 = f("principalId", &iGUj5, nil, &t140, ks, &etI77)
+var s4Mnr = s(&i4Mnr, nil, nil, kT, &e4Mnr)
+var sfub2 = s(&ifub2, &mfub2, nil, kT, &efub2)
+var s6RrL = f("farmId", &i7tPt, nil, &t140, ks, &e6RrL)
+var sObFp = f("fleetId", &igFJB, nil, &t140, ks, &eObFp)
+var sA6W2 = f("principalId", &iGUj5, nil, &t140, ks, &eA6W2)
+var sDXt0 = s(&iDXt0, nil, nil, kT, &eDXt0)
+var sMelW = s(&iMelW, &mMelW, nil, kT, &eMelW)
+var sGYPl = f("farmId", &i7tPt, nil, &t140, ks, &eGYPl)
+var sYLqA = f("queueId", &i5V0Q, nil, &t140, ks, &eYLqA)
+var sAuYV = f("jobId", &i00Ac, nil, &t140, ks, &eAuYV)
+var s5W5R = f("principalId", &iGUj5, nil, &t140, ks, &e5W5R)
+var sx6c0 = s(&ix6c0, nil, nil, kT, &ex6c0)
+var sHeJh = s(&iHeJh, &mHeJh, nil, kT, &eHeJh)
+var s8u4O = f("farmId", &i7tPt, nil, &t140, ks, &e8u4O)
+var s54Ll = f("queueId", &i5V0Q, nil, &t140, ks, &e54Ll)
+var sHv6b = f("principalId", &iGUj5, nil, &t140, ks, &eHv6b)
+var sRYo3 = s(&iRYo3, nil, nil, kT, &eRYo3)
+var sLeL5 = s(&iLeL5, &mLeL5, nil, kT, &eLeL5)
+var srBVf = f("farmId", &i7tPt, nil, &t140, ks, &erBVf)
+var sloMp = f("budgetId", &igTWq, nil, &t140, ks, &eloMp)
+var sioPy = s(&iioPy, &mioPy, nil, kT, &eioPy)
+var s1BGr = f("budgetId", &igTWq, nil, nil, ks, &e1BGr)
+var slfAl = f("usageTrackingResource", &iz04v, &mz04v, nil, kU, &elfAl)
+var sfv9N = f("status", &iF7Fg, &mF7Fg, nil, ke, &efv9N)
+var sjYTY = f("displayName", &iSKtp, nil, nil, ks, &ejYTY)
+var s03Vj = f("approximateDollarLimit", &iYN9g, nil, nil, kf, &e03Vj)
+var sUsU0 = f("usages", &iKMiw, &mKMiw, nil, kT, &eUsU0)
+var sdX92 = f("createdBy", &iwEVg, nil, nil, ks, &edX92)
+var sObuW = f("createdAt", &i03K6, nil, &t132, kt, &eObuW)
+var seDCn = f("updatedBy", &ixlrl, nil, nil, ks, &eeDCn)
+var s8edT = f("updatedAt", &iN0WB, nil, &t132, kt, &e8edT)
+var sU9GD = f("description", &iaKgY, nil, &t130, ks, &eU9GD)
+var smKTl = f("actions", &ifxd6, &mfxd6, nil, kL, &emKTl)
+var suuDp = f("schedule", &irMiy, &mrMiy, nil, kU, &euuDp)
+var sKZ5Y = f("queueStoppedAt", &iN0WB, nil, &t132, kt, &eKZ5Y)
+var sN7Fx = s(&iN7Fx, &mN7Fx, nil, kT, &eN7Fx)
+var szC70 = f("farmId", &i7tPt, nil, &t140, ks, &ezC70)
+var s3mIv = s(&i3mIv, &m3mIv, nil, kT, &e3mIv)
+var s1G7E = f("farmId", &i7tPt, nil, nil, ks, &e1G7E)
+var stAz4 = f("displayName", &iSKtp, nil, nil, ks, &etAz4)
+var sPopJ = f("kmsKeyArn", &iNyb9, nil, nil, ks, &ePopJ)
+var sAIF7 = f("createdAt", &i03K6, nil, &t132, kt, &eAIF7)
+var swxKH = f("createdBy", &iwEVg, nil, nil, ks, &ewxKH)
+var s3F9D = f("updatedAt", &iN0WB, nil, &t132, kt, &e3F9D)
+var sZR6d = f("updatedBy", &ixlrl, nil, nil, ks, &eZR6d)
+var szin1 = f("description", &iaKgY, nil, &t130, ks, &ezin1)
+var stQEW = f("costScaleFactor", &isOJ9, nil, nil, kf, &etQEW)
+var sDkxA = s(&iDkxA, &mDkxA, nil, kT, &eDkxA)
+var seoZD = f("farmId", &i7tPt, nil, &t140, ks, &eeoZD)
+var sVRuH = f("fleetId", &igFJB, nil, &t140, ks, &eVRuH)
+var stSQv = s(&itSQv, &mtSQv, nil, kT, &etSQv)
+var s6QcY = f("fleetId", &igFJB, nil, nil, ks, &e6QcY)
+var sGd6o = f("farmId", &i7tPt, nil, nil, ks, &eGd6o)
+var six31 = f("displayName", &iSKtp, nil, nil, ks, &eix31)
+var s043E = f("status", &igg4d, &mgg4d, nil, ke, &e043E)
+var sixuP = f("statusMessage", &iLdlk, nil, nil, ks, &eixuP)
+var sGCWK = f("autoScalingStatus", &iVJ9F, &mVJ9F, nil, ke, &eGCWK)
+var sDAil = f("targetWorkerCount", &iaffA, nil, nil, ki, &eDAil)
+var s8Usw = f("workerCount", &iaffA, nil, nil, ki, &e8Usw)
+var sCL2X = f("minWorkerCount", &icZLm, nil, nil, ki, &eCL2X)
+var seLU9 = f("maxWorkerCount", &icZLm, nil, nil, ki, &eeLU9)
+var sn4gN = f("configuration", &i57QR, &m57QR, nil, kU, &en4gN)
+var syo2z = f("createdAt", &i03K6, nil, &t132, kt, &eyo2z)
+var sMLQs = f("createdBy", &iwEVg, nil, nil, ks, &eMLQs)
+var slyeU = f("updatedAt", &iN0WB, nil, &t132, kt, &elyeU)
+var sAMkF = f("updatedBy", &ixlrl, nil, nil, ks, &eAMkF)
+var sHMwR = f("description", &iaKgY, nil, &t130, ks, &eHMwR)
+var sKJeS = f("hostConfiguration", &i2ICY, &m2ICY, nil, kT, &eKJeS)
+var su3XJ = f("capabilities", &iAvWC, &mAvWC, nil, kT, &eu3XJ)
+var sTDsz = f("roleArn", &iXW48, nil, nil, ks, &eTDsz)
+var sHXw2 = s(&iHXw2, &mHXw2, nil, kT, &eHXw2)
+var s9WND = f("farmId", &i7tPt, nil, &t140, ks, &e9WND)
+var sKtNt = f("queueId", &i5V0Q, nil, &t140, ks, &eKtNt)
+var sE7uo = f("jobId", &i00Ac, nil, &t140, ks, &eE7uo)
+var sLbPR = s(&iLbPR, &mLbPR, nil, kT, &eLbPR)
+var sQss3 = f("jobId", &i00Ac, nil, nil, ks, &eQss3)
+var s495I = f("name", &iz9PM, nil, nil, ks, &e495I)
+var sDnkB = f("lifecycleStatus", &i22zS, &m22zS, nil, ke, &eDnkB)
+var sjm1E = f("lifecycleStatusMessage", &iLdlk, nil, nil, ks, &ejm1E)
+var s939u = f("priority", &id0Sv, nil, nil, ki, &e939u)
+var sdKFF = f("createdAt", &i03K6, nil, &t132, kt, &edKFF)
+var sOnQb = f("createdBy", &iwEVg, nil, nil, ks, &eOnQb)
+var szXsj = f("updatedAt", &iN0WB, nil, &t132, kt, &ezXsj)
+var sG6qh = f("updatedBy", &ixlrl, nil, nil, ks, &eG6qh)
+var s4PaK = f("startedAt", &i3YzQ, nil, &t132, kt, &e4PaK)
+var sQC5c = f("endedAt", &iNG2B, nil, &t132, kt, &eQC5c)
+var s8YKd = f("taskRunStatus", &iSYpK, &mSYpK, nil, ke, &e8YKd)
+var sQrYB = f("targetTaskRunStatus", &iRpIK, &mRpIK, nil, ke, &eQrYB)
+var sqpLN = f("taskRunStatusCounts", &ir67l, &mr67l, nil, kM, &eqpLN)
+var swL2Y = f("taskFailureRetryCount", &iGK7y, nil, nil, ki, &ewL2Y)
+var sc9ak = f("storageProfileId", &iWJmw, nil, nil, ks, &ec9ak)
+var s5Bbb = f("maxFailedTasksCount", &iczTx, nil, nil, ki, &e5Bbb)
+var s3xKQ = f("maxRetriesPerTask", &i7qJT, nil, nil, ki, &e3xKQ)
+var s7Ppu = f("parameters", &i6f0c, &m6f0c, &t130, kM, &e7Ppu)
+var sa0uV = f("attachments", &i8sfu, &m8sfu, nil, kT, &ea0uV)
+var scPvx = f("description", &i9KFk, nil, &t130, ks, &ecPvx)
+var sy60s = f("maxWorkerCount", &iPBig, nil, nil, ki, &ey60s)
+var sBVWH = f("sourceJobId", &i00Ac, nil, nil, ks, &eBVWH)
+var sxfc3 = s(&ixfc3, &mxfc3, nil, kT, &exfc3)
+var sNzql = f("licenseEndpointId", &iouNV, nil, &t140, ks, &eNzql)
+var sAwQe = s(&iAwQe, &mAwQe, nil, kT, &eAwQe)
+var sys4I = f("licenseEndpointId", &iouNV, nil, nil, ks, &eys4I)
+var sSmVb = f("status", &i08bo, &m08bo, nil, ke, &eSmVb)
+var sZotP = f("statusMessage", &ibS30, nil, nil, ks, &eZotP)
+var sI8Mg = f("vpcId", &ibhaQ, nil, nil, ks, &eI8Mg)
+var ssOBK = f("dnsName", &iIaCg, nil, nil, ks, &esOBK)
+var snTbG = f("subnetIds", &ibXvG, &mbXvG, nil, kL, &enTbG)
+var sfpgo = f("securityGroupIds", &iUtfC, &mUtfC, nil, kL, &efpgo)
+var sTmGz = s(&iTmGz, &mTmGz, nil, kT, &eTmGz)
+var sHQ5Y = f("farmId", &i7tPt, nil, &t140, ks, &eHQ5Y)
+var s1GVu = f("limitId", &iaYcd, nil, &t140, ks, &e1GVu)
+var skFMz = s(&ikFMz, &mkFMz, nil, kT, &ekFMz)
+var sn075 = f("farmId", &i7tPt, nil, nil, ks, &en075)
+var sBnQx = f("limitId", &iaYcd, nil, nil, ks, &eBnQx)
+var sUJQ9 = f("currentCount", &icZLm, nil, nil, ki, &eUJQ9)
+var sEQ3G = f("createdAt", &i03K6, nil, &t132, kt, &eEQ3G)
+var spB8m = f("createdBy", &iwEVg, nil, nil, ks, &epB8m)
+var sbHOp = f("updatedAt", &iN0WB, nil, &t132, kt, &ebHOp)
+var sz06r = f("updatedBy", &ixlrl, nil, nil, ks, &ez06r)
+var sTwah = f("displayName", &iSKtp, nil, nil, ks, &eTwah)
+var sYX2q = f("amountRequirementName", &ibp33, nil, nil, ks, &eYX2q)
+var s0dCw = f("maxCount", &i5vW6, nil, nil, ki, &e0dCw)
+var sOcdu = f("description", &iaKgY, nil, &t130, ks, &eOcdu)
+var sBzXV = s(&iBzXV, &mBzXV, nil, kT, &eBzXV)
+var sMFqi = f("monitorId", &iRfOj, nil, &t140, ks, &eMFqi)
+var sjsRE = s(&ijsRE, &mjsRE, nil, kT, &ejsRE)
+var s4A9Q = f("monitorId", &iRfOj, nil, nil, ks, &e4A9Q)
+var s0niv = f("displayName", &iSKtp, nil, nil, ks, &e0niv)
+var sZSFR = f("subdomain", &iJhRF, nil, nil, ks, &eZSFR)
+var sJejR = f("url", &i0vDA, nil, nil, ks, &eJejR)
+var st3d4 = f("roleArn", &iXW48, nil, nil, ks, &et3d4)
+var sRrJ0 = f("identityCenterInstanceArn", &iv5Zx, nil, nil, ks, &eRrJ0)
+var sdBFz = f("identityCenterRegion", &isvEb, nil, nil, ks, &edBFz)
+var sHzy9 = f("identityCenterApplicationArn", &iKj5w, nil, nil, ks, &eHzy9)
+var scExZ = f("createdAt", &i03K6, nil, &t132, kt, &ecExZ)
+var sCAQf = f("createdBy", &iwEVg, nil, nil, ks, &eCAQf)
+var spNfh = f("updatedAt", &iN0WB, nil, &t132, kt, &epNfh)
+var s5LxQ = f("updatedBy", &ixlrl, nil, nil, ks, &e5LxQ)
+var smwXD = s(&imwXD, &mmwXD, nil, kT, &emwXD)
+var s4C7V = f("monitorId", &iRfOj, nil, &t140, ks, &e4C7V)
+var sA5q3 = s(&iA5q3, &mA5q3, nil, kT, &eA5q3)
+var s0YhJ = f("settings", &iWNFl, &mWNFl, nil, kM, &e0YhJ)
+var scf3r = s(&icf3r, &mcf3r, nil, kT, &ecf3r)
+var s3vZL = f("farmId", &i7tPt, nil, &t140, ks, &e3vZL)
+var sPI1c = f("queueId", &i5V0Q, nil, &t140, ks, &ePI1c)
+var smn1H = f("queueEnvironmentId", &iWxOW, nil, &t140, ks, &emn1H)
+var sHea9 = s(&iHea9, &mHea9, nil, kT, &eHea9)
+var slX4w = f("queueEnvironmentId", &iWxOW, nil, nil, ks, &elX4w)
+var sEEwh = f("name", &iGJ2L, nil, nil, ks, &eEEwh)
+var sUJkO = f("priority", &i4Jsi, nil, nil, ki, &eUJkO)
+var sz54H = f("templateType", &i2EzK, &m2EzK, nil, ke, &ez54H)
+var szqrO = f("template", &iQvWc, nil, &t130, ks, &ezqrO)
+var sC5fE = f("createdAt", &i03K6, nil, &t132, kt, &eC5fE)
+var s8GBB = f("createdBy", &iwEVg, nil, nil, ks, &e8GBB)
+var sDMVK = f("updatedAt", &iN0WB, nil, &t132, kt, &eDMVK)
+var sRbL4 = f("updatedBy", &ixlrl, nil, nil, ks, &eRbL4)
+var sKsru = s(&iKsru, &mKsru, nil, kT, &eKsru)
+var sV4aX = f("farmId", &i7tPt, nil, &t140, ks, &eV4aX)
+var sVyQH = f("queueId", &i5V0Q, nil, &t140, ks, &eVyQH)
+var sZv2N = f("fleetId", &igFJB, nil, &t140, ks, &eZv2N)
+var sChcU = s(&iChcU, &mChcU, nil, kT, &eChcU)
+var s2dr3 = f("queueId", &i5V0Q, nil, nil, ks, &e2dr3)
+var sMSFH = f("fleetId", &igFJB, nil, nil, ks, &eMSFH)
+var sLigw = f("status", &i2yDg, &m2yDg, nil, ke, &eLigw)
+var sIomY = f("createdAt", &i03K6, nil, &t132, kt, &eIomY)
+var s1I6R = f("createdBy", &iwEVg, nil, nil, ks, &e1I6R)
+var sU79D = f("updatedAt", &iN0WB, nil, &t132, kt, &eU79D)
+var s8o88 = f("updatedBy", &ixlrl, nil, nil, ks, &e8o88)
+var sBhRl = s(&iBhRl, &mBhRl, nil, kT, &eBhRl)
+var stGYZ = f("farmId", &i7tPt, nil, &t140, ks, &etGYZ)
+var s0Kk3 = f("queueId", &i5V0Q, nil, &t140, ks, &e0Kk3)
+var spohS = s(&ipohS, &mpohS, nil, kT, &epohS)
+var smtdt = f("farmId", &i7tPt, nil, &t140, ks, &emtdt)
+var sg408 = f("queueId", &i5V0Q, nil, &t140, ks, &eg408)
+var s90zp = f("limitId", &iaYcd, nil, &t140, ks, &e90zp)
+var sTvYD = s(&iTvYD, &mTvYD, nil, kT, &eTvYD)
+var sRSGc = f("queueId", &i5V0Q, nil, nil, ks, &eRSGc)
+var skYYS = f("limitId", &iaYcd, nil, nil, ks, &ekYYS)
+var sNDZs = f("status", &iRZBV, &mRZBV, nil, ke, &eNDZs)
+var sTV75 = f("createdAt", &i03K6, nil, &t132, kt, &eTV75)
+var sO84p = f("createdBy", &iwEVg, nil, nil, ks, &eO84p)
+var scylV = f("updatedAt", &iN0WB, nil, &t132, kt, &ecylV)
+var s6Y9i = f("updatedBy", &ixlrl, nil, nil, ks, &e6Y9i)
+var sdBeb = s(&idBeb, &mdBeb, nil, kT, &edBeb)
+var su083 = f("farmId", &i7tPt, nil, nil, ks, &eu083)
+var s7YSX = f("queueId", &i5V0Q, nil, nil, ks, &e7YSX)
+var sOHYt = f("displayName", &iSKtp, nil, nil, ks, &eOHYt)
+var saoVN = f("status", &iTJT5, &mTJT5, nil, ke, &eaoVN)
+var sucGw = f("defaultBudgetAction", &i9Cbf, &m9Cbf, nil, ke, &eucGw)
+var sqib5 = f("blockedReason", &iDRQU, &mDRQU, nil, ke, &eqib5)
+var sfo4C = f("createdAt", &i03K6, nil, &t132, kt, &efo4C)
+var syIyt = f("createdBy", &iwEVg, nil, nil, ks, &eyIyt)
+var szMjF = f("updatedAt", &iN0WB, nil, &t132, kt, &ezMjF)
+var sRlQF = f("updatedBy", &ixlrl, nil, nil, ks, &eRlQF)
+var sTt37 = f("description", &iaKgY, nil, &t130, ks, &eTt37)
+var sDzcU = f("jobAttachmentSettings", &iPVkv, &mPVkv, nil, kT, &eDzcU)
+var sDov9 = f("roleArn", &iXW48, nil, nil, ks, &eDov9)
+var stFFQ = f("requiredFileSystemLocationNames", &iiixq, &miixq, nil, kL, &etFFQ)
+var sPcie = f("allowedStorageProfileIds", &ivGd1, &mvGd1, nil, kL, &ePcie)
+var sbNLq = f("jobRunAsUser", &iGLSS, &mGLSS, nil, kT, &ebNLq)
+var sWjqU = f("schedulingConfiguration", &iwWHS, &mwWHS, nil, kU, &eWjqU)
+var skJEI = s(&ikJEI, &mkJEI, nil, kT, &ekJEI)
+var sbpBQ = f("farmId", &i7tPt, nil, &t140, ks, &ebpBQ)
+var smVf4 = f("queueId", &i5V0Q, nil, &t140, ks, &emVf4)
+var sxiLC = f("jobId", &i00Ac, nil, &t140, ks, &exiLC)
+var suXDo = f("sessionActionId", &iceqJ, nil, &t140, ks, &euXDo)
+var srbfr = s(&irbfr, &mrbfr, nil, kT, &erbfr)
+var sk5JO = f("sessionActionId", &iceqJ, nil, nil, ks, &ek5JO)
+var sheWw = f("status", &ikbrp, &mkbrp, nil, ke, &eheWw)
+var sacYm = f("startedAt", &i3YzQ, nil, &t132, kt, &eacYm)
+var smjlo = f("endedAt", &iNG2B, nil, &t132, kt, &emjlo)
+var sAnlP = f("workerUpdatedAt", &inIVj, nil, &t132, kt, &eAnlP)
+var sqVWP = f("progressPercent", &iKkQi, nil, nil, kf, &eqVWP)
+var sIGEo = f("manifests", &iZpeu, &mZpeu, nil, kL, &eIGEo)
+var sQiND = f("sessionId", &im8VT, nil, nil, ks, &eQiND)
+var sFdc1 = f("processExitCode", &i4qlu, nil, nil, ki, &eFdc1)
+var sIHX9 = f("progressMessage", &iPzsk, nil, &t130, ks, &eIHX9)
+var s7xCh = f("acquiredLimits", &i8fg3, &m8fg3, nil, kL, &e7xCh)
+var sHH6S = f("definition", &ibYcb, &mbYcb, nil, kU, &eHH6S)
+var sNEXQ = s(&iNEXQ, &mNEXQ, nil, kT, &eNEXQ)
+var sBY8B = f("farmId", &i7tPt, nil, &t140, ks, &eBY8B)
+var spq4L = f("queueId", &i5V0Q, nil, &t140, ks, &epq4L)
+var sayjl = f("jobId", &i00Ac, nil, &t140, ks, &eayjl)
+var szJiO = f("sessionId", &im8VT, nil, &t140, ks, &ezJiO)
+var s1wt8 = s(&i1wt8, &m1wt8, nil, kT, &e1wt8)
+var sTeA3 = f("sessionId", &im8VT, nil, nil, ks, &eTeA3)
+var sO8Mz = f("fleetId", &igFJB, nil, nil, ks, &eO8Mz)
+var sSJYJ = f("workerId", &it60x, nil, nil, ks, &eSJYJ)
+var sTbri = f("startedAt", &i3YzQ, nil, &t132, kt, &eTbri)
+var s2k8w = f("lifecycleStatus", &izSja, &mzSja, nil, ke, &e2k8w)
+var s3l4T = f("endedAt", &iNG2B, nil, &t132, kt, &e3l4T)
+var sTWWB = f("targetLifecycleStatus", &iLQfC, &mLQfC, nil, ke, &eTWWB)
+var slMpE = f("updatedAt", &iN0WB, nil, &t132, kt, &elMpE)
+var sz7lx = f("updatedBy", &ixlrl, nil, nil, ks, &ez7lx)
+var sCHqP = f("log", &iNHzv, &mNHzv, nil, kT, &eCHqP)
+var sOC0F = f("hostProperties", &iUWee, &mUWee, nil, kT, &eOC0F)
+var sJ3Jv = f("workerLog", &iNHzv, &mNHzv, nil, kT, &eJ3Jv)
+var sLYIy = s(&iLYIy, &mLYIy, nil, kT, &eLYIy)
+var s5mSr = f("farmId", &i7tPt, nil, &t140, ks, &e5mSr)
+var sk5lz = f("nextToken", &iEW8R, nil, &t143, ks, &ek5lz)
+var swsDG = f("maxResults", &iXYwW, nil, &t144, ki, &ewsDG)
+var s4BkG = f("aggregationId", &iiw9R, nil, &t145, ks, &e4BkG)
+var sYA2g = s(&iYA2g, &mYA2g, nil, kT, &eYA2g)
+var sPdzh = f("statistics", &i6B7k, &m6B7k, nil, kL, &ePdzh)
+var s4WIF = f("status", &iWkmb, &mWkmb, nil, ke, &e4WIF)
+var s5eeu = f("statusMessage", &iLdlk, nil, nil, ks, &e5eeu)
+var sddHw = f("nextToken", &iEW8R, nil, nil, ks, &eddHw)
+var sa22H = s(&ia22H, &ma22H, nil, kT, &ea22H)
+var sjduu = f("farmId", &i7tPt, nil, &t140, ks, &ejduu)
+var s8wgI = f("queueId", &i5V0Q, nil, &t140, ks, &e8wgI)
+var sH8ul = f("jobId", &i00Ac, nil, &t140, ks, &eH8ul)
+var sVEsy = f("stepId", &ipujO, nil, &t140, ks, &eVEsy)
+var sqCFE = s(&iqCFE, &mqCFE, nil, kT, &eqCFE)
+var sd1wB = f("stepId", &ipujO, nil, nil, ks, &ed1wB)
+var sZemh = f("name", &i2D9i, nil, nil, ks, &eZemh)
+var sCmoe = f("lifecycleStatus", &i450F, &m450F, nil, ke, &eCmoe)
+var suF2B = f("lifecycleStatusMessage", &iLdlk, nil, nil, ks, &euF2B)
+var s9I3h = f("taskRunStatus", &iSYpK, &mSYpK, nil, ke, &e9I3h)
+var sIDW4 = f("taskRunStatusCounts", &ir67l, &mr67l, nil, kM, &eIDW4)
+var saC52 = f("taskFailureRetryCount", &iGK7y, nil, nil, ki, &eaC52)
+var s9WQW = f("targetTaskRunStatus", &ipzLx, &mpzLx, nil, ke, &e9WQW)
+var sBQs3 = f("createdAt", &i03K6, nil, &t132, kt, &eBQs3)
+var sFrz7 = f("createdBy", &iwEVg, nil, nil, ks, &eFrz7)
+var sHPEs = f("updatedAt", &iN0WB, nil, &t132, kt, &eHPEs)
+var sgypo = f("updatedBy", &ixlrl, nil, nil, ks, &egypo)
+var svgAy = f("startedAt", &i3YzQ, nil, &t132, kt, &evgAy)
+var sF7Yy = f("endedAt", &iNG2B, nil, &t132, kt, &eF7Yy)
+var sng6I = f("dependencyCounts", &inZTg, &mnZTg, nil, kT, &eng6I)
+var sxyBD = f("requiredCapabilities", &ifq7N, &mfq7N, nil, kT, &exyBD)
+var sqM44 = f("parameterSpace", &iki2i, &mki2i, nil, kT, &eqM44)
+var sdPU8 = f("description", &ictsE, nil, &t130, ks, &edPU8)
+var szWkY = s(&izWkY, &mzWkY, nil, kT, &ezWkY)
+var s6oXL = f("farmId", &i7tPt, nil, &t140, ks, &e6oXL)
+var s5A97 = f("queueId", &i5V0Q, nil, &t140, ks, &e5A97)
+var siTym = f("storageProfileId", &iWJmw, nil, &t140, ks, &eiTym)
+var sloHH = s(&iloHH, &mloHH, nil, kT, &eloHH)
+var s6QXo = f("storageProfileId", &iWJmw, nil, nil, ks, &e6QXo)
+var sxJ4V = f("displayName", &iSKtp, nil, nil, ks, &exJ4V)
+var sCIG8 = f("osFamily", &iR4p6, &mR4p6, nil, ke, &eCIG8)
+var ssBdV = f("fileSystemLocations", &i62fQ, &m62fQ, nil, kL, &esBdV)
+var sttm0 = s(&ittm0, &mttm0, nil, kT, &ettm0)
+var s3zg3 = f("farmId", &i7tPt, nil, &t140, ks, &e3zg3)
+var sRzzV = f("storageProfileId", &iWJmw, nil, &t140, ks, &eRzzV)
+var sfQZF = s(&ifQZF, &mfQZF, nil, kT, &efQZF)
+var sKArc = f("storageProfileId", &iWJmw, nil, nil, ks, &eKArc)
+var sbkLG = f("displayName", &iSKtp, nil, nil, ks, &ebkLG)
+var sCCj2 = f("osFamily", &iR4p6, &mR4p6, nil, ke, &eCCj2)
+var sEAPG = f("createdAt", &i03K6, nil, &t132, kt, &eEAPG)
+var sfVe7 = f("createdBy", &iwEVg, nil, nil, ks, &efVe7)
+var sx5WG = f("updatedAt", &iN0WB, nil, &t132, kt, &ex5WG)
+var sCVCd = f("updatedBy", &ixlrl, nil, nil, ks, &eCVCd)
+var svgc9 = f("fileSystemLocations", &i62fQ, &m62fQ, nil, kL, &evgc9)
+var sCAn9 = s(&iCAn9, &mCAn9, nil, kT, &eCAn9)
+var sG2LY = f("farmId", &i7tPt, nil, &t140, ks, &eG2LY)
+var s2oWt = f("queueId", &i5V0Q, nil, &t140, ks, &e2oWt)
+var sX189 = f("jobId", &i00Ac, nil, &t140, ks, &eX189)
+var sZ9CA = f("stepId", &ipujO, nil, &t140, ks, &eZ9CA)
+var spc3e = f("taskId", &iHgxQ, nil, &t140, ks, &epc3e)
+var sJhLf = s(&iJhLf, &mJhLf, nil, kT, &eJhLf)
+var sG6ur = f("taskId", &iHgxQ, nil, nil, ks, &eG6ur)
+var sftRR = f("createdAt", &i03K6, nil, &t132, kt, &eftRR)
+var sQnXD = f("createdBy", &iwEVg, nil, nil, ks, &eQnXD)
+var s1nby = f("runStatus", &iSYpK, &mSYpK, nil, ke, &e1nby)
+var sd30Y = f("targetRunStatus", &izjtg, &mzjtg, nil, ke, &ed30Y)
+var sFr0M = f("failureRetryCount", &iMFI2, nil, nil, ki, &eFr0M)
+var sHM6Q = f("startedAt", &i3YzQ, nil, &t132, kt, &eHM6Q)
+var sfOOd = f("endedAt", &iNG2B, nil, &t132, kt, &efOOd)
+var sgs5J = f("updatedAt", &iN0WB, nil, &t132, kt, &egs5J)
+var sBVUx = f("updatedBy", &ixlrl, nil, nil, ks, &eBVUx)
+var siqdp = f("latestSessionActionId", &iceqJ, nil, nil, ks, &eiqdp)
+var swode = f("parameters", &iDNpB, &mDNpB, &t130, kM, &ewode)
+var sN6wZ = s(&iN6wZ, &mN6wZ, nil, kT, &eN6wZ)
+var skBLM = f("farmId", &i7tPt, nil, &t140, ks, &ekBLM)
+var srEuO = f("fleetId", &igFJB, nil, &t140, ks, &erEuO)
+var sjHzY = f("volumeId", &iGHAY, nil, &t140, ks, &ejHzY)
+var sotnW = s(&iotnW, &motnW, nil, kT, &eotnW)
+var sBsEJ = f("volumeId", &iGHAY, nil, nil, ks, &eBsEJ)
+var sLdGh = f("farmId", &i7tPt, nil, nil, ks, &eLdGh)
+var suIp7 = f("fleetId", &igFJB, nil, nil, ks, &euIp7)
+var sXov5 = f("state", &ixb9F, &mxb9F, nil, ke, &eXov5)
+var sSPA7 = f("sizeGiB", &ipved, nil, nil, ki, &eSPA7)
+var sqlPE = f("availabilityZoneId", &iLdlk, nil, nil, ks, &eqlPE)
+var sEVrj = f("attachedWorkerId", &it60x, nil, nil, ks, &eEVrj)
+var sbSO6 = f("volumeType", &i6GoA, &m6GoA, nil, ke, &ebSO6)
+var sRwuV = f("iops", &iOusb, nil, nil, ki, &eRwuV)
+var sD5lB = f("throughputMiB", &iuaYw, nil, nil, ki, &eD5lB)
+var sU2ZK = f("createdAt", &i03K6, nil, &t132, kt, &eU2ZK)
+var s5LnB = f("lastAssignedAt", &inIVj, nil, &t132, kt, &e5LnB)
+var sBCTr = f("lastReleasedAt", &inIVj, nil, &t132, kt, &eBCTr)
+var sA86F = f("expiresAt", &inIVj, nil, &t132, kt, &eA86F)
+var scAb9 = s(&icAb9, &mcAb9, nil, kT, &ecAb9)
+var shhau = f("farmId", &i7tPt, nil, &t140, ks, &ehhau)
+var sZQMB = f("fleetId", &igFJB, nil, &t140, ks, &eZQMB)
+var sNOOB = f("workerId", &it60x, nil, &t140, ks, &eNOOB)
+var sMbHL = s(&iMbHL, &mMbHL, nil, kT, &eMbHL)
+var sij0G = f("farmId", &i7tPt, nil, nil, ks, &eij0G)
+var swIwR = f("fleetId", &igFJB, nil, nil, ks, &ewIwR)
+var sxqLN = f("workerId", &it60x, nil, nil, ks, &exqLN)
+var shzjZ = f("hostProperties", &iUWee, &mUWee, nil, kT, &ehzjZ)
+var soZEP = f("status", &i0rX5, &m0rX5, nil, ke, &eoZEP)
+var se4Jk = f("log", &iNHzv, &mNHzv, nil, kT, &ee4Jk)
+var snI7I = f("createdAt", &i03K6, nil, &t132, kt, &enI7I)
+var spRr1 = f("createdBy", &iwEVg, nil, nil, ks, &epRr1)
+var sz0PB = f("updatedAt", &iN0WB, nil, &t132, kt, &ez0PB)
+var sYmOe = f("updatedBy", &ixlrl, nil, nil, ks, &eYmOe)
+var s3VzQ = s(&i3VzQ, &m3VzQ, nil, kT, &e3VzQ)
+var sfyA1 = f("nextToken", &iEW8R, nil, &t143, ks, &efyA1)
+var svDDM = f("maxResults", &iXYwW, nil, &t144, ki, &evDDM)
+var smnKM = s(&imnKM, &mmnKM, nil, kT, &emnKM)
+var sffo4 = f("meteredProducts", &i0xRe, &m0xRe, nil, kL, &effo4)
+var sDAfj = f("nextToken", &iEW8R, nil, nil, ks, &eDAfj)
+var snTRA = s(&inTRA, &mnTRA, nil, kT, &enTRA)
+var sJiuC = f("farmId", &i7tPt, nil, &t140, ks, &eJiuC)
+var sR9yE = f("nextToken", &iEW8R, nil, &t143, ks, &eR9yE)
+var sDfEQ = f("maxResults", &iXYwW, nil, &t144, ki, &eDfEQ)
+var sOX32 = f("status", &iF7Fg, &mF7Fg, &t146, ke, &eOX32)
+var sOAQW = s(&iOAQW, &mOAQW, nil, kT, &eOAQW)
+var sHpSu = f("budgets", &iNNk0, &mNNk0, nil, kL, &eHpSu)
+var slqAa = f("nextToken", &iEW8R, nil, nil, ks, &elqAa)
+var sjHk0 = s(&ijHk0, &mjHk0, nil, kT, &ejHk0)
+var sS3L4 = f("farmId", &i7tPt, nil, &t140, ks, &eS3L4)
+var sh4cO = f("nextToken", &iEW8R, nil, &t143, ks, &eh4cO)
+var sDIni = f("maxResults", &iXYwW, nil, &t144, ki, &eDIni)
+var sFM6e = s(&iFM6e, &mFM6e, nil, kT, &eFM6e)
+var sSLnA = f("members", &iGD5D, &mGD5D, nil, kL, &eSLnA)
+var s3KRD = f("nextToken", &iEW8R, nil, nil, ks, &e3KRD)
+var sFDTs = s(&iFDTs, &mFDTs, nil, kT, &eFDTs)
+var sJBC8 = f("nextToken", &iEW8R, nil, &t143, ks, &eJBC8)
+var szhne = f("maxResults", &iXYwW, nil, &t144, ki, &ezhne)
+var sJYUd = f("principalId", &iGUj5, nil, &t147, ks, &eJYUd)
+var sxst5 = s(&ixst5, &mxst5, nil, kT, &exst5)
+var sz6Pc = f("farms", &iyXQy, &myXQy, nil, kL, &ez6Pc)
+var su1ve = f("nextToken", &iEW8R, nil, nil, ks, &eu1ve)
+var sVuEB = s(&iVuEB, &mVuEB, nil, kT, &eVuEB)
+var se6S9 = f("farmId", &i7tPt, nil, &t140, ks, &ee6S9)
+var se5am = f("fleetId", &igFJB, nil, &t140, ks, &ee5am)
+var si4Ln = f("nextToken", &iEW8R, nil, &t143, ks, &ei4Ln)
+var soTbI = f("maxResults", &iXYwW, nil, &t144, ki, &eoTbI)
+var sWDnB = s(&iWDnB, &mWDnB, nil, kT, &eWDnB)
+var s1uZL = f("members", &iZyEP, &mZyEP, nil, kL, &e1uZL)
+var sJj4T = f("nextToken", &iEW8R, nil, nil, ks, &eJj4T)
+var sFUyM = s(&iFUyM, &mFUyM, nil, kT, &eFUyM)
+var sBSIM = f("farmId", &i7tPt, nil, &t140, ks, &eBSIM)
+var siWJ7 = f("nextToken", &iEW8R, nil, &t143, ks, &eiWJ7)
+var s7T3j = f("maxResults", &iXYwW, nil, &t144, ki, &e7T3j)
+var sqdSk = f("principalId", &iGUj5, nil, &t147, ks, &eqdSk)
+var snKWp = f("displayName", &iSKtp, nil, &t148, ks, &enKWp)
+var sUPTj = f("status", &igg4d, &mgg4d, &t146, ke, &eUPTj)
+var sjOqK = s(&ijOqK, &mjOqK, nil, kT, &ejOqK)
+var shrBW = f("fleets", &ioAm2, &moAm2, nil, kL, &ehrBW)
+var sM5ai = f("nextToken", &iEW8R, nil, nil, ks, &eM5ai)
+var saN5o = s(&iaN5o, &maN5o, nil, kT, &eaN5o)
+var svuxh = f("farmId", &i7tPt, nil, &t140, ks, &evuxh)
+var saOIZ = f("queueId", &i5V0Q, nil, &t140, ks, &eaOIZ)
+var szXTr = f("jobId", &i00Ac, nil, &t140, ks, &ezXTr)
+var s4PjH = f("nextToken", &iEW8R, nil, &t143, ks, &e4PjH)
+var snxIF = f("maxResults", &iXYwW, nil, &t144, ki, &enxIF)
+var sUdQh = s(&iUdQh, &mUdQh, nil, kT, &eUdQh)
+var sad8s = f("members", &iqYB8, &mqYB8, nil, kL, &ead8s)
+var s8TP7 = f("nextToken", &iEW8R, nil, nil, ks, &e8TP7)
+var smdik = s(&imdik, &mmdik, nil, kT, &emdik)
+var sirpT = f("farmId", &i7tPt, nil, &t140, ks, &eirpT)
+var sW5cs = f("queueId", &i5V0Q, nil, &t140, ks, &eW5cs)
+var sLtf6 = f("jobId", &i00Ac, nil, &t140, ks, &eLtf6)
+var slHm3 = f("nextToken", &iEW8R, nil, &t143, ks, &elHm3)
+var sgl8H = f("maxResults", &iXYwW, nil, &t144, ki, &egl8H)
+var shd9p = s(&ihd9p, &mhd9p, nil, kT, &ehd9p)
+var sVTCF = f("jobParameterDefinitions", &iVmME, &mVmME, nil, kL, &eVTCF)
+var svJxT = f("nextToken", &iEW8R, nil, nil, ks, &evJxT)
+var s0pNG = s(&i0pNG, &m0pNG, nil, kT, &e0pNG)
+var svYX9 = f("farmId", &i7tPt, nil, &t140, ks, &evYX9)
+var skcnq = f("queueId", &i5V0Q, nil, &t140, ks, &ekcnq)
+var sQlPM = f("nextToken", &iEW8R, nil, &t143, ks, &eQlPM)
+var sAMEt = f("maxResults", &iXYwW, nil, &t144, ki, &eAMEt)
+var sbVqc = f("principalId", &iGUj5, nil, &t147, ks, &ebVqc)
+var svJOM = s(&ivJOM, &mvJOM, nil, kT, &evJOM)
+var sLjvJ = f("jobs", &i9LIc, &m9LIc, nil, kL, &eLjvJ)
+var swm0n = f("nextToken", &iEW8R, nil, nil, ks, &ewm0n)
+var sOyTL = s(&iOyTL, &mOyTL, nil, kT, &eOyTL)
+var sK92s = f("nextToken", &iEW8R, nil, &t143, ks, &eK92s)
+var sWg3O = f("maxResults", &iXYwW, nil, &t144, ki, &eWg3O)
+var sHYeA = s(&iHYeA, &mHYeA, nil, kT, &eHYeA)
+var sCzBF = f("licenseEndpoints", &iXhmO, &mXhmO, nil, kL, &eCzBF)
+var sYIP4 = f("nextToken", &iEW8R, nil, nil, ks, &eYIP4)
+var sykwR = s(&iykwR, &mykwR, nil, kT, &eykwR)
+var sUCoo = f("farmId", &i7tPt, nil, &t140, ks, &eUCoo)
+var sina8 = f("nextToken", &iEW8R, nil, &t143, ks, &eina8)
+var sz8ER = f("maxResults", &iXYwW, nil, &t144, ki, &ez8ER)
+var sIUn5 = s(&iIUn5, &mIUn5, nil, kT, &eIUn5)
+var sDCEe = f("limits", &izgrM, &mzgrM, nil, kL, &eDCEe)
+var sbMeZ = f("nextToken", &iEW8R, nil, nil, ks, &ebMeZ)
+var sV5R4 = s(&iV5R4, &mV5R4, nil, kT, &eV5R4)
+var s8WIn = f("nextToken", &iEW8R, nil, &t143, ks, &e8WIn)
+var svZne = f("maxResults", &iXYwW, nil, &t144, ki, &evZne)
+var s4ra2 = f("principalId", &iGUj5, nil, &t147, ks, &e4ra2)
+var so26j = f("identityStoreId", &ikdoH, nil, &t149, ks, &eo26j)
+var sC5L3 = f("identityCenterRegion", &isvEb, nil, &t150, ks, &eC5L3)
+var stIML = f("resourceTypes", &iyiUQ, &myiUQ, &t151, kL, &etIML)
+var sqmOd = s(&iqmOd, &mqmOd, nil, kT, &eqmOd)
+var s4Ai2 = f("memberships", &iBQgh, &mBQgh, nil, kL, &e4Ai2)
+var sXFqE = f("nextToken", &iEW8R, nil, nil, ks, &eXFqE)
+var siWIZ = s(&iiWIZ, &miWIZ, nil, kT, &eiWIZ)
+var smKIV = f("licenseEndpointId", &iouNV, nil, &t140, ks, &emKIV)
+var slvIc = f("nextToken", &iEW8R, nil, &t143, ks, &elvIc)
+var sNnag = f("maxResults", &iXYwW, nil, &t144, ki, &eNnag)
+var sjJdA = s(&ijJdA, &mjJdA, nil, kT, &ejJdA)
+var sWSil = f("meteredProducts", &i0xRe, &m0xRe, nil, kL, &eWSil)
+var scTgn = f("nextToken", &iEW8R, nil, nil, ks, &ecTgn)
+var sCJ8D = s(&iCJ8D, &mCJ8D, nil, kT, &eCJ8D)
+var svyGA = f("nextToken", &iEW8R, nil, &t143, ks, &evyGA)
+var smTYA = f("maxResults", &iXYwW, nil, &t144, ki, &emTYA)
+var smI9Q = s(&imI9Q, &mmI9Q, nil, kT, &emI9Q)
+var sDcDB = f("monitors", &iQb6q, &mQb6q, nil, kL, &eDcDB)
+var sva6q = f("nextToken", &iEW8R, nil, nil, ks, &eva6q)
+var sf8Kj = s(&if8Kj, &mf8Kj, nil, kT, &ef8Kj)
+var se5Ec = f("farmId", &i7tPt, nil, &t140, ks, &ee5Ec)
+var sy5NV = f("queueId", &i5V0Q, nil, &t140, ks, &ey5NV)
+var smcjb = f("nextToken", &iEW8R, nil, &t143, ks, &emcjb)
+var sjWff = f("maxResults", &iXYwW, nil, &t144, ki, &ejWff)
+var s0OxA = s(&i0OxA, &m0OxA, nil, kT, &e0OxA)
+var s0dCP = f("environments", &ixoy7, &mxoy7, nil, kL, &e0dCP)
+var sKGpY = f("nextToken", &iEW8R, nil, nil, ks, &eKGpY)
+var sJeA1 = s(&iJeA1, &mJeA1, nil, kT, &eJeA1)
+var sX4jN = f("farmId", &i7tPt, nil, &t140, ks, &eX4jN)
+var sXPXo = f("nextToken", &iEW8R, nil, &t143, ks, &eXPXo)
+var sLKOs = f("maxResults", &iXYwW, nil, &t144, ki, &eLKOs)
+var sK5pH = f("queueId", &i5V0Q, nil, &t141, ks, &eK5pH)
+var slOHU = f("fleetId", &igFJB, nil, &t152, ks, &elOHU)
+var sYJq5 = s(&iYJq5, &mYJq5, nil, kT, &eYJq5)
+var sYbsO = f("queueFleetAssociations", &iZrPY, &mZrPY, nil, kL, &eYbsO)
+var sSY9K = f("nextToken", &iEW8R, nil, nil, ks, &eSY9K)
+var sqvl8 = s(&iqvl8, &mqvl8, nil, kT, &eqvl8)
+var sqRew = f("farmId", &i7tPt, nil, &t140, ks, &eqRew)
+var snWNZ = f("nextToken", &iEW8R, nil, &t143, ks, &enWNZ)
+var s6cFy = f("maxResults", &iXYwW, nil, &t144, ki, &e6cFy)
+var swcCa = f("queueId", &i5V0Q, nil, &t141, ks, &ewcCa)
+var sqlDu = f("limitId", &iaYcd, nil, &t153, ks, &eqlDu)
+var sPihi = s(&iPihi, &mPihi, nil, kT, &ePihi)
+var sp6r1 = f("queueLimitAssociations", &idtWC, &mdtWC, nil, kL, &ep6r1)
+var saqQl = f("nextToken", &iEW8R, nil, nil, ks, &eaqQl)
+var soDRt = s(&ioDRt, &moDRt, nil, kT, &eoDRt)
+var sUNhE = f("farmId", &i7tPt, nil, &t140, ks, &eUNhE)
+var sAQIr = f("queueId", &i5V0Q, nil, &t140, ks, &eAQIr)
+var sDPun = f("nextToken", &iEW8R, nil, &t143, ks, &eDPun)
+var sbCsv = f("maxResults", &iXYwW, nil, &t144, ki, &ebCsv)
+var szLWC = s(&izLWC, &mzLWC, nil, kT, &ezLWC)
+var s36uo = f("members", &ijDDQ, &mjDDQ, nil, kL, &e36uo)
+var sLI5Q = f("nextToken", &iEW8R, nil, nil, ks, &eLI5Q)
+var sibIV = s(&iibIV, &mibIV, nil, kT, &eibIV)
+var slpUa = f("farmId", &i7tPt, nil, &t140, ks, &elpUa)
+var suqru = f("nextToken", &iEW8R, nil, &t143, ks, &euqru)
+var sL0d4 = f("maxResults", &iXYwW, nil, &t144, ki, &eL0d4)
+var sWrZW = f("principalId", &iGUj5, nil, &t147, ks, &eWrZW)
+var sztXk = f("status", &iTJT5, &mTJT5, &t146, ke, &eztXk)
+var sVbTY = s(&iVbTY, &mVbTY, nil, kT, &eVbTY)
+var sTTcK = f("queues", &im6ej, &mm6ej, nil, kL, &eTTcK)
+var s58Us = f("nextToken", &iEW8R, nil, nil, ks, &e58Us)
+var sDOAW = s(&iDOAW, &mDOAW, nil, kT, &eDOAW)
+var sndxo = f("farmId", &i7tPt, nil, &t140, ks, &endxo)
+var sWBTx = f("queueId", &i5V0Q, nil, &t140, ks, &eWBTx)
+var sGyQz = f("jobId", &i00Ac, nil, &t140, ks, &eGyQz)
+var si4i0 = f("nextToken", &iEW8R, nil, &t143, ks, &ei4i0)
+var s4alg = f("maxResults", &iXYwW, nil, &t144, ki, &e4alg)
+var sXutR = f("sessionId", &im8VT, nil, &t154, ks, &eXutR)
+var smVwd = f("taskId", &iHgxQ, nil, &t155, ks, &emVwd)
+var s1zKh = s(&i1zKh, &m1zKh, nil, kT, &e1zKh)
+var s8A77 = f("sessionActions", &iW70l, &mW70l, nil, kL, &e8A77)
+var sHtjB = f("nextToken", &iEW8R, nil, nil, ks, &eHtjB)
+var sBCJ0 = s(&iBCJ0, &mBCJ0, nil, kT, &eBCJ0)
+var szu89 = f("farmId", &i7tPt, nil, &t140, ks, &ezu89)
+var sBm8Z = f("fleetId", &igFJB, nil, &t140, ks, &eBm8Z)
+var saIJi = f("workerId", &it60x, nil, &t140, ks, &eaIJi)
+var skXkp = f("nextToken", &iEW8R, nil, &t143, ks, &ekXkp)
+var saPU4 = f("maxResults", &iXYwW, nil, &t144, ki, &eaPU4)
+var sjroy = s(&ijroy, &mjroy, nil, kT, &ejroy)
+var sU8WB = f("sessions", &iKgG6, &mKgG6, nil, kL, &eU8WB)
+var smkEO = f("nextToken", &iEW8R, nil, nil, ks, &emkEO)
+var sKRoi = s(&iKRoi, &mKRoi, nil, kT, &eKRoi)
+var sVQ0C = f("farmId", &i7tPt, nil, &t140, ks, &eVQ0C)
+var sJE0F = f("queueId", &i5V0Q, nil, &t140, ks, &eJE0F)
+var sukcS = f("jobId", &i00Ac, nil, &t140, ks, &eukcS)
+var sJJUr = f("nextToken", &iEW8R, nil, &t143, ks, &eJJUr)
+var sdMrb = f("maxResults", &iXYwW, nil, &t144, ki, &edMrb)
+var sB541 = s(&iB541, &mB541, nil, kT, &eB541)
+var sM0jB = f("sessions", &i1lrN, &m1lrN, nil, kL, &eM0jB)
+var s2Z79 = f("nextToken", &iEW8R, nil, nil, ks, &e2Z79)
+var spKd7 = s(&ipKd7, &mpKd7, nil, kT, &epKd7)
+var sjF41 = f("farmId", &i7tPt, nil, &t140, ks, &ejF41)
+var sbtAa = f("queueId", &i5V0Q, nil, &t140, ks, &ebtAa)
+var sihWk = f("jobId", &i00Ac, nil, &t140, ks, &eihWk)
+var sxJ6L = f("stepId", &ipujO, nil, &t140, ks, &exJ6L)
+var sYkVk = f("nextToken", &iEW8R, nil, &t143, ks, &eYkVk)
+var s6ijD = f("maxResults", &iaffA, nil, &t144, ki, &e6ijD)
+var su0iW = s(&iu0iW, &mu0iW, nil, kT, &eu0iW)
+var sm0T5 = f("consumers", &iUfnY, &mUfnY, nil, kL, &em0T5)
+var sdRxN = f("nextToken", &iEW8R, nil, nil, ks, &edRxN)
+var sMiAc = s(&iMiAc, &mMiAc, nil, kT, &eMiAc)
+var sph9k = f("farmId", &i7tPt, nil, &t140, ks, &eph9k)
+var sXGw4 = f("queueId", &i5V0Q, nil, &t140, ks, &eXGw4)
+var scE4J = f("jobId", &i00Ac, nil, &t140, ks, &ecE4J)
+var skTNc = f("stepId", &ipujO, nil, &t140, ks, &ekTNc)
+var sIAv0 = f("nextToken", &iEW8R, nil, &t143, ks, &eIAv0)
+var s6eFo = f("maxResults", &iaffA, nil, &t144, ki, &e6eFo)
+var s3ypP = s(&i3ypP, &m3ypP, nil, kT, &e3ypP)
+var sOY3u = f("dependencies", &iyQOS, &myQOS, nil, kL, &eOY3u)
+var smI0u = f("nextToken", &iEW8R, nil, nil, ks, &emI0u)
+var s8hxY = s(&i8hxY, &m8hxY, nil, kT, &e8hxY)
+var snxk6 = f("farmId", &i7tPt, nil, &t140, ks, &enxk6)
+var s29M9 = f("queueId", &i5V0Q, nil, &t140, ks, &e29M9)
+var sYgqe = f("jobId", &i00Ac, nil, &t140, ks, &eYgqe)
+var sXnlA = f("nextToken", &iEW8R, nil, &t143, ks, &eXnlA)
+var sh0s8 = f("maxResults", &iXYwW, nil, &t144, ki, &eh0s8)
+var sHZco = s(&iHZco, &mHZco, nil, kT, &eHZco)
+var soCtR = f("steps", &i61mU, &m61mU, nil, kL, &eoCtR)
+var subdR = f("nextToken", &iEW8R, nil, nil, ks, &eubdR)
+var sOMR3 = s(&iOMR3, &mOMR3, nil, kT, &eOMR3)
+var sI9By = f("farmId", &i7tPt, nil, &t140, ks, &eI9By)
+var sTcAN = f("queueId", &i5V0Q, nil, &t140, ks, &eTcAN)
+var spYFH = f("nextToken", &iEW8R, nil, &t143, ks, &epYFH)
+var sGIQj = f("maxResults", &iXYwW, nil, &t144, ki, &eGIQj)
+var sn4qg = s(&in4qg, &mn4qg, nil, kT, &en4qg)
+var stJ45 = f("storageProfiles", &iu8u3, &mu8u3, nil, kL, &etJ45)
+var sxcwr = f("nextToken", &iEW8R, nil, nil, ks, &excwr)
+var sJl8U = s(&iJl8U, &mJl8U, nil, kT, &eJl8U)
+var sFJlB = f("farmId", &i7tPt, nil, &t140, ks, &eFJlB)
+var sZCGS = f("nextToken", &iEW8R, nil, &t143, ks, &eZCGS)
+var s5y7s = f("maxResults", &iXYwW, nil, &t144, ki, &e5y7s)
+var siV4r = s(&iiV4r, &miV4r, nil, kT, &eiV4r)
+var svrD2 = f("storageProfiles", &iu8u3, &mu8u3, nil, kL, &evrD2)
+var s3pZb = f("nextToken", &iEW8R, nil, nil, ks, &e3pZb)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &iLdlk, nil, &t140, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &ioKcR, &moKcR, nil, kM, &eHWdi)
+var sFuLv = s(&iFuLv, &mFuLv, nil, kT, &eFuLv)
+var sXdc1 = f("farmId", &i7tPt, nil, &t140, ks, &eXdc1)
+var sKWhq = f("queueId", &i5V0Q, nil, &t140, ks, &eKWhq)
+var sUv3b = f("jobId", &i00Ac, nil, &t140, ks, &eUv3b)
+var sL4mZ = f("stepId", &ipujO, nil, &t140, ks, &eL4mZ)
+var seMQy = f("nextToken", &iEW8R, nil, &t143, ks, &eeMQy)
+var sx1oF = f("maxResults", &iXYwW, nil, &t144, ki, &ex1oF)
+var s7vmG = s(&i7vmG, &m7vmG, nil, kT, &e7vmG)
+var sjxv8 = f("tasks", &iiK0a, &miK0a, nil, kL, &ejxv8)
+var sGquG = f("nextToken", &iEW8R, nil, nil, ks, &eGquG)
+var sjo3D = s(&ijo3D, &mjo3D, nil, kT, &ejo3D)
+var shiGs = f("farmId", &i7tPt, nil, &t140, ks, &ehiGs)
+var s8ic0 = f("fleetId", &igFJB, nil, &t140, ks, &e8ic0)
+var sqAg6 = f("nextToken", &iEW8R, nil, &t143, ks, &eqAg6)
+var sLqx4 = f("maxResults", &iXYwW, nil, &t144, ki, &eLqx4)
+var sbYOw = s(&ibYOw, &mbYOw, nil, kT, &ebYOw)
+var seSdE = f("volumes", &ioC5O, &moC5O, nil, kL, &eeSdE)
+var stegV = f("nextToken", &iEW8R, nil, nil, ks, &etegV)
+var slazM = s(&ilazM, &mlazM, nil, kT, &elazM)
+var sYfC6 = f("farmId", &i7tPt, nil, &t140, ks, &eYfC6)
+var spYsf = f("fleetId", &igFJB, nil, &t140, ks, &epYsf)
+var s1GCS = f("nextToken", &iEW8R, nil, &t143, ks, &e1GCS)
+var swnwv = f("maxResults", &iXYwW, nil, &t144, ki, &ewnwv)
+var sI1p9 = s(&iI1p9, &mI1p9, nil, kT, &eI1p9)
+var sITeG = f("workers", &iXhjT, &mXhjT, nil, kL, &eITeG)
+var s4xUz = f("nextToken", &iEW8R, nil, nil, ks, &e4xUz)
+var s4TVC = s(&i4TVC, &m4TVC, nil, kT, &e4TVC)
+var s2afS = f("licenseEndpointId", &iouNV, nil, &t140, ks, &e2afS)
+var sV03L = f("productId", &ifWs6, nil, &t140, ks, &eV03L)
+var shpT8 = s(&ihpT8, nil, nil, kT, &ehpT8)
+var sLR5C = s(&iLR5C, &mLR5C, nil, kT, &eLR5C)
+var spUs0 = f("farmId", &i7tPt, nil, &t140, ks, &epUs0)
+var sjxFX = f("filterExpressions", &iiGzG, &miGzG, nil, kT, &ejxFX)
+var sSCbi = f("sortExpressions", &iT5fb, &mT5fb, nil, kL, &eSCbi)
+var sJNwP = f("itemOffset", &iaffA, nil, nil, ki, &eJNwP)
+var s8JdL = f("pageSize", &iaffA, nil, nil, ki, &e8JdL)
+var s1oMC = f("queueIds", &iGi4o, &mGi4o, nil, kL, &e1oMC)
+var ssqcX = s(&isqcX, &msqcX, nil, kT, &esqcX)
+var s9Nh0 = f("jobs", &iYtnl, &mYtnl, nil, kL, &e9Nh0)
+var sMOG0 = f("nextItemOffset", &ihezb, nil, nil, ki, &eMOG0)
+var s1XNq = f("totalResults", &i73MA, nil, nil, ki, &e1XNq)
+var sAQy1 = s(&iAQy1, &mAQy1, nil, kT, &eAQy1)
+var sNTZk = f("farmId", &i7tPt, nil, &t140, ks, &eNTZk)
+var st9Xa = f("filterExpressions", &iiGzG, &miGzG, nil, kT, &et9Xa)
+var sbi8l = f("sortExpressions", &iT5fb, &mT5fb, nil, kL, &ebi8l)
+var skig0 = f("itemOffset", &iaffA, nil, nil, ki, &ekig0)
+var sHfKl = f("pageSize", &iaffA, nil, nil, ki, &eHfKl)
+var swUEM = f("queueIds", &iGi4o, &mGi4o, nil, kL, &ewUEM)
+var stfJP = f("jobId", &i00Ac, nil, nil, ks, &etfJP)
+var sC2A3 = s(&iC2A3, &mC2A3, nil, kT, &eC2A3)
+var s3XKT = f("steps", &ieZxT, &meZxT, nil, kL, &e3XKT)
+var srcxx = f("nextItemOffset", &ihezb, nil, nil, ki, &ercxx)
+var sGxCl = f("totalResults", &i73MA, nil, nil, ki, &eGxCl)
+var sVRpc = s(&iVRpc, &mVRpc, nil, kT, &eVRpc)
+var sQEju = f("farmId", &i7tPt, nil, &t140, ks, &eQEju)
+var swSH3 = f("filterExpressions", &iiGzG, &miGzG, nil, kT, &ewSH3)
+var sWEsy = f("sortExpressions", &iT5fb, &mT5fb, nil, kL, &eWEsy)
+var s1hTZ = f("itemOffset", &iaffA, nil, nil, ki, &e1hTZ)
+var sDiJV = f("pageSize", &iaffA, nil, nil, ki, &eDiJV)
+var skRqk = f("queueIds", &iGi4o, &mGi4o, nil, kL, &ekRqk)
+var samNm = f("jobId", &i00Ac, nil, nil, ks, &eamNm)
+var s04fi = s(&i04fi, &m04fi, nil, kT, &e04fi)
+var sSfZy = f("tasks", &iqRMy, &mqRMy, nil, kL, &eSfZy)
+var secap = f("nextItemOffset", &ihezb, nil, nil, ki, &eecap)
+var sdb0m = f("totalResults", &i73MA, nil, nil, ki, &edb0m)
+var sIK7q = s(&iIK7q, &mIK7q, nil, kT, &eIK7q)
+var sT23S = f("farmId", &i7tPt, nil, &t140, ks, &eT23S)
+var s3Ind = f("filterExpressions", &iiGzG, &miGzG, nil, kT, &e3Ind)
+var sBb2R = f("sortExpressions", &iT5fb, &mT5fb, nil, kL, &eBb2R)
+var sTLtK = f("itemOffset", &iaffA, nil, nil, ki, &eTLtK)
+var sv6uV = f("pageSize", &iaffA, nil, nil, ki, &ev6uV)
+var scI9H = f("fleetIds", &iMf0v, &mMf0v, nil, kL, &ecI9H)
+var sJBx2 = s(&iJBx2, &mJBx2, nil, kT, &eJBx2)
+var sTpIM = f("workers", &iWXO4, &mWXO4, nil, kL, &eTpIM)
+var sdHLO = f("nextItemOffset", &ihezb, nil, nil, ki, &edHLO)
+var syA7L = f("totalResults", &i73MA, nil, nil, ki, &eyA7L)
+var sqVef = s(&iqVef, &mqVef, nil, kT, &eqVef)
+var s1FlB = f("farmId", &i7tPt, nil, &t140, ks, &e1FlB)
+var s3ZDo = f("resourceIds", &iDkwh, &mDkwh, nil, kU, &e3ZDo)
+var sAKOG = f("startTime", &inIVj, nil, &t131, kt, &eAKOG)
+var saXJT = f("endTime", &inIVj, nil, &t131, kt, &eaXJT)
+var syWhM = f("timezone", &iYBYL, nil, nil, ks, &eyWhM)
+var sLNnz = f("period", &ivXqY, &mvXqY, nil, ke, &eLNnz)
+var scWVK = f("groupBy", &ivDJJ, &mvDJJ, nil, kL, &ecWVK)
+var s1x3Y = f("statistics", &i6RFO, &m6RFO, nil, kL, &e1x3Y)
+var suNzM = s(&iuNzM, &muNzM, nil, kT, &euNzM)
+var swUmY = f("aggregationId", &iiw9R, nil, nil, ks, &ewUmY)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &iLdlk, nil, &t140, ks, &eyYnI)
+var sTwZT = f("tags", &ioKcR, &moKcR, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &iLdlk, nil, &t140, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &i8AwC, &m8AwC, &t156, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var s925T = s(&i925T, &m925T, nil, kT, &e925T)
+var sa8UP = f("farmId", &i7tPt, nil, &t140, ks, &ea8UP)
+var sh9DN = f("budgetId", &igTWq, nil, &t140, ks, &eh9DN)
+var s1NhZ = f("clientToken", &iMQq9, nil, &t142, ks, &e1NhZ)
+var sBXl4 = f("displayName", &iSKtp, nil, nil, ks, &eBXl4)
+var sSwEC = f("description", &iaKgY, nil, &t130, ks, &eSwEC)
+var skk3l = f("status", &iF7Fg, &mF7Fg, nil, ke, &ekk3l)
+var swrLH = f("approximateDollarLimit", &iYN9g, nil, nil, kf, &ewrLH)
+var s3RAc = f("actionsToAdd", &iw4ch, &mw4ch, nil, kL, &e3RAc)
+var sCg3I = f("actionsToRemove", &ilWiW, &mlWiW, nil, kL, &eCg3I)
+var sdixs = f("schedule", &irMiy, &mrMiy, nil, kU, &edixs)
+var ssIZF = s(&isIZF, nil, nil, kT, &esIZF)
+var slEyT = s(&ilEyT, &mlEyT, nil, kT, &elEyT)
+var sBWc4 = f("farmId", &i7tPt, nil, &t140, ks, &eBWc4)
+var sITPn = f("displayName", &iSKtp, nil, nil, ks, &eITPn)
+var sp732 = f("description", &iaKgY, nil, &t130, ks, &ep732)
+var sI21m = f("costScaleFactor", &isOJ9, nil, nil, kf, &eI21m)
+var sf8Cg = s(&if8Cg, nil, nil, kT, &ef8Cg)
+var sNpqK = s(&iNpqK, &mNpqK, nil, kT, &eNpqK)
+var swh5r = f("farmId", &i7tPt, nil, &t140, ks, &ewh5r)
+var smRTQ = f("fleetId", &igFJB, nil, &t140, ks, &emRTQ)
+var sfEdM = f("clientToken", &iMQq9, nil, &t142, ks, &efEdM)
+var sKlhd = f("displayName", &iSKtp, nil, nil, ks, &eKlhd)
+var sp449 = f("description", &iaKgY, nil, &t130, ks, &ep449)
+var s2E67 = f("roleArn", &iXW48, nil, nil, ks, &e2E67)
+var sxdcN = f("minWorkerCount", &icZLm, nil, nil, ki, &exdcN)
+var sVwgo = f("maxWorkerCount", &icZLm, nil, nil, ki, &eVwgo)
+var sMYIK = f("configuration", &i57QR, &m57QR, nil, kU, &eMYIK)
+var sf8SN = f("hostConfiguration", &i2ICY, &m2ICY, nil, kT, &ef8SN)
+var s6EdC = s(&i6EdC, nil, nil, kT, &e6EdC)
+var sE6HE = s(&iE6HE, &mE6HE, nil, kT, &eE6HE)
+var sW7eF = f("farmId", &i7tPt, nil, &t140, ks, &eW7eF)
+var slOyL = f("queueId", &i5V0Q, nil, &t140, ks, &elOyL)
+var svojb = f("jobId", &i00Ac, nil, &t140, ks, &evojb)
+var sqC54 = f("clientToken", &iMQq9, nil, &t142, ks, &eqC54)
+var szexb = f("targetTaskRunStatus", &iRpIK, &mRpIK, nil, ke, &ezexb)
+var snWRt = f("priority", &id0Sv, nil, nil, ki, &enWRt)
+var svcZ2 = f("maxFailedTasksCount", &iczTx, nil, nil, ki, &evcZ2)
+var sasPo = f("maxRetriesPerTask", &i7qJT, nil, nil, ki, &easPo)
+var sBIUn = f("lifecycleStatus", &ikXiA, &mkXiA, nil, ke, &eBIUn)
+var svT2B = f("maxWorkerCount", &iPBig, nil, nil, ki, &evT2B)
+var sv5pj = f("name", &iz9PM, nil, nil, ks, &ev5pj)
+var suxeV = f("description", &iDVXE, nil, &t130, ks, &euxeV)
+var sVW8N = s(&iVW8N, nil, nil, kT, &eVW8N)
+var sVvze = s(&iVvze, &mVvze, nil, kT, &eVvze)
+var saCJ6 = f("farmId", &i7tPt, nil, &t140, ks, &eaCJ6)
+var skw09 = f("limitId", &iaYcd, nil, &t140, ks, &ekw09)
+var shvB8 = f("displayName", &iSKtp, nil, nil, ks, &ehvB8)
+var slkop = f("description", &iaKgY, nil, &t130, ks, &elkop)
+var sd4H8 = f("maxCount", &i5vW6, nil, nil, ki, &ed4H8)
+var sDywT = s(&iDywT, nil, nil, kT, &eDywT)
+var sQSAr = s(&iQSAr, &mQSAr, nil, kT, &eQSAr)
+var s9OU7 = f("monitorId", &iRfOj, nil, &t140, ks, &e9OU7)
+var s5flG = f("subdomain", &iJhRF, nil, nil, ks, &e5flG)
+var suxOy = f("displayName", &iSKtp, nil, nil, ks, &euxOy)
+var seD6m = f("roleArn", &iXW48, nil, nil, ks, &eeD6m)
+var s4Oj3 = s(&i4Oj3, nil, nil, kT, &e4Oj3)
+var s5A3O = s(&i5A3O, &m5A3O, nil, kT, &e5A3O)
+var s92HO = f("monitorId", &iRfOj, nil, &t140, ks, &e92HO)
+var s73BW = f("settings", &iWNFl, &mWNFl, nil, kM, &e73BW)
+var sM4jc = s(&iM4jc, nil, nil, kT, &eM4jc)
+var sYjXn = s(&iYjXn, &mYjXn, nil, kT, &eYjXn)
+var s9g38 = f("farmId", &i7tPt, nil, &t140, ks, &e9g38)
+var shicj = f("queueId", &i5V0Q, nil, &t140, ks, &ehicj)
+var sAxqd = f("queueEnvironmentId", &iWxOW, nil, &t140, ks, &eAxqd)
+var sf4qe = f("clientToken", &iMQq9, nil, &t142, ks, &ef4qe)
+var s7Cr2 = f("priority", &i4Jsi, nil, nil, ki, &e7Cr2)
+var sEPfq = f("templateType", &i2EzK, &m2EzK, nil, ke, &eEPfq)
+var sU3m0 = f("template", &iQvWc, nil, &t130, ks, &eU3m0)
+var sWSHX = s(&iWSHX, nil, nil, kT, &eWSHX)
+var sooFW = s(&iooFW, &mooFW, nil, kT, &eooFW)
+var s8kqE = f("farmId", &i7tPt, nil, &t140, ks, &e8kqE)
+var sYo5D = f("queueId", &i5V0Q, nil, &t140, ks, &eYo5D)
+var sUYAl = f("fleetId", &igFJB, nil, &t140, ks, &eUYAl)
+var sSkfU = f("status", &ieZ9v, &meZ9v, nil, ke, &eSkfU)
+var sQABS = s(&iQABS, nil, nil, kT, &eQABS)
+var soAcZ = s(&ioAcZ, &moAcZ, nil, kT, &eoAcZ)
+var s6WFp = f("farmId", &i7tPt, nil, &t140, ks, &e6WFp)
+var sq5TI = f("queueId", &i5V0Q, nil, &t140, ks, &eq5TI)
+var se4f5 = f("clientToken", &iMQq9, nil, &t142, ks, &ee4f5)
+var sBNrX = f("displayName", &iSKtp, nil, nil, ks, &eBNrX)
+var sHf0v = f("description", &iaKgY, nil, &t130, ks, &eHf0v)
+var s2no4 = f("defaultBudgetAction", &i9Cbf, &m9Cbf, nil, ke, &e2no4)
+var smOkE = f("jobAttachmentSettings", &iPVkv, &mPVkv, nil, kT, &emOkE)
+var snmlW = f("roleArn", &iXW48, nil, nil, ks, &enmlW)
+var sDLO8 = f("jobRunAsUser", &iGLSS, &mGLSS, nil, kT, &eDLO8)
+var sMmub = f("requiredFileSystemLocationNamesToAdd", &iiixq, &miixq, nil, kL, &eMmub)
+var sEKFF = f("requiredFileSystemLocationNamesToRemove", &iiixq, &miixq, nil, kL, &eEKFF)
+var s7yGg = f("allowedStorageProfileIdsToAdd", &ivGd1, &mvGd1, nil, kL, &e7yGg)
+var sFdIN = f("allowedStorageProfileIdsToRemove", &ivGd1, &mvGd1, nil, kL, &eFdIN)
+var sBvvs = f("schedulingConfiguration", &iwWHS, &mwWHS, nil, kU, &eBvvs)
+var sIPGy = s(&iIPGy, &mIPGy, nil, kT, &eIPGy)
+var sQKsU = f("farmId", &i7tPt, nil, &t140, ks, &eQKsU)
+var sh2Jg = f("queueId", &i5V0Q, nil, &t140, ks, &eh2Jg)
+var s8RrM = f("limitId", &iaYcd, nil, &t140, ks, &e8RrM)
+var sFBbL = f("status", &if6mg, &mf6mg, nil, ke, &eFBbL)
+var sxQgK = s(&ixQgK, nil, nil, kT, &exQgK)
+var sszqL = s(&iszqL, nil, nil, kT, &eszqL)
+var sGs4g = s(&iGs4g, &mGs4g, nil, kT, &eGs4g)
+var sGpwE = f("farmId", &i7tPt, nil, &t140, ks, &eGpwE)
+var sPnl3 = f("queueId", &i5V0Q, nil, &t140, ks, &ePnl3)
+var sbLEi = f("jobId", &i00Ac, nil, &t140, ks, &ebLEi)
+var sKaUe = f("sessionId", &im8VT, nil, &t140, ks, &eKaUe)
+var shDxi = f("clientToken", &iMQq9, nil, &t142, ks, &ehDxi)
+var sqjKM = f("targetLifecycleStatus", &iLQfC, &mLQfC, nil, ke, &eqjKM)
+var sNCvd = s(&iNCvd, nil, nil, kT, &eNCvd)
+var s7hw7 = s(&i7hw7, &m7hw7, nil, kT, &e7hw7)
+var spSDr = f("farmId", &i7tPt, nil, &t140, ks, &epSDr)
+var sQAfj = f("queueId", &i5V0Q, nil, &t140, ks, &eQAfj)
+var s70uC = f("jobId", &i00Ac, nil, &t140, ks, &e70uC)
+var s7U7j = f("stepId", &ipujO, nil, &t140, ks, &e7U7j)
+var sZtFQ = f("clientToken", &iMQq9, nil, &t142, ks, &eZtFQ)
+var sNKbC = f("targetTaskRunStatus", &ipzLx, &mpzLx, nil, ke, &eNKbC)
+var scJul = s(&icJul, nil, nil, kT, &ecJul)
+var su9FV = s(&iu9FV, &mu9FV, nil, kT, &eu9FV)
+var sZfVJ = f("farmId", &i7tPt, nil, &t140, ks, &eZfVJ)
+var sVUFH = f("storageProfileId", &iWJmw, nil, &t140, ks, &eVUFH)
+var s79oZ = f("clientToken", &iMQq9, nil, &t142, ks, &e79oZ)
+var sRW0U = f("displayName", &iSKtp, nil, nil, ks, &eRW0U)
+var scdMu = f("osFamily", &iR4p6, &mR4p6, nil, ke, &ecdMu)
+var sSOzW = f("fileSystemLocationsToAdd", &i62fQ, &m62fQ, nil, kL, &eSOzW)
+var sXc0Q = f("fileSystemLocationsToRemove", &i62fQ, &m62fQ, nil, kL, &eXc0Q)
+var sa4Qo = s(&ia4Qo, nil, nil, kT, &ea4Qo)
+var sEntW = s(&iEntW, &mEntW, nil, kT, &eEntW)
+var sIxWK = f("farmId", &i7tPt, nil, &t140, ks, &eIxWK)
+var sFhkY = f("queueId", &i5V0Q, nil, &t140, ks, &eFhkY)
+var s2S0T = f("jobId", &i00Ac, nil, &t140, ks, &e2S0T)
+var sMaH1 = f("stepId", &ipujO, nil, &t140, ks, &eMaH1)
+var sgOar = f("taskId", &iHgxQ, nil, &t140, ks, &egOar)
+var sdL6I = f("clientToken", &iMQq9, nil, &t142, ks, &edL6I)
+var ss6PC = f("targetRunStatus", &izjtg, &mzjtg, nil, ke, &es6PC)
+var szNmF = s(&izNmF, nil, nil, kT, &ezNmF)
+var sz7Ob = s(&iz7Ob, &mz7Ob, nil, kT, &ez7Ob)
+var s1gUc = f("farmId", &i7tPt, nil, &t140, ks, &e1gUc)
+var s8tMV = f("fleetId", &igFJB, nil, &t140, ks, &e8tMV)
+var sTmYv = f("workerId", &it60x, nil, &t140, ks, &eTmYv)
+var s7fgN = f("status", &iUK3G, &mUK3G, nil, ke, &e7fgN)
+var sqzdn = f("capabilities", &iFpem, &mFpem, nil, kT, &eqzdn)
+var srK7t = f("hostProperties", &ihGJB, &mhGJB, nil, kT, &erK7t)
+var sEvEh = s(&iEvEh, &mEvEh, nil, kT, &eEvEh)
+var spNEc = f("log", &iNHzv, &mNHzv, nil, kT, &epNEc)
+var sDwRG = f("hostConfiguration", &i2ICY, &m2ICY, nil, kT, &eDwRG)
+var suQcA = s(&iuQcA, &muQcA, nil, kT, &euQcA)
+var s8WMb = f("farmId", &i7tPt, nil, &t140, ks, &e8WMb)
+var s3IfE = f("fleetId", &igFJB, nil, &t140, ks, &e3IfE)
+var sh4Fi = f("workerId", &it60x, nil, &t140, ks, &eh4Fi)
+var shWS3 = f("updatedSessionActions", &iZgi9, &mZgi9, nil, kM, &ehWS3)
+var soWHJ = s(&ioWHJ, &moWHJ, nil, kT, &eoWHJ)
+var sxrtO = f("assignedSessions", &iNJCm, &mNJCm, nil, kM, &exrtO)
+var sqLqZ = f("cancelSessionActions", &ipHEJ, &mpHEJ, nil, kM, &eqLqZ)
+var sDmiE = f("desiredWorkerStatus", &iifvv, &mifvv, nil, ke, &eDmiE)
+var sNPqZ = f("updateIntervalSeconds", &iBadm, nil, nil, ki, &eNPqZ)
+
+// Members of recursive shapes would make the variables' initializers refer to
+// each other in a cycle, which Go rejects, so they are completed here.
+func init() {
+	s9Wtp = f("member", &iuWLO, &muWLO, nil, kU, &e9Wtp)
+}
+
+var AssociateMemberToFarm = &sSUVT
+
+var AssociateMemberToFleet = &sXSWj
+
+var AssociateMemberToJob = &s9LX8
+
+var AssociateMemberToQueue = &s949J
+
+var AssumeFleetRoleForRead = &sZsf3
+
+var AssumeFleetRoleForWorker = &spZ6P
+
+var AssumeQueueRoleForRead = &sWmXn
+
+var AssumeQueueRoleForUser = &sNfZF
+
+var AssumeQueueRoleForWorker = &sBbh3
+
+var BatchGetJob = &sd6BU
+
+var BatchGetJobEntity = &sBtaA
+
+var BatchGetSession = &sAAqe
+
+var BatchGetSessionAction = &soiOs
+
+var BatchGetStep = &shpAs
+
+var BatchGetTask = &sZJ7u
+
+var BatchGetWorker = &s5Mlw
+
+var BatchUpdateJob = &svyhj
+
+var BatchUpdateTask = &stnrI
+
+var CopyJobTemplate = &sGYmC
+
+var CreateBudget = &suHAZ
+
+var CreateFarm = &sPWRF
+
+var CreateFleet = &sFrOj
+
+var CreateJob = &sXBot
+
+var CreateLicenseEndpoint = &sol31
+
+var CreateLimit = &su2H3
+
+var CreateMonitor = &sCvRI
+
+var CreateQueue = &spKcK
+
+var CreateQueueEnvironment = &sJeKv
+
+var CreateQueueFleetAssociation = &smZZx
+
+var CreateQueueLimitAssociation = &sDeSc
+
+var CreateStorageProfile = &s1eIV
+
+var CreateWorker = &svoFM
+
+var DeleteBudget = &s4OxO
+
+var DeleteFarm = &sO5q5
+
+var DeleteFleet = &sGvjJ
+
+var DeleteLicenseEndpoint = &seBHJ
+
+var DeleteLimit = &sdMUC
+
+var DeleteMeteredProduct = &sfsKl
+
+var DeleteMonitor = &svb5M
+
+var DeleteQueue = &sYuqA
+
+var DeleteQueueEnvironment = &szwIZ
+
+var DeleteQueueFleetAssociation = &smFxK
+
+var DeleteQueueLimitAssociation = &sQ9Q8
+
+var DeleteStorageProfile = &sp7DI
+
+var DeleteVolume = &swk3N
+
+var DeleteWorker = &sLwMi
+
+var DisassociateMemberFromFarm = &s1BiP
+
+var DisassociateMemberFromFleet = &szG4J
+
+var DisassociateMemberFromJob = &splDL
+
+var DisassociateMemberFromQueue = &spsw7
+
+var GetBudget = &sdLwg
+
+var GetFarm = &svRSP
+
+var GetFleet = &skyYK
+
+var GetJob = &sp1Pl
+
+var GetLicenseEndpoint = &sVK6M
+
+var GetLimit = &sAyhS
+
+var GetMonitor = &sJc7W
+
+var GetMonitorSettings = &sJIjo
+
+var GetQueue = &snoDp
+
+var GetQueueEnvironment = &setiM
+
+var GetQueueFleetAssociation = &sgS3w
+
+var GetQueueLimitAssociation = &suJFI
+
+var GetSession = &sdSlP
+
+var GetSessionAction = &sZbKz
+
+var GetSessionsStatisticsAggregation = &s0KoP
+
+var GetStep = &staGE
+
+var GetStorageProfile = &shUje
+
+var GetStorageProfileForQueue = &sYbCj
+
+var GetTask = &slLPh
+
+var GetVolume = &sSgFA
+
+var GetWorker = &slYYd
+
+var ListAvailableMeteredProducts = &s6UM0
+
+var ListBudgets = &sWmO5
+
+var ListFarmMembers = &sK0mN
+
+var ListFarms = &sFfdD
+
+var ListFleetMembers = &sH0ey
+
+var ListFleets = &sJAa1
+
+var ListJobMembers = &s9w5y
+
+var ListJobParameterDefinitions = &sc7Ux
+
+var ListJobs = &sveWg
+
+var ListLicenseEndpoints = &stOh6
+
+var ListLimits = &ss8fR
+
+var ListMemberships = &s2c38
+
+var ListMeteredProducts = &sygsZ
+
+var ListMonitors = &swHi9
+
+var ListQueueEnvironments = &sqpca
+
+var ListQueueFleetAssociations = &sgdJ8
+
+var ListQueueLimitAssociations = &sOfz4
+
+var ListQueueMembers = &sA9aZ
+
+var ListQueues = &sMqti
+
+var ListSessionActions = &s2BrY
+
+var ListSessions = &sR5oh
+
+var ListSessionsForWorker = &s9pVH
+
+var ListStepConsumers = &skgxw
+
+var ListStepDependencies = &sUhQf
+
+var ListSteps = &stiBp
+
+var ListStorageProfiles = &sp05v
+
+var ListStorageProfilesForQueue = &sD1L2
+
+var ListTagsForResource = &sM9Sf
+
+var ListTasks = &sppHE
+
+var ListVolumes = &s2G9P
+
+var ListWorkers = &sx2B1
+
+var PutMeteredProduct = &shmlF
+
+var SearchJobs = &sURBJ
+
+var SearchSteps = &sZRVh
+
+var SearchTasks = &sn45M
+
+var SearchWorkers = &stYDC
+
+var StartSessionsStatisticsAggregation = &sTUs3
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateBudget = &sRoPE
+
+var UpdateFarm = &sbOOO
+
+var UpdateFleet = &sxUwW
+
+var UpdateJob = &sWpEF
+
+var UpdateLimit = &sMU33
+
+var UpdateMonitor = &suvQM
+
+var UpdateMonitorSettings = &srUTe
+
+var UpdateQueue = &sjsqC
+
+var UpdateQueueEnvironment = &sL3OY
+
+var UpdateQueueFleetAssociation = &sPMsy
+
+var UpdateQueueLimitAssociation = &siMNa
+
+var UpdateSession = &sGZaG
+
+var UpdateStep = &sUsgv
+
+var UpdateStorageProfile = &swqdK
+
+var UpdateTask = &sdxg4
+
+var UpdateWorker = &ssLXv
+
+var UpdateWorkerSchedule = &sTwVs
+
+var _Deadline = &sc5xO
+
+var AcceleratorCapabilities = &sznaD
+var AcceleratorCapabilities_selections = &sZ1xm
+var AcceleratorCapabilities_count = &sRotn
+
+var AcceleratorCountRange = &s44Y0
+var AcceleratorCountRange_min = &sdW3Q
+var AcceleratorCountRange_max = &sJxi3
+
+var AcceleratorName = &s9zwT
+var AcceleratorName_T4 = &skK9I
+var AcceleratorName_A10G = &sg9tX
+var AcceleratorName_L4 = &skBQW
+var AcceleratorName_L40S = &sLo6j
+var AcceleratorName_RTX_PRO_SERVER_6000 = &s6oYa
+var AcceleratorName_RTX_PRO_4500 = &sLq7t
+
+var _AcceleratorRuntime = &s31ZV
+
+var AcceleratorSelection = &s4J0r
+var AcceleratorSelection_name = &s3Wxi
+var AcceleratorSelection_runtime = &sPbpb
+
+var _AcceleratorSelections = &sXL1B
+var _AcceleratorSelections_member = &sVMDZ
+
+var AcceleratorTotalMemoryMiBRange = &shL8c
+var AcceleratorTotalMemoryMiBRange_min = &sKoNo
+var AcceleratorTotalMemoryMiBRange_max = &sdpAs
+
+var AcceleratorType = &s88LD
+var AcceleratorType_GPU = &sWuMu
+
+var _AcceleratorTypes = &skJQx
+var _AcceleratorTypes_member = &s9FLQ
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+var AccessDeniedException_context = &sjR2x
+
+var _AccessKeyId = &sQHAT
+
+var AcquiredLimit = &s9bhq
+var AcquiredLimit_limitId = &s5o9m
+var AcquiredLimit_count = &sQENq
+
+var _AcquiredLimits = &s8fg3
+var _AcquiredLimits_member = &sz36d
+
+var _AdditionalFleetRegions = &sdKZY
+var _AdditionalFleetRegions_member = &sjPEv
+
+var _AggregationId = &siw9R
+
+var _AllowedStorageProfileIds = &svGd1
+var _AllowedStorageProfileIds_member = &sZsO3
+
+var _AmountCapabilityName = &sKm1p
+
+var _AmountRequirementName = &sbp33
+
+var AssignedEnvironmentEnterSessionActionDefinition = &s9VtI
+var AssignedEnvironmentEnterSessionActionDefinition_environmentId = &saSAZ
+
+var AssignedEnvironmentExitSessionActionDefinition = &sH0MA
+var AssignedEnvironmentExitSessionActionDefinition_environmentId = &sSOgh
+
+var AssignedSession = &sdgRq
+var AssignedSession_queueId = &sVCwN
+var AssignedSession_jobId = &sV9rh
+var AssignedSession_sessionActions = &s8QDU
+var AssignedSession_logConfiguration = &sJpgr
+var AssignedSession_metadata = &sBrvp
+
+var AssignedSessionAction = &stF7B
+var AssignedSessionAction_sessionActionId = &smEM3
+var AssignedSessionAction_definition = &sMSwG
+
+var AssignedSessionActionDefinition = &sfeUv
+var AssignedSessionActionDefinition_envEnter = &skBm9
+var AssignedSessionActionDefinition_envExit = &sDHFH
+var AssignedSessionActionDefinition_taskRun = &sLsN5
+var AssignedSessionActionDefinition_syncInputJobAttachments = &smWs3
+
+var _AssignedSessionActions = &s5bjO
+var _AssignedSessionActions_member = &sZqMZ
+
+var _AssignedSessions = &sNJCm
+var _AssignedSessions_key = &ssEXX
+var _AssignedSessions_value = &sW8j2
+
+var AssignedSyncInputJobAttachmentsSessionActionDefinition = &sNomr
+var AssignedSyncInputJobAttachmentsSessionActionDefinition_stepId = &sAN2u
+
+var AssignedTaskRunSessionActionDefinition = &srZCP
+var AssignedTaskRunSessionActionDefinition_taskId = &soNYY
+var AssignedTaskRunSessionActionDefinition_stepId = &sVCh1
+var AssignedTaskRunSessionActionDefinition_parameters = &sT6T9
+
+var Attachments = &s8sfu
+var Attachments_manifests = &s8OnD
+var Attachments_fileSystem = &sTMJ0
+
+var _AttributeCapabilityName = &sMI81
+
+var _AttributeCapabilityValue = &sC8av
+
+var _AttributeCapabilityValuesList = &s5bNQ
+var _AttributeCapabilityValuesList_member = &s6hbR
+
+var AutoScalingMode = &sHo6E
+var AutoScalingMode_NO_SCALING = &s5y4w
+var AutoScalingMode_EVENT_BASED_AUTO_SCALING = &smAVm
+
+var AutoScalingStatus = &sVJ9F
+var AutoScalingStatus_GROWING = &sJAkA
+var AutoScalingStatus_STEADY = &sY9GP
+var AutoScalingStatus_SHRINKING = &sKphX
+
+var AwsCredentials = &sxzzn
+var AwsCredentials_accessKeyId = &sFo5q
+var AwsCredentials_secretAccessKey = &sBawt
+var AwsCredentials_sessionToken = &s1r5W
+var AwsCredentials_expiration = &sstDp
+
+var _AwsRegion = &sWIKK
+
+var _BatchGetJobEntityErrors = &sXyPp
+var _BatchGetJobEntityErrors_member = &sJYGm
+
+var _BatchGetJobEntityList = &sk92T
+var _BatchGetJobEntityList_member = &s6AnK
+
+var BatchGetJobError = &swfxv
+var BatchGetJobError_farmId = &sogws
+var BatchGetJobError_queueId = &s9BlA
+var BatchGetJobError_jobId = &sFQ6T
+var BatchGetJobError_code = &smJoy
+var BatchGetJobError_message = &sppRe
+
+var BatchGetJobErrorCode = &sfKgX
+var BatchGetJobErrorCode_InternalServerErrorException = &s5k35
+var BatchGetJobErrorCode_ResourceNotFoundException = &sNxO7
+var BatchGetJobErrorCode_ValidationException = &syxCx
+var BatchGetJobErrorCode_AccessDeniedException = &sEFFd
+var BatchGetJobErrorCode_ThrottlingException = &sz0HZ
+
+var _BatchGetJobErrors = &sSl0B
+var _BatchGetJobErrors_member = &sS2iD
+
+var BatchGetJobIdentifier = &sAa6j
+var BatchGetJobIdentifier_farmId = &sA90s
+var BatchGetJobIdentifier_queueId = &sJZfu
+var BatchGetJobIdentifier_jobId = &serje
+
+var _BatchGetJobIdentifiers = &suIkD
+var _BatchGetJobIdentifiers_member = &sdbXR
+
+var BatchGetJobItem = &sJfBx
+var BatchGetJobItem_farmId = &sc1Cd
+var BatchGetJobItem_queueId = &s2r6q
+var BatchGetJobItem_jobId = &sbblX
+var BatchGetJobItem_name = &srfNU
+var BatchGetJobItem_lifecycleStatus = &sfAIc
+var BatchGetJobItem_lifecycleStatusMessage = &s57Ia
+var BatchGetJobItem_priority = &sBCzS
+var BatchGetJobItem_createdAt = &sVuIp
+var BatchGetJobItem_createdBy = &slYeP
+var BatchGetJobItem_updatedAt = &svqUc
+var BatchGetJobItem_updatedBy = &s6U9S
+var BatchGetJobItem_startedAt = &sJq31
+var BatchGetJobItem_endedAt = &szIn4
+var BatchGetJobItem_taskRunStatus = &s1qSd
+var BatchGetJobItem_targetTaskRunStatus = &siHIH
+var BatchGetJobItem_taskRunStatusCounts = &sgvef
+var BatchGetJobItem_taskFailureRetryCount = &sF5Nu
+var BatchGetJobItem_storageProfileId = &sfrIu
+var BatchGetJobItem_maxFailedTasksCount = &sFe20
+var BatchGetJobItem_maxRetriesPerTask = &s8a3a
+var BatchGetJobItem_parameters = &sLppr
+var BatchGetJobItem_attachments = &s8F3Z
+var BatchGetJobItem_description = &svOim
+var BatchGetJobItem_maxWorkerCount = &sskzl
+var BatchGetJobItem_sourceJobId = &sWEJO
+
+var _BatchGetJobItems = &sEuqr
+var _BatchGetJobItems_member = &sYdbM
+
+var BatchGetSessionActionError = &sq9zy
+var BatchGetSessionActionError_farmId = &sKXvk
+var BatchGetSessionActionError_queueId = &sgCSA
+var BatchGetSessionActionError_jobId = &sM3Y9
+var BatchGetSessionActionError_sessionActionId = &s7nlo
+var BatchGetSessionActionError_code = &s8r2V
+var BatchGetSessionActionError_message = &svJmO
+
+var BatchGetSessionActionErrorCode = &sgOcq
+var BatchGetSessionActionErrorCode_InternalServerErrorException = &sUmVK
+var BatchGetSessionActionErrorCode_ResourceNotFoundException = &slNCi
+var BatchGetSessionActionErrorCode_ValidationException = &sbJRE
+
+var _BatchGetSessionActionErrors = &scDR3
+var _BatchGetSessionActionErrors_member = &sRtv2
+
+var BatchGetSessionActionIdentifier = &sd17n
+var BatchGetSessionActionIdentifier_farmId = &sNZ97
+var BatchGetSessionActionIdentifier_queueId = &sQbZ2
+var BatchGetSessionActionIdentifier_jobId = &sbuQQ
+var BatchGetSessionActionIdentifier_sessionActionId = &shlGp
+
+var _BatchGetSessionActionIdentifiers = &sJoM4
+var _BatchGetSessionActionIdentifiers_member = &sp3eL
+
+var BatchGetSessionActionItem = &sMvbV
+var BatchGetSessionActionItem_farmId = &sSBt9
+var BatchGetSessionActionItem_queueId = &s47W5
+var BatchGetSessionActionItem_jobId = &siIEZ
+var BatchGetSessionActionItem_sessionActionId = &sbSyG
+var BatchGetSessionActionItem_status = &smI4j
+var BatchGetSessionActionItem_startedAt = &szh2L
+var BatchGetSessionActionItem_endedAt = &syibG
+var BatchGetSessionActionItem_workerUpdatedAt = &suTPJ
+var BatchGetSessionActionItem_progressPercent = &sOPlQ
+var BatchGetSessionActionItem_manifests = &soo3a
+var BatchGetSessionActionItem_sessionId = &s7fZA
+var BatchGetSessionActionItem_processExitCode = &sQcNl
+var BatchGetSessionActionItem_progressMessage = &sZ9Qy
+var BatchGetSessionActionItem_acquiredLimits = &spAUq
+var BatchGetSessionActionItem_definition = &sTema
+
+var _BatchGetSessionActionItems = &sQj8x
+var _BatchGetSessionActionItems_member = &sECyQ
+
+var BatchGetSessionError = &s447X
+var BatchGetSessionError_farmId = &srAct
+var BatchGetSessionError_queueId = &sAUwk
+var BatchGetSessionError_jobId = &s9IgA
+var BatchGetSessionError_sessionId = &symU5
+var BatchGetSessionError_code = &sdwJx
+var BatchGetSessionError_message = &s21OT
+
+var BatchGetSessionErrorCode = &snxIY
+var BatchGetSessionErrorCode_InternalServerErrorException = &suidl
+var BatchGetSessionErrorCode_ResourceNotFoundException = &sa30F
+var BatchGetSessionErrorCode_ValidationException = &sLguW
+
+var _BatchGetSessionErrors = &sp16o
+var _BatchGetSessionErrors_member = &s1sG2
+
+var BatchGetSessionIdentifier = &shibK
+var BatchGetSessionIdentifier_farmId = &syIDh
+var BatchGetSessionIdentifier_queueId = &sFMkp
+var BatchGetSessionIdentifier_jobId = &sKptH
+var BatchGetSessionIdentifier_sessionId = &sC4jr
+
+var _BatchGetSessionIdentifiers = &suU8x
+var _BatchGetSessionIdentifiers_member = &shhu6
+
+var BatchGetSessionItem = &smmOy
+var BatchGetSessionItem_farmId = &sDFDR
+var BatchGetSessionItem_queueId = &sUIAk
+var BatchGetSessionItem_jobId = &s5Vks
+var BatchGetSessionItem_sessionId = &s9Abe
+var BatchGetSessionItem_fleetId = &suDUb
+var BatchGetSessionItem_workerId = &spCR9
+var BatchGetSessionItem_startedAt = &sZdkl
+var BatchGetSessionItem_lifecycleStatus = &sp7AD
+var BatchGetSessionItem_endedAt = &s4YDm
+var BatchGetSessionItem_targetLifecycleStatus = &sL13N
+var BatchGetSessionItem_updatedAt = &svDJP
+var BatchGetSessionItem_updatedBy = &s2UQW
+var BatchGetSessionItem_log = &sgtyP
+var BatchGetSessionItem_hostProperties = &s2hC1
+var BatchGetSessionItem_workerLog = &sPJrL
+
+var _BatchGetSessionItems = &syWZA
+var _BatchGetSessionItems_member = &souJl
+
+var BatchGetStepError = &sfeA0
+var BatchGetStepError_farmId = &stBGh
+var BatchGetStepError_queueId = &srnwq
+var BatchGetStepError_jobId = &sPLmb
+var BatchGetStepError_stepId = &sjEQE
+var BatchGetStepError_code = &s8HwX
+var BatchGetStepError_message = &s9AoS
+
+var BatchGetStepErrorCode = &secF8
+var BatchGetStepErrorCode_InternalServerErrorException = &sOqVu
+var BatchGetStepErrorCode_ResourceNotFoundException = &saldf
+var BatchGetStepErrorCode_ValidationException = &saHsZ
+var BatchGetStepErrorCode_AccessDeniedException = &slH8U
+var BatchGetStepErrorCode_ThrottlingException = &sGejO
+
+var _BatchGetStepErrors = &sLf8P
+var _BatchGetStepErrors_member = &sKKoO
+
+var BatchGetStepIdentifier = &srovx
+var BatchGetStepIdentifier_farmId = &sod6Y
+var BatchGetStepIdentifier_queueId = &sr2tM
+var BatchGetStepIdentifier_jobId = &sdanZ
+var BatchGetStepIdentifier_stepId = &sYznT
+
+var _BatchGetStepIdentifiers = &sFSsP
+var _BatchGetStepIdentifiers_member = &stW5l
+
+var BatchGetStepItem = &sBjpt
+var BatchGetStepItem_farmId = &sqggK
+var BatchGetStepItem_queueId = &sfEFY
+var BatchGetStepItem_jobId = &sumGA
+var BatchGetStepItem_stepId = &sS4QE
+var BatchGetStepItem_name = &sXnxy
+var BatchGetStepItem_lifecycleStatus = &sOITZ
+var BatchGetStepItem_lifecycleStatusMessage = &sKZgl
+var BatchGetStepItem_taskRunStatus = &sEtvj
+var BatchGetStepItem_taskRunStatusCounts = &s4Gx0
+var BatchGetStepItem_taskFailureRetryCount = &sq1z3
+var BatchGetStepItem_targetTaskRunStatus = &ssEJ5
+var BatchGetStepItem_createdAt = &s021K
+var BatchGetStepItem_createdBy = &s3FFe
+var BatchGetStepItem_updatedAt = &sOeXW
+var BatchGetStepItem_updatedBy = &s49Gs
+var BatchGetStepItem_startedAt = &sitS2
+var BatchGetStepItem_endedAt = &sE1wG
+var BatchGetStepItem_dependencyCounts = &sukmY
+var BatchGetStepItem_requiredCapabilities = &sssPS
+var BatchGetStepItem_parameterSpace = &sRgNI
+var BatchGetStepItem_description = &s7xZs
+
+var _BatchGetStepItems = &sPHTT
+var _BatchGetStepItems_member = &sWlJ6
+
+var BatchGetTaskError = &s1O8T
+var BatchGetTaskError_farmId = &sGfQu
+var BatchGetTaskError_queueId = &s9O8S
+var BatchGetTaskError_jobId = &sIEyG
+var BatchGetTaskError_stepId = &sXdxw
+var BatchGetTaskError_taskId = &s4UUT
+var BatchGetTaskError_code = &ss5ul
+var BatchGetTaskError_message = &sYC52
+
+var BatchGetTaskErrorCode = &sd6LE
+var BatchGetTaskErrorCode_InternalServerErrorException = &sewYJ
+var BatchGetTaskErrorCode_ResourceNotFoundException = &sky5E
+var BatchGetTaskErrorCode_ValidationException = &setOo
+var BatchGetTaskErrorCode_AccessDeniedException = &smKyN
+var BatchGetTaskErrorCode_ThrottlingException = &s5gDX
+
+var _BatchGetTaskErrors = &s0oEU
+var _BatchGetTaskErrors_member = &sAPfu
+
+var BatchGetTaskIdentifier = &szDgs
+var BatchGetTaskIdentifier_farmId = &stH7l
+var BatchGetTaskIdentifier_queueId = &sOJOk
+var BatchGetTaskIdentifier_jobId = &sZmSN
+var BatchGetTaskIdentifier_stepId = &sdabi
+var BatchGetTaskIdentifier_taskId = &sI0Jm
+
+var _BatchGetTaskIdentifiers = &sn2PN
+var _BatchGetTaskIdentifiers_member = &s6Hl7
+
+var BatchGetTaskItem = &sySf7
+var BatchGetTaskItem_farmId = &sui2i
+var BatchGetTaskItem_queueId = &s03Y2
+var BatchGetTaskItem_jobId = &smSzm
+var BatchGetTaskItem_stepId = &ssmeC
+var BatchGetTaskItem_taskId = &sfJ95
+var BatchGetTaskItem_createdAt = &sUviH
+var BatchGetTaskItem_createdBy = &s9RId
+var BatchGetTaskItem_runStatus = &sLwUL
+var BatchGetTaskItem_targetRunStatus = &sUf40
+var BatchGetTaskItem_failureRetryCount = &smr7G
+var BatchGetTaskItem_startedAt = &snBB6
+var BatchGetTaskItem_endedAt = &svXFR
+var BatchGetTaskItem_updatedAt = &sMRWZ
+var BatchGetTaskItem_updatedBy = &sGBGP
+var BatchGetTaskItem_latestSessionActionId = &sxagY
+var BatchGetTaskItem_parameters = &su9o2
+
+var _BatchGetTaskItems = &sXv9b
+var _BatchGetTaskItems_member = &sTCup
+
+var BatchGetWorkerError = &sZ5fP
+var BatchGetWorkerError_farmId = &s3QcT
+var BatchGetWorkerError_fleetId = &s4l3a
+var BatchGetWorkerError_workerId = &suCLG
+var BatchGetWorkerError_code = &sslWq
+var BatchGetWorkerError_message = &sKB8v
+
+var BatchGetWorkerErrorCode = &s4Tac
+var BatchGetWorkerErrorCode_InternalServerErrorException = &sGLZA
+var BatchGetWorkerErrorCode_ResourceNotFoundException = &s19cU
+var BatchGetWorkerErrorCode_ValidationException = &sy3ex
+
+var _BatchGetWorkerErrors = &skkbb
+var _BatchGetWorkerErrors_member = &sJSWV
+
+var BatchGetWorkerIdentifier = &sJn7b
+var BatchGetWorkerIdentifier_farmId = &sYd37
+var BatchGetWorkerIdentifier_fleetId = &sBrud
+var BatchGetWorkerIdentifier_workerId = &svJcX
+
+var _BatchGetWorkerIdentifiers = &sEcMZ
+var _BatchGetWorkerIdentifiers_member = &sMRvu
+
+var BatchGetWorkerItem = &sj0D2
+var BatchGetWorkerItem_farmId = &sJZJZ
+var BatchGetWorkerItem_fleetId = &ssIjh
+var BatchGetWorkerItem_workerId = &s5LXe
+var BatchGetWorkerItem_hostProperties = &sbcpV
+var BatchGetWorkerItem_status = &s1iGk
+var BatchGetWorkerItem_log = &saIyL
+var BatchGetWorkerItem_createdAt = &sUZMp
+var BatchGetWorkerItem_createdBy = &sBu7N
+var BatchGetWorkerItem_updatedAt = &sEAqP
+var BatchGetWorkerItem_updatedBy = &sGF8O
+
+var _BatchGetWorkerItems = &s7NBT
+var _BatchGetWorkerItems_member = &sceNZ
+
+var BatchUpdateJobError = &scftf
+var BatchUpdateJobError_farmId = &s7njc
+var BatchUpdateJobError_queueId = &sCANz
+var BatchUpdateJobError_jobId = &shQYJ
+var BatchUpdateJobError_code = &sLUp0
+var BatchUpdateJobError_message = &swXkT
+
+var BatchUpdateJobErrorCode = &s42lk
+var BatchUpdateJobErrorCode_ConflictException = &s86nA
+var BatchUpdateJobErrorCode_InternalServerErrorException = &sB6vR
+var BatchUpdateJobErrorCode_ResourceNotFoundException = &su6So
+var BatchUpdateJobErrorCode_ValidationException = &s80yA
+var BatchUpdateJobErrorCode_AccessDeniedException = &sgGnf
+var BatchUpdateJobErrorCode_ThrottlingException = &syKfO
+
+var _BatchUpdateJobErrors = &scTjc
+var _BatchUpdateJobErrors_member = &sX5bM
+
+var BatchUpdateJobItem = &sKvSH
+var BatchUpdateJobItem_farmId = &s1GrB
+var BatchUpdateJobItem_queueId = &sJ5nr
+var BatchUpdateJobItem_jobId = &snyEY
+var BatchUpdateJobItem_targetTaskRunStatus = &sdE4E
+var BatchUpdateJobItem_priority = &sBJp3
+var BatchUpdateJobItem_maxFailedTasksCount = &s13Lv
+var BatchUpdateJobItem_maxRetriesPerTask = &spywO
+var BatchUpdateJobItem_lifecycleStatus = &sCWPT
+var BatchUpdateJobItem_maxWorkerCount = &sM8Mu
+var BatchUpdateJobItem_name = &sEAwn
+var BatchUpdateJobItem_description = &sxsYD
+
+var _BatchUpdateJobItems = &sywsm
+var _BatchUpdateJobItems_member = &sj6eX
+
+var BatchUpdateTaskError = &sznvP
+var BatchUpdateTaskError_farmId = &sjfoq
+var BatchUpdateTaskError_queueId = &sd6DR
+var BatchUpdateTaskError_jobId = &sMVU1
+var BatchUpdateTaskError_stepId = &s5rwV
+var BatchUpdateTaskError_taskId = &saMZF
+var BatchUpdateTaskError_code = &sZ8s2
+var BatchUpdateTaskError_message = &sQl8x
+
+var BatchUpdateTaskErrorCode = &syGz8
+var BatchUpdateTaskErrorCode_ConflictException = &s0kyj
+var BatchUpdateTaskErrorCode_InternalServerErrorException = &shaJd
+var BatchUpdateTaskErrorCode_ResourceNotFoundException = &sT6T3
+var BatchUpdateTaskErrorCode_ValidationException = &spIFT
+var BatchUpdateTaskErrorCode_AccessDeniedException = &sQP4a
+var BatchUpdateTaskErrorCode_ThrottlingException = &sdSZf
+
+var _BatchUpdateTaskErrors = &sViSy
+var _BatchUpdateTaskErrors_member = &sWvKS
+
+var BatchUpdateTaskItem = &sbcEj
+var BatchUpdateTaskItem_farmId = &s25Xv
+var BatchUpdateTaskItem_queueId = &sMk46
+var BatchUpdateTaskItem_jobId = &sDRme
+var BatchUpdateTaskItem_stepId = &srelH
+var BatchUpdateTaskItem_taskId = &sZub9
+var BatchUpdateTaskItem_targetRunStatus = &sSPRJ
+
+var _BatchUpdateTaskItems = &sbi5f
+var _BatchUpdateTaskItems_member = &sBhFP
+
+var _BooleanString = &swvdT
+
+var _BooleanStringList = &sXDrg
+var _BooleanStringList_member = &s0XdM
+
+var _BoundedString = &sFXf9
+
+var _BudgetActionsToAdd = &sw4ch
+var _BudgetActionsToAdd_member = &sgJ1Q
+
+var _BudgetActionsToRemove = &slWiW
+var _BudgetActionsToRemove_member = &sT2vk
+
+var BudgetActionToAdd = &sDIx7
+var BudgetActionToAdd_type = &sc6QV
+var BudgetActionToAdd_thresholdPercentage = &ssVRR
+var BudgetActionToAdd_description = &sA1Q2
+
+var BudgetActionToRemove = &sWd3B
+var BudgetActionToRemove_type = &stuTn
+var BudgetActionToRemove_thresholdPercentage = &sBYlv
+
+var BudgetActionType = &slYfK
+var BudgetActionType_STOP_SCHEDULING_AND_COMPLETE_TASKS = &sRpV1
+var BudgetActionType_STOP_SCHEDULING_AND_CANCEL_TASKS = &sTQV4
+
+var _BudgetId = &sgTWq
+
+var BudgetSchedule = &srMiy
+var BudgetSchedule_fixed = &snn6b
+
+var BudgetStatus = &sF7Fg
+var BudgetStatus_ACTIVE = &s3J1n
+var BudgetStatus_INACTIVE = &saz7Q
+
+var _BudgetSummaries = &sNNk0
+var _BudgetSummaries_member = &s1qMz
+
+var BudgetSummary = &sHLxl
+var BudgetSummary_budgetId = &smyok
+var BudgetSummary_usageTrackingResource = &sf36O
+var BudgetSummary_status = &s3c4k
+var BudgetSummary_displayName = &sXWat
+var BudgetSummary_approximateDollarLimit = &s0MYj
+var BudgetSummary_usages = &stRKL
+var BudgetSummary_createdBy = &sLJVo
+var BudgetSummary_createdAt = &smZ04
+var BudgetSummary_updatedBy = &sMUrH
+var BudgetSummary_updatedAt = &sMjcI
+var BudgetSummary_description = &sMd5z
+
+var _CancelSessionActions = &spHEJ
+var _CancelSessionActions_key = &sNQZb
+var _CancelSessionActions_value = &sndhb
+
+var _ClientToken = &sMQq9
+
+var _CombinationExpression = &sGeOE
+
+var ComparisonOperator = &sbUk0
+var ComparisonOperator_EQUAL = &sAOPE
+var ComparisonOperator_NOT_EQUAL = &sTenT
+var ComparisonOperator_GREATER_THAN_EQUAL_TO = &sfIb4
+var ComparisonOperator_GREATER_THAN = &sWMIJ
+var ComparisonOperator_LESS_THAN_EQUAL_TO = &sSejP
+var ComparisonOperator_LESS_THAN = &swygN
+var ComparisonOperator_ANY_EQUALS = &sSHRt
+var ComparisonOperator_ALL_NOT_EQUALS = &sFt8R
+
+var CompletedStatus = &sQAKF
+var CompletedStatus_SUCCEEDED = &s6Quj
+var CompletedStatus_FAILED = &s7YbT
+var CompletedStatus_INTERRUPTED = &sQeVD
+var CompletedStatus_CANCELED = &sIwyR
+var CompletedStatus_NEVER_ATTEMPTED = &sVYgr
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_reason = &sjEja
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+var ConflictException_context = &sUT6L
+
+var ConflictExceptionReason = &se7bz
+var ConflictExceptionReason_CONFLICT_EXCEPTION = &sbHHL
+var ConflictExceptionReason_CONCURRENT_MODIFICATION = &sJV2X
+var ConflictExceptionReason_RESOURCE_ALREADY_EXISTS = &sCgni
+var ConflictExceptionReason_RESOURCE_IN_USE = &sZYm3
+var ConflictExceptionReason_STATUS_CONFLICT = &sUWWB
+
+var _ConsumedUsageLimit = &sYN9g
+
+var ConsumedUsages = &sKMiw
+var ConsumedUsages_approximateDollarUsage = &sUr9Y
+
+var _CostScaleFactor = &ssOJ9
+
+var CpuArchitectureType = &s8Jee
+var CpuArchitectureType_X86_64 = &s1bTI
+var CpuArchitectureType_ARM64 = &s49ZC
+
+var _CreatedAt = &s03K6
+
+var _CreatedBy = &swEVg
+
+var CreateJobTargetTaskRunStatus = &sXn0g
+var CreateJobTargetTaskRunStatus_READY = &sH7Ry
+var CreateJobTargetTaskRunStatus_SUSPENDED = &s04nA
+
+var CustomerManagedAutoScalingConfiguration = &sKWe5
+var CustomerManagedAutoScalingConfiguration_standbyWorkerCount = &scAsf
+var CustomerManagedAutoScalingConfiguration_workerIdleDurationSeconds = &swxO7
+var CustomerManagedAutoScalingConfiguration_scaleOutWorkersPerMinute = &sAVtN
+
+var CustomerManagedFleetConfiguration = &sEggn
+var CustomerManagedFleetConfiguration_mode = &sesJK
+var CustomerManagedFleetConfiguration_autoScalingConfiguration = &s1wKG
+var CustomerManagedFleetConfiguration_workerCapabilities = &s3vow
+var CustomerManagedFleetConfiguration_storageProfileId = &sIgyp
+var CustomerManagedFleetConfiguration_tagPropagationMode = &srcTq
+
+var CustomerManagedFleetOperatingSystemFamily = &sYa5k
+var CustomerManagedFleetOperatingSystemFamily_WINDOWS = &sxhPa
+var CustomerManagedFleetOperatingSystemFamily_LINUX = &sqsWB
+var CustomerManagedFleetOperatingSystemFamily_MACOS = &s1exF
+
+var CustomerManagedWorkerCapabilities = &sHFBn
+var CustomerManagedWorkerCapabilities_vCpuCount = &sVhnn
+var CustomerManagedWorkerCapabilities_memoryMiB = &svTWP
+var CustomerManagedWorkerCapabilities_acceleratorTypes = &sbqAL
+var CustomerManagedWorkerCapabilities_acceleratorCount = &sPbsS
+var CustomerManagedWorkerCapabilities_acceleratorTotalMemoryMiB = &sw50r
+var CustomerManagedWorkerCapabilities_osFamily = &sz4sk
+var CustomerManagedWorkerCapabilities_cpuArchitectureType = &smYyK
+var CustomerManagedWorkerCapabilities_customAmounts = &swtgS
+var CustomerManagedWorkerCapabilities_customAttributes = &s6wOL
+
+var _CustomFleetAmountCapabilities = &sF2qt
+var _CustomFleetAmountCapabilities_member = &siRHj
+
+var _CustomFleetAttributeCapabilities = &sAQhb
+var _CustomFleetAttributeCapabilities_member = &ss9Oy
+
+var DateTimeFilterExpression = &seHv2
+var DateTimeFilterExpression_name = &s6iJD
+var DateTimeFilterExpression_operator = &sNAt1
+var DateTimeFilterExpression_dateTime = &slOA1
+
+var DeadlinePrincipalType = &sUlHL
+var DeadlinePrincipalType_USER = &sSyhD
+var DeadlinePrincipalType_GROUP = &spUSj
+
+var DefaultQueueBudgetAction = &s9Cbf
+var DefaultQueueBudgetAction_NONE = &sMl24
+var DefaultQueueBudgetAction_STOP_SCHEDULING_AND_COMPLETE_TASKS = &sAO8h
+var DefaultQueueBudgetAction_STOP_SCHEDULING_AND_CANCEL_TASKS = &sCuJc
+
+var _DefaultTaskCount = &sKGeb
+
+var _DependenciesList = &slml7
+var _DependenciesList_member = &sneER
+
+var DependencyConsumerResolutionStatus = &scuj2
+var DependencyConsumerResolutionStatus_RESOLVED = &sqj2X
+var DependencyConsumerResolutionStatus_UNRESOLVED = &sy1YL
+
+var DependencyCounts = &snZTg
+var DependencyCounts_dependenciesResolved = &sl5Io
+var DependencyCounts_dependenciesUnresolved = &sSunL
+var DependencyCounts_consumersResolved = &sXW1Z
+var DependencyCounts_consumersUnresolved = &sH8LN
+
+var _Description = &saKgY
+
+var DesiredWorkerStatus = &sifvv
+var DesiredWorkerStatus_STOPPED = &s5jKL
+
+var _DnsName = &sIaCg
+
+var _Document = &soAB3
+
+var _Double = &sy7ad
+
+var _EbsIops = &sl3qQ
+
+var _EbsThroughputMiB = &sPCEm
+
+var EbsVolumeType = &s6GoA
+var EbsVolumeType_GP3 = &s4Gah
+
+var Ec2EbsVolume = &sKYTc
+var Ec2EbsVolume_sizeGiB = &siJvd
+var Ec2EbsVolume_iops = &sGTFU
+var Ec2EbsVolume_throughputMiB = &soRTt
+
+var Ec2MarketType = &st49e
+var Ec2MarketType_ON_DEMAND = &ssYfV
+var Ec2MarketType_SPOT = &sBdEj
+var Ec2MarketType_WAIT_AND_SAVE = &sCQpb
+
+var _EndedAt = &sNG2B
+
+var _EndsAt = &sTt9e
+
+var EnvironmentDetailsEntity = &sGueP
+var EnvironmentDetailsEntity_jobId = &skFaS
+var EnvironmentDetailsEntity_environmentId = &sqZ1p
+var EnvironmentDetailsEntity_schemaVersion = &sPYgZ
+var EnvironmentDetailsEntity_template = &s5Mb9
+var EnvironmentDetailsEntity_extensions = &s9VKd
+var EnvironmentDetailsEntity_resolvedSymbolTable = &sAkfj
+
+var EnvironmentDetailsError = &s4YAV
+var EnvironmentDetailsError_jobId = &s110g
+var EnvironmentDetailsError_environmentId = &sDr97
+var EnvironmentDetailsError_code = &sB3wk
+var EnvironmentDetailsError_message = &swYEH
+
+var EnvironmentDetailsIdentifiers = &s6Hrb
+var EnvironmentDetailsIdentifiers_jobId = &sIj55
+var EnvironmentDetailsIdentifiers_environmentId = &sb353
+
+var EnvironmentEnterSessionActionDefinition = &sLDHt
+var EnvironmentEnterSessionActionDefinition_environmentId = &sEHqI
+
+var EnvironmentEnterSessionActionDefinitionSummary = &sPRzC
+var EnvironmentEnterSessionActionDefinitionSummary_environmentId = &sdmD9
+
+var EnvironmentExitSessionActionDefinition = &saRiE
+var EnvironmentExitSessionActionDefinition_environmentId = &spH8R
+
+var EnvironmentExitSessionActionDefinitionSummary = &sgIEE
+var EnvironmentExitSessionActionDefinitionSummary_environmentId = &slkDn
+
+var _EnvironmentId = &sRgdw
+
+var _EnvironmentName = &sGJ2L
+
+var _EnvironmentTemplate = &sQvWc
+
+var EnvironmentTemplateType = &s2EzK
+var EnvironmentTemplateType_JSON = &skQR8
+var EnvironmentTemplateType_YAML = &sL7dT
+
+var _ExceptionContext = &s7PY4
+var _ExceptionContext_key = &sl1tr
+var _ExceptionContext_value = &sRFO0
+
+var _FarmId = &s7tPt
+
+var FarmMember = &sHseS
+var FarmMember_farmId = &sOLtt
+var FarmMember_principalId = &soVPZ
+var FarmMember_principalType = &soSph
+var FarmMember_identityStoreId = &sY7Eb
+var FarmMember_membershipLevel = &szUo6
+
+var _FarmMembers = &sGD5D
+var _FarmMembers_member = &s8PDE
+
+var _FarmSummaries = &syXQy
+var _FarmSummaries_member = &s49mn
+
+var FarmSummary = &s33B0
+var FarmSummary_farmId = &sGuYJ
+var FarmSummary_displayName = &smWIG
+var FarmSummary_kmsKeyArn = &ss4Ej
+var FarmSummary_createdAt = &s3ZwX
+var FarmSummary_createdBy = &sYotZ
+var FarmSummary_updatedAt = &srpQy
+var FarmSummary_updatedBy = &sD5la
+
+var FieldSortExpression = &spFTJ
+var FieldSortExpression_sortOrder = &sNyzN
+var FieldSortExpression_name = &s62Zo
+
+var FileSystemLocation = &sOhOB
+var FileSystemLocation_name = &spVBY
+var FileSystemLocation_path = &sWc5n
+var FileSystemLocation_type = &sTrsJ
+
+var _FileSystemLocationName = &s1WmU
+
+var _FileSystemLocationsList = &s62fQ
+var _FileSystemLocationsList_member = &smMyi
+
+var FileSystemLocationType = &s08Ip
+var FileSystemLocationType_SHARED = &ss4dV
+var FileSystemLocationType_LOCAL = &sM0j6
+
+var FixedBudgetSchedule = &sdw0u
+var FixedBudgetSchedule_startTime = &sTZEa
+var FixedBudgetSchedule_endTime = &sfKXw
+
+var _FleetAmountCapabilities = &snyYS
+var _FleetAmountCapabilities_member = &sAgRe
+
+var FleetAmountCapability = &sTN3g
+var FleetAmountCapability_name = &sWmzV
+var FleetAmountCapability_min = &s74cd
+var FleetAmountCapability_max = &s5gPe
+
+var _FleetAttributeCapabilities = &sofW6
+var _FleetAttributeCapabilities_member = &sBPWI
+
+var FleetAttributeCapability = &srM1Z
+var FleetAttributeCapability_name = &sMZZK
+var FleetAttributeCapability_values = &se0Uc
+
+var FleetCapabilities = &sAvWC
+var FleetCapabilities_amounts = &sl1Ti
+var FleetCapabilities_attributes = &sWBHP
+
+var FleetConfiguration = &s57QR
+var FleetConfiguration_customerManaged = &sTjcq
+var FleetConfiguration_serviceManagedEc2 = &sMKhO
+
+var _FleetId = &sgFJB
+
+var _FleetIds = &sMf0v
+var _FleetIds_member = &sMFKD
+
+var FleetMember = &sbr3G
+var FleetMember_farmId = &sX3te
+var FleetMember_fleetId = &s4d21
+var FleetMember_principalId = &sUTsy
+var FleetMember_principalType = &sDEso
+var FleetMember_identityStoreId = &sgZzD
+var FleetMember_membershipLevel = &skReU
+
+var _FleetMembers = &sZyEP
+var _FleetMembers_member = &sRzyL
+
+var FleetSoftwareAddOn = &s2wwq
+var FleetSoftwareAddOn_name = &s3tOi
+
+var FleetSoftwareAddOnName = &sVGkd
+var FleetSoftwareAddOnName_DOCKER = &suxPK
+
+var _FleetSoftwareAddOns = &spO4t
+var _FleetSoftwareAddOns_member = &s9HYW
+
+var FleetStatus = &sgg4d
+var FleetStatus_ACTIVE = &sL2m6
+var FleetStatus_CREATE_IN_PROGRESS = &seW1I
+var FleetStatus_UPDATE_IN_PROGRESS = &sdflv
+var FleetStatus_CREATE_FAILED = &ssuhj
+var FleetStatus_UPDATE_FAILED = &sKNKo
+var FleetStatus_SUSPENDED = &s3Ern
+
+var _FleetSummaries = &soAm2
+var _FleetSummaries_member = &saGYP
+
+var FleetSummary = &szCOD
+var FleetSummary_fleetId = &sbLhC
+var FleetSummary_farmId = &sf2xr
+var FleetSummary_displayName = &so5oi
+var FleetSummary_status = &sNDzK
+var FleetSummary_statusMessage = &s52NS
+var FleetSummary_autoScalingStatus = &s6bba
+var FleetSummary_targetWorkerCount = &sLHsO
+var FleetSummary_workerCount = &sp9aX
+var FleetSummary_minWorkerCount = &sgVIF
+var FleetSummary_maxWorkerCount = &sUoou
+var FleetSummary_configuration = &su4a4
+var FleetSummary_createdAt = &sESnm
+var FleetSummary_createdBy = &sjfYb
+var FleetSummary_updatedAt = &s4fHi
+var FleetSummary_updatedBy = &scB88
+
+var _FloatString = &sG7VC
+
+var _FloatStringList = &sdBhK
+var _FloatStringList_member = &sZOsj
+
+var GetJobEntityError = &spZHM
+var GetJobEntityError_jobDetails = &sIeQH
+var GetJobEntityError_jobAttachmentDetails = &s2ubc
+var GetJobEntityError_stepDetails = &sOIaO
+var GetJobEntityError_environmentDetails = &slYh8
+
+var HostConfiguration = &s2ICY
+var HostConfiguration_scriptBody = &sD4X4
+var HostConfiguration_scriptTimeoutSeconds = &sUDOw
+
+var _HostConfigurationScript = &sLuW7
+
+var _HostConfigurationScriptTimeoutSeconds = &s1aPy
+
+var _HostName = &s9OG1
+
+var HostPropertiesRequest = &shGJB
+var HostPropertiesRequest_ipAddresses = &sHRe8
+var HostPropertiesRequest_hostName = &s2BJo
+
+var HostPropertiesResponse = &sUWee
+var HostPropertiesResponse_ipAddresses = &swz2n
+var HostPropertiesResponse_hostName = &sxjNy
+var HostPropertiesResponse_ec2InstanceArn = &s6WoI
+var HostPropertiesResponse_ec2InstanceType = &swoBA
+var HostPropertiesResponse_region = &skZQZ
+
+var _IamRoleArn = &sXW48
+
+var _IdentityCenterApplicationArn = &sKj5w
+
+var _IdentityCenterInstanceArn = &sv5Zx
+
+var _IdentityCenterPrincipalId = &sGUj5
+
+var _IdentityStoreId = &skdoH
+
+var _InstanceType = &snZp0
+
+var _InstanceTypes = &sCUYX
+var _InstanceTypes_member = &slpfO
+
+var _Integer = &saffA
+
+var InternalServerErrorException = &sZcOk
+var InternalServerErrorException_message = &sDiXP
+var InternalServerErrorException_retryAfterSeconds = &sFtb8
+
+var _IntString = &sGS9B
+
+var _IntStringList = &shxh7
+var _IntStringList_member = &ssqSF
+
+var _IntStringListList = &sGJAC
+var _IntStringListList_member = &sJHFp
+
+var IpAddresses = &seBQb
+var IpAddresses_ipV4Addresses = &sdssw
+var IpAddresses_ipV6Addresses = &s8b1X
+
+var _IpV4Address = &sSaqc
+
+var _IpV4Addresses = &ssHPO
+var _IpV4Addresses_member = &so4a3
+
+var _IpV6Address = &s9sxI
+
+var _IpV6Addresses = &sb3uK
+var _IpV6Addresses_member = &sXkaX
+
+var JobAttachmentDetailsEntity = &s6Dlt
+var JobAttachmentDetailsEntity_jobId = &sf53R
+var JobAttachmentDetailsEntity_attachments = &sig7x
+
+var JobAttachmentDetailsError = &sIqE5
+var JobAttachmentDetailsError_jobId = &suT6h
+var JobAttachmentDetailsError_code = &sR57O
+var JobAttachmentDetailsError_message = &sFbON
+
+var JobAttachmentDetailsIdentifiers = &sROGr
+var JobAttachmentDetailsIdentifiers_jobId = &sr5GT
+
+var JobAttachmentSettings = &sPVkv
+var JobAttachmentSettings_s3BucketName = &sTgAu
+var JobAttachmentSettings_rootPrefix = &sxVn9
+var JobAttachmentSettings_multiRegionSettings = &sq0OL
+
+var JobAttachmentsFileSystem = &sNWtx
+var JobAttachmentsFileSystem_COPIED = &syhPX
+var JobAttachmentsFileSystem_VIRTUAL = &sfByK
+
+var _JobDescription = &s9KFk
+
+var _JobDescriptionOverride = &sDVXE
+
+var JobDetailsEntity = &st1Ng
+var JobDetailsEntity_jobId = &sUbxh
+var JobDetailsEntity_jobAttachmentSettings = &sY93D
+var JobDetailsEntity_jobRunAsUser = &sngLJ
+var JobDetailsEntity_logGroupName = &sotQH
+var JobDetailsEntity_queueRoleArn = &syftM
+var JobDetailsEntity_parameters = &slvRZ
+var JobDetailsEntity_schemaVersion = &sIV7c
+var JobDetailsEntity_extensions = &s1QhJ
+var JobDetailsEntity_pathMappingRules = &sXygd
+
+var JobDetailsError = &sCzBz
+var JobDetailsError_jobId = &ssQdt
+var JobDetailsError_code = &sgPau
+var JobDetailsError_message = &sEKh1
+
+var JobDetailsIdentifiers = &sXJrz
+var JobDetailsIdentifiers_jobId = &sqa0j
+
+var JobDetailsJobAttachmentSettings = &sEwxu
+var JobDetailsJobAttachmentSettings_s3BucketName = &sd9AX
+var JobDetailsJobAttachmentSettings_rootPrefix = &siGeu
+
+var JobEntity = &sCSz7
+var JobEntity_jobDetails = &soLrx
+var JobEntity_jobAttachmentDetails = &sI2Mf
+var JobEntity_stepDetails = &svIJy
+var JobEntity_environmentDetails = &suCPy
+
+var JobEntityErrorCode = &sCsk3
+var JobEntityErrorCode_AccessDeniedException = &sIyIq
+var JobEntityErrorCode_InternalServerException = &sxo10
+var JobEntityErrorCode_ValidationException = &seEK5
+var JobEntityErrorCode_ResourceNotFoundException = &sXWuG
+var JobEntityErrorCode_MaxPayloadSizeExceeded = &sGpwZ
+var JobEntityErrorCode_ConflictException = &sk6DG
+
+var _JobEntityIdentifiers = &s9YsG
+var _JobEntityIdentifiers_member = &siVCu
+
+var JobEntityIdentifiersUnion = &s8Nt9
+var JobEntityIdentifiersUnion_jobDetails = &smnVe
+var JobEntityIdentifiersUnion_jobAttachmentDetails = &s0Cvy
+var JobEntityIdentifiersUnion_stepDetails = &s7CSa
+var JobEntityIdentifiersUnion_environmentDetails = &soA0N
+
+var _JobId = &s00Ac
+
+var JobLifecycleStatus = &s22zS
+var JobLifecycleStatus_CREATE_IN_PROGRESS = &s2Jcn
+var JobLifecycleStatus_CREATE_FAILED = &s2giG
+var JobLifecycleStatus_CREATE_COMPLETE = &sCY0o
+var JobLifecycleStatus_UPLOAD_IN_PROGRESS = &s2PcG
+var JobLifecycleStatus_UPLOAD_FAILED = &sCuzT
+var JobLifecycleStatus_UPDATE_IN_PROGRESS = &sKQHc
+var JobLifecycleStatus_UPDATE_FAILED = &sCFri
+var JobLifecycleStatus_UPDATE_SUCCEEDED = &sT90U
+var JobLifecycleStatus_ARCHIVED = &sDqyv
+
+var JobMember = &sWlZm
+var JobMember_farmId = &s05U3
+var JobMember_queueId = &sWS57
+var JobMember_jobId = &sRVNO
+var JobMember_principalId = &swCYY
+var JobMember_principalType = &stn58
+var JobMember_identityStoreId = &sKCOT
+var JobMember_membershipLevel = &sHlqd
+
+var _JobMembers = &sqYB8
+var _JobMembers_member = &sT8yQ
+
+var _JobName = &sz9PM
+
+var JobParameter = &sLYtd
+var JobParameter_int = &sfXGz
+var JobParameter_float = &shcd2
+var JobParameter_string = &s4bN6
+var JobParameter_path = &stRzi
+var JobParameter_bool = &sw0Qi
+var JobParameter_rangeExpr = &seOUB
+var JobParameter_stringList = &sQfwW
+var JobParameter_pathList = &suxyt
+var JobParameter_intList = &si4Yb
+var JobParameter_floatList = &sP3km
+var JobParameter_boolList = &sj82O
+var JobParameter_intListList = &sBh5F
+
+var _JobParameterDefinition = &ssRHP
+
+var _JobParameterDefinitions = &sVmME
+var _JobParameterDefinitions_member = &sxnG8
+
+var _JobParameters = &s6f0c
+var _JobParameters_key = &s4uZO
+var _JobParameters_value = &s7CzD
+
+var _JobPriority = &sd0Sv
+
+var JobRunAsUser = &sGLSS
+var JobRunAsUser_posix = &s62tQ
+var JobRunAsUser_windows = &sTAsl
+var JobRunAsUser_runAs = &sN0dT
+
+var _JobSearchSummaries = &sYtnl
+var _JobSearchSummaries_member = &s4oXm
+
+var JobSearchSummary = &swfFg
+var JobSearchSummary_jobId = &sY8h0
+var JobSearchSummary_queueId = &sWiEM
+var JobSearchSummary_name = &sTX28
+var JobSearchSummary_lifecycleStatus = &ssQla
+var JobSearchSummary_lifecycleStatusMessage = &soCFV
+var JobSearchSummary_taskRunStatus = &sQFT5
+var JobSearchSummary_targetTaskRunStatus = &svfI6
+var JobSearchSummary_taskRunStatusCounts = &sDZo9
+var JobSearchSummary_taskFailureRetryCount = &seTOx
+var JobSearchSummary_priority = &sTU7F
+var JobSearchSummary_maxFailedTasksCount = &sxby8
+var JobSearchSummary_maxRetriesPerTask = &sI7Ia
+var JobSearchSummary_createdBy = &sODJh
+var JobSearchSummary_createdAt = &sFYHF
+var JobSearchSummary_endedAt = &srqS0
+var JobSearchSummary_startedAt = &s99pY
+var JobSearchSummary_updatedAt = &sqz6U
+var JobSearchSummary_updatedBy = &sgbA6
+var JobSearchSummary_jobParameters = &sIwOR
+var JobSearchSummary_maxWorkerCount = &sDzpI
+var JobSearchSummary_sourceJobId = &sgPpg
+
+var _JobSummaries = &s9LIc
+var _JobSummaries_member = &sXp1I
+
+var JobSummary = &sd2x4
+var JobSummary_jobId = &s6Ev1
+var JobSummary_name = &szvji
+var JobSummary_lifecycleStatus = &sEUOr
+var JobSummary_lifecycleStatusMessage = &sYxxb
+var JobSummary_priority = &s9wQA
+var JobSummary_createdAt = &sQ4dQ
+var JobSummary_createdBy = &snF6h
+var JobSummary_updatedAt = &shbxm
+var JobSummary_updatedBy = &s0LyS
+var JobSummary_startedAt = &sxwx0
+var JobSummary_endedAt = &s00vl
+var JobSummary_taskRunStatus = &sp1Jw
+var JobSummary_targetTaskRunStatus = &s4PPb
+var JobSummary_taskRunStatusCounts = &sBQUu
+var JobSummary_taskFailureRetryCount = &ss4ZT
+var JobSummary_maxFailedTasksCount = &sC3eF
+var JobSummary_maxRetriesPerTask = &spAv7
+var JobSummary_maxWorkerCount = &sIFad
+var JobSummary_sourceJobId = &sT4Fj
+
+var JobTargetTaskRunStatus = &sRpIK
+var JobTargetTaskRunStatus_READY = &sFz1P
+var JobTargetTaskRunStatus_FAILED = &sNIUo
+var JobTargetTaskRunStatus_SUCCEEDED = &sHwh7
+var JobTargetTaskRunStatus_CANCELED = &skAMd
+var JobTargetTaskRunStatus_SUSPENDED = &sefjn
+var JobTargetTaskRunStatus_PENDING = &suiM3
+
+var _JobTemplate = &snzF7
+
+var JobTemplateType = &sq3hp
+var JobTemplateType_JSON = &sPOqY
+var JobTemplateType_YAML = &setT7
+
+var _KmsKeyArn = &sNyb9
+
+var _LicenseEndpointId = &souNV
+
+var LicenseEndpointStatus = &s08bo
+var LicenseEndpointStatus_CREATE_IN_PROGRESS = &smfqv
+var LicenseEndpointStatus_DELETE_IN_PROGRESS = &s5dfF
+var LicenseEndpointStatus_READY = &s1GwX
+var LicenseEndpointStatus_NOT_READY = &s28yi
+
+var _LicenseEndpointSummaries = &sXhmO
+var _LicenseEndpointSummaries_member = &sEVDR
+
+var LicenseEndpointSummary = &sl1Rq
+var LicenseEndpointSummary_licenseEndpointId = &s1KUm
+var LicenseEndpointSummary_status = &s8Xty
+var LicenseEndpointSummary_statusMessage = &sKUdQ
+var LicenseEndpointSummary_vpcId = &sg3bo
+
+var _LicenseProduct = &sdlgf
+
+var _LimitId = &saYcd
+
+var _LimitSummaries = &szgrM
+var _LimitSummaries_member = &sipLP
+
+var LimitSummary = &sTQSV
+var LimitSummary_farmId = &sCBkR
+var LimitSummary_limitId = &s2ZDj
+var LimitSummary_currentCount = &sKSwg
+var LimitSummary_createdAt = &sTcug
+var LimitSummary_createdBy = &sbiPx
+var LimitSummary_updatedAt = &spZUA
+var LimitSummary_updatedBy = &sJUKI
+var LimitSummary_displayName = &sQRB8
+var LimitSummary_amountRequirementName = &sFPo9
+var LimitSummary_maxCount = &s9Gun
+
+var _ListAttributeCapabilityValue = &sQmbz
+var _ListAttributeCapabilityValue_member = &sVDCg
+
+var _ListSessionsForWorkerSummaries = &sKgG6
+var _ListSessionsForWorkerSummaries_member = &s7ES0
+
+var LogConfiguration = &sNHzv
+var LogConfiguration_logDriver = &svT1w
+var LogConfiguration_options = &sQUIO
+var LogConfiguration_parameters = &swxEF
+var LogConfiguration_error = &sdsBR
+
+var _LogDriver = &szVsI
+
+var _LogError = &s7ood
+
+var LogicalOperator = &setqn
+var LogicalOperator_AND = &spkYH
+var LogicalOperator_OR = &shJ1B
+
+var _LogOptions = &sSJAJ
+var _LogOptions_key = &scgvy
+var _LogOptions_value = &s19Ht
+
+var _LogParameters = &st4xY
+var _LogParameters_key = &sKoUD
+var _LogParameters_value = &s5KwZ
+
+var ManifestProperties = &sSu17
+var ManifestProperties_fileSystemLocationName = &sBRSQ
+var ManifestProperties_rootPath = &sdmXL
+var ManifestProperties_rootPathFormat = &sZYmy
+var ManifestProperties_outputRelativeDirectories = &sZB0B
+var ManifestProperties_inputManifestPath = &sibs9
+var ManifestProperties_inputManifestHash = &sP5Q9
+
+var _ManifestPropertiesList = &sI3cd
+var _ManifestPropertiesList_member = &s4BR6
+
+var _MaxCount = &s5vW6
+
+var _MaxFailedTasksCount = &sczTx
+
+var _MaxResults = &sXYwW
+
+var _MaxRetriesPerTask = &s7qJT
+
+var _MaxWorkerCount = &sPBig
+
+var MembershipLevel = &sJeCS
+var MembershipLevel_VIEWER = &sQCbz
+var MembershipLevel_CONTRIBUTOR = &sUaMG
+var MembershipLevel_OWNER = &sUj6m
+var MembershipLevel_MANAGER = &seFik
+
+var MembershipResourceType = &shhuZ
+var MembershipResourceType_FARM = &smV0e
+var MembershipResourceType_QUEUE = &s5QUq
+var MembershipResourceType_FLEET = &s4sux
+var MembershipResourceType_JOB = &si7XV
+
+var _MembershipResourceTypes = &syiUQ
+var _MembershipResourceTypes_member = &serku
+
+var _MembershipSummaries = &sBQgh
+var _MembershipSummaries_member = &sr7Zr
+
+var MembershipSummary = &sceI7
+var MembershipSummary_farm = &sxnXS
+var MembershipSummary_queue = &sLfiw
+var MembershipSummary_fleet = &s7mhq
+var MembershipSummary_job = &sDCdS
+
+var _MemoryAmountMiB = &sgeDf
+
+var MemoryMiBRange = &sI0tk
+var MemoryMiBRange_min = &sVTgs
+var MemoryMiBRange_max = &sZLO7
+
+var _MeteredProductId = &sfWs6
+
+var MeteredProductSummary = &sVtKD
+var MeteredProductSummary_productId = &sjF1o
+var MeteredProductSummary_family = &sbU0h
+var MeteredProductSummary_vendor = &sTGmg
+var MeteredProductSummary_port = &s2aft
+
+var _MeteredProductSummaryList = &s0xRe
+var _MeteredProductSummaryList_member = &saefr
+
+var _MinOneMaxInteger = &sm5hA
+
+var _MinOneMaxTenThousand = &sp0X7
+
+var _MinZeroMaxInteger = &scZLm
+
+var _MonitorId = &sRfOj
+
+var _MonitorSummaries = &sQb6q
+var _MonitorSummaries_member = &s6ewh
+
+var MonitorSummary = &slp2h
+var MonitorSummary_monitorId = &shoYZ
+var MonitorSummary_displayName = &sqXxu
+var MonitorSummary_subdomain = &s3zTX
+var MonitorSummary_url = &sLeFF
+var MonitorSummary_roleArn = &svwz2
+var MonitorSummary_identityCenterInstanceArn = &s5ETb
+var MonitorSummary_identityCenterRegion = &sJSMn
+var MonitorSummary_identityCenterApplicationArn = &sYbpG
+var MonitorSummary_createdAt = &sVjiN
+var MonitorSummary_createdBy = &s9U53
+var MonitorSummary_updatedAt = &s0qzl
+var MonitorSummary_updatedBy = &sg7uF
+
+var _MountPath = &szXMM
+
+var MultiRegionConfiguration = &sesoT
+var MultiRegionConfiguration_regionSelection = &sEode
+
+var MultiRegionJobAttachmentSettings = &sGc0g
+var MultiRegionJobAttachmentSettings_regions = &sMjhJ
+
+var _NestedIntStringList = &sdMEm
+var _NestedIntStringList_member = &sCaiU
+
+var _NextItemOffset = &shezb
+
+var _NextToken = &sEW8R
+
+var _OpenjdExtensionName = &sctpC
+
+var _OpenjdExtensionNameList = &soAUS
+var _OpenjdExtensionNameList_member = &skAmP
+
+var _OutputRelativeDirectoriesList = &sjs1S
+var _OutputRelativeDirectoriesList_member = &s5nAE
+
+var ParameterFilterExpression = &s0kAs
+var ParameterFilterExpression_name = &sdV4U
+var ParameterFilterExpression_operator = &sCN2E
+var ParameterFilterExpression_value = &sdW20
+
+var ParameterSortExpression = &s6zpS
+var ParameterSortExpression_sortOrder = &s5eii
+var ParameterSortExpression_name = &sM6A2
+
+var ParameterSpace = &ski2i
+var ParameterSpace_parameters = &sEHo7
+var ParameterSpace_combination = &sK6qy
+
+var _ParameterString = &sTPQa
+
+var _ParameterStringList = &sSuPR
+var _ParameterStringList_member = &sRoSt
+
+var _ParameterValue = &sKiVK
+
+var PathFormat = &sBqn7
+var PathFormat_WINDOWS = &sDeS3
+var PathFormat_POSIX = &slSYk
+
+var PathMappingRule = &s8zsT
+var PathMappingRule_sourcePathFormat = &saOsy
+var PathMappingRule_sourcePath = &sVh9c
+var PathMappingRule_destinationPath = &s9itA
+
+var _PathMappingRules = &sAqyX
+var _PathMappingRules_member = &sA6KQ
+
+var _PathString = &sZGAL
+
+var _PathStringList = &s5OoC
+var _PathStringList_member = &svVTS
+
+var Period = &svXqY
+var Period_HOURLY = &s2E4E
+var Period_DAILY = &sQFJM
+var Period_WEEKLY = &sJZPO
+var Period_MONTHLY = &sEMsY
+
+var PersistentVolumeConfiguration = &s3Jt1
+var PersistentVolumeConfiguration_sizeGiB = &sZo2v
+var PersistentVolumeConfiguration_iops = &sNuWn
+var PersistentVolumeConfiguration_throughputMiB = &spoi1
+var PersistentVolumeConfiguration_mountPath = &s2U8N
+var PersistentVolumeConfiguration_lastUsedTtlHours = &sslMV
+
+var _PersistentVolumeIops = &sOusb
+
+var _PersistentVolumeSizeGiB = &spved
+
+var _PersistentVolumeThroughputMiB = &suaYw
+
+var _PersistentVolumeTtlHours = &spGfS
+
+var _PortNumber = &s6r39
+
+var PosixUser = &s4ZJ0
+var PosixUser_user = &sdTT0
+var PosixUser_group = &sHlHC
+
+var _Priority = &s4Jsi
+
+var PriorityBalancedSchedulingConfiguration = &sm1DI
+var PriorityBalancedSchedulingConfiguration_renderingTaskBuffer = &shfgs
+
+var PriorityFifoSchedulingConfiguration = &sVDFl
+
+var _ProcessExitCode = &s4qlu
+
+var QueueBlockedReason = &sDRQU
+var QueueBlockedReason_NO_BUDGET_CONFIGURED = &spzRh
+var QueueBlockedReason_BUDGET_THRESHOLD_REACHED = &sA5zV
+
+var _QueueEnvironmentId = &sWxOW
+
+var _QueueEnvironmentSummaries = &sxoy7
+var _QueueEnvironmentSummaries_member = &sNQd6
+
+var QueueEnvironmentSummary = &sCluf
+var QueueEnvironmentSummary_queueEnvironmentId = &sbVd4
+var QueueEnvironmentSummary_name = &sQ9XU
+var QueueEnvironmentSummary_priority = &sBuJp
+
+var QueueFleetAssociationStatus = &s2yDg
+var QueueFleetAssociationStatus_ACTIVE = &sRTMn
+var QueueFleetAssociationStatus_STOP_SCHEDULING_AND_COMPLETE_TASKS = &sfBt4
+var QueueFleetAssociationStatus_STOP_SCHEDULING_AND_CANCEL_TASKS = &szdmE
+var QueueFleetAssociationStatus_STOPPED = &segDM
+
+var _QueueFleetAssociationSummaries = &sZrPY
+var _QueueFleetAssociationSummaries_member = &s6xYH
+
+var QueueFleetAssociationSummary = &sQxgX
+var QueueFleetAssociationSummary_queueId = &sDzaS
+var QueueFleetAssociationSummary_fleetId = &seQNf
+var QueueFleetAssociationSummary_status = &sTU3X
+var QueueFleetAssociationSummary_createdAt = &sHirQ
+var QueueFleetAssociationSummary_createdBy = &sPMjI
+var QueueFleetAssociationSummary_updatedAt = &sHLOS
+var QueueFleetAssociationSummary_updatedBy = &sV3pr
+
+var _QueueId = &s5V0Q
+
+var _QueueIds = &sGi4o
+var _QueueIds_member = &sNXLO
+
+var QueueLimitAssociationStatus = &sRZBV
+var QueueLimitAssociationStatus_ACTIVE = &sgqsY
+var QueueLimitAssociationStatus_STOP_LIMIT_USAGE_AND_COMPLETE_TASKS = &sOY03
+var QueueLimitAssociationStatus_STOP_LIMIT_USAGE_AND_CANCEL_TASKS = &sIoFj
+var QueueLimitAssociationStatus_STOPPED = &sPZLI
+
+var _QueueLimitAssociationSummaries = &sdtWC
+var _QueueLimitAssociationSummaries_member = &sDNx8
+
+var QueueLimitAssociationSummary = &s5po0
+var QueueLimitAssociationSummary_queueId = &ssCCG
+var QueueLimitAssociationSummary_limitId = &s0i5d
+var QueueLimitAssociationSummary_status = &sS6FQ
+var QueueLimitAssociationSummary_createdAt = &scFcd
+var QueueLimitAssociationSummary_createdBy = &sAu0R
+var QueueLimitAssociationSummary_updatedAt = &sulGU
+var QueueLimitAssociationSummary_updatedBy = &sdjUT
+
+var QueueMember = &sTXBU
+var QueueMember_farmId = &sHGtL
+var QueueMember_queueId = &s9Vtl
+var QueueMember_principalId = &s2RyQ
+var QueueMember_principalType = &slVKw
+var QueueMember_identityStoreId = &sL4RB
+var QueueMember_membershipLevel = &sDlT5
+
+var _QueueMemberList = &sjDDQ
+var _QueueMemberList_member = &sgxwI
+
+var QueueStatus = &sTJT5
+var QueueStatus_IDLE = &sGpun
+var QueueStatus_SCHEDULING = &sOA0T
+var QueueStatus_SCHEDULING_BLOCKED = &s3q0P
+
+var _QueueSummaries = &sm6ej
+var _QueueSummaries_member = &sB9oi
+
+var QueueSummary = &sYm8Q
+var QueueSummary_farmId = &sONOF
+var QueueSummary_queueId = &smIAX
+var QueueSummary_displayName = &sCxgx
+var QueueSummary_status = &sTSt3
+var QueueSummary_defaultBudgetAction = &sy1Qz
+var QueueSummary_blockedReason = &spI5L
+var QueueSummary_createdAt = &sUIYB
+var QueueSummary_createdBy = &sXbN5
+var QueueSummary_updatedAt = &sBlrK
+var QueueSummary_updatedBy = &sK0Cf
+
+var RangeConstraint = &s55aD
+var RangeConstraint_CONTIGUOUS = &svF2C
+var RangeConstraint_NONCONTIGUOUS = &sSp1S
+
+var _RangeExprString = &surls
+
+var _Region = &ssvEb
+
+var RegionalJobAttachmentSetting = &sGqHZ
+var RegionalJobAttachmentSetting_region = &sgKSa
+var RegionalJobAttachmentSetting_s3BucketName = &sj5Lq
+var RegionalJobAttachmentSetting_rootPrefix = &syD3m
+
+var _RegionalJobAttachmentSettings = &stQzp
+var _RegionalJobAttachmentSettings_member = &sPKCH
+
+var RegionConfiguration = &sThEc
+var RegionConfiguration_region = &sEquB
+
+var RegionSelectionConfiguration = &sjFLu
+var RegionSelectionConfiguration_regions = &sao08
+
+var _RequiredFileSystemLocationNames = &siixq
+var _RequiredFileSystemLocationNames_member = &sdqjK
+
+var _ResourceName = &sSKtp
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+var ResourceNotFoundException_context = &sWW82
+
+var ResponseBudgetAction = &sFq6O
+var ResponseBudgetAction_type = &sJQjI
+var ResponseBudgetAction_thresholdPercentage = &s0qDB
+var ResponseBudgetAction_description = &sEXov
+
+var _ResponseBudgetActionList = &sfxd6
+var _ResponseBudgetActionList_member = &sPbe1
+
+var RunAs = &sF36f
+var RunAs_QUEUE_CONFIGURED_USER = &sOtmv
+var RunAs_WORKER_AGENT_USER = &sR6hf
+
+var _S3BucketName = &soY9E
+
+var _S3Key = &sy6pM
+
+var S3Location = &sKK2D
+var S3Location_bucketName = &sl9Vm
+var S3Location_key = &sjvSC
+
+var _S3Prefix = &sHwmy
+
+var SchedulingConfiguration = &swWHS
+var SchedulingConfiguration_priorityFifo = &szWLz
+var SchedulingConfiguration_priorityBalanced = &sCla4
+var SchedulingConfiguration_weightedBalanced = &s2wUx
+
+var _SchedulingErrorWeight = &sH8jX
+
+var SchedulingMaxPriorityOverride = &s4az8
+var SchedulingMaxPriorityOverride_alwaysScheduleFirst = &sviVd
+
+var SchedulingMaxPriorityOverrideAlwaysScheduleFirst = &sYWvT
+
+var SchedulingMinPriorityOverride = &sJzrq
+var SchedulingMinPriorityOverride_alwaysScheduleLast = &sns62
+
+var SchedulingMinPriorityOverrideAlwaysScheduleLast = &sUdEO
+
+var _SchedulingPriorityWeight = &sMYya
+
+var _SchedulingRenderingTaskBuffer = &sQhRS
+
+var _SchedulingRenderingTaskWeight = &sBMDC
+
+var _SchedulingSubmissionTimeWeight = &sRXmm
+
+var SearchFilterExpression = &suWLO
+var SearchFilterExpression_dateTimeFilter = &sMRyc
+var SearchFilterExpression_parameterFilter = &sejQO
+var SearchFilterExpression_searchTermFilter = &s2OVE
+var SearchFilterExpression_stringFilter = &srkeX
+var SearchFilterExpression_stringListFilter = &s2FE0
+var SearchFilterExpression_groupFilter = &sTrgo
+
+var _SearchFilterExpressions = &sF7Gk
+var _SearchFilterExpressions_member = &s9Wtp
+
+var SearchGroupedFilterExpressions = &siGzG
+var SearchGroupedFilterExpressions_filters = &silH5
+var SearchGroupedFilterExpressions_operator = &s2xwF
+
+var SearchSortExpression = &sqdJp
+var SearchSortExpression_userJobsFirst = &swbfM
+var SearchSortExpression_fieldSort = &s3F9Z
+var SearchSortExpression_parameterSort = &sXhXL
+
+var _SearchSortExpressions = &sT5fb
+var _SearchSortExpressions_member = &slDwj
+
+var _SearchTerm = &s9ibx
+
+var SearchTermFilterExpression = &s0Rhf
+var SearchTermFilterExpression_searchTerm = &swqjS
+var SearchTermFilterExpression_matchType = &sTVo5
+
+var SearchTermMatchingType = &sVMUc
+var SearchTermMatchingType_FUZZY_MATCH = &snor9
+var SearchTermMatchingType_CONTAINS = &sKnKj
+
+var _SecretAccessKey = &sqZua
+
+var _SecurityGroupId = &sGTa8
+
+var _SecurityGroupIdList = &sUtfC
+var _SecurityGroupIdList_member = &sLJFp
+
+var _SerializedSymbolTable = &sQ9wZ
+
+var ServiceManagedEc2AutoScalingConfiguration = &syMnj
+var ServiceManagedEc2AutoScalingConfiguration_standbyWorkerCount = &sVdz7
+var ServiceManagedEc2AutoScalingConfiguration_workerIdleDurationSeconds = &sBFxL
+var ServiceManagedEc2AutoScalingConfiguration_scaleOutWorkersPerMinute = &syGdT
+
+var ServiceManagedEc2FleetConfiguration = &srolD
+var ServiceManagedEc2FleetConfiguration_instanceCapabilities = &sRbqA
+var ServiceManagedEc2FleetConfiguration_instanceMarketOptions = &s2ZW0
+var ServiceManagedEc2FleetConfiguration_vpcConfiguration = &stWpO
+var ServiceManagedEc2FleetConfiguration_storageProfileId = &sExDI
+var ServiceManagedEc2FleetConfiguration_persistentVolumeConfiguration = &sWl9l
+var ServiceManagedEc2FleetConfiguration_autoScalingConfiguration = &sAnDd
+var ServiceManagedEc2FleetConfiguration_multiRegionConfiguration = &sL7cL
+
+var ServiceManagedEc2InstanceCapabilities = &sSRXj
+var ServiceManagedEc2InstanceCapabilities_vCpuCount = &sNo6B
+var ServiceManagedEc2InstanceCapabilities_memoryMiB = &sje7J
+var ServiceManagedEc2InstanceCapabilities_osFamily = &s2n16
+var ServiceManagedEc2InstanceCapabilities_cpuArchitectureType = &sb7QZ
+var ServiceManagedEc2InstanceCapabilities_rootEbsVolume = &skslZ
+var ServiceManagedEc2InstanceCapabilities_acceleratorCapabilities = &sKwUV
+var ServiceManagedEc2InstanceCapabilities_allowedInstanceTypes = &sb8r3
+var ServiceManagedEc2InstanceCapabilities_excludedInstanceTypes = &seHlC
+var ServiceManagedEc2InstanceCapabilities_customAmounts = &sl3Pc
+var ServiceManagedEc2InstanceCapabilities_customAttributes = &sxs6Z
+var ServiceManagedEc2InstanceCapabilities_softwareAddOns = &spkZw
+
+var ServiceManagedEc2InstanceMarketOptions = &sg3sM
+var ServiceManagedEc2InstanceMarketOptions_type = &sxNi7
+
+var _ServiceManagedEc2WorkerIdleDurationSeconds = &sQDpR
+
+var ServiceManagedFleetOperatingSystemFamily = &sPq9L
+var ServiceManagedFleetOperatingSystemFamily_WINDOWS = &sKG9o
+var ServiceManagedFleetOperatingSystemFamily_LINUX = &sim63
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_reason = &sRVDZ
+var ServiceQuotaExceededException_resourceType = &ss6ug
+var ServiceQuotaExceededException_serviceCode = &scihz
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_context = &sYgP8
+
+var ServiceQuotaExceededExceptionReason = &sVm8P
+var ServiceQuotaExceededExceptionReason_SERVICE_QUOTA_EXCEEDED_EXCEPTION = &s8fpb
+var ServiceQuotaExceededExceptionReason_KMS_KEY_LIMIT_EXCEEDED = &sVfvX
+var ServiceQuotaExceededExceptionReason_DEPENDENCY_LIMIT_EXCEEDED = &sdScx
+
+var SessionActionDefinition = &sbYcb
+var SessionActionDefinition_envEnter = &sZDMR
+var SessionActionDefinition_envExit = &s5YWh
+var SessionActionDefinition_taskRun = &s3KGJ
+var SessionActionDefinition_syncInputJobAttachments = &sDtjC
+
+var SessionActionDefinitionSummary = &sbpDi
+var SessionActionDefinitionSummary_envEnter = &s7o2C
+var SessionActionDefinitionSummary_envExit = &sXys7
+var SessionActionDefinitionSummary_taskRun = &sEndr
+var SessionActionDefinitionSummary_syncInputJobAttachments = &sfILJ
+
+var _SessionActionId = &sceqJ
+
+var _SessionActionIdList = &slvHy
+var _SessionActionIdList_member = &s0HRW
+
+var _SessionActionProgressMessage = &sPzsk
+
+var _SessionActionProgressPercent = &sKkQi
+
+var SessionActionStatus = &skbrp
+var SessionActionStatus_ASSIGNED = &s7lFv
+var SessionActionStatus_RUNNING = &shleX
+var SessionActionStatus_CANCELING = &s2Ia7
+var SessionActionStatus_SUCCEEDED = &stsEt
+var SessionActionStatus_FAILED = &s2hOT
+var SessionActionStatus_INTERRUPTED = &sYC9O
+var SessionActionStatus_CANCELED = &s2Wjs
+var SessionActionStatus_NEVER_ATTEMPTED = &s2RP3
+var SessionActionStatus_SCHEDULED = &sbmS2
+var SessionActionStatus_RECLAIMING = &sjtdS
+var SessionActionStatus_RECLAIMED = &sBQ3X
+
+var _SessionActionSummaries = &sW70l
+var _SessionActionSummaries_member = &sHFin
+
+var SessionActionSummary = &ssq55
+var SessionActionSummary_sessionActionId = &sxxKy
+var SessionActionSummary_status = &slbku
+var SessionActionSummary_startedAt = &sgJJu
+var SessionActionSummary_endedAt = &sgU1x
+var SessionActionSummary_workerUpdatedAt = &sdTJ6
+var SessionActionSummary_progressPercent = &swQHy
+var SessionActionSummary_manifests = &sJXuE
+var SessionActionSummary_definition = &sNsIF
+
+var _SessionId = &sm8VT
+
+var SessionLifecycleStatus = &szSja
+var SessionLifecycleStatus_STARTED = &se2De
+var SessionLifecycleStatus_UPDATE_IN_PROGRESS = &sM1eC
+var SessionLifecycleStatus_UPDATE_SUCCEEDED = &ssnKn
+var SessionLifecycleStatus_UPDATE_FAILED = &sFvAk
+var SessionLifecycleStatus_ENDED = &sfdBZ
+
+var SessionLifecycleTargetStatus = &sLQfC
+var SessionLifecycleTargetStatus_ENDED = &sBtTV
+
+var _SessionMetadata = &sWbe1
+var _SessionMetadata_key = &sxnWu
+var _SessionMetadata_value = &sndIq
+
+var _SessionMetadataKey = &sRYS5
+
+var _SessionMetadataValue = &sSC9s
+
+var SessionsStatisticsAggregationStatus = &sWkmb
+var SessionsStatisticsAggregationStatus_IN_PROGRESS = &syYKG
+var SessionsStatisticsAggregationStatus_TIMEOUT = &sL995
+var SessionsStatisticsAggregationStatus_FAILED = &srp0O
+var SessionsStatisticsAggregationStatus_COMPLETED = &scyQe
+
+var SessionsStatisticsResources = &sDkwh
+var SessionsStatisticsResources_queueIds = &sgWE3
+var SessionsStatisticsResources_fleetIds = &s7VuU
+
+var _SessionSummaries = &s1lrN
+var _SessionSummaries_member = &sgUqk
+
+var SessionSummary = &susPe
+var SessionSummary_sessionId = &sy2mY
+var SessionSummary_fleetId = &scOdk
+var SessionSummary_workerId = &sdmXF
+var SessionSummary_startedAt = &s5PZ8
+var SessionSummary_lifecycleStatus = &ss6kx
+var SessionSummary_endedAt = &sJgjl
+var SessionSummary_targetLifecycleStatus = &sF3k7
+var SessionSummary_updatedAt = &s1Zqf
+var SessionSummary_updatedBy = &s04lG
+
+var _SessionToken = &s0Oh5
+
+var _SettingKey = &sqFnB
+
+var _SettingsMap = &sWNFl
+var _SettingsMap_key = &sLmP8
+var _SettingsMap_value = &swZJE
+
+var _SettingValue = &sg8aj
+
+var SortOrder = &sUAS0
+var SortOrder_ASCENDING = &s3j2g
+var SortOrder_DESCENDING = &sDAXC
+
+var _StartedAt = &s3YzQ
+
+var _StartsAt = &se46c
+
+var Statistics = &s2fxg
+var Statistics_queueId = &s4xT8
+var Statistics_fleetId = &sK0MK
+var Statistics_jobId = &sz3La
+var Statistics_jobName = &s4fMN
+var Statistics_userId = &s15xz
+var Statistics_usageType = &sOzKP
+var Statistics_licenseProduct = &sMNgx
+var Statistics_instanceType = &s86ua
+var Statistics_count = &sfOkE
+var Statistics_costInUsd = &sPb3y
+var Statistics_runtimeInSeconds = &sxlUP
+var Statistics_aggregationStartTime = &sKWz4
+var Statistics_aggregationEndTime = &shbie
+var Statistics_region = &sBBHR
+
+var _StatisticsList = &s6B7k
+var _StatisticsList_member = &sdoqH
+
+var Stats = &sogjN
+var Stats_min = &suiKn
+var Stats_max = &sv0He
+var Stats_avg = &sXYwP
+var Stats_sum = &sS8wn
+
+var _StatusMessage = &sbS30
+
+var _StepAmountCapabilities = &sLxjY
+var _StepAmountCapabilities_member = &swMS3
+
+var StepAmountCapability = &sNKQY
+var StepAmountCapability_name = &sfsFF
+var StepAmountCapability_min = &sPBkg
+var StepAmountCapability_max = &sycob
+var StepAmountCapability_value = &sfGuR
+
+var _StepAttributeCapabilities = &sNbTw
+var _StepAttributeCapabilities_member = &sijR1
+
+var StepAttributeCapability = &ssZxu
+var StepAttributeCapability_name = &scDyr
+var StepAttributeCapability_anyOf = &srJS8
+var StepAttributeCapability_allOf = &sbVSI
+
+var StepConsumer = &s3Lq0
+var StepConsumer_stepId = &sjNZq
+var StepConsumer_status = &sxyLs
+
+var _StepConsumers = &sUfnY
+var _StepConsumers_member = &sulPr
+
+var _StepDependencies = &syQOS
+var _StepDependencies_member = &s7qlf
+
+var StepDependency = &s8CH2
+var StepDependency_stepId = &s4Tou
+var StepDependency_status = &slmb7
+
+var _StepDescription = &sctsE
+
+var StepDetailsEntity = &sFQDe
+var StepDetailsEntity_jobId = &sYdmo
+var StepDetailsEntity_stepId = &susEW
+var StepDetailsEntity_schemaVersion = &s0zN5
+var StepDetailsEntity_template = &sAdN1
+var StepDetailsEntity_dependencies = &snxEF
+var StepDetailsEntity_extensions = &sDSRE
+var StepDetailsEntity_resolvedSymbolTable = &sBS4d
+
+var StepDetailsError = &sohsV
+var StepDetailsError_jobId = &sTvbO
+var StepDetailsError_stepId = &srvj2
+var StepDetailsError_code = &sA98m
+var StepDetailsError_message = &s0na1
+
+var StepDetailsIdentifiers = &s7Qeo
+var StepDetailsIdentifiers_jobId = &sRmKS
+var StepDetailsIdentifiers_stepId = &shsML
+
+var _StepId = &spujO
+
+var StepLifecycleStatus = &s450F
+var StepLifecycleStatus_CREATE_COMPLETE = &sI5Wg
+var StepLifecycleStatus_UPDATE_IN_PROGRESS = &seQ3L
+var StepLifecycleStatus_UPDATE_FAILED = &sF5pP
+var StepLifecycleStatus_UPDATE_SUCCEEDED = &soa9B
+
+var _StepName = &s2D9i
+
+var StepParameter = &sV5fT
+var StepParameter_name = &sa8lS
+var StepParameter_type = &snUcN
+var StepParameter_chunks = &s6zZQ
+
+var StepParameterChunks = &sHTw6
+var StepParameterChunks_defaultTaskCount = &ssP2Z
+var StepParameterChunks_targetRuntimeSeconds = &saFaR
+var StepParameterChunks_rangeConstraint = &s2KTr
+
+var _StepParameterList = &s4boC
+var _StepParameterList_member = &soSAS
+
+var _StepParameterName = &sixdG
+
+var StepParameterType = &sXgyX
+var StepParameterType_INT = &spnah
+var StepParameterType_FLOAT = &sctDC
+var StepParameterType_STRING = &sVuNc
+var StepParameterType_PATH = &sfbfi
+var StepParameterType_CHUNK_INT = &swn5V
+
+var StepRequiredCapabilities = &sfq7N
+var StepRequiredCapabilities_attributes = &sWjEM
+var StepRequiredCapabilities_amounts = &s7yCW
+
+var _StepSearchSummaries = &seZxT
+var _StepSearchSummaries_member = &sSuKx
+
+var StepSearchSummary = &sS7bU
+var StepSearchSummary_stepId = &sT9HB
+var StepSearchSummary_jobId = &szisj
+var StepSearchSummary_queueId = &suhLy
+var StepSearchSummary_name = &sF3uF
+var StepSearchSummary_lifecycleStatus = &ssSUC
+var StepSearchSummary_lifecycleStatusMessage = &suilV
+var StepSearchSummary_taskRunStatus = &sIYOG
+var StepSearchSummary_targetTaskRunStatus = &subFk
+var StepSearchSummary_taskRunStatusCounts = &s7FDt
+var StepSearchSummary_taskFailureRetryCount = &stjjw
+var StepSearchSummary_createdAt = &s2Lke
+var StepSearchSummary_createdBy = &sZrVN
+var StepSearchSummary_startedAt = &sh3Hv
+var StepSearchSummary_endedAt = &shufK
+var StepSearchSummary_updatedAt = &sZ3Bl
+var StepSearchSummary_updatedBy = &sW4c0
+var StepSearchSummary_parameterSpace = &s5slI
+
+var _StepSummaries = &s61mU
+var _StepSummaries_member = &s7fUF
+
+var StepSummary = &sif6A
+var StepSummary_stepId = &s0eTO
+var StepSummary_name = &sF1ri
+var StepSummary_lifecycleStatus = &stNvl
+var StepSummary_lifecycleStatusMessage = &s2iyX
+var StepSummary_taskRunStatus = &sGJyR
+var StepSummary_taskRunStatusCounts = &sqOhI
+var StepSummary_taskFailureRetryCount = &s4nYd
+var StepSummary_targetTaskRunStatus = &siw86
+var StepSummary_createdAt = &sSLMC
+var StepSummary_createdBy = &sFgUH
+var StepSummary_updatedAt = &s0tKN
+var StepSummary_updatedBy = &sm8rO
+var StepSummary_startedAt = &s6qFo
+var StepSummary_endedAt = &shaT5
+var StepSummary_dependencyCounts = &sC46i
+
+var StepTargetTaskRunStatus = &spzLx
+var StepTargetTaskRunStatus_READY = &sjiRw
+var StepTargetTaskRunStatus_FAILED = &spt36
+var StepTargetTaskRunStatus_SUCCEEDED = &sw2E9
+var StepTargetTaskRunStatus_CANCELED = &stdQ6
+var StepTargetTaskRunStatus_SUSPENDED = &soECC
+var StepTargetTaskRunStatus_PENDING = &se1Vj
+
+var _StorageProfileId = &sWJmw
+
+var StorageProfileOperatingSystemFamily = &sR4p6
+var StorageProfileOperatingSystemFamily_WINDOWS = &sgtrY
+var StorageProfileOperatingSystemFamily_LINUX = &s4eow
+var StorageProfileOperatingSystemFamily_MACOS = &sy6LV
+
+var _StorageProfileSummaries = &su8u3
+var _StorageProfileSummaries_member = &sxdeT
+
+var StorageProfileSummary = &sy90c
+var StorageProfileSummary_storageProfileId = &sD6Ug
+var StorageProfileSummary_displayName = &siGYt
+var StorageProfileSummary_osFamily = &suLc4
+
+var _String = &sLdlk
+
+var _StringFilter = &sCXiE
+
+var StringFilterExpression = &smPyr
+var StringFilterExpression_name = &sa44N
+var StringFilterExpression_operator = &swxfo
+var StringFilterExpression_value = &scBJU
+
+var _StringFilterList = &sEFgb
+var _StringFilterList_member = &sDsUw
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var StringListFilterExpression = &sCrgf
+var StringListFilterExpression_name = &sevrV
+var StringListFilterExpression_operator = &sI5xf
+var StringListFilterExpression_values = &sKJk9
+
+var _Subdomain = &sJhRF
+
+var _SubnetId = &speDF
+
+var _SubnetIdList = &sbXvG
+var _SubnetIdList_member = &sxg2m
+
+var SyncInputJobAttachmentsSessionActionDefinition = &sZTet
+var SyncInputJobAttachmentsSessionActionDefinition_stepId = &sNyly
+
+var SyncInputJobAttachmentsSessionActionDefinitionSummary = &ssBET
+var SyncInputJobAttachmentsSessionActionDefinitionSummary_stepId = &s7acx
+
+var TagPropagationMode = &sreAX
+var TagPropagationMode_NO_PROPAGATION = &scKKx
+var TagPropagationMode_PROPAGATE_TAGS_TO_WORKERS_AT_LAUNCH = &stQyk
+
+var _Tags = &soKcR
+var _Tags_key = &sprvF
+var _Tags_value = &sdVqP
+
+var _TargetRuntimeSeconds = &shEKv
+
+var _TaskFailureRetryCount = &sGK7y
+
+var _TaskId = &sHgxQ
+
+var _TaskParameters = &sDNpB
+var _TaskParameters_key = &sZw5V
+var _TaskParameters_value = &skOk7
+
+var TaskParameterValue = &sUDpP
+var TaskParameterValue_int = &sMHlS
+var TaskParameterValue_float = &sML90
+var TaskParameterValue_string = &sZpX4
+var TaskParameterValue_path = &sJCDK
+var TaskParameterValue_chunkInt = &s31CB
+
+var _TaskRetryCount = &sMFI2
+
+var _TaskRunManifestPropertiesListRequest = &sFBnQ
+var _TaskRunManifestPropertiesListRequest_member = &sHpYq
+
+var _TaskRunManifestPropertiesListResponse = &sZpeu
+var _TaskRunManifestPropertiesListResponse_member = &sdbb3
+
+var TaskRunManifestPropertiesRequest = &sjw0c
+var TaskRunManifestPropertiesRequest_outputManifestPath = &sawXA
+var TaskRunManifestPropertiesRequest_outputManifestHash = &sYxTk
+
+var TaskRunManifestPropertiesResponse = &szt2L
+var TaskRunManifestPropertiesResponse_outputManifestPath = &szZYU
+var TaskRunManifestPropertiesResponse_outputManifestHash = &sPF7h
+
+var TaskRunSessionActionDefinition = &sqOgM
+var TaskRunSessionActionDefinition_taskId = &sQx2h
+var TaskRunSessionActionDefinition_stepId = &sBD3b
+var TaskRunSessionActionDefinition_parameters = &stbGh
+
+var TaskRunSessionActionDefinitionSummary = &szVDw
+var TaskRunSessionActionDefinitionSummary_taskId = &s3K2k
+var TaskRunSessionActionDefinitionSummary_stepId = &su3qv
+var TaskRunSessionActionDefinitionSummary_parameters = &s1wag
+
+var TaskRunStatus = &sSYpK
+var TaskRunStatus_PENDING = &sxs6H
+var TaskRunStatus_READY = &sXXGK
+var TaskRunStatus_ASSIGNED = &sWMH2
+var TaskRunStatus_STARTING = &sfD5n
+var TaskRunStatus_SCHEDULED = &sWbJ9
+var TaskRunStatus_INTERRUPTING = &s002F
+var TaskRunStatus_RUNNING = &sRp48
+var TaskRunStatus_SUSPENDED = &s0ZaD
+var TaskRunStatus_CANCELED = &sY03S
+var TaskRunStatus_FAILED = &sAl05
+var TaskRunStatus_SUCCEEDED = &sbs2U
+var TaskRunStatus_NOT_COMPATIBLE = &sFDcI
+
+var _TaskRunStatusCounts = &sr67l
+var _TaskRunStatusCounts_key = &sLVX9
+var _TaskRunStatusCounts_value = &s1oxs
+
+var _TaskSearchSummaries = &sqRMy
+var _TaskSearchSummaries_member = &sg4pW
+
+var TaskSearchSummary = &sa3O8
+var TaskSearchSummary_taskId = &sd7uL
+var TaskSearchSummary_stepId = &sb06J
+var TaskSearchSummary_jobId = &sFrSN
+var TaskSearchSummary_queueId = &s7IUZ
+var TaskSearchSummary_runStatus = &s029Z
+var TaskSearchSummary_targetRunStatus = &saogT
+var TaskSearchSummary_parameters = &sEuD0
+var TaskSearchSummary_failureRetryCount = &sJnb1
+var TaskSearchSummary_startedAt = &sPS0j
+var TaskSearchSummary_endedAt = &stLdg
+var TaskSearchSummary_updatedAt = &sGJ6K
+var TaskSearchSummary_updatedBy = &sOmWH
+var TaskSearchSummary_latestSessionActionId = &smNsF
+
+var _TaskSummaries = &siK0a
+var _TaskSummaries_member = &sou2p
+
+var TaskSummary = &sS2nv
+var TaskSummary_taskId = &sYlL1
+var TaskSummary_createdAt = &sxToK
+var TaskSummary_createdBy = &stPzP
+var TaskSummary_runStatus = &sFodU
+var TaskSummary_targetRunStatus = &sJrrV
+var TaskSummary_failureRetryCount = &sqNGI
+var TaskSummary_startedAt = &sR7q8
+var TaskSummary_endedAt = &sVHSR
+var TaskSummary_updatedAt = &sLPMC
+var TaskSummary_updatedBy = &sm2bb
+var TaskSummary_latestSessionActionId = &sW5Hr
+var TaskSummary_parameters = &saGqK
+
+var TaskTargetRunStatus = &szjtg
+var TaskTargetRunStatus_READY = &sco7r
+var TaskTargetRunStatus_FAILED = &seAcm
+var TaskTargetRunStatus_SUCCEEDED = &sbBZP
+var TaskTargetRunStatus_CANCELED = &sr7SS
+var TaskTargetRunStatus_SUSPENDED = &s3krM
+var TaskTargetRunStatus_PENDING = &sxPmb
+
+var _ThresholdPercentage = &sElsC
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_serviceCode = &s5seQ
+var ThrottlingException_quotaCode = &sgRGk
+var ThrottlingException_retryAfterSeconds = &szMF9
+var ThrottlingException_context = &sruqx
+
+var _Timestamp = &snIVj
+
+var _Timezone = &sYBYL
+
+var _TotalResults = &s73MA
+
+var _UpdatedAt = &sN0WB
+
+var _UpdatedBy = &sxlrl
+
+var UpdatedSessionActionInfo = &sQpyr
+var UpdatedSessionActionInfo_completedStatus = &sQDCd
+var UpdatedSessionActionInfo_processExitCode = &sYOxw
+var UpdatedSessionActionInfo_progressMessage = &sAw7c
+var UpdatedSessionActionInfo_startedAt = &s8Rbm
+var UpdatedSessionActionInfo_endedAt = &s2WtS
+var UpdatedSessionActionInfo_updatedAt = &sHNgE
+var UpdatedSessionActionInfo_progressPercent = &sAWmN
+var UpdatedSessionActionInfo_manifests = &sizlJ
+
+var _UpdatedSessionActions = &sZgi9
+var _UpdatedSessionActions_key = &sNiKU
+var _UpdatedSessionActions_value = &shj2m
+
+var UpdatedWorkerStatus = &sUK3G
+var UpdatedWorkerStatus_STARTED = &sRcyc
+var UpdatedWorkerStatus_STOPPING = &sRfyZ
+var UpdatedWorkerStatus_STOPPED = &sdgcK
+
+var UpdateJobLifecycleStatus = &skXiA
+var UpdateJobLifecycleStatus_ARCHIVED = &sskY7
+
+var UpdateQueueFleetAssociationStatus = &seZ9v
+var UpdateQueueFleetAssociationStatus_ACTIVE = &sJ6Ir
+var UpdateQueueFleetAssociationStatus_STOP_SCHEDULING_AND_COMPLETE_TASKS = &sDU15
+var UpdateQueueFleetAssociationStatus_STOP_SCHEDULING_AND_CANCEL_TASKS = &sWkaZ
+
+var UpdateQueueLimitAssociationStatus = &sf6mg
+var UpdateQueueLimitAssociationStatus_ACTIVE = &sxrIq
+var UpdateQueueLimitAssociationStatus_STOP_LIMIT_USAGE_AND_COMPLETE_TASKS = &sx2qD
+var UpdateQueueLimitAssociationStatus_STOP_LIMIT_USAGE_AND_CANCEL_TASKS = &sgaO1
+
+var _UpdateWorkerScheduleInterval = &sBadm
+
+var _Url = &s0vDA
+
+var _UsageGroupBy = &svDJJ
+var _UsageGroupBy_member = &syFti
+
+var UsageGroupByField = &sstYb
+var UsageGroupByField_QUEUE_ID = &sLSbz
+var UsageGroupByField_FLEET_ID = &sShZo
+var UsageGroupByField_JOB_ID = &sY2VN
+var UsageGroupByField_USER_ID = &sXfSI
+var UsageGroupByField_USAGE_TYPE = &sCztv
+var UsageGroupByField_INSTANCE_TYPE = &sp8oJ
+var UsageGroupByField_LICENSE_PRODUCT = &sZGvY
+var UsageGroupByField_REGION = &stuXQ
+
+var UsageStatistic = &ssftC
+var UsageStatistic_SUM = &sbUIO
+var UsageStatistic_MIN = &sNEXe
+var UsageStatistic_MAX = &sQXpb
+var UsageStatistic_AVG = &sQYMJ
+
+var _UsageStatistics = &s6RFO
+var _UsageStatistics_member = &sFhJK
+
+var UsageTrackingResource = &sz04v
+var UsageTrackingResource_queueId = &s6f5O
+
+var UsageType = &suhK1
+var UsageType_COMPUTE = &sRcLa
+var UsageType_LICENSE = &sDhS6
+var UsageType_PERSISTENT_VOLUME = &se3Cm
+var UsageType_COMPUTE_IDLE = &sH1pm
+
+var _UserId = &sS4SE
+
+var UserJobsFirst = &s2f65
+var UserJobsFirst_userIdentityId = &sV0uH
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+var ValidationException_fieldList = &sgzqr
+var ValidationException_context = &stRhn
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_UNKNOWN_OPERATION = &sSppT
+var ValidationExceptionReason_CANNOT_PARSE = &s8IQy
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_OTHER = &saUct
+
+var VCpuCountRange = &sUzMX
+var VCpuCountRange_min = &suCyl
+var VCpuCountRange_max = &sDSoi
+
+var _VolumeId = &sGHAY
+
+var VolumeState = &sxb9F
+var VolumeState_PENDING_CREATION = &sBdVU
+var VolumeState_PENDING_ATTACHMENT = &s8ccD
+var VolumeState_IN_USE = &svWhu
+var VolumeState_AVAILABLE = &sjRtq
+var VolumeState_PENDING_DELETION = &s6ULV
+
+var _VolumeSummaries = &soC5O
+var _VolumeSummaries_member = &sSpBg
+
+var VolumeSummary = &sgOIg
+var VolumeSummary_volumeId = &sJRhm
+var VolumeSummary_farmId = &sFJqL
+var VolumeSummary_fleetId = &sz9cH
+var VolumeSummary_state = &sXQAN
+var VolumeSummary_sizeGiB = &sFQKT
+var VolumeSummary_availabilityZoneId = &skeUc
+var VolumeSummary_attachedWorkerId = &sjbOY
+
+var VpcConfiguration = &sMaPT
+var VpcConfiguration_resourceConfigurationArns = &smXDX
+
+var _VpcId = &sbhaQ
+
+var _VpcResourceConfigurationArn = &sCFJU
+
+var _VpcResourceConfigurationArns = &sQB8y
+var _VpcResourceConfigurationArns_member = &stbn7
+
+var WeightedBalancedSchedulingConfiguration = &s6QZL
+var WeightedBalancedSchedulingConfiguration_priorityWeight = &stGhk
+var WeightedBalancedSchedulingConfiguration_errorWeight = &s9ZEm
+var WeightedBalancedSchedulingConfiguration_submissionTimeWeight = &s9lZa
+var WeightedBalancedSchedulingConfiguration_renderingTaskWeight = &s6upy
+var WeightedBalancedSchedulingConfiguration_renderingTaskBuffer = &sqs6K
+var WeightedBalancedSchedulingConfiguration_maxPriorityOverride = &sssOe
+var WeightedBalancedSchedulingConfiguration_minPriorityOverride = &sgOvo
+
+var WindowsUser = &sZElt
+var WindowsUser_user = &sufUE
+var WindowsUser_passwordArn = &sCY1r
+
+var WorkerAmountCapability = &smdLZ
+var WorkerAmountCapability_name = &sM703
+var WorkerAmountCapability_value = &sfovE
+
+var _WorkerAmountCapabilityList = &s3329
+var _WorkerAmountCapabilityList_member = &s1gco
+
+var WorkerAttributeCapability = &syuAg
+var WorkerAttributeCapability_name = &sB1wU
+var WorkerAttributeCapability_values = &sb0jJ
+
+var _WorkerAttributeCapabilityList = &sbSMf
+var _WorkerAttributeCapabilityList_member = &sos9y
+
+var WorkerCapabilities = &sFpem
+var WorkerCapabilities_amounts = &sPy12
+var WorkerCapabilities_attributes = &sGylo
+
+var _WorkerId = &st60x
+
+var _WorkerSearchSummaries = &sWXO4
+var _WorkerSearchSummaries_member = &sY56R
+
+var WorkerSearchSummary = &s3f3Q
+var WorkerSearchSummary_fleetId = &sK2IT
+var WorkerSearchSummary_workerId = &s78yl
+var WorkerSearchSummary_status = &svgPh
+var WorkerSearchSummary_hostProperties = &sjHcr
+var WorkerSearchSummary_createdBy = &sv3NZ
+var WorkerSearchSummary_createdAt = &smUpM
+var WorkerSearchSummary_updatedBy = &sXkse
+var WorkerSearchSummary_updatedAt = &s7g5M
+
+var WorkerSessionSummary = &sVrvj
+var WorkerSessionSummary_sessionId = &sSWp7
+var WorkerSessionSummary_queueId = &sowWM
+var WorkerSessionSummary_jobId = &sA59R
+var WorkerSessionSummary_startedAt = &sM7fB
+var WorkerSessionSummary_lifecycleStatus = &sb7MB
+var WorkerSessionSummary_endedAt = &swLrZ
+var WorkerSessionSummary_targetLifecycleStatus = &skTH4
+
+var WorkerStatus = &s0rX5
+var WorkerStatus_CREATED = &sMAeV
+var WorkerStatus_STARTED = &sCio5
+var WorkerStatus_STOPPING = &sJFXL
+var WorkerStatus_STOPPED = &sCiqw
+var WorkerStatus_NOT_RESPONDING = &s9Bm1
+var WorkerStatus_NOT_COMPATIBLE = &sswcM
+var WorkerStatus_RUNNING = &s3eOS
+var WorkerStatus_IDLE = &sgcqn
+
+var _WorkerSummaries = &sXhjT
+var _WorkerSummaries_member = &sZEQA
+
+var WorkerSummary = &sQv2G
+var WorkerSummary_farmId = &sTwYm
+var WorkerSummary_fleetId = &seCF7
+var WorkerSummary_workerId = &swjMr
+var WorkerSummary_hostProperties = &sGIfn
+var WorkerSummary_status = &sMJY9
+var WorkerSummary_log = &sxc1r
+var WorkerSummary_createdAt = &sbqPh
+var WorkerSummary_createdBy = &soQUB
+var WorkerSummary_updatedAt = &s3Zzm
+var WorkerSummary_updatedBy = &sa3Ye
+
+var AssociateMemberToFarmRequest = &sutgt
+var AssociateMemberToFarmRequest_farmId = &sN63Z
+var AssociateMemberToFarmRequest_principalType = &stIcT
+var AssociateMemberToFarmRequest_identityStoreId = &sGHg6
+var AssociateMemberToFarmRequest_membershipLevel = &s49lr
+var AssociateMemberToFarmRequest_principalId = &swKuL
+var AssociateMemberToFarmRequest_identityCenterRegion = &se76T
+
+var AssociateMemberToFarmResponse = &svABg
+
+var AssociateMemberToFleetRequest = &ssmor
+var AssociateMemberToFleetRequest_farmId = &siJav
+var AssociateMemberToFleetRequest_fleetId = &sND36
+var AssociateMemberToFleetRequest_principalType = &sV7Hs
+var AssociateMemberToFleetRequest_identityStoreId = &s4xqe
+var AssociateMemberToFleetRequest_membershipLevel = &s2JwQ
+var AssociateMemberToFleetRequest_principalId = &sBpbn
+var AssociateMemberToFleetRequest_identityCenterRegion = &sJDIZ
+
+var AssociateMemberToFleetResponse = &seNMA
+
+var AssociateMemberToJobRequest = &sOcoV
+var AssociateMemberToJobRequest_farmId = &sXxN4
+var AssociateMemberToJobRequest_queueId = &s73hv
+var AssociateMemberToJobRequest_jobId = &sChMe
+var AssociateMemberToJobRequest_principalType = &s1wRc
+var AssociateMemberToJobRequest_identityStoreId = &sRPp8
+var AssociateMemberToJobRequest_membershipLevel = &sfSTv
+var AssociateMemberToJobRequest_principalId = &sk4qh
+var AssociateMemberToJobRequest_identityCenterRegion = &sGY7D
+
+var AssociateMemberToJobResponse = &syPRU
+
+var AssociateMemberToQueueRequest = &sOG9K
+var AssociateMemberToQueueRequest_farmId = &smnr4
+var AssociateMemberToQueueRequest_queueId = &sky9u
+var AssociateMemberToQueueRequest_principalType = &scpyp
+var AssociateMemberToQueueRequest_identityStoreId = &s1VWb
+var AssociateMemberToQueueRequest_membershipLevel = &sStjj
+var AssociateMemberToQueueRequest_principalId = &sTH5u
+var AssociateMemberToQueueRequest_identityCenterRegion = &sQjNQ
+
+var AssociateMemberToQueueResponse = &sx2HR
+
+var AssumeFleetRoleForReadRequest = &szn4a
+var AssumeFleetRoleForReadRequest_farmId = &sjHoT
+var AssumeFleetRoleForReadRequest_fleetId = &sc0fU
+
+var AssumeFleetRoleForReadResponse = &sghxn
+var AssumeFleetRoleForReadResponse_credentials = &sO3De
+
+var AssumeFleetRoleForWorkerRequest = &slbCS
+var AssumeFleetRoleForWorkerRequest_farmId = &seSiX
+var AssumeFleetRoleForWorkerRequest_fleetId = &s4siZ
+var AssumeFleetRoleForWorkerRequest_workerId = &saTxU
+
+var AssumeFleetRoleForWorkerResponse = &sqqzT
+var AssumeFleetRoleForWorkerResponse_credentials = &shbIZ
+
+var AssumeQueueRoleForReadRequest = &sLi4j
+var AssumeQueueRoleForReadRequest_farmId = &sDp6h
+var AssumeQueueRoleForReadRequest_queueId = &sr5t7
+
+var AssumeQueueRoleForReadResponse = &s2Hs3
+var AssumeQueueRoleForReadResponse_credentials = &sD1uO
+
+var AssumeQueueRoleForUserRequest = &sIN3o
+var AssumeQueueRoleForUserRequest_farmId = &sUFJq
+var AssumeQueueRoleForUserRequest_queueId = &sTxrw
+
+var AssumeQueueRoleForUserResponse = &squer
+var AssumeQueueRoleForUserResponse_credentials = &sBqgT
+
+var AssumeQueueRoleForWorkerRequest = &sl4uQ
+var AssumeQueueRoleForWorkerRequest_farmId = &s6ccT
+var AssumeQueueRoleForWorkerRequest_fleetId = &sKq3Y
+var AssumeQueueRoleForWorkerRequest_workerId = &syPLR
+var AssumeQueueRoleForWorkerRequest_queueId = &s9u1q
+
+var AssumeQueueRoleForWorkerResponse = &sBdgn
+var AssumeQueueRoleForWorkerResponse_credentials = &sS6Ps
+
+var BatchGetJobEntityRequest = &sL20z
+var BatchGetJobEntityRequest_farmId = &sMvwJ
+var BatchGetJobEntityRequest_fleetId = &sMNeh
+var BatchGetJobEntityRequest_workerId = &sUnt5
+var BatchGetJobEntityRequest_identifiers = &sOh66
+
+var BatchGetJobEntityResponse = &sUNSS
+var BatchGetJobEntityResponse_entities = &sHehm
+var BatchGetJobEntityResponse_errors = &sPEeg
+
+var BatchGetJobRequest = &swdaz
+var BatchGetJobRequest_identifiers = &sasMm
+
+var BatchGetJobResponse = &snGlr
+var BatchGetJobResponse_jobs = &sPGmH
+var BatchGetJobResponse_errors = &sZF7d
+
+var BatchGetSessionActionRequest = &s8Ph6
+var BatchGetSessionActionRequest_identifiers = &s6jQs
+
+var BatchGetSessionActionResponse = &shGQi
+var BatchGetSessionActionResponse_sessionActions = &s8nbW
+var BatchGetSessionActionResponse_errors = &srRGL
+
+var BatchGetSessionRequest = &sLRbj
+var BatchGetSessionRequest_identifiers = &sqIRo
+
+var BatchGetSessionResponse = &sHZAg
+var BatchGetSessionResponse_sessions = &sdOkH
+var BatchGetSessionResponse_errors = &s2Lq9
+
+var BatchGetStepRequest = &siDMT
+var BatchGetStepRequest_identifiers = &sc2pn
+
+var BatchGetStepResponse = &so8BE
+var BatchGetStepResponse_steps = &sFrCV
+var BatchGetStepResponse_errors = &scq6m
+
+var BatchGetTaskRequest = &s2SiK
+var BatchGetTaskRequest_identifiers = &sLGba
+
+var BatchGetTaskResponse = &sYFUG
+var BatchGetTaskResponse_tasks = &sMNfq
+var BatchGetTaskResponse_errors = &sPtKa
+
+var BatchGetWorkerRequest = &si91q
+var BatchGetWorkerRequest_identifiers = &sNP9k
+
+var BatchGetWorkerResponse = &sfZhG
+var BatchGetWorkerResponse_workers = &s4X9i
+var BatchGetWorkerResponse_errors = &sNscv
+
+var BatchUpdateJobRequest = &s6X8Q
+var BatchUpdateJobRequest_clientToken = &siq6x
+var BatchUpdateJobRequest_jobs = &swcLE
+
+var BatchUpdateJobResponse = &s7sFt
+var BatchUpdateJobResponse_errors = &sVAz1
+
+var BatchUpdateTaskRequest = &sJZx3
+var BatchUpdateTaskRequest_clientToken = &sHcKB
+var BatchUpdateTaskRequest_tasks = &sJqet
+
+var BatchUpdateTaskResponse = &sahd6
+var BatchUpdateTaskResponse_errors = &sOn6T
+
+var CopyJobTemplateRequest = &sWLmP
+var CopyJobTemplateRequest_farmId = &scIQi
+var CopyJobTemplateRequest_queueId = &siK1r
+var CopyJobTemplateRequest_jobId = &snfhY
+var CopyJobTemplateRequest_targetS3Location = &sfca2
+
+var CopyJobTemplateResponse = &s2Fsx
+var CopyJobTemplateResponse_templateType = &sbn3P
+
+var CreateBudgetRequest = &sF9qV
+var CreateBudgetRequest_farmId = &sMGQz
+var CreateBudgetRequest_displayName = &sr1yG
+var CreateBudgetRequest_description = &s0U7C
+var CreateBudgetRequest_clientToken = &sTiQ0
+var CreateBudgetRequest_usageTrackingResource = &sIKJg
+var CreateBudgetRequest_approximateDollarLimit = &s6nKN
+var CreateBudgetRequest_actions = &sdvqa
+var CreateBudgetRequest_schedule = &sWCx2
+var CreateBudgetRequest_tags = &sOzcD
+
+var CreateBudgetResponse = &sKcGB
+var CreateBudgetResponse_budgetId = &sNHc5
+
+var CreateFarmRequest = &swLmu
+var CreateFarmRequest_clientToken = &s32Xx
+var CreateFarmRequest_displayName = &sKGfj
+var CreateFarmRequest_description = &sbFR3
+var CreateFarmRequest_kmsKeyArn = &sEthu
+var CreateFarmRequest_costScaleFactor = &sSyPL
+var CreateFarmRequest_tags = &smtL0
+
+var CreateFarmResponse = &s6slK
+var CreateFarmResponse_farmId = &s1f2H
+
+var CreateFleetRequest = &snmcW
+var CreateFleetRequest_farmId = &sSjDQ
+var CreateFleetRequest_clientToken = &sIhyq
+var CreateFleetRequest_displayName = &sbv2s
+var CreateFleetRequest_description = &sVaux
+var CreateFleetRequest_roleArn = &s9oF7
+var CreateFleetRequest_minWorkerCount = &swVxx
+var CreateFleetRequest_maxWorkerCount = &sacyP
+var CreateFleetRequest_configuration = &s1CGd
+var CreateFleetRequest_tags = &s5r34
+var CreateFleetRequest_hostConfiguration = &sRebg
+
+var CreateFleetResponse = &s0xMf
+var CreateFleetResponse_fleetId = &sIHOK
+
+var CreateJobRequest = &spVoL
+var CreateJobRequest_farmId = &srVNn
+var CreateJobRequest_queueId = &skj0R
+var CreateJobRequest_clientToken = &ss35Y
+var CreateJobRequest_template = &sQJY2
+var CreateJobRequest_templateType = &suYyQ
+var CreateJobRequest_priority = &srObC
+var CreateJobRequest_parameters = &s2mWD
+var CreateJobRequest_attachments = &sHQTy
+var CreateJobRequest_storageProfileId = &sdF8C
+var CreateJobRequest_targetTaskRunStatus = &sF0I6
+var CreateJobRequest_maxFailedTasksCount = &sXJAS
+var CreateJobRequest_maxRetriesPerTask = &sR4rG
+var CreateJobRequest_maxWorkerCount = &sXmJF
+var CreateJobRequest_sourceJobId = &skMjJ
+var CreateJobRequest_nameOverride = &sE5yJ
+var CreateJobRequest_descriptionOverride = &sQ159
+var CreateJobRequest_tags = &sfEAQ
+
+var CreateJobResponse = &sqkAw
+var CreateJobResponse_jobId = &sjpmv
+
+var CreateLicenseEndpointRequest = &sohcO
+var CreateLicenseEndpointRequest_clientToken = &sK5bq
+var CreateLicenseEndpointRequest_vpcId = &sSunF
+var CreateLicenseEndpointRequest_subnetIds = &sopQb
+var CreateLicenseEndpointRequest_securityGroupIds = &sljFB
+var CreateLicenseEndpointRequest_tags = &sM4Ot
+
+var CreateLicenseEndpointResponse = &sMKNy
+var CreateLicenseEndpointResponse_licenseEndpointId = &so3mc
+
+var CreateLimitRequest = &sfLJl
+var CreateLimitRequest_farmId = &sACWA
+var CreateLimitRequest_clientToken = &sg4fj
+var CreateLimitRequest_displayName = &s8OR5
+var CreateLimitRequest_amountRequirementName = &swozZ
+var CreateLimitRequest_maxCount = &slOqg
+var CreateLimitRequest_description = &sBqAe
+
+var CreateLimitResponse = &sEbHE
+var CreateLimitResponse_limitId = &skczo
+
+var CreateMonitorRequest = &s7YA3
+var CreateMonitorRequest_clientToken = &suSJR
+var CreateMonitorRequest_displayName = &sxIbA
+var CreateMonitorRequest_identityCenterInstanceArn = &sE8x6
+var CreateMonitorRequest_identityCenterRegion = &sf4nN
+var CreateMonitorRequest_subdomain = &sajI6
+var CreateMonitorRequest_roleArn = &sD3dH
+var CreateMonitorRequest_tags = &sJHey
+
+var CreateMonitorResponse = &su7c7
+var CreateMonitorResponse_monitorId = &sAjph
+var CreateMonitorResponse_identityCenterApplicationArn = &sNp92
+
+var CreateQueueEnvironmentRequest = &suqlD
+var CreateQueueEnvironmentRequest_farmId = &sxZ5n
+var CreateQueueEnvironmentRequest_queueId = &sGupw
+var CreateQueueEnvironmentRequest_clientToken = &sFX4V
+var CreateQueueEnvironmentRequest_priority = &slfm1
+var CreateQueueEnvironmentRequest_templateType = &swwew
+var CreateQueueEnvironmentRequest_template = &sgRPS
+
+var CreateQueueEnvironmentResponse = &sbcbK
+var CreateQueueEnvironmentResponse_queueEnvironmentId = &s6aGr
+
+var CreateQueueFleetAssociationRequest = &sDpkC
+var CreateQueueFleetAssociationRequest_farmId = &siZWG
+var CreateQueueFleetAssociationRequest_queueId = &sPUn0
+var CreateQueueFleetAssociationRequest_fleetId = &sd8rQ
+
+var CreateQueueFleetAssociationResponse = &sv7fy
+
+var CreateQueueRequest = &srLzo
+var CreateQueueRequest_farmId = &seaOY
+var CreateQueueRequest_clientToken = &sBCvP
+var CreateQueueRequest_displayName = &sAwm8
+var CreateQueueRequest_description = &sSgzJ
+var CreateQueueRequest_defaultBudgetAction = &sF2Lc
+var CreateQueueRequest_jobAttachmentSettings = &sKCXy
+var CreateQueueRequest_roleArn = &sFaua
+var CreateQueueRequest_jobRunAsUser = &sOysA
+var CreateQueueRequest_requiredFileSystemLocationNames = &sNosc
+var CreateQueueRequest_allowedStorageProfileIds = &sd97y
+var CreateQueueRequest_tags = &sNHiK
+var CreateQueueRequest_schedulingConfiguration = &sw9f4
+
+var CreateQueueLimitAssociationRequest = &skRVD
+var CreateQueueLimitAssociationRequest_farmId = &sCx16
+var CreateQueueLimitAssociationRequest_queueId = &sjymd
+var CreateQueueLimitAssociationRequest_limitId = &sE3K3
+
+var CreateQueueLimitAssociationResponse = &sCGKb
+
+var CreateQueueResponse = &sTLLu
+var CreateQueueResponse_queueId = &snLkw
+
+var CreateStorageProfileRequest = &sJ8O6
+var CreateStorageProfileRequest_farmId = &sGJDR
+var CreateStorageProfileRequest_clientToken = &seHIr
+var CreateStorageProfileRequest_displayName = &svy5y
+var CreateStorageProfileRequest_osFamily = &sf3xv
+var CreateStorageProfileRequest_fileSystemLocations = &s9gQg
+
+var CreateStorageProfileResponse = &sUhGS
+var CreateStorageProfileResponse_storageProfileId = &stUi8
+
+var CreateWorkerRequest = &sCbmM
+var CreateWorkerRequest_farmId = &sMWuT
+var CreateWorkerRequest_fleetId = &sulQb
+var CreateWorkerRequest_hostProperties = &sqXhJ
+var CreateWorkerRequest_clientToken = &sjcGt
+var CreateWorkerRequest_tags = &sZ7te
+
+var CreateWorkerResponse = &sUL4h
+var CreateWorkerResponse_workerId = &s5yy5
+
+var DeleteBudgetRequest = &srEtV
+var DeleteBudgetRequest_farmId = &sW08Z
+var DeleteBudgetRequest_budgetId = &sbItN
+
+var DeleteBudgetResponse = &sQfPV
+
+var DeleteFarmRequest = &skHbl
+var DeleteFarmRequest_farmId = &szYrv
+
+var DeleteFarmResponse = &s1h7G
+
+var DeleteFleetRequest = &s7UIn
+var DeleteFleetRequest_farmId = &sQG1X
+var DeleteFleetRequest_fleetId = &swCVj
+var DeleteFleetRequest_clientToken = &sCrTV
+
+var DeleteFleetResponse = &sCCln
+
+var DeleteLicenseEndpointRequest = &saPA3
+var DeleteLicenseEndpointRequest_licenseEndpointId = &sGSS2
+
+var DeleteLicenseEndpointResponse = &sjFaf
+
+var DeleteLimitRequest = &sCK2n
+var DeleteLimitRequest_farmId = &sLC3P
+var DeleteLimitRequest_limitId = &sA0YK
+
+var DeleteLimitResponse = &sKXuf
+
+var DeleteMeteredProductRequest = &sDwYV
+var DeleteMeteredProductRequest_licenseEndpointId = &sjtgt
+var DeleteMeteredProductRequest_productId = &sVP81
+
+var DeleteMeteredProductResponse = &sRWSv
+
+var DeleteMonitorRequest = &sieRq
+var DeleteMonitorRequest_monitorId = &skk9Y
+
+var DeleteMonitorResponse = &sLjeF
+
+var DeleteQueueEnvironmentRequest = &sWKT5
+var DeleteQueueEnvironmentRequest_farmId = &sKUdb
+var DeleteQueueEnvironmentRequest_queueId = &sIfyx
+var DeleteQueueEnvironmentRequest_queueEnvironmentId = &s3QUE
+
+var DeleteQueueEnvironmentResponse = &stEFm
+
+var DeleteQueueFleetAssociationRequest = &sdEV0
+var DeleteQueueFleetAssociationRequest_farmId = &shwO3
+var DeleteQueueFleetAssociationRequest_queueId = &sDdbB
+var DeleteQueueFleetAssociationRequest_fleetId = &spOuC
+
+var DeleteQueueFleetAssociationResponse = &smPxt
+
+var DeleteQueueRequest = &szn1T
+var DeleteQueueRequest_farmId = &syKuz
+var DeleteQueueRequest_queueId = &sDhlK
+
+var DeleteQueueLimitAssociationRequest = &sqTIa
+var DeleteQueueLimitAssociationRequest_farmId = &sEGk9
+var DeleteQueueLimitAssociationRequest_queueId = &sPnVz
+var DeleteQueueLimitAssociationRequest_limitId = &sOTsU
+
+var DeleteQueueLimitAssociationResponse = &sNLC2
+
+var DeleteQueueResponse = &sHJ6F
+
+var DeleteStorageProfileRequest = &sEfNm
+var DeleteStorageProfileRequest_farmId = &s72Fx
+var DeleteStorageProfileRequest_storageProfileId = &sbZ89
+
+var DeleteStorageProfileResponse = &sZW26
+
+var DeleteVolumeRequest = &s20Lf
+var DeleteVolumeRequest_farmId = &sBDz2
+var DeleteVolumeRequest_fleetId = &sx8RA
+var DeleteVolumeRequest_volumeId = &s58q3
+
+var DeleteVolumeResponse = &sXW1H
+
+var DeleteWorkerRequest = &sLasv
+var DeleteWorkerRequest_farmId = &sM1a8
+var DeleteWorkerRequest_fleetId = &sy8ZV
+var DeleteWorkerRequest_workerId = &sgX0F
+
+var DeleteWorkerResponse = &s6Lw8
+
+var DisassociateMemberFromFarmRequest = &sANtX
+var DisassociateMemberFromFarmRequest_farmId = &s01eJ
+var DisassociateMemberFromFarmRequest_principalId = &stI77
+
+var DisassociateMemberFromFarmResponse = &s4Mnr
+
+var DisassociateMemberFromFleetRequest = &sfub2
+var DisassociateMemberFromFleetRequest_farmId = &s6RrL
+var DisassociateMemberFromFleetRequest_fleetId = &sObFp
+var DisassociateMemberFromFleetRequest_principalId = &sA6W2
+
+var DisassociateMemberFromFleetResponse = &sDXt0
+
+var DisassociateMemberFromJobRequest = &sMelW
+var DisassociateMemberFromJobRequest_farmId = &sGYPl
+var DisassociateMemberFromJobRequest_queueId = &sYLqA
+var DisassociateMemberFromJobRequest_jobId = &sAuYV
+var DisassociateMemberFromJobRequest_principalId = &s5W5R
+
+var DisassociateMemberFromJobResponse = &sx6c0
+
+var DisassociateMemberFromQueueRequest = &sHeJh
+var DisassociateMemberFromQueueRequest_farmId = &s8u4O
+var DisassociateMemberFromQueueRequest_queueId = &s54Ll
+var DisassociateMemberFromQueueRequest_principalId = &sHv6b
+
+var DisassociateMemberFromQueueResponse = &sRYo3
+
+var GetBudgetRequest = &sLeL5
+var GetBudgetRequest_farmId = &srBVf
+var GetBudgetRequest_budgetId = &sloMp
+
+var GetBudgetResponse = &sioPy
+var GetBudgetResponse_budgetId = &s1BGr
+var GetBudgetResponse_usageTrackingResource = &slfAl
+var GetBudgetResponse_status = &sfv9N
+var GetBudgetResponse_displayName = &sjYTY
+var GetBudgetResponse_approximateDollarLimit = &s03Vj
+var GetBudgetResponse_usages = &sUsU0
+var GetBudgetResponse_createdBy = &sdX92
+var GetBudgetResponse_createdAt = &sObuW
+var GetBudgetResponse_updatedBy = &seDCn
+var GetBudgetResponse_updatedAt = &s8edT
+var GetBudgetResponse_description = &sU9GD
+var GetBudgetResponse_actions = &smKTl
+var GetBudgetResponse_schedule = &suuDp
+var GetBudgetResponse_queueStoppedAt = &sKZ5Y
+
+var GetFarmRequest = &sN7Fx
+var GetFarmRequest_farmId = &szC70
+
+var GetFarmResponse = &s3mIv
+var GetFarmResponse_farmId = &s1G7E
+var GetFarmResponse_displayName = &stAz4
+var GetFarmResponse_kmsKeyArn = &sPopJ
+var GetFarmResponse_createdAt = &sAIF7
+var GetFarmResponse_createdBy = &swxKH
+var GetFarmResponse_updatedAt = &s3F9D
+var GetFarmResponse_updatedBy = &sZR6d
+var GetFarmResponse_description = &szin1
+var GetFarmResponse_costScaleFactor = &stQEW
+
+var GetFleetRequest = &sDkxA
+var GetFleetRequest_farmId = &seoZD
+var GetFleetRequest_fleetId = &sVRuH
+
+var GetFleetResponse = &stSQv
+var GetFleetResponse_fleetId = &s6QcY
+var GetFleetResponse_farmId = &sGd6o
+var GetFleetResponse_displayName = &six31
+var GetFleetResponse_status = &s043E
+var GetFleetResponse_statusMessage = &sixuP
+var GetFleetResponse_autoScalingStatus = &sGCWK
+var GetFleetResponse_targetWorkerCount = &sDAil
+var GetFleetResponse_workerCount = &s8Usw
+var GetFleetResponse_minWorkerCount = &sCL2X
+var GetFleetResponse_maxWorkerCount = &seLU9
+var GetFleetResponse_configuration = &sn4gN
+var GetFleetResponse_createdAt = &syo2z
+var GetFleetResponse_createdBy = &sMLQs
+var GetFleetResponse_updatedAt = &slyeU
+var GetFleetResponse_updatedBy = &sAMkF
+var GetFleetResponse_description = &sHMwR
+var GetFleetResponse_hostConfiguration = &sKJeS
+var GetFleetResponse_capabilities = &su3XJ
+var GetFleetResponse_roleArn = &sTDsz
+
+var GetJobRequest = &sHXw2
+var GetJobRequest_farmId = &s9WND
+var GetJobRequest_queueId = &sKtNt
+var GetJobRequest_jobId = &sE7uo
+
+var GetJobResponse = &sLbPR
+var GetJobResponse_jobId = &sQss3
+var GetJobResponse_name = &s495I
+var GetJobResponse_lifecycleStatus = &sDnkB
+var GetJobResponse_lifecycleStatusMessage = &sjm1E
+var GetJobResponse_priority = &s939u
+var GetJobResponse_createdAt = &sdKFF
+var GetJobResponse_createdBy = &sOnQb
+var GetJobResponse_updatedAt = &szXsj
+var GetJobResponse_updatedBy = &sG6qh
+var GetJobResponse_startedAt = &s4PaK
+var GetJobResponse_endedAt = &sQC5c
+var GetJobResponse_taskRunStatus = &s8YKd
+var GetJobResponse_targetTaskRunStatus = &sQrYB
+var GetJobResponse_taskRunStatusCounts = &sqpLN
+var GetJobResponse_taskFailureRetryCount = &swL2Y
+var GetJobResponse_storageProfileId = &sc9ak
+var GetJobResponse_maxFailedTasksCount = &s5Bbb
+var GetJobResponse_maxRetriesPerTask = &s3xKQ
+var GetJobResponse_parameters = &s7Ppu
+var GetJobResponse_attachments = &sa0uV
+var GetJobResponse_description = &scPvx
+var GetJobResponse_maxWorkerCount = &sy60s
+var GetJobResponse_sourceJobId = &sBVWH
+
+var GetLicenseEndpointRequest = &sxfc3
+var GetLicenseEndpointRequest_licenseEndpointId = &sNzql
+
+var GetLicenseEndpointResponse = &sAwQe
+var GetLicenseEndpointResponse_licenseEndpointId = &sys4I
+var GetLicenseEndpointResponse_status = &sSmVb
+var GetLicenseEndpointResponse_statusMessage = &sZotP
+var GetLicenseEndpointResponse_vpcId = &sI8Mg
+var GetLicenseEndpointResponse_dnsName = &ssOBK
+var GetLicenseEndpointResponse_subnetIds = &snTbG
+var GetLicenseEndpointResponse_securityGroupIds = &sfpgo
+
+var GetLimitRequest = &sTmGz
+var GetLimitRequest_farmId = &sHQ5Y
+var GetLimitRequest_limitId = &s1GVu
+
+var GetLimitResponse = &skFMz
+var GetLimitResponse_farmId = &sn075
+var GetLimitResponse_limitId = &sBnQx
+var GetLimitResponse_currentCount = &sUJQ9
+var GetLimitResponse_createdAt = &sEQ3G
+var GetLimitResponse_createdBy = &spB8m
+var GetLimitResponse_updatedAt = &sbHOp
+var GetLimitResponse_updatedBy = &sz06r
+var GetLimitResponse_displayName = &sTwah
+var GetLimitResponse_amountRequirementName = &sYX2q
+var GetLimitResponse_maxCount = &s0dCw
+var GetLimitResponse_description = &sOcdu
+
+var GetMonitorRequest = &sBzXV
+var GetMonitorRequest_monitorId = &sMFqi
+
+var GetMonitorResponse = &sjsRE
+var GetMonitorResponse_monitorId = &s4A9Q
+var GetMonitorResponse_displayName = &s0niv
+var GetMonitorResponse_subdomain = &sZSFR
+var GetMonitorResponse_url = &sJejR
+var GetMonitorResponse_roleArn = &st3d4
+var GetMonitorResponse_identityCenterInstanceArn = &sRrJ0
+var GetMonitorResponse_identityCenterRegion = &sdBFz
+var GetMonitorResponse_identityCenterApplicationArn = &sHzy9
+var GetMonitorResponse_createdAt = &scExZ
+var GetMonitorResponse_createdBy = &sCAQf
+var GetMonitorResponse_updatedAt = &spNfh
+var GetMonitorResponse_updatedBy = &s5LxQ
+
+var GetMonitorSettingsRequest = &smwXD
+var GetMonitorSettingsRequest_monitorId = &s4C7V
+
+var GetMonitorSettingsResponse = &sA5q3
+var GetMonitorSettingsResponse_settings = &s0YhJ
+
+var GetQueueEnvironmentRequest = &scf3r
+var GetQueueEnvironmentRequest_farmId = &s3vZL
+var GetQueueEnvironmentRequest_queueId = &sPI1c
+var GetQueueEnvironmentRequest_queueEnvironmentId = &smn1H
+
+var GetQueueEnvironmentResponse = &sHea9
+var GetQueueEnvironmentResponse_queueEnvironmentId = &slX4w
+var GetQueueEnvironmentResponse_name = &sEEwh
+var GetQueueEnvironmentResponse_priority = &sUJkO
+var GetQueueEnvironmentResponse_templateType = &sz54H
+var GetQueueEnvironmentResponse_template = &szqrO
+var GetQueueEnvironmentResponse_createdAt = &sC5fE
+var GetQueueEnvironmentResponse_createdBy = &s8GBB
+var GetQueueEnvironmentResponse_updatedAt = &sDMVK
+var GetQueueEnvironmentResponse_updatedBy = &sRbL4
+
+var GetQueueFleetAssociationRequest = &sKsru
+var GetQueueFleetAssociationRequest_farmId = &sV4aX
+var GetQueueFleetAssociationRequest_queueId = &sVyQH
+var GetQueueFleetAssociationRequest_fleetId = &sZv2N
+
+var GetQueueFleetAssociationResponse = &sChcU
+var GetQueueFleetAssociationResponse_queueId = &s2dr3
+var GetQueueFleetAssociationResponse_fleetId = &sMSFH
+var GetQueueFleetAssociationResponse_status = &sLigw
+var GetQueueFleetAssociationResponse_createdAt = &sIomY
+var GetQueueFleetAssociationResponse_createdBy = &s1I6R
+var GetQueueFleetAssociationResponse_updatedAt = &sU79D
+var GetQueueFleetAssociationResponse_updatedBy = &s8o88
+
+var GetQueueRequest = &sBhRl
+var GetQueueRequest_farmId = &stGYZ
+var GetQueueRequest_queueId = &s0Kk3
+
+var GetQueueLimitAssociationRequest = &spohS
+var GetQueueLimitAssociationRequest_farmId = &smtdt
+var GetQueueLimitAssociationRequest_queueId = &sg408
+var GetQueueLimitAssociationRequest_limitId = &s90zp
+
+var GetQueueLimitAssociationResponse = &sTvYD
+var GetQueueLimitAssociationResponse_queueId = &sRSGc
+var GetQueueLimitAssociationResponse_limitId = &skYYS
+var GetQueueLimitAssociationResponse_status = &sNDZs
+var GetQueueLimitAssociationResponse_createdAt = &sTV75
+var GetQueueLimitAssociationResponse_createdBy = &sO84p
+var GetQueueLimitAssociationResponse_updatedAt = &scylV
+var GetQueueLimitAssociationResponse_updatedBy = &s6Y9i
+
+var GetQueueResponse = &sdBeb
+var GetQueueResponse_farmId = &su083
+var GetQueueResponse_queueId = &s7YSX
+var GetQueueResponse_displayName = &sOHYt
+var GetQueueResponse_status = &saoVN
+var GetQueueResponse_defaultBudgetAction = &sucGw
+var GetQueueResponse_blockedReason = &sqib5
+var GetQueueResponse_createdAt = &sfo4C
+var GetQueueResponse_createdBy = &syIyt
+var GetQueueResponse_updatedAt = &szMjF
+var GetQueueResponse_updatedBy = &sRlQF
+var GetQueueResponse_description = &sTt37
+var GetQueueResponse_jobAttachmentSettings = &sDzcU
+var GetQueueResponse_roleArn = &sDov9
+var GetQueueResponse_requiredFileSystemLocationNames = &stFFQ
+var GetQueueResponse_allowedStorageProfileIds = &sPcie
+var GetQueueResponse_jobRunAsUser = &sbNLq
+var GetQueueResponse_schedulingConfiguration = &sWjqU
+
+var GetSessionActionRequest = &skJEI
+var GetSessionActionRequest_farmId = &sbpBQ
+var GetSessionActionRequest_queueId = &smVf4
+var GetSessionActionRequest_jobId = &sxiLC
+var GetSessionActionRequest_sessionActionId = &suXDo
+
+var GetSessionActionResponse = &srbfr
+var GetSessionActionResponse_sessionActionId = &sk5JO
+var GetSessionActionResponse_status = &sheWw
+var GetSessionActionResponse_startedAt = &sacYm
+var GetSessionActionResponse_endedAt = &smjlo
+var GetSessionActionResponse_workerUpdatedAt = &sAnlP
+var GetSessionActionResponse_progressPercent = &sqVWP
+var GetSessionActionResponse_manifests = &sIGEo
+var GetSessionActionResponse_sessionId = &sQiND
+var GetSessionActionResponse_processExitCode = &sFdc1
+var GetSessionActionResponse_progressMessage = &sIHX9
+var GetSessionActionResponse_acquiredLimits = &s7xCh
+var GetSessionActionResponse_definition = &sHH6S
+
+var GetSessionRequest = &sNEXQ
+var GetSessionRequest_farmId = &sBY8B
+var GetSessionRequest_queueId = &spq4L
+var GetSessionRequest_jobId = &sayjl
+var GetSessionRequest_sessionId = &szJiO
+
+var GetSessionResponse = &s1wt8
+var GetSessionResponse_sessionId = &sTeA3
+var GetSessionResponse_fleetId = &sO8Mz
+var GetSessionResponse_workerId = &sSJYJ
+var GetSessionResponse_startedAt = &sTbri
+var GetSessionResponse_lifecycleStatus = &s2k8w
+var GetSessionResponse_endedAt = &s3l4T
+var GetSessionResponse_targetLifecycleStatus = &sTWWB
+var GetSessionResponse_updatedAt = &slMpE
+var GetSessionResponse_updatedBy = &sz7lx
+var GetSessionResponse_log = &sCHqP
+var GetSessionResponse_hostProperties = &sOC0F
+var GetSessionResponse_workerLog = &sJ3Jv
+
+var GetSessionsStatisticsAggregationRequest = &sLYIy
+var GetSessionsStatisticsAggregationRequest_farmId = &s5mSr
+var GetSessionsStatisticsAggregationRequest_nextToken = &sk5lz
+var GetSessionsStatisticsAggregationRequest_maxResults = &swsDG
+var GetSessionsStatisticsAggregationRequest_aggregationId = &s4BkG
+
+var GetSessionsStatisticsAggregationResponse = &sYA2g
+var GetSessionsStatisticsAggregationResponse_statistics = &sPdzh
+var GetSessionsStatisticsAggregationResponse_status = &s4WIF
+var GetSessionsStatisticsAggregationResponse_statusMessage = &s5eeu
+var GetSessionsStatisticsAggregationResponse_nextToken = &sddHw
+
+var GetStepRequest = &sa22H
+var GetStepRequest_farmId = &sjduu
+var GetStepRequest_queueId = &s8wgI
+var GetStepRequest_jobId = &sH8ul
+var GetStepRequest_stepId = &sVEsy
+
+var GetStepResponse = &sqCFE
+var GetStepResponse_stepId = &sd1wB
+var GetStepResponse_name = &sZemh
+var GetStepResponse_lifecycleStatus = &sCmoe
+var GetStepResponse_lifecycleStatusMessage = &suF2B
+var GetStepResponse_taskRunStatus = &s9I3h
+var GetStepResponse_taskRunStatusCounts = &sIDW4
+var GetStepResponse_taskFailureRetryCount = &saC52
+var GetStepResponse_targetTaskRunStatus = &s9WQW
+var GetStepResponse_createdAt = &sBQs3
+var GetStepResponse_createdBy = &sFrz7
+var GetStepResponse_updatedAt = &sHPEs
+var GetStepResponse_updatedBy = &sgypo
+var GetStepResponse_startedAt = &svgAy
+var GetStepResponse_endedAt = &sF7Yy
+var GetStepResponse_dependencyCounts = &sng6I
+var GetStepResponse_requiredCapabilities = &sxyBD
+var GetStepResponse_parameterSpace = &sqM44
+var GetStepResponse_description = &sdPU8
+
+var GetStorageProfileForQueueRequest = &szWkY
+var GetStorageProfileForQueueRequest_farmId = &s6oXL
+var GetStorageProfileForQueueRequest_queueId = &s5A97
+var GetStorageProfileForQueueRequest_storageProfileId = &siTym
+
+var GetStorageProfileForQueueResponse = &sloHH
+var GetStorageProfileForQueueResponse_storageProfileId = &s6QXo
+var GetStorageProfileForQueueResponse_displayName = &sxJ4V
+var GetStorageProfileForQueueResponse_osFamily = &sCIG8
+var GetStorageProfileForQueueResponse_fileSystemLocations = &ssBdV
+
+var GetStorageProfileRequest = &sttm0
+var GetStorageProfileRequest_farmId = &s3zg3
+var GetStorageProfileRequest_storageProfileId = &sRzzV
+
+var GetStorageProfileResponse = &sfQZF
+var GetStorageProfileResponse_storageProfileId = &sKArc
+var GetStorageProfileResponse_displayName = &sbkLG
+var GetStorageProfileResponse_osFamily = &sCCj2
+var GetStorageProfileResponse_createdAt = &sEAPG
+var GetStorageProfileResponse_createdBy = &sfVe7
+var GetStorageProfileResponse_updatedAt = &sx5WG
+var GetStorageProfileResponse_updatedBy = &sCVCd
+var GetStorageProfileResponse_fileSystemLocations = &svgc9
+
+var GetTaskRequest = &sCAn9
+var GetTaskRequest_farmId = &sG2LY
+var GetTaskRequest_queueId = &s2oWt
+var GetTaskRequest_jobId = &sX189
+var GetTaskRequest_stepId = &sZ9CA
+var GetTaskRequest_taskId = &spc3e
+
+var GetTaskResponse = &sJhLf
+var GetTaskResponse_taskId = &sG6ur
+var GetTaskResponse_createdAt = &sftRR
+var GetTaskResponse_createdBy = &sQnXD
+var GetTaskResponse_runStatus = &s1nby
+var GetTaskResponse_targetRunStatus = &sd30Y
+var GetTaskResponse_failureRetryCount = &sFr0M
+var GetTaskResponse_startedAt = &sHM6Q
+var GetTaskResponse_endedAt = &sfOOd
+var GetTaskResponse_updatedAt = &sgs5J
+var GetTaskResponse_updatedBy = &sBVUx
+var GetTaskResponse_latestSessionActionId = &siqdp
+var GetTaskResponse_parameters = &swode
+
+var GetVolumeRequest = &sN6wZ
+var GetVolumeRequest_farmId = &skBLM
+var GetVolumeRequest_fleetId = &srEuO
+var GetVolumeRequest_volumeId = &sjHzY
+
+var GetVolumeResponse = &sotnW
+var GetVolumeResponse_volumeId = &sBsEJ
+var GetVolumeResponse_farmId = &sLdGh
+var GetVolumeResponse_fleetId = &suIp7
+var GetVolumeResponse_state = &sXov5
+var GetVolumeResponse_sizeGiB = &sSPA7
+var GetVolumeResponse_availabilityZoneId = &sqlPE
+var GetVolumeResponse_attachedWorkerId = &sEVrj
+var GetVolumeResponse_volumeType = &sbSO6
+var GetVolumeResponse_iops = &sRwuV
+var GetVolumeResponse_throughputMiB = &sD5lB
+var GetVolumeResponse_createdAt = &sU2ZK
+var GetVolumeResponse_lastAssignedAt = &s5LnB
+var GetVolumeResponse_lastReleasedAt = &sBCTr
+var GetVolumeResponse_expiresAt = &sA86F
+
+var GetWorkerRequest = &scAb9
+var GetWorkerRequest_farmId = &shhau
+var GetWorkerRequest_fleetId = &sZQMB
+var GetWorkerRequest_workerId = &sNOOB
+
+var GetWorkerResponse = &sMbHL
+var GetWorkerResponse_farmId = &sij0G
+var GetWorkerResponse_fleetId = &swIwR
+var GetWorkerResponse_workerId = &sxqLN
+var GetWorkerResponse_hostProperties = &shzjZ
+var GetWorkerResponse_status = &soZEP
+var GetWorkerResponse_log = &se4Jk
+var GetWorkerResponse_createdAt = &snI7I
+var GetWorkerResponse_createdBy = &spRr1
+var GetWorkerResponse_updatedAt = &sz0PB
+var GetWorkerResponse_updatedBy = &sYmOe
+
+var ListAvailableMeteredProductsRequest = &s3VzQ
+var ListAvailableMeteredProductsRequest_nextToken = &sfyA1
+var ListAvailableMeteredProductsRequest_maxResults = &svDDM
+
+var ListAvailableMeteredProductsResponse = &smnKM
+var ListAvailableMeteredProductsResponse_meteredProducts = &sffo4
+var ListAvailableMeteredProductsResponse_nextToken = &sDAfj
+
+var ListBudgetsRequest = &snTRA
+var ListBudgetsRequest_farmId = &sJiuC
+var ListBudgetsRequest_nextToken = &sR9yE
+var ListBudgetsRequest_maxResults = &sDfEQ
+var ListBudgetsRequest_status = &sOX32
+
+var ListBudgetsResponse = &sOAQW
+var ListBudgetsResponse_budgets = &sHpSu
+var ListBudgetsResponse_nextToken = &slqAa
+
+var ListFarmMembersRequest = &sjHk0
+var ListFarmMembersRequest_farmId = &sS3L4
+var ListFarmMembersRequest_nextToken = &sh4cO
+var ListFarmMembersRequest_maxResults = &sDIni
+
+var ListFarmMembersResponse = &sFM6e
+var ListFarmMembersResponse_members = &sSLnA
+var ListFarmMembersResponse_nextToken = &s3KRD
+
+var ListFarmsRequest = &sFDTs
+var ListFarmsRequest_nextToken = &sJBC8
+var ListFarmsRequest_maxResults = &szhne
+var ListFarmsRequest_principalId = &sJYUd
+
+var ListFarmsResponse = &sxst5
+var ListFarmsResponse_farms = &sz6Pc
+var ListFarmsResponse_nextToken = &su1ve
+
+var ListFleetMembersRequest = &sVuEB
+var ListFleetMembersRequest_farmId = &se6S9
+var ListFleetMembersRequest_fleetId = &se5am
+var ListFleetMembersRequest_nextToken = &si4Ln
+var ListFleetMembersRequest_maxResults = &soTbI
+
+var ListFleetMembersResponse = &sWDnB
+var ListFleetMembersResponse_members = &s1uZL
+var ListFleetMembersResponse_nextToken = &sJj4T
+
+var ListFleetsRequest = &sFUyM
+var ListFleetsRequest_farmId = &sBSIM
+var ListFleetsRequest_nextToken = &siWJ7
+var ListFleetsRequest_maxResults = &s7T3j
+var ListFleetsRequest_principalId = &sqdSk
+var ListFleetsRequest_displayName = &snKWp
+var ListFleetsRequest_status = &sUPTj
+
+var ListFleetsResponse = &sjOqK
+var ListFleetsResponse_fleets = &shrBW
+var ListFleetsResponse_nextToken = &sM5ai
+
+var ListJobMembersRequest = &saN5o
+var ListJobMembersRequest_farmId = &svuxh
+var ListJobMembersRequest_queueId = &saOIZ
+var ListJobMembersRequest_jobId = &szXTr
+var ListJobMembersRequest_nextToken = &s4PjH
+var ListJobMembersRequest_maxResults = &snxIF
+
+var ListJobMembersResponse = &sUdQh
+var ListJobMembersResponse_members = &sad8s
+var ListJobMembersResponse_nextToken = &s8TP7
+
+var ListJobParameterDefinitionsRequest = &smdik
+var ListJobParameterDefinitionsRequest_farmId = &sirpT
+var ListJobParameterDefinitionsRequest_queueId = &sW5cs
+var ListJobParameterDefinitionsRequest_jobId = &sLtf6
+var ListJobParameterDefinitionsRequest_nextToken = &slHm3
+var ListJobParameterDefinitionsRequest_maxResults = &sgl8H
+
+var ListJobParameterDefinitionsResponse = &shd9p
+var ListJobParameterDefinitionsResponse_jobParameterDefinitions = &sVTCF
+var ListJobParameterDefinitionsResponse_nextToken = &svJxT
+
+var ListJobsRequest = &s0pNG
+var ListJobsRequest_farmId = &svYX9
+var ListJobsRequest_queueId = &skcnq
+var ListJobsRequest_nextToken = &sQlPM
+var ListJobsRequest_maxResults = &sAMEt
+var ListJobsRequest_principalId = &sbVqc
+
+var ListJobsResponse = &svJOM
+var ListJobsResponse_jobs = &sLjvJ
+var ListJobsResponse_nextToken = &swm0n
+
+var ListLicenseEndpointsRequest = &sOyTL
+var ListLicenseEndpointsRequest_nextToken = &sK92s
+var ListLicenseEndpointsRequest_maxResults = &sWg3O
+
+var ListLicenseEndpointsResponse = &sHYeA
+var ListLicenseEndpointsResponse_licenseEndpoints = &sCzBF
+var ListLicenseEndpointsResponse_nextToken = &sYIP4
+
+var ListLimitsRequest = &sykwR
+var ListLimitsRequest_farmId = &sUCoo
+var ListLimitsRequest_nextToken = &sina8
+var ListLimitsRequest_maxResults = &sz8ER
+
+var ListLimitsResponse = &sIUn5
+var ListLimitsResponse_limits = &sDCEe
+var ListLimitsResponse_nextToken = &sbMeZ
+
+var ListMembershipsRequest = &sV5R4
+var ListMembershipsRequest_nextToken = &s8WIn
+var ListMembershipsRequest_maxResults = &svZne
+var ListMembershipsRequest_principalId = &s4ra2
+var ListMembershipsRequest_identityStoreId = &so26j
+var ListMembershipsRequest_identityCenterRegion = &sC5L3
+var ListMembershipsRequest_resourceTypes = &stIML
+
+var ListMembershipsResponse = &sqmOd
+var ListMembershipsResponse_memberships = &s4Ai2
+var ListMembershipsResponse_nextToken = &sXFqE
+
+var ListMeteredProductsRequest = &siWIZ
+var ListMeteredProductsRequest_licenseEndpointId = &smKIV
+var ListMeteredProductsRequest_nextToken = &slvIc
+var ListMeteredProductsRequest_maxResults = &sNnag
+
+var ListMeteredProductsResponse = &sjJdA
+var ListMeteredProductsResponse_meteredProducts = &sWSil
+var ListMeteredProductsResponse_nextToken = &scTgn
+
+var ListMonitorsRequest = &sCJ8D
+var ListMonitorsRequest_nextToken = &svyGA
+var ListMonitorsRequest_maxResults = &smTYA
+
+var ListMonitorsResponse = &smI9Q
+var ListMonitorsResponse_monitors = &sDcDB
+var ListMonitorsResponse_nextToken = &sva6q
+
+var ListQueueEnvironmentsRequest = &sf8Kj
+var ListQueueEnvironmentsRequest_farmId = &se5Ec
+var ListQueueEnvironmentsRequest_queueId = &sy5NV
+var ListQueueEnvironmentsRequest_nextToken = &smcjb
+var ListQueueEnvironmentsRequest_maxResults = &sjWff
+
+var ListQueueEnvironmentsResponse = &s0OxA
+var ListQueueEnvironmentsResponse_environments = &s0dCP
+var ListQueueEnvironmentsResponse_nextToken = &sKGpY
+
+var ListQueueFleetAssociationsRequest = &sJeA1
+var ListQueueFleetAssociationsRequest_farmId = &sX4jN
+var ListQueueFleetAssociationsRequest_nextToken = &sXPXo
+var ListQueueFleetAssociationsRequest_maxResults = &sLKOs
+var ListQueueFleetAssociationsRequest_queueId = &sK5pH
+var ListQueueFleetAssociationsRequest_fleetId = &slOHU
+
+var ListQueueFleetAssociationsResponse = &sYJq5
+var ListQueueFleetAssociationsResponse_queueFleetAssociations = &sYbsO
+var ListQueueFleetAssociationsResponse_nextToken = &sSY9K
+
+var ListQueueLimitAssociationsRequest = &sqvl8
+var ListQueueLimitAssociationsRequest_farmId = &sqRew
+var ListQueueLimitAssociationsRequest_nextToken = &snWNZ
+var ListQueueLimitAssociationsRequest_maxResults = &s6cFy
+var ListQueueLimitAssociationsRequest_queueId = &swcCa
+var ListQueueLimitAssociationsRequest_limitId = &sqlDu
+
+var ListQueueLimitAssociationsResponse = &sPihi
+var ListQueueLimitAssociationsResponse_queueLimitAssociations = &sp6r1
+var ListQueueLimitAssociationsResponse_nextToken = &saqQl
+
+var ListQueueMembersRequest = &soDRt
+var ListQueueMembersRequest_farmId = &sUNhE
+var ListQueueMembersRequest_queueId = &sAQIr
+var ListQueueMembersRequest_nextToken = &sDPun
+var ListQueueMembersRequest_maxResults = &sbCsv
+
+var ListQueueMembersResponse = &szLWC
+var ListQueueMembersResponse_members = &s36uo
+var ListQueueMembersResponse_nextToken = &sLI5Q
+
+var ListQueuesRequest = &sibIV
+var ListQueuesRequest_farmId = &slpUa
+var ListQueuesRequest_nextToken = &suqru
+var ListQueuesRequest_maxResults = &sL0d4
+var ListQueuesRequest_principalId = &sWrZW
+var ListQueuesRequest_status = &sztXk
+
+var ListQueuesResponse = &sVbTY
+var ListQueuesResponse_queues = &sTTcK
+var ListQueuesResponse_nextToken = &s58Us
+
+var ListSessionActionsRequest = &sDOAW
+var ListSessionActionsRequest_farmId = &sndxo
+var ListSessionActionsRequest_queueId = &sWBTx
+var ListSessionActionsRequest_jobId = &sGyQz
+var ListSessionActionsRequest_nextToken = &si4i0
+var ListSessionActionsRequest_maxResults = &s4alg
+var ListSessionActionsRequest_sessionId = &sXutR
+var ListSessionActionsRequest_taskId = &smVwd
+
+var ListSessionActionsResponse = &s1zKh
+var ListSessionActionsResponse_sessionActions = &s8A77
+var ListSessionActionsResponse_nextToken = &sHtjB
+
+var ListSessionsForWorkerRequest = &sBCJ0
+var ListSessionsForWorkerRequest_farmId = &szu89
+var ListSessionsForWorkerRequest_fleetId = &sBm8Z
+var ListSessionsForWorkerRequest_workerId = &saIJi
+var ListSessionsForWorkerRequest_nextToken = &skXkp
+var ListSessionsForWorkerRequest_maxResults = &saPU4
+
+var ListSessionsForWorkerResponse = &sjroy
+var ListSessionsForWorkerResponse_sessions = &sU8WB
+var ListSessionsForWorkerResponse_nextToken = &smkEO
+
+var ListSessionsRequest = &sKRoi
+var ListSessionsRequest_farmId = &sVQ0C
+var ListSessionsRequest_queueId = &sJE0F
+var ListSessionsRequest_jobId = &sukcS
+var ListSessionsRequest_nextToken = &sJJUr
+var ListSessionsRequest_maxResults = &sdMrb
+
+var ListSessionsResponse = &sB541
+var ListSessionsResponse_sessions = &sM0jB
+var ListSessionsResponse_nextToken = &s2Z79
+
+var ListStepConsumersRequest = &spKd7
+var ListStepConsumersRequest_farmId = &sjF41
+var ListStepConsumersRequest_queueId = &sbtAa
+var ListStepConsumersRequest_jobId = &sihWk
+var ListStepConsumersRequest_stepId = &sxJ6L
+var ListStepConsumersRequest_nextToken = &sYkVk
+var ListStepConsumersRequest_maxResults = &s6ijD
+
+var ListStepConsumersResponse = &su0iW
+var ListStepConsumersResponse_consumers = &sm0T5
+var ListStepConsumersResponse_nextToken = &sdRxN
+
+var ListStepDependenciesRequest = &sMiAc
+var ListStepDependenciesRequest_farmId = &sph9k
+var ListStepDependenciesRequest_queueId = &sXGw4
+var ListStepDependenciesRequest_jobId = &scE4J
+var ListStepDependenciesRequest_stepId = &skTNc
+var ListStepDependenciesRequest_nextToken = &sIAv0
+var ListStepDependenciesRequest_maxResults = &s6eFo
+
+var ListStepDependenciesResponse = &s3ypP
+var ListStepDependenciesResponse_dependencies = &sOY3u
+var ListStepDependenciesResponse_nextToken = &smI0u
+
+var ListStepsRequest = &s8hxY
+var ListStepsRequest_farmId = &snxk6
+var ListStepsRequest_queueId = &s29M9
+var ListStepsRequest_jobId = &sYgqe
+var ListStepsRequest_nextToken = &sXnlA
+var ListStepsRequest_maxResults = &sh0s8
+
+var ListStepsResponse = &sHZco
+var ListStepsResponse_steps = &soCtR
+var ListStepsResponse_nextToken = &subdR
+
+var ListStorageProfilesForQueueRequest = &sOMR3
+var ListStorageProfilesForQueueRequest_farmId = &sI9By
+var ListStorageProfilesForQueueRequest_queueId = &sTcAN
+var ListStorageProfilesForQueueRequest_nextToken = &spYFH
+var ListStorageProfilesForQueueRequest_maxResults = &sGIQj
+
+var ListStorageProfilesForQueueResponse = &sn4qg
+var ListStorageProfilesForQueueResponse_storageProfiles = &stJ45
+var ListStorageProfilesForQueueResponse_nextToken = &sxcwr
+
+var ListStorageProfilesRequest = &sJl8U
+var ListStorageProfilesRequest_farmId = &sFJlB
+var ListStorageProfilesRequest_nextToken = &sZCGS
+var ListStorageProfilesRequest_maxResults = &s5y7s
+
+var ListStorageProfilesResponse = &siV4r
+var ListStorageProfilesResponse_storageProfiles = &svrD2
+var ListStorageProfilesResponse_nextToken = &s3pZb
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var ListTasksRequest = &sFuLv
+var ListTasksRequest_farmId = &sXdc1
+var ListTasksRequest_queueId = &sKWhq
+var ListTasksRequest_jobId = &sUv3b
+var ListTasksRequest_stepId = &sL4mZ
+var ListTasksRequest_nextToken = &seMQy
+var ListTasksRequest_maxResults = &sx1oF
+
+var ListTasksResponse = &s7vmG
+var ListTasksResponse_tasks = &sjxv8
+var ListTasksResponse_nextToken = &sGquG
+
+var ListVolumesRequest = &sjo3D
+var ListVolumesRequest_farmId = &shiGs
+var ListVolumesRequest_fleetId = &s8ic0
+var ListVolumesRequest_nextToken = &sqAg6
+var ListVolumesRequest_maxResults = &sLqx4
+
+var ListVolumesResponse = &sbYOw
+var ListVolumesResponse_volumes = &seSdE
+var ListVolumesResponse_nextToken = &stegV
+
+var ListWorkersRequest = &slazM
+var ListWorkersRequest_farmId = &sYfC6
+var ListWorkersRequest_fleetId = &spYsf
+var ListWorkersRequest_nextToken = &s1GCS
+var ListWorkersRequest_maxResults = &swnwv
+
+var ListWorkersResponse = &sI1p9
+var ListWorkersResponse_workers = &sITeG
+var ListWorkersResponse_nextToken = &s4xUz
+
+var PutMeteredProductRequest = &s4TVC
+var PutMeteredProductRequest_licenseEndpointId = &s2afS
+var PutMeteredProductRequest_productId = &sV03L
+
+var PutMeteredProductResponse = &shpT8
+
+var SearchJobsRequest = &sLR5C
+var SearchJobsRequest_farmId = &spUs0
+var SearchJobsRequest_filterExpressions = &sjxFX
+var SearchJobsRequest_sortExpressions = &sSCbi
+var SearchJobsRequest_itemOffset = &sJNwP
+var SearchJobsRequest_pageSize = &s8JdL
+var SearchJobsRequest_queueIds = &s1oMC
+
+var SearchJobsResponse = &ssqcX
+var SearchJobsResponse_jobs = &s9Nh0
+var SearchJobsResponse_nextItemOffset = &sMOG0
+var SearchJobsResponse_totalResults = &s1XNq
+
+var SearchStepsRequest = &sAQy1
+var SearchStepsRequest_farmId = &sNTZk
+var SearchStepsRequest_filterExpressions = &st9Xa
+var SearchStepsRequest_sortExpressions = &sbi8l
+var SearchStepsRequest_itemOffset = &skig0
+var SearchStepsRequest_pageSize = &sHfKl
+var SearchStepsRequest_queueIds = &swUEM
+var SearchStepsRequest_jobId = &stfJP
+
+var SearchStepsResponse = &sC2A3
+var SearchStepsResponse_steps = &s3XKT
+var SearchStepsResponse_nextItemOffset = &srcxx
+var SearchStepsResponse_totalResults = &sGxCl
+
+var SearchTasksRequest = &sVRpc
+var SearchTasksRequest_farmId = &sQEju
+var SearchTasksRequest_filterExpressions = &swSH3
+var SearchTasksRequest_sortExpressions = &sWEsy
+var SearchTasksRequest_itemOffset = &s1hTZ
+var SearchTasksRequest_pageSize = &sDiJV
+var SearchTasksRequest_queueIds = &skRqk
+var SearchTasksRequest_jobId = &samNm
+
+var SearchTasksResponse = &s04fi
+var SearchTasksResponse_tasks = &sSfZy
+var SearchTasksResponse_nextItemOffset = &secap
+var SearchTasksResponse_totalResults = &sdb0m
+
+var SearchWorkersRequest = &sIK7q
+var SearchWorkersRequest_farmId = &sT23S
+var SearchWorkersRequest_filterExpressions = &s3Ind
+var SearchWorkersRequest_sortExpressions = &sBb2R
+var SearchWorkersRequest_itemOffset = &sTLtK
+var SearchWorkersRequest_pageSize = &sv6uV
+var SearchWorkersRequest_fleetIds = &scI9H
+
+var SearchWorkersResponse = &sJBx2
+var SearchWorkersResponse_workers = &sTpIM
+var SearchWorkersResponse_nextItemOffset = &sdHLO
+var SearchWorkersResponse_totalResults = &syA7L
+
+var StartSessionsStatisticsAggregationRequest = &sqVef
+var StartSessionsStatisticsAggregationRequest_farmId = &s1FlB
+var StartSessionsStatisticsAggregationRequest_resourceIds = &s3ZDo
+var StartSessionsStatisticsAggregationRequest_startTime = &sAKOG
+var StartSessionsStatisticsAggregationRequest_endTime = &saXJT
+var StartSessionsStatisticsAggregationRequest_timezone = &syWhM
+var StartSessionsStatisticsAggregationRequest_period = &sLNnz
+var StartSessionsStatisticsAggregationRequest_groupBy = &scWVK
+var StartSessionsStatisticsAggregationRequest_statistics = &s1x3Y
+
+var StartSessionsStatisticsAggregationResponse = &suNzM
+var StartSessionsStatisticsAggregationResponse_aggregationId = &swUmY
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateBudgetRequest = &s925T
+var UpdateBudgetRequest_farmId = &sa8UP
+var UpdateBudgetRequest_budgetId = &sh9DN
+var UpdateBudgetRequest_clientToken = &s1NhZ
+var UpdateBudgetRequest_displayName = &sBXl4
+var UpdateBudgetRequest_description = &sSwEC
+var UpdateBudgetRequest_status = &skk3l
+var UpdateBudgetRequest_approximateDollarLimit = &swrLH
+var UpdateBudgetRequest_actionsToAdd = &s3RAc
+var UpdateBudgetRequest_actionsToRemove = &sCg3I
+var UpdateBudgetRequest_schedule = &sdixs
+
+var UpdateBudgetResponse = &ssIZF
+
+var UpdateFarmRequest = &slEyT
+var UpdateFarmRequest_farmId = &sBWc4
+var UpdateFarmRequest_displayName = &sITPn
+var UpdateFarmRequest_description = &sp732
+var UpdateFarmRequest_costScaleFactor = &sI21m
+
+var UpdateFarmResponse = &sf8Cg
+
+var UpdateFleetRequest = &sNpqK
+var UpdateFleetRequest_farmId = &swh5r
+var UpdateFleetRequest_fleetId = &smRTQ
+var UpdateFleetRequest_clientToken = &sfEdM
+var UpdateFleetRequest_displayName = &sKlhd
+var UpdateFleetRequest_description = &sp449
+var UpdateFleetRequest_roleArn = &s2E67
+var UpdateFleetRequest_minWorkerCount = &sxdcN
+var UpdateFleetRequest_maxWorkerCount = &sVwgo
+var UpdateFleetRequest_configuration = &sMYIK
+var UpdateFleetRequest_hostConfiguration = &sf8SN
+
+var UpdateFleetResponse = &s6EdC
+
+var UpdateJobRequest = &sE6HE
+var UpdateJobRequest_farmId = &sW7eF
+var UpdateJobRequest_queueId = &slOyL
+var UpdateJobRequest_jobId = &svojb
+var UpdateJobRequest_clientToken = &sqC54
+var UpdateJobRequest_targetTaskRunStatus = &szexb
+var UpdateJobRequest_priority = &snWRt
+var UpdateJobRequest_maxFailedTasksCount = &svcZ2
+var UpdateJobRequest_maxRetriesPerTask = &sasPo
+var UpdateJobRequest_lifecycleStatus = &sBIUn
+var UpdateJobRequest_maxWorkerCount = &svT2B
+var UpdateJobRequest_name = &sv5pj
+var UpdateJobRequest_description = &suxeV
+
+var UpdateJobResponse = &sVW8N
+
+var UpdateLimitRequest = &sVvze
+var UpdateLimitRequest_farmId = &saCJ6
+var UpdateLimitRequest_limitId = &skw09
+var UpdateLimitRequest_displayName = &shvB8
+var UpdateLimitRequest_description = &slkop
+var UpdateLimitRequest_maxCount = &sd4H8
+
+var UpdateLimitResponse = &sDywT
+
+var UpdateMonitorRequest = &sQSAr
+var UpdateMonitorRequest_monitorId = &s9OU7
+var UpdateMonitorRequest_subdomain = &s5flG
+var UpdateMonitorRequest_displayName = &suxOy
+var UpdateMonitorRequest_roleArn = &seD6m
+
+var UpdateMonitorResponse = &s4Oj3
+
+var UpdateMonitorSettingsRequest = &s5A3O
+var UpdateMonitorSettingsRequest_monitorId = &s92HO
+var UpdateMonitorSettingsRequest_settings = &s73BW
+
+var UpdateMonitorSettingsResponse = &sM4jc
+
+var UpdateQueueEnvironmentRequest = &sYjXn
+var UpdateQueueEnvironmentRequest_farmId = &s9g38
+var UpdateQueueEnvironmentRequest_queueId = &shicj
+var UpdateQueueEnvironmentRequest_queueEnvironmentId = &sAxqd
+var UpdateQueueEnvironmentRequest_clientToken = &sf4qe
+var UpdateQueueEnvironmentRequest_priority = &s7Cr2
+var UpdateQueueEnvironmentRequest_templateType = &sEPfq
+var UpdateQueueEnvironmentRequest_template = &sU3m0
+
+var UpdateQueueEnvironmentResponse = &sWSHX
+
+var UpdateQueueFleetAssociationRequest = &sooFW
+var UpdateQueueFleetAssociationRequest_farmId = &s8kqE
+var UpdateQueueFleetAssociationRequest_queueId = &sYo5D
+var UpdateQueueFleetAssociationRequest_fleetId = &sUYAl
+var UpdateQueueFleetAssociationRequest_status = &sSkfU
+
+var UpdateQueueFleetAssociationResponse = &sQABS
+
+var UpdateQueueRequest = &soAcZ
+var UpdateQueueRequest_farmId = &s6WFp
+var UpdateQueueRequest_queueId = &sq5TI
+var UpdateQueueRequest_clientToken = &se4f5
+var UpdateQueueRequest_displayName = &sBNrX
+var UpdateQueueRequest_description = &sHf0v
+var UpdateQueueRequest_defaultBudgetAction = &s2no4
+var UpdateQueueRequest_jobAttachmentSettings = &smOkE
+var UpdateQueueRequest_roleArn = &snmlW
+var UpdateQueueRequest_jobRunAsUser = &sDLO8
+var UpdateQueueRequest_requiredFileSystemLocationNamesToAdd = &sMmub
+var UpdateQueueRequest_requiredFileSystemLocationNamesToRemove = &sEKFF
+var UpdateQueueRequest_allowedStorageProfileIdsToAdd = &s7yGg
+var UpdateQueueRequest_allowedStorageProfileIdsToRemove = &sFdIN
+var UpdateQueueRequest_schedulingConfiguration = &sBvvs
+
+var UpdateQueueLimitAssociationRequest = &sIPGy
+var UpdateQueueLimitAssociationRequest_farmId = &sQKsU
+var UpdateQueueLimitAssociationRequest_queueId = &sh2Jg
+var UpdateQueueLimitAssociationRequest_limitId = &s8RrM
+var UpdateQueueLimitAssociationRequest_status = &sFBbL
+
+var UpdateQueueLimitAssociationResponse = &sxQgK
+
+var UpdateQueueResponse = &sszqL
+
+var UpdateSessionRequest = &sGs4g
+var UpdateSessionRequest_farmId = &sGpwE
+var UpdateSessionRequest_queueId = &sPnl3
+var UpdateSessionRequest_jobId = &sbLEi
+var UpdateSessionRequest_sessionId = &sKaUe
+var UpdateSessionRequest_clientToken = &shDxi
+var UpdateSessionRequest_targetLifecycleStatus = &sqjKM
+
+var UpdateSessionResponse = &sNCvd
+
+var UpdateStepRequest = &s7hw7
+var UpdateStepRequest_farmId = &spSDr
+var UpdateStepRequest_queueId = &sQAfj
+var UpdateStepRequest_jobId = &s70uC
+var UpdateStepRequest_stepId = &s7U7j
+var UpdateStepRequest_clientToken = &sZtFQ
+var UpdateStepRequest_targetTaskRunStatus = &sNKbC
+
+var UpdateStepResponse = &scJul
+
+var UpdateStorageProfileRequest = &su9FV
+var UpdateStorageProfileRequest_farmId = &sZfVJ
+var UpdateStorageProfileRequest_storageProfileId = &sVUFH
+var UpdateStorageProfileRequest_clientToken = &s79oZ
+var UpdateStorageProfileRequest_displayName = &sRW0U
+var UpdateStorageProfileRequest_osFamily = &scdMu
+var UpdateStorageProfileRequest_fileSystemLocationsToAdd = &sSOzW
+var UpdateStorageProfileRequest_fileSystemLocationsToRemove = &sXc0Q
+
+var UpdateStorageProfileResponse = &sa4Qo
+
+var UpdateTaskRequest = &sEntW
+var UpdateTaskRequest_farmId = &sIxWK
+var UpdateTaskRequest_queueId = &sFhkY
+var UpdateTaskRequest_jobId = &s2S0T
+var UpdateTaskRequest_stepId = &sMaH1
+var UpdateTaskRequest_taskId = &sgOar
+var UpdateTaskRequest_clientToken = &sdL6I
+var UpdateTaskRequest_targetRunStatus = &ss6PC
+
+var UpdateTaskResponse = &szNmF
+
+var UpdateWorkerRequest = &sz7Ob
+var UpdateWorkerRequest_farmId = &s1gUc
+var UpdateWorkerRequest_fleetId = &s8tMV
+var UpdateWorkerRequest_workerId = &sTmYv
+var UpdateWorkerRequest_status = &s7fgN
+var UpdateWorkerRequest_capabilities = &sqzdn
+var UpdateWorkerRequest_hostProperties = &srK7t
+
+var UpdateWorkerResponse = &sEvEh
+var UpdateWorkerResponse_log = &spNEc
+var UpdateWorkerResponse_hostConfiguration = &sDwRG
+
+var UpdateWorkerScheduleRequest = &suQcA
+var UpdateWorkerScheduleRequest_farmId = &s8WMb
+var UpdateWorkerScheduleRequest_fleetId = &s3IfE
+var UpdateWorkerScheduleRequest_workerId = &sh4Fi
+var UpdateWorkerScheduleRequest_updatedSessionActions = &shWS3
+
+var UpdateWorkerScheduleResponse = &soWHJ
+var UpdateWorkerScheduleResponse_assignedSessions = &sxrtO
+var UpdateWorkerScheduleResponse_cancelSessionActions = &sqLqZ
+var UpdateWorkerScheduleResponse_desiredWorkerStatus = &sDmiE
+var UpdateWorkerScheduleResponse_updateIntervalSeconds = &sNPqZ
+
+var Deadline = &smithy.ServiceSchema{Schema: &sc5xO, Version: "2023-10-12"}

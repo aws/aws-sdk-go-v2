@@ -11,8 +11,9 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Returns the suppliers configured for a specified procurement portal, including
-// supplier identifiers and associated metadata. For faster, more reliable
+// Returns the allowlisted suppliers for a specified procurement portal, including
+// supplier identifiers and associated metadata. Use this operation to select a
+// supplier identifier for every portal except Coupa. For faster, more reliable
 // responses, use pagination.
 func (c *Client) ListProcurementPortalSuppliers(ctx context.Context, params *ListProcurementPortalSuppliersInput, optFns ...func(*Options)) (*ListProcurementPortalSuppliersOutput, error) {
 	if params == nil {
@@ -94,7 +95,9 @@ func (v *ListProcurementPortalSuppliersOutput) SerializeMembers(s smithy.ShapeSe
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListProcurementPortalSuppliersResponse_NextToken, *v.NextToken)
 	}
-	serializeProcurementPortalSuppliers(s, schemas.ListProcurementPortalSuppliersResponse_ProcurementPortalSuppliers, v.ProcurementPortalSuppliers)
+	if v.ProcurementPortalSuppliers != nil {
+		serializeProcurementPortalSuppliers(s, schemas.ListProcurementPortalSuppliersResponse_ProcurementPortalSuppliers, v.ProcurementPortalSuppliers)
+	}
 }
 func (v *ListProcurementPortalSuppliersOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ListProcurementPortalSuppliersResponse, func(s *smithy.Schema) error {

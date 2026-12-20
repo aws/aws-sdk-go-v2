@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CreateStoreImageTaskResponse><objectKey>__ObjectKey__</objectKey></CreateStoreImageTaskResponse>

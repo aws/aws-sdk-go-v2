@@ -4,2538 +4,2335 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AllQueryStringTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "AllQueryStringTypes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/AllQueryStringTypesInput",
-	Code: 200})
-
-var BodyWithXmlName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "BodyWithXmlName",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/BodyWithXmlName",
-	Code: 200})
-
-var ConstantAndVariableQueryString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "ConstantAndVariableQueryString",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/ConstantAndVariableQueryString?foo=bar",
-	Code: 200})
-
-var ConstantQueryString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "ConstantQueryString",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/ConstantQueryString/{hello}?foo=bar&hello",
-	Code: 200})
-
-var ContentTypeParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "ContentTypeParameters",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/ContentTypeParameters",
-	Code: 200})
-
-var DatetimeOffsets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "DatetimeOffsets",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/DatetimeOffsets",
-	Code: 200})
-
-var EmptyInputAndEmptyOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "EmptyInputAndEmptyOutput",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/EmptyInputAndEmptyOutput",
-	Code: 200})
-
-var EndpointOperation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "EndpointOperation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/EndpointOperation",
-	Code: 200})
-
-var EndpointWithHostLabelHeaderOperation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "EndpointWithHostLabelHeaderOperation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/EndpointWithHostLabelHeaderOperation",
-	Code: 200})
-
-var EndpointWithHostLabelOperation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "EndpointWithHostLabelOperation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/EndpointWithHostLabelOperation",
-	Code: 200})
-
-var FlattenedXmlMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "FlattenedXmlMap",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/FlattenedXmlMap",
-	Code: 200})
-
-var FlattenedXmlMapWithXmlName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "FlattenedXmlMapWithXmlName",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/FlattenedXmlMapWithXmlName",
-	Code: 200})
-
-var FlattenedXmlMapWithXmlNamespace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "FlattenedXmlMapWithXmlNamespace",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/FlattenedXmlMapWithXmlNamespace",
-	Code: 200})
-
-var FractionalSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "FractionalSeconds",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/FractionalSeconds",
-	Code: 200})
-
-var GreetingWithErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "GreetingWithErrors",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/GreetingWithErrors",
-	Code: 200})
-
-var HttpEmptyPrefixHeaders = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpEmptyPrefixHeaders",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/HttpEmptyPrefixHeaders",
-	Code: 200})
-
-var HttpEnumPayload = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpEnumPayload",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/EnumPayload",
-	Code: 200})
-
-var HttpPayloadTraits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpPayloadTraits",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/HttpPayloadTraits",
-	Code: 200})
-
-var HttpPayloadTraitsWithMediaType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpPayloadTraitsWithMediaType",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/HttpPayloadTraitsWithMediaType",
-	Code: 200})
-
-var HttpPayloadWithMemberXmlName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpPayloadWithMemberXmlName",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/HttpPayloadWithMemberXmlName",
-	Code: 200})
-
-var HttpPayloadWithStructure = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpPayloadWithStructure",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/HttpPayloadWithStructure",
-	Code: 200})
-
-var HttpPayloadWithUnion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpPayloadWithUnion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/HttpPayloadWithUnion",
-	Code: 200})
-
-var HttpPayloadWithXmlName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpPayloadWithXmlName",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/HttpPayloadWithXmlName",
-	Code: 200})
-
-var HttpPayloadWithXmlNamespace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpPayloadWithXmlNamespace",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/HttpPayloadWithXmlNamespace",
-	Code: 200})
-
-var HttpPayloadWithXmlNamespaceAndPrefix = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpPayloadWithXmlNamespaceAndPrefix",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/HttpPayloadWithXmlNamespaceAndPrefix",
-	Code: 200})
-
-var HttpPrefixHeaders = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpPrefixHeaders",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/HttpPrefixHeaders",
-	Code: 200})
-
-var HttpRequestWithFloatLabels = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpRequestWithFloatLabels",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/FloatHttpLabels/{float}/{double}",
-	Code: 200})
-
-var HttpRequestWithGreedyLabelInPath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpRequestWithGreedyLabelInPath",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/HttpRequestWithGreedyLabelInPath/foo/{foo}/baz/{baz+}",
-	Code: 200})
-
-var HttpRequestWithLabels = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpRequestWithLabels",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/HttpRequestWithLabels/{string}/{short}/{integer}/{long}/{float}/{double}/{boolean}/{timestamp}",
-	Code: 200})
-
-var HttpRequestWithLabelsAndTimestampFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpRequestWithLabelsAndTimestampFormat",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/HttpRequestWithLabelsAndTimestampFormat/{memberEpochSeconds}/{memberHttpDate}/{memberDateTime}/{defaultFormat}/{targetEpochSeconds}/{targetHttpDate}/{targetDateTime}",
-	Code: 200})
-
-var HttpResponseCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpResponseCode",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/HttpResponseCode",
-	Code: 200})
-
-var HttpStringPayload = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpStringPayload",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/StringPayload",
-	Code: 200})
-
-var IgnoreQueryParamsInResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "IgnoreQueryParamsInResponse",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/IgnoreQueryParamsInResponse",
-	Code: 200})
-
-var InputAndOutputWithHeaders = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "InputAndOutputWithHeaders",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/InputAndOutputWithHeaders",
-	Code: 200})
-
-var NestedXmlMaps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "NestedXmlMaps",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/NestedXmlMaps",
-	Code: 200})
-
-var NestedXmlMapWithXmlName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "NestedXmlMapWithXmlName",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/NestedXmlMapWithXmlName",
-	Code: 200})
-
-var NoInputAndNoOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "NoInputAndNoOutput",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/NoInputAndNoOutput",
-	Code: 200})
-
-var NoInputAndOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "NoInputAndOutput",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/NoInputAndOutputOutput",
-	Code: 200})
-
-var NullAndEmptyHeadersClient = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "NullAndEmptyHeadersClient",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/NullAndEmptyHeadersClient",
-	Code: 200})
-
-var NullAndEmptyHeadersServer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "NullAndEmptyHeadersServer",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/NullAndEmptyHeadersServer",
-	Code: 200})
-
-var OmitsNullSerializesEmptyString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "OmitsNullSerializesEmptyString",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/OmitsNullSerializesEmptyString",
-	Code: 200})
-
-var PutWithContentEncoding = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "PutWithContentEncoding",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/requestcompression/putcontentwithencoding",
-	Code: 200})
-
-var QueryIdempotencyTokenAutoFill = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "QueryIdempotencyTokenAutoFill",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/QueryIdempotencyTokenAutoFill",
-	Code: 200})
-
-var QueryParamsAsStringListMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "QueryParamsAsStringListMap",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/StringListMap",
-	Code: 200})
-
-var QueryPrecedence = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "QueryPrecedence",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/Precedence",
-	Code: 200})
-
-var RecursiveShapes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "RecursiveShapes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/RecursiveShapes",
-	Code: 200})
-
-var SimpleScalarProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "SimpleScalarProperties",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/SimpleScalarProperties",
-	Code: 200})
-
-var TimestampFormatHeaders = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "TimestampFormatHeaders",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/TimestampFormatHeaders",
-	Code: 200})
-
-var XmlAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlAttributes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/XmlAttributes",
-	Code: 200})
-
-var XmlAttributesInMiddle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlAttributesInMiddle",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/XmlAttributesInMiddle",
-	Code: 200})
-
-var XmlAttributesOnPayload = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlAttributesOnPayload",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/XmlAttributesOnPayload",
-	Code: 200})
-
-var XmlBlobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlBlobs",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/XmlBlobs",
-	Code: 200})
-
-var XmlEmptyBlobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlEmptyBlobs",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/XmlEmptyBlobs",
-	Code: 200})
-
-var XmlEmptyLists = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlEmptyLists",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/XmlEmptyLists",
-	Code: 200})
-
-var XmlEmptyMaps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlEmptyMaps",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/XmlEmptyMaps",
-	Code: 200})
-
-var XmlEmptyStrings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlEmptyStrings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/XmlEmptyStrings",
-	Code: 200})
-
-var XmlEnums = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlEnums",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/XmlEnums",
-	Code: 200})
-
-var XmlIntEnums = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlIntEnums",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/XmlIntEnums",
-	Code: 200})
-
-var XmlLists = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlLists",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/XmlLists",
-	Code: 200})
-
-var XmlMaps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlMaps",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/XmlMaps",
-	Code: 200})
-
-var XmlMapsXmlName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlMapsXmlName",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/XmlMapsXmlName",
-	Code: 200})
-
-var XmlMapWithXmlNamespace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlMapWithXmlNamespace",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/XmlMapWithXmlNamespace",
-	Code: 200})
-
-var XmlNamespaces = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlNamespaces",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/XmlNamespaces",
-	Code: 200})
-
-var XmlTimestamps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlTimestamps",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/XmlTimestamps",
-	Code: 200})
-
-var XmlUnions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlUnions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/XmlUnions",
-	Code: 200})
-
-var _RestXml = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "RestXml",
-}, smithy.ShapeTypeService, 0)
-
-var RestXml = smithy.NewServiceSchema(_RestXml, "2019-12-16")
-
-var ComplexError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "ComplexError",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 403})
-var ComplexError_Header *smithy.Schema
-
-var ComplexError_TopLevel *smithy.Schema
-
-var ComplexError_Nested *smithy.Schema
-
-var ComplexNestedErrorData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "ComplexNestedErrorData",
-}, smithy.ShapeTypeStructure, 1)
-var ComplexNestedErrorData_Foo *smithy.Schema
-
-var _FlattenedXmlMapWithXmlNameInputOutputMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "FlattenedXmlMapWithXmlNameInputOutputMap",
-}, smithy.ShapeTypeMap, 2)
-var _FlattenedXmlMapWithXmlNameInputOutputMap_key *smithy.Schema
-
-var _FlattenedXmlMapWithXmlNameInputOutputMap_value *smithy.Schema
-
-var _FlattenedXmlMapWithXmlNamespaceOutputMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "FlattenedXmlMapWithXmlNamespaceOutputMap",
-}, smithy.ShapeTypeMap, 2)
-var _FlattenedXmlMapWithXmlNamespaceOutputMap_key *smithy.Schema
-
-var _FlattenedXmlMapWithXmlNamespaceOutputMap_value *smithy.Schema
-
-var _FooPrefixHeaders = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "FooPrefixHeaders",
-}, smithy.ShapeTypeMap, 2)
-var _FooPrefixHeaders_key *smithy.Schema
-
-var _FooPrefixHeaders_value *smithy.Schema
-
-var InvalidGreeting = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "InvalidGreeting",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidGreeting_Message *smithy.Schema
-
-var _ListWithMemberNamespace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "ListWithMemberNamespace",
-}, smithy.ShapeTypeList, 1, &smithytraits.XMLNamespace{URI: "https://xml-list.example.com"})
-var _ListWithMemberNamespace_member *smithy.Schema
-
-var _ListWithNamespace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "ListWithNamespace",
-}, smithy.ShapeTypeList, 1, &smithytraits.XMLNamespace{URI: "https://xml-list.example.com"})
-var _ListWithNamespace_member *smithy.Schema
-
-var _NestedMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "NestedMap",
-}, smithy.ShapeTypeMap, 2)
-var _NestedMap_key *smithy.Schema
-
-var _NestedMap_value *smithy.Schema
-
-var NestedPayload = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "NestedPayload",
-}, smithy.ShapeTypeStructure, 2)
-var NestedPayload_greeting *smithy.Schema
-
-var NestedPayload_name *smithy.Schema
-
-var _NestedXmlMapWithXmlNameInnerMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "NestedXmlMapWithXmlNameInnerMap",
-}, smithy.ShapeTypeMap, 2)
-var _NestedXmlMapWithXmlNameInnerMap_key *smithy.Schema
-
-var _NestedXmlMapWithXmlNameInnerMap_value *smithy.Schema
-
-var _NestedXmlMapWithXmlNameMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "NestedXmlMapWithXmlNameMap",
-}, smithy.ShapeTypeMap, 2)
-var _NestedXmlMapWithXmlNameMap_key *smithy.Schema
-
-var _NestedXmlMapWithXmlNameMap_value *smithy.Schema
-
-var PayloadWithXmlName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "PayloadWithXmlName",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.XMLName{Name: "Hello"})
-var PayloadWithXmlName_name *smithy.Schema
-
-var PayloadWithXmlNamespace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "PayloadWithXmlNamespace",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.XMLNamespace{URI: "http://foo.com"})
-var PayloadWithXmlNamespace_name *smithy.Schema
-
-var PayloadWithXmlNamespaceAndPrefix = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "PayloadWithXmlNamespaceAndPrefix",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.XMLNamespace{URI: "http://foo.com",
-	Prefix: "baz"})
-var PayloadWithXmlNamespaceAndPrefix_name *smithy.Schema
-
-var RecursiveShapesInputOutputNested1 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "RecursiveShapesInputOutputNested1",
-}, smithy.ShapeTypeStructure, 2)
-var RecursiveShapesInputOutputNested1_foo *smithy.Schema
-
-var RecursiveShapesInputOutputNested1_nested *smithy.Schema
-
-var RecursiveShapesInputOutputNested2 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "RecursiveShapesInputOutputNested2",
-}, smithy.ShapeTypeStructure, 2)
-var RecursiveShapesInputOutputNested2_bar *smithy.Schema
-
-var RecursiveShapesInputOutputNested2_recursiveMember *smithy.Schema
-
-var _RenamedListMembers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "RenamedListMembers",
-}, smithy.ShapeTypeList, 1)
-var _RenamedListMembers_member *smithy.Schema
-
-var StringEnum = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "StringEnum",
-}, smithy.ShapeTypeEnum, 1)
-var StringEnum_V *smithy.Schema
-
-var _StructureList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "StructureList",
-}, smithy.ShapeTypeList, 1)
-var _StructureList_member *smithy.Schema
-
-var StructureListMember = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "StructureListMember",
-}, smithy.ShapeTypeStructure, 2)
-var StructureListMember_a *smithy.Schema
-
-var StructureListMember_b *smithy.Schema
-
-var UnionPayload = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "UnionPayload",
-}, smithy.ShapeTypeUnion, 1)
-var UnionPayload_greeting *smithy.Schema
-
-var XmlAttributesInMiddlePayloadRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlAttributesInMiddlePayloadRequest",
-}, smithy.ShapeTypeStructure, 3)
-var XmlAttributesInMiddlePayloadRequest_foo *smithy.Schema
-
-var XmlAttributesInMiddlePayloadRequest_attr *smithy.Schema
-
-var XmlAttributesInMiddlePayloadRequest_baz *smithy.Schema
-
-var XmlAttributesInMiddlePayloadResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlAttributesInMiddlePayloadResponse",
-}, smithy.ShapeTypeStructure, 3)
-var XmlAttributesInMiddlePayloadResponse_foo *smithy.Schema
-
-var XmlAttributesInMiddlePayloadResponse_attr *smithy.Schema
-
-var XmlAttributesInMiddlePayloadResponse_baz *smithy.Schema
-
-var XmlAttributesPayloadRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlAttributesPayloadRequest",
-}, smithy.ShapeTypeStructure, 2)
-var XmlAttributesPayloadRequest_foo *smithy.Schema
-
-var XmlAttributesPayloadRequest_attr *smithy.Schema
-
-var XmlAttributesPayloadResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlAttributesPayloadResponse",
-}, smithy.ShapeTypeStructure, 2)
-var XmlAttributesPayloadResponse_foo *smithy.Schema
-
-var XmlAttributesPayloadResponse_attr *smithy.Schema
-
-var _XmlMapsInputOutputMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlMapsInputOutputMap",
-}, smithy.ShapeTypeMap, 2)
-var _XmlMapsInputOutputMap_key *smithy.Schema
-
-var _XmlMapsInputOutputMap_value *smithy.Schema
-
-var _XmlMapsXmlNameInputOutputMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlMapsXmlNameInputOutputMap",
-}, smithy.ShapeTypeMap, 2)
-var _XmlMapsXmlNameInputOutputMap_key *smithy.Schema
-
-var _XmlMapsXmlNameInputOutputMap_value *smithy.Schema
-
-var _XmlMapWithXmlNamespaceInputOutputMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlMapWithXmlNamespaceInputOutputMap",
-}, smithy.ShapeTypeMap, 2)
-var _XmlMapWithXmlNamespaceInputOutputMap_key *smithy.Schema
-
-var _XmlMapWithXmlNamespaceInputOutputMap_value *smithy.Schema
-
-var _XmlNamespacedList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlNamespacedList",
-}, smithy.ShapeTypeList, 1)
-var _XmlNamespacedList_member *smithy.Schema
-
-var XmlNamespaceNested = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlNamespaceNested",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.XMLNamespace{URI: "http://foo.com"})
-var XmlNamespaceNested_foo *smithy.Schema
-
-var XmlNamespaceNested_values *smithy.Schema
-
-var XmlNestedUnionStruct = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlNestedUnionStruct",
-}, smithy.ShapeTypeStructure, 8)
-var XmlNestedUnionStruct_stringValue *smithy.Schema
-
-var XmlNestedUnionStruct_booleanValue *smithy.Schema
-
-var XmlNestedUnionStruct_byteValue *smithy.Schema
-
-var XmlNestedUnionStruct_shortValue *smithy.Schema
-
-var XmlNestedUnionStruct_integerValue *smithy.Schema
-
-var XmlNestedUnionStruct_longValue *smithy.Schema
-
-var XmlNestedUnionStruct_floatValue *smithy.Schema
-
-var XmlNestedUnionStruct_doubleValue *smithy.Schema
-
-var XmlUnionShape = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlUnionShape",
-}, smithy.ShapeTypeUnion, 10)
-var XmlUnionShape_stringValue *smithy.Schema
-
-var XmlUnionShape_booleanValue *smithy.Schema
-
-var XmlUnionShape_byteValue *smithy.Schema
-
-var XmlUnionShape_shortValue *smithy.Schema
-
-var XmlUnionShape_integerValue *smithy.Schema
-
-var XmlUnionShape_longValue *smithy.Schema
-
-var XmlUnionShape_floatValue *smithy.Schema
-
-var XmlUnionShape_doubleValue *smithy.Schema
-
-var XmlUnionShape_unionValue *smithy.Schema
-
-var XmlUnionShape_structValue *smithy.Schema
-
-var _BooleanList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.shared",
-	Name:      "BooleanList",
-}, smithy.ShapeTypeList, 1)
-var _BooleanList_member *smithy.Schema
-
-var _DateTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.shared",
-	Name:      "DateTime",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var _DoubleList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.shared",
-	Name:      "DoubleList",
-}, smithy.ShapeTypeList, 1)
-var _DoubleList_member *smithy.Schema
-
-var _EpochSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.shared",
-	Name:      "EpochSeconds",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "epoch-seconds"})
-
-var FooEnum = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.shared",
-	Name:      "FooEnum",
-}, smithy.ShapeTypeEnum, 5)
-var FooEnum_FOO *smithy.Schema
-
-var FooEnum_BAZ *smithy.Schema
-
-var FooEnum_BAR *smithy.Schema
-
-var FooEnum_ONE *smithy.Schema
-
-var FooEnum_ZERO *smithy.Schema
-
-var _FooEnumList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.shared",
-	Name:      "FooEnumList",
-}, smithy.ShapeTypeList, 1)
-var _FooEnumList_member *smithy.Schema
-
-var _FooEnumMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.shared",
-	Name:      "FooEnumMap",
-}, smithy.ShapeTypeMap, 2)
-var _FooEnumMap_key *smithy.Schema
-
-var _FooEnumMap_value *smithy.Schema
-
-var _FooEnumSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.shared",
-	Name:      "FooEnumSet",
-}, smithy.ShapeTypeList, 1)
-var _FooEnumSet_member *smithy.Schema
-
-var GreetingStruct = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.shared",
-	Name:      "GreetingStruct",
-}, smithy.ShapeTypeStructure, 1)
-var GreetingStruct_hi *smithy.Schema
-
-var _HttpDate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.shared",
-	Name:      "HttpDate",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "http-date"})
-
-var _IntegerEnum = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.shared",
-	Name:      "IntegerEnum",
-}, smithy.ShapeTypeIntEnum, 3)
-var _IntegerEnum_A *smithy.Schema
-
-var _IntegerEnum_B *smithy.Schema
-
-var _IntegerEnum_C *smithy.Schema
-
-var _IntegerEnumList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.shared",
-	Name:      "IntegerEnumList",
-}, smithy.ShapeTypeList, 1)
-var _IntegerEnumList_member *smithy.Schema
-
-var _IntegerEnumMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.shared",
-	Name:      "IntegerEnumMap",
-}, smithy.ShapeTypeMap, 2)
-var _IntegerEnumMap_key *smithy.Schema
-
-var _IntegerEnumMap_value *smithy.Schema
-
-var _IntegerEnumSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.shared",
-	Name:      "IntegerEnumSet",
-}, smithy.ShapeTypeList, 1)
-var _IntegerEnumSet_member *smithy.Schema
-
-var _IntegerList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.shared",
-	Name:      "IntegerList",
-}, smithy.ShapeTypeList, 1)
-var _IntegerList_member *smithy.Schema
-
-var _IntegerSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.shared",
-	Name:      "IntegerSet",
-}, smithy.ShapeTypeList, 1)
-var _IntegerSet_member *smithy.Schema
-
-var _NestedStringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.shared",
-	Name:      "NestedStringList",
-}, smithy.ShapeTypeList, 1)
-var _NestedStringList_member *smithy.Schema
-
-var _StringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.shared",
-	Name:      "StringList",
-}, smithy.ShapeTypeList, 1)
-var _StringList_member *smithy.Schema
-
-var _StringListMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.shared",
-	Name:      "StringListMap",
-}, smithy.ShapeTypeMap, 2)
-var _StringListMap_key *smithy.Schema
-
-var _StringListMap_value *smithy.Schema
-
-var _StringMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.shared",
-	Name:      "StringMap",
-}, smithy.ShapeTypeMap, 2)
-var _StringMap_key *smithy.Schema
-
-var _StringMap_value *smithy.Schema
-
-var _StringSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.shared",
-	Name:      "StringSet",
-}, smithy.ShapeTypeList, 1)
-var _StringSet_member *smithy.Schema
-
-var _TextPlainBlob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.shared",
-	Name:      "TextPlainBlob",
-}, smithy.ShapeTypeBlob, 0, &smithytraits.MediaType{Type: "text/plain"})
-
-var _TimestampList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.shared",
-	Name:      "TimestampList",
-}, smithy.ShapeTypeList, 1)
-var _TimestampList_member *smithy.Schema
-
-var AllQueryStringTypesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "AllQueryStringTypesInput",
-}, smithy.ShapeTypeStructure, 21)
-var AllQueryStringTypesInput_queryString *smithy.Schema
-
-var AllQueryStringTypesInput_queryStringList *smithy.Schema
-
-var AllQueryStringTypesInput_queryStringSet *smithy.Schema
-
-var AllQueryStringTypesInput_queryByte *smithy.Schema
-
-var AllQueryStringTypesInput_queryShort *smithy.Schema
-
-var AllQueryStringTypesInput_queryInteger *smithy.Schema
-
-var AllQueryStringTypesInput_queryIntegerList *smithy.Schema
-
-var AllQueryStringTypesInput_queryIntegerSet *smithy.Schema
-
-var AllQueryStringTypesInput_queryLong *smithy.Schema
-
-var AllQueryStringTypesInput_queryFloat *smithy.Schema
-
-var AllQueryStringTypesInput_queryDouble *smithy.Schema
-
-var AllQueryStringTypesInput_queryDoubleList *smithy.Schema
-
-var AllQueryStringTypesInput_queryBoolean *smithy.Schema
-
-var AllQueryStringTypesInput_queryBooleanList *smithy.Schema
-
-var AllQueryStringTypesInput_queryTimestamp *smithy.Schema
-
-var AllQueryStringTypesInput_queryTimestampList *smithy.Schema
-
-var AllQueryStringTypesInput_queryEnum *smithy.Schema
-
-var AllQueryStringTypesInput_queryEnumList *smithy.Schema
-
-var AllQueryStringTypesInput_queryIntegerEnum *smithy.Schema
-
-var AllQueryStringTypesInput_queryIntegerEnumList *smithy.Schema
-
-var AllQueryStringTypesInput_queryParamsMapOfStrings *smithy.Schema
-
-var BodyWithXmlNameInputOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "BodyWithXmlNameInputOutput",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.XMLName{Name: "Ahoy"})
-var BodyWithXmlNameInputOutput_nested *smithy.Schema
-
-var ConstantAndVariableQueryStringInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "ConstantAndVariableQueryStringInput",
-}, smithy.ShapeTypeStructure, 2)
-var ConstantAndVariableQueryStringInput_baz *smithy.Schema
-
-var ConstantAndVariableQueryStringInput_maybeSet *smithy.Schema
-
-var ConstantQueryStringInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "ConstantQueryStringInput",
-}, smithy.ShapeTypeStructure, 1)
-var ConstantQueryStringInput_hello *smithy.Schema
-
-var ContentTypeParametersInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "ContentTypeParametersInput",
-}, smithy.ShapeTypeStructure, 1)
-var ContentTypeParametersInput_value *smithy.Schema
-
-var ContentTypeParametersOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "ContentTypeParametersOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DatetimeOffsetsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "DatetimeOffsetsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DatetimeOffsetsOutput_datetime *smithy.Schema
-
-var EmptyInputAndEmptyOutputInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "EmptyInputAndEmptyOutputInput",
-}, smithy.ShapeTypeStructure, 0)
-
-var EmptyInputAndEmptyOutputOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "EmptyInputAndEmptyOutputOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var HostLabelHeaderInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HostLabelHeaderInput",
-}, smithy.ShapeTypeStructure, 1)
-var HostLabelHeaderInput_accountId *smithy.Schema
-
-var EndpointWithHostLabelOperationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "EndpointWithHostLabelOperationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var EndpointWithHostLabelOperationRequest_label *smithy.Schema
-
-var FlattenedXmlMapRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "FlattenedXmlMapRequest",
-}, smithy.ShapeTypeStructure, 1)
-var FlattenedXmlMapRequest_myMap *smithy.Schema
-
-var FlattenedXmlMapResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "FlattenedXmlMapResponse",
-}, smithy.ShapeTypeStructure, 1)
-var FlattenedXmlMapResponse_myMap *smithy.Schema
-
-var FlattenedXmlMapWithXmlNameRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "FlattenedXmlMapWithXmlNameRequest",
-}, smithy.ShapeTypeStructure, 1)
-var FlattenedXmlMapWithXmlNameRequest_myMap *smithy.Schema
-
-var FlattenedXmlMapWithXmlNameResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "FlattenedXmlMapWithXmlNameResponse",
-}, smithy.ShapeTypeStructure, 1)
-var FlattenedXmlMapWithXmlNameResponse_myMap *smithy.Schema
-
-var FlattenedXmlMapWithXmlNamespaceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "FlattenedXmlMapWithXmlNamespaceOutput",
-}, smithy.ShapeTypeStructure, 1)
-var FlattenedXmlMapWithXmlNamespaceOutput_myMap *smithy.Schema
-
-var FractionalSecondsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "FractionalSecondsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var FractionalSecondsOutput_datetime *smithy.Schema
-
-var GreetingWithErrorsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "GreetingWithErrorsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GreetingWithErrorsOutput_greeting *smithy.Schema
-
-var HttpEmptyPrefixHeadersInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpEmptyPrefixHeadersInput",
-}, smithy.ShapeTypeStructure, 2)
-var HttpEmptyPrefixHeadersInput_prefixHeaders *smithy.Schema
-
-var HttpEmptyPrefixHeadersInput_specificHeader *smithy.Schema
-
-var HttpEmptyPrefixHeadersOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpEmptyPrefixHeadersOutput",
-}, smithy.ShapeTypeStructure, 2)
-var HttpEmptyPrefixHeadersOutput_prefixHeaders *smithy.Schema
-
-var HttpEmptyPrefixHeadersOutput_specificHeader *smithy.Schema
-
-var EnumPayloadInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "EnumPayloadInput",
-}, smithy.ShapeTypeStructure, 1)
-var EnumPayloadInput_payload *smithy.Schema
-
-var HttpPayloadTraitsInputOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpPayloadTraitsInputOutput",
-}, smithy.ShapeTypeStructure, 2)
-var HttpPayloadTraitsInputOutput_foo *smithy.Schema
-
-var HttpPayloadTraitsInputOutput_blob *smithy.Schema
-
-var HttpPayloadTraitsWithMediaTypeInputOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpPayloadTraitsWithMediaTypeInputOutput",
-}, smithy.ShapeTypeStructure, 2)
-var HttpPayloadTraitsWithMediaTypeInputOutput_foo *smithy.Schema
-
-var HttpPayloadTraitsWithMediaTypeInputOutput_blob *smithy.Schema
-
-var HttpPayloadWithMemberXmlNameInputOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpPayloadWithMemberXmlNameInputOutput",
-}, smithy.ShapeTypeStructure, 1)
-var HttpPayloadWithMemberXmlNameInputOutput_nested *smithy.Schema
-
-var HttpPayloadWithStructureInputOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpPayloadWithStructureInputOutput",
-}, smithy.ShapeTypeStructure, 1)
-var HttpPayloadWithStructureInputOutput_nested *smithy.Schema
-
-var HttpPayloadWithUnionInputOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpPayloadWithUnionInputOutput",
-}, smithy.ShapeTypeStructure, 1)
-var HttpPayloadWithUnionInputOutput_nested *smithy.Schema
-
-var HttpPayloadWithXmlNameInputOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpPayloadWithXmlNameInputOutput",
-}, smithy.ShapeTypeStructure, 1)
-var HttpPayloadWithXmlNameInputOutput_nested *smithy.Schema
-
-var HttpPayloadWithXmlNamespaceAndPrefixInputOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpPayloadWithXmlNamespaceAndPrefixInputOutput",
-}, smithy.ShapeTypeStructure, 1)
-var HttpPayloadWithXmlNamespaceAndPrefixInputOutput_nested *smithy.Schema
-
-var HttpPayloadWithXmlNamespaceInputOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpPayloadWithXmlNamespaceInputOutput",
-}, smithy.ShapeTypeStructure, 1)
-var HttpPayloadWithXmlNamespaceInputOutput_nested *smithy.Schema
-
-var HttpPrefixHeadersInputOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpPrefixHeadersInputOutput",
-}, smithy.ShapeTypeStructure, 2)
-var HttpPrefixHeadersInputOutput_foo *smithy.Schema
-
-var HttpPrefixHeadersInputOutput_fooMap *smithy.Schema
-
-var HttpRequestWithFloatLabelsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpRequestWithFloatLabelsInput",
-}, smithy.ShapeTypeStructure, 2)
-var HttpRequestWithFloatLabelsInput_float *smithy.Schema
-
-var HttpRequestWithFloatLabelsInput_double *smithy.Schema
-
-var HttpRequestWithGreedyLabelInPathInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpRequestWithGreedyLabelInPathInput",
-}, smithy.ShapeTypeStructure, 2)
-var HttpRequestWithGreedyLabelInPathInput_foo *smithy.Schema
-
-var HttpRequestWithGreedyLabelInPathInput_baz *smithy.Schema
-
-var HttpRequestWithLabelsAndTimestampFormatInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpRequestWithLabelsAndTimestampFormatInput",
-}, smithy.ShapeTypeStructure, 7)
-var HttpRequestWithLabelsAndTimestampFormatInput_memberEpochSeconds *smithy.Schema
-
-var HttpRequestWithLabelsAndTimestampFormatInput_memberHttpDate *smithy.Schema
-
-var HttpRequestWithLabelsAndTimestampFormatInput_memberDateTime *smithy.Schema
-
-var HttpRequestWithLabelsAndTimestampFormatInput_defaultFormat *smithy.Schema
-
-var HttpRequestWithLabelsAndTimestampFormatInput_targetEpochSeconds *smithy.Schema
-
-var HttpRequestWithLabelsAndTimestampFormatInput_targetHttpDate *smithy.Schema
-
-var HttpRequestWithLabelsAndTimestampFormatInput_targetDateTime *smithy.Schema
-
-var HttpRequestWithLabelsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpRequestWithLabelsInput",
-}, smithy.ShapeTypeStructure, 8)
-var HttpRequestWithLabelsInput_string *smithy.Schema
-
-var HttpRequestWithLabelsInput_short *smithy.Schema
-
-var HttpRequestWithLabelsInput_integer *smithy.Schema
-
-var HttpRequestWithLabelsInput_long *smithy.Schema
-
-var HttpRequestWithLabelsInput_float *smithy.Schema
-
-var HttpRequestWithLabelsInput_double *smithy.Schema
-
-var HttpRequestWithLabelsInput_boolean *smithy.Schema
-
-var HttpRequestWithLabelsInput_timestamp *smithy.Schema
-
-var HttpResponseCodeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "HttpResponseCodeOutput",
-}, smithy.ShapeTypeStructure, 1)
-var HttpResponseCodeOutput_Status *smithy.Schema
-
-var StringPayloadInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "StringPayloadInput",
-}, smithy.ShapeTypeStructure, 1)
-var StringPayloadInput_payload *smithy.Schema
-
-var IgnoreQueryParamsInResponseOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "IgnoreQueryParamsInResponseOutput",
-}, smithy.ShapeTypeStructure, 1)
-var IgnoreQueryParamsInResponseOutput_baz *smithy.Schema
-
-var InputAndOutputWithHeadersIO = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "InputAndOutputWithHeadersIO",
-}, smithy.ShapeTypeStructure, 16)
-var InputAndOutputWithHeadersIO_headerString *smithy.Schema
-
-var InputAndOutputWithHeadersIO_headerByte *smithy.Schema
-
-var InputAndOutputWithHeadersIO_headerShort *smithy.Schema
-
-var InputAndOutputWithHeadersIO_headerInteger *smithy.Schema
-
-var InputAndOutputWithHeadersIO_headerLong *smithy.Schema
-
-var InputAndOutputWithHeadersIO_headerFloat *smithy.Schema
-
-var InputAndOutputWithHeadersIO_headerDouble *smithy.Schema
-
-var InputAndOutputWithHeadersIO_headerTrueBool *smithy.Schema
-
-var InputAndOutputWithHeadersIO_headerFalseBool *smithy.Schema
-
-var InputAndOutputWithHeadersIO_headerStringList *smithy.Schema
-
-var InputAndOutputWithHeadersIO_headerStringSet *smithy.Schema
-
-var InputAndOutputWithHeadersIO_headerIntegerList *smithy.Schema
-
-var InputAndOutputWithHeadersIO_headerBooleanList *smithy.Schema
-
-var InputAndOutputWithHeadersIO_headerTimestampList *smithy.Schema
-
-var InputAndOutputWithHeadersIO_headerEnum *smithy.Schema
-
-var InputAndOutputWithHeadersIO_headerEnumList *smithy.Schema
-
-var NestedXmlMapsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "NestedXmlMapsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var NestedXmlMapsRequest_nestedMap *smithy.Schema
-
-var NestedXmlMapsRequest_flatNestedMap *smithy.Schema
-
-var NestedXmlMapsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "NestedXmlMapsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var NestedXmlMapsResponse_nestedMap *smithy.Schema
-
-var NestedXmlMapsResponse_flatNestedMap *smithy.Schema
-
-var NestedXmlMapWithXmlNameRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "NestedXmlMapWithXmlNameRequest",
-}, smithy.ShapeTypeStructure, 1)
-var NestedXmlMapWithXmlNameRequest_nestedXmlMapWithXmlNameMap *smithy.Schema
-
-var NestedXmlMapWithXmlNameResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "NestedXmlMapWithXmlNameResponse",
-}, smithy.ShapeTypeStructure, 1)
-var NestedXmlMapWithXmlNameResponse_nestedXmlMapWithXmlNameMap *smithy.Schema
-
-var NoInputAndOutputOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "NoInputAndOutputOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var NullAndEmptyHeadersIO = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "NullAndEmptyHeadersIO",
-}, smithy.ShapeTypeStructure, 3)
-var NullAndEmptyHeadersIO_a *smithy.Schema
-
-var NullAndEmptyHeadersIO_b *smithy.Schema
-
-var NullAndEmptyHeadersIO_c *smithy.Schema
-
-var OmitsNullSerializesEmptyStringInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "OmitsNullSerializesEmptyStringInput",
-}, smithy.ShapeTypeStructure, 2)
-var OmitsNullSerializesEmptyStringInput_nullValue *smithy.Schema
-
-var OmitsNullSerializesEmptyStringInput_emptyString *smithy.Schema
-
-var PutWithContentEncodingInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "PutWithContentEncodingInput",
-}, smithy.ShapeTypeStructure, 2)
-var PutWithContentEncodingInput_encoding *smithy.Schema
-
-var PutWithContentEncodingInput_data *smithy.Schema
-
-var QueryIdempotencyTokenAutoFillInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "QueryIdempotencyTokenAutoFillInput",
-}, smithy.ShapeTypeStructure, 1)
-var QueryIdempotencyTokenAutoFillInput_token *smithy.Schema
-
-var QueryParamsAsStringListMapInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "QueryParamsAsStringListMapInput",
-}, smithy.ShapeTypeStructure, 2)
-var QueryParamsAsStringListMapInput_qux *smithy.Schema
-
-var QueryParamsAsStringListMapInput_foo *smithy.Schema
-
-var QueryPrecedenceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "QueryPrecedenceInput",
-}, smithy.ShapeTypeStructure, 2)
-var QueryPrecedenceInput_foo *smithy.Schema
-
-var QueryPrecedenceInput_baz *smithy.Schema
-
-var RecursiveShapesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "RecursiveShapesRequest",
-}, smithy.ShapeTypeStructure, 1)
-var RecursiveShapesRequest_nested *smithy.Schema
-
-var RecursiveShapesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "RecursiveShapesResponse",
-}, smithy.ShapeTypeStructure, 1)
-var RecursiveShapesResponse_nested *smithy.Schema
-
-var SimpleScalarPropertiesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "SimpleScalarPropertiesRequest",
-}, smithy.ShapeTypeStructure, 10)
-var SimpleScalarPropertiesRequest_foo *smithy.Schema
-
-var SimpleScalarPropertiesRequest_stringValue *smithy.Schema
-
-var SimpleScalarPropertiesRequest_trueBooleanValue *smithy.Schema
-
-var SimpleScalarPropertiesRequest_falseBooleanValue *smithy.Schema
-
-var SimpleScalarPropertiesRequest_byteValue *smithy.Schema
-
-var SimpleScalarPropertiesRequest_shortValue *smithy.Schema
-
-var SimpleScalarPropertiesRequest_integerValue *smithy.Schema
-
-var SimpleScalarPropertiesRequest_longValue *smithy.Schema
-
-var SimpleScalarPropertiesRequest_floatValue *smithy.Schema
-
-var SimpleScalarPropertiesRequest_doubleValue *smithy.Schema
-
-var SimpleScalarPropertiesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "SimpleScalarPropertiesResponse",
-}, smithy.ShapeTypeStructure, 10)
-var SimpleScalarPropertiesResponse_foo *smithy.Schema
-
-var SimpleScalarPropertiesResponse_stringValue *smithy.Schema
-
-var SimpleScalarPropertiesResponse_trueBooleanValue *smithy.Schema
-
-var SimpleScalarPropertiesResponse_falseBooleanValue *smithy.Schema
-
-var SimpleScalarPropertiesResponse_byteValue *smithy.Schema
-
-var SimpleScalarPropertiesResponse_shortValue *smithy.Schema
-
-var SimpleScalarPropertiesResponse_integerValue *smithy.Schema
-
-var SimpleScalarPropertiesResponse_longValue *smithy.Schema
-
-var SimpleScalarPropertiesResponse_floatValue *smithy.Schema
-
-var SimpleScalarPropertiesResponse_doubleValue *smithy.Schema
-
-var TimestampFormatHeadersIO = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "TimestampFormatHeadersIO",
-}, smithy.ShapeTypeStructure, 7)
-var TimestampFormatHeadersIO_memberEpochSeconds *smithy.Schema
-
-var TimestampFormatHeadersIO_memberHttpDate *smithy.Schema
-
-var TimestampFormatHeadersIO_memberDateTime *smithy.Schema
-
-var TimestampFormatHeadersIO_defaultFormat *smithy.Schema
-
-var TimestampFormatHeadersIO_targetEpochSeconds *smithy.Schema
-
-var TimestampFormatHeadersIO_targetHttpDate *smithy.Schema
-
-var TimestampFormatHeadersIO_targetDateTime *smithy.Schema
-
-var XmlAttributesInMiddleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlAttributesInMiddleRequest",
-}, smithy.ShapeTypeStructure, 1)
-var XmlAttributesInMiddleRequest_payload *smithy.Schema
-
-var XmlAttributesInMiddleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlAttributesInMiddleResponse",
-}, smithy.ShapeTypeStructure, 1)
-var XmlAttributesInMiddleResponse_payload *smithy.Schema
-
-var XmlAttributesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlAttributesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var XmlAttributesRequest_foo *smithy.Schema
-
-var XmlAttributesRequest_attr *smithy.Schema
-
-var XmlAttributesOnPayloadRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlAttributesOnPayloadRequest",
-}, smithy.ShapeTypeStructure, 1)
-var XmlAttributesOnPayloadRequest_payload *smithy.Schema
-
-var XmlAttributesOnPayloadResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlAttributesOnPayloadResponse",
-}, smithy.ShapeTypeStructure, 1)
-var XmlAttributesOnPayloadResponse_payload *smithy.Schema
-
-var XmlAttributesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlAttributesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var XmlAttributesResponse_foo *smithy.Schema
-
-var XmlAttributesResponse_attr *smithy.Schema
-
-var XmlBlobsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlBlobsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var XmlBlobsRequest_data *smithy.Schema
-
-var XmlBlobsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlBlobsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var XmlBlobsResponse_data *smithy.Schema
-
-var XmlEmptyBlobsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlEmptyBlobsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var XmlEmptyBlobsRequest_data *smithy.Schema
-
-var XmlEmptyBlobsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlEmptyBlobsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var XmlEmptyBlobsResponse_data *smithy.Schema
-
-var XmlEmptyListsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlEmptyListsRequest",
-}, smithy.ShapeTypeStructure, 15)
-var XmlEmptyListsRequest_stringList *smithy.Schema
-
-var XmlEmptyListsRequest_stringSet *smithy.Schema
-
-var XmlEmptyListsRequest_integerList *smithy.Schema
-
-var XmlEmptyListsRequest_booleanList *smithy.Schema
-
-var XmlEmptyListsRequest_timestampList *smithy.Schema
-
-var XmlEmptyListsRequest_enumList *smithy.Schema
-
-var XmlEmptyListsRequest_intEnumList *smithy.Schema
-
-var XmlEmptyListsRequest_nestedStringList *smithy.Schema
-
-var XmlEmptyListsRequest_renamedListMembers *smithy.Schema
-
-var XmlEmptyListsRequest_flattenedList *smithy.Schema
-
-var XmlEmptyListsRequest_flattenedList2 *smithy.Schema
-
-var XmlEmptyListsRequest_flattenedListWithMemberNamespace *smithy.Schema
-
-var XmlEmptyListsRequest_flattenedListWithNamespace *smithy.Schema
-
-var XmlEmptyListsRequest_structureList *smithy.Schema
-
-var XmlEmptyListsRequest_flattenedStructureList *smithy.Schema
-
-var XmlEmptyListsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlEmptyListsResponse",
-}, smithy.ShapeTypeStructure, 15)
-var XmlEmptyListsResponse_stringList *smithy.Schema
-
-var XmlEmptyListsResponse_stringSet *smithy.Schema
-
-var XmlEmptyListsResponse_integerList *smithy.Schema
-
-var XmlEmptyListsResponse_booleanList *smithy.Schema
-
-var XmlEmptyListsResponse_timestampList *smithy.Schema
-
-var XmlEmptyListsResponse_enumList *smithy.Schema
-
-var XmlEmptyListsResponse_intEnumList *smithy.Schema
-
-var XmlEmptyListsResponse_nestedStringList *smithy.Schema
-
-var XmlEmptyListsResponse_renamedListMembers *smithy.Schema
-
-var XmlEmptyListsResponse_flattenedList *smithy.Schema
-
-var XmlEmptyListsResponse_flattenedList2 *smithy.Schema
-
-var XmlEmptyListsResponse_flattenedListWithMemberNamespace *smithy.Schema
-
-var XmlEmptyListsResponse_flattenedListWithNamespace *smithy.Schema
-
-var XmlEmptyListsResponse_structureList *smithy.Schema
-
-var XmlEmptyListsResponse_flattenedStructureList *smithy.Schema
-
-var XmlEmptyMapsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlEmptyMapsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var XmlEmptyMapsRequest_myMap *smithy.Schema
-
-var XmlEmptyMapsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlEmptyMapsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var XmlEmptyMapsResponse_myMap *smithy.Schema
-
-var XmlEmptyStringsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlEmptyStringsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var XmlEmptyStringsRequest_emptyString *smithy.Schema
-
-var XmlEmptyStringsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlEmptyStringsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var XmlEmptyStringsResponse_emptyString *smithy.Schema
-
-var XmlEnumsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlEnumsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var XmlEnumsRequest_fooEnum1 *smithy.Schema
-
-var XmlEnumsRequest_fooEnum2 *smithy.Schema
-
-var XmlEnumsRequest_fooEnum3 *smithy.Schema
-
-var XmlEnumsRequest_fooEnumList *smithy.Schema
-
-var XmlEnumsRequest_fooEnumSet *smithy.Schema
-
-var XmlEnumsRequest_fooEnumMap *smithy.Schema
-
-var XmlEnumsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlEnumsResponse",
-}, smithy.ShapeTypeStructure, 6)
-var XmlEnumsResponse_fooEnum1 *smithy.Schema
-
-var XmlEnumsResponse_fooEnum2 *smithy.Schema
-
-var XmlEnumsResponse_fooEnum3 *smithy.Schema
-
-var XmlEnumsResponse_fooEnumList *smithy.Schema
-
-var XmlEnumsResponse_fooEnumSet *smithy.Schema
-
-var XmlEnumsResponse_fooEnumMap *smithy.Schema
-
-var XmlIntEnumsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlIntEnumsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var XmlIntEnumsRequest_intEnum1 *smithy.Schema
-
-var XmlIntEnumsRequest_intEnum2 *smithy.Schema
-
-var XmlIntEnumsRequest_intEnum3 *smithy.Schema
-
-var XmlIntEnumsRequest_intEnumList *smithy.Schema
-
-var XmlIntEnumsRequest_intEnumSet *smithy.Schema
-
-var XmlIntEnumsRequest_intEnumMap *smithy.Schema
-
-var XmlIntEnumsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlIntEnumsResponse",
-}, smithy.ShapeTypeStructure, 6)
-var XmlIntEnumsResponse_intEnum1 *smithy.Schema
-
-var XmlIntEnumsResponse_intEnum2 *smithy.Schema
-
-var XmlIntEnumsResponse_intEnum3 *smithy.Schema
-
-var XmlIntEnumsResponse_intEnumList *smithy.Schema
-
-var XmlIntEnumsResponse_intEnumSet *smithy.Schema
-
-var XmlIntEnumsResponse_intEnumMap *smithy.Schema
-
-var XmlListsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlListsRequest",
-}, smithy.ShapeTypeStructure, 15)
-var XmlListsRequest_stringList *smithy.Schema
-
-var XmlListsRequest_stringSet *smithy.Schema
-
-var XmlListsRequest_integerList *smithy.Schema
-
-var XmlListsRequest_booleanList *smithy.Schema
-
-var XmlListsRequest_timestampList *smithy.Schema
-
-var XmlListsRequest_enumList *smithy.Schema
-
-var XmlListsRequest_intEnumList *smithy.Schema
-
-var XmlListsRequest_nestedStringList *smithy.Schema
-
-var XmlListsRequest_renamedListMembers *smithy.Schema
-
-var XmlListsRequest_flattenedList *smithy.Schema
-
-var XmlListsRequest_flattenedList2 *smithy.Schema
-
-var XmlListsRequest_flattenedListWithMemberNamespace *smithy.Schema
-
-var XmlListsRequest_flattenedListWithNamespace *smithy.Schema
-
-var XmlListsRequest_structureList *smithy.Schema
-
-var XmlListsRequest_flattenedStructureList *smithy.Schema
-
-var XmlListsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlListsResponse",
-}, smithy.ShapeTypeStructure, 15)
-var XmlListsResponse_stringList *smithy.Schema
-
-var XmlListsResponse_stringSet *smithy.Schema
-
-var XmlListsResponse_integerList *smithy.Schema
-
-var XmlListsResponse_booleanList *smithy.Schema
-
-var XmlListsResponse_timestampList *smithy.Schema
-
-var XmlListsResponse_enumList *smithy.Schema
-
-var XmlListsResponse_intEnumList *smithy.Schema
-
-var XmlListsResponse_nestedStringList *smithy.Schema
-
-var XmlListsResponse_renamedListMembers *smithy.Schema
-
-var XmlListsResponse_flattenedList *smithy.Schema
-
-var XmlListsResponse_flattenedList2 *smithy.Schema
-
-var XmlListsResponse_flattenedListWithMemberNamespace *smithy.Schema
-
-var XmlListsResponse_flattenedListWithNamespace *smithy.Schema
-
-var XmlListsResponse_structureList *smithy.Schema
-
-var XmlListsResponse_flattenedStructureList *smithy.Schema
-
-var XmlMapsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlMapsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var XmlMapsRequest_myMap *smithy.Schema
-
-var XmlMapsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlMapsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var XmlMapsResponse_myMap *smithy.Schema
-
-var XmlMapsXmlNameRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlMapsXmlNameRequest",
-}, smithy.ShapeTypeStructure, 1)
-var XmlMapsXmlNameRequest_myMap *smithy.Schema
-
-var XmlMapsXmlNameResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlMapsXmlNameResponse",
-}, smithy.ShapeTypeStructure, 1)
-var XmlMapsXmlNameResponse_myMap *smithy.Schema
-
-var XmlMapWithXmlNamespaceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlMapWithXmlNamespaceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var XmlMapWithXmlNamespaceRequest_myMap *smithy.Schema
-
-var XmlMapWithXmlNamespaceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlMapWithXmlNamespaceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var XmlMapWithXmlNamespaceResponse_myMap *smithy.Schema
-
-var XmlNamespacesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlNamespacesRequest",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.XMLNamespace{URI: "http://foo.com"})
-var XmlNamespacesRequest_nested *smithy.Schema
-
-var XmlNamespacesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlNamespacesResponse",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.XMLNamespace{URI: "http://foo.com"})
-var XmlNamespacesResponse_nested *smithy.Schema
-
-var XmlTimestampsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlTimestampsRequest",
-}, smithy.ShapeTypeStructure, 7)
-var XmlTimestampsRequest_normal *smithy.Schema
-
-var XmlTimestampsRequest_dateTime *smithy.Schema
-
-var XmlTimestampsRequest_dateTimeOnTarget *smithy.Schema
-
-var XmlTimestampsRequest_epochSeconds *smithy.Schema
-
-var XmlTimestampsRequest_epochSecondsOnTarget *smithy.Schema
-
-var XmlTimestampsRequest_httpDate *smithy.Schema
-
-var XmlTimestampsRequest_httpDateOnTarget *smithy.Schema
-
-var XmlTimestampsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlTimestampsResponse",
-}, smithy.ShapeTypeStructure, 7)
-var XmlTimestampsResponse_normal *smithy.Schema
-
-var XmlTimestampsResponse_dateTime *smithy.Schema
-
-var XmlTimestampsResponse_dateTimeOnTarget *smithy.Schema
-
-var XmlTimestampsResponse_epochSeconds *smithy.Schema
-
-var XmlTimestampsResponse_epochSecondsOnTarget *smithy.Schema
-
-var XmlTimestampsResponse_httpDate *smithy.Schema
-
-var XmlTimestampsResponse_httpDateOnTarget *smithy.Schema
-
-var XmlUnionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlUnionsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var XmlUnionsRequest_unionValue *smithy.Schema
-
-var XmlUnionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.restxml",
-	Name:      "XmlUnionsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var XmlUnionsResponse_unionValue *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	ComplexNestedErrorData_Foo = ComplexNestedErrorData.AddMember("Foo", smithyprelude.String)
-
-	ComplexError_Header = ComplexError.AddMember("Header", smithyprelude.String, &smithytraits.HTTPHeader{Name: "X-Header"})
-
-	ComplexError_TopLevel = ComplexError.AddMember("TopLevel", smithyprelude.String)
-
-	ComplexError_Nested = ComplexError.AddMember("Nested", ComplexNestedErrorData)
-
-	_FlattenedXmlMapWithXmlNameInputOutputMap_key = _FlattenedXmlMapWithXmlNameInputOutputMap.AddMember("key", smithyprelude.String, &smithytraits.XMLName{Name: "K"})
-
-	_FlattenedXmlMapWithXmlNameInputOutputMap_value = _FlattenedXmlMapWithXmlNameInputOutputMap.AddMember("value", smithyprelude.String, &smithytraits.XMLName{Name: "V"})
-
-	_FlattenedXmlMapWithXmlNamespaceOutputMap_key = _FlattenedXmlMapWithXmlNamespaceOutputMap.AddMember("key", smithyprelude.String, &smithytraits.XMLName{Name: "K"},
-		&smithytraits.XMLNamespace{URI: "https://the-key.example.com"})
-
-	_FlattenedXmlMapWithXmlNamespaceOutputMap_value = _FlattenedXmlMapWithXmlNamespaceOutputMap.AddMember("value", smithyprelude.String, &smithytraits.XMLName{Name: "V"},
-		&smithytraits.XMLNamespace{URI: "https://the-value.example.com"})
-
-	_FooPrefixHeaders_key = _FooPrefixHeaders.AddMember("key", smithyprelude.String)
-
-	_FooPrefixHeaders_value = _FooPrefixHeaders.AddMember("value", smithyprelude.String)
-
-	InvalidGreeting_Message = InvalidGreeting.AddMember("Message", smithyprelude.String)
-
-	_ListWithMemberNamespace_member = _ListWithMemberNamespace.AddMember("member", smithyprelude.String, &smithytraits.XMLNamespace{URI: "https://xml-member.example.com"})
-
-	_ListWithNamespace_member = _ListWithNamespace.AddMember("member", smithyprelude.String)
-
-	FooEnum_FOO = FooEnum.AddMember("FOO", smithyprelude.Unit)
-
-	FooEnum_BAZ = FooEnum.AddMember("BAZ", smithyprelude.Unit)
-
-	FooEnum_BAR = FooEnum.AddMember("BAR", smithyprelude.Unit)
-
-	FooEnum_ONE = FooEnum.AddMember("ONE", smithyprelude.Unit)
-
-	FooEnum_ZERO = FooEnum.AddMember("ZERO", smithyprelude.Unit)
-
-	_FooEnumMap_key = _FooEnumMap.AddMember("key", smithyprelude.String)
-
-	_FooEnumMap_value = _FooEnumMap.AddMember("value", FooEnum)
-
-	_NestedMap_key = _NestedMap.AddMember("key", smithyprelude.String)
-
-	_NestedMap_value = _NestedMap.AddMember("value", _FooEnumMap)
-
-	NestedPayload_greeting = NestedPayload.AddMember("greeting", smithyprelude.String)
-
-	NestedPayload_name = NestedPayload.AddMember("name", smithyprelude.String)
-
-	_NestedXmlMapWithXmlNameInnerMap_key = _NestedXmlMapWithXmlNameInnerMap.AddMember("key", smithyprelude.String, &smithytraits.XMLName{Name: "InnerKey"})
-
-	_NestedXmlMapWithXmlNameInnerMap_value = _NestedXmlMapWithXmlNameInnerMap.AddMember("value", smithyprelude.String, &smithytraits.XMLName{Name: "InnerValue"})
-
-	_NestedXmlMapWithXmlNameMap_key = _NestedXmlMapWithXmlNameMap.AddMember("key", smithyprelude.String, &smithytraits.XMLName{Name: "OuterKey"})
-
-	_NestedXmlMapWithXmlNameMap_value = _NestedXmlMapWithXmlNameMap.AddMember("value", _NestedXmlMapWithXmlNameInnerMap)
-
-	PayloadWithXmlName_name = PayloadWithXmlName.AddMember("name", smithyprelude.String)
-
-	PayloadWithXmlNamespace_name = PayloadWithXmlNamespace.AddMember("name", smithyprelude.String)
-
-	PayloadWithXmlNamespaceAndPrefix_name = PayloadWithXmlNamespaceAndPrefix.AddMember("name", smithyprelude.String)
-
-	RecursiveShapesInputOutputNested2_bar = RecursiveShapesInputOutputNested2.AddMember("bar", smithyprelude.String)
-
-	RecursiveShapesInputOutputNested2_recursiveMember = RecursiveShapesInputOutputNested2.AddMember("recursiveMember", RecursiveShapesInputOutputNested1)
-
-	RecursiveShapesInputOutputNested1_foo = RecursiveShapesInputOutputNested1.AddMember("foo", smithyprelude.String)
-
-	RecursiveShapesInputOutputNested1_nested = RecursiveShapesInputOutputNested1.AddMember("nested", RecursiveShapesInputOutputNested2)
-
-	_RenamedListMembers_member = _RenamedListMembers.AddMember("member", smithyprelude.String, &smithytraits.XMLName{Name: "item"})
-
-	StringEnum_V = StringEnum.AddMember("V", smithyprelude.Unit)
-
-	StructureListMember_a = StructureListMember.AddMember("a", smithyprelude.String, &smithytraits.XMLName{Name: "value"})
-
-	StructureListMember_b = StructureListMember.AddMember("b", smithyprelude.String, &smithytraits.XMLName{Name: "other"})
-
-	_StructureList_member = _StructureList.AddMember("member", StructureListMember, &smithytraits.XMLName{Name: "item"})
-
-	UnionPayload_greeting = UnionPayload.AddMember("greeting", smithyprelude.String)
-
-	XmlAttributesInMiddlePayloadRequest_foo = XmlAttributesInMiddlePayloadRequest.AddMember("foo", smithyprelude.String)
-
-	XmlAttributesInMiddlePayloadRequest_attr = XmlAttributesInMiddlePayloadRequest.AddMember("attr", smithyprelude.String, &smithytraits.XMLName{Name: "test"},
-		&smithytraits.XMLAttribute{})
-
-	XmlAttributesInMiddlePayloadRequest_baz = XmlAttributesInMiddlePayloadRequest.AddMember("baz", smithyprelude.String)
-
-	XmlAttributesInMiddlePayloadResponse_foo = XmlAttributesInMiddlePayloadResponse.AddMember("foo", smithyprelude.String)
-
-	XmlAttributesInMiddlePayloadResponse_attr = XmlAttributesInMiddlePayloadResponse.AddMember("attr", smithyprelude.String, &smithytraits.XMLName{Name: "test"},
-		&smithytraits.XMLAttribute{})
-
-	XmlAttributesInMiddlePayloadResponse_baz = XmlAttributesInMiddlePayloadResponse.AddMember("baz", smithyprelude.String)
-
-	XmlAttributesPayloadRequest_foo = XmlAttributesPayloadRequest.AddMember("foo", smithyprelude.String)
-
-	XmlAttributesPayloadRequest_attr = XmlAttributesPayloadRequest.AddMember("attr", smithyprelude.String, &smithytraits.XMLName{Name: "test"},
-		&smithytraits.XMLAttribute{})
-
-	XmlAttributesPayloadResponse_foo = XmlAttributesPayloadResponse.AddMember("foo", smithyprelude.String)
-
-	XmlAttributesPayloadResponse_attr = XmlAttributesPayloadResponse.AddMember("attr", smithyprelude.String, &smithytraits.XMLName{Name: "test"},
-		&smithytraits.XMLAttribute{})
-
-	GreetingStruct_hi = GreetingStruct.AddMember("hi", smithyprelude.String)
-
-	_XmlMapsInputOutputMap_key = _XmlMapsInputOutputMap.AddMember("key", smithyprelude.String)
-
-	_XmlMapsInputOutputMap_value = _XmlMapsInputOutputMap.AddMember("value", GreetingStruct)
-
-	_XmlMapsXmlNameInputOutputMap_key = _XmlMapsXmlNameInputOutputMap.AddMember("key", smithyprelude.String, &smithytraits.XMLName{Name: "Attribute"})
-
-	_XmlMapsXmlNameInputOutputMap_value = _XmlMapsXmlNameInputOutputMap.AddMember("value", GreetingStruct, &smithytraits.XMLName{Name: "Setting"})
-
-	_XmlMapWithXmlNamespaceInputOutputMap_key = _XmlMapWithXmlNamespaceInputOutputMap.AddMember("key", smithyprelude.String, &smithytraits.XMLName{Name: "K"},
-		&smithytraits.XMLNamespace{URI: "https://the-key.example.com"})
-
-	_XmlMapWithXmlNamespaceInputOutputMap_value = _XmlMapWithXmlNamespaceInputOutputMap.AddMember("value", smithyprelude.String, &smithytraits.XMLName{Name: "V"},
-		&smithytraits.XMLNamespace{URI: "https://the-value.example.com"})
-
-	_XmlNamespacedList_member = _XmlNamespacedList.AddMember("member", smithyprelude.String, &smithytraits.XMLNamespace{URI: "http://bux.com"})
-
-	XmlNamespaceNested_foo = XmlNamespaceNested.AddMember("foo", smithyprelude.String, &smithytraits.XMLNamespace{URI: "http://baz.com",
-		Prefix: "baz"})
-
-	XmlNamespaceNested_values = XmlNamespaceNested.AddMember("values", _XmlNamespacedList, &smithytraits.XMLNamespace{URI: "http://qux.com"})
-
-	XmlNestedUnionStruct_stringValue = XmlNestedUnionStruct.AddMember("stringValue", smithyprelude.String)
-
-	XmlNestedUnionStruct_booleanValue = XmlNestedUnionStruct.AddMember("booleanValue", smithyprelude.Boolean)
-
-	XmlNestedUnionStruct_byteValue = XmlNestedUnionStruct.AddMember("byteValue", smithyprelude.Byte)
-
-	XmlNestedUnionStruct_shortValue = XmlNestedUnionStruct.AddMember("shortValue", smithyprelude.Short)
-
-	XmlNestedUnionStruct_integerValue = XmlNestedUnionStruct.AddMember("integerValue", smithyprelude.Integer)
-
-	XmlNestedUnionStruct_longValue = XmlNestedUnionStruct.AddMember("longValue", smithyprelude.Long)
-
-	XmlNestedUnionStruct_floatValue = XmlNestedUnionStruct.AddMember("floatValue", smithyprelude.Float)
-
-	XmlNestedUnionStruct_doubleValue = XmlNestedUnionStruct.AddMember("doubleValue", smithyprelude.Double)
-
-	XmlUnionShape_stringValue = XmlUnionShape.AddMember("stringValue", smithyprelude.String)
-
-	XmlUnionShape_booleanValue = XmlUnionShape.AddMember("booleanValue", smithyprelude.Boolean)
-
-	XmlUnionShape_byteValue = XmlUnionShape.AddMember("byteValue", smithyprelude.Byte)
-
-	XmlUnionShape_shortValue = XmlUnionShape.AddMember("shortValue", smithyprelude.Short)
-
-	XmlUnionShape_integerValue = XmlUnionShape.AddMember("integerValue", smithyprelude.Integer)
-
-	XmlUnionShape_longValue = XmlUnionShape.AddMember("longValue", smithyprelude.Long)
-
-	XmlUnionShape_floatValue = XmlUnionShape.AddMember("floatValue", smithyprelude.Float)
-
-	XmlUnionShape_doubleValue = XmlUnionShape.AddMember("doubleValue", smithyprelude.Double)
-
-	XmlUnionShape_unionValue = XmlUnionShape.AddMember("unionValue", XmlUnionShape)
-
-	XmlUnionShape_structValue = XmlUnionShape.AddMember("structValue", XmlNestedUnionStruct)
-
-	_BooleanList_member = _BooleanList.AddMember("member", smithyprelude.Boolean)
-
-	_DoubleList_member = _DoubleList.AddMember("member", smithyprelude.Double)
-
-	_FooEnumList_member = _FooEnumList.AddMember("member", FooEnum)
-
-	_FooEnumSet_member = _FooEnumSet.AddMember("member", FooEnum)
-
-	_IntegerEnum_A = _IntegerEnum.AddMember("A", smithyprelude.Unit)
-
-	_IntegerEnum_B = _IntegerEnum.AddMember("B", smithyprelude.Unit)
-
-	_IntegerEnum_C = _IntegerEnum.AddMember("C", smithyprelude.Unit)
-
-	_IntegerEnumList_member = _IntegerEnumList.AddMember("member", _IntegerEnum)
-
-	_IntegerEnumMap_key = _IntegerEnumMap.AddMember("key", smithyprelude.String)
-
-	_IntegerEnumMap_value = _IntegerEnumMap.AddMember("value", _IntegerEnum)
-
-	_IntegerEnumSet_member = _IntegerEnumSet.AddMember("member", _IntegerEnum)
-
-	_IntegerList_member = _IntegerList.AddMember("member", smithyprelude.Integer)
-
-	_IntegerSet_member = _IntegerSet.AddMember("member", smithyprelude.Integer)
-
-	_StringList_member = _StringList.AddMember("member", smithyprelude.String)
-
-	_NestedStringList_member = _NestedStringList.AddMember("member", _StringList)
-
-	_StringListMap_key = _StringListMap.AddMember("key", smithyprelude.String)
-
-	_StringListMap_value = _StringListMap.AddMember("value", _StringList)
-
-	_StringMap_key = _StringMap.AddMember("key", smithyprelude.String)
-
-	_StringMap_value = _StringMap.AddMember("value", smithyprelude.String)
-
-	_StringSet_member = _StringSet.AddMember("member", smithyprelude.String)
-
-	_TimestampList_member = _TimestampList.AddMember("member", smithyprelude.Timestamp)
-
-	AllQueryStringTypesInput_queryString = AllQueryStringTypesInput.AddMember("queryString", smithyprelude.String, &smithytraits.HTTPQuery{Name: "String"})
-
-	AllQueryStringTypesInput_queryStringList = AllQueryStringTypesInput.AddMember("queryStringList", _StringList, &smithytraits.HTTPQuery{Name: "StringList"})
-
-	AllQueryStringTypesInput_queryStringSet = AllQueryStringTypesInput.AddMember("queryStringSet", _StringSet, &smithytraits.HTTPQuery{Name: "StringSet"})
-
-	AllQueryStringTypesInput_queryByte = AllQueryStringTypesInput.AddMember("queryByte", smithyprelude.Byte, &smithytraits.HTTPQuery{Name: "Byte"})
-
-	AllQueryStringTypesInput_queryShort = AllQueryStringTypesInput.AddMember("queryShort", smithyprelude.Short, &smithytraits.HTTPQuery{Name: "Short"})
-
-	AllQueryStringTypesInput_queryInteger = AllQueryStringTypesInput.AddMember("queryInteger", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "Integer"})
-
-	AllQueryStringTypesInput_queryIntegerList = AllQueryStringTypesInput.AddMember("queryIntegerList", _IntegerList, &smithytraits.HTTPQuery{Name: "IntegerList"})
-
-	AllQueryStringTypesInput_queryIntegerSet = AllQueryStringTypesInput.AddMember("queryIntegerSet", _IntegerSet, &smithytraits.HTTPQuery{Name: "IntegerSet"})
-
-	AllQueryStringTypesInput_queryLong = AllQueryStringTypesInput.AddMember("queryLong", smithyprelude.Long, &smithytraits.HTTPQuery{Name: "Long"})
-
-	AllQueryStringTypesInput_queryFloat = AllQueryStringTypesInput.AddMember("queryFloat", smithyprelude.Float, &smithytraits.HTTPQuery{Name: "Float"})
-
-	AllQueryStringTypesInput_queryDouble = AllQueryStringTypesInput.AddMember("queryDouble", smithyprelude.Double, &smithytraits.HTTPQuery{Name: "Double"})
-
-	AllQueryStringTypesInput_queryDoubleList = AllQueryStringTypesInput.AddMember("queryDoubleList", _DoubleList, &smithytraits.HTTPQuery{Name: "DoubleList"})
-
-	AllQueryStringTypesInput_queryBoolean = AllQueryStringTypesInput.AddMember("queryBoolean", smithyprelude.Boolean, &smithytraits.HTTPQuery{Name: "Boolean"})
-
-	AllQueryStringTypesInput_queryBooleanList = AllQueryStringTypesInput.AddMember("queryBooleanList", _BooleanList, &smithytraits.HTTPQuery{Name: "BooleanList"})
-
-	AllQueryStringTypesInput_queryTimestamp = AllQueryStringTypesInput.AddMember("queryTimestamp", smithyprelude.Timestamp, &smithytraits.HTTPQuery{Name: "Timestamp"})
-
-	AllQueryStringTypesInput_queryTimestampList = AllQueryStringTypesInput.AddMember("queryTimestampList", _TimestampList, &smithytraits.HTTPQuery{Name: "TimestampList"})
-
-	AllQueryStringTypesInput_queryEnum = AllQueryStringTypesInput.AddMember("queryEnum", FooEnum, &smithytraits.HTTPQuery{Name: "Enum"})
-
-	AllQueryStringTypesInput_queryEnumList = AllQueryStringTypesInput.AddMember("queryEnumList", _FooEnumList, &smithytraits.HTTPQuery{Name: "EnumList"})
-
-	AllQueryStringTypesInput_queryIntegerEnum = AllQueryStringTypesInput.AddMember("queryIntegerEnum", _IntegerEnum, &smithytraits.HTTPQuery{Name: "IntegerEnum"})
-
-	AllQueryStringTypesInput_queryIntegerEnumList = AllQueryStringTypesInput.AddMember("queryIntegerEnumList", _IntegerEnumList, &smithytraits.HTTPQuery{Name: "IntegerEnumList"})
-
-	AllQueryStringTypesInput_queryParamsMapOfStrings = AllQueryStringTypesInput.AddMember("queryParamsMapOfStrings", _StringMap, &smithytraits.HTTPQueryParams{})
-
-	BodyWithXmlNameInputOutput_nested = BodyWithXmlNameInputOutput.AddMember("nested", PayloadWithXmlName)
-
-	ConstantAndVariableQueryStringInput_baz = ConstantAndVariableQueryStringInput.AddMember("baz", smithyprelude.String, &smithytraits.HTTPQuery{Name: "baz"})
-
-	ConstantAndVariableQueryStringInput_maybeSet = ConstantAndVariableQueryStringInput.AddMember("maybeSet", smithyprelude.String, &smithytraits.HTTPQuery{Name: "maybeSet"})
-
-	ConstantQueryStringInput_hello = ConstantQueryStringInput.AddMember("hello", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	ContentTypeParametersInput_value = ContentTypeParametersInput.AddMember("value", smithyprelude.Integer)
-
-	DatetimeOffsetsOutput_datetime = DatetimeOffsetsOutput.AddMember("datetime", _DateTime)
-
-	HostLabelHeaderInput_accountId = HostLabelHeaderInput.AddMember("accountId", smithyprelude.String, &smithytraits.HostLabel{},
-		&smithytraits.HTTPHeader{Name: "X-Amz-Account-Id"})
-
-	EndpointWithHostLabelOperationRequest_label = EndpointWithHostLabelOperationRequest.AddMember("label", smithyprelude.String, &smithytraits.HostLabel{})
-
-	FlattenedXmlMapRequest_myMap = FlattenedXmlMapRequest.AddMember("myMap", _FooEnumMap, &smithytraits.XMLFlattened{})
-
-	FlattenedXmlMapResponse_myMap = FlattenedXmlMapResponse.AddMember("myMap", _FooEnumMap, &smithytraits.XMLFlattened{})
-
-	FlattenedXmlMapWithXmlNameRequest_myMap = FlattenedXmlMapWithXmlNameRequest.AddMember("myMap", _FlattenedXmlMapWithXmlNameInputOutputMap, &smithytraits.XMLName{Name: "KVP"},
-		&smithytraits.XMLFlattened{})
-
-	FlattenedXmlMapWithXmlNameResponse_myMap = FlattenedXmlMapWithXmlNameResponse.AddMember("myMap", _FlattenedXmlMapWithXmlNameInputOutputMap, &smithytraits.XMLName{Name: "KVP"},
-		&smithytraits.XMLFlattened{})
-
-	FlattenedXmlMapWithXmlNamespaceOutput_myMap = FlattenedXmlMapWithXmlNamespaceOutput.AddMember("myMap", _FlattenedXmlMapWithXmlNamespaceOutputMap, &smithytraits.XMLName{Name: "KVP"},
-		&smithytraits.XMLFlattened{},
-		&smithytraits.XMLNamespace{URI: "https://the-member.example.com"})
-
-	FractionalSecondsOutput_datetime = FractionalSecondsOutput.AddMember("datetime", _DateTime)
-
-	GreetingWithErrorsOutput_greeting = GreetingWithErrorsOutput.AddMember("greeting", smithyprelude.String, &smithytraits.HTTPHeader{Name: "X-Greeting"})
-
-	HttpEmptyPrefixHeadersInput_prefixHeaders = HttpEmptyPrefixHeadersInput.AddMember("prefixHeaders", _StringMap, &smithytraits.HTTPPrefixHeaders{Prefix: ""})
-
-	HttpEmptyPrefixHeadersInput_specificHeader = HttpEmptyPrefixHeadersInput.AddMember("specificHeader", smithyprelude.String, &smithytraits.HTTPHeader{Name: "hello"})
-
-	HttpEmptyPrefixHeadersOutput_prefixHeaders = HttpEmptyPrefixHeadersOutput.AddMember("prefixHeaders", _StringMap, &smithytraits.HTTPPrefixHeaders{Prefix: ""})
-
-	HttpEmptyPrefixHeadersOutput_specificHeader = HttpEmptyPrefixHeadersOutput.AddMember("specificHeader", smithyprelude.String, &smithytraits.HTTPHeader{Name: "hello"})
-
-	EnumPayloadInput_payload = EnumPayloadInput.AddMember("payload", StringEnum, &smithytraits.HTTPPayload{})
-
-	HttpPayloadTraitsInputOutput_foo = HttpPayloadTraitsInputOutput.AddMember("foo", smithyprelude.String, &smithytraits.HTTPHeader{Name: "X-Foo"})
-
-	HttpPayloadTraitsInputOutput_blob = HttpPayloadTraitsInputOutput.AddMember("blob", smithyprelude.Blob, &smithytraits.HTTPPayload{})
-
-	HttpPayloadTraitsWithMediaTypeInputOutput_foo = HttpPayloadTraitsWithMediaTypeInputOutput.AddMember("foo", smithyprelude.String, &smithytraits.HTTPHeader{Name: "X-Foo"})
-
-	HttpPayloadTraitsWithMediaTypeInputOutput_blob = HttpPayloadTraitsWithMediaTypeInputOutput.AddMember("blob", _TextPlainBlob, &smithytraits.HTTPPayload{})
-
-	HttpPayloadWithMemberXmlNameInputOutput_nested = HttpPayloadWithMemberXmlNameInputOutput.AddMember("nested", PayloadWithXmlName, &smithytraits.XMLName{Name: "Hola"},
-		&smithytraits.HTTPPayload{})
-
-	HttpPayloadWithStructureInputOutput_nested = HttpPayloadWithStructureInputOutput.AddMember("nested", NestedPayload, &smithytraits.HTTPPayload{})
-
-	HttpPayloadWithUnionInputOutput_nested = HttpPayloadWithUnionInputOutput.AddMember("nested", UnionPayload, &smithytraits.HTTPPayload{})
-
-	HttpPayloadWithXmlNameInputOutput_nested = HttpPayloadWithXmlNameInputOutput.AddMember("nested", PayloadWithXmlName, &smithytraits.HTTPPayload{})
-
-	HttpPayloadWithXmlNamespaceAndPrefixInputOutput_nested = HttpPayloadWithXmlNamespaceAndPrefixInputOutput.AddMember("nested", PayloadWithXmlNamespaceAndPrefix, &smithytraits.HTTPPayload{})
-
-	HttpPayloadWithXmlNamespaceInputOutput_nested = HttpPayloadWithXmlNamespaceInputOutput.AddMember("nested", PayloadWithXmlNamespace, &smithytraits.HTTPPayload{})
-
-	HttpPrefixHeadersInputOutput_foo = HttpPrefixHeadersInputOutput.AddMember("foo", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-foo"})
-
-	HttpPrefixHeadersInputOutput_fooMap = HttpPrefixHeadersInputOutput.AddMember("fooMap", _FooPrefixHeaders, &smithytraits.HTTPPrefixHeaders{Prefix: "x-foo-"})
-
-	HttpRequestWithFloatLabelsInput_float = HttpRequestWithFloatLabelsInput.AddMember("float", smithyprelude.Float, &smithytraits.HTTPLabel{})
-
-	HttpRequestWithFloatLabelsInput_double = HttpRequestWithFloatLabelsInput.AddMember("double", smithyprelude.Double, &smithytraits.HTTPLabel{})
-
-	HttpRequestWithGreedyLabelInPathInput_foo = HttpRequestWithGreedyLabelInPathInput.AddMember("foo", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	HttpRequestWithGreedyLabelInPathInput_baz = HttpRequestWithGreedyLabelInPathInput.AddMember("baz", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	HttpRequestWithLabelsAndTimestampFormatInput_memberEpochSeconds = HttpRequestWithLabelsAndTimestampFormatInput.AddMember("memberEpochSeconds", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "epoch-seconds"},
-
-		&smithytraits.HTTPLabel{})
-
-	HttpRequestWithLabelsAndTimestampFormatInput_memberHttpDate = HttpRequestWithLabelsAndTimestampFormatInput.AddMember("memberHttpDate", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "http-date"},
-
-		&smithytraits.HTTPLabel{})
-
-	HttpRequestWithLabelsAndTimestampFormatInput_memberDateTime = HttpRequestWithLabelsAndTimestampFormatInput.AddMember("memberDateTime", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"},
-
-		&smithytraits.HTTPLabel{})
-
-	HttpRequestWithLabelsAndTimestampFormatInput_defaultFormat = HttpRequestWithLabelsAndTimestampFormatInput.AddMember("defaultFormat", smithyprelude.Timestamp, &smithytraits.HTTPLabel{})
-
-	HttpRequestWithLabelsAndTimestampFormatInput_targetEpochSeconds = HttpRequestWithLabelsAndTimestampFormatInput.AddMember("targetEpochSeconds", _EpochSeconds, &smithytraits.HTTPLabel{})
-
-	HttpRequestWithLabelsAndTimestampFormatInput_targetHttpDate = HttpRequestWithLabelsAndTimestampFormatInput.AddMember("targetHttpDate", _HttpDate, &smithytraits.HTTPLabel{})
-
-	HttpRequestWithLabelsAndTimestampFormatInput_targetDateTime = HttpRequestWithLabelsAndTimestampFormatInput.AddMember("targetDateTime", _DateTime, &smithytraits.HTTPLabel{})
-
-	HttpRequestWithLabelsInput_string = HttpRequestWithLabelsInput.AddMember("string", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	HttpRequestWithLabelsInput_short = HttpRequestWithLabelsInput.AddMember("short", smithyprelude.Short, &smithytraits.HTTPLabel{})
-
-	HttpRequestWithLabelsInput_integer = HttpRequestWithLabelsInput.AddMember("integer", smithyprelude.Integer, &smithytraits.HTTPLabel{})
-
-	HttpRequestWithLabelsInput_long = HttpRequestWithLabelsInput.AddMember("long", smithyprelude.Long, &smithytraits.HTTPLabel{})
-
-	HttpRequestWithLabelsInput_float = HttpRequestWithLabelsInput.AddMember("float", smithyprelude.Float, &smithytraits.HTTPLabel{})
-
-	HttpRequestWithLabelsInput_double = HttpRequestWithLabelsInput.AddMember("double", smithyprelude.Double, &smithytraits.HTTPLabel{})
-
-	HttpRequestWithLabelsInput_boolean = HttpRequestWithLabelsInput.AddMember("boolean", smithyprelude.Boolean, &smithytraits.HTTPLabel{})
-
-	HttpRequestWithLabelsInput_timestamp = HttpRequestWithLabelsInput.AddMember("timestamp", smithyprelude.Timestamp, &smithytraits.HTTPLabel{})
-
-	HttpResponseCodeOutput_Status = HttpResponseCodeOutput.AddMember("Status", smithyprelude.Integer, &smithytraits.HTTPResponseCode{})
-
-	StringPayloadInput_payload = StringPayloadInput.AddMember("payload", smithyprelude.String, &smithytraits.HTTPPayload{})
-
-	IgnoreQueryParamsInResponseOutput_baz = IgnoreQueryParamsInResponseOutput.AddMember("baz", smithyprelude.String, &smithytraits.HTTPQuery{Name: "baz"})
-
-	InputAndOutputWithHeadersIO_headerString = InputAndOutputWithHeadersIO.AddMember("headerString", smithyprelude.String, &smithytraits.HTTPHeader{Name: "X-String"})
-
-	InputAndOutputWithHeadersIO_headerByte = InputAndOutputWithHeadersIO.AddMember("headerByte", smithyprelude.Byte, &smithytraits.HTTPHeader{Name: "X-Byte"})
-
-	InputAndOutputWithHeadersIO_headerShort = InputAndOutputWithHeadersIO.AddMember("headerShort", smithyprelude.Short, &smithytraits.HTTPHeader{Name: "X-Short"})
-
-	InputAndOutputWithHeadersIO_headerInteger = InputAndOutputWithHeadersIO.AddMember("headerInteger", smithyprelude.Integer, &smithytraits.HTTPHeader{Name: "X-Integer"})
-
-	InputAndOutputWithHeadersIO_headerLong = InputAndOutputWithHeadersIO.AddMember("headerLong", smithyprelude.Long, &smithytraits.HTTPHeader{Name: "X-Long"})
-
-	InputAndOutputWithHeadersIO_headerFloat = InputAndOutputWithHeadersIO.AddMember("headerFloat", smithyprelude.Float, &smithytraits.HTTPHeader{Name: "X-Float"})
-
-	InputAndOutputWithHeadersIO_headerDouble = InputAndOutputWithHeadersIO.AddMember("headerDouble", smithyprelude.Double, &smithytraits.HTTPHeader{Name: "X-Double"})
-
-	InputAndOutputWithHeadersIO_headerTrueBool = InputAndOutputWithHeadersIO.AddMember("headerTrueBool", smithyprelude.Boolean, &smithytraits.HTTPHeader{Name: "X-Boolean1"})
-
-	InputAndOutputWithHeadersIO_headerFalseBool = InputAndOutputWithHeadersIO.AddMember("headerFalseBool", smithyprelude.Boolean, &smithytraits.HTTPHeader{Name: "X-Boolean2"})
-
-	InputAndOutputWithHeadersIO_headerStringList = InputAndOutputWithHeadersIO.AddMember("headerStringList", _StringList, &smithytraits.HTTPHeader{Name: "X-StringList"})
-
-	InputAndOutputWithHeadersIO_headerStringSet = InputAndOutputWithHeadersIO.AddMember("headerStringSet", _StringSet, &smithytraits.HTTPHeader{Name: "X-StringSet"})
-
-	InputAndOutputWithHeadersIO_headerIntegerList = InputAndOutputWithHeadersIO.AddMember("headerIntegerList", _IntegerList, &smithytraits.HTTPHeader{Name: "X-IntegerList"})
-
-	InputAndOutputWithHeadersIO_headerBooleanList = InputAndOutputWithHeadersIO.AddMember("headerBooleanList", _BooleanList, &smithytraits.HTTPHeader{Name: "X-BooleanList"})
-
-	InputAndOutputWithHeadersIO_headerTimestampList = InputAndOutputWithHeadersIO.AddMember("headerTimestampList", _TimestampList, &smithytraits.HTTPHeader{Name: "X-TimestampList"})
-
-	InputAndOutputWithHeadersIO_headerEnum = InputAndOutputWithHeadersIO.AddMember("headerEnum", FooEnum, &smithytraits.HTTPHeader{Name: "X-Enum"})
-
-	InputAndOutputWithHeadersIO_headerEnumList = InputAndOutputWithHeadersIO.AddMember("headerEnumList", _FooEnumList, &smithytraits.HTTPHeader{Name: "X-EnumList"})
-
-	NestedXmlMapsRequest_nestedMap = NestedXmlMapsRequest.AddMember("nestedMap", _NestedMap)
-
-	NestedXmlMapsRequest_flatNestedMap = NestedXmlMapsRequest.AddMember("flatNestedMap", _NestedMap, &smithytraits.XMLFlattened{})
-
-	NestedXmlMapsResponse_nestedMap = NestedXmlMapsResponse.AddMember("nestedMap", _NestedMap)
-
-	NestedXmlMapsResponse_flatNestedMap = NestedXmlMapsResponse.AddMember("flatNestedMap", _NestedMap, &smithytraits.XMLFlattened{})
-
-	NestedXmlMapWithXmlNameRequest_nestedXmlMapWithXmlNameMap = NestedXmlMapWithXmlNameRequest.AddMember("nestedXmlMapWithXmlNameMap", _NestedXmlMapWithXmlNameMap)
-
-	NestedXmlMapWithXmlNameResponse_nestedXmlMapWithXmlNameMap = NestedXmlMapWithXmlNameResponse.AddMember("nestedXmlMapWithXmlNameMap", _NestedXmlMapWithXmlNameMap)
-
-	NullAndEmptyHeadersIO_a = NullAndEmptyHeadersIO.AddMember("a", smithyprelude.String, &smithytraits.HTTPHeader{Name: "X-A"})
-
-	NullAndEmptyHeadersIO_b = NullAndEmptyHeadersIO.AddMember("b", smithyprelude.String, &smithytraits.HTTPHeader{Name: "X-B"})
-
-	NullAndEmptyHeadersIO_c = NullAndEmptyHeadersIO.AddMember("c", _StringList, &smithytraits.HTTPHeader{Name: "X-C"})
-
-	OmitsNullSerializesEmptyStringInput_nullValue = OmitsNullSerializesEmptyStringInput.AddMember("nullValue", smithyprelude.String, &smithytraits.HTTPQuery{Name: "Null"})
-
-	OmitsNullSerializesEmptyStringInput_emptyString = OmitsNullSerializesEmptyStringInput.AddMember("emptyString", smithyprelude.String, &smithytraits.HTTPQuery{Name: "Empty"})
-
-	PutWithContentEncodingInput_encoding = PutWithContentEncodingInput.AddMember("encoding", smithyprelude.String, &smithytraits.HTTPHeader{Name: "Content-Encoding"})
-
-	PutWithContentEncodingInput_data = PutWithContentEncodingInput.AddMember("data", smithyprelude.String)
-
-	QueryIdempotencyTokenAutoFillInput_token = QueryIdempotencyTokenAutoFillInput.AddMember("token", smithyprelude.String, &smithytraits.HTTPQuery{Name: "token"})
-
-	QueryParamsAsStringListMapInput_qux = QueryParamsAsStringListMapInput.AddMember("qux", smithyprelude.String, &smithytraits.HTTPQuery{Name: "corge"})
-
-	QueryParamsAsStringListMapInput_foo = QueryParamsAsStringListMapInput.AddMember("foo", _StringListMap, &smithytraits.HTTPQueryParams{})
-
-	QueryPrecedenceInput_foo = QueryPrecedenceInput.AddMember("foo", smithyprelude.String, &smithytraits.HTTPQuery{Name: "bar"})
-
-	QueryPrecedenceInput_baz = QueryPrecedenceInput.AddMember("baz", _StringMap, &smithytraits.HTTPQueryParams{})
-
-	RecursiveShapesRequest_nested = RecursiveShapesRequest.AddMember("nested", RecursiveShapesInputOutputNested1)
-
-	RecursiveShapesResponse_nested = RecursiveShapesResponse.AddMember("nested", RecursiveShapesInputOutputNested1)
-
-	SimpleScalarPropertiesRequest_foo = SimpleScalarPropertiesRequest.AddMember("foo", smithyprelude.String, &smithytraits.HTTPHeader{Name: "X-Foo"})
-
-	SimpleScalarPropertiesRequest_stringValue = SimpleScalarPropertiesRequest.AddMember("stringValue", smithyprelude.String)
-
-	SimpleScalarPropertiesRequest_trueBooleanValue = SimpleScalarPropertiesRequest.AddMember("trueBooleanValue", smithyprelude.Boolean)
-
-	SimpleScalarPropertiesRequest_falseBooleanValue = SimpleScalarPropertiesRequest.AddMember("falseBooleanValue", smithyprelude.Boolean)
-
-	SimpleScalarPropertiesRequest_byteValue = SimpleScalarPropertiesRequest.AddMember("byteValue", smithyprelude.Byte)
-
-	SimpleScalarPropertiesRequest_shortValue = SimpleScalarPropertiesRequest.AddMember("shortValue", smithyprelude.Short)
-
-	SimpleScalarPropertiesRequest_integerValue = SimpleScalarPropertiesRequest.AddMember("integerValue", smithyprelude.Integer)
-
-	SimpleScalarPropertiesRequest_longValue = SimpleScalarPropertiesRequest.AddMember("longValue", smithyprelude.Long)
-
-	SimpleScalarPropertiesRequest_floatValue = SimpleScalarPropertiesRequest.AddMember("floatValue", smithyprelude.Float)
-
-	SimpleScalarPropertiesRequest_doubleValue = SimpleScalarPropertiesRequest.AddMember("doubleValue", smithyprelude.Double, &smithytraits.XMLName{Name: "DoubleDribble"})
-
-	SimpleScalarPropertiesResponse_foo = SimpleScalarPropertiesResponse.AddMember("foo", smithyprelude.String, &smithytraits.HTTPHeader{Name: "X-Foo"})
-
-	SimpleScalarPropertiesResponse_stringValue = SimpleScalarPropertiesResponse.AddMember("stringValue", smithyprelude.String)
-
-	SimpleScalarPropertiesResponse_trueBooleanValue = SimpleScalarPropertiesResponse.AddMember("trueBooleanValue", smithyprelude.Boolean)
-
-	SimpleScalarPropertiesResponse_falseBooleanValue = SimpleScalarPropertiesResponse.AddMember("falseBooleanValue", smithyprelude.Boolean)
-
-	SimpleScalarPropertiesResponse_byteValue = SimpleScalarPropertiesResponse.AddMember("byteValue", smithyprelude.Byte)
-
-	SimpleScalarPropertiesResponse_shortValue = SimpleScalarPropertiesResponse.AddMember("shortValue", smithyprelude.Short)
-
-	SimpleScalarPropertiesResponse_integerValue = SimpleScalarPropertiesResponse.AddMember("integerValue", smithyprelude.Integer)
-
-	SimpleScalarPropertiesResponse_longValue = SimpleScalarPropertiesResponse.AddMember("longValue", smithyprelude.Long)
-
-	SimpleScalarPropertiesResponse_floatValue = SimpleScalarPropertiesResponse.AddMember("floatValue", smithyprelude.Float)
-
-	SimpleScalarPropertiesResponse_doubleValue = SimpleScalarPropertiesResponse.AddMember("doubleValue", smithyprelude.Double, &smithytraits.XMLName{Name: "DoubleDribble"})
-
-	TimestampFormatHeadersIO_memberEpochSeconds = TimestampFormatHeadersIO.AddMember("memberEpochSeconds", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "epoch-seconds"},
-		&smithytraits.HTTPHeader{Name: "X-memberEpochSeconds"})
-
-	TimestampFormatHeadersIO_memberHttpDate = TimestampFormatHeadersIO.AddMember("memberHttpDate", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "http-date"},
-		&smithytraits.HTTPHeader{Name: "X-memberHttpDate"})
-
-	TimestampFormatHeadersIO_memberDateTime = TimestampFormatHeadersIO.AddMember("memberDateTime", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"},
-		&smithytraits.HTTPHeader{Name: "X-memberDateTime"})
-
-	TimestampFormatHeadersIO_defaultFormat = TimestampFormatHeadersIO.AddMember("defaultFormat", smithyprelude.Timestamp, &smithytraits.HTTPHeader{Name: "X-defaultFormat"})
-
-	TimestampFormatHeadersIO_targetEpochSeconds = TimestampFormatHeadersIO.AddMember("targetEpochSeconds", _EpochSeconds, &smithytraits.HTTPHeader{Name: "X-targetEpochSeconds"})
-
-	TimestampFormatHeadersIO_targetHttpDate = TimestampFormatHeadersIO.AddMember("targetHttpDate", _HttpDate, &smithytraits.HTTPHeader{Name: "X-targetHttpDate"})
-
-	TimestampFormatHeadersIO_targetDateTime = TimestampFormatHeadersIO.AddMember("targetDateTime", _DateTime, &smithytraits.HTTPHeader{Name: "X-targetDateTime"})
-
-	XmlAttributesInMiddleRequest_payload = XmlAttributesInMiddleRequest.AddMember("payload", XmlAttributesInMiddlePayloadRequest, &smithytraits.HTTPPayload{})
-
-	XmlAttributesInMiddleResponse_payload = XmlAttributesInMiddleResponse.AddMember("payload", XmlAttributesInMiddlePayloadResponse, &smithytraits.HTTPPayload{})
-
-	XmlAttributesRequest_foo = XmlAttributesRequest.AddMember("foo", smithyprelude.String)
-
-	XmlAttributesRequest_attr = XmlAttributesRequest.AddMember("attr", smithyprelude.String, &smithytraits.XMLName{Name: "test"},
-		&smithytraits.XMLAttribute{})
-
-	XmlAttributesOnPayloadRequest_payload = XmlAttributesOnPayloadRequest.AddMember("payload", XmlAttributesPayloadRequest, &smithytraits.HTTPPayload{})
-
-	XmlAttributesOnPayloadResponse_payload = XmlAttributesOnPayloadResponse.AddMember("payload", XmlAttributesPayloadResponse, &smithytraits.HTTPPayload{})
-
-	XmlAttributesResponse_foo = XmlAttributesResponse.AddMember("foo", smithyprelude.String)
-
-	XmlAttributesResponse_attr = XmlAttributesResponse.AddMember("attr", smithyprelude.String, &smithytraits.XMLName{Name: "test"},
-		&smithytraits.XMLAttribute{})
-
-	XmlBlobsRequest_data = XmlBlobsRequest.AddMember("data", smithyprelude.Blob)
-
-	XmlBlobsResponse_data = XmlBlobsResponse.AddMember("data", smithyprelude.Blob)
-
-	XmlEmptyBlobsRequest_data = XmlEmptyBlobsRequest.AddMember("data", smithyprelude.Blob)
-
-	XmlEmptyBlobsResponse_data = XmlEmptyBlobsResponse.AddMember("data", smithyprelude.Blob)
-
-	XmlEmptyListsRequest_stringList = XmlEmptyListsRequest.AddMember("stringList", _StringList)
-
-	XmlEmptyListsRequest_stringSet = XmlEmptyListsRequest.AddMember("stringSet", _StringSet)
-
-	XmlEmptyListsRequest_integerList = XmlEmptyListsRequest.AddMember("integerList", _IntegerList)
-
-	XmlEmptyListsRequest_booleanList = XmlEmptyListsRequest.AddMember("booleanList", _BooleanList)
-
-	XmlEmptyListsRequest_timestampList = XmlEmptyListsRequest.AddMember("timestampList", _TimestampList)
-
-	XmlEmptyListsRequest_enumList = XmlEmptyListsRequest.AddMember("enumList", _FooEnumList)
-
-	XmlEmptyListsRequest_intEnumList = XmlEmptyListsRequest.AddMember("intEnumList", _IntegerEnumList)
-
-	XmlEmptyListsRequest_nestedStringList = XmlEmptyListsRequest.AddMember("nestedStringList", _NestedStringList)
-
-	XmlEmptyListsRequest_renamedListMembers = XmlEmptyListsRequest.AddMember("renamedListMembers", _RenamedListMembers, &smithytraits.XMLName{Name: "renamed"})
-
-	XmlEmptyListsRequest_flattenedList = XmlEmptyListsRequest.AddMember("flattenedList", _RenamedListMembers, &smithytraits.XMLFlattened{})
-
-	XmlEmptyListsRequest_flattenedList2 = XmlEmptyListsRequest.AddMember("flattenedList2", _RenamedListMembers, &smithytraits.XMLName{Name: "customName"},
-		&smithytraits.XMLFlattened{})
-
-	XmlEmptyListsRequest_flattenedListWithMemberNamespace = XmlEmptyListsRequest.AddMember("flattenedListWithMemberNamespace", _ListWithMemberNamespace, &smithytraits.XMLFlattened{})
-
-	XmlEmptyListsRequest_flattenedListWithNamespace = XmlEmptyListsRequest.AddMember("flattenedListWithNamespace", _ListWithNamespace, &smithytraits.XMLFlattened{})
-
-	XmlEmptyListsRequest_structureList = XmlEmptyListsRequest.AddMember("structureList", _StructureList, &smithytraits.XMLName{Name: "myStructureList"})
-
-	XmlEmptyListsRequest_flattenedStructureList = XmlEmptyListsRequest.AddMember("flattenedStructureList", _StructureList, &smithytraits.XMLFlattened{})
-
-	XmlEmptyListsResponse_stringList = XmlEmptyListsResponse.AddMember("stringList", _StringList)
-
-	XmlEmptyListsResponse_stringSet = XmlEmptyListsResponse.AddMember("stringSet", _StringSet)
-
-	XmlEmptyListsResponse_integerList = XmlEmptyListsResponse.AddMember("integerList", _IntegerList)
-
-	XmlEmptyListsResponse_booleanList = XmlEmptyListsResponse.AddMember("booleanList", _BooleanList)
-
-	XmlEmptyListsResponse_timestampList = XmlEmptyListsResponse.AddMember("timestampList", _TimestampList)
-
-	XmlEmptyListsResponse_enumList = XmlEmptyListsResponse.AddMember("enumList", _FooEnumList)
-
-	XmlEmptyListsResponse_intEnumList = XmlEmptyListsResponse.AddMember("intEnumList", _IntegerEnumList)
-
-	XmlEmptyListsResponse_nestedStringList = XmlEmptyListsResponse.AddMember("nestedStringList", _NestedStringList)
-
-	XmlEmptyListsResponse_renamedListMembers = XmlEmptyListsResponse.AddMember("renamedListMembers", _RenamedListMembers, &smithytraits.XMLName{Name: "renamed"})
-
-	XmlEmptyListsResponse_flattenedList = XmlEmptyListsResponse.AddMember("flattenedList", _RenamedListMembers, &smithytraits.XMLFlattened{})
-
-	XmlEmptyListsResponse_flattenedList2 = XmlEmptyListsResponse.AddMember("flattenedList2", _RenamedListMembers, &smithytraits.XMLName{Name: "customName"},
-		&smithytraits.XMLFlattened{})
-
-	XmlEmptyListsResponse_flattenedListWithMemberNamespace = XmlEmptyListsResponse.AddMember("flattenedListWithMemberNamespace", _ListWithMemberNamespace, &smithytraits.XMLFlattened{})
-
-	XmlEmptyListsResponse_flattenedListWithNamespace = XmlEmptyListsResponse.AddMember("flattenedListWithNamespace", _ListWithNamespace, &smithytraits.XMLFlattened{})
-
-	XmlEmptyListsResponse_structureList = XmlEmptyListsResponse.AddMember("structureList", _StructureList, &smithytraits.XMLName{Name: "myStructureList"})
-
-	XmlEmptyListsResponse_flattenedStructureList = XmlEmptyListsResponse.AddMember("flattenedStructureList", _StructureList, &smithytraits.XMLFlattened{})
-
-	XmlEmptyMapsRequest_myMap = XmlEmptyMapsRequest.AddMember("myMap", _XmlMapsInputOutputMap)
-
-	XmlEmptyMapsResponse_myMap = XmlEmptyMapsResponse.AddMember("myMap", _XmlMapsInputOutputMap)
-
-	XmlEmptyStringsRequest_emptyString = XmlEmptyStringsRequest.AddMember("emptyString", smithyprelude.String)
-
-	XmlEmptyStringsResponse_emptyString = XmlEmptyStringsResponse.AddMember("emptyString", smithyprelude.String)
-
-	XmlEnumsRequest_fooEnum1 = XmlEnumsRequest.AddMember("fooEnum1", FooEnum)
-
-	XmlEnumsRequest_fooEnum2 = XmlEnumsRequest.AddMember("fooEnum2", FooEnum)
-
-	XmlEnumsRequest_fooEnum3 = XmlEnumsRequest.AddMember("fooEnum3", FooEnum)
-
-	XmlEnumsRequest_fooEnumList = XmlEnumsRequest.AddMember("fooEnumList", _FooEnumList)
-
-	XmlEnumsRequest_fooEnumSet = XmlEnumsRequest.AddMember("fooEnumSet", _FooEnumSet)
-
-	XmlEnumsRequest_fooEnumMap = XmlEnumsRequest.AddMember("fooEnumMap", _FooEnumMap)
-
-	XmlEnumsResponse_fooEnum1 = XmlEnumsResponse.AddMember("fooEnum1", FooEnum)
-
-	XmlEnumsResponse_fooEnum2 = XmlEnumsResponse.AddMember("fooEnum2", FooEnum)
-
-	XmlEnumsResponse_fooEnum3 = XmlEnumsResponse.AddMember("fooEnum3", FooEnum)
-
-	XmlEnumsResponse_fooEnumList = XmlEnumsResponse.AddMember("fooEnumList", _FooEnumList)
-
-	XmlEnumsResponse_fooEnumSet = XmlEnumsResponse.AddMember("fooEnumSet", _FooEnumSet)
-
-	XmlEnumsResponse_fooEnumMap = XmlEnumsResponse.AddMember("fooEnumMap", _FooEnumMap)
-
-	XmlIntEnumsRequest_intEnum1 = XmlIntEnumsRequest.AddMember("intEnum1", _IntegerEnum)
-
-	XmlIntEnumsRequest_intEnum2 = XmlIntEnumsRequest.AddMember("intEnum2", _IntegerEnum)
-
-	XmlIntEnumsRequest_intEnum3 = XmlIntEnumsRequest.AddMember("intEnum3", _IntegerEnum)
-
-	XmlIntEnumsRequest_intEnumList = XmlIntEnumsRequest.AddMember("intEnumList", _IntegerEnumList)
-
-	XmlIntEnumsRequest_intEnumSet = XmlIntEnumsRequest.AddMember("intEnumSet", _IntegerEnumSet)
-
-	XmlIntEnumsRequest_intEnumMap = XmlIntEnumsRequest.AddMember("intEnumMap", _IntegerEnumMap)
-
-	XmlIntEnumsResponse_intEnum1 = XmlIntEnumsResponse.AddMember("intEnum1", _IntegerEnum)
-
-	XmlIntEnumsResponse_intEnum2 = XmlIntEnumsResponse.AddMember("intEnum2", _IntegerEnum)
-
-	XmlIntEnumsResponse_intEnum3 = XmlIntEnumsResponse.AddMember("intEnum3", _IntegerEnum)
-
-	XmlIntEnumsResponse_intEnumList = XmlIntEnumsResponse.AddMember("intEnumList", _IntegerEnumList)
-
-	XmlIntEnumsResponse_intEnumSet = XmlIntEnumsResponse.AddMember("intEnumSet", _IntegerEnumSet)
-
-	XmlIntEnumsResponse_intEnumMap = XmlIntEnumsResponse.AddMember("intEnumMap", _IntegerEnumMap)
-
-	XmlListsRequest_stringList = XmlListsRequest.AddMember("stringList", _StringList)
-
-	XmlListsRequest_stringSet = XmlListsRequest.AddMember("stringSet", _StringSet)
-
-	XmlListsRequest_integerList = XmlListsRequest.AddMember("integerList", _IntegerList)
-
-	XmlListsRequest_booleanList = XmlListsRequest.AddMember("booleanList", _BooleanList)
-
-	XmlListsRequest_timestampList = XmlListsRequest.AddMember("timestampList", _TimestampList)
-
-	XmlListsRequest_enumList = XmlListsRequest.AddMember("enumList", _FooEnumList)
-
-	XmlListsRequest_intEnumList = XmlListsRequest.AddMember("intEnumList", _IntegerEnumList)
-
-	XmlListsRequest_nestedStringList = XmlListsRequest.AddMember("nestedStringList", _NestedStringList)
-
-	XmlListsRequest_renamedListMembers = XmlListsRequest.AddMember("renamedListMembers", _RenamedListMembers, &smithytraits.XMLName{Name: "renamed"})
-
-	XmlListsRequest_flattenedList = XmlListsRequest.AddMember("flattenedList", _RenamedListMembers, &smithytraits.XMLFlattened{})
-
-	XmlListsRequest_flattenedList2 = XmlListsRequest.AddMember("flattenedList2", _RenamedListMembers, &smithytraits.XMLName{Name: "customName"},
-		&smithytraits.XMLFlattened{})
-
-	XmlListsRequest_flattenedListWithMemberNamespace = XmlListsRequest.AddMember("flattenedListWithMemberNamespace", _ListWithMemberNamespace, &smithytraits.XMLFlattened{})
-
-	XmlListsRequest_flattenedListWithNamespace = XmlListsRequest.AddMember("flattenedListWithNamespace", _ListWithNamespace, &smithytraits.XMLFlattened{})
-
-	XmlListsRequest_structureList = XmlListsRequest.AddMember("structureList", _StructureList, &smithytraits.XMLName{Name: "myStructureList"})
-
-	XmlListsRequest_flattenedStructureList = XmlListsRequest.AddMember("flattenedStructureList", _StructureList, &smithytraits.XMLFlattened{})
-
-	XmlListsResponse_stringList = XmlListsResponse.AddMember("stringList", _StringList)
-
-	XmlListsResponse_stringSet = XmlListsResponse.AddMember("stringSet", _StringSet)
-
-	XmlListsResponse_integerList = XmlListsResponse.AddMember("integerList", _IntegerList)
-
-	XmlListsResponse_booleanList = XmlListsResponse.AddMember("booleanList", _BooleanList)
-
-	XmlListsResponse_timestampList = XmlListsResponse.AddMember("timestampList", _TimestampList)
-
-	XmlListsResponse_enumList = XmlListsResponse.AddMember("enumList", _FooEnumList)
-
-	XmlListsResponse_intEnumList = XmlListsResponse.AddMember("intEnumList", _IntegerEnumList)
-
-	XmlListsResponse_nestedStringList = XmlListsResponse.AddMember("nestedStringList", _NestedStringList)
-
-	XmlListsResponse_renamedListMembers = XmlListsResponse.AddMember("renamedListMembers", _RenamedListMembers, &smithytraits.XMLName{Name: "renamed"})
-
-	XmlListsResponse_flattenedList = XmlListsResponse.AddMember("flattenedList", _RenamedListMembers, &smithytraits.XMLFlattened{})
-
-	XmlListsResponse_flattenedList2 = XmlListsResponse.AddMember("flattenedList2", _RenamedListMembers, &smithytraits.XMLName{Name: "customName"},
-		&smithytraits.XMLFlattened{})
-
-	XmlListsResponse_flattenedListWithMemberNamespace = XmlListsResponse.AddMember("flattenedListWithMemberNamespace", _ListWithMemberNamespace, &smithytraits.XMLFlattened{})
-
-	XmlListsResponse_flattenedListWithNamespace = XmlListsResponse.AddMember("flattenedListWithNamespace", _ListWithNamespace, &smithytraits.XMLFlattened{})
-
-	XmlListsResponse_structureList = XmlListsResponse.AddMember("structureList", _StructureList, &smithytraits.XMLName{Name: "myStructureList"})
-
-	XmlListsResponse_flattenedStructureList = XmlListsResponse.AddMember("flattenedStructureList", _StructureList, &smithytraits.XMLFlattened{})
-
-	XmlMapsRequest_myMap = XmlMapsRequest.AddMember("myMap", _XmlMapsInputOutputMap)
-
-	XmlMapsResponse_myMap = XmlMapsResponse.AddMember("myMap", _XmlMapsInputOutputMap)
-
-	XmlMapsXmlNameRequest_myMap = XmlMapsXmlNameRequest.AddMember("myMap", _XmlMapsXmlNameInputOutputMap)
-
-	XmlMapsXmlNameResponse_myMap = XmlMapsXmlNameResponse.AddMember("myMap", _XmlMapsXmlNameInputOutputMap)
-
-	XmlMapWithXmlNamespaceRequest_myMap = XmlMapWithXmlNamespaceRequest.AddMember("myMap", _XmlMapWithXmlNamespaceInputOutputMap, &smithytraits.XMLName{Name: "KVP"},
-		&smithytraits.XMLNamespace{URI: "https://the-member.example.com"})
-
-	XmlMapWithXmlNamespaceResponse_myMap = XmlMapWithXmlNamespaceResponse.AddMember("myMap", _XmlMapWithXmlNamespaceInputOutputMap, &smithytraits.XMLName{Name: "KVP"},
-		&smithytraits.XMLNamespace{URI: "https://the-member.example.com"})
-
-	XmlNamespacesRequest_nested = XmlNamespacesRequest.AddMember("nested", XmlNamespaceNested)
-
-	XmlNamespacesResponse_nested = XmlNamespacesResponse.AddMember("nested", XmlNamespaceNested)
-
-	XmlTimestampsRequest_normal = XmlTimestampsRequest.AddMember("normal", smithyprelude.Timestamp)
-
-	XmlTimestampsRequest_dateTime = XmlTimestampsRequest.AddMember("dateTime", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	XmlTimestampsRequest_dateTimeOnTarget = XmlTimestampsRequest.AddMember("dateTimeOnTarget", _DateTime)
-
-	XmlTimestampsRequest_epochSeconds = XmlTimestampsRequest.AddMember("epochSeconds", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "epoch-seconds"})
-
-	XmlTimestampsRequest_epochSecondsOnTarget = XmlTimestampsRequest.AddMember("epochSecondsOnTarget", _EpochSeconds)
-
-	XmlTimestampsRequest_httpDate = XmlTimestampsRequest.AddMember("httpDate", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "http-date"})
-
-	XmlTimestampsRequest_httpDateOnTarget = XmlTimestampsRequest.AddMember("httpDateOnTarget", _HttpDate)
-
-	XmlTimestampsResponse_normal = XmlTimestampsResponse.AddMember("normal", smithyprelude.Timestamp)
-
-	XmlTimestampsResponse_dateTime = XmlTimestampsResponse.AddMember("dateTime", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	XmlTimestampsResponse_dateTimeOnTarget = XmlTimestampsResponse.AddMember("dateTimeOnTarget", _DateTime)
-
-	XmlTimestampsResponse_epochSeconds = XmlTimestampsResponse.AddMember("epochSeconds", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "epoch-seconds"})
-
-	XmlTimestampsResponse_epochSecondsOnTarget = XmlTimestampsResponse.AddMember("epochSecondsOnTarget", _EpochSeconds)
-
-	XmlTimestampsResponse_httpDate = XmlTimestampsResponse.AddMember("httpDate", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "http-date"})
-
-	XmlTimestampsResponse_httpDateOnTarget = XmlTimestampsResponse.AddMember("httpDateOnTarget", _HttpDate)
-
-	XmlUnionsRequest_unionValue = XmlUnionsRequest.AddMember("unionValue", XmlUnionShape)
-
-	XmlUnionsResponse_unionValue = XmlUnionsResponse.AddMember("unionValue", XmlUnionShape)
-
+const ns = "aws.protocoltests.restxml"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	ky = smithy.ShapeTypeByte
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	kn = smithy.ShapeTypeIntEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	kh = smithy.ShapeTypeShort
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var etAHE,
+	eJPx9,
+	eqTQZ,
+	etR99,
+	eIgC3,
+	exDg1,
+	euZNR,
+	eeVk3,
+	epwmY,
+	eZKrk,
+	eZGlA,
+	eHTqW,
+	emBlx,
+	e5ymn,
+	esYn0,
+	eGcgT,
+	eQia2,
+	e9gz6,
+	eRDGr,
+	ehUhp,
+	esLDr,
+	eqMwq,
+	exbQC,
+	eySnB,
+	eIyxK,
+	erFKM,
+	eNgpi,
+	eHl7e,
+	e9WU1,
+	efqFq,
+	elaLx,
+	en0FT,
+	eS10A,
+	e0P7I,
+	eHIxC,
+	ehMg8,
+	edLqU,
+	ectFi,
+	ek5C7,
+	eapaY,
+	etAyZ,
+	ezmqq,
+	erqLf,
+	e7mDU,
+	eF1ff,
+	eceMr,
+	e5Ejt,
+	eb7fU,
+	eK1Gj,
+	ef6po,
+	evIs4,
+	ePFs9,
+	eAitV,
+	eIfrB,
+	ejCKI,
+	ewXvh,
+	eRQwe,
+	eOQUq,
+	e73sM,
+	eSfZG,
+	ee2Td,
+	ea9Sx,
+	ex1F2,
+	e0uhq,
+	e4RjZ,
+	eg3Ux,
+	e6mmy, eEalj, eCKSw, elpvQ,
+	ea16B, eZpul,
+	ePvfY, eQKLU, eOfpX,
+	eQN72, efETI, ejIMj,
+	eTrqn, ePcTc, eX8tb,
+	eJDsd, evRHC,
+	eV7Nl, eOTos,
+	e6C0h, ezFcL,
+	e6c28, elQc1, eTXNv,
+	e2sOz, eAaIs, eVvic,
+	eLxoZ, eMrLR, eFZlV,
+	ezkBs, eK4so, eeOgF,
+	efVia, er5Yu,
+	esOSc, e0f1Y,
+	ev9QQ, etA9x,
+	eZ2zY, eY9Jl, ePhCz,
+	e3cD7, eM1mC, ev5EH,
+	eKFRf, eEuzg,
+	ewrC3, e7S6l,
+	ebct0, e7K4c,
+	eGKfM, edWiA, eXw2Y,
+	eiR9O, eRNF4,
+	eN1S1, es70B, eu38I, eIQE3,
+	ef84T, e63i6, eoqj2, eb3Sv,
+	ekNMq, eyLnD, eeARB,
+	ejlun, ePPlt, eaUWB,
+	e2nHw, eAA4T, evumw,
+	eE8CE, etoeA, erjDd,
+	eWIjn, evLL1, ezI6o,
+	e8CxE, euLFx,
+	edfTW, e16Q8, eyS4I,
+	e8bWE, evh6a, eDqYB, e9wlT, e7hvG, ewTkS, ePWZn, ejCqw, enZll,
+	ecKns, eDMax, eAh7B, eCERZ, egQU0, eKwuW, eZxxX, eoVFQ, ek0bv, eipCi, e1MLL,
+	eHaAD, eezOg,
+	eQBxG,
+	e22zs, edJfl,
+	exUMv,
+	eSXlI, eY1Lv, e68IA, eSICO, eacPN, e0L1Z,
+	e1Ca5, esxz5,
+	ebQT3, ey252, epumP,
+	eNkRO, e7NjN,
+	emeJC, ehcqu,
+	eRAIr,
+	eoQc3, e6oA8, ekq2P, eMW15,
+	elvp2, epphX,
+	e2AE6, eic0m, e7ehs,
+	eRmjz, eTTS8,
+	eXs6v, eZgJy,
+	efpKb, eRqLI,
+	een4E, eCqlW,
+	e8AwC, eC1Gl,
+	eTt1g, eoqFa, e24Hr,
+	e5fqj, eitSt, eSF18,
+	eSrqp, ekzro,
+	eSyZG,
+	el0CP, ekBhj,
+	eROTT, eIneB, eKrVE, eKkN1, e3ItK, ePJV9, ebOGh, eSzib, eiKbD, eFxlT, e8n9x, eBVF0, e89PC, eR3wR, e64F8, e38YZ, e6JBn, ejd92, eqVGO, eMTfM, euQf3, eL8w1,
+	e8EAN, eg61C,
+	ekx6P, e5uyl, eEx1R,
+	eCOJ5, eZ1ke,
+	e2lUQ, eRfnH,
+	eQcCF,
+	exiHP, eiWcL,
+	e6rJu,
+	ed3WG,
+	eOE1S, e5Fuw,
+	etRc3, eIXfA,
+	eio0N, eMnl2,
+	eNu4T, ePnPY,
+	ettKX, egLOY,
+	eIXME, e6alB,
+	ey3rJ, eGPU7,
+	eRJ2h, eGYK9,
+	el7Z1, eLFdX,
+	eb152, eJsaw, evmg5,
+	ep9nZ, ee50Y, eZ2lN,
+	epZdl, eLtwV,
+	eejxc, eQJSv, e44EC,
+	eFhUr, e08HF, eKoTY,
+	eEzk9, eNbT0,
+	enZVv, e0DN7,
+	epcfK, evFqb,
+	eJc5S, ewlTq,
+	ehJUM, eoKxS,
+	eOqxZ, e6KCY,
+	eJcEg, eTrqD, ep8Dh,
+	eCrAT, ekrxV, e7foB,
+	efh8y, eEkoH, eJHeK,
+	efvJG, eHZL2, eN4wm, ectog, eVicj, ejY2W, eWICn, eicpo,
+	e2Bw9, eOGsx, exayM, evmL1, e5KkQ, eMLR3, ewBI5, efsZd, eTs0K,
+	eTUzp, eO9gd,
+	eg2bi, eufqs,
+	eG70x, eIPuw,
+	em1AS, ekvC5, eJ2fv, eKyIx, e7oDc, enaUy, e8Cvk, eX7cJ, el4s9, eszh9, eG5Ua, exmxV, eeXhY, eeDWg, ebMbg, eS6ga, eHgBF,
+	ee6Jv, eNppH, emrOb,
+	eqO8Y, ejraz, edBvp,
+	eIwJb, ervtp,
+	eSyxq, ehOOC,
+	eKvkQ,
+	exMfX, eAn5B, e43s8, eDdxn,
+	eZnhd, eIn51, etlIH,
+	eCiw6, erNSf, eSdxk,
+	ewKYl, eToXo,
+	evh2G, eGGx5, eaigO,
+	eVKoF, e404l, ep2ky,
+	e7ZAs, erkiH,
+	esRzW, eVdmI,
+	ePALi, e361A, eVhb9, e0WT9, eiSMw, eLe37, e14P2, ekQ8H, e5M2V, ebd3y, ew2wT,
+	e55oX, e7D67, eJ7Ng, eINkS, eSjZD, e9OYS, eUo9P, eiY5S, ekB6F, eiryu, eoj73,
+	e6wyH, e2AL4, eIPMf, erUzc, eO4te, eec36, eNfql, eb8MI,
+	euYvV, euYT5,
+	emnCV, eEDnC,
+	eOBRW, eYZcH, eAhx6,
+	eM38l, ehC01,
+	eLEg7, eZPjO,
+	ehUdS, e37ZJ, ekE9d,
+	eH8zD, eCKL0,
+	eeUaN, enyto,
+	eE3wv, etBoK,
+	ecHF8, egRis,
+	epcTL, e9w49, ewhqw, elz4j, eGnXB, eDDfD, egb5p, eprE2, emaH1, eORjU, evrKO, eioYw, enULi, eh3q2, eFACl, e1uNk,
+	ee5gY, e2pDo, eW4pQ, eViXu, ezxgG, ej4gC, eDrwO, eVsDS, eXeCW, elJCQ, evcXL, ewFT2, eRz5X, elyqe, eHNJb, eRKkt,
+	eg3vA, eFRIa,
+	eZ9Tl, evIT8,
+	eEmbB, e50Up,
+	euJgG, enAcH,
+	eAN92, eZ2jq, efmxs, eDY0u, etvic, e4kL1, eGmWt,
+	ejDB1, e0q3m, eexhz, e8Nv0, ehwt4, eL73g, eldSO,
+	eQdXz, e4KiJ, eGrzo, encfH, etL4v, eZQWj, e0JI2,
+	ebA56, eUNdV, eGufh, eZWSY, etFOz, erv81, ezQqH,
+	eXVx7, eF2EL, e6R1G, eaPbT, ewuvc, e5iiV, eSUtQ, e6rsH, eLylN, e8l5O, eP1Wg, e4Olo, eVFZu, en0gm, evsRW, eh4FP,
+	etnP0, eO7in, ecT4G, eUW3w, eXPPm, e7185, eLruM, eK0Ty, epyZs, e6OwV, eLSRU, ezE7p, eD9fZ, elHwt, eVqjc, eRHty,
+	eLwi3, e3FLE,
+	eFWGA, elaQV,
+	eLPUX, ejDiT,
+	eln9f, eJNlr,
+	eS4xM, eBoWn,
+	eapOb, etsGj,
+	eF1Tt, eCbU1,
+	e5c9d, eVIgy,
+	ec5cW, edvqJ, eys4Z, eTQGr, ecKCf, efiSY, e5uya, eo5rC,
+	ehm6N, eoXDg, efT5A, eFemb, e78Sq, evunQ, eCPAS, e2fsC,
+	eb0kZ, ewyCy,
+	enSQI, eEF6B smithy.SchemaExtensions
+
+var itAHE = n("AllQueryStringTypes")
+var iJPx9 = n("BodyWithXmlName")
+var iqTQZ = n("ConstantAndVariableQueryString")
+var itR99 = n("ConstantQueryString")
+var iIgC3 = n("ContentTypeParameters")
+var ixDg1 = n("DatetimeOffsets")
+var iuZNR = n("EmptyInputAndEmptyOutput")
+var ieVk3 = n("EndpointOperation")
+var ipwmY = n("EndpointWithHostLabelHeaderOperation")
+var iZKrk = n("EndpointWithHostLabelOperation")
+var iZGlA = n("FlattenedXmlMap")
+var iHTqW = n("FlattenedXmlMapWithXmlName")
+var imBlx = n("FlattenedXmlMapWithXmlNamespace")
+var i5ymn = n("FractionalSeconds")
+var isYn0 = n("GreetingWithErrors")
+var iGcgT = n("HttpEmptyPrefixHeaders")
+var iQia2 = n("HttpEnumPayload")
+var i9gz6 = n("HttpPayloadTraits")
+var iRDGr = n("HttpPayloadTraitsWithMediaType")
+var ihUhp = n("HttpPayloadWithMemberXmlName")
+var isLDr = n("HttpPayloadWithStructure")
+var iqMwq = n("HttpPayloadWithUnion")
+var ixbQC = n("HttpPayloadWithXmlName")
+var iySnB = n("HttpPayloadWithXmlNamespace")
+var iIyxK = n("HttpPayloadWithXmlNamespaceAndPrefix")
+var irFKM = n("HttpPrefixHeaders")
+var iNgpi = n("HttpRequestWithFloatLabels")
+var iHl7e = n("HttpRequestWithGreedyLabelInPath")
+var i9WU1 = n("HttpRequestWithLabels")
+var ifqFq = n("HttpRequestWithLabelsAndTimestampFormat")
+var ilaLx = n("HttpResponseCode")
+var in0FT = n("HttpStringPayload")
+var iS10A = n("IgnoreQueryParamsInResponse")
+var i0P7I = n("InputAndOutputWithHeaders")
+var iHIxC = n("NestedXmlMaps")
+var ihMg8 = n("NestedXmlMapWithXmlName")
+var idLqU = n("NoInputAndNoOutput")
+var ictFi = n("NoInputAndOutput")
+var ik5C7 = n("NullAndEmptyHeadersClient")
+var iapaY = n("NullAndEmptyHeadersServer")
+var itAyZ = n("OmitsNullSerializesEmptyString")
+var izmqq = n("PutWithContentEncoding")
+var irqLf = n("QueryIdempotencyTokenAutoFill")
+var i7mDU = n("QueryParamsAsStringListMap")
+var iF1ff = n("QueryPrecedence")
+var iceMr = n("RecursiveShapes")
+var i5Ejt = n("SimpleScalarProperties")
+var ib7fU = n("TimestampFormatHeaders")
+var iK1Gj = n("XmlAttributes")
+var if6po = n("XmlAttributesInMiddle")
+var ivIs4 = n("XmlAttributesOnPayload")
+var iPFs9 = n("XmlBlobs")
+var iAitV = n("XmlEmptyBlobs")
+var iIfrB = n("XmlEmptyLists")
+var ijCKI = n("XmlEmptyMaps")
+var iwXvh = n("XmlEmptyStrings")
+var iRQwe = n("XmlEnums")
+var iOQUq = n("XmlIntEnums")
+var i73sM = n("XmlLists")
+var iSfZG = n("XmlMaps")
+var ie2Td = n("XmlMapsXmlName")
+var ia9Sx = n("XmlMapWithXmlNamespace")
+var ix1F2 = n("XmlNamespaces")
+var i0uhq = n("XmlTimestamps")
+var i4RjZ = n("XmlUnions")
+var ig3Ux = n("RestXml")
+var i6mmy = n("ComplexError")
+var ia16B = n("ComplexNestedErrorData")
+var iPvfY = n("FlattenedXmlMapWithXmlNameInputOutputMap")
+var iQN72 = n("FlattenedXmlMapWithXmlNamespaceOutputMap")
+var iTrqn = n("FooPrefixHeaders")
+var iJDsd = n("InvalidGreeting")
+var iV7Nl = n("ListWithMemberNamespace")
+var i6C0h = n("ListWithNamespace")
+var i6c28 = n("NestedMap")
+var i2sOz = n("NestedPayload")
+var iLxoZ = n("NestedXmlMapWithXmlNameInnerMap")
+var izkBs = n("NestedXmlMapWithXmlNameMap")
+var ifVia = n("PayloadWithXmlName")
+var isOSc = n("PayloadWithXmlNamespace")
+var iv9QQ = n("PayloadWithXmlNamespaceAndPrefix")
+var iZ2zY = n("RecursiveShapesInputOutputNested1")
+var i3cD7 = n("RecursiveShapesInputOutputNested2")
+var iKFRf = n("RenamedListMembers")
+var iwrC3 = n("StringEnum")
+var ibct0 = n("StructureList")
+var iGKfM = n("StructureListMember")
+var iiR9O = n("UnionPayload")
+var iN1S1 = n("XmlAttributesInMiddlePayloadRequest")
+var if84T = n("XmlAttributesInMiddlePayloadResponse")
+var ikNMq = n("XmlAttributesPayloadRequest")
+var ijlun = n("XmlAttributesPayloadResponse")
+var i2nHw = n("XmlMapsInputOutputMap")
+var iE8CE = n("XmlMapsXmlNameInputOutputMap")
+var iWIjn = n("XmlMapWithXmlNamespaceInputOutputMap")
+var i8CxE = n("XmlNamespacedList")
+var idfTW = n("XmlNamespaceNested")
+var i8bWE = n("XmlNestedUnionStruct")
+var icKns = n("XmlUnionShape")
+var iHaAD = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "BooleanList"}
+var iQBxG = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "DateTime"}
+var i22zs = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "DoubleList"}
+var ixUMv = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "EpochSeconds"}
+var iSXlI = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "FooEnum"}
+var i1Ca5 = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "FooEnumList"}
+var ibQT3 = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "FooEnumMap"}
+var iNkRO = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "FooEnumSet"}
+var imeJC = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "GreetingStruct"}
+var iRAIr = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "HttpDate"}
+var ioQc3 = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "IntegerEnum"}
+var ilvp2 = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "IntegerEnumList"}
+var i2AE6 = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "IntegerEnumMap"}
+var iRmjz = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "IntegerEnumSet"}
+var iXs6v = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "IntegerList"}
+var ifpKb = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "IntegerSet"}
+var ien4E = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "NestedStringList"}
+var i8AwC = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "StringList"}
+var iTt1g = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "StringListMap"}
+var i5fqj = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "StringMap"}
+var iSrqp = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "StringSet"}
+var iSyZG = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "TextPlainBlob"}
+var il0CP = smithy.ShapeName{Namespace: "aws.protocoltests.shared", Name: "TimestampList"}
+var iROTT = n("AllQueryStringTypesInput")
+var i8EAN = n("BodyWithXmlNameInputOutput")
+var ikx6P = n("ConstantAndVariableQueryStringInput")
+var iCOJ5 = n("ConstantQueryStringInput")
+var i2lUQ = n("ContentTypeParametersInput")
+var iQcCF = n("ContentTypeParametersOutput")
+var ixiHP = n("DatetimeOffsetsOutput")
+var i6rJu = n("EmptyInputAndEmptyOutputInput")
+var id3WG = n("EmptyInputAndEmptyOutputOutput")
+var iOE1S = n("HostLabelHeaderInput")
+var itRc3 = n("EndpointWithHostLabelOperationRequest")
+var iio0N = n("FlattenedXmlMapRequest")
+var iNu4T = n("FlattenedXmlMapResponse")
+var ittKX = n("FlattenedXmlMapWithXmlNameRequest")
+var iIXME = n("FlattenedXmlMapWithXmlNameResponse")
+var iy3rJ = n("FlattenedXmlMapWithXmlNamespaceOutput")
+var iRJ2h = n("FractionalSecondsOutput")
+var il7Z1 = n("GreetingWithErrorsOutput")
+var ib152 = n("HttpEmptyPrefixHeadersInput")
+var ip9nZ = n("HttpEmptyPrefixHeadersOutput")
+var ipZdl = n("EnumPayloadInput")
+var iejxc = n("HttpPayloadTraitsInputOutput")
+var iFhUr = n("HttpPayloadTraitsWithMediaTypeInputOutput")
+var iEzk9 = n("HttpPayloadWithMemberXmlNameInputOutput")
+var inZVv = n("HttpPayloadWithStructureInputOutput")
+var ipcfK = n("HttpPayloadWithUnionInputOutput")
+var iJc5S = n("HttpPayloadWithXmlNameInputOutput")
+var ihJUM = n("HttpPayloadWithXmlNamespaceAndPrefixInputOutput")
+var iOqxZ = n("HttpPayloadWithXmlNamespaceInputOutput")
+var iJcEg = n("HttpPrefixHeadersInputOutput")
+var iCrAT = n("HttpRequestWithFloatLabelsInput")
+var ifh8y = n("HttpRequestWithGreedyLabelInPathInput")
+var ifvJG = n("HttpRequestWithLabelsAndTimestampFormatInput")
+var i2Bw9 = n("HttpRequestWithLabelsInput")
+var iTUzp = n("HttpResponseCodeOutput")
+var ig2bi = n("StringPayloadInput")
+var iG70x = n("IgnoreQueryParamsInResponseOutput")
+var im1AS = n("InputAndOutputWithHeadersIO")
+var ie6Jv = n("NestedXmlMapsRequest")
+var iqO8Y = n("NestedXmlMapsResponse")
+var iIwJb = n("NestedXmlMapWithXmlNameRequest")
+var iSyxq = n("NestedXmlMapWithXmlNameResponse")
+var iKvkQ = n("NoInputAndOutputOutput")
+var ixMfX = n("NullAndEmptyHeadersIO")
+var iZnhd = n("OmitsNullSerializesEmptyStringInput")
+var iCiw6 = n("PutWithContentEncodingInput")
+var iwKYl = n("QueryIdempotencyTokenAutoFillInput")
+var ivh2G = n("QueryParamsAsStringListMapInput")
+var iVKoF = n("QueryPrecedenceInput")
+var i7ZAs = n("RecursiveShapesRequest")
+var isRzW = n("RecursiveShapesResponse")
+var iPALi = n("SimpleScalarPropertiesRequest")
+var i55oX = n("SimpleScalarPropertiesResponse")
+var i6wyH = n("TimestampFormatHeadersIO")
+var iuYvV = n("XmlAttributesInMiddleRequest")
+var imnCV = n("XmlAttributesInMiddleResponse")
+var iOBRW = n("XmlAttributesRequest")
+var iM38l = n("XmlAttributesOnPayloadRequest")
+var iLEg7 = n("XmlAttributesOnPayloadResponse")
+var ihUdS = n("XmlAttributesResponse")
+var iH8zD = n("XmlBlobsRequest")
+var ieUaN = n("XmlBlobsResponse")
+var iE3wv = n("XmlEmptyBlobsRequest")
+var icHF8 = n("XmlEmptyBlobsResponse")
+var ipcTL = n("XmlEmptyListsRequest")
+var ie5gY = n("XmlEmptyListsResponse")
+var ig3vA = n("XmlEmptyMapsRequest")
+var iZ9Tl = n("XmlEmptyMapsResponse")
+var iEmbB = n("XmlEmptyStringsRequest")
+var iuJgG = n("XmlEmptyStringsResponse")
+var iAN92 = n("XmlEnumsRequest")
+var ijDB1 = n("XmlEnumsResponse")
+var iQdXz = n("XmlIntEnumsRequest")
+var ibA56 = n("XmlIntEnumsResponse")
+var iXVx7 = n("XmlListsRequest")
+var itnP0 = n("XmlListsResponse")
+var iLwi3 = n("XmlMapsRequest")
+var iFWGA = n("XmlMapsResponse")
+var iLPUX = n("XmlMapsXmlNameRequest")
+var iln9f = n("XmlMapsXmlNameResponse")
+var iS4xM = n("XmlMapWithXmlNamespaceRequest")
+var iapOb = n("XmlMapWithXmlNamespaceResponse")
+var iF1Tt = n("XmlNamespacesRequest")
+var i5c9d = n("XmlNamespacesResponse")
+var ic5cW = n("XmlTimestampsRequest")
+var ihm6N = n("XmlTimestampsResponse")
+var ib0kZ = n("XmlUnionsRequest")
+var inSQI = n("XmlUnionsResponse")
+var pString = p("String")
+var pUnit = p("Unit")
+var pBoolean = p("Boolean")
+var pByte = p("Byte")
+var pShort = p("Short")
+var pInteger = p("Integer")
+var pLong = p("Long")
+var pFloat = p("Float")
+var pDouble = p("Double")
+var pTimestamp = p("Timestamp")
+var pBlob = p("Blob")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/AllQueryStringTypesInput",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/BodyWithXmlName",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/ConstantAndVariableQueryString?foo=bar",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/ConstantQueryString/{hello}?foo=bar&hello",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/ContentTypeParameters",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/DatetimeOffsets",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/EmptyInputAndEmptyOutput",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/EndpointOperation",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/EndpointWithHostLabelHeaderOperation",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/EndpointWithHostLabelOperation",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/FlattenedXmlMap",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/FlattenedXmlMapWithXmlName",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/FlattenedXmlMapWithXmlNamespace",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/FractionalSeconds",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/GreetingWithErrors",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/HttpEmptyPrefixHeaders",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/EnumPayload",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/HttpPayloadTraits",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/HttpPayloadTraitsWithMediaType",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/HttpPayloadWithMemberXmlName",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/HttpPayloadWithStructure",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/HttpPayloadWithUnion",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/HttpPayloadWithXmlName",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/HttpPayloadWithXmlNamespace",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/HttpPayloadWithXmlNamespaceAndPrefix",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/HttpPrefixHeaders",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/FloatHttpLabels/{float}/{double}",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/HttpRequestWithGreedyLabelInPath/foo/{foo}/baz/{baz+}",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/HttpRequestWithLabels/{string}/{short}/{integer}/{long}/{float}/{double}/{boolean}/{timestamp}",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/HttpRequestWithLabelsAndTimestampFormat/{memberEpochSeconds}/{memberHttpDate}/{memberDateTime}/{defaultFormat}/{targetEpochSeconds}/{targetHttpDate}/{targetDateTime}",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/HttpResponseCode",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/StringPayload",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/IgnoreQueryParamsInResponse",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/InputAndOutputWithHeaders",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/NestedXmlMaps",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/NestedXmlMapWithXmlName",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/NoInputAndNoOutput",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/NoInputAndOutputOutput",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/NullAndEmptyHeadersClient",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/NullAndEmptyHeadersServer",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/OmitsNullSerializesEmptyString",
+	Code: 200}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/requestcompression/putcontentwithencoding",
+	Code: 200}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/QueryIdempotencyTokenAutoFill",
+	Code: 200}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/StringListMap",
+	Code: 200}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/Precedence",
+	Code: 200}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/RecursiveShapes",
+	Code: 200}}, DirectMask: 0x2}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/SimpleScalarProperties",
+	Code: 200}}, DirectMask: 0x2}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/TimestampFormatHeaders",
+	Code: 200}}, DirectMask: 0x2}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/XmlAttributes",
+	Code: 200}}, DirectMask: 0x2}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/XmlAttributesInMiddle",
+	Code: 200}}, DirectMask: 0x2}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/XmlAttributesOnPayload",
+	Code: 200}}, DirectMask: 0x2}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/XmlBlobs",
+	Code: 200}}, DirectMask: 0x2}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/XmlEmptyBlobs",
+	Code: 200}}, DirectMask: 0x2}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/XmlEmptyLists",
+	Code: 200}}, DirectMask: 0x2}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/XmlEmptyMaps",
+	Code: 200}}, DirectMask: 0x2}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/XmlEmptyStrings",
+	Code: 200}}, DirectMask: 0x2}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/XmlEnums",
+	Code: 200}}, DirectMask: 0x2}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/XmlIntEnums",
+	Code: 200}}, DirectMask: 0x2}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/XmlLists",
+	Code: 200}}, DirectMask: 0x2}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/XmlMaps",
+	Code: 200}}, DirectMask: 0x2}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/XmlMapsXmlName",
+	Code: 200}}, DirectMask: 0x2}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/XmlMapWithXmlNamespace",
+	Code: 200}}, DirectMask: 0x2}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/XmlNamespaces",
+	Code: 200}}, DirectMask: 0x2}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/XmlTimestamps",
+	Code: 200}}, DirectMask: 0x2}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/XmlUnions",
+	Code: 200}}, DirectMask: 0x2}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Header"}}, DirectMask: 0x80}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "K"}}, DirectMask: 0x8}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "V"}}, DirectMask: 0x8}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "K"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "https://the-key.example.com"}}, DirectMask: 0x8008}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "V"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "https://the-value.example.com"}}, DirectMask: 0x8008}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "https://xml-list.example.com"}}, DirectMask: 0x8000}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "https://xml-member.example.com"}}, DirectMask: 0x8000}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "InnerKey"}}, DirectMask: 0x8}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "InnerValue"}}, DirectMask: 0x8}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "OuterKey"}}, DirectMask: 0x8}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "Hello"}}, DirectMask: 0x8}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://foo.com"}}, DirectMask: 0x8000}
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://foo.com",
+	Prefix: "baz"}}, DirectMask: 0x8000}
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "item"}}, DirectMask: 0x8}
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "value"}}, DirectMask: 0x8}
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "other"}}, DirectMask: 0x8}
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "test"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLAttribute{}}, DirectMask: 0x800008}
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "Attribute"}}, DirectMask: 0x8}
+var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "Setting"}}, DirectMask: 0x8}
+var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://bux.com"}}, DirectMask: 0x8000}
+var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://baz.com",
+	Prefix: "baz"}}, DirectMask: 0x8000}
+var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://qux.com"}}, DirectMask: 0x8000}
+var t90 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t91 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "epoch-seconds"}}, DirectMask: 0x400}
+var t92 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "http-date"}}, DirectMask: 0x400}
+var t93 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "text/plain"}}, DirectMask: 0x40000}
+var t94 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "String"}}, DirectMask: 0x10}
+var t95 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "StringList"}}, DirectMask: 0x10}
+var t96 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "StringSet"}}, DirectMask: 0x10}
+var t97 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Byte"}}, DirectMask: 0x10}
+var t98 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Short"}}, DirectMask: 0x10}
+var t99 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Integer"}}, DirectMask: 0x10}
+var t100 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "IntegerList"}}, DirectMask: 0x10}
+var t101 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "IntegerSet"}}, DirectMask: 0x10}
+var t102 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Long"}}, DirectMask: 0x10}
+var t103 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Float"}}, DirectMask: 0x10}
+var t104 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Double"}}, DirectMask: 0x10}
+var t105 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "DoubleList"}}, DirectMask: 0x10}
+var t106 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Boolean"}}, DirectMask: 0x10}
+var t107 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "BooleanList"}}, DirectMask: 0x10}
+var t108 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Timestamp"}}, DirectMask: 0x10}
+var t109 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "TimestampList"}}, DirectMask: 0x10}
+var t110 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Enum"}}, DirectMask: 0x10}
+var t111 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "EnumList"}}, DirectMask: 0x10}
+var t112 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "IntegerEnum"}}, DirectMask: 0x10}
+var t113 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "IntegerEnumList"}}, DirectMask: 0x10}
+var t114 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPQueryParams{}}, DirectMask: 0x80000}
+var t115 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "Ahoy"}}, DirectMask: 0x8}
+var t116 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "Hello"}}}
+var t117 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "baz"}}, DirectMask: 0x10}
+var t118 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maybeSet"}}, DirectMask: 0x10}
+var t119 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t120 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t121 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amz-Account-Id"}, nil, nil, nil, nil, nil, nil, &smithytraits.HostLabel{}}, DirectMask: 0x4080}
+var t122 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HostLabel{}}, DirectMask: 0x4000}
+var t123 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLFlattened{}}, DirectMask: 0x10000}
+var t124 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "KVP"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLFlattened{}}, DirectMask: 0x10008}
+var t125 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "KVP"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "https://the-member.example.com"}, &smithytraits.XMLFlattened{}}, DirectMask: 0x18008}
+var t126 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Greeting"}}, DirectMask: 0x80}
+var t127 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPrefixHeaders{Prefix: ""}}, DirectMask: 0x200000}
+var t128 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "hello"}}, DirectMask: 0x80}
+var t129 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
+var t130 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Foo"}}, DirectMask: 0x80}
+var t131 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "text/plain"}}, DirectMask: 0x800}
+var t132 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "Hola"}, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x808}
+var t133 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "Hello"}, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
+var t134 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://foo.com",
+	Prefix: "baz"}}, DirectMask: 0x800}
+var t135 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://foo.com"}}, DirectMask: 0x800}
+var t136 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-foo"}}, DirectMask: 0x80}
+var t137 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPrefixHeaders{Prefix: "x-foo-"}}, DirectMask: 0x200000}
+var t138 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "epoch-seconds"}}, DirectMask: 0x404}
+var t139 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "http-date"}}, DirectMask: 0x404}
+var t140 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x404}
+var t141 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "epoch-seconds"}}, DirectMask: 0x4}
+var t142 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "http-date"}}, DirectMask: 0x4}
+var t143 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x4}
+var t144 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPResponseCode{}}, DirectMask: 0x2000}
+var t145 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-String"}}, DirectMask: 0x80}
+var t146 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Byte"}}, DirectMask: 0x80}
+var t147 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Short"}}, DirectMask: 0x80}
+var t148 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Integer"}}, DirectMask: 0x80}
+var t149 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Long"}}, DirectMask: 0x80}
+var t150 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Float"}}, DirectMask: 0x80}
+var t151 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Double"}}, DirectMask: 0x80}
+var t152 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Boolean1"}}, DirectMask: 0x80}
+var t153 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Boolean2"}}, DirectMask: 0x80}
+var t154 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-StringList"}}, DirectMask: 0x80}
+var t155 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-StringSet"}}, DirectMask: 0x80}
+var t156 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-IntegerList"}}, DirectMask: 0x80}
+var t157 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-BooleanList"}}, DirectMask: 0x80}
+var t158 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-TimestampList"}}, DirectMask: 0x80}
+var t159 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Enum"}}, DirectMask: 0x80}
+var t160 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-EnumList"}}, DirectMask: 0x80}
+var t161 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-A"}}, DirectMask: 0x80}
+var t162 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-B"}}, DirectMask: 0x80}
+var t163 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-C"}}, DirectMask: 0x80}
+var t164 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Null"}}, DirectMask: 0x10}
+var t165 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Empty"}}, DirectMask: 0x10}
+var t166 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Encoding"}}, DirectMask: 0x80}
+var t167 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "token"}}, DirectMask: 0x10}
+var t168 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "corge"}}, DirectMask: 0x10}
+var t169 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "bar"}}, DirectMask: 0x10}
+var t170 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "DoubleDribble"}}, DirectMask: 0x8}
+var t171 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-memberEpochSeconds"}, nil, nil, &smithytraits.TimestampFormat{Format: "epoch-seconds"}}, DirectMask: 0x480}
+var t172 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-memberHttpDate"}, nil, nil, &smithytraits.TimestampFormat{Format: "http-date"}}, DirectMask: 0x480}
+var t173 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-memberDateTime"}, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x480}
+var t174 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-defaultFormat"}}, DirectMask: 0x80}
+var t175 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-targetEpochSeconds"}, nil, nil, &smithytraits.TimestampFormat{Format: "epoch-seconds"}}, DirectMask: 0x80}
+var t176 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-targetHttpDate"}, nil, nil, &smithytraits.TimestampFormat{Format: "http-date"}}, DirectMask: 0x80}
+var t177 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-targetDateTime"}, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x80}
+var t178 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "renamed"}}, DirectMask: 0x8}
+var t179 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "customName"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLFlattened{}}, DirectMask: 0x10008}
+var t180 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "https://xml-list.example.com"}, &smithytraits.XMLFlattened{}}, DirectMask: 0x10000}
+var t181 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "myStructureList"}}, DirectMask: 0x8}
+var t182 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "KVP"}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "https://the-member.example.com"}}, DirectMask: 0x8008}
+var t183 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://foo.com"}}}
+var t184 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "epoch-seconds"}}}
+var t185 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "http-date"}}}
+
+var m6mmy = l(&sEalj, &sCKSw, &slpvQ)
+var ma16B = l(&sZpul)
+var mPvfY = l(&sQKLU, &sOfpX)
+var mQN72 = l(&sfETI, &sjIMj)
+var mTrqn = l(&sPcTc, &sX8tb)
+var mJDsd = l(&svRHC)
+var mV7Nl = l(&sOTos)
+var m6C0h = l(&szFcL)
+var m6c28 = l(&slQc1, &sTXNv)
+var m2sOz = l(&sAaIs, &sVvic)
+var mLxoZ = l(&sMrLR, &sFZlV)
+var mzkBs = l(&sK4so, &seOgF)
+var mfVia = l(&sr5Yu)
+var msOSc = l(&s0f1Y)
+var mv9QQ = l(&stA9x)
+var mZ2zY = l(&sY9Jl, &sPhCz)
+var m3cD7 = l(&sM1mC, &sv5EH)
+var mKFRf = l(&sEuzg)
+var mwrC3 = l(&s7S6l)
+var mbct0 = l(&s7K4c)
+var mGKfM = l(&sdWiA, &sXw2Y)
+var miR9O = l(&sRNF4)
+var mN1S1 = l(&ss70B, &su38I, &sIQE3)
+var mf84T = l(&s63i6, &soqj2, &sb3Sv)
+var mkNMq = l(&syLnD, &seARB)
+var mjlun = l(&sPPlt, &saUWB)
+var m2nHw = l(&sAA4T, &svumw)
+var mE8CE = l(&stoeA, &srjDd)
+var mWIjn = l(&svLL1, &szI6o)
+var m8CxE = l(&suLFx)
+var mdfTW = l(&s16Q8, &syS4I)
+var m8bWE = l(&svh6a, &sDqYB, &s9wlT, &s7hvG, &swTkS, &sPWZn, &sjCqw, &snZll)
+var mcKns = lh(&hcKns, &sDMax, &sAh7B, &sCERZ, &sgQU0, &sKwuW, &sZxxX, &soVFQ, &sk0bv, &sipCi, &s1MLL)
+var mHaAD = l(&sezOg)
+var m22zs = l(&sdJfl)
+var mSXlI = l(&sY1Lv, &s68IA, &sSICO, &sacPN, &s0L1Z)
+var m1Ca5 = l(&ssxz5)
+var mbQT3 = l(&sy252, &spumP)
+var mNkRO = l(&s7NjN)
+var mmeJC = l(&shcqu)
+var moQc3 = l(&s6oA8, &skq2P, &sMW15)
+var mlvp2 = l(&spphX)
+var m2AE6 = l(&sic0m, &s7ehs)
+var mRmjz = l(&sTTS8)
+var mXs6v = l(&sZgJy)
+var mfpKb = l(&sRqLI)
+var men4E = l(&sCqlW)
+var m8AwC = l(&sC1Gl)
+var mTt1g = l(&soqFa, &s24Hr)
+var m5fqj = l(&sitSt, &sSF18)
+var mSrqp = l(&skzro)
+var ml0CP = l(&skBhj)
+var mROTT = lh(&hROTT, &sIneB, &sKrVE, &sKkN1, &s3ItK, &sPJV9, &sbOGh, &sSzib, &siKbD, &sFxlT, &s8n9x, &sBVF0, &s89PC, &sR3wR, &s64F8, &s38YZ, &s6JBn, &sjd92, &sqVGO, &sMTfM, &suQf3, &sL8w1)
+var m8EAN = l(&sg61C)
+var mkx6P = l(&s5uyl, &sEx1R)
+var mCOJ5 = l(&sZ1ke)
+var m2lUQ = l(&sRfnH)
+var mxiHP = l(&siWcL)
+var mOE1S = l(&s5Fuw)
+var mtRc3 = l(&sIXfA)
+var mio0N = l(&sMnl2)
+var mNu4T = l(&sPnPY)
+var mttKX = l(&sgLOY)
+var mIXME = l(&s6alB)
+var my3rJ = l(&sGPU7)
+var mRJ2h = l(&sGYK9)
+var ml7Z1 = l(&sLFdX)
+var mb152 = l(&sJsaw, &svmg5)
+var mp9nZ = l(&se50Y, &sZ2lN)
+var mpZdl = l(&sLtwV)
+var mejxc = l(&sQJSv, &s44EC)
+var mFhUr = l(&s08HF, &sKoTY)
+var mEzk9 = l(&sNbT0)
+var mnZVv = l(&s0DN7)
+var mpcfK = l(&svFqb)
+var mJc5S = l(&swlTq)
+var mhJUM = l(&soKxS)
+var mOqxZ = l(&s6KCY)
+var mJcEg = l(&sTrqD, &sp8Dh)
+var mCrAT = l(&skrxV, &s7foB)
+var mfh8y = l(&sEkoH, &sJHeK)
+var mfvJG = l(&sHZL2, &sN4wm, &sctog, &sVicj, &sjY2W, &sWICn, &sicpo)
+var m2Bw9 = l(&sOGsx, &sxayM, &svmL1, &s5KkQ, &sMLR3, &swBI5, &sfsZd, &sTs0K)
+var mTUzp = l(&sO9gd)
+var mg2bi = l(&sufqs)
+var mG70x = l(&sIPuw)
+var mm1AS = lh(&hm1AS, &skvC5, &sJ2fv, &sKyIx, &s7oDc, &snaUy, &s8Cvk, &sX7cJ, &sl4s9, &sszh9, &sG5Ua, &sxmxV, &seXhY, &seDWg, &sbMbg, &sS6ga, &sHgBF)
+var me6Jv = l(&sNppH, &smrOb)
+var mqO8Y = l(&sjraz, &sdBvp)
+var mIwJb = l(&srvtp)
+var mSyxq = l(&shOOC)
+var mxMfX = l(&sAn5B, &s43s8, &sDdxn)
+var mZnhd = l(&sIn51, &stlIH)
+var mCiw6 = l(&srNSf, &sSdxk)
+var mwKYl = l(&sToXo)
+var mvh2G = l(&sGGx5, &saigO)
+var mVKoF = l(&s404l, &sp2ky)
+var m7ZAs = l(&srkiH)
+var msRzW = l(&sVdmI)
+var mPALi = lh(&hPALi, &s361A, &sVhb9, &s0WT9, &siSMw, &sLe37, &s14P2, &skQ8H, &s5M2V, &sbd3y, &sw2wT)
+var m55oX = lh(&h55oX, &s7D67, &sJ7Ng, &sINkS, &sSjZD, &s9OYS, &sUo9P, &siY5S, &skB6F, &siryu, &soj73)
+var m6wyH = l(&s2AL4, &sIPMf, &srUzc, &sO4te, &sec36, &sNfql, &sb8MI)
+var muYvV = l(&suYT5)
+var mmnCV = l(&sEDnC)
+var mOBRW = l(&sYZcH, &sAhx6)
+var mM38l = l(&shC01)
+var mLEg7 = l(&sZPjO)
+var mhUdS = l(&s37ZJ, &skE9d)
+var mH8zD = l(&sCKL0)
+var meUaN = l(&snyto)
+var mE3wv = l(&stBoK)
+var mcHF8 = l(&sgRis)
+var mpcTL = lh(&hpcTL, &s9w49, &swhqw, &slz4j, &sGnXB, &sDDfD, &sgb5p, &sprE2, &smaH1, &sORjU, &svrKO, &sioYw, &snULi, &sh3q2, &sFACl, &s1uNk)
+var me5gY = lh(&he5gY, &s2pDo, &sW4pQ, &sViXu, &szxgG, &sj4gC, &sDrwO, &sVsDS, &sXeCW, &slJCQ, &svcXL, &swFT2, &sRz5X, &slyqe, &sHNJb, &sRKkt)
+var mg3vA = l(&sFRIa)
+var mZ9Tl = l(&svIT8)
+var mEmbB = l(&s50Up)
+var muJgG = l(&snAcH)
+var mAN92 = l(&sZ2jq, &sfmxs, &sDY0u, &stvic, &s4kL1, &sGmWt)
+var mjDB1 = l(&s0q3m, &sexhz, &s8Nv0, &shwt4, &sL73g, &sldSO)
+var mQdXz = l(&s4KiJ, &sGrzo, &sncfH, &stL4v, &sZQWj, &s0JI2)
+var mbA56 = l(&sUNdV, &sGufh, &sZWSY, &stFOz, &srv81, &szQqH)
+var mXVx7 = lh(&hXVx7, &sF2EL, &s6R1G, &saPbT, &swuvc, &s5iiV, &sSUtQ, &s6rsH, &sLylN, &s8l5O, &sP1Wg, &s4Olo, &sVFZu, &sn0gm, &svsRW, &sh4FP)
+var mtnP0 = lh(&htnP0, &sO7in, &scT4G, &sUW3w, &sXPPm, &s7185, &sLruM, &sK0Ty, &spyZs, &s6OwV, &sLSRU, &szE7p, &sD9fZ, &slHwt, &sVqjc, &sRHty)
+var mLwi3 = l(&s3FLE)
+var mFWGA = l(&slaQV)
+var mLPUX = l(&sjDiT)
+var mln9f = l(&sJNlr)
+var mS4xM = l(&sBoWn)
+var mapOb = l(&stsGj)
+var mF1Tt = l(&sCbU1)
+var m5c9d = l(&sVIgy)
+var mc5cW = l(&sdvqJ, &sys4Z, &sTQGr, &scKCf, &sfiSY, &s5uya, &so5rC)
+var mhm6N = l(&soXDg, &sfT5A, &sFemb, &s78Sq, &svunQ, &sCPAS, &s2fsC)
+var mb0kZ = l(&swyCy)
+var mnSQI = l(&sEF6B)
+
+var hcKns = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	8, 0, 0, 4, 1, 0, 0, 0, 0, 5, 9, 0, 0, 0, 6, 0, 0, 0, 0, 0, 2, 10, 0, 0,
+	0, 0, 0, 7, 3, 0, 0, 0,
+}}
+var hROTT = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	16, 0, 0, 8, 0, 0, 1, 0, 0, 0, 0, 0, 3, 0, 0, 14, 0, 0, 0, 0, 0, 0, 9, 0,
+	12, 0, 4, 0, 20, 0, 21, 0, 0, 0, 10, 0, 0, 19, 0, 0, 2, 11, 0, 0, 5, 6, 0, 0,
+	0, 0, 0, 18, 0, 17, 7, 0, 0, 13, 0, 0, 0, 0, 0, 15,
+}}
+var hm1AS = smithy.MemberHash{Seed: 32, Slots: []uint16{
+	3, 0, 2, 0, 0, 0, 10, 0, 0, 15, 0, 6, 0, 16, 0, 0, 5, 12, 0, 4, 9, 0, 1, 0,
+	0, 14, 13, 11, 0, 8, 7, 0,
+}}
+var hPALi = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 5, 0, 8, 0, 3, 0, 0, 0, 4, 0, 0, 0, 0, 0, 1, 9, 0, 0, 0, 0, 10, 0, 0,
+	0, 0, 7, 6, 0, 0, 2, 0,
+}}
+var h55oX = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 5, 0, 8, 0, 3, 0, 0, 0, 4, 0, 0, 0, 0, 0, 1, 9, 0, 0, 0, 0, 10, 0, 0,
+	0, 0, 7, 6, 0, 0, 2, 0,
+}}
+var hpcTL = smithy.MemberHash{Seed: 44, Slots: []uint16{
+	0, 5, 0, 0, 4, 0, 0, 0, 0, 0, 6, 10, 0, 0, 2, 8, 1, 9, 14, 11, 7, 0, 15, 0,
+	0, 0, 0, 12, 0, 0, 3, 13,
+}}
+var he5gY = smithy.MemberHash{Seed: 44, Slots: []uint16{
+	0, 5, 0, 0, 4, 0, 0, 0, 0, 0, 6, 10, 0, 0, 2, 8, 1, 9, 14, 11, 7, 0, 15, 0,
+	0, 0, 0, 12, 0, 0, 3, 13,
+}}
+var hXVx7 = smithy.MemberHash{Seed: 44, Slots: []uint16{
+	0, 5, 0, 0, 4, 0, 0, 0, 0, 0, 6, 10, 0, 0, 2, 8, 1, 9, 14, 11, 7, 0, 15, 0,
+	0, 0, 0, 12, 0, 0, 3, 13,
+}}
+var htnP0 = smithy.MemberHash{Seed: 44, Slots: []uint16{
+	0, 5, 0, 0, 4, 0, 0, 0, 0, 0, 6, 10, 0, 0, 2, 8, 1, 9, 14, 11, 7, 0, 15, 0,
+	0, 0, 0, 12, 0, 0, 3, 13,
+}}
+
+var stAHE = s(&itAHE, nil, &t1, kO, &etAHE)
+var sJPx9 = s(&iJPx9, nil, &t2, kO, &eJPx9)
+var sqTQZ = s(&iqTQZ, nil, &t3, kO, &eqTQZ)
+var stR99 = s(&itR99, nil, &t4, kO, &etR99)
+var sIgC3 = s(&iIgC3, nil, &t5, kO, &eIgC3)
+var sxDg1 = s(&ixDg1, nil, &t6, kO, &exDg1)
+var suZNR = s(&iuZNR, nil, &t7, kO, &euZNR)
+var seVk3 = s(&ieVk3, nil, &t8, kO, &eeVk3)
+var spwmY = s(&ipwmY, nil, &t9, kO, &epwmY)
+var sZKrk = s(&iZKrk, nil, &t10, kO, &eZKrk)
+var sZGlA = s(&iZGlA, nil, &t11, kO, &eZGlA)
+var sHTqW = s(&iHTqW, nil, &t12, kO, &eHTqW)
+var smBlx = s(&imBlx, nil, &t13, kO, &emBlx)
+var s5ymn = s(&i5ymn, nil, &t14, kO, &e5ymn)
+var ssYn0 = s(&isYn0, nil, &t15, kO, &esYn0)
+var sGcgT = s(&iGcgT, nil, &t16, kO, &eGcgT)
+var sQia2 = s(&iQia2, nil, &t17, kO, &eQia2)
+var s9gz6 = s(&i9gz6, nil, &t18, kO, &e9gz6)
+var sRDGr = s(&iRDGr, nil, &t19, kO, &eRDGr)
+var shUhp = s(&ihUhp, nil, &t20, kO, &ehUhp)
+var ssLDr = s(&isLDr, nil, &t21, kO, &esLDr)
+var sqMwq = s(&iqMwq, nil, &t22, kO, &eqMwq)
+var sxbQC = s(&ixbQC, nil, &t23, kO, &exbQC)
+var sySnB = s(&iySnB, nil, &t24, kO, &eySnB)
+var sIyxK = s(&iIyxK, nil, &t25, kO, &eIyxK)
+var srFKM = s(&irFKM, nil, &t26, kO, &erFKM)
+var sNgpi = s(&iNgpi, nil, &t27, kO, &eNgpi)
+var sHl7e = s(&iHl7e, nil, &t28, kO, &eHl7e)
+var s9WU1 = s(&i9WU1, nil, &t29, kO, &e9WU1)
+var sfqFq = s(&ifqFq, nil, &t30, kO, &efqFq)
+var slaLx = s(&ilaLx, nil, &t31, kO, &elaLx)
+var sn0FT = s(&in0FT, nil, &t32, kO, &en0FT)
+var sS10A = s(&iS10A, nil, &t33, kO, &eS10A)
+var s0P7I = s(&i0P7I, nil, &t34, kO, &e0P7I)
+var sHIxC = s(&iHIxC, nil, &t35, kO, &eHIxC)
+var shMg8 = s(&ihMg8, nil, &t36, kO, &ehMg8)
+var sdLqU = s(&idLqU, nil, &t37, kO, &edLqU)
+var sctFi = s(&ictFi, nil, &t38, kO, &ectFi)
+var sk5C7 = s(&ik5C7, nil, &t39, kO, &ek5C7)
+var sapaY = s(&iapaY, nil, &t40, kO, &eapaY)
+var stAyZ = s(&itAyZ, nil, &t41, kO, &etAyZ)
+var szmqq = s(&izmqq, nil, &t42, kO, &ezmqq)
+var srqLf = s(&irqLf, nil, &t43, kO, &erqLf)
+var s7mDU = s(&i7mDU, nil, &t44, kO, &e7mDU)
+var sF1ff = s(&iF1ff, nil, &t45, kO, &eF1ff)
+var sceMr = s(&iceMr, nil, &t46, kO, &eceMr)
+var s5Ejt = s(&i5Ejt, nil, &t47, kO, &e5Ejt)
+var sb7fU = s(&ib7fU, nil, &t48, kO, &eb7fU)
+var sK1Gj = s(&iK1Gj, nil, &t49, kO, &eK1Gj)
+var sf6po = s(&if6po, nil, &t50, kO, &ef6po)
+var svIs4 = s(&ivIs4, nil, &t51, kO, &evIs4)
+var sPFs9 = s(&iPFs9, nil, &t52, kO, &ePFs9)
+var sAitV = s(&iAitV, nil, &t53, kO, &eAitV)
+var sIfrB = s(&iIfrB, nil, &t54, kO, &eIfrB)
+var sjCKI = s(&ijCKI, nil, &t55, kO, &ejCKI)
+var swXvh = s(&iwXvh, nil, &t56, kO, &ewXvh)
+var sRQwe = s(&iRQwe, nil, &t57, kO, &eRQwe)
+var sOQUq = s(&iOQUq, nil, &t58, kO, &eOQUq)
+var s73sM = s(&i73sM, nil, &t59, kO, &e73sM)
+var sSfZG = s(&iSfZG, nil, &t60, kO, &eSfZG)
+var se2Td = s(&ie2Td, nil, &t61, kO, &ee2Td)
+var sa9Sx = s(&ia9Sx, nil, &t62, kO, &ea9Sx)
+var sx1F2 = s(&ix1F2, nil, &t63, kO, &ex1F2)
+var s0uhq = s(&i0uhq, nil, &t64, kO, &e0uhq)
+var s4RjZ = s(&i4RjZ, nil, &t65, kO, &e4RjZ)
+var sg3Ux = s(&ig3Ux, nil, nil, kV, &eg3Ux)
+var s6mmy = s(&i6mmy, &m6mmy, &t66, kT, &e6mmy)
+var sEalj = f("Header", &pString, nil, &t67, ks, &eEalj)
+var sCKSw = f("TopLevel", &pString, nil, nil, ks, &eCKSw)
+var slpvQ = f("Nested", &ia16B, &ma16B, nil, kT, &elpvQ)
+var sa16B = s(&ia16B, &ma16B, nil, kT, &ea16B)
+var sZpul = f("Foo", &pString, nil, nil, ks, &eZpul)
+var sPvfY = s(&iPvfY, &mPvfY, nil, kM, &ePvfY)
+var sQKLU = f("key", &pString, nil, &t68, ks, &eQKLU)
+var sOfpX = f("value", &pString, nil, &t69, ks, &eOfpX)
+var sQN72 = s(&iQN72, &mQN72, nil, kM, &eQN72)
+var sfETI = f("key", &pString, nil, &t70, ks, &efETI)
+var sjIMj = f("value", &pString, nil, &t71, ks, &ejIMj)
+var sTrqn = s(&iTrqn, &mTrqn, nil, kM, &eTrqn)
+var sPcTc = f("key", &pString, nil, nil, ks, &ePcTc)
+var sX8tb = f("value", &pString, nil, nil, ks, &eX8tb)
+var sJDsd = s(&iJDsd, &mJDsd, &t72, kT, &eJDsd)
+var svRHC = f("Message", &pString, nil, nil, ks, &evRHC)
+var sV7Nl = s(&iV7Nl, &mV7Nl, &t73, kL, &eV7Nl)
+var sOTos = f("member", &pString, nil, &t74, ks, &eOTos)
+var s6C0h = s(&i6C0h, &m6C0h, &t73, kL, &e6C0h)
+var szFcL = f("member", &pString, nil, nil, ks, &ezFcL)
+var s6c28 = s(&i6c28, &m6c28, nil, kM, &e6c28)
+var slQc1 = f("key", &pString, nil, nil, ks, &elQc1)
+var sTXNv = f("value", &ibQT3, &mbQT3, nil, kM, &eTXNv)
+var s2sOz = s(&i2sOz, &m2sOz, nil, kT, &e2sOz)
+var sAaIs = f("greeting", &pString, nil, nil, ks, &eAaIs)
+var sVvic = f("name", &pString, nil, nil, ks, &eVvic)
+var sLxoZ = s(&iLxoZ, &mLxoZ, nil, kM, &eLxoZ)
+var sMrLR = f("key", &pString, nil, &t75, ks, &eMrLR)
+var sFZlV = f("value", &pString, nil, &t76, ks, &eFZlV)
+var szkBs = s(&izkBs, &mzkBs, nil, kM, &ezkBs)
+var sK4so = f("key", &pString, nil, &t77, ks, &eK4so)
+var seOgF = f("value", &iLxoZ, &mLxoZ, nil, kM, &eeOgF)
+var sfVia = s(&ifVia, &mfVia, &t78, kT, &efVia)
+var sr5Yu = f("name", &pString, nil, nil, ks, &er5Yu)
+var ssOSc = s(&isOSc, &msOSc, &t79, kT, &esOSc)
+var s0f1Y = f("name", &pString, nil, nil, ks, &e0f1Y)
+var sv9QQ = s(&iv9QQ, &mv9QQ, &t80, kT, &ev9QQ)
+var stA9x = f("name", &pString, nil, nil, ks, &etA9x)
+var sZ2zY = s(&iZ2zY, &mZ2zY, nil, kT, &eZ2zY)
+var sY9Jl = f("foo", &pString, nil, nil, ks, &eY9Jl)
+var sPhCz = f("nested", &i3cD7, &m3cD7, nil, kT, &ePhCz)
+var s3cD7 = s(&i3cD7, &m3cD7, nil, kT, &e3cD7)
+var sM1mC = f("bar", &pString, nil, nil, ks, &eM1mC)
+var sv5EH = f("recursiveMember", &iZ2zY, nil, nil, kT, &ev5EH)
+var sKFRf = s(&iKFRf, &mKFRf, nil, kL, &eKFRf)
+var sEuzg = f("member", &pString, nil, &t81, ks, &eEuzg)
+var swrC3 = s(&iwrC3, &mwrC3, nil, ke, &ewrC3)
+var s7S6l = f("V", &pUnit, nil, nil, kT, &e7S6l)
+var sbct0 = s(&ibct0, &mbct0, nil, kL, &ebct0)
+var s7K4c = f("member", &iGKfM, &mGKfM, &t81, kT, &e7K4c)
+var sGKfM = s(&iGKfM, &mGKfM, nil, kT, &eGKfM)
+var sdWiA = f("a", &pString, nil, &t82, ks, &edWiA)
+var sXw2Y = f("b", &pString, nil, &t83, ks, &eXw2Y)
+var siR9O = s(&iiR9O, &miR9O, nil, kU, &eiR9O)
+var sRNF4 = f("greeting", &pString, nil, nil, ks, &eRNF4)
+var sN1S1 = s(&iN1S1, &mN1S1, nil, kT, &eN1S1)
+var ss70B = f("foo", &pString, nil, nil, ks, &es70B)
+var su38I = f("attr", &pString, nil, &t84, ks, &eu38I)
+var sIQE3 = f("baz", &pString, nil, nil, ks, &eIQE3)
+var sf84T = s(&if84T, &mf84T, nil, kT, &ef84T)
+var s63i6 = f("foo", &pString, nil, nil, ks, &e63i6)
+var soqj2 = f("attr", &pString, nil, &t84, ks, &eoqj2)
+var sb3Sv = f("baz", &pString, nil, nil, ks, &eb3Sv)
+var skNMq = s(&ikNMq, &mkNMq, nil, kT, &ekNMq)
+var syLnD = f("foo", &pString, nil, nil, ks, &eyLnD)
+var seARB = f("attr", &pString, nil, &t84, ks, &eeARB)
+var sjlun = s(&ijlun, &mjlun, nil, kT, &ejlun)
+var sPPlt = f("foo", &pString, nil, nil, ks, &ePPlt)
+var saUWB = f("attr", &pString, nil, &t84, ks, &eaUWB)
+var s2nHw = s(&i2nHw, &m2nHw, nil, kM, &e2nHw)
+var sAA4T = f("key", &pString, nil, nil, ks, &eAA4T)
+var svumw = f("value", &imeJC, &mmeJC, nil, kT, &evumw)
+var sE8CE = s(&iE8CE, &mE8CE, nil, kM, &eE8CE)
+var stoeA = f("key", &pString, nil, &t85, ks, &etoeA)
+var srjDd = f("value", &imeJC, &mmeJC, &t86, kT, &erjDd)
+var sWIjn = s(&iWIjn, &mWIjn, nil, kM, &eWIjn)
+var svLL1 = f("key", &pString, nil, &t70, ks, &evLL1)
+var szI6o = f("value", &pString, nil, &t71, ks, &ezI6o)
+var s8CxE = s(&i8CxE, &m8CxE, nil, kL, &e8CxE)
+var suLFx = f("member", &pString, nil, &t87, ks, &euLFx)
+var sdfTW = s(&idfTW, &mdfTW, &t79, kT, &edfTW)
+var s16Q8 = f("foo", &pString, nil, &t88, ks, &e16Q8)
+var syS4I = f("values", &i8CxE, &m8CxE, &t89, kL, &eyS4I)
+var s8bWE = s(&i8bWE, &m8bWE, nil, kT, &e8bWE)
+var svh6a = f("stringValue", &pString, nil, nil, ks, &evh6a)
+var sDqYB = f("booleanValue", &pBoolean, nil, nil, kz, &eDqYB)
+var s9wlT = f("byteValue", &pByte, nil, nil, ky, &e9wlT)
+var s7hvG = f("shortValue", &pShort, nil, nil, kh, &e7hvG)
+var swTkS = f("integerValue", &pInteger, nil, nil, ki, &ewTkS)
+var sPWZn = f("longValue", &pLong, nil, nil, kl, &ePWZn)
+var sjCqw = f("floatValue", &pFloat, nil, nil, kf, &ejCqw)
+var snZll = f("doubleValue", &pDouble, nil, nil, kx, &enZll)
+var scKns = s(&icKns, &mcKns, nil, kU, &ecKns)
+var sDMax = f("stringValue", &pString, nil, nil, ks, &eDMax)
+var sAh7B = f("booleanValue", &pBoolean, nil, nil, kz, &eAh7B)
+var sCERZ = f("byteValue", &pByte, nil, nil, ky, &eCERZ)
+var sgQU0 = f("shortValue", &pShort, nil, nil, kh, &egQU0)
+var sKwuW = f("integerValue", &pInteger, nil, nil, ki, &eKwuW)
+var sZxxX = f("longValue", &pLong, nil, nil, kl, &eZxxX)
+var soVFQ = f("floatValue", &pFloat, nil, nil, kf, &eoVFQ)
+var sk0bv = f("doubleValue", &pDouble, nil, nil, kx, &ek0bv)
+var sipCi = f("unionValue", &icKns, nil, nil, kU, &eipCi)
+var s1MLL = f("structValue", &i8bWE, &m8bWE, nil, kT, &e1MLL)
+var sHaAD = s(&iHaAD, &mHaAD, nil, kL, &eHaAD)
+var sezOg = f("member", &pBoolean, nil, nil, kz, &eezOg)
+var sQBxG = s(&iQBxG, nil, &t90, kt, &eQBxG)
+var s22zs = s(&i22zs, &m22zs, nil, kL, &e22zs)
+var sdJfl = f("member", &pDouble, nil, nil, kx, &edJfl)
+var sxUMv = s(&ixUMv, nil, &t91, kt, &exUMv)
+var sSXlI = s(&iSXlI, &mSXlI, nil, ke, &eSXlI)
+var sY1Lv = f("FOO", &pUnit, nil, nil, kT, &eY1Lv)
+var s68IA = f("BAZ", &pUnit, nil, nil, kT, &e68IA)
+var sSICO = f("BAR", &pUnit, nil, nil, kT, &eSICO)
+var sacPN = f("ONE", &pUnit, nil, nil, kT, &eacPN)
+var s0L1Z = f("ZERO", &pUnit, nil, nil, kT, &e0L1Z)
+var s1Ca5 = s(&i1Ca5, &m1Ca5, nil, kL, &e1Ca5)
+var ssxz5 = f("member", &iSXlI, &mSXlI, nil, ke, &esxz5)
+var sbQT3 = s(&ibQT3, &mbQT3, nil, kM, &ebQT3)
+var sy252 = f("key", &pString, nil, nil, ks, &ey252)
+var spumP = f("value", &iSXlI, &mSXlI, nil, ke, &epumP)
+var sNkRO = s(&iNkRO, &mNkRO, nil, kL, &eNkRO)
+var s7NjN = f("member", &iSXlI, &mSXlI, nil, ke, &e7NjN)
+var smeJC = s(&imeJC, &mmeJC, nil, kT, &emeJC)
+var shcqu = f("hi", &pString, nil, nil, ks, &ehcqu)
+var sRAIr = s(&iRAIr, nil, &t92, kt, &eRAIr)
+var soQc3 = s(&ioQc3, &moQc3, nil, kn, &eoQc3)
+var s6oA8 = f("A", &pUnit, nil, nil, kT, &e6oA8)
+var skq2P = f("B", &pUnit, nil, nil, kT, &ekq2P)
+var sMW15 = f("C", &pUnit, nil, nil, kT, &eMW15)
+var slvp2 = s(&ilvp2, &mlvp2, nil, kL, &elvp2)
+var spphX = f("member", &ioQc3, &moQc3, nil, kn, &epphX)
+var s2AE6 = s(&i2AE6, &m2AE6, nil, kM, &e2AE6)
+var sic0m = f("key", &pString, nil, nil, ks, &eic0m)
+var s7ehs = f("value", &ioQc3, &moQc3, nil, kn, &e7ehs)
+var sRmjz = s(&iRmjz, &mRmjz, nil, kL, &eRmjz)
+var sTTS8 = f("member", &ioQc3, &moQc3, nil, kn, &eTTS8)
+var sXs6v = s(&iXs6v, &mXs6v, nil, kL, &eXs6v)
+var sZgJy = f("member", &pInteger, nil, nil, ki, &eZgJy)
+var sfpKb = s(&ifpKb, &mfpKb, nil, kL, &efpKb)
+var sRqLI = f("member", &pInteger, nil, nil, ki, &eRqLI)
+var sen4E = s(&ien4E, &men4E, nil, kL, &een4E)
+var sCqlW = f("member", &i8AwC, &m8AwC, nil, kL, &eCqlW)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &pString, nil, nil, ks, &eC1Gl)
+var sTt1g = s(&iTt1g, &mTt1g, nil, kM, &eTt1g)
+var soqFa = f("key", &pString, nil, nil, ks, &eoqFa)
+var s24Hr = f("value", &i8AwC, &m8AwC, nil, kL, &e24Hr)
+var s5fqj = s(&i5fqj, &m5fqj, nil, kM, &e5fqj)
+var sitSt = f("key", &pString, nil, nil, ks, &eitSt)
+var sSF18 = f("value", &pString, nil, nil, ks, &eSF18)
+var sSrqp = s(&iSrqp, &mSrqp, nil, kL, &eSrqp)
+var skzro = f("member", &pString, nil, nil, ks, &ekzro)
+var sSyZG = s(&iSyZG, nil, &t93, kb, &eSyZG)
+var sl0CP = s(&il0CP, &ml0CP, nil, kL, &el0CP)
+var skBhj = f("member", &pTimestamp, nil, nil, kt, &ekBhj)
+var sROTT = s(&iROTT, &mROTT, nil, kT, &eROTT)
+var sIneB = f("queryString", &pString, nil, &t94, ks, &eIneB)
+var sKrVE = f("queryStringList", &i8AwC, &m8AwC, &t95, kL, &eKrVE)
+var sKkN1 = f("queryStringSet", &iSrqp, &mSrqp, &t96, kL, &eKkN1)
+var s3ItK = f("queryByte", &pByte, nil, &t97, ky, &e3ItK)
+var sPJV9 = f("queryShort", &pShort, nil, &t98, kh, &ePJV9)
+var sbOGh = f("queryInteger", &pInteger, nil, &t99, ki, &ebOGh)
+var sSzib = f("queryIntegerList", &iXs6v, &mXs6v, &t100, kL, &eSzib)
+var siKbD = f("queryIntegerSet", &ifpKb, &mfpKb, &t101, kL, &eiKbD)
+var sFxlT = f("queryLong", &pLong, nil, &t102, kl, &eFxlT)
+var s8n9x = f("queryFloat", &pFloat, nil, &t103, kf, &e8n9x)
+var sBVF0 = f("queryDouble", &pDouble, nil, &t104, kx, &eBVF0)
+var s89PC = f("queryDoubleList", &i22zs, &m22zs, &t105, kL, &e89PC)
+var sR3wR = f("queryBoolean", &pBoolean, nil, &t106, kz, &eR3wR)
+var s64F8 = f("queryBooleanList", &iHaAD, &mHaAD, &t107, kL, &e64F8)
+var s38YZ = f("queryTimestamp", &pTimestamp, nil, &t108, kt, &e38YZ)
+var s6JBn = f("queryTimestampList", &il0CP, &ml0CP, &t109, kL, &e6JBn)
+var sjd92 = f("queryEnum", &iSXlI, &mSXlI, &t110, ke, &ejd92)
+var sqVGO = f("queryEnumList", &i1Ca5, &m1Ca5, &t111, kL, &eqVGO)
+var sMTfM = f("queryIntegerEnum", &ioQc3, &moQc3, &t112, kn, &eMTfM)
+var suQf3 = f("queryIntegerEnumList", &ilvp2, &mlvp2, &t113, kL, &euQf3)
+var sL8w1 = f("queryParamsMapOfStrings", &i5fqj, &m5fqj, &t114, kM, &eL8w1)
+var s8EAN = s(&i8EAN, &m8EAN, &t115, kT, &e8EAN)
+var sg61C = f("nested", &ifVia, &mfVia, &t116, kT, &eg61C)
+var skx6P = s(&ikx6P, &mkx6P, nil, kT, &ekx6P)
+var s5uyl = f("baz", &pString, nil, &t117, ks, &e5uyl)
+var sEx1R = f("maybeSet", &pString, nil, &t118, ks, &eEx1R)
+var sCOJ5 = s(&iCOJ5, &mCOJ5, nil, kT, &eCOJ5)
+var sZ1ke = f("hello", &pString, nil, &t119, ks, &eZ1ke)
+var s2lUQ = s(&i2lUQ, &m2lUQ, nil, kT, &e2lUQ)
+var sRfnH = f("value", &pInteger, nil, nil, ki, &eRfnH)
+var sQcCF = s(&iQcCF, nil, nil, kT, &eQcCF)
+var sxiHP = s(&ixiHP, &mxiHP, nil, kT, &exiHP)
+var siWcL = f("datetime", &iQBxG, nil, &t120, kt, &eiWcL)
+var s6rJu = s(&i6rJu, nil, nil, kT, &e6rJu)
+var sd3WG = s(&id3WG, nil, nil, kT, &ed3WG)
+var sOE1S = s(&iOE1S, &mOE1S, nil, kT, &eOE1S)
+var s5Fuw = f("accountId", &pString, nil, &t121, ks, &e5Fuw)
+var stRc3 = s(&itRc3, &mtRc3, nil, kT, &etRc3)
+var sIXfA = f("label", &pString, nil, &t122, ks, &eIXfA)
+var sio0N = s(&iio0N, &mio0N, nil, kT, &eio0N)
+var sMnl2 = f("myMap", &ibQT3, &mbQT3, &t123, kM, &eMnl2)
+var sNu4T = s(&iNu4T, &mNu4T, nil, kT, &eNu4T)
+var sPnPY = f("myMap", &ibQT3, &mbQT3, &t123, kM, &ePnPY)
+var sttKX = s(&ittKX, &mttKX, nil, kT, &ettKX)
+var sgLOY = f("myMap", &iPvfY, &mPvfY, &t124, kM, &egLOY)
+var sIXME = s(&iIXME, &mIXME, nil, kT, &eIXME)
+var s6alB = f("myMap", &iPvfY, &mPvfY, &t124, kM, &e6alB)
+var sy3rJ = s(&iy3rJ, &my3rJ, nil, kT, &ey3rJ)
+var sGPU7 = f("myMap", &iQN72, &mQN72, &t125, kM, &eGPU7)
+var sRJ2h = s(&iRJ2h, &mRJ2h, nil, kT, &eRJ2h)
+var sGYK9 = f("datetime", &iQBxG, nil, &t120, kt, &eGYK9)
+var sl7Z1 = s(&il7Z1, &ml7Z1, nil, kT, &el7Z1)
+var sLFdX = f("greeting", &pString, nil, &t126, ks, &eLFdX)
+var sb152 = s(&ib152, &mb152, nil, kT, &eb152)
+var sJsaw = f("prefixHeaders", &i5fqj, &m5fqj, &t127, kM, &eJsaw)
+var svmg5 = f("specificHeader", &pString, nil, &t128, ks, &evmg5)
+var sp9nZ = s(&ip9nZ, &mp9nZ, nil, kT, &ep9nZ)
+var se50Y = f("prefixHeaders", &i5fqj, &m5fqj, &t127, kM, &ee50Y)
+var sZ2lN = f("specificHeader", &pString, nil, &t128, ks, &eZ2lN)
+var spZdl = s(&ipZdl, &mpZdl, nil, kT, &epZdl)
+var sLtwV = f("payload", &iwrC3, &mwrC3, &t129, ke, &eLtwV)
+var sejxc = s(&iejxc, &mejxc, nil, kT, &eejxc)
+var sQJSv = f("foo", &pString, nil, &t130, ks, &eQJSv)
+var s44EC = f("blob", &pBlob, nil, &t129, kb, &e44EC)
+var sFhUr = s(&iFhUr, &mFhUr, nil, kT, &eFhUr)
+var s08HF = f("foo", &pString, nil, &t130, ks, &e08HF)
+var sKoTY = f("blob", &iSyZG, nil, &t131, kb, &eKoTY)
+var sEzk9 = s(&iEzk9, &mEzk9, nil, kT, &eEzk9)
+var sNbT0 = f("nested", &ifVia, &mfVia, &t132, kT, &eNbT0)
+var snZVv = s(&inZVv, &mnZVv, nil, kT, &enZVv)
+var s0DN7 = f("nested", &i2sOz, &m2sOz, &t129, kT, &e0DN7)
+var spcfK = s(&ipcfK, &mpcfK, nil, kT, &epcfK)
+var svFqb = f("nested", &iiR9O, &miR9O, &t129, kU, &evFqb)
+var sJc5S = s(&iJc5S, &mJc5S, nil, kT, &eJc5S)
+var swlTq = f("nested", &ifVia, &mfVia, &t133, kT, &ewlTq)
+var shJUM = s(&ihJUM, &mhJUM, nil, kT, &ehJUM)
+var soKxS = f("nested", &iv9QQ, &mv9QQ, &t134, kT, &eoKxS)
+var sOqxZ = s(&iOqxZ, &mOqxZ, nil, kT, &eOqxZ)
+var s6KCY = f("nested", &isOSc, &msOSc, &t135, kT, &e6KCY)
+var sJcEg = s(&iJcEg, &mJcEg, nil, kT, &eJcEg)
+var sTrqD = f("foo", &pString, nil, &t136, ks, &eTrqD)
+var sp8Dh = f("fooMap", &iTrqn, &mTrqn, &t137, kM, &ep8Dh)
+var sCrAT = s(&iCrAT, &mCrAT, nil, kT, &eCrAT)
+var skrxV = f("float", &pFloat, nil, &t119, kf, &ekrxV)
+var s7foB = f("double", &pDouble, nil, &t119, kx, &e7foB)
+var sfh8y = s(&ifh8y, &mfh8y, nil, kT, &efh8y)
+var sEkoH = f("foo", &pString, nil, &t119, ks, &eEkoH)
+var sJHeK = f("baz", &pString, nil, &t119, ks, &eJHeK)
+var sfvJG = s(&ifvJG, &mfvJG, nil, kT, &efvJG)
+var sHZL2 = f("memberEpochSeconds", &pTimestamp, nil, &t138, kt, &eHZL2)
+var sN4wm = f("memberHttpDate", &pTimestamp, nil, &t139, kt, &eN4wm)
+var sctog = f("memberDateTime", &pTimestamp, nil, &t140, kt, &ectog)
+var sVicj = f("defaultFormat", &pTimestamp, nil, &t119, kt, &eVicj)
+var sjY2W = f("targetEpochSeconds", &ixUMv, nil, &t141, kt, &ejY2W)
+var sWICn = f("targetHttpDate", &iRAIr, nil, &t142, kt, &eWICn)
+var sicpo = f("targetDateTime", &iQBxG, nil, &t143, kt, &eicpo)
+var s2Bw9 = s(&i2Bw9, &m2Bw9, nil, kT, &e2Bw9)
+var sOGsx = f("string", &pString, nil, &t119, ks, &eOGsx)
+var sxayM = f("short", &pShort, nil, &t119, kh, &exayM)
+var svmL1 = f("integer", &pInteger, nil, &t119, ki, &evmL1)
+var s5KkQ = f("long", &pLong, nil, &t119, kl, &e5KkQ)
+var sMLR3 = f("float", &pFloat, nil, &t119, kf, &eMLR3)
+var swBI5 = f("double", &pDouble, nil, &t119, kx, &ewBI5)
+var sfsZd = f("boolean", &pBoolean, nil, &t119, kz, &efsZd)
+var sTs0K = f("timestamp", &pTimestamp, nil, &t119, kt, &eTs0K)
+var sTUzp = s(&iTUzp, &mTUzp, nil, kT, &eTUzp)
+var sO9gd = f("Status", &pInteger, nil, &t144, ki, &eO9gd)
+var sg2bi = s(&ig2bi, &mg2bi, nil, kT, &eg2bi)
+var sufqs = f("payload", &pString, nil, &t129, ks, &eufqs)
+var sG70x = s(&iG70x, &mG70x, nil, kT, &eG70x)
+var sIPuw = f("baz", &pString, nil, &t117, ks, &eIPuw)
+var sm1AS = s(&im1AS, &mm1AS, nil, kT, &em1AS)
+var skvC5 = f("headerString", &pString, nil, &t145, ks, &ekvC5)
+var sJ2fv = f("headerByte", &pByte, nil, &t146, ky, &eJ2fv)
+var sKyIx = f("headerShort", &pShort, nil, &t147, kh, &eKyIx)
+var s7oDc = f("headerInteger", &pInteger, nil, &t148, ki, &e7oDc)
+var snaUy = f("headerLong", &pLong, nil, &t149, kl, &enaUy)
+var s8Cvk = f("headerFloat", &pFloat, nil, &t150, kf, &e8Cvk)
+var sX7cJ = f("headerDouble", &pDouble, nil, &t151, kx, &eX7cJ)
+var sl4s9 = f("headerTrueBool", &pBoolean, nil, &t152, kz, &el4s9)
+var sszh9 = f("headerFalseBool", &pBoolean, nil, &t153, kz, &eszh9)
+var sG5Ua = f("headerStringList", &i8AwC, &m8AwC, &t154, kL, &eG5Ua)
+var sxmxV = f("headerStringSet", &iSrqp, &mSrqp, &t155, kL, &exmxV)
+var seXhY = f("headerIntegerList", &iXs6v, &mXs6v, &t156, kL, &eeXhY)
+var seDWg = f("headerBooleanList", &iHaAD, &mHaAD, &t157, kL, &eeDWg)
+var sbMbg = f("headerTimestampList", &il0CP, &ml0CP, &t158, kL, &ebMbg)
+var sS6ga = f("headerEnum", &iSXlI, &mSXlI, &t159, ke, &eS6ga)
+var sHgBF = f("headerEnumList", &i1Ca5, &m1Ca5, &t160, kL, &eHgBF)
+var se6Jv = s(&ie6Jv, &me6Jv, nil, kT, &ee6Jv)
+var sNppH = f("nestedMap", &i6c28, &m6c28, nil, kM, &eNppH)
+var smrOb = f("flatNestedMap", &i6c28, &m6c28, &t123, kM, &emrOb)
+var sqO8Y = s(&iqO8Y, &mqO8Y, nil, kT, &eqO8Y)
+var sjraz = f("nestedMap", &i6c28, &m6c28, nil, kM, &ejraz)
+var sdBvp = f("flatNestedMap", &i6c28, &m6c28, &t123, kM, &edBvp)
+var sIwJb = s(&iIwJb, &mIwJb, nil, kT, &eIwJb)
+var srvtp = f("nestedXmlMapWithXmlNameMap", &izkBs, &mzkBs, nil, kM, &ervtp)
+var sSyxq = s(&iSyxq, &mSyxq, nil, kT, &eSyxq)
+var shOOC = f("nestedXmlMapWithXmlNameMap", &izkBs, &mzkBs, nil, kM, &ehOOC)
+var sKvkQ = s(&iKvkQ, nil, nil, kT, &eKvkQ)
+var sxMfX = s(&ixMfX, &mxMfX, nil, kT, &exMfX)
+var sAn5B = f("a", &pString, nil, &t161, ks, &eAn5B)
+var s43s8 = f("b", &pString, nil, &t162, ks, &e43s8)
+var sDdxn = f("c", &i8AwC, &m8AwC, &t163, kL, &eDdxn)
+var sZnhd = s(&iZnhd, &mZnhd, nil, kT, &eZnhd)
+var sIn51 = f("nullValue", &pString, nil, &t164, ks, &eIn51)
+var stlIH = f("emptyString", &pString, nil, &t165, ks, &etlIH)
+var sCiw6 = s(&iCiw6, &mCiw6, nil, kT, &eCiw6)
+var srNSf = f("encoding", &pString, nil, &t166, ks, &erNSf)
+var sSdxk = f("data", &pString, nil, nil, ks, &eSdxk)
+var swKYl = s(&iwKYl, &mwKYl, nil, kT, &ewKYl)
+var sToXo = f("token", &pString, nil, &t167, ks, &eToXo)
+var svh2G = s(&ivh2G, &mvh2G, nil, kT, &evh2G)
+var sGGx5 = f("qux", &pString, nil, &t168, ks, &eGGx5)
+var saigO = f("foo", &iTt1g, &mTt1g, &t114, kM, &eaigO)
+var sVKoF = s(&iVKoF, &mVKoF, nil, kT, &eVKoF)
+var s404l = f("foo", &pString, nil, &t169, ks, &e404l)
+var sp2ky = f("baz", &i5fqj, &m5fqj, &t114, kM, &ep2ky)
+var s7ZAs = s(&i7ZAs, &m7ZAs, nil, kT, &e7ZAs)
+var srkiH = f("nested", &iZ2zY, &mZ2zY, nil, kT, &erkiH)
+var ssRzW = s(&isRzW, &msRzW, nil, kT, &esRzW)
+var sVdmI = f("nested", &iZ2zY, &mZ2zY, nil, kT, &eVdmI)
+var sPALi = s(&iPALi, &mPALi, nil, kT, &ePALi)
+var s361A = f("foo", &pString, nil, &t130, ks, &e361A)
+var sVhb9 = f("stringValue", &pString, nil, nil, ks, &eVhb9)
+var s0WT9 = f("trueBooleanValue", &pBoolean, nil, nil, kz, &e0WT9)
+var siSMw = f("falseBooleanValue", &pBoolean, nil, nil, kz, &eiSMw)
+var sLe37 = f("byteValue", &pByte, nil, nil, ky, &eLe37)
+var s14P2 = f("shortValue", &pShort, nil, nil, kh, &e14P2)
+var skQ8H = f("integerValue", &pInteger, nil, nil, ki, &ekQ8H)
+var s5M2V = f("longValue", &pLong, nil, nil, kl, &e5M2V)
+var sbd3y = f("floatValue", &pFloat, nil, nil, kf, &ebd3y)
+var sw2wT = f("doubleValue", &pDouble, nil, &t170, kx, &ew2wT)
+var s55oX = s(&i55oX, &m55oX, nil, kT, &e55oX)
+var s7D67 = f("foo", &pString, nil, &t130, ks, &e7D67)
+var sJ7Ng = f("stringValue", &pString, nil, nil, ks, &eJ7Ng)
+var sINkS = f("trueBooleanValue", &pBoolean, nil, nil, kz, &eINkS)
+var sSjZD = f("falseBooleanValue", &pBoolean, nil, nil, kz, &eSjZD)
+var s9OYS = f("byteValue", &pByte, nil, nil, ky, &e9OYS)
+var sUo9P = f("shortValue", &pShort, nil, nil, kh, &eUo9P)
+var siY5S = f("integerValue", &pInteger, nil, nil, ki, &eiY5S)
+var skB6F = f("longValue", &pLong, nil, nil, kl, &ekB6F)
+var siryu = f("floatValue", &pFloat, nil, nil, kf, &eiryu)
+var soj73 = f("doubleValue", &pDouble, nil, &t170, kx, &eoj73)
+var s6wyH = s(&i6wyH, &m6wyH, nil, kT, &e6wyH)
+var s2AL4 = f("memberEpochSeconds", &pTimestamp, nil, &t171, kt, &e2AL4)
+var sIPMf = f("memberHttpDate", &pTimestamp, nil, &t172, kt, &eIPMf)
+var srUzc = f("memberDateTime", &pTimestamp, nil, &t173, kt, &erUzc)
+var sO4te = f("defaultFormat", &pTimestamp, nil, &t174, kt, &eO4te)
+var sec36 = f("targetEpochSeconds", &ixUMv, nil, &t175, kt, &eec36)
+var sNfql = f("targetHttpDate", &iRAIr, nil, &t176, kt, &eNfql)
+var sb8MI = f("targetDateTime", &iQBxG, nil, &t177, kt, &eb8MI)
+var suYvV = s(&iuYvV, &muYvV, nil, kT, &euYvV)
+var suYT5 = f("payload", &iN1S1, &mN1S1, &t129, kT, &euYT5)
+var smnCV = s(&imnCV, &mmnCV, nil, kT, &emnCV)
+var sEDnC = f("payload", &if84T, &mf84T, &t129, kT, &eEDnC)
+var sOBRW = s(&iOBRW, &mOBRW, nil, kT, &eOBRW)
+var sYZcH = f("foo", &pString, nil, nil, ks, &eYZcH)
+var sAhx6 = f("attr", &pString, nil, &t84, ks, &eAhx6)
+var sM38l = s(&iM38l, &mM38l, nil, kT, &eM38l)
+var shC01 = f("payload", &ikNMq, &mkNMq, &t129, kT, &ehC01)
+var sLEg7 = s(&iLEg7, &mLEg7, nil, kT, &eLEg7)
+var sZPjO = f("payload", &ijlun, &mjlun, &t129, kT, &eZPjO)
+var shUdS = s(&ihUdS, &mhUdS, nil, kT, &ehUdS)
+var s37ZJ = f("foo", &pString, nil, nil, ks, &e37ZJ)
+var skE9d = f("attr", &pString, nil, &t84, ks, &ekE9d)
+var sH8zD = s(&iH8zD, &mH8zD, nil, kT, &eH8zD)
+var sCKL0 = f("data", &pBlob, nil, nil, kb, &eCKL0)
+var seUaN = s(&ieUaN, &meUaN, nil, kT, &eeUaN)
+var snyto = f("data", &pBlob, nil, nil, kb, &enyto)
+var sE3wv = s(&iE3wv, &mE3wv, nil, kT, &eE3wv)
+var stBoK = f("data", &pBlob, nil, nil, kb, &etBoK)
+var scHF8 = s(&icHF8, &mcHF8, nil, kT, &ecHF8)
+var sgRis = f("data", &pBlob, nil, nil, kb, &egRis)
+var spcTL = s(&ipcTL, &mpcTL, nil, kT, &epcTL)
+var s9w49 = f("stringList", &i8AwC, &m8AwC, nil, kL, &e9w49)
+var swhqw = f("stringSet", &iSrqp, &mSrqp, nil, kL, &ewhqw)
+var slz4j = f("integerList", &iXs6v, &mXs6v, nil, kL, &elz4j)
+var sGnXB = f("booleanList", &iHaAD, &mHaAD, nil, kL, &eGnXB)
+var sDDfD = f("timestampList", &il0CP, &ml0CP, nil, kL, &eDDfD)
+var sgb5p = f("enumList", &i1Ca5, &m1Ca5, nil, kL, &egb5p)
+var sprE2 = f("intEnumList", &ilvp2, &mlvp2, nil, kL, &eprE2)
+var smaH1 = f("nestedStringList", &ien4E, &men4E, nil, kL, &emaH1)
+var sORjU = f("renamedListMembers", &iKFRf, &mKFRf, &t178, kL, &eORjU)
+var svrKO = f("flattenedList", &iKFRf, &mKFRf, &t123, kL, &evrKO)
+var sioYw = f("flattenedList2", &iKFRf, &mKFRf, &t179, kL, &eioYw)
+var snULi = f("flattenedListWithMemberNamespace", &iV7Nl, &mV7Nl, &t180, kL, &enULi)
+var sh3q2 = f("flattenedListWithNamespace", &i6C0h, &m6C0h, &t180, kL, &eh3q2)
+var sFACl = f("structureList", &ibct0, &mbct0, &t181, kL, &eFACl)
+var s1uNk = f("flattenedStructureList", &ibct0, &mbct0, &t123, kL, &e1uNk)
+var se5gY = s(&ie5gY, &me5gY, nil, kT, &ee5gY)
+var s2pDo = f("stringList", &i8AwC, &m8AwC, nil, kL, &e2pDo)
+var sW4pQ = f("stringSet", &iSrqp, &mSrqp, nil, kL, &eW4pQ)
+var sViXu = f("integerList", &iXs6v, &mXs6v, nil, kL, &eViXu)
+var szxgG = f("booleanList", &iHaAD, &mHaAD, nil, kL, &ezxgG)
+var sj4gC = f("timestampList", &il0CP, &ml0CP, nil, kL, &ej4gC)
+var sDrwO = f("enumList", &i1Ca5, &m1Ca5, nil, kL, &eDrwO)
+var sVsDS = f("intEnumList", &ilvp2, &mlvp2, nil, kL, &eVsDS)
+var sXeCW = f("nestedStringList", &ien4E, &men4E, nil, kL, &eXeCW)
+var slJCQ = f("renamedListMembers", &iKFRf, &mKFRf, &t178, kL, &elJCQ)
+var svcXL = f("flattenedList", &iKFRf, &mKFRf, &t123, kL, &evcXL)
+var swFT2 = f("flattenedList2", &iKFRf, &mKFRf, &t179, kL, &ewFT2)
+var sRz5X = f("flattenedListWithMemberNamespace", &iV7Nl, &mV7Nl, &t180, kL, &eRz5X)
+var slyqe = f("flattenedListWithNamespace", &i6C0h, &m6C0h, &t180, kL, &elyqe)
+var sHNJb = f("structureList", &ibct0, &mbct0, &t181, kL, &eHNJb)
+var sRKkt = f("flattenedStructureList", &ibct0, &mbct0, &t123, kL, &eRKkt)
+var sg3vA = s(&ig3vA, &mg3vA, nil, kT, &eg3vA)
+var sFRIa = f("myMap", &i2nHw, &m2nHw, nil, kM, &eFRIa)
+var sZ9Tl = s(&iZ9Tl, &mZ9Tl, nil, kT, &eZ9Tl)
+var svIT8 = f("myMap", &i2nHw, &m2nHw, nil, kM, &evIT8)
+var sEmbB = s(&iEmbB, &mEmbB, nil, kT, &eEmbB)
+var s50Up = f("emptyString", &pString, nil, nil, ks, &e50Up)
+var suJgG = s(&iuJgG, &muJgG, nil, kT, &euJgG)
+var snAcH = f("emptyString", &pString, nil, nil, ks, &enAcH)
+var sAN92 = s(&iAN92, &mAN92, nil, kT, &eAN92)
+var sZ2jq = f("fooEnum1", &iSXlI, &mSXlI, nil, ke, &eZ2jq)
+var sfmxs = f("fooEnum2", &iSXlI, &mSXlI, nil, ke, &efmxs)
+var sDY0u = f("fooEnum3", &iSXlI, &mSXlI, nil, ke, &eDY0u)
+var stvic = f("fooEnumList", &i1Ca5, &m1Ca5, nil, kL, &etvic)
+var s4kL1 = f("fooEnumSet", &iNkRO, &mNkRO, nil, kL, &e4kL1)
+var sGmWt = f("fooEnumMap", &ibQT3, &mbQT3, nil, kM, &eGmWt)
+var sjDB1 = s(&ijDB1, &mjDB1, nil, kT, &ejDB1)
+var s0q3m = f("fooEnum1", &iSXlI, &mSXlI, nil, ke, &e0q3m)
+var sexhz = f("fooEnum2", &iSXlI, &mSXlI, nil, ke, &eexhz)
+var s8Nv0 = f("fooEnum3", &iSXlI, &mSXlI, nil, ke, &e8Nv0)
+var shwt4 = f("fooEnumList", &i1Ca5, &m1Ca5, nil, kL, &ehwt4)
+var sL73g = f("fooEnumSet", &iNkRO, &mNkRO, nil, kL, &eL73g)
+var sldSO = f("fooEnumMap", &ibQT3, &mbQT3, nil, kM, &eldSO)
+var sQdXz = s(&iQdXz, &mQdXz, nil, kT, &eQdXz)
+var s4KiJ = f("intEnum1", &ioQc3, &moQc3, nil, kn, &e4KiJ)
+var sGrzo = f("intEnum2", &ioQc3, &moQc3, nil, kn, &eGrzo)
+var sncfH = f("intEnum3", &ioQc3, &moQc3, nil, kn, &encfH)
+var stL4v = f("intEnumList", &ilvp2, &mlvp2, nil, kL, &etL4v)
+var sZQWj = f("intEnumSet", &iRmjz, &mRmjz, nil, kL, &eZQWj)
+var s0JI2 = f("intEnumMap", &i2AE6, &m2AE6, nil, kM, &e0JI2)
+var sbA56 = s(&ibA56, &mbA56, nil, kT, &ebA56)
+var sUNdV = f("intEnum1", &ioQc3, &moQc3, nil, kn, &eUNdV)
+var sGufh = f("intEnum2", &ioQc3, &moQc3, nil, kn, &eGufh)
+var sZWSY = f("intEnum3", &ioQc3, &moQc3, nil, kn, &eZWSY)
+var stFOz = f("intEnumList", &ilvp2, &mlvp2, nil, kL, &etFOz)
+var srv81 = f("intEnumSet", &iRmjz, &mRmjz, nil, kL, &erv81)
+var szQqH = f("intEnumMap", &i2AE6, &m2AE6, nil, kM, &ezQqH)
+var sXVx7 = s(&iXVx7, &mXVx7, nil, kT, &eXVx7)
+var sF2EL = f("stringList", &i8AwC, &m8AwC, nil, kL, &eF2EL)
+var s6R1G = f("stringSet", &iSrqp, &mSrqp, nil, kL, &e6R1G)
+var saPbT = f("integerList", &iXs6v, &mXs6v, nil, kL, &eaPbT)
+var swuvc = f("booleanList", &iHaAD, &mHaAD, nil, kL, &ewuvc)
+var s5iiV = f("timestampList", &il0CP, &ml0CP, nil, kL, &e5iiV)
+var sSUtQ = f("enumList", &i1Ca5, &m1Ca5, nil, kL, &eSUtQ)
+var s6rsH = f("intEnumList", &ilvp2, &mlvp2, nil, kL, &e6rsH)
+var sLylN = f("nestedStringList", &ien4E, &men4E, nil, kL, &eLylN)
+var s8l5O = f("renamedListMembers", &iKFRf, &mKFRf, &t178, kL, &e8l5O)
+var sP1Wg = f("flattenedList", &iKFRf, &mKFRf, &t123, kL, &eP1Wg)
+var s4Olo = f("flattenedList2", &iKFRf, &mKFRf, &t179, kL, &e4Olo)
+var sVFZu = f("flattenedListWithMemberNamespace", &iV7Nl, &mV7Nl, &t180, kL, &eVFZu)
+var sn0gm = f("flattenedListWithNamespace", &i6C0h, &m6C0h, &t180, kL, &en0gm)
+var svsRW = f("structureList", &ibct0, &mbct0, &t181, kL, &evsRW)
+var sh4FP = f("flattenedStructureList", &ibct0, &mbct0, &t123, kL, &eh4FP)
+var stnP0 = s(&itnP0, &mtnP0, nil, kT, &etnP0)
+var sO7in = f("stringList", &i8AwC, &m8AwC, nil, kL, &eO7in)
+var scT4G = f("stringSet", &iSrqp, &mSrqp, nil, kL, &ecT4G)
+var sUW3w = f("integerList", &iXs6v, &mXs6v, nil, kL, &eUW3w)
+var sXPPm = f("booleanList", &iHaAD, &mHaAD, nil, kL, &eXPPm)
+var s7185 = f("timestampList", &il0CP, &ml0CP, nil, kL, &e7185)
+var sLruM = f("enumList", &i1Ca5, &m1Ca5, nil, kL, &eLruM)
+var sK0Ty = f("intEnumList", &ilvp2, &mlvp2, nil, kL, &eK0Ty)
+var spyZs = f("nestedStringList", &ien4E, &men4E, nil, kL, &epyZs)
+var s6OwV = f("renamedListMembers", &iKFRf, &mKFRf, &t178, kL, &e6OwV)
+var sLSRU = f("flattenedList", &iKFRf, &mKFRf, &t123, kL, &eLSRU)
+var szE7p = f("flattenedList2", &iKFRf, &mKFRf, &t179, kL, &ezE7p)
+var sD9fZ = f("flattenedListWithMemberNamespace", &iV7Nl, &mV7Nl, &t180, kL, &eD9fZ)
+var slHwt = f("flattenedListWithNamespace", &i6C0h, &m6C0h, &t180, kL, &elHwt)
+var sVqjc = f("structureList", &ibct0, &mbct0, &t181, kL, &eVqjc)
+var sRHty = f("flattenedStructureList", &ibct0, &mbct0, &t123, kL, &eRHty)
+var sLwi3 = s(&iLwi3, &mLwi3, nil, kT, &eLwi3)
+var s3FLE = f("myMap", &i2nHw, &m2nHw, nil, kM, &e3FLE)
+var sFWGA = s(&iFWGA, &mFWGA, nil, kT, &eFWGA)
+var slaQV = f("myMap", &i2nHw, &m2nHw, nil, kM, &elaQV)
+var sLPUX = s(&iLPUX, &mLPUX, nil, kT, &eLPUX)
+var sjDiT = f("myMap", &iE8CE, &mE8CE, nil, kM, &ejDiT)
+var sln9f = s(&iln9f, &mln9f, nil, kT, &eln9f)
+var sJNlr = f("myMap", &iE8CE, &mE8CE, nil, kM, &eJNlr)
+var sS4xM = s(&iS4xM, &mS4xM, nil, kT, &eS4xM)
+var sBoWn = f("myMap", &iWIjn, &mWIjn, &t182, kM, &eBoWn)
+var sapOb = s(&iapOb, &mapOb, nil, kT, &eapOb)
+var stsGj = f("myMap", &iWIjn, &mWIjn, &t182, kM, &etsGj)
+var sF1Tt = s(&iF1Tt, &mF1Tt, &t79, kT, &eF1Tt)
+var sCbU1 = f("nested", &idfTW, &mdfTW, &t183, kT, &eCbU1)
+var s5c9d = s(&i5c9d, &m5c9d, &t79, kT, &e5c9d)
+var sVIgy = f("nested", &idfTW, &mdfTW, &t183, kT, &eVIgy)
+var sc5cW = s(&ic5cW, &mc5cW, nil, kT, &ec5cW)
+var sdvqJ = f("normal", &pTimestamp, nil, nil, kt, &edvqJ)
+var sys4Z = f("dateTime", &pTimestamp, nil, &t90, kt, &eys4Z)
+var sTQGr = f("dateTimeOnTarget", &iQBxG, nil, &t120, kt, &eTQGr)
+var scKCf = f("epochSeconds", &pTimestamp, nil, &t91, kt, &ecKCf)
+var sfiSY = f("epochSecondsOnTarget", &ixUMv, nil, &t184, kt, &efiSY)
+var s5uya = f("httpDate", &pTimestamp, nil, &t92, kt, &e5uya)
+var so5rC = f("httpDateOnTarget", &iRAIr, nil, &t185, kt, &eo5rC)
+var shm6N = s(&ihm6N, &mhm6N, nil, kT, &ehm6N)
+var soXDg = f("normal", &pTimestamp, nil, nil, kt, &eoXDg)
+var sfT5A = f("dateTime", &pTimestamp, nil, &t90, kt, &efT5A)
+var sFemb = f("dateTimeOnTarget", &iQBxG, nil, &t120, kt, &eFemb)
+var s78Sq = f("epochSeconds", &pTimestamp, nil, &t91, kt, &e78Sq)
+var svunQ = f("epochSecondsOnTarget", &ixUMv, nil, &t184, kt, &evunQ)
+var sCPAS = f("httpDate", &pTimestamp, nil, &t92, kt, &eCPAS)
+var s2fsC = f("httpDateOnTarget", &iRAIr, nil, &t185, kt, &e2fsC)
+var sb0kZ = s(&ib0kZ, &mb0kZ, nil, kT, &eb0kZ)
+var swyCy = f("unionValue", &icKns, &mcKns, nil, kU, &ewyCy)
+var snSQI = s(&inSQI, &mnSQI, nil, kT, &enSQI)
+var sEF6B = f("unionValue", &icKns, &mcKns, nil, kU, &eEF6B)
+
+// Members of recursive shapes would make the variables' initializers refer to
+// each other in a cycle, which Go rejects, so they are completed here.
+func init() {
+	sv5EH = f("recursiveMember", &iZ2zY, &mZ2zY, nil, kT, &ev5EH)
+	sipCi = f("unionValue", &icKns, &mcKns, nil, kU, &eipCi)
+}
+
+var AllQueryStringTypes = &stAHE
+
+var BodyWithXmlName = &sJPx9
+
+var ConstantAndVariableQueryString = &sqTQZ
+
+var ConstantQueryString = &stR99
+
+var ContentTypeParameters = &sIgC3
+
+var DatetimeOffsets = &sxDg1
+
+var EmptyInputAndEmptyOutput = &suZNR
+
+var EndpointOperation = &seVk3
+
+var EndpointWithHostLabelHeaderOperation = &spwmY
+
+var EndpointWithHostLabelOperation = &sZKrk
+
+var FlattenedXmlMap = &sZGlA
+
+var FlattenedXmlMapWithXmlName = &sHTqW
+
+var FlattenedXmlMapWithXmlNamespace = &smBlx
+
+var FractionalSeconds = &s5ymn
+
+var GreetingWithErrors = &ssYn0
+
+var HttpEmptyPrefixHeaders = &sGcgT
+
+var HttpEnumPayload = &sQia2
+
+var HttpPayloadTraits = &s9gz6
+
+var HttpPayloadTraitsWithMediaType = &sRDGr
+
+var HttpPayloadWithMemberXmlName = &shUhp
+
+var HttpPayloadWithStructure = &ssLDr
+
+var HttpPayloadWithUnion = &sqMwq
+
+var HttpPayloadWithXmlName = &sxbQC
+
+var HttpPayloadWithXmlNamespace = &sySnB
+
+var HttpPayloadWithXmlNamespaceAndPrefix = &sIyxK
+
+var HttpPrefixHeaders = &srFKM
+
+var HttpRequestWithFloatLabels = &sNgpi
+
+var HttpRequestWithGreedyLabelInPath = &sHl7e
+
+var HttpRequestWithLabels = &s9WU1
+
+var HttpRequestWithLabelsAndTimestampFormat = &sfqFq
+
+var HttpResponseCode = &slaLx
+
+var HttpStringPayload = &sn0FT
+
+var IgnoreQueryParamsInResponse = &sS10A
+
+var InputAndOutputWithHeaders = &s0P7I
+
+var NestedXmlMaps = &sHIxC
+
+var NestedXmlMapWithXmlName = &shMg8
+
+var NoInputAndNoOutput = &sdLqU
+
+var NoInputAndOutput = &sctFi
+
+var NullAndEmptyHeadersClient = &sk5C7
+
+var NullAndEmptyHeadersServer = &sapaY
+
+var OmitsNullSerializesEmptyString = &stAyZ
+
+var PutWithContentEncoding = &szmqq
+
+var QueryIdempotencyTokenAutoFill = &srqLf
+
+var QueryParamsAsStringListMap = &s7mDU
+
+var QueryPrecedence = &sF1ff
+
+var RecursiveShapes = &sceMr
+
+var SimpleScalarProperties = &s5Ejt
+
+var TimestampFormatHeaders = &sb7fU
+
+var XmlAttributes = &sK1Gj
+
+var XmlAttributesInMiddle = &sf6po
+
+var XmlAttributesOnPayload = &svIs4
+
+var XmlBlobs = &sPFs9
+
+var XmlEmptyBlobs = &sAitV
+
+var XmlEmptyLists = &sIfrB
+
+var XmlEmptyMaps = &sjCKI
+
+var XmlEmptyStrings = &swXvh
+
+var XmlEnums = &sRQwe
+
+var XmlIntEnums = &sOQUq
+
+var XmlLists = &s73sM
+
+var XmlMaps = &sSfZG
+
+var XmlMapsXmlName = &se2Td
+
+var XmlMapWithXmlNamespace = &sa9Sx
+
+var XmlNamespaces = &sx1F2
+
+var XmlTimestamps = &s0uhq
+
+var XmlUnions = &s4RjZ
+
+var _RestXml = &sg3Ux
+
+var ComplexError = &s6mmy
+var ComplexError_Header = &sEalj
+var ComplexError_TopLevel = &sCKSw
+var ComplexError_Nested = &slpvQ
+
+var ComplexNestedErrorData = &sa16B
+var ComplexNestedErrorData_Foo = &sZpul
+
+var _FlattenedXmlMapWithXmlNameInputOutputMap = &sPvfY
+var _FlattenedXmlMapWithXmlNameInputOutputMap_key = &sQKLU
+var _FlattenedXmlMapWithXmlNameInputOutputMap_value = &sOfpX
+
+var _FlattenedXmlMapWithXmlNamespaceOutputMap = &sQN72
+var _FlattenedXmlMapWithXmlNamespaceOutputMap_key = &sfETI
+var _FlattenedXmlMapWithXmlNamespaceOutputMap_value = &sjIMj
+
+var _FooPrefixHeaders = &sTrqn
+var _FooPrefixHeaders_key = &sPcTc
+var _FooPrefixHeaders_value = &sX8tb
+
+var InvalidGreeting = &sJDsd
+var InvalidGreeting_Message = &svRHC
+
+var _ListWithMemberNamespace = &sV7Nl
+var _ListWithMemberNamespace_member = &sOTos
+
+var _ListWithNamespace = &s6C0h
+var _ListWithNamespace_member = &szFcL
+
+var _NestedMap = &s6c28
+var _NestedMap_key = &slQc1
+var _NestedMap_value = &sTXNv
+
+var NestedPayload = &s2sOz
+var NestedPayload_greeting = &sAaIs
+var NestedPayload_name = &sVvic
+
+var _NestedXmlMapWithXmlNameInnerMap = &sLxoZ
+var _NestedXmlMapWithXmlNameInnerMap_key = &sMrLR
+var _NestedXmlMapWithXmlNameInnerMap_value = &sFZlV
+
+var _NestedXmlMapWithXmlNameMap = &szkBs
+var _NestedXmlMapWithXmlNameMap_key = &sK4so
+var _NestedXmlMapWithXmlNameMap_value = &seOgF
+
+var PayloadWithXmlName = &sfVia
+var PayloadWithXmlName_name = &sr5Yu
+
+var PayloadWithXmlNamespace = &ssOSc
+var PayloadWithXmlNamespace_name = &s0f1Y
+
+var PayloadWithXmlNamespaceAndPrefix = &sv9QQ
+var PayloadWithXmlNamespaceAndPrefix_name = &stA9x
+
+var RecursiveShapesInputOutputNested1 = &sZ2zY
+var RecursiveShapesInputOutputNested1_foo = &sY9Jl
+var RecursiveShapesInputOutputNested1_nested = &sPhCz
+
+var RecursiveShapesInputOutputNested2 = &s3cD7
+var RecursiveShapesInputOutputNested2_bar = &sM1mC
+var RecursiveShapesInputOutputNested2_recursiveMember = &sv5EH
+
+var _RenamedListMembers = &sKFRf
+var _RenamedListMembers_member = &sEuzg
+
+var StringEnum = &swrC3
+var StringEnum_V = &s7S6l
+
+var _StructureList = &sbct0
+var _StructureList_member = &s7K4c
+
+var StructureListMember = &sGKfM
+var StructureListMember_a = &sdWiA
+var StructureListMember_b = &sXw2Y
+
+var UnionPayload = &siR9O
+var UnionPayload_greeting = &sRNF4
+
+var XmlAttributesInMiddlePayloadRequest = &sN1S1
+var XmlAttributesInMiddlePayloadRequest_foo = &ss70B
+var XmlAttributesInMiddlePayloadRequest_attr = &su38I
+var XmlAttributesInMiddlePayloadRequest_baz = &sIQE3
+
+var XmlAttributesInMiddlePayloadResponse = &sf84T
+var XmlAttributesInMiddlePayloadResponse_foo = &s63i6
+var XmlAttributesInMiddlePayloadResponse_attr = &soqj2
+var XmlAttributesInMiddlePayloadResponse_baz = &sb3Sv
+
+var XmlAttributesPayloadRequest = &skNMq
+var XmlAttributesPayloadRequest_foo = &syLnD
+var XmlAttributesPayloadRequest_attr = &seARB
+
+var XmlAttributesPayloadResponse = &sjlun
+var XmlAttributesPayloadResponse_foo = &sPPlt
+var XmlAttributesPayloadResponse_attr = &saUWB
+
+var _XmlMapsInputOutputMap = &s2nHw
+var _XmlMapsInputOutputMap_key = &sAA4T
+var _XmlMapsInputOutputMap_value = &svumw
+
+var _XmlMapsXmlNameInputOutputMap = &sE8CE
+var _XmlMapsXmlNameInputOutputMap_key = &stoeA
+var _XmlMapsXmlNameInputOutputMap_value = &srjDd
+
+var _XmlMapWithXmlNamespaceInputOutputMap = &sWIjn
+var _XmlMapWithXmlNamespaceInputOutputMap_key = &svLL1
+var _XmlMapWithXmlNamespaceInputOutputMap_value = &szI6o
+
+var _XmlNamespacedList = &s8CxE
+var _XmlNamespacedList_member = &suLFx
+
+var XmlNamespaceNested = &sdfTW
+var XmlNamespaceNested_foo = &s16Q8
+var XmlNamespaceNested_values = &syS4I
+
+var XmlNestedUnionStruct = &s8bWE
+var XmlNestedUnionStruct_stringValue = &svh6a
+var XmlNestedUnionStruct_booleanValue = &sDqYB
+var XmlNestedUnionStruct_byteValue = &s9wlT
+var XmlNestedUnionStruct_shortValue = &s7hvG
+var XmlNestedUnionStruct_integerValue = &swTkS
+var XmlNestedUnionStruct_longValue = &sPWZn
+var XmlNestedUnionStruct_floatValue = &sjCqw
+var XmlNestedUnionStruct_doubleValue = &snZll
+
+var XmlUnionShape = &scKns
+var XmlUnionShape_stringValue = &sDMax
+var XmlUnionShape_booleanValue = &sAh7B
+var XmlUnionShape_byteValue = &sCERZ
+var XmlUnionShape_shortValue = &sgQU0
+var XmlUnionShape_integerValue = &sKwuW
+var XmlUnionShape_longValue = &sZxxX
+var XmlUnionShape_floatValue = &soVFQ
+var XmlUnionShape_doubleValue = &sk0bv
+var XmlUnionShape_unionValue = &sipCi
+var XmlUnionShape_structValue = &s1MLL
+
+var _BooleanList = &sHaAD
+var _BooleanList_member = &sezOg
+
+var _DateTime = &sQBxG
+
+var _DoubleList = &s22zs
+var _DoubleList_member = &sdJfl
+
+var _EpochSeconds = &sxUMv
+
+var FooEnum = &sSXlI
+var FooEnum_FOO = &sY1Lv
+var FooEnum_BAZ = &s68IA
+var FooEnum_BAR = &sSICO
+var FooEnum_ONE = &sacPN
+var FooEnum_ZERO = &s0L1Z
+
+var _FooEnumList = &s1Ca5
+var _FooEnumList_member = &ssxz5
+
+var _FooEnumMap = &sbQT3
+var _FooEnumMap_key = &sy252
+var _FooEnumMap_value = &spumP
+
+var _FooEnumSet = &sNkRO
+var _FooEnumSet_member = &s7NjN
+
+var GreetingStruct = &smeJC
+var GreetingStruct_hi = &shcqu
+
+var _HttpDate = &sRAIr
+
+var _IntegerEnum = &soQc3
+var _IntegerEnum_A = &s6oA8
+var _IntegerEnum_B = &skq2P
+var _IntegerEnum_C = &sMW15
+
+var _IntegerEnumList = &slvp2
+var _IntegerEnumList_member = &spphX
+
+var _IntegerEnumMap = &s2AE6
+var _IntegerEnumMap_key = &sic0m
+var _IntegerEnumMap_value = &s7ehs
+
+var _IntegerEnumSet = &sRmjz
+var _IntegerEnumSet_member = &sTTS8
+
+var _IntegerList = &sXs6v
+var _IntegerList_member = &sZgJy
+
+var _IntegerSet = &sfpKb
+var _IntegerSet_member = &sRqLI
+
+var _NestedStringList = &sen4E
+var _NestedStringList_member = &sCqlW
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var _StringListMap = &sTt1g
+var _StringListMap_key = &soqFa
+var _StringListMap_value = &s24Hr
+
+var _StringMap = &s5fqj
+var _StringMap_key = &sitSt
+var _StringMap_value = &sSF18
+
+var _StringSet = &sSrqp
+var _StringSet_member = &skzro
+
+var _TextPlainBlob = &sSyZG
+
+var _TimestampList = &sl0CP
+var _TimestampList_member = &skBhj
+
+var AllQueryStringTypesInput = &sROTT
+var AllQueryStringTypesInput_queryString = &sIneB
+var AllQueryStringTypesInput_queryStringList = &sKrVE
+var AllQueryStringTypesInput_queryStringSet = &sKkN1
+var AllQueryStringTypesInput_queryByte = &s3ItK
+var AllQueryStringTypesInput_queryShort = &sPJV9
+var AllQueryStringTypesInput_queryInteger = &sbOGh
+var AllQueryStringTypesInput_queryIntegerList = &sSzib
+var AllQueryStringTypesInput_queryIntegerSet = &siKbD
+var AllQueryStringTypesInput_queryLong = &sFxlT
+var AllQueryStringTypesInput_queryFloat = &s8n9x
+var AllQueryStringTypesInput_queryDouble = &sBVF0
+var AllQueryStringTypesInput_queryDoubleList = &s89PC
+var AllQueryStringTypesInput_queryBoolean = &sR3wR
+var AllQueryStringTypesInput_queryBooleanList = &s64F8
+var AllQueryStringTypesInput_queryTimestamp = &s38YZ
+var AllQueryStringTypesInput_queryTimestampList = &s6JBn
+var AllQueryStringTypesInput_queryEnum = &sjd92
+var AllQueryStringTypesInput_queryEnumList = &sqVGO
+var AllQueryStringTypesInput_queryIntegerEnum = &sMTfM
+var AllQueryStringTypesInput_queryIntegerEnumList = &suQf3
+var AllQueryStringTypesInput_queryParamsMapOfStrings = &sL8w1
+
+var BodyWithXmlNameInputOutput = &s8EAN
+var BodyWithXmlNameInputOutput_nested = &sg61C
+
+var ConstantAndVariableQueryStringInput = &skx6P
+var ConstantAndVariableQueryStringInput_baz = &s5uyl
+var ConstantAndVariableQueryStringInput_maybeSet = &sEx1R
+
+var ConstantQueryStringInput = &sCOJ5
+var ConstantQueryStringInput_hello = &sZ1ke
+
+var ContentTypeParametersInput = &s2lUQ
+var ContentTypeParametersInput_value = &sRfnH
+
+var ContentTypeParametersOutput = &sQcCF
+
+var DatetimeOffsetsOutput = &sxiHP
+var DatetimeOffsetsOutput_datetime = &siWcL
+
+var EmptyInputAndEmptyOutputInput = &s6rJu
+
+var EmptyInputAndEmptyOutputOutput = &sd3WG
+
+var HostLabelHeaderInput = &sOE1S
+var HostLabelHeaderInput_accountId = &s5Fuw
+
+var EndpointWithHostLabelOperationRequest = &stRc3
+var EndpointWithHostLabelOperationRequest_label = &sIXfA
+
+var FlattenedXmlMapRequest = &sio0N
+var FlattenedXmlMapRequest_myMap = &sMnl2
+
+var FlattenedXmlMapResponse = &sNu4T
+var FlattenedXmlMapResponse_myMap = &sPnPY
+
+var FlattenedXmlMapWithXmlNameRequest = &sttKX
+var FlattenedXmlMapWithXmlNameRequest_myMap = &sgLOY
+
+var FlattenedXmlMapWithXmlNameResponse = &sIXME
+var FlattenedXmlMapWithXmlNameResponse_myMap = &s6alB
+
+var FlattenedXmlMapWithXmlNamespaceOutput = &sy3rJ
+var FlattenedXmlMapWithXmlNamespaceOutput_myMap = &sGPU7
+
+var FractionalSecondsOutput = &sRJ2h
+var FractionalSecondsOutput_datetime = &sGYK9
+
+var GreetingWithErrorsOutput = &sl7Z1
+var GreetingWithErrorsOutput_greeting = &sLFdX
+
+var HttpEmptyPrefixHeadersInput = &sb152
+var HttpEmptyPrefixHeadersInput_prefixHeaders = &sJsaw
+var HttpEmptyPrefixHeadersInput_specificHeader = &svmg5
+
+var HttpEmptyPrefixHeadersOutput = &sp9nZ
+var HttpEmptyPrefixHeadersOutput_prefixHeaders = &se50Y
+var HttpEmptyPrefixHeadersOutput_specificHeader = &sZ2lN
+
+var EnumPayloadInput = &spZdl
+var EnumPayloadInput_payload = &sLtwV
+
+var HttpPayloadTraitsInputOutput = &sejxc
+var HttpPayloadTraitsInputOutput_foo = &sQJSv
+var HttpPayloadTraitsInputOutput_blob = &s44EC
+
+var HttpPayloadTraitsWithMediaTypeInputOutput = &sFhUr
+var HttpPayloadTraitsWithMediaTypeInputOutput_foo = &s08HF
+var HttpPayloadTraitsWithMediaTypeInputOutput_blob = &sKoTY
+
+var HttpPayloadWithMemberXmlNameInputOutput = &sEzk9
+var HttpPayloadWithMemberXmlNameInputOutput_nested = &sNbT0
+
+var HttpPayloadWithStructureInputOutput = &snZVv
+var HttpPayloadWithStructureInputOutput_nested = &s0DN7
+
+var HttpPayloadWithUnionInputOutput = &spcfK
+var HttpPayloadWithUnionInputOutput_nested = &svFqb
+
+var HttpPayloadWithXmlNameInputOutput = &sJc5S
+var HttpPayloadWithXmlNameInputOutput_nested = &swlTq
+
+var HttpPayloadWithXmlNamespaceAndPrefixInputOutput = &shJUM
+var HttpPayloadWithXmlNamespaceAndPrefixInputOutput_nested = &soKxS
+
+var HttpPayloadWithXmlNamespaceInputOutput = &sOqxZ
+var HttpPayloadWithXmlNamespaceInputOutput_nested = &s6KCY
+
+var HttpPrefixHeadersInputOutput = &sJcEg
+var HttpPrefixHeadersInputOutput_foo = &sTrqD
+var HttpPrefixHeadersInputOutput_fooMap = &sp8Dh
+
+var HttpRequestWithFloatLabelsInput = &sCrAT
+var HttpRequestWithFloatLabelsInput_float = &skrxV
+var HttpRequestWithFloatLabelsInput_double = &s7foB
+
+var HttpRequestWithGreedyLabelInPathInput = &sfh8y
+var HttpRequestWithGreedyLabelInPathInput_foo = &sEkoH
+var HttpRequestWithGreedyLabelInPathInput_baz = &sJHeK
+
+var HttpRequestWithLabelsAndTimestampFormatInput = &sfvJG
+var HttpRequestWithLabelsAndTimestampFormatInput_memberEpochSeconds = &sHZL2
+var HttpRequestWithLabelsAndTimestampFormatInput_memberHttpDate = &sN4wm
+var HttpRequestWithLabelsAndTimestampFormatInput_memberDateTime = &sctog
+var HttpRequestWithLabelsAndTimestampFormatInput_defaultFormat = &sVicj
+var HttpRequestWithLabelsAndTimestampFormatInput_targetEpochSeconds = &sjY2W
+var HttpRequestWithLabelsAndTimestampFormatInput_targetHttpDate = &sWICn
+var HttpRequestWithLabelsAndTimestampFormatInput_targetDateTime = &sicpo
+
+var HttpRequestWithLabelsInput = &s2Bw9
+var HttpRequestWithLabelsInput_string = &sOGsx
+var HttpRequestWithLabelsInput_short = &sxayM
+var HttpRequestWithLabelsInput_integer = &svmL1
+var HttpRequestWithLabelsInput_long = &s5KkQ
+var HttpRequestWithLabelsInput_float = &sMLR3
+var HttpRequestWithLabelsInput_double = &swBI5
+var HttpRequestWithLabelsInput_boolean = &sfsZd
+var HttpRequestWithLabelsInput_timestamp = &sTs0K
+
+var HttpResponseCodeOutput = &sTUzp
+var HttpResponseCodeOutput_Status = &sO9gd
+
+var StringPayloadInput = &sg2bi
+var StringPayloadInput_payload = &sufqs
+
+var IgnoreQueryParamsInResponseOutput = &sG70x
+var IgnoreQueryParamsInResponseOutput_baz = &sIPuw
+
+var InputAndOutputWithHeadersIO = &sm1AS
+var InputAndOutputWithHeadersIO_headerString = &skvC5
+var InputAndOutputWithHeadersIO_headerByte = &sJ2fv
+var InputAndOutputWithHeadersIO_headerShort = &sKyIx
+var InputAndOutputWithHeadersIO_headerInteger = &s7oDc
+var InputAndOutputWithHeadersIO_headerLong = &snaUy
+var InputAndOutputWithHeadersIO_headerFloat = &s8Cvk
+var InputAndOutputWithHeadersIO_headerDouble = &sX7cJ
+var InputAndOutputWithHeadersIO_headerTrueBool = &sl4s9
+var InputAndOutputWithHeadersIO_headerFalseBool = &sszh9
+var InputAndOutputWithHeadersIO_headerStringList = &sG5Ua
+var InputAndOutputWithHeadersIO_headerStringSet = &sxmxV
+var InputAndOutputWithHeadersIO_headerIntegerList = &seXhY
+var InputAndOutputWithHeadersIO_headerBooleanList = &seDWg
+var InputAndOutputWithHeadersIO_headerTimestampList = &sbMbg
+var InputAndOutputWithHeadersIO_headerEnum = &sS6ga
+var InputAndOutputWithHeadersIO_headerEnumList = &sHgBF
+
+var NestedXmlMapsRequest = &se6Jv
+var NestedXmlMapsRequest_nestedMap = &sNppH
+var NestedXmlMapsRequest_flatNestedMap = &smrOb
+
+var NestedXmlMapsResponse = &sqO8Y
+var NestedXmlMapsResponse_nestedMap = &sjraz
+var NestedXmlMapsResponse_flatNestedMap = &sdBvp
+
+var NestedXmlMapWithXmlNameRequest = &sIwJb
+var NestedXmlMapWithXmlNameRequest_nestedXmlMapWithXmlNameMap = &srvtp
+
+var NestedXmlMapWithXmlNameResponse = &sSyxq
+var NestedXmlMapWithXmlNameResponse_nestedXmlMapWithXmlNameMap = &shOOC
+
+var NoInputAndOutputOutput = &sKvkQ
+
+var NullAndEmptyHeadersIO = &sxMfX
+var NullAndEmptyHeadersIO_a = &sAn5B
+var NullAndEmptyHeadersIO_b = &s43s8
+var NullAndEmptyHeadersIO_c = &sDdxn
+
+var OmitsNullSerializesEmptyStringInput = &sZnhd
+var OmitsNullSerializesEmptyStringInput_nullValue = &sIn51
+var OmitsNullSerializesEmptyStringInput_emptyString = &stlIH
+
+var PutWithContentEncodingInput = &sCiw6
+var PutWithContentEncodingInput_encoding = &srNSf
+var PutWithContentEncodingInput_data = &sSdxk
+
+var QueryIdempotencyTokenAutoFillInput = &swKYl
+var QueryIdempotencyTokenAutoFillInput_token = &sToXo
+
+var QueryParamsAsStringListMapInput = &svh2G
+var QueryParamsAsStringListMapInput_qux = &sGGx5
+var QueryParamsAsStringListMapInput_foo = &saigO
+
+var QueryPrecedenceInput = &sVKoF
+var QueryPrecedenceInput_foo = &s404l
+var QueryPrecedenceInput_baz = &sp2ky
+
+var RecursiveShapesRequest = &s7ZAs
+var RecursiveShapesRequest_nested = &srkiH
+
+var RecursiveShapesResponse = &ssRzW
+var RecursiveShapesResponse_nested = &sVdmI
+
+var SimpleScalarPropertiesRequest = &sPALi
+var SimpleScalarPropertiesRequest_foo = &s361A
+var SimpleScalarPropertiesRequest_stringValue = &sVhb9
+var SimpleScalarPropertiesRequest_trueBooleanValue = &s0WT9
+var SimpleScalarPropertiesRequest_falseBooleanValue = &siSMw
+var SimpleScalarPropertiesRequest_byteValue = &sLe37
+var SimpleScalarPropertiesRequest_shortValue = &s14P2
+var SimpleScalarPropertiesRequest_integerValue = &skQ8H
+var SimpleScalarPropertiesRequest_longValue = &s5M2V
+var SimpleScalarPropertiesRequest_floatValue = &sbd3y
+var SimpleScalarPropertiesRequest_doubleValue = &sw2wT
+
+var SimpleScalarPropertiesResponse = &s55oX
+var SimpleScalarPropertiesResponse_foo = &s7D67
+var SimpleScalarPropertiesResponse_stringValue = &sJ7Ng
+var SimpleScalarPropertiesResponse_trueBooleanValue = &sINkS
+var SimpleScalarPropertiesResponse_falseBooleanValue = &sSjZD
+var SimpleScalarPropertiesResponse_byteValue = &s9OYS
+var SimpleScalarPropertiesResponse_shortValue = &sUo9P
+var SimpleScalarPropertiesResponse_integerValue = &siY5S
+var SimpleScalarPropertiesResponse_longValue = &skB6F
+var SimpleScalarPropertiesResponse_floatValue = &siryu
+var SimpleScalarPropertiesResponse_doubleValue = &soj73
+
+var TimestampFormatHeadersIO = &s6wyH
+var TimestampFormatHeadersIO_memberEpochSeconds = &s2AL4
+var TimestampFormatHeadersIO_memberHttpDate = &sIPMf
+var TimestampFormatHeadersIO_memberDateTime = &srUzc
+var TimestampFormatHeadersIO_defaultFormat = &sO4te
+var TimestampFormatHeadersIO_targetEpochSeconds = &sec36
+var TimestampFormatHeadersIO_targetHttpDate = &sNfql
+var TimestampFormatHeadersIO_targetDateTime = &sb8MI
+
+var XmlAttributesInMiddleRequest = &suYvV
+var XmlAttributesInMiddleRequest_payload = &suYT5
+
+var XmlAttributesInMiddleResponse = &smnCV
+var XmlAttributesInMiddleResponse_payload = &sEDnC
+
+var XmlAttributesRequest = &sOBRW
+var XmlAttributesRequest_foo = &sYZcH
+var XmlAttributesRequest_attr = &sAhx6
+
+var XmlAttributesOnPayloadRequest = &sM38l
+var XmlAttributesOnPayloadRequest_payload = &shC01
+
+var XmlAttributesOnPayloadResponse = &sLEg7
+var XmlAttributesOnPayloadResponse_payload = &sZPjO
+
+var XmlAttributesResponse = &shUdS
+var XmlAttributesResponse_foo = &s37ZJ
+var XmlAttributesResponse_attr = &skE9d
+
+var XmlBlobsRequest = &sH8zD
+var XmlBlobsRequest_data = &sCKL0
+
+var XmlBlobsResponse = &seUaN
+var XmlBlobsResponse_data = &snyto
+
+var XmlEmptyBlobsRequest = &sE3wv
+var XmlEmptyBlobsRequest_data = &stBoK
+
+var XmlEmptyBlobsResponse = &scHF8
+var XmlEmptyBlobsResponse_data = &sgRis
+
+var XmlEmptyListsRequest = &spcTL
+var XmlEmptyListsRequest_stringList = &s9w49
+var XmlEmptyListsRequest_stringSet = &swhqw
+var XmlEmptyListsRequest_integerList = &slz4j
+var XmlEmptyListsRequest_booleanList = &sGnXB
+var XmlEmptyListsRequest_timestampList = &sDDfD
+var XmlEmptyListsRequest_enumList = &sgb5p
+var XmlEmptyListsRequest_intEnumList = &sprE2
+var XmlEmptyListsRequest_nestedStringList = &smaH1
+var XmlEmptyListsRequest_renamedListMembers = &sORjU
+var XmlEmptyListsRequest_flattenedList = &svrKO
+var XmlEmptyListsRequest_flattenedList2 = &sioYw
+var XmlEmptyListsRequest_flattenedListWithMemberNamespace = &snULi
+var XmlEmptyListsRequest_flattenedListWithNamespace = &sh3q2
+var XmlEmptyListsRequest_structureList = &sFACl
+var XmlEmptyListsRequest_flattenedStructureList = &s1uNk
+
+var XmlEmptyListsResponse = &se5gY
+var XmlEmptyListsResponse_stringList = &s2pDo
+var XmlEmptyListsResponse_stringSet = &sW4pQ
+var XmlEmptyListsResponse_integerList = &sViXu
+var XmlEmptyListsResponse_booleanList = &szxgG
+var XmlEmptyListsResponse_timestampList = &sj4gC
+var XmlEmptyListsResponse_enumList = &sDrwO
+var XmlEmptyListsResponse_intEnumList = &sVsDS
+var XmlEmptyListsResponse_nestedStringList = &sXeCW
+var XmlEmptyListsResponse_renamedListMembers = &slJCQ
+var XmlEmptyListsResponse_flattenedList = &svcXL
+var XmlEmptyListsResponse_flattenedList2 = &swFT2
+var XmlEmptyListsResponse_flattenedListWithMemberNamespace = &sRz5X
+var XmlEmptyListsResponse_flattenedListWithNamespace = &slyqe
+var XmlEmptyListsResponse_structureList = &sHNJb
+var XmlEmptyListsResponse_flattenedStructureList = &sRKkt
+
+var XmlEmptyMapsRequest = &sg3vA
+var XmlEmptyMapsRequest_myMap = &sFRIa
+
+var XmlEmptyMapsResponse = &sZ9Tl
+var XmlEmptyMapsResponse_myMap = &svIT8
+
+var XmlEmptyStringsRequest = &sEmbB
+var XmlEmptyStringsRequest_emptyString = &s50Up
+
+var XmlEmptyStringsResponse = &suJgG
+var XmlEmptyStringsResponse_emptyString = &snAcH
+
+var XmlEnumsRequest = &sAN92
+var XmlEnumsRequest_fooEnum1 = &sZ2jq
+var XmlEnumsRequest_fooEnum2 = &sfmxs
+var XmlEnumsRequest_fooEnum3 = &sDY0u
+var XmlEnumsRequest_fooEnumList = &stvic
+var XmlEnumsRequest_fooEnumSet = &s4kL1
+var XmlEnumsRequest_fooEnumMap = &sGmWt
+
+var XmlEnumsResponse = &sjDB1
+var XmlEnumsResponse_fooEnum1 = &s0q3m
+var XmlEnumsResponse_fooEnum2 = &sexhz
+var XmlEnumsResponse_fooEnum3 = &s8Nv0
+var XmlEnumsResponse_fooEnumList = &shwt4
+var XmlEnumsResponse_fooEnumSet = &sL73g
+var XmlEnumsResponse_fooEnumMap = &sldSO
+
+var XmlIntEnumsRequest = &sQdXz
+var XmlIntEnumsRequest_intEnum1 = &s4KiJ
+var XmlIntEnumsRequest_intEnum2 = &sGrzo
+var XmlIntEnumsRequest_intEnum3 = &sncfH
+var XmlIntEnumsRequest_intEnumList = &stL4v
+var XmlIntEnumsRequest_intEnumSet = &sZQWj
+var XmlIntEnumsRequest_intEnumMap = &s0JI2
+
+var XmlIntEnumsResponse = &sbA56
+var XmlIntEnumsResponse_intEnum1 = &sUNdV
+var XmlIntEnumsResponse_intEnum2 = &sGufh
+var XmlIntEnumsResponse_intEnum3 = &sZWSY
+var XmlIntEnumsResponse_intEnumList = &stFOz
+var XmlIntEnumsResponse_intEnumSet = &srv81
+var XmlIntEnumsResponse_intEnumMap = &szQqH
+
+var XmlListsRequest = &sXVx7
+var XmlListsRequest_stringList = &sF2EL
+var XmlListsRequest_stringSet = &s6R1G
+var XmlListsRequest_integerList = &saPbT
+var XmlListsRequest_booleanList = &swuvc
+var XmlListsRequest_timestampList = &s5iiV
+var XmlListsRequest_enumList = &sSUtQ
+var XmlListsRequest_intEnumList = &s6rsH
+var XmlListsRequest_nestedStringList = &sLylN
+var XmlListsRequest_renamedListMembers = &s8l5O
+var XmlListsRequest_flattenedList = &sP1Wg
+var XmlListsRequest_flattenedList2 = &s4Olo
+var XmlListsRequest_flattenedListWithMemberNamespace = &sVFZu
+var XmlListsRequest_flattenedListWithNamespace = &sn0gm
+var XmlListsRequest_structureList = &svsRW
+var XmlListsRequest_flattenedStructureList = &sh4FP
+
+var XmlListsResponse = &stnP0
+var XmlListsResponse_stringList = &sO7in
+var XmlListsResponse_stringSet = &scT4G
+var XmlListsResponse_integerList = &sUW3w
+var XmlListsResponse_booleanList = &sXPPm
+var XmlListsResponse_timestampList = &s7185
+var XmlListsResponse_enumList = &sLruM
+var XmlListsResponse_intEnumList = &sK0Ty
+var XmlListsResponse_nestedStringList = &spyZs
+var XmlListsResponse_renamedListMembers = &s6OwV
+var XmlListsResponse_flattenedList = &sLSRU
+var XmlListsResponse_flattenedList2 = &szE7p
+var XmlListsResponse_flattenedListWithMemberNamespace = &sD9fZ
+var XmlListsResponse_flattenedListWithNamespace = &slHwt
+var XmlListsResponse_structureList = &sVqjc
+var XmlListsResponse_flattenedStructureList = &sRHty
+
+var XmlMapsRequest = &sLwi3
+var XmlMapsRequest_myMap = &s3FLE
+
+var XmlMapsResponse = &sFWGA
+var XmlMapsResponse_myMap = &slaQV
+
+var XmlMapsXmlNameRequest = &sLPUX
+var XmlMapsXmlNameRequest_myMap = &sjDiT
+
+var XmlMapsXmlNameResponse = &sln9f
+var XmlMapsXmlNameResponse_myMap = &sJNlr
+
+var XmlMapWithXmlNamespaceRequest = &sS4xM
+var XmlMapWithXmlNamespaceRequest_myMap = &sBoWn
+
+var XmlMapWithXmlNamespaceResponse = &sapOb
+var XmlMapWithXmlNamespaceResponse_myMap = &stsGj
+
+var XmlNamespacesRequest = &sF1Tt
+var XmlNamespacesRequest_nested = &sCbU1
+
+var XmlNamespacesResponse = &s5c9d
+var XmlNamespacesResponse_nested = &sVIgy
+
+var XmlTimestampsRequest = &sc5cW
+var XmlTimestampsRequest_normal = &sdvqJ
+var XmlTimestampsRequest_dateTime = &sys4Z
+var XmlTimestampsRequest_dateTimeOnTarget = &sTQGr
+var XmlTimestampsRequest_epochSeconds = &scKCf
+var XmlTimestampsRequest_epochSecondsOnTarget = &sfiSY
+var XmlTimestampsRequest_httpDate = &s5uya
+var XmlTimestampsRequest_httpDateOnTarget = &so5rC
+
+var XmlTimestampsResponse = &shm6N
+var XmlTimestampsResponse_normal = &soXDg
+var XmlTimestampsResponse_dateTime = &sfT5A
+var XmlTimestampsResponse_dateTimeOnTarget = &sFemb
+var XmlTimestampsResponse_epochSeconds = &s78Sq
+var XmlTimestampsResponse_epochSecondsOnTarget = &svunQ
+var XmlTimestampsResponse_httpDate = &sCPAS
+var XmlTimestampsResponse_httpDateOnTarget = &s2fsC
+
+var XmlUnionsRequest = &sb0kZ
+var XmlUnionsRequest_unionValue = &swyCy
+
+var XmlUnionsResponse = &snSQI
+var XmlUnionsResponse_unionValue = &sEF6B
+
+var RestXml = &smithy.ServiceSchema{Schema: &sg3Ux, Version: "2019-12-16"}

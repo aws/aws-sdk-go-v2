@@ -23,6 +23,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
 )
 
 const serdeSSPrefix = "request_snapshot"
@@ -219,8 +220,26 @@ func TestCheckRequestSnapshot_CreateCluster(t *testing.T) {
 				"__Member__",
 				"__Member__",
 			},
+			MultiRegionEnabled: ptr.Bool(true),
 		},
-		Policy:                         ptr.String("__Policy__"),
+		Policy:               ptr.String("__Policy__"),
+		RecoveryPeriodInDays: ptr.Int32(1),
+		Source: &types.ClusterSourceMemberPointInTime{
+			Value: types.PointInTimeSource{
+				SourceClusterIdentifier: ptr.String("__SourceClusterIdentifier__"),
+				Target: &types.PointInTimeTargetMemberTimestamp{
+					Value: time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC),
+				},
+			},
+		},
+		MetricGroups: []types.MetricGroupRequest{
+			{
+				MetricGroup: types.MetricGroup("STATEMENT_STATISTICS"),
+			},
+			{
+				MetricGroup: types.MetricGroup("STATEMENT_STATISTICS"),
+			},
+		},
 		BypassPolicyLockoutSafetyCheck: true,
 	}
 	body := &bytes.Buffer{}
@@ -373,7 +392,8 @@ func TestCheckRequestSnapshot_DeleteStream(t *testing.T) {
 
 func TestCheckRequestSnapshot_GetCluster(t *testing.T) {
 	input := &GetClusterInput{
-		Identifier: ptr.String("__Identifier__"),
+		Identifier:     ptr.String("__Identifier__"),
+		IncludeDeleted: ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -482,8 +502,9 @@ func TestCheckRequestSnapshot_GetVpcEndpointServiceName(t *testing.T) {
 
 func TestCheckRequestSnapshot_ListClusters(t *testing.T) {
 	input := &ListClustersInput{
-		MaxResults: ptr.Int32(1),
-		NextToken:  ptr.String("__NextToken__"),
+		MaxResults:     ptr.Int32(1),
+		NextToken:      ptr.String("__NextToken__"),
+		IncludeDeleted: ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -668,6 +689,16 @@ func TestCheckRequestSnapshot_UpdateCluster(t *testing.T) {
 				"__Member__",
 				"__Member__",
 			},
+			MultiRegionEnabled: ptr.Bool(true),
+		},
+		RecoveryPeriodInDays: ptr.Int32(1),
+		MetricGroups: []types.MetricGroupRequest{
+			{
+				MetricGroup: types.MetricGroup("STATEMENT_STATISTICS"),
+			},
+			{
+				MetricGroup: types.MetricGroup("STATEMENT_STATISTICS"),
+			},
 		},
 	}
 	body := &bytes.Buffer{}
@@ -706,8 +737,26 @@ func TestUpdateRequestSnapshot_CreateCluster(t *testing.T) {
 				"__Member__",
 				"__Member__",
 			},
+			MultiRegionEnabled: ptr.Bool(true),
 		},
-		Policy:                         ptr.String("__Policy__"),
+		Policy:               ptr.String("__Policy__"),
+		RecoveryPeriodInDays: ptr.Int32(1),
+		Source: &types.ClusterSourceMemberPointInTime{
+			Value: types.PointInTimeSource{
+				SourceClusterIdentifier: ptr.String("__SourceClusterIdentifier__"),
+				Target: &types.PointInTimeTargetMemberTimestamp{
+					Value: time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC),
+				},
+			},
+		},
+		MetricGroups: []types.MetricGroupRequest{
+			{
+				MetricGroup: types.MetricGroup("STATEMENT_STATISTICS"),
+			},
+			{
+				MetricGroup: types.MetricGroup("STATEMENT_STATISTICS"),
+			},
+		},
 		BypassPolicyLockoutSafetyCheck: true,
 	}
 	body := &bytes.Buffer{}
@@ -860,7 +909,8 @@ func TestUpdateRequestSnapshot_DeleteStream(t *testing.T) {
 
 func TestUpdateRequestSnapshot_GetCluster(t *testing.T) {
 	input := &GetClusterInput{
-		Identifier: ptr.String("__Identifier__"),
+		Identifier:     ptr.String("__Identifier__"),
+		IncludeDeleted: ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -969,8 +1019,9 @@ func TestUpdateRequestSnapshot_GetVpcEndpointServiceName(t *testing.T) {
 
 func TestUpdateRequestSnapshot_ListClusters(t *testing.T) {
 	input := &ListClustersInput{
-		MaxResults: ptr.Int32(1),
-		NextToken:  ptr.String("__NextToken__"),
+		MaxResults:     ptr.Int32(1),
+		NextToken:      ptr.String("__NextToken__"),
+		IncludeDeleted: ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1154,6 +1205,16 @@ func TestUpdateRequestSnapshot_UpdateCluster(t *testing.T) {
 			Clusters: []string{
 				"__Member__",
 				"__Member__",
+			},
+			MultiRegionEnabled: ptr.Bool(true),
+		},
+		RecoveryPeriodInDays: ptr.Int32(1),
+		MetricGroups: []types.MetricGroupRequest{
+			{
+				MetricGroup: types.MetricGroup("STATEMENT_STATISTICS"),
+			},
+			{
+				MetricGroup: types.MetricGroup("STATEMENT_STATISTICS"),
 			},
 		},
 	}

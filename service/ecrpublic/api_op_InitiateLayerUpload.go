@@ -5,6 +5,7 @@ package ecrpublic
 import (
 	"context"
 	"github.com/aws/aws-sdk-go-v2/service/ecrpublic/schemas"
+	"github.com/aws/aws-sdk-go-v2/service/ecrpublic/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
@@ -45,6 +46,14 @@ type InitiateLayerUploadInput struct {
 	// registry, the default public registry is assumed.
 	RegistryId *string
 
+	// The type of the repository. If you don't specify a type, Amazon ECR uses FREE .
+	// Valid values:
+	//
+	//   - FREE : A free repository.
+	//
+	//   - PREMIUM : A premium repository that holds paid content.
+	RepositoryType types.RepositoryType
+
 	noSmithyDocumentSerde
 }
 
@@ -61,6 +70,9 @@ func (v *InitiateLayerUploadInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.RepositoryName != nil {
 		s.WriteString(schemas.InitiateLayerUploadRequest_repositoryName, *v.RepositoryName)
 	}
+	if v.RepositoryType != "" {
+		s.WriteString(schemas.InitiateLayerUploadRequest_repositoryType, string(v.RepositoryType))
+	}
 }
 
 type InitiateLayerUploadOutput struct {
@@ -68,8 +80,8 @@ type InitiateLayerUploadOutput struct {
 	// The size, in bytes, that Amazon ECR expects future layer part uploads to be.
 	PartSize *int64
 
-	// The upload ID for the layer upload. This parameter is passed to further UploadLayerPart and CompleteLayerUpload
-	// operations.
+	// The upload ID for the layer upload. This parameter is passed to further
+	// UploadLayerPart and CompleteLayerUpload operations.
 	UploadId *string
 
 	// Metadata pertaining to the operation's result.

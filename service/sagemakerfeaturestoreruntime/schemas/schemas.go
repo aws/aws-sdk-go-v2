@@ -4,628 +4,580 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var BatchGetRecord = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "BatchGetRecord",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/BatchGetRecord",
-	Code: 200})
-
-var BatchWriteRecord = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "BatchWriteRecord",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/BatchWriteRecord",
-	Code: 200})
-
-var DeleteRecord = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "DeleteRecord",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/FeatureGroup/{FeatureGroupName}",
-	Code: 200})
-
-var GetRecord = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "GetRecord",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/FeatureGroup/{FeatureGroupName}",
-	Code: 200})
-
-var ListRecords = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "ListRecords",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/FeatureGroup/{FeatureGroupName}/ListRecords",
-	Code: 200})
-
-var PutRecord = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "PutRecord",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/FeatureGroup/{FeatureGroupName}",
-	Code: 200})
-
-var UpdateRecord = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "UpdateRecord",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/FeatureGroup/{FeatureGroupName}/Record",
-	Code: 200})
-
-var _AmazonSageMakerFeatureStoreRuntime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "AmazonSageMakerFeatureStoreRuntime",
-}, smithy.ShapeTypeService, 0)
-
-var AmazonSageMakerFeatureStoreRuntime = smithy.NewServiceSchema(_AmazonSageMakerFeatureStoreRuntime, "2020-07-01")
-
-var AccessForbidden = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "AccessForbidden",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessForbidden_Message *smithy.Schema
-
-var BatchGetRecordError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "BatchGetRecordError",
-}, smithy.ShapeTypeStructure, 4)
-var BatchGetRecordError_FeatureGroupName *smithy.Schema
-
-var BatchGetRecordError_RecordIdentifierValueAsString *smithy.Schema
-
-var BatchGetRecordError_ErrorCode *smithy.Schema
-
-var BatchGetRecordError_ErrorMessage *smithy.Schema
-
-var _BatchGetRecordErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "BatchGetRecordErrors",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetRecordErrors_member *smithy.Schema
-
-var BatchGetRecordIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "BatchGetRecordIdentifier",
-}, smithy.ShapeTypeStructure, 3)
-var BatchGetRecordIdentifier_FeatureGroupName *smithy.Schema
-
-var BatchGetRecordIdentifier_RecordIdentifiersValueAsString *smithy.Schema
-
-var BatchGetRecordIdentifier_FeatureNames *smithy.Schema
-
-var _BatchGetRecordIdentifiers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "BatchGetRecordIdentifiers",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetRecordIdentifiers_member *smithy.Schema
-
-var BatchGetRecordResultDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "BatchGetRecordResultDetail",
-}, smithy.ShapeTypeStructure, 4)
-var BatchGetRecordResultDetail_FeatureGroupName *smithy.Schema
-
-var BatchGetRecordResultDetail_RecordIdentifierValueAsString *smithy.Schema
-
-var BatchGetRecordResultDetail_Record *smithy.Schema
-
-var BatchGetRecordResultDetail_ExpiresAt *smithy.Schema
-
-var _BatchGetRecordResultDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "BatchGetRecordResultDetails",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetRecordResultDetails_member *smithy.Schema
-
-var _BatchWriteRecordEntries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "BatchWriteRecordEntries",
-}, smithy.ShapeTypeList, 1)
-var _BatchWriteRecordEntries_member *smithy.Schema
-
-var BatchWriteRecordEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "BatchWriteRecordEntry",
-}, smithy.ShapeTypeStructure, 4)
-var BatchWriteRecordEntry_FeatureGroupName *smithy.Schema
-
-var BatchWriteRecordEntry_Record *smithy.Schema
-
-var BatchWriteRecordEntry_TargetStores *smithy.Schema
-
-var BatchWriteRecordEntry_TtlDuration *smithy.Schema
-
-var BatchWriteRecordError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "BatchWriteRecordError",
-}, smithy.ShapeTypeStructure, 3)
-var BatchWriteRecordError_Entry *smithy.Schema
-
-var BatchWriteRecordError_ErrorCode *smithy.Schema
-
-var BatchWriteRecordError_ErrorMessage *smithy.Schema
-
-var _BatchWriteRecordErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "BatchWriteRecordErrors",
-}, smithy.ShapeTypeList, 1)
-var _BatchWriteRecordErrors_member *smithy.Schema
-
-var _Boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "Boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConflictException_Message *smithy.Schema
-
-var DeletionMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "DeletionMode",
-}, smithy.ShapeTypeEnum, 2)
-var DeletionMode_SOFT_DELETE *smithy.Schema
-
-var DeletionMode_HARD_DELETE *smithy.Schema
-
-var ExpirationTimeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "ExpirationTimeResponse",
-}, smithy.ShapeTypeEnum, 2)
-var ExpirationTimeResponse_ENABLED *smithy.Schema
-
-var ExpirationTimeResponse_DISABLED *smithy.Schema
-
-var _ExpiresAt = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "ExpiresAt",
-}, smithy.ShapeTypeString, 0)
-
-var _FeatureGroupNameOrArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "FeatureGroupNameOrArn",
-}, smithy.ShapeTypeString, 0)
-
-var _FeatureName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "FeatureName",
-}, smithy.ShapeTypeString, 0)
-
-var _FeatureNames = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "FeatureNames",
-}, smithy.ShapeTypeList, 1)
-var _FeatureNames_member *smithy.Schema
-
-var FeatureValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "FeatureValue",
-}, smithy.ShapeTypeStructure, 3)
-var FeatureValue_FeatureName *smithy.Schema
-
-var FeatureValue_ValueAsString *smithy.Schema
-
-var FeatureValue_ValueAsStringList *smithy.Schema
-
-var InternalFailure = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "InternalFailure",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalFailure_Message *smithy.Schema
-
-var _ListRecordsMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "ListRecordsMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListRecordsNextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "ListRecordsNextToken",
-}, smithy.ShapeTypeString, 0)
-
-var _Message = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "Message",
-}, smithy.ShapeTypeString, 0)
-
-var _Record = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "Record",
-}, smithy.ShapeTypeList, 1)
-var _Record_member *smithy.Schema
-
-var _RecordIdentifierList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "RecordIdentifierList",
-}, smithy.ShapeTypeList, 1)
-var _RecordIdentifierList_member *smithy.Schema
-
-var _RecordIdentifiers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "RecordIdentifiers",
-}, smithy.ShapeTypeList, 1)
-var _RecordIdentifiers_member *smithy.Schema
-
-var ResourceNotFound = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "ResourceNotFound",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFound_Message *smithy.Schema
-
-var ServiceUnavailable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "ServiceUnavailable",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 503})
-var ServiceUnavailable_Message *smithy.Schema
-
-var TargetStore = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "TargetStore",
-}, smithy.ShapeTypeEnum, 2)
-var TargetStore_ONLINE_STORE *smithy.Schema
-
-var TargetStore_OFFLINE_STORE *smithy.Schema
-
-var _TargetStores = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "TargetStores",
-}, smithy.ShapeTypeList, 1)
-var _TargetStores_member *smithy.Schema
-
-var TtlDuration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "TtlDuration",
-}, smithy.ShapeTypeStructure, 2)
-var TtlDuration_Unit *smithy.Schema
-
-var TtlDuration_Value *smithy.Schema
-
-var TtlDurationUnit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "TtlDurationUnit",
-}, smithy.ShapeTypeEnum, 5)
-var TtlDurationUnit_SECONDS *smithy.Schema
-
-var TtlDurationUnit_MINUTES *smithy.Schema
-
-var TtlDurationUnit_HOURS *smithy.Schema
-
-var TtlDurationUnit_DAYS *smithy.Schema
-
-var TtlDurationUnit_WEEKS *smithy.Schema
-
-var _TtlDurationValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "TtlDurationValue",
-}, smithy.ShapeTypeInteger, 0)
-
-var _UnprocessedBatchWriteRecordEntries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "UnprocessedBatchWriteRecordEntries",
-}, smithy.ShapeTypeList, 1)
-var _UnprocessedBatchWriteRecordEntries_member *smithy.Schema
-
-var _UnprocessedIdentifiers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "UnprocessedIdentifiers",
-}, smithy.ShapeTypeList, 1)
-var _UnprocessedIdentifiers_member *smithy.Schema
-
-var ValidationError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "ValidationError",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ValidationError_Message *smithy.Schema
-
-var _ValueAsString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "ValueAsString",
-}, smithy.ShapeTypeString, 0)
-
-var _ValueAsStringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "ValueAsStringList",
-}, smithy.ShapeTypeList, 1)
-var _ValueAsStringList_member *smithy.Schema
-
-var BatchGetRecordRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "BatchGetRecordRequest",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetRecordRequest_Identifiers *smithy.Schema
-
-var BatchGetRecordRequest_ExpirationTimeResponse *smithy.Schema
-
-var BatchGetRecordResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "BatchGetRecordResponse",
-}, smithy.ShapeTypeStructure, 3)
-var BatchGetRecordResponse_Records *smithy.Schema
-
-var BatchGetRecordResponse_Errors *smithy.Schema
-
-var BatchGetRecordResponse_UnprocessedIdentifiers *smithy.Schema
-
-var BatchWriteRecordRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "BatchWriteRecordRequest",
-}, smithy.ShapeTypeStructure, 2)
-var BatchWriteRecordRequest_Entries *smithy.Schema
-
-var BatchWriteRecordRequest_TtlDuration *smithy.Schema
-
-var BatchWriteRecordResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "BatchWriteRecordResponse",
-}, smithy.ShapeTypeStructure, 2)
-var BatchWriteRecordResponse_Errors *smithy.Schema
-
-var BatchWriteRecordResponse_UnprocessedEntries *smithy.Schema
-
-var DeleteRecordRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "DeleteRecordRequest",
-}, smithy.ShapeTypeStructure, 5)
-var DeleteRecordRequest_FeatureGroupName *smithy.Schema
-
-var DeleteRecordRequest_RecordIdentifierValueAsString *smithy.Schema
-
-var DeleteRecordRequest_EventTime *smithy.Schema
-
-var DeleteRecordRequest_TargetStores *smithy.Schema
-
-var DeleteRecordRequest_DeletionMode *smithy.Schema
-
-var GetRecordRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "GetRecordRequest",
-}, smithy.ShapeTypeStructure, 4)
-var GetRecordRequest_FeatureGroupName *smithy.Schema
-
-var GetRecordRequest_RecordIdentifierValueAsString *smithy.Schema
-
-var GetRecordRequest_FeatureNames *smithy.Schema
-
-var GetRecordRequest_ExpirationTimeResponse *smithy.Schema
-
-var GetRecordResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "GetRecordResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetRecordResponse_Record *smithy.Schema
-
-var GetRecordResponse_ExpiresAt *smithy.Schema
-
-var ListRecordsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "ListRecordsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListRecordsRequest_FeatureGroupName *smithy.Schema
-
-var ListRecordsRequest_MaxResults *smithy.Schema
-
-var ListRecordsRequest_NextToken *smithy.Schema
-
-var ListRecordsRequest_IncludeSoftDeletedRecords *smithy.Schema
-
-var ListRecordsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "ListRecordsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListRecordsResponse_RecordIdentifiers *smithy.Schema
-
-var ListRecordsResponse_NextToken *smithy.Schema
-
-var PutRecordRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "PutRecordRequest",
-}, smithy.ShapeTypeStructure, 4)
-var PutRecordRequest_FeatureGroupName *smithy.Schema
-
-var PutRecordRequest_Record *smithy.Schema
-
-var PutRecordRequest_TargetStores *smithy.Schema
-
-var PutRecordRequest_TtlDuration *smithy.Schema
-
-var UpdateRecordRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerfeaturestoreruntime",
-	Name:      "UpdateRecordRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateRecordRequest_FeatureGroupName *smithy.Schema
-
-var UpdateRecordRequest_RecordIdentifierValueAsString *smithy.Schema
-
-var UpdateRecordRequest_Features *smithy.Schema
-
-var UpdateRecordRequest_TargetStores *smithy.Schema
-
-var UpdateRecordRequest_TtlDuration *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessForbidden_Message = AccessForbidden.AddMember("Message", _Message)
-
-	BatchGetRecordError_FeatureGroupName = BatchGetRecordError.AddMember("FeatureGroupName", _ValueAsString)
-
-	BatchGetRecordError_RecordIdentifierValueAsString = BatchGetRecordError.AddMember("RecordIdentifierValueAsString", _ValueAsString)
-
-	BatchGetRecordError_ErrorCode = BatchGetRecordError.AddMember("ErrorCode", _ValueAsString)
-
-	BatchGetRecordError_ErrorMessage = BatchGetRecordError.AddMember("ErrorMessage", _Message)
-
-	_BatchGetRecordErrors_member = _BatchGetRecordErrors.AddMember("member", BatchGetRecordError)
-
-	_RecordIdentifiers_member = _RecordIdentifiers.AddMember("member", _ValueAsString)
-
-	_FeatureNames_member = _FeatureNames.AddMember("member", _FeatureName)
-
-	BatchGetRecordIdentifier_FeatureGroupName = BatchGetRecordIdentifier.AddMember("FeatureGroupName", _FeatureGroupNameOrArn)
-
-	BatchGetRecordIdentifier_RecordIdentifiersValueAsString = BatchGetRecordIdentifier.AddMember("RecordIdentifiersValueAsString", _RecordIdentifiers)
-
-	BatchGetRecordIdentifier_FeatureNames = BatchGetRecordIdentifier.AddMember("FeatureNames", _FeatureNames)
-
-	_BatchGetRecordIdentifiers_member = _BatchGetRecordIdentifiers.AddMember("member", BatchGetRecordIdentifier)
-
-	_ValueAsStringList_member = _ValueAsStringList.AddMember("member", _ValueAsString)
-
-	FeatureValue_FeatureName = FeatureValue.AddMember("FeatureName", _FeatureName)
-
-	FeatureValue_ValueAsString = FeatureValue.AddMember("ValueAsString", _ValueAsString)
-
-	FeatureValue_ValueAsStringList = FeatureValue.AddMember("ValueAsStringList", _ValueAsStringList)
-
-	_Record_member = _Record.AddMember("member", FeatureValue)
-
-	BatchGetRecordResultDetail_FeatureGroupName = BatchGetRecordResultDetail.AddMember("FeatureGroupName", _ValueAsString)
-
-	BatchGetRecordResultDetail_RecordIdentifierValueAsString = BatchGetRecordResultDetail.AddMember("RecordIdentifierValueAsString", _ValueAsString)
-
-	BatchGetRecordResultDetail_Record = BatchGetRecordResultDetail.AddMember("Record", _Record)
-
-	BatchGetRecordResultDetail_ExpiresAt = BatchGetRecordResultDetail.AddMember("ExpiresAt", _ExpiresAt)
-
-	_BatchGetRecordResultDetails_member = _BatchGetRecordResultDetails.AddMember("member", BatchGetRecordResultDetail)
-
-	TargetStore_ONLINE_STORE = TargetStore.AddMember("ONLINE_STORE", smithyprelude.Unit)
-
-	TargetStore_OFFLINE_STORE = TargetStore.AddMember("OFFLINE_STORE", smithyprelude.Unit)
-
-	_TargetStores_member = _TargetStores.AddMember("member", TargetStore)
-
-	TtlDurationUnit_SECONDS = TtlDurationUnit.AddMember("SECONDS", smithyprelude.Unit)
-
-	TtlDurationUnit_MINUTES = TtlDurationUnit.AddMember("MINUTES", smithyprelude.Unit)
-
-	TtlDurationUnit_HOURS = TtlDurationUnit.AddMember("HOURS", smithyprelude.Unit)
-
-	TtlDurationUnit_DAYS = TtlDurationUnit.AddMember("DAYS", smithyprelude.Unit)
-
-	TtlDurationUnit_WEEKS = TtlDurationUnit.AddMember("WEEKS", smithyprelude.Unit)
-
-	TtlDuration_Unit = TtlDuration.AddMember("Unit", TtlDurationUnit)
-
-	TtlDuration_Value = TtlDuration.AddMember("Value", _TtlDurationValue)
-
-	BatchWriteRecordEntry_FeatureGroupName = BatchWriteRecordEntry.AddMember("FeatureGroupName", _FeatureGroupNameOrArn)
-
-	BatchWriteRecordEntry_Record = BatchWriteRecordEntry.AddMember("Record", _Record)
-
-	BatchWriteRecordEntry_TargetStores = BatchWriteRecordEntry.AddMember("TargetStores", _TargetStores)
-
-	BatchWriteRecordEntry_TtlDuration = BatchWriteRecordEntry.AddMember("TtlDuration", TtlDuration)
-
-	_BatchWriteRecordEntries_member = _BatchWriteRecordEntries.AddMember("member", BatchWriteRecordEntry)
-
-	BatchWriteRecordError_Entry = BatchWriteRecordError.AddMember("Entry", BatchWriteRecordEntry)
-
-	BatchWriteRecordError_ErrorCode = BatchWriteRecordError.AddMember("ErrorCode", _ValueAsString)
-
-	BatchWriteRecordError_ErrorMessage = BatchWriteRecordError.AddMember("ErrorMessage", _Message)
-
-	_BatchWriteRecordErrors_member = _BatchWriteRecordErrors.AddMember("member", BatchWriteRecordError)
-
-	ConflictException_Message = ConflictException.AddMember("Message", _Message)
-
-	DeletionMode_SOFT_DELETE = DeletionMode.AddMember("SOFT_DELETE", smithyprelude.Unit)
-
-	DeletionMode_HARD_DELETE = DeletionMode.AddMember("HARD_DELETE", smithyprelude.Unit)
-
-	ExpirationTimeResponse_ENABLED = ExpirationTimeResponse.AddMember("ENABLED", smithyprelude.Unit)
-
-	ExpirationTimeResponse_DISABLED = ExpirationTimeResponse.AddMember("DISABLED", smithyprelude.Unit)
-
-	InternalFailure_Message = InternalFailure.AddMember("Message", _Message)
-
-	_RecordIdentifierList_member = _RecordIdentifierList.AddMember("member", _ValueAsString)
-
-	ResourceNotFound_Message = ResourceNotFound.AddMember("Message", _Message)
-
-	ServiceUnavailable_Message = ServiceUnavailable.AddMember("Message", _Message)
-
-	_UnprocessedBatchWriteRecordEntries_member = _UnprocessedBatchWriteRecordEntries.AddMember("member", BatchWriteRecordEntry)
-
-	_UnprocessedIdentifiers_member = _UnprocessedIdentifiers.AddMember("member", BatchGetRecordIdentifier)
-
-	ValidationError_Message = ValidationError.AddMember("Message", _Message)
-
-	BatchGetRecordRequest_Identifiers = BatchGetRecordRequest.AddMember("Identifiers", _BatchGetRecordIdentifiers)
-
-	BatchGetRecordRequest_ExpirationTimeResponse = BatchGetRecordRequest.AddMember("ExpirationTimeResponse", ExpirationTimeResponse)
-
-	BatchGetRecordResponse_Records = BatchGetRecordResponse.AddMember("Records", _BatchGetRecordResultDetails)
-
-	BatchGetRecordResponse_Errors = BatchGetRecordResponse.AddMember("Errors", _BatchGetRecordErrors)
-
-	BatchGetRecordResponse_UnprocessedIdentifiers = BatchGetRecordResponse.AddMember("UnprocessedIdentifiers", _UnprocessedIdentifiers)
-
-	BatchWriteRecordRequest_Entries = BatchWriteRecordRequest.AddMember("Entries", _BatchWriteRecordEntries)
-
-	BatchWriteRecordRequest_TtlDuration = BatchWriteRecordRequest.AddMember("TtlDuration", TtlDuration)
-
-	BatchWriteRecordResponse_Errors = BatchWriteRecordResponse.AddMember("Errors", _BatchWriteRecordErrors)
-
-	BatchWriteRecordResponse_UnprocessedEntries = BatchWriteRecordResponse.AddMember("UnprocessedEntries", _UnprocessedBatchWriteRecordEntries)
-
-	DeleteRecordRequest_FeatureGroupName = DeleteRecordRequest.AddMember("FeatureGroupName", _FeatureGroupNameOrArn, &smithytraits.HTTPLabel{})
-
-	DeleteRecordRequest_RecordIdentifierValueAsString = DeleteRecordRequest.AddMember("RecordIdentifierValueAsString", _ValueAsString, &smithytraits.HTTPQuery{Name: "RecordIdentifierValueAsString"})
-
-	DeleteRecordRequest_EventTime = DeleteRecordRequest.AddMember("EventTime", _ValueAsString, &smithytraits.HTTPQuery{Name: "EventTime"})
-
-	DeleteRecordRequest_TargetStores = DeleteRecordRequest.AddMember("TargetStores", _TargetStores, &smithytraits.HTTPQuery{Name: "TargetStores"})
-
-	DeleteRecordRequest_DeletionMode = DeleteRecordRequest.AddMember("DeletionMode", DeletionMode, &smithytraits.HTTPQuery{Name: "DeletionMode"})
-
-	GetRecordRequest_FeatureGroupName = GetRecordRequest.AddMember("FeatureGroupName", _FeatureGroupNameOrArn, &smithytraits.HTTPLabel{})
-
-	GetRecordRequest_RecordIdentifierValueAsString = GetRecordRequest.AddMember("RecordIdentifierValueAsString", _ValueAsString, &smithytraits.HTTPQuery{Name: "RecordIdentifierValueAsString"})
-
-	GetRecordRequest_FeatureNames = GetRecordRequest.AddMember("FeatureNames", _FeatureNames, &smithytraits.HTTPQuery{Name: "FeatureName"})
-
-	GetRecordRequest_ExpirationTimeResponse = GetRecordRequest.AddMember("ExpirationTimeResponse", ExpirationTimeResponse, &smithytraits.HTTPQuery{Name: "ExpirationTimeResponse"})
-
-	GetRecordResponse_Record = GetRecordResponse.AddMember("Record", _Record)
-
-	GetRecordResponse_ExpiresAt = GetRecordResponse.AddMember("ExpiresAt", _ExpiresAt)
-
-	ListRecordsRequest_FeatureGroupName = ListRecordsRequest.AddMember("FeatureGroupName", _FeatureGroupNameOrArn, &smithytraits.HTTPLabel{})
-
-	ListRecordsRequest_MaxResults = ListRecordsRequest.AddMember("MaxResults", _ListRecordsMaxResults)
-
-	ListRecordsRequest_NextToken = ListRecordsRequest.AddMember("NextToken", _ListRecordsNextToken)
-
-	ListRecordsRequest_IncludeSoftDeletedRecords = ListRecordsRequest.AddMember("IncludeSoftDeletedRecords", _Boolean)
-
-	ListRecordsResponse_RecordIdentifiers = ListRecordsResponse.AddMember("RecordIdentifiers", _RecordIdentifierList)
-
-	ListRecordsResponse_NextToken = ListRecordsResponse.AddMember("NextToken", _ListRecordsNextToken)
-
-	PutRecordRequest_FeatureGroupName = PutRecordRequest.AddMember("FeatureGroupName", _FeatureGroupNameOrArn, &smithytraits.HTTPLabel{})
-
-	PutRecordRequest_Record = PutRecordRequest.AddMember("Record", _Record)
-
-	PutRecordRequest_TargetStores = PutRecordRequest.AddMember("TargetStores", _TargetStores)
-
-	PutRecordRequest_TtlDuration = PutRecordRequest.AddMember("TtlDuration", TtlDuration)
-
-	UpdateRecordRequest_FeatureGroupName = UpdateRecordRequest.AddMember("FeatureGroupName", _FeatureGroupNameOrArn, &smithytraits.HTTPLabel{})
-
-	UpdateRecordRequest_RecordIdentifierValueAsString = UpdateRecordRequest.AddMember("RecordIdentifierValueAsString", _ValueAsString)
-
-	UpdateRecordRequest_Features = UpdateRecordRequest.AddMember("Features", _Record)
-
-	UpdateRecordRequest_TargetStores = UpdateRecordRequest.AddMember("TargetStores", _TargetStores)
-
-	UpdateRecordRequest_TtlDuration = UpdateRecordRequest.AddMember("TtlDuration", TtlDuration)
-
+const ns = "com.amazonaws.sagemakerfeaturestoreruntime"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var eydRN,
+	e0wmc,
+	eQAgC,
+	e2zh1,
+	e1wSl,
+	eBwhd,
+	ejT1e,
+	ec2LK,
+	edmNS, ed9a9,
+	ew12u, eLUie, eJAQI, eaR7m, eyhRz,
+	eZUJJ, eRkOv,
+	eu3tS, efCp2, eVcX7, e4NLx,
+	ej0Q3, exOHB,
+	ecyU1, ebNjP, ejy2X, epcra, ebCkk,
+	eEo1K, e9WRB,
+	eaTOU, evfXk,
+	ebr6l, eEDOe, eVPgH, eoK3X, ea6be,
+	eQ1UO, e9hxb, eEmVV, eTZOp,
+	eQY8N, eYvqa,
+	eQ92R,
+	erXRE, eNc7w,
+	e9pIW, e49EW, eQXiC,
+	etXOB, enJfL, e5970,
+	ekOh7,
+	ekMYH,
+	ezSQI,
+	ed170, eoouc,
+	e3Dzw, etUj5, ekcpD, eedsJ,
+	ePqvG, e7mbJ,
+	etXsy,
+	egZoL,
+	eJJJN,
+	ezqPX, eCsBg,
+	e3MDi, exgnU,
+	eBWVF, eA2SE,
+	eOH0L, e9Ljf,
+	eiYo5, et3RC,
+	eqmN8, eKak7, eOC8s,
+	e1J8m, eqptG,
+	epLgQ, eGkL7, ecdW5,
+	e9uRA, eYdQy, eNNVi, e1XRr, eudDj, eLAhT,
+	er7ER,
+	eSho1, edAcK,
+	eVyx0, eU991,
+	erU8g, eB0uI,
+	e7wNd,
+	e971j, eeoRt,
+	eADfL, evOz0, e0UFL,
+	eDQ3d, eigqi, ehexl, ejtLy,
+	eokET, e3tcm, eVsEn,
+	eF0AD, e1Hkc, eC1Iw,
+	eSR8O, ewdv0, e4VkO, ecsnQ, eU7Et, e1Uzc,
+	eYSED, eQCgb, ep7cT, eGFrt, emDfh,
+	emfwP, e3na7, ebWpl,
+	esRex, ekRVs, ev6DT, eumIB, ea0Rj,
+	eZFyi, eGJvj, ejAt1,
+	ej8tD, eWsba, eBGdg, eYCiL, eKJgw,
+	eqU02, e1CGR, eBYSA, en5wG, eMAw4, eijho smithy.SchemaExtensions
+
+var iydRN = n("BatchGetRecord")
+var i0wmc = n("BatchWriteRecord")
+var iQAgC = n("DeleteRecord")
+var i2zh1 = n("GetRecord")
+var i1wSl = n("ListRecords")
+var iBwhd = n("PutRecord")
+var ijT1e = n("UpdateRecord")
+var ic2LK = n("AmazonSageMakerFeatureStoreRuntime")
+var idmNS = n("AccessForbidden")
+var iw12u = n("BatchGetRecordError")
+var iZUJJ = n("BatchGetRecordErrors")
+var iu3tS = n("BatchGetRecordIdentifier")
+var ij0Q3 = n("BatchGetRecordIdentifiers")
+var icyU1 = n("BatchGetRecordResultDetail")
+var iEo1K = n("BatchGetRecordResultDetails")
+var iaTOU = n("BatchWriteRecordEntries")
+var ibr6l = n("BatchWriteRecordEntry")
+var iQ1UO = n("BatchWriteRecordError")
+var iQY8N = n("BatchWriteRecordErrors")
+var iQ92R = n("Boolean")
+var irXRE = n("ConflictException")
+var i9pIW = n("DeletionMode")
+var itXOB = n("ExpirationTimeResponse")
+var ikOh7 = n("ExpiresAt")
+var ikMYH = n("FeatureGroupNameOrArn")
+var izSQI = n("FeatureName")
+var id170 = n("FeatureNames")
+var i3Dzw = n("FeatureValue")
+var iPqvG = n("InternalFailure")
+var itXsy = n("ListRecordsMaxResults")
+var igZoL = n("ListRecordsNextToken")
+var iJJJN = n("Message")
+var izqPX = n("Record")
+var i3MDi = n("RecordIdentifierList")
+var iBWVF = n("RecordIdentifiers")
+var iOH0L = n("ResourceNotFound")
+var iiYo5 = n("ServiceUnavailable")
+var iqmN8 = n("TargetStore")
+var i1J8m = n("TargetStores")
+var ipLgQ = n("TtlDuration")
+var i9uRA = n("TtlDurationUnit")
+var ir7ER = n("TtlDurationValue")
+var iSho1 = n("UnprocessedBatchWriteRecordEntries")
+var iVyx0 = n("UnprocessedIdentifiers")
+var irU8g = n("ValidationError")
+var i7wNd = n("ValueAsString")
+var i971j = n("ValueAsStringList")
+var iADfL = n("BatchGetRecordRequest")
+var iDQ3d = n("BatchGetRecordResponse")
+var iokET = n("BatchWriteRecordRequest")
+var iF0AD = n("BatchWriteRecordResponse")
+var iSR8O = n("DeleteRecordRequest")
+var iYSED = n("GetRecordRequest")
+var imfwP = n("GetRecordResponse")
+var isRex = n("ListRecordsRequest")
+var iZFyi = n("ListRecordsResponse")
+var ij8tD = n("PutRecordRequest")
+var iqU02 = n("UpdateRecordRequest")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/BatchGetRecord",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/BatchWriteRecord",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/FeatureGroup/{FeatureGroupName}",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/FeatureGroup/{FeatureGroupName}",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/FeatureGroup/{FeatureGroupName}/ListRecords",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/FeatureGroup/{FeatureGroupName}",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/FeatureGroup/{FeatureGroupName}/Record",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "RecordIdentifierValueAsString"}}, DirectMask: 0x10}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "EventTime"}}, DirectMask: 0x10}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "TargetStores"}}, DirectMask: 0x10}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "DeletionMode"}}, DirectMask: 0x10}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "FeatureName"}}, DirectMask: 0x10}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ExpirationTimeResponse"}}, DirectMask: 0x10}
+
+var mdmNS = l(&sd9a9)
+var mw12u = l(&sLUie, &sJAQI, &saR7m, &syhRz)
+var mZUJJ = l(&sRkOv)
+var mu3tS = l(&sfCp2, &sVcX7, &s4NLx)
+var mj0Q3 = l(&sxOHB)
+var mcyU1 = l(&sbNjP, &sjy2X, &spcra, &sbCkk)
+var mEo1K = l(&s9WRB)
+var maTOU = l(&svfXk)
+var mbr6l = l(&sEDOe, &sVPgH, &soK3X, &sa6be)
+var mQ1UO = l(&s9hxb, &sEmVV, &sTZOp)
+var mQY8N = l(&sYvqa)
+var mrXRE = l(&sNc7w)
+var m9pIW = l(&s49EW, &sQXiC)
+var mtXOB = l(&snJfL, &s5970)
+var md170 = l(&soouc)
+var m3Dzw = l(&stUj5, &skcpD, &sedsJ)
+var mPqvG = l(&s7mbJ)
+var mzqPX = l(&sCsBg)
+var m3MDi = l(&sxgnU)
+var mBWVF = l(&sA2SE)
+var mOH0L = l(&s9Ljf)
+var miYo5 = l(&st3RC)
+var mqmN8 = l(&sKak7, &sOC8s)
+var m1J8m = l(&sqptG)
+var mpLgQ = l(&sGkL7, &scdW5)
+var m9uRA = l(&sYdQy, &sNNVi, &s1XRr, &sudDj, &sLAhT)
+var mSho1 = l(&sdAcK)
+var mVyx0 = l(&sU991)
+var mrU8g = l(&sB0uI)
+var m971j = l(&seoRt)
+var mADfL = l(&svOz0, &s0UFL)
+var mDQ3d = l(&sigqi, &shexl, &sjtLy)
+var mokET = l(&s3tcm, &sVsEn)
+var mF0AD = l(&s1Hkc, &sC1Iw)
+var mSR8O = l(&swdv0, &s4VkO, &scsnQ, &sU7Et, &s1Uzc)
+var mYSED = l(&sQCgb, &sp7cT, &sGFrt, &smDfh)
+var mmfwP = l(&s3na7, &sbWpl)
+var msRex = l(&skRVs, &sv6DT, &sumIB, &sa0Rj)
+var mZFyi = l(&sGJvj, &sjAt1)
+var mj8tD = l(&sWsba, &sBGdg, &sYCiL, &sKJgw)
+var mqU02 = l(&s1CGR, &sBYSA, &sn5wG, &sMAw4, &sijho)
+
+var sydRN = s(&iydRN, nil, &t1, kO, &eydRN)
+var s0wmc = s(&i0wmc, nil, &t2, kO, &e0wmc)
+var sQAgC = s(&iQAgC, nil, &t3, kO, &eQAgC)
+var s2zh1 = s(&i2zh1, nil, &t4, kO, &e2zh1)
+var s1wSl = s(&i1wSl, nil, &t5, kO, &e1wSl)
+var sBwhd = s(&iBwhd, nil, &t6, kO, &eBwhd)
+var sjT1e = s(&ijT1e, nil, &t7, kO, &ejT1e)
+var sc2LK = s(&ic2LK, nil, nil, kV, &ec2LK)
+var sdmNS = s(&idmNS, &mdmNS, &t8, kT, &edmNS)
+var sd9a9 = f("Message", &iJJJN, nil, nil, ks, &ed9a9)
+var sw12u = s(&iw12u, &mw12u, nil, kT, &ew12u)
+var sLUie = f("FeatureGroupName", &i7wNd, nil, nil, ks, &eLUie)
+var sJAQI = f("RecordIdentifierValueAsString", &i7wNd, nil, nil, ks, &eJAQI)
+var saR7m = f("ErrorCode", &i7wNd, nil, nil, ks, &eaR7m)
+var syhRz = f("ErrorMessage", &iJJJN, nil, nil, ks, &eyhRz)
+var sZUJJ = s(&iZUJJ, &mZUJJ, nil, kL, &eZUJJ)
+var sRkOv = f("member", &iw12u, &mw12u, nil, kT, &eRkOv)
+var su3tS = s(&iu3tS, &mu3tS, nil, kT, &eu3tS)
+var sfCp2 = f("FeatureGroupName", &ikMYH, nil, nil, ks, &efCp2)
+var sVcX7 = f("RecordIdentifiersValueAsString", &iBWVF, &mBWVF, nil, kL, &eVcX7)
+var s4NLx = f("FeatureNames", &id170, &md170, nil, kL, &e4NLx)
+var sj0Q3 = s(&ij0Q3, &mj0Q3, nil, kL, &ej0Q3)
+var sxOHB = f("member", &iu3tS, &mu3tS, nil, kT, &exOHB)
+var scyU1 = s(&icyU1, &mcyU1, nil, kT, &ecyU1)
+var sbNjP = f("FeatureGroupName", &i7wNd, nil, nil, ks, &ebNjP)
+var sjy2X = f("RecordIdentifierValueAsString", &i7wNd, nil, nil, ks, &ejy2X)
+var spcra = f("Record", &izqPX, &mzqPX, nil, kL, &epcra)
+var sbCkk = f("ExpiresAt", &ikOh7, nil, nil, ks, &ebCkk)
+var sEo1K = s(&iEo1K, &mEo1K, nil, kL, &eEo1K)
+var s9WRB = f("member", &icyU1, &mcyU1, nil, kT, &e9WRB)
+var saTOU = s(&iaTOU, &maTOU, nil, kL, &eaTOU)
+var svfXk = f("member", &ibr6l, &mbr6l, nil, kT, &evfXk)
+var sbr6l = s(&ibr6l, &mbr6l, nil, kT, &ebr6l)
+var sEDOe = f("FeatureGroupName", &ikMYH, nil, nil, ks, &eEDOe)
+var sVPgH = f("Record", &izqPX, &mzqPX, nil, kL, &eVPgH)
+var soK3X = f("TargetStores", &i1J8m, &m1J8m, nil, kL, &eoK3X)
+var sa6be = f("TtlDuration", &ipLgQ, &mpLgQ, nil, kT, &ea6be)
+var sQ1UO = s(&iQ1UO, &mQ1UO, nil, kT, &eQ1UO)
+var s9hxb = f("Entry", &ibr6l, &mbr6l, nil, kT, &e9hxb)
+var sEmVV = f("ErrorCode", &i7wNd, nil, nil, ks, &eEmVV)
+var sTZOp = f("ErrorMessage", &iJJJN, nil, nil, ks, &eTZOp)
+var sQY8N = s(&iQY8N, &mQY8N, nil, kL, &eQY8N)
+var sYvqa = f("member", &iQ1UO, &mQ1UO, nil, kT, &eYvqa)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var srXRE = s(&irXRE, &mrXRE, &t9, kT, &erXRE)
+var sNc7w = f("Message", &iJJJN, nil, nil, ks, &eNc7w)
+var s9pIW = s(&i9pIW, &m9pIW, nil, ke, &e9pIW)
+var s49EW = f("SOFT_DELETE", &pUnit, nil, nil, kT, &e49EW)
+var sQXiC = f("HARD_DELETE", &pUnit, nil, nil, kT, &eQXiC)
+var stXOB = s(&itXOB, &mtXOB, nil, ke, &etXOB)
+var snJfL = f("ENABLED", &pUnit, nil, nil, kT, &enJfL)
+var s5970 = f("DISABLED", &pUnit, nil, nil, kT, &e5970)
+var skOh7 = s(&ikOh7, nil, nil, ks, &ekOh7)
+var skMYH = s(&ikMYH, nil, nil, ks, &ekMYH)
+var szSQI = s(&izSQI, nil, nil, ks, &ezSQI)
+var sd170 = s(&id170, &md170, nil, kL, &ed170)
+var soouc = f("member", &izSQI, nil, nil, ks, &eoouc)
+var s3Dzw = s(&i3Dzw, &m3Dzw, nil, kT, &e3Dzw)
+var stUj5 = f("FeatureName", &izSQI, nil, nil, ks, &etUj5)
+var skcpD = f("ValueAsString", &i7wNd, nil, nil, ks, &ekcpD)
+var sedsJ = f("ValueAsStringList", &i971j, &m971j, nil, kL, &eedsJ)
+var sPqvG = s(&iPqvG, &mPqvG, &t10, kT, &ePqvG)
+var s7mbJ = f("Message", &iJJJN, nil, nil, ks, &e7mbJ)
+var stXsy = s(&itXsy, nil, nil, ki, &etXsy)
+var sgZoL = s(&igZoL, nil, nil, ks, &egZoL)
+var sJJJN = s(&iJJJN, nil, nil, ks, &eJJJN)
+var szqPX = s(&izqPX, &mzqPX, nil, kL, &ezqPX)
+var sCsBg = f("member", &i3Dzw, &m3Dzw, nil, kT, &eCsBg)
+var s3MDi = s(&i3MDi, &m3MDi, nil, kL, &e3MDi)
+var sxgnU = f("member", &i7wNd, nil, nil, ks, &exgnU)
+var sBWVF = s(&iBWVF, &mBWVF, nil, kL, &eBWVF)
+var sA2SE = f("member", &i7wNd, nil, nil, ks, &eA2SE)
+var sOH0L = s(&iOH0L, &mOH0L, &t11, kT, &eOH0L)
+var s9Ljf = f("Message", &iJJJN, nil, nil, ks, &e9Ljf)
+var siYo5 = s(&iiYo5, &miYo5, &t12, kT, &eiYo5)
+var st3RC = f("Message", &iJJJN, nil, nil, ks, &et3RC)
+var sqmN8 = s(&iqmN8, &mqmN8, nil, ke, &eqmN8)
+var sKak7 = f("ONLINE_STORE", &pUnit, nil, nil, kT, &eKak7)
+var sOC8s = f("OFFLINE_STORE", &pUnit, nil, nil, kT, &eOC8s)
+var s1J8m = s(&i1J8m, &m1J8m, nil, kL, &e1J8m)
+var sqptG = f("member", &iqmN8, &mqmN8, nil, ke, &eqptG)
+var spLgQ = s(&ipLgQ, &mpLgQ, nil, kT, &epLgQ)
+var sGkL7 = f("Unit", &i9uRA, &m9uRA, nil, ke, &eGkL7)
+var scdW5 = f("Value", &ir7ER, nil, nil, ki, &ecdW5)
+var s9uRA = s(&i9uRA, &m9uRA, nil, ke, &e9uRA)
+var sYdQy = f("SECONDS", &pUnit, nil, nil, kT, &eYdQy)
+var sNNVi = f("MINUTES", &pUnit, nil, nil, kT, &eNNVi)
+var s1XRr = f("HOURS", &pUnit, nil, nil, kT, &e1XRr)
+var sudDj = f("DAYS", &pUnit, nil, nil, kT, &eudDj)
+var sLAhT = f("WEEKS", &pUnit, nil, nil, kT, &eLAhT)
+var sr7ER = s(&ir7ER, nil, nil, ki, &er7ER)
+var sSho1 = s(&iSho1, &mSho1, nil, kL, &eSho1)
+var sdAcK = f("member", &ibr6l, &mbr6l, nil, kT, &edAcK)
+var sVyx0 = s(&iVyx0, &mVyx0, nil, kL, &eVyx0)
+var sU991 = f("member", &iu3tS, &mu3tS, nil, kT, &eU991)
+var srU8g = s(&irU8g, &mrU8g, &t13, kT, &erU8g)
+var sB0uI = f("Message", &iJJJN, nil, nil, ks, &eB0uI)
+var s7wNd = s(&i7wNd, nil, nil, ks, &e7wNd)
+var s971j = s(&i971j, &m971j, nil, kL, &e971j)
+var seoRt = f("member", &i7wNd, nil, nil, ks, &eeoRt)
+var sADfL = s(&iADfL, &mADfL, nil, kT, &eADfL)
+var svOz0 = f("Identifiers", &ij0Q3, &mj0Q3, nil, kL, &evOz0)
+var s0UFL = f("ExpirationTimeResponse", &itXOB, &mtXOB, nil, ke, &e0UFL)
+var sDQ3d = s(&iDQ3d, &mDQ3d, nil, kT, &eDQ3d)
+var sigqi = f("Records", &iEo1K, &mEo1K, nil, kL, &eigqi)
+var shexl = f("Errors", &iZUJJ, &mZUJJ, nil, kL, &ehexl)
+var sjtLy = f("UnprocessedIdentifiers", &iVyx0, &mVyx0, nil, kL, &ejtLy)
+var sokET = s(&iokET, &mokET, nil, kT, &eokET)
+var s3tcm = f("Entries", &iaTOU, &maTOU, nil, kL, &e3tcm)
+var sVsEn = f("TtlDuration", &ipLgQ, &mpLgQ, nil, kT, &eVsEn)
+var sF0AD = s(&iF0AD, &mF0AD, nil, kT, &eF0AD)
+var s1Hkc = f("Errors", &iQY8N, &mQY8N, nil, kL, &e1Hkc)
+var sC1Iw = f("UnprocessedEntries", &iSho1, &mSho1, nil, kL, &eC1Iw)
+var sSR8O = s(&iSR8O, &mSR8O, nil, kT, &eSR8O)
+var swdv0 = f("FeatureGroupName", &ikMYH, nil, &t14, ks, &ewdv0)
+var s4VkO = f("RecordIdentifierValueAsString", &i7wNd, nil, &t15, ks, &e4VkO)
+var scsnQ = f("EventTime", &i7wNd, nil, &t16, ks, &ecsnQ)
+var sU7Et = f("TargetStores", &i1J8m, &m1J8m, &t17, kL, &eU7Et)
+var s1Uzc = f("DeletionMode", &i9pIW, &m9pIW, &t18, ke, &e1Uzc)
+var sYSED = s(&iYSED, &mYSED, nil, kT, &eYSED)
+var sQCgb = f("FeatureGroupName", &ikMYH, nil, &t14, ks, &eQCgb)
+var sp7cT = f("RecordIdentifierValueAsString", &i7wNd, nil, &t15, ks, &ep7cT)
+var sGFrt = f("FeatureNames", &id170, &md170, &t19, kL, &eGFrt)
+var smDfh = f("ExpirationTimeResponse", &itXOB, &mtXOB, &t20, ke, &emDfh)
+var smfwP = s(&imfwP, &mmfwP, nil, kT, &emfwP)
+var s3na7 = f("Record", &izqPX, &mzqPX, nil, kL, &e3na7)
+var sbWpl = f("ExpiresAt", &ikOh7, nil, nil, ks, &ebWpl)
+var ssRex = s(&isRex, &msRex, nil, kT, &esRex)
+var skRVs = f("FeatureGroupName", &ikMYH, nil, &t14, ks, &ekRVs)
+var sv6DT = f("MaxResults", &itXsy, nil, nil, ki, &ev6DT)
+var sumIB = f("NextToken", &igZoL, nil, nil, ks, &eumIB)
+var sa0Rj = f("IncludeSoftDeletedRecords", &iQ92R, nil, nil, kz, &ea0Rj)
+var sZFyi = s(&iZFyi, &mZFyi, nil, kT, &eZFyi)
+var sGJvj = f("RecordIdentifiers", &i3MDi, &m3MDi, nil, kL, &eGJvj)
+var sjAt1 = f("NextToken", &igZoL, nil, nil, ks, &ejAt1)
+var sj8tD = s(&ij8tD, &mj8tD, nil, kT, &ej8tD)
+var sWsba = f("FeatureGroupName", &ikMYH, nil, &t14, ks, &eWsba)
+var sBGdg = f("Record", &izqPX, &mzqPX, nil, kL, &eBGdg)
+var sYCiL = f("TargetStores", &i1J8m, &m1J8m, nil, kL, &eYCiL)
+var sKJgw = f("TtlDuration", &ipLgQ, &mpLgQ, nil, kT, &eKJgw)
+var sqU02 = s(&iqU02, &mqU02, nil, kT, &eqU02)
+var s1CGR = f("FeatureGroupName", &ikMYH, nil, &t14, ks, &e1CGR)
+var sBYSA = f("RecordIdentifierValueAsString", &i7wNd, nil, nil, ks, &eBYSA)
+var sn5wG = f("Features", &izqPX, &mzqPX, nil, kL, &en5wG)
+var sMAw4 = f("TargetStores", &i1J8m, &m1J8m, nil, kL, &eMAw4)
+var sijho = f("TtlDuration", &ipLgQ, &mpLgQ, nil, kT, &eijho)
+
+var BatchGetRecord = &sydRN
+
+var BatchWriteRecord = &s0wmc
+
+var DeleteRecord = &sQAgC
+
+var GetRecord = &s2zh1
+
+var ListRecords = &s1wSl
+
+var PutRecord = &sBwhd
+
+var UpdateRecord = &sjT1e
+
+var _AmazonSageMakerFeatureStoreRuntime = &sc2LK
+
+var AccessForbidden = &sdmNS
+var AccessForbidden_Message = &sd9a9
+
+var BatchGetRecordError = &sw12u
+var BatchGetRecordError_FeatureGroupName = &sLUie
+var BatchGetRecordError_RecordIdentifierValueAsString = &sJAQI
+var BatchGetRecordError_ErrorCode = &saR7m
+var BatchGetRecordError_ErrorMessage = &syhRz
+
+var _BatchGetRecordErrors = &sZUJJ
+var _BatchGetRecordErrors_member = &sRkOv
+
+var BatchGetRecordIdentifier = &su3tS
+var BatchGetRecordIdentifier_FeatureGroupName = &sfCp2
+var BatchGetRecordIdentifier_RecordIdentifiersValueAsString = &sVcX7
+var BatchGetRecordIdentifier_FeatureNames = &s4NLx
+
+var _BatchGetRecordIdentifiers = &sj0Q3
+var _BatchGetRecordIdentifiers_member = &sxOHB
+
+var BatchGetRecordResultDetail = &scyU1
+var BatchGetRecordResultDetail_FeatureGroupName = &sbNjP
+var BatchGetRecordResultDetail_RecordIdentifierValueAsString = &sjy2X
+var BatchGetRecordResultDetail_Record = &spcra
+var BatchGetRecordResultDetail_ExpiresAt = &sbCkk
+
+var _BatchGetRecordResultDetails = &sEo1K
+var _BatchGetRecordResultDetails_member = &s9WRB
+
+var _BatchWriteRecordEntries = &saTOU
+var _BatchWriteRecordEntries_member = &svfXk
+
+var BatchWriteRecordEntry = &sbr6l
+var BatchWriteRecordEntry_FeatureGroupName = &sEDOe
+var BatchWriteRecordEntry_Record = &sVPgH
+var BatchWriteRecordEntry_TargetStores = &soK3X
+var BatchWriteRecordEntry_TtlDuration = &sa6be
+
+var BatchWriteRecordError = &sQ1UO
+var BatchWriteRecordError_Entry = &s9hxb
+var BatchWriteRecordError_ErrorCode = &sEmVV
+var BatchWriteRecordError_ErrorMessage = &sTZOp
+
+var _BatchWriteRecordErrors = &sQY8N
+var _BatchWriteRecordErrors_member = &sYvqa
+
+var _Boolean = &sQ92R
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var DeletionMode = &s9pIW
+var DeletionMode_SOFT_DELETE = &s49EW
+var DeletionMode_HARD_DELETE = &sQXiC
+
+var ExpirationTimeResponse = &stXOB
+var ExpirationTimeResponse_ENABLED = &snJfL
+var ExpirationTimeResponse_DISABLED = &s5970
+
+var _ExpiresAt = &skOh7
+
+var _FeatureGroupNameOrArn = &skMYH
+
+var _FeatureName = &szSQI
+
+var _FeatureNames = &sd170
+var _FeatureNames_member = &soouc
+
+var FeatureValue = &s3Dzw
+var FeatureValue_FeatureName = &stUj5
+var FeatureValue_ValueAsString = &skcpD
+var FeatureValue_ValueAsStringList = &sedsJ
+
+var InternalFailure = &sPqvG
+var InternalFailure_Message = &s7mbJ
+
+var _ListRecordsMaxResults = &stXsy
+
+var _ListRecordsNextToken = &sgZoL
+
+var _Message = &sJJJN
+
+var _Record = &szqPX
+var _Record_member = &sCsBg
+
+var _RecordIdentifierList = &s3MDi
+var _RecordIdentifierList_member = &sxgnU
+
+var _RecordIdentifiers = &sBWVF
+var _RecordIdentifiers_member = &sA2SE
+
+var ResourceNotFound = &sOH0L
+var ResourceNotFound_Message = &s9Ljf
+
+var ServiceUnavailable = &siYo5
+var ServiceUnavailable_Message = &st3RC
+
+var TargetStore = &sqmN8
+var TargetStore_ONLINE_STORE = &sKak7
+var TargetStore_OFFLINE_STORE = &sOC8s
+
+var _TargetStores = &s1J8m
+var _TargetStores_member = &sqptG
+
+var TtlDuration = &spLgQ
+var TtlDuration_Unit = &sGkL7
+var TtlDuration_Value = &scdW5
+
+var TtlDurationUnit = &s9uRA
+var TtlDurationUnit_SECONDS = &sYdQy
+var TtlDurationUnit_MINUTES = &sNNVi
+var TtlDurationUnit_HOURS = &s1XRr
+var TtlDurationUnit_DAYS = &sudDj
+var TtlDurationUnit_WEEKS = &sLAhT
+
+var _TtlDurationValue = &sr7ER
+
+var _UnprocessedBatchWriteRecordEntries = &sSho1
+var _UnprocessedBatchWriteRecordEntries_member = &sdAcK
+
+var _UnprocessedIdentifiers = &sVyx0
+var _UnprocessedIdentifiers_member = &sU991
+
+var ValidationError = &srU8g
+var ValidationError_Message = &sB0uI
+
+var _ValueAsString = &s7wNd
+
+var _ValueAsStringList = &s971j
+var _ValueAsStringList_member = &seoRt
+
+var BatchGetRecordRequest = &sADfL
+var BatchGetRecordRequest_Identifiers = &svOz0
+var BatchGetRecordRequest_ExpirationTimeResponse = &s0UFL
+
+var BatchGetRecordResponse = &sDQ3d
+var BatchGetRecordResponse_Records = &sigqi
+var BatchGetRecordResponse_Errors = &shexl
+var BatchGetRecordResponse_UnprocessedIdentifiers = &sjtLy
+
+var BatchWriteRecordRequest = &sokET
+var BatchWriteRecordRequest_Entries = &s3tcm
+var BatchWriteRecordRequest_TtlDuration = &sVsEn
+
+var BatchWriteRecordResponse = &sF0AD
+var BatchWriteRecordResponse_Errors = &s1Hkc
+var BatchWriteRecordResponse_UnprocessedEntries = &sC1Iw
+
+var DeleteRecordRequest = &sSR8O
+var DeleteRecordRequest_FeatureGroupName = &swdv0
+var DeleteRecordRequest_RecordIdentifierValueAsString = &s4VkO
+var DeleteRecordRequest_EventTime = &scsnQ
+var DeleteRecordRequest_TargetStores = &sU7Et
+var DeleteRecordRequest_DeletionMode = &s1Uzc
+
+var GetRecordRequest = &sYSED
+var GetRecordRequest_FeatureGroupName = &sQCgb
+var GetRecordRequest_RecordIdentifierValueAsString = &sp7cT
+var GetRecordRequest_FeatureNames = &sGFrt
+var GetRecordRequest_ExpirationTimeResponse = &smDfh
+
+var GetRecordResponse = &smfwP
+var GetRecordResponse_Record = &s3na7
+var GetRecordResponse_ExpiresAt = &sbWpl
+
+var ListRecordsRequest = &ssRex
+var ListRecordsRequest_FeatureGroupName = &skRVs
+var ListRecordsRequest_MaxResults = &sv6DT
+var ListRecordsRequest_NextToken = &sumIB
+var ListRecordsRequest_IncludeSoftDeletedRecords = &sa0Rj
+
+var ListRecordsResponse = &sZFyi
+var ListRecordsResponse_RecordIdentifiers = &sGJvj
+var ListRecordsResponse_NextToken = &sjAt1
+
+var PutRecordRequest = &sj8tD
+var PutRecordRequest_FeatureGroupName = &sWsba
+var PutRecordRequest_Record = &sBGdg
+var PutRecordRequest_TargetStores = &sYCiL
+var PutRecordRequest_TtlDuration = &sKJgw
+
+var UpdateRecordRequest = &sqU02
+var UpdateRecordRequest_FeatureGroupName = &s1CGR
+var UpdateRecordRequest_RecordIdentifierValueAsString = &sBYSA
+var UpdateRecordRequest_Features = &sn5wG
+var UpdateRecordRequest_TargetStores = &sMAw4
+var UpdateRecordRequest_TtlDuration = &sijho
+
+var AmazonSageMakerFeatureStoreRuntime = &smithy.ServiceSchema{Schema: &sc2LK, Version: "2020-07-01"}

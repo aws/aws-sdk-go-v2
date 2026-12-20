@@ -860,6 +860,7 @@ func TestCheckResponseSnapshot_DescribeContact(t *testing.T) {
 					DataflowDestinationRegion: ptr.String("__DataflowDestinationRegion__"),
 				},
 				ErrorMessage: ptr.String("__ErrorMessage__"),
+				DataflowId:   ptr.String("__DataflowId__"),
 			},
 			{
 				Source: &types.Source{
@@ -883,6 +884,7 @@ func TestCheckResponseSnapshot_DescribeContact(t *testing.T) {
 				},
 				Destination:  nil,
 				ErrorMessage: ptr.String("__ErrorMessage__"),
+				DataflowId:   ptr.String("__DataflowId__"),
 			},
 		},
 		VisibilityStartTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -1086,6 +1088,7 @@ func TestCheckResponseSnapshot_DescribeContactVersion(t *testing.T) {
 					DataflowDestinationRegion: ptr.String("__DataflowDestinationRegion__"),
 				},
 				ErrorMessage: ptr.String("__ErrorMessage__"),
+				DataflowId:   ptr.String("__DataflowId__"),
 			},
 			{
 				Source: &types.Source{
@@ -1109,6 +1112,7 @@ func TestCheckResponseSnapshot_DescribeContactVersion(t *testing.T) {
 				},
 				Destination:  nil,
 				ErrorMessage: ptr.String("__ErrorMessage__"),
+				DataflowId:   ptr.String("__DataflowId__"),
 			},
 		},
 		VisibilityStartTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),

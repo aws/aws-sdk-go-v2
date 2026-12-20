@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<RequestSpotFleetResponse><spotFleetRequestId>__SpotFleetRequestId__</spotFleetRequestId></RequestSpotFleetResponse>

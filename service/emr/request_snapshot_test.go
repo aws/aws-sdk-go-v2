@@ -1547,6 +1547,33 @@ func TestCheckRequestSnapshot_GetStudioSessionMapping(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetSystemTablesConfiguration(t *testing.T) {
+	input := &GetSystemTablesConfigurationInput{
+		Platform: types.SystemTablesPlatform("EMR_EC2"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetSystemTablesConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetSystemTablesConfiguration"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ListBootstrapActions(t *testing.T) {
 	input := &ListBootstrapActionsInput{
 		ClusterId: ptr.String("__ClusterId__"),
@@ -2484,6 +2511,52 @@ func TestCheckRequestSnapshot_PutManagedScalingPolicy(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutManagedScalingPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_PutSystemTablesConfiguration(t *testing.T) {
+	input := &PutSystemTablesConfigurationInput{
+		Platforms: []types.SystemTablesConfiguration{
+			{
+				Platform: types.SystemTablesPlatform("EMR_EC2"),
+				SystemTables: &types.SystemTablesSelection{
+					Mode: types.SystemTablesMode("ALL"),
+				},
+				EncryptionConfiguration: &types.SystemTablesEncryptionConfiguration{
+					KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				},
+			},
+			{
+				Platform: types.SystemTablesPlatform("EMR_EC2"),
+				SystemTables: &types.SystemTablesSelection{
+					Mode: types.SystemTablesMode("ALL"),
+				},
+				EncryptionConfiguration: &types.SystemTablesEncryptionConfiguration{
+					KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutSystemTablesConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutSystemTablesConfiguration"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -5212,6 +5285,33 @@ func TestUpdateRequestSnapshot_GetStudioSessionMapping(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_GetSystemTablesConfiguration(t *testing.T) {
+	input := &GetSystemTablesConfigurationInput{
+		Platform: types.SystemTablesPlatform("EMR_EC2"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetSystemTablesConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetSystemTablesConfiguration"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ListBootstrapActions(t *testing.T) {
 	input := &ListBootstrapActionsInput{
 		ClusterId: ptr.String("__ClusterId__"),
@@ -6149,6 +6249,52 @@ func TestUpdateRequestSnapshot_PutManagedScalingPolicy(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutManagedScalingPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_PutSystemTablesConfiguration(t *testing.T) {
+	input := &PutSystemTablesConfigurationInput{
+		Platforms: []types.SystemTablesConfiguration{
+			{
+				Platform: types.SystemTablesPlatform("EMR_EC2"),
+				SystemTables: &types.SystemTablesSelection{
+					Mode: types.SystemTablesMode("ALL"),
+				},
+				EncryptionConfiguration: &types.SystemTablesEncryptionConfiguration{
+					KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				},
+			},
+			{
+				Platform: types.SystemTablesPlatform("EMR_EC2"),
+				SystemTables: &types.SystemTablesSelection{
+					Mode: types.SystemTablesMode("ALL"),
+				},
+				EncryptionConfiguration: &types.SystemTablesEncryptionConfiguration{
+					KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutSystemTablesConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutSystemTablesConfiguration"); err != nil {
 		t.Fatal(err)
 	}
 }

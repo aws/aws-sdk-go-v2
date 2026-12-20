@@ -158,6 +158,23 @@ func TestCheckResponseSnapshot_AssociateService(t *testing.T) {
 					},
 				},
 			},
+			NotificationPolicy: &types.NotificationPolicy{
+				Delivery: types.NotificationDeliveryStatus("ENABLED"),
+				Filter: &types.NotificationFilter{
+					Priorities: []types.NotificationFilterPriority{
+						types.NotificationFilterPriority("CRITICAL"),
+						types.NotificationFilterPriority("CRITICAL"),
+					},
+					SourceAssociationIds: []string{
+						"__Member__",
+						"__Member__",
+					},
+					ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+						types.NotificationFilterTriageOutcome("LINKED"),
+						types.NotificationFilterTriageOutcome("LINKED"),
+					},
+				},
+			},
 		},
 		Webhook: &types.GenericWebhook{
 			WebhookUrl:    ptr.String("__WebhookUrl__"),
@@ -219,6 +236,23 @@ func TestCheckResponseSnapshot_AssociateService(t *testing.T) {
 				},
 			},
 		},
+		NotificationPolicy: &types.NotificationPolicy{
+			Delivery: types.NotificationDeliveryStatus("ENABLED"),
+			Filter: &types.NotificationFilter{
+				Priorities: []types.NotificationFilterPriority{
+					types.NotificationFilterPriority("CRITICAL"),
+					types.NotificationFilterPriority("CRITICAL"),
+				},
+				SourceAssociationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+					types.NotificationFilterTriageOutcome("LINKED"),
+					types.NotificationFilterTriageOutcome("LINKED"),
+				},
+			},
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -241,6 +275,7 @@ func TestCheckResponseSnapshot_CreateAgentSpace(t *testing.T) {
 			Preferences: map[string]bool{
 				"key0": true,
 			},
+			AwsSourceMode: types.AwsSourceMode("standalone"),
 		},
 		Tags: map[string]string{
 			"key0": "__Value__",
@@ -266,6 +301,7 @@ func TestCheckResponseSnapshot_CreateAgentSpace(t *testing.T) {
 		Preferences: map[string]bool{
 			"key0": true,
 		},
+		AwsSourceMode: types.AwsSourceMode("standalone"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -510,6 +546,11 @@ func TestCheckResponseSnapshot_CreateTrigger(t *testing.T) {
 			Condition: &types.TriggerConditionMemberSchedule{
 				Value: types.ScheduleCondition{
 					Expression: ptr.String("__Expression__"),
+					Spec: &types.ScheduleSpecMemberCron{
+						Value: types.CronSchedule{
+							Expression: ptr.String("__Expression__"),
+						},
+					},
 				},
 			},
 			Action:    document.NewLazyDocument("__Document__"),
@@ -532,6 +573,11 @@ func TestCheckResponseSnapshot_CreateTrigger(t *testing.T) {
 		Condition: &types.TriggerConditionMemberSchedule{
 			Value: types.ScheduleCondition{
 				Expression: ptr.String("__Expression__"),
+				Spec: &types.ScheduleSpecMemberCron{
+					Value: types.CronSchedule{
+						Expression: ptr.String("__Expression__"),
+					},
+				},
 			},
 		},
 		Action:      document.NewLazyDocument("__Document__"),
@@ -827,6 +873,10 @@ func TestCheckResponseSnapshot_GetAccountUsage(t *testing.T) {
 			Limit: ptr.Int32(1),
 			Usage: ptr.Float64(1.0),
 		},
+		MonthlyAccountGraderHours: &types.UsageMetric{
+			Limit: ptr.Int32(1),
+			Usage: ptr.Float64(1.0),
+		},
 		UsagePeriodStartTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		UsagePeriodEndTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
@@ -860,6 +910,7 @@ func TestCheckResponseSnapshot_GetAgentSpace(t *testing.T) {
 			Preferences: map[string]bool{
 				"key0": true,
 			},
+			AwsSourceMode: types.AwsSourceMode("standalone"),
 		},
 		Tags: map[string]string{
 			"key0": "__Value__",
@@ -875,6 +926,7 @@ func TestCheckResponseSnapshot_GetAgentSpace(t *testing.T) {
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.GetAgentSpace(context.Background(), &GetAgentSpaceInput{
 		AgentSpaceId: ptr.String("__AgentSpaceId__"),
+		IncludedData: types.IncludedData("METADATA_ONLY"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -1029,6 +1081,23 @@ func TestCheckResponseSnapshot_GetAssociation(t *testing.T) {
 					},
 				},
 			},
+			NotificationPolicy: &types.NotificationPolicy{
+				Delivery: types.NotificationDeliveryStatus("ENABLED"),
+				Filter: &types.NotificationFilter{
+					Priorities: []types.NotificationFilterPriority{
+						types.NotificationFilterPriority("CRITICAL"),
+						types.NotificationFilterPriority("CRITICAL"),
+					},
+					SourceAssociationIds: []string{
+						"__Member__",
+						"__Member__",
+					},
+					ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+						types.NotificationFilterTriageOutcome("LINKED"),
+						types.NotificationFilterTriageOutcome("LINKED"),
+					},
+				},
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetAssociation.response")
@@ -1096,6 +1165,34 @@ func TestCheckResponseSnapshot_GetBacklogTask(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetBacklogTask.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetChat(t *testing.T) {
+	want := &GetChatOutput{
+		ExecutionId:   ptr.String("__ExecutionId__"),
+		Summary:       ptr.String("__Summary__"),
+		CreatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ArchiveStatus: types.ChatArchiveStatus("ACTIVE"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetChat.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetChat(context.Background(), &GetChatInput{
+		AgentSpaceId: ptr.String("__AgentSpaceId__"),
+		ExecutionId:  ptr.String("__ExecutionId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetChat.response", err)
 	}
 }
 
@@ -1240,6 +1337,11 @@ func TestCheckResponseSnapshot_GetTrigger(t *testing.T) {
 			Condition: &types.TriggerConditionMemberSchedule{
 				Value: types.ScheduleCondition{
 					Expression: ptr.String("__Expression__"),
+					Spec: &types.ScheduleSpecMemberCron{
+						Value: types.CronSchedule{
+							Expression: ptr.String("__Expression__"),
+						},
+					},
 				},
 			},
 			Action:    document.NewLazyDocument("__Document__"),
@@ -1283,6 +1385,7 @@ func TestCheckResponseSnapshot_ListAgentSpaces(t *testing.T) {
 				Preferences: map[string]bool{
 					"key0": true,
 				},
+				AwsSourceMode: types.AwsSourceMode("standalone"),
 			},
 			{
 				Name:         ptr.String("__Name__"),
@@ -1295,6 +1398,7 @@ func TestCheckResponseSnapshot_ListAgentSpaces(t *testing.T) {
 				Preferences: map[string]bool{
 					"key0": true,
 				},
+				AwsSourceMode: types.AwsSourceMode("standalone"),
 			},
 		},
 	}
@@ -1307,8 +1411,9 @@ func TestCheckResponseSnapshot_ListAgentSpaces(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.ListAgentSpaces(context.Background(), &ListAgentSpacesInput{
-		MaxResults: ptr.Int32(1),
-		NextToken:  ptr.String("__NextToken__"),
+		MaxResults:   ptr.Int32(1),
+		NextToken:    ptr.String("__NextToken__"),
+		IncludedData: types.IncludedData("METADATA_ONLY"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -1531,6 +1636,23 @@ func TestCheckResponseSnapshot_ListAssociations(t *testing.T) {
 						},
 					},
 				},
+				NotificationPolicy: &types.NotificationPolicy{
+					Delivery: types.NotificationDeliveryStatus("ENABLED"),
+					Filter: &types.NotificationFilter{
+						Priorities: []types.NotificationFilterPriority{
+							types.NotificationFilterPriority("CRITICAL"),
+							types.NotificationFilterPriority("CRITICAL"),
+						},
+						SourceAssociationIds: []string{
+							"__Member__",
+							"__Member__",
+						},
+						ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+							types.NotificationFilterTriageOutcome("LINKED"),
+							types.NotificationFilterTriageOutcome("LINKED"),
+						},
+					},
+				},
 			},
 			{
 				AgentSpaceId:  ptr.String("__AgentSpaceId__"),
@@ -1577,6 +1699,23 @@ func TestCheckResponseSnapshot_ListAssociations(t *testing.T) {
 									},
 								},
 							},
+						},
+					},
+				},
+				NotificationPolicy: &types.NotificationPolicy{
+					Delivery: types.NotificationDeliveryStatus("ENABLED"),
+					Filter: &types.NotificationFilter{
+						Priorities: []types.NotificationFilterPriority{
+							types.NotificationFilterPriority("CRITICAL"),
+							types.NotificationFilterPriority("CRITICAL"),
+						},
+						SourceAssociationIds: []string{
+							"__Member__",
+							"__Member__",
+						},
+						ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+							types.NotificationFilterTriageOutcome("LINKED"),
+							types.NotificationFilterTriageOutcome("LINKED"),
 						},
 					},
 				},
@@ -1705,16 +1844,18 @@ func TestCheckResponseSnapshot_ListChats(t *testing.T) {
 	want := &ListChatsOutput{
 		Executions: []types.ChatExecution{
 			{
-				ExecutionId: ptr.String("__ExecutionId__"),
-				CreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				UpdatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				Summary:     ptr.String("__Summary__"),
+				ExecutionId:   ptr.String("__ExecutionId__"),
+				CreatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Summary:       ptr.String("__Summary__"),
+				ArchiveStatus: types.ChatArchiveStatus("ACTIVE"),
 			},
 			{
-				ExecutionId: ptr.String("__ExecutionId__"),
-				CreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				UpdatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				Summary:     ptr.String("__Summary__"),
+				ExecutionId:   ptr.String("__ExecutionId__"),
+				CreatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Summary:       ptr.String("__Summary__"),
+				ArchiveStatus: types.ChatArchiveStatus("ACTIVE"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -1728,10 +1869,11 @@ func TestCheckResponseSnapshot_ListChats(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.ListChats(context.Background(), &ListChatsInput{
-		AgentSpaceId: ptr.String("__AgentSpaceId__"),
-		UserId:       ptr.String("__UserId__"),
-		MaxResults:   ptr.Int32(1),
-		NextToken:    ptr.String("__NextToken__"),
+		AgentSpaceId:  ptr.String("__AgentSpaceId__"),
+		UserId:        ptr.String("__UserId__"),
+		MaxResults:    ptr.Int32(1),
+		NextToken:     ptr.String("__NextToken__"),
+		ArchiveStatus: types.ChatArchiveStatus("ACTIVE"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -2189,6 +2331,11 @@ func TestCheckResponseSnapshot_ListTriggers(t *testing.T) {
 				Condition: &types.TriggerConditionMemberSchedule{
 					Value: types.ScheduleCondition{
 						Expression: ptr.String("__Expression__"),
+						Spec: &types.ScheduleSpecMemberCron{
+							Value: types.CronSchedule{
+								Expression: ptr.String("__Expression__"),
+							},
+						},
 					},
 				},
 				Action:    document.NewLazyDocument("__Document__"),
@@ -2203,6 +2350,11 @@ func TestCheckResponseSnapshot_ListTriggers(t *testing.T) {
 				Condition: &types.TriggerConditionMemberSchedule{
 					Value: types.ScheduleCondition{
 						Expression: ptr.String("__Expression__"),
+						Spec: &types.ScheduleSpecMemberCron{
+							Value: types.CronSchedule{
+								Expression: ptr.String("__Expression__"),
+							},
+						},
 					},
 				},
 				Action:    document.NewLazyDocument("__Document__"),
@@ -2391,6 +2543,7 @@ func TestCheckResponseSnapshot_UpdateAgentSpace(t *testing.T) {
 			Preferences: map[string]bool{
 				"key0": true,
 			},
+			AwsSourceMode: types.AwsSourceMode("standalone"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdateAgentSpace.response")
@@ -2409,6 +2562,7 @@ func TestCheckResponseSnapshot_UpdateAgentSpace(t *testing.T) {
 		Preferences: map[string]bool{
 			"key0": true,
 		},
+		AwsSourceMode: types.AwsSourceMode("standalone"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -2585,6 +2739,23 @@ func TestCheckResponseSnapshot_UpdateAssociation(t *testing.T) {
 					},
 				},
 			},
+			NotificationPolicy: &types.NotificationPolicy{
+				Delivery: types.NotificationDeliveryStatus("ENABLED"),
+				Filter: &types.NotificationFilter{
+					Priorities: []types.NotificationFilterPriority{
+						types.NotificationFilterPriority("CRITICAL"),
+						types.NotificationFilterPriority("CRITICAL"),
+					},
+					SourceAssociationIds: []string{
+						"__Member__",
+						"__Member__",
+					},
+					ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+						types.NotificationFilterTriageOutcome("LINKED"),
+						types.NotificationFilterTriageOutcome("LINKED"),
+					},
+				},
+			},
 		},
 		Webhook: &types.GenericWebhook{
 			WebhookUrl:    ptr.String("__WebhookUrl__"),
@@ -2646,6 +2817,23 @@ func TestCheckResponseSnapshot_UpdateAssociation(t *testing.T) {
 				},
 			},
 		},
+		NotificationPolicy: &types.NotificationPolicy{
+			Delivery: types.NotificationDeliveryStatus("ENABLED"),
+			Filter: &types.NotificationFilter{
+				Priorities: []types.NotificationFilterPriority{
+					types.NotificationFilterPriority("CRITICAL"),
+					types.NotificationFilterPriority("CRITICAL"),
+				},
+				SourceAssociationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+					types.NotificationFilterTriageOutcome("LINKED"),
+					types.NotificationFilterTriageOutcome("LINKED"),
+				},
+			},
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -2702,6 +2890,36 @@ func TestCheckResponseSnapshot_UpdateBacklogTask(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "UpdateBacklogTask.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateChat(t *testing.T) {
+	want := &UpdateChatOutput{
+		ExecutionId:   ptr.String("__ExecutionId__"),
+		Summary:       ptr.String("__Summary__"),
+		UpdatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ArchiveStatus: types.ChatArchiveStatus("ACTIVE"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateChat.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateChat(context.Background(), &UpdateChatInput{
+		AgentSpaceId:  ptr.String("__AgentSpaceId__"),
+		ExecutionId:   ptr.String("__ExecutionId__"),
+		Summary:       ptr.String("__Summary__"),
+		ArchiveStatus: types.ChatArchiveStatus("ACTIVE"),
+		ClientToken:   ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateChat.response", err)
 	}
 }
 
@@ -2873,6 +3091,11 @@ func TestCheckResponseSnapshot_UpdateTrigger(t *testing.T) {
 			Condition: &types.TriggerConditionMemberSchedule{
 				Value: types.ScheduleCondition{
 					Expression: ptr.String("__Expression__"),
+					Spec: &types.ScheduleSpecMemberCron{
+						Value: types.CronSchedule{
+							Expression: ptr.String("__Expression__"),
+						},
+					},
 				},
 			},
 			Action:    document.NewLazyDocument("__Document__"),
@@ -2980,6 +3203,23 @@ func TestCheckResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 				},
 			},
 		},
+		NotificationPolicy: &types.NotificationPolicy{
+			Delivery: types.NotificationDeliveryStatus("ENABLED"),
+			Filter: &types.NotificationFilter{
+				Priorities: []types.NotificationFilterPriority{
+					types.NotificationFilterPriority("CRITICAL"),
+					types.NotificationFilterPriority("CRITICAL"),
+				},
+				SourceAssociationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+					types.NotificationFilterTriageOutcome("LINKED"),
+					types.NotificationFilterTriageOutcome("LINKED"),
+				},
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -2996,6 +3236,7 @@ func TestCheckResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 func TestCheckResponseSnapshot_Error_ConflictException(t *testing.T) {
 	want := &types.ConflictException{
 		Message: ptr.String("__Message__"),
+		Reason:  types.ConflictExceptionReason("CHAT_ARCHIVED"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("ConflictException.error")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -3046,6 +3287,23 @@ func TestCheckResponseSnapshot_Error_ConflictException(t *testing.T) {
 							},
 						},
 					},
+				},
+			},
+		},
+		NotificationPolicy: &types.NotificationPolicy{
+			Delivery: types.NotificationDeliveryStatus("ENABLED"),
+			Filter: &types.NotificationFilter{
+				Priorities: []types.NotificationFilterPriority{
+					types.NotificationFilterPriority("CRITICAL"),
+					types.NotificationFilterPriority("CRITICAL"),
+				},
+				SourceAssociationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+					types.NotificationFilterTriageOutcome("LINKED"),
+					types.NotificationFilterTriageOutcome("LINKED"),
 				},
 			},
 		},
@@ -3115,6 +3373,23 @@ func TestCheckResponseSnapshot_Error_ContentSizeExceededException(t *testing.T) 
 							},
 						},
 					},
+				},
+			},
+		},
+		NotificationPolicy: &types.NotificationPolicy{
+			Delivery: types.NotificationDeliveryStatus("ENABLED"),
+			Filter: &types.NotificationFilter{
+				Priorities: []types.NotificationFilterPriority{
+					types.NotificationFilterPriority("CRITICAL"),
+					types.NotificationFilterPriority("CRITICAL"),
+				},
+				SourceAssociationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+					types.NotificationFilterTriageOutcome("LINKED"),
+					types.NotificationFilterTriageOutcome("LINKED"),
 				},
 			},
 		},
@@ -3216,6 +3491,23 @@ func TestCheckResponseSnapshot_Error_InternalServerException(t *testing.T) {
 				},
 			},
 		},
+		NotificationPolicy: &types.NotificationPolicy{
+			Delivery: types.NotificationDeliveryStatus("ENABLED"),
+			Filter: &types.NotificationFilter{
+				Priorities: []types.NotificationFilterPriority{
+					types.NotificationFilterPriority("CRITICAL"),
+					types.NotificationFilterPriority("CRITICAL"),
+				},
+				SourceAssociationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+					types.NotificationFilterTriageOutcome("LINKED"),
+					types.NotificationFilterTriageOutcome("LINKED"),
+				},
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -3282,6 +3574,23 @@ func TestCheckResponseSnapshot_Error_InvalidParameterException(t *testing.T) {
 							},
 						},
 					},
+				},
+			},
+		},
+		NotificationPolicy: &types.NotificationPolicy{
+			Delivery: types.NotificationDeliveryStatus("ENABLED"),
+			Filter: &types.NotificationFilter{
+				Priorities: []types.NotificationFilterPriority{
+					types.NotificationFilterPriority("CRITICAL"),
+					types.NotificationFilterPriority("CRITICAL"),
+				},
+				SourceAssociationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+					types.NotificationFilterTriageOutcome("LINKED"),
+					types.NotificationFilterTriageOutcome("LINKED"),
 				},
 			},
 		},
@@ -3354,6 +3663,23 @@ func TestCheckResponseSnapshot_Error_ResourceNotFoundException(t *testing.T) {
 				},
 			},
 		},
+		NotificationPolicy: &types.NotificationPolicy{
+			Delivery: types.NotificationDeliveryStatus("ENABLED"),
+			Filter: &types.NotificationFilter{
+				Priorities: []types.NotificationFilterPriority{
+					types.NotificationFilterPriority("CRITICAL"),
+					types.NotificationFilterPriority("CRITICAL"),
+				},
+				SourceAssociationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+					types.NotificationFilterTriageOutcome("LINKED"),
+					types.NotificationFilterTriageOutcome("LINKED"),
+				},
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -3423,6 +3749,23 @@ func TestCheckResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T)
 				},
 			},
 		},
+		NotificationPolicy: &types.NotificationPolicy{
+			Delivery: types.NotificationDeliveryStatus("ENABLED"),
+			Filter: &types.NotificationFilter{
+				Priorities: []types.NotificationFilterPriority{
+					types.NotificationFilterPriority("CRITICAL"),
+					types.NotificationFilterPriority("CRITICAL"),
+				},
+				SourceAssociationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+					types.NotificationFilterTriageOutcome("LINKED"),
+					types.NotificationFilterTriageOutcome("LINKED"),
+				},
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -3489,6 +3832,23 @@ func TestCheckResponseSnapshot_Error_ThrottlingException(t *testing.T) {
 							},
 						},
 					},
+				},
+			},
+		},
+		NotificationPolicy: &types.NotificationPolicy{
+			Delivery: types.NotificationDeliveryStatus("ENABLED"),
+			Filter: &types.NotificationFilter{
+				Priorities: []types.NotificationFilterPriority{
+					types.NotificationFilterPriority("CRITICAL"),
+					types.NotificationFilterPriority("CRITICAL"),
+				},
+				SourceAssociationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+					types.NotificationFilterTriageOutcome("LINKED"),
+					types.NotificationFilterTriageOutcome("LINKED"),
 				},
 			},
 		},
@@ -3568,6 +3928,23 @@ func TestCheckResponseSnapshot_Error_ValidationException(t *testing.T) {
 							},
 						},
 					},
+				},
+			},
+		},
+		NotificationPolicy: &types.NotificationPolicy{
+			Delivery: types.NotificationDeliveryStatus("ENABLED"),
+			Filter: &types.NotificationFilter{
+				Priorities: []types.NotificationFilterPriority{
+					types.NotificationFilterPriority("CRITICAL"),
+					types.NotificationFilterPriority("CRITICAL"),
+				},
+				SourceAssociationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTriageOutcomes: []types.NotificationFilterTriageOutcome{
+					types.NotificationFilterTriageOutcome("LINKED"),
+					types.NotificationFilterTriageOutcome("LINKED"),
 				},
 			},
 		},

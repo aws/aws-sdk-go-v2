@@ -1,0 +1,7 @@
+POST /service/CloudWatchOmniFrontend/operation/CreateProvisioningRolesForOrganization
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿x$agentCoreEvaluationRoleConfiguration¿ÿkclientTokeno__ClientToken__hdomainIdl__DomainId__x spaceDataAccessRoleConfiguration¿oincludePoliciesŸoMODEL_INFERENCEoMODEL_INFERENCEÿÿotargetAccountIds__TargetAccountId__ÿ

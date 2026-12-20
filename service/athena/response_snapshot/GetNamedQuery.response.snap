@@ -1,5 +1,4 @@
 200
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.GetNamedQuery
+Content-Type: application/json
 
-{"NamedQuery":{"Database":"__Database__","Description":"__Description__","Name":"__Name__","NamedQueryId":"__NamedQueryId__","QueryString":"__QueryString__","WorkGroup":"__WorkGroup__"}}
+{"NamedQuery":{"CompatibilityResult":{"Confidence":"NO_TRANSLATION_NEEDED","Id":"__Id__","ResultSummary":"__ResultSummary__","Status":"SUCCEEDED","TargetQuery":"__TargetQuery__"},"Database":"__Database__","Description":"__Description__","Name":"__Name__","NamedQueryId":"__NamedQueryId__","QueryString":"__QueryString__","WorkGroup":"__WorkGroup__"}}

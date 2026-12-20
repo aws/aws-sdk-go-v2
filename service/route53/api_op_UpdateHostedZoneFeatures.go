@@ -4,15 +4,24 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
+	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
 // Updates the features configuration for a hosted zone. This operation allows you
 // to enable or disable specific features for your hosted zone, such as accelerated
-// recovery.
+// recovery and public DNS fallback.
 //
 // Accelerated recovery enables you to update DNS records in your public hosted
 // zone even when the us-east-1 region is unavailable.
+//
+// Public DNS fallback enables Route 53 to retry a query against public DNS when a
+// query for a domain name in a private hosted zone matches no existing name (
+// NXDOMAIN ). Fallback does not occur when the name exists but has no record of
+// the requested type. Public DNS fallback is supported only for private hosted
+// zones.
 func (c *Client) UpdateHostedZoneFeatures(ctx context.Context, params *UpdateHostedZoneFeaturesInput, optFns ...func(*Options)) (*UpdateHostedZoneFeaturesOutput, error) {
 	if params == nil {
 		params = &UpdateHostedZoneFeaturesInput{}
@@ -36,11 +45,64 @@ type UpdateHostedZoneFeaturesInput struct {
 	// This member is required.
 	HostedZoneId *string
 
+	// Specify the Change Guardrails to turn on or off for the hosted zone. Each entry
+	// specifies the name of a guardrail and one of the following statuses:
+	//
+	//   - ENABLED : Turns on the guardrail.
+	//
+	//   - DISABLED : Turns off the guardrail.
+	//
+	// Guardrails that aren't in the request keep their current status.
+	//
+	// You can turn on an optional guardrail only if the tier of the hosted zone
+	// offers it. You can't turn off a guardrail that the tier includes, such as
+	// NS_FORMAT_CHECK . In either case, Route 53 returns an InvalidInput error.
+	ChangeGuardrails []types.ChangeGuardrail
+
+	// Specifies whether to validate the request without changing any features. Route
+	// 53 returns the same errors as for a real request, but doesn't change the hosted
+	// zone. The default is false .
+	DryRun bool
+
 	// Specifies whether to enable accelerated recovery for the hosted zone. Set to
 	// true to enable accelerated recovery, or false to disable it.
 	EnableAcceleratedRecovery *bool
 
+	// Specifies whether to enable public DNS fallback for the hosted zone. Set to true
+	// to enable public DNS fallback, or false to disable it.
+	//
+	// Public DNS fallback applies to the entire hosted zone and to all VPCs that are
+	// associated with it. To check whether a change has propagated, call GetHostedZone
+	// and review PublicDNSFallbackStatus in the response.
+	//
+	// Public DNS fallback is supported only for private hosted zones.
+	EnablePublicDNSFallback *bool
+
 	noSmithyDocumentSerde
+}
+
+func (v *UpdateHostedZoneFeaturesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateHostedZoneFeaturesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateHostedZoneFeaturesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChangeGuardrails != nil {
+		serializeChangeGuardrails(s, schemas.UpdateHostedZoneFeaturesRequest_ChangeGuardrails, v.ChangeGuardrails)
+	}
+	if v.DryRun != false {
+		s.WriteBool(schemas.UpdateHostedZoneFeaturesRequest_DryRun, v.DryRun)
+	}
+	if v.EnableAcceleratedRecovery != nil {
+		s.WriteBool(schemas.UpdateHostedZoneFeaturesRequest_EnableAcceleratedRecovery, *v.EnableAcceleratedRecovery)
+	}
+	if v.EnablePublicDNSFallback != nil {
+		s.WriteBool(schemas.UpdateHostedZoneFeaturesRequest_EnablePublicDNSFallback, *v.EnablePublicDNSFallback)
+	}
+	if v.HostedZoneId != nil {
+		s.WriteString(schemas.UpdateHostedZoneFeaturesRequest_HostedZoneId, *v.HostedZoneId)
+	}
 }
 
 type UpdateHostedZoneFeaturesOutput struct {
@@ -50,13 +112,26 @@ type UpdateHostedZoneFeaturesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateHostedZoneFeaturesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateHostedZoneFeaturesResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateHostedZoneFeaturesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *UpdateHostedZoneFeaturesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateHostedZoneFeaturesResponse, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateHostedZoneFeaturesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpUpdateHostedZoneFeatures{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateHostedZoneFeatures, schemas.UpdateHostedZoneFeaturesRequest, schemas.UpdateHostedZoneFeaturesResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpUpdateHostedZoneFeatures{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateHostedZoneFeatures, schemas.UpdateHostedZoneFeaturesRequest, schemas.UpdateHostedZoneFeaturesResponse), output: &UpdateHostedZoneFeaturesOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

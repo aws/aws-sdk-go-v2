@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -49,7 +51,41 @@ type UpdateConnectionGroupInput struct {
 	// [Enable IPv6]: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/distribution-web-values-specify.html#DownloadDistValuesEnableIPv6
 	Ipv6Enabled *bool
 
+	// The distribution whose certificate CloudFront uses for viewer requests that
+	// arrive on the connection group's Anycast static IPs without Server Name
+	// Indication (SNI).
+	ViewerFallback *types.ViewerFallback
+
 	noSmithyDocumentSerde
+}
+
+func (v *UpdateConnectionGroupInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateConnectionGroupRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateConnectionGroupInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AnycastIpListId != nil {
+		s.WriteString(schemas.UpdateConnectionGroupRequest_AnycastIpListId, *v.AnycastIpListId)
+	}
+	if v.Enabled != nil {
+		s.WriteBool(schemas.UpdateConnectionGroupRequest_Enabled, *v.Enabled)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.UpdateConnectionGroupRequest_Id, *v.Id)
+	}
+	if v.IfMatch != nil {
+		s.WriteString(schemas.UpdateConnectionGroupRequest_IfMatch, *v.IfMatch)
+	}
+	if v.Ipv6Enabled != nil {
+		s.WriteBool(schemas.UpdateConnectionGroupRequest_Ipv6Enabled, *v.Ipv6Enabled)
+	}
+	if v.ViewerFallback != nil {
+		s.WriteStruct(schemas.UpdateConnectionGroupRequest_ViewerFallback)
+		v.ViewerFallback.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 
 type UpdateConnectionGroupOutput struct {
@@ -66,13 +102,40 @@ type UpdateConnectionGroupOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateConnectionGroupOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateConnectionGroupResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateConnectionGroupOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConnectionGroup != nil {
+		s.WriteStruct(schemas.UpdateConnectionGroupResult_ConnectionGroup)
+		v.ConnectionGroup.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ETag != nil {
+		s.WriteString(schemas.UpdateConnectionGroupResult_ETag, *v.ETag)
+	}
+}
+func (v *UpdateConnectionGroupOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateConnectionGroupResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateConnectionGroupResult_ConnectionGroup:
+			v.ConnectionGroup = &types.ConnectionGroup{}
+			return v.ConnectionGroup.Deserialize(d)
+		case schemas.UpdateConnectionGroupResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.UpdateConnectionGroupResult_ETag, v.ETag)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateConnectionGroupMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpUpdateConnectionGroup{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateConnectionGroup, schemas.UpdateConnectionGroupRequest, schemas.UpdateConnectionGroupResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpUpdateConnectionGroup{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateConnectionGroup, schemas.UpdateConnectionGroupRequest, schemas.UpdateConnectionGroupResult), output: &UpdateConnectionGroupOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

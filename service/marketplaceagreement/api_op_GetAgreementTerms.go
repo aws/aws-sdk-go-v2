@@ -100,7 +100,9 @@ func (v *GetAgreementTermsOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *GetAgreementTermsOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAcceptedTermList(s, schemas.GetAgreementTermsOutput_acceptedTerms, v.AcceptedTerms)
+	if v.AcceptedTerms != nil {
+		serializeAcceptedTermList(s, schemas.GetAgreementTermsOutput_acceptedTerms, v.AcceptedTerms)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.GetAgreementTermsOutput_nextToken, *v.NextToken)
 	}
@@ -132,6 +134,9 @@ func (c *Client) addOperationGetAgreementTermsMiddlewares(stack *middleware.Stac
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

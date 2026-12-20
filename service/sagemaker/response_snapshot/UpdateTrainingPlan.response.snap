@@ -1,0 +1,5 @@
+200
+Content-Type: application/x-amz-json-1.1
+X-Amz-Target: SageMaker.UpdateTrainingPlan
+
+{"ResourceAssociations":[{"Status":"Pending","TargetResource":"training-job"},{"Status":"Pending","TargetResource":"training-job"}],"Status":"Pending","TargetResources":["training-job","training-job"],"TrainingPlanArn":"__TrainingPlanArn__"}

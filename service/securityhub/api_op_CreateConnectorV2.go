@@ -12,6 +12,9 @@ import (
 )
 
 // Grants permission to create a connectorV2 based on input parameters.
+//
+// To create an Azure connector, the Security Hub Essentials plan must be enabled
+// for your account. Otherwise, this operation returns an AccessDeniedException .
 func (c *Client) CreateConnectorV2(ctx context.Context, params *CreateConnectorV2Input, optFns ...func(*Options)) (*CreateConnectorV2Output, error) {
 	if params == nil {
 		params = &CreateConnectorV2Input{}
@@ -74,8 +77,12 @@ func (v *CreateConnectorV2Input) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.CreateConnectorV2Request_Name, *v.Name)
 	}
-	serializeProviderConfiguration(s, schemas.CreateConnectorV2Request_Provider, v.Provider)
-	serializeTagMap(s, schemas.CreateConnectorV2Request_Tags, v.Tags)
+	if v.Provider != nil {
+		serializeProviderConfiguration(s, schemas.CreateConnectorV2Request_Provider, v.Provider)
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.CreateConnectorV2Request_Tags, v.Tags)
+	}
 }
 
 type CreateConnectorV2Output struct {

@@ -128,10 +128,10 @@ type UpdateSMBFileShareInput struct {
 	// Deprecated: KMSEncrypted is deprecated, use EncryptionType instead.
 	KMSEncrypted *bool
 
-	// Optional. The Amazon Resource Name (ARN) of a symmetric customer master key
-	// (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not
-	// support asymmetric CMKs. This value must be set if KMSEncrypted is true , or if
-	// EncryptionType is SseKms or DsseKms .
+	// Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon
+	// S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys.
+	// This value must be set if KMSEncrypted is true , or if EncryptionType is SseKms
+	// or DsseKms .
 	KMSKey *string
 
 	// The notification policy of the file share. SettlingTimeInSeconds controls the
@@ -219,7 +219,9 @@ func (v *UpdateSMBFileShareInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AccessBasedEnumeration != nil {
 		s.WriteBool(schemas.UpdateSMBFileShareInput_AccessBasedEnumeration, *v.AccessBasedEnumeration)
 	}
-	serializeUserList(s, schemas.UpdateSMBFileShareInput_AdminUserList, v.AdminUserList)
+	if v.AdminUserList != nil {
+		serializeUserList(s, schemas.UpdateSMBFileShareInput_AdminUserList, v.AdminUserList)
+	}
 	if v.AuditDestinationARN != nil {
 		s.WriteString(schemas.UpdateSMBFileShareInput_AuditDestinationARN, *v.AuditDestinationARN)
 	}
@@ -246,7 +248,9 @@ func (v *UpdateSMBFileShareInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.GuessMIMETypeEnabled != nil {
 		s.WriteBool(schemas.UpdateSMBFileShareInput_GuessMIMETypeEnabled, *v.GuessMIMETypeEnabled)
 	}
-	serializeUserList(s, schemas.UpdateSMBFileShareInput_InvalidUserList, v.InvalidUserList)
+	if v.InvalidUserList != nil {
+		serializeUserList(s, schemas.UpdateSMBFileShareInput_InvalidUserList, v.InvalidUserList)
+	}
 	if v.KMSEncrypted != nil {
 		s.WriteBool(schemas.UpdateSMBFileShareInput_KMSEncrypted, *v.KMSEncrypted)
 	}
@@ -271,7 +275,9 @@ func (v *UpdateSMBFileShareInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SMBACLEnabled != nil {
 		s.WriteBool(schemas.UpdateSMBFileShareInput_SMBACLEnabled, *v.SMBACLEnabled)
 	}
-	serializeUserList(s, schemas.UpdateSMBFileShareInput_ValidUserList, v.ValidUserList)
+	if v.ValidUserList != nil {
+		serializeUserList(s, schemas.UpdateSMBFileShareInput_ValidUserList, v.ValidUserList)
+	}
 }
 
 // UpdateSMBFileShareOutput

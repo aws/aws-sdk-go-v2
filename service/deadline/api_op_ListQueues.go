@@ -28,7 +28,6 @@ func (c *Client) ListQueues(ctx context.Context, params *ListQueuesInput, optFns
 	return out, nil
 }
 
-// Shared pagination fields for List operation inputs (nextToken + maxResults).
 type ListQueuesInput struct {
 
 	// The farm ID of the queue.
@@ -48,11 +47,11 @@ type ListQueuesInput struct {
 
 	// The status of the queues listed.
 	//
-	//   - ACTIVE –The queues are active.
+	//   - ACTIVE - The queues are active.
 	//
-	//   - SCHEDULING –The queues are scheduling.
+	//   - SCHEDULING - The queues are scheduling.
 	//
-	//   - SCHEDULING_BLOCKED –The queue scheduling is blocked for these queues.
+	//   - SCHEDULING_BLOCKED - The queue scheduling is blocked for these queues.
 	Status types.QueueStatus
 
 	noSmithyDocumentSerde
@@ -82,7 +81,6 @@ func (v *ListQueuesInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 }
 
-// Shared pagination field for List operation outputs (nextToken).
 type ListQueuesOutput struct {
 
 	// The queues on the list.
@@ -114,7 +112,9 @@ func (v *ListQueuesOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListQueuesResponse_nextToken, *v.NextToken)
 	}
-	serializeQueueSummaries(s, schemas.ListQueuesResponse_queues, v.Queues)
+	if v.Queues != nil {
+		serializeQueueSummaries(s, schemas.ListQueuesResponse_queues, v.Queues)
+	}
 }
 func (v *ListQueuesOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ListQueuesResponse, func(s *smithy.Schema) error {

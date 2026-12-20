@@ -1,0 +1,7 @@
+POST /service/Context/operation/GetOntologyInduction
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿sontologyInductionIdw__OntologyInductionId__ÿ

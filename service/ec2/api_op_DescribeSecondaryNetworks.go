@@ -6,6 +6,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
@@ -40,23 +41,30 @@ type DescribeSecondaryNetworksInput struct {
 
 	// The filters. The following are the possible values:
 	//
-	//   - ipv4-cidr-block-association.association-id - The association ID for an IPv4
-	//   CIDR block associated with the secondary network.
+	//   - availability-zone – The Availability Zone of the secondary network.
 	//
-	//   - ipv4-cidr-block-association.cidr-block - An IPv4 CIDR block associated with
-	//   the secondary network.
-	//
-	//   - ipv4-cidr-block-association.state - The state of an IPv4 CIDR block
-	//   associated with the secondary network.
-	//
-	//   - owner-id - The ID of the Amazon Web Services account that owns the secondary
+	//   - availability-zone-id – The ID of the Availability Zone of the secondary
 	//   network.
 	//
-	//   - secondary-network-id - The ID of the secondary network.
+	//   - default-native-vlan – The default native VLAN ID of the secondary network.
 	//
-	//   - secondary-network-arn - The ARN of the secondary network.
+	//   - ipv4-cidr-block-association.association-id – The association ID for an IPv4
+	//   CIDR block associated with the secondary network.
 	//
-	//   - state - The state of the secondary network ( create-in-progress |
+	//   - ipv4-cidr-block-association.cidr-block – An IPv4 CIDR block associated with
+	//   the secondary network.
+	//
+	//   - ipv4-cidr-block-association.state – The state of an IPv4 CIDR block
+	//   associated with the secondary network.
+	//
+	//   - owner-id – The ID of the Amazon Web Services account that owns the secondary
+	//   network.
+	//
+	//   - secondary-network-id – The ID of the secondary network.
+	//
+	//   - secondary-network-arn – The ARN of the secondary network.
+	//
+	//   - state – The state of the secondary network ( create-in-progress |
 	//   create-complete | create-failed | delete-in-progress | delete-complete |
 	//   delete-failed ).
 	//
@@ -65,10 +73,12 @@ type DescribeSecondaryNetworksInput struct {
 	//   to find all resources that have a tag with the key Owner and the value TeamA ,
 	//   specify tag:Owner for the filter name and TeamA for the filter value.
 	//
-	//   - tag-key - The key of a tag assigned to the resource. Use this filter to find
+	//   - tag-key – The key of a tag assigned to the resource. Use this filter to find
 	//   all resources assigned a tag with a specific key, regardless of the tag value.
 	//
-	//   - type - The type of the secondary network ( rdma ).
+	//   - type – The type of the secondary network ( rdma | virtual-edge ).
+	//
+	//   - vlan-mode – The VLAN mode of the secondary network ( access ).
 	Filters []types.Filter
 
 	// The maximum number of results to return with a single call. To retrieve the
@@ -82,6 +92,30 @@ type DescribeSecondaryNetworksInput struct {
 	SecondaryNetworkIds []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *DescribeSecondaryNetworksInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeSecondaryNetworksRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeSecondaryNetworksInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.DescribeSecondaryNetworksRequest_DryRun, *v.DryRun)
+	}
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.DescribeSecondaryNetworksRequest_Filters, v.Filters)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.DescribeSecondaryNetworksRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeSecondaryNetworksRequest_NextToken, *v.NextToken)
+	}
+	if v.SecondaryNetworkIds != nil {
+		serializeSecondaryNetworkIdList(s, schemas.DescribeSecondaryNetworksRequest_SecondaryNetworkIds, v.SecondaryNetworkIds)
+	}
 }
 
 type DescribeSecondaryNetworksOutput struct {
@@ -99,13 +133,37 @@ type DescribeSecondaryNetworksOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeSecondaryNetworksOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeSecondaryNetworksResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeSecondaryNetworksOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeSecondaryNetworksResult_NextToken, *v.NextToken)
+	}
+	if v.SecondaryNetworks != nil {
+		serializeSecondaryNetworkList(s, schemas.DescribeSecondaryNetworksResult_SecondaryNetworks, v.SecondaryNetworks)
+	}
+}
+func (v *DescribeSecondaryNetworksOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeSecondaryNetworksResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeSecondaryNetworksResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeSecondaryNetworksResult_NextToken, v.NextToken)
+		case schemas.DescribeSecondaryNetworksResult_SecondaryNetworks:
+			return deserializeSecondaryNetworkList(d, schemas.DescribeSecondaryNetworksResult_SecondaryNetworks, &v.SecondaryNetworks)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeSecondaryNetworksMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDescribeSecondaryNetworks{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeSecondaryNetworks, schemas.DescribeSecondaryNetworksRequest, schemas.DescribeSecondaryNetworksResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDescribeSecondaryNetworks{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeSecondaryNetworks, schemas.DescribeSecondaryNetworksRequest, schemas.DescribeSecondaryNetworksResult), output: &DescribeSecondaryNetworksOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

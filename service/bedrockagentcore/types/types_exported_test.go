@@ -31,6 +31,42 @@ func ExampleABTestEvaluationConfig_outputUsage() {
 var _ []types.PerVariantOnlineEvaluationConfig
 var _ *string
 
+func ExampleAgentInvocationConfig_outputUsage() {
+	var union types.AgentInvocationConfig
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.AgentInvocationConfigMemberAgentCoreRuntime:
+		_ = v.Value // Value is types.AgentCoreRuntimeInvocation
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.AgentCoreRuntimeInvocation
+
+func ExampleAgentInvocationDetails_outputUsage() {
+	var union types.AgentInvocationDetails
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.AgentInvocationDetailsMemberAgentCoreRuntime:
+		_ = v.Value // Value is types.AgentCoreRuntimeInvocationDetails
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.AgentCoreRuntimeInvocationDetails
+
 func ExampleAgentTracesConfig_outputUsage() {
 	var union types.AgentTracesConfig
 	// type switches can be used to check the union value
@@ -385,6 +421,112 @@ var _ *string
 var _ *bool
 var _ *float64
 
+func ExampleGenerationFilterValue_outputUsage() {
+	var union types.GenerationFilterValue
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.GenerationFilterValueMemberBooleanValue:
+		_ = v.Value // Value is bool
+
+	case *types.GenerationFilterValueMemberDoubleValue:
+		_ = v.Value // Value is float64
+
+	case *types.GenerationFilterValueMemberStringValue:
+		_ = v.Value // Value is string
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *string
+var _ *bool
+var _ *float64
+
+func ExampleGenerationSelection_outputUsage() {
+	var union types.GenerationSelection
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.GenerationSelectionMemberFilters:
+		_ = v.Value // Value is types.GenerationFilters
+
+	case *types.GenerationSelectionMemberIdentifiers:
+		_ = v.Value // Value is types.GenerationIdentifiers
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.GenerationFilters
+var _ *types.GenerationIdentifiers
+
+func ExampleGenerationSelectionRecord_outputUsage() {
+	var union types.GenerationSelectionRecord
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.GenerationSelectionRecordMemberFilters:
+		_ = v.Value // Value is types.GenerationFilters
+
+	case *types.GenerationSelectionRecordMemberIdentifiers:
+		_ = v.Value // Value is types.GenerationIdentifierCounts
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.GenerationIdentifierCounts
+var _ *types.GenerationFilters
+
+func ExampleGenerationSource_outputUsage() {
+	var union types.GenerationSource
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.GenerationSourceMemberTraceGeneration:
+		_ = v.Value // Value is types.TraceGenerationSource
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.TraceGenerationSource
+
+func ExampleGenerationSourceRecord_outputUsage() {
+	var union types.GenerationSourceRecord
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.GenerationSourceRecordMemberTraceGeneration:
+		_ = v.Value // Value is types.TraceGenerationRecord
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.TraceGenerationRecord
+
 func ExampleGroundTruthSource_outputUsage() {
 	var union types.GroundTruthSource
 	// type switches can be used to check the union value
@@ -608,6 +750,28 @@ func ExampleHarnessReasoningContentBlockDelta_outputUsage() {
 
 var _ *string
 var _ []byte
+
+func ExampleHarnessRemoteMcpOutboundAuth_outputUsage() {
+	var union types.HarnessRemoteMcpOutboundAuth
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.HarnessRemoteMcpOutboundAuthMemberAwsIam:
+		_ = v.Value // Value is types.IamCredentialProvider
+
+	case *types.HarnessRemoteMcpOutboundAuthMemberNone:
+		_ = v.Value // Value is types.Unit
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.Unit
+var _ *types.IamCredentialProvider
 
 func ExampleHarnessSkill_outputUsage() {
 	var union types.HarnessSkill
@@ -1045,6 +1209,9 @@ func ExamplePaymentInput_outputUsage() {
 	var union types.PaymentInput
 	// type switches can be used to check the union value
 	switch v := union.(type) {
+	case *types.PaymentInputMemberAwsBillingX402:
+		_ = v.Value // Value is types.AwsBillingX402PaymentInput
+
 	case *types.PaymentInputMemberCryptoX402:
 		_ = v.Value // Value is types.CryptoX402PaymentInput
 
@@ -1060,6 +1227,7 @@ func ExamplePaymentInput_outputUsage() {
 	}
 }
 
+var _ *types.AwsBillingX402PaymentInput
 var _ *types.MppPaymentInput
 var _ *types.CryptoX402PaymentInput
 
@@ -1085,6 +1253,9 @@ func ExamplePaymentOutput_outputUsage() {
 	var union types.PaymentOutput
 	// type switches can be used to check the union value
 	switch v := union.(type) {
+	case *types.PaymentOutputMemberAwsBillingX402:
+		_ = v.Value // Value is types.AwsBillingX402PaymentOutput
+
 	case *types.PaymentOutputMemberCryptoX402:
 		_ = v.Value // Value is types.CryptoX402PaymentOutput
 
@@ -1101,6 +1272,7 @@ func ExamplePaymentOutput_outputUsage() {
 }
 
 var _ *types.CryptoX402PaymentOutput
+var _ *types.AwsBillingX402PaymentOutput
 var _ *types.MppPaymentOutput
 
 func ExamplePaymentTokenRequestInput_outputUsage() {
@@ -1110,8 +1282,14 @@ func ExamplePaymentTokenRequestInput_outputUsage() {
 	case *types.PaymentTokenRequestInputMemberCoinbaseCdpTokenRequest:
 		_ = v.Value // Value is types.CoinbaseCdpTokenRequestInput
 
+	case *types.PaymentTokenRequestInputMemberPayPalTokenRequest:
+		_ = v.Value // Value is types.PayPalTokenRequestInput
+
 	case *types.PaymentTokenRequestInputMemberStripePrivyTokenRequest:
 		_ = v.Value // Value is types.StripePrivyTokenRequestInput
+
+	case *types.PaymentTokenRequestInputMemberStripeTokenRequest:
+		_ = v.Value // Value is types.StripeTokenRequestInput
 
 	case *types.UnknownUnionMember:
 		fmt.Println("unknown tag:", v.Tag)
@@ -1124,6 +1302,8 @@ func ExamplePaymentTokenRequestInput_outputUsage() {
 
 var _ *types.StripePrivyTokenRequestInput
 var _ *types.CoinbaseCdpTokenRequestInput
+var _ *types.PayPalTokenRequestInput
+var _ *types.StripeTokenRequestInput
 
 func ExamplePaymentTokenResponseOutput_outputUsage() {
 	var union types.PaymentTokenResponseOutput
@@ -1132,8 +1312,14 @@ func ExamplePaymentTokenResponseOutput_outputUsage() {
 	case *types.PaymentTokenResponseOutputMemberCoinbaseCdpTokenResponse:
 		_ = v.Value // Value is types.CoinbaseCdpTokenResponseOutput
 
+	case *types.PaymentTokenResponseOutputMemberPayPalTokenResponse:
+		_ = v.Value // Value is types.PayPalTokenResponseOutput
+
 	case *types.PaymentTokenResponseOutputMemberStripePrivyTokenResponse:
 		_ = v.Value // Value is types.StripePrivyTokenResponseOutput
+
+	case *types.PaymentTokenResponseOutputMemberStripeTokenResponse:
+		_ = v.Value // Value is types.StripeTokenResponseOutput
 
 	case *types.UnknownUnionMember:
 		fmt.Println("unknown tag:", v.Tag)
@@ -1144,8 +1330,10 @@ func ExamplePaymentTokenResponseOutput_outputUsage() {
 	}
 }
 
+var _ *types.PayPalTokenResponseOutput
 var _ *types.CoinbaseCdpTokenResponseOutput
 var _ *types.StripePrivyTokenResponseOutput
+var _ *types.StripeTokenResponseOutput
 
 func ExampleProxy_outputUsage() {
 	var union types.Proxy
@@ -1226,6 +1414,28 @@ func ExampleRecommendationResult_outputUsage() {
 
 var _ *types.SystemPromptRecommendationResult
 var _ *types.ToolDescriptionRecommendationResult
+
+func ExampleRecordExpirySpecification_outputUsage() {
+	var union types.RecordExpirySpecification
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.RecordExpirySpecificationMemberAction:
+		_ = v.Value // Value is types.RecordExpiryAction
+
+	case *types.RecordExpirySpecificationMemberRecordExpiryDurationDays:
+		_ = v.Value // Value is int32
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ types.RecordExpiryAction
+var _ *int32
 
 func ExampleResourceLocation_outputUsage() {
 	var union types.ResourceLocation
@@ -1364,6 +1574,32 @@ func ExampleToolsFileSystemConfiguration_outputUsage() {
 
 var _ *types.S3FilesConfiguration
 var _ *types.EfsConfiguration
+
+func ExampleTraceSourceConfig_outputUsage() {
+	var union types.TraceSourceConfig
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.TraceSourceConfigMemberBatchEvaluation:
+		_ = v.Value // Value is types.BatchEvaluationSourceConfig
+
+	case *types.TraceSourceConfigMemberCloudWatchLogs:
+		_ = v.Value // Value is types.CloudWatchLogsSourceConfig
+
+	case *types.TraceSourceConfigMemberOnlineEvaluation:
+		_ = v.Value // Value is types.OnlineEvaluationSourceConfig
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.OnlineEvaluationSourceConfig
+var _ *types.BatchEvaluationSourceConfig
+var _ *types.CloudWatchLogsSourceConfig
 
 func ExampleUserIdentifier_outputUsage() {
 	var union types.UserIdentifier

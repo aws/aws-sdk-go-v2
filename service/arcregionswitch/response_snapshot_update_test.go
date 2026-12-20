@@ -204,11 +204,13 @@ func TestUpdateResponseSnapshot_CreatePlan(t *testing.T) {
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 										{
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 									},
 									RetryIntervalMinutes: ptr.Float32(1.0),
@@ -231,11 +233,13 @@ func TestUpdateResponseSnapshot_CreatePlan(t *testing.T) {
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 										{
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 									},
 									RetryIntervalMinutes: ptr.Float32(1.0),
@@ -265,11 +269,13 @@ func TestUpdateResponseSnapshot_CreatePlan(t *testing.T) {
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 										{
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 									},
 									RetryIntervalMinutes: ptr.Float32(1.0),
@@ -292,11 +298,13 @@ func TestUpdateResponseSnapshot_CreatePlan(t *testing.T) {
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 										{
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 									},
 									RetryIntervalMinutes: ptr.Float32(1.0),
@@ -448,11 +456,13 @@ func TestUpdateResponseSnapshot_GetPlan(t *testing.T) {
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 										{
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 									},
 									RetryIntervalMinutes: ptr.Float32(1.0),
@@ -475,11 +485,13 @@ func TestUpdateResponseSnapshot_GetPlan(t *testing.T) {
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 										{
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 									},
 									RetryIntervalMinutes: ptr.Float32(1.0),
@@ -509,11 +521,13 @@ func TestUpdateResponseSnapshot_GetPlan(t *testing.T) {
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 										{
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 									},
 									RetryIntervalMinutes: ptr.Float32(1.0),
@@ -536,11 +550,13 @@ func TestUpdateResponseSnapshot_GetPlan(t *testing.T) {
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 										{
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 									},
 									RetryIntervalMinutes: ptr.Float32(1.0),
@@ -753,11 +769,13 @@ func TestUpdateResponseSnapshot_GetPlanExecution(t *testing.T) {
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 										{
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 									},
 									RetryIntervalMinutes: ptr.Float32(1.0),
@@ -780,11 +798,13 @@ func TestUpdateResponseSnapshot_GetPlanExecution(t *testing.T) {
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 										{
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 									},
 									RetryIntervalMinutes: ptr.Float32(1.0),
@@ -814,11 +834,13 @@ func TestUpdateResponseSnapshot_GetPlanExecution(t *testing.T) {
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 										{
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 									},
 									RetryIntervalMinutes: ptr.Float32(1.0),
@@ -841,11 +863,13 @@ func TestUpdateResponseSnapshot_GetPlanExecution(t *testing.T) {
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 										{
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 									},
 									RetryIntervalMinutes: ptr.Float32(1.0),
@@ -995,11 +1019,13 @@ func TestUpdateResponseSnapshot_GetPlanInRegion(t *testing.T) {
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 										{
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 									},
 									RetryIntervalMinutes: ptr.Float32(1.0),
@@ -1022,11 +1048,13 @@ func TestUpdateResponseSnapshot_GetPlanInRegion(t *testing.T) {
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 										{
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 									},
 									RetryIntervalMinutes: ptr.Float32(1.0),
@@ -1056,11 +1084,13 @@ func TestUpdateResponseSnapshot_GetPlanInRegion(t *testing.T) {
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 										{
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 									},
 									RetryIntervalMinutes: ptr.Float32(1.0),
@@ -1083,11 +1113,13 @@ func TestUpdateResponseSnapshot_GetPlanInRegion(t *testing.T) {
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 										{
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 									},
 									RetryIntervalMinutes: ptr.Float32(1.0),
@@ -1679,11 +1711,13 @@ func TestUpdateResponseSnapshot_UpdatePlan(t *testing.T) {
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 										{
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 									},
 									RetryIntervalMinutes: ptr.Float32(1.0),
@@ -1706,11 +1740,13 @@ func TestUpdateResponseSnapshot_UpdatePlan(t *testing.T) {
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 										{
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 									},
 									RetryIntervalMinutes: ptr.Float32(1.0),
@@ -1740,11 +1776,13 @@ func TestUpdateResponseSnapshot_UpdatePlan(t *testing.T) {
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 										{
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 									},
 									RetryIntervalMinutes: ptr.Float32(1.0),
@@ -1767,11 +1805,13 @@ func TestUpdateResponseSnapshot_UpdatePlan(t *testing.T) {
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 										{
 											CrossAccountRole: ptr.String("__CrossAccountRole__"),
 											ExternalId:       ptr.String("__ExternalId__"),
 											Arn:              ptr.String("__Arn__"),
+											Payload:          ptr.String("__Payload__"),
 										},
 									},
 									RetryIntervalMinutes: ptr.Float32(1.0),
@@ -2074,6 +2114,33 @@ func TestUpdateResponseSnapshot_Error_ResourceNotFoundException(t *testing.T) {
 	}
 	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("ResourceNotFoundException.error", 404, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_RetryableConflictException(t *testing.T) {
+	want := &types.RetryableConflictException{
+		Message:      ptr.String("__Message__"),
+		ResourceId:   ptr.String("__ResourceId__"),
+		ResourceType: ptr.String("__ResourceType__"),
+	}
+	proto := rpcv2.NewCBOR(schemas.ArcRegionSwitch)
+	opSchema := smithy.NewOperationSchema(schemas.UpdatePlan, schemas.RetryableConflictException, schemas.RetryableConflictException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("RetryableConflictException.error", 409, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }

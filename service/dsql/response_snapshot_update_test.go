@@ -153,6 +153,7 @@ func TestUpdateResponseSnapshot_CreateCluster(t *testing.T) {
 				"__Member__",
 				"__Member__",
 			},
+			MultiRegionEnabled: ptr.Bool(true),
 		},
 		EncryptionDetails: &types.EncryptionDetails{
 			EncryptionType:   types.EncryptionType("AWS_OWNED_KMS_KEY"),
@@ -161,6 +162,24 @@ func TestUpdateResponseSnapshot_CreateCluster(t *testing.T) {
 		},
 		DeletionProtectionEnabled: ptr.Bool(true),
 		Endpoint:                  ptr.String("__Endpoint__"),
+		RecoveryDetails: &types.RecoveryDetails{
+			EarliestRecoverableTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			RecoveryPeriodInDays:    ptr.Int32(1),
+			RecoverableUntil:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+		Source: &types.ClusterSourceDetailsMemberPointInTime{
+			Value: types.PointInTimeSourceDetails{
+				SourceClusterArn: ptr.String("__SourceClusterArn__"),
+			},
+		},
+		MetricGroups: []types.MetricGroupResponse{
+			{
+				MetricGroup: types.MetricGroup("STATEMENT_STATISTICS"),
+			},
+			{
+				MetricGroup: types.MetricGroup("STATEMENT_STATISTICS"),
+			},
+		},
 	}
 	proto := restjson1.New(schemas.DSQL)
 	opSchema := smithy.NewOperationSchema(schemas.CreateCluster, schemas.CreateClusterOutput, schemas.CreateClusterOutput)
@@ -298,12 +317,14 @@ func TestUpdateResponseSnapshot_GetCluster(t *testing.T) {
 		Status:                    types.ClusterStatus("CREATING"),
 		CreationTime:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		DeletionProtectionEnabled: ptr.Bool(true),
+		DeletionTime:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		MultiRegionProperties: &types.MultiRegionProperties{
 			WitnessRegion: ptr.String("__WitnessRegion__"),
 			Clusters: []string{
 				"__Member__",
 				"__Member__",
 			},
+			MultiRegionEnabled: ptr.Bool(true),
 		},
 		Tags: map[string]string{
 			"key0": "__Value__",
@@ -314,6 +335,28 @@ func TestUpdateResponseSnapshot_GetCluster(t *testing.T) {
 			EncryptionStatus: types.EncryptionStatus("ENABLED"),
 		},
 		Endpoint: ptr.String("__Endpoint__"),
+		RecoveryDetails: &types.RecoveryDetails{
+			EarliestRecoverableTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			RecoveryPeriodInDays:    ptr.Int32(1),
+			RecoverableUntil:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+		Source: &types.ClusterSourceDetailsMemberPointInTime{
+			Value: types.PointInTimeSourceDetails{
+				SourceClusterArn: ptr.String("__SourceClusterArn__"),
+			},
+		},
+		CreationProgressPercent: ptr.Int32(1),
+		StatusReason: &types.ClusterStatusReason{
+			Error: types.ClusterStatusReasonCode("SOURCE_CMK_INACCESSIBLE"),
+		},
+		MetricGroups: []types.MetricGroupResponse{
+			{
+				MetricGroup: types.MetricGroup("STATEMENT_STATISTICS"),
+			},
+			{
+				MetricGroup: types.MetricGroup("STATEMENT_STATISTICS"),
+			},
+		},
 	}
 	proto := restjson1.New(schemas.DSQL)
 	opSchema := smithy.NewOperationSchema(schemas.GetCluster, schemas.GetClusterOutput, schemas.GetClusterOutput)
@@ -708,7 +751,7 @@ func TestUpdateResponseSnapshot_Error_ResourceNotFoundException(t *testing.T) {
 		ResourceType: ptr.String("__ResourceType__"),
 	}
 	proto := restjson1.New(schemas.DSQL)
-	opSchema := smithy.NewOperationSchema(schemas.CreateStream, schemas.ResourceNotFoundException, schemas.ResourceNotFoundException)
+	opSchema := smithy.NewOperationSchema(schemas.CreateCluster, schemas.ResourceNotFoundException, schemas.ResourceNotFoundException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)

@@ -10,9 +10,9 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Associate a configuration set with a dedicated IP pool. You can use dedicated
-// IP pools to create groups of dedicated IP addresses for sending specific types
-// of email.
+// Specify the delivery options for a configuration set. You can associate the
+// configuration set with a dedicated IP pool, and set its TLS policy, maximum
+// delivery time, and shared pool delivery mode.
 func (c *Client) PutConfigurationSetDeliveryOptions(ctx context.Context, params *PutConfigurationSetDeliveryOptionsInput, optFns ...func(*Options)) (*PutConfigurationSetDeliveryOptionsOutput, error) {
 	if params == nil {
 		params = &PutConfigurationSetDeliveryOptionsInput{}
@@ -28,10 +28,10 @@ func (c *Client) PutConfigurationSetDeliveryOptions(ctx context.Context, params 
 	return out, nil
 }
 
-// A request to associate a configuration set with a dedicated IP pool.
+// A request to change the delivery options for a configuration set.
 type PutConfigurationSetDeliveryOptionsInput struct {
 
-	// The name of the configuration set to associate with a dedicated IP pool.
+	// The name of the configuration set to change the delivery options for.
 	//
 	// This member is required.
 	ConfigurationSetName *string
@@ -44,9 +44,27 @@ type PutConfigurationSetDeliveryOptionsInput struct {
 	// The name of the dedicated IP pool to associate with the configuration set.
 	SendingPoolName *string
 
+	// The shared pool delivery mode for email that you send with the configuration
+	// set from shared IP addresses. This setting overrides the shared pool delivery
+	// mode of your account. Can be one of the following:
+	//
+	//   - GLOBAL – Amazon SES delivers from your sending Region first and, when it
+	//   improves your deliverability, also uses Amazon SES shared IP addresses with
+	//   established sending history in other Amazon Web Services Regions within the same
+	//   Amazon Web Services partition.
+	//
+	//   - REGIONAL – Amazon SES delivers your email only from shared IP addresses in
+	//   your sending Region.
+	//
+	//   - ACCOUNT – The configuration set uses the shared pool delivery mode of your
+	//   account.
+	//
+	// If you don't specify a value, the current value doesn't change.
+	SharedPoolDeliveryMode types.SharedPoolDeliveryMode
+
 	// Specifies whether messages that use the configuration set are required to use
-	// Transport Layer Security (TLS). If the value is Require , messages are only
-	// delivered if a TLS connection can be established. If the value is Optional ,
+	// Transport Layer Security (TLS). If the value is REQUIRE , messages are only
+	// delivered if a TLS connection can be established. If the value is OPTIONAL ,
 	// messages can be delivered in plain text if a TLS connection can't be
 	// established.
 	TlsPolicy types.TlsPolicy
@@ -69,6 +87,9 @@ func (v *PutConfigurationSetDeliveryOptionsInput) SerializeMembers(s smithy.Shap
 	}
 	if v.SendingPoolName != nil {
 		s.WriteString(schemas.PutConfigurationSetDeliveryOptionsRequest_SendingPoolName, *v.SendingPoolName)
+	}
+	if v.SharedPoolDeliveryMode != "" {
+		s.WriteString(schemas.PutConfigurationSetDeliveryOptionsRequest_SharedPoolDeliveryMode, string(v.SharedPoolDeliveryMode))
 	}
 	if v.TlsPolicy != "" {
 		s.WriteString(schemas.PutConfigurationSetDeliveryOptionsRequest_TlsPolicy, string(v.TlsPolicy))

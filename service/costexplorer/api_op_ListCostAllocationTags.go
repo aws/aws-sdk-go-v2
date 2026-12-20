@@ -11,8 +11,8 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Get a list of cost allocation tags. All inputs in the API are optional and
-// serve as filters. By default, all cost allocation tags are returned.
+// Lists cost allocation tags. All inputs in the API are optional and serve as
+// filters. By default, the operation returns all cost allocation tags.
 func (c *Client) ListCostAllocationTags(ctx context.Context, params *ListCostAllocationTagsInput, optFns ...func(*Options)) (*ListCostAllocationTagsOutput, error) {
 	if params == nil {
 		params = &ListCostAllocationTagsInput{}
@@ -42,13 +42,19 @@ type ListCostAllocationTagsInput struct {
 	// The status of cost allocation tag keys that are returned for this request.
 	Status types.CostAllocationTagStatus
 
-	// The list of cost allocation tag keys that are returned for this request.
+	// The request returns only the cost allocation tag keys in this list. Each key
+	// must match exactly, including case and any prefix. List each key only once.
+	// Otherwise, the request fails with a ValidationException .
 	TagKeys []string
 
-	// The type of CostAllocationTag object that are returned for this request. The
-	// AWSGenerated type tags are tags that Amazon Web Services defines and applies to
-	// support Amazon Web Services resources for cost allocation purposes. The
-	// UserDefined type tags are tags that you define, create, and apply to resources.
+	// The request returns only CostAllocationTag objects of this type. The tag type
+	// depends on the key:
+	//
+	// AWSGenerated The key starts with aws: . Amazon Web Services defines and applies
+	// these tags to supported Amazon Web Services resources for cost allocation
+	// purposes.
+	//
+	// UserDefined The key doesn't start with aws: .
 	Type types.CostAllocationTagType
 
 	noSmithyDocumentSerde
@@ -70,7 +76,9 @@ func (v *ListCostAllocationTagsInput) SerializeMembers(s smithy.ShapeSerializer)
 	if v.Status != "" {
 		s.WriteString(schemas.ListCostAllocationTagsRequest_Status, string(v.Status))
 	}
-	serializeCostAllocationTagKeyList(s, schemas.ListCostAllocationTagsRequest_TagKeys, v.TagKeys)
+	if v.TagKeys != nil {
+		serializeCostAllocationTagKeyList(s, schemas.ListCostAllocationTagsRequest_TagKeys, v.TagKeys)
+	}
 	if v.Type != "" {
 		s.WriteString(schemas.ListCostAllocationTagsRequest_Type, string(v.Type))
 	}
@@ -100,7 +108,9 @@ func (v *ListCostAllocationTagsOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ListCostAllocationTagsOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCostAllocationTagList(s, schemas.ListCostAllocationTagsResponse_CostAllocationTags, v.CostAllocationTags)
+	if v.CostAllocationTags != nil {
+		serializeCostAllocationTagList(s, schemas.ListCostAllocationTagsResponse_CostAllocationTags, v.CostAllocationTags)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListCostAllocationTagsResponse_NextToken, *v.NextToken)
 	}

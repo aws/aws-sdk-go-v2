@@ -26,8 +26,8 @@ import (
 // The CLI doesn't support streaming operations in Amazon Bedrock, including
 // ConverseStream .
 //
-// Amazon Bedrock doesn't store any text, images, or documents that you provide as
-// content. The data is only used to generate the response.
+// Data retention for this request depends on the applicable account or project
+// configuration and the model's data retention policy.
 //
 // You can submit a prompt by including it in the messages field, specifying the
 // modelId of a foundation model or inference profile to run inference on it, and
@@ -50,7 +50,9 @@ import (
 // Guide.
 //
 // This operation requires permission for the bedrock:InvokeModelWithResponseStream
-// action.
+// action on both the inference target and the project. If you omit
+// projectIdentifier or specify default , this includes permission on the default
+// project for your account.
 //
 // To deny all inference access to resources that you specify in the modelId
 // field, you need to deny access to the bedrock:InvokeModel and
@@ -160,6 +162,16 @@ type ConverseStreamInput struct {
 	// Model performance settings for the request.
 	PerformanceConfig *types.PerformanceConfiguration
 
+	// The ID or Amazon Resource Name (ARN) of the project to use for this invocation.
+	// The project must be active and belong to your AWS account and the AWS Region to
+	// which you send the request. Specify default or omit this field to use the
+	// default project for your account.
+	//
+	// For a non-default project, the inference target must resolve to a foundation
+	// model or system-defined inference profile. Application inference profiles don't
+	// support non-default projects.
+	ProjectIdentifier *string
+
 	// Contains a map of variables in a prompt from Prompt management to objects
 	// containing the values to fill in for them when running model invocation. This
 	// field is ignored if you don't specify a prompt resource in the modelId field.
@@ -196,7 +208,9 @@ func (v *ConverseStreamInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AdditionalModelRequestFields != nil {
 		s.WriteDocument(schemas.ConverseStreamRequest_additionalModelRequestFields, &smithydocument.Opaque{Value: v.AdditionalModelRequestFields})
 	}
-	serializeAdditionalModelResponseFieldPaths(s, schemas.ConverseStreamRequest_additionalModelResponseFieldPaths, v.AdditionalModelResponseFieldPaths)
+	if v.AdditionalModelResponseFieldPaths != nil {
+		serializeAdditionalModelResponseFieldPaths(s, schemas.ConverseStreamRequest_additionalModelResponseFieldPaths, v.AdditionalModelResponseFieldPaths)
+	}
 	if v.GuardrailConfig != nil {
 		s.WriteStruct(schemas.ConverseStreamRequest_guardrailConfig)
 		v.GuardrailConfig.SerializeMembers(s)
@@ -207,7 +221,9 @@ func (v *ConverseStreamInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.InferenceConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeMessages(s, schemas.ConverseStreamRequest_messages, v.Messages)
+	if v.Messages != nil {
+		serializeMessages(s, schemas.ConverseStreamRequest_messages, v.Messages)
+	}
 	if v.ModelId != nil {
 		s.WriteString(schemas.ConverseStreamRequest_modelId, *v.ModelId)
 	}
@@ -221,14 +237,23 @@ func (v *ConverseStreamInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.PerformanceConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializePromptVariableMap(s, schemas.ConverseStreamRequest_promptVariables, v.PromptVariables)
-	serializeRequestMetadata(s, schemas.ConverseStreamRequest_requestMetadata, v.RequestMetadata)
+	if v.ProjectIdentifier != nil {
+		s.WriteString(schemas.ConverseStreamRequest_projectIdentifier, *v.ProjectIdentifier)
+	}
+	if v.PromptVariables != nil {
+		serializePromptVariableMap(s, schemas.ConverseStreamRequest_promptVariables, v.PromptVariables)
+	}
+	if v.RequestMetadata != nil {
+		serializeRequestMetadata(s, schemas.ConverseStreamRequest_requestMetadata, v.RequestMetadata)
+	}
 	if v.ServiceTier != nil {
 		s.WriteStruct(schemas.ConverseStreamRequest_serviceTier)
 		v.ServiceTier.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeSystemContentBlocks(s, schemas.ConverseStreamRequest_system, v.System)
+	if v.System != nil {
+		serializeSystemContentBlocks(s, schemas.ConverseStreamRequest_system, v.System)
+	}
 	if v.ToolConfig != nil {
 		s.WriteStruct(schemas.ConverseStreamRequest_toolConfig)
 		v.ToolConfig.SerializeMembers(s)

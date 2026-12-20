@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CreateAccessGrantResult xmlns="http://awss3control.amazonaws.com/doc/2018-08-20/"><AccessGrantArn>__AccessGrantArn__</AccessGrantArn><AccessGrantId>__AccessGrantId__</AccessGrantId><AccessGrantsLocationConfiguration><S3SubPrefix>__S3SubPrefix__</S3SubPrefix></AccessGrantsLocationConfiguration><AccessGrantsLocationId>__AccessGrantsLocationId__</AccessGrantsLocationId><ApplicationArn>__ApplicationArn__</ApplicationArn><CreatedAt>2000-01-01T00:00:00Z</CreatedAt><GrantScope>__GrantScope__</GrantScope><Grantee><GranteeIdentifier>__GranteeIdentifier__</GranteeIdentifier><GranteeType>DIRECTORY_USER</GranteeType></Grantee><Permission>READ</Permission></CreateAccessGrantResult>

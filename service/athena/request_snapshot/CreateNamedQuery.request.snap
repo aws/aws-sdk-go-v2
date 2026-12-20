@@ -1,6 +1,5 @@
-POST /
+POST /named-queries
 
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.CreateNamedQuery
+Content-Type: application/json
 
 {"ClientRequestToken":"__ClientRequestToken__","Database":"__Database__","Description":"__Description__","Name":"__Name__","QueryString":"__QueryString__","WorkGroup":"__WorkGroup__"}

@@ -4,3850 +4,4270 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AcceptAgreementCancellationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AcceptAgreementCancellationRequest",
-}, smithy.ShapeTypeOperation, 0)
-
-var AcceptAgreementPaymentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AcceptAgreementPaymentRequest",
-}, smithy.ShapeTypeOperation, 0)
-
-var AcceptAgreementRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AcceptAgreementRequest",
-}, smithy.ShapeTypeOperation, 0)
-
-var BatchCreateBillingAdjustmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "BatchCreateBillingAdjustmentRequest",
-}, smithy.ShapeTypeOperation, 0)
-
-var CancelAgreement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "CancelAgreement",
-}, smithy.ShapeTypeOperation, 0)
-
-var CancelAgreementCancellationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "CancelAgreementCancellationRequest",
-}, smithy.ShapeTypeOperation, 0)
-
-var CancelAgreementPaymentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "CancelAgreementPaymentRequest",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateAgreementRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "CreateAgreementRequest",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeAgreement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "DescribeAgreement",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetAgreementCancellationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "GetAgreementCancellationRequest",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetAgreementEntitlements = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "GetAgreementEntitlements",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetAgreementPaymentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "GetAgreementPaymentRequest",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetAgreementTerms = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "GetAgreementTerms",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetBillingAdjustmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "GetBillingAdjustmentRequest",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAgreementCancellationRequests = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ListAgreementCancellationRequests",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAgreementCharges = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ListAgreementCharges",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAgreementInvoiceLineItems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ListAgreementInvoiceLineItems",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAgreementPaymentRequests = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ListAgreementPaymentRequests",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListBillingAdjustmentRequests = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ListBillingAdjustmentRequests",
-}, smithy.ShapeTypeOperation, 0)
-
-var RejectAgreementCancellationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "RejectAgreementCancellationRequest",
-}, smithy.ShapeTypeOperation, 0)
-
-var RejectAgreementPaymentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "RejectAgreementPaymentRequest",
-}, smithy.ShapeTypeOperation, 0)
-
-var SearchAgreements = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "SearchAgreements",
-}, smithy.ShapeTypeOperation, 0)
-
-var SendAgreementCancellationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "SendAgreementCancellationRequest",
-}, smithy.ShapeTypeOperation, 0)
-
-var SendAgreementPaymentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "SendAgreementPaymentRequest",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdatePurchaseOrders = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "UpdatePurchaseOrders",
-}, smithy.ShapeTypeOperation, 0)
-
-var _AWSMPCommerceService_v20200301 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AWSMPCommerceService_v20200301",
-}, smithy.ShapeTypeService, 0)
-
-var AWSMPCommerceService_v20200301 = smithy.NewServiceSchema(_AWSMPCommerceService_v20200301, "2020-03-01")
-
-var AcceptedTerm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AcceptedTerm",
-}, smithy.ShapeTypeUnion, 13)
-var AcceptedTerm_legalTerm *smithy.Schema
-
-var AcceptedTerm_supportTerm *smithy.Schema
-
-var AcceptedTerm_renewalTerm *smithy.Schema
-
-var AcceptedTerm_usageBasedPricingTerm *smithy.Schema
-
-var AcceptedTerm_configurableUpfrontPricingTerm *smithy.Schema
-
-var AcceptedTerm_byolPricingTerm *smithy.Schema
-
-var AcceptedTerm_recurringPaymentTerm *smithy.Schema
-
-var AcceptedTerm_validityTerm *smithy.Schema
-
-var AcceptedTerm_paymentScheduleTerm *smithy.Schema
-
-var AcceptedTerm_freeTrialPricingTerm *smithy.Schema
-
-var AcceptedTerm_fixedUpfrontPricingTerm *smithy.Schema
-
-var AcceptedTerm_variablePaymentTerm *smithy.Schema
-
-var AcceptedTerm_netPaymentTerm *smithy.Schema
-
-var _AcceptedTermList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AcceptedTermList",
-}, smithy.ShapeTypeList, 1)
-var _AcceptedTermList_member *smithy.Schema
-
-var Acceptor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "Acceptor",
-}, smithy.ShapeTypeStructure, 1)
-var Acceptor_accountId *smithy.Schema
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_requestId *smithy.Schema
-
-var AccessDeniedException_message *smithy.Schema
-
-var AccessDeniedException_reason *smithy.Schema
-
-var AccessDeniedExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AccessDeniedExceptionReason",
-}, smithy.ShapeTypeEnum, 5)
-var AccessDeniedExceptionReason_INVALID_ACCOUNT_STATE *smithy.Schema
-
-var AccessDeniedExceptionReason_DENIED_BY_PRIVATE_MARKETPLACE_POLICY *smithy.Schema
-
-var AccessDeniedExceptionReason_FAILED_KYC_COMPLIANCE *smithy.Schema
-
-var AccessDeniedExceptionReason_MISSING_MFA *smithy.Schema
-
-var AccessDeniedExceptionReason_INVALID_ACCESS *smithy.Schema
-
-var _AgreementCancellationRequestCancellationReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AgreementCancellationRequestCancellationReason",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _AgreementCancellationRequestDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AgreementCancellationRequestDescription",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _AgreementCancellationRequestId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AgreementCancellationRequestId",
-}, smithy.ShapeTypeString, 0)
-
-var AgreementCancellationRequestReasonCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AgreementCancellationRequestReasonCode",
-}, smithy.ShapeTypeEnum, 8)
-var AgreementCancellationRequestReasonCode_INCORRECT_TERMS_ACCEPTED *smithy.Schema
-
-var AgreementCancellationRequestReasonCode_REPLACING_AGREEMENT *smithy.Schema
-
-var AgreementCancellationRequestReasonCode_TEST_AGREEMENT *smithy.Schema
-
-var AgreementCancellationRequestReasonCode_ALTERNATIVE_PROCUREMENT_CHANNEL *smithy.Schema
-
-var AgreementCancellationRequestReasonCode_PRODUCT_DISCONTINUED *smithy.Schema
-
-var AgreementCancellationRequestReasonCode_UNINTENDED_RENEWAL *smithy.Schema
-
-var AgreementCancellationRequestReasonCode_BUYER_DISSATISFACTION *smithy.Schema
-
-var AgreementCancellationRequestReasonCode_OTHER *smithy.Schema
-
-var _AgreementCancellationRequestRejectionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AgreementCancellationRequestRejectionReason",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var AgreementCancellationRequestStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AgreementCancellationRequestStatus",
-}, smithy.ShapeTypeEnum, 5)
-var AgreementCancellationRequestStatus_PENDING_APPROVAL *smithy.Schema
-
-var AgreementCancellationRequestStatus_APPROVED *smithy.Schema
-
-var AgreementCancellationRequestStatus_REJECTED *smithy.Schema
-
-var AgreementCancellationRequestStatus_CANCELLED *smithy.Schema
-
-var AgreementCancellationRequestStatus_VALIDATION_FAILED *smithy.Schema
-
-var _AgreementCancellationRequestStatusMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AgreementCancellationRequestStatusMessage",
-}, smithy.ShapeTypeString, 0)
-
-var AgreementCancellationRequestSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AgreementCancellationRequestSummary",
-}, smithy.ShapeTypeStructure, 8)
-var AgreementCancellationRequestSummary_agreementCancellationRequestId *smithy.Schema
-
-var AgreementCancellationRequestSummary_agreementId *smithy.Schema
-
-var AgreementCancellationRequestSummary_status *smithy.Schema
-
-var AgreementCancellationRequestSummary_reasonCode *smithy.Schema
-
-var AgreementCancellationRequestSummary_agreementType *smithy.Schema
-
-var AgreementCancellationRequestSummary_catalog *smithy.Schema
-
-var AgreementCancellationRequestSummary_createdAt *smithy.Schema
-
-var AgreementCancellationRequestSummary_updatedAt *smithy.Schema
-
-var _AgreementCancellationRequestSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AgreementCancellationRequestSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _AgreementCancellationRequestSummaryList_member *smithy.Schema
-
-var AgreementEntitlement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AgreementEntitlement",
-}, smithy.ShapeTypeStructure, 6)
-var AgreementEntitlement_resource *smithy.Schema
-
-var AgreementEntitlement_type *smithy.Schema
-
-var AgreementEntitlement_registrationToken *smithy.Schema
-
-var AgreementEntitlement_status *smithy.Schema
-
-var AgreementEntitlement_statusReasonCode *smithy.Schema
-
-var AgreementEntitlement_licenseArn *smithy.Schema
-
-var _AgreementEntitlementList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AgreementEntitlementList",
-}, smithy.ShapeTypeList, 1)
-var _AgreementEntitlementList_member *smithy.Schema
-
-var AgreementEntitlementStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AgreementEntitlementStatus",
-}, smithy.ShapeTypeEnum, 5)
-var AgreementEntitlementStatus_PROVISIONED *smithy.Schema
-
-var AgreementEntitlementStatus_SCHEDULED *smithy.Schema
-
-var AgreementEntitlementStatus_PENDING *smithy.Schema
-
-var AgreementEntitlementStatus_FAILED *smithy.Schema
-
-var AgreementEntitlementStatus_DEPROVISIONED *smithy.Schema
-
-var AgreementEntitlementStatusReasonCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AgreementEntitlementStatusReasonCode",
-}, smithy.ShapeTypeEnum, 9)
-var AgreementEntitlementStatusReasonCode_PROVISIONING_IN_PROGRESS *smithy.Schema
-
-var AgreementEntitlementStatusReasonCode_FUTURE_START_DATE *smithy.Schema
-
-var AgreementEntitlementStatusReasonCode_INVALID_PAYMENT_INSTRUMENT *smithy.Schema
-
-var AgreementEntitlementStatusReasonCode_INCOMPATIBLE_CURRENCY *smithy.Schema
-
-var AgreementEntitlementStatusReasonCode_ACCOUNT_SUSPENDED *smithy.Schema
-
-var AgreementEntitlementStatusReasonCode_UNSUPPORTED_OPERATION *smithy.Schema
-
-var AgreementEntitlementStatusReasonCode_AGREEMENT_INACTIVE *smithy.Schema
-
-var AgreementEntitlementStatusReasonCode_AGREEMENT_ACTIVE *smithy.Schema
-
-var AgreementEntitlementStatusReasonCode_PRODUCT_RESTRICTED *smithy.Schema
-
-var _AgreementId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AgreementId",
-}, smithy.ShapeTypeString, 0)
-
-var _AgreementInvoiceLineItemGroupSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AgreementInvoiceLineItemGroupSummaries",
-}, smithy.ShapeTypeList, 1)
-var _AgreementInvoiceLineItemGroupSummaries_member *smithy.Schema
-
-var AgreementInvoiceLineItemGroupSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AgreementInvoiceLineItemGroupSummary",
-}, smithy.ShapeTypeStructure, 7)
-var AgreementInvoiceLineItemGroupSummary_agreementId *smithy.Schema
-
-var AgreementInvoiceLineItemGroupSummary_invoiceId *smithy.Schema
-
-var AgreementInvoiceLineItemGroupSummary_pricingCurrencyAmount *smithy.Schema
-
-var AgreementInvoiceLineItemGroupSummary_invoiceBillingPeriod *smithy.Schema
-
-var AgreementInvoiceLineItemGroupSummary_issuedTime *smithy.Schema
-
-var AgreementInvoiceLineItemGroupSummary_invoiceType *smithy.Schema
-
-var AgreementInvoiceLineItemGroupSummary_invoicingEntity *smithy.Schema
-
-var _AgreementProposalId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AgreementProposalId",
-}, smithy.ShapeTypeString, 0)
-
-var _AgreementRequestId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AgreementRequestId",
-}, smithy.ShapeTypeString, 0)
-
-var _AgreementResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AgreementResourceType",
-}, smithy.ShapeTypeString, 0)
-
-var AgreementStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AgreementStatus",
-}, smithy.ShapeTypeEnum, 9)
-var AgreementStatus_ACTIVE *smithy.Schema
-
-var AgreementStatus_ARCHIVED *smithy.Schema
-
-var AgreementStatus_CANCELLED *smithy.Schema
-
-var AgreementStatus_EXPIRED *smithy.Schema
-
-var AgreementStatus_RENEWED *smithy.Schema
-
-var AgreementStatus_REPLACED *smithy.Schema
-
-var AgreementStatus_ROLLED_BACK *smithy.Schema
-
-var AgreementStatus_SUPERSEDED *smithy.Schema
-
-var AgreementStatus_TERMINATED *smithy.Schema
-
-var _AgreementType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AgreementType",
-}, smithy.ShapeTypeString, 0)
-
-var AgreementViewSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AgreementViewSummary",
-}, smithy.ShapeTypeStructure, 14)
-var AgreementViewSummary_agreementId *smithy.Schema
-
-var AgreementViewSummary_acceptanceTime *smithy.Schema
-
-var AgreementViewSummary_startTime *smithy.Schema
-
-var AgreementViewSummary_endTime *smithy.Schema
-
-var AgreementViewSummary_lastUpdateTime *smithy.Schema
-
-var AgreementViewSummary_agreementType *smithy.Schema
-
-var AgreementViewSummary_acceptor *smithy.Schema
-
-var AgreementViewSummary_proposer *smithy.Schema
-
-var AgreementViewSummary_proposalSummary *smithy.Schema
-
-var AgreementViewSummary_status *smithy.Schema
-
-var AgreementViewSummary_entitlements *smithy.Schema
-
-var AgreementViewSummary_initialAgreementId *smithy.Schema
-
-var AgreementViewSummary_endTimeBehaviorType *smithy.Schema
-
-var AgreementViewSummary_endTimeBehaviorReasonCode *smithy.Schema
-
-var _AgreementViewSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AgreementViewSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _AgreementViewSummaryList_member *smithy.Schema
-
-var _AWSAccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AWSAccountId",
-}, smithy.ShapeTypeString, 0)
-
-var _AwsArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AwsArn",
-}, smithy.ShapeTypeString, 0)
-
-var BatchCreateBillingAdjustmentError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "BatchCreateBillingAdjustmentError",
-}, smithy.ShapeTypeStructure, 3)
-var BatchCreateBillingAdjustmentError_code *smithy.Schema
-
-var BatchCreateBillingAdjustmentError_message *smithy.Schema
-
-var BatchCreateBillingAdjustmentError_clientToken *smithy.Schema
-
-var _BatchCreateBillingAdjustmentErrorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "BatchCreateBillingAdjustmentErrorList",
-}, smithy.ShapeTypeList, 1)
-var _BatchCreateBillingAdjustmentErrorList_member *smithy.Schema
-
-var BatchCreateBillingAdjustmentItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "BatchCreateBillingAdjustmentItem",
-}, smithy.ShapeTypeStructure, 2)
-var BatchCreateBillingAdjustmentItem_billingAdjustmentRequestId *smithy.Schema
-
-var BatchCreateBillingAdjustmentItem_clientToken *smithy.Schema
-
-var _BatchCreateBillingAdjustmentItemList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "BatchCreateBillingAdjustmentItemList",
-}, smithy.ShapeTypeList, 1)
-var _BatchCreateBillingAdjustmentItemList_member *smithy.Schema
-
-var BatchCreateBillingAdjustmentRequestEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "BatchCreateBillingAdjustmentRequestEntry",
-}, smithy.ShapeTypeStructure, 7)
-var BatchCreateBillingAdjustmentRequestEntry_agreementId *smithy.Schema
-
-var BatchCreateBillingAdjustmentRequestEntry_originalInvoiceId *smithy.Schema
-
-var BatchCreateBillingAdjustmentRequestEntry_adjustmentAmount *smithy.Schema
-
-var BatchCreateBillingAdjustmentRequestEntry_currencyCode *smithy.Schema
-
-var BatchCreateBillingAdjustmentRequestEntry_adjustmentReasonCode *smithy.Schema
-
-var BatchCreateBillingAdjustmentRequestEntry_description *smithy.Schema
-
-var BatchCreateBillingAdjustmentRequestEntry_clientToken *smithy.Schema
-
-var _BatchCreateBillingAdjustmentRequestEntryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "BatchCreateBillingAdjustmentRequestEntryList",
-}, smithy.ShapeTypeList, 1)
-var _BatchCreateBillingAdjustmentRequestEntryList_member *smithy.Schema
-
-var _BillingAdjustmentDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "BillingAdjustmentDescription",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var BillingAdjustmentErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "BillingAdjustmentErrorCode",
-}, smithy.ShapeTypeEnum, 4)
-var BillingAdjustmentErrorCode_CONFLICT_EXCEPTION *smithy.Schema
-
-var BillingAdjustmentErrorCode_VALIDATION_EXCEPTION *smithy.Schema
-
-var BillingAdjustmentErrorCode_RESOURCE_NOT_FOUND_EXCEPTION *smithy.Schema
-
-var BillingAdjustmentErrorCode_INTERNAL_FAILURE *smithy.Schema
-
-var BillingAdjustmentReasonCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "BillingAdjustmentReasonCode",
-}, smithy.ShapeTypeEnum, 7)
-var BillingAdjustmentReasonCode_INCORRECT_TERMS_ACCEPTED *smithy.Schema
-
-var BillingAdjustmentReasonCode_INCORRECT_METERING *smithy.Schema
-
-var BillingAdjustmentReasonCode_TEST_ENVIRONMENT_CHARGES *smithy.Schema
-
-var BillingAdjustmentReasonCode_ALTERNATIVE_PROCUREMENT_CHANNEL *smithy.Schema
-
-var BillingAdjustmentReasonCode_UNINTENDED_RENEWAL *smithy.Schema
-
-var BillingAdjustmentReasonCode_BUYER_DISSATISFACTION *smithy.Schema
-
-var BillingAdjustmentReasonCode_OTHER *smithy.Schema
-
-var _BillingAdjustmentRequestId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "BillingAdjustmentRequestId",
-}, smithy.ShapeTypeString, 0)
-
-var BillingAdjustmentStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "BillingAdjustmentStatus",
-}, smithy.ShapeTypeEnum, 3)
-var BillingAdjustmentStatus_PENDING *smithy.Schema
-
-var BillingAdjustmentStatus_VALIDATION_FAILED *smithy.Schema
-
-var BillingAdjustmentStatus_COMPLETED *smithy.Schema
-
-var _BillingAdjustmentStatusMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "BillingAdjustmentStatusMessage",
-}, smithy.ShapeTypeString, 0)
-
-var BillingAdjustmentSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "BillingAdjustmentSummary",
-}, smithy.ShapeTypeStructure, 10)
-var BillingAdjustmentSummary_billingAdjustmentRequestId *smithy.Schema
-
-var BillingAdjustmentSummary_originalInvoiceId *smithy.Schema
-
-var BillingAdjustmentSummary_adjustmentAmount *smithy.Schema
-
-var BillingAdjustmentSummary_currencyCode *smithy.Schema
-
-var BillingAdjustmentSummary_status *smithy.Schema
-
-var BillingAdjustmentSummary_agreementId *smithy.Schema
-
-var BillingAdjustmentSummary_createdAt *smithy.Schema
-
-var BillingAdjustmentSummary_updatedAt *smithy.Schema
-
-var BillingAdjustmentSummary_agreementType *smithy.Schema
-
-var BillingAdjustmentSummary_catalog *smithy.Schema
-
-var _BillingAdjustmentSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "BillingAdjustmentSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _BillingAdjustmentSummaryList_member *smithy.Schema
-
-var _Boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "Boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _BoundedString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "BoundedString",
-}, smithy.ShapeTypeString, 0)
-
-var ByolPricingTerm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ByolPricingTerm",
-}, smithy.ShapeTypeStructure, 2)
-var ByolPricingTerm_type *smithy.Schema
-
-var ByolPricingTerm_id *smithy.Schema
-
-var _Catalog = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "Catalog",
-}, smithy.ShapeTypeString, 0)
-
-var Charge = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "Charge",
-}, smithy.ShapeTypeStructure, 8)
-var Charge_id *smithy.Schema
-
-var Charge_revision *smithy.Schema
-
-var Charge_agreementId *smithy.Schema
-
-var Charge_agreementType *smithy.Schema
-
-var Charge_purchaseOrderReference *smithy.Schema
-
-var Charge_currencyCode *smithy.Schema
-
-var Charge_amount *smithy.Schema
-
-var Charge_time *smithy.Schema
-
-var _ChargeId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ChargeId",
-}, smithy.ShapeTypeString, 0)
-
-var _ChargePercentage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ChargePercentage",
-}, smithy.ShapeTypeString, 0)
-
-var _ChargeRevision = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ChargeRevision",
-}, smithy.ShapeTypeLong, 0)
-
-var _Charges = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "Charges",
-}, smithy.ShapeTypeList, 1)
-var _Charges_member *smithy.Schema
-
-var ChargeSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ChargeSummary",
-}, smithy.ShapeTypeStructure, 7)
-var ChargeSummary_currencyCode *smithy.Schema
-
-var ChargeSummary_newAgreementValue *smithy.Schema
-
-var ChargeSummary_newAgreementValueAfterTax *smithy.Schema
-
-var ChargeSummary_expectedCharges *smithy.Schema
-
-var ChargeSummary_estimatedTaxes *smithy.Schema
-
-var ChargeSummary_itemizedCharges *smithy.Schema
-
-var ChargeSummary_invoicingEntity *smithy.Schema
-
-var _ClientToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ClientToken",
-}, smithy.ShapeTypeString, 0)
-
-var ConfigurableUpfrontPricingTerm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ConfigurableUpfrontPricingTerm",
-}, smithy.ShapeTypeStructure, 5)
-var ConfigurableUpfrontPricingTerm_type *smithy.Schema
-
-var ConfigurableUpfrontPricingTerm_id *smithy.Schema
-
-var ConfigurableUpfrontPricingTerm_currencyCode *smithy.Schema
-
-var ConfigurableUpfrontPricingTerm_rateCards *smithy.Schema
-
-var ConfigurableUpfrontPricingTerm_configuration *smithy.Schema
-
-var ConfigurableUpfrontPricingTermConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ConfigurableUpfrontPricingTermConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var ConfigurableUpfrontPricingTermConfiguration_selectorValue *smithy.Schema
-
-var ConfigurableUpfrontPricingTermConfiguration_dimensions *smithy.Schema
-
-var ConfigurableUpfrontRateCardItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ConfigurableUpfrontRateCardItem",
-}, smithy.ShapeTypeStructure, 3)
-var ConfigurableUpfrontRateCardItem_selector *smithy.Schema
-
-var ConfigurableUpfrontRateCardItem_constraints *smithy.Schema
-
-var ConfigurableUpfrontRateCardItem_rateCard *smithy.Schema
-
-var _ConfigurableUpfrontRateCardList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ConfigurableUpfrontRateCardList",
-}, smithy.ShapeTypeList, 1)
-var _ConfigurableUpfrontRateCardList_member *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.HTTPError{Code: 409})
-var ConflictException_requestId *smithy.Schema
-
-var ConflictException_message *smithy.Schema
-
-var ConflictException_resourceId *smithy.Schema
-
-var ConflictException_resourceType *smithy.Schema
-
-var Constraints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "Constraints",
-}, smithy.ShapeTypeStructure, 2)
-var Constraints_multipleDimensionSelection *smithy.Schema
-
-var Constraints_quantityConfiguration *smithy.Schema
-
-var _CurrencyCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "CurrencyCode",
-}, smithy.ShapeTypeString, 0)
-
-var _DayDuration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "DayDuration",
-}, smithy.ShapeTypeString, 0)
-
-var Dimension = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "Dimension",
-}, smithy.ShapeTypeStructure, 2)
-var Dimension_dimensionKey *smithy.Schema
-
-var Dimension_dimensionValue *smithy.Schema
-
-var _DimensionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "DimensionList",
-}, smithy.ShapeTypeList, 1)
-var _DimensionList_member *smithy.Schema
-
-var DocumentItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "DocumentItem",
-}, smithy.ShapeTypeStructure, 3)
-var DocumentItem_type *smithy.Schema
-
-var DocumentItem_url *smithy.Schema
-
-var DocumentItem_version *smithy.Schema
-
-var _DocumentList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "DocumentList",
-}, smithy.ShapeTypeList, 1)
-var _DocumentList_member *smithy.Schema
-
-var EndTimeBehavior = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "EndTimeBehavior",
-}, smithy.ShapeTypeStructure, 3)
-var EndTimeBehavior_type *smithy.Schema
-
-var EndTimeBehavior_reasonCode *smithy.Schema
-
-var EndTimeBehavior_renewalSummary *smithy.Schema
-
-var EndTimeBehaviorReasonCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "EndTimeBehaviorReasonCode",
-}, smithy.ShapeTypeEnum, 4)
-var EndTimeBehaviorReasonCode_PROPOSER_RENEW_OPTED_OUT *smithy.Schema
-
-var EndTimeBehaviorReasonCode_ACCEPTOR_RENEW_OPTED_OUT *smithy.Schema
-
-var EndTimeBehaviorReasonCode_NO_RENEWAL_TERM *smithy.Schema
-
-var EndTimeBehaviorReasonCode_RENEWAL_LIMIT_EXHAUSTED *smithy.Schema
-
-var EndTimeBehaviorType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "EndTimeBehaviorType",
-}, smithy.ShapeTypeEnum, 3)
-var EndTimeBehaviorType_RENEW *smithy.Schema
-
-var EndTimeBehaviorType_REPLACE *smithy.Schema
-
-var EndTimeBehaviorType_EXPIRE *smithy.Schema
-
-var Entitlement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "Entitlement",
-}, smithy.ShapeTypeStructure, 1)
-var Entitlement_licenseArn *smithy.Schema
-
-var _EntitlementList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "EntitlementList",
-}, smithy.ShapeTypeList, 1)
-var _EntitlementList_member *smithy.Schema
-
-var _EntitlementType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "EntitlementType",
-}, smithy.ShapeTypeString, 0)
-
-var EstimatedCharges = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "EstimatedCharges",
-}, smithy.ShapeTypeStructure, 2)
-var EstimatedCharges_currencyCode *smithy.Schema
-
-var EstimatedCharges_agreementValue *smithy.Schema
-
-var EstimatedTaxes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "EstimatedTaxes",
-}, smithy.ShapeTypeStructure, 2)
-var EstimatedTaxes_breakdown *smithy.Schema
-
-var EstimatedTaxes_totalAmount *smithy.Schema
-
-var _ExceptionMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ExceptionMessage",
-}, smithy.ShapeTypeString, 0)
-
-var ExpectedCharge = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ExpectedCharge",
-}, smithy.ShapeTypeStructure, 6)
-var ExpectedCharge_id *smithy.Schema
-
-var ExpectedCharge_time *smithy.Schema
-
-var ExpectedCharge_amount *smithy.Schema
-
-var ExpectedCharge_amountAfterTax *smithy.Schema
-
-var ExpectedCharge_timing *smithy.Schema
-
-var ExpectedCharge_estimatedTaxes *smithy.Schema
-
-var _ExpectedChargeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ExpectedChargeList",
-}, smithy.ShapeTypeList, 1)
-var _ExpectedChargeList_member *smithy.Schema
-
-var Filter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "Filter",
-}, smithy.ShapeTypeStructure, 2)
-var Filter_name *smithy.Schema
-
-var Filter_values *smithy.Schema
-
-var _FilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "FilterList",
-}, smithy.ShapeTypeList, 1)
-var _FilterList_member *smithy.Schema
-
-var _FilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "FilterName",
-}, smithy.ShapeTypeString, 0)
-
-var _FilterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "FilterValue",
-}, smithy.ShapeTypeString, 0)
-
-var _FilterValueList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "FilterValueList",
-}, smithy.ShapeTypeList, 1)
-var _FilterValueList_member *smithy.Schema
-
-var FixedPercentage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "FixedPercentage",
-}, smithy.ShapeTypeStructure, 1)
-var FixedPercentage_value *smithy.Schema
-
-var FixedUpfrontPricingTerm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "FixedUpfrontPricingTerm",
-}, smithy.ShapeTypeStructure, 6)
-var FixedUpfrontPricingTerm_type *smithy.Schema
-
-var FixedUpfrontPricingTerm_id *smithy.Schema
-
-var FixedUpfrontPricingTerm_currencyCode *smithy.Schema
-
-var FixedUpfrontPricingTerm_duration *smithy.Schema
-
-var FixedUpfrontPricingTerm_price *smithy.Schema
-
-var FixedUpfrontPricingTerm_grants *smithy.Schema
-
-var FreeTrialPricingTerm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "FreeTrialPricingTerm",
-}, smithy.ShapeTypeStructure, 4)
-var FreeTrialPricingTerm_type *smithy.Schema
-
-var FreeTrialPricingTerm_id *smithy.Schema
-
-var FreeTrialPricingTerm_duration *smithy.Schema
-
-var FreeTrialPricingTerm_grants *smithy.Schema
-
-var GrantItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "GrantItem",
-}, smithy.ShapeTypeStructure, 2)
-var GrantItem_dimensionKey *smithy.Schema
-
-var GrantItem_maxQuantity *smithy.Schema
-
-var _GrantList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "GrantList",
-}, smithy.ShapeTypeList, 1)
-var _GrantList_member *smithy.Schema
-
-var Intent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "Intent",
-}, smithy.ShapeTypeEnum, 3)
-var Intent_NEW *smithy.Schema
-
-var Intent_AMEND *smithy.Schema
-
-var Intent_REPLACE *smithy.Schema
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_requestId *smithy.Schema
-
-var InternalServerException_message *smithy.Schema
-
-var InvoiceBillingPeriod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "InvoiceBillingPeriod",
-}, smithy.ShapeTypeStructure, 2)
-var InvoiceBillingPeriod_month *smithy.Schema
-
-var InvoiceBillingPeriod_year *smithy.Schema
-
-var _InvoiceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "InvoiceId",
-}, smithy.ShapeTypeString, 0)
-
-var InvoiceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "InvoiceType",
-}, smithy.ShapeTypeEnum, 2)
-var InvoiceType_INVOICE *smithy.Schema
-
-var InvoiceType_CREDIT_MEMO *smithy.Schema
-
-var InvoicingEntity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "InvoicingEntity",
-}, smithy.ShapeTypeStructure, 2)
-var InvoicingEntity_legalName *smithy.Schema
-
-var InvoicingEntity_branchName *smithy.Schema
-
-var _ISO8601Duration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ISO8601Duration",
-}, smithy.ShapeTypeString, 0)
-
-var ItemizedCharge = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ItemizedCharge",
-}, smithy.ShapeTypeStructure, 5)
-var ItemizedCharge_dimensionKey *smithy.Schema
-
-var ItemizedCharge_newQuantity *smithy.Schema
-
-var ItemizedCharge_oldQuantity *smithy.Schema
-
-var ItemizedCharge_chargeReference *smithy.Schema
-
-var ItemizedCharge_incrementalChargeAmount *smithy.Schema
-
-var _ItemizedChargeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ItemizedChargeList",
-}, smithy.ShapeTypeList, 1)
-var _ItemizedChargeList_member *smithy.Schema
-
-var LegalTerm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "LegalTerm",
-}, smithy.ShapeTypeStructure, 3)
-var LegalTerm_type *smithy.Schema
-
-var LegalTerm_id *smithy.Schema
-
-var LegalTerm_documents *smithy.Schema
-
-var LineItemGroupBy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "LineItemGroupBy",
-}, smithy.ShapeTypeEnum, 1)
-var LineItemGroupBy_INVOICE_ID *smithy.Schema
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var NetPaymentTerm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "NetPaymentTerm",
-}, smithy.ShapeTypeStructure, 3)
-var NetPaymentTerm_type *smithy.Schema
-
-var NetPaymentTerm_id *smithy.Schema
-
-var NetPaymentTerm_paymentDuePeriod *smithy.Schema
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var _OfferId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "OfferId",
-}, smithy.ShapeTypeString, 0)
-
-var _OfferSetId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "OfferSetId",
-}, smithy.ShapeTypeString, 0)
-
-var _OffsetDuration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "OffsetDuration",
-}, smithy.ShapeTypeString, 0)
-
-var _PartyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "PartyType",
-}, smithy.ShapeTypeString, 0)
-
-var PaymentRequestApprovalStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "PaymentRequestApprovalStrategy",
-}, smithy.ShapeTypeEnum, 2)
-var PaymentRequestApprovalStrategy_AUTO_APPROVE_ON_EXPIRATION *smithy.Schema
-
-var PaymentRequestApprovalStrategy_WAIT_FOR_APPROVAL *smithy.Schema
-
-var _PaymentRequestDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "PaymentRequestDescription",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _PaymentRequestId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "PaymentRequestId",
-}, smithy.ShapeTypeString, 0)
-
-var _PaymentRequestName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "PaymentRequestName",
-}, smithy.ShapeTypeString, 0)
-
-var _PaymentRequestRejectionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "PaymentRequestRejectionReason",
-}, smithy.ShapeTypeString, 0)
-
-var PaymentRequestStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "PaymentRequestStatus",
-}, smithy.ShapeTypeEnum, 6)
-var PaymentRequestStatus_VALIDATING *smithy.Schema
-
-var PaymentRequestStatus_VALIDATION_FAILED *smithy.Schema
-
-var PaymentRequestStatus_PENDING_APPROVAL *smithy.Schema
-
-var PaymentRequestStatus_APPROVED *smithy.Schema
-
-var PaymentRequestStatus_REJECTED *smithy.Schema
-
-var PaymentRequestStatus_CANCELLED *smithy.Schema
-
-var _PaymentRequestStatusMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "PaymentRequestStatusMessage",
-}, smithy.ShapeTypeString, 0)
-
-var PaymentRequestSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "PaymentRequestSummary",
-}, smithy.ShapeTypeStructure, 9)
-var PaymentRequestSummary_paymentRequestId *smithy.Schema
-
-var PaymentRequestSummary_agreementId *smithy.Schema
-
-var PaymentRequestSummary_status *smithy.Schema
-
-var PaymentRequestSummary_name *smithy.Schema
-
-var PaymentRequestSummary_chargeId *smithy.Schema
-
-var PaymentRequestSummary_chargeAmount *smithy.Schema
-
-var PaymentRequestSummary_currencyCode *smithy.Schema
-
-var PaymentRequestSummary_createdAt *smithy.Schema
-
-var PaymentRequestSummary_updatedAt *smithy.Schema
-
-var _PaymentRequestSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "PaymentRequestSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _PaymentRequestSummaryList_member *smithy.Schema
-
-var PaymentScheduleEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "PaymentScheduleEntry",
-}, smithy.ShapeTypeStructure, 3)
-var PaymentScheduleEntry_chargeDateOffset *smithy.Schema
-
-var PaymentScheduleEntry_chargePercentage *smithy.Schema
-
-var PaymentScheduleEntry_dayOfMonth *smithy.Schema
-
-var _PaymentScheduleEntryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "PaymentScheduleEntryList",
-}, smithy.ShapeTypeList, 1)
-var _PaymentScheduleEntryList_member *smithy.Schema
-
-var PaymentScheduleTerm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "PaymentScheduleTerm",
-}, smithy.ShapeTypeStructure, 4)
-var PaymentScheduleTerm_type *smithy.Schema
-
-var PaymentScheduleTerm_id *smithy.Schema
-
-var PaymentScheduleTerm_currencyCode *smithy.Schema
-
-var PaymentScheduleTerm_schedule *smithy.Schema
-
-var PaymentScheduleTermTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "PaymentScheduleTermTemplate",
-}, smithy.ShapeTypeStructure, 1)
-var PaymentScheduleTermTemplate_schedule *smithy.Schema
-
-var PercentageRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "PercentageRange",
-}, smithy.ShapeTypeStructure, 3)
-var PercentageRange_minValue *smithy.Schema
-
-var PercentageRange_maxValue *smithy.Schema
-
-var PercentageRange_defaultValue *smithy.Schema
-
-var _PositiveAmountUpto8Decimals = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "PositiveAmountUpto8Decimals",
-}, smithy.ShapeTypeString, 0)
-
-var _PositiveIntegerWithDefaultValueOne = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "PositiveIntegerWithDefaultValueOne",
-}, smithy.ShapeTypeInteger, 0)
-
-var PriceIncrease = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "PriceIncrease",
-}, smithy.ShapeTypeUnion, 2)
-var PriceIncrease_fixedPercentage *smithy.Schema
-
-var PriceIncrease_percentageRange *smithy.Schema
-
-var _PriceIncreasePercentage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "PriceIncreasePercentage",
-}, smithy.ShapeTypeString, 0)
-
-var PricingCurrencyAmount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "PricingCurrencyAmount",
-}, smithy.ShapeTypeStructure, 3)
-var PricingCurrencyAmount_amount *smithy.Schema
-
-var PricingCurrencyAmount_maxAdjustmentAmount *smithy.Schema
-
-var PricingCurrencyAmount_currencyCode *smithy.Schema
-
-var ProposalSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ProposalSummary",
-}, smithy.ShapeTypeStructure, 3)
-var ProposalSummary_resources *smithy.Schema
-
-var ProposalSummary_offerId *smithy.Schema
-
-var ProposalSummary_offerSetId *smithy.Schema
-
-var Proposer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "Proposer",
-}, smithy.ShapeTypeStructure, 1)
-var Proposer_accountId *smithy.Schema
-
-var PurchaseOrder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "PurchaseOrder",
-}, smithy.ShapeTypeStructure, 4)
-var PurchaseOrder_chargeId *smithy.Schema
-
-var PurchaseOrder_chargeRevision *smithy.Schema
-
-var PurchaseOrder_agreementId *smithy.Schema
-
-var PurchaseOrder_purchaseOrderReference *smithy.Schema
-
-var _PurchaseOrderReference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "PurchaseOrderReference",
-}, smithy.ShapeTypeString, 0)
-
-var _PurchaseOrders = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "PurchaseOrders",
-}, smithy.ShapeTypeList, 1)
-var _PurchaseOrders_member *smithy.Schema
-
-var RateCardItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "RateCardItem",
-}, smithy.ShapeTypeStructure, 2)
-var RateCardItem_dimensionKey *smithy.Schema
-
-var RateCardItem_price *smithy.Schema
-
-var _RateCardList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "RateCardList",
-}, smithy.ShapeTypeList, 1)
-var _RateCardList_member *smithy.Schema
-
-var RecurringPaymentTerm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "RecurringPaymentTerm",
-}, smithy.ShapeTypeStructure, 5)
-var RecurringPaymentTerm_type *smithy.Schema
-
-var RecurringPaymentTerm_id *smithy.Schema
-
-var RecurringPaymentTerm_currencyCode *smithy.Schema
-
-var RecurringPaymentTerm_billingPeriod *smithy.Schema
-
-var RecurringPaymentTerm_price *smithy.Schema
-
-var _RegistrationToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "RegistrationToken",
-}, smithy.ShapeTypeString, 0)
-
-var RenewalSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "RenewalSummary",
-}, smithy.ShapeTypeStructure, 1)
-var RenewalSummary_offerId *smithy.Schema
-
-var RenewalTerm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "RenewalTerm",
-}, smithy.ShapeTypeStructure, 8)
-var RenewalTerm_type *smithy.Schema
-
-var RenewalTerm_id *smithy.Schema
-
-var RenewalTerm_configuration *smithy.Schema
-
-var RenewalTerm_lockoutPeriod *smithy.Schema
-
-var RenewalTerm_maxRenewals *smithy.Schema
-
-var RenewalTerm_adjustmentDeadline *smithy.Schema
-
-var RenewalTerm_priceIncrease *smithy.Schema
-
-var RenewalTerm_termTemplates *smithy.Schema
-
-var RenewalTermConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "RenewalTermConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var RenewalTermConfiguration_enableAutoRenew *smithy.Schema
-
-var RequestedTerm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "RequestedTerm",
-}, smithy.ShapeTypeStructure, 2)
-var RequestedTerm_id *smithy.Schema
-
-var RequestedTerm_configuration *smithy.Schema
-
-var RequestedTermConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "RequestedTermConfiguration",
-}, smithy.ShapeTypeUnion, 3)
-var RequestedTermConfiguration_configurableUpfrontPricingTermConfiguration *smithy.Schema
-
-var RequestedTermConfiguration_renewalTermConfiguration *smithy.Schema
-
-var RequestedTermConfiguration_variablePaymentTermConfiguration *smithy.Schema
-
-var _RequestedTermList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "RequestedTermList",
-}, smithy.ShapeTypeList, 1)
-var _RequestedTermList_member *smithy.Schema
-
-var _RequestId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "RequestId",
-}, smithy.ShapeTypeString, 0)
-
-var Resource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "Resource",
-}, smithy.ShapeTypeStructure, 2)
-var Resource_id *smithy.Schema
-
-var Resource_type *smithy.Schema
-
-var _ResourceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ResourceId",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_requestId *smithy.Schema
-
-var ResourceNotFoundException_message *smithy.Schema
-
-var ResourceNotFoundException_resourceId *smithy.Schema
-
-var ResourceNotFoundException_resourceType *smithy.Schema
-
-var _Resources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "Resources",
-}, smithy.ShapeTypeList, 1)
-var _Resources_member *smithy.Schema
-
-var ResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ResourceType",
-}, smithy.ShapeTypeEnum, 8)
-var ResourceType_AGREEMENT *smithy.Schema
-
-var ResourceType_AGREEMENT_REQUEST *smithy.Schema
-
-var ResourceType_AGREEMENT_PROPOSAL *smithy.Schema
-
-var ResourceType_CHARGE *smithy.Schema
-
-var ResourceType_PAYMENT_REQUEST *smithy.Schema
-
-var ResourceType_INVOICE *smithy.Schema
-
-var ResourceType_AGREEMENT_CANCELLATION_REQUEST *smithy.Schema
-
-var ResourceType_BILLING_ADJUSTMENT_REQUEST *smithy.Schema
-
-var ScheduleItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ScheduleItem",
-}, smithy.ShapeTypeStructure, 2)
-var ScheduleItem_chargeDate *smithy.Schema
-
-var ScheduleItem_chargeAmount *smithy.Schema
-
-var _ScheduleList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ScheduleList",
-}, smithy.ShapeTypeList, 1)
-var _ScheduleList_member *smithy.Schema
-
-var Selector = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "Selector",
-}, smithy.ShapeTypeStructure, 2)
-var Selector_type *smithy.Schema
-
-var Selector_value *smithy.Schema
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 6, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_requestId *smithy.Schema
-
-var ServiceQuotaExceededException_message *smithy.Schema
-
-var ServiceQuotaExceededException_quotaCode *smithy.Schema
-
-var ServiceQuotaExceededException_serviceCode *smithy.Schema
-
-var ServiceQuotaExceededException_resourceType *smithy.Schema
-
-var ServiceQuotaExceededException_resourceId *smithy.Schema
-
-var Sort = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "Sort",
-}, smithy.ShapeTypeStructure, 2)
-var Sort_sortBy *smithy.Schema
-
-var Sort_sortOrder *smithy.Schema
-
-var _SortBy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "SortBy",
-}, smithy.ShapeTypeString, 0)
-
-var SortOrder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "SortOrder",
-}, smithy.ShapeTypeEnum, 2)
-var SortOrder_ASCENDING *smithy.Schema
-
-var SortOrder_DESCENDING *smithy.Schema
-
-var SupportTerm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "SupportTerm",
-}, smithy.ShapeTypeStructure, 3)
-var SupportTerm_type *smithy.Schema
-
-var SupportTerm_id *smithy.Schema
-
-var SupportTerm_refundPolicy *smithy.Schema
-
-var _TaxBreakdown = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "TaxBreakdown",
-}, smithy.ShapeTypeList, 1)
-var _TaxBreakdown_member *smithy.Schema
-
-var TaxBreakdownItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "TaxBreakdownItem",
-}, smithy.ShapeTypeStructure, 3)
-var TaxBreakdownItem_amount *smithy.Schema
-
-var TaxBreakdownItem_rate *smithy.Schema
-
-var TaxBreakdownItem_type *smithy.Schema
-
-var TaxConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "TaxConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var TaxConfiguration_taxEstimation *smithy.Schema
-
-var TaxEstimation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "TaxEstimation",
-}, smithy.ShapeTypeEnum, 2)
-var TaxEstimation_DISABLED *smithy.Schema
-
-var TaxEstimation_ENABLED *smithy.Schema
-
-var _TermId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "TermId",
-}, smithy.ShapeTypeString, 0)
-
-var TermTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "TermTemplate",
-}, smithy.ShapeTypeUnion, 1)
-var TermTemplate_paymentScheduleTermTemplate *smithy.Schema
-
-var _TermTemplateList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "TermTemplateList",
-}, smithy.ShapeTypeList, 1)
-var _TermTemplateList_member *smithy.Schema
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_requestId *smithy.Schema
-
-var ThrottlingException_message *smithy.Schema
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var Timing = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "Timing",
-}, smithy.ShapeTypeEnum, 3)
-var Timing_ON_ACCEPTANCE *smithy.Schema
-
-var Timing_SCHEDULED *smithy.Schema
-
-var Timing_BILLING_PERIOD *smithy.Schema
-
-var _UnversionedTermType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "UnversionedTermType",
-}, smithy.ShapeTypeString, 0)
-
-var UsageBasedPricingTerm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "UsageBasedPricingTerm",
-}, smithy.ShapeTypeStructure, 4)
-var UsageBasedPricingTerm_type *smithy.Schema
-
-var UsageBasedPricingTerm_id *smithy.Schema
-
-var UsageBasedPricingTerm_currencyCode *smithy.Schema
-
-var UsageBasedPricingTerm_rateCards *smithy.Schema
-
-var UsageBasedRateCardItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "UsageBasedRateCardItem",
-}, smithy.ShapeTypeStructure, 1)
-var UsageBasedRateCardItem_rateCard *smithy.Schema
-
-var _UsageBasedRateCardList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "UsageBasedRateCardList",
-}, smithy.ShapeTypeList, 1)
-var _UsageBasedRateCardList_member *smithy.Schema
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.HTTPError{Code: 400})
-var ValidationException_requestId *smithy.Schema
-
-var ValidationException_message *smithy.Schema
-
-var ValidationException_reason *smithy.Schema
-
-var ValidationException_fields *smithy.Schema
-
-var ValidationExceptionField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ValidationExceptionField",
-}, smithy.ShapeTypeStructure, 2)
-var ValidationExceptionField_name *smithy.Schema
-
-var ValidationExceptionField_message *smithy.Schema
-
-var _ValidationExceptionFieldList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ValidationExceptionFieldList",
-}, smithy.ShapeTypeList, 1)
-var _ValidationExceptionFieldList_member *smithy.Schema
-
-var ValidationExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ValidationExceptionReason",
-}, smithy.ShapeTypeEnum, 82)
-var ValidationExceptionReason_MISSING_BILLING_ADJUSTMENTS *smithy.Schema
-
-var ValidationExceptionReason_BILLING_ADJUSTMENTS_LIMIT_EXCEEDED *smithy.Schema
-
-var ValidationExceptionReason_MISSING_INVOICE_ID *smithy.Schema
-
-var ValidationExceptionReason_INVALID_ADJUSTMENT_AMOUNT *smithy.Schema
-
-var ValidationExceptionReason_MISSING_ADJUSTMENT_AMOUNT *smithy.Schema
-
-var ValidationExceptionReason_INVALID_REASON_CODE *smithy.Schema
-
-var ValidationExceptionReason_MISSING_REASON_CODE *smithy.Schema
-
-var ValidationExceptionReason_MISSING_DESCRIPTION *smithy.Schema
-
-var ValidationExceptionReason_INVALID_INVOICE_ADJUSTMENT_PERIOD *smithy.Schema
-
-var ValidationExceptionReason_INVALID_CURRENCY_CODE *smithy.Schema
-
-var ValidationExceptionReason_MISSING_CURRENCY_CODE *smithy.Schema
-
-var ValidationExceptionReason_EXCEEDED_MAXIMUM_ADJUSTMENT_AMOUNT *smithy.Schema
-
-var ValidationExceptionReason_MISSING_BILLING_ADJUSTMENT_REQUEST_ENTRY *smithy.Schema
-
-var ValidationExceptionReason_MULTIPLE_AGREEMENT_IDS *smithy.Schema
-
-var ValidationExceptionReason_INVALID_AGREEMENT_CANCELLATION_REQUEST_ID *smithy.Schema
-
-var ValidationExceptionReason_MISSING_AGREEMENT_CANCELLATION_REQUEST_ID *smithy.Schema
-
-var ValidationExceptionReason_MISSING_REASON *smithy.Schema
-
-var ValidationExceptionReason_INVALID_REASON *smithy.Schema
-
-var ValidationExceptionReason_INVALID_STATUS *smithy.Schema
-
-var ValidationExceptionReason_INVALID_AGREEMENT_ID *smithy.Schema
-
-var ValidationExceptionReason_MISSING_AGREEMENT_ID *smithy.Schema
-
-var ValidationExceptionReason_INVALID_CATALOG *smithy.Schema
-
-var ValidationExceptionReason_INVALID_FILTERS *smithy.Schema
-
-var ValidationExceptionReason_INVALID_FILTER_NAME *smithy.Schema
-
-var ValidationExceptionReason_MISSING_FILTER_NAME *smithy.Schema
-
-var ValidationExceptionReason_INVALID_FILTER_VALUES *smithy.Schema
-
-var ValidationExceptionReason_MISSING_FILTER_VALUES *smithy.Schema
-
-var ValidationExceptionReason_INVALID_SORT_BY *smithy.Schema
-
-var ValidationExceptionReason_INVALID_SORT_ORDER *smithy.Schema
-
-var ValidationExceptionReason_INVALID_NEXT_TOKEN *smithy.Schema
-
-var ValidationExceptionReason_INVALID_MAX_RESULTS *smithy.Schema
-
-var ValidationExceptionReason_INVALID_TERM_ID *smithy.Schema
-
-var ValidationExceptionReason_MISSING_TERM_ID *smithy.Schema
-
-var ValidationExceptionReason_MISSING_NAME *smithy.Schema
-
-var ValidationExceptionReason_INVALID_NAME *smithy.Schema
-
-var ValidationExceptionReason_INVALID_DESCRIPTION *smithy.Schema
-
-var ValidationExceptionReason_MISSING_CHARGE_AMOUNT *smithy.Schema
-
-var ValidationExceptionReason_INVALID_CHARGE_AMOUNT *smithy.Schema
-
-var ValidationExceptionReason_MISSING_PAYMENT_REQUEST_ID *smithy.Schema
-
-var ValidationExceptionReason_INVALID_PAYMENT_REQUEST_ID *smithy.Schema
-
-var ValidationExceptionReason_MISSING_PARTY_TYPE *smithy.Schema
-
-var ValidationExceptionReason_INVALID_PARTY_TYPE *smithy.Schema
-
-var ValidationExceptionReason_UNSUPPORTED_FILTERS *smithy.Schema
-
-var ValidationExceptionReason_INVALID_CLIENT_TOKEN *smithy.Schema
-
-var ValidationExceptionReason_INVALID_INTENT *smithy.Schema
-
-var ValidationExceptionReason_MISSING_INTENT *smithy.Schema
-
-var ValidationExceptionReason_INVALID_SOURCE_AGREEMENT_IDENTIFIER *smithy.Schema
-
-var ValidationExceptionReason_MISSING_SOURCE_AGREEMENT_IDENTIFIER *smithy.Schema
-
-var ValidationExceptionReason_INVALID_AGREEMENT_PROPOSAL_IDENTIFIER *smithy.Schema
-
-var ValidationExceptionReason_MISSING_AGREEMENT_PROPOSAL_IDENTIFIER *smithy.Schema
-
-var ValidationExceptionReason_INVALID_REQUESTED_TERMS *smithy.Schema
-
-var ValidationExceptionReason_MISSING_REQUESTED_TERMS *smithy.Schema
-
-var ValidationExceptionReason_INVALID_REQUESTED_TERM_ID *smithy.Schema
-
-var ValidationExceptionReason_MISSING_REQUESTED_TERM_ID *smithy.Schema
-
-var ValidationExceptionReason_INVALID_REQUESTED_TERM_CONFIGURATION *smithy.Schema
-
-var ValidationExceptionReason_MISSING_REQUESTED_TERM_CONFIGURATION *smithy.Schema
-
-var ValidationExceptionReason_INVALID_AGREEMENT_REQUEST_ID *smithy.Schema
-
-var ValidationExceptionReason_MISSING_AGREEMENT_REQUEST_ID *smithy.Schema
-
-var ValidationExceptionReason_INVALID_PURCHASE_ORDERS *smithy.Schema
-
-var ValidationExceptionReason_MISSING_PURCHASE_ORDERS *smithy.Schema
-
-var ValidationExceptionReason_INVALID_CHARGE_ID *smithy.Schema
-
-var ValidationExceptionReason_MISSING_CHARGE_ID *smithy.Schema
-
-var ValidationExceptionReason_INVALID_CHARGE_REVISION *smithy.Schema
-
-var ValidationExceptionReason_MISSING_CHARGE_REVISION *smithy.Schema
-
-var ValidationExceptionReason_INVALID_AGREEMENT_TYPE *smithy.Schema
-
-var ValidationExceptionReason_INVALID_PURCHASE_ORDER_REFERENCE *smithy.Schema
-
-var ValidationExceptionReason_INACTIVE_AGREEMENT *smithy.Schema
-
-var ValidationExceptionReason_SUPERSEDED_AGREEMENT_PROPOSAL *smithy.Schema
-
-var ValidationExceptionReason_EXPIRED_AGREEMENT_PROPOSAL *smithy.Schema
-
-var ValidationExceptionReason_MISSING_MANDATORY_TERMS *smithy.Schema
-
-var ValidationExceptionReason_INCOMPATIBLE_TERMS *smithy.Schema
-
-var ValidationExceptionReason_MISSING_USAGE_AGREEMENT *smithy.Schema
-
-var ValidationExceptionReason_INVALID_INCREMENTAL_CHARGE *smithy.Schema
-
-var ValidationExceptionReason_MISSING_ACCOUNT_ADDRESS *smithy.Schema
-
-var ValidationExceptionReason_UNSUPPORTED_ACTION *smithy.Schema
-
-var ValidationExceptionReason_INVALID_REJECTION_REASON *smithy.Schema
-
-var ValidationExceptionReason_INVALID_PAYMENT_REQUEST_STATUS *smithy.Schema
-
-var ValidationExceptionReason_OTHER *smithy.Schema
-
-var ValidationExceptionReason_DUPLICATE_CHARGES *smithy.Schema
-
-var ValidationExceptionReason_UNSUPPORTED_ACCOUNT_PLAN *smithy.Schema
-
-var ValidationExceptionReason_DUPLICATE_AGREEMENT_IN_ORGANIZATION *smithy.Schema
-
-var ValidationExceptionReason_MISSING_PURCHASE_ORDER_REFERENCE *smithy.Schema
-
-var ValidityTerm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ValidityTerm",
-}, smithy.ShapeTypeStructure, 5)
-var ValidityTerm_type *smithy.Schema
-
-var ValidityTerm_id *smithy.Schema
-
-var ValidityTerm_agreementDuration *smithy.Schema
-
-var ValidityTerm_agreementStartDate *smithy.Schema
-
-var ValidityTerm_agreementEndDate *smithy.Schema
-
-var VariablePaymentTerm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "VariablePaymentTerm",
-}, smithy.ShapeTypeStructure, 5)
-var VariablePaymentTerm_type *smithy.Schema
-
-var VariablePaymentTerm_id *smithy.Schema
-
-var VariablePaymentTerm_currencyCode *smithy.Schema
-
-var VariablePaymentTerm_maxTotalChargeAmount *smithy.Schema
-
-var VariablePaymentTerm_configuration *smithy.Schema
-
-var VariablePaymentTermConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "VariablePaymentTermConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var VariablePaymentTermConfiguration_paymentRequestApprovalStrategy *smithy.Schema
-
-var VariablePaymentTermConfiguration_expirationDuration *smithy.Schema
-
-var _ZeroValueInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ZeroValueInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var AcceptAgreementCancellationRequestInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AcceptAgreementCancellationRequestInput",
-}, smithy.ShapeTypeStructure, 2)
-var AcceptAgreementCancellationRequestInput_agreementId *smithy.Schema
-
-var AcceptAgreementCancellationRequestInput_agreementCancellationRequestId *smithy.Schema
-
-var AcceptAgreementCancellationRequestOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AcceptAgreementCancellationRequestOutput",
-}, smithy.ShapeTypeStructure, 7)
-var AcceptAgreementCancellationRequestOutput_agreementId *smithy.Schema
-
-var AcceptAgreementCancellationRequestOutput_agreementCancellationRequestId *smithy.Schema
-
-var AcceptAgreementCancellationRequestOutput_status *smithy.Schema
-
-var AcceptAgreementCancellationRequestOutput_reasonCode *smithy.Schema
-
-var AcceptAgreementCancellationRequestOutput_description *smithy.Schema
-
-var AcceptAgreementCancellationRequestOutput_createdAt *smithy.Schema
-
-var AcceptAgreementCancellationRequestOutput_updatedAt *smithy.Schema
-
-var AcceptAgreementPaymentRequestInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AcceptAgreementPaymentRequestInput",
-}, smithy.ShapeTypeStructure, 3)
-var AcceptAgreementPaymentRequestInput_paymentRequestId *smithy.Schema
-
-var AcceptAgreementPaymentRequestInput_agreementId *smithy.Schema
-
-var AcceptAgreementPaymentRequestInput_purchaseOrderReference *smithy.Schema
-
-var AcceptAgreementPaymentRequestOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AcceptAgreementPaymentRequestOutput",
-}, smithy.ShapeTypeStructure, 9)
-var AcceptAgreementPaymentRequestOutput_paymentRequestId *smithy.Schema
-
-var AcceptAgreementPaymentRequestOutput_agreementId *smithy.Schema
-
-var AcceptAgreementPaymentRequestOutput_status *smithy.Schema
-
-var AcceptAgreementPaymentRequestOutput_name *smithy.Schema
-
-var AcceptAgreementPaymentRequestOutput_description *smithy.Schema
-
-var AcceptAgreementPaymentRequestOutput_chargeAmount *smithy.Schema
-
-var AcceptAgreementPaymentRequestOutput_currencyCode *smithy.Schema
-
-var AcceptAgreementPaymentRequestOutput_createdAt *smithy.Schema
-
-var AcceptAgreementPaymentRequestOutput_updatedAt *smithy.Schema
-
-var AcceptAgreementRequestInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AcceptAgreementRequestInput",
-}, smithy.ShapeTypeStructure, 2)
-var AcceptAgreementRequestInput_agreementRequestId *smithy.Schema
-
-var AcceptAgreementRequestInput_purchaseOrders *smithy.Schema
-
-var AcceptAgreementRequestOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "AcceptAgreementRequestOutput",
-}, smithy.ShapeTypeStructure, 1)
-var AcceptAgreementRequestOutput_agreementId *smithy.Schema
-
-var BatchCreateBillingAdjustmentRequestInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "BatchCreateBillingAdjustmentRequestInput",
-}, smithy.ShapeTypeStructure, 1)
-var BatchCreateBillingAdjustmentRequestInput_billingAdjustmentRequestEntries *smithy.Schema
-
-var BatchCreateBillingAdjustmentRequestOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "BatchCreateBillingAdjustmentRequestOutput",
-}, smithy.ShapeTypeStructure, 2)
-var BatchCreateBillingAdjustmentRequestOutput_items *smithy.Schema
-
-var BatchCreateBillingAdjustmentRequestOutput_errors *smithy.Schema
-
-var CancelAgreementCancellationRequestInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "CancelAgreementCancellationRequestInput",
-}, smithy.ShapeTypeStructure, 3)
-var CancelAgreementCancellationRequestInput_agreementId *smithy.Schema
-
-var CancelAgreementCancellationRequestInput_agreementCancellationRequestId *smithy.Schema
-
-var CancelAgreementCancellationRequestInput_cancellationReason *smithy.Schema
-
-var CancelAgreementCancellationRequestOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "CancelAgreementCancellationRequestOutput",
-}, smithy.ShapeTypeStructure, 8)
-var CancelAgreementCancellationRequestOutput_agreementCancellationRequestId *smithy.Schema
-
-var CancelAgreementCancellationRequestOutput_agreementId *smithy.Schema
-
-var CancelAgreementCancellationRequestOutput_reasonCode *smithy.Schema
-
-var CancelAgreementCancellationRequestOutput_description *smithy.Schema
-
-var CancelAgreementCancellationRequestOutput_status *smithy.Schema
-
-var CancelAgreementCancellationRequestOutput_statusMessage *smithy.Schema
-
-var CancelAgreementCancellationRequestOutput_createdAt *smithy.Schema
-
-var CancelAgreementCancellationRequestOutput_updatedAt *smithy.Schema
-
-var CancelAgreementInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "CancelAgreementInput",
-}, smithy.ShapeTypeStructure, 1)
-var CancelAgreementInput_agreementId *smithy.Schema
-
-var CancelAgreementOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "CancelAgreementOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var CancelAgreementPaymentRequestInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "CancelAgreementPaymentRequestInput",
-}, smithy.ShapeTypeStructure, 2)
-var CancelAgreementPaymentRequestInput_paymentRequestId *smithy.Schema
-
-var CancelAgreementPaymentRequestInput_agreementId *smithy.Schema
-
-var CancelAgreementPaymentRequestOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "CancelAgreementPaymentRequestOutput",
-}, smithy.ShapeTypeStructure, 9)
-var CancelAgreementPaymentRequestOutput_paymentRequestId *smithy.Schema
-
-var CancelAgreementPaymentRequestOutput_agreementId *smithy.Schema
-
-var CancelAgreementPaymentRequestOutput_status *smithy.Schema
-
-var CancelAgreementPaymentRequestOutput_name *smithy.Schema
-
-var CancelAgreementPaymentRequestOutput_description *smithy.Schema
-
-var CancelAgreementPaymentRequestOutput_chargeAmount *smithy.Schema
-
-var CancelAgreementPaymentRequestOutput_currencyCode *smithy.Schema
-
-var CancelAgreementPaymentRequestOutput_createdAt *smithy.Schema
-
-var CancelAgreementPaymentRequestOutput_updatedAt *smithy.Schema
-
-var CreateAgreementRequestInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "CreateAgreementRequestInput",
-}, smithy.ShapeTypeStructure, 6)
-var CreateAgreementRequestInput_clientToken *smithy.Schema
-
-var CreateAgreementRequestInput_intent *smithy.Schema
-
-var CreateAgreementRequestInput_requestedTerms *smithy.Schema
-
-var CreateAgreementRequestInput_sourceAgreementIdentifier *smithy.Schema
-
-var CreateAgreementRequestInput_agreementProposalIdentifier *smithy.Schema
-
-var CreateAgreementRequestInput_taxConfiguration *smithy.Schema
-
-var CreateAgreementRequestOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "CreateAgreementRequestOutput",
-}, smithy.ShapeTypeStructure, 2)
-var CreateAgreementRequestOutput_agreementRequestId *smithy.Schema
-
-var CreateAgreementRequestOutput_chargeSummary *smithy.Schema
-
-var DescribeAgreementInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "DescribeAgreementInput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeAgreementInput_agreementId *smithy.Schema
-
-var DescribeAgreementOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "DescribeAgreementOutput",
-}, smithy.ShapeTypeStructure, 12)
-var DescribeAgreementOutput_agreementId *smithy.Schema
-
-var DescribeAgreementOutput_acceptor *smithy.Schema
-
-var DescribeAgreementOutput_proposer *smithy.Schema
-
-var DescribeAgreementOutput_startTime *smithy.Schema
-
-var DescribeAgreementOutput_endTime *smithy.Schema
-
-var DescribeAgreementOutput_acceptanceTime *smithy.Schema
-
-var DescribeAgreementOutput_agreementType *smithy.Schema
-
-var DescribeAgreementOutput_estimatedCharges *smithy.Schema
-
-var DescribeAgreementOutput_proposalSummary *smithy.Schema
-
-var DescribeAgreementOutput_status *smithy.Schema
-
-var DescribeAgreementOutput_initialAgreementId *smithy.Schema
-
-var DescribeAgreementOutput_endTimeBehavior *smithy.Schema
-
-var GetAgreementCancellationRequestInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "GetAgreementCancellationRequestInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetAgreementCancellationRequestInput_agreementCancellationRequestId *smithy.Schema
-
-var GetAgreementCancellationRequestInput_agreementId *smithy.Schema
-
-var GetAgreementCancellationRequestOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "GetAgreementCancellationRequestOutput",
-}, smithy.ShapeTypeStructure, 8)
-var GetAgreementCancellationRequestOutput_agreementCancellationRequestId *smithy.Schema
-
-var GetAgreementCancellationRequestOutput_agreementId *smithy.Schema
-
-var GetAgreementCancellationRequestOutput_reasonCode *smithy.Schema
-
-var GetAgreementCancellationRequestOutput_description *smithy.Schema
-
-var GetAgreementCancellationRequestOutput_status *smithy.Schema
-
-var GetAgreementCancellationRequestOutput_statusMessage *smithy.Schema
-
-var GetAgreementCancellationRequestOutput_createdAt *smithy.Schema
-
-var GetAgreementCancellationRequestOutput_updatedAt *smithy.Schema
-
-var GetAgreementEntitlementsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "GetAgreementEntitlementsInput",
-}, smithy.ShapeTypeStructure, 3)
-var GetAgreementEntitlementsInput_agreementId *smithy.Schema
-
-var GetAgreementEntitlementsInput_maxResults *smithy.Schema
-
-var GetAgreementEntitlementsInput_nextToken *smithy.Schema
-
-var GetAgreementEntitlementsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "GetAgreementEntitlementsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var GetAgreementEntitlementsOutput_agreementEntitlements *smithy.Schema
-
-var GetAgreementEntitlementsOutput_nextToken *smithy.Schema
-
-var GetAgreementPaymentRequestInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "GetAgreementPaymentRequestInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetAgreementPaymentRequestInput_paymentRequestId *smithy.Schema
-
-var GetAgreementPaymentRequestInput_agreementId *smithy.Schema
-
-var GetAgreementPaymentRequestOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "GetAgreementPaymentRequestOutput",
-}, smithy.ShapeTypeStructure, 11)
-var GetAgreementPaymentRequestOutput_paymentRequestId *smithy.Schema
-
-var GetAgreementPaymentRequestOutput_agreementId *smithy.Schema
-
-var GetAgreementPaymentRequestOutput_status *smithy.Schema
-
-var GetAgreementPaymentRequestOutput_statusMessage *smithy.Schema
-
-var GetAgreementPaymentRequestOutput_name *smithy.Schema
-
-var GetAgreementPaymentRequestOutput_description *smithy.Schema
-
-var GetAgreementPaymentRequestOutput_chargeId *smithy.Schema
-
-var GetAgreementPaymentRequestOutput_chargeAmount *smithy.Schema
-
-var GetAgreementPaymentRequestOutput_currencyCode *smithy.Schema
-
-var GetAgreementPaymentRequestOutput_createdAt *smithy.Schema
-
-var GetAgreementPaymentRequestOutput_updatedAt *smithy.Schema
-
-var GetAgreementTermsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "GetAgreementTermsInput",
-}, smithy.ShapeTypeStructure, 3)
-var GetAgreementTermsInput_agreementId *smithy.Schema
-
-var GetAgreementTermsInput_maxResults *smithy.Schema
-
-var GetAgreementTermsInput_nextToken *smithy.Schema
-
-var GetAgreementTermsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "GetAgreementTermsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var GetAgreementTermsOutput_acceptedTerms *smithy.Schema
-
-var GetAgreementTermsOutput_nextToken *smithy.Schema
-
-var GetBillingAdjustmentRequestInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "GetBillingAdjustmentRequestInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetBillingAdjustmentRequestInput_agreementId *smithy.Schema
-
-var GetBillingAdjustmentRequestInput_billingAdjustmentRequestId *smithy.Schema
-
-var GetBillingAdjustmentRequestOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "GetBillingAdjustmentRequestOutput",
-}, smithy.ShapeTypeStructure, 11)
-var GetBillingAdjustmentRequestOutput_billingAdjustmentRequestId *smithy.Schema
-
-var GetBillingAdjustmentRequestOutput_agreementId *smithy.Schema
-
-var GetBillingAdjustmentRequestOutput_adjustmentReasonCode *smithy.Schema
-
-var GetBillingAdjustmentRequestOutput_description *smithy.Schema
-
-var GetBillingAdjustmentRequestOutput_originalInvoiceId *smithy.Schema
-
-var GetBillingAdjustmentRequestOutput_adjustmentAmount *smithy.Schema
-
-var GetBillingAdjustmentRequestOutput_currencyCode *smithy.Schema
-
-var GetBillingAdjustmentRequestOutput_status *smithy.Schema
-
-var GetBillingAdjustmentRequestOutput_statusMessage *smithy.Schema
-
-var GetBillingAdjustmentRequestOutput_createdAt *smithy.Schema
-
-var GetBillingAdjustmentRequestOutput_updatedAt *smithy.Schema
-
-var ListAgreementCancellationRequestsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ListAgreementCancellationRequestsInput",
-}, smithy.ShapeTypeStructure, 7)
-var ListAgreementCancellationRequestsInput_partyType *smithy.Schema
-
-var ListAgreementCancellationRequestsInput_agreementId *smithy.Schema
-
-var ListAgreementCancellationRequestsInput_status *smithy.Schema
-
-var ListAgreementCancellationRequestsInput_agreementType *smithy.Schema
-
-var ListAgreementCancellationRequestsInput_catalog *smithy.Schema
-
-var ListAgreementCancellationRequestsInput_maxResults *smithy.Schema
-
-var ListAgreementCancellationRequestsInput_nextToken *smithy.Schema
-
-var ListAgreementCancellationRequestsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ListAgreementCancellationRequestsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListAgreementCancellationRequestsOutput_nextToken *smithy.Schema
-
-var ListAgreementCancellationRequestsOutput_items *smithy.Schema
-
-var ListAgreementChargesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ListAgreementChargesInput",
-}, smithy.ShapeTypeStructure, 5)
-var ListAgreementChargesInput_catalog *smithy.Schema
-
-var ListAgreementChargesInput_agreementId *smithy.Schema
-
-var ListAgreementChargesInput_agreementType *smithy.Schema
-
-var ListAgreementChargesInput_maxResults *smithy.Schema
-
-var ListAgreementChargesInput_nextToken *smithy.Schema
-
-var ListAgreementChargesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ListAgreementChargesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListAgreementChargesOutput_items *smithy.Schema
-
-var ListAgreementChargesOutput_nextToken *smithy.Schema
-
-var ListAgreementInvoiceLineItemsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ListAgreementInvoiceLineItemsInput",
-}, smithy.ShapeTypeStructure, 9)
-var ListAgreementInvoiceLineItemsInput_agreementId *smithy.Schema
-
-var ListAgreementInvoiceLineItemsInput_groupBy *smithy.Schema
-
-var ListAgreementInvoiceLineItemsInput_invoiceId *smithy.Schema
-
-var ListAgreementInvoiceLineItemsInput_invoiceType *smithy.Schema
-
-var ListAgreementInvoiceLineItemsInput_invoiceBillingPeriod *smithy.Schema
-
-var ListAgreementInvoiceLineItemsInput_beforeIssuedTime *smithy.Schema
-
-var ListAgreementInvoiceLineItemsInput_afterIssuedTime *smithy.Schema
-
-var ListAgreementInvoiceLineItemsInput_maxResults *smithy.Schema
-
-var ListAgreementInvoiceLineItemsInput_nextToken *smithy.Schema
-
-var ListAgreementInvoiceLineItemsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ListAgreementInvoiceLineItemsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListAgreementInvoiceLineItemsOutput_agreementInvoiceLineItemGroupSummaries *smithy.Schema
-
-var ListAgreementInvoiceLineItemsOutput_nextToken *smithy.Schema
-
-var ListAgreementPaymentRequestsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ListAgreementPaymentRequestsInput",
-}, smithy.ShapeTypeStructure, 7)
-var ListAgreementPaymentRequestsInput_partyType *smithy.Schema
-
-var ListAgreementPaymentRequestsInput_agreementType *smithy.Schema
-
-var ListAgreementPaymentRequestsInput_catalog *smithy.Schema
-
-var ListAgreementPaymentRequestsInput_agreementId *smithy.Schema
-
-var ListAgreementPaymentRequestsInput_status *smithy.Schema
-
-var ListAgreementPaymentRequestsInput_maxResults *smithy.Schema
-
-var ListAgreementPaymentRequestsInput_nextToken *smithy.Schema
-
-var ListAgreementPaymentRequestsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ListAgreementPaymentRequestsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListAgreementPaymentRequestsOutput_nextToken *smithy.Schema
-
-var ListAgreementPaymentRequestsOutput_items *smithy.Schema
-
-var ListBillingAdjustmentRequestsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ListBillingAdjustmentRequestsInput",
-}, smithy.ShapeTypeStructure, 8)
-var ListBillingAdjustmentRequestsInput_agreementId *smithy.Schema
-
-var ListBillingAdjustmentRequestsInput_status *smithy.Schema
-
-var ListBillingAdjustmentRequestsInput_createdAfter *smithy.Schema
-
-var ListBillingAdjustmentRequestsInput_createdBefore *smithy.Schema
-
-var ListBillingAdjustmentRequestsInput_maxResults *smithy.Schema
-
-var ListBillingAdjustmentRequestsInput_catalog *smithy.Schema
-
-var ListBillingAdjustmentRequestsInput_agreementType *smithy.Schema
-
-var ListBillingAdjustmentRequestsInput_nextToken *smithy.Schema
-
-var ListBillingAdjustmentRequestsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "ListBillingAdjustmentRequestsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListBillingAdjustmentRequestsOutput_nextToken *smithy.Schema
-
-var ListBillingAdjustmentRequestsOutput_items *smithy.Schema
-
-var RejectAgreementCancellationRequestInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "RejectAgreementCancellationRequestInput",
-}, smithy.ShapeTypeStructure, 3)
-var RejectAgreementCancellationRequestInput_agreementId *smithy.Schema
-
-var RejectAgreementCancellationRequestInput_agreementCancellationRequestId *smithy.Schema
-
-var RejectAgreementCancellationRequestInput_rejectionReason *smithy.Schema
-
-var RejectAgreementCancellationRequestOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "RejectAgreementCancellationRequestOutput",
-}, smithy.ShapeTypeStructure, 8)
-var RejectAgreementCancellationRequestOutput_agreementId *smithy.Schema
-
-var RejectAgreementCancellationRequestOutput_agreementCancellationRequestId *smithy.Schema
-
-var RejectAgreementCancellationRequestOutput_status *smithy.Schema
-
-var RejectAgreementCancellationRequestOutput_statusMessage *smithy.Schema
-
-var RejectAgreementCancellationRequestOutput_reasonCode *smithy.Schema
-
-var RejectAgreementCancellationRequestOutput_description *smithy.Schema
-
-var RejectAgreementCancellationRequestOutput_createdAt *smithy.Schema
-
-var RejectAgreementCancellationRequestOutput_updatedAt *smithy.Schema
-
-var RejectAgreementPaymentRequestInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "RejectAgreementPaymentRequestInput",
-}, smithy.ShapeTypeStructure, 3)
-var RejectAgreementPaymentRequestInput_paymentRequestId *smithy.Schema
-
-var RejectAgreementPaymentRequestInput_agreementId *smithy.Schema
-
-var RejectAgreementPaymentRequestInput_rejectionReason *smithy.Schema
-
-var RejectAgreementPaymentRequestOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "RejectAgreementPaymentRequestOutput",
-}, smithy.ShapeTypeStructure, 10)
-var RejectAgreementPaymentRequestOutput_paymentRequestId *smithy.Schema
-
-var RejectAgreementPaymentRequestOutput_agreementId *smithy.Schema
-
-var RejectAgreementPaymentRequestOutput_status *smithy.Schema
-
-var RejectAgreementPaymentRequestOutput_statusMessage *smithy.Schema
-
-var RejectAgreementPaymentRequestOutput_name *smithy.Schema
-
-var RejectAgreementPaymentRequestOutput_description *smithy.Schema
-
-var RejectAgreementPaymentRequestOutput_chargeAmount *smithy.Schema
-
-var RejectAgreementPaymentRequestOutput_currencyCode *smithy.Schema
-
-var RejectAgreementPaymentRequestOutput_createdAt *smithy.Schema
-
-var RejectAgreementPaymentRequestOutput_updatedAt *smithy.Schema
-
-var SearchAgreementsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "SearchAgreementsInput",
-}, smithy.ShapeTypeStructure, 5)
-var SearchAgreementsInput_catalog *smithy.Schema
-
-var SearchAgreementsInput_filters *smithy.Schema
-
-var SearchAgreementsInput_sort *smithy.Schema
-
-var SearchAgreementsInput_maxResults *smithy.Schema
-
-var SearchAgreementsInput_nextToken *smithy.Schema
-
-var SearchAgreementsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "SearchAgreementsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var SearchAgreementsOutput_agreementViewSummaries *smithy.Schema
-
-var SearchAgreementsOutput_nextToken *smithy.Schema
-
-var SendAgreementCancellationRequestInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "SendAgreementCancellationRequestInput",
-}, smithy.ShapeTypeStructure, 4)
-var SendAgreementCancellationRequestInput_agreementId *smithy.Schema
-
-var SendAgreementCancellationRequestInput_reasonCode *smithy.Schema
-
-var SendAgreementCancellationRequestInput_clientToken *smithy.Schema
-
-var SendAgreementCancellationRequestInput_description *smithy.Schema
-
-var SendAgreementCancellationRequestOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "SendAgreementCancellationRequestOutput",
-}, smithy.ShapeTypeStructure, 7)
-var SendAgreementCancellationRequestOutput_agreementId *smithy.Schema
-
-var SendAgreementCancellationRequestOutput_agreementCancellationRequestId *smithy.Schema
-
-var SendAgreementCancellationRequestOutput_status *smithy.Schema
-
-var SendAgreementCancellationRequestOutput_reasonCode *smithy.Schema
-
-var SendAgreementCancellationRequestOutput_description *smithy.Schema
-
-var SendAgreementCancellationRequestOutput_createdAt *smithy.Schema
-
-var SendAgreementCancellationRequestOutput_updatedAt *smithy.Schema
-
-var SendAgreementPaymentRequestInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "SendAgreementPaymentRequestInput",
-}, smithy.ShapeTypeStructure, 6)
-var SendAgreementPaymentRequestInput_clientToken *smithy.Schema
-
-var SendAgreementPaymentRequestInput_agreementId *smithy.Schema
-
-var SendAgreementPaymentRequestInput_termId *smithy.Schema
-
-var SendAgreementPaymentRequestInput_name *smithy.Schema
-
-var SendAgreementPaymentRequestInput_chargeAmount *smithy.Schema
-
-var SendAgreementPaymentRequestInput_description *smithy.Schema
-
-var SendAgreementPaymentRequestOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "SendAgreementPaymentRequestOutput",
-}, smithy.ShapeTypeStructure, 8)
-var SendAgreementPaymentRequestOutput_paymentRequestId *smithy.Schema
-
-var SendAgreementPaymentRequestOutput_agreementId *smithy.Schema
-
-var SendAgreementPaymentRequestOutput_status *smithy.Schema
-
-var SendAgreementPaymentRequestOutput_name *smithy.Schema
-
-var SendAgreementPaymentRequestOutput_description *smithy.Schema
-
-var SendAgreementPaymentRequestOutput_chargeAmount *smithy.Schema
-
-var SendAgreementPaymentRequestOutput_currencyCode *smithy.Schema
-
-var SendAgreementPaymentRequestOutput_createdAt *smithy.Schema
-
-var UpdatePurchaseOrdersInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "UpdatePurchaseOrdersInput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdatePurchaseOrdersInput_purchaseOrders *smithy.Schema
-
-var UpdatePurchaseOrdersOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.marketplaceagreement",
-	Name:      "UpdatePurchaseOrdersOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	DocumentItem_type = DocumentItem.AddMember("type", _BoundedString)
-
-	DocumentItem_url = DocumentItem.AddMember("url", _BoundedString)
-
-	DocumentItem_version = DocumentItem.AddMember("version", _BoundedString)
-
-	_DocumentList_member = _DocumentList.AddMember("member", DocumentItem)
-
-	LegalTerm_type = LegalTerm.AddMember("type", _UnversionedTermType)
-
-	LegalTerm_id = LegalTerm.AddMember("id", _TermId)
-
-	LegalTerm_documents = LegalTerm.AddMember("documents", _DocumentList)
-
-	SupportTerm_type = SupportTerm.AddMember("type", _UnversionedTermType)
-
-	SupportTerm_id = SupportTerm.AddMember("id", _TermId)
-
-	SupportTerm_refundPolicy = SupportTerm.AddMember("refundPolicy", _BoundedString)
-
-	RenewalTermConfiguration_enableAutoRenew = RenewalTermConfiguration.AddMember("enableAutoRenew", _Boolean)
-
-	FixedPercentage_value = FixedPercentage.AddMember("value", _PriceIncreasePercentage)
-
-	PercentageRange_minValue = PercentageRange.AddMember("minValue", _PriceIncreasePercentage)
-
-	PercentageRange_maxValue = PercentageRange.AddMember("maxValue", _PriceIncreasePercentage)
-
-	PercentageRange_defaultValue = PercentageRange.AddMember("defaultValue", _PriceIncreasePercentage)
-
-	PriceIncrease_fixedPercentage = PriceIncrease.AddMember("fixedPercentage", FixedPercentage)
-
-	PriceIncrease_percentageRange = PriceIncrease.AddMember("percentageRange", PercentageRange)
-
-	PaymentScheduleEntry_chargeDateOffset = PaymentScheduleEntry.AddMember("chargeDateOffset", _OffsetDuration)
-
-	PaymentScheduleEntry_chargePercentage = PaymentScheduleEntry.AddMember("chargePercentage", _ChargePercentage)
-
-	PaymentScheduleEntry_dayOfMonth = PaymentScheduleEntry.AddMember("dayOfMonth", smithyprelude.Integer)
-
-	_PaymentScheduleEntryList_member = _PaymentScheduleEntryList.AddMember("member", PaymentScheduleEntry)
-
-	PaymentScheduleTermTemplate_schedule = PaymentScheduleTermTemplate.AddMember("schedule", _PaymentScheduleEntryList)
-
-	TermTemplate_paymentScheduleTermTemplate = TermTemplate.AddMember("paymentScheduleTermTemplate", PaymentScheduleTermTemplate)
-
-	_TermTemplateList_member = _TermTemplateList.AddMember("member", TermTemplate)
-
-	RenewalTerm_type = RenewalTerm.AddMember("type", _UnversionedTermType)
-
-	RenewalTerm_id = RenewalTerm.AddMember("id", _TermId)
-
-	RenewalTerm_configuration = RenewalTerm.AddMember("configuration", RenewalTermConfiguration)
-
-	RenewalTerm_lockoutPeriod = RenewalTerm.AddMember("lockoutPeriod", _DayDuration)
-
-	RenewalTerm_maxRenewals = RenewalTerm.AddMember("maxRenewals", smithyprelude.Integer)
-
-	RenewalTerm_adjustmentDeadline = RenewalTerm.AddMember("adjustmentDeadline", _DayDuration)
-
-	RenewalTerm_priceIncrease = RenewalTerm.AddMember("priceIncrease", PriceIncrease)
-
-	RenewalTerm_termTemplates = RenewalTerm.AddMember("termTemplates", _TermTemplateList)
-
-	RateCardItem_dimensionKey = RateCardItem.AddMember("dimensionKey", _BoundedString)
-
-	RateCardItem_price = RateCardItem.AddMember("price", _BoundedString)
-
-	_RateCardList_member = _RateCardList.AddMember("member", RateCardItem)
-
-	UsageBasedRateCardItem_rateCard = UsageBasedRateCardItem.AddMember("rateCard", _RateCardList)
-
-	_UsageBasedRateCardList_member = _UsageBasedRateCardList.AddMember("member", UsageBasedRateCardItem)
-
-	UsageBasedPricingTerm_type = UsageBasedPricingTerm.AddMember("type", _UnversionedTermType)
-
-	UsageBasedPricingTerm_id = UsageBasedPricingTerm.AddMember("id", _TermId)
-
-	UsageBasedPricingTerm_currencyCode = UsageBasedPricingTerm.AddMember("currencyCode", _CurrencyCode)
-
-	UsageBasedPricingTerm_rateCards = UsageBasedPricingTerm.AddMember("rateCards", _UsageBasedRateCardList)
-
-	Selector_type = Selector.AddMember("type", _BoundedString)
-
-	Selector_value = Selector.AddMember("value", _BoundedString)
-
-	Constraints_multipleDimensionSelection = Constraints.AddMember("multipleDimensionSelection", _BoundedString)
-
-	Constraints_quantityConfiguration = Constraints.AddMember("quantityConfiguration", _BoundedString)
-
-	ConfigurableUpfrontRateCardItem_selector = ConfigurableUpfrontRateCardItem.AddMember("selector", Selector)
-
-	ConfigurableUpfrontRateCardItem_constraints = ConfigurableUpfrontRateCardItem.AddMember("constraints", Constraints)
-
-	ConfigurableUpfrontRateCardItem_rateCard = ConfigurableUpfrontRateCardItem.AddMember("rateCard", _RateCardList)
-
-	_ConfigurableUpfrontRateCardList_member = _ConfigurableUpfrontRateCardList.AddMember("member", ConfigurableUpfrontRateCardItem)
-
-	Dimension_dimensionKey = Dimension.AddMember("dimensionKey", _BoundedString)
-
-	Dimension_dimensionValue = Dimension.AddMember("dimensionValue", _ZeroValueInteger)
-
-	_DimensionList_member = _DimensionList.AddMember("member", Dimension)
-
-	ConfigurableUpfrontPricingTermConfiguration_selectorValue = ConfigurableUpfrontPricingTermConfiguration.AddMember("selectorValue", _BoundedString)
-
-	ConfigurableUpfrontPricingTermConfiguration_dimensions = ConfigurableUpfrontPricingTermConfiguration.AddMember("dimensions", _DimensionList)
-
-	ConfigurableUpfrontPricingTerm_type = ConfigurableUpfrontPricingTerm.AddMember("type", _UnversionedTermType)
-
-	ConfigurableUpfrontPricingTerm_id = ConfigurableUpfrontPricingTerm.AddMember("id", _TermId)
-
-	ConfigurableUpfrontPricingTerm_currencyCode = ConfigurableUpfrontPricingTerm.AddMember("currencyCode", _CurrencyCode)
-
-	ConfigurableUpfrontPricingTerm_rateCards = ConfigurableUpfrontPricingTerm.AddMember("rateCards", _ConfigurableUpfrontRateCardList)
-
-	ConfigurableUpfrontPricingTerm_configuration = ConfigurableUpfrontPricingTerm.AddMember("configuration", ConfigurableUpfrontPricingTermConfiguration)
-
-	ByolPricingTerm_type = ByolPricingTerm.AddMember("type", _UnversionedTermType)
-
-	ByolPricingTerm_id = ByolPricingTerm.AddMember("id", _TermId)
-
-	RecurringPaymentTerm_type = RecurringPaymentTerm.AddMember("type", _UnversionedTermType)
-
-	RecurringPaymentTerm_id = RecurringPaymentTerm.AddMember("id", _TermId)
-
-	RecurringPaymentTerm_currencyCode = RecurringPaymentTerm.AddMember("currencyCode", _CurrencyCode)
-
-	RecurringPaymentTerm_billingPeriod = RecurringPaymentTerm.AddMember("billingPeriod", _BoundedString)
-
-	RecurringPaymentTerm_price = RecurringPaymentTerm.AddMember("price", _BoundedString)
-
-	ValidityTerm_type = ValidityTerm.AddMember("type", _UnversionedTermType)
-
-	ValidityTerm_id = ValidityTerm.AddMember("id", _TermId)
-
-	ValidityTerm_agreementDuration = ValidityTerm.AddMember("agreementDuration", _BoundedString)
-
-	ValidityTerm_agreementStartDate = ValidityTerm.AddMember("agreementStartDate", _Timestamp)
-
-	ValidityTerm_agreementEndDate = ValidityTerm.AddMember("agreementEndDate", _Timestamp)
-
-	ScheduleItem_chargeDate = ScheduleItem.AddMember("chargeDate", _Timestamp)
-
-	ScheduleItem_chargeAmount = ScheduleItem.AddMember("chargeAmount", _BoundedString)
-
-	_ScheduleList_member = _ScheduleList.AddMember("member", ScheduleItem)
-
-	PaymentScheduleTerm_type = PaymentScheduleTerm.AddMember("type", _UnversionedTermType)
-
-	PaymentScheduleTerm_id = PaymentScheduleTerm.AddMember("id", _TermId)
-
-	PaymentScheduleTerm_currencyCode = PaymentScheduleTerm.AddMember("currencyCode", _CurrencyCode)
-
-	PaymentScheduleTerm_schedule = PaymentScheduleTerm.AddMember("schedule", _ScheduleList)
-
-	GrantItem_dimensionKey = GrantItem.AddMember("dimensionKey", _BoundedString)
-
-	GrantItem_maxQuantity = GrantItem.AddMember("maxQuantity", _PositiveIntegerWithDefaultValueOne)
-
-	_GrantList_member = _GrantList.AddMember("member", GrantItem)
-
-	FreeTrialPricingTerm_type = FreeTrialPricingTerm.AddMember("type", _UnversionedTermType)
-
-	FreeTrialPricingTerm_id = FreeTrialPricingTerm.AddMember("id", _TermId)
-
-	FreeTrialPricingTerm_duration = FreeTrialPricingTerm.AddMember("duration", _BoundedString)
-
-	FreeTrialPricingTerm_grants = FreeTrialPricingTerm.AddMember("grants", _GrantList)
-
-	FixedUpfrontPricingTerm_type = FixedUpfrontPricingTerm.AddMember("type", _UnversionedTermType)
-
-	FixedUpfrontPricingTerm_id = FixedUpfrontPricingTerm.AddMember("id", _TermId)
-
-	FixedUpfrontPricingTerm_currencyCode = FixedUpfrontPricingTerm.AddMember("currencyCode", _CurrencyCode)
-
-	FixedUpfrontPricingTerm_duration = FixedUpfrontPricingTerm.AddMember("duration", _BoundedString)
-
-	FixedUpfrontPricingTerm_price = FixedUpfrontPricingTerm.AddMember("price", _BoundedString)
-
-	FixedUpfrontPricingTerm_grants = FixedUpfrontPricingTerm.AddMember("grants", _GrantList)
-
-	PaymentRequestApprovalStrategy_AUTO_APPROVE_ON_EXPIRATION = PaymentRequestApprovalStrategy.AddMember("AUTO_APPROVE_ON_EXPIRATION", smithyprelude.Unit)
-
-	PaymentRequestApprovalStrategy_WAIT_FOR_APPROVAL = PaymentRequestApprovalStrategy.AddMember("WAIT_FOR_APPROVAL", smithyprelude.Unit)
-
-	VariablePaymentTermConfiguration_paymentRequestApprovalStrategy = VariablePaymentTermConfiguration.AddMember("paymentRequestApprovalStrategy", PaymentRequestApprovalStrategy)
-
-	VariablePaymentTermConfiguration_expirationDuration = VariablePaymentTermConfiguration.AddMember("expirationDuration", _ISO8601Duration)
-
-	VariablePaymentTerm_type = VariablePaymentTerm.AddMember("type", _UnversionedTermType)
-
-	VariablePaymentTerm_id = VariablePaymentTerm.AddMember("id", _TermId)
-
-	VariablePaymentTerm_currencyCode = VariablePaymentTerm.AddMember("currencyCode", _CurrencyCode)
-
-	VariablePaymentTerm_maxTotalChargeAmount = VariablePaymentTerm.AddMember("maxTotalChargeAmount", _BoundedString)
-
-	VariablePaymentTerm_configuration = VariablePaymentTerm.AddMember("configuration", VariablePaymentTermConfiguration)
-
-	NetPaymentTerm_type = NetPaymentTerm.AddMember("type", _UnversionedTermType)
-
-	NetPaymentTerm_id = NetPaymentTerm.AddMember("id", _TermId)
-
-	NetPaymentTerm_paymentDuePeriod = NetPaymentTerm.AddMember("paymentDuePeriod", _BoundedString)
-
-	AcceptedTerm_legalTerm = AcceptedTerm.AddMember("legalTerm", LegalTerm)
-
-	AcceptedTerm_supportTerm = AcceptedTerm.AddMember("supportTerm", SupportTerm)
-
-	AcceptedTerm_renewalTerm = AcceptedTerm.AddMember("renewalTerm", RenewalTerm)
-
-	AcceptedTerm_usageBasedPricingTerm = AcceptedTerm.AddMember("usageBasedPricingTerm", UsageBasedPricingTerm)
-
-	AcceptedTerm_configurableUpfrontPricingTerm = AcceptedTerm.AddMember("configurableUpfrontPricingTerm", ConfigurableUpfrontPricingTerm)
-
-	AcceptedTerm_byolPricingTerm = AcceptedTerm.AddMember("byolPricingTerm", ByolPricingTerm)
-
-	AcceptedTerm_recurringPaymentTerm = AcceptedTerm.AddMember("recurringPaymentTerm", RecurringPaymentTerm)
-
-	AcceptedTerm_validityTerm = AcceptedTerm.AddMember("validityTerm", ValidityTerm)
-
-	AcceptedTerm_paymentScheduleTerm = AcceptedTerm.AddMember("paymentScheduleTerm", PaymentScheduleTerm)
-
-	AcceptedTerm_freeTrialPricingTerm = AcceptedTerm.AddMember("freeTrialPricingTerm", FreeTrialPricingTerm)
-
-	AcceptedTerm_fixedUpfrontPricingTerm = AcceptedTerm.AddMember("fixedUpfrontPricingTerm", FixedUpfrontPricingTerm)
-
-	AcceptedTerm_variablePaymentTerm = AcceptedTerm.AddMember("variablePaymentTerm", VariablePaymentTerm)
-
-	AcceptedTerm_netPaymentTerm = AcceptedTerm.AddMember("netPaymentTerm", NetPaymentTerm)
-
-	_AcceptedTermList_member = _AcceptedTermList.AddMember("member", AcceptedTerm)
-
-	Acceptor_accountId = Acceptor.AddMember("accountId", _AWSAccountId)
-
-	AccessDeniedExceptionReason_INVALID_ACCOUNT_STATE = AccessDeniedExceptionReason.AddMember("INVALID_ACCOUNT_STATE", smithyprelude.Unit)
-
-	AccessDeniedExceptionReason_DENIED_BY_PRIVATE_MARKETPLACE_POLICY = AccessDeniedExceptionReason.AddMember("DENIED_BY_PRIVATE_MARKETPLACE_POLICY", smithyprelude.Unit)
-
-	AccessDeniedExceptionReason_FAILED_KYC_COMPLIANCE = AccessDeniedExceptionReason.AddMember("FAILED_KYC_COMPLIANCE", smithyprelude.Unit)
-
-	AccessDeniedExceptionReason_MISSING_MFA = AccessDeniedExceptionReason.AddMember("MISSING_MFA", smithyprelude.Unit)
-
-	AccessDeniedExceptionReason_INVALID_ACCESS = AccessDeniedExceptionReason.AddMember("INVALID_ACCESS", smithyprelude.Unit)
-
-	AccessDeniedException_requestId = AccessDeniedException.AddMember("requestId", _RequestId)
-
-	AccessDeniedException_message = AccessDeniedException.AddMember("message", _ExceptionMessage)
-
-	AccessDeniedException_reason = AccessDeniedException.AddMember("reason", AccessDeniedExceptionReason)
-
-	AgreementCancellationRequestReasonCode_INCORRECT_TERMS_ACCEPTED = AgreementCancellationRequestReasonCode.AddMember("INCORRECT_TERMS_ACCEPTED", smithyprelude.Unit)
-
-	AgreementCancellationRequestReasonCode_REPLACING_AGREEMENT = AgreementCancellationRequestReasonCode.AddMember("REPLACING_AGREEMENT", smithyprelude.Unit)
-
-	AgreementCancellationRequestReasonCode_TEST_AGREEMENT = AgreementCancellationRequestReasonCode.AddMember("TEST_AGREEMENT", smithyprelude.Unit)
-
-	AgreementCancellationRequestReasonCode_ALTERNATIVE_PROCUREMENT_CHANNEL = AgreementCancellationRequestReasonCode.AddMember("ALTERNATIVE_PROCUREMENT_CHANNEL", smithyprelude.Unit)
-
-	AgreementCancellationRequestReasonCode_PRODUCT_DISCONTINUED = AgreementCancellationRequestReasonCode.AddMember("PRODUCT_DISCONTINUED", smithyprelude.Unit)
-
-	AgreementCancellationRequestReasonCode_UNINTENDED_RENEWAL = AgreementCancellationRequestReasonCode.AddMember("UNINTENDED_RENEWAL", smithyprelude.Unit)
-
-	AgreementCancellationRequestReasonCode_BUYER_DISSATISFACTION = AgreementCancellationRequestReasonCode.AddMember("BUYER_DISSATISFACTION", smithyprelude.Unit)
-
-	AgreementCancellationRequestReasonCode_OTHER = AgreementCancellationRequestReasonCode.AddMember("OTHER", smithyprelude.Unit)
-
-	AgreementCancellationRequestStatus_PENDING_APPROVAL = AgreementCancellationRequestStatus.AddMember("PENDING_APPROVAL", smithyprelude.Unit)
-
-	AgreementCancellationRequestStatus_APPROVED = AgreementCancellationRequestStatus.AddMember("APPROVED", smithyprelude.Unit)
-
-	AgreementCancellationRequestStatus_REJECTED = AgreementCancellationRequestStatus.AddMember("REJECTED", smithyprelude.Unit)
-
-	AgreementCancellationRequestStatus_CANCELLED = AgreementCancellationRequestStatus.AddMember("CANCELLED", smithyprelude.Unit)
-
-	AgreementCancellationRequestStatus_VALIDATION_FAILED = AgreementCancellationRequestStatus.AddMember("VALIDATION_FAILED", smithyprelude.Unit)
-
-	AgreementCancellationRequestSummary_agreementCancellationRequestId = AgreementCancellationRequestSummary.AddMember("agreementCancellationRequestId", _AgreementCancellationRequestId)
-
-	AgreementCancellationRequestSummary_agreementId = AgreementCancellationRequestSummary.AddMember("agreementId", _AgreementId)
-
-	AgreementCancellationRequestSummary_status = AgreementCancellationRequestSummary.AddMember("status", AgreementCancellationRequestStatus)
-
-	AgreementCancellationRequestSummary_reasonCode = AgreementCancellationRequestSummary.AddMember("reasonCode", AgreementCancellationRequestReasonCode)
-
-	AgreementCancellationRequestSummary_agreementType = AgreementCancellationRequestSummary.AddMember("agreementType", _AgreementType)
-
-	AgreementCancellationRequestSummary_catalog = AgreementCancellationRequestSummary.AddMember("catalog", _Catalog)
-
-	AgreementCancellationRequestSummary_createdAt = AgreementCancellationRequestSummary.AddMember("createdAt", _Timestamp)
-
-	AgreementCancellationRequestSummary_updatedAt = AgreementCancellationRequestSummary.AddMember("updatedAt", _Timestamp)
-
-	_AgreementCancellationRequestSummaryList_member = _AgreementCancellationRequestSummaryList.AddMember("member", AgreementCancellationRequestSummary)
-
-	Resource_id = Resource.AddMember("id", _ResourceId)
-
-	Resource_type = Resource.AddMember("type", _AgreementResourceType)
-
-	AgreementEntitlementStatus_PROVISIONED = AgreementEntitlementStatus.AddMember("PROVISIONED", smithyprelude.Unit)
-
-	AgreementEntitlementStatus_SCHEDULED = AgreementEntitlementStatus.AddMember("SCHEDULED", smithyprelude.Unit)
-
-	AgreementEntitlementStatus_PENDING = AgreementEntitlementStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	AgreementEntitlementStatus_FAILED = AgreementEntitlementStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	AgreementEntitlementStatus_DEPROVISIONED = AgreementEntitlementStatus.AddMember("DEPROVISIONED", smithyprelude.Unit)
-
-	AgreementEntitlementStatusReasonCode_PROVISIONING_IN_PROGRESS = AgreementEntitlementStatusReasonCode.AddMember("PROVISIONING_IN_PROGRESS", smithyprelude.Unit)
-
-	AgreementEntitlementStatusReasonCode_FUTURE_START_DATE = AgreementEntitlementStatusReasonCode.AddMember("FUTURE_START_DATE", smithyprelude.Unit)
-
-	AgreementEntitlementStatusReasonCode_INVALID_PAYMENT_INSTRUMENT = AgreementEntitlementStatusReasonCode.AddMember("INVALID_PAYMENT_INSTRUMENT", smithyprelude.Unit)
-
-	AgreementEntitlementStatusReasonCode_INCOMPATIBLE_CURRENCY = AgreementEntitlementStatusReasonCode.AddMember("INCOMPATIBLE_CURRENCY", smithyprelude.Unit)
-
-	AgreementEntitlementStatusReasonCode_ACCOUNT_SUSPENDED = AgreementEntitlementStatusReasonCode.AddMember("ACCOUNT_SUSPENDED", smithyprelude.Unit)
-
-	AgreementEntitlementStatusReasonCode_UNSUPPORTED_OPERATION = AgreementEntitlementStatusReasonCode.AddMember("UNSUPPORTED_OPERATION", smithyprelude.Unit)
-
-	AgreementEntitlementStatusReasonCode_AGREEMENT_INACTIVE = AgreementEntitlementStatusReasonCode.AddMember("AGREEMENT_INACTIVE", smithyprelude.Unit)
-
-	AgreementEntitlementStatusReasonCode_AGREEMENT_ACTIVE = AgreementEntitlementStatusReasonCode.AddMember("AGREEMENT_ACTIVE", smithyprelude.Unit)
-
-	AgreementEntitlementStatusReasonCode_PRODUCT_RESTRICTED = AgreementEntitlementStatusReasonCode.AddMember("PRODUCT_RESTRICTED", smithyprelude.Unit)
-
-	AgreementEntitlement_resource = AgreementEntitlement.AddMember("resource", Resource)
-
-	AgreementEntitlement_type = AgreementEntitlement.AddMember("type", _EntitlementType)
-
-	AgreementEntitlement_registrationToken = AgreementEntitlement.AddMember("registrationToken", _RegistrationToken)
-
-	AgreementEntitlement_status = AgreementEntitlement.AddMember("status", AgreementEntitlementStatus)
-
-	AgreementEntitlement_statusReasonCode = AgreementEntitlement.AddMember("statusReasonCode", AgreementEntitlementStatusReasonCode)
-
-	AgreementEntitlement_licenseArn = AgreementEntitlement.AddMember("licenseArn", _AwsArn)
-
-	_AgreementEntitlementList_member = _AgreementEntitlementList.AddMember("member", AgreementEntitlement)
-
-	PricingCurrencyAmount_amount = PricingCurrencyAmount.AddMember("amount", _BoundedString)
-
-	PricingCurrencyAmount_maxAdjustmentAmount = PricingCurrencyAmount.AddMember("maxAdjustmentAmount", _BoundedString)
-
-	PricingCurrencyAmount_currencyCode = PricingCurrencyAmount.AddMember("currencyCode", _CurrencyCode)
-
-	InvoiceBillingPeriod_month = InvoiceBillingPeriod.AddMember("month", smithyprelude.Integer)
-
-	InvoiceBillingPeriod_year = InvoiceBillingPeriod.AddMember("year", smithyprelude.Integer)
-
-	InvoiceType_INVOICE = InvoiceType.AddMember("INVOICE", smithyprelude.Unit)
-
-	InvoiceType_CREDIT_MEMO = InvoiceType.AddMember("CREDIT_MEMO", smithyprelude.Unit)
-
-	InvoicingEntity_legalName = InvoicingEntity.AddMember("legalName", _BoundedString)
-
-	InvoicingEntity_branchName = InvoicingEntity.AddMember("branchName", _BoundedString)
-
-	AgreementInvoiceLineItemGroupSummary_agreementId = AgreementInvoiceLineItemGroupSummary.AddMember("agreementId", _ResourceId)
-
-	AgreementInvoiceLineItemGroupSummary_invoiceId = AgreementInvoiceLineItemGroupSummary.AddMember("invoiceId", _ResourceId)
-
-	AgreementInvoiceLineItemGroupSummary_pricingCurrencyAmount = AgreementInvoiceLineItemGroupSummary.AddMember("pricingCurrencyAmount", PricingCurrencyAmount)
-
-	AgreementInvoiceLineItemGroupSummary_invoiceBillingPeriod = AgreementInvoiceLineItemGroupSummary.AddMember("invoiceBillingPeriod", InvoiceBillingPeriod)
-
-	AgreementInvoiceLineItemGroupSummary_issuedTime = AgreementInvoiceLineItemGroupSummary.AddMember("issuedTime", _Timestamp)
-
-	AgreementInvoiceLineItemGroupSummary_invoiceType = AgreementInvoiceLineItemGroupSummary.AddMember("invoiceType", InvoiceType)
-
-	AgreementInvoiceLineItemGroupSummary_invoicingEntity = AgreementInvoiceLineItemGroupSummary.AddMember("invoicingEntity", InvoicingEntity)
-
-	_AgreementInvoiceLineItemGroupSummaries_member = _AgreementInvoiceLineItemGroupSummaries.AddMember("member", AgreementInvoiceLineItemGroupSummary)
-
-	AgreementStatus_ACTIVE = AgreementStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	AgreementStatus_ARCHIVED = AgreementStatus.AddMember("ARCHIVED", smithyprelude.Unit)
-
-	AgreementStatus_CANCELLED = AgreementStatus.AddMember("CANCELLED", smithyprelude.Unit)
-
-	AgreementStatus_EXPIRED = AgreementStatus.AddMember("EXPIRED", smithyprelude.Unit)
-
-	AgreementStatus_RENEWED = AgreementStatus.AddMember("RENEWED", smithyprelude.Unit)
-
-	AgreementStatus_REPLACED = AgreementStatus.AddMember("REPLACED", smithyprelude.Unit)
-
-	AgreementStatus_ROLLED_BACK = AgreementStatus.AddMember("ROLLED_BACK", smithyprelude.Unit)
-
-	AgreementStatus_SUPERSEDED = AgreementStatus.AddMember("SUPERSEDED", smithyprelude.Unit)
-
-	AgreementStatus_TERMINATED = AgreementStatus.AddMember("TERMINATED", smithyprelude.Unit)
-
-	Proposer_accountId = Proposer.AddMember("accountId", _AWSAccountId)
-
-	_Resources_member = _Resources.AddMember("member", Resource)
-
-	ProposalSummary_resources = ProposalSummary.AddMember("resources", _Resources)
-
-	ProposalSummary_offerId = ProposalSummary.AddMember("offerId", _OfferId)
-
-	ProposalSummary_offerSetId = ProposalSummary.AddMember("offerSetId", _OfferSetId)
-
-	Entitlement_licenseArn = Entitlement.AddMember("licenseArn", smithyprelude.String)
-
-	_EntitlementList_member = _EntitlementList.AddMember("member", Entitlement)
-
-	EndTimeBehaviorType_RENEW = EndTimeBehaviorType.AddMember("RENEW", smithyprelude.Unit)
-
-	EndTimeBehaviorType_REPLACE = EndTimeBehaviorType.AddMember("REPLACE", smithyprelude.Unit)
-
-	EndTimeBehaviorType_EXPIRE = EndTimeBehaviorType.AddMember("EXPIRE", smithyprelude.Unit)
-
-	EndTimeBehaviorReasonCode_PROPOSER_RENEW_OPTED_OUT = EndTimeBehaviorReasonCode.AddMember("PROPOSER_RENEW_OPTED_OUT", smithyprelude.Unit)
-
-	EndTimeBehaviorReasonCode_ACCEPTOR_RENEW_OPTED_OUT = EndTimeBehaviorReasonCode.AddMember("ACCEPTOR_RENEW_OPTED_OUT", smithyprelude.Unit)
-
-	EndTimeBehaviorReasonCode_NO_RENEWAL_TERM = EndTimeBehaviorReasonCode.AddMember("NO_RENEWAL_TERM", smithyprelude.Unit)
-
-	EndTimeBehaviorReasonCode_RENEWAL_LIMIT_EXHAUSTED = EndTimeBehaviorReasonCode.AddMember("RENEWAL_LIMIT_EXHAUSTED", smithyprelude.Unit)
-
-	AgreementViewSummary_agreementId = AgreementViewSummary.AddMember("agreementId", _ResourceId)
-
-	AgreementViewSummary_acceptanceTime = AgreementViewSummary.AddMember("acceptanceTime", _Timestamp)
-
-	AgreementViewSummary_startTime = AgreementViewSummary.AddMember("startTime", _Timestamp)
-
-	AgreementViewSummary_endTime = AgreementViewSummary.AddMember("endTime", _Timestamp)
-
-	AgreementViewSummary_lastUpdateTime = AgreementViewSummary.AddMember("lastUpdateTime", _Timestamp)
-
-	AgreementViewSummary_agreementType = AgreementViewSummary.AddMember("agreementType", _AgreementType)
-
-	AgreementViewSummary_acceptor = AgreementViewSummary.AddMember("acceptor", Acceptor)
-
-	AgreementViewSummary_proposer = AgreementViewSummary.AddMember("proposer", Proposer)
-
-	AgreementViewSummary_proposalSummary = AgreementViewSummary.AddMember("proposalSummary", ProposalSummary)
-
-	AgreementViewSummary_status = AgreementViewSummary.AddMember("status", AgreementStatus)
-
-	AgreementViewSummary_entitlements = AgreementViewSummary.AddMember("entitlements", _EntitlementList)
-
-	AgreementViewSummary_initialAgreementId = AgreementViewSummary.AddMember("initialAgreementId", _ResourceId)
-
-	AgreementViewSummary_endTimeBehaviorType = AgreementViewSummary.AddMember("endTimeBehaviorType", EndTimeBehaviorType)
-
-	AgreementViewSummary_endTimeBehaviorReasonCode = AgreementViewSummary.AddMember("endTimeBehaviorReasonCode", EndTimeBehaviorReasonCode)
-
-	_AgreementViewSummaryList_member = _AgreementViewSummaryList.AddMember("member", AgreementViewSummary)
-
-	BillingAdjustmentErrorCode_CONFLICT_EXCEPTION = BillingAdjustmentErrorCode.AddMember("CONFLICT_EXCEPTION", smithyprelude.Unit)
-
-	BillingAdjustmentErrorCode_VALIDATION_EXCEPTION = BillingAdjustmentErrorCode.AddMember("VALIDATION_EXCEPTION", smithyprelude.Unit)
-
-	BillingAdjustmentErrorCode_RESOURCE_NOT_FOUND_EXCEPTION = BillingAdjustmentErrorCode.AddMember("RESOURCE_NOT_FOUND_EXCEPTION", smithyprelude.Unit)
-
-	BillingAdjustmentErrorCode_INTERNAL_FAILURE = BillingAdjustmentErrorCode.AddMember("INTERNAL_FAILURE", smithyprelude.Unit)
-
-	BatchCreateBillingAdjustmentError_code = BatchCreateBillingAdjustmentError.AddMember("code", BillingAdjustmentErrorCode)
-
-	BatchCreateBillingAdjustmentError_message = BatchCreateBillingAdjustmentError.AddMember("message", smithyprelude.String)
-
-	BatchCreateBillingAdjustmentError_clientToken = BatchCreateBillingAdjustmentError.AddMember("clientToken", _ClientToken)
-
-	_BatchCreateBillingAdjustmentErrorList_member = _BatchCreateBillingAdjustmentErrorList.AddMember("member", BatchCreateBillingAdjustmentError)
-
-	BatchCreateBillingAdjustmentItem_billingAdjustmentRequestId = BatchCreateBillingAdjustmentItem.AddMember("billingAdjustmentRequestId", _BillingAdjustmentRequestId)
-
-	BatchCreateBillingAdjustmentItem_clientToken = BatchCreateBillingAdjustmentItem.AddMember("clientToken", _ClientToken)
-
-	_BatchCreateBillingAdjustmentItemList_member = _BatchCreateBillingAdjustmentItemList.AddMember("member", BatchCreateBillingAdjustmentItem)
-
-	BillingAdjustmentReasonCode_INCORRECT_TERMS_ACCEPTED = BillingAdjustmentReasonCode.AddMember("INCORRECT_TERMS_ACCEPTED", smithyprelude.Unit)
-
-	BillingAdjustmentReasonCode_INCORRECT_METERING = BillingAdjustmentReasonCode.AddMember("INCORRECT_METERING", smithyprelude.Unit)
-
-	BillingAdjustmentReasonCode_TEST_ENVIRONMENT_CHARGES = BillingAdjustmentReasonCode.AddMember("TEST_ENVIRONMENT_CHARGES", smithyprelude.Unit)
-
-	BillingAdjustmentReasonCode_ALTERNATIVE_PROCUREMENT_CHANNEL = BillingAdjustmentReasonCode.AddMember("ALTERNATIVE_PROCUREMENT_CHANNEL", smithyprelude.Unit)
-
-	BillingAdjustmentReasonCode_UNINTENDED_RENEWAL = BillingAdjustmentReasonCode.AddMember("UNINTENDED_RENEWAL", smithyprelude.Unit)
-
-	BillingAdjustmentReasonCode_BUYER_DISSATISFACTION = BillingAdjustmentReasonCode.AddMember("BUYER_DISSATISFACTION", smithyprelude.Unit)
-
-	BillingAdjustmentReasonCode_OTHER = BillingAdjustmentReasonCode.AddMember("OTHER", smithyprelude.Unit)
-
-	BatchCreateBillingAdjustmentRequestEntry_agreementId = BatchCreateBillingAdjustmentRequestEntry.AddMember("agreementId", _AgreementId)
-
-	BatchCreateBillingAdjustmentRequestEntry_originalInvoiceId = BatchCreateBillingAdjustmentRequestEntry.AddMember("originalInvoiceId", _InvoiceId)
-
-	BatchCreateBillingAdjustmentRequestEntry_adjustmentAmount = BatchCreateBillingAdjustmentRequestEntry.AddMember("adjustmentAmount", _PositiveAmountUpto8Decimals)
-
-	BatchCreateBillingAdjustmentRequestEntry_currencyCode = BatchCreateBillingAdjustmentRequestEntry.AddMember("currencyCode", _CurrencyCode)
-
-	BatchCreateBillingAdjustmentRequestEntry_adjustmentReasonCode = BatchCreateBillingAdjustmentRequestEntry.AddMember("adjustmentReasonCode", BillingAdjustmentReasonCode)
-
-	BatchCreateBillingAdjustmentRequestEntry_description = BatchCreateBillingAdjustmentRequestEntry.AddMember("description", _BillingAdjustmentDescription)
-
-	BatchCreateBillingAdjustmentRequestEntry_clientToken = BatchCreateBillingAdjustmentRequestEntry.AddMember("clientToken", _ClientToken)
-
-	_BatchCreateBillingAdjustmentRequestEntryList_member = _BatchCreateBillingAdjustmentRequestEntryList.AddMember("member", BatchCreateBillingAdjustmentRequestEntry)
-
-	BillingAdjustmentStatus_PENDING = BillingAdjustmentStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	BillingAdjustmentStatus_VALIDATION_FAILED = BillingAdjustmentStatus.AddMember("VALIDATION_FAILED", smithyprelude.Unit)
-
-	BillingAdjustmentStatus_COMPLETED = BillingAdjustmentStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	BillingAdjustmentSummary_billingAdjustmentRequestId = BillingAdjustmentSummary.AddMember("billingAdjustmentRequestId", _BillingAdjustmentRequestId)
-
-	BillingAdjustmentSummary_originalInvoiceId = BillingAdjustmentSummary.AddMember("originalInvoiceId", _InvoiceId)
-
-	BillingAdjustmentSummary_adjustmentAmount = BillingAdjustmentSummary.AddMember("adjustmentAmount", _PositiveAmountUpto8Decimals)
-
-	BillingAdjustmentSummary_currencyCode = BillingAdjustmentSummary.AddMember("currencyCode", _CurrencyCode)
-
-	BillingAdjustmentSummary_status = BillingAdjustmentSummary.AddMember("status", BillingAdjustmentStatus)
-
-	BillingAdjustmentSummary_agreementId = BillingAdjustmentSummary.AddMember("agreementId", _AgreementId)
-
-	BillingAdjustmentSummary_createdAt = BillingAdjustmentSummary.AddMember("createdAt", _Timestamp)
-
-	BillingAdjustmentSummary_updatedAt = BillingAdjustmentSummary.AddMember("updatedAt", _Timestamp)
-
-	BillingAdjustmentSummary_agreementType = BillingAdjustmentSummary.AddMember("agreementType", _AgreementType)
-
-	BillingAdjustmentSummary_catalog = BillingAdjustmentSummary.AddMember("catalog", _Catalog)
-
-	_BillingAdjustmentSummaryList_member = _BillingAdjustmentSummaryList.AddMember("member", BillingAdjustmentSummary)
-
-	Charge_id = Charge.AddMember("id", _ResourceId)
-
-	Charge_revision = Charge.AddMember("revision", _ChargeRevision)
-
-	Charge_agreementId = Charge.AddMember("agreementId", _ResourceId)
-
-	Charge_agreementType = Charge.AddMember("agreementType", _AgreementType)
-
-	Charge_purchaseOrderReference = Charge.AddMember("purchaseOrderReference", _PurchaseOrderReference)
-
-	Charge_currencyCode = Charge.AddMember("currencyCode", _CurrencyCode)
-
-	Charge_amount = Charge.AddMember("amount", _BoundedString)
-
-	Charge_time = Charge.AddMember("time", _Timestamp)
-
-	_Charges_member = _Charges.AddMember("member", Charge)
-
-	Timing_ON_ACCEPTANCE = Timing.AddMember("ON_ACCEPTANCE", smithyprelude.Unit)
-
-	Timing_SCHEDULED = Timing.AddMember("SCHEDULED", smithyprelude.Unit)
-
-	Timing_BILLING_PERIOD = Timing.AddMember("BILLING_PERIOD", smithyprelude.Unit)
-
-	TaxBreakdownItem_amount = TaxBreakdownItem.AddMember("amount", _BoundedString)
-
-	TaxBreakdownItem_rate = TaxBreakdownItem.AddMember("rate", _BoundedString)
-
-	TaxBreakdownItem_type = TaxBreakdownItem.AddMember("type", _BoundedString)
-
-	_TaxBreakdown_member = _TaxBreakdown.AddMember("member", TaxBreakdownItem)
-
-	EstimatedTaxes_breakdown = EstimatedTaxes.AddMember("breakdown", _TaxBreakdown)
-
-	EstimatedTaxes_totalAmount = EstimatedTaxes.AddMember("totalAmount", _BoundedString)
-
-	ExpectedCharge_id = ExpectedCharge.AddMember("id", _ResourceId)
-
-	ExpectedCharge_time = ExpectedCharge.AddMember("time", _Timestamp)
-
-	ExpectedCharge_amount = ExpectedCharge.AddMember("amount", _BoundedString)
-
-	ExpectedCharge_amountAfterTax = ExpectedCharge.AddMember("amountAfterTax", _BoundedString)
-
-	ExpectedCharge_timing = ExpectedCharge.AddMember("timing", Timing)
-
-	ExpectedCharge_estimatedTaxes = ExpectedCharge.AddMember("estimatedTaxes", EstimatedTaxes)
-
-	_ExpectedChargeList_member = _ExpectedChargeList.AddMember("member", ExpectedCharge)
-
-	ItemizedCharge_dimensionKey = ItemizedCharge.AddMember("dimensionKey", _BoundedString)
-
-	ItemizedCharge_newQuantity = ItemizedCharge.AddMember("newQuantity", smithyprelude.Integer)
-
-	ItemizedCharge_oldQuantity = ItemizedCharge.AddMember("oldQuantity", smithyprelude.Integer)
-
-	ItemizedCharge_chargeReference = ItemizedCharge.AddMember("chargeReference", _ResourceId)
-
-	ItemizedCharge_incrementalChargeAmount = ItemizedCharge.AddMember("incrementalChargeAmount", _BoundedString)
-
-	_ItemizedChargeList_member = _ItemizedChargeList.AddMember("member", ItemizedCharge)
-
-	ChargeSummary_currencyCode = ChargeSummary.AddMember("currencyCode", _CurrencyCode)
-
-	ChargeSummary_newAgreementValue = ChargeSummary.AddMember("newAgreementValue", _BoundedString)
-
-	ChargeSummary_newAgreementValueAfterTax = ChargeSummary.AddMember("newAgreementValueAfterTax", _BoundedString)
-
-	ChargeSummary_expectedCharges = ChargeSummary.AddMember("expectedCharges", _ExpectedChargeList)
-
-	ChargeSummary_estimatedTaxes = ChargeSummary.AddMember("estimatedTaxes", EstimatedTaxes)
-
-	ChargeSummary_itemizedCharges = ChargeSummary.AddMember("itemizedCharges", _ItemizedChargeList)
-
-	ChargeSummary_invoicingEntity = ChargeSummary.AddMember("invoicingEntity", InvoicingEntity)
-
-	ResourceType_AGREEMENT = ResourceType.AddMember("AGREEMENT", smithyprelude.Unit)
-
-	ResourceType_AGREEMENT_REQUEST = ResourceType.AddMember("AGREEMENT_REQUEST", smithyprelude.Unit)
-
-	ResourceType_AGREEMENT_PROPOSAL = ResourceType.AddMember("AGREEMENT_PROPOSAL", smithyprelude.Unit)
-
-	ResourceType_CHARGE = ResourceType.AddMember("CHARGE", smithyprelude.Unit)
-
-	ResourceType_PAYMENT_REQUEST = ResourceType.AddMember("PAYMENT_REQUEST", smithyprelude.Unit)
-
-	ResourceType_INVOICE = ResourceType.AddMember("INVOICE", smithyprelude.Unit)
-
-	ResourceType_AGREEMENT_CANCELLATION_REQUEST = ResourceType.AddMember("AGREEMENT_CANCELLATION_REQUEST", smithyprelude.Unit)
-
-	ResourceType_BILLING_ADJUSTMENT_REQUEST = ResourceType.AddMember("BILLING_ADJUSTMENT_REQUEST", smithyprelude.Unit)
-
-	ConflictException_requestId = ConflictException.AddMember("requestId", _RequestId)
-
-	ConflictException_message = ConflictException.AddMember("message", _ExceptionMessage)
-
-	ConflictException_resourceId = ConflictException.AddMember("resourceId", _ResourceId)
-
-	ConflictException_resourceType = ConflictException.AddMember("resourceType", ResourceType)
-
-	RenewalSummary_offerId = RenewalSummary.AddMember("offerId", _OfferId)
-
-	EndTimeBehavior_type = EndTimeBehavior.AddMember("type", EndTimeBehaviorType)
-
-	EndTimeBehavior_reasonCode = EndTimeBehavior.AddMember("reasonCode", EndTimeBehaviorReasonCode)
-
-	EndTimeBehavior_renewalSummary = EndTimeBehavior.AddMember("renewalSummary", RenewalSummary)
-
-	EstimatedCharges_currencyCode = EstimatedCharges.AddMember("currencyCode", _CurrencyCode)
-
-	EstimatedCharges_agreementValue = EstimatedCharges.AddMember("agreementValue", _BoundedString)
-
-	_FilterValueList_member = _FilterValueList.AddMember("member", _FilterValue)
-
-	Filter_name = Filter.AddMember("name", _FilterName)
-
-	Filter_values = Filter.AddMember("values", _FilterValueList)
-
-	_FilterList_member = _FilterList.AddMember("member", Filter)
-
-	Intent_NEW = Intent.AddMember("NEW", smithyprelude.Unit)
-
-	Intent_AMEND = Intent.AddMember("AMEND", smithyprelude.Unit)
-
-	Intent_REPLACE = Intent.AddMember("REPLACE", smithyprelude.Unit)
-
-	InternalServerException_requestId = InternalServerException.AddMember("requestId", _RequestId)
-
-	InternalServerException_message = InternalServerException.AddMember("message", _ExceptionMessage)
-
-	LineItemGroupBy_INVOICE_ID = LineItemGroupBy.AddMember("INVOICE_ID", smithyprelude.Unit)
-
-	PaymentRequestStatus_VALIDATING = PaymentRequestStatus.AddMember("VALIDATING", smithyprelude.Unit)
-
-	PaymentRequestStatus_VALIDATION_FAILED = PaymentRequestStatus.AddMember("VALIDATION_FAILED", smithyprelude.Unit)
-
-	PaymentRequestStatus_PENDING_APPROVAL = PaymentRequestStatus.AddMember("PENDING_APPROVAL", smithyprelude.Unit)
-
-	PaymentRequestStatus_APPROVED = PaymentRequestStatus.AddMember("APPROVED", smithyprelude.Unit)
-
-	PaymentRequestStatus_REJECTED = PaymentRequestStatus.AddMember("REJECTED", smithyprelude.Unit)
-
-	PaymentRequestStatus_CANCELLED = PaymentRequestStatus.AddMember("CANCELLED", smithyprelude.Unit)
-
-	PaymentRequestSummary_paymentRequestId = PaymentRequestSummary.AddMember("paymentRequestId", _PaymentRequestId)
-
-	PaymentRequestSummary_agreementId = PaymentRequestSummary.AddMember("agreementId", _AgreementId)
-
-	PaymentRequestSummary_status = PaymentRequestSummary.AddMember("status", PaymentRequestStatus)
-
-	PaymentRequestSummary_name = PaymentRequestSummary.AddMember("name", _PaymentRequestName)
-
-	PaymentRequestSummary_chargeId = PaymentRequestSummary.AddMember("chargeId", _ChargeId)
-
-	PaymentRequestSummary_chargeAmount = PaymentRequestSummary.AddMember("chargeAmount", _PositiveAmountUpto8Decimals)
-
-	PaymentRequestSummary_currencyCode = PaymentRequestSummary.AddMember("currencyCode", _CurrencyCode)
-
-	PaymentRequestSummary_createdAt = PaymentRequestSummary.AddMember("createdAt", smithyprelude.Timestamp)
-
-	PaymentRequestSummary_updatedAt = PaymentRequestSummary.AddMember("updatedAt", smithyprelude.Timestamp)
-
-	_PaymentRequestSummaryList_member = _PaymentRequestSummaryList.AddMember("member", PaymentRequestSummary)
-
-	PurchaseOrder_chargeId = PurchaseOrder.AddMember("chargeId", _ResourceId)
-
-	PurchaseOrder_chargeRevision = PurchaseOrder.AddMember("chargeRevision", _ChargeRevision)
-
-	PurchaseOrder_agreementId = PurchaseOrder.AddMember("agreementId", _ResourceId)
-
-	PurchaseOrder_purchaseOrderReference = PurchaseOrder.AddMember("purchaseOrderReference", _PurchaseOrderReference)
-
-	_PurchaseOrders_member = _PurchaseOrders.AddMember("member", PurchaseOrder)
-
-	RequestedTermConfiguration_configurableUpfrontPricingTermConfiguration = RequestedTermConfiguration.AddMember("configurableUpfrontPricingTermConfiguration", ConfigurableUpfrontPricingTermConfiguration)
-
-	RequestedTermConfiguration_renewalTermConfiguration = RequestedTermConfiguration.AddMember("renewalTermConfiguration", RenewalTermConfiguration)
-
-	RequestedTermConfiguration_variablePaymentTermConfiguration = RequestedTermConfiguration.AddMember("variablePaymentTermConfiguration", VariablePaymentTermConfiguration)
-
-	RequestedTerm_id = RequestedTerm.AddMember("id", _TermId)
-
-	RequestedTerm_configuration = RequestedTerm.AddMember("configuration", RequestedTermConfiguration)
-
-	_RequestedTermList_member = _RequestedTermList.AddMember("member", RequestedTerm)
-
-	ResourceNotFoundException_requestId = ResourceNotFoundException.AddMember("requestId", _RequestId)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", _ExceptionMessage)
-
-	ResourceNotFoundException_resourceId = ResourceNotFoundException.AddMember("resourceId", _ResourceId)
-
-	ResourceNotFoundException_resourceType = ResourceNotFoundException.AddMember("resourceType", ResourceType)
-
-	ServiceQuotaExceededException_requestId = ServiceQuotaExceededException.AddMember("requestId", _RequestId)
-
-	ServiceQuotaExceededException_message = ServiceQuotaExceededException.AddMember("message", _ExceptionMessage)
-
-	ServiceQuotaExceededException_quotaCode = ServiceQuotaExceededException.AddMember("quotaCode", _BoundedString)
-
-	ServiceQuotaExceededException_serviceCode = ServiceQuotaExceededException.AddMember("serviceCode", _BoundedString)
-
-	ServiceQuotaExceededException_resourceType = ServiceQuotaExceededException.AddMember("resourceType", _BoundedString)
-
-	ServiceQuotaExceededException_resourceId = ServiceQuotaExceededException.AddMember("resourceId", _ResourceId)
-
-	SortOrder_ASCENDING = SortOrder.AddMember("ASCENDING", smithyprelude.Unit)
-
-	SortOrder_DESCENDING = SortOrder.AddMember("DESCENDING", smithyprelude.Unit)
-
-	Sort_sortBy = Sort.AddMember("sortBy", _SortBy)
-
-	Sort_sortOrder = Sort.AddMember("sortOrder", SortOrder)
-
-	TaxEstimation_DISABLED = TaxEstimation.AddMember("DISABLED", smithyprelude.Unit)
-
-	TaxEstimation_ENABLED = TaxEstimation.AddMember("ENABLED", smithyprelude.Unit)
-
-	TaxConfiguration_taxEstimation = TaxConfiguration.AddMember("taxEstimation", TaxEstimation)
-
-	ThrottlingException_requestId = ThrottlingException.AddMember("requestId", _RequestId)
-
-	ThrottlingException_message = ThrottlingException.AddMember("message", _ExceptionMessage)
-
-	ValidationExceptionReason_MISSING_BILLING_ADJUSTMENTS = ValidationExceptionReason.AddMember("MISSING_BILLING_ADJUSTMENTS", smithyprelude.Unit)
-
-	ValidationExceptionReason_BILLING_ADJUSTMENTS_LIMIT_EXCEEDED = ValidationExceptionReason.AddMember("BILLING_ADJUSTMENTS_LIMIT_EXCEEDED", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_INVOICE_ID = ValidationExceptionReason.AddMember("MISSING_INVOICE_ID", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_ADJUSTMENT_AMOUNT = ValidationExceptionReason.AddMember("INVALID_ADJUSTMENT_AMOUNT", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_ADJUSTMENT_AMOUNT = ValidationExceptionReason.AddMember("MISSING_ADJUSTMENT_AMOUNT", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_REASON_CODE = ValidationExceptionReason.AddMember("INVALID_REASON_CODE", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_REASON_CODE = ValidationExceptionReason.AddMember("MISSING_REASON_CODE", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_DESCRIPTION = ValidationExceptionReason.AddMember("MISSING_DESCRIPTION", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_INVOICE_ADJUSTMENT_PERIOD = ValidationExceptionReason.AddMember("INVALID_INVOICE_ADJUSTMENT_PERIOD", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_CURRENCY_CODE = ValidationExceptionReason.AddMember("INVALID_CURRENCY_CODE", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_CURRENCY_CODE = ValidationExceptionReason.AddMember("MISSING_CURRENCY_CODE", smithyprelude.Unit)
-
-	ValidationExceptionReason_EXCEEDED_MAXIMUM_ADJUSTMENT_AMOUNT = ValidationExceptionReason.AddMember("EXCEEDED_MAXIMUM_ADJUSTMENT_AMOUNT", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_BILLING_ADJUSTMENT_REQUEST_ENTRY = ValidationExceptionReason.AddMember("MISSING_BILLING_ADJUSTMENT_REQUEST_ENTRY", smithyprelude.Unit)
-
-	ValidationExceptionReason_MULTIPLE_AGREEMENT_IDS = ValidationExceptionReason.AddMember("MULTIPLE_AGREEMENT_IDS", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_AGREEMENT_CANCELLATION_REQUEST_ID = ValidationExceptionReason.AddMember("INVALID_AGREEMENT_CANCELLATION_REQUEST_ID", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_AGREEMENT_CANCELLATION_REQUEST_ID = ValidationExceptionReason.AddMember("MISSING_AGREEMENT_CANCELLATION_REQUEST_ID", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_REASON = ValidationExceptionReason.AddMember("MISSING_REASON", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_REASON = ValidationExceptionReason.AddMember("INVALID_REASON", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_STATUS = ValidationExceptionReason.AddMember("INVALID_STATUS", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_AGREEMENT_ID = ValidationExceptionReason.AddMember("INVALID_AGREEMENT_ID", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_AGREEMENT_ID = ValidationExceptionReason.AddMember("MISSING_AGREEMENT_ID", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_CATALOG = ValidationExceptionReason.AddMember("INVALID_CATALOG", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_FILTERS = ValidationExceptionReason.AddMember("INVALID_FILTERS", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_FILTER_NAME = ValidationExceptionReason.AddMember("INVALID_FILTER_NAME", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_FILTER_NAME = ValidationExceptionReason.AddMember("MISSING_FILTER_NAME", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_FILTER_VALUES = ValidationExceptionReason.AddMember("INVALID_FILTER_VALUES", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_FILTER_VALUES = ValidationExceptionReason.AddMember("MISSING_FILTER_VALUES", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_SORT_BY = ValidationExceptionReason.AddMember("INVALID_SORT_BY", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_SORT_ORDER = ValidationExceptionReason.AddMember("INVALID_SORT_ORDER", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_NEXT_TOKEN = ValidationExceptionReason.AddMember("INVALID_NEXT_TOKEN", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_MAX_RESULTS = ValidationExceptionReason.AddMember("INVALID_MAX_RESULTS", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_TERM_ID = ValidationExceptionReason.AddMember("INVALID_TERM_ID", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_TERM_ID = ValidationExceptionReason.AddMember("MISSING_TERM_ID", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_NAME = ValidationExceptionReason.AddMember("MISSING_NAME", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_NAME = ValidationExceptionReason.AddMember("INVALID_NAME", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_DESCRIPTION = ValidationExceptionReason.AddMember("INVALID_DESCRIPTION", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_CHARGE_AMOUNT = ValidationExceptionReason.AddMember("MISSING_CHARGE_AMOUNT", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_CHARGE_AMOUNT = ValidationExceptionReason.AddMember("INVALID_CHARGE_AMOUNT", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_PAYMENT_REQUEST_ID = ValidationExceptionReason.AddMember("MISSING_PAYMENT_REQUEST_ID", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_PAYMENT_REQUEST_ID = ValidationExceptionReason.AddMember("INVALID_PAYMENT_REQUEST_ID", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_PARTY_TYPE = ValidationExceptionReason.AddMember("MISSING_PARTY_TYPE", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_PARTY_TYPE = ValidationExceptionReason.AddMember("INVALID_PARTY_TYPE", smithyprelude.Unit)
-
-	ValidationExceptionReason_UNSUPPORTED_FILTERS = ValidationExceptionReason.AddMember("UNSUPPORTED_FILTERS", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_CLIENT_TOKEN = ValidationExceptionReason.AddMember("INVALID_CLIENT_TOKEN", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_INTENT = ValidationExceptionReason.AddMember("INVALID_INTENT", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_INTENT = ValidationExceptionReason.AddMember("MISSING_INTENT", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_SOURCE_AGREEMENT_IDENTIFIER = ValidationExceptionReason.AddMember("INVALID_SOURCE_AGREEMENT_IDENTIFIER", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_SOURCE_AGREEMENT_IDENTIFIER = ValidationExceptionReason.AddMember("MISSING_SOURCE_AGREEMENT_IDENTIFIER", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_AGREEMENT_PROPOSAL_IDENTIFIER = ValidationExceptionReason.AddMember("INVALID_AGREEMENT_PROPOSAL_IDENTIFIER", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_AGREEMENT_PROPOSAL_IDENTIFIER = ValidationExceptionReason.AddMember("MISSING_AGREEMENT_PROPOSAL_IDENTIFIER", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_REQUESTED_TERMS = ValidationExceptionReason.AddMember("INVALID_REQUESTED_TERMS", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_REQUESTED_TERMS = ValidationExceptionReason.AddMember("MISSING_REQUESTED_TERMS", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_REQUESTED_TERM_ID = ValidationExceptionReason.AddMember("INVALID_REQUESTED_TERM_ID", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_REQUESTED_TERM_ID = ValidationExceptionReason.AddMember("MISSING_REQUESTED_TERM_ID", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_REQUESTED_TERM_CONFIGURATION = ValidationExceptionReason.AddMember("INVALID_REQUESTED_TERM_CONFIGURATION", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_REQUESTED_TERM_CONFIGURATION = ValidationExceptionReason.AddMember("MISSING_REQUESTED_TERM_CONFIGURATION", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_AGREEMENT_REQUEST_ID = ValidationExceptionReason.AddMember("INVALID_AGREEMENT_REQUEST_ID", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_AGREEMENT_REQUEST_ID = ValidationExceptionReason.AddMember("MISSING_AGREEMENT_REQUEST_ID", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_PURCHASE_ORDERS = ValidationExceptionReason.AddMember("INVALID_PURCHASE_ORDERS", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_PURCHASE_ORDERS = ValidationExceptionReason.AddMember("MISSING_PURCHASE_ORDERS", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_CHARGE_ID = ValidationExceptionReason.AddMember("INVALID_CHARGE_ID", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_CHARGE_ID = ValidationExceptionReason.AddMember("MISSING_CHARGE_ID", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_CHARGE_REVISION = ValidationExceptionReason.AddMember("INVALID_CHARGE_REVISION", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_CHARGE_REVISION = ValidationExceptionReason.AddMember("MISSING_CHARGE_REVISION", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_AGREEMENT_TYPE = ValidationExceptionReason.AddMember("INVALID_AGREEMENT_TYPE", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_PURCHASE_ORDER_REFERENCE = ValidationExceptionReason.AddMember("INVALID_PURCHASE_ORDER_REFERENCE", smithyprelude.Unit)
-
-	ValidationExceptionReason_INACTIVE_AGREEMENT = ValidationExceptionReason.AddMember("INACTIVE_AGREEMENT", smithyprelude.Unit)
-
-	ValidationExceptionReason_SUPERSEDED_AGREEMENT_PROPOSAL = ValidationExceptionReason.AddMember("SUPERSEDED_AGREEMENT_PROPOSAL", smithyprelude.Unit)
-
-	ValidationExceptionReason_EXPIRED_AGREEMENT_PROPOSAL = ValidationExceptionReason.AddMember("EXPIRED_AGREEMENT_PROPOSAL", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_MANDATORY_TERMS = ValidationExceptionReason.AddMember("MISSING_MANDATORY_TERMS", smithyprelude.Unit)
-
-	ValidationExceptionReason_INCOMPATIBLE_TERMS = ValidationExceptionReason.AddMember("INCOMPATIBLE_TERMS", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_USAGE_AGREEMENT = ValidationExceptionReason.AddMember("MISSING_USAGE_AGREEMENT", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_INCREMENTAL_CHARGE = ValidationExceptionReason.AddMember("INVALID_INCREMENTAL_CHARGE", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_ACCOUNT_ADDRESS = ValidationExceptionReason.AddMember("MISSING_ACCOUNT_ADDRESS", smithyprelude.Unit)
-
-	ValidationExceptionReason_UNSUPPORTED_ACTION = ValidationExceptionReason.AddMember("UNSUPPORTED_ACTION", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_REJECTION_REASON = ValidationExceptionReason.AddMember("INVALID_REJECTION_REASON", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_PAYMENT_REQUEST_STATUS = ValidationExceptionReason.AddMember("INVALID_PAYMENT_REQUEST_STATUS", smithyprelude.Unit)
-
-	ValidationExceptionReason_OTHER = ValidationExceptionReason.AddMember("OTHER", smithyprelude.Unit)
-
-	ValidationExceptionReason_DUPLICATE_CHARGES = ValidationExceptionReason.AddMember("DUPLICATE_CHARGES", smithyprelude.Unit)
-
-	ValidationExceptionReason_UNSUPPORTED_ACCOUNT_PLAN = ValidationExceptionReason.AddMember("UNSUPPORTED_ACCOUNT_PLAN", smithyprelude.Unit)
-
-	ValidationExceptionReason_DUPLICATE_AGREEMENT_IN_ORGANIZATION = ValidationExceptionReason.AddMember("DUPLICATE_AGREEMENT_IN_ORGANIZATION", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_PURCHASE_ORDER_REFERENCE = ValidationExceptionReason.AddMember("MISSING_PURCHASE_ORDER_REFERENCE", smithyprelude.Unit)
-
-	ValidationExceptionField_name = ValidationExceptionField.AddMember("name", _BoundedString)
-
-	ValidationExceptionField_message = ValidationExceptionField.AddMember("message", _BoundedString)
-
-	_ValidationExceptionFieldList_member = _ValidationExceptionFieldList.AddMember("member", ValidationExceptionField)
-
-	ValidationException_requestId = ValidationException.AddMember("requestId", _RequestId)
-
-	ValidationException_message = ValidationException.AddMember("message", _ExceptionMessage)
-
-	ValidationException_reason = ValidationException.AddMember("reason", ValidationExceptionReason)
-
-	ValidationException_fields = ValidationException.AddMember("fields", _ValidationExceptionFieldList)
-
-	AcceptAgreementCancellationRequestInput_agreementId = AcceptAgreementCancellationRequestInput.AddMember("agreementId", _AgreementId)
-
-	AcceptAgreementCancellationRequestInput_agreementCancellationRequestId = AcceptAgreementCancellationRequestInput.AddMember("agreementCancellationRequestId", _AgreementCancellationRequestId)
-
-	AcceptAgreementCancellationRequestOutput_agreementId = AcceptAgreementCancellationRequestOutput.AddMember("agreementId", _AgreementId)
-
-	AcceptAgreementCancellationRequestOutput_agreementCancellationRequestId = AcceptAgreementCancellationRequestOutput.AddMember("agreementCancellationRequestId", _AgreementCancellationRequestId)
-
-	AcceptAgreementCancellationRequestOutput_status = AcceptAgreementCancellationRequestOutput.AddMember("status", AgreementCancellationRequestStatus)
-
-	AcceptAgreementCancellationRequestOutput_reasonCode = AcceptAgreementCancellationRequestOutput.AddMember("reasonCode", AgreementCancellationRequestReasonCode)
-
-	AcceptAgreementCancellationRequestOutput_description = AcceptAgreementCancellationRequestOutput.AddMember("description", _AgreementCancellationRequestDescription)
-
-	AcceptAgreementCancellationRequestOutput_createdAt = AcceptAgreementCancellationRequestOutput.AddMember("createdAt", _Timestamp)
-
-	AcceptAgreementCancellationRequestOutput_updatedAt = AcceptAgreementCancellationRequestOutput.AddMember("updatedAt", _Timestamp)
-
-	AcceptAgreementPaymentRequestInput_paymentRequestId = AcceptAgreementPaymentRequestInput.AddMember("paymentRequestId", _PaymentRequestId)
-
-	AcceptAgreementPaymentRequestInput_agreementId = AcceptAgreementPaymentRequestInput.AddMember("agreementId", _AgreementId)
-
-	AcceptAgreementPaymentRequestInput_purchaseOrderReference = AcceptAgreementPaymentRequestInput.AddMember("purchaseOrderReference", _PurchaseOrderReference)
-
-	AcceptAgreementPaymentRequestOutput_paymentRequestId = AcceptAgreementPaymentRequestOutput.AddMember("paymentRequestId", _PaymentRequestId)
-
-	AcceptAgreementPaymentRequestOutput_agreementId = AcceptAgreementPaymentRequestOutput.AddMember("agreementId", _AgreementId)
-
-	AcceptAgreementPaymentRequestOutput_status = AcceptAgreementPaymentRequestOutput.AddMember("status", PaymentRequestStatus)
-
-	AcceptAgreementPaymentRequestOutput_name = AcceptAgreementPaymentRequestOutput.AddMember("name", _PaymentRequestName)
-
-	AcceptAgreementPaymentRequestOutput_description = AcceptAgreementPaymentRequestOutput.AddMember("description", _PaymentRequestDescription)
-
-	AcceptAgreementPaymentRequestOutput_chargeAmount = AcceptAgreementPaymentRequestOutput.AddMember("chargeAmount", _PositiveAmountUpto8Decimals)
-
-	AcceptAgreementPaymentRequestOutput_currencyCode = AcceptAgreementPaymentRequestOutput.AddMember("currencyCode", _CurrencyCode)
-
-	AcceptAgreementPaymentRequestOutput_createdAt = AcceptAgreementPaymentRequestOutput.AddMember("createdAt", smithyprelude.Timestamp)
-
-	AcceptAgreementPaymentRequestOutput_updatedAt = AcceptAgreementPaymentRequestOutput.AddMember("updatedAt", smithyprelude.Timestamp)
-
-	AcceptAgreementRequestInput_agreementRequestId = AcceptAgreementRequestInput.AddMember("agreementRequestId", _AgreementRequestId)
-
-	AcceptAgreementRequestInput_purchaseOrders = AcceptAgreementRequestInput.AddMember("purchaseOrders", _PurchaseOrders)
-
-	AcceptAgreementRequestOutput_agreementId = AcceptAgreementRequestOutput.AddMember("agreementId", _ResourceId)
-
-	BatchCreateBillingAdjustmentRequestInput_billingAdjustmentRequestEntries = BatchCreateBillingAdjustmentRequestInput.AddMember("billingAdjustmentRequestEntries", _BatchCreateBillingAdjustmentRequestEntryList)
-
-	BatchCreateBillingAdjustmentRequestOutput_items = BatchCreateBillingAdjustmentRequestOutput.AddMember("items", _BatchCreateBillingAdjustmentItemList)
-
-	BatchCreateBillingAdjustmentRequestOutput_errors = BatchCreateBillingAdjustmentRequestOutput.AddMember("errors", _BatchCreateBillingAdjustmentErrorList)
-
-	CancelAgreementCancellationRequestInput_agreementId = CancelAgreementCancellationRequestInput.AddMember("agreementId", _AgreementId)
-
-	CancelAgreementCancellationRequestInput_agreementCancellationRequestId = CancelAgreementCancellationRequestInput.AddMember("agreementCancellationRequestId", _AgreementCancellationRequestId)
-
-	CancelAgreementCancellationRequestInput_cancellationReason = CancelAgreementCancellationRequestInput.AddMember("cancellationReason", _AgreementCancellationRequestCancellationReason)
-
-	CancelAgreementCancellationRequestOutput_agreementCancellationRequestId = CancelAgreementCancellationRequestOutput.AddMember("agreementCancellationRequestId", _AgreementCancellationRequestId)
-
-	CancelAgreementCancellationRequestOutput_agreementId = CancelAgreementCancellationRequestOutput.AddMember("agreementId", _AgreementId)
-
-	CancelAgreementCancellationRequestOutput_reasonCode = CancelAgreementCancellationRequestOutput.AddMember("reasonCode", AgreementCancellationRequestReasonCode)
-
-	CancelAgreementCancellationRequestOutput_description = CancelAgreementCancellationRequestOutput.AddMember("description", _AgreementCancellationRequestDescription)
-
-	CancelAgreementCancellationRequestOutput_status = CancelAgreementCancellationRequestOutput.AddMember("status", AgreementCancellationRequestStatus)
-
-	CancelAgreementCancellationRequestOutput_statusMessage = CancelAgreementCancellationRequestOutput.AddMember("statusMessage", _AgreementCancellationRequestStatusMessage)
-
-	CancelAgreementCancellationRequestOutput_createdAt = CancelAgreementCancellationRequestOutput.AddMember("createdAt", _Timestamp)
-
-	CancelAgreementCancellationRequestOutput_updatedAt = CancelAgreementCancellationRequestOutput.AddMember("updatedAt", _Timestamp)
-
-	CancelAgreementInput_agreementId = CancelAgreementInput.AddMember("agreementId", _ResourceId)
-
-	CancelAgreementPaymentRequestInput_paymentRequestId = CancelAgreementPaymentRequestInput.AddMember("paymentRequestId", _PaymentRequestId)
-
-	CancelAgreementPaymentRequestInput_agreementId = CancelAgreementPaymentRequestInput.AddMember("agreementId", _AgreementId)
-
-	CancelAgreementPaymentRequestOutput_paymentRequestId = CancelAgreementPaymentRequestOutput.AddMember("paymentRequestId", _PaymentRequestId)
-
-	CancelAgreementPaymentRequestOutput_agreementId = CancelAgreementPaymentRequestOutput.AddMember("agreementId", _AgreementId)
-
-	CancelAgreementPaymentRequestOutput_status = CancelAgreementPaymentRequestOutput.AddMember("status", PaymentRequestStatus)
-
-	CancelAgreementPaymentRequestOutput_name = CancelAgreementPaymentRequestOutput.AddMember("name", _PaymentRequestName)
-
-	CancelAgreementPaymentRequestOutput_description = CancelAgreementPaymentRequestOutput.AddMember("description", _PaymentRequestDescription)
-
-	CancelAgreementPaymentRequestOutput_chargeAmount = CancelAgreementPaymentRequestOutput.AddMember("chargeAmount", _PositiveAmountUpto8Decimals)
-
-	CancelAgreementPaymentRequestOutput_currencyCode = CancelAgreementPaymentRequestOutput.AddMember("currencyCode", _CurrencyCode)
-
-	CancelAgreementPaymentRequestOutput_createdAt = CancelAgreementPaymentRequestOutput.AddMember("createdAt", _Timestamp)
-
-	CancelAgreementPaymentRequestOutput_updatedAt = CancelAgreementPaymentRequestOutput.AddMember("updatedAt", _Timestamp)
-
-	CreateAgreementRequestInput_clientToken = CreateAgreementRequestInput.AddMember("clientToken", _ClientToken)
-
-	CreateAgreementRequestInput_intent = CreateAgreementRequestInput.AddMember("intent", Intent)
-
-	CreateAgreementRequestInput_requestedTerms = CreateAgreementRequestInput.AddMember("requestedTerms", _RequestedTermList)
-
-	CreateAgreementRequestInput_sourceAgreementIdentifier = CreateAgreementRequestInput.AddMember("sourceAgreementIdentifier", _ResourceId)
-
-	CreateAgreementRequestInput_agreementProposalIdentifier = CreateAgreementRequestInput.AddMember("agreementProposalIdentifier", _AgreementProposalId)
-
-	CreateAgreementRequestInput_taxConfiguration = CreateAgreementRequestInput.AddMember("taxConfiguration", TaxConfiguration)
-
-	CreateAgreementRequestOutput_agreementRequestId = CreateAgreementRequestOutput.AddMember("agreementRequestId", _AgreementRequestId)
-
-	CreateAgreementRequestOutput_chargeSummary = CreateAgreementRequestOutput.AddMember("chargeSummary", ChargeSummary)
-
-	DescribeAgreementInput_agreementId = DescribeAgreementInput.AddMember("agreementId", _ResourceId)
-
-	DescribeAgreementOutput_agreementId = DescribeAgreementOutput.AddMember("agreementId", _ResourceId)
-
-	DescribeAgreementOutput_acceptor = DescribeAgreementOutput.AddMember("acceptor", Acceptor)
-
-	DescribeAgreementOutput_proposer = DescribeAgreementOutput.AddMember("proposer", Proposer)
-
-	DescribeAgreementOutput_startTime = DescribeAgreementOutput.AddMember("startTime", _Timestamp)
-
-	DescribeAgreementOutput_endTime = DescribeAgreementOutput.AddMember("endTime", _Timestamp)
-
-	DescribeAgreementOutput_acceptanceTime = DescribeAgreementOutput.AddMember("acceptanceTime", _Timestamp)
-
-	DescribeAgreementOutput_agreementType = DescribeAgreementOutput.AddMember("agreementType", _AgreementType)
-
-	DescribeAgreementOutput_estimatedCharges = DescribeAgreementOutput.AddMember("estimatedCharges", EstimatedCharges)
-
-	DescribeAgreementOutput_proposalSummary = DescribeAgreementOutput.AddMember("proposalSummary", ProposalSummary)
-
-	DescribeAgreementOutput_status = DescribeAgreementOutput.AddMember("status", AgreementStatus)
-
-	DescribeAgreementOutput_initialAgreementId = DescribeAgreementOutput.AddMember("initialAgreementId", _ResourceId)
-
-	DescribeAgreementOutput_endTimeBehavior = DescribeAgreementOutput.AddMember("endTimeBehavior", EndTimeBehavior)
-
-	GetAgreementCancellationRequestInput_agreementCancellationRequestId = GetAgreementCancellationRequestInput.AddMember("agreementCancellationRequestId", _AgreementCancellationRequestId)
-
-	GetAgreementCancellationRequestInput_agreementId = GetAgreementCancellationRequestInput.AddMember("agreementId", _AgreementId)
-
-	GetAgreementCancellationRequestOutput_agreementCancellationRequestId = GetAgreementCancellationRequestOutput.AddMember("agreementCancellationRequestId", _AgreementCancellationRequestId)
-
-	GetAgreementCancellationRequestOutput_agreementId = GetAgreementCancellationRequestOutput.AddMember("agreementId", _AgreementId)
-
-	GetAgreementCancellationRequestOutput_reasonCode = GetAgreementCancellationRequestOutput.AddMember("reasonCode", AgreementCancellationRequestReasonCode)
-
-	GetAgreementCancellationRequestOutput_description = GetAgreementCancellationRequestOutput.AddMember("description", _AgreementCancellationRequestDescription)
-
-	GetAgreementCancellationRequestOutput_status = GetAgreementCancellationRequestOutput.AddMember("status", AgreementCancellationRequestStatus)
-
-	GetAgreementCancellationRequestOutput_statusMessage = GetAgreementCancellationRequestOutput.AddMember("statusMessage", _AgreementCancellationRequestStatusMessage)
-
-	GetAgreementCancellationRequestOutput_createdAt = GetAgreementCancellationRequestOutput.AddMember("createdAt", _Timestamp)
-
-	GetAgreementCancellationRequestOutput_updatedAt = GetAgreementCancellationRequestOutput.AddMember("updatedAt", _Timestamp)
-
-	GetAgreementEntitlementsInput_agreementId = GetAgreementEntitlementsInput.AddMember("agreementId", _ResourceId)
-
-	GetAgreementEntitlementsInput_maxResults = GetAgreementEntitlementsInput.AddMember("maxResults", _MaxResults)
-
-	GetAgreementEntitlementsInput_nextToken = GetAgreementEntitlementsInput.AddMember("nextToken", _NextToken)
-
-	GetAgreementEntitlementsOutput_agreementEntitlements = GetAgreementEntitlementsOutput.AddMember("agreementEntitlements", _AgreementEntitlementList)
-
-	GetAgreementEntitlementsOutput_nextToken = GetAgreementEntitlementsOutput.AddMember("nextToken", _NextToken)
-
-	GetAgreementPaymentRequestInput_paymentRequestId = GetAgreementPaymentRequestInput.AddMember("paymentRequestId", _PaymentRequestId)
-
-	GetAgreementPaymentRequestInput_agreementId = GetAgreementPaymentRequestInput.AddMember("agreementId", _AgreementId)
-
-	GetAgreementPaymentRequestOutput_paymentRequestId = GetAgreementPaymentRequestOutput.AddMember("paymentRequestId", _PaymentRequestId)
-
-	GetAgreementPaymentRequestOutput_agreementId = GetAgreementPaymentRequestOutput.AddMember("agreementId", _AgreementId)
-
-	GetAgreementPaymentRequestOutput_status = GetAgreementPaymentRequestOutput.AddMember("status", PaymentRequestStatus)
-
-	GetAgreementPaymentRequestOutput_statusMessage = GetAgreementPaymentRequestOutput.AddMember("statusMessage", _PaymentRequestStatusMessage)
-
-	GetAgreementPaymentRequestOutput_name = GetAgreementPaymentRequestOutput.AddMember("name", _PaymentRequestName)
-
-	GetAgreementPaymentRequestOutput_description = GetAgreementPaymentRequestOutput.AddMember("description", _PaymentRequestDescription)
-
-	GetAgreementPaymentRequestOutput_chargeId = GetAgreementPaymentRequestOutput.AddMember("chargeId", _ChargeId)
-
-	GetAgreementPaymentRequestOutput_chargeAmount = GetAgreementPaymentRequestOutput.AddMember("chargeAmount", _PositiveAmountUpto8Decimals)
-
-	GetAgreementPaymentRequestOutput_currencyCode = GetAgreementPaymentRequestOutput.AddMember("currencyCode", _CurrencyCode)
-
-	GetAgreementPaymentRequestOutput_createdAt = GetAgreementPaymentRequestOutput.AddMember("createdAt", smithyprelude.Timestamp)
-
-	GetAgreementPaymentRequestOutput_updatedAt = GetAgreementPaymentRequestOutput.AddMember("updatedAt", smithyprelude.Timestamp)
-
-	GetAgreementTermsInput_agreementId = GetAgreementTermsInput.AddMember("agreementId", _ResourceId)
-
-	GetAgreementTermsInput_maxResults = GetAgreementTermsInput.AddMember("maxResults", _MaxResults)
-
-	GetAgreementTermsInput_nextToken = GetAgreementTermsInput.AddMember("nextToken", _NextToken)
-
-	GetAgreementTermsOutput_acceptedTerms = GetAgreementTermsOutput.AddMember("acceptedTerms", _AcceptedTermList)
-
-	GetAgreementTermsOutput_nextToken = GetAgreementTermsOutput.AddMember("nextToken", _NextToken)
-
-	GetBillingAdjustmentRequestInput_agreementId = GetBillingAdjustmentRequestInput.AddMember("agreementId", _AgreementId)
-
-	GetBillingAdjustmentRequestInput_billingAdjustmentRequestId = GetBillingAdjustmentRequestInput.AddMember("billingAdjustmentRequestId", _BillingAdjustmentRequestId)
-
-	GetBillingAdjustmentRequestOutput_billingAdjustmentRequestId = GetBillingAdjustmentRequestOutput.AddMember("billingAdjustmentRequestId", _BillingAdjustmentRequestId)
-
-	GetBillingAdjustmentRequestOutput_agreementId = GetBillingAdjustmentRequestOutput.AddMember("agreementId", _AgreementId)
-
-	GetBillingAdjustmentRequestOutput_adjustmentReasonCode = GetBillingAdjustmentRequestOutput.AddMember("adjustmentReasonCode", BillingAdjustmentReasonCode)
-
-	GetBillingAdjustmentRequestOutput_description = GetBillingAdjustmentRequestOutput.AddMember("description", smithyprelude.String)
-
-	GetBillingAdjustmentRequestOutput_originalInvoiceId = GetBillingAdjustmentRequestOutput.AddMember("originalInvoiceId", _InvoiceId)
-
-	GetBillingAdjustmentRequestOutput_adjustmentAmount = GetBillingAdjustmentRequestOutput.AddMember("adjustmentAmount", _PositiveAmountUpto8Decimals)
-
-	GetBillingAdjustmentRequestOutput_currencyCode = GetBillingAdjustmentRequestOutput.AddMember("currencyCode", _CurrencyCode)
-
-	GetBillingAdjustmentRequestOutput_status = GetBillingAdjustmentRequestOutput.AddMember("status", BillingAdjustmentStatus)
-
-	GetBillingAdjustmentRequestOutput_statusMessage = GetBillingAdjustmentRequestOutput.AddMember("statusMessage", _BillingAdjustmentStatusMessage)
-
-	GetBillingAdjustmentRequestOutput_createdAt = GetBillingAdjustmentRequestOutput.AddMember("createdAt", _Timestamp)
-
-	GetBillingAdjustmentRequestOutput_updatedAt = GetBillingAdjustmentRequestOutput.AddMember("updatedAt", _Timestamp)
-
-	ListAgreementCancellationRequestsInput_partyType = ListAgreementCancellationRequestsInput.AddMember("partyType", _PartyType)
-
-	ListAgreementCancellationRequestsInput_agreementId = ListAgreementCancellationRequestsInput.AddMember("agreementId", _AgreementId)
-
-	ListAgreementCancellationRequestsInput_status = ListAgreementCancellationRequestsInput.AddMember("status", AgreementCancellationRequestStatus)
-
-	ListAgreementCancellationRequestsInput_agreementType = ListAgreementCancellationRequestsInput.AddMember("agreementType", _AgreementType)
-
-	ListAgreementCancellationRequestsInput_catalog = ListAgreementCancellationRequestsInput.AddMember("catalog", _Catalog)
-
-	ListAgreementCancellationRequestsInput_maxResults = ListAgreementCancellationRequestsInput.AddMember("maxResults", _MaxResults)
-
-	ListAgreementCancellationRequestsInput_nextToken = ListAgreementCancellationRequestsInput.AddMember("nextToken", _NextToken)
-
-	ListAgreementCancellationRequestsOutput_nextToken = ListAgreementCancellationRequestsOutput.AddMember("nextToken", _NextToken)
-
-	ListAgreementCancellationRequestsOutput_items = ListAgreementCancellationRequestsOutput.AddMember("items", _AgreementCancellationRequestSummaryList)
-
-	ListAgreementChargesInput_catalog = ListAgreementChargesInput.AddMember("catalog", _Catalog)
-
-	ListAgreementChargesInput_agreementId = ListAgreementChargesInput.AddMember("agreementId", _ResourceId)
-
-	ListAgreementChargesInput_agreementType = ListAgreementChargesInput.AddMember("agreementType", _AgreementType)
-
-	ListAgreementChargesInput_maxResults = ListAgreementChargesInput.AddMember("maxResults", _MaxResults)
-
-	ListAgreementChargesInput_nextToken = ListAgreementChargesInput.AddMember("nextToken", _NextToken)
-
-	ListAgreementChargesOutput_items = ListAgreementChargesOutput.AddMember("items", _Charges)
-
-	ListAgreementChargesOutput_nextToken = ListAgreementChargesOutput.AddMember("nextToken", _NextToken)
-
-	ListAgreementInvoiceLineItemsInput_agreementId = ListAgreementInvoiceLineItemsInput.AddMember("agreementId", _ResourceId)
-
-	ListAgreementInvoiceLineItemsInput_groupBy = ListAgreementInvoiceLineItemsInput.AddMember("groupBy", LineItemGroupBy)
-
-	ListAgreementInvoiceLineItemsInput_invoiceId = ListAgreementInvoiceLineItemsInput.AddMember("invoiceId", _ResourceId)
-
-	ListAgreementInvoiceLineItemsInput_invoiceType = ListAgreementInvoiceLineItemsInput.AddMember("invoiceType", InvoiceType)
-
-	ListAgreementInvoiceLineItemsInput_invoiceBillingPeriod = ListAgreementInvoiceLineItemsInput.AddMember("invoiceBillingPeriod", InvoiceBillingPeriod)
-
-	ListAgreementInvoiceLineItemsInput_beforeIssuedTime = ListAgreementInvoiceLineItemsInput.AddMember("beforeIssuedTime", _Timestamp)
-
-	ListAgreementInvoiceLineItemsInput_afterIssuedTime = ListAgreementInvoiceLineItemsInput.AddMember("afterIssuedTime", _Timestamp)
-
-	ListAgreementInvoiceLineItemsInput_maxResults = ListAgreementInvoiceLineItemsInput.AddMember("maxResults", _MaxResults)
-
-	ListAgreementInvoiceLineItemsInput_nextToken = ListAgreementInvoiceLineItemsInput.AddMember("nextToken", _NextToken)
-
-	ListAgreementInvoiceLineItemsOutput_agreementInvoiceLineItemGroupSummaries = ListAgreementInvoiceLineItemsOutput.AddMember("agreementInvoiceLineItemGroupSummaries", _AgreementInvoiceLineItemGroupSummaries)
-
-	ListAgreementInvoiceLineItemsOutput_nextToken = ListAgreementInvoiceLineItemsOutput.AddMember("nextToken", _NextToken)
-
-	ListAgreementPaymentRequestsInput_partyType = ListAgreementPaymentRequestsInput.AddMember("partyType", _PartyType)
-
-	ListAgreementPaymentRequestsInput_agreementType = ListAgreementPaymentRequestsInput.AddMember("agreementType", _AgreementType)
-
-	ListAgreementPaymentRequestsInput_catalog = ListAgreementPaymentRequestsInput.AddMember("catalog", _Catalog)
-
-	ListAgreementPaymentRequestsInput_agreementId = ListAgreementPaymentRequestsInput.AddMember("agreementId", _AgreementId)
-
-	ListAgreementPaymentRequestsInput_status = ListAgreementPaymentRequestsInput.AddMember("status", PaymentRequestStatus)
-
-	ListAgreementPaymentRequestsInput_maxResults = ListAgreementPaymentRequestsInput.AddMember("maxResults", _MaxResults)
-
-	ListAgreementPaymentRequestsInput_nextToken = ListAgreementPaymentRequestsInput.AddMember("nextToken", _NextToken)
-
-	ListAgreementPaymentRequestsOutput_nextToken = ListAgreementPaymentRequestsOutput.AddMember("nextToken", _NextToken)
-
-	ListAgreementPaymentRequestsOutput_items = ListAgreementPaymentRequestsOutput.AddMember("items", _PaymentRequestSummaryList)
-
-	ListBillingAdjustmentRequestsInput_agreementId = ListBillingAdjustmentRequestsInput.AddMember("agreementId", _AgreementId)
-
-	ListBillingAdjustmentRequestsInput_status = ListBillingAdjustmentRequestsInput.AddMember("status", BillingAdjustmentStatus)
-
-	ListBillingAdjustmentRequestsInput_createdAfter = ListBillingAdjustmentRequestsInput.AddMember("createdAfter", _Timestamp)
-
-	ListBillingAdjustmentRequestsInput_createdBefore = ListBillingAdjustmentRequestsInput.AddMember("createdBefore", _Timestamp)
-
-	ListBillingAdjustmentRequestsInput_maxResults = ListBillingAdjustmentRequestsInput.AddMember("maxResults", _MaxResults)
-
-	ListBillingAdjustmentRequestsInput_catalog = ListBillingAdjustmentRequestsInput.AddMember("catalog", _Catalog)
-
-	ListBillingAdjustmentRequestsInput_agreementType = ListBillingAdjustmentRequestsInput.AddMember("agreementType", _AgreementType)
-
-	ListBillingAdjustmentRequestsInput_nextToken = ListBillingAdjustmentRequestsInput.AddMember("nextToken", _NextToken)
-
-	ListBillingAdjustmentRequestsOutput_nextToken = ListBillingAdjustmentRequestsOutput.AddMember("nextToken", _NextToken)
-
-	ListBillingAdjustmentRequestsOutput_items = ListBillingAdjustmentRequestsOutput.AddMember("items", _BillingAdjustmentSummaryList)
-
-	RejectAgreementCancellationRequestInput_agreementId = RejectAgreementCancellationRequestInput.AddMember("agreementId", _AgreementId)
-
-	RejectAgreementCancellationRequestInput_agreementCancellationRequestId = RejectAgreementCancellationRequestInput.AddMember("agreementCancellationRequestId", _AgreementCancellationRequestId)
-
-	RejectAgreementCancellationRequestInput_rejectionReason = RejectAgreementCancellationRequestInput.AddMember("rejectionReason", _AgreementCancellationRequestRejectionReason)
-
-	RejectAgreementCancellationRequestOutput_agreementId = RejectAgreementCancellationRequestOutput.AddMember("agreementId", _AgreementId)
-
-	RejectAgreementCancellationRequestOutput_agreementCancellationRequestId = RejectAgreementCancellationRequestOutput.AddMember("agreementCancellationRequestId", _AgreementCancellationRequestId)
-
-	RejectAgreementCancellationRequestOutput_status = RejectAgreementCancellationRequestOutput.AddMember("status", AgreementCancellationRequestStatus)
-
-	RejectAgreementCancellationRequestOutput_statusMessage = RejectAgreementCancellationRequestOutput.AddMember("statusMessage", _AgreementCancellationRequestStatusMessage)
-
-	RejectAgreementCancellationRequestOutput_reasonCode = RejectAgreementCancellationRequestOutput.AddMember("reasonCode", AgreementCancellationRequestReasonCode)
-
-	RejectAgreementCancellationRequestOutput_description = RejectAgreementCancellationRequestOutput.AddMember("description", _AgreementCancellationRequestDescription)
-
-	RejectAgreementCancellationRequestOutput_createdAt = RejectAgreementCancellationRequestOutput.AddMember("createdAt", _Timestamp)
-
-	RejectAgreementCancellationRequestOutput_updatedAt = RejectAgreementCancellationRequestOutput.AddMember("updatedAt", _Timestamp)
-
-	RejectAgreementPaymentRequestInput_paymentRequestId = RejectAgreementPaymentRequestInput.AddMember("paymentRequestId", _PaymentRequestId)
-
-	RejectAgreementPaymentRequestInput_agreementId = RejectAgreementPaymentRequestInput.AddMember("agreementId", _AgreementId)
-
-	RejectAgreementPaymentRequestInput_rejectionReason = RejectAgreementPaymentRequestInput.AddMember("rejectionReason", _PaymentRequestRejectionReason)
-
-	RejectAgreementPaymentRequestOutput_paymentRequestId = RejectAgreementPaymentRequestOutput.AddMember("paymentRequestId", _PaymentRequestId)
-
-	RejectAgreementPaymentRequestOutput_agreementId = RejectAgreementPaymentRequestOutput.AddMember("agreementId", _AgreementId)
-
-	RejectAgreementPaymentRequestOutput_status = RejectAgreementPaymentRequestOutput.AddMember("status", PaymentRequestStatus)
-
-	RejectAgreementPaymentRequestOutput_statusMessage = RejectAgreementPaymentRequestOutput.AddMember("statusMessage", _PaymentRequestStatusMessage)
-
-	RejectAgreementPaymentRequestOutput_name = RejectAgreementPaymentRequestOutput.AddMember("name", _PaymentRequestName)
-
-	RejectAgreementPaymentRequestOutput_description = RejectAgreementPaymentRequestOutput.AddMember("description", _PaymentRequestDescription)
-
-	RejectAgreementPaymentRequestOutput_chargeAmount = RejectAgreementPaymentRequestOutput.AddMember("chargeAmount", _PositiveAmountUpto8Decimals)
-
-	RejectAgreementPaymentRequestOutput_currencyCode = RejectAgreementPaymentRequestOutput.AddMember("currencyCode", _CurrencyCode)
-
-	RejectAgreementPaymentRequestOutput_createdAt = RejectAgreementPaymentRequestOutput.AddMember("createdAt", smithyprelude.Timestamp)
-
-	RejectAgreementPaymentRequestOutput_updatedAt = RejectAgreementPaymentRequestOutput.AddMember("updatedAt", smithyprelude.Timestamp)
-
-	SearchAgreementsInput_catalog = SearchAgreementsInput.AddMember("catalog", _Catalog)
-
-	SearchAgreementsInput_filters = SearchAgreementsInput.AddMember("filters", _FilterList)
-
-	SearchAgreementsInput_sort = SearchAgreementsInput.AddMember("sort", Sort)
-
-	SearchAgreementsInput_maxResults = SearchAgreementsInput.AddMember("maxResults", _MaxResults)
-
-	SearchAgreementsInput_nextToken = SearchAgreementsInput.AddMember("nextToken", _NextToken)
-
-	SearchAgreementsOutput_agreementViewSummaries = SearchAgreementsOutput.AddMember("agreementViewSummaries", _AgreementViewSummaryList)
-
-	SearchAgreementsOutput_nextToken = SearchAgreementsOutput.AddMember("nextToken", _NextToken)
-
-	SendAgreementCancellationRequestInput_agreementId = SendAgreementCancellationRequestInput.AddMember("agreementId", _AgreementId)
-
-	SendAgreementCancellationRequestInput_reasonCode = SendAgreementCancellationRequestInput.AddMember("reasonCode", AgreementCancellationRequestReasonCode)
-
-	SendAgreementCancellationRequestInput_clientToken = SendAgreementCancellationRequestInput.AddMember("clientToken", _ClientToken)
-
-	SendAgreementCancellationRequestInput_description = SendAgreementCancellationRequestInput.AddMember("description", _AgreementCancellationRequestDescription)
-
-	SendAgreementCancellationRequestOutput_agreementId = SendAgreementCancellationRequestOutput.AddMember("agreementId", _AgreementId)
-
-	SendAgreementCancellationRequestOutput_agreementCancellationRequestId = SendAgreementCancellationRequestOutput.AddMember("agreementCancellationRequestId", _AgreementCancellationRequestId)
-
-	SendAgreementCancellationRequestOutput_status = SendAgreementCancellationRequestOutput.AddMember("status", AgreementCancellationRequestStatus)
-
-	SendAgreementCancellationRequestOutput_reasonCode = SendAgreementCancellationRequestOutput.AddMember("reasonCode", AgreementCancellationRequestReasonCode)
-
-	SendAgreementCancellationRequestOutput_description = SendAgreementCancellationRequestOutput.AddMember("description", _AgreementCancellationRequestDescription)
-
-	SendAgreementCancellationRequestOutput_createdAt = SendAgreementCancellationRequestOutput.AddMember("createdAt", _Timestamp)
-
-	SendAgreementCancellationRequestOutput_updatedAt = SendAgreementCancellationRequestOutput.AddMember("updatedAt", _Timestamp)
-
-	SendAgreementPaymentRequestInput_clientToken = SendAgreementPaymentRequestInput.AddMember("clientToken", _ClientToken)
-
-	SendAgreementPaymentRequestInput_agreementId = SendAgreementPaymentRequestInput.AddMember("agreementId", _AgreementId)
-
-	SendAgreementPaymentRequestInput_termId = SendAgreementPaymentRequestInput.AddMember("termId", _TermId)
-
-	SendAgreementPaymentRequestInput_name = SendAgreementPaymentRequestInput.AddMember("name", _PaymentRequestName)
-
-	SendAgreementPaymentRequestInput_chargeAmount = SendAgreementPaymentRequestInput.AddMember("chargeAmount", _PositiveAmountUpto8Decimals)
-
-	SendAgreementPaymentRequestInput_description = SendAgreementPaymentRequestInput.AddMember("description", _PaymentRequestDescription)
-
-	SendAgreementPaymentRequestOutput_paymentRequestId = SendAgreementPaymentRequestOutput.AddMember("paymentRequestId", _PaymentRequestId)
-
-	SendAgreementPaymentRequestOutput_agreementId = SendAgreementPaymentRequestOutput.AddMember("agreementId", _AgreementId)
-
-	SendAgreementPaymentRequestOutput_status = SendAgreementPaymentRequestOutput.AddMember("status", PaymentRequestStatus)
-
-	SendAgreementPaymentRequestOutput_name = SendAgreementPaymentRequestOutput.AddMember("name", _PaymentRequestName)
-
-	SendAgreementPaymentRequestOutput_description = SendAgreementPaymentRequestOutput.AddMember("description", _PaymentRequestDescription)
-
-	SendAgreementPaymentRequestOutput_chargeAmount = SendAgreementPaymentRequestOutput.AddMember("chargeAmount", _PositiveAmountUpto8Decimals)
-
-	SendAgreementPaymentRequestOutput_currencyCode = SendAgreementPaymentRequestOutput.AddMember("currencyCode", _CurrencyCode)
-
-	SendAgreementPaymentRequestOutput_createdAt = SendAgreementPaymentRequestOutput.AddMember("createdAt", _Timestamp)
-
-	UpdatePurchaseOrdersInput_purchaseOrders = UpdatePurchaseOrdersInput.AddMember("purchaseOrders", _PurchaseOrders)
-
+const ns = "com.amazonaws.marketplaceagreement"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var egLzC,
+	eqB97,
+	egtZS,
+	ef12v,
+	eDWfy,
+	etn0e,
+	eBT38,
+	eZGOS,
+	eKjFx,
+	eItEH,
+	eWfDf,
+	ebQmh,
+	eZBya,
+	e70QP,
+	ecyta,
+	eEI6R,
+	edes5,
+	ePSh5,
+	eyaWi,
+	egcNy,
+	eE6HU,
+	eBwLr,
+	eQmgD,
+	ezOfF,
+	egJhn,
+	e943i,
+	eM0AI,
+	eTHAP,
+	e1NLZ,
+	erKQV,
+	e5Sw3,
+	e3CBA,
+	e8h5e,
+	elIbW,
+	egoZU,
+	e9Zxj,
+	eite1,
+	eIqV8, eBVYZ, eCZue, e53Ah, e16gG, evyYV, elXid, eexTn, eipFV, ePe0d, enhd6, eKuC2, eer5h, eyuBD, eOi07, e0p0J,
+	eU2nd, ewBgn,
+	eD2uo, evk4S,
+	eCaxq, eVy83, e5KVX, e50HE, ein7M, eZCLi,
+	erhKV, eEXVl, eeVOu, eJlvb,
+	eL5m1, ee1y4, eOdwj, esVM1, eTYqf, eFuM1,
+	eCXiE,
+	eWpuL,
+	eo5p1,
+	e5R3i,
+	e0rjg,
+	eh3xq,
+	eH8le,
+	esMRK, eRRn8, eFx3o,
+	epA2e, ee4AM,
+	eBS2d, ea7Nz,
+	eDx8j, enSrj,
+	e82sN,
+	eE17X,
+	e5Rsx, eQows,
+	erpfl, eESgj, eaWV5, e0GHS, eawik,
+	eLjiB, ei0ha, enkHu,
+	eSfOn, eXzB6, eCfBI,
+	etmxe, eii0j,
+	eHaIT, eOBqk,
+	eNyWV, eXVuM, eNWHt, eNLMV, ecNMl,
+	eialv,
+	emxG6,
+	edmQZ, ecuFb,
+	eIe1f,
+	ehI13, eOnNV, eRRre, eLwsE, eZR1s, eHCso,
+	eEQ3D, eRowT,
+	eFjqx, e8qGW, eGkCR, eJrrM, efduG, eRvPl, eC0hc, enVFY, e361D, eA1Q3, exGms,
+	eLGAz, erkiL,
+	eKIyp,
+	eMHa0,
+	eRQQW,
+	eX3nT, ej8Yt, eD5pR, exNFY, eguR4, eQtQZ, e7GNK, e29pU, ed21V,
+	euf8O,
+	eBdWc, ebpoK, ea0va, emsxt, eQNAb, eVnOo,
+	e6Igj,
+	ejJAA, eahez, eq29H, ezoPX, eiTNH, eeWgo, eF5ar, ezj2y, eKYOW,
+	exbAC, exMBE,
+	ek3vp, eKKL1, eW5r1, e43BO, eLRmT, eK1gj, ed3v0,
+	e5NjC, eYBlj,
+	eUVT2, e3HtB, eUFhL, eOw2G, eAVHR, eu6Oq,
+	eggOY, evsxq, eMGTs, eTNcI, eywoo, ezH2v, eWIZK, eTSfA, egGFw, e5tza, euLXC,
+	eVBGh,
+	e8jJF, eisws,
+	e9YBO, epU6D, ePjcJ, eq0tE, enifc, e8qAs, ekPZ3, eBroP,
+	eNVLn,
+	eiq0Q,
+	eur7H, eMe9f, e8f9C, esEgC, epgyj, eUuA6, e03Ba,
+	eaduZ, eYdmX, elOpI, e1gKF, e4q1J, ezOV4,
+	eTgUG, epkfE,
+	exsxh, e0TIh, elnQD, esnK3, eojL6, ef8qq, euNCd, e6W0L, emMPv, ehhbo, ekjOr, eGIJQ, eIC0f, emq3h, ebisr, eLKaM,
+	eEHtP, erKSy,
+	e2Wtg,
+	eLswi,
+	ensSL, ehseu, eV6Sc, e6VwX, ebqRs, eGWXQ, emuRC, edCk5, eEow5, eUXmW,
+	eoHZJ,
+	en2yK, euzMn, eB55Y, ea9Eq, eqtig, eFnRC, eW8tE, eLRLz, ePc0j, emXLr, eoPgf, evdem, eVMVi, exCct, ejRUh, eYBoG, eu0A7,
+	e2FFV, erVgM,
+	eRfpC, eELia, epPqG,
+	eoheb, eW0Dn, e4C1Z, eAD52,
+	evr5S,
+	eFeX6, e5ceB, ewu2t, eNXfY,
+	eANL5,
+	eKsEj, eGk8b, eKrH7, evI9T, exkn5, eUFwn, eSeuK,
+	eGvNC,
+	eumvI,
+	epQpT, eWDaw,
+	e204q, eqBj1, e0jCj, e2rKh, eWcpx, eTpzi,
+	eaCo3,
+	e6Ke9, eBZvn, eOdhR, eQC82,
+	eqt2a, e6MQn,
+	eDjPw, evFpz, e3r3z,
+	ejkh0, ewAsW,
+	eusjp, epWyD, ev6zf, eADZe, e09gB, eQKGz, egVDf, eW5z3,
+	e9Mfn, eHmJA,
+	enb6F,
+	eandI, eMJoN, eH8Wr, e45wj, eHMMm,
+	ehpMY, e6Jva, ef0KR, eAxag, eNiQS, ew3W4, eXA0L, ewPHa,
+	enOqi,
+	eCU8w, en3M2, eMzYX, evft8,
+	eNcLB,
+	ed4WQ, emBrr, e73iU, eVcbv, e7JZG, eqIWj, eq9P1, exZWw, ePncJ, eBnsF, edroF,
+	ehtRg, epcGe,
+	eQ92R,
+	eFXf9,
+	esBgw, e90F7, epOKg, eHQfx, euDVM, e2cc9, eQXxI, ejEzF, eZ8rB, e7RQ7, exRf1, exvsT, eHNG4, egzL4, elT3T, eEoUq,
+	efcEK, edVlz, eBM5l, enrpn, ePvim,
+	eNTFr, efxGr,
+	eH1Hd, efTIS, egKbJ,
+	etI9i, ezNHr,
+	eVbV4, eStjD, ekkDb,
+	ekuVA, euwes,
+	eX0Kq, eXGPa, eUoSH, eFawy, euOLV,
+	eCuzC, epqjA, eZylM,
+	eO2UK, ejpvB,
+	e8zgv, eoscj, eWgwN,
+	enRsD, exlIY, eJnoG,
+	eZ3kN, ePSMC,
+	eI5qB,
+	eDLok,
+	eBpGB, eW4gE,
+	eaoUD,
+	e8Q5S, ea3gA,
+	e1CW2, eGZUT, epEuY, eCZj2,
+	eQCnf, ev6dX, exmKA, ePpgc,
+	eX6EL, eiaOA,
+	eNWAS, ehFod,
+	e4xbN, e7MEK, e9ohi,
+	enDRh, ejjX6,
+	eefW5,
+	euEBO, eBcaB, eMYnN, eG5VL, erYNZ, eKVAE, evp7E, e3lvf, eivtg,
+	ew5QF,
+	eq37d,
+	etfb6,
+	eaYUV, eiF2A,
+	eBZJI, ek7Tp, etDBO, e0hD1, eoMjQ, exH8n, egefc, e8kTm,
+	eMQq9,
+	eYUxh,
+	e9x42, e6CFg, e8qRJ, eR5Ie, emWrH,
+	eOtwp, ecyXx, ebnMb, eUbkl, eU0rh, elty4,
+	e4Afe, eMjdy, eKSt3,
+	eMtHM, eYUKa, enDlO, eNBTo,
+	emuNN, exzYE,
+	erXRE, etzep, eXdI4, euFRI, erLQn,
+	eevUt, es0a0, eUOG4,
+	exuRi,
+	eUnLO, eO00h,
+	eQAcS, epbfH,
+	eMJqC,
+	equlV,
+	eAP8O,
+	eDAGq, eh4Ys, exktr,
+	e1T4z, ejBff, eRAL3,
+	etJEs, eA8ma,
+	ebW6L, ezDLs,
+	e9Vsn, eaAMV,
+	em3uk,
+	eiQMC, eBBJ4, eevhs, eQlOf,
+	e2NxW, e49TN,
+	e89BM,
+	e0vqy, e09jX, el4Gq, euEmb,
+	emDZU, ejTbm,
+	eJVeb, e6RWA, eii95, e83ns,
+	eWrvw, e2gfn,
+	ejfig,
+	eVIBJ, eBrFL, e5FHs,
+	e1jP6, eHpOK, eQeKk, ev1P6, eijiD, ehZhz, eOFNW, eQIAd, eQpUp,
+	enklD, epSfm, eaCnf, eaCzm,
+	eZkAP, eMhuW, eTMcu, e50vJ, eV5AS,
+	exXJZ, eJCsE, eOIcy, egWYe,
+	e1h5i, ezQR1,
+	epq7c, eQZlG,
+	ezE8b,
+	eCfS2, eHiLX, eJX5C,
+	eBtM1, el61o, e5XjR,
+	e9iqi,
+	e3yBp, eG8S9, ewrIj, eI6hA, eAtNL, emMkt, epgbO, exLTp,
+	elKkU, ek7E4,
+	eq2Rq, e8uYa, eZYjm,
+	eWXeG, eYLE4,
+	eaAOg,
+	eRotc,
+	ePBpc, e4atd,
+	e6TJD, ek64E,
+	egUYQ, eKnw7, ehcV7, eK93G, eeYiD, eQhMs, eJaeQ,
+	efSg6, eYxWM, eWuzZ, eyTnJ, eLxt6,
+	eYc4E, eDleF,
+	eI9LJ, ebefz, eoCTO,
+	e2xwE, eZVLw,
+	eCRRY, ecXul, eE0EN, e1w9r,
+	ew1MU, edrvb, eFXmQ,
+	eQ2tE, eLbcJ, efoof,
+	eXlyB,
+	e7ggK,
+	ebKUb, e0SZ1, egbod,
+	eDqpS, eCJcx, emV6C,
+	eZdeC,
+	eF0vX, ehGwO, eayL0, e9PVe, eZPMC, ejKL1,
+	eyBaK, eaO2Q,
+	e0rAA, exwNX, ecOx7, ejmf8,
+	eNFyz, eHdAh,
+	eXYwW,
+	e2YuN, ezgrd, eVExf, e0q5M,
+	eEW8R,
+	eYCBk,
+	eGts6,
+	eXqdi, eHM5N, eS0fx,
+	eSVHP,
+	eLsDb,
+	eBkU6,
+	eqAwd, e0XWk, e7zo7, evWfV,
+	ecesp, ekPtz,
+	e34yu,
+	eFmf4,
+	eCw75,
+	ed40V,
+	eaHI2, efC1m, ezGSm, eRsTe, e6HSi, em9Yl, e1Eny,
+	eUDzg,
+	elZg0, eKMdP, eduJS, eSRj1, eIKjj, e2ZF4, eA0G6, esG1q, eotIk, eBBFy, eheZO,
+	eBcCh, enXA5,
+	ezBB7, emwkv, eomNg, efbG0,
+	eAgre, ehgLD,
+	eD7QU, e8ksv, eq6Dw, e5Nou, eIOM9,
+	eRAPA, eDfcr,
+	emN9c, eXWy2, ejz0z, eVdmD,
+	ejDx1,
+	eOqrb,
+	etaQF,
+	et4bx, ejb3B, eIOqM,
+	eV3G7,
+	emce5, eVHdl, eYxMz,
+	eJyVl, eo2vm, epXQS, eLcDu,
+	eZeYj,
+	eYQj9,
+	euFwq, ejLVa,
+	eXkeT, eRrAM, eW5OX, eUA00, eAG6f, eokmi, e6GWB, eSIN9,
+	ecbWB, e4a36,
+	ehYRi, eaDAp, etPOS, efwlP, eLPfx,
+	ehz42, e6ItQ,
+	e44JW,
+	elxFK, esLLW, eySD0, eJAeR, eR4x8,
+	e67Tw,
+	e2QlW, evPtK,
+	eogEZ, eRDDM, eEUx8, ecYCQ,
+	eRIfS, eDlS6,
+	eZDQk, eLbQe, eSsPY, eHRum, eIJDs, ee9EO,
+	eT5NI, e89kz, eTBlT,
+	eteEf, eVpP0,
+	e8BQo,
+	ecKY6, en3zP,
+	e3vAQ, eLSYk, esNAd, euspJ, eWH0P, eSfVR, eAKkE, eKZ6v, ew25P,
+	eO9PN, eCUYz,
+	er2Fz, ejuMq, e0cgg,
+	edEm4, eSaBo, et4JD, el8dC,
+	eoT4k, ehv60,
+	eq0Uy,
+	eUqyo, eoPwQ, e9uun,
+	eeUog,
+	evunP, eEfqX, ezfzD, eZmpz, eG52Y,
+	esDox, enxlv,
+	e7i0o, eRxnO, e8pnv, eJ10K, e3yn5, ecPMF, eSEUj, eH5GQ, epPnw, eeLHh, ewyMF,
+	exVXL, eO4or, eiUsD,
+	ecCbR, eWfbd,
+	epdmy, eB5cT, eK92r,
+	e0a0b, eTN03, eqpX5, eIfFT, ecihz, es6ug, ee4zS,
+	epXPs, es04c, ePH8a,
+	eC6E8,
+	eUAS0, e3j2g, eDAXC,
+	eZMDs, elGv6, eVw3O, esNVy,
+	eQWOX, e9nOT,
+	eiVpw, edqap, evdpm, e8UT9,
+	eVyZO, eJyEG,
+	e0j18, e5cV1, eGJPo,
+	evKub,
+	edyLU, e6fgv,
+	eTtEO, ewOhP,
+	eOkKV, e6QvR, eJb8b,
+	enIVj,
+	eC3WG, eqTjx, eFHON, eOzm8, elb4q,
+	ecc4b,
+	eduX3, eppp3, eLKvi, efhxM, efiXo,
+	etVJG, eJNT7,
+	eP5VO, eT0xc,
+	eOfYK, esob6, eCVAt, epjkU, eTDeQ,
+	eaupK, eAgyP, efV2R,
+	ein10, efRly,
+	eKUWJ, e9kth, enEQk, eCrd2, et67T, erdXa, erZ7a, eFElR, ebnge, eaq0a, ePzkW, eCMQM, eXK6Z, ewzH4, eS9J0, eFBsp, eU5Nc, e8O3O, er9Ws, er9mM, e2H82, eFq83, e8wY9, eWERk, eBSrZ, euIyi, eATlw, eEBZO, eoqub, etCWA, e83DQ, e6uN0, eDcS1, ebAsb, eILPM, eWNkD, eaSr0, ecy06, eMbgY, eMXPN, eN0qK, eHKDr, eeJ2z, e2NVQ, eAO2O, enIe8, eQBpL, eEI6z, eCnKl, eiCUW, e7cHx, el20A, eqzKf, eHaJt, eqBWv, ev3A5, ecdDV, eOgqg, elurS, e7Qn3, eJXNr, eMqo5, eIGhe, ecFXy, eQfa0, eBgmH, eBNZt, eIiPg, esmrv, eptlf, eF7fa, eOAa1, e3xEd, eqRD0, e13iH, eC301, ew9LP, eARvK, eQRpH, eRGZz, e2JLm, e8NdU, eB8ch, edaHP, eCHpq, eCWTr, eaUct, eWbG8, envtH, ebwbh, eqiSU, eF96M, et3U1, eYyaI, eOyzB, eKD9G, eowIZ, ehPzF, eaSJG, euA5l, erH2E, etcd7,
+	eVozv, e75WM, e4qMF, e3LyW, edBVQ, eGvDD,
+	eNRDV, eEExC, e5nO3, exq1t, eOMud, edexZ, eQGrS,
+	eGfk5, e6H7g, eDKT2,
+	eZQ79,
+	elkkG, e3Jt6,
+	ehAOA,
+	ez0cA, eNxkO, ehOfd,
+	enu7X, eN7R8, eeena, e642t, ea4Ki, eHcDF, eXd6b, eG9bp,
+	e6xrx, eQpGC, eI07B, exQBL,
+	eqBl2, eXqis, e2U2E, eGhCk, ebF5W, e0zHH, epjTH, esS8u, eh71U, exK9I,
+	eHUnc, eVjdP, e9NUQ,
+	eu2tb, en390,
+	eKefS, ePXcg,
+	eZmzW, epOZb, eCakd,
+	ewsIy, e35pR, eLFbs, ex7nE,
+	eu87T, e5V6f, ezjfN, ekChF, eAQuZ, eoYKM, eZybA, e7z3Z, ed6dW,
+	eIqSt, ePjm7,
+	etTPg,
+	eqtGA, e6vCj, eQM4D,
+	eIOK1, eJJbK, e5Mot, eQlvj, es0PW, elecM, epzuj, efozv, eiLeq, exvVc,
+	ebnVl, ezkN7,
+	eI17I,
+	eaTEB, e1DZg, eXpHz, etIBf, eID9u, eSfeG, eX65l, emXpX,
+	eUe4E, eeEoa, eo4T2, eLHeT, exJUd, eqX9n, e1xNT,
+	eObL9, eqXdB,
+	ePb2F, ewyy9, eaKRs, e8u7D, eRMxT, etFmz, eHLwp, eHAwE, eKxkN, e3UU7, eHUKS, eyLN9, etVIW, e2Qlw,
+	eC6mB, edZ6a,
+	eQ2o6, e0PPU,
+	eis9L, emPR0, ezbyf,
+	e5Ojc, e7F9C, eixdX, ed1bf, ejdMW, efvUL, epur3, ePR27, eak7V,
+	eVphR, eNeWz,
+	e9ojA, eF6u5,
+	ehmV2, ezkKR, eqiwc, eFNMa,
+	eDgY7, ebvgt, etLPx,
+	eUI4L, efY5x, eii1f,
+	eiJJM, eFKgJ, eMgJI, eDXL6, ec6cv, e97Mc, eKbDM, eax4c, e8ZQ3, ez5b3, eJzLJ, e97YP, ebiU7, eTUG7,
+	eH2JZ, eOKmG, e7Gf3, e2YOJ,
+	eWMBt, e4jAw, eXXsa,
+	eVSgk, eFMz9,
+	ealLi, ehvKa, eyKkJ, eWwcr, euZsL, eGdzP, es8ea, eXBuK, eYoPP, edjYZ, eGLYo,
+	eciZL, eBa4h, elXIY, eCWgC,
+	eO27B, enKi6, e7AuF,
+	e88Z5, eMNc4, eUvEc, eoXEJ,
+	e9ZaE, eUrBv, e6inw,
+	eTJ0a, eexus, eZSxe,
+	ejguq, eG30V, eSRCv, eNzd2, eD4K3, eLBWm, eRHbk, eXMrN, ehSW3, eB1EM, eJsX3, eKQef,
+	evdJV, eyVeC, eeKOg, ezbnj, eUiw4, evJvH, eSHSL, e4hfo,
+	euD69, euMML, eeppr,
+	eyH6N, eXkER, eb9S3, e2uwC, eZYU1, eUrKj, eVsMZ, eAEng,
+	etcui, eeVyh, e1yKX,
+	ereqp, eIqUC, e24zk, egKpE, eZscp, eCuhc,
+	eXpF0, eZ5Gc, eASqw,
+	emjEG, eLye9, ebx5a, eGtY0, esta6, emFLP, etY8z, eYMCR, eYiB5, e6OBd,
+	esiXO, eKw4N, eZwNG,
+	ecf92, el6Oh, erriQ, eA55X, er9S4, ezlPR, exppC, eDYkA,
+	ea2mb, etAAG, eQeBB,
+	eQwcX, eh0gA, eboCA, ejcGh, eSQYd, ecYGG,
+	ewNPz, epV1u, eXPj0,
+	ekZC1, etgaz, eXGBE, eRNqe, ePnUb, eRmJP, ehitt, e0iT4, ezgMP,
+	eXMRt, em15r, exea1,
+	eVQlD, eM56G,
+	eFSGb,
+	eSkRl, eKQ3U, eSbVL, eUhoJ,
+	ev5mi, eapo8, eAM7Q, eD0Vk, eaKCm, echcZ, eO9Yy, eqYar, etsNE,
+	ec2cJ, elr9Z, eEwIk, eDEE4,
+	erSUI, en1Zi, e2PyD, eXYmL, eaXJA, eAVcW, eUU11, eJuBy, eQzNh, ei4iJ, eLbql,
+	eDZGi, eBB3Y, eVvYP, ejC0J, e7VB5, epVm8,
+	evgda, eP9n6, e7ZP8,
+	eMhfx, eIEoC, eAEPp, eJQAs, ekVmm,
+	egcSw, eXNoV, evVkp, e0MW9, ejjKN, eNF8k, eqH80, ev4rO,
+	eBgag, eaEne, e7L31, etIBh, e83te, e7Njs, e9L0Z, eZHrp,
+	eUH5M, esRxB, ee4Pw, eburR, eIDV7, eDfoe, exko5, eNCF5, edjOG, es1yT,
+	e1Des, eXwHC, eRjVh, eTd8o,
+	eZJET, ehxG4,
+	el3o6, eLVoS,
+	esxe0 smithy.SchemaExtensions
+
+var igLzC = n("AcceptAgreementApproval")
+var iqB97 = n("AcceptAgreementCancellationRequest")
+var igtZS = n("AcceptAgreementPaymentRequest")
+var if12v = n("AcceptAgreementRequest")
+var iDWfy = n("BatchCreateBillingAdjustmentRequest")
+var itn0e = n("CancelAgreement")
+var iBT38 = n("CancelAgreementCancellationRequest")
+var iZGOS = n("CancelAgreementPaymentRequest")
+var iKjFx = n("CancelAgreementRequest")
+var iItEH = n("CreateAgreementRequest")
+var iWfDf = n("DescribeAgreement")
+var ibQmh = n("GetAgreementApproval")
+var iZBya = n("GetAgreementCancellationRequest")
+var i70QP = n("GetAgreementContacts")
+var icyta = n("GetAgreementEntitlements")
+var iEI6R = n("GetAgreementPaymentRequest")
+var ides5 = n("GetAgreementRequest")
+var iPSh5 = n("GetAgreementRequestApprovalPlans")
+var iyaWi = n("GetAgreementRequestTerms")
+var igcNy = n("GetAgreementTerms")
+var iE6HU = n("GetBillingAdjustmentRequest")
+var iBwLr = n("ListAgreementApprovals")
+var iQmgD = n("ListAgreementCancellationRequests")
+var izOfF = n("ListAgreementCharges")
+var igJhn = n("ListAgreementInvoiceLineItems")
+var i943i = n("ListAgreementPaymentRequests")
+var iM0AI = n("ListAgreementRequests")
+var iTHAP = n("ListBillingAdjustmentRequests")
+var i1NLZ = n("RejectAgreementApproval")
+var irKQV = n("RejectAgreementCancellationRequest")
+var i5Sw3 = n("RejectAgreementPaymentRequest")
+var i3CBA = n("SearchAgreements")
+var i8h5e = n("SendAgreementCancellationRequest")
+var ilIbW = n("SendAgreementPaymentRequest")
+var igoZU = n("StartAgreementApprovals")
+var i9Zxj = n("UpdatePurchaseOrders")
+var iite1 = n("AWSMPCommerceService_v20200301")
+var iIqV8 = n("AcceptedTerm")
+var iU2nd = n("AcceptedTermList")
+var iD2uo = n("Acceptor")
+var iCaxq = n("AcceptorContact")
+var irhKV = n("AccessDeniedException")
+var iL5m1 = n("AccessDeniedExceptionReason")
+var iCXiE = n("AgreementApprovalDeployedOnAws")
+var iWpuL = n("AgreementApprovalId")
+var io5p1 = n("AgreementApprovalLevelName")
+var i5R3i = n("AgreementApprovalName")
+var i0rjg = n("AgreementApprovalNote")
+var ih3xq = n("AgreementApprovalOfferId")
+var iH8le = n("AgreementApprovalOfferSetId")
+var isMRK = n("AgreementApprovalPartyType")
+var ipA2e = n("AgreementApprovalPlan")
+var iBS2d = n("AgreementApprovalPlanInput")
+var iDx8j = n("AgreementApprovalPlanInputs")
+var i82sN = n("AgreementApprovalPlanName")
+var iE17X = n("AgreementApprovalPlanReference")
+var i5Rsx = n("AgreementApprovalPlans")
+var irpfl = n("AgreementApprovalProposalSummary")
+var iLjiB = n("AgreementApprovalProposer")
+var iSfOn = n("AgreementApprovalPurchaseOrder")
+var itmxe = n("AgreementApprovalPurchaseOrders")
+var iHaIT = n("AgreementApprovalRequester")
+var iNyWV = n("AgreementApprovalResource")
+var iialv = n("AgreementApprovalResourceId")
+var imxG6 = n("AgreementApprovalResourceName")
+var idmQZ = n("AgreementApprovalResources")
+var iIe1f = n("AgreementApprovalResourceType")
+var ihI13 = n("AgreementApprovalStatus")
+var iEQ3D = n("AgreementApprovalSummaries")
+var iFjqx = n("AgreementApprovalSummary")
+var iLGAz = n("AgreementApprovalType")
+var iKIyp = n("AgreementCancellationRequestCancellationReason")
+var iMHa0 = n("AgreementCancellationRequestDescription")
+var iRQQW = n("AgreementCancellationRequestId")
+var iX3nT = n("AgreementCancellationRequestReasonCode")
+var iuf8O = n("AgreementCancellationRequestRejectionReason")
+var iBdWc = n("AgreementCancellationRequestStatus")
+var i6Igj = n("AgreementCancellationRequestStatusMessage")
+var ijJAA = n("AgreementCancellationRequestSummary")
+var ixbAC = n("AgreementCancellationRequestSummaryList")
+var ik3vp = n("AgreementEntitlement")
+var i5NjC = n("AgreementEntitlementList")
+var iUVT2 = n("AgreementEntitlementStatus")
+var iggOY = n("AgreementEntitlementStatusReasonCode")
+var iVBGh = n("AgreementId")
+var i8jJF = n("AgreementInvoiceLineItemGroupSummaries")
+var i9YBO = n("AgreementInvoiceLineItemGroupSummary")
+var iNVLn = n("AgreementProposalId")
+var iiq0Q = n("AgreementRequestId")
+var iur7H = n("AgreementRequestStatus")
+var iaduZ = n("AgreementRequestSummary")
+var iTgUG = n("AgreementRequestSummaryList")
+var ixsxh = n("AgreementRequestTerm")
+var iEHtP = n("AgreementRequestTermList")
+var i2Wtg = n("AgreementRequestTermsMaxResults")
+var iLswi = n("AgreementResourceType")
+var insSL = n("AgreementStatus")
+var ioHZJ = n("AgreementType")
+var in2yK = n("AgreementViewSummary")
+var i2FFV = n("AgreementViewSummaryList")
+var iRfpC = n("ApprovalRequirement")
+var ioheb = n("Approver")
+var ivr5S = n("ApproverName")
+var iFeX6 = n("ApproverOutcome")
+var iANL5 = n("ApproverOutcomeId")
+var iKsEj = n("ApproverOutcomeStatus")
+var iGvNC = n("AWSAccountId")
+var iumvI = n("AwsArn")
+var ipQpT = n("AwsOrganizationAdminApprover")
+var i204q = n("AwsOrganizationApproverOutcome")
+var iaCo3 = n("AWSRegion")
+var i6Ke9 = n("BatchCreateBillingAdjustmentError")
+var iqt2a = n("BatchCreateBillingAdjustmentErrorList")
+var iDjPw = n("BatchCreateBillingAdjustmentItem")
+var ijkh0 = n("BatchCreateBillingAdjustmentItemList")
+var iusjp = n("BatchCreateBillingAdjustmentRequestEntry")
+var i9Mfn = n("BatchCreateBillingAdjustmentRequestEntryList")
+var inb6F = n("BillingAdjustmentDescription")
+var iandI = n("BillingAdjustmentErrorCode")
+var ihpMY = n("BillingAdjustmentReasonCode")
+var inOqi = n("BillingAdjustmentRequestId")
+var iCU8w = n("BillingAdjustmentStatus")
+var iNcLB = n("BillingAdjustmentStatusMessage")
+var id4WQ = n("BillingAdjustmentSummary")
+var ihtRg = n("BillingAdjustmentSummaryList")
+var iQ92R = n("Boolean")
+var iFXf9 = n("BoundedString")
+var isBgw = n("BuyerAgreementApproval")
+var ifcEK = n("BuyerAgreementApprovalApproverInput")
+var iNTFr = n("BuyerAgreementApprovalCriteria")
+var iH1Hd = n("BuyerAgreementApprovalGroup")
+var itI9i = n("BuyerAgreementApprovalGroups")
+var iVbV4 = n("BuyerAgreementApprovalLevel")
+var ikuVA = n("BuyerAgreementApprovalLevels")
+var iX0Kq = n("BuyerAgreementApprovalPlan")
+var iCuzC = n("BuyerAgreementApprovalPlanGroup")
+var iO2UK = n("BuyerAgreementApprovalPlanGroups")
+var i8zgv = n("BuyerAgreementApprovalPlanInput")
+var inRsD = n("BuyerAgreementApprovalPlanLevel")
+var iZ3kN = n("BuyerAgreementApprovalPlanLevels")
+var iI5qB = n("BuyerAgreementApprovalPolicyId")
+var iDLok = n("BuyerAgreementApprovalPolicyRevision")
+var iBpGB = n("BuyerAgreementApprovalPolicyRule")
+var iaoUD = n("BuyerAgreementApprovalPolicyRuleName")
+var i8Q5S = n("BuyerAgreementApprovalPolicyRules")
+var i1CW2 = n("BuyerAgreementApprovalPolicySource")
+var iQCnf = n("BuyerAgreementApprovalRejectionInput")
+var iX6EL = n("BuyerApproverOutcomes")
+var iNWAS = n("BuyerApprovers")
+var i4xbN = n("ByolPricingTerm")
+var inDRh = n("CallerIdentity")
+var iefW5 = n("Catalog")
+var iuEBO = n("Charge")
+var iw5QF = n("ChargeId")
+var iq37d = n("ChargePercentage")
+var itfb6 = n("ChargeRevision")
+var iaYUV = n("Charges")
+var iBZJI = n("ChargeSummary")
+var iMQq9 = n("ClientToken")
+var iYUxh = n("CommitmentAmount")
+var i9x42 = n("CommitmentTerm")
+var iOtwp = n("ConfigurableUpfrontPricingTerm")
+var i4Afe = n("ConfigurableUpfrontPricingTermConfiguration")
+var iMtHM = n("ConfigurableUpfrontRateCardItem")
+var imuNN = n("ConfigurableUpfrontRateCardList")
+var irXRE = n("ConflictException")
+var ievUt = n("Constraints")
+var ixuRi = n("ContactCompanyName")
+var iUnLO = n("ContactType")
+var iQAcS = n("ContactTypeList")
+var iMJqC = n("CountryCode")
+var iqulV = n("CurrencyCode")
+var iAP8O = n("DayDuration")
+var iDAGq = n("Dimension")
+var i1T4z = n("DimensionDiscount")
+var itJEs = n("DimensionDiscountList")
+var ibW6L = n("DimensionList")
+var i9Vsn = n("DiscountAppliesTo")
+var im3uk = n("DiscountPercentage")
+var iiQMC = n("DiscountPricingTerm")
+var i2NxW = n("DiscountProduct")
+var i89BM = n("DiscountProductId")
+var i0vqy = n("DiscountRule")
+var imDZU = n("DiscountRuleList")
+var iJVeb = n("DocumentItem")
+var iWrvw = n("DocumentList")
+var ijfig = n("EmailAddress")
+var iVIBJ = n("EmailApprover")
+var i1jP6 = n("EmailApproverOutcome")
+var inklD = n("EndTimeBehavior")
+var iZkAP = n("EndTimeBehaviorReasonCode")
+var ixXJZ = n("EndTimeBehaviorType")
+var i1h5i = n("Entitlement")
+var ipq7c = n("EntitlementList")
+var izE8b = n("EntitlementType")
+var iCfS2 = n("EstimatedCharges")
+var iBtM1 = n("EstimatedTaxes")
+var i9iqi = n("ExceptionMessage")
+var i3yBp = n("ExpectedCharge")
+var ilKkU = n("ExpectedChargeList")
+var iq2Rq = n("Filter")
+var iWXeG = n("FilterList")
+var iaAOg = n("FilterName")
+var iRotc = n("FilterValue")
+var iPBpc = n("FilterValueList")
+var i6TJD = n("FixedPercentage")
+var igUYQ = n("FixedUpfrontPricingTerm")
+var ifSg6 = n("FreeTrialPricingTerm")
+var iYc4E = n("FreeTrialSummary")
+var iI9LJ = n("GrantItem")
+var i2xwE = n("GrantList")
+var iCRRY = n("Intent")
+var iw1MU = n("InternalServerException")
+var iQ2tE = n("InvoiceBillingPeriod")
+var iXlyB = n("InvoiceDescription")
+var i7ggK = n("InvoiceId")
+var ibKUb = n("InvoiceType")
+var iDqpS = n("InvoicingEntity")
+var iZdeC = n("ISO8601Duration")
+var iF0vX = n("ItemizedCharge")
+var iyBaK = n("ItemizedChargeList")
+var i0rAA = n("LegalTerm")
+var iNFyz = n("LineItemGroupBy")
+var iXYwW = n("MaxResults")
+var i2YuN = n("NetPaymentTerm")
+var iEW8R = n("NextToken")
+var iYCBk = n("OfferId")
+var iGts6 = n("OfferSetId")
+var iXqdi = n("OfferVisibilityScope")
+var iSVHP = n("OffsetDuration")
+var iLsDb = n("OrganizationId")
+var iBkU6 = n("PartyType")
+var iqAwd = n("PaymentRequestApprovalStrategy")
+var icesp = n("PaymentRequestApprovalStrategyList")
+var i34yu = n("PaymentRequestDescription")
+var iFmf4 = n("PaymentRequestId")
+var iCw75 = n("PaymentRequestName")
+var id40V = n("PaymentRequestRejectionReason")
+var iaHI2 = n("PaymentRequestStatus")
+var iUDzg = n("PaymentRequestStatusMessage")
+var ilZg0 = n("PaymentRequestSummary")
+var iBcCh = n("PaymentRequestSummaryList")
+var izBB7 = n("PaymentScheduleEntry")
+var iAgre = n("PaymentScheduleEntryList")
+var iD7QU = n("PaymentScheduleTerm")
+var iRAPA = n("PaymentScheduleTermTemplate")
+var imN9c = n("PercentageRange")
+var ijDx1 = n("PersonName")
+var iOqrb = n("PositiveAmountUpto8Decimals")
+var itaQF = n("PositiveIntegerWithDefaultValueOne")
+var it4bx = n("PriceIncrease")
+var iV3G7 = n("PriceIncreasePercentage")
+var imce5 = n("PriceProtection")
+var iJyVl = n("PricingCurrencyAmount")
+var iZeYj = n("PrincipalArn")
+var iYQj9 = n("PrincipalOfferId")
+var iuFwq = n("ProcurementToolApprover")
+var iXkeT = n("ProcurementToolApproverOutcome")
+var icbWB = n("ProductList")
+var ihYRi = n("ProposalSummary")
+var ihz42 = n("Proposer")
+var i44JW = n("ProposerLegalName")
+var ilxFK = n("PurchaseOrder")
+var i67Tw = n("PurchaseOrderReference")
+var i2QlW = n("PurchaseOrders")
+var iogEZ = n("RateCardItem")
+var iRIfS = n("RateCardList")
+var iZDQk = n("RecurringPaymentTerm")
+var iT5NI = n("RegionalPrice")
+var iteEf = n("RegionalPriceList")
+var i8BQo = n("RegistrationToken")
+var icKY6 = n("RenewalSummary")
+var i3vAQ = n("RenewalTerm")
+var iO9PN = n("RenewalTermConfiguration")
+var ir2Fz = n("RequestedTerm")
+var idEm4 = n("RequestedTermConfiguration")
+var ioT4k = n("RequestedTermList")
+var iq0Uy = n("RequestId")
+var iUqyo = n("Resource")
+var ieUog = n("ResourceId")
+var ivunP = n("ResourceNotFoundException")
+var isDox = n("Resources")
+var i7i0o = n("ResourceType")
+var ixVXL = n("ScheduleItem")
+var icCbR = n("ScheduleList")
+var ipdmy = n("Selector")
+var i0a0b = n("ServiceQuotaExceededException")
+var ipXPs = n("Sort")
+var iC6E8 = n("SortBy")
+var iUAS0 = n("SortOrder")
+var iZMDs = n("SupportTerm")
+var iQWOX = n("TaxBreakdown")
+var iiVpw = n("TaxBreakdownItem")
+var iVyZO = n("TaxConfiguration")
+var i0j18 = n("TaxEstimation")
+var ivKub = n("TermId")
+var idyLU = n("TermTemplate")
+var iTtEO = n("TermTemplateList")
+var iOkKV = n("ThrottlingException")
+var inIVj = n("Timestamp")
+var iC3WG = n("Timing")
+var icc4b = n("UnversionedTermType")
+var iduX3 = n("UsageBasedPricingTerm")
+var itVJG = n("UsageBasedRateCardItem")
+var iP5VO = n("UsageBasedRateCardList")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iKUWJ = n("ValidationExceptionReason")
+var iVozv = n("ValidityTerm")
+var iNRDV = n("VariablePaymentTerm")
+var iGfk5 = n("VariablePaymentTermConfiguration")
+var iZQ79 = n("ZeroValueInteger")
+var ilkkG = n("AcceptAgreementApprovalInput")
+var ihAOA = n("AcceptAgreementApprovalOutput")
+var iz0cA = n("AcceptAgreementCancellationRequestInput")
+var inu7X = n("AcceptAgreementCancellationRequestOutput")
+var i6xrx = n("AcceptAgreementPaymentRequestInput")
+var iqBl2 = n("AcceptAgreementPaymentRequestOutput")
+var iHUnc = n("AcceptAgreementRequestInput")
+var iu2tb = n("AcceptAgreementRequestOutput")
+var iKefS = n("BatchCreateBillingAdjustmentRequestInput")
+var iZmzW = n("BatchCreateBillingAdjustmentRequestOutput")
+var iwsIy = n("CancelAgreementCancellationRequestInput")
+var iu87T = n("CancelAgreementCancellationRequestOutput")
+var iIqSt = n("CancelAgreementInput")
+var itTPg = n("CancelAgreementOutput")
+var iqtGA = n("CancelAgreementPaymentRequestInput")
+var iIOK1 = n("CancelAgreementPaymentRequestOutput")
+var ibnVl = n("CancelAgreementRequestInput")
+var iI17I = n("CancelAgreementRequestOutput")
+var iaTEB = n("CreateAgreementRequestInput")
+var iUe4E = n("CreateAgreementRequestOutput")
+var iObL9 = n("DescribeAgreementInput")
+var iPb2F = n("DescribeAgreementOutput")
+var iC6mB = n("GetAgreementApprovalInput")
+var iQ2o6 = n("GetAgreementApprovalOutput")
+var iis9L = n("GetAgreementCancellationRequestInput")
+var i5Ojc = n("GetAgreementCancellationRequestOutput")
+var iVphR = n("GetAgreementContactsInput")
+var i9ojA = n("GetAgreementContactsOutput")
+var ihmV2 = n("GetAgreementEntitlementsInput")
+var iDgY7 = n("GetAgreementEntitlementsOutput")
+var iUI4L = n("GetAgreementPaymentRequestInput")
+var iiJJM = n("GetAgreementPaymentRequestOutput")
+var iH2JZ = n("GetAgreementRequestApprovalPlansInput")
+var iWMBt = n("GetAgreementRequestApprovalPlansOutput")
+var iVSgk = n("GetAgreementRequestInput")
+var ialLi = n("GetAgreementRequestOutput")
+var iciZL = n("GetAgreementRequestTermsInput")
+var iO27B = n("GetAgreementRequestTermsOutput")
+var i88Z5 = n("GetAgreementTermsInput")
+var i9ZaE = n("GetAgreementTermsOutput")
+var iTJ0a = n("GetBillingAdjustmentRequestInput")
+var ijguq = n("GetBillingAdjustmentRequestOutput")
+var ivdJV = n("ListAgreementApprovalsInput")
+var iuD69 = n("ListAgreementApprovalsOutput")
+var iyH6N = n("ListAgreementCancellationRequestsInput")
+var itcui = n("ListAgreementCancellationRequestsOutput")
+var ireqp = n("ListAgreementChargesInput")
+var iXpF0 = n("ListAgreementChargesOutput")
+var imjEG = n("ListAgreementInvoiceLineItemsInput")
+var isiXO = n("ListAgreementInvoiceLineItemsOutput")
+var icf92 = n("ListAgreementPaymentRequestsInput")
+var ia2mb = n("ListAgreementPaymentRequestsOutput")
+var iQwcX = n("ListAgreementRequestsInput")
+var iwNPz = n("ListAgreementRequestsOutput")
+var ikZC1 = n("ListBillingAdjustmentRequestsInput")
+var iXMRt = n("ListBillingAdjustmentRequestsOutput")
+var iVQlD = n("RejectAgreementApprovalInput")
+var iFSGb = n("RejectAgreementApprovalOutput")
+var iSkRl = n("RejectAgreementCancellationRequestInput")
+var iv5mi = n("RejectAgreementCancellationRequestOutput")
+var ic2cJ = n("RejectAgreementPaymentRequestInput")
+var irSUI = n("RejectAgreementPaymentRequestOutput")
+var iDZGi = n("SearchAgreementsInput")
+var ivgda = n("SearchAgreementsOutput")
+var iMhfx = n("SendAgreementCancellationRequestInput")
+var igcSw = n("SendAgreementCancellationRequestOutput")
+var iBgag = n("SendAgreementPaymentRequestInput")
+var iUH5M = n("SendAgreementPaymentRequestOutput")
+var i1Des = n("StartAgreementApprovalsInput")
+var iZJET = n("StartAgreementApprovalsOutput")
+var il3o6 = n("UpdatePurchaseOrdersInput")
+var isxe0 = n("UpdatePurchaseOrdersOutput")
+var pUnit = p("Unit")
+var pString = p("String")
+var pInteger = p("Integer")
+var pTimestamp = p("Timestamp")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mIqV8 = lh(&hIqV8, &sBVYZ, &sCZue, &s53Ah, &s16gG, &svyYV, &slXid, &sexTn, &sipFV, &sPe0d, &snhd6, &sKuC2, &ser5h, &syuBD, &sOi07, &s0p0J)
+var mU2nd = l(&swBgn)
+var mD2uo = l(&svk4S)
+var mCaxq = l(&sVy83, &s5KVX, &s50HE, &sin7M, &sZCLi)
+var mrhKV = l(&sEXVl, &seVOu, &sJlvb)
+var mL5m1 = l(&se1y4, &sOdwj, &ssVM1, &sTYqf, &sFuM1)
+var msMRK = l(&sRRn8, &sFx3o)
+var mpA2e = l(&se4AM)
+var mBS2d = l(&sa7Nz)
+var mDx8j = l(&snSrj)
+var m5Rsx = l(&sQows)
+var mrpfl = l(&sESgj, &saWV5, &s0GHS, &sawik)
+var mLjiB = l(&si0ha, &snkHu)
+var mSfOn = l(&sXzB6, &sCfBI)
+var mtmxe = l(&sii0j)
+var mHaIT = l(&sOBqk)
+var mNyWV = l(&sXVuM, &sNWHt, &sNLMV, &scNMl)
+var mdmQZ = l(&scuFb)
+var mhI13 = l(&sOnNV, &sRRre, &sLwsE, &sZR1s, &sHCso)
+var mEQ3D = l(&sRowT)
+var mFjqx = lh(&hFjqx, &s8qGW, &sGkCR, &sJrrM, &sfduG, &sRvPl, &sC0hc, &snVFY, &s361D, &sA1Q3, &sxGms)
+var mLGAz = l(&srkiL)
+var mX3nT = l(&sj8Yt, &sD5pR, &sxNFY, &sguR4, &sQtQZ, &s7GNK, &s29pU, &sd21V)
+var mBdWc = l(&sbpoK, &sa0va, &smsxt, &sQNAb, &sVnOo)
+var mjJAA = l(&sahez, &sq29H, &szoPX, &siTNH, &seWgo, &sF5ar, &szj2y, &sKYOW)
+var mxbAC = l(&sxMBE)
+var mk3vp = l(&sKKL1, &sW5r1, &s43BO, &sLRmT, &sK1gj, &sd3v0)
+var m5NjC = l(&sYBlj)
+var mUVT2 = l(&s3HtB, &sUFhL, &sOw2G, &sAVHR, &su6Oq)
+var mggOY = lh(&hggOY, &svsxq, &sMGTs, &sTNcI, &sywoo, &szH2v, &sWIZK, &sTSfA, &sgGFw, &s5tza, &suLXC)
+var m8jJF = l(&sisws)
+var m9YBO = l(&spU6D, &sPjcJ, &sq0tE, &snifc, &s8qAs, &skPZ3, &sBroP)
+var mur7H = l(&sMe9f, &s8f9C, &ssEgC, &spgyj, &sUuA6, &s03Ba)
+var maduZ = l(&sYdmX, &slOpI, &s1gKF, &s4q1J, &szOV4)
+var mTgUG = l(&spkfE)
+var mxsxh = lh(&hxsxh, &s0TIh, &slnQD, &ssnK3, &sojL6, &sf8qq, &suNCd, &s6W0L, &smMPv, &shhbo, &skjOr, &sGIJQ, &sIC0f, &smq3h, &sbisr, &sLKaM)
+var mEHtP = l(&srKSy)
+var mnsSL = lh(&hnsSL, &shseu, &sV6Sc, &s6VwX, &sbqRs, &sGWXQ, &smuRC, &sdCk5, &sEow5, &sUXmW)
+var mn2yK = lh(&hn2yK, &suzMn, &sB55Y, &sa9Eq, &sqtig, &sFnRC, &sW8tE, &sLRLz, &sPc0j, &smXLr, &soPgf, &svdem, &sVMVi, &sxCct, &sjRUh, &sYBoG, &su0A7)
+var m2FFV = l(&srVgM)
+var mRfpC = l(&sELia, &spPqG)
+var moheb = l(&sW0Dn, &s4C1Z, &sAD52)
+var mFeX6 = l(&s5ceB, &swu2t, &sNXfY)
+var mKsEj = l(&sGk8b, &sKrH7, &svI9T, &sxkn5, &sUFwn, &sSeuK)
+var mpQpT = l(&sWDaw)
+var m204q = l(&sqBj1, &s0jCj, &s2rKh, &sWcpx, &sTpzi)
+var m6Ke9 = l(&sBZvn, &sOdhR, &sQC82)
+var mqt2a = l(&s6MQn)
+var mDjPw = l(&svFpz, &s3r3z)
+var mjkh0 = l(&swAsW)
+var musjp = l(&spWyD, &sv6zf, &sADZe, &s09gB, &sQKGz, &sgVDf, &sW5z3)
+var m9Mfn = l(&sHmJA)
+var mandI = l(&sMJoN, &sH8Wr, &s45wj, &sHMMm)
+var mhpMY = l(&s6Jva, &sf0KR, &sAxag, &sNiQS, &sw3W4, &sXA0L, &swPHa)
+var mCU8w = l(&sn3M2, &sMzYX, &svft8)
+var md4WQ = lh(&hd4WQ, &smBrr, &s73iU, &sVcbv, &s7JZG, &sqIWj, &sq9P1, &sxZWw, &sPncJ, &sBnsF, &sdroF)
+var mhtRg = l(&spcGe)
+var msBgw = lh(&hsBgw, &s90F7, &spOKg, &sHQfx, &suDVM, &s2cc9, &sQXxI, &sjEzF, &sZ8rB, &s7RQ7, &sxRf1, &sxvsT, &sHNG4, &sgzL4, &slT3T, &sEoUq)
+var mfcEK = l(&sdVlz, &sBM5l, &snrpn, &sPvim)
+var mNTFr = l(&sfxGr)
+var mH1Hd = l(&sfTIS, &sgKbJ)
+var mtI9i = l(&szNHr)
+var mVbV4 = l(&sStjD, &skkDb)
+var mkuVA = l(&suwes)
+var mX0Kq = l(&sXGPa, &sUoSH, &sFawy, &suOLV)
+var mCuzC = l(&spqjA, &sZylM)
+var mO2UK = l(&sjpvB)
+var m8zgv = l(&soscj, &sWgwN)
+var mnRsD = l(&sxlIY, &sJnoG)
+var mZ3kN = l(&sPSMC)
+var mBpGB = l(&sW4gE)
+var m8Q5S = l(&sa3gA)
+var m1CW2 = l(&sGZUT, &spEuY, &sCZj2)
+var mQCnf = l(&sv6dX, &sxmKA, &sPpgc)
+var mX6EL = l(&siaOA)
+var mNWAS = l(&shFod)
+var m4xbN = l(&s7MEK, &s9ohi)
+var mnDRh = l(&sjjX6)
+var muEBO = l(&sBcaB, &sMYnN, &sG5VL, &srYNZ, &sKVAE, &svp7E, &s3lvf, &sivtg)
+var maYUV = l(&siF2A)
+var mBZJI = l(&sk7Tp, &stDBO, &s0hD1, &soMjQ, &sxH8n, &sgefc, &s8kTm)
+var m9x42 = l(&s6CFg, &s8qRJ, &sR5Ie, &smWrH)
+var mOtwp = l(&scyXx, &sbnMb, &sUbkl, &sU0rh, &slty4)
+var m4Afe = l(&sMjdy, &sKSt3)
+var mMtHM = l(&sYUKa, &snDlO, &sNBTo)
+var mmuNN = l(&sxzYE)
+var mrXRE = l(&stzep, &sXdI4, &suFRI, &srLQn)
+var mevUt = l(&ss0a0, &sUOG4)
+var mUnLO = l(&sO00h)
+var mQAcS = l(&spbfH)
+var mDAGq = l(&sh4Ys, &sxktr)
+var m1T4z = l(&sjBff, &sRAL3)
+var mtJEs = l(&sA8ma)
+var mbW6L = l(&szDLs)
+var m9Vsn = l(&saAMV)
+var miQMC = l(&sBBJ4, &sevhs, &sQlOf)
+var m2NxW = l(&s49TN)
+var m0vqy = l(&s09jX, &sl4Gq, &suEmb)
+var mmDZU = l(&sjTbm)
+var mJVeb = l(&s6RWA, &sii95, &s83ns)
+var mWrvw = l(&s2gfn)
+var mVIBJ = l(&sBrFL, &s5FHs)
+var m1jP6 = l(&sHpOK, &sQeKk, &sv1P6, &sijiD, &shZhz, &sOFNW, &sQIAd, &sQpUp)
+var mnklD = l(&spSfm, &saCnf, &saCzm)
+var mZkAP = l(&sMhuW, &sTMcu, &s50vJ, &sV5AS)
+var mxXJZ = l(&sJCsE, &sOIcy, &sgWYe)
+var m1h5i = l(&szQR1)
+var mpq7c = l(&sQZlG)
+var mCfS2 = l(&sHiLX, &sJX5C)
+var mBtM1 = l(&sl61o, &s5XjR)
+var m3yBp = l(&sG8S9, &swrIj, &sI6hA, &sAtNL, &smMkt, &spgbO, &sxLTp)
+var mlKkU = l(&sk7E4)
+var mq2Rq = l(&s8uYa, &sZYjm)
+var mWXeG = l(&sYLE4)
+var mPBpc = l(&s4atd)
+var m6TJD = l(&sk64E)
+var mgUYQ = l(&sKnw7, &shcV7, &sK93G, &seYiD, &sQhMs, &sJaeQ)
+var mfSg6 = l(&sYxWM, &sWuzZ, &syTnJ, &sLxt6)
+var mYc4E = l(&sDleF)
+var mI9LJ = l(&sbefz, &soCTO)
+var m2xwE = l(&sZVLw)
+var mCRRY = l(&scXul, &sE0EN, &s1w9r)
+var mw1MU = l(&sdrvb, &sFXmQ)
+var mQ2tE = l(&sLbcJ, &sfoof)
+var mbKUb = l(&s0SZ1, &sgbod)
+var mDqpS = l(&sCJcx, &smV6C)
+var mF0vX = l(&shGwO, &sayL0, &s9PVe, &sZPMC, &sjKL1)
+var myBaK = l(&saO2Q)
+var m0rAA = l(&sxwNX, &scOx7, &sjmf8)
+var mNFyz = l(&sHdAh)
+var m2YuN = l(&szgrd, &sVExf, &s0q5M)
+var mXqdi = l(&sHM5N, &sS0fx)
+var mqAwd = l(&s0XWk, &s7zo7, &svWfV)
+var mcesp = l(&skPtz)
+var maHI2 = l(&sfC1m, &szGSm, &sRsTe, &s6HSi, &sm9Yl, &s1Eny)
+var mlZg0 = lh(&hlZg0, &sKMdP, &sduJS, &sSRj1, &sIKjj, &s2ZF4, &sA0G6, &ssG1q, &sotIk, &sBBFy, &sheZO)
+var mBcCh = l(&snXA5)
+var mzBB7 = l(&smwkv, &somNg, &sfbG0)
+var mAgre = l(&shgLD)
+var mD7QU = l(&s8ksv, &sq6Dw, &s5Nou, &sIOM9)
+var mRAPA = l(&sDfcr)
+var mmN9c = l(&sXWy2, &sjz0z, &sVdmD)
+var mt4bx = l(&sjb3B, &sIOqM)
+var mmce5 = l(&sVHdl, &sYxMz)
+var mJyVl = l(&so2vm, &spXQS, &sLcDu)
+var muFwq = l(&sjLVa)
+var mXkeT = l(&sRrAM, &sW5OX, &sUA00, &sAG6f, &sokmi, &s6GWB, &sSIN9)
+var mcbWB = l(&s4a36)
+var mhYRi = l(&saDAp, &stPOS, &sfwlP, &sLPfx)
+var mhz42 = l(&s6ItQ)
+var mlxFK = l(&ssLLW, &sySD0, &sJAeR, &sR4x8)
+var m2QlW = l(&svPtK)
+var mogEZ = l(&sRDDM, &sEUx8, &scYCQ)
+var mRIfS = l(&sDlS6)
+var mZDQk = l(&sLbQe, &sSsPY, &sHRum, &sIJDs, &se9EO)
+var mT5NI = l(&s89kz, &sTBlT)
+var mteEf = l(&sVpP0)
+var mcKY6 = l(&sn3zP)
+var m3vAQ = l(&sLSYk, &ssNAd, &suspJ, &sWH0P, &sSfVR, &sAKkE, &sKZ6v, &sw25P)
+var mO9PN = l(&sCUYz)
+var mr2Fz = l(&sjuMq, &s0cgg)
+var mdEm4 = l(&sSaBo, &st4JD, &sl8dC)
+var moT4k = l(&shv60)
+var mUqyo = l(&soPwQ, &s9uun)
+var mvunP = l(&sEfqX, &szfzD, &sZmpz, &sG52Y)
+var msDox = l(&snxlv)
+var m7i0o = lh(&h7i0o, &sRxnO, &s8pnv, &sJ10K, &s3yn5, &scPMF, &sSEUj, &sH5GQ, &spPnw, &seLHh, &swyMF)
+var mxVXL = l(&sO4or, &siUsD)
+var mcCbR = l(&sWfbd)
+var mpdmy = l(&sB5cT, &sK92r)
+var m0a0b = l(&sTN03, &sqpX5, &sIfFT, &scihz, &ss6ug, &se4zS)
+var mpXPs = l(&ss04c, &sPH8a)
+var mUAS0 = l(&s3j2g, &sDAXC)
+var mZMDs = l(&slGv6, &sVw3O, &ssNVy)
+var mQWOX = l(&s9nOT)
+var miVpw = l(&sdqap, &svdpm, &s8UT9)
+var mVyZO = l(&sJyEG)
+var m0j18 = l(&s5cV1, &sGJPo)
+var mdyLU = l(&s6fgv)
+var mTtEO = l(&swOhP)
+var mOkKV = l(&s6QvR, &sJb8b)
+var mC3WG = l(&sqTjx, &sFHON, &sOzm8, &slb4q)
+var mduX3 = l(&sppp3, &sLKvi, &sfhxM, &sfiXo)
+var mtVJG = l(&sJNT7)
+var mP5VO = l(&sT0xc)
+var mOfYK = l(&ssob6, &sCVAt, &spjkU, &sTDeQ)
+var maupK = l(&sAgyP, &sfV2R)
+var min10 = l(&sfRly)
+var mKUWJ = lh(&hKUWJ, &s9kth, &snEQk, &sCrd2, &st67T, &srdXa, &srZ7a, &sFElR, &sbnge, &saq0a, &sPzkW, &sCMQM, &sXK6Z, &swzH4, &sS9J0, &sFBsp, &sU5Nc, &s8O3O, &sr9Ws, &sr9mM, &s2H82, &sFq83, &s8wY9, &sWERk, &sBSrZ, &suIyi, &sATlw, &sEBZO, &soqub, &stCWA, &s83DQ, &s6uN0, &sDcS1, &sbAsb, &sILPM, &sWNkD, &saSr0, &scy06, &sMbgY, &sMXPN, &sN0qK, &sHKDr, &seJ2z, &s2NVQ, &sAO2O, &snIe8, &sQBpL, &sEI6z, &sCnKl, &siCUW, &s7cHx, &sl20A, &sqzKf, &sHaJt, &sqBWv, &sv3A5, &scdDV, &sOgqg, &slurS, &s7Qn3, &sJXNr, &sMqo5, &sIGhe, &scFXy, &sQfa0, &sBgmH, &sBNZt, &sIiPg, &ssmrv, &sptlf, &sF7fa, &sOAa1, &s3xEd, &sqRD0, &s13iH, &sC301, &sw9LP, &sARvK, &sQRpH, &sRGZz, &s2JLm, &s8NdU, &sB8ch, &sdaHP, &sCHpq, &sCWTr, &saUct, &sWbG8, &snvtH, &sbwbh, &sqiSU, &sF96M, &st3U1, &sYyaI, &sOyzB, &sKD9G, &sowIZ, &shPzF, &saSJG, &suA5l, &srH2E, &stcd7)
+var mVozv = l(&s75WM, &s4qMF, &s3LyW, &sdBVQ, &sGvDD)
+var mNRDV = l(&sEExC, &s5nO3, &sxq1t, &sOMud, &sdexZ, &sQGrS)
+var mGfk5 = l(&s6H7g, &sDKT2)
+var mlkkG = l(&s3Jt6)
+var mz0cA = l(&sNxkO, &shOfd)
+var mnu7X = l(&sN7R8, &seena, &s642t, &sa4Ki, &sHcDF, &sXd6b, &sG9bp)
+var m6xrx = l(&sQpGC, &sI07B, &sxQBL)
+var mqBl2 = lh(&hqBl2, &sXqis, &s2U2E, &sGhCk, &sbF5W, &s0zHH, &spjTH, &ssS8u, &sh71U, &sxK9I)
+var mHUnc = l(&sVjdP, &s9NUQ)
+var mu2tb = l(&sn390)
+var mKefS = l(&sPXcg)
+var mZmzW = l(&spOZb, &sCakd)
+var mwsIy = l(&s35pR, &sLFbs, &sx7nE)
+var mu87T = l(&s5V6f, &szjfN, &skChF, &sAQuZ, &soYKM, &sZybA, &s7z3Z, &sd6dW)
+var mIqSt = l(&sPjm7)
+var mqtGA = l(&s6vCj, &sQM4D)
+var mIOK1 = lh(&hIOK1, &sJJbK, &s5Mot, &sQlvj, &ss0PW, &slecM, &spzuj, &sfozv, &siLeq, &sxvVc)
+var mbnVl = l(&szkN7)
+var maTEB = l(&s1DZg, &sXpHz, &stIBf, &sID9u, &sSfeG, &sX65l, &smXpX)
+var mUe4E = l(&seEoa, &so4T2, &sLHeT, &sxJUd, &sqX9n, &s1xNT)
+var mObL9 = l(&sqXdB)
+var mPb2F = lh(&hPb2F, &swyy9, &saKRs, &s8u7D, &sRMxT, &stFmz, &sHLwp, &sHAwE, &sKxkN, &s3UU7, &sHUKS, &syLN9, &stVIW, &s2Qlw)
+var mC6mB = l(&sdZ6a)
+var mQ2o6 = l(&s0PPU)
+var mis9L = l(&smPR0, &szbyf)
+var m5Ojc = l(&s7F9C, &sixdX, &sd1bf, &sjdMW, &sfvUL, &spur3, &sPR27, &sak7V)
+var mVphR = l(&sNeWz)
+var m9ojA = l(&sF6u5)
+var mhmV2 = l(&szkKR, &sqiwc, &sFNMa)
+var mDgY7 = l(&sbvgt, &stLPx)
+var mUI4L = l(&sfY5x, &sii1f)
+var miJJM = lh(&hiJJM, &sFKgJ, &sMgJI, &sDXL6, &sc6cv, &s97Mc, &sKbDM, &sax4c, &s8ZQ3, &sz5b3, &sJzLJ, &s97YP, &sbiU7, &sTUG7)
+var mH2JZ = l(&sOKmG, &s7Gf3, &s2YOJ)
+var mWMBt = l(&s4jAw, &sXXsa)
+var mVSgk = l(&sFMz9)
+var malLi = lh(&halLi, &shvKa, &syKkJ, &sWwcr, &suZsL, &sGdzP, &ss8ea, &sXBuK, &sYoPP, &sdjYZ, &sGLYo)
+var mciZL = l(&sBa4h, &slXIY, &sCWgC)
+var mO27B = l(&snKi6, &s7AuF)
+var m88Z5 = l(&sMNc4, &sUvEc, &soXEJ)
+var m9ZaE = l(&sUrBv, &s6inw)
+var mTJ0a = l(&sexus, &sZSxe)
+var mjguq = lh(&hjguq, &sG30V, &sSRCv, &sNzd2, &sD4K3, &sLBWm, &sRHbk, &sXMrN, &shSW3, &sB1EM, &sJsX3, &sKQef)
+var mvdJV = l(&syVeC, &seKOg, &szbnj, &sUiw4, &svJvH, &sSHSL, &s4hfo)
+var muD69 = l(&suMML, &seppr)
+var myH6N = l(&sXkER, &sb9S3, &s2uwC, &sZYU1, &sUrKj, &sVsMZ, &sAEng)
+var mtcui = l(&seVyh, &s1yKX)
+var mreqp = l(&sIqUC, &s24zk, &sgKpE, &sZscp, &sCuhc)
+var mXpF0 = l(&sZ5Gc, &sASqw)
+var mmjEG = lh(&hmjEG, &sLye9, &sbx5a, &sGtY0, &ssta6, &smFLP, &stY8z, &sYMCR, &sYiB5, &s6OBd)
+var msiXO = l(&sKw4N, &sZwNG)
+var mcf92 = l(&sl6Oh, &srriQ, &sA55X, &sr9S4, &szlPR, &sxppC, &sDYkA)
+var ma2mb = l(&stAAG, &sQeBB)
+var mQwcX = l(&sh0gA, &sboCA, &sjcGh, &sSQYd, &scYGG)
+var mwNPz = l(&spV1u, &sXPj0)
+var mkZC1 = l(&stgaz, &sXGBE, &sRNqe, &sPnUb, &sRmJP, &shitt, &s0iT4, &szgMP)
+var mXMRt = l(&sm15r, &sxea1)
+var mVQlD = l(&sM56G)
+var mSkRl = l(&sKQ3U, &sSbVL, &sUhoJ)
+var mv5mi = l(&sapo8, &sAM7Q, &sD0Vk, &saKCm, &schcZ, &sO9Yy, &sqYar, &stsNE)
+var mc2cJ = l(&slr9Z, &sEwIk, &sDEE4)
+var mrSUI = lh(&hrSUI, &sn1Zi, &s2PyD, &sXYmL, &saXJA, &sAVcW, &sUU11, &sJuBy, &sQzNh, &si4iJ, &sLbql)
+var mDZGi = l(&sBB3Y, &sVvYP, &sjC0J, &s7VB5, &spVm8)
+var mvgda = l(&sP9n6, &s7ZP8)
+var mMhfx = l(&sIEoC, &sAEPp, &sJQAs, &skVmm)
+var mgcSw = l(&sXNoV, &svVkp, &s0MW9, &sjjKN, &sNF8k, &sqH80, &sv4rO)
+var mBgag = l(&saEne, &s7L31, &stIBh, &s83te, &s7Njs, &s9L0Z, &sZHrp)
+var mUH5M = lh(&hUH5M, &ssRxB, &se4Pw, &sburR, &sIDV7, &sDfoe, &sxko5, &sNCF5, &sdjOG, &ss1yT)
+var m1Des = l(&sXwHC, &sRjVh, &sTd8o)
+var mZJET = l(&shxG4)
+var ml3o6 = l(&sLVoS)
+
+var hIqV8 = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	13, 11, 7, 6, 0, 0, 15, 3, 0, 0, 14, 8, 0, 0, 0, 0, 12, 0, 0, 10, 2, 9, 0, 4,
+	0, 0, 0, 0, 1, 0, 0, 5,
+}}
+var hFjqx = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 0, 3, 4, 0, 0, 1, 0, 0, 0, 0, 5, 9, 0, 0, 0, 0, 0, 0, 0, 0, 2,
+	0, 0, 6, 0, 10, 8, 0, 7,
+}}
+var hggOY = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 6, 0, 0, 5, 0, 0, 0, 0, 0, 8, 0, 0, 0, 1, 9, 2, 0, 4, 0, 0, 0,
+	7, 3, 0, 0, 0, 0, 10, 0,
+}}
+var hxsxh = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	13, 11, 7, 6, 0, 0, 15, 3, 0, 0, 14, 8, 0, 0, 0, 0, 12, 0, 0, 10, 2, 9, 0, 4,
+	0, 0, 0, 0, 1, 0, 0, 5,
+}}
+var hnsSL = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 8, 0, 5, 2, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 7, 0, 0, 0, 1,
+	0, 0, 0, 0, 9, 0, 4, 0,
+}}
+var hn2yK = smithy.MemberHash{Seed: 60, Slots: []uint16{
+	0, 0, 6, 0, 16, 5, 0, 15, 3, 2, 0, 12, 14, 0, 0, 1, 0, 0, 0, 7, 4, 8, 10, 13,
+	0, 0, 0, 0, 11, 0, 9, 0,
+}}
+var hd4WQ = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	0, 10, 8, 0, 2, 0, 0, 0, 4, 0, 9, 0, 7, 0, 0, 0, 0, 5, 0, 0, 3, 0, 0, 0,
+	6, 0, 0, 0, 0, 0, 1, 0,
+}}
+var hsBgw = smithy.MemberHash{Seed: 10, Slots: []uint16{
+	6, 0, 0, 15, 0, 0, 3, 0, 0, 0, 0, 9, 10, 0, 13, 4, 0, 1, 0, 12, 14, 5, 0, 0,
+	0, 0, 11, 8, 2, 0, 0, 7,
+}}
+var hlZg0 = smithy.MemberHash{Seed: 21, Slots: []uint16{
+	0, 0, 5, 0, 0, 0, 0, 0, 8, 2, 3, 0, 10, 0, 9, 0, 0, 0, 0, 0, 0, 7, 0, 0,
+	6, 4, 0, 0, 0, 1, 0, 0,
+}}
+var h7i0o = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 5, 0, 7, 0, 10, 6, 9, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 1, 0, 4, 0,
+	0, 8, 2, 0, 0, 0, 0, 0,
+}}
+var hKUWJ = smithy.MemberHash{Seed: 23769, Slots: []uint16{
+	0, 0, 0, 0, 13, 67, 0, 0, 0, 0, 0, 0, 0, 57, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 60, 80, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	36, 0, 0, 0, 0, 0, 77, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 46, 0, 47, 16, 0, 5, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 26, 0, 0, 0, 39, 0, 0, 0,
+	100, 0, 0, 0, 10, 96, 0, 0, 0, 0, 0, 0, 68, 21, 0, 0, 0, 0, 56, 0, 0, 0, 0, 0,
+	53, 0, 34, 0, 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 38,
+	0, 76, 90, 0, 43, 0, 0, 42, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 79, 24, 0, 0, 63, 0,
+	0, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 20, 0, 0, 40, 0, 0, 52,
+	0, 29, 0, 0, 0, 0, 0, 0, 0, 35, 88, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 65, 0, 0, 0, 0, 78, 0, 0, 0, 0, 99, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 98, 0, 0, 14, 27, 0, 0, 0, 0, 0, 0, 48, 17, 0, 0, 51,
+	23, 0, 61, 0, 0, 0, 0, 54, 0, 0, 0, 0, 0, 0, 0, 66, 0, 89, 0, 18, 0, 86, 0, 0,
+	31, 0, 15, 0, 0, 0, 0, 82, 0, 0, 101, 0, 8, 0, 0, 75, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 58, 0, 55, 62, 0, 0, 0, 0, 0, 72, 2, 0, 74,
+	11, 0, 1, 0, 0, 0, 0, 87, 0, 0, 0, 0, 64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 45, 0, 0, 0, 0, 0, 0, 0, 4, 69, 0, 0, 41, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25,
+	70, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 83, 0, 0, 59, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 91, 0, 0, 0, 0, 95, 0, 0, 0, 44, 0, 0,
+	0, 0, 0, 85, 94, 0, 0, 73, 0, 0, 0, 0, 0, 0, 32, 0, 50, 0, 0, 0, 0, 0, 0, 49,
+	0, 0, 0, 0, 0, 0, 28, 0, 0, 0, 0, 0, 0, 0, 30, 81, 0, 92, 0, 0, 0, 71, 0, 0,
+	0, 93, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 37, 0, 0, 0, 0, 0, 0, 97, 33,
+	84, 0, 22, 0, 0, 0, 0, 0,
+}}
+var hqBl2 = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 6, 0, 8, 0, 0, 4, 0, 0, 9, 0, 0, 0, 0, 0, 7, 0, 2, 0, 0, 0, 0, 3, 0,
+	5, 0, 0, 0, 1, 0, 0, 0,
+}}
+var hIOK1 = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 6, 0, 8, 0, 0, 4, 0, 0, 9, 0, 0, 0, 0, 0, 7, 0, 2, 0, 0, 0, 0, 3, 0,
+	5, 0, 0, 0, 1, 0, 0, 0,
+}}
+var hPb2F = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	6, 0, 0, 0, 0, 0, 0, 7, 0, 12, 0, 0, 11, 4, 0, 10, 0, 13, 0, 0, 0, 2, 3, 1,
+	9, 0, 0, 0, 8, 0, 0, 5,
+}}
+var hiJJM = smithy.MemberHash{Seed: 24, Slots: []uint16{
+	0, 0, 2, 9, 0, 0, 8, 12, 0, 0, 0, 0, 5, 0, 0, 0, 10, 4, 11, 0, 3, 0, 6, 0,
+	7, 0, 1, 13, 0, 0, 0, 0,
+}}
+var halLi = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	0, 0, 4, 10, 0, 0, 0, 0, 0, 0, 2, 0, 7, 6, 0, 0, 0, 3, 0, 0, 0, 8, 9, 0,
+	5, 0, 0, 0, 0, 0, 0, 1,
+}}
+var hjguq = smithy.MemberHash{Seed: 20, Slots: []uint16{
+	6, 0, 0, 0, 0, 0, 0, 8, 4, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 10, 5, 1, 11, 0,
+	0, 0, 7, 0, 0, 0, 3, 2,
+}}
+var hmjEG = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	7, 0, 0, 4, 2, 0, 0, 0, 0, 0, 0, 5, 8, 0, 0, 0, 0, 0, 0, 0, 1, 3, 6, 0,
+	9, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hrSUI = smithy.MemberHash{Seed: 15, Slots: []uint16{
+	0, 0, 0, 0, 7, 0, 8, 0, 0, 0, 0, 0, 5, 6, 0, 0, 1, 0, 0, 4, 0, 2, 3, 0,
+	0, 0, 0, 0, 10, 0, 0, 9,
+}}
+var hUH5M = smithy.MemberHash{Seed: 15, Slots: []uint16{
+	0, 0, 0, 0, 7, 0, 8, 0, 0, 0, 0, 0, 4, 5, 0, 0, 1, 0, 0, 0, 0, 2, 3, 0,
+	0, 0, 6, 0, 0, 0, 0, 9,
+}}
+
+var sgLzC = s(&igLzC, nil, nil, kO, &egLzC)
+var sqB97 = s(&iqB97, nil, nil, kO, &eqB97)
+var sgtZS = s(&igtZS, nil, nil, kO, &egtZS)
+var sf12v = s(&if12v, nil, nil, kO, &ef12v)
+var sDWfy = s(&iDWfy, nil, nil, kO, &eDWfy)
+var stn0e = s(&itn0e, nil, nil, kO, &etn0e)
+var sBT38 = s(&iBT38, nil, nil, kO, &eBT38)
+var sZGOS = s(&iZGOS, nil, nil, kO, &eZGOS)
+var sKjFx = s(&iKjFx, nil, nil, kO, &eKjFx)
+var sItEH = s(&iItEH, nil, nil, kO, &eItEH)
+var sWfDf = s(&iWfDf, nil, nil, kO, &eWfDf)
+var sbQmh = s(&ibQmh, nil, nil, kO, &ebQmh)
+var sZBya = s(&iZBya, nil, nil, kO, &eZBya)
+var s70QP = s(&i70QP, nil, nil, kO, &e70QP)
+var scyta = s(&icyta, nil, nil, kO, &ecyta)
+var sEI6R = s(&iEI6R, nil, nil, kO, &eEI6R)
+var sdes5 = s(&ides5, nil, nil, kO, &edes5)
+var sPSh5 = s(&iPSh5, nil, nil, kO, &ePSh5)
+var syaWi = s(&iyaWi, nil, nil, kO, &eyaWi)
+var sgcNy = s(&igcNy, nil, nil, kO, &egcNy)
+var sE6HU = s(&iE6HU, nil, nil, kO, &eE6HU)
+var sBwLr = s(&iBwLr, nil, nil, kO, &eBwLr)
+var sQmgD = s(&iQmgD, nil, nil, kO, &eQmgD)
+var szOfF = s(&izOfF, nil, nil, kO, &ezOfF)
+var sgJhn = s(&igJhn, nil, nil, kO, &egJhn)
+var s943i = s(&i943i, nil, nil, kO, &e943i)
+var sM0AI = s(&iM0AI, nil, nil, kO, &eM0AI)
+var sTHAP = s(&iTHAP, nil, nil, kO, &eTHAP)
+var s1NLZ = s(&i1NLZ, nil, nil, kO, &e1NLZ)
+var srKQV = s(&irKQV, nil, nil, kO, &erKQV)
+var s5Sw3 = s(&i5Sw3, nil, nil, kO, &e5Sw3)
+var s3CBA = s(&i3CBA, nil, nil, kO, &e3CBA)
+var s8h5e = s(&i8h5e, nil, nil, kO, &e8h5e)
+var slIbW = s(&ilIbW, nil, nil, kO, &elIbW)
+var sgoZU = s(&igoZU, nil, nil, kO, &egoZU)
+var s9Zxj = s(&i9Zxj, nil, nil, kO, &e9Zxj)
+var site1 = s(&iite1, nil, nil, kV, &eite1)
+var sIqV8 = s(&iIqV8, &mIqV8, nil, kU, &eIqV8)
+var sBVYZ = f("legalTerm", &i0rAA, &m0rAA, nil, kT, &eBVYZ)
+var sCZue = f("supportTerm", &iZMDs, &mZMDs, nil, kT, &eCZue)
+var s53Ah = f("renewalTerm", &i3vAQ, &m3vAQ, nil, kT, &e53Ah)
+var s16gG = f("usageBasedPricingTerm", &iduX3, &mduX3, nil, kT, &e16gG)
+var svyYV = f("configurableUpfrontPricingTerm", &iOtwp, &mOtwp, nil, kT, &evyYV)
+var slXid = f("byolPricingTerm", &i4xbN, &m4xbN, nil, kT, &elXid)
+var sexTn = f("recurringPaymentTerm", &iZDQk, &mZDQk, nil, kT, &eexTn)
+var sipFV = f("validityTerm", &iVozv, &mVozv, nil, kT, &eipFV)
+var sPe0d = f("paymentScheduleTerm", &iD7QU, &mD7QU, nil, kT, &ePe0d)
+var snhd6 = f("freeTrialPricingTerm", &ifSg6, &mfSg6, nil, kT, &enhd6)
+var sKuC2 = f("fixedUpfrontPricingTerm", &igUYQ, &mgUYQ, nil, kT, &eKuC2)
+var ser5h = f("variablePaymentTerm", &iNRDV, &mNRDV, nil, kT, &eer5h)
+var syuBD = f("netPaymentTerm", &i2YuN, &m2YuN, nil, kT, &eyuBD)
+var sOi07 = f("discountPricingTerm", &iiQMC, &miQMC, nil, kT, &eOi07)
+var s0p0J = f("commitmentTerm", &i9x42, &m9x42, nil, kT, &e0p0J)
+var sU2nd = s(&iU2nd, &mU2nd, nil, kL, &eU2nd)
+var swBgn = f("member", &iIqV8, &mIqV8, nil, kU, &ewBgn)
+var sD2uo = s(&iD2uo, &mD2uo, nil, kT, &eD2uo)
+var svk4S = f("accountId", &iGvNC, nil, nil, ks, &evk4S)
+var sCaxq = s(&iCaxq, &mCaxq, &t1, kT, &eCaxq)
+var sVy83 = f("firstName", &ijDx1, nil, &t2, ks, &eVy83)
+var s5KVX = f("lastName", &ijDx1, nil, &t2, ks, &e5KVX)
+var s50HE = f("emailAddress", &ijfig, nil, &t2, ks, &e50HE)
+var sin7M = f("companyName", &ixuRi, nil, &t2, ks, &ein7M)
+var sZCLi = f("countryCode", &iMJqC, nil, nil, ks, &eZCLi)
+var srhKV = s(&irhKV, &mrhKV, &t3, kT, &erhKV)
+var sEXVl = f("requestId", &iq0Uy, nil, nil, ks, &eEXVl)
+var seVOu = f("message", &i9iqi, nil, nil, ks, &eeVOu)
+var sJlvb = f("reason", &iL5m1, &mL5m1, nil, ke, &eJlvb)
+var sL5m1 = s(&iL5m1, &mL5m1, nil, ke, &eL5m1)
+var se1y4 = f("INVALID_ACCOUNT_STATE", &pUnit, nil, nil, kT, &ee1y4)
+var sOdwj = f("DENIED_BY_PRIVATE_MARKETPLACE_POLICY", &pUnit, nil, nil, kT, &eOdwj)
+var ssVM1 = f("FAILED_KYC_COMPLIANCE", &pUnit, nil, nil, kT, &esVM1)
+var sTYqf = f("MISSING_MFA", &pUnit, nil, nil, kT, &eTYqf)
+var sFuM1 = f("INVALID_ACCESS", &pUnit, nil, nil, kT, &eFuM1)
+var sCXiE = s(&iCXiE, nil, nil, ks, &eCXiE)
+var sWpuL = s(&iWpuL, nil, nil, ks, &eWpuL)
+var so5p1 = s(&io5p1, nil, nil, ks, &eo5p1)
+var s5R3i = s(&i5R3i, nil, nil, ks, &e5R3i)
+var s0rjg = s(&i0rjg, nil, &t1, ks, &e0rjg)
+var sh3xq = s(&ih3xq, nil, nil, ks, &eh3xq)
+var sH8le = s(&iH8le, nil, nil, ks, &eH8le)
+var ssMRK = s(&isMRK, &msMRK, nil, ke, &esMRK)
+var sRRn8 = f("REQUESTER", &pUnit, nil, nil, kT, &eRRn8)
+var sFx3o = f("AWS_ORGANIZATION_ADMIN", &pUnit, nil, nil, kT, &eFx3o)
+var spA2e = s(&ipA2e, &mpA2e, nil, kU, &epA2e)
+var se4AM = f("buyerAgreementApprovalPlan", &iX0Kq, &mX0Kq, nil, kT, &ee4AM)
+var sBS2d = s(&iBS2d, &mBS2d, nil, kU, &eBS2d)
+var sa7Nz = f("buyerAgreementApprovalPlanInput", &i8zgv, &m8zgv, nil, kT, &ea7Nz)
+var sDx8j = s(&iDx8j, &mDx8j, nil, kL, &eDx8j)
+var snSrj = f("member", &iBS2d, &mBS2d, nil, kU, &enSrj)
+var s82sN = s(&i82sN, nil, nil, ks, &e82sN)
+var sE17X = s(&iE17X, nil, nil, ks, &eE17X)
+var s5Rsx = s(&i5Rsx, &m5Rsx, nil, kL, &e5Rsx)
+var sQows = f("member", &ipA2e, &mpA2e, nil, kU, &eQows)
+var srpfl = s(&irpfl, &mrpfl, nil, kT, &erpfl)
+var sESgj = f("offerId", &ih3xq, nil, nil, ks, &eESgj)
+var saWV5 = f("offerSetId", &iH8le, nil, nil, ks, &eaWV5)
+var s0GHS = f("resources", &idmQZ, &mdmQZ, nil, kL, &e0GHS)
+var sawik = f("visibilityScope", &iXqdi, &mXqdi, nil, ke, &eawik)
+var sLjiB = s(&iLjiB, &mLjiB, nil, kT, &eLjiB)
+var si0ha = f("accountId", &iGvNC, nil, nil, ks, &ei0ha)
+var snkHu = f("legalName", &i44JW, nil, nil, ks, &enkHu)
+var sSfOn = s(&iSfOn, &mSfOn, nil, kT, &eSfOn)
+var sXzB6 = f("chargeId", &iw5QF, nil, nil, ks, &eXzB6)
+var sCfBI = f("purchaseOrderReference", &i67Tw, nil, nil, ks, &eCfBI)
+var stmxe = s(&itmxe, &mtmxe, nil, kL, &etmxe)
+var sii0j = f("member", &iSfOn, &mSfOn, nil, kT, &eii0j)
+var sHaIT = s(&iHaIT, &mHaIT, nil, kT, &eHaIT)
+var sOBqk = f("accountId", &iGvNC, nil, nil, ks, &eOBqk)
+var sNyWV = s(&iNyWV, &mNyWV, nil, kT, &eNyWV)
+var sXVuM = f("id", &iialv, nil, nil, ks, &eXVuM)
+var sNWHt = f("type", &iIe1f, nil, nil, ks, &eNWHt)
+var sNLMV = f("name", &imxG6, nil, nil, ks, &eNLMV)
+var scNMl = f("deployedOnAws", &iCXiE, nil, nil, ks, &ecNMl)
+var sialv = s(&iialv, nil, nil, ks, &eialv)
+var smxG6 = s(&imxG6, nil, nil, ks, &emxG6)
+var sdmQZ = s(&idmQZ, &mdmQZ, nil, kL, &edmQZ)
+var scuFb = f("member", &iNyWV, &mNyWV, nil, kT, &ecuFb)
+var sIe1f = s(&iIe1f, nil, nil, ks, &eIe1f)
+var shI13 = s(&ihI13, &mhI13, nil, ke, &ehI13)
+var sOnNV = f("PENDING_APPROVAL", &pUnit, nil, nil, kT, &eOnNV)
+var sRRre = f("APPROVED", &pUnit, nil, nil, kT, &eRRre)
+var sLwsE = f("REJECTED", &pUnit, nil, nil, kT, &eLwsE)
+var sZR1s = f("EXPIRED", &pUnit, nil, nil, kT, &eZR1s)
+var sHCso = f("CANCELLED", &pUnit, nil, nil, kT, &eHCso)
+var sEQ3D = s(&iEQ3D, &mEQ3D, nil, kL, &eEQ3D)
+var sRowT = f("member", &iFjqx, &mFjqx, nil, kT, &eRowT)
+var sFjqx = s(&iFjqx, &mFjqx, nil, kT, &eFjqx)
+var s8qGW = f("approvalType", &iLGAz, &mLGAz, nil, ke, &e8qGW)
+var sGkCR = f("agreementRequestId", &iiq0Q, nil, nil, ks, &eGkCR)
+var sJrrM = f("agreementApprovalId", &iWpuL, nil, nil, ks, &eJrrM)
+var sfduG = f("name", &i5R3i, nil, nil, ks, &efduG)
+var sRvPl = f("status", &ihI13, &mhI13, nil, ke, &eRvPl)
+var sC0hc = f("createdAt", &inIVj, nil, nil, kt, &eC0hc)
+var snVFY = f("updatedAt", &inIVj, nil, nil, kt, &enVFY)
+var s361D = f("startedAt", &inIVj, nil, nil, kt, &e361D)
+var sA1Q3 = f("expiresAt", &inIVj, nil, nil, kt, &eA1Q3)
+var sxGms = f("approvalNeededBy", &inIVj, nil, nil, kt, &exGms)
+var sLGAz = s(&iLGAz, &mLGAz, nil, ke, &eLGAz)
+var srkiL = f("BUYER_AGREEMENT_APPROVAL", &pUnit, nil, nil, kT, &erkiL)
+var sKIyp = s(&iKIyp, nil, &t1, ks, &eKIyp)
+var sMHa0 = s(&iMHa0, nil, &t1, ks, &eMHa0)
+var sRQQW = s(&iRQQW, nil, nil, ks, &eRQQW)
+var sX3nT = s(&iX3nT, &mX3nT, nil, ke, &eX3nT)
+var sj8Yt = f("INCORRECT_TERMS_ACCEPTED", &pUnit, nil, nil, kT, &ej8Yt)
+var sD5pR = f("REPLACING_AGREEMENT", &pUnit, nil, nil, kT, &eD5pR)
+var sxNFY = f("TEST_AGREEMENT", &pUnit, nil, nil, kT, &exNFY)
+var sguR4 = f("ALTERNATIVE_PROCUREMENT_CHANNEL", &pUnit, nil, nil, kT, &eguR4)
+var sQtQZ = f("PRODUCT_DISCONTINUED", &pUnit, nil, nil, kT, &eQtQZ)
+var s7GNK = f("UNINTENDED_RENEWAL", &pUnit, nil, nil, kT, &e7GNK)
+var s29pU = f("BUYER_DISSATISFACTION", &pUnit, nil, nil, kT, &e29pU)
+var sd21V = f("OTHER", &pUnit, nil, nil, kT, &ed21V)
+var suf8O = s(&iuf8O, nil, &t1, ks, &euf8O)
+var sBdWc = s(&iBdWc, &mBdWc, nil, ke, &eBdWc)
+var sbpoK = f("PENDING_APPROVAL", &pUnit, nil, nil, kT, &ebpoK)
+var sa0va = f("APPROVED", &pUnit, nil, nil, kT, &ea0va)
+var smsxt = f("REJECTED", &pUnit, nil, nil, kT, &emsxt)
+var sQNAb = f("CANCELLED", &pUnit, nil, nil, kT, &eQNAb)
+var sVnOo = f("VALIDATION_FAILED", &pUnit, nil, nil, kT, &eVnOo)
+var s6Igj = s(&i6Igj, nil, nil, ks, &e6Igj)
+var sjJAA = s(&ijJAA, &mjJAA, nil, kT, &ejJAA)
+var sahez = f("agreementCancellationRequestId", &iRQQW, nil, nil, ks, &eahez)
+var sq29H = f("agreementId", &iVBGh, nil, nil, ks, &eq29H)
+var szoPX = f("status", &iBdWc, &mBdWc, nil, ke, &ezoPX)
+var siTNH = f("reasonCode", &iX3nT, &mX3nT, nil, ke, &eiTNH)
+var seWgo = f("agreementType", &ioHZJ, nil, nil, ks, &eeWgo)
+var sF5ar = f("catalog", &iefW5, nil, nil, ks, &eF5ar)
+var szj2y = f("createdAt", &inIVj, nil, nil, kt, &ezj2y)
+var sKYOW = f("updatedAt", &inIVj, nil, nil, kt, &eKYOW)
+var sxbAC = s(&ixbAC, &mxbAC, nil, kL, &exbAC)
+var sxMBE = f("member", &ijJAA, &mjJAA, nil, kT, &exMBE)
+var sk3vp = s(&ik3vp, &mk3vp, nil, kT, &ek3vp)
+var sKKL1 = f("resource", &iUqyo, &mUqyo, nil, kT, &eKKL1)
+var sW5r1 = f("type", &izE8b, nil, nil, ks, &eW5r1)
+var s43BO = f("registrationToken", &i8BQo, nil, &t2, ks, &e43BO)
+var sLRmT = f("status", &iUVT2, &mUVT2, nil, ke, &eLRmT)
+var sK1gj = f("statusReasonCode", &iggOY, &mggOY, nil, ke, &eK1gj)
+var sd3v0 = f("licenseArn", &iumvI, nil, nil, ks, &ed3v0)
+var s5NjC = s(&i5NjC, &m5NjC, nil, kL, &e5NjC)
+var sYBlj = f("member", &ik3vp, &mk3vp, nil, kT, &eYBlj)
+var sUVT2 = s(&iUVT2, &mUVT2, nil, ke, &eUVT2)
+var s3HtB = f("PROVISIONED", &pUnit, nil, nil, kT, &e3HtB)
+var sUFhL = f("SCHEDULED", &pUnit, nil, nil, kT, &eUFhL)
+var sOw2G = f("PENDING", &pUnit, nil, nil, kT, &eOw2G)
+var sAVHR = f("FAILED", &pUnit, nil, nil, kT, &eAVHR)
+var su6Oq = f("DEPROVISIONED", &pUnit, nil, nil, kT, &eu6Oq)
+var sggOY = s(&iggOY, &mggOY, nil, ke, &eggOY)
+var svsxq = f("PROVISIONING_IN_PROGRESS", &pUnit, nil, nil, kT, &evsxq)
+var sMGTs = f("FUTURE_START_DATE", &pUnit, nil, nil, kT, &eMGTs)
+var sTNcI = f("INVALID_PAYMENT_INSTRUMENT", &pUnit, nil, nil, kT, &eTNcI)
+var sywoo = f("INCOMPATIBLE_CURRENCY", &pUnit, nil, nil, kT, &eywoo)
+var szH2v = f("ACCOUNT_SUSPENDED", &pUnit, nil, nil, kT, &ezH2v)
+var sWIZK = f("UNSUPPORTED_OPERATION", &pUnit, nil, nil, kT, &eWIZK)
+var sTSfA = f("AGREEMENT_INACTIVE", &pUnit, nil, nil, kT, &eTSfA)
+var sgGFw = f("AGREEMENT_ACTIVE", &pUnit, nil, nil, kT, &egGFw)
+var s5tza = f("PRODUCT_RESTRICTED", &pUnit, nil, nil, kT, &e5tza)
+var suLXC = f("DEPROVISIONING_IN_PROGRESS", &pUnit, nil, nil, kT, &euLXC)
+var sVBGh = s(&iVBGh, nil, nil, ks, &eVBGh)
+var s8jJF = s(&i8jJF, &m8jJF, nil, kL, &e8jJF)
+var sisws = f("member", &i9YBO, &m9YBO, nil, kT, &eisws)
+var s9YBO = s(&i9YBO, &m9YBO, nil, kT, &e9YBO)
+var spU6D = f("agreementId", &ieUog, nil, nil, ks, &epU6D)
+var sPjcJ = f("invoiceId", &ieUog, nil, nil, ks, &ePjcJ)
+var sq0tE = f("pricingCurrencyAmount", &iJyVl, &mJyVl, nil, kT, &eq0tE)
+var snifc = f("invoiceBillingPeriod", &iQ2tE, &mQ2tE, nil, kT, &enifc)
+var s8qAs = f("issuedTime", &inIVj, nil, nil, kt, &e8qAs)
+var skPZ3 = f("invoiceType", &ibKUb, &mbKUb, nil, ke, &ekPZ3)
+var sBroP = f("invoicingEntity", &iDqpS, &mDqpS, nil, kT, &eBroP)
+var sNVLn = s(&iNVLn, nil, nil, ks, &eNVLn)
+var siq0Q = s(&iiq0Q, nil, nil, ks, &eiq0Q)
+var sur7H = s(&iur7H, &mur7H, nil, ke, &eur7H)
+var sMe9f = f("DRAFT", &pUnit, nil, nil, kT, &eMe9f)
+var s8f9C = f("PENDING_APPROVAL", &pUnit, nil, nil, kT, &e8f9C)
+var ssEgC = f("APPROVED", &pUnit, nil, nil, kT, &esEgC)
+var spgyj = f("ACCEPTED", &pUnit, nil, nil, kT, &epgyj)
+var sUuA6 = f("REJECTED", &pUnit, nil, nil, kT, &eUuA6)
+var s03Ba = f("CANCELLED", &pUnit, nil, nil, kT, &e03Ba)
+var saduZ = s(&iaduZ, &maduZ, nil, kT, &eaduZ)
+var sYdmX = f("agreementRequestId", &iiq0Q, nil, nil, ks, &eYdmX)
+var slOpI = f("agreementType", &ioHZJ, nil, nil, ks, &elOpI)
+var s1gKF = f("status", &iur7H, &mur7H, nil, ke, &e1gKF)
+var s4q1J = f("agreementId", &ieUog, nil, nil, ks, &e4q1J)
+var szOV4 = f("proposalSummary", &ihYRi, &mhYRi, nil, kT, &ezOV4)
+var sTgUG = s(&iTgUG, &mTgUG, nil, kL, &eTgUG)
+var spkfE = f("member", &iaduZ, &maduZ, nil, kT, &epkfE)
+var sxsxh = s(&ixsxh, &mxsxh, nil, kU, &exsxh)
+var s0TIh = f("legalTerm", &i0rAA, &m0rAA, nil, kT, &e0TIh)
+var slnQD = f("supportTerm", &iZMDs, &mZMDs, nil, kT, &elnQD)
+var ssnK3 = f("renewalTerm", &i3vAQ, &m3vAQ, nil, kT, &esnK3)
+var sojL6 = f("usageBasedPricingTerm", &iduX3, &mduX3, nil, kT, &eojL6)
+var sf8qq = f("configurableUpfrontPricingTerm", &iOtwp, &mOtwp, nil, kT, &ef8qq)
+var suNCd = f("byolPricingTerm", &i4xbN, &m4xbN, nil, kT, &euNCd)
+var s6W0L = f("recurringPaymentTerm", &iZDQk, &mZDQk, nil, kT, &e6W0L)
+var smMPv = f("validityTerm", &iVozv, &mVozv, nil, kT, &emMPv)
+var shhbo = f("paymentScheduleTerm", &iD7QU, &mD7QU, nil, kT, &ehhbo)
+var skjOr = f("freeTrialPricingTerm", &ifSg6, &mfSg6, nil, kT, &ekjOr)
+var sGIJQ = f("fixedUpfrontPricingTerm", &igUYQ, &mgUYQ, nil, kT, &eGIJQ)
+var sIC0f = f("variablePaymentTerm", &iNRDV, &mNRDV, nil, kT, &eIC0f)
+var smq3h = f("netPaymentTerm", &i2YuN, &m2YuN, nil, kT, &emq3h)
+var sbisr = f("discountPricingTerm", &iiQMC, &miQMC, nil, kT, &ebisr)
+var sLKaM = f("commitmentTerm", &i9x42, &m9x42, nil, kT, &eLKaM)
+var sEHtP = s(&iEHtP, &mEHtP, nil, kL, &eEHtP)
+var srKSy = f("member", &ixsxh, &mxsxh, nil, kU, &erKSy)
+var s2Wtg = s(&i2Wtg, nil, nil, ki, &e2Wtg)
+var sLswi = s(&iLswi, nil, nil, ks, &eLswi)
+var snsSL = s(&insSL, &mnsSL, nil, ke, &ensSL)
+var shseu = f("ACTIVE", &pUnit, nil, nil, kT, &ehseu)
+var sV6Sc = f("ARCHIVED", &pUnit, nil, nil, kT, &eV6Sc)
+var s6VwX = f("CANCELLED", &pUnit, nil, nil, kT, &e6VwX)
+var sbqRs = f("EXPIRED", &pUnit, nil, nil, kT, &ebqRs)
+var sGWXQ = f("RENEWED", &pUnit, nil, nil, kT, &eGWXQ)
+var smuRC = f("REPLACED", &pUnit, nil, nil, kT, &emuRC)
+var sdCk5 = f("ROLLED_BACK", &pUnit, nil, nil, kT, &edCk5)
+var sEow5 = f("SUPERSEDED", &pUnit, nil, nil, kT, &eEow5)
+var sUXmW = f("TERMINATED", &pUnit, nil, nil, kT, &eUXmW)
+var soHZJ = s(&ioHZJ, nil, nil, ks, &eoHZJ)
+var sn2yK = s(&in2yK, &mn2yK, nil, kT, &en2yK)
+var suzMn = f("agreementId", &ieUog, nil, nil, ks, &euzMn)
+var sB55Y = f("acceptanceTime", &inIVj, nil, nil, kt, &eB55Y)
+var sa9Eq = f("startTime", &inIVj, nil, nil, kt, &ea9Eq)
+var sqtig = f("endTime", &inIVj, nil, nil, kt, &eqtig)
+var sFnRC = f("lastUpdateTime", &inIVj, nil, nil, kt, &eFnRC)
+var sW8tE = f("agreementType", &ioHZJ, nil, nil, ks, &eW8tE)
+var sLRLz = f("acceptor", &iD2uo, &mD2uo, nil, kT, &eLRLz)
+var sPc0j = f("proposer", &ihz42, &mhz42, nil, kT, &ePc0j)
+var smXLr = f("proposalSummary", &ihYRi, &mhYRi, nil, kT, &emXLr)
+var soPgf = f("status", &insSL, &mnsSL, nil, ke, &eoPgf)
+var svdem = f("entitlements", &ipq7c, &mpq7c, nil, kL, &evdem)
+var sVMVi = f("initialAgreementId", &ieUog, nil, nil, ks, &eVMVi)
+var sxCct = f("endTimeBehaviorType", &ixXJZ, &mxXJZ, nil, ke, &exCct)
+var sjRUh = f("endTimeBehaviorReasonCode", &iZkAP, &mZkAP, nil, ke, &ejRUh)
+var sYBoG = f("freeTrialEndTime", &inIVj, nil, nil, kt, &eYBoG)
+var su0A7 = f("includesContactOfType", &iQAcS, &mQAcS, nil, kL, &eu0A7)
+var s2FFV = s(&i2FFV, &m2FFV, nil, kL, &e2FFV)
+var srVgM = f("member", &in2yK, &mn2yK, nil, kT, &erVgM)
+var sRfpC = s(&iRfpC, &mRfpC, nil, ke, &eRfpC)
+var sELia = f("REQUIRED", &pUnit, nil, nil, kT, &eELia)
+var spPqG = f("NOT_REQUIRED", &pUnit, nil, nil, kT, &epPqG)
+var soheb = s(&ioheb, &moheb, nil, kU, &eoheb)
+var sW0Dn = f("emailApprover", &iVIBJ, &mVIBJ, nil, kT, &eW0Dn)
+var s4C1Z = f("procurementToolApprover", &iuFwq, &muFwq, nil, kT, &e4C1Z)
+var sAD52 = f("awsOrganizationAdminApprover", &ipQpT, &mpQpT, nil, kT, &eAD52)
+var svr5S = s(&ivr5S, nil, &t1, ks, &evr5S)
+var sFeX6 = s(&iFeX6, &mFeX6, nil, kU, &eFeX6)
+var s5ceB = f("emailApproverOutcome", &i1jP6, &m1jP6, nil, kT, &e5ceB)
+var swu2t = f("procurementToolApproverOutcome", &iXkeT, &mXkeT, nil, kT, &ewu2t)
+var sNXfY = f("awsOrganizationApproverOutcome", &i204q, &m204q, nil, kT, &eNXfY)
+var sANL5 = s(&iANL5, nil, nil, ks, &eANL5)
+var sKsEj = s(&iKsEj, &mKsEj, nil, ke, &eKsEj)
+var sGk8b = f("QUEUED", &pUnit, nil, nil, kT, &eGk8b)
+var sKrH7 = f("PENDING_APPROVAL", &pUnit, nil, nil, kT, &eKrH7)
+var svI9T = f("APPROVED", &pUnit, nil, nil, kT, &evI9T)
+var sxkn5 = f("REJECTED", &pUnit, nil, nil, kT, &exkn5)
+var sUFwn = f("EXPIRED", &pUnit, nil, nil, kT, &eUFwn)
+var sSeuK = f("SKIPPED", &pUnit, nil, nil, kT, &eSeuK)
+var sGvNC = s(&iGvNC, nil, nil, ks, &eGvNC)
+var sumvI = s(&iumvI, nil, nil, ks, &eumvI)
+var spQpT = s(&ipQpT, &mpQpT, nil, kT, &epQpT)
+var sWDaw = f("organizationId", &iLsDb, nil, nil, ks, &eWDaw)
+var s204q = s(&i204q, &m204q, nil, kT, &e204q)
+var sqBj1 = f("note", &i0rjg, nil, &t2, ks, &eqBj1)
+var s0jCj = f("status", &iKsEj, &mKsEj, nil, ke, &e0jCj)
+var s2rKh = f("updatedAt", &inIVj, nil, nil, kt, &e2rKh)
+var sWcpx = f("approverOutcomeId", &iANL5, nil, nil, ks, &eWcpx)
+var sTpzi = f("purchaseOrders", &itmxe, &mtmxe, nil, kL, &eTpzi)
+var saCo3 = s(&iaCo3, nil, nil, ks, &eaCo3)
+var s6Ke9 = s(&i6Ke9, &m6Ke9, nil, kT, &e6Ke9)
+var sBZvn = f("code", &iandI, &mandI, nil, ke, &eBZvn)
+var sOdhR = f("message", &pString, nil, nil, ks, &eOdhR)
+var sQC82 = f("clientToken", &iMQq9, nil, nil, ks, &eQC82)
+var sqt2a = s(&iqt2a, &mqt2a, nil, kL, &eqt2a)
+var s6MQn = f("member", &i6Ke9, &m6Ke9, nil, kT, &e6MQn)
+var sDjPw = s(&iDjPw, &mDjPw, nil, kT, &eDjPw)
+var svFpz = f("billingAdjustmentRequestId", &inOqi, nil, nil, ks, &evFpz)
+var s3r3z = f("clientToken", &iMQq9, nil, nil, ks, &e3r3z)
+var sjkh0 = s(&ijkh0, &mjkh0, nil, kL, &ejkh0)
+var swAsW = f("member", &iDjPw, &mDjPw, nil, kT, &ewAsW)
+var susjp = s(&iusjp, &musjp, nil, kT, &eusjp)
+var spWyD = f("agreementId", &iVBGh, nil, nil, ks, &epWyD)
+var sv6zf = f("originalInvoiceId", &i7ggK, nil, nil, ks, &ev6zf)
+var sADZe = f("adjustmentAmount", &iOqrb, nil, nil, ks, &eADZe)
+var s09gB = f("currencyCode", &iqulV, nil, nil, ks, &e09gB)
+var sQKGz = f("adjustmentReasonCode", &ihpMY, &mhpMY, nil, ke, &eQKGz)
+var sgVDf = f("description", &inb6F, nil, &t2, ks, &egVDf)
+var sW5z3 = f("clientToken", &iMQq9, nil, nil, ks, &eW5z3)
+var s9Mfn = s(&i9Mfn, &m9Mfn, nil, kL, &e9Mfn)
+var sHmJA = f("member", &iusjp, &musjp, nil, kT, &eHmJA)
+var snb6F = s(&inb6F, nil, &t1, ks, &enb6F)
+var sandI = s(&iandI, &mandI, nil, ke, &eandI)
+var sMJoN = f("CONFLICT_EXCEPTION", &pUnit, nil, nil, kT, &eMJoN)
+var sH8Wr = f("VALIDATION_EXCEPTION", &pUnit, nil, nil, kT, &eH8Wr)
+var s45wj = f("RESOURCE_NOT_FOUND_EXCEPTION", &pUnit, nil, nil, kT, &e45wj)
+var sHMMm = f("INTERNAL_FAILURE", &pUnit, nil, nil, kT, &eHMMm)
+var shpMY = s(&ihpMY, &mhpMY, nil, ke, &ehpMY)
+var s6Jva = f("INCORRECT_TERMS_ACCEPTED", &pUnit, nil, nil, kT, &e6Jva)
+var sf0KR = f("INCORRECT_METERING", &pUnit, nil, nil, kT, &ef0KR)
+var sAxag = f("TEST_ENVIRONMENT_CHARGES", &pUnit, nil, nil, kT, &eAxag)
+var sNiQS = f("ALTERNATIVE_PROCUREMENT_CHANNEL", &pUnit, nil, nil, kT, &eNiQS)
+var sw3W4 = f("UNINTENDED_RENEWAL", &pUnit, nil, nil, kT, &ew3W4)
+var sXA0L = f("BUYER_DISSATISFACTION", &pUnit, nil, nil, kT, &eXA0L)
+var swPHa = f("OTHER", &pUnit, nil, nil, kT, &ewPHa)
+var snOqi = s(&inOqi, nil, nil, ks, &enOqi)
+var sCU8w = s(&iCU8w, &mCU8w, nil, ke, &eCU8w)
+var sn3M2 = f("PENDING", &pUnit, nil, nil, kT, &en3M2)
+var sMzYX = f("VALIDATION_FAILED", &pUnit, nil, nil, kT, &eMzYX)
+var svft8 = f("COMPLETED", &pUnit, nil, nil, kT, &evft8)
+var sNcLB = s(&iNcLB, nil, nil, ks, &eNcLB)
+var sd4WQ = s(&id4WQ, &md4WQ, nil, kT, &ed4WQ)
+var smBrr = f("billingAdjustmentRequestId", &inOqi, nil, nil, ks, &emBrr)
+var s73iU = f("originalInvoiceId", &i7ggK, nil, nil, ks, &e73iU)
+var sVcbv = f("adjustmentAmount", &iOqrb, nil, nil, ks, &eVcbv)
+var s7JZG = f("currencyCode", &iqulV, nil, nil, ks, &e7JZG)
+var sqIWj = f("status", &iCU8w, &mCU8w, nil, ke, &eqIWj)
+var sq9P1 = f("agreementId", &iVBGh, nil, nil, ks, &eq9P1)
+var sxZWw = f("createdAt", &inIVj, nil, nil, kt, &exZWw)
+var sPncJ = f("updatedAt", &inIVj, nil, nil, kt, &ePncJ)
+var sBnsF = f("agreementType", &ioHZJ, nil, nil, ks, &eBnsF)
+var sdroF = f("catalog", &iefW5, nil, nil, ks, &edroF)
+var shtRg = s(&ihtRg, &mhtRg, nil, kL, &ehtRg)
+var spcGe = f("member", &id4WQ, &md4WQ, nil, kT, &epcGe)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sFXf9 = s(&iFXf9, nil, nil, ks, &eFXf9)
+var ssBgw = s(&isBgw, &msBgw, nil, kT, &esBgw)
+var s90F7 = f("approvalType", &iLGAz, &mLGAz, nil, ke, &e90F7)
+var spOKg = f("agreementApprovalId", &iWpuL, nil, nil, ks, &epOKg)
+var sHQfx = f("name", &i5R3i, nil, nil, ks, &eHQfx)
+var suDVM = f("agreementRequestId", &iiq0Q, nil, nil, ks, &euDVM)
+var s2cc9 = f("status", &ihI13, &mhI13, nil, ke, &e2cc9)
+var sQXxI = f("requester", &iHaIT, &mHaIT, nil, kT, &eQXxI)
+var sjEzF = f("createdAt", &inIVj, nil, nil, kt, &ejEzF)
+var sZ8rB = f("updatedAt", &inIVj, nil, nil, kt, &eZ8rB)
+var s7RQ7 = f("startedAt", &inIVj, nil, nil, kt, &e7RQ7)
+var sxRf1 = f("expiresAt", &inIVj, nil, nil, kt, &exRf1)
+var sxvsT = f("approvalNeededBy", &inIVj, nil, nil, kt, &exvsT)
+var sHNG4 = f("levels", &ikuVA, &mkuVA, nil, kL, &eHNG4)
+var sgzL4 = f("planInput", &i8zgv, &m8zgv, nil, kT, &egzL4)
+var slT3T = f("proposer", &iLjiB, &mLjiB, nil, kT, &elT3T)
+var sEoUq = f("proposalSummary", &irpfl, &mrpfl, nil, kT, &eEoUq)
+var sfcEK = s(&ifcEK, &mfcEK, nil, kT, &efcEK)
+var sdVlz = f("agreementApprovalId", &iWpuL, nil, nil, ks, &edVlz)
+var sBM5l = f("purchaseOrders", &itmxe, &mtmxe, nil, kL, &eBM5l)
+var snrpn = f("note", &i0rjg, nil, &t2, ks, &enrpn)
+var sPvim = f("approverOutcomeIdToOverride", &iANL5, nil, nil, ks, &ePvim)
+var sNTFr = s(&iNTFr, &mNTFr, nil, kT, &eNTFr)
+var sfxGr = f("requiredApprovalCount", &pInteger, nil, nil, ki, &efxGr)
+var sH1Hd = s(&iH1Hd, &mH1Hd, nil, kT, &eH1Hd)
+var sfTIS = f("approvalCriteria", &iNTFr, &mNTFr, nil, kT, &efTIS)
+var sgKbJ = f("approvers", &iX6EL, &mX6EL, nil, kL, &egKbJ)
+var stI9i = s(&itI9i, &mtI9i, nil, kL, &etI9i)
+var szNHr = f("member", &iH1Hd, &mH1Hd, nil, kT, &ezNHr)
+var sVbV4 = s(&iVbV4, &mVbV4, nil, kT, &eVbV4)
+var sStjD = f("name", &io5p1, nil, nil, ks, &eStjD)
+var skkDb = f("groups", &itI9i, &mtI9i, nil, kL, &ekkDb)
+var skuVA = s(&ikuVA, &mkuVA, nil, kL, &ekuVA)
+var suwes = f("member", &iVbV4, &mVbV4, nil, kT, &euwes)
+var sX0Kq = s(&iX0Kq, &mX0Kq, nil, kT, &eX0Kq)
+var sXGPa = f("planReference", &iE17X, nil, nil, ks, &eXGPa)
+var sUoSH = f("name", &i82sN, nil, nil, ks, &eUoSH)
+var sFawy = f("levels", &iZ3kN, &mZ3kN, nil, kL, &eFawy)
+var suOLV = f("policySource", &i1CW2, &m1CW2, nil, kT, &euOLV)
+var sCuzC = s(&iCuzC, &mCuzC, nil, kT, &eCuzC)
+var spqjA = f("approvalCriteria", &iNTFr, &mNTFr, nil, kT, &epqjA)
+var sZylM = f("approvers", &iNWAS, &mNWAS, nil, kL, &eZylM)
+var sO2UK = s(&iO2UK, &mO2UK, nil, kL, &eO2UK)
+var sjpvB = f("member", &iCuzC, &mCuzC, nil, kT, &ejpvB)
+var s8zgv = s(&i8zgv, &m8zgv, nil, kT, &e8zgv)
+var soscj = f("planReference", &iE17X, nil, nil, ks, &eoscj)
+var sWgwN = f("requesterNote", &i0rjg, nil, &t2, ks, &eWgwN)
+var snRsD = s(&inRsD, &mnRsD, nil, kT, &enRsD)
+var sxlIY = f("name", &io5p1, nil, nil, ks, &exlIY)
+var sJnoG = f("groups", &iO2UK, &mO2UK, nil, kL, &eJnoG)
+var sZ3kN = s(&iZ3kN, &mZ3kN, nil, kL, &eZ3kN)
+var sPSMC = f("member", &inRsD, &mnRsD, nil, kT, &ePSMC)
+var sI5qB = s(&iI5qB, nil, nil, ks, &eI5qB)
+var sDLok = s(&iDLok, nil, nil, kl, &eDLok)
+var sBpGB = s(&iBpGB, &mBpGB, nil, kT, &eBpGB)
+var sW4gE = f("name", &iaoUD, nil, nil, ks, &eW4gE)
+var saoUD = s(&iaoUD, nil, nil, ks, &eaoUD)
+var s8Q5S = s(&i8Q5S, &m8Q5S, nil, kL, &e8Q5S)
+var sa3gA = f("member", &iBpGB, &mBpGB, nil, kT, &ea3gA)
+var s1CW2 = s(&i1CW2, &m1CW2, nil, kT, &e1CW2)
+var sGZUT = f("approvalPolicyId", &iI5qB, nil, nil, ks, &eGZUT)
+var spEuY = f("approvalPolicyRevision", &iDLok, nil, nil, kl, &epEuY)
+var sCZj2 = f("matchedRules", &i8Q5S, &m8Q5S, nil, kL, &eCZj2)
+var sQCnf = s(&iQCnf, &mQCnf, nil, kT, &eQCnf)
+var sv6dX = f("agreementApprovalId", &iWpuL, nil, nil, ks, &ev6dX)
+var sxmKA = f("note", &i0rjg, nil, &t2, ks, &exmKA)
+var sPpgc = f("approverOutcomeIdToOverride", &iANL5, nil, nil, ks, &ePpgc)
+var sX6EL = s(&iX6EL, &mX6EL, nil, kL, &eX6EL)
+var siaOA = f("member", &iFeX6, &mFeX6, nil, kU, &eiaOA)
+var sNWAS = s(&iNWAS, &mNWAS, nil, kL, &eNWAS)
+var shFod = f("member", &ioheb, &moheb, nil, kU, &ehFod)
+var s4xbN = s(&i4xbN, &m4xbN, nil, kT, &e4xbN)
+var s7MEK = f("type", &icc4b, nil, nil, ks, &e7MEK)
+var s9ohi = f("id", &ivKub, nil, nil, ks, &e9ohi)
+var snDRh = s(&inDRh, &mnDRh, nil, kT, &enDRh)
+var sjjX6 = f("principalArn", &iZeYj, nil, nil, ks, &ejjX6)
+var sefW5 = s(&iefW5, nil, nil, ks, &eefW5)
+var suEBO = s(&iuEBO, &muEBO, nil, kT, &euEBO)
+var sBcaB = f("id", &ieUog, nil, nil, ks, &eBcaB)
+var sMYnN = f("revision", &itfb6, nil, nil, kl, &eMYnN)
+var sG5VL = f("agreementId", &ieUog, nil, nil, ks, &eG5VL)
+var srYNZ = f("agreementType", &ioHZJ, nil, nil, ks, &erYNZ)
+var sKVAE = f("purchaseOrderReference", &i67Tw, nil, nil, ks, &eKVAE)
+var svp7E = f("currencyCode", &iqulV, nil, nil, ks, &evp7E)
+var s3lvf = f("amount", &iFXf9, nil, nil, ks, &e3lvf)
+var sivtg = f("time", &inIVj, nil, nil, kt, &eivtg)
+var sw5QF = s(&iw5QF, nil, nil, ks, &ew5QF)
+var sq37d = s(&iq37d, nil, nil, ks, &eq37d)
+var stfb6 = s(&itfb6, nil, nil, kl, &etfb6)
+var saYUV = s(&iaYUV, &maYUV, nil, kL, &eaYUV)
+var siF2A = f("member", &iuEBO, &muEBO, nil, kT, &eiF2A)
+var sBZJI = s(&iBZJI, &mBZJI, nil, kT, &eBZJI)
+var sk7Tp = f("currencyCode", &iqulV, nil, nil, ks, &ek7Tp)
+var stDBO = f("newAgreementValue", &iFXf9, nil, nil, ks, &etDBO)
+var s0hD1 = f("newAgreementValueAfterTax", &iFXf9, nil, nil, ks, &e0hD1)
+var soMjQ = f("expectedCharges", &ilKkU, &mlKkU, nil, kL, &eoMjQ)
+var sxH8n = f("estimatedTaxes", &iBtM1, &mBtM1, nil, kT, &exH8n)
+var sgefc = f("itemizedCharges", &iyBaK, &myBaK, nil, kL, &egefc)
+var s8kTm = f("invoicingEntity", &iDqpS, &mDqpS, nil, kT, &e8kTm)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var sYUxh = s(&iYUxh, nil, nil, ks, &eYUxh)
+var s9x42 = s(&i9x42, &m9x42, nil, kT, &e9x42)
+var s6CFg = f("type", &icc4b, nil, nil, ks, &e6CFg)
+var s8qRJ = f("id", &ivKub, nil, nil, ks, &e8qRJ)
+var sR5Ie = f("totalAmount", &iYUxh, nil, nil, ks, &eR5Ie)
+var smWrH = f("currencyCode", &iqulV, nil, nil, ks, &emWrH)
+var sOtwp = s(&iOtwp, &mOtwp, nil, kT, &eOtwp)
+var scyXx = f("type", &icc4b, nil, nil, ks, &ecyXx)
+var sbnMb = f("id", &ivKub, nil, nil, ks, &ebnMb)
+var sUbkl = f("currencyCode", &iqulV, nil, nil, ks, &eUbkl)
+var sU0rh = f("rateCards", &imuNN, &mmuNN, nil, kL, &eU0rh)
+var slty4 = f("configuration", &i4Afe, &m4Afe, nil, kT, &elty4)
+var s4Afe = s(&i4Afe, &m4Afe, nil, kT, &e4Afe)
+var sMjdy = f("selectorValue", &iFXf9, nil, nil, ks, &eMjdy)
+var sKSt3 = f("dimensions", &ibW6L, &mbW6L, nil, kL, &eKSt3)
+var sMtHM = s(&iMtHM, &mMtHM, nil, kT, &eMtHM)
+var sYUKa = f("selector", &ipdmy, &mpdmy, nil, kT, &eYUKa)
+var snDlO = f("constraints", &ievUt, &mevUt, nil, kT, &enDlO)
+var sNBTo = f("rateCard", &iRIfS, &mRIfS, nil, kL, &eNBTo)
+var smuNN = s(&imuNN, &mmuNN, nil, kL, &emuNN)
+var sxzYE = f("member", &iMtHM, &mMtHM, nil, kT, &exzYE)
+var srXRE = s(&irXRE, &mrXRE, &t4, kT, &erXRE)
+var stzep = f("requestId", &iq0Uy, nil, nil, ks, &etzep)
+var sXdI4 = f("message", &i9iqi, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &ieUog, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &i7i0o, &m7i0o, nil, ke, &erLQn)
+var sevUt = s(&ievUt, &mevUt, nil, kT, &eevUt)
+var ss0a0 = f("multipleDimensionSelection", &iFXf9, nil, nil, ks, &es0a0)
+var sUOG4 = f("quantityConfiguration", &iFXf9, nil, nil, ks, &eUOG4)
+var sxuRi = s(&ixuRi, nil, &t1, ks, &exuRi)
+var sUnLO = s(&iUnLO, &mUnLO, nil, ke, &eUnLO)
+var sO00h = f("ACCEPTOR", &pUnit, nil, nil, kT, &eO00h)
+var sQAcS = s(&iQAcS, &mQAcS, nil, kL, &eQAcS)
+var spbfH = f("member", &iUnLO, &mUnLO, nil, ke, &epbfH)
+var sMJqC = s(&iMJqC, nil, nil, ks, &eMJqC)
+var squlV = s(&iqulV, nil, nil, ks, &equlV)
+var sAP8O = s(&iAP8O, nil, nil, ks, &eAP8O)
+var sDAGq = s(&iDAGq, &mDAGq, nil, kT, &eDAGq)
+var sh4Ys = f("dimensionKey", &iFXf9, nil, nil, ks, &eh4Ys)
+var sxktr = f("dimensionValue", &iZQ79, nil, nil, ki, &exktr)
+var s1T4z = s(&i1T4z, &m1T4z, nil, kT, &e1T4z)
+var sjBff = f("dimensionKey", &iFXf9, nil, nil, ks, &ejBff)
+var sRAL3 = f("discountPercentage", &im3uk, nil, nil, ks, &eRAL3)
+var stJEs = s(&itJEs, &mtJEs, nil, kL, &etJEs)
+var sA8ma = f("member", &i1T4z, &m1T4z, nil, kT, &eA8ma)
+var sbW6L = s(&ibW6L, &mbW6L, nil, kL, &ebW6L)
+var szDLs = f("member", &iDAGq, &mDAGq, nil, kT, &ezDLs)
+var s9Vsn = s(&i9Vsn, &m9Vsn, nil, kT, &e9Vsn)
+var saAMV = f("products", &icbWB, &mcbWB, nil, kL, &eaAMV)
+var sm3uk = s(&im3uk, nil, nil, ks, &em3uk)
+var siQMC = s(&iiQMC, &miQMC, nil, kT, &eiQMC)
+var sBBJ4 = f("type", &icc4b, nil, nil, ks, &eBBJ4)
+var sevhs = f("id", &ivKub, nil, nil, ks, &eevhs)
+var sQlOf = f("discounts", &imDZU, &mmDZU, nil, kL, &eQlOf)
+var s2NxW = s(&i2NxW, &m2NxW, nil, kT, &e2NxW)
+var s49TN = f("id", &i89BM, nil, nil, ks, &e49TN)
+var s89BM = s(&i89BM, nil, nil, ks, &e89BM)
+var s0vqy = s(&i0vqy, &m0vqy, nil, kT, &e0vqy)
+var s09jX = f("appliesTo", &i9Vsn, &m9Vsn, nil, kT, &e09jX)
+var sl4Gq = f("dimensionDiscounts", &itJEs, &mtJEs, nil, kL, &el4Gq)
+var suEmb = f("priceProtection", &imce5, &mmce5, nil, ke, &euEmb)
+var smDZU = s(&imDZU, &mmDZU, nil, kL, &emDZU)
+var sjTbm = f("member", &i0vqy, &m0vqy, nil, kT, &ejTbm)
+var sJVeb = s(&iJVeb, &mJVeb, nil, kT, &eJVeb)
+var s6RWA = f("type", &iFXf9, nil, nil, ks, &e6RWA)
+var sii95 = f("url", &iFXf9, nil, nil, ks, &eii95)
+var s83ns = f("version", &iFXf9, nil, nil, ks, &e83ns)
+var sWrvw = s(&iWrvw, &mWrvw, nil, kL, &eWrvw)
+var s2gfn = f("member", &iJVeb, &mJVeb, nil, kT, &e2gfn)
+var sjfig = s(&ijfig, nil, &t1, ks, &ejfig)
+var sVIBJ = s(&iVIBJ, &mVIBJ, nil, kT, &eVIBJ)
+var sBrFL = f("emailAddress", &ijfig, nil, &t2, ks, &eBrFL)
+var s5FHs = f("name", &ivr5S, nil, &t2, ks, &e5FHs)
+var s1jP6 = s(&i1jP6, &m1jP6, nil, kT, &e1jP6)
+var sHpOK = f("note", &i0rjg, nil, &t2, ks, &eHpOK)
+var sQeKk = f("status", &iKsEj, &mKsEj, nil, ke, &eQeKk)
+var sv1P6 = f("updatedAt", &inIVj, nil, nil, kt, &ev1P6)
+var sijiD = f("approverOutcomeId", &iANL5, nil, nil, ks, &eijiD)
+var shZhz = f("emailAddress", &ijfig, nil, &t2, ks, &ehZhz)
+var sOFNW = f("name", &ivr5S, nil, &t2, ks, &eOFNW)
+var sQIAd = f("purchaseOrders", &itmxe, &mtmxe, nil, kL, &eQIAd)
+var sQpUp = f("overriddenBy", &inDRh, &mnDRh, nil, kT, &eQpUp)
+var snklD = s(&inklD, &mnklD, nil, kT, &enklD)
+var spSfm = f("type", &ixXJZ, &mxXJZ, nil, ke, &epSfm)
+var saCnf = f("reasonCode", &iZkAP, &mZkAP, nil, ke, &eaCnf)
+var saCzm = f("renewalSummary", &icKY6, &mcKY6, nil, kT, &eaCzm)
+var sZkAP = s(&iZkAP, &mZkAP, nil, ke, &eZkAP)
+var sMhuW = f("PROPOSER_RENEW_OPTED_OUT", &pUnit, nil, nil, kT, &eMhuW)
+var sTMcu = f("ACCEPTOR_RENEW_OPTED_OUT", &pUnit, nil, nil, kT, &eTMcu)
+var s50vJ = f("NO_RENEWAL_TERM", &pUnit, nil, nil, kT, &e50vJ)
+var sV5AS = f("RENEWAL_LIMIT_EXHAUSTED", &pUnit, nil, nil, kT, &eV5AS)
+var sxXJZ = s(&ixXJZ, &mxXJZ, nil, ke, &exXJZ)
+var sJCsE = f("RENEW", &pUnit, nil, nil, kT, &eJCsE)
+var sOIcy = f("REPLACE", &pUnit, nil, nil, kT, &eOIcy)
+var sgWYe = f("EXPIRE", &pUnit, nil, nil, kT, &egWYe)
+var s1h5i = s(&i1h5i, &m1h5i, nil, kT, &e1h5i)
+var szQR1 = f("licenseArn", &pString, nil, nil, ks, &ezQR1)
+var spq7c = s(&ipq7c, &mpq7c, nil, kL, &epq7c)
+var sQZlG = f("member", &i1h5i, &m1h5i, nil, kT, &eQZlG)
+var szE8b = s(&izE8b, nil, nil, ks, &ezE8b)
+var sCfS2 = s(&iCfS2, &mCfS2, nil, kT, &eCfS2)
+var sHiLX = f("currencyCode", &iqulV, nil, nil, ks, &eHiLX)
+var sJX5C = f("agreementValue", &iFXf9, nil, nil, ks, &eJX5C)
+var sBtM1 = s(&iBtM1, &mBtM1, nil, kT, &eBtM1)
+var sl61o = f("breakdown", &iQWOX, &mQWOX, nil, kL, &el61o)
+var s5XjR = f("totalAmount", &iFXf9, nil, nil, ks, &e5XjR)
+var s9iqi = s(&i9iqi, nil, nil, ks, &e9iqi)
+var s3yBp = s(&i3yBp, &m3yBp, nil, kT, &e3yBp)
+var sG8S9 = f("id", &ieUog, nil, nil, ks, &eG8S9)
+var swrIj = f("time", &inIVj, nil, nil, kt, &ewrIj)
+var sI6hA = f("amount", &iFXf9, nil, nil, ks, &eI6hA)
+var sAtNL = f("amountAfterTax", &iFXf9, nil, nil, ks, &eAtNL)
+var smMkt = f("timing", &iC3WG, &mC3WG, nil, ke, &emMkt)
+var spgbO = f("estimatedTaxes", &iBtM1, &mBtM1, nil, kT, &epgbO)
+var sxLTp = f("purchaseOrderReference", &i67Tw, nil, nil, ks, &exLTp)
+var slKkU = s(&ilKkU, &mlKkU, nil, kL, &elKkU)
+var sk7E4 = f("member", &i3yBp, &m3yBp, nil, kT, &ek7E4)
+var sq2Rq = s(&iq2Rq, &mq2Rq, nil, kT, &eq2Rq)
+var s8uYa = f("name", &iaAOg, nil, nil, ks, &e8uYa)
+var sZYjm = f("values", &iPBpc, &mPBpc, nil, kL, &eZYjm)
+var sWXeG = s(&iWXeG, &mWXeG, nil, kL, &eWXeG)
+var sYLE4 = f("member", &iq2Rq, &mq2Rq, nil, kT, &eYLE4)
+var saAOg = s(&iaAOg, nil, nil, ks, &eaAOg)
+var sRotc = s(&iRotc, nil, nil, ks, &eRotc)
+var sPBpc = s(&iPBpc, &mPBpc, nil, kL, &ePBpc)
+var s4atd = f("member", &iRotc, nil, nil, ks, &e4atd)
+var s6TJD = s(&i6TJD, &m6TJD, nil, kT, &e6TJD)
+var sk64E = f("value", &iV3G7, nil, nil, ks, &ek64E)
+var sgUYQ = s(&igUYQ, &mgUYQ, nil, kT, &egUYQ)
+var sKnw7 = f("type", &icc4b, nil, nil, ks, &eKnw7)
+var shcV7 = f("id", &ivKub, nil, nil, ks, &ehcV7)
+var sK93G = f("currencyCode", &iqulV, nil, nil, ks, &eK93G)
+var seYiD = f("duration", &iFXf9, nil, nil, ks, &eeYiD)
+var sQhMs = f("price", &iFXf9, nil, nil, ks, &eQhMs)
+var sJaeQ = f("grants", &i2xwE, &m2xwE, nil, kL, &eJaeQ)
+var sfSg6 = s(&ifSg6, &mfSg6, nil, kT, &efSg6)
+var sYxWM = f("type", &icc4b, nil, nil, ks, &eYxWM)
+var sWuzZ = f("id", &ivKub, nil, nil, ks, &eWuzZ)
+var syTnJ = f("duration", &iFXf9, nil, nil, ks, &eyTnJ)
+var sLxt6 = f("grants", &i2xwE, &m2xwE, nil, kL, &eLxt6)
+var sYc4E = s(&iYc4E, &mYc4E, nil, kT, &eYc4E)
+var sDleF = f("trialEndTime", &inIVj, nil, nil, kt, &eDleF)
+var sI9LJ = s(&iI9LJ, &mI9LJ, nil, kT, &eI9LJ)
+var sbefz = f("dimensionKey", &iFXf9, nil, nil, ks, &ebefz)
+var soCTO = f("maxQuantity", &itaQF, nil, nil, ki, &eoCTO)
+var s2xwE = s(&i2xwE, &m2xwE, nil, kL, &e2xwE)
+var sZVLw = f("member", &iI9LJ, &mI9LJ, nil, kT, &eZVLw)
+var sCRRY = s(&iCRRY, &mCRRY, nil, ke, &eCRRY)
+var scXul = f("NEW", &pUnit, nil, nil, kT, &ecXul)
+var sE0EN = f("AMEND", &pUnit, nil, nil, kT, &eE0EN)
+var s1w9r = f("REPLACE", &pUnit, nil, nil, kT, &e1w9r)
+var sw1MU = s(&iw1MU, &mw1MU, &t5, kT, &ew1MU)
+var sdrvb = f("requestId", &iq0Uy, nil, nil, ks, &edrvb)
+var sFXmQ = f("message", &i9iqi, nil, nil, ks, &eFXmQ)
+var sQ2tE = s(&iQ2tE, &mQ2tE, nil, kT, &eQ2tE)
+var sLbcJ = f("month", &pInteger, nil, nil, ki, &eLbcJ)
+var sfoof = f("year", &pInteger, nil, nil, ki, &efoof)
+var sXlyB = s(&iXlyB, nil, &t1, ks, &eXlyB)
+var s7ggK = s(&i7ggK, nil, nil, ks, &e7ggK)
+var sbKUb = s(&ibKUb, &mbKUb, nil, ke, &ebKUb)
+var s0SZ1 = f("INVOICE", &pUnit, nil, nil, kT, &e0SZ1)
+var sgbod = f("CREDIT_MEMO", &pUnit, nil, nil, kT, &egbod)
+var sDqpS = s(&iDqpS, &mDqpS, nil, kT, &eDqpS)
+var sCJcx = f("legalName", &iFXf9, nil, nil, ks, &eCJcx)
+var smV6C = f("branchName", &iFXf9, nil, nil, ks, &emV6C)
+var sZdeC = s(&iZdeC, nil, nil, ks, &eZdeC)
+var sF0vX = s(&iF0vX, &mF0vX, nil, kT, &eF0vX)
+var shGwO = f("dimensionKey", &iFXf9, nil, nil, ks, &ehGwO)
+var sayL0 = f("newQuantity", &pInteger, nil, nil, ki, &eayL0)
+var s9PVe = f("oldQuantity", &pInteger, nil, nil, ki, &e9PVe)
+var sZPMC = f("chargeReference", &ieUog, nil, nil, ks, &eZPMC)
+var sjKL1 = f("incrementalChargeAmount", &iFXf9, nil, nil, ks, &ejKL1)
+var syBaK = s(&iyBaK, &myBaK, nil, kL, &eyBaK)
+var saO2Q = f("member", &iF0vX, &mF0vX, nil, kT, &eaO2Q)
+var s0rAA = s(&i0rAA, &m0rAA, nil, kT, &e0rAA)
+var sxwNX = f("type", &icc4b, nil, nil, ks, &exwNX)
+var scOx7 = f("id", &ivKub, nil, nil, ks, &ecOx7)
+var sjmf8 = f("documents", &iWrvw, &mWrvw, nil, kL, &ejmf8)
+var sNFyz = s(&iNFyz, &mNFyz, nil, ke, &eNFyz)
+var sHdAh = f("INVOICE_ID", &pUnit, nil, nil, kT, &eHdAh)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var s2YuN = s(&i2YuN, &m2YuN, nil, kT, &e2YuN)
+var szgrd = f("type", &icc4b, nil, nil, ks, &ezgrd)
+var sVExf = f("id", &ivKub, nil, nil, ks, &eVExf)
+var s0q5M = f("paymentDuePeriod", &iFXf9, nil, nil, ks, &e0q5M)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sYCBk = s(&iYCBk, nil, nil, ks, &eYCBk)
+var sGts6 = s(&iGts6, nil, nil, ks, &eGts6)
+var sXqdi = s(&iXqdi, &mXqdi, nil, ke, &eXqdi)
+var sHM5N = f("PUBLIC", &pUnit, nil, nil, kT, &eHM5N)
+var sS0fx = f("PRIVATE", &pUnit, nil, nil, kT, &eS0fx)
+var sSVHP = s(&iSVHP, nil, nil, ks, &eSVHP)
+var sLsDb = s(&iLsDb, nil, nil, ks, &eLsDb)
+var sBkU6 = s(&iBkU6, nil, nil, ks, &eBkU6)
+var sqAwd = s(&iqAwd, &mqAwd, nil, ke, &eqAwd)
+var s0XWk = f("AUTO_APPROVE_ON_EXPIRATION", &pUnit, nil, nil, kT, &e0XWk)
+var s7zo7 = f("WAIT_FOR_APPROVAL", &pUnit, nil, nil, kT, &e7zo7)
+var svWfV = f("AUTO_APPROVE_ON_CREATION", &pUnit, nil, nil, kT, &evWfV)
+var scesp = s(&icesp, &mcesp, nil, kL, &ecesp)
+var skPtz = f("member", &iqAwd, &mqAwd, nil, ke, &ekPtz)
+var s34yu = s(&i34yu, nil, &t1, ks, &e34yu)
+var sFmf4 = s(&iFmf4, nil, nil, ks, &eFmf4)
+var sCw75 = s(&iCw75, nil, nil, ks, &eCw75)
+var sd40V = s(&id40V, nil, nil, ks, &ed40V)
+var saHI2 = s(&iaHI2, &maHI2, nil, ke, &eaHI2)
+var sfC1m = f("VALIDATING", &pUnit, nil, nil, kT, &efC1m)
+var szGSm = f("VALIDATION_FAILED", &pUnit, nil, nil, kT, &ezGSm)
+var sRsTe = f("PENDING_APPROVAL", &pUnit, nil, nil, kT, &eRsTe)
+var s6HSi = f("APPROVED", &pUnit, nil, nil, kT, &e6HSi)
+var sm9Yl = f("REJECTED", &pUnit, nil, nil, kT, &em9Yl)
+var s1Eny = f("CANCELLED", &pUnit, nil, nil, kT, &e1Eny)
+var sUDzg = s(&iUDzg, nil, nil, ks, &eUDzg)
+var slZg0 = s(&ilZg0, &mlZg0, nil, kT, &elZg0)
+var sKMdP = f("paymentRequestId", &iFmf4, nil, nil, ks, &eKMdP)
+var sduJS = f("agreementId", &iVBGh, nil, nil, ks, &eduJS)
+var sSRj1 = f("status", &iaHI2, &maHI2, nil, ke, &eSRj1)
+var sIKjj = f("name", &iCw75, nil, nil, ks, &eIKjj)
+var s2ZF4 = f("chargeId", &iw5QF, nil, nil, ks, &e2ZF4)
+var sA0G6 = f("chargeAmount", &iOqrb, nil, nil, ks, &eA0G6)
+var ssG1q = f("currencyCode", &iqulV, nil, nil, ks, &esG1q)
+var sotIk = f("invoiceId", &i7ggK, nil, nil, ks, &eotIk)
+var sBBFy = f("createdAt", &pTimestamp, nil, nil, kt, &eBBFy)
+var sheZO = f("updatedAt", &pTimestamp, nil, nil, kt, &eheZO)
+var sBcCh = s(&iBcCh, &mBcCh, nil, kL, &eBcCh)
+var snXA5 = f("member", &ilZg0, &mlZg0, nil, kT, &enXA5)
+var szBB7 = s(&izBB7, &mzBB7, nil, kT, &ezBB7)
+var smwkv = f("chargeDateOffset", &iSVHP, nil, nil, ks, &emwkv)
+var somNg = f("chargePercentage", &iq37d, nil, nil, ks, &eomNg)
+var sfbG0 = f("dayOfMonth", &pInteger, nil, nil, ki, &efbG0)
+var sAgre = s(&iAgre, &mAgre, nil, kL, &eAgre)
+var shgLD = f("member", &izBB7, &mzBB7, nil, kT, &ehgLD)
+var sD7QU = s(&iD7QU, &mD7QU, nil, kT, &eD7QU)
+var s8ksv = f("type", &icc4b, nil, nil, ks, &e8ksv)
+var sq6Dw = f("id", &ivKub, nil, nil, ks, &eq6Dw)
+var s5Nou = f("currencyCode", &iqulV, nil, nil, ks, &e5Nou)
+var sIOM9 = f("schedule", &icCbR, &mcCbR, nil, kL, &eIOM9)
+var sRAPA = s(&iRAPA, &mRAPA, nil, kT, &eRAPA)
+var sDfcr = f("schedule", &iAgre, &mAgre, nil, kL, &eDfcr)
+var smN9c = s(&imN9c, &mmN9c, nil, kT, &emN9c)
+var sXWy2 = f("minValue", &iV3G7, nil, nil, ks, &eXWy2)
+var sjz0z = f("maxValue", &iV3G7, nil, nil, ks, &ejz0z)
+var sVdmD = f("defaultValue", &iV3G7, nil, nil, ks, &eVdmD)
+var sjDx1 = s(&ijDx1, nil, &t1, ks, &ejDx1)
+var sOqrb = s(&iOqrb, nil, nil, ks, &eOqrb)
+var staQF = s(&itaQF, nil, nil, ki, &etaQF)
+var st4bx = s(&it4bx, &mt4bx, nil, kU, &et4bx)
+var sjb3B = f("fixedPercentage", &i6TJD, &m6TJD, nil, kT, &ejb3B)
+var sIOqM = f("percentageRange", &imN9c, &mmN9c, nil, kT, &eIOqM)
+var sV3G7 = s(&iV3G7, nil, nil, ks, &eV3G7)
+var smce5 = s(&imce5, &mmce5, nil, ke, &emce5)
+var sVHdl = f("ENABLED", &pUnit, nil, nil, kT, &eVHdl)
+var sYxMz = f("DISABLED", &pUnit, nil, nil, kT, &eYxMz)
+var sJyVl = s(&iJyVl, &mJyVl, nil, kT, &eJyVl)
+var so2vm = f("amount", &iFXf9, nil, nil, ks, &eo2vm)
+var spXQS = f("maxAdjustmentAmount", &iFXf9, nil, nil, ks, &epXQS)
+var sLcDu = f("currencyCode", &iqulV, nil, nil, ks, &eLcDu)
+var sZeYj = s(&iZeYj, nil, nil, ks, &eZeYj)
+var sYQj9 = s(&iYQj9, nil, nil, ks, &eYQj9)
+var suFwq = s(&iuFwq, &muFwq, nil, kT, &euFwq)
+var sjLVa = f("name", &ivr5S, nil, &t2, ks, &ejLVa)
+var sXkeT = s(&iXkeT, &mXkeT, nil, kT, &eXkeT)
+var sRrAM = f("note", &i0rjg, nil, &t2, ks, &eRrAM)
+var sW5OX = f("status", &iKsEj, &mKsEj, nil, ke, &eW5OX)
+var sUA00 = f("updatedAt", &inIVj, nil, nil, kt, &eUA00)
+var sAG6f = f("approverOutcomeId", &iANL5, nil, nil, ks, &eAG6f)
+var sokmi = f("name", &ivr5S, nil, &t2, ks, &eokmi)
+var s6GWB = f("purchaseOrders", &itmxe, &mtmxe, nil, kL, &e6GWB)
+var sSIN9 = f("overriddenBy", &inDRh, &mnDRh, nil, kT, &eSIN9)
+var scbWB = s(&icbWB, &mcbWB, nil, kL, &ecbWB)
+var s4a36 = f("member", &i2NxW, &m2NxW, nil, kT, &e4a36)
+var shYRi = s(&ihYRi, &mhYRi, nil, kT, &ehYRi)
+var saDAp = f("resources", &isDox, &msDox, nil, kL, &eaDAp)
+var stPOS = f("offerId", &iYCBk, nil, nil, ks, &etPOS)
+var sfwlP = f("offerSetId", &iGts6, nil, nil, ks, &efwlP)
+var sLPfx = f("principalOfferId", &iYQj9, nil, nil, ks, &eLPfx)
+var shz42 = s(&ihz42, &mhz42, nil, kT, &ehz42)
+var s6ItQ = f("accountId", &iGvNC, nil, nil, ks, &e6ItQ)
+var s44JW = s(&i44JW, nil, nil, ks, &e44JW)
+var slxFK = s(&ilxFK, &mlxFK, nil, kT, &elxFK)
+var ssLLW = f("chargeId", &ieUog, nil, nil, ks, &esLLW)
+var sySD0 = f("chargeRevision", &itfb6, nil, nil, kl, &eySD0)
+var sJAeR = f("agreementId", &ieUog, nil, nil, ks, &eJAeR)
+var sR4x8 = f("purchaseOrderReference", &i67Tw, nil, nil, ks, &eR4x8)
+var s67Tw = s(&i67Tw, nil, nil, ks, &e67Tw)
+var s2QlW = s(&i2QlW, &m2QlW, nil, kL, &e2QlW)
+var svPtK = f("member", &ilxFK, &mlxFK, nil, kT, &evPtK)
+var sogEZ = s(&iogEZ, &mogEZ, nil, kT, &eogEZ)
+var sRDDM = f("dimensionKey", &iFXf9, nil, nil, ks, &eRDDM)
+var sEUx8 = f("price", &iFXf9, nil, nil, ks, &eEUx8)
+var scYCQ = f("regionalPrices", &iteEf, &mteEf, nil, kL, &ecYCQ)
+var sRIfS = s(&iRIfS, &mRIfS, nil, kL, &eRIfS)
+var sDlS6 = f("member", &iogEZ, &mogEZ, nil, kT, &eDlS6)
+var sZDQk = s(&iZDQk, &mZDQk, nil, kT, &eZDQk)
+var sLbQe = f("type", &icc4b, nil, nil, ks, &eLbQe)
+var sSsPY = f("id", &ivKub, nil, nil, ks, &eSsPY)
+var sHRum = f("currencyCode", &iqulV, nil, nil, ks, &eHRum)
+var sIJDs = f("billingPeriod", &iFXf9, nil, nil, ks, &eIJDs)
+var se9EO = f("price", &iFXf9, nil, nil, ks, &ee9EO)
+var sT5NI = s(&iT5NI, &mT5NI, nil, kT, &eT5NI)
+var s89kz = f("region", &iaCo3, nil, nil, ks, &e89kz)
+var sTBlT = f("price", &iFXf9, nil, nil, ks, &eTBlT)
+var steEf = s(&iteEf, &mteEf, nil, kL, &eteEf)
+var sVpP0 = f("member", &iT5NI, &mT5NI, nil, kT, &eVpP0)
+var s8BQo = s(&i8BQo, nil, &t1, ks, &e8BQo)
+var scKY6 = s(&icKY6, &mcKY6, nil, kT, &ecKY6)
+var sn3zP = f("offerId", &iYCBk, nil, nil, ks, &en3zP)
+var s3vAQ = s(&i3vAQ, &m3vAQ, nil, kT, &e3vAQ)
+var sLSYk = f("type", &icc4b, nil, nil, ks, &eLSYk)
+var ssNAd = f("id", &ivKub, nil, nil, ks, &esNAd)
+var suspJ = f("configuration", &iO9PN, &mO9PN, nil, kT, &euspJ)
+var sWH0P = f("lockoutPeriod", &iAP8O, nil, nil, ks, &eWH0P)
+var sSfVR = f("maxRenewals", &pInteger, nil, nil, ki, &eSfVR)
+var sAKkE = f("adjustmentDeadline", &iAP8O, nil, nil, ks, &eAKkE)
+var sKZ6v = f("priceIncrease", &it4bx, &mt4bx, nil, kU, &eKZ6v)
+var sw25P = f("termTemplates", &iTtEO, &mTtEO, nil, kL, &ew25P)
+var sO9PN = s(&iO9PN, &mO9PN, nil, kT, &eO9PN)
+var sCUYz = f("enableAutoRenew", &iQ92R, nil, nil, kz, &eCUYz)
+var sr2Fz = s(&ir2Fz, &mr2Fz, nil, kT, &er2Fz)
+var sjuMq = f("id", &ivKub, nil, nil, ks, &ejuMq)
+var s0cgg = f("configuration", &idEm4, &mdEm4, nil, kU, &e0cgg)
+var sdEm4 = s(&idEm4, &mdEm4, nil, kU, &edEm4)
+var sSaBo = f("configurableUpfrontPricingTermConfiguration", &i4Afe, &m4Afe, nil, kT, &eSaBo)
+var st4JD = f("renewalTermConfiguration", &iO9PN, &mO9PN, nil, kT, &et4JD)
+var sl8dC = f("variablePaymentTermConfiguration", &iGfk5, &mGfk5, nil, kT, &el8dC)
+var soT4k = s(&ioT4k, &moT4k, nil, kL, &eoT4k)
+var shv60 = f("member", &ir2Fz, &mr2Fz, nil, kT, &ehv60)
+var sq0Uy = s(&iq0Uy, nil, nil, ks, &eq0Uy)
+var sUqyo = s(&iUqyo, &mUqyo, nil, kT, &eUqyo)
+var soPwQ = f("id", &ieUog, nil, nil, ks, &eoPwQ)
+var s9uun = f("type", &iLswi, nil, nil, ks, &e9uun)
+var seUog = s(&ieUog, nil, nil, ks, &eeUog)
+var svunP = s(&ivunP, &mvunP, &t6, kT, &evunP)
+var sEfqX = f("requestId", &iq0Uy, nil, nil, ks, &eEfqX)
+var szfzD = f("message", &i9iqi, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &ieUog, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &i7i0o, &m7i0o, nil, ke, &eG52Y)
+var ssDox = s(&isDox, &msDox, nil, kL, &esDox)
+var snxlv = f("member", &iUqyo, &mUqyo, nil, kT, &enxlv)
+var s7i0o = s(&i7i0o, &m7i0o, nil, ke, &e7i0o)
+var sRxnO = f("AGREEMENT", &pUnit, nil, nil, kT, &eRxnO)
+var s8pnv = f("AGREEMENT_REQUEST", &pUnit, nil, nil, kT, &e8pnv)
+var sJ10K = f("AGREEMENT_PROPOSAL", &pUnit, nil, nil, kT, &eJ10K)
+var s3yn5 = f("CHARGE", &pUnit, nil, nil, kT, &e3yn5)
+var scPMF = f("PAYMENT_REQUEST", &pUnit, nil, nil, kT, &ecPMF)
+var sSEUj = f("INVOICE", &pUnit, nil, nil, kT, &eSEUj)
+var sH5GQ = f("AGREEMENT_CANCELLATION_REQUEST", &pUnit, nil, nil, kT, &eH5GQ)
+var spPnw = f("BILLING_ADJUSTMENT_REQUEST", &pUnit, nil, nil, kT, &epPnw)
+var seLHh = f("AGREEMENT_APPROVAL", &pUnit, nil, nil, kT, &eeLHh)
+var swyMF = f("AGREEMENT_REQUEST_APPROVAL_PLAN", &pUnit, nil, nil, kT, &ewyMF)
+var sxVXL = s(&ixVXL, &mxVXL, nil, kT, &exVXL)
+var sO4or = f("chargeDate", &inIVj, nil, nil, kt, &eO4or)
+var siUsD = f("chargeAmount", &iFXf9, nil, nil, ks, &eiUsD)
+var scCbR = s(&icCbR, &mcCbR, nil, kL, &ecCbR)
+var sWfbd = f("member", &ixVXL, &mxVXL, nil, kT, &eWfbd)
+var spdmy = s(&ipdmy, &mpdmy, nil, kT, &epdmy)
+var sB5cT = f("type", &iFXf9, nil, nil, ks, &eB5cT)
+var sK92r = f("value", &iFXf9, nil, nil, ks, &eK92r)
+var s0a0b = s(&i0a0b, &m0a0b, &t7, kT, &e0a0b)
+var sTN03 = f("requestId", &iq0Uy, nil, nil, ks, &eTN03)
+var sqpX5 = f("message", &i9iqi, nil, nil, ks, &eqpX5)
+var sIfFT = f("quotaCode", &iFXf9, nil, nil, ks, &eIfFT)
+var scihz = f("serviceCode", &iFXf9, nil, nil, ks, &ecihz)
+var ss6ug = f("resourceType", &iFXf9, nil, nil, ks, &es6ug)
+var se4zS = f("resourceId", &ieUog, nil, nil, ks, &ee4zS)
+var spXPs = s(&ipXPs, &mpXPs, nil, kT, &epXPs)
+var ss04c = f("sortBy", &iC6E8, nil, nil, ks, &es04c)
+var sPH8a = f("sortOrder", &iUAS0, &mUAS0, nil, ke, &ePH8a)
+var sC6E8 = s(&iC6E8, nil, nil, ks, &eC6E8)
+var sUAS0 = s(&iUAS0, &mUAS0, nil, ke, &eUAS0)
+var s3j2g = f("ASCENDING", &pUnit, nil, nil, kT, &e3j2g)
+var sDAXC = f("DESCENDING", &pUnit, nil, nil, kT, &eDAXC)
+var sZMDs = s(&iZMDs, &mZMDs, nil, kT, &eZMDs)
+var slGv6 = f("type", &icc4b, nil, nil, ks, &elGv6)
+var sVw3O = f("id", &ivKub, nil, nil, ks, &eVw3O)
+var ssNVy = f("refundPolicy", &iFXf9, nil, nil, ks, &esNVy)
+var sQWOX = s(&iQWOX, &mQWOX, nil, kL, &eQWOX)
+var s9nOT = f("member", &iiVpw, &miVpw, nil, kT, &e9nOT)
+var siVpw = s(&iiVpw, &miVpw, nil, kT, &eiVpw)
+var sdqap = f("amount", &iFXf9, nil, nil, ks, &edqap)
+var svdpm = f("rate", &iFXf9, nil, nil, ks, &evdpm)
+var s8UT9 = f("type", &iFXf9, nil, nil, ks, &e8UT9)
+var sVyZO = s(&iVyZO, &mVyZO, nil, kT, &eVyZO)
+var sJyEG = f("taxEstimation", &i0j18, &m0j18, nil, ke, &eJyEG)
+var s0j18 = s(&i0j18, &m0j18, nil, ke, &e0j18)
+var s5cV1 = f("DISABLED", &pUnit, nil, nil, kT, &e5cV1)
+var sGJPo = f("ENABLED", &pUnit, nil, nil, kT, &eGJPo)
+var svKub = s(&ivKub, nil, nil, ks, &evKub)
+var sdyLU = s(&idyLU, &mdyLU, nil, kU, &edyLU)
+var s6fgv = f("paymentScheduleTermTemplate", &iRAPA, &mRAPA, nil, kT, &e6fgv)
+var sTtEO = s(&iTtEO, &mTtEO, nil, kL, &eTtEO)
+var swOhP = f("member", &idyLU, &mdyLU, nil, kU, &ewOhP)
+var sOkKV = s(&iOkKV, &mOkKV, &t8, kT, &eOkKV)
+var s6QvR = f("requestId", &iq0Uy, nil, nil, ks, &e6QvR)
+var sJb8b = f("message", &i9iqi, nil, nil, ks, &eJb8b)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sC3WG = s(&iC3WG, &mC3WG, nil, ke, &eC3WG)
+var sqTjx = f("ON_ACCEPTANCE", &pUnit, nil, nil, kT, &eqTjx)
+var sFHON = f("SCHEDULED", &pUnit, nil, nil, kT, &eFHON)
+var sOzm8 = f("BILLING_PERIOD", &pUnit, nil, nil, kT, &eOzm8)
+var slb4q = f("NOT_APPLICABLE", &pUnit, nil, nil, kT, &elb4q)
+var scc4b = s(&icc4b, nil, nil, ks, &ecc4b)
+var sduX3 = s(&iduX3, &mduX3, nil, kT, &eduX3)
+var sppp3 = f("type", &icc4b, nil, nil, ks, &eppp3)
+var sLKvi = f("id", &ivKub, nil, nil, ks, &eLKvi)
+var sfhxM = f("currencyCode", &iqulV, nil, nil, ks, &efhxM)
+var sfiXo = f("rateCards", &iP5VO, &mP5VO, nil, kL, &efiXo)
+var stVJG = s(&itVJG, &mtVJG, nil, kT, &etVJG)
+var sJNT7 = f("rateCard", &iRIfS, &mRIfS, nil, kL, &eJNT7)
+var sP5VO = s(&iP5VO, &mP5VO, nil, kL, &eP5VO)
+var sT0xc = f("member", &itVJG, &mtVJG, nil, kT, &eT0xc)
+var sOfYK = s(&iOfYK, &mOfYK, &t9, kT, &eOfYK)
+var ssob6 = f("requestId", &iq0Uy, nil, nil, ks, &esob6)
+var sCVAt = f("message", &i9iqi, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iKUWJ, &mKUWJ, nil, ke, &epjkU)
+var sTDeQ = f("fields", &iin10, &min10, nil, kL, &eTDeQ)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &iFXf9, nil, nil, ks, &eAgyP)
+var sfV2R = f("message", &iFXf9, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var s9kth = f("CLOSED_AGREEMENT_APPROVAL", &pUnit, nil, nil, kT, &e9kth)
+var snEQk = f("QUEUED_AGREEMENT_APPROVAL", &pUnit, nil, nil, kT, &enEQk)
+var sCrd2 = f("INVALID_AGREEMENT_APPROVAL_ID", &pUnit, nil, nil, kT, &eCrd2)
+var st67T = f("MISSING_AGREEMENT_APPROVAL_ID", &pUnit, nil, nil, kT, &et67T)
+var srdXa = f("DUPLICATE_PLAN_REFERENCE", &pUnit, nil, nil, kT, &erdXa)
+var srZ7a = f("INVALID_PLAN_INPUTS", &pUnit, nil, nil, kT, &erZ7a)
+var sFElR = f("PENDING_APPROVAL_AGREEMENT_REQUEST", &pUnit, nil, nil, kT, &eFElR)
+var sbnge = f("MISSING_BILLING_ADJUSTMENTS", &pUnit, nil, nil, kT, &ebnge)
+var saq0a = f("BILLING_ADJUSTMENTS_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &eaq0a)
+var sPzkW = f("MISSING_INVOICE_ID", &pUnit, nil, nil, kT, &ePzkW)
+var sCMQM = f("INVALID_ADJUSTMENT_AMOUNT", &pUnit, nil, nil, kT, &eCMQM)
+var sXK6Z = f("MISSING_ADJUSTMENT_AMOUNT", &pUnit, nil, nil, kT, &eXK6Z)
+var swzH4 = f("INVALID_REASON_CODE", &pUnit, nil, nil, kT, &ewzH4)
+var sS9J0 = f("MISSING_REASON_CODE", &pUnit, nil, nil, kT, &eS9J0)
+var sFBsp = f("MISSING_DESCRIPTION", &pUnit, nil, nil, kT, &eFBsp)
+var sU5Nc = f("INVALID_INVOICE_ADJUSTMENT_PERIOD", &pUnit, nil, nil, kT, &eU5Nc)
+var s8O3O = f("INVALID_CURRENCY_CODE", &pUnit, nil, nil, kT, &e8O3O)
+var sr9Ws = f("MISSING_CURRENCY_CODE", &pUnit, nil, nil, kT, &er9Ws)
+var sr9mM = f("EXCEEDED_MAXIMUM_ADJUSTMENT_AMOUNT", &pUnit, nil, nil, kT, &er9mM)
+var s2H82 = f("MISSING_BILLING_ADJUSTMENT_REQUEST_ENTRY", &pUnit, nil, nil, kT, &e2H82)
+var sFq83 = f("MULTIPLE_AGREEMENT_IDS", &pUnit, nil, nil, kT, &eFq83)
+var s8wY9 = f("INVALID_AGREEMENT_CANCELLATION_REQUEST_ID", &pUnit, nil, nil, kT, &e8wY9)
+var sWERk = f("MISSING_AGREEMENT_CANCELLATION_REQUEST_ID", &pUnit, nil, nil, kT, &eWERk)
+var sBSrZ = f("MISSING_REASON", &pUnit, nil, nil, kT, &eBSrZ)
+var suIyi = f("INVALID_REASON", &pUnit, nil, nil, kT, &euIyi)
+var sATlw = f("INVALID_STATUS", &pUnit, nil, nil, kT, &eATlw)
+var sEBZO = f("INVALID_AGREEMENT_ID", &pUnit, nil, nil, kT, &eEBZO)
+var soqub = f("MISSING_AGREEMENT_ID", &pUnit, nil, nil, kT, &eoqub)
+var stCWA = f("INVALID_CATALOG", &pUnit, nil, nil, kT, &etCWA)
+var s83DQ = f("INVALID_FILTERS", &pUnit, nil, nil, kT, &e83DQ)
+var s6uN0 = f("INVALID_FILTER_NAME", &pUnit, nil, nil, kT, &e6uN0)
+var sDcS1 = f("MISSING_FILTER_NAME", &pUnit, nil, nil, kT, &eDcS1)
+var sbAsb = f("INVALID_FILTER_VALUES", &pUnit, nil, nil, kT, &ebAsb)
+var sILPM = f("MISSING_FILTER_VALUES", &pUnit, nil, nil, kT, &eILPM)
+var sWNkD = f("INVALID_SORT_BY", &pUnit, nil, nil, kT, &eWNkD)
+var saSr0 = f("INVALID_SORT_ORDER", &pUnit, nil, nil, kT, &eaSr0)
+var scy06 = f("INVALID_NEXT_TOKEN", &pUnit, nil, nil, kT, &ecy06)
+var sMbgY = f("INVALID_MAX_RESULTS", &pUnit, nil, nil, kT, &eMbgY)
+var sMXPN = f("INVALID_TERM_ID", &pUnit, nil, nil, kT, &eMXPN)
+var sN0qK = f("MISSING_TERM_ID", &pUnit, nil, nil, kT, &eN0qK)
+var sHKDr = f("MISSING_NAME", &pUnit, nil, nil, kT, &eHKDr)
+var seJ2z = f("INVALID_NAME", &pUnit, nil, nil, kT, &eeJ2z)
+var s2NVQ = f("INVALID_DESCRIPTION", &pUnit, nil, nil, kT, &e2NVQ)
+var sAO2O = f("MISSING_CHARGE_AMOUNT", &pUnit, nil, nil, kT, &eAO2O)
+var snIe8 = f("INVALID_CHARGE_AMOUNT", &pUnit, nil, nil, kT, &enIe8)
+var sQBpL = f("MISSING_PAYMENT_REQUEST_ID", &pUnit, nil, nil, kT, &eQBpL)
+var sEI6z = f("INVALID_PAYMENT_REQUEST_ID", &pUnit, nil, nil, kT, &eEI6z)
+var sCnKl = f("MISSING_PARTY_TYPE", &pUnit, nil, nil, kT, &eCnKl)
+var siCUW = f("INVALID_PARTY_TYPE", &pUnit, nil, nil, kT, &eiCUW)
+var s7cHx = f("UNSUPPORTED_FILTERS", &pUnit, nil, nil, kT, &e7cHx)
+var sl20A = f("INVALID_CLIENT_TOKEN", &pUnit, nil, nil, kT, &el20A)
+var sqzKf = f("INVALID_INTENT", &pUnit, nil, nil, kT, &eqzKf)
+var sHaJt = f("MISSING_INTENT", &pUnit, nil, nil, kT, &eHaJt)
+var sqBWv = f("INVALID_SOURCE_AGREEMENT_IDENTIFIER", &pUnit, nil, nil, kT, &eqBWv)
+var sv3A5 = f("MISSING_SOURCE_AGREEMENT_IDENTIFIER", &pUnit, nil, nil, kT, &ev3A5)
+var scdDV = f("INVALID_AGREEMENT_PROPOSAL_IDENTIFIER", &pUnit, nil, nil, kT, &ecdDV)
+var sOgqg = f("MISSING_AGREEMENT_PROPOSAL_IDENTIFIER", &pUnit, nil, nil, kT, &eOgqg)
+var slurS = f("INVALID_REQUESTED_TERMS", &pUnit, nil, nil, kT, &elurS)
+var s7Qn3 = f("MISSING_REQUESTED_TERMS", &pUnit, nil, nil, kT, &e7Qn3)
+var sJXNr = f("INVALID_REQUESTED_TERM_ID", &pUnit, nil, nil, kT, &eJXNr)
+var sMqo5 = f("MISSING_REQUESTED_TERM_ID", &pUnit, nil, nil, kT, &eMqo5)
+var sIGhe = f("INVALID_REQUESTED_TERM_CONFIGURATION", &pUnit, nil, nil, kT, &eIGhe)
+var scFXy = f("MISSING_REQUESTED_TERM_CONFIGURATION", &pUnit, nil, nil, kT, &ecFXy)
+var sQfa0 = f("INVALID_AGREEMENT_REQUEST_ID", &pUnit, nil, nil, kT, &eQfa0)
+var sBgmH = f("MISSING_AGREEMENT_REQUEST_ID", &pUnit, nil, nil, kT, &eBgmH)
+var sBNZt = f("INVALID_PURCHASE_ORDERS", &pUnit, nil, nil, kT, &eBNZt)
+var sIiPg = f("MISSING_PURCHASE_ORDERS", &pUnit, nil, nil, kT, &eIiPg)
+var ssmrv = f("INVALID_CHARGE_ID", &pUnit, nil, nil, kT, &esmrv)
+var sptlf = f("MISSING_CHARGE_ID", &pUnit, nil, nil, kT, &eptlf)
+var sF7fa = f("INVALID_CHARGE_REVISION", &pUnit, nil, nil, kT, &eF7fa)
+var sOAa1 = f("MISSING_CHARGE_REVISION", &pUnit, nil, nil, kT, &eOAa1)
+var s3xEd = f("INVALID_AGREEMENT_TYPE", &pUnit, nil, nil, kT, &e3xEd)
+var sqRD0 = f("INVALID_PURCHASE_ORDER_REFERENCE", &pUnit, nil, nil, kT, &eqRD0)
+var s13iH = f("INACTIVE_AGREEMENT", &pUnit, nil, nil, kT, &e13iH)
+var sC301 = f("SUPERSEDED_AGREEMENT_PROPOSAL", &pUnit, nil, nil, kT, &eC301)
+var sw9LP = f("EXPIRED_AGREEMENT_PROPOSAL", &pUnit, nil, nil, kT, &ew9LP)
+var sARvK = f("INVALID_ACCEPTOR_CONTACT", &pUnit, nil, nil, kT, &eARvK)
+var sQRpH = f("MISSING_MANDATORY_TERMS", &pUnit, nil, nil, kT, &eQRpH)
+var sRGZz = f("INCOMPATIBLE_TERMS", &pUnit, nil, nil, kT, &eRGZz)
+var s2JLm = f("MISSING_USAGE_AGREEMENT", &pUnit, nil, nil, kT, &e2JLm)
+var s8NdU = f("INVALID_INCREMENTAL_CHARGE", &pUnit, nil, nil, kT, &e8NdU)
+var sB8ch = f("MISSING_ACCOUNT_ADDRESS", &pUnit, nil, nil, kT, &eB8ch)
+var sdaHP = f("UNSUPPORTED_ACTION", &pUnit, nil, nil, kT, &edaHP)
+var sCHpq = f("INVALID_REJECTION_REASON", &pUnit, nil, nil, kT, &eCHpq)
+var sCWTr = f("INVALID_PAYMENT_REQUEST_STATUS", &pUnit, nil, nil, kT, &eCWTr)
+var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
+var sWbG8 = f("DUPLICATE_CHARGES", &pUnit, nil, nil, kT, &eWbG8)
+var snvtH = f("UNSUPPORTED_ACCOUNT_PLAN", &pUnit, nil, nil, kT, &envtH)
+var sbwbh = f("DUPLICATE_AGREEMENT_IN_ORGANIZATION", &pUnit, nil, nil, kT, &ebwbh)
+var sqiSU = f("MISSING_AWS_LICENSE_MANAGER_USER_SUBSCRIPTIONS_SLR", &pUnit, nil, nil, kT, &eqiSU)
+var sF96M = f("MISSING_PURCHASE_ORDER_REFERENCE", &pUnit, nil, nil, kT, &eF96M)
+var st3U1 = f("INVALID_RESOURCE_ID", &pUnit, nil, nil, kT, &et3U1)
+var sYyaI = f("CLOSED_AGREEMENT_REQUEST", &pUnit, nil, nil, kT, &eYyaI)
+var sOyzB = f("INCOMPATIBLE_AGREEMENT_REQUEST", &pUnit, nil, nil, kT, &eOyzB)
+var sKD9G = f("REJECTED_BY_AGREEMENT_APPROVAL_POLICY", &pUnit, nil, nil, kT, &eKD9G)
+var sowIZ = f("MISSING_PLAN_INPUTS", &pUnit, nil, nil, kT, &eowIZ)
+var shPzF = f("INVALID_APPROVER_OUTCOME_ID_TO_OVERRIDE", &pUnit, nil, nil, kT, &ehPzF)
+var saSJG = f("INVALID_NOTE", &pUnit, nil, nil, kT, &eaSJG)
+var suA5l = f("MISSING_NOTE", &pUnit, nil, nil, kT, &euA5l)
+var srH2E = f("INVALID_APPROVAL_TYPE", &pUnit, nil, nil, kT, &erH2E)
+var stcd7 = f("MISSING_SORT_BY", &pUnit, nil, nil, kT, &etcd7)
+var sVozv = s(&iVozv, &mVozv, nil, kT, &eVozv)
+var s75WM = f("type", &icc4b, nil, nil, ks, &e75WM)
+var s4qMF = f("id", &ivKub, nil, nil, ks, &e4qMF)
+var s3LyW = f("agreementDuration", &iFXf9, nil, nil, ks, &e3LyW)
+var sdBVQ = f("agreementStartDate", &inIVj, nil, nil, kt, &edBVQ)
+var sGvDD = f("agreementEndDate", &inIVj, nil, nil, kt, &eGvDD)
+var sNRDV = s(&iNRDV, &mNRDV, nil, kT, &eNRDV)
+var sEExC = f("type", &icc4b, nil, nil, ks, &eEExC)
+var s5nO3 = f("id", &ivKub, nil, nil, ks, &e5nO3)
+var sxq1t = f("currencyCode", &iqulV, nil, nil, ks, &exq1t)
+var sOMud = f("maxTotalChargeAmount", &iFXf9, nil, nil, ks, &eOMud)
+var sdexZ = f("configuration", &iGfk5, &mGfk5, nil, kT, &edexZ)
+var sQGrS = f("paymentRequestApprovalStrategies", &icesp, &mcesp, nil, kL, &eQGrS)
+var sGfk5 = s(&iGfk5, &mGfk5, nil, kT, &eGfk5)
+var s6H7g = f("paymentRequestApprovalStrategy", &iqAwd, &mqAwd, nil, ke, &e6H7g)
+var sDKT2 = f("expirationDuration", &iZdeC, nil, nil, ks, &eDKT2)
+var sZQ79 = s(&iZQ79, nil, nil, ki, &eZQ79)
+var slkkG = s(&ilkkG, &mlkkG, nil, kT, &elkkG)
+var s3Jt6 = f("buyerAgreementApprovalApproverInput", &ifcEK, &mfcEK, nil, kT, &e3Jt6)
+var shAOA = s(&ihAOA, nil, nil, kT, &ehAOA)
+var sz0cA = s(&iz0cA, &mz0cA, nil, kT, &ez0cA)
+var sNxkO = f("agreementId", &iVBGh, nil, nil, ks, &eNxkO)
+var shOfd = f("agreementCancellationRequestId", &iRQQW, nil, nil, ks, &ehOfd)
+var snu7X = s(&inu7X, &mnu7X, nil, kT, &enu7X)
+var sN7R8 = f("agreementId", &iVBGh, nil, nil, ks, &eN7R8)
+var seena = f("agreementCancellationRequestId", &iRQQW, nil, nil, ks, &eeena)
+var s642t = f("status", &iBdWc, &mBdWc, nil, ke, &e642t)
+var sa4Ki = f("reasonCode", &iX3nT, &mX3nT, nil, ke, &ea4Ki)
+var sHcDF = f("description", &iMHa0, nil, &t2, ks, &eHcDF)
+var sXd6b = f("createdAt", &inIVj, nil, nil, kt, &eXd6b)
+var sG9bp = f("updatedAt", &inIVj, nil, nil, kt, &eG9bp)
+var s6xrx = s(&i6xrx, &m6xrx, nil, kT, &e6xrx)
+var sQpGC = f("paymentRequestId", &iFmf4, nil, nil, ks, &eQpGC)
+var sI07B = f("agreementId", &iVBGh, nil, nil, ks, &eI07B)
+var sxQBL = f("purchaseOrderReference", &i67Tw, nil, nil, ks, &exQBL)
+var sqBl2 = s(&iqBl2, &mqBl2, nil, kT, &eqBl2)
+var sXqis = f("paymentRequestId", &iFmf4, nil, nil, ks, &eXqis)
+var s2U2E = f("agreementId", &iVBGh, nil, nil, ks, &e2U2E)
+var sGhCk = f("status", &iaHI2, &maHI2, nil, ke, &eGhCk)
+var sbF5W = f("name", &iCw75, nil, nil, ks, &ebF5W)
+var s0zHH = f("description", &i34yu, nil, &t2, ks, &e0zHH)
+var spjTH = f("chargeAmount", &iOqrb, nil, nil, ks, &epjTH)
+var ssS8u = f("currencyCode", &iqulV, nil, nil, ks, &esS8u)
+var sh71U = f("createdAt", &pTimestamp, nil, nil, kt, &eh71U)
+var sxK9I = f("updatedAt", &pTimestamp, nil, nil, kt, &exK9I)
+var sHUnc = s(&iHUnc, &mHUnc, nil, kT, &eHUnc)
+var sVjdP = f("agreementRequestId", &iiq0Q, nil, nil, ks, &eVjdP)
+var s9NUQ = f("purchaseOrders", &i2QlW, &m2QlW, nil, kL, &e9NUQ)
+var su2tb = s(&iu2tb, &mu2tb, nil, kT, &eu2tb)
+var sn390 = f("agreementId", &ieUog, nil, nil, ks, &en390)
+var sKefS = s(&iKefS, &mKefS, nil, kT, &eKefS)
+var sPXcg = f("billingAdjustmentRequestEntries", &i9Mfn, &m9Mfn, nil, kL, &ePXcg)
+var sZmzW = s(&iZmzW, &mZmzW, nil, kT, &eZmzW)
+var spOZb = f("items", &ijkh0, &mjkh0, nil, kL, &epOZb)
+var sCakd = f("errors", &iqt2a, &mqt2a, nil, kL, &eCakd)
+var swsIy = s(&iwsIy, &mwsIy, nil, kT, &ewsIy)
+var s35pR = f("agreementId", &iVBGh, nil, nil, ks, &e35pR)
+var sLFbs = f("agreementCancellationRequestId", &iRQQW, nil, nil, ks, &eLFbs)
+var sx7nE = f("cancellationReason", &iKIyp, nil, &t2, ks, &ex7nE)
+var su87T = s(&iu87T, &mu87T, nil, kT, &eu87T)
+var s5V6f = f("agreementCancellationRequestId", &iRQQW, nil, nil, ks, &e5V6f)
+var szjfN = f("agreementId", &iVBGh, nil, nil, ks, &ezjfN)
+var skChF = f("reasonCode", &iX3nT, &mX3nT, nil, ke, &ekChF)
+var sAQuZ = f("description", &iMHa0, nil, &t2, ks, &eAQuZ)
+var soYKM = f("status", &iBdWc, &mBdWc, nil, ke, &eoYKM)
+var sZybA = f("statusMessage", &i6Igj, nil, nil, ks, &eZybA)
+var s7z3Z = f("createdAt", &inIVj, nil, nil, kt, &e7z3Z)
+var sd6dW = f("updatedAt", &inIVj, nil, nil, kt, &ed6dW)
+var sIqSt = s(&iIqSt, &mIqSt, nil, kT, &eIqSt)
+var sPjm7 = f("agreementId", &ieUog, nil, nil, ks, &ePjm7)
+var stTPg = s(&itTPg, nil, nil, kT, &etTPg)
+var sqtGA = s(&iqtGA, &mqtGA, nil, kT, &eqtGA)
+var s6vCj = f("paymentRequestId", &iFmf4, nil, nil, ks, &e6vCj)
+var sQM4D = f("agreementId", &iVBGh, nil, nil, ks, &eQM4D)
+var sIOK1 = s(&iIOK1, &mIOK1, nil, kT, &eIOK1)
+var sJJbK = f("paymentRequestId", &iFmf4, nil, nil, ks, &eJJbK)
+var s5Mot = f("agreementId", &iVBGh, nil, nil, ks, &e5Mot)
+var sQlvj = f("status", &iaHI2, &maHI2, nil, ke, &eQlvj)
+var ss0PW = f("name", &iCw75, nil, nil, ks, &es0PW)
+var slecM = f("description", &i34yu, nil, &t2, ks, &elecM)
+var spzuj = f("chargeAmount", &iOqrb, nil, nil, ks, &epzuj)
+var sfozv = f("currencyCode", &iqulV, nil, nil, ks, &efozv)
+var siLeq = f("createdAt", &inIVj, nil, nil, kt, &eiLeq)
+var sxvVc = f("updatedAt", &inIVj, nil, nil, kt, &exvVc)
+var sbnVl = s(&ibnVl, &mbnVl, nil, kT, &ebnVl)
+var szkN7 = f("agreementRequestId", &iiq0Q, nil, nil, ks, &ezkN7)
+var sI17I = s(&iI17I, nil, nil, kT, &eI17I)
+var saTEB = s(&iaTEB, &maTEB, nil, kT, &eaTEB)
+var s1DZg = f("clientToken", &iMQq9, nil, nil, ks, &e1DZg)
+var sXpHz = f("intent", &iCRRY, &mCRRY, nil, ke, &eXpHz)
+var stIBf = f("requestedTerms", &ioT4k, &moT4k, nil, kL, &etIBf)
+var sID9u = f("sourceAgreementIdentifier", &ieUog, nil, nil, ks, &eID9u)
+var sSfeG = f("agreementProposalIdentifier", &iNVLn, nil, nil, ks, &eSfeG)
+var sX65l = f("taxConfiguration", &iVyZO, &mVyZO, nil, kT, &eX65l)
+var smXpX = f("acceptorContact", &iCaxq, &mCaxq, &t2, kT, &emXpX)
+var sUe4E = s(&iUe4E, &mUe4E, nil, kT, &eUe4E)
+var seEoa = f("agreementRequestId", &iiq0Q, nil, nil, ks, &eeEoa)
+var so4T2 = f("agreementType", &ioHZJ, nil, nil, ks, &eo4T2)
+var sLHeT = f("chargeSummary", &iBZJI, &mBZJI, nil, kT, &eLHeT)
+var sxJUd = f("status", &iur7H, &mur7H, nil, ke, &exJUd)
+var sqX9n = f("approvalRequirement", &iRfpC, &mRfpC, nil, ke, &eqX9n)
+var s1xNT = f("createdAt", &inIVj, nil, nil, kt, &e1xNT)
+var sObL9 = s(&iObL9, &mObL9, nil, kT, &eObL9)
+var sqXdB = f("agreementId", &ieUog, nil, nil, ks, &eqXdB)
+var sPb2F = s(&iPb2F, &mPb2F, nil, kT, &ePb2F)
+var swyy9 = f("agreementId", &ieUog, nil, nil, ks, &ewyy9)
+var saKRs = f("acceptor", &iD2uo, &mD2uo, nil, kT, &eaKRs)
+var s8u7D = f("proposer", &ihz42, &mhz42, nil, kT, &e8u7D)
+var sRMxT = f("startTime", &inIVj, nil, nil, kt, &eRMxT)
+var stFmz = f("endTime", &inIVj, nil, nil, kt, &etFmz)
+var sHLwp = f("acceptanceTime", &inIVj, nil, nil, kt, &eHLwp)
+var sHAwE = f("agreementType", &ioHZJ, nil, nil, ks, &eHAwE)
+var sKxkN = f("estimatedCharges", &iCfS2, &mCfS2, nil, kT, &eKxkN)
+var s3UU7 = f("proposalSummary", &ihYRi, &mhYRi, nil, kT, &e3UU7)
+var sHUKS = f("status", &insSL, &mnsSL, nil, ke, &eHUKS)
+var syLN9 = f("initialAgreementId", &ieUog, nil, nil, ks, &eyLN9)
+var stVIW = f("endTimeBehavior", &inklD, &mnklD, nil, kT, &etVIW)
+var s2Qlw = f("freeTrialSummary", &iYc4E, &mYc4E, nil, kT, &e2Qlw)
+var sC6mB = s(&iC6mB, &mC6mB, nil, kT, &eC6mB)
+var sdZ6a = f("agreementApprovalId", &iWpuL, nil, nil, ks, &edZ6a)
+var sQ2o6 = s(&iQ2o6, &mQ2o6, nil, kT, &eQ2o6)
+var s0PPU = f("buyerAgreementApproval", &isBgw, &msBgw, nil, kT, &e0PPU)
+var sis9L = s(&iis9L, &mis9L, nil, kT, &eis9L)
+var smPR0 = f("agreementCancellationRequestId", &iRQQW, nil, nil, ks, &emPR0)
+var szbyf = f("agreementId", &iVBGh, nil, nil, ks, &ezbyf)
+var s5Ojc = s(&i5Ojc, &m5Ojc, nil, kT, &e5Ojc)
+var s7F9C = f("agreementCancellationRequestId", &iRQQW, nil, nil, ks, &e7F9C)
+var sixdX = f("agreementId", &iVBGh, nil, nil, ks, &eixdX)
+var sd1bf = f("reasonCode", &iX3nT, &mX3nT, nil, ke, &ed1bf)
+var sjdMW = f("description", &iMHa0, nil, &t2, ks, &ejdMW)
+var sfvUL = f("status", &iBdWc, &mBdWc, nil, ke, &efvUL)
+var spur3 = f("statusMessage", &i6Igj, nil, nil, ks, &epur3)
+var sPR27 = f("createdAt", &inIVj, nil, nil, kt, &ePR27)
+var sak7V = f("updatedAt", &inIVj, nil, nil, kt, &eak7V)
+var sVphR = s(&iVphR, &mVphR, nil, kT, &eVphR)
+var sNeWz = f("agreementId", &ieUog, nil, nil, ks, &eNeWz)
+var s9ojA = s(&i9ojA, &m9ojA, nil, kT, &e9ojA)
+var sF6u5 = f("acceptorContact", &iCaxq, &mCaxq, &t2, kT, &eF6u5)
+var shmV2 = s(&ihmV2, &mhmV2, nil, kT, &ehmV2)
+var szkKR = f("agreementId", &ieUog, nil, nil, ks, &ezkKR)
+var sqiwc = f("maxResults", &iXYwW, nil, nil, ki, &eqiwc)
+var sFNMa = f("nextToken", &iEW8R, nil, nil, ks, &eFNMa)
+var sDgY7 = s(&iDgY7, &mDgY7, nil, kT, &eDgY7)
+var sbvgt = f("agreementEntitlements", &i5NjC, &m5NjC, nil, kL, &ebvgt)
+var stLPx = f("nextToken", &iEW8R, nil, nil, ks, &etLPx)
+var sUI4L = s(&iUI4L, &mUI4L, nil, kT, &eUI4L)
+var sfY5x = f("paymentRequestId", &iFmf4, nil, nil, ks, &efY5x)
+var sii1f = f("agreementId", &iVBGh, nil, nil, ks, &eii1f)
+var siJJM = s(&iiJJM, &miJJM, nil, kT, &eiJJM)
+var sFKgJ = f("paymentRequestId", &iFmf4, nil, nil, ks, &eFKgJ)
+var sMgJI = f("agreementId", &iVBGh, nil, nil, ks, &eMgJI)
+var sDXL6 = f("status", &iaHI2, &maHI2, nil, ke, &eDXL6)
+var sc6cv = f("statusMessage", &iUDzg, nil, nil, ks, &ec6cv)
+var s97Mc = f("name", &iCw75, nil, nil, ks, &e97Mc)
+var sKbDM = f("description", &i34yu, nil, &t2, ks, &eKbDM)
+var sax4c = f("invoiceDescription", &iXlyB, nil, &t2, ks, &eax4c)
+var s8ZQ3 = f("chargeId", &iw5QF, nil, nil, ks, &e8ZQ3)
+var sz5b3 = f("chargeAmount", &iOqrb, nil, nil, ks, &ez5b3)
+var sJzLJ = f("currencyCode", &iqulV, nil, nil, ks, &eJzLJ)
+var s97YP = f("invoiceId", &i7ggK, nil, nil, ks, &e97YP)
+var sbiU7 = f("createdAt", &pTimestamp, nil, nil, kt, &ebiU7)
+var sTUG7 = f("updatedAt", &pTimestamp, nil, nil, kt, &eTUG7)
+var sH2JZ = s(&iH2JZ, &mH2JZ, nil, kT, &eH2JZ)
+var sOKmG = f("agreementRequestId", &iiq0Q, nil, nil, ks, &eOKmG)
+var s7Gf3 = f("maxResults", &iXYwW, nil, nil, ki, &e7Gf3)
+var s2YOJ = f("nextToken", &iEW8R, nil, nil, ks, &e2YOJ)
+var sWMBt = s(&iWMBt, &mWMBt, nil, kT, &eWMBt)
+var s4jAw = f("items", &i5Rsx, &m5Rsx, nil, kL, &e4jAw)
+var sXXsa = f("nextToken", &iEW8R, nil, nil, ks, &eXXsa)
+var sVSgk = s(&iVSgk, &mVSgk, nil, kT, &eVSgk)
+var sFMz9 = f("agreementRequestId", &iiq0Q, nil, nil, ks, &eFMz9)
+var salLi = s(&ialLi, &malLi, nil, kT, &ealLi)
+var shvKa = f("agreementRequestId", &iiq0Q, nil, nil, ks, &ehvKa)
+var syKkJ = f("agreementType", &ioHZJ, nil, nil, ks, &eyKkJ)
+var sWwcr = f("status", &iur7H, &mur7H, nil, ke, &eWwcr)
+var suZsL = f("approvalRequirement", &iRfpC, &mRfpC, nil, ke, &euZsL)
+var sGdzP = f("agreementId", &ieUog, nil, nil, ks, &eGdzP)
+var ss8ea = f("intent", &iCRRY, &mCRRY, nil, ke, &es8ea)
+var sXBuK = f("createdAt", &inIVj, nil, nil, kt, &eXBuK)
+var sYoPP = f("chargeSummary", &iBZJI, &mBZJI, nil, kT, &eYoPP)
+var sdjYZ = f("proposer", &ihz42, &mhz42, nil, kT, &edjYZ)
+var sGLYo = f("proposalSummary", &ihYRi, &mhYRi, nil, kT, &eGLYo)
+var sciZL = s(&iciZL, &mciZL, nil, kT, &eciZL)
+var sBa4h = f("agreementRequestId", &iiq0Q, nil, nil, ks, &eBa4h)
+var slXIY = f("maxResults", &i2Wtg, nil, nil, ki, &elXIY)
+var sCWgC = f("nextToken", &iEW8R, nil, nil, ks, &eCWgC)
+var sO27B = s(&iO27B, &mO27B, nil, kT, &eO27B)
+var snKi6 = f("terms", &iEHtP, &mEHtP, nil, kL, &enKi6)
+var s7AuF = f("nextToken", &iEW8R, nil, nil, ks, &e7AuF)
+var s88Z5 = s(&i88Z5, &m88Z5, nil, kT, &e88Z5)
+var sMNc4 = f("agreementId", &ieUog, nil, nil, ks, &eMNc4)
+var sUvEc = f("maxResults", &iXYwW, nil, nil, ki, &eUvEc)
+var soXEJ = f("nextToken", &iEW8R, nil, nil, ks, &eoXEJ)
+var s9ZaE = s(&i9ZaE, &m9ZaE, nil, kT, &e9ZaE)
+var sUrBv = f("acceptedTerms", &iU2nd, &mU2nd, nil, kL, &eUrBv)
+var s6inw = f("nextToken", &iEW8R, nil, nil, ks, &e6inw)
+var sTJ0a = s(&iTJ0a, &mTJ0a, nil, kT, &eTJ0a)
+var sexus = f("agreementId", &iVBGh, nil, nil, ks, &eexus)
+var sZSxe = f("billingAdjustmentRequestId", &inOqi, nil, nil, ks, &eZSxe)
+var sjguq = s(&ijguq, &mjguq, nil, kT, &ejguq)
+var sG30V = f("billingAdjustmentRequestId", &inOqi, nil, nil, ks, &eG30V)
+var sSRCv = f("agreementId", &iVBGh, nil, nil, ks, &eSRCv)
+var sNzd2 = f("adjustmentReasonCode", &ihpMY, &mhpMY, nil, ke, &eNzd2)
+var sD4K3 = f("description", &pString, nil, nil, ks, &eD4K3)
+var sLBWm = f("originalInvoiceId", &i7ggK, nil, nil, ks, &eLBWm)
+var sRHbk = f("adjustmentAmount", &iOqrb, nil, nil, ks, &eRHbk)
+var sXMrN = f("currencyCode", &iqulV, nil, nil, ks, &eXMrN)
+var shSW3 = f("status", &iCU8w, &mCU8w, nil, ke, &ehSW3)
+var sB1EM = f("statusMessage", &iNcLB, nil, nil, ks, &eB1EM)
+var sJsX3 = f("createdAt", &inIVj, nil, nil, kt, &eJsX3)
+var sKQef = f("updatedAt", &inIVj, nil, nil, kt, &eKQef)
+var svdJV = s(&ivdJV, &mvdJV, nil, kT, &evdJV)
+var syVeC = f("catalog", &iefW5, nil, nil, ks, &eyVeC)
+var seKOg = f("partyType", &isMRK, &msMRK, nil, ke, &eeKOg)
+var szbnj = f("agreementRequestId", &iiq0Q, nil, nil, ks, &ezbnj)
+var sUiw4 = f("approvalType", &iLGAz, &mLGAz, nil, ke, &eUiw4)
+var svJvH = f("status", &ihI13, &mhI13, nil, ke, &evJvH)
+var sSHSL = f("maxResults", &iXYwW, nil, nil, ki, &eSHSL)
+var s4hfo = f("nextToken", &iEW8R, nil, nil, ks, &e4hfo)
+var suD69 = s(&iuD69, &muD69, nil, kT, &euD69)
+var suMML = f("items", &iEQ3D, &mEQ3D, nil, kL, &euMML)
+var seppr = f("nextToken", &iEW8R, nil, nil, ks, &eeppr)
+var syH6N = s(&iyH6N, &myH6N, nil, kT, &eyH6N)
+var sXkER = f("partyType", &iBkU6, nil, nil, ks, &eXkER)
+var sb9S3 = f("agreementId", &iVBGh, nil, nil, ks, &eb9S3)
+var s2uwC = f("status", &iBdWc, &mBdWc, nil, ke, &e2uwC)
+var sZYU1 = f("agreementType", &ioHZJ, nil, nil, ks, &eZYU1)
+var sUrKj = f("catalog", &iefW5, nil, nil, ks, &eUrKj)
+var sVsMZ = f("maxResults", &iXYwW, nil, nil, ki, &eVsMZ)
+var sAEng = f("nextToken", &iEW8R, nil, nil, ks, &eAEng)
+var stcui = s(&itcui, &mtcui, nil, kT, &etcui)
+var seVyh = f("nextToken", &iEW8R, nil, nil, ks, &eeVyh)
+var s1yKX = f("items", &ixbAC, &mxbAC, nil, kL, &e1yKX)
+var sreqp = s(&ireqp, &mreqp, nil, kT, &ereqp)
+var sIqUC = f("catalog", &iefW5, nil, nil, ks, &eIqUC)
+var s24zk = f("agreementId", &ieUog, nil, nil, ks, &e24zk)
+var sgKpE = f("agreementType", &ioHZJ, nil, nil, ks, &egKpE)
+var sZscp = f("maxResults", &iXYwW, nil, nil, ki, &eZscp)
+var sCuhc = f("nextToken", &iEW8R, nil, nil, ks, &eCuhc)
+var sXpF0 = s(&iXpF0, &mXpF0, nil, kT, &eXpF0)
+var sZ5Gc = f("items", &iaYUV, &maYUV, nil, kL, &eZ5Gc)
+var sASqw = f("nextToken", &iEW8R, nil, nil, ks, &eASqw)
+var smjEG = s(&imjEG, &mmjEG, nil, kT, &emjEG)
+var sLye9 = f("agreementId", &ieUog, nil, nil, ks, &eLye9)
+var sbx5a = f("groupBy", &iNFyz, &mNFyz, nil, ke, &ebx5a)
+var sGtY0 = f("invoiceId", &ieUog, nil, nil, ks, &eGtY0)
+var ssta6 = f("invoiceType", &ibKUb, &mbKUb, nil, ke, &esta6)
+var smFLP = f("invoiceBillingPeriod", &iQ2tE, &mQ2tE, nil, kT, &emFLP)
+var stY8z = f("beforeIssuedTime", &inIVj, nil, nil, kt, &etY8z)
+var sYMCR = f("afterIssuedTime", &inIVj, nil, nil, kt, &eYMCR)
+var sYiB5 = f("maxResults", &iXYwW, nil, nil, ki, &eYiB5)
+var s6OBd = f("nextToken", &iEW8R, nil, nil, ks, &e6OBd)
+var ssiXO = s(&isiXO, &msiXO, nil, kT, &esiXO)
+var sKw4N = f("agreementInvoiceLineItemGroupSummaries", &i8jJF, &m8jJF, nil, kL, &eKw4N)
+var sZwNG = f("nextToken", &iEW8R, nil, nil, ks, &eZwNG)
+var scf92 = s(&icf92, &mcf92, nil, kT, &ecf92)
+var sl6Oh = f("partyType", &iBkU6, nil, nil, ks, &el6Oh)
+var srriQ = f("agreementType", &ioHZJ, nil, nil, ks, &erriQ)
+var sA55X = f("catalog", &iefW5, nil, nil, ks, &eA55X)
+var sr9S4 = f("agreementId", &iVBGh, nil, nil, ks, &er9S4)
+var szlPR = f("status", &iaHI2, &maHI2, nil, ke, &ezlPR)
+var sxppC = f("maxResults", &iXYwW, nil, nil, ki, &exppC)
+var sDYkA = f("nextToken", &iEW8R, nil, nil, ks, &eDYkA)
+var sa2mb = s(&ia2mb, &ma2mb, nil, kT, &ea2mb)
+var stAAG = f("nextToken", &iEW8R, nil, nil, ks, &etAAG)
+var sQeBB = f("items", &iBcCh, &mBcCh, nil, kL, &eQeBB)
+var sQwcX = s(&iQwcX, &mQwcX, nil, kT, &eQwcX)
+var sh0gA = f("catalog", &iefW5, nil, nil, ks, &eh0gA)
+var sboCA = f("status", &iur7H, &mur7H, nil, ke, &eboCA)
+var sjcGh = f("resourceId", &ieUog, nil, nil, ks, &ejcGh)
+var sSQYd = f("maxResults", &iXYwW, nil, nil, ki, &eSQYd)
+var scYGG = f("nextToken", &iEW8R, nil, nil, ks, &ecYGG)
+var swNPz = s(&iwNPz, &mwNPz, nil, kT, &ewNPz)
+var spV1u = f("items", &iTgUG, &mTgUG, nil, kL, &epV1u)
+var sXPj0 = f("nextToken", &iEW8R, nil, nil, ks, &eXPj0)
+var skZC1 = s(&ikZC1, &mkZC1, nil, kT, &ekZC1)
+var stgaz = f("agreementId", &iVBGh, nil, nil, ks, &etgaz)
+var sXGBE = f("status", &iCU8w, &mCU8w, nil, ke, &eXGBE)
+var sRNqe = f("createdAfter", &inIVj, nil, nil, kt, &eRNqe)
+var sPnUb = f("createdBefore", &inIVj, nil, nil, kt, &ePnUb)
+var sRmJP = f("maxResults", &iXYwW, nil, nil, ki, &eRmJP)
+var shitt = f("catalog", &iefW5, nil, nil, ks, &ehitt)
+var s0iT4 = f("agreementType", &ioHZJ, nil, nil, ks, &e0iT4)
+var szgMP = f("nextToken", &iEW8R, nil, nil, ks, &ezgMP)
+var sXMRt = s(&iXMRt, &mXMRt, nil, kT, &eXMRt)
+var sm15r = f("nextToken", &iEW8R, nil, nil, ks, &em15r)
+var sxea1 = f("items", &ihtRg, &mhtRg, nil, kL, &exea1)
+var sVQlD = s(&iVQlD, &mVQlD, nil, kT, &eVQlD)
+var sM56G = f("buyerAgreementApprovalRejectionInput", &iQCnf, &mQCnf, nil, kT, &eM56G)
+var sFSGb = s(&iFSGb, nil, nil, kT, &eFSGb)
+var sSkRl = s(&iSkRl, &mSkRl, nil, kT, &eSkRl)
+var sKQ3U = f("agreementId", &iVBGh, nil, nil, ks, &eKQ3U)
+var sSbVL = f("agreementCancellationRequestId", &iRQQW, nil, nil, ks, &eSbVL)
+var sUhoJ = f("rejectionReason", &iuf8O, nil, &t2, ks, &eUhoJ)
+var sv5mi = s(&iv5mi, &mv5mi, nil, kT, &ev5mi)
+var sapo8 = f("agreementId", &iVBGh, nil, nil, ks, &eapo8)
+var sAM7Q = f("agreementCancellationRequestId", &iRQQW, nil, nil, ks, &eAM7Q)
+var sD0Vk = f("status", &iBdWc, &mBdWc, nil, ke, &eD0Vk)
+var saKCm = f("statusMessage", &i6Igj, nil, nil, ks, &eaKCm)
+var schcZ = f("reasonCode", &iX3nT, &mX3nT, nil, ke, &echcZ)
+var sO9Yy = f("description", &iMHa0, nil, &t2, ks, &eO9Yy)
+var sqYar = f("createdAt", &inIVj, nil, nil, kt, &eqYar)
+var stsNE = f("updatedAt", &inIVj, nil, nil, kt, &etsNE)
+var sc2cJ = s(&ic2cJ, &mc2cJ, nil, kT, &ec2cJ)
+var slr9Z = f("paymentRequestId", &iFmf4, nil, nil, ks, &elr9Z)
+var sEwIk = f("agreementId", &iVBGh, nil, nil, ks, &eEwIk)
+var sDEE4 = f("rejectionReason", &id40V, nil, nil, ks, &eDEE4)
+var srSUI = s(&irSUI, &mrSUI, nil, kT, &erSUI)
+var sn1Zi = f("paymentRequestId", &iFmf4, nil, nil, ks, &en1Zi)
+var s2PyD = f("agreementId", &iVBGh, nil, nil, ks, &e2PyD)
+var sXYmL = f("status", &iaHI2, &maHI2, nil, ke, &eXYmL)
+var saXJA = f("statusMessage", &iUDzg, nil, nil, ks, &eaXJA)
+var sAVcW = f("name", &iCw75, nil, nil, ks, &eAVcW)
+var sUU11 = f("description", &i34yu, nil, &t2, ks, &eUU11)
+var sJuBy = f("chargeAmount", &iOqrb, nil, nil, ks, &eJuBy)
+var sQzNh = f("currencyCode", &iqulV, nil, nil, ks, &eQzNh)
+var si4iJ = f("createdAt", &pTimestamp, nil, nil, kt, &ei4iJ)
+var sLbql = f("updatedAt", &pTimestamp, nil, nil, kt, &eLbql)
+var sDZGi = s(&iDZGi, &mDZGi, nil, kT, &eDZGi)
+var sBB3Y = f("catalog", &iefW5, nil, nil, ks, &eBB3Y)
+var sVvYP = f("filters", &iWXeG, &mWXeG, nil, kL, &eVvYP)
+var sjC0J = f("sort", &ipXPs, &mpXPs, nil, kT, &ejC0J)
+var s7VB5 = f("maxResults", &iXYwW, nil, nil, ki, &e7VB5)
+var spVm8 = f("nextToken", &iEW8R, nil, nil, ks, &epVm8)
+var svgda = s(&ivgda, &mvgda, nil, kT, &evgda)
+var sP9n6 = f("agreementViewSummaries", &i2FFV, &m2FFV, nil, kL, &eP9n6)
+var s7ZP8 = f("nextToken", &iEW8R, nil, nil, ks, &e7ZP8)
+var sMhfx = s(&iMhfx, &mMhfx, nil, kT, &eMhfx)
+var sIEoC = f("agreementId", &iVBGh, nil, nil, ks, &eIEoC)
+var sAEPp = f("reasonCode", &iX3nT, &mX3nT, nil, ke, &eAEPp)
+var sJQAs = f("clientToken", &iMQq9, nil, nil, ks, &eJQAs)
+var skVmm = f("description", &iMHa0, nil, &t2, ks, &ekVmm)
+var sgcSw = s(&igcSw, &mgcSw, nil, kT, &egcSw)
+var sXNoV = f("agreementId", &iVBGh, nil, nil, ks, &eXNoV)
+var svVkp = f("agreementCancellationRequestId", &iRQQW, nil, nil, ks, &evVkp)
+var s0MW9 = f("status", &iBdWc, &mBdWc, nil, ke, &e0MW9)
+var sjjKN = f("reasonCode", &iX3nT, &mX3nT, nil, ke, &ejjKN)
+var sNF8k = f("description", &iMHa0, nil, &t2, ks, &eNF8k)
+var sqH80 = f("createdAt", &inIVj, nil, nil, kt, &eqH80)
+var sv4rO = f("updatedAt", &inIVj, nil, nil, kt, &ev4rO)
+var sBgag = s(&iBgag, &mBgag, nil, kT, &eBgag)
+var saEne = f("clientToken", &iMQq9, nil, nil, ks, &eaEne)
+var s7L31 = f("agreementId", &iVBGh, nil, nil, ks, &e7L31)
+var stIBh = f("termId", &ivKub, nil, nil, ks, &etIBh)
+var s83te = f("name", &iCw75, nil, nil, ks, &e83te)
+var s7Njs = f("chargeAmount", &iOqrb, nil, nil, ks, &e7Njs)
+var s9L0Z = f("description", &i34yu, nil, &t2, ks, &e9L0Z)
+var sZHrp = f("invoiceDescription", &iXlyB, nil, &t2, ks, &eZHrp)
+var sUH5M = s(&iUH5M, &mUH5M, nil, kT, &eUH5M)
+var ssRxB = f("paymentRequestId", &iFmf4, nil, nil, ks, &esRxB)
+var se4Pw = f("agreementId", &iVBGh, nil, nil, ks, &ee4Pw)
+var sburR = f("status", &iaHI2, &maHI2, nil, ke, &eburR)
+var sIDV7 = f("name", &iCw75, nil, nil, ks, &eIDV7)
+var sDfoe = f("description", &i34yu, nil, &t2, ks, &eDfoe)
+var sxko5 = f("invoiceDescription", &iXlyB, nil, &t2, ks, &exko5)
+var sNCF5 = f("chargeAmount", &iOqrb, nil, nil, ks, &eNCF5)
+var sdjOG = f("currencyCode", &iqulV, nil, nil, ks, &edjOG)
+var ss1yT = f("createdAt", &inIVj, nil, nil, kt, &es1yT)
+var s1Des = s(&i1Des, &m1Des, nil, kT, &e1Des)
+var sXwHC = f("agreementRequestId", &iiq0Q, nil, nil, ks, &eXwHC)
+var sRjVh = f("planInputs", &iDx8j, &mDx8j, nil, kL, &eRjVh)
+var sTd8o = f("purchaseOrders", &itmxe, &mtmxe, nil, kL, &eTd8o)
+var sZJET = s(&iZJET, &mZJET, nil, kT, &eZJET)
+var shxG4 = f("approvalSummaries", &iEQ3D, &mEQ3D, nil, kL, &ehxG4)
+var sl3o6 = s(&il3o6, &ml3o6, nil, kT, &el3o6)
+var sLVoS = f("purchaseOrders", &i2QlW, &m2QlW, nil, kL, &eLVoS)
+var ssxe0 = s(&isxe0, nil, nil, kT, &esxe0)
+
+var AcceptAgreementApproval = &sgLzC
+
+var AcceptAgreementCancellationRequest = &sqB97
+
+var AcceptAgreementPaymentRequest = &sgtZS
+
+var AcceptAgreementRequest = &sf12v
+
+var BatchCreateBillingAdjustmentRequest = &sDWfy
+
+var CancelAgreement = &stn0e
+
+var CancelAgreementCancellationRequest = &sBT38
+
+var CancelAgreementPaymentRequest = &sZGOS
+
+var CancelAgreementRequest = &sKjFx
+
+var CreateAgreementRequest = &sItEH
+
+var DescribeAgreement = &sWfDf
+
+var GetAgreementApproval = &sbQmh
+
+var GetAgreementCancellationRequest = &sZBya
+
+var GetAgreementContacts = &s70QP
+
+var GetAgreementEntitlements = &scyta
+
+var GetAgreementPaymentRequest = &sEI6R
+
+var GetAgreementRequest = &sdes5
+
+var GetAgreementRequestApprovalPlans = &sPSh5
+
+var GetAgreementRequestTerms = &syaWi
+
+var GetAgreementTerms = &sgcNy
+
+var GetBillingAdjustmentRequest = &sE6HU
+
+var ListAgreementApprovals = &sBwLr
+
+var ListAgreementCancellationRequests = &sQmgD
+
+var ListAgreementCharges = &szOfF
+
+var ListAgreementInvoiceLineItems = &sgJhn
+
+var ListAgreementPaymentRequests = &s943i
+
+var ListAgreementRequests = &sM0AI
+
+var ListBillingAdjustmentRequests = &sTHAP
+
+var RejectAgreementApproval = &s1NLZ
+
+var RejectAgreementCancellationRequest = &srKQV
+
+var RejectAgreementPaymentRequest = &s5Sw3
+
+var SearchAgreements = &s3CBA
+
+var SendAgreementCancellationRequest = &s8h5e
+
+var SendAgreementPaymentRequest = &slIbW
+
+var StartAgreementApprovals = &sgoZU
+
+var UpdatePurchaseOrders = &s9Zxj
+
+var _AWSMPCommerceService_v20200301 = &site1
+
+var AcceptedTerm = &sIqV8
+var AcceptedTerm_legalTerm = &sBVYZ
+var AcceptedTerm_supportTerm = &sCZue
+var AcceptedTerm_renewalTerm = &s53Ah
+var AcceptedTerm_usageBasedPricingTerm = &s16gG
+var AcceptedTerm_configurableUpfrontPricingTerm = &svyYV
+var AcceptedTerm_byolPricingTerm = &slXid
+var AcceptedTerm_recurringPaymentTerm = &sexTn
+var AcceptedTerm_validityTerm = &sipFV
+var AcceptedTerm_paymentScheduleTerm = &sPe0d
+var AcceptedTerm_freeTrialPricingTerm = &snhd6
+var AcceptedTerm_fixedUpfrontPricingTerm = &sKuC2
+var AcceptedTerm_variablePaymentTerm = &ser5h
+var AcceptedTerm_netPaymentTerm = &syuBD
+var AcceptedTerm_discountPricingTerm = &sOi07
+var AcceptedTerm_commitmentTerm = &s0p0J
+
+var _AcceptedTermList = &sU2nd
+var _AcceptedTermList_member = &swBgn
+
+var Acceptor = &sD2uo
+var Acceptor_accountId = &svk4S
+
+var AcceptorContact = &sCaxq
+var AcceptorContact_firstName = &sVy83
+var AcceptorContact_lastName = &s5KVX
+var AcceptorContact_emailAddress = &s50HE
+var AcceptorContact_companyName = &sin7M
+var AcceptorContact_countryCode = &sZCLi
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_requestId = &sEXVl
+var AccessDeniedException_message = &seVOu
+var AccessDeniedException_reason = &sJlvb
+
+var AccessDeniedExceptionReason = &sL5m1
+var AccessDeniedExceptionReason_INVALID_ACCOUNT_STATE = &se1y4
+var AccessDeniedExceptionReason_DENIED_BY_PRIVATE_MARKETPLACE_POLICY = &sOdwj
+var AccessDeniedExceptionReason_FAILED_KYC_COMPLIANCE = &ssVM1
+var AccessDeniedExceptionReason_MISSING_MFA = &sTYqf
+var AccessDeniedExceptionReason_INVALID_ACCESS = &sFuM1
+
+var _AgreementApprovalDeployedOnAws = &sCXiE
+
+var _AgreementApprovalId = &sWpuL
+
+var _AgreementApprovalLevelName = &so5p1
+
+var _AgreementApprovalName = &s5R3i
+
+var _AgreementApprovalNote = &s0rjg
+
+var _AgreementApprovalOfferId = &sh3xq
+
+var _AgreementApprovalOfferSetId = &sH8le
+
+var AgreementApprovalPartyType = &ssMRK
+var AgreementApprovalPartyType_REQUESTER = &sRRn8
+var AgreementApprovalPartyType_AWS_ORGANIZATION_ADMIN = &sFx3o
+
+var AgreementApprovalPlan = &spA2e
+var AgreementApprovalPlan_buyerAgreementApprovalPlan = &se4AM
+
+var AgreementApprovalPlanInput = &sBS2d
+var AgreementApprovalPlanInput_buyerAgreementApprovalPlanInput = &sa7Nz
+
+var _AgreementApprovalPlanInputs = &sDx8j
+var _AgreementApprovalPlanInputs_member = &snSrj
+
+var _AgreementApprovalPlanName = &s82sN
+
+var _AgreementApprovalPlanReference = &sE17X
+
+var _AgreementApprovalPlans = &s5Rsx
+var _AgreementApprovalPlans_member = &sQows
+
+var AgreementApprovalProposalSummary = &srpfl
+var AgreementApprovalProposalSummary_offerId = &sESgj
+var AgreementApprovalProposalSummary_offerSetId = &saWV5
+var AgreementApprovalProposalSummary_resources = &s0GHS
+var AgreementApprovalProposalSummary_visibilityScope = &sawik
+
+var AgreementApprovalProposer = &sLjiB
+var AgreementApprovalProposer_accountId = &si0ha
+var AgreementApprovalProposer_legalName = &snkHu
+
+var AgreementApprovalPurchaseOrder = &sSfOn
+var AgreementApprovalPurchaseOrder_chargeId = &sXzB6
+var AgreementApprovalPurchaseOrder_purchaseOrderReference = &sCfBI
+
+var _AgreementApprovalPurchaseOrders = &stmxe
+var _AgreementApprovalPurchaseOrders_member = &sii0j
+
+var AgreementApprovalRequester = &sHaIT
+var AgreementApprovalRequester_accountId = &sOBqk
+
+var AgreementApprovalResource = &sNyWV
+var AgreementApprovalResource_id = &sXVuM
+var AgreementApprovalResource_type = &sNWHt
+var AgreementApprovalResource_name = &sNLMV
+var AgreementApprovalResource_deployedOnAws = &scNMl
+
+var _AgreementApprovalResourceId = &sialv
+
+var _AgreementApprovalResourceName = &smxG6
+
+var _AgreementApprovalResources = &sdmQZ
+var _AgreementApprovalResources_member = &scuFb
+
+var _AgreementApprovalResourceType = &sIe1f
+
+var AgreementApprovalStatus = &shI13
+var AgreementApprovalStatus_PENDING_APPROVAL = &sOnNV
+var AgreementApprovalStatus_APPROVED = &sRRre
+var AgreementApprovalStatus_REJECTED = &sLwsE
+var AgreementApprovalStatus_EXPIRED = &sZR1s
+var AgreementApprovalStatus_CANCELLED = &sHCso
+
+var _AgreementApprovalSummaries = &sEQ3D
+var _AgreementApprovalSummaries_member = &sRowT
+
+var AgreementApprovalSummary = &sFjqx
+var AgreementApprovalSummary_approvalType = &s8qGW
+var AgreementApprovalSummary_agreementRequestId = &sGkCR
+var AgreementApprovalSummary_agreementApprovalId = &sJrrM
+var AgreementApprovalSummary_name = &sfduG
+var AgreementApprovalSummary_status = &sRvPl
+var AgreementApprovalSummary_createdAt = &sC0hc
+var AgreementApprovalSummary_updatedAt = &snVFY
+var AgreementApprovalSummary_startedAt = &s361D
+var AgreementApprovalSummary_expiresAt = &sA1Q3
+var AgreementApprovalSummary_approvalNeededBy = &sxGms
+
+var AgreementApprovalType = &sLGAz
+var AgreementApprovalType_BUYER_AGREEMENT_APPROVAL = &srkiL
+
+var _AgreementCancellationRequestCancellationReason = &sKIyp
+
+var _AgreementCancellationRequestDescription = &sMHa0
+
+var _AgreementCancellationRequestId = &sRQQW
+
+var AgreementCancellationRequestReasonCode = &sX3nT
+var AgreementCancellationRequestReasonCode_INCORRECT_TERMS_ACCEPTED = &sj8Yt
+var AgreementCancellationRequestReasonCode_REPLACING_AGREEMENT = &sD5pR
+var AgreementCancellationRequestReasonCode_TEST_AGREEMENT = &sxNFY
+var AgreementCancellationRequestReasonCode_ALTERNATIVE_PROCUREMENT_CHANNEL = &sguR4
+var AgreementCancellationRequestReasonCode_PRODUCT_DISCONTINUED = &sQtQZ
+var AgreementCancellationRequestReasonCode_UNINTENDED_RENEWAL = &s7GNK
+var AgreementCancellationRequestReasonCode_BUYER_DISSATISFACTION = &s29pU
+var AgreementCancellationRequestReasonCode_OTHER = &sd21V
+
+var _AgreementCancellationRequestRejectionReason = &suf8O
+
+var AgreementCancellationRequestStatus = &sBdWc
+var AgreementCancellationRequestStatus_PENDING_APPROVAL = &sbpoK
+var AgreementCancellationRequestStatus_APPROVED = &sa0va
+var AgreementCancellationRequestStatus_REJECTED = &smsxt
+var AgreementCancellationRequestStatus_CANCELLED = &sQNAb
+var AgreementCancellationRequestStatus_VALIDATION_FAILED = &sVnOo
+
+var _AgreementCancellationRequestStatusMessage = &s6Igj
+
+var AgreementCancellationRequestSummary = &sjJAA
+var AgreementCancellationRequestSummary_agreementCancellationRequestId = &sahez
+var AgreementCancellationRequestSummary_agreementId = &sq29H
+var AgreementCancellationRequestSummary_status = &szoPX
+var AgreementCancellationRequestSummary_reasonCode = &siTNH
+var AgreementCancellationRequestSummary_agreementType = &seWgo
+var AgreementCancellationRequestSummary_catalog = &sF5ar
+var AgreementCancellationRequestSummary_createdAt = &szj2y
+var AgreementCancellationRequestSummary_updatedAt = &sKYOW
+
+var _AgreementCancellationRequestSummaryList = &sxbAC
+var _AgreementCancellationRequestSummaryList_member = &sxMBE
+
+var AgreementEntitlement = &sk3vp
+var AgreementEntitlement_resource = &sKKL1
+var AgreementEntitlement_type = &sW5r1
+var AgreementEntitlement_registrationToken = &s43BO
+var AgreementEntitlement_status = &sLRmT
+var AgreementEntitlement_statusReasonCode = &sK1gj
+var AgreementEntitlement_licenseArn = &sd3v0
+
+var _AgreementEntitlementList = &s5NjC
+var _AgreementEntitlementList_member = &sYBlj
+
+var AgreementEntitlementStatus = &sUVT2
+var AgreementEntitlementStatus_PROVISIONED = &s3HtB
+var AgreementEntitlementStatus_SCHEDULED = &sUFhL
+var AgreementEntitlementStatus_PENDING = &sOw2G
+var AgreementEntitlementStatus_FAILED = &sAVHR
+var AgreementEntitlementStatus_DEPROVISIONED = &su6Oq
+
+var AgreementEntitlementStatusReasonCode = &sggOY
+var AgreementEntitlementStatusReasonCode_PROVISIONING_IN_PROGRESS = &svsxq
+var AgreementEntitlementStatusReasonCode_FUTURE_START_DATE = &sMGTs
+var AgreementEntitlementStatusReasonCode_INVALID_PAYMENT_INSTRUMENT = &sTNcI
+var AgreementEntitlementStatusReasonCode_INCOMPATIBLE_CURRENCY = &sywoo
+var AgreementEntitlementStatusReasonCode_ACCOUNT_SUSPENDED = &szH2v
+var AgreementEntitlementStatusReasonCode_UNSUPPORTED_OPERATION = &sWIZK
+var AgreementEntitlementStatusReasonCode_AGREEMENT_INACTIVE = &sTSfA
+var AgreementEntitlementStatusReasonCode_AGREEMENT_ACTIVE = &sgGFw
+var AgreementEntitlementStatusReasonCode_PRODUCT_RESTRICTED = &s5tza
+var AgreementEntitlementStatusReasonCode_DEPROVISIONING_IN_PROGRESS = &suLXC
+
+var _AgreementId = &sVBGh
+
+var _AgreementInvoiceLineItemGroupSummaries = &s8jJF
+var _AgreementInvoiceLineItemGroupSummaries_member = &sisws
+
+var AgreementInvoiceLineItemGroupSummary = &s9YBO
+var AgreementInvoiceLineItemGroupSummary_agreementId = &spU6D
+var AgreementInvoiceLineItemGroupSummary_invoiceId = &sPjcJ
+var AgreementInvoiceLineItemGroupSummary_pricingCurrencyAmount = &sq0tE
+var AgreementInvoiceLineItemGroupSummary_invoiceBillingPeriod = &snifc
+var AgreementInvoiceLineItemGroupSummary_issuedTime = &s8qAs
+var AgreementInvoiceLineItemGroupSummary_invoiceType = &skPZ3
+var AgreementInvoiceLineItemGroupSummary_invoicingEntity = &sBroP
+
+var _AgreementProposalId = &sNVLn
+
+var _AgreementRequestId = &siq0Q
+
+var AgreementRequestStatus = &sur7H
+var AgreementRequestStatus_DRAFT = &sMe9f
+var AgreementRequestStatus_PENDING_APPROVAL = &s8f9C
+var AgreementRequestStatus_APPROVED = &ssEgC
+var AgreementRequestStatus_ACCEPTED = &spgyj
+var AgreementRequestStatus_REJECTED = &sUuA6
+var AgreementRequestStatus_CANCELLED = &s03Ba
+
+var AgreementRequestSummary = &saduZ
+var AgreementRequestSummary_agreementRequestId = &sYdmX
+var AgreementRequestSummary_agreementType = &slOpI
+var AgreementRequestSummary_status = &s1gKF
+var AgreementRequestSummary_agreementId = &s4q1J
+var AgreementRequestSummary_proposalSummary = &szOV4
+
+var _AgreementRequestSummaryList = &sTgUG
+var _AgreementRequestSummaryList_member = &spkfE
+
+var AgreementRequestTerm = &sxsxh
+var AgreementRequestTerm_legalTerm = &s0TIh
+var AgreementRequestTerm_supportTerm = &slnQD
+var AgreementRequestTerm_renewalTerm = &ssnK3
+var AgreementRequestTerm_usageBasedPricingTerm = &sojL6
+var AgreementRequestTerm_configurableUpfrontPricingTerm = &sf8qq
+var AgreementRequestTerm_byolPricingTerm = &suNCd
+var AgreementRequestTerm_recurringPaymentTerm = &s6W0L
+var AgreementRequestTerm_validityTerm = &smMPv
+var AgreementRequestTerm_paymentScheduleTerm = &shhbo
+var AgreementRequestTerm_freeTrialPricingTerm = &skjOr
+var AgreementRequestTerm_fixedUpfrontPricingTerm = &sGIJQ
+var AgreementRequestTerm_variablePaymentTerm = &sIC0f
+var AgreementRequestTerm_netPaymentTerm = &smq3h
+var AgreementRequestTerm_discountPricingTerm = &sbisr
+var AgreementRequestTerm_commitmentTerm = &sLKaM
+
+var _AgreementRequestTermList = &sEHtP
+var _AgreementRequestTermList_member = &srKSy
+
+var _AgreementRequestTermsMaxResults = &s2Wtg
+
+var _AgreementResourceType = &sLswi
+
+var AgreementStatus = &snsSL
+var AgreementStatus_ACTIVE = &shseu
+var AgreementStatus_ARCHIVED = &sV6Sc
+var AgreementStatus_CANCELLED = &s6VwX
+var AgreementStatus_EXPIRED = &sbqRs
+var AgreementStatus_RENEWED = &sGWXQ
+var AgreementStatus_REPLACED = &smuRC
+var AgreementStatus_ROLLED_BACK = &sdCk5
+var AgreementStatus_SUPERSEDED = &sEow5
+var AgreementStatus_TERMINATED = &sUXmW
+
+var _AgreementType = &soHZJ
+
+var AgreementViewSummary = &sn2yK
+var AgreementViewSummary_agreementId = &suzMn
+var AgreementViewSummary_acceptanceTime = &sB55Y
+var AgreementViewSummary_startTime = &sa9Eq
+var AgreementViewSummary_endTime = &sqtig
+var AgreementViewSummary_lastUpdateTime = &sFnRC
+var AgreementViewSummary_agreementType = &sW8tE
+var AgreementViewSummary_acceptor = &sLRLz
+var AgreementViewSummary_proposer = &sPc0j
+var AgreementViewSummary_proposalSummary = &smXLr
+var AgreementViewSummary_status = &soPgf
+var AgreementViewSummary_entitlements = &svdem
+var AgreementViewSummary_initialAgreementId = &sVMVi
+var AgreementViewSummary_endTimeBehaviorType = &sxCct
+var AgreementViewSummary_endTimeBehaviorReasonCode = &sjRUh
+var AgreementViewSummary_freeTrialEndTime = &sYBoG
+var AgreementViewSummary_includesContactOfType = &su0A7
+
+var _AgreementViewSummaryList = &s2FFV
+var _AgreementViewSummaryList_member = &srVgM
+
+var ApprovalRequirement = &sRfpC
+var ApprovalRequirement_REQUIRED = &sELia
+var ApprovalRequirement_NOT_REQUIRED = &spPqG
+
+var Approver = &soheb
+var Approver_emailApprover = &sW0Dn
+var Approver_procurementToolApprover = &s4C1Z
+var Approver_awsOrganizationAdminApprover = &sAD52
+
+var _ApproverName = &svr5S
+
+var ApproverOutcome = &sFeX6
+var ApproverOutcome_emailApproverOutcome = &s5ceB
+var ApproverOutcome_procurementToolApproverOutcome = &swu2t
+var ApproverOutcome_awsOrganizationApproverOutcome = &sNXfY
+
+var _ApproverOutcomeId = &sANL5
+
+var ApproverOutcomeStatus = &sKsEj
+var ApproverOutcomeStatus_QUEUED = &sGk8b
+var ApproverOutcomeStatus_PENDING_APPROVAL = &sKrH7
+var ApproverOutcomeStatus_APPROVED = &svI9T
+var ApproverOutcomeStatus_REJECTED = &sxkn5
+var ApproverOutcomeStatus_EXPIRED = &sUFwn
+var ApproverOutcomeStatus_SKIPPED = &sSeuK
+
+var _AWSAccountId = &sGvNC
+
+var _AwsArn = &sumvI
+
+var AwsOrganizationAdminApprover = &spQpT
+var AwsOrganizationAdminApprover_organizationId = &sWDaw
+
+var AwsOrganizationApproverOutcome = &s204q
+var AwsOrganizationApproverOutcome_note = &sqBj1
+var AwsOrganizationApproverOutcome_status = &s0jCj
+var AwsOrganizationApproverOutcome_updatedAt = &s2rKh
+var AwsOrganizationApproverOutcome_approverOutcomeId = &sWcpx
+var AwsOrganizationApproverOutcome_purchaseOrders = &sTpzi
+
+var _AWSRegion = &saCo3
+
+var BatchCreateBillingAdjustmentError = &s6Ke9
+var BatchCreateBillingAdjustmentError_code = &sBZvn
+var BatchCreateBillingAdjustmentError_message = &sOdhR
+var BatchCreateBillingAdjustmentError_clientToken = &sQC82
+
+var _BatchCreateBillingAdjustmentErrorList = &sqt2a
+var _BatchCreateBillingAdjustmentErrorList_member = &s6MQn
+
+var BatchCreateBillingAdjustmentItem = &sDjPw
+var BatchCreateBillingAdjustmentItem_billingAdjustmentRequestId = &svFpz
+var BatchCreateBillingAdjustmentItem_clientToken = &s3r3z
+
+var _BatchCreateBillingAdjustmentItemList = &sjkh0
+var _BatchCreateBillingAdjustmentItemList_member = &swAsW
+
+var BatchCreateBillingAdjustmentRequestEntry = &susjp
+var BatchCreateBillingAdjustmentRequestEntry_agreementId = &spWyD
+var BatchCreateBillingAdjustmentRequestEntry_originalInvoiceId = &sv6zf
+var BatchCreateBillingAdjustmentRequestEntry_adjustmentAmount = &sADZe
+var BatchCreateBillingAdjustmentRequestEntry_currencyCode = &s09gB
+var BatchCreateBillingAdjustmentRequestEntry_adjustmentReasonCode = &sQKGz
+var BatchCreateBillingAdjustmentRequestEntry_description = &sgVDf
+var BatchCreateBillingAdjustmentRequestEntry_clientToken = &sW5z3
+
+var _BatchCreateBillingAdjustmentRequestEntryList = &s9Mfn
+var _BatchCreateBillingAdjustmentRequestEntryList_member = &sHmJA
+
+var _BillingAdjustmentDescription = &snb6F
+
+var BillingAdjustmentErrorCode = &sandI
+var BillingAdjustmentErrorCode_CONFLICT_EXCEPTION = &sMJoN
+var BillingAdjustmentErrorCode_VALIDATION_EXCEPTION = &sH8Wr
+var BillingAdjustmentErrorCode_RESOURCE_NOT_FOUND_EXCEPTION = &s45wj
+var BillingAdjustmentErrorCode_INTERNAL_FAILURE = &sHMMm
+
+var BillingAdjustmentReasonCode = &shpMY
+var BillingAdjustmentReasonCode_INCORRECT_TERMS_ACCEPTED = &s6Jva
+var BillingAdjustmentReasonCode_INCORRECT_METERING = &sf0KR
+var BillingAdjustmentReasonCode_TEST_ENVIRONMENT_CHARGES = &sAxag
+var BillingAdjustmentReasonCode_ALTERNATIVE_PROCUREMENT_CHANNEL = &sNiQS
+var BillingAdjustmentReasonCode_UNINTENDED_RENEWAL = &sw3W4
+var BillingAdjustmentReasonCode_BUYER_DISSATISFACTION = &sXA0L
+var BillingAdjustmentReasonCode_OTHER = &swPHa
+
+var _BillingAdjustmentRequestId = &snOqi
+
+var BillingAdjustmentStatus = &sCU8w
+var BillingAdjustmentStatus_PENDING = &sn3M2
+var BillingAdjustmentStatus_VALIDATION_FAILED = &sMzYX
+var BillingAdjustmentStatus_COMPLETED = &svft8
+
+var _BillingAdjustmentStatusMessage = &sNcLB
+
+var BillingAdjustmentSummary = &sd4WQ
+var BillingAdjustmentSummary_billingAdjustmentRequestId = &smBrr
+var BillingAdjustmentSummary_originalInvoiceId = &s73iU
+var BillingAdjustmentSummary_adjustmentAmount = &sVcbv
+var BillingAdjustmentSummary_currencyCode = &s7JZG
+var BillingAdjustmentSummary_status = &sqIWj
+var BillingAdjustmentSummary_agreementId = &sq9P1
+var BillingAdjustmentSummary_createdAt = &sxZWw
+var BillingAdjustmentSummary_updatedAt = &sPncJ
+var BillingAdjustmentSummary_agreementType = &sBnsF
+var BillingAdjustmentSummary_catalog = &sdroF
+
+var _BillingAdjustmentSummaryList = &shtRg
+var _BillingAdjustmentSummaryList_member = &spcGe
+
+var _Boolean = &sQ92R
+
+var _BoundedString = &sFXf9
+
+var BuyerAgreementApproval = &ssBgw
+var BuyerAgreementApproval_approvalType = &s90F7
+var BuyerAgreementApproval_agreementApprovalId = &spOKg
+var BuyerAgreementApproval_name = &sHQfx
+var BuyerAgreementApproval_agreementRequestId = &suDVM
+var BuyerAgreementApproval_status = &s2cc9
+var BuyerAgreementApproval_requester = &sQXxI
+var BuyerAgreementApproval_createdAt = &sjEzF
+var BuyerAgreementApproval_updatedAt = &sZ8rB
+var BuyerAgreementApproval_startedAt = &s7RQ7
+var BuyerAgreementApproval_expiresAt = &sxRf1
+var BuyerAgreementApproval_approvalNeededBy = &sxvsT
+var BuyerAgreementApproval_levels = &sHNG4
+var BuyerAgreementApproval_planInput = &sgzL4
+var BuyerAgreementApproval_proposer = &slT3T
+var BuyerAgreementApproval_proposalSummary = &sEoUq
+
+var BuyerAgreementApprovalApproverInput = &sfcEK
+var BuyerAgreementApprovalApproverInput_agreementApprovalId = &sdVlz
+var BuyerAgreementApprovalApproverInput_purchaseOrders = &sBM5l
+var BuyerAgreementApprovalApproverInput_note = &snrpn
+var BuyerAgreementApprovalApproverInput_approverOutcomeIdToOverride = &sPvim
+
+var BuyerAgreementApprovalCriteria = &sNTFr
+var BuyerAgreementApprovalCriteria_requiredApprovalCount = &sfxGr
+
+var BuyerAgreementApprovalGroup = &sH1Hd
+var BuyerAgreementApprovalGroup_approvalCriteria = &sfTIS
+var BuyerAgreementApprovalGroup_approvers = &sgKbJ
+
+var _BuyerAgreementApprovalGroups = &stI9i
+var _BuyerAgreementApprovalGroups_member = &szNHr
+
+var BuyerAgreementApprovalLevel = &sVbV4
+var BuyerAgreementApprovalLevel_name = &sStjD
+var BuyerAgreementApprovalLevel_groups = &skkDb
+
+var _BuyerAgreementApprovalLevels = &skuVA
+var _BuyerAgreementApprovalLevels_member = &suwes
+
+var BuyerAgreementApprovalPlan = &sX0Kq
+var BuyerAgreementApprovalPlan_planReference = &sXGPa
+var BuyerAgreementApprovalPlan_name = &sUoSH
+var BuyerAgreementApprovalPlan_levels = &sFawy
+var BuyerAgreementApprovalPlan_policySource = &suOLV
+
+var BuyerAgreementApprovalPlanGroup = &sCuzC
+var BuyerAgreementApprovalPlanGroup_approvalCriteria = &spqjA
+var BuyerAgreementApprovalPlanGroup_approvers = &sZylM
+
+var _BuyerAgreementApprovalPlanGroups = &sO2UK
+var _BuyerAgreementApprovalPlanGroups_member = &sjpvB
+
+var BuyerAgreementApprovalPlanInput = &s8zgv
+var BuyerAgreementApprovalPlanInput_planReference = &soscj
+var BuyerAgreementApprovalPlanInput_requesterNote = &sWgwN
+
+var BuyerAgreementApprovalPlanLevel = &snRsD
+var BuyerAgreementApprovalPlanLevel_name = &sxlIY
+var BuyerAgreementApprovalPlanLevel_groups = &sJnoG
+
+var _BuyerAgreementApprovalPlanLevels = &sZ3kN
+var _BuyerAgreementApprovalPlanLevels_member = &sPSMC
+
+var _BuyerAgreementApprovalPolicyId = &sI5qB
+
+var _BuyerAgreementApprovalPolicyRevision = &sDLok
+
+var BuyerAgreementApprovalPolicyRule = &sBpGB
+var BuyerAgreementApprovalPolicyRule_name = &sW4gE
+
+var _BuyerAgreementApprovalPolicyRuleName = &saoUD
+
+var _BuyerAgreementApprovalPolicyRules = &s8Q5S
+var _BuyerAgreementApprovalPolicyRules_member = &sa3gA
+
+var BuyerAgreementApprovalPolicySource = &s1CW2
+var BuyerAgreementApprovalPolicySource_approvalPolicyId = &sGZUT
+var BuyerAgreementApprovalPolicySource_approvalPolicyRevision = &spEuY
+var BuyerAgreementApprovalPolicySource_matchedRules = &sCZj2
+
+var BuyerAgreementApprovalRejectionInput = &sQCnf
+var BuyerAgreementApprovalRejectionInput_agreementApprovalId = &sv6dX
+var BuyerAgreementApprovalRejectionInput_note = &sxmKA
+var BuyerAgreementApprovalRejectionInput_approverOutcomeIdToOverride = &sPpgc
+
+var _BuyerApproverOutcomes = &sX6EL
+var _BuyerApproverOutcomes_member = &siaOA
+
+var _BuyerApprovers = &sNWAS
+var _BuyerApprovers_member = &shFod
+
+var ByolPricingTerm = &s4xbN
+var ByolPricingTerm_type = &s7MEK
+var ByolPricingTerm_id = &s9ohi
+
+var CallerIdentity = &snDRh
+var CallerIdentity_principalArn = &sjjX6
+
+var _Catalog = &sefW5
+
+var Charge = &suEBO
+var Charge_id = &sBcaB
+var Charge_revision = &sMYnN
+var Charge_agreementId = &sG5VL
+var Charge_agreementType = &srYNZ
+var Charge_purchaseOrderReference = &sKVAE
+var Charge_currencyCode = &svp7E
+var Charge_amount = &s3lvf
+var Charge_time = &sivtg
+
+var _ChargeId = &sw5QF
+
+var _ChargePercentage = &sq37d
+
+var _ChargeRevision = &stfb6
+
+var _Charges = &saYUV
+var _Charges_member = &siF2A
+
+var ChargeSummary = &sBZJI
+var ChargeSummary_currencyCode = &sk7Tp
+var ChargeSummary_newAgreementValue = &stDBO
+var ChargeSummary_newAgreementValueAfterTax = &s0hD1
+var ChargeSummary_expectedCharges = &soMjQ
+var ChargeSummary_estimatedTaxes = &sxH8n
+var ChargeSummary_itemizedCharges = &sgefc
+var ChargeSummary_invoicingEntity = &s8kTm
+
+var _ClientToken = &sMQq9
+
+var _CommitmentAmount = &sYUxh
+
+var CommitmentTerm = &s9x42
+var CommitmentTerm_type = &s6CFg
+var CommitmentTerm_id = &s8qRJ
+var CommitmentTerm_totalAmount = &sR5Ie
+var CommitmentTerm_currencyCode = &smWrH
+
+var ConfigurableUpfrontPricingTerm = &sOtwp
+var ConfigurableUpfrontPricingTerm_type = &scyXx
+var ConfigurableUpfrontPricingTerm_id = &sbnMb
+var ConfigurableUpfrontPricingTerm_currencyCode = &sUbkl
+var ConfigurableUpfrontPricingTerm_rateCards = &sU0rh
+var ConfigurableUpfrontPricingTerm_configuration = &slty4
+
+var ConfigurableUpfrontPricingTermConfiguration = &s4Afe
+var ConfigurableUpfrontPricingTermConfiguration_selectorValue = &sMjdy
+var ConfigurableUpfrontPricingTermConfiguration_dimensions = &sKSt3
+
+var ConfigurableUpfrontRateCardItem = &sMtHM
+var ConfigurableUpfrontRateCardItem_selector = &sYUKa
+var ConfigurableUpfrontRateCardItem_constraints = &snDlO
+var ConfigurableUpfrontRateCardItem_rateCard = &sNBTo
+
+var _ConfigurableUpfrontRateCardList = &smuNN
+var _ConfigurableUpfrontRateCardList_member = &sxzYE
+
+var ConflictException = &srXRE
+var ConflictException_requestId = &stzep
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+
+var Constraints = &sevUt
+var Constraints_multipleDimensionSelection = &ss0a0
+var Constraints_quantityConfiguration = &sUOG4
+
+var _ContactCompanyName = &sxuRi
+
+var ContactType = &sUnLO
+var ContactType_ACCEPTOR = &sO00h
+
+var _ContactTypeList = &sQAcS
+var _ContactTypeList_member = &spbfH
+
+var _CountryCode = &sMJqC
+
+var _CurrencyCode = &squlV
+
+var _DayDuration = &sAP8O
+
+var Dimension = &sDAGq
+var Dimension_dimensionKey = &sh4Ys
+var Dimension_dimensionValue = &sxktr
+
+var DimensionDiscount = &s1T4z
+var DimensionDiscount_dimensionKey = &sjBff
+var DimensionDiscount_discountPercentage = &sRAL3
+
+var _DimensionDiscountList = &stJEs
+var _DimensionDiscountList_member = &sA8ma
+
+var _DimensionList = &sbW6L
+var _DimensionList_member = &szDLs
+
+var DiscountAppliesTo = &s9Vsn
+var DiscountAppliesTo_products = &saAMV
+
+var _DiscountPercentage = &sm3uk
+
+var DiscountPricingTerm = &siQMC
+var DiscountPricingTerm_type = &sBBJ4
+var DiscountPricingTerm_id = &sevhs
+var DiscountPricingTerm_discounts = &sQlOf
+
+var DiscountProduct = &s2NxW
+var DiscountProduct_id = &s49TN
+
+var _DiscountProductId = &s89BM
+
+var DiscountRule = &s0vqy
+var DiscountRule_appliesTo = &s09jX
+var DiscountRule_dimensionDiscounts = &sl4Gq
+var DiscountRule_priceProtection = &suEmb
+
+var _DiscountRuleList = &smDZU
+var _DiscountRuleList_member = &sjTbm
+
+var DocumentItem = &sJVeb
+var DocumentItem_type = &s6RWA
+var DocumentItem_url = &sii95
+var DocumentItem_version = &s83ns
+
+var _DocumentList = &sWrvw
+var _DocumentList_member = &s2gfn
+
+var _EmailAddress = &sjfig
+
+var EmailApprover = &sVIBJ
+var EmailApprover_emailAddress = &sBrFL
+var EmailApprover_name = &s5FHs
+
+var EmailApproverOutcome = &s1jP6
+var EmailApproverOutcome_note = &sHpOK
+var EmailApproverOutcome_status = &sQeKk
+var EmailApproverOutcome_updatedAt = &sv1P6
+var EmailApproverOutcome_approverOutcomeId = &sijiD
+var EmailApproverOutcome_emailAddress = &shZhz
+var EmailApproverOutcome_name = &sOFNW
+var EmailApproverOutcome_purchaseOrders = &sQIAd
+var EmailApproverOutcome_overriddenBy = &sQpUp
+
+var EndTimeBehavior = &snklD
+var EndTimeBehavior_type = &spSfm
+var EndTimeBehavior_reasonCode = &saCnf
+var EndTimeBehavior_renewalSummary = &saCzm
+
+var EndTimeBehaviorReasonCode = &sZkAP
+var EndTimeBehaviorReasonCode_PROPOSER_RENEW_OPTED_OUT = &sMhuW
+var EndTimeBehaviorReasonCode_ACCEPTOR_RENEW_OPTED_OUT = &sTMcu
+var EndTimeBehaviorReasonCode_NO_RENEWAL_TERM = &s50vJ
+var EndTimeBehaviorReasonCode_RENEWAL_LIMIT_EXHAUSTED = &sV5AS
+
+var EndTimeBehaviorType = &sxXJZ
+var EndTimeBehaviorType_RENEW = &sJCsE
+var EndTimeBehaviorType_REPLACE = &sOIcy
+var EndTimeBehaviorType_EXPIRE = &sgWYe
+
+var Entitlement = &s1h5i
+var Entitlement_licenseArn = &szQR1
+
+var _EntitlementList = &spq7c
+var _EntitlementList_member = &sQZlG
+
+var _EntitlementType = &szE8b
+
+var EstimatedCharges = &sCfS2
+var EstimatedCharges_currencyCode = &sHiLX
+var EstimatedCharges_agreementValue = &sJX5C
+
+var EstimatedTaxes = &sBtM1
+var EstimatedTaxes_breakdown = &sl61o
+var EstimatedTaxes_totalAmount = &s5XjR
+
+var _ExceptionMessage = &s9iqi
+
+var ExpectedCharge = &s3yBp
+var ExpectedCharge_id = &sG8S9
+var ExpectedCharge_time = &swrIj
+var ExpectedCharge_amount = &sI6hA
+var ExpectedCharge_amountAfterTax = &sAtNL
+var ExpectedCharge_timing = &smMkt
+var ExpectedCharge_estimatedTaxes = &spgbO
+var ExpectedCharge_purchaseOrderReference = &sxLTp
+
+var _ExpectedChargeList = &slKkU
+var _ExpectedChargeList_member = &sk7E4
+
+var Filter = &sq2Rq
+var Filter_name = &s8uYa
+var Filter_values = &sZYjm
+
+var _FilterList = &sWXeG
+var _FilterList_member = &sYLE4
+
+var _FilterName = &saAOg
+
+var _FilterValue = &sRotc
+
+var _FilterValueList = &sPBpc
+var _FilterValueList_member = &s4atd
+
+var FixedPercentage = &s6TJD
+var FixedPercentage_value = &sk64E
+
+var FixedUpfrontPricingTerm = &sgUYQ
+var FixedUpfrontPricingTerm_type = &sKnw7
+var FixedUpfrontPricingTerm_id = &shcV7
+var FixedUpfrontPricingTerm_currencyCode = &sK93G
+var FixedUpfrontPricingTerm_duration = &seYiD
+var FixedUpfrontPricingTerm_price = &sQhMs
+var FixedUpfrontPricingTerm_grants = &sJaeQ
+
+var FreeTrialPricingTerm = &sfSg6
+var FreeTrialPricingTerm_type = &sYxWM
+var FreeTrialPricingTerm_id = &sWuzZ
+var FreeTrialPricingTerm_duration = &syTnJ
+var FreeTrialPricingTerm_grants = &sLxt6
+
+var FreeTrialSummary = &sYc4E
+var FreeTrialSummary_trialEndTime = &sDleF
+
+var GrantItem = &sI9LJ
+var GrantItem_dimensionKey = &sbefz
+var GrantItem_maxQuantity = &soCTO
+
+var _GrantList = &s2xwE
+var _GrantList_member = &sZVLw
+
+var Intent = &sCRRY
+var Intent_NEW = &scXul
+var Intent_AMEND = &sE0EN
+var Intent_REPLACE = &s1w9r
+
+var InternalServerException = &sw1MU
+var InternalServerException_requestId = &sdrvb
+var InternalServerException_message = &sFXmQ
+
+var InvoiceBillingPeriod = &sQ2tE
+var InvoiceBillingPeriod_month = &sLbcJ
+var InvoiceBillingPeriod_year = &sfoof
+
+var _InvoiceDescription = &sXlyB
+
+var _InvoiceId = &s7ggK
+
+var InvoiceType = &sbKUb
+var InvoiceType_INVOICE = &s0SZ1
+var InvoiceType_CREDIT_MEMO = &sgbod
+
+var InvoicingEntity = &sDqpS
+var InvoicingEntity_legalName = &sCJcx
+var InvoicingEntity_branchName = &smV6C
+
+var _ISO8601Duration = &sZdeC
+
+var ItemizedCharge = &sF0vX
+var ItemizedCharge_dimensionKey = &shGwO
+var ItemizedCharge_newQuantity = &sayL0
+var ItemizedCharge_oldQuantity = &s9PVe
+var ItemizedCharge_chargeReference = &sZPMC
+var ItemizedCharge_incrementalChargeAmount = &sjKL1
+
+var _ItemizedChargeList = &syBaK
+var _ItemizedChargeList_member = &saO2Q
+
+var LegalTerm = &s0rAA
+var LegalTerm_type = &sxwNX
+var LegalTerm_id = &scOx7
+var LegalTerm_documents = &sjmf8
+
+var LineItemGroupBy = &sNFyz
+var LineItemGroupBy_INVOICE_ID = &sHdAh
+
+var _MaxResults = &sXYwW
+
+var NetPaymentTerm = &s2YuN
+var NetPaymentTerm_type = &szgrd
+var NetPaymentTerm_id = &sVExf
+var NetPaymentTerm_paymentDuePeriod = &s0q5M
+
+var _NextToken = &sEW8R
+
+var _OfferId = &sYCBk
+
+var _OfferSetId = &sGts6
+
+var OfferVisibilityScope = &sXqdi
+var OfferVisibilityScope_PUBLIC = &sHM5N
+var OfferVisibilityScope_PRIVATE = &sS0fx
+
+var _OffsetDuration = &sSVHP
+
+var _OrganizationId = &sLsDb
+
+var _PartyType = &sBkU6
+
+var PaymentRequestApprovalStrategy = &sqAwd
+var PaymentRequestApprovalStrategy_AUTO_APPROVE_ON_EXPIRATION = &s0XWk
+var PaymentRequestApprovalStrategy_WAIT_FOR_APPROVAL = &s7zo7
+var PaymentRequestApprovalStrategy_AUTO_APPROVE_ON_CREATION = &svWfV
+
+var _PaymentRequestApprovalStrategyList = &scesp
+var _PaymentRequestApprovalStrategyList_member = &skPtz
+
+var _PaymentRequestDescription = &s34yu
+
+var _PaymentRequestId = &sFmf4
+
+var _PaymentRequestName = &sCw75
+
+var _PaymentRequestRejectionReason = &sd40V
+
+var PaymentRequestStatus = &saHI2
+var PaymentRequestStatus_VALIDATING = &sfC1m
+var PaymentRequestStatus_VALIDATION_FAILED = &szGSm
+var PaymentRequestStatus_PENDING_APPROVAL = &sRsTe
+var PaymentRequestStatus_APPROVED = &s6HSi
+var PaymentRequestStatus_REJECTED = &sm9Yl
+var PaymentRequestStatus_CANCELLED = &s1Eny
+
+var _PaymentRequestStatusMessage = &sUDzg
+
+var PaymentRequestSummary = &slZg0
+var PaymentRequestSummary_paymentRequestId = &sKMdP
+var PaymentRequestSummary_agreementId = &sduJS
+var PaymentRequestSummary_status = &sSRj1
+var PaymentRequestSummary_name = &sIKjj
+var PaymentRequestSummary_chargeId = &s2ZF4
+var PaymentRequestSummary_chargeAmount = &sA0G6
+var PaymentRequestSummary_currencyCode = &ssG1q
+var PaymentRequestSummary_invoiceId = &sotIk
+var PaymentRequestSummary_createdAt = &sBBFy
+var PaymentRequestSummary_updatedAt = &sheZO
+
+var _PaymentRequestSummaryList = &sBcCh
+var _PaymentRequestSummaryList_member = &snXA5
+
+var PaymentScheduleEntry = &szBB7
+var PaymentScheduleEntry_chargeDateOffset = &smwkv
+var PaymentScheduleEntry_chargePercentage = &somNg
+var PaymentScheduleEntry_dayOfMonth = &sfbG0
+
+var _PaymentScheduleEntryList = &sAgre
+var _PaymentScheduleEntryList_member = &shgLD
+
+var PaymentScheduleTerm = &sD7QU
+var PaymentScheduleTerm_type = &s8ksv
+var PaymentScheduleTerm_id = &sq6Dw
+var PaymentScheduleTerm_currencyCode = &s5Nou
+var PaymentScheduleTerm_schedule = &sIOM9
+
+var PaymentScheduleTermTemplate = &sRAPA
+var PaymentScheduleTermTemplate_schedule = &sDfcr
+
+var PercentageRange = &smN9c
+var PercentageRange_minValue = &sXWy2
+var PercentageRange_maxValue = &sjz0z
+var PercentageRange_defaultValue = &sVdmD
+
+var _PersonName = &sjDx1
+
+var _PositiveAmountUpto8Decimals = &sOqrb
+
+var _PositiveIntegerWithDefaultValueOne = &staQF
+
+var PriceIncrease = &st4bx
+var PriceIncrease_fixedPercentage = &sjb3B
+var PriceIncrease_percentageRange = &sIOqM
+
+var _PriceIncreasePercentage = &sV3G7
+
+var PriceProtection = &smce5
+var PriceProtection_ENABLED = &sVHdl
+var PriceProtection_DISABLED = &sYxMz
+
+var PricingCurrencyAmount = &sJyVl
+var PricingCurrencyAmount_amount = &so2vm
+var PricingCurrencyAmount_maxAdjustmentAmount = &spXQS
+var PricingCurrencyAmount_currencyCode = &sLcDu
+
+var _PrincipalArn = &sZeYj
+
+var _PrincipalOfferId = &sYQj9
+
+var ProcurementToolApprover = &suFwq
+var ProcurementToolApprover_name = &sjLVa
+
+var ProcurementToolApproverOutcome = &sXkeT
+var ProcurementToolApproverOutcome_note = &sRrAM
+var ProcurementToolApproverOutcome_status = &sW5OX
+var ProcurementToolApproverOutcome_updatedAt = &sUA00
+var ProcurementToolApproverOutcome_approverOutcomeId = &sAG6f
+var ProcurementToolApproverOutcome_name = &sokmi
+var ProcurementToolApproverOutcome_purchaseOrders = &s6GWB
+var ProcurementToolApproverOutcome_overriddenBy = &sSIN9
+
+var _ProductList = &scbWB
+var _ProductList_member = &s4a36
+
+var ProposalSummary = &shYRi
+var ProposalSummary_resources = &saDAp
+var ProposalSummary_offerId = &stPOS
+var ProposalSummary_offerSetId = &sfwlP
+var ProposalSummary_principalOfferId = &sLPfx
+
+var Proposer = &shz42
+var Proposer_accountId = &s6ItQ
+
+var _ProposerLegalName = &s44JW
+
+var PurchaseOrder = &slxFK
+var PurchaseOrder_chargeId = &ssLLW
+var PurchaseOrder_chargeRevision = &sySD0
+var PurchaseOrder_agreementId = &sJAeR
+var PurchaseOrder_purchaseOrderReference = &sR4x8
+
+var _PurchaseOrderReference = &s67Tw
+
+var _PurchaseOrders = &s2QlW
+var _PurchaseOrders_member = &svPtK
+
+var RateCardItem = &sogEZ
+var RateCardItem_dimensionKey = &sRDDM
+var RateCardItem_price = &sEUx8
+var RateCardItem_regionalPrices = &scYCQ
+
+var _RateCardList = &sRIfS
+var _RateCardList_member = &sDlS6
+
+var RecurringPaymentTerm = &sZDQk
+var RecurringPaymentTerm_type = &sLbQe
+var RecurringPaymentTerm_id = &sSsPY
+var RecurringPaymentTerm_currencyCode = &sHRum
+var RecurringPaymentTerm_billingPeriod = &sIJDs
+var RecurringPaymentTerm_price = &se9EO
+
+var RegionalPrice = &sT5NI
+var RegionalPrice_region = &s89kz
+var RegionalPrice_price = &sTBlT
+
+var _RegionalPriceList = &steEf
+var _RegionalPriceList_member = &sVpP0
+
+var _RegistrationToken = &s8BQo
+
+var RenewalSummary = &scKY6
+var RenewalSummary_offerId = &sn3zP
+
+var RenewalTerm = &s3vAQ
+var RenewalTerm_type = &sLSYk
+var RenewalTerm_id = &ssNAd
+var RenewalTerm_configuration = &suspJ
+var RenewalTerm_lockoutPeriod = &sWH0P
+var RenewalTerm_maxRenewals = &sSfVR
+var RenewalTerm_adjustmentDeadline = &sAKkE
+var RenewalTerm_priceIncrease = &sKZ6v
+var RenewalTerm_termTemplates = &sw25P
+
+var RenewalTermConfiguration = &sO9PN
+var RenewalTermConfiguration_enableAutoRenew = &sCUYz
+
+var RequestedTerm = &sr2Fz
+var RequestedTerm_id = &sjuMq
+var RequestedTerm_configuration = &s0cgg
+
+var RequestedTermConfiguration = &sdEm4
+var RequestedTermConfiguration_configurableUpfrontPricingTermConfiguration = &sSaBo
+var RequestedTermConfiguration_renewalTermConfiguration = &st4JD
+var RequestedTermConfiguration_variablePaymentTermConfiguration = &sl8dC
+
+var _RequestedTermList = &soT4k
+var _RequestedTermList_member = &shv60
+
+var _RequestId = &sq0Uy
+
+var Resource = &sUqyo
+var Resource_id = &soPwQ
+var Resource_type = &s9uun
+
+var _ResourceId = &seUog
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_requestId = &sEfqX
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var _Resources = &ssDox
+var _Resources_member = &snxlv
+
+var ResourceType = &s7i0o
+var ResourceType_AGREEMENT = &sRxnO
+var ResourceType_AGREEMENT_REQUEST = &s8pnv
+var ResourceType_AGREEMENT_PROPOSAL = &sJ10K
+var ResourceType_CHARGE = &s3yn5
+var ResourceType_PAYMENT_REQUEST = &scPMF
+var ResourceType_INVOICE = &sSEUj
+var ResourceType_AGREEMENT_CANCELLATION_REQUEST = &sH5GQ
+var ResourceType_BILLING_ADJUSTMENT_REQUEST = &spPnw
+var ResourceType_AGREEMENT_APPROVAL = &seLHh
+var ResourceType_AGREEMENT_REQUEST_APPROVAL_PLAN = &swyMF
+
+var ScheduleItem = &sxVXL
+var ScheduleItem_chargeDate = &sO4or
+var ScheduleItem_chargeAmount = &siUsD
+
+var _ScheduleList = &scCbR
+var _ScheduleList_member = &sWfbd
+
+var Selector = &spdmy
+var Selector_type = &sB5cT
+var Selector_value = &sK92r
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_requestId = &sTN03
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+var ServiceQuotaExceededException_serviceCode = &scihz
+var ServiceQuotaExceededException_resourceType = &ss6ug
+var ServiceQuotaExceededException_resourceId = &se4zS
+
+var Sort = &spXPs
+var Sort_sortBy = &ss04c
+var Sort_sortOrder = &sPH8a
+
+var _SortBy = &sC6E8
+
+var SortOrder = &sUAS0
+var SortOrder_ASCENDING = &s3j2g
+var SortOrder_DESCENDING = &sDAXC
+
+var SupportTerm = &sZMDs
+var SupportTerm_type = &slGv6
+var SupportTerm_id = &sVw3O
+var SupportTerm_refundPolicy = &ssNVy
+
+var _TaxBreakdown = &sQWOX
+var _TaxBreakdown_member = &s9nOT
+
+var TaxBreakdownItem = &siVpw
+var TaxBreakdownItem_amount = &sdqap
+var TaxBreakdownItem_rate = &svdpm
+var TaxBreakdownItem_type = &s8UT9
+
+var TaxConfiguration = &sVyZO
+var TaxConfiguration_taxEstimation = &sJyEG
+
+var TaxEstimation = &s0j18
+var TaxEstimation_DISABLED = &s5cV1
+var TaxEstimation_ENABLED = &sGJPo
+
+var _TermId = &svKub
+
+var TermTemplate = &sdyLU
+var TermTemplate_paymentScheduleTermTemplate = &s6fgv
+
+var _TermTemplateList = &sTtEO
+var _TermTemplateList_member = &swOhP
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_requestId = &s6QvR
+var ThrottlingException_message = &sJb8b
+
+var _Timestamp = &snIVj
+
+var Timing = &sC3WG
+var Timing_ON_ACCEPTANCE = &sqTjx
+var Timing_SCHEDULED = &sFHON
+var Timing_BILLING_PERIOD = &sOzm8
+var Timing_NOT_APPLICABLE = &slb4q
+
+var _UnversionedTermType = &scc4b
+
+var UsageBasedPricingTerm = &sduX3
+var UsageBasedPricingTerm_type = &sppp3
+var UsageBasedPricingTerm_id = &sLKvi
+var UsageBasedPricingTerm_currencyCode = &sfhxM
+var UsageBasedPricingTerm_rateCards = &sfiXo
+
+var UsageBasedRateCardItem = &stVJG
+var UsageBasedRateCardItem_rateCard = &sJNT7
+
+var _UsageBasedRateCardList = &sP5VO
+var _UsageBasedRateCardList_member = &sT0xc
+
+var ValidationException = &sOfYK
+var ValidationException_requestId = &ssob6
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+var ValidationException_fields = &sTDeQ
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_CLOSED_AGREEMENT_APPROVAL = &s9kth
+var ValidationExceptionReason_QUEUED_AGREEMENT_APPROVAL = &snEQk
+var ValidationExceptionReason_INVALID_AGREEMENT_APPROVAL_ID = &sCrd2
+var ValidationExceptionReason_MISSING_AGREEMENT_APPROVAL_ID = &st67T
+var ValidationExceptionReason_DUPLICATE_PLAN_REFERENCE = &srdXa
+var ValidationExceptionReason_INVALID_PLAN_INPUTS = &srZ7a
+var ValidationExceptionReason_PENDING_APPROVAL_AGREEMENT_REQUEST = &sFElR
+var ValidationExceptionReason_MISSING_BILLING_ADJUSTMENTS = &sbnge
+var ValidationExceptionReason_BILLING_ADJUSTMENTS_LIMIT_EXCEEDED = &saq0a
+var ValidationExceptionReason_MISSING_INVOICE_ID = &sPzkW
+var ValidationExceptionReason_INVALID_ADJUSTMENT_AMOUNT = &sCMQM
+var ValidationExceptionReason_MISSING_ADJUSTMENT_AMOUNT = &sXK6Z
+var ValidationExceptionReason_INVALID_REASON_CODE = &swzH4
+var ValidationExceptionReason_MISSING_REASON_CODE = &sS9J0
+var ValidationExceptionReason_MISSING_DESCRIPTION = &sFBsp
+var ValidationExceptionReason_INVALID_INVOICE_ADJUSTMENT_PERIOD = &sU5Nc
+var ValidationExceptionReason_INVALID_CURRENCY_CODE = &s8O3O
+var ValidationExceptionReason_MISSING_CURRENCY_CODE = &sr9Ws
+var ValidationExceptionReason_EXCEEDED_MAXIMUM_ADJUSTMENT_AMOUNT = &sr9mM
+var ValidationExceptionReason_MISSING_BILLING_ADJUSTMENT_REQUEST_ENTRY = &s2H82
+var ValidationExceptionReason_MULTIPLE_AGREEMENT_IDS = &sFq83
+var ValidationExceptionReason_INVALID_AGREEMENT_CANCELLATION_REQUEST_ID = &s8wY9
+var ValidationExceptionReason_MISSING_AGREEMENT_CANCELLATION_REQUEST_ID = &sWERk
+var ValidationExceptionReason_MISSING_REASON = &sBSrZ
+var ValidationExceptionReason_INVALID_REASON = &suIyi
+var ValidationExceptionReason_INVALID_STATUS = &sATlw
+var ValidationExceptionReason_INVALID_AGREEMENT_ID = &sEBZO
+var ValidationExceptionReason_MISSING_AGREEMENT_ID = &soqub
+var ValidationExceptionReason_INVALID_CATALOG = &stCWA
+var ValidationExceptionReason_INVALID_FILTERS = &s83DQ
+var ValidationExceptionReason_INVALID_FILTER_NAME = &s6uN0
+var ValidationExceptionReason_MISSING_FILTER_NAME = &sDcS1
+var ValidationExceptionReason_INVALID_FILTER_VALUES = &sbAsb
+var ValidationExceptionReason_MISSING_FILTER_VALUES = &sILPM
+var ValidationExceptionReason_INVALID_SORT_BY = &sWNkD
+var ValidationExceptionReason_INVALID_SORT_ORDER = &saSr0
+var ValidationExceptionReason_INVALID_NEXT_TOKEN = &scy06
+var ValidationExceptionReason_INVALID_MAX_RESULTS = &sMbgY
+var ValidationExceptionReason_INVALID_TERM_ID = &sMXPN
+var ValidationExceptionReason_MISSING_TERM_ID = &sN0qK
+var ValidationExceptionReason_MISSING_NAME = &sHKDr
+var ValidationExceptionReason_INVALID_NAME = &seJ2z
+var ValidationExceptionReason_INVALID_DESCRIPTION = &s2NVQ
+var ValidationExceptionReason_MISSING_CHARGE_AMOUNT = &sAO2O
+var ValidationExceptionReason_INVALID_CHARGE_AMOUNT = &snIe8
+var ValidationExceptionReason_MISSING_PAYMENT_REQUEST_ID = &sQBpL
+var ValidationExceptionReason_INVALID_PAYMENT_REQUEST_ID = &sEI6z
+var ValidationExceptionReason_MISSING_PARTY_TYPE = &sCnKl
+var ValidationExceptionReason_INVALID_PARTY_TYPE = &siCUW
+var ValidationExceptionReason_UNSUPPORTED_FILTERS = &s7cHx
+var ValidationExceptionReason_INVALID_CLIENT_TOKEN = &sl20A
+var ValidationExceptionReason_INVALID_INTENT = &sqzKf
+var ValidationExceptionReason_MISSING_INTENT = &sHaJt
+var ValidationExceptionReason_INVALID_SOURCE_AGREEMENT_IDENTIFIER = &sqBWv
+var ValidationExceptionReason_MISSING_SOURCE_AGREEMENT_IDENTIFIER = &sv3A5
+var ValidationExceptionReason_INVALID_AGREEMENT_PROPOSAL_IDENTIFIER = &scdDV
+var ValidationExceptionReason_MISSING_AGREEMENT_PROPOSAL_IDENTIFIER = &sOgqg
+var ValidationExceptionReason_INVALID_REQUESTED_TERMS = &slurS
+var ValidationExceptionReason_MISSING_REQUESTED_TERMS = &s7Qn3
+var ValidationExceptionReason_INVALID_REQUESTED_TERM_ID = &sJXNr
+var ValidationExceptionReason_MISSING_REQUESTED_TERM_ID = &sMqo5
+var ValidationExceptionReason_INVALID_REQUESTED_TERM_CONFIGURATION = &sIGhe
+var ValidationExceptionReason_MISSING_REQUESTED_TERM_CONFIGURATION = &scFXy
+var ValidationExceptionReason_INVALID_AGREEMENT_REQUEST_ID = &sQfa0
+var ValidationExceptionReason_MISSING_AGREEMENT_REQUEST_ID = &sBgmH
+var ValidationExceptionReason_INVALID_PURCHASE_ORDERS = &sBNZt
+var ValidationExceptionReason_MISSING_PURCHASE_ORDERS = &sIiPg
+var ValidationExceptionReason_INVALID_CHARGE_ID = &ssmrv
+var ValidationExceptionReason_MISSING_CHARGE_ID = &sptlf
+var ValidationExceptionReason_INVALID_CHARGE_REVISION = &sF7fa
+var ValidationExceptionReason_MISSING_CHARGE_REVISION = &sOAa1
+var ValidationExceptionReason_INVALID_AGREEMENT_TYPE = &s3xEd
+var ValidationExceptionReason_INVALID_PURCHASE_ORDER_REFERENCE = &sqRD0
+var ValidationExceptionReason_INACTIVE_AGREEMENT = &s13iH
+var ValidationExceptionReason_SUPERSEDED_AGREEMENT_PROPOSAL = &sC301
+var ValidationExceptionReason_EXPIRED_AGREEMENT_PROPOSAL = &sw9LP
+var ValidationExceptionReason_INVALID_ACCEPTOR_CONTACT = &sARvK
+var ValidationExceptionReason_MISSING_MANDATORY_TERMS = &sQRpH
+var ValidationExceptionReason_INCOMPATIBLE_TERMS = &sRGZz
+var ValidationExceptionReason_MISSING_USAGE_AGREEMENT = &s2JLm
+var ValidationExceptionReason_INVALID_INCREMENTAL_CHARGE = &s8NdU
+var ValidationExceptionReason_MISSING_ACCOUNT_ADDRESS = &sB8ch
+var ValidationExceptionReason_UNSUPPORTED_ACTION = &sdaHP
+var ValidationExceptionReason_INVALID_REJECTION_REASON = &sCHpq
+var ValidationExceptionReason_INVALID_PAYMENT_REQUEST_STATUS = &sCWTr
+var ValidationExceptionReason_OTHER = &saUct
+var ValidationExceptionReason_DUPLICATE_CHARGES = &sWbG8
+var ValidationExceptionReason_UNSUPPORTED_ACCOUNT_PLAN = &snvtH
+var ValidationExceptionReason_DUPLICATE_AGREEMENT_IN_ORGANIZATION = &sbwbh
+var ValidationExceptionReason_MISSING_AWS_LICENSE_MANAGER_USER_SUBSCRIPTIONS_SLR = &sqiSU
+var ValidationExceptionReason_MISSING_PURCHASE_ORDER_REFERENCE = &sF96M
+var ValidationExceptionReason_INVALID_RESOURCE_ID = &st3U1
+var ValidationExceptionReason_CLOSED_AGREEMENT_REQUEST = &sYyaI
+var ValidationExceptionReason_INCOMPATIBLE_AGREEMENT_REQUEST = &sOyzB
+var ValidationExceptionReason_REJECTED_BY_AGREEMENT_APPROVAL_POLICY = &sKD9G
+var ValidationExceptionReason_MISSING_PLAN_INPUTS = &sowIZ
+var ValidationExceptionReason_INVALID_APPROVER_OUTCOME_ID_TO_OVERRIDE = &shPzF
+var ValidationExceptionReason_INVALID_NOTE = &saSJG
+var ValidationExceptionReason_MISSING_NOTE = &suA5l
+var ValidationExceptionReason_INVALID_APPROVAL_TYPE = &srH2E
+var ValidationExceptionReason_MISSING_SORT_BY = &stcd7
+
+var ValidityTerm = &sVozv
+var ValidityTerm_type = &s75WM
+var ValidityTerm_id = &s4qMF
+var ValidityTerm_agreementDuration = &s3LyW
+var ValidityTerm_agreementStartDate = &sdBVQ
+var ValidityTerm_agreementEndDate = &sGvDD
+
+var VariablePaymentTerm = &sNRDV
+var VariablePaymentTerm_type = &sEExC
+var VariablePaymentTerm_id = &s5nO3
+var VariablePaymentTerm_currencyCode = &sxq1t
+var VariablePaymentTerm_maxTotalChargeAmount = &sOMud
+var VariablePaymentTerm_configuration = &sdexZ
+var VariablePaymentTerm_paymentRequestApprovalStrategies = &sQGrS
+
+var VariablePaymentTermConfiguration = &sGfk5
+var VariablePaymentTermConfiguration_paymentRequestApprovalStrategy = &s6H7g
+var VariablePaymentTermConfiguration_expirationDuration = &sDKT2
+
+var _ZeroValueInteger = &sZQ79
+
+var AcceptAgreementApprovalInput = &slkkG
+var AcceptAgreementApprovalInput_buyerAgreementApprovalApproverInput = &s3Jt6
+
+var AcceptAgreementApprovalOutput = &shAOA
+
+var AcceptAgreementCancellationRequestInput = &sz0cA
+var AcceptAgreementCancellationRequestInput_agreementId = &sNxkO
+var AcceptAgreementCancellationRequestInput_agreementCancellationRequestId = &shOfd
+
+var AcceptAgreementCancellationRequestOutput = &snu7X
+var AcceptAgreementCancellationRequestOutput_agreementId = &sN7R8
+var AcceptAgreementCancellationRequestOutput_agreementCancellationRequestId = &seena
+var AcceptAgreementCancellationRequestOutput_status = &s642t
+var AcceptAgreementCancellationRequestOutput_reasonCode = &sa4Ki
+var AcceptAgreementCancellationRequestOutput_description = &sHcDF
+var AcceptAgreementCancellationRequestOutput_createdAt = &sXd6b
+var AcceptAgreementCancellationRequestOutput_updatedAt = &sG9bp
+
+var AcceptAgreementPaymentRequestInput = &s6xrx
+var AcceptAgreementPaymentRequestInput_paymentRequestId = &sQpGC
+var AcceptAgreementPaymentRequestInput_agreementId = &sI07B
+var AcceptAgreementPaymentRequestInput_purchaseOrderReference = &sxQBL
+
+var AcceptAgreementPaymentRequestOutput = &sqBl2
+var AcceptAgreementPaymentRequestOutput_paymentRequestId = &sXqis
+var AcceptAgreementPaymentRequestOutput_agreementId = &s2U2E
+var AcceptAgreementPaymentRequestOutput_status = &sGhCk
+var AcceptAgreementPaymentRequestOutput_name = &sbF5W
+var AcceptAgreementPaymentRequestOutput_description = &s0zHH
+var AcceptAgreementPaymentRequestOutput_chargeAmount = &spjTH
+var AcceptAgreementPaymentRequestOutput_currencyCode = &ssS8u
+var AcceptAgreementPaymentRequestOutput_createdAt = &sh71U
+var AcceptAgreementPaymentRequestOutput_updatedAt = &sxK9I
+
+var AcceptAgreementRequestInput = &sHUnc
+var AcceptAgreementRequestInput_agreementRequestId = &sVjdP
+var AcceptAgreementRequestInput_purchaseOrders = &s9NUQ
+
+var AcceptAgreementRequestOutput = &su2tb
+var AcceptAgreementRequestOutput_agreementId = &sn390
+
+var BatchCreateBillingAdjustmentRequestInput = &sKefS
+var BatchCreateBillingAdjustmentRequestInput_billingAdjustmentRequestEntries = &sPXcg
+
+var BatchCreateBillingAdjustmentRequestOutput = &sZmzW
+var BatchCreateBillingAdjustmentRequestOutput_items = &spOZb
+var BatchCreateBillingAdjustmentRequestOutput_errors = &sCakd
+
+var CancelAgreementCancellationRequestInput = &swsIy
+var CancelAgreementCancellationRequestInput_agreementId = &s35pR
+var CancelAgreementCancellationRequestInput_agreementCancellationRequestId = &sLFbs
+var CancelAgreementCancellationRequestInput_cancellationReason = &sx7nE
+
+var CancelAgreementCancellationRequestOutput = &su87T
+var CancelAgreementCancellationRequestOutput_agreementCancellationRequestId = &s5V6f
+var CancelAgreementCancellationRequestOutput_agreementId = &szjfN
+var CancelAgreementCancellationRequestOutput_reasonCode = &skChF
+var CancelAgreementCancellationRequestOutput_description = &sAQuZ
+var CancelAgreementCancellationRequestOutput_status = &soYKM
+var CancelAgreementCancellationRequestOutput_statusMessage = &sZybA
+var CancelAgreementCancellationRequestOutput_createdAt = &s7z3Z
+var CancelAgreementCancellationRequestOutput_updatedAt = &sd6dW
+
+var CancelAgreementInput = &sIqSt
+var CancelAgreementInput_agreementId = &sPjm7
+
+var CancelAgreementOutput = &stTPg
+
+var CancelAgreementPaymentRequestInput = &sqtGA
+var CancelAgreementPaymentRequestInput_paymentRequestId = &s6vCj
+var CancelAgreementPaymentRequestInput_agreementId = &sQM4D
+
+var CancelAgreementPaymentRequestOutput = &sIOK1
+var CancelAgreementPaymentRequestOutput_paymentRequestId = &sJJbK
+var CancelAgreementPaymentRequestOutput_agreementId = &s5Mot
+var CancelAgreementPaymentRequestOutput_status = &sQlvj
+var CancelAgreementPaymentRequestOutput_name = &ss0PW
+var CancelAgreementPaymentRequestOutput_description = &slecM
+var CancelAgreementPaymentRequestOutput_chargeAmount = &spzuj
+var CancelAgreementPaymentRequestOutput_currencyCode = &sfozv
+var CancelAgreementPaymentRequestOutput_createdAt = &siLeq
+var CancelAgreementPaymentRequestOutput_updatedAt = &sxvVc
+
+var CancelAgreementRequestInput = &sbnVl
+var CancelAgreementRequestInput_agreementRequestId = &szkN7
+
+var CancelAgreementRequestOutput = &sI17I
+
+var CreateAgreementRequestInput = &saTEB
+var CreateAgreementRequestInput_clientToken = &s1DZg
+var CreateAgreementRequestInput_intent = &sXpHz
+var CreateAgreementRequestInput_requestedTerms = &stIBf
+var CreateAgreementRequestInput_sourceAgreementIdentifier = &sID9u
+var CreateAgreementRequestInput_agreementProposalIdentifier = &sSfeG
+var CreateAgreementRequestInput_taxConfiguration = &sX65l
+var CreateAgreementRequestInput_acceptorContact = &smXpX
+
+var CreateAgreementRequestOutput = &sUe4E
+var CreateAgreementRequestOutput_agreementRequestId = &seEoa
+var CreateAgreementRequestOutput_agreementType = &so4T2
+var CreateAgreementRequestOutput_chargeSummary = &sLHeT
+var CreateAgreementRequestOutput_status = &sxJUd
+var CreateAgreementRequestOutput_approvalRequirement = &sqX9n
+var CreateAgreementRequestOutput_createdAt = &s1xNT
+
+var DescribeAgreementInput = &sObL9
+var DescribeAgreementInput_agreementId = &sqXdB
+
+var DescribeAgreementOutput = &sPb2F
+var DescribeAgreementOutput_agreementId = &swyy9
+var DescribeAgreementOutput_acceptor = &saKRs
+var DescribeAgreementOutput_proposer = &s8u7D
+var DescribeAgreementOutput_startTime = &sRMxT
+var DescribeAgreementOutput_endTime = &stFmz
+var DescribeAgreementOutput_acceptanceTime = &sHLwp
+var DescribeAgreementOutput_agreementType = &sHAwE
+var DescribeAgreementOutput_estimatedCharges = &sKxkN
+var DescribeAgreementOutput_proposalSummary = &s3UU7
+var DescribeAgreementOutput_status = &sHUKS
+var DescribeAgreementOutput_initialAgreementId = &syLN9
+var DescribeAgreementOutput_endTimeBehavior = &stVIW
+var DescribeAgreementOutput_freeTrialSummary = &s2Qlw
+
+var GetAgreementApprovalInput = &sC6mB
+var GetAgreementApprovalInput_agreementApprovalId = &sdZ6a
+
+var GetAgreementApprovalOutput = &sQ2o6
+var GetAgreementApprovalOutput_buyerAgreementApproval = &s0PPU
+
+var GetAgreementCancellationRequestInput = &sis9L
+var GetAgreementCancellationRequestInput_agreementCancellationRequestId = &smPR0
+var GetAgreementCancellationRequestInput_agreementId = &szbyf
+
+var GetAgreementCancellationRequestOutput = &s5Ojc
+var GetAgreementCancellationRequestOutput_agreementCancellationRequestId = &s7F9C
+var GetAgreementCancellationRequestOutput_agreementId = &sixdX
+var GetAgreementCancellationRequestOutput_reasonCode = &sd1bf
+var GetAgreementCancellationRequestOutput_description = &sjdMW
+var GetAgreementCancellationRequestOutput_status = &sfvUL
+var GetAgreementCancellationRequestOutput_statusMessage = &spur3
+var GetAgreementCancellationRequestOutput_createdAt = &sPR27
+var GetAgreementCancellationRequestOutput_updatedAt = &sak7V
+
+var GetAgreementContactsInput = &sVphR
+var GetAgreementContactsInput_agreementId = &sNeWz
+
+var GetAgreementContactsOutput = &s9ojA
+var GetAgreementContactsOutput_acceptorContact = &sF6u5
+
+var GetAgreementEntitlementsInput = &shmV2
+var GetAgreementEntitlementsInput_agreementId = &szkKR
+var GetAgreementEntitlementsInput_maxResults = &sqiwc
+var GetAgreementEntitlementsInput_nextToken = &sFNMa
+
+var GetAgreementEntitlementsOutput = &sDgY7
+var GetAgreementEntitlementsOutput_agreementEntitlements = &sbvgt
+var GetAgreementEntitlementsOutput_nextToken = &stLPx
+
+var GetAgreementPaymentRequestInput = &sUI4L
+var GetAgreementPaymentRequestInput_paymentRequestId = &sfY5x
+var GetAgreementPaymentRequestInput_agreementId = &sii1f
+
+var GetAgreementPaymentRequestOutput = &siJJM
+var GetAgreementPaymentRequestOutput_paymentRequestId = &sFKgJ
+var GetAgreementPaymentRequestOutput_agreementId = &sMgJI
+var GetAgreementPaymentRequestOutput_status = &sDXL6
+var GetAgreementPaymentRequestOutput_statusMessage = &sc6cv
+var GetAgreementPaymentRequestOutput_name = &s97Mc
+var GetAgreementPaymentRequestOutput_description = &sKbDM
+var GetAgreementPaymentRequestOutput_invoiceDescription = &sax4c
+var GetAgreementPaymentRequestOutput_chargeId = &s8ZQ3
+var GetAgreementPaymentRequestOutput_chargeAmount = &sz5b3
+var GetAgreementPaymentRequestOutput_currencyCode = &sJzLJ
+var GetAgreementPaymentRequestOutput_invoiceId = &s97YP
+var GetAgreementPaymentRequestOutput_createdAt = &sbiU7
+var GetAgreementPaymentRequestOutput_updatedAt = &sTUG7
+
+var GetAgreementRequestApprovalPlansInput = &sH2JZ
+var GetAgreementRequestApprovalPlansInput_agreementRequestId = &sOKmG
+var GetAgreementRequestApprovalPlansInput_maxResults = &s7Gf3
+var GetAgreementRequestApprovalPlansInput_nextToken = &s2YOJ
+
+var GetAgreementRequestApprovalPlansOutput = &sWMBt
+var GetAgreementRequestApprovalPlansOutput_items = &s4jAw
+var GetAgreementRequestApprovalPlansOutput_nextToken = &sXXsa
+
+var GetAgreementRequestInput = &sVSgk
+var GetAgreementRequestInput_agreementRequestId = &sFMz9
+
+var GetAgreementRequestOutput = &salLi
+var GetAgreementRequestOutput_agreementRequestId = &shvKa
+var GetAgreementRequestOutput_agreementType = &syKkJ
+var GetAgreementRequestOutput_status = &sWwcr
+var GetAgreementRequestOutput_approvalRequirement = &suZsL
+var GetAgreementRequestOutput_agreementId = &sGdzP
+var GetAgreementRequestOutput_intent = &ss8ea
+var GetAgreementRequestOutput_createdAt = &sXBuK
+var GetAgreementRequestOutput_chargeSummary = &sYoPP
+var GetAgreementRequestOutput_proposer = &sdjYZ
+var GetAgreementRequestOutput_proposalSummary = &sGLYo
+
+var GetAgreementRequestTermsInput = &sciZL
+var GetAgreementRequestTermsInput_agreementRequestId = &sBa4h
+var GetAgreementRequestTermsInput_maxResults = &slXIY
+var GetAgreementRequestTermsInput_nextToken = &sCWgC
+
+var GetAgreementRequestTermsOutput = &sO27B
+var GetAgreementRequestTermsOutput_terms = &snKi6
+var GetAgreementRequestTermsOutput_nextToken = &s7AuF
+
+var GetAgreementTermsInput = &s88Z5
+var GetAgreementTermsInput_agreementId = &sMNc4
+var GetAgreementTermsInput_maxResults = &sUvEc
+var GetAgreementTermsInput_nextToken = &soXEJ
+
+var GetAgreementTermsOutput = &s9ZaE
+var GetAgreementTermsOutput_acceptedTerms = &sUrBv
+var GetAgreementTermsOutput_nextToken = &s6inw
+
+var GetBillingAdjustmentRequestInput = &sTJ0a
+var GetBillingAdjustmentRequestInput_agreementId = &sexus
+var GetBillingAdjustmentRequestInput_billingAdjustmentRequestId = &sZSxe
+
+var GetBillingAdjustmentRequestOutput = &sjguq
+var GetBillingAdjustmentRequestOutput_billingAdjustmentRequestId = &sG30V
+var GetBillingAdjustmentRequestOutput_agreementId = &sSRCv
+var GetBillingAdjustmentRequestOutput_adjustmentReasonCode = &sNzd2
+var GetBillingAdjustmentRequestOutput_description = &sD4K3
+var GetBillingAdjustmentRequestOutput_originalInvoiceId = &sLBWm
+var GetBillingAdjustmentRequestOutput_adjustmentAmount = &sRHbk
+var GetBillingAdjustmentRequestOutput_currencyCode = &sXMrN
+var GetBillingAdjustmentRequestOutput_status = &shSW3
+var GetBillingAdjustmentRequestOutput_statusMessage = &sB1EM
+var GetBillingAdjustmentRequestOutput_createdAt = &sJsX3
+var GetBillingAdjustmentRequestOutput_updatedAt = &sKQef
+
+var ListAgreementApprovalsInput = &svdJV
+var ListAgreementApprovalsInput_catalog = &syVeC
+var ListAgreementApprovalsInput_partyType = &seKOg
+var ListAgreementApprovalsInput_agreementRequestId = &szbnj
+var ListAgreementApprovalsInput_approvalType = &sUiw4
+var ListAgreementApprovalsInput_status = &svJvH
+var ListAgreementApprovalsInput_maxResults = &sSHSL
+var ListAgreementApprovalsInput_nextToken = &s4hfo
+
+var ListAgreementApprovalsOutput = &suD69
+var ListAgreementApprovalsOutput_items = &suMML
+var ListAgreementApprovalsOutput_nextToken = &seppr
+
+var ListAgreementCancellationRequestsInput = &syH6N
+var ListAgreementCancellationRequestsInput_partyType = &sXkER
+var ListAgreementCancellationRequestsInput_agreementId = &sb9S3
+var ListAgreementCancellationRequestsInput_status = &s2uwC
+var ListAgreementCancellationRequestsInput_agreementType = &sZYU1
+var ListAgreementCancellationRequestsInput_catalog = &sUrKj
+var ListAgreementCancellationRequestsInput_maxResults = &sVsMZ
+var ListAgreementCancellationRequestsInput_nextToken = &sAEng
+
+var ListAgreementCancellationRequestsOutput = &stcui
+var ListAgreementCancellationRequestsOutput_nextToken = &seVyh
+var ListAgreementCancellationRequestsOutput_items = &s1yKX
+
+var ListAgreementChargesInput = &sreqp
+var ListAgreementChargesInput_catalog = &sIqUC
+var ListAgreementChargesInput_agreementId = &s24zk
+var ListAgreementChargesInput_agreementType = &sgKpE
+var ListAgreementChargesInput_maxResults = &sZscp
+var ListAgreementChargesInput_nextToken = &sCuhc
+
+var ListAgreementChargesOutput = &sXpF0
+var ListAgreementChargesOutput_items = &sZ5Gc
+var ListAgreementChargesOutput_nextToken = &sASqw
+
+var ListAgreementInvoiceLineItemsInput = &smjEG
+var ListAgreementInvoiceLineItemsInput_agreementId = &sLye9
+var ListAgreementInvoiceLineItemsInput_groupBy = &sbx5a
+var ListAgreementInvoiceLineItemsInput_invoiceId = &sGtY0
+var ListAgreementInvoiceLineItemsInput_invoiceType = &ssta6
+var ListAgreementInvoiceLineItemsInput_invoiceBillingPeriod = &smFLP
+var ListAgreementInvoiceLineItemsInput_beforeIssuedTime = &stY8z
+var ListAgreementInvoiceLineItemsInput_afterIssuedTime = &sYMCR
+var ListAgreementInvoiceLineItemsInput_maxResults = &sYiB5
+var ListAgreementInvoiceLineItemsInput_nextToken = &s6OBd
+
+var ListAgreementInvoiceLineItemsOutput = &ssiXO
+var ListAgreementInvoiceLineItemsOutput_agreementInvoiceLineItemGroupSummaries = &sKw4N
+var ListAgreementInvoiceLineItemsOutput_nextToken = &sZwNG
+
+var ListAgreementPaymentRequestsInput = &scf92
+var ListAgreementPaymentRequestsInput_partyType = &sl6Oh
+var ListAgreementPaymentRequestsInput_agreementType = &srriQ
+var ListAgreementPaymentRequestsInput_catalog = &sA55X
+var ListAgreementPaymentRequestsInput_agreementId = &sr9S4
+var ListAgreementPaymentRequestsInput_status = &szlPR
+var ListAgreementPaymentRequestsInput_maxResults = &sxppC
+var ListAgreementPaymentRequestsInput_nextToken = &sDYkA
+
+var ListAgreementPaymentRequestsOutput = &sa2mb
+var ListAgreementPaymentRequestsOutput_nextToken = &stAAG
+var ListAgreementPaymentRequestsOutput_items = &sQeBB
+
+var ListAgreementRequestsInput = &sQwcX
+var ListAgreementRequestsInput_catalog = &sh0gA
+var ListAgreementRequestsInput_status = &sboCA
+var ListAgreementRequestsInput_resourceId = &sjcGh
+var ListAgreementRequestsInput_maxResults = &sSQYd
+var ListAgreementRequestsInput_nextToken = &scYGG
+
+var ListAgreementRequestsOutput = &swNPz
+var ListAgreementRequestsOutput_items = &spV1u
+var ListAgreementRequestsOutput_nextToken = &sXPj0
+
+var ListBillingAdjustmentRequestsInput = &skZC1
+var ListBillingAdjustmentRequestsInput_agreementId = &stgaz
+var ListBillingAdjustmentRequestsInput_status = &sXGBE
+var ListBillingAdjustmentRequestsInput_createdAfter = &sRNqe
+var ListBillingAdjustmentRequestsInput_createdBefore = &sPnUb
+var ListBillingAdjustmentRequestsInput_maxResults = &sRmJP
+var ListBillingAdjustmentRequestsInput_catalog = &shitt
+var ListBillingAdjustmentRequestsInput_agreementType = &s0iT4
+var ListBillingAdjustmentRequestsInput_nextToken = &szgMP
+
+var ListBillingAdjustmentRequestsOutput = &sXMRt
+var ListBillingAdjustmentRequestsOutput_nextToken = &sm15r
+var ListBillingAdjustmentRequestsOutput_items = &sxea1
+
+var RejectAgreementApprovalInput = &sVQlD
+var RejectAgreementApprovalInput_buyerAgreementApprovalRejectionInput = &sM56G
+
+var RejectAgreementApprovalOutput = &sFSGb
+
+var RejectAgreementCancellationRequestInput = &sSkRl
+var RejectAgreementCancellationRequestInput_agreementId = &sKQ3U
+var RejectAgreementCancellationRequestInput_agreementCancellationRequestId = &sSbVL
+var RejectAgreementCancellationRequestInput_rejectionReason = &sUhoJ
+
+var RejectAgreementCancellationRequestOutput = &sv5mi
+var RejectAgreementCancellationRequestOutput_agreementId = &sapo8
+var RejectAgreementCancellationRequestOutput_agreementCancellationRequestId = &sAM7Q
+var RejectAgreementCancellationRequestOutput_status = &sD0Vk
+var RejectAgreementCancellationRequestOutput_statusMessage = &saKCm
+var RejectAgreementCancellationRequestOutput_reasonCode = &schcZ
+var RejectAgreementCancellationRequestOutput_description = &sO9Yy
+var RejectAgreementCancellationRequestOutput_createdAt = &sqYar
+var RejectAgreementCancellationRequestOutput_updatedAt = &stsNE
+
+var RejectAgreementPaymentRequestInput = &sc2cJ
+var RejectAgreementPaymentRequestInput_paymentRequestId = &slr9Z
+var RejectAgreementPaymentRequestInput_agreementId = &sEwIk
+var RejectAgreementPaymentRequestInput_rejectionReason = &sDEE4
+
+var RejectAgreementPaymentRequestOutput = &srSUI
+var RejectAgreementPaymentRequestOutput_paymentRequestId = &sn1Zi
+var RejectAgreementPaymentRequestOutput_agreementId = &s2PyD
+var RejectAgreementPaymentRequestOutput_status = &sXYmL
+var RejectAgreementPaymentRequestOutput_statusMessage = &saXJA
+var RejectAgreementPaymentRequestOutput_name = &sAVcW
+var RejectAgreementPaymentRequestOutput_description = &sUU11
+var RejectAgreementPaymentRequestOutput_chargeAmount = &sJuBy
+var RejectAgreementPaymentRequestOutput_currencyCode = &sQzNh
+var RejectAgreementPaymentRequestOutput_createdAt = &si4iJ
+var RejectAgreementPaymentRequestOutput_updatedAt = &sLbql
+
+var SearchAgreementsInput = &sDZGi
+var SearchAgreementsInput_catalog = &sBB3Y
+var SearchAgreementsInput_filters = &sVvYP
+var SearchAgreementsInput_sort = &sjC0J
+var SearchAgreementsInput_maxResults = &s7VB5
+var SearchAgreementsInput_nextToken = &spVm8
+
+var SearchAgreementsOutput = &svgda
+var SearchAgreementsOutput_agreementViewSummaries = &sP9n6
+var SearchAgreementsOutput_nextToken = &s7ZP8
+
+var SendAgreementCancellationRequestInput = &sMhfx
+var SendAgreementCancellationRequestInput_agreementId = &sIEoC
+var SendAgreementCancellationRequestInput_reasonCode = &sAEPp
+var SendAgreementCancellationRequestInput_clientToken = &sJQAs
+var SendAgreementCancellationRequestInput_description = &skVmm
+
+var SendAgreementCancellationRequestOutput = &sgcSw
+var SendAgreementCancellationRequestOutput_agreementId = &sXNoV
+var SendAgreementCancellationRequestOutput_agreementCancellationRequestId = &svVkp
+var SendAgreementCancellationRequestOutput_status = &s0MW9
+var SendAgreementCancellationRequestOutput_reasonCode = &sjjKN
+var SendAgreementCancellationRequestOutput_description = &sNF8k
+var SendAgreementCancellationRequestOutput_createdAt = &sqH80
+var SendAgreementCancellationRequestOutput_updatedAt = &sv4rO
+
+var SendAgreementPaymentRequestInput = &sBgag
+var SendAgreementPaymentRequestInput_clientToken = &saEne
+var SendAgreementPaymentRequestInput_agreementId = &s7L31
+var SendAgreementPaymentRequestInput_termId = &stIBh
+var SendAgreementPaymentRequestInput_name = &s83te
+var SendAgreementPaymentRequestInput_chargeAmount = &s7Njs
+var SendAgreementPaymentRequestInput_description = &s9L0Z
+var SendAgreementPaymentRequestInput_invoiceDescription = &sZHrp
+
+var SendAgreementPaymentRequestOutput = &sUH5M
+var SendAgreementPaymentRequestOutput_paymentRequestId = &ssRxB
+var SendAgreementPaymentRequestOutput_agreementId = &se4Pw
+var SendAgreementPaymentRequestOutput_status = &sburR
+var SendAgreementPaymentRequestOutput_name = &sIDV7
+var SendAgreementPaymentRequestOutput_description = &sDfoe
+var SendAgreementPaymentRequestOutput_invoiceDescription = &sxko5
+var SendAgreementPaymentRequestOutput_chargeAmount = &sNCF5
+var SendAgreementPaymentRequestOutput_currencyCode = &sdjOG
+var SendAgreementPaymentRequestOutput_createdAt = &ss1yT
+
+var StartAgreementApprovalsInput = &s1Des
+var StartAgreementApprovalsInput_agreementRequestId = &sXwHC
+var StartAgreementApprovalsInput_planInputs = &sRjVh
+var StartAgreementApprovalsInput_purchaseOrders = &sTd8o
+
+var StartAgreementApprovalsOutput = &sZJET
+var StartAgreementApprovalsOutput_approvalSummaries = &shxG4
+
+var UpdatePurchaseOrdersInput = &sl3o6
+var UpdatePurchaseOrdersInput_purchaseOrders = &sLVoS
+
+var UpdatePurchaseOrdersOutput = &ssxe0
+
+var AWSMPCommerceService_v20200301 = &smithy.ServiceSchema{Schema: &site1, Version: "2020-03-01"}

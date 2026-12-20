@@ -2,4 +2,4 @@
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSGlue.GetFormType
 
-{"Id":"__Id__","Name":"__Name__","Schema":"__Schema__"}
+{"Id":"__Id__","Name":"__Name__","Schema":"__Schema__","UpdatedAt":946684800}

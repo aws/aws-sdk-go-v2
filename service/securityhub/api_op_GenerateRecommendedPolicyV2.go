@@ -11,6 +11,9 @@ import (
 
 // Begins the recommended policy generation to remediate a Security Hub finding.
 // GenerateRecommendedPolicyV2 only supports findings for unused permissions.
+//
+// If the Security Hub Essentials plan isn't enabled for your account, or for the
+// account that owns the finding, this operation returns an AccessDeniedException .
 func (c *Client) GenerateRecommendedPolicyV2(ctx context.Context, params *GenerateRecommendedPolicyV2Input, optFns ...func(*Options)) (*GenerateRecommendedPolicyV2Output, error) {
 	if params == nil {
 		params = &GenerateRecommendedPolicyV2Input{}

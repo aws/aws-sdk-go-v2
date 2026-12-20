@@ -7,6 +7,62 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/sesv2/types"
 )
 
+func ExampleContactAttributeExpression_outputUsage() {
+	var union types.ContactAttributeExpression
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.ContactAttributeExpressionMemberBooleanExpression:
+		_ = v.Value // Value is types.ContactAttributeBooleanExpression
+
+	case *types.ContactAttributeExpressionMemberDateExpression:
+		_ = v.Value // Value is types.ContactAttributeDateExpression
+
+	case *types.ContactAttributeExpressionMemberExistenceExpression:
+		_ = v.Value // Value is types.ContactAttributeExistenceExpression
+
+	case *types.ContactAttributeExpressionMemberNumberExpression:
+		_ = v.Value // Value is types.ContactAttributeNumberExpression
+
+	case *types.ContactAttributeExpressionMemberStringExpression:
+		_ = v.Value // Value is types.ContactAttributeStringExpression
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.ContactAttributeStringExpression
+var _ *types.ContactAttributeExistenceExpression
+var _ *types.ContactAttributeBooleanExpression
+var _ *types.ContactAttributeDateExpression
+var _ *types.ContactAttributeNumberExpression
+
+func ExampleContactListOptions_outputUsage() {
+	var union types.ContactListOptions
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.ContactListOptionsMemberListManagementOptions:
+		_ = v.Value // Value is types.ConfigurationSetListManagementOptions
+
+	case *types.ContactListOptionsMemberNoContactListOptions:
+		_ = v.Value // Value is types.NoContactListOptions
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.ConfigurationSetListManagementOptions
+var _ *types.NoContactListOptions
+
 func ExampleSigningScheme_outputUsage() {
 	var union types.SigningScheme
 	// type switches can be used to check the union value

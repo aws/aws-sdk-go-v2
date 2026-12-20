@@ -4,4127 +4,3368 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CancelContact = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "CancelContact",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/contact/{contactId}",
-	Code: 200})
-
-var CreateConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "CreateConfig",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/config",
-	Code: 200})
-
-var CreateDataflowEndpointGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "CreateDataflowEndpointGroup",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/dataflowEndpointGroup",
-	Code: 200})
-
-var CreateDataflowEndpointGroupV2 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "CreateDataflowEndpointGroupV2",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/dataflowEndpointGroupV2",
-	Code: 200})
-
-var CreateEphemeris = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "CreateEphemeris",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/ephemeris",
-	Code: 200})
-
-var CreateMissionProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "CreateMissionProfile",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/missionprofile",
-	Code: 200})
-
-var DeleteConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DeleteConfig",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/config/{configType}/{configId}",
-	Code: 200})
-
-var DeleteDataflowEndpointGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DeleteDataflowEndpointGroup",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/dataflowEndpointGroup/{dataflowEndpointGroupId}",
-	Code: 200})
-
-var DeleteEphemeris = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DeleteEphemeris",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/ephemeris/{ephemerisId}",
-	Code: 200})
-
-var DeleteMissionProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DeleteMissionProfile",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/missionprofile/{missionProfileId}",
-	Code: 200})
-
-var DescribeContact = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DescribeContact",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/contact/{contactId}",
-	Code: 200})
-
-var DescribeContactVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DescribeContactVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/contact/{contactId}/versions/{versionId}",
-	Code: 200})
-
-var DescribeEphemeris = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DescribeEphemeris",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/ephemeris/{ephemerisId}",
-	Code: 200})
-
-var GetAgentConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "GetAgentConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/agent/{agentId}/configuration",
-	Code: 200})
-
-var GetAgentTaskResponseUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "GetAgentTaskResponseUrl",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/agentResponseUrl/{agentId}/{taskId}",
-	Code: 200})
-
-var GetConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "GetConfig",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/config/{configType}/{configId}",
-	Code: 200})
-
-var GetDataflowEndpointGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "GetDataflowEndpointGroup",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/dataflowEndpointGroup/{dataflowEndpointGroupId}",
-	Code: 200})
-
-var GetMinuteUsage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "GetMinuteUsage",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/minute-usage",
-	Code: 200})
-
-var GetMissionProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "GetMissionProfile",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/missionprofile/{missionProfileId}",
-	Code: 200})
-
-var GetSatellite = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "GetSatellite",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/satellite/{satelliteId}",
-	Code: 200})
-
-var ListAntennas = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListAntennas",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/groundstation/{groundStationId}/antenna",
-	Code: 200})
-
-var ListConfigs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListConfigs",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/config",
-	Code: 200})
-
-var ListContacts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListContacts",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/contacts",
-	Code: 200})
-
-var ListContactVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListContactVersions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/contact/{contactId}/versions",
-	Code: 200})
-
-var ListDataflowEndpointGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListDataflowEndpointGroups",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/dataflowEndpointGroup",
-	Code: 200})
-
-var ListEphemerides = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListEphemerides",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/ephemerides",
-	Code: 200})
-
-var ListGroundStationReservations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListGroundStationReservations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/groundstation/{groundStationId}/reservation",
-	Code: 200})
-
-var ListGroundStations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListGroundStations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/groundstation",
-	Code: 200})
-
-var ListMissionProfiles = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListMissionProfiles",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/missionprofile",
-	Code: 200})
-
-var ListSatellites = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListSatellites",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/satellite",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var RegisterAgent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "RegisterAgent",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/agent",
-	Code: 200})
-
-var ReserveContact = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ReserveContact",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/contact",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var UpdateAgentStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "UpdateAgentStatus",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/agent/{agentId}",
-	Code: 200})
-
-var UpdateConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "UpdateConfig",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/config/{configType}/{configId}",
-	Code: 200})
-
-var UpdateContact = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "UpdateContact",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/contact/{contactId}/versions",
-	Code: 200})
-
-var UpdateEphemeris = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "UpdateEphemeris",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/ephemeris/{ephemerisId}",
-	Code: 200})
-
-var UpdateMissionProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "UpdateMissionProfile",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/missionprofile/{missionProfileId}",
-	Code: 200})
-
-var _GroundStation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "GroundStation",
-}, smithy.ShapeTypeService, 0)
-
-var GroundStation = smithy.NewServiceSchema(_GroundStation, "2019-05-23")
-
-var _AgentCpuCoresList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "AgentCpuCoresList",
-}, smithy.ShapeTypeList, 1)
-var _AgentCpuCoresList_member *smithy.Schema
-
-var AgentDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "AgentDetails",
-}, smithy.ShapeTypeStructure, 6)
-var AgentDetails_agentVersion *smithy.Schema
-
-var AgentDetails_instanceId *smithy.Schema
-
-var AgentDetails_instanceType *smithy.Schema
-
-var AgentDetails_reservedCpuCores *smithy.Schema
-
-var AgentDetails_agentCpuCores *smithy.Schema
-
-var AgentDetails_componentVersions *smithy.Schema
-
-var AgentStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "AgentStatus",
-}, smithy.ShapeTypeEnum, 4)
-var AgentStatus_SUCCESS *smithy.Schema
-
-var AgentStatus_FAILED *smithy.Schema
-
-var AgentStatus_ACTIVE *smithy.Schema
-
-var AgentStatus_INACTIVE *smithy.Schema
-
-var AggregateStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "AggregateStatus",
-}, smithy.ShapeTypeStructure, 2)
-var AggregateStatus_status *smithy.Schema
-
-var AggregateStatus_signatureMap *smithy.Schema
-
-var AngleUnits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "AngleUnits",
-}, smithy.ShapeTypeEnum, 2)
-var AngleUnits_DEGREE_ANGLE *smithy.Schema
-
-var AngleUnits_RADIAN *smithy.Schema
-
-var AntennaDemodDecodeDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "AntennaDemodDecodeDetails",
-}, smithy.ShapeTypeStructure, 1)
-var AntennaDemodDecodeDetails_outputNode *smithy.Schema
-
-var AntennaDownlinkConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "AntennaDownlinkConfig",
-}, smithy.ShapeTypeStructure, 1)
-var AntennaDownlinkConfig_spectrumConfig *smithy.Schema
-
-var AntennaDownlinkDemodDecodeConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "AntennaDownlinkDemodDecodeConfig",
-}, smithy.ShapeTypeStructure, 3)
-var AntennaDownlinkDemodDecodeConfig_spectrumConfig *smithy.Schema
-
-var AntennaDownlinkDemodDecodeConfig_demodulationConfig *smithy.Schema
-
-var AntennaDownlinkDemodDecodeConfig_decodeConfig *smithy.Schema
-
-var _AntennaList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "AntennaList",
-}, smithy.ShapeTypeList, 1)
-var _AntennaList_member *smithy.Schema
-
-var AntennaListItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "AntennaListItem",
-}, smithy.ShapeTypeStructure, 3)
-var AntennaListItem_groundStationName *smithy.Schema
-
-var AntennaListItem_antennaName *smithy.Schema
-
-var AntennaListItem_region *smithy.Schema
-
-var _AntennaName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "AntennaName",
-}, smithy.ShapeTypeString, 0)
-
-var AntennaUplinkConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "AntennaUplinkConfig",
-}, smithy.ShapeTypeStructure, 3)
-var AntennaUplinkConfig_transmitDisabled *smithy.Schema
-
-var AntennaUplinkConfig_spectrumConfig *smithy.Schema
-
-var AntennaUplinkConfig_targetEirp *smithy.Schema
-
-var _AnyArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "AnyArn",
-}, smithy.ShapeTypeString, 0)
-
-var AuditResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "AuditResults",
-}, smithy.ShapeTypeEnum, 2)
-var AuditResults_HEALTHY *smithy.Schema
-
-var AuditResults_UNHEALTHY *smithy.Schema
-
-var AwsGroundStationAgentEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "AwsGroundStationAgentEndpoint",
-}, smithy.ShapeTypeStructure, 5)
-var AwsGroundStationAgentEndpoint_name *smithy.Schema
-
-var AwsGroundStationAgentEndpoint_egressAddress *smithy.Schema
-
-var AwsGroundStationAgentEndpoint_ingressAddress *smithy.Schema
-
-var AwsGroundStationAgentEndpoint_agentStatus *smithy.Schema
-
-var AwsGroundStationAgentEndpoint_auditResults *smithy.Schema
-
-var _AWSRegion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "AWSRegion",
-}, smithy.ShapeTypeString, 0)
-
-var AzElEphemeris = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "AzElEphemeris",
-}, smithy.ShapeTypeStructure, 2)
-var AzElEphemeris_groundStation *smithy.Schema
-
-var AzElEphemeris_data *smithy.Schema
-
-var AzElEphemerisFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "AzElEphemerisFilter",
-}, smithy.ShapeTypeStructure, 1)
-var AzElEphemerisFilter_id *smithy.Schema
-
-var AzElProgramTrackSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "AzElProgramTrackSettings",
-}, smithy.ShapeTypeStructure, 1)
-var AzElProgramTrackSettings_ephemerisId *smithy.Schema
-
-var AzElSegment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "AzElSegment",
-}, smithy.ShapeTypeStructure, 3)
-var AzElSegment_referenceEpoch *smithy.Schema
-
-var AzElSegment_validTimeRange *smithy.Schema
-
-var AzElSegment_azElList *smithy.Schema
-
-var _AzElSegmentList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "AzElSegmentList",
-}, smithy.ShapeTypeList, 1)
-var _AzElSegmentList_member *smithy.Schema
-
-var AzElSegments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "AzElSegments",
-}, smithy.ShapeTypeStructure, 2)
-var AzElSegments_angleUnit *smithy.Schema
-
-var AzElSegments_azElSegmentList *smithy.Schema
-
-var AzElSegmentsData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "AzElSegmentsData",
-}, smithy.ShapeTypeUnion, 2)
-var AzElSegmentsData_s3Object *smithy.Schema
-
-var AzElSegmentsData_azElData *smithy.Schema
-
-var BandwidthUnits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "BandwidthUnits",
-}, smithy.ShapeTypeEnum, 3)
-var BandwidthUnits_GHZ *smithy.Schema
-
-var BandwidthUnits_MHZ *smithy.Schema
-
-var BandwidthUnits_KHZ *smithy.Schema
-
-var _BucketArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "BucketArn",
-}, smithy.ShapeTypeString, 0)
-
-var _CapabilityArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "CapabilityArn",
-}, smithy.ShapeTypeString, 0)
-
-var _CapabilityArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "CapabilityArnList",
-}, smithy.ShapeTypeList, 1)
-var _CapabilityArnList_member *smithy.Schema
-
-var CapabilityHealth = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "CapabilityHealth",
-}, smithy.ShapeTypeEnum, 2)
-var CapabilityHealth_HEALTHY *smithy.Schema
-
-var CapabilityHealth_UNHEALTHY *smithy.Schema
-
-var CapabilityHealthReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "CapabilityHealthReason",
-}, smithy.ShapeTypeEnum, 7)
-var CapabilityHealthReason_NO_REGISTERED_AGENT *smithy.Schema
-
-var CapabilityHealthReason_INVALID_IP_OWNERSHIP *smithy.Schema
-
-var CapabilityHealthReason_NOT_AUTHORIZED_TO_CREATE_SLR *smithy.Schema
-
-var CapabilityHealthReason_UNVERIFIED_IP_OWNERSHIP *smithy.Schema
-
-var CapabilityHealthReason_INITIALIZING_DATAPLANE *smithy.Schema
-
-var CapabilityHealthReason_DATAPLANE_FAILURE *smithy.Schema
-
-var CapabilityHealthReason_HEALTHY *smithy.Schema
-
-var _CapabilityHealthReasonList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "CapabilityHealthReasonList",
-}, smithy.ShapeTypeList, 1)
-var _CapabilityHealthReasonList_member *smithy.Schema
-
-var _ClientToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ClientToken",
-}, smithy.ShapeTypeString, 0)
-
-var ComponentStatusData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ComponentStatusData",
-}, smithy.ShapeTypeStructure, 7)
-var ComponentStatusData_componentType *smithy.Schema
-
-var ComponentStatusData_capabilityArn *smithy.Schema
-
-var ComponentStatusData_status *smithy.Schema
-
-var ComponentStatusData_bytesSent *smithy.Schema
-
-var ComponentStatusData_bytesReceived *smithy.Schema
-
-var ComponentStatusData_packetsDropped *smithy.Schema
-
-var ComponentStatusData_dataflowId *smithy.Schema
-
-var _ComponentStatusList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ComponentStatusList",
-}, smithy.ShapeTypeList, 1)
-var _ComponentStatusList_member *smithy.Schema
-
-var _ComponentTypeString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ComponentTypeString",
-}, smithy.ShapeTypeString, 0)
-
-var ComponentVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ComponentVersion",
-}, smithy.ShapeTypeStructure, 2)
-var ComponentVersion_componentType *smithy.Schema
-
-var ComponentVersion_versions *smithy.Schema
-
-var _ComponentVersionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ComponentVersionList",
-}, smithy.ShapeTypeList, 1)
-var _ComponentVersionList_member *smithy.Schema
-
-var _ConfigArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ConfigArn",
-}, smithy.ShapeTypeString, 0)
-
-var ConfigCapabilityType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ConfigCapabilityType",
-}, smithy.ShapeTypeEnum, 8)
-var ConfigCapabilityType_ANTENNA_DOWNLINK *smithy.Schema
-
-var ConfigCapabilityType_ANTENNA_DOWNLINK_DEMOD_DECODE *smithy.Schema
-
-var ConfigCapabilityType_TRACKING *smithy.Schema
-
-var ConfigCapabilityType_DATAFLOW_ENDPOINT *smithy.Schema
-
-var ConfigCapabilityType_ANTENNA_UPLINK *smithy.Schema
-
-var ConfigCapabilityType_UPLINK_ECHO *smithy.Schema
-
-var ConfigCapabilityType_S3_RECORDING *smithy.Schema
-
-var ConfigCapabilityType_TELEMETRY_SINK *smithy.Schema
-
-var ConfigDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ConfigDetails",
-}, smithy.ShapeTypeUnion, 3)
-var ConfigDetails_endpointDetails *smithy.Schema
-
-var ConfigDetails_antennaDemodDecodeDetails *smithy.Schema
-
-var ConfigDetails_s3RecordingDetails *smithy.Schema
-
-var _ConfigList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ConfigList",
-}, smithy.ShapeTypeList, 1)
-var _ConfigList_member *smithy.Schema
-
-var ConfigListItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ConfigListItem",
-}, smithy.ShapeTypeStructure, 4)
-var ConfigListItem_configId *smithy.Schema
-
-var ConfigListItem_configType *smithy.Schema
-
-var ConfigListItem_configArn *smithy.Schema
-
-var ConfigListItem_name *smithy.Schema
-
-var ConfigTypeData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ConfigTypeData",
-}, smithy.ShapeTypeUnion, 8)
-var ConfigTypeData_antennaDownlinkConfig *smithy.Schema
-
-var ConfigTypeData_trackingConfig *smithy.Schema
-
-var ConfigTypeData_dataflowEndpointConfig *smithy.Schema
-
-var ConfigTypeData_antennaDownlinkDemodDecodeConfig *smithy.Schema
-
-var ConfigTypeData_antennaUplinkConfig *smithy.Schema
-
-var ConfigTypeData_uplinkEchoConfig *smithy.Schema
-
-var ConfigTypeData_s3RecordingConfig *smithy.Schema
-
-var ConfigTypeData_telemetrySinkConfig *smithy.Schema
-
-var ConnectionDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ConnectionDetails",
-}, smithy.ShapeTypeStructure, 2)
-var ConnectionDetails_socketAddress *smithy.Schema
-
-var ConnectionDetails_mtu *smithy.Schema
-
-var ContactData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ContactData",
-}, smithy.ShapeTypeStructure, 17)
-var ContactData_contactId *smithy.Schema
-
-var ContactData_missionProfileArn *smithy.Schema
-
-var ContactData_satelliteArn *smithy.Schema
-
-var ContactData_startTime *smithy.Schema
-
-var ContactData_endTime *smithy.Schema
-
-var ContactData_prePassStartTime *smithy.Schema
-
-var ContactData_postPassEndTime *smithy.Schema
-
-var ContactData_groundStation *smithy.Schema
-
-var ContactData_contactStatus *smithy.Schema
-
-var ContactData_errorMessage *smithy.Schema
-
-var ContactData_maximumElevation *smithy.Schema
-
-var ContactData_region *smithy.Schema
-
-var ContactData_tags *smithy.Schema
-
-var ContactData_visibilityStartTime *smithy.Schema
-
-var ContactData_visibilityEndTime *smithy.Schema
-
-var ContactData_ephemeris *smithy.Schema
-
-var ContactData_version *smithy.Schema
-
-var _ContactList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ContactList",
-}, smithy.ShapeTypeList, 1)
-var _ContactList_member *smithy.Schema
-
-var ContactReservationDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ContactReservationDetails",
-}, smithy.ShapeTypeStructure, 1)
-var ContactReservationDetails_contactId *smithy.Schema
-
-var ContactStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ContactStatus",
-}, smithy.ShapeTypeEnum, 13)
-var ContactStatus_SCHEDULING *smithy.Schema
-
-var ContactStatus_FAILED_TO_SCHEDULE *smithy.Schema
-
-var ContactStatus_SCHEDULED *smithy.Schema
-
-var ContactStatus_CANCELLED *smithy.Schema
-
-var ContactStatus_AWS_CANCELLED *smithy.Schema
-
-var ContactStatus_PREPASS *smithy.Schema
-
-var ContactStatus_PASS *smithy.Schema
-
-var ContactStatus_POSTPASS *smithy.Schema
-
-var ContactStatus_COMPLETED *smithy.Schema
-
-var ContactStatus_FAILED *smithy.Schema
-
-var ContactStatus_AVAILABLE *smithy.Schema
-
-var ContactStatus_CANCELLING *smithy.Schema
-
-var ContactStatus_AWS_FAILED *smithy.Schema
-
-var ContactVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ContactVersion",
-}, smithy.ShapeTypeStructure, 8)
-var ContactVersion_versionId *smithy.Schema
-
-var ContactVersion_created *smithy.Schema
-
-var ContactVersion_activated *smithy.Schema
-
-var ContactVersion_superseded *smithy.Schema
-
-var ContactVersion_lastUpdated *smithy.Schema
-
-var ContactVersion_status *smithy.Schema
-
-var ContactVersion_failureCodes *smithy.Schema
-
-var ContactVersion_failureMessage *smithy.Schema
-
-var _ContactVersionsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ContactVersionsList",
-}, smithy.ShapeTypeList, 1)
-var _ContactVersionsList_member *smithy.Schema
-
-var CreateEndpointDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "CreateEndpointDetails",
-}, smithy.ShapeTypeUnion, 2)
-var CreateEndpointDetails_uplinkAwsGroundStationAgentEndpoint *smithy.Schema
-
-var CreateEndpointDetails_downlinkAwsGroundStationAgentEndpoint *smithy.Schema
-
-var _CreateEndpointDetailsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "CreateEndpointDetailsList",
-}, smithy.ShapeTypeList, 1)
-var _CreateEndpointDetailsList_member *smithy.Schema
-
-var Criticality = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "Criticality",
-}, smithy.ShapeTypeEnum, 3)
-var Criticality_REQUIRED *smithy.Schema
-
-var Criticality_PREFERRED *smithy.Schema
-
-var Criticality_REMOVED *smithy.Schema
-
-var _CustomerEphemerisPriority = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "CustomerEphemerisPriority",
-}, smithy.ShapeTypeInteger, 0)
-
-var DataflowDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DataflowDetail",
-}, smithy.ShapeTypeStructure, 3)
-var DataflowDetail_source *smithy.Schema
-
-var DataflowDetail_destination *smithy.Schema
-
-var DataflowDetail_errorMessage *smithy.Schema
-
-var _DataflowEdge = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DataflowEdge",
-}, smithy.ShapeTypeList, 1)
-var _DataflowEdge_member *smithy.Schema
-
-var _DataflowEdgeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DataflowEdgeList",
-}, smithy.ShapeTypeList, 1)
-var _DataflowEdgeList_member *smithy.Schema
-
-var DataflowEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DataflowEndpoint",
-}, smithy.ShapeTypeStructure, 4)
-var DataflowEndpoint_name *smithy.Schema
-
-var DataflowEndpoint_address *smithy.Schema
-
-var DataflowEndpoint_status *smithy.Schema
-
-var DataflowEndpoint_mtu *smithy.Schema
-
-var DataflowEndpointConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DataflowEndpointConfig",
-}, smithy.ShapeTypeStructure, 2)
-var DataflowEndpointConfig_dataflowEndpointName *smithy.Schema
-
-var DataflowEndpointConfig_dataflowEndpointRegion *smithy.Schema
-
-var _DataflowEndpointGroupArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DataflowEndpointGroupArn",
-}, smithy.ShapeTypeString, 0)
-
-var _DataflowEndpointGroupDurationInSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DataflowEndpointGroupDurationInSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var _DataflowEndpointGroupList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DataflowEndpointGroupList",
-}, smithy.ShapeTypeList, 1)
-var _DataflowEndpointGroupList_member *smithy.Schema
-
-var DataflowEndpointListItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DataflowEndpointListItem",
-}, smithy.ShapeTypeStructure, 2)
-var DataflowEndpointListItem_dataflowEndpointGroupId *smithy.Schema
-
-var DataflowEndpointListItem_dataflowEndpointGroupArn *smithy.Schema
-
-var _DataflowList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DataflowList",
-}, smithy.ShapeTypeList, 1)
-var _DataflowList_member *smithy.Schema
-
-var DecodeConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DecodeConfig",
-}, smithy.ShapeTypeStructure, 1)
-var DecodeConfig_unvalidatedJSON *smithy.Schema
-
-var DemodulationConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DemodulationConfig",
-}, smithy.ShapeTypeStructure, 1)
-var DemodulationConfig_unvalidatedJSON *smithy.Schema
-
-var DependencyException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DependencyException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 531})
-var DependencyException_message *smithy.Schema
-
-var DependencyException_parameterName *smithy.Schema
-
-var Destination = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "Destination",
-}, smithy.ShapeTypeStructure, 4)
-var Destination_configType *smithy.Schema
-
-var Destination_configId *smithy.Schema
-
-var Destination_configDetails *smithy.Schema
-
-var Destination_dataflowDestinationRegion *smithy.Schema
-
-var DiscoveryData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DiscoveryData",
-}, smithy.ShapeTypeStructure, 3)
-var DiscoveryData_publicIpAddresses *smithy.Schema
-
-var DiscoveryData_privateIpAddresses *smithy.Schema
-
-var DiscoveryData_capabilityArns *smithy.Schema
-
-var DownlinkAwsGroundStationAgentEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DownlinkAwsGroundStationAgentEndpoint",
-}, smithy.ShapeTypeStructure, 2)
-var DownlinkAwsGroundStationAgentEndpoint_name *smithy.Schema
-
-var DownlinkAwsGroundStationAgentEndpoint_dataflowDetails *smithy.Schema
-
-var DownlinkAwsGroundStationAgentEndpointDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DownlinkAwsGroundStationAgentEndpointDetails",
-}, smithy.ShapeTypeStructure, 4)
-var DownlinkAwsGroundStationAgentEndpointDetails_name *smithy.Schema
-
-var DownlinkAwsGroundStationAgentEndpointDetails_dataflowDetails *smithy.Schema
-
-var DownlinkAwsGroundStationAgentEndpointDetails_agentStatus *smithy.Schema
-
-var DownlinkAwsGroundStationAgentEndpointDetails_auditResults *smithy.Schema
-
-var DownlinkConnectionDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DownlinkConnectionDetails",
-}, smithy.ShapeTypeStructure, 2)
-var DownlinkConnectionDetails_agentIpAndPortAddress *smithy.Schema
-
-var DownlinkConnectionDetails_egressAddressAndPort *smithy.Schema
-
-var DownlinkDataflowDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DownlinkDataflowDetails",
-}, smithy.ShapeTypeUnion, 1)
-var DownlinkDataflowDetails_agentConnectionDetails *smithy.Schema
-
-var _DurationInSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DurationInSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var Eirp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "Eirp",
-}, smithy.ShapeTypeStructure, 2)
-var Eirp_value *smithy.Schema
-
-var Eirp_units *smithy.Schema
-
-var EirpUnits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "EirpUnits",
-}, smithy.ShapeTypeEnum, 1)
-var EirpUnits_DBW *smithy.Schema
-
-var Elevation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "Elevation",
-}, smithy.ShapeTypeStructure, 2)
-var Elevation_value *smithy.Schema
-
-var Elevation_unit *smithy.Schema
-
-var EndpointDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "EndpointDetails",
-}, smithy.ShapeTypeStructure, 7)
-var EndpointDetails_securityDetails *smithy.Schema
-
-var EndpointDetails_endpoint *smithy.Schema
-
-var EndpointDetails_awsGroundStationAgentEndpoint *smithy.Schema
-
-var EndpointDetails_uplinkAwsGroundStationAgentEndpoint *smithy.Schema
-
-var EndpointDetails_downlinkAwsGroundStationAgentEndpoint *smithy.Schema
-
-var EndpointDetails_healthStatus *smithy.Schema
-
-var EndpointDetails_healthReasons *smithy.Schema
-
-var _EndpointDetailsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "EndpointDetailsList",
-}, smithy.ShapeTypeList, 1)
-var _EndpointDetailsList_member *smithy.Schema
-
-var EndpointStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "EndpointStatus",
-}, smithy.ShapeTypeEnum, 5)
-var EndpointStatus_created *smithy.Schema
-
-var EndpointStatus_creating *smithy.Schema
-
-var EndpointStatus_deleted *smithy.Schema
-
-var EndpointStatus_deleting *smithy.Schema
-
-var EndpointStatus_failed *smithy.Schema
-
-var _EphemeridesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "EphemeridesList",
-}, smithy.ShapeTypeList, 1)
-var _EphemeridesList_member *smithy.Schema
-
-var EphemerisData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "EphemerisData",
-}, smithy.ShapeTypeUnion, 3)
-var EphemerisData_tle *smithy.Schema
-
-var EphemerisData_oem *smithy.Schema
-
-var EphemerisData_azEl *smithy.Schema
-
-var EphemerisDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "EphemerisDescription",
-}, smithy.ShapeTypeStructure, 2)
-var EphemerisDescription_sourceS3Object *smithy.Schema
-
-var EphemerisDescription_ephemerisData *smithy.Schema
-
-var EphemerisErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "EphemerisErrorCode",
-}, smithy.ShapeTypeEnum, 38)
-var EphemerisErrorCode_INTERNAL_ERROR *smithy.Schema
-
-var EphemerisErrorCode_MISMATCHED_SATCAT_ID *smithy.Schema
-
-var EphemerisErrorCode_OEM_VERSION_UNSUPPORTED *smithy.Schema
-
-var EphemerisErrorCode_ORIGINATOR_MISSING *smithy.Schema
-
-var EphemerisErrorCode_CREATION_DATE_MISSING *smithy.Schema
-
-var EphemerisErrorCode_OBJECT_NAME_MISSING *smithy.Schema
-
-var EphemerisErrorCode_OBJECT_ID_MISSING *smithy.Schema
-
-var EphemerisErrorCode_REF_FRAME_UNSUPPORTED *smithy.Schema
-
-var EphemerisErrorCode_REF_FRAME_EPOCH_UNSUPPORTED *smithy.Schema
-
-var EphemerisErrorCode_TIME_SYSTEM_UNSUPPORTED *smithy.Schema
-
-var EphemerisErrorCode_CENTER_BODY_UNSUPPORTED *smithy.Schema
-
-var EphemerisErrorCode_INTERPOLATION_MISSING *smithy.Schema
-
-var EphemerisErrorCode_INTERPOLATION_DEGREE_INVALID *smithy.Schema
-
-var EphemerisErrorCode_AZ_EL_SEGMENT_LIST_MISSING *smithy.Schema
-
-var EphemerisErrorCode_INSUFFICIENT_TIME_AZ_EL *smithy.Schema
-
-var EphemerisErrorCode_START_TIME_IN_FUTURE *smithy.Schema
-
-var EphemerisErrorCode_END_TIME_IN_PAST *smithy.Schema
-
-var EphemerisErrorCode_EXPIRATION_TIME_TOO_EARLY *smithy.Schema
-
-var EphemerisErrorCode_START_TIME_METADATA_TOO_EARLY *smithy.Schema
-
-var EphemerisErrorCode_STOP_TIME_METADATA_TOO_LATE *smithy.Schema
-
-var EphemerisErrorCode_AZ_EL_SEGMENT_END_TIME_BEFORE_START_TIME *smithy.Schema
-
-var EphemerisErrorCode_AZ_EL_SEGMENT_TIMES_OVERLAP *smithy.Schema
-
-var EphemerisErrorCode_AZ_EL_SEGMENTS_OUT_OF_ORDER *smithy.Schema
-
-var EphemerisErrorCode_TIME_AZ_EL_ITEMS_OUT_OF_ORDER *smithy.Schema
-
-var EphemerisErrorCode_MEAN_MOTION_INVALID *smithy.Schema
-
-var EphemerisErrorCode_TIME_AZ_EL_AZ_RADIAN_RANGE_INVALID *smithy.Schema
-
-var EphemerisErrorCode_TIME_AZ_EL_EL_RADIAN_RANGE_INVALID *smithy.Schema
-
-var EphemerisErrorCode_TIME_AZ_EL_AZ_DEGREE_RANGE_INVALID *smithy.Schema
-
-var EphemerisErrorCode_TIME_AZ_EL_EL_DEGREE_RANGE_INVALID *smithy.Schema
-
-var EphemerisErrorCode_TIME_AZ_EL_ANGLE_UNITS_INVALID *smithy.Schema
-
-var EphemerisErrorCode_INSUFFICIENT_KMS_PERMISSIONS *smithy.Schema
-
-var EphemerisErrorCode_FILE_FORMAT_INVALID *smithy.Schema
-
-var EphemerisErrorCode_AZ_EL_SEGMENT_REFERENCE_EPOCH_INVALID *smithy.Schema
-
-var EphemerisErrorCode_AZ_EL_SEGMENT_START_TIME_INVALID *smithy.Schema
-
-var EphemerisErrorCode_AZ_EL_SEGMENT_END_TIME_INVALID *smithy.Schema
-
-var EphemerisErrorCode_AZ_EL_SEGMENT_VALID_TIME_RANGE_INVALID *smithy.Schema
-
-var EphemerisErrorCode_AZ_EL_SEGMENT_END_TIME_TOO_LATE *smithy.Schema
-
-var EphemerisErrorCode_AZ_EL_TOTAL_DURATION_EXCEEDED *smithy.Schema
-
-var EphemerisErrorReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "EphemerisErrorReason",
-}, smithy.ShapeTypeStructure, 2)
-var EphemerisErrorReason_errorCode *smithy.Schema
-
-var EphemerisErrorReason_errorMessage *smithy.Schema
-
-var _EphemerisErrorReasonList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "EphemerisErrorReasonList",
-}, smithy.ShapeTypeList, 1)
-var _EphemerisErrorReasonList_member *smithy.Schema
-
-var EphemerisFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "EphemerisFilter",
-}, smithy.ShapeTypeUnion, 1)
-var EphemerisFilter_azEl *smithy.Schema
-
-var EphemerisInvalidReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "EphemerisInvalidReason",
-}, smithy.ShapeTypeEnum, 5)
-var EphemerisInvalidReason_METADATA_INVALID *smithy.Schema
-
-var EphemerisInvalidReason_TIME_RANGE_INVALID *smithy.Schema
-
-var EphemerisInvalidReason_TRAJECTORY_INVALID *smithy.Schema
-
-var EphemerisInvalidReason_KMS_KEY_INVALID *smithy.Schema
-
-var EphemerisInvalidReason_VALIDATION_ERROR *smithy.Schema
-
-var EphemerisItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "EphemerisItem",
-}, smithy.ShapeTypeStructure, 8)
-var EphemerisItem_ephemerisId *smithy.Schema
-
-var EphemerisItem_ephemerisType *smithy.Schema
-
-var EphemerisItem_status *smithy.Schema
-
-var EphemerisItem_priority *smithy.Schema
-
-var EphemerisItem_enabled *smithy.Schema
-
-var EphemerisItem_creationTime *smithy.Schema
-
-var EphemerisItem_name *smithy.Schema
-
-var EphemerisItem_sourceS3Object *smithy.Schema
-
-var EphemerisMetaData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "EphemerisMetaData",
-}, smithy.ShapeTypeStructure, 4)
-var EphemerisMetaData_source *smithy.Schema
-
-var EphemerisMetaData_ephemerisId *smithy.Schema
-
-var EphemerisMetaData_epoch *smithy.Schema
-
-var EphemerisMetaData_name *smithy.Schema
-
-var _EphemerisPriority = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "EphemerisPriority",
-}, smithy.ShapeTypeInteger, 0)
-
-var EphemerisResponseData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "EphemerisResponseData",
-}, smithy.ShapeTypeStructure, 2)
-var EphemerisResponseData_ephemerisId *smithy.Schema
-
-var EphemerisResponseData_ephemerisType *smithy.Schema
-
-var EphemerisSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "EphemerisSource",
-}, smithy.ShapeTypeEnum, 2)
-var EphemerisSource_CUSTOMER_PROVIDED *smithy.Schema
-
-var EphemerisSource_SPACE_TRACK *smithy.Schema
-
-var EphemerisStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "EphemerisStatus",
-}, smithy.ShapeTypeEnum, 6)
-var EphemerisStatus_VALIDATING *smithy.Schema
-
-var EphemerisStatus_INVALID *smithy.Schema
-
-var EphemerisStatus_ERROR *smithy.Schema
-
-var EphemerisStatus_ENABLED *smithy.Schema
-
-var EphemerisStatus_DISABLED *smithy.Schema
-
-var EphemerisStatus_EXPIRED *smithy.Schema
-
-var _EphemerisStatusList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "EphemerisStatusList",
-}, smithy.ShapeTypeList, 1)
-var _EphemerisStatusList_member *smithy.Schema
-
-var EphemerisType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "EphemerisType",
-}, smithy.ShapeTypeEnum, 4)
-var EphemerisType_TLE *smithy.Schema
-
-var EphemerisType_OEM *smithy.Schema
-
-var EphemerisType_AZ_EL *smithy.Schema
-
-var EphemerisType_SERVICE_MANAGED *smithy.Schema
-
-var EphemerisTypeDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "EphemerisTypeDescription",
-}, smithy.ShapeTypeUnion, 3)
-var EphemerisTypeDescription_tle *smithy.Schema
-
-var EphemerisTypeDescription_oem *smithy.Schema
-
-var EphemerisTypeDescription_azEl *smithy.Schema
-
-var _ErrorString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ErrorString",
-}, smithy.ShapeTypeString, 0)
-
-var Frequency = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "Frequency",
-}, smithy.ShapeTypeStructure, 2)
-var Frequency_value *smithy.Schema
-
-var Frequency_units *smithy.Schema
-
-var FrequencyBandwidth = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "FrequencyBandwidth",
-}, smithy.ShapeTypeStructure, 2)
-var FrequencyBandwidth_value *smithy.Schema
-
-var FrequencyBandwidth_units *smithy.Schema
-
-var FrequencyUnits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "FrequencyUnits",
-}, smithy.ShapeTypeEnum, 3)
-var FrequencyUnits_GHZ *smithy.Schema
-
-var FrequencyUnits_MHZ *smithy.Schema
-
-var FrequencyUnits_KHZ *smithy.Schema
-
-var GroundStationData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "GroundStationData",
-}, smithy.ShapeTypeStructure, 3)
-var GroundStationData_groundStationId *smithy.Schema
-
-var GroundStationData_groundStationName *smithy.Schema
-
-var GroundStationData_region *smithy.Schema
-
-var _GroundStationIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "GroundStationIdList",
-}, smithy.ShapeTypeList, 1)
-var _GroundStationIdList_member *smithy.Schema
-
-var _GroundStationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "GroundStationList",
-}, smithy.ShapeTypeList, 1)
-var _GroundStationList_member *smithy.Schema
-
-var _GroundStationName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "GroundStationName",
-}, smithy.ShapeTypeString, 0)
-
-var _GroundStationReservationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "GroundStationReservationList",
-}, smithy.ShapeTypeList, 1)
-var _GroundStationReservationList_member *smithy.Schema
-
-var GroundStationReservationListItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "GroundStationReservationListItem",
-}, smithy.ShapeTypeStructure, 6)
-var GroundStationReservationListItem_reservationType *smithy.Schema
-
-var GroundStationReservationListItem_groundStationId *smithy.Schema
-
-var GroundStationReservationListItem_antennaName *smithy.Schema
-
-var GroundStationReservationListItem_startTime *smithy.Schema
-
-var GroundStationReservationListItem_endTime *smithy.Schema
-
-var GroundStationReservationListItem_reservationDetails *smithy.Schema
-
-var _InstanceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "InstanceId",
-}, smithy.ShapeTypeString, 0)
-
-var _InstanceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "InstanceType",
-}, smithy.ShapeTypeString, 0)
-
-var IntegerRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "IntegerRange",
-}, smithy.ShapeTypeStructure, 2)
-var IntegerRange_minimum *smithy.Schema
-
-var IntegerRange_maximum *smithy.Schema
-
-var InvalidParameterException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "InvalidParameterException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 431})
-var InvalidParameterException_message *smithy.Schema
-
-var InvalidParameterException_parameterName *smithy.Schema
-
-var _IpAddressList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "IpAddressList",
-}, smithy.ShapeTypeList, 1)
-var _IpAddressList_member *smithy.Schema
-
-var _IpV4Address = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "IpV4Address",
-}, smithy.ShapeTypeString, 0)
-
-var ISO8601TimeRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ISO8601TimeRange",
-}, smithy.ShapeTypeStructure, 2)
-var ISO8601TimeRange_startTime *smithy.Schema
-
-var ISO8601TimeRange_endTime *smithy.Schema
-
-var _JsonString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "JsonString",
-}, smithy.ShapeTypeString, 0)
-
-var _KeyAliasArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "KeyAliasArn",
-}, smithy.ShapeTypeString, 0)
-
-var _KeyAliasName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "KeyAliasName",
-}, smithy.ShapeTypeString, 0)
-
-var _KeyArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "KeyArn",
-}, smithy.ShapeTypeString, 0)
-
-var _KinesisDataStreamArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "KinesisDataStreamArn",
-}, smithy.ShapeTypeString, 0)
-
-var KinesisDataStreamData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "KinesisDataStreamData",
-}, smithy.ShapeTypeStructure, 2)
-var KinesisDataStreamData_kinesisRoleArn *smithy.Schema
-
-var KinesisDataStreamData_kinesisDataStreamArn *smithy.Schema
-
-var KmsKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "KmsKey",
-}, smithy.ShapeTypeUnion, 3)
-var KmsKey_kmsKeyArn *smithy.Schema
-
-var KmsKey_kmsAliasArn *smithy.Schema
-
-var KmsKey_kmsAliasName *smithy.Schema
-
-var MaintenanceReservationDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "MaintenanceReservationDetails",
-}, smithy.ShapeTypeStructure, 1)
-var MaintenanceReservationDetails_maintenanceType *smithy.Schema
-
-var MaintenanceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "MaintenanceType",
-}, smithy.ShapeTypeEnum, 2)
-var MaintenanceType_PLANNED *smithy.Schema
-
-var MaintenanceType_UNPLANNED *smithy.Schema
-
-var _MissionProfileArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "MissionProfileArn",
-}, smithy.ShapeTypeString, 0)
-
-var _MissionProfileList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "MissionProfileList",
-}, smithy.ShapeTypeList, 1)
-var _MissionProfileList_member *smithy.Schema
-
-var MissionProfileListItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "MissionProfileListItem",
-}, smithy.ShapeTypeStructure, 4)
-var MissionProfileListItem_missionProfileId *smithy.Schema
-
-var MissionProfileListItem_missionProfileArn *smithy.Schema
-
-var MissionProfileListItem_region *smithy.Schema
-
-var MissionProfileListItem_name *smithy.Schema
-
-var _Month = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "Month",
-}, smithy.ShapeTypeInteger, 0)
-
-var _noradSatelliteID = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "noradSatelliteID",
-}, smithy.ShapeTypeInteger, 0)
-
-var OEMEphemeris = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "OEMEphemeris",
-}, smithy.ShapeTypeStructure, 2)
-var OEMEphemeris_s3Object *smithy.Schema
-
-var OEMEphemeris_oemData *smithy.Schema
-
-var OemProgramTrackSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "OemProgramTrackSettings",
-}, smithy.ShapeTypeStructure, 1)
-var OemProgramTrackSettings_ephemerisId *smithy.Schema
-
-var _PaginationMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "PaginationMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _PaginationToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "PaginationToken",
-}, smithy.ShapeTypeString, 0)
-
-var Polarization = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "Polarization",
-}, smithy.ShapeTypeEnum, 3)
-var Polarization_RIGHT_HAND *smithy.Schema
-
-var Polarization_LEFT_HAND *smithy.Schema
-
-var Polarization_NONE *smithy.Schema
-
-var _PositiveDurationInSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "PositiveDurationInSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var ProgramTrackSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ProgramTrackSettings",
-}, smithy.ShapeTypeUnion, 3)
-var ProgramTrackSettings_azEl *smithy.Schema
-
-var ProgramTrackSettings_oem *smithy.Schema
-
-var ProgramTrackSettings_tle *smithy.Schema
-
-var RangedConnectionDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "RangedConnectionDetails",
-}, smithy.ShapeTypeStructure, 2)
-var RangedConnectionDetails_socketAddress *smithy.Schema
-
-var RangedConnectionDetails_mtu *smithy.Schema
-
-var RangedSocketAddress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "RangedSocketAddress",
-}, smithy.ShapeTypeStructure, 2)
-var RangedSocketAddress_name *smithy.Schema
-
-var RangedSocketAddress_portRange *smithy.Schema
-
-var ReservationDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ReservationDetails",
-}, smithy.ShapeTypeUnion, 2)
-var ReservationDetails_maintenance *smithy.Schema
-
-var ReservationDetails_contact *smithy.Schema
-
-var ReservationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ReservationType",
-}, smithy.ShapeTypeEnum, 2)
-var ReservationType_MAINTENANCE *smithy.Schema
-
-var ReservationType_CONTACT *smithy.Schema
-
-var _ReservationTypeFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ReservationTypeFilterList",
-}, smithy.ShapeTypeList, 1)
-var _ReservationTypeFilterList_member *smithy.Schema
-
-var ResourceInUseException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ResourceInUseException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ResourceInUseException_message *smithy.Schema
-
-var ResourceLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ResourceLimitExceededException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 429})
-var ResourceLimitExceededException_message *smithy.Schema
-
-var ResourceLimitExceededException_parameterName *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 434})
-var ResourceNotFoundException_message *smithy.Schema
-
-var _RoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "RoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var _S3BucketName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "S3BucketName",
-}, smithy.ShapeTypeString, 0)
-
-var _S3KeyPrefix = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "S3KeyPrefix",
-}, smithy.ShapeTypeString, 0)
-
-var S3Object = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "S3Object",
-}, smithy.ShapeTypeStructure, 3)
-var S3Object_bucket *smithy.Schema
-
-var S3Object_key *smithy.Schema
-
-var S3Object_version *smithy.Schema
-
-var _S3ObjectKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "S3ObjectKey",
-}, smithy.ShapeTypeString, 0)
-
-var S3RecordingConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "S3RecordingConfig",
-}, smithy.ShapeTypeStructure, 3)
-var S3RecordingConfig_bucketArn *smithy.Schema
-
-var S3RecordingConfig_roleArn *smithy.Schema
-
-var S3RecordingConfig_prefix *smithy.Schema
-
-var S3RecordingDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "S3RecordingDetails",
-}, smithy.ShapeTypeStructure, 2)
-var S3RecordingDetails_bucketArn *smithy.Schema
-
-var S3RecordingDetails_keyTemplate *smithy.Schema
-
-var _S3VersionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "S3VersionId",
-}, smithy.ShapeTypeString, 0)
-
-var _SafeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "SafeName",
-}, smithy.ShapeTypeString, 0)
-
-var _satelliteArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "satelliteArn",
-}, smithy.ShapeTypeString, 0)
-
-var _SatelliteList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "SatelliteList",
-}, smithy.ShapeTypeList, 1)
-var _SatelliteList_member *smithy.Schema
-
-var SatelliteListItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "SatelliteListItem",
-}, smithy.ShapeTypeStructure, 5)
-var SatelliteListItem_satelliteId *smithy.Schema
-
-var SatelliteListItem_satelliteArn *smithy.Schema
-
-var SatelliteListItem_noradSatelliteID *smithy.Schema
-
-var SatelliteListItem_groundStations *smithy.Schema
-
-var SatelliteListItem_currentEphemeris *smithy.Schema
-
-var SecurityDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "SecurityDetails",
-}, smithy.ShapeTypeStructure, 3)
-var SecurityDetails_subnetIds *smithy.Schema
-
-var SecurityDetails_securityGroupIds *smithy.Schema
-
-var SecurityDetails_roleArn *smithy.Schema
-
-var _SecurityGroupIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "SecurityGroupIdList",
-}, smithy.ShapeTypeList, 1)
-var _SecurityGroupIdList_member *smithy.Schema
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_message *smithy.Schema
-
-var ServiceQuotaExceededException_parameterName *smithy.Schema
-
-var _SignatureMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "SignatureMap",
-}, smithy.ShapeTypeMap, 2)
-var _SignatureMap_key *smithy.Schema
-
-var _SignatureMap_value *smithy.Schema
-
-var SocketAddress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "SocketAddress",
-}, smithy.ShapeTypeStructure, 2)
-var SocketAddress_name *smithy.Schema
-
-var SocketAddress_port *smithy.Schema
-
-var Source = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "Source",
-}, smithy.ShapeTypeStructure, 4)
-var Source_configType *smithy.Schema
-
-var Source_configId *smithy.Schema
-
-var Source_configDetails *smithy.Schema
-
-var Source_dataflowSourceRegion *smithy.Schema
-
-var SpectrumConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "SpectrumConfig",
-}, smithy.ShapeTypeStructure, 3)
-var SpectrumConfig_centerFrequency *smithy.Schema
-
-var SpectrumConfig_bandwidth *smithy.Schema
-
-var SpectrumConfig_polarization *smithy.Schema
-
-var _StatusList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "StatusList",
-}, smithy.ShapeTypeList, 1)
-var _StatusList_member *smithy.Schema
-
-var _SubnetList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "SubnetList",
-}, smithy.ShapeTypeList, 1)
-var _SubnetList_member *smithy.Schema
-
-var _TagKeys = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "TagKeys",
-}, smithy.ShapeTypeList, 1)
-var _TagKeys_member *smithy.Schema
-
-var _TagsMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "TagsMap",
-}, smithy.ShapeTypeMap, 2)
-var _TagsMap_key *smithy.Schema
-
-var _TagsMap_value *smithy.Schema
-
-var TelemetrySinkConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "TelemetrySinkConfig",
-}, smithy.ShapeTypeStructure, 2)
-var TelemetrySinkConfig_telemetrySinkType *smithy.Schema
-
-var TelemetrySinkConfig_telemetrySinkData *smithy.Schema
-
-var TelemetrySinkData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "TelemetrySinkData",
-}, smithy.ShapeTypeUnion, 1)
-var TelemetrySinkData_kinesisDataStreamData *smithy.Schema
-
-var TelemetrySinkType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "TelemetrySinkType",
-}, smithy.ShapeTypeEnum, 1)
-var TelemetrySinkType_KINESIS_DATA_STREAM *smithy.Schema
-
-var TimeAzEl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "TimeAzEl",
-}, smithy.ShapeTypeStructure, 3)
-var TimeAzEl_dt *smithy.Schema
-
-var TimeAzEl_az *smithy.Schema
-
-var TimeAzEl_el *smithy.Schema
-
-var _TimeAzElList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "TimeAzElList",
-}, smithy.ShapeTypeList, 1)
-var _TimeAzElList_member *smithy.Schema
-
-var TimeRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "TimeRange",
-}, smithy.ShapeTypeStructure, 2)
-var TimeRange_startTime *smithy.Schema
-
-var TimeRange_endTime *smithy.Schema
-
-var TLEData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "TLEData",
-}, smithy.ShapeTypeStructure, 3)
-var TLEData_tleLine1 *smithy.Schema
-
-var TLEData_tleLine2 *smithy.Schema
-
-var TLEData_validTimeRange *smithy.Schema
-
-var _TLEDataList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "TLEDataList",
-}, smithy.ShapeTypeList, 1)
-var _TLEDataList_member *smithy.Schema
-
-var TLEEphemeris = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "TLEEphemeris",
-}, smithy.ShapeTypeStructure, 2)
-var TLEEphemeris_s3Object *smithy.Schema
-
-var TLEEphemeris_tleData *smithy.Schema
-
-var _TleLineOne = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "TleLineOne",
-}, smithy.ShapeTypeString, 0)
-
-var _TleLineTwo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "TleLineTwo",
-}, smithy.ShapeTypeString, 0)
-
-var TleProgramTrackSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "TleProgramTrackSettings",
-}, smithy.ShapeTypeStructure, 1)
-var TleProgramTrackSettings_ephemerisId *smithy.Schema
-
-var TrackingConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "TrackingConfig",
-}, smithy.ShapeTypeStructure, 1)
-var TrackingConfig_autotrack *smithy.Schema
-
-var TrackingOverrides = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "TrackingOverrides",
-}, smithy.ShapeTypeStructure, 1)
-var TrackingOverrides_programTrackSettings *smithy.Schema
-
-var _UnboundedString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "UnboundedString",
-}, smithy.ShapeTypeString, 0)
-
-var UplinkAwsGroundStationAgentEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "UplinkAwsGroundStationAgentEndpoint",
-}, smithy.ShapeTypeStructure, 2)
-var UplinkAwsGroundStationAgentEndpoint_name *smithy.Schema
-
-var UplinkAwsGroundStationAgentEndpoint_dataflowDetails *smithy.Schema
-
-var UplinkAwsGroundStationAgentEndpointDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "UplinkAwsGroundStationAgentEndpointDetails",
-}, smithy.ShapeTypeStructure, 4)
-var UplinkAwsGroundStationAgentEndpointDetails_name *smithy.Schema
-
-var UplinkAwsGroundStationAgentEndpointDetails_dataflowDetails *smithy.Schema
-
-var UplinkAwsGroundStationAgentEndpointDetails_agentStatus *smithy.Schema
-
-var UplinkAwsGroundStationAgentEndpointDetails_auditResults *smithy.Schema
-
-var UplinkConnectionDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "UplinkConnectionDetails",
-}, smithy.ShapeTypeStructure, 2)
-var UplinkConnectionDetails_ingressAddressAndPort *smithy.Schema
-
-var UplinkConnectionDetails_agentIpAndPortAddress *smithy.Schema
-
-var UplinkDataflowDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "UplinkDataflowDetails",
-}, smithy.ShapeTypeUnion, 1)
-var UplinkDataflowDetails_agentConnectionDetails *smithy.Schema
-
-var UplinkEchoConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "UplinkEchoConfig",
-}, smithy.ShapeTypeStructure, 2)
-var UplinkEchoConfig_enabled *smithy.Schema
-
-var UplinkEchoConfig_antennaUplinkConfigArn *smithy.Schema
-
-var UplinkSpectrumConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "UplinkSpectrumConfig",
-}, smithy.ShapeTypeStructure, 2)
-var UplinkSpectrumConfig_centerFrequency *smithy.Schema
-
-var UplinkSpectrumConfig_polarization *smithy.Schema
-
-var _Uuid = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "Uuid",
-}, smithy.ShapeTypeString, 0)
-
-var VersionFailureReasonCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "VersionFailureReasonCode",
-}, smithy.ShapeTypeEnum, 12)
-var VersionFailureReasonCode_INTERNAL_ERROR *smithy.Schema
-
-var VersionFailureReasonCode_INVALID_SATELLITE_ARN *smithy.Schema
-
-var VersionFailureReasonCode_INVALID_UPDATE_CONTACT_REQUEST *smithy.Schema
-
-var VersionFailureReasonCode_EPHEMERIS_NOT_FOUND *smithy.Schema
-
-var VersionFailureReasonCode_EPHEMERIS_TIME_RANGE_INVALID *smithy.Schema
-
-var VersionFailureReasonCode_EPHEMERIS_NOT_ENABLED *smithy.Schema
-
-var VersionFailureReasonCode_SATELLITE_DOES_NOT_MATCH_EPHEMERIS *smithy.Schema
-
-var VersionFailureReasonCode_NOT_ONBOARDED_TO_AZEL_EPHEMERIS *smithy.Schema
-
-var VersionFailureReasonCode_AZEL_EPHEMERIS_NOT_FOUND *smithy.Schema
-
-var VersionFailureReasonCode_AZEL_EPHEMERIS_WRONG_GROUND_STATION *smithy.Schema
-
-var VersionFailureReasonCode_AZEL_EPHEMERIS_INVALID_STATUS *smithy.Schema
-
-var VersionFailureReasonCode_AZEL_EPHEMERIS_TIME_RANGE_INVALID *smithy.Schema
-
-var _VersionFailureReasonCodes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "VersionFailureReasonCodes",
-}, smithy.ShapeTypeList, 1)
-var _VersionFailureReasonCodes_member *smithy.Schema
-
-var _VersionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "VersionId",
-}, smithy.ShapeTypeInteger, 0)
-
-var VersionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "VersionStatus",
-}, smithy.ShapeTypeEnum, 4)
-var VersionStatus_UPDATING *smithy.Schema
-
-var VersionStatus_ACTIVE *smithy.Schema
-
-var VersionStatus_SUPERSEDED *smithy.Schema
-
-var VersionStatus_FAILED_TO_UPDATE *smithy.Schema
-
-var _VersionString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "VersionString",
-}, smithy.ShapeTypeString, 0)
-
-var _VersionStringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "VersionStringList",
-}, smithy.ShapeTypeList, 1)
-var _VersionStringList_member *smithy.Schema
-
-var _Year = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "Year",
-}, smithy.ShapeTypeInteger, 0)
-
-var CancelContactRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "CancelContactRequest",
-}, smithy.ShapeTypeStructure, 1)
-var CancelContactRequest_contactId *smithy.Schema
-
-var ContactIdResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ContactIdResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ContactIdResponse_contactId *smithy.Schema
-
-var ContactIdResponse_versionId *smithy.Schema
-
-var CreateConfigRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "CreateConfigRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateConfigRequest_name *smithy.Schema
-
-var CreateConfigRequest_configData *smithy.Schema
-
-var CreateConfigRequest_tags *smithy.Schema
-
-var ConfigIdResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ConfigIdResponse",
-}, smithy.ShapeTypeStructure, 3)
-var ConfigIdResponse_configId *smithy.Schema
-
-var ConfigIdResponse_configType *smithy.Schema
-
-var ConfigIdResponse_configArn *smithy.Schema
-
-var CreateDataflowEndpointGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "CreateDataflowEndpointGroupRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateDataflowEndpointGroupRequest_endpointDetails *smithy.Schema
-
-var CreateDataflowEndpointGroupRequest_tags *smithy.Schema
-
-var CreateDataflowEndpointGroupRequest_contactPrePassDurationSeconds *smithy.Schema
-
-var CreateDataflowEndpointGroupRequest_contactPostPassDurationSeconds *smithy.Schema
-
-var DataflowEndpointGroupIdResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DataflowEndpointGroupIdResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DataflowEndpointGroupIdResponse_dataflowEndpointGroupId *smithy.Schema
-
-var CreateDataflowEndpointGroupV2Request = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "CreateDataflowEndpointGroupV2Request",
-}, smithy.ShapeTypeStructure, 4)
-var CreateDataflowEndpointGroupV2Request_endpoints *smithy.Schema
-
-var CreateDataflowEndpointGroupV2Request_contactPrePassDurationSeconds *smithy.Schema
-
-var CreateDataflowEndpointGroupV2Request_contactPostPassDurationSeconds *smithy.Schema
-
-var CreateDataflowEndpointGroupV2Request_tags *smithy.Schema
-
-var CreateDataflowEndpointGroupV2Response = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "CreateDataflowEndpointGroupV2Response",
-}, smithy.ShapeTypeStructure, 1)
-var CreateDataflowEndpointGroupV2Response_dataflowEndpointGroupId *smithy.Schema
-
-var CreateEphemerisRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "CreateEphemerisRequest",
-}, smithy.ShapeTypeStructure, 8)
-var CreateEphemerisRequest_satelliteId *smithy.Schema
-
-var CreateEphemerisRequest_enabled *smithy.Schema
-
-var CreateEphemerisRequest_priority *smithy.Schema
-
-var CreateEphemerisRequest_expirationTime *smithy.Schema
-
-var CreateEphemerisRequest_name *smithy.Schema
-
-var CreateEphemerisRequest_kmsKeyArn *smithy.Schema
-
-var CreateEphemerisRequest_ephemeris *smithy.Schema
-
-var CreateEphemerisRequest_tags *smithy.Schema
-
-var EphemerisIdResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "EphemerisIdResponse",
-}, smithy.ShapeTypeStructure, 1)
-var EphemerisIdResponse_ephemerisId *smithy.Schema
-
-var CreateMissionProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "CreateMissionProfileRequest",
-}, smithy.ShapeTypeStructure, 10)
-var CreateMissionProfileRequest_name *smithy.Schema
-
-var CreateMissionProfileRequest_contactPrePassDurationSeconds *smithy.Schema
-
-var CreateMissionProfileRequest_contactPostPassDurationSeconds *smithy.Schema
-
-var CreateMissionProfileRequest_minimumViableContactDurationSeconds *smithy.Schema
-
-var CreateMissionProfileRequest_dataflowEdges *smithy.Schema
-
-var CreateMissionProfileRequest_trackingConfigArn *smithy.Schema
-
-var CreateMissionProfileRequest_telemetrySinkConfigArn *smithy.Schema
-
-var CreateMissionProfileRequest_tags *smithy.Schema
-
-var CreateMissionProfileRequest_streamsKmsKey *smithy.Schema
-
-var CreateMissionProfileRequest_streamsKmsRole *smithy.Schema
-
-var MissionProfileIdResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "MissionProfileIdResponse",
-}, smithy.ShapeTypeStructure, 1)
-var MissionProfileIdResponse_missionProfileId *smithy.Schema
-
-var DeleteConfigRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DeleteConfigRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteConfigRequest_configId *smithy.Schema
-
-var DeleteConfigRequest_configType *smithy.Schema
-
-var DeleteDataflowEndpointGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DeleteDataflowEndpointGroupRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteDataflowEndpointGroupRequest_dataflowEndpointGroupId *smithy.Schema
-
-var DeleteEphemerisRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DeleteEphemerisRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteEphemerisRequest_ephemerisId *smithy.Schema
-
-var DeleteMissionProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DeleteMissionProfileRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteMissionProfileRequest_missionProfileId *smithy.Schema
-
-var DescribeContactRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DescribeContactRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeContactRequest_contactId *smithy.Schema
-
-var DescribeContactResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DescribeContactResponse",
-}, smithy.ShapeTypeStructure, 19)
-var DescribeContactResponse_contactId *smithy.Schema
-
-var DescribeContactResponse_missionProfileArn *smithy.Schema
-
-var DescribeContactResponse_satelliteArn *smithy.Schema
-
-var DescribeContactResponse_startTime *smithy.Schema
-
-var DescribeContactResponse_endTime *smithy.Schema
-
-var DescribeContactResponse_prePassStartTime *smithy.Schema
-
-var DescribeContactResponse_postPassEndTime *smithy.Schema
-
-var DescribeContactResponse_groundStation *smithy.Schema
-
-var DescribeContactResponse_contactStatus *smithy.Schema
-
-var DescribeContactResponse_errorMessage *smithy.Schema
-
-var DescribeContactResponse_maximumElevation *smithy.Schema
-
-var DescribeContactResponse_tags *smithy.Schema
-
-var DescribeContactResponse_region *smithy.Schema
-
-var DescribeContactResponse_dataflowList *smithy.Schema
-
-var DescribeContactResponse_visibilityStartTime *smithy.Schema
-
-var DescribeContactResponse_visibilityEndTime *smithy.Schema
-
-var DescribeContactResponse_trackingOverrides *smithy.Schema
-
-var DescribeContactResponse_ephemeris *smithy.Schema
-
-var DescribeContactResponse_version *smithy.Schema
-
-var DescribeContactVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DescribeContactVersionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeContactVersionRequest_contactId *smithy.Schema
-
-var DescribeContactVersionRequest_versionId *smithy.Schema
-
-var DescribeContactVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DescribeContactVersionResponse",
-}, smithy.ShapeTypeStructure, 19)
-var DescribeContactVersionResponse_contactId *smithy.Schema
-
-var DescribeContactVersionResponse_missionProfileArn *smithy.Schema
-
-var DescribeContactVersionResponse_satelliteArn *smithy.Schema
-
-var DescribeContactVersionResponse_startTime *smithy.Schema
-
-var DescribeContactVersionResponse_endTime *smithy.Schema
-
-var DescribeContactVersionResponse_prePassStartTime *smithy.Schema
-
-var DescribeContactVersionResponse_postPassEndTime *smithy.Schema
-
-var DescribeContactVersionResponse_groundStation *smithy.Schema
-
-var DescribeContactVersionResponse_contactStatus *smithy.Schema
-
-var DescribeContactVersionResponse_errorMessage *smithy.Schema
-
-var DescribeContactVersionResponse_maximumElevation *smithy.Schema
-
-var DescribeContactVersionResponse_tags *smithy.Schema
-
-var DescribeContactVersionResponse_region *smithy.Schema
-
-var DescribeContactVersionResponse_dataflowList *smithy.Schema
-
-var DescribeContactVersionResponse_visibilityStartTime *smithy.Schema
-
-var DescribeContactVersionResponse_visibilityEndTime *smithy.Schema
-
-var DescribeContactVersionResponse_trackingOverrides *smithy.Schema
-
-var DescribeContactVersionResponse_ephemeris *smithy.Schema
-
-var DescribeContactVersionResponse_version *smithy.Schema
-
-var DescribeEphemerisRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DescribeEphemerisRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeEphemerisRequest_ephemerisId *smithy.Schema
-
-var DescribeEphemerisResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "DescribeEphemerisResponse",
-}, smithy.ShapeTypeStructure, 11)
-var DescribeEphemerisResponse_ephemerisId *smithy.Schema
-
-var DescribeEphemerisResponse_satelliteId *smithy.Schema
-
-var DescribeEphemerisResponse_status *smithy.Schema
-
-var DescribeEphemerisResponse_priority *smithy.Schema
-
-var DescribeEphemerisResponse_creationTime *smithy.Schema
-
-var DescribeEphemerisResponse_enabled *smithy.Schema
-
-var DescribeEphemerisResponse_name *smithy.Schema
-
-var DescribeEphemerisResponse_tags *smithy.Schema
-
-var DescribeEphemerisResponse_suppliedData *smithy.Schema
-
-var DescribeEphemerisResponse_invalidReason *smithy.Schema
-
-var DescribeEphemerisResponse_errorReasons *smithy.Schema
-
-var GetAgentConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "GetAgentConfigurationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetAgentConfigurationRequest_agentId *smithy.Schema
-
-var GetAgentConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "GetAgentConfigurationResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetAgentConfigurationResponse_agentId *smithy.Schema
-
-var GetAgentConfigurationResponse_taskingDocument *smithy.Schema
-
-var GetAgentTaskResponseUrlRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "GetAgentTaskResponseUrlRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetAgentTaskResponseUrlRequest_agentId *smithy.Schema
-
-var GetAgentTaskResponseUrlRequest_taskId *smithy.Schema
-
-var GetAgentTaskResponseUrlResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "GetAgentTaskResponseUrlResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetAgentTaskResponseUrlResponse_agentId *smithy.Schema
-
-var GetAgentTaskResponseUrlResponse_taskId *smithy.Schema
-
-var GetAgentTaskResponseUrlResponse_presignedLogUrl *smithy.Schema
-
-var GetConfigRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "GetConfigRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetConfigRequest_configId *smithy.Schema
-
-var GetConfigRequest_configType *smithy.Schema
-
-var GetConfigResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "GetConfigResponse",
-}, smithy.ShapeTypeStructure, 6)
-var GetConfigResponse_configId *smithy.Schema
-
-var GetConfigResponse_configArn *smithy.Schema
-
-var GetConfigResponse_name *smithy.Schema
-
-var GetConfigResponse_configType *smithy.Schema
-
-var GetConfigResponse_configData *smithy.Schema
-
-var GetConfigResponse_tags *smithy.Schema
-
-var GetDataflowEndpointGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "GetDataflowEndpointGroupRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetDataflowEndpointGroupRequest_dataflowEndpointGroupId *smithy.Schema
-
-var GetDataflowEndpointGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "GetDataflowEndpointGroupResponse",
-}, smithy.ShapeTypeStructure, 6)
-var GetDataflowEndpointGroupResponse_dataflowEndpointGroupId *smithy.Schema
-
-var GetDataflowEndpointGroupResponse_dataflowEndpointGroupArn *smithy.Schema
-
-var GetDataflowEndpointGroupResponse_endpointsDetails *smithy.Schema
-
-var GetDataflowEndpointGroupResponse_tags *smithy.Schema
-
-var GetDataflowEndpointGroupResponse_contactPrePassDurationSeconds *smithy.Schema
-
-var GetDataflowEndpointGroupResponse_contactPostPassDurationSeconds *smithy.Schema
-
-var GetMinuteUsageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "GetMinuteUsageRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetMinuteUsageRequest_month *smithy.Schema
-
-var GetMinuteUsageRequest_year *smithy.Schema
-
-var GetMinuteUsageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "GetMinuteUsageResponse",
-}, smithy.ShapeTypeStructure, 5)
-var GetMinuteUsageResponse_isReservedMinutesCustomer *smithy.Schema
-
-var GetMinuteUsageResponse_totalReservedMinuteAllocation *smithy.Schema
-
-var GetMinuteUsageResponse_upcomingMinutesScheduled *smithy.Schema
-
-var GetMinuteUsageResponse_totalScheduledMinutes *smithy.Schema
-
-var GetMinuteUsageResponse_estimatedMinutesRemaining *smithy.Schema
-
-var GetMissionProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "GetMissionProfileRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetMissionProfileRequest_missionProfileId *smithy.Schema
-
-var GetMissionProfileResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "GetMissionProfileResponse",
-}, smithy.ShapeTypeStructure, 13)
-var GetMissionProfileResponse_missionProfileId *smithy.Schema
-
-var GetMissionProfileResponse_missionProfileArn *smithy.Schema
-
-var GetMissionProfileResponse_name *smithy.Schema
-
-var GetMissionProfileResponse_region *smithy.Schema
-
-var GetMissionProfileResponse_contactPrePassDurationSeconds *smithy.Schema
-
-var GetMissionProfileResponse_contactPostPassDurationSeconds *smithy.Schema
-
-var GetMissionProfileResponse_minimumViableContactDurationSeconds *smithy.Schema
-
-var GetMissionProfileResponse_dataflowEdges *smithy.Schema
-
-var GetMissionProfileResponse_trackingConfigArn *smithy.Schema
-
-var GetMissionProfileResponse_telemetrySinkConfigArn *smithy.Schema
-
-var GetMissionProfileResponse_tags *smithy.Schema
-
-var GetMissionProfileResponse_streamsKmsKey *smithy.Schema
-
-var GetMissionProfileResponse_streamsKmsRole *smithy.Schema
-
-var GetSatelliteRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "GetSatelliteRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetSatelliteRequest_satelliteId *smithy.Schema
-
-var GetSatelliteResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "GetSatelliteResponse",
-}, smithy.ShapeTypeStructure, 5)
-var GetSatelliteResponse_satelliteId *smithy.Schema
-
-var GetSatelliteResponse_satelliteArn *smithy.Schema
-
-var GetSatelliteResponse_noradSatelliteID *smithy.Schema
-
-var GetSatelliteResponse_groundStations *smithy.Schema
-
-var GetSatelliteResponse_currentEphemeris *smithy.Schema
-
-var ListAntennasRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListAntennasRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListAntennasRequest_groundStationId *smithy.Schema
-
-var ListAntennasRequest_maxResults *smithy.Schema
-
-var ListAntennasRequest_nextToken *smithy.Schema
-
-var ListAntennasResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListAntennasResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAntennasResponse_antennaList *smithy.Schema
-
-var ListAntennasResponse_nextToken *smithy.Schema
-
-var ListConfigsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListConfigsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListConfigsRequest_maxResults *smithy.Schema
-
-var ListConfigsRequest_nextToken *smithy.Schema
-
-var ListConfigsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListConfigsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListConfigsResponse_nextToken *smithy.Schema
-
-var ListConfigsResponse_configList *smithy.Schema
-
-var ListContactsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListContactsRequest",
-}, smithy.ShapeTypeStructure, 9)
-var ListContactsRequest_maxResults *smithy.Schema
-
-var ListContactsRequest_nextToken *smithy.Schema
-
-var ListContactsRequest_statusList *smithy.Schema
-
-var ListContactsRequest_startTime *smithy.Schema
-
-var ListContactsRequest_endTime *smithy.Schema
-
-var ListContactsRequest_groundStation *smithy.Schema
-
-var ListContactsRequest_satelliteArn *smithy.Schema
-
-var ListContactsRequest_missionProfileArn *smithy.Schema
-
-var ListContactsRequest_ephemeris *smithy.Schema
-
-var ListContactsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListContactsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListContactsResponse_nextToken *smithy.Schema
-
-var ListContactsResponse_contactList *smithy.Schema
-
-var ListContactVersionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListContactVersionsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListContactVersionsRequest_contactId *smithy.Schema
-
-var ListContactVersionsRequest_maxResults *smithy.Schema
-
-var ListContactVersionsRequest_nextToken *smithy.Schema
-
-var ListContactVersionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListContactVersionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListContactVersionsResponse_nextToken *smithy.Schema
-
-var ListContactVersionsResponse_contactVersionsList *smithy.Schema
-
-var ListDataflowEndpointGroupsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListDataflowEndpointGroupsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListDataflowEndpointGroupsRequest_maxResults *smithy.Schema
-
-var ListDataflowEndpointGroupsRequest_nextToken *smithy.Schema
-
-var ListDataflowEndpointGroupsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListDataflowEndpointGroupsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListDataflowEndpointGroupsResponse_nextToken *smithy.Schema
-
-var ListDataflowEndpointGroupsResponse_dataflowEndpointGroupList *smithy.Schema
-
-var ListEphemeridesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListEphemeridesRequest",
-}, smithy.ShapeTypeStructure, 7)
-var ListEphemeridesRequest_satelliteId *smithy.Schema
-
-var ListEphemeridesRequest_ephemerisType *smithy.Schema
-
-var ListEphemeridesRequest_startTime *smithy.Schema
-
-var ListEphemeridesRequest_endTime *smithy.Schema
-
-var ListEphemeridesRequest_statusList *smithy.Schema
-
-var ListEphemeridesRequest_maxResults *smithy.Schema
-
-var ListEphemeridesRequest_nextToken *smithy.Schema
-
-var ListEphemeridesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListEphemeridesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListEphemeridesResponse_nextToken *smithy.Schema
-
-var ListEphemeridesResponse_ephemerides *smithy.Schema
-
-var ListGroundStationReservationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListGroundStationReservationsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ListGroundStationReservationsRequest_groundStationId *smithy.Schema
-
-var ListGroundStationReservationsRequest_startTime *smithy.Schema
-
-var ListGroundStationReservationsRequest_endTime *smithy.Schema
-
-var ListGroundStationReservationsRequest_reservationTypes *smithy.Schema
-
-var ListGroundStationReservationsRequest_maxResults *smithy.Schema
-
-var ListGroundStationReservationsRequest_nextToken *smithy.Schema
-
-var ListGroundStationReservationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListGroundStationReservationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListGroundStationReservationsResponse_reservationList *smithy.Schema
-
-var ListGroundStationReservationsResponse_nextToken *smithy.Schema
-
-var ListGroundStationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListGroundStationsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListGroundStationsRequest_satelliteId *smithy.Schema
-
-var ListGroundStationsRequest_maxResults *smithy.Schema
-
-var ListGroundStationsRequest_nextToken *smithy.Schema
-
-var ListGroundStationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListGroundStationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListGroundStationsResponse_nextToken *smithy.Schema
-
-var ListGroundStationsResponse_groundStationList *smithy.Schema
-
-var ListMissionProfilesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListMissionProfilesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListMissionProfilesRequest_maxResults *smithy.Schema
-
-var ListMissionProfilesRequest_nextToken *smithy.Schema
-
-var ListMissionProfilesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListMissionProfilesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListMissionProfilesResponse_nextToken *smithy.Schema
-
-var ListMissionProfilesResponse_missionProfileList *smithy.Schema
-
-var ListSatellitesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListSatellitesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListSatellitesRequest_maxResults *smithy.Schema
-
-var ListSatellitesRequest_nextToken *smithy.Schema
-
-var ListSatellitesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListSatellitesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListSatellitesResponse_nextToken *smithy.Schema
-
-var ListSatellitesResponse_satellites *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_resourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_tags *smithy.Schema
-
-var RegisterAgentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "RegisterAgentRequest",
-}, smithy.ShapeTypeStructure, 3)
-var RegisterAgentRequest_discoveryData *smithy.Schema
-
-var RegisterAgentRequest_agentDetails *smithy.Schema
-
-var RegisterAgentRequest_tags *smithy.Schema
-
-var RegisterAgentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "RegisterAgentResponse",
-}, smithy.ShapeTypeStructure, 1)
-var RegisterAgentResponse_agentId *smithy.Schema
-
-var ReserveContactRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "ReserveContactRequest",
-}, smithy.ShapeTypeStructure, 7)
-var ReserveContactRequest_missionProfileArn *smithy.Schema
-
-var ReserveContactRequest_satelliteArn *smithy.Schema
-
-var ReserveContactRequest_startTime *smithy.Schema
-
-var ReserveContactRequest_endTime *smithy.Schema
-
-var ReserveContactRequest_groundStation *smithy.Schema
-
-var ReserveContactRequest_tags *smithy.Schema
-
-var ReserveContactRequest_trackingOverrides *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_resourceArn *smithy.Schema
-
-var TagResourceRequest_tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_resourceArn *smithy.Schema
-
-var UntagResourceRequest_tagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateAgentStatusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "UpdateAgentStatusRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateAgentStatusRequest_agentId *smithy.Schema
-
-var UpdateAgentStatusRequest_taskId *smithy.Schema
-
-var UpdateAgentStatusRequest_aggregateStatus *smithy.Schema
-
-var UpdateAgentStatusRequest_componentStatuses *smithy.Schema
-
-var UpdateAgentStatusResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "UpdateAgentStatusResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateAgentStatusResponse_agentId *smithy.Schema
-
-var UpdateConfigRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "UpdateConfigRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateConfigRequest_configId *smithy.Schema
-
-var UpdateConfigRequest_name *smithy.Schema
-
-var UpdateConfigRequest_configType *smithy.Schema
-
-var UpdateConfigRequest_configData *smithy.Schema
-
-var UpdateContactRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "UpdateContactRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateContactRequest_contactId *smithy.Schema
-
-var UpdateContactRequest_clientToken *smithy.Schema
-
-var UpdateContactRequest_trackingOverrides *smithy.Schema
-
-var UpdateContactRequest_satelliteArn *smithy.Schema
-
-var UpdateContactResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "UpdateContactResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateContactResponse_contactId *smithy.Schema
-
-var UpdateContactResponse_versionId *smithy.Schema
-
-var UpdateEphemerisRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "UpdateEphemerisRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateEphemerisRequest_ephemerisId *smithy.Schema
-
-var UpdateEphemerisRequest_enabled *smithy.Schema
-
-var UpdateEphemerisRequest_name *smithy.Schema
-
-var UpdateEphemerisRequest_priority *smithy.Schema
-
-var UpdateMissionProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.groundstation",
-	Name:      "UpdateMissionProfileRequest",
-}, smithy.ShapeTypeStructure, 10)
-var UpdateMissionProfileRequest_missionProfileId *smithy.Schema
-
-var UpdateMissionProfileRequest_name *smithy.Schema
-
-var UpdateMissionProfileRequest_contactPrePassDurationSeconds *smithy.Schema
-
-var UpdateMissionProfileRequest_contactPostPassDurationSeconds *smithy.Schema
-
-var UpdateMissionProfileRequest_minimumViableContactDurationSeconds *smithy.Schema
-
-var UpdateMissionProfileRequest_dataflowEdges *smithy.Schema
-
-var UpdateMissionProfileRequest_trackingConfigArn *smithy.Schema
-
-var UpdateMissionProfileRequest_telemetrySinkConfigArn *smithy.Schema
-
-var UpdateMissionProfileRequest_streamsKmsKey *smithy.Schema
-
-var UpdateMissionProfileRequest_streamsKmsRole *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	_AgentCpuCoresList_member = _AgentCpuCoresList.AddMember("member", smithyprelude.Integer)
-
-	_VersionStringList_member = _VersionStringList.AddMember("member", _VersionString)
-
-	ComponentVersion_componentType = ComponentVersion.AddMember("componentType", _ComponentTypeString)
-
-	ComponentVersion_versions = ComponentVersion.AddMember("versions", _VersionStringList)
-
-	_ComponentVersionList_member = _ComponentVersionList.AddMember("member", ComponentVersion)
-
-	AgentDetails_agentVersion = AgentDetails.AddMember("agentVersion", _VersionString)
-
-	AgentDetails_instanceId = AgentDetails.AddMember("instanceId", _InstanceId)
-
-	AgentDetails_instanceType = AgentDetails.AddMember("instanceType", _InstanceType)
-
-	AgentDetails_reservedCpuCores = AgentDetails.AddMember("reservedCpuCores", _AgentCpuCoresList)
-
-	AgentDetails_agentCpuCores = AgentDetails.AddMember("agentCpuCores", _AgentCpuCoresList)
-
-	AgentDetails_componentVersions = AgentDetails.AddMember("componentVersions", _ComponentVersionList)
-
-	AgentStatus_SUCCESS = AgentStatus.AddMember("SUCCESS", smithyprelude.Unit)
-
-	AgentStatus_FAILED = AgentStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	AgentStatus_ACTIVE = AgentStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	AgentStatus_INACTIVE = AgentStatus.AddMember("INACTIVE", smithyprelude.Unit)
-
-	_SignatureMap_key = _SignatureMap.AddMember("key", smithyprelude.String)
-
-	_SignatureMap_value = _SignatureMap.AddMember("value", smithyprelude.Boolean)
-
-	AggregateStatus_status = AggregateStatus.AddMember("status", AgentStatus)
-
-	AggregateStatus_signatureMap = AggregateStatus.AddMember("signatureMap", _SignatureMap)
-
-	AngleUnits_DEGREE_ANGLE = AngleUnits.AddMember("DEGREE_ANGLE", smithyprelude.Unit)
-
-	AngleUnits_RADIAN = AngleUnits.AddMember("RADIAN", smithyprelude.Unit)
-
-	AntennaDemodDecodeDetails_outputNode = AntennaDemodDecodeDetails.AddMember("outputNode", smithyprelude.String)
-
-	FrequencyUnits_GHZ = FrequencyUnits.AddMember("GHZ", smithyprelude.Unit)
-
-	FrequencyUnits_MHZ = FrequencyUnits.AddMember("MHZ", smithyprelude.Unit)
-
-	FrequencyUnits_KHZ = FrequencyUnits.AddMember("KHZ", smithyprelude.Unit)
-
-	Frequency_value = Frequency.AddMember("value", smithyprelude.Double)
-
-	Frequency_units = Frequency.AddMember("units", FrequencyUnits)
-
-	BandwidthUnits_GHZ = BandwidthUnits.AddMember("GHZ", smithyprelude.Unit)
-
-	BandwidthUnits_MHZ = BandwidthUnits.AddMember("MHZ", smithyprelude.Unit)
-
-	BandwidthUnits_KHZ = BandwidthUnits.AddMember("KHZ", smithyprelude.Unit)
-
-	FrequencyBandwidth_value = FrequencyBandwidth.AddMember("value", smithyprelude.Double)
-
-	FrequencyBandwidth_units = FrequencyBandwidth.AddMember("units", BandwidthUnits)
-
-	Polarization_RIGHT_HAND = Polarization.AddMember("RIGHT_HAND", smithyprelude.Unit)
-
-	Polarization_LEFT_HAND = Polarization.AddMember("LEFT_HAND", smithyprelude.Unit)
-
-	Polarization_NONE = Polarization.AddMember("NONE", smithyprelude.Unit)
-
-	SpectrumConfig_centerFrequency = SpectrumConfig.AddMember("centerFrequency", Frequency)
-
-	SpectrumConfig_bandwidth = SpectrumConfig.AddMember("bandwidth", FrequencyBandwidth)
-
-	SpectrumConfig_polarization = SpectrumConfig.AddMember("polarization", Polarization)
-
-	AntennaDownlinkConfig_spectrumConfig = AntennaDownlinkConfig.AddMember("spectrumConfig", SpectrumConfig)
-
-	DemodulationConfig_unvalidatedJSON = DemodulationConfig.AddMember("unvalidatedJSON", _JsonString)
-
-	DecodeConfig_unvalidatedJSON = DecodeConfig.AddMember("unvalidatedJSON", _JsonString)
-
-	AntennaDownlinkDemodDecodeConfig_spectrumConfig = AntennaDownlinkDemodDecodeConfig.AddMember("spectrumConfig", SpectrumConfig)
-
-	AntennaDownlinkDemodDecodeConfig_demodulationConfig = AntennaDownlinkDemodDecodeConfig.AddMember("demodulationConfig", DemodulationConfig)
-
-	AntennaDownlinkDemodDecodeConfig_decodeConfig = AntennaDownlinkDemodDecodeConfig.AddMember("decodeConfig", DecodeConfig)
-
-	AntennaListItem_groundStationName = AntennaListItem.AddMember("groundStationName", _GroundStationName)
-
-	AntennaListItem_antennaName = AntennaListItem.AddMember("antennaName", _AntennaName)
-
-	AntennaListItem_region = AntennaListItem.AddMember("region", _AWSRegion)
-
-	_AntennaList_member = _AntennaList.AddMember("member", AntennaListItem)
-
-	UplinkSpectrumConfig_centerFrequency = UplinkSpectrumConfig.AddMember("centerFrequency", Frequency)
-
-	UplinkSpectrumConfig_polarization = UplinkSpectrumConfig.AddMember("polarization", Polarization)
-
-	EirpUnits_DBW = EirpUnits.AddMember("DBW", smithyprelude.Unit)
-
-	Eirp_value = Eirp.AddMember("value", smithyprelude.Double)
-
-	Eirp_units = Eirp.AddMember("units", EirpUnits)
-
-	AntennaUplinkConfig_transmitDisabled = AntennaUplinkConfig.AddMember("transmitDisabled", smithyprelude.Boolean)
-
-	AntennaUplinkConfig_spectrumConfig = AntennaUplinkConfig.AddMember("spectrumConfig", UplinkSpectrumConfig)
-
-	AntennaUplinkConfig_targetEirp = AntennaUplinkConfig.AddMember("targetEirp", Eirp)
-
-	AuditResults_HEALTHY = AuditResults.AddMember("HEALTHY", smithyprelude.Unit)
-
-	AuditResults_UNHEALTHY = AuditResults.AddMember("UNHEALTHY", smithyprelude.Unit)
-
-	SocketAddress_name = SocketAddress.AddMember("name", smithyprelude.String)
-
-	SocketAddress_port = SocketAddress.AddMember("port", smithyprelude.Integer)
-
-	ConnectionDetails_socketAddress = ConnectionDetails.AddMember("socketAddress", SocketAddress)
-
-	ConnectionDetails_mtu = ConnectionDetails.AddMember("mtu", smithyprelude.Integer)
-
-	IntegerRange_minimum = IntegerRange.AddMember("minimum", smithyprelude.Integer)
-
-	IntegerRange_maximum = IntegerRange.AddMember("maximum", smithyprelude.Integer)
-
-	RangedSocketAddress_name = RangedSocketAddress.AddMember("name", _IpV4Address)
-
-	RangedSocketAddress_portRange = RangedSocketAddress.AddMember("portRange", IntegerRange)
-
-	RangedConnectionDetails_socketAddress = RangedConnectionDetails.AddMember("socketAddress", RangedSocketAddress)
-
-	RangedConnectionDetails_mtu = RangedConnectionDetails.AddMember("mtu", smithyprelude.Integer)
-
-	AwsGroundStationAgentEndpoint_name = AwsGroundStationAgentEndpoint.AddMember("name", _SafeName)
-
-	AwsGroundStationAgentEndpoint_egressAddress = AwsGroundStationAgentEndpoint.AddMember("egressAddress", ConnectionDetails)
-
-	AwsGroundStationAgentEndpoint_ingressAddress = AwsGroundStationAgentEndpoint.AddMember("ingressAddress", RangedConnectionDetails)
-
-	AwsGroundStationAgentEndpoint_agentStatus = AwsGroundStationAgentEndpoint.AddMember("agentStatus", AgentStatus)
-
-	AwsGroundStationAgentEndpoint_auditResults = AwsGroundStationAgentEndpoint.AddMember("auditResults", AuditResults)
-
-	S3Object_bucket = S3Object.AddMember("bucket", _S3BucketName)
-
-	S3Object_key = S3Object.AddMember("key", _S3ObjectKey)
-
-	S3Object_version = S3Object.AddMember("version", _S3VersionId)
-
-	ISO8601TimeRange_startTime = ISO8601TimeRange.AddMember("startTime", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	ISO8601TimeRange_endTime = ISO8601TimeRange.AddMember("endTime", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	TimeAzEl_dt = TimeAzEl.AddMember("dt", smithyprelude.Double)
-
-	TimeAzEl_az = TimeAzEl.AddMember("az", smithyprelude.Double)
-
-	TimeAzEl_el = TimeAzEl.AddMember("el", smithyprelude.Double)
-
-	_TimeAzElList_member = _TimeAzElList.AddMember("member", TimeAzEl)
-
-	AzElSegment_referenceEpoch = AzElSegment.AddMember("referenceEpoch", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AzElSegment_validTimeRange = AzElSegment.AddMember("validTimeRange", ISO8601TimeRange)
-
-	AzElSegment_azElList = AzElSegment.AddMember("azElList", _TimeAzElList)
-
-	_AzElSegmentList_member = _AzElSegmentList.AddMember("member", AzElSegment)
-
-	AzElSegments_angleUnit = AzElSegments.AddMember("angleUnit", AngleUnits)
-
-	AzElSegments_azElSegmentList = AzElSegments.AddMember("azElSegmentList", _AzElSegmentList)
-
-	AzElSegmentsData_s3Object = AzElSegmentsData.AddMember("s3Object", S3Object)
-
-	AzElSegmentsData_azElData = AzElSegmentsData.AddMember("azElData", AzElSegments)
-
-	AzElEphemeris_groundStation = AzElEphemeris.AddMember("groundStation", _GroundStationName)
-
-	AzElEphemeris_data = AzElEphemeris.AddMember("data", AzElSegmentsData)
-
-	AzElEphemerisFilter_id = AzElEphemerisFilter.AddMember("id", _Uuid)
-
-	AzElProgramTrackSettings_ephemerisId = AzElProgramTrackSettings.AddMember("ephemerisId", _Uuid)
-
-	_CapabilityArnList_member = _CapabilityArnList.AddMember("member", _CapabilityArn)
-
-	CapabilityHealth_HEALTHY = CapabilityHealth.AddMember("HEALTHY", smithyprelude.Unit)
-
-	CapabilityHealth_UNHEALTHY = CapabilityHealth.AddMember("UNHEALTHY", smithyprelude.Unit)
-
-	CapabilityHealthReason_NO_REGISTERED_AGENT = CapabilityHealthReason.AddMember("NO_REGISTERED_AGENT", smithyprelude.Unit)
-
-	CapabilityHealthReason_INVALID_IP_OWNERSHIP = CapabilityHealthReason.AddMember("INVALID_IP_OWNERSHIP", smithyprelude.Unit)
-
-	CapabilityHealthReason_NOT_AUTHORIZED_TO_CREATE_SLR = CapabilityHealthReason.AddMember("NOT_AUTHORIZED_TO_CREATE_SLR", smithyprelude.Unit)
-
-	CapabilityHealthReason_UNVERIFIED_IP_OWNERSHIP = CapabilityHealthReason.AddMember("UNVERIFIED_IP_OWNERSHIP", smithyprelude.Unit)
-
-	CapabilityHealthReason_INITIALIZING_DATAPLANE = CapabilityHealthReason.AddMember("INITIALIZING_DATAPLANE", smithyprelude.Unit)
-
-	CapabilityHealthReason_DATAPLANE_FAILURE = CapabilityHealthReason.AddMember("DATAPLANE_FAILURE", smithyprelude.Unit)
-
-	CapabilityHealthReason_HEALTHY = CapabilityHealthReason.AddMember("HEALTHY", smithyprelude.Unit)
-
-	_CapabilityHealthReasonList_member = _CapabilityHealthReasonList.AddMember("member", CapabilityHealthReason)
-
-	ComponentStatusData_componentType = ComponentStatusData.AddMember("componentType", _ComponentTypeString)
-
-	ComponentStatusData_capabilityArn = ComponentStatusData.AddMember("capabilityArn", _CapabilityArn)
-
-	ComponentStatusData_status = ComponentStatusData.AddMember("status", AgentStatus)
-
-	ComponentStatusData_bytesSent = ComponentStatusData.AddMember("bytesSent", smithyprelude.Long)
-
-	ComponentStatusData_bytesReceived = ComponentStatusData.AddMember("bytesReceived", smithyprelude.Long)
-
-	ComponentStatusData_packetsDropped = ComponentStatusData.AddMember("packetsDropped", smithyprelude.Long)
-
-	ComponentStatusData_dataflowId = ComponentStatusData.AddMember("dataflowId", _Uuid)
-
-	_ComponentStatusList_member = _ComponentStatusList.AddMember("member", ComponentStatusData)
-
-	ConfigCapabilityType_ANTENNA_DOWNLINK = ConfigCapabilityType.AddMember("ANTENNA_DOWNLINK", smithyprelude.Unit)
-
-	ConfigCapabilityType_ANTENNA_DOWNLINK_DEMOD_DECODE = ConfigCapabilityType.AddMember("ANTENNA_DOWNLINK_DEMOD_DECODE", smithyprelude.Unit)
-
-	ConfigCapabilityType_TRACKING = ConfigCapabilityType.AddMember("TRACKING", smithyprelude.Unit)
-
-	ConfigCapabilityType_DATAFLOW_ENDPOINT = ConfigCapabilityType.AddMember("DATAFLOW_ENDPOINT", smithyprelude.Unit)
-
-	ConfigCapabilityType_ANTENNA_UPLINK = ConfigCapabilityType.AddMember("ANTENNA_UPLINK", smithyprelude.Unit)
-
-	ConfigCapabilityType_UPLINK_ECHO = ConfigCapabilityType.AddMember("UPLINK_ECHO", smithyprelude.Unit)
-
-	ConfigCapabilityType_S3_RECORDING = ConfigCapabilityType.AddMember("S3_RECORDING", smithyprelude.Unit)
-
-	ConfigCapabilityType_TELEMETRY_SINK = ConfigCapabilityType.AddMember("TELEMETRY_SINK", smithyprelude.Unit)
-
-	_SubnetList_member = _SubnetList.AddMember("member", smithyprelude.String)
-
-	_SecurityGroupIdList_member = _SecurityGroupIdList.AddMember("member", smithyprelude.String)
-
-	SecurityDetails_subnetIds = SecurityDetails.AddMember("subnetIds", _SubnetList)
-
-	SecurityDetails_securityGroupIds = SecurityDetails.AddMember("securityGroupIds", _SecurityGroupIdList)
-
-	SecurityDetails_roleArn = SecurityDetails.AddMember("roleArn", _RoleArn)
-
-	EndpointStatus_created = EndpointStatus.AddMember("created", smithyprelude.Unit)
-
-	EndpointStatus_creating = EndpointStatus.AddMember("creating", smithyprelude.Unit)
-
-	EndpointStatus_deleted = EndpointStatus.AddMember("deleted", smithyprelude.Unit)
-
-	EndpointStatus_deleting = EndpointStatus.AddMember("deleting", smithyprelude.Unit)
-
-	EndpointStatus_failed = EndpointStatus.AddMember("failed", smithyprelude.Unit)
-
-	DataflowEndpoint_name = DataflowEndpoint.AddMember("name", _SafeName)
-
-	DataflowEndpoint_address = DataflowEndpoint.AddMember("address", SocketAddress)
-
-	DataflowEndpoint_status = DataflowEndpoint.AddMember("status", EndpointStatus)
-
-	DataflowEndpoint_mtu = DataflowEndpoint.AddMember("mtu", smithyprelude.Integer)
-
-	UplinkConnectionDetails_ingressAddressAndPort = UplinkConnectionDetails.AddMember("ingressAddressAndPort", ConnectionDetails)
-
-	UplinkConnectionDetails_agentIpAndPortAddress = UplinkConnectionDetails.AddMember("agentIpAndPortAddress", RangedConnectionDetails)
-
-	UplinkDataflowDetails_agentConnectionDetails = UplinkDataflowDetails.AddMember("agentConnectionDetails", UplinkConnectionDetails)
-
-	UplinkAwsGroundStationAgentEndpointDetails_name = UplinkAwsGroundStationAgentEndpointDetails.AddMember("name", _SafeName)
-
-	UplinkAwsGroundStationAgentEndpointDetails_dataflowDetails = UplinkAwsGroundStationAgentEndpointDetails.AddMember("dataflowDetails", UplinkDataflowDetails)
-
-	UplinkAwsGroundStationAgentEndpointDetails_agentStatus = UplinkAwsGroundStationAgentEndpointDetails.AddMember("agentStatus", AgentStatus)
-
-	UplinkAwsGroundStationAgentEndpointDetails_auditResults = UplinkAwsGroundStationAgentEndpointDetails.AddMember("auditResults", AuditResults)
-
-	DownlinkConnectionDetails_agentIpAndPortAddress = DownlinkConnectionDetails.AddMember("agentIpAndPortAddress", RangedConnectionDetails)
-
-	DownlinkConnectionDetails_egressAddressAndPort = DownlinkConnectionDetails.AddMember("egressAddressAndPort", ConnectionDetails)
-
-	DownlinkDataflowDetails_agentConnectionDetails = DownlinkDataflowDetails.AddMember("agentConnectionDetails", DownlinkConnectionDetails)
-
-	DownlinkAwsGroundStationAgentEndpointDetails_name = DownlinkAwsGroundStationAgentEndpointDetails.AddMember("name", _SafeName)
-
-	DownlinkAwsGroundStationAgentEndpointDetails_dataflowDetails = DownlinkAwsGroundStationAgentEndpointDetails.AddMember("dataflowDetails", DownlinkDataflowDetails)
-
-	DownlinkAwsGroundStationAgentEndpointDetails_agentStatus = DownlinkAwsGroundStationAgentEndpointDetails.AddMember("agentStatus", AgentStatus)
-
-	DownlinkAwsGroundStationAgentEndpointDetails_auditResults = DownlinkAwsGroundStationAgentEndpointDetails.AddMember("auditResults", AuditResults)
-
-	EndpointDetails_securityDetails = EndpointDetails.AddMember("securityDetails", SecurityDetails)
-
-	EndpointDetails_endpoint = EndpointDetails.AddMember("endpoint", DataflowEndpoint)
-
-	EndpointDetails_awsGroundStationAgentEndpoint = EndpointDetails.AddMember("awsGroundStationAgentEndpoint", AwsGroundStationAgentEndpoint)
-
-	EndpointDetails_uplinkAwsGroundStationAgentEndpoint = EndpointDetails.AddMember("uplinkAwsGroundStationAgentEndpoint", UplinkAwsGroundStationAgentEndpointDetails)
-
-	EndpointDetails_downlinkAwsGroundStationAgentEndpoint = EndpointDetails.AddMember("downlinkAwsGroundStationAgentEndpoint", DownlinkAwsGroundStationAgentEndpointDetails)
-
-	EndpointDetails_healthStatus = EndpointDetails.AddMember("healthStatus", CapabilityHealth)
-
-	EndpointDetails_healthReasons = EndpointDetails.AddMember("healthReasons", _CapabilityHealthReasonList)
-
-	S3RecordingDetails_bucketArn = S3RecordingDetails.AddMember("bucketArn", _BucketArn)
-
-	S3RecordingDetails_keyTemplate = S3RecordingDetails.AddMember("keyTemplate", smithyprelude.String)
-
-	ConfigDetails_endpointDetails = ConfigDetails.AddMember("endpointDetails", EndpointDetails)
-
-	ConfigDetails_antennaDemodDecodeDetails = ConfigDetails.AddMember("antennaDemodDecodeDetails", AntennaDemodDecodeDetails)
-
-	ConfigDetails_s3RecordingDetails = ConfigDetails.AddMember("s3RecordingDetails", S3RecordingDetails)
-
-	ConfigListItem_configId = ConfigListItem.AddMember("configId", smithyprelude.String)
-
-	ConfigListItem_configType = ConfigListItem.AddMember("configType", ConfigCapabilityType)
-
-	ConfigListItem_configArn = ConfigListItem.AddMember("configArn", _ConfigArn)
-
-	ConfigListItem_name = ConfigListItem.AddMember("name", smithyprelude.String)
-
-	_ConfigList_member = _ConfigList.AddMember("member", ConfigListItem)
-
-	Criticality_REQUIRED = Criticality.AddMember("REQUIRED", smithyprelude.Unit)
-
-	Criticality_PREFERRED = Criticality.AddMember("PREFERRED", smithyprelude.Unit)
-
-	Criticality_REMOVED = Criticality.AddMember("REMOVED", smithyprelude.Unit)
-
-	TrackingConfig_autotrack = TrackingConfig.AddMember("autotrack", Criticality)
-
-	DataflowEndpointConfig_dataflowEndpointName = DataflowEndpointConfig.AddMember("dataflowEndpointName", smithyprelude.String)
-
-	DataflowEndpointConfig_dataflowEndpointRegion = DataflowEndpointConfig.AddMember("dataflowEndpointRegion", smithyprelude.String)
-
-	UplinkEchoConfig_enabled = UplinkEchoConfig.AddMember("enabled", smithyprelude.Boolean)
-
-	UplinkEchoConfig_antennaUplinkConfigArn = UplinkEchoConfig.AddMember("antennaUplinkConfigArn", _ConfigArn)
-
-	S3RecordingConfig_bucketArn = S3RecordingConfig.AddMember("bucketArn", _BucketArn)
-
-	S3RecordingConfig_roleArn = S3RecordingConfig.AddMember("roleArn", _RoleArn)
-
-	S3RecordingConfig_prefix = S3RecordingConfig.AddMember("prefix", _S3KeyPrefix)
-
-	TelemetrySinkType_KINESIS_DATA_STREAM = TelemetrySinkType.AddMember("KINESIS_DATA_STREAM", smithyprelude.Unit)
-
-	KinesisDataStreamData_kinesisRoleArn = KinesisDataStreamData.AddMember("kinesisRoleArn", _RoleArn)
-
-	KinesisDataStreamData_kinesisDataStreamArn = KinesisDataStreamData.AddMember("kinesisDataStreamArn", _KinesisDataStreamArn)
-
-	TelemetrySinkData_kinesisDataStreamData = TelemetrySinkData.AddMember("kinesisDataStreamData", KinesisDataStreamData)
-
-	TelemetrySinkConfig_telemetrySinkType = TelemetrySinkConfig.AddMember("telemetrySinkType", TelemetrySinkType)
-
-	TelemetrySinkConfig_telemetrySinkData = TelemetrySinkConfig.AddMember("telemetrySinkData", TelemetrySinkData)
-
-	ConfigTypeData_antennaDownlinkConfig = ConfigTypeData.AddMember("antennaDownlinkConfig", AntennaDownlinkConfig)
-
-	ConfigTypeData_trackingConfig = ConfigTypeData.AddMember("trackingConfig", TrackingConfig)
-
-	ConfigTypeData_dataflowEndpointConfig = ConfigTypeData.AddMember("dataflowEndpointConfig", DataflowEndpointConfig)
-
-	ConfigTypeData_antennaDownlinkDemodDecodeConfig = ConfigTypeData.AddMember("antennaDownlinkDemodDecodeConfig", AntennaDownlinkDemodDecodeConfig)
-
-	ConfigTypeData_antennaUplinkConfig = ConfigTypeData.AddMember("antennaUplinkConfig", AntennaUplinkConfig)
-
-	ConfigTypeData_uplinkEchoConfig = ConfigTypeData.AddMember("uplinkEchoConfig", UplinkEchoConfig)
-
-	ConfigTypeData_s3RecordingConfig = ConfigTypeData.AddMember("s3RecordingConfig", S3RecordingConfig)
-
-	ConfigTypeData_telemetrySinkConfig = ConfigTypeData.AddMember("telemetrySinkConfig", TelemetrySinkConfig)
-
-	ContactStatus_SCHEDULING = ContactStatus.AddMember("SCHEDULING", smithyprelude.Unit)
-
-	ContactStatus_FAILED_TO_SCHEDULE = ContactStatus.AddMember("FAILED_TO_SCHEDULE", smithyprelude.Unit)
-
-	ContactStatus_SCHEDULED = ContactStatus.AddMember("SCHEDULED", smithyprelude.Unit)
-
-	ContactStatus_CANCELLED = ContactStatus.AddMember("CANCELLED", smithyprelude.Unit)
-
-	ContactStatus_AWS_CANCELLED = ContactStatus.AddMember("AWS_CANCELLED", smithyprelude.Unit)
-
-	ContactStatus_PREPASS = ContactStatus.AddMember("PREPASS", smithyprelude.Unit)
-
-	ContactStatus_PASS = ContactStatus.AddMember("PASS", smithyprelude.Unit)
-
-	ContactStatus_POSTPASS = ContactStatus.AddMember("POSTPASS", smithyprelude.Unit)
-
-	ContactStatus_COMPLETED = ContactStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	ContactStatus_FAILED = ContactStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	ContactStatus_AVAILABLE = ContactStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	ContactStatus_CANCELLING = ContactStatus.AddMember("CANCELLING", smithyprelude.Unit)
-
-	ContactStatus_AWS_FAILED = ContactStatus.AddMember("AWS_FAILED", smithyprelude.Unit)
-
-	Elevation_value = Elevation.AddMember("value", smithyprelude.Double)
-
-	Elevation_unit = Elevation.AddMember("unit", AngleUnits)
-
-	_TagsMap_key = _TagsMap.AddMember("key", smithyprelude.String)
-
-	_TagsMap_value = _TagsMap.AddMember("value", smithyprelude.String)
-
-	EphemerisType_TLE = EphemerisType.AddMember("TLE", smithyprelude.Unit)
-
-	EphemerisType_OEM = EphemerisType.AddMember("OEM", smithyprelude.Unit)
-
-	EphemerisType_AZ_EL = EphemerisType.AddMember("AZ_EL", smithyprelude.Unit)
-
-	EphemerisType_SERVICE_MANAGED = EphemerisType.AddMember("SERVICE_MANAGED", smithyprelude.Unit)
-
-	EphemerisResponseData_ephemerisId = EphemerisResponseData.AddMember("ephemerisId", _Uuid)
-
-	EphemerisResponseData_ephemerisType = EphemerisResponseData.AddMember("ephemerisType", EphemerisType)
-
-	VersionStatus_UPDATING = VersionStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	VersionStatus_ACTIVE = VersionStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	VersionStatus_SUPERSEDED = VersionStatus.AddMember("SUPERSEDED", smithyprelude.Unit)
-
-	VersionStatus_FAILED_TO_UPDATE = VersionStatus.AddMember("FAILED_TO_UPDATE", smithyprelude.Unit)
-
-	VersionFailureReasonCode_INTERNAL_ERROR = VersionFailureReasonCode.AddMember("INTERNAL_ERROR", smithyprelude.Unit)
-
-	VersionFailureReasonCode_INVALID_SATELLITE_ARN = VersionFailureReasonCode.AddMember("INVALID_SATELLITE_ARN", smithyprelude.Unit)
-
-	VersionFailureReasonCode_INVALID_UPDATE_CONTACT_REQUEST = VersionFailureReasonCode.AddMember("INVALID_UPDATE_CONTACT_REQUEST", smithyprelude.Unit)
-
-	VersionFailureReasonCode_EPHEMERIS_NOT_FOUND = VersionFailureReasonCode.AddMember("EPHEMERIS_NOT_FOUND", smithyprelude.Unit)
-
-	VersionFailureReasonCode_EPHEMERIS_TIME_RANGE_INVALID = VersionFailureReasonCode.AddMember("EPHEMERIS_TIME_RANGE_INVALID", smithyprelude.Unit)
-
-	VersionFailureReasonCode_EPHEMERIS_NOT_ENABLED = VersionFailureReasonCode.AddMember("EPHEMERIS_NOT_ENABLED", smithyprelude.Unit)
-
-	VersionFailureReasonCode_SATELLITE_DOES_NOT_MATCH_EPHEMERIS = VersionFailureReasonCode.AddMember("SATELLITE_DOES_NOT_MATCH_EPHEMERIS", smithyprelude.Unit)
-
-	VersionFailureReasonCode_NOT_ONBOARDED_TO_AZEL_EPHEMERIS = VersionFailureReasonCode.AddMember("NOT_ONBOARDED_TO_AZEL_EPHEMERIS", smithyprelude.Unit)
-
-	VersionFailureReasonCode_AZEL_EPHEMERIS_NOT_FOUND = VersionFailureReasonCode.AddMember("AZEL_EPHEMERIS_NOT_FOUND", smithyprelude.Unit)
-
-	VersionFailureReasonCode_AZEL_EPHEMERIS_WRONG_GROUND_STATION = VersionFailureReasonCode.AddMember("AZEL_EPHEMERIS_WRONG_GROUND_STATION", smithyprelude.Unit)
-
-	VersionFailureReasonCode_AZEL_EPHEMERIS_INVALID_STATUS = VersionFailureReasonCode.AddMember("AZEL_EPHEMERIS_INVALID_STATUS", smithyprelude.Unit)
-
-	VersionFailureReasonCode_AZEL_EPHEMERIS_TIME_RANGE_INVALID = VersionFailureReasonCode.AddMember("AZEL_EPHEMERIS_TIME_RANGE_INVALID", smithyprelude.Unit)
-
-	_VersionFailureReasonCodes_member = _VersionFailureReasonCodes.AddMember("member", VersionFailureReasonCode)
-
-	ContactVersion_versionId = ContactVersion.AddMember("versionId", _VersionId)
-
-	ContactVersion_created = ContactVersion.AddMember("created", smithyprelude.Timestamp)
-
-	ContactVersion_activated = ContactVersion.AddMember("activated", smithyprelude.Timestamp)
-
-	ContactVersion_superseded = ContactVersion.AddMember("superseded", smithyprelude.Timestamp)
-
-	ContactVersion_lastUpdated = ContactVersion.AddMember("lastUpdated", smithyprelude.Timestamp)
-
-	ContactVersion_status = ContactVersion.AddMember("status", VersionStatus)
-
-	ContactVersion_failureCodes = ContactVersion.AddMember("failureCodes", _VersionFailureReasonCodes)
-
-	ContactVersion_failureMessage = ContactVersion.AddMember("failureMessage", smithyprelude.String)
-
-	ContactData_contactId = ContactData.AddMember("contactId", _Uuid)
-
-	ContactData_missionProfileArn = ContactData.AddMember("missionProfileArn", _MissionProfileArn)
-
-	ContactData_satelliteArn = ContactData.AddMember("satelliteArn", _satelliteArn)
-
-	ContactData_startTime = ContactData.AddMember("startTime", smithyprelude.Timestamp)
-
-	ContactData_endTime = ContactData.AddMember("endTime", smithyprelude.Timestamp)
-
-	ContactData_prePassStartTime = ContactData.AddMember("prePassStartTime", smithyprelude.Timestamp)
-
-	ContactData_postPassEndTime = ContactData.AddMember("postPassEndTime", smithyprelude.Timestamp)
-
-	ContactData_groundStation = ContactData.AddMember("groundStation", smithyprelude.String)
-
-	ContactData_contactStatus = ContactData.AddMember("contactStatus", ContactStatus)
-
-	ContactData_errorMessage = ContactData.AddMember("errorMessage", smithyprelude.String)
-
-	ContactData_maximumElevation = ContactData.AddMember("maximumElevation", Elevation)
-
-	ContactData_region = ContactData.AddMember("region", smithyprelude.String)
-
-	ContactData_tags = ContactData.AddMember("tags", _TagsMap)
-
-	ContactData_visibilityStartTime = ContactData.AddMember("visibilityStartTime", smithyprelude.Timestamp)
-
-	ContactData_visibilityEndTime = ContactData.AddMember("visibilityEndTime", smithyprelude.Timestamp)
-
-	ContactData_ephemeris = ContactData.AddMember("ephemeris", EphemerisResponseData)
-
-	ContactData_version = ContactData.AddMember("version", ContactVersion)
-
-	_ContactList_member = _ContactList.AddMember("member", ContactData)
-
-	ContactReservationDetails_contactId = ContactReservationDetails.AddMember("contactId", _Uuid)
-
-	_ContactVersionsList_member = _ContactVersionsList.AddMember("member", ContactVersion)
-
-	UplinkAwsGroundStationAgentEndpoint_name = UplinkAwsGroundStationAgentEndpoint.AddMember("name", _SafeName)
-
-	UplinkAwsGroundStationAgentEndpoint_dataflowDetails = UplinkAwsGroundStationAgentEndpoint.AddMember("dataflowDetails", UplinkDataflowDetails)
-
-	DownlinkAwsGroundStationAgentEndpoint_name = DownlinkAwsGroundStationAgentEndpoint.AddMember("name", _SafeName)
-
-	DownlinkAwsGroundStationAgentEndpoint_dataflowDetails = DownlinkAwsGroundStationAgentEndpoint.AddMember("dataflowDetails", DownlinkDataflowDetails)
-
-	CreateEndpointDetails_uplinkAwsGroundStationAgentEndpoint = CreateEndpointDetails.AddMember("uplinkAwsGroundStationAgentEndpoint", UplinkAwsGroundStationAgentEndpoint)
-
-	CreateEndpointDetails_downlinkAwsGroundStationAgentEndpoint = CreateEndpointDetails.AddMember("downlinkAwsGroundStationAgentEndpoint", DownlinkAwsGroundStationAgentEndpoint)
-
-	_CreateEndpointDetailsList_member = _CreateEndpointDetailsList.AddMember("member", CreateEndpointDetails)
-
-	Source_configType = Source.AddMember("configType", ConfigCapabilityType)
-
-	Source_configId = Source.AddMember("configId", smithyprelude.String)
-
-	Source_configDetails = Source.AddMember("configDetails", ConfigDetails)
-
-	Source_dataflowSourceRegion = Source.AddMember("dataflowSourceRegion", smithyprelude.String)
-
-	Destination_configType = Destination.AddMember("configType", ConfigCapabilityType)
-
-	Destination_configId = Destination.AddMember("configId", _Uuid)
-
-	Destination_configDetails = Destination.AddMember("configDetails", ConfigDetails)
-
-	Destination_dataflowDestinationRegion = Destination.AddMember("dataflowDestinationRegion", smithyprelude.String)
-
-	DataflowDetail_source = DataflowDetail.AddMember("source", Source)
-
-	DataflowDetail_destination = DataflowDetail.AddMember("destination", Destination)
-
-	DataflowDetail_errorMessage = DataflowDetail.AddMember("errorMessage", smithyprelude.String)
-
-	_DataflowEdge_member = _DataflowEdge.AddMember("member", _ConfigArn)
-
-	_DataflowEdgeList_member = _DataflowEdgeList.AddMember("member", _DataflowEdge)
-
-	DataflowEndpointListItem_dataflowEndpointGroupId = DataflowEndpointListItem.AddMember("dataflowEndpointGroupId", _Uuid)
-
-	DataflowEndpointListItem_dataflowEndpointGroupArn = DataflowEndpointListItem.AddMember("dataflowEndpointGroupArn", _DataflowEndpointGroupArn)
-
-	_DataflowEndpointGroupList_member = _DataflowEndpointGroupList.AddMember("member", DataflowEndpointListItem)
-
-	_DataflowList_member = _DataflowList.AddMember("member", DataflowDetail)
-
-	DependencyException_message = DependencyException.AddMember("message", smithyprelude.String)
-
-	DependencyException_parameterName = DependencyException.AddMember("parameterName", smithyprelude.String)
-
-	_IpAddressList_member = _IpAddressList.AddMember("member", _IpV4Address)
-
-	DiscoveryData_publicIpAddresses = DiscoveryData.AddMember("publicIpAddresses", _IpAddressList)
-
-	DiscoveryData_privateIpAddresses = DiscoveryData.AddMember("privateIpAddresses", _IpAddressList)
-
-	DiscoveryData_capabilityArns = DiscoveryData.AddMember("capabilityArns", _CapabilityArnList)
-
-	_EndpointDetailsList_member = _EndpointDetailsList.AddMember("member", EndpointDetails)
-
-	EphemerisStatus_VALIDATING = EphemerisStatus.AddMember("VALIDATING", smithyprelude.Unit)
-
-	EphemerisStatus_INVALID = EphemerisStatus.AddMember("INVALID", smithyprelude.Unit)
-
-	EphemerisStatus_ERROR = EphemerisStatus.AddMember("ERROR", smithyprelude.Unit)
-
-	EphemerisStatus_ENABLED = EphemerisStatus.AddMember("ENABLED", smithyprelude.Unit)
-
-	EphemerisStatus_DISABLED = EphemerisStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	EphemerisStatus_EXPIRED = EphemerisStatus.AddMember("EXPIRED", smithyprelude.Unit)
-
-	EphemerisItem_ephemerisId = EphemerisItem.AddMember("ephemerisId", _Uuid)
-
-	EphemerisItem_ephemerisType = EphemerisItem.AddMember("ephemerisType", EphemerisType)
-
-	EphemerisItem_status = EphemerisItem.AddMember("status", EphemerisStatus)
-
-	EphemerisItem_priority = EphemerisItem.AddMember("priority", _EphemerisPriority)
-
-	EphemerisItem_enabled = EphemerisItem.AddMember("enabled", smithyprelude.Boolean)
-
-	EphemerisItem_creationTime = EphemerisItem.AddMember("creationTime", smithyprelude.Timestamp)
-
-	EphemerisItem_name = EphemerisItem.AddMember("name", _SafeName)
-
-	EphemerisItem_sourceS3Object = EphemerisItem.AddMember("sourceS3Object", S3Object)
-
-	_EphemeridesList_member = _EphemeridesList.AddMember("member", EphemerisItem)
-
-	TimeRange_startTime = TimeRange.AddMember("startTime", smithyprelude.Timestamp)
-
-	TimeRange_endTime = TimeRange.AddMember("endTime", smithyprelude.Timestamp)
-
-	TLEData_tleLine1 = TLEData.AddMember("tleLine1", _TleLineOne)
-
-	TLEData_tleLine2 = TLEData.AddMember("tleLine2", _TleLineTwo)
-
-	TLEData_validTimeRange = TLEData.AddMember("validTimeRange", TimeRange)
-
-	_TLEDataList_member = _TLEDataList.AddMember("member", TLEData)
-
-	TLEEphemeris_s3Object = TLEEphemeris.AddMember("s3Object", S3Object)
-
-	TLEEphemeris_tleData = TLEEphemeris.AddMember("tleData", _TLEDataList)
-
-	OEMEphemeris_s3Object = OEMEphemeris.AddMember("s3Object", S3Object)
-
-	OEMEphemeris_oemData = OEMEphemeris.AddMember("oemData", _UnboundedString)
-
-	EphemerisData_tle = EphemerisData.AddMember("tle", TLEEphemeris)
-
-	EphemerisData_oem = EphemerisData.AddMember("oem", OEMEphemeris)
-
-	EphemerisData_azEl = EphemerisData.AddMember("azEl", AzElEphemeris)
-
-	EphemerisDescription_sourceS3Object = EphemerisDescription.AddMember("sourceS3Object", S3Object)
-
-	EphemerisDescription_ephemerisData = EphemerisDescription.AddMember("ephemerisData", _UnboundedString)
-
-	EphemerisErrorCode_INTERNAL_ERROR = EphemerisErrorCode.AddMember("INTERNAL_ERROR", smithyprelude.Unit)
-
-	EphemerisErrorCode_MISMATCHED_SATCAT_ID = EphemerisErrorCode.AddMember("MISMATCHED_SATCAT_ID", smithyprelude.Unit)
-
-	EphemerisErrorCode_OEM_VERSION_UNSUPPORTED = EphemerisErrorCode.AddMember("OEM_VERSION_UNSUPPORTED", smithyprelude.Unit)
-
-	EphemerisErrorCode_ORIGINATOR_MISSING = EphemerisErrorCode.AddMember("ORIGINATOR_MISSING", smithyprelude.Unit)
-
-	EphemerisErrorCode_CREATION_DATE_MISSING = EphemerisErrorCode.AddMember("CREATION_DATE_MISSING", smithyprelude.Unit)
-
-	EphemerisErrorCode_OBJECT_NAME_MISSING = EphemerisErrorCode.AddMember("OBJECT_NAME_MISSING", smithyprelude.Unit)
-
-	EphemerisErrorCode_OBJECT_ID_MISSING = EphemerisErrorCode.AddMember("OBJECT_ID_MISSING", smithyprelude.Unit)
-
-	EphemerisErrorCode_REF_FRAME_UNSUPPORTED = EphemerisErrorCode.AddMember("REF_FRAME_UNSUPPORTED", smithyprelude.Unit)
-
-	EphemerisErrorCode_REF_FRAME_EPOCH_UNSUPPORTED = EphemerisErrorCode.AddMember("REF_FRAME_EPOCH_UNSUPPORTED", smithyprelude.Unit)
-
-	EphemerisErrorCode_TIME_SYSTEM_UNSUPPORTED = EphemerisErrorCode.AddMember("TIME_SYSTEM_UNSUPPORTED", smithyprelude.Unit)
-
-	EphemerisErrorCode_CENTER_BODY_UNSUPPORTED = EphemerisErrorCode.AddMember("CENTER_BODY_UNSUPPORTED", smithyprelude.Unit)
-
-	EphemerisErrorCode_INTERPOLATION_MISSING = EphemerisErrorCode.AddMember("INTERPOLATION_MISSING", smithyprelude.Unit)
-
-	EphemerisErrorCode_INTERPOLATION_DEGREE_INVALID = EphemerisErrorCode.AddMember("INTERPOLATION_DEGREE_INVALID", smithyprelude.Unit)
-
-	EphemerisErrorCode_AZ_EL_SEGMENT_LIST_MISSING = EphemerisErrorCode.AddMember("AZ_EL_SEGMENT_LIST_MISSING", smithyprelude.Unit)
-
-	EphemerisErrorCode_INSUFFICIENT_TIME_AZ_EL = EphemerisErrorCode.AddMember("INSUFFICIENT_TIME_AZ_EL", smithyprelude.Unit)
-
-	EphemerisErrorCode_START_TIME_IN_FUTURE = EphemerisErrorCode.AddMember("START_TIME_IN_FUTURE", smithyprelude.Unit)
-
-	EphemerisErrorCode_END_TIME_IN_PAST = EphemerisErrorCode.AddMember("END_TIME_IN_PAST", smithyprelude.Unit)
-
-	EphemerisErrorCode_EXPIRATION_TIME_TOO_EARLY = EphemerisErrorCode.AddMember("EXPIRATION_TIME_TOO_EARLY", smithyprelude.Unit)
-
-	EphemerisErrorCode_START_TIME_METADATA_TOO_EARLY = EphemerisErrorCode.AddMember("START_TIME_METADATA_TOO_EARLY", smithyprelude.Unit)
-
-	EphemerisErrorCode_STOP_TIME_METADATA_TOO_LATE = EphemerisErrorCode.AddMember("STOP_TIME_METADATA_TOO_LATE", smithyprelude.Unit)
-
-	EphemerisErrorCode_AZ_EL_SEGMENT_END_TIME_BEFORE_START_TIME = EphemerisErrorCode.AddMember("AZ_EL_SEGMENT_END_TIME_BEFORE_START_TIME", smithyprelude.Unit)
-
-	EphemerisErrorCode_AZ_EL_SEGMENT_TIMES_OVERLAP = EphemerisErrorCode.AddMember("AZ_EL_SEGMENT_TIMES_OVERLAP", smithyprelude.Unit)
-
-	EphemerisErrorCode_AZ_EL_SEGMENTS_OUT_OF_ORDER = EphemerisErrorCode.AddMember("AZ_EL_SEGMENTS_OUT_OF_ORDER", smithyprelude.Unit)
-
-	EphemerisErrorCode_TIME_AZ_EL_ITEMS_OUT_OF_ORDER = EphemerisErrorCode.AddMember("TIME_AZ_EL_ITEMS_OUT_OF_ORDER", smithyprelude.Unit)
-
-	EphemerisErrorCode_MEAN_MOTION_INVALID = EphemerisErrorCode.AddMember("MEAN_MOTION_INVALID", smithyprelude.Unit)
-
-	EphemerisErrorCode_TIME_AZ_EL_AZ_RADIAN_RANGE_INVALID = EphemerisErrorCode.AddMember("TIME_AZ_EL_AZ_RADIAN_RANGE_INVALID", smithyprelude.Unit)
-
-	EphemerisErrorCode_TIME_AZ_EL_EL_RADIAN_RANGE_INVALID = EphemerisErrorCode.AddMember("TIME_AZ_EL_EL_RADIAN_RANGE_INVALID", smithyprelude.Unit)
-
-	EphemerisErrorCode_TIME_AZ_EL_AZ_DEGREE_RANGE_INVALID = EphemerisErrorCode.AddMember("TIME_AZ_EL_AZ_DEGREE_RANGE_INVALID", smithyprelude.Unit)
-
-	EphemerisErrorCode_TIME_AZ_EL_EL_DEGREE_RANGE_INVALID = EphemerisErrorCode.AddMember("TIME_AZ_EL_EL_DEGREE_RANGE_INVALID", smithyprelude.Unit)
-
-	EphemerisErrorCode_TIME_AZ_EL_ANGLE_UNITS_INVALID = EphemerisErrorCode.AddMember("TIME_AZ_EL_ANGLE_UNITS_INVALID", smithyprelude.Unit)
-
-	EphemerisErrorCode_INSUFFICIENT_KMS_PERMISSIONS = EphemerisErrorCode.AddMember("INSUFFICIENT_KMS_PERMISSIONS", smithyprelude.Unit)
-
-	EphemerisErrorCode_FILE_FORMAT_INVALID = EphemerisErrorCode.AddMember("FILE_FORMAT_INVALID", smithyprelude.Unit)
-
-	EphemerisErrorCode_AZ_EL_SEGMENT_REFERENCE_EPOCH_INVALID = EphemerisErrorCode.AddMember("AZ_EL_SEGMENT_REFERENCE_EPOCH_INVALID", smithyprelude.Unit)
-
-	EphemerisErrorCode_AZ_EL_SEGMENT_START_TIME_INVALID = EphemerisErrorCode.AddMember("AZ_EL_SEGMENT_START_TIME_INVALID", smithyprelude.Unit)
-
-	EphemerisErrorCode_AZ_EL_SEGMENT_END_TIME_INVALID = EphemerisErrorCode.AddMember("AZ_EL_SEGMENT_END_TIME_INVALID", smithyprelude.Unit)
-
-	EphemerisErrorCode_AZ_EL_SEGMENT_VALID_TIME_RANGE_INVALID = EphemerisErrorCode.AddMember("AZ_EL_SEGMENT_VALID_TIME_RANGE_INVALID", smithyprelude.Unit)
-
-	EphemerisErrorCode_AZ_EL_SEGMENT_END_TIME_TOO_LATE = EphemerisErrorCode.AddMember("AZ_EL_SEGMENT_END_TIME_TOO_LATE", smithyprelude.Unit)
-
-	EphemerisErrorCode_AZ_EL_TOTAL_DURATION_EXCEEDED = EphemerisErrorCode.AddMember("AZ_EL_TOTAL_DURATION_EXCEEDED", smithyprelude.Unit)
-
-	EphemerisErrorReason_errorCode = EphemerisErrorReason.AddMember("errorCode", EphemerisErrorCode)
-
-	EphemerisErrorReason_errorMessage = EphemerisErrorReason.AddMember("errorMessage", _ErrorString)
-
-	_EphemerisErrorReasonList_member = _EphemerisErrorReasonList.AddMember("member", EphemerisErrorReason)
-
-	EphemerisFilter_azEl = EphemerisFilter.AddMember("azEl", AzElEphemerisFilter)
-
-	EphemerisInvalidReason_METADATA_INVALID = EphemerisInvalidReason.AddMember("METADATA_INVALID", smithyprelude.Unit)
-
-	EphemerisInvalidReason_TIME_RANGE_INVALID = EphemerisInvalidReason.AddMember("TIME_RANGE_INVALID", smithyprelude.Unit)
-
-	EphemerisInvalidReason_TRAJECTORY_INVALID = EphemerisInvalidReason.AddMember("TRAJECTORY_INVALID", smithyprelude.Unit)
-
-	EphemerisInvalidReason_KMS_KEY_INVALID = EphemerisInvalidReason.AddMember("KMS_KEY_INVALID", smithyprelude.Unit)
-
-	EphemerisInvalidReason_VALIDATION_ERROR = EphemerisInvalidReason.AddMember("VALIDATION_ERROR", smithyprelude.Unit)
-
-	EphemerisSource_CUSTOMER_PROVIDED = EphemerisSource.AddMember("CUSTOMER_PROVIDED", smithyprelude.Unit)
-
-	EphemerisSource_SPACE_TRACK = EphemerisSource.AddMember("SPACE_TRACK", smithyprelude.Unit)
-
-	EphemerisMetaData_source = EphemerisMetaData.AddMember("source", EphemerisSource)
-
-	EphemerisMetaData_ephemerisId = EphemerisMetaData.AddMember("ephemerisId", _Uuid)
-
-	EphemerisMetaData_epoch = EphemerisMetaData.AddMember("epoch", smithyprelude.Timestamp)
-
-	EphemerisMetaData_name = EphemerisMetaData.AddMember("name", _SafeName)
-
-	_EphemerisStatusList_member = _EphemerisStatusList.AddMember("member", EphemerisStatus)
-
-	EphemerisTypeDescription_tle = EphemerisTypeDescription.AddMember("tle", EphemerisDescription)
-
-	EphemerisTypeDescription_oem = EphemerisTypeDescription.AddMember("oem", EphemerisDescription)
-
-	EphemerisTypeDescription_azEl = EphemerisTypeDescription.AddMember("azEl", EphemerisDescription)
-
-	GroundStationData_groundStationId = GroundStationData.AddMember("groundStationId", _GroundStationName)
-
-	GroundStationData_groundStationName = GroundStationData.AddMember("groundStationName", _GroundStationName)
-
-	GroundStationData_region = GroundStationData.AddMember("region", _AWSRegion)
-
-	_GroundStationIdList_member = _GroundStationIdList.AddMember("member", _GroundStationName)
-
-	_GroundStationList_member = _GroundStationList.AddMember("member", GroundStationData)
-
-	ReservationType_MAINTENANCE = ReservationType.AddMember("MAINTENANCE", smithyprelude.Unit)
-
-	ReservationType_CONTACT = ReservationType.AddMember("CONTACT", smithyprelude.Unit)
-
-	MaintenanceType_PLANNED = MaintenanceType.AddMember("PLANNED", smithyprelude.Unit)
-
-	MaintenanceType_UNPLANNED = MaintenanceType.AddMember("UNPLANNED", smithyprelude.Unit)
-
-	MaintenanceReservationDetails_maintenanceType = MaintenanceReservationDetails.AddMember("maintenanceType", MaintenanceType)
-
-	ReservationDetails_maintenance = ReservationDetails.AddMember("maintenance", MaintenanceReservationDetails)
-
-	ReservationDetails_contact = ReservationDetails.AddMember("contact", ContactReservationDetails)
-
-	GroundStationReservationListItem_reservationType = GroundStationReservationListItem.AddMember("reservationType", ReservationType)
-
-	GroundStationReservationListItem_groundStationId = GroundStationReservationListItem.AddMember("groundStationId", _GroundStationName)
-
-	GroundStationReservationListItem_antennaName = GroundStationReservationListItem.AddMember("antennaName", _AntennaName)
-
-	GroundStationReservationListItem_startTime = GroundStationReservationListItem.AddMember("startTime", smithyprelude.Timestamp)
-
-	GroundStationReservationListItem_endTime = GroundStationReservationListItem.AddMember("endTime", smithyprelude.Timestamp)
-
-	GroundStationReservationListItem_reservationDetails = GroundStationReservationListItem.AddMember("reservationDetails", ReservationDetails)
-
-	_GroundStationReservationList_member = _GroundStationReservationList.AddMember("member", GroundStationReservationListItem)
-
-	InvalidParameterException_message = InvalidParameterException.AddMember("message", smithyprelude.String)
-
-	InvalidParameterException_parameterName = InvalidParameterException.AddMember("parameterName", smithyprelude.String)
-
-	KmsKey_kmsKeyArn = KmsKey.AddMember("kmsKeyArn", _KeyArn)
-
-	KmsKey_kmsAliasArn = KmsKey.AddMember("kmsAliasArn", _KeyAliasArn)
-
-	KmsKey_kmsAliasName = KmsKey.AddMember("kmsAliasName", _KeyAliasName)
-
-	MissionProfileListItem_missionProfileId = MissionProfileListItem.AddMember("missionProfileId", _Uuid)
-
-	MissionProfileListItem_missionProfileArn = MissionProfileListItem.AddMember("missionProfileArn", _MissionProfileArn)
-
-	MissionProfileListItem_region = MissionProfileListItem.AddMember("region", _AWSRegion)
-
-	MissionProfileListItem_name = MissionProfileListItem.AddMember("name", _SafeName)
-
-	_MissionProfileList_member = _MissionProfileList.AddMember("member", MissionProfileListItem)
-
-	OemProgramTrackSettings_ephemerisId = OemProgramTrackSettings.AddMember("ephemerisId", _Uuid)
-
-	TleProgramTrackSettings_ephemerisId = TleProgramTrackSettings.AddMember("ephemerisId", _Uuid)
-
-	ProgramTrackSettings_azEl = ProgramTrackSettings.AddMember("azEl", AzElProgramTrackSettings)
-
-	ProgramTrackSettings_oem = ProgramTrackSettings.AddMember("oem", OemProgramTrackSettings)
-
-	ProgramTrackSettings_tle = ProgramTrackSettings.AddMember("tle", TleProgramTrackSettings)
-
-	_ReservationTypeFilterList_member = _ReservationTypeFilterList.AddMember("member", ReservationType)
-
-	ResourceInUseException_message = ResourceInUseException.AddMember("message", smithyprelude.String)
-
-	ResourceLimitExceededException_message = ResourceLimitExceededException.AddMember("message", smithyprelude.String)
-
-	ResourceLimitExceededException_parameterName = ResourceLimitExceededException.AddMember("parameterName", smithyprelude.String)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", smithyprelude.String)
-
-	SatelliteListItem_satelliteId = SatelliteListItem.AddMember("satelliteId", _Uuid)
-
-	SatelliteListItem_satelliteArn = SatelliteListItem.AddMember("satelliteArn", _satelliteArn)
-
-	SatelliteListItem_noradSatelliteID = SatelliteListItem.AddMember("noradSatelliteID", _noradSatelliteID)
-
-	SatelliteListItem_groundStations = SatelliteListItem.AddMember("groundStations", _GroundStationIdList)
-
-	SatelliteListItem_currentEphemeris = SatelliteListItem.AddMember("currentEphemeris", EphemerisMetaData)
-
-	_SatelliteList_member = _SatelliteList.AddMember("member", SatelliteListItem)
-
-	ServiceQuotaExceededException_message = ServiceQuotaExceededException.AddMember("message", smithyprelude.String)
-
-	ServiceQuotaExceededException_parameterName = ServiceQuotaExceededException.AddMember("parameterName", smithyprelude.String)
-
-	_StatusList_member = _StatusList.AddMember("member", ContactStatus)
-
-	_TagKeys_member = _TagKeys.AddMember("member", _UnboundedString)
-
-	TrackingOverrides_programTrackSettings = TrackingOverrides.AddMember("programTrackSettings", ProgramTrackSettings)
-
-	CancelContactRequest_contactId = CancelContactRequest.AddMember("contactId", _Uuid, &smithytraits.HTTPLabel{})
-
-	ContactIdResponse_contactId = ContactIdResponse.AddMember("contactId", _Uuid)
-
-	ContactIdResponse_versionId = ContactIdResponse.AddMember("versionId", _VersionId)
-
-	CreateConfigRequest_name = CreateConfigRequest.AddMember("name", _SafeName)
-
-	CreateConfigRequest_configData = CreateConfigRequest.AddMember("configData", ConfigTypeData)
-
-	CreateConfigRequest_tags = CreateConfigRequest.AddMember("tags", _TagsMap)
-
-	ConfigIdResponse_configId = ConfigIdResponse.AddMember("configId", smithyprelude.String)
-
-	ConfigIdResponse_configType = ConfigIdResponse.AddMember("configType", ConfigCapabilityType)
-
-	ConfigIdResponse_configArn = ConfigIdResponse.AddMember("configArn", _ConfigArn)
-
-	CreateDataflowEndpointGroupRequest_endpointDetails = CreateDataflowEndpointGroupRequest.AddMember("endpointDetails", _EndpointDetailsList)
-
-	CreateDataflowEndpointGroupRequest_tags = CreateDataflowEndpointGroupRequest.AddMember("tags", _TagsMap)
-
-	CreateDataflowEndpointGroupRequest_contactPrePassDurationSeconds = CreateDataflowEndpointGroupRequest.AddMember("contactPrePassDurationSeconds", _DataflowEndpointGroupDurationInSeconds)
-
-	CreateDataflowEndpointGroupRequest_contactPostPassDurationSeconds = CreateDataflowEndpointGroupRequest.AddMember("contactPostPassDurationSeconds", _DataflowEndpointGroupDurationInSeconds)
-
-	DataflowEndpointGroupIdResponse_dataflowEndpointGroupId = DataflowEndpointGroupIdResponse.AddMember("dataflowEndpointGroupId", _Uuid)
-
-	CreateDataflowEndpointGroupV2Request_endpoints = CreateDataflowEndpointGroupV2Request.AddMember("endpoints", _CreateEndpointDetailsList)
-
-	CreateDataflowEndpointGroupV2Request_contactPrePassDurationSeconds = CreateDataflowEndpointGroupV2Request.AddMember("contactPrePassDurationSeconds", _DataflowEndpointGroupDurationInSeconds)
-
-	CreateDataflowEndpointGroupV2Request_contactPostPassDurationSeconds = CreateDataflowEndpointGroupV2Request.AddMember("contactPostPassDurationSeconds", _DataflowEndpointGroupDurationInSeconds)
-
-	CreateDataflowEndpointGroupV2Request_tags = CreateDataflowEndpointGroupV2Request.AddMember("tags", _TagsMap)
-
-	CreateDataflowEndpointGroupV2Response_dataflowEndpointGroupId = CreateDataflowEndpointGroupV2Response.AddMember("dataflowEndpointGroupId", _Uuid)
-
-	CreateEphemerisRequest_satelliteId = CreateEphemerisRequest.AddMember("satelliteId", _Uuid)
-
-	CreateEphemerisRequest_enabled = CreateEphemerisRequest.AddMember("enabled", smithyprelude.Boolean)
-
-	CreateEphemerisRequest_priority = CreateEphemerisRequest.AddMember("priority", _CustomerEphemerisPriority)
-
-	CreateEphemerisRequest_expirationTime = CreateEphemerisRequest.AddMember("expirationTime", smithyprelude.Timestamp)
-
-	CreateEphemerisRequest_name = CreateEphemerisRequest.AddMember("name", _SafeName)
-
-	CreateEphemerisRequest_kmsKeyArn = CreateEphemerisRequest.AddMember("kmsKeyArn", _KeyArn)
-
-	CreateEphemerisRequest_ephemeris = CreateEphemerisRequest.AddMember("ephemeris", EphemerisData)
-
-	CreateEphemerisRequest_tags = CreateEphemerisRequest.AddMember("tags", _TagsMap)
-
-	EphemerisIdResponse_ephemerisId = EphemerisIdResponse.AddMember("ephemerisId", _Uuid)
-
-	CreateMissionProfileRequest_name = CreateMissionProfileRequest.AddMember("name", _SafeName)
-
-	CreateMissionProfileRequest_contactPrePassDurationSeconds = CreateMissionProfileRequest.AddMember("contactPrePassDurationSeconds", _DurationInSeconds)
-
-	CreateMissionProfileRequest_contactPostPassDurationSeconds = CreateMissionProfileRequest.AddMember("contactPostPassDurationSeconds", _DurationInSeconds)
-
-	CreateMissionProfileRequest_minimumViableContactDurationSeconds = CreateMissionProfileRequest.AddMember("minimumViableContactDurationSeconds", _PositiveDurationInSeconds)
-
-	CreateMissionProfileRequest_dataflowEdges = CreateMissionProfileRequest.AddMember("dataflowEdges", _DataflowEdgeList)
-
-	CreateMissionProfileRequest_trackingConfigArn = CreateMissionProfileRequest.AddMember("trackingConfigArn", _ConfigArn)
-
-	CreateMissionProfileRequest_telemetrySinkConfigArn = CreateMissionProfileRequest.AddMember("telemetrySinkConfigArn", _ConfigArn)
-
-	CreateMissionProfileRequest_tags = CreateMissionProfileRequest.AddMember("tags", _TagsMap)
-
-	CreateMissionProfileRequest_streamsKmsKey = CreateMissionProfileRequest.AddMember("streamsKmsKey", KmsKey)
-
-	CreateMissionProfileRequest_streamsKmsRole = CreateMissionProfileRequest.AddMember("streamsKmsRole", _RoleArn)
-
-	MissionProfileIdResponse_missionProfileId = MissionProfileIdResponse.AddMember("missionProfileId", _Uuid)
-
-	DeleteConfigRequest_configId = DeleteConfigRequest.AddMember("configId", _Uuid, &smithytraits.HTTPLabel{})
-
-	DeleteConfigRequest_configType = DeleteConfigRequest.AddMember("configType", ConfigCapabilityType, &smithytraits.HTTPLabel{})
-
-	DeleteDataflowEndpointGroupRequest_dataflowEndpointGroupId = DeleteDataflowEndpointGroupRequest.AddMember("dataflowEndpointGroupId", _Uuid, &smithytraits.HTTPLabel{})
-
-	DeleteEphemerisRequest_ephemerisId = DeleteEphemerisRequest.AddMember("ephemerisId", _Uuid, &smithytraits.HTTPLabel{})
-
-	DeleteMissionProfileRequest_missionProfileId = DeleteMissionProfileRequest.AddMember("missionProfileId", _Uuid, &smithytraits.HTTPLabel{})
-
-	DescribeContactRequest_contactId = DescribeContactRequest.AddMember("contactId", _Uuid, &smithytraits.HTTPLabel{})
-
-	DescribeContactResponse_contactId = DescribeContactResponse.AddMember("contactId", _Uuid)
-
-	DescribeContactResponse_missionProfileArn = DescribeContactResponse.AddMember("missionProfileArn", _MissionProfileArn)
-
-	DescribeContactResponse_satelliteArn = DescribeContactResponse.AddMember("satelliteArn", _satelliteArn)
-
-	DescribeContactResponse_startTime = DescribeContactResponse.AddMember("startTime", smithyprelude.Timestamp)
-
-	DescribeContactResponse_endTime = DescribeContactResponse.AddMember("endTime", smithyprelude.Timestamp)
-
-	DescribeContactResponse_prePassStartTime = DescribeContactResponse.AddMember("prePassStartTime", smithyprelude.Timestamp)
-
-	DescribeContactResponse_postPassEndTime = DescribeContactResponse.AddMember("postPassEndTime", smithyprelude.Timestamp)
-
-	DescribeContactResponse_groundStation = DescribeContactResponse.AddMember("groundStation", smithyprelude.String)
-
-	DescribeContactResponse_contactStatus = DescribeContactResponse.AddMember("contactStatus", ContactStatus)
-
-	DescribeContactResponse_errorMessage = DescribeContactResponse.AddMember("errorMessage", smithyprelude.String)
-
-	DescribeContactResponse_maximumElevation = DescribeContactResponse.AddMember("maximumElevation", Elevation)
-
-	DescribeContactResponse_tags = DescribeContactResponse.AddMember("tags", _TagsMap)
-
-	DescribeContactResponse_region = DescribeContactResponse.AddMember("region", smithyprelude.String)
-
-	DescribeContactResponse_dataflowList = DescribeContactResponse.AddMember("dataflowList", _DataflowList)
-
-	DescribeContactResponse_visibilityStartTime = DescribeContactResponse.AddMember("visibilityStartTime", smithyprelude.Timestamp)
-
-	DescribeContactResponse_visibilityEndTime = DescribeContactResponse.AddMember("visibilityEndTime", smithyprelude.Timestamp)
-
-	DescribeContactResponse_trackingOverrides = DescribeContactResponse.AddMember("trackingOverrides", TrackingOverrides)
-
-	DescribeContactResponse_ephemeris = DescribeContactResponse.AddMember("ephemeris", EphemerisResponseData)
-
-	DescribeContactResponse_version = DescribeContactResponse.AddMember("version", ContactVersion)
-
-	DescribeContactVersionRequest_contactId = DescribeContactVersionRequest.AddMember("contactId", _Uuid, &smithytraits.HTTPLabel{})
-
-	DescribeContactVersionRequest_versionId = DescribeContactVersionRequest.AddMember("versionId", _VersionId, &smithytraits.HTTPLabel{})
-
-	DescribeContactVersionResponse_contactId = DescribeContactVersionResponse.AddMember("contactId", _Uuid)
-
-	DescribeContactVersionResponse_missionProfileArn = DescribeContactVersionResponse.AddMember("missionProfileArn", _MissionProfileArn)
-
-	DescribeContactVersionResponse_satelliteArn = DescribeContactVersionResponse.AddMember("satelliteArn", _satelliteArn)
-
-	DescribeContactVersionResponse_startTime = DescribeContactVersionResponse.AddMember("startTime", smithyprelude.Timestamp)
-
-	DescribeContactVersionResponse_endTime = DescribeContactVersionResponse.AddMember("endTime", smithyprelude.Timestamp)
-
-	DescribeContactVersionResponse_prePassStartTime = DescribeContactVersionResponse.AddMember("prePassStartTime", smithyprelude.Timestamp)
-
-	DescribeContactVersionResponse_postPassEndTime = DescribeContactVersionResponse.AddMember("postPassEndTime", smithyprelude.Timestamp)
-
-	DescribeContactVersionResponse_groundStation = DescribeContactVersionResponse.AddMember("groundStation", smithyprelude.String)
-
-	DescribeContactVersionResponse_contactStatus = DescribeContactVersionResponse.AddMember("contactStatus", ContactStatus)
-
-	DescribeContactVersionResponse_errorMessage = DescribeContactVersionResponse.AddMember("errorMessage", smithyprelude.String)
-
-	DescribeContactVersionResponse_maximumElevation = DescribeContactVersionResponse.AddMember("maximumElevation", Elevation)
-
-	DescribeContactVersionResponse_tags = DescribeContactVersionResponse.AddMember("tags", _TagsMap)
-
-	DescribeContactVersionResponse_region = DescribeContactVersionResponse.AddMember("region", smithyprelude.String)
-
-	DescribeContactVersionResponse_dataflowList = DescribeContactVersionResponse.AddMember("dataflowList", _DataflowList)
-
-	DescribeContactVersionResponse_visibilityStartTime = DescribeContactVersionResponse.AddMember("visibilityStartTime", smithyprelude.Timestamp)
-
-	DescribeContactVersionResponse_visibilityEndTime = DescribeContactVersionResponse.AddMember("visibilityEndTime", smithyprelude.Timestamp)
-
-	DescribeContactVersionResponse_trackingOverrides = DescribeContactVersionResponse.AddMember("trackingOverrides", TrackingOverrides)
-
-	DescribeContactVersionResponse_ephemeris = DescribeContactVersionResponse.AddMember("ephemeris", EphemerisResponseData)
-
-	DescribeContactVersionResponse_version = DescribeContactVersionResponse.AddMember("version", ContactVersion)
-
-	DescribeEphemerisRequest_ephemerisId = DescribeEphemerisRequest.AddMember("ephemerisId", _Uuid, &smithytraits.HTTPLabel{})
-
-	DescribeEphemerisResponse_ephemerisId = DescribeEphemerisResponse.AddMember("ephemerisId", _Uuid)
-
-	DescribeEphemerisResponse_satelliteId = DescribeEphemerisResponse.AddMember("satelliteId", _Uuid)
-
-	DescribeEphemerisResponse_status = DescribeEphemerisResponse.AddMember("status", EphemerisStatus)
-
-	DescribeEphemerisResponse_priority = DescribeEphemerisResponse.AddMember("priority", _EphemerisPriority)
-
-	DescribeEphemerisResponse_creationTime = DescribeEphemerisResponse.AddMember("creationTime", smithyprelude.Timestamp)
-
-	DescribeEphemerisResponse_enabled = DescribeEphemerisResponse.AddMember("enabled", smithyprelude.Boolean)
-
-	DescribeEphemerisResponse_name = DescribeEphemerisResponse.AddMember("name", _SafeName)
-
-	DescribeEphemerisResponse_tags = DescribeEphemerisResponse.AddMember("tags", _TagsMap)
-
-	DescribeEphemerisResponse_suppliedData = DescribeEphemerisResponse.AddMember("suppliedData", EphemerisTypeDescription)
-
-	DescribeEphemerisResponse_invalidReason = DescribeEphemerisResponse.AddMember("invalidReason", EphemerisInvalidReason)
-
-	DescribeEphemerisResponse_errorReasons = DescribeEphemerisResponse.AddMember("errorReasons", _EphemerisErrorReasonList)
-
-	GetAgentConfigurationRequest_agentId = GetAgentConfigurationRequest.AddMember("agentId", _Uuid, &smithytraits.HTTPLabel{})
-
-	GetAgentConfigurationResponse_agentId = GetAgentConfigurationResponse.AddMember("agentId", _Uuid)
-
-	GetAgentConfigurationResponse_taskingDocument = GetAgentConfigurationResponse.AddMember("taskingDocument", smithyprelude.String)
-
-	GetAgentTaskResponseUrlRequest_agentId = GetAgentTaskResponseUrlRequest.AddMember("agentId", _Uuid, &smithytraits.HTTPLabel{})
-
-	GetAgentTaskResponseUrlRequest_taskId = GetAgentTaskResponseUrlRequest.AddMember("taskId", _Uuid, &smithytraits.HTTPLabel{})
-
-	GetAgentTaskResponseUrlResponse_agentId = GetAgentTaskResponseUrlResponse.AddMember("agentId", _Uuid)
-
-	GetAgentTaskResponseUrlResponse_taskId = GetAgentTaskResponseUrlResponse.AddMember("taskId", _Uuid)
-
-	GetAgentTaskResponseUrlResponse_presignedLogUrl = GetAgentTaskResponseUrlResponse.AddMember("presignedLogUrl", smithyprelude.String)
-
-	GetConfigRequest_configId = GetConfigRequest.AddMember("configId", _Uuid, &smithytraits.HTTPLabel{})
-
-	GetConfigRequest_configType = GetConfigRequest.AddMember("configType", ConfigCapabilityType, &smithytraits.HTTPLabel{})
-
-	GetConfigResponse_configId = GetConfigResponse.AddMember("configId", smithyprelude.String)
-
-	GetConfigResponse_configArn = GetConfigResponse.AddMember("configArn", _ConfigArn)
-
-	GetConfigResponse_name = GetConfigResponse.AddMember("name", smithyprelude.String)
-
-	GetConfigResponse_configType = GetConfigResponse.AddMember("configType", ConfigCapabilityType)
-
-	GetConfigResponse_configData = GetConfigResponse.AddMember("configData", ConfigTypeData)
-
-	GetConfigResponse_tags = GetConfigResponse.AddMember("tags", _TagsMap)
-
-	GetDataflowEndpointGroupRequest_dataflowEndpointGroupId = GetDataflowEndpointGroupRequest.AddMember("dataflowEndpointGroupId", _Uuid, &smithytraits.HTTPLabel{})
-
-	GetDataflowEndpointGroupResponse_dataflowEndpointGroupId = GetDataflowEndpointGroupResponse.AddMember("dataflowEndpointGroupId", _Uuid)
-
-	GetDataflowEndpointGroupResponse_dataflowEndpointGroupArn = GetDataflowEndpointGroupResponse.AddMember("dataflowEndpointGroupArn", _DataflowEndpointGroupArn)
-
-	GetDataflowEndpointGroupResponse_endpointsDetails = GetDataflowEndpointGroupResponse.AddMember("endpointsDetails", _EndpointDetailsList)
-
-	GetDataflowEndpointGroupResponse_tags = GetDataflowEndpointGroupResponse.AddMember("tags", _TagsMap)
-
-	GetDataflowEndpointGroupResponse_contactPrePassDurationSeconds = GetDataflowEndpointGroupResponse.AddMember("contactPrePassDurationSeconds", _DataflowEndpointGroupDurationInSeconds)
-
-	GetDataflowEndpointGroupResponse_contactPostPassDurationSeconds = GetDataflowEndpointGroupResponse.AddMember("contactPostPassDurationSeconds", _DataflowEndpointGroupDurationInSeconds)
-
-	GetMinuteUsageRequest_month = GetMinuteUsageRequest.AddMember("month", _Month)
-
-	GetMinuteUsageRequest_year = GetMinuteUsageRequest.AddMember("year", _Year)
-
-	GetMinuteUsageResponse_isReservedMinutesCustomer = GetMinuteUsageResponse.AddMember("isReservedMinutesCustomer", smithyprelude.Boolean)
-
-	GetMinuteUsageResponse_totalReservedMinuteAllocation = GetMinuteUsageResponse.AddMember("totalReservedMinuteAllocation", smithyprelude.Integer)
-
-	GetMinuteUsageResponse_upcomingMinutesScheduled = GetMinuteUsageResponse.AddMember("upcomingMinutesScheduled", smithyprelude.Integer)
-
-	GetMinuteUsageResponse_totalScheduledMinutes = GetMinuteUsageResponse.AddMember("totalScheduledMinutes", smithyprelude.Integer)
-
-	GetMinuteUsageResponse_estimatedMinutesRemaining = GetMinuteUsageResponse.AddMember("estimatedMinutesRemaining", smithyprelude.Integer)
-
-	GetMissionProfileRequest_missionProfileId = GetMissionProfileRequest.AddMember("missionProfileId", _Uuid, &smithytraits.HTTPLabel{})
-
-	GetMissionProfileResponse_missionProfileId = GetMissionProfileResponse.AddMember("missionProfileId", _Uuid)
-
-	GetMissionProfileResponse_missionProfileArn = GetMissionProfileResponse.AddMember("missionProfileArn", _MissionProfileArn)
-
-	GetMissionProfileResponse_name = GetMissionProfileResponse.AddMember("name", _SafeName)
-
-	GetMissionProfileResponse_region = GetMissionProfileResponse.AddMember("region", _AWSRegion)
-
-	GetMissionProfileResponse_contactPrePassDurationSeconds = GetMissionProfileResponse.AddMember("contactPrePassDurationSeconds", _DurationInSeconds)
-
-	GetMissionProfileResponse_contactPostPassDurationSeconds = GetMissionProfileResponse.AddMember("contactPostPassDurationSeconds", _DurationInSeconds)
-
-	GetMissionProfileResponse_minimumViableContactDurationSeconds = GetMissionProfileResponse.AddMember("minimumViableContactDurationSeconds", _PositiveDurationInSeconds)
-
-	GetMissionProfileResponse_dataflowEdges = GetMissionProfileResponse.AddMember("dataflowEdges", _DataflowEdgeList)
-
-	GetMissionProfileResponse_trackingConfigArn = GetMissionProfileResponse.AddMember("trackingConfigArn", _ConfigArn)
-
-	GetMissionProfileResponse_telemetrySinkConfigArn = GetMissionProfileResponse.AddMember("telemetrySinkConfigArn", _ConfigArn)
-
-	GetMissionProfileResponse_tags = GetMissionProfileResponse.AddMember("tags", _TagsMap)
-
-	GetMissionProfileResponse_streamsKmsKey = GetMissionProfileResponse.AddMember("streamsKmsKey", KmsKey)
-
-	GetMissionProfileResponse_streamsKmsRole = GetMissionProfileResponse.AddMember("streamsKmsRole", _RoleArn)
-
-	GetSatelliteRequest_satelliteId = GetSatelliteRequest.AddMember("satelliteId", _Uuid, &smithytraits.HTTPLabel{})
-
-	GetSatelliteResponse_satelliteId = GetSatelliteResponse.AddMember("satelliteId", _Uuid)
-
-	GetSatelliteResponse_satelliteArn = GetSatelliteResponse.AddMember("satelliteArn", _satelliteArn)
-
-	GetSatelliteResponse_noradSatelliteID = GetSatelliteResponse.AddMember("noradSatelliteID", _noradSatelliteID)
-
-	GetSatelliteResponse_groundStations = GetSatelliteResponse.AddMember("groundStations", _GroundStationIdList)
-
-	GetSatelliteResponse_currentEphemeris = GetSatelliteResponse.AddMember("currentEphemeris", EphemerisMetaData)
-
-	ListAntennasRequest_groundStationId = ListAntennasRequest.AddMember("groundStationId", _GroundStationName, &smithytraits.HTTPLabel{})
-
-	ListAntennasRequest_maxResults = ListAntennasRequest.AddMember("maxResults", _PaginationMaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListAntennasRequest_nextToken = ListAntennasRequest.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListAntennasResponse_antennaList = ListAntennasResponse.AddMember("antennaList", _AntennaList)
-
-	ListAntennasResponse_nextToken = ListAntennasResponse.AddMember("nextToken", _PaginationToken)
-
-	ListConfigsRequest_maxResults = ListConfigsRequest.AddMember("maxResults", _PaginationMaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListConfigsRequest_nextToken = ListConfigsRequest.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListConfigsResponse_nextToken = ListConfigsResponse.AddMember("nextToken", _PaginationToken)
-
-	ListConfigsResponse_configList = ListConfigsResponse.AddMember("configList", _ConfigList)
-
-	ListContactsRequest_maxResults = ListContactsRequest.AddMember("maxResults", _PaginationMaxResults)
-
-	ListContactsRequest_nextToken = ListContactsRequest.AddMember("nextToken", _PaginationToken)
-
-	ListContactsRequest_statusList = ListContactsRequest.AddMember("statusList", _StatusList)
-
-	ListContactsRequest_startTime = ListContactsRequest.AddMember("startTime", smithyprelude.Timestamp)
-
-	ListContactsRequest_endTime = ListContactsRequest.AddMember("endTime", smithyprelude.Timestamp)
-
-	ListContactsRequest_groundStation = ListContactsRequest.AddMember("groundStation", _GroundStationName)
-
-	ListContactsRequest_satelliteArn = ListContactsRequest.AddMember("satelliteArn", _satelliteArn)
-
-	ListContactsRequest_missionProfileArn = ListContactsRequest.AddMember("missionProfileArn", _MissionProfileArn)
-
-	ListContactsRequest_ephemeris = ListContactsRequest.AddMember("ephemeris", EphemerisFilter)
-
-	ListContactsResponse_nextToken = ListContactsResponse.AddMember("nextToken", _PaginationToken)
-
-	ListContactsResponse_contactList = ListContactsResponse.AddMember("contactList", _ContactList)
-
-	ListContactVersionsRequest_contactId = ListContactVersionsRequest.AddMember("contactId", _Uuid, &smithytraits.HTTPLabel{})
-
-	ListContactVersionsRequest_maxResults = ListContactVersionsRequest.AddMember("maxResults", _PaginationMaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListContactVersionsRequest_nextToken = ListContactVersionsRequest.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListContactVersionsResponse_nextToken = ListContactVersionsResponse.AddMember("nextToken", _PaginationToken)
-
-	ListContactVersionsResponse_contactVersionsList = ListContactVersionsResponse.AddMember("contactVersionsList", _ContactVersionsList)
-
-	ListDataflowEndpointGroupsRequest_maxResults = ListDataflowEndpointGroupsRequest.AddMember("maxResults", _PaginationMaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListDataflowEndpointGroupsRequest_nextToken = ListDataflowEndpointGroupsRequest.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListDataflowEndpointGroupsResponse_nextToken = ListDataflowEndpointGroupsResponse.AddMember("nextToken", _PaginationToken)
-
-	ListDataflowEndpointGroupsResponse_dataflowEndpointGroupList = ListDataflowEndpointGroupsResponse.AddMember("dataflowEndpointGroupList", _DataflowEndpointGroupList)
-
-	ListEphemeridesRequest_satelliteId = ListEphemeridesRequest.AddMember("satelliteId", _Uuid)
-
-	ListEphemeridesRequest_ephemerisType = ListEphemeridesRequest.AddMember("ephemerisType", EphemerisType)
-
-	ListEphemeridesRequest_startTime = ListEphemeridesRequest.AddMember("startTime", smithyprelude.Timestamp)
-
-	ListEphemeridesRequest_endTime = ListEphemeridesRequest.AddMember("endTime", smithyprelude.Timestamp)
-
-	ListEphemeridesRequest_statusList = ListEphemeridesRequest.AddMember("statusList", _EphemerisStatusList)
-
-	ListEphemeridesRequest_maxResults = ListEphemeridesRequest.AddMember("maxResults", _PaginationMaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListEphemeridesRequest_nextToken = ListEphemeridesRequest.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListEphemeridesResponse_nextToken = ListEphemeridesResponse.AddMember("nextToken", _PaginationToken)
-
-	ListEphemeridesResponse_ephemerides = ListEphemeridesResponse.AddMember("ephemerides", _EphemeridesList)
-
-	ListGroundStationReservationsRequest_groundStationId = ListGroundStationReservationsRequest.AddMember("groundStationId", _GroundStationName, &smithytraits.HTTPLabel{})
-
-	ListGroundStationReservationsRequest_startTime = ListGroundStationReservationsRequest.AddMember("startTime", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "epoch-seconds"},
-
-		&smithytraits.HTTPQuery{Name: "startTime"})
-
-	ListGroundStationReservationsRequest_endTime = ListGroundStationReservationsRequest.AddMember("endTime", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "epoch-seconds"},
-
-		&smithytraits.HTTPQuery{Name: "endTime"})
-
-	ListGroundStationReservationsRequest_reservationTypes = ListGroundStationReservationsRequest.AddMember("reservationTypes", _ReservationTypeFilterList, &smithytraits.HTTPQuery{Name: "reservationTypes"})
-
-	ListGroundStationReservationsRequest_maxResults = ListGroundStationReservationsRequest.AddMember("maxResults", _PaginationMaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListGroundStationReservationsRequest_nextToken = ListGroundStationReservationsRequest.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListGroundStationReservationsResponse_reservationList = ListGroundStationReservationsResponse.AddMember("reservationList", _GroundStationReservationList)
-
-	ListGroundStationReservationsResponse_nextToken = ListGroundStationReservationsResponse.AddMember("nextToken", _PaginationToken)
-
-	ListGroundStationsRequest_satelliteId = ListGroundStationsRequest.AddMember("satelliteId", _Uuid, &smithytraits.HTTPQuery{Name: "satelliteId"})
-
-	ListGroundStationsRequest_maxResults = ListGroundStationsRequest.AddMember("maxResults", _PaginationMaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListGroundStationsRequest_nextToken = ListGroundStationsRequest.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListGroundStationsResponse_nextToken = ListGroundStationsResponse.AddMember("nextToken", _PaginationToken)
-
-	ListGroundStationsResponse_groundStationList = ListGroundStationsResponse.AddMember("groundStationList", _GroundStationList)
-
-	ListMissionProfilesRequest_maxResults = ListMissionProfilesRequest.AddMember("maxResults", _PaginationMaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListMissionProfilesRequest_nextToken = ListMissionProfilesRequest.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListMissionProfilesResponse_nextToken = ListMissionProfilesResponse.AddMember("nextToken", _PaginationToken)
-
-	ListMissionProfilesResponse_missionProfileList = ListMissionProfilesResponse.AddMember("missionProfileList", _MissionProfileList)
-
-	ListSatellitesRequest_maxResults = ListSatellitesRequest.AddMember("maxResults", _PaginationMaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListSatellitesRequest_nextToken = ListSatellitesRequest.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListSatellitesResponse_nextToken = ListSatellitesResponse.AddMember("nextToken", _PaginationToken)
-
-	ListSatellitesResponse_satellites = ListSatellitesResponse.AddMember("satellites", _SatelliteList)
-
-	ListTagsForResourceRequest_resourceArn = ListTagsForResourceRequest.AddMember("resourceArn", _AnyArn, &smithytraits.HTTPLabel{})
-
-	ListTagsForResourceResponse_tags = ListTagsForResourceResponse.AddMember("tags", _TagsMap)
-
-	RegisterAgentRequest_discoveryData = RegisterAgentRequest.AddMember("discoveryData", DiscoveryData)
-
-	RegisterAgentRequest_agentDetails = RegisterAgentRequest.AddMember("agentDetails", AgentDetails)
-
-	RegisterAgentRequest_tags = RegisterAgentRequest.AddMember("tags", _TagsMap)
-
-	RegisterAgentResponse_agentId = RegisterAgentResponse.AddMember("agentId", _Uuid)
-
-	ReserveContactRequest_missionProfileArn = ReserveContactRequest.AddMember("missionProfileArn", _MissionProfileArn)
-
-	ReserveContactRequest_satelliteArn = ReserveContactRequest.AddMember("satelliteArn", _satelliteArn)
-
-	ReserveContactRequest_startTime = ReserveContactRequest.AddMember("startTime", smithyprelude.Timestamp)
-
-	ReserveContactRequest_endTime = ReserveContactRequest.AddMember("endTime", smithyprelude.Timestamp)
-
-	ReserveContactRequest_groundStation = ReserveContactRequest.AddMember("groundStation", _GroundStationName)
-
-	ReserveContactRequest_tags = ReserveContactRequest.AddMember("tags", _TagsMap)
-
-	ReserveContactRequest_trackingOverrides = ReserveContactRequest.AddMember("trackingOverrides", TrackingOverrides)
-
-	TagResourceRequest_resourceArn = TagResourceRequest.AddMember("resourceArn", _AnyArn, &smithytraits.HTTPLabel{})
-
-	TagResourceRequest_tags = TagResourceRequest.AddMember("tags", _TagsMap)
-
-	UntagResourceRequest_resourceArn = UntagResourceRequest.AddMember("resourceArn", _AnyArn, &smithytraits.HTTPLabel{})
-
-	UntagResourceRequest_tagKeys = UntagResourceRequest.AddMember("tagKeys", _TagKeys, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdateAgentStatusRequest_agentId = UpdateAgentStatusRequest.AddMember("agentId", _Uuid, &smithytraits.HTTPLabel{})
-
-	UpdateAgentStatusRequest_taskId = UpdateAgentStatusRequest.AddMember("taskId", _Uuid)
-
-	UpdateAgentStatusRequest_aggregateStatus = UpdateAgentStatusRequest.AddMember("aggregateStatus", AggregateStatus)
-
-	UpdateAgentStatusRequest_componentStatuses = UpdateAgentStatusRequest.AddMember("componentStatuses", _ComponentStatusList)
-
-	UpdateAgentStatusResponse_agentId = UpdateAgentStatusResponse.AddMember("agentId", _Uuid)
-
-	UpdateConfigRequest_configId = UpdateConfigRequest.AddMember("configId", _Uuid, &smithytraits.HTTPLabel{})
-
-	UpdateConfigRequest_name = UpdateConfigRequest.AddMember("name", _SafeName)
-
-	UpdateConfigRequest_configType = UpdateConfigRequest.AddMember("configType", ConfigCapabilityType, &smithytraits.HTTPLabel{})
-
-	UpdateConfigRequest_configData = UpdateConfigRequest.AddMember("configData", ConfigTypeData)
-
-	UpdateContactRequest_contactId = UpdateContactRequest.AddMember("contactId", _Uuid, &smithytraits.HTTPLabel{})
-
-	UpdateContactRequest_clientToken = UpdateContactRequest.AddMember("clientToken", _ClientToken)
-
-	UpdateContactRequest_trackingOverrides = UpdateContactRequest.AddMember("trackingOverrides", TrackingOverrides)
-
-	UpdateContactRequest_satelliteArn = UpdateContactRequest.AddMember("satelliteArn", _satelliteArn)
-
-	UpdateContactResponse_contactId = UpdateContactResponse.AddMember("contactId", _Uuid)
-
-	UpdateContactResponse_versionId = UpdateContactResponse.AddMember("versionId", _VersionId)
-
-	UpdateEphemerisRequest_ephemerisId = UpdateEphemerisRequest.AddMember("ephemerisId", _Uuid, &smithytraits.HTTPLabel{})
-
-	UpdateEphemerisRequest_enabled = UpdateEphemerisRequest.AddMember("enabled", smithyprelude.Boolean)
-
-	UpdateEphemerisRequest_name = UpdateEphemerisRequest.AddMember("name", _SafeName)
-
-	UpdateEphemerisRequest_priority = UpdateEphemerisRequest.AddMember("priority", _EphemerisPriority)
-
-	UpdateMissionProfileRequest_missionProfileId = UpdateMissionProfileRequest.AddMember("missionProfileId", _Uuid, &smithytraits.HTTPLabel{})
-
-	UpdateMissionProfileRequest_name = UpdateMissionProfileRequest.AddMember("name", _SafeName)
-
-	UpdateMissionProfileRequest_contactPrePassDurationSeconds = UpdateMissionProfileRequest.AddMember("contactPrePassDurationSeconds", _DurationInSeconds)
-
-	UpdateMissionProfileRequest_contactPostPassDurationSeconds = UpdateMissionProfileRequest.AddMember("contactPostPassDurationSeconds", _DurationInSeconds)
-
-	UpdateMissionProfileRequest_minimumViableContactDurationSeconds = UpdateMissionProfileRequest.AddMember("minimumViableContactDurationSeconds", _PositiveDurationInSeconds)
-
-	UpdateMissionProfileRequest_dataflowEdges = UpdateMissionProfileRequest.AddMember("dataflowEdges", _DataflowEdgeList)
-
-	UpdateMissionProfileRequest_trackingConfigArn = UpdateMissionProfileRequest.AddMember("trackingConfigArn", _ConfigArn)
-
-	UpdateMissionProfileRequest_telemetrySinkConfigArn = UpdateMissionProfileRequest.AddMember("telemetrySinkConfigArn", _ConfigArn)
-
-	UpdateMissionProfileRequest_streamsKmsKey = UpdateMissionProfileRequest.AddMember("streamsKmsKey", KmsKey)
-
-	UpdateMissionProfileRequest_streamsKmsRole = UpdateMissionProfileRequest.AddMember("streamsKmsRole", _RoleArn)
-
+const ns = "com.amazonaws.groundstation"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e2gq1,
+	eiptk,
+	e1GjQ,
+	eUu3C,
+	eSrkE,
+	eumUj,
+	eBjCk,
+	ehYsR,
+	eul1q,
+	eOwN6,
+	eSlCU,
+	eeZ5F,
+	e1Y8g,
+	ea1H8,
+	ePttU,
+	eQoXo,
+	e43EI,
+	eAyBv,
+	eks63,
+	eBbmD,
+	eBOES,
+	eZLMJ,
+	eFlbB,
+	eknSR,
+	eUBXF,
+	enl7N,
+	ezuXX,
+	e0cj9,
+	enXIu,
+	e27Fq,
+	eM9Sf,
+	eVSja,
+	eLhfh,
+	eTF9d,
+	edZFM,
+	e6QLN,
+	eTvgH,
+	e9QMp,
+	emI7L,
+	eX2vU,
+	e2cyQ,
+	e1pla, eyzTC,
+	eR1qV, eu2cQ, ex7Hu, eGVFO, eTgvB, e0yLi, en6m5,
+	em12M, e96o4, e5FSE, e45lZ, eCuyh,
+	eM8Vp, eK66k, eRnu2,
+	eFJBC, e1EAU, elhLX,
+	es0ns, e2WVq,
+	e5ptW, eeY3u,
+	e3xqR, eRnNE, eFZVT, ekp8x,
+	ek7tK, eG34A,
+	eMj85, eN9sf, e0eim, eZZbe,
+	ezzgv,
+	e9rYg, eWcEm, enzeg, enLAV,
+	eUhTk,
+	eGJhk, echo2, eYHB3,
+	eNIaP, e6RTJ, eztbI, eeucS, eBdN9, eZrsF,
+	eaCo3,
+	eh7mI, eff5Z, e9rq9,
+	ekYfS, eePYL,
+	engVm, e54k9,
+	eR8vc, ejwe9, epTPd, eq580,
+	egoYn, e901n,
+	eZruH, egMq8, ezX5d,
+	e0WHO, euI1I, eDXOO,
+	eJFYG, eAHnp, ekVH8, eut1l,
+	eqD1N,
+	eOjJQ,
+	eauNK, eJTrD,
+	ed27I, e29Rc, ekSyF,
+	eqwlP, ehxBS, e5TmG, e3U5m, ebXGv, eMB48, e0WDz, eGOJ3,
+	eyHNu, eFZgr,
+	eMQq9,
+	e6kao, ezmY1, ecqS6, eceyY, eCYrn, ed714, eEXnF, efyEP,
+	epjyr, eX9cc,
+	eL42s,
+	elpl2, eL4Jj, ep1Dx,
+	eirix, eQt7d,
+	eztJI,
+	eU2oc, ech28, e3qcr, eJCHM, ezv6S, e01bJ, e5BzF, eTzLg, einy4,
+	ek2dD, eJAby, eq9WF, e7Y0L,
+	ebFGA, eUg0y,
+	e7w7V, enc1z, eJBq6, eOVjp, e4h2f,
+	eoR4c, edFLB, ee6oH, ehsq2, er2DN, e0SZm, eD2rC, eHqre, eCbR3,
+	eeZcQ, e5toq, eWd0y,
+	egjo3, eAE93, eLuk4, euNcn, eZwFf, e8Lcw, eyqki, ewm1X, eznFU, e5Nbd, etCVU, ebxkn, eJnuR, e3jzb, eFkdq, e6usJ, ehsVu, e9jKA,
+	ek8l1, eLpWh,
+	eOFSl, egq0x,
+	emXuV, eoxkv, esGxl, eBpXl, e2vEn, eGA83, eG2Cl, e7mAL, eUxL8, eZGVz, eA0vM, e9jqD, e9csI, ea60z,
+	euJFQ, ed9aS, enrAo, eke8R, enAQb, efcZi, eT2ZA, eAyYh, eJjGN,
+	eHc87, eyLUA,
+	emYlA, eiz1k, e2vxI,
+	eQ3rU, eRxkR,
+	e2EET, eimDA, ecCP5, eOBdT,
+	emCds,
+	ePyzw, e4oxR, eX9RB, eoU02, edT3B,
+	ecrYC, eaimB,
+	erP4V, eVHM5,
+	eByhX, eLA5s, e2PgE, emI4C, eTbG5,
+	e31CW, eadRp, eLNB3,
+	e6Xi6,
+	e8tkJ,
+	eFtIQ, ekEpi,
+	eZSoU, ejtr3, eSCeA,
+	enlR1, eXfPX,
+	envW0, eF6SD,
+	ef37D, e3Usm,
+	eM3K2, em9zd, eQUUp,
+	eQg6S, e8Ihr, ed5Si, etH6l, en5ua,
+	e1rUq, eWsFQ, e7LUu, eZzML,
+	eNmtS, eD11V, eAV6c,
+	e1QqE, e79s6, eNQ6o, eTgaZ, edFno,
+	ef2uG, eXOET, erTSj,
+	eH8DY, eWbdS,
+	e1FaQ,
+	e5Eeu, ehyQx, e3vLG,
+	eV39y, evfOY,
+	eTcUI, ejFbC, egsL8,
+	eztjK, e0OTI, emBAS, eEOMf, eMUot, eLIYE, eJGvP, eVRaU,
+	eVFRd, e4Ar4,
+	eReaJ, e8zjf, ezRlH, eHJHo, emNky, epGKQ,
+	eKvSy, ebfom,
+	eM2jS, eFf53, euIUa, enu2g,
+	egxRq, eUc2S, e9Hqz,
+	evDW0, ePEOV, eGYnb, e74cF, e5E5X, enxXZ, elbRX, eNcAf, e8sjB, eH455, e2H77, ee4Jc, evEXw, eaIzQ, eDixL, edPf5, enYoo, ePC4C, etai0, ePNVh, ezlMf, ecY5S, eeOne, eJllU, eLWDx, eF1GS, efCaC, eSEpw, eDR0L, ecezE, e5K4h, edozW, eZmrY, efbW0, eB7Al, eHEsP, eLQXu, eVCa6, eLr1G,
+	e9jY1, ekYwv, el311,
+	eKKuk, e4fvc,
+	exIFB, erWRD,
+	eS0cR, eQRKH, evDa5, eQICG, ek42g, eIfGl,
+	eWv41, eAKO5, eLERr, eedKz, eWTeT, ex9Pe, eMazE, eyPEp, eEpdH,
+	ezBeA, eSWUl, eKWck, e9Vsa, ekbEf,
+	eFx9Z,
+	eyoFH, euCpL, eiQBx,
+	eFcR1, exGbq, eeHYo,
+	e7MNx, eKHyT, eW4Al, eCbZB, eO3os, eDHD3, enzgY,
+	e1UuZ, eqfT1,
+	ezxkJ, eQHr7, eM9Y7, ewGAf, ex0mu,
+	eAjQQ, ezXb9, elOpa, eQlz6,
+	eeWRR,
+	ef4Lu, elSFS, eOTWp,
+	ecDf1, eOHs2, eoSks,
+	eX3C1, e32hm, e7z4r, e6lje,
+	e7l22, eQ5nq, eMBcr, eWeM4,
+	eS53c, e98Je,
+	e6Ojc, eUIDK,
+	esRxb,
+	e6p6D, eV2a3,
+	eDoft, eycyJ, eE3yV, ehp9c, eLKwe, e9WMN, euk28,
+	eIBhK,
+	enZp0,
+	eF07x, eUnxT, eZi3z,
+	eYGNY, e0pch, eIPLZ,
+	ejQu3, eAHMj,
+	eSaqc,
+	edxuD, eCBde, eKPSq,
+	enXAb,
+	en6Wo,
+	eeo0t,
+	e1Lvp,
+	ehCIy,
+	eG7Vj, eEcbV, eF4NT,
+	ePk3W, ehA0u, e4eU0, eRGGZ,
+	egUBM, e2PuL,
+	eD7XY, e3NrZ, eL38b,
+	eZS3O,
+	eK0Hw, eFB1t,
+	egnlX, e6IUf, eRP8e, e8yR5, eHVTa,
+	evBD5,
+	eiUJg,
+	eQjNu, eWRMf, e3ehA,
+	ewWb8, estMQ,
+	ehAdb,
+	eMfLZ,
+	e7RTO, eofw2, eZw0L, emYIi,
+	e1Upa,
+	eHFxh, eKLj5, epvK5, evX4X,
+	eOsv6, eSBnq, ePThX,
+	eiCHn, e5h98, ewzlz,
+	epZWP, esopF, eKwt7,
+	eYLf1, e9JaG, ekfcf,
+	eZHQy, ePFP6,
+	eLBAp, esgjQ,
+	ervnm, ekzUW, eEgsq,
+	evunP, ezfzD,
+	eRsV6,
+	eoY9E,
+	eM5VI,
+	e7fW7, exeV0, eo953, e2Uwj,
+	eTKO7,
+	eOVuO, ekQBz, eFwRH, esfUO,
+	e7DNk, eeevp, eWxul,
+	ekCyq,
+	eOnM7,
+	e7Fbv,
+	eco7O, eSyiX,
+	eKk6Q, eYkic, eDNZr, eZQtQ, erEQw, eZKia,
+	eNKIA, eYLCu, eENjj, eebCp,
+	eUtfC, eLJFp,
+	e0a0b, eqpX5, eJlXH,
+	edQMI, eIiGz, e7ljd,
+	ef2Kr, ewuFl, ekAbw,
+	eGj5T, eJaz6, eSIbk, edTSh, eMYip,
+	e1ub0, eKiKw, eNTkS, eYrlY,
+	eXj1O, e01wV,
+	exUEK, ey9lW,
+	enU9A,
+	eZ7sN, eliN7,
+	eKRKN, eH8Qe, er0GT,
+	eH8rv,
+	ej7Ky, ejp9o, ehfDy,
+	ezh5R, ehuzK,
+	eszlL, emy9C,
+	erWgr, elcXm, ef4Zf, eLlMU,
+	ev9to, eWbTv,
+	eoAhg, e8FJp, eSEIb,
+	e3rxD, eTloe, e7umR, ekVfy,
+	ez1jW, eFszT,
+	eViAZ, eGQ0U, eWwxY,
+	eiloh,
+	eYOL6,
+	eVBLi, ePtLL,
+	e2ekA, euOJ5,
+	epVvE, e6Lzs,
+	eqfBU,
+	e4vr2, e1zho, e9ePy,
+	e21SB, eusSJ, eGpJu, e0yXc, eVtTu,
+	ergKc, eq1TW, ez1Rx,
+	eAIMc, egXrt,
+	eLucL, eNcDT, em9jP,
+	eCF3r, eioXQ, ejjAp, ehfHl,
+	eSyfD,
+	enN1h, eDSHr, e8Wgs, eB3De, eylz5, eEARH, enI0I, eIrRd, eGNEr, e7ZlE, e99P3, e6xeY, eu7F1,
+	ecN1Y, eBnoH,
+	eP8iS,
+	exzji, ejwMQ, e9O6R, evJrE, eneR2,
+	eAXAy,
+	e3JKl, eUxQ0,
+	e4tv2,
+	e5iM8, etyrA,
+	eomfw, e6Lsx, eM5To,
+	eI9rW, eemIf, eyw1b, ezL0X,
+	eDkBX, eoBiT, e1m6M, ej1GL,
+	eYo5K, eMLM3, etpcM, edd2A, ejBDa,
+	e4q38, eA4S0,
+	emqta, eckcl, e9lEy, eGy5d, e0S7h,
+	eT9hj, eLcYn,
+	eFKHT, eLukr, ecOEx, eWMNX, eXLca, eojlI, eJAD7, efhQT, e8cAz,
+	emMdE, evI6m,
+	eCNVb, eWGbz, ebmwM, e7VDa, ebYdC, eN288, ensHJ, evNWo, eyuSc, eBLxK, eE1LI,
+	e7ccc, eM7pF,
+	exBn1, earsX, es3pd,
+	eNuTV, eAi5L,
+	eaDTu, eGKFI,
+	eupoC, eV2RR,
+	eM1xw, ej4JL,
+	enOQ5, e1p6x, eqeMl, ei8po, eDAjL, eBNIk, epO2g, egeHQ, eA1SC, elUyI, ehxJS, epwtU, eVujR, eJQuX, elapX, ewnch, eIugg, eTDZP, etQoi, eSP8k,
+	e5SJC, efMHf, eXCVW,
+	eUUvD, eLxap, eR0FJ, elsYE, eCgQn, e6Yg0, eltlP, eTp25, eZ8Mk, egjc6, e1yhV, e8WzD, elxf8, eyJeY, eaV0C, eCzUo, e2NEm, e6cYu, e5jac, e6Eaa,
+	eyfG6, eOKaV,
+	eWHwq, eHtQU, einbf, eI0V8, eSFHj, eNpXs, eC5xY, ej5Jf, eBvGZ, eHftr, eDrHa, eGPWA,
+	eFBb8, epfAF,
+	eKmtJ, eUmks, eqtO5,
+	eIFKp, ekIiG, eYdtw,
+	eR3f0, esuIG, eJjX8, eC3Wd,
+	e5DL2, eh2zu, e4Ruf,
+	e2uQP, eSOFG, eZB28, ed7Ic, eZ2TJ, eqhYr, ewQqK,
+	eYupS, eoMlo,
+	eGRPP, edRba, ej08y, e0WyP, ecscb, esqc5, eAuAp,
+	e9WDT, eVQFK, eKhrg,
+	e6Zwu, eoiy7, enC85, eJbQI, e58ts, eM5rH,
+	eOPNP, eiLSG,
+	enfOV, eB9jy, eOfOd, eOBUX, ek8NG, eXRUy, efmdb, etVeo, egJgZ, eDHMH, ehs29, e9bew, egaLU, e8xBR,
+	eUPQW, eG6G0,
+	e1v7i, ekFnC, eMxVh, e5ljU, eHwJN, eWIQh,
+	et354, eMeSj, eWN5W, eA7dC,
+	eQoU6, e8ixq, eiQvU,
+	eS5jF, eAawB, eiqzY,
+	e9XSe, eIlZC, eY1r4,
+	eHT4g, eoJvm, e7lXa, eDiaV, eFgOq, eoxbS, esMxH, eWfUF, eS9YO, eU5yc,
+	e3NIs, eNtXr, eDDjx,
+	egYTN, eqk7B, ezi4f, ehGgx,
+	eNpSS, e0s4s, e1maf,
+	eW1gh, e2Lms, eC9gi,
+	eW9e9, enVLA, e3inu,
+	epHWp, eBltB, eota8, eSXRv, eezDO, e7gRr, ew6Ta, eda6o,
+	eFyGy, e7at0, egUI0,
+	eYiIz, eR1Sm, eZFUE, eAhUu, ezrjV, ecu8y, egBAB,
+	eNj5c, elQrA, eTcle,
+	es6Al, eEeoU, eoNtD, erq2h,
+	eQqoq, eUNQo, eKhLP,
+	ehc12, eo64x, eY8EH,
+	eGHiU, eXEG5, eRw9D,
+	ePW4w, eZ1my, evSHs,
+	exUiU, ega69, eGt4h,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	eRtIG, eyNOC, ey9ci, eHxFW,
+	eDz5c, e2O6j,
+	eTByI, eBQWC, exfQN, ejYHa, evmES, eeG3a, ePCvP, eBi6O,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	ezP3R, eLfr3, ea6Mu, e6dFU, eGsQI,
+	eRjBH, e47An,
+	e45K5, eqoFQ, ejgjx, eOUwQ, euCBW,
+	e4U01, ecKdG, eAsPD, ecBA2, eSc2U,
+	e49dQ, eV1Ca, e3Bq5,
+	eTbMd, epY0O, eNLno, eqXA6, eBIDs,
+	eP0HS, esFUh, eUiXX, egQFs, ePXFw, eiQSi, eTNsD, eFzYO, eN4eN, eU7N2, eBLCr smithy.SchemaExtensions
+
+var i2gq1 = n("CancelContact")
+var iiptk = n("CreateConfig")
+var i1GjQ = n("CreateDataflowEndpointGroup")
+var iUu3C = n("CreateDataflowEndpointGroupV2")
+var iSrkE = n("CreateEphemeris")
+var iumUj = n("CreateMissionProfile")
+var iBjCk = n("DeleteConfig")
+var ihYsR = n("DeleteDataflowEndpointGroup")
+var iul1q = n("DeleteEphemeris")
+var iOwN6 = n("DeleteMissionProfile")
+var iSlCU = n("DescribeContact")
+var ieZ5F = n("DescribeContactVersion")
+var i1Y8g = n("DescribeEphemeris")
+var ia1H8 = n("GetAgentConfiguration")
+var iPttU = n("GetAgentTaskResponseUrl")
+var iQoXo = n("GetConfig")
+var i43EI = n("GetDataflowEndpointGroup")
+var iAyBv = n("GetMinuteUsage")
+var iks63 = n("GetMissionProfile")
+var iBbmD = n("GetSatellite")
+var iBOES = n("ListAntennas")
+var iZLMJ = n("ListConfigs")
+var iFlbB = n("ListContacts")
+var iknSR = n("ListContactVersions")
+var iUBXF = n("ListDataflowEndpointGroups")
+var inl7N = n("ListEphemerides")
+var izuXX = n("ListGroundStationReservations")
+var i0cj9 = n("ListGroundStations")
+var inXIu = n("ListMissionProfiles")
+var i27Fq = n("ListSatellites")
+var iM9Sf = n("ListTagsForResource")
+var iVSja = n("RegisterAgent")
+var iLhfh = n("ReserveContact")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i6QLN = n("UpdateAgentStatus")
+var iTvgH = n("UpdateConfig")
+var i9QMp = n("UpdateContact")
+var imI7L = n("UpdateEphemeris")
+var iX2vU = n("UpdateMissionProfile")
+var i2cyQ = n("GroundStation")
+var i1pla = n("AgentCpuCoresList")
+var iR1qV = n("AgentDetails")
+var im12M = n("AgentStatus")
+var iM8Vp = n("AggregateStatus")
+var iFJBC = n("AngleUnits")
+var is0ns = n("AntennaDemodDecodeDetails")
+var i5ptW = n("AntennaDownlinkConfig")
+var i3xqR = n("AntennaDownlinkDemodDecodeConfig")
+var ik7tK = n("AntennaList")
+var iMj85 = n("AntennaListItem")
+var izzgv = n("AntennaName")
+var i9rYg = n("AntennaUplinkConfig")
+var iUhTk = n("AnyArn")
+var iGJhk = n("AuditResults")
+var iNIaP = n("AwsGroundStationAgentEndpoint")
+var iaCo3 = n("AWSRegion")
+var ih7mI = n("AzElEphemeris")
+var ikYfS = n("AzElEphemerisFilter")
+var ingVm = n("AzElProgramTrackSettings")
+var iR8vc = n("AzElSegment")
+var igoYn = n("AzElSegmentList")
+var iZruH = n("AzElSegments")
+var i0WHO = n("AzElSegmentsData")
+var iJFYG = n("BandwidthUnits")
+var iqD1N = n("BucketArn")
+var iOjJQ = n("CapabilityArn")
+var iauNK = n("CapabilityArnList")
+var id27I = n("CapabilityHealth")
+var iqwlP = n("CapabilityHealthReason")
+var iyHNu = n("CapabilityHealthReasonList")
+var iMQq9 = n("ClientToken")
+var i6kao = n("ComponentStatusData")
+var ipjyr = n("ComponentStatusList")
+var iL42s = n("ComponentTypeString")
+var ilpl2 = n("ComponentVersion")
+var iirix = n("ComponentVersionList")
+var iztJI = n("ConfigArn")
+var iU2oc = n("ConfigCapabilityType")
+var ik2dD = n("ConfigDetails")
+var ibFGA = n("ConfigList")
+var i7w7V = n("ConfigListItem")
+var ioR4c = n("ConfigTypeData")
+var ieZcQ = n("ConnectionDetails")
+var igjo3 = n("ContactData")
+var ik8l1 = n("ContactList")
+var iOFSl = n("ContactReservationDetails")
+var imXuV = n("ContactStatus")
+var iuJFQ = n("ContactVersion")
+var iHc87 = n("ContactVersionsList")
+var imYlA = n("CreateEndpointDetails")
+var iQ3rU = n("CreateEndpointDetailsList")
+var i2EET = n("Criticality")
+var imCds = n("CustomerEphemerisPriority")
+var iPyzw = n("DataflowDetail")
+var icrYC = n("DataflowEdge")
+var irP4V = n("DataflowEdgeList")
+var iByhX = n("DataflowEndpoint")
+var i31CW = n("DataflowEndpointConfig")
+var i6Xi6 = n("DataflowEndpointGroupArn")
+var i8tkJ = n("DataflowEndpointGroupDurationInSeconds")
+var iFtIQ = n("DataflowEndpointGroupList")
+var iZSoU = n("DataflowEndpointListItem")
+var inlR1 = n("DataflowList")
+var invW0 = n("DecodeConfig")
+var if37D = n("DemodulationConfig")
+var iM3K2 = n("DependencyException")
+var iQg6S = n("Destination")
+var i1rUq = n("DiscoveryData")
+var iNmtS = n("DownlinkAwsGroundStationAgentEndpoint")
+var i1QqE = n("DownlinkAwsGroundStationAgentEndpointDetails")
+var if2uG = n("DownlinkConnectionDetails")
+var iH8DY = n("DownlinkDataflowDetails")
+var i1FaQ = n("DurationInSeconds")
+var i5Eeu = n("Eirp")
+var iV39y = n("EirpUnits")
+var iTcUI = n("Elevation")
+var iztjK = n("EndpointDetails")
+var iVFRd = n("EndpointDetailsList")
+var iReaJ = n("EndpointStatus")
+var iKvSy = n("EphemeridesList")
+var iM2jS = n("EphemerisData")
+var igxRq = n("EphemerisDescription")
+var ivDW0 = n("EphemerisErrorCode")
+var i9jY1 = n("EphemerisErrorReason")
+var iKKuk = n("EphemerisErrorReasonList")
+var ixIFB = n("EphemerisFilter")
+var iS0cR = n("EphemerisInvalidReason")
+var iWv41 = n("EphemerisItem")
+var izBeA = n("EphemerisMetaData")
+var iFx9Z = n("EphemerisPriority")
+var iyoFH = n("EphemerisResponseData")
+var iFcR1 = n("EphemerisSource")
+var i7MNx = n("EphemerisStatus")
+var i1UuZ = n("EphemerisStatusList")
+var izxkJ = n("EphemerisType")
+var iAjQQ = n("EphemerisTypeDescription")
+var ieWRR = n("ErrorString")
+var if4Lu = n("Frequency")
+var icDf1 = n("FrequencyBandwidth")
+var iX3C1 = n("FrequencyUnits")
+var i7l22 = n("GroundStationData")
+var iS53c = n("GroundStationIdList")
+var i6Ojc = n("GroundStationList")
+var isRxb = n("GroundStationName")
+var i6p6D = n("GroundStationReservationList")
+var iDoft = n("GroundStationReservationListItem")
+var iIBhK = n("InstanceId")
+var inZp0 = n("InstanceType")
+var iF07x = n("IntegerRange")
+var iYGNY = n("InvalidParameterException")
+var ijQu3 = n("IpAddressList")
+var iSaqc = n("IpV4Address")
+var idxuD = n("ISO8601TimeRange")
+var inXAb = n("JsonString")
+var in6Wo = n("KeyAliasArn")
+var ieo0t = n("KeyAliasName")
+var i1Lvp = n("KeyArn")
+var ihCIy = n("KinesisDataStreamArn")
+var iG7Vj = n("KinesisDataStreamData")
+var iPk3W = n("KmsKey")
+var igUBM = n("MaintenanceReservationDetails")
+var iD7XY = n("MaintenanceType")
+var iZS3O = n("MissionProfileArn")
+var iK0Hw = n("MissionProfileList")
+var ignlX = n("MissionProfileListItem")
+var ivBD5 = n("Month")
+var iiUJg = n("noradSatelliteID")
+var iQjNu = n("OEMEphemeris")
+var iwWb8 = n("OemProgramTrackSettings")
+var ihAdb = n("PaginationMaxResults")
+var iMfLZ = n("PaginationToken")
+var i7RTO = n("Polarization")
+var i1Upa = n("PositiveDurationInSeconds")
+var iHFxh = n("ProgramTrackSettings")
+var iOsv6 = n("RangedConnectionDetails")
+var iiCHn = n("RangedSocketAddress")
+var ipZWP = n("ReservationDetails")
+var iYLf1 = n("ReservationType")
+var iZHQy = n("ReservationTypeFilterList")
+var iLBAp = n("ResourceInUseException")
+var irvnm = n("ResourceLimitExceededException")
+var ivunP = n("ResourceNotFoundException")
+var iRsV6 = n("RoleArn")
+var ioY9E = n("S3BucketName")
+var iM5VI = n("S3KeyPrefix")
+var i7fW7 = n("S3Object")
+var iTKO7 = n("S3ObjectKey")
+var iOVuO = n("S3RecordingConfig")
+var i7DNk = n("S3RecordingDetails")
+var ikCyq = n("S3VersionId")
+var iOnM7 = n("SafeName")
+var i7Fbv = n("satelliteArn")
+var ico7O = n("SatelliteList")
+var iKk6Q = n("SatelliteListItem")
+var iNKIA = n("SecurityDetails")
+var iUtfC = n("SecurityGroupIdList")
+var i0a0b = n("ServiceQuotaExceededException")
+var idQMI = n("SignatureMap")
+var if2Kr = n("SocketAddress")
+var iGj5T = n("Source")
+var i1ub0 = n("SpectrumConfig")
+var iXj1O = n("StatusList")
+var ixUEK = n("SubnetList")
+var inU9A = n("TagKey")
+var iZ7sN = n("TagKeys")
+var iKRKN = n("TagsMap")
+var iH8rv = n("TagValue")
+var ij7Ky = n("TelemetrySinkConfig")
+var izh5R = n("TelemetrySinkData")
+var iszlL = n("TelemetrySinkType")
+var irWgr = n("TimeAzEl")
+var iv9to = n("TimeAzElList")
+var ioAhg = n("TimeRange")
+var i3rxD = n("TLEData")
+var iz1jW = n("TLEDataList")
+var iViAZ = n("TLEEphemeris")
+var iiloh = n("TleLineOne")
+var iYOL6 = n("TleLineTwo")
+var iVBLi = n("TleProgramTrackSettings")
+var i2ekA = n("TrackingConfig")
+var ipVvE = n("TrackingOverrides")
+var iqfBU = n("UnboundedString")
+var i4vr2 = n("UplinkAwsGroundStationAgentEndpoint")
+var i21SB = n("UplinkAwsGroundStationAgentEndpointDetails")
+var irgKc = n("UplinkConnectionDetails")
+var iAIMc = n("UplinkDataflowDetails")
+var iLucL = n("UplinkEchoConfig")
+var iCF3r = n("UplinkSpectrumConfig")
+var iSyfD = n("Uuid")
+var inN1h = n("VersionFailureReasonCode")
+var icN1Y = n("VersionFailureReasonCodes")
+var iP8iS = n("VersionId")
+var ixzji = n("VersionStatus")
+var iAXAy = n("VersionString")
+var i3JKl = n("VersionStringList")
+var i4tv2 = n("Year")
+var i5iM8 = n("CancelContactRequest")
+var iomfw = n("ContactIdResponse")
+var iI9rW = n("CreateConfigRequest")
+var iDkBX = n("ConfigIdResponse")
+var iYo5K = n("CreateDataflowEndpointGroupRequest")
+var i4q38 = n("DataflowEndpointGroupIdResponse")
+var imqta = n("CreateDataflowEndpointGroupV2Request")
+var iT9hj = n("CreateDataflowEndpointGroupV2Response")
+var iFKHT = n("CreateEphemerisRequest")
+var imMdE = n("EphemerisIdResponse")
+var iCNVb = n("CreateMissionProfileRequest")
+var i7ccc = n("MissionProfileIdResponse")
+var ixBn1 = n("DeleteConfigRequest")
+var iNuTV = n("DeleteDataflowEndpointGroupRequest")
+var iaDTu = n("DeleteEphemerisRequest")
+var iupoC = n("DeleteMissionProfileRequest")
+var iM1xw = n("DescribeContactRequest")
+var inOQ5 = n("DescribeContactResponse")
+var i5SJC = n("DescribeContactVersionRequest")
+var iUUvD = n("DescribeContactVersionResponse")
+var iyfG6 = n("DescribeEphemerisRequest")
+var iWHwq = n("DescribeEphemerisResponse")
+var iFBb8 = n("GetAgentConfigurationRequest")
+var iKmtJ = n("GetAgentConfigurationResponse")
+var iIFKp = n("GetAgentTaskResponseUrlRequest")
+var iR3f0 = n("GetAgentTaskResponseUrlResponse")
+var i5DL2 = n("GetConfigRequest")
+var i2uQP = n("GetConfigResponse")
+var iYupS = n("GetDataflowEndpointGroupRequest")
+var iGRPP = n("GetDataflowEndpointGroupResponse")
+var i9WDT = n("GetMinuteUsageRequest")
+var i6Zwu = n("GetMinuteUsageResponse")
+var iOPNP = n("GetMissionProfileRequest")
+var infOV = n("GetMissionProfileResponse")
+var iUPQW = n("GetSatelliteRequest")
+var i1v7i = n("GetSatelliteResponse")
+var it354 = n("ListAntennasRequest")
+var iQoU6 = n("ListAntennasResponse")
+var iS5jF = n("ListConfigsRequest")
+var i9XSe = n("ListConfigsResponse")
+var iHT4g = n("ListContactsRequest")
+var i3NIs = n("ListContactsResponse")
+var igYTN = n("ListContactVersionsRequest")
+var iNpSS = n("ListContactVersionsResponse")
+var iW1gh = n("ListDataflowEndpointGroupsRequest")
+var iW9e9 = n("ListDataflowEndpointGroupsResponse")
+var ipHWp = n("ListEphemeridesRequest")
+var iFyGy = n("ListEphemeridesResponse")
+var iYiIz = n("ListGroundStationReservationsRequest")
+var iNj5c = n("ListGroundStationReservationsResponse")
+var is6Al = n("ListGroundStationsRequest")
+var iQqoq = n("ListGroundStationsResponse")
+var ihc12 = n("ListMissionProfilesRequest")
+var iGHiU = n("ListMissionProfilesResponse")
+var iPW4w = n("ListSatellitesRequest")
+var ixUiU = n("ListSatellitesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iRtIG = n("RegisterAgentRequest")
+var iDz5c = n("RegisterAgentResponse")
+var iTByI = n("ReserveContactRequest")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var izP3R = n("UpdateAgentStatusRequest")
+var iRjBH = n("UpdateAgentStatusResponse")
+var i45K5 = n("UpdateConfigRequest")
+var i4U01 = n("UpdateContactRequest")
+var i49dQ = n("UpdateContactResponse")
+var iTbMd = n("UpdateEphemerisRequest")
+var iP0HS = n("UpdateMissionProfileRequest")
+var pInteger = p("Integer")
+var pUnit = p("Unit")
+var pString = p("String")
+var pBoolean = p("Boolean")
+var pTimestamp = p("Timestamp")
+var pLong = p("Long")
+var pDouble = p("Double")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/contact/{contactId}",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/config",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/dataflowEndpointGroup",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/dataflowEndpointGroupV2",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/ephemeris",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/missionprofile",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/config/{configType}/{configId}",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/dataflowEndpointGroup/{dataflowEndpointGroupId}",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/ephemeris/{ephemerisId}",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/missionprofile/{missionProfileId}",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/contact/{contactId}",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/contact/{contactId}/versions/{versionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/ephemeris/{ephemerisId}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/agent/{agentId}/configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/agentResponseUrl/{agentId}/{taskId}",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/config/{configType}/{configId}",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/dataflowEndpointGroup/{dataflowEndpointGroupId}",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/minute-usage",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/missionprofile/{missionProfileId}",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/satellite/{satelliteId}",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/groundstation/{groundStationId}/antenna",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/config",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/contacts",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/contact/{contactId}/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/dataflowEndpointGroup",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/ephemerides",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/groundstation/{groundStationId}/reservation",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/groundstation",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/missionprofile",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/satellite",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/agent",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/contact",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/agent/{agentId}",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/config/{configType}/{configId}",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/contact/{contactId}/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/ephemeris/{ephemerisId}",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/missionprofile/{missionProfileId}",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 531}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 431}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 434}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startTime"}, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "epoch-seconds"}}, DirectMask: 0x410}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "endTime"}, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "epoch-seconds"}}, DirectMask: 0x410}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "reservationTypes"}}, DirectMask: 0x10}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "satelliteId"}}, DirectMask: 0x10}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var m1pla = l(&syzTC)
+var mR1qV = l(&su2cQ, &sx7Hu, &sGVFO, &sTgvB, &s0yLi, &sn6m5)
+var mm12M = l(&s96o4, &s5FSE, &s45lZ, &sCuyh)
+var mM8Vp = l(&sK66k, &sRnu2)
+var mFJBC = l(&s1EAU, &slhLX)
+var ms0ns = l(&s2WVq)
+var m5ptW = l(&seY3u)
+var m3xqR = l(&sRnNE, &sFZVT, &skp8x)
+var mk7tK = l(&sG34A)
+var mMj85 = l(&sN9sf, &s0eim, &sZZbe)
+var m9rYg = l(&sWcEm, &snzeg, &snLAV)
+var mGJhk = l(&scho2, &sYHB3)
+var mNIaP = l(&s6RTJ, &sztbI, &seucS, &sBdN9, &sZrsF)
+var mh7mI = l(&sff5Z, &s9rq9)
+var mkYfS = l(&sePYL)
+var mngVm = l(&s54k9)
+var mR8vc = l(&sjwe9, &spTPd, &sq580)
+var mgoYn = l(&s901n)
+var mZruH = l(&sgMq8, &szX5d)
+var m0WHO = l(&suI1I, &sDXOO)
+var mJFYG = l(&sAHnp, &skVH8, &sut1l)
+var mauNK = l(&sJTrD)
+var md27I = l(&s29Rc, &skSyF)
+var mqwlP = l(&shxBS, &s5TmG, &s3U5m, &sbXGv, &sMB48, &s0WDz, &sGOJ3)
+var myHNu = l(&sFZgr)
+var m6kao = l(&szmY1, &scqS6, &sceyY, &sCYrn, &sd714, &sEXnF, &sfyEP)
+var mpjyr = l(&sX9cc)
+var mlpl2 = l(&sL4Jj, &sp1Dx)
+var mirix = l(&sQt7d)
+var mU2oc = l(&sch28, &s3qcr, &sJCHM, &szv6S, &s01bJ, &s5BzF, &sTzLg, &siny4)
+var mk2dD = l(&sJAby, &sq9WF, &s7Y0L)
+var mbFGA = l(&sUg0y)
+var m7w7V = l(&snc1z, &sJBq6, &sOVjp, &s4h2f)
+var moR4c = l(&sdFLB, &se6oH, &shsq2, &sr2DN, &s0SZm, &sD2rC, &sHqre, &sCbR3)
+var meZcQ = l(&s5toq, &sWd0y)
+var mgjo3 = lh(&hgjo3, &sAE93, &sLuk4, &suNcn, &sZwFf, &s8Lcw, &syqki, &swm1X, &sznFU, &s5Nbd, &stCVU, &sbxkn, &sJnuR, &s3jzb, &sFkdq, &s6usJ, &shsVu, &s9jKA)
+var mk8l1 = l(&sLpWh)
+var mOFSl = l(&sgq0x)
+var mmXuV = lh(&hmXuV, &soxkv, &ssGxl, &sBpXl, &s2vEn, &sGA83, &sG2Cl, &s7mAL, &sUxL8, &sZGVz, &sA0vM, &s9jqD, &s9csI, &sa60z)
+var muJFQ = l(&sd9aS, &snrAo, &ske8R, &snAQb, &sfcZi, &sT2ZA, &sAyYh, &sJjGN)
+var mHc87 = l(&syLUA)
+var mmYlA = l(&siz1k, &s2vxI)
+var mQ3rU = l(&sRxkR)
+var m2EET = l(&simDA, &scCP5, &sOBdT)
+var mPyzw = l(&s4oxR, &sX9RB, &soU02, &sdT3B)
+var mcrYC = l(&saimB)
+var mrP4V = l(&sVHM5)
+var mByhX = l(&sLA5s, &s2PgE, &smI4C, &sTbG5)
+var m31CW = l(&sadRp, &sLNB3)
+var mFtIQ = l(&skEpi)
+var mZSoU = l(&sjtr3, &sSCeA)
+var mnlR1 = l(&sXfPX)
+var mnvW0 = l(&sF6SD)
+var mf37D = l(&s3Usm)
+var mM3K2 = l(&sm9zd, &sQUUp)
+var mQg6S = l(&s8Ihr, &sd5Si, &stH6l, &sn5ua)
+var m1rUq = l(&sWsFQ, &s7LUu, &sZzML)
+var mNmtS = l(&sD11V, &sAV6c)
+var m1QqE = l(&s79s6, &sNQ6o, &sTgaZ, &sdFno)
+var mf2uG = l(&sXOET, &srTSj)
+var mH8DY = l(&sWbdS)
+var m5Eeu = l(&shyQx, &s3vLG)
+var mV39y = l(&svfOY)
+var mTcUI = l(&sjFbC, &sgsL8)
+var mztjK = l(&s0OTI, &smBAS, &sEOMf, &sMUot, &sLIYE, &sJGvP, &sVRaU)
+var mVFRd = l(&s4Ar4)
+var mReaJ = l(&s8zjf, &szRlH, &sHJHo, &smNky, &spGKQ)
+var mKvSy = l(&sbfom)
+var mM2jS = l(&sFf53, &suIUa, &snu2g)
+var mgxRq = l(&sUc2S, &s9Hqz)
+var mvDW0 = lh(&hvDW0, &sPEOV, &sGYnb, &s74cF, &s5E5X, &snxXZ, &slbRX, &sNcAf, &s8sjB, &sH455, &s2H77, &se4Jc, &svEXw, &saIzQ, &sDixL, &sdPf5, &snYoo, &sPC4C, &stai0, &sPNVh, &szlMf, &scY5S, &seOne, &sJllU, &sLWDx, &sF1GS, &sfCaC, &sSEpw, &sDR0L, &scezE, &s5K4h, &sdozW, &sZmrY, &sfbW0, &sB7Al, &sHEsP, &sLQXu, &sVCa6, &sLr1G)
+var m9jY1 = l(&skYwv, &sl311)
+var mKKuk = l(&s4fvc)
+var mxIFB = l(&srWRD)
+var mS0cR = l(&sQRKH, &svDa5, &sQICG, &sk42g, &sIfGl)
+var mWv41 = l(&sAKO5, &sLERr, &sedKz, &sWTeT, &sx9Pe, &sMazE, &syPEp, &sEpdH)
+var mzBeA = l(&sSWUl, &sKWck, &s9Vsa, &skbEf)
+var myoFH = l(&suCpL, &siQBx)
+var mFcR1 = l(&sxGbq, &seHYo)
+var m7MNx = l(&sKHyT, &sW4Al, &sCbZB, &sO3os, &sDHD3, &snzgY)
+var m1UuZ = l(&sqfT1)
+var mzxkJ = l(&sQHr7, &sM9Y7, &swGAf, &sx0mu)
+var mAjQQ = l(&szXb9, &slOpa, &sQlz6)
+var mf4Lu = l(&slSFS, &sOTWp)
+var mcDf1 = l(&sOHs2, &soSks)
+var mX3C1 = l(&s32hm, &s7z4r, &s6lje)
+var m7l22 = l(&sQ5nq, &sMBcr, &sWeM4)
+var mS53c = l(&s98Je)
+var m6Ojc = l(&sUIDK)
+var m6p6D = l(&sV2a3)
+var mDoft = l(&sycyJ, &sE3yV, &shp9c, &sLKwe, &s9WMN, &suk28)
+var mF07x = l(&sUnxT, &sZi3z)
+var mYGNY = l(&s0pch, &sIPLZ)
+var mjQu3 = l(&sAHMj)
+var mdxuD = l(&sCBde, &sKPSq)
+var mG7Vj = l(&sEcbV, &sF4NT)
+var mPk3W = l(&shA0u, &s4eU0, &sRGGZ)
+var mgUBM = l(&s2PuL)
+var mD7XY = l(&s3NrZ, &sL38b)
+var mK0Hw = l(&sFB1t)
+var mgnlX = l(&s6IUf, &sRP8e, &s8yR5, &sHVTa)
+var mQjNu = l(&sWRMf, &s3ehA)
+var mwWb8 = l(&sstMQ)
+var m7RTO = l(&sofw2, &sZw0L, &smYIi)
+var mHFxh = l(&sKLj5, &spvK5, &svX4X)
+var mOsv6 = l(&sSBnq, &sPThX)
+var miCHn = l(&s5h98, &swzlz)
+var mpZWP = l(&ssopF, &sKwt7)
+var mYLf1 = l(&s9JaG, &skfcf)
+var mZHQy = l(&sPFP6)
+var mLBAp = l(&ssgjQ)
+var mrvnm = l(&skzUW, &sEgsq)
+var mvunP = l(&szfzD)
+var m7fW7 = l(&sxeV0, &so953, &s2Uwj)
+var mOVuO = l(&skQBz, &sFwRH, &ssfUO)
+var m7DNk = l(&seevp, &sWxul)
+var mco7O = l(&sSyiX)
+var mKk6Q = l(&sYkic, &sDNZr, &sZQtQ, &srEQw, &sZKia)
+var mNKIA = l(&sYLCu, &sENjj, &sebCp)
+var mUtfC = l(&sLJFp)
+var m0a0b = l(&sqpX5, &sJlXH)
+var mdQMI = l(&sIiGz, &s7ljd)
+var mf2Kr = l(&swuFl, &skAbw)
+var mGj5T = l(&sJaz6, &sSIbk, &sdTSh, &sMYip)
+var m1ub0 = l(&sKiKw, &sNTkS, &sYrlY)
+var mXj1O = l(&s01wV)
+var mxUEK = l(&sy9lW)
+var mZ7sN = l(&sliN7)
+var mKRKN = l(&sH8Qe, &sr0GT)
+var mj7Ky = l(&sjp9o, &shfDy)
+var mzh5R = l(&shuzK)
+var mszlL = l(&smy9C)
+var mrWgr = l(&slcXm, &sf4Zf, &sLlMU)
+var mv9to = l(&sWbTv)
+var moAhg = l(&s8FJp, &sSEIb)
+var m3rxD = l(&sTloe, &s7umR, &skVfy)
+var mz1jW = l(&sFszT)
+var mViAZ = l(&sGQ0U, &sWwxY)
+var mVBLi = l(&sPtLL)
+var m2ekA = l(&suOJ5)
+var mpVvE = l(&s6Lzs)
+var m4vr2 = l(&s1zho, &s9ePy)
+var m21SB = l(&susSJ, &sGpJu, &s0yXc, &sVtTu)
+var mrgKc = l(&sq1TW, &sz1Rx)
+var mAIMc = l(&sgXrt)
+var mLucL = l(&sNcDT, &sm9jP)
+var mCF3r = l(&sioXQ, &sjjAp, &shfHl)
+var mnN1h = lh(&hnN1h, &sDSHr, &s8Wgs, &sB3De, &sylz5, &sEARH, &snI0I, &sIrRd, &sGNEr, &s7ZlE, &s99P3, &s6xeY, &su7F1)
+var mcN1Y = l(&sBnoH)
+var mxzji = l(&sjwMQ, &s9O6R, &svJrE, &sneR2)
+var m3JKl = l(&sUxQ0)
+var m5iM8 = l(&styrA)
+var momfw = l(&s6Lsx, &sM5To)
+var mI9rW = l(&semIf, &syw1b, &szL0X)
+var mDkBX = l(&soBiT, &s1m6M, &sj1GL)
+var mYo5K = l(&sMLM3, &stpcM, &sdd2A, &sjBDa)
+var m4q38 = l(&sA4S0)
+var mmqta = l(&sckcl, &s9lEy, &sGy5d, &s0S7h)
+var mT9hj = l(&sLcYn)
+var mFKHT = l(&sLukr, &scOEx, &sWMNX, &sXLca, &sojlI, &sJAD7, &sfhQT, &s8cAz)
+var mmMdE = l(&svI6m)
+var mCNVb = lh(&hCNVb, &sWGbz, &sbmwM, &s7VDa, &sbYdC, &sN288, &snsHJ, &svNWo, &syuSc, &sBLxK, &sE1LI)
+var m7ccc = l(&sM7pF)
+var mxBn1 = l(&sarsX, &ss3pd)
+var mNuTV = l(&sAi5L)
+var maDTu = l(&sGKFI)
+var mupoC = l(&sV2RR)
+var mM1xw = l(&sj4JL)
+var mnOQ5 = lh(&hnOQ5, &s1p6x, &sqeMl, &si8po, &sDAjL, &sBNIk, &spO2g, &sgeHQ, &sA1SC, &slUyI, &shxJS, &spwtU, &sVujR, &sJQuX, &slapX, &swnch, &sIugg, &sTDZP, &stQoi, &sSP8k)
+var m5SJC = l(&sfMHf, &sXCVW)
+var mUUvD = lh(&hUUvD, &sLxap, &sR0FJ, &slsYE, &sCgQn, &s6Yg0, &sltlP, &sTp25, &sZ8Mk, &sgjc6, &s1yhV, &s8WzD, &slxf8, &syJeY, &saV0C, &sCzUo, &s2NEm, &s6cYu, &s5jac, &s6Eaa)
+var myfG6 = l(&sOKaV)
+var mWHwq = lh(&hWHwq, &sHtQU, &sinbf, &sI0V8, &sSFHj, &sNpXs, &sC5xY, &sj5Jf, &sBvGZ, &sHftr, &sDrHa, &sGPWA)
+var mFBb8 = l(&spfAF)
+var mKmtJ = l(&sUmks, &sqtO5)
+var mIFKp = l(&skIiG, &sYdtw)
+var mR3f0 = l(&ssuIG, &sJjX8, &sC3Wd)
+var m5DL2 = l(&sh2zu, &s4Ruf)
+var m2uQP = l(&sSOFG, &sZB28, &sd7Ic, &sZ2TJ, &sqhYr, &swQqK)
+var mYupS = l(&soMlo)
+var mGRPP = l(&sdRba, &sj08y, &s0WyP, &scscb, &ssqc5, &sAuAp)
+var m9WDT = l(&sVQFK, &sKhrg)
+var m6Zwu = l(&soiy7, &snC85, &sJbQI, &s58ts, &sM5rH)
+var mOPNP = l(&siLSG)
+var mnfOV = lh(&hnfOV, &sB9jy, &sOfOd, &sOBUX, &sk8NG, &sXRUy, &sfmdb, &stVeo, &sgJgZ, &sDHMH, &shs29, &s9bew, &sgaLU, &s8xBR)
+var mUPQW = l(&sG6G0)
+var m1v7i = l(&skFnC, &sMxVh, &s5ljU, &sHwJN, &sWIQh)
+var mt354 = l(&sMeSj, &sWN5W, &sA7dC)
+var mQoU6 = l(&s8ixq, &siQvU)
+var mS5jF = l(&sAawB, &siqzY)
+var m9XSe = l(&sIlZC, &sY1r4)
+var mHT4g = lh(&hHT4g, &soJvm, &s7lXa, &sDiaV, &sFgOq, &soxbS, &ssMxH, &sWfUF, &sS9YO, &sU5yc)
+var m3NIs = l(&sNtXr, &sDDjx)
+var mgYTN = l(&sqk7B, &szi4f, &shGgx)
+var mNpSS = l(&s0s4s, &s1maf)
+var mW1gh = l(&s2Lms, &sC9gi)
+var mW9e9 = l(&snVLA, &s3inu)
+var mpHWp = l(&sBltB, &sota8, &sSXRv, &sezDO, &s7gRr, &sw6Ta, &sda6o)
+var mFyGy = l(&s7at0, &sgUI0)
+var mYiIz = l(&sR1Sm, &sZFUE, &sAhUu, &szrjV, &scu8y, &sgBAB)
+var mNj5c = l(&slQrA, &sTcle)
+var ms6Al = l(&sEeoU, &soNtD, &srq2h)
+var mQqoq = l(&sUNQo, &sKhLP)
+var mhc12 = l(&so64x, &sY8EH)
+var mGHiU = l(&sXEG5, &sRw9D)
+var mPW4w = l(&sZ1my, &svSHs)
+var mxUiU = l(&sga69, &sGt4h)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mRtIG = l(&syNOC, &sy9ci, &sHxFW)
+var mDz5c = l(&s2O6j)
+var mTByI = l(&sBQWC, &sxfQN, &sjYHa, &svmES, &seG3a, &sPCvP, &sBi6O)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mzP3R = l(&sLfr3, &sa6Mu, &s6dFU, &sGsQI)
+var mRjBH = l(&s47An)
+var m45K5 = l(&sqoFQ, &sjgjx, &sOUwQ, &suCBW)
+var m4U01 = l(&scKdG, &sAsPD, &scBA2, &sSc2U)
+var m49dQ = l(&sV1Ca, &s3Bq5)
+var mTbMd = l(&spY0O, &sNLno, &sqXA6, &sBIDs)
+var mP0HS = lh(&hP0HS, &ssFUh, &sUiXX, &sgQFs, &sPXFw, &siQSi, &sTNsD, &sFzYO, &sN4eN, &sU7N2, &sBLCr)
+
+var hgjo3 = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 2, 0, 6, 0, 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 12, 0, 0, 0, 0,
+	0, 0, 15, 0, 0, 0, 17, 0, 0, 0, 5, 0, 0, 0, 0, 0, 11, 3, 0, 0, 0, 0, 0, 0,
+	7, 0, 0, 4, 9, 0, 0, 0, 8, 0, 10, 14, 0, 0, 1, 0,
+}}
+var hmXuV = smithy.MemberHash{Seed: 10, Slots: []uint16{
+	0, 8, 4, 10, 12, 0, 5, 6, 0, 7, 0, 2, 0, 1, 9, 0, 0, 0, 0, 3, 0, 0, 0, 13,
+	0, 0, 0, 0, 0, 11, 0, 0,
+}}
+var hvDW0 = smithy.MemberHash{Seed: 451, Slots: []uint16{
+	0, 0, 27, 34, 0, 0, 0, 0, 0, 0, 18, 7, 17, 0, 0, 35, 0, 0, 20, 33, 0, 0, 0, 0,
+	0, 38, 0, 23, 10, 0, 0, 0, 19, 0, 0, 29, 22, 0, 0, 0, 36, 0, 0, 0, 0, 0, 24, 0,
+	6, 0, 0, 1, 0, 32, 0, 26, 0, 0, 0, 3, 0, 14, 0, 0, 12, 0, 28, 0, 0, 0, 0, 0,
+	21, 0, 13, 0, 0, 0, 0, 37, 4, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 25, 0, 9, 5, 0,
+	0, 0, 0, 0, 0, 0, 30, 8, 0, 31, 0, 0, 15, 0, 0, 11, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 2,
+}}
+var hnN1h = smithy.MemberHash{Seed: 16, Slots: []uint16{
+	7, 0, 6, 4, 1, 9, 8, 0, 11, 0, 12, 0, 0, 0, 0, 5, 3, 0, 0, 0, 0, 0, 0, 0,
+	0, 2, 0, 10, 0, 0, 0, 0,
+}}
+var hCNVb = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	5, 0, 0, 0, 8, 0, 1, 0, 9, 0, 10, 0, 0, 0, 0, 7, 0, 0, 4, 0, 2, 0, 0, 3,
+	0, 0, 6, 0, 0, 0, 0, 0,
+}}
+var hnOQ5 = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 2, 0, 6, 0, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 18, 13, 0, 0, 0, 0,
+	0, 0, 16, 0, 0, 0, 19, 0, 0, 0, 5, 0, 0, 0, 0, 0, 11, 3, 0, 0, 0, 0, 0, 14,
+	7, 0, 0, 4, 9, 0, 0, 0, 8, 0, 10, 15, 0, 0, 1, 0,
+}}
+var hUUvD = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 2, 0, 6, 0, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 18, 13, 0, 0, 0, 0,
+	0, 0, 16, 0, 0, 0, 19, 0, 0, 0, 5, 0, 0, 0, 0, 0, 11, 3, 0, 0, 0, 0, 0, 14,
+	7, 0, 0, 4, 9, 0, 0, 0, 8, 0, 10, 15, 0, 0, 1, 0,
+}}
+var hWHwq = smithy.MemberHash{Seed: 10, Slots: []uint16{
+	0, 0, 0, 5, 0, 11, 7, 6, 0, 0, 2, 8, 10, 0, 9, 0, 0, 0, 0, 0, 1, 3, 0, 0,
+	0, 0, 0, 0, 0, 0, 4, 0,
+}}
+var hnfOV = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 8, 3, 0, 0, 7, 0, 5, 0, 0, 0, 0, 12, 6, 9, 0, 4, 0, 10, 1, 0, 11, 0,
+	0, 13, 0, 2, 0, 0, 0, 0,
+}}
+var hHT4g = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 8, 3, 0, 5, 0, 0, 7, 0, 9,
+	0, 0, 4, 0, 0, 0, 0, 1,
+}}
+var hP0HS = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	6, 0, 0, 0, 0, 0, 2, 0, 9, 0, 10, 0, 0, 0, 0, 8, 0, 1, 5, 0, 3, 0, 0, 4,
+	0, 0, 7, 0, 0, 0, 0, 0,
+}}
+
+var s2gq1 = s(&i2gq1, nil, &t1, kO, &e2gq1)
+var siptk = s(&iiptk, nil, &t2, kO, &eiptk)
+var s1GjQ = s(&i1GjQ, nil, &t3, kO, &e1GjQ)
+var sUu3C = s(&iUu3C, nil, &t4, kO, &eUu3C)
+var sSrkE = s(&iSrkE, nil, &t5, kO, &eSrkE)
+var sumUj = s(&iumUj, nil, &t6, kO, &eumUj)
+var sBjCk = s(&iBjCk, nil, &t7, kO, &eBjCk)
+var shYsR = s(&ihYsR, nil, &t8, kO, &ehYsR)
+var sul1q = s(&iul1q, nil, &t9, kO, &eul1q)
+var sOwN6 = s(&iOwN6, nil, &t10, kO, &eOwN6)
+var sSlCU = s(&iSlCU, nil, &t11, kO, &eSlCU)
+var seZ5F = s(&ieZ5F, nil, &t12, kO, &eeZ5F)
+var s1Y8g = s(&i1Y8g, nil, &t13, kO, &e1Y8g)
+var sa1H8 = s(&ia1H8, nil, &t14, kO, &ea1H8)
+var sPttU = s(&iPttU, nil, &t15, kO, &ePttU)
+var sQoXo = s(&iQoXo, nil, &t16, kO, &eQoXo)
+var s43EI = s(&i43EI, nil, &t17, kO, &e43EI)
+var sAyBv = s(&iAyBv, nil, &t18, kO, &eAyBv)
+var sks63 = s(&iks63, nil, &t19, kO, &eks63)
+var sBbmD = s(&iBbmD, nil, &t20, kO, &eBbmD)
+var sBOES = s(&iBOES, nil, &t21, kO, &eBOES)
+var sZLMJ = s(&iZLMJ, nil, &t22, kO, &eZLMJ)
+var sFlbB = s(&iFlbB, nil, &t23, kO, &eFlbB)
+var sknSR = s(&iknSR, nil, &t24, kO, &eknSR)
+var sUBXF = s(&iUBXF, nil, &t25, kO, &eUBXF)
+var snl7N = s(&inl7N, nil, &t26, kO, &enl7N)
+var szuXX = s(&izuXX, nil, &t27, kO, &ezuXX)
+var s0cj9 = s(&i0cj9, nil, &t28, kO, &e0cj9)
+var snXIu = s(&inXIu, nil, &t29, kO, &enXIu)
+var s27Fq = s(&i27Fq, nil, &t30, kO, &e27Fq)
+var sM9Sf = s(&iM9Sf, nil, &t31, kO, &eM9Sf)
+var sVSja = s(&iVSja, nil, &t32, kO, &eVSja)
+var sLhfh = s(&iLhfh, nil, &t33, kO, &eLhfh)
+var sTF9d = s(&iTF9d, nil, &t34, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t35, kO, &edZFM)
+var s6QLN = s(&i6QLN, nil, &t36, kO, &e6QLN)
+var sTvgH = s(&iTvgH, nil, &t37, kO, &eTvgH)
+var s9QMp = s(&i9QMp, nil, &t38, kO, &e9QMp)
+var smI7L = s(&imI7L, nil, &t39, kO, &emI7L)
+var sX2vU = s(&iX2vU, nil, &t40, kO, &eX2vU)
+var s2cyQ = s(&i2cyQ, nil, nil, kV, &e2cyQ)
+var s1pla = s(&i1pla, &m1pla, nil, kL, &e1pla)
+var syzTC = f("member", &pInteger, nil, nil, ki, &eyzTC)
+var sR1qV = s(&iR1qV, &mR1qV, nil, kT, &eR1qV)
+var su2cQ = f("agentVersion", &iAXAy, nil, nil, ks, &eu2cQ)
+var sx7Hu = f("instanceId", &iIBhK, nil, nil, ks, &ex7Hu)
+var sGVFO = f("instanceType", &inZp0, nil, nil, ks, &eGVFO)
+var sTgvB = f("reservedCpuCores", &i1pla, &m1pla, nil, kL, &eTgvB)
+var s0yLi = f("agentCpuCores", &i1pla, &m1pla, nil, kL, &e0yLi)
+var sn6m5 = f("componentVersions", &iirix, &mirix, nil, kL, &en6m5)
+var sm12M = s(&im12M, &mm12M, nil, ke, &em12M)
+var s96o4 = f("SUCCESS", &pUnit, nil, nil, kT, &e96o4)
+var s5FSE = f("FAILED", &pUnit, nil, nil, kT, &e5FSE)
+var s45lZ = f("ACTIVE", &pUnit, nil, nil, kT, &e45lZ)
+var sCuyh = f("INACTIVE", &pUnit, nil, nil, kT, &eCuyh)
+var sM8Vp = s(&iM8Vp, &mM8Vp, nil, kT, &eM8Vp)
+var sK66k = f("status", &im12M, &mm12M, nil, ke, &eK66k)
+var sRnu2 = f("signatureMap", &idQMI, &mdQMI, nil, kM, &eRnu2)
+var sFJBC = s(&iFJBC, &mFJBC, nil, ke, &eFJBC)
+var s1EAU = f("DEGREE_ANGLE", &pUnit, nil, nil, kT, &e1EAU)
+var slhLX = f("RADIAN", &pUnit, nil, nil, kT, &elhLX)
+var ss0ns = s(&is0ns, &ms0ns, nil, kT, &es0ns)
+var s2WVq = f("outputNode", &pString, nil, nil, ks, &e2WVq)
+var s5ptW = s(&i5ptW, &m5ptW, nil, kT, &e5ptW)
+var seY3u = f("spectrumConfig", &i1ub0, &m1ub0, nil, kT, &eeY3u)
+var s3xqR = s(&i3xqR, &m3xqR, nil, kT, &e3xqR)
+var sRnNE = f("spectrumConfig", &i1ub0, &m1ub0, nil, kT, &eRnNE)
+var sFZVT = f("demodulationConfig", &if37D, &mf37D, nil, kT, &eFZVT)
+var skp8x = f("decodeConfig", &invW0, &mnvW0, nil, kT, &ekp8x)
+var sk7tK = s(&ik7tK, &mk7tK, nil, kL, &ek7tK)
+var sG34A = f("member", &iMj85, &mMj85, nil, kT, &eG34A)
+var sMj85 = s(&iMj85, &mMj85, nil, kT, &eMj85)
+var sN9sf = f("groundStationName", &isRxb, nil, nil, ks, &eN9sf)
+var s0eim = f("antennaName", &izzgv, nil, nil, ks, &e0eim)
+var sZZbe = f("region", &iaCo3, nil, nil, ks, &eZZbe)
+var szzgv = s(&izzgv, nil, nil, ks, &ezzgv)
+var s9rYg = s(&i9rYg, &m9rYg, nil, kT, &e9rYg)
+var sWcEm = f("transmitDisabled", &pBoolean, nil, nil, kz, &eWcEm)
+var snzeg = f("spectrumConfig", &iCF3r, &mCF3r, nil, kT, &enzeg)
+var snLAV = f("targetEirp", &i5Eeu, &m5Eeu, nil, kT, &enLAV)
+var sUhTk = s(&iUhTk, nil, nil, ks, &eUhTk)
+var sGJhk = s(&iGJhk, &mGJhk, nil, ke, &eGJhk)
+var scho2 = f("HEALTHY", &pUnit, nil, nil, kT, &echo2)
+var sYHB3 = f("UNHEALTHY", &pUnit, nil, nil, kT, &eYHB3)
+var sNIaP = s(&iNIaP, &mNIaP, nil, kT, &eNIaP)
+var s6RTJ = f("name", &iOnM7, nil, nil, ks, &e6RTJ)
+var sztbI = f("egressAddress", &ieZcQ, &meZcQ, nil, kT, &eztbI)
+var seucS = f("ingressAddress", &iOsv6, &mOsv6, nil, kT, &eeucS)
+var sBdN9 = f("agentStatus", &im12M, &mm12M, nil, ke, &eBdN9)
+var sZrsF = f("auditResults", &iGJhk, &mGJhk, nil, ke, &eZrsF)
+var saCo3 = s(&iaCo3, nil, nil, ks, &eaCo3)
+var sh7mI = s(&ih7mI, &mh7mI, nil, kT, &eh7mI)
+var sff5Z = f("groundStation", &isRxb, nil, nil, ks, &eff5Z)
+var s9rq9 = f("data", &i0WHO, &m0WHO, nil, kU, &e9rq9)
+var skYfS = s(&ikYfS, &mkYfS, nil, kT, &ekYfS)
+var sePYL = f("id", &iSyfD, nil, nil, ks, &eePYL)
+var sngVm = s(&ingVm, &mngVm, nil, kT, &engVm)
+var s54k9 = f("ephemerisId", &iSyfD, nil, nil, ks, &e54k9)
+var sR8vc = s(&iR8vc, &mR8vc, nil, kT, &eR8vc)
+var sjwe9 = f("referenceEpoch", &pTimestamp, nil, &t41, kt, &ejwe9)
+var spTPd = f("validTimeRange", &idxuD, &mdxuD, nil, kT, &epTPd)
+var sq580 = f("azElList", &iv9to, &mv9to, nil, kL, &eq580)
+var sgoYn = s(&igoYn, &mgoYn, nil, kL, &egoYn)
+var s901n = f("member", &iR8vc, &mR8vc, nil, kT, &e901n)
+var sZruH = s(&iZruH, &mZruH, nil, kT, &eZruH)
+var sgMq8 = f("angleUnit", &iFJBC, &mFJBC, nil, ke, &egMq8)
+var szX5d = f("azElSegmentList", &igoYn, &mgoYn, nil, kL, &ezX5d)
+var s0WHO = s(&i0WHO, &m0WHO, nil, kU, &e0WHO)
+var suI1I = f("s3Object", &i7fW7, &m7fW7, nil, kT, &euI1I)
+var sDXOO = f("azElData", &iZruH, &mZruH, nil, kT, &eDXOO)
+var sJFYG = s(&iJFYG, &mJFYG, nil, ke, &eJFYG)
+var sAHnp = f("GHZ", &pUnit, nil, nil, kT, &eAHnp)
+var skVH8 = f("MHZ", &pUnit, nil, nil, kT, &ekVH8)
+var sut1l = f("KHZ", &pUnit, nil, nil, kT, &eut1l)
+var sqD1N = s(&iqD1N, nil, nil, ks, &eqD1N)
+var sOjJQ = s(&iOjJQ, nil, nil, ks, &eOjJQ)
+var sauNK = s(&iauNK, &mauNK, nil, kL, &eauNK)
+var sJTrD = f("member", &iOjJQ, nil, nil, ks, &eJTrD)
+var sd27I = s(&id27I, &md27I, nil, ke, &ed27I)
+var s29Rc = f("HEALTHY", &pUnit, nil, nil, kT, &e29Rc)
+var skSyF = f("UNHEALTHY", &pUnit, nil, nil, kT, &ekSyF)
+var sqwlP = s(&iqwlP, &mqwlP, nil, ke, &eqwlP)
+var shxBS = f("NO_REGISTERED_AGENT", &pUnit, nil, nil, kT, &ehxBS)
+var s5TmG = f("INVALID_IP_OWNERSHIP", &pUnit, nil, nil, kT, &e5TmG)
+var s3U5m = f("NOT_AUTHORIZED_TO_CREATE_SLR", &pUnit, nil, nil, kT, &e3U5m)
+var sbXGv = f("UNVERIFIED_IP_OWNERSHIP", &pUnit, nil, nil, kT, &ebXGv)
+var sMB48 = f("INITIALIZING_DATAPLANE", &pUnit, nil, nil, kT, &eMB48)
+var s0WDz = f("DATAPLANE_FAILURE", &pUnit, nil, nil, kT, &e0WDz)
+var sGOJ3 = f("HEALTHY", &pUnit, nil, nil, kT, &eGOJ3)
+var syHNu = s(&iyHNu, &myHNu, nil, kL, &eyHNu)
+var sFZgr = f("member", &iqwlP, &mqwlP, nil, ke, &eFZgr)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var s6kao = s(&i6kao, &m6kao, nil, kT, &e6kao)
+var szmY1 = f("componentType", &iL42s, nil, nil, ks, &ezmY1)
+var scqS6 = f("capabilityArn", &iOjJQ, nil, nil, ks, &ecqS6)
+var sceyY = f("status", &im12M, &mm12M, nil, ke, &eceyY)
+var sCYrn = f("bytesSent", &pLong, nil, nil, kl, &eCYrn)
+var sd714 = f("bytesReceived", &pLong, nil, nil, kl, &ed714)
+var sEXnF = f("packetsDropped", &pLong, nil, nil, kl, &eEXnF)
+var sfyEP = f("dataflowId", &iSyfD, nil, nil, ks, &efyEP)
+var spjyr = s(&ipjyr, &mpjyr, nil, kL, &epjyr)
+var sX9cc = f("member", &i6kao, &m6kao, nil, kT, &eX9cc)
+var sL42s = s(&iL42s, nil, nil, ks, &eL42s)
+var slpl2 = s(&ilpl2, &mlpl2, nil, kT, &elpl2)
+var sL4Jj = f("componentType", &iL42s, nil, nil, ks, &eL4Jj)
+var sp1Dx = f("versions", &i3JKl, &m3JKl, nil, kL, &ep1Dx)
+var sirix = s(&iirix, &mirix, nil, kL, &eirix)
+var sQt7d = f("member", &ilpl2, &mlpl2, nil, kT, &eQt7d)
+var sztJI = s(&iztJI, nil, nil, ks, &eztJI)
+var sU2oc = s(&iU2oc, &mU2oc, nil, ke, &eU2oc)
+var sch28 = f("ANTENNA_DOWNLINK", &pUnit, nil, nil, kT, &ech28)
+var s3qcr = f("ANTENNA_DOWNLINK_DEMOD_DECODE", &pUnit, nil, nil, kT, &e3qcr)
+var sJCHM = f("TRACKING", &pUnit, nil, nil, kT, &eJCHM)
+var szv6S = f("DATAFLOW_ENDPOINT", &pUnit, nil, nil, kT, &ezv6S)
+var s01bJ = f("ANTENNA_UPLINK", &pUnit, nil, nil, kT, &e01bJ)
+var s5BzF = f("UPLINK_ECHO", &pUnit, nil, nil, kT, &e5BzF)
+var sTzLg = f("S3_RECORDING", &pUnit, nil, nil, kT, &eTzLg)
+var siny4 = f("TELEMETRY_SINK", &pUnit, nil, nil, kT, &einy4)
+var sk2dD = s(&ik2dD, &mk2dD, nil, kU, &ek2dD)
+var sJAby = f("endpointDetails", &iztjK, &mztjK, nil, kT, &eJAby)
+var sq9WF = f("antennaDemodDecodeDetails", &is0ns, &ms0ns, nil, kT, &eq9WF)
+var s7Y0L = f("s3RecordingDetails", &i7DNk, &m7DNk, nil, kT, &e7Y0L)
+var sbFGA = s(&ibFGA, &mbFGA, nil, kL, &ebFGA)
+var sUg0y = f("member", &i7w7V, &m7w7V, nil, kT, &eUg0y)
+var s7w7V = s(&i7w7V, &m7w7V, nil, kT, &e7w7V)
+var snc1z = f("configId", &pString, nil, nil, ks, &enc1z)
+var sJBq6 = f("configType", &iU2oc, &mU2oc, nil, ke, &eJBq6)
+var sOVjp = f("configArn", &iztJI, nil, nil, ks, &eOVjp)
+var s4h2f = f("name", &pString, nil, nil, ks, &e4h2f)
+var soR4c = s(&ioR4c, &moR4c, nil, kU, &eoR4c)
+var sdFLB = f("antennaDownlinkConfig", &i5ptW, &m5ptW, nil, kT, &edFLB)
+var se6oH = f("trackingConfig", &i2ekA, &m2ekA, nil, kT, &ee6oH)
+var shsq2 = f("dataflowEndpointConfig", &i31CW, &m31CW, nil, kT, &ehsq2)
+var sr2DN = f("antennaDownlinkDemodDecodeConfig", &i3xqR, &m3xqR, nil, kT, &er2DN)
+var s0SZm = f("antennaUplinkConfig", &i9rYg, &m9rYg, nil, kT, &e0SZm)
+var sD2rC = f("uplinkEchoConfig", &iLucL, &mLucL, nil, kT, &eD2rC)
+var sHqre = f("s3RecordingConfig", &iOVuO, &mOVuO, nil, kT, &eHqre)
+var sCbR3 = f("telemetrySinkConfig", &ij7Ky, &mj7Ky, nil, kT, &eCbR3)
+var seZcQ = s(&ieZcQ, &meZcQ, nil, kT, &eeZcQ)
+var s5toq = f("socketAddress", &if2Kr, &mf2Kr, nil, kT, &e5toq)
+var sWd0y = f("mtu", &pInteger, nil, nil, ki, &eWd0y)
+var sgjo3 = s(&igjo3, &mgjo3, nil, kT, &egjo3)
+var sAE93 = f("contactId", &iSyfD, nil, nil, ks, &eAE93)
+var sLuk4 = f("missionProfileArn", &iZS3O, nil, nil, ks, &eLuk4)
+var suNcn = f("satelliteArn", &i7Fbv, nil, nil, ks, &euNcn)
+var sZwFf = f("startTime", &pTimestamp, nil, nil, kt, &eZwFf)
+var s8Lcw = f("endTime", &pTimestamp, nil, nil, kt, &e8Lcw)
+var syqki = f("prePassStartTime", &pTimestamp, nil, nil, kt, &eyqki)
+var swm1X = f("postPassEndTime", &pTimestamp, nil, nil, kt, &ewm1X)
+var sznFU = f("groundStation", &pString, nil, nil, ks, &eznFU)
+var s5Nbd = f("contactStatus", &imXuV, &mmXuV, nil, ke, &e5Nbd)
+var stCVU = f("errorMessage", &pString, nil, nil, ks, &etCVU)
+var sbxkn = f("maximumElevation", &iTcUI, &mTcUI, nil, kT, &ebxkn)
+var sJnuR = f("region", &pString, nil, nil, ks, &eJnuR)
+var s3jzb = f("tags", &iKRKN, &mKRKN, nil, kM, &e3jzb)
+var sFkdq = f("visibilityStartTime", &pTimestamp, nil, nil, kt, &eFkdq)
+var s6usJ = f("visibilityEndTime", &pTimestamp, nil, nil, kt, &e6usJ)
+var shsVu = f("ephemeris", &iyoFH, &myoFH, nil, kT, &ehsVu)
+var s9jKA = f("version", &iuJFQ, &muJFQ, nil, kT, &e9jKA)
+var sk8l1 = s(&ik8l1, &mk8l1, nil, kL, &ek8l1)
+var sLpWh = f("member", &igjo3, &mgjo3, nil, kT, &eLpWh)
+var sOFSl = s(&iOFSl, &mOFSl, nil, kT, &eOFSl)
+var sgq0x = f("contactId", &iSyfD, nil, nil, ks, &egq0x)
+var smXuV = s(&imXuV, &mmXuV, nil, ke, &emXuV)
+var soxkv = f("SCHEDULING", &pUnit, nil, nil, kT, &eoxkv)
+var ssGxl = f("FAILED_TO_SCHEDULE", &pUnit, nil, nil, kT, &esGxl)
+var sBpXl = f("SCHEDULED", &pUnit, nil, nil, kT, &eBpXl)
+var s2vEn = f("CANCELLED", &pUnit, nil, nil, kT, &e2vEn)
+var sGA83 = f("AWS_CANCELLED", &pUnit, nil, nil, kT, &eGA83)
+var sG2Cl = f("PREPASS", &pUnit, nil, nil, kT, &eG2Cl)
+var s7mAL = f("PASS", &pUnit, nil, nil, kT, &e7mAL)
+var sUxL8 = f("POSTPASS", &pUnit, nil, nil, kT, &eUxL8)
+var sZGVz = f("COMPLETED", &pUnit, nil, nil, kT, &eZGVz)
+var sA0vM = f("FAILED", &pUnit, nil, nil, kT, &eA0vM)
+var s9jqD = f("AVAILABLE", &pUnit, nil, nil, kT, &e9jqD)
+var s9csI = f("CANCELLING", &pUnit, nil, nil, kT, &e9csI)
+var sa60z = f("AWS_FAILED", &pUnit, nil, nil, kT, &ea60z)
+var suJFQ = s(&iuJFQ, &muJFQ, nil, kT, &euJFQ)
+var sd9aS = f("versionId", &iP8iS, nil, nil, ki, &ed9aS)
+var snrAo = f("created", &pTimestamp, nil, nil, kt, &enrAo)
+var ske8R = f("activated", &pTimestamp, nil, nil, kt, &eke8R)
+var snAQb = f("superseded", &pTimestamp, nil, nil, kt, &enAQb)
+var sfcZi = f("lastUpdated", &pTimestamp, nil, nil, kt, &efcZi)
+var sT2ZA = f("status", &ixzji, &mxzji, nil, ke, &eT2ZA)
+var sAyYh = f("failureCodes", &icN1Y, &mcN1Y, nil, kL, &eAyYh)
+var sJjGN = f("failureMessage", &pString, nil, nil, ks, &eJjGN)
+var sHc87 = s(&iHc87, &mHc87, nil, kL, &eHc87)
+var syLUA = f("member", &iuJFQ, &muJFQ, nil, kT, &eyLUA)
+var smYlA = s(&imYlA, &mmYlA, nil, kU, &emYlA)
+var siz1k = f("uplinkAwsGroundStationAgentEndpoint", &i4vr2, &m4vr2, nil, kT, &eiz1k)
+var s2vxI = f("downlinkAwsGroundStationAgentEndpoint", &iNmtS, &mNmtS, nil, kT, &e2vxI)
+var sQ3rU = s(&iQ3rU, &mQ3rU, nil, kL, &eQ3rU)
+var sRxkR = f("member", &imYlA, &mmYlA, nil, kU, &eRxkR)
+var s2EET = s(&i2EET, &m2EET, nil, ke, &e2EET)
+var simDA = f("REQUIRED", &pUnit, nil, nil, kT, &eimDA)
+var scCP5 = f("PREFERRED", &pUnit, nil, nil, kT, &ecCP5)
+var sOBdT = f("REMOVED", &pUnit, nil, nil, kT, &eOBdT)
+var smCds = s(&imCds, nil, nil, ki, &emCds)
+var sPyzw = s(&iPyzw, &mPyzw, nil, kT, &ePyzw)
+var s4oxR = f("source", &iGj5T, &mGj5T, nil, kT, &e4oxR)
+var sX9RB = f("destination", &iQg6S, &mQg6S, nil, kT, &eX9RB)
+var soU02 = f("errorMessage", &pString, nil, nil, ks, &eoU02)
+var sdT3B = f("dataflowId", &iSyfD, nil, nil, ks, &edT3B)
+var scrYC = s(&icrYC, &mcrYC, nil, kL, &ecrYC)
+var saimB = f("member", &iztJI, nil, nil, ks, &eaimB)
+var srP4V = s(&irP4V, &mrP4V, nil, kL, &erP4V)
+var sVHM5 = f("member", &icrYC, &mcrYC, nil, kL, &eVHM5)
+var sByhX = s(&iByhX, &mByhX, nil, kT, &eByhX)
+var sLA5s = f("name", &iOnM7, nil, nil, ks, &eLA5s)
+var s2PgE = f("address", &if2Kr, &mf2Kr, nil, kT, &e2PgE)
+var smI4C = f("status", &iReaJ, &mReaJ, nil, ke, &emI4C)
+var sTbG5 = f("mtu", &pInteger, nil, nil, ki, &eTbG5)
+var s31CW = s(&i31CW, &m31CW, nil, kT, &e31CW)
+var sadRp = f("dataflowEndpointName", &pString, nil, nil, ks, &eadRp)
+var sLNB3 = f("dataflowEndpointRegion", &pString, nil, nil, ks, &eLNB3)
+var s6Xi6 = s(&i6Xi6, nil, nil, ks, &e6Xi6)
+var s8tkJ = s(&i8tkJ, nil, nil, ki, &e8tkJ)
+var sFtIQ = s(&iFtIQ, &mFtIQ, nil, kL, &eFtIQ)
+var skEpi = f("member", &iZSoU, &mZSoU, nil, kT, &ekEpi)
+var sZSoU = s(&iZSoU, &mZSoU, nil, kT, &eZSoU)
+var sjtr3 = f("dataflowEndpointGroupId", &iSyfD, nil, nil, ks, &ejtr3)
+var sSCeA = f("dataflowEndpointGroupArn", &i6Xi6, nil, nil, ks, &eSCeA)
+var snlR1 = s(&inlR1, &mnlR1, nil, kL, &enlR1)
+var sXfPX = f("member", &iPyzw, &mPyzw, nil, kT, &eXfPX)
+var snvW0 = s(&invW0, &mnvW0, nil, kT, &envW0)
+var sF6SD = f("unvalidatedJSON", &inXAb, nil, nil, ks, &eF6SD)
+var sf37D = s(&if37D, &mf37D, nil, kT, &ef37D)
+var s3Usm = f("unvalidatedJSON", &inXAb, nil, nil, ks, &e3Usm)
+var sM3K2 = s(&iM3K2, &mM3K2, &t42, kT, &eM3K2)
+var sm9zd = f("message", &pString, nil, nil, ks, &em9zd)
+var sQUUp = f("parameterName", &pString, nil, nil, ks, &eQUUp)
+var sQg6S = s(&iQg6S, &mQg6S, nil, kT, &eQg6S)
+var s8Ihr = f("configType", &iU2oc, &mU2oc, nil, ke, &e8Ihr)
+var sd5Si = f("configId", &iSyfD, nil, nil, ks, &ed5Si)
+var stH6l = f("configDetails", &ik2dD, &mk2dD, nil, kU, &etH6l)
+var sn5ua = f("dataflowDestinationRegion", &pString, nil, nil, ks, &en5ua)
+var s1rUq = s(&i1rUq, &m1rUq, nil, kT, &e1rUq)
+var sWsFQ = f("publicIpAddresses", &ijQu3, &mjQu3, nil, kL, &eWsFQ)
+var s7LUu = f("privateIpAddresses", &ijQu3, &mjQu3, nil, kL, &e7LUu)
+var sZzML = f("capabilityArns", &iauNK, &mauNK, nil, kL, &eZzML)
+var sNmtS = s(&iNmtS, &mNmtS, nil, kT, &eNmtS)
+var sD11V = f("name", &iOnM7, nil, nil, ks, &eD11V)
+var sAV6c = f("dataflowDetails", &iH8DY, &mH8DY, nil, kU, &eAV6c)
+var s1QqE = s(&i1QqE, &m1QqE, nil, kT, &e1QqE)
+var s79s6 = f("name", &iOnM7, nil, nil, ks, &e79s6)
+var sNQ6o = f("dataflowDetails", &iH8DY, &mH8DY, nil, kU, &eNQ6o)
+var sTgaZ = f("agentStatus", &im12M, &mm12M, nil, ke, &eTgaZ)
+var sdFno = f("auditResults", &iGJhk, &mGJhk, nil, ke, &edFno)
+var sf2uG = s(&if2uG, &mf2uG, nil, kT, &ef2uG)
+var sXOET = f("agentIpAndPortAddress", &iOsv6, &mOsv6, nil, kT, &eXOET)
+var srTSj = f("egressAddressAndPort", &ieZcQ, &meZcQ, nil, kT, &erTSj)
+var sH8DY = s(&iH8DY, &mH8DY, nil, kU, &eH8DY)
+var sWbdS = f("agentConnectionDetails", &if2uG, &mf2uG, nil, kT, &eWbdS)
+var s1FaQ = s(&i1FaQ, nil, nil, ki, &e1FaQ)
+var s5Eeu = s(&i5Eeu, &m5Eeu, nil, kT, &e5Eeu)
+var shyQx = f("value", &pDouble, nil, nil, kx, &ehyQx)
+var s3vLG = f("units", &iV39y, &mV39y, nil, ke, &e3vLG)
+var sV39y = s(&iV39y, &mV39y, nil, ke, &eV39y)
+var svfOY = f("DBW", &pUnit, nil, nil, kT, &evfOY)
+var sTcUI = s(&iTcUI, &mTcUI, nil, kT, &eTcUI)
+var sjFbC = f("value", &pDouble, nil, nil, kx, &ejFbC)
+var sgsL8 = f("unit", &iFJBC, &mFJBC, nil, ke, &egsL8)
+var sztjK = s(&iztjK, &mztjK, nil, kT, &eztjK)
+var s0OTI = f("securityDetails", &iNKIA, &mNKIA, nil, kT, &e0OTI)
+var smBAS = f("endpoint", &iByhX, &mByhX, nil, kT, &emBAS)
+var sEOMf = f("awsGroundStationAgentEndpoint", &iNIaP, &mNIaP, nil, kT, &eEOMf)
+var sMUot = f("uplinkAwsGroundStationAgentEndpoint", &i21SB, &m21SB, nil, kT, &eMUot)
+var sLIYE = f("downlinkAwsGroundStationAgentEndpoint", &i1QqE, &m1QqE, nil, kT, &eLIYE)
+var sJGvP = f("healthStatus", &id27I, &md27I, nil, ke, &eJGvP)
+var sVRaU = f("healthReasons", &iyHNu, &myHNu, nil, kL, &eVRaU)
+var sVFRd = s(&iVFRd, &mVFRd, nil, kL, &eVFRd)
+var s4Ar4 = f("member", &iztjK, &mztjK, nil, kT, &e4Ar4)
+var sReaJ = s(&iReaJ, &mReaJ, nil, ke, &eReaJ)
+var s8zjf = f("created", &pUnit, nil, nil, kT, &e8zjf)
+var szRlH = f("creating", &pUnit, nil, nil, kT, &ezRlH)
+var sHJHo = f("deleted", &pUnit, nil, nil, kT, &eHJHo)
+var smNky = f("deleting", &pUnit, nil, nil, kT, &emNky)
+var spGKQ = f("failed", &pUnit, nil, nil, kT, &epGKQ)
+var sKvSy = s(&iKvSy, &mKvSy, nil, kL, &eKvSy)
+var sbfom = f("member", &iWv41, &mWv41, nil, kT, &ebfom)
+var sM2jS = s(&iM2jS, &mM2jS, nil, kU, &eM2jS)
+var sFf53 = f("tle", &iViAZ, &mViAZ, nil, kT, &eFf53)
+var suIUa = f("oem", &iQjNu, &mQjNu, nil, kT, &euIUa)
+var snu2g = f("azEl", &ih7mI, &mh7mI, nil, kT, &enu2g)
+var sgxRq = s(&igxRq, &mgxRq, nil, kT, &egxRq)
+var sUc2S = f("sourceS3Object", &i7fW7, &m7fW7, nil, kT, &eUc2S)
+var s9Hqz = f("ephemerisData", &iqfBU, nil, nil, ks, &e9Hqz)
+var svDW0 = s(&ivDW0, &mvDW0, nil, ke, &evDW0)
+var sPEOV = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &ePEOV)
+var sGYnb = f("MISMATCHED_SATCAT_ID", &pUnit, nil, nil, kT, &eGYnb)
+var s74cF = f("OEM_VERSION_UNSUPPORTED", &pUnit, nil, nil, kT, &e74cF)
+var s5E5X = f("ORIGINATOR_MISSING", &pUnit, nil, nil, kT, &e5E5X)
+var snxXZ = f("CREATION_DATE_MISSING", &pUnit, nil, nil, kT, &enxXZ)
+var slbRX = f("OBJECT_NAME_MISSING", &pUnit, nil, nil, kT, &elbRX)
+var sNcAf = f("OBJECT_ID_MISSING", &pUnit, nil, nil, kT, &eNcAf)
+var s8sjB = f("REF_FRAME_UNSUPPORTED", &pUnit, nil, nil, kT, &e8sjB)
+var sH455 = f("REF_FRAME_EPOCH_UNSUPPORTED", &pUnit, nil, nil, kT, &eH455)
+var s2H77 = f("TIME_SYSTEM_UNSUPPORTED", &pUnit, nil, nil, kT, &e2H77)
+var se4Jc = f("CENTER_BODY_UNSUPPORTED", &pUnit, nil, nil, kT, &ee4Jc)
+var svEXw = f("INTERPOLATION_MISSING", &pUnit, nil, nil, kT, &evEXw)
+var saIzQ = f("INTERPOLATION_DEGREE_INVALID", &pUnit, nil, nil, kT, &eaIzQ)
+var sDixL = f("AZ_EL_SEGMENT_LIST_MISSING", &pUnit, nil, nil, kT, &eDixL)
+var sdPf5 = f("INSUFFICIENT_TIME_AZ_EL", &pUnit, nil, nil, kT, &edPf5)
+var snYoo = f("START_TIME_IN_FUTURE", &pUnit, nil, nil, kT, &enYoo)
+var sPC4C = f("END_TIME_IN_PAST", &pUnit, nil, nil, kT, &ePC4C)
+var stai0 = f("EXPIRATION_TIME_TOO_EARLY", &pUnit, nil, nil, kT, &etai0)
+var sPNVh = f("START_TIME_METADATA_TOO_EARLY", &pUnit, nil, nil, kT, &ePNVh)
+var szlMf = f("STOP_TIME_METADATA_TOO_LATE", &pUnit, nil, nil, kT, &ezlMf)
+var scY5S = f("AZ_EL_SEGMENT_END_TIME_BEFORE_START_TIME", &pUnit, nil, nil, kT, &ecY5S)
+var seOne = f("AZ_EL_SEGMENT_TIMES_OVERLAP", &pUnit, nil, nil, kT, &eeOne)
+var sJllU = f("AZ_EL_SEGMENTS_OUT_OF_ORDER", &pUnit, nil, nil, kT, &eJllU)
+var sLWDx = f("TIME_AZ_EL_ITEMS_OUT_OF_ORDER", &pUnit, nil, nil, kT, &eLWDx)
+var sF1GS = f("MEAN_MOTION_INVALID", &pUnit, nil, nil, kT, &eF1GS)
+var sfCaC = f("TIME_AZ_EL_AZ_RADIAN_RANGE_INVALID", &pUnit, nil, nil, kT, &efCaC)
+var sSEpw = f("TIME_AZ_EL_EL_RADIAN_RANGE_INVALID", &pUnit, nil, nil, kT, &eSEpw)
+var sDR0L = f("TIME_AZ_EL_AZ_DEGREE_RANGE_INVALID", &pUnit, nil, nil, kT, &eDR0L)
+var scezE = f("TIME_AZ_EL_EL_DEGREE_RANGE_INVALID", &pUnit, nil, nil, kT, &ecezE)
+var s5K4h = f("TIME_AZ_EL_ANGLE_UNITS_INVALID", &pUnit, nil, nil, kT, &e5K4h)
+var sdozW = f("INSUFFICIENT_KMS_PERMISSIONS", &pUnit, nil, nil, kT, &edozW)
+var sZmrY = f("FILE_FORMAT_INVALID", &pUnit, nil, nil, kT, &eZmrY)
+var sfbW0 = f("AZ_EL_SEGMENT_REFERENCE_EPOCH_INVALID", &pUnit, nil, nil, kT, &efbW0)
+var sB7Al = f("AZ_EL_SEGMENT_START_TIME_INVALID", &pUnit, nil, nil, kT, &eB7Al)
+var sHEsP = f("AZ_EL_SEGMENT_END_TIME_INVALID", &pUnit, nil, nil, kT, &eHEsP)
+var sLQXu = f("AZ_EL_SEGMENT_VALID_TIME_RANGE_INVALID", &pUnit, nil, nil, kT, &eLQXu)
+var sVCa6 = f("AZ_EL_SEGMENT_END_TIME_TOO_LATE", &pUnit, nil, nil, kT, &eVCa6)
+var sLr1G = f("AZ_EL_TOTAL_DURATION_EXCEEDED", &pUnit, nil, nil, kT, &eLr1G)
+var s9jY1 = s(&i9jY1, &m9jY1, nil, kT, &e9jY1)
+var skYwv = f("errorCode", &ivDW0, &mvDW0, nil, ke, &ekYwv)
+var sl311 = f("errorMessage", &ieWRR, nil, nil, ks, &el311)
+var sKKuk = s(&iKKuk, &mKKuk, nil, kL, &eKKuk)
+var s4fvc = f("member", &i9jY1, &m9jY1, nil, kT, &e4fvc)
+var sxIFB = s(&ixIFB, &mxIFB, nil, kU, &exIFB)
+var srWRD = f("azEl", &ikYfS, &mkYfS, nil, kT, &erWRD)
+var sS0cR = s(&iS0cR, &mS0cR, nil, ke, &eS0cR)
+var sQRKH = f("METADATA_INVALID", &pUnit, nil, nil, kT, &eQRKH)
+var svDa5 = f("TIME_RANGE_INVALID", &pUnit, nil, nil, kT, &evDa5)
+var sQICG = f("TRAJECTORY_INVALID", &pUnit, nil, nil, kT, &eQICG)
+var sk42g = f("KMS_KEY_INVALID", &pUnit, nil, nil, kT, &ek42g)
+var sIfGl = f("VALIDATION_ERROR", &pUnit, nil, nil, kT, &eIfGl)
+var sWv41 = s(&iWv41, &mWv41, nil, kT, &eWv41)
+var sAKO5 = f("ephemerisId", &iSyfD, nil, nil, ks, &eAKO5)
+var sLERr = f("ephemerisType", &izxkJ, &mzxkJ, nil, ke, &eLERr)
+var sedKz = f("status", &i7MNx, &m7MNx, nil, ke, &eedKz)
+var sWTeT = f("priority", &iFx9Z, nil, nil, ki, &eWTeT)
+var sx9Pe = f("enabled", &pBoolean, nil, nil, kz, &ex9Pe)
+var sMazE = f("creationTime", &pTimestamp, nil, nil, kt, &eMazE)
+var syPEp = f("name", &iOnM7, nil, nil, ks, &eyPEp)
+var sEpdH = f("sourceS3Object", &i7fW7, &m7fW7, nil, kT, &eEpdH)
+var szBeA = s(&izBeA, &mzBeA, nil, kT, &ezBeA)
+var sSWUl = f("source", &iFcR1, &mFcR1, nil, ke, &eSWUl)
+var sKWck = f("ephemerisId", &iSyfD, nil, nil, ks, &eKWck)
+var s9Vsa = f("epoch", &pTimestamp, nil, nil, kt, &e9Vsa)
+var skbEf = f("name", &iOnM7, nil, nil, ks, &ekbEf)
+var sFx9Z = s(&iFx9Z, nil, nil, ki, &eFx9Z)
+var syoFH = s(&iyoFH, &myoFH, nil, kT, &eyoFH)
+var suCpL = f("ephemerisId", &iSyfD, nil, nil, ks, &euCpL)
+var siQBx = f("ephemerisType", &izxkJ, &mzxkJ, nil, ke, &eiQBx)
+var sFcR1 = s(&iFcR1, &mFcR1, nil, ke, &eFcR1)
+var sxGbq = f("CUSTOMER_PROVIDED", &pUnit, nil, nil, kT, &exGbq)
+var seHYo = f("SPACE_TRACK", &pUnit, nil, nil, kT, &eeHYo)
+var s7MNx = s(&i7MNx, &m7MNx, nil, ke, &e7MNx)
+var sKHyT = f("VALIDATING", &pUnit, nil, nil, kT, &eKHyT)
+var sW4Al = f("INVALID", &pUnit, nil, nil, kT, &eW4Al)
+var sCbZB = f("ERROR", &pUnit, nil, nil, kT, &eCbZB)
+var sO3os = f("ENABLED", &pUnit, nil, nil, kT, &eO3os)
+var sDHD3 = f("DISABLED", &pUnit, nil, nil, kT, &eDHD3)
+var snzgY = f("EXPIRED", &pUnit, nil, nil, kT, &enzgY)
+var s1UuZ = s(&i1UuZ, &m1UuZ, nil, kL, &e1UuZ)
+var sqfT1 = f("member", &i7MNx, &m7MNx, nil, ke, &eqfT1)
+var szxkJ = s(&izxkJ, &mzxkJ, nil, ke, &ezxkJ)
+var sQHr7 = f("TLE", &pUnit, nil, nil, kT, &eQHr7)
+var sM9Y7 = f("OEM", &pUnit, nil, nil, kT, &eM9Y7)
+var swGAf = f("AZ_EL", &pUnit, nil, nil, kT, &ewGAf)
+var sx0mu = f("SERVICE_MANAGED", &pUnit, nil, nil, kT, &ex0mu)
+var sAjQQ = s(&iAjQQ, &mAjQQ, nil, kU, &eAjQQ)
+var szXb9 = f("tle", &igxRq, &mgxRq, nil, kT, &ezXb9)
+var slOpa = f("oem", &igxRq, &mgxRq, nil, kT, &elOpa)
+var sQlz6 = f("azEl", &igxRq, &mgxRq, nil, kT, &eQlz6)
+var seWRR = s(&ieWRR, nil, nil, ks, &eeWRR)
+var sf4Lu = s(&if4Lu, &mf4Lu, nil, kT, &ef4Lu)
+var slSFS = f("value", &pDouble, nil, nil, kx, &elSFS)
+var sOTWp = f("units", &iX3C1, &mX3C1, nil, ke, &eOTWp)
+var scDf1 = s(&icDf1, &mcDf1, nil, kT, &ecDf1)
+var sOHs2 = f("value", &pDouble, nil, nil, kx, &eOHs2)
+var soSks = f("units", &iJFYG, &mJFYG, nil, ke, &eoSks)
+var sX3C1 = s(&iX3C1, &mX3C1, nil, ke, &eX3C1)
+var s32hm = f("GHZ", &pUnit, nil, nil, kT, &e32hm)
+var s7z4r = f("MHZ", &pUnit, nil, nil, kT, &e7z4r)
+var s6lje = f("KHZ", &pUnit, nil, nil, kT, &e6lje)
+var s7l22 = s(&i7l22, &m7l22, nil, kT, &e7l22)
+var sQ5nq = f("groundStationId", &isRxb, nil, nil, ks, &eQ5nq)
+var sMBcr = f("groundStationName", &isRxb, nil, nil, ks, &eMBcr)
+var sWeM4 = f("region", &iaCo3, nil, nil, ks, &eWeM4)
+var sS53c = s(&iS53c, &mS53c, nil, kL, &eS53c)
+var s98Je = f("member", &isRxb, nil, nil, ks, &e98Je)
+var s6Ojc = s(&i6Ojc, &m6Ojc, nil, kL, &e6Ojc)
+var sUIDK = f("member", &i7l22, &m7l22, nil, kT, &eUIDK)
+var ssRxb = s(&isRxb, nil, nil, ks, &esRxb)
+var s6p6D = s(&i6p6D, &m6p6D, nil, kL, &e6p6D)
+var sV2a3 = f("member", &iDoft, &mDoft, nil, kT, &eV2a3)
+var sDoft = s(&iDoft, &mDoft, nil, kT, &eDoft)
+var sycyJ = f("reservationType", &iYLf1, &mYLf1, nil, ke, &eycyJ)
+var sE3yV = f("groundStationId", &isRxb, nil, nil, ks, &eE3yV)
+var shp9c = f("antennaName", &izzgv, nil, nil, ks, &ehp9c)
+var sLKwe = f("startTime", &pTimestamp, nil, nil, kt, &eLKwe)
+var s9WMN = f("endTime", &pTimestamp, nil, nil, kt, &e9WMN)
+var suk28 = f("reservationDetails", &ipZWP, &mpZWP, nil, kU, &euk28)
+var sIBhK = s(&iIBhK, nil, nil, ks, &eIBhK)
+var snZp0 = s(&inZp0, nil, nil, ks, &enZp0)
+var sF07x = s(&iF07x, &mF07x, nil, kT, &eF07x)
+var sUnxT = f("minimum", &pInteger, nil, nil, ki, &eUnxT)
+var sZi3z = f("maximum", &pInteger, nil, nil, ki, &eZi3z)
+var sYGNY = s(&iYGNY, &mYGNY, &t43, kT, &eYGNY)
+var s0pch = f("message", &pString, nil, nil, ks, &e0pch)
+var sIPLZ = f("parameterName", &pString, nil, nil, ks, &eIPLZ)
+var sjQu3 = s(&ijQu3, &mjQu3, nil, kL, &ejQu3)
+var sAHMj = f("member", &iSaqc, nil, nil, ks, &eAHMj)
+var sSaqc = s(&iSaqc, nil, nil, ks, &eSaqc)
+var sdxuD = s(&idxuD, &mdxuD, nil, kT, &edxuD)
+var sCBde = f("startTime", &pTimestamp, nil, &t41, kt, &eCBde)
+var sKPSq = f("endTime", &pTimestamp, nil, &t41, kt, &eKPSq)
+var snXAb = s(&inXAb, nil, nil, ks, &enXAb)
+var sn6Wo = s(&in6Wo, nil, nil, ks, &en6Wo)
+var seo0t = s(&ieo0t, nil, nil, ks, &eeo0t)
+var s1Lvp = s(&i1Lvp, nil, nil, ks, &e1Lvp)
+var shCIy = s(&ihCIy, nil, nil, ks, &ehCIy)
+var sG7Vj = s(&iG7Vj, &mG7Vj, nil, kT, &eG7Vj)
+var sEcbV = f("kinesisRoleArn", &iRsV6, nil, nil, ks, &eEcbV)
+var sF4NT = f("kinesisDataStreamArn", &ihCIy, nil, nil, ks, &eF4NT)
+var sPk3W = s(&iPk3W, &mPk3W, nil, kU, &ePk3W)
+var shA0u = f("kmsKeyArn", &i1Lvp, nil, nil, ks, &ehA0u)
+var s4eU0 = f("kmsAliasArn", &in6Wo, nil, nil, ks, &e4eU0)
+var sRGGZ = f("kmsAliasName", &ieo0t, nil, nil, ks, &eRGGZ)
+var sgUBM = s(&igUBM, &mgUBM, nil, kT, &egUBM)
+var s2PuL = f("maintenanceType", &iD7XY, &mD7XY, nil, ke, &e2PuL)
+var sD7XY = s(&iD7XY, &mD7XY, nil, ke, &eD7XY)
+var s3NrZ = f("PLANNED", &pUnit, nil, nil, kT, &e3NrZ)
+var sL38b = f("UNPLANNED", &pUnit, nil, nil, kT, &eL38b)
+var sZS3O = s(&iZS3O, nil, nil, ks, &eZS3O)
+var sK0Hw = s(&iK0Hw, &mK0Hw, nil, kL, &eK0Hw)
+var sFB1t = f("member", &ignlX, &mgnlX, nil, kT, &eFB1t)
+var sgnlX = s(&ignlX, &mgnlX, nil, kT, &egnlX)
+var s6IUf = f("missionProfileId", &iSyfD, nil, nil, ks, &e6IUf)
+var sRP8e = f("missionProfileArn", &iZS3O, nil, nil, ks, &eRP8e)
+var s8yR5 = f("region", &iaCo3, nil, nil, ks, &e8yR5)
+var sHVTa = f("name", &iOnM7, nil, nil, ks, &eHVTa)
+var svBD5 = s(&ivBD5, nil, nil, ki, &evBD5)
+var siUJg = s(&iiUJg, nil, nil, ki, &eiUJg)
+var sQjNu = s(&iQjNu, &mQjNu, nil, kT, &eQjNu)
+var sWRMf = f("s3Object", &i7fW7, &m7fW7, nil, kT, &eWRMf)
+var s3ehA = f("oemData", &iqfBU, nil, nil, ks, &e3ehA)
+var swWb8 = s(&iwWb8, &mwWb8, nil, kT, &ewWb8)
+var sstMQ = f("ephemerisId", &iSyfD, nil, nil, ks, &estMQ)
+var shAdb = s(&ihAdb, nil, nil, ki, &ehAdb)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var s7RTO = s(&i7RTO, &m7RTO, nil, ke, &e7RTO)
+var sofw2 = f("RIGHT_HAND", &pUnit, nil, nil, kT, &eofw2)
+var sZw0L = f("LEFT_HAND", &pUnit, nil, nil, kT, &eZw0L)
+var smYIi = f("NONE", &pUnit, nil, nil, kT, &emYIi)
+var s1Upa = s(&i1Upa, nil, nil, ki, &e1Upa)
+var sHFxh = s(&iHFxh, &mHFxh, nil, kU, &eHFxh)
+var sKLj5 = f("azEl", &ingVm, &mngVm, nil, kT, &eKLj5)
+var spvK5 = f("oem", &iwWb8, &mwWb8, nil, kT, &epvK5)
+var svX4X = f("tle", &iVBLi, &mVBLi, nil, kT, &evX4X)
+var sOsv6 = s(&iOsv6, &mOsv6, nil, kT, &eOsv6)
+var sSBnq = f("socketAddress", &iiCHn, &miCHn, nil, kT, &eSBnq)
+var sPThX = f("mtu", &pInteger, nil, nil, ki, &ePThX)
+var siCHn = s(&iiCHn, &miCHn, nil, kT, &eiCHn)
+var s5h98 = f("name", &iSaqc, nil, nil, ks, &e5h98)
+var swzlz = f("portRange", &iF07x, &mF07x, nil, kT, &ewzlz)
+var spZWP = s(&ipZWP, &mpZWP, nil, kU, &epZWP)
+var ssopF = f("maintenance", &igUBM, &mgUBM, nil, kT, &esopF)
+var sKwt7 = f("contact", &iOFSl, &mOFSl, nil, kT, &eKwt7)
+var sYLf1 = s(&iYLf1, &mYLf1, nil, ke, &eYLf1)
+var s9JaG = f("MAINTENANCE", &pUnit, nil, nil, kT, &e9JaG)
+var skfcf = f("CONTACT", &pUnit, nil, nil, kT, &ekfcf)
+var sZHQy = s(&iZHQy, &mZHQy, nil, kL, &eZHQy)
+var sPFP6 = f("member", &iYLf1, &mYLf1, nil, ke, &ePFP6)
+var sLBAp = s(&iLBAp, &mLBAp, &t44, kT, &eLBAp)
+var ssgjQ = f("message", &pString, nil, nil, ks, &esgjQ)
+var srvnm = s(&irvnm, &mrvnm, &t45, kT, &ervnm)
+var skzUW = f("message", &pString, nil, nil, ks, &ekzUW)
+var sEgsq = f("parameterName", &pString, nil, nil, ks, &eEgsq)
+var svunP = s(&ivunP, &mvunP, &t46, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var soY9E = s(&ioY9E, nil, nil, ks, &eoY9E)
+var sM5VI = s(&iM5VI, nil, nil, ks, &eM5VI)
+var s7fW7 = s(&i7fW7, &m7fW7, nil, kT, &e7fW7)
+var sxeV0 = f("bucket", &ioY9E, nil, nil, ks, &exeV0)
+var so953 = f("key", &iTKO7, nil, nil, ks, &eo953)
+var s2Uwj = f("version", &ikCyq, nil, nil, ks, &e2Uwj)
+var sTKO7 = s(&iTKO7, nil, nil, ks, &eTKO7)
+var sOVuO = s(&iOVuO, &mOVuO, nil, kT, &eOVuO)
+var skQBz = f("bucketArn", &iqD1N, nil, nil, ks, &ekQBz)
+var sFwRH = f("roleArn", &iRsV6, nil, nil, ks, &eFwRH)
+var ssfUO = f("prefix", &iM5VI, nil, nil, ks, &esfUO)
+var s7DNk = s(&i7DNk, &m7DNk, nil, kT, &e7DNk)
+var seevp = f("bucketArn", &iqD1N, nil, nil, ks, &eeevp)
+var sWxul = f("keyTemplate", &pString, nil, nil, ks, &eWxul)
+var skCyq = s(&ikCyq, nil, nil, ks, &ekCyq)
+var sOnM7 = s(&iOnM7, nil, nil, ks, &eOnM7)
+var s7Fbv = s(&i7Fbv, nil, nil, ks, &e7Fbv)
+var sco7O = s(&ico7O, &mco7O, nil, kL, &eco7O)
+var sSyiX = f("member", &iKk6Q, &mKk6Q, nil, kT, &eSyiX)
+var sKk6Q = s(&iKk6Q, &mKk6Q, nil, kT, &eKk6Q)
+var sYkic = f("satelliteId", &iSyfD, nil, nil, ks, &eYkic)
+var sDNZr = f("satelliteArn", &i7Fbv, nil, nil, ks, &eDNZr)
+var sZQtQ = f("noradSatelliteID", &iiUJg, nil, nil, ki, &eZQtQ)
+var srEQw = f("groundStations", &iS53c, &mS53c, nil, kL, &erEQw)
+var sZKia = f("currentEphemeris", &izBeA, &mzBeA, nil, kT, &eZKia)
+var sNKIA = s(&iNKIA, &mNKIA, nil, kT, &eNKIA)
+var sYLCu = f("subnetIds", &ixUEK, &mxUEK, nil, kL, &eYLCu)
+var sENjj = f("securityGroupIds", &iUtfC, &mUtfC, nil, kL, &eENjj)
+var sebCp = f("roleArn", &iRsV6, nil, nil, ks, &eebCp)
+var sUtfC = s(&iUtfC, &mUtfC, nil, kL, &eUtfC)
+var sLJFp = f("member", &pString, nil, nil, ks, &eLJFp)
+var s0a0b = s(&i0a0b, &m0a0b, &t47, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var sJlXH = f("parameterName", &pString, nil, nil, ks, &eJlXH)
+var sdQMI = s(&idQMI, &mdQMI, nil, kM, &edQMI)
+var sIiGz = f("key", &pString, nil, nil, ks, &eIiGz)
+var s7ljd = f("value", &pBoolean, nil, nil, kz, &e7ljd)
+var sf2Kr = s(&if2Kr, &mf2Kr, nil, kT, &ef2Kr)
+var swuFl = f("name", &pString, nil, nil, ks, &ewuFl)
+var skAbw = f("port", &pInteger, nil, nil, ki, &ekAbw)
+var sGj5T = s(&iGj5T, &mGj5T, nil, kT, &eGj5T)
+var sJaz6 = f("configType", &iU2oc, &mU2oc, nil, ke, &eJaz6)
+var sSIbk = f("configId", &pString, nil, nil, ks, &eSIbk)
+var sdTSh = f("configDetails", &ik2dD, &mk2dD, nil, kU, &edTSh)
+var sMYip = f("dataflowSourceRegion", &pString, nil, nil, ks, &eMYip)
+var s1ub0 = s(&i1ub0, &m1ub0, nil, kT, &e1ub0)
+var sKiKw = f("centerFrequency", &if4Lu, &mf4Lu, nil, kT, &eKiKw)
+var sNTkS = f("bandwidth", &icDf1, &mcDf1, nil, kT, &eNTkS)
+var sYrlY = f("polarization", &i7RTO, &m7RTO, nil, ke, &eYrlY)
+var sXj1O = s(&iXj1O, &mXj1O, nil, kL, &eXj1O)
+var s01wV = f("member", &imXuV, &mmXuV, nil, ke, &e01wV)
+var sxUEK = s(&ixUEK, &mxUEK, nil, kL, &exUEK)
+var sy9lW = f("member", &pString, nil, nil, ks, &ey9lW)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &inU9A, nil, nil, ks, &eliN7)
+var sKRKN = s(&iKRKN, &mKRKN, nil, kM, &eKRKN)
+var sH8Qe = f("key", &inU9A, nil, nil, ks, &eH8Qe)
+var sr0GT = f("value", &iH8rv, nil, nil, ks, &er0GT)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sj7Ky = s(&ij7Ky, &mj7Ky, nil, kT, &ej7Ky)
+var sjp9o = f("telemetrySinkType", &iszlL, &mszlL, nil, ke, &ejp9o)
+var shfDy = f("telemetrySinkData", &izh5R, &mzh5R, nil, kU, &ehfDy)
+var szh5R = s(&izh5R, &mzh5R, nil, kU, &ezh5R)
+var shuzK = f("kinesisDataStreamData", &iG7Vj, &mG7Vj, nil, kT, &ehuzK)
+var sszlL = s(&iszlL, &mszlL, nil, ke, &eszlL)
+var smy9C = f("KINESIS_DATA_STREAM", &pUnit, nil, nil, kT, &emy9C)
+var srWgr = s(&irWgr, &mrWgr, nil, kT, &erWgr)
+var slcXm = f("dt", &pDouble, nil, nil, kx, &elcXm)
+var sf4Zf = f("az", &pDouble, nil, nil, kx, &ef4Zf)
+var sLlMU = f("el", &pDouble, nil, nil, kx, &eLlMU)
+var sv9to = s(&iv9to, &mv9to, nil, kL, &ev9to)
+var sWbTv = f("member", &irWgr, &mrWgr, nil, kT, &eWbTv)
+var soAhg = s(&ioAhg, &moAhg, nil, kT, &eoAhg)
+var s8FJp = f("startTime", &pTimestamp, nil, nil, kt, &e8FJp)
+var sSEIb = f("endTime", &pTimestamp, nil, nil, kt, &eSEIb)
+var s3rxD = s(&i3rxD, &m3rxD, nil, kT, &e3rxD)
+var sTloe = f("tleLine1", &iiloh, nil, nil, ks, &eTloe)
+var s7umR = f("tleLine2", &iYOL6, nil, nil, ks, &e7umR)
+var skVfy = f("validTimeRange", &ioAhg, &moAhg, nil, kT, &ekVfy)
+var sz1jW = s(&iz1jW, &mz1jW, nil, kL, &ez1jW)
+var sFszT = f("member", &i3rxD, &m3rxD, nil, kT, &eFszT)
+var sViAZ = s(&iViAZ, &mViAZ, nil, kT, &eViAZ)
+var sGQ0U = f("s3Object", &i7fW7, &m7fW7, nil, kT, &eGQ0U)
+var sWwxY = f("tleData", &iz1jW, &mz1jW, nil, kL, &eWwxY)
+var siloh = s(&iiloh, nil, nil, ks, &eiloh)
+var sYOL6 = s(&iYOL6, nil, nil, ks, &eYOL6)
+var sVBLi = s(&iVBLi, &mVBLi, nil, kT, &eVBLi)
+var sPtLL = f("ephemerisId", &iSyfD, nil, nil, ks, &ePtLL)
+var s2ekA = s(&i2ekA, &m2ekA, nil, kT, &e2ekA)
+var suOJ5 = f("autotrack", &i2EET, &m2EET, nil, ke, &euOJ5)
+var spVvE = s(&ipVvE, &mpVvE, nil, kT, &epVvE)
+var s6Lzs = f("programTrackSettings", &iHFxh, &mHFxh, nil, kU, &e6Lzs)
+var sqfBU = s(&iqfBU, nil, nil, ks, &eqfBU)
+var s4vr2 = s(&i4vr2, &m4vr2, nil, kT, &e4vr2)
+var s1zho = f("name", &iOnM7, nil, nil, ks, &e1zho)
+var s9ePy = f("dataflowDetails", &iAIMc, &mAIMc, nil, kU, &e9ePy)
+var s21SB = s(&i21SB, &m21SB, nil, kT, &e21SB)
+var susSJ = f("name", &iOnM7, nil, nil, ks, &eusSJ)
+var sGpJu = f("dataflowDetails", &iAIMc, &mAIMc, nil, kU, &eGpJu)
+var s0yXc = f("agentStatus", &im12M, &mm12M, nil, ke, &e0yXc)
+var sVtTu = f("auditResults", &iGJhk, &mGJhk, nil, ke, &eVtTu)
+var srgKc = s(&irgKc, &mrgKc, nil, kT, &ergKc)
+var sq1TW = f("ingressAddressAndPort", &ieZcQ, &meZcQ, nil, kT, &eq1TW)
+var sz1Rx = f("agentIpAndPortAddress", &iOsv6, &mOsv6, nil, kT, &ez1Rx)
+var sAIMc = s(&iAIMc, &mAIMc, nil, kU, &eAIMc)
+var sgXrt = f("agentConnectionDetails", &irgKc, &mrgKc, nil, kT, &egXrt)
+var sLucL = s(&iLucL, &mLucL, nil, kT, &eLucL)
+var sNcDT = f("enabled", &pBoolean, nil, nil, kz, &eNcDT)
+var sm9jP = f("antennaUplinkConfigArn", &iztJI, nil, nil, ks, &em9jP)
+var sCF3r = s(&iCF3r, &mCF3r, nil, kT, &eCF3r)
+var sioXQ = f("centerFrequency", &if4Lu, &mf4Lu, nil, kT, &eioXQ)
+var sjjAp = f("polarization", &i7RTO, &m7RTO, nil, ke, &ejjAp)
+var shfHl = f("bandwidth", &icDf1, &mcDf1, nil, kT, &ehfHl)
+var sSyfD = s(&iSyfD, nil, nil, ks, &eSyfD)
+var snN1h = s(&inN1h, &mnN1h, nil, ke, &enN1h)
+var sDSHr = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &eDSHr)
+var s8Wgs = f("INVALID_SATELLITE_ARN", &pUnit, nil, nil, kT, &e8Wgs)
+var sB3De = f("INVALID_UPDATE_CONTACT_REQUEST", &pUnit, nil, nil, kT, &eB3De)
+var sylz5 = f("EPHEMERIS_NOT_FOUND", &pUnit, nil, nil, kT, &eylz5)
+var sEARH = f("EPHEMERIS_TIME_RANGE_INVALID", &pUnit, nil, nil, kT, &eEARH)
+var snI0I = f("EPHEMERIS_NOT_ENABLED", &pUnit, nil, nil, kT, &enI0I)
+var sIrRd = f("SATELLITE_DOES_NOT_MATCH_EPHEMERIS", &pUnit, nil, nil, kT, &eIrRd)
+var sGNEr = f("NOT_ONBOARDED_TO_AZEL_EPHEMERIS", &pUnit, nil, nil, kT, &eGNEr)
+var s7ZlE = f("AZEL_EPHEMERIS_NOT_FOUND", &pUnit, nil, nil, kT, &e7ZlE)
+var s99P3 = f("AZEL_EPHEMERIS_WRONG_GROUND_STATION", &pUnit, nil, nil, kT, &e99P3)
+var s6xeY = f("AZEL_EPHEMERIS_INVALID_STATUS", &pUnit, nil, nil, kT, &e6xeY)
+var su7F1 = f("AZEL_EPHEMERIS_TIME_RANGE_INVALID", &pUnit, nil, nil, kT, &eu7F1)
+var scN1Y = s(&icN1Y, &mcN1Y, nil, kL, &ecN1Y)
+var sBnoH = f("member", &inN1h, &mnN1h, nil, ke, &eBnoH)
+var sP8iS = s(&iP8iS, nil, nil, ki, &eP8iS)
+var sxzji = s(&ixzji, &mxzji, nil, ke, &exzji)
+var sjwMQ = f("UPDATING", &pUnit, nil, nil, kT, &ejwMQ)
+var s9O6R = f("ACTIVE", &pUnit, nil, nil, kT, &e9O6R)
+var svJrE = f("SUPERSEDED", &pUnit, nil, nil, kT, &evJrE)
+var sneR2 = f("FAILED_TO_UPDATE", &pUnit, nil, nil, kT, &eneR2)
+var sAXAy = s(&iAXAy, nil, nil, ks, &eAXAy)
+var s3JKl = s(&i3JKl, &m3JKl, nil, kL, &e3JKl)
+var sUxQ0 = f("member", &iAXAy, nil, nil, ks, &eUxQ0)
+var s4tv2 = s(&i4tv2, nil, nil, ki, &e4tv2)
+var s5iM8 = s(&i5iM8, &m5iM8, nil, kT, &e5iM8)
+var styrA = f("contactId", &iSyfD, nil, &t48, ks, &etyrA)
+var somfw = s(&iomfw, &momfw, nil, kT, &eomfw)
+var s6Lsx = f("contactId", &iSyfD, nil, nil, ks, &e6Lsx)
+var sM5To = f("versionId", &iP8iS, nil, nil, ki, &eM5To)
+var sI9rW = s(&iI9rW, &mI9rW, nil, kT, &eI9rW)
+var semIf = f("name", &iOnM7, nil, nil, ks, &eemIf)
+var syw1b = f("configData", &ioR4c, &moR4c, nil, kU, &eyw1b)
+var szL0X = f("tags", &iKRKN, &mKRKN, nil, kM, &ezL0X)
+var sDkBX = s(&iDkBX, &mDkBX, nil, kT, &eDkBX)
+var soBiT = f("configId", &pString, nil, nil, ks, &eoBiT)
+var s1m6M = f("configType", &iU2oc, &mU2oc, nil, ke, &e1m6M)
+var sj1GL = f("configArn", &iztJI, nil, nil, ks, &ej1GL)
+var sYo5K = s(&iYo5K, &mYo5K, nil, kT, &eYo5K)
+var sMLM3 = f("endpointDetails", &iVFRd, &mVFRd, nil, kL, &eMLM3)
+var stpcM = f("tags", &iKRKN, &mKRKN, nil, kM, &etpcM)
+var sdd2A = f("contactPrePassDurationSeconds", &i8tkJ, nil, nil, ki, &edd2A)
+var sjBDa = f("contactPostPassDurationSeconds", &i8tkJ, nil, nil, ki, &ejBDa)
+var s4q38 = s(&i4q38, &m4q38, nil, kT, &e4q38)
+var sA4S0 = f("dataflowEndpointGroupId", &iSyfD, nil, nil, ks, &eA4S0)
+var smqta = s(&imqta, &mmqta, nil, kT, &emqta)
+var sckcl = f("endpoints", &iQ3rU, &mQ3rU, nil, kL, &eckcl)
+var s9lEy = f("contactPrePassDurationSeconds", &i8tkJ, nil, nil, ki, &e9lEy)
+var sGy5d = f("contactPostPassDurationSeconds", &i8tkJ, nil, nil, ki, &eGy5d)
+var s0S7h = f("tags", &iKRKN, &mKRKN, nil, kM, &e0S7h)
+var sT9hj = s(&iT9hj, &mT9hj, nil, kT, &eT9hj)
+var sLcYn = f("dataflowEndpointGroupId", &iSyfD, nil, nil, ks, &eLcYn)
+var sFKHT = s(&iFKHT, &mFKHT, nil, kT, &eFKHT)
+var sLukr = f("satelliteId", &iSyfD, nil, nil, ks, &eLukr)
+var scOEx = f("enabled", &pBoolean, nil, nil, kz, &ecOEx)
+var sWMNX = f("priority", &imCds, nil, nil, ki, &eWMNX)
+var sXLca = f("expirationTime", &pTimestamp, nil, nil, kt, &eXLca)
+var sojlI = f("name", &iOnM7, nil, nil, ks, &eojlI)
+var sJAD7 = f("kmsKeyArn", &i1Lvp, nil, nil, ks, &eJAD7)
+var sfhQT = f("ephemeris", &iM2jS, &mM2jS, nil, kU, &efhQT)
+var s8cAz = f("tags", &iKRKN, &mKRKN, nil, kM, &e8cAz)
+var smMdE = s(&imMdE, &mmMdE, nil, kT, &emMdE)
+var svI6m = f("ephemerisId", &iSyfD, nil, nil, ks, &evI6m)
+var sCNVb = s(&iCNVb, &mCNVb, nil, kT, &eCNVb)
+var sWGbz = f("name", &iOnM7, nil, nil, ks, &eWGbz)
+var sbmwM = f("contactPrePassDurationSeconds", &i1FaQ, nil, nil, ki, &ebmwM)
+var s7VDa = f("contactPostPassDurationSeconds", &i1FaQ, nil, nil, ki, &e7VDa)
+var sbYdC = f("minimumViableContactDurationSeconds", &i1Upa, nil, nil, ki, &ebYdC)
+var sN288 = f("dataflowEdges", &irP4V, &mrP4V, nil, kL, &eN288)
+var snsHJ = f("trackingConfigArn", &iztJI, nil, nil, ks, &ensHJ)
+var svNWo = f("telemetrySinkConfigArn", &iztJI, nil, nil, ks, &evNWo)
+var syuSc = f("tags", &iKRKN, &mKRKN, nil, kM, &eyuSc)
+var sBLxK = f("streamsKmsKey", &iPk3W, &mPk3W, nil, kU, &eBLxK)
+var sE1LI = f("streamsKmsRole", &iRsV6, nil, nil, ks, &eE1LI)
+var s7ccc = s(&i7ccc, &m7ccc, nil, kT, &e7ccc)
+var sM7pF = f("missionProfileId", &iSyfD, nil, nil, ks, &eM7pF)
+var sxBn1 = s(&ixBn1, &mxBn1, nil, kT, &exBn1)
+var sarsX = f("configId", &iSyfD, nil, &t48, ks, &earsX)
+var ss3pd = f("configType", &iU2oc, &mU2oc, &t48, ke, &es3pd)
+var sNuTV = s(&iNuTV, &mNuTV, nil, kT, &eNuTV)
+var sAi5L = f("dataflowEndpointGroupId", &iSyfD, nil, &t48, ks, &eAi5L)
+var saDTu = s(&iaDTu, &maDTu, nil, kT, &eaDTu)
+var sGKFI = f("ephemerisId", &iSyfD, nil, &t48, ks, &eGKFI)
+var supoC = s(&iupoC, &mupoC, nil, kT, &eupoC)
+var sV2RR = f("missionProfileId", &iSyfD, nil, &t48, ks, &eV2RR)
+var sM1xw = s(&iM1xw, &mM1xw, nil, kT, &eM1xw)
+var sj4JL = f("contactId", &iSyfD, nil, &t48, ks, &ej4JL)
+var snOQ5 = s(&inOQ5, &mnOQ5, nil, kT, &enOQ5)
+var s1p6x = f("contactId", &iSyfD, nil, nil, ks, &e1p6x)
+var sqeMl = f("missionProfileArn", &iZS3O, nil, nil, ks, &eqeMl)
+var si8po = f("satelliteArn", &i7Fbv, nil, nil, ks, &ei8po)
+var sDAjL = f("startTime", &pTimestamp, nil, nil, kt, &eDAjL)
+var sBNIk = f("endTime", &pTimestamp, nil, nil, kt, &eBNIk)
+var spO2g = f("prePassStartTime", &pTimestamp, nil, nil, kt, &epO2g)
+var sgeHQ = f("postPassEndTime", &pTimestamp, nil, nil, kt, &egeHQ)
+var sA1SC = f("groundStation", &pString, nil, nil, ks, &eA1SC)
+var slUyI = f("contactStatus", &imXuV, &mmXuV, nil, ke, &elUyI)
+var shxJS = f("errorMessage", &pString, nil, nil, ks, &ehxJS)
+var spwtU = f("maximumElevation", &iTcUI, &mTcUI, nil, kT, &epwtU)
+var sVujR = f("tags", &iKRKN, &mKRKN, nil, kM, &eVujR)
+var sJQuX = f("region", &pString, nil, nil, ks, &eJQuX)
+var slapX = f("dataflowList", &inlR1, &mnlR1, nil, kL, &elapX)
+var swnch = f("visibilityStartTime", &pTimestamp, nil, nil, kt, &ewnch)
+var sIugg = f("visibilityEndTime", &pTimestamp, nil, nil, kt, &eIugg)
+var sTDZP = f("trackingOverrides", &ipVvE, &mpVvE, nil, kT, &eTDZP)
+var stQoi = f("ephemeris", &iyoFH, &myoFH, nil, kT, &etQoi)
+var sSP8k = f("version", &iuJFQ, &muJFQ, nil, kT, &eSP8k)
+var s5SJC = s(&i5SJC, &m5SJC, nil, kT, &e5SJC)
+var sfMHf = f("contactId", &iSyfD, nil, &t48, ks, &efMHf)
+var sXCVW = f("versionId", &iP8iS, nil, &t48, ki, &eXCVW)
+var sUUvD = s(&iUUvD, &mUUvD, nil, kT, &eUUvD)
+var sLxap = f("contactId", &iSyfD, nil, nil, ks, &eLxap)
+var sR0FJ = f("missionProfileArn", &iZS3O, nil, nil, ks, &eR0FJ)
+var slsYE = f("satelliteArn", &i7Fbv, nil, nil, ks, &elsYE)
+var sCgQn = f("startTime", &pTimestamp, nil, nil, kt, &eCgQn)
+var s6Yg0 = f("endTime", &pTimestamp, nil, nil, kt, &e6Yg0)
+var sltlP = f("prePassStartTime", &pTimestamp, nil, nil, kt, &eltlP)
+var sTp25 = f("postPassEndTime", &pTimestamp, nil, nil, kt, &eTp25)
+var sZ8Mk = f("groundStation", &pString, nil, nil, ks, &eZ8Mk)
+var sgjc6 = f("contactStatus", &imXuV, &mmXuV, nil, ke, &egjc6)
+var s1yhV = f("errorMessage", &pString, nil, nil, ks, &e1yhV)
+var s8WzD = f("maximumElevation", &iTcUI, &mTcUI, nil, kT, &e8WzD)
+var slxf8 = f("tags", &iKRKN, &mKRKN, nil, kM, &elxf8)
+var syJeY = f("region", &pString, nil, nil, ks, &eyJeY)
+var saV0C = f("dataflowList", &inlR1, &mnlR1, nil, kL, &eaV0C)
+var sCzUo = f("visibilityStartTime", &pTimestamp, nil, nil, kt, &eCzUo)
+var s2NEm = f("visibilityEndTime", &pTimestamp, nil, nil, kt, &e2NEm)
+var s6cYu = f("trackingOverrides", &ipVvE, &mpVvE, nil, kT, &e6cYu)
+var s5jac = f("ephemeris", &iyoFH, &myoFH, nil, kT, &e5jac)
+var s6Eaa = f("version", &iuJFQ, &muJFQ, nil, kT, &e6Eaa)
+var syfG6 = s(&iyfG6, &myfG6, nil, kT, &eyfG6)
+var sOKaV = f("ephemerisId", &iSyfD, nil, &t48, ks, &eOKaV)
+var sWHwq = s(&iWHwq, &mWHwq, nil, kT, &eWHwq)
+var sHtQU = f("ephemerisId", &iSyfD, nil, nil, ks, &eHtQU)
+var sinbf = f("satelliteId", &iSyfD, nil, nil, ks, &einbf)
+var sI0V8 = f("status", &i7MNx, &m7MNx, nil, ke, &eI0V8)
+var sSFHj = f("priority", &iFx9Z, nil, nil, ki, &eSFHj)
+var sNpXs = f("creationTime", &pTimestamp, nil, nil, kt, &eNpXs)
+var sC5xY = f("enabled", &pBoolean, nil, nil, kz, &eC5xY)
+var sj5Jf = f("name", &iOnM7, nil, nil, ks, &ej5Jf)
+var sBvGZ = f("tags", &iKRKN, &mKRKN, nil, kM, &eBvGZ)
+var sHftr = f("suppliedData", &iAjQQ, &mAjQQ, nil, kU, &eHftr)
+var sDrHa = f("invalidReason", &iS0cR, &mS0cR, nil, ke, &eDrHa)
+var sGPWA = f("errorReasons", &iKKuk, &mKKuk, nil, kL, &eGPWA)
+var sFBb8 = s(&iFBb8, &mFBb8, nil, kT, &eFBb8)
+var spfAF = f("agentId", &iSyfD, nil, &t48, ks, &epfAF)
+var sKmtJ = s(&iKmtJ, &mKmtJ, nil, kT, &eKmtJ)
+var sUmks = f("agentId", &iSyfD, nil, nil, ks, &eUmks)
+var sqtO5 = f("taskingDocument", &pString, nil, nil, ks, &eqtO5)
+var sIFKp = s(&iIFKp, &mIFKp, nil, kT, &eIFKp)
+var skIiG = f("agentId", &iSyfD, nil, &t48, ks, &ekIiG)
+var sYdtw = f("taskId", &iSyfD, nil, &t48, ks, &eYdtw)
+var sR3f0 = s(&iR3f0, &mR3f0, nil, kT, &eR3f0)
+var ssuIG = f("agentId", &iSyfD, nil, nil, ks, &esuIG)
+var sJjX8 = f("taskId", &iSyfD, nil, nil, ks, &eJjX8)
+var sC3Wd = f("presignedLogUrl", &pString, nil, nil, ks, &eC3Wd)
+var s5DL2 = s(&i5DL2, &m5DL2, nil, kT, &e5DL2)
+var sh2zu = f("configId", &iSyfD, nil, &t48, ks, &eh2zu)
+var s4Ruf = f("configType", &iU2oc, &mU2oc, &t48, ke, &e4Ruf)
+var s2uQP = s(&i2uQP, &m2uQP, nil, kT, &e2uQP)
+var sSOFG = f("configId", &pString, nil, nil, ks, &eSOFG)
+var sZB28 = f("configArn", &iztJI, nil, nil, ks, &eZB28)
+var sd7Ic = f("name", &pString, nil, nil, ks, &ed7Ic)
+var sZ2TJ = f("configType", &iU2oc, &mU2oc, nil, ke, &eZ2TJ)
+var sqhYr = f("configData", &ioR4c, &moR4c, nil, kU, &eqhYr)
+var swQqK = f("tags", &iKRKN, &mKRKN, nil, kM, &ewQqK)
+var sYupS = s(&iYupS, &mYupS, nil, kT, &eYupS)
+var soMlo = f("dataflowEndpointGroupId", &iSyfD, nil, &t48, ks, &eoMlo)
+var sGRPP = s(&iGRPP, &mGRPP, nil, kT, &eGRPP)
+var sdRba = f("dataflowEndpointGroupId", &iSyfD, nil, nil, ks, &edRba)
+var sj08y = f("dataflowEndpointGroupArn", &i6Xi6, nil, nil, ks, &ej08y)
+var s0WyP = f("endpointsDetails", &iVFRd, &mVFRd, nil, kL, &e0WyP)
+var scscb = f("tags", &iKRKN, &mKRKN, nil, kM, &ecscb)
+var ssqc5 = f("contactPrePassDurationSeconds", &i8tkJ, nil, nil, ki, &esqc5)
+var sAuAp = f("contactPostPassDurationSeconds", &i8tkJ, nil, nil, ki, &eAuAp)
+var s9WDT = s(&i9WDT, &m9WDT, nil, kT, &e9WDT)
+var sVQFK = f("month", &ivBD5, nil, nil, ki, &eVQFK)
+var sKhrg = f("year", &i4tv2, nil, nil, ki, &eKhrg)
+var s6Zwu = s(&i6Zwu, &m6Zwu, nil, kT, &e6Zwu)
+var soiy7 = f("isReservedMinutesCustomer", &pBoolean, nil, nil, kz, &eoiy7)
+var snC85 = f("totalReservedMinuteAllocation", &pInteger, nil, nil, ki, &enC85)
+var sJbQI = f("upcomingMinutesScheduled", &pInteger, nil, nil, ki, &eJbQI)
+var s58ts = f("totalScheduledMinutes", &pInteger, nil, nil, ki, &e58ts)
+var sM5rH = f("estimatedMinutesRemaining", &pInteger, nil, nil, ki, &eM5rH)
+var sOPNP = s(&iOPNP, &mOPNP, nil, kT, &eOPNP)
+var siLSG = f("missionProfileId", &iSyfD, nil, &t48, ks, &eiLSG)
+var snfOV = s(&infOV, &mnfOV, nil, kT, &enfOV)
+var sB9jy = f("missionProfileId", &iSyfD, nil, nil, ks, &eB9jy)
+var sOfOd = f("missionProfileArn", &iZS3O, nil, nil, ks, &eOfOd)
+var sOBUX = f("name", &iOnM7, nil, nil, ks, &eOBUX)
+var sk8NG = f("region", &iaCo3, nil, nil, ks, &ek8NG)
+var sXRUy = f("contactPrePassDurationSeconds", &i1FaQ, nil, nil, ki, &eXRUy)
+var sfmdb = f("contactPostPassDurationSeconds", &i1FaQ, nil, nil, ki, &efmdb)
+var stVeo = f("minimumViableContactDurationSeconds", &i1Upa, nil, nil, ki, &etVeo)
+var sgJgZ = f("dataflowEdges", &irP4V, &mrP4V, nil, kL, &egJgZ)
+var sDHMH = f("trackingConfigArn", &iztJI, nil, nil, ks, &eDHMH)
+var shs29 = f("telemetrySinkConfigArn", &iztJI, nil, nil, ks, &ehs29)
+var s9bew = f("tags", &iKRKN, &mKRKN, nil, kM, &e9bew)
+var sgaLU = f("streamsKmsKey", &iPk3W, &mPk3W, nil, kU, &egaLU)
+var s8xBR = f("streamsKmsRole", &iRsV6, nil, nil, ks, &e8xBR)
+var sUPQW = s(&iUPQW, &mUPQW, nil, kT, &eUPQW)
+var sG6G0 = f("satelliteId", &iSyfD, nil, &t48, ks, &eG6G0)
+var s1v7i = s(&i1v7i, &m1v7i, nil, kT, &e1v7i)
+var skFnC = f("satelliteId", &iSyfD, nil, nil, ks, &ekFnC)
+var sMxVh = f("satelliteArn", &i7Fbv, nil, nil, ks, &eMxVh)
+var s5ljU = f("noradSatelliteID", &iiUJg, nil, nil, ki, &e5ljU)
+var sHwJN = f("groundStations", &iS53c, &mS53c, nil, kL, &eHwJN)
+var sWIQh = f("currentEphemeris", &izBeA, &mzBeA, nil, kT, &eWIQh)
+var st354 = s(&it354, &mt354, nil, kT, &et354)
+var sMeSj = f("groundStationId", &isRxb, nil, &t48, ks, &eMeSj)
+var sWN5W = f("maxResults", &ihAdb, nil, &t49, ki, &eWN5W)
+var sA7dC = f("nextToken", &iMfLZ, nil, &t50, ks, &eA7dC)
+var sQoU6 = s(&iQoU6, &mQoU6, nil, kT, &eQoU6)
+var s8ixq = f("antennaList", &ik7tK, &mk7tK, nil, kL, &e8ixq)
+var siQvU = f("nextToken", &iMfLZ, nil, nil, ks, &eiQvU)
+var sS5jF = s(&iS5jF, &mS5jF, nil, kT, &eS5jF)
+var sAawB = f("maxResults", &ihAdb, nil, &t49, ki, &eAawB)
+var siqzY = f("nextToken", &iMfLZ, nil, &t50, ks, &eiqzY)
+var s9XSe = s(&i9XSe, &m9XSe, nil, kT, &e9XSe)
+var sIlZC = f("nextToken", &iMfLZ, nil, nil, ks, &eIlZC)
+var sY1r4 = f("configList", &ibFGA, &mbFGA, nil, kL, &eY1r4)
+var sHT4g = s(&iHT4g, &mHT4g, nil, kT, &eHT4g)
+var soJvm = f("maxResults", &ihAdb, nil, nil, ki, &eoJvm)
+var s7lXa = f("nextToken", &iMfLZ, nil, nil, ks, &e7lXa)
+var sDiaV = f("statusList", &iXj1O, &mXj1O, nil, kL, &eDiaV)
+var sFgOq = f("startTime", &pTimestamp, nil, nil, kt, &eFgOq)
+var soxbS = f("endTime", &pTimestamp, nil, nil, kt, &eoxbS)
+var ssMxH = f("groundStation", &isRxb, nil, nil, ks, &esMxH)
+var sWfUF = f("satelliteArn", &i7Fbv, nil, nil, ks, &eWfUF)
+var sS9YO = f("missionProfileArn", &iZS3O, nil, nil, ks, &eS9YO)
+var sU5yc = f("ephemeris", &ixIFB, &mxIFB, nil, kU, &eU5yc)
+var s3NIs = s(&i3NIs, &m3NIs, nil, kT, &e3NIs)
+var sNtXr = f("nextToken", &iMfLZ, nil, nil, ks, &eNtXr)
+var sDDjx = f("contactList", &ik8l1, &mk8l1, nil, kL, &eDDjx)
+var sgYTN = s(&igYTN, &mgYTN, nil, kT, &egYTN)
+var sqk7B = f("contactId", &iSyfD, nil, &t48, ks, &eqk7B)
+var szi4f = f("maxResults", &ihAdb, nil, &t49, ki, &ezi4f)
+var shGgx = f("nextToken", &iMfLZ, nil, &t50, ks, &ehGgx)
+var sNpSS = s(&iNpSS, &mNpSS, nil, kT, &eNpSS)
+var s0s4s = f("nextToken", &iMfLZ, nil, nil, ks, &e0s4s)
+var s1maf = f("contactVersionsList", &iHc87, &mHc87, nil, kL, &e1maf)
+var sW1gh = s(&iW1gh, &mW1gh, nil, kT, &eW1gh)
+var s2Lms = f("maxResults", &ihAdb, nil, &t49, ki, &e2Lms)
+var sC9gi = f("nextToken", &iMfLZ, nil, &t50, ks, &eC9gi)
+var sW9e9 = s(&iW9e9, &mW9e9, nil, kT, &eW9e9)
+var snVLA = f("nextToken", &iMfLZ, nil, nil, ks, &enVLA)
+var s3inu = f("dataflowEndpointGroupList", &iFtIQ, &mFtIQ, nil, kL, &e3inu)
+var spHWp = s(&ipHWp, &mpHWp, nil, kT, &epHWp)
+var sBltB = f("satelliteId", &iSyfD, nil, nil, ks, &eBltB)
+var sota8 = f("ephemerisType", &izxkJ, &mzxkJ, nil, ke, &eota8)
+var sSXRv = f("startTime", &pTimestamp, nil, nil, kt, &eSXRv)
+var sezDO = f("endTime", &pTimestamp, nil, nil, kt, &eezDO)
+var s7gRr = f("statusList", &i1UuZ, &m1UuZ, nil, kL, &e7gRr)
+var sw6Ta = f("maxResults", &ihAdb, nil, &t49, ki, &ew6Ta)
+var sda6o = f("nextToken", &iMfLZ, nil, &t50, ks, &eda6o)
+var sFyGy = s(&iFyGy, &mFyGy, nil, kT, &eFyGy)
+var s7at0 = f("nextToken", &iMfLZ, nil, nil, ks, &e7at0)
+var sgUI0 = f("ephemerides", &iKvSy, &mKvSy, nil, kL, &egUI0)
+var sYiIz = s(&iYiIz, &mYiIz, nil, kT, &eYiIz)
+var sR1Sm = f("groundStationId", &isRxb, nil, &t48, ks, &eR1Sm)
+var sZFUE = f("startTime", &pTimestamp, nil, &t51, kt, &eZFUE)
+var sAhUu = f("endTime", &pTimestamp, nil, &t52, kt, &eAhUu)
+var szrjV = f("reservationTypes", &iZHQy, &mZHQy, &t53, kL, &ezrjV)
+var scu8y = f("maxResults", &ihAdb, nil, &t49, ki, &ecu8y)
+var sgBAB = f("nextToken", &iMfLZ, nil, &t50, ks, &egBAB)
+var sNj5c = s(&iNj5c, &mNj5c, nil, kT, &eNj5c)
+var slQrA = f("reservationList", &i6p6D, &m6p6D, nil, kL, &elQrA)
+var sTcle = f("nextToken", &iMfLZ, nil, nil, ks, &eTcle)
+var ss6Al = s(&is6Al, &ms6Al, nil, kT, &es6Al)
+var sEeoU = f("satelliteId", &iSyfD, nil, &t54, ks, &eEeoU)
+var soNtD = f("maxResults", &ihAdb, nil, &t49, ki, &eoNtD)
+var srq2h = f("nextToken", &iMfLZ, nil, &t50, ks, &erq2h)
+var sQqoq = s(&iQqoq, &mQqoq, nil, kT, &eQqoq)
+var sUNQo = f("nextToken", &iMfLZ, nil, nil, ks, &eUNQo)
+var sKhLP = f("groundStationList", &i6Ojc, &m6Ojc, nil, kL, &eKhLP)
+var shc12 = s(&ihc12, &mhc12, nil, kT, &ehc12)
+var so64x = f("maxResults", &ihAdb, nil, &t49, ki, &eo64x)
+var sY8EH = f("nextToken", &iMfLZ, nil, &t50, ks, &eY8EH)
+var sGHiU = s(&iGHiU, &mGHiU, nil, kT, &eGHiU)
+var sXEG5 = f("nextToken", &iMfLZ, nil, nil, ks, &eXEG5)
+var sRw9D = f("missionProfileList", &iK0Hw, &mK0Hw, nil, kL, &eRw9D)
+var sPW4w = s(&iPW4w, &mPW4w, nil, kT, &ePW4w)
+var sZ1my = f("maxResults", &ihAdb, nil, &t49, ki, &eZ1my)
+var svSHs = f("nextToken", &iMfLZ, nil, &t50, ks, &evSHs)
+var sxUiU = s(&ixUiU, &mxUiU, nil, kT, &exUiU)
+var sga69 = f("nextToken", &iMfLZ, nil, nil, ks, &ega69)
+var sGt4h = f("satellites", &ico7O, &mco7O, nil, kL, &eGt4h)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &iUhTk, nil, &t48, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &iKRKN, &mKRKN, nil, kM, &eHWdi)
+var sRtIG = s(&iRtIG, &mRtIG, nil, kT, &eRtIG)
+var syNOC = f("discoveryData", &i1rUq, &m1rUq, nil, kT, &eyNOC)
+var sy9ci = f("agentDetails", &iR1qV, &mR1qV, nil, kT, &ey9ci)
+var sHxFW = f("tags", &iKRKN, &mKRKN, nil, kM, &eHxFW)
+var sDz5c = s(&iDz5c, &mDz5c, nil, kT, &eDz5c)
+var s2O6j = f("agentId", &iSyfD, nil, nil, ks, &e2O6j)
+var sTByI = s(&iTByI, &mTByI, nil, kT, &eTByI)
+var sBQWC = f("missionProfileArn", &iZS3O, nil, nil, ks, &eBQWC)
+var sxfQN = f("satelliteArn", &i7Fbv, nil, nil, ks, &exfQN)
+var sjYHa = f("startTime", &pTimestamp, nil, nil, kt, &ejYHa)
+var svmES = f("endTime", &pTimestamp, nil, nil, kt, &evmES)
+var seG3a = f("groundStation", &isRxb, nil, nil, ks, &eeG3a)
+var sPCvP = f("tags", &iKRKN, &mKRKN, nil, kM, &ePCvP)
+var sBi6O = f("trackingOverrides", &ipVvE, &mpVvE, nil, kT, &eBi6O)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &iUhTk, nil, &t48, ks, &eyYnI)
+var sTwZT = f("tags", &iKRKN, &mKRKN, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &iUhTk, nil, &t48, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iZ7sN, &mZ7sN, &t55, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var szP3R = s(&izP3R, &mzP3R, nil, kT, &ezP3R)
+var sLfr3 = f("agentId", &iSyfD, nil, &t48, ks, &eLfr3)
+var sa6Mu = f("taskId", &iSyfD, nil, nil, ks, &ea6Mu)
+var s6dFU = f("aggregateStatus", &iM8Vp, &mM8Vp, nil, kT, &e6dFU)
+var sGsQI = f("componentStatuses", &ipjyr, &mpjyr, nil, kL, &eGsQI)
+var sRjBH = s(&iRjBH, &mRjBH, nil, kT, &eRjBH)
+var s47An = f("agentId", &iSyfD, nil, nil, ks, &e47An)
+var s45K5 = s(&i45K5, &m45K5, nil, kT, &e45K5)
+var sqoFQ = f("configId", &iSyfD, nil, &t48, ks, &eqoFQ)
+var sjgjx = f("name", &iOnM7, nil, nil, ks, &ejgjx)
+var sOUwQ = f("configType", &iU2oc, &mU2oc, &t48, ke, &eOUwQ)
+var suCBW = f("configData", &ioR4c, &moR4c, nil, kU, &euCBW)
+var s4U01 = s(&i4U01, &m4U01, nil, kT, &e4U01)
+var scKdG = f("contactId", &iSyfD, nil, &t48, ks, &ecKdG)
+var sAsPD = f("clientToken", &iMQq9, nil, nil, ks, &eAsPD)
+var scBA2 = f("trackingOverrides", &ipVvE, &mpVvE, nil, kT, &ecBA2)
+var sSc2U = f("satelliteArn", &i7Fbv, nil, nil, ks, &eSc2U)
+var s49dQ = s(&i49dQ, &m49dQ, nil, kT, &e49dQ)
+var sV1Ca = f("contactId", &iSyfD, nil, nil, ks, &eV1Ca)
+var s3Bq5 = f("versionId", &iP8iS, nil, nil, ki, &e3Bq5)
+var sTbMd = s(&iTbMd, &mTbMd, nil, kT, &eTbMd)
+var spY0O = f("ephemerisId", &iSyfD, nil, &t48, ks, &epY0O)
+var sNLno = f("enabled", &pBoolean, nil, nil, kz, &eNLno)
+var sqXA6 = f("name", &iOnM7, nil, nil, ks, &eqXA6)
+var sBIDs = f("priority", &iFx9Z, nil, nil, ki, &eBIDs)
+var sP0HS = s(&iP0HS, &mP0HS, nil, kT, &eP0HS)
+var ssFUh = f("missionProfileId", &iSyfD, nil, &t48, ks, &esFUh)
+var sUiXX = f("name", &iOnM7, nil, nil, ks, &eUiXX)
+var sgQFs = f("contactPrePassDurationSeconds", &i1FaQ, nil, nil, ki, &egQFs)
+var sPXFw = f("contactPostPassDurationSeconds", &i1FaQ, nil, nil, ki, &ePXFw)
+var siQSi = f("minimumViableContactDurationSeconds", &i1Upa, nil, nil, ki, &eiQSi)
+var sTNsD = f("dataflowEdges", &irP4V, &mrP4V, nil, kL, &eTNsD)
+var sFzYO = f("trackingConfigArn", &iztJI, nil, nil, ks, &eFzYO)
+var sN4eN = f("telemetrySinkConfigArn", &iztJI, nil, nil, ks, &eN4eN)
+var sU7N2 = f("streamsKmsKey", &iPk3W, &mPk3W, nil, kU, &eU7N2)
+var sBLCr = f("streamsKmsRole", &iRsV6, nil, nil, ks, &eBLCr)
+
+var CancelContact = &s2gq1
+
+var CreateConfig = &siptk
+
+var CreateDataflowEndpointGroup = &s1GjQ
+
+var CreateDataflowEndpointGroupV2 = &sUu3C
+
+var CreateEphemeris = &sSrkE
+
+var CreateMissionProfile = &sumUj
+
+var DeleteConfig = &sBjCk
+
+var DeleteDataflowEndpointGroup = &shYsR
+
+var DeleteEphemeris = &sul1q
+
+var DeleteMissionProfile = &sOwN6
+
+var DescribeContact = &sSlCU
+
+var DescribeContactVersion = &seZ5F
+
+var DescribeEphemeris = &s1Y8g
+
+var GetAgentConfiguration = &sa1H8
+
+var GetAgentTaskResponseUrl = &sPttU
+
+var GetConfig = &sQoXo
+
+var GetDataflowEndpointGroup = &s43EI
+
+var GetMinuteUsage = &sAyBv
+
+var GetMissionProfile = &sks63
+
+var GetSatellite = &sBbmD
+
+var ListAntennas = &sBOES
+
+var ListConfigs = &sZLMJ
+
+var ListContacts = &sFlbB
+
+var ListContactVersions = &sknSR
+
+var ListDataflowEndpointGroups = &sUBXF
+
+var ListEphemerides = &snl7N
+
+var ListGroundStationReservations = &szuXX
+
+var ListGroundStations = &s0cj9
+
+var ListMissionProfiles = &snXIu
+
+var ListSatellites = &s27Fq
+
+var ListTagsForResource = &sM9Sf
+
+var RegisterAgent = &sVSja
+
+var ReserveContact = &sLhfh
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateAgentStatus = &s6QLN
+
+var UpdateConfig = &sTvgH
+
+var UpdateContact = &s9QMp
+
+var UpdateEphemeris = &smI7L
+
+var UpdateMissionProfile = &sX2vU
+
+var _GroundStation = &s2cyQ
+
+var _AgentCpuCoresList = &s1pla
+var _AgentCpuCoresList_member = &syzTC
+
+var AgentDetails = &sR1qV
+var AgentDetails_agentVersion = &su2cQ
+var AgentDetails_instanceId = &sx7Hu
+var AgentDetails_instanceType = &sGVFO
+var AgentDetails_reservedCpuCores = &sTgvB
+var AgentDetails_agentCpuCores = &s0yLi
+var AgentDetails_componentVersions = &sn6m5
+
+var AgentStatus = &sm12M
+var AgentStatus_SUCCESS = &s96o4
+var AgentStatus_FAILED = &s5FSE
+var AgentStatus_ACTIVE = &s45lZ
+var AgentStatus_INACTIVE = &sCuyh
+
+var AggregateStatus = &sM8Vp
+var AggregateStatus_status = &sK66k
+var AggregateStatus_signatureMap = &sRnu2
+
+var AngleUnits = &sFJBC
+var AngleUnits_DEGREE_ANGLE = &s1EAU
+var AngleUnits_RADIAN = &slhLX
+
+var AntennaDemodDecodeDetails = &ss0ns
+var AntennaDemodDecodeDetails_outputNode = &s2WVq
+
+var AntennaDownlinkConfig = &s5ptW
+var AntennaDownlinkConfig_spectrumConfig = &seY3u
+
+var AntennaDownlinkDemodDecodeConfig = &s3xqR
+var AntennaDownlinkDemodDecodeConfig_spectrumConfig = &sRnNE
+var AntennaDownlinkDemodDecodeConfig_demodulationConfig = &sFZVT
+var AntennaDownlinkDemodDecodeConfig_decodeConfig = &skp8x
+
+var _AntennaList = &sk7tK
+var _AntennaList_member = &sG34A
+
+var AntennaListItem = &sMj85
+var AntennaListItem_groundStationName = &sN9sf
+var AntennaListItem_antennaName = &s0eim
+var AntennaListItem_region = &sZZbe
+
+var _AntennaName = &szzgv
+
+var AntennaUplinkConfig = &s9rYg
+var AntennaUplinkConfig_transmitDisabled = &sWcEm
+var AntennaUplinkConfig_spectrumConfig = &snzeg
+var AntennaUplinkConfig_targetEirp = &snLAV
+
+var _AnyArn = &sUhTk
+
+var AuditResults = &sGJhk
+var AuditResults_HEALTHY = &scho2
+var AuditResults_UNHEALTHY = &sYHB3
+
+var AwsGroundStationAgentEndpoint = &sNIaP
+var AwsGroundStationAgentEndpoint_name = &s6RTJ
+var AwsGroundStationAgentEndpoint_egressAddress = &sztbI
+var AwsGroundStationAgentEndpoint_ingressAddress = &seucS
+var AwsGroundStationAgentEndpoint_agentStatus = &sBdN9
+var AwsGroundStationAgentEndpoint_auditResults = &sZrsF
+
+var _AWSRegion = &saCo3
+
+var AzElEphemeris = &sh7mI
+var AzElEphemeris_groundStation = &sff5Z
+var AzElEphemeris_data = &s9rq9
+
+var AzElEphemerisFilter = &skYfS
+var AzElEphemerisFilter_id = &sePYL
+
+var AzElProgramTrackSettings = &sngVm
+var AzElProgramTrackSettings_ephemerisId = &s54k9
+
+var AzElSegment = &sR8vc
+var AzElSegment_referenceEpoch = &sjwe9
+var AzElSegment_validTimeRange = &spTPd
+var AzElSegment_azElList = &sq580
+
+var _AzElSegmentList = &sgoYn
+var _AzElSegmentList_member = &s901n
+
+var AzElSegments = &sZruH
+var AzElSegments_angleUnit = &sgMq8
+var AzElSegments_azElSegmentList = &szX5d
+
+var AzElSegmentsData = &s0WHO
+var AzElSegmentsData_s3Object = &suI1I
+var AzElSegmentsData_azElData = &sDXOO
+
+var BandwidthUnits = &sJFYG
+var BandwidthUnits_GHZ = &sAHnp
+var BandwidthUnits_MHZ = &skVH8
+var BandwidthUnits_KHZ = &sut1l
+
+var _BucketArn = &sqD1N
+
+var _CapabilityArn = &sOjJQ
+
+var _CapabilityArnList = &sauNK
+var _CapabilityArnList_member = &sJTrD
+
+var CapabilityHealth = &sd27I
+var CapabilityHealth_HEALTHY = &s29Rc
+var CapabilityHealth_UNHEALTHY = &skSyF
+
+var CapabilityHealthReason = &sqwlP
+var CapabilityHealthReason_NO_REGISTERED_AGENT = &shxBS
+var CapabilityHealthReason_INVALID_IP_OWNERSHIP = &s5TmG
+var CapabilityHealthReason_NOT_AUTHORIZED_TO_CREATE_SLR = &s3U5m
+var CapabilityHealthReason_UNVERIFIED_IP_OWNERSHIP = &sbXGv
+var CapabilityHealthReason_INITIALIZING_DATAPLANE = &sMB48
+var CapabilityHealthReason_DATAPLANE_FAILURE = &s0WDz
+var CapabilityHealthReason_HEALTHY = &sGOJ3
+
+var _CapabilityHealthReasonList = &syHNu
+var _CapabilityHealthReasonList_member = &sFZgr
+
+var _ClientToken = &sMQq9
+
+var ComponentStatusData = &s6kao
+var ComponentStatusData_componentType = &szmY1
+var ComponentStatusData_capabilityArn = &scqS6
+var ComponentStatusData_status = &sceyY
+var ComponentStatusData_bytesSent = &sCYrn
+var ComponentStatusData_bytesReceived = &sd714
+var ComponentStatusData_packetsDropped = &sEXnF
+var ComponentStatusData_dataflowId = &sfyEP
+
+var _ComponentStatusList = &spjyr
+var _ComponentStatusList_member = &sX9cc
+
+var _ComponentTypeString = &sL42s
+
+var ComponentVersion = &slpl2
+var ComponentVersion_componentType = &sL4Jj
+var ComponentVersion_versions = &sp1Dx
+
+var _ComponentVersionList = &sirix
+var _ComponentVersionList_member = &sQt7d
+
+var _ConfigArn = &sztJI
+
+var ConfigCapabilityType = &sU2oc
+var ConfigCapabilityType_ANTENNA_DOWNLINK = &sch28
+var ConfigCapabilityType_ANTENNA_DOWNLINK_DEMOD_DECODE = &s3qcr
+var ConfigCapabilityType_TRACKING = &sJCHM
+var ConfigCapabilityType_DATAFLOW_ENDPOINT = &szv6S
+var ConfigCapabilityType_ANTENNA_UPLINK = &s01bJ
+var ConfigCapabilityType_UPLINK_ECHO = &s5BzF
+var ConfigCapabilityType_S3_RECORDING = &sTzLg
+var ConfigCapabilityType_TELEMETRY_SINK = &siny4
+
+var ConfigDetails = &sk2dD
+var ConfigDetails_endpointDetails = &sJAby
+var ConfigDetails_antennaDemodDecodeDetails = &sq9WF
+var ConfigDetails_s3RecordingDetails = &s7Y0L
+
+var _ConfigList = &sbFGA
+var _ConfigList_member = &sUg0y
+
+var ConfigListItem = &s7w7V
+var ConfigListItem_configId = &snc1z
+var ConfigListItem_configType = &sJBq6
+var ConfigListItem_configArn = &sOVjp
+var ConfigListItem_name = &s4h2f
+
+var ConfigTypeData = &soR4c
+var ConfigTypeData_antennaDownlinkConfig = &sdFLB
+var ConfigTypeData_trackingConfig = &se6oH
+var ConfigTypeData_dataflowEndpointConfig = &shsq2
+var ConfigTypeData_antennaDownlinkDemodDecodeConfig = &sr2DN
+var ConfigTypeData_antennaUplinkConfig = &s0SZm
+var ConfigTypeData_uplinkEchoConfig = &sD2rC
+var ConfigTypeData_s3RecordingConfig = &sHqre
+var ConfigTypeData_telemetrySinkConfig = &sCbR3
+
+var ConnectionDetails = &seZcQ
+var ConnectionDetails_socketAddress = &s5toq
+var ConnectionDetails_mtu = &sWd0y
+
+var ContactData = &sgjo3
+var ContactData_contactId = &sAE93
+var ContactData_missionProfileArn = &sLuk4
+var ContactData_satelliteArn = &suNcn
+var ContactData_startTime = &sZwFf
+var ContactData_endTime = &s8Lcw
+var ContactData_prePassStartTime = &syqki
+var ContactData_postPassEndTime = &swm1X
+var ContactData_groundStation = &sznFU
+var ContactData_contactStatus = &s5Nbd
+var ContactData_errorMessage = &stCVU
+var ContactData_maximumElevation = &sbxkn
+var ContactData_region = &sJnuR
+var ContactData_tags = &s3jzb
+var ContactData_visibilityStartTime = &sFkdq
+var ContactData_visibilityEndTime = &s6usJ
+var ContactData_ephemeris = &shsVu
+var ContactData_version = &s9jKA
+
+var _ContactList = &sk8l1
+var _ContactList_member = &sLpWh
+
+var ContactReservationDetails = &sOFSl
+var ContactReservationDetails_contactId = &sgq0x
+
+var ContactStatus = &smXuV
+var ContactStatus_SCHEDULING = &soxkv
+var ContactStatus_FAILED_TO_SCHEDULE = &ssGxl
+var ContactStatus_SCHEDULED = &sBpXl
+var ContactStatus_CANCELLED = &s2vEn
+var ContactStatus_AWS_CANCELLED = &sGA83
+var ContactStatus_PREPASS = &sG2Cl
+var ContactStatus_PASS = &s7mAL
+var ContactStatus_POSTPASS = &sUxL8
+var ContactStatus_COMPLETED = &sZGVz
+var ContactStatus_FAILED = &sA0vM
+var ContactStatus_AVAILABLE = &s9jqD
+var ContactStatus_CANCELLING = &s9csI
+var ContactStatus_AWS_FAILED = &sa60z
+
+var ContactVersion = &suJFQ
+var ContactVersion_versionId = &sd9aS
+var ContactVersion_created = &snrAo
+var ContactVersion_activated = &ske8R
+var ContactVersion_superseded = &snAQb
+var ContactVersion_lastUpdated = &sfcZi
+var ContactVersion_status = &sT2ZA
+var ContactVersion_failureCodes = &sAyYh
+var ContactVersion_failureMessage = &sJjGN
+
+var _ContactVersionsList = &sHc87
+var _ContactVersionsList_member = &syLUA
+
+var CreateEndpointDetails = &smYlA
+var CreateEndpointDetails_uplinkAwsGroundStationAgentEndpoint = &siz1k
+var CreateEndpointDetails_downlinkAwsGroundStationAgentEndpoint = &s2vxI
+
+var _CreateEndpointDetailsList = &sQ3rU
+var _CreateEndpointDetailsList_member = &sRxkR
+
+var Criticality = &s2EET
+var Criticality_REQUIRED = &simDA
+var Criticality_PREFERRED = &scCP5
+var Criticality_REMOVED = &sOBdT
+
+var _CustomerEphemerisPriority = &smCds
+
+var DataflowDetail = &sPyzw
+var DataflowDetail_source = &s4oxR
+var DataflowDetail_destination = &sX9RB
+var DataflowDetail_errorMessage = &soU02
+var DataflowDetail_dataflowId = &sdT3B
+
+var _DataflowEdge = &scrYC
+var _DataflowEdge_member = &saimB
+
+var _DataflowEdgeList = &srP4V
+var _DataflowEdgeList_member = &sVHM5
+
+var DataflowEndpoint = &sByhX
+var DataflowEndpoint_name = &sLA5s
+var DataflowEndpoint_address = &s2PgE
+var DataflowEndpoint_status = &smI4C
+var DataflowEndpoint_mtu = &sTbG5
+
+var DataflowEndpointConfig = &s31CW
+var DataflowEndpointConfig_dataflowEndpointName = &sadRp
+var DataflowEndpointConfig_dataflowEndpointRegion = &sLNB3
+
+var _DataflowEndpointGroupArn = &s6Xi6
+
+var _DataflowEndpointGroupDurationInSeconds = &s8tkJ
+
+var _DataflowEndpointGroupList = &sFtIQ
+var _DataflowEndpointGroupList_member = &skEpi
+
+var DataflowEndpointListItem = &sZSoU
+var DataflowEndpointListItem_dataflowEndpointGroupId = &sjtr3
+var DataflowEndpointListItem_dataflowEndpointGroupArn = &sSCeA
+
+var _DataflowList = &snlR1
+var _DataflowList_member = &sXfPX
+
+var DecodeConfig = &snvW0
+var DecodeConfig_unvalidatedJSON = &sF6SD
+
+var DemodulationConfig = &sf37D
+var DemodulationConfig_unvalidatedJSON = &s3Usm
+
+var DependencyException = &sM3K2
+var DependencyException_message = &sm9zd
+var DependencyException_parameterName = &sQUUp
+
+var Destination = &sQg6S
+var Destination_configType = &s8Ihr
+var Destination_configId = &sd5Si
+var Destination_configDetails = &stH6l
+var Destination_dataflowDestinationRegion = &sn5ua
+
+var DiscoveryData = &s1rUq
+var DiscoveryData_publicIpAddresses = &sWsFQ
+var DiscoveryData_privateIpAddresses = &s7LUu
+var DiscoveryData_capabilityArns = &sZzML
+
+var DownlinkAwsGroundStationAgentEndpoint = &sNmtS
+var DownlinkAwsGroundStationAgentEndpoint_name = &sD11V
+var DownlinkAwsGroundStationAgentEndpoint_dataflowDetails = &sAV6c
+
+var DownlinkAwsGroundStationAgentEndpointDetails = &s1QqE
+var DownlinkAwsGroundStationAgentEndpointDetails_name = &s79s6
+var DownlinkAwsGroundStationAgentEndpointDetails_dataflowDetails = &sNQ6o
+var DownlinkAwsGroundStationAgentEndpointDetails_agentStatus = &sTgaZ
+var DownlinkAwsGroundStationAgentEndpointDetails_auditResults = &sdFno
+
+var DownlinkConnectionDetails = &sf2uG
+var DownlinkConnectionDetails_agentIpAndPortAddress = &sXOET
+var DownlinkConnectionDetails_egressAddressAndPort = &srTSj
+
+var DownlinkDataflowDetails = &sH8DY
+var DownlinkDataflowDetails_agentConnectionDetails = &sWbdS
+
+var _DurationInSeconds = &s1FaQ
+
+var Eirp = &s5Eeu
+var Eirp_value = &shyQx
+var Eirp_units = &s3vLG
+
+var EirpUnits = &sV39y
+var EirpUnits_DBW = &svfOY
+
+var Elevation = &sTcUI
+var Elevation_value = &sjFbC
+var Elevation_unit = &sgsL8
+
+var EndpointDetails = &sztjK
+var EndpointDetails_securityDetails = &s0OTI
+var EndpointDetails_endpoint = &smBAS
+var EndpointDetails_awsGroundStationAgentEndpoint = &sEOMf
+var EndpointDetails_uplinkAwsGroundStationAgentEndpoint = &sMUot
+var EndpointDetails_downlinkAwsGroundStationAgentEndpoint = &sLIYE
+var EndpointDetails_healthStatus = &sJGvP
+var EndpointDetails_healthReasons = &sVRaU
+
+var _EndpointDetailsList = &sVFRd
+var _EndpointDetailsList_member = &s4Ar4
+
+var EndpointStatus = &sReaJ
+var EndpointStatus_created = &s8zjf
+var EndpointStatus_creating = &szRlH
+var EndpointStatus_deleted = &sHJHo
+var EndpointStatus_deleting = &smNky
+var EndpointStatus_failed = &spGKQ
+
+var _EphemeridesList = &sKvSy
+var _EphemeridesList_member = &sbfom
+
+var EphemerisData = &sM2jS
+var EphemerisData_tle = &sFf53
+var EphemerisData_oem = &suIUa
+var EphemerisData_azEl = &snu2g
+
+var EphemerisDescription = &sgxRq
+var EphemerisDescription_sourceS3Object = &sUc2S
+var EphemerisDescription_ephemerisData = &s9Hqz
+
+var EphemerisErrorCode = &svDW0
+var EphemerisErrorCode_INTERNAL_ERROR = &sPEOV
+var EphemerisErrorCode_MISMATCHED_SATCAT_ID = &sGYnb
+var EphemerisErrorCode_OEM_VERSION_UNSUPPORTED = &s74cF
+var EphemerisErrorCode_ORIGINATOR_MISSING = &s5E5X
+var EphemerisErrorCode_CREATION_DATE_MISSING = &snxXZ
+var EphemerisErrorCode_OBJECT_NAME_MISSING = &slbRX
+var EphemerisErrorCode_OBJECT_ID_MISSING = &sNcAf
+var EphemerisErrorCode_REF_FRAME_UNSUPPORTED = &s8sjB
+var EphemerisErrorCode_REF_FRAME_EPOCH_UNSUPPORTED = &sH455
+var EphemerisErrorCode_TIME_SYSTEM_UNSUPPORTED = &s2H77
+var EphemerisErrorCode_CENTER_BODY_UNSUPPORTED = &se4Jc
+var EphemerisErrorCode_INTERPOLATION_MISSING = &svEXw
+var EphemerisErrorCode_INTERPOLATION_DEGREE_INVALID = &saIzQ
+var EphemerisErrorCode_AZ_EL_SEGMENT_LIST_MISSING = &sDixL
+var EphemerisErrorCode_INSUFFICIENT_TIME_AZ_EL = &sdPf5
+var EphemerisErrorCode_START_TIME_IN_FUTURE = &snYoo
+var EphemerisErrorCode_END_TIME_IN_PAST = &sPC4C
+var EphemerisErrorCode_EXPIRATION_TIME_TOO_EARLY = &stai0
+var EphemerisErrorCode_START_TIME_METADATA_TOO_EARLY = &sPNVh
+var EphemerisErrorCode_STOP_TIME_METADATA_TOO_LATE = &szlMf
+var EphemerisErrorCode_AZ_EL_SEGMENT_END_TIME_BEFORE_START_TIME = &scY5S
+var EphemerisErrorCode_AZ_EL_SEGMENT_TIMES_OVERLAP = &seOne
+var EphemerisErrorCode_AZ_EL_SEGMENTS_OUT_OF_ORDER = &sJllU
+var EphemerisErrorCode_TIME_AZ_EL_ITEMS_OUT_OF_ORDER = &sLWDx
+var EphemerisErrorCode_MEAN_MOTION_INVALID = &sF1GS
+var EphemerisErrorCode_TIME_AZ_EL_AZ_RADIAN_RANGE_INVALID = &sfCaC
+var EphemerisErrorCode_TIME_AZ_EL_EL_RADIAN_RANGE_INVALID = &sSEpw
+var EphemerisErrorCode_TIME_AZ_EL_AZ_DEGREE_RANGE_INVALID = &sDR0L
+var EphemerisErrorCode_TIME_AZ_EL_EL_DEGREE_RANGE_INVALID = &scezE
+var EphemerisErrorCode_TIME_AZ_EL_ANGLE_UNITS_INVALID = &s5K4h
+var EphemerisErrorCode_INSUFFICIENT_KMS_PERMISSIONS = &sdozW
+var EphemerisErrorCode_FILE_FORMAT_INVALID = &sZmrY
+var EphemerisErrorCode_AZ_EL_SEGMENT_REFERENCE_EPOCH_INVALID = &sfbW0
+var EphemerisErrorCode_AZ_EL_SEGMENT_START_TIME_INVALID = &sB7Al
+var EphemerisErrorCode_AZ_EL_SEGMENT_END_TIME_INVALID = &sHEsP
+var EphemerisErrorCode_AZ_EL_SEGMENT_VALID_TIME_RANGE_INVALID = &sLQXu
+var EphemerisErrorCode_AZ_EL_SEGMENT_END_TIME_TOO_LATE = &sVCa6
+var EphemerisErrorCode_AZ_EL_TOTAL_DURATION_EXCEEDED = &sLr1G
+
+var EphemerisErrorReason = &s9jY1
+var EphemerisErrorReason_errorCode = &skYwv
+var EphemerisErrorReason_errorMessage = &sl311
+
+var _EphemerisErrorReasonList = &sKKuk
+var _EphemerisErrorReasonList_member = &s4fvc
+
+var EphemerisFilter = &sxIFB
+var EphemerisFilter_azEl = &srWRD
+
+var EphemerisInvalidReason = &sS0cR
+var EphemerisInvalidReason_METADATA_INVALID = &sQRKH
+var EphemerisInvalidReason_TIME_RANGE_INVALID = &svDa5
+var EphemerisInvalidReason_TRAJECTORY_INVALID = &sQICG
+var EphemerisInvalidReason_KMS_KEY_INVALID = &sk42g
+var EphemerisInvalidReason_VALIDATION_ERROR = &sIfGl
+
+var EphemerisItem = &sWv41
+var EphemerisItem_ephemerisId = &sAKO5
+var EphemerisItem_ephemerisType = &sLERr
+var EphemerisItem_status = &sedKz
+var EphemerisItem_priority = &sWTeT
+var EphemerisItem_enabled = &sx9Pe
+var EphemerisItem_creationTime = &sMazE
+var EphemerisItem_name = &syPEp
+var EphemerisItem_sourceS3Object = &sEpdH
+
+var EphemerisMetaData = &szBeA
+var EphemerisMetaData_source = &sSWUl
+var EphemerisMetaData_ephemerisId = &sKWck
+var EphemerisMetaData_epoch = &s9Vsa
+var EphemerisMetaData_name = &skbEf
+
+var _EphemerisPriority = &sFx9Z
+
+var EphemerisResponseData = &syoFH
+var EphemerisResponseData_ephemerisId = &suCpL
+var EphemerisResponseData_ephemerisType = &siQBx
+
+var EphemerisSource = &sFcR1
+var EphemerisSource_CUSTOMER_PROVIDED = &sxGbq
+var EphemerisSource_SPACE_TRACK = &seHYo
+
+var EphemerisStatus = &s7MNx
+var EphemerisStatus_VALIDATING = &sKHyT
+var EphemerisStatus_INVALID = &sW4Al
+var EphemerisStatus_ERROR = &sCbZB
+var EphemerisStatus_ENABLED = &sO3os
+var EphemerisStatus_DISABLED = &sDHD3
+var EphemerisStatus_EXPIRED = &snzgY
+
+var _EphemerisStatusList = &s1UuZ
+var _EphemerisStatusList_member = &sqfT1
+
+var EphemerisType = &szxkJ
+var EphemerisType_TLE = &sQHr7
+var EphemerisType_OEM = &sM9Y7
+var EphemerisType_AZ_EL = &swGAf
+var EphemerisType_SERVICE_MANAGED = &sx0mu
+
+var EphemerisTypeDescription = &sAjQQ
+var EphemerisTypeDescription_tle = &szXb9
+var EphemerisTypeDescription_oem = &slOpa
+var EphemerisTypeDescription_azEl = &sQlz6
+
+var _ErrorString = &seWRR
+
+var Frequency = &sf4Lu
+var Frequency_value = &slSFS
+var Frequency_units = &sOTWp
+
+var FrequencyBandwidth = &scDf1
+var FrequencyBandwidth_value = &sOHs2
+var FrequencyBandwidth_units = &soSks
+
+var FrequencyUnits = &sX3C1
+var FrequencyUnits_GHZ = &s32hm
+var FrequencyUnits_MHZ = &s7z4r
+var FrequencyUnits_KHZ = &s6lje
+
+var GroundStationData = &s7l22
+var GroundStationData_groundStationId = &sQ5nq
+var GroundStationData_groundStationName = &sMBcr
+var GroundStationData_region = &sWeM4
+
+var _GroundStationIdList = &sS53c
+var _GroundStationIdList_member = &s98Je
+
+var _GroundStationList = &s6Ojc
+var _GroundStationList_member = &sUIDK
+
+var _GroundStationName = &ssRxb
+
+var _GroundStationReservationList = &s6p6D
+var _GroundStationReservationList_member = &sV2a3
+
+var GroundStationReservationListItem = &sDoft
+var GroundStationReservationListItem_reservationType = &sycyJ
+var GroundStationReservationListItem_groundStationId = &sE3yV
+var GroundStationReservationListItem_antennaName = &shp9c
+var GroundStationReservationListItem_startTime = &sLKwe
+var GroundStationReservationListItem_endTime = &s9WMN
+var GroundStationReservationListItem_reservationDetails = &suk28
+
+var _InstanceId = &sIBhK
+
+var _InstanceType = &snZp0
+
+var IntegerRange = &sF07x
+var IntegerRange_minimum = &sUnxT
+var IntegerRange_maximum = &sZi3z
+
+var InvalidParameterException = &sYGNY
+var InvalidParameterException_message = &s0pch
+var InvalidParameterException_parameterName = &sIPLZ
+
+var _IpAddressList = &sjQu3
+var _IpAddressList_member = &sAHMj
+
+var _IpV4Address = &sSaqc
+
+var ISO8601TimeRange = &sdxuD
+var ISO8601TimeRange_startTime = &sCBde
+var ISO8601TimeRange_endTime = &sKPSq
+
+var _JsonString = &snXAb
+
+var _KeyAliasArn = &sn6Wo
+
+var _KeyAliasName = &seo0t
+
+var _KeyArn = &s1Lvp
+
+var _KinesisDataStreamArn = &shCIy
+
+var KinesisDataStreamData = &sG7Vj
+var KinesisDataStreamData_kinesisRoleArn = &sEcbV
+var KinesisDataStreamData_kinesisDataStreamArn = &sF4NT
+
+var KmsKey = &sPk3W
+var KmsKey_kmsKeyArn = &shA0u
+var KmsKey_kmsAliasArn = &s4eU0
+var KmsKey_kmsAliasName = &sRGGZ
+
+var MaintenanceReservationDetails = &sgUBM
+var MaintenanceReservationDetails_maintenanceType = &s2PuL
+
+var MaintenanceType = &sD7XY
+var MaintenanceType_PLANNED = &s3NrZ
+var MaintenanceType_UNPLANNED = &sL38b
+
+var _MissionProfileArn = &sZS3O
+
+var _MissionProfileList = &sK0Hw
+var _MissionProfileList_member = &sFB1t
+
+var MissionProfileListItem = &sgnlX
+var MissionProfileListItem_missionProfileId = &s6IUf
+var MissionProfileListItem_missionProfileArn = &sRP8e
+var MissionProfileListItem_region = &s8yR5
+var MissionProfileListItem_name = &sHVTa
+
+var _Month = &svBD5
+
+var _noradSatelliteID = &siUJg
+
+var OEMEphemeris = &sQjNu
+var OEMEphemeris_s3Object = &sWRMf
+var OEMEphemeris_oemData = &s3ehA
+
+var OemProgramTrackSettings = &swWb8
+var OemProgramTrackSettings_ephemerisId = &sstMQ
+
+var _PaginationMaxResults = &shAdb
+
+var _PaginationToken = &sMfLZ
+
+var Polarization = &s7RTO
+var Polarization_RIGHT_HAND = &sofw2
+var Polarization_LEFT_HAND = &sZw0L
+var Polarization_NONE = &smYIi
+
+var _PositiveDurationInSeconds = &s1Upa
+
+var ProgramTrackSettings = &sHFxh
+var ProgramTrackSettings_azEl = &sKLj5
+var ProgramTrackSettings_oem = &spvK5
+var ProgramTrackSettings_tle = &svX4X
+
+var RangedConnectionDetails = &sOsv6
+var RangedConnectionDetails_socketAddress = &sSBnq
+var RangedConnectionDetails_mtu = &sPThX
+
+var RangedSocketAddress = &siCHn
+var RangedSocketAddress_name = &s5h98
+var RangedSocketAddress_portRange = &swzlz
+
+var ReservationDetails = &spZWP
+var ReservationDetails_maintenance = &ssopF
+var ReservationDetails_contact = &sKwt7
+
+var ReservationType = &sYLf1
+var ReservationType_MAINTENANCE = &s9JaG
+var ReservationType_CONTACT = &skfcf
+
+var _ReservationTypeFilterList = &sZHQy
+var _ReservationTypeFilterList_member = &sPFP6
+
+var ResourceInUseException = &sLBAp
+var ResourceInUseException_message = &ssgjQ
+
+var ResourceLimitExceededException = &srvnm
+var ResourceLimitExceededException_message = &skzUW
+var ResourceLimitExceededException_parameterName = &sEgsq
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var _RoleArn = &sRsV6
+
+var _S3BucketName = &soY9E
+
+var _S3KeyPrefix = &sM5VI
+
+var S3Object = &s7fW7
+var S3Object_bucket = &sxeV0
+var S3Object_key = &so953
+var S3Object_version = &s2Uwj
+
+var _S3ObjectKey = &sTKO7
+
+var S3RecordingConfig = &sOVuO
+var S3RecordingConfig_bucketArn = &skQBz
+var S3RecordingConfig_roleArn = &sFwRH
+var S3RecordingConfig_prefix = &ssfUO
+
+var S3RecordingDetails = &s7DNk
+var S3RecordingDetails_bucketArn = &seevp
+var S3RecordingDetails_keyTemplate = &sWxul
+
+var _S3VersionId = &skCyq
+
+var _SafeName = &sOnM7
+
+var _satelliteArn = &s7Fbv
+
+var _SatelliteList = &sco7O
+var _SatelliteList_member = &sSyiX
+
+var SatelliteListItem = &sKk6Q
+var SatelliteListItem_satelliteId = &sYkic
+var SatelliteListItem_satelliteArn = &sDNZr
+var SatelliteListItem_noradSatelliteID = &sZQtQ
+var SatelliteListItem_groundStations = &srEQw
+var SatelliteListItem_currentEphemeris = &sZKia
+
+var SecurityDetails = &sNKIA
+var SecurityDetails_subnetIds = &sYLCu
+var SecurityDetails_securityGroupIds = &sENjj
+var SecurityDetails_roleArn = &sebCp
+
+var _SecurityGroupIdList = &sUtfC
+var _SecurityGroupIdList_member = &sLJFp
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_parameterName = &sJlXH
+
+var _SignatureMap = &sdQMI
+var _SignatureMap_key = &sIiGz
+var _SignatureMap_value = &s7ljd
+
+var SocketAddress = &sf2Kr
+var SocketAddress_name = &swuFl
+var SocketAddress_port = &skAbw
+
+var Source = &sGj5T
+var Source_configType = &sJaz6
+var Source_configId = &sSIbk
+var Source_configDetails = &sdTSh
+var Source_dataflowSourceRegion = &sMYip
+
+var SpectrumConfig = &s1ub0
+var SpectrumConfig_centerFrequency = &sKiKw
+var SpectrumConfig_bandwidth = &sNTkS
+var SpectrumConfig_polarization = &sYrlY
+
+var _StatusList = &sXj1O
+var _StatusList_member = &s01wV
+
+var _SubnetList = &sxUEK
+var _SubnetList_member = &sy9lW
+
+var _TagKey = &snU9A
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _TagsMap = &sKRKN
+var _TagsMap_key = &sH8Qe
+var _TagsMap_value = &sr0GT
+
+var _TagValue = &sH8rv
+
+var TelemetrySinkConfig = &sj7Ky
+var TelemetrySinkConfig_telemetrySinkType = &sjp9o
+var TelemetrySinkConfig_telemetrySinkData = &shfDy
+
+var TelemetrySinkData = &szh5R
+var TelemetrySinkData_kinesisDataStreamData = &shuzK
+
+var TelemetrySinkType = &sszlL
+var TelemetrySinkType_KINESIS_DATA_STREAM = &smy9C
+
+var TimeAzEl = &srWgr
+var TimeAzEl_dt = &slcXm
+var TimeAzEl_az = &sf4Zf
+var TimeAzEl_el = &sLlMU
+
+var _TimeAzElList = &sv9to
+var _TimeAzElList_member = &sWbTv
+
+var TimeRange = &soAhg
+var TimeRange_startTime = &s8FJp
+var TimeRange_endTime = &sSEIb
+
+var TLEData = &s3rxD
+var TLEData_tleLine1 = &sTloe
+var TLEData_tleLine2 = &s7umR
+var TLEData_validTimeRange = &skVfy
+
+var _TLEDataList = &sz1jW
+var _TLEDataList_member = &sFszT
+
+var TLEEphemeris = &sViAZ
+var TLEEphemeris_s3Object = &sGQ0U
+var TLEEphemeris_tleData = &sWwxY
+
+var _TleLineOne = &siloh
+
+var _TleLineTwo = &sYOL6
+
+var TleProgramTrackSettings = &sVBLi
+var TleProgramTrackSettings_ephemerisId = &sPtLL
+
+var TrackingConfig = &s2ekA
+var TrackingConfig_autotrack = &suOJ5
+
+var TrackingOverrides = &spVvE
+var TrackingOverrides_programTrackSettings = &s6Lzs
+
+var _UnboundedString = &sqfBU
+
+var UplinkAwsGroundStationAgentEndpoint = &s4vr2
+var UplinkAwsGroundStationAgentEndpoint_name = &s1zho
+var UplinkAwsGroundStationAgentEndpoint_dataflowDetails = &s9ePy
+
+var UplinkAwsGroundStationAgentEndpointDetails = &s21SB
+var UplinkAwsGroundStationAgentEndpointDetails_name = &susSJ
+var UplinkAwsGroundStationAgentEndpointDetails_dataflowDetails = &sGpJu
+var UplinkAwsGroundStationAgentEndpointDetails_agentStatus = &s0yXc
+var UplinkAwsGroundStationAgentEndpointDetails_auditResults = &sVtTu
+
+var UplinkConnectionDetails = &srgKc
+var UplinkConnectionDetails_ingressAddressAndPort = &sq1TW
+var UplinkConnectionDetails_agentIpAndPortAddress = &sz1Rx
+
+var UplinkDataflowDetails = &sAIMc
+var UplinkDataflowDetails_agentConnectionDetails = &sgXrt
+
+var UplinkEchoConfig = &sLucL
+var UplinkEchoConfig_enabled = &sNcDT
+var UplinkEchoConfig_antennaUplinkConfigArn = &sm9jP
+
+var UplinkSpectrumConfig = &sCF3r
+var UplinkSpectrumConfig_centerFrequency = &sioXQ
+var UplinkSpectrumConfig_polarization = &sjjAp
+var UplinkSpectrumConfig_bandwidth = &shfHl
+
+var _Uuid = &sSyfD
+
+var VersionFailureReasonCode = &snN1h
+var VersionFailureReasonCode_INTERNAL_ERROR = &sDSHr
+var VersionFailureReasonCode_INVALID_SATELLITE_ARN = &s8Wgs
+var VersionFailureReasonCode_INVALID_UPDATE_CONTACT_REQUEST = &sB3De
+var VersionFailureReasonCode_EPHEMERIS_NOT_FOUND = &sylz5
+var VersionFailureReasonCode_EPHEMERIS_TIME_RANGE_INVALID = &sEARH
+var VersionFailureReasonCode_EPHEMERIS_NOT_ENABLED = &snI0I
+var VersionFailureReasonCode_SATELLITE_DOES_NOT_MATCH_EPHEMERIS = &sIrRd
+var VersionFailureReasonCode_NOT_ONBOARDED_TO_AZEL_EPHEMERIS = &sGNEr
+var VersionFailureReasonCode_AZEL_EPHEMERIS_NOT_FOUND = &s7ZlE
+var VersionFailureReasonCode_AZEL_EPHEMERIS_WRONG_GROUND_STATION = &s99P3
+var VersionFailureReasonCode_AZEL_EPHEMERIS_INVALID_STATUS = &s6xeY
+var VersionFailureReasonCode_AZEL_EPHEMERIS_TIME_RANGE_INVALID = &su7F1
+
+var _VersionFailureReasonCodes = &scN1Y
+var _VersionFailureReasonCodes_member = &sBnoH
+
+var _VersionId = &sP8iS
+
+var VersionStatus = &sxzji
+var VersionStatus_UPDATING = &sjwMQ
+var VersionStatus_ACTIVE = &s9O6R
+var VersionStatus_SUPERSEDED = &svJrE
+var VersionStatus_FAILED_TO_UPDATE = &sneR2
+
+var _VersionString = &sAXAy
+
+var _VersionStringList = &s3JKl
+var _VersionStringList_member = &sUxQ0
+
+var _Year = &s4tv2
+
+var CancelContactRequest = &s5iM8
+var CancelContactRequest_contactId = &styrA
+
+var ContactIdResponse = &somfw
+var ContactIdResponse_contactId = &s6Lsx
+var ContactIdResponse_versionId = &sM5To
+
+var CreateConfigRequest = &sI9rW
+var CreateConfigRequest_name = &semIf
+var CreateConfigRequest_configData = &syw1b
+var CreateConfigRequest_tags = &szL0X
+
+var ConfigIdResponse = &sDkBX
+var ConfigIdResponse_configId = &soBiT
+var ConfigIdResponse_configType = &s1m6M
+var ConfigIdResponse_configArn = &sj1GL
+
+var CreateDataflowEndpointGroupRequest = &sYo5K
+var CreateDataflowEndpointGroupRequest_endpointDetails = &sMLM3
+var CreateDataflowEndpointGroupRequest_tags = &stpcM
+var CreateDataflowEndpointGroupRequest_contactPrePassDurationSeconds = &sdd2A
+var CreateDataflowEndpointGroupRequest_contactPostPassDurationSeconds = &sjBDa
+
+var DataflowEndpointGroupIdResponse = &s4q38
+var DataflowEndpointGroupIdResponse_dataflowEndpointGroupId = &sA4S0
+
+var CreateDataflowEndpointGroupV2Request = &smqta
+var CreateDataflowEndpointGroupV2Request_endpoints = &sckcl
+var CreateDataflowEndpointGroupV2Request_contactPrePassDurationSeconds = &s9lEy
+var CreateDataflowEndpointGroupV2Request_contactPostPassDurationSeconds = &sGy5d
+var CreateDataflowEndpointGroupV2Request_tags = &s0S7h
+
+var CreateDataflowEndpointGroupV2Response = &sT9hj
+var CreateDataflowEndpointGroupV2Response_dataflowEndpointGroupId = &sLcYn
+
+var CreateEphemerisRequest = &sFKHT
+var CreateEphemerisRequest_satelliteId = &sLukr
+var CreateEphemerisRequest_enabled = &scOEx
+var CreateEphemerisRequest_priority = &sWMNX
+var CreateEphemerisRequest_expirationTime = &sXLca
+var CreateEphemerisRequest_name = &sojlI
+var CreateEphemerisRequest_kmsKeyArn = &sJAD7
+var CreateEphemerisRequest_ephemeris = &sfhQT
+var CreateEphemerisRequest_tags = &s8cAz
+
+var EphemerisIdResponse = &smMdE
+var EphemerisIdResponse_ephemerisId = &svI6m
+
+var CreateMissionProfileRequest = &sCNVb
+var CreateMissionProfileRequest_name = &sWGbz
+var CreateMissionProfileRequest_contactPrePassDurationSeconds = &sbmwM
+var CreateMissionProfileRequest_contactPostPassDurationSeconds = &s7VDa
+var CreateMissionProfileRequest_minimumViableContactDurationSeconds = &sbYdC
+var CreateMissionProfileRequest_dataflowEdges = &sN288
+var CreateMissionProfileRequest_trackingConfigArn = &snsHJ
+var CreateMissionProfileRequest_telemetrySinkConfigArn = &svNWo
+var CreateMissionProfileRequest_tags = &syuSc
+var CreateMissionProfileRequest_streamsKmsKey = &sBLxK
+var CreateMissionProfileRequest_streamsKmsRole = &sE1LI
+
+var MissionProfileIdResponse = &s7ccc
+var MissionProfileIdResponse_missionProfileId = &sM7pF
+
+var DeleteConfigRequest = &sxBn1
+var DeleteConfigRequest_configId = &sarsX
+var DeleteConfigRequest_configType = &ss3pd
+
+var DeleteDataflowEndpointGroupRequest = &sNuTV
+var DeleteDataflowEndpointGroupRequest_dataflowEndpointGroupId = &sAi5L
+
+var DeleteEphemerisRequest = &saDTu
+var DeleteEphemerisRequest_ephemerisId = &sGKFI
+
+var DeleteMissionProfileRequest = &supoC
+var DeleteMissionProfileRequest_missionProfileId = &sV2RR
+
+var DescribeContactRequest = &sM1xw
+var DescribeContactRequest_contactId = &sj4JL
+
+var DescribeContactResponse = &snOQ5
+var DescribeContactResponse_contactId = &s1p6x
+var DescribeContactResponse_missionProfileArn = &sqeMl
+var DescribeContactResponse_satelliteArn = &si8po
+var DescribeContactResponse_startTime = &sDAjL
+var DescribeContactResponse_endTime = &sBNIk
+var DescribeContactResponse_prePassStartTime = &spO2g
+var DescribeContactResponse_postPassEndTime = &sgeHQ
+var DescribeContactResponse_groundStation = &sA1SC
+var DescribeContactResponse_contactStatus = &slUyI
+var DescribeContactResponse_errorMessage = &shxJS
+var DescribeContactResponse_maximumElevation = &spwtU
+var DescribeContactResponse_tags = &sVujR
+var DescribeContactResponse_region = &sJQuX
+var DescribeContactResponse_dataflowList = &slapX
+var DescribeContactResponse_visibilityStartTime = &swnch
+var DescribeContactResponse_visibilityEndTime = &sIugg
+var DescribeContactResponse_trackingOverrides = &sTDZP
+var DescribeContactResponse_ephemeris = &stQoi
+var DescribeContactResponse_version = &sSP8k
+
+var DescribeContactVersionRequest = &s5SJC
+var DescribeContactVersionRequest_contactId = &sfMHf
+var DescribeContactVersionRequest_versionId = &sXCVW
+
+var DescribeContactVersionResponse = &sUUvD
+var DescribeContactVersionResponse_contactId = &sLxap
+var DescribeContactVersionResponse_missionProfileArn = &sR0FJ
+var DescribeContactVersionResponse_satelliteArn = &slsYE
+var DescribeContactVersionResponse_startTime = &sCgQn
+var DescribeContactVersionResponse_endTime = &s6Yg0
+var DescribeContactVersionResponse_prePassStartTime = &sltlP
+var DescribeContactVersionResponse_postPassEndTime = &sTp25
+var DescribeContactVersionResponse_groundStation = &sZ8Mk
+var DescribeContactVersionResponse_contactStatus = &sgjc6
+var DescribeContactVersionResponse_errorMessage = &s1yhV
+var DescribeContactVersionResponse_maximumElevation = &s8WzD
+var DescribeContactVersionResponse_tags = &slxf8
+var DescribeContactVersionResponse_region = &syJeY
+var DescribeContactVersionResponse_dataflowList = &saV0C
+var DescribeContactVersionResponse_visibilityStartTime = &sCzUo
+var DescribeContactVersionResponse_visibilityEndTime = &s2NEm
+var DescribeContactVersionResponse_trackingOverrides = &s6cYu
+var DescribeContactVersionResponse_ephemeris = &s5jac
+var DescribeContactVersionResponse_version = &s6Eaa
+
+var DescribeEphemerisRequest = &syfG6
+var DescribeEphemerisRequest_ephemerisId = &sOKaV
+
+var DescribeEphemerisResponse = &sWHwq
+var DescribeEphemerisResponse_ephemerisId = &sHtQU
+var DescribeEphemerisResponse_satelliteId = &sinbf
+var DescribeEphemerisResponse_status = &sI0V8
+var DescribeEphemerisResponse_priority = &sSFHj
+var DescribeEphemerisResponse_creationTime = &sNpXs
+var DescribeEphemerisResponse_enabled = &sC5xY
+var DescribeEphemerisResponse_name = &sj5Jf
+var DescribeEphemerisResponse_tags = &sBvGZ
+var DescribeEphemerisResponse_suppliedData = &sHftr
+var DescribeEphemerisResponse_invalidReason = &sDrHa
+var DescribeEphemerisResponse_errorReasons = &sGPWA
+
+var GetAgentConfigurationRequest = &sFBb8
+var GetAgentConfigurationRequest_agentId = &spfAF
+
+var GetAgentConfigurationResponse = &sKmtJ
+var GetAgentConfigurationResponse_agentId = &sUmks
+var GetAgentConfigurationResponse_taskingDocument = &sqtO5
+
+var GetAgentTaskResponseUrlRequest = &sIFKp
+var GetAgentTaskResponseUrlRequest_agentId = &skIiG
+var GetAgentTaskResponseUrlRequest_taskId = &sYdtw
+
+var GetAgentTaskResponseUrlResponse = &sR3f0
+var GetAgentTaskResponseUrlResponse_agentId = &ssuIG
+var GetAgentTaskResponseUrlResponse_taskId = &sJjX8
+var GetAgentTaskResponseUrlResponse_presignedLogUrl = &sC3Wd
+
+var GetConfigRequest = &s5DL2
+var GetConfigRequest_configId = &sh2zu
+var GetConfigRequest_configType = &s4Ruf
+
+var GetConfigResponse = &s2uQP
+var GetConfigResponse_configId = &sSOFG
+var GetConfigResponse_configArn = &sZB28
+var GetConfigResponse_name = &sd7Ic
+var GetConfigResponse_configType = &sZ2TJ
+var GetConfigResponse_configData = &sqhYr
+var GetConfigResponse_tags = &swQqK
+
+var GetDataflowEndpointGroupRequest = &sYupS
+var GetDataflowEndpointGroupRequest_dataflowEndpointGroupId = &soMlo
+
+var GetDataflowEndpointGroupResponse = &sGRPP
+var GetDataflowEndpointGroupResponse_dataflowEndpointGroupId = &sdRba
+var GetDataflowEndpointGroupResponse_dataflowEndpointGroupArn = &sj08y
+var GetDataflowEndpointGroupResponse_endpointsDetails = &s0WyP
+var GetDataflowEndpointGroupResponse_tags = &scscb
+var GetDataflowEndpointGroupResponse_contactPrePassDurationSeconds = &ssqc5
+var GetDataflowEndpointGroupResponse_contactPostPassDurationSeconds = &sAuAp
+
+var GetMinuteUsageRequest = &s9WDT
+var GetMinuteUsageRequest_month = &sVQFK
+var GetMinuteUsageRequest_year = &sKhrg
+
+var GetMinuteUsageResponse = &s6Zwu
+var GetMinuteUsageResponse_isReservedMinutesCustomer = &soiy7
+var GetMinuteUsageResponse_totalReservedMinuteAllocation = &snC85
+var GetMinuteUsageResponse_upcomingMinutesScheduled = &sJbQI
+var GetMinuteUsageResponse_totalScheduledMinutes = &s58ts
+var GetMinuteUsageResponse_estimatedMinutesRemaining = &sM5rH
+
+var GetMissionProfileRequest = &sOPNP
+var GetMissionProfileRequest_missionProfileId = &siLSG
+
+var GetMissionProfileResponse = &snfOV
+var GetMissionProfileResponse_missionProfileId = &sB9jy
+var GetMissionProfileResponse_missionProfileArn = &sOfOd
+var GetMissionProfileResponse_name = &sOBUX
+var GetMissionProfileResponse_region = &sk8NG
+var GetMissionProfileResponse_contactPrePassDurationSeconds = &sXRUy
+var GetMissionProfileResponse_contactPostPassDurationSeconds = &sfmdb
+var GetMissionProfileResponse_minimumViableContactDurationSeconds = &stVeo
+var GetMissionProfileResponse_dataflowEdges = &sgJgZ
+var GetMissionProfileResponse_trackingConfigArn = &sDHMH
+var GetMissionProfileResponse_telemetrySinkConfigArn = &shs29
+var GetMissionProfileResponse_tags = &s9bew
+var GetMissionProfileResponse_streamsKmsKey = &sgaLU
+var GetMissionProfileResponse_streamsKmsRole = &s8xBR
+
+var GetSatelliteRequest = &sUPQW
+var GetSatelliteRequest_satelliteId = &sG6G0
+
+var GetSatelliteResponse = &s1v7i
+var GetSatelliteResponse_satelliteId = &skFnC
+var GetSatelliteResponse_satelliteArn = &sMxVh
+var GetSatelliteResponse_noradSatelliteID = &s5ljU
+var GetSatelliteResponse_groundStations = &sHwJN
+var GetSatelliteResponse_currentEphemeris = &sWIQh
+
+var ListAntennasRequest = &st354
+var ListAntennasRequest_groundStationId = &sMeSj
+var ListAntennasRequest_maxResults = &sWN5W
+var ListAntennasRequest_nextToken = &sA7dC
+
+var ListAntennasResponse = &sQoU6
+var ListAntennasResponse_antennaList = &s8ixq
+var ListAntennasResponse_nextToken = &siQvU
+
+var ListConfigsRequest = &sS5jF
+var ListConfigsRequest_maxResults = &sAawB
+var ListConfigsRequest_nextToken = &siqzY
+
+var ListConfigsResponse = &s9XSe
+var ListConfigsResponse_nextToken = &sIlZC
+var ListConfigsResponse_configList = &sY1r4
+
+var ListContactsRequest = &sHT4g
+var ListContactsRequest_maxResults = &soJvm
+var ListContactsRequest_nextToken = &s7lXa
+var ListContactsRequest_statusList = &sDiaV
+var ListContactsRequest_startTime = &sFgOq
+var ListContactsRequest_endTime = &soxbS
+var ListContactsRequest_groundStation = &ssMxH
+var ListContactsRequest_satelliteArn = &sWfUF
+var ListContactsRequest_missionProfileArn = &sS9YO
+var ListContactsRequest_ephemeris = &sU5yc
+
+var ListContactsResponse = &s3NIs
+var ListContactsResponse_nextToken = &sNtXr
+var ListContactsResponse_contactList = &sDDjx
+
+var ListContactVersionsRequest = &sgYTN
+var ListContactVersionsRequest_contactId = &sqk7B
+var ListContactVersionsRequest_maxResults = &szi4f
+var ListContactVersionsRequest_nextToken = &shGgx
+
+var ListContactVersionsResponse = &sNpSS
+var ListContactVersionsResponse_nextToken = &s0s4s
+var ListContactVersionsResponse_contactVersionsList = &s1maf
+
+var ListDataflowEndpointGroupsRequest = &sW1gh
+var ListDataflowEndpointGroupsRequest_maxResults = &s2Lms
+var ListDataflowEndpointGroupsRequest_nextToken = &sC9gi
+
+var ListDataflowEndpointGroupsResponse = &sW9e9
+var ListDataflowEndpointGroupsResponse_nextToken = &snVLA
+var ListDataflowEndpointGroupsResponse_dataflowEndpointGroupList = &s3inu
+
+var ListEphemeridesRequest = &spHWp
+var ListEphemeridesRequest_satelliteId = &sBltB
+var ListEphemeridesRequest_ephemerisType = &sota8
+var ListEphemeridesRequest_startTime = &sSXRv
+var ListEphemeridesRequest_endTime = &sezDO
+var ListEphemeridesRequest_statusList = &s7gRr
+var ListEphemeridesRequest_maxResults = &sw6Ta
+var ListEphemeridesRequest_nextToken = &sda6o
+
+var ListEphemeridesResponse = &sFyGy
+var ListEphemeridesResponse_nextToken = &s7at0
+var ListEphemeridesResponse_ephemerides = &sgUI0
+
+var ListGroundStationReservationsRequest = &sYiIz
+var ListGroundStationReservationsRequest_groundStationId = &sR1Sm
+var ListGroundStationReservationsRequest_startTime = &sZFUE
+var ListGroundStationReservationsRequest_endTime = &sAhUu
+var ListGroundStationReservationsRequest_reservationTypes = &szrjV
+var ListGroundStationReservationsRequest_maxResults = &scu8y
+var ListGroundStationReservationsRequest_nextToken = &sgBAB
+
+var ListGroundStationReservationsResponse = &sNj5c
+var ListGroundStationReservationsResponse_reservationList = &slQrA
+var ListGroundStationReservationsResponse_nextToken = &sTcle
+
+var ListGroundStationsRequest = &ss6Al
+var ListGroundStationsRequest_satelliteId = &sEeoU
+var ListGroundStationsRequest_maxResults = &soNtD
+var ListGroundStationsRequest_nextToken = &srq2h
+
+var ListGroundStationsResponse = &sQqoq
+var ListGroundStationsResponse_nextToken = &sUNQo
+var ListGroundStationsResponse_groundStationList = &sKhLP
+
+var ListMissionProfilesRequest = &shc12
+var ListMissionProfilesRequest_maxResults = &so64x
+var ListMissionProfilesRequest_nextToken = &sY8EH
+
+var ListMissionProfilesResponse = &sGHiU
+var ListMissionProfilesResponse_nextToken = &sXEG5
+var ListMissionProfilesResponse_missionProfileList = &sRw9D
+
+var ListSatellitesRequest = &sPW4w
+var ListSatellitesRequest_maxResults = &sZ1my
+var ListSatellitesRequest_nextToken = &svSHs
+
+var ListSatellitesResponse = &sxUiU
+var ListSatellitesResponse_nextToken = &sga69
+var ListSatellitesResponse_satellites = &sGt4h
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var RegisterAgentRequest = &sRtIG
+var RegisterAgentRequest_discoveryData = &syNOC
+var RegisterAgentRequest_agentDetails = &sy9ci
+var RegisterAgentRequest_tags = &sHxFW
+
+var RegisterAgentResponse = &sDz5c
+var RegisterAgentResponse_agentId = &s2O6j
+
+var ReserveContactRequest = &sTByI
+var ReserveContactRequest_missionProfileArn = &sBQWC
+var ReserveContactRequest_satelliteArn = &sxfQN
+var ReserveContactRequest_startTime = &sjYHa
+var ReserveContactRequest_endTime = &svmES
+var ReserveContactRequest_groundStation = &seG3a
+var ReserveContactRequest_tags = &sPCvP
+var ReserveContactRequest_trackingOverrides = &sBi6O
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateAgentStatusRequest = &szP3R
+var UpdateAgentStatusRequest_agentId = &sLfr3
+var UpdateAgentStatusRequest_taskId = &sa6Mu
+var UpdateAgentStatusRequest_aggregateStatus = &s6dFU
+var UpdateAgentStatusRequest_componentStatuses = &sGsQI
+
+var UpdateAgentStatusResponse = &sRjBH
+var UpdateAgentStatusResponse_agentId = &s47An
+
+var UpdateConfigRequest = &s45K5
+var UpdateConfigRequest_configId = &sqoFQ
+var UpdateConfigRequest_name = &sjgjx
+var UpdateConfigRequest_configType = &sOUwQ
+var UpdateConfigRequest_configData = &suCBW
+
+var UpdateContactRequest = &s4U01
+var UpdateContactRequest_contactId = &scKdG
+var UpdateContactRequest_clientToken = &sAsPD
+var UpdateContactRequest_trackingOverrides = &scBA2
+var UpdateContactRequest_satelliteArn = &sSc2U
+
+var UpdateContactResponse = &s49dQ
+var UpdateContactResponse_contactId = &sV1Ca
+var UpdateContactResponse_versionId = &s3Bq5
+
+var UpdateEphemerisRequest = &sTbMd
+var UpdateEphemerisRequest_ephemerisId = &spY0O
+var UpdateEphemerisRequest_enabled = &sNLno
+var UpdateEphemerisRequest_name = &sqXA6
+var UpdateEphemerisRequest_priority = &sBIDs
+
+var UpdateMissionProfileRequest = &sP0HS
+var UpdateMissionProfileRequest_missionProfileId = &ssFUh
+var UpdateMissionProfileRequest_name = &sUiXX
+var UpdateMissionProfileRequest_contactPrePassDurationSeconds = &sgQFs
+var UpdateMissionProfileRequest_contactPostPassDurationSeconds = &sPXFw
+var UpdateMissionProfileRequest_minimumViableContactDurationSeconds = &siQSi
+var UpdateMissionProfileRequest_dataflowEdges = &sTNsD
+var UpdateMissionProfileRequest_trackingConfigArn = &sFzYO
+var UpdateMissionProfileRequest_telemetrySinkConfigArn = &sN4eN
+var UpdateMissionProfileRequest_streamsKmsKey = &sU7N2
+var UpdateMissionProfileRequest_streamsKmsRole = &sBLCr
+
+var GroundStation = &smithy.ServiceSchema{Schema: &s2cyQ, Version: "2019-05-23"}

@@ -95,7 +95,9 @@ func (v *ListResourceSetResourcesOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ListResourceSetResourcesOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeResourceList(s, schemas.ListResourceSetResourcesResponse_Items, v.Items)
+	if v.Items != nil {
+		serializeResourceList(s, schemas.ListResourceSetResourcesResponse_Items, v.Items)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListResourceSetResourcesResponse_NextToken, *v.NextToken)
 	}
@@ -127,6 +129,9 @@ func (c *Client) addOperationListResourceSetResourcesMiddlewares(stack *middlewa
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

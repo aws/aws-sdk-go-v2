@@ -1,0 +1,5 @@
+PATCH /apps/__AppName__/environments/__EnvironmentName__/aliases/__AliasName__
+
+Content-Type: application/json
+
+{"GradualRolloutConfig":{"PresetConfig":{"Preset":"ALL_AT_ONCE"}},"RoutingConfig":[{"DeploymentId":"__DeploymentId__","Weight":1},{"DeploymentId":"__DeploymentId__","Weight":1}]}

@@ -1,0 +1,7 @@
+GET /__Key__?part=&partNumber=1&uploadId=__UploadId__
+
+Range: __Range__
+X-Amz-Checksum-Mode: ENABLED
+X-Amz-Expected-Bucket-Owner: __ExpectedBucketOwner__
+X-Amz-Request-Payer: requester
+

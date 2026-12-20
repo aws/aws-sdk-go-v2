@@ -32,7 +32,9 @@ func (v *As2AsyncMdnConnectorConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *As2AsyncMdnConnectorConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAs2AsyncMdnServerIds(s, schemas.As2AsyncMdnConnectorConfig_ServerIds, v.ServerIds)
+	if v.ServerIds != nil {
+		serializeAs2AsyncMdnServerIds(s, schemas.As2AsyncMdnConnectorConfig_ServerIds, v.ServerIds)
+	}
 	if v.Url != nil {
 		s.WriteString(schemas.As2AsyncMdnConnectorConfig_Url, *v.Url)
 	}
@@ -937,7 +939,9 @@ func (v *DescribedAccess) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.HomeDirectory != nil {
 		s.WriteString(schemas.DescribedAccess_HomeDirectory, *v.HomeDirectory)
 	}
-	serializeHomeDirectoryMappings(s, schemas.DescribedAccess_HomeDirectoryMappings, v.HomeDirectoryMappings)
+	if v.HomeDirectoryMappings != nil {
+		serializeHomeDirectoryMappings(s, schemas.DescribedAccess_HomeDirectoryMappings, v.HomeDirectoryMappings)
+	}
 	if v.HomeDirectoryType != "" {
 		s.WriteString(schemas.DescribedAccess_HomeDirectoryType, string(v.HomeDirectoryType))
 	}
@@ -1136,7 +1140,9 @@ func (v *DescribedAgreement) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Status != "" {
 		s.WriteString(schemas.DescribedAgreement_Status, string(v.Status))
 	}
-	serializeTags(s, schemas.DescribedAgreement_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTags(s, schemas.DescribedAgreement_Tags, v.Tags)
+	}
 }
 func (v *DescribedAgreement) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DescribedAgreement, func(s *smithy.Schema) error {
@@ -1307,7 +1313,9 @@ func (v *DescribedCertificate) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Status != "" {
 		s.WriteString(schemas.DescribedCertificate_Status, string(v.Status))
 	}
-	serializeTags(s, schemas.DescribedCertificate_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTags(s, schemas.DescribedCertificate_Tags, v.Tags)
+	}
 	if v.Type != "" {
 		s.WriteString(schemas.DescribedCertificate_Type, string(v.Type))
 	}
@@ -1502,7 +1510,9 @@ func (v *DescribedConnector) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ConnectorId != nil {
 		s.WriteString(schemas.DescribedConnector_ConnectorId, *v.ConnectorId)
 	}
-	serializeDescribedConnectorEgressConfig(s, schemas.DescribedConnector_EgressConfig, v.EgressConfig)
+	if v.EgressConfig != nil {
+		serializeDescribedConnectorEgressConfig(s, schemas.DescribedConnector_EgressConfig, v.EgressConfig)
+	}
 	if v.EgressType != "" {
 		s.WriteString(schemas.DescribedConnector_EgressType, string(v.EgressType))
 	}
@@ -1518,7 +1528,9 @@ func (v *DescribedConnector) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SecurityPolicyName != nil {
 		s.WriteString(schemas.DescribedConnector_SecurityPolicyName, *v.SecurityPolicyName)
 	}
-	serializeServiceManagedEgressIpAddresses(s, schemas.DescribedConnector_ServiceManagedEgressIpAddresses, v.ServiceManagedEgressIpAddresses)
+	if v.ServiceManagedEgressIpAddresses != nil {
+		serializeServiceManagedEgressIpAddresses(s, schemas.DescribedConnector_ServiceManagedEgressIpAddresses, v.ServiceManagedEgressIpAddresses)
+	}
 	if v.SftpConfig != nil {
 		s.WriteStruct(schemas.DescribedConnector_SftpConfig)
 		v.SftpConfig.SerializeMembers(s)
@@ -1527,7 +1539,9 @@ func (v *DescribedConnector) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Status != "" {
 		s.WriteString(schemas.DescribedConnector_Status, string(v.Status))
 	}
-	serializeTags(s, schemas.DescribedConnector_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTags(s, schemas.DescribedConnector_Tags, v.Tags)
+	}
 	if v.Url != nil {
 		s.WriteString(schemas.DescribedConnector_Url, *v.Url)
 	}
@@ -1809,6 +1823,14 @@ type DescribedHostKey struct {
 	// A unique identifier for the host key.
 	HostKeyId *string
 
+	// The ARN of the Secrets Manager secret that stores the host key material, when
+	// StorageType is SECRETS_MANAGER .
+	SecretId *string
+
+	// Specifies whether the host key is stored by Transfer Family ( SERVICE_MANAGED )
+	// or in Secrets Manager ( SECRETS_MANAGER ).
+	StorageType HostKeyStorageType
+
 	// Key-value pairs that can be used to group and search for host keys.
 	Tags []Tag
 
@@ -1851,7 +1873,15 @@ func (v *DescribedHostKey) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.HostKeyId != nil {
 		s.WriteString(schemas.DescribedHostKey_HostKeyId, *v.HostKeyId)
 	}
-	serializeTags(s, schemas.DescribedHostKey_Tags, v.Tags)
+	if v.SecretId != nil {
+		s.WriteString(schemas.DescribedHostKey_SecretId, *v.SecretId)
+	}
+	if v.StorageType != "" {
+		s.WriteString(schemas.DescribedHostKey_StorageType, string(v.StorageType))
+	}
+	if v.Tags != nil {
+		serializeTags(s, schemas.DescribedHostKey_Tags, v.Tags)
+	}
 	if v.Type != nil {
 		s.WriteString(schemas.DescribedHostKey_Type, *v.Type)
 	}
@@ -1874,6 +1904,16 @@ func (v *DescribedHostKey) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.DescribedHostKey_HostKeyId:
 			v.HostKeyId = new(string)
 			return d.ReadString(schemas.DescribedHostKey_HostKeyId, v.HostKeyId)
+		case schemas.DescribedHostKey_SecretId:
+			v.SecretId = new(string)
+			return d.ReadString(schemas.DescribedHostKey_SecretId, v.SecretId)
+		case schemas.DescribedHostKey_StorageType:
+			var ev string
+			if err := d.ReadString(schemas.DescribedHostKey_StorageType, &ev); err != nil {
+				return err
+			}
+			v.StorageType = HostKeyStorageType(ev)
+			return nil
 		case schemas.DescribedHostKey_Tags:
 			return deserializeTags(d, schemas.DescribedHostKey_Tags, &v.Tags)
 		case schemas.DescribedHostKey_Type:
@@ -1982,14 +2022,18 @@ func (v *DescribedProfile) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.As2Id != nil {
 		s.WriteString(schemas.DescribedProfile_As2Id, *v.As2Id)
 	}
-	serializeCertificateIds(s, schemas.DescribedProfile_CertificateIds, v.CertificateIds)
+	if v.CertificateIds != nil {
+		serializeCertificateIds(s, schemas.DescribedProfile_CertificateIds, v.CertificateIds)
+	}
 	if v.ProfileId != nil {
 		s.WriteString(schemas.DescribedProfile_ProfileId, *v.ProfileId)
 	}
 	if v.ProfileType != "" {
 		s.WriteString(schemas.DescribedProfile_ProfileType, string(v.ProfileType))
 	}
-	serializeTags(s, schemas.DescribedProfile_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTags(s, schemas.DescribedProfile_Tags, v.Tags)
+	}
 }
 func (v *DescribedProfile) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DescribedProfile, func(s *smithy.Schema) error {
@@ -2081,15 +2125,27 @@ func (v *DescribedSecurityPolicy) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Fips != nil {
 		s.WriteBool(schemas.DescribedSecurityPolicy_Fips, *v.Fips)
 	}
-	serializeSecurityPolicyProtocols(s, schemas.DescribedSecurityPolicy_Protocols, v.Protocols)
+	if v.Protocols != nil {
+		serializeSecurityPolicyProtocols(s, schemas.DescribedSecurityPolicy_Protocols, v.Protocols)
+	}
 	if v.SecurityPolicyName != nil {
 		s.WriteString(schemas.DescribedSecurityPolicy_SecurityPolicyName, *v.SecurityPolicyName)
 	}
-	serializeSecurityPolicyOptions(s, schemas.DescribedSecurityPolicy_SshCiphers, v.SshCiphers)
-	serializeSecurityPolicyOptions(s, schemas.DescribedSecurityPolicy_SshHostKeyAlgorithms, v.SshHostKeyAlgorithms)
-	serializeSecurityPolicyOptions(s, schemas.DescribedSecurityPolicy_SshKexs, v.SshKexs)
-	serializeSecurityPolicyOptions(s, schemas.DescribedSecurityPolicy_SshMacs, v.SshMacs)
-	serializeSecurityPolicyOptions(s, schemas.DescribedSecurityPolicy_TlsCiphers, v.TlsCiphers)
+	if v.SshCiphers != nil {
+		serializeSecurityPolicyOptions(s, schemas.DescribedSecurityPolicy_SshCiphers, v.SshCiphers)
+	}
+	if v.SshHostKeyAlgorithms != nil {
+		serializeSecurityPolicyOptions(s, schemas.DescribedSecurityPolicy_SshHostKeyAlgorithms, v.SshHostKeyAlgorithms)
+	}
+	if v.SshKexs != nil {
+		serializeSecurityPolicyOptions(s, schemas.DescribedSecurityPolicy_SshKexs, v.SshKexs)
+	}
+	if v.SshMacs != nil {
+		serializeSecurityPolicyOptions(s, schemas.DescribedSecurityPolicy_SshMacs, v.SshMacs)
+	}
+	if v.TlsCiphers != nil {
+		serializeSecurityPolicyOptions(s, schemas.DescribedSecurityPolicy_TlsCiphers, v.TlsCiphers)
+	}
 	if v.Type != "" {
 		s.WriteString(schemas.DescribedSecurityPolicy_Type, string(v.Type))
 	}
@@ -2253,6 +2309,9 @@ type DescribedServer struct {
 	//   CloudWatch Logs, so that you can determine when the client is making a SETSTAT
 	//   call.
 	//
+	//   - To specify which ports your Transfer Family server listens to, use the
+	//   SftpPorts parameter.
+	//
 	//   - To determine whether your Transfer Family server resumes recent, negotiated
 	//   sessions through a unique session ID, use the TlsSessionResumptionMode
 	//   parameter.
@@ -2327,7 +2386,7 @@ type DescribedServer struct {
 	// To specify a log group, you must provide the ARN for an existing log group. In
 	// this case, the format of the log group is as follows:
 	//
-	//     arn:aws:logs:region-name:amazon-account-id:log-group:log-group-name:*
+	//     arn:partition:logs:region-name:amazon-account-id:log-group:log-group-name:*
 	//
 	// For example, arn:aws:logs:us-east-1:111122223333:log-group:mytestgroup:*
 	//
@@ -2368,7 +2427,9 @@ func (v *DescribedServer) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Arn != nil {
 		s.WriteString(schemas.DescribedServer_Arn, *v.Arn)
 	}
-	serializeServiceManagedEgressIpAddresses(s, schemas.DescribedServer_As2ServiceManagedEgressIpAddresses, v.As2ServiceManagedEgressIpAddresses)
+	if v.As2ServiceManagedEgressIpAddresses != nil {
+		serializeServiceManagedEgressIpAddresses(s, schemas.DescribedServer_As2ServiceManagedEgressIpAddresses, v.As2ServiceManagedEgressIpAddresses)
+	}
 	if v.Certificate != nil {
 		s.WriteString(schemas.DescribedServer_Certificate, *v.Certificate)
 	}
@@ -2411,7 +2472,9 @@ func (v *DescribedServer) SerializeMembers(s smithy.ShapeSerializer) {
 		v.ProtocolDetails.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeProtocols(s, schemas.DescribedServer_Protocols, v.Protocols)
+	if v.Protocols != nil {
+		serializeProtocols(s, schemas.DescribedServer_Protocols, v.Protocols)
+	}
 	if v.S3StorageOptions != nil {
 		s.WriteStruct(schemas.DescribedServer_S3StorageOptions)
 		v.S3StorageOptions.SerializeMembers(s)
@@ -2426,8 +2489,12 @@ func (v *DescribedServer) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.State != "" {
 		s.WriteString(schemas.DescribedServer_State, string(v.State))
 	}
-	serializeStructuredLogDestinations(s, schemas.DescribedServer_StructuredLogDestinations, v.StructuredLogDestinations)
-	serializeTags(s, schemas.DescribedServer_Tags, v.Tags)
+	if v.StructuredLogDestinations != nil {
+		serializeStructuredLogDestinations(s, schemas.DescribedServer_StructuredLogDestinations, v.StructuredLogDestinations)
+	}
+	if v.Tags != nil {
+		serializeTags(s, schemas.DescribedServer_Tags, v.Tags)
+	}
 	if v.UserCount != nil {
 		s.WriteInt32(schemas.DescribedServer_UserCount, *v.UserCount)
 	}
@@ -2631,7 +2698,9 @@ func (v *DescribedUser) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.HomeDirectory != nil {
 		s.WriteString(schemas.DescribedUser_HomeDirectory, *v.HomeDirectory)
 	}
-	serializeHomeDirectoryMappings(s, schemas.DescribedUser_HomeDirectoryMappings, v.HomeDirectoryMappings)
+	if v.HomeDirectoryMappings != nil {
+		serializeHomeDirectoryMappings(s, schemas.DescribedUser_HomeDirectoryMappings, v.HomeDirectoryMappings)
+	}
 	if v.HomeDirectoryType != "" {
 		s.WriteString(schemas.DescribedUser_HomeDirectoryType, string(v.HomeDirectoryType))
 	}
@@ -2646,8 +2715,12 @@ func (v *DescribedUser) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Role != nil {
 		s.WriteString(schemas.DescribedUser_Role, *v.Role)
 	}
-	serializeSshPublicKeys(s, schemas.DescribedUser_SshPublicKeys, v.SshPublicKeys)
-	serializeTags(s, schemas.DescribedUser_Tags, v.Tags)
+	if v.SshPublicKeys != nil {
+		serializeSshPublicKeys(s, schemas.DescribedUser_SshPublicKeys, v.SshPublicKeys)
+	}
+	if v.Tags != nil {
+		serializeTags(s, schemas.DescribedUser_Tags, v.Tags)
+	}
 	if v.UserName != nil {
 		s.WriteString(schemas.DescribedUser_UserName, *v.UserName)
 	}
@@ -2759,12 +2832,18 @@ func (v *DescribedWebApp) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Arn != nil {
 		s.WriteString(schemas.DescribedWebApp_Arn, *v.Arn)
 	}
-	serializeDescribedWebAppEndpointDetails(s, schemas.DescribedWebApp_DescribedEndpointDetails, v.DescribedEndpointDetails)
-	serializeDescribedWebAppIdentityProviderDetails(s, schemas.DescribedWebApp_DescribedIdentityProviderDetails, v.DescribedIdentityProviderDetails)
+	if v.DescribedEndpointDetails != nil {
+		serializeDescribedWebAppEndpointDetails(s, schemas.DescribedWebApp_DescribedEndpointDetails, v.DescribedEndpointDetails)
+	}
+	if v.DescribedIdentityProviderDetails != nil {
+		serializeDescribedWebAppIdentityProviderDetails(s, schemas.DescribedWebApp_DescribedIdentityProviderDetails, v.DescribedIdentityProviderDetails)
+	}
 	if v.EndpointType != "" {
 		s.WriteString(schemas.DescribedWebApp_EndpointType, string(v.EndpointType))
 	}
-	serializeTags(s, schemas.DescribedWebApp_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTags(s, schemas.DescribedWebApp_Tags, v.Tags)
+	}
 	if v.WebAppEndpoint != nil {
 		s.WriteString(schemas.DescribedWebApp_WebAppEndpoint, *v.WebAppEndpoint)
 	}
@@ -2774,7 +2853,9 @@ func (v *DescribedWebApp) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.WebAppId != nil {
 		s.WriteString(schemas.DescribedWebApp_WebAppId, *v.WebAppId)
 	}
-	serializeWebAppUnits(s, schemas.DescribedWebApp_WebAppUnits, v.WebAppUnits)
+	if v.WebAppUnits != nil {
+		serializeWebAppUnits(s, schemas.DescribedWebApp_WebAppUnits, v.WebAppUnits)
+	}
 }
 func (v *DescribedWebApp) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DescribedWebApp, func(s *smithy.Schema) error {
@@ -2970,7 +3051,9 @@ func (v *DescribedWebAppVpcConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DescribedWebAppVpcConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSubnetIds(s, schemas.DescribedWebAppVpcConfig_SubnetIds, v.SubnetIds)
+	if v.SubnetIds != nil {
+		serializeSubnetIds(s, schemas.DescribedWebAppVpcConfig_SubnetIds, v.SubnetIds)
+	}
 	if v.VpcEndpointId != nil {
 		s.WriteString(schemas.DescribedWebAppVpcConfig_VpcEndpointId, *v.VpcEndpointId)
 	}
@@ -3012,6 +3095,16 @@ type DescribedWorkflow struct {
 	// Specifies the details for the steps that are in the specified workflow.
 	Steps []WorkflowStep
 
+	// Specifies the log groups to which your workflow logs are sent.
+	//
+	// To specify a log group, you must provide the ARN for an existing log group. In
+	// this case, the format of the log group is as follows:
+	//
+	//     arn:partition:logs:region-name:amazon-account-id:log-group:log-group-name:*
+	//
+	// For example, arn:aws:logs:us-east-1:111122223333:log-group:mytestgroup:*
+	StructuredLogDestinations []string
+
 	// Key-value pairs that can be used to group and search for workflows. Tags are
 	// metadata attached to workflows for any purpose.
 	Tags []Tag
@@ -3035,9 +3128,18 @@ func (v *DescribedWorkflow) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Description != nil {
 		s.WriteString(schemas.DescribedWorkflow_Description, *v.Description)
 	}
-	serializeWorkflowSteps(s, schemas.DescribedWorkflow_OnExceptionSteps, v.OnExceptionSteps)
-	serializeWorkflowSteps(s, schemas.DescribedWorkflow_Steps, v.Steps)
-	serializeTags(s, schemas.DescribedWorkflow_Tags, v.Tags)
+	if v.OnExceptionSteps != nil {
+		serializeWorkflowSteps(s, schemas.DescribedWorkflow_OnExceptionSteps, v.OnExceptionSteps)
+	}
+	if v.Steps != nil {
+		serializeWorkflowSteps(s, schemas.DescribedWorkflow_Steps, v.Steps)
+	}
+	if v.StructuredLogDestinations != nil {
+		serializeStructuredLogDestinations(s, schemas.DescribedWorkflow_StructuredLogDestinations, v.StructuredLogDestinations)
+	}
+	if v.Tags != nil {
+		serializeTags(s, schemas.DescribedWorkflow_Tags, v.Tags)
+	}
 	if v.WorkflowId != nil {
 		s.WriteString(schemas.DescribedWorkflow_WorkflowId, *v.WorkflowId)
 	}
@@ -3055,6 +3157,8 @@ func (v *DescribedWorkflow) Deserialize(d smithy.ShapeDeserializer) error {
 			return deserializeWorkflowSteps(d, schemas.DescribedWorkflow_OnExceptionSteps, &v.OnExceptionSteps)
 		case schemas.DescribedWorkflow_Steps:
 			return deserializeWorkflowSteps(d, schemas.DescribedWorkflow_Steps, &v.Steps)
+		case schemas.DescribedWorkflow_StructuredLogDestinations:
+			return deserializeStructuredLogDestinations(d, schemas.DescribedWorkflow_StructuredLogDestinations, &v.StructuredLogDestinations)
 		case schemas.DescribedWorkflow_Tags:
 			return deserializeTags(d, schemas.DescribedWorkflow_Tags, &v.Tags)
 		case schemas.DescribedWorkflow_WorkflowId:
@@ -3215,9 +3319,15 @@ func (v *EndpointDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *EndpointDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAddressAllocationIds(s, schemas.EndpointDetails_AddressAllocationIds, v.AddressAllocationIds)
-	serializeSecurityGroupIds(s, schemas.EndpointDetails_SecurityGroupIds, v.SecurityGroupIds)
-	serializeSubnetIds(s, schemas.EndpointDetails_SubnetIds, v.SubnetIds)
+	if v.AddressAllocationIds != nil {
+		serializeAddressAllocationIds(s, schemas.EndpointDetails_AddressAllocationIds, v.AddressAllocationIds)
+	}
+	if v.SecurityGroupIds != nil {
+		serializeSecurityGroupIds(s, schemas.EndpointDetails_SecurityGroupIds, v.SecurityGroupIds)
+	}
+	if v.SubnetIds != nil {
+		serializeSubnetIds(s, schemas.EndpointDetails_SubnetIds, v.SubnetIds)
+	}
 	if v.VpcEndpointId != nil {
 		s.WriteString(schemas.EndpointDetails_VpcEndpointId, *v.VpcEndpointId)
 	}
@@ -3341,8 +3451,12 @@ func (v *ExecutionResults) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ExecutionResults) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeExecutionStepResults(s, schemas.ExecutionResults_OnExceptionSteps, v.OnExceptionSteps)
-	serializeExecutionStepResults(s, schemas.ExecutionResults_Steps, v.Steps)
+	if v.OnExceptionSteps != nil {
+		serializeExecutionStepResults(s, schemas.ExecutionResults_OnExceptionSteps, v.OnExceptionSteps)
+	}
+	if v.Steps != nil {
+		serializeExecutionStepResults(s, schemas.ExecutionResults_Steps, v.Steps)
+	}
 }
 func (v *ExecutionResults) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ExecutionResults, func(s *smithy.Schema) error {
@@ -4165,6 +4279,14 @@ type ListedHostKey struct {
 	// A unique identifier for the host key.
 	HostKeyId *string
 
+	// The ARN of the Secrets Manager secret that stores the host key material, when
+	// StorageType is SECRETS_MANAGER .
+	SecretId *string
+
+	// Specifies whether the host key is stored by Transfer Family ( SERVICE_MANAGED )
+	// or in Secrets Manager ( SECRETS_MANAGER ).
+	StorageType HostKeyStorageType
+
 	// The encryption algorithm that is used for the host key. The Type parameter is
 	// specified by using one of the following values:
 	//
@@ -4204,6 +4326,12 @@ func (v *ListedHostKey) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.HostKeyId != nil {
 		s.WriteString(schemas.ListedHostKey_HostKeyId, *v.HostKeyId)
 	}
+	if v.SecretId != nil {
+		s.WriteString(schemas.ListedHostKey_SecretId, *v.SecretId)
+	}
+	if v.StorageType != "" {
+		s.WriteString(schemas.ListedHostKey_StorageType, string(v.StorageType))
+	}
 	if v.Type != nil {
 		s.WriteString(schemas.ListedHostKey_Type, *v.Type)
 	}
@@ -4226,6 +4354,16 @@ func (v *ListedHostKey) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.ListedHostKey_HostKeyId:
 			v.HostKeyId = new(string)
 			return d.ReadString(schemas.ListedHostKey_HostKeyId, v.HostKeyId)
+		case schemas.ListedHostKey_SecretId:
+			v.SecretId = new(string)
+			return d.ReadString(schemas.ListedHostKey_SecretId, v.SecretId)
+		case schemas.ListedHostKey_StorageType:
+			var ev string
+			if err := d.ReadString(schemas.ListedHostKey_StorageType, &ev); err != nil {
+				return err
+			}
+			v.StorageType = HostKeyStorageType(ev)
+			return nil
 		case schemas.ListedHostKey_Type:
 			v.Type = new(string)
 			return d.ReadString(schemas.ListedHostKey_Type, v.Type)
@@ -4765,7 +4903,9 @@ func (v *PosixProfile) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Gid != nil {
 		s.WriteInt64(schemas.PosixProfile_Gid, *v.Gid)
 	}
-	serializeSecondaryGids(s, schemas.PosixProfile_SecondaryGids, v.SecondaryGids)
+	if v.SecondaryGids != nil {
+		serializeSecondaryGids(s, schemas.PosixProfile_SecondaryGids, v.SecondaryGids)
+	}
 	if v.Uid != nil {
 		s.WriteInt64(schemas.PosixProfile_Uid, *v.Uid)
 	}
@@ -4862,6 +5002,32 @@ type ProtocolDetails struct {
 	// Transfer Family.
 	SetStatOption SetStatOption
 
+	// A property used with Transfer Family servers that use the SFTP protocol and
+	// have PUBLIC endpoints. This property accepts a list of up to three port
+	// configurations that the service opens on the server endpoint.
+	//
+	// Each entry in the list consists of two parameters, the SftpPort and the
+	// CommunicationMode . The SftpPort takes any integer from 2000 to 65535, or 22.
+	// CommunicationMode can be one of the following options:
+	//
+	//   - SERVER_TALK_FIRST : The server responds to initial TCP connections first.
+	//   Many older clients expect that an SFTP server responds with its server string
+	//   before starting SSH negotiations.
+	//
+	//   - CLIENT_TALK_FIRST : The server responds to the initial TCP connection only
+	//   after receiving a data packet. Most modern clients support this behavior and
+	//   send their client string along with the initial data packets for SSH
+	//   negotiation. Additionally, this mode is more resilient to TCP retransmissions
+	//   that can occur during the initial TCP connection.
+	//
+	// The following is an SftpPorts example for port 2222 with CLIENT_TALK_FIRST .
+	//
+	//     [ { "SftpPort": 2222, "CommunicationMode": "CLIENT_TALK_FIRST" } ]
+	//
+	// If you don't specify any configurations during CreateServer , the service uses
+	// port 22 with SERVER_TALK_FIRST by default.
+	SftpPorts []SftpPortWithOptions
+
 	// A property used with Transfer Family servers that use the FTPS protocol. TLS
 	// Session Resumption provides a mechanism to resume or share a negotiated secret
 	// key between the control and data connection for an FTPS session.
@@ -4898,7 +5064,9 @@ func (v *ProtocolDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ProtocolDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAs2Transports(s, schemas.ProtocolDetails_As2Transports, v.As2Transports)
+	if v.As2Transports != nil {
+		serializeAs2Transports(s, schemas.ProtocolDetails_As2Transports, v.As2Transports)
+	}
 	if v.PassiveIp != nil {
 		s.WriteString(schemas.ProtocolDetails_PassiveIp, *v.PassiveIp)
 	}
@@ -4909,6 +5077,9 @@ func (v *ProtocolDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.SetStatOption != "" {
 		s.WriteString(schemas.ProtocolDetails_SetStatOption, string(v.SetStatOption))
+	}
+	if v.SftpPorts != nil {
+		serializeSftpPorts(s, schemas.ProtocolDetails_SftpPorts, v.SftpPorts)
 	}
 	if v.TlsSessionResumptionMode != "" {
 		s.WriteString(schemas.ProtocolDetails_TlsSessionResumptionMode, string(v.TlsSessionResumptionMode))
@@ -4932,6 +5103,8 @@ func (v *ProtocolDetails) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.SetStatOption = SetStatOption(ev)
 			return nil
+		case schemas.ProtocolDetails_SftpPorts:
+			return deserializeSftpPorts(d, schemas.ProtocolDetails_SftpPorts, &v.SftpPorts)
 		case schemas.ProtocolDetails_TlsSessionResumptionMode:
 			var ev string
 			if err := d.ReadString(schemas.ProtocolDetails_TlsSessionResumptionMode, &ev); err != nil {
@@ -4946,7 +5119,7 @@ func (v *ProtocolDetails) Deserialize(d smithy.ShapeDeserializer) error {
 
 // Contains configuration for PROXY protocol version 2 (PPv2) support on an
 // Transfer Family server. When enabled, Transfer Family reads the added PPv2
-// header from incoming connections to extract the original client IP address. This
+// header from incoming connections to extract the client's source IP address. This
 // address is then available in Amazon CloudWatch Logs entries and is passed to
 // custom identity providers during authentication, enabling IP-based access
 // policies. For more information, see [Working with Network Load Balancers].
@@ -4955,26 +5128,25 @@ func (v *ProtocolDetails) Deserialize(d smithy.ShapeDeserializer) error {
 type ProxyConfig struct {
 
 	// Specifies whether the Transfer Family server requires or ignores a PPv2 header
-	// containing the original client IP address on incoming SFTP connections. If you
+	// containing the client's source IP address on incoming SFTP connections. If you
 	// don't specify a value, the default is NONE
 	//
 	//   - NONE : the server reads and ignores any PPv2 header on incoming SFTP
 	//   connections. This is the default value. Use this value when your SFTP server is
-	//   not behind an NLB, or when you do not need to preserve client source IP
-	//   addresses through an NLB.
+	//   not behind an NLB, or when you do not need to preserve the client's source IP
+	//   address through an NLB.
 	//
 	//   - PROXY_PROTOCOL_V2_ENFORCED : the server requires a valid PPv2 header on
 	//   every incoming SFTP connection. When a valid header is present, the server
-	//   applies it and uses the client IP address from the header. If a connection
+	//   applies it and uses the source IP address from the header. If a connection
 	//   arrives without a PPv2 header, the server refuses the connection and logs an
 	//   error to Amazon CloudWatch Logs indicating that the expected PPv2 header was
 	//   missing. Use this value when your SFTP server is behind an NLB with PPv2 enabled
 	//   on the target group.
 	//
-	// When you enable PROXY_PROTOCOL_V2_ENFORCED , the server trusts the source IP
-	//   address in the PPv2 header. You must configure security groups on your server's
-	//   VPC endpoint to restrict inbound traffic to only the NLB's private IP addresses.
-	//   For the full requirements, see [Working with Network Load Balancers].
+	// With PROXY_PROTOCOL_V2_ENFORCED you must restrict the server's VPC endpoint
+	//   security group to allow inbound traffic only via the trusted NLB. For more
+	//   information, see [Working with Network Load Balancers].
 	//
 	// [Working with Network Load Balancers]: https://docs.aws.amazon.com/transfer/latest/userguide/working-with-nlb.html
 	SftpMode ProxyMode
@@ -5336,8 +5508,12 @@ func (v *SftpConnectorConfig) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.MaxConcurrentConnections != nil {
 		s.WriteInt32(schemas.SftpConnectorConfig_MaxConcurrentConnections, *v.MaxConcurrentConnections)
 	}
-	serializeSecretVersionStageList(s, schemas.SftpConnectorConfig_OrderedUserSecretVersionStages, v.OrderedUserSecretVersionStages)
-	serializeSftpConnectorTrustedHostKeyList(s, schemas.SftpConnectorConfig_TrustedHostKeys, v.TrustedHostKeys)
+	if v.OrderedUserSecretVersionStages != nil {
+		serializeSecretVersionStageList(s, schemas.SftpConnectorConfig_OrderedUserSecretVersionStages, v.OrderedUserSecretVersionStages)
+	}
+	if v.TrustedHostKeys != nil {
+		serializeSftpConnectorTrustedHostKeyList(s, schemas.SftpConnectorConfig_TrustedHostKeys, v.TrustedHostKeys)
+	}
 	if v.UserSecretId != nil {
 		s.WriteString(schemas.SftpConnectorConfig_UserSecretId, *v.UserSecretId)
 	}
@@ -5389,6 +5565,60 @@ func (v *SftpConnectorConnectionDetails) Deserialize(d smithy.ShapeDeserializer)
 		case schemas.SftpConnectorConnectionDetails_HostKey:
 			v.HostKey = new(string)
 			return d.ReadString(schemas.SftpConnectorConnectionDetails_HostKey, v.HostKey)
+		}
+		return nil
+	})
+}
+
+// Specifies the configuration for a single SFTP port on a Transfer Family server
+// that uses the SFTP protocol and has a PUBLIC endpoint. Each entry in the
+// SftpPorts list is an SftpPortWithOptions object that pairs a port number with a
+// communication mode.
+type SftpPortWithOptions struct {
+
+	// The port on which the Transfer Family server listens for SFTP connections.
+	// Specify any integer from 2000 to 65535, or 22. This value is required for each
+	// entry in the SftpPorts list.
+	//
+	// This member is required.
+	SftpPort *int32
+
+	// Determines whether the server or the client sends data first when a client
+	// establishes an SFTP connection on this port. Valid values are SERVER_TALK_FIRST
+	// and CLIENT_TALK_FIRST . For a description of each mode, see the SftpPorts
+	// property. This value is optional.
+	CommunicationMode CommunicationMode
+
+	noSmithyDocumentSerde
+}
+
+func (v *SftpPortWithOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SftpPortWithOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SftpPortWithOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CommunicationMode != "" {
+		s.WriteString(schemas.SftpPortWithOptions_CommunicationMode, string(v.CommunicationMode))
+	}
+	if v.SftpPort != nil {
+		s.WriteInt32(schemas.SftpPortWithOptions_SftpPort, *v.SftpPort)
+	}
+}
+func (v *SftpPortWithOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SftpPortWithOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SftpPortWithOptions_CommunicationMode:
+			var ev string
+			if err := d.ReadString(schemas.SftpPortWithOptions_CommunicationMode, &ev); err != nil {
+				return err
+			}
+			v.CommunicationMode = CommunicationMode(ev)
+			return nil
+		case schemas.SftpPortWithOptions_SftpPort:
+			v.SftpPort = new(int32)
+			return d.ReadInt32(schemas.SftpPortWithOptions_SftpPort, v.SftpPort)
 		}
 		return nil
 	})
@@ -5543,7 +5773,9 @@ func (v *TagStepDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SourceFileLocation != nil {
 		s.WriteString(schemas.TagStepDetails_SourceFileLocation, *v.SourceFileLocation)
 	}
-	serializeS3Tags(s, schemas.TagStepDetails_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeS3Tags(s, schemas.TagStepDetails_Tags, v.Tags)
+	}
 }
 func (v *TagStepDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TagStepDetails, func(s *smithy.Schema) error {
@@ -5749,7 +5981,9 @@ func (v *UpdateWebAppVpcConfig) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.IpAddressType != "" {
 		s.WriteString(schemas.UpdateWebAppVpcConfig_IpAddressType, string(v.IpAddressType))
 	}
-	serializeSubnetIds(s, schemas.UpdateWebAppVpcConfig_SubnetIds, v.SubnetIds)
+	if v.SubnetIds != nil {
+		serializeSubnetIds(s, schemas.UpdateWebAppVpcConfig_SubnetIds, v.SubnetIds)
+	}
 }
 func (v *UpdateWebAppVpcConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.UpdateWebAppVpcConfig, func(s *smithy.Schema) error {
@@ -5940,8 +6174,12 @@ func (v *WebAppVpcConfig) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.IpAddressType != "" {
 		s.WriteString(schemas.WebAppVpcConfig_IpAddressType, string(v.IpAddressType))
 	}
-	serializeSecurityGroupIds(s, schemas.WebAppVpcConfig_SecurityGroupIds, v.SecurityGroupIds)
-	serializeSubnetIds(s, schemas.WebAppVpcConfig_SubnetIds, v.SubnetIds)
+	if v.SecurityGroupIds != nil {
+		serializeSecurityGroupIds(s, schemas.WebAppVpcConfig_SecurityGroupIds, v.SecurityGroupIds)
+	}
+	if v.SubnetIds != nil {
+		serializeSubnetIds(s, schemas.WebAppVpcConfig_SubnetIds, v.SubnetIds)
+	}
 	if v.VpcId != nil {
 		s.WriteString(schemas.WebAppVpcConfig_VpcId, *v.VpcId)
 	}
@@ -6054,8 +6292,12 @@ func (v *WorkflowDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *WorkflowDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeOnPartialUploadWorkflowDetails(s, schemas.WorkflowDetails_OnPartialUpload, v.OnPartialUpload)
-	serializeOnUploadWorkflowDetails(s, schemas.WorkflowDetails_OnUpload, v.OnUpload)
+	if v.OnPartialUpload != nil {
+		serializeOnPartialUploadWorkflowDetails(s, schemas.WorkflowDetails_OnPartialUpload, v.OnPartialUpload)
+	}
+	if v.OnUpload != nil {
+		serializeOnUploadWorkflowDetails(s, schemas.WorkflowDetails_OnUpload, v.OnUpload)
+	}
 }
 func (v *WorkflowDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.WorkflowDetails, func(s *smithy.Schema) error {

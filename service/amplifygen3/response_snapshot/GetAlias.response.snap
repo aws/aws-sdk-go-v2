@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"AliasArn":"__AliasArn__","AliasName":"__AliasName__","CreatedAt":946684800,"GradualRolloutConfig":{"PresetConfig":{"Preset":"ALL_AT_ONCE"}},"GradualRolloutState":{"CurrentStageIndex":1,"EndedAt":946684800,"Schedule":[{"EffectiveAt":946684800,"Weight":1},{"EffectiveAt":946684800,"Weight":1}],"SourceRoutingConfig":[{"DeploymentId":"__DeploymentId__","Weight":1},{"DeploymentId":"__DeploymentId__","Weight":1}],"StartedAt":946684800,"Status":"IN_PROGRESS","TargetRoutingConfig":[{"DeploymentId":"__DeploymentId__","Weight":1},{"DeploymentId":"__DeploymentId__","Weight":1}]},"RoutingConfig":[{"DeploymentId":"__DeploymentId__","Weight":1},{"DeploymentId":"__DeploymentId__","Weight":1}],"Type":"ENVIRONMENT","UpdatedAt":946684800,"Url":"__Url__"}

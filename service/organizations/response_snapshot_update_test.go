@@ -2423,6 +2423,30 @@ func TestUpdateResponseSnapshot_RemoveAccountFromOrganization(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ResendOneTimePasscode(t *testing.T) {
+	want := &ResendOneTimePasscodeOutput{
+		PasscodesRemaining: ptr.Int32(1),
+	}
+	proto := awsjson.New11(schemas.AWSOrganizationsV20161128)
+	opSchema := smithy.NewOperationSchema(schemas.ResendOneTimePasscode, schemas.ResendOneTimePasscodeResponse, schemas.ResendOneTimePasscodeResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ResendOneTimePasscode.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_TagResource(t *testing.T) {
 	want := &TagResourceOutput{}
 	proto := awsjson.New11(schemas.AWSOrganizationsV20161128)
@@ -3362,6 +3386,32 @@ func TestUpdateResponseSnapshot_Error_MasterCannotLeaveOrganizationException(t *
 	}
 	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("MasterCannotLeaveOrganizationException.error", 409, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_OneTimePasscodeResendCooldownException(t *testing.T) {
+	want := &types.OneTimePasscodeResendCooldownException{
+		Message:                 ptr.String("__Message__"),
+		NextPasscodeAvailableAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := awsjson.New11(schemas.AWSOrganizationsV20161128)
+	opSchema := smithy.NewOperationSchema(schemas.ResendOneTimePasscode, schemas.OneTimePasscodeResendCooldownException, schemas.OneTimePasscodeResendCooldownException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("OneTimePasscodeResendCooldownException.error", 409, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }

@@ -11,12 +11,13 @@ import (
 )
 
 // Retrieves the reservation coverage for your account, which you can use to see
-// how much of your Amazon Elastic Compute Cloud, Amazon ElastiCache, Amazon
-// Relational Database Service, or Amazon Redshift usage is covered by a
-// reservation. An organization's management account can see the coverage of the
-// associated member accounts. This supports dimensions, cost categories, and
-// nested expressions. For any time period, you can filter data about reservation
-// usage by the following dimensions:
+// how much of your Amazon Elastic Compute Cloud, Amazon Relational Database
+// Service, Amazon ElastiCache, Amazon MemoryDB, Amazon Redshift, Amazon
+// Elasticsearch Service, or Amazon OpenSearch Service usage a reservation covers.
+// An organization's management account can see the coverage of the associated
+// member accounts. The filter supports dimensions, tags, and cost categories,
+// combined with one level of And or Not . For any time period, you can filter data
+// about reservation usage by the following dimensions:
 //
 //   - AZ
 //
@@ -28,9 +29,9 @@ import (
 //
 //   - INSTANCE_TYPE
 //
-//   - LINKED_ACCOUNT
+//   - INSTANCE_TYPE_FAMILY
 //
-//   - OPERATING_SYSTEM
+//   - LINKED_ACCOUNT
 //
 //   - PLATFORM
 //
@@ -42,8 +43,14 @@ import (
 //
 //   - TENANCY
 //
-// To determine valid values for a dimension, use the GetDimensionValues
-// operation.
+// The dimensions that you can use depend on the service in the SERVICE filter.
+// For details, see Filter .
+//
+// To determine valid values for a dimension, use the GetDimensionValues operation
+// with Context set to COST_AND_USAGE . Coverage filters apply to cost and usage
+// data, so RESERVATIONS values such as Windows or Aurora don't match any coverage
+// data. Use the COST_AND_USAGE spelling, such as Windows (Amazon VPC) or Aurora
+// MySQL .
 func (c *Client) GetReservationCoverage(ctx context.Context, params *GetReservationCoverageInput, optFns ...func(*Options)) (*GetReservationCoverageOutput, error) {
 	if params == nil {
 		params = &GetReservationCoverageInput{}
@@ -73,8 +80,7 @@ type GetReservationCoverageInput struct {
 	// This member is required.
 	TimePeriod *types.DateInterval
 
-	// Filters utilization data by dimensions. You can filter by the following
-	// dimensions:
+	// Filters coverage data by dimensions. You can filter by the following dimensions:
 	//
 	//   - AZ
 	//
@@ -86,9 +92,9 @@ type GetReservationCoverageInput struct {
 	//
 	//   - INSTANCE_TYPE
 	//
-	//   - LINKED_ACCOUNT
+	//   - INSTANCE_TYPE_FAMILY
 	//
-	//   - OPERATING_SYSTEM
+	//   - LINKED_ACCOUNT
 	//
 	//   - PLATFORM
 	//
@@ -96,17 +102,35 @@ type GetReservationCoverageInput struct {
 	//
 	//   - SERVICE
 	//
+	// Supported values for SERVICE are Amazon Elastic Compute Cloud - Compute, Amazon
+	//   Relational Database Service, Amazon ElastiCache, Amazon MemoryDB, Amazon
+	//   Redshift, Amazon Elasticsearch Service, and Amazon OpenSearch Service. You can
+	//   specify up to two SERVICE values.
+	//
 	//   - TAG
 	//
 	//   - TENANCY
 	//
-	// GetReservationCoverage uses the same [Expression] object as the other operations, but only
-	// AND is supported among each dimension. You can nest only one level deep. If
-	// there are multiple values for a dimension, they are OR'd together.
+	// The dimensions that you can use depend on the service in the SERVICE filter.
+	// CACHE_ENGINE applies only to Amazon ElastiCache and Amazon MemoryDB.
+	// DATABASE_ENGINE and DEPLOYMENT_OPTION apply only to Amazon Relational Database
+	// Service. INSTANCE_TYPE_FAMILY , PLATFORM , and TENANCY apply only to Amazon
+	// Elastic Compute Cloud - Compute. If you specify two SERVICE values, use only
+	// dimensions that both services support.
+	//
+	// GetReservationCoverage uses the same [Expression] object as the other operations, with the
+	// following limits. Filter accepts one Dimensions , Tags , or CostCategories
+	// expression, a Not of one of these expressions, or one And of two or more of
+	// these. The operation doesn't support Or , an And inside an And , or a Not
+	// around any other expression.
+	//
+	// Each dimension can appear only once in a filter, including inside a Not . Tags
+	// is the only exception: you can filter on more than one tag key. You can use only
+	// one CostCategories expression. To filter on several values of a dimension, put
+	// them in one expression. The operation ORs multiple values for a dimension
+	// together.
 	//
 	// If you don't provide a SERVICE filter, Cost Explorer defaults to EC2.
-	//
-	// Cost category is also supported.
 	//
 	// [Expression]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html
 	Filter *types.Expression
@@ -121,29 +145,25 @@ type GetReservationCoverageInput struct {
 	// granularities.
 	Granularity types.Granularity
 
-	// You can group the data by the following attributes:
+	// You can group the data by the following attributes. The attributes that you can
+	// use depend on the service in the SERVICE filter. If you don't provide a SERVICE
+	// filter, Cost Explorer uses Amazon Elastic Compute Cloud - Compute.
 	//
-	//   - AZ
+	//   - Amazon Elastic Compute Cloud - Compute: AZ , INSTANCE_TYPE ,
+	//   INSTANCE_TYPE_FAMILY , LINKED_ACCOUNT , PLATFORM , REGION , and TENANCY
 	//
-	//   - CACHE_ENGINE
+	//   - Amazon Relational Database Service: AZ , DATABASE_ENGINE , DEPLOYMENT_OPTION
+	//   , INSTANCE_TYPE , LINKED_ACCOUNT , and REGION
 	//
-	//   - DATABASE_ENGINE
+	//   - Amazon ElastiCache and Amazon MemoryDB: AZ , CACHE_ENGINE , INSTANCE_TYPE ,
+	//   LINKED_ACCOUNT , and REGION
 	//
-	//   - DEPLOYMENT_OPTION
+	//   - Amazon Redshift, Amazon Elasticsearch Service, and Amazon OpenSearch
+	//   Service: AZ , INSTANCE_TYPE , LINKED_ACCOUNT , and REGION
 	//
-	//   - INSTANCE_TYPE
-	//
-	//   - INVOICING_ENTITY
-	//
-	//   - LINKED_ACCOUNT
-	//
-	//   - OPERATING_SYSTEM
-	//
-	//   - PLATFORM
-	//
-	//   - REGION
-	//
-	//   - TENANCY
+	// If you specify two SERVICE values, use only attributes that both services
+	// support. You can specify up to four attributes, and only the DIMENSION type is
+	// supported.
 	GroupBy []types.GroupDefinition
 
 	// The maximum number of objects that you returned for this request. If more
@@ -155,7 +175,10 @@ type GetReservationCoverageInput struct {
 	// The measurement that you want your reservation coverage reported in.
 	//
 	// Valid values are Hour , Unit , and Cost . You can use multiple values in a
-	// request.
+	// request. Hour returns CoverageHours , Unit returns CoverageNormalizedUnits , and
+	// Cost returns CoverageCost . Unit is supported only for Amazon Elastic Compute
+	// Cloud - Compute. If you don't specify Metrics , the response includes only
+	// CoverageHours .
 	Metrics []string
 
 	// The token to retrieve the next set of results. Amazon Web Services provides the
@@ -187,6 +210,7 @@ type GetReservationCoverageInput struct {
 	//
 	//   - Time
 	//
+	// If you specify SortBy , you must also specify SortOrder . There is no default.
 	// Supported values for SortOrder are ASCENDING or DESCENDING .
 	SortBy *types.SortDefinition
 
@@ -208,11 +232,15 @@ func (v *GetReservationCoverageInput) SerializeMembers(s smithy.ShapeSerializer)
 	if v.Granularity != "" {
 		s.WriteString(schemas.GetReservationCoverageRequest_Granularity, string(v.Granularity))
 	}
-	serializeGroupDefinitions(s, schemas.GetReservationCoverageRequest_GroupBy, v.GroupBy)
+	if v.GroupBy != nil {
+		serializeGroupDefinitions(s, schemas.GetReservationCoverageRequest_GroupBy, v.GroupBy)
+	}
 	if v.MaxResults != nil {
 		s.WriteInt32(schemas.GetReservationCoverageRequest_MaxResults, *v.MaxResults)
 	}
-	serializeMetricNames(s, schemas.GetReservationCoverageRequest_Metrics, v.Metrics)
+	if v.Metrics != nil {
+		serializeMetricNames(s, schemas.GetReservationCoverageRequest_Metrics, v.Metrics)
+	}
 	if v.NextPageToken != nil {
 		s.WriteString(schemas.GetReservationCoverageRequest_NextPageToken, *v.NextPageToken)
 	}
@@ -256,7 +284,9 @@ func (v *GetReservationCoverageOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *GetReservationCoverageOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCoveragesByTime(s, schemas.GetReservationCoverageResponse_CoveragesByTime, v.CoveragesByTime)
+	if v.CoveragesByTime != nil {
+		serializeCoveragesByTime(s, schemas.GetReservationCoverageResponse_CoveragesByTime, v.CoveragesByTime)
+	}
 	if v.NextPageToken != nil {
 		s.WriteString(schemas.GetReservationCoverageResponse_NextPageToken, *v.NextPageToken)
 	}

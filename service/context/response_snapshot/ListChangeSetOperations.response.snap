@@ -1,0 +1,6 @@
+200
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿eitemsŸ¡cput¿fentity¡fnodeIdv__EntityMemberNodeId__jproperties¿dkey0¡kstringValuex__AnyValueMemberStringValue__ÿÿ¡cput¿fentity¡fnodeIdv__EntityMemberNodeId__jproperties¿dkey0¡kstringValuex__AnyValueMemberStringValue__ÿÿÿinextTokenm__NextToken__ÿ

@@ -48,6 +48,9 @@ type DisassociateWebACLInput struct {
 	//   - For an Application Load Balancer:
 	//   arn:partition:elasticloadbalancing:region:account-id:loadbalancer/app/load-balancer-name/load-balancer-id
 	//
+	//   - For an Elastic Load Balancing for Envoy proxy:
+	//   arn:partition:elasticloadbalancing:region:account-id:proxy/proxy-name:proxy-id
+	//
 	//   - For an Amazon API Gateway REST API:
 	//   arn:partition:apigateway:region::/restapis/api-id/stages/stage-name
 	//
@@ -65,6 +68,9 @@ type DisassociateWebACLInput struct {
 	//
 	//   - For an Amplify application:
 	//   arn:partition:amplify:region:account-id:apps/app-id
+	//
+	//   - For an Amazon Web Services Amplify Gen 3 application:
+	//   arn:partition:amplifygen3:region:account-id:app/app-name
 	//
 	//   - For an Amazon Bedrock AgentCore Gateway:
 	//   arn:partition:bedrock-agentcore:region:account-id:gateway/gateway-id

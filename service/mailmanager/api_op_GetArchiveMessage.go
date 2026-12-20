@@ -62,6 +62,10 @@ type GetArchiveMessageOutput struct {
 	// The metadata about the email.
 	Metadata *types.Metadata
 
+	// The conversation of the message in this archive. This member is absent when the
+	// message has no conversation.
+	Thread *types.ArchiveMessageThread
+
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
 
@@ -88,6 +92,11 @@ func (v *GetArchiveMessageOutput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Metadata.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.Thread != nil {
+		s.WriteStruct(schemas.GetArchiveMessageResponse_Thread)
+		v.Thread.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 func (v *GetArchiveMessageOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GetArchiveMessageResponse, func(s *smithy.Schema) error {
@@ -101,6 +110,9 @@ func (v *GetArchiveMessageOutput) Deserialize(d smithy.ShapeDeserializer) error 
 		case schemas.GetArchiveMessageResponse_Metadata:
 			v.Metadata = &types.Metadata{}
 			return v.Metadata.Deserialize(d)
+		case schemas.GetArchiveMessageResponse_Thread:
+			v.Thread = &types.ArchiveMessageThread{}
+			return v.Thread.Deserialize(d)
 		}
 		return nil
 	})

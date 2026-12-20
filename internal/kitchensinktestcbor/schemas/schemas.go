@@ -4,58 +4,222 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
+	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CborGetItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.kitchensinktestcbor",
-	Name:      "CborGetItem",
-}, smithy.ShapeTypeOperation, 0)
+const ns = "aws.kitchensinktestcbor"
 
-var CborPutCompressedData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.kitchensinktestcbor",
-	Name:      "CborPutCompressedData",
-}, smithy.ShapeTypeOperation, 0)
+const (
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+)
 
-var _RpcV2CborKitchenSink = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.kitchensinktestcbor",
-	Name:      "RpcV2CborKitchenSink",
-}, smithy.ShapeTypeService, 0)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
 
-var RpcV2CborKitchenSink = smithy.NewServiceSchema(_RpcV2CborKitchenSink, "2025-03-01")
-
-var CborItemNotFound = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.kitchensinktestcbor",
-	Name:      "CborItemNotFound",
-}, smithy.ShapeTypeStructure, 0)
-
-var CborGetItemInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.kitchensinktestcbor",
-	Name:      "CborGetItemInput",
-}, smithy.ShapeTypeStructure, 1)
-var CborGetItemInput_id *smithy.Schema
-
-var CborGetItemOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.kitchensinktestcbor",
-	Name:      "CborGetItemOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var CborPutCompressedDataInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.kitchensinktestcbor",
-	Name:      "CborPutCompressedDataInput",
-}, smithy.ShapeTypeStructure, 1)
-var CborPutCompressedDataInput_data *smithy.Schema
-
-var CborPutCompressedDataOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.kitchensinktestcbor",
-	Name:      "CborPutCompressedDataOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	CborGetItemInput_id = CborGetItemInput.AddMember("id", smithyprelude.String)
-
-	CborPutCompressedDataInput_data = CborPutCompressedDataInput.AddMember("data", smithyprelude.String)
-
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var erhLR,
+	eAMiO,
+	eBLc3,
+	eSgP7,
+	eBdtV,
+	e4gkw,
+	ezgJD, eQ7g6,
+	epJIB, ewZGs, eWhRX,
+	ekk9C, escaz,
+	eYzdv, eI6VM, eCDmB,
+	ewsYi, ezW81,
+	eBo2v, edcxK, eHr7Z,
+	eXRmh, e1swu,
+	etjye, edQLz,
+	e9JtW, exzJ7,
+	el1tB, eecsO, exHjg,
+	egUye, eculG,
+	eI00R,
+	e2ymG,
+	ebtfn, eLDOr, eO8vS, efhOM, egEf4,
+	ezjjv,
+	e8ajr, eIEVI, eDzze, eBKcX, eFHXi,
+	edoHg, eR2FU,
+	eRC8x smithy.SchemaExtensions
+
+var irhLR = n("CborGetItem")
+var iAMiO = n("CborGetLists")
+var iBLc3 = n("CborGetMaps")
+var iSgP7 = n("CborPutCompressedData")
+var iBdtV = n("RpcV2CborKitchenSink")
+var i4gkw = n("CborItemNotFound")
+var izgJD = n("DenseIntegerList")
+var ipJIB = n("DenseIntegerMap")
+var ikk9C = n("DenseStringList")
+var iYzdv = n("DenseStringMap")
+var iwsYi = n("DenseStructList")
+var iBo2v = n("DenseStructMap")
+var iXRmh = n("ListValueStruct")
+var itjye = n("MapValueStruct")
+var i9JtW = n("SparseStringList")
+var il1tB = n("SparseStringMap")
+var igUye = n("CborGetItemInput")
+var iI00R = n("CborGetItemOutput")
+var i2ymG = n("CborGetListsInput")
+var ibtfn = n("CborGetListsOutput")
+var izjjv = n("CborGetMapsInput")
+var i8ajr = n("CborGetMapsOutput")
+var idoHg = n("CborPutCompressedDataInput")
+var iRC8x = n("CborPutCompressedDataOutput")
+var pInteger = p("Integer")
+var pString = p("String")
+
+var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+
+var mzgJD = l(&sQ7g6)
+var mpJIB = l(&swZGs, &sWhRX)
+var mkk9C = l(&sscaz)
+var mYzdv = l(&sI6VM, &sCDmB)
+var mwsYi = l(&szW81)
+var mBo2v = l(&sdcxK, &sHr7Z)
+var mXRmh = l(&s1swu)
+var mtjye = l(&sdQLz)
+var m9JtW = l(&sxzJ7)
+var ml1tB = l(&secsO, &sxHjg)
+var mgUye = l(&sculG)
+var mbtfn = l(&sLDOr, &sO8vS, &sfhOM, &sgEf4)
+var m8ajr = l(&sIEVI, &sDzze, &sBKcX, &sFHXi)
+var mdoHg = l(&sR2FU)
+
+var srhLR = s(&irhLR, nil, nil, kO, &erhLR)
+var sAMiO = s(&iAMiO, nil, nil, kO, &eAMiO)
+var sBLc3 = s(&iBLc3, nil, nil, kO, &eBLc3)
+var sSgP7 = s(&iSgP7, nil, nil, kO, &eSgP7)
+var sBdtV = s(&iBdtV, nil, nil, kV, &eBdtV)
+var s4gkw = s(&i4gkw, nil, &t1, kT, &e4gkw)
+var szgJD = s(&izgJD, &mzgJD, nil, kL, &ezgJD)
+var sQ7g6 = f("member", &pInteger, nil, nil, ki, &eQ7g6)
+var spJIB = s(&ipJIB, &mpJIB, nil, kM, &epJIB)
+var swZGs = f("key", &pString, nil, nil, ks, &ewZGs)
+var sWhRX = f("value", &pInteger, nil, nil, ki, &eWhRX)
+var skk9C = s(&ikk9C, &mkk9C, nil, kL, &ekk9C)
+var sscaz = f("member", &pString, nil, nil, ks, &escaz)
+var sYzdv = s(&iYzdv, &mYzdv, nil, kM, &eYzdv)
+var sI6VM = f("key", &pString, nil, nil, ks, &eI6VM)
+var sCDmB = f("value", &pString, nil, nil, ks, &eCDmB)
+var swsYi = s(&iwsYi, &mwsYi, nil, kL, &ewsYi)
+var szW81 = f("member", &iXRmh, &mXRmh, nil, kT, &ezW81)
+var sBo2v = s(&iBo2v, &mBo2v, nil, kM, &eBo2v)
+var sdcxK = f("key", &pString, nil, nil, ks, &edcxK)
+var sHr7Z = f("value", &itjye, &mtjye, nil, kT, &eHr7Z)
+var sXRmh = s(&iXRmh, &mXRmh, nil, kT, &eXRmh)
+var s1swu = f("name", &pString, nil, nil, ks, &e1swu)
+var stjye = s(&itjye, &mtjye, nil, kT, &etjye)
+var sdQLz = f("name", &pString, nil, nil, ks, &edQLz)
+var s9JtW = s(&i9JtW, &m9JtW, nil, kL, &e9JtW)
+var sxzJ7 = f("member", &pString, nil, nil, ks, &exzJ7)
+var sl1tB = s(&il1tB, &ml1tB, nil, kM, &el1tB)
+var secsO = f("key", &pString, nil, nil, ks, &eecsO)
+var sxHjg = f("value", &pString, nil, nil, ks, &exHjg)
+var sgUye = s(&igUye, &mgUye, nil, kT, &egUye)
+var sculG = f("id", &pString, nil, nil, ks, &eculG)
+var sI00R = s(&iI00R, nil, nil, kT, &eI00R)
+var s2ymG = s(&i2ymG, nil, nil, kT, &e2ymG)
+var sbtfn = s(&ibtfn, &mbtfn, nil, kT, &ebtfn)
+var sLDOr = f("strings", &ikk9C, &mkk9C, nil, kL, &eLDOr)
+var sO8vS = f("integers", &izgJD, &mzgJD, nil, kL, &eO8vS)
+var sfhOM = f("structs", &iwsYi, &mwsYi, nil, kL, &efhOM)
+var sgEf4 = f("sparseStrings", &i9JtW, &m9JtW, nil, kL, &egEf4)
+var szjjv = s(&izjjv, nil, nil, kT, &ezjjv)
+var s8ajr = s(&i8ajr, &m8ajr, nil, kT, &e8ajr)
+var sIEVI = f("strings", &iYzdv, &mYzdv, nil, kM, &eIEVI)
+var sDzze = f("integers", &ipJIB, &mpJIB, nil, kM, &eDzze)
+var sBKcX = f("structs", &iBo2v, &mBo2v, nil, kM, &eBKcX)
+var sFHXi = f("sparseStrings", &il1tB, &ml1tB, nil, kM, &eFHXi)
+var sdoHg = s(&idoHg, &mdoHg, nil, kT, &edoHg)
+var sR2FU = f("data", &pString, nil, nil, ks, &eR2FU)
+var sRC8x = s(&iRC8x, nil, nil, kT, &eRC8x)
+
+var CborGetItem = &srhLR
+
+var CborGetLists = &sAMiO
+
+var CborGetMaps = &sBLc3
+
+var CborPutCompressedData = &sSgP7
+
+var _RpcV2CborKitchenSink = &sBdtV
+
+var CborItemNotFound = &s4gkw
+
+var _DenseIntegerList = &szgJD
+var _DenseIntegerList_member = &sQ7g6
+
+var _DenseIntegerMap = &spJIB
+var _DenseIntegerMap_key = &swZGs
+var _DenseIntegerMap_value = &sWhRX
+
+var _DenseStringList = &skk9C
+var _DenseStringList_member = &sscaz
+
+var _DenseStringMap = &sYzdv
+var _DenseStringMap_key = &sI6VM
+var _DenseStringMap_value = &sCDmB
+
+var _DenseStructList = &swsYi
+var _DenseStructList_member = &szW81
+
+var _DenseStructMap = &sBo2v
+var _DenseStructMap_key = &sdcxK
+var _DenseStructMap_value = &sHr7Z
+
+var ListValueStruct = &sXRmh
+var ListValueStruct_name = &s1swu
+
+var MapValueStruct = &stjye
+var MapValueStruct_name = &sdQLz
+
+var _SparseStringList = &s9JtW
+var _SparseStringList_member = &sxzJ7
+
+var _SparseStringMap = &sl1tB
+var _SparseStringMap_key = &secsO
+var _SparseStringMap_value = &sxHjg
+
+var CborGetItemInput = &sgUye
+var CborGetItemInput_id = &sculG
+
+var CborGetItemOutput = &sI00R
+
+var CborGetListsInput = &s2ymG
+
+var CborGetListsOutput = &sbtfn
+var CborGetListsOutput_strings = &sLDOr
+var CborGetListsOutput_integers = &sO8vS
+var CborGetListsOutput_structs = &sfhOM
+var CborGetListsOutput_sparseStrings = &sgEf4
+
+var CborGetMapsInput = &szjjv
+
+var CborGetMapsOutput = &s8ajr
+var CborGetMapsOutput_strings = &sIEVI
+var CborGetMapsOutput_integers = &sDzze
+var CborGetMapsOutput_structs = &sBKcX
+var CborGetMapsOutput_sparseStrings = &sFHXi
+
+var CborPutCompressedDataInput = &sdoHg
+var CborPutCompressedDataInput_data = &sR2FU
+
+var CborPutCompressedDataOutput = &sRC8x
+
+var RpcV2CborKitchenSink = &smithy.ServiceSchema{Schema: &sBdtV, Version: "2025-03-01"}

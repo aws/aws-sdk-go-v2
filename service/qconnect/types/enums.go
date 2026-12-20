@@ -151,6 +151,26 @@ func (AssistantCapabilityType) Values() []AssistantCapabilityType {
 	}
 }
 
+type AssistantGlobalResiliencyStatus string
+
+// Enum values for AssistantGlobalResiliencyStatus
+const (
+	AssistantGlobalResiliencyStatusEnabled  AssistantGlobalResiliencyStatus = "ENABLED"
+	AssistantGlobalResiliencyStatusDisabled AssistantGlobalResiliencyStatus = "DISABLED"
+)
+
+// Values returns all known values for AssistantGlobalResiliencyStatus. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AssistantGlobalResiliencyStatus) Values() []AssistantGlobalResiliencyStatus {
+	return []AssistantGlobalResiliencyStatus{
+		"ENABLED",
+		"DISABLED",
+	}
+}
+
 type AssistantStatus string
 
 // Enum values for AssistantStatus
@@ -323,6 +343,25 @@ func (ContentStatus) Values() []ContentStatus {
 	}
 }
 
+type ContextFulfillmentTiming string
+
+// Enum values for ContextFulfillmentTiming
+const (
+	ContextFulfillmentTimingSessionInitialization ContextFulfillmentTiming = "SESSION_INITIALIZATION"
+	ContextFulfillmentTimingBeforeEachTurn        ContextFulfillmentTiming = "BEFORE_EACH_TURN"
+)
+
+// Values returns all known values for ContextFulfillmentTiming. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ContextFulfillmentTiming) Values() []ContextFulfillmentTiming {
+	return []ContextFulfillmentTiming{
+		"SESSION_INITIALIZATION",
+		"BEFORE_EACH_TURN",
+	}
+}
+
 type ConversationStatus string
 
 // Enum values for ConversationStatus
@@ -386,6 +425,46 @@ func (CrossRegionStatus) Values() []CrossRegionStatus {
 	}
 }
 
+type DataRequestType string
+
+// Enum values for DataRequestType
+const (
+	DataRequestTypeCustomerProfile DataRequestType = "CUSTOMER_PROFILE"
+	DataRequestTypeCases           DataRequestType = "CASES"
+	DataRequestTypeEmail           DataRequestType = "EMAIL"
+	DataRequestTypeTask            DataRequestType = "TASK"
+)
+
+// Values returns all known values for DataRequestType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DataRequestType) Values() []DataRequestType {
+	return []DataRequestType{
+		"CUSTOMER_PROFILE",
+		"CASES",
+		"EMAIL",
+		"TASK",
+	}
+}
+
+type DestinationType string
+
+// Enum values for DestinationType
+const (
+	DestinationTypeContextData DestinationType = "CONTEXT_DATA"
+)
+
+// Values returns all known values for DestinationType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DestinationType) Values() []DestinationType {
+	return []DestinationType{
+		"CONTEXT_DATA",
+	}
+}
+
 type ExternalSource string
 
 // Enum values for ExternalSource
@@ -434,6 +513,25 @@ const (
 func (FilterOperator) Values() []FilterOperator {
 	return []FilterOperator{
 		"EQUALS",
+	}
+}
+
+type GlobalResiliencyStatus string
+
+// Enum values for GlobalResiliencyStatus
+const (
+	GlobalResiliencyStatusSupported   GlobalResiliencyStatus = "SUPPORTED"
+	GlobalResiliencyStatusUnsupported GlobalResiliencyStatus = "UNSUPPORTED"
+)
+
+// Values returns all known values for GlobalResiliencyStatus. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (GlobalResiliencyStatus) Values() []GlobalResiliencyStatus {
+	return []GlobalResiliencyStatus{
+		"SUPPORTED",
+		"UNSUPPORTED",
 	}
 }
 
@@ -866,6 +964,7 @@ const (
 	MessageTemplateAttributeTypeAgent           MessageTemplateAttributeType = "AGENT"
 	MessageTemplateAttributeTypeCustomerProfile MessageTemplateAttributeType = "CUSTOMER_PROFILE"
 	MessageTemplateAttributeTypeCustom          MessageTemplateAttributeType = "CUSTOM"
+	MessageTemplateAttributeTypeCase            MessageTemplateAttributeType = "CASE"
 )
 
 // Values returns all known values for MessageTemplateAttributeType. Note that
@@ -879,6 +978,7 @@ func (MessageTemplateAttributeType) Values() []MessageTemplateAttributeType {
 		"AGENT",
 		"CUSTOMER_PROFILE",
 		"CUSTOM",
+		"CASE",
 	}
 }
 
@@ -1629,6 +1729,27 @@ func (ToolType) Values() []ToolType {
 		"MODEL_CONTEXT_PROTOCOL",
 		"RETURN_TO_CONTROL",
 		"CONSTANT",
+	}
+}
+
+type UnprocessableContentReason string
+
+// Enum values for UnprocessableContentReason
+const (
+	// The orchestration failed for a reason not covered by a more specific value.
+	UnprocessableContentReasonOrchestrationError UnprocessableContentReason = "ORCHESTRATION_ERROR"
+	// The AI inference model is temporarily unavailable.
+	UnprocessableContentReasonAiInferenceModelUnavailable UnprocessableContentReason = "AI_INFERENCE_MODEL_UNAVAILABLE"
+)
+
+// Values returns all known values for UnprocessableContentReason. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (UnprocessableContentReason) Values() []UnprocessableContentReason {
+	return []UnprocessableContentReason{
+		"ORCHESTRATION_ERROR",
+		"AI_INFERENCE_MODEL_UNAVAILABLE",
 	}
 }
 

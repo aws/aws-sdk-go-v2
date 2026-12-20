@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -37,6 +39,20 @@ type CreatePublicKeyInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreatePublicKeyInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreatePublicKeyRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreatePublicKeyInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PublicKeyConfig != nil {
+		s.WriteStruct(schemas.CreatePublicKeyRequest_PublicKeyConfig)
+		v.PublicKeyConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+
 type CreatePublicKeyOutput struct {
 
 	// The identifier for this version of the public key.
@@ -54,13 +70,46 @@ type CreatePublicKeyOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreatePublicKeyOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreatePublicKeyResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreatePublicKeyOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ETag != nil {
+		s.WriteString(schemas.CreatePublicKeyResult_ETag, *v.ETag)
+	}
+	if v.Location != nil {
+		s.WriteString(schemas.CreatePublicKeyResult_Location, *v.Location)
+	}
+	if v.PublicKey != nil {
+		s.WriteStruct(schemas.CreatePublicKeyResult_PublicKey)
+		v.PublicKey.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreatePublicKeyOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreatePublicKeyResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreatePublicKeyResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.CreatePublicKeyResult_ETag, v.ETag)
+		case schemas.CreatePublicKeyResult_Location:
+			v.Location = new(string)
+			return d.ReadString(schemas.CreatePublicKeyResult_Location, v.Location)
+		case schemas.CreatePublicKeyResult_PublicKey:
+			v.PublicKey = &types.PublicKey{}
+			return v.PublicKey.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreatePublicKeyMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpCreatePublicKey{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreatePublicKey, schemas.CreatePublicKeyRequest, schemas.CreatePublicKeyResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpCreatePublicKey{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreatePublicKey, schemas.CreatePublicKeyRequest, schemas.CreatePublicKeyResult), output: &CreatePublicKeyOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

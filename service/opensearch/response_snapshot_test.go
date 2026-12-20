@@ -226,6 +226,32 @@ func TestCheckResponseSnapshot_AddDirectQueryDataSource(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_AddReplicationPeer(t *testing.T) {
+	want := &AddReplicationPeerOutput{
+		DomainArn: ptr.String("__DomainArn__"),
+		Status:    types.ReplicationStatus("PENDING_SETUP"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("AddReplicationPeer.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.AddReplicationPeer(context.Background(), &AddReplicationPeerInput{
+		DomainName:    ptr.String("__DomainName__"),
+		PeerDomainArn: ptr.String("__PeerDomainArn__"),
+		DryRun:        ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "AddReplicationPeer.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_AddTags(t *testing.T) {
 	want := &AddTagsOutput{}
 	status, header, body, err := serdeRespReadSnapshot("AddTags.response")
@@ -528,6 +554,33 @@ func TestCheckResponseSnapshot_CancelDomainConfigChange(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_CancelIngestionJob(t *testing.T) {
+	want := &CancelIngestionJobOutput{
+		IngestionJobId:   ptr.String("__IngestionJobId__"),
+		DomainName:       ptr.String("__DomainName__"),
+		IngestionJobName: ptr.String("__IngestionJobName__"),
+		Status:           types.IngestionJobStatus("CREATING"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CancelIngestionJob.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CancelIngestionJob(context.Background(), &CancelIngestionJobInput{
+		DomainName:     ptr.String("__DomainName__"),
+		IngestionJobId: ptr.String("__IngestionJobId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CancelIngestionJob.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CancelServiceSoftwareUpdate(t *testing.T) {
 	want := &CancelServiceSoftwareUpdateOutput{
 		ServiceSoftwareOptions: &types.ServiceSoftwareOptions{
@@ -557,6 +610,91 @@ func TestCheckResponseSnapshot_CancelServiceSoftwareUpdate(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "CancelServiceSoftwareUpdate.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CompareDomainConfiguration(t *testing.T) {
+	want := &CompareDomainConfigurationOutput{
+		SourceDomainArn: ptr.String("__SourceDomainArn__"),
+		TargetDomainArn: ptr.String("__TargetDomainArn__"),
+		Categories: map[string]types.CategoryDiffResult{
+			"key0": {
+				Status:     types.DiffStatus("compared"),
+				InSync:     1,
+				SourceOnly: 1,
+				TargetOnly: 1,
+				Diverged:   1,
+				Items: &types.DiffItems{
+					SourceOnly: []string{
+						"__Member__",
+						"__Member__",
+					},
+					TargetOnly: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Diverged: []types.DivergentItem{
+						{
+							Name: ptr.String("__Name__"),
+							Fields: []types.DivergentField{
+								{
+									Path:        ptr.String("__Path__"),
+									SourceValue: ptr.String("__SourceValue__"),
+									TargetValue: ptr.String("__TargetValue__"),
+									Policy:      types.DiffFieldPolicy("redacted"),
+								},
+								{
+									Path:        ptr.String("__Path__"),
+									SourceValue: ptr.String("__SourceValue__"),
+									TargetValue: ptr.String("__TargetValue__"),
+									Policy:      types.DiffFieldPolicy("redacted"),
+								},
+							},
+						},
+						{
+							Name: ptr.String("__Name__"),
+							Fields: []types.DivergentField{
+								{
+									Path:        ptr.String("__Path__"),
+									SourceValue: ptr.String("__SourceValue__"),
+									TargetValue: ptr.String("__TargetValue__"),
+									Policy:      types.DiffFieldPolicy("redacted"),
+								},
+								{
+									Path:        ptr.String("__Path__"),
+									SourceValue: ptr.String("__SourceValue__"),
+									TargetValue: ptr.String("__TargetValue__"),
+									Policy:      types.DiffFieldPolicy("redacted"),
+								},
+							},
+						},
+					},
+				},
+				Truncated: ptr.Bool(true),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CompareDomainConfiguration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CompareDomainConfiguration(context.Background(), &CompareDomainConfigurationInput{
+		SourceDomainArn: ptr.String("__SourceDomainArn__"),
+		TargetDomainArn: ptr.String("__TargetDomainArn__"),
+		Categories: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CompareDomainConfiguration.response", err)
 	}
 }
 
@@ -752,8 +890,9 @@ func TestCheckResponseSnapshot_CreateDomain(t *testing.T) {
 				RoleArn:        ptr.String("__RoleArn__"),
 			},
 			EncryptionAtRestOptions: &types.EncryptionAtRestOptions{
-				Enabled:  ptr.Bool(true),
-				KmsKeyId: ptr.String("__KmsKeyId__"),
+				Enabled:        ptr.Bool(true),
+				KmsKeyId:       ptr.String("__KmsKeyId__"),
+				EncryptionMode: types.EncryptionMode("DISK"),
 			},
 			NodeToNodeEncryptionOptions: &types.NodeToNodeEncryptionOptions{
 				Enabled: ptr.Bool(true),
@@ -765,6 +904,17 @@ func TestCheckResponseSnapshot_CreateDomain(t *testing.T) {
 				"key0": {
 					CloudWatchLogsLogGroupArn: ptr.String("__CloudWatchLogsLogGroupArn__"),
 					Enabled:                   ptr.Bool(true),
+				},
+			},
+			CatalogOptions: &types.CatalogOptions{
+				Enabled: ptr.Bool(true),
+				Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+					Value: types.ServiceManagedS3TablesCatalog{
+						EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+							Enabled:   ptr.Bool(true),
+							KmsKeyArn: ptr.String("__KmsKeyArn__"),
+						},
+					},
 				},
 			},
 			ServiceSoftwareOptions: &types.ServiceSoftwareOptions{
@@ -964,8 +1114,9 @@ func TestCheckResponseSnapshot_CreateDomain(t *testing.T) {
 			RoleArn:        ptr.String("__RoleArn__"),
 		},
 		EncryptionAtRestOptions: &types.EncryptionAtRestOptions{
-			Enabled:  ptr.Bool(true),
-			KmsKeyId: ptr.String("__KmsKeyId__"),
+			Enabled:        ptr.Bool(true),
+			KmsKeyId:       ptr.String("__KmsKeyId__"),
+			EncryptionMode: types.EncryptionMode("DISK"),
 		},
 		NodeToNodeEncryptionOptions: &types.NodeToNodeEncryptionOptions{
 			Enabled: ptr.Bool(true),
@@ -977,6 +1128,17 @@ func TestCheckResponseSnapshot_CreateDomain(t *testing.T) {
 			"key0": {
 				CloudWatchLogsLogGroupArn: ptr.String("__CloudWatchLogsLogGroupArn__"),
 				Enabled:                   ptr.Bool(true),
+			},
+		},
+		CatalogOptions: &types.CatalogOptions{
+			Enabled: ptr.Bool(true),
+			Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+				Value: types.ServiceManagedS3TablesCatalog{
+					EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+						Enabled:   ptr.Bool(true),
+						KmsKeyArn: ptr.String("__KmsKeyArn__"),
+					},
+				},
 			},
 		},
 		DomainEndpointOptions: &types.DomainEndpointOptions{
@@ -1124,6 +1286,206 @@ func TestCheckResponseSnapshot_CreateIndex(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "CreateIndex.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateIngestionJob(t *testing.T) {
+	want := &CreateIngestionJobOutput{
+		IngestionJobDetail: &types.IngestionJobDetail{
+			IngestionJobId:   ptr.String("__IngestionJobId__"),
+			Arn:              ptr.String("__Arn__"),
+			DomainArn:        ptr.String("__DomainArn__"),
+			DomainName:       ptr.String("__DomainName__"),
+			IngestionJobName: ptr.String("__IngestionJobName__"),
+			IndexName:        ptr.String("__IndexName__"),
+			FailureIndexName: ptr.String("__FailureIndexName__"),
+			Source: &types.IngestionJobSource{
+				S3: &types.IngestionJobS3Source{
+					Bucket:               ptr.String("__Bucket__"),
+					BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+					KeyPrefix:            ptr.String("__KeyPrefix__"),
+				},
+			},
+			Status:    types.IngestionJobStatus("CREATING"),
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			State:     types.IngestionState("STARTING"),
+			Statistics: &types.IngestionStatistics{
+				S3: &types.IngestionS3Statistics{
+					ObjectsDiscovered: ptr.Int64(1),
+					ObjectsIngested:   ptr.Int64(1),
+					ObjectsFailed:     ptr.Int64(1),
+				},
+			},
+			FailureReasons: []types.IngestionIssue{
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+			ActiveAlerts: []types.IngestionIssue{
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateIngestionJob.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateIngestionJob(context.Background(), &CreateIngestionJobInput{
+		DomainName:       ptr.String("__DomainName__"),
+		IngestionJobName: ptr.String("__IngestionJobName__"),
+		IndexName:        ptr.String("__IndexName__"),
+		FailureIndexName: ptr.String("__FailureIndexName__"),
+		Source: &types.IngestionJobSource{
+			S3: &types.IngestionJobS3Source{
+				Bucket:               ptr.String("__Bucket__"),
+				BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+				KeyPrefix:            ptr.String("__KeyPrefix__"),
+			},
+		},
+		TagList: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateIngestionJob.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateIngestionStream(t *testing.T) {
+	want := &CreateIngestionStreamOutput{
+		IngestionStreamDetail: &types.IngestionStreamDetail{
+			IngestionStreamId:   ptr.String("__IngestionStreamId__"),
+			Arn:                 ptr.String("__Arn__"),
+			DomainArn:           ptr.String("__DomainArn__"),
+			DomainName:          ptr.String("__DomainName__"),
+			IngestionStreamName: ptr.String("__IngestionStreamName__"),
+			IndexName:           ptr.String("__IndexName__"),
+			FailureIndexName:    ptr.String("__FailureIndexName__"),
+			Source: &types.IngestionStreamSource{
+				S3: &types.IngestionStreamS3Source{
+					SqsArn: ptr.String("__SqsArn__"),
+					Buckets: []types.IngestionStreamBucketConfig{
+						{
+							Bucket:               ptr.String("__Bucket__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+							InitialScan:          types.IngestionInitialScan("ENABLED"),
+						},
+						{
+							Bucket:               ptr.String("__Bucket__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+							InitialScan:          types.IngestionInitialScan("ENABLED"),
+						},
+					},
+				},
+			},
+			RoleArn:   ptr.String("__RoleArn__"),
+			Status:    types.IngestionStreamStatus("CREATING"),
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			State:     types.IngestionState("STARTING"),
+			Statistics: &types.IngestionStatistics{
+				S3: &types.IngestionS3Statistics{
+					ObjectsDiscovered: ptr.Int64(1),
+					ObjectsIngested:   ptr.Int64(1),
+					ObjectsFailed:     ptr.Int64(1),
+				},
+			},
+			FailureReasons: []types.IngestionIssue{
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+			ActiveAlerts: []types.IngestionIssue{
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateIngestionStream.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateIngestionStream(context.Background(), &CreateIngestionStreamInput{
+		DomainName:          ptr.String("__DomainName__"),
+		IngestionStreamName: ptr.String("__IngestionStreamName__"),
+		IndexName:           ptr.String("__IndexName__"),
+		FailureIndexName:    ptr.String("__FailureIndexName__"),
+		Source: &types.IngestionStreamSource{
+			S3: &types.IngestionStreamS3Source{
+				SqsArn: ptr.String("__SqsArn__"),
+				Buckets: []types.IngestionStreamBucketConfig{
+					{
+						Bucket:               ptr.String("__Bucket__"),
+						BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						InitialScan:          types.IngestionInitialScan("ENABLED"),
+					},
+					{
+						Bucket:               ptr.String("__Bucket__"),
+						BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						InitialScan:          types.IngestionInitialScan("ENABLED"),
+					},
+				},
+			},
+		},
+		RoleArn: ptr.String("__RoleArn__"),
+		TagList: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateIngestionStream.response", err)
 	}
 }
 
@@ -1490,8 +1852,9 @@ func TestCheckResponseSnapshot_DeleteDomain(t *testing.T) {
 				RoleArn:        ptr.String("__RoleArn__"),
 			},
 			EncryptionAtRestOptions: &types.EncryptionAtRestOptions{
-				Enabled:  ptr.Bool(true),
-				KmsKeyId: ptr.String("__KmsKeyId__"),
+				Enabled:        ptr.Bool(true),
+				KmsKeyId:       ptr.String("__KmsKeyId__"),
+				EncryptionMode: types.EncryptionMode("DISK"),
 			},
 			NodeToNodeEncryptionOptions: &types.NodeToNodeEncryptionOptions{
 				Enabled: ptr.Bool(true),
@@ -1503,6 +1866,17 @@ func TestCheckResponseSnapshot_DeleteDomain(t *testing.T) {
 				"key0": {
 					CloudWatchLogsLogGroupArn: ptr.String("__CloudWatchLogsLogGroupArn__"),
 					Enabled:                   ptr.Bool(true),
+				},
+			},
+			CatalogOptions: &types.CatalogOptions{
+				Enabled: ptr.Bool(true),
+				Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+					Value: types.ServiceManagedS3TablesCatalog{
+						EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+							Enabled:   ptr.Bool(true),
+							KmsKeyArn: ptr.String("__KmsKeyArn__"),
+						},
+					},
 				},
 			},
 			ServiceSoftwareOptions: &types.ServiceSoftwareOptions{
@@ -1709,6 +2083,33 @@ func TestCheckResponseSnapshot_DeleteIndex(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeleteIndex.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteIngestionStream(t *testing.T) {
+	want := &DeleteIngestionStreamOutput{
+		IngestionStreamId:   ptr.String("__IngestionStreamId__"),
+		DomainName:          ptr.String("__DomainName__"),
+		IngestionStreamName: ptr.String("__IngestionStreamName__"),
+		Status:              types.IngestionStreamStatus("CREATING"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteIngestionStream.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteIngestionStream(context.Background(), &DeleteIngestionStreamInput{
+		DomainName:        ptr.String("__DomainName__"),
+		IngestionStreamId: ptr.String("__IngestionStreamId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteIngestionStream.response", err)
 	}
 }
 
@@ -1993,8 +2394,9 @@ func TestCheckResponseSnapshot_DescribeDomain(t *testing.T) {
 				RoleArn:        ptr.String("__RoleArn__"),
 			},
 			EncryptionAtRestOptions: &types.EncryptionAtRestOptions{
-				Enabled:  ptr.Bool(true),
-				KmsKeyId: ptr.String("__KmsKeyId__"),
+				Enabled:        ptr.Bool(true),
+				KmsKeyId:       ptr.String("__KmsKeyId__"),
+				EncryptionMode: types.EncryptionMode("DISK"),
 			},
 			NodeToNodeEncryptionOptions: &types.NodeToNodeEncryptionOptions{
 				Enabled: ptr.Bool(true),
@@ -2006,6 +2408,17 @@ func TestCheckResponseSnapshot_DescribeDomain(t *testing.T) {
 				"key0": {
 					CloudWatchLogsLogGroupArn: ptr.String("__CloudWatchLogsLogGroupArn__"),
 					Enabled:                   ptr.Bool(true),
+				},
+			},
+			CatalogOptions: &types.CatalogOptions{
+				Enabled: ptr.Bool(true),
+				Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+					Value: types.ServiceManagedS3TablesCatalog{
+						EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+							Enabled:   ptr.Bool(true),
+							KmsKeyArn: ptr.String("__KmsKeyArn__"),
+						},
+					},
 				},
 			},
 			ServiceSoftwareOptions: &types.ServiceSoftwareOptions{
@@ -2228,6 +2641,33 @@ func TestCheckResponseSnapshot_DescribeDomainChangeProgress(t *testing.T) {
 			LastUpdatedTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			ConfigChangeStatus: types.ConfigChangeStatus("Pending"),
 			InitiatedBy:        types.InitiatedBy("CUSTOMER"),
+			ClonedBlueGreenUpgradeDetails: &types.ClonedBlueGreenUpgradeDetails{
+				TrafficSplit: &types.TrafficPercents{
+					PrimaryReadTrafficPercent: 1,
+					CloneReadTrafficPercent:   1,
+				},
+				ScheduledAction: &types.ClonedBlueGreenScheduledAction{
+					Action:        types.ClonedBlueGreenScheduledActionType("AutomaticCutoverToPrimaryCluster"),
+					ScheduledTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				RetentionInHours: ptr.Int32(1),
+			},
+			ValidationFailures: []types.ValidationFailure{
+				{
+					Code:     ptr.String("__Code__"),
+					Message:  ptr.String("__Message__"),
+					Severity: types.ValidationFailureSeverity("Critical"),
+				},
+				{
+					Code:     ptr.String("__Code__"),
+					Message:  ptr.String("__Message__"),
+					Severity: types.ValidationFailureSeverity("Critical"),
+				},
+			},
+			AcceptedWarnings: []string{
+				"__Member__",
+				"__Member__",
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DescribeDomainChangeProgress.response")
@@ -2398,8 +2838,9 @@ func TestCheckResponseSnapshot_DescribeDomainConfig(t *testing.T) {
 			},
 			EncryptionAtRestOptions: &types.EncryptionAtRestOptionsStatus{
 				Options: &types.EncryptionAtRestOptions{
-					Enabled:  ptr.Bool(true),
-					KmsKeyId: ptr.String("__KmsKeyId__"),
+					Enabled:        ptr.Bool(true),
+					KmsKeyId:       ptr.String("__KmsKeyId__"),
+					EncryptionMode: types.EncryptionMode("DISK"),
 				},
 				Status: &types.OptionStatus{
 					CreationDate:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -2438,6 +2879,26 @@ func TestCheckResponseSnapshot_DescribeDomainConfig(t *testing.T) {
 					"key0": {
 						CloudWatchLogsLogGroupArn: ptr.String("__CloudWatchLogsLogGroupArn__"),
 						Enabled:                   ptr.Bool(true),
+					},
+				},
+				Status: &types.OptionStatus{
+					CreationDate:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdateDate:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdateVersion:   1,
+					State:           types.OptionState("RequiresIndexDocuments"),
+					PendingDeletion: ptr.Bool(true),
+				},
+			},
+			CatalogOptions: &types.CatalogOptionsStatus{
+				Options: &types.CatalogOptions{
+					Enabled: ptr.Bool(true),
+					Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+						Value: types.ServiceManagedS3TablesCatalog{
+							EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+								Enabled:   ptr.Bool(true),
+								KmsKeyArn: ptr.String("__KmsKeyArn__"),
+							},
+						},
 					},
 				},
 				Status: &types.OptionStatus{
@@ -2814,6 +3275,44 @@ func TestCheckResponseSnapshot_DescribeDomainNodes(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DescribeDomainReplication(t *testing.T) {
+	want := &DescribeDomainReplicationOutput{
+		DomainArn: ptr.String("__DomainArn__"),
+		Role:      types.ReplicationRole("PRIMARY"),
+		Peers: []types.ReplicationPeer{
+			{
+				PeerDomainArn: ptr.String("__PeerDomainArn__"),
+				PeerRole:      types.ReplicationRole("PRIMARY"),
+				Status:        types.ReplicationStatus("PENDING_SETUP"),
+				StatusMessage: ptr.String("__StatusMessage__"),
+			},
+			{
+				PeerDomainArn: ptr.String("__PeerDomainArn__"),
+				PeerRole:      types.ReplicationRole("PRIMARY"),
+				Status:        types.ReplicationStatus("PENDING_SETUP"),
+				StatusMessage: ptr.String("__StatusMessage__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeDomainReplication.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeDomainReplication(context.Background(), &DescribeDomainReplicationInput{
+		DomainName: ptr.String("__DomainName__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeDomainReplication.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DescribeDomains(t *testing.T) {
 	want := &DescribeDomainsOutput{
 		DomainStatusList: []types.DomainStatus{
@@ -2903,8 +3402,9 @@ func TestCheckResponseSnapshot_DescribeDomains(t *testing.T) {
 					RoleArn:        ptr.String("__RoleArn__"),
 				},
 				EncryptionAtRestOptions: &types.EncryptionAtRestOptions{
-					Enabled:  ptr.Bool(true),
-					KmsKeyId: ptr.String("__KmsKeyId__"),
+					Enabled:        ptr.Bool(true),
+					KmsKeyId:       ptr.String("__KmsKeyId__"),
+					EncryptionMode: types.EncryptionMode("DISK"),
 				},
 				NodeToNodeEncryptionOptions: &types.NodeToNodeEncryptionOptions{
 					Enabled: ptr.Bool(true),
@@ -2916,6 +3416,17 @@ func TestCheckResponseSnapshot_DescribeDomains(t *testing.T) {
 					"key0": {
 						CloudWatchLogsLogGroupArn: ptr.String("__CloudWatchLogsLogGroupArn__"),
 						Enabled:                   ptr.Bool(true),
+					},
+				},
+				CatalogOptions: &types.CatalogOptions{
+					Enabled: ptr.Bool(true),
+					Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+						Value: types.ServiceManagedS3TablesCatalog{
+							EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+								Enabled:   ptr.Bool(true),
+								KmsKeyArn: ptr.String("__KmsKeyArn__"),
+							},
+						},
 					},
 				},
 				ServiceSoftwareOptions: &types.ServiceSoftwareOptions{
@@ -3123,8 +3634,9 @@ func TestCheckResponseSnapshot_DescribeDomains(t *testing.T) {
 					RoleArn:        ptr.String("__RoleArn__"),
 				},
 				EncryptionAtRestOptions: &types.EncryptionAtRestOptions{
-					Enabled:  ptr.Bool(true),
-					KmsKeyId: ptr.String("__KmsKeyId__"),
+					Enabled:        ptr.Bool(true),
+					KmsKeyId:       ptr.String("__KmsKeyId__"),
+					EncryptionMode: types.EncryptionMode("DISK"),
 				},
 				NodeToNodeEncryptionOptions: &types.NodeToNodeEncryptionOptions{
 					Enabled: ptr.Bool(true),
@@ -3136,6 +3648,17 @@ func TestCheckResponseSnapshot_DescribeDomains(t *testing.T) {
 					"key0": {
 						CloudWatchLogsLogGroupArn: ptr.String("__CloudWatchLogsLogGroupArn__"),
 						Enabled:                   ptr.Bool(true),
+					},
+				},
+				CatalogOptions: &types.CatalogOptions{
+					Enabled: ptr.Bool(true),
+					Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+						Value: types.ServiceManagedS3TablesCatalog{
+							EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+								Enabled:   ptr.Bool(true),
+								KmsKeyArn: ptr.String("__KmsKeyArn__"),
+							},
+						},
 					},
 				},
 				ServiceSoftwareOptions: &types.ServiceSoftwareOptions{
@@ -3290,13 +3813,19 @@ func TestCheckResponseSnapshot_DescribeDryRunProgress(t *testing.T) {
 			UpdateDate:   ptr.String("__UpdateDate__"),
 			ValidationFailures: []types.ValidationFailure{
 				{
-					Code:    ptr.String("__Code__"),
-					Message: ptr.String("__Message__"),
+					Code:     ptr.String("__Code__"),
+					Message:  ptr.String("__Message__"),
+					Severity: types.ValidationFailureSeverity("Critical"),
 				},
 				{
-					Code:    ptr.String("__Code__"),
-					Message: ptr.String("__Message__"),
+					Code:     ptr.String("__Code__"),
+					Message:  ptr.String("__Message__"),
+					Severity: types.ValidationFailureSeverity("Critical"),
 				},
+			},
+			AcceptedWarnings: []string{
+				"__Member__",
+				"__Member__",
 			},
 		},
 		DryRunConfig: &types.DomainStatus{
@@ -3385,8 +3914,9 @@ func TestCheckResponseSnapshot_DescribeDryRunProgress(t *testing.T) {
 				RoleArn:        ptr.String("__RoleArn__"),
 			},
 			EncryptionAtRestOptions: &types.EncryptionAtRestOptions{
-				Enabled:  ptr.Bool(true),
-				KmsKeyId: ptr.String("__KmsKeyId__"),
+				Enabled:        ptr.Bool(true),
+				KmsKeyId:       ptr.String("__KmsKeyId__"),
+				EncryptionMode: types.EncryptionMode("DISK"),
 			},
 			NodeToNodeEncryptionOptions: &types.NodeToNodeEncryptionOptions{
 				Enabled: ptr.Bool(true),
@@ -3398,6 +3928,17 @@ func TestCheckResponseSnapshot_DescribeDryRunProgress(t *testing.T) {
 				"key0": {
 					CloudWatchLogsLogGroupArn: ptr.String("__CloudWatchLogsLogGroupArn__"),
 					Enabled:                   ptr.Bool(true),
+				},
+			},
+			CatalogOptions: &types.CatalogOptions{
+				Enabled: ptr.Bool(true),
+				Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+					Value: types.ServiceManagedS3TablesCatalog{
+						EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+							Enabled:   ptr.Bool(true),
+							KmsKeyArn: ptr.String("__KmsKeyArn__"),
+						},
+					},
 				},
 			},
 			ServiceSoftwareOptions: &types.ServiceSoftwareOptions{
@@ -4360,6 +4901,32 @@ func TestCheckResponseSnapshot_DissociatePackages(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_FailoverReplication(t *testing.T) {
+	want := &FailoverReplicationOutput{
+		DomainArn: ptr.String("__DomainArn__"),
+		Status:    types.ReplicationStatus("PENDING_SETUP"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("FailoverReplication.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.FailoverReplication(context.Background(), &FailoverReplicationInput{
+		DomainName:    ptr.String("__DomainName__"),
+		PeerDomainArn: ptr.String("__PeerDomainArn__"),
+		AllowDataLoss: ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "FailoverReplication.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetApplication(t *testing.T) {
 	want := &GetApplicationOutput{
 		Id:       ptr.String("__Id__"),
@@ -4632,6 +5199,157 @@ func TestCheckResponseSnapshot_GetIndex(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetIndex.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetIngestionJob(t *testing.T) {
+	want := &GetIngestionJobOutput{
+		IngestionJobDetail: &types.IngestionJobDetail{
+			IngestionJobId:   ptr.String("__IngestionJobId__"),
+			Arn:              ptr.String("__Arn__"),
+			DomainArn:        ptr.String("__DomainArn__"),
+			DomainName:       ptr.String("__DomainName__"),
+			IngestionJobName: ptr.String("__IngestionJobName__"),
+			IndexName:        ptr.String("__IndexName__"),
+			FailureIndexName: ptr.String("__FailureIndexName__"),
+			Source: &types.IngestionJobSource{
+				S3: &types.IngestionJobS3Source{
+					Bucket:               ptr.String("__Bucket__"),
+					BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+					KeyPrefix:            ptr.String("__KeyPrefix__"),
+				},
+			},
+			Status:    types.IngestionJobStatus("CREATING"),
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			State:     types.IngestionState("STARTING"),
+			Statistics: &types.IngestionStatistics{
+				S3: &types.IngestionS3Statistics{
+					ObjectsDiscovered: ptr.Int64(1),
+					ObjectsIngested:   ptr.Int64(1),
+					ObjectsFailed:     ptr.Int64(1),
+				},
+			},
+			FailureReasons: []types.IngestionIssue{
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+			ActiveAlerts: []types.IngestionIssue{
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetIngestionJob.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetIngestionJob(context.Background(), &GetIngestionJobInput{
+		DomainName:     ptr.String("__DomainName__"),
+		IngestionJobId: ptr.String("__IngestionJobId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetIngestionJob.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetIngestionStream(t *testing.T) {
+	want := &GetIngestionStreamOutput{
+		IngestionStreamDetail: &types.IngestionStreamDetail{
+			IngestionStreamId:   ptr.String("__IngestionStreamId__"),
+			Arn:                 ptr.String("__Arn__"),
+			DomainArn:           ptr.String("__DomainArn__"),
+			DomainName:          ptr.String("__DomainName__"),
+			IngestionStreamName: ptr.String("__IngestionStreamName__"),
+			IndexName:           ptr.String("__IndexName__"),
+			FailureIndexName:    ptr.String("__FailureIndexName__"),
+			Source: &types.IngestionStreamSource{
+				S3: &types.IngestionStreamS3Source{
+					SqsArn: ptr.String("__SqsArn__"),
+					Buckets: []types.IngestionStreamBucketConfig{
+						{
+							Bucket:               ptr.String("__Bucket__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+							InitialScan:          types.IngestionInitialScan("ENABLED"),
+						},
+						{
+							Bucket:               ptr.String("__Bucket__"),
+							BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+							InitialScan:          types.IngestionInitialScan("ENABLED"),
+						},
+					},
+				},
+			},
+			RoleArn:   ptr.String("__RoleArn__"),
+			Status:    types.IngestionStreamStatus("CREATING"),
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			State:     types.IngestionState("STARTING"),
+			Statistics: &types.IngestionStatistics{
+				S3: &types.IngestionS3Statistics{
+					ObjectsDiscovered: ptr.Int64(1),
+					ObjectsIngested:   ptr.Int64(1),
+					ObjectsFailed:     ptr.Int64(1),
+				},
+			},
+			FailureReasons: []types.IngestionIssue{
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+			ActiveAlerts: []types.IngestionIssue{
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    types.IngestionIssueCode("SOURCE_ACCESS_DENIED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetIngestionStream.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetIngestionStream(context.Background(), &GetIngestionStreamInput{
+		DomainName:        ptr.String("__DomainName__"),
+		IngestionStreamId: ptr.String("__IngestionStreamId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetIngestionStream.response", err)
 	}
 }
 
@@ -5221,6 +5939,96 @@ func TestCheckResponseSnapshot_ListDomainsForPackage(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListDomainsForPackage.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListIngestionJobs(t *testing.T) {
+	want := &ListIngestionJobsOutput{
+		IngestionJobSummaries: []types.IngestionJobSummary{
+			{
+				IngestionJobId:   ptr.String("__IngestionJobId__"),
+				Arn:              ptr.String("__Arn__"),
+				IngestionJobName: ptr.String("__IngestionJobName__"),
+				IndexName:        ptr.String("__IndexName__"),
+				Status:           types.IngestionJobStatus("CREATING"),
+				CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				IngestionJobId:   ptr.String("__IngestionJobId__"),
+				Arn:              ptr.String("__Arn__"),
+				IngestionJobName: ptr.String("__IngestionJobName__"),
+				IndexName:        ptr.String("__IndexName__"),
+				Status:           types.IngestionJobStatus("CREATING"),
+				CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListIngestionJobs.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListIngestionJobs(context.Background(), &ListIngestionJobsInput{
+		DomainName: ptr.String("__DomainName__"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListIngestionJobs.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListIngestionStreams(t *testing.T) {
+	want := &ListIngestionStreamsOutput{
+		IngestionStreamSummaries: []types.IngestionStreamSummary{
+			{
+				IngestionStreamId:   ptr.String("__IngestionStreamId__"),
+				Arn:                 ptr.String("__Arn__"),
+				IngestionStreamName: ptr.String("__IngestionStreamName__"),
+				IndexName:           ptr.String("__IndexName__"),
+				Status:              types.IngestionStreamStatus("CREATING"),
+				CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				IngestionStreamId:   ptr.String("__IngestionStreamId__"),
+				Arn:                 ptr.String("__Arn__"),
+				IngestionStreamName: ptr.String("__IngestionStreamName__"),
+				IndexName:           ptr.String("__IndexName__"),
+				Status:              types.IngestionStreamStatus("CREATING"),
+				CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListIngestionStreams.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListIngestionStreams(context.Background(), &ListIngestionStreamsInput{
+		DomainName: ptr.String("__DomainName__"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListIngestionStreams.response", err)
 	}
 }
 
@@ -5832,6 +6640,31 @@ func TestCheckResponseSnapshot_RejectInboundConnection(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_RemoveReplicationPeer(t *testing.T) {
+	want := &RemoveReplicationPeerOutput{
+		DomainArn: ptr.String("__DomainArn__"),
+		Status:    types.ReplicationStatus("PENDING_SETUP"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("RemoveReplicationPeer.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.RemoveReplicationPeer(context.Background(), &RemoveReplicationPeerInput{
+		DomainName:    ptr.String("__DomainName__"),
+		PeerDomainArn: ptr.String("__PeerDomainArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "RemoveReplicationPeer.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_RemoveTags(t *testing.T) {
 	want := &RemoveTagsOutput{}
 	status, header, body, err := serdeRespReadSnapshot("RemoveTags.response")
@@ -6027,6 +6860,31 @@ func TestCheckResponseSnapshot_StartServiceSoftwareUpdate(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_SwitchoverReplication(t *testing.T) {
+	want := &SwitchoverReplicationOutput{
+		DomainArn: ptr.String("__DomainArn__"),
+		Status:    types.ReplicationStatus("PENDING_SETUP"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("SwitchoverReplication.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.SwitchoverReplication(context.Background(), &SwitchoverReplicationInput{
+		DomainName:    ptr.String("__DomainName__"),
+		PeerDomainArn: ptr.String("__PeerDomainArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "SwitchoverReplication.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_UpdateApplication(t *testing.T) {
 	want := &UpdateApplicationOutput{
 		Id:   ptr.String("__Id__"),
@@ -6106,6 +6964,58 @@ func TestCheckResponseSnapshot_UpdateApplication(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "UpdateApplication.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateClone(t *testing.T) {
+	want := &UpdateCloneOutput{
+		DomainName: ptr.String("__DomainName__"),
+		ChangeId:   ptr.String("__ChangeId__"),
+		CutoverOptions: &types.CutoverOptions{
+			Target: types.CutoverTarget("ClonedCluster"),
+			Status: types.CutoverStatus("InProgress"),
+		},
+		TrafficSplitOptions: &types.TrafficSplitOptions{
+			Current: &types.TrafficPercents{
+				PrimaryReadTrafficPercent: 1,
+				CloneReadTrafficPercent:   1,
+			},
+			Target: &types.TrafficPercents{
+				PrimaryReadTrafficPercent: 1,
+				CloneReadTrafficPercent:   1,
+			},
+			Status: types.TrafficSplitStatus("InProgress"),
+		},
+		RetentionOptions: &types.RetentionOptionsMemberRetentionInHours{
+			Value: 1,
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateClone.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateClone(context.Background(), &UpdateCloneInput{
+		DomainName: ptr.String("__DomainName__"),
+		TrafficSplitOptions: &types.TrafficSplitRequestOptions{
+			Strategy:                types.TrafficStrategy("ShiftReadTrafficPercent"),
+			CloneReadTrafficPercent: 1,
+		},
+		CutoverOptions: &types.CutoverRequestOptions{
+			Target: types.CutoverTarget("ClonedCluster"),
+		},
+		RetentionOptions: &types.RetentionOptionsMemberRetentionInHours{
+			Value: 1,
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateClone.response", err)
 	}
 }
 
@@ -6322,8 +7232,9 @@ func TestCheckResponseSnapshot_UpdateDomainConfig(t *testing.T) {
 			},
 			EncryptionAtRestOptions: &types.EncryptionAtRestOptionsStatus{
 				Options: &types.EncryptionAtRestOptions{
-					Enabled:  ptr.Bool(true),
-					KmsKeyId: ptr.String("__KmsKeyId__"),
+					Enabled:        ptr.Bool(true),
+					KmsKeyId:       ptr.String("__KmsKeyId__"),
+					EncryptionMode: types.EncryptionMode("DISK"),
 				},
 				Status: &types.OptionStatus{
 					CreationDate:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -6362,6 +7273,26 @@ func TestCheckResponseSnapshot_UpdateDomainConfig(t *testing.T) {
 					"key0": {
 						CloudWatchLogsLogGroupArn: ptr.String("__CloudWatchLogsLogGroupArn__"),
 						Enabled:                   ptr.Bool(true),
+					},
+				},
+				Status: &types.OptionStatus{
+					CreationDate:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdateDate:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdateVersion:   1,
+					State:           types.OptionState("RequiresIndexDocuments"),
+					PendingDeletion: ptr.Bool(true),
+				},
+			},
+			CatalogOptions: &types.CatalogOptionsStatus{
+				Options: &types.CatalogOptions{
+					Enabled: ptr.Bool(true),
+					Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+						Value: types.ServiceManagedS3TablesCatalog{
+							EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+								Enabled:   ptr.Bool(true),
+								KmsKeyArn: ptr.String("__KmsKeyArn__"),
+							},
+						},
 					},
 				},
 				Status: &types.OptionStatus{
@@ -6609,13 +7540,19 @@ func TestCheckResponseSnapshot_UpdateDomainConfig(t *testing.T) {
 			UpdateDate:   ptr.String("__UpdateDate__"),
 			ValidationFailures: []types.ValidationFailure{
 				{
-					Code:    ptr.String("__Code__"),
-					Message: ptr.String("__Message__"),
+					Code:     ptr.String("__Code__"),
+					Message:  ptr.String("__Message__"),
+					Severity: types.ValidationFailureSeverity("Critical"),
 				},
 				{
-					Code:    ptr.String("__Code__"),
-					Message: ptr.String("__Message__"),
+					Code:     ptr.String("__Code__"),
+					Message:  ptr.String("__Message__"),
+					Severity: types.ValidationFailureSeverity("Critical"),
 				},
+			},
+			AcceptedWarnings: []string{
+				"__Member__",
+				"__Member__",
 			},
 		},
 	}
@@ -6703,9 +7640,21 @@ func TestCheckResponseSnapshot_UpdateDomainConfig(t *testing.T) {
 				Enabled:                   ptr.Bool(true),
 			},
 		},
+		CatalogOptions: &types.CatalogOptions{
+			Enabled: ptr.Bool(true),
+			Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+				Value: types.ServiceManagedS3TablesCatalog{
+					EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+						Enabled:   ptr.Bool(true),
+						KmsKeyArn: ptr.String("__KmsKeyArn__"),
+					},
+				},
+			},
+		},
 		EncryptionAtRestOptions: &types.EncryptionAtRestOptions{
-			Enabled:  ptr.Bool(true),
-			KmsKeyId: ptr.String("__KmsKeyId__"),
+			Enabled:        ptr.Bool(true),
+			KmsKeyId:       ptr.String("__KmsKeyId__"),
+			EncryptionMode: types.EncryptionMode("DISK"),
 		},
 		DomainEndpointOptions: &types.DomainEndpointOptions{
 			EnforceHTTPS:                 ptr.Bool(true),
@@ -6817,6 +7766,10 @@ func TestCheckResponseSnapshot_UpdateDomainConfig(t *testing.T) {
 		},
 		UseCase:    types.DomainUseCase("SEARCH"),
 		EngineMode: types.EngineMode("GENERAL"),
+		AcceptedWarnings: []string{
+			"__Member__",
+			"__Member__",
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -7064,6 +8017,14 @@ func TestCheckResponseSnapshot_UpgradeDomain(t *testing.T) {
 		AdvancedOptions: map[string]string{
 			"key0": "__Value__",
 		},
+		DeploymentStrategyOptions: &types.DeploymentStrategyOverrideOptions{
+			DeploymentStrategy: types.DeploymentStrategyOverride("ClonedBlueGreen"),
+			ClonedBlueGreenOptions: &types.ClonedBlueGreenOptions{
+				RetentionOptions: &types.RetentionOptionsMemberRetentionInHours{
+					Value: 1,
+				},
+			},
+		},
 		ChangeProgressDetails: &types.ChangeProgressDetails{
 			ChangeId:           ptr.String("__ChangeId__"),
 			Message:            ptr.String("__Message__"),
@@ -7087,6 +8048,14 @@ func TestCheckResponseSnapshot_UpgradeDomain(t *testing.T) {
 		PerformCheckOnly: ptr.Bool(true),
 		AdvancedOptions: map[string]string{
 			"key0": "__Value__",
+		},
+		DeploymentStrategyOptions: &types.DeploymentStrategyOverrideOptions{
+			DeploymentStrategy: types.DeploymentStrategyOverride("ClonedBlueGreen"),
+			ClonedBlueGreenOptions: &types.ClonedBlueGreenOptions{
+				RetentionOptions: &types.RetentionOptionsMemberRetentionInHours{
+					Value: 1,
+				},
+			},
 		},
 	})
 	if err != nil {
@@ -7427,8 +8396,9 @@ func TestCheckResponseSnapshot_Error_InvalidTypeException(t *testing.T) {
 			RoleArn:        ptr.String("__RoleArn__"),
 		},
 		EncryptionAtRestOptions: &types.EncryptionAtRestOptions{
-			Enabled:  ptr.Bool(true),
-			KmsKeyId: ptr.String("__KmsKeyId__"),
+			Enabled:        ptr.Bool(true),
+			KmsKeyId:       ptr.String("__KmsKeyId__"),
+			EncryptionMode: types.EncryptionMode("DISK"),
 		},
 		NodeToNodeEncryptionOptions: &types.NodeToNodeEncryptionOptions{
 			Enabled: ptr.Bool(true),
@@ -7440,6 +8410,17 @@ func TestCheckResponseSnapshot_Error_InvalidTypeException(t *testing.T) {
 			"key0": {
 				CloudWatchLogsLogGroupArn: ptr.String("__CloudWatchLogsLogGroupArn__"),
 				Enabled:                   ptr.Bool(true),
+			},
+		},
+		CatalogOptions: &types.CatalogOptions{
+			Enabled: ptr.Bool(true),
+			Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+				Value: types.ServiceManagedS3TablesCatalog{
+					EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+						Enabled:   ptr.Bool(true),
+						KmsKeyArn: ptr.String("__KmsKeyArn__"),
+					},
+				},
 			},
 		},
 		DomainEndpointOptions: &types.DomainEndpointOptions{
@@ -7608,204 +8589,10 @@ func TestCheckResponseSnapshot_Error_ResourceAlreadyExistsException(t *testing.T
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateDomain(context.Background(), &CreateDomainInput{
+	_, opErr := svc.AddReplicationPeer(context.Background(), &AddReplicationPeerInput{
 		DomainName:    ptr.String("__DomainName__"),
-		EngineVersion: ptr.String("__EngineVersion__"),
-		ClusterConfig: &types.ClusterConfig{
-			InstanceType:           types.OpenSearchPartitionInstanceType("m3.medium.search"),
-			InstanceCount:          ptr.Int32(1),
-			DedicatedMasterEnabled: ptr.Bool(true),
-			ZoneAwarenessEnabled:   ptr.Bool(true),
-			ZoneAwarenessConfig: &types.ZoneAwarenessConfig{
-				AvailabilityZoneCount: ptr.Int32(1),
-			},
-			DedicatedMasterType:  types.OpenSearchPartitionInstanceType("m3.medium.search"),
-			DedicatedMasterCount: ptr.Int32(1),
-			WarmEnabled:          ptr.Bool(true),
-			WarmType:             types.OpenSearchWarmPartitionInstanceType("ultrawarm1.medium.search"),
-			WarmCount:            ptr.Int32(1),
-			ColdStorageOptions: &types.ColdStorageOptions{
-				Enabled: ptr.Bool(true),
-			},
-			MultiAZWithStandbyEnabled: ptr.Bool(true),
-			NodeOptions: []types.NodeOption{
-				{
-					NodeType: types.NodeOptionsNodeType("coordinator"),
-					NodeConfig: &types.NodeConfig{
-						Enabled: ptr.Bool(true),
-						Type:    types.OpenSearchPartitionInstanceType("m3.medium.search"),
-						Count:   ptr.Int32(1),
-					},
-				},
-				{
-					NodeType: types.NodeOptionsNodeType("coordinator"),
-					NodeConfig: &types.NodeConfig{
-						Enabled: ptr.Bool(true),
-						Type:    types.OpenSearchPartitionInstanceType("m3.medium.search"),
-						Count:   ptr.Int32(1),
-					},
-				},
-			},
-		},
-		EBSOptions: &types.EBSOptions{
-			EBSEnabled: ptr.Bool(true),
-			VolumeType: types.VolumeType("standard"),
-			VolumeSize: ptr.Int32(1),
-			Iops:       ptr.Int32(1),
-			Throughput: ptr.Int32(1),
-		},
-		AccessPolicies: ptr.String("__AccessPolicies__"),
-		IPAddressType:  types.IPAddressType("ipv4"),
-		SnapshotOptions: &types.SnapshotOptions{
-			AutomatedSnapshotStartHour: ptr.Int32(1),
-		},
-		VPCOptions: &types.VPCOptions{
-			SubnetIds: []string{
-				"__Member__",
-				"__Member__",
-			},
-			SecurityGroupIds: []string{
-				"__Member__",
-				"__Member__",
-			},
-			EgressEnabled: ptr.Bool(true),
-		},
-		CognitoOptions: &types.CognitoOptions{
-			Enabled:        ptr.Bool(true),
-			UserPoolId:     ptr.String("__UserPoolId__"),
-			IdentityPoolId: ptr.String("__IdentityPoolId__"),
-			RoleArn:        ptr.String("__RoleArn__"),
-		},
-		EncryptionAtRestOptions: &types.EncryptionAtRestOptions{
-			Enabled:  ptr.Bool(true),
-			KmsKeyId: ptr.String("__KmsKeyId__"),
-		},
-		NodeToNodeEncryptionOptions: &types.NodeToNodeEncryptionOptions{
-			Enabled: ptr.Bool(true),
-		},
-		AdvancedOptions: map[string]string{
-			"key0": "__Value__",
-		},
-		LogPublishingOptions: map[string]types.LogPublishingOption{
-			"key0": {
-				CloudWatchLogsLogGroupArn: ptr.String("__CloudWatchLogsLogGroupArn__"),
-				Enabled:                   ptr.Bool(true),
-			},
-		},
-		DomainEndpointOptions: &types.DomainEndpointOptions{
-			EnforceHTTPS:                 ptr.Bool(true),
-			TLSSecurityPolicy:            types.TLSSecurityPolicy("Policy-Min-TLS-1-0-2019-07"),
-			CustomEndpointEnabled:        ptr.Bool(true),
-			CustomEndpoint:               ptr.String("__CustomEndpoint__"),
-			CustomEndpointCertificateArn: ptr.String("__CustomEndpointCertificateArn__"),
-		},
-		AdvancedSecurityOptions: &types.AdvancedSecurityOptionsInput{
-			Enabled:                     ptr.Bool(true),
-			InternalUserDatabaseEnabled: ptr.Bool(true),
-			MasterUserOptions: &types.MasterUserOptions{
-				MasterUserARN:      ptr.String("__MasterUserARN__"),
-				MasterUserName:     ptr.String("__MasterUserName__"),
-				MasterUserPassword: ptr.String("__MasterUserPassword__"),
-			},
-			SAMLOptions: &types.SAMLOptionsInput{
-				Enabled: ptr.Bool(true),
-				Idp: &types.SAMLIdp{
-					MetadataContent: ptr.String("__MetadataContent__"),
-					EntityId:        ptr.String("__EntityId__"),
-				},
-				MasterUserName:        ptr.String("__MasterUserName__"),
-				MasterBackendRole:     ptr.String("__MasterBackendRole__"),
-				SubjectKey:            ptr.String("__SubjectKey__"),
-				RolesKey:              ptr.String("__RolesKey__"),
-				SessionTimeoutMinutes: ptr.Int32(1),
-			},
-			JWTOptions: &types.JWTOptionsInput{
-				Enabled:    ptr.Bool(true),
-				SubjectKey: ptr.String("__SubjectKey__"),
-				RolesKey:   ptr.String("__RolesKey__"),
-				JwksUrl:    ptr.String("__JwksUrl__"),
-				PublicKey:  ptr.String("__PublicKey__"),
-			},
-			IAMFederationOptions: &types.IAMFederationOptionsInput{
-				Enabled:    ptr.Bool(true),
-				SubjectKey: ptr.String("__SubjectKey__"),
-				RolesKey:   ptr.String("__RolesKey__"),
-			},
-			AnonymousAuthEnabled: ptr.Bool(true),
-		},
-		IdentityCenterOptions: &types.IdentityCenterOptionsInput{
-			EnabledAPIAccess:             ptr.Bool(true),
-			IdentityCenterInstanceARN:    ptr.String("__IdentityCenterInstanceARN__"),
-			IdentityCenterInstanceRegion: ptr.String("__IdentityCenterInstanceRegion__"),
-			SubjectKey:                   types.SubjectKeyIdCOption("UserName"),
-			RolesKey:                     types.RolesKeyIdCOption("GroupName"),
-		},
-		TagList: []types.Tag{
-			{
-				Key:   ptr.String("__Key__"),
-				Value: ptr.String("__Value__"),
-			},
-			{
-				Key:   ptr.String("__Key__"),
-				Value: ptr.String("__Value__"),
-			},
-		},
-		AutoTuneOptions: &types.AutoTuneOptionsInput{
-			DesiredState: types.AutoTuneDesiredState("ENABLED"),
-			MaintenanceSchedules: []types.AutoTuneMaintenanceSchedule{
-				{
-					StartAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-					Duration: &types.Duration{
-						Value: ptr.Int64(1),
-						Unit:  types.TimeUnit("HOURS"),
-					},
-					CronExpressionForRecurrence: ptr.String("__CronExpressionForRecurrence__"),
-				},
-				{
-					StartAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-					Duration: &types.Duration{
-						Value: ptr.Int64(1),
-						Unit:  types.TimeUnit("HOURS"),
-					},
-					CronExpressionForRecurrence: ptr.String("__CronExpressionForRecurrence__"),
-				},
-			},
-			UseOffPeakWindow: ptr.Bool(true),
-		},
-		OffPeakWindowOptions: &types.OffPeakWindowOptions{
-			Enabled: ptr.Bool(true),
-			OffPeakWindow: &types.OffPeakWindow{
-				WindowStartTime: &types.WindowStartTime{
-					Hours:   1,
-					Minutes: 1,
-				},
-			},
-		},
-		SoftwareUpdateOptions: &types.SoftwareUpdateOptions{
-			AutoSoftwareUpdateEnabled:            ptr.Bool(true),
-			UseLatestServiceSoftwareForBlueGreen: ptr.Bool(true),
-		},
-		AIMLOptions: &types.AIMLOptionsInput{
-			NaturalLanguageQueryGenerationOptions: &types.NaturalLanguageQueryGenerationOptionsInput{
-				DesiredState: types.NaturalLanguageQueryGenerationDesiredState("ENABLED"),
-			},
-			S3VectorsEngine: &types.S3VectorsEngine{
-				Enabled: ptr.Bool(true),
-			},
-			ServerlessVectorAcceleration: &types.ServerlessVectorAcceleration{
-				Enabled: ptr.Bool(true),
-			},
-		},
-		DeploymentStrategyOptions: &types.DeploymentStrategyOptions{
-			DeploymentStrategy: types.DeploymentStrategy("Default"),
-		},
-		AutomatedSnapshotPauseOptions: &types.AutomatedSnapshotPauseRequestOptions{
-			Enabled:   ptr.Bool(true),
-			StartTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-			EndTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		},
-		UseCase:    types.DomainUseCase("SEARCH"),
-		EngineMode: types.EngineMode("GENERAL"),
+		PeerDomainArn: ptr.String("__PeerDomainArn__"),
+		DryRun:        ptr.Bool(true),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -7858,11 +8645,27 @@ func TestCheckResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T)
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.RegisterCapability(context.Background(), &RegisterCapabilityInput{
-		ApplicationId:  ptr.String("__ApplicationId__"),
-		CapabilityName: ptr.String("__CapabilityName__"),
-		CapabilityConfig: &types.CapabilityBaseRequestConfigMemberAiConfig{
-			Value: types.AIConfig{},
+	_, opErr := svc.CreateIngestionJob(context.Background(), &CreateIngestionJobInput{
+		DomainName:       ptr.String("__DomainName__"),
+		IngestionJobName: ptr.String("__IngestionJobName__"),
+		IndexName:        ptr.String("__IndexName__"),
+		FailureIndexName: ptr.String("__FailureIndexName__"),
+		Source: &types.IngestionJobSource{
+			S3: &types.IngestionJobS3Source{
+				Bucket:               ptr.String("__Bucket__"),
+				BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+				KeyPrefix:            ptr.String("__KeyPrefix__"),
+			},
+		},
+		TagList: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
 		},
 	})
 	if opErr == nil {
@@ -7924,10 +8727,9 @@ func TestCheckResponseSnapshot_Error_ThrottlingException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateIndex(context.Background(), &CreateIndexInput{
-		DomainName:  ptr.String("__DomainName__"),
-		IndexName:   ptr.String("__IndexName__"),
-		IndexSchema: document.NewLazyDocument("__Document__"),
+	_, opErr := svc.CancelIngestionJob(context.Background(), &CancelIngestionJobInput{
+		DomainName:     ptr.String("__DomainName__"),
+		IngestionJobId: ptr.String("__IngestionJobId__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")

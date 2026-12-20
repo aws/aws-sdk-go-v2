@@ -1,6 +1,5 @@
-POST /
+POST /workgroups/__WorkGroup__/notebooks
 
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.CreateNotebook
+Content-Type: application/json
 
-{"ClientRequestToken":"__ClientRequestToken__","Name":"__Name__","WorkGroup":"__WorkGroup__"}
+{"ClientRequestToken":"__ClientRequestToken__","Name":"__Name__"}

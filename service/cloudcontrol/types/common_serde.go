@@ -7,9 +7,6 @@ import (
 )
 
 func serializeHooksProgressEvent(s smithy.ShapeSerializer, schema *smithy.Schema, v []HookProgressEvent) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -20,9 +17,6 @@ func serializeHooksProgressEvent(s smithy.ShapeSerializer, schema *smithy.Schema
 }
 
 func serializeOperations(s smithy.ShapeSerializer, schema *smithy.Schema, v []Operation) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -31,9 +25,6 @@ func serializeOperations(s smithy.ShapeSerializer, schema *smithy.Schema, v []Op
 }
 
 func serializeOperationStatuses(s smithy.ShapeSerializer, schema *smithy.Schema, v []OperationStatus) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -42,9 +33,6 @@ func serializeOperationStatuses(s smithy.ShapeSerializer, schema *smithy.Schema,
 }
 
 func serializeResourceDescriptions(s smithy.ShapeSerializer, schema *smithy.Schema, v []ResourceDescription) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -55,9 +43,6 @@ func serializeResourceDescriptions(s smithy.ShapeSerializer, schema *smithy.Sche
 }
 
 func serializeResourceRequestStatusSummaries(s smithy.ShapeSerializer, schema *smithy.Schema, v []ProgressEvent) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -71,6 +56,14 @@ func deserializeHooksProgressEvent(d smithy.ShapeDeserializer, s *smithy.Schema,
 	*v = make([]HookProgressEvent, 0)
 	var vv HookProgressEvent
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero HookProgressEvent
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = HookProgressEvent{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -85,6 +78,13 @@ func deserializeOperations(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]Op
 	*v = make([]Operation, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Operation
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -99,6 +99,13 @@ func deserializeOperationStatuses(d smithy.ShapeDeserializer, s *smithy.Schema, 
 	*v = make([]OperationStatus, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero OperationStatus
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -113,6 +120,14 @@ func deserializeResourceDescriptions(d smithy.ShapeDeserializer, s *smithy.Schem
 	*v = make([]ResourceDescription, 0)
 	var vv ResourceDescription
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero ResourceDescription
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = ResourceDescription{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -127,6 +142,14 @@ func deserializeResourceRequestStatusSummaries(d smithy.ShapeDeserializer, s *sm
 	*v = make([]ProgressEvent, 0)
 	var vv ProgressEvent
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero ProgressEvent
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = ProgressEvent{}
 		if err := vv.Deserialize(d); err != nil {
 			return err

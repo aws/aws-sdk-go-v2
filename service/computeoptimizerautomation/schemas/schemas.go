@@ -4,2373 +4,2179 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AssociateAccounts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "AssociateAccounts",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateAutomationRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "CreateAutomationRule",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteAutomationRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "DeleteAutomationRule",
-}, smithy.ShapeTypeOperation, 0)
-
-var DisassociateAccounts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "DisassociateAccounts",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetAutomationEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "GetAutomationEvent",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetAutomationRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "GetAutomationRule",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetEnrollmentConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "GetEnrollmentConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAccounts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ListAccounts",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAutomationEvents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ListAutomationEvents",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAutomationEventSteps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ListAutomationEventSteps",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAutomationEventSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ListAutomationEventSummaries",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAutomationRulePreview = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ListAutomationRulePreview",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAutomationRulePreviewSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ListAutomationRulePreviewSummaries",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAutomationRules = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ListAutomationRules",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListRecommendedActions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ListRecommendedActions",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListRecommendedActionSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ListRecommendedActionSummaries",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var RollbackAutomationEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "RollbackAutomationEvent",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartAutomationEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "StartAutomationEvent",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateAutomationRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "UpdateAutomationRule",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateEnrollmentConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "UpdateEnrollmentConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var _ComputeOptimizerAutomationService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ComputeOptimizerAutomationService",
-}, smithy.ShapeTypeService, 0)
-
-var ComputeOptimizerAutomationService = smithy.NewServiceSchema(_ComputeOptimizerAutomationService, "2025-09-22")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_message *smithy.Schema
-
-var _AccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "AccountId",
-}, smithy.ShapeTypeString, 0)
-
-var _AccountIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "AccountIdList",
-}, smithy.ShapeTypeList, 1)
-var _AccountIdList_member *smithy.Schema
-
-var AccountInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "AccountInfo",
-}, smithy.ShapeTypeStructure, 5)
-var AccountInfo_accountId *smithy.Schema
-
-var AccountInfo_status *smithy.Schema
-
-var AccountInfo_organizationRuleMode *smithy.Schema
-
-var AccountInfo_statusReason *smithy.Schema
-
-var AccountInfo_lastUpdatedTimestamp *smithy.Schema
-
-var _AccountInfoList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "AccountInfoList",
-}, smithy.ShapeTypeList, 1)
-var _AccountInfoList_member *smithy.Schema
-
-var AutomationEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "AutomationEvent",
-}, smithy.ShapeTypeStructure, 15)
-var AutomationEvent_eventId *smithy.Schema
-
-var AutomationEvent_eventDescription *smithy.Schema
-
-var AutomationEvent_eventType *smithy.Schema
-
-var AutomationEvent_eventStatus *smithy.Schema
-
-var AutomationEvent_eventStatusReason *smithy.Schema
-
-var AutomationEvent_resourceArn *smithy.Schema
-
-var AutomationEvent_resourceId *smithy.Schema
-
-var AutomationEvent_recommendedActionId *smithy.Schema
-
-var AutomationEvent_accountId *smithy.Schema
-
-var AutomationEvent_region *smithy.Schema
-
-var AutomationEvent_ruleId *smithy.Schema
-
-var AutomationEvent_resourceType *smithy.Schema
-
-var AutomationEvent_createdTimestamp *smithy.Schema
-
-var AutomationEvent_completedTimestamp *smithy.Schema
-
-var AutomationEvent_estimatedMonthlySavings *smithy.Schema
-
-var AutomationEventFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "AutomationEventFilter",
-}, smithy.ShapeTypeStructure, 2)
-var AutomationEventFilter_name *smithy.Schema
-
-var AutomationEventFilter_values *smithy.Schema
-
-var _AutomationEventFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "AutomationEventFilterList",
-}, smithy.ShapeTypeList, 1)
-var _AutomationEventFilterList_member *smithy.Schema
-
-var _AutomationEventFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "AutomationEventFilterName",
-}, smithy.ShapeTypeString, 0)
-
-var _AutomationEvents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "AutomationEvents",
-}, smithy.ShapeTypeList, 1)
-var _AutomationEvents_member *smithy.Schema
-
-var AutomationEventStep = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "AutomationEventStep",
-}, smithy.ShapeTypeStructure, 8)
-var AutomationEventStep_eventId *smithy.Schema
-
-var AutomationEventStep_stepId *smithy.Schema
-
-var AutomationEventStep_stepType *smithy.Schema
-
-var AutomationEventStep_stepStatus *smithy.Schema
-
-var AutomationEventStep_resourceId *smithy.Schema
-
-var AutomationEventStep_startTimestamp *smithy.Schema
-
-var AutomationEventStep_completedTimestamp *smithy.Schema
-
-var AutomationEventStep_estimatedMonthlySavings *smithy.Schema
-
-var _AutomationEventSteps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "AutomationEventSteps",
-}, smithy.ShapeTypeList, 1)
-var _AutomationEventSteps_member *smithy.Schema
-
-var AutomationEventSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "AutomationEventSummary",
-}, smithy.ShapeTypeStructure, 4)
-var AutomationEventSummary_key *smithy.Schema
-
-var AutomationEventSummary_dimensions *smithy.Schema
-
-var AutomationEventSummary_timePeriod *smithy.Schema
-
-var AutomationEventSummary_total *smithy.Schema
-
-var _AutomationEventSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "AutomationEventSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _AutomationEventSummaryList_member *smithy.Schema
-
-var AutomationRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "AutomationRule",
-}, smithy.ShapeTypeStructure, 14)
-var AutomationRule_ruleArn *smithy.Schema
-
-var AutomationRule_ruleId *smithy.Schema
-
-var AutomationRule_name *smithy.Schema
-
-var AutomationRule_description *smithy.Schema
-
-var AutomationRule_ruleType *smithy.Schema
-
-var AutomationRule_ruleRevision *smithy.Schema
-
-var AutomationRule_accountId *smithy.Schema
-
-var AutomationRule_organizationConfiguration *smithy.Schema
-
-var AutomationRule_priority *smithy.Schema
-
-var AutomationRule_recommendedActionTypes *smithy.Schema
-
-var AutomationRule_schedule *smithy.Schema
-
-var AutomationRule_status *smithy.Schema
-
-var AutomationRule_createdTimestamp *smithy.Schema
-
-var AutomationRule_lastUpdatedTimestamp *smithy.Schema
-
-var _AutomationRuleFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "AutomationRuleFilterName",
-}, smithy.ShapeTypeString, 0)
-
-var _AutomationRules = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "AutomationRules",
-}, smithy.ShapeTypeList, 1)
-var _AutomationRules_member *smithy.Schema
-
-var _ClientToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ClientToken",
-}, smithy.ShapeTypeString, 0)
-
-var ComparisonOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ComparisonOperator",
-}, smithy.ShapeTypeEnum, 24)
-var ComparisonOperator_STRING_EQUALS *smithy.Schema
-
-var ComparisonOperator_STRING_NOT_EQUALS *smithy.Schema
-
-var ComparisonOperator_STRING_EQUALS_IGNORE_CASE *smithy.Schema
-
-var ComparisonOperator_STRING_NOT_EQUALS_IGNORE_CASE *smithy.Schema
-
-var ComparisonOperator_STRING_LIKE *smithy.Schema
-
-var ComparisonOperator_STRING_NOT_LIKE *smithy.Schema
-
-var ComparisonOperator_NUMERIC_EQUALS *smithy.Schema
-
-var ComparisonOperator_NUMERIC_NOT_EQUALS *smithy.Schema
-
-var ComparisonOperator_NUMERIC_LESS_THAN *smithy.Schema
-
-var ComparisonOperator_NUMERIC_LESS_THAN_EQUALS *smithy.Schema
-
-var ComparisonOperator_NUMERIC_GREATER_THAN *smithy.Schema
-
-var ComparisonOperator_NUMERIC_GREATER_THAN_EQUALS *smithy.Schema
-
-var ComparisonOperator_STRING_EQUALS_IF_EXISTS *smithy.Schema
-
-var ComparisonOperator_STRING_NOT_EQUALS_IF_EXISTS *smithy.Schema
-
-var ComparisonOperator_STRING_EQUALS_IGNORE_CASE_IF_EXISTS *smithy.Schema
-
-var ComparisonOperator_STRING_NOT_EQUALS_IGNORE_CASE_IF_EXISTS *smithy.Schema
-
-var ComparisonOperator_STRING_LIKE_IF_EXISTS *smithy.Schema
-
-var ComparisonOperator_STRING_NOT_LIKE_IF_EXISTS *smithy.Schema
-
-var ComparisonOperator_NUMERIC_EQUALS_IF_EXISTS *smithy.Schema
-
-var ComparisonOperator_NUMERIC_NOT_EQUALS_IF_EXISTS *smithy.Schema
-
-var ComparisonOperator_NUMERIC_LESS_THAN_IF_EXISTS *smithy.Schema
-
-var ComparisonOperator_NUMERIC_LESS_THAN_EQUALS_IF_EXISTS *smithy.Schema
-
-var ComparisonOperator_NUMERIC_GREATER_THAN_IF_EXISTS *smithy.Schema
-
-var ComparisonOperator_NUMERIC_GREATER_THAN_EQUALS_IF_EXISTS *smithy.Schema
-
-var Criteria = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "Criteria",
-}, smithy.ShapeTypeStructure, 8)
-var Criteria_region *smithy.Schema
-
-var Criteria_resourceArn *smithy.Schema
-
-var Criteria_ebsVolumeType *smithy.Schema
-
-var Criteria_ebsVolumeSizeInGib *smithy.Schema
-
-var Criteria_estimatedMonthlySavings *smithy.Schema
-
-var Criteria_resourceTag *smithy.Schema
-
-var Criteria_lookBackPeriodInDays *smithy.Schema
-
-var Criteria_restartNeeded *smithy.Schema
-
-var DoubleCriteriaCondition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "DoubleCriteriaCondition",
-}, smithy.ShapeTypeStructure, 2)
-var DoubleCriteriaCondition_comparison *smithy.Schema
-
-var DoubleCriteriaCondition_values *smithy.Schema
-
-var _DoubleCriteriaConditionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "DoubleCriteriaConditionList",
-}, smithy.ShapeTypeList, 1)
-var _DoubleCriteriaConditionList_member *smithy.Schema
-
-var _DoubleList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "DoubleList",
-}, smithy.ShapeTypeList, 1)
-var _DoubleList_member *smithy.Schema
-
-var EbsVolume = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "EbsVolume",
-}, smithy.ShapeTypeStructure, 1)
-var EbsVolume_configuration *smithy.Schema
-
-var EbsVolumeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "EbsVolumeConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var EbsVolumeConfiguration_type *smithy.Schema
-
-var EbsVolumeConfiguration_sizeInGib *smithy.Schema
-
-var EbsVolumeConfiguration_iops *smithy.Schema
-
-var EbsVolumeConfiguration_throughput *smithy.Schema
-
-var EnrollmentStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "EnrollmentStatus",
-}, smithy.ShapeTypeEnum, 4)
-var EnrollmentStatus_ACTIVE *smithy.Schema
-
-var EnrollmentStatus_INACTIVE *smithy.Schema
-
-var EnrollmentStatus_PENDING *smithy.Schema
-
-var EnrollmentStatus_FAILED *smithy.Schema
-
-var EstimatedMonthlySavings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "EstimatedMonthlySavings",
-}, smithy.ShapeTypeStructure, 4)
-var EstimatedMonthlySavings_currency *smithy.Schema
-
-var EstimatedMonthlySavings_beforeDiscountSavings *smithy.Schema
-
-var EstimatedMonthlySavings_afterDiscountSavings *smithy.Schema
-
-var EstimatedMonthlySavings_savingsEstimationMode *smithy.Schema
-
-var _EventId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "EventId",
-}, smithy.ShapeTypeString, 0)
-
-var EventStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "EventStatus",
-}, smithy.ShapeTypeEnum, 9)
-var EventStatus_READY *smithy.Schema
-
-var EventStatus_IN_PROGRESS *smithy.Schema
-
-var EventStatus_COMPLETE *smithy.Schema
-
-var EventStatus_FAILED *smithy.Schema
-
-var EventStatus_CANCELLED *smithy.Schema
-
-var EventStatus_ROLLBACK_READY *smithy.Schema
-
-var EventStatus_ROLLBACK_IN_PROGRESS *smithy.Schema
-
-var EventStatus_ROLLBACK_COMPLETE *smithy.Schema
-
-var EventStatus_ROLLBACK_FAILED *smithy.Schema
-
-var EventType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "EventType",
-}, smithy.ShapeTypeEnum, 2)
-var EventType_SNAPSHOT_AND_DELETE_UNATTACHED_EBS_VOLUME *smithy.Schema
-
-var EventType_UPGRADE_EBS_VOLUME_TYPE *smithy.Schema
-
-var Filter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "Filter",
-}, smithy.ShapeTypeStructure, 2)
-var Filter_name *smithy.Schema
-
-var Filter_values *smithy.Schema
-
-var _FilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "FilterList",
-}, smithy.ShapeTypeList, 1)
-var _FilterList_member *smithy.Schema
-
-var _FilterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "FilterValue",
-}, smithy.ShapeTypeString, 0)
-
-var _FilterValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "FilterValues",
-}, smithy.ShapeTypeList, 1)
-var _FilterValues_member *smithy.Schema
-
-var ForbiddenException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ForbiddenException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var ForbiddenException_message *smithy.Schema
-
-var IdempotencyTokenInUseException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "IdempotencyTokenInUseException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var IdempotencyTokenInUseException_message *smithy.Schema
-
-var IdempotentParameterMismatchException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "IdempotentParameterMismatchException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var IdempotentParameterMismatchException_message *smithy.Schema
-
-var IntegerCriteriaCondition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "IntegerCriteriaCondition",
-}, smithy.ShapeTypeStructure, 2)
-var IntegerCriteriaCondition_comparison *smithy.Schema
-
-var IntegerCriteriaCondition_values *smithy.Schema
-
-var _IntegerCriteriaConditionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "IntegerCriteriaConditionList",
-}, smithy.ShapeTypeList, 1)
-var _IntegerCriteriaConditionList_member *smithy.Schema
-
-var _IntegerList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "IntegerList",
-}, smithy.ShapeTypeList, 1)
-var _IntegerList_member *smithy.Schema
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_message *smithy.Schema
-
-var InvalidParameterValueException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "InvalidParameterValueException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidParameterValueException_message *smithy.Schema
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var NotManagementAccountException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "NotManagementAccountException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var NotManagementAccountException_message *smithy.Schema
-
-var OptInRequiredException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "OptInRequiredException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var OptInRequiredException_message *smithy.Schema
-
-var OrganizationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "OrganizationConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var OrganizationConfiguration_ruleApplyOrder *smithy.Schema
-
-var OrganizationConfiguration_accountIds *smithy.Schema
-
-var _OrganizationConfigurationAccountIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "OrganizationConfigurationAccountIds",
-}, smithy.ShapeTypeList, 1)
-var _OrganizationConfigurationAccountIds_member *smithy.Schema
-
-var OrganizationRuleMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "OrganizationRuleMode",
-}, smithy.ShapeTypeEnum, 2)
-var OrganizationRuleMode_ANY_ALLOWED *smithy.Schema
-
-var OrganizationRuleMode_NONE_ALLOWED *smithy.Schema
-
-var OrganizationScope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "OrganizationScope",
-}, smithy.ShapeTypeStructure, 1)
-var OrganizationScope_accountIds *smithy.Schema
-
-var PreviewResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "PreviewResult",
-}, smithy.ShapeTypeStructure, 15)
-var PreviewResult_recommendedActionId *smithy.Schema
-
-var PreviewResult_resourceArn *smithy.Schema
-
-var PreviewResult_resourceId *smithy.Schema
-
-var PreviewResult_accountId *smithy.Schema
-
-var PreviewResult_region *smithy.Schema
-
-var PreviewResult_resourceType *smithy.Schema
-
-var PreviewResult_lookBackPeriodInDays *smithy.Schema
-
-var PreviewResult_recommendedActionType *smithy.Schema
-
-var PreviewResult_currentResourceSummary *smithy.Schema
-
-var PreviewResult_currentResourceDetails *smithy.Schema
-
-var PreviewResult_recommendedResourceSummary *smithy.Schema
-
-var PreviewResult_recommendedResourceDetails *smithy.Schema
-
-var PreviewResult_restartNeeded *smithy.Schema
-
-var PreviewResult_estimatedMonthlySavings *smithy.Schema
-
-var PreviewResult_resourceTags *smithy.Schema
-
-var _PreviewResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "PreviewResults",
-}, smithy.ShapeTypeList, 1)
-var _PreviewResults_member *smithy.Schema
-
-var _PreviewResultSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "PreviewResultSummaries",
-}, smithy.ShapeTypeList, 1)
-var _PreviewResultSummaries_member *smithy.Schema
-
-var PreviewResultSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "PreviewResultSummary",
-}, smithy.ShapeTypeStructure, 2)
-var PreviewResultSummary_key *smithy.Schema
-
-var PreviewResultSummary_total *smithy.Schema
-
-var RecommendedAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "RecommendedAction",
-}, smithy.ShapeTypeStructure, 15)
-var RecommendedAction_recommendedActionId *smithy.Schema
-
-var RecommendedAction_resourceArn *smithy.Schema
-
-var RecommendedAction_resourceId *smithy.Schema
-
-var RecommendedAction_accountId *smithy.Schema
-
-var RecommendedAction_region *smithy.Schema
-
-var RecommendedAction_resourceType *smithy.Schema
-
-var RecommendedAction_lookBackPeriodInDays *smithy.Schema
-
-var RecommendedAction_recommendedActionType *smithy.Schema
-
-var RecommendedAction_currentResourceSummary *smithy.Schema
-
-var RecommendedAction_currentResourceDetails *smithy.Schema
-
-var RecommendedAction_recommendedResourceSummary *smithy.Schema
-
-var RecommendedAction_recommendedResourceDetails *smithy.Schema
-
-var RecommendedAction_restartNeeded *smithy.Schema
-
-var RecommendedAction_estimatedMonthlySavings *smithy.Schema
-
-var RecommendedAction_resourceTags *smithy.Schema
-
-var RecommendedActionFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "RecommendedActionFilter",
-}, smithy.ShapeTypeStructure, 2)
-var RecommendedActionFilter_name *smithy.Schema
-
-var RecommendedActionFilter_values *smithy.Schema
-
-var _RecommendedActionFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "RecommendedActionFilterList",
-}, smithy.ShapeTypeList, 1)
-var _RecommendedActionFilterList_member *smithy.Schema
-
-var _RecommendedActionFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "RecommendedActionFilterName",
-}, smithy.ShapeTypeString, 0)
-
-var _RecommendedActionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "RecommendedActionId",
-}, smithy.ShapeTypeString, 0)
-
-var _RecommendedActions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "RecommendedActions",
-}, smithy.ShapeTypeList, 1)
-var _RecommendedActions_member *smithy.Schema
-
-var _RecommendedActionSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "RecommendedActionSummaries",
-}, smithy.ShapeTypeList, 1)
-var _RecommendedActionSummaries_member *smithy.Schema
-
-var RecommendedActionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "RecommendedActionSummary",
-}, smithy.ShapeTypeStructure, 2)
-var RecommendedActionSummary_key *smithy.Schema
-
-var RecommendedActionSummary_total *smithy.Schema
-
-var RecommendedActionTotal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "RecommendedActionTotal",
-}, smithy.ShapeTypeStructure, 2)
-var RecommendedActionTotal_recommendedActionCount *smithy.Schema
-
-var RecommendedActionTotal_estimatedMonthlySavings *smithy.Schema
-
-var RecommendedActionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "RecommendedActionType",
-}, smithy.ShapeTypeEnum, 2)
-var RecommendedActionType_SNAPSHOT_AND_DELETE_UNATTACHED_EBS_VOLUME *smithy.Schema
-
-var RecommendedActionType_UPGRADE_EBS_VOLUME_TYPE *smithy.Schema
-
-var _RecommendedActionTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "RecommendedActionTypeList",
-}, smithy.ShapeTypeList, 1)
-var _RecommendedActionTypeList_member *smithy.Schema
-
-var _ResourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ResourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ResourceDetails",
-}, smithy.ShapeTypeUnion, 1)
-var ResourceDetails_ebsVolume *smithy.Schema
-
-var _ResourceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ResourceId",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var ResourceTagsCriteriaCondition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ResourceTagsCriteriaCondition",
-}, smithy.ShapeTypeStructure, 3)
-var ResourceTagsCriteriaCondition_comparison *smithy.Schema
-
-var ResourceTagsCriteriaCondition_key *smithy.Schema
-
-var ResourceTagsCriteriaCondition_values *smithy.Schema
-
-var _ResourceTagsCriteriaConditionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ResourceTagsCriteriaConditionList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceTagsCriteriaConditionList_member *smithy.Schema
-
-var ResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ResourceType",
-}, smithy.ShapeTypeEnum, 1)
-var ResourceType_EBS_VOLUME *smithy.Schema
-
-var RuleApplyOrder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "RuleApplyOrder",
-}, smithy.ShapeTypeEnum, 2)
-var RuleApplyOrder_BEFORE_ACCOUNT_RULES *smithy.Schema
-
-var RuleApplyOrder_AFTER_ACCOUNT_RULES *smithy.Schema
-
-var _RuleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "RuleArn",
-}, smithy.ShapeTypeString, 0)
-
-var _RuleDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "RuleDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _RuleId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "RuleId",
-}, smithy.ShapeTypeString, 0)
-
-var _RuleName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "RuleName",
-}, smithy.ShapeTypeString, 0)
-
-var RulePreviewTotal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "RulePreviewTotal",
-}, smithy.ShapeTypeStructure, 2)
-var RulePreviewTotal_recommendedActionCount *smithy.Schema
-
-var RulePreviewTotal_estimatedMonthlySavings *smithy.Schema
-
-var RuleStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "RuleStatus",
-}, smithy.ShapeTypeEnum, 2)
-var RuleStatus_ACTIVE *smithy.Schema
-
-var RuleStatus_INACTIVE *smithy.Schema
-
-var RuleType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "RuleType",
-}, smithy.ShapeTypeEnum, 2)
-var RuleType_ORGANIZATIONAL_RULE *smithy.Schema
-
-var RuleType_ACCOUNT_RULE *smithy.Schema
-
-var SavingsEstimationMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "SavingsEstimationMode",
-}, smithy.ShapeTypeEnum, 2)
-var SavingsEstimationMode_BEFORE_DISCOUNT *smithy.Schema
-
-var SavingsEstimationMode_AFTER_DISCOUNT *smithy.Schema
-
-var Schedule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "Schedule",
-}, smithy.ShapeTypeStructure, 3)
-var Schedule_scheduleExpression *smithy.Schema
-
-var Schedule_scheduleExpressionTimezone *smithy.Schema
-
-var Schedule_executionWindowInMinutes *smithy.Schema
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_message *smithy.Schema
-
-var ServiceUnavailableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ServiceUnavailableException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 503})
-var ServiceUnavailableException_message *smithy.Schema
-
-var _StepId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "StepId",
-}, smithy.ShapeTypeString, 0)
-
-var StepStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "StepStatus",
-}, smithy.ShapeTypeEnum, 4)
-var StepStatus_READY *smithy.Schema
-
-var StepStatus_IN_PROGRESS *smithy.Schema
-
-var StepStatus_COMPLETE *smithy.Schema
-
-var StepStatus_FAILED *smithy.Schema
-
-var StepType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "StepType",
-}, smithy.ShapeTypeEnum, 4)
-var StepType_CREATE_EBS_SNAPSHOT *smithy.Schema
-
-var StepType_DELETE_EBS_VOLUME *smithy.Schema
-
-var StepType_MODIFY_EBS_VOLUME *smithy.Schema
-
-var StepType_CREATE_EBS_VOLUME *smithy.Schema
-
-var StringCriteriaCondition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "StringCriteriaCondition",
-}, smithy.ShapeTypeStructure, 2)
-var StringCriteriaCondition_comparison *smithy.Schema
-
-var StringCriteriaCondition_values *smithy.Schema
-
-var _StringCriteriaConditionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "StringCriteriaConditionList",
-}, smithy.ShapeTypeList, 1)
-var _StringCriteriaConditionList_member *smithy.Schema
-
-var _StringCriteriaValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "StringCriteriaValue",
-}, smithy.ShapeTypeString, 0)
-
-var _StringCriteriaValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "StringCriteriaValues",
-}, smithy.ShapeTypeList, 1)
-var _StringCriteriaValues_member *smithy.Schema
-
-var _StringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "StringList",
-}, smithy.ShapeTypeList, 1)
-var _StringList_member *smithy.Schema
-
-var SummaryDimension = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "SummaryDimension",
-}, smithy.ShapeTypeStructure, 2)
-var SummaryDimension_key *smithy.Schema
-
-var SummaryDimension_value *smithy.Schema
-
-var _SummaryDimensionKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "SummaryDimensionKey",
-}, smithy.ShapeTypeString, 0)
-
-var _SummaryDimensions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "SummaryDimensions",
-}, smithy.ShapeTypeList, 1)
-var _SummaryDimensions_member *smithy.Schema
-
-var SummaryTotals = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "SummaryTotals",
-}, smithy.ShapeTypeStructure, 2)
-var SummaryTotals_automationEventCount *smithy.Schema
-
-var SummaryTotals_estimatedMonthlySavings *smithy.Schema
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_key *smithy.Schema
-
-var Tag_value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_message *smithy.Schema
-
-var TimePeriod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "TimePeriod",
-}, smithy.ShapeTypeStructure, 2)
-var TimePeriod_startTimeInclusive *smithy.Schema
-
-var TimePeriod_endTimeExclusive *smithy.Schema
-
-var AssociateAccountsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "AssociateAccountsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AssociateAccountsRequest_accountIds *smithy.Schema
-
-var AssociateAccountsRequest_clientToken *smithy.Schema
-
-var AssociateAccountsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "AssociateAccountsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var AssociateAccountsResponse_accountIds *smithy.Schema
-
-var AssociateAccountsResponse_errors *smithy.Schema
-
-var CreateAutomationRuleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "CreateAutomationRuleRequest",
-}, smithy.ShapeTypeStructure, 11)
-var CreateAutomationRuleRequest_name *smithy.Schema
-
-var CreateAutomationRuleRequest_description *smithy.Schema
-
-var CreateAutomationRuleRequest_ruleType *smithy.Schema
-
-var CreateAutomationRuleRequest_organizationConfiguration *smithy.Schema
-
-var CreateAutomationRuleRequest_priority *smithy.Schema
-
-var CreateAutomationRuleRequest_recommendedActionTypes *smithy.Schema
-
-var CreateAutomationRuleRequest_criteria *smithy.Schema
-
-var CreateAutomationRuleRequest_schedule *smithy.Schema
-
-var CreateAutomationRuleRequest_status *smithy.Schema
-
-var CreateAutomationRuleRequest_tags *smithy.Schema
-
-var CreateAutomationRuleRequest_clientToken *smithy.Schema
-
-var CreateAutomationRuleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "CreateAutomationRuleResponse",
-}, smithy.ShapeTypeStructure, 14)
-var CreateAutomationRuleResponse_ruleArn *smithy.Schema
-
-var CreateAutomationRuleResponse_ruleId *smithy.Schema
-
-var CreateAutomationRuleResponse_name *smithy.Schema
-
-var CreateAutomationRuleResponse_description *smithy.Schema
-
-var CreateAutomationRuleResponse_ruleType *smithy.Schema
-
-var CreateAutomationRuleResponse_ruleRevision *smithy.Schema
-
-var CreateAutomationRuleResponse_organizationConfiguration *smithy.Schema
-
-var CreateAutomationRuleResponse_priority *smithy.Schema
-
-var CreateAutomationRuleResponse_recommendedActionTypes *smithy.Schema
-
-var CreateAutomationRuleResponse_criteria *smithy.Schema
-
-var CreateAutomationRuleResponse_schedule *smithy.Schema
-
-var CreateAutomationRuleResponse_status *smithy.Schema
-
-var CreateAutomationRuleResponse_tags *smithy.Schema
-
-var CreateAutomationRuleResponse_createdTimestamp *smithy.Schema
-
-var DeleteAutomationRuleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "DeleteAutomationRuleRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteAutomationRuleRequest_ruleArn *smithy.Schema
-
-var DeleteAutomationRuleRequest_ruleRevision *smithy.Schema
-
-var DeleteAutomationRuleRequest_clientToken *smithy.Schema
-
-var DeleteAutomationRuleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "DeleteAutomationRuleResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DisassociateAccountsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "DisassociateAccountsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DisassociateAccountsRequest_accountIds *smithy.Schema
-
-var DisassociateAccountsRequest_clientToken *smithy.Schema
-
-var DisassociateAccountsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "DisassociateAccountsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DisassociateAccountsResponse_accountIds *smithy.Schema
-
-var DisassociateAccountsResponse_errors *smithy.Schema
-
-var GetAutomationEventRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "GetAutomationEventRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetAutomationEventRequest_eventId *smithy.Schema
-
-var GetAutomationEventResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "GetAutomationEventResponse",
-}, smithy.ShapeTypeStructure, 15)
-var GetAutomationEventResponse_eventId *smithy.Schema
-
-var GetAutomationEventResponse_eventDescription *smithy.Schema
-
-var GetAutomationEventResponse_eventType *smithy.Schema
-
-var GetAutomationEventResponse_eventStatus *smithy.Schema
-
-var GetAutomationEventResponse_eventStatusReason *smithy.Schema
-
-var GetAutomationEventResponse_resourceArn *smithy.Schema
-
-var GetAutomationEventResponse_resourceId *smithy.Schema
-
-var GetAutomationEventResponse_recommendedActionId *smithy.Schema
-
-var GetAutomationEventResponse_accountId *smithy.Schema
-
-var GetAutomationEventResponse_region *smithy.Schema
-
-var GetAutomationEventResponse_ruleId *smithy.Schema
-
-var GetAutomationEventResponse_resourceType *smithy.Schema
-
-var GetAutomationEventResponse_createdTimestamp *smithy.Schema
-
-var GetAutomationEventResponse_completedTimestamp *smithy.Schema
-
-var GetAutomationEventResponse_estimatedMonthlySavings *smithy.Schema
-
-var GetAutomationRuleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "GetAutomationRuleRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetAutomationRuleRequest_ruleArn *smithy.Schema
-
-var GetAutomationRuleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "GetAutomationRuleResponse",
-}, smithy.ShapeTypeStructure, 16)
-var GetAutomationRuleResponse_ruleArn *smithy.Schema
-
-var GetAutomationRuleResponse_ruleId *smithy.Schema
-
-var GetAutomationRuleResponse_name *smithy.Schema
-
-var GetAutomationRuleResponse_description *smithy.Schema
-
-var GetAutomationRuleResponse_ruleType *smithy.Schema
-
-var GetAutomationRuleResponse_ruleRevision *smithy.Schema
-
-var GetAutomationRuleResponse_accountId *smithy.Schema
-
-var GetAutomationRuleResponse_organizationConfiguration *smithy.Schema
-
-var GetAutomationRuleResponse_priority *smithy.Schema
-
-var GetAutomationRuleResponse_recommendedActionTypes *smithy.Schema
-
-var GetAutomationRuleResponse_criteria *smithy.Schema
-
-var GetAutomationRuleResponse_schedule *smithy.Schema
-
-var GetAutomationRuleResponse_status *smithy.Schema
-
-var GetAutomationRuleResponse_tags *smithy.Schema
-
-var GetAutomationRuleResponse_createdTimestamp *smithy.Schema
-
-var GetAutomationRuleResponse_lastUpdatedTimestamp *smithy.Schema
-
-var GetEnrollmentConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "GetEnrollmentConfigurationRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetEnrollmentConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "GetEnrollmentConfigurationResponse",
-}, smithy.ShapeTypeStructure, 4)
-var GetEnrollmentConfigurationResponse_status *smithy.Schema
-
-var GetEnrollmentConfigurationResponse_statusReason *smithy.Schema
-
-var GetEnrollmentConfigurationResponse_organizationRuleMode *smithy.Schema
-
-var GetEnrollmentConfigurationResponse_lastUpdatedTimestamp *smithy.Schema
-
-var ListAccountsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ListAccountsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListAccountsRequest_maxResults *smithy.Schema
-
-var ListAccountsRequest_nextToken *smithy.Schema
-
-var ListAccountsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ListAccountsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAccountsResponse_accounts *smithy.Schema
-
-var ListAccountsResponse_nextToken *smithy.Schema
-
-var ListAutomationEventsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ListAutomationEventsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListAutomationEventsRequest_filters *smithy.Schema
-
-var ListAutomationEventsRequest_startTimeInclusive *smithy.Schema
-
-var ListAutomationEventsRequest_endTimeExclusive *smithy.Schema
-
-var ListAutomationEventsRequest_maxResults *smithy.Schema
-
-var ListAutomationEventsRequest_nextToken *smithy.Schema
-
-var ListAutomationEventsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ListAutomationEventsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAutomationEventsResponse_automationEvents *smithy.Schema
-
-var ListAutomationEventsResponse_nextToken *smithy.Schema
-
-var ListAutomationEventStepsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ListAutomationEventStepsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListAutomationEventStepsRequest_eventId *smithy.Schema
-
-var ListAutomationEventStepsRequest_maxResults *smithy.Schema
-
-var ListAutomationEventStepsRequest_nextToken *smithy.Schema
-
-var ListAutomationEventStepsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ListAutomationEventStepsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAutomationEventStepsResponse_automationEventSteps *smithy.Schema
-
-var ListAutomationEventStepsResponse_nextToken *smithy.Schema
-
-var ListAutomationEventSummariesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ListAutomationEventSummariesRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListAutomationEventSummariesRequest_filters *smithy.Schema
-
-var ListAutomationEventSummariesRequest_startDateInclusive *smithy.Schema
-
-var ListAutomationEventSummariesRequest_endDateExclusive *smithy.Schema
-
-var ListAutomationEventSummariesRequest_maxResults *smithy.Schema
-
-var ListAutomationEventSummariesRequest_nextToken *smithy.Schema
-
-var ListAutomationEventSummariesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ListAutomationEventSummariesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAutomationEventSummariesResponse_automationEventSummaries *smithy.Schema
-
-var ListAutomationEventSummariesResponse_nextToken *smithy.Schema
-
-var ListAutomationRulePreviewRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ListAutomationRulePreviewRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ListAutomationRulePreviewRequest_ruleType *smithy.Schema
-
-var ListAutomationRulePreviewRequest_organizationScope *smithy.Schema
-
-var ListAutomationRulePreviewRequest_recommendedActionTypes *smithy.Schema
-
-var ListAutomationRulePreviewRequest_criteria *smithy.Schema
-
-var ListAutomationRulePreviewRequest_maxResults *smithy.Schema
-
-var ListAutomationRulePreviewRequest_nextToken *smithy.Schema
-
-var ListAutomationRulePreviewResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ListAutomationRulePreviewResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAutomationRulePreviewResponse_previewResults *smithy.Schema
-
-var ListAutomationRulePreviewResponse_nextToken *smithy.Schema
-
-var ListAutomationRulePreviewSummariesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ListAutomationRulePreviewSummariesRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ListAutomationRulePreviewSummariesRequest_ruleType *smithy.Schema
-
-var ListAutomationRulePreviewSummariesRequest_organizationScope *smithy.Schema
-
-var ListAutomationRulePreviewSummariesRequest_recommendedActionTypes *smithy.Schema
-
-var ListAutomationRulePreviewSummariesRequest_criteria *smithy.Schema
-
-var ListAutomationRulePreviewSummariesRequest_maxResults *smithy.Schema
-
-var ListAutomationRulePreviewSummariesRequest_nextToken *smithy.Schema
-
-var ListAutomationRulePreviewSummariesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ListAutomationRulePreviewSummariesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAutomationRulePreviewSummariesResponse_previewResultSummaries *smithy.Schema
-
-var ListAutomationRulePreviewSummariesResponse_nextToken *smithy.Schema
-
-var ListAutomationRulesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ListAutomationRulesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListAutomationRulesRequest_filters *smithy.Schema
-
-var ListAutomationRulesRequest_maxResults *smithy.Schema
-
-var ListAutomationRulesRequest_nextToken *smithy.Schema
-
-var ListAutomationRulesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ListAutomationRulesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAutomationRulesResponse_automationRules *smithy.Schema
-
-var ListAutomationRulesResponse_nextToken *smithy.Schema
-
-var ListRecommendedActionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ListRecommendedActionsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListRecommendedActionsRequest_filters *smithy.Schema
-
-var ListRecommendedActionsRequest_maxResults *smithy.Schema
-
-var ListRecommendedActionsRequest_nextToken *smithy.Schema
-
-var ListRecommendedActionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ListRecommendedActionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListRecommendedActionsResponse_recommendedActions *smithy.Schema
-
-var ListRecommendedActionsResponse_nextToken *smithy.Schema
-
-var ListRecommendedActionSummariesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ListRecommendedActionSummariesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListRecommendedActionSummariesRequest_filters *smithy.Schema
-
-var ListRecommendedActionSummariesRequest_maxResults *smithy.Schema
-
-var ListRecommendedActionSummariesRequest_nextToken *smithy.Schema
-
-var ListRecommendedActionSummariesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ListRecommendedActionSummariesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListRecommendedActionSummariesResponse_recommendedActionSummaries *smithy.Schema
-
-var ListRecommendedActionSummariesResponse_nextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_resourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_tags *smithy.Schema
-
-var RollbackAutomationEventRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "RollbackAutomationEventRequest",
-}, smithy.ShapeTypeStructure, 2)
-var RollbackAutomationEventRequest_eventId *smithy.Schema
-
-var RollbackAutomationEventRequest_clientToken *smithy.Schema
-
-var RollbackAutomationEventResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "RollbackAutomationEventResponse",
-}, smithy.ShapeTypeStructure, 2)
-var RollbackAutomationEventResponse_eventId *smithy.Schema
-
-var RollbackAutomationEventResponse_eventStatus *smithy.Schema
-
-var StartAutomationEventRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "StartAutomationEventRequest",
-}, smithy.ShapeTypeStructure, 2)
-var StartAutomationEventRequest_recommendedActionId *smithy.Schema
-
-var StartAutomationEventRequest_clientToken *smithy.Schema
-
-var StartAutomationEventResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "StartAutomationEventResponse",
-}, smithy.ShapeTypeStructure, 3)
-var StartAutomationEventResponse_recommendedActionId *smithy.Schema
-
-var StartAutomationEventResponse_eventId *smithy.Schema
-
-var StartAutomationEventResponse_eventStatus *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 4)
-var TagResourceRequest_resourceArn *smithy.Schema
-
-var TagResourceRequest_ruleRevision *smithy.Schema
-
-var TagResourceRequest_tags *smithy.Schema
-
-var TagResourceRequest_clientToken *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UntagResourceRequest_resourceArn *smithy.Schema
-
-var UntagResourceRequest_ruleRevision *smithy.Schema
-
-var UntagResourceRequest_tagKeys *smithy.Schema
-
-var UntagResourceRequest_clientToken *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateAutomationRuleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "UpdateAutomationRuleRequest",
-}, smithy.ShapeTypeStructure, 12)
-var UpdateAutomationRuleRequest_ruleArn *smithy.Schema
-
-var UpdateAutomationRuleRequest_ruleRevision *smithy.Schema
-
-var UpdateAutomationRuleRequest_name *smithy.Schema
-
-var UpdateAutomationRuleRequest_description *smithy.Schema
-
-var UpdateAutomationRuleRequest_ruleType *smithy.Schema
-
-var UpdateAutomationRuleRequest_organizationConfiguration *smithy.Schema
-
-var UpdateAutomationRuleRequest_priority *smithy.Schema
-
-var UpdateAutomationRuleRequest_recommendedActionTypes *smithy.Schema
-
-var UpdateAutomationRuleRequest_criteria *smithy.Schema
-
-var UpdateAutomationRuleRequest_schedule *smithy.Schema
-
-var UpdateAutomationRuleRequest_status *smithy.Schema
-
-var UpdateAutomationRuleRequest_clientToken *smithy.Schema
-
-var UpdateAutomationRuleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "UpdateAutomationRuleResponse",
-}, smithy.ShapeTypeStructure, 13)
-var UpdateAutomationRuleResponse_ruleArn *smithy.Schema
-
-var UpdateAutomationRuleResponse_ruleRevision *smithy.Schema
-
-var UpdateAutomationRuleResponse_name *smithy.Schema
-
-var UpdateAutomationRuleResponse_description *smithy.Schema
-
-var UpdateAutomationRuleResponse_ruleType *smithy.Schema
-
-var UpdateAutomationRuleResponse_organizationConfiguration *smithy.Schema
-
-var UpdateAutomationRuleResponse_priority *smithy.Schema
-
-var UpdateAutomationRuleResponse_recommendedActionTypes *smithy.Schema
-
-var UpdateAutomationRuleResponse_criteria *smithy.Schema
-
-var UpdateAutomationRuleResponse_schedule *smithy.Schema
-
-var UpdateAutomationRuleResponse_status *smithy.Schema
-
-var UpdateAutomationRuleResponse_createdTimestamp *smithy.Schema
-
-var UpdateAutomationRuleResponse_lastUpdatedTimestamp *smithy.Schema
-
-var UpdateEnrollmentConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "UpdateEnrollmentConfigurationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateEnrollmentConfigurationRequest_status *smithy.Schema
-
-var UpdateEnrollmentConfigurationRequest_clientToken *smithy.Schema
-
-var UpdateEnrollmentConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.computeoptimizerautomation",
-	Name:      "UpdateEnrollmentConfigurationResponse",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateEnrollmentConfigurationResponse_status *smithy.Schema
-
-var UpdateEnrollmentConfigurationResponse_statusReason *smithy.Schema
-
-var UpdateEnrollmentConfigurationResponse_lastUpdatedTimestamp *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_message = AccessDeniedException.AddMember("message", smithyprelude.String)
-
-	_AccountIdList_member = _AccountIdList.AddMember("member", _AccountId)
-
-	EnrollmentStatus_ACTIVE = EnrollmentStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	EnrollmentStatus_INACTIVE = EnrollmentStatus.AddMember("INACTIVE", smithyprelude.Unit)
-
-	EnrollmentStatus_PENDING = EnrollmentStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	EnrollmentStatus_FAILED = EnrollmentStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	OrganizationRuleMode_ANY_ALLOWED = OrganizationRuleMode.AddMember("ANY_ALLOWED", smithyprelude.Unit)
-
-	OrganizationRuleMode_NONE_ALLOWED = OrganizationRuleMode.AddMember("NONE_ALLOWED", smithyprelude.Unit)
-
-	AccountInfo_accountId = AccountInfo.AddMember("accountId", _AccountId)
-
-	AccountInfo_status = AccountInfo.AddMember("status", EnrollmentStatus)
-
-	AccountInfo_organizationRuleMode = AccountInfo.AddMember("organizationRuleMode", OrganizationRuleMode)
-
-	AccountInfo_statusReason = AccountInfo.AddMember("statusReason", smithyprelude.String)
-
-	AccountInfo_lastUpdatedTimestamp = AccountInfo.AddMember("lastUpdatedTimestamp", smithyprelude.Timestamp)
-
-	_AccountInfoList_member = _AccountInfoList.AddMember("member", AccountInfo)
-
-	EventType_SNAPSHOT_AND_DELETE_UNATTACHED_EBS_VOLUME = EventType.AddMember("SNAPSHOT_AND_DELETE_UNATTACHED_EBS_VOLUME", smithyprelude.Unit)
-
-	EventType_UPGRADE_EBS_VOLUME_TYPE = EventType.AddMember("UPGRADE_EBS_VOLUME_TYPE", smithyprelude.Unit)
-
-	EventStatus_READY = EventStatus.AddMember("READY", smithyprelude.Unit)
-
-	EventStatus_IN_PROGRESS = EventStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	EventStatus_COMPLETE = EventStatus.AddMember("COMPLETE", smithyprelude.Unit)
-
-	EventStatus_FAILED = EventStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	EventStatus_CANCELLED = EventStatus.AddMember("CANCELLED", smithyprelude.Unit)
-
-	EventStatus_ROLLBACK_READY = EventStatus.AddMember("ROLLBACK_READY", smithyprelude.Unit)
-
-	EventStatus_ROLLBACK_IN_PROGRESS = EventStatus.AddMember("ROLLBACK_IN_PROGRESS", smithyprelude.Unit)
-
-	EventStatus_ROLLBACK_COMPLETE = EventStatus.AddMember("ROLLBACK_COMPLETE", smithyprelude.Unit)
-
-	EventStatus_ROLLBACK_FAILED = EventStatus.AddMember("ROLLBACK_FAILED", smithyprelude.Unit)
-
-	ResourceType_EBS_VOLUME = ResourceType.AddMember("EBS_VOLUME", smithyprelude.Unit)
-
-	SavingsEstimationMode_BEFORE_DISCOUNT = SavingsEstimationMode.AddMember("BEFORE_DISCOUNT", smithyprelude.Unit)
-
-	SavingsEstimationMode_AFTER_DISCOUNT = SavingsEstimationMode.AddMember("AFTER_DISCOUNT", smithyprelude.Unit)
-
-	EstimatedMonthlySavings_currency = EstimatedMonthlySavings.AddMember("currency", smithyprelude.String)
-
-	EstimatedMonthlySavings_beforeDiscountSavings = EstimatedMonthlySavings.AddMember("beforeDiscountSavings", smithyprelude.Double)
-
-	EstimatedMonthlySavings_afterDiscountSavings = EstimatedMonthlySavings.AddMember("afterDiscountSavings", smithyprelude.Double)
-
-	EstimatedMonthlySavings_savingsEstimationMode = EstimatedMonthlySavings.AddMember("savingsEstimationMode", SavingsEstimationMode)
-
-	AutomationEvent_eventId = AutomationEvent.AddMember("eventId", _EventId)
-
-	AutomationEvent_eventDescription = AutomationEvent.AddMember("eventDescription", smithyprelude.String)
-
-	AutomationEvent_eventType = AutomationEvent.AddMember("eventType", EventType)
-
-	AutomationEvent_eventStatus = AutomationEvent.AddMember("eventStatus", EventStatus)
-
-	AutomationEvent_eventStatusReason = AutomationEvent.AddMember("eventStatusReason", smithyprelude.String)
-
-	AutomationEvent_resourceArn = AutomationEvent.AddMember("resourceArn", _ResourceArn)
-
-	AutomationEvent_resourceId = AutomationEvent.AddMember("resourceId", _ResourceId)
-
-	AutomationEvent_recommendedActionId = AutomationEvent.AddMember("recommendedActionId", _RecommendedActionId)
-
-	AutomationEvent_accountId = AutomationEvent.AddMember("accountId", _AccountId)
-
-	AutomationEvent_region = AutomationEvent.AddMember("region", smithyprelude.String)
-
-	AutomationEvent_ruleId = AutomationEvent.AddMember("ruleId", _RuleId)
-
-	AutomationEvent_resourceType = AutomationEvent.AddMember("resourceType", ResourceType)
-
-	AutomationEvent_createdTimestamp = AutomationEvent.AddMember("createdTimestamp", smithyprelude.Timestamp)
-
-	AutomationEvent_completedTimestamp = AutomationEvent.AddMember("completedTimestamp", smithyprelude.Timestamp)
-
-	AutomationEvent_estimatedMonthlySavings = AutomationEvent.AddMember("estimatedMonthlySavings", EstimatedMonthlySavings)
-
-	_FilterValues_member = _FilterValues.AddMember("member", _FilterValue)
-
-	AutomationEventFilter_name = AutomationEventFilter.AddMember("name", _AutomationEventFilterName)
-
-	AutomationEventFilter_values = AutomationEventFilter.AddMember("values", _FilterValues)
-
-	_AutomationEventFilterList_member = _AutomationEventFilterList.AddMember("member", AutomationEventFilter)
-
-	_AutomationEvents_member = _AutomationEvents.AddMember("member", AutomationEvent)
-
-	StepType_CREATE_EBS_SNAPSHOT = StepType.AddMember("CREATE_EBS_SNAPSHOT", smithyprelude.Unit)
-
-	StepType_DELETE_EBS_VOLUME = StepType.AddMember("DELETE_EBS_VOLUME", smithyprelude.Unit)
-
-	StepType_MODIFY_EBS_VOLUME = StepType.AddMember("MODIFY_EBS_VOLUME", smithyprelude.Unit)
-
-	StepType_CREATE_EBS_VOLUME = StepType.AddMember("CREATE_EBS_VOLUME", smithyprelude.Unit)
-
-	StepStatus_READY = StepStatus.AddMember("READY", smithyprelude.Unit)
-
-	StepStatus_IN_PROGRESS = StepStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	StepStatus_COMPLETE = StepStatus.AddMember("COMPLETE", smithyprelude.Unit)
-
-	StepStatus_FAILED = StepStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	AutomationEventStep_eventId = AutomationEventStep.AddMember("eventId", _EventId)
-
-	AutomationEventStep_stepId = AutomationEventStep.AddMember("stepId", _StepId)
-
-	AutomationEventStep_stepType = AutomationEventStep.AddMember("stepType", StepType)
-
-	AutomationEventStep_stepStatus = AutomationEventStep.AddMember("stepStatus", StepStatus)
-
-	AutomationEventStep_resourceId = AutomationEventStep.AddMember("resourceId", _ResourceId)
-
-	AutomationEventStep_startTimestamp = AutomationEventStep.AddMember("startTimestamp", smithyprelude.Timestamp)
-
-	AutomationEventStep_completedTimestamp = AutomationEventStep.AddMember("completedTimestamp", smithyprelude.Timestamp)
-
-	AutomationEventStep_estimatedMonthlySavings = AutomationEventStep.AddMember("estimatedMonthlySavings", EstimatedMonthlySavings)
-
-	_AutomationEventSteps_member = _AutomationEventSteps.AddMember("member", AutomationEventStep)
-
-	SummaryDimension_key = SummaryDimension.AddMember("key", _SummaryDimensionKey)
-
-	SummaryDimension_value = SummaryDimension.AddMember("value", smithyprelude.String)
-
-	_SummaryDimensions_member = _SummaryDimensions.AddMember("member", SummaryDimension)
-
-	TimePeriod_startTimeInclusive = TimePeriod.AddMember("startTimeInclusive", smithyprelude.Timestamp)
-
-	TimePeriod_endTimeExclusive = TimePeriod.AddMember("endTimeExclusive", smithyprelude.Timestamp)
-
-	SummaryTotals_automationEventCount = SummaryTotals.AddMember("automationEventCount", smithyprelude.Integer)
-
-	SummaryTotals_estimatedMonthlySavings = SummaryTotals.AddMember("estimatedMonthlySavings", EstimatedMonthlySavings)
-
-	AutomationEventSummary_key = AutomationEventSummary.AddMember("key", smithyprelude.String)
-
-	AutomationEventSummary_dimensions = AutomationEventSummary.AddMember("dimensions", _SummaryDimensions)
-
-	AutomationEventSummary_timePeriod = AutomationEventSummary.AddMember("timePeriod", TimePeriod)
-
-	AutomationEventSummary_total = AutomationEventSummary.AddMember("total", SummaryTotals)
-
-	_AutomationEventSummaryList_member = _AutomationEventSummaryList.AddMember("member", AutomationEventSummary)
-
-	RuleType_ORGANIZATIONAL_RULE = RuleType.AddMember("ORGANIZATIONAL_RULE", smithyprelude.Unit)
-
-	RuleType_ACCOUNT_RULE = RuleType.AddMember("ACCOUNT_RULE", smithyprelude.Unit)
-
-	RuleApplyOrder_BEFORE_ACCOUNT_RULES = RuleApplyOrder.AddMember("BEFORE_ACCOUNT_RULES", smithyprelude.Unit)
-
-	RuleApplyOrder_AFTER_ACCOUNT_RULES = RuleApplyOrder.AddMember("AFTER_ACCOUNT_RULES", smithyprelude.Unit)
-
-	_OrganizationConfigurationAccountIds_member = _OrganizationConfigurationAccountIds.AddMember("member", _AccountId)
-
-	OrganizationConfiguration_ruleApplyOrder = OrganizationConfiguration.AddMember("ruleApplyOrder", RuleApplyOrder)
-
-	OrganizationConfiguration_accountIds = OrganizationConfiguration.AddMember("accountIds", _OrganizationConfigurationAccountIds)
-
-	RecommendedActionType_SNAPSHOT_AND_DELETE_UNATTACHED_EBS_VOLUME = RecommendedActionType.AddMember("SNAPSHOT_AND_DELETE_UNATTACHED_EBS_VOLUME", smithyprelude.Unit)
-
-	RecommendedActionType_UPGRADE_EBS_VOLUME_TYPE = RecommendedActionType.AddMember("UPGRADE_EBS_VOLUME_TYPE", smithyprelude.Unit)
-
-	_RecommendedActionTypeList_member = _RecommendedActionTypeList.AddMember("member", RecommendedActionType)
-
-	Schedule_scheduleExpression = Schedule.AddMember("scheduleExpression", smithyprelude.String)
-
-	Schedule_scheduleExpressionTimezone = Schedule.AddMember("scheduleExpressionTimezone", smithyprelude.String)
-
-	Schedule_executionWindowInMinutes = Schedule.AddMember("executionWindowInMinutes", smithyprelude.Integer)
-
-	RuleStatus_ACTIVE = RuleStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	RuleStatus_INACTIVE = RuleStatus.AddMember("INACTIVE", smithyprelude.Unit)
-
-	AutomationRule_ruleArn = AutomationRule.AddMember("ruleArn", _RuleArn)
-
-	AutomationRule_ruleId = AutomationRule.AddMember("ruleId", _RuleId)
-
-	AutomationRule_name = AutomationRule.AddMember("name", _RuleName)
-
-	AutomationRule_description = AutomationRule.AddMember("description", smithyprelude.String)
-
-	AutomationRule_ruleType = AutomationRule.AddMember("ruleType", RuleType)
-
-	AutomationRule_ruleRevision = AutomationRule.AddMember("ruleRevision", smithyprelude.Long)
-
-	AutomationRule_accountId = AutomationRule.AddMember("accountId", _AccountId)
-
-	AutomationRule_organizationConfiguration = AutomationRule.AddMember("organizationConfiguration", OrganizationConfiguration)
-
-	AutomationRule_priority = AutomationRule.AddMember("priority", smithyprelude.String)
-
-	AutomationRule_recommendedActionTypes = AutomationRule.AddMember("recommendedActionTypes", _RecommendedActionTypeList)
-
-	AutomationRule_schedule = AutomationRule.AddMember("schedule", Schedule)
-
-	AutomationRule_status = AutomationRule.AddMember("status", RuleStatus)
-
-	AutomationRule_createdTimestamp = AutomationRule.AddMember("createdTimestamp", smithyprelude.Timestamp)
-
-	AutomationRule_lastUpdatedTimestamp = AutomationRule.AddMember("lastUpdatedTimestamp", smithyprelude.Timestamp)
-
-	_AutomationRules_member = _AutomationRules.AddMember("member", AutomationRule)
-
-	ComparisonOperator_STRING_EQUALS = ComparisonOperator.AddMember("STRING_EQUALS", smithyprelude.Unit)
-
-	ComparisonOperator_STRING_NOT_EQUALS = ComparisonOperator.AddMember("STRING_NOT_EQUALS", smithyprelude.Unit)
-
-	ComparisonOperator_STRING_EQUALS_IGNORE_CASE = ComparisonOperator.AddMember("STRING_EQUALS_IGNORE_CASE", smithyprelude.Unit)
-
-	ComparisonOperator_STRING_NOT_EQUALS_IGNORE_CASE = ComparisonOperator.AddMember("STRING_NOT_EQUALS_IGNORE_CASE", smithyprelude.Unit)
-
-	ComparisonOperator_STRING_LIKE = ComparisonOperator.AddMember("STRING_LIKE", smithyprelude.Unit)
-
-	ComparisonOperator_STRING_NOT_LIKE = ComparisonOperator.AddMember("STRING_NOT_LIKE", smithyprelude.Unit)
-
-	ComparisonOperator_NUMERIC_EQUALS = ComparisonOperator.AddMember("NUMERIC_EQUALS", smithyprelude.Unit)
-
-	ComparisonOperator_NUMERIC_NOT_EQUALS = ComparisonOperator.AddMember("NUMERIC_NOT_EQUALS", smithyprelude.Unit)
-
-	ComparisonOperator_NUMERIC_LESS_THAN = ComparisonOperator.AddMember("NUMERIC_LESS_THAN", smithyprelude.Unit)
-
-	ComparisonOperator_NUMERIC_LESS_THAN_EQUALS = ComparisonOperator.AddMember("NUMERIC_LESS_THAN_EQUALS", smithyprelude.Unit)
-
-	ComparisonOperator_NUMERIC_GREATER_THAN = ComparisonOperator.AddMember("NUMERIC_GREATER_THAN", smithyprelude.Unit)
-
-	ComparisonOperator_NUMERIC_GREATER_THAN_EQUALS = ComparisonOperator.AddMember("NUMERIC_GREATER_THAN_EQUALS", smithyprelude.Unit)
-
-	ComparisonOperator_STRING_EQUALS_IF_EXISTS = ComparisonOperator.AddMember("STRING_EQUALS_IF_EXISTS", smithyprelude.Unit)
-
-	ComparisonOperator_STRING_NOT_EQUALS_IF_EXISTS = ComparisonOperator.AddMember("STRING_NOT_EQUALS_IF_EXISTS", smithyprelude.Unit)
-
-	ComparisonOperator_STRING_EQUALS_IGNORE_CASE_IF_EXISTS = ComparisonOperator.AddMember("STRING_EQUALS_IGNORE_CASE_IF_EXISTS", smithyprelude.Unit)
-
-	ComparisonOperator_STRING_NOT_EQUALS_IGNORE_CASE_IF_EXISTS = ComparisonOperator.AddMember("STRING_NOT_EQUALS_IGNORE_CASE_IF_EXISTS", smithyprelude.Unit)
-
-	ComparisonOperator_STRING_LIKE_IF_EXISTS = ComparisonOperator.AddMember("STRING_LIKE_IF_EXISTS", smithyprelude.Unit)
-
-	ComparisonOperator_STRING_NOT_LIKE_IF_EXISTS = ComparisonOperator.AddMember("STRING_NOT_LIKE_IF_EXISTS", smithyprelude.Unit)
-
-	ComparisonOperator_NUMERIC_EQUALS_IF_EXISTS = ComparisonOperator.AddMember("NUMERIC_EQUALS_IF_EXISTS", smithyprelude.Unit)
-
-	ComparisonOperator_NUMERIC_NOT_EQUALS_IF_EXISTS = ComparisonOperator.AddMember("NUMERIC_NOT_EQUALS_IF_EXISTS", smithyprelude.Unit)
-
-	ComparisonOperator_NUMERIC_LESS_THAN_IF_EXISTS = ComparisonOperator.AddMember("NUMERIC_LESS_THAN_IF_EXISTS", smithyprelude.Unit)
-
-	ComparisonOperator_NUMERIC_LESS_THAN_EQUALS_IF_EXISTS = ComparisonOperator.AddMember("NUMERIC_LESS_THAN_EQUALS_IF_EXISTS", smithyprelude.Unit)
-
-	ComparisonOperator_NUMERIC_GREATER_THAN_IF_EXISTS = ComparisonOperator.AddMember("NUMERIC_GREATER_THAN_IF_EXISTS", smithyprelude.Unit)
-
-	ComparisonOperator_NUMERIC_GREATER_THAN_EQUALS_IF_EXISTS = ComparisonOperator.AddMember("NUMERIC_GREATER_THAN_EQUALS_IF_EXISTS", smithyprelude.Unit)
-
-	_StringCriteriaValues_member = _StringCriteriaValues.AddMember("member", _StringCriteriaValue)
-
-	StringCriteriaCondition_comparison = StringCriteriaCondition.AddMember("comparison", ComparisonOperator)
-
-	StringCriteriaCondition_values = StringCriteriaCondition.AddMember("values", _StringCriteriaValues)
-
-	_StringCriteriaConditionList_member = _StringCriteriaConditionList.AddMember("member", StringCriteriaCondition)
-
-	_IntegerList_member = _IntegerList.AddMember("member", smithyprelude.Integer)
-
-	IntegerCriteriaCondition_comparison = IntegerCriteriaCondition.AddMember("comparison", ComparisonOperator)
-
-	IntegerCriteriaCondition_values = IntegerCriteriaCondition.AddMember("values", _IntegerList)
-
-	_IntegerCriteriaConditionList_member = _IntegerCriteriaConditionList.AddMember("member", IntegerCriteriaCondition)
-
-	_DoubleList_member = _DoubleList.AddMember("member", smithyprelude.Double)
-
-	DoubleCriteriaCondition_comparison = DoubleCriteriaCondition.AddMember("comparison", ComparisonOperator)
-
-	DoubleCriteriaCondition_values = DoubleCriteriaCondition.AddMember("values", _DoubleList)
-
-	_DoubleCriteriaConditionList_member = _DoubleCriteriaConditionList.AddMember("member", DoubleCriteriaCondition)
-
-	ResourceTagsCriteriaCondition_comparison = ResourceTagsCriteriaCondition.AddMember("comparison", ComparisonOperator)
-
-	ResourceTagsCriteriaCondition_key = ResourceTagsCriteriaCondition.AddMember("key", _StringCriteriaValue)
-
-	ResourceTagsCriteriaCondition_values = ResourceTagsCriteriaCondition.AddMember("values", _StringCriteriaValues)
-
-	_ResourceTagsCriteriaConditionList_member = _ResourceTagsCriteriaConditionList.AddMember("member", ResourceTagsCriteriaCondition)
-
-	Criteria_region = Criteria.AddMember("region", _StringCriteriaConditionList)
-
-	Criteria_resourceArn = Criteria.AddMember("resourceArn", _StringCriteriaConditionList)
-
-	Criteria_ebsVolumeType = Criteria.AddMember("ebsVolumeType", _StringCriteriaConditionList)
-
-	Criteria_ebsVolumeSizeInGib = Criteria.AddMember("ebsVolumeSizeInGib", _IntegerCriteriaConditionList)
-
-	Criteria_estimatedMonthlySavings = Criteria.AddMember("estimatedMonthlySavings", _DoubleCriteriaConditionList)
-
-	Criteria_resourceTag = Criteria.AddMember("resourceTag", _ResourceTagsCriteriaConditionList)
-
-	Criteria_lookBackPeriodInDays = Criteria.AddMember("lookBackPeriodInDays", _IntegerCriteriaConditionList)
-
-	Criteria_restartNeeded = Criteria.AddMember("restartNeeded", _StringCriteriaConditionList)
-
-	EbsVolumeConfiguration_type = EbsVolumeConfiguration.AddMember("type", smithyprelude.String)
-
-	EbsVolumeConfiguration_sizeInGib = EbsVolumeConfiguration.AddMember("sizeInGib", smithyprelude.Integer)
-
-	EbsVolumeConfiguration_iops = EbsVolumeConfiguration.AddMember("iops", smithyprelude.Integer)
-
-	EbsVolumeConfiguration_throughput = EbsVolumeConfiguration.AddMember("throughput", smithyprelude.Integer)
-
-	EbsVolume_configuration = EbsVolume.AddMember("configuration", EbsVolumeConfiguration)
-
-	Filter_name = Filter.AddMember("name", _AutomationRuleFilterName)
-
-	Filter_values = Filter.AddMember("values", _FilterValues)
-
-	_FilterList_member = _FilterList.AddMember("member", Filter)
-
-	ForbiddenException_message = ForbiddenException.AddMember("message", smithyprelude.String)
-
-	IdempotencyTokenInUseException_message = IdempotencyTokenInUseException.AddMember("message", smithyprelude.String)
-
-	IdempotentParameterMismatchException_message = IdempotentParameterMismatchException.AddMember("message", smithyprelude.String)
-
-	InternalServerException_message = InternalServerException.AddMember("message", smithyprelude.String)
-
-	InvalidParameterValueException_message = InvalidParameterValueException.AddMember("message", smithyprelude.String)
-
-	NotManagementAccountException_message = NotManagementAccountException.AddMember("message", smithyprelude.String)
-
-	OptInRequiredException_message = OptInRequiredException.AddMember("message", smithyprelude.String)
-
-	OrganizationScope_accountIds = OrganizationScope.AddMember("accountIds", _OrganizationConfigurationAccountIds)
-
-	ResourceDetails_ebsVolume = ResourceDetails.AddMember("ebsVolume", EbsVolume)
-
-	Tag_key = Tag.AddMember("key", _TagKey)
-
-	Tag_value = Tag.AddMember("value", _TagValue)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
-	PreviewResult_recommendedActionId = PreviewResult.AddMember("recommendedActionId", _RecommendedActionId)
-
-	PreviewResult_resourceArn = PreviewResult.AddMember("resourceArn", _ResourceArn)
-
-	PreviewResult_resourceId = PreviewResult.AddMember("resourceId", _ResourceId)
-
-	PreviewResult_accountId = PreviewResult.AddMember("accountId", _AccountId)
-
-	PreviewResult_region = PreviewResult.AddMember("region", smithyprelude.String)
-
-	PreviewResult_resourceType = PreviewResult.AddMember("resourceType", ResourceType)
-
-	PreviewResult_lookBackPeriodInDays = PreviewResult.AddMember("lookBackPeriodInDays", smithyprelude.Integer)
-
-	PreviewResult_recommendedActionType = PreviewResult.AddMember("recommendedActionType", RecommendedActionType)
-
-	PreviewResult_currentResourceSummary = PreviewResult.AddMember("currentResourceSummary", smithyprelude.String)
-
-	PreviewResult_currentResourceDetails = PreviewResult.AddMember("currentResourceDetails", ResourceDetails)
-
-	PreviewResult_recommendedResourceSummary = PreviewResult.AddMember("recommendedResourceSummary", smithyprelude.String)
-
-	PreviewResult_recommendedResourceDetails = PreviewResult.AddMember("recommendedResourceDetails", ResourceDetails)
-
-	PreviewResult_restartNeeded = PreviewResult.AddMember("restartNeeded", smithyprelude.Boolean)
-
-	PreviewResult_estimatedMonthlySavings = PreviewResult.AddMember("estimatedMonthlySavings", EstimatedMonthlySavings)
-
-	PreviewResult_resourceTags = PreviewResult.AddMember("resourceTags", _TagList)
-
-	_PreviewResults_member = _PreviewResults.AddMember("member", PreviewResult)
-
-	RulePreviewTotal_recommendedActionCount = RulePreviewTotal.AddMember("recommendedActionCount", smithyprelude.Integer)
-
-	RulePreviewTotal_estimatedMonthlySavings = RulePreviewTotal.AddMember("estimatedMonthlySavings", EstimatedMonthlySavings)
-
-	PreviewResultSummary_key = PreviewResultSummary.AddMember("key", smithyprelude.String)
-
-	PreviewResultSummary_total = PreviewResultSummary.AddMember("total", RulePreviewTotal)
-
-	_PreviewResultSummaries_member = _PreviewResultSummaries.AddMember("member", PreviewResultSummary)
-
-	RecommendedAction_recommendedActionId = RecommendedAction.AddMember("recommendedActionId", _RecommendedActionId)
-
-	RecommendedAction_resourceArn = RecommendedAction.AddMember("resourceArn", _ResourceArn)
-
-	RecommendedAction_resourceId = RecommendedAction.AddMember("resourceId", _ResourceId)
-
-	RecommendedAction_accountId = RecommendedAction.AddMember("accountId", _AccountId)
-
-	RecommendedAction_region = RecommendedAction.AddMember("region", smithyprelude.String)
-
-	RecommendedAction_resourceType = RecommendedAction.AddMember("resourceType", ResourceType)
-
-	RecommendedAction_lookBackPeriodInDays = RecommendedAction.AddMember("lookBackPeriodInDays", smithyprelude.Integer)
-
-	RecommendedAction_recommendedActionType = RecommendedAction.AddMember("recommendedActionType", RecommendedActionType)
-
-	RecommendedAction_currentResourceSummary = RecommendedAction.AddMember("currentResourceSummary", smithyprelude.String)
-
-	RecommendedAction_currentResourceDetails = RecommendedAction.AddMember("currentResourceDetails", ResourceDetails)
-
-	RecommendedAction_recommendedResourceSummary = RecommendedAction.AddMember("recommendedResourceSummary", smithyprelude.String)
-
-	RecommendedAction_recommendedResourceDetails = RecommendedAction.AddMember("recommendedResourceDetails", ResourceDetails)
-
-	RecommendedAction_restartNeeded = RecommendedAction.AddMember("restartNeeded", smithyprelude.Boolean)
-
-	RecommendedAction_estimatedMonthlySavings = RecommendedAction.AddMember("estimatedMonthlySavings", EstimatedMonthlySavings)
-
-	RecommendedAction_resourceTags = RecommendedAction.AddMember("resourceTags", _TagList)
-
-	RecommendedActionFilter_name = RecommendedActionFilter.AddMember("name", _RecommendedActionFilterName)
-
-	RecommendedActionFilter_values = RecommendedActionFilter.AddMember("values", _FilterValues)
-
-	_RecommendedActionFilterList_member = _RecommendedActionFilterList.AddMember("member", RecommendedActionFilter)
-
-	_RecommendedActions_member = _RecommendedActions.AddMember("member", RecommendedAction)
-
-	RecommendedActionTotal_recommendedActionCount = RecommendedActionTotal.AddMember("recommendedActionCount", smithyprelude.Integer)
-
-	RecommendedActionTotal_estimatedMonthlySavings = RecommendedActionTotal.AddMember("estimatedMonthlySavings", EstimatedMonthlySavings)
-
-	RecommendedActionSummary_key = RecommendedActionSummary.AddMember("key", smithyprelude.String)
-
-	RecommendedActionSummary_total = RecommendedActionSummary.AddMember("total", RecommendedActionTotal)
-
-	_RecommendedActionSummaries_member = _RecommendedActionSummaries.AddMember("member", RecommendedActionSummary)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", smithyprelude.String)
-
-	ServiceQuotaExceededException_message = ServiceQuotaExceededException.AddMember("message", smithyprelude.String)
-
-	ServiceUnavailableException_message = ServiceUnavailableException.AddMember("message", smithyprelude.String)
-
-	_StringList_member = _StringList.AddMember("member", smithyprelude.String)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", smithyprelude.String)
-
-	ThrottlingException_message = ThrottlingException.AddMember("message", smithyprelude.String)
-
-	AssociateAccountsRequest_accountIds = AssociateAccountsRequest.AddMember("accountIds", _AccountIdList)
-
-	AssociateAccountsRequest_clientToken = AssociateAccountsRequest.AddMember("clientToken", _ClientToken)
-
-	AssociateAccountsResponse_accountIds = AssociateAccountsResponse.AddMember("accountIds", _AccountIdList)
-
-	AssociateAccountsResponse_errors = AssociateAccountsResponse.AddMember("errors", _StringList)
-
-	CreateAutomationRuleRequest_name = CreateAutomationRuleRequest.AddMember("name", _RuleName)
-
-	CreateAutomationRuleRequest_description = CreateAutomationRuleRequest.AddMember("description", _RuleDescription)
-
-	CreateAutomationRuleRequest_ruleType = CreateAutomationRuleRequest.AddMember("ruleType", RuleType)
-
-	CreateAutomationRuleRequest_organizationConfiguration = CreateAutomationRuleRequest.AddMember("organizationConfiguration", OrganizationConfiguration)
-
-	CreateAutomationRuleRequest_priority = CreateAutomationRuleRequest.AddMember("priority", smithyprelude.String)
-
-	CreateAutomationRuleRequest_recommendedActionTypes = CreateAutomationRuleRequest.AddMember("recommendedActionTypes", _RecommendedActionTypeList)
-
-	CreateAutomationRuleRequest_criteria = CreateAutomationRuleRequest.AddMember("criteria", Criteria)
-
-	CreateAutomationRuleRequest_schedule = CreateAutomationRuleRequest.AddMember("schedule", Schedule)
-
-	CreateAutomationRuleRequest_status = CreateAutomationRuleRequest.AddMember("status", RuleStatus)
-
-	CreateAutomationRuleRequest_tags = CreateAutomationRuleRequest.AddMember("tags", _TagList)
-
-	CreateAutomationRuleRequest_clientToken = CreateAutomationRuleRequest.AddMember("clientToken", _ClientToken)
-
-	CreateAutomationRuleResponse_ruleArn = CreateAutomationRuleResponse.AddMember("ruleArn", _RuleArn)
-
-	CreateAutomationRuleResponse_ruleId = CreateAutomationRuleResponse.AddMember("ruleId", _RuleId)
-
-	CreateAutomationRuleResponse_name = CreateAutomationRuleResponse.AddMember("name", _RuleName)
-
-	CreateAutomationRuleResponse_description = CreateAutomationRuleResponse.AddMember("description", smithyprelude.String)
-
-	CreateAutomationRuleResponse_ruleType = CreateAutomationRuleResponse.AddMember("ruleType", RuleType)
-
-	CreateAutomationRuleResponse_ruleRevision = CreateAutomationRuleResponse.AddMember("ruleRevision", smithyprelude.Long)
-
-	CreateAutomationRuleResponse_organizationConfiguration = CreateAutomationRuleResponse.AddMember("organizationConfiguration", OrganizationConfiguration)
-
-	CreateAutomationRuleResponse_priority = CreateAutomationRuleResponse.AddMember("priority", smithyprelude.String)
-
-	CreateAutomationRuleResponse_recommendedActionTypes = CreateAutomationRuleResponse.AddMember("recommendedActionTypes", _RecommendedActionTypeList)
-
-	CreateAutomationRuleResponse_criteria = CreateAutomationRuleResponse.AddMember("criteria", Criteria)
-
-	CreateAutomationRuleResponse_schedule = CreateAutomationRuleResponse.AddMember("schedule", Schedule)
-
-	CreateAutomationRuleResponse_status = CreateAutomationRuleResponse.AddMember("status", RuleStatus)
-
-	CreateAutomationRuleResponse_tags = CreateAutomationRuleResponse.AddMember("tags", _TagList)
-
-	CreateAutomationRuleResponse_createdTimestamp = CreateAutomationRuleResponse.AddMember("createdTimestamp", smithyprelude.Timestamp)
-
-	DeleteAutomationRuleRequest_ruleArn = DeleteAutomationRuleRequest.AddMember("ruleArn", _RuleArn)
-
-	DeleteAutomationRuleRequest_ruleRevision = DeleteAutomationRuleRequest.AddMember("ruleRevision", smithyprelude.Long)
-
-	DeleteAutomationRuleRequest_clientToken = DeleteAutomationRuleRequest.AddMember("clientToken", _ClientToken)
-
-	DisassociateAccountsRequest_accountIds = DisassociateAccountsRequest.AddMember("accountIds", _AccountIdList)
-
-	DisassociateAccountsRequest_clientToken = DisassociateAccountsRequest.AddMember("clientToken", _ClientToken)
-
-	DisassociateAccountsResponse_accountIds = DisassociateAccountsResponse.AddMember("accountIds", _AccountIdList)
-
-	DisassociateAccountsResponse_errors = DisassociateAccountsResponse.AddMember("errors", _StringList)
-
-	GetAutomationEventRequest_eventId = GetAutomationEventRequest.AddMember("eventId", _EventId)
-
-	GetAutomationEventResponse_eventId = GetAutomationEventResponse.AddMember("eventId", _EventId)
-
-	GetAutomationEventResponse_eventDescription = GetAutomationEventResponse.AddMember("eventDescription", smithyprelude.String)
-
-	GetAutomationEventResponse_eventType = GetAutomationEventResponse.AddMember("eventType", EventType)
-
-	GetAutomationEventResponse_eventStatus = GetAutomationEventResponse.AddMember("eventStatus", EventStatus)
-
-	GetAutomationEventResponse_eventStatusReason = GetAutomationEventResponse.AddMember("eventStatusReason", smithyprelude.String)
-
-	GetAutomationEventResponse_resourceArn = GetAutomationEventResponse.AddMember("resourceArn", _ResourceArn)
-
-	GetAutomationEventResponse_resourceId = GetAutomationEventResponse.AddMember("resourceId", _ResourceId)
-
-	GetAutomationEventResponse_recommendedActionId = GetAutomationEventResponse.AddMember("recommendedActionId", _RecommendedActionId)
-
-	GetAutomationEventResponse_accountId = GetAutomationEventResponse.AddMember("accountId", _AccountId)
-
-	GetAutomationEventResponse_region = GetAutomationEventResponse.AddMember("region", smithyprelude.String)
-
-	GetAutomationEventResponse_ruleId = GetAutomationEventResponse.AddMember("ruleId", _RuleId)
-
-	GetAutomationEventResponse_resourceType = GetAutomationEventResponse.AddMember("resourceType", ResourceType)
-
-	GetAutomationEventResponse_createdTimestamp = GetAutomationEventResponse.AddMember("createdTimestamp", smithyprelude.Timestamp)
-
-	GetAutomationEventResponse_completedTimestamp = GetAutomationEventResponse.AddMember("completedTimestamp", smithyprelude.Timestamp)
-
-	GetAutomationEventResponse_estimatedMonthlySavings = GetAutomationEventResponse.AddMember("estimatedMonthlySavings", EstimatedMonthlySavings)
-
-	GetAutomationRuleRequest_ruleArn = GetAutomationRuleRequest.AddMember("ruleArn", _RuleArn)
-
-	GetAutomationRuleResponse_ruleArn = GetAutomationRuleResponse.AddMember("ruleArn", _RuleArn)
-
-	GetAutomationRuleResponse_ruleId = GetAutomationRuleResponse.AddMember("ruleId", _RuleId)
-
-	GetAutomationRuleResponse_name = GetAutomationRuleResponse.AddMember("name", _RuleName)
-
-	GetAutomationRuleResponse_description = GetAutomationRuleResponse.AddMember("description", smithyprelude.String)
-
-	GetAutomationRuleResponse_ruleType = GetAutomationRuleResponse.AddMember("ruleType", RuleType)
-
-	GetAutomationRuleResponse_ruleRevision = GetAutomationRuleResponse.AddMember("ruleRevision", smithyprelude.Long)
-
-	GetAutomationRuleResponse_accountId = GetAutomationRuleResponse.AddMember("accountId", _AccountId)
-
-	GetAutomationRuleResponse_organizationConfiguration = GetAutomationRuleResponse.AddMember("organizationConfiguration", OrganizationConfiguration)
-
-	GetAutomationRuleResponse_priority = GetAutomationRuleResponse.AddMember("priority", smithyprelude.String)
-
-	GetAutomationRuleResponse_recommendedActionTypes = GetAutomationRuleResponse.AddMember("recommendedActionTypes", _RecommendedActionTypeList)
-
-	GetAutomationRuleResponse_criteria = GetAutomationRuleResponse.AddMember("criteria", Criteria)
-
-	GetAutomationRuleResponse_schedule = GetAutomationRuleResponse.AddMember("schedule", Schedule)
-
-	GetAutomationRuleResponse_status = GetAutomationRuleResponse.AddMember("status", RuleStatus)
-
-	GetAutomationRuleResponse_tags = GetAutomationRuleResponse.AddMember("tags", _TagList)
-
-	GetAutomationRuleResponse_createdTimestamp = GetAutomationRuleResponse.AddMember("createdTimestamp", smithyprelude.Timestamp)
-
-	GetAutomationRuleResponse_lastUpdatedTimestamp = GetAutomationRuleResponse.AddMember("lastUpdatedTimestamp", smithyprelude.Timestamp)
-
-	GetEnrollmentConfigurationResponse_status = GetEnrollmentConfigurationResponse.AddMember("status", EnrollmentStatus)
-
-	GetEnrollmentConfigurationResponse_statusReason = GetEnrollmentConfigurationResponse.AddMember("statusReason", smithyprelude.String)
-
-	GetEnrollmentConfigurationResponse_organizationRuleMode = GetEnrollmentConfigurationResponse.AddMember("organizationRuleMode", OrganizationRuleMode)
-
-	GetEnrollmentConfigurationResponse_lastUpdatedTimestamp = GetEnrollmentConfigurationResponse.AddMember("lastUpdatedTimestamp", smithyprelude.Timestamp)
-
-	ListAccountsRequest_maxResults = ListAccountsRequest.AddMember("maxResults", smithyprelude.Integer)
-
-	ListAccountsRequest_nextToken = ListAccountsRequest.AddMember("nextToken", _NextToken)
-
-	ListAccountsResponse_accounts = ListAccountsResponse.AddMember("accounts", _AccountInfoList)
-
-	ListAccountsResponse_nextToken = ListAccountsResponse.AddMember("nextToken", _NextToken)
-
-	ListAutomationEventsRequest_filters = ListAutomationEventsRequest.AddMember("filters", _AutomationEventFilterList)
-
-	ListAutomationEventsRequest_startTimeInclusive = ListAutomationEventsRequest.AddMember("startTimeInclusive", smithyprelude.Timestamp)
-
-	ListAutomationEventsRequest_endTimeExclusive = ListAutomationEventsRequest.AddMember("endTimeExclusive", smithyprelude.Timestamp)
-
-	ListAutomationEventsRequest_maxResults = ListAutomationEventsRequest.AddMember("maxResults", smithyprelude.Integer)
-
-	ListAutomationEventsRequest_nextToken = ListAutomationEventsRequest.AddMember("nextToken", _NextToken)
-
-	ListAutomationEventsResponse_automationEvents = ListAutomationEventsResponse.AddMember("automationEvents", _AutomationEvents)
-
-	ListAutomationEventsResponse_nextToken = ListAutomationEventsResponse.AddMember("nextToken", _NextToken)
-
-	ListAutomationEventStepsRequest_eventId = ListAutomationEventStepsRequest.AddMember("eventId", _EventId)
-
-	ListAutomationEventStepsRequest_maxResults = ListAutomationEventStepsRequest.AddMember("maxResults", smithyprelude.Integer)
-
-	ListAutomationEventStepsRequest_nextToken = ListAutomationEventStepsRequest.AddMember("nextToken", _NextToken)
-
-	ListAutomationEventStepsResponse_automationEventSteps = ListAutomationEventStepsResponse.AddMember("automationEventSteps", _AutomationEventSteps)
-
-	ListAutomationEventStepsResponse_nextToken = ListAutomationEventStepsResponse.AddMember("nextToken", _NextToken)
-
-	ListAutomationEventSummariesRequest_filters = ListAutomationEventSummariesRequest.AddMember("filters", _AutomationEventFilterList)
-
-	ListAutomationEventSummariesRequest_startDateInclusive = ListAutomationEventSummariesRequest.AddMember("startDateInclusive", smithyprelude.String)
-
-	ListAutomationEventSummariesRequest_endDateExclusive = ListAutomationEventSummariesRequest.AddMember("endDateExclusive", smithyprelude.String)
-
-	ListAutomationEventSummariesRequest_maxResults = ListAutomationEventSummariesRequest.AddMember("maxResults", smithyprelude.Integer)
-
-	ListAutomationEventSummariesRequest_nextToken = ListAutomationEventSummariesRequest.AddMember("nextToken", _NextToken)
-
-	ListAutomationEventSummariesResponse_automationEventSummaries = ListAutomationEventSummariesResponse.AddMember("automationEventSummaries", _AutomationEventSummaryList)
-
-	ListAutomationEventSummariesResponse_nextToken = ListAutomationEventSummariesResponse.AddMember("nextToken", _NextToken)
-
-	ListAutomationRulePreviewRequest_ruleType = ListAutomationRulePreviewRequest.AddMember("ruleType", RuleType)
-
-	ListAutomationRulePreviewRequest_organizationScope = ListAutomationRulePreviewRequest.AddMember("organizationScope", OrganizationScope)
-
-	ListAutomationRulePreviewRequest_recommendedActionTypes = ListAutomationRulePreviewRequest.AddMember("recommendedActionTypes", _RecommendedActionTypeList)
-
-	ListAutomationRulePreviewRequest_criteria = ListAutomationRulePreviewRequest.AddMember("criteria", Criteria)
-
-	ListAutomationRulePreviewRequest_maxResults = ListAutomationRulePreviewRequest.AddMember("maxResults", smithyprelude.Integer)
-
-	ListAutomationRulePreviewRequest_nextToken = ListAutomationRulePreviewRequest.AddMember("nextToken", _NextToken)
-
-	ListAutomationRulePreviewResponse_previewResults = ListAutomationRulePreviewResponse.AddMember("previewResults", _PreviewResults)
-
-	ListAutomationRulePreviewResponse_nextToken = ListAutomationRulePreviewResponse.AddMember("nextToken", _NextToken)
-
-	ListAutomationRulePreviewSummariesRequest_ruleType = ListAutomationRulePreviewSummariesRequest.AddMember("ruleType", RuleType)
-
-	ListAutomationRulePreviewSummariesRequest_organizationScope = ListAutomationRulePreviewSummariesRequest.AddMember("organizationScope", OrganizationScope)
-
-	ListAutomationRulePreviewSummariesRequest_recommendedActionTypes = ListAutomationRulePreviewSummariesRequest.AddMember("recommendedActionTypes", _RecommendedActionTypeList)
-
-	ListAutomationRulePreviewSummariesRequest_criteria = ListAutomationRulePreviewSummariesRequest.AddMember("criteria", Criteria)
-
-	ListAutomationRulePreviewSummariesRequest_maxResults = ListAutomationRulePreviewSummariesRequest.AddMember("maxResults", smithyprelude.Integer)
-
-	ListAutomationRulePreviewSummariesRequest_nextToken = ListAutomationRulePreviewSummariesRequest.AddMember("nextToken", _NextToken)
-
-	ListAutomationRulePreviewSummariesResponse_previewResultSummaries = ListAutomationRulePreviewSummariesResponse.AddMember("previewResultSummaries", _PreviewResultSummaries)
-
-	ListAutomationRulePreviewSummariesResponse_nextToken = ListAutomationRulePreviewSummariesResponse.AddMember("nextToken", _NextToken)
-
-	ListAutomationRulesRequest_filters = ListAutomationRulesRequest.AddMember("filters", _FilterList)
-
-	ListAutomationRulesRequest_maxResults = ListAutomationRulesRequest.AddMember("maxResults", smithyprelude.Integer)
-
-	ListAutomationRulesRequest_nextToken = ListAutomationRulesRequest.AddMember("nextToken", _NextToken)
-
-	ListAutomationRulesResponse_automationRules = ListAutomationRulesResponse.AddMember("automationRules", _AutomationRules)
-
-	ListAutomationRulesResponse_nextToken = ListAutomationRulesResponse.AddMember("nextToken", _NextToken)
-
-	ListRecommendedActionsRequest_filters = ListRecommendedActionsRequest.AddMember("filters", _RecommendedActionFilterList)
-
-	ListRecommendedActionsRequest_maxResults = ListRecommendedActionsRequest.AddMember("maxResults", smithyprelude.Integer)
-
-	ListRecommendedActionsRequest_nextToken = ListRecommendedActionsRequest.AddMember("nextToken", _NextToken)
-
-	ListRecommendedActionsResponse_recommendedActions = ListRecommendedActionsResponse.AddMember("recommendedActions", _RecommendedActions)
-
-	ListRecommendedActionsResponse_nextToken = ListRecommendedActionsResponse.AddMember("nextToken", _NextToken)
-
-	ListRecommendedActionSummariesRequest_filters = ListRecommendedActionSummariesRequest.AddMember("filters", _RecommendedActionFilterList)
-
-	ListRecommendedActionSummariesRequest_maxResults = ListRecommendedActionSummariesRequest.AddMember("maxResults", smithyprelude.Integer)
-
-	ListRecommendedActionSummariesRequest_nextToken = ListRecommendedActionSummariesRequest.AddMember("nextToken", _NextToken)
-
-	ListRecommendedActionSummariesResponse_recommendedActionSummaries = ListRecommendedActionSummariesResponse.AddMember("recommendedActionSummaries", _RecommendedActionSummaries)
-
-	ListRecommendedActionSummariesResponse_nextToken = ListRecommendedActionSummariesResponse.AddMember("nextToken", _NextToken)
-
-	ListTagsForResourceRequest_resourceArn = ListTagsForResourceRequest.AddMember("resourceArn", _RuleArn)
-
-	ListTagsForResourceResponse_tags = ListTagsForResourceResponse.AddMember("tags", _TagList)
-
-	RollbackAutomationEventRequest_eventId = RollbackAutomationEventRequest.AddMember("eventId", _EventId)
-
-	RollbackAutomationEventRequest_clientToken = RollbackAutomationEventRequest.AddMember("clientToken", _ClientToken)
-
-	RollbackAutomationEventResponse_eventId = RollbackAutomationEventResponse.AddMember("eventId", _EventId)
-
-	RollbackAutomationEventResponse_eventStatus = RollbackAutomationEventResponse.AddMember("eventStatus", EventStatus)
-
-	StartAutomationEventRequest_recommendedActionId = StartAutomationEventRequest.AddMember("recommendedActionId", _RecommendedActionId)
-
-	StartAutomationEventRequest_clientToken = StartAutomationEventRequest.AddMember("clientToken", _ClientToken)
-
-	StartAutomationEventResponse_recommendedActionId = StartAutomationEventResponse.AddMember("recommendedActionId", _RecommendedActionId)
-
-	StartAutomationEventResponse_eventId = StartAutomationEventResponse.AddMember("eventId", _EventId)
-
-	StartAutomationEventResponse_eventStatus = StartAutomationEventResponse.AddMember("eventStatus", EventStatus)
-
-	TagResourceRequest_resourceArn = TagResourceRequest.AddMember("resourceArn", _RuleArn)
-
-	TagResourceRequest_ruleRevision = TagResourceRequest.AddMember("ruleRevision", smithyprelude.Long)
-
-	TagResourceRequest_tags = TagResourceRequest.AddMember("tags", _TagList)
-
-	TagResourceRequest_clientToken = TagResourceRequest.AddMember("clientToken", _ClientToken)
-
-	UntagResourceRequest_resourceArn = UntagResourceRequest.AddMember("resourceArn", _RuleArn)
-
-	UntagResourceRequest_ruleRevision = UntagResourceRequest.AddMember("ruleRevision", smithyprelude.Long)
-
-	UntagResourceRequest_tagKeys = UntagResourceRequest.AddMember("tagKeys", _TagKeyList)
-
-	UntagResourceRequest_clientToken = UntagResourceRequest.AddMember("clientToken", _ClientToken)
-
-	UpdateAutomationRuleRequest_ruleArn = UpdateAutomationRuleRequest.AddMember("ruleArn", _RuleArn)
-
-	UpdateAutomationRuleRequest_ruleRevision = UpdateAutomationRuleRequest.AddMember("ruleRevision", smithyprelude.Long)
-
-	UpdateAutomationRuleRequest_name = UpdateAutomationRuleRequest.AddMember("name", _RuleName)
-
-	UpdateAutomationRuleRequest_description = UpdateAutomationRuleRequest.AddMember("description", _RuleDescription)
-
-	UpdateAutomationRuleRequest_ruleType = UpdateAutomationRuleRequest.AddMember("ruleType", RuleType)
-
-	UpdateAutomationRuleRequest_organizationConfiguration = UpdateAutomationRuleRequest.AddMember("organizationConfiguration", OrganizationConfiguration)
-
-	UpdateAutomationRuleRequest_priority = UpdateAutomationRuleRequest.AddMember("priority", smithyprelude.String)
-
-	UpdateAutomationRuleRequest_recommendedActionTypes = UpdateAutomationRuleRequest.AddMember("recommendedActionTypes", _RecommendedActionTypeList)
-
-	UpdateAutomationRuleRequest_criteria = UpdateAutomationRuleRequest.AddMember("criteria", Criteria)
-
-	UpdateAutomationRuleRequest_schedule = UpdateAutomationRuleRequest.AddMember("schedule", Schedule)
-
-	UpdateAutomationRuleRequest_status = UpdateAutomationRuleRequest.AddMember("status", RuleStatus)
-
-	UpdateAutomationRuleRequest_clientToken = UpdateAutomationRuleRequest.AddMember("clientToken", _ClientToken)
-
-	UpdateAutomationRuleResponse_ruleArn = UpdateAutomationRuleResponse.AddMember("ruleArn", _RuleArn)
-
-	UpdateAutomationRuleResponse_ruleRevision = UpdateAutomationRuleResponse.AddMember("ruleRevision", smithyprelude.Long)
-
-	UpdateAutomationRuleResponse_name = UpdateAutomationRuleResponse.AddMember("name", _RuleName)
-
-	UpdateAutomationRuleResponse_description = UpdateAutomationRuleResponse.AddMember("description", smithyprelude.String)
-
-	UpdateAutomationRuleResponse_ruleType = UpdateAutomationRuleResponse.AddMember("ruleType", RuleType)
-
-	UpdateAutomationRuleResponse_organizationConfiguration = UpdateAutomationRuleResponse.AddMember("organizationConfiguration", OrganizationConfiguration)
-
-	UpdateAutomationRuleResponse_priority = UpdateAutomationRuleResponse.AddMember("priority", smithyprelude.String)
-
-	UpdateAutomationRuleResponse_recommendedActionTypes = UpdateAutomationRuleResponse.AddMember("recommendedActionTypes", _RecommendedActionTypeList)
-
-	UpdateAutomationRuleResponse_criteria = UpdateAutomationRuleResponse.AddMember("criteria", Criteria)
-
-	UpdateAutomationRuleResponse_schedule = UpdateAutomationRuleResponse.AddMember("schedule", Schedule)
-
-	UpdateAutomationRuleResponse_status = UpdateAutomationRuleResponse.AddMember("status", RuleStatus)
-
-	UpdateAutomationRuleResponse_createdTimestamp = UpdateAutomationRuleResponse.AddMember("createdTimestamp", smithyprelude.Timestamp)
-
-	UpdateAutomationRuleResponse_lastUpdatedTimestamp = UpdateAutomationRuleResponse.AddMember("lastUpdatedTimestamp", smithyprelude.Timestamp)
-
-	UpdateEnrollmentConfigurationRequest_status = UpdateEnrollmentConfigurationRequest.AddMember("status", EnrollmentStatus)
-
-	UpdateEnrollmentConfigurationRequest_clientToken = UpdateEnrollmentConfigurationRequest.AddMember("clientToken", _ClientToken)
-
-	UpdateEnrollmentConfigurationResponse_status = UpdateEnrollmentConfigurationResponse.AddMember("status", EnrollmentStatus)
-
-	UpdateEnrollmentConfigurationResponse_statusReason = UpdateEnrollmentConfigurationResponse.AddMember("statusReason", smithyprelude.String)
-
-	UpdateEnrollmentConfigurationResponse_lastUpdatedTimestamp = UpdateEnrollmentConfigurationResponse.AddMember("lastUpdatedTimestamp", smithyprelude.Timestamp)
-
+const ns = "com.amazonaws.computeoptimizerautomation"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var egnaZ,
+	eHX1k,
+	enN8T,
+	emB1e,
+	e5lo4,
+	eRdbS,
+	eEauS,
+	ecJDQ,
+	ee7g0,
+	eeWpQ,
+	elPCG,
+	eKuaR,
+	eGIdy,
+	esioX,
+	e8A6z,
+	eL47a,
+	elLoe,
+	eovSx,
+	eW5xq,
+	eM9Sf,
+	eRAxa,
+	eL3Wx,
+	e80Bb,
+	eTF9d,
+	edZFM,
+	e4H4x,
+	eABLW,
+	ew7si,
+	erhKV, eeVOu,
+	eB6R6,
+	ee5n1, e9Uku,
+	e4WOG, ekrtP, ezb5p, e93VI, e08Az, exUNl, ey62u,
+	ek9pE, eabCx,
+	e1Oy9, eJSPc, eSHu4,
+	eh2al, e31Jq, eHoOs, evwOo, eQ4cK, evvZ4, exngp, e8G9d, e4DHB, ekEPz, e20LK, e9toi, eLY5S, eRygZ, egwOa, egvsM,
+	eNiIz, egazZ, eQG6h,
+	eTaSf, eUdij,
+	eChsT,
+	ePiAF, etIcq,
+	eEZEK, eTICd, ehD2G, elfa3, eMFr0, eMpOh, eR30x, ej7Re, egsrZ,
+	eJoKV, eUZLo,
+	ezTm4, eQeXG, eG7nw, eLexp, eEGRV,
+	erio0, eMnAv,
+	eob4X, eVY9y, edAWQ, eUYOv, eGsHj, e3ZSv, exJJH, eYNhj, eH8RK, eDgfM, ePPRp, eolG2, eRmKO, eluaz, eouOU,
+	ek6vk,
+	eApet, e7ua4,
+	eMQq9,
+	ebUk0, eHVuF, ewX8v, eDJwX, ePtbQ, eNq5i, egsZr, eNTvt, ejDDH, ewXKv, eC3LY, eppiq, eVpom, euxp0, emNxw, eIw48, ew0zj, eVZj0, eYwSM, ebQnD, e99Yu, eqZZY, eLpr5, epExQ, ev8Re,
+	erXRE, eXdI4,
+	ewOaL, ej9el, ekGFk, eFPou, e0HCz, ezDdd, eJ1SV, eh2h1, eENld,
+	eYxbS, e1Y7w, e705G,
+	eZnya, eF7DA,
+	e22zs, edJfl,
+	eEIM6, enwru,
+	exdKN, eTxs8, eBDzn, eDKgU, etkUt,
+	eRdck, eOgnm, eAJoM, ePFw7, eNiwB,
+	eKyBQ, e3J2C, efRJZ, eLrFz, ecl9U,
+	eHUnT,
+	eCZqt, e8B3Y, eRoXn, evMCV, ec8BR, eH3YO, eNKEN, e18I1, eMptV, ej0mh,
+	eTc7z, eIBwj, eXYdV,
+	eq2Rq, e8uYa, eZYjm,
+	eWXeG, eYLE4,
+	eRotc,
+	eCagl, egy5m,
+	ejwP3, euAIt,
+	e1P3k, edlAg,
+	e8CHn, eXQ8v,
+	eJtZB, ePINY, eobXT,
+	eb6VV, eqCIB,
+	eXs6v, eZgJy,
+	ew1MU, eFXmQ,
+	eKsSt, ebwJ7,
+	eEW8R,
+	eQ34r, ey1CC,
+	eVDLT, e7V64,
+	e7sZe,
+	eOjaf, eWtCV,
+	eGKkb, eTEHp, eIhrf, eHUFY, e3Lyo,
+	e0Nk8, eNJ7i,
+	ef23G, eBFoq, em1Uu, erOSq, eQrKN, eYGkV,
+	eWBoB, eXtTV,
+	eVQKO, eU8PQ,
+	eKvyo, eliCy, e5y5l, e1jCq,
+	e27JY, eas2A,
+	eoAF5, eTBQn, eEqQ0,
+	eIXCT, eyjx2,
+	eSUGj, edb3h,
+	elXDO, ef6IV, ej5HW,
+	ebaoA, eRPsl, erbqS,
+	eAGRX, eUpUR, ejuMJ, eejIc, eYJTc,
+	e83Gl, efrAK, e6CCe, e3Bdp, etaQL,
+	egnPV, ew7hC, e6M25,
+	etL0J, ejZmr, e8fuP,
+	eLGuO, eNyBD, efRY1, eAaEg, ekCuJ, eJAWA, eTNnG, ehO1B, ekesN, erjzD, eaGK0, eWK8a, efMhJ, e3pwW, e9Dzu, eX8WK,
+	ehySD, eTJn8,
+	eYCJh, emUEm,
+	e8jYs, e4Wsb, e0l4H,
+	e9izF, eUxBm, e4t4P, eE8PJ, e5QK7, e0zrK, eFlWT, eqBEf, eexfE, eKjdk, eWbDM, eSkQJ, eTnR4, ertcP, eT9AX, eRCez,
+	eGhdD, exy4r, ecv6V,
+	efnyO, eJgBK,
+	eU8Px,
+	eZYDp,
+	ezuLc, ezyPt,
+	eKLOB, expDc,
+	eQWyY, enjYa, e7wQF,
+	eunAp, erZXQ, ezD8p,
+	eUTuI, eE11O, ebaK3,
+	et7GI, eDOVN,
+	eL3Ec,
+	ePu96, eR1Ht,
+	eeUog,
+	evunP, ezfzD,
+	eTAdM, eIF37, eREx9, ea5sW,
+	e1d6B, edvMe,
+	e7i0o, e17oL,
+	ebhcD, ekgj4, elrlT,
+	eT5Y6,
+	emMgV,
+	e64TD,
+	eTzsn,
+	e6wIo, eRhsw, eL8Rx,
+	eW48l, eh5WS, eWuiP,
+	eHlDO, enOPV, evSoT,
+	e2hvv, e40px, efkS9,
+	e70CE, e05Gs, eM3pT, euC9F,
+	e0a0b, eqpX5,
+	eywKk, elNco,
+	epujO,
+	el4Td, ekEeZ, ezMy2, eyMME, etWLf,
+	eLNny, e9LfD, eusQw, e7dAO, enVf5,
+	ecMUt, er8Gn, eVrIo,
+	ef5EE, e77FZ,
+	eZh5i,
+	e4lNM, e2HpA,
+	e8AwC, eC1Gl,
+	eUrZR, enMEE, eDtGF,
+	eCZel,
+	e7Qgw, egQpT,
+	e2CPQ, etZBq, eXzBo,
+	e40B7, e0SLl, eLq6I,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eOkKV, eJb8b,
+	e3ku2, eO4MG, ezM5u,
+	edsk2, ei52I, e3Drr,
+	eX0yx, ekDTd, euzJF,
+	es8T2, eiFW5, eWLsR, e2tNU, e1jSz, eYGQi, enrZ6, e5zJn, ewq7d, enA5h, e6fqE, ed0qv,
+	eEx6L, eNzRn, eqdwe, erJuk, eLdJJ, esPAv, ewF5A, eIiYS, eKBvJ, es9oM, e89bP, eY1yf, emZff, e1kUo, e2YcE,
+	en3ng, emH7b, e3uhf, eitk9,
+	eUaSq,
+	eVSJH, eZIID, enS1i, eoieb,
+	eifCk,
+	eTFq1, e5OVS, eu8LY,
+	e29Mk, e4qex, eZiuk,
+	ebJjT, eYaXm,
+	eV4zK, ed0L6, eHIb6, eHDV3, eWVs0, eECzW, eptMw, eJR8b, e3Bkn, eLoPC, eLVua, e2mJp, edcyu, exhd3, e6Elm, esrj4,
+	eJebS, e9ISr,
+	eKSMg, ety7C, eA95G, embNO, eXOWV, eI3C1, eYRcB, enjfF, eygiZ, eYmYi, emccm, ePqed, el11f, ebp9c, etX6V, et5CJ, eLu6o,
+	eO0Pb,
+	eYY7u, eXJSU, eWo1z, eli12, enhyC, eShwF,
+	e1yIz, eczDv, eobob,
+	eiXS7, eskcF, eX8nD,
+	eeGP6, eHogO, e1vPF, edaJV, elaRl, etAUU, edoWV,
+	e9Y4P, eMunM, ejjDs,
+	eWB5x, ehumO, eQxe6, e986Z,
+	erFQP, etFZn, eeeuS,
+	ezH38, eBmEe, eWktq, eNMj9, eODMp, eb6WV, elLXQ,
+	e4vO7, egrGz, eo0O3,
+	e7Ev1, e8EA0, efmtn, e5riY, eFk0u, efhJw, eh4t8,
+	e4kuL, eBuxn, erwKt,
+	eZ6Wv, eWHUX, eltdk, e3yb4, e8rjD, eRejN, eMXSb,
+	eUZhi, e1b2i, eUie7,
+	eZhEN, eLG60, e58iC, eEs1Q,
+	e10ny, eVFNh, eN5Eg,
+	e6dkg, ecoRT, e8PGm, erSxl,
+	e9BD5, emVL3, en7VN,
+	e2nD4, eYDtx, eX89b, edmC0,
+	eUUUA, eDLBr, eLAQM,
+	e22DC, eRAgm, e4LvE, egPhG, eeYJ1,
+	eo7SM, epwKY, efJrt,
+	eXrkY, eTiro, e4Qi5, eQ8Pc, eZiBu,
+	eTzSe, eHwdd, eGyPH,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	elPPZ, eWiIf, eBdfC, eWnVH,
+	eUxgK,
+	erKaA, e9ZkI, eVjBy,
+	eCrJi, emXjJ, eFBq6,
+	e7ejt, ekhaY, eK8Lb,
+	e5Sla, eVrAa, ezTBz, e9huY,
+	eHpCO, eyYnI, e6eiU, eTwZT, ewTay,
+	euaLD,
+	eHL0K, e0qZ7, eYP2i, e38Ee, eEdlU,
+	eR4oi,
+	eZ449, eTQOw, e47PT, eOHYR, eLlQS, eQGIt, efueS, e5Zuf, eiaNk, eSbfQ, e9Wp4, eMyxc, efmBN,
+	ehSpl, expWK, eIHDC, eVcKE, eQK1P, eD9gO, exgdV, end7G, ermxb, eyXQe, eJZ5L, eBNT6, e37RY, e0b0v,
+	erGPW, ex4G0, eoDer,
+	egufA, eUO2k, eixl2, eCdXG smithy.SchemaExtensions
+
+var ignaZ = n("AssociateAccounts")
+var iHX1k = n("CreateAutomationRule")
+var inN8T = n("DeleteAutomationRule")
+var imB1e = n("DeleteOrganizationEnrollmentConfiguration")
+var i5lo4 = n("DisassociateAccounts")
+var iRdbS = n("GetAutomationEvent")
+var iEauS = n("GetAutomationRule")
+var icJDQ = n("GetEnrollmentConfiguration")
+var ie7g0 = n("ListAccounts")
+var ieWpQ = n("ListAutomationEvents")
+var ilPCG = n("ListAutomationEventSteps")
+var iKuaR = n("ListAutomationEventSummaries")
+var iGIdy = n("ListAutomationRulePreview")
+var isioX = n("ListAutomationRulePreviewSummaries")
+var i8A6z = n("ListAutomationRules")
+var iL47a = n("ListOrganizationalUnits")
+var ilLoe = n("ListOrganizationEnrollmentConfigurations")
+var iovSx = n("ListRecommendedActions")
+var iW5xq = n("ListRecommendedActionSummaries")
+var iM9Sf = n("ListTagsForResource")
+var iRAxa = n("PutOrganizationEnrollmentConfiguration")
+var iL3Wx = n("RollbackAutomationEvent")
+var i80Bb = n("StartAutomationEvent")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i4H4x = n("UpdateAutomationRule")
+var iABLW = n("UpdateEnrollmentConfiguration")
+var iw7si = n("ComputeOptimizerAutomationService")
+var irhKV = n("AccessDeniedException")
+var iB6R6 = n("AccountId")
+var ie5n1 = n("AccountIdList")
+var i4WOG = n("AccountInfo")
+var ik9pE = n("AccountInfoList")
+var i1Oy9 = n("AutoEnrollMemberAccounts")
+var ih2al = n("AutomationEvent")
+var iNiIz = n("AutomationEventFilter")
+var iTaSf = n("AutomationEventFilterList")
+var iChsT = n("AutomationEventFilterName")
+var iPiAF = n("AutomationEvents")
+var iEZEK = n("AutomationEventStep")
+var iJoKV = n("AutomationEventSteps")
+var izTm4 = n("AutomationEventSummary")
+var irio0 = n("AutomationEventSummaryList")
+var iob4X = n("AutomationRule")
+var ik6vk = n("AutomationRuleFilterName")
+var iApet = n("AutomationRules")
+var iMQq9 = n("ClientToken")
+var ibUk0 = n("ComparisonOperator")
+var irXRE = n("ConflictException")
+var iwOaL = n("Criteria")
+var iYxbS = n("DoubleCriteriaCondition")
+var iZnya = n("DoubleCriteriaConditionList")
+var i22zs = n("DoubleList")
+var iEIM6 = n("EbsVolume")
+var ixdKN = n("EbsVolumeConfiguration")
+var iRdck = n("EnrollmentStatus")
+var iKyBQ = n("EstimatedMonthlySavings")
+var iHUnT = n("EventId")
+var iCZqt = n("EventStatus")
+var iTc7z = n("EventType")
+var iq2Rq = n("Filter")
+var iWXeG = n("FilterList")
+var iRotc = n("FilterValue")
+var iCagl = n("FilterValues")
+var ijwP3 = n("ForbiddenException")
+var i1P3k = n("IdempotencyTokenInUseException")
+var i8CHn = n("IdempotentParameterMismatchException")
+var iJtZB = n("IntegerCriteriaCondition")
+var ib6VV = n("IntegerCriteriaConditionList")
+var iXs6v = n("IntegerList")
+var iw1MU = n("InternalServerException")
+var iKsSt = n("InvalidParameterValueException")
+var iEW8R = n("NextToken")
+var iQ34r = n("NotManagementAccountException")
+var iVDLT = n("OptInRequiredException")
+var i7sZe = n("OrganizationalUnitId")
+var iOjaf = n("OrganizationalUnitIds")
+var iGKkb = n("OrganizationalUnitInfo")
+var i0Nk8 = n("OrganizationalUnitInfoList")
+var if23G = n("OrganizationConfiguration")
+var iWBoB = n("OrganizationConfigurationAccountIds")
+var iVQKO = n("OrganizationConfigurationOrganizationalUnitIds")
+var iKvyo = n("OrganizationEnrollmentConfiguration")
+var i27JY = n("OrganizationEnrollmentConfigurations")
+var ioAF5 = n("OrganizationEnrollmentConfigurationStatus")
+var iIXCT = n("OrganizationEnrollmentConfigurationType")
+var iSUGj = n("OrganizationEnrollmentConfigurationTypes")
+var ilXDO = n("OrganizationRuleMode")
+var ibaoA = n("OrganizationRuleModeSource")
+var iAGRX = n("OrganizationRuleModeSourceType")
+var i83Gl = n("OrganizationScope")
+var ignPV = n("OrganizationTarget")
+var itL0J = n("OrganizationTargetType")
+var iLGuO = n("PreviewResult")
+var ihySD = n("PreviewResults")
+var iYCJh = n("PreviewResultSummaries")
+var i8jYs = n("PreviewResultSummary")
+var i9izF = n("RecommendedAction")
+var iGhdD = n("RecommendedActionFilter")
+var ifnyO = n("RecommendedActionFilterList")
+var iU8Px = n("RecommendedActionFilterName")
+var iZYDp = n("RecommendedActionId")
+var izuLc = n("RecommendedActions")
+var iKLOB = n("RecommendedActionSummaries")
+var iQWyY = n("RecommendedActionSummary")
+var iunAp = n("RecommendedActionTotal")
+var iUTuI = n("RecommendedActionType")
+var it7GI = n("RecommendedActionTypeList")
+var iL3Ec = n("ResourceArn")
+var iPu96 = n("ResourceDetails")
+var ieUog = n("ResourceId")
+var ivunP = n("ResourceNotFoundException")
+var iTAdM = n("ResourceTagsCriteriaCondition")
+var i1d6B = n("ResourceTagsCriteriaConditionList")
+var i7i0o = n("ResourceType")
+var ibhcD = n("RuleApplyOrder")
+var iT5Y6 = n("RuleArn")
+var imMgV = n("RuleDescription")
+var i64TD = n("RuleId")
+var iTzsn = n("RuleName")
+var i6wIo = n("RulePreviewTotal")
+var iW48l = n("RuleStatus")
+var iHlDO = n("RuleType")
+var i2hvv = n("SavingsEstimationMode")
+var i70CE = n("Schedule")
+var i0a0b = n("ServiceQuotaExceededException")
+var iywKk = n("ServiceUnavailableException")
+var ipujO = n("StepId")
+var il4Td = n("StepStatus")
+var iLNny = n("StepType")
+var icMUt = n("StringCriteriaCondition")
+var if5EE = n("StringCriteriaConditionList")
+var iZh5i = n("StringCriteriaValue")
+var i4lNM = n("StringCriteriaValues")
+var i8AwC = n("StringList")
+var iUrZR = n("SummaryDimension")
+var iCZel = n("SummaryDimensionKey")
+var i7Qgw = n("SummaryDimensions")
+var i2CPQ = n("SummaryTotals")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var i3ku2 = n("TimePeriod")
+var idsk2 = n("AssociateAccountsRequest")
+var iX0yx = n("AssociateAccountsResponse")
+var is8T2 = n("CreateAutomationRuleRequest")
+var iEx6L = n("CreateAutomationRuleResponse")
+var in3ng = n("DeleteAutomationRuleRequest")
+var iUaSq = n("DeleteAutomationRuleResponse")
+var iVSJH = n("DeleteOrganizationEnrollmentConfigurationRequest")
+var iifCk = n("DeleteOrganizationEnrollmentConfigurationResponse")
+var iTFq1 = n("DisassociateAccountsRequest")
+var i29Mk = n("DisassociateAccountsResponse")
+var ibJjT = n("GetAutomationEventRequest")
+var iV4zK = n("GetAutomationEventResponse")
+var iJebS = n("GetAutomationRuleRequest")
+var iKSMg = n("GetAutomationRuleResponse")
+var iO0Pb = n("GetEnrollmentConfigurationRequest")
+var iYY7u = n("GetEnrollmentConfigurationResponse")
+var i1yIz = n("ListAccountsRequest")
+var iiXS7 = n("ListAccountsResponse")
+var ieGP6 = n("ListAutomationEventsRequest")
+var i9Y4P = n("ListAutomationEventsResponse")
+var iWB5x = n("ListAutomationEventStepsRequest")
+var irFQP = n("ListAutomationEventStepsResponse")
+var izH38 = n("ListAutomationEventSummariesRequest")
+var i4vO7 = n("ListAutomationEventSummariesResponse")
+var i7Ev1 = n("ListAutomationRulePreviewRequest")
+var i4kuL = n("ListAutomationRulePreviewResponse")
+var iZ6Wv = n("ListAutomationRulePreviewSummariesRequest")
+var iUZhi = n("ListAutomationRulePreviewSummariesResponse")
+var iZhEN = n("ListAutomationRulesRequest")
+var i10ny = n("ListAutomationRulesResponse")
+var i6dkg = n("ListOrganizationalUnitsRequest")
+var i9BD5 = n("ListOrganizationalUnitsResponse")
+var i2nD4 = n("ListOrganizationEnrollmentConfigurationsRequest")
+var iUUUA = n("ListOrganizationEnrollmentConfigurationsResponse")
+var i22DC = n("ListRecommendedActionsRequest")
+var io7SM = n("ListRecommendedActionsResponse")
+var iXrkY = n("ListRecommendedActionSummariesRequest")
+var iTzSe = n("ListRecommendedActionSummariesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var ilPPZ = n("PutOrganizationEnrollmentConfigurationRequest")
+var iUxgK = n("PutOrganizationEnrollmentConfigurationResponse")
+var irKaA = n("RollbackAutomationEventRequest")
+var iCrJi = n("RollbackAutomationEventResponse")
+var i7ejt = n("StartAutomationEventRequest")
+var i5Sla = n("StartAutomationEventResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iZ449 = n("UpdateAutomationRuleRequest")
+var ihSpl = n("UpdateAutomationRuleResponse")
+var irGPW = n("UpdateEnrollmentConfigurationRequest")
+var igufA = n("UpdateEnrollmentConfigurationResponse")
+var pString = p("String")
+var pTimestamp = p("Timestamp")
+var pUnit = p("Unit")
+var pLong = p("Long")
+var pDouble = p("Double")
+var pInteger = p("Integer")
+var pBoolean = p("Boolean")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mrhKV = l(&seVOu)
+var me5n1 = l(&s9Uku)
+var m4WOG = l(&skrtP, &szb5p, &s93VI, &s08Az, &sxUNl, &sy62u)
+var mk9pE = l(&sabCx)
+var m1Oy9 = l(&sJSPc, &sSHu4)
+var mh2al = lh(&hh2al, &s31Jq, &sHoOs, &svwOo, &sQ4cK, &svvZ4, &sxngp, &s8G9d, &s4DHB, &skEPz, &s20LK, &s9toi, &sLY5S, &sRygZ, &sgwOa, &sgvsM)
+var mNiIz = l(&sgazZ, &sQG6h)
+var mTaSf = l(&sUdij)
+var mPiAF = l(&stIcq)
+var mEZEK = l(&sTICd, &shD2G, &slfa3, &sMFr0, &sMpOh, &sR30x, &sj7Re, &sgsrZ)
+var mJoKV = l(&sUZLo)
+var mzTm4 = l(&sQeXG, &sG7nw, &sLexp, &sEGRV)
+var mrio0 = l(&sMnAv)
+var mob4X = lh(&hob4X, &sVY9y, &sdAWQ, &sUYOv, &sGsHj, &s3ZSv, &sxJJH, &sYNhj, &sH8RK, &sDgfM, &sPPRp, &solG2, &sRmKO, &sluaz, &souOU)
+var mApet = l(&s7ua4)
+var mbUk0 = lh(&hbUk0, &sHVuF, &swX8v, &sDJwX, &sPtbQ, &sNq5i, &sgsZr, &sNTvt, &sjDDH, &swXKv, &sC3LY, &sppiq, &sVpom, &suxp0, &smNxw, &sIw48, &sw0zj, &sVZj0, &sYwSM, &sbQnD, &s99Yu, &sqZZY, &sLpr5, &spExQ, &sv8Re)
+var mrXRE = l(&sXdI4)
+var mwOaL = l(&sj9el, &skGFk, &sFPou, &s0HCz, &szDdd, &sJ1SV, &sh2h1, &sENld)
+var mYxbS = l(&s1Y7w, &s705G)
+var mZnya = l(&sF7DA)
+var m22zs = l(&sdJfl)
+var mEIM6 = l(&snwru)
+var mxdKN = l(&sTxs8, &sBDzn, &sDKgU, &stkUt)
+var mRdck = l(&sOgnm, &sAJoM, &sPFw7, &sNiwB)
+var mKyBQ = l(&s3J2C, &sfRJZ, &sLrFz, &scl9U)
+var mCZqt = lh(&hCZqt, &s8B3Y, &sRoXn, &svMCV, &sc8BR, &sH3YO, &sNKEN, &s18I1, &sMptV, &sj0mh)
+var mTc7z = l(&sIBwj, &sXYdV)
+var mq2Rq = l(&s8uYa, &sZYjm)
+var mWXeG = l(&sYLE4)
+var mCagl = l(&sgy5m)
+var mjwP3 = l(&suAIt)
+var m1P3k = l(&sdlAg)
+var m8CHn = l(&sXQ8v)
+var mJtZB = l(&sPINY, &sobXT)
+var mb6VV = l(&sqCIB)
+var mXs6v = l(&sZgJy)
+var mw1MU = l(&sFXmQ)
+var mKsSt = l(&sbwJ7)
+var mQ34r = l(&sy1CC)
+var mVDLT = l(&s7V64)
+var mOjaf = l(&sWtCV)
+var mGKkb = l(&sTEHp, &sIhrf, &sHUFY, &s3Lyo)
+var m0Nk8 = l(&sNJ7i)
+var mf23G = l(&sBFoq, &sm1Uu, &srOSq, &sQrKN, &sYGkV)
+var mWBoB = l(&sXtTV)
+var mVQKO = l(&sU8PQ)
+var mKvyo = l(&sliCy, &s5y5l, &s1jCq)
+var m27JY = l(&sas2A)
+var moAF5 = l(&sTBQn, &sEqQ0)
+var mIXCT = l(&syjx2)
+var mSUGj = l(&sdb3h)
+var mlXDO = l(&sf6IV, &sj5HW)
+var mbaoA = l(&sRPsl, &srbqS)
+var mAGRX = l(&sUpUR, &sjuMJ, &sejIc, &sYJTc)
+var m83Gl = l(&sfrAK, &s6CCe, &s3Bdp, &staQL)
+var mgnPV = l(&sw7hC, &s6M25)
+var mtL0J = l(&sjZmr, &s8fuP)
+var mLGuO = lh(&hLGuO, &sNyBD, &sfRY1, &sAaEg, &skCuJ, &sJAWA, &sTNnG, &shO1B, &skesN, &srjzD, &saGK0, &sWK8a, &sfMhJ, &s3pwW, &s9Dzu, &sX8WK)
+var mhySD = l(&sTJn8)
+var mYCJh = l(&smUEm)
+var m8jYs = l(&s4Wsb, &s0l4H)
+var m9izF = lh(&h9izF, &sUxBm, &s4t4P, &sE8PJ, &s5QK7, &s0zrK, &sFlWT, &sqBEf, &sexfE, &sKjdk, &sWbDM, &sSkQJ, &sTnR4, &srtcP, &sT9AX, &sRCez)
+var mGhdD = l(&sxy4r, &scv6V)
+var mfnyO = l(&sJgBK)
+var mzuLc = l(&szyPt)
+var mKLOB = l(&sxpDc)
+var mQWyY = l(&snjYa, &s7wQF)
+var munAp = l(&srZXQ, &szD8p)
+var mUTuI = l(&sE11O, &sbaK3)
+var mt7GI = l(&sDOVN)
+var mPu96 = l(&sR1Ht)
+var mvunP = l(&szfzD)
+var mTAdM = l(&sIF37, &sREx9, &sa5sW)
+var m1d6B = l(&sdvMe)
+var m7i0o = l(&s17oL)
+var mbhcD = l(&skgj4, &slrlT)
+var m6wIo = l(&sRhsw, &sL8Rx)
+var mW48l = l(&sh5WS, &sWuiP)
+var mHlDO = l(&snOPV, &svSoT)
+var m2hvv = l(&s40px, &sfkS9)
+var m70CE = l(&s05Gs, &sM3pT, &suC9F)
+var m0a0b = l(&sqpX5)
+var mywKk = l(&slNco)
+var ml4Td = l(&skEeZ, &szMy2, &syMME, &stWLf)
+var mLNny = l(&s9LfD, &susQw, &s7dAO, &snVf5)
+var mcMUt = l(&sr8Gn, &sVrIo)
+var mf5EE = l(&s77FZ)
+var m4lNM = l(&s2HpA)
+var m8AwC = l(&sC1Gl)
+var mUrZR = l(&snMEE, &sDtGF)
+var m7Qgw = l(&sgQpT)
+var m2CPQ = l(&stZBq, &sXzBo)
+var m40B7 = l(&s0SLl, &sLq6I)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mOkKV = l(&sJb8b)
+var m3ku2 = l(&sO4MG, &szM5u)
+var mdsk2 = l(&si52I, &s3Drr)
+var mX0yx = l(&skDTd, &suzJF)
+var ms8T2 = lh(&hs8T2, &siFW5, &sWLsR, &s2tNU, &s1jSz, &sYGQi, &snrZ6, &s5zJn, &swq7d, &snA5h, &s6fqE, &sd0qv)
+var mEx6L = lh(&hEx6L, &sNzRn, &sqdwe, &srJuk, &sLdJJ, &ssPAv, &swF5A, &sIiYS, &sKBvJ, &ss9oM, &s89bP, &sY1yf, &smZff, &s1kUo, &s2YcE)
+var mn3ng = l(&smH7b, &s3uhf, &sitk9)
+var mVSJH = l(&sZIID, &snS1i, &soieb)
+var mTFq1 = l(&s5OVS, &su8LY)
+var m29Mk = l(&s4qex, &sZiuk)
+var mbJjT = l(&sYaXm)
+var mV4zK = lh(&hV4zK, &sd0L6, &sHIb6, &sHDV3, &sWVs0, &sECzW, &sptMw, &sJR8b, &s3Bkn, &sLoPC, &sLVua, &s2mJp, &sdcyu, &sxhd3, &s6Elm, &ssrj4)
+var mJebS = l(&s9ISr)
+var mKSMg = lh(&hKSMg, &sty7C, &sA95G, &smbNO, &sXOWV, &sI3C1, &sYRcB, &snjfF, &sygiZ, &sYmYi, &smccm, &sPqed, &sl11f, &sbp9c, &stX6V, &st5CJ, &sLu6o)
+var mYY7u = l(&sXJSU, &sWo1z, &sli12, &snhyC, &sShwF)
+var m1yIz = l(&sczDv, &sobob)
+var miXS7 = l(&sskcF, &sX8nD)
+var meGP6 = l(&sHogO, &s1vPF, &sdaJV, &slaRl, &stAUU, &sdoWV)
+var m9Y4P = l(&sMunM, &sjjDs)
+var mWB5x = l(&shumO, &sQxe6, &s986Z)
+var mrFQP = l(&stFZn, &seeuS)
+var mzH38 = l(&sBmEe, &sWktq, &sNMj9, &sODMp, &sb6WV, &slLXQ)
+var m4vO7 = l(&sgrGz, &so0O3)
+var m7Ev1 = l(&s8EA0, &sfmtn, &s5riY, &sFk0u, &sfhJw, &sh4t8)
+var m4kuL = l(&sBuxn, &srwKt)
+var mZ6Wv = l(&sWHUX, &sltdk, &s3yb4, &s8rjD, &sRejN, &sMXSb)
+var mUZhi = l(&s1b2i, &sUie7)
+var mZhEN = l(&sLG60, &s58iC, &sEs1Q)
+var m10ny = l(&sVFNh, &sN5Eg)
+var m6dkg = l(&scoRT, &s8PGm, &srSxl)
+var m9BD5 = l(&smVL3, &sn7VN)
+var m2nD4 = l(&sYDtx, &sX89b, &sdmC0)
+var mUUUA = l(&sDLBr, &sLAQM)
+var m22DC = l(&sRAgm, &s4LvE, &sgPhG, &seYJ1)
+var mo7SM = l(&spwKY, &sfJrt)
+var mXrkY = l(&sTiro, &s4Qi5, &sQ8Pc, &sZiBu)
+var mTzSe = l(&sHwdd, &sGyPH)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mlPPZ = l(&sWiIf, &sBdfC, &sWnVH)
+var mrKaA = l(&s9ZkI, &sVjBy)
+var mCrJi = l(&smXjJ, &sFBq6)
+var m7ejt = l(&skhaY, &sK8Lb)
+var m5Sla = l(&sVrAa, &szTBz, &s9huY)
+var mHpCO = l(&syYnI, &s6eiU, &sTwZT, &swTay)
+var mHL0K = l(&s0qZ7, &sYP2i, &s38Ee, &sEdlU)
+var mZ449 = lh(&hZ449, &sTQOw, &s47PT, &sOHYR, &sLlQS, &sQGIt, &sfueS, &s5Zuf, &siaNk, &sSbfQ, &s9Wp4, &sMyxc, &sfmBN)
+var mhSpl = lh(&hhSpl, &sxpWK, &sIHDC, &sVcKE, &sQK1P, &sD9gO, &sxgdV, &snd7G, &srmxb, &syXQe, &sJZ5L, &sBNT6, &s37RY, &s0b0v)
+var mrGPW = l(&sx4G0, &soDer)
+var mgufA = l(&sUO2k, &sixl2, &sCdXG)
+
+var hh2al = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	0, 0, 13, 8, 0, 7, 10, 15, 14, 0, 11, 0, 0, 0, 0, 3, 0, 5, 0, 0, 0, 6, 9, 0,
+	2, 0, 0, 12, 0, 0, 1, 4,
+}}
+var hob4X = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	4, 0, 0, 0, 12, 8, 0, 0, 14, 0, 0, 0, 0, 11, 0, 0, 7, 0, 0, 5, 1, 0, 2, 0,
+	13, 6, 9, 10, 0, 0, 0, 3,
+}}
+var hbUk0 = smithy.MemberHash{Seed: 16, Slots: []uint16{
+	4, 0, 1, 0, 10, 0, 0, 20, 13, 0, 15, 0, 0, 9, 0, 0, 2, 0, 0, 0, 22, 0, 0, 0,
+	0, 11, 0, 3, 0, 0, 0, 0, 0, 0, 17, 0, 16, 0, 0, 6, 0, 23, 0, 8, 0, 0, 7, 0,
+	0, 0, 0, 12, 18, 21, 19, 5, 0, 24, 0, 0, 0, 0, 14, 0,
+}}
+var hCZqt = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 6, 0, 2, 0, 0, 0, 0, 8, 0, 0, 7, 1, 0, 9, 0, 0, 0, 0,
+	0, 0, 5, 0, 4, 3, 0, 0,
+}}
+var hLGuO = smithy.MemberHash{Seed: 53, Slots: []uint16{
+	2, 0, 4, 0, 7, 14, 13, 0, 0, 0, 0, 0, 0, 0, 0, 15, 11, 0, 1, 0, 0, 5, 12, 0,
+	9, 3, 0, 8, 0, 6, 10, 0,
+}}
+var h9izF = smithy.MemberHash{Seed: 53, Slots: []uint16{
+	2, 0, 4, 0, 7, 14, 13, 0, 0, 0, 0, 0, 0, 0, 0, 15, 11, 0, 1, 0, 0, 5, 12, 0,
+	9, 3, 0, 8, 0, 6, 10, 0,
+}}
+var hs8T2 = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 11, 1, 4, 0, 0, 0, 0, 0, 0, 6, 0, 2, 0, 0, 0, 5, 9, 3, 0, 0, 10, 7,
+	0, 0, 0, 0, 0, 8, 0, 0,
+}}
+var hEx6L = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	11, 7, 0, 0, 2, 3, 0, 0, 0, 0, 0, 0, 0, 12, 0, 0, 13, 0, 8, 0, 9, 1, 0, 0,
+	0, 5, 10, 0, 0, 4, 6, 14,
+}}
+var hV4zK = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	0, 0, 13, 8, 0, 7, 10, 15, 14, 0, 11, 0, 0, 0, 0, 3, 0, 5, 0, 0, 0, 6, 9, 0,
+	2, 0, 0, 12, 0, 0, 1, 4,
+}}
+var hKSMg = smithy.MemberHash{Seed: 226, Slots: []uint16{
+	8, 0, 0, 1, 15, 2, 13, 6, 5, 9, 0, 0, 0, 0, 11, 0, 10, 7, 14, 0, 0, 0, 0, 4,
+	3, 0, 12, 0, 16, 0, 0, 0,
+}}
+var hZ449 = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 12, 3, 6, 0, 0, 0, 0, 0, 0, 8, 0, 4, 0, 0, 1, 7, 11, 5, 0, 0, 0, 9,
+	0, 0, 0, 2, 0, 10, 0, 0,
+}}
+var hhSpl = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	10, 6, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 7, 0, 8, 1, 0, 13,
+	0, 5, 9, 0, 0, 4, 2, 12,
+}}
+
+var sgnaZ = s(&ignaZ, nil, nil, kO, &egnaZ)
+var sHX1k = s(&iHX1k, nil, nil, kO, &eHX1k)
+var snN8T = s(&inN8T, nil, nil, kO, &enN8T)
+var smB1e = s(&imB1e, nil, nil, kO, &emB1e)
+var s5lo4 = s(&i5lo4, nil, nil, kO, &e5lo4)
+var sRdbS = s(&iRdbS, nil, nil, kO, &eRdbS)
+var sEauS = s(&iEauS, nil, nil, kO, &eEauS)
+var scJDQ = s(&icJDQ, nil, nil, kO, &ecJDQ)
+var se7g0 = s(&ie7g0, nil, nil, kO, &ee7g0)
+var seWpQ = s(&ieWpQ, nil, nil, kO, &eeWpQ)
+var slPCG = s(&ilPCG, nil, nil, kO, &elPCG)
+var sKuaR = s(&iKuaR, nil, nil, kO, &eKuaR)
+var sGIdy = s(&iGIdy, nil, nil, kO, &eGIdy)
+var ssioX = s(&isioX, nil, nil, kO, &esioX)
+var s8A6z = s(&i8A6z, nil, nil, kO, &e8A6z)
+var sL47a = s(&iL47a, nil, nil, kO, &eL47a)
+var slLoe = s(&ilLoe, nil, nil, kO, &elLoe)
+var sovSx = s(&iovSx, nil, nil, kO, &eovSx)
+var sW5xq = s(&iW5xq, nil, nil, kO, &eW5xq)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sRAxa = s(&iRAxa, nil, nil, kO, &eRAxa)
+var sL3Wx = s(&iL3Wx, nil, nil, kO, &eL3Wx)
+var s80Bb = s(&i80Bb, nil, nil, kO, &e80Bb)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var s4H4x = s(&i4H4x, nil, nil, kO, &e4H4x)
+var sABLW = s(&iABLW, nil, nil, kO, &eABLW)
+var sw7si = s(&iw7si, nil, nil, kV, &ew7si)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var se5n1 = s(&ie5n1, &me5n1, nil, kL, &ee5n1)
+var s9Uku = f("member", &iB6R6, nil, nil, ks, &e9Uku)
+var s4WOG = s(&i4WOG, &m4WOG, nil, kT, &e4WOG)
+var skrtP = f("accountId", &iB6R6, nil, nil, ks, &ekrtP)
+var szb5p = f("status", &iRdck, &mRdck, nil, ke, &ezb5p)
+var s93VI = f("organizationRuleMode", &ilXDO, &mlXDO, nil, ke, &e93VI)
+var s08Az = f("organizationRuleModeSource", &ibaoA, &mbaoA, nil, kT, &e08Az)
+var sxUNl = f("statusReason", &pString, nil, nil, ks, &exUNl)
+var sy62u = f("lastUpdatedTimestamp", &pTimestamp, nil, nil, kt, &ey62u)
+var sk9pE = s(&ik9pE, &mk9pE, nil, kL, &ek9pE)
+var sabCx = f("member", &i4WOG, &m4WOG, nil, kT, &eabCx)
+var s1Oy9 = s(&i1Oy9, &m1Oy9, nil, ke, &e1Oy9)
+var sJSPc = f("ALL", &pUnit, nil, nil, kT, &eJSPc)
+var sSHu4 = f("NONE", &pUnit, nil, nil, kT, &eSHu4)
+var sh2al = s(&ih2al, &mh2al, nil, kT, &eh2al)
+var s31Jq = f("eventId", &iHUnT, nil, nil, ks, &e31Jq)
+var sHoOs = f("eventDescription", &pString, nil, nil, ks, &eHoOs)
+var svwOo = f("eventType", &iTc7z, &mTc7z, nil, ke, &evwOo)
+var sQ4cK = f("eventStatus", &iCZqt, &mCZqt, nil, ke, &eQ4cK)
+var svvZ4 = f("eventStatusReason", &pString, nil, nil, ks, &evvZ4)
+var sxngp = f("resourceArn", &iL3Ec, nil, nil, ks, &exngp)
+var s8G9d = f("resourceId", &ieUog, nil, nil, ks, &e8G9d)
+var s4DHB = f("recommendedActionId", &iZYDp, nil, nil, ks, &e4DHB)
+var skEPz = f("accountId", &iB6R6, nil, nil, ks, &ekEPz)
+var s20LK = f("region", &pString, nil, nil, ks, &e20LK)
+var s9toi = f("ruleId", &i64TD, nil, nil, ks, &e9toi)
+var sLY5S = f("resourceType", &i7i0o, &m7i0o, nil, ke, &eLY5S)
+var sRygZ = f("createdTimestamp", &pTimestamp, nil, nil, kt, &eRygZ)
+var sgwOa = f("completedTimestamp", &pTimestamp, nil, nil, kt, &egwOa)
+var sgvsM = f("estimatedMonthlySavings", &iKyBQ, &mKyBQ, nil, kT, &egvsM)
+var sNiIz = s(&iNiIz, &mNiIz, nil, kT, &eNiIz)
+var sgazZ = f("name", &iChsT, nil, nil, ks, &egazZ)
+var sQG6h = f("values", &iCagl, &mCagl, nil, kL, &eQG6h)
+var sTaSf = s(&iTaSf, &mTaSf, nil, kL, &eTaSf)
+var sUdij = f("member", &iNiIz, &mNiIz, nil, kT, &eUdij)
+var sChsT = s(&iChsT, nil, nil, ks, &eChsT)
+var sPiAF = s(&iPiAF, &mPiAF, nil, kL, &ePiAF)
+var stIcq = f("member", &ih2al, &mh2al, nil, kT, &etIcq)
+var sEZEK = s(&iEZEK, &mEZEK, nil, kT, &eEZEK)
+var sTICd = f("eventId", &iHUnT, nil, nil, ks, &eTICd)
+var shD2G = f("stepId", &ipujO, nil, nil, ks, &ehD2G)
+var slfa3 = f("stepType", &iLNny, &mLNny, nil, ke, &elfa3)
+var sMFr0 = f("stepStatus", &il4Td, &ml4Td, nil, ke, &eMFr0)
+var sMpOh = f("resourceId", &ieUog, nil, nil, ks, &eMpOh)
+var sR30x = f("startTimestamp", &pTimestamp, nil, nil, kt, &eR30x)
+var sj7Re = f("completedTimestamp", &pTimestamp, nil, nil, kt, &ej7Re)
+var sgsrZ = f("estimatedMonthlySavings", &iKyBQ, &mKyBQ, nil, kT, &egsrZ)
+var sJoKV = s(&iJoKV, &mJoKV, nil, kL, &eJoKV)
+var sUZLo = f("member", &iEZEK, &mEZEK, nil, kT, &eUZLo)
+var szTm4 = s(&izTm4, &mzTm4, nil, kT, &ezTm4)
+var sQeXG = f("key", &pString, nil, nil, ks, &eQeXG)
+var sG7nw = f("dimensions", &i7Qgw, &m7Qgw, nil, kL, &eG7nw)
+var sLexp = f("timePeriod", &i3ku2, &m3ku2, nil, kT, &eLexp)
+var sEGRV = f("total", &i2CPQ, &m2CPQ, nil, kT, &eEGRV)
+var srio0 = s(&irio0, &mrio0, nil, kL, &erio0)
+var sMnAv = f("member", &izTm4, &mzTm4, nil, kT, &eMnAv)
+var sob4X = s(&iob4X, &mob4X, nil, kT, &eob4X)
+var sVY9y = f("ruleArn", &iT5Y6, nil, nil, ks, &eVY9y)
+var sdAWQ = f("ruleId", &i64TD, nil, nil, ks, &edAWQ)
+var sUYOv = f("name", &iTzsn, nil, nil, ks, &eUYOv)
+var sGsHj = f("description", &pString, nil, nil, ks, &eGsHj)
+var s3ZSv = f("ruleType", &iHlDO, &mHlDO, nil, ke, &e3ZSv)
+var sxJJH = f("ruleRevision", &pLong, nil, nil, kl, &exJJH)
+var sYNhj = f("accountId", &iB6R6, nil, nil, ks, &eYNhj)
+var sH8RK = f("organizationConfiguration", &if23G, &mf23G, nil, kT, &eH8RK)
+var sDgfM = f("priority", &pString, nil, nil, ks, &eDgfM)
+var sPPRp = f("recommendedActionTypes", &it7GI, &mt7GI, nil, kL, &ePPRp)
+var solG2 = f("schedule", &i70CE, &m70CE, nil, kT, &eolG2)
+var sRmKO = f("status", &iW48l, &mW48l, nil, ke, &eRmKO)
+var sluaz = f("createdTimestamp", &pTimestamp, nil, nil, kt, &eluaz)
+var souOU = f("lastUpdatedTimestamp", &pTimestamp, nil, nil, kt, &eouOU)
+var sk6vk = s(&ik6vk, nil, nil, ks, &ek6vk)
+var sApet = s(&iApet, &mApet, nil, kL, &eApet)
+var s7ua4 = f("member", &iob4X, &mob4X, nil, kT, &e7ua4)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var sbUk0 = s(&ibUk0, &mbUk0, nil, ke, &ebUk0)
+var sHVuF = f("STRING_EQUALS", &pUnit, nil, nil, kT, &eHVuF)
+var swX8v = f("STRING_NOT_EQUALS", &pUnit, nil, nil, kT, &ewX8v)
+var sDJwX = f("STRING_EQUALS_IGNORE_CASE", &pUnit, nil, nil, kT, &eDJwX)
+var sPtbQ = f("STRING_NOT_EQUALS_IGNORE_CASE", &pUnit, nil, nil, kT, &ePtbQ)
+var sNq5i = f("STRING_LIKE", &pUnit, nil, nil, kT, &eNq5i)
+var sgsZr = f("STRING_NOT_LIKE", &pUnit, nil, nil, kT, &egsZr)
+var sNTvt = f("NUMERIC_EQUALS", &pUnit, nil, nil, kT, &eNTvt)
+var sjDDH = f("NUMERIC_NOT_EQUALS", &pUnit, nil, nil, kT, &ejDDH)
+var swXKv = f("NUMERIC_LESS_THAN", &pUnit, nil, nil, kT, &ewXKv)
+var sC3LY = f("NUMERIC_LESS_THAN_EQUALS", &pUnit, nil, nil, kT, &eC3LY)
+var sppiq = f("NUMERIC_GREATER_THAN", &pUnit, nil, nil, kT, &eppiq)
+var sVpom = f("NUMERIC_GREATER_THAN_EQUALS", &pUnit, nil, nil, kT, &eVpom)
+var suxp0 = f("STRING_EQUALS_IF_EXISTS", &pUnit, nil, nil, kT, &euxp0)
+var smNxw = f("STRING_NOT_EQUALS_IF_EXISTS", &pUnit, nil, nil, kT, &emNxw)
+var sIw48 = f("STRING_EQUALS_IGNORE_CASE_IF_EXISTS", &pUnit, nil, nil, kT, &eIw48)
+var sw0zj = f("STRING_NOT_EQUALS_IGNORE_CASE_IF_EXISTS", &pUnit, nil, nil, kT, &ew0zj)
+var sVZj0 = f("STRING_LIKE_IF_EXISTS", &pUnit, nil, nil, kT, &eVZj0)
+var sYwSM = f("STRING_NOT_LIKE_IF_EXISTS", &pUnit, nil, nil, kT, &eYwSM)
+var sbQnD = f("NUMERIC_EQUALS_IF_EXISTS", &pUnit, nil, nil, kT, &ebQnD)
+var s99Yu = f("NUMERIC_NOT_EQUALS_IF_EXISTS", &pUnit, nil, nil, kT, &e99Yu)
+var sqZZY = f("NUMERIC_LESS_THAN_IF_EXISTS", &pUnit, nil, nil, kT, &eqZZY)
+var sLpr5 = f("NUMERIC_LESS_THAN_EQUALS_IF_EXISTS", &pUnit, nil, nil, kT, &eLpr5)
+var spExQ = f("NUMERIC_GREATER_THAN_IF_EXISTS", &pUnit, nil, nil, kT, &epExQ)
+var sv8Re = f("NUMERIC_GREATER_THAN_EQUALS_IF_EXISTS", &pUnit, nil, nil, kT, &ev8Re)
+var srXRE = s(&irXRE, &mrXRE, &t2, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var swOaL = s(&iwOaL, &mwOaL, nil, kT, &ewOaL)
+var sj9el = f("region", &if5EE, &mf5EE, nil, kL, &ej9el)
+var skGFk = f("resourceArn", &if5EE, &mf5EE, nil, kL, &ekGFk)
+var sFPou = f("ebsVolumeType", &if5EE, &mf5EE, nil, kL, &eFPou)
+var s0HCz = f("ebsVolumeSizeInGib", &ib6VV, &mb6VV, nil, kL, &e0HCz)
+var szDdd = f("estimatedMonthlySavings", &iZnya, &mZnya, nil, kL, &ezDdd)
+var sJ1SV = f("resourceTag", &i1d6B, &m1d6B, nil, kL, &eJ1SV)
+var sh2h1 = f("lookBackPeriodInDays", &ib6VV, &mb6VV, nil, kL, &eh2h1)
+var sENld = f("restartNeeded", &if5EE, &mf5EE, nil, kL, &eENld)
+var sYxbS = s(&iYxbS, &mYxbS, nil, kT, &eYxbS)
+var s1Y7w = f("comparison", &ibUk0, &mbUk0, nil, ke, &e1Y7w)
+var s705G = f("values", &i22zs, &m22zs, nil, kL, &e705G)
+var sZnya = s(&iZnya, &mZnya, nil, kL, &eZnya)
+var sF7DA = f("member", &iYxbS, &mYxbS, nil, kT, &eF7DA)
+var s22zs = s(&i22zs, &m22zs, nil, kL, &e22zs)
+var sdJfl = f("member", &pDouble, nil, nil, kx, &edJfl)
+var sEIM6 = s(&iEIM6, &mEIM6, nil, kT, &eEIM6)
+var snwru = f("configuration", &ixdKN, &mxdKN, nil, kT, &enwru)
+var sxdKN = s(&ixdKN, &mxdKN, nil, kT, &exdKN)
+var sTxs8 = f("type", &pString, nil, nil, ks, &eTxs8)
+var sBDzn = f("sizeInGib", &pInteger, nil, nil, ki, &eBDzn)
+var sDKgU = f("iops", &pInteger, nil, nil, ki, &eDKgU)
+var stkUt = f("throughput", &pInteger, nil, nil, ki, &etkUt)
+var sRdck = s(&iRdck, &mRdck, nil, ke, &eRdck)
+var sOgnm = f("ACTIVE", &pUnit, nil, nil, kT, &eOgnm)
+var sAJoM = f("INACTIVE", &pUnit, nil, nil, kT, &eAJoM)
+var sPFw7 = f("PENDING", &pUnit, nil, nil, kT, &ePFw7)
+var sNiwB = f("FAILED", &pUnit, nil, nil, kT, &eNiwB)
+var sKyBQ = s(&iKyBQ, &mKyBQ, nil, kT, &eKyBQ)
+var s3J2C = f("currency", &pString, nil, nil, ks, &e3J2C)
+var sfRJZ = f("beforeDiscountSavings", &pDouble, nil, nil, kx, &efRJZ)
+var sLrFz = f("afterDiscountSavings", &pDouble, nil, nil, kx, &eLrFz)
+var scl9U = f("savingsEstimationMode", &i2hvv, &m2hvv, nil, ke, &ecl9U)
+var sHUnT = s(&iHUnT, nil, nil, ks, &eHUnT)
+var sCZqt = s(&iCZqt, &mCZqt, nil, ke, &eCZqt)
+var s8B3Y = f("READY", &pUnit, nil, nil, kT, &e8B3Y)
+var sRoXn = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eRoXn)
+var svMCV = f("COMPLETE", &pUnit, nil, nil, kT, &evMCV)
+var sc8BR = f("FAILED", &pUnit, nil, nil, kT, &ec8BR)
+var sH3YO = f("CANCELLED", &pUnit, nil, nil, kT, &eH3YO)
+var sNKEN = f("ROLLBACK_READY", &pUnit, nil, nil, kT, &eNKEN)
+var s18I1 = f("ROLLBACK_IN_PROGRESS", &pUnit, nil, nil, kT, &e18I1)
+var sMptV = f("ROLLBACK_COMPLETE", &pUnit, nil, nil, kT, &eMptV)
+var sj0mh = f("ROLLBACK_FAILED", &pUnit, nil, nil, kT, &ej0mh)
+var sTc7z = s(&iTc7z, &mTc7z, nil, ke, &eTc7z)
+var sIBwj = f("SNAPSHOT_AND_DELETE_UNATTACHED_EBS_VOLUME", &pUnit, nil, nil, kT, &eIBwj)
+var sXYdV = f("UPGRADE_EBS_VOLUME_TYPE", &pUnit, nil, nil, kT, &eXYdV)
+var sq2Rq = s(&iq2Rq, &mq2Rq, nil, kT, &eq2Rq)
+var s8uYa = f("name", &ik6vk, nil, nil, ks, &e8uYa)
+var sZYjm = f("values", &iCagl, &mCagl, nil, kL, &eZYjm)
+var sWXeG = s(&iWXeG, &mWXeG, nil, kL, &eWXeG)
+var sYLE4 = f("member", &iq2Rq, &mq2Rq, nil, kT, &eYLE4)
+var sRotc = s(&iRotc, nil, nil, ks, &eRotc)
+var sCagl = s(&iCagl, &mCagl, nil, kL, &eCagl)
+var sgy5m = f("member", &iRotc, nil, nil, ks, &egy5m)
+var sjwP3 = s(&ijwP3, &mjwP3, &t1, kT, &ejwP3)
+var suAIt = f("message", &pString, nil, nil, ks, &euAIt)
+var s1P3k = s(&i1P3k, &m1P3k, &t2, kT, &e1P3k)
+var sdlAg = f("message", &pString, nil, nil, ks, &edlAg)
+var s8CHn = s(&i8CHn, &m8CHn, &t2, kT, &e8CHn)
+var sXQ8v = f("message", &pString, nil, nil, ks, &eXQ8v)
+var sJtZB = s(&iJtZB, &mJtZB, nil, kT, &eJtZB)
+var sPINY = f("comparison", &ibUk0, &mbUk0, nil, ke, &ePINY)
+var sobXT = f("values", &iXs6v, &mXs6v, nil, kL, &eobXT)
+var sb6VV = s(&ib6VV, &mb6VV, nil, kL, &eb6VV)
+var sqCIB = f("member", &iJtZB, &mJtZB, nil, kT, &eqCIB)
+var sXs6v = s(&iXs6v, &mXs6v, nil, kL, &eXs6v)
+var sZgJy = f("member", &pInteger, nil, nil, ki, &eZgJy)
+var sw1MU = s(&iw1MU, &mw1MU, &t3, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sKsSt = s(&iKsSt, &mKsSt, &t4, kT, &eKsSt)
+var sbwJ7 = f("message", &pString, nil, nil, ks, &ebwJ7)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sQ34r = s(&iQ34r, &mQ34r, &t4, kT, &eQ34r)
+var sy1CC = f("message", &pString, nil, nil, ks, &ey1CC)
+var sVDLT = s(&iVDLT, &mVDLT, &t1, kT, &eVDLT)
+var s7V64 = f("message", &pString, nil, nil, ks, &e7V64)
+var s7sZe = s(&i7sZe, nil, nil, ks, &e7sZe)
+var sOjaf = s(&iOjaf, &mOjaf, nil, kL, &eOjaf)
+var sWtCV = f("member", &i7sZe, nil, nil, ks, &eWtCV)
+var sGKkb = s(&iGKkb, &mGKkb, nil, kT, &eGKkb)
+var sTEHp = f("organizationalUnitId", &i7sZe, nil, nil, ks, &eTEHp)
+var sIhrf = f("autoEnrollMemberAccounts", &i1Oy9, &m1Oy9, nil, ke, &eIhrf)
+var sHUFY = f("organizationRuleMode", &ilXDO, &mlXDO, nil, ke, &eHUFY)
+var s3Lyo = f("organizationRuleModeSource", &ibaoA, &mbaoA, nil, kT, &e3Lyo)
+var s0Nk8 = s(&i0Nk8, &m0Nk8, nil, kL, &e0Nk8)
+var sNJ7i = f("member", &iGKkb, &mGKkb, nil, kT, &eNJ7i)
+var sf23G = s(&if23G, &mf23G, nil, kT, &ef23G)
+var sBFoq = f("ruleApplyOrder", &ibhcD, &mbhcD, nil, ke, &eBFoq)
+var sm1Uu = f("accountIds", &iWBoB, &mWBoB, nil, kL, &em1Uu)
+var srOSq = f("organizationalUnitIds", &iVQKO, &mVQKO, nil, kL, &erOSq)
+var sQrKN = f("excludedOrganizationalUnitIds", &iVQKO, &mVQKO, nil, kL, &eQrKN)
+var sYGkV = f("excludedAccountIds", &iWBoB, &mWBoB, nil, kL, &eYGkV)
+var sWBoB = s(&iWBoB, &mWBoB, nil, kL, &eWBoB)
+var sXtTV = f("member", &iB6R6, nil, nil, ks, &eXtTV)
+var sVQKO = s(&iVQKO, &mVQKO, nil, kL, &eVQKO)
+var sU8PQ = f("member", &i7sZe, nil, nil, ks, &eU8PQ)
+var sKvyo = s(&iKvyo, &mKvyo, nil, kT, &eKvyo)
+var sliCy = f("targetId", &pString, nil, nil, ks, &eliCy)
+var s5y5l = f("targetType", &itL0J, &mtL0J, nil, ke, &e5y5l)
+var s1jCq = f("organizationRuleMode", &ilXDO, &mlXDO, nil, ke, &e1jCq)
+var s27JY = s(&i27JY, &m27JY, nil, kL, &e27JY)
+var sas2A = f("member", &iKvyo, &mKvyo, nil, kT, &eas2A)
+var soAF5 = s(&ioAF5, &moAF5, nil, ke, &eoAF5)
+var sTBQn = f("ACTIVE", &pUnit, nil, nil, kT, &eTBQn)
+var sEqQ0 = f("INACTIVE", &pUnit, nil, nil, kT, &eEqQ0)
+var sIXCT = s(&iIXCT, &mIXCT, nil, ke, &eIXCT)
+var syjx2 = f("ORGANIZATION_RULE_MODE", &pUnit, nil, nil, kT, &eyjx2)
+var sSUGj = s(&iSUGj, &mSUGj, nil, kL, &eSUGj)
+var sdb3h = f("member", &iIXCT, &mIXCT, nil, ke, &edb3h)
+var slXDO = s(&ilXDO, &mlXDO, nil, ke, &elXDO)
+var sf6IV = f("ANY_ALLOWED", &pUnit, nil, nil, kT, &ef6IV)
+var sj5HW = f("NONE_ALLOWED", &pUnit, nil, nil, kT, &ej5HW)
+var sbaoA = s(&ibaoA, &mbaoA, nil, kT, &ebaoA)
+var sRPsl = f("sourceType", &iAGRX, &mAGRX, nil, ke, &eRPsl)
+var srbqS = f("sourceTargetId", &pString, nil, nil, ks, &erbqS)
+var sAGRX = s(&iAGRX, &mAGRX, nil, ke, &eAGRX)
+var sUpUR = f("APPLIED", &pUnit, nil, nil, kT, &eUpUR)
+var sjuMJ = f("INHERITED", &pUnit, nil, nil, kT, &ejuMJ)
+var sejIc = f("DIRECT", &pUnit, nil, nil, kT, &eejIc)
+var sYJTc = f("DEFAULT", &pUnit, nil, nil, kT, &eYJTc)
+var s83Gl = s(&i83Gl, &m83Gl, nil, kT, &e83Gl)
+var sfrAK = f("accountIds", &iWBoB, &mWBoB, nil, kL, &efrAK)
+var s6CCe = f("organizationalUnitIds", &iVQKO, &mVQKO, nil, kL, &e6CCe)
+var s3Bdp = f("excludedOrganizationalUnitIds", &iVQKO, &mVQKO, nil, kL, &e3Bdp)
+var staQL = f("excludedAccountIds", &iWBoB, &mWBoB, nil, kL, &etaQL)
+var sgnPV = s(&ignPV, &mgnPV, nil, kU, &egnPV)
+var sw7hC = f("accountId", &iB6R6, nil, nil, ks, &ew7hC)
+var s6M25 = f("organizationalUnitId", &i7sZe, nil, nil, ks, &e6M25)
+var stL0J = s(&itL0J, &mtL0J, nil, ke, &etL0J)
+var sjZmr = f("ACCOUNT", &pUnit, nil, nil, kT, &ejZmr)
+var s8fuP = f("ORGANIZATIONAL_UNIT", &pUnit, nil, nil, kT, &e8fuP)
+var sLGuO = s(&iLGuO, &mLGuO, nil, kT, &eLGuO)
+var sNyBD = f("recommendedActionId", &iZYDp, nil, nil, ks, &eNyBD)
+var sfRY1 = f("resourceArn", &iL3Ec, nil, nil, ks, &efRY1)
+var sAaEg = f("resourceId", &ieUog, nil, nil, ks, &eAaEg)
+var skCuJ = f("accountId", &iB6R6, nil, nil, ks, &ekCuJ)
+var sJAWA = f("region", &pString, nil, nil, ks, &eJAWA)
+var sTNnG = f("resourceType", &i7i0o, &m7i0o, nil, ke, &eTNnG)
+var shO1B = f("lookBackPeriodInDays", &pInteger, nil, nil, ki, &ehO1B)
+var skesN = f("recommendedActionType", &iUTuI, &mUTuI, nil, ke, &ekesN)
+var srjzD = f("currentResourceSummary", &pString, nil, nil, ks, &erjzD)
+var saGK0 = f("currentResourceDetails", &iPu96, &mPu96, nil, kU, &eaGK0)
+var sWK8a = f("recommendedResourceSummary", &pString, nil, nil, ks, &eWK8a)
+var sfMhJ = f("recommendedResourceDetails", &iPu96, &mPu96, nil, kU, &efMhJ)
+var s3pwW = f("restartNeeded", &pBoolean, nil, nil, kz, &e3pwW)
+var s9Dzu = f("estimatedMonthlySavings", &iKyBQ, &mKyBQ, nil, kT, &e9Dzu)
+var sX8WK = f("resourceTags", &ivT8A, &mvT8A, nil, kL, &eX8WK)
+var shySD = s(&ihySD, &mhySD, nil, kL, &ehySD)
+var sTJn8 = f("member", &iLGuO, &mLGuO, nil, kT, &eTJn8)
+var sYCJh = s(&iYCJh, &mYCJh, nil, kL, &eYCJh)
+var smUEm = f("member", &i8jYs, &m8jYs, nil, kT, &emUEm)
+var s8jYs = s(&i8jYs, &m8jYs, nil, kT, &e8jYs)
+var s4Wsb = f("key", &pString, nil, nil, ks, &e4Wsb)
+var s0l4H = f("total", &i6wIo, &m6wIo, nil, kT, &e0l4H)
+var s9izF = s(&i9izF, &m9izF, nil, kT, &e9izF)
+var sUxBm = f("recommendedActionId", &iZYDp, nil, nil, ks, &eUxBm)
+var s4t4P = f("resourceArn", &iL3Ec, nil, nil, ks, &e4t4P)
+var sE8PJ = f("resourceId", &ieUog, nil, nil, ks, &eE8PJ)
+var s5QK7 = f("accountId", &iB6R6, nil, nil, ks, &e5QK7)
+var s0zrK = f("region", &pString, nil, nil, ks, &e0zrK)
+var sFlWT = f("resourceType", &i7i0o, &m7i0o, nil, ke, &eFlWT)
+var sqBEf = f("lookBackPeriodInDays", &pInteger, nil, nil, ki, &eqBEf)
+var sexfE = f("recommendedActionType", &iUTuI, &mUTuI, nil, ke, &eexfE)
+var sKjdk = f("currentResourceSummary", &pString, nil, nil, ks, &eKjdk)
+var sWbDM = f("currentResourceDetails", &iPu96, &mPu96, nil, kU, &eWbDM)
+var sSkQJ = f("recommendedResourceSummary", &pString, nil, nil, ks, &eSkQJ)
+var sTnR4 = f("recommendedResourceDetails", &iPu96, &mPu96, nil, kU, &eTnR4)
+var srtcP = f("restartNeeded", &pBoolean, nil, nil, kz, &ertcP)
+var sT9AX = f("estimatedMonthlySavings", &iKyBQ, &mKyBQ, nil, kT, &eT9AX)
+var sRCez = f("resourceTags", &ivT8A, &mvT8A, nil, kL, &eRCez)
+var sGhdD = s(&iGhdD, &mGhdD, nil, kT, &eGhdD)
+var sxy4r = f("name", &iU8Px, nil, nil, ks, &exy4r)
+var scv6V = f("values", &iCagl, &mCagl, nil, kL, &ecv6V)
+var sfnyO = s(&ifnyO, &mfnyO, nil, kL, &efnyO)
+var sJgBK = f("member", &iGhdD, &mGhdD, nil, kT, &eJgBK)
+var sU8Px = s(&iU8Px, nil, nil, ks, &eU8Px)
+var sZYDp = s(&iZYDp, nil, nil, ks, &eZYDp)
+var szuLc = s(&izuLc, &mzuLc, nil, kL, &ezuLc)
+var szyPt = f("member", &i9izF, &m9izF, nil, kT, &ezyPt)
+var sKLOB = s(&iKLOB, &mKLOB, nil, kL, &eKLOB)
+var sxpDc = f("member", &iQWyY, &mQWyY, nil, kT, &expDc)
+var sQWyY = s(&iQWyY, &mQWyY, nil, kT, &eQWyY)
+var snjYa = f("key", &pString, nil, nil, ks, &enjYa)
+var s7wQF = f("total", &iunAp, &munAp, nil, kT, &e7wQF)
+var sunAp = s(&iunAp, &munAp, nil, kT, &eunAp)
+var srZXQ = f("recommendedActionCount", &pInteger, nil, nil, ki, &erZXQ)
+var szD8p = f("estimatedMonthlySavings", &iKyBQ, &mKyBQ, nil, kT, &ezD8p)
+var sUTuI = s(&iUTuI, &mUTuI, nil, ke, &eUTuI)
+var sE11O = f("SNAPSHOT_AND_DELETE_UNATTACHED_EBS_VOLUME", &pUnit, nil, nil, kT, &eE11O)
+var sbaK3 = f("UPGRADE_EBS_VOLUME_TYPE", &pUnit, nil, nil, kT, &ebaK3)
+var st7GI = s(&it7GI, &mt7GI, nil, kL, &et7GI)
+var sDOVN = f("member", &iUTuI, &mUTuI, nil, ke, &eDOVN)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var sPu96 = s(&iPu96, &mPu96, nil, kU, &ePu96)
+var sR1Ht = f("ebsVolume", &iEIM6, &mEIM6, nil, kT, &eR1Ht)
+var seUog = s(&ieUog, nil, nil, ks, &eeUog)
+var svunP = s(&ivunP, &mvunP, &t5, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sTAdM = s(&iTAdM, &mTAdM, nil, kT, &eTAdM)
+var sIF37 = f("comparison", &ibUk0, &mbUk0, nil, ke, &eIF37)
+var sREx9 = f("key", &iZh5i, nil, nil, ks, &eREx9)
+var sa5sW = f("values", &i4lNM, &m4lNM, nil, kL, &ea5sW)
+var s1d6B = s(&i1d6B, &m1d6B, nil, kL, &e1d6B)
+var sdvMe = f("member", &iTAdM, &mTAdM, nil, kT, &edvMe)
+var s7i0o = s(&i7i0o, &m7i0o, nil, ke, &e7i0o)
+var s17oL = f("EBS_VOLUME", &pUnit, nil, nil, kT, &e17oL)
+var sbhcD = s(&ibhcD, &mbhcD, nil, ke, &ebhcD)
+var skgj4 = f("BEFORE_ACCOUNT_RULES", &pUnit, nil, nil, kT, &ekgj4)
+var slrlT = f("AFTER_ACCOUNT_RULES", &pUnit, nil, nil, kT, &elrlT)
+var sT5Y6 = s(&iT5Y6, nil, nil, ks, &eT5Y6)
+var smMgV = s(&imMgV, nil, nil, ks, &emMgV)
+var s64TD = s(&i64TD, nil, nil, ks, &e64TD)
+var sTzsn = s(&iTzsn, nil, nil, ks, &eTzsn)
+var s6wIo = s(&i6wIo, &m6wIo, nil, kT, &e6wIo)
+var sRhsw = f("recommendedActionCount", &pInteger, nil, nil, ki, &eRhsw)
+var sL8Rx = f("estimatedMonthlySavings", &iKyBQ, &mKyBQ, nil, kT, &eL8Rx)
+var sW48l = s(&iW48l, &mW48l, nil, ke, &eW48l)
+var sh5WS = f("ACTIVE", &pUnit, nil, nil, kT, &eh5WS)
+var sWuiP = f("INACTIVE", &pUnit, nil, nil, kT, &eWuiP)
+var sHlDO = s(&iHlDO, &mHlDO, nil, ke, &eHlDO)
+var snOPV = f("ORGANIZATIONAL_RULE", &pUnit, nil, nil, kT, &enOPV)
+var svSoT = f("ACCOUNT_RULE", &pUnit, nil, nil, kT, &evSoT)
+var s2hvv = s(&i2hvv, &m2hvv, nil, ke, &e2hvv)
+var s40px = f("BEFORE_DISCOUNT", &pUnit, nil, nil, kT, &e40px)
+var sfkS9 = f("AFTER_DISCOUNT", &pUnit, nil, nil, kT, &efkS9)
+var s70CE = s(&i70CE, &m70CE, nil, kT, &e70CE)
+var s05Gs = f("scheduleExpression", &pString, nil, nil, ks, &e05Gs)
+var sM3pT = f("scheduleExpressionTimezone", &pString, nil, nil, ks, &eM3pT)
+var suC9F = f("executionWindowInMinutes", &pInteger, nil, nil, ki, &euC9F)
+var s0a0b = s(&i0a0b, &m0a0b, &t6, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var sywKk = s(&iywKk, &mywKk, &t7, kT, &eywKk)
+var slNco = f("message", &pString, nil, nil, ks, &elNco)
+var spujO = s(&ipujO, nil, nil, ks, &epujO)
+var sl4Td = s(&il4Td, &ml4Td, nil, ke, &el4Td)
+var skEeZ = f("READY", &pUnit, nil, nil, kT, &ekEeZ)
+var szMy2 = f("IN_PROGRESS", &pUnit, nil, nil, kT, &ezMy2)
+var syMME = f("COMPLETE", &pUnit, nil, nil, kT, &eyMME)
+var stWLf = f("FAILED", &pUnit, nil, nil, kT, &etWLf)
+var sLNny = s(&iLNny, &mLNny, nil, ke, &eLNny)
+var s9LfD = f("CREATE_EBS_SNAPSHOT", &pUnit, nil, nil, kT, &e9LfD)
+var susQw = f("DELETE_EBS_VOLUME", &pUnit, nil, nil, kT, &eusQw)
+var s7dAO = f("MODIFY_EBS_VOLUME", &pUnit, nil, nil, kT, &e7dAO)
+var snVf5 = f("CREATE_EBS_VOLUME", &pUnit, nil, nil, kT, &enVf5)
+var scMUt = s(&icMUt, &mcMUt, nil, kT, &ecMUt)
+var sr8Gn = f("comparison", &ibUk0, &mbUk0, nil, ke, &er8Gn)
+var sVrIo = f("values", &i4lNM, &m4lNM, nil, kL, &eVrIo)
+var sf5EE = s(&if5EE, &mf5EE, nil, kL, &ef5EE)
+var s77FZ = f("member", &icMUt, &mcMUt, nil, kT, &e77FZ)
+var sZh5i = s(&iZh5i, nil, nil, ks, &eZh5i)
+var s4lNM = s(&i4lNM, &m4lNM, nil, kL, &e4lNM)
+var s2HpA = f("member", &iZh5i, nil, nil, ks, &e2HpA)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &pString, nil, nil, ks, &eC1Gl)
+var sUrZR = s(&iUrZR, &mUrZR, nil, kT, &eUrZR)
+var snMEE = f("key", &iCZel, nil, nil, ks, &enMEE)
+var sDtGF = f("value", &pString, nil, nil, ks, &eDtGF)
+var sCZel = s(&iCZel, nil, nil, ks, &eCZel)
+var s7Qgw = s(&i7Qgw, &m7Qgw, nil, kL, &e7Qgw)
+var sgQpT = f("member", &iUrZR, &mUrZR, nil, kT, &egQpT)
+var s2CPQ = s(&i2CPQ, &m2CPQ, nil, kT, &e2CPQ)
+var stZBq = f("automationEventCount", &pInteger, nil, nil, ki, &etZBq)
+var sXzBo = f("estimatedMonthlySavings", &iKyBQ, &mKyBQ, nil, kT, &eXzBo)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var s0SLl = f("key", &inU9A, nil, nil, ks, &e0SLl)
+var sLq6I = f("value", &iH8rv, nil, nil, ks, &eLq6I)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &pString, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t8, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var s3ku2 = s(&i3ku2, &m3ku2, nil, kT, &e3ku2)
+var sO4MG = f("startTimeInclusive", &pTimestamp, nil, nil, kt, &eO4MG)
+var szM5u = f("endTimeExclusive", &pTimestamp, nil, nil, kt, &ezM5u)
+var sdsk2 = s(&idsk2, &mdsk2, nil, kT, &edsk2)
+var si52I = f("accountIds", &ie5n1, &me5n1, nil, kL, &ei52I)
+var s3Drr = f("clientToken", &iMQq9, nil, nil, ks, &e3Drr)
+var sX0yx = s(&iX0yx, &mX0yx, nil, kT, &eX0yx)
+var skDTd = f("accountIds", &ie5n1, &me5n1, nil, kL, &ekDTd)
+var suzJF = f("errors", &i8AwC, &m8AwC, nil, kL, &euzJF)
+var ss8T2 = s(&is8T2, &ms8T2, nil, kT, &es8T2)
+var siFW5 = f("name", &iTzsn, nil, nil, ks, &eiFW5)
+var sWLsR = f("description", &imMgV, nil, nil, ks, &eWLsR)
+var s2tNU = f("ruleType", &iHlDO, &mHlDO, nil, ke, &e2tNU)
+var s1jSz = f("organizationConfiguration", &if23G, &mf23G, nil, kT, &e1jSz)
+var sYGQi = f("priority", &pString, nil, nil, ks, &eYGQi)
+var snrZ6 = f("recommendedActionTypes", &it7GI, &mt7GI, nil, kL, &enrZ6)
+var s5zJn = f("criteria", &iwOaL, &mwOaL, nil, kT, &e5zJn)
+var swq7d = f("schedule", &i70CE, &m70CE, nil, kT, &ewq7d)
+var snA5h = f("status", &iW48l, &mW48l, nil, ke, &enA5h)
+var s6fqE = f("tags", &ivT8A, &mvT8A, nil, kL, &e6fqE)
+var sd0qv = f("clientToken", &iMQq9, nil, nil, ks, &ed0qv)
+var sEx6L = s(&iEx6L, &mEx6L, nil, kT, &eEx6L)
+var sNzRn = f("ruleArn", &iT5Y6, nil, nil, ks, &eNzRn)
+var sqdwe = f("ruleId", &i64TD, nil, nil, ks, &eqdwe)
+var srJuk = f("name", &iTzsn, nil, nil, ks, &erJuk)
+var sLdJJ = f("description", &pString, nil, nil, ks, &eLdJJ)
+var ssPAv = f("ruleType", &iHlDO, &mHlDO, nil, ke, &esPAv)
+var swF5A = f("ruleRevision", &pLong, nil, nil, kl, &ewF5A)
+var sIiYS = f("organizationConfiguration", &if23G, &mf23G, nil, kT, &eIiYS)
+var sKBvJ = f("priority", &pString, nil, nil, ks, &eKBvJ)
+var ss9oM = f("recommendedActionTypes", &it7GI, &mt7GI, nil, kL, &es9oM)
+var s89bP = f("criteria", &iwOaL, &mwOaL, nil, kT, &e89bP)
+var sY1yf = f("schedule", &i70CE, &m70CE, nil, kT, &eY1yf)
+var smZff = f("status", &iW48l, &mW48l, nil, ke, &emZff)
+var s1kUo = f("tags", &ivT8A, &mvT8A, nil, kL, &e1kUo)
+var s2YcE = f("createdTimestamp", &pTimestamp, nil, nil, kt, &e2YcE)
+var sn3ng = s(&in3ng, &mn3ng, nil, kT, &en3ng)
+var smH7b = f("ruleArn", &iT5Y6, nil, nil, ks, &emH7b)
+var s3uhf = f("ruleRevision", &pLong, nil, nil, kl, &e3uhf)
+var sitk9 = f("clientToken", &iMQq9, nil, nil, ks, &eitk9)
+var sUaSq = s(&iUaSq, nil, nil, kT, &eUaSq)
+var sVSJH = s(&iVSJH, &mVSJH, nil, kT, &eVSJH)
+var sZIID = f("target", &ignPV, &mgnPV, nil, kU, &eZIID)
+var snS1i = f("configurationTypes", &iSUGj, &mSUGj, nil, kL, &enS1i)
+var soieb = f("clientToken", &iMQq9, nil, nil, ks, &eoieb)
+var sifCk = s(&iifCk, nil, nil, kT, &eifCk)
+var sTFq1 = s(&iTFq1, &mTFq1, nil, kT, &eTFq1)
+var s5OVS = f("accountIds", &ie5n1, &me5n1, nil, kL, &e5OVS)
+var su8LY = f("clientToken", &iMQq9, nil, nil, ks, &eu8LY)
+var s29Mk = s(&i29Mk, &m29Mk, nil, kT, &e29Mk)
+var s4qex = f("accountIds", &ie5n1, &me5n1, nil, kL, &e4qex)
+var sZiuk = f("errors", &i8AwC, &m8AwC, nil, kL, &eZiuk)
+var sbJjT = s(&ibJjT, &mbJjT, nil, kT, &ebJjT)
+var sYaXm = f("eventId", &iHUnT, nil, nil, ks, &eYaXm)
+var sV4zK = s(&iV4zK, &mV4zK, nil, kT, &eV4zK)
+var sd0L6 = f("eventId", &iHUnT, nil, nil, ks, &ed0L6)
+var sHIb6 = f("eventDescription", &pString, nil, nil, ks, &eHIb6)
+var sHDV3 = f("eventType", &iTc7z, &mTc7z, nil, ke, &eHDV3)
+var sWVs0 = f("eventStatus", &iCZqt, &mCZqt, nil, ke, &eWVs0)
+var sECzW = f("eventStatusReason", &pString, nil, nil, ks, &eECzW)
+var sptMw = f("resourceArn", &iL3Ec, nil, nil, ks, &eptMw)
+var sJR8b = f("resourceId", &ieUog, nil, nil, ks, &eJR8b)
+var s3Bkn = f("recommendedActionId", &iZYDp, nil, nil, ks, &e3Bkn)
+var sLoPC = f("accountId", &iB6R6, nil, nil, ks, &eLoPC)
+var sLVua = f("region", &pString, nil, nil, ks, &eLVua)
+var s2mJp = f("ruleId", &i64TD, nil, nil, ks, &e2mJp)
+var sdcyu = f("resourceType", &i7i0o, &m7i0o, nil, ke, &edcyu)
+var sxhd3 = f("createdTimestamp", &pTimestamp, nil, nil, kt, &exhd3)
+var s6Elm = f("completedTimestamp", &pTimestamp, nil, nil, kt, &e6Elm)
+var ssrj4 = f("estimatedMonthlySavings", &iKyBQ, &mKyBQ, nil, kT, &esrj4)
+var sJebS = s(&iJebS, &mJebS, nil, kT, &eJebS)
+var s9ISr = f("ruleArn", &iT5Y6, nil, nil, ks, &e9ISr)
+var sKSMg = s(&iKSMg, &mKSMg, nil, kT, &eKSMg)
+var sty7C = f("ruleArn", &iT5Y6, nil, nil, ks, &ety7C)
+var sA95G = f("ruleId", &i64TD, nil, nil, ks, &eA95G)
+var smbNO = f("name", &iTzsn, nil, nil, ks, &embNO)
+var sXOWV = f("description", &pString, nil, nil, ks, &eXOWV)
+var sI3C1 = f("ruleType", &iHlDO, &mHlDO, nil, ke, &eI3C1)
+var sYRcB = f("ruleRevision", &pLong, nil, nil, kl, &eYRcB)
+var snjfF = f("accountId", &iB6R6, nil, nil, ks, &enjfF)
+var sygiZ = f("organizationConfiguration", &if23G, &mf23G, nil, kT, &eygiZ)
+var sYmYi = f("priority", &pString, nil, nil, ks, &eYmYi)
+var smccm = f("recommendedActionTypes", &it7GI, &mt7GI, nil, kL, &emccm)
+var sPqed = f("criteria", &iwOaL, &mwOaL, nil, kT, &ePqed)
+var sl11f = f("schedule", &i70CE, &m70CE, nil, kT, &el11f)
+var sbp9c = f("status", &iW48l, &mW48l, nil, ke, &ebp9c)
+var stX6V = f("tags", &ivT8A, &mvT8A, nil, kL, &etX6V)
+var st5CJ = f("createdTimestamp", &pTimestamp, nil, nil, kt, &et5CJ)
+var sLu6o = f("lastUpdatedTimestamp", &pTimestamp, nil, nil, kt, &eLu6o)
+var sO0Pb = s(&iO0Pb, nil, nil, kT, &eO0Pb)
+var sYY7u = s(&iYY7u, &mYY7u, nil, kT, &eYY7u)
+var sXJSU = f("status", &iRdck, &mRdck, nil, ke, &eXJSU)
+var sWo1z = f("statusReason", &pString, nil, nil, ks, &eWo1z)
+var sli12 = f("organizationRuleMode", &ilXDO, &mlXDO, nil, ke, &eli12)
+var snhyC = f("lastUpdatedTimestamp", &pTimestamp, nil, nil, kt, &enhyC)
+var sShwF = f("organizationEnrollmentConfigurationStatus", &ioAF5, &moAF5, nil, ke, &eShwF)
+var s1yIz = s(&i1yIz, &m1yIz, nil, kT, &e1yIz)
+var sczDv = f("maxResults", &pInteger, nil, nil, ki, &eczDv)
+var sobob = f("nextToken", &iEW8R, nil, nil, ks, &eobob)
+var siXS7 = s(&iiXS7, &miXS7, nil, kT, &eiXS7)
+var sskcF = f("accounts", &ik9pE, &mk9pE, nil, kL, &eskcF)
+var sX8nD = f("nextToken", &iEW8R, nil, nil, ks, &eX8nD)
+var seGP6 = s(&ieGP6, &meGP6, nil, kT, &eeGP6)
+var sHogO = f("filters", &iTaSf, &mTaSf, nil, kL, &eHogO)
+var s1vPF = f("organizationalUnitIds", &iOjaf, &mOjaf, nil, kL, &e1vPF)
+var sdaJV = f("startTimeInclusive", &pTimestamp, nil, nil, kt, &edaJV)
+var slaRl = f("endTimeExclusive", &pTimestamp, nil, nil, kt, &elaRl)
+var stAUU = f("maxResults", &pInteger, nil, nil, ki, &etAUU)
+var sdoWV = f("nextToken", &iEW8R, nil, nil, ks, &edoWV)
+var s9Y4P = s(&i9Y4P, &m9Y4P, nil, kT, &e9Y4P)
+var sMunM = f("automationEvents", &iPiAF, &mPiAF, nil, kL, &eMunM)
+var sjjDs = f("nextToken", &iEW8R, nil, nil, ks, &ejjDs)
+var sWB5x = s(&iWB5x, &mWB5x, nil, kT, &eWB5x)
+var shumO = f("eventId", &iHUnT, nil, nil, ks, &ehumO)
+var sQxe6 = f("maxResults", &pInteger, nil, nil, ki, &eQxe6)
+var s986Z = f("nextToken", &iEW8R, nil, nil, ks, &e986Z)
+var srFQP = s(&irFQP, &mrFQP, nil, kT, &erFQP)
+var stFZn = f("automationEventSteps", &iJoKV, &mJoKV, nil, kL, &etFZn)
+var seeuS = f("nextToken", &iEW8R, nil, nil, ks, &eeeuS)
+var szH38 = s(&izH38, &mzH38, nil, kT, &ezH38)
+var sBmEe = f("filters", &iTaSf, &mTaSf, nil, kL, &eBmEe)
+var sWktq = f("organizationalUnitIds", &iOjaf, &mOjaf, nil, kL, &eWktq)
+var sNMj9 = f("startDateInclusive", &pString, nil, nil, ks, &eNMj9)
+var sODMp = f("endDateExclusive", &pString, nil, nil, ks, &eODMp)
+var sb6WV = f("maxResults", &pInteger, nil, nil, ki, &eb6WV)
+var slLXQ = f("nextToken", &iEW8R, nil, nil, ks, &elLXQ)
+var s4vO7 = s(&i4vO7, &m4vO7, nil, kT, &e4vO7)
+var sgrGz = f("automationEventSummaries", &irio0, &mrio0, nil, kL, &egrGz)
+var so0O3 = f("nextToken", &iEW8R, nil, nil, ks, &eo0O3)
+var s7Ev1 = s(&i7Ev1, &m7Ev1, nil, kT, &e7Ev1)
+var s8EA0 = f("ruleType", &iHlDO, &mHlDO, nil, ke, &e8EA0)
+var sfmtn = f("organizationScope", &i83Gl, &m83Gl, nil, kT, &efmtn)
+var s5riY = f("recommendedActionTypes", &it7GI, &mt7GI, nil, kL, &e5riY)
+var sFk0u = f("criteria", &iwOaL, &mwOaL, nil, kT, &eFk0u)
+var sfhJw = f("maxResults", &pInteger, nil, nil, ki, &efhJw)
+var sh4t8 = f("nextToken", &iEW8R, nil, nil, ks, &eh4t8)
+var s4kuL = s(&i4kuL, &m4kuL, nil, kT, &e4kuL)
+var sBuxn = f("previewResults", &ihySD, &mhySD, nil, kL, &eBuxn)
+var srwKt = f("nextToken", &iEW8R, nil, nil, ks, &erwKt)
+var sZ6Wv = s(&iZ6Wv, &mZ6Wv, nil, kT, &eZ6Wv)
+var sWHUX = f("ruleType", &iHlDO, &mHlDO, nil, ke, &eWHUX)
+var sltdk = f("organizationScope", &i83Gl, &m83Gl, nil, kT, &eltdk)
+var s3yb4 = f("recommendedActionTypes", &it7GI, &mt7GI, nil, kL, &e3yb4)
+var s8rjD = f("criteria", &iwOaL, &mwOaL, nil, kT, &e8rjD)
+var sRejN = f("maxResults", &pInteger, nil, nil, ki, &eRejN)
+var sMXSb = f("nextToken", &iEW8R, nil, nil, ks, &eMXSb)
+var sUZhi = s(&iUZhi, &mUZhi, nil, kT, &eUZhi)
+var s1b2i = f("previewResultSummaries", &iYCJh, &mYCJh, nil, kL, &e1b2i)
+var sUie7 = f("nextToken", &iEW8R, nil, nil, ks, &eUie7)
+var sZhEN = s(&iZhEN, &mZhEN, nil, kT, &eZhEN)
+var sLG60 = f("filters", &iWXeG, &mWXeG, nil, kL, &eLG60)
+var s58iC = f("maxResults", &pInteger, nil, nil, ki, &e58iC)
+var sEs1Q = f("nextToken", &iEW8R, nil, nil, ks, &eEs1Q)
+var s10ny = s(&i10ny, &m10ny, nil, kT, &e10ny)
+var sVFNh = f("automationRules", &iApet, &mApet, nil, kL, &eVFNh)
+var sN5Eg = f("nextToken", &iEW8R, nil, nil, ks, &eN5Eg)
+var s6dkg = s(&i6dkg, &m6dkg, nil, kT, &e6dkg)
+var scoRT = f("organizationalUnitIds", &iOjaf, &mOjaf, nil, kL, &ecoRT)
+var s8PGm = f("maxResults", &pInteger, nil, nil, ki, &e8PGm)
+var srSxl = f("nextToken", &iEW8R, nil, nil, ks, &erSxl)
+var s9BD5 = s(&i9BD5, &m9BD5, nil, kT, &e9BD5)
+var smVL3 = f("organizationalUnits", &i0Nk8, &m0Nk8, nil, kL, &emVL3)
+var sn7VN = f("nextToken", &iEW8R, nil, nil, ks, &en7VN)
+var s2nD4 = s(&i2nD4, &m2nD4, nil, kT, &e2nD4)
+var sYDtx = f("targetType", &itL0J, &mtL0J, nil, ke, &eYDtx)
+var sX89b = f("maxResults", &pInteger, nil, nil, ki, &eX89b)
+var sdmC0 = f("nextToken", &iEW8R, nil, nil, ks, &edmC0)
+var sUUUA = s(&iUUUA, &mUUUA, nil, kT, &eUUUA)
+var sDLBr = f("organizationEnrollmentConfigurations", &i27JY, &m27JY, nil, kL, &eDLBr)
+var sLAQM = f("nextToken", &iEW8R, nil, nil, ks, &eLAQM)
+var s22DC = s(&i22DC, &m22DC, nil, kT, &e22DC)
+var sRAgm = f("filters", &ifnyO, &mfnyO, nil, kL, &eRAgm)
+var s4LvE = f("organizationalUnitIds", &iOjaf, &mOjaf, nil, kL, &e4LvE)
+var sgPhG = f("maxResults", &pInteger, nil, nil, ki, &egPhG)
+var seYJ1 = f("nextToken", &iEW8R, nil, nil, ks, &eeYJ1)
+var so7SM = s(&io7SM, &mo7SM, nil, kT, &eo7SM)
+var spwKY = f("recommendedActions", &izuLc, &mzuLc, nil, kL, &epwKY)
+var sfJrt = f("nextToken", &iEW8R, nil, nil, ks, &efJrt)
+var sXrkY = s(&iXrkY, &mXrkY, nil, kT, &eXrkY)
+var sTiro = f("filters", &ifnyO, &mfnyO, nil, kL, &eTiro)
+var s4Qi5 = f("organizationalUnitIds", &iOjaf, &mOjaf, nil, kL, &e4Qi5)
+var sQ8Pc = f("maxResults", &pInteger, nil, nil, ki, &eQ8Pc)
+var sZiBu = f("nextToken", &iEW8R, nil, nil, ks, &eZiBu)
+var sTzSe = s(&iTzSe, &mTzSe, nil, kT, &eTzSe)
+var sHwdd = f("recommendedActionSummaries", &iKLOB, &mKLOB, nil, kL, &eHwdd)
+var sGyPH = f("nextToken", &iEW8R, nil, nil, ks, &eGyPH)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &iT5Y6, nil, nil, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &ivT8A, &mvT8A, nil, kL, &eHWdi)
+var slPPZ = s(&ilPPZ, &mlPPZ, nil, kT, &elPPZ)
+var sWiIf = f("target", &ignPV, &mgnPV, nil, kU, &eWiIf)
+var sBdfC = f("organizationRuleMode", &ilXDO, &mlXDO, nil, ke, &eBdfC)
+var sWnVH = f("clientToken", &iMQq9, nil, nil, ks, &eWnVH)
+var sUxgK = s(&iUxgK, nil, nil, kT, &eUxgK)
+var srKaA = s(&irKaA, &mrKaA, nil, kT, &erKaA)
+var s9ZkI = f("eventId", &iHUnT, nil, nil, ks, &e9ZkI)
+var sVjBy = f("clientToken", &iMQq9, nil, nil, ks, &eVjBy)
+var sCrJi = s(&iCrJi, &mCrJi, nil, kT, &eCrJi)
+var smXjJ = f("eventId", &iHUnT, nil, nil, ks, &emXjJ)
+var sFBq6 = f("eventStatus", &iCZqt, &mCZqt, nil, ke, &eFBq6)
+var s7ejt = s(&i7ejt, &m7ejt, nil, kT, &e7ejt)
+var skhaY = f("recommendedActionId", &iZYDp, nil, nil, ks, &ekhaY)
+var sK8Lb = f("clientToken", &iMQq9, nil, nil, ks, &eK8Lb)
+var s5Sla = s(&i5Sla, &m5Sla, nil, kT, &e5Sla)
+var sVrAa = f("recommendedActionId", &iZYDp, nil, nil, ks, &eVrAa)
+var szTBz = f("eventId", &iHUnT, nil, nil, ks, &ezTBz)
+var s9huY = f("eventStatus", &iCZqt, &mCZqt, nil, ke, &e9huY)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &iT5Y6, nil, nil, ks, &eyYnI)
+var s6eiU = f("ruleRevision", &pLong, nil, nil, kl, &e6eiU)
+var sTwZT = f("tags", &ivT8A, &mvT8A, nil, kL, &eTwZT)
+var swTay = f("clientToken", &iMQq9, nil, nil, ks, &ewTay)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &iT5Y6, nil, nil, ks, &e0qZ7)
+var sYP2i = f("ruleRevision", &pLong, nil, nil, kl, &eYP2i)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, nil, kL, &e38Ee)
+var sEdlU = f("clientToken", &iMQq9, nil, nil, ks, &eEdlU)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sZ449 = s(&iZ449, &mZ449, nil, kT, &eZ449)
+var sTQOw = f("ruleArn", &iT5Y6, nil, nil, ks, &eTQOw)
+var s47PT = f("ruleRevision", &pLong, nil, nil, kl, &e47PT)
+var sOHYR = f("name", &iTzsn, nil, nil, ks, &eOHYR)
+var sLlQS = f("description", &imMgV, nil, nil, ks, &eLlQS)
+var sQGIt = f("ruleType", &iHlDO, &mHlDO, nil, ke, &eQGIt)
+var sfueS = f("organizationConfiguration", &if23G, &mf23G, nil, kT, &efueS)
+var s5Zuf = f("priority", &pString, nil, nil, ks, &e5Zuf)
+var siaNk = f("recommendedActionTypes", &it7GI, &mt7GI, nil, kL, &eiaNk)
+var sSbfQ = f("criteria", &iwOaL, &mwOaL, nil, kT, &eSbfQ)
+var s9Wp4 = f("schedule", &i70CE, &m70CE, nil, kT, &e9Wp4)
+var sMyxc = f("status", &iW48l, &mW48l, nil, ke, &eMyxc)
+var sfmBN = f("clientToken", &iMQq9, nil, nil, ks, &efmBN)
+var shSpl = s(&ihSpl, &mhSpl, nil, kT, &ehSpl)
+var sxpWK = f("ruleArn", &iT5Y6, nil, nil, ks, &expWK)
+var sIHDC = f("ruleRevision", &pLong, nil, nil, kl, &eIHDC)
+var sVcKE = f("name", &iTzsn, nil, nil, ks, &eVcKE)
+var sQK1P = f("description", &pString, nil, nil, ks, &eQK1P)
+var sD9gO = f("ruleType", &iHlDO, &mHlDO, nil, ke, &eD9gO)
+var sxgdV = f("organizationConfiguration", &if23G, &mf23G, nil, kT, &exgdV)
+var snd7G = f("priority", &pString, nil, nil, ks, &end7G)
+var srmxb = f("recommendedActionTypes", &it7GI, &mt7GI, nil, kL, &ermxb)
+var syXQe = f("criteria", &iwOaL, &mwOaL, nil, kT, &eyXQe)
+var sJZ5L = f("schedule", &i70CE, &m70CE, nil, kT, &eJZ5L)
+var sBNT6 = f("status", &iW48l, &mW48l, nil, ke, &eBNT6)
+var s37RY = f("createdTimestamp", &pTimestamp, nil, nil, kt, &e37RY)
+var s0b0v = f("lastUpdatedTimestamp", &pTimestamp, nil, nil, kt, &e0b0v)
+var srGPW = s(&irGPW, &mrGPW, nil, kT, &erGPW)
+var sx4G0 = f("status", &iRdck, &mRdck, nil, ke, &ex4G0)
+var soDer = f("clientToken", &iMQq9, nil, nil, ks, &eoDer)
+var sgufA = s(&igufA, &mgufA, nil, kT, &egufA)
+var sUO2k = f("status", &iRdck, &mRdck, nil, ke, &eUO2k)
+var sixl2 = f("statusReason", &pString, nil, nil, ks, &eixl2)
+var sCdXG = f("lastUpdatedTimestamp", &pTimestamp, nil, nil, kt, &eCdXG)
+
+var AssociateAccounts = &sgnaZ
+
+var CreateAutomationRule = &sHX1k
+
+var DeleteAutomationRule = &snN8T
+
+var DeleteOrganizationEnrollmentConfiguration = &smB1e
+
+var DisassociateAccounts = &s5lo4
+
+var GetAutomationEvent = &sRdbS
+
+var GetAutomationRule = &sEauS
+
+var GetEnrollmentConfiguration = &scJDQ
+
+var ListAccounts = &se7g0
+
+var ListAutomationEvents = &seWpQ
+
+var ListAutomationEventSteps = &slPCG
+
+var ListAutomationEventSummaries = &sKuaR
+
+var ListAutomationRulePreview = &sGIdy
+
+var ListAutomationRulePreviewSummaries = &ssioX
+
+var ListAutomationRules = &s8A6z
+
+var ListOrganizationalUnits = &sL47a
+
+var ListOrganizationEnrollmentConfigurations = &slLoe
+
+var ListRecommendedActions = &sovSx
+
+var ListRecommendedActionSummaries = &sW5xq
+
+var ListTagsForResource = &sM9Sf
+
+var PutOrganizationEnrollmentConfiguration = &sRAxa
+
+var RollbackAutomationEvent = &sL3Wx
+
+var StartAutomationEvent = &s80Bb
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateAutomationRule = &s4H4x
+
+var UpdateEnrollmentConfiguration = &sABLW
+
+var _ComputeOptimizerAutomationService = &sw7si
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _AccountId = &sB6R6
+
+var _AccountIdList = &se5n1
+var _AccountIdList_member = &s9Uku
+
+var AccountInfo = &s4WOG
+var AccountInfo_accountId = &skrtP
+var AccountInfo_status = &szb5p
+var AccountInfo_organizationRuleMode = &s93VI
+var AccountInfo_organizationRuleModeSource = &s08Az
+var AccountInfo_statusReason = &sxUNl
+var AccountInfo_lastUpdatedTimestamp = &sy62u
+
+var _AccountInfoList = &sk9pE
+var _AccountInfoList_member = &sabCx
+
+var AutoEnrollMemberAccounts = &s1Oy9
+var AutoEnrollMemberAccounts_ALL = &sJSPc
+var AutoEnrollMemberAccounts_NONE = &sSHu4
+
+var AutomationEvent = &sh2al
+var AutomationEvent_eventId = &s31Jq
+var AutomationEvent_eventDescription = &sHoOs
+var AutomationEvent_eventType = &svwOo
+var AutomationEvent_eventStatus = &sQ4cK
+var AutomationEvent_eventStatusReason = &svvZ4
+var AutomationEvent_resourceArn = &sxngp
+var AutomationEvent_resourceId = &s8G9d
+var AutomationEvent_recommendedActionId = &s4DHB
+var AutomationEvent_accountId = &skEPz
+var AutomationEvent_region = &s20LK
+var AutomationEvent_ruleId = &s9toi
+var AutomationEvent_resourceType = &sLY5S
+var AutomationEvent_createdTimestamp = &sRygZ
+var AutomationEvent_completedTimestamp = &sgwOa
+var AutomationEvent_estimatedMonthlySavings = &sgvsM
+
+var AutomationEventFilter = &sNiIz
+var AutomationEventFilter_name = &sgazZ
+var AutomationEventFilter_values = &sQG6h
+
+var _AutomationEventFilterList = &sTaSf
+var _AutomationEventFilterList_member = &sUdij
+
+var _AutomationEventFilterName = &sChsT
+
+var _AutomationEvents = &sPiAF
+var _AutomationEvents_member = &stIcq
+
+var AutomationEventStep = &sEZEK
+var AutomationEventStep_eventId = &sTICd
+var AutomationEventStep_stepId = &shD2G
+var AutomationEventStep_stepType = &slfa3
+var AutomationEventStep_stepStatus = &sMFr0
+var AutomationEventStep_resourceId = &sMpOh
+var AutomationEventStep_startTimestamp = &sR30x
+var AutomationEventStep_completedTimestamp = &sj7Re
+var AutomationEventStep_estimatedMonthlySavings = &sgsrZ
+
+var _AutomationEventSteps = &sJoKV
+var _AutomationEventSteps_member = &sUZLo
+
+var AutomationEventSummary = &szTm4
+var AutomationEventSummary_key = &sQeXG
+var AutomationEventSummary_dimensions = &sG7nw
+var AutomationEventSummary_timePeriod = &sLexp
+var AutomationEventSummary_total = &sEGRV
+
+var _AutomationEventSummaryList = &srio0
+var _AutomationEventSummaryList_member = &sMnAv
+
+var AutomationRule = &sob4X
+var AutomationRule_ruleArn = &sVY9y
+var AutomationRule_ruleId = &sdAWQ
+var AutomationRule_name = &sUYOv
+var AutomationRule_description = &sGsHj
+var AutomationRule_ruleType = &s3ZSv
+var AutomationRule_ruleRevision = &sxJJH
+var AutomationRule_accountId = &sYNhj
+var AutomationRule_organizationConfiguration = &sH8RK
+var AutomationRule_priority = &sDgfM
+var AutomationRule_recommendedActionTypes = &sPPRp
+var AutomationRule_schedule = &solG2
+var AutomationRule_status = &sRmKO
+var AutomationRule_createdTimestamp = &sluaz
+var AutomationRule_lastUpdatedTimestamp = &souOU
+
+var _AutomationRuleFilterName = &sk6vk
+
+var _AutomationRules = &sApet
+var _AutomationRules_member = &s7ua4
+
+var _ClientToken = &sMQq9
+
+var ComparisonOperator = &sbUk0
+var ComparisonOperator_STRING_EQUALS = &sHVuF
+var ComparisonOperator_STRING_NOT_EQUALS = &swX8v
+var ComparisonOperator_STRING_EQUALS_IGNORE_CASE = &sDJwX
+var ComparisonOperator_STRING_NOT_EQUALS_IGNORE_CASE = &sPtbQ
+var ComparisonOperator_STRING_LIKE = &sNq5i
+var ComparisonOperator_STRING_NOT_LIKE = &sgsZr
+var ComparisonOperator_NUMERIC_EQUALS = &sNTvt
+var ComparisonOperator_NUMERIC_NOT_EQUALS = &sjDDH
+var ComparisonOperator_NUMERIC_LESS_THAN = &swXKv
+var ComparisonOperator_NUMERIC_LESS_THAN_EQUALS = &sC3LY
+var ComparisonOperator_NUMERIC_GREATER_THAN = &sppiq
+var ComparisonOperator_NUMERIC_GREATER_THAN_EQUALS = &sVpom
+var ComparisonOperator_STRING_EQUALS_IF_EXISTS = &suxp0
+var ComparisonOperator_STRING_NOT_EQUALS_IF_EXISTS = &smNxw
+var ComparisonOperator_STRING_EQUALS_IGNORE_CASE_IF_EXISTS = &sIw48
+var ComparisonOperator_STRING_NOT_EQUALS_IGNORE_CASE_IF_EXISTS = &sw0zj
+var ComparisonOperator_STRING_LIKE_IF_EXISTS = &sVZj0
+var ComparisonOperator_STRING_NOT_LIKE_IF_EXISTS = &sYwSM
+var ComparisonOperator_NUMERIC_EQUALS_IF_EXISTS = &sbQnD
+var ComparisonOperator_NUMERIC_NOT_EQUALS_IF_EXISTS = &s99Yu
+var ComparisonOperator_NUMERIC_LESS_THAN_IF_EXISTS = &sqZZY
+var ComparisonOperator_NUMERIC_LESS_THAN_EQUALS_IF_EXISTS = &sLpr5
+var ComparisonOperator_NUMERIC_GREATER_THAN_IF_EXISTS = &spExQ
+var ComparisonOperator_NUMERIC_GREATER_THAN_EQUALS_IF_EXISTS = &sv8Re
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var Criteria = &swOaL
+var Criteria_region = &sj9el
+var Criteria_resourceArn = &skGFk
+var Criteria_ebsVolumeType = &sFPou
+var Criteria_ebsVolumeSizeInGib = &s0HCz
+var Criteria_estimatedMonthlySavings = &szDdd
+var Criteria_resourceTag = &sJ1SV
+var Criteria_lookBackPeriodInDays = &sh2h1
+var Criteria_restartNeeded = &sENld
+
+var DoubleCriteriaCondition = &sYxbS
+var DoubleCriteriaCondition_comparison = &s1Y7w
+var DoubleCriteriaCondition_values = &s705G
+
+var _DoubleCriteriaConditionList = &sZnya
+var _DoubleCriteriaConditionList_member = &sF7DA
+
+var _DoubleList = &s22zs
+var _DoubleList_member = &sdJfl
+
+var EbsVolume = &sEIM6
+var EbsVolume_configuration = &snwru
+
+var EbsVolumeConfiguration = &sxdKN
+var EbsVolumeConfiguration_type = &sTxs8
+var EbsVolumeConfiguration_sizeInGib = &sBDzn
+var EbsVolumeConfiguration_iops = &sDKgU
+var EbsVolumeConfiguration_throughput = &stkUt
+
+var EnrollmentStatus = &sRdck
+var EnrollmentStatus_ACTIVE = &sOgnm
+var EnrollmentStatus_INACTIVE = &sAJoM
+var EnrollmentStatus_PENDING = &sPFw7
+var EnrollmentStatus_FAILED = &sNiwB
+
+var EstimatedMonthlySavings = &sKyBQ
+var EstimatedMonthlySavings_currency = &s3J2C
+var EstimatedMonthlySavings_beforeDiscountSavings = &sfRJZ
+var EstimatedMonthlySavings_afterDiscountSavings = &sLrFz
+var EstimatedMonthlySavings_savingsEstimationMode = &scl9U
+
+var _EventId = &sHUnT
+
+var EventStatus = &sCZqt
+var EventStatus_READY = &s8B3Y
+var EventStatus_IN_PROGRESS = &sRoXn
+var EventStatus_COMPLETE = &svMCV
+var EventStatus_FAILED = &sc8BR
+var EventStatus_CANCELLED = &sH3YO
+var EventStatus_ROLLBACK_READY = &sNKEN
+var EventStatus_ROLLBACK_IN_PROGRESS = &s18I1
+var EventStatus_ROLLBACK_COMPLETE = &sMptV
+var EventStatus_ROLLBACK_FAILED = &sj0mh
+
+var EventType = &sTc7z
+var EventType_SNAPSHOT_AND_DELETE_UNATTACHED_EBS_VOLUME = &sIBwj
+var EventType_UPGRADE_EBS_VOLUME_TYPE = &sXYdV
+
+var Filter = &sq2Rq
+var Filter_name = &s8uYa
+var Filter_values = &sZYjm
+
+var _FilterList = &sWXeG
+var _FilterList_member = &sYLE4
+
+var _FilterValue = &sRotc
+
+var _FilterValues = &sCagl
+var _FilterValues_member = &sgy5m
+
+var ForbiddenException = &sjwP3
+var ForbiddenException_message = &suAIt
+
+var IdempotencyTokenInUseException = &s1P3k
+var IdempotencyTokenInUseException_message = &sdlAg
+
+var IdempotentParameterMismatchException = &s8CHn
+var IdempotentParameterMismatchException_message = &sXQ8v
+
+var IntegerCriteriaCondition = &sJtZB
+var IntegerCriteriaCondition_comparison = &sPINY
+var IntegerCriteriaCondition_values = &sobXT
+
+var _IntegerCriteriaConditionList = &sb6VV
+var _IntegerCriteriaConditionList_member = &sqCIB
+
+var _IntegerList = &sXs6v
+var _IntegerList_member = &sZgJy
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var InvalidParameterValueException = &sKsSt
+var InvalidParameterValueException_message = &sbwJ7
+
+var _NextToken = &sEW8R
+
+var NotManagementAccountException = &sQ34r
+var NotManagementAccountException_message = &sy1CC
+
+var OptInRequiredException = &sVDLT
+var OptInRequiredException_message = &s7V64
+
+var _OrganizationalUnitId = &s7sZe
+
+var _OrganizationalUnitIds = &sOjaf
+var _OrganizationalUnitIds_member = &sWtCV
+
+var OrganizationalUnitInfo = &sGKkb
+var OrganizationalUnitInfo_organizationalUnitId = &sTEHp
+var OrganizationalUnitInfo_autoEnrollMemberAccounts = &sIhrf
+var OrganizationalUnitInfo_organizationRuleMode = &sHUFY
+var OrganizationalUnitInfo_organizationRuleModeSource = &s3Lyo
+
+var _OrganizationalUnitInfoList = &s0Nk8
+var _OrganizationalUnitInfoList_member = &sNJ7i
+
+var OrganizationConfiguration = &sf23G
+var OrganizationConfiguration_ruleApplyOrder = &sBFoq
+var OrganizationConfiguration_accountIds = &sm1Uu
+var OrganizationConfiguration_organizationalUnitIds = &srOSq
+var OrganizationConfiguration_excludedOrganizationalUnitIds = &sQrKN
+var OrganizationConfiguration_excludedAccountIds = &sYGkV
+
+var _OrganizationConfigurationAccountIds = &sWBoB
+var _OrganizationConfigurationAccountIds_member = &sXtTV
+
+var _OrganizationConfigurationOrganizationalUnitIds = &sVQKO
+var _OrganizationConfigurationOrganizationalUnitIds_member = &sU8PQ
+
+var OrganizationEnrollmentConfiguration = &sKvyo
+var OrganizationEnrollmentConfiguration_targetId = &sliCy
+var OrganizationEnrollmentConfiguration_targetType = &s5y5l
+var OrganizationEnrollmentConfiguration_organizationRuleMode = &s1jCq
+
+var _OrganizationEnrollmentConfigurations = &s27JY
+var _OrganizationEnrollmentConfigurations_member = &sas2A
+
+var OrganizationEnrollmentConfigurationStatus = &soAF5
+var OrganizationEnrollmentConfigurationStatus_ACTIVE = &sTBQn
+var OrganizationEnrollmentConfigurationStatus_INACTIVE = &sEqQ0
+
+var OrganizationEnrollmentConfigurationType = &sIXCT
+var OrganizationEnrollmentConfigurationType_ORGANIZATION_RULE_MODE = &syjx2
+
+var _OrganizationEnrollmentConfigurationTypes = &sSUGj
+var _OrganizationEnrollmentConfigurationTypes_member = &sdb3h
+
+var OrganizationRuleMode = &slXDO
+var OrganizationRuleMode_ANY_ALLOWED = &sf6IV
+var OrganizationRuleMode_NONE_ALLOWED = &sj5HW
+
+var OrganizationRuleModeSource = &sbaoA
+var OrganizationRuleModeSource_sourceType = &sRPsl
+var OrganizationRuleModeSource_sourceTargetId = &srbqS
+
+var OrganizationRuleModeSourceType = &sAGRX
+var OrganizationRuleModeSourceType_APPLIED = &sUpUR
+var OrganizationRuleModeSourceType_INHERITED = &sjuMJ
+var OrganizationRuleModeSourceType_DIRECT = &sejIc
+var OrganizationRuleModeSourceType_DEFAULT = &sYJTc
+
+var OrganizationScope = &s83Gl
+var OrganizationScope_accountIds = &sfrAK
+var OrganizationScope_organizationalUnitIds = &s6CCe
+var OrganizationScope_excludedOrganizationalUnitIds = &s3Bdp
+var OrganizationScope_excludedAccountIds = &staQL
+
+var OrganizationTarget = &sgnPV
+var OrganizationTarget_accountId = &sw7hC
+var OrganizationTarget_organizationalUnitId = &s6M25
+
+var OrganizationTargetType = &stL0J
+var OrganizationTargetType_ACCOUNT = &sjZmr
+var OrganizationTargetType_ORGANIZATIONAL_UNIT = &s8fuP
+
+var PreviewResult = &sLGuO
+var PreviewResult_recommendedActionId = &sNyBD
+var PreviewResult_resourceArn = &sfRY1
+var PreviewResult_resourceId = &sAaEg
+var PreviewResult_accountId = &skCuJ
+var PreviewResult_region = &sJAWA
+var PreviewResult_resourceType = &sTNnG
+var PreviewResult_lookBackPeriodInDays = &shO1B
+var PreviewResult_recommendedActionType = &skesN
+var PreviewResult_currentResourceSummary = &srjzD
+var PreviewResult_currentResourceDetails = &saGK0
+var PreviewResult_recommendedResourceSummary = &sWK8a
+var PreviewResult_recommendedResourceDetails = &sfMhJ
+var PreviewResult_restartNeeded = &s3pwW
+var PreviewResult_estimatedMonthlySavings = &s9Dzu
+var PreviewResult_resourceTags = &sX8WK
+
+var _PreviewResults = &shySD
+var _PreviewResults_member = &sTJn8
+
+var _PreviewResultSummaries = &sYCJh
+var _PreviewResultSummaries_member = &smUEm
+
+var PreviewResultSummary = &s8jYs
+var PreviewResultSummary_key = &s4Wsb
+var PreviewResultSummary_total = &s0l4H
+
+var RecommendedAction = &s9izF
+var RecommendedAction_recommendedActionId = &sUxBm
+var RecommendedAction_resourceArn = &s4t4P
+var RecommendedAction_resourceId = &sE8PJ
+var RecommendedAction_accountId = &s5QK7
+var RecommendedAction_region = &s0zrK
+var RecommendedAction_resourceType = &sFlWT
+var RecommendedAction_lookBackPeriodInDays = &sqBEf
+var RecommendedAction_recommendedActionType = &sexfE
+var RecommendedAction_currentResourceSummary = &sKjdk
+var RecommendedAction_currentResourceDetails = &sWbDM
+var RecommendedAction_recommendedResourceSummary = &sSkQJ
+var RecommendedAction_recommendedResourceDetails = &sTnR4
+var RecommendedAction_restartNeeded = &srtcP
+var RecommendedAction_estimatedMonthlySavings = &sT9AX
+var RecommendedAction_resourceTags = &sRCez
+
+var RecommendedActionFilter = &sGhdD
+var RecommendedActionFilter_name = &sxy4r
+var RecommendedActionFilter_values = &scv6V
+
+var _RecommendedActionFilterList = &sfnyO
+var _RecommendedActionFilterList_member = &sJgBK
+
+var _RecommendedActionFilterName = &sU8Px
+
+var _RecommendedActionId = &sZYDp
+
+var _RecommendedActions = &szuLc
+var _RecommendedActions_member = &szyPt
+
+var _RecommendedActionSummaries = &sKLOB
+var _RecommendedActionSummaries_member = &sxpDc
+
+var RecommendedActionSummary = &sQWyY
+var RecommendedActionSummary_key = &snjYa
+var RecommendedActionSummary_total = &s7wQF
+
+var RecommendedActionTotal = &sunAp
+var RecommendedActionTotal_recommendedActionCount = &srZXQ
+var RecommendedActionTotal_estimatedMonthlySavings = &szD8p
+
+var RecommendedActionType = &sUTuI
+var RecommendedActionType_SNAPSHOT_AND_DELETE_UNATTACHED_EBS_VOLUME = &sE11O
+var RecommendedActionType_UPGRADE_EBS_VOLUME_TYPE = &sbaK3
+
+var _RecommendedActionTypeList = &st7GI
+var _RecommendedActionTypeList_member = &sDOVN
+
+var _ResourceArn = &sL3Ec
+
+var ResourceDetails = &sPu96
+var ResourceDetails_ebsVolume = &sR1Ht
+
+var _ResourceId = &seUog
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var ResourceTagsCriteriaCondition = &sTAdM
+var ResourceTagsCriteriaCondition_comparison = &sIF37
+var ResourceTagsCriteriaCondition_key = &sREx9
+var ResourceTagsCriteriaCondition_values = &sa5sW
+
+var _ResourceTagsCriteriaConditionList = &s1d6B
+var _ResourceTagsCriteriaConditionList_member = &sdvMe
+
+var ResourceType = &s7i0o
+var ResourceType_EBS_VOLUME = &s17oL
+
+var RuleApplyOrder = &sbhcD
+var RuleApplyOrder_BEFORE_ACCOUNT_RULES = &skgj4
+var RuleApplyOrder_AFTER_ACCOUNT_RULES = &slrlT
+
+var _RuleArn = &sT5Y6
+
+var _RuleDescription = &smMgV
+
+var _RuleId = &s64TD
+
+var _RuleName = &sTzsn
+
+var RulePreviewTotal = &s6wIo
+var RulePreviewTotal_recommendedActionCount = &sRhsw
+var RulePreviewTotal_estimatedMonthlySavings = &sL8Rx
+
+var RuleStatus = &sW48l
+var RuleStatus_ACTIVE = &sh5WS
+var RuleStatus_INACTIVE = &sWuiP
+
+var RuleType = &sHlDO
+var RuleType_ORGANIZATIONAL_RULE = &snOPV
+var RuleType_ACCOUNT_RULE = &svSoT
+
+var SavingsEstimationMode = &s2hvv
+var SavingsEstimationMode_BEFORE_DISCOUNT = &s40px
+var SavingsEstimationMode_AFTER_DISCOUNT = &sfkS9
+
+var Schedule = &s70CE
+var Schedule_scheduleExpression = &s05Gs
+var Schedule_scheduleExpressionTimezone = &sM3pT
+var Schedule_executionWindowInMinutes = &suC9F
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_message = &slNco
+
+var _StepId = &spujO
+
+var StepStatus = &sl4Td
+var StepStatus_READY = &skEeZ
+var StepStatus_IN_PROGRESS = &szMy2
+var StepStatus_COMPLETE = &syMME
+var StepStatus_FAILED = &stWLf
+
+var StepType = &sLNny
+var StepType_CREATE_EBS_SNAPSHOT = &s9LfD
+var StepType_DELETE_EBS_VOLUME = &susQw
+var StepType_MODIFY_EBS_VOLUME = &s7dAO
+var StepType_CREATE_EBS_VOLUME = &snVf5
+
+var StringCriteriaCondition = &scMUt
+var StringCriteriaCondition_comparison = &sr8Gn
+var StringCriteriaCondition_values = &sVrIo
+
+var _StringCriteriaConditionList = &sf5EE
+var _StringCriteriaConditionList_member = &s77FZ
+
+var _StringCriteriaValue = &sZh5i
+
+var _StringCriteriaValues = &s4lNM
+var _StringCriteriaValues_member = &s2HpA
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var SummaryDimension = &sUrZR
+var SummaryDimension_key = &snMEE
+var SummaryDimension_value = &sDtGF
+
+var _SummaryDimensionKey = &sCZel
+
+var _SummaryDimensions = &s7Qgw
+var _SummaryDimensions_member = &sgQpT
+
+var SummaryTotals = &s2CPQ
+var SummaryTotals_automationEventCount = &stZBq
+var SummaryTotals_estimatedMonthlySavings = &sXzBo
+
+var Tag = &s40B7
+var Tag_key = &s0SLl
+var Tag_value = &sLq6I
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var TimePeriod = &s3ku2
+var TimePeriod_startTimeInclusive = &sO4MG
+var TimePeriod_endTimeExclusive = &szM5u
+
+var AssociateAccountsRequest = &sdsk2
+var AssociateAccountsRequest_accountIds = &si52I
+var AssociateAccountsRequest_clientToken = &s3Drr
+
+var AssociateAccountsResponse = &sX0yx
+var AssociateAccountsResponse_accountIds = &skDTd
+var AssociateAccountsResponse_errors = &suzJF
+
+var CreateAutomationRuleRequest = &ss8T2
+var CreateAutomationRuleRequest_name = &siFW5
+var CreateAutomationRuleRequest_description = &sWLsR
+var CreateAutomationRuleRequest_ruleType = &s2tNU
+var CreateAutomationRuleRequest_organizationConfiguration = &s1jSz
+var CreateAutomationRuleRequest_priority = &sYGQi
+var CreateAutomationRuleRequest_recommendedActionTypes = &snrZ6
+var CreateAutomationRuleRequest_criteria = &s5zJn
+var CreateAutomationRuleRequest_schedule = &swq7d
+var CreateAutomationRuleRequest_status = &snA5h
+var CreateAutomationRuleRequest_tags = &s6fqE
+var CreateAutomationRuleRequest_clientToken = &sd0qv
+
+var CreateAutomationRuleResponse = &sEx6L
+var CreateAutomationRuleResponse_ruleArn = &sNzRn
+var CreateAutomationRuleResponse_ruleId = &sqdwe
+var CreateAutomationRuleResponse_name = &srJuk
+var CreateAutomationRuleResponse_description = &sLdJJ
+var CreateAutomationRuleResponse_ruleType = &ssPAv
+var CreateAutomationRuleResponse_ruleRevision = &swF5A
+var CreateAutomationRuleResponse_organizationConfiguration = &sIiYS
+var CreateAutomationRuleResponse_priority = &sKBvJ
+var CreateAutomationRuleResponse_recommendedActionTypes = &ss9oM
+var CreateAutomationRuleResponse_criteria = &s89bP
+var CreateAutomationRuleResponse_schedule = &sY1yf
+var CreateAutomationRuleResponse_status = &smZff
+var CreateAutomationRuleResponse_tags = &s1kUo
+var CreateAutomationRuleResponse_createdTimestamp = &s2YcE
+
+var DeleteAutomationRuleRequest = &sn3ng
+var DeleteAutomationRuleRequest_ruleArn = &smH7b
+var DeleteAutomationRuleRequest_ruleRevision = &s3uhf
+var DeleteAutomationRuleRequest_clientToken = &sitk9
+
+var DeleteAutomationRuleResponse = &sUaSq
+
+var DeleteOrganizationEnrollmentConfigurationRequest = &sVSJH
+var DeleteOrganizationEnrollmentConfigurationRequest_target = &sZIID
+var DeleteOrganizationEnrollmentConfigurationRequest_configurationTypes = &snS1i
+var DeleteOrganizationEnrollmentConfigurationRequest_clientToken = &soieb
+
+var DeleteOrganizationEnrollmentConfigurationResponse = &sifCk
+
+var DisassociateAccountsRequest = &sTFq1
+var DisassociateAccountsRequest_accountIds = &s5OVS
+var DisassociateAccountsRequest_clientToken = &su8LY
+
+var DisassociateAccountsResponse = &s29Mk
+var DisassociateAccountsResponse_accountIds = &s4qex
+var DisassociateAccountsResponse_errors = &sZiuk
+
+var GetAutomationEventRequest = &sbJjT
+var GetAutomationEventRequest_eventId = &sYaXm
+
+var GetAutomationEventResponse = &sV4zK
+var GetAutomationEventResponse_eventId = &sd0L6
+var GetAutomationEventResponse_eventDescription = &sHIb6
+var GetAutomationEventResponse_eventType = &sHDV3
+var GetAutomationEventResponse_eventStatus = &sWVs0
+var GetAutomationEventResponse_eventStatusReason = &sECzW
+var GetAutomationEventResponse_resourceArn = &sptMw
+var GetAutomationEventResponse_resourceId = &sJR8b
+var GetAutomationEventResponse_recommendedActionId = &s3Bkn
+var GetAutomationEventResponse_accountId = &sLoPC
+var GetAutomationEventResponse_region = &sLVua
+var GetAutomationEventResponse_ruleId = &s2mJp
+var GetAutomationEventResponse_resourceType = &sdcyu
+var GetAutomationEventResponse_createdTimestamp = &sxhd3
+var GetAutomationEventResponse_completedTimestamp = &s6Elm
+var GetAutomationEventResponse_estimatedMonthlySavings = &ssrj4
+
+var GetAutomationRuleRequest = &sJebS
+var GetAutomationRuleRequest_ruleArn = &s9ISr
+
+var GetAutomationRuleResponse = &sKSMg
+var GetAutomationRuleResponse_ruleArn = &sty7C
+var GetAutomationRuleResponse_ruleId = &sA95G
+var GetAutomationRuleResponse_name = &smbNO
+var GetAutomationRuleResponse_description = &sXOWV
+var GetAutomationRuleResponse_ruleType = &sI3C1
+var GetAutomationRuleResponse_ruleRevision = &sYRcB
+var GetAutomationRuleResponse_accountId = &snjfF
+var GetAutomationRuleResponse_organizationConfiguration = &sygiZ
+var GetAutomationRuleResponse_priority = &sYmYi
+var GetAutomationRuleResponse_recommendedActionTypes = &smccm
+var GetAutomationRuleResponse_criteria = &sPqed
+var GetAutomationRuleResponse_schedule = &sl11f
+var GetAutomationRuleResponse_status = &sbp9c
+var GetAutomationRuleResponse_tags = &stX6V
+var GetAutomationRuleResponse_createdTimestamp = &st5CJ
+var GetAutomationRuleResponse_lastUpdatedTimestamp = &sLu6o
+
+var GetEnrollmentConfigurationRequest = &sO0Pb
+
+var GetEnrollmentConfigurationResponse = &sYY7u
+var GetEnrollmentConfigurationResponse_status = &sXJSU
+var GetEnrollmentConfigurationResponse_statusReason = &sWo1z
+var GetEnrollmentConfigurationResponse_organizationRuleMode = &sli12
+var GetEnrollmentConfigurationResponse_lastUpdatedTimestamp = &snhyC
+var GetEnrollmentConfigurationResponse_organizationEnrollmentConfigurationStatus = &sShwF
+
+var ListAccountsRequest = &s1yIz
+var ListAccountsRequest_maxResults = &sczDv
+var ListAccountsRequest_nextToken = &sobob
+
+var ListAccountsResponse = &siXS7
+var ListAccountsResponse_accounts = &sskcF
+var ListAccountsResponse_nextToken = &sX8nD
+
+var ListAutomationEventsRequest = &seGP6
+var ListAutomationEventsRequest_filters = &sHogO
+var ListAutomationEventsRequest_organizationalUnitIds = &s1vPF
+var ListAutomationEventsRequest_startTimeInclusive = &sdaJV
+var ListAutomationEventsRequest_endTimeExclusive = &slaRl
+var ListAutomationEventsRequest_maxResults = &stAUU
+var ListAutomationEventsRequest_nextToken = &sdoWV
+
+var ListAutomationEventsResponse = &s9Y4P
+var ListAutomationEventsResponse_automationEvents = &sMunM
+var ListAutomationEventsResponse_nextToken = &sjjDs
+
+var ListAutomationEventStepsRequest = &sWB5x
+var ListAutomationEventStepsRequest_eventId = &shumO
+var ListAutomationEventStepsRequest_maxResults = &sQxe6
+var ListAutomationEventStepsRequest_nextToken = &s986Z
+
+var ListAutomationEventStepsResponse = &srFQP
+var ListAutomationEventStepsResponse_automationEventSteps = &stFZn
+var ListAutomationEventStepsResponse_nextToken = &seeuS
+
+var ListAutomationEventSummariesRequest = &szH38
+var ListAutomationEventSummariesRequest_filters = &sBmEe
+var ListAutomationEventSummariesRequest_organizationalUnitIds = &sWktq
+var ListAutomationEventSummariesRequest_startDateInclusive = &sNMj9
+var ListAutomationEventSummariesRequest_endDateExclusive = &sODMp
+var ListAutomationEventSummariesRequest_maxResults = &sb6WV
+var ListAutomationEventSummariesRequest_nextToken = &slLXQ
+
+var ListAutomationEventSummariesResponse = &s4vO7
+var ListAutomationEventSummariesResponse_automationEventSummaries = &sgrGz
+var ListAutomationEventSummariesResponse_nextToken = &so0O3
+
+var ListAutomationRulePreviewRequest = &s7Ev1
+var ListAutomationRulePreviewRequest_ruleType = &s8EA0
+var ListAutomationRulePreviewRequest_organizationScope = &sfmtn
+var ListAutomationRulePreviewRequest_recommendedActionTypes = &s5riY
+var ListAutomationRulePreviewRequest_criteria = &sFk0u
+var ListAutomationRulePreviewRequest_maxResults = &sfhJw
+var ListAutomationRulePreviewRequest_nextToken = &sh4t8
+
+var ListAutomationRulePreviewResponse = &s4kuL
+var ListAutomationRulePreviewResponse_previewResults = &sBuxn
+var ListAutomationRulePreviewResponse_nextToken = &srwKt
+
+var ListAutomationRulePreviewSummariesRequest = &sZ6Wv
+var ListAutomationRulePreviewSummariesRequest_ruleType = &sWHUX
+var ListAutomationRulePreviewSummariesRequest_organizationScope = &sltdk
+var ListAutomationRulePreviewSummariesRequest_recommendedActionTypes = &s3yb4
+var ListAutomationRulePreviewSummariesRequest_criteria = &s8rjD
+var ListAutomationRulePreviewSummariesRequest_maxResults = &sRejN
+var ListAutomationRulePreviewSummariesRequest_nextToken = &sMXSb
+
+var ListAutomationRulePreviewSummariesResponse = &sUZhi
+var ListAutomationRulePreviewSummariesResponse_previewResultSummaries = &s1b2i
+var ListAutomationRulePreviewSummariesResponse_nextToken = &sUie7
+
+var ListAutomationRulesRequest = &sZhEN
+var ListAutomationRulesRequest_filters = &sLG60
+var ListAutomationRulesRequest_maxResults = &s58iC
+var ListAutomationRulesRequest_nextToken = &sEs1Q
+
+var ListAutomationRulesResponse = &s10ny
+var ListAutomationRulesResponse_automationRules = &sVFNh
+var ListAutomationRulesResponse_nextToken = &sN5Eg
+
+var ListOrganizationalUnitsRequest = &s6dkg
+var ListOrganizationalUnitsRequest_organizationalUnitIds = &scoRT
+var ListOrganizationalUnitsRequest_maxResults = &s8PGm
+var ListOrganizationalUnitsRequest_nextToken = &srSxl
+
+var ListOrganizationalUnitsResponse = &s9BD5
+var ListOrganizationalUnitsResponse_organizationalUnits = &smVL3
+var ListOrganizationalUnitsResponse_nextToken = &sn7VN
+
+var ListOrganizationEnrollmentConfigurationsRequest = &s2nD4
+var ListOrganizationEnrollmentConfigurationsRequest_targetType = &sYDtx
+var ListOrganizationEnrollmentConfigurationsRequest_maxResults = &sX89b
+var ListOrganizationEnrollmentConfigurationsRequest_nextToken = &sdmC0
+
+var ListOrganizationEnrollmentConfigurationsResponse = &sUUUA
+var ListOrganizationEnrollmentConfigurationsResponse_organizationEnrollmentConfigurations = &sDLBr
+var ListOrganizationEnrollmentConfigurationsResponse_nextToken = &sLAQM
+
+var ListRecommendedActionsRequest = &s22DC
+var ListRecommendedActionsRequest_filters = &sRAgm
+var ListRecommendedActionsRequest_organizationalUnitIds = &s4LvE
+var ListRecommendedActionsRequest_maxResults = &sgPhG
+var ListRecommendedActionsRequest_nextToken = &seYJ1
+
+var ListRecommendedActionsResponse = &so7SM
+var ListRecommendedActionsResponse_recommendedActions = &spwKY
+var ListRecommendedActionsResponse_nextToken = &sfJrt
+
+var ListRecommendedActionSummariesRequest = &sXrkY
+var ListRecommendedActionSummariesRequest_filters = &sTiro
+var ListRecommendedActionSummariesRequest_organizationalUnitIds = &s4Qi5
+var ListRecommendedActionSummariesRequest_maxResults = &sQ8Pc
+var ListRecommendedActionSummariesRequest_nextToken = &sZiBu
+
+var ListRecommendedActionSummariesResponse = &sTzSe
+var ListRecommendedActionSummariesResponse_recommendedActionSummaries = &sHwdd
+var ListRecommendedActionSummariesResponse_nextToken = &sGyPH
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var PutOrganizationEnrollmentConfigurationRequest = &slPPZ
+var PutOrganizationEnrollmentConfigurationRequest_target = &sWiIf
+var PutOrganizationEnrollmentConfigurationRequest_organizationRuleMode = &sBdfC
+var PutOrganizationEnrollmentConfigurationRequest_clientToken = &sWnVH
+
+var PutOrganizationEnrollmentConfigurationResponse = &sUxgK
+
+var RollbackAutomationEventRequest = &srKaA
+var RollbackAutomationEventRequest_eventId = &s9ZkI
+var RollbackAutomationEventRequest_clientToken = &sVjBy
+
+var RollbackAutomationEventResponse = &sCrJi
+var RollbackAutomationEventResponse_eventId = &smXjJ
+var RollbackAutomationEventResponse_eventStatus = &sFBq6
+
+var StartAutomationEventRequest = &s7ejt
+var StartAutomationEventRequest_recommendedActionId = &skhaY
+var StartAutomationEventRequest_clientToken = &sK8Lb
+
+var StartAutomationEventResponse = &s5Sla
+var StartAutomationEventResponse_recommendedActionId = &sVrAa
+var StartAutomationEventResponse_eventId = &szTBz
+var StartAutomationEventResponse_eventStatus = &s9huY
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_ruleRevision = &s6eiU
+var TagResourceRequest_tags = &sTwZT
+var TagResourceRequest_clientToken = &swTay
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_ruleRevision = &sYP2i
+var UntagResourceRequest_tagKeys = &s38Ee
+var UntagResourceRequest_clientToken = &sEdlU
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateAutomationRuleRequest = &sZ449
+var UpdateAutomationRuleRequest_ruleArn = &sTQOw
+var UpdateAutomationRuleRequest_ruleRevision = &s47PT
+var UpdateAutomationRuleRequest_name = &sOHYR
+var UpdateAutomationRuleRequest_description = &sLlQS
+var UpdateAutomationRuleRequest_ruleType = &sQGIt
+var UpdateAutomationRuleRequest_organizationConfiguration = &sfueS
+var UpdateAutomationRuleRequest_priority = &s5Zuf
+var UpdateAutomationRuleRequest_recommendedActionTypes = &siaNk
+var UpdateAutomationRuleRequest_criteria = &sSbfQ
+var UpdateAutomationRuleRequest_schedule = &s9Wp4
+var UpdateAutomationRuleRequest_status = &sMyxc
+var UpdateAutomationRuleRequest_clientToken = &sfmBN
+
+var UpdateAutomationRuleResponse = &shSpl
+var UpdateAutomationRuleResponse_ruleArn = &sxpWK
+var UpdateAutomationRuleResponse_ruleRevision = &sIHDC
+var UpdateAutomationRuleResponse_name = &sVcKE
+var UpdateAutomationRuleResponse_description = &sQK1P
+var UpdateAutomationRuleResponse_ruleType = &sD9gO
+var UpdateAutomationRuleResponse_organizationConfiguration = &sxgdV
+var UpdateAutomationRuleResponse_priority = &snd7G
+var UpdateAutomationRuleResponse_recommendedActionTypes = &srmxb
+var UpdateAutomationRuleResponse_criteria = &syXQe
+var UpdateAutomationRuleResponse_schedule = &sJZ5L
+var UpdateAutomationRuleResponse_status = &sBNT6
+var UpdateAutomationRuleResponse_createdTimestamp = &s37RY
+var UpdateAutomationRuleResponse_lastUpdatedTimestamp = &s0b0v
+
+var UpdateEnrollmentConfigurationRequest = &srGPW
+var UpdateEnrollmentConfigurationRequest_status = &sx4G0
+var UpdateEnrollmentConfigurationRequest_clientToken = &soDer
+
+var UpdateEnrollmentConfigurationResponse = &sgufA
+var UpdateEnrollmentConfigurationResponse_status = &sUO2k
+var UpdateEnrollmentConfigurationResponse_statusReason = &sixl2
+var UpdateEnrollmentConfigurationResponse_lastUpdatedTimestamp = &sCdXG
+
+var ComputeOptimizerAutomationService = &smithy.ServiceSchema{Schema: &sw7si, Version: "2025-09-22"}

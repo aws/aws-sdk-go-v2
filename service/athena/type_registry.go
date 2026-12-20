@@ -23,6 +23,10 @@ var TypeRegistry = &smithy.TypeRegistry{
 			Schema: schemas.MetadataException,
 			New:    func() any { return &types.MetadataException{} },
 		},
+		"com.amazonaws.athena#RangeNotSatisfiableException": {
+			Schema: schemas.RangeNotSatisfiableException,
+			New:    func() any { return &types.RangeNotSatisfiableException{} },
+		},
 		"com.amazonaws.athena#ResourceNotFoundException": {
 			Schema: schemas.ResourceNotFoundException,
 			New:    func() any { return &types.ResourceNotFoundException{} },

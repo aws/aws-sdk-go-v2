@@ -5,13 +5,14 @@ package connectcases
 import (
 	"context"
 	"github.com/aws/aws-sdk-go-v2/service/connectcases/schemas"
+	"github.com/aws/aws-sdk-go-v2/service/connectcases/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Deletes a cases template. You can delete up to 100 templates per domain.
+// Deletes a Cases template. You can delete up to 100 templates per domain.
 //
-// After a cases template is deleted:
+// After a Cases template is deleted:
 //
 //   - You can still retrieve the template by calling GetTemplate .
 //
@@ -47,6 +48,10 @@ type DeleteTemplateInput struct {
 	// This member is required.
 	TemplateId *string
 
+	// Specifies how to read templateId . To identify the template by its name, set
+	// this to NAME . The default is ID .
+	IdentifierType types.IdentifierType
+
 	noSmithyDocumentSerde
 }
 
@@ -59,6 +64,9 @@ func (v *DeleteTemplateInput) Serialize(s smithy.ShapeSerializer) {
 func (v *DeleteTemplateInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DomainId != nil {
 		s.WriteString(schemas.DeleteTemplateRequest_domainId, *v.DomainId)
+	}
+	if v.IdentifierType != "" {
+		s.WriteString(schemas.DeleteTemplateRequest_identifierType, string(v.IdentifierType))
 	}
 	if v.TemplateId != nil {
 		s.WriteString(schemas.DeleteTemplateRequest_templateId, *v.TemplateId)

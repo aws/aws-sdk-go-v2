@@ -39,7 +39,8 @@ type ListCostCategoryDefinitionsInput struct {
 	// The date when the cost category was effective.
 	EffectiveOn *string
 
-	// The number of entries a paginated response contains.
+	// The number of entries a paginated response contains. The default is 100. To get
+	// the next page of results, use NextToken .
 	MaxResults *int32
 
 	// The token to retrieve the next set of results. Amazon Web Services provides the
@@ -50,8 +51,9 @@ type ListCostCategoryDefinitionsInput struct {
 	//  Filter cost category definitions that are supported by given resource types
 	// based on the latest version. If the filter is present, the result only includes
 	// Cost Categories that supports input resource type. If the filter isn't provided,
-	// no filtering is applied. The valid values are billing:rispgroupsharing and
-	// billing:billingview .
+	// no filtering is applied. The valid values are billing:rispgroupsharing ,
+	// billing:billingview , billing:creditsharing , billing:benefitlevelsharing , and
+	// billing:benefitgroupsharing .
 	SupportedResourceTypes []string
 
 	noSmithyDocumentSerde
@@ -73,7 +75,9 @@ func (v *ListCostCategoryDefinitionsInput) SerializeMembers(s smithy.ShapeSerial
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListCostCategoryDefinitionsRequest_NextToken, *v.NextToken)
 	}
-	serializeResourceTypesFilterInput(s, schemas.ListCostCategoryDefinitionsRequest_SupportedResourceTypes, v.SupportedResourceTypes)
+	if v.SupportedResourceTypes != nil {
+		serializeResourceTypesFilterInput(s, schemas.ListCostCategoryDefinitionsRequest_SupportedResourceTypes, v.SupportedResourceTypes)
+	}
 }
 
 type ListCostCategoryDefinitionsOutput struct {
@@ -100,7 +104,9 @@ func (v *ListCostCategoryDefinitionsOutput) Serialize(s smithy.ShapeSerializer) 
 }
 
 func (v *ListCostCategoryDefinitionsOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCostCategoryReferencesList(s, schemas.ListCostCategoryDefinitionsResponse_CostCategoryReferences, v.CostCategoryReferences)
+	if v.CostCategoryReferences != nil {
+		serializeCostCategoryReferencesList(s, schemas.ListCostCategoryDefinitionsResponse_CostCategoryReferences, v.CostCategoryReferences)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListCostCategoryDefinitionsResponse_NextToken, *v.NextToken)
 	}
@@ -158,7 +164,8 @@ func (c *Client) addOperationListCostCategoryDefinitionsMiddlewares(stack *middl
 // ListCostCategoryDefinitionsPaginatorOptions is the paginator options for
 // ListCostCategoryDefinitions
 type ListCostCategoryDefinitionsPaginatorOptions struct {
-	// The number of entries a paginated response contains.
+	// The number of entries a paginated response contains. The default is 100. To get
+	// the next page of results, use NextToken .
 	Limit int32
 
 	// Set to true if pagination should stop if the service returns a pagination token

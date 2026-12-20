@@ -1,6 +1,5 @@
-POST /
+POST /workgroups/__WorkGroup__/notebooks/list
 
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.ListNotebookMetadata
+Content-Type: application/json
 
-{"Filters":{"Name":"__Name__"},"MaxResults":1,"NextToken":"__NextToken__","WorkGroup":"__WorkGroup__"}
+{"Filters":{"Name":"__Name__"},"MaxResults":1,"NextToken":"__NextToken__"}

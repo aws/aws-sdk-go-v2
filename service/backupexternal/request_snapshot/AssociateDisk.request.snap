@@ -1,0 +1,5 @@
+POST /appliances/appliance/__ApplianceArn__/node/__NodeArn__/associate-disk
+
+Content-Type: application/json
+
+{"DiskIdentifier":"__DiskIdentifier__","DiskType":"DATA"}

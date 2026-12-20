@@ -11,8 +11,7 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-//	Lists all in-progress, completed, or failed EngagementFromOpportunity tasks
-//
+// Lists all in-progress, completed, or failed EngagementFromOpportunity tasks
 // that were initiated by the caller's account.
 func (c *Client) ListEngagementFromOpportunityTasks(ctx context.Context, params *ListEngagementFromOpportunityTasksInput, optFns ...func(*Options)) (*ListEngagementFromOpportunityTasksOutput, error) {
 	if params == nil {
@@ -29,9 +28,11 @@ func (c *Client) ListEngagementFromOpportunityTasks(ctx context.Context, params 
 	return out, nil
 }
 
+// Contains the request parameters for the ListEngagementFromOpportunityTasks
+// operation.
 type ListEngagementFromOpportunityTasksInput struct {
 
-	//  Specifies the catalog related to the request. Valid values are:
+	// Specifies the catalog related to the request. Valid values are:
 	//
 	//   - AWS: Retrieves the request from the production AWS environment.
 	//
@@ -41,17 +42,17 @@ type ListEngagementFromOpportunityTasksInput struct {
 	// This member is required.
 	Catalog *string
 
-	//  Filters tasks by the identifiers of the engagements they created or are
+	// Filters tasks by the identifiers of the engagements they created or are
 	// associated with.
 	EngagementIdentifier []string
 
-	//  Specifies the maximum number of results to return in a single page of the
+	// Specifies the maximum number of results to return in a single page of the
 	// response.Use this parameter to control the number of items returned in each
 	// request, which can be useful for performance tuning and managing large result
 	// sets.
 	MaxResults *int32
 
-	//  The token for requesting the next page of results. This value is obtained from
+	// The token for requesting the next page of results. This value is obtained from
 	// the NextToken field in the response of a previous call to this API. Use this
 	// parameter for pagination when the result set spans multiple pages.
 	NextToken *string
@@ -63,7 +64,7 @@ type ListEngagementFromOpportunityTasksInput struct {
 	// order the tasks based on specific attributes.
 	Sort *types.ListTasksSortBase
 
-	//  Filters tasks by their unique identifiers. Use this when you want to retrieve
+	// Filters tasks by their unique identifiers. Use this when you want to retrieve
 	// information about specific tasks.
 	TaskIdentifier []string
 
@@ -84,26 +85,36 @@ func (v *ListEngagementFromOpportunityTasksInput) SerializeMembers(s smithy.Shap
 	if v.Catalog != nil {
 		s.WriteString(schemas.ListEngagementFromOpportunityTasksRequest_Catalog, *v.Catalog)
 	}
-	serializeEngagementIdentifiers(s, schemas.ListEngagementFromOpportunityTasksRequest_EngagementIdentifier, v.EngagementIdentifier)
+	if v.EngagementIdentifier != nil {
+		serializeEngagementIdentifiers(s, schemas.ListEngagementFromOpportunityTasksRequest_EngagementIdentifier, v.EngagementIdentifier)
+	}
 	if v.MaxResults != nil {
 		s.WriteInt32(schemas.ListEngagementFromOpportunityTasksRequest_MaxResults, *v.MaxResults)
 	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListEngagementFromOpportunityTasksRequest_NextToken, *v.NextToken)
 	}
-	serializeOpportunityIdentifiers(s, schemas.ListEngagementFromOpportunityTasksRequest_OpportunityIdentifier, v.OpportunityIdentifier)
+	if v.OpportunityIdentifier != nil {
+		serializeOpportunityIdentifiers(s, schemas.ListEngagementFromOpportunityTasksRequest_OpportunityIdentifier, v.OpportunityIdentifier)
+	}
 	if v.Sort != nil {
 		s.WriteStruct(schemas.ListEngagementFromOpportunityTasksRequest_Sort)
 		v.Sort.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTaskIdentifiers(s, schemas.ListEngagementFromOpportunityTasksRequest_TaskIdentifier, v.TaskIdentifier)
-	serializeTaskStatuses(s, schemas.ListEngagementFromOpportunityTasksRequest_TaskStatus, v.TaskStatus)
+	if v.TaskIdentifier != nil {
+		serializeTaskIdentifiers(s, schemas.ListEngagementFromOpportunityTasksRequest_TaskIdentifier, v.TaskIdentifier)
+	}
+	if v.TaskStatus != nil {
+		serializeTaskStatuses(s, schemas.ListEngagementFromOpportunityTasksRequest_TaskStatus, v.TaskStatus)
+	}
 }
 
+// Contains the response that the ListEngagementFromOpportunityTasks action
+// returns.
 type ListEngagementFromOpportunityTasksOutput struct {
 
-	//  A token used for pagination to retrieve the next page of results. If there are
+	// A token used for pagination to retrieve the next page of results. If there are
 	// more results available, this field will contain a token that can be used in a
 	// subsequent API call to retrieve the next page. If there are no more results,
 	// this field will be null or an empty string.
@@ -129,7 +140,9 @@ func (v *ListEngagementFromOpportunityTasksOutput) SerializeMembers(s smithy.Sha
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListEngagementFromOpportunityTasksResponse_NextToken, *v.NextToken)
 	}
-	serializeListEngagementFromOpportunityTaskSummaries(s, schemas.ListEngagementFromOpportunityTasksResponse_TaskSummaries, v.TaskSummaries)
+	if v.TaskSummaries != nil {
+		serializeListEngagementFromOpportunityTaskSummaries(s, schemas.ListEngagementFromOpportunityTasksResponse_TaskSummaries, v.TaskSummaries)
+	}
 }
 func (v *ListEngagementFromOpportunityTasksOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ListEngagementFromOpportunityTasksResponse, func(s *smithy.Schema) error {
@@ -187,7 +200,7 @@ func (c *Client) addOperationListEngagementFromOpportunityTasksMiddlewares(stack
 // ListEngagementFromOpportunityTasksPaginatorOptions is the paginator options for
 // ListEngagementFromOpportunityTasks
 type ListEngagementFromOpportunityTasksPaginatorOptions struct {
-	//  Specifies the maximum number of results to return in a single page of the
+	// Specifies the maximum number of results to return in a single page of the
 	// response.Use this parameter to control the number of items returned in each
 	// request, which can be useful for performance tuning and managing large result
 	// sets.

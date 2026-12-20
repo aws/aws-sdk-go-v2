@@ -55,6 +55,9 @@ const (
 	AggregationResourceTypeMicrosoftComputeVirtualMachines                  AggregationResourceType = "Microsoft.Compute/virtualMachines"
 	AggregationResourceTypeMicrosoftContainerRegistryRegistryContainerImage AggregationResourceType = "Microsoft.ContainerRegistry/registry/containerImage"
 	AggregationResourceTypeMicrosoftWebSites                                AggregationResourceType = "Microsoft.Web/sites"
+	AggregationResourceTypeCloudfunctionsGoogleapisComFunction              AggregationResourceType = "cloudfunctions.googleapis.com/Function"
+	AggregationResourceTypeComputeGoogleapisComInstance                     AggregationResourceType = "compute.googleapis.com/Instance"
+	AggregationResourceTypeArtifactregistryGoogleapisComDockerImage         AggregationResourceType = "artifactregistry.googleapis.com/DockerImage"
 )
 
 // Values returns all known values for AggregationResourceType. Note that this can
@@ -70,6 +73,9 @@ func (AggregationResourceType) Values() []AggregationResourceType {
 		"Microsoft.Compute/virtualMachines",
 		"Microsoft.ContainerRegistry/registry/containerImage",
 		"Microsoft.Web/sites",
+		"cloudfunctions.googleapis.com/Function",
+		"compute.googleapis.com/Instance",
+		"artifactregistry.googleapis.com/DockerImage",
 	}
 }
 
@@ -115,6 +121,73 @@ func (AggregationType) Values() []AggregationType {
 		"VM_INSTANCE",
 		"CONTAINER_IMAGE",
 		"SERVERLESS_FUNCTION",
+	}
+}
+
+type AmiConfigurationStatus string
+
+// Enum values for AmiConfigurationStatus
+const (
+	AmiConfigurationStatusSuccess AmiConfigurationStatus = "SUCCESS"
+	AmiConfigurationStatusPending AmiConfigurationStatus = "PENDING"
+	AmiConfigurationStatusFailed  AmiConfigurationStatus = "FAILED"
+)
+
+// Values returns all known values for AmiConfigurationStatus. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AmiConfigurationStatus) Values() []AmiConfigurationStatus {
+	return []AmiConfigurationStatus{
+		"SUCCESS",
+		"PENDING",
+		"FAILED",
+	}
+}
+
+type AmiScanDuration string
+
+// Enum values for AmiScanDuration
+const (
+	AmiScanDurationDays180 AmiScanDuration = "DAYS_180"
+	AmiScanDurationDays90  AmiScanDuration = "DAYS_90"
+	AmiScanDurationDays60  AmiScanDuration = "DAYS_60"
+	AmiScanDurationDays30  AmiScanDuration = "DAYS_30"
+	AmiScanDurationDays14  AmiScanDuration = "DAYS_14"
+	AmiScanDurationDays7   AmiScanDuration = "DAYS_7"
+)
+
+// Values returns all known values for AmiScanDuration. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AmiScanDuration) Values() []AmiScanDuration {
+	return []AmiScanDuration{
+		"DAYS_180",
+		"DAYS_90",
+		"DAYS_60",
+		"DAYS_30",
+		"DAYS_14",
+		"DAYS_7",
+	}
+}
+
+type AmiScanMode string
+
+// Enum values for AmiScanMode
+const (
+	AmiScanModeScanAll        AmiScanMode = "SCAN_ALL"
+	AmiScanModeTargetScanning AmiScanMode = "TARGET_SCANNING"
+)
+
+// Values returns all known values for AmiScanMode. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AmiScanMode) Values() []AmiScanMode {
+	return []AmiScanMode{
+		"SCAN_ALL",
+		"TARGET_SCANNING",
 	}
 }
 
@@ -644,6 +717,7 @@ type CloudProvider string
 const (
 	CloudProviderAws           CloudProvider = "AWS"
 	CloudProviderAzure         CloudProvider = "AZURE"
+	CloudProviderGcp           CloudProvider = "GCP"
 	CloudProviderNotApplicable CloudProvider = "NOT_APPLICABLE"
 )
 
@@ -655,6 +729,7 @@ func (CloudProvider) Values() []CloudProvider {
 	return []CloudProvider{
 		"AWS",
 		"AZURE",
+		"GCP",
 		"NOT_APPLICABLE",
 	}
 }
@@ -786,6 +861,7 @@ type ConnectorCloudProvider string
 // Enum values for ConnectorCloudProvider
 const (
 	ConnectorCloudProviderAzure ConnectorCloudProvider = "AZURE"
+	ConnectorCloudProviderGcp   ConnectorCloudProvider = "GCP"
 )
 
 // Values returns all known values for ConnectorCloudProvider. Note that this can
@@ -795,6 +871,7 @@ const (
 func (ConnectorCloudProvider) Values() []ConnectorCloudProvider {
 	return []ConnectorCloudProvider{
 		"AZURE",
+		"GCP",
 	}
 }
 
@@ -995,6 +1072,11 @@ const (
 	CoverageResourceTypeMicrosoftContainerRegistryRegistryContainerRepository CoverageResourceType = "Microsoft.ContainerRegistry/registry/containerRepository"
 	CoverageResourceTypeMicrosoftWebSites                                     CoverageResourceType = "Microsoft.Web/sites"
 	CoverageResourceTypeMicrosoftContainerRegistryRegistries                  CoverageResourceType = "Microsoft.ContainerRegistry/registries"
+	CoverageResourceTypeMachineImage                                          CoverageResourceType = "MACHINE_IMAGE"
+	CoverageResourceTypeCloudfunctionsGoogleapisComFunction                   CoverageResourceType = "cloudfunctions.googleapis.com/Function"
+	CoverageResourceTypeComputeGoogleapisComInstance                          CoverageResourceType = "compute.googleapis.com/Instance"
+	CoverageResourceTypeArtifactregistryGoogleapisComRepository               CoverageResourceType = "artifactregistry.googleapis.com/Repository"
+	CoverageResourceTypeArtifactregistryGoogleapisComDockerImage              CoverageResourceType = "artifactregistry.googleapis.com/DockerImage"
 )
 
 // Values returns all known values for CoverageResourceType. Note that this can be
@@ -1013,6 +1095,11 @@ func (CoverageResourceType) Values() []CoverageResourceType {
 		"Microsoft.ContainerRegistry/registry/containerRepository",
 		"Microsoft.Web/sites",
 		"Microsoft.ContainerRegistry/registries",
+		"MACHINE_IMAGE",
+		"cloudfunctions.googleapis.com/Function",
+		"compute.googleapis.com/Instance",
+		"artifactregistry.googleapis.com/Repository",
+		"artifactregistry.googleapis.com/DockerImage",
 	}
 }
 
@@ -1626,6 +1713,7 @@ const (
 	FreeTrialTypeVm                 FreeTrialType = "VM"
 	FreeTrialTypeContainerImage     FreeTrialType = "CONTAINER_IMAGE"
 	FreeTrialTypeServerlessFunction FreeTrialType = "SERVERLESS_FUNCTION"
+	FreeTrialTypeMachineImage       FreeTrialType = "MACHINE_IMAGE"
 )
 
 // Values returns all known values for FreeTrialType. Note that this can be
@@ -1642,6 +1730,7 @@ func (FreeTrialType) Values() []FreeTrialType {
 		"VM",
 		"CONTAINER_IMAGE",
 		"SERVERLESS_FUNCTION",
+		"MACHINE_IMAGE",
 	}
 }
 
@@ -1720,11 +1809,17 @@ type IntegrationStatus string
 
 // Enum values for IntegrationStatus
 const (
-	IntegrationStatusPending    IntegrationStatus = "PENDING"
-	IntegrationStatusInProgress IntegrationStatus = "IN_PROGRESS"
-	IntegrationStatusActive     IntegrationStatus = "ACTIVE"
-	IntegrationStatusInactive   IntegrationStatus = "INACTIVE"
-	IntegrationStatusDisabling  IntegrationStatus = "DISABLING"
+	IntegrationStatusPending                          IntegrationStatus = "PENDING"
+	IntegrationStatusInProgress                       IntegrationStatus = "IN_PROGRESS"
+	IntegrationStatusActive                           IntegrationStatus = "ACTIVE"
+	IntegrationStatusInactive                         IntegrationStatus = "INACTIVE"
+	IntegrationStatusDisabling                        IntegrationStatus = "DISABLING"
+	IntegrationStatusEstablishingConnectionInProgress IntegrationStatus = "ESTABLISHING_CONNECTION_IN_PROGRESS"
+	IntegrationStatusEstablishingConnectionCompleted  IntegrationStatus = "ESTABLISHING_CONNECTION_COMPLETED"
+	IntegrationStatusEstablishingConnectionFailed     IntegrationStatus = "ESTABLISHING_CONNECTION_FAILED"
+	IntegrationStatusPendingManifestCode              IntegrationStatus = "PENDING_MANIFEST_CODE"
+	IntegrationStatusDeleteInProgress                 IntegrationStatus = "DELETE_IN_PROGRESS"
+	IntegrationStatusDeleteFailed                     IntegrationStatus = "DELETE_FAILED"
 )
 
 // Values returns all known values for IntegrationStatus. Note that this can be
@@ -1738,6 +1833,12 @@ func (IntegrationStatus) Values() []IntegrationStatus {
 		"ACTIVE",
 		"INACTIVE",
 		"DISABLING",
+		"ESTABLISHING_CONNECTION_IN_PROGRESS",
+		"ESTABLISHING_CONNECTION_COMPLETED",
+		"ESTABLISHING_CONNECTION_FAILED",
+		"PENDING_MANIFEST_CODE",
+		"DELETE_IN_PROGRESS",
+		"DELETE_FAILED",
 	}
 }
 
@@ -1745,8 +1846,9 @@ type IntegrationType string
 
 // Enum values for IntegrationType
 const (
-	IntegrationTypeGitlabSelfManaged IntegrationType = "GITLAB_SELF_MANAGED"
-	IntegrationTypeGithub            IntegrationType = "GITHUB"
+	IntegrationTypeGitlabSelfManaged      IntegrationType = "GITLAB_SELF_MANAGED"
+	IntegrationTypeGithub                 IntegrationType = "GITHUB"
+	IntegrationTypeGithubEnterpriseServer IntegrationType = "GITHUB_ENTERPRISE_SERVER"
 )
 
 // Values returns all known values for IntegrationType. Note that this can be
@@ -1757,6 +1859,7 @@ func (IntegrationType) Values() []IntegrationType {
 	return []IntegrationType{
 		"GITLAB_SELF_MANAGED",
 		"GITHUB",
+		"GITHUB_ENTERPRISE_SERVER",
 	}
 }
 
@@ -1844,6 +1947,27 @@ func (ListCisScansSortBy) Values() []ListCisScansSortBy {
 	}
 }
 
+type MachineImagePlatform string
+
+// Enum values for MachineImagePlatform
+const (
+	MachineImagePlatformWindows MachineImagePlatform = "WINDOWS"
+	MachineImagePlatformLinux   MachineImagePlatform = "LINUX"
+	MachineImagePlatformUnknown MachineImagePlatform = "UNKNOWN"
+)
+
+// Values returns all known values for MachineImagePlatform. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (MachineImagePlatform) Values() []MachineImagePlatform {
+	return []MachineImagePlatform{
+		"WINDOWS",
+		"LINUX",
+		"UNKNOWN",
+	}
+}
+
 type MapComparison string
 
 // Enum values for MapComparison
@@ -1877,6 +2001,71 @@ func (NetworkProtocol) Values() []NetworkProtocol {
 	return []NetworkProtocol{
 		"TCP",
 		"UDP",
+	}
+}
+
+type OnDemandResourceType string
+
+// Enum values for OnDemandResourceType
+const (
+	OnDemandResourceTypeAmi OnDemandResourceType = "AMI"
+)
+
+// Values returns all known values for OnDemandResourceType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (OnDemandResourceType) Values() []OnDemandResourceType {
+	return []OnDemandResourceType{
+		"AMI",
+	}
+}
+
+type OnDemandScanStatus string
+
+// Enum values for OnDemandScanStatus
+const (
+	OnDemandScanStatusInProgress OnDemandScanStatus = "IN_PROGRESS"
+	OnDemandScanStatusSuccessful OnDemandScanStatus = "SUCCESSFUL"
+	OnDemandScanStatusFailed     OnDemandScanStatus = "FAILED"
+)
+
+// Values returns all known values for OnDemandScanStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (OnDemandScanStatus) Values() []OnDemandScanStatus {
+	return []OnDemandScanStatus{
+		"IN_PROGRESS",
+		"SUCCESSFUL",
+		"FAILED",
+	}
+}
+
+type OnDemandScanStatusReason string
+
+// Enum values for OnDemandScanStatusReason
+const (
+	OnDemandScanStatusReasonAccessDenied                          OnDemandScanStatusReason = "ACCESS_DENIED"
+	OnDemandScanStatusReasonInternalError                         OnDemandScanStatusReason = "INTERNAL_ERROR"
+	OnDemandScanStatusReasonStorageLimitExceeded                  OnDemandScanStatusReason = "STORAGE_LIMIT_EXCEEDED"
+	OnDemandScanStatusReasonExtractionCollectionTimeLimitExceeded OnDemandScanStatusReason = "EXTRACTION_COLLECTION_TIME_LIMIT_EXCEEDED"
+	OnDemandScanStatusReasonUnsupportedOs                         OnDemandScanStatusReason = "UNSUPPORTED_OS"
+	OnDemandScanStatusReasonResourceTerminated                    OnDemandScanStatusReason = "RESOURCE_TERMINATED"
+)
+
+// Values returns all known values for OnDemandScanStatusReason. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (OnDemandScanStatusReason) Values() []OnDemandScanStatusReason {
+	return []OnDemandScanStatusReason{
+		"ACCESS_DENIED",
+		"INTERNAL_ERROR",
+		"STORAGE_LIMIT_EXCEEDED",
+		"EXTRACTION_COLLECTION_TIME_LIMIT_EXCEEDED",
+		"UNSUPPORTED_OS",
+		"RESOURCE_TERMINATED",
 	}
 }
 
@@ -2038,6 +2227,7 @@ type Provider string
 const (
 	ProviderAws   Provider = "AWS"
 	ProviderAzure Provider = "AZURE"
+	ProviderGcp   Provider = "GCP"
 )
 
 // Values returns all known values for Provider. Note that this can be expanded in
@@ -2048,6 +2238,7 @@ func (Provider) Values() []Provider {
 	return []Provider{
 		"AWS",
 		"AZURE",
+		"GCP",
 	}
 }
 
@@ -2065,6 +2256,53 @@ const (
 func (ProviderComparison) Values() []ProviderComparison {
 	return []ProviderComparison{
 		"EQUALS",
+	}
+}
+
+type PurlQualifierKey string
+
+// Enum values for PurlQualifierKey
+const (
+	PurlQualifierKeyArch                 PurlQualifierKey = "arch"
+	PurlQualifierKeyCollector            PurlQualifierKey = "collector"
+	PurlQualifierKeyDevDependency        PurlQualifierKey = "dev_dependency"
+	PurlQualifierKeyDistro               PurlQualifierKey = "distro"
+	PurlQualifierKeyEpoch                PurlQualifierKey = "epoch"
+	PurlQualifierKeyGoToolchain          PurlQualifierKey = "go_toolchain"
+	PurlQualifierKeyHardened             PurlQualifierKey = "hardened"
+	PurlQualifierKeyPrivate              PurlQualifierKey = "private"
+	PurlQualifierKeyRustToolchain        PurlQualifierKey = "rust_toolchain"
+	PurlQualifierKeyScope                PurlQualifierKey = "scope"
+	PurlQualifierKeySkipChromiumDownload PurlQualifierKey = "skip_chromium_download"
+	PurlQualifierKeySource               PurlQualifierKey = "source"
+	PurlQualifierKeyStream               PurlQualifierKey = "stream"
+	PurlQualifierKeyTransitiveDependency PurlQualifierKey = "transitive_dependency"
+	PurlQualifierKeyUnresolved           PurlQualifierKey = "unresolved"
+	PurlQualifierKeyVendor               PurlQualifierKey = "vendor"
+)
+
+// Values returns all known values for PurlQualifierKey. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PurlQualifierKey) Values() []PurlQualifierKey {
+	return []PurlQualifierKey{
+		"arch",
+		"collector",
+		"dev_dependency",
+		"distro",
+		"epoch",
+		"go_toolchain",
+		"hardened",
+		"private",
+		"rust_toolchain",
+		"scope",
+		"skip_chromium_download",
+		"source",
+		"stream",
+		"transitive_dependency",
+		"unresolved",
+		"vendor",
 	}
 }
 
@@ -2249,6 +2487,10 @@ const (
 	ResourceTypeMicrosoftComputeVirtualMachines                  ResourceType = "Microsoft.Compute/virtualMachines"
 	ResourceTypeMicrosoftContainerRegistryRegistryContainerImage ResourceType = "Microsoft.ContainerRegistry/registry/containerImage"
 	ResourceTypeMicrosoftWebSites                                ResourceType = "Microsoft.Web/sites"
+	ResourceTypeMachineImage                                     ResourceType = "MACHINE_IMAGE"
+	ResourceTypeCloudfunctionsGoogleapisComFunction              ResourceType = "cloudfunctions.googleapis.com/Function"
+	ResourceTypeComputeGoogleapisComInstance                     ResourceType = "compute.googleapis.com/Instance"
+	ResourceTypeArtifactregistryGoogleapisComDockerImage         ResourceType = "artifactregistry.googleapis.com/DockerImage"
 )
 
 // Values returns all known values for ResourceType. Note that this can be
@@ -2265,6 +2507,10 @@ func (ResourceType) Values() []ResourceType {
 		"Microsoft.Compute/virtualMachines",
 		"Microsoft.ContainerRegistry/registry/containerImage",
 		"Microsoft.Web/sites",
+		"MACHINE_IMAGE",
+		"cloudfunctions.googleapis.com/Function",
+		"compute.googleapis.com/Instance",
+		"artifactregistry.googleapis.com/DockerImage",
 	}
 }
 
@@ -2319,6 +2565,13 @@ const (
 	RuntimeNodejs22X    Runtime = "NODEJS_22_X"
 	RuntimeJava21       Runtime = "JAVA_21"
 	RuntimeJava25       Runtime = "JAVA_25"
+	RuntimePython312    Runtime = "PYTHON_3_12"
+	RuntimePython313    Runtime = "PYTHON_3_13"
+	RuntimePython314    Runtime = "PYTHON_3_14"
+	RuntimeRuby33       Runtime = "RUBY_3_3"
+	RuntimeDotnet8      Runtime = "DOTNET_8"
+	RuntimeNodejs20X    Runtime = "NODEJS_20_X"
+	RuntimeNodejs26X    Runtime = "NODEJS_26_X"
 )
 
 // Values returns all known values for Runtime. Note that this can be expanded in
@@ -2353,6 +2606,77 @@ func (Runtime) Values() []Runtime {
 		"NODEJS_22_X",
 		"JAVA_21",
 		"JAVA_25",
+		"PYTHON_3_12",
+		"PYTHON_3_13",
+		"PYTHON_3_14",
+		"RUBY_3_3",
+		"DOTNET_8",
+		"NODEJS_20_X",
+		"NODEJS_26_X",
+	}
+}
+
+type RuntimeReachability string
+
+// Enum values for RuntimeReachability
+const (
+	RuntimeReachabilityReachable    RuntimeReachability = "REACHABLE"
+	RuntimeReachabilityNotReachable RuntimeReachability = "NOT_REACHABLE"
+	RuntimeReachabilityUnknown      RuntimeReachability = "UNKNOWN"
+)
+
+// Values returns all known values for RuntimeReachability. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RuntimeReachability) Values() []RuntimeReachability {
+	return []RuntimeReachability{
+		"REACHABLE",
+		"NOT_REACHABLE",
+		"UNKNOWN",
+	}
+}
+
+type RuntimeReachabilityComparison string
+
+// Enum values for RuntimeReachabilityComparison
+const (
+	RuntimeReachabilityComparisonEquals    RuntimeReachabilityComparison = "EQUALS"
+	RuntimeReachabilityComparisonNotEquals RuntimeReachabilityComparison = "NOT_EQUALS"
+)
+
+// Values returns all known values for RuntimeReachabilityComparison. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RuntimeReachabilityComparison) Values() []RuntimeReachabilityComparison {
+	return []RuntimeReachabilityComparison{
+		"EQUALS",
+		"NOT_EQUALS",
+	}
+}
+
+type RuntimeReachabilityReason string
+
+// Enum values for RuntimeReachabilityReason
+const (
+	RuntimeReachabilityReasonPackageInDockerfileWorkloadPath    RuntimeReachabilityReason = "PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH"
+	RuntimeReachabilityReasonPackageNotInDockerfileWorkloadPath RuntimeReachabilityReason = "PACKAGE_NOT_IN_DOCKERFILE_WORKLOAD_PATH"
+	RuntimeReachabilityReasonProcessObservedInEc2Runtime        RuntimeReachabilityReason = "PROCESS_OBSERVED_IN_EC2_RUNTIME"
+	RuntimeReachabilityReasonProcessNotObservedInEc2Runtime     RuntimeReachabilityReason = "PROCESS_NOT_OBSERVED_IN_EC2_RUNTIME"
+)
+
+// Values returns all known values for RuntimeReachabilityReason. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RuntimeReachabilityReason) Values() []RuntimeReachabilityReason {
+	return []RuntimeReachabilityReason{
+		"PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH",
+		"PACKAGE_NOT_IN_DOCKERFILE_WORKLOAD_PATH",
+		"PROCESS_OBSERVED_IN_EC2_RUNTIME",
+		"PROCESS_NOT_OBSERVED_IN_EC2_RUNTIME",
 	}
 }
 
@@ -2395,6 +2719,25 @@ func (ScanMode) Values() []ScanMode {
 		"EC2_AGENTLESS",
 		"EC2_INSPECTOR_AGENT_BASED",
 		"VM_INSPECTOR_AGENT_BASED",
+	}
+}
+
+type ScanSource string
+
+// Enum values for ScanSource
+const (
+	ScanSourceInstanceScan     ScanSource = "INSTANCE_SCAN"
+	ScanSourceMachineImageScan ScanSource = "MACHINE_IMAGE_SCAN"
+)
+
+// Values returns all known values for ScanSource. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ScanSource) Values() []ScanSource {
+	return []ScanSource{
+		"INSTANCE_SCAN",
+		"MACHINE_IMAGE_SCAN",
 	}
 }
 
@@ -2457,6 +2800,9 @@ const (
 	ScanStatusReasonUnsupportedCodeArtifacts                     ScanStatusReason = "UNSUPPORTED_CODE_ARTIFACTS"
 	ScanStatusReasonResourceUnmanaged                            ScanStatusReason = "RESOURCE_UNMANAGED"
 	ScanStatusReasonResourceStopped                              ScanStatusReason = "RESOURCE_STOPPED"
+	ScanStatusReasonExtractionCollectionTimeLimitExceeded        ScanStatusReason = "EXTRACTION_COLLECTION_TIME_LIMIT_EXCEEDED"
+	ScanStatusReasonStorageLimitExceeded                         ScanStatusReason = "STORAGE_LIMIT_EXCEEDED"
+	ScanStatusReasonInvalidArtifact                              ScanStatusReason = "INVALID_ARTIFACT"
 )
 
 // Values returns all known values for ScanStatusReason. Note that this can be
@@ -2501,6 +2847,9 @@ func (ScanStatusReason) Values() []ScanStatusReason {
 		"UNSUPPORTED_CODE_ARTIFACTS",
 		"RESOURCE_UNMANAGED",
 		"RESOURCE_STOPPED",
+		"EXTRACTION_COLLECTION_TIME_LIMIT_EXCEEDED",
+		"STORAGE_LIMIT_EXCEEDED",
+		"INVALID_ARTIFACT",
 	}
 }
 
@@ -2554,6 +2903,8 @@ type ScopeType string
 const (
 	ScopeTypeTenant       ScopeType = "TENANT"
 	ScopeTypeSubscription ScopeType = "SUBSCRIPTION"
+	ScopeTypeOrganization ScopeType = "ORGANIZATION"
+	ScopeTypeProject      ScopeType = "PROJECT"
 )
 
 // Values returns all known values for ScopeType. Note that this can be expanded
@@ -2564,6 +2915,8 @@ func (ScopeType) Values() []ScopeType {
 	return []ScopeType{
 		"TENANT",
 		"SUBSCRIPTION",
+		"ORGANIZATION",
+		"PROJECT",
 	}
 }
 
@@ -2830,6 +3183,12 @@ const (
 	UsageTypeAzureContainerImageRescan      UsageType = "AZURE_CONTAINER_IMAGE_RESCAN"
 	UsageTypeAzureVmAgentBasedInstanceHours UsageType = "AZURE_VM_AGENT_BASED_INSTANCE_HOURS"
 	UsageTypeAzureServerlessFunctionHours   UsageType = "AZURE_SERVERLESS_FUNCTION_HOURS"
+	UsageTypeEc2AmiHours                    UsageType = "EC2_AMI_HOURS"
+	UsageTypeEc2AmiOneShotScan              UsageType = "EC2_AMI_ONE_SHOT_SCAN"
+	UsageTypeGcpVmAgentBasedInstanceHours   UsageType = "GCP_VM_AGENT_BASED_INSTANCE_HOURS"
+	UsageTypeGcpCloudRunHours               UsageType = "GCP_CLOUD_RUN_HOURS"
+	UsageTypeGcpContainerImageInitialScan   UsageType = "GCP_CONTAINER_IMAGE_INITIAL_SCAN"
+	UsageTypeGcpContainerImageRescan        UsageType = "GCP_CONTAINER_IMAGE_RESCAN"
 )
 
 // Values returns all known values for UsageType. Note that this can be expanded
@@ -2851,6 +3210,12 @@ func (UsageType) Values() []UsageType {
 		"AZURE_CONTAINER_IMAGE_RESCAN",
 		"AZURE_VM_AGENT_BASED_INSTANCE_HOURS",
 		"AZURE_SERVERLESS_FUNCTION_HOURS",
+		"EC2_AMI_HOURS",
+		"EC2_AMI_ONE_SHOT_SCAN",
+		"GCP_VM_AGENT_BASED_INSTANCE_HOURS",
+		"GCP_CLOUD_RUN_HOURS",
+		"GCP_CONTAINER_IMAGE_INITIAL_SCAN",
+		"GCP_CONTAINER_IMAGE_RESCAN",
 	}
 }
 

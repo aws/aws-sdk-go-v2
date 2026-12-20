@@ -1,0 +1,5 @@
+PUT /apps/__AppId__/plans/__PlanId__
+
+Content-Type: application/json
+
+{"definition":{"billingCycle":"MONTHLY","description":"__Description__","includedQuotas":{"key0":{"flat":{"includedQuantity":1,"maxQuantity":1,"overagePolicy":"NO_OVERAGE_THROTTLE","overagePrice":{"amount":"__Amount__","currencyCode":"__CurrencyCode__"},"tieredOverage":{"semantics":"GRADUATED","tiers":[{"firstUnit":1,"lastUnit":1,"unitPrice":{"amount":"__Amount__","currencyCode":"__CurrencyCode__"}},{"firstUnit":1,"lastUnit":1,"unitPrice":{"amount":"__Amount__","currencyCode":"__CurrencyCode__"}}]}}}},"name":"__Name__","paymentFailurePolicy":{"downgradeToPlanId":"__DowngradeToPlanId__","retryAttempts":1,"retryWindowDays":1},"subscriptionPrice":{"amount":"__Amount__","currencyCode":"__CurrencyCode__"},"taxCode":"__TaxCode__"}}

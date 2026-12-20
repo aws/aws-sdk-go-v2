@@ -99,6 +99,12 @@ type DescribeChannelOutput struct {
 	// Specification of network and file inputs for this channel
 	InputSpecification *types.InputSpecification
 
+	// Specification of the JPEG XS (TR-07) input for this channel. This field is
+	// present only on a channel that ingests JPEG XS video in an MPEG-2 transport
+	// stream. Such a channel uses this specification instead of inputSpecification,
+	// and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
+	JpegXsInputSpecification *types.JpegXsInputSpecification
+
 	// Linked Channel Settings for this channel.
 	LinkedChannelSettings *types.DescribeLinkedChannelSettings
 
@@ -163,9 +169,15 @@ func (v *DescribeChannelOutput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.ChannelEngineVersion.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serialize__listOf__string(s, schemas.DescribeChannelResponse_ChannelSecurityGroups, v.ChannelSecurityGroups)
-	serialize__listOfOutputDestination(s, schemas.DescribeChannelResponse_Destinations, v.Destinations)
-	serialize__listOfChannelEgressEndpoint(s, schemas.DescribeChannelResponse_EgressEndpoints, v.EgressEndpoints)
+	if v.ChannelSecurityGroups != nil {
+		serialize__listOf__string(s, schemas.DescribeChannelResponse_ChannelSecurityGroups, v.ChannelSecurityGroups)
+	}
+	if v.Destinations != nil {
+		serialize__listOfOutputDestination(s, schemas.DescribeChannelResponse_Destinations, v.Destinations)
+	}
+	if v.EgressEndpoints != nil {
+		serialize__listOfChannelEgressEndpoint(s, schemas.DescribeChannelResponse_EgressEndpoints, v.EgressEndpoints)
+	}
 	if v.EncoderSettings != nil {
 		s.WriteStruct(schemas.DescribeChannelResponse_EncoderSettings)
 		v.EncoderSettings.SerializeMembers(s)
@@ -179,10 +191,17 @@ func (v *DescribeChannelOutput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.InferenceSettings.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serialize__listOfInputAttachment(s, schemas.DescribeChannelResponse_InputAttachments, v.InputAttachments)
+	if v.InputAttachments != nil {
+		serialize__listOfInputAttachment(s, schemas.DescribeChannelResponse_InputAttachments, v.InputAttachments)
+	}
 	if v.InputSpecification != nil {
 		s.WriteStruct(schemas.DescribeChannelResponse_InputSpecification)
 		v.InputSpecification.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.JpegXsInputSpecification != nil {
+		s.WriteStruct(schemas.DescribeChannelResponse_JpegXsInputSpecification)
+		v.JpegXsInputSpecification.SerializeMembers(s)
 		s.CloseStruct()
 	}
 	if v.LinkedChannelSettings != nil {
@@ -201,7 +220,9 @@ func (v *DescribeChannelOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.DescribeChannelResponse_Name, *v.Name)
 	}
-	serialize__listOfPipelineDetail(s, schemas.DescribeChannelResponse_PipelineDetails, v.PipelineDetails)
+	if v.PipelineDetails != nil {
+		serialize__listOfPipelineDetail(s, schemas.DescribeChannelResponse_PipelineDetails, v.PipelineDetails)
+	}
 	if v.PipelinesRunningCount != nil {
 		s.WriteInt32(schemas.DescribeChannelResponse_PipelinesRunningCount, *v.PipelinesRunningCount)
 	}
@@ -211,7 +232,9 @@ func (v *DescribeChannelOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.State != "" {
 		s.WriteString(schemas.DescribeChannelResponse_State, string(v.State))
 	}
-	serializeTags(s, schemas.DescribeChannelResponse_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTags(s, schemas.DescribeChannelResponse_Tags, v.Tags)
+	}
 	if v.Vpc != nil {
 		s.WriteStruct(schemas.DescribeChannelResponse_Vpc)
 		v.Vpc.SerializeMembers(s)
@@ -260,6 +283,9 @@ func (v *DescribeChannelOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.DescribeChannelResponse_InputSpecification:
 			v.InputSpecification = &types.InputSpecification{}
 			return v.InputSpecification.Deserialize(d)
+		case schemas.DescribeChannelResponse_JpegXsInputSpecification:
+			v.JpegXsInputSpecification = &types.JpegXsInputSpecification{}
+			return v.JpegXsInputSpecification.Deserialize(d)
 		case schemas.DescribeChannelResponse_LinkedChannelSettings:
 			v.LinkedChannelSettings = &types.DescribeLinkedChannelSettings{}
 			return v.LinkedChannelSettings.Deserialize(d)

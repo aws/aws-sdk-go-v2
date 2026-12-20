@@ -1,0 +1,6 @@
+POST /
+
+Content-Type: application/x-amz-json-1.0
+X-Amz-Target: CODA_20261007.ListPackages
+
+{"MaxResults":1,"Name":[{"Comparison":"EQUALS","Value":"__Value__"},{"Comparison":"EQUALS","Value":"__Value__"}],"NextToken":"__NextToken__"}

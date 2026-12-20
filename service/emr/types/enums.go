@@ -1108,6 +1108,92 @@ func (StepStateChangeReasonCode) Values() []StepStateChangeReasonCode {
 	}
 }
 
+type SystemTablesMode string
+
+// Enum values for SystemTablesMode
+const (
+	SystemTablesModeAll  SystemTablesMode = "ALL"
+	SystemTablesModeNone SystemTablesMode = "NONE"
+)
+
+// Values returns all known values for SystemTablesMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SystemTablesMode) Values() []SystemTablesMode {
+	return []SystemTablesMode{
+		"ALL",
+		"NONE",
+	}
+}
+
+type SystemTablesPlatform string
+
+// Enum values for SystemTablesPlatform
+const (
+	SystemTablesPlatformEmrEc2        SystemTablesPlatform = "EMR_EC2"
+	SystemTablesPlatformEmrServerless SystemTablesPlatform = "EMR_SERVERLESS"
+	SystemTablesPlatformEmrEks        SystemTablesPlatform = "EMR_EKS"
+)
+
+// Values returns all known values for SystemTablesPlatform. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SystemTablesPlatform) Values() []SystemTablesPlatform {
+	return []SystemTablesPlatform{
+		"EMR_EC2",
+		"EMR_SERVERLESS",
+		"EMR_EKS",
+	}
+}
+
+type SystemTableStatus string
+
+// Enum values for SystemTableStatus
+const (
+	SystemTableStatusDisabled     SystemTableStatus = "DISABLED"
+	SystemTableStatusProvisioning SystemTableStatus = "PROVISIONING"
+	SystemTableStatusActive       SystemTableStatus = "ACTIVE"
+	SystemTableStatusFailed       SystemTableStatus = "FAILED"
+)
+
+// Values returns all known values for SystemTableStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SystemTableStatus) Values() []SystemTableStatus {
+	return []SystemTableStatus{
+		"DISABLED",
+		"PROVISIONING",
+		"ACTIVE",
+		"FAILED",
+	}
+}
+
+type SystemTableType string
+
+// Enum values for SystemTableType
+const (
+	SystemTableTypeJobRuns          SystemTableType = "JOB_RUNS"
+	SystemTableTypeJobLifecycle     SystemTableType = "JOB_LIFECYCLE"
+	SystemTableTypeSessions         SystemTableType = "SESSIONS"
+	SystemTableTypeSessionLifecycle SystemTableType = "SESSION_LIFECYCLE"
+)
+
+// Values returns all known values for SystemTableType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SystemTableType) Values() []SystemTableType {
+	return []SystemTableType{
+		"JOB_RUNS",
+		"JOB_LIFECYCLE",
+		"SESSIONS",
+		"SESSION_LIFECYCLE",
+	}
+}
+
 type Unit string
 
 // Enum values for Unit

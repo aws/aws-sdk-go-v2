@@ -43,6 +43,10 @@ type CreateReportInput struct {
 	// Idempotency token.
 	ClientToken *string
 
+	// The identifier of the test run to generate the report for. Required when
+	// reportType is TESTING, and not supported for other report types.
+	TestRunId *string
+
 	noSmithyDocumentSerde
 }
 
@@ -61,6 +65,9 @@ func (v *CreateReportInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.ServiceArn != nil {
 		s.WriteString(schemas.CreateReportRequest_serviceArn, *v.ServiceArn)
+	}
+	if v.TestRunId != nil {
+		s.WriteString(schemas.CreateReportRequest_testRunId, *v.TestRunId)
 	}
 }
 

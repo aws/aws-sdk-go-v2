@@ -20,6 +20,9 @@ import (
 // previously enabled the Automation feature, the association process automatically
 // enables it.
 //
+// Requests that include an account to which an organization enrollment
+// configuration applies are rejected.
+//
 // Only the management account or a delegated administrator can perform this
 // action.
 func (c *Client) AssociateAccounts(ctx context.Context, params *AssociateAccountsInput, optFns ...func(*Options)) (*AssociateAccountsOutput, error) {
@@ -45,7 +48,7 @@ type AssociateAccountsInput struct {
 	// This member is required.
 	AccountIds []string
 
-	//  A unique identifier to ensure idempotency of the request. Valid for 24 hours
+	//  A unique identifier to ensure idempotency of the request. Valid for 30 minutes
 	// after creation.
 	ClientToken *string
 
@@ -59,7 +62,9 @@ func (v *AssociateAccountsInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AssociateAccountsInput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAccountIdList(s, schemas.AssociateAccountsRequest_accountIds, v.AccountIds)
+	if v.AccountIds != nil {
+		serializeAccountIdList(s, schemas.AssociateAccountsRequest_accountIds, v.AccountIds)
+	}
 	if v.ClientToken != nil {
 		s.WriteString(schemas.AssociateAccountsRequest_clientToken, *v.ClientToken)
 	}
@@ -86,8 +91,12 @@ func (v *AssociateAccountsOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AssociateAccountsOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAccountIdList(s, schemas.AssociateAccountsResponse_accountIds, v.AccountIds)
-	serializeStringList(s, schemas.AssociateAccountsResponse_errors, v.Errors)
+	if v.AccountIds != nil {
+		serializeAccountIdList(s, schemas.AssociateAccountsResponse_accountIds, v.AccountIds)
+	}
+	if v.Errors != nil {
+		serializeStringList(s, schemas.AssociateAccountsResponse_errors, v.Errors)
+	}
 }
 func (v *AssociateAccountsOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AssociateAccountsResponse, func(s *smithy.Schema) error {

@@ -490,6 +490,26 @@ func (m *validateOpGetBacklogTask) HandleInitialize(ctx context.Context, in midd
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetChat struct {
+}
+
+func (*validateOpGetChat) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetChat) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetChatInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetChatInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetOperatorApp struct {
 }
 
@@ -1050,6 +1070,26 @@ func (m *validateOpUpdateBacklogTask) HandleInitialize(ctx context.Context, in m
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateChat struct {
+}
+
+func (*validateOpUpdateChat) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateChat) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateChatInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateChatInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateGoal struct {
 }
 
@@ -1266,6 +1306,10 @@ func addOpGetBacklogTaskValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetBacklogTask{}, middleware.After)
 }
 
+func addOpGetChatValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetChat{}, middleware.After)
+}
+
 func addOpGetOperatorAppValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetOperatorApp{}, middleware.After)
 }
@@ -1378,6 +1422,10 @@ func addOpUpdateBacklogTaskValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateBacklogTask{}, middleware.After)
 }
 
+func addOpUpdateChatValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateChat{}, middleware.After)
+}
+
 func addOpUpdateGoalValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateGoal{}, middleware.After)
 }
@@ -1400,6 +1448,39 @@ func addOpUpdateTriggerValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpValidateAwsAssociationsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpValidateAwsAssociations{}, middleware.After)
+}
+
+func validateAgentSpaceConfiguration(v *types.AgentSpaceConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AgentSpaceConfiguration"}
+	if v.TargetAgentSpaceArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TargetAgentSpaceArn"))
+	}
+	if len(v.RelationshipType) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("RelationshipType"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAgentSpaceServiceDetails(v *types.AgentSpaceServiceDetails) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AgentSpaceServiceDetails"}
+	if v.AssumableRoleArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AssumableRoleArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
 }
 
 func validateApprovalPattern(v *types.ApprovalPattern) error {
@@ -1581,6 +1662,21 @@ func validateCapabilityConfiguration(v *types.CapabilityConfiguration) error {
 		if err := validateTriggerFilterGroups(v.TriggerFilterGroups); err != nil {
 			invalidParams.AddNested("TriggerFilterGroups", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateCronSchedule(v *types.CronSchedule) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CronSchedule"}
+	if v.Expression == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Expression"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1850,6 +1946,11 @@ func validateMCPServerAuthorizationConfig(v types.MCPServerAuthorizationConfig) 
 			invalidParams.AddNested("[bearerToken]", err.(smithy.InvalidParamsError))
 		}
 
+	case *types.MCPServerAuthorizationConfigMemberCustomHeaders:
+		if err := validateMCPServerCustomHeadersConfig(&uv.Value); err != nil {
+			invalidParams.AddNested("[customHeaders]", err.(smithy.InvalidParamsError))
+		}
+
 	case *types.MCPServerAuthorizationConfigMemberOAuth3LO:
 		if err := validateMCPServerOAuth3LOConfig(&uv.Value); err != nil {
 			invalidParams.AddNested("[oAuth3LO]", err.(smithy.InvalidParamsError))
@@ -1913,6 +2014,21 @@ func validateMCPServerConfiguration(v *types.MCPServerConfiguration) error {
 		if err := validateMCPToolDetailsList(v.ToolDetails); err != nil {
 			invalidParams.AddNested("ToolDetails", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateMCPServerCustomHeadersConfig(v *types.MCPServerCustomHeadersConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MCPServerCustomHeadersConfig"}
+	if v.Headers == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Headers"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2141,6 +2257,125 @@ func validateMCPToolDetailsList(v []types.MCPToolDetail) error {
 	}
 }
 
+func validateMonthlyRecurrence(v *types.MonthlyRecurrence) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MonthlyRecurrence"}
+	if v.DayOfMonth == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DayOfMonth"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateMSTeamsBidirectionalConfiguration(v *types.MSTeamsBidirectionalConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MSTeamsBidirectionalConfiguration"}
+	if v.RoleArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RoleArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateMSTeamsChannel(v *types.MSTeamsChannel) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MSTeamsChannel"}
+	if v.ChannelName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ChannelName"))
+	}
+	if v.ChannelId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ChannelId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateMSTeamsConfiguration(v *types.MSTeamsConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MSTeamsConfiguration"}
+	if v.TeamId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TeamId"))
+	}
+	if v.TeamName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TeamName"))
+	}
+	if v.TransmissionTarget == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TransmissionTarget"))
+	} else if v.TransmissionTarget != nil {
+		if err := validateMSTeamsTransmissionTarget(v.TransmissionTarget); err != nil {
+			invalidParams.AddNested("TransmissionTarget", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Bidirectional != nil {
+		if err := validateMSTeamsBidirectionalConfiguration(v.Bidirectional); err != nil {
+			invalidParams.AddNested("Bidirectional", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateMSTeamsTransmissionTarget(v *types.MSTeamsTransmissionTarget) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MSTeamsTransmissionTarget"}
+	if v.OpsOncallTarget != nil {
+		if err := validateMSTeamsChannel(v.OpsOncallTarget); err != nil {
+			invalidParams.AddNested("OpsOncallTarget", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.OpsSRETarget != nil {
+		if err := validateMSTeamsChannel(v.OpsSRETarget); err != nil {
+			invalidParams.AddNested("OpsSRETarget", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateNetworkAccessConfiguration(v types.NetworkAccessConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "NetworkAccessConfiguration"}
+	switch uv := v.(type) {
+	case *types.NetworkAccessConfigurationMemberPrivateAccess:
+		if err := validatePrivateNetworkAccess(&uv.Value); err != nil {
+			invalidParams.AddNested("[privateAccess]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateNewRelicApiKeyConfig(v *types.NewRelicApiKeyConfig) error {
 	if v == nil {
 		return nil
@@ -2191,6 +2426,61 @@ func validateNewRelicServiceDetails(v *types.NewRelicServiceDetails) error {
 	} else if v.AuthorizationConfig != nil {
 		if err := validateNewRelicServiceAuthorizationConfig(v.AuthorizationConfig); err != nil {
 			invalidParams.AddNested("AuthorizationConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOrgSourceDeploymentState(v *types.OrgSourceDeploymentState) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "OrgSourceDeploymentState"}
+	if v.Issues != nil {
+		if err := validateOrgSourceIssueList(v.Issues); err != nil {
+			invalidParams.AddNested("Issues", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOrgSourceIssue(v *types.OrgSourceIssue) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "OrgSourceIssue"}
+	if len(v.ReasonCode) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("ReasonCode"))
+	}
+	if v.AccountCount == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AccountCount"))
+	}
+	if v.AccountIds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AccountIds"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOrgSourceIssueList(v []types.OrgSourceIssue) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "OrgSourceIssueList"}
+	for i := range v {
+		if err := validateOrgSourceIssue(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -2316,6 +2606,48 @@ func validatePrivateConnectionMode(v types.PrivateConnectionMode) error {
 	}
 }
 
+func validatePrivateNetworkAccess(v *types.PrivateNetworkAccess) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PrivateNetworkAccess"}
+	if v.PrivateConnectionName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PrivateConnectionName"))
+	}
+	if v.RuntimeRoleArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RuntimeRoleArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateRecurrence(v types.Recurrence) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "Recurrence"}
+	switch uv := v.(type) {
+	case *types.RecurrenceMemberMonthly:
+		if err := validateMonthlyRecurrence(&uv.Value); err != nil {
+			invalidParams.AddNested("[monthly]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.RecurrenceMemberWeekly:
+		if err := validateWeeklyRecurrence(&uv.Value); err != nil {
+			invalidParams.AddNested("[weekly]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateReferenceInput(v *types.ReferenceInput) error {
 	if v == nil {
 		return nil
@@ -2356,6 +2688,28 @@ func validateRegisteredAzureIdentityDetails(v *types.RegisteredAzureIdentityDeta
 	}
 	if v.WebIdentityTokenAudiences == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("WebIdentityTokenAudiences"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateReleaseManagementConfiguration(v *types.ReleaseManagementConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ReleaseManagementConfiguration"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.NetworkAccess == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("NetworkAccess"))
+	} else if v.NetworkAccess != nil {
+		if err := validateNetworkAccessConfiguration(v.NetworkAccess); err != nil {
+			invalidParams.AddNested("NetworkAccess", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2526,8 +2880,34 @@ func validateScheduleCondition(v *types.ScheduleCondition) error {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "ScheduleCondition"}
-	if v.Expression == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("Expression"))
+	if v.Spec != nil {
+		if err := validateScheduleSpec(v.Spec); err != nil {
+			invalidParams.AddNested("Spec", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateScheduleSpec(v types.ScheduleSpec) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ScheduleSpec"}
+	switch uv := v.(type) {
+	case *types.ScheduleSpecMemberCron:
+		if err := validateCronSchedule(&uv.Value); err != nil {
+			invalidParams.AddNested("[cron]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.ScheduleSpecMemberTimeRange:
+		if err := validateTimeRangeSchedule(&uv.Value); err != nil {
+			invalidParams.AddNested("[timeRange]", err.(smithy.InvalidParamsError))
+		}
+
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2557,6 +2937,11 @@ func validateServiceConfiguration(v types.ServiceConfiguration) error {
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "ServiceConfiguration"}
 	switch uv := v.(type) {
+	case *types.ServiceConfigurationMemberAgentspace:
+		if err := validateAgentSpaceConfiguration(&uv.Value); err != nil {
+			invalidParams.AddNested("[agentspace]", err.(smithy.InvalidParamsError))
+		}
+
 	case *types.ServiceConfigurationMemberAws:
 		if err := validateAWSConfiguration(&uv.Value); err != nil {
 			invalidParams.AddNested("[aws]", err.(smithy.InvalidParamsError))
@@ -2612,9 +2997,19 @@ func validateServiceConfiguration(v types.ServiceConfiguration) error {
 			invalidParams.AddNested("[mcpserversigv4]", err.(smithy.InvalidParamsError))
 		}
 
+	case *types.ServiceConfigurationMemberMsteams:
+		if err := validateMSTeamsConfiguration(&uv.Value); err != nil {
+			invalidParams.AddNested("[msteams]", err.(smithy.InvalidParamsError))
+		}
+
 	case *types.ServiceConfigurationMemberPagerduty:
 		if err := validatePagerDutyConfiguration(&uv.Value); err != nil {
 			invalidParams.AddNested("[pagerduty]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.ServiceConfigurationMemberReleaseManagement:
+		if err := validateReleaseManagementConfiguration(&uv.Value); err != nil {
+			invalidParams.AddNested("[releaseManagement]", err.(smithy.InvalidParamsError))
 		}
 
 	case *types.ServiceConfigurationMemberSlack:
@@ -2625,6 +3020,11 @@ func validateServiceConfiguration(v types.ServiceConfiguration) error {
 	case *types.ServiceConfigurationMemberSourceAws:
 		if err := validateSourceAwsConfiguration(&uv.Value); err != nil {
 			invalidParams.AddNested("[sourceAws]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.ServiceConfigurationMemberSourceAwsOrg:
+		if err := validateSourceAwsOrgConfiguration(&uv.Value); err != nil {
+			invalidParams.AddNested("[sourceAwsOrg]", err.(smithy.InvalidParamsError))
 		}
 
 	}
@@ -2641,6 +3041,11 @@ func validateServiceDetails(v types.ServiceDetails) error {
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "ServiceDetails"}
 	switch uv := v.(type) {
+	case *types.ServiceDetailsMemberAgentspace:
+		if err := validateAgentSpaceServiceDetails(&uv.Value); err != nil {
+			invalidParams.AddNested("[agentspace]", err.(smithy.InvalidParamsError))
+		}
+
 	case *types.ServiceDetailsMemberAzureidentity:
 		if err := validateRegisteredAzureIdentityDetails(&uv.Value); err != nil {
 			invalidParams.AddNested("[azureidentity]", err.(smithy.InvalidParamsError))
@@ -2897,6 +3302,73 @@ func validateSourceAwsConfiguration(v *types.SourceAwsConfiguration) error {
 	}
 }
 
+func validateSourceAwsOrgConfiguration(v *types.SourceAwsOrgConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SourceAwsOrgConfiguration"}
+	if len(v.AccountType) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("AccountType"))
+	}
+	if v.OrganizationalUnit == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("OrganizationalUnit"))
+	} else if v.OrganizationalUnit != nil {
+		if err := validateSourceAwsOrgUnit(v.OrganizationalUnit); err != nil {
+			invalidParams.AddNested("OrganizationalUnit", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.DeploymentState != nil {
+		if err := validateOrgSourceDeploymentState(v.DeploymentState); err != nil {
+			invalidParams.AddNested("DeploymentState", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSourceAwsOrgUnit(v *types.SourceAwsOrgUnit) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SourceAwsOrgUnit"}
+	if v.OrganizationalUnitId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("OrganizationalUnitId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateTimeRangeSchedule(v *types.TimeRangeSchedule) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "TimeRangeSchedule"}
+	if v.StartAfter == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("StartAfter"))
+	}
+	if v.StartBefore == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("StartBefore"))
+	}
+	if v.Recurrence == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Recurrence"))
+	} else if v.Recurrence != nil {
+		if err := validateRecurrence(v.Recurrence); err != nil {
+			invalidParams.AddNested("Recurrence", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateTriggerCondition(v types.TriggerCondition) error {
 	if v == nil {
 		return nil
@@ -2942,6 +3414,21 @@ func validateTriggerFilterGroups(v []types.TriggerFilterGroup) error {
 		if err := validateTriggerFilterGroup(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateWeeklyRecurrence(v *types.WeeklyRecurrence) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "WeeklyRecurrence"}
+	if len(v.DayOfWeek) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("DayOfWeek"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -3409,6 +3896,24 @@ func validateOpGetBacklogTaskInput(v *GetBacklogTaskInput) error {
 	}
 	if v.TaskId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("TaskId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetChatInput(v *GetChatInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetChatInput"}
+	if v.AgentSpaceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AgentSpaceId"))
+	}
+	if v.ExecutionId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ExecutionId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -3915,6 +4420,24 @@ func validateOpUpdateBacklogTaskInput(v *UpdateBacklogTaskInput) error {
 	}
 	if v.TaskId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("TaskId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateChatInput(v *UpdateChatInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateChatInput"}
+	if v.AgentSpaceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AgentSpaceId"))
+	}
+	if v.ExecutionId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ExecutionId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

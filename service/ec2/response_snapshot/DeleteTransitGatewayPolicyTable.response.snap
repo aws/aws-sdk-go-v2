@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DeleteTransitGatewayPolicyTableResponse><transitGatewayPolicyTable><creationTime>2000-01-01T00:00:00Z</creationTime><state>pending</state><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet><transitGatewayId>__TransitGatewayId__</transitGatewayId><transitGatewayPolicyTableId>__TransitGatewayPolicyTableId__</transitGatewayPolicyTableId></transitGatewayPolicyTable></DeleteTransitGatewayPolicyTableResponse>

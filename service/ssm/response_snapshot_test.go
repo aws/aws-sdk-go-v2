@@ -1920,6 +1920,10 @@ func TestCheckResponseSnapshot_CreateDocument(t *testing.T) {
 				"__Member__",
 				"__Member__",
 			},
+			CloudProviders: []types.CloudProvider{
+				types.CloudProvider("AWS"),
+				types.CloudProvider("AWS"),
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateDocument.response")
@@ -1979,6 +1983,10 @@ func TestCheckResponseSnapshot_CreateDocument(t *testing.T) {
 				Key:   ptr.String("__Key__"),
 				Value: ptr.String("__Value__"),
 			},
+		},
+		CloudProviders: []types.CloudProvider{
+			types.CloudProvider("AWS"),
+			types.CloudProvider("AWS"),
 		},
 	})
 	if err != nil {
@@ -2644,6 +2652,25 @@ func TestCheckResponseSnapshot_DeleteResourcePolicy(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeleteResourcePolicy.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeregisterDefaultHostManagementConfiguration(t *testing.T) {
+	want := &DeregisterDefaultHostManagementConfigurationOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeregisterDefaultHostManagementConfiguration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeregisterDefaultHostManagementConfiguration(context.Background(), &DeregisterDefaultHostManagementConfigurationInput{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeregisterDefaultHostManagementConfiguration.response", err)
 	}
 }
 
@@ -4505,6 +4532,10 @@ func TestCheckResponseSnapshot_DescribeDocument(t *testing.T) {
 			CategoryEnum: []string{
 				"__Member__",
 				"__Member__",
+			},
+			CloudProviders: []types.CloudProvider{
+				types.CloudProvider("AWS"),
+				types.CloudProvider("AWS"),
 			},
 		},
 	}
@@ -7259,6 +7290,13 @@ func TestCheckResponseSnapshot_GetAutomationExecution(t *testing.T) {
 					"__Member__",
 				},
 			},
+			TargetsSummary: &types.TargetsSummary{
+				TotalCount:      1,
+				StartedCount:    1,
+				CompletedCount:  1,
+				SuccessfulCount: 1,
+				FailedCount:     1,
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetAutomationExecution.response")
@@ -9477,20 +9515,24 @@ func TestCheckResponseSnapshot_ListCloudConnectors(t *testing.T) {
 	want := &ListCloudConnectorsOutput{
 		CloudConnectors: []types.CloudConnectorSummary{
 			{
-				CloudConnectorId: ptr.String("__CloudConnectorId__"),
-				DisplayName:      ptr.String("__DisplayName__"),
-				Description:      ptr.String("__Description__"),
-				RoleArn:          ptr.String("__RoleArn__"),
-				CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CloudConnectorId:   ptr.String("__CloudConnectorId__"),
+				DisplayName:        ptr.String("__DisplayName__"),
+				Description:        ptr.String("__Description__"),
+				RoleArn:            ptr.String("__RoleArn__"),
+				CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Provider:           types.Provider("Azure"),
+				ConfigConnectorArn: ptr.String("__ConfigConnectorArn__"),
 			},
 			{
-				CloudConnectorId: ptr.String("__CloudConnectorId__"),
-				DisplayName:      ptr.String("__DisplayName__"),
-				Description:      ptr.String("__Description__"),
-				RoleArn:          ptr.String("__RoleArn__"),
-				CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CloudConnectorId:   ptr.String("__CloudConnectorId__"),
+				DisplayName:        ptr.String("__DisplayName__"),
+				Description:        ptr.String("__Description__"),
+				RoleArn:            ptr.String("__RoleArn__"),
+				CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Provider:           types.Provider("Azure"),
+				ConfigConnectorArn: ptr.String("__ConfigConnectorArn__"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -10142,6 +10184,10 @@ func TestCheckResponseSnapshot_ListDocumentVersions(t *testing.T) {
 				Status:            types.DocumentStatus("Creating"),
 				StatusInformation: ptr.String("__StatusInformation__"),
 				ReviewStatus:      types.ReviewStatus("APPROVED"),
+				CloudProviders: []types.CloudProvider{
+					types.CloudProvider("AWS"),
+					types.CloudProvider("AWS"),
+				},
 			},
 			{
 				Name:              ptr.String("__Name__"),
@@ -10154,6 +10200,10 @@ func TestCheckResponseSnapshot_ListDocumentVersions(t *testing.T) {
 				Status:            types.DocumentStatus("Creating"),
 				StatusInformation: ptr.String("__StatusInformation__"),
 				ReviewStatus:      types.ReviewStatus("APPROVED"),
+				CloudProviders: []types.CloudProvider{
+					types.CloudProvider("AWS"),
+					types.CloudProvider("AWS"),
+				},
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -10223,6 +10273,10 @@ func TestCheckResponseSnapshot_ListDocuments(t *testing.T) {
 				},
 				ReviewStatus: types.ReviewStatus("APPROVED"),
 				Author:       ptr.String("__Author__"),
+				CloudProviders: []types.CloudProvider{
+					types.CloudProvider("AWS"),
+					types.CloudProvider("AWS"),
+				},
 			},
 			{
 				Name:        ptr.String("__Name__"),
@@ -10265,6 +10319,10 @@ func TestCheckResponseSnapshot_ListDocuments(t *testing.T) {
 				},
 				ReviewStatus: types.ReviewStatus("APPROVED"),
 				Author:       ptr.String("__Author__"),
+				CloudProviders: []types.CloudProvider{
+					types.CloudProvider("AWS"),
+					types.CloudProvider("AWS"),
+				},
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -11205,6 +11263,31 @@ func TestCheckResponseSnapshot_PutResourcePolicy(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "PutResourcePolicy.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_RegisterDefaultHostManagementConfiguration(t *testing.T) {
+	want := &RegisterDefaultHostManagementConfigurationOutput{
+		RoleArn: ptr.String("__RoleArn__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("RegisterDefaultHostManagementConfiguration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.RegisterDefaultHostManagementConfiguration(context.Background(), &RegisterDefaultHostManagementConfigurationInput{
+		PermissionModel: types.DHMCPermissionModel("SERVICE_MANAGED"),
+		RoleArn:         ptr.String("__RoleArn__"),
+		Overwrite:       true,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "RegisterDefaultHostManagementConfiguration.response", err)
 	}
 }
 
@@ -13306,6 +13389,10 @@ func TestCheckResponseSnapshot_UpdateDocument(t *testing.T) {
 				"__Member__",
 				"__Member__",
 			},
+			CloudProviders: []types.CloudProvider{
+				types.CloudProvider("AWS"),
+				types.CloudProvider("AWS"),
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdateDocument.response")
@@ -13342,6 +13429,10 @@ func TestCheckResponseSnapshot_UpdateDocument(t *testing.T) {
 		DocumentVersion: ptr.String("__DocumentVersion__"),
 		DocumentFormat:  types.DocumentFormat("YAML"),
 		TargetType:      ptr.String("__TargetType__"),
+		CloudProviders: []types.CloudProvider{
+			types.CloudProvider("AWS"),
+			types.CloudProvider("AWS"),
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -16159,6 +16250,10 @@ func TestCheckResponseSnapshot_Error_DocumentAlreadyExists(t *testing.T) {
 				Value: ptr.String("__Value__"),
 			},
 		},
+		CloudProviders: []types.CloudProvider{
+			types.CloudProvider("AWS"),
+			types.CloudProvider("AWS"),
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -16233,6 +16328,10 @@ func TestCheckResponseSnapshot_Error_DocumentLimitExceeded(t *testing.T) {
 				Key:   ptr.String("__Key__"),
 				Value: ptr.String("__Value__"),
 			},
+		},
+		CloudProviders: []types.CloudProvider{
+			types.CloudProvider("AWS"),
+			types.CloudProvider("AWS"),
 		},
 	})
 	if opErr == nil {
@@ -16322,6 +16421,10 @@ func TestCheckResponseSnapshot_Error_DocumentVersionLimitExceeded(t *testing.T) 
 		DocumentVersion: ptr.String("__DocumentVersion__"),
 		DocumentFormat:  types.DocumentFormat("YAML"),
 		TargetType:      ptr.String("__TargetType__"),
+		CloudProviders: []types.CloudProvider{
+			types.CloudProvider("AWS"),
+			types.CloudProvider("AWS"),
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -16400,6 +16503,10 @@ func TestCheckResponseSnapshot_Error_DuplicateDocumentContent(t *testing.T) {
 		DocumentVersion: ptr.String("__DocumentVersion__"),
 		DocumentFormat:  types.DocumentFormat("YAML"),
 		TargetType:      ptr.String("__TargetType__"),
+		CloudProviders: []types.CloudProvider{
+			types.CloudProvider("AWS"),
+			types.CloudProvider("AWS"),
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -16451,6 +16558,10 @@ func TestCheckResponseSnapshot_Error_DuplicateDocumentVersionName(t *testing.T) 
 		DocumentVersion: ptr.String("__DocumentVersion__"),
 		DocumentFormat:  types.DocumentFormat("YAML"),
 		TargetType:      ptr.String("__TargetType__"),
+		CloudProviders: []types.CloudProvider{
+			types.CloudProvider("AWS"),
+			types.CloudProvider("AWS"),
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -17762,6 +17873,10 @@ func TestCheckResponseSnapshot_Error_InvalidDocumentContent(t *testing.T) {
 				Value: ptr.String("__Value__"),
 			},
 		},
+		CloudProviders: []types.CloudProvider{
+			types.CloudProvider("AWS"),
+			types.CloudProvider("AWS"),
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -17866,6 +17981,10 @@ func TestCheckResponseSnapshot_Error_InvalidDocumentSchemaVersion(t *testing.T) 
 				Key:   ptr.String("__Key__"),
 				Value: ptr.String("__Value__"),
 			},
+		},
+		CloudProviders: []types.CloudProvider{
+			types.CloudProvider("AWS"),
+			types.CloudProvider("AWS"),
 		},
 	})
 	if opErr == nil {
@@ -21043,6 +21162,10 @@ func TestCheckResponseSnapshot_Error_MaxDocumentSizeExceeded(t *testing.T) {
 				Value: ptr.String("__Value__"),
 			},
 		},
+		CloudProviders: []types.CloudProvider{
+			types.CloudProvider("AWS"),
+			types.CloudProvider("AWS"),
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -21117,6 +21240,10 @@ func TestCheckResponseSnapshot_Error_NoLongerSupportedException(t *testing.T) {
 				Key:   ptr.String("__Key__"),
 				Value: ptr.String("__Value__"),
 			},
+		},
+		CloudProviders: []types.CloudProvider{
+			types.CloudProvider("AWS"),
+			types.CloudProvider("AWS"),
 		},
 	})
 	if opErr == nil {

@@ -410,6 +410,26 @@ func (m *validateOpAdminListUserAuthEvents) HandleInitialize(ctx context.Context
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpAdminListUserSessions struct {
+}
+
+func (*validateOpAdminListUserSessions) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpAdminListUserSessions) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*AdminListUserSessionsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpAdminListUserSessionsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpAdminRemoveUserFromGroup struct {
 }
 
@@ -465,6 +485,26 @@ func (m *validateOpAdminRespondToAuthChallenge) HandleInitialize(ctx context.Con
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpAdminRespondToAuthChallengeInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpAdminRevokeUserSession struct {
+}
+
+func (*validateOpAdminRevokeUserSession) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpAdminRevokeUserSession) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*AdminRevokeUserSessionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpAdminRevokeUserSessionInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -610,6 +650,26 @@ func (m *validateOpAdminUserGlobalSignOut) HandleInitialize(ctx context.Context,
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCancelPointInTimeRecovery struct {
+}
+
+func (*validateOpCancelPointInTimeRecovery) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCancelPointInTimeRecovery) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CancelPointInTimeRecoveryInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCancelPointInTimeRecoveryInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpChangePassword struct {
 }
 
@@ -705,6 +765,26 @@ func (m *validateOpConfirmSignUp) HandleInitialize(ctx context.Context, in middl
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpConfirmSignUpInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateCIMDPolicy struct {
+}
+
+func (*validateOpCreateCIMDPolicy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateCIMDPolicy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateCIMDPolicyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateCIMDPolicyInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -905,6 +985,26 @@ func (m *validateOpCreateUserPoolReplica) HandleInitialize(ctx context.Context, 
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpCreateUserPoolReplicaInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteCIMDPolicy struct {
+}
+
+func (*validateOpDeleteCIMDPolicy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteCIMDPolicy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteCIMDPolicyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteCIMDPolicyInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1170,6 +1270,26 @@ func (m *validateOpDeleteWebAuthnCredential) HandleInitialize(ctx context.Contex
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDescribeCIMDPolicy struct {
+}
+
+func (*validateOpDescribeCIMDPolicy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDescribeCIMDPolicy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DescribeCIMDPolicyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDescribeCIMDPolicyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDescribeIdentityProvider struct {
 }
 
@@ -1225,6 +1345,26 @@ func (m *validateOpDescribeManagedLoginBranding) HandleInitialize(ctx context.Co
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDescribeManagedLoginBrandingInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDescribePointInTimeRecovery struct {
+}
+
+func (*validateOpDescribePointInTimeRecovery) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDescribePointInTimeRecovery) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DescribePointInTimeRecoveryInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDescribePointInTimeRecoveryInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1470,6 +1610,26 @@ func (m *validateOpGetCSVHeader) HandleInitialize(ctx context.Context, in middle
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetDerivedToken struct {
+}
+
+func (*validateOpGetDerivedToken) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetDerivedToken) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetDerivedTokenInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetDerivedTokenInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetDevice struct {
 }
 
@@ -1690,6 +1850,26 @@ func (m *validateOpGetUser) HandleInitialize(ctx context.Context, in middleware.
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetUserPoolClientSessionConfiguration struct {
+}
+
+func (*validateOpGetUserPoolClientSessionConfiguration) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetUserPoolClientSessionConfiguration) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetUserPoolClientSessionConfigurationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetUserPoolClientSessionConfigurationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetUserPoolMfaConfig struct {
 }
 
@@ -1705,6 +1885,26 @@ func (m *validateOpGetUserPoolMfaConfig) HandleInitialize(ctx context.Context, i
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpGetUserPoolMfaConfigInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetUserPoolSessionConfiguration struct {
+}
+
+func (*validateOpGetUserPoolSessionConfiguration) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetUserPoolSessionConfiguration) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetUserPoolSessionConfigurationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetUserPoolSessionConfigurationInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1745,6 +1945,66 @@ func (m *validateOpInitiateAuth) HandleInitialize(ctx context.Context, in middle
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpInitiateAuthInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpInitiatePointInTimeRecovery struct {
+}
+
+func (*validateOpInitiatePointInTimeRecovery) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpInitiatePointInTimeRecovery) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*InitiatePointInTimeRecoveryInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpInitiatePointInTimeRecoveryInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListCIMDPolicies struct {
+}
+
+func (*validateOpListCIMDPolicies) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListCIMDPolicies) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListCIMDPoliciesInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListCIMDPoliciesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListClientMetadataURLs struct {
+}
+
+func (*validateOpListClientMetadataURLs) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListClientMetadataURLs) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListClientMetadataURLsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListClientMetadataURLsInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1805,6 +2065,26 @@ func (m *validateOpListIdentityProviders) HandleInitialize(ctx context.Context, 
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpListIdentityProvidersInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListPointInTimeRecoveries struct {
+}
+
+func (*validateOpListPointInTimeRecoveries) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListPointInTimeRecoveries) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListPointInTimeRecoveriesInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListPointInTimeRecoveriesInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1970,6 +2250,26 @@ func (m *validateOpListUserPools) HandleInitialize(ctx context.Context, in middl
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpListUserSessions struct {
+}
+
+func (*validateOpListUserSessions) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListUserSessions) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListUserSessionsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListUserSessionsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpListUsersInGroup struct {
 }
 
@@ -2090,6 +2390,26 @@ func (m *validateOpRevokeToken) HandleInitialize(ctx context.Context, in middlew
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpRevokeUserSession struct {
+}
+
+func (*validateOpRevokeUserSession) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpRevokeUserSession) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*RevokeUserSessionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpRevokeUserSessionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpSetLogDeliveryConfiguration struct {
 }
 
@@ -2170,6 +2490,26 @@ func (m *validateOpSetUserMFAPreference) HandleInitialize(ctx context.Context, i
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpSetUserPoolClientSessionConfiguration struct {
+}
+
+func (*validateOpSetUserPoolClientSessionConfiguration) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpSetUserPoolClientSessionConfiguration) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*SetUserPoolClientSessionConfigurationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpSetUserPoolClientSessionConfigurationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpSetUserPoolMfaConfig struct {
 }
 
@@ -2185,6 +2525,26 @@ func (m *validateOpSetUserPoolMfaConfig) HandleInitialize(ctx context.Context, i
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpSetUserPoolMfaConfigInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpSetUserPoolSessionConfiguration struct {
+}
+
+func (*validateOpSetUserPoolSessionConfiguration) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpSetUserPoolSessionConfiguration) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*SetUserPoolSessionConfigurationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpSetUserPoolSessionConfigurationInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -2225,6 +2585,26 @@ func (m *validateOpSignUp) HandleInitialize(ctx context.Context, in middleware.I
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpSignUpInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpStartPointInTimeRecovery struct {
+}
+
+func (*validateOpStartPointInTimeRecovery) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpStartPointInTimeRecovery) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*StartPointInTimeRecoveryInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpStartPointInTimeRecoveryInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -2345,6 +2725,46 @@ func (m *validateOpUpdateAuthEventFeedback) HandleInitialize(ctx context.Context
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpUpdateAuthEventFeedbackInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUpdateCIMDPolicy struct {
+}
+
+func (*validateOpUpdateCIMDPolicy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateCIMDPolicy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateCIMDPolicyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateCIMDPolicyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUpdateClientMetadataURLState struct {
+}
+
+func (*validateOpUpdateClientMetadataURLState) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateClientMetadataURLState) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateClientMetadataURLStateInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateClientMetadataURLStateInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -2710,6 +3130,10 @@ func addOpAdminListUserAuthEventsValidationMiddleware(stack *middleware.Stack) e
 	return stack.Initialize.Add(&validateOpAdminListUserAuthEvents{}, middleware.After)
 }
 
+func addOpAdminListUserSessionsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpAdminListUserSessions{}, middleware.After)
+}
+
 func addOpAdminRemoveUserFromGroupValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpAdminRemoveUserFromGroup{}, middleware.After)
 }
@@ -2720,6 +3144,10 @@ func addOpAdminResetUserPasswordValidationMiddleware(stack *middleware.Stack) er
 
 func addOpAdminRespondToAuthChallengeValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpAdminRespondToAuthChallenge{}, middleware.After)
+}
+
+func addOpAdminRevokeUserSessionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpAdminRevokeUserSession{}, middleware.After)
 }
 
 func addOpAdminSetUserMFAPreferenceValidationMiddleware(stack *middleware.Stack) error {
@@ -2750,6 +3178,10 @@ func addOpAdminUserGlobalSignOutValidationMiddleware(stack *middleware.Stack) er
 	return stack.Initialize.Add(&validateOpAdminUserGlobalSignOut{}, middleware.After)
 }
 
+func addOpCancelPointInTimeRecoveryValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCancelPointInTimeRecovery{}, middleware.After)
+}
+
 func addOpChangePasswordValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpChangePassword{}, middleware.After)
 }
@@ -2768,6 +3200,10 @@ func addOpConfirmForgotPasswordValidationMiddleware(stack *middleware.Stack) err
 
 func addOpConfirmSignUpValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpConfirmSignUp{}, middleware.After)
+}
+
+func addOpCreateCIMDPolicyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateCIMDPolicy{}, middleware.After)
 }
 
 func addOpCreateGroupValidationMiddleware(stack *middleware.Stack) error {
@@ -2808,6 +3244,10 @@ func addOpCreateUserPoolValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpCreateUserPoolReplicaValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateUserPoolReplica{}, middleware.After)
+}
+
+func addOpDeleteCIMDPolicyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteCIMDPolicy{}, middleware.After)
 }
 
 func addOpDeleteGroupValidationMiddleware(stack *middleware.Stack) error {
@@ -2862,6 +3302,10 @@ func addOpDeleteWebAuthnCredentialValidationMiddleware(stack *middleware.Stack) 
 	return stack.Initialize.Add(&validateOpDeleteWebAuthnCredential{}, middleware.After)
 }
 
+func addOpDescribeCIMDPolicyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDescribeCIMDPolicy{}, middleware.After)
+}
+
 func addOpDescribeIdentityProviderValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDescribeIdentityProvider{}, middleware.After)
 }
@@ -2872,6 +3316,10 @@ func addOpDescribeManagedLoginBrandingByClientValidationMiddleware(stack *middle
 
 func addOpDescribeManagedLoginBrandingValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDescribeManagedLoginBranding{}, middleware.After)
+}
+
+func addOpDescribePointInTimeRecoveryValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDescribePointInTimeRecovery{}, middleware.After)
 }
 
 func addOpDescribeResourceServerValidationMiddleware(stack *middleware.Stack) error {
@@ -2922,6 +3370,10 @@ func addOpGetCSVHeaderValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetCSVHeader{}, middleware.After)
 }
 
+func addOpGetDerivedTokenValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetDerivedToken{}, middleware.After)
+}
+
 func addOpGetDeviceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetDevice{}, middleware.After)
 }
@@ -2966,8 +3418,16 @@ func addOpGetUserValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetUser{}, middleware.After)
 }
 
+func addOpGetUserPoolClientSessionConfigurationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetUserPoolClientSessionConfiguration{}, middleware.After)
+}
+
 func addOpGetUserPoolMfaConfigValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetUserPoolMfaConfig{}, middleware.After)
+}
+
+func addOpGetUserPoolSessionConfigurationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetUserPoolSessionConfiguration{}, middleware.After)
 }
 
 func addOpGlobalSignOutValidationMiddleware(stack *middleware.Stack) error {
@@ -2976,6 +3436,18 @@ func addOpGlobalSignOutValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpInitiateAuthValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpInitiateAuth{}, middleware.After)
+}
+
+func addOpInitiatePointInTimeRecoveryValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpInitiatePointInTimeRecovery{}, middleware.After)
+}
+
+func addOpListCIMDPoliciesValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListCIMDPolicies{}, middleware.After)
+}
+
+func addOpListClientMetadataURLsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListClientMetadataURLs{}, middleware.After)
 }
 
 func addOpListDevicesValidationMiddleware(stack *middleware.Stack) error {
@@ -2988,6 +3460,10 @@ func addOpListGroupsValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpListIdentityProvidersValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListIdentityProviders{}, middleware.After)
+}
+
+func addOpListPointInTimeRecoveriesValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListPointInTimeRecoveries{}, middleware.After)
 }
 
 func addOpListResourceServersValidationMiddleware(stack *middleware.Stack) error {
@@ -3022,6 +3498,10 @@ func addOpListUserPoolsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListUserPools{}, middleware.After)
 }
 
+func addOpListUserSessionsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListUserSessions{}, middleware.After)
+}
+
 func addOpListUsersInGroupValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListUsersInGroup{}, middleware.After)
 }
@@ -3046,6 +3526,10 @@ func addOpRevokeTokenValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpRevokeToken{}, middleware.After)
 }
 
+func addOpRevokeUserSessionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpRevokeUserSession{}, middleware.After)
+}
+
 func addOpSetLogDeliveryConfigurationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpSetLogDeliveryConfiguration{}, middleware.After)
 }
@@ -3062,8 +3546,16 @@ func addOpSetUserMFAPreferenceValidationMiddleware(stack *middleware.Stack) erro
 	return stack.Initialize.Add(&validateOpSetUserMFAPreference{}, middleware.After)
 }
 
+func addOpSetUserPoolClientSessionConfigurationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpSetUserPoolClientSessionConfiguration{}, middleware.After)
+}
+
 func addOpSetUserPoolMfaConfigValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpSetUserPoolMfaConfig{}, middleware.After)
+}
+
+func addOpSetUserPoolSessionConfigurationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpSetUserPoolSessionConfiguration{}, middleware.After)
 }
 
 func addOpSetUserSettingsValidationMiddleware(stack *middleware.Stack) error {
@@ -3072,6 +3564,10 @@ func addOpSetUserSettingsValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpSignUpValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpSignUp{}, middleware.After)
+}
+
+func addOpStartPointInTimeRecoveryValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpStartPointInTimeRecovery{}, middleware.After)
 }
 
 func addOpStartUserImportJobValidationMiddleware(stack *middleware.Stack) error {
@@ -3096,6 +3592,14 @@ func addOpUntagResourceValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpUpdateAuthEventFeedbackValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateAuthEventFeedback{}, middleware.After)
+}
+
+func addOpUpdateCIMDPolicyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateCIMDPolicy{}, middleware.After)
+}
+
+func addOpUpdateClientMetadataURLStateValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateClientMetadataURLState{}, middleware.After)
 }
 
 func addOpUpdateDeviceStatusValidationMiddleware(stack *middleware.Stack) error {
@@ -3237,6 +3741,39 @@ func validateAccountTakeoverRiskConfigurationType(v *types.AccountTakeoverRiskCo
 	}
 }
 
+func validateAcrConfigurationType(v map[string]types.AcrLevelConfigType) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AcrConfigurationType"}
+	for key := range v {
+		value := v[key]
+		if err := validateAcrLevelConfigType(&value); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%q]", key), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAcrLevelConfigType(v *types.AcrLevelConfigType) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AcrLevelConfigType"}
+	if v.AcrValue == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AcrValue"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateAssetListType(v []types.AssetType) error {
 	if v == nil {
 		return nil
@@ -3299,6 +3836,21 @@ func validateAttributeType(v *types.AttributeType) error {
 	invalidParams := smithy.InvalidParamsError{Context: "AttributeType"}
 	if v.Name == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateClientSSOSessionConfigType(v *types.ClientSSOSessionConfigType) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ClientSSOSessionConfigType"}
+	if v.MaxValidityMinutes == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("MaxValidityMinutes"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -3781,6 +4333,21 @@ func validateUserPoolAddOnsType(v *types.UserPoolAddOnsType) error {
 	}
 }
 
+func validateUserPoolTokenSessionConfigType(v *types.UserPoolTokenSessionConfigType) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UserPoolTokenSessionConfigType"}
+	if v.MaxPerUser == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("MaxPerUser"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpAddCustomAttributesInput(v *AddCustomAttributesInput) error {
 	if v == nil {
 		return nil
@@ -4174,6 +4741,24 @@ func validateOpAdminListUserAuthEventsInput(v *AdminListUserAuthEventsInput) err
 	}
 }
 
+func validateOpAdminListUserSessionsInput(v *AdminListUserSessionsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AdminListUserSessionsInput"}
+	if v.UserPoolId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("UserPoolId"))
+	}
+	if v.Username == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Username"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpAdminRemoveUserFromGroupInput(v *AdminRemoveUserFromGroupInput) error {
 	if v == nil {
 		return nil
@@ -4231,6 +4816,27 @@ func validateOpAdminRespondToAuthChallengeInput(v *AdminRespondToAuthChallengeIn
 		if err := validateContextDataType(v.ContextData); err != nil {
 			invalidParams.AddNested("ContextData", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpAdminRevokeUserSessionInput(v *AdminRevokeUserSessionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AdminRevokeUserSessionInput"}
+	if v.UserPoolId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("UserPoolId"))
+	}
+	if v.Username == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Username"))
+	}
+	if v.SessionId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SessionId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -4387,6 +4993,24 @@ func validateOpAdminUserGlobalSignOutInput(v *AdminUserGlobalSignOutInput) error
 	}
 }
 
+func validateOpCancelPointInTimeRecoveryInput(v *CancelPointInTimeRecoveryInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CancelPointInTimeRecoveryInput"}
+	if v.UserPoolId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("UserPoolId"))
+	}
+	if v.RestoreId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RestoreId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpChangePasswordInput(v *ChangePasswordInput) error {
 	if v == nil {
 		return nil
@@ -4478,6 +5102,30 @@ func validateOpConfirmSignUpInput(v *ConfirmSignUpInput) error {
 	}
 	if v.ConfirmationCode == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ConfirmationCode"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateCIMDPolicyInput(v *CreateCIMDPolicyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateCIMDPolicyInput"}
+	if v.UserPoolId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("UserPoolId"))
+	}
+	if v.ClientId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ClientId"))
+	}
+	if v.PolicyName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PolicyName"))
+	}
+	if v.URLPatterns == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("URLPatterns"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -4709,6 +5357,11 @@ func validateOpCreateUserPoolInput(v *CreateUserPoolInput) error {
 			invalidParams.AddNested("AccountRecoverySetting", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.AcrConfiguration != nil {
+		if err := validateAcrConfigurationType(v.AcrConfiguration); err != nil {
+			invalidParams.AddNested("AcrConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -4726,6 +5379,24 @@ func validateOpCreateUserPoolReplicaInput(v *CreateUserPoolReplicaInput) error {
 	}
 	if v.RegionName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("RegionName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteCIMDPolicyInput(v *DeleteCIMDPolicyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteCIMDPolicyInput"}
+	if v.UserPoolId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("UserPoolId"))
+	}
+	if v.CIMDPolicyId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CIMDPolicyId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -4965,6 +5636,24 @@ func validateOpDeleteWebAuthnCredentialInput(v *DeleteWebAuthnCredentialInput) e
 	}
 }
 
+func validateOpDescribeCIMDPolicyInput(v *DescribeCIMDPolicyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DescribeCIMDPolicyInput"}
+	if v.UserPoolId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("UserPoolId"))
+	}
+	if v.CIMDPolicyId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CIMDPolicyId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDescribeIdentityProviderInput(v *DescribeIdentityProviderInput) error {
 	if v == nil {
 		return nil
@@ -5011,6 +5700,24 @@ func validateOpDescribeManagedLoginBrandingInput(v *DescribeManagedLoginBranding
 	}
 	if v.ManagedLoginBrandingId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ManagedLoginBrandingId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDescribePointInTimeRecoveryInput(v *DescribePointInTimeRecoveryInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DescribePointInTimeRecoveryInput"}
+	if v.UserPoolId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("UserPoolId"))
+	}
+	if v.RestoreId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RestoreId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -5223,6 +5930,27 @@ func validateOpGetCSVHeaderInput(v *GetCSVHeaderInput) error {
 	}
 }
 
+func validateOpGetDerivedTokenInput(v *GetDerivedTokenInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetDerivedTokenInput"}
+	if v.ClientId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ClientId"))
+	}
+	if v.SubjectToken == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SubjectToken"))
+	}
+	if len(v.SubjectTokenType) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("SubjectTokenType"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpGetDeviceInput(v *GetDeviceInput) error {
 	if v == nil {
 		return nil
@@ -5404,11 +6132,44 @@ func validateOpGetUserInput(v *GetUserInput) error {
 	}
 }
 
+func validateOpGetUserPoolClientSessionConfigurationInput(v *GetUserPoolClientSessionConfigurationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetUserPoolClientSessionConfigurationInput"}
+	if v.UserPoolId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("UserPoolId"))
+	}
+	if v.ClientId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ClientId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpGetUserPoolMfaConfigInput(v *GetUserPoolMfaConfigInput) error {
 	if v == nil {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "GetUserPoolMfaConfigInput"}
+	if v.UserPoolId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("UserPoolId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetUserPoolSessionConfigurationInput(v *GetUserPoolSessionConfigurationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetUserPoolSessionConfigurationInput"}
 	if v.UserPoolId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("UserPoolId"))
 	}
@@ -5452,6 +6213,57 @@ func validateOpInitiateAuthInput(v *InitiateAuthInput) error {
 	}
 }
 
+func validateOpInitiatePointInTimeRecoveryInput(v *InitiatePointInTimeRecoveryInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "InitiatePointInTimeRecoveryInput"}
+	if v.UserPoolId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("UserPoolId"))
+	}
+	if v.RestoreTimestamp == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RestoreTimestamp"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListCIMDPoliciesInput(v *ListCIMDPoliciesInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListCIMDPoliciesInput"}
+	if v.UserPoolId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("UserPoolId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListClientMetadataURLsInput(v *ListClientMetadataURLsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListClientMetadataURLsInput"}
+	if v.UserPoolId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("UserPoolId"))
+	}
+	if v.CIMDPolicyId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CIMDPolicyId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpListDevicesInput(v *ListDevicesInput) error {
 	if v == nil {
 		return nil
@@ -5487,6 +6299,21 @@ func validateOpListIdentityProvidersInput(v *ListIdentityProvidersInput) error {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "ListIdentityProvidersInput"}
+	if v.UserPoolId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("UserPoolId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListPointInTimeRecoveriesInput(v *ListPointInTimeRecoveriesInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListPointInTimeRecoveriesInput"}
 	if v.UserPoolId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("UserPoolId"))
 	}
@@ -5623,6 +6450,21 @@ func validateOpListUserPoolsInput(v *ListUserPoolsInput) error {
 	}
 }
 
+func validateOpListUserSessionsInput(v *ListUserSessionsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListUserSessionsInput"}
+	if v.AccessToken == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AccessToken"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpListUsersInGroupInput(v *ListUsersInGroupInput) error {
 	if v == nil {
 		return nil
@@ -5725,6 +6567,24 @@ func validateOpRevokeTokenInput(v *RevokeTokenInput) error {
 	}
 }
 
+func validateOpRevokeUserSessionInput(v *RevokeUserSessionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RevokeUserSessionInput"}
+	if v.AccessToken == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AccessToken"))
+	}
+	if v.SessionId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SessionId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpSetLogDeliveryConfigurationInput(v *SetLogDeliveryConfigurationInput) error {
 	if v == nil {
 		return nil
@@ -5802,6 +6662,31 @@ func validateOpSetUserMFAPreferenceInput(v *SetUserMFAPreferenceInput) error {
 	}
 }
 
+func validateOpSetUserPoolClientSessionConfigurationInput(v *SetUserPoolClientSessionConfigurationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SetUserPoolClientSessionConfigurationInput"}
+	if v.UserPoolId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("UserPoolId"))
+	}
+	if v.ClientId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ClientId"))
+	}
+	if v.SSOSession == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SSOSession"))
+	} else if v.SSOSession != nil {
+		if err := validateClientSSOSessionConfigType(v.SSOSession); err != nil {
+			invalidParams.AddNested("SSOSession", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpSetUserPoolMfaConfigInput(v *SetUserPoolMfaConfigInput) error {
 	if v == nil {
 		return nil
@@ -5813,6 +6698,31 @@ func validateOpSetUserPoolMfaConfigInput(v *SetUserPoolMfaConfigInput) error {
 	if v.SmsMfaConfiguration != nil {
 		if err := validateSmsMfaConfigType(v.SmsMfaConfiguration); err != nil {
 			invalidParams.AddNested("SmsMfaConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpSetUserPoolSessionConfigurationInput(v *SetUserPoolSessionConfigurationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SetUserPoolSessionConfigurationInput"}
+	if v.UserPoolId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("UserPoolId"))
+	}
+	if len(v.UserSessionTracking) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("UserSessionTracking"))
+	}
+	if v.TokenSession == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TokenSession"))
+	} else if v.TokenSession != nil {
+		if err := validateUserPoolTokenSessionConfigType(v.TokenSession); err != nil {
+			invalidParams.AddNested("TokenSession", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -5860,6 +6770,24 @@ func validateOpSignUpInput(v *SignUpInput) error {
 		if err := validateAttributeListType(v.ValidationData); err != nil {
 			invalidParams.AddNested("ValidationData", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpStartPointInTimeRecoveryInput(v *StartPointInTimeRecoveryInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "StartPointInTimeRecoveryInput"}
+	if v.UserPoolId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("UserPoolId"))
+	}
+	if v.RestoreId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RestoreId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -5974,6 +6902,54 @@ func validateOpUpdateAuthEventFeedbackInput(v *UpdateAuthEventFeedbackInput) err
 	}
 	if len(v.FeedbackValue) == 0 {
 		invalidParams.Add(smithy.NewErrParamRequired("FeedbackValue"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateCIMDPolicyInput(v *UpdateCIMDPolicyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateCIMDPolicyInput"}
+	if v.UserPoolId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("UserPoolId"))
+	}
+	if v.CIMDPolicyId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CIMDPolicyId"))
+	}
+	if v.ClientId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ClientId"))
+	}
+	if v.URLPatterns == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("URLPatterns"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateClientMetadataURLStateInput(v *UpdateClientMetadataURLStateInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateClientMetadataURLStateInput"}
+	if v.UserPoolId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("UserPoolId"))
+	}
+	if v.CIMDPolicyId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CIMDPolicyId"))
+	}
+	if v.URL == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("URL"))
+	}
+	if len(v.Action) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Action"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -6215,6 +7191,11 @@ func validateOpUpdateUserPoolInput(v *UpdateUserPoolInput) error {
 	if v.AccountRecoverySetting != nil {
 		if err := validateAccountRecoverySettingType(v.AccountRecoverySetting); err != nil {
 			invalidParams.AddNested("AccountRecoverySetting", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.AcrConfiguration != nil {
+		if err := validateAcrConfigurationType(v.AcrConfiguration); err != nil {
+			invalidParams.AddNested("AcrConfiguration", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {

@@ -4,1186 +4,1037 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AssociateCreatedArtifact = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "AssociateCreatedArtifact",
-}, smithy.ShapeTypeOperation, 0)
-
-var AssociateDiscoveredResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "AssociateDiscoveredResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var AssociateSourceResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "AssociateSourceResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateProgressUpdateStream = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "CreateProgressUpdateStream",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteProgressUpdateStream = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "DeleteProgressUpdateStream",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeApplicationState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "DescribeApplicationState",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeMigrationTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "DescribeMigrationTask",
-}, smithy.ShapeTypeOperation, 0)
-
-var DisassociateCreatedArtifact = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "DisassociateCreatedArtifact",
-}, smithy.ShapeTypeOperation, 0)
-
-var DisassociateDiscoveredResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "DisassociateDiscoveredResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var DisassociateSourceResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "DisassociateSourceResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var ImportMigrationTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ImportMigrationTask",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListApplicationStates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ListApplicationStates",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListCreatedArtifacts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ListCreatedArtifacts",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListDiscoveredResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ListDiscoveredResources",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListMigrationTasks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ListMigrationTasks",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListMigrationTaskUpdates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ListMigrationTaskUpdates",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListProgressUpdateStreams = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ListProgressUpdateStreams",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListSourceResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ListSourceResources",
-}, smithy.ShapeTypeOperation, 0)
-
-var NotifyApplicationState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "NotifyApplicationState",
-}, smithy.ShapeTypeOperation, 0)
-
-var NotifyMigrationTaskState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "NotifyMigrationTaskState",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutResourceAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "PutResourceAttributes",
-}, smithy.ShapeTypeOperation, 0)
-
-var _AWSMigrationHub = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "AWSMigrationHub",
-}, smithy.ShapeTypeService, 0)
-
-var AWSMigrationHub = smithy.NewServiceSchema(_AWSMigrationHub, "2017-05-31")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1)
-var AccessDeniedException_Message *smithy.Schema
-
-var _ApplicationId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ApplicationId",
-}, smithy.ShapeTypeString, 0)
-
-var _ApplicationIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ApplicationIds",
-}, smithy.ShapeTypeList, 1)
-var _ApplicationIds_member *smithy.Schema
-
-var ApplicationState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ApplicationState",
-}, smithy.ShapeTypeStructure, 3)
-var ApplicationState_ApplicationId *smithy.Schema
-
-var ApplicationState_ApplicationStatus *smithy.Schema
-
-var ApplicationState_LastUpdatedTime *smithy.Schema
-
-var _ApplicationStateList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ApplicationStateList",
-}, smithy.ShapeTypeList, 1)
-var _ApplicationStateList_member *smithy.Schema
-
-var ApplicationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ApplicationStatus",
-}, smithy.ShapeTypeEnum, 3)
-var ApplicationStatus_NOT_STARTED *smithy.Schema
-
-var ApplicationStatus_IN_PROGRESS *smithy.Schema
-
-var ApplicationStatus_COMPLETED *smithy.Schema
-
-var _ConfigurationId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ConfigurationId",
-}, smithy.ShapeTypeString, 0)
-
-var CreatedArtifact = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "CreatedArtifact",
-}, smithy.ShapeTypeStructure, 2)
-var CreatedArtifact_Name *smithy.Schema
-
-var CreatedArtifact_Description *smithy.Schema
-
-var _CreatedArtifactDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "CreatedArtifactDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _CreatedArtifactList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "CreatedArtifactList",
-}, smithy.ShapeTypeList, 1)
-var _CreatedArtifactList_member *smithy.Schema
-
-var _CreatedArtifactName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "CreatedArtifactName",
-}, smithy.ShapeTypeString, 0)
-
-var DiscoveredResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "DiscoveredResource",
-}, smithy.ShapeTypeStructure, 2)
-var DiscoveredResource_ConfigurationId *smithy.Schema
-
-var DiscoveredResource_Description *smithy.Schema
-
-var _DiscoveredResourceDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "DiscoveredResourceDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _DiscoveredResourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "DiscoveredResourceList",
-}, smithy.ShapeTypeList, 1)
-var _DiscoveredResourceList_member *smithy.Schema
-
-var _DryRun = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "DryRun",
-}, smithy.ShapeTypeBoolean, 0)
-
-var DryRunOperation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "DryRunOperation",
-}, smithy.ShapeTypeStructure, 1)
-var DryRunOperation_Message *smithy.Schema
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var HomeRegionNotSetException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "HomeRegionNotSetException",
-}, smithy.ShapeTypeStructure, 1)
-var HomeRegionNotSetException_Message *smithy.Schema
-
-var InternalServerError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "InternalServerError",
-}, smithy.ShapeTypeStructure, 1)
-var InternalServerError_Message *smithy.Schema
-
-var InvalidInputException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "InvalidInputException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidInputException_Message *smithy.Schema
-
-var _LatestResourceAttributeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "LatestResourceAttributeList",
-}, smithy.ShapeTypeList, 1)
-var _LatestResourceAttributeList_member *smithy.Schema
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxResultsCreatedArtifacts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "MaxResultsCreatedArtifacts",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxResultsResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "MaxResultsResources",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxResultsSourceResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "MaxResultsSourceResources",
-}, smithy.ShapeTypeInteger, 0)
-
-var MigrationTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "MigrationTask",
-}, smithy.ShapeTypeStructure, 5)
-var MigrationTask_ProgressUpdateStream *smithy.Schema
-
-var MigrationTask_MigrationTaskName *smithy.Schema
-
-var MigrationTask_Task *smithy.Schema
-
-var MigrationTask_UpdateDateTime *smithy.Schema
-
-var MigrationTask_ResourceAttributeList *smithy.Schema
-
-var _MigrationTaskName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "MigrationTaskName",
-}, smithy.ShapeTypeString, 0)
-
-var MigrationTaskSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "MigrationTaskSummary",
-}, smithy.ShapeTypeStructure, 6)
-var MigrationTaskSummary_ProgressUpdateStream *smithy.Schema
-
-var MigrationTaskSummary_MigrationTaskName *smithy.Schema
-
-var MigrationTaskSummary_Status *smithy.Schema
-
-var MigrationTaskSummary_ProgressPercent *smithy.Schema
-
-var MigrationTaskSummary_StatusDetail *smithy.Schema
-
-var MigrationTaskSummary_UpdateDateTime *smithy.Schema
-
-var _MigrationTaskSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "MigrationTaskSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _MigrationTaskSummaryList_member *smithy.Schema
-
-var MigrationTaskUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "MigrationTaskUpdate",
-}, smithy.ShapeTypeStructure, 3)
-var MigrationTaskUpdate_UpdateDateTime *smithy.Schema
-
-var MigrationTaskUpdate_UpdateType *smithy.Schema
-
-var MigrationTaskUpdate_MigrationTaskState *smithy.Schema
-
-var _MigrationTaskUpdateList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "MigrationTaskUpdateList",
-}, smithy.ShapeTypeList, 1)
-var _MigrationTaskUpdateList_member *smithy.Schema
-
-var _NextUpdateSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "NextUpdateSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var PolicyErrorException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "PolicyErrorException",
-}, smithy.ShapeTypeStructure, 1)
-var PolicyErrorException_Message *smithy.Schema
-
-var _ProgressPercent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ProgressPercent",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ProgressUpdateStream = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ProgressUpdateStream",
-}, smithy.ShapeTypeString, 0)
-
-var ProgressUpdateStreamSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ProgressUpdateStreamSummary",
-}, smithy.ShapeTypeStructure, 1)
-var ProgressUpdateStreamSummary_ProgressUpdateStreamName *smithy.Schema
-
-var _ProgressUpdateStreamSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ProgressUpdateStreamSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ProgressUpdateStreamSummaryList_member *smithy.Schema
-
-var ResourceAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ResourceAttribute",
-}, smithy.ShapeTypeStructure, 2)
-var ResourceAttribute_Type *smithy.Schema
-
-var ResourceAttribute_Value *smithy.Schema
-
-var _ResourceAttributeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ResourceAttributeList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceAttributeList_member *smithy.Schema
-
-var ResourceAttributeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ResourceAttributeType",
-}, smithy.ShapeTypeEnum, 10)
-var ResourceAttributeType_IPV4_ADDRESS *smithy.Schema
-
-var ResourceAttributeType_IPV6_ADDRESS *smithy.Schema
-
-var ResourceAttributeType_MAC_ADDRESS *smithy.Schema
-
-var ResourceAttributeType_FQDN *smithy.Schema
-
-var ResourceAttributeType_VM_MANAGER_ID *smithy.Schema
-
-var ResourceAttributeType_VM_MANAGED_OBJECT_REFERENCE *smithy.Schema
-
-var ResourceAttributeType_VM_NAME *smithy.Schema
-
-var ResourceAttributeType_VM_PATH *smithy.Schema
-
-var ResourceAttributeType_BIOS_ID *smithy.Schema
-
-var ResourceAttributeType_MOTHERBOARD_SERIAL_NUMBER *smithy.Schema
-
-var _ResourceAttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ResourceAttributeValue",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ResourceName",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1)
-var ResourceNotFoundException_Message *smithy.Schema
-
-var _RetryAfterSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "RetryAfterSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var ServiceUnavailableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ServiceUnavailableException",
-}, smithy.ShapeTypeStructure, 1)
-var ServiceUnavailableException_Message *smithy.Schema
-
-var SourceResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "SourceResource",
-}, smithy.ShapeTypeStructure, 3)
-var SourceResource_Name *smithy.Schema
-
-var SourceResource_Description *smithy.Schema
-
-var SourceResource_StatusDetail *smithy.Schema
-
-var _SourceResourceDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "SourceResourceDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _SourceResourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "SourceResourceList",
-}, smithy.ShapeTypeList, 1)
-var _SourceResourceList_member *smithy.Schema
-
-var _SourceResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "SourceResourceName",
-}, smithy.ShapeTypeString, 0)
-
-var Status = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "Status",
-}, smithy.ShapeTypeEnum, 4)
-var Status_NOT_STARTED *smithy.Schema
-
-var Status_IN_PROGRESS *smithy.Schema
-
-var Status_FAILED *smithy.Schema
-
-var Status_COMPLETED *smithy.Schema
-
-var _StatusDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "StatusDetail",
-}, smithy.ShapeTypeString, 0)
-
-var Task = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "Task",
-}, smithy.ShapeTypeStructure, 3)
-var Task_Status *smithy.Schema
-
-var Task_StatusDetail *smithy.Schema
-
-var Task_ProgressPercent *smithy.Schema
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_Message *smithy.Schema
-
-var ThrottlingException_RetryAfterSeconds *smithy.Schema
-
-var _Token = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "Token",
-}, smithy.ShapeTypeString, 0)
-
-var UnauthorizedOperation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "UnauthorizedOperation",
-}, smithy.ShapeTypeStructure, 1)
-var UnauthorizedOperation_Message *smithy.Schema
-
-var _UpdateDateTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "UpdateDateTime",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var UpdateType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "UpdateType",
-}, smithy.ShapeTypeEnum, 1)
-var UpdateType_MigrationTaskStateUpdated *smithy.Schema
-
-var AssociateCreatedArtifactRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "AssociateCreatedArtifactRequest",
-}, smithy.ShapeTypeStructure, 4)
-var AssociateCreatedArtifactRequest_ProgressUpdateStream *smithy.Schema
-
-var AssociateCreatedArtifactRequest_MigrationTaskName *smithy.Schema
-
-var AssociateCreatedArtifactRequest_CreatedArtifact *smithy.Schema
-
-var AssociateCreatedArtifactRequest_DryRun *smithy.Schema
-
-var AssociateCreatedArtifactResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "AssociateCreatedArtifactResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var AssociateDiscoveredResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "AssociateDiscoveredResourceRequest",
-}, smithy.ShapeTypeStructure, 4)
-var AssociateDiscoveredResourceRequest_ProgressUpdateStream *smithy.Schema
-
-var AssociateDiscoveredResourceRequest_MigrationTaskName *smithy.Schema
-
-var AssociateDiscoveredResourceRequest_DiscoveredResource *smithy.Schema
-
-var AssociateDiscoveredResourceRequest_DryRun *smithy.Schema
-
-var AssociateDiscoveredResourceResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "AssociateDiscoveredResourceResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var AssociateSourceResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "AssociateSourceResourceRequest",
-}, smithy.ShapeTypeStructure, 4)
-var AssociateSourceResourceRequest_ProgressUpdateStream *smithy.Schema
-
-var AssociateSourceResourceRequest_MigrationTaskName *smithy.Schema
-
-var AssociateSourceResourceRequest_SourceResource *smithy.Schema
-
-var AssociateSourceResourceRequest_DryRun *smithy.Schema
-
-var AssociateSourceResourceResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "AssociateSourceResourceResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var CreateProgressUpdateStreamRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "CreateProgressUpdateStreamRequest",
-}, smithy.ShapeTypeStructure, 2)
-var CreateProgressUpdateStreamRequest_ProgressUpdateStreamName *smithy.Schema
-
-var CreateProgressUpdateStreamRequest_DryRun *smithy.Schema
-
-var CreateProgressUpdateStreamResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "CreateProgressUpdateStreamResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteProgressUpdateStreamRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "DeleteProgressUpdateStreamRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteProgressUpdateStreamRequest_ProgressUpdateStreamName *smithy.Schema
-
-var DeleteProgressUpdateStreamRequest_DryRun *smithy.Schema
-
-var DeleteProgressUpdateStreamResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "DeleteProgressUpdateStreamResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DescribeApplicationStateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "DescribeApplicationStateRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeApplicationStateRequest_ApplicationId *smithy.Schema
-
-var DescribeApplicationStateResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "DescribeApplicationStateResult",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeApplicationStateResult_ApplicationStatus *smithy.Schema
-
-var DescribeApplicationStateResult_LastUpdatedTime *smithy.Schema
-
-var DescribeMigrationTaskRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "DescribeMigrationTaskRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeMigrationTaskRequest_ProgressUpdateStream *smithy.Schema
-
-var DescribeMigrationTaskRequest_MigrationTaskName *smithy.Schema
-
-var DescribeMigrationTaskResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "DescribeMigrationTaskResult",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeMigrationTaskResult_MigrationTask *smithy.Schema
-
-var DisassociateCreatedArtifactRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "DisassociateCreatedArtifactRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DisassociateCreatedArtifactRequest_ProgressUpdateStream *smithy.Schema
-
-var DisassociateCreatedArtifactRequest_MigrationTaskName *smithy.Schema
-
-var DisassociateCreatedArtifactRequest_CreatedArtifactName *smithy.Schema
-
-var DisassociateCreatedArtifactRequest_DryRun *smithy.Schema
-
-var DisassociateCreatedArtifactResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "DisassociateCreatedArtifactResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DisassociateDiscoveredResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "DisassociateDiscoveredResourceRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DisassociateDiscoveredResourceRequest_ProgressUpdateStream *smithy.Schema
-
-var DisassociateDiscoveredResourceRequest_MigrationTaskName *smithy.Schema
-
-var DisassociateDiscoveredResourceRequest_ConfigurationId *smithy.Schema
-
-var DisassociateDiscoveredResourceRequest_DryRun *smithy.Schema
-
-var DisassociateDiscoveredResourceResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "DisassociateDiscoveredResourceResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var DisassociateSourceResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "DisassociateSourceResourceRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DisassociateSourceResourceRequest_ProgressUpdateStream *smithy.Schema
-
-var DisassociateSourceResourceRequest_MigrationTaskName *smithy.Schema
-
-var DisassociateSourceResourceRequest_SourceResourceName *smithy.Schema
-
-var DisassociateSourceResourceRequest_DryRun *smithy.Schema
-
-var DisassociateSourceResourceResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "DisassociateSourceResourceResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var ImportMigrationTaskRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ImportMigrationTaskRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ImportMigrationTaskRequest_ProgressUpdateStream *smithy.Schema
-
-var ImportMigrationTaskRequest_MigrationTaskName *smithy.Schema
-
-var ImportMigrationTaskRequest_DryRun *smithy.Schema
-
-var ImportMigrationTaskResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ImportMigrationTaskResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var ListApplicationStatesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ListApplicationStatesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListApplicationStatesRequest_ApplicationIds *smithy.Schema
-
-var ListApplicationStatesRequest_NextToken *smithy.Schema
-
-var ListApplicationStatesRequest_MaxResults *smithy.Schema
-
-var ListApplicationStatesResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ListApplicationStatesResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListApplicationStatesResult_ApplicationStateList *smithy.Schema
-
-var ListApplicationStatesResult_NextToken *smithy.Schema
-
-var ListCreatedArtifactsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ListCreatedArtifactsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListCreatedArtifactsRequest_ProgressUpdateStream *smithy.Schema
-
-var ListCreatedArtifactsRequest_MigrationTaskName *smithy.Schema
-
-var ListCreatedArtifactsRequest_NextToken *smithy.Schema
-
-var ListCreatedArtifactsRequest_MaxResults *smithy.Schema
-
-var ListCreatedArtifactsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ListCreatedArtifactsResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListCreatedArtifactsResult_NextToken *smithy.Schema
-
-var ListCreatedArtifactsResult_CreatedArtifactList *smithy.Schema
-
-var ListDiscoveredResourcesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ListDiscoveredResourcesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListDiscoveredResourcesRequest_ProgressUpdateStream *smithy.Schema
-
-var ListDiscoveredResourcesRequest_MigrationTaskName *smithy.Schema
-
-var ListDiscoveredResourcesRequest_NextToken *smithy.Schema
-
-var ListDiscoveredResourcesRequest_MaxResults *smithy.Schema
-
-var ListDiscoveredResourcesResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ListDiscoveredResourcesResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListDiscoveredResourcesResult_NextToken *smithy.Schema
-
-var ListDiscoveredResourcesResult_DiscoveredResourceList *smithy.Schema
-
-var ListMigrationTasksRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ListMigrationTasksRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListMigrationTasksRequest_NextToken *smithy.Schema
-
-var ListMigrationTasksRequest_MaxResults *smithy.Schema
-
-var ListMigrationTasksRequest_ResourceName *smithy.Schema
-
-var ListMigrationTasksResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ListMigrationTasksResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListMigrationTasksResult_NextToken *smithy.Schema
-
-var ListMigrationTasksResult_MigrationTaskSummaryList *smithy.Schema
-
-var ListMigrationTaskUpdatesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ListMigrationTaskUpdatesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListMigrationTaskUpdatesRequest_ProgressUpdateStream *smithy.Schema
-
-var ListMigrationTaskUpdatesRequest_MigrationTaskName *smithy.Schema
-
-var ListMigrationTaskUpdatesRequest_NextToken *smithy.Schema
-
-var ListMigrationTaskUpdatesRequest_MaxResults *smithy.Schema
-
-var ListMigrationTaskUpdatesResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ListMigrationTaskUpdatesResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListMigrationTaskUpdatesResult_NextToken *smithy.Schema
-
-var ListMigrationTaskUpdatesResult_MigrationTaskUpdateList *smithy.Schema
-
-var ListProgressUpdateStreamsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ListProgressUpdateStreamsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListProgressUpdateStreamsRequest_NextToken *smithy.Schema
-
-var ListProgressUpdateStreamsRequest_MaxResults *smithy.Schema
-
-var ListProgressUpdateStreamsResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ListProgressUpdateStreamsResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListProgressUpdateStreamsResult_ProgressUpdateStreamSummaryList *smithy.Schema
-
-var ListProgressUpdateStreamsResult_NextToken *smithy.Schema
-
-var ListSourceResourcesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ListSourceResourcesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListSourceResourcesRequest_ProgressUpdateStream *smithy.Schema
-
-var ListSourceResourcesRequest_MigrationTaskName *smithy.Schema
-
-var ListSourceResourcesRequest_NextToken *smithy.Schema
-
-var ListSourceResourcesRequest_MaxResults *smithy.Schema
-
-var ListSourceResourcesResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "ListSourceResourcesResult",
-}, smithy.ShapeTypeStructure, 2)
-var ListSourceResourcesResult_NextToken *smithy.Schema
-
-var ListSourceResourcesResult_SourceResourceList *smithy.Schema
-
-var NotifyApplicationStateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "NotifyApplicationStateRequest",
-}, smithy.ShapeTypeStructure, 4)
-var NotifyApplicationStateRequest_ApplicationId *smithy.Schema
-
-var NotifyApplicationStateRequest_Status *smithy.Schema
-
-var NotifyApplicationStateRequest_UpdateDateTime *smithy.Schema
-
-var NotifyApplicationStateRequest_DryRun *smithy.Schema
-
-var NotifyApplicationStateResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "NotifyApplicationStateResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var NotifyMigrationTaskStateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "NotifyMigrationTaskStateRequest",
-}, smithy.ShapeTypeStructure, 6)
-var NotifyMigrationTaskStateRequest_ProgressUpdateStream *smithy.Schema
-
-var NotifyMigrationTaskStateRequest_MigrationTaskName *smithy.Schema
-
-var NotifyMigrationTaskStateRequest_Task *smithy.Schema
-
-var NotifyMigrationTaskStateRequest_UpdateDateTime *smithy.Schema
-
-var NotifyMigrationTaskStateRequest_NextUpdateSeconds *smithy.Schema
-
-var NotifyMigrationTaskStateRequest_DryRun *smithy.Schema
-
-var NotifyMigrationTaskStateResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "NotifyMigrationTaskStateResult",
-}, smithy.ShapeTypeStructure, 0)
-
-var PutResourceAttributesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "PutResourceAttributesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var PutResourceAttributesRequest_ProgressUpdateStream *smithy.Schema
-
-var PutResourceAttributesRequest_MigrationTaskName *smithy.Schema
-
-var PutResourceAttributesRequest_ResourceAttributeList *smithy.Schema
-
-var PutResourceAttributesRequest_DryRun *smithy.Schema
-
-var PutResourceAttributesResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.migrationhub",
-	Name:      "PutResourceAttributesResult",
-}, smithy.ShapeTypeStructure, 0)
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _ErrorMessage)
-
-	_ApplicationIds_member = _ApplicationIds.AddMember("member", _ApplicationId)
-
-	ApplicationStatus_NOT_STARTED = ApplicationStatus.AddMember("NOT_STARTED", smithyprelude.Unit)
-
-	ApplicationStatus_IN_PROGRESS = ApplicationStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	ApplicationStatus_COMPLETED = ApplicationStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	ApplicationState_ApplicationId = ApplicationState.AddMember("ApplicationId", _ApplicationId)
-
-	ApplicationState_ApplicationStatus = ApplicationState.AddMember("ApplicationStatus", ApplicationStatus)
-
-	ApplicationState_LastUpdatedTime = ApplicationState.AddMember("LastUpdatedTime", _UpdateDateTime)
-
-	_ApplicationStateList_member = _ApplicationStateList.AddMember("member", ApplicationState)
-
-	CreatedArtifact_Name = CreatedArtifact.AddMember("Name", _CreatedArtifactName)
-
-	CreatedArtifact_Description = CreatedArtifact.AddMember("Description", _CreatedArtifactDescription)
-
-	_CreatedArtifactList_member = _CreatedArtifactList.AddMember("member", CreatedArtifact)
-
-	DiscoveredResource_ConfigurationId = DiscoveredResource.AddMember("ConfigurationId", _ConfigurationId)
-
-	DiscoveredResource_Description = DiscoveredResource.AddMember("Description", _DiscoveredResourceDescription)
-
-	_DiscoveredResourceList_member = _DiscoveredResourceList.AddMember("member", DiscoveredResource)
-
-	DryRunOperation_Message = DryRunOperation.AddMember("Message", _ErrorMessage)
-
-	HomeRegionNotSetException_Message = HomeRegionNotSetException.AddMember("Message", _ErrorMessage)
-
-	InternalServerError_Message = InternalServerError.AddMember("Message", _ErrorMessage)
-
-	InvalidInputException_Message = InvalidInputException.AddMember("Message", _ErrorMessage)
-
-	ResourceAttributeType_IPV4_ADDRESS = ResourceAttributeType.AddMember("IPV4_ADDRESS", smithyprelude.Unit)
-
-	ResourceAttributeType_IPV6_ADDRESS = ResourceAttributeType.AddMember("IPV6_ADDRESS", smithyprelude.Unit)
-
-	ResourceAttributeType_MAC_ADDRESS = ResourceAttributeType.AddMember("MAC_ADDRESS", smithyprelude.Unit)
-
-	ResourceAttributeType_FQDN = ResourceAttributeType.AddMember("FQDN", smithyprelude.Unit)
-
-	ResourceAttributeType_VM_MANAGER_ID = ResourceAttributeType.AddMember("VM_MANAGER_ID", smithyprelude.Unit)
-
-	ResourceAttributeType_VM_MANAGED_OBJECT_REFERENCE = ResourceAttributeType.AddMember("VM_MANAGED_OBJECT_REFERENCE", smithyprelude.Unit)
-
-	ResourceAttributeType_VM_NAME = ResourceAttributeType.AddMember("VM_NAME", smithyprelude.Unit)
-
-	ResourceAttributeType_VM_PATH = ResourceAttributeType.AddMember("VM_PATH", smithyprelude.Unit)
-
-	ResourceAttributeType_BIOS_ID = ResourceAttributeType.AddMember("BIOS_ID", smithyprelude.Unit)
-
-	ResourceAttributeType_MOTHERBOARD_SERIAL_NUMBER = ResourceAttributeType.AddMember("MOTHERBOARD_SERIAL_NUMBER", smithyprelude.Unit)
-
-	ResourceAttribute_Type = ResourceAttribute.AddMember("Type", ResourceAttributeType)
-
-	ResourceAttribute_Value = ResourceAttribute.AddMember("Value", _ResourceAttributeValue)
-
-	_LatestResourceAttributeList_member = _LatestResourceAttributeList.AddMember("member", ResourceAttribute)
-
-	Status_NOT_STARTED = Status.AddMember("NOT_STARTED", smithyprelude.Unit)
-
-	Status_IN_PROGRESS = Status.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	Status_FAILED = Status.AddMember("FAILED", smithyprelude.Unit)
-
-	Status_COMPLETED = Status.AddMember("COMPLETED", smithyprelude.Unit)
-
-	Task_Status = Task.AddMember("Status", Status)
-
-	Task_StatusDetail = Task.AddMember("StatusDetail", _StatusDetail)
-
-	Task_ProgressPercent = Task.AddMember("ProgressPercent", _ProgressPercent)
-
-	MigrationTask_ProgressUpdateStream = MigrationTask.AddMember("ProgressUpdateStream", _ProgressUpdateStream)
-
-	MigrationTask_MigrationTaskName = MigrationTask.AddMember("MigrationTaskName", _MigrationTaskName)
-
-	MigrationTask_Task = MigrationTask.AddMember("Task", Task)
-
-	MigrationTask_UpdateDateTime = MigrationTask.AddMember("UpdateDateTime", _UpdateDateTime)
-
-	MigrationTask_ResourceAttributeList = MigrationTask.AddMember("ResourceAttributeList", _LatestResourceAttributeList)
-
-	MigrationTaskSummary_ProgressUpdateStream = MigrationTaskSummary.AddMember("ProgressUpdateStream", _ProgressUpdateStream)
-
-	MigrationTaskSummary_MigrationTaskName = MigrationTaskSummary.AddMember("MigrationTaskName", _MigrationTaskName)
-
-	MigrationTaskSummary_Status = MigrationTaskSummary.AddMember("Status", Status)
-
-	MigrationTaskSummary_ProgressPercent = MigrationTaskSummary.AddMember("ProgressPercent", _ProgressPercent)
-
-	MigrationTaskSummary_StatusDetail = MigrationTaskSummary.AddMember("StatusDetail", _StatusDetail)
-
-	MigrationTaskSummary_UpdateDateTime = MigrationTaskSummary.AddMember("UpdateDateTime", _UpdateDateTime)
-
-	_MigrationTaskSummaryList_member = _MigrationTaskSummaryList.AddMember("member", MigrationTaskSummary)
-
-	UpdateType_MigrationTaskStateUpdated = UpdateType.AddMember("MigrationTaskStateUpdated", smithyprelude.Unit)
-
-	MigrationTaskUpdate_UpdateDateTime = MigrationTaskUpdate.AddMember("UpdateDateTime", _UpdateDateTime)
-
-	MigrationTaskUpdate_UpdateType = MigrationTaskUpdate.AddMember("UpdateType", UpdateType)
-
-	MigrationTaskUpdate_MigrationTaskState = MigrationTaskUpdate.AddMember("MigrationTaskState", Task)
-
-	_MigrationTaskUpdateList_member = _MigrationTaskUpdateList.AddMember("member", MigrationTaskUpdate)
-
-	PolicyErrorException_Message = PolicyErrorException.AddMember("Message", _ErrorMessage)
-
-	ProgressUpdateStreamSummary_ProgressUpdateStreamName = ProgressUpdateStreamSummary.AddMember("ProgressUpdateStreamName", _ProgressUpdateStream)
-
-	_ProgressUpdateStreamSummaryList_member = _ProgressUpdateStreamSummaryList.AddMember("member", ProgressUpdateStreamSummary)
-
-	_ResourceAttributeList_member = _ResourceAttributeList.AddMember("member", ResourceAttribute)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _ErrorMessage)
-
-	ServiceUnavailableException_Message = ServiceUnavailableException.AddMember("Message", _ErrorMessage)
-
-	SourceResource_Name = SourceResource.AddMember("Name", _SourceResourceName)
-
-	SourceResource_Description = SourceResource.AddMember("Description", _SourceResourceDescription)
-
-	SourceResource_StatusDetail = SourceResource.AddMember("StatusDetail", _StatusDetail)
-
-	_SourceResourceList_member = _SourceResourceList.AddMember("member", SourceResource)
-
-	ThrottlingException_Message = ThrottlingException.AddMember("Message", _ErrorMessage)
-
-	ThrottlingException_RetryAfterSeconds = ThrottlingException.AddMember("RetryAfterSeconds", _RetryAfterSeconds, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	UnauthorizedOperation_Message = UnauthorizedOperation.AddMember("Message", _ErrorMessage)
-
-	AssociateCreatedArtifactRequest_ProgressUpdateStream = AssociateCreatedArtifactRequest.AddMember("ProgressUpdateStream", _ProgressUpdateStream)
-
-	AssociateCreatedArtifactRequest_MigrationTaskName = AssociateCreatedArtifactRequest.AddMember("MigrationTaskName", _MigrationTaskName)
-
-	AssociateCreatedArtifactRequest_CreatedArtifact = AssociateCreatedArtifactRequest.AddMember("CreatedArtifact", CreatedArtifact)
-
-	AssociateCreatedArtifactRequest_DryRun = AssociateCreatedArtifactRequest.AddMember("DryRun", _DryRun)
-
-	AssociateDiscoveredResourceRequest_ProgressUpdateStream = AssociateDiscoveredResourceRequest.AddMember("ProgressUpdateStream", _ProgressUpdateStream)
-
-	AssociateDiscoveredResourceRequest_MigrationTaskName = AssociateDiscoveredResourceRequest.AddMember("MigrationTaskName", _MigrationTaskName)
-
-	AssociateDiscoveredResourceRequest_DiscoveredResource = AssociateDiscoveredResourceRequest.AddMember("DiscoveredResource", DiscoveredResource)
-
-	AssociateDiscoveredResourceRequest_DryRun = AssociateDiscoveredResourceRequest.AddMember("DryRun", _DryRun)
-
-	AssociateSourceResourceRequest_ProgressUpdateStream = AssociateSourceResourceRequest.AddMember("ProgressUpdateStream", _ProgressUpdateStream)
-
-	AssociateSourceResourceRequest_MigrationTaskName = AssociateSourceResourceRequest.AddMember("MigrationTaskName", _MigrationTaskName)
-
-	AssociateSourceResourceRequest_SourceResource = AssociateSourceResourceRequest.AddMember("SourceResource", SourceResource)
-
-	AssociateSourceResourceRequest_DryRun = AssociateSourceResourceRequest.AddMember("DryRun", _DryRun)
-
-	CreateProgressUpdateStreamRequest_ProgressUpdateStreamName = CreateProgressUpdateStreamRequest.AddMember("ProgressUpdateStreamName", _ProgressUpdateStream)
-
-	CreateProgressUpdateStreamRequest_DryRun = CreateProgressUpdateStreamRequest.AddMember("DryRun", _DryRun)
-
-	DeleteProgressUpdateStreamRequest_ProgressUpdateStreamName = DeleteProgressUpdateStreamRequest.AddMember("ProgressUpdateStreamName", _ProgressUpdateStream)
-
-	DeleteProgressUpdateStreamRequest_DryRun = DeleteProgressUpdateStreamRequest.AddMember("DryRun", _DryRun)
-
-	DescribeApplicationStateRequest_ApplicationId = DescribeApplicationStateRequest.AddMember("ApplicationId", _ApplicationId)
-
-	DescribeApplicationStateResult_ApplicationStatus = DescribeApplicationStateResult.AddMember("ApplicationStatus", ApplicationStatus)
-
-	DescribeApplicationStateResult_LastUpdatedTime = DescribeApplicationStateResult.AddMember("LastUpdatedTime", _UpdateDateTime)
-
-	DescribeMigrationTaskRequest_ProgressUpdateStream = DescribeMigrationTaskRequest.AddMember("ProgressUpdateStream", _ProgressUpdateStream)
-
-	DescribeMigrationTaskRequest_MigrationTaskName = DescribeMigrationTaskRequest.AddMember("MigrationTaskName", _MigrationTaskName)
-
-	DescribeMigrationTaskResult_MigrationTask = DescribeMigrationTaskResult.AddMember("MigrationTask", MigrationTask)
-
-	DisassociateCreatedArtifactRequest_ProgressUpdateStream = DisassociateCreatedArtifactRequest.AddMember("ProgressUpdateStream", _ProgressUpdateStream)
-
-	DisassociateCreatedArtifactRequest_MigrationTaskName = DisassociateCreatedArtifactRequest.AddMember("MigrationTaskName", _MigrationTaskName)
-
-	DisassociateCreatedArtifactRequest_CreatedArtifactName = DisassociateCreatedArtifactRequest.AddMember("CreatedArtifactName", _CreatedArtifactName)
-
-	DisassociateCreatedArtifactRequest_DryRun = DisassociateCreatedArtifactRequest.AddMember("DryRun", _DryRun)
-
-	DisassociateDiscoveredResourceRequest_ProgressUpdateStream = DisassociateDiscoveredResourceRequest.AddMember("ProgressUpdateStream", _ProgressUpdateStream)
-
-	DisassociateDiscoveredResourceRequest_MigrationTaskName = DisassociateDiscoveredResourceRequest.AddMember("MigrationTaskName", _MigrationTaskName)
-
-	DisassociateDiscoveredResourceRequest_ConfigurationId = DisassociateDiscoveredResourceRequest.AddMember("ConfigurationId", _ConfigurationId)
-
-	DisassociateDiscoveredResourceRequest_DryRun = DisassociateDiscoveredResourceRequest.AddMember("DryRun", _DryRun)
-
-	DisassociateSourceResourceRequest_ProgressUpdateStream = DisassociateSourceResourceRequest.AddMember("ProgressUpdateStream", _ProgressUpdateStream)
-
-	DisassociateSourceResourceRequest_MigrationTaskName = DisassociateSourceResourceRequest.AddMember("MigrationTaskName", _MigrationTaskName)
-
-	DisassociateSourceResourceRequest_SourceResourceName = DisassociateSourceResourceRequest.AddMember("SourceResourceName", _SourceResourceName)
-
-	DisassociateSourceResourceRequest_DryRun = DisassociateSourceResourceRequest.AddMember("DryRun", _DryRun)
-
-	ImportMigrationTaskRequest_ProgressUpdateStream = ImportMigrationTaskRequest.AddMember("ProgressUpdateStream", _ProgressUpdateStream)
-
-	ImportMigrationTaskRequest_MigrationTaskName = ImportMigrationTaskRequest.AddMember("MigrationTaskName", _MigrationTaskName)
-
-	ImportMigrationTaskRequest_DryRun = ImportMigrationTaskRequest.AddMember("DryRun", _DryRun)
-
-	ListApplicationStatesRequest_ApplicationIds = ListApplicationStatesRequest.AddMember("ApplicationIds", _ApplicationIds)
-
-	ListApplicationStatesRequest_NextToken = ListApplicationStatesRequest.AddMember("NextToken", _Token)
-
-	ListApplicationStatesRequest_MaxResults = ListApplicationStatesRequest.AddMember("MaxResults", _MaxResults)
-
-	ListApplicationStatesResult_ApplicationStateList = ListApplicationStatesResult.AddMember("ApplicationStateList", _ApplicationStateList)
-
-	ListApplicationStatesResult_NextToken = ListApplicationStatesResult.AddMember("NextToken", _Token)
-
-	ListCreatedArtifactsRequest_ProgressUpdateStream = ListCreatedArtifactsRequest.AddMember("ProgressUpdateStream", _ProgressUpdateStream)
-
-	ListCreatedArtifactsRequest_MigrationTaskName = ListCreatedArtifactsRequest.AddMember("MigrationTaskName", _MigrationTaskName)
-
-	ListCreatedArtifactsRequest_NextToken = ListCreatedArtifactsRequest.AddMember("NextToken", _Token)
-
-	ListCreatedArtifactsRequest_MaxResults = ListCreatedArtifactsRequest.AddMember("MaxResults", _MaxResultsCreatedArtifacts)
-
-	ListCreatedArtifactsResult_NextToken = ListCreatedArtifactsResult.AddMember("NextToken", _Token)
-
-	ListCreatedArtifactsResult_CreatedArtifactList = ListCreatedArtifactsResult.AddMember("CreatedArtifactList", _CreatedArtifactList)
-
-	ListDiscoveredResourcesRequest_ProgressUpdateStream = ListDiscoveredResourcesRequest.AddMember("ProgressUpdateStream", _ProgressUpdateStream)
-
-	ListDiscoveredResourcesRequest_MigrationTaskName = ListDiscoveredResourcesRequest.AddMember("MigrationTaskName", _MigrationTaskName)
-
-	ListDiscoveredResourcesRequest_NextToken = ListDiscoveredResourcesRequest.AddMember("NextToken", _Token)
-
-	ListDiscoveredResourcesRequest_MaxResults = ListDiscoveredResourcesRequest.AddMember("MaxResults", _MaxResultsResources)
-
-	ListDiscoveredResourcesResult_NextToken = ListDiscoveredResourcesResult.AddMember("NextToken", _Token)
-
-	ListDiscoveredResourcesResult_DiscoveredResourceList = ListDiscoveredResourcesResult.AddMember("DiscoveredResourceList", _DiscoveredResourceList)
-
-	ListMigrationTasksRequest_NextToken = ListMigrationTasksRequest.AddMember("NextToken", _Token)
-
-	ListMigrationTasksRequest_MaxResults = ListMigrationTasksRequest.AddMember("MaxResults", _MaxResults)
-
-	ListMigrationTasksRequest_ResourceName = ListMigrationTasksRequest.AddMember("ResourceName", _ResourceName)
-
-	ListMigrationTasksResult_NextToken = ListMigrationTasksResult.AddMember("NextToken", _Token)
-
-	ListMigrationTasksResult_MigrationTaskSummaryList = ListMigrationTasksResult.AddMember("MigrationTaskSummaryList", _MigrationTaskSummaryList)
-
-	ListMigrationTaskUpdatesRequest_ProgressUpdateStream = ListMigrationTaskUpdatesRequest.AddMember("ProgressUpdateStream", _ProgressUpdateStream)
-
-	ListMigrationTaskUpdatesRequest_MigrationTaskName = ListMigrationTaskUpdatesRequest.AddMember("MigrationTaskName", _MigrationTaskName)
-
-	ListMigrationTaskUpdatesRequest_NextToken = ListMigrationTaskUpdatesRequest.AddMember("NextToken", _Token)
-
-	ListMigrationTaskUpdatesRequest_MaxResults = ListMigrationTaskUpdatesRequest.AddMember("MaxResults", _MaxResults)
-
-	ListMigrationTaskUpdatesResult_NextToken = ListMigrationTaskUpdatesResult.AddMember("NextToken", _Token)
-
-	ListMigrationTaskUpdatesResult_MigrationTaskUpdateList = ListMigrationTaskUpdatesResult.AddMember("MigrationTaskUpdateList", _MigrationTaskUpdateList)
-
-	ListProgressUpdateStreamsRequest_NextToken = ListProgressUpdateStreamsRequest.AddMember("NextToken", _Token)
-
-	ListProgressUpdateStreamsRequest_MaxResults = ListProgressUpdateStreamsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListProgressUpdateStreamsResult_ProgressUpdateStreamSummaryList = ListProgressUpdateStreamsResult.AddMember("ProgressUpdateStreamSummaryList", _ProgressUpdateStreamSummaryList)
-
-	ListProgressUpdateStreamsResult_NextToken = ListProgressUpdateStreamsResult.AddMember("NextToken", _Token)
-
-	ListSourceResourcesRequest_ProgressUpdateStream = ListSourceResourcesRequest.AddMember("ProgressUpdateStream", _ProgressUpdateStream)
-
-	ListSourceResourcesRequest_MigrationTaskName = ListSourceResourcesRequest.AddMember("MigrationTaskName", _MigrationTaskName)
-
-	ListSourceResourcesRequest_NextToken = ListSourceResourcesRequest.AddMember("NextToken", _Token)
-
-	ListSourceResourcesRequest_MaxResults = ListSourceResourcesRequest.AddMember("MaxResults", _MaxResultsSourceResources)
-
-	ListSourceResourcesResult_NextToken = ListSourceResourcesResult.AddMember("NextToken", _Token)
-
-	ListSourceResourcesResult_SourceResourceList = ListSourceResourcesResult.AddMember("SourceResourceList", _SourceResourceList)
-
-	NotifyApplicationStateRequest_ApplicationId = NotifyApplicationStateRequest.AddMember("ApplicationId", _ApplicationId)
-
-	NotifyApplicationStateRequest_Status = NotifyApplicationStateRequest.AddMember("Status", ApplicationStatus)
-
-	NotifyApplicationStateRequest_UpdateDateTime = NotifyApplicationStateRequest.AddMember("UpdateDateTime", _UpdateDateTime)
-
-	NotifyApplicationStateRequest_DryRun = NotifyApplicationStateRequest.AddMember("DryRun", _DryRun)
-
-	NotifyMigrationTaskStateRequest_ProgressUpdateStream = NotifyMigrationTaskStateRequest.AddMember("ProgressUpdateStream", _ProgressUpdateStream)
-
-	NotifyMigrationTaskStateRequest_MigrationTaskName = NotifyMigrationTaskStateRequest.AddMember("MigrationTaskName", _MigrationTaskName)
-
-	NotifyMigrationTaskStateRequest_Task = NotifyMigrationTaskStateRequest.AddMember("Task", Task)
-
-	NotifyMigrationTaskStateRequest_UpdateDateTime = NotifyMigrationTaskStateRequest.AddMember("UpdateDateTime", _UpdateDateTime)
-
-	NotifyMigrationTaskStateRequest_NextUpdateSeconds = NotifyMigrationTaskStateRequest.AddMember("NextUpdateSeconds", _NextUpdateSeconds)
-
-	NotifyMigrationTaskStateRequest_DryRun = NotifyMigrationTaskStateRequest.AddMember("DryRun", _DryRun)
-
-	PutResourceAttributesRequest_ProgressUpdateStream = PutResourceAttributesRequest.AddMember("ProgressUpdateStream", _ProgressUpdateStream)
-
-	PutResourceAttributesRequest_MigrationTaskName = PutResourceAttributesRequest.AddMember("MigrationTaskName", _MigrationTaskName)
-
-	PutResourceAttributesRequest_ResourceAttributeList = PutResourceAttributesRequest.AddMember("ResourceAttributeList", _ResourceAttributeList)
-
-	PutResourceAttributesRequest_DryRun = PutResourceAttributesRequest.AddMember("DryRun", _DryRun)
-
+const ns = "com.amazonaws.migrationhub"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eEAcG,
+	ebFRc,
+	eh9mJ,
+	eh0jY,
+	e2ixy,
+	ejIPX,
+	eXpd4,
+	e4a3R,
+	emrBQ,
+	eLyOx,
+	eTvY0,
+	eg7cY,
+	ePBYz,
+	emNXU,
+	eerg2,
+	e561J,
+	ePxRX,
+	e3CKi,
+	exMEj,
+	eXpno,
+	eZJml,
+	eL9DD,
+	erhKV, exSnA,
+	eDU8A,
+	ekjDx, eNz9J,
+	e9xDt, eSPQv, ecNx6, eCKWt,
+	eCq59, ewWFb,
+	eU6g2, ece99, eoBL8, egbJH,
+	ehH7w,
+	eDmGz, eKXbW, ezEPI,
+	eitoA,
+	eWPrX, eat6l,
+	eIPXJ,
+	eVSVk, et67z, eIa1R,
+	e6gp6,
+	e1AKV, eIFhO,
+	er4yL,
+	ePIhu, ehbla,
+	euPT3,
+	ecT25, eBCjS,
+	ez2Rg, emaMU,
+	eHciu, eg5db,
+	enyTO, e3QdF,
+	eXYwW,
+	eJEzG,
+	eGSdP,
+	eEMBI,
+	eDTMg, eraKJ, eYQLT, eklV4, eYGvc, eB0T0,
+	eMVu5,
+	e5jlg, ePnQP, eJth7, eQO7R, ePjvw, eAzpx, euniQ,
+	elaiz, eBpgo,
+	eiP2Y, eEwyL, eYZ9N, eODiR,
+	eptYo, ebUHj,
+	ebuZx,
+	eiRCw, eChZ7,
+	eBxXU,
+	eCjkv,
+	eN61i, e3xXQ,
+	ed0IJ, ej6nU,
+	ez6YN, eqlkf, esybz,
+	elCZW, ejqlh,
+	eP6tc, eXwlX, eX3hr, eeADG, eSiS6, eijnw, enR5s, eoIsg, eUQNV, e0lwq, etGEd,
+	edA0x,
+	eSKtp,
+	evunP, eYgrR,
+	eidPf,
+	eywKk, edz7I,
+	e4xMd, eF3ST, eE7Ho, e3QWE,
+	eCVi1,
+	ea5rM, eFXjK,
+	e3dAP,
+	ec8Ol, efRx8, eXDQA, efTdt, ey2gY,
+	eCOjT,
+	e9SJv, eq9w8, et4U4, eGOff,
+	eOkKV, emGb8, eYM1G,
+	eu3R1,
+	etLXe, egIRz,
+	eCKGH,
+	eIfkW, eHx8i,
+	etdXz, e9uYp, eghVO, ecKBR, eTpHF,
+	e7RAg,
+	eZZAx, eJMSo, eS2T5, eKI6Y, eKn87,
+	eqsrg,
+	ehfLE, eRSlk, eLGj5, elH4C, e9lFL,
+	esgec,
+	eRUcq, eGzCa, eQtJI,
+	eN2RU,
+	eBYOY, eHnCz, eoLBG,
+	eaqom,
+	eKvvp, eEuwn,
+	eSVwu, eu7ff, eTo6C,
+	eo5VR, eXhJW, emgwf,
+	etckB, etnP3,
+	eDT0o, ewo4o, eSgrN, eZRby, eNQQk,
+	e8sRD,
+	etmOs, eBgJO, exQN3, ePn4k, eGYLw,
+	eTcHN,
+	emdyk, eiGxP, esZpV, exAit, eUn1u,
+	eOzON,
+	ejO6p, e2E7f, eswqG, e1jmz,
+	eR2E7,
+	ecIEf, eVyLG, e2KJe, eIfl5,
+	eUFey, eFKDO, eewT3,
+	eHIty, ebImk, e7A9r, e3rj9, eJm0u,
+	eTs61, eDSxa, ewROM,
+	evjp2, eGWwy, e7DYb, eibeA, eosFJ,
+	eWxCI, eY5Cz, egfX4,
+	eJtvI, eLD8A, e3fIu, eVEbM,
+	eoCnQ, eCC9v, eDPs8,
+	eta6H, errnd, eBYLe, ekTBL, ea5h0,
+	eiyoJ, egNQ9, ewWOz,
+	ev5mP, efebf, eCffZ,
+	eHTqN, eqhE7, egAGd,
+	eMp4U, edrpj, e2EC8, edDiw, el4TC,
+	ekzQM, enrVZ, ebAOo,
+	elEFJ, eqDiA, ej2nW, eV9Sw, evNqw,
+	eGSfW,
+	ex5d8, ezUof, eXctG, eIBRI, eWTig, eEf1b, ef7Ay,
+	ejPld,
+	epYsj, eAMWc, eRb6t, e1VtJ, eo7bn,
+	edNjZ smithy.SchemaExtensions
+
+var iEAcG = n("AssociateCreatedArtifact")
+var ibFRc = n("AssociateDiscoveredResource")
+var ih9mJ = n("AssociateSourceResource")
+var ih0jY = n("CreateProgressUpdateStream")
+var i2ixy = n("DeleteProgressUpdateStream")
+var ijIPX = n("DescribeApplicationState")
+var iXpd4 = n("DescribeMigrationTask")
+var i4a3R = n("DisassociateCreatedArtifact")
+var imrBQ = n("DisassociateDiscoveredResource")
+var iLyOx = n("DisassociateSourceResource")
+var iTvY0 = n("ImportMigrationTask")
+var ig7cY = n("ListApplicationStates")
+var iPBYz = n("ListCreatedArtifacts")
+var imNXU = n("ListDiscoveredResources")
+var ierg2 = n("ListMigrationTasks")
+var i561J = n("ListMigrationTaskUpdates")
+var iPxRX = n("ListProgressUpdateStreams")
+var i3CKi = n("ListSourceResources")
+var ixMEj = n("NotifyApplicationState")
+var iXpno = n("NotifyMigrationTaskState")
+var iZJml = n("PutResourceAttributes")
+var iL9DD = n("AWSMigrationHub")
+var irhKV = n("AccessDeniedException")
+var iDU8A = n("ApplicationId")
+var ikjDx = n("ApplicationIds")
+var i9xDt = n("ApplicationState")
+var iCq59 = n("ApplicationStateList")
+var iU6g2 = n("ApplicationStatus")
+var ihH7w = n("ConfigurationId")
+var iDmGz = n("CreatedArtifact")
+var iitoA = n("CreatedArtifactDescription")
+var iWPrX = n("CreatedArtifactList")
+var iIPXJ = n("CreatedArtifactName")
+var iVSVk = n("DiscoveredResource")
+var i6gp6 = n("DiscoveredResourceDescription")
+var i1AKV = n("DiscoveredResourceList")
+var ir4yL = n("DryRun")
+var iPIhu = n("DryRunOperation")
+var iuPT3 = n("ErrorMessage")
+var icT25 = n("HomeRegionNotSetException")
+var iz2Rg = n("InternalServerError")
+var iHciu = n("InvalidInputException")
+var inyTO = n("LatestResourceAttributeList")
+var iXYwW = n("MaxResults")
+var iJEzG = n("MaxResultsCreatedArtifacts")
+var iGSdP = n("MaxResultsResources")
+var iEMBI = n("MaxResultsSourceResources")
+var iDTMg = n("MigrationTask")
+var iMVu5 = n("MigrationTaskName")
+var i5jlg = n("MigrationTaskSummary")
+var ilaiz = n("MigrationTaskSummaryList")
+var iiP2Y = n("MigrationTaskUpdate")
+var iptYo = n("MigrationTaskUpdateList")
+var ibuZx = n("NextUpdateSeconds")
+var iiRCw = n("PolicyErrorException")
+var iBxXU = n("ProgressPercent")
+var iCjkv = n("ProgressUpdateStream")
+var iN61i = n("ProgressUpdateStreamSummary")
+var id0IJ = n("ProgressUpdateStreamSummaryList")
+var iz6YN = n("ResourceAttribute")
+var ilCZW = n("ResourceAttributeList")
+var iP6tc = n("ResourceAttributeType")
+var idA0x = n("ResourceAttributeValue")
+var iSKtp = n("ResourceName")
+var ivunP = n("ResourceNotFoundException")
+var iidPf = n("RetryAfterSeconds")
+var iywKk = n("ServiceUnavailableException")
+var i4xMd = n("SourceResource")
+var iCVi1 = n("SourceResourceDescription")
+var ia5rM = n("SourceResourceList")
+var i3dAP = n("SourceResourceName")
+var ic8Ol = n("Status")
+var iCOjT = n("StatusDetail")
+var i9SJv = n("Task")
+var iOkKV = n("ThrottlingException")
+var iu3R1 = n("Token")
+var itLXe = n("UnauthorizedOperation")
+var iCKGH = n("UpdateDateTime")
+var iIfkW = n("UpdateType")
+var itdXz = n("AssociateCreatedArtifactRequest")
+var i7RAg = n("AssociateCreatedArtifactResult")
+var iZZAx = n("AssociateDiscoveredResourceRequest")
+var iqsrg = n("AssociateDiscoveredResourceResult")
+var ihfLE = n("AssociateSourceResourceRequest")
+var isgec = n("AssociateSourceResourceResult")
+var iRUcq = n("CreateProgressUpdateStreamRequest")
+var iN2RU = n("CreateProgressUpdateStreamResult")
+var iBYOY = n("DeleteProgressUpdateStreamRequest")
+var iaqom = n("DeleteProgressUpdateStreamResult")
+var iKvvp = n("DescribeApplicationStateRequest")
+var iSVwu = n("DescribeApplicationStateResult")
+var io5VR = n("DescribeMigrationTaskRequest")
+var itckB = n("DescribeMigrationTaskResult")
+var iDT0o = n("DisassociateCreatedArtifactRequest")
+var i8sRD = n("DisassociateCreatedArtifactResult")
+var itmOs = n("DisassociateDiscoveredResourceRequest")
+var iTcHN = n("DisassociateDiscoveredResourceResult")
+var imdyk = n("DisassociateSourceResourceRequest")
+var iOzON = n("DisassociateSourceResourceResult")
+var ijO6p = n("ImportMigrationTaskRequest")
+var iR2E7 = n("ImportMigrationTaskResult")
+var icIEf = n("ListApplicationStatesRequest")
+var iUFey = n("ListApplicationStatesResult")
+var iHIty = n("ListCreatedArtifactsRequest")
+var iTs61 = n("ListCreatedArtifactsResult")
+var ivjp2 = n("ListDiscoveredResourcesRequest")
+var iWxCI = n("ListDiscoveredResourcesResult")
+var iJtvI = n("ListMigrationTasksRequest")
+var ioCnQ = n("ListMigrationTasksResult")
+var ita6H = n("ListMigrationTaskUpdatesRequest")
+var iiyoJ = n("ListMigrationTaskUpdatesResult")
+var iv5mP = n("ListProgressUpdateStreamsRequest")
+var iHTqN = n("ListProgressUpdateStreamsResult")
+var iMp4U = n("ListSourceResourcesRequest")
+var ikzQM = n("ListSourceResourcesResult")
+var ilEFJ = n("NotifyApplicationStateRequest")
+var iGSfW = n("NotifyApplicationStateResult")
+var ix5d8 = n("NotifyMigrationTaskStateRequest")
+var ijPld = n("NotifyMigrationTaskStateResult")
+var ipYsj = n("PutResourceAttributesRequest")
+var idNjZ = n("PutResourceAttributesResult")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+
+var mrhKV = l(&sxSnA)
+var mkjDx = l(&sNz9J)
+var m9xDt = l(&sSPQv, &scNx6, &sCKWt)
+var mCq59 = l(&swWFb)
+var mU6g2 = l(&sce99, &soBL8, &sgbJH)
+var mDmGz = l(&sKXbW, &szEPI)
+var mWPrX = l(&sat6l)
+var mVSVk = l(&st67z, &sIa1R)
+var m1AKV = l(&sIFhO)
+var mPIhu = l(&shbla)
+var mcT25 = l(&sBCjS)
+var mz2Rg = l(&smaMU)
+var mHciu = l(&sg5db)
+var mnyTO = l(&s3QdF)
+var mDTMg = l(&sraKJ, &sYQLT, &sklV4, &sYGvc, &sB0T0)
+var m5jlg = l(&sPnQP, &sJth7, &sQO7R, &sPjvw, &sAzpx, &suniQ)
+var mlaiz = l(&sBpgo)
+var miP2Y = l(&sEwyL, &sYZ9N, &sODiR)
+var mptYo = l(&sbUHj)
+var miRCw = l(&sChZ7)
+var mN61i = l(&s3xXQ)
+var md0IJ = l(&sj6nU)
+var mz6YN = l(&sqlkf, &ssybz)
+var mlCZW = l(&sjqlh)
+var mP6tc = lh(&hP6tc, &sXwlX, &sX3hr, &seADG, &sSiS6, &sijnw, &snR5s, &soIsg, &sUQNV, &s0lwq, &stGEd)
+var mvunP = l(&sYgrR)
+var mywKk = l(&sdz7I)
+var m4xMd = l(&sF3ST, &sE7Ho, &s3QWE)
+var ma5rM = l(&sFXjK)
+var mc8Ol = l(&sfRx8, &sXDQA, &sfTdt, &sy2gY)
+var m9SJv = l(&sq9w8, &st4U4, &sGOff)
+var mOkKV = l(&smGb8, &sYM1G)
+var mtLXe = l(&sgIRz)
+var mIfkW = l(&sHx8i)
+var mtdXz = l(&s9uYp, &sghVO, &scKBR, &sTpHF)
+var mZZAx = l(&sJMSo, &sS2T5, &sKI6Y, &sKn87)
+var mhfLE = l(&sRSlk, &sLGj5, &slH4C, &s9lFL)
+var mRUcq = l(&sGzCa, &sQtJI)
+var mBYOY = l(&sHnCz, &soLBG)
+var mKvvp = l(&sEuwn)
+var mSVwu = l(&su7ff, &sTo6C)
+var mo5VR = l(&sXhJW, &smgwf)
+var mtckB = l(&stnP3)
+var mDT0o = l(&swo4o, &sSgrN, &sZRby, &sNQQk)
+var mtmOs = l(&sBgJO, &sxQN3, &sPn4k, &sGYLw)
+var mmdyk = l(&siGxP, &ssZpV, &sxAit, &sUn1u)
+var mjO6p = l(&s2E7f, &sswqG, &s1jmz)
+var mcIEf = l(&sVyLG, &s2KJe, &sIfl5)
+var mUFey = l(&sFKDO, &sewT3)
+var mHIty = l(&sbImk, &s7A9r, &s3rj9, &sJm0u)
+var mTs61 = l(&sDSxa, &swROM)
+var mvjp2 = l(&sGWwy, &s7DYb, &sibeA, &sosFJ)
+var mWxCI = l(&sY5Cz, &sgfX4)
+var mJtvI = l(&sLD8A, &s3fIu, &sVEbM)
+var moCnQ = l(&sCC9v, &sDPs8)
+var mta6H = l(&srrnd, &sBYLe, &skTBL, &sa5h0)
+var miyoJ = l(&sgNQ9, &swWOz)
+var mv5mP = l(&sfebf, &sCffZ)
+var mHTqN = l(&sqhE7, &sgAGd)
+var mMp4U = l(&sdrpj, &s2EC8, &sdDiw, &sl4TC)
+var mkzQM = l(&snrVZ, &sbAOo)
+var mlEFJ = l(&sqDiA, &sj2nW, &sV9Sw, &svNqw)
+var mx5d8 = l(&szUof, &sXctG, &sIBRI, &sWTig, &sEf1b, &sf7Ay)
+var mpYsj = l(&sAMWc, &sRb6t, &s1VtJ, &so7bn)
+
+var hP6tc = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	1, 0, 0, 4, 3, 7, 0, 2, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0,
+	0, 8, 0, 0, 0, 9, 10, 0,
+}}
+
+var sEAcG = s(&iEAcG, nil, nil, kO, &eEAcG)
+var sbFRc = s(&ibFRc, nil, nil, kO, &ebFRc)
+var sh9mJ = s(&ih9mJ, nil, nil, kO, &eh9mJ)
+var sh0jY = s(&ih0jY, nil, nil, kO, &eh0jY)
+var s2ixy = s(&i2ixy, nil, nil, kO, &e2ixy)
+var sjIPX = s(&ijIPX, nil, nil, kO, &ejIPX)
+var sXpd4 = s(&iXpd4, nil, nil, kO, &eXpd4)
+var s4a3R = s(&i4a3R, nil, nil, kO, &e4a3R)
+var smrBQ = s(&imrBQ, nil, nil, kO, &emrBQ)
+var sLyOx = s(&iLyOx, nil, nil, kO, &eLyOx)
+var sTvY0 = s(&iTvY0, nil, nil, kO, &eTvY0)
+var sg7cY = s(&ig7cY, nil, nil, kO, &eg7cY)
+var sPBYz = s(&iPBYz, nil, nil, kO, &ePBYz)
+var smNXU = s(&imNXU, nil, nil, kO, &emNXU)
+var serg2 = s(&ierg2, nil, nil, kO, &eerg2)
+var s561J = s(&i561J, nil, nil, kO, &e561J)
+var sPxRX = s(&iPxRX, nil, nil, kO, &ePxRX)
+var s3CKi = s(&i3CKi, nil, nil, kO, &e3CKi)
+var sxMEj = s(&ixMEj, nil, nil, kO, &exMEj)
+var sXpno = s(&iXpno, nil, nil, kO, &eXpno)
+var sZJml = s(&iZJml, nil, nil, kO, &eZJml)
+var sL9DD = s(&iL9DD, nil, nil, kV, &eL9DD)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var sxSnA = f("Message", &iuPT3, nil, nil, ks, &exSnA)
+var sDU8A = s(&iDU8A, nil, nil, ks, &eDU8A)
+var skjDx = s(&ikjDx, &mkjDx, nil, kL, &ekjDx)
+var sNz9J = f("member", &iDU8A, nil, nil, ks, &eNz9J)
+var s9xDt = s(&i9xDt, &m9xDt, nil, kT, &e9xDt)
+var sSPQv = f("ApplicationId", &iDU8A, nil, nil, ks, &eSPQv)
+var scNx6 = f("ApplicationStatus", &iU6g2, &mU6g2, nil, ke, &ecNx6)
+var sCKWt = f("LastUpdatedTime", &iCKGH, nil, nil, kt, &eCKWt)
+var sCq59 = s(&iCq59, &mCq59, nil, kL, &eCq59)
+var swWFb = f("member", &i9xDt, &m9xDt, nil, kT, &ewWFb)
+var sU6g2 = s(&iU6g2, &mU6g2, nil, ke, &eU6g2)
+var sce99 = f("NOT_STARTED", &pUnit, nil, nil, kT, &ece99)
+var soBL8 = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eoBL8)
+var sgbJH = f("COMPLETED", &pUnit, nil, nil, kT, &egbJH)
+var shH7w = s(&ihH7w, nil, nil, ks, &ehH7w)
+var sDmGz = s(&iDmGz, &mDmGz, nil, kT, &eDmGz)
+var sKXbW = f("Name", &iIPXJ, nil, nil, ks, &eKXbW)
+var szEPI = f("Description", &iitoA, nil, nil, ks, &ezEPI)
+var sitoA = s(&iitoA, nil, nil, ks, &eitoA)
+var sWPrX = s(&iWPrX, &mWPrX, nil, kL, &eWPrX)
+var sat6l = f("member", &iDmGz, &mDmGz, nil, kT, &eat6l)
+var sIPXJ = s(&iIPXJ, nil, nil, ks, &eIPXJ)
+var sVSVk = s(&iVSVk, &mVSVk, nil, kT, &eVSVk)
+var st67z = f("ConfigurationId", &ihH7w, nil, nil, ks, &et67z)
+var sIa1R = f("Description", &i6gp6, nil, nil, ks, &eIa1R)
+var s6gp6 = s(&i6gp6, nil, nil, ks, &e6gp6)
+var s1AKV = s(&i1AKV, &m1AKV, nil, kL, &e1AKV)
+var sIFhO = f("member", &iVSVk, &mVSVk, nil, kT, &eIFhO)
+var sr4yL = s(&ir4yL, nil, nil, kz, &er4yL)
+var sPIhu = s(&iPIhu, &mPIhu, &t1, kT, &ePIhu)
+var shbla = f("Message", &iuPT3, nil, nil, ks, &ehbla)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var scT25 = s(&icT25, &mcT25, &t1, kT, &ecT25)
+var sBCjS = f("Message", &iuPT3, nil, nil, ks, &eBCjS)
+var sz2Rg = s(&iz2Rg, &mz2Rg, &t2, kT, &ez2Rg)
+var smaMU = f("Message", &iuPT3, nil, nil, ks, &emaMU)
+var sHciu = s(&iHciu, &mHciu, &t1, kT, &eHciu)
+var sg5db = f("Message", &iuPT3, nil, nil, ks, &eg5db)
+var snyTO = s(&inyTO, &mnyTO, nil, kL, &enyTO)
+var s3QdF = f("member", &iz6YN, &mz6YN, nil, kT, &e3QdF)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sJEzG = s(&iJEzG, nil, nil, ki, &eJEzG)
+var sGSdP = s(&iGSdP, nil, nil, ki, &eGSdP)
+var sEMBI = s(&iEMBI, nil, nil, ki, &eEMBI)
+var sDTMg = s(&iDTMg, &mDTMg, nil, kT, &eDTMg)
+var sraKJ = f("ProgressUpdateStream", &iCjkv, nil, nil, ks, &eraKJ)
+var sYQLT = f("MigrationTaskName", &iMVu5, nil, nil, ks, &eYQLT)
+var sklV4 = f("Task", &i9SJv, &m9SJv, nil, kT, &eklV4)
+var sYGvc = f("UpdateDateTime", &iCKGH, nil, nil, kt, &eYGvc)
+var sB0T0 = f("ResourceAttributeList", &inyTO, &mnyTO, nil, kL, &eB0T0)
+var sMVu5 = s(&iMVu5, nil, nil, ks, &eMVu5)
+var s5jlg = s(&i5jlg, &m5jlg, nil, kT, &e5jlg)
+var sPnQP = f("ProgressUpdateStream", &iCjkv, nil, nil, ks, &ePnQP)
+var sJth7 = f("MigrationTaskName", &iMVu5, nil, nil, ks, &eJth7)
+var sQO7R = f("Status", &ic8Ol, &mc8Ol, nil, ke, &eQO7R)
+var sPjvw = f("ProgressPercent", &iBxXU, nil, nil, ki, &ePjvw)
+var sAzpx = f("StatusDetail", &iCOjT, nil, nil, ks, &eAzpx)
+var suniQ = f("UpdateDateTime", &iCKGH, nil, nil, kt, &euniQ)
+var slaiz = s(&ilaiz, &mlaiz, nil, kL, &elaiz)
+var sBpgo = f("member", &i5jlg, &m5jlg, nil, kT, &eBpgo)
+var siP2Y = s(&iiP2Y, &miP2Y, nil, kT, &eiP2Y)
+var sEwyL = f("UpdateDateTime", &iCKGH, nil, nil, kt, &eEwyL)
+var sYZ9N = f("UpdateType", &iIfkW, &mIfkW, nil, ke, &eYZ9N)
+var sODiR = f("MigrationTaskState", &i9SJv, &m9SJv, nil, kT, &eODiR)
+var sptYo = s(&iptYo, &mptYo, nil, kL, &eptYo)
+var sbUHj = f("member", &iiP2Y, &miP2Y, nil, kT, &ebUHj)
+var sbuZx = s(&ibuZx, nil, nil, ki, &ebuZx)
+var siRCw = s(&iiRCw, &miRCw, &t1, kT, &eiRCw)
+var sChZ7 = f("Message", &iuPT3, nil, nil, ks, &eChZ7)
+var sBxXU = s(&iBxXU, nil, nil, ki, &eBxXU)
+var sCjkv = s(&iCjkv, nil, nil, ks, &eCjkv)
+var sN61i = s(&iN61i, &mN61i, nil, kT, &eN61i)
+var s3xXQ = f("ProgressUpdateStreamName", &iCjkv, nil, nil, ks, &e3xXQ)
+var sd0IJ = s(&id0IJ, &md0IJ, nil, kL, &ed0IJ)
+var sj6nU = f("member", &iN61i, &mN61i, nil, kT, &ej6nU)
+var sz6YN = s(&iz6YN, &mz6YN, nil, kT, &ez6YN)
+var sqlkf = f("Type", &iP6tc, &mP6tc, nil, ke, &eqlkf)
+var ssybz = f("Value", &idA0x, nil, nil, ks, &esybz)
+var slCZW = s(&ilCZW, &mlCZW, nil, kL, &elCZW)
+var sjqlh = f("member", &iz6YN, &mz6YN, nil, kT, &ejqlh)
+var sP6tc = s(&iP6tc, &mP6tc, nil, ke, &eP6tc)
+var sXwlX = f("IPV4_ADDRESS", &pUnit, nil, nil, kT, &eXwlX)
+var sX3hr = f("IPV6_ADDRESS", &pUnit, nil, nil, kT, &eX3hr)
+var seADG = f("MAC_ADDRESS", &pUnit, nil, nil, kT, &eeADG)
+var sSiS6 = f("FQDN", &pUnit, nil, nil, kT, &eSiS6)
+var sijnw = f("VM_MANAGER_ID", &pUnit, nil, nil, kT, &eijnw)
+var snR5s = f("VM_MANAGED_OBJECT_REFERENCE", &pUnit, nil, nil, kT, &enR5s)
+var soIsg = f("VM_NAME", &pUnit, nil, nil, kT, &eoIsg)
+var sUQNV = f("VM_PATH", &pUnit, nil, nil, kT, &eUQNV)
+var s0lwq = f("BIOS_ID", &pUnit, nil, nil, kT, &e0lwq)
+var stGEd = f("MOTHERBOARD_SERIAL_NUMBER", &pUnit, nil, nil, kT, &etGEd)
+var sdA0x = s(&idA0x, nil, nil, ks, &edA0x)
+var sSKtp = s(&iSKtp, nil, nil, ks, &eSKtp)
+var svunP = s(&ivunP, &mvunP, &t1, kT, &evunP)
+var sYgrR = f("Message", &iuPT3, nil, nil, ks, &eYgrR)
+var sidPf = s(&iidPf, nil, nil, ki, &eidPf)
+var sywKk = s(&iywKk, &mywKk, &t2, kT, &eywKk)
+var sdz7I = f("Message", &iuPT3, nil, nil, ks, &edz7I)
+var s4xMd = s(&i4xMd, &m4xMd, nil, kT, &e4xMd)
+var sF3ST = f("Name", &i3dAP, nil, nil, ks, &eF3ST)
+var sE7Ho = f("Description", &iCVi1, nil, nil, ks, &eE7Ho)
+var s3QWE = f("StatusDetail", &iCOjT, nil, nil, ks, &e3QWE)
+var sCVi1 = s(&iCVi1, nil, nil, ks, &eCVi1)
+var sa5rM = s(&ia5rM, &ma5rM, nil, kL, &ea5rM)
+var sFXjK = f("member", &i4xMd, &m4xMd, nil, kT, &eFXjK)
+var s3dAP = s(&i3dAP, nil, nil, ks, &e3dAP)
+var sc8Ol = s(&ic8Ol, &mc8Ol, nil, ke, &ec8Ol)
+var sfRx8 = f("NOT_STARTED", &pUnit, nil, nil, kT, &efRx8)
+var sXDQA = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eXDQA)
+var sfTdt = f("FAILED", &pUnit, nil, nil, kT, &efTdt)
+var sy2gY = f("COMPLETED", &pUnit, nil, nil, kT, &ey2gY)
+var sCOjT = s(&iCOjT, nil, nil, ks, &eCOjT)
+var s9SJv = s(&i9SJv, &m9SJv, nil, kT, &e9SJv)
+var sq9w8 = f("Status", &ic8Ol, &mc8Ol, nil, ke, &eq9w8)
+var st4U4 = f("StatusDetail", &iCOjT, nil, nil, ks, &et4U4)
+var sGOff = f("ProgressPercent", &iBxXU, nil, nil, ki, &eGOff)
+var sOkKV = s(&iOkKV, &mOkKV, &t3, kT, &eOkKV)
+var smGb8 = f("Message", &iuPT3, nil, nil, ks, &emGb8)
+var sYM1G = f("RetryAfterSeconds", &iidPf, nil, &t4, ki, &eYM1G)
+var su3R1 = s(&iu3R1, nil, nil, ks, &eu3R1)
+var stLXe = s(&itLXe, &mtLXe, &t1, kT, &etLXe)
+var sgIRz = f("Message", &iuPT3, nil, nil, ks, &egIRz)
+var sCKGH = s(&iCKGH, nil, nil, kt, &eCKGH)
+var sIfkW = s(&iIfkW, &mIfkW, nil, ke, &eIfkW)
+var sHx8i = f("MigrationTaskStateUpdated", &pUnit, nil, nil, kT, &eHx8i)
+var stdXz = s(&itdXz, &mtdXz, nil, kT, &etdXz)
+var s9uYp = f("ProgressUpdateStream", &iCjkv, nil, nil, ks, &e9uYp)
+var sghVO = f("MigrationTaskName", &iMVu5, nil, nil, ks, &eghVO)
+var scKBR = f("CreatedArtifact", &iDmGz, &mDmGz, nil, kT, &ecKBR)
+var sTpHF = f("DryRun", &ir4yL, nil, nil, kz, &eTpHF)
+var s7RAg = s(&i7RAg, nil, nil, kT, &e7RAg)
+var sZZAx = s(&iZZAx, &mZZAx, nil, kT, &eZZAx)
+var sJMSo = f("ProgressUpdateStream", &iCjkv, nil, nil, ks, &eJMSo)
+var sS2T5 = f("MigrationTaskName", &iMVu5, nil, nil, ks, &eS2T5)
+var sKI6Y = f("DiscoveredResource", &iVSVk, &mVSVk, nil, kT, &eKI6Y)
+var sKn87 = f("DryRun", &ir4yL, nil, nil, kz, &eKn87)
+var sqsrg = s(&iqsrg, nil, nil, kT, &eqsrg)
+var shfLE = s(&ihfLE, &mhfLE, nil, kT, &ehfLE)
+var sRSlk = f("ProgressUpdateStream", &iCjkv, nil, nil, ks, &eRSlk)
+var sLGj5 = f("MigrationTaskName", &iMVu5, nil, nil, ks, &eLGj5)
+var slH4C = f("SourceResource", &i4xMd, &m4xMd, nil, kT, &elH4C)
+var s9lFL = f("DryRun", &ir4yL, nil, nil, kz, &e9lFL)
+var ssgec = s(&isgec, nil, nil, kT, &esgec)
+var sRUcq = s(&iRUcq, &mRUcq, nil, kT, &eRUcq)
+var sGzCa = f("ProgressUpdateStreamName", &iCjkv, nil, nil, ks, &eGzCa)
+var sQtJI = f("DryRun", &ir4yL, nil, nil, kz, &eQtJI)
+var sN2RU = s(&iN2RU, nil, nil, kT, &eN2RU)
+var sBYOY = s(&iBYOY, &mBYOY, nil, kT, &eBYOY)
+var sHnCz = f("ProgressUpdateStreamName", &iCjkv, nil, nil, ks, &eHnCz)
+var soLBG = f("DryRun", &ir4yL, nil, nil, kz, &eoLBG)
+var saqom = s(&iaqom, nil, nil, kT, &eaqom)
+var sKvvp = s(&iKvvp, &mKvvp, nil, kT, &eKvvp)
+var sEuwn = f("ApplicationId", &iDU8A, nil, nil, ks, &eEuwn)
+var sSVwu = s(&iSVwu, &mSVwu, nil, kT, &eSVwu)
+var su7ff = f("ApplicationStatus", &iU6g2, &mU6g2, nil, ke, &eu7ff)
+var sTo6C = f("LastUpdatedTime", &iCKGH, nil, nil, kt, &eTo6C)
+var so5VR = s(&io5VR, &mo5VR, nil, kT, &eo5VR)
+var sXhJW = f("ProgressUpdateStream", &iCjkv, nil, nil, ks, &eXhJW)
+var smgwf = f("MigrationTaskName", &iMVu5, nil, nil, ks, &emgwf)
+var stckB = s(&itckB, &mtckB, nil, kT, &etckB)
+var stnP3 = f("MigrationTask", &iDTMg, &mDTMg, nil, kT, &etnP3)
+var sDT0o = s(&iDT0o, &mDT0o, nil, kT, &eDT0o)
+var swo4o = f("ProgressUpdateStream", &iCjkv, nil, nil, ks, &ewo4o)
+var sSgrN = f("MigrationTaskName", &iMVu5, nil, nil, ks, &eSgrN)
+var sZRby = f("CreatedArtifactName", &iIPXJ, nil, nil, ks, &eZRby)
+var sNQQk = f("DryRun", &ir4yL, nil, nil, kz, &eNQQk)
+var s8sRD = s(&i8sRD, nil, nil, kT, &e8sRD)
+var stmOs = s(&itmOs, &mtmOs, nil, kT, &etmOs)
+var sBgJO = f("ProgressUpdateStream", &iCjkv, nil, nil, ks, &eBgJO)
+var sxQN3 = f("MigrationTaskName", &iMVu5, nil, nil, ks, &exQN3)
+var sPn4k = f("ConfigurationId", &ihH7w, nil, nil, ks, &ePn4k)
+var sGYLw = f("DryRun", &ir4yL, nil, nil, kz, &eGYLw)
+var sTcHN = s(&iTcHN, nil, nil, kT, &eTcHN)
+var smdyk = s(&imdyk, &mmdyk, nil, kT, &emdyk)
+var siGxP = f("ProgressUpdateStream", &iCjkv, nil, nil, ks, &eiGxP)
+var ssZpV = f("MigrationTaskName", &iMVu5, nil, nil, ks, &esZpV)
+var sxAit = f("SourceResourceName", &i3dAP, nil, nil, ks, &exAit)
+var sUn1u = f("DryRun", &ir4yL, nil, nil, kz, &eUn1u)
+var sOzON = s(&iOzON, nil, nil, kT, &eOzON)
+var sjO6p = s(&ijO6p, &mjO6p, nil, kT, &ejO6p)
+var s2E7f = f("ProgressUpdateStream", &iCjkv, nil, nil, ks, &e2E7f)
+var sswqG = f("MigrationTaskName", &iMVu5, nil, nil, ks, &eswqG)
+var s1jmz = f("DryRun", &ir4yL, nil, nil, kz, &e1jmz)
+var sR2E7 = s(&iR2E7, nil, nil, kT, &eR2E7)
+var scIEf = s(&icIEf, &mcIEf, nil, kT, &ecIEf)
+var sVyLG = f("ApplicationIds", &ikjDx, &mkjDx, nil, kL, &eVyLG)
+var s2KJe = f("NextToken", &iu3R1, nil, nil, ks, &e2KJe)
+var sIfl5 = f("MaxResults", &iXYwW, nil, nil, ki, &eIfl5)
+var sUFey = s(&iUFey, &mUFey, nil, kT, &eUFey)
+var sFKDO = f("ApplicationStateList", &iCq59, &mCq59, nil, kL, &eFKDO)
+var sewT3 = f("NextToken", &iu3R1, nil, nil, ks, &eewT3)
+var sHIty = s(&iHIty, &mHIty, nil, kT, &eHIty)
+var sbImk = f("ProgressUpdateStream", &iCjkv, nil, nil, ks, &ebImk)
+var s7A9r = f("MigrationTaskName", &iMVu5, nil, nil, ks, &e7A9r)
+var s3rj9 = f("NextToken", &iu3R1, nil, nil, ks, &e3rj9)
+var sJm0u = f("MaxResults", &iJEzG, nil, nil, ki, &eJm0u)
+var sTs61 = s(&iTs61, &mTs61, nil, kT, &eTs61)
+var sDSxa = f("NextToken", &iu3R1, nil, nil, ks, &eDSxa)
+var swROM = f("CreatedArtifactList", &iWPrX, &mWPrX, nil, kL, &ewROM)
+var svjp2 = s(&ivjp2, &mvjp2, nil, kT, &evjp2)
+var sGWwy = f("ProgressUpdateStream", &iCjkv, nil, nil, ks, &eGWwy)
+var s7DYb = f("MigrationTaskName", &iMVu5, nil, nil, ks, &e7DYb)
+var sibeA = f("NextToken", &iu3R1, nil, nil, ks, &eibeA)
+var sosFJ = f("MaxResults", &iGSdP, nil, nil, ki, &eosFJ)
+var sWxCI = s(&iWxCI, &mWxCI, nil, kT, &eWxCI)
+var sY5Cz = f("NextToken", &iu3R1, nil, nil, ks, &eY5Cz)
+var sgfX4 = f("DiscoveredResourceList", &i1AKV, &m1AKV, nil, kL, &egfX4)
+var sJtvI = s(&iJtvI, &mJtvI, nil, kT, &eJtvI)
+var sLD8A = f("NextToken", &iu3R1, nil, nil, ks, &eLD8A)
+var s3fIu = f("MaxResults", &iXYwW, nil, nil, ki, &e3fIu)
+var sVEbM = f("ResourceName", &iSKtp, nil, nil, ks, &eVEbM)
+var soCnQ = s(&ioCnQ, &moCnQ, nil, kT, &eoCnQ)
+var sCC9v = f("NextToken", &iu3R1, nil, nil, ks, &eCC9v)
+var sDPs8 = f("MigrationTaskSummaryList", &ilaiz, &mlaiz, nil, kL, &eDPs8)
+var sta6H = s(&ita6H, &mta6H, nil, kT, &eta6H)
+var srrnd = f("ProgressUpdateStream", &iCjkv, nil, nil, ks, &errnd)
+var sBYLe = f("MigrationTaskName", &iMVu5, nil, nil, ks, &eBYLe)
+var skTBL = f("NextToken", &iu3R1, nil, nil, ks, &ekTBL)
+var sa5h0 = f("MaxResults", &iXYwW, nil, nil, ki, &ea5h0)
+var siyoJ = s(&iiyoJ, &miyoJ, nil, kT, &eiyoJ)
+var sgNQ9 = f("NextToken", &iu3R1, nil, nil, ks, &egNQ9)
+var swWOz = f("MigrationTaskUpdateList", &iptYo, &mptYo, nil, kL, &ewWOz)
+var sv5mP = s(&iv5mP, &mv5mP, nil, kT, &ev5mP)
+var sfebf = f("NextToken", &iu3R1, nil, nil, ks, &efebf)
+var sCffZ = f("MaxResults", &iXYwW, nil, nil, ki, &eCffZ)
+var sHTqN = s(&iHTqN, &mHTqN, nil, kT, &eHTqN)
+var sqhE7 = f("ProgressUpdateStreamSummaryList", &id0IJ, &md0IJ, nil, kL, &eqhE7)
+var sgAGd = f("NextToken", &iu3R1, nil, nil, ks, &egAGd)
+var sMp4U = s(&iMp4U, &mMp4U, nil, kT, &eMp4U)
+var sdrpj = f("ProgressUpdateStream", &iCjkv, nil, nil, ks, &edrpj)
+var s2EC8 = f("MigrationTaskName", &iMVu5, nil, nil, ks, &e2EC8)
+var sdDiw = f("NextToken", &iu3R1, nil, nil, ks, &edDiw)
+var sl4TC = f("MaxResults", &iEMBI, nil, nil, ki, &el4TC)
+var skzQM = s(&ikzQM, &mkzQM, nil, kT, &ekzQM)
+var snrVZ = f("NextToken", &iu3R1, nil, nil, ks, &enrVZ)
+var sbAOo = f("SourceResourceList", &ia5rM, &ma5rM, nil, kL, &ebAOo)
+var slEFJ = s(&ilEFJ, &mlEFJ, nil, kT, &elEFJ)
+var sqDiA = f("ApplicationId", &iDU8A, nil, nil, ks, &eqDiA)
+var sj2nW = f("Status", &iU6g2, &mU6g2, nil, ke, &ej2nW)
+var sV9Sw = f("UpdateDateTime", &iCKGH, nil, nil, kt, &eV9Sw)
+var svNqw = f("DryRun", &ir4yL, nil, nil, kz, &evNqw)
+var sGSfW = s(&iGSfW, nil, nil, kT, &eGSfW)
+var sx5d8 = s(&ix5d8, &mx5d8, nil, kT, &ex5d8)
+var szUof = f("ProgressUpdateStream", &iCjkv, nil, nil, ks, &ezUof)
+var sXctG = f("MigrationTaskName", &iMVu5, nil, nil, ks, &eXctG)
+var sIBRI = f("Task", &i9SJv, &m9SJv, nil, kT, &eIBRI)
+var sWTig = f("UpdateDateTime", &iCKGH, nil, nil, kt, &eWTig)
+var sEf1b = f("NextUpdateSeconds", &ibuZx, nil, nil, ki, &eEf1b)
+var sf7Ay = f("DryRun", &ir4yL, nil, nil, kz, &ef7Ay)
+var sjPld = s(&ijPld, nil, nil, kT, &ejPld)
+var spYsj = s(&ipYsj, &mpYsj, nil, kT, &epYsj)
+var sAMWc = f("ProgressUpdateStream", &iCjkv, nil, nil, ks, &eAMWc)
+var sRb6t = f("MigrationTaskName", &iMVu5, nil, nil, ks, &eRb6t)
+var s1VtJ = f("ResourceAttributeList", &ilCZW, &mlCZW, nil, kL, &e1VtJ)
+var so7bn = f("DryRun", &ir4yL, nil, nil, kz, &eo7bn)
+var sdNjZ = s(&idNjZ, nil, nil, kT, &edNjZ)
+
+var AssociateCreatedArtifact = &sEAcG
+
+var AssociateDiscoveredResource = &sbFRc
+
+var AssociateSourceResource = &sh9mJ
+
+var CreateProgressUpdateStream = &sh0jY
+
+var DeleteProgressUpdateStream = &s2ixy
+
+var DescribeApplicationState = &sjIPX
+
+var DescribeMigrationTask = &sXpd4
+
+var DisassociateCreatedArtifact = &s4a3R
+
+var DisassociateDiscoveredResource = &smrBQ
+
+var DisassociateSourceResource = &sLyOx
+
+var ImportMigrationTask = &sTvY0
+
+var ListApplicationStates = &sg7cY
+
+var ListCreatedArtifacts = &sPBYz
+
+var ListDiscoveredResources = &smNXU
+
+var ListMigrationTasks = &serg2
+
+var ListMigrationTaskUpdates = &s561J
+
+var ListProgressUpdateStreams = &sPxRX
+
+var ListSourceResources = &s3CKi
+
+var NotifyApplicationState = &sxMEj
+
+var NotifyMigrationTaskState = &sXpno
+
+var PutResourceAttributes = &sZJml
+
+var _AWSMigrationHub = &sL9DD
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var _ApplicationId = &sDU8A
+
+var _ApplicationIds = &skjDx
+var _ApplicationIds_member = &sNz9J
+
+var ApplicationState = &s9xDt
+var ApplicationState_ApplicationId = &sSPQv
+var ApplicationState_ApplicationStatus = &scNx6
+var ApplicationState_LastUpdatedTime = &sCKWt
+
+var _ApplicationStateList = &sCq59
+var _ApplicationStateList_member = &swWFb
+
+var ApplicationStatus = &sU6g2
+var ApplicationStatus_NOT_STARTED = &sce99
+var ApplicationStatus_IN_PROGRESS = &soBL8
+var ApplicationStatus_COMPLETED = &sgbJH
+
+var _ConfigurationId = &shH7w
+
+var CreatedArtifact = &sDmGz
+var CreatedArtifact_Name = &sKXbW
+var CreatedArtifact_Description = &szEPI
+
+var _CreatedArtifactDescription = &sitoA
+
+var _CreatedArtifactList = &sWPrX
+var _CreatedArtifactList_member = &sat6l
+
+var _CreatedArtifactName = &sIPXJ
+
+var DiscoveredResource = &sVSVk
+var DiscoveredResource_ConfigurationId = &st67z
+var DiscoveredResource_Description = &sIa1R
+
+var _DiscoveredResourceDescription = &s6gp6
+
+var _DiscoveredResourceList = &s1AKV
+var _DiscoveredResourceList_member = &sIFhO
+
+var _DryRun = &sr4yL
+
+var DryRunOperation = &sPIhu
+var DryRunOperation_Message = &shbla
+
+var _ErrorMessage = &suPT3
+
+var HomeRegionNotSetException = &scT25
+var HomeRegionNotSetException_Message = &sBCjS
+
+var InternalServerError = &sz2Rg
+var InternalServerError_Message = &smaMU
+
+var InvalidInputException = &sHciu
+var InvalidInputException_Message = &sg5db
+
+var _LatestResourceAttributeList = &snyTO
+var _LatestResourceAttributeList_member = &s3QdF
+
+var _MaxResults = &sXYwW
+
+var _MaxResultsCreatedArtifacts = &sJEzG
+
+var _MaxResultsResources = &sGSdP
+
+var _MaxResultsSourceResources = &sEMBI
+
+var MigrationTask = &sDTMg
+var MigrationTask_ProgressUpdateStream = &sraKJ
+var MigrationTask_MigrationTaskName = &sYQLT
+var MigrationTask_Task = &sklV4
+var MigrationTask_UpdateDateTime = &sYGvc
+var MigrationTask_ResourceAttributeList = &sB0T0
+
+var _MigrationTaskName = &sMVu5
+
+var MigrationTaskSummary = &s5jlg
+var MigrationTaskSummary_ProgressUpdateStream = &sPnQP
+var MigrationTaskSummary_MigrationTaskName = &sJth7
+var MigrationTaskSummary_Status = &sQO7R
+var MigrationTaskSummary_ProgressPercent = &sPjvw
+var MigrationTaskSummary_StatusDetail = &sAzpx
+var MigrationTaskSummary_UpdateDateTime = &suniQ
+
+var _MigrationTaskSummaryList = &slaiz
+var _MigrationTaskSummaryList_member = &sBpgo
+
+var MigrationTaskUpdate = &siP2Y
+var MigrationTaskUpdate_UpdateDateTime = &sEwyL
+var MigrationTaskUpdate_UpdateType = &sYZ9N
+var MigrationTaskUpdate_MigrationTaskState = &sODiR
+
+var _MigrationTaskUpdateList = &sptYo
+var _MigrationTaskUpdateList_member = &sbUHj
+
+var _NextUpdateSeconds = &sbuZx
+
+var PolicyErrorException = &siRCw
+var PolicyErrorException_Message = &sChZ7
+
+var _ProgressPercent = &sBxXU
+
+var _ProgressUpdateStream = &sCjkv
+
+var ProgressUpdateStreamSummary = &sN61i
+var ProgressUpdateStreamSummary_ProgressUpdateStreamName = &s3xXQ
+
+var _ProgressUpdateStreamSummaryList = &sd0IJ
+var _ProgressUpdateStreamSummaryList_member = &sj6nU
+
+var ResourceAttribute = &sz6YN
+var ResourceAttribute_Type = &sqlkf
+var ResourceAttribute_Value = &ssybz
+
+var _ResourceAttributeList = &slCZW
+var _ResourceAttributeList_member = &sjqlh
+
+var ResourceAttributeType = &sP6tc
+var ResourceAttributeType_IPV4_ADDRESS = &sXwlX
+var ResourceAttributeType_IPV6_ADDRESS = &sX3hr
+var ResourceAttributeType_MAC_ADDRESS = &seADG
+var ResourceAttributeType_FQDN = &sSiS6
+var ResourceAttributeType_VM_MANAGER_ID = &sijnw
+var ResourceAttributeType_VM_MANAGED_OBJECT_REFERENCE = &snR5s
+var ResourceAttributeType_VM_NAME = &soIsg
+var ResourceAttributeType_VM_PATH = &sUQNV
+var ResourceAttributeType_BIOS_ID = &s0lwq
+var ResourceAttributeType_MOTHERBOARD_SERIAL_NUMBER = &stGEd
+
+var _ResourceAttributeValue = &sdA0x
+
+var _ResourceName = &sSKtp
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var _RetryAfterSeconds = &sidPf
+
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_Message = &sdz7I
+
+var SourceResource = &s4xMd
+var SourceResource_Name = &sF3ST
+var SourceResource_Description = &sE7Ho
+var SourceResource_StatusDetail = &s3QWE
+
+var _SourceResourceDescription = &sCVi1
+
+var _SourceResourceList = &sa5rM
+var _SourceResourceList_member = &sFXjK
+
+var _SourceResourceName = &s3dAP
+
+var Status = &sc8Ol
+var Status_NOT_STARTED = &sfRx8
+var Status_IN_PROGRESS = &sXDQA
+var Status_FAILED = &sfTdt
+var Status_COMPLETED = &sy2gY
+
+var _StatusDetail = &sCOjT
+
+var Task = &s9SJv
+var Task_Status = &sq9w8
+var Task_StatusDetail = &st4U4
+var Task_ProgressPercent = &sGOff
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+var ThrottlingException_RetryAfterSeconds = &sYM1G
+
+var _Token = &su3R1
+
+var UnauthorizedOperation = &stLXe
+var UnauthorizedOperation_Message = &sgIRz
+
+var _UpdateDateTime = &sCKGH
+
+var UpdateType = &sIfkW
+var UpdateType_MigrationTaskStateUpdated = &sHx8i
+
+var AssociateCreatedArtifactRequest = &stdXz
+var AssociateCreatedArtifactRequest_ProgressUpdateStream = &s9uYp
+var AssociateCreatedArtifactRequest_MigrationTaskName = &sghVO
+var AssociateCreatedArtifactRequest_CreatedArtifact = &scKBR
+var AssociateCreatedArtifactRequest_DryRun = &sTpHF
+
+var AssociateCreatedArtifactResult = &s7RAg
+
+var AssociateDiscoveredResourceRequest = &sZZAx
+var AssociateDiscoveredResourceRequest_ProgressUpdateStream = &sJMSo
+var AssociateDiscoveredResourceRequest_MigrationTaskName = &sS2T5
+var AssociateDiscoveredResourceRequest_DiscoveredResource = &sKI6Y
+var AssociateDiscoveredResourceRequest_DryRun = &sKn87
+
+var AssociateDiscoveredResourceResult = &sqsrg
+
+var AssociateSourceResourceRequest = &shfLE
+var AssociateSourceResourceRequest_ProgressUpdateStream = &sRSlk
+var AssociateSourceResourceRequest_MigrationTaskName = &sLGj5
+var AssociateSourceResourceRequest_SourceResource = &slH4C
+var AssociateSourceResourceRequest_DryRun = &s9lFL
+
+var AssociateSourceResourceResult = &ssgec
+
+var CreateProgressUpdateStreamRequest = &sRUcq
+var CreateProgressUpdateStreamRequest_ProgressUpdateStreamName = &sGzCa
+var CreateProgressUpdateStreamRequest_DryRun = &sQtJI
+
+var CreateProgressUpdateStreamResult = &sN2RU
+
+var DeleteProgressUpdateStreamRequest = &sBYOY
+var DeleteProgressUpdateStreamRequest_ProgressUpdateStreamName = &sHnCz
+var DeleteProgressUpdateStreamRequest_DryRun = &soLBG
+
+var DeleteProgressUpdateStreamResult = &saqom
+
+var DescribeApplicationStateRequest = &sKvvp
+var DescribeApplicationStateRequest_ApplicationId = &sEuwn
+
+var DescribeApplicationStateResult = &sSVwu
+var DescribeApplicationStateResult_ApplicationStatus = &su7ff
+var DescribeApplicationStateResult_LastUpdatedTime = &sTo6C
+
+var DescribeMigrationTaskRequest = &so5VR
+var DescribeMigrationTaskRequest_ProgressUpdateStream = &sXhJW
+var DescribeMigrationTaskRequest_MigrationTaskName = &smgwf
+
+var DescribeMigrationTaskResult = &stckB
+var DescribeMigrationTaskResult_MigrationTask = &stnP3
+
+var DisassociateCreatedArtifactRequest = &sDT0o
+var DisassociateCreatedArtifactRequest_ProgressUpdateStream = &swo4o
+var DisassociateCreatedArtifactRequest_MigrationTaskName = &sSgrN
+var DisassociateCreatedArtifactRequest_CreatedArtifactName = &sZRby
+var DisassociateCreatedArtifactRequest_DryRun = &sNQQk
+
+var DisassociateCreatedArtifactResult = &s8sRD
+
+var DisassociateDiscoveredResourceRequest = &stmOs
+var DisassociateDiscoveredResourceRequest_ProgressUpdateStream = &sBgJO
+var DisassociateDiscoveredResourceRequest_MigrationTaskName = &sxQN3
+var DisassociateDiscoveredResourceRequest_ConfigurationId = &sPn4k
+var DisassociateDiscoveredResourceRequest_DryRun = &sGYLw
+
+var DisassociateDiscoveredResourceResult = &sTcHN
+
+var DisassociateSourceResourceRequest = &smdyk
+var DisassociateSourceResourceRequest_ProgressUpdateStream = &siGxP
+var DisassociateSourceResourceRequest_MigrationTaskName = &ssZpV
+var DisassociateSourceResourceRequest_SourceResourceName = &sxAit
+var DisassociateSourceResourceRequest_DryRun = &sUn1u
+
+var DisassociateSourceResourceResult = &sOzON
+
+var ImportMigrationTaskRequest = &sjO6p
+var ImportMigrationTaskRequest_ProgressUpdateStream = &s2E7f
+var ImportMigrationTaskRequest_MigrationTaskName = &sswqG
+var ImportMigrationTaskRequest_DryRun = &s1jmz
+
+var ImportMigrationTaskResult = &sR2E7
+
+var ListApplicationStatesRequest = &scIEf
+var ListApplicationStatesRequest_ApplicationIds = &sVyLG
+var ListApplicationStatesRequest_NextToken = &s2KJe
+var ListApplicationStatesRequest_MaxResults = &sIfl5
+
+var ListApplicationStatesResult = &sUFey
+var ListApplicationStatesResult_ApplicationStateList = &sFKDO
+var ListApplicationStatesResult_NextToken = &sewT3
+
+var ListCreatedArtifactsRequest = &sHIty
+var ListCreatedArtifactsRequest_ProgressUpdateStream = &sbImk
+var ListCreatedArtifactsRequest_MigrationTaskName = &s7A9r
+var ListCreatedArtifactsRequest_NextToken = &s3rj9
+var ListCreatedArtifactsRequest_MaxResults = &sJm0u
+
+var ListCreatedArtifactsResult = &sTs61
+var ListCreatedArtifactsResult_NextToken = &sDSxa
+var ListCreatedArtifactsResult_CreatedArtifactList = &swROM
+
+var ListDiscoveredResourcesRequest = &svjp2
+var ListDiscoveredResourcesRequest_ProgressUpdateStream = &sGWwy
+var ListDiscoveredResourcesRequest_MigrationTaskName = &s7DYb
+var ListDiscoveredResourcesRequest_NextToken = &sibeA
+var ListDiscoveredResourcesRequest_MaxResults = &sosFJ
+
+var ListDiscoveredResourcesResult = &sWxCI
+var ListDiscoveredResourcesResult_NextToken = &sY5Cz
+var ListDiscoveredResourcesResult_DiscoveredResourceList = &sgfX4
+
+var ListMigrationTasksRequest = &sJtvI
+var ListMigrationTasksRequest_NextToken = &sLD8A
+var ListMigrationTasksRequest_MaxResults = &s3fIu
+var ListMigrationTasksRequest_ResourceName = &sVEbM
+
+var ListMigrationTasksResult = &soCnQ
+var ListMigrationTasksResult_NextToken = &sCC9v
+var ListMigrationTasksResult_MigrationTaskSummaryList = &sDPs8
+
+var ListMigrationTaskUpdatesRequest = &sta6H
+var ListMigrationTaskUpdatesRequest_ProgressUpdateStream = &srrnd
+var ListMigrationTaskUpdatesRequest_MigrationTaskName = &sBYLe
+var ListMigrationTaskUpdatesRequest_NextToken = &skTBL
+var ListMigrationTaskUpdatesRequest_MaxResults = &sa5h0
+
+var ListMigrationTaskUpdatesResult = &siyoJ
+var ListMigrationTaskUpdatesResult_NextToken = &sgNQ9
+var ListMigrationTaskUpdatesResult_MigrationTaskUpdateList = &swWOz
+
+var ListProgressUpdateStreamsRequest = &sv5mP
+var ListProgressUpdateStreamsRequest_NextToken = &sfebf
+var ListProgressUpdateStreamsRequest_MaxResults = &sCffZ
+
+var ListProgressUpdateStreamsResult = &sHTqN
+var ListProgressUpdateStreamsResult_ProgressUpdateStreamSummaryList = &sqhE7
+var ListProgressUpdateStreamsResult_NextToken = &sgAGd
+
+var ListSourceResourcesRequest = &sMp4U
+var ListSourceResourcesRequest_ProgressUpdateStream = &sdrpj
+var ListSourceResourcesRequest_MigrationTaskName = &s2EC8
+var ListSourceResourcesRequest_NextToken = &sdDiw
+var ListSourceResourcesRequest_MaxResults = &sl4TC
+
+var ListSourceResourcesResult = &skzQM
+var ListSourceResourcesResult_NextToken = &snrVZ
+var ListSourceResourcesResult_SourceResourceList = &sbAOo
+
+var NotifyApplicationStateRequest = &slEFJ
+var NotifyApplicationStateRequest_ApplicationId = &sqDiA
+var NotifyApplicationStateRequest_Status = &sj2nW
+var NotifyApplicationStateRequest_UpdateDateTime = &sV9Sw
+var NotifyApplicationStateRequest_DryRun = &svNqw
+
+var NotifyApplicationStateResult = &sGSfW
+
+var NotifyMigrationTaskStateRequest = &sx5d8
+var NotifyMigrationTaskStateRequest_ProgressUpdateStream = &szUof
+var NotifyMigrationTaskStateRequest_MigrationTaskName = &sXctG
+var NotifyMigrationTaskStateRequest_Task = &sIBRI
+var NotifyMigrationTaskStateRequest_UpdateDateTime = &sWTig
+var NotifyMigrationTaskStateRequest_NextUpdateSeconds = &sEf1b
+var NotifyMigrationTaskStateRequest_DryRun = &sf7Ay
+
+var NotifyMigrationTaskStateResult = &sjPld
+
+var PutResourceAttributesRequest = &spYsj
+var PutResourceAttributesRequest_ProgressUpdateStream = &sAMWc
+var PutResourceAttributesRequest_MigrationTaskName = &sRb6t
+var PutResourceAttributesRequest_ResourceAttributeList = &s1VtJ
+var PutResourceAttributesRequest_DryRun = &so7bn
+
+var PutResourceAttributesResult = &sdNjZ
+
+var AWSMigrationHub = &smithy.ServiceSchema{Schema: &sL9DD, Version: "2017-05-31"}

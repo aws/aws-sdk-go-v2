@@ -33,7 +33,10 @@ type ListCoverageStatisticsInput struct {
 	// for your environment.
 	FilterCriteria *types.CoverageFilterCriteria
 
-	// The value to group the results by.
+	// The value to group the results by. For multi-cloud resources, use PROVIDER ,
+	// PROVIDER_ACCOUNT_ID (Azure subscription ID or Google Cloud Platform (GCP)
+	// project ID), PROVIDER_ORG_ID (Azure tenant ID or Google Cloud Platform (GCP)
+	// organization ID), or PROVIDER_REGION .
 	GroupBy types.GroupKey
 
 	// A token to use for paginating results that are returned in the response. Set
@@ -114,7 +117,9 @@ func (v *ListCoverageStatisticsOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ListCoverageStatisticsOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCountsList(s, schemas.ListCoverageStatisticsResponse_countsByGroup, v.CountsByGroup)
+	if v.CountsByGroup != nil {
+		serializeCountsList(s, schemas.ListCoverageStatisticsResponse_countsByGroup, v.CountsByGroup)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListCoverageStatisticsResponse_nextToken, *v.NextToken)
 	}

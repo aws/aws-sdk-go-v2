@@ -1268,6 +1268,21 @@ func validateEFSVolumeConfiguration(v *types.EFSVolumeConfiguration) error {
 	}
 }
 
+func validateEksAccessEntry(v *types.EksAccessEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "EksAccessEntry"}
+	if len(v.DesiredState) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("DesiredState"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateEksConfiguration(v *types.EksConfiguration) error {
 	if v == nil {
 		return nil
@@ -1278,6 +1293,28 @@ func validateEksConfiguration(v *types.EksConfiguration) error {
 	}
 	if v.KubernetesNamespace == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("KubernetesNamespace"))
+	}
+	if v.AccessEntry != nil {
+		if err := validateEksAccessEntry(v.AccessEntry); err != nil {
+			invalidParams.AddNested("AccessEntry", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateEksConfigurationUpdate(v *types.EksConfigurationUpdate) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "EksConfigurationUpdate"}
+	if v.AccessEntry != nil {
+		if err := validateEksAccessEntry(v.AccessEntry); err != nil {
+			invalidParams.AddNested("AccessEntry", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1297,6 +1334,11 @@ func validateEksContainer(v *types.EksContainer) error {
 	if v.Env != nil {
 		if err := validateEksContainerEnvironmentVariables(v.Env); err != nil {
 			invalidParams.AddNested("Env", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.SecurityContext != nil {
+		if err := validateEksContainerSecurityContext(v.SecurityContext); err != nil {
+			invalidParams.AddNested("SecurityContext", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -1389,6 +1431,23 @@ func validateEksContainers(v []types.EksContainer) error {
 	}
 }
 
+func validateEksContainerSecurityContext(v *types.EksContainerSecurityContext) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "EksContainerSecurityContext"}
+	if v.SeccompProfile != nil {
+		if err := validateEksSeccompProfile(v.SeccompProfile); err != nil {
+			invalidParams.AddNested("SeccompProfile", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateEksPersistentVolumeClaim(v *types.EksPersistentVolumeClaim) error {
 	if v == nil {
 		return nil
@@ -1429,6 +1488,11 @@ func validateEksPodProperties(v *types.EksPodProperties) error {
 			invalidParams.AddNested("Volumes", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.SecurityContext != nil {
+		if err := validateEksPodSecurityContext(v.SecurityContext); err != nil {
+			invalidParams.AddNested("SecurityContext", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -1449,6 +1513,23 @@ func validateEksPodPropertiesOverride(v *types.EksPodPropertiesOverride) error {
 	if v.InitContainers != nil {
 		if err := validateEksContainerOverrideList(v.InitContainers); err != nil {
 			invalidParams.AddNested("InitContainers", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateEksPodSecurityContext(v *types.EksPodSecurityContext) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "EksPodSecurityContext"}
+	if v.SeccompProfile != nil {
+		if err := validateEksSeccompProfile(v.SeccompProfile); err != nil {
+			invalidParams.AddNested("SeccompProfile", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -1484,6 +1565,21 @@ func validateEksPropertiesOverride(v *types.EksPropertiesOverride) error {
 		if err := validateEksPodPropertiesOverride(v.PodProperties); err != nil {
 			invalidParams.AddNested("PodProperties", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateEksSeccompProfile(v *types.EksSeccompProfile) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "EksSeccompProfile"}
+	if len(v.Type) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Type"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -3192,6 +3288,11 @@ func validateOpUpdateComputeEnvironmentInput(v *UpdateComputeEnvironmentInput) e
 	if v.ComputeResources != nil {
 		if err := validateComputeResourceUpdate(v.ComputeResources); err != nil {
 			invalidParams.AddNested("ComputeResources", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.EksConfiguration != nil {
+		if err := validateEksConfigurationUpdate(v.EksConfiguration); err != nil {
+			invalidParams.AddNested("EksConfiguration", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {

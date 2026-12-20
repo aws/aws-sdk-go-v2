@@ -4,7 +4,9 @@ package ec2
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -70,7 +72,8 @@ type ModifyClientVpnEndpointInput struct {
 
 	// The device posture options for the Client VPN endpoint. Specifying this
 	// parameter replaces the entire device posture configuration for the endpoint. To
-	// remove all device trust providers, specify an empty list.
+	// disable device posture and remove all device trust providers, specify false for
+	// Enabled .
 	DevicePostureOptions *types.DevicePostureOptions
 
 	// Indicates whether the client VPN session is disconnected after the maximum
@@ -131,6 +134,83 @@ type ModifyClientVpnEndpointInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyClientVpnEndpointInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyClientVpnEndpointRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyClientVpnEndpointInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientConnectOptions != nil {
+		s.WriteStruct(schemas.ModifyClientVpnEndpointRequest_ClientConnectOptions)
+		v.ClientConnectOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ClientLoginBannerOptions != nil {
+		s.WriteStruct(schemas.ModifyClientVpnEndpointRequest_ClientLoginBannerOptions)
+		v.ClientLoginBannerOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ClientRouteEnforcementOptions != nil {
+		s.WriteStruct(schemas.ModifyClientVpnEndpointRequest_ClientRouteEnforcementOptions)
+		v.ClientRouteEnforcementOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ClientVpnEndpointId != nil {
+		s.WriteString(schemas.ModifyClientVpnEndpointRequest_ClientVpnEndpointId, *v.ClientVpnEndpointId)
+	}
+	if v.ConnectionLogOptions != nil {
+		s.WriteStruct(schemas.ModifyClientVpnEndpointRequest_ConnectionLogOptions)
+		v.ConnectionLogOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.ModifyClientVpnEndpointRequest_Description, *v.Description)
+	}
+	if v.DevicePostureOptions != nil {
+		s.WriteStruct(schemas.ModifyClientVpnEndpointRequest_DevicePostureOptions)
+		v.DevicePostureOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DisconnectOnSessionTimeout != nil {
+		s.WriteBool(schemas.ModifyClientVpnEndpointRequest_DisconnectOnSessionTimeout, *v.DisconnectOnSessionTimeout)
+	}
+	if v.DnsServers != nil {
+		s.WriteStruct(schemas.ModifyClientVpnEndpointRequest_DnsServers)
+		v.DnsServers.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.ModifyClientVpnEndpointRequest_DryRun, *v.DryRun)
+	}
+	if v.SecurityGroupIds != nil {
+		serializeClientVpnSecurityGroupIdSet(s, schemas.ModifyClientVpnEndpointRequest_SecurityGroupIds, v.SecurityGroupIds)
+	}
+	if v.SelfServicePortal != "" {
+		s.WriteString(schemas.ModifyClientVpnEndpointRequest_SelfServicePortal, string(v.SelfServicePortal))
+	}
+	if v.ServerCertificateArn != nil {
+		s.WriteString(schemas.ModifyClientVpnEndpointRequest_ServerCertificateArn, *v.ServerCertificateArn)
+	}
+	if v.SessionTimeoutHours != nil {
+		s.WriteInt32(schemas.ModifyClientVpnEndpointRequest_SessionTimeoutHours, *v.SessionTimeoutHours)
+	}
+	if v.SplitTunnel != nil {
+		s.WriteBool(schemas.ModifyClientVpnEndpointRequest_SplitTunnel, *v.SplitTunnel)
+	}
+	if v.TransitGatewayConfiguration != nil {
+		s.WriteStruct(schemas.ModifyClientVpnEndpointRequest_TransitGatewayConfiguration)
+		v.TransitGatewayConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.VpcId != nil {
+		s.WriteString(schemas.ModifyClientVpnEndpointRequest_VpcId, *v.VpcId)
+	}
+	if v.VpnPort != nil {
+		s.WriteInt32(schemas.ModifyClientVpnEndpointRequest_VpnPort, *v.VpnPort)
+	}
+}
+
 type ModifyClientVpnEndpointOutput struct {
 
 	// Returns true if the request succeeds; otherwise, it returns an error.
@@ -142,13 +222,32 @@ type ModifyClientVpnEndpointOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyClientVpnEndpointOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyClientVpnEndpointResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyClientVpnEndpointOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Return != nil {
+		s.WriteBool(schemas.ModifyClientVpnEndpointResult_Return, *v.Return)
+	}
+}
+func (v *ModifyClientVpnEndpointOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModifyClientVpnEndpointResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModifyClientVpnEndpointResult_Return:
+			v.Return = new(bool)
+			return d.ReadBool(schemas.ModifyClientVpnEndpointResult_Return, v.Return)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyClientVpnEndpointMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsEc2query_serializeOpModifyClientVpnEndpoint{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyClientVpnEndpoint, schemas.ModifyClientVpnEndpointRequest, schemas.ModifyClientVpnEndpointResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpModifyClientVpnEndpoint{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyClientVpnEndpoint, schemas.ModifyClientVpnEndpointRequest, schemas.ModifyClientVpnEndpointResult), output: &ModifyClientVpnEndpointOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

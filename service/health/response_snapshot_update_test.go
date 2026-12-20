@@ -15,7 +15,7 @@ import (
 	smithycbor "github.com/aws/smithy-go/encoding/cbor"
 	"github.com/aws/smithy-go/ptr"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
-	"github.com/aws/smithy-go/transport/http/protocol/awsjson"
+	"github.com/aws/smithy-go/transport/http/protocol/rpcv2"
 	"io"
 	"io/fs"
 	"net/http"
@@ -141,16 +141,100 @@ func serdeRespXMLErrorEnvelope(body []byte, code string) []byte {
 	}
 	return []byte("<ErrorResponse><Error><Code>" + code + "</Code>" + inner + "</Error></ErrorResponse>")
 }
+func TestUpdateResponseSnapshot_ConfigureTags(t *testing.T) {
+	want := &ConfigureTagsOutput{
+		ConfiguredTagKeys: []types.ResourceTagKey{
+			{
+				Key:                   ptr.String("__Key__"),
+				EnabledForEventBridge: true,
+				Status:                types.TagKeyStatus("PENDING"),
+			},
+			{
+				Key:                   ptr.String("__Key__"),
+				EnabledForEventBridge: true,
+				Status:                types.TagKeyStatus("PENDING"),
+			},
+		},
+	}
+	proto := rpcv2.NewCBOR(schemas.AWSHealth_20160804)
+	opSchema := smithy.NewOperationSchema(schemas.ConfigureTags, schemas.ConfigureTagsResponse, schemas.ConfigureTagsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ConfigureTags.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ConfigureTagsForOrganization(t *testing.T) {
+	want := &ConfigureTagsForOrganizationOutput{
+		ConfiguredTagKeys: []types.OrganizationTagKey{
+			{
+				Key:                   ptr.String("__Key__"),
+				EnabledForEventBridge: true,
+				Status:                types.TagKeyStatus("PENDING"),
+			},
+			{
+				Key:                   ptr.String("__Key__"),
+				EnabledForEventBridge: true,
+				Status:                types.TagKeyStatus("PENDING"),
+			},
+		},
+	}
+	proto := rpcv2.NewCBOR(schemas.AWSHealth_20160804)
+	opSchema := smithy.NewOperationSchema(schemas.ConfigureTagsForOrganization, schemas.ConfigureTagsForOrganizationResponse, schemas.ConfigureTagsForOrganizationResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ConfigureTagsForOrganization.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DescribeAffectedAccountsForOrganization(t *testing.T) {
 	want := &DescribeAffectedAccountsForOrganizationOutput{
 		AffectedAccounts: []string{
 			"__Member__",
 			"__Member__",
 		},
+		AffectedAccountEntities: []types.AccountEntity{
+			{
+				AccountId: ptr.String("__AccountId__"),
+				AccountTags: map[string]string{
+					"key0": "__Value__",
+				},
+			},
+			{
+				AccountId: ptr.String("__AccountId__"),
+				AccountTags: map[string]string{
+					"key0": "__Value__",
+				},
+			},
+		},
 		EventScopeCode: types.EventScopeCode("PUBLIC"),
 		NextToken:      ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.AWSHealth_20160804)
+	proto := rpcv2.NewCBOR(schemas.AWSHealth_20160804)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeAffectedAccountsForOrganization, schemas.DescribeAffectedAccountsForOrganizationResponse, schemas.DescribeAffectedAccountsForOrganizationResponse)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -181,7 +265,10 @@ func TestUpdateResponseSnapshot_DescribeAffectedEntities(t *testing.T) {
 				AwsAccountId:    ptr.String("__AwsAccountId__"),
 				LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				StatusCode:      types.EntityStatusCode("IMPAIRED"),
-				Tags: map[string]string{
+				ResourceTags: map[string]string{
+					"key0": "__Value__",
+				},
+				AccountTags: map[string]string{
 					"key0": "__Value__",
 				},
 				EntityMetadata: map[string]string{
@@ -196,7 +283,10 @@ func TestUpdateResponseSnapshot_DescribeAffectedEntities(t *testing.T) {
 				AwsAccountId:    ptr.String("__AwsAccountId__"),
 				LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				StatusCode:      types.EntityStatusCode("IMPAIRED"),
-				Tags: map[string]string{
+				ResourceTags: map[string]string{
+					"key0": "__Value__",
+				},
+				AccountTags: map[string]string{
 					"key0": "__Value__",
 				},
 				EntityMetadata: map[string]string{
@@ -206,7 +296,7 @@ func TestUpdateResponseSnapshot_DescribeAffectedEntities(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.AWSHealth_20160804)
+	proto := rpcv2.NewCBOR(schemas.AWSHealth_20160804)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeAffectedEntities, schemas.DescribeAffectedEntitiesResponse, schemas.DescribeAffectedEntitiesResponse)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -237,7 +327,10 @@ func TestUpdateResponseSnapshot_DescribeAffectedEntitiesForOrganization(t *testi
 				AwsAccountId:    ptr.String("__AwsAccountId__"),
 				LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				StatusCode:      types.EntityStatusCode("IMPAIRED"),
-				Tags: map[string]string{
+				ResourceTags: map[string]string{
+					"key0": "__Value__",
+				},
+				AccountTags: map[string]string{
 					"key0": "__Value__",
 				},
 				EntityMetadata: map[string]string{
@@ -252,7 +345,10 @@ func TestUpdateResponseSnapshot_DescribeAffectedEntitiesForOrganization(t *testi
 				AwsAccountId:    ptr.String("__AwsAccountId__"),
 				LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				StatusCode:      types.EntityStatusCode("IMPAIRED"),
-				Tags: map[string]string{
+				ResourceTags: map[string]string{
+					"key0": "__Value__",
+				},
+				AccountTags: map[string]string{
 					"key0": "__Value__",
 				},
 				EntityMetadata: map[string]string{
@@ -276,7 +372,7 @@ func TestUpdateResponseSnapshot_DescribeAffectedEntitiesForOrganization(t *testi
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.AWSHealth_20160804)
+	proto := rpcv2.NewCBOR(schemas.AWSHealth_20160804)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeAffectedEntitiesForOrganization, schemas.DescribeAffectedEntitiesForOrganizationResponse, schemas.DescribeAffectedEntitiesForOrganizationResponse)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -315,7 +411,7 @@ func TestUpdateResponseSnapshot_DescribeEntityAggregates(t *testing.T) {
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.AWSHealth_20160804)
+	proto := rpcv2.NewCBOR(schemas.AWSHealth_20160804)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeEntityAggregates, schemas.DescribeEntityAggregatesResponse, schemas.DescribeEntityAggregatesResponse)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -386,7 +482,7 @@ func TestUpdateResponseSnapshot_DescribeEntityAggregatesForOrganization(t *testi
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.AWSHealth_20160804)
+	proto := rpcv2.NewCBOR(schemas.AWSHealth_20160804)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeEntityAggregatesForOrganization, schemas.DescribeEntityAggregatesForOrganizationResponse, schemas.DescribeEntityAggregatesForOrganizationResponse)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -420,7 +516,7 @@ func TestUpdateResponseSnapshot_DescribeEventAggregates(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.AWSHealth_20160804)
+	proto := rpcv2.NewCBOR(schemas.AWSHealth_20160804)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeEventAggregates, schemas.DescribeEventAggregatesResponse, schemas.DescribeEventAggregatesResponse)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -509,7 +605,7 @@ func TestUpdateResponseSnapshot_DescribeEventDetails(t *testing.T) {
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.AWSHealth_20160804)
+	proto := rpcv2.NewCBOR(schemas.AWSHealth_20160804)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeEventDetails, schemas.DescribeEventDetailsResponse, schemas.DescribeEventDetailsResponse)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -602,7 +698,7 @@ func TestUpdateResponseSnapshot_DescribeEventDetailsForOrganization(t *testing.T
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.AWSHealth_20160804)
+	proto := rpcv2.NewCBOR(schemas.AWSHealth_20160804)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeEventDetailsForOrganization, schemas.DescribeEventDetailsForOrganizationResponse, schemas.DescribeEventDetailsForOrganizationResponse)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -648,7 +744,7 @@ func TestUpdateResponseSnapshot_DescribeEventTypes(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.AWSHealth_20160804)
+	proto := rpcv2.NewCBOR(schemas.AWSHealth_20160804)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeEventTypes, schemas.DescribeEventTypesResponse, schemas.DescribeEventTypesResponse)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -710,7 +806,7 @@ func TestUpdateResponseSnapshot_DescribeEvents(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.AWSHealth_20160804)
+	proto := rpcv2.NewCBOR(schemas.AWSHealth_20160804)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeEvents, schemas.DescribeEventsResponse, schemas.DescribeEventsResponse)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -770,7 +866,7 @@ func TestUpdateResponseSnapshot_DescribeEventsForOrganization(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.AWSHealth_20160804)
+	proto := rpcv2.NewCBOR(schemas.AWSHealth_20160804)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeEventsForOrganization, schemas.DescribeEventsForOrganizationResponse, schemas.DescribeEventsForOrganizationResponse)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -794,7 +890,7 @@ func TestUpdateResponseSnapshot_DescribeHealthServiceStatusForOrganization(t *te
 	want := &DescribeHealthServiceStatusForOrganizationOutput{
 		HealthServiceAccessStatusForOrganization: ptr.String("__HealthServiceAccessStatusForOrganization__"),
 	}
-	proto := awsjson.New11(schemas.AWSHealth_20160804)
+	proto := rpcv2.NewCBOR(schemas.AWSHealth_20160804)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeHealthServiceStatusForOrganization, schemas.DescribeHealthServiceStatusForOrganizationResponse, schemas.DescribeHealthServiceStatusForOrganizationResponse)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -814,9 +910,293 @@ func TestUpdateResponseSnapshot_DescribeHealthServiceStatusForOrganization(t *te
 	}
 }
 
+func TestUpdateResponseSnapshot_DescribeServiceLifecycle(t *testing.T) {
+	want := &DescribeServiceLifecycleOutput{
+		ServiceLifecycles: []types.ServiceLifecycle{
+			{
+				Service:            ptr.String("__Service__"),
+				Version:            ptr.String("__Version__"),
+				Title:              ptr.String("__Title__"),
+				RecommendedVersion: ptr.String("__RecommendedVersion__"),
+				LifecycleEvents: []types.LifecycleEvent{
+					{
+						LifecycleEventType: ptr.String("__LifecycleEventType__"),
+						Date:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						Regions: []string{
+							"__Member__",
+							"__Member__",
+						},
+						ImpactRisks: []string{
+							"__Member__",
+							"__Member__",
+						},
+						Description: ptr.String("__Description__"),
+					},
+					{
+						LifecycleEventType: ptr.String("__LifecycleEventType__"),
+						Date:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						Regions: []string{
+							"__Member__",
+							"__Member__",
+						},
+						ImpactRisks: []string{
+							"__Member__",
+							"__Member__",
+						},
+						Description: ptr.String("__Description__"),
+					},
+				},
+			},
+			{
+				Service:            ptr.String("__Service__"),
+				Version:            ptr.String("__Version__"),
+				Title:              ptr.String("__Title__"),
+				RecommendedVersion: ptr.String("__RecommendedVersion__"),
+				LifecycleEvents: []types.LifecycleEvent{
+					{
+						LifecycleEventType: ptr.String("__LifecycleEventType__"),
+						Date:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						Regions: []string{
+							"__Member__",
+							"__Member__",
+						},
+						ImpactRisks: []string{
+							"__Member__",
+							"__Member__",
+						},
+						Description: ptr.String("__Description__"),
+					},
+					{
+						LifecycleEventType: ptr.String("__LifecycleEventType__"),
+						Date:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						Regions: []string{
+							"__Member__",
+							"__Member__",
+						},
+						ImpactRisks: []string{
+							"__Member__",
+							"__Member__",
+						},
+						Description: ptr.String("__Description__"),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := rpcv2.NewCBOR(schemas.AWSHealth_20160804)
+	opSchema := smithy.NewOperationSchema(schemas.DescribeServiceLifecycle, schemas.DescribeServiceLifecycleResponse, schemas.DescribeServiceLifecycleResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DescribeServiceLifecycle.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DescribeTagKeys(t *testing.T) {
+	want := &DescribeTagKeysOutput{
+		Keys: []types.ResourceTagKey{
+			{
+				Key:                   ptr.String("__Key__"),
+				EnabledForEventBridge: true,
+				Status:                types.TagKeyStatus("PENDING"),
+			},
+			{
+				Key:                   ptr.String("__Key__"),
+				EnabledForEventBridge: true,
+				Status:                types.TagKeyStatus("PENDING"),
+			},
+		},
+	}
+	proto := rpcv2.NewCBOR(schemas.AWSHealth_20160804)
+	opSchema := smithy.NewOperationSchema(schemas.DescribeTagKeys, schemas.DescribeTagKeysResponse, schemas.DescribeTagKeysResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DescribeTagKeys.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DescribeTagKeysForOrganization(t *testing.T) {
+	want := &DescribeTagKeysForOrganizationOutput{
+		Keys: []types.OrganizationTagKey{
+			{
+				Key:                   ptr.String("__Key__"),
+				EnabledForEventBridge: true,
+				Status:                types.TagKeyStatus("PENDING"),
+			},
+			{
+				Key:                   ptr.String("__Key__"),
+				EnabledForEventBridge: true,
+				Status:                types.TagKeyStatus("PENDING"),
+			},
+		},
+	}
+	proto := rpcv2.NewCBOR(schemas.AWSHealth_20160804)
+	opSchema := smithy.NewOperationSchema(schemas.DescribeTagKeysForOrganization, schemas.DescribeTagKeysForOrganizationResponse, schemas.DescribeTagKeysForOrganizationResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DescribeTagKeysForOrganization.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DescribeTags(t *testing.T) {
+	want := &DescribeTagsOutput{
+		Tags: []types.AccountTag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+				Type:  types.AccountTagType("ACCOUNT_RESOURCE_TAG"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+				Type:  types.AccountTagType("ACCOUNT_RESOURCE_TAG"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := rpcv2.NewCBOR(schemas.AWSHealth_20160804)
+	opSchema := smithy.NewOperationSchema(schemas.DescribeTags, schemas.DescribeTagsResponse, schemas.DescribeTagsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DescribeTags.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DescribeTagsForOrganization(t *testing.T) {
+	want := &DescribeTagsForOrganizationOutput{
+		Tags: []types.OrganizationTag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+				Type:  types.OrganizationTagType("ORGANIZATION_RESOURCE_TAG"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+				Type:  types.OrganizationTagType("ORGANIZATION_RESOURCE_TAG"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := rpcv2.NewCBOR(schemas.AWSHealth_20160804)
+	opSchema := smithy.NewOperationSchema(schemas.DescribeTagsForOrganization, schemas.DescribeTagsForOrganizationResponse, schemas.DescribeTagsForOrganizationResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DescribeTagsForOrganization.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DescribeTagsOnboardingStatus(t *testing.T) {
+	want := &DescribeTagsOnboardingStatusOutput{
+		Status: types.TagsOnboardingStatus("ENABLED"),
+	}
+	proto := rpcv2.NewCBOR(schemas.AWSHealth_20160804)
+	opSchema := smithy.NewOperationSchema(schemas.DescribeTagsOnboardingStatus, schemas.DescribeTagsOnboardingStatusResponse, schemas.DescribeTagsOnboardingStatusResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DescribeTagsOnboardingStatus.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DescribeTagsOnboardingStatusForOrganization(t *testing.T) {
+	want := &DescribeTagsOnboardingStatusForOrganizationOutput{
+		Status: types.TagsOnboardingStatusForOrganization("ENABLED"),
+	}
+	proto := rpcv2.NewCBOR(schemas.AWSHealth_20160804)
+	opSchema := smithy.NewOperationSchema(schemas.DescribeTagsOnboardingStatusForOrganization, schemas.DescribeTagsOnboardingStatusForOrganizationResponse, schemas.DescribeTagsOnboardingStatusForOrganizationResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DescribeTagsOnboardingStatusForOrganization.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DisableHealthServiceAccessForOrganization(t *testing.T) {
 	want := &DisableHealthServiceAccessForOrganizationOutput{}
-	proto := awsjson.New11(schemas.AWSHealth_20160804)
+	proto := rpcv2.NewCBOR(schemas.AWSHealth_20160804)
 	opSchema := smithy.NewOperationSchema(schemas.DisableHealthServiceAccessForOrganization, nil, nil)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -836,9 +1216,53 @@ func TestUpdateResponseSnapshot_DisableHealthServiceAccessForOrganization(t *tes
 	}
 }
 
+func TestUpdateResponseSnapshot_DisableTags(t *testing.T) {
+	want := &DisableTagsOutput{}
+	proto := rpcv2.NewCBOR(schemas.AWSHealth_20160804)
+	opSchema := smithy.NewOperationSchema(schemas.DisableTags, nil, nil)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DisableTags.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DisableTagsForOrganization(t *testing.T) {
+	want := &DisableTagsForOrganizationOutput{}
+	proto := rpcv2.NewCBOR(schemas.AWSHealth_20160804)
+	opSchema := smithy.NewOperationSchema(schemas.DisableTagsForOrganization, nil, nil)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DisableTagsForOrganization.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_EnableHealthServiceAccessForOrganization(t *testing.T) {
 	want := &EnableHealthServiceAccessForOrganizationOutput{}
-	proto := awsjson.New11(schemas.AWSHealth_20160804)
+	proto := rpcv2.NewCBOR(schemas.AWSHealth_20160804)
 	opSchema := smithy.NewOperationSchema(schemas.EnableHealthServiceAccessForOrganization, nil, nil)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -858,11 +1282,55 @@ func TestUpdateResponseSnapshot_EnableHealthServiceAccessForOrganization(t *test
 	}
 }
 
+func TestUpdateResponseSnapshot_EnableTags(t *testing.T) {
+	want := &EnableTagsOutput{}
+	proto := rpcv2.NewCBOR(schemas.AWSHealth_20160804)
+	opSchema := smithy.NewOperationSchema(schemas.EnableTags, nil, nil)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("EnableTags.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_EnableTagsForOrganization(t *testing.T) {
+	want := &EnableTagsForOrganizationOutput{}
+	proto := rpcv2.NewCBOR(schemas.AWSHealth_20160804)
+	opSchema := smithy.NewOperationSchema(schemas.EnableTagsForOrganization, nil, nil)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("EnableTagsForOrganization.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_Error_ConcurrentModificationException(t *testing.T) {
 	want := &types.ConcurrentModificationException{
 		Message: ptr.String("__Message__"),
 	}
-	proto := awsjson.New11(schemas.AWSHealth_20160804)
+	proto := rpcv2.NewCBOR(schemas.AWSHealth_20160804)
 	opSchema := smithy.NewOperationSchema(schemas.DisableHealthServiceAccessForOrganization, schemas.ConcurrentModificationException, schemas.ConcurrentModificationException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -877,7 +1345,7 @@ func TestUpdateResponseSnapshot_Error_ConcurrentModificationException(t *testing
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("ConcurrentModificationException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -887,7 +1355,7 @@ func TestUpdateResponseSnapshot_Error_InvalidPaginationToken(t *testing.T) {
 	want := &types.InvalidPaginationToken{
 		Message: ptr.String("__Message__"),
 	}
-	proto := awsjson.New11(schemas.AWSHealth_20160804)
+	proto := rpcv2.NewCBOR(schemas.AWSHealth_20160804)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeAffectedAccountsForOrganization, schemas.InvalidPaginationToken, schemas.InvalidPaginationToken)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -902,7 +1370,7 @@ func TestUpdateResponseSnapshot_Error_InvalidPaginationToken(t *testing.T) {
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("InvalidPaginationToken.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -912,7 +1380,7 @@ func TestUpdateResponseSnapshot_Error_UnsupportedLocale(t *testing.T) {
 	want := &types.UnsupportedLocale{
 		Message: ptr.String("__Message__"),
 	}
-	proto := awsjson.New11(schemas.AWSHealth_20160804)
+	proto := rpcv2.NewCBOR(schemas.AWSHealth_20160804)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeAffectedEntities, schemas.UnsupportedLocale, schemas.UnsupportedLocale)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -927,7 +1395,7 @@ func TestUpdateResponseSnapshot_Error_UnsupportedLocale(t *testing.T) {
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("UnsupportedLocale.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}

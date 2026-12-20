@@ -1,0 +1,5 @@
+POST /v2/get-resilience-score
+
+Content-Type: application/json
+
+{"scoreThresholds":{"fair":1,"good":1},"serviceArn":"__ServiceArn__","signals":{"failureModeAssessment":{"failureModeAssessmentRecency":{"stalenessThresholdDays":1,"status":"ENABLED","weight":1},"failureModeFindingResolutionRate":{"resolutionTargetDays":1,"status":"ENABLED","weight":1},"failureModeFindingSeverity":{"status":"ENABLED","weight":1},"policyAchievability":{"status":"ENABLED","weight":1}},"resilienceTesting":{"testRunSuccessRate":{"status":"ENABLED","weight":1}}}}

@@ -38,6 +38,17 @@ type UpdateDomainConfigInput struct {
 	// Options for all machine learning features for the specified domain.
 	AIMLOptions *types.AIMLOptionsInput
 
+	// A list of advisory warning codes to accept for this configuration change. By
+	// default, any advisory warning blocks the change. Include the code of each
+	// warning you want to accept so the change can proceed. You can find warning codes
+	// in the ValidationFailures list returned by DescribeDomainChangeProgress and
+	// DescribeDryRunProgress . Critical validation failures cannot be accepted and
+	// always block the change. If you omit this parameter or pass an empty list, all
+	// warnings block the change. For more information, see [Validating a domain update].
+	//
+	// [Validating a domain update]: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/managedomains-configuration-changes#validation-check
+	AcceptedWarnings []string
+
 	// Identity and Access Management (IAM) access policy as a JSON-formatted string.
 	AccessPolicies *string
 
@@ -78,6 +89,10 @@ type UpdateDomainConfigInput struct {
 	//
 	// Maximum suspension duration: 3 days.
 	AutomatedSnapshotPauseOptions *types.AutomatedSnapshotPauseRequestOptions
+
+	// Options for publishing the domain's data to a data catalog, such as a
+	// service-managed Amazon S3 Tables catalog.
+	CatalogOptions *types.CatalogOptions
 
 	// Changes that you want to make to the cluster configuration, such as the
 	// instance type and number of EC2 instances.
@@ -169,10 +184,15 @@ func (v *UpdateDomainConfigInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.AIMLOptions.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.AcceptedWarnings != nil {
+		serializeAcceptedWarningsList(s, schemas.UpdateDomainConfigRequest_AcceptedWarnings, v.AcceptedWarnings)
+	}
 	if v.AccessPolicies != nil {
 		s.WriteString(schemas.UpdateDomainConfigRequest_AccessPolicies, *v.AccessPolicies)
 	}
-	serializeAdvancedOptions(s, schemas.UpdateDomainConfigRequest_AdvancedOptions, v.AdvancedOptions)
+	if v.AdvancedOptions != nil {
+		serializeAdvancedOptions(s, schemas.UpdateDomainConfigRequest_AdvancedOptions, v.AdvancedOptions)
+	}
 	if v.AdvancedSecurityOptions != nil {
 		s.WriteStruct(schemas.UpdateDomainConfigRequest_AdvancedSecurityOptions)
 		v.AdvancedSecurityOptions.SerializeMembers(s)
@@ -186,6 +206,11 @@ func (v *UpdateDomainConfigInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AutomatedSnapshotPauseOptions != nil {
 		s.WriteStruct(schemas.UpdateDomainConfigRequest_AutomatedSnapshotPauseOptions)
 		v.AutomatedSnapshotPauseOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CatalogOptions != nil {
+		s.WriteStruct(schemas.UpdateDomainConfigRequest_CatalogOptions)
+		v.CatalogOptions.SerializeMembers(s)
 		s.CloseStruct()
 	}
 	if v.ClusterConfig != nil {
@@ -238,7 +263,9 @@ func (v *UpdateDomainConfigInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.IdentityCenterOptions.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeLogPublishingOptions(s, schemas.UpdateDomainConfigRequest_LogPublishingOptions, v.LogPublishingOptions)
+	if v.LogPublishingOptions != nil {
+		serializeLogPublishingOptions(s, schemas.UpdateDomainConfigRequest_LogPublishingOptions, v.LogPublishingOptions)
+	}
 	if v.NodeToNodeEncryptionOptions != nil {
 		s.WriteStruct(schemas.UpdateDomainConfigRequest_NodeToNodeEncryptionOptions)
 		v.NodeToNodeEncryptionOptions.SerializeMembers(s)

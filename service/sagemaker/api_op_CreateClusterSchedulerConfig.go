@@ -35,7 +35,9 @@ type CreateClusterSchedulerConfigInput struct {
 	// This member is required.
 	ClusterArn *string
 
-	// Name for the cluster policy.
+	// The name for the cluster policy. The name must be unique within the SageMaker
+	// AI HyperPod cluster specified by ClusterArn . You can use the same name in other
+	// clusters within a Region or across Regions.
 	//
 	// This member is required.
 	Name *string
@@ -75,7 +77,9 @@ func (v *CreateClusterSchedulerConfigInput) SerializeMembers(s smithy.ShapeSeria
 		v.SchedulerConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTagList(s, schemas.CreateClusterSchedulerConfigRequest_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateClusterSchedulerConfigRequest_Tags, v.Tags)
+	}
 }
 
 type CreateClusterSchedulerConfigOutput struct {

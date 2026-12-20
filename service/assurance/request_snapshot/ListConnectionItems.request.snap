@@ -1,0 +1,7 @@
+POST /service/Assurance/operation/ListConnectionItems
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿lconnectionIdp__ConnectionId__nenvironmentArnr__EnvironmentArn__jmaxResultsinextTokenm__NextToken__hparentIdl__ParentId__nproviderConfig¡bs3¿isourceUrim__SourceUri__ÿÿ

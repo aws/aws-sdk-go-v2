@@ -5,7 +5,9 @@ package devopsagent
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/devopsagent/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/devopsagent/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
 )
@@ -35,6 +37,11 @@ type CreateAgentSpaceInput struct {
 	// This member is required.
 	Name *string
 
+	// Specifies whether the AgentSpace's Amazon Web Services source configuration
+	// targets an individual Amazon Web Services account or an Amazon Web Services
+	// Organization.
+	AwsSourceMode types.AwsSourceMode
+
 	// Client-provided token to ensure request idempotency. When the same token is
 	// provided in subsequent calls, the same response is returned within a 8-hour
 	// window.
@@ -61,6 +68,39 @@ type CreateAgentSpaceInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateAgentSpaceInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateAgentSpaceInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateAgentSpaceInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AwsSourceMode != "" {
+		s.WriteString(schemas.CreateAgentSpaceInput_awsSourceMode, string(v.AwsSourceMode))
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateAgentSpaceInput_clientToken, *v.ClientToken)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateAgentSpaceInput_description, *v.Description)
+	}
+	if v.KmsKeyArn != nil {
+		s.WriteString(schemas.CreateAgentSpaceInput_kmsKeyArn, *v.KmsKeyArn)
+	}
+	if v.Locale != nil {
+		s.WriteString(schemas.CreateAgentSpaceInput_locale, *v.Locale)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateAgentSpaceInput_name, *v.Name)
+	}
+	if v.Preferences != nil {
+		serializeAgentSpacePreferences(s, schemas.CreateAgentSpaceInput_preferences, v.Preferences)
+	}
+	if v.Tags != nil {
+		serializeTags(s, schemas.CreateAgentSpaceInput_tags, v.Tags)
+	}
+}
+
 // Output containing the newly created AgentSpace.
 type CreateAgentSpaceOutput struct {
 
@@ -79,13 +119,39 @@ type CreateAgentSpaceOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateAgentSpaceOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateAgentSpaceOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateAgentSpaceOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgentSpace != nil {
+		s.WriteStruct(schemas.CreateAgentSpaceOutput_agentSpace)
+		v.AgentSpace.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tags != nil {
+		serializeTags(s, schemas.CreateAgentSpaceOutput_tags, v.Tags)
+	}
+}
+func (v *CreateAgentSpaceOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateAgentSpaceOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateAgentSpaceOutput_agentSpace:
+			v.AgentSpace = &types.AgentSpace{}
+			return v.AgentSpace.Deserialize(d)
+		case schemas.CreateAgentSpaceOutput_tags:
+			return deserializeTags(d, schemas.CreateAgentSpaceOutput_tags, &v.Tags)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateAgentSpaceMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpCreateAgentSpace{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateAgentSpace, schemas.CreateAgentSpaceInput, schemas.CreateAgentSpaceOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpCreateAgentSpace{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateAgentSpace, schemas.CreateAgentSpaceInput, schemas.CreateAgentSpaceOutput), output: &CreateAgentSpaceOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

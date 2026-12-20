@@ -3,4 +3,4 @@ POST /
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: Logs_20140328.PutSubscriptionFilter
 
-{"applyOnTransformedLogs":true,"destinationArn":"__DestinationArn__","distribution":"Random","emitSystemFields":["__Member__","__Member__"],"fieldSelectionCriteria":"__FieldSelectionCriteria__","filterName":"__FilterName__","filterPattern":"__FilterPattern__","logGroupName":"__LogGroupName__","roleArn":"__RoleArn__"}
+{"applyOnTransformedLogs":true,"destinationArn":"__DestinationArn__","distribution":"Random","emitSystemFields":["__Member__","__Member__"],"fieldSelectionCriteria":"__FieldSelectionCriteria__","filterName":"__FilterName__","filterPattern":"__FilterPattern__","logGroupName":"__LogGroupName__","otlpDestination":{"authentication":{"apiKey":{"headerName":"__HeaderName__","secretArn":"__SecretArn__"}},"endpoint":"__Endpoint__","headers":{"key0":"__Value__"},"logsEndpoint":"__LogsEndpoint__","maxPayloadSizeInBytes":1,"tracesEndpoint":"__TracesEndpoint__"},"roleArn":"__RoleArn__"}

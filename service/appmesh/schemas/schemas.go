@@ -4,4175 +4,3527 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreateGatewayRoute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "CreateGatewayRoute",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v20190125/meshes/{meshName}/virtualGateway/{virtualGatewayName}/gatewayRoutes",
-	Code: 200})
-
-var CreateMesh = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "CreateMesh",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v20190125/meshes",
-	Code: 200})
-
-var CreateRoute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "CreateRoute",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v20190125/meshes/{meshName}/virtualRouter/{virtualRouterName}/routes",
-	Code: 200})
-
-var CreateVirtualGateway = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "CreateVirtualGateway",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v20190125/meshes/{meshName}/virtualGateways",
-	Code: 200})
-
-var CreateVirtualNode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "CreateVirtualNode",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v20190125/meshes/{meshName}/virtualNodes",
-	Code: 200})
-
-var CreateVirtualRouter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "CreateVirtualRouter",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v20190125/meshes/{meshName}/virtualRouters",
-	Code: 200})
-
-var CreateVirtualService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "CreateVirtualService",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v20190125/meshes/{meshName}/virtualServices",
-	Code: 200})
-
-var DeleteGatewayRoute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DeleteGatewayRoute",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v20190125/meshes/{meshName}/virtualGateway/{virtualGatewayName}/gatewayRoutes/{gatewayRouteName}",
-	Code: 200})
-
-var DeleteMesh = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DeleteMesh",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v20190125/meshes/{meshName}",
-	Code: 200})
-
-var DeleteRoute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DeleteRoute",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v20190125/meshes/{meshName}/virtualRouter/{virtualRouterName}/routes/{routeName}",
-	Code: 200})
-
-var DeleteVirtualGateway = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DeleteVirtualGateway",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v20190125/meshes/{meshName}/virtualGateways/{virtualGatewayName}",
-	Code: 200})
-
-var DeleteVirtualNode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DeleteVirtualNode",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v20190125/meshes/{meshName}/virtualNodes/{virtualNodeName}",
-	Code: 200})
-
-var DeleteVirtualRouter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DeleteVirtualRouter",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v20190125/meshes/{meshName}/virtualRouters/{virtualRouterName}",
-	Code: 200})
-
-var DeleteVirtualService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DeleteVirtualService",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v20190125/meshes/{meshName}/virtualServices/{virtualServiceName}",
-	Code: 200})
-
-var DescribeGatewayRoute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DescribeGatewayRoute",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v20190125/meshes/{meshName}/virtualGateway/{virtualGatewayName}/gatewayRoutes/{gatewayRouteName}",
-	Code: 200})
-
-var DescribeMesh = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DescribeMesh",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v20190125/meshes/{meshName}",
-	Code: 200})
-
-var DescribeRoute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DescribeRoute",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v20190125/meshes/{meshName}/virtualRouter/{virtualRouterName}/routes/{routeName}",
-	Code: 200})
-
-var DescribeVirtualGateway = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DescribeVirtualGateway",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v20190125/meshes/{meshName}/virtualGateways/{virtualGatewayName}",
-	Code: 200})
-
-var DescribeVirtualNode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DescribeVirtualNode",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v20190125/meshes/{meshName}/virtualNodes/{virtualNodeName}",
-	Code: 200})
-
-var DescribeVirtualRouter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DescribeVirtualRouter",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v20190125/meshes/{meshName}/virtualRouters/{virtualRouterName}",
-	Code: 200})
-
-var DescribeVirtualService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DescribeVirtualService",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v20190125/meshes/{meshName}/virtualServices/{virtualServiceName}",
-	Code: 200})
-
-var ListGatewayRoutes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListGatewayRoutes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v20190125/meshes/{meshName}/virtualGateway/{virtualGatewayName}/gatewayRoutes",
-	Code: 200})
-
-var ListMeshes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListMeshes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v20190125/meshes",
-	Code: 200})
-
-var ListRoutes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListRoutes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v20190125/meshes/{meshName}/virtualRouter/{virtualRouterName}/routes",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v20190125/tags",
-	Code: 200})
-
-var ListVirtualGateways = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListVirtualGateways",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v20190125/meshes/{meshName}/virtualGateways",
-	Code: 200})
-
-var ListVirtualNodes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListVirtualNodes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v20190125/meshes/{meshName}/virtualNodes",
-	Code: 200})
-
-var ListVirtualRouters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListVirtualRouters",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v20190125/meshes/{meshName}/virtualRouters",
-	Code: 200})
-
-var ListVirtualServices = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListVirtualServices",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v20190125/meshes/{meshName}/virtualServices",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v20190125/tag",
-	Code: 200})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v20190125/untag",
-	Code: 200})
-
-var UpdateGatewayRoute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "UpdateGatewayRoute",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v20190125/meshes/{meshName}/virtualGateway/{virtualGatewayName}/gatewayRoutes/{gatewayRouteName}",
-	Code: 200})
-
-var UpdateMesh = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "UpdateMesh",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v20190125/meshes/{meshName}",
-	Code: 200})
-
-var UpdateRoute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "UpdateRoute",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v20190125/meshes/{meshName}/virtualRouter/{virtualRouterName}/routes/{routeName}",
-	Code: 200})
-
-var UpdateVirtualGateway = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "UpdateVirtualGateway",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v20190125/meshes/{meshName}/virtualGateways/{virtualGatewayName}",
-	Code: 200})
-
-var UpdateVirtualNode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "UpdateVirtualNode",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v20190125/meshes/{meshName}/virtualNodes/{virtualNodeName}",
-	Code: 200})
-
-var UpdateVirtualRouter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "UpdateVirtualRouter",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v20190125/meshes/{meshName}/virtualRouters/{virtualRouterName}",
-	Code: 200})
-
-var UpdateVirtualService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "UpdateVirtualService",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v20190125/meshes/{meshName}/virtualServices/{virtualServiceName}",
-	Code: 200})
-
-var _AppMesh = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "AppMesh",
-}, smithy.ShapeTypeService, 0)
-
-var AppMesh = smithy.NewServiceSchema(_AppMesh, "2019-01-25")
-
-var AccessLog = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "AccessLog",
-}, smithy.ShapeTypeUnion, 1)
-var AccessLog_file *smithy.Schema
-
-var _AccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "AccountId",
-}, smithy.ShapeTypeString, 0)
-
-var _Arn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "Arn",
-}, smithy.ShapeTypeString, 0)
-
-var AwsCloudMapInstanceAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "AwsCloudMapInstanceAttribute",
-}, smithy.ShapeTypeStructure, 2)
-var AwsCloudMapInstanceAttribute_key *smithy.Schema
-
-var AwsCloudMapInstanceAttribute_value *smithy.Schema
-
-var _AwsCloudMapInstanceAttributeKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "AwsCloudMapInstanceAttributeKey",
-}, smithy.ShapeTypeString, 0)
-
-var _AwsCloudMapInstanceAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "AwsCloudMapInstanceAttributes",
-}, smithy.ShapeTypeList, 1)
-var _AwsCloudMapInstanceAttributes_member *smithy.Schema
-
-var _AwsCloudMapInstanceAttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "AwsCloudMapInstanceAttributeValue",
-}, smithy.ShapeTypeString, 0)
-
-var _AwsCloudMapName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "AwsCloudMapName",
-}, smithy.ShapeTypeString, 0)
-
-var AwsCloudMapServiceDiscovery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "AwsCloudMapServiceDiscovery",
-}, smithy.ShapeTypeStructure, 4)
-var AwsCloudMapServiceDiscovery_namespaceName *smithy.Schema
-
-var AwsCloudMapServiceDiscovery_serviceName *smithy.Schema
-
-var AwsCloudMapServiceDiscovery_attributes *smithy.Schema
-
-var AwsCloudMapServiceDiscovery_ipPreference *smithy.Schema
-
-var Backend = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "Backend",
-}, smithy.ShapeTypeUnion, 1)
-var Backend_virtualService *smithy.Schema
-
-var BackendDefaults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "BackendDefaults",
-}, smithy.ShapeTypeStructure, 1)
-var BackendDefaults_clientPolicy *smithy.Schema
-
-var _Backends = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "Backends",
-}, smithy.ShapeTypeList, 1)
-var _Backends_member *smithy.Schema
-
-var BadRequestException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "BadRequestException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var BadRequestException_message *smithy.Schema
-
-var _CertificateAuthorityArns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "CertificateAuthorityArns",
-}, smithy.ShapeTypeList, 1)
-var _CertificateAuthorityArns_member *smithy.Schema
-
-var ClientPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ClientPolicy",
-}, smithy.ShapeTypeStructure, 1)
-var ClientPolicy_tls *smithy.Schema
-
-var ClientPolicyTls = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ClientPolicyTls",
-}, smithy.ShapeTypeStructure, 4)
-var ClientPolicyTls_enforce *smithy.Schema
-
-var ClientPolicyTls_ports *smithy.Schema
-
-var ClientPolicyTls_certificate *smithy.Schema
-
-var ClientPolicyTls_validation *smithy.Schema
-
-var ClientTlsCertificate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ClientTlsCertificate",
-}, smithy.ShapeTypeUnion, 2)
-var ClientTlsCertificate_file *smithy.Schema
-
-var ClientTlsCertificate_sds *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConflictException_message *smithy.Schema
-
-var _DefaultGatewayRouteRewrite = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DefaultGatewayRouteRewrite",
-}, smithy.ShapeTypeString, 0)
-
-var _DnsResponseType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DnsResponseType",
-}, smithy.ShapeTypeString, 0)
-
-var DnsServiceDiscovery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DnsServiceDiscovery",
-}, smithy.ShapeTypeStructure, 3)
-var DnsServiceDiscovery_hostname *smithy.Schema
-
-var DnsServiceDiscovery_responseType *smithy.Schema
-
-var DnsServiceDiscovery_ipPreference *smithy.Schema
-
-var Duration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "Duration",
-}, smithy.ShapeTypeStructure, 2)
-var Duration_value *smithy.Schema
-
-var Duration_unit *smithy.Schema
-
-var _DurationUnit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DurationUnit",
-}, smithy.ShapeTypeString, 0)
-
-var _DurationValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DurationValue",
-}, smithy.ShapeTypeLong, 0)
-
-var EgressFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "EgressFilter",
-}, smithy.ShapeTypeStructure, 1)
-var EgressFilter_type *smithy.Schema
-
-var _EgressFilterType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "EgressFilterType",
-}, smithy.ShapeTypeString, 0)
-
-var _ExactHostName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ExactHostName",
-}, smithy.ShapeTypeString, 0)
-
-var FileAccessLog = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "FileAccessLog",
-}, smithy.ShapeTypeStructure, 2)
-var FileAccessLog_path *smithy.Schema
-
-var FileAccessLog_format *smithy.Schema
-
-var _FilePath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "FilePath",
-}, smithy.ShapeTypeString, 0)
-
-var ForbiddenException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ForbiddenException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var ForbiddenException_message *smithy.Schema
-
-var GatewayRouteData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "GatewayRouteData",
-}, smithy.ShapeTypeStructure, 6)
-var GatewayRouteData_meshName *smithy.Schema
-
-var GatewayRouteData_gatewayRouteName *smithy.Schema
-
-var GatewayRouteData_virtualGatewayName *smithy.Schema
-
-var GatewayRouteData_spec *smithy.Schema
-
-var GatewayRouteData_metadata *smithy.Schema
-
-var GatewayRouteData_status *smithy.Schema
-
-var GatewayRouteHostnameMatch = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "GatewayRouteHostnameMatch",
-}, smithy.ShapeTypeStructure, 2)
-var GatewayRouteHostnameMatch_exact *smithy.Schema
-
-var GatewayRouteHostnameMatch_suffix *smithy.Schema
-
-var GatewayRouteHostnameRewrite = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "GatewayRouteHostnameRewrite",
-}, smithy.ShapeTypeStructure, 1)
-var GatewayRouteHostnameRewrite_defaultTargetHostname *smithy.Schema
-
-var _GatewayRouteList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "GatewayRouteList",
-}, smithy.ShapeTypeList, 1)
-var _GatewayRouteList_member *smithy.Schema
-
-var _GatewayRoutePriority = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "GatewayRoutePriority",
-}, smithy.ShapeTypeInteger, 0)
-
-var GatewayRouteRef = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "GatewayRouteRef",
-}, smithy.ShapeTypeStructure, 9)
-var GatewayRouteRef_meshName *smithy.Schema
-
-var GatewayRouteRef_gatewayRouteName *smithy.Schema
-
-var GatewayRouteRef_virtualGatewayName *smithy.Schema
-
-var GatewayRouteRef_meshOwner *smithy.Schema
-
-var GatewayRouteRef_resourceOwner *smithy.Schema
-
-var GatewayRouteRef_arn *smithy.Schema
-
-var GatewayRouteRef_version *smithy.Schema
-
-var GatewayRouteRef_createdAt *smithy.Schema
-
-var GatewayRouteRef_lastUpdatedAt *smithy.Schema
-
-var GatewayRouteSpec = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "GatewayRouteSpec",
-}, smithy.ShapeTypeStructure, 4)
-var GatewayRouteSpec_priority *smithy.Schema
-
-var GatewayRouteSpec_httpRoute *smithy.Schema
-
-var GatewayRouteSpec_http2Route *smithy.Schema
-
-var GatewayRouteSpec_grpcRoute *smithy.Schema
-
-var GatewayRouteStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "GatewayRouteStatus",
-}, smithy.ShapeTypeStructure, 1)
-var GatewayRouteStatus_status *smithy.Schema
-
-var _GatewayRouteStatusCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "GatewayRouteStatusCode",
-}, smithy.ShapeTypeString, 0)
-
-var GatewayRouteTarget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "GatewayRouteTarget",
-}, smithy.ShapeTypeStructure, 2)
-var GatewayRouteTarget_virtualService *smithy.Schema
-
-var GatewayRouteTarget_port *smithy.Schema
-
-var GatewayRouteVirtualService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "GatewayRouteVirtualService",
-}, smithy.ShapeTypeStructure, 1)
-var GatewayRouteVirtualService_virtualServiceName *smithy.Schema
-
-var GrpcGatewayRoute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "GrpcGatewayRoute",
-}, smithy.ShapeTypeStructure, 2)
-var GrpcGatewayRoute_match *smithy.Schema
-
-var GrpcGatewayRoute_action *smithy.Schema
-
-var GrpcGatewayRouteAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "GrpcGatewayRouteAction",
-}, smithy.ShapeTypeStructure, 2)
-var GrpcGatewayRouteAction_target *smithy.Schema
-
-var GrpcGatewayRouteAction_rewrite *smithy.Schema
-
-var GrpcGatewayRouteMatch = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "GrpcGatewayRouteMatch",
-}, smithy.ShapeTypeStructure, 4)
-var GrpcGatewayRouteMatch_serviceName *smithy.Schema
-
-var GrpcGatewayRouteMatch_hostname *smithy.Schema
-
-var GrpcGatewayRouteMatch_metadata *smithy.Schema
-
-var GrpcGatewayRouteMatch_port *smithy.Schema
-
-var GrpcGatewayRouteMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "GrpcGatewayRouteMetadata",
-}, smithy.ShapeTypeStructure, 3)
-var GrpcGatewayRouteMetadata_name *smithy.Schema
-
-var GrpcGatewayRouteMetadata_invert *smithy.Schema
-
-var GrpcGatewayRouteMetadata_match *smithy.Schema
-
-var _GrpcGatewayRouteMetadataList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "GrpcGatewayRouteMetadataList",
-}, smithy.ShapeTypeList, 1)
-var _GrpcGatewayRouteMetadataList_member *smithy.Schema
-
-var GrpcGatewayRouteRewrite = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "GrpcGatewayRouteRewrite",
-}, smithy.ShapeTypeStructure, 1)
-var GrpcGatewayRouteRewrite_hostname *smithy.Schema
-
-var GrpcMetadataMatchMethod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "GrpcMetadataMatchMethod",
-}, smithy.ShapeTypeUnion, 5)
-var GrpcMetadataMatchMethod_exact *smithy.Schema
-
-var GrpcMetadataMatchMethod_regex *smithy.Schema
-
-var GrpcMetadataMatchMethod_range *smithy.Schema
-
-var GrpcMetadataMatchMethod_prefix *smithy.Schema
-
-var GrpcMetadataMatchMethod_suffix *smithy.Schema
-
-var GrpcRetryPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "GrpcRetryPolicy",
-}, smithy.ShapeTypeStructure, 5)
-var GrpcRetryPolicy_perRetryTimeout *smithy.Schema
-
-var GrpcRetryPolicy_maxRetries *smithy.Schema
-
-var GrpcRetryPolicy_httpRetryEvents *smithy.Schema
-
-var GrpcRetryPolicy_tcpRetryEvents *smithy.Schema
-
-var GrpcRetryPolicy_grpcRetryEvents *smithy.Schema
-
-var _GrpcRetryPolicyEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "GrpcRetryPolicyEvent",
-}, smithy.ShapeTypeString, 0)
-
-var _GrpcRetryPolicyEvents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "GrpcRetryPolicyEvents",
-}, smithy.ShapeTypeList, 1)
-var _GrpcRetryPolicyEvents_member *smithy.Schema
-
-var GrpcRoute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "GrpcRoute",
-}, smithy.ShapeTypeStructure, 4)
-var GrpcRoute_action *smithy.Schema
-
-var GrpcRoute_match *smithy.Schema
-
-var GrpcRoute_retryPolicy *smithy.Schema
-
-var GrpcRoute_timeout *smithy.Schema
-
-var GrpcRouteAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "GrpcRouteAction",
-}, smithy.ShapeTypeStructure, 1)
-var GrpcRouteAction_weightedTargets *smithy.Schema
-
-var GrpcRouteMatch = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "GrpcRouteMatch",
-}, smithy.ShapeTypeStructure, 4)
-var GrpcRouteMatch_serviceName *smithy.Schema
-
-var GrpcRouteMatch_methodName *smithy.Schema
-
-var GrpcRouteMatch_metadata *smithy.Schema
-
-var GrpcRouteMatch_port *smithy.Schema
-
-var GrpcRouteMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "GrpcRouteMetadata",
-}, smithy.ShapeTypeStructure, 3)
-var GrpcRouteMetadata_name *smithy.Schema
-
-var GrpcRouteMetadata_invert *smithy.Schema
-
-var GrpcRouteMetadata_match *smithy.Schema
-
-var _GrpcRouteMetadataList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "GrpcRouteMetadataList",
-}, smithy.ShapeTypeList, 1)
-var _GrpcRouteMetadataList_member *smithy.Schema
-
-var GrpcRouteMetadataMatchMethod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "GrpcRouteMetadataMatchMethod",
-}, smithy.ShapeTypeUnion, 5)
-var GrpcRouteMetadataMatchMethod_exact *smithy.Schema
-
-var GrpcRouteMetadataMatchMethod_regex *smithy.Schema
-
-var GrpcRouteMetadataMatchMethod_range *smithy.Schema
-
-var GrpcRouteMetadataMatchMethod_prefix *smithy.Schema
-
-var GrpcRouteMetadataMatchMethod_suffix *smithy.Schema
-
-var GrpcTimeout = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "GrpcTimeout",
-}, smithy.ShapeTypeStructure, 2)
-var GrpcTimeout_perRequest *smithy.Schema
-
-var GrpcTimeout_idle *smithy.Schema
-
-var _HeaderMatch = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "HeaderMatch",
-}, smithy.ShapeTypeString, 0)
-
-var HeaderMatchMethod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "HeaderMatchMethod",
-}, smithy.ShapeTypeUnion, 5)
-var HeaderMatchMethod_exact *smithy.Schema
-
-var HeaderMatchMethod_regex *smithy.Schema
-
-var HeaderMatchMethod_range *smithy.Schema
-
-var HeaderMatchMethod_prefix *smithy.Schema
-
-var HeaderMatchMethod_suffix *smithy.Schema
-
-var _HeaderName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "HeaderName",
-}, smithy.ShapeTypeString, 0)
-
-var _HealthCheckIntervalMillis = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "HealthCheckIntervalMillis",
-}, smithy.ShapeTypeLong, 0)
-
-var HealthCheckPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "HealthCheckPolicy",
-}, smithy.ShapeTypeStructure, 7)
-var HealthCheckPolicy_timeoutMillis *smithy.Schema
-
-var HealthCheckPolicy_intervalMillis *smithy.Schema
-
-var HealthCheckPolicy_protocol *smithy.Schema
-
-var HealthCheckPolicy_port *smithy.Schema
-
-var HealthCheckPolicy_path *smithy.Schema
-
-var HealthCheckPolicy_healthyThreshold *smithy.Schema
-
-var HealthCheckPolicy_unhealthyThreshold *smithy.Schema
-
-var _HealthCheckThreshold = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "HealthCheckThreshold",
-}, smithy.ShapeTypeInteger, 0)
-
-var _HealthCheckTimeoutMillis = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "HealthCheckTimeoutMillis",
-}, smithy.ShapeTypeLong, 0)
-
-var _Hostname = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "Hostname",
-}, smithy.ShapeTypeString, 0)
-
-var HttpGatewayRoute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "HttpGatewayRoute",
-}, smithy.ShapeTypeStructure, 2)
-var HttpGatewayRoute_match *smithy.Schema
-
-var HttpGatewayRoute_action *smithy.Schema
-
-var HttpGatewayRouteAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "HttpGatewayRouteAction",
-}, smithy.ShapeTypeStructure, 2)
-var HttpGatewayRouteAction_target *smithy.Schema
-
-var HttpGatewayRouteAction_rewrite *smithy.Schema
-
-var HttpGatewayRouteHeader = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "HttpGatewayRouteHeader",
-}, smithy.ShapeTypeStructure, 3)
-var HttpGatewayRouteHeader_name *smithy.Schema
-
-var HttpGatewayRouteHeader_invert *smithy.Schema
-
-var HttpGatewayRouteHeader_match *smithy.Schema
-
-var _HttpGatewayRouteHeaders = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "HttpGatewayRouteHeaders",
-}, smithy.ShapeTypeList, 1)
-var _HttpGatewayRouteHeaders_member *smithy.Schema
-
-var HttpGatewayRouteMatch = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "HttpGatewayRouteMatch",
-}, smithy.ShapeTypeStructure, 7)
-var HttpGatewayRouteMatch_prefix *smithy.Schema
-
-var HttpGatewayRouteMatch_path *smithy.Schema
-
-var HttpGatewayRouteMatch_queryParameters *smithy.Schema
-
-var HttpGatewayRouteMatch_method *smithy.Schema
-
-var HttpGatewayRouteMatch_hostname *smithy.Schema
-
-var HttpGatewayRouteMatch_headers *smithy.Schema
-
-var HttpGatewayRouteMatch_port *smithy.Schema
-
-var HttpGatewayRoutePathRewrite = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "HttpGatewayRoutePathRewrite",
-}, smithy.ShapeTypeStructure, 1)
-var HttpGatewayRoutePathRewrite_exact *smithy.Schema
-
-var _HttpGatewayRoutePrefix = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "HttpGatewayRoutePrefix",
-}, smithy.ShapeTypeString, 0)
-
-var HttpGatewayRoutePrefixRewrite = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "HttpGatewayRoutePrefixRewrite",
-}, smithy.ShapeTypeStructure, 2)
-var HttpGatewayRoutePrefixRewrite_defaultPrefix *smithy.Schema
-
-var HttpGatewayRoutePrefixRewrite_value *smithy.Schema
-
-var HttpGatewayRouteRewrite = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "HttpGatewayRouteRewrite",
-}, smithy.ShapeTypeStructure, 3)
-var HttpGatewayRouteRewrite_prefix *smithy.Schema
-
-var HttpGatewayRouteRewrite_path *smithy.Schema
-
-var HttpGatewayRouteRewrite_hostname *smithy.Schema
-
-var _HttpMethod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "HttpMethod",
-}, smithy.ShapeTypeString, 0)
-
-var _HttpPathExact = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "HttpPathExact",
-}, smithy.ShapeTypeString, 0)
-
-var HttpPathMatch = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "HttpPathMatch",
-}, smithy.ShapeTypeStructure, 2)
-var HttpPathMatch_exact *smithy.Schema
-
-var HttpPathMatch_regex *smithy.Schema
-
-var _HttpPathRegex = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "HttpPathRegex",
-}, smithy.ShapeTypeString, 0)
-
-var HttpQueryParameter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "HttpQueryParameter",
-}, smithy.ShapeTypeStructure, 2)
-var HttpQueryParameter_name *smithy.Schema
-
-var HttpQueryParameter_match *smithy.Schema
-
-var _HttpQueryParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "HttpQueryParameters",
-}, smithy.ShapeTypeList, 1)
-var _HttpQueryParameters_member *smithy.Schema
-
-var HttpRetryPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "HttpRetryPolicy",
-}, smithy.ShapeTypeStructure, 4)
-var HttpRetryPolicy_perRetryTimeout *smithy.Schema
-
-var HttpRetryPolicy_maxRetries *smithy.Schema
-
-var HttpRetryPolicy_httpRetryEvents *smithy.Schema
-
-var HttpRetryPolicy_tcpRetryEvents *smithy.Schema
-
-var _HttpRetryPolicyEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "HttpRetryPolicyEvent",
-}, smithy.ShapeTypeString, 0)
-
-var _HttpRetryPolicyEvents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "HttpRetryPolicyEvents",
-}, smithy.ShapeTypeList, 1)
-var _HttpRetryPolicyEvents_member *smithy.Schema
-
-var HttpRoute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "HttpRoute",
-}, smithy.ShapeTypeStructure, 4)
-var HttpRoute_match *smithy.Schema
-
-var HttpRoute_action *smithy.Schema
-
-var HttpRoute_retryPolicy *smithy.Schema
-
-var HttpRoute_timeout *smithy.Schema
-
-var HttpRouteAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "HttpRouteAction",
-}, smithy.ShapeTypeStructure, 1)
-var HttpRouteAction_weightedTargets *smithy.Schema
-
-var HttpRouteHeader = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "HttpRouteHeader",
-}, smithy.ShapeTypeStructure, 3)
-var HttpRouteHeader_name *smithy.Schema
-
-var HttpRouteHeader_invert *smithy.Schema
-
-var HttpRouteHeader_match *smithy.Schema
-
-var _HttpRouteHeaders = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "HttpRouteHeaders",
-}, smithy.ShapeTypeList, 1)
-var _HttpRouteHeaders_member *smithy.Schema
-
-var HttpRouteMatch = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "HttpRouteMatch",
-}, smithy.ShapeTypeStructure, 7)
-var HttpRouteMatch_prefix *smithy.Schema
-
-var HttpRouteMatch_path *smithy.Schema
-
-var HttpRouteMatch_queryParameters *smithy.Schema
-
-var HttpRouteMatch_method *smithy.Schema
-
-var HttpRouteMatch_scheme *smithy.Schema
-
-var HttpRouteMatch_headers *smithy.Schema
-
-var HttpRouteMatch_port *smithy.Schema
-
-var _HttpScheme = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "HttpScheme",
-}, smithy.ShapeTypeString, 0)
-
-var HttpTimeout = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "HttpTimeout",
-}, smithy.ShapeTypeStructure, 2)
-var HttpTimeout_perRequest *smithy.Schema
-
-var HttpTimeout_idle *smithy.Schema
-
-var InternalServerErrorException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "InternalServerErrorException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerErrorException_message *smithy.Schema
-
-var _IpPreference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "IpPreference",
-}, smithy.ShapeTypeString, 0)
-
-var _JsonFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "JsonFormat",
-}, smithy.ShapeTypeList, 1)
-var _JsonFormat_member *smithy.Schema
-
-var JsonFormatRef = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "JsonFormatRef",
-}, smithy.ShapeTypeStructure, 2)
-var JsonFormatRef_key *smithy.Schema
-
-var JsonFormatRef_value *smithy.Schema
-
-var _JsonKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "JsonKey",
-}, smithy.ShapeTypeString, 0)
-
-var _JsonValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "JsonValue",
-}, smithy.ShapeTypeString, 0)
-
-var LimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "LimitExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var LimitExceededException_message *smithy.Schema
-
-var Listener = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "Listener",
-}, smithy.ShapeTypeStructure, 6)
-var Listener_portMapping *smithy.Schema
-
-var Listener_tls *smithy.Schema
-
-var Listener_healthCheck *smithy.Schema
-
-var Listener_timeout *smithy.Schema
-
-var Listener_outlierDetection *smithy.Schema
-
-var Listener_connectionPool *smithy.Schema
-
-var _ListenerPort = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListenerPort",
-}, smithy.ShapeTypeInteger, 0)
-
-var _Listeners = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "Listeners",
-}, smithy.ShapeTypeList, 1)
-var _Listeners_member *smithy.Schema
-
-var ListenerTimeout = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListenerTimeout",
-}, smithy.ShapeTypeUnion, 4)
-var ListenerTimeout_tcp *smithy.Schema
-
-var ListenerTimeout_http *smithy.Schema
-
-var ListenerTimeout_http2 *smithy.Schema
-
-var ListenerTimeout_grpc *smithy.Schema
-
-var ListenerTls = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListenerTls",
-}, smithy.ShapeTypeStructure, 3)
-var ListenerTls_mode *smithy.Schema
-
-var ListenerTls_certificate *smithy.Schema
-
-var ListenerTls_validation *smithy.Schema
-
-var ListenerTlsAcmCertificate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListenerTlsAcmCertificate",
-}, smithy.ShapeTypeStructure, 1)
-var ListenerTlsAcmCertificate_certificateArn *smithy.Schema
-
-var ListenerTlsCertificate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListenerTlsCertificate",
-}, smithy.ShapeTypeUnion, 3)
-var ListenerTlsCertificate_acm *smithy.Schema
-
-var ListenerTlsCertificate_file *smithy.Schema
-
-var ListenerTlsCertificate_sds *smithy.Schema
-
-var ListenerTlsFileCertificate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListenerTlsFileCertificate",
-}, smithy.ShapeTypeStructure, 2)
-var ListenerTlsFileCertificate_certificateChain *smithy.Schema
-
-var ListenerTlsFileCertificate_privateKey *smithy.Schema
-
-var _ListenerTlsMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListenerTlsMode",
-}, smithy.ShapeTypeString, 0)
-
-var ListenerTlsSdsCertificate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListenerTlsSdsCertificate",
-}, smithy.ShapeTypeStructure, 1)
-var ListenerTlsSdsCertificate_secretName *smithy.Schema
-
-var ListenerTlsValidationContext = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListenerTlsValidationContext",
-}, smithy.ShapeTypeStructure, 2)
-var ListenerTlsValidationContext_trust *smithy.Schema
-
-var ListenerTlsValidationContext_subjectAlternativeNames *smithy.Schema
-
-var ListenerTlsValidationContextTrust = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListenerTlsValidationContextTrust",
-}, smithy.ShapeTypeUnion, 2)
-var ListenerTlsValidationContextTrust_file *smithy.Schema
-
-var ListenerTlsValidationContextTrust_sds *smithy.Schema
-
-var _ListGatewayRoutesLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListGatewayRoutesLimit",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListMeshesLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListMeshesLimit",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListRoutesLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListRoutesLimit",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListVirtualGatewaysLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListVirtualGatewaysLimit",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListVirtualNodesLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListVirtualNodesLimit",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListVirtualRoutersLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListVirtualRoutersLimit",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListVirtualServicesLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListVirtualServicesLimit",
-}, smithy.ShapeTypeInteger, 0)
-
-var Logging = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "Logging",
-}, smithy.ShapeTypeStructure, 1)
-var Logging_accessLog *smithy.Schema
-
-var LoggingFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "LoggingFormat",
-}, smithy.ShapeTypeUnion, 2)
-var LoggingFormat_text *smithy.Schema
-
-var LoggingFormat_json *smithy.Schema
-
-var MatchRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "MatchRange",
-}, smithy.ShapeTypeStructure, 2)
-var MatchRange_start *smithy.Schema
-
-var MatchRange_end *smithy.Schema
-
-var _MaxConnections = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "MaxConnections",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxPendingRequests = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "MaxPendingRequests",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxRequests = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "MaxRequests",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxRetries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "MaxRetries",
-}, smithy.ShapeTypeLong, 0)
-
-var MeshData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "MeshData",
-}, smithy.ShapeTypeStructure, 4)
-var MeshData_meshName *smithy.Schema
-
-var MeshData_spec *smithy.Schema
-
-var MeshData_metadata *smithy.Schema
-
-var MeshData_status *smithy.Schema
-
-var _MeshList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "MeshList",
-}, smithy.ShapeTypeList, 1)
-var _MeshList_member *smithy.Schema
-
-var MeshRef = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "MeshRef",
-}, smithy.ShapeTypeStructure, 7)
-var MeshRef_meshName *smithy.Schema
-
-var MeshRef_meshOwner *smithy.Schema
-
-var MeshRef_resourceOwner *smithy.Schema
-
-var MeshRef_arn *smithy.Schema
-
-var MeshRef_version *smithy.Schema
-
-var MeshRef_createdAt *smithy.Schema
-
-var MeshRef_lastUpdatedAt *smithy.Schema
-
-var MeshServiceDiscovery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "MeshServiceDiscovery",
-}, smithy.ShapeTypeStructure, 1)
-var MeshServiceDiscovery_ipPreference *smithy.Schema
-
-var MeshSpec = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "MeshSpec",
-}, smithy.ShapeTypeStructure, 2)
-var MeshSpec_egressFilter *smithy.Schema
-
-var MeshSpec_serviceDiscovery *smithy.Schema
-
-var MeshStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "MeshStatus",
-}, smithy.ShapeTypeStructure, 1)
-var MeshStatus_status *smithy.Schema
-
-var _MeshStatusCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "MeshStatusCode",
-}, smithy.ShapeTypeString, 0)
-
-var _MethodName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "MethodName",
-}, smithy.ShapeTypeString, 0)
-
-var NotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "NotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var NotFoundException_message *smithy.Schema
-
-var OutlierDetection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "OutlierDetection",
-}, smithy.ShapeTypeStructure, 4)
-var OutlierDetection_maxServerErrors *smithy.Schema
-
-var OutlierDetection_interval *smithy.Schema
-
-var OutlierDetection_baseEjectionDuration *smithy.Schema
-
-var OutlierDetection_maxEjectionPercent *smithy.Schema
-
-var _OutlierDetectionMaxEjectionPercent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "OutlierDetectionMaxEjectionPercent",
-}, smithy.ShapeTypeInteger, 0)
-
-var _OutlierDetectionMaxServerErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "OutlierDetectionMaxServerErrors",
-}, smithy.ShapeTypeLong, 0)
-
-var _PercentInt = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "PercentInt",
-}, smithy.ShapeTypeInteger, 0)
-
-var PortMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "PortMapping",
-}, smithy.ShapeTypeStructure, 2)
-var PortMapping_port *smithy.Schema
-
-var PortMapping_protocol *smithy.Schema
-
-var _PortNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "PortNumber",
-}, smithy.ShapeTypeInteger, 0)
-
-var _PortProtocol = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "PortProtocol",
-}, smithy.ShapeTypeString, 0)
-
-var _PortSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "PortSet",
-}, smithy.ShapeTypeList, 1)
-var _PortSet_member *smithy.Schema
-
-var QueryParameterMatch = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "QueryParameterMatch",
-}, smithy.ShapeTypeStructure, 1)
-var QueryParameterMatch_exact *smithy.Schema
-
-var _QueryParameterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "QueryParameterName",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceInUseException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ResourceInUseException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ResourceInUseException_message *smithy.Schema
-
-var ResourceMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ResourceMetadata",
-}, smithy.ShapeTypeStructure, 7)
-var ResourceMetadata_arn *smithy.Schema
-
-var ResourceMetadata_version *smithy.Schema
-
-var ResourceMetadata_uid *smithy.Schema
-
-var ResourceMetadata_createdAt *smithy.Schema
-
-var ResourceMetadata_lastUpdatedAt *smithy.Schema
-
-var ResourceMetadata_meshOwner *smithy.Schema
-
-var ResourceMetadata_resourceOwner *smithy.Schema
-
-var _ResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ResourceName",
-}, smithy.ShapeTypeString, 0)
-
-var RouteData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "RouteData",
-}, smithy.ShapeTypeStructure, 6)
-var RouteData_meshName *smithy.Schema
-
-var RouteData_virtualRouterName *smithy.Schema
-
-var RouteData_routeName *smithy.Schema
-
-var RouteData_spec *smithy.Schema
-
-var RouteData_metadata *smithy.Schema
-
-var RouteData_status *smithy.Schema
-
-var _RouteList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "RouteList",
-}, smithy.ShapeTypeList, 1)
-var _RouteList_member *smithy.Schema
-
-var _RoutePriority = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "RoutePriority",
-}, smithy.ShapeTypeInteger, 0)
-
-var RouteRef = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "RouteRef",
-}, smithy.ShapeTypeStructure, 9)
-var RouteRef_meshName *smithy.Schema
-
-var RouteRef_virtualRouterName *smithy.Schema
-
-var RouteRef_routeName *smithy.Schema
-
-var RouteRef_meshOwner *smithy.Schema
-
-var RouteRef_resourceOwner *smithy.Schema
-
-var RouteRef_arn *smithy.Schema
-
-var RouteRef_version *smithy.Schema
-
-var RouteRef_createdAt *smithy.Schema
-
-var RouteRef_lastUpdatedAt *smithy.Schema
-
-var RouteSpec = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "RouteSpec",
-}, smithy.ShapeTypeStructure, 5)
-var RouteSpec_priority *smithy.Schema
-
-var RouteSpec_httpRoute *smithy.Schema
-
-var RouteSpec_tcpRoute *smithy.Schema
-
-var RouteSpec_http2Route *smithy.Schema
-
-var RouteSpec_grpcRoute *smithy.Schema
-
-var RouteStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "RouteStatus",
-}, smithy.ShapeTypeStructure, 1)
-var RouteStatus_status *smithy.Schema
-
-var _RouteStatusCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "RouteStatusCode",
-}, smithy.ShapeTypeString, 0)
-
-var _SdsSecretName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "SdsSecretName",
-}, smithy.ShapeTypeString, 0)
-
-var ServiceDiscovery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ServiceDiscovery",
-}, smithy.ShapeTypeUnion, 2)
-var ServiceDiscovery_dns *smithy.Schema
-
-var ServiceDiscovery_awsCloudMap *smithy.Schema
-
-var _ServiceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ServiceName",
-}, smithy.ShapeTypeString, 0)
-
-var ServiceUnavailableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ServiceUnavailableException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 503})
-var ServiceUnavailableException_message *smithy.Schema
-
-var _SubjectAlternativeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "SubjectAlternativeName",
-}, smithy.ShapeTypeString, 0)
-
-var _SubjectAlternativeNameList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "SubjectAlternativeNameList",
-}, smithy.ShapeTypeList, 1)
-var _SubjectAlternativeNameList_member *smithy.Schema
-
-var SubjectAlternativeNameMatchers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "SubjectAlternativeNameMatchers",
-}, smithy.ShapeTypeStructure, 1)
-var SubjectAlternativeNameMatchers_exact *smithy.Schema
-
-var SubjectAlternativeNames = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "SubjectAlternativeNames",
-}, smithy.ShapeTypeStructure, 1)
-var SubjectAlternativeNames_match *smithy.Schema
-
-var _SuffixHostname = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "SuffixHostname",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var TagRef = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "TagRef",
-}, smithy.ShapeTypeStructure, 2)
-var TagRef_key *smithy.Schema
-
-var TagRef_value *smithy.Schema
-
-var _TagsLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "TagsLimit",
-}, smithy.ShapeTypeInteger, 0)
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var _TcpRetryPolicyEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "TcpRetryPolicyEvent",
-}, smithy.ShapeTypeString, 0)
-
-var _TcpRetryPolicyEvents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "TcpRetryPolicyEvents",
-}, smithy.ShapeTypeList, 1)
-var _TcpRetryPolicyEvents_member *smithy.Schema
-
-var TcpRoute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "TcpRoute",
-}, smithy.ShapeTypeStructure, 3)
-var TcpRoute_action *smithy.Schema
-
-var TcpRoute_timeout *smithy.Schema
-
-var TcpRoute_match *smithy.Schema
-
-var TcpRouteAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "TcpRouteAction",
-}, smithy.ShapeTypeStructure, 1)
-var TcpRouteAction_weightedTargets *smithy.Schema
-
-var TcpRouteMatch = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "TcpRouteMatch",
-}, smithy.ShapeTypeStructure, 1)
-var TcpRouteMatch_port *smithy.Schema
-
-var TcpTimeout = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "TcpTimeout",
-}, smithy.ShapeTypeStructure, 1)
-var TcpTimeout_idle *smithy.Schema
-
-var _TextFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "TextFormat",
-}, smithy.ShapeTypeString, 0)
-
-var TlsValidationContext = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "TlsValidationContext",
-}, smithy.ShapeTypeStructure, 2)
-var TlsValidationContext_trust *smithy.Schema
-
-var TlsValidationContext_subjectAlternativeNames *smithy.Schema
-
-var TlsValidationContextAcmTrust = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "TlsValidationContextAcmTrust",
-}, smithy.ShapeTypeStructure, 1)
-var TlsValidationContextAcmTrust_certificateAuthorityArns *smithy.Schema
-
-var TlsValidationContextFileTrust = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "TlsValidationContextFileTrust",
-}, smithy.ShapeTypeStructure, 1)
-var TlsValidationContextFileTrust_certificateChain *smithy.Schema
-
-var TlsValidationContextSdsTrust = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "TlsValidationContextSdsTrust",
-}, smithy.ShapeTypeStructure, 1)
-var TlsValidationContextSdsTrust_secretName *smithy.Schema
-
-var TlsValidationContextTrust = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "TlsValidationContextTrust",
-}, smithy.ShapeTypeUnion, 3)
-var TlsValidationContextTrust_acm *smithy.Schema
-
-var TlsValidationContextTrust_file *smithy.Schema
-
-var TlsValidationContextTrust_sds *smithy.Schema
-
-var TooManyRequestsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "TooManyRequestsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var TooManyRequestsException_message *smithy.Schema
-
-var TooManyTagsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "TooManyTagsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var TooManyTagsException_message *smithy.Schema
-
-var VirtualGatewayAccessLog = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayAccessLog",
-}, smithy.ShapeTypeUnion, 1)
-var VirtualGatewayAccessLog_file *smithy.Schema
-
-var VirtualGatewayBackendDefaults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayBackendDefaults",
-}, smithy.ShapeTypeStructure, 1)
-var VirtualGatewayBackendDefaults_clientPolicy *smithy.Schema
-
-var _VirtualGatewayCertificateAuthorityArns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayCertificateAuthorityArns",
-}, smithy.ShapeTypeList, 1)
-var _VirtualGatewayCertificateAuthorityArns_member *smithy.Schema
-
-var VirtualGatewayClientPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayClientPolicy",
-}, smithy.ShapeTypeStructure, 1)
-var VirtualGatewayClientPolicy_tls *smithy.Schema
-
-var VirtualGatewayClientPolicyTls = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayClientPolicyTls",
-}, smithy.ShapeTypeStructure, 4)
-var VirtualGatewayClientPolicyTls_enforce *smithy.Schema
-
-var VirtualGatewayClientPolicyTls_ports *smithy.Schema
-
-var VirtualGatewayClientPolicyTls_certificate *smithy.Schema
-
-var VirtualGatewayClientPolicyTls_validation *smithy.Schema
-
-var VirtualGatewayClientTlsCertificate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayClientTlsCertificate",
-}, smithy.ShapeTypeUnion, 2)
-var VirtualGatewayClientTlsCertificate_file *smithy.Schema
-
-var VirtualGatewayClientTlsCertificate_sds *smithy.Schema
-
-var VirtualGatewayConnectionPool = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayConnectionPool",
-}, smithy.ShapeTypeUnion, 3)
-var VirtualGatewayConnectionPool_http *smithy.Schema
-
-var VirtualGatewayConnectionPool_http2 *smithy.Schema
-
-var VirtualGatewayConnectionPool_grpc *smithy.Schema
-
-var VirtualGatewayData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayData",
-}, smithy.ShapeTypeStructure, 5)
-var VirtualGatewayData_meshName *smithy.Schema
-
-var VirtualGatewayData_virtualGatewayName *smithy.Schema
-
-var VirtualGatewayData_spec *smithy.Schema
-
-var VirtualGatewayData_metadata *smithy.Schema
-
-var VirtualGatewayData_status *smithy.Schema
-
-var VirtualGatewayFileAccessLog = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayFileAccessLog",
-}, smithy.ShapeTypeStructure, 2)
-var VirtualGatewayFileAccessLog_path *smithy.Schema
-
-var VirtualGatewayFileAccessLog_format *smithy.Schema
-
-var VirtualGatewayGrpcConnectionPool = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayGrpcConnectionPool",
-}, smithy.ShapeTypeStructure, 1)
-var VirtualGatewayGrpcConnectionPool_maxRequests *smithy.Schema
-
-var _VirtualGatewayHealthCheckIntervalMillis = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayHealthCheckIntervalMillis",
-}, smithy.ShapeTypeLong, 0)
-
-var VirtualGatewayHealthCheckPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayHealthCheckPolicy",
-}, smithy.ShapeTypeStructure, 7)
-var VirtualGatewayHealthCheckPolicy_timeoutMillis *smithy.Schema
-
-var VirtualGatewayHealthCheckPolicy_intervalMillis *smithy.Schema
-
-var VirtualGatewayHealthCheckPolicy_protocol *smithy.Schema
-
-var VirtualGatewayHealthCheckPolicy_port *smithy.Schema
-
-var VirtualGatewayHealthCheckPolicy_path *smithy.Schema
-
-var VirtualGatewayHealthCheckPolicy_healthyThreshold *smithy.Schema
-
-var VirtualGatewayHealthCheckPolicy_unhealthyThreshold *smithy.Schema
-
-var _VirtualGatewayHealthCheckThreshold = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayHealthCheckThreshold",
-}, smithy.ShapeTypeInteger, 0)
-
-var _VirtualGatewayHealthCheckTimeoutMillis = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayHealthCheckTimeoutMillis",
-}, smithy.ShapeTypeLong, 0)
-
-var VirtualGatewayHttp2ConnectionPool = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayHttp2ConnectionPool",
-}, smithy.ShapeTypeStructure, 1)
-var VirtualGatewayHttp2ConnectionPool_maxRequests *smithy.Schema
-
-var VirtualGatewayHttpConnectionPool = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayHttpConnectionPool",
-}, smithy.ShapeTypeStructure, 2)
-var VirtualGatewayHttpConnectionPool_maxConnections *smithy.Schema
-
-var VirtualGatewayHttpConnectionPool_maxPendingRequests *smithy.Schema
-
-var _VirtualGatewayList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayList",
-}, smithy.ShapeTypeList, 1)
-var _VirtualGatewayList_member *smithy.Schema
-
-var VirtualGatewayListener = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayListener",
-}, smithy.ShapeTypeStructure, 4)
-var VirtualGatewayListener_healthCheck *smithy.Schema
-
-var VirtualGatewayListener_portMapping *smithy.Schema
-
-var VirtualGatewayListener_tls *smithy.Schema
-
-var VirtualGatewayListener_connectionPool *smithy.Schema
-
-var _VirtualGatewayListeners = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayListeners",
-}, smithy.ShapeTypeList, 1)
-var _VirtualGatewayListeners_member *smithy.Schema
-
-var VirtualGatewayListenerTls = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayListenerTls",
-}, smithy.ShapeTypeStructure, 3)
-var VirtualGatewayListenerTls_mode *smithy.Schema
-
-var VirtualGatewayListenerTls_validation *smithy.Schema
-
-var VirtualGatewayListenerTls_certificate *smithy.Schema
-
-var VirtualGatewayListenerTlsAcmCertificate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayListenerTlsAcmCertificate",
-}, smithy.ShapeTypeStructure, 1)
-var VirtualGatewayListenerTlsAcmCertificate_certificateArn *smithy.Schema
-
-var VirtualGatewayListenerTlsCertificate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayListenerTlsCertificate",
-}, smithy.ShapeTypeUnion, 3)
-var VirtualGatewayListenerTlsCertificate_acm *smithy.Schema
-
-var VirtualGatewayListenerTlsCertificate_file *smithy.Schema
-
-var VirtualGatewayListenerTlsCertificate_sds *smithy.Schema
-
-var VirtualGatewayListenerTlsFileCertificate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayListenerTlsFileCertificate",
-}, smithy.ShapeTypeStructure, 2)
-var VirtualGatewayListenerTlsFileCertificate_certificateChain *smithy.Schema
-
-var VirtualGatewayListenerTlsFileCertificate_privateKey *smithy.Schema
-
-var _VirtualGatewayListenerTlsMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayListenerTlsMode",
-}, smithy.ShapeTypeString, 0)
-
-var VirtualGatewayListenerTlsSdsCertificate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayListenerTlsSdsCertificate",
-}, smithy.ShapeTypeStructure, 1)
-var VirtualGatewayListenerTlsSdsCertificate_secretName *smithy.Schema
-
-var VirtualGatewayListenerTlsValidationContext = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayListenerTlsValidationContext",
-}, smithy.ShapeTypeStructure, 2)
-var VirtualGatewayListenerTlsValidationContext_trust *smithy.Schema
-
-var VirtualGatewayListenerTlsValidationContext_subjectAlternativeNames *smithy.Schema
-
-var VirtualGatewayListenerTlsValidationContextTrust = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayListenerTlsValidationContextTrust",
-}, smithy.ShapeTypeUnion, 2)
-var VirtualGatewayListenerTlsValidationContextTrust_file *smithy.Schema
-
-var VirtualGatewayListenerTlsValidationContextTrust_sds *smithy.Schema
-
-var VirtualGatewayLogging = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayLogging",
-}, smithy.ShapeTypeStructure, 1)
-var VirtualGatewayLogging_accessLog *smithy.Schema
-
-var VirtualGatewayPortMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayPortMapping",
-}, smithy.ShapeTypeStructure, 2)
-var VirtualGatewayPortMapping_port *smithy.Schema
-
-var VirtualGatewayPortMapping_protocol *smithy.Schema
-
-var _VirtualGatewayPortProtocol = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayPortProtocol",
-}, smithy.ShapeTypeString, 0)
-
-var VirtualGatewayRef = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayRef",
-}, smithy.ShapeTypeStructure, 8)
-var VirtualGatewayRef_meshName *smithy.Schema
-
-var VirtualGatewayRef_virtualGatewayName *smithy.Schema
-
-var VirtualGatewayRef_meshOwner *smithy.Schema
-
-var VirtualGatewayRef_resourceOwner *smithy.Schema
-
-var VirtualGatewayRef_arn *smithy.Schema
-
-var VirtualGatewayRef_version *smithy.Schema
-
-var VirtualGatewayRef_createdAt *smithy.Schema
-
-var VirtualGatewayRef_lastUpdatedAt *smithy.Schema
-
-var _VirtualGatewaySdsSecretName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewaySdsSecretName",
-}, smithy.ShapeTypeString, 0)
-
-var VirtualGatewaySpec = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewaySpec",
-}, smithy.ShapeTypeStructure, 3)
-var VirtualGatewaySpec_backendDefaults *smithy.Schema
-
-var VirtualGatewaySpec_listeners *smithy.Schema
-
-var VirtualGatewaySpec_logging *smithy.Schema
-
-var VirtualGatewayStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayStatus",
-}, smithy.ShapeTypeStructure, 1)
-var VirtualGatewayStatus_status *smithy.Schema
-
-var _VirtualGatewayStatusCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayStatusCode",
-}, smithy.ShapeTypeString, 0)
-
-var VirtualGatewayTlsValidationContext = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayTlsValidationContext",
-}, smithy.ShapeTypeStructure, 2)
-var VirtualGatewayTlsValidationContext_trust *smithy.Schema
-
-var VirtualGatewayTlsValidationContext_subjectAlternativeNames *smithy.Schema
-
-var VirtualGatewayTlsValidationContextAcmTrust = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayTlsValidationContextAcmTrust",
-}, smithy.ShapeTypeStructure, 1)
-var VirtualGatewayTlsValidationContextAcmTrust_certificateAuthorityArns *smithy.Schema
-
-var VirtualGatewayTlsValidationContextFileTrust = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayTlsValidationContextFileTrust",
-}, smithy.ShapeTypeStructure, 1)
-var VirtualGatewayTlsValidationContextFileTrust_certificateChain *smithy.Schema
-
-var VirtualGatewayTlsValidationContextSdsTrust = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayTlsValidationContextSdsTrust",
-}, smithy.ShapeTypeStructure, 1)
-var VirtualGatewayTlsValidationContextSdsTrust_secretName *smithy.Schema
-
-var VirtualGatewayTlsValidationContextTrust = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualGatewayTlsValidationContextTrust",
-}, smithy.ShapeTypeUnion, 3)
-var VirtualGatewayTlsValidationContextTrust_acm *smithy.Schema
-
-var VirtualGatewayTlsValidationContextTrust_file *smithy.Schema
-
-var VirtualGatewayTlsValidationContextTrust_sds *smithy.Schema
-
-var VirtualNodeConnectionPool = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualNodeConnectionPool",
-}, smithy.ShapeTypeUnion, 4)
-var VirtualNodeConnectionPool_tcp *smithy.Schema
-
-var VirtualNodeConnectionPool_http *smithy.Schema
-
-var VirtualNodeConnectionPool_http2 *smithy.Schema
-
-var VirtualNodeConnectionPool_grpc *smithy.Schema
-
-var VirtualNodeData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualNodeData",
-}, smithy.ShapeTypeStructure, 5)
-var VirtualNodeData_meshName *smithy.Schema
-
-var VirtualNodeData_virtualNodeName *smithy.Schema
-
-var VirtualNodeData_spec *smithy.Schema
-
-var VirtualNodeData_metadata *smithy.Schema
-
-var VirtualNodeData_status *smithy.Schema
-
-var VirtualNodeGrpcConnectionPool = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualNodeGrpcConnectionPool",
-}, smithy.ShapeTypeStructure, 1)
-var VirtualNodeGrpcConnectionPool_maxRequests *smithy.Schema
-
-var VirtualNodeHttp2ConnectionPool = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualNodeHttp2ConnectionPool",
-}, smithy.ShapeTypeStructure, 1)
-var VirtualNodeHttp2ConnectionPool_maxRequests *smithy.Schema
-
-var VirtualNodeHttpConnectionPool = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualNodeHttpConnectionPool",
-}, smithy.ShapeTypeStructure, 2)
-var VirtualNodeHttpConnectionPool_maxConnections *smithy.Schema
-
-var VirtualNodeHttpConnectionPool_maxPendingRequests *smithy.Schema
-
-var _VirtualNodeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualNodeList",
-}, smithy.ShapeTypeList, 1)
-var _VirtualNodeList_member *smithy.Schema
-
-var VirtualNodeRef = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualNodeRef",
-}, smithy.ShapeTypeStructure, 8)
-var VirtualNodeRef_meshName *smithy.Schema
-
-var VirtualNodeRef_virtualNodeName *smithy.Schema
-
-var VirtualNodeRef_meshOwner *smithy.Schema
-
-var VirtualNodeRef_resourceOwner *smithy.Schema
-
-var VirtualNodeRef_arn *smithy.Schema
-
-var VirtualNodeRef_version *smithy.Schema
-
-var VirtualNodeRef_createdAt *smithy.Schema
-
-var VirtualNodeRef_lastUpdatedAt *smithy.Schema
-
-var VirtualNodeServiceProvider = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualNodeServiceProvider",
-}, smithy.ShapeTypeStructure, 1)
-var VirtualNodeServiceProvider_virtualNodeName *smithy.Schema
-
-var VirtualNodeSpec = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualNodeSpec",
-}, smithy.ShapeTypeStructure, 5)
-var VirtualNodeSpec_serviceDiscovery *smithy.Schema
-
-var VirtualNodeSpec_listeners *smithy.Schema
-
-var VirtualNodeSpec_backends *smithy.Schema
-
-var VirtualNodeSpec_backendDefaults *smithy.Schema
-
-var VirtualNodeSpec_logging *smithy.Schema
-
-var VirtualNodeStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualNodeStatus",
-}, smithy.ShapeTypeStructure, 1)
-var VirtualNodeStatus_status *smithy.Schema
-
-var _VirtualNodeStatusCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualNodeStatusCode",
-}, smithy.ShapeTypeString, 0)
-
-var VirtualNodeTcpConnectionPool = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualNodeTcpConnectionPool",
-}, smithy.ShapeTypeStructure, 1)
-var VirtualNodeTcpConnectionPool_maxConnections *smithy.Schema
-
-var VirtualRouterData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualRouterData",
-}, smithy.ShapeTypeStructure, 5)
-var VirtualRouterData_meshName *smithy.Schema
-
-var VirtualRouterData_virtualRouterName *smithy.Schema
-
-var VirtualRouterData_spec *smithy.Schema
-
-var VirtualRouterData_metadata *smithy.Schema
-
-var VirtualRouterData_status *smithy.Schema
-
-var _VirtualRouterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualRouterList",
-}, smithy.ShapeTypeList, 1)
-var _VirtualRouterList_member *smithy.Schema
-
-var VirtualRouterListener = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualRouterListener",
-}, smithy.ShapeTypeStructure, 1)
-var VirtualRouterListener_portMapping *smithy.Schema
-
-var _VirtualRouterListeners = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualRouterListeners",
-}, smithy.ShapeTypeList, 1)
-var _VirtualRouterListeners_member *smithy.Schema
-
-var VirtualRouterRef = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualRouterRef",
-}, smithy.ShapeTypeStructure, 8)
-var VirtualRouterRef_meshName *smithy.Schema
-
-var VirtualRouterRef_virtualRouterName *smithy.Schema
-
-var VirtualRouterRef_meshOwner *smithy.Schema
-
-var VirtualRouterRef_resourceOwner *smithy.Schema
-
-var VirtualRouterRef_arn *smithy.Schema
-
-var VirtualRouterRef_version *smithy.Schema
-
-var VirtualRouterRef_createdAt *smithy.Schema
-
-var VirtualRouterRef_lastUpdatedAt *smithy.Schema
-
-var VirtualRouterServiceProvider = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualRouterServiceProvider",
-}, smithy.ShapeTypeStructure, 1)
-var VirtualRouterServiceProvider_virtualRouterName *smithy.Schema
-
-var VirtualRouterSpec = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualRouterSpec",
-}, smithy.ShapeTypeStructure, 1)
-var VirtualRouterSpec_listeners *smithy.Schema
-
-var VirtualRouterStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualRouterStatus",
-}, smithy.ShapeTypeStructure, 1)
-var VirtualRouterStatus_status *smithy.Schema
-
-var _VirtualRouterStatusCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualRouterStatusCode",
-}, smithy.ShapeTypeString, 0)
-
-var VirtualServiceBackend = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualServiceBackend",
-}, smithy.ShapeTypeStructure, 2)
-var VirtualServiceBackend_virtualServiceName *smithy.Schema
-
-var VirtualServiceBackend_clientPolicy *smithy.Schema
-
-var VirtualServiceData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualServiceData",
-}, smithy.ShapeTypeStructure, 5)
-var VirtualServiceData_meshName *smithy.Schema
-
-var VirtualServiceData_virtualServiceName *smithy.Schema
-
-var VirtualServiceData_spec *smithy.Schema
-
-var VirtualServiceData_metadata *smithy.Schema
-
-var VirtualServiceData_status *smithy.Schema
-
-var _VirtualServiceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualServiceList",
-}, smithy.ShapeTypeList, 1)
-var _VirtualServiceList_member *smithy.Schema
-
-var VirtualServiceProvider = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualServiceProvider",
-}, smithy.ShapeTypeUnion, 2)
-var VirtualServiceProvider_virtualNode *smithy.Schema
-
-var VirtualServiceProvider_virtualRouter *smithy.Schema
-
-var VirtualServiceRef = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualServiceRef",
-}, smithy.ShapeTypeStructure, 8)
-var VirtualServiceRef_meshName *smithy.Schema
-
-var VirtualServiceRef_virtualServiceName *smithy.Schema
-
-var VirtualServiceRef_meshOwner *smithy.Schema
-
-var VirtualServiceRef_resourceOwner *smithy.Schema
-
-var VirtualServiceRef_arn *smithy.Schema
-
-var VirtualServiceRef_version *smithy.Schema
-
-var VirtualServiceRef_createdAt *smithy.Schema
-
-var VirtualServiceRef_lastUpdatedAt *smithy.Schema
-
-var VirtualServiceSpec = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualServiceSpec",
-}, smithy.ShapeTypeStructure, 1)
-var VirtualServiceSpec_provider *smithy.Schema
-
-var VirtualServiceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualServiceStatus",
-}, smithy.ShapeTypeStructure, 1)
-var VirtualServiceStatus_status *smithy.Schema
-
-var _VirtualServiceStatusCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "VirtualServiceStatusCode",
-}, smithy.ShapeTypeString, 0)
-
-var WeightedTarget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "WeightedTarget",
-}, smithy.ShapeTypeStructure, 3)
-var WeightedTarget_virtualNode *smithy.Schema
-
-var WeightedTarget_weight *smithy.Schema
-
-var WeightedTarget_port *smithy.Schema
-
-var _WeightedTargets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "WeightedTargets",
-}, smithy.ShapeTypeList, 1)
-var _WeightedTargets_member *smithy.Schema
-
-var CreateGatewayRouteInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "CreateGatewayRouteInput",
-}, smithy.ShapeTypeStructure, 7)
-var CreateGatewayRouteInput_gatewayRouteName *smithy.Schema
-
-var CreateGatewayRouteInput_meshName *smithy.Schema
-
-var CreateGatewayRouteInput_virtualGatewayName *smithy.Schema
-
-var CreateGatewayRouteInput_spec *smithy.Schema
-
-var CreateGatewayRouteInput_tags *smithy.Schema
-
-var CreateGatewayRouteInput_clientToken *smithy.Schema
-
-var CreateGatewayRouteInput_meshOwner *smithy.Schema
-
-var CreateGatewayRouteOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "CreateGatewayRouteOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateGatewayRouteOutput_gatewayRoute *smithy.Schema
-
-var CreateMeshInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "CreateMeshInput",
-}, smithy.ShapeTypeStructure, 4)
-var CreateMeshInput_meshName *smithy.Schema
-
-var CreateMeshInput_spec *smithy.Schema
-
-var CreateMeshInput_tags *smithy.Schema
-
-var CreateMeshInput_clientToken *smithy.Schema
-
-var CreateMeshOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "CreateMeshOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateMeshOutput_mesh *smithy.Schema
-
-var CreateRouteInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "CreateRouteInput",
-}, smithy.ShapeTypeStructure, 7)
-var CreateRouteInput_routeName *smithy.Schema
-
-var CreateRouteInput_meshName *smithy.Schema
-
-var CreateRouteInput_virtualRouterName *smithy.Schema
-
-var CreateRouteInput_spec *smithy.Schema
-
-var CreateRouteInput_tags *smithy.Schema
-
-var CreateRouteInput_clientToken *smithy.Schema
-
-var CreateRouteInput_meshOwner *smithy.Schema
-
-var CreateRouteOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "CreateRouteOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateRouteOutput_route *smithy.Schema
-
-var CreateVirtualGatewayInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "CreateVirtualGatewayInput",
-}, smithy.ShapeTypeStructure, 6)
-var CreateVirtualGatewayInput_virtualGatewayName *smithy.Schema
-
-var CreateVirtualGatewayInput_meshName *smithy.Schema
-
-var CreateVirtualGatewayInput_spec *smithy.Schema
-
-var CreateVirtualGatewayInput_tags *smithy.Schema
-
-var CreateVirtualGatewayInput_clientToken *smithy.Schema
-
-var CreateVirtualGatewayInput_meshOwner *smithy.Schema
-
-var CreateVirtualGatewayOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "CreateVirtualGatewayOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateVirtualGatewayOutput_virtualGateway *smithy.Schema
-
-var CreateVirtualNodeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "CreateVirtualNodeInput",
-}, smithy.ShapeTypeStructure, 6)
-var CreateVirtualNodeInput_virtualNodeName *smithy.Schema
-
-var CreateVirtualNodeInput_meshName *smithy.Schema
-
-var CreateVirtualNodeInput_spec *smithy.Schema
-
-var CreateVirtualNodeInput_tags *smithy.Schema
-
-var CreateVirtualNodeInput_clientToken *smithy.Schema
-
-var CreateVirtualNodeInput_meshOwner *smithy.Schema
-
-var CreateVirtualNodeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "CreateVirtualNodeOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateVirtualNodeOutput_virtualNode *smithy.Schema
-
-var CreateVirtualRouterInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "CreateVirtualRouterInput",
-}, smithy.ShapeTypeStructure, 6)
-var CreateVirtualRouterInput_virtualRouterName *smithy.Schema
-
-var CreateVirtualRouterInput_meshName *smithy.Schema
-
-var CreateVirtualRouterInput_spec *smithy.Schema
-
-var CreateVirtualRouterInput_tags *smithy.Schema
-
-var CreateVirtualRouterInput_clientToken *smithy.Schema
-
-var CreateVirtualRouterInput_meshOwner *smithy.Schema
-
-var CreateVirtualRouterOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "CreateVirtualRouterOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateVirtualRouterOutput_virtualRouter *smithy.Schema
-
-var CreateVirtualServiceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "CreateVirtualServiceInput",
-}, smithy.ShapeTypeStructure, 6)
-var CreateVirtualServiceInput_virtualServiceName *smithy.Schema
-
-var CreateVirtualServiceInput_meshName *smithy.Schema
-
-var CreateVirtualServiceInput_spec *smithy.Schema
-
-var CreateVirtualServiceInput_tags *smithy.Schema
-
-var CreateVirtualServiceInput_clientToken *smithy.Schema
-
-var CreateVirtualServiceInput_meshOwner *smithy.Schema
-
-var CreateVirtualServiceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "CreateVirtualServiceOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateVirtualServiceOutput_virtualService *smithy.Schema
-
-var DeleteGatewayRouteInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DeleteGatewayRouteInput",
-}, smithy.ShapeTypeStructure, 4)
-var DeleteGatewayRouteInput_gatewayRouteName *smithy.Schema
-
-var DeleteGatewayRouteInput_meshName *smithy.Schema
-
-var DeleteGatewayRouteInput_virtualGatewayName *smithy.Schema
-
-var DeleteGatewayRouteInput_meshOwner *smithy.Schema
-
-var DeleteGatewayRouteOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DeleteGatewayRouteOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteGatewayRouteOutput_gatewayRoute *smithy.Schema
-
-var DeleteMeshInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DeleteMeshInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteMeshInput_meshName *smithy.Schema
-
-var DeleteMeshOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DeleteMeshOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteMeshOutput_mesh *smithy.Schema
-
-var DeleteRouteInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DeleteRouteInput",
-}, smithy.ShapeTypeStructure, 4)
-var DeleteRouteInput_routeName *smithy.Schema
-
-var DeleteRouteInput_meshName *smithy.Schema
-
-var DeleteRouteInput_virtualRouterName *smithy.Schema
-
-var DeleteRouteInput_meshOwner *smithy.Schema
-
-var DeleteRouteOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DeleteRouteOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteRouteOutput_route *smithy.Schema
-
-var DeleteVirtualGatewayInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DeleteVirtualGatewayInput",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteVirtualGatewayInput_virtualGatewayName *smithy.Schema
-
-var DeleteVirtualGatewayInput_meshName *smithy.Schema
-
-var DeleteVirtualGatewayInput_meshOwner *smithy.Schema
-
-var DeleteVirtualGatewayOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DeleteVirtualGatewayOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteVirtualGatewayOutput_virtualGateway *smithy.Schema
-
-var DeleteVirtualNodeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DeleteVirtualNodeInput",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteVirtualNodeInput_virtualNodeName *smithy.Schema
-
-var DeleteVirtualNodeInput_meshName *smithy.Schema
-
-var DeleteVirtualNodeInput_meshOwner *smithy.Schema
-
-var DeleteVirtualNodeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DeleteVirtualNodeOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteVirtualNodeOutput_virtualNode *smithy.Schema
-
-var DeleteVirtualRouterInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DeleteVirtualRouterInput",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteVirtualRouterInput_virtualRouterName *smithy.Schema
-
-var DeleteVirtualRouterInput_meshName *smithy.Schema
-
-var DeleteVirtualRouterInput_meshOwner *smithy.Schema
-
-var DeleteVirtualRouterOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DeleteVirtualRouterOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteVirtualRouterOutput_virtualRouter *smithy.Schema
-
-var DeleteVirtualServiceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DeleteVirtualServiceInput",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteVirtualServiceInput_virtualServiceName *smithy.Schema
-
-var DeleteVirtualServiceInput_meshName *smithy.Schema
-
-var DeleteVirtualServiceInput_meshOwner *smithy.Schema
-
-var DeleteVirtualServiceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DeleteVirtualServiceOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteVirtualServiceOutput_virtualService *smithy.Schema
-
-var DescribeGatewayRouteInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DescribeGatewayRouteInput",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeGatewayRouteInput_gatewayRouteName *smithy.Schema
-
-var DescribeGatewayRouteInput_meshName *smithy.Schema
-
-var DescribeGatewayRouteInput_virtualGatewayName *smithy.Schema
-
-var DescribeGatewayRouteInput_meshOwner *smithy.Schema
-
-var DescribeGatewayRouteOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DescribeGatewayRouteOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeGatewayRouteOutput_gatewayRoute *smithy.Schema
-
-var DescribeMeshInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DescribeMeshInput",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeMeshInput_meshName *smithy.Schema
-
-var DescribeMeshInput_meshOwner *smithy.Schema
-
-var DescribeMeshOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DescribeMeshOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeMeshOutput_mesh *smithy.Schema
-
-var DescribeRouteInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DescribeRouteInput",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeRouteInput_routeName *smithy.Schema
-
-var DescribeRouteInput_meshName *smithy.Schema
-
-var DescribeRouteInput_meshOwner *smithy.Schema
-
-var DescribeRouteInput_virtualRouterName *smithy.Schema
-
-var DescribeRouteOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DescribeRouteOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeRouteOutput_route *smithy.Schema
-
-var DescribeVirtualGatewayInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DescribeVirtualGatewayInput",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeVirtualGatewayInput_virtualGatewayName *smithy.Schema
-
-var DescribeVirtualGatewayInput_meshName *smithy.Schema
-
-var DescribeVirtualGatewayInput_meshOwner *smithy.Schema
-
-var DescribeVirtualGatewayOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DescribeVirtualGatewayOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeVirtualGatewayOutput_virtualGateway *smithy.Schema
-
-var DescribeVirtualNodeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DescribeVirtualNodeInput",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeVirtualNodeInput_virtualNodeName *smithy.Schema
-
-var DescribeVirtualNodeInput_meshName *smithy.Schema
-
-var DescribeVirtualNodeInput_meshOwner *smithy.Schema
-
-var DescribeVirtualNodeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DescribeVirtualNodeOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeVirtualNodeOutput_virtualNode *smithy.Schema
-
-var DescribeVirtualRouterInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DescribeVirtualRouterInput",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeVirtualRouterInput_virtualRouterName *smithy.Schema
-
-var DescribeVirtualRouterInput_meshName *smithy.Schema
-
-var DescribeVirtualRouterInput_meshOwner *smithy.Schema
-
-var DescribeVirtualRouterOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DescribeVirtualRouterOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeVirtualRouterOutput_virtualRouter *smithy.Schema
-
-var DescribeVirtualServiceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DescribeVirtualServiceInput",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeVirtualServiceInput_virtualServiceName *smithy.Schema
-
-var DescribeVirtualServiceInput_meshName *smithy.Schema
-
-var DescribeVirtualServiceInput_meshOwner *smithy.Schema
-
-var DescribeVirtualServiceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "DescribeVirtualServiceOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeVirtualServiceOutput_virtualService *smithy.Schema
-
-var ListGatewayRoutesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListGatewayRoutesInput",
-}, smithy.ShapeTypeStructure, 5)
-var ListGatewayRoutesInput_meshName *smithy.Schema
-
-var ListGatewayRoutesInput_virtualGatewayName *smithy.Schema
-
-var ListGatewayRoutesInput_nextToken *smithy.Schema
-
-var ListGatewayRoutesInput_limit *smithy.Schema
-
-var ListGatewayRoutesInput_meshOwner *smithy.Schema
-
-var ListGatewayRoutesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListGatewayRoutesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListGatewayRoutesOutput_gatewayRoutes *smithy.Schema
-
-var ListGatewayRoutesOutput_nextToken *smithy.Schema
-
-var ListMeshesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListMeshesInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListMeshesInput_nextToken *smithy.Schema
-
-var ListMeshesInput_limit *smithy.Schema
-
-var ListMeshesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListMeshesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListMeshesOutput_meshes *smithy.Schema
-
-var ListMeshesOutput_nextToken *smithy.Schema
-
-var ListRoutesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListRoutesInput",
-}, smithy.ShapeTypeStructure, 5)
-var ListRoutesInput_meshName *smithy.Schema
-
-var ListRoutesInput_virtualRouterName *smithy.Schema
-
-var ListRoutesInput_nextToken *smithy.Schema
-
-var ListRoutesInput_limit *smithy.Schema
-
-var ListRoutesInput_meshOwner *smithy.Schema
-
-var ListRoutesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListRoutesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListRoutesOutput_routes *smithy.Schema
-
-var ListRoutesOutput_nextToken *smithy.Schema
-
-var ListTagsForResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListTagsForResourceInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListTagsForResourceInput_resourceArn *smithy.Schema
-
-var ListTagsForResourceInput_nextToken *smithy.Schema
-
-var ListTagsForResourceInput_limit *smithy.Schema
-
-var ListTagsForResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListTagsForResourceOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListTagsForResourceOutput_tags *smithy.Schema
-
-var ListTagsForResourceOutput_nextToken *smithy.Schema
-
-var ListVirtualGatewaysInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListVirtualGatewaysInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListVirtualGatewaysInput_meshName *smithy.Schema
-
-var ListVirtualGatewaysInput_nextToken *smithy.Schema
-
-var ListVirtualGatewaysInput_limit *smithy.Schema
-
-var ListVirtualGatewaysInput_meshOwner *smithy.Schema
-
-var ListVirtualGatewaysOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListVirtualGatewaysOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListVirtualGatewaysOutput_virtualGateways *smithy.Schema
-
-var ListVirtualGatewaysOutput_nextToken *smithy.Schema
-
-var ListVirtualNodesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListVirtualNodesInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListVirtualNodesInput_meshName *smithy.Schema
-
-var ListVirtualNodesInput_nextToken *smithy.Schema
-
-var ListVirtualNodesInput_limit *smithy.Schema
-
-var ListVirtualNodesInput_meshOwner *smithy.Schema
-
-var ListVirtualNodesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListVirtualNodesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListVirtualNodesOutput_virtualNodes *smithy.Schema
-
-var ListVirtualNodesOutput_nextToken *smithy.Schema
-
-var ListVirtualRoutersInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListVirtualRoutersInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListVirtualRoutersInput_meshName *smithy.Schema
-
-var ListVirtualRoutersInput_nextToken *smithy.Schema
-
-var ListVirtualRoutersInput_limit *smithy.Schema
-
-var ListVirtualRoutersInput_meshOwner *smithy.Schema
-
-var ListVirtualRoutersOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListVirtualRoutersOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListVirtualRoutersOutput_virtualRouters *smithy.Schema
-
-var ListVirtualRoutersOutput_nextToken *smithy.Schema
-
-var ListVirtualServicesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListVirtualServicesInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListVirtualServicesInput_meshName *smithy.Schema
-
-var ListVirtualServicesInput_nextToken *smithy.Schema
-
-var ListVirtualServicesInput_limit *smithy.Schema
-
-var ListVirtualServicesInput_meshOwner *smithy.Schema
-
-var ListVirtualServicesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "ListVirtualServicesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListVirtualServicesOutput_virtualServices *smithy.Schema
-
-var ListVirtualServicesOutput_nextToken *smithy.Schema
-
-var TagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "TagResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceInput_resourceArn *smithy.Schema
-
-var TagResourceInput_tags *smithy.Schema
-
-var TagResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "TagResourceOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "UntagResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceInput_resourceArn *smithy.Schema
-
-var UntagResourceInput_tagKeys *smithy.Schema
-
-var UntagResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "UntagResourceOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateGatewayRouteInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "UpdateGatewayRouteInput",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateGatewayRouteInput_gatewayRouteName *smithy.Schema
-
-var UpdateGatewayRouteInput_meshName *smithy.Schema
-
-var UpdateGatewayRouteInput_virtualGatewayName *smithy.Schema
-
-var UpdateGatewayRouteInput_spec *smithy.Schema
-
-var UpdateGatewayRouteInput_clientToken *smithy.Schema
-
-var UpdateGatewayRouteInput_meshOwner *smithy.Schema
-
-var UpdateGatewayRouteOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "UpdateGatewayRouteOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateGatewayRouteOutput_gatewayRoute *smithy.Schema
-
-var UpdateMeshInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "UpdateMeshInput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateMeshInput_meshName *smithy.Schema
-
-var UpdateMeshInput_spec *smithy.Schema
-
-var UpdateMeshInput_clientToken *smithy.Schema
-
-var UpdateMeshOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "UpdateMeshOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateMeshOutput_mesh *smithy.Schema
-
-var UpdateRouteInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "UpdateRouteInput",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateRouteInput_routeName *smithy.Schema
-
-var UpdateRouteInput_meshName *smithy.Schema
-
-var UpdateRouteInput_virtualRouterName *smithy.Schema
-
-var UpdateRouteInput_spec *smithy.Schema
-
-var UpdateRouteInput_clientToken *smithy.Schema
-
-var UpdateRouteInput_meshOwner *smithy.Schema
-
-var UpdateRouteOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "UpdateRouteOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateRouteOutput_route *smithy.Schema
-
-var UpdateVirtualGatewayInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "UpdateVirtualGatewayInput",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateVirtualGatewayInput_virtualGatewayName *smithy.Schema
-
-var UpdateVirtualGatewayInput_meshName *smithy.Schema
-
-var UpdateVirtualGatewayInput_spec *smithy.Schema
-
-var UpdateVirtualGatewayInput_clientToken *smithy.Schema
-
-var UpdateVirtualGatewayInput_meshOwner *smithy.Schema
-
-var UpdateVirtualGatewayOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "UpdateVirtualGatewayOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateVirtualGatewayOutput_virtualGateway *smithy.Schema
-
-var UpdateVirtualNodeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "UpdateVirtualNodeInput",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateVirtualNodeInput_virtualNodeName *smithy.Schema
-
-var UpdateVirtualNodeInput_meshName *smithy.Schema
-
-var UpdateVirtualNodeInput_spec *smithy.Schema
-
-var UpdateVirtualNodeInput_clientToken *smithy.Schema
-
-var UpdateVirtualNodeInput_meshOwner *smithy.Schema
-
-var UpdateVirtualNodeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "UpdateVirtualNodeOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateVirtualNodeOutput_virtualNode *smithy.Schema
-
-var UpdateVirtualRouterInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "UpdateVirtualRouterInput",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateVirtualRouterInput_virtualRouterName *smithy.Schema
-
-var UpdateVirtualRouterInput_meshName *smithy.Schema
-
-var UpdateVirtualRouterInput_spec *smithy.Schema
-
-var UpdateVirtualRouterInput_clientToken *smithy.Schema
-
-var UpdateVirtualRouterInput_meshOwner *smithy.Schema
-
-var UpdateVirtualRouterOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "UpdateVirtualRouterOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateVirtualRouterOutput_virtualRouter *smithy.Schema
-
-var UpdateVirtualServiceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "UpdateVirtualServiceInput",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateVirtualServiceInput_virtualServiceName *smithy.Schema
-
-var UpdateVirtualServiceInput_meshName *smithy.Schema
-
-var UpdateVirtualServiceInput_spec *smithy.Schema
-
-var UpdateVirtualServiceInput_clientToken *smithy.Schema
-
-var UpdateVirtualServiceInput_meshOwner *smithy.Schema
-
-var UpdateVirtualServiceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmesh",
-	Name:      "UpdateVirtualServiceOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateVirtualServiceOutput_virtualService *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	JsonFormatRef_key = JsonFormatRef.AddMember("key", _JsonKey)
-
-	JsonFormatRef_value = JsonFormatRef.AddMember("value", _JsonValue)
-
-	_JsonFormat_member = _JsonFormat.AddMember("member", JsonFormatRef)
-
-	LoggingFormat_text = LoggingFormat.AddMember("text", _TextFormat)
-
-	LoggingFormat_json = LoggingFormat.AddMember("json", _JsonFormat)
-
-	FileAccessLog_path = FileAccessLog.AddMember("path", _FilePath)
-
-	FileAccessLog_format = FileAccessLog.AddMember("format", LoggingFormat)
-
-	AccessLog_file = AccessLog.AddMember("file", FileAccessLog)
-
-	AwsCloudMapInstanceAttribute_key = AwsCloudMapInstanceAttribute.AddMember("key", _AwsCloudMapInstanceAttributeKey)
-
-	AwsCloudMapInstanceAttribute_value = AwsCloudMapInstanceAttribute.AddMember("value", _AwsCloudMapInstanceAttributeValue)
-
-	_AwsCloudMapInstanceAttributes_member = _AwsCloudMapInstanceAttributes.AddMember("member", AwsCloudMapInstanceAttribute)
-
-	AwsCloudMapServiceDiscovery_namespaceName = AwsCloudMapServiceDiscovery.AddMember("namespaceName", _AwsCloudMapName)
-
-	AwsCloudMapServiceDiscovery_serviceName = AwsCloudMapServiceDiscovery.AddMember("serviceName", _AwsCloudMapName)
-
-	AwsCloudMapServiceDiscovery_attributes = AwsCloudMapServiceDiscovery.AddMember("attributes", _AwsCloudMapInstanceAttributes)
-
-	AwsCloudMapServiceDiscovery_ipPreference = AwsCloudMapServiceDiscovery.AddMember("ipPreference", _IpPreference)
-
-	_PortSet_member = _PortSet.AddMember("member", _PortNumber)
-
-	ListenerTlsFileCertificate_certificateChain = ListenerTlsFileCertificate.AddMember("certificateChain", _FilePath)
-
-	ListenerTlsFileCertificate_privateKey = ListenerTlsFileCertificate.AddMember("privateKey", _FilePath)
-
-	ListenerTlsSdsCertificate_secretName = ListenerTlsSdsCertificate.AddMember("secretName", _SdsSecretName)
-
-	ClientTlsCertificate_file = ClientTlsCertificate.AddMember("file", ListenerTlsFileCertificate)
-
-	ClientTlsCertificate_sds = ClientTlsCertificate.AddMember("sds", ListenerTlsSdsCertificate)
-
-	_CertificateAuthorityArns_member = _CertificateAuthorityArns.AddMember("member", _Arn)
-
-	TlsValidationContextAcmTrust_certificateAuthorityArns = TlsValidationContextAcmTrust.AddMember("certificateAuthorityArns", _CertificateAuthorityArns)
-
-	TlsValidationContextFileTrust_certificateChain = TlsValidationContextFileTrust.AddMember("certificateChain", _FilePath)
-
-	TlsValidationContextSdsTrust_secretName = TlsValidationContextSdsTrust.AddMember("secretName", _SdsSecretName)
-
-	TlsValidationContextTrust_acm = TlsValidationContextTrust.AddMember("acm", TlsValidationContextAcmTrust)
-
-	TlsValidationContextTrust_file = TlsValidationContextTrust.AddMember("file", TlsValidationContextFileTrust)
-
-	TlsValidationContextTrust_sds = TlsValidationContextTrust.AddMember("sds", TlsValidationContextSdsTrust)
-
-	_SubjectAlternativeNameList_member = _SubjectAlternativeNameList.AddMember("member", _SubjectAlternativeName)
-
-	SubjectAlternativeNameMatchers_exact = SubjectAlternativeNameMatchers.AddMember("exact", _SubjectAlternativeNameList)
-
-	SubjectAlternativeNames_match = SubjectAlternativeNames.AddMember("match", SubjectAlternativeNameMatchers)
-
-	TlsValidationContext_trust = TlsValidationContext.AddMember("trust", TlsValidationContextTrust)
-
-	TlsValidationContext_subjectAlternativeNames = TlsValidationContext.AddMember("subjectAlternativeNames", SubjectAlternativeNames)
-
-	ClientPolicyTls_enforce = ClientPolicyTls.AddMember("enforce", smithyprelude.Boolean)
-
-	ClientPolicyTls_ports = ClientPolicyTls.AddMember("ports", _PortSet)
-
-	ClientPolicyTls_certificate = ClientPolicyTls.AddMember("certificate", ClientTlsCertificate)
-
-	ClientPolicyTls_validation = ClientPolicyTls.AddMember("validation", TlsValidationContext)
-
-	ClientPolicy_tls = ClientPolicy.AddMember("tls", ClientPolicyTls)
-
-	VirtualServiceBackend_virtualServiceName = VirtualServiceBackend.AddMember("virtualServiceName", _ServiceName)
-
-	VirtualServiceBackend_clientPolicy = VirtualServiceBackend.AddMember("clientPolicy", ClientPolicy)
-
-	Backend_virtualService = Backend.AddMember("virtualService", VirtualServiceBackend)
-
-	BackendDefaults_clientPolicy = BackendDefaults.AddMember("clientPolicy", ClientPolicy)
-
-	_Backends_member = _Backends.AddMember("member", Backend)
-
-	BadRequestException_message = BadRequestException.AddMember("message", smithyprelude.String)
-
-	ConflictException_message = ConflictException.AddMember("message", smithyprelude.String)
-
-	DnsServiceDiscovery_hostname = DnsServiceDiscovery.AddMember("hostname", _Hostname)
-
-	DnsServiceDiscovery_responseType = DnsServiceDiscovery.AddMember("responseType", _DnsResponseType)
-
-	DnsServiceDiscovery_ipPreference = DnsServiceDiscovery.AddMember("ipPreference", _IpPreference)
-
-	Duration_value = Duration.AddMember("value", _DurationValue)
-
-	Duration_unit = Duration.AddMember("unit", _DurationUnit)
-
-	EgressFilter_type = EgressFilter.AddMember("type", _EgressFilterType)
-
-	ForbiddenException_message = ForbiddenException.AddMember("message", smithyprelude.String)
-
-	HttpPathMatch_exact = HttpPathMatch.AddMember("exact", _HttpPathExact)
-
-	HttpPathMatch_regex = HttpPathMatch.AddMember("regex", _HttpPathRegex)
-
-	QueryParameterMatch_exact = QueryParameterMatch.AddMember("exact", smithyprelude.String)
-
-	HttpQueryParameter_name = HttpQueryParameter.AddMember("name", _QueryParameterName)
-
-	HttpQueryParameter_match = HttpQueryParameter.AddMember("match", QueryParameterMatch)
-
-	_HttpQueryParameters_member = _HttpQueryParameters.AddMember("member", HttpQueryParameter)
-
-	GatewayRouteHostnameMatch_exact = GatewayRouteHostnameMatch.AddMember("exact", _ExactHostName)
-
-	GatewayRouteHostnameMatch_suffix = GatewayRouteHostnameMatch.AddMember("suffix", _SuffixHostname)
-
-	MatchRange_start = MatchRange.AddMember("start", smithyprelude.Long)
-
-	MatchRange_end = MatchRange.AddMember("end", smithyprelude.Long)
-
-	HeaderMatchMethod_exact = HeaderMatchMethod.AddMember("exact", _HeaderMatch)
-
-	HeaderMatchMethod_regex = HeaderMatchMethod.AddMember("regex", _HeaderMatch)
-
-	HeaderMatchMethod_range = HeaderMatchMethod.AddMember("range", MatchRange)
-
-	HeaderMatchMethod_prefix = HeaderMatchMethod.AddMember("prefix", _HeaderMatch)
-
-	HeaderMatchMethod_suffix = HeaderMatchMethod.AddMember("suffix", _HeaderMatch)
-
-	HttpGatewayRouteHeader_name = HttpGatewayRouteHeader.AddMember("name", _HeaderName)
-
-	HttpGatewayRouteHeader_invert = HttpGatewayRouteHeader.AddMember("invert", smithyprelude.Boolean)
-
-	HttpGatewayRouteHeader_match = HttpGatewayRouteHeader.AddMember("match", HeaderMatchMethod)
-
-	_HttpGatewayRouteHeaders_member = _HttpGatewayRouteHeaders.AddMember("member", HttpGatewayRouteHeader)
-
-	HttpGatewayRouteMatch_prefix = HttpGatewayRouteMatch.AddMember("prefix", smithyprelude.String)
-
-	HttpGatewayRouteMatch_path = HttpGatewayRouteMatch.AddMember("path", HttpPathMatch)
-
-	HttpGatewayRouteMatch_queryParameters = HttpGatewayRouteMatch.AddMember("queryParameters", _HttpQueryParameters)
-
-	HttpGatewayRouteMatch_method = HttpGatewayRouteMatch.AddMember("method", _HttpMethod)
-
-	HttpGatewayRouteMatch_hostname = HttpGatewayRouteMatch.AddMember("hostname", GatewayRouteHostnameMatch)
-
-	HttpGatewayRouteMatch_headers = HttpGatewayRouteMatch.AddMember("headers", _HttpGatewayRouteHeaders)
-
-	HttpGatewayRouteMatch_port = HttpGatewayRouteMatch.AddMember("port", _ListenerPort)
-
-	GatewayRouteVirtualService_virtualServiceName = GatewayRouteVirtualService.AddMember("virtualServiceName", _ResourceName)
-
-	GatewayRouteTarget_virtualService = GatewayRouteTarget.AddMember("virtualService", GatewayRouteVirtualService)
-
-	GatewayRouteTarget_port = GatewayRouteTarget.AddMember("port", _ListenerPort)
-
-	HttpGatewayRoutePrefixRewrite_defaultPrefix = HttpGatewayRoutePrefixRewrite.AddMember("defaultPrefix", _DefaultGatewayRouteRewrite)
-
-	HttpGatewayRoutePrefixRewrite_value = HttpGatewayRoutePrefixRewrite.AddMember("value", _HttpGatewayRoutePrefix)
-
-	HttpGatewayRoutePathRewrite_exact = HttpGatewayRoutePathRewrite.AddMember("exact", _HttpPathExact)
-
-	GatewayRouteHostnameRewrite_defaultTargetHostname = GatewayRouteHostnameRewrite.AddMember("defaultTargetHostname", _DefaultGatewayRouteRewrite)
-
-	HttpGatewayRouteRewrite_prefix = HttpGatewayRouteRewrite.AddMember("prefix", HttpGatewayRoutePrefixRewrite)
-
-	HttpGatewayRouteRewrite_path = HttpGatewayRouteRewrite.AddMember("path", HttpGatewayRoutePathRewrite)
-
-	HttpGatewayRouteRewrite_hostname = HttpGatewayRouteRewrite.AddMember("hostname", GatewayRouteHostnameRewrite)
-
-	HttpGatewayRouteAction_target = HttpGatewayRouteAction.AddMember("target", GatewayRouteTarget)
-
-	HttpGatewayRouteAction_rewrite = HttpGatewayRouteAction.AddMember("rewrite", HttpGatewayRouteRewrite)
-
-	HttpGatewayRoute_match = HttpGatewayRoute.AddMember("match", HttpGatewayRouteMatch)
-
-	HttpGatewayRoute_action = HttpGatewayRoute.AddMember("action", HttpGatewayRouteAction)
-
-	GrpcMetadataMatchMethod_exact = GrpcMetadataMatchMethod.AddMember("exact", _HeaderMatch)
-
-	GrpcMetadataMatchMethod_regex = GrpcMetadataMatchMethod.AddMember("regex", _HeaderMatch)
-
-	GrpcMetadataMatchMethod_range = GrpcMetadataMatchMethod.AddMember("range", MatchRange)
-
-	GrpcMetadataMatchMethod_prefix = GrpcMetadataMatchMethod.AddMember("prefix", _HeaderMatch)
-
-	GrpcMetadataMatchMethod_suffix = GrpcMetadataMatchMethod.AddMember("suffix", _HeaderMatch)
-
-	GrpcGatewayRouteMetadata_name = GrpcGatewayRouteMetadata.AddMember("name", _HeaderName)
-
-	GrpcGatewayRouteMetadata_invert = GrpcGatewayRouteMetadata.AddMember("invert", smithyprelude.Boolean)
-
-	GrpcGatewayRouteMetadata_match = GrpcGatewayRouteMetadata.AddMember("match", GrpcMetadataMatchMethod)
-
-	_GrpcGatewayRouteMetadataList_member = _GrpcGatewayRouteMetadataList.AddMember("member", GrpcGatewayRouteMetadata)
-
-	GrpcGatewayRouteMatch_serviceName = GrpcGatewayRouteMatch.AddMember("serviceName", _ServiceName)
-
-	GrpcGatewayRouteMatch_hostname = GrpcGatewayRouteMatch.AddMember("hostname", GatewayRouteHostnameMatch)
-
-	GrpcGatewayRouteMatch_metadata = GrpcGatewayRouteMatch.AddMember("metadata", _GrpcGatewayRouteMetadataList)
-
-	GrpcGatewayRouteMatch_port = GrpcGatewayRouteMatch.AddMember("port", _ListenerPort)
-
-	GrpcGatewayRouteRewrite_hostname = GrpcGatewayRouteRewrite.AddMember("hostname", GatewayRouteHostnameRewrite)
-
-	GrpcGatewayRouteAction_target = GrpcGatewayRouteAction.AddMember("target", GatewayRouteTarget)
-
-	GrpcGatewayRouteAction_rewrite = GrpcGatewayRouteAction.AddMember("rewrite", GrpcGatewayRouteRewrite)
-
-	GrpcGatewayRoute_match = GrpcGatewayRoute.AddMember("match", GrpcGatewayRouteMatch)
-
-	GrpcGatewayRoute_action = GrpcGatewayRoute.AddMember("action", GrpcGatewayRouteAction)
-
-	GatewayRouteSpec_priority = GatewayRouteSpec.AddMember("priority", _GatewayRoutePriority)
-
-	GatewayRouteSpec_httpRoute = GatewayRouteSpec.AddMember("httpRoute", HttpGatewayRoute)
-
-	GatewayRouteSpec_http2Route = GatewayRouteSpec.AddMember("http2Route", HttpGatewayRoute)
-
-	GatewayRouteSpec_grpcRoute = GatewayRouteSpec.AddMember("grpcRoute", GrpcGatewayRoute)
-
-	ResourceMetadata_arn = ResourceMetadata.AddMember("arn", _Arn)
-
-	ResourceMetadata_version = ResourceMetadata.AddMember("version", smithyprelude.Long)
-
-	ResourceMetadata_uid = ResourceMetadata.AddMember("uid", smithyprelude.String)
-
-	ResourceMetadata_createdAt = ResourceMetadata.AddMember("createdAt", smithyprelude.Timestamp)
-
-	ResourceMetadata_lastUpdatedAt = ResourceMetadata.AddMember("lastUpdatedAt", smithyprelude.Timestamp)
-
-	ResourceMetadata_meshOwner = ResourceMetadata.AddMember("meshOwner", _AccountId)
-
-	ResourceMetadata_resourceOwner = ResourceMetadata.AddMember("resourceOwner", _AccountId)
-
-	GatewayRouteStatus_status = GatewayRouteStatus.AddMember("status", _GatewayRouteStatusCode)
-
-	GatewayRouteData_meshName = GatewayRouteData.AddMember("meshName", _ResourceName)
-
-	GatewayRouteData_gatewayRouteName = GatewayRouteData.AddMember("gatewayRouteName", _ResourceName)
-
-	GatewayRouteData_virtualGatewayName = GatewayRouteData.AddMember("virtualGatewayName", _ResourceName)
-
-	GatewayRouteData_spec = GatewayRouteData.AddMember("spec", GatewayRouteSpec)
-
-	GatewayRouteData_metadata = GatewayRouteData.AddMember("metadata", ResourceMetadata)
-
-	GatewayRouteData_status = GatewayRouteData.AddMember("status", GatewayRouteStatus)
-
-	GatewayRouteRef_meshName = GatewayRouteRef.AddMember("meshName", _ResourceName)
-
-	GatewayRouteRef_gatewayRouteName = GatewayRouteRef.AddMember("gatewayRouteName", _ResourceName)
-
-	GatewayRouteRef_virtualGatewayName = GatewayRouteRef.AddMember("virtualGatewayName", _ResourceName)
-
-	GatewayRouteRef_meshOwner = GatewayRouteRef.AddMember("meshOwner", _AccountId)
-
-	GatewayRouteRef_resourceOwner = GatewayRouteRef.AddMember("resourceOwner", _AccountId)
-
-	GatewayRouteRef_arn = GatewayRouteRef.AddMember("arn", _Arn)
-
-	GatewayRouteRef_version = GatewayRouteRef.AddMember("version", smithyprelude.Long)
-
-	GatewayRouteRef_createdAt = GatewayRouteRef.AddMember("createdAt", smithyprelude.Timestamp)
-
-	GatewayRouteRef_lastUpdatedAt = GatewayRouteRef.AddMember("lastUpdatedAt", smithyprelude.Timestamp)
-
-	_GatewayRouteList_member = _GatewayRouteList.AddMember("member", GatewayRouteRef)
-
-	_HttpRetryPolicyEvents_member = _HttpRetryPolicyEvents.AddMember("member", _HttpRetryPolicyEvent)
-
-	_TcpRetryPolicyEvents_member = _TcpRetryPolicyEvents.AddMember("member", _TcpRetryPolicyEvent)
-
-	_GrpcRetryPolicyEvents_member = _GrpcRetryPolicyEvents.AddMember("member", _GrpcRetryPolicyEvent)
-
-	GrpcRetryPolicy_perRetryTimeout = GrpcRetryPolicy.AddMember("perRetryTimeout", Duration)
-
-	GrpcRetryPolicy_maxRetries = GrpcRetryPolicy.AddMember("maxRetries", _MaxRetries)
-
-	GrpcRetryPolicy_httpRetryEvents = GrpcRetryPolicy.AddMember("httpRetryEvents", _HttpRetryPolicyEvents)
-
-	GrpcRetryPolicy_tcpRetryEvents = GrpcRetryPolicy.AddMember("tcpRetryEvents", _TcpRetryPolicyEvents)
-
-	GrpcRetryPolicy_grpcRetryEvents = GrpcRetryPolicy.AddMember("grpcRetryEvents", _GrpcRetryPolicyEvents)
-
-	WeightedTarget_virtualNode = WeightedTarget.AddMember("virtualNode", _ResourceName)
-
-	WeightedTarget_weight = WeightedTarget.AddMember("weight", _PercentInt)
-
-	WeightedTarget_port = WeightedTarget.AddMember("port", _ListenerPort)
-
-	_WeightedTargets_member = _WeightedTargets.AddMember("member", WeightedTarget)
-
-	GrpcRouteAction_weightedTargets = GrpcRouteAction.AddMember("weightedTargets", _WeightedTargets)
-
-	GrpcRouteMetadataMatchMethod_exact = GrpcRouteMetadataMatchMethod.AddMember("exact", _HeaderMatch)
-
-	GrpcRouteMetadataMatchMethod_regex = GrpcRouteMetadataMatchMethod.AddMember("regex", _HeaderMatch)
-
-	GrpcRouteMetadataMatchMethod_range = GrpcRouteMetadataMatchMethod.AddMember("range", MatchRange)
-
-	GrpcRouteMetadataMatchMethod_prefix = GrpcRouteMetadataMatchMethod.AddMember("prefix", _HeaderMatch)
-
-	GrpcRouteMetadataMatchMethod_suffix = GrpcRouteMetadataMatchMethod.AddMember("suffix", _HeaderMatch)
-
-	GrpcRouteMetadata_name = GrpcRouteMetadata.AddMember("name", _HeaderName)
-
-	GrpcRouteMetadata_invert = GrpcRouteMetadata.AddMember("invert", smithyprelude.Boolean)
-
-	GrpcRouteMetadata_match = GrpcRouteMetadata.AddMember("match", GrpcRouteMetadataMatchMethod)
-
-	_GrpcRouteMetadataList_member = _GrpcRouteMetadataList.AddMember("member", GrpcRouteMetadata)
-
-	GrpcRouteMatch_serviceName = GrpcRouteMatch.AddMember("serviceName", _ServiceName)
-
-	GrpcRouteMatch_methodName = GrpcRouteMatch.AddMember("methodName", _MethodName)
-
-	GrpcRouteMatch_metadata = GrpcRouteMatch.AddMember("metadata", _GrpcRouteMetadataList)
-
-	GrpcRouteMatch_port = GrpcRouteMatch.AddMember("port", _ListenerPort)
-
-	GrpcTimeout_perRequest = GrpcTimeout.AddMember("perRequest", Duration)
-
-	GrpcTimeout_idle = GrpcTimeout.AddMember("idle", Duration)
-
-	GrpcRoute_action = GrpcRoute.AddMember("action", GrpcRouteAction)
-
-	GrpcRoute_match = GrpcRoute.AddMember("match", GrpcRouteMatch)
-
-	GrpcRoute_retryPolicy = GrpcRoute.AddMember("retryPolicy", GrpcRetryPolicy)
-
-	GrpcRoute_timeout = GrpcRoute.AddMember("timeout", GrpcTimeout)
-
-	HealthCheckPolicy_timeoutMillis = HealthCheckPolicy.AddMember("timeoutMillis", _HealthCheckTimeoutMillis)
-
-	HealthCheckPolicy_intervalMillis = HealthCheckPolicy.AddMember("intervalMillis", _HealthCheckIntervalMillis)
-
-	HealthCheckPolicy_protocol = HealthCheckPolicy.AddMember("protocol", _PortProtocol)
-
-	HealthCheckPolicy_port = HealthCheckPolicy.AddMember("port", _PortNumber)
-
-	HealthCheckPolicy_path = HealthCheckPolicy.AddMember("path", smithyprelude.String)
-
-	HealthCheckPolicy_healthyThreshold = HealthCheckPolicy.AddMember("healthyThreshold", _HealthCheckThreshold)
-
-	HealthCheckPolicy_unhealthyThreshold = HealthCheckPolicy.AddMember("unhealthyThreshold", _HealthCheckThreshold)
-
-	HttpRetryPolicy_perRetryTimeout = HttpRetryPolicy.AddMember("perRetryTimeout", Duration)
-
-	HttpRetryPolicy_maxRetries = HttpRetryPolicy.AddMember("maxRetries", _MaxRetries)
-
-	HttpRetryPolicy_httpRetryEvents = HttpRetryPolicy.AddMember("httpRetryEvents", _HttpRetryPolicyEvents)
-
-	HttpRetryPolicy_tcpRetryEvents = HttpRetryPolicy.AddMember("tcpRetryEvents", _TcpRetryPolicyEvents)
-
-	HttpRouteHeader_name = HttpRouteHeader.AddMember("name", _HeaderName)
-
-	HttpRouteHeader_invert = HttpRouteHeader.AddMember("invert", smithyprelude.Boolean)
-
-	HttpRouteHeader_match = HttpRouteHeader.AddMember("match", HeaderMatchMethod)
-
-	_HttpRouteHeaders_member = _HttpRouteHeaders.AddMember("member", HttpRouteHeader)
-
-	HttpRouteMatch_prefix = HttpRouteMatch.AddMember("prefix", smithyprelude.String)
-
-	HttpRouteMatch_path = HttpRouteMatch.AddMember("path", HttpPathMatch)
-
-	HttpRouteMatch_queryParameters = HttpRouteMatch.AddMember("queryParameters", _HttpQueryParameters)
-
-	HttpRouteMatch_method = HttpRouteMatch.AddMember("method", _HttpMethod)
-
-	HttpRouteMatch_scheme = HttpRouteMatch.AddMember("scheme", _HttpScheme)
-
-	HttpRouteMatch_headers = HttpRouteMatch.AddMember("headers", _HttpRouteHeaders)
-
-	HttpRouteMatch_port = HttpRouteMatch.AddMember("port", _ListenerPort)
-
-	HttpRouteAction_weightedTargets = HttpRouteAction.AddMember("weightedTargets", _WeightedTargets)
-
-	HttpTimeout_perRequest = HttpTimeout.AddMember("perRequest", Duration)
-
-	HttpTimeout_idle = HttpTimeout.AddMember("idle", Duration)
-
-	HttpRoute_match = HttpRoute.AddMember("match", HttpRouteMatch)
-
-	HttpRoute_action = HttpRoute.AddMember("action", HttpRouteAction)
-
-	HttpRoute_retryPolicy = HttpRoute.AddMember("retryPolicy", HttpRetryPolicy)
-
-	HttpRoute_timeout = HttpRoute.AddMember("timeout", HttpTimeout)
-
-	InternalServerErrorException_message = InternalServerErrorException.AddMember("message", smithyprelude.String)
-
-	LimitExceededException_message = LimitExceededException.AddMember("message", smithyprelude.String)
-
-	PortMapping_port = PortMapping.AddMember("port", _PortNumber)
-
-	PortMapping_protocol = PortMapping.AddMember("protocol", _PortProtocol)
-
-	ListenerTlsAcmCertificate_certificateArn = ListenerTlsAcmCertificate.AddMember("certificateArn", _Arn)
-
-	ListenerTlsCertificate_acm = ListenerTlsCertificate.AddMember("acm", ListenerTlsAcmCertificate)
-
-	ListenerTlsCertificate_file = ListenerTlsCertificate.AddMember("file", ListenerTlsFileCertificate)
-
-	ListenerTlsCertificate_sds = ListenerTlsCertificate.AddMember("sds", ListenerTlsSdsCertificate)
-
-	ListenerTlsValidationContextTrust_file = ListenerTlsValidationContextTrust.AddMember("file", TlsValidationContextFileTrust)
-
-	ListenerTlsValidationContextTrust_sds = ListenerTlsValidationContextTrust.AddMember("sds", TlsValidationContextSdsTrust)
-
-	ListenerTlsValidationContext_trust = ListenerTlsValidationContext.AddMember("trust", ListenerTlsValidationContextTrust)
-
-	ListenerTlsValidationContext_subjectAlternativeNames = ListenerTlsValidationContext.AddMember("subjectAlternativeNames", SubjectAlternativeNames)
-
-	ListenerTls_mode = ListenerTls.AddMember("mode", _ListenerTlsMode)
-
-	ListenerTls_certificate = ListenerTls.AddMember("certificate", ListenerTlsCertificate)
-
-	ListenerTls_validation = ListenerTls.AddMember("validation", ListenerTlsValidationContext)
-
-	TcpTimeout_idle = TcpTimeout.AddMember("idle", Duration)
-
-	ListenerTimeout_tcp = ListenerTimeout.AddMember("tcp", TcpTimeout)
-
-	ListenerTimeout_http = ListenerTimeout.AddMember("http", HttpTimeout)
-
-	ListenerTimeout_http2 = ListenerTimeout.AddMember("http2", HttpTimeout)
-
-	ListenerTimeout_grpc = ListenerTimeout.AddMember("grpc", GrpcTimeout)
-
-	OutlierDetection_maxServerErrors = OutlierDetection.AddMember("maxServerErrors", _OutlierDetectionMaxServerErrors)
-
-	OutlierDetection_interval = OutlierDetection.AddMember("interval", Duration)
-
-	OutlierDetection_baseEjectionDuration = OutlierDetection.AddMember("baseEjectionDuration", Duration)
-
-	OutlierDetection_maxEjectionPercent = OutlierDetection.AddMember("maxEjectionPercent", _OutlierDetectionMaxEjectionPercent)
-
-	VirtualNodeTcpConnectionPool_maxConnections = VirtualNodeTcpConnectionPool.AddMember("maxConnections", _MaxConnections)
-
-	VirtualNodeHttpConnectionPool_maxConnections = VirtualNodeHttpConnectionPool.AddMember("maxConnections", _MaxConnections)
-
-	VirtualNodeHttpConnectionPool_maxPendingRequests = VirtualNodeHttpConnectionPool.AddMember("maxPendingRequests", _MaxPendingRequests)
-
-	VirtualNodeHttp2ConnectionPool_maxRequests = VirtualNodeHttp2ConnectionPool.AddMember("maxRequests", _MaxRequests)
-
-	VirtualNodeGrpcConnectionPool_maxRequests = VirtualNodeGrpcConnectionPool.AddMember("maxRequests", _MaxRequests)
-
-	VirtualNodeConnectionPool_tcp = VirtualNodeConnectionPool.AddMember("tcp", VirtualNodeTcpConnectionPool)
-
-	VirtualNodeConnectionPool_http = VirtualNodeConnectionPool.AddMember("http", VirtualNodeHttpConnectionPool)
-
-	VirtualNodeConnectionPool_http2 = VirtualNodeConnectionPool.AddMember("http2", VirtualNodeHttp2ConnectionPool)
-
-	VirtualNodeConnectionPool_grpc = VirtualNodeConnectionPool.AddMember("grpc", VirtualNodeGrpcConnectionPool)
-
-	Listener_portMapping = Listener.AddMember("portMapping", PortMapping)
-
-	Listener_tls = Listener.AddMember("tls", ListenerTls)
-
-	Listener_healthCheck = Listener.AddMember("healthCheck", HealthCheckPolicy)
-
-	Listener_timeout = Listener.AddMember("timeout", ListenerTimeout)
-
-	Listener_outlierDetection = Listener.AddMember("outlierDetection", OutlierDetection)
-
-	Listener_connectionPool = Listener.AddMember("connectionPool", VirtualNodeConnectionPool)
-
-	_Listeners_member = _Listeners.AddMember("member", Listener)
-
-	Logging_accessLog = Logging.AddMember("accessLog", AccessLog)
-
-	MeshServiceDiscovery_ipPreference = MeshServiceDiscovery.AddMember("ipPreference", _IpPreference)
-
-	MeshSpec_egressFilter = MeshSpec.AddMember("egressFilter", EgressFilter)
-
-	MeshSpec_serviceDiscovery = MeshSpec.AddMember("serviceDiscovery", MeshServiceDiscovery)
-
-	MeshStatus_status = MeshStatus.AddMember("status", _MeshStatusCode)
-
-	MeshData_meshName = MeshData.AddMember("meshName", _ResourceName)
-
-	MeshData_spec = MeshData.AddMember("spec", MeshSpec)
-
-	MeshData_metadata = MeshData.AddMember("metadata", ResourceMetadata)
-
-	MeshData_status = MeshData.AddMember("status", MeshStatus)
-
-	MeshRef_meshName = MeshRef.AddMember("meshName", _ResourceName)
-
-	MeshRef_meshOwner = MeshRef.AddMember("meshOwner", _AccountId)
-
-	MeshRef_resourceOwner = MeshRef.AddMember("resourceOwner", _AccountId)
-
-	MeshRef_arn = MeshRef.AddMember("arn", _Arn)
-
-	MeshRef_version = MeshRef.AddMember("version", smithyprelude.Long)
-
-	MeshRef_createdAt = MeshRef.AddMember("createdAt", smithyprelude.Timestamp)
-
-	MeshRef_lastUpdatedAt = MeshRef.AddMember("lastUpdatedAt", smithyprelude.Timestamp)
-
-	_MeshList_member = _MeshList.AddMember("member", MeshRef)
-
-	NotFoundException_message = NotFoundException.AddMember("message", smithyprelude.String)
-
-	ResourceInUseException_message = ResourceInUseException.AddMember("message", smithyprelude.String)
-
-	TcpRouteAction_weightedTargets = TcpRouteAction.AddMember("weightedTargets", _WeightedTargets)
-
-	TcpRouteMatch_port = TcpRouteMatch.AddMember("port", _ListenerPort)
-
-	TcpRoute_action = TcpRoute.AddMember("action", TcpRouteAction)
-
-	TcpRoute_timeout = TcpRoute.AddMember("timeout", TcpTimeout)
-
-	TcpRoute_match = TcpRoute.AddMember("match", TcpRouteMatch)
-
-	RouteSpec_priority = RouteSpec.AddMember("priority", _RoutePriority)
-
-	RouteSpec_httpRoute = RouteSpec.AddMember("httpRoute", HttpRoute)
-
-	RouteSpec_tcpRoute = RouteSpec.AddMember("tcpRoute", TcpRoute)
-
-	RouteSpec_http2Route = RouteSpec.AddMember("http2Route", HttpRoute)
-
-	RouteSpec_grpcRoute = RouteSpec.AddMember("grpcRoute", GrpcRoute)
-
-	RouteStatus_status = RouteStatus.AddMember("status", _RouteStatusCode)
-
-	RouteData_meshName = RouteData.AddMember("meshName", _ResourceName)
-
-	RouteData_virtualRouterName = RouteData.AddMember("virtualRouterName", _ResourceName)
-
-	RouteData_routeName = RouteData.AddMember("routeName", _ResourceName)
-
-	RouteData_spec = RouteData.AddMember("spec", RouteSpec)
-
-	RouteData_metadata = RouteData.AddMember("metadata", ResourceMetadata)
-
-	RouteData_status = RouteData.AddMember("status", RouteStatus)
-
-	RouteRef_meshName = RouteRef.AddMember("meshName", _ResourceName)
-
-	RouteRef_virtualRouterName = RouteRef.AddMember("virtualRouterName", _ResourceName)
-
-	RouteRef_routeName = RouteRef.AddMember("routeName", _ResourceName)
-
-	RouteRef_meshOwner = RouteRef.AddMember("meshOwner", _AccountId)
-
-	RouteRef_resourceOwner = RouteRef.AddMember("resourceOwner", _AccountId)
-
-	RouteRef_arn = RouteRef.AddMember("arn", _Arn)
-
-	RouteRef_version = RouteRef.AddMember("version", smithyprelude.Long)
-
-	RouteRef_createdAt = RouteRef.AddMember("createdAt", smithyprelude.Timestamp)
-
-	RouteRef_lastUpdatedAt = RouteRef.AddMember("lastUpdatedAt", smithyprelude.Timestamp)
-
-	_RouteList_member = _RouteList.AddMember("member", RouteRef)
-
-	ServiceDiscovery_dns = ServiceDiscovery.AddMember("dns", DnsServiceDiscovery)
-
-	ServiceDiscovery_awsCloudMap = ServiceDiscovery.AddMember("awsCloudMap", AwsCloudMapServiceDiscovery)
-
-	ServiceUnavailableException_message = ServiceUnavailableException.AddMember("message", smithyprelude.String)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	TagRef_key = TagRef.AddMember("key", _TagKey)
-
-	TagRef_value = TagRef.AddMember("value", _TagValue)
-
-	_TagList_member = _TagList.AddMember("member", TagRef)
-
-	TooManyRequestsException_message = TooManyRequestsException.AddMember("message", smithyprelude.String)
-
-	TooManyTagsException_message = TooManyTagsException.AddMember("message", smithyprelude.String)
-
-	VirtualGatewayFileAccessLog_path = VirtualGatewayFileAccessLog.AddMember("path", _FilePath)
-
-	VirtualGatewayFileAccessLog_format = VirtualGatewayFileAccessLog.AddMember("format", LoggingFormat)
-
-	VirtualGatewayAccessLog_file = VirtualGatewayAccessLog.AddMember("file", VirtualGatewayFileAccessLog)
-
-	VirtualGatewayListenerTlsFileCertificate_certificateChain = VirtualGatewayListenerTlsFileCertificate.AddMember("certificateChain", _FilePath)
-
-	VirtualGatewayListenerTlsFileCertificate_privateKey = VirtualGatewayListenerTlsFileCertificate.AddMember("privateKey", _FilePath)
-
-	VirtualGatewayListenerTlsSdsCertificate_secretName = VirtualGatewayListenerTlsSdsCertificate.AddMember("secretName", _VirtualGatewaySdsSecretName)
-
-	VirtualGatewayClientTlsCertificate_file = VirtualGatewayClientTlsCertificate.AddMember("file", VirtualGatewayListenerTlsFileCertificate)
-
-	VirtualGatewayClientTlsCertificate_sds = VirtualGatewayClientTlsCertificate.AddMember("sds", VirtualGatewayListenerTlsSdsCertificate)
-
-	_VirtualGatewayCertificateAuthorityArns_member = _VirtualGatewayCertificateAuthorityArns.AddMember("member", _Arn)
-
-	VirtualGatewayTlsValidationContextAcmTrust_certificateAuthorityArns = VirtualGatewayTlsValidationContextAcmTrust.AddMember("certificateAuthorityArns", _VirtualGatewayCertificateAuthorityArns)
-
-	VirtualGatewayTlsValidationContextFileTrust_certificateChain = VirtualGatewayTlsValidationContextFileTrust.AddMember("certificateChain", _FilePath)
-
-	VirtualGatewayTlsValidationContextSdsTrust_secretName = VirtualGatewayTlsValidationContextSdsTrust.AddMember("secretName", _VirtualGatewaySdsSecretName)
-
-	VirtualGatewayTlsValidationContextTrust_acm = VirtualGatewayTlsValidationContextTrust.AddMember("acm", VirtualGatewayTlsValidationContextAcmTrust)
-
-	VirtualGatewayTlsValidationContextTrust_file = VirtualGatewayTlsValidationContextTrust.AddMember("file", VirtualGatewayTlsValidationContextFileTrust)
-
-	VirtualGatewayTlsValidationContextTrust_sds = VirtualGatewayTlsValidationContextTrust.AddMember("sds", VirtualGatewayTlsValidationContextSdsTrust)
-
-	VirtualGatewayTlsValidationContext_trust = VirtualGatewayTlsValidationContext.AddMember("trust", VirtualGatewayTlsValidationContextTrust)
-
-	VirtualGatewayTlsValidationContext_subjectAlternativeNames = VirtualGatewayTlsValidationContext.AddMember("subjectAlternativeNames", SubjectAlternativeNames)
-
-	VirtualGatewayClientPolicyTls_enforce = VirtualGatewayClientPolicyTls.AddMember("enforce", smithyprelude.Boolean)
-
-	VirtualGatewayClientPolicyTls_ports = VirtualGatewayClientPolicyTls.AddMember("ports", _PortSet)
-
-	VirtualGatewayClientPolicyTls_certificate = VirtualGatewayClientPolicyTls.AddMember("certificate", VirtualGatewayClientTlsCertificate)
-
-	VirtualGatewayClientPolicyTls_validation = VirtualGatewayClientPolicyTls.AddMember("validation", VirtualGatewayTlsValidationContext)
-
-	VirtualGatewayClientPolicy_tls = VirtualGatewayClientPolicy.AddMember("tls", VirtualGatewayClientPolicyTls)
-
-	VirtualGatewayBackendDefaults_clientPolicy = VirtualGatewayBackendDefaults.AddMember("clientPolicy", VirtualGatewayClientPolicy)
-
-	VirtualGatewayHttpConnectionPool_maxConnections = VirtualGatewayHttpConnectionPool.AddMember("maxConnections", _MaxConnections)
-
-	VirtualGatewayHttpConnectionPool_maxPendingRequests = VirtualGatewayHttpConnectionPool.AddMember("maxPendingRequests", _MaxPendingRequests)
-
-	VirtualGatewayHttp2ConnectionPool_maxRequests = VirtualGatewayHttp2ConnectionPool.AddMember("maxRequests", _MaxRequests)
-
-	VirtualGatewayGrpcConnectionPool_maxRequests = VirtualGatewayGrpcConnectionPool.AddMember("maxRequests", _MaxRequests)
-
-	VirtualGatewayConnectionPool_http = VirtualGatewayConnectionPool.AddMember("http", VirtualGatewayHttpConnectionPool)
-
-	VirtualGatewayConnectionPool_http2 = VirtualGatewayConnectionPool.AddMember("http2", VirtualGatewayHttp2ConnectionPool)
-
-	VirtualGatewayConnectionPool_grpc = VirtualGatewayConnectionPool.AddMember("grpc", VirtualGatewayGrpcConnectionPool)
-
-	VirtualGatewayHealthCheckPolicy_timeoutMillis = VirtualGatewayHealthCheckPolicy.AddMember("timeoutMillis", _VirtualGatewayHealthCheckTimeoutMillis)
-
-	VirtualGatewayHealthCheckPolicy_intervalMillis = VirtualGatewayHealthCheckPolicy.AddMember("intervalMillis", _VirtualGatewayHealthCheckIntervalMillis)
-
-	VirtualGatewayHealthCheckPolicy_protocol = VirtualGatewayHealthCheckPolicy.AddMember("protocol", _VirtualGatewayPortProtocol)
-
-	VirtualGatewayHealthCheckPolicy_port = VirtualGatewayHealthCheckPolicy.AddMember("port", _PortNumber)
-
-	VirtualGatewayHealthCheckPolicy_path = VirtualGatewayHealthCheckPolicy.AddMember("path", smithyprelude.String)
-
-	VirtualGatewayHealthCheckPolicy_healthyThreshold = VirtualGatewayHealthCheckPolicy.AddMember("healthyThreshold", _VirtualGatewayHealthCheckThreshold)
-
-	VirtualGatewayHealthCheckPolicy_unhealthyThreshold = VirtualGatewayHealthCheckPolicy.AddMember("unhealthyThreshold", _VirtualGatewayHealthCheckThreshold)
-
-	VirtualGatewayPortMapping_port = VirtualGatewayPortMapping.AddMember("port", _PortNumber)
-
-	VirtualGatewayPortMapping_protocol = VirtualGatewayPortMapping.AddMember("protocol", _VirtualGatewayPortProtocol)
-
-	VirtualGatewayListenerTlsValidationContextTrust_file = VirtualGatewayListenerTlsValidationContextTrust.AddMember("file", VirtualGatewayTlsValidationContextFileTrust)
-
-	VirtualGatewayListenerTlsValidationContextTrust_sds = VirtualGatewayListenerTlsValidationContextTrust.AddMember("sds", VirtualGatewayTlsValidationContextSdsTrust)
-
-	VirtualGatewayListenerTlsValidationContext_trust = VirtualGatewayListenerTlsValidationContext.AddMember("trust", VirtualGatewayListenerTlsValidationContextTrust)
-
-	VirtualGatewayListenerTlsValidationContext_subjectAlternativeNames = VirtualGatewayListenerTlsValidationContext.AddMember("subjectAlternativeNames", SubjectAlternativeNames)
-
-	VirtualGatewayListenerTlsAcmCertificate_certificateArn = VirtualGatewayListenerTlsAcmCertificate.AddMember("certificateArn", _Arn)
-
-	VirtualGatewayListenerTlsCertificate_acm = VirtualGatewayListenerTlsCertificate.AddMember("acm", VirtualGatewayListenerTlsAcmCertificate)
-
-	VirtualGatewayListenerTlsCertificate_file = VirtualGatewayListenerTlsCertificate.AddMember("file", VirtualGatewayListenerTlsFileCertificate)
-
-	VirtualGatewayListenerTlsCertificate_sds = VirtualGatewayListenerTlsCertificate.AddMember("sds", VirtualGatewayListenerTlsSdsCertificate)
-
-	VirtualGatewayListenerTls_mode = VirtualGatewayListenerTls.AddMember("mode", _VirtualGatewayListenerTlsMode)
-
-	VirtualGatewayListenerTls_validation = VirtualGatewayListenerTls.AddMember("validation", VirtualGatewayListenerTlsValidationContext)
-
-	VirtualGatewayListenerTls_certificate = VirtualGatewayListenerTls.AddMember("certificate", VirtualGatewayListenerTlsCertificate)
-
-	VirtualGatewayListener_healthCheck = VirtualGatewayListener.AddMember("healthCheck", VirtualGatewayHealthCheckPolicy)
-
-	VirtualGatewayListener_portMapping = VirtualGatewayListener.AddMember("portMapping", VirtualGatewayPortMapping)
-
-	VirtualGatewayListener_tls = VirtualGatewayListener.AddMember("tls", VirtualGatewayListenerTls)
-
-	VirtualGatewayListener_connectionPool = VirtualGatewayListener.AddMember("connectionPool", VirtualGatewayConnectionPool)
-
-	_VirtualGatewayListeners_member = _VirtualGatewayListeners.AddMember("member", VirtualGatewayListener)
-
-	VirtualGatewayLogging_accessLog = VirtualGatewayLogging.AddMember("accessLog", VirtualGatewayAccessLog)
-
-	VirtualGatewaySpec_backendDefaults = VirtualGatewaySpec.AddMember("backendDefaults", VirtualGatewayBackendDefaults)
-
-	VirtualGatewaySpec_listeners = VirtualGatewaySpec.AddMember("listeners", _VirtualGatewayListeners)
-
-	VirtualGatewaySpec_logging = VirtualGatewaySpec.AddMember("logging", VirtualGatewayLogging)
-
-	VirtualGatewayStatus_status = VirtualGatewayStatus.AddMember("status", _VirtualGatewayStatusCode)
-
-	VirtualGatewayData_meshName = VirtualGatewayData.AddMember("meshName", _ResourceName)
-
-	VirtualGatewayData_virtualGatewayName = VirtualGatewayData.AddMember("virtualGatewayName", _ResourceName)
-
-	VirtualGatewayData_spec = VirtualGatewayData.AddMember("spec", VirtualGatewaySpec)
-
-	VirtualGatewayData_metadata = VirtualGatewayData.AddMember("metadata", ResourceMetadata)
-
-	VirtualGatewayData_status = VirtualGatewayData.AddMember("status", VirtualGatewayStatus)
-
-	VirtualGatewayRef_meshName = VirtualGatewayRef.AddMember("meshName", _ResourceName)
-
-	VirtualGatewayRef_virtualGatewayName = VirtualGatewayRef.AddMember("virtualGatewayName", _ResourceName)
-
-	VirtualGatewayRef_meshOwner = VirtualGatewayRef.AddMember("meshOwner", _AccountId)
-
-	VirtualGatewayRef_resourceOwner = VirtualGatewayRef.AddMember("resourceOwner", _AccountId)
-
-	VirtualGatewayRef_arn = VirtualGatewayRef.AddMember("arn", _Arn)
-
-	VirtualGatewayRef_version = VirtualGatewayRef.AddMember("version", smithyprelude.Long)
-
-	VirtualGatewayRef_createdAt = VirtualGatewayRef.AddMember("createdAt", smithyprelude.Timestamp)
-
-	VirtualGatewayRef_lastUpdatedAt = VirtualGatewayRef.AddMember("lastUpdatedAt", smithyprelude.Timestamp)
-
-	_VirtualGatewayList_member = _VirtualGatewayList.AddMember("member", VirtualGatewayRef)
-
-	VirtualNodeSpec_serviceDiscovery = VirtualNodeSpec.AddMember("serviceDiscovery", ServiceDiscovery)
-
-	VirtualNodeSpec_listeners = VirtualNodeSpec.AddMember("listeners", _Listeners)
-
-	VirtualNodeSpec_backends = VirtualNodeSpec.AddMember("backends", _Backends)
-
-	VirtualNodeSpec_backendDefaults = VirtualNodeSpec.AddMember("backendDefaults", BackendDefaults)
-
-	VirtualNodeSpec_logging = VirtualNodeSpec.AddMember("logging", Logging)
-
-	VirtualNodeStatus_status = VirtualNodeStatus.AddMember("status", _VirtualNodeStatusCode)
-
-	VirtualNodeData_meshName = VirtualNodeData.AddMember("meshName", _ResourceName)
-
-	VirtualNodeData_virtualNodeName = VirtualNodeData.AddMember("virtualNodeName", _ResourceName)
-
-	VirtualNodeData_spec = VirtualNodeData.AddMember("spec", VirtualNodeSpec)
-
-	VirtualNodeData_metadata = VirtualNodeData.AddMember("metadata", ResourceMetadata)
-
-	VirtualNodeData_status = VirtualNodeData.AddMember("status", VirtualNodeStatus)
-
-	VirtualNodeRef_meshName = VirtualNodeRef.AddMember("meshName", _ResourceName)
-
-	VirtualNodeRef_virtualNodeName = VirtualNodeRef.AddMember("virtualNodeName", _ResourceName)
-
-	VirtualNodeRef_meshOwner = VirtualNodeRef.AddMember("meshOwner", _AccountId)
-
-	VirtualNodeRef_resourceOwner = VirtualNodeRef.AddMember("resourceOwner", _AccountId)
-
-	VirtualNodeRef_arn = VirtualNodeRef.AddMember("arn", _Arn)
-
-	VirtualNodeRef_version = VirtualNodeRef.AddMember("version", smithyprelude.Long)
-
-	VirtualNodeRef_createdAt = VirtualNodeRef.AddMember("createdAt", smithyprelude.Timestamp)
-
-	VirtualNodeRef_lastUpdatedAt = VirtualNodeRef.AddMember("lastUpdatedAt", smithyprelude.Timestamp)
-
-	_VirtualNodeList_member = _VirtualNodeList.AddMember("member", VirtualNodeRef)
-
-	VirtualNodeServiceProvider_virtualNodeName = VirtualNodeServiceProvider.AddMember("virtualNodeName", _ResourceName)
-
-	VirtualRouterListener_portMapping = VirtualRouterListener.AddMember("portMapping", PortMapping)
-
-	_VirtualRouterListeners_member = _VirtualRouterListeners.AddMember("member", VirtualRouterListener)
-
-	VirtualRouterSpec_listeners = VirtualRouterSpec.AddMember("listeners", _VirtualRouterListeners)
-
-	VirtualRouterStatus_status = VirtualRouterStatus.AddMember("status", _VirtualRouterStatusCode)
-
-	VirtualRouterData_meshName = VirtualRouterData.AddMember("meshName", _ResourceName)
-
-	VirtualRouterData_virtualRouterName = VirtualRouterData.AddMember("virtualRouterName", _ResourceName)
-
-	VirtualRouterData_spec = VirtualRouterData.AddMember("spec", VirtualRouterSpec)
-
-	VirtualRouterData_metadata = VirtualRouterData.AddMember("metadata", ResourceMetadata)
-
-	VirtualRouterData_status = VirtualRouterData.AddMember("status", VirtualRouterStatus)
-
-	VirtualRouterRef_meshName = VirtualRouterRef.AddMember("meshName", _ResourceName)
-
-	VirtualRouterRef_virtualRouterName = VirtualRouterRef.AddMember("virtualRouterName", _ResourceName)
-
-	VirtualRouterRef_meshOwner = VirtualRouterRef.AddMember("meshOwner", _AccountId)
-
-	VirtualRouterRef_resourceOwner = VirtualRouterRef.AddMember("resourceOwner", _AccountId)
-
-	VirtualRouterRef_arn = VirtualRouterRef.AddMember("arn", _Arn)
-
-	VirtualRouterRef_version = VirtualRouterRef.AddMember("version", smithyprelude.Long)
-
-	VirtualRouterRef_createdAt = VirtualRouterRef.AddMember("createdAt", smithyprelude.Timestamp)
-
-	VirtualRouterRef_lastUpdatedAt = VirtualRouterRef.AddMember("lastUpdatedAt", smithyprelude.Timestamp)
-
-	_VirtualRouterList_member = _VirtualRouterList.AddMember("member", VirtualRouterRef)
-
-	VirtualRouterServiceProvider_virtualRouterName = VirtualRouterServiceProvider.AddMember("virtualRouterName", _ResourceName)
-
-	VirtualServiceProvider_virtualNode = VirtualServiceProvider.AddMember("virtualNode", VirtualNodeServiceProvider)
-
-	VirtualServiceProvider_virtualRouter = VirtualServiceProvider.AddMember("virtualRouter", VirtualRouterServiceProvider)
-
-	VirtualServiceSpec_provider = VirtualServiceSpec.AddMember("provider", VirtualServiceProvider)
-
-	VirtualServiceStatus_status = VirtualServiceStatus.AddMember("status", _VirtualServiceStatusCode)
-
-	VirtualServiceData_meshName = VirtualServiceData.AddMember("meshName", _ResourceName)
-
-	VirtualServiceData_virtualServiceName = VirtualServiceData.AddMember("virtualServiceName", _ServiceName)
-
-	VirtualServiceData_spec = VirtualServiceData.AddMember("spec", VirtualServiceSpec)
-
-	VirtualServiceData_metadata = VirtualServiceData.AddMember("metadata", ResourceMetadata)
-
-	VirtualServiceData_status = VirtualServiceData.AddMember("status", VirtualServiceStatus)
-
-	VirtualServiceRef_meshName = VirtualServiceRef.AddMember("meshName", _ResourceName)
-
-	VirtualServiceRef_virtualServiceName = VirtualServiceRef.AddMember("virtualServiceName", _ServiceName)
-
-	VirtualServiceRef_meshOwner = VirtualServiceRef.AddMember("meshOwner", _AccountId)
-
-	VirtualServiceRef_resourceOwner = VirtualServiceRef.AddMember("resourceOwner", _AccountId)
-
-	VirtualServiceRef_arn = VirtualServiceRef.AddMember("arn", _Arn)
-
-	VirtualServiceRef_version = VirtualServiceRef.AddMember("version", smithyprelude.Long)
-
-	VirtualServiceRef_createdAt = VirtualServiceRef.AddMember("createdAt", smithyprelude.Timestamp)
-
-	VirtualServiceRef_lastUpdatedAt = VirtualServiceRef.AddMember("lastUpdatedAt", smithyprelude.Timestamp)
-
-	_VirtualServiceList_member = _VirtualServiceList.AddMember("member", VirtualServiceRef)
-
-	CreateGatewayRouteInput_gatewayRouteName = CreateGatewayRouteInput.AddMember("gatewayRouteName", _ResourceName)
-
-	CreateGatewayRouteInput_meshName = CreateGatewayRouteInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	CreateGatewayRouteInput_virtualGatewayName = CreateGatewayRouteInput.AddMember("virtualGatewayName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	CreateGatewayRouteInput_spec = CreateGatewayRouteInput.AddMember("spec", GatewayRouteSpec)
-
-	CreateGatewayRouteInput_tags = CreateGatewayRouteInput.AddMember("tags", _TagList)
-
-	CreateGatewayRouteInput_clientToken = CreateGatewayRouteInput.AddMember("clientToken", smithyprelude.String)
-
-	CreateGatewayRouteInput_meshOwner = CreateGatewayRouteInput.AddMember("meshOwner", _AccountId, &smithytraits.HTTPQuery{Name: "meshOwner"})
-
-	CreateGatewayRouteOutput_gatewayRoute = CreateGatewayRouteOutput.AddMember("gatewayRoute", GatewayRouteData, &smithytraits.HTTPPayload{})
-
-	CreateMeshInput_meshName = CreateMeshInput.AddMember("meshName", _ResourceName)
-
-	CreateMeshInput_spec = CreateMeshInput.AddMember("spec", MeshSpec)
-
-	CreateMeshInput_tags = CreateMeshInput.AddMember("tags", _TagList)
-
-	CreateMeshInput_clientToken = CreateMeshInput.AddMember("clientToken", smithyprelude.String)
-
-	CreateMeshOutput_mesh = CreateMeshOutput.AddMember("mesh", MeshData, &smithytraits.HTTPPayload{})
-
-	CreateRouteInput_routeName = CreateRouteInput.AddMember("routeName", _ResourceName)
-
-	CreateRouteInput_meshName = CreateRouteInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	CreateRouteInput_virtualRouterName = CreateRouteInput.AddMember("virtualRouterName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	CreateRouteInput_spec = CreateRouteInput.AddMember("spec", RouteSpec)
-
-	CreateRouteInput_tags = CreateRouteInput.AddMember("tags", _TagList)
-
-	CreateRouteInput_clientToken = CreateRouteInput.AddMember("clientToken", smithyprelude.String)
-
-	CreateRouteInput_meshOwner = CreateRouteInput.AddMember("meshOwner", _AccountId, &smithytraits.HTTPQuery{Name: "meshOwner"})
-
-	CreateRouteOutput_route = CreateRouteOutput.AddMember("route", RouteData, &smithytraits.HTTPPayload{})
-
-	CreateVirtualGatewayInput_virtualGatewayName = CreateVirtualGatewayInput.AddMember("virtualGatewayName", _ResourceName)
-
-	CreateVirtualGatewayInput_meshName = CreateVirtualGatewayInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	CreateVirtualGatewayInput_spec = CreateVirtualGatewayInput.AddMember("spec", VirtualGatewaySpec)
-
-	CreateVirtualGatewayInput_tags = CreateVirtualGatewayInput.AddMember("tags", _TagList)
-
-	CreateVirtualGatewayInput_clientToken = CreateVirtualGatewayInput.AddMember("clientToken", smithyprelude.String)
-
-	CreateVirtualGatewayInput_meshOwner = CreateVirtualGatewayInput.AddMember("meshOwner", _AccountId, &smithytraits.HTTPQuery{Name: "meshOwner"})
-
-	CreateVirtualGatewayOutput_virtualGateway = CreateVirtualGatewayOutput.AddMember("virtualGateway", VirtualGatewayData, &smithytraits.HTTPPayload{})
-
-	CreateVirtualNodeInput_virtualNodeName = CreateVirtualNodeInput.AddMember("virtualNodeName", _ResourceName)
-
-	CreateVirtualNodeInput_meshName = CreateVirtualNodeInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	CreateVirtualNodeInput_spec = CreateVirtualNodeInput.AddMember("spec", VirtualNodeSpec)
-
-	CreateVirtualNodeInput_tags = CreateVirtualNodeInput.AddMember("tags", _TagList)
-
-	CreateVirtualNodeInput_clientToken = CreateVirtualNodeInput.AddMember("clientToken", smithyprelude.String)
-
-	CreateVirtualNodeInput_meshOwner = CreateVirtualNodeInput.AddMember("meshOwner", _AccountId, &smithytraits.HTTPQuery{Name: "meshOwner"})
-
-	CreateVirtualNodeOutput_virtualNode = CreateVirtualNodeOutput.AddMember("virtualNode", VirtualNodeData, &smithytraits.HTTPPayload{})
-
-	CreateVirtualRouterInput_virtualRouterName = CreateVirtualRouterInput.AddMember("virtualRouterName", _ResourceName)
-
-	CreateVirtualRouterInput_meshName = CreateVirtualRouterInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	CreateVirtualRouterInput_spec = CreateVirtualRouterInput.AddMember("spec", VirtualRouterSpec)
-
-	CreateVirtualRouterInput_tags = CreateVirtualRouterInput.AddMember("tags", _TagList)
-
-	CreateVirtualRouterInput_clientToken = CreateVirtualRouterInput.AddMember("clientToken", smithyprelude.String)
-
-	CreateVirtualRouterInput_meshOwner = CreateVirtualRouterInput.AddMember("meshOwner", _AccountId, &smithytraits.HTTPQuery{Name: "meshOwner"})
-
-	CreateVirtualRouterOutput_virtualRouter = CreateVirtualRouterOutput.AddMember("virtualRouter", VirtualRouterData, &smithytraits.HTTPPayload{})
-
-	CreateVirtualServiceInput_virtualServiceName = CreateVirtualServiceInput.AddMember("virtualServiceName", _ServiceName)
-
-	CreateVirtualServiceInput_meshName = CreateVirtualServiceInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	CreateVirtualServiceInput_spec = CreateVirtualServiceInput.AddMember("spec", VirtualServiceSpec)
-
-	CreateVirtualServiceInput_tags = CreateVirtualServiceInput.AddMember("tags", _TagList)
-
-	CreateVirtualServiceInput_clientToken = CreateVirtualServiceInput.AddMember("clientToken", smithyprelude.String)
-
-	CreateVirtualServiceInput_meshOwner = CreateVirtualServiceInput.AddMember("meshOwner", _AccountId, &smithytraits.HTTPQuery{Name: "meshOwner"})
-
-	CreateVirtualServiceOutput_virtualService = CreateVirtualServiceOutput.AddMember("virtualService", VirtualServiceData, &smithytraits.HTTPPayload{})
-
-	DeleteGatewayRouteInput_gatewayRouteName = DeleteGatewayRouteInput.AddMember("gatewayRouteName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	DeleteGatewayRouteInput_meshName = DeleteGatewayRouteInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	DeleteGatewayRouteInput_virtualGatewayName = DeleteGatewayRouteInput.AddMember("virtualGatewayName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	DeleteGatewayRouteInput_meshOwner = DeleteGatewayRouteInput.AddMember("meshOwner", _AccountId, &smithytraits.HTTPQuery{Name: "meshOwner"})
-
-	DeleteGatewayRouteOutput_gatewayRoute = DeleteGatewayRouteOutput.AddMember("gatewayRoute", GatewayRouteData, &smithytraits.HTTPPayload{})
-
-	DeleteMeshInput_meshName = DeleteMeshInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	DeleteMeshOutput_mesh = DeleteMeshOutput.AddMember("mesh", MeshData, &smithytraits.HTTPPayload{})
-
-	DeleteRouteInput_routeName = DeleteRouteInput.AddMember("routeName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	DeleteRouteInput_meshName = DeleteRouteInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	DeleteRouteInput_virtualRouterName = DeleteRouteInput.AddMember("virtualRouterName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	DeleteRouteInput_meshOwner = DeleteRouteInput.AddMember("meshOwner", _AccountId, &smithytraits.HTTPQuery{Name: "meshOwner"})
-
-	DeleteRouteOutput_route = DeleteRouteOutput.AddMember("route", RouteData, &smithytraits.HTTPPayload{})
-
-	DeleteVirtualGatewayInput_virtualGatewayName = DeleteVirtualGatewayInput.AddMember("virtualGatewayName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	DeleteVirtualGatewayInput_meshName = DeleteVirtualGatewayInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	DeleteVirtualGatewayInput_meshOwner = DeleteVirtualGatewayInput.AddMember("meshOwner", _AccountId, &smithytraits.HTTPQuery{Name: "meshOwner"})
-
-	DeleteVirtualGatewayOutput_virtualGateway = DeleteVirtualGatewayOutput.AddMember("virtualGateway", VirtualGatewayData, &smithytraits.HTTPPayload{})
-
-	DeleteVirtualNodeInput_virtualNodeName = DeleteVirtualNodeInput.AddMember("virtualNodeName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	DeleteVirtualNodeInput_meshName = DeleteVirtualNodeInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	DeleteVirtualNodeInput_meshOwner = DeleteVirtualNodeInput.AddMember("meshOwner", _AccountId, &smithytraits.HTTPQuery{Name: "meshOwner"})
-
-	DeleteVirtualNodeOutput_virtualNode = DeleteVirtualNodeOutput.AddMember("virtualNode", VirtualNodeData, &smithytraits.HTTPPayload{})
-
-	DeleteVirtualRouterInput_virtualRouterName = DeleteVirtualRouterInput.AddMember("virtualRouterName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	DeleteVirtualRouterInput_meshName = DeleteVirtualRouterInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	DeleteVirtualRouterInput_meshOwner = DeleteVirtualRouterInput.AddMember("meshOwner", _AccountId, &smithytraits.HTTPQuery{Name: "meshOwner"})
-
-	DeleteVirtualRouterOutput_virtualRouter = DeleteVirtualRouterOutput.AddMember("virtualRouter", VirtualRouterData, &smithytraits.HTTPPayload{})
-
-	DeleteVirtualServiceInput_virtualServiceName = DeleteVirtualServiceInput.AddMember("virtualServiceName", _ServiceName, &smithytraits.HTTPLabel{})
-
-	DeleteVirtualServiceInput_meshName = DeleteVirtualServiceInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	DeleteVirtualServiceInput_meshOwner = DeleteVirtualServiceInput.AddMember("meshOwner", _AccountId, &smithytraits.HTTPQuery{Name: "meshOwner"})
-
-	DeleteVirtualServiceOutput_virtualService = DeleteVirtualServiceOutput.AddMember("virtualService", VirtualServiceData, &smithytraits.HTTPPayload{})
-
-	DescribeGatewayRouteInput_gatewayRouteName = DescribeGatewayRouteInput.AddMember("gatewayRouteName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	DescribeGatewayRouteInput_meshName = DescribeGatewayRouteInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	DescribeGatewayRouteInput_virtualGatewayName = DescribeGatewayRouteInput.AddMember("virtualGatewayName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	DescribeGatewayRouteInput_meshOwner = DescribeGatewayRouteInput.AddMember("meshOwner", _AccountId, &smithytraits.HTTPQuery{Name: "meshOwner"})
-
-	DescribeGatewayRouteOutput_gatewayRoute = DescribeGatewayRouteOutput.AddMember("gatewayRoute", GatewayRouteData, &smithytraits.HTTPPayload{})
-
-	DescribeMeshInput_meshName = DescribeMeshInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	DescribeMeshInput_meshOwner = DescribeMeshInput.AddMember("meshOwner", _AccountId, &smithytraits.HTTPQuery{Name: "meshOwner"})
-
-	DescribeMeshOutput_mesh = DescribeMeshOutput.AddMember("mesh", MeshData, &smithytraits.HTTPPayload{})
-
-	DescribeRouteInput_routeName = DescribeRouteInput.AddMember("routeName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	DescribeRouteInput_meshName = DescribeRouteInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	DescribeRouteInput_meshOwner = DescribeRouteInput.AddMember("meshOwner", _AccountId, &smithytraits.HTTPQuery{Name: "meshOwner"})
-
-	DescribeRouteInput_virtualRouterName = DescribeRouteInput.AddMember("virtualRouterName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	DescribeRouteOutput_route = DescribeRouteOutput.AddMember("route", RouteData, &smithytraits.HTTPPayload{})
-
-	DescribeVirtualGatewayInput_virtualGatewayName = DescribeVirtualGatewayInput.AddMember("virtualGatewayName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	DescribeVirtualGatewayInput_meshName = DescribeVirtualGatewayInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	DescribeVirtualGatewayInput_meshOwner = DescribeVirtualGatewayInput.AddMember("meshOwner", _AccountId, &smithytraits.HTTPQuery{Name: "meshOwner"})
-
-	DescribeVirtualGatewayOutput_virtualGateway = DescribeVirtualGatewayOutput.AddMember("virtualGateway", VirtualGatewayData, &smithytraits.HTTPPayload{})
-
-	DescribeVirtualNodeInput_virtualNodeName = DescribeVirtualNodeInput.AddMember("virtualNodeName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	DescribeVirtualNodeInput_meshName = DescribeVirtualNodeInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	DescribeVirtualNodeInput_meshOwner = DescribeVirtualNodeInput.AddMember("meshOwner", _AccountId, &smithytraits.HTTPQuery{Name: "meshOwner"})
-
-	DescribeVirtualNodeOutput_virtualNode = DescribeVirtualNodeOutput.AddMember("virtualNode", VirtualNodeData, &smithytraits.HTTPPayload{})
-
-	DescribeVirtualRouterInput_virtualRouterName = DescribeVirtualRouterInput.AddMember("virtualRouterName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	DescribeVirtualRouterInput_meshName = DescribeVirtualRouterInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	DescribeVirtualRouterInput_meshOwner = DescribeVirtualRouterInput.AddMember("meshOwner", _AccountId, &smithytraits.HTTPQuery{Name: "meshOwner"})
-
-	DescribeVirtualRouterOutput_virtualRouter = DescribeVirtualRouterOutput.AddMember("virtualRouter", VirtualRouterData, &smithytraits.HTTPPayload{})
-
-	DescribeVirtualServiceInput_virtualServiceName = DescribeVirtualServiceInput.AddMember("virtualServiceName", _ServiceName, &smithytraits.HTTPLabel{})
-
-	DescribeVirtualServiceInput_meshName = DescribeVirtualServiceInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	DescribeVirtualServiceInput_meshOwner = DescribeVirtualServiceInput.AddMember("meshOwner", _AccountId, &smithytraits.HTTPQuery{Name: "meshOwner"})
-
-	DescribeVirtualServiceOutput_virtualService = DescribeVirtualServiceOutput.AddMember("virtualService", VirtualServiceData, &smithytraits.HTTPPayload{})
-
-	ListGatewayRoutesInput_meshName = ListGatewayRoutesInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	ListGatewayRoutesInput_virtualGatewayName = ListGatewayRoutesInput.AddMember("virtualGatewayName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	ListGatewayRoutesInput_nextToken = ListGatewayRoutesInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListGatewayRoutesInput_limit = ListGatewayRoutesInput.AddMember("limit", _ListGatewayRoutesLimit, &smithytraits.HTTPQuery{Name: "limit"})
-
-	ListGatewayRoutesInput_meshOwner = ListGatewayRoutesInput.AddMember("meshOwner", _AccountId, &smithytraits.HTTPQuery{Name: "meshOwner"})
-
-	ListGatewayRoutesOutput_gatewayRoutes = ListGatewayRoutesOutput.AddMember("gatewayRoutes", _GatewayRouteList)
-
-	ListGatewayRoutesOutput_nextToken = ListGatewayRoutesOutput.AddMember("nextToken", smithyprelude.String)
-
-	ListMeshesInput_nextToken = ListMeshesInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListMeshesInput_limit = ListMeshesInput.AddMember("limit", _ListMeshesLimit, &smithytraits.HTTPQuery{Name: "limit"})
-
-	ListMeshesOutput_meshes = ListMeshesOutput.AddMember("meshes", _MeshList)
-
-	ListMeshesOutput_nextToken = ListMeshesOutput.AddMember("nextToken", smithyprelude.String)
-
-	ListRoutesInput_meshName = ListRoutesInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	ListRoutesInput_virtualRouterName = ListRoutesInput.AddMember("virtualRouterName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	ListRoutesInput_nextToken = ListRoutesInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListRoutesInput_limit = ListRoutesInput.AddMember("limit", _ListRoutesLimit, &smithytraits.HTTPQuery{Name: "limit"})
-
-	ListRoutesInput_meshOwner = ListRoutesInput.AddMember("meshOwner", _AccountId, &smithytraits.HTTPQuery{Name: "meshOwner"})
-
-	ListRoutesOutput_routes = ListRoutesOutput.AddMember("routes", _RouteList)
-
-	ListRoutesOutput_nextToken = ListRoutesOutput.AddMember("nextToken", smithyprelude.String)
-
-	ListTagsForResourceInput_resourceArn = ListTagsForResourceInput.AddMember("resourceArn", _Arn, &smithytraits.HTTPQuery{Name: "resourceArn"})
-
-	ListTagsForResourceInput_nextToken = ListTagsForResourceInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListTagsForResourceInput_limit = ListTagsForResourceInput.AddMember("limit", _TagsLimit, &smithytraits.HTTPQuery{Name: "limit"})
-
-	ListTagsForResourceOutput_tags = ListTagsForResourceOutput.AddMember("tags", _TagList)
-
-	ListTagsForResourceOutput_nextToken = ListTagsForResourceOutput.AddMember("nextToken", smithyprelude.String)
-
-	ListVirtualGatewaysInput_meshName = ListVirtualGatewaysInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	ListVirtualGatewaysInput_nextToken = ListVirtualGatewaysInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListVirtualGatewaysInput_limit = ListVirtualGatewaysInput.AddMember("limit", _ListVirtualGatewaysLimit, &smithytraits.HTTPQuery{Name: "limit"})
-
-	ListVirtualGatewaysInput_meshOwner = ListVirtualGatewaysInput.AddMember("meshOwner", _AccountId, &smithytraits.HTTPQuery{Name: "meshOwner"})
-
-	ListVirtualGatewaysOutput_virtualGateways = ListVirtualGatewaysOutput.AddMember("virtualGateways", _VirtualGatewayList)
-
-	ListVirtualGatewaysOutput_nextToken = ListVirtualGatewaysOutput.AddMember("nextToken", smithyprelude.String)
-
-	ListVirtualNodesInput_meshName = ListVirtualNodesInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	ListVirtualNodesInput_nextToken = ListVirtualNodesInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListVirtualNodesInput_limit = ListVirtualNodesInput.AddMember("limit", _ListVirtualNodesLimit, &smithytraits.HTTPQuery{Name: "limit"})
-
-	ListVirtualNodesInput_meshOwner = ListVirtualNodesInput.AddMember("meshOwner", _AccountId, &smithytraits.HTTPQuery{Name: "meshOwner"})
-
-	ListVirtualNodesOutput_virtualNodes = ListVirtualNodesOutput.AddMember("virtualNodes", _VirtualNodeList)
-
-	ListVirtualNodesOutput_nextToken = ListVirtualNodesOutput.AddMember("nextToken", smithyprelude.String)
-
-	ListVirtualRoutersInput_meshName = ListVirtualRoutersInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	ListVirtualRoutersInput_nextToken = ListVirtualRoutersInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListVirtualRoutersInput_limit = ListVirtualRoutersInput.AddMember("limit", _ListVirtualRoutersLimit, &smithytraits.HTTPQuery{Name: "limit"})
-
-	ListVirtualRoutersInput_meshOwner = ListVirtualRoutersInput.AddMember("meshOwner", _AccountId, &smithytraits.HTTPQuery{Name: "meshOwner"})
-
-	ListVirtualRoutersOutput_virtualRouters = ListVirtualRoutersOutput.AddMember("virtualRouters", _VirtualRouterList)
-
-	ListVirtualRoutersOutput_nextToken = ListVirtualRoutersOutput.AddMember("nextToken", smithyprelude.String)
-
-	ListVirtualServicesInput_meshName = ListVirtualServicesInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	ListVirtualServicesInput_nextToken = ListVirtualServicesInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListVirtualServicesInput_limit = ListVirtualServicesInput.AddMember("limit", _ListVirtualServicesLimit, &smithytraits.HTTPQuery{Name: "limit"})
-
-	ListVirtualServicesInput_meshOwner = ListVirtualServicesInput.AddMember("meshOwner", _AccountId, &smithytraits.HTTPQuery{Name: "meshOwner"})
-
-	ListVirtualServicesOutput_virtualServices = ListVirtualServicesOutput.AddMember("virtualServices", _VirtualServiceList)
-
-	ListVirtualServicesOutput_nextToken = ListVirtualServicesOutput.AddMember("nextToken", smithyprelude.String)
-
-	TagResourceInput_resourceArn = TagResourceInput.AddMember("resourceArn", _Arn, &smithytraits.HTTPQuery{Name: "resourceArn"})
-
-	TagResourceInput_tags = TagResourceInput.AddMember("tags", _TagList)
-
-	UntagResourceInput_resourceArn = UntagResourceInput.AddMember("resourceArn", _Arn, &smithytraits.HTTPQuery{Name: "resourceArn"})
-
-	UntagResourceInput_tagKeys = UntagResourceInput.AddMember("tagKeys", _TagKeyList)
-
-	UpdateGatewayRouteInput_gatewayRouteName = UpdateGatewayRouteInput.AddMember("gatewayRouteName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	UpdateGatewayRouteInput_meshName = UpdateGatewayRouteInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	UpdateGatewayRouteInput_virtualGatewayName = UpdateGatewayRouteInput.AddMember("virtualGatewayName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	UpdateGatewayRouteInput_spec = UpdateGatewayRouteInput.AddMember("spec", GatewayRouteSpec)
-
-	UpdateGatewayRouteInput_clientToken = UpdateGatewayRouteInput.AddMember("clientToken", smithyprelude.String)
-
-	UpdateGatewayRouteInput_meshOwner = UpdateGatewayRouteInput.AddMember("meshOwner", _AccountId, &smithytraits.HTTPQuery{Name: "meshOwner"})
-
-	UpdateGatewayRouteOutput_gatewayRoute = UpdateGatewayRouteOutput.AddMember("gatewayRoute", GatewayRouteData, &smithytraits.HTTPPayload{})
-
-	UpdateMeshInput_meshName = UpdateMeshInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	UpdateMeshInput_spec = UpdateMeshInput.AddMember("spec", MeshSpec)
-
-	UpdateMeshInput_clientToken = UpdateMeshInput.AddMember("clientToken", smithyprelude.String)
-
-	UpdateMeshOutput_mesh = UpdateMeshOutput.AddMember("mesh", MeshData, &smithytraits.HTTPPayload{})
-
-	UpdateRouteInput_routeName = UpdateRouteInput.AddMember("routeName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	UpdateRouteInput_meshName = UpdateRouteInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	UpdateRouteInput_virtualRouterName = UpdateRouteInput.AddMember("virtualRouterName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	UpdateRouteInput_spec = UpdateRouteInput.AddMember("spec", RouteSpec)
-
-	UpdateRouteInput_clientToken = UpdateRouteInput.AddMember("clientToken", smithyprelude.String)
-
-	UpdateRouteInput_meshOwner = UpdateRouteInput.AddMember("meshOwner", _AccountId, &smithytraits.HTTPQuery{Name: "meshOwner"})
-
-	UpdateRouteOutput_route = UpdateRouteOutput.AddMember("route", RouteData, &smithytraits.HTTPPayload{})
-
-	UpdateVirtualGatewayInput_virtualGatewayName = UpdateVirtualGatewayInput.AddMember("virtualGatewayName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	UpdateVirtualGatewayInput_meshName = UpdateVirtualGatewayInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	UpdateVirtualGatewayInput_spec = UpdateVirtualGatewayInput.AddMember("spec", VirtualGatewaySpec)
-
-	UpdateVirtualGatewayInput_clientToken = UpdateVirtualGatewayInput.AddMember("clientToken", smithyprelude.String)
-
-	UpdateVirtualGatewayInput_meshOwner = UpdateVirtualGatewayInput.AddMember("meshOwner", _AccountId, &smithytraits.HTTPQuery{Name: "meshOwner"})
-
-	UpdateVirtualGatewayOutput_virtualGateway = UpdateVirtualGatewayOutput.AddMember("virtualGateway", VirtualGatewayData, &smithytraits.HTTPPayload{})
-
-	UpdateVirtualNodeInput_virtualNodeName = UpdateVirtualNodeInput.AddMember("virtualNodeName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	UpdateVirtualNodeInput_meshName = UpdateVirtualNodeInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	UpdateVirtualNodeInput_spec = UpdateVirtualNodeInput.AddMember("spec", VirtualNodeSpec)
-
-	UpdateVirtualNodeInput_clientToken = UpdateVirtualNodeInput.AddMember("clientToken", smithyprelude.String)
-
-	UpdateVirtualNodeInput_meshOwner = UpdateVirtualNodeInput.AddMember("meshOwner", _AccountId, &smithytraits.HTTPQuery{Name: "meshOwner"})
-
-	UpdateVirtualNodeOutput_virtualNode = UpdateVirtualNodeOutput.AddMember("virtualNode", VirtualNodeData, &smithytraits.HTTPPayload{})
-
-	UpdateVirtualRouterInput_virtualRouterName = UpdateVirtualRouterInput.AddMember("virtualRouterName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	UpdateVirtualRouterInput_meshName = UpdateVirtualRouterInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	UpdateVirtualRouterInput_spec = UpdateVirtualRouterInput.AddMember("spec", VirtualRouterSpec)
-
-	UpdateVirtualRouterInput_clientToken = UpdateVirtualRouterInput.AddMember("clientToken", smithyprelude.String)
-
-	UpdateVirtualRouterInput_meshOwner = UpdateVirtualRouterInput.AddMember("meshOwner", _AccountId, &smithytraits.HTTPQuery{Name: "meshOwner"})
-
-	UpdateVirtualRouterOutput_virtualRouter = UpdateVirtualRouterOutput.AddMember("virtualRouter", VirtualRouterData, &smithytraits.HTTPPayload{})
-
-	UpdateVirtualServiceInput_virtualServiceName = UpdateVirtualServiceInput.AddMember("virtualServiceName", _ServiceName, &smithytraits.HTTPLabel{})
-
-	UpdateVirtualServiceInput_meshName = UpdateVirtualServiceInput.AddMember("meshName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	UpdateVirtualServiceInput_spec = UpdateVirtualServiceInput.AddMember("spec", VirtualServiceSpec)
-
-	UpdateVirtualServiceInput_clientToken = UpdateVirtualServiceInput.AddMember("clientToken", smithyprelude.String)
-
-	UpdateVirtualServiceInput_meshOwner = UpdateVirtualServiceInput.AddMember("meshOwner", _AccountId, &smithytraits.HTTPQuery{Name: "meshOwner"})
-
-	UpdateVirtualServiceOutput_virtualService = UpdateVirtualServiceOutput.AddMember("virtualService", VirtualServiceData, &smithytraits.HTTPPayload{})
-
+const ns = "com.amazonaws.appmesh"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e3fI6,
+	euUMv,
+	eUf6d,
+	eo9e1,
+	eiUh1,
+	eRiCZ,
+	edcLi,
+	eqppK,
+	en4q1,
+	endYC,
+	euqug,
+	eAAxb,
+	eh7wm,
+	e4xa7,
+	e4FWg,
+	eQIqa,
+	ea1m4,
+	eDN4i,
+	eMFn5,
+	eXOxG,
+	e5aqg,
+	eiwAw,
+	eGe9n,
+	el2y5,
+	eM9Sf,
+	ekeft,
+	edhq0,
+	eOesM,
+	eygDF,
+	eTF9d,
+	edZFM,
+	eYNXs,
+	eGTFt,
+	eHwXa,
+	e8bRn,
+	e9QVK,
+	e2e1i,
+	eyGyS,
+	e9uvj,
+	evpnb, ej2OS,
+	eB6R6,
+	ec9eP,
+	eB9G7, egyzp, ek2zw,
+	eTVQm,
+	eeblE, ejawq,
+	eadzK,
+	eATjN,
+	eFcuu, eJLfF, e7GWH, eA5p4, eCngi,
+	eODq0, eCZZy,
+	e1kz8, eTPFp,
+	eQE0q, eoA3u,
+	efMKj, e1v8B,
+	eUQyX, eZw5Q,
+	eJGNm, eGSbp,
+	eqhvG, e1jEL, eHGD5, enqs7, eFi1i,
+	eWseD, eus05, e5nJx,
+	erXRE, eXdI4,
+	eV5xY,
+	enSd8,
+	eKymZ, exskp, eOQ2i, e7bl5,
+	e1XJ7, edEzx, e16tY,
+	eqq1p,
+	e4emy,
+	eb3U0, eT6ly,
+	e11Qx,
+	eNcGw,
+	eJ2ws, eWiPZ, eKnFg,
+	evDVM,
+	ejwP3, euAIt,
+	eJfEa, e0JXH, ekmTr, eZxXF, eXCzq, eMpSc, ecLaY,
+	e5hPl, ex6Q2, esYPC,
+	e4pE1, eMQHW,
+	e2FgB, eapOy,
+	e4uio,
+	eK7JO, e1FZe, eG7fL, eFeq0, eiL6a, eLbCb, eC14t, el7W0, ePder, e4WQj,
+	eo0cX, e08DA, eV01q, eQffN, eV2vG,
+	eQCO3, el39M,
+	ekDOV,
+	eF6Ui, e0SkS, eJICa,
+	eYeNQ, e99AC,
+	e1me0, ehIjk, ekFSt,
+	eTfc2, eph2p, eFtSM,
+	e7RaC, e4pC8, ecZtw, eX9bL, eJkVS,
+	epfAm, eD64E, eYlID, e8hpk,
+	eIjJZ, e2fLq,
+	eg9Mf, exafe,
+	ecR0F, egrQx, eFb6v, eosqk, eDW69, eFID8,
+	eMK6i, eU7Sk, eZ33u, e9Tfk, eigvD, eoTpo,
+	eBq2T,
+	eq2wq, eLQt3,
+	eZVkx, egF0y, eN2eH, e50VT, e2vYH,
+	eMmRj, e1cGP,
+	eKiVC, eoUbI, e9sPO, esIG9, eqcf5,
+	e09z6, eYLiS, ecQjh, eYUvL,
+	eU2Bu, etNKd,
+	eQKea, eNgHD, e8OPn, eziQU, ep11y, enKvM,
+	ePF7M, eHZio, e0paZ,
+	eFfAf,
+	eGkdB, eGXRf, eKxvn, e31qE, eySa0, ejsGY,
+	esSmG,
+	ePm3s,
+	erREf, exILm, eXivO, eXVHX, ePRmp, eu65d, e1nge, eaCzb,
+	ebFML,
+	eYL6a,
+	e55xb,
+	ebJrK, e0XoA, etEKz,
+	ePPfX, eCSmC, eFbXG,
+	e9Jpn, efhbo, ex9xI, eupGA,
+	eEXrN, ea2HO,
+	ezz1D, e4OF0, eujKX, esjfO, ee31v, e4WKc, eRgeR, e0mH3,
+	emg4j, es4LN,
+	eqhD3,
+	eVGU2, eM8R5, egf3v,
+	eyNUp, eGok4, exuRi, eyd8X,
+	eCNrc,
+	eyJqk,
+	eDz7z, es6pd, eSG5q,
+	e9ML5,
+	eYBYl, eoxBN, eqghZ,
+	eRVM6, eFnwe,
+	e1yJt, exGiF, ealPD, eMglq, eTjUn,
+	eTpV7,
+	eK5Xw, eg22h,
+	eL1jn, eSJCI, ey4Vr, eJtxF, eUGYg,
+	er9jd, eNYDg,
+	eJ1BT, eN0wU, edOZH, en5Xd,
+	eS748, esEud,
+	e5ody, eosJV, ePtAB, eH6Uq, eDNxV, es3jb, eE91Y, ev4Vm,
+	eYrR1,
+	eGC5B, enjD7, e7oBY,
+	eZcOk, eDiXP,
+	eTyp6,
+	e90wx, eYrJb,
+	eJovJ, eHOYN, e7ZgE,
+	eNprw,
+	e8mZB,
+	eeC8n, ejZ9s,
+	e4c1m, ehS5C, eIgDS, euEXR, eQvDN, elQuk, eI9l3,
+	e9nOE,
+	erk4k, eNF1J,
+	erTuD, e71Nl, ejh5Z, e5Ehn, eV0hv,
+	e6plI, e7xT1, egatx, eNEEH,
+	eiHJ1, eMNTP,
+	eqcVc, eOD4S, eiM9a, eJ8CX,
+	eRRRm, eKhzI, epRzd,
+	eWwlU,
+	eT9A1, eDza6,
+	e3qw9, e9Nik, e44Rq,
+	eNi4B, eTp8s, eXhpy,
+	e81Ie,
+	euwBO,
+	ea1yB,
+	eWsRy,
+	eMbOK,
+	eNBPB,
+	e4RtX,
+	e2R4D, e5CRi,
+	eFrg0, exTD8, eCeXc,
+	ezsBw, eehzE, esh4L,
+	ewRJD,
+	eKZ8f,
+	eSmkg,
+	eYsXQ,
+	ePicO, eaYdO, e9Pr7, eGk8r, et3eO,
+	erzPF, eS2Aq,
+	eweW1, eHJyT, e8BEl, eF1na, eBFWd, eH3Rl, evrKw, euKih,
+	ePC8Y, eU7fg,
+	eRmdY, eeN0L, eXhDf,
+	eFsU4, er9Dn,
+	eF823,
+	eO7HL,
+	eoXX2, eQXVR,
+	etDLq, e9JhZ, exUZJ, e61lb, eyYw6,
+	eiTbb,
+	e1dIs,
+	eGelt,
+	e6RvS, ehlQq, eO3rE,
+	e6r39,
+	eaMDJ,
+	eTu8J, e9pT2,
+	eljlo, ex1Vp,
+	eJBEf,
+	eLBAp, esgjQ,
+	eTLMg, eiPmR, eeQRd, e9Tmn, eTBUv, eFICz, eQilk, eXpjd,
+	eSKtp,
+	ek99Q, ea69U, ec8Jl, erTfq, eu3Fi, erWnn, e85RX,
+	ePI7h, eDbJJ,
+	esKYu,
+	eUVRL, epPrO, eFSDa, erZa7, e2N5u, ewnjW, eIrFv, e1nmL, eu0KW, eEKq8,
+	e0ZKO, ea7HJ, emaja, eonAH, ekdfL, ebRBE,
+	es2OQ, eFBzf,
+	ezVHs,
+	eo8Vq,
+	eh26d, e3bWC, eXgTf,
+	enNyI,
+	eywKk, elNco,
+	ehpaD,
+	e9MhB, eKguK,
+	eIcay, e2Jzb,
+	eZGeQ, e1hzz,
+	edGZC,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eaejB, ealTh, euOcY,
+	eis0l,
+	eH8rv,
+	eRhV4,
+	e0Pky, eYRQ7,
+	eiP00, eMw1J, ef6ME, efPrF,
+	efZsx, embcY,
+	e8mbS, eGuGt,
+	exdSZ, eW57Z,
+	e1oTb,
+	ek9N1, edIUX, eZij7,
+	eaqIV, e9qGf,
+	ezcUo, eODeS,
+	eNpZS, erxYK,
+	esyVW, eWcDR, efrvV, ekiGP,
+	erBxz, eYs1K,
+	eMPOC, ej1Vo,
+	e8UY4, efQf3,
+	eZtBs, ea1Nx,
+	eQ92Z, edQW3,
+	eGPTg, eeRRJ,
+	efFb5, ejm3D, eYJkx, emBnI, eONA6,
+	erdoU, efSrw, efcWp,
+	eyDEa, eGNEE, eXxEb, elwk9,
+	eOX1h, eIH7O, eP263, eIFgs, eqQL3, eeKCz,
+	eamuE, eXuI0, eUQC1,
+	eJznG, eo53k,
+	eNeIo,
+	edbyU, esFx4, eWN2Z, enhqt, eabZ6, ebntK, eL42L, eWRac,
+	eBLGb,
+	e2Q4n,
+	e0wkb, eJwVm,
+	eJFZM, eUpYP, eewkR,
+	eoMvs, euNRz,
+	et7Dk, eg1Oj, eqZt0, e2H2l, eqmD3,
+	ey9VF, elH61,
+	ehRpo, eIIwA, esxW3, e2kSy,
+	eadiq, e9jGv,
+	eFz3P, e5jpY, eozzt, evZDJ,
+	eL3Ma, eSJdc, e7gSQ,
+	ej2Gr,
+	eFEo1, eNB7I,
+	em1tx, emqnt, e9bG6,
+	edEtH, eq8fW, eLWGx,
+	ePvrt, ebRXS,
+	epceM, eFEvV, eEeRA,
+	eEz64,
+	egbxU, eF9eA, e3Jsq, ep3HM, e9TVe, eVJVy, eSB32, eSkyn, eIhSn,
+	ePMbv,
+	ebWsu, ekU0v, e9iMi, e01dM,
+	epte8, eh5pN,
+	eMcjv,
+	e9Lgu, eHhxw, eVDxL,
+	ezTQy, ez7hE,
+	eNMAk, epbdL,
+	eBIfW, eDSVq,
+	eyvxf, e9oXL, eL9Pk, eS9X8,
+	ejOJ4, eWkm8, e3B0u, ekKTc, e6Cqd,
+	eul9C, evv31, eJ0Wj, euh7Q, edId9, eyDkv,
+	eQtI9, eBzyf,
+	eFHIR, eXVZo,
+	eNOhF, eTleH, eyZD8,
+	eaE7T, e1RqH,
+	eFCyp, e3SA3, eDcl1, ep1eA, e5jm3, e7W1M, ezzaj, eRkrb, ewqpe,
+	eECw1, e1lFA,
+	eLWHI, eNDkc, exOBg, eg9Zo, egTGx, e3HY9,
+	eK0BG, e47fd,
+	eUK8F,
+	eh9fS, e1rrS,
+	eFhOU, en0YX, etusU, eKQYI, eBKeU, eFFqR,
+	elMFx, elS6t,
+	eTCpb, epswE,
+	eEghu, esY9c,
+	e1lBi, eW47s, eKneX, esi5F, ergKP, ezR06, eRJIe, e4EVA, e4u1h,
+	e2CKm, e7yJf,
+	e3C8V, enkek,
+	ezvE2, eJ5FE,
+	e5SfJ,
+	etWnm, eAJO8, eU9eA,
+	eTVSk, escyY, eLrqX, eJDjU, eLVwf, eS5BV,
+	ebojq, evgLz,
+	esl0t, eJkV0, ehgeX,
+	er6i1, e4I5e, e6GsH, eCjQj, eUEMy, eDNks, etXNM, e5kCe, eedGv,
+	eYzPm, eA10J,
+	ekqrZ, ebyOz,
+	erCXx,
+	e3XEm, eUWBm, e1ktC, efyyB,
+	eKENP, eli8z,
+	eHA9B, enU3V, ebYpy, eCf6g, eTlyf, e6RXq, eWGDg, eQaMV,
+	et7WK, elrMz,
+	e3g6E, elkiN, evmTy, evb17, e3rA0,
+	e1GZ7, ey8cB,
+	e0Eqy, ehcbi, e6p2z, eWKEQ, ehMdK, e7rru, eTo39, ej97m,
+	e6SBX, eVBTB,
+	eMRJY, ereVr, e50wx, etemi, ejmaF, eU0rE, eEuPS,
+	eVhCS, ecuxy,
+	ewx4O, e4U4w, e5vVI, eSvfR, egiNx, eWBzj, eU05X,
+	eteEZ, ejLTY,
+	eZsCg, eDOXz, eXoRw, enYxj, e8heg, eIHhY, eF7eg,
+	erHis, eazwY,
+	eDICE, eKhJd, ePtjq, ecZMZ, e9OsK, ecuAT, eWe49,
+	eQQWF, eS4p2,
+	e1Qp1, eKWVG, eOVxK, esXt0, e7AGb,
+	eSl0Y, eJUjY,
+	e80wu, earZc,
+	eZu69, eiM9Q,
+	eiox0, en8w3, efsBd, eWBCX, embyt,
+	erc5r, eTNtc,
+	enaMt, eh9mM, eG86k, eecno,
+	ec3Xm, ejzeL,
+	esnfM, eOW8K, eQTUw, e5Vqg,
+	erazx, eZ8s8,
+	eFd9L, eBy1S, eVzhd, eldgx,
+	e4bzr, enoQC,
+	eWIFu, eIAxK, eUVIm, e0n1w,
+	eZVYY, ePM1g,
+	ev1az, ed1z9, exyUg, exFgp, eyr0x,
+	eJSh3, erexu,
+	em7lm, eivm3, eZ3lw,
+	eS7pZ, enWPq,
+	eh97C, erHhc, eL2Tw, ejnj2, eo2Wc,
+	e41Ec, egtDJ,
+	ezHAD, eJ5Vr, edMQq, eyd3x,
+	ewMYI, eIcT2,
+	eYJ80, ePbT2, eahcr, eRfvm,
+	ebNaA, ejgGQ,
+	ebcx1, eDlMh, eIekJ, eLmTL,
+	e3U1I, eAfZy,
+	e4nDD, esgXn, eRXOY, eOKi4,
+	ebMDi, e3GZA,
+	el2by, eDtHq, eNXLk, eKiqB, e03A8, eFtGb,
+	eW4Xs, ey9AV, eFE3o,
+	eTqbb, enQoq, e3g6S,
+	eZLUu, eFQGo, eqGv1,
+	eLaaq, ec2sP, eY3hg, eNETv, eI9FQ, enka6,
+	eDv7U, etNgN, enbJI,
+	eICp0, ebcjk, e6PqP, ethZ1,
+	e1Zyj, e1hHY, e6Yj2,
+	e75RR, eZxSZ, ebq5y, eALpQ, ePIHt,
+	ezn5r, exx2E, eCyOG,
+	eHwuk, etK4V, eP9PD, e4tMq, euvN6,
+	ecCLU, ewiXc, ex4hy,
+	eiLNS, e3S2k, eYYWI, eD7HR, egJVI,
+	eilYD, eypzL, eqn3c,
+	eyCCx, eEdrO, ecWh4, eMaEH, e5J4O,
+	eIbkl, eilkK, eoszT,
+	eC116, esAPj, eYvO8,
+	eSplO,
+	esgWv, era5Z, etH3x,
+	eXYR6,
+	ePbTR, eop2Y, epYjE, eHbjx, eZUkB, emcx5, eqsil,
+	e1LKF, enZzT,
+	ePOxJ, ejPmG, eQN3m, eVoKN,
+	elCJ4, eVVrK,
+	e9AyL, emjoF, eoP5U, egQVZ, exJK3, eOcey, eSXd2,
+	ecSaJ, eGDpX,
+	eKBDU, ecLdj, eAUrI, e8yiC, eTVYG, evHrS,
+	ewQW5, eZob4,
+	eCye8, e0t0I, evc1U, e0sCs, eM4Yl, e341o,
+	enckR, eswAP,
+	epZiv, e4Cnx, eVXFW, eYw8F, einL6, e7qIw,
+	edgvR, ePdDG,
+	ePeRc, e6OUb, eBX9d, eGj5P, emYXs, eiYB4,
+	e316N, eOwBq smithy.SchemaExtensions
+
+var i3fI6 = n("CreateGatewayRoute")
+var iuUMv = n("CreateMesh")
+var iUf6d = n("CreateRoute")
+var io9e1 = n("CreateVirtualGateway")
+var iiUh1 = n("CreateVirtualNode")
+var iRiCZ = n("CreateVirtualRouter")
+var idcLi = n("CreateVirtualService")
+var iqppK = n("DeleteGatewayRoute")
+var in4q1 = n("DeleteMesh")
+var indYC = n("DeleteRoute")
+var iuqug = n("DeleteVirtualGateway")
+var iAAxb = n("DeleteVirtualNode")
+var ih7wm = n("DeleteVirtualRouter")
+var i4xa7 = n("DeleteVirtualService")
+var i4FWg = n("DescribeGatewayRoute")
+var iQIqa = n("DescribeMesh")
+var ia1m4 = n("DescribeRoute")
+var iDN4i = n("DescribeVirtualGateway")
+var iMFn5 = n("DescribeVirtualNode")
+var iXOxG = n("DescribeVirtualRouter")
+var i5aqg = n("DescribeVirtualService")
+var iiwAw = n("ListGatewayRoutes")
+var iGe9n = n("ListMeshes")
+var il2y5 = n("ListRoutes")
+var iM9Sf = n("ListTagsForResource")
+var ikeft = n("ListVirtualGateways")
+var idhq0 = n("ListVirtualNodes")
+var iOesM = n("ListVirtualRouters")
+var iygDF = n("ListVirtualServices")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iYNXs = n("UpdateGatewayRoute")
+var iGTFt = n("UpdateMesh")
+var iHwXa = n("UpdateRoute")
+var i8bRn = n("UpdateVirtualGateway")
+var i9QVK = n("UpdateVirtualNode")
+var i2e1i = n("UpdateVirtualRouter")
+var iyGyS = n("UpdateVirtualService")
+var i9uvj = n("AppMesh")
+var ivpnb = n("AccessLog")
+var iB6R6 = n("AccountId")
+var ic9eP = n("Arn")
+var iB9G7 = n("AwsCloudMapInstanceAttribute")
+var iTVQm = n("AwsCloudMapInstanceAttributeKey")
+var ieblE = n("AwsCloudMapInstanceAttributes")
+var iadzK = n("AwsCloudMapInstanceAttributeValue")
+var iATjN = n("AwsCloudMapName")
+var iFcuu = n("AwsCloudMapServiceDiscovery")
+var iODq0 = n("Backend")
+var i1kz8 = n("BackendDefaults")
+var iQE0q = n("Backends")
+var ifMKj = n("BadRequestException")
+var iUQyX = n("CertificateAuthorityArns")
+var iJGNm = n("ClientPolicy")
+var iqhvG = n("ClientPolicyTls")
+var iWseD = n("ClientTlsCertificate")
+var irXRE = n("ConflictException")
+var iV5xY = n("DefaultGatewayRouteRewrite")
+var inSd8 = n("DnsResponseType")
+var iKymZ = n("DnsServiceDiscovery")
+var i1XJ7 = n("Duration")
+var iqq1p = n("DurationUnit")
+var i4emy = n("DurationValue")
+var ib3U0 = n("EgressFilter")
+var i11Qx = n("EgressFilterType")
+var iNcGw = n("ExactHostName")
+var iJ2ws = n("FileAccessLog")
+var ivDVM = n("FilePath")
+var ijwP3 = n("ForbiddenException")
+var iJfEa = n("GatewayRouteData")
+var i5hPl = n("GatewayRouteHostnameMatch")
+var i4pE1 = n("GatewayRouteHostnameRewrite")
+var i2FgB = n("GatewayRouteList")
+var i4uio = n("GatewayRoutePriority")
+var iK7JO = n("GatewayRouteRef")
+var io0cX = n("GatewayRouteSpec")
+var iQCO3 = n("GatewayRouteStatus")
+var ikDOV = n("GatewayRouteStatusCode")
+var iF6Ui = n("GatewayRouteTarget")
+var iYeNQ = n("GatewayRouteVirtualService")
+var i1me0 = n("GrpcGatewayRoute")
+var iTfc2 = n("GrpcGatewayRouteAction")
+var i7RaC = n("GrpcGatewayRouteMatch")
+var ipfAm = n("GrpcGatewayRouteMetadata")
+var iIjJZ = n("GrpcGatewayRouteMetadataList")
+var ig9Mf = n("GrpcGatewayRouteRewrite")
+var icR0F = n("GrpcMetadataMatchMethod")
+var iMK6i = n("GrpcRetryPolicy")
+var iBq2T = n("GrpcRetryPolicyEvent")
+var iq2wq = n("GrpcRetryPolicyEvents")
+var iZVkx = n("GrpcRoute")
+var iMmRj = n("GrpcRouteAction")
+var iKiVC = n("GrpcRouteMatch")
+var i09z6 = n("GrpcRouteMetadata")
+var iU2Bu = n("GrpcRouteMetadataList")
+var iQKea = n("GrpcRouteMetadataMatchMethod")
+var iPF7M = n("GrpcTimeout")
+var iFfAf = n("HeaderMatch")
+var iGkdB = n("HeaderMatchMethod")
+var isSmG = n("HeaderName")
+var iPm3s = n("HealthCheckIntervalMillis")
+var irREf = n("HealthCheckPolicy")
+var ibFML = n("HealthCheckThreshold")
+var iYL6a = n("HealthCheckTimeoutMillis")
+var i55xb = n("Hostname")
+var ibJrK = n("HttpGatewayRoute")
+var iPPfX = n("HttpGatewayRouteAction")
+var i9Jpn = n("HttpGatewayRouteHeader")
+var iEXrN = n("HttpGatewayRouteHeaders")
+var izz1D = n("HttpGatewayRouteMatch")
+var img4j = n("HttpGatewayRoutePathRewrite")
+var iqhD3 = n("HttpGatewayRoutePrefix")
+var iVGU2 = n("HttpGatewayRoutePrefixRewrite")
+var iyNUp = n("HttpGatewayRouteRewrite")
+var iCNrc = n("HttpMethod")
+var iyJqk = n("HttpPathExact")
+var iDz7z = n("HttpPathMatch")
+var i9ML5 = n("HttpPathRegex")
+var iYBYl = n("HttpQueryParameter")
+var iRVM6 = n("HttpQueryParameters")
+var i1yJt = n("HttpRetryPolicy")
+var iTpV7 = n("HttpRetryPolicyEvent")
+var iK5Xw = n("HttpRetryPolicyEvents")
+var iL1jn = n("HttpRoute")
+var ir9jd = n("HttpRouteAction")
+var iJ1BT = n("HttpRouteHeader")
+var iS748 = n("HttpRouteHeaders")
+var i5ody = n("HttpRouteMatch")
+var iYrR1 = n("HttpScheme")
+var iGC5B = n("HttpTimeout")
+var iZcOk = n("InternalServerErrorException")
+var iTyp6 = n("IpPreference")
+var i90wx = n("JsonFormat")
+var iJovJ = n("JsonFormatRef")
+var iNprw = n("JsonKey")
+var i8mZB = n("JsonValue")
+var ieC8n = n("LimitExceededException")
+var i4c1m = n("Listener")
+var i9nOE = n("ListenerPort")
+var irk4k = n("Listeners")
+var irTuD = n("ListenerTimeout")
+var i6plI = n("ListenerTls")
+var iiHJ1 = n("ListenerTlsAcmCertificate")
+var iqcVc = n("ListenerTlsCertificate")
+var iRRRm = n("ListenerTlsFileCertificate")
+var iWwlU = n("ListenerTlsMode")
+var iT9A1 = n("ListenerTlsSdsCertificate")
+var i3qw9 = n("ListenerTlsValidationContext")
+var iNi4B = n("ListenerTlsValidationContextTrust")
+var i81Ie = n("ListGatewayRoutesLimit")
+var iuwBO = n("ListMeshesLimit")
+var ia1yB = n("ListRoutesLimit")
+var iWsRy = n("ListVirtualGatewaysLimit")
+var iMbOK = n("ListVirtualNodesLimit")
+var iNBPB = n("ListVirtualRoutersLimit")
+var i4RtX = n("ListVirtualServicesLimit")
+var i2R4D = n("Logging")
+var iFrg0 = n("LoggingFormat")
+var izsBw = n("MatchRange")
+var iwRJD = n("MaxConnections")
+var iKZ8f = n("MaxPendingRequests")
+var iSmkg = n("MaxRequests")
+var iYsXQ = n("MaxRetries")
+var iPicO = n("MeshData")
+var irzPF = n("MeshList")
+var iweW1 = n("MeshRef")
+var iPC8Y = n("MeshServiceDiscovery")
+var iRmdY = n("MeshSpec")
+var iFsU4 = n("MeshStatus")
+var iF823 = n("MeshStatusCode")
+var iO7HL = n("MethodName")
+var ioXX2 = n("NotFoundException")
+var itDLq = n("OutlierDetection")
+var iiTbb = n("OutlierDetectionMaxEjectionPercent")
+var i1dIs = n("OutlierDetectionMaxServerErrors")
+var iGelt = n("PercentInt")
+var i6RvS = n("PortMapping")
+var i6r39 = n("PortNumber")
+var iaMDJ = n("PortProtocol")
+var iTu8J = n("PortSet")
+var iljlo = n("QueryParameterMatch")
+var iJBEf = n("QueryParameterName")
+var iLBAp = n("ResourceInUseException")
+var iTLMg = n("ResourceMetadata")
+var iSKtp = n("ResourceName")
+var ik99Q = n("RouteData")
+var iPI7h = n("RouteList")
+var isKYu = n("RoutePriority")
+var iUVRL = n("RouteRef")
+var i0ZKO = n("RouteSpec")
+var is2OQ = n("RouteStatus")
+var izVHs = n("RouteStatusCode")
+var io8Vq = n("SdsSecretName")
+var ih26d = n("ServiceDiscovery")
+var inNyI = n("ServiceName")
+var iywKk = n("ServiceUnavailableException")
+var ihpaD = n("SubjectAlternativeName")
+var i9MhB = n("SubjectAlternativeNameList")
+var iIcay = n("SubjectAlternativeNameMatchers")
+var iZGeQ = n("SubjectAlternativeNames")
+var idGZC = n("SuffixHostname")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iaejB = n("TagRef")
+var iis0l = n("TagsLimit")
+var iH8rv = n("TagValue")
+var iRhV4 = n("TcpRetryPolicyEvent")
+var i0Pky = n("TcpRetryPolicyEvents")
+var iiP00 = n("TcpRoute")
+var ifZsx = n("TcpRouteAction")
+var i8mbS = n("TcpRouteMatch")
+var ixdSZ = n("TcpTimeout")
+var i1oTb = n("TextFormat")
+var ik9N1 = n("TlsValidationContext")
+var iaqIV = n("TlsValidationContextAcmTrust")
+var izcUo = n("TlsValidationContextFileTrust")
+var iNpZS = n("TlsValidationContextSdsTrust")
+var isyVW = n("TlsValidationContextTrust")
+var irBxz = n("TooManyRequestsException")
+var iMPOC = n("TooManyTagsException")
+var i8UY4 = n("VirtualGatewayAccessLog")
+var iZtBs = n("VirtualGatewayBackendDefaults")
+var iQ92Z = n("VirtualGatewayCertificateAuthorityArns")
+var iGPTg = n("VirtualGatewayClientPolicy")
+var ifFb5 = n("VirtualGatewayClientPolicyTls")
+var irdoU = n("VirtualGatewayClientTlsCertificate")
+var iyDEa = n("VirtualGatewayConnectionPool")
+var iOX1h = n("VirtualGatewayData")
+var iamuE = n("VirtualGatewayFileAccessLog")
+var iJznG = n("VirtualGatewayGrpcConnectionPool")
+var iNeIo = n("VirtualGatewayHealthCheckIntervalMillis")
+var idbyU = n("VirtualGatewayHealthCheckPolicy")
+var iBLGb = n("VirtualGatewayHealthCheckThreshold")
+var i2Q4n = n("VirtualGatewayHealthCheckTimeoutMillis")
+var i0wkb = n("VirtualGatewayHttp2ConnectionPool")
+var iJFZM = n("VirtualGatewayHttpConnectionPool")
+var ioMvs = n("VirtualGatewayList")
+var it7Dk = n("VirtualGatewayListener")
+var iy9VF = n("VirtualGatewayListeners")
+var ihRpo = n("VirtualGatewayListenerTls")
+var iadiq = n("VirtualGatewayListenerTlsAcmCertificate")
+var iFz3P = n("VirtualGatewayListenerTlsCertificate")
+var iL3Ma = n("VirtualGatewayListenerTlsFileCertificate")
+var ij2Gr = n("VirtualGatewayListenerTlsMode")
+var iFEo1 = n("VirtualGatewayListenerTlsSdsCertificate")
+var im1tx = n("VirtualGatewayListenerTlsValidationContext")
+var idEtH = n("VirtualGatewayListenerTlsValidationContextTrust")
+var iPvrt = n("VirtualGatewayLogging")
+var ipceM = n("VirtualGatewayPortMapping")
+var iEz64 = n("VirtualGatewayPortProtocol")
+var igbxU = n("VirtualGatewayRef")
+var iPMbv = n("VirtualGatewaySdsSecretName")
+var ibWsu = n("VirtualGatewaySpec")
+var ipte8 = n("VirtualGatewayStatus")
+var iMcjv = n("VirtualGatewayStatusCode")
+var i9Lgu = n("VirtualGatewayTlsValidationContext")
+var izTQy = n("VirtualGatewayTlsValidationContextAcmTrust")
+var iNMAk = n("VirtualGatewayTlsValidationContextFileTrust")
+var iBIfW = n("VirtualGatewayTlsValidationContextSdsTrust")
+var iyvxf = n("VirtualGatewayTlsValidationContextTrust")
+var ijOJ4 = n("VirtualNodeConnectionPool")
+var iul9C = n("VirtualNodeData")
+var iQtI9 = n("VirtualNodeGrpcConnectionPool")
+var iFHIR = n("VirtualNodeHttp2ConnectionPool")
+var iNOhF = n("VirtualNodeHttpConnectionPool")
+var iaE7T = n("VirtualNodeList")
+var iFCyp = n("VirtualNodeRef")
+var iECw1 = n("VirtualNodeServiceProvider")
+var iLWHI = n("VirtualNodeSpec")
+var iK0BG = n("VirtualNodeStatus")
+var iUK8F = n("VirtualNodeStatusCode")
+var ih9fS = n("VirtualNodeTcpConnectionPool")
+var iFhOU = n("VirtualRouterData")
+var ilMFx = n("VirtualRouterList")
+var iTCpb = n("VirtualRouterListener")
+var iEghu = n("VirtualRouterListeners")
+var i1lBi = n("VirtualRouterRef")
+var i2CKm = n("VirtualRouterServiceProvider")
+var i3C8V = n("VirtualRouterSpec")
+var izvE2 = n("VirtualRouterStatus")
+var i5SfJ = n("VirtualRouterStatusCode")
+var itWnm = n("VirtualServiceBackend")
+var iTVSk = n("VirtualServiceData")
+var ibojq = n("VirtualServiceList")
+var isl0t = n("VirtualServiceProvider")
+var ir6i1 = n("VirtualServiceRef")
+var iYzPm = n("VirtualServiceSpec")
+var ikqrZ = n("VirtualServiceStatus")
+var irCXx = n("VirtualServiceStatusCode")
+var i3XEm = n("WeightedTarget")
+var iKENP = n("WeightedTargets")
+var iHA9B = n("CreateGatewayRouteInput")
+var it7WK = n("CreateGatewayRouteOutput")
+var i3g6E = n("CreateMeshInput")
+var i1GZ7 = n("CreateMeshOutput")
+var i0Eqy = n("CreateRouteInput")
+var i6SBX = n("CreateRouteOutput")
+var iMRJY = n("CreateVirtualGatewayInput")
+var iVhCS = n("CreateVirtualGatewayOutput")
+var iwx4O = n("CreateVirtualNodeInput")
+var iteEZ = n("CreateVirtualNodeOutput")
+var iZsCg = n("CreateVirtualRouterInput")
+var irHis = n("CreateVirtualRouterOutput")
+var iDICE = n("CreateVirtualServiceInput")
+var iQQWF = n("CreateVirtualServiceOutput")
+var i1Qp1 = n("DeleteGatewayRouteInput")
+var iSl0Y = n("DeleteGatewayRouteOutput")
+var i80wu = n("DeleteMeshInput")
+var iZu69 = n("DeleteMeshOutput")
+var iiox0 = n("DeleteRouteInput")
+var irc5r = n("DeleteRouteOutput")
+var inaMt = n("DeleteVirtualGatewayInput")
+var ic3Xm = n("DeleteVirtualGatewayOutput")
+var isnfM = n("DeleteVirtualNodeInput")
+var irazx = n("DeleteVirtualNodeOutput")
+var iFd9L = n("DeleteVirtualRouterInput")
+var i4bzr = n("DeleteVirtualRouterOutput")
+var iWIFu = n("DeleteVirtualServiceInput")
+var iZVYY = n("DeleteVirtualServiceOutput")
+var iv1az = n("DescribeGatewayRouteInput")
+var iJSh3 = n("DescribeGatewayRouteOutput")
+var im7lm = n("DescribeMeshInput")
+var iS7pZ = n("DescribeMeshOutput")
+var ih97C = n("DescribeRouteInput")
+var i41Ec = n("DescribeRouteOutput")
+var izHAD = n("DescribeVirtualGatewayInput")
+var iwMYI = n("DescribeVirtualGatewayOutput")
+var iYJ80 = n("DescribeVirtualNodeInput")
+var ibNaA = n("DescribeVirtualNodeOutput")
+var ibcx1 = n("DescribeVirtualRouterInput")
+var i3U1I = n("DescribeVirtualRouterOutput")
+var i4nDD = n("DescribeVirtualServiceInput")
+var ibMDi = n("DescribeVirtualServiceOutput")
+var il2by = n("ListGatewayRoutesInput")
+var iW4Xs = n("ListGatewayRoutesOutput")
+var iTqbb = n("ListMeshesInput")
+var iZLUu = n("ListMeshesOutput")
+var iLaaq = n("ListRoutesInput")
+var iDv7U = n("ListRoutesOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var i75RR = n("ListVirtualGatewaysInput")
+var izn5r = n("ListVirtualGatewaysOutput")
+var iHwuk = n("ListVirtualNodesInput")
+var icCLU = n("ListVirtualNodesOutput")
+var iiLNS = n("ListVirtualRoutersInput")
+var iilYD = n("ListVirtualRoutersOutput")
+var iyCCx = n("ListVirtualServicesInput")
+var iIbkl = n("ListVirtualServicesOutput")
+var iC116 = n("TagResourceInput")
+var iSplO = n("TagResourceOutput")
+var isgWv = n("UntagResourceInput")
+var iXYR6 = n("UntagResourceOutput")
+var iPbTR = n("UpdateGatewayRouteInput")
+var i1LKF = n("UpdateGatewayRouteOutput")
+var iPOxJ = n("UpdateMeshInput")
+var ilCJ4 = n("UpdateMeshOutput")
+var i9AyL = n("UpdateRouteInput")
+var icSaJ = n("UpdateRouteOutput")
+var iKBDU = n("UpdateVirtualGatewayInput")
+var iwQW5 = n("UpdateVirtualGatewayOutput")
+var iCye8 = n("UpdateVirtualNodeInput")
+var inckR = n("UpdateVirtualNodeOutput")
+var ipZiv = n("UpdateVirtualRouterInput")
+var idgvR = n("UpdateVirtualRouterOutput")
+var iPeRc = n("UpdateVirtualServiceInput")
+var i316N = n("UpdateVirtualServiceOutput")
+var pString = p("String")
+var pBoolean = p("Boolean")
+var pLong = p("Long")
+var pTimestamp = p("Timestamp")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v20190125/meshes/{meshName}/virtualGateway/{virtualGatewayName}/gatewayRoutes",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v20190125/meshes",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v20190125/meshes/{meshName}/virtualRouter/{virtualRouterName}/routes",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v20190125/meshes/{meshName}/virtualGateways",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v20190125/meshes/{meshName}/virtualNodes",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v20190125/meshes/{meshName}/virtualRouters",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v20190125/meshes/{meshName}/virtualServices",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v20190125/meshes/{meshName}/virtualGateway/{virtualGatewayName}/gatewayRoutes/{gatewayRouteName}",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v20190125/meshes/{meshName}",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v20190125/meshes/{meshName}/virtualRouter/{virtualRouterName}/routes/{routeName}",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v20190125/meshes/{meshName}/virtualGateways/{virtualGatewayName}",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v20190125/meshes/{meshName}/virtualNodes/{virtualNodeName}",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v20190125/meshes/{meshName}/virtualRouters/{virtualRouterName}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v20190125/meshes/{meshName}/virtualServices/{virtualServiceName}",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v20190125/meshes/{meshName}/virtualGateway/{virtualGatewayName}/gatewayRoutes/{gatewayRouteName}",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v20190125/meshes/{meshName}",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v20190125/meshes/{meshName}/virtualRouter/{virtualRouterName}/routes/{routeName}",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v20190125/meshes/{meshName}/virtualGateways/{virtualGatewayName}",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v20190125/meshes/{meshName}/virtualNodes/{virtualNodeName}",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v20190125/meshes/{meshName}/virtualRouters/{virtualRouterName}",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v20190125/meshes/{meshName}/virtualServices/{virtualServiceName}",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v20190125/meshes/{meshName}/virtualGateway/{virtualGatewayName}/gatewayRoutes",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v20190125/meshes",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v20190125/meshes/{meshName}/virtualRouter/{virtualRouterName}/routes",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v20190125/tags",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v20190125/meshes/{meshName}/virtualGateways",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v20190125/meshes/{meshName}/virtualNodes",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v20190125/meshes/{meshName}/virtualRouters",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v20190125/meshes/{meshName}/virtualServices",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v20190125/tag",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v20190125/untag",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v20190125/meshes/{meshName}/virtualGateway/{virtualGatewayName}/gatewayRoutes/{gatewayRouteName}",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v20190125/meshes/{meshName}",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v20190125/meshes/{meshName}/virtualRouter/{virtualRouterName}/routes/{routeName}",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v20190125/meshes/{meshName}/virtualGateways/{virtualGatewayName}",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v20190125/meshes/{meshName}/virtualNodes/{virtualNodeName}",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v20190125/meshes/{meshName}/virtualRouters/{virtualRouterName}",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v20190125/meshes/{meshName}/virtualServices/{virtualServiceName}",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "meshOwner"}}, DirectMask: 0x10}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "limit"}}, DirectMask: 0x10}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceArn"}}, DirectMask: 0x10}
+
+var mvpnb = l(&sj2OS)
+var mB9G7 = l(&sgyzp, &sk2zw)
+var meblE = l(&sjawq)
+var mFcuu = l(&sJLfF, &s7GWH, &sA5p4, &sCngi)
+var mODq0 = l(&sCZZy)
+var m1kz8 = l(&sTPFp)
+var mQE0q = l(&soA3u)
+var mfMKj = l(&s1v8B)
+var mUQyX = l(&sZw5Q)
+var mJGNm = l(&sGSbp)
+var mqhvG = l(&s1jEL, &sHGD5, &snqs7, &sFi1i)
+var mWseD = l(&sus05, &s5nJx)
+var mrXRE = l(&sXdI4)
+var mKymZ = l(&sxskp, &sOQ2i, &s7bl5)
+var m1XJ7 = l(&sdEzx, &s16tY)
+var mb3U0 = l(&sT6ly)
+var mJ2ws = l(&sWiPZ, &sKnFg)
+var mjwP3 = l(&suAIt)
+var mJfEa = l(&s0JXH, &skmTr, &sZxXF, &sXCzq, &sMpSc, &scLaY)
+var m5hPl = l(&sx6Q2, &ssYPC)
+var m4pE1 = l(&sMQHW)
+var m2FgB = l(&sapOy)
+var mK7JO = lh(&hK7JO, &s1FZe, &sG7fL, &sFeq0, &siL6a, &sLbCb, &sC14t, &sl7W0, &sPder, &s4WQj)
+var mo0cX = l(&s08DA, &sV01q, &sQffN, &sV2vG)
+var mQCO3 = l(&sl39M)
+var mF6Ui = l(&s0SkS, &sJICa)
+var mYeNQ = l(&s99AC)
+var m1me0 = l(&shIjk, &skFSt)
+var mTfc2 = l(&sph2p, &sFtSM)
+var m7RaC = l(&s4pC8, &scZtw, &sX9bL, &sJkVS)
+var mpfAm = l(&sD64E, &sYlID, &s8hpk)
+var mIjJZ = l(&s2fLq)
+var mg9Mf = l(&sxafe)
+var mcR0F = l(&sgrQx, &sFb6v, &sosqk, &sDW69, &sFID8)
+var mMK6i = l(&sU7Sk, &sZ33u, &s9Tfk, &sigvD, &soTpo)
+var mq2wq = l(&sLQt3)
+var mZVkx = l(&sgF0y, &sN2eH, &s50VT, &s2vYH)
+var mMmRj = l(&s1cGP)
+var mKiVC = l(&soUbI, &s9sPO, &ssIG9, &sqcf5)
+var m09z6 = l(&sYLiS, &scQjh, &sYUvL)
+var mU2Bu = l(&stNKd)
+var mQKea = l(&sNgHD, &s8OPn, &sziQU, &sp11y, &snKvM)
+var mPF7M = l(&sHZio, &s0paZ)
+var mGkdB = l(&sGXRf, &sKxvn, &s31qE, &sySa0, &sjsGY)
+var mrREf = l(&sxILm, &sXivO, &sXVHX, &sPRmp, &su65d, &s1nge, &saCzb)
+var mbJrK = l(&s0XoA, &stEKz)
+var mPPfX = l(&sCSmC, &sFbXG)
+var m9Jpn = l(&sfhbo, &sx9xI, &supGA)
+var mEXrN = l(&sa2HO)
+var mzz1D = l(&s4OF0, &sujKX, &ssjfO, &se31v, &s4WKc, &sRgeR, &s0mH3)
+var mmg4j = l(&ss4LN)
+var mVGU2 = l(&sM8R5, &sgf3v)
+var myNUp = l(&sGok4, &sxuRi, &syd8X)
+var mDz7z = l(&ss6pd, &sSG5q)
+var mYBYl = l(&soxBN, &sqghZ)
+var mRVM6 = l(&sFnwe)
+var m1yJt = l(&sxGiF, &salPD, &sMglq, &sTjUn)
+var mK5Xw = l(&sg22h)
+var mL1jn = l(&sSJCI, &sy4Vr, &sJtxF, &sUGYg)
+var mr9jd = l(&sNYDg)
+var mJ1BT = l(&sN0wU, &sdOZH, &sn5Xd)
+var mS748 = l(&ssEud)
+var m5ody = l(&sosJV, &sPtAB, &sH6Uq, &sDNxV, &ss3jb, &sE91Y, &sv4Vm)
+var mGC5B = l(&snjD7, &s7oBY)
+var mZcOk = l(&sDiXP)
+var m90wx = l(&sYrJb)
+var mJovJ = l(&sHOYN, &s7ZgE)
+var meC8n = l(&sjZ9s)
+var m4c1m = l(&shS5C, &sIgDS, &suEXR, &sQvDN, &slQuk, &sI9l3)
+var mrk4k = l(&sNF1J)
+var mrTuD = l(&s71Nl, &sjh5Z, &s5Ehn, &sV0hv)
+var m6plI = l(&s7xT1, &sgatx, &sNEEH)
+var miHJ1 = l(&sMNTP)
+var mqcVc = l(&sOD4S, &siM9a, &sJ8CX)
+var mRRRm = l(&sKhzI, &spRzd)
+var mT9A1 = l(&sDza6)
+var m3qw9 = l(&s9Nik, &s44Rq)
+var mNi4B = l(&sTp8s, &sXhpy)
+var m2R4D = l(&s5CRi)
+var mFrg0 = l(&sxTD8, &sCeXc)
+var mzsBw = l(&sehzE, &ssh4L)
+var mPicO = l(&saYdO, &s9Pr7, &sGk8r, &st3eO)
+var mrzPF = l(&sS2Aq)
+var mweW1 = l(&sHJyT, &s8BEl, &sF1na, &sBFWd, &sH3Rl, &svrKw, &suKih)
+var mPC8Y = l(&sU7fg)
+var mRmdY = l(&seN0L, &sXhDf)
+var mFsU4 = l(&sr9Dn)
+var moXX2 = l(&sQXVR)
+var mtDLq = l(&s9JhZ, &sxUZJ, &s61lb, &syYw6)
+var m6RvS = l(&shlQq, &sO3rE)
+var mTu8J = l(&s9pT2)
+var mljlo = l(&sx1Vp)
+var mLBAp = l(&ssgjQ)
+var mTLMg = l(&siPmR, &seQRd, &s9Tmn, &sTBUv, &sFICz, &sQilk, &sXpjd)
+var mk99Q = l(&sa69U, &sc8Jl, &srTfq, &su3Fi, &srWnn, &s85RX)
+var mPI7h = l(&sDbJJ)
+var mUVRL = lh(&hUVRL, &spPrO, &sFSDa, &srZa7, &s2N5u, &swnjW, &sIrFv, &s1nmL, &su0KW, &sEKq8)
+var m0ZKO = l(&sa7HJ, &smaja, &sonAH, &skdfL, &sbRBE)
+var ms2OQ = l(&sFBzf)
+var mh26d = l(&s3bWC, &sXgTf)
+var mywKk = l(&slNco)
+var m9MhB = l(&sKguK)
+var mIcay = l(&s2Jzb)
+var mZGeQ = l(&s1hzz)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var maejB = l(&salTh, &suOcY)
+var m0Pky = l(&sYRQ7)
+var miP00 = l(&sMw1J, &sf6ME, &sfPrF)
+var mfZsx = l(&smbcY)
+var m8mbS = l(&sGuGt)
+var mxdSZ = l(&sW57Z)
+var mk9N1 = l(&sdIUX, &sZij7)
+var maqIV = l(&s9qGf)
+var mzcUo = l(&sODeS)
+var mNpZS = l(&srxYK)
+var msyVW = l(&sWcDR, &sfrvV, &skiGP)
+var mrBxz = l(&sYs1K)
+var mMPOC = l(&sj1Vo)
+var m8UY4 = l(&sfQf3)
+var mZtBs = l(&sa1Nx)
+var mQ92Z = l(&sdQW3)
+var mGPTg = l(&seRRJ)
+var mfFb5 = l(&sjm3D, &sYJkx, &smBnI, &sONA6)
+var mrdoU = l(&sfSrw, &sfcWp)
+var myDEa = l(&sGNEE, &sXxEb, &slwk9)
+var mOX1h = l(&sIH7O, &sP263, &sIFgs, &sqQL3, &seKCz)
+var mamuE = l(&sXuI0, &sUQC1)
+var mJznG = l(&so53k)
+var mdbyU = l(&ssFx4, &sWN2Z, &snhqt, &sabZ6, &sbntK, &sL42L, &sWRac)
+var m0wkb = l(&sJwVm)
+var mJFZM = l(&sUpYP, &sewkR)
+var moMvs = l(&suNRz)
+var mt7Dk = l(&sg1Oj, &sqZt0, &s2H2l, &sqmD3)
+var my9VF = l(&slH61)
+var mhRpo = l(&sIIwA, &ssxW3, &s2kSy)
+var madiq = l(&s9jGv)
+var mFz3P = l(&s5jpY, &sozzt, &svZDJ)
+var mL3Ma = l(&sSJdc, &s7gSQ)
+var mFEo1 = l(&sNB7I)
+var mm1tx = l(&smqnt, &s9bG6)
+var mdEtH = l(&sq8fW, &sLWGx)
+var mPvrt = l(&sbRXS)
+var mpceM = l(&sFEvV, &sEeRA)
+var mgbxU = l(&sF9eA, &s3Jsq, &sp3HM, &s9TVe, &sVJVy, &sSB32, &sSkyn, &sIhSn)
+var mbWsu = l(&skU0v, &s9iMi, &s01dM)
+var mpte8 = l(&sh5pN)
+var m9Lgu = l(&sHhxw, &sVDxL)
+var mzTQy = l(&sz7hE)
+var mNMAk = l(&spbdL)
+var mBIfW = l(&sDSVq)
+var myvxf = l(&s9oXL, &sL9Pk, &sS9X8)
+var mjOJ4 = l(&sWkm8, &s3B0u, &skKTc, &s6Cqd)
+var mul9C = l(&svv31, &sJ0Wj, &suh7Q, &sdId9, &syDkv)
+var mQtI9 = l(&sBzyf)
+var mFHIR = l(&sXVZo)
+var mNOhF = l(&sTleH, &syZD8)
+var maE7T = l(&s1RqH)
+var mFCyp = l(&s3SA3, &sDcl1, &sp1eA, &s5jm3, &s7W1M, &szzaj, &sRkrb, &swqpe)
+var mECw1 = l(&s1lFA)
+var mLWHI = l(&sNDkc, &sxOBg, &sg9Zo, &sgTGx, &s3HY9)
+var mK0BG = l(&s47fd)
+var mh9fS = l(&s1rrS)
+var mFhOU = l(&sn0YX, &stusU, &sKQYI, &sBKeU, &sFFqR)
+var mlMFx = l(&slS6t)
+var mTCpb = l(&spswE)
+var mEghu = l(&ssY9c)
+var m1lBi = l(&sW47s, &sKneX, &ssi5F, &srgKP, &szR06, &sRJIe, &s4EVA, &s4u1h)
+var m2CKm = l(&s7yJf)
+var m3C8V = l(&snkek)
+var mzvE2 = l(&sJ5FE)
+var mtWnm = l(&sAJO8, &sU9eA)
+var mTVSk = l(&sscyY, &sLrqX, &sJDjU, &sLVwf, &sS5BV)
+var mbojq = l(&svgLz)
+var msl0t = l(&sJkV0, &shgeX)
+var mr6i1 = l(&s4I5e, &s6GsH, &sCjQj, &sUEMy, &sDNks, &stXNM, &s5kCe, &sedGv)
+var mYzPm = l(&sA10J)
+var mkqrZ = l(&sbyOz)
+var m3XEm = l(&sUWBm, &s1ktC, &sfyyB)
+var mKENP = l(&sli8z)
+var mHA9B = l(&snU3V, &sbYpy, &sCf6g, &sTlyf, &s6RXq, &sWGDg, &sQaMV)
+var mt7WK = l(&slrMz)
+var m3g6E = l(&slkiN, &svmTy, &svb17, &s3rA0)
+var m1GZ7 = l(&sy8cB)
+var m0Eqy = l(&shcbi, &s6p2z, &sWKEQ, &shMdK, &s7rru, &sTo39, &sj97m)
+var m6SBX = l(&sVBTB)
+var mMRJY = l(&sreVr, &s50wx, &stemi, &sjmaF, &sU0rE, &sEuPS)
+var mVhCS = l(&scuxy)
+var mwx4O = l(&s4U4w, &s5vVI, &sSvfR, &sgiNx, &sWBzj, &sU05X)
+var mteEZ = l(&sjLTY)
+var mZsCg = l(&sDOXz, &sXoRw, &snYxj, &s8heg, &sIHhY, &sF7eg)
+var mrHis = l(&sazwY)
+var mDICE = l(&sKhJd, &sPtjq, &scZMZ, &s9OsK, &scuAT, &sWe49)
+var mQQWF = l(&sS4p2)
+var m1Qp1 = l(&sKWVG, &sOVxK, &ssXt0, &s7AGb)
+var mSl0Y = l(&sJUjY)
+var m80wu = l(&sarZc)
+var mZu69 = l(&siM9Q)
+var miox0 = l(&sn8w3, &sfsBd, &sWBCX, &smbyt)
+var mrc5r = l(&sTNtc)
+var mnaMt = l(&sh9mM, &sG86k, &secno)
+var mc3Xm = l(&sjzeL)
+var msnfM = l(&sOW8K, &sQTUw, &s5Vqg)
+var mrazx = l(&sZ8s8)
+var mFd9L = l(&sBy1S, &sVzhd, &sldgx)
+var m4bzr = l(&snoQC)
+var mWIFu = l(&sIAxK, &sUVIm, &s0n1w)
+var mZVYY = l(&sPM1g)
+var mv1az = l(&sd1z9, &sxyUg, &sxFgp, &syr0x)
+var mJSh3 = l(&srexu)
+var mm7lm = l(&sivm3, &sZ3lw)
+var mS7pZ = l(&snWPq)
+var mh97C = l(&srHhc, &sL2Tw, &sjnj2, &so2Wc)
+var m41Ec = l(&sgtDJ)
+var mzHAD = l(&sJ5Vr, &sdMQq, &syd3x)
+var mwMYI = l(&sIcT2)
+var mYJ80 = l(&sPbT2, &sahcr, &sRfvm)
+var mbNaA = l(&sjgGQ)
+var mbcx1 = l(&sDlMh, &sIekJ, &sLmTL)
+var m3U1I = l(&sAfZy)
+var m4nDD = l(&ssgXn, &sRXOY, &sOKi4)
+var mbMDi = l(&s3GZA)
+var ml2by = l(&sDtHq, &sNXLk, &sKiqB, &s03A8, &sFtGb)
+var mW4Xs = l(&sy9AV, &sFE3o)
+var mTqbb = l(&snQoq, &s3g6S)
+var mZLUu = l(&sFQGo, &sqGv1)
+var mLaaq = l(&sc2sP, &sY3hg, &sNETv, &sI9FQ, &snka6)
+var mDv7U = l(&stNgN, &snbJI)
+var mICp0 = l(&sbcjk, &s6PqP, &sthZ1)
+var m1Zyj = l(&s1hHY, &s6Yj2)
+var m75RR = l(&sZxSZ, &sbq5y, &sALpQ, &sPIHt)
+var mzn5r = l(&sxx2E, &sCyOG)
+var mHwuk = l(&stK4V, &sP9PD, &s4tMq, &suvN6)
+var mcCLU = l(&swiXc, &sx4hy)
+var miLNS = l(&s3S2k, &sYYWI, &sD7HR, &sgJVI)
+var milYD = l(&sypzL, &sqn3c)
+var myCCx = l(&sEdrO, &scWh4, &sMaEH, &s5J4O)
+var mIbkl = l(&silkK, &soszT)
+var mC116 = l(&ssAPj, &sYvO8)
+var msgWv = l(&sra5Z, &stH3x)
+var mPbTR = l(&sop2Y, &spYjE, &sHbjx, &sZUkB, &smcx5, &sqsil)
+var m1LKF = l(&snZzT)
+var mPOxJ = l(&sjPmG, &sQN3m, &sVoKN)
+var mlCJ4 = l(&sVVrK)
+var m9AyL = l(&smjoF, &soP5U, &sgQVZ, &sxJK3, &sOcey, &sSXd2)
+var mcSaJ = l(&sGDpX)
+var mKBDU = l(&scLdj, &sAUrI, &s8yiC, &sTVYG, &svHrS)
+var mwQW5 = l(&sZob4)
+var mCye8 = l(&s0t0I, &svc1U, &s0sCs, &sM4Yl, &s341o)
+var mnckR = l(&sswAP)
+var mpZiv = l(&s4Cnx, &sVXFW, &sYw8F, &sinL6, &s7qIw)
+var mdgvR = l(&sPdDG)
+var mPeRc = l(&s6OUb, &sBX9d, &sGj5P, &smYXs, &siYB4)
+var m316N = l(&sOwBq)
+
+var hK7JO = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	6, 5, 0, 0, 0, 9, 0, 2, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 7, 0, 0, 8, 0,
+	4, 0, 1, 0, 0, 0, 0, 0,
+}}
+var hUVRL = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	6, 0, 0, 8, 0, 0, 0, 5, 0, 0, 9, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+	7, 4, 1, 3, 0, 0, 0, 0,
+}}
+
+var s3fI6 = s(&i3fI6, nil, &t1, kO, &e3fI6)
+var suUMv = s(&iuUMv, nil, &t2, kO, &euUMv)
+var sUf6d = s(&iUf6d, nil, &t3, kO, &eUf6d)
+var so9e1 = s(&io9e1, nil, &t4, kO, &eo9e1)
+var siUh1 = s(&iiUh1, nil, &t5, kO, &eiUh1)
+var sRiCZ = s(&iRiCZ, nil, &t6, kO, &eRiCZ)
+var sdcLi = s(&idcLi, nil, &t7, kO, &edcLi)
+var sqppK = s(&iqppK, nil, &t8, kO, &eqppK)
+var sn4q1 = s(&in4q1, nil, &t9, kO, &en4q1)
+var sndYC = s(&indYC, nil, &t10, kO, &endYC)
+var suqug = s(&iuqug, nil, &t11, kO, &euqug)
+var sAAxb = s(&iAAxb, nil, &t12, kO, &eAAxb)
+var sh7wm = s(&ih7wm, nil, &t13, kO, &eh7wm)
+var s4xa7 = s(&i4xa7, nil, &t14, kO, &e4xa7)
+var s4FWg = s(&i4FWg, nil, &t15, kO, &e4FWg)
+var sQIqa = s(&iQIqa, nil, &t16, kO, &eQIqa)
+var sa1m4 = s(&ia1m4, nil, &t17, kO, &ea1m4)
+var sDN4i = s(&iDN4i, nil, &t18, kO, &eDN4i)
+var sMFn5 = s(&iMFn5, nil, &t19, kO, &eMFn5)
+var sXOxG = s(&iXOxG, nil, &t20, kO, &eXOxG)
+var s5aqg = s(&i5aqg, nil, &t21, kO, &e5aqg)
+var siwAw = s(&iiwAw, nil, &t22, kO, &eiwAw)
+var sGe9n = s(&iGe9n, nil, &t23, kO, &eGe9n)
+var sl2y5 = s(&il2y5, nil, &t24, kO, &el2y5)
+var sM9Sf = s(&iM9Sf, nil, &t25, kO, &eM9Sf)
+var skeft = s(&ikeft, nil, &t26, kO, &ekeft)
+var sdhq0 = s(&idhq0, nil, &t27, kO, &edhq0)
+var sOesM = s(&iOesM, nil, &t28, kO, &eOesM)
+var sygDF = s(&iygDF, nil, &t29, kO, &eygDF)
+var sTF9d = s(&iTF9d, nil, &t30, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t31, kO, &edZFM)
+var sYNXs = s(&iYNXs, nil, &t32, kO, &eYNXs)
+var sGTFt = s(&iGTFt, nil, &t33, kO, &eGTFt)
+var sHwXa = s(&iHwXa, nil, &t34, kO, &eHwXa)
+var s8bRn = s(&i8bRn, nil, &t35, kO, &e8bRn)
+var s9QVK = s(&i9QVK, nil, &t36, kO, &e9QVK)
+var s2e1i = s(&i2e1i, nil, &t37, kO, &e2e1i)
+var syGyS = s(&iyGyS, nil, &t38, kO, &eyGyS)
+var s9uvj = s(&i9uvj, nil, nil, kV, &e9uvj)
+var svpnb = s(&ivpnb, &mvpnb, nil, kU, &evpnb)
+var sj2OS = f("file", &iJ2ws, &mJ2ws, nil, kT, &ej2OS)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sB9G7 = s(&iB9G7, &mB9G7, nil, kT, &eB9G7)
+var sgyzp = f("key", &iTVQm, nil, nil, ks, &egyzp)
+var sk2zw = f("value", &iadzK, nil, nil, ks, &ek2zw)
+var sTVQm = s(&iTVQm, nil, nil, ks, &eTVQm)
+var seblE = s(&ieblE, &meblE, nil, kL, &eeblE)
+var sjawq = f("member", &iB9G7, &mB9G7, nil, kT, &ejawq)
+var sadzK = s(&iadzK, nil, nil, ks, &eadzK)
+var sATjN = s(&iATjN, nil, nil, ks, &eATjN)
+var sFcuu = s(&iFcuu, &mFcuu, nil, kT, &eFcuu)
+var sJLfF = f("namespaceName", &iATjN, nil, nil, ks, &eJLfF)
+var s7GWH = f("serviceName", &iATjN, nil, nil, ks, &e7GWH)
+var sA5p4 = f("attributes", &ieblE, &meblE, nil, kL, &eA5p4)
+var sCngi = f("ipPreference", &iTyp6, nil, nil, ks, &eCngi)
+var sODq0 = s(&iODq0, &mODq0, nil, kU, &eODq0)
+var sCZZy = f("virtualService", &itWnm, &mtWnm, nil, kT, &eCZZy)
+var s1kz8 = s(&i1kz8, &m1kz8, nil, kT, &e1kz8)
+var sTPFp = f("clientPolicy", &iJGNm, &mJGNm, nil, kT, &eTPFp)
+var sQE0q = s(&iQE0q, &mQE0q, nil, kL, &eQE0q)
+var soA3u = f("member", &iODq0, &mODq0, nil, kU, &eoA3u)
+var sfMKj = s(&ifMKj, &mfMKj, &t39, kT, &efMKj)
+var s1v8B = f("message", &pString, nil, nil, ks, &e1v8B)
+var sUQyX = s(&iUQyX, &mUQyX, nil, kL, &eUQyX)
+var sZw5Q = f("member", &ic9eP, nil, nil, ks, &eZw5Q)
+var sJGNm = s(&iJGNm, &mJGNm, nil, kT, &eJGNm)
+var sGSbp = f("tls", &iqhvG, &mqhvG, nil, kT, &eGSbp)
+var sqhvG = s(&iqhvG, &mqhvG, nil, kT, &eqhvG)
+var s1jEL = f("enforce", &pBoolean, nil, nil, kz, &e1jEL)
+var sHGD5 = f("ports", &iTu8J, &mTu8J, nil, kL, &eHGD5)
+var snqs7 = f("certificate", &iWseD, &mWseD, nil, kU, &enqs7)
+var sFi1i = f("validation", &ik9N1, &mk9N1, nil, kT, &eFi1i)
+var sWseD = s(&iWseD, &mWseD, nil, kU, &eWseD)
+var sus05 = f("file", &iRRRm, &mRRRm, nil, kT, &eus05)
+var s5nJx = f("sds", &iT9A1, &mT9A1, nil, kT, &e5nJx)
+var srXRE = s(&irXRE, &mrXRE, &t40, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var sV5xY = s(&iV5xY, nil, nil, ks, &eV5xY)
+var snSd8 = s(&inSd8, nil, nil, ks, &enSd8)
+var sKymZ = s(&iKymZ, &mKymZ, nil, kT, &eKymZ)
+var sxskp = f("hostname", &i55xb, nil, nil, ks, &exskp)
+var sOQ2i = f("responseType", &inSd8, nil, nil, ks, &eOQ2i)
+var s7bl5 = f("ipPreference", &iTyp6, nil, nil, ks, &e7bl5)
+var s1XJ7 = s(&i1XJ7, &m1XJ7, nil, kT, &e1XJ7)
+var sdEzx = f("value", &i4emy, nil, nil, kl, &edEzx)
+var s16tY = f("unit", &iqq1p, nil, nil, ks, &e16tY)
+var sqq1p = s(&iqq1p, nil, nil, ks, &eqq1p)
+var s4emy = s(&i4emy, nil, nil, kl, &e4emy)
+var sb3U0 = s(&ib3U0, &mb3U0, nil, kT, &eb3U0)
+var sT6ly = f("type", &i11Qx, nil, nil, ks, &eT6ly)
+var s11Qx = s(&i11Qx, nil, nil, ks, &e11Qx)
+var sNcGw = s(&iNcGw, nil, nil, ks, &eNcGw)
+var sJ2ws = s(&iJ2ws, &mJ2ws, nil, kT, &eJ2ws)
+var sWiPZ = f("path", &ivDVM, nil, nil, ks, &eWiPZ)
+var sKnFg = f("format", &iFrg0, &mFrg0, nil, kU, &eKnFg)
+var svDVM = s(&ivDVM, nil, nil, ks, &evDVM)
+var sjwP3 = s(&ijwP3, &mjwP3, &t41, kT, &ejwP3)
+var suAIt = f("message", &pString, nil, nil, ks, &euAIt)
+var sJfEa = s(&iJfEa, &mJfEa, nil, kT, &eJfEa)
+var s0JXH = f("meshName", &iSKtp, nil, nil, ks, &e0JXH)
+var skmTr = f("gatewayRouteName", &iSKtp, nil, nil, ks, &ekmTr)
+var sZxXF = f("virtualGatewayName", &iSKtp, nil, nil, ks, &eZxXF)
+var sXCzq = f("spec", &io0cX, &mo0cX, nil, kT, &eXCzq)
+var sMpSc = f("metadata", &iTLMg, &mTLMg, nil, kT, &eMpSc)
+var scLaY = f("status", &iQCO3, &mQCO3, nil, kT, &ecLaY)
+var s5hPl = s(&i5hPl, &m5hPl, nil, kT, &e5hPl)
+var sx6Q2 = f("exact", &iNcGw, nil, nil, ks, &ex6Q2)
+var ssYPC = f("suffix", &idGZC, nil, nil, ks, &esYPC)
+var s4pE1 = s(&i4pE1, &m4pE1, nil, kT, &e4pE1)
+var sMQHW = f("defaultTargetHostname", &iV5xY, nil, nil, ks, &eMQHW)
+var s2FgB = s(&i2FgB, &m2FgB, nil, kL, &e2FgB)
+var sapOy = f("member", &iK7JO, &mK7JO, nil, kT, &eapOy)
+var s4uio = s(&i4uio, nil, nil, ki, &e4uio)
+var sK7JO = s(&iK7JO, &mK7JO, nil, kT, &eK7JO)
+var s1FZe = f("meshName", &iSKtp, nil, nil, ks, &e1FZe)
+var sG7fL = f("gatewayRouteName", &iSKtp, nil, nil, ks, &eG7fL)
+var sFeq0 = f("virtualGatewayName", &iSKtp, nil, nil, ks, &eFeq0)
+var siL6a = f("meshOwner", &iB6R6, nil, nil, ks, &eiL6a)
+var sLbCb = f("resourceOwner", &iB6R6, nil, nil, ks, &eLbCb)
+var sC14t = f("arn", &ic9eP, nil, nil, ks, &eC14t)
+var sl7W0 = f("version", &pLong, nil, nil, kl, &el7W0)
+var sPder = f("createdAt", &pTimestamp, nil, nil, kt, &ePder)
+var s4WQj = f("lastUpdatedAt", &pTimestamp, nil, nil, kt, &e4WQj)
+var so0cX = s(&io0cX, &mo0cX, nil, kT, &eo0cX)
+var s08DA = f("priority", &i4uio, nil, nil, ki, &e08DA)
+var sV01q = f("httpRoute", &ibJrK, &mbJrK, nil, kT, &eV01q)
+var sQffN = f("http2Route", &ibJrK, &mbJrK, nil, kT, &eQffN)
+var sV2vG = f("grpcRoute", &i1me0, &m1me0, nil, kT, &eV2vG)
+var sQCO3 = s(&iQCO3, &mQCO3, nil, kT, &eQCO3)
+var sl39M = f("status", &ikDOV, nil, nil, ks, &el39M)
+var skDOV = s(&ikDOV, nil, nil, ks, &ekDOV)
+var sF6Ui = s(&iF6Ui, &mF6Ui, nil, kT, &eF6Ui)
+var s0SkS = f("virtualService", &iYeNQ, &mYeNQ, nil, kT, &e0SkS)
+var sJICa = f("port", &i9nOE, nil, nil, ki, &eJICa)
+var sYeNQ = s(&iYeNQ, &mYeNQ, nil, kT, &eYeNQ)
+var s99AC = f("virtualServiceName", &iSKtp, nil, nil, ks, &e99AC)
+var s1me0 = s(&i1me0, &m1me0, nil, kT, &e1me0)
+var shIjk = f("match", &i7RaC, &m7RaC, nil, kT, &ehIjk)
+var skFSt = f("action", &iTfc2, &mTfc2, nil, kT, &ekFSt)
+var sTfc2 = s(&iTfc2, &mTfc2, nil, kT, &eTfc2)
+var sph2p = f("target", &iF6Ui, &mF6Ui, nil, kT, &eph2p)
+var sFtSM = f("rewrite", &ig9Mf, &mg9Mf, nil, kT, &eFtSM)
+var s7RaC = s(&i7RaC, &m7RaC, nil, kT, &e7RaC)
+var s4pC8 = f("serviceName", &inNyI, nil, nil, ks, &e4pC8)
+var scZtw = f("hostname", &i5hPl, &m5hPl, nil, kT, &ecZtw)
+var sX9bL = f("metadata", &iIjJZ, &mIjJZ, nil, kL, &eX9bL)
+var sJkVS = f("port", &i9nOE, nil, nil, ki, &eJkVS)
+var spfAm = s(&ipfAm, &mpfAm, nil, kT, &epfAm)
+var sD64E = f("name", &isSmG, nil, nil, ks, &eD64E)
+var sYlID = f("invert", &pBoolean, nil, nil, kz, &eYlID)
+var s8hpk = f("match", &icR0F, &mcR0F, nil, kU, &e8hpk)
+var sIjJZ = s(&iIjJZ, &mIjJZ, nil, kL, &eIjJZ)
+var s2fLq = f("member", &ipfAm, &mpfAm, nil, kT, &e2fLq)
+var sg9Mf = s(&ig9Mf, &mg9Mf, nil, kT, &eg9Mf)
+var sxafe = f("hostname", &i4pE1, &m4pE1, nil, kT, &exafe)
+var scR0F = s(&icR0F, &mcR0F, nil, kU, &ecR0F)
+var sgrQx = f("exact", &iFfAf, nil, nil, ks, &egrQx)
+var sFb6v = f("regex", &iFfAf, nil, nil, ks, &eFb6v)
+var sosqk = f("range", &izsBw, &mzsBw, nil, kT, &eosqk)
+var sDW69 = f("prefix", &iFfAf, nil, nil, ks, &eDW69)
+var sFID8 = f("suffix", &iFfAf, nil, nil, ks, &eFID8)
+var sMK6i = s(&iMK6i, &mMK6i, nil, kT, &eMK6i)
+var sU7Sk = f("perRetryTimeout", &i1XJ7, &m1XJ7, nil, kT, &eU7Sk)
+var sZ33u = f("maxRetries", &iYsXQ, nil, nil, kl, &eZ33u)
+var s9Tfk = f("httpRetryEvents", &iK5Xw, &mK5Xw, nil, kL, &e9Tfk)
+var sigvD = f("tcpRetryEvents", &i0Pky, &m0Pky, nil, kL, &eigvD)
+var soTpo = f("grpcRetryEvents", &iq2wq, &mq2wq, nil, kL, &eoTpo)
+var sBq2T = s(&iBq2T, nil, nil, ks, &eBq2T)
+var sq2wq = s(&iq2wq, &mq2wq, nil, kL, &eq2wq)
+var sLQt3 = f("member", &iBq2T, nil, nil, ks, &eLQt3)
+var sZVkx = s(&iZVkx, &mZVkx, nil, kT, &eZVkx)
+var sgF0y = f("action", &iMmRj, &mMmRj, nil, kT, &egF0y)
+var sN2eH = f("match", &iKiVC, &mKiVC, nil, kT, &eN2eH)
+var s50VT = f("retryPolicy", &iMK6i, &mMK6i, nil, kT, &e50VT)
+var s2vYH = f("timeout", &iPF7M, &mPF7M, nil, kT, &e2vYH)
+var sMmRj = s(&iMmRj, &mMmRj, nil, kT, &eMmRj)
+var s1cGP = f("weightedTargets", &iKENP, &mKENP, nil, kL, &e1cGP)
+var sKiVC = s(&iKiVC, &mKiVC, nil, kT, &eKiVC)
+var soUbI = f("serviceName", &inNyI, nil, nil, ks, &eoUbI)
+var s9sPO = f("methodName", &iO7HL, nil, nil, ks, &e9sPO)
+var ssIG9 = f("metadata", &iU2Bu, &mU2Bu, nil, kL, &esIG9)
+var sqcf5 = f("port", &i9nOE, nil, nil, ki, &eqcf5)
+var s09z6 = s(&i09z6, &m09z6, nil, kT, &e09z6)
+var sYLiS = f("name", &isSmG, nil, nil, ks, &eYLiS)
+var scQjh = f("invert", &pBoolean, nil, nil, kz, &ecQjh)
+var sYUvL = f("match", &iQKea, &mQKea, nil, kU, &eYUvL)
+var sU2Bu = s(&iU2Bu, &mU2Bu, nil, kL, &eU2Bu)
+var stNKd = f("member", &i09z6, &m09z6, nil, kT, &etNKd)
+var sQKea = s(&iQKea, &mQKea, nil, kU, &eQKea)
+var sNgHD = f("exact", &iFfAf, nil, nil, ks, &eNgHD)
+var s8OPn = f("regex", &iFfAf, nil, nil, ks, &e8OPn)
+var sziQU = f("range", &izsBw, &mzsBw, nil, kT, &eziQU)
+var sp11y = f("prefix", &iFfAf, nil, nil, ks, &ep11y)
+var snKvM = f("suffix", &iFfAf, nil, nil, ks, &enKvM)
+var sPF7M = s(&iPF7M, &mPF7M, nil, kT, &ePF7M)
+var sHZio = f("perRequest", &i1XJ7, &m1XJ7, nil, kT, &eHZio)
+var s0paZ = f("idle", &i1XJ7, &m1XJ7, nil, kT, &e0paZ)
+var sFfAf = s(&iFfAf, nil, nil, ks, &eFfAf)
+var sGkdB = s(&iGkdB, &mGkdB, nil, kU, &eGkdB)
+var sGXRf = f("exact", &iFfAf, nil, nil, ks, &eGXRf)
+var sKxvn = f("regex", &iFfAf, nil, nil, ks, &eKxvn)
+var s31qE = f("range", &izsBw, &mzsBw, nil, kT, &e31qE)
+var sySa0 = f("prefix", &iFfAf, nil, nil, ks, &eySa0)
+var sjsGY = f("suffix", &iFfAf, nil, nil, ks, &ejsGY)
+var ssSmG = s(&isSmG, nil, nil, ks, &esSmG)
+var sPm3s = s(&iPm3s, nil, nil, kl, &ePm3s)
+var srREf = s(&irREf, &mrREf, nil, kT, &erREf)
+var sxILm = f("timeoutMillis", &iYL6a, nil, nil, kl, &exILm)
+var sXivO = f("intervalMillis", &iPm3s, nil, nil, kl, &eXivO)
+var sXVHX = f("protocol", &iaMDJ, nil, nil, ks, &eXVHX)
+var sPRmp = f("port", &i6r39, nil, nil, ki, &ePRmp)
+var su65d = f("path", &pString, nil, nil, ks, &eu65d)
+var s1nge = f("healthyThreshold", &ibFML, nil, nil, ki, &e1nge)
+var saCzb = f("unhealthyThreshold", &ibFML, nil, nil, ki, &eaCzb)
+var sbFML = s(&ibFML, nil, nil, ki, &ebFML)
+var sYL6a = s(&iYL6a, nil, nil, kl, &eYL6a)
+var s55xb = s(&i55xb, nil, nil, ks, &e55xb)
+var sbJrK = s(&ibJrK, &mbJrK, nil, kT, &ebJrK)
+var s0XoA = f("match", &izz1D, &mzz1D, nil, kT, &e0XoA)
+var stEKz = f("action", &iPPfX, &mPPfX, nil, kT, &etEKz)
+var sPPfX = s(&iPPfX, &mPPfX, nil, kT, &ePPfX)
+var sCSmC = f("target", &iF6Ui, &mF6Ui, nil, kT, &eCSmC)
+var sFbXG = f("rewrite", &iyNUp, &myNUp, nil, kT, &eFbXG)
+var s9Jpn = s(&i9Jpn, &m9Jpn, nil, kT, &e9Jpn)
+var sfhbo = f("name", &isSmG, nil, nil, ks, &efhbo)
+var sx9xI = f("invert", &pBoolean, nil, nil, kz, &ex9xI)
+var supGA = f("match", &iGkdB, &mGkdB, nil, kU, &eupGA)
+var sEXrN = s(&iEXrN, &mEXrN, nil, kL, &eEXrN)
+var sa2HO = f("member", &i9Jpn, &m9Jpn, nil, kT, &ea2HO)
+var szz1D = s(&izz1D, &mzz1D, nil, kT, &ezz1D)
+var s4OF0 = f("prefix", &pString, nil, nil, ks, &e4OF0)
+var sujKX = f("path", &iDz7z, &mDz7z, nil, kT, &eujKX)
+var ssjfO = f("queryParameters", &iRVM6, &mRVM6, nil, kL, &esjfO)
+var se31v = f("method", &iCNrc, nil, nil, ks, &ee31v)
+var s4WKc = f("hostname", &i5hPl, &m5hPl, nil, kT, &e4WKc)
+var sRgeR = f("headers", &iEXrN, &mEXrN, nil, kL, &eRgeR)
+var s0mH3 = f("port", &i9nOE, nil, nil, ki, &e0mH3)
+var smg4j = s(&img4j, &mmg4j, nil, kT, &emg4j)
+var ss4LN = f("exact", &iyJqk, nil, nil, ks, &es4LN)
+var sqhD3 = s(&iqhD3, nil, nil, ks, &eqhD3)
+var sVGU2 = s(&iVGU2, &mVGU2, nil, kT, &eVGU2)
+var sM8R5 = f("defaultPrefix", &iV5xY, nil, nil, ks, &eM8R5)
+var sgf3v = f("value", &iqhD3, nil, nil, ks, &egf3v)
+var syNUp = s(&iyNUp, &myNUp, nil, kT, &eyNUp)
+var sGok4 = f("prefix", &iVGU2, &mVGU2, nil, kT, &eGok4)
+var sxuRi = f("path", &img4j, &mmg4j, nil, kT, &exuRi)
+var syd8X = f("hostname", &i4pE1, &m4pE1, nil, kT, &eyd8X)
+var sCNrc = s(&iCNrc, nil, nil, ks, &eCNrc)
+var syJqk = s(&iyJqk, nil, nil, ks, &eyJqk)
+var sDz7z = s(&iDz7z, &mDz7z, nil, kT, &eDz7z)
+var ss6pd = f("exact", &iyJqk, nil, nil, ks, &es6pd)
+var sSG5q = f("regex", &i9ML5, nil, nil, ks, &eSG5q)
+var s9ML5 = s(&i9ML5, nil, nil, ks, &e9ML5)
+var sYBYl = s(&iYBYl, &mYBYl, nil, kT, &eYBYl)
+var soxBN = f("name", &iJBEf, nil, nil, ks, &eoxBN)
+var sqghZ = f("match", &iljlo, &mljlo, nil, kT, &eqghZ)
+var sRVM6 = s(&iRVM6, &mRVM6, nil, kL, &eRVM6)
+var sFnwe = f("member", &iYBYl, &mYBYl, nil, kT, &eFnwe)
+var s1yJt = s(&i1yJt, &m1yJt, nil, kT, &e1yJt)
+var sxGiF = f("perRetryTimeout", &i1XJ7, &m1XJ7, nil, kT, &exGiF)
+var salPD = f("maxRetries", &iYsXQ, nil, nil, kl, &ealPD)
+var sMglq = f("httpRetryEvents", &iK5Xw, &mK5Xw, nil, kL, &eMglq)
+var sTjUn = f("tcpRetryEvents", &i0Pky, &m0Pky, nil, kL, &eTjUn)
+var sTpV7 = s(&iTpV7, nil, nil, ks, &eTpV7)
+var sK5Xw = s(&iK5Xw, &mK5Xw, nil, kL, &eK5Xw)
+var sg22h = f("member", &iTpV7, nil, nil, ks, &eg22h)
+var sL1jn = s(&iL1jn, &mL1jn, nil, kT, &eL1jn)
+var sSJCI = f("match", &i5ody, &m5ody, nil, kT, &eSJCI)
+var sy4Vr = f("action", &ir9jd, &mr9jd, nil, kT, &ey4Vr)
+var sJtxF = f("retryPolicy", &i1yJt, &m1yJt, nil, kT, &eJtxF)
+var sUGYg = f("timeout", &iGC5B, &mGC5B, nil, kT, &eUGYg)
+var sr9jd = s(&ir9jd, &mr9jd, nil, kT, &er9jd)
+var sNYDg = f("weightedTargets", &iKENP, &mKENP, nil, kL, &eNYDg)
+var sJ1BT = s(&iJ1BT, &mJ1BT, nil, kT, &eJ1BT)
+var sN0wU = f("name", &isSmG, nil, nil, ks, &eN0wU)
+var sdOZH = f("invert", &pBoolean, nil, nil, kz, &edOZH)
+var sn5Xd = f("match", &iGkdB, &mGkdB, nil, kU, &en5Xd)
+var sS748 = s(&iS748, &mS748, nil, kL, &eS748)
+var ssEud = f("member", &iJ1BT, &mJ1BT, nil, kT, &esEud)
+var s5ody = s(&i5ody, &m5ody, nil, kT, &e5ody)
+var sosJV = f("prefix", &pString, nil, nil, ks, &eosJV)
+var sPtAB = f("path", &iDz7z, &mDz7z, nil, kT, &ePtAB)
+var sH6Uq = f("queryParameters", &iRVM6, &mRVM6, nil, kL, &eH6Uq)
+var sDNxV = f("method", &iCNrc, nil, nil, ks, &eDNxV)
+var ss3jb = f("scheme", &iYrR1, nil, nil, ks, &es3jb)
+var sE91Y = f("headers", &iS748, &mS748, nil, kL, &eE91Y)
+var sv4Vm = f("port", &i9nOE, nil, nil, ki, &ev4Vm)
+var sYrR1 = s(&iYrR1, nil, nil, ks, &eYrR1)
+var sGC5B = s(&iGC5B, &mGC5B, nil, kT, &eGC5B)
+var snjD7 = f("perRequest", &i1XJ7, &m1XJ7, nil, kT, &enjD7)
+var s7oBY = f("idle", &i1XJ7, &m1XJ7, nil, kT, &e7oBY)
+var sZcOk = s(&iZcOk, &mZcOk, &t42, kT, &eZcOk)
+var sDiXP = f("message", &pString, nil, nil, ks, &eDiXP)
+var sTyp6 = s(&iTyp6, nil, nil, ks, &eTyp6)
+var s90wx = s(&i90wx, &m90wx, nil, kL, &e90wx)
+var sYrJb = f("member", &iJovJ, &mJovJ, nil, kT, &eYrJb)
+var sJovJ = s(&iJovJ, &mJovJ, nil, kT, &eJovJ)
+var sHOYN = f("key", &iNprw, nil, nil, ks, &eHOYN)
+var s7ZgE = f("value", &i8mZB, nil, nil, ks, &e7ZgE)
+var sNprw = s(&iNprw, nil, nil, ks, &eNprw)
+var s8mZB = s(&i8mZB, nil, nil, ks, &e8mZB)
+var seC8n = s(&ieC8n, &meC8n, &t39, kT, &eeC8n)
+var sjZ9s = f("message", &pString, nil, nil, ks, &ejZ9s)
+var s4c1m = s(&i4c1m, &m4c1m, nil, kT, &e4c1m)
+var shS5C = f("portMapping", &i6RvS, &m6RvS, nil, kT, &ehS5C)
+var sIgDS = f("tls", &i6plI, &m6plI, nil, kT, &eIgDS)
+var suEXR = f("healthCheck", &irREf, &mrREf, nil, kT, &euEXR)
+var sQvDN = f("timeout", &irTuD, &mrTuD, nil, kU, &eQvDN)
+var slQuk = f("outlierDetection", &itDLq, &mtDLq, nil, kT, &elQuk)
+var sI9l3 = f("connectionPool", &ijOJ4, &mjOJ4, nil, kU, &eI9l3)
+var s9nOE = s(&i9nOE, nil, nil, ki, &e9nOE)
+var srk4k = s(&irk4k, &mrk4k, nil, kL, &erk4k)
+var sNF1J = f("member", &i4c1m, &m4c1m, nil, kT, &eNF1J)
+var srTuD = s(&irTuD, &mrTuD, nil, kU, &erTuD)
+var s71Nl = f("tcp", &ixdSZ, &mxdSZ, nil, kT, &e71Nl)
+var sjh5Z = f("http", &iGC5B, &mGC5B, nil, kT, &ejh5Z)
+var s5Ehn = f("http2", &iGC5B, &mGC5B, nil, kT, &e5Ehn)
+var sV0hv = f("grpc", &iPF7M, &mPF7M, nil, kT, &eV0hv)
+var s6plI = s(&i6plI, &m6plI, nil, kT, &e6plI)
+var s7xT1 = f("mode", &iWwlU, nil, nil, ks, &e7xT1)
+var sgatx = f("certificate", &iqcVc, &mqcVc, nil, kU, &egatx)
+var sNEEH = f("validation", &i3qw9, &m3qw9, nil, kT, &eNEEH)
+var siHJ1 = s(&iiHJ1, &miHJ1, nil, kT, &eiHJ1)
+var sMNTP = f("certificateArn", &ic9eP, nil, nil, ks, &eMNTP)
+var sqcVc = s(&iqcVc, &mqcVc, nil, kU, &eqcVc)
+var sOD4S = f("acm", &iiHJ1, &miHJ1, nil, kT, &eOD4S)
+var siM9a = f("file", &iRRRm, &mRRRm, nil, kT, &eiM9a)
+var sJ8CX = f("sds", &iT9A1, &mT9A1, nil, kT, &eJ8CX)
+var sRRRm = s(&iRRRm, &mRRRm, nil, kT, &eRRRm)
+var sKhzI = f("certificateChain", &ivDVM, nil, nil, ks, &eKhzI)
+var spRzd = f("privateKey", &ivDVM, nil, nil, ks, &epRzd)
+var sWwlU = s(&iWwlU, nil, nil, ks, &eWwlU)
+var sT9A1 = s(&iT9A1, &mT9A1, nil, kT, &eT9A1)
+var sDza6 = f("secretName", &io8Vq, nil, nil, ks, &eDza6)
+var s3qw9 = s(&i3qw9, &m3qw9, nil, kT, &e3qw9)
+var s9Nik = f("trust", &iNi4B, &mNi4B, nil, kU, &e9Nik)
+var s44Rq = f("subjectAlternativeNames", &iZGeQ, &mZGeQ, nil, kT, &e44Rq)
+var sNi4B = s(&iNi4B, &mNi4B, nil, kU, &eNi4B)
+var sTp8s = f("file", &izcUo, &mzcUo, nil, kT, &eTp8s)
+var sXhpy = f("sds", &iNpZS, &mNpZS, nil, kT, &eXhpy)
+var s81Ie = s(&i81Ie, nil, nil, ki, &e81Ie)
+var suwBO = s(&iuwBO, nil, nil, ki, &euwBO)
+var sa1yB = s(&ia1yB, nil, nil, ki, &ea1yB)
+var sWsRy = s(&iWsRy, nil, nil, ki, &eWsRy)
+var sMbOK = s(&iMbOK, nil, nil, ki, &eMbOK)
+var sNBPB = s(&iNBPB, nil, nil, ki, &eNBPB)
+var s4RtX = s(&i4RtX, nil, nil, ki, &e4RtX)
+var s2R4D = s(&i2R4D, &m2R4D, nil, kT, &e2R4D)
+var s5CRi = f("accessLog", &ivpnb, &mvpnb, nil, kU, &e5CRi)
+var sFrg0 = s(&iFrg0, &mFrg0, nil, kU, &eFrg0)
+var sxTD8 = f("text", &i1oTb, nil, nil, ks, &exTD8)
+var sCeXc = f("json", &i90wx, &m90wx, nil, kL, &eCeXc)
+var szsBw = s(&izsBw, &mzsBw, nil, kT, &ezsBw)
+var sehzE = f("start", &pLong, nil, nil, kl, &eehzE)
+var ssh4L = f("end", &pLong, nil, nil, kl, &esh4L)
+var swRJD = s(&iwRJD, nil, nil, ki, &ewRJD)
+var sKZ8f = s(&iKZ8f, nil, nil, ki, &eKZ8f)
+var sSmkg = s(&iSmkg, nil, nil, ki, &eSmkg)
+var sYsXQ = s(&iYsXQ, nil, nil, kl, &eYsXQ)
+var sPicO = s(&iPicO, &mPicO, nil, kT, &ePicO)
+var saYdO = f("meshName", &iSKtp, nil, nil, ks, &eaYdO)
+var s9Pr7 = f("spec", &iRmdY, &mRmdY, nil, kT, &e9Pr7)
+var sGk8r = f("metadata", &iTLMg, &mTLMg, nil, kT, &eGk8r)
+var st3eO = f("status", &iFsU4, &mFsU4, nil, kT, &et3eO)
+var srzPF = s(&irzPF, &mrzPF, nil, kL, &erzPF)
+var sS2Aq = f("member", &iweW1, &mweW1, nil, kT, &eS2Aq)
+var sweW1 = s(&iweW1, &mweW1, nil, kT, &eweW1)
+var sHJyT = f("meshName", &iSKtp, nil, nil, ks, &eHJyT)
+var s8BEl = f("meshOwner", &iB6R6, nil, nil, ks, &e8BEl)
+var sF1na = f("resourceOwner", &iB6R6, nil, nil, ks, &eF1na)
+var sBFWd = f("arn", &ic9eP, nil, nil, ks, &eBFWd)
+var sH3Rl = f("version", &pLong, nil, nil, kl, &eH3Rl)
+var svrKw = f("createdAt", &pTimestamp, nil, nil, kt, &evrKw)
+var suKih = f("lastUpdatedAt", &pTimestamp, nil, nil, kt, &euKih)
+var sPC8Y = s(&iPC8Y, &mPC8Y, nil, kT, &ePC8Y)
+var sU7fg = f("ipPreference", &iTyp6, nil, nil, ks, &eU7fg)
+var sRmdY = s(&iRmdY, &mRmdY, nil, kT, &eRmdY)
+var seN0L = f("egressFilter", &ib3U0, &mb3U0, nil, kT, &eeN0L)
+var sXhDf = f("serviceDiscovery", &iPC8Y, &mPC8Y, nil, kT, &eXhDf)
+var sFsU4 = s(&iFsU4, &mFsU4, nil, kT, &eFsU4)
+var sr9Dn = f("status", &iF823, nil, nil, ks, &er9Dn)
+var sF823 = s(&iF823, nil, nil, ks, &eF823)
+var sO7HL = s(&iO7HL, nil, nil, ks, &eO7HL)
+var soXX2 = s(&ioXX2, &moXX2, &t43, kT, &eoXX2)
+var sQXVR = f("message", &pString, nil, nil, ks, &eQXVR)
+var stDLq = s(&itDLq, &mtDLq, nil, kT, &etDLq)
+var s9JhZ = f("maxServerErrors", &i1dIs, nil, nil, kl, &e9JhZ)
+var sxUZJ = f("interval", &i1XJ7, &m1XJ7, nil, kT, &exUZJ)
+var s61lb = f("baseEjectionDuration", &i1XJ7, &m1XJ7, nil, kT, &e61lb)
+var syYw6 = f("maxEjectionPercent", &iiTbb, nil, nil, ki, &eyYw6)
+var siTbb = s(&iiTbb, nil, nil, ki, &eiTbb)
+var s1dIs = s(&i1dIs, nil, nil, kl, &e1dIs)
+var sGelt = s(&iGelt, nil, nil, ki, &eGelt)
+var s6RvS = s(&i6RvS, &m6RvS, nil, kT, &e6RvS)
+var shlQq = f("port", &i6r39, nil, nil, ki, &ehlQq)
+var sO3rE = f("protocol", &iaMDJ, nil, nil, ks, &eO3rE)
+var s6r39 = s(&i6r39, nil, nil, ki, &e6r39)
+var saMDJ = s(&iaMDJ, nil, nil, ks, &eaMDJ)
+var sTu8J = s(&iTu8J, &mTu8J, nil, kL, &eTu8J)
+var s9pT2 = f("member", &i6r39, nil, nil, ki, &e9pT2)
+var sljlo = s(&iljlo, &mljlo, nil, kT, &eljlo)
+var sx1Vp = f("exact", &pString, nil, nil, ks, &ex1Vp)
+var sJBEf = s(&iJBEf, nil, nil, ks, &eJBEf)
+var sLBAp = s(&iLBAp, &mLBAp, &t40, kT, &eLBAp)
+var ssgjQ = f("message", &pString, nil, nil, ks, &esgjQ)
+var sTLMg = s(&iTLMg, &mTLMg, nil, kT, &eTLMg)
+var siPmR = f("arn", &ic9eP, nil, nil, ks, &eiPmR)
+var seQRd = f("version", &pLong, nil, nil, kl, &eeQRd)
+var s9Tmn = f("uid", &pString, nil, nil, ks, &e9Tmn)
+var sTBUv = f("createdAt", &pTimestamp, nil, nil, kt, &eTBUv)
+var sFICz = f("lastUpdatedAt", &pTimestamp, nil, nil, kt, &eFICz)
+var sQilk = f("meshOwner", &iB6R6, nil, nil, ks, &eQilk)
+var sXpjd = f("resourceOwner", &iB6R6, nil, nil, ks, &eXpjd)
+var sSKtp = s(&iSKtp, nil, nil, ks, &eSKtp)
+var sk99Q = s(&ik99Q, &mk99Q, nil, kT, &ek99Q)
+var sa69U = f("meshName", &iSKtp, nil, nil, ks, &ea69U)
+var sc8Jl = f("virtualRouterName", &iSKtp, nil, nil, ks, &ec8Jl)
+var srTfq = f("routeName", &iSKtp, nil, nil, ks, &erTfq)
+var su3Fi = f("spec", &i0ZKO, &m0ZKO, nil, kT, &eu3Fi)
+var srWnn = f("metadata", &iTLMg, &mTLMg, nil, kT, &erWnn)
+var s85RX = f("status", &is2OQ, &ms2OQ, nil, kT, &e85RX)
+var sPI7h = s(&iPI7h, &mPI7h, nil, kL, &ePI7h)
+var sDbJJ = f("member", &iUVRL, &mUVRL, nil, kT, &eDbJJ)
+var ssKYu = s(&isKYu, nil, nil, ki, &esKYu)
+var sUVRL = s(&iUVRL, &mUVRL, nil, kT, &eUVRL)
+var spPrO = f("meshName", &iSKtp, nil, nil, ks, &epPrO)
+var sFSDa = f("virtualRouterName", &iSKtp, nil, nil, ks, &eFSDa)
+var srZa7 = f("routeName", &iSKtp, nil, nil, ks, &erZa7)
+var s2N5u = f("meshOwner", &iB6R6, nil, nil, ks, &e2N5u)
+var swnjW = f("resourceOwner", &iB6R6, nil, nil, ks, &ewnjW)
+var sIrFv = f("arn", &ic9eP, nil, nil, ks, &eIrFv)
+var s1nmL = f("version", &pLong, nil, nil, kl, &e1nmL)
+var su0KW = f("createdAt", &pTimestamp, nil, nil, kt, &eu0KW)
+var sEKq8 = f("lastUpdatedAt", &pTimestamp, nil, nil, kt, &eEKq8)
+var s0ZKO = s(&i0ZKO, &m0ZKO, nil, kT, &e0ZKO)
+var sa7HJ = f("priority", &isKYu, nil, nil, ki, &ea7HJ)
+var smaja = f("httpRoute", &iL1jn, &mL1jn, nil, kT, &emaja)
+var sonAH = f("tcpRoute", &iiP00, &miP00, nil, kT, &eonAH)
+var skdfL = f("http2Route", &iL1jn, &mL1jn, nil, kT, &ekdfL)
+var sbRBE = f("grpcRoute", &iZVkx, &mZVkx, nil, kT, &ebRBE)
+var ss2OQ = s(&is2OQ, &ms2OQ, nil, kT, &es2OQ)
+var sFBzf = f("status", &izVHs, nil, nil, ks, &eFBzf)
+var szVHs = s(&izVHs, nil, nil, ks, &ezVHs)
+var so8Vq = s(&io8Vq, nil, nil, ks, &eo8Vq)
+var sh26d = s(&ih26d, &mh26d, nil, kU, &eh26d)
+var s3bWC = f("dns", &iKymZ, &mKymZ, nil, kT, &e3bWC)
+var sXgTf = f("awsCloudMap", &iFcuu, &mFcuu, nil, kT, &eXgTf)
+var snNyI = s(&inNyI, nil, nil, ks, &enNyI)
+var sywKk = s(&iywKk, &mywKk, &t44, kT, &eywKk)
+var slNco = f("message", &pString, nil, nil, ks, &elNco)
+var shpaD = s(&ihpaD, nil, nil, ks, &ehpaD)
+var s9MhB = s(&i9MhB, &m9MhB, nil, kL, &e9MhB)
+var sKguK = f("member", &ihpaD, nil, nil, ks, &eKguK)
+var sIcay = s(&iIcay, &mIcay, nil, kT, &eIcay)
+var s2Jzb = f("exact", &i9MhB, &m9MhB, nil, kL, &e2Jzb)
+var sZGeQ = s(&iZGeQ, &mZGeQ, nil, kT, &eZGeQ)
+var s1hzz = f("match", &iIcay, &mIcay, nil, kT, &e1hzz)
+var sdGZC = s(&idGZC, nil, nil, ks, &edGZC)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &iaejB, &maejB, nil, kT, &euvtv)
+var saejB = s(&iaejB, &maejB, nil, kT, &eaejB)
+var salTh = f("key", &inU9A, nil, nil, ks, &ealTh)
+var suOcY = f("value", &iH8rv, nil, nil, ks, &euOcY)
+var sis0l = s(&iis0l, nil, nil, ki, &eis0l)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sRhV4 = s(&iRhV4, nil, nil, ks, &eRhV4)
+var s0Pky = s(&i0Pky, &m0Pky, nil, kL, &e0Pky)
+var sYRQ7 = f("member", &iRhV4, nil, nil, ks, &eYRQ7)
+var siP00 = s(&iiP00, &miP00, nil, kT, &eiP00)
+var sMw1J = f("action", &ifZsx, &mfZsx, nil, kT, &eMw1J)
+var sf6ME = f("timeout", &ixdSZ, &mxdSZ, nil, kT, &ef6ME)
+var sfPrF = f("match", &i8mbS, &m8mbS, nil, kT, &efPrF)
+var sfZsx = s(&ifZsx, &mfZsx, nil, kT, &efZsx)
+var smbcY = f("weightedTargets", &iKENP, &mKENP, nil, kL, &embcY)
+var s8mbS = s(&i8mbS, &m8mbS, nil, kT, &e8mbS)
+var sGuGt = f("port", &i9nOE, nil, nil, ki, &eGuGt)
+var sxdSZ = s(&ixdSZ, &mxdSZ, nil, kT, &exdSZ)
+var sW57Z = f("idle", &i1XJ7, &m1XJ7, nil, kT, &eW57Z)
+var s1oTb = s(&i1oTb, nil, nil, ks, &e1oTb)
+var sk9N1 = s(&ik9N1, &mk9N1, nil, kT, &ek9N1)
+var sdIUX = f("trust", &isyVW, &msyVW, nil, kU, &edIUX)
+var sZij7 = f("subjectAlternativeNames", &iZGeQ, &mZGeQ, nil, kT, &eZij7)
+var saqIV = s(&iaqIV, &maqIV, nil, kT, &eaqIV)
+var s9qGf = f("certificateAuthorityArns", &iUQyX, &mUQyX, nil, kL, &e9qGf)
+var szcUo = s(&izcUo, &mzcUo, nil, kT, &ezcUo)
+var sODeS = f("certificateChain", &ivDVM, nil, nil, ks, &eODeS)
+var sNpZS = s(&iNpZS, &mNpZS, nil, kT, &eNpZS)
+var srxYK = f("secretName", &io8Vq, nil, nil, ks, &erxYK)
+var ssyVW = s(&isyVW, &msyVW, nil, kU, &esyVW)
+var sWcDR = f("acm", &iaqIV, &maqIV, nil, kT, &eWcDR)
+var sfrvV = f("file", &izcUo, &mzcUo, nil, kT, &efrvV)
+var skiGP = f("sds", &iNpZS, &mNpZS, nil, kT, &ekiGP)
+var srBxz = s(&irBxz, &mrBxz, &t45, kT, &erBxz)
+var sYs1K = f("message", &pString, nil, nil, ks, &eYs1K)
+var sMPOC = s(&iMPOC, &mMPOC, &t39, kT, &eMPOC)
+var sj1Vo = f("message", &pString, nil, nil, ks, &ej1Vo)
+var s8UY4 = s(&i8UY4, &m8UY4, nil, kU, &e8UY4)
+var sfQf3 = f("file", &iamuE, &mamuE, nil, kT, &efQf3)
+var sZtBs = s(&iZtBs, &mZtBs, nil, kT, &eZtBs)
+var sa1Nx = f("clientPolicy", &iGPTg, &mGPTg, nil, kT, &ea1Nx)
+var sQ92Z = s(&iQ92Z, &mQ92Z, nil, kL, &eQ92Z)
+var sdQW3 = f("member", &ic9eP, nil, nil, ks, &edQW3)
+var sGPTg = s(&iGPTg, &mGPTg, nil, kT, &eGPTg)
+var seRRJ = f("tls", &ifFb5, &mfFb5, nil, kT, &eeRRJ)
+var sfFb5 = s(&ifFb5, &mfFb5, nil, kT, &efFb5)
+var sjm3D = f("enforce", &pBoolean, nil, nil, kz, &ejm3D)
+var sYJkx = f("ports", &iTu8J, &mTu8J, nil, kL, &eYJkx)
+var smBnI = f("certificate", &irdoU, &mrdoU, nil, kU, &emBnI)
+var sONA6 = f("validation", &i9Lgu, &m9Lgu, nil, kT, &eONA6)
+var srdoU = s(&irdoU, &mrdoU, nil, kU, &erdoU)
+var sfSrw = f("file", &iL3Ma, &mL3Ma, nil, kT, &efSrw)
+var sfcWp = f("sds", &iFEo1, &mFEo1, nil, kT, &efcWp)
+var syDEa = s(&iyDEa, &myDEa, nil, kU, &eyDEa)
+var sGNEE = f("http", &iJFZM, &mJFZM, nil, kT, &eGNEE)
+var sXxEb = f("http2", &i0wkb, &m0wkb, nil, kT, &eXxEb)
+var slwk9 = f("grpc", &iJznG, &mJznG, nil, kT, &elwk9)
+var sOX1h = s(&iOX1h, &mOX1h, nil, kT, &eOX1h)
+var sIH7O = f("meshName", &iSKtp, nil, nil, ks, &eIH7O)
+var sP263 = f("virtualGatewayName", &iSKtp, nil, nil, ks, &eP263)
+var sIFgs = f("spec", &ibWsu, &mbWsu, nil, kT, &eIFgs)
+var sqQL3 = f("metadata", &iTLMg, &mTLMg, nil, kT, &eqQL3)
+var seKCz = f("status", &ipte8, &mpte8, nil, kT, &eeKCz)
+var samuE = s(&iamuE, &mamuE, nil, kT, &eamuE)
+var sXuI0 = f("path", &ivDVM, nil, nil, ks, &eXuI0)
+var sUQC1 = f("format", &iFrg0, &mFrg0, nil, kU, &eUQC1)
+var sJznG = s(&iJznG, &mJznG, nil, kT, &eJznG)
+var so53k = f("maxRequests", &iSmkg, nil, nil, ki, &eo53k)
+var sNeIo = s(&iNeIo, nil, nil, kl, &eNeIo)
+var sdbyU = s(&idbyU, &mdbyU, nil, kT, &edbyU)
+var ssFx4 = f("timeoutMillis", &i2Q4n, nil, nil, kl, &esFx4)
+var sWN2Z = f("intervalMillis", &iNeIo, nil, nil, kl, &eWN2Z)
+var snhqt = f("protocol", &iEz64, nil, nil, ks, &enhqt)
+var sabZ6 = f("port", &i6r39, nil, nil, ki, &eabZ6)
+var sbntK = f("path", &pString, nil, nil, ks, &ebntK)
+var sL42L = f("healthyThreshold", &iBLGb, nil, nil, ki, &eL42L)
+var sWRac = f("unhealthyThreshold", &iBLGb, nil, nil, ki, &eWRac)
+var sBLGb = s(&iBLGb, nil, nil, ki, &eBLGb)
+var s2Q4n = s(&i2Q4n, nil, nil, kl, &e2Q4n)
+var s0wkb = s(&i0wkb, &m0wkb, nil, kT, &e0wkb)
+var sJwVm = f("maxRequests", &iSmkg, nil, nil, ki, &eJwVm)
+var sJFZM = s(&iJFZM, &mJFZM, nil, kT, &eJFZM)
+var sUpYP = f("maxConnections", &iwRJD, nil, nil, ki, &eUpYP)
+var sewkR = f("maxPendingRequests", &iKZ8f, nil, nil, ki, &eewkR)
+var soMvs = s(&ioMvs, &moMvs, nil, kL, &eoMvs)
+var suNRz = f("member", &igbxU, &mgbxU, nil, kT, &euNRz)
+var st7Dk = s(&it7Dk, &mt7Dk, nil, kT, &et7Dk)
+var sg1Oj = f("healthCheck", &idbyU, &mdbyU, nil, kT, &eg1Oj)
+var sqZt0 = f("portMapping", &ipceM, &mpceM, nil, kT, &eqZt0)
+var s2H2l = f("tls", &ihRpo, &mhRpo, nil, kT, &e2H2l)
+var sqmD3 = f("connectionPool", &iyDEa, &myDEa, nil, kU, &eqmD3)
+var sy9VF = s(&iy9VF, &my9VF, nil, kL, &ey9VF)
+var slH61 = f("member", &it7Dk, &mt7Dk, nil, kT, &elH61)
+var shRpo = s(&ihRpo, &mhRpo, nil, kT, &ehRpo)
+var sIIwA = f("mode", &ij2Gr, nil, nil, ks, &eIIwA)
+var ssxW3 = f("validation", &im1tx, &mm1tx, nil, kT, &esxW3)
+var s2kSy = f("certificate", &iFz3P, &mFz3P, nil, kU, &e2kSy)
+var sadiq = s(&iadiq, &madiq, nil, kT, &eadiq)
+var s9jGv = f("certificateArn", &ic9eP, nil, nil, ks, &e9jGv)
+var sFz3P = s(&iFz3P, &mFz3P, nil, kU, &eFz3P)
+var s5jpY = f("acm", &iadiq, &madiq, nil, kT, &e5jpY)
+var sozzt = f("file", &iL3Ma, &mL3Ma, nil, kT, &eozzt)
+var svZDJ = f("sds", &iFEo1, &mFEo1, nil, kT, &evZDJ)
+var sL3Ma = s(&iL3Ma, &mL3Ma, nil, kT, &eL3Ma)
+var sSJdc = f("certificateChain", &ivDVM, nil, nil, ks, &eSJdc)
+var s7gSQ = f("privateKey", &ivDVM, nil, nil, ks, &e7gSQ)
+var sj2Gr = s(&ij2Gr, nil, nil, ks, &ej2Gr)
+var sFEo1 = s(&iFEo1, &mFEo1, nil, kT, &eFEo1)
+var sNB7I = f("secretName", &iPMbv, nil, nil, ks, &eNB7I)
+var sm1tx = s(&im1tx, &mm1tx, nil, kT, &em1tx)
+var smqnt = f("trust", &idEtH, &mdEtH, nil, kU, &emqnt)
+var s9bG6 = f("subjectAlternativeNames", &iZGeQ, &mZGeQ, nil, kT, &e9bG6)
+var sdEtH = s(&idEtH, &mdEtH, nil, kU, &edEtH)
+var sq8fW = f("file", &iNMAk, &mNMAk, nil, kT, &eq8fW)
+var sLWGx = f("sds", &iBIfW, &mBIfW, nil, kT, &eLWGx)
+var sPvrt = s(&iPvrt, &mPvrt, nil, kT, &ePvrt)
+var sbRXS = f("accessLog", &i8UY4, &m8UY4, nil, kU, &ebRXS)
+var spceM = s(&ipceM, &mpceM, nil, kT, &epceM)
+var sFEvV = f("port", &i6r39, nil, nil, ki, &eFEvV)
+var sEeRA = f("protocol", &iEz64, nil, nil, ks, &eEeRA)
+var sEz64 = s(&iEz64, nil, nil, ks, &eEz64)
+var sgbxU = s(&igbxU, &mgbxU, nil, kT, &egbxU)
+var sF9eA = f("meshName", &iSKtp, nil, nil, ks, &eF9eA)
+var s3Jsq = f("virtualGatewayName", &iSKtp, nil, nil, ks, &e3Jsq)
+var sp3HM = f("meshOwner", &iB6R6, nil, nil, ks, &ep3HM)
+var s9TVe = f("resourceOwner", &iB6R6, nil, nil, ks, &e9TVe)
+var sVJVy = f("arn", &ic9eP, nil, nil, ks, &eVJVy)
+var sSB32 = f("version", &pLong, nil, nil, kl, &eSB32)
+var sSkyn = f("createdAt", &pTimestamp, nil, nil, kt, &eSkyn)
+var sIhSn = f("lastUpdatedAt", &pTimestamp, nil, nil, kt, &eIhSn)
+var sPMbv = s(&iPMbv, nil, nil, ks, &ePMbv)
+var sbWsu = s(&ibWsu, &mbWsu, nil, kT, &ebWsu)
+var skU0v = f("backendDefaults", &iZtBs, &mZtBs, nil, kT, &ekU0v)
+var s9iMi = f("listeners", &iy9VF, &my9VF, nil, kL, &e9iMi)
+var s01dM = f("logging", &iPvrt, &mPvrt, nil, kT, &e01dM)
+var spte8 = s(&ipte8, &mpte8, nil, kT, &epte8)
+var sh5pN = f("status", &iMcjv, nil, nil, ks, &eh5pN)
+var sMcjv = s(&iMcjv, nil, nil, ks, &eMcjv)
+var s9Lgu = s(&i9Lgu, &m9Lgu, nil, kT, &e9Lgu)
+var sHhxw = f("trust", &iyvxf, &myvxf, nil, kU, &eHhxw)
+var sVDxL = f("subjectAlternativeNames", &iZGeQ, &mZGeQ, nil, kT, &eVDxL)
+var szTQy = s(&izTQy, &mzTQy, nil, kT, &ezTQy)
+var sz7hE = f("certificateAuthorityArns", &iQ92Z, &mQ92Z, nil, kL, &ez7hE)
+var sNMAk = s(&iNMAk, &mNMAk, nil, kT, &eNMAk)
+var spbdL = f("certificateChain", &ivDVM, nil, nil, ks, &epbdL)
+var sBIfW = s(&iBIfW, &mBIfW, nil, kT, &eBIfW)
+var sDSVq = f("secretName", &iPMbv, nil, nil, ks, &eDSVq)
+var syvxf = s(&iyvxf, &myvxf, nil, kU, &eyvxf)
+var s9oXL = f("acm", &izTQy, &mzTQy, nil, kT, &e9oXL)
+var sL9Pk = f("file", &iNMAk, &mNMAk, nil, kT, &eL9Pk)
+var sS9X8 = f("sds", &iBIfW, &mBIfW, nil, kT, &eS9X8)
+var sjOJ4 = s(&ijOJ4, &mjOJ4, nil, kU, &ejOJ4)
+var sWkm8 = f("tcp", &ih9fS, &mh9fS, nil, kT, &eWkm8)
+var s3B0u = f("http", &iNOhF, &mNOhF, nil, kT, &e3B0u)
+var skKTc = f("http2", &iFHIR, &mFHIR, nil, kT, &ekKTc)
+var s6Cqd = f("grpc", &iQtI9, &mQtI9, nil, kT, &e6Cqd)
+var sul9C = s(&iul9C, &mul9C, nil, kT, &eul9C)
+var svv31 = f("meshName", &iSKtp, nil, nil, ks, &evv31)
+var sJ0Wj = f("virtualNodeName", &iSKtp, nil, nil, ks, &eJ0Wj)
+var suh7Q = f("spec", &iLWHI, &mLWHI, nil, kT, &euh7Q)
+var sdId9 = f("metadata", &iTLMg, &mTLMg, nil, kT, &edId9)
+var syDkv = f("status", &iK0BG, &mK0BG, nil, kT, &eyDkv)
+var sQtI9 = s(&iQtI9, &mQtI9, nil, kT, &eQtI9)
+var sBzyf = f("maxRequests", &iSmkg, nil, nil, ki, &eBzyf)
+var sFHIR = s(&iFHIR, &mFHIR, nil, kT, &eFHIR)
+var sXVZo = f("maxRequests", &iSmkg, nil, nil, ki, &eXVZo)
+var sNOhF = s(&iNOhF, &mNOhF, nil, kT, &eNOhF)
+var sTleH = f("maxConnections", &iwRJD, nil, nil, ki, &eTleH)
+var syZD8 = f("maxPendingRequests", &iKZ8f, nil, nil, ki, &eyZD8)
+var saE7T = s(&iaE7T, &maE7T, nil, kL, &eaE7T)
+var s1RqH = f("member", &iFCyp, &mFCyp, nil, kT, &e1RqH)
+var sFCyp = s(&iFCyp, &mFCyp, nil, kT, &eFCyp)
+var s3SA3 = f("meshName", &iSKtp, nil, nil, ks, &e3SA3)
+var sDcl1 = f("virtualNodeName", &iSKtp, nil, nil, ks, &eDcl1)
+var sp1eA = f("meshOwner", &iB6R6, nil, nil, ks, &ep1eA)
+var s5jm3 = f("resourceOwner", &iB6R6, nil, nil, ks, &e5jm3)
+var s7W1M = f("arn", &ic9eP, nil, nil, ks, &e7W1M)
+var szzaj = f("version", &pLong, nil, nil, kl, &ezzaj)
+var sRkrb = f("createdAt", &pTimestamp, nil, nil, kt, &eRkrb)
+var swqpe = f("lastUpdatedAt", &pTimestamp, nil, nil, kt, &ewqpe)
+var sECw1 = s(&iECw1, &mECw1, nil, kT, &eECw1)
+var s1lFA = f("virtualNodeName", &iSKtp, nil, nil, ks, &e1lFA)
+var sLWHI = s(&iLWHI, &mLWHI, nil, kT, &eLWHI)
+var sNDkc = f("serviceDiscovery", &ih26d, &mh26d, nil, kU, &eNDkc)
+var sxOBg = f("listeners", &irk4k, &mrk4k, nil, kL, &exOBg)
+var sg9Zo = f("backends", &iQE0q, &mQE0q, nil, kL, &eg9Zo)
+var sgTGx = f("backendDefaults", &i1kz8, &m1kz8, nil, kT, &egTGx)
+var s3HY9 = f("logging", &i2R4D, &m2R4D, nil, kT, &e3HY9)
+var sK0BG = s(&iK0BG, &mK0BG, nil, kT, &eK0BG)
+var s47fd = f("status", &iUK8F, nil, nil, ks, &e47fd)
+var sUK8F = s(&iUK8F, nil, nil, ks, &eUK8F)
+var sh9fS = s(&ih9fS, &mh9fS, nil, kT, &eh9fS)
+var s1rrS = f("maxConnections", &iwRJD, nil, nil, ki, &e1rrS)
+var sFhOU = s(&iFhOU, &mFhOU, nil, kT, &eFhOU)
+var sn0YX = f("meshName", &iSKtp, nil, nil, ks, &en0YX)
+var stusU = f("virtualRouterName", &iSKtp, nil, nil, ks, &etusU)
+var sKQYI = f("spec", &i3C8V, &m3C8V, nil, kT, &eKQYI)
+var sBKeU = f("metadata", &iTLMg, &mTLMg, nil, kT, &eBKeU)
+var sFFqR = f("status", &izvE2, &mzvE2, nil, kT, &eFFqR)
+var slMFx = s(&ilMFx, &mlMFx, nil, kL, &elMFx)
+var slS6t = f("member", &i1lBi, &m1lBi, nil, kT, &elS6t)
+var sTCpb = s(&iTCpb, &mTCpb, nil, kT, &eTCpb)
+var spswE = f("portMapping", &i6RvS, &m6RvS, nil, kT, &epswE)
+var sEghu = s(&iEghu, &mEghu, nil, kL, &eEghu)
+var ssY9c = f("member", &iTCpb, &mTCpb, nil, kT, &esY9c)
+var s1lBi = s(&i1lBi, &m1lBi, nil, kT, &e1lBi)
+var sW47s = f("meshName", &iSKtp, nil, nil, ks, &eW47s)
+var sKneX = f("virtualRouterName", &iSKtp, nil, nil, ks, &eKneX)
+var ssi5F = f("meshOwner", &iB6R6, nil, nil, ks, &esi5F)
+var srgKP = f("resourceOwner", &iB6R6, nil, nil, ks, &ergKP)
+var szR06 = f("arn", &ic9eP, nil, nil, ks, &ezR06)
+var sRJIe = f("version", &pLong, nil, nil, kl, &eRJIe)
+var s4EVA = f("createdAt", &pTimestamp, nil, nil, kt, &e4EVA)
+var s4u1h = f("lastUpdatedAt", &pTimestamp, nil, nil, kt, &e4u1h)
+var s2CKm = s(&i2CKm, &m2CKm, nil, kT, &e2CKm)
+var s7yJf = f("virtualRouterName", &iSKtp, nil, nil, ks, &e7yJf)
+var s3C8V = s(&i3C8V, &m3C8V, nil, kT, &e3C8V)
+var snkek = f("listeners", &iEghu, &mEghu, nil, kL, &enkek)
+var szvE2 = s(&izvE2, &mzvE2, nil, kT, &ezvE2)
+var sJ5FE = f("status", &i5SfJ, nil, nil, ks, &eJ5FE)
+var s5SfJ = s(&i5SfJ, nil, nil, ks, &e5SfJ)
+var stWnm = s(&itWnm, &mtWnm, nil, kT, &etWnm)
+var sAJO8 = f("virtualServiceName", &inNyI, nil, nil, ks, &eAJO8)
+var sU9eA = f("clientPolicy", &iJGNm, &mJGNm, nil, kT, &eU9eA)
+var sTVSk = s(&iTVSk, &mTVSk, nil, kT, &eTVSk)
+var sscyY = f("meshName", &iSKtp, nil, nil, ks, &escyY)
+var sLrqX = f("virtualServiceName", &inNyI, nil, nil, ks, &eLrqX)
+var sJDjU = f("spec", &iYzPm, &mYzPm, nil, kT, &eJDjU)
+var sLVwf = f("metadata", &iTLMg, &mTLMg, nil, kT, &eLVwf)
+var sS5BV = f("status", &ikqrZ, &mkqrZ, nil, kT, &eS5BV)
+var sbojq = s(&ibojq, &mbojq, nil, kL, &ebojq)
+var svgLz = f("member", &ir6i1, &mr6i1, nil, kT, &evgLz)
+var ssl0t = s(&isl0t, &msl0t, nil, kU, &esl0t)
+var sJkV0 = f("virtualNode", &iECw1, &mECw1, nil, kT, &eJkV0)
+var shgeX = f("virtualRouter", &i2CKm, &m2CKm, nil, kT, &ehgeX)
+var sr6i1 = s(&ir6i1, &mr6i1, nil, kT, &er6i1)
+var s4I5e = f("meshName", &iSKtp, nil, nil, ks, &e4I5e)
+var s6GsH = f("virtualServiceName", &inNyI, nil, nil, ks, &e6GsH)
+var sCjQj = f("meshOwner", &iB6R6, nil, nil, ks, &eCjQj)
+var sUEMy = f("resourceOwner", &iB6R6, nil, nil, ks, &eUEMy)
+var sDNks = f("arn", &ic9eP, nil, nil, ks, &eDNks)
+var stXNM = f("version", &pLong, nil, nil, kl, &etXNM)
+var s5kCe = f("createdAt", &pTimestamp, nil, nil, kt, &e5kCe)
+var sedGv = f("lastUpdatedAt", &pTimestamp, nil, nil, kt, &eedGv)
+var sYzPm = s(&iYzPm, &mYzPm, nil, kT, &eYzPm)
+var sA10J = f("provider", &isl0t, &msl0t, nil, kU, &eA10J)
+var skqrZ = s(&ikqrZ, &mkqrZ, nil, kT, &ekqrZ)
+var sbyOz = f("status", &irCXx, nil, nil, ks, &ebyOz)
+var srCXx = s(&irCXx, nil, nil, ks, &erCXx)
+var s3XEm = s(&i3XEm, &m3XEm, nil, kT, &e3XEm)
+var sUWBm = f("virtualNode", &iSKtp, nil, nil, ks, &eUWBm)
+var s1ktC = f("weight", &iGelt, nil, nil, ki, &e1ktC)
+var sfyyB = f("port", &i9nOE, nil, nil, ki, &efyyB)
+var sKENP = s(&iKENP, &mKENP, nil, kL, &eKENP)
+var sli8z = f("member", &i3XEm, &m3XEm, nil, kT, &eli8z)
+var sHA9B = s(&iHA9B, &mHA9B, nil, kT, &eHA9B)
+var snU3V = f("gatewayRouteName", &iSKtp, nil, nil, ks, &enU3V)
+var sbYpy = f("meshName", &iSKtp, nil, &t46, ks, &ebYpy)
+var sCf6g = f("virtualGatewayName", &iSKtp, nil, &t46, ks, &eCf6g)
+var sTlyf = f("spec", &io0cX, &mo0cX, nil, kT, &eTlyf)
+var s6RXq = f("tags", &ivT8A, &mvT8A, nil, kL, &e6RXq)
+var sWGDg = f("clientToken", &pString, nil, nil, ks, &eWGDg)
+var sQaMV = f("meshOwner", &iB6R6, nil, &t47, ks, &eQaMV)
+var st7WK = s(&it7WK, &mt7WK, nil, kT, &et7WK)
+var slrMz = f("gatewayRoute", &iJfEa, &mJfEa, &t48, kT, &elrMz)
+var s3g6E = s(&i3g6E, &m3g6E, nil, kT, &e3g6E)
+var slkiN = f("meshName", &iSKtp, nil, nil, ks, &elkiN)
+var svmTy = f("spec", &iRmdY, &mRmdY, nil, kT, &evmTy)
+var svb17 = f("tags", &ivT8A, &mvT8A, nil, kL, &evb17)
+var s3rA0 = f("clientToken", &pString, nil, nil, ks, &e3rA0)
+var s1GZ7 = s(&i1GZ7, &m1GZ7, nil, kT, &e1GZ7)
+var sy8cB = f("mesh", &iPicO, &mPicO, &t48, kT, &ey8cB)
+var s0Eqy = s(&i0Eqy, &m0Eqy, nil, kT, &e0Eqy)
+var shcbi = f("routeName", &iSKtp, nil, nil, ks, &ehcbi)
+var s6p2z = f("meshName", &iSKtp, nil, &t46, ks, &e6p2z)
+var sWKEQ = f("virtualRouterName", &iSKtp, nil, &t46, ks, &eWKEQ)
+var shMdK = f("spec", &i0ZKO, &m0ZKO, nil, kT, &ehMdK)
+var s7rru = f("tags", &ivT8A, &mvT8A, nil, kL, &e7rru)
+var sTo39 = f("clientToken", &pString, nil, nil, ks, &eTo39)
+var sj97m = f("meshOwner", &iB6R6, nil, &t47, ks, &ej97m)
+var s6SBX = s(&i6SBX, &m6SBX, nil, kT, &e6SBX)
+var sVBTB = f("route", &ik99Q, &mk99Q, &t48, kT, &eVBTB)
+var sMRJY = s(&iMRJY, &mMRJY, nil, kT, &eMRJY)
+var sreVr = f("virtualGatewayName", &iSKtp, nil, nil, ks, &ereVr)
+var s50wx = f("meshName", &iSKtp, nil, &t46, ks, &e50wx)
+var stemi = f("spec", &ibWsu, &mbWsu, nil, kT, &etemi)
+var sjmaF = f("tags", &ivT8A, &mvT8A, nil, kL, &ejmaF)
+var sU0rE = f("clientToken", &pString, nil, nil, ks, &eU0rE)
+var sEuPS = f("meshOwner", &iB6R6, nil, &t47, ks, &eEuPS)
+var sVhCS = s(&iVhCS, &mVhCS, nil, kT, &eVhCS)
+var scuxy = f("virtualGateway", &iOX1h, &mOX1h, &t48, kT, &ecuxy)
+var swx4O = s(&iwx4O, &mwx4O, nil, kT, &ewx4O)
+var s4U4w = f("virtualNodeName", &iSKtp, nil, nil, ks, &e4U4w)
+var s5vVI = f("meshName", &iSKtp, nil, &t46, ks, &e5vVI)
+var sSvfR = f("spec", &iLWHI, &mLWHI, nil, kT, &eSvfR)
+var sgiNx = f("tags", &ivT8A, &mvT8A, nil, kL, &egiNx)
+var sWBzj = f("clientToken", &pString, nil, nil, ks, &eWBzj)
+var sU05X = f("meshOwner", &iB6R6, nil, &t47, ks, &eU05X)
+var steEZ = s(&iteEZ, &mteEZ, nil, kT, &eteEZ)
+var sjLTY = f("virtualNode", &iul9C, &mul9C, &t48, kT, &ejLTY)
+var sZsCg = s(&iZsCg, &mZsCg, nil, kT, &eZsCg)
+var sDOXz = f("virtualRouterName", &iSKtp, nil, nil, ks, &eDOXz)
+var sXoRw = f("meshName", &iSKtp, nil, &t46, ks, &eXoRw)
+var snYxj = f("spec", &i3C8V, &m3C8V, nil, kT, &enYxj)
+var s8heg = f("tags", &ivT8A, &mvT8A, nil, kL, &e8heg)
+var sIHhY = f("clientToken", &pString, nil, nil, ks, &eIHhY)
+var sF7eg = f("meshOwner", &iB6R6, nil, &t47, ks, &eF7eg)
+var srHis = s(&irHis, &mrHis, nil, kT, &erHis)
+var sazwY = f("virtualRouter", &iFhOU, &mFhOU, &t48, kT, &eazwY)
+var sDICE = s(&iDICE, &mDICE, nil, kT, &eDICE)
+var sKhJd = f("virtualServiceName", &inNyI, nil, nil, ks, &eKhJd)
+var sPtjq = f("meshName", &iSKtp, nil, &t46, ks, &ePtjq)
+var scZMZ = f("spec", &iYzPm, &mYzPm, nil, kT, &ecZMZ)
+var s9OsK = f("tags", &ivT8A, &mvT8A, nil, kL, &e9OsK)
+var scuAT = f("clientToken", &pString, nil, nil, ks, &ecuAT)
+var sWe49 = f("meshOwner", &iB6R6, nil, &t47, ks, &eWe49)
+var sQQWF = s(&iQQWF, &mQQWF, nil, kT, &eQQWF)
+var sS4p2 = f("virtualService", &iTVSk, &mTVSk, &t48, kT, &eS4p2)
+var s1Qp1 = s(&i1Qp1, &m1Qp1, nil, kT, &e1Qp1)
+var sKWVG = f("gatewayRouteName", &iSKtp, nil, &t46, ks, &eKWVG)
+var sOVxK = f("meshName", &iSKtp, nil, &t46, ks, &eOVxK)
+var ssXt0 = f("virtualGatewayName", &iSKtp, nil, &t46, ks, &esXt0)
+var s7AGb = f("meshOwner", &iB6R6, nil, &t47, ks, &e7AGb)
+var sSl0Y = s(&iSl0Y, &mSl0Y, nil, kT, &eSl0Y)
+var sJUjY = f("gatewayRoute", &iJfEa, &mJfEa, &t48, kT, &eJUjY)
+var s80wu = s(&i80wu, &m80wu, nil, kT, &e80wu)
+var sarZc = f("meshName", &iSKtp, nil, &t46, ks, &earZc)
+var sZu69 = s(&iZu69, &mZu69, nil, kT, &eZu69)
+var siM9Q = f("mesh", &iPicO, &mPicO, &t48, kT, &eiM9Q)
+var siox0 = s(&iiox0, &miox0, nil, kT, &eiox0)
+var sn8w3 = f("routeName", &iSKtp, nil, &t46, ks, &en8w3)
+var sfsBd = f("meshName", &iSKtp, nil, &t46, ks, &efsBd)
+var sWBCX = f("virtualRouterName", &iSKtp, nil, &t46, ks, &eWBCX)
+var smbyt = f("meshOwner", &iB6R6, nil, &t47, ks, &embyt)
+var src5r = s(&irc5r, &mrc5r, nil, kT, &erc5r)
+var sTNtc = f("route", &ik99Q, &mk99Q, &t48, kT, &eTNtc)
+var snaMt = s(&inaMt, &mnaMt, nil, kT, &enaMt)
+var sh9mM = f("virtualGatewayName", &iSKtp, nil, &t46, ks, &eh9mM)
+var sG86k = f("meshName", &iSKtp, nil, &t46, ks, &eG86k)
+var secno = f("meshOwner", &iB6R6, nil, &t47, ks, &eecno)
+var sc3Xm = s(&ic3Xm, &mc3Xm, nil, kT, &ec3Xm)
+var sjzeL = f("virtualGateway", &iOX1h, &mOX1h, &t48, kT, &ejzeL)
+var ssnfM = s(&isnfM, &msnfM, nil, kT, &esnfM)
+var sOW8K = f("virtualNodeName", &iSKtp, nil, &t46, ks, &eOW8K)
+var sQTUw = f("meshName", &iSKtp, nil, &t46, ks, &eQTUw)
+var s5Vqg = f("meshOwner", &iB6R6, nil, &t47, ks, &e5Vqg)
+var srazx = s(&irazx, &mrazx, nil, kT, &erazx)
+var sZ8s8 = f("virtualNode", &iul9C, &mul9C, &t48, kT, &eZ8s8)
+var sFd9L = s(&iFd9L, &mFd9L, nil, kT, &eFd9L)
+var sBy1S = f("virtualRouterName", &iSKtp, nil, &t46, ks, &eBy1S)
+var sVzhd = f("meshName", &iSKtp, nil, &t46, ks, &eVzhd)
+var sldgx = f("meshOwner", &iB6R6, nil, &t47, ks, &eldgx)
+var s4bzr = s(&i4bzr, &m4bzr, nil, kT, &e4bzr)
+var snoQC = f("virtualRouter", &iFhOU, &mFhOU, &t48, kT, &enoQC)
+var sWIFu = s(&iWIFu, &mWIFu, nil, kT, &eWIFu)
+var sIAxK = f("virtualServiceName", &inNyI, nil, &t46, ks, &eIAxK)
+var sUVIm = f("meshName", &iSKtp, nil, &t46, ks, &eUVIm)
+var s0n1w = f("meshOwner", &iB6R6, nil, &t47, ks, &e0n1w)
+var sZVYY = s(&iZVYY, &mZVYY, nil, kT, &eZVYY)
+var sPM1g = f("virtualService", &iTVSk, &mTVSk, &t48, kT, &ePM1g)
+var sv1az = s(&iv1az, &mv1az, nil, kT, &ev1az)
+var sd1z9 = f("gatewayRouteName", &iSKtp, nil, &t46, ks, &ed1z9)
+var sxyUg = f("meshName", &iSKtp, nil, &t46, ks, &exyUg)
+var sxFgp = f("virtualGatewayName", &iSKtp, nil, &t46, ks, &exFgp)
+var syr0x = f("meshOwner", &iB6R6, nil, &t47, ks, &eyr0x)
+var sJSh3 = s(&iJSh3, &mJSh3, nil, kT, &eJSh3)
+var srexu = f("gatewayRoute", &iJfEa, &mJfEa, &t48, kT, &erexu)
+var sm7lm = s(&im7lm, &mm7lm, nil, kT, &em7lm)
+var sivm3 = f("meshName", &iSKtp, nil, &t46, ks, &eivm3)
+var sZ3lw = f("meshOwner", &iB6R6, nil, &t47, ks, &eZ3lw)
+var sS7pZ = s(&iS7pZ, &mS7pZ, nil, kT, &eS7pZ)
+var snWPq = f("mesh", &iPicO, &mPicO, &t48, kT, &enWPq)
+var sh97C = s(&ih97C, &mh97C, nil, kT, &eh97C)
+var srHhc = f("routeName", &iSKtp, nil, &t46, ks, &erHhc)
+var sL2Tw = f("meshName", &iSKtp, nil, &t46, ks, &eL2Tw)
+var sjnj2 = f("meshOwner", &iB6R6, nil, &t47, ks, &ejnj2)
+var so2Wc = f("virtualRouterName", &iSKtp, nil, &t46, ks, &eo2Wc)
+var s41Ec = s(&i41Ec, &m41Ec, nil, kT, &e41Ec)
+var sgtDJ = f("route", &ik99Q, &mk99Q, &t48, kT, &egtDJ)
+var szHAD = s(&izHAD, &mzHAD, nil, kT, &ezHAD)
+var sJ5Vr = f("virtualGatewayName", &iSKtp, nil, &t46, ks, &eJ5Vr)
+var sdMQq = f("meshName", &iSKtp, nil, &t46, ks, &edMQq)
+var syd3x = f("meshOwner", &iB6R6, nil, &t47, ks, &eyd3x)
+var swMYI = s(&iwMYI, &mwMYI, nil, kT, &ewMYI)
+var sIcT2 = f("virtualGateway", &iOX1h, &mOX1h, &t48, kT, &eIcT2)
+var sYJ80 = s(&iYJ80, &mYJ80, nil, kT, &eYJ80)
+var sPbT2 = f("virtualNodeName", &iSKtp, nil, &t46, ks, &ePbT2)
+var sahcr = f("meshName", &iSKtp, nil, &t46, ks, &eahcr)
+var sRfvm = f("meshOwner", &iB6R6, nil, &t47, ks, &eRfvm)
+var sbNaA = s(&ibNaA, &mbNaA, nil, kT, &ebNaA)
+var sjgGQ = f("virtualNode", &iul9C, &mul9C, &t48, kT, &ejgGQ)
+var sbcx1 = s(&ibcx1, &mbcx1, nil, kT, &ebcx1)
+var sDlMh = f("virtualRouterName", &iSKtp, nil, &t46, ks, &eDlMh)
+var sIekJ = f("meshName", &iSKtp, nil, &t46, ks, &eIekJ)
+var sLmTL = f("meshOwner", &iB6R6, nil, &t47, ks, &eLmTL)
+var s3U1I = s(&i3U1I, &m3U1I, nil, kT, &e3U1I)
+var sAfZy = f("virtualRouter", &iFhOU, &mFhOU, &t48, kT, &eAfZy)
+var s4nDD = s(&i4nDD, &m4nDD, nil, kT, &e4nDD)
+var ssgXn = f("virtualServiceName", &inNyI, nil, &t46, ks, &esgXn)
+var sRXOY = f("meshName", &iSKtp, nil, &t46, ks, &eRXOY)
+var sOKi4 = f("meshOwner", &iB6R6, nil, &t47, ks, &eOKi4)
+var sbMDi = s(&ibMDi, &mbMDi, nil, kT, &ebMDi)
+var s3GZA = f("virtualService", &iTVSk, &mTVSk, &t48, kT, &e3GZA)
+var sl2by = s(&il2by, &ml2by, nil, kT, &el2by)
+var sDtHq = f("meshName", &iSKtp, nil, &t46, ks, &eDtHq)
+var sNXLk = f("virtualGatewayName", &iSKtp, nil, &t46, ks, &eNXLk)
+var sKiqB = f("nextToken", &pString, nil, &t49, ks, &eKiqB)
+var s03A8 = f("limit", &i81Ie, nil, &t50, ki, &e03A8)
+var sFtGb = f("meshOwner", &iB6R6, nil, &t47, ks, &eFtGb)
+var sW4Xs = s(&iW4Xs, &mW4Xs, nil, kT, &eW4Xs)
+var sy9AV = f("gatewayRoutes", &i2FgB, &m2FgB, nil, kL, &ey9AV)
+var sFE3o = f("nextToken", &pString, nil, nil, ks, &eFE3o)
+var sTqbb = s(&iTqbb, &mTqbb, nil, kT, &eTqbb)
+var snQoq = f("nextToken", &pString, nil, &t49, ks, &enQoq)
+var s3g6S = f("limit", &iuwBO, nil, &t50, ki, &e3g6S)
+var sZLUu = s(&iZLUu, &mZLUu, nil, kT, &eZLUu)
+var sFQGo = f("meshes", &irzPF, &mrzPF, nil, kL, &eFQGo)
+var sqGv1 = f("nextToken", &pString, nil, nil, ks, &eqGv1)
+var sLaaq = s(&iLaaq, &mLaaq, nil, kT, &eLaaq)
+var sc2sP = f("meshName", &iSKtp, nil, &t46, ks, &ec2sP)
+var sY3hg = f("virtualRouterName", &iSKtp, nil, &t46, ks, &eY3hg)
+var sNETv = f("nextToken", &pString, nil, &t49, ks, &eNETv)
+var sI9FQ = f("limit", &ia1yB, nil, &t50, ki, &eI9FQ)
+var snka6 = f("meshOwner", &iB6R6, nil, &t47, ks, &enka6)
+var sDv7U = s(&iDv7U, &mDv7U, nil, kT, &eDv7U)
+var stNgN = f("routes", &iPI7h, &mPI7h, nil, kL, &etNgN)
+var snbJI = f("nextToken", &pString, nil, nil, ks, &enbJI)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var sbcjk = f("resourceArn", &ic9eP, nil, &t51, ks, &ebcjk)
+var s6PqP = f("nextToken", &pString, nil, &t49, ks, &e6PqP)
+var sthZ1 = f("limit", &iis0l, nil, &t50, ki, &ethZ1)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var s1hHY = f("tags", &ivT8A, &mvT8A, nil, kL, &e1hHY)
+var s6Yj2 = f("nextToken", &pString, nil, nil, ks, &e6Yj2)
+var s75RR = s(&i75RR, &m75RR, nil, kT, &e75RR)
+var sZxSZ = f("meshName", &iSKtp, nil, &t46, ks, &eZxSZ)
+var sbq5y = f("nextToken", &pString, nil, &t49, ks, &ebq5y)
+var sALpQ = f("limit", &iWsRy, nil, &t50, ki, &eALpQ)
+var sPIHt = f("meshOwner", &iB6R6, nil, &t47, ks, &ePIHt)
+var szn5r = s(&izn5r, &mzn5r, nil, kT, &ezn5r)
+var sxx2E = f("virtualGateways", &ioMvs, &moMvs, nil, kL, &exx2E)
+var sCyOG = f("nextToken", &pString, nil, nil, ks, &eCyOG)
+var sHwuk = s(&iHwuk, &mHwuk, nil, kT, &eHwuk)
+var stK4V = f("meshName", &iSKtp, nil, &t46, ks, &etK4V)
+var sP9PD = f("nextToken", &pString, nil, &t49, ks, &eP9PD)
+var s4tMq = f("limit", &iMbOK, nil, &t50, ki, &e4tMq)
+var suvN6 = f("meshOwner", &iB6R6, nil, &t47, ks, &euvN6)
+var scCLU = s(&icCLU, &mcCLU, nil, kT, &ecCLU)
+var swiXc = f("virtualNodes", &iaE7T, &maE7T, nil, kL, &ewiXc)
+var sx4hy = f("nextToken", &pString, nil, nil, ks, &ex4hy)
+var siLNS = s(&iiLNS, &miLNS, nil, kT, &eiLNS)
+var s3S2k = f("meshName", &iSKtp, nil, &t46, ks, &e3S2k)
+var sYYWI = f("nextToken", &pString, nil, &t49, ks, &eYYWI)
+var sD7HR = f("limit", &iNBPB, nil, &t50, ki, &eD7HR)
+var sgJVI = f("meshOwner", &iB6R6, nil, &t47, ks, &egJVI)
+var silYD = s(&iilYD, &milYD, nil, kT, &eilYD)
+var sypzL = f("virtualRouters", &ilMFx, &mlMFx, nil, kL, &eypzL)
+var sqn3c = f("nextToken", &pString, nil, nil, ks, &eqn3c)
+var syCCx = s(&iyCCx, &myCCx, nil, kT, &eyCCx)
+var sEdrO = f("meshName", &iSKtp, nil, &t46, ks, &eEdrO)
+var scWh4 = f("nextToken", &pString, nil, &t49, ks, &ecWh4)
+var sMaEH = f("limit", &i4RtX, nil, &t50, ki, &eMaEH)
+var s5J4O = f("meshOwner", &iB6R6, nil, &t47, ks, &e5J4O)
+var sIbkl = s(&iIbkl, &mIbkl, nil, kT, &eIbkl)
+var silkK = f("virtualServices", &ibojq, &mbojq, nil, kL, &eilkK)
+var soszT = f("nextToken", &pString, nil, nil, ks, &eoszT)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var ssAPj = f("resourceArn", &ic9eP, nil, &t51, ks, &esAPj)
+var sYvO8 = f("tags", &ivT8A, &mvT8A, nil, kL, &eYvO8)
+var sSplO = s(&iSplO, nil, nil, kT, &eSplO)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var sra5Z = f("resourceArn", &ic9eP, nil, &t51, ks, &era5Z)
+var stH3x = f("tagKeys", &iB7IJ, &mB7IJ, nil, kL, &etH3x)
+var sXYR6 = s(&iXYR6, nil, nil, kT, &eXYR6)
+var sPbTR = s(&iPbTR, &mPbTR, nil, kT, &ePbTR)
+var sop2Y = f("gatewayRouteName", &iSKtp, nil, &t46, ks, &eop2Y)
+var spYjE = f("meshName", &iSKtp, nil, &t46, ks, &epYjE)
+var sHbjx = f("virtualGatewayName", &iSKtp, nil, &t46, ks, &eHbjx)
+var sZUkB = f("spec", &io0cX, &mo0cX, nil, kT, &eZUkB)
+var smcx5 = f("clientToken", &pString, nil, nil, ks, &emcx5)
+var sqsil = f("meshOwner", &iB6R6, nil, &t47, ks, &eqsil)
+var s1LKF = s(&i1LKF, &m1LKF, nil, kT, &e1LKF)
+var snZzT = f("gatewayRoute", &iJfEa, &mJfEa, &t48, kT, &enZzT)
+var sPOxJ = s(&iPOxJ, &mPOxJ, nil, kT, &ePOxJ)
+var sjPmG = f("meshName", &iSKtp, nil, &t46, ks, &ejPmG)
+var sQN3m = f("spec", &iRmdY, &mRmdY, nil, kT, &eQN3m)
+var sVoKN = f("clientToken", &pString, nil, nil, ks, &eVoKN)
+var slCJ4 = s(&ilCJ4, &mlCJ4, nil, kT, &elCJ4)
+var sVVrK = f("mesh", &iPicO, &mPicO, &t48, kT, &eVVrK)
+var s9AyL = s(&i9AyL, &m9AyL, nil, kT, &e9AyL)
+var smjoF = f("routeName", &iSKtp, nil, &t46, ks, &emjoF)
+var soP5U = f("meshName", &iSKtp, nil, &t46, ks, &eoP5U)
+var sgQVZ = f("virtualRouterName", &iSKtp, nil, &t46, ks, &egQVZ)
+var sxJK3 = f("spec", &i0ZKO, &m0ZKO, nil, kT, &exJK3)
+var sOcey = f("clientToken", &pString, nil, nil, ks, &eOcey)
+var sSXd2 = f("meshOwner", &iB6R6, nil, &t47, ks, &eSXd2)
+var scSaJ = s(&icSaJ, &mcSaJ, nil, kT, &ecSaJ)
+var sGDpX = f("route", &ik99Q, &mk99Q, &t48, kT, &eGDpX)
+var sKBDU = s(&iKBDU, &mKBDU, nil, kT, &eKBDU)
+var scLdj = f("virtualGatewayName", &iSKtp, nil, &t46, ks, &ecLdj)
+var sAUrI = f("meshName", &iSKtp, nil, &t46, ks, &eAUrI)
+var s8yiC = f("spec", &ibWsu, &mbWsu, nil, kT, &e8yiC)
+var sTVYG = f("clientToken", &pString, nil, nil, ks, &eTVYG)
+var svHrS = f("meshOwner", &iB6R6, nil, &t47, ks, &evHrS)
+var swQW5 = s(&iwQW5, &mwQW5, nil, kT, &ewQW5)
+var sZob4 = f("virtualGateway", &iOX1h, &mOX1h, &t48, kT, &eZob4)
+var sCye8 = s(&iCye8, &mCye8, nil, kT, &eCye8)
+var s0t0I = f("virtualNodeName", &iSKtp, nil, &t46, ks, &e0t0I)
+var svc1U = f("meshName", &iSKtp, nil, &t46, ks, &evc1U)
+var s0sCs = f("spec", &iLWHI, &mLWHI, nil, kT, &e0sCs)
+var sM4Yl = f("clientToken", &pString, nil, nil, ks, &eM4Yl)
+var s341o = f("meshOwner", &iB6R6, nil, &t47, ks, &e341o)
+var snckR = s(&inckR, &mnckR, nil, kT, &enckR)
+var sswAP = f("virtualNode", &iul9C, &mul9C, &t48, kT, &eswAP)
+var spZiv = s(&ipZiv, &mpZiv, nil, kT, &epZiv)
+var s4Cnx = f("virtualRouterName", &iSKtp, nil, &t46, ks, &e4Cnx)
+var sVXFW = f("meshName", &iSKtp, nil, &t46, ks, &eVXFW)
+var sYw8F = f("spec", &i3C8V, &m3C8V, nil, kT, &eYw8F)
+var sinL6 = f("clientToken", &pString, nil, nil, ks, &einL6)
+var s7qIw = f("meshOwner", &iB6R6, nil, &t47, ks, &e7qIw)
+var sdgvR = s(&idgvR, &mdgvR, nil, kT, &edgvR)
+var sPdDG = f("virtualRouter", &iFhOU, &mFhOU, &t48, kT, &ePdDG)
+var sPeRc = s(&iPeRc, &mPeRc, nil, kT, &ePeRc)
+var s6OUb = f("virtualServiceName", &inNyI, nil, &t46, ks, &e6OUb)
+var sBX9d = f("meshName", &iSKtp, nil, &t46, ks, &eBX9d)
+var sGj5P = f("spec", &iYzPm, &mYzPm, nil, kT, &eGj5P)
+var smYXs = f("clientToken", &pString, nil, nil, ks, &emYXs)
+var siYB4 = f("meshOwner", &iB6R6, nil, &t47, ks, &eiYB4)
+var s316N = s(&i316N, &m316N, nil, kT, &e316N)
+var sOwBq = f("virtualService", &iTVSk, &mTVSk, &t48, kT, &eOwBq)
+
+var CreateGatewayRoute = &s3fI6
+
+var CreateMesh = &suUMv
+
+var CreateRoute = &sUf6d
+
+var CreateVirtualGateway = &so9e1
+
+var CreateVirtualNode = &siUh1
+
+var CreateVirtualRouter = &sRiCZ
+
+var CreateVirtualService = &sdcLi
+
+var DeleteGatewayRoute = &sqppK
+
+var DeleteMesh = &sn4q1
+
+var DeleteRoute = &sndYC
+
+var DeleteVirtualGateway = &suqug
+
+var DeleteVirtualNode = &sAAxb
+
+var DeleteVirtualRouter = &sh7wm
+
+var DeleteVirtualService = &s4xa7
+
+var DescribeGatewayRoute = &s4FWg
+
+var DescribeMesh = &sQIqa
+
+var DescribeRoute = &sa1m4
+
+var DescribeVirtualGateway = &sDN4i
+
+var DescribeVirtualNode = &sMFn5
+
+var DescribeVirtualRouter = &sXOxG
+
+var DescribeVirtualService = &s5aqg
+
+var ListGatewayRoutes = &siwAw
+
+var ListMeshes = &sGe9n
+
+var ListRoutes = &sl2y5
+
+var ListTagsForResource = &sM9Sf
+
+var ListVirtualGateways = &skeft
+
+var ListVirtualNodes = &sdhq0
+
+var ListVirtualRouters = &sOesM
+
+var ListVirtualServices = &sygDF
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateGatewayRoute = &sYNXs
+
+var UpdateMesh = &sGTFt
+
+var UpdateRoute = &sHwXa
+
+var UpdateVirtualGateway = &s8bRn
+
+var UpdateVirtualNode = &s9QVK
+
+var UpdateVirtualRouter = &s2e1i
+
+var UpdateVirtualService = &syGyS
+
+var _AppMesh = &s9uvj
+
+var AccessLog = &svpnb
+var AccessLog_file = &sj2OS
+
+var _AccountId = &sB6R6
+
+var _Arn = &sc9eP
+
+var AwsCloudMapInstanceAttribute = &sB9G7
+var AwsCloudMapInstanceAttribute_key = &sgyzp
+var AwsCloudMapInstanceAttribute_value = &sk2zw
+
+var _AwsCloudMapInstanceAttributeKey = &sTVQm
+
+var _AwsCloudMapInstanceAttributes = &seblE
+var _AwsCloudMapInstanceAttributes_member = &sjawq
+
+var _AwsCloudMapInstanceAttributeValue = &sadzK
+
+var _AwsCloudMapName = &sATjN
+
+var AwsCloudMapServiceDiscovery = &sFcuu
+var AwsCloudMapServiceDiscovery_namespaceName = &sJLfF
+var AwsCloudMapServiceDiscovery_serviceName = &s7GWH
+var AwsCloudMapServiceDiscovery_attributes = &sA5p4
+var AwsCloudMapServiceDiscovery_ipPreference = &sCngi
+
+var Backend = &sODq0
+var Backend_virtualService = &sCZZy
+
+var BackendDefaults = &s1kz8
+var BackendDefaults_clientPolicy = &sTPFp
+
+var _Backends = &sQE0q
+var _Backends_member = &soA3u
+
+var BadRequestException = &sfMKj
+var BadRequestException_message = &s1v8B
+
+var _CertificateAuthorityArns = &sUQyX
+var _CertificateAuthorityArns_member = &sZw5Q
+
+var ClientPolicy = &sJGNm
+var ClientPolicy_tls = &sGSbp
+
+var ClientPolicyTls = &sqhvG
+var ClientPolicyTls_enforce = &s1jEL
+var ClientPolicyTls_ports = &sHGD5
+var ClientPolicyTls_certificate = &snqs7
+var ClientPolicyTls_validation = &sFi1i
+
+var ClientTlsCertificate = &sWseD
+var ClientTlsCertificate_file = &sus05
+var ClientTlsCertificate_sds = &s5nJx
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var _DefaultGatewayRouteRewrite = &sV5xY
+
+var _DnsResponseType = &snSd8
+
+var DnsServiceDiscovery = &sKymZ
+var DnsServiceDiscovery_hostname = &sxskp
+var DnsServiceDiscovery_responseType = &sOQ2i
+var DnsServiceDiscovery_ipPreference = &s7bl5
+
+var Duration = &s1XJ7
+var Duration_value = &sdEzx
+var Duration_unit = &s16tY
+
+var _DurationUnit = &sqq1p
+
+var _DurationValue = &s4emy
+
+var EgressFilter = &sb3U0
+var EgressFilter_type = &sT6ly
+
+var _EgressFilterType = &s11Qx
+
+var _ExactHostName = &sNcGw
+
+var FileAccessLog = &sJ2ws
+var FileAccessLog_path = &sWiPZ
+var FileAccessLog_format = &sKnFg
+
+var _FilePath = &svDVM
+
+var ForbiddenException = &sjwP3
+var ForbiddenException_message = &suAIt
+
+var GatewayRouteData = &sJfEa
+var GatewayRouteData_meshName = &s0JXH
+var GatewayRouteData_gatewayRouteName = &skmTr
+var GatewayRouteData_virtualGatewayName = &sZxXF
+var GatewayRouteData_spec = &sXCzq
+var GatewayRouteData_metadata = &sMpSc
+var GatewayRouteData_status = &scLaY
+
+var GatewayRouteHostnameMatch = &s5hPl
+var GatewayRouteHostnameMatch_exact = &sx6Q2
+var GatewayRouteHostnameMatch_suffix = &ssYPC
+
+var GatewayRouteHostnameRewrite = &s4pE1
+var GatewayRouteHostnameRewrite_defaultTargetHostname = &sMQHW
+
+var _GatewayRouteList = &s2FgB
+var _GatewayRouteList_member = &sapOy
+
+var _GatewayRoutePriority = &s4uio
+
+var GatewayRouteRef = &sK7JO
+var GatewayRouteRef_meshName = &s1FZe
+var GatewayRouteRef_gatewayRouteName = &sG7fL
+var GatewayRouteRef_virtualGatewayName = &sFeq0
+var GatewayRouteRef_meshOwner = &siL6a
+var GatewayRouteRef_resourceOwner = &sLbCb
+var GatewayRouteRef_arn = &sC14t
+var GatewayRouteRef_version = &sl7W0
+var GatewayRouteRef_createdAt = &sPder
+var GatewayRouteRef_lastUpdatedAt = &s4WQj
+
+var GatewayRouteSpec = &so0cX
+var GatewayRouteSpec_priority = &s08DA
+var GatewayRouteSpec_httpRoute = &sV01q
+var GatewayRouteSpec_http2Route = &sQffN
+var GatewayRouteSpec_grpcRoute = &sV2vG
+
+var GatewayRouteStatus = &sQCO3
+var GatewayRouteStatus_status = &sl39M
+
+var _GatewayRouteStatusCode = &skDOV
+
+var GatewayRouteTarget = &sF6Ui
+var GatewayRouteTarget_virtualService = &s0SkS
+var GatewayRouteTarget_port = &sJICa
+
+var GatewayRouteVirtualService = &sYeNQ
+var GatewayRouteVirtualService_virtualServiceName = &s99AC
+
+var GrpcGatewayRoute = &s1me0
+var GrpcGatewayRoute_match = &shIjk
+var GrpcGatewayRoute_action = &skFSt
+
+var GrpcGatewayRouteAction = &sTfc2
+var GrpcGatewayRouteAction_target = &sph2p
+var GrpcGatewayRouteAction_rewrite = &sFtSM
+
+var GrpcGatewayRouteMatch = &s7RaC
+var GrpcGatewayRouteMatch_serviceName = &s4pC8
+var GrpcGatewayRouteMatch_hostname = &scZtw
+var GrpcGatewayRouteMatch_metadata = &sX9bL
+var GrpcGatewayRouteMatch_port = &sJkVS
+
+var GrpcGatewayRouteMetadata = &spfAm
+var GrpcGatewayRouteMetadata_name = &sD64E
+var GrpcGatewayRouteMetadata_invert = &sYlID
+var GrpcGatewayRouteMetadata_match = &s8hpk
+
+var _GrpcGatewayRouteMetadataList = &sIjJZ
+var _GrpcGatewayRouteMetadataList_member = &s2fLq
+
+var GrpcGatewayRouteRewrite = &sg9Mf
+var GrpcGatewayRouteRewrite_hostname = &sxafe
+
+var GrpcMetadataMatchMethod = &scR0F
+var GrpcMetadataMatchMethod_exact = &sgrQx
+var GrpcMetadataMatchMethod_regex = &sFb6v
+var GrpcMetadataMatchMethod_range = &sosqk
+var GrpcMetadataMatchMethod_prefix = &sDW69
+var GrpcMetadataMatchMethod_suffix = &sFID8
+
+var GrpcRetryPolicy = &sMK6i
+var GrpcRetryPolicy_perRetryTimeout = &sU7Sk
+var GrpcRetryPolicy_maxRetries = &sZ33u
+var GrpcRetryPolicy_httpRetryEvents = &s9Tfk
+var GrpcRetryPolicy_tcpRetryEvents = &sigvD
+var GrpcRetryPolicy_grpcRetryEvents = &soTpo
+
+var _GrpcRetryPolicyEvent = &sBq2T
+
+var _GrpcRetryPolicyEvents = &sq2wq
+var _GrpcRetryPolicyEvents_member = &sLQt3
+
+var GrpcRoute = &sZVkx
+var GrpcRoute_action = &sgF0y
+var GrpcRoute_match = &sN2eH
+var GrpcRoute_retryPolicy = &s50VT
+var GrpcRoute_timeout = &s2vYH
+
+var GrpcRouteAction = &sMmRj
+var GrpcRouteAction_weightedTargets = &s1cGP
+
+var GrpcRouteMatch = &sKiVC
+var GrpcRouteMatch_serviceName = &soUbI
+var GrpcRouteMatch_methodName = &s9sPO
+var GrpcRouteMatch_metadata = &ssIG9
+var GrpcRouteMatch_port = &sqcf5
+
+var GrpcRouteMetadata = &s09z6
+var GrpcRouteMetadata_name = &sYLiS
+var GrpcRouteMetadata_invert = &scQjh
+var GrpcRouteMetadata_match = &sYUvL
+
+var _GrpcRouteMetadataList = &sU2Bu
+var _GrpcRouteMetadataList_member = &stNKd
+
+var GrpcRouteMetadataMatchMethod = &sQKea
+var GrpcRouteMetadataMatchMethod_exact = &sNgHD
+var GrpcRouteMetadataMatchMethod_regex = &s8OPn
+var GrpcRouteMetadataMatchMethod_range = &sziQU
+var GrpcRouteMetadataMatchMethod_prefix = &sp11y
+var GrpcRouteMetadataMatchMethod_suffix = &snKvM
+
+var GrpcTimeout = &sPF7M
+var GrpcTimeout_perRequest = &sHZio
+var GrpcTimeout_idle = &s0paZ
+
+var _HeaderMatch = &sFfAf
+
+var HeaderMatchMethod = &sGkdB
+var HeaderMatchMethod_exact = &sGXRf
+var HeaderMatchMethod_regex = &sKxvn
+var HeaderMatchMethod_range = &s31qE
+var HeaderMatchMethod_prefix = &sySa0
+var HeaderMatchMethod_suffix = &sjsGY
+
+var _HeaderName = &ssSmG
+
+var _HealthCheckIntervalMillis = &sPm3s
+
+var HealthCheckPolicy = &srREf
+var HealthCheckPolicy_timeoutMillis = &sxILm
+var HealthCheckPolicy_intervalMillis = &sXivO
+var HealthCheckPolicy_protocol = &sXVHX
+var HealthCheckPolicy_port = &sPRmp
+var HealthCheckPolicy_path = &su65d
+var HealthCheckPolicy_healthyThreshold = &s1nge
+var HealthCheckPolicy_unhealthyThreshold = &saCzb
+
+var _HealthCheckThreshold = &sbFML
+
+var _HealthCheckTimeoutMillis = &sYL6a
+
+var _Hostname = &s55xb
+
+var HttpGatewayRoute = &sbJrK
+var HttpGatewayRoute_match = &s0XoA
+var HttpGatewayRoute_action = &stEKz
+
+var HttpGatewayRouteAction = &sPPfX
+var HttpGatewayRouteAction_target = &sCSmC
+var HttpGatewayRouteAction_rewrite = &sFbXG
+
+var HttpGatewayRouteHeader = &s9Jpn
+var HttpGatewayRouteHeader_name = &sfhbo
+var HttpGatewayRouteHeader_invert = &sx9xI
+var HttpGatewayRouteHeader_match = &supGA
+
+var _HttpGatewayRouteHeaders = &sEXrN
+var _HttpGatewayRouteHeaders_member = &sa2HO
+
+var HttpGatewayRouteMatch = &szz1D
+var HttpGatewayRouteMatch_prefix = &s4OF0
+var HttpGatewayRouteMatch_path = &sujKX
+var HttpGatewayRouteMatch_queryParameters = &ssjfO
+var HttpGatewayRouteMatch_method = &se31v
+var HttpGatewayRouteMatch_hostname = &s4WKc
+var HttpGatewayRouteMatch_headers = &sRgeR
+var HttpGatewayRouteMatch_port = &s0mH3
+
+var HttpGatewayRoutePathRewrite = &smg4j
+var HttpGatewayRoutePathRewrite_exact = &ss4LN
+
+var _HttpGatewayRoutePrefix = &sqhD3
+
+var HttpGatewayRoutePrefixRewrite = &sVGU2
+var HttpGatewayRoutePrefixRewrite_defaultPrefix = &sM8R5
+var HttpGatewayRoutePrefixRewrite_value = &sgf3v
+
+var HttpGatewayRouteRewrite = &syNUp
+var HttpGatewayRouteRewrite_prefix = &sGok4
+var HttpGatewayRouteRewrite_path = &sxuRi
+var HttpGatewayRouteRewrite_hostname = &syd8X
+
+var _HttpMethod = &sCNrc
+
+var _HttpPathExact = &syJqk
+
+var HttpPathMatch = &sDz7z
+var HttpPathMatch_exact = &ss6pd
+var HttpPathMatch_regex = &sSG5q
+
+var _HttpPathRegex = &s9ML5
+
+var HttpQueryParameter = &sYBYl
+var HttpQueryParameter_name = &soxBN
+var HttpQueryParameter_match = &sqghZ
+
+var _HttpQueryParameters = &sRVM6
+var _HttpQueryParameters_member = &sFnwe
+
+var HttpRetryPolicy = &s1yJt
+var HttpRetryPolicy_perRetryTimeout = &sxGiF
+var HttpRetryPolicy_maxRetries = &salPD
+var HttpRetryPolicy_httpRetryEvents = &sMglq
+var HttpRetryPolicy_tcpRetryEvents = &sTjUn
+
+var _HttpRetryPolicyEvent = &sTpV7
+
+var _HttpRetryPolicyEvents = &sK5Xw
+var _HttpRetryPolicyEvents_member = &sg22h
+
+var HttpRoute = &sL1jn
+var HttpRoute_match = &sSJCI
+var HttpRoute_action = &sy4Vr
+var HttpRoute_retryPolicy = &sJtxF
+var HttpRoute_timeout = &sUGYg
+
+var HttpRouteAction = &sr9jd
+var HttpRouteAction_weightedTargets = &sNYDg
+
+var HttpRouteHeader = &sJ1BT
+var HttpRouteHeader_name = &sN0wU
+var HttpRouteHeader_invert = &sdOZH
+var HttpRouteHeader_match = &sn5Xd
+
+var _HttpRouteHeaders = &sS748
+var _HttpRouteHeaders_member = &ssEud
+
+var HttpRouteMatch = &s5ody
+var HttpRouteMatch_prefix = &sosJV
+var HttpRouteMatch_path = &sPtAB
+var HttpRouteMatch_queryParameters = &sH6Uq
+var HttpRouteMatch_method = &sDNxV
+var HttpRouteMatch_scheme = &ss3jb
+var HttpRouteMatch_headers = &sE91Y
+var HttpRouteMatch_port = &sv4Vm
+
+var _HttpScheme = &sYrR1
+
+var HttpTimeout = &sGC5B
+var HttpTimeout_perRequest = &snjD7
+var HttpTimeout_idle = &s7oBY
+
+var InternalServerErrorException = &sZcOk
+var InternalServerErrorException_message = &sDiXP
+
+var _IpPreference = &sTyp6
+
+var _JsonFormat = &s90wx
+var _JsonFormat_member = &sYrJb
+
+var JsonFormatRef = &sJovJ
+var JsonFormatRef_key = &sHOYN
+var JsonFormatRef_value = &s7ZgE
+
+var _JsonKey = &sNprw
+
+var _JsonValue = &s8mZB
+
+var LimitExceededException = &seC8n
+var LimitExceededException_message = &sjZ9s
+
+var Listener = &s4c1m
+var Listener_portMapping = &shS5C
+var Listener_tls = &sIgDS
+var Listener_healthCheck = &suEXR
+var Listener_timeout = &sQvDN
+var Listener_outlierDetection = &slQuk
+var Listener_connectionPool = &sI9l3
+
+var _ListenerPort = &s9nOE
+
+var _Listeners = &srk4k
+var _Listeners_member = &sNF1J
+
+var ListenerTimeout = &srTuD
+var ListenerTimeout_tcp = &s71Nl
+var ListenerTimeout_http = &sjh5Z
+var ListenerTimeout_http2 = &s5Ehn
+var ListenerTimeout_grpc = &sV0hv
+
+var ListenerTls = &s6plI
+var ListenerTls_mode = &s7xT1
+var ListenerTls_certificate = &sgatx
+var ListenerTls_validation = &sNEEH
+
+var ListenerTlsAcmCertificate = &siHJ1
+var ListenerTlsAcmCertificate_certificateArn = &sMNTP
+
+var ListenerTlsCertificate = &sqcVc
+var ListenerTlsCertificate_acm = &sOD4S
+var ListenerTlsCertificate_file = &siM9a
+var ListenerTlsCertificate_sds = &sJ8CX
+
+var ListenerTlsFileCertificate = &sRRRm
+var ListenerTlsFileCertificate_certificateChain = &sKhzI
+var ListenerTlsFileCertificate_privateKey = &spRzd
+
+var _ListenerTlsMode = &sWwlU
+
+var ListenerTlsSdsCertificate = &sT9A1
+var ListenerTlsSdsCertificate_secretName = &sDza6
+
+var ListenerTlsValidationContext = &s3qw9
+var ListenerTlsValidationContext_trust = &s9Nik
+var ListenerTlsValidationContext_subjectAlternativeNames = &s44Rq
+
+var ListenerTlsValidationContextTrust = &sNi4B
+var ListenerTlsValidationContextTrust_file = &sTp8s
+var ListenerTlsValidationContextTrust_sds = &sXhpy
+
+var _ListGatewayRoutesLimit = &s81Ie
+
+var _ListMeshesLimit = &suwBO
+
+var _ListRoutesLimit = &sa1yB
+
+var _ListVirtualGatewaysLimit = &sWsRy
+
+var _ListVirtualNodesLimit = &sMbOK
+
+var _ListVirtualRoutersLimit = &sNBPB
+
+var _ListVirtualServicesLimit = &s4RtX
+
+var Logging = &s2R4D
+var Logging_accessLog = &s5CRi
+
+var LoggingFormat = &sFrg0
+var LoggingFormat_text = &sxTD8
+var LoggingFormat_json = &sCeXc
+
+var MatchRange = &szsBw
+var MatchRange_start = &sehzE
+var MatchRange_end = &ssh4L
+
+var _MaxConnections = &swRJD
+
+var _MaxPendingRequests = &sKZ8f
+
+var _MaxRequests = &sSmkg
+
+var _MaxRetries = &sYsXQ
+
+var MeshData = &sPicO
+var MeshData_meshName = &saYdO
+var MeshData_spec = &s9Pr7
+var MeshData_metadata = &sGk8r
+var MeshData_status = &st3eO
+
+var _MeshList = &srzPF
+var _MeshList_member = &sS2Aq
+
+var MeshRef = &sweW1
+var MeshRef_meshName = &sHJyT
+var MeshRef_meshOwner = &s8BEl
+var MeshRef_resourceOwner = &sF1na
+var MeshRef_arn = &sBFWd
+var MeshRef_version = &sH3Rl
+var MeshRef_createdAt = &svrKw
+var MeshRef_lastUpdatedAt = &suKih
+
+var MeshServiceDiscovery = &sPC8Y
+var MeshServiceDiscovery_ipPreference = &sU7fg
+
+var MeshSpec = &sRmdY
+var MeshSpec_egressFilter = &seN0L
+var MeshSpec_serviceDiscovery = &sXhDf
+
+var MeshStatus = &sFsU4
+var MeshStatus_status = &sr9Dn
+
+var _MeshStatusCode = &sF823
+
+var _MethodName = &sO7HL
+
+var NotFoundException = &soXX2
+var NotFoundException_message = &sQXVR
+
+var OutlierDetection = &stDLq
+var OutlierDetection_maxServerErrors = &s9JhZ
+var OutlierDetection_interval = &sxUZJ
+var OutlierDetection_baseEjectionDuration = &s61lb
+var OutlierDetection_maxEjectionPercent = &syYw6
+
+var _OutlierDetectionMaxEjectionPercent = &siTbb
+
+var _OutlierDetectionMaxServerErrors = &s1dIs
+
+var _PercentInt = &sGelt
+
+var PortMapping = &s6RvS
+var PortMapping_port = &shlQq
+var PortMapping_protocol = &sO3rE
+
+var _PortNumber = &s6r39
+
+var _PortProtocol = &saMDJ
+
+var _PortSet = &sTu8J
+var _PortSet_member = &s9pT2
+
+var QueryParameterMatch = &sljlo
+var QueryParameterMatch_exact = &sx1Vp
+
+var _QueryParameterName = &sJBEf
+
+var ResourceInUseException = &sLBAp
+var ResourceInUseException_message = &ssgjQ
+
+var ResourceMetadata = &sTLMg
+var ResourceMetadata_arn = &siPmR
+var ResourceMetadata_version = &seQRd
+var ResourceMetadata_uid = &s9Tmn
+var ResourceMetadata_createdAt = &sTBUv
+var ResourceMetadata_lastUpdatedAt = &sFICz
+var ResourceMetadata_meshOwner = &sQilk
+var ResourceMetadata_resourceOwner = &sXpjd
+
+var _ResourceName = &sSKtp
+
+var RouteData = &sk99Q
+var RouteData_meshName = &sa69U
+var RouteData_virtualRouterName = &sc8Jl
+var RouteData_routeName = &srTfq
+var RouteData_spec = &su3Fi
+var RouteData_metadata = &srWnn
+var RouteData_status = &s85RX
+
+var _RouteList = &sPI7h
+var _RouteList_member = &sDbJJ
+
+var _RoutePriority = &ssKYu
+
+var RouteRef = &sUVRL
+var RouteRef_meshName = &spPrO
+var RouteRef_virtualRouterName = &sFSDa
+var RouteRef_routeName = &srZa7
+var RouteRef_meshOwner = &s2N5u
+var RouteRef_resourceOwner = &swnjW
+var RouteRef_arn = &sIrFv
+var RouteRef_version = &s1nmL
+var RouteRef_createdAt = &su0KW
+var RouteRef_lastUpdatedAt = &sEKq8
+
+var RouteSpec = &s0ZKO
+var RouteSpec_priority = &sa7HJ
+var RouteSpec_httpRoute = &smaja
+var RouteSpec_tcpRoute = &sonAH
+var RouteSpec_http2Route = &skdfL
+var RouteSpec_grpcRoute = &sbRBE
+
+var RouteStatus = &ss2OQ
+var RouteStatus_status = &sFBzf
+
+var _RouteStatusCode = &szVHs
+
+var _SdsSecretName = &so8Vq
+
+var ServiceDiscovery = &sh26d
+var ServiceDiscovery_dns = &s3bWC
+var ServiceDiscovery_awsCloudMap = &sXgTf
+
+var _ServiceName = &snNyI
+
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_message = &slNco
+
+var _SubjectAlternativeName = &shpaD
+
+var _SubjectAlternativeNameList = &s9MhB
+var _SubjectAlternativeNameList_member = &sKguK
+
+var SubjectAlternativeNameMatchers = &sIcay
+var SubjectAlternativeNameMatchers_exact = &s2Jzb
+
+var SubjectAlternativeNames = &sZGeQ
+var SubjectAlternativeNames_match = &s1hzz
+
+var _SuffixHostname = &sdGZC
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var TagRef = &saejB
+var TagRef_key = &salTh
+var TagRef_value = &suOcY
+
+var _TagsLimit = &sis0l
+
+var _TagValue = &sH8rv
+
+var _TcpRetryPolicyEvent = &sRhV4
+
+var _TcpRetryPolicyEvents = &s0Pky
+var _TcpRetryPolicyEvents_member = &sYRQ7
+
+var TcpRoute = &siP00
+var TcpRoute_action = &sMw1J
+var TcpRoute_timeout = &sf6ME
+var TcpRoute_match = &sfPrF
+
+var TcpRouteAction = &sfZsx
+var TcpRouteAction_weightedTargets = &smbcY
+
+var TcpRouteMatch = &s8mbS
+var TcpRouteMatch_port = &sGuGt
+
+var TcpTimeout = &sxdSZ
+var TcpTimeout_idle = &sW57Z
+
+var _TextFormat = &s1oTb
+
+var TlsValidationContext = &sk9N1
+var TlsValidationContext_trust = &sdIUX
+var TlsValidationContext_subjectAlternativeNames = &sZij7
+
+var TlsValidationContextAcmTrust = &saqIV
+var TlsValidationContextAcmTrust_certificateAuthorityArns = &s9qGf
+
+var TlsValidationContextFileTrust = &szcUo
+var TlsValidationContextFileTrust_certificateChain = &sODeS
+
+var TlsValidationContextSdsTrust = &sNpZS
+var TlsValidationContextSdsTrust_secretName = &srxYK
+
+var TlsValidationContextTrust = &ssyVW
+var TlsValidationContextTrust_acm = &sWcDR
+var TlsValidationContextTrust_file = &sfrvV
+var TlsValidationContextTrust_sds = &skiGP
+
+var TooManyRequestsException = &srBxz
+var TooManyRequestsException_message = &sYs1K
+
+var TooManyTagsException = &sMPOC
+var TooManyTagsException_message = &sj1Vo
+
+var VirtualGatewayAccessLog = &s8UY4
+var VirtualGatewayAccessLog_file = &sfQf3
+
+var VirtualGatewayBackendDefaults = &sZtBs
+var VirtualGatewayBackendDefaults_clientPolicy = &sa1Nx
+
+var _VirtualGatewayCertificateAuthorityArns = &sQ92Z
+var _VirtualGatewayCertificateAuthorityArns_member = &sdQW3
+
+var VirtualGatewayClientPolicy = &sGPTg
+var VirtualGatewayClientPolicy_tls = &seRRJ
+
+var VirtualGatewayClientPolicyTls = &sfFb5
+var VirtualGatewayClientPolicyTls_enforce = &sjm3D
+var VirtualGatewayClientPolicyTls_ports = &sYJkx
+var VirtualGatewayClientPolicyTls_certificate = &smBnI
+var VirtualGatewayClientPolicyTls_validation = &sONA6
+
+var VirtualGatewayClientTlsCertificate = &srdoU
+var VirtualGatewayClientTlsCertificate_file = &sfSrw
+var VirtualGatewayClientTlsCertificate_sds = &sfcWp
+
+var VirtualGatewayConnectionPool = &syDEa
+var VirtualGatewayConnectionPool_http = &sGNEE
+var VirtualGatewayConnectionPool_http2 = &sXxEb
+var VirtualGatewayConnectionPool_grpc = &slwk9
+
+var VirtualGatewayData = &sOX1h
+var VirtualGatewayData_meshName = &sIH7O
+var VirtualGatewayData_virtualGatewayName = &sP263
+var VirtualGatewayData_spec = &sIFgs
+var VirtualGatewayData_metadata = &sqQL3
+var VirtualGatewayData_status = &seKCz
+
+var VirtualGatewayFileAccessLog = &samuE
+var VirtualGatewayFileAccessLog_path = &sXuI0
+var VirtualGatewayFileAccessLog_format = &sUQC1
+
+var VirtualGatewayGrpcConnectionPool = &sJznG
+var VirtualGatewayGrpcConnectionPool_maxRequests = &so53k
+
+var _VirtualGatewayHealthCheckIntervalMillis = &sNeIo
+
+var VirtualGatewayHealthCheckPolicy = &sdbyU
+var VirtualGatewayHealthCheckPolicy_timeoutMillis = &ssFx4
+var VirtualGatewayHealthCheckPolicy_intervalMillis = &sWN2Z
+var VirtualGatewayHealthCheckPolicy_protocol = &snhqt
+var VirtualGatewayHealthCheckPolicy_port = &sabZ6
+var VirtualGatewayHealthCheckPolicy_path = &sbntK
+var VirtualGatewayHealthCheckPolicy_healthyThreshold = &sL42L
+var VirtualGatewayHealthCheckPolicy_unhealthyThreshold = &sWRac
+
+var _VirtualGatewayHealthCheckThreshold = &sBLGb
+
+var _VirtualGatewayHealthCheckTimeoutMillis = &s2Q4n
+
+var VirtualGatewayHttp2ConnectionPool = &s0wkb
+var VirtualGatewayHttp2ConnectionPool_maxRequests = &sJwVm
+
+var VirtualGatewayHttpConnectionPool = &sJFZM
+var VirtualGatewayHttpConnectionPool_maxConnections = &sUpYP
+var VirtualGatewayHttpConnectionPool_maxPendingRequests = &sewkR
+
+var _VirtualGatewayList = &soMvs
+var _VirtualGatewayList_member = &suNRz
+
+var VirtualGatewayListener = &st7Dk
+var VirtualGatewayListener_healthCheck = &sg1Oj
+var VirtualGatewayListener_portMapping = &sqZt0
+var VirtualGatewayListener_tls = &s2H2l
+var VirtualGatewayListener_connectionPool = &sqmD3
+
+var _VirtualGatewayListeners = &sy9VF
+var _VirtualGatewayListeners_member = &slH61
+
+var VirtualGatewayListenerTls = &shRpo
+var VirtualGatewayListenerTls_mode = &sIIwA
+var VirtualGatewayListenerTls_validation = &ssxW3
+var VirtualGatewayListenerTls_certificate = &s2kSy
+
+var VirtualGatewayListenerTlsAcmCertificate = &sadiq
+var VirtualGatewayListenerTlsAcmCertificate_certificateArn = &s9jGv
+
+var VirtualGatewayListenerTlsCertificate = &sFz3P
+var VirtualGatewayListenerTlsCertificate_acm = &s5jpY
+var VirtualGatewayListenerTlsCertificate_file = &sozzt
+var VirtualGatewayListenerTlsCertificate_sds = &svZDJ
+
+var VirtualGatewayListenerTlsFileCertificate = &sL3Ma
+var VirtualGatewayListenerTlsFileCertificate_certificateChain = &sSJdc
+var VirtualGatewayListenerTlsFileCertificate_privateKey = &s7gSQ
+
+var _VirtualGatewayListenerTlsMode = &sj2Gr
+
+var VirtualGatewayListenerTlsSdsCertificate = &sFEo1
+var VirtualGatewayListenerTlsSdsCertificate_secretName = &sNB7I
+
+var VirtualGatewayListenerTlsValidationContext = &sm1tx
+var VirtualGatewayListenerTlsValidationContext_trust = &smqnt
+var VirtualGatewayListenerTlsValidationContext_subjectAlternativeNames = &s9bG6
+
+var VirtualGatewayListenerTlsValidationContextTrust = &sdEtH
+var VirtualGatewayListenerTlsValidationContextTrust_file = &sq8fW
+var VirtualGatewayListenerTlsValidationContextTrust_sds = &sLWGx
+
+var VirtualGatewayLogging = &sPvrt
+var VirtualGatewayLogging_accessLog = &sbRXS
+
+var VirtualGatewayPortMapping = &spceM
+var VirtualGatewayPortMapping_port = &sFEvV
+var VirtualGatewayPortMapping_protocol = &sEeRA
+
+var _VirtualGatewayPortProtocol = &sEz64
+
+var VirtualGatewayRef = &sgbxU
+var VirtualGatewayRef_meshName = &sF9eA
+var VirtualGatewayRef_virtualGatewayName = &s3Jsq
+var VirtualGatewayRef_meshOwner = &sp3HM
+var VirtualGatewayRef_resourceOwner = &s9TVe
+var VirtualGatewayRef_arn = &sVJVy
+var VirtualGatewayRef_version = &sSB32
+var VirtualGatewayRef_createdAt = &sSkyn
+var VirtualGatewayRef_lastUpdatedAt = &sIhSn
+
+var _VirtualGatewaySdsSecretName = &sPMbv
+
+var VirtualGatewaySpec = &sbWsu
+var VirtualGatewaySpec_backendDefaults = &skU0v
+var VirtualGatewaySpec_listeners = &s9iMi
+var VirtualGatewaySpec_logging = &s01dM
+
+var VirtualGatewayStatus = &spte8
+var VirtualGatewayStatus_status = &sh5pN
+
+var _VirtualGatewayStatusCode = &sMcjv
+
+var VirtualGatewayTlsValidationContext = &s9Lgu
+var VirtualGatewayTlsValidationContext_trust = &sHhxw
+var VirtualGatewayTlsValidationContext_subjectAlternativeNames = &sVDxL
+
+var VirtualGatewayTlsValidationContextAcmTrust = &szTQy
+var VirtualGatewayTlsValidationContextAcmTrust_certificateAuthorityArns = &sz7hE
+
+var VirtualGatewayTlsValidationContextFileTrust = &sNMAk
+var VirtualGatewayTlsValidationContextFileTrust_certificateChain = &spbdL
+
+var VirtualGatewayTlsValidationContextSdsTrust = &sBIfW
+var VirtualGatewayTlsValidationContextSdsTrust_secretName = &sDSVq
+
+var VirtualGatewayTlsValidationContextTrust = &syvxf
+var VirtualGatewayTlsValidationContextTrust_acm = &s9oXL
+var VirtualGatewayTlsValidationContextTrust_file = &sL9Pk
+var VirtualGatewayTlsValidationContextTrust_sds = &sS9X8
+
+var VirtualNodeConnectionPool = &sjOJ4
+var VirtualNodeConnectionPool_tcp = &sWkm8
+var VirtualNodeConnectionPool_http = &s3B0u
+var VirtualNodeConnectionPool_http2 = &skKTc
+var VirtualNodeConnectionPool_grpc = &s6Cqd
+
+var VirtualNodeData = &sul9C
+var VirtualNodeData_meshName = &svv31
+var VirtualNodeData_virtualNodeName = &sJ0Wj
+var VirtualNodeData_spec = &suh7Q
+var VirtualNodeData_metadata = &sdId9
+var VirtualNodeData_status = &syDkv
+
+var VirtualNodeGrpcConnectionPool = &sQtI9
+var VirtualNodeGrpcConnectionPool_maxRequests = &sBzyf
+
+var VirtualNodeHttp2ConnectionPool = &sFHIR
+var VirtualNodeHttp2ConnectionPool_maxRequests = &sXVZo
+
+var VirtualNodeHttpConnectionPool = &sNOhF
+var VirtualNodeHttpConnectionPool_maxConnections = &sTleH
+var VirtualNodeHttpConnectionPool_maxPendingRequests = &syZD8
+
+var _VirtualNodeList = &saE7T
+var _VirtualNodeList_member = &s1RqH
+
+var VirtualNodeRef = &sFCyp
+var VirtualNodeRef_meshName = &s3SA3
+var VirtualNodeRef_virtualNodeName = &sDcl1
+var VirtualNodeRef_meshOwner = &sp1eA
+var VirtualNodeRef_resourceOwner = &s5jm3
+var VirtualNodeRef_arn = &s7W1M
+var VirtualNodeRef_version = &szzaj
+var VirtualNodeRef_createdAt = &sRkrb
+var VirtualNodeRef_lastUpdatedAt = &swqpe
+
+var VirtualNodeServiceProvider = &sECw1
+var VirtualNodeServiceProvider_virtualNodeName = &s1lFA
+
+var VirtualNodeSpec = &sLWHI
+var VirtualNodeSpec_serviceDiscovery = &sNDkc
+var VirtualNodeSpec_listeners = &sxOBg
+var VirtualNodeSpec_backends = &sg9Zo
+var VirtualNodeSpec_backendDefaults = &sgTGx
+var VirtualNodeSpec_logging = &s3HY9
+
+var VirtualNodeStatus = &sK0BG
+var VirtualNodeStatus_status = &s47fd
+
+var _VirtualNodeStatusCode = &sUK8F
+
+var VirtualNodeTcpConnectionPool = &sh9fS
+var VirtualNodeTcpConnectionPool_maxConnections = &s1rrS
+
+var VirtualRouterData = &sFhOU
+var VirtualRouterData_meshName = &sn0YX
+var VirtualRouterData_virtualRouterName = &stusU
+var VirtualRouterData_spec = &sKQYI
+var VirtualRouterData_metadata = &sBKeU
+var VirtualRouterData_status = &sFFqR
+
+var _VirtualRouterList = &slMFx
+var _VirtualRouterList_member = &slS6t
+
+var VirtualRouterListener = &sTCpb
+var VirtualRouterListener_portMapping = &spswE
+
+var _VirtualRouterListeners = &sEghu
+var _VirtualRouterListeners_member = &ssY9c
+
+var VirtualRouterRef = &s1lBi
+var VirtualRouterRef_meshName = &sW47s
+var VirtualRouterRef_virtualRouterName = &sKneX
+var VirtualRouterRef_meshOwner = &ssi5F
+var VirtualRouterRef_resourceOwner = &srgKP
+var VirtualRouterRef_arn = &szR06
+var VirtualRouterRef_version = &sRJIe
+var VirtualRouterRef_createdAt = &s4EVA
+var VirtualRouterRef_lastUpdatedAt = &s4u1h
+
+var VirtualRouterServiceProvider = &s2CKm
+var VirtualRouterServiceProvider_virtualRouterName = &s7yJf
+
+var VirtualRouterSpec = &s3C8V
+var VirtualRouterSpec_listeners = &snkek
+
+var VirtualRouterStatus = &szvE2
+var VirtualRouterStatus_status = &sJ5FE
+
+var _VirtualRouterStatusCode = &s5SfJ
+
+var VirtualServiceBackend = &stWnm
+var VirtualServiceBackend_virtualServiceName = &sAJO8
+var VirtualServiceBackend_clientPolicy = &sU9eA
+
+var VirtualServiceData = &sTVSk
+var VirtualServiceData_meshName = &sscyY
+var VirtualServiceData_virtualServiceName = &sLrqX
+var VirtualServiceData_spec = &sJDjU
+var VirtualServiceData_metadata = &sLVwf
+var VirtualServiceData_status = &sS5BV
+
+var _VirtualServiceList = &sbojq
+var _VirtualServiceList_member = &svgLz
+
+var VirtualServiceProvider = &ssl0t
+var VirtualServiceProvider_virtualNode = &sJkV0
+var VirtualServiceProvider_virtualRouter = &shgeX
+
+var VirtualServiceRef = &sr6i1
+var VirtualServiceRef_meshName = &s4I5e
+var VirtualServiceRef_virtualServiceName = &s6GsH
+var VirtualServiceRef_meshOwner = &sCjQj
+var VirtualServiceRef_resourceOwner = &sUEMy
+var VirtualServiceRef_arn = &sDNks
+var VirtualServiceRef_version = &stXNM
+var VirtualServiceRef_createdAt = &s5kCe
+var VirtualServiceRef_lastUpdatedAt = &sedGv
+
+var VirtualServiceSpec = &sYzPm
+var VirtualServiceSpec_provider = &sA10J
+
+var VirtualServiceStatus = &skqrZ
+var VirtualServiceStatus_status = &sbyOz
+
+var _VirtualServiceStatusCode = &srCXx
+
+var WeightedTarget = &s3XEm
+var WeightedTarget_virtualNode = &sUWBm
+var WeightedTarget_weight = &s1ktC
+var WeightedTarget_port = &sfyyB
+
+var _WeightedTargets = &sKENP
+var _WeightedTargets_member = &sli8z
+
+var CreateGatewayRouteInput = &sHA9B
+var CreateGatewayRouteInput_gatewayRouteName = &snU3V
+var CreateGatewayRouteInput_meshName = &sbYpy
+var CreateGatewayRouteInput_virtualGatewayName = &sCf6g
+var CreateGatewayRouteInput_spec = &sTlyf
+var CreateGatewayRouteInput_tags = &s6RXq
+var CreateGatewayRouteInput_clientToken = &sWGDg
+var CreateGatewayRouteInput_meshOwner = &sQaMV
+
+var CreateGatewayRouteOutput = &st7WK
+var CreateGatewayRouteOutput_gatewayRoute = &slrMz
+
+var CreateMeshInput = &s3g6E
+var CreateMeshInput_meshName = &slkiN
+var CreateMeshInput_spec = &svmTy
+var CreateMeshInput_tags = &svb17
+var CreateMeshInput_clientToken = &s3rA0
+
+var CreateMeshOutput = &s1GZ7
+var CreateMeshOutput_mesh = &sy8cB
+
+var CreateRouteInput = &s0Eqy
+var CreateRouteInput_routeName = &shcbi
+var CreateRouteInput_meshName = &s6p2z
+var CreateRouteInput_virtualRouterName = &sWKEQ
+var CreateRouteInput_spec = &shMdK
+var CreateRouteInput_tags = &s7rru
+var CreateRouteInput_clientToken = &sTo39
+var CreateRouteInput_meshOwner = &sj97m
+
+var CreateRouteOutput = &s6SBX
+var CreateRouteOutput_route = &sVBTB
+
+var CreateVirtualGatewayInput = &sMRJY
+var CreateVirtualGatewayInput_virtualGatewayName = &sreVr
+var CreateVirtualGatewayInput_meshName = &s50wx
+var CreateVirtualGatewayInput_spec = &stemi
+var CreateVirtualGatewayInput_tags = &sjmaF
+var CreateVirtualGatewayInput_clientToken = &sU0rE
+var CreateVirtualGatewayInput_meshOwner = &sEuPS
+
+var CreateVirtualGatewayOutput = &sVhCS
+var CreateVirtualGatewayOutput_virtualGateway = &scuxy
+
+var CreateVirtualNodeInput = &swx4O
+var CreateVirtualNodeInput_virtualNodeName = &s4U4w
+var CreateVirtualNodeInput_meshName = &s5vVI
+var CreateVirtualNodeInput_spec = &sSvfR
+var CreateVirtualNodeInput_tags = &sgiNx
+var CreateVirtualNodeInput_clientToken = &sWBzj
+var CreateVirtualNodeInput_meshOwner = &sU05X
+
+var CreateVirtualNodeOutput = &steEZ
+var CreateVirtualNodeOutput_virtualNode = &sjLTY
+
+var CreateVirtualRouterInput = &sZsCg
+var CreateVirtualRouterInput_virtualRouterName = &sDOXz
+var CreateVirtualRouterInput_meshName = &sXoRw
+var CreateVirtualRouterInput_spec = &snYxj
+var CreateVirtualRouterInput_tags = &s8heg
+var CreateVirtualRouterInput_clientToken = &sIHhY
+var CreateVirtualRouterInput_meshOwner = &sF7eg
+
+var CreateVirtualRouterOutput = &srHis
+var CreateVirtualRouterOutput_virtualRouter = &sazwY
+
+var CreateVirtualServiceInput = &sDICE
+var CreateVirtualServiceInput_virtualServiceName = &sKhJd
+var CreateVirtualServiceInput_meshName = &sPtjq
+var CreateVirtualServiceInput_spec = &scZMZ
+var CreateVirtualServiceInput_tags = &s9OsK
+var CreateVirtualServiceInput_clientToken = &scuAT
+var CreateVirtualServiceInput_meshOwner = &sWe49
+
+var CreateVirtualServiceOutput = &sQQWF
+var CreateVirtualServiceOutput_virtualService = &sS4p2
+
+var DeleteGatewayRouteInput = &s1Qp1
+var DeleteGatewayRouteInput_gatewayRouteName = &sKWVG
+var DeleteGatewayRouteInput_meshName = &sOVxK
+var DeleteGatewayRouteInput_virtualGatewayName = &ssXt0
+var DeleteGatewayRouteInput_meshOwner = &s7AGb
+
+var DeleteGatewayRouteOutput = &sSl0Y
+var DeleteGatewayRouteOutput_gatewayRoute = &sJUjY
+
+var DeleteMeshInput = &s80wu
+var DeleteMeshInput_meshName = &sarZc
+
+var DeleteMeshOutput = &sZu69
+var DeleteMeshOutput_mesh = &siM9Q
+
+var DeleteRouteInput = &siox0
+var DeleteRouteInput_routeName = &sn8w3
+var DeleteRouteInput_meshName = &sfsBd
+var DeleteRouteInput_virtualRouterName = &sWBCX
+var DeleteRouteInput_meshOwner = &smbyt
+
+var DeleteRouteOutput = &src5r
+var DeleteRouteOutput_route = &sTNtc
+
+var DeleteVirtualGatewayInput = &snaMt
+var DeleteVirtualGatewayInput_virtualGatewayName = &sh9mM
+var DeleteVirtualGatewayInput_meshName = &sG86k
+var DeleteVirtualGatewayInput_meshOwner = &secno
+
+var DeleteVirtualGatewayOutput = &sc3Xm
+var DeleteVirtualGatewayOutput_virtualGateway = &sjzeL
+
+var DeleteVirtualNodeInput = &ssnfM
+var DeleteVirtualNodeInput_virtualNodeName = &sOW8K
+var DeleteVirtualNodeInput_meshName = &sQTUw
+var DeleteVirtualNodeInput_meshOwner = &s5Vqg
+
+var DeleteVirtualNodeOutput = &srazx
+var DeleteVirtualNodeOutput_virtualNode = &sZ8s8
+
+var DeleteVirtualRouterInput = &sFd9L
+var DeleteVirtualRouterInput_virtualRouterName = &sBy1S
+var DeleteVirtualRouterInput_meshName = &sVzhd
+var DeleteVirtualRouterInput_meshOwner = &sldgx
+
+var DeleteVirtualRouterOutput = &s4bzr
+var DeleteVirtualRouterOutput_virtualRouter = &snoQC
+
+var DeleteVirtualServiceInput = &sWIFu
+var DeleteVirtualServiceInput_virtualServiceName = &sIAxK
+var DeleteVirtualServiceInput_meshName = &sUVIm
+var DeleteVirtualServiceInput_meshOwner = &s0n1w
+
+var DeleteVirtualServiceOutput = &sZVYY
+var DeleteVirtualServiceOutput_virtualService = &sPM1g
+
+var DescribeGatewayRouteInput = &sv1az
+var DescribeGatewayRouteInput_gatewayRouteName = &sd1z9
+var DescribeGatewayRouteInput_meshName = &sxyUg
+var DescribeGatewayRouteInput_virtualGatewayName = &sxFgp
+var DescribeGatewayRouteInput_meshOwner = &syr0x
+
+var DescribeGatewayRouteOutput = &sJSh3
+var DescribeGatewayRouteOutput_gatewayRoute = &srexu
+
+var DescribeMeshInput = &sm7lm
+var DescribeMeshInput_meshName = &sivm3
+var DescribeMeshInput_meshOwner = &sZ3lw
+
+var DescribeMeshOutput = &sS7pZ
+var DescribeMeshOutput_mesh = &snWPq
+
+var DescribeRouteInput = &sh97C
+var DescribeRouteInput_routeName = &srHhc
+var DescribeRouteInput_meshName = &sL2Tw
+var DescribeRouteInput_meshOwner = &sjnj2
+var DescribeRouteInput_virtualRouterName = &so2Wc
+
+var DescribeRouteOutput = &s41Ec
+var DescribeRouteOutput_route = &sgtDJ
+
+var DescribeVirtualGatewayInput = &szHAD
+var DescribeVirtualGatewayInput_virtualGatewayName = &sJ5Vr
+var DescribeVirtualGatewayInput_meshName = &sdMQq
+var DescribeVirtualGatewayInput_meshOwner = &syd3x
+
+var DescribeVirtualGatewayOutput = &swMYI
+var DescribeVirtualGatewayOutput_virtualGateway = &sIcT2
+
+var DescribeVirtualNodeInput = &sYJ80
+var DescribeVirtualNodeInput_virtualNodeName = &sPbT2
+var DescribeVirtualNodeInput_meshName = &sahcr
+var DescribeVirtualNodeInput_meshOwner = &sRfvm
+
+var DescribeVirtualNodeOutput = &sbNaA
+var DescribeVirtualNodeOutput_virtualNode = &sjgGQ
+
+var DescribeVirtualRouterInput = &sbcx1
+var DescribeVirtualRouterInput_virtualRouterName = &sDlMh
+var DescribeVirtualRouterInput_meshName = &sIekJ
+var DescribeVirtualRouterInput_meshOwner = &sLmTL
+
+var DescribeVirtualRouterOutput = &s3U1I
+var DescribeVirtualRouterOutput_virtualRouter = &sAfZy
+
+var DescribeVirtualServiceInput = &s4nDD
+var DescribeVirtualServiceInput_virtualServiceName = &ssgXn
+var DescribeVirtualServiceInput_meshName = &sRXOY
+var DescribeVirtualServiceInput_meshOwner = &sOKi4
+
+var DescribeVirtualServiceOutput = &sbMDi
+var DescribeVirtualServiceOutput_virtualService = &s3GZA
+
+var ListGatewayRoutesInput = &sl2by
+var ListGatewayRoutesInput_meshName = &sDtHq
+var ListGatewayRoutesInput_virtualGatewayName = &sNXLk
+var ListGatewayRoutesInput_nextToken = &sKiqB
+var ListGatewayRoutesInput_limit = &s03A8
+var ListGatewayRoutesInput_meshOwner = &sFtGb
+
+var ListGatewayRoutesOutput = &sW4Xs
+var ListGatewayRoutesOutput_gatewayRoutes = &sy9AV
+var ListGatewayRoutesOutput_nextToken = &sFE3o
+
+var ListMeshesInput = &sTqbb
+var ListMeshesInput_nextToken = &snQoq
+var ListMeshesInput_limit = &s3g6S
+
+var ListMeshesOutput = &sZLUu
+var ListMeshesOutput_meshes = &sFQGo
+var ListMeshesOutput_nextToken = &sqGv1
+
+var ListRoutesInput = &sLaaq
+var ListRoutesInput_meshName = &sc2sP
+var ListRoutesInput_virtualRouterName = &sY3hg
+var ListRoutesInput_nextToken = &sNETv
+var ListRoutesInput_limit = &sI9FQ
+var ListRoutesInput_meshOwner = &snka6
+
+var ListRoutesOutput = &sDv7U
+var ListRoutesOutput_routes = &stNgN
+var ListRoutesOutput_nextToken = &snbJI
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_resourceArn = &sbcjk
+var ListTagsForResourceInput_nextToken = &s6PqP
+var ListTagsForResourceInput_limit = &sthZ1
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_tags = &s1hHY
+var ListTagsForResourceOutput_nextToken = &s6Yj2
+
+var ListVirtualGatewaysInput = &s75RR
+var ListVirtualGatewaysInput_meshName = &sZxSZ
+var ListVirtualGatewaysInput_nextToken = &sbq5y
+var ListVirtualGatewaysInput_limit = &sALpQ
+var ListVirtualGatewaysInput_meshOwner = &sPIHt
+
+var ListVirtualGatewaysOutput = &szn5r
+var ListVirtualGatewaysOutput_virtualGateways = &sxx2E
+var ListVirtualGatewaysOutput_nextToken = &sCyOG
+
+var ListVirtualNodesInput = &sHwuk
+var ListVirtualNodesInput_meshName = &stK4V
+var ListVirtualNodesInput_nextToken = &sP9PD
+var ListVirtualNodesInput_limit = &s4tMq
+var ListVirtualNodesInput_meshOwner = &suvN6
+
+var ListVirtualNodesOutput = &scCLU
+var ListVirtualNodesOutput_virtualNodes = &swiXc
+var ListVirtualNodesOutput_nextToken = &sx4hy
+
+var ListVirtualRoutersInput = &siLNS
+var ListVirtualRoutersInput_meshName = &s3S2k
+var ListVirtualRoutersInput_nextToken = &sYYWI
+var ListVirtualRoutersInput_limit = &sD7HR
+var ListVirtualRoutersInput_meshOwner = &sgJVI
+
+var ListVirtualRoutersOutput = &silYD
+var ListVirtualRoutersOutput_virtualRouters = &sypzL
+var ListVirtualRoutersOutput_nextToken = &sqn3c
+
+var ListVirtualServicesInput = &syCCx
+var ListVirtualServicesInput_meshName = &sEdrO
+var ListVirtualServicesInput_nextToken = &scWh4
+var ListVirtualServicesInput_limit = &sMaEH
+var ListVirtualServicesInput_meshOwner = &s5J4O
+
+var ListVirtualServicesOutput = &sIbkl
+var ListVirtualServicesOutput_virtualServices = &silkK
+var ListVirtualServicesOutput_nextToken = &soszT
+
+var TagResourceInput = &sC116
+var TagResourceInput_resourceArn = &ssAPj
+var TagResourceInput_tags = &sYvO8
+
+var TagResourceOutput = &sSplO
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_resourceArn = &sra5Z
+var UntagResourceInput_tagKeys = &stH3x
+
+var UntagResourceOutput = &sXYR6
+
+var UpdateGatewayRouteInput = &sPbTR
+var UpdateGatewayRouteInput_gatewayRouteName = &sop2Y
+var UpdateGatewayRouteInput_meshName = &spYjE
+var UpdateGatewayRouteInput_virtualGatewayName = &sHbjx
+var UpdateGatewayRouteInput_spec = &sZUkB
+var UpdateGatewayRouteInput_clientToken = &smcx5
+var UpdateGatewayRouteInput_meshOwner = &sqsil
+
+var UpdateGatewayRouteOutput = &s1LKF
+var UpdateGatewayRouteOutput_gatewayRoute = &snZzT
+
+var UpdateMeshInput = &sPOxJ
+var UpdateMeshInput_meshName = &sjPmG
+var UpdateMeshInput_spec = &sQN3m
+var UpdateMeshInput_clientToken = &sVoKN
+
+var UpdateMeshOutput = &slCJ4
+var UpdateMeshOutput_mesh = &sVVrK
+
+var UpdateRouteInput = &s9AyL
+var UpdateRouteInput_routeName = &smjoF
+var UpdateRouteInput_meshName = &soP5U
+var UpdateRouteInput_virtualRouterName = &sgQVZ
+var UpdateRouteInput_spec = &sxJK3
+var UpdateRouteInput_clientToken = &sOcey
+var UpdateRouteInput_meshOwner = &sSXd2
+
+var UpdateRouteOutput = &scSaJ
+var UpdateRouteOutput_route = &sGDpX
+
+var UpdateVirtualGatewayInput = &sKBDU
+var UpdateVirtualGatewayInput_virtualGatewayName = &scLdj
+var UpdateVirtualGatewayInput_meshName = &sAUrI
+var UpdateVirtualGatewayInput_spec = &s8yiC
+var UpdateVirtualGatewayInput_clientToken = &sTVYG
+var UpdateVirtualGatewayInput_meshOwner = &svHrS
+
+var UpdateVirtualGatewayOutput = &swQW5
+var UpdateVirtualGatewayOutput_virtualGateway = &sZob4
+
+var UpdateVirtualNodeInput = &sCye8
+var UpdateVirtualNodeInput_virtualNodeName = &s0t0I
+var UpdateVirtualNodeInput_meshName = &svc1U
+var UpdateVirtualNodeInput_spec = &s0sCs
+var UpdateVirtualNodeInput_clientToken = &sM4Yl
+var UpdateVirtualNodeInput_meshOwner = &s341o
+
+var UpdateVirtualNodeOutput = &snckR
+var UpdateVirtualNodeOutput_virtualNode = &sswAP
+
+var UpdateVirtualRouterInput = &spZiv
+var UpdateVirtualRouterInput_virtualRouterName = &s4Cnx
+var UpdateVirtualRouterInput_meshName = &sVXFW
+var UpdateVirtualRouterInput_spec = &sYw8F
+var UpdateVirtualRouterInput_clientToken = &sinL6
+var UpdateVirtualRouterInput_meshOwner = &s7qIw
+
+var UpdateVirtualRouterOutput = &sdgvR
+var UpdateVirtualRouterOutput_virtualRouter = &sPdDG
+
+var UpdateVirtualServiceInput = &sPeRc
+var UpdateVirtualServiceInput_virtualServiceName = &s6OUb
+var UpdateVirtualServiceInput_meshName = &sBX9d
+var UpdateVirtualServiceInput_spec = &sGj5P
+var UpdateVirtualServiceInput_clientToken = &smYXs
+var UpdateVirtualServiceInput_meshOwner = &siYB4
+
+var UpdateVirtualServiceOutput = &s316N
+var UpdateVirtualServiceOutput_virtualService = &sOwBq
+
+var AppMesh = &smithy.ServiceSchema{Schema: &s9uvj, Version: "2019-01-25"}

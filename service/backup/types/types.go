@@ -54,7 +54,9 @@ func (v *AdvancedBackupSetting) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AdvancedBackupSetting) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeBackupOptions(s, schemas.AdvancedBackupSetting_BackupOptions, v.BackupOptions)
+	if v.BackupOptions != nil {
+		serializeBackupOptions(s, schemas.AdvancedBackupSetting_BackupOptions, v.BackupOptions)
+	}
 	if v.ResourceType != nil {
 		s.WriteString(schemas.AdvancedBackupSetting_ResourceType, *v.ResourceType)
 	}
@@ -99,7 +101,9 @@ func (v *AggregatedScanResult) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FailedScan != nil {
 		s.WriteBool(schemas.AggregatedScanResult_FailedScan, *v.FailedScan)
 	}
-	serializeScanFindings(s, schemas.AggregatedScanResult_Findings, v.Findings)
+	if v.Findings != nil {
+		serializeScanFindings(s, schemas.AggregatedScanResult_Findings, v.Findings)
+	}
 	if v.LastComputed != nil {
 		s.WriteTime(schemas.AggregatedScanResult_LastComputed, *v.LastComputed)
 	}
@@ -314,8 +318,9 @@ type BackupJob struct {
 	VaultLockState *string
 
 	// The type of backup vault where the recovery point is stored. Valid values are
-	// BACKUP_VAULT for standard backup vaults and LOGICALLY_AIR_GAPPED_BACKUP_VAULT
-	// for logically air-gapped vaults.
+	// BACKUP_VAULT for standard backup vaults, LOGICALLY_AIR_GAPPED_BACKUP_VAULT for
+	// logically air-gapped vaults, and LOCAL_BACKUP_VAULT for local backup vaults on
+	// a backup appliance.
 	VaultType *string
 
 	noSmithyDocumentSerde
@@ -334,7 +339,9 @@ func (v *BackupJob) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.BackupJobId != nil {
 		s.WriteString(schemas.BackupJob_BackupJobId, *v.BackupJobId)
 	}
-	serializeBackupOptions(s, schemas.BackupJob_BackupOptions, v.BackupOptions)
+	if v.BackupOptions != nil {
+		serializeBackupOptions(s, schemas.BackupJob_BackupOptions, v.BackupOptions)
+	}
 	if v.BackupSizeInBytes != nil {
 		s.WriteInt64(schemas.BackupJob_BackupSizeInBytes, *v.BackupSizeInBytes)
 	}
@@ -677,12 +684,18 @@ func (v *BackupPlan) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *BackupPlan) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAdvancedBackupSettings(s, schemas.BackupPlan_AdvancedBackupSettings, v.AdvancedBackupSettings)
+	if v.AdvancedBackupSettings != nil {
+		serializeAdvancedBackupSettings(s, schemas.BackupPlan_AdvancedBackupSettings, v.AdvancedBackupSettings)
+	}
 	if v.BackupPlanName != nil {
 		s.WriteString(schemas.BackupPlan_BackupPlanName, *v.BackupPlanName)
 	}
-	serializeBackupRules(s, schemas.BackupPlan_Rules, v.Rules)
-	serializeScanSettings(s, schemas.BackupPlan_ScanSettings, v.ScanSettings)
+	if v.Rules != nil {
+		serializeBackupRules(s, schemas.BackupPlan_Rules, v.Rules)
+	}
+	if v.ScanSettings != nil {
+		serializeScanSettings(s, schemas.BackupPlan_ScanSettings, v.ScanSettings)
+	}
 }
 func (v *BackupPlan) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.BackupPlan, func(s *smithy.Schema) error {
@@ -736,12 +749,18 @@ func (v *BackupPlanInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *BackupPlanInput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAdvancedBackupSettings(s, schemas.BackupPlanInput_AdvancedBackupSettings, v.AdvancedBackupSettings)
+	if v.AdvancedBackupSettings != nil {
+		serializeAdvancedBackupSettings(s, schemas.BackupPlanInput_AdvancedBackupSettings, v.AdvancedBackupSettings)
+	}
 	if v.BackupPlanName != nil {
 		s.WriteString(schemas.BackupPlanInput_BackupPlanName, *v.BackupPlanName)
 	}
-	serializeBackupRulesInput(s, schemas.BackupPlanInput_Rules, v.Rules)
-	serializeScanSettings(s, schemas.BackupPlanInput_ScanSettings, v.ScanSettings)
+	if v.Rules != nil {
+		serializeBackupRulesInput(s, schemas.BackupPlanInput_Rules, v.Rules)
+	}
+	if v.ScanSettings != nil {
+		serializeScanSettings(s, schemas.BackupPlanInput_ScanSettings, v.ScanSettings)
+	}
 }
 func (v *BackupPlanInput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.BackupPlanInput, func(s *smithy.Schema) error {
@@ -816,7 +835,9 @@ func (v *BackupPlansListMember) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *BackupPlansListMember) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAdvancedBackupSettings(s, schemas.BackupPlansListMember_AdvancedBackupSettings, v.AdvancedBackupSettings)
+	if v.AdvancedBackupSettings != nil {
+		serializeAdvancedBackupSettings(s, schemas.BackupPlansListMember_AdvancedBackupSettings, v.AdvancedBackupSettings)
+	}
 	if v.BackupPlanArn != nil {
 		s.WriteString(schemas.BackupPlansListMember_BackupPlanArn, *v.BackupPlanArn)
 	}
@@ -968,6 +989,12 @@ type BackupRule struct {
 	// [Feature availability by resource]: https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-feature-availability.html#features-by-resource
 	Lifecycle *Lifecycle
 
+	// Contains the backup settings for resources that you register with a backup
+	// appliance. These settings apply only to registered resources, which always back
+	// up to the local backup vault of their appliance. For other resources, Backup
+	// ignores this setting.
+	LocalBackupConfiguration *LocalBackupConfiguration
+
 	// The tags that are assigned to resources that are associated with this rule when
 	// restored from backup.
 	RecoveryPointTags map[string]string
@@ -1033,24 +1060,37 @@ func (v *BackupRule) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CompletionWindowMinutes != nil {
 		s.WriteInt64(schemas.BackupRule_CompletionWindowMinutes, *v.CompletionWindowMinutes)
 	}
-	serializeCopyActions(s, schemas.BackupRule_CopyActions, v.CopyActions)
+	if v.CopyActions != nil {
+		serializeCopyActions(s, schemas.BackupRule_CopyActions, v.CopyActions)
+	}
 	if v.EnableContinuousBackup != nil {
 		s.WriteBool(schemas.BackupRule_EnableContinuousBackup, *v.EnableContinuousBackup)
 	}
-	serializeIndexActions(s, schemas.BackupRule_IndexActions, v.IndexActions)
+	if v.IndexActions != nil {
+		serializeIndexActions(s, schemas.BackupRule_IndexActions, v.IndexActions)
+	}
 	if v.Lifecycle != nil {
 		s.WriteStruct(schemas.BackupRule_Lifecycle)
 		v.Lifecycle.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTags(s, schemas.BackupRule_RecoveryPointTags, v.RecoveryPointTags)
+	if v.LocalBackupConfiguration != nil {
+		s.WriteStruct(schemas.BackupRule_LocalBackupConfiguration)
+		v.LocalBackupConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RecoveryPointTags != nil {
+		serializeTags(s, schemas.BackupRule_RecoveryPointTags, v.RecoveryPointTags)
+	}
 	if v.RuleId != nil {
 		s.WriteString(schemas.BackupRule_RuleId, *v.RuleId)
 	}
 	if v.RuleName != nil {
 		s.WriteString(schemas.BackupRule_RuleName, *v.RuleName)
 	}
-	serializeScanActions(s, schemas.BackupRule_ScanActions, v.ScanActions)
+	if v.ScanActions != nil {
+		serializeScanActions(s, schemas.BackupRule_ScanActions, v.ScanActions)
+	}
 	if v.ScheduleExpression != nil {
 		s.WriteString(schemas.BackupRule_ScheduleExpression, *v.ScheduleExpression)
 	}
@@ -1083,6 +1123,9 @@ func (v *BackupRule) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.BackupRule_Lifecycle:
 			v.Lifecycle = &Lifecycle{}
 			return v.Lifecycle.Deserialize(d)
+		case schemas.BackupRule_LocalBackupConfiguration:
+			v.LocalBackupConfiguration = &LocalBackupConfiguration{}
+			return v.LocalBackupConfiguration.Deserialize(d)
 		case schemas.BackupRule_RecoveryPointTags:
 			return deserializeTags(d, schemas.BackupRule_RecoveryPointTags, &v.RecoveryPointTags)
 		case schemas.BackupRule_RuleId:
@@ -1171,6 +1214,19 @@ type BackupRuleInput struct {
 	// [Feature availability by resource]: https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-feature-availability.html#features-by-resource
 	Lifecycle *Lifecycle
 
+	// Contains the backup settings for resources that you register with a backup
+	// appliance. These settings apply only to registered resources, which always back
+	// up to the local backup vault of their appliance. For other resources, Backup
+	// ignores this setting.
+	//
+	// If you don't specify this setting, local backups are copied to the target
+	// backup vault of the rule and are retained in the local backup vault for the
+	// number of days in the rule's Lifecycle . For snapshot backups, Backup also
+	// deletes a local backup earlier if a newer backup of the same resource exists in
+	// the local backup vault and the copy to the target backup vault has completed
+	// successfully.
+	LocalBackupConfiguration *LocalBackupConfiguration
+
 	// The tags to assign to the resources.
 	RecoveryPointTags map[string]string
 
@@ -1222,21 +1278,34 @@ func (v *BackupRuleInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CompletionWindowMinutes != nil {
 		s.WriteInt64(schemas.BackupRuleInput_CompletionWindowMinutes, *v.CompletionWindowMinutes)
 	}
-	serializeCopyActions(s, schemas.BackupRuleInput_CopyActions, v.CopyActions)
+	if v.CopyActions != nil {
+		serializeCopyActions(s, schemas.BackupRuleInput_CopyActions, v.CopyActions)
+	}
 	if v.EnableContinuousBackup != nil {
 		s.WriteBool(schemas.BackupRuleInput_EnableContinuousBackup, *v.EnableContinuousBackup)
 	}
-	serializeIndexActions(s, schemas.BackupRuleInput_IndexActions, v.IndexActions)
+	if v.IndexActions != nil {
+		serializeIndexActions(s, schemas.BackupRuleInput_IndexActions, v.IndexActions)
+	}
 	if v.Lifecycle != nil {
 		s.WriteStruct(schemas.BackupRuleInput_Lifecycle)
 		v.Lifecycle.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTags(s, schemas.BackupRuleInput_RecoveryPointTags, v.RecoveryPointTags)
+	if v.LocalBackupConfiguration != nil {
+		s.WriteStruct(schemas.BackupRuleInput_LocalBackupConfiguration)
+		v.LocalBackupConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RecoveryPointTags != nil {
+		serializeTags(s, schemas.BackupRuleInput_RecoveryPointTags, v.RecoveryPointTags)
+	}
 	if v.RuleName != nil {
 		s.WriteString(schemas.BackupRuleInput_RuleName, *v.RuleName)
 	}
-	serializeScanActions(s, schemas.BackupRuleInput_ScanActions, v.ScanActions)
+	if v.ScanActions != nil {
+		serializeScanActions(s, schemas.BackupRuleInput_ScanActions, v.ScanActions)
+	}
 	if v.ScheduleExpression != nil {
 		s.WriteString(schemas.BackupRuleInput_ScheduleExpression, *v.ScheduleExpression)
 	}
@@ -1269,6 +1338,9 @@ func (v *BackupRuleInput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.BackupRuleInput_Lifecycle:
 			v.Lifecycle = &Lifecycle{}
 			return v.Lifecycle.Deserialize(d)
+		case schemas.BackupRuleInput_LocalBackupConfiguration:
+			v.LocalBackupConfiguration = &LocalBackupConfiguration{}
+			return v.LocalBackupConfiguration.Deserialize(d)
 		case schemas.BackupRuleInput_RecoveryPointTags:
 			return deserializeTags(d, schemas.BackupRuleInput_RecoveryPointTags, &v.RecoveryPointTags)
 		case schemas.BackupRuleInput_RuleName:
@@ -1382,9 +1454,15 @@ func (v *BackupSelection) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.IamRoleArn != nil {
 		s.WriteString(schemas.BackupSelection_IamRoleArn, *v.IamRoleArn)
 	}
-	serializeListOfTags(s, schemas.BackupSelection_ListOfTags, v.ListOfTags)
-	serializeResourceArns(s, schemas.BackupSelection_NotResources, v.NotResources)
-	serializeResourceArns(s, schemas.BackupSelection_Resources, v.Resources)
+	if v.ListOfTags != nil {
+		serializeListOfTags(s, schemas.BackupSelection_ListOfTags, v.ListOfTags)
+	}
+	if v.NotResources != nil {
+		serializeResourceArns(s, schemas.BackupSelection_NotResources, v.NotResources)
+	}
+	if v.Resources != nil {
+		serializeResourceArns(s, schemas.BackupSelection_Resources, v.Resources)
+	}
 	if v.SelectionName != nil {
 		s.WriteString(schemas.BackupSelection_SelectionName, *v.SelectionName)
 	}
@@ -1499,6 +1577,10 @@ func (v *BackupSelectionsListMember) Deserialize(d smithy.ShapeDeserializer) err
 // Contains metadata about a backup vault.
 type BackupVaultListMember struct {
 
+	// The Amazon Resource Name (ARN) of the backup appliance that the local backup
+	// vault is associated with. This value is returned only for local backup vaults.
+	ApplianceArn *string
+
 	// An Amazon Resource Name (ARN) that uniquely identifies a backup vault; for
 	// example, arn:aws:backup:us-east-1:123456789012:backup-vault:aBackupVault .
 	BackupVaultArn *string
@@ -1601,6 +1683,9 @@ func (v *BackupVaultListMember) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *BackupVaultListMember) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApplianceArn != nil {
+		s.WriteString(schemas.BackupVaultListMember_ApplianceArn, *v.ApplianceArn)
+	}
 	if v.BackupVaultArn != nil {
 		s.WriteString(schemas.BackupVaultListMember_BackupVaultArn, *v.BackupVaultArn)
 	}
@@ -1644,6 +1729,9 @@ func (v *BackupVaultListMember) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *BackupVaultListMember) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.BackupVaultListMember, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.BackupVaultListMember_ApplianceArn:
+			v.ApplianceArn = new(string)
+			return d.ReadString(schemas.BackupVaultListMember_ApplianceArn, v.ApplianceArn)
 		case schemas.BackupVaultListMember_BackupVaultArn:
 			v.BackupVaultArn = new(string)
 			return d.ReadString(schemas.BackupVaultListMember_BackupVaultArn, v.BackupVaultArn)
@@ -1899,10 +1987,18 @@ func (v *Conditions) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Conditions) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeConditionParameters(s, schemas.Conditions_StringEquals, v.StringEquals)
-	serializeConditionParameters(s, schemas.Conditions_StringLike, v.StringLike)
-	serializeConditionParameters(s, schemas.Conditions_StringNotEquals, v.StringNotEquals)
-	serializeConditionParameters(s, schemas.Conditions_StringNotLike, v.StringNotLike)
+	if v.StringEquals != nil {
+		serializeConditionParameters(s, schemas.Conditions_StringEquals, v.StringEquals)
+	}
+	if v.StringLike != nil {
+		serializeConditionParameters(s, schemas.Conditions_StringLike, v.StringLike)
+	}
+	if v.StringNotEquals != nil {
+		serializeConditionParameters(s, schemas.Conditions_StringNotEquals, v.StringNotEquals)
+	}
+	if v.StringNotLike != nil {
+		serializeConditionParameters(s, schemas.Conditions_StringNotLike, v.StringNotLike)
+	}
 }
 func (v *Conditions) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Conditions, func(s *smithy.Schema) error {
@@ -2000,9 +2096,15 @@ func (v *ControlScope) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ControlScope) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeComplianceResourceIdList(s, schemas.ControlScope_ComplianceResourceIds, v.ComplianceResourceIds)
-	serializeResourceTypeList(s, schemas.ControlScope_ComplianceResourceTypes, v.ComplianceResourceTypes)
-	serializestringMap(s, schemas.ControlScope_Tags, v.Tags)
+	if v.ComplianceResourceIds != nil {
+		serializeComplianceResourceIdList(s, schemas.ControlScope_ComplianceResourceIds, v.ComplianceResourceIds)
+	}
+	if v.ComplianceResourceTypes != nil {
+		serializeResourceTypeList(s, schemas.ControlScope_ComplianceResourceTypes, v.ComplianceResourceTypes)
+	}
+	if v.Tags != nil {
+		serializestringMap(s, schemas.ControlScope_Tags, v.Tags)
+	}
 }
 func (v *ControlScope) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ControlScope, func(s *smithy.Schema) error {
@@ -2237,7 +2339,9 @@ func (v *CopyJob) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.BackupSizeInBytes != nil {
 		s.WriteInt64(schemas.CopyJob_BackupSizeInBytes, *v.BackupSizeInBytes)
 	}
-	serializeCopyJobChildJobsInState(s, schemas.CopyJob_ChildJobsInState, v.ChildJobsInState)
+	if v.ChildJobsInState != nil {
+		serializeCopyJobChildJobsInState(s, schemas.CopyJob_ChildJobsInState, v.ChildJobsInState)
+	}
 	if v.CompletionDate != nil {
 		s.WriteTime(schemas.CopyJob_CompletionDate, *v.CompletionDate)
 	}
@@ -2698,7 +2802,9 @@ func (v *FrameworkControl) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *FrameworkControl) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeControlInputParameters(s, schemas.FrameworkControl_ControlInputParameters, v.ControlInputParameters)
+	if v.ControlInputParameters != nil {
+		serializeControlInputParameters(s, schemas.FrameworkControl_ControlInputParameters, v.ControlInputParameters)
+	}
 	if v.ControlName != nil {
 		s.WriteString(schemas.FrameworkControl_ControlName, *v.ControlName)
 	}
@@ -2748,7 +2854,9 @@ func (v *IndexAction) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *IndexAction) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeResourceTypes(s, schemas.IndexAction_ResourceTypes, v.ResourceTypes)
+	if v.ResourceTypes != nil {
+		serializeResourceTypes(s, schemas.IndexAction_ResourceTypes, v.ResourceTypes)
+	}
 }
 func (v *IndexAction) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.IndexAction, func(s *smithy.Schema) error {
@@ -3215,6 +3323,8 @@ type Lifecycle struct {
 	// The event after which a recovery point is deleted. A recovery point with both
 	// DeleteAfterDays and DeleteAfterEvent will delete after whichever condition is
 	// satisfied first. Not valid as an input.
+	//
+	// Valid values: DELETE_AFTER_COPY | DELETE_AFTER_NEXT_BACKUP .
 	DeleteAfterEvent LifecycleDeleteAfterEvent
 
 	// The number of days after creation that a recovery point is moved to cold
@@ -3352,7 +3462,9 @@ func (v *ListAccessPointsMember) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AccessPointArn != nil {
 		s.WriteString(schemas.ListAccessPointsMember_AccessPointArn, *v.AccessPointArn)
 	}
-	serializeAccessPointMetadataMap(s, schemas.ListAccessPointsMember_AccessPointMetadata, v.AccessPointMetadata)
+	if v.AccessPointMetadata != nil {
+		serializeAccessPointMetadataMap(s, schemas.ListAccessPointsMember_AccessPointMetadata, v.AccessPointMetadata)
+	}
 	if v.BackupVaultArn != nil {
 		s.WriteString(schemas.ListAccessPointsMember_BackupVaultArn, *v.BackupVaultArn)
 	}
@@ -3420,6 +3532,76 @@ func (v *ListAccessPointsMember) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.ListAccessPointsMember_StatusMessage:
 			v.StatusMessage = new(string)
 			return d.ReadString(schemas.ListAccessPointsMember_StatusMessage, v.StatusMessage)
+		}
+		return nil
+	})
+}
+
+// Specifies how Backup handles backups of resources that you register with a
+// backup appliance. Backups of these resources are stored in the local backup
+// vault of the appliance. By default, Backup then copies each backup to the target
+// backup vault of the backup rule.
+//
+// Retention that you set here applies only to the backup in the local backup
+// vault. It doesn't apply to copies in other vaults. Local backup vaults don't
+// support cold storage.
+type LocalBackupConfiguration struct {
+
+	// The number of days after creation that a backup in the local backup vault is
+	// deleted. This retention period applies only to the local backup, not to its
+	// copies in other backup vaults.
+	//
+	// This member is required.
+	DeleteAfterDays *int64
+
+	// If the value is true, Backup stores backups only in the local backup vault of
+	// the appliance and doesn't copy them to the target backup vault of the backup
+	// rule. The default is false.
+	BackupToLocalVaultOnly *bool
+
+	// If the value is true, Backup deletes a backup in the local backup vault only
+	// when both of the following are true: a newer backup of the same resource exists
+	// in the same local backup vault, and the scheduled copy of the backup to the
+	// target backup vault has completed successfully. If BackupToLocalVaultOnly is
+	// true, there is no copy, so only the first condition applies. The backup is also
+	// deleted when the DeleteAfterDays retention period ends, whichever happens first.
+	//
+	// This setting applies only to snapshot backups. Log backups follow the
+	// DeleteAfterDays retention period.
+	DeleteAfterNextBackup *bool
+
+	noSmithyDocumentSerde
+}
+
+func (v *LocalBackupConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LocalBackupConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LocalBackupConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BackupToLocalVaultOnly != nil {
+		s.WriteBool(schemas.LocalBackupConfiguration_BackupToLocalVaultOnly, *v.BackupToLocalVaultOnly)
+	}
+	if v.DeleteAfterDays != nil {
+		s.WriteInt64(schemas.LocalBackupConfiguration_DeleteAfterDays, *v.DeleteAfterDays)
+	}
+	if v.DeleteAfterNextBackup != nil {
+		s.WriteBool(schemas.LocalBackupConfiguration_DeleteAfterNextBackup, *v.DeleteAfterNextBackup)
+	}
+}
+func (v *LocalBackupConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LocalBackupConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LocalBackupConfiguration_BackupToLocalVaultOnly:
+			v.BackupToLocalVaultOnly = new(bool)
+			return d.ReadBool(schemas.LocalBackupConfiguration_BackupToLocalVaultOnly, v.BackupToLocalVaultOnly)
+		case schemas.LocalBackupConfiguration_DeleteAfterDays:
+			v.DeleteAfterDays = new(int64)
+			return d.ReadInt64(schemas.LocalBackupConfiguration_DeleteAfterDays, v.DeleteAfterDays)
+		case schemas.LocalBackupConfiguration_DeleteAfterNextBackup:
+			v.DeleteAfterNextBackup = new(bool)
+			return d.ReadBool(schemas.LocalBackupConfiguration_DeleteAfterNextBackup, v.DeleteAfterNextBackup)
 		}
 		return nil
 	})
@@ -3531,8 +3713,12 @@ func (v *ProtectedResourceConditions) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ProtectedResourceConditions) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeKeyValueList(s, schemas.ProtectedResourceConditions_StringEquals, v.StringEquals)
-	serializeKeyValueList(s, schemas.ProtectedResourceConditions_StringNotEquals, v.StringNotEquals)
+	if v.StringEquals != nil {
+		serializeKeyValueList(s, schemas.ProtectedResourceConditions_StringEquals, v.StringEquals)
+	}
+	if v.StringNotEquals != nil {
+		serializeKeyValueList(s, schemas.ProtectedResourceConditions_StringNotEquals, v.StringNotEquals)
+	}
 }
 func (v *ProtectedResourceConditions) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ProtectedResourceConditions, func(s *smithy.Schema) error {
@@ -4292,8 +4478,12 @@ func (v *RecoveryPointSelection) SerializeMembers(s smithy.ShapeSerializer) {
 		v.DateRange.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeResourceIdentifiers(s, schemas.RecoveryPointSelection_ResourceIdentifiers, v.ResourceIdentifiers)
-	serializeVaultNames(s, schemas.RecoveryPointSelection_VaultNames, v.VaultNames)
+	if v.ResourceIdentifiers != nil {
+		serializeResourceIdentifiers(s, schemas.RecoveryPointSelection_ResourceIdentifiers, v.ResourceIdentifiers)
+	}
+	if v.VaultNames != nil {
+		serializeVaultNames(s, schemas.RecoveryPointSelection_VaultNames, v.VaultNames)
+	}
 }
 func (v *RecoveryPointSelection) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.RecoveryPointSelection, func(s *smithy.Schema) error {
@@ -4340,7 +4530,9 @@ func (v *ReportDeliveryChannel) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ReportDeliveryChannel) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeFormatList(s, schemas.ReportDeliveryChannel_Formats, v.Formats)
+	if v.Formats != nil {
+		serializeFormatList(s, schemas.ReportDeliveryChannel_Formats, v.Formats)
+	}
 	if v.S3BucketName != nil {
 		s.WriteString(schemas.ReportDeliveryChannel_S3BucketName, *v.S3BucketName)
 	}
@@ -4386,7 +4578,9 @@ func (v *ReportDestination) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.S3BucketName != nil {
 		s.WriteString(schemas.ReportDestination_S3BucketName, *v.S3BucketName)
 	}
-	serializestringList(s, schemas.ReportDestination_S3Keys, v.S3Keys)
+	if v.S3Keys != nil {
+		serializestringList(s, schemas.ReportDestination_S3Keys, v.S3Keys)
+	}
 }
 func (v *ReportDestination) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ReportDestination, func(s *smithy.Schema) error {
@@ -4688,13 +4882,21 @@ func (v *ReportSetting) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ReportSetting) SerializeMembers(s smithy.ShapeSerializer) {
-	serializestringList(s, schemas.ReportSetting_Accounts, v.Accounts)
-	serializestringList(s, schemas.ReportSetting_FrameworkArns, v.FrameworkArns)
+	if v.Accounts != nil {
+		serializestringList(s, schemas.ReportSetting_Accounts, v.Accounts)
+	}
+	if v.FrameworkArns != nil {
+		serializestringList(s, schemas.ReportSetting_FrameworkArns, v.FrameworkArns)
+	}
 	if v.NumberOfFrameworks != 0 {
 		s.WriteInt32(schemas.ReportSetting_NumberOfFrameworks, v.NumberOfFrameworks)
 	}
-	serializestringList(s, schemas.ReportSetting_OrganizationUnits, v.OrganizationUnits)
-	serializestringList(s, schemas.ReportSetting_Regions, v.Regions)
+	if v.OrganizationUnits != nil {
+		serializestringList(s, schemas.ReportSetting_OrganizationUnits, v.OrganizationUnits)
+	}
+	if v.Regions != nil {
+		serializestringList(s, schemas.ReportSetting_Regions, v.Regions)
+	}
 	if v.ReportTemplate != nil {
 		s.WriteString(schemas.ReportSetting_ReportTemplate, *v.ReportTemplate)
 	}
@@ -4715,6 +4917,85 @@ func (v *ReportSetting) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.ReportSetting_ReportTemplate:
 			v.ReportTemplate = new(string)
 			return d.ReadString(schemas.ReportSetting_ReportTemplate, v.ReportTemplate)
+		}
+		return nil
+	})
+}
+
+// Contains information about where Backup delivers file-level error reports for
+// jobs in a local backup vault, and which resource types the reports cover.
+type ReportsInS3Configuration struct {
+
+	// The name of the Amazon S3 bucket that receives the reports.
+	//
+	// The name must be between 3 and 63 characters and can contain only lowercase
+	// letters, numbers, periods (.), and hyphens (-).
+	//
+	// This member is required.
+	BucketName *string
+
+	// The 12-digit account ID of the owner of the Amazon S3 bucket. The account must
+	// be your own account or an account in the same organization in Amazon Web
+	// Services Organizations. If the bucket is owned by a different account, Backup
+	// doesn't deliver the report.
+	//
+	// This member is required.
+	ExpectedBucketOwner *string
+
+	// The resource types to deliver file-level error reports for. Specify at least
+	// one resource type, and specify each resource type only once. Each resource type
+	// must support file-level error reports.
+	//
+	// To get the resource types available in your account, use the
+	// GetSupportedResourceTypes API.
+	//
+	// This member is required.
+	ResourceTypes []string
+
+	// The prefix that Backup adds to the object key of each report. If not specified,
+	// there is no prefix.
+	//
+	// The prefix can be up to 200 characters and can contain letters, numbers, and
+	// the characters ! - _ . * ' ( ) /.
+	KeyPrefix *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ReportsInS3Configuration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ReportsInS3Configuration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ReportsInS3Configuration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BucketName != nil {
+		s.WriteString(schemas.ReportsInS3Configuration_BucketName, *v.BucketName)
+	}
+	if v.ExpectedBucketOwner != nil {
+		s.WriteString(schemas.ReportsInS3Configuration_ExpectedBucketOwner, *v.ExpectedBucketOwner)
+	}
+	if v.KeyPrefix != nil {
+		s.WriteString(schemas.ReportsInS3Configuration_KeyPrefix, *v.KeyPrefix)
+	}
+	if v.ResourceTypes != nil {
+		serializeResourceTypes(s, schemas.ReportsInS3Configuration_ResourceTypes, v.ResourceTypes)
+	}
+}
+func (v *ReportsInS3Configuration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ReportsInS3Configuration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ReportsInS3Configuration_BucketName:
+			v.BucketName = new(string)
+			return d.ReadString(schemas.ReportsInS3Configuration_BucketName, v.BucketName)
+		case schemas.ReportsInS3Configuration_ExpectedBucketOwner:
+			v.ExpectedBucketOwner = new(string)
+			return d.ReadString(schemas.ReportsInS3Configuration_ExpectedBucketOwner, v.ExpectedBucketOwner)
+		case schemas.ReportsInS3Configuration_KeyPrefix:
+			v.KeyPrefix = new(string)
+			return d.ReadString(schemas.ReportsInS3Configuration_KeyPrefix, v.KeyPrefix)
+		case schemas.ReportsInS3Configuration_ResourceTypes:
+			return deserializeResourceTypes(d, schemas.ReportsInS3Configuration_ResourceTypes, &v.ResourceTypes)
 		}
 		return nil
 	})
@@ -4760,7 +5041,9 @@ func (v *ResourceSelection) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ResourceType != nil {
 		s.WriteString(schemas.ResourceSelection_ResourceType, *v.ResourceType)
 	}
-	serializeResourceArns(s, schemas.ResourceSelection_Resources, v.Resources)
+	if v.Resources != nil {
+		serializeResourceArns(s, schemas.ResourceSelection_Resources, v.Resources)
+	}
 	if v.TieringDownSettingsInDays != nil {
 		s.WriteInt32(schemas.ResourceSelection_TieringDownSettingsInDays, *v.TieringDownSettingsInDays)
 	}
@@ -5759,9 +6042,15 @@ func (v *RestoreTestingRecoveryPointSelection) SerializeMembers(s smithy.ShapeSe
 	if v.Algorithm != "" {
 		s.WriteString(schemas.RestoreTestingRecoveryPointSelection_Algorithm, string(v.Algorithm))
 	}
-	serializestringList(s, schemas.RestoreTestingRecoveryPointSelection_ExcludeVaults, v.ExcludeVaults)
-	serializestringList(s, schemas.RestoreTestingRecoveryPointSelection_IncludeVaults, v.IncludeVaults)
-	serializeRestoreTestingRecoveryPointTypeList(s, schemas.RestoreTestingRecoveryPointSelection_RecoveryPointTypes, v.RecoveryPointTypes)
+	if v.ExcludeVaults != nil {
+		serializestringList(s, schemas.RestoreTestingRecoveryPointSelection_ExcludeVaults, v.ExcludeVaults)
+	}
+	if v.IncludeVaults != nil {
+		serializestringList(s, schemas.RestoreTestingRecoveryPointSelection_IncludeVaults, v.IncludeVaults)
+	}
+	if v.RecoveryPointTypes != nil {
+		serializeRestoreTestingRecoveryPointTypeList(s, schemas.RestoreTestingRecoveryPointSelection_RecoveryPointTypes, v.RecoveryPointTypes)
+	}
 	if v.SelectionWindowDays != 0 {
 		s.WriteInt32(schemas.RestoreTestingRecoveryPointSelection_SelectionWindowDays, v.SelectionWindowDays)
 	}
@@ -5876,7 +6165,7 @@ type RestoreTestingSelectionForCreate struct {
 	// This is amount of hours (0 to 168) available to run a validation script on the
 	// data. The data will be deleted upon the completion of the validation script or
 	// the end of the specified retention period, whichever comes first.
-	ValidationWindowHours int32
+	ValidationWindowHours *int32
 
 	noSmithyDocumentSerde
 }
@@ -5891,7 +6180,9 @@ func (v *RestoreTestingSelectionForCreate) SerializeMembers(s smithy.ShapeSerial
 	if v.IamRoleArn != nil {
 		s.WriteString(schemas.RestoreTestingSelectionForCreate_IamRoleArn, *v.IamRoleArn)
 	}
-	serializestringList(s, schemas.RestoreTestingSelectionForCreate_ProtectedResourceArns, v.ProtectedResourceArns)
+	if v.ProtectedResourceArns != nil {
+		serializestringList(s, schemas.RestoreTestingSelectionForCreate_ProtectedResourceArns, v.ProtectedResourceArns)
+	}
 	if v.ProtectedResourceConditions != nil {
 		s.WriteStruct(schemas.RestoreTestingSelectionForCreate_ProtectedResourceConditions)
 		v.ProtectedResourceConditions.SerializeMembers(s)
@@ -5900,12 +6191,14 @@ func (v *RestoreTestingSelectionForCreate) SerializeMembers(s smithy.ShapeSerial
 	if v.ProtectedResourceType != nil {
 		s.WriteString(schemas.RestoreTestingSelectionForCreate_ProtectedResourceType, *v.ProtectedResourceType)
 	}
-	serializeSensitiveStringMap(s, schemas.RestoreTestingSelectionForCreate_RestoreMetadataOverrides, v.RestoreMetadataOverrides)
+	if v.RestoreMetadataOverrides != nil {
+		serializeSensitiveStringMap(s, schemas.RestoreTestingSelectionForCreate_RestoreMetadataOverrides, v.RestoreMetadataOverrides)
+	}
 	if v.RestoreTestingSelectionName != nil {
 		s.WriteString(schemas.RestoreTestingSelectionForCreate_RestoreTestingSelectionName, *v.RestoreTestingSelectionName)
 	}
-	if v.ValidationWindowHours != 0 {
-		s.WriteInt32(schemas.RestoreTestingSelectionForCreate_ValidationWindowHours, v.ValidationWindowHours)
+	if v.ValidationWindowHours != nil {
+		s.WriteInt32(schemas.RestoreTestingSelectionForCreate_ValidationWindowHours, *v.ValidationWindowHours)
 	}
 }
 func (v *RestoreTestingSelectionForCreate) Deserialize(d smithy.ShapeDeserializer) error {
@@ -5928,7 +6221,8 @@ func (v *RestoreTestingSelectionForCreate) Deserialize(d smithy.ShapeDeserialize
 			v.RestoreTestingSelectionName = new(string)
 			return d.ReadString(schemas.RestoreTestingSelectionForCreate_RestoreTestingSelectionName, v.RestoreTestingSelectionName)
 		case schemas.RestoreTestingSelectionForCreate_ValidationWindowHours:
-			return d.ReadInt32(schemas.RestoreTestingSelectionForCreate_ValidationWindowHours, &v.ValidationWindowHours)
+			v.ValidationWindowHours = new(int32)
+			return d.ReadInt32(schemas.RestoreTestingSelectionForCreate_ValidationWindowHours, v.ValidationWindowHours)
 		}
 		return nil
 	})
@@ -6022,7 +6316,9 @@ func (v *RestoreTestingSelectionForGet) SerializeMembers(s smithy.ShapeSerialize
 	if v.IamRoleArn != nil {
 		s.WriteString(schemas.RestoreTestingSelectionForGet_IamRoleArn, *v.IamRoleArn)
 	}
-	serializestringList(s, schemas.RestoreTestingSelectionForGet_ProtectedResourceArns, v.ProtectedResourceArns)
+	if v.ProtectedResourceArns != nil {
+		serializestringList(s, schemas.RestoreTestingSelectionForGet_ProtectedResourceArns, v.ProtectedResourceArns)
+	}
 	if v.ProtectedResourceConditions != nil {
 		s.WriteStruct(schemas.RestoreTestingSelectionForGet_ProtectedResourceConditions)
 		v.ProtectedResourceConditions.SerializeMembers(s)
@@ -6031,7 +6327,9 @@ func (v *RestoreTestingSelectionForGet) SerializeMembers(s smithy.ShapeSerialize
 	if v.ProtectedResourceType != nil {
 		s.WriteString(schemas.RestoreTestingSelectionForGet_ProtectedResourceType, *v.ProtectedResourceType)
 	}
-	serializeSensitiveStringMap(s, schemas.RestoreTestingSelectionForGet_RestoreMetadataOverrides, v.RestoreMetadataOverrides)
+	if v.RestoreMetadataOverrides != nil {
+		serializeSensitiveStringMap(s, schemas.RestoreTestingSelectionForGet_RestoreMetadataOverrides, v.RestoreMetadataOverrides)
+	}
 	if v.RestoreTestingPlanName != nil {
 		s.WriteString(schemas.RestoreTestingSelectionForGet_RestoreTestingPlanName, *v.RestoreTestingPlanName)
 	}
@@ -6207,7 +6505,7 @@ type RestoreTestingSelectionForUpdate struct {
 	//
 	// Accepted value is an integer between 0 and 168 (the hourly equivalent of seven
 	// days).
-	ValidationWindowHours int32
+	ValidationWindowHours *int32
 
 	noSmithyDocumentSerde
 }
@@ -6222,15 +6520,19 @@ func (v *RestoreTestingSelectionForUpdate) SerializeMembers(s smithy.ShapeSerial
 	if v.IamRoleArn != nil {
 		s.WriteString(schemas.RestoreTestingSelectionForUpdate_IamRoleArn, *v.IamRoleArn)
 	}
-	serializestringList(s, schemas.RestoreTestingSelectionForUpdate_ProtectedResourceArns, v.ProtectedResourceArns)
+	if v.ProtectedResourceArns != nil {
+		serializestringList(s, schemas.RestoreTestingSelectionForUpdate_ProtectedResourceArns, v.ProtectedResourceArns)
+	}
 	if v.ProtectedResourceConditions != nil {
 		s.WriteStruct(schemas.RestoreTestingSelectionForUpdate_ProtectedResourceConditions)
 		v.ProtectedResourceConditions.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeSensitiveStringMap(s, schemas.RestoreTestingSelectionForUpdate_RestoreMetadataOverrides, v.RestoreMetadataOverrides)
-	if v.ValidationWindowHours != 0 {
-		s.WriteInt32(schemas.RestoreTestingSelectionForUpdate_ValidationWindowHours, v.ValidationWindowHours)
+	if v.RestoreMetadataOverrides != nil {
+		serializeSensitiveStringMap(s, schemas.RestoreTestingSelectionForUpdate_RestoreMetadataOverrides, v.RestoreMetadataOverrides)
+	}
+	if v.ValidationWindowHours != nil {
+		s.WriteInt32(schemas.RestoreTestingSelectionForUpdate_ValidationWindowHours, *v.ValidationWindowHours)
 	}
 }
 func (v *RestoreTestingSelectionForUpdate) Deserialize(d smithy.ShapeDeserializer) error {
@@ -6247,7 +6549,8 @@ func (v *RestoreTestingSelectionForUpdate) Deserialize(d smithy.ShapeDeserialize
 		case schemas.RestoreTestingSelectionForUpdate_RestoreMetadataOverrides:
 			return deserializeSensitiveStringMap(d, schemas.RestoreTestingSelectionForUpdate_RestoreMetadataOverrides, &v.RestoreMetadataOverrides)
 		case schemas.RestoreTestingSelectionForUpdate_ValidationWindowHours:
-			return d.ReadInt32(schemas.RestoreTestingSelectionForUpdate_ValidationWindowHours, &v.ValidationWindowHours)
+			v.ValidationWindowHours = new(int32)
+			return d.ReadInt32(schemas.RestoreTestingSelectionForUpdate_ValidationWindowHours, v.ValidationWindowHours)
 		}
 		return nil
 	})
@@ -6832,7 +7135,9 @@ func (v *ScanResult) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ScanResult) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeScanFindings(s, schemas.ScanResult_Findings, v.Findings)
+	if v.Findings != nil {
+		serializeScanFindings(s, schemas.ScanResult_Findings, v.Findings)
+	}
 	if v.LastScanTimestamp != nil {
 		s.WriteTime(schemas.ScanResult_LastScanTimestamp, *v.LastScanTimestamp)
 	}
@@ -6936,7 +7241,9 @@ func (v *ScanSetting) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.MalwareScanner != "" {
 		s.WriteString(schemas.ScanSetting_MalwareScanner, string(v.MalwareScanner))
 	}
-	serializeResourceTypes(s, schemas.ScanSetting_ResourceTypes, v.ResourceTypes)
+	if v.ResourceTypes != nil {
+		serializeResourceTypes(s, schemas.ScanSetting_ResourceTypes, v.ResourceTypes)
+	}
 	if v.ScannerRoleArn != nil {
 		s.WriteString(schemas.ScanSetting_ScannerRoleArn, *v.ScannerRoleArn)
 	}
@@ -7082,7 +7389,9 @@ func (v *TieringConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LastUpdatedTime != nil {
 		s.WriteTime(schemas.TieringConfiguration_LastUpdatedTime, *v.LastUpdatedTime)
 	}
-	serializeResourceSelections(s, schemas.TieringConfiguration_ResourceSelection, v.ResourceSelection)
+	if v.ResourceSelection != nil {
+		serializeResourceSelections(s, schemas.TieringConfiguration_ResourceSelection, v.ResourceSelection)
+	}
 	if v.TieringConfigurationArn != nil {
 		s.WriteString(schemas.TieringConfiguration_TieringConfigurationArn, *v.TieringConfigurationArn)
 	}
@@ -7152,7 +7461,9 @@ func (v *TieringConfigurationInputForCreate) SerializeMembers(s smithy.ShapeSeri
 	if v.BackupVaultName != nil {
 		s.WriteString(schemas.TieringConfigurationInputForCreate_BackupVaultName, *v.BackupVaultName)
 	}
-	serializeResourceSelections(s, schemas.TieringConfigurationInputForCreate_ResourceSelection, v.ResourceSelection)
+	if v.ResourceSelection != nil {
+		serializeResourceSelections(s, schemas.TieringConfigurationInputForCreate_ResourceSelection, v.ResourceSelection)
+	}
 	if v.TieringConfigurationName != nil {
 		s.WriteString(schemas.TieringConfigurationInputForCreate_TieringConfigurationName, *v.TieringConfigurationName)
 	}
@@ -7201,7 +7512,9 @@ func (v *TieringConfigurationInputForUpdate) SerializeMembers(s smithy.ShapeSeri
 	if v.BackupVaultName != nil {
 		s.WriteString(schemas.TieringConfigurationInputForUpdate_BackupVaultName, *v.BackupVaultName)
 	}
-	serializeResourceSelections(s, schemas.TieringConfigurationInputForUpdate_ResourceSelection, v.ResourceSelection)
+	if v.ResourceSelection != nil {
+		serializeResourceSelections(s, schemas.TieringConfigurationInputForUpdate_ResourceSelection, v.ResourceSelection)
+	}
 }
 func (v *TieringConfigurationInputForUpdate) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TieringConfigurationInputForUpdate, func(s *smithy.Schema) error {

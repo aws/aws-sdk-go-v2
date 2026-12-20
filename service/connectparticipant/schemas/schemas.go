@@ -4,1229 +4,1087 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CancelParticipantAuthentication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "CancelParticipantAuthentication",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/participant/cancel-authentication",
-	Code: 200})
-
-var CompleteAttachmentUpload = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "CompleteAttachmentUpload",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/participant/complete-attachment-upload",
-	Code: 200})
-
-var CreateParticipantConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "CreateParticipantConnection",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/participant/connection",
-	Code: 200})
-
-var DescribeView = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "DescribeView",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/participant/views/{ViewToken}",
-	Code: 200})
-
-var DisconnectParticipant = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "DisconnectParticipant",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/participant/disconnect",
-	Code: 200})
-
-var GetAttachment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "GetAttachment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/participant/attachment",
-	Code: 200})
-
-var GetAuthenticationUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "GetAuthenticationUrl",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/participant/authentication-url",
-	Code: 200})
-
-var GetTranscript = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "GetTranscript",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/participant/transcript",
-	Code: 200})
-
-var SendEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "SendEvent",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/participant/event",
-	Code: 200})
-
-var SendMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "SendMessage",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/participant/message",
-	Code: 200})
-
-var StartAttachmentUpload = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "StartAttachmentUpload",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/participant/start-attachment-upload",
-	Code: 200})
-
-var _AmazonConnectParticipantServiceLambda = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "AmazonConnectParticipantServiceLambda",
-}, smithy.ShapeTypeService, 0)
-
-var AmazonConnectParticipantServiceLambda = smithy.NewServiceSchema(_AmazonConnectParticipantServiceLambda, "2018-09-07")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_Message *smithy.Schema
-
-var _ARN = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ARN",
-}, smithy.ShapeTypeString, 0)
-
-var _ArtifactId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ArtifactId",
-}, smithy.ShapeTypeString, 0)
-
-var ArtifactStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ArtifactStatus",
-}, smithy.ShapeTypeEnum, 3)
-var ArtifactStatus_APPROVED *smithy.Schema
-
-var ArtifactStatus_REJECTED *smithy.Schema
-
-var ArtifactStatus_IN_PROGRESS *smithy.Schema
-
-var _AttachmentIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "AttachmentIdList",
-}, smithy.ShapeTypeList, 1)
-var _AttachmentIdList_member *smithy.Schema
-
-var AttachmentItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "AttachmentItem",
-}, smithy.ShapeTypeStructure, 4)
-var AttachmentItem_ContentType *smithy.Schema
-
-var AttachmentItem_AttachmentId *smithy.Schema
-
-var AttachmentItem_AttachmentName *smithy.Schema
-
-var AttachmentItem_Status *smithy.Schema
-
-var _AttachmentName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "AttachmentName",
-}, smithy.ShapeTypeString, 0)
-
-var _Attachments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "Attachments",
-}, smithy.ShapeTypeList, 1)
-var _Attachments_member *smithy.Schema
-
-var _AttachmentSizeInBytes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "AttachmentSizeInBytes",
-}, smithy.ShapeTypeLong, 0)
-
-var Attendee = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "Attendee",
-}, smithy.ShapeTypeStructure, 2)
-var Attendee_AttendeeId *smithy.Schema
-
-var Attendee_JoinToken *smithy.Schema
-
-var _AttendeeId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "AttendeeId",
-}, smithy.ShapeTypeString, 0)
-
-var AudioFeatures = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "AudioFeatures",
-}, smithy.ShapeTypeStructure, 1)
-var AudioFeatures_EchoReduction *smithy.Schema
-
-var _AuthenticationUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "AuthenticationUrl",
-}, smithy.ShapeTypeString, 0)
-
-var _Bool = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "Bool",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _ChatContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ChatContent",
-}, smithy.ShapeTypeString, 0)
-
-var _ChatContentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ChatContentType",
-}, smithy.ShapeTypeString, 0)
-
-var _ChatItemId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ChatItemId",
-}, smithy.ShapeTypeString, 0)
-
-var ChatItemType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ChatItemType",
-}, smithy.ShapeTypeEnum, 12)
-var ChatItemType_TYPING *smithy.Schema
-
-var ChatItemType_PARTICIPANT_JOINED *smithy.Schema
-
-var ChatItemType_PARTICIPANT_LEFT *smithy.Schema
-
-var ChatItemType_CHAT_ENDED *smithy.Schema
-
-var ChatItemType_TRANSFER_SUCCEEDED *smithy.Schema
-
-var ChatItemType_TRANSFER_FAILED *smithy.Schema
-
-var ChatItemType_MESSAGE *smithy.Schema
-
-var ChatItemType_EVENT *smithy.Schema
-
-var ChatItemType_ATTACHMENT *smithy.Schema
-
-var ChatItemType_CONNECTION_ACK *smithy.Schema
-
-var ChatItemType_MESSAGE_DELIVERED *smithy.Schema
-
-var ChatItemType_MESSAGE_READ *smithy.Schema
-
-var _ClientToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ClientToken",
-}, smithy.ShapeTypeString, 0)
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConflictException_Message *smithy.Schema
-
-var ConnectionCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ConnectionCredentials",
-}, smithy.ShapeTypeStructure, 2)
-var ConnectionCredentials_ConnectionToken *smithy.Schema
-
-var ConnectionCredentials_Expiry *smithy.Schema
-
-var ConnectionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ConnectionType",
-}, smithy.ShapeTypeEnum, 3)
-var ConnectionType_WEBSOCKET *smithy.Schema
-
-var ConnectionType_CONNECTION_CREDENTIALS *smithy.Schema
-
-var ConnectionType_WEBRTC_CONNECTION *smithy.Schema
-
-var _ConnectionTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ConnectionTypeList",
-}, smithy.ShapeTypeList, 1)
-var _ConnectionTypeList_member *smithy.Schema
-
-var _ContactId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ContactId",
-}, smithy.ShapeTypeString, 0)
-
-var _ContentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ContentType",
-}, smithy.ShapeTypeString, 0)
-
-var _DisplayName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "DisplayName",
-}, smithy.ShapeTypeString, 0)
-
-var _GuidString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "GuidString",
-}, smithy.ShapeTypeString, 0)
-
-var _Instant = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "Instant",
-}, smithy.ShapeTypeString, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_Message *smithy.Schema
-
-var _ISO8601Datetime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ISO8601Datetime",
-}, smithy.ShapeTypeString, 0)
-
-var Item = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "Item",
-}, smithy.ShapeTypeStructure, 12)
-var Item_AbsoluteTime *smithy.Schema
-
-var Item_Content *smithy.Schema
-
-var Item_ContentType *smithy.Schema
-
-var Item_Id *smithy.Schema
-
-var Item_Type *smithy.Schema
-
-var Item_ParticipantId *smithy.Schema
-
-var Item_DisplayName *smithy.Schema
-
-var Item_ParticipantRole *smithy.Schema
-
-var Item_Attachments *smithy.Schema
-
-var Item_MessageMetadata *smithy.Schema
-
-var Item_RelatedContactId *smithy.Schema
-
-var Item_ContactId *smithy.Schema
-
-var _JoinToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "JoinToken",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var MeetingFeaturesConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "MeetingFeaturesConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var MeetingFeaturesConfiguration_Audio *smithy.Schema
-
-var MeetingFeatureStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "MeetingFeatureStatus",
-}, smithy.ShapeTypeEnum, 2)
-var MeetingFeatureStatus_AVAILABLE *smithy.Schema
-
-var MeetingFeatureStatus_UNAVAILABLE *smithy.Schema
-
-var _Message = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "Message",
-}, smithy.ShapeTypeString, 0)
-
-var MessageMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "MessageMetadata",
-}, smithy.ShapeTypeStructure, 3)
-var MessageMetadata_MessageId *smithy.Schema
-
-var MessageMetadata_Receipts *smithy.Schema
-
-var MessageMetadata_MessageProcessingStatus *smithy.Schema
-
-var MessageProcessingMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "MessageProcessingMetadata",
-}, smithy.ShapeTypeStructure, 1)
-var MessageProcessingMetadata_MessageProcessingStatus *smithy.Schema
-
-var MessageProcessingStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "MessageProcessingStatus",
-}, smithy.ShapeTypeEnum, 3)
-var MessageProcessingStatus_PROCESSING *smithy.Schema
-
-var MessageProcessingStatus_FAILED *smithy.Schema
-
-var MessageProcessingStatus_REJECTED *smithy.Schema
-
-var _MostRecent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "MostRecent",
-}, smithy.ShapeTypeInteger, 0)
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var _NonEmptyClientToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "NonEmptyClientToken",
-}, smithy.ShapeTypeString, 0)
-
-var _ParticipantId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ParticipantId",
-}, smithy.ShapeTypeString, 0)
-
-var ParticipantRole = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ParticipantRole",
-}, smithy.ShapeTypeEnum, 5)
-var ParticipantRole_AGENT *smithy.Schema
-
-var ParticipantRole_CUSTOMER *smithy.Schema
-
-var ParticipantRole_SYSTEM *smithy.Schema
-
-var ParticipantRole_CUSTOM_BOT *smithy.Schema
-
-var ParticipantRole_SUPERVISOR *smithy.Schema
-
-var _ParticipantToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ParticipantToken",
-}, smithy.ShapeTypeString, 0)
-
-var _PreSignedAttachmentUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "PreSignedAttachmentUrl",
-}, smithy.ShapeTypeString, 0)
-
-var _PreSignedConnectionUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "PreSignedConnectionUrl",
-}, smithy.ShapeTypeString, 0)
-
-var _Reason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "Reason",
-}, smithy.ShapeTypeString, 0)
-
-var Receipt = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "Receipt",
-}, smithy.ShapeTypeStructure, 3)
-var Receipt_DeliveredTimestamp *smithy.Schema
-
-var Receipt_ReadTimestamp *smithy.Schema
-
-var Receipt_RecipientParticipantId *smithy.Schema
-
-var _Receipts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "Receipts",
-}, smithy.ShapeTypeList, 1)
-var _Receipts_member *smithy.Schema
-
-var _RedirectURI = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "RedirectURI",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ResourceId",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_Message *smithy.Schema
-
-var ResourceNotFoundException_ResourceId *smithy.Schema
-
-var ResourceNotFoundException_ResourceType *smithy.Schema
-
-var ResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ResourceType",
-}, smithy.ShapeTypeEnum, 8)
-var ResourceType_CONTACT *smithy.Schema
-
-var ResourceType_CONTACT_FLOW *smithy.Schema
-
-var ResourceType_INSTANCE *smithy.Schema
-
-var ResourceType_PARTICIPANT *smithy.Schema
-
-var ResourceType_HIERARCHY_LEVEL *smithy.Schema
-
-var ResourceType_HIERARCHY_GROUP *smithy.Schema
-
-var ResourceType_USER *smithy.Schema
-
-var ResourceType_PHONE_NUMBER *smithy.Schema
-
-var ScanDirection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ScanDirection",
-}, smithy.ShapeTypeEnum, 2)
-var ScanDirection_FORWARD *smithy.Schema
-
-var ScanDirection_BACKWARD *smithy.Schema
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_Message *smithy.Schema
-
-var _SessionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "SessionId",
-}, smithy.ShapeTypeString, 0)
-
-var SortKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "SortKey",
-}, smithy.ShapeTypeEnum, 2)
-var SortKey_DESCENDING *smithy.Schema
-
-var SortKey_ASCENDING *smithy.Schema
-
-var StartPosition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "StartPosition",
-}, smithy.ShapeTypeStructure, 3)
-var StartPosition_Id *smithy.Schema
-
-var StartPosition_AbsoluteTime *smithy.Schema
-
-var StartPosition_MostRecent *smithy.Schema
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_Message *smithy.Schema
-
-var _Transcript = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "Transcript",
-}, smithy.ShapeTypeList, 1)
-var _Transcript_member *smithy.Schema
-
-var UploadMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "UploadMetadata",
-}, smithy.ShapeTypeStructure, 3)
-var UploadMetadata_Url *smithy.Schema
-
-var UploadMetadata_UrlExpiry *smithy.Schema
-
-var UploadMetadata_HeadersToInclude *smithy.Schema
-
-var _UploadMetadataSignedHeaders = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "UploadMetadataSignedHeaders",
-}, smithy.ShapeTypeMap, 2)
-var _UploadMetadataSignedHeaders_key *smithy.Schema
-
-var _UploadMetadataSignedHeaders_value *smithy.Schema
-
-var _UploadMetadataSignedHeadersKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "UploadMetadataSignedHeadersKey",
-}, smithy.ShapeTypeString, 0)
-
-var _UploadMetadataSignedHeadersValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "UploadMetadataSignedHeadersValue",
-}, smithy.ShapeTypeString, 0)
-
-var _UploadMetadataUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "UploadMetadataUrl",
-}, smithy.ShapeTypeString, 0)
-
-var _URI = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "URI",
-}, smithy.ShapeTypeString, 0)
-
-var _URLExpiryInSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "URLExpiryInSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ValidationException_Message *smithy.Schema
-
-var View = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "View",
-}, smithy.ShapeTypeStructure, 5)
-var View_Id *smithy.Schema
-
-var View_Arn *smithy.Schema
-
-var View_Name *smithy.Schema
-
-var View_Version *smithy.Schema
-
-var View_Content *smithy.Schema
-
-var _ViewAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ViewAction",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _ViewActions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ViewActions",
-}, smithy.ShapeTypeList, 1)
-var _ViewActions_member *smithy.Schema
-
-var ViewContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ViewContent",
-}, smithy.ShapeTypeStructure, 3)
-var ViewContent_InputSchema *smithy.Schema
-
-var ViewContent_Template *smithy.Schema
-
-var ViewContent_Actions *smithy.Schema
-
-var _ViewId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ViewId",
-}, smithy.ShapeTypeString, 0)
-
-var _ViewInputSchema = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ViewInputSchema",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _ViewName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ViewName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _ViewTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ViewTemplate",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _ViewToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ViewToken",
-}, smithy.ShapeTypeString, 0)
-
-var _ViewVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "ViewVersion",
-}, smithy.ShapeTypeInteger, 0)
-
-var WebRTCConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "WebRTCConnection",
-}, smithy.ShapeTypeStructure, 2)
-var WebRTCConnection_Attendee *smithy.Schema
-
-var WebRTCConnection_Meeting *smithy.Schema
-
-var WebRTCMediaPlacement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "WebRTCMediaPlacement",
-}, smithy.ShapeTypeStructure, 4)
-var WebRTCMediaPlacement_AudioHostUrl *smithy.Schema
-
-var WebRTCMediaPlacement_AudioFallbackUrl *smithy.Schema
-
-var WebRTCMediaPlacement_SignalingUrl *smithy.Schema
-
-var WebRTCMediaPlacement_EventIngestionUrl *smithy.Schema
-
-var WebRTCMeeting = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "WebRTCMeeting",
-}, smithy.ShapeTypeStructure, 3)
-var WebRTCMeeting_MediaPlacement *smithy.Schema
-
-var WebRTCMeeting_MeetingFeatures *smithy.Schema
-
-var WebRTCMeeting_MeetingId *smithy.Schema
-
-var Websocket = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "Websocket",
-}, smithy.ShapeTypeStructure, 2)
-var Websocket_Url *smithy.Schema
-
-var Websocket_ConnectionExpiry *smithy.Schema
-
-var CancelParticipantAuthenticationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "CancelParticipantAuthenticationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var CancelParticipantAuthenticationRequest_SessionId *smithy.Schema
-
-var CancelParticipantAuthenticationRequest_ConnectionToken *smithy.Schema
-
-var CancelParticipantAuthenticationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "CancelParticipantAuthenticationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var CompleteAttachmentUploadRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "CompleteAttachmentUploadRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CompleteAttachmentUploadRequest_AttachmentIds *smithy.Schema
-
-var CompleteAttachmentUploadRequest_ClientToken *smithy.Schema
-
-var CompleteAttachmentUploadRequest_ConnectionToken *smithy.Schema
-
-var CompleteAttachmentUploadResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "CompleteAttachmentUploadResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var CreateParticipantConnectionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "CreateParticipantConnectionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateParticipantConnectionRequest_Type *smithy.Schema
-
-var CreateParticipantConnectionRequest_ParticipantToken *smithy.Schema
-
-var CreateParticipantConnectionRequest_ConnectParticipant *smithy.Schema
-
-var CreateParticipantConnectionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "CreateParticipantConnectionResponse",
-}, smithy.ShapeTypeStructure, 3)
-var CreateParticipantConnectionResponse_Websocket *smithy.Schema
-
-var CreateParticipantConnectionResponse_ConnectionCredentials *smithy.Schema
-
-var CreateParticipantConnectionResponse_WebRTCConnection *smithy.Schema
-
-var DescribeViewRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "DescribeViewRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeViewRequest_ViewToken *smithy.Schema
-
-var DescribeViewRequest_ConnectionToken *smithy.Schema
-
-var DescribeViewResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "DescribeViewResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeViewResponse_View *smithy.Schema
-
-var DisconnectParticipantRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "DisconnectParticipantRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DisconnectParticipantRequest_ClientToken *smithy.Schema
-
-var DisconnectParticipantRequest_ConnectionToken *smithy.Schema
-
-var DisconnectParticipantResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "DisconnectParticipantResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetAttachmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "GetAttachmentRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetAttachmentRequest_AttachmentId *smithy.Schema
-
-var GetAttachmentRequest_ConnectionToken *smithy.Schema
-
-var GetAttachmentRequest_UrlExpiryInSeconds *smithy.Schema
-
-var GetAttachmentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "GetAttachmentResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetAttachmentResponse_Url *smithy.Schema
-
-var GetAttachmentResponse_UrlExpiry *smithy.Schema
-
-var GetAttachmentResponse_AttachmentSizeInBytes *smithy.Schema
-
-var GetAuthenticationUrlRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "GetAuthenticationUrlRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetAuthenticationUrlRequest_SessionId *smithy.Schema
-
-var GetAuthenticationUrlRequest_RedirectUri *smithy.Schema
-
-var GetAuthenticationUrlRequest_ConnectionToken *smithy.Schema
-
-var GetAuthenticationUrlResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "GetAuthenticationUrlResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetAuthenticationUrlResponse_AuthenticationUrl *smithy.Schema
-
-var GetTranscriptRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "GetTranscriptRequest",
-}, smithy.ShapeTypeStructure, 7)
-var GetTranscriptRequest_ContactId *smithy.Schema
-
-var GetTranscriptRequest_MaxResults *smithy.Schema
-
-var GetTranscriptRequest_NextToken *smithy.Schema
-
-var GetTranscriptRequest_ScanDirection *smithy.Schema
-
-var GetTranscriptRequest_SortOrder *smithy.Schema
-
-var GetTranscriptRequest_StartPosition *smithy.Schema
-
-var GetTranscriptRequest_ConnectionToken *smithy.Schema
-
-var GetTranscriptResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "GetTranscriptResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetTranscriptResponse_InitialContactId *smithy.Schema
-
-var GetTranscriptResponse_Transcript *smithy.Schema
-
-var GetTranscriptResponse_NextToken *smithy.Schema
-
-var SendEventRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "SendEventRequest",
-}, smithy.ShapeTypeStructure, 4)
-var SendEventRequest_ContentType *smithy.Schema
-
-var SendEventRequest_Content *smithy.Schema
-
-var SendEventRequest_ClientToken *smithy.Schema
-
-var SendEventRequest_ConnectionToken *smithy.Schema
-
-var SendEventResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "SendEventResponse",
-}, smithy.ShapeTypeStructure, 2)
-var SendEventResponse_Id *smithy.Schema
-
-var SendEventResponse_AbsoluteTime *smithy.Schema
-
-var SendMessageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "SendMessageRequest",
-}, smithy.ShapeTypeStructure, 4)
-var SendMessageRequest_ContentType *smithy.Schema
-
-var SendMessageRequest_Content *smithy.Schema
-
-var SendMessageRequest_ClientToken *smithy.Schema
-
-var SendMessageRequest_ConnectionToken *smithy.Schema
-
-var SendMessageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "SendMessageResponse",
-}, smithy.ShapeTypeStructure, 3)
-var SendMessageResponse_Id *smithy.Schema
-
-var SendMessageResponse_AbsoluteTime *smithy.Schema
-
-var SendMessageResponse_MessageMetadata *smithy.Schema
-
-var StartAttachmentUploadRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "StartAttachmentUploadRequest",
-}, smithy.ShapeTypeStructure, 5)
-var StartAttachmentUploadRequest_ContentType *smithy.Schema
-
-var StartAttachmentUploadRequest_AttachmentSizeInBytes *smithy.Schema
-
-var StartAttachmentUploadRequest_AttachmentName *smithy.Schema
-
-var StartAttachmentUploadRequest_ClientToken *smithy.Schema
-
-var StartAttachmentUploadRequest_ConnectionToken *smithy.Schema
-
-var StartAttachmentUploadResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectparticipant",
-	Name:      "StartAttachmentUploadResponse",
-}, smithy.ShapeTypeStructure, 2)
-var StartAttachmentUploadResponse_AttachmentId *smithy.Schema
-
-var StartAttachmentUploadResponse_UploadMetadata *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _Message)
-
-	ArtifactStatus_APPROVED = ArtifactStatus.AddMember("APPROVED", smithyprelude.Unit)
-
-	ArtifactStatus_REJECTED = ArtifactStatus.AddMember("REJECTED", smithyprelude.Unit)
-
-	ArtifactStatus_IN_PROGRESS = ArtifactStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	_AttachmentIdList_member = _AttachmentIdList.AddMember("member", _ArtifactId)
-
-	AttachmentItem_ContentType = AttachmentItem.AddMember("ContentType", _ContentType)
-
-	AttachmentItem_AttachmentId = AttachmentItem.AddMember("AttachmentId", _ArtifactId)
-
-	AttachmentItem_AttachmentName = AttachmentItem.AddMember("AttachmentName", _AttachmentName)
-
-	AttachmentItem_Status = AttachmentItem.AddMember("Status", ArtifactStatus)
-
-	_Attachments_member = _Attachments.AddMember("member", AttachmentItem)
-
-	Attendee_AttendeeId = Attendee.AddMember("AttendeeId", _AttendeeId)
-
-	Attendee_JoinToken = Attendee.AddMember("JoinToken", _JoinToken)
-
-	MeetingFeatureStatus_AVAILABLE = MeetingFeatureStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	MeetingFeatureStatus_UNAVAILABLE = MeetingFeatureStatus.AddMember("UNAVAILABLE", smithyprelude.Unit)
-
-	AudioFeatures_EchoReduction = AudioFeatures.AddMember("EchoReduction", MeetingFeatureStatus)
-
-	ChatItemType_TYPING = ChatItemType.AddMember("TYPING", smithyprelude.Unit)
-
-	ChatItemType_PARTICIPANT_JOINED = ChatItemType.AddMember("PARTICIPANT_JOINED", smithyprelude.Unit)
-
-	ChatItemType_PARTICIPANT_LEFT = ChatItemType.AddMember("PARTICIPANT_LEFT", smithyprelude.Unit)
-
-	ChatItemType_CHAT_ENDED = ChatItemType.AddMember("CHAT_ENDED", smithyprelude.Unit)
-
-	ChatItemType_TRANSFER_SUCCEEDED = ChatItemType.AddMember("TRANSFER_SUCCEEDED", smithyprelude.Unit)
-
-	ChatItemType_TRANSFER_FAILED = ChatItemType.AddMember("TRANSFER_FAILED", smithyprelude.Unit)
-
-	ChatItemType_MESSAGE = ChatItemType.AddMember("MESSAGE", smithyprelude.Unit)
-
-	ChatItemType_EVENT = ChatItemType.AddMember("EVENT", smithyprelude.Unit)
-
-	ChatItemType_ATTACHMENT = ChatItemType.AddMember("ATTACHMENT", smithyprelude.Unit)
-
-	ChatItemType_CONNECTION_ACK = ChatItemType.AddMember("CONNECTION_ACK", smithyprelude.Unit)
-
-	ChatItemType_MESSAGE_DELIVERED = ChatItemType.AddMember("MESSAGE_DELIVERED", smithyprelude.Unit)
-
-	ChatItemType_MESSAGE_READ = ChatItemType.AddMember("MESSAGE_READ", smithyprelude.Unit)
-
-	ConflictException_Message = ConflictException.AddMember("Message", _Reason)
-
-	ConnectionCredentials_ConnectionToken = ConnectionCredentials.AddMember("ConnectionToken", _ParticipantToken)
-
-	ConnectionCredentials_Expiry = ConnectionCredentials.AddMember("Expiry", _ISO8601Datetime)
-
-	ConnectionType_WEBSOCKET = ConnectionType.AddMember("WEBSOCKET", smithyprelude.Unit)
-
-	ConnectionType_CONNECTION_CREDENTIALS = ConnectionType.AddMember("CONNECTION_CREDENTIALS", smithyprelude.Unit)
-
-	ConnectionType_WEBRTC_CONNECTION = ConnectionType.AddMember("WEBRTC_CONNECTION", smithyprelude.Unit)
-
-	_ConnectionTypeList_member = _ConnectionTypeList.AddMember("member", ConnectionType)
-
-	InternalServerException_Message = InternalServerException.AddMember("Message", _Message)
-
-	ParticipantRole_AGENT = ParticipantRole.AddMember("AGENT", smithyprelude.Unit)
-
-	ParticipantRole_CUSTOMER = ParticipantRole.AddMember("CUSTOMER", smithyprelude.Unit)
-
-	ParticipantRole_SYSTEM = ParticipantRole.AddMember("SYSTEM", smithyprelude.Unit)
-
-	ParticipantRole_CUSTOM_BOT = ParticipantRole.AddMember("CUSTOM_BOT", smithyprelude.Unit)
-
-	ParticipantRole_SUPERVISOR = ParticipantRole.AddMember("SUPERVISOR", smithyprelude.Unit)
-
-	Receipt_DeliveredTimestamp = Receipt.AddMember("DeliveredTimestamp", _Instant)
-
-	Receipt_ReadTimestamp = Receipt.AddMember("ReadTimestamp", _Instant)
-
-	Receipt_RecipientParticipantId = Receipt.AddMember("RecipientParticipantId", _ParticipantId)
-
-	_Receipts_member = _Receipts.AddMember("member", Receipt)
-
-	MessageProcessingStatus_PROCESSING = MessageProcessingStatus.AddMember("PROCESSING", smithyprelude.Unit)
-
-	MessageProcessingStatus_FAILED = MessageProcessingStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	MessageProcessingStatus_REJECTED = MessageProcessingStatus.AddMember("REJECTED", smithyprelude.Unit)
-
-	MessageMetadata_MessageId = MessageMetadata.AddMember("MessageId", _ChatItemId)
-
-	MessageMetadata_Receipts = MessageMetadata.AddMember("Receipts", _Receipts)
-
-	MessageMetadata_MessageProcessingStatus = MessageMetadata.AddMember("MessageProcessingStatus", MessageProcessingStatus)
-
-	Item_AbsoluteTime = Item.AddMember("AbsoluteTime", _Instant)
-
-	Item_Content = Item.AddMember("Content", _ChatContent)
-
-	Item_ContentType = Item.AddMember("ContentType", _ChatContentType)
-
-	Item_Id = Item.AddMember("Id", _ChatItemId)
-
-	Item_Type = Item.AddMember("Type", ChatItemType)
-
-	Item_ParticipantId = Item.AddMember("ParticipantId", _ParticipantId)
-
-	Item_DisplayName = Item.AddMember("DisplayName", _DisplayName)
-
-	Item_ParticipantRole = Item.AddMember("ParticipantRole", ParticipantRole)
-
-	Item_Attachments = Item.AddMember("Attachments", _Attachments)
-
-	Item_MessageMetadata = Item.AddMember("MessageMetadata", MessageMetadata)
-
-	Item_RelatedContactId = Item.AddMember("RelatedContactId", _ContactId)
-
-	Item_ContactId = Item.AddMember("ContactId", _ContactId)
-
-	MeetingFeaturesConfiguration_Audio = MeetingFeaturesConfiguration.AddMember("Audio", AudioFeatures)
-
-	MessageProcessingMetadata_MessageProcessingStatus = MessageProcessingMetadata.AddMember("MessageProcessingStatus", MessageProcessingStatus)
-
-	ResourceType_CONTACT = ResourceType.AddMember("CONTACT", smithyprelude.Unit)
-
-	ResourceType_CONTACT_FLOW = ResourceType.AddMember("CONTACT_FLOW", smithyprelude.Unit)
-
-	ResourceType_INSTANCE = ResourceType.AddMember("INSTANCE", smithyprelude.Unit)
-
-	ResourceType_PARTICIPANT = ResourceType.AddMember("PARTICIPANT", smithyprelude.Unit)
-
-	ResourceType_HIERARCHY_LEVEL = ResourceType.AddMember("HIERARCHY_LEVEL", smithyprelude.Unit)
-
-	ResourceType_HIERARCHY_GROUP = ResourceType.AddMember("HIERARCHY_GROUP", smithyprelude.Unit)
-
-	ResourceType_USER = ResourceType.AddMember("USER", smithyprelude.Unit)
-
-	ResourceType_PHONE_NUMBER = ResourceType.AddMember("PHONE_NUMBER", smithyprelude.Unit)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _Message)
-
-	ResourceNotFoundException_ResourceId = ResourceNotFoundException.AddMember("ResourceId", _ResourceId)
-
-	ResourceNotFoundException_ResourceType = ResourceNotFoundException.AddMember("ResourceType", ResourceType)
-
-	ScanDirection_FORWARD = ScanDirection.AddMember("FORWARD", smithyprelude.Unit)
-
-	ScanDirection_BACKWARD = ScanDirection.AddMember("BACKWARD", smithyprelude.Unit)
-
-	ServiceQuotaExceededException_Message = ServiceQuotaExceededException.AddMember("Message", _Message)
-
-	SortKey_DESCENDING = SortKey.AddMember("DESCENDING", smithyprelude.Unit)
-
-	SortKey_ASCENDING = SortKey.AddMember("ASCENDING", smithyprelude.Unit)
-
-	StartPosition_Id = StartPosition.AddMember("Id", _ChatItemId)
-
-	StartPosition_AbsoluteTime = StartPosition.AddMember("AbsoluteTime", _Instant)
-
-	StartPosition_MostRecent = StartPosition.AddMember("MostRecent", _MostRecent)
-
-	ThrottlingException_Message = ThrottlingException.AddMember("Message", _Message)
-
-	_Transcript_member = _Transcript.AddMember("member", Item)
-
-	_UploadMetadataSignedHeaders_key = _UploadMetadataSignedHeaders.AddMember("key", _UploadMetadataSignedHeadersKey)
-
-	_UploadMetadataSignedHeaders_value = _UploadMetadataSignedHeaders.AddMember("value", _UploadMetadataSignedHeadersValue)
-
-	UploadMetadata_Url = UploadMetadata.AddMember("Url", _UploadMetadataUrl)
-
-	UploadMetadata_UrlExpiry = UploadMetadata.AddMember("UrlExpiry", _ISO8601Datetime)
-
-	UploadMetadata_HeadersToInclude = UploadMetadata.AddMember("HeadersToInclude", _UploadMetadataSignedHeaders)
-
-	ValidationException_Message = ValidationException.AddMember("Message", _Reason)
-
-	_ViewActions_member = _ViewActions.AddMember("member", _ViewAction)
-
-	ViewContent_InputSchema = ViewContent.AddMember("InputSchema", _ViewInputSchema)
-
-	ViewContent_Template = ViewContent.AddMember("Template", _ViewTemplate)
-
-	ViewContent_Actions = ViewContent.AddMember("Actions", _ViewActions)
-
-	View_Id = View.AddMember("Id", _ViewId)
-
-	View_Arn = View.AddMember("Arn", _ARN)
-
-	View_Name = View.AddMember("Name", _ViewName)
-
-	View_Version = View.AddMember("Version", _ViewVersion)
-
-	View_Content = View.AddMember("Content", ViewContent)
-
-	WebRTCMediaPlacement_AudioHostUrl = WebRTCMediaPlacement.AddMember("AudioHostUrl", _URI)
-
-	WebRTCMediaPlacement_AudioFallbackUrl = WebRTCMediaPlacement.AddMember("AudioFallbackUrl", _URI)
-
-	WebRTCMediaPlacement_SignalingUrl = WebRTCMediaPlacement.AddMember("SignalingUrl", _URI)
-
-	WebRTCMediaPlacement_EventIngestionUrl = WebRTCMediaPlacement.AddMember("EventIngestionUrl", _URI)
-
-	WebRTCMeeting_MediaPlacement = WebRTCMeeting.AddMember("MediaPlacement", WebRTCMediaPlacement)
-
-	WebRTCMeeting_MeetingFeatures = WebRTCMeeting.AddMember("MeetingFeatures", MeetingFeaturesConfiguration)
-
-	WebRTCMeeting_MeetingId = WebRTCMeeting.AddMember("MeetingId", _GuidString)
-
-	WebRTCConnection_Attendee = WebRTCConnection.AddMember("Attendee", Attendee)
-
-	WebRTCConnection_Meeting = WebRTCConnection.AddMember("Meeting", WebRTCMeeting)
-
-	Websocket_Url = Websocket.AddMember("Url", _PreSignedConnectionUrl)
-
-	Websocket_ConnectionExpiry = Websocket.AddMember("ConnectionExpiry", _ISO8601Datetime)
-
-	CancelParticipantAuthenticationRequest_SessionId = CancelParticipantAuthenticationRequest.AddMember("SessionId", _SessionId)
-
-	CancelParticipantAuthenticationRequest_ConnectionToken = CancelParticipantAuthenticationRequest.AddMember("ConnectionToken", _ParticipantToken, &smithytraits.HTTPHeader{Name: "X-Amz-Bearer"})
-
-	CompleteAttachmentUploadRequest_AttachmentIds = CompleteAttachmentUploadRequest.AddMember("AttachmentIds", _AttachmentIdList)
-
-	CompleteAttachmentUploadRequest_ClientToken = CompleteAttachmentUploadRequest.AddMember("ClientToken", _NonEmptyClientToken)
-
-	CompleteAttachmentUploadRequest_ConnectionToken = CompleteAttachmentUploadRequest.AddMember("ConnectionToken", _ParticipantToken, &smithytraits.HTTPHeader{Name: "X-Amz-Bearer"})
-
-	CreateParticipantConnectionRequest_Type = CreateParticipantConnectionRequest.AddMember("Type", _ConnectionTypeList)
-
-	CreateParticipantConnectionRequest_ParticipantToken = CreateParticipantConnectionRequest.AddMember("ParticipantToken", _ParticipantToken, &smithytraits.HTTPHeader{Name: "X-Amz-Bearer"})
-
-	CreateParticipantConnectionRequest_ConnectParticipant = CreateParticipantConnectionRequest.AddMember("ConnectParticipant", _Bool)
-
-	CreateParticipantConnectionResponse_Websocket = CreateParticipantConnectionResponse.AddMember("Websocket", Websocket)
-
-	CreateParticipantConnectionResponse_ConnectionCredentials = CreateParticipantConnectionResponse.AddMember("ConnectionCredentials", ConnectionCredentials)
-
-	CreateParticipantConnectionResponse_WebRTCConnection = CreateParticipantConnectionResponse.AddMember("WebRTCConnection", WebRTCConnection)
-
-	DescribeViewRequest_ViewToken = DescribeViewRequest.AddMember("ViewToken", _ViewToken, &smithytraits.HTTPLabel{})
-
-	DescribeViewRequest_ConnectionToken = DescribeViewRequest.AddMember("ConnectionToken", _ParticipantToken, &smithytraits.HTTPHeader{Name: "X-Amz-Bearer"})
-
-	DescribeViewResponse_View = DescribeViewResponse.AddMember("View", View)
-
-	DisconnectParticipantRequest_ClientToken = DisconnectParticipantRequest.AddMember("ClientToken", _ClientToken)
-
-	DisconnectParticipantRequest_ConnectionToken = DisconnectParticipantRequest.AddMember("ConnectionToken", _ParticipantToken, &smithytraits.HTTPHeader{Name: "X-Amz-Bearer"})
-
-	GetAttachmentRequest_AttachmentId = GetAttachmentRequest.AddMember("AttachmentId", _ArtifactId)
-
-	GetAttachmentRequest_ConnectionToken = GetAttachmentRequest.AddMember("ConnectionToken", _ParticipantToken, &smithytraits.HTTPHeader{Name: "X-Amz-Bearer"})
-
-	GetAttachmentRequest_UrlExpiryInSeconds = GetAttachmentRequest.AddMember("UrlExpiryInSeconds", _URLExpiryInSeconds)
-
-	GetAttachmentResponse_Url = GetAttachmentResponse.AddMember("Url", _PreSignedAttachmentUrl)
-
-	GetAttachmentResponse_UrlExpiry = GetAttachmentResponse.AddMember("UrlExpiry", _ISO8601Datetime)
-
-	GetAttachmentResponse_AttachmentSizeInBytes = GetAttachmentResponse.AddMember("AttachmentSizeInBytes", _AttachmentSizeInBytes)
-
-	GetAuthenticationUrlRequest_SessionId = GetAuthenticationUrlRequest.AddMember("SessionId", _SessionId)
-
-	GetAuthenticationUrlRequest_RedirectUri = GetAuthenticationUrlRequest.AddMember("RedirectUri", _RedirectURI)
-
-	GetAuthenticationUrlRequest_ConnectionToken = GetAuthenticationUrlRequest.AddMember("ConnectionToken", _ParticipantToken, &smithytraits.HTTPHeader{Name: "X-Amz-Bearer"})
-
-	GetAuthenticationUrlResponse_AuthenticationUrl = GetAuthenticationUrlResponse.AddMember("AuthenticationUrl", _AuthenticationUrl)
-
-	GetTranscriptRequest_ContactId = GetTranscriptRequest.AddMember("ContactId", _ContactId)
-
-	GetTranscriptRequest_MaxResults = GetTranscriptRequest.AddMember("MaxResults", _MaxResults)
-
-	GetTranscriptRequest_NextToken = GetTranscriptRequest.AddMember("NextToken", _NextToken)
-
-	GetTranscriptRequest_ScanDirection = GetTranscriptRequest.AddMember("ScanDirection", ScanDirection)
-
-	GetTranscriptRequest_SortOrder = GetTranscriptRequest.AddMember("SortOrder", SortKey)
-
-	GetTranscriptRequest_StartPosition = GetTranscriptRequest.AddMember("StartPosition", StartPosition)
-
-	GetTranscriptRequest_ConnectionToken = GetTranscriptRequest.AddMember("ConnectionToken", _ParticipantToken, &smithytraits.HTTPHeader{Name: "X-Amz-Bearer"})
-
-	GetTranscriptResponse_InitialContactId = GetTranscriptResponse.AddMember("InitialContactId", _ContactId)
-
-	GetTranscriptResponse_Transcript = GetTranscriptResponse.AddMember("Transcript", _Transcript)
-
-	GetTranscriptResponse_NextToken = GetTranscriptResponse.AddMember("NextToken", _NextToken)
-
-	SendEventRequest_ContentType = SendEventRequest.AddMember("ContentType", _ChatContentType)
-
-	SendEventRequest_Content = SendEventRequest.AddMember("Content", _ChatContent)
-
-	SendEventRequest_ClientToken = SendEventRequest.AddMember("ClientToken", _ClientToken)
-
-	SendEventRequest_ConnectionToken = SendEventRequest.AddMember("ConnectionToken", _ParticipantToken, &smithytraits.HTTPHeader{Name: "X-Amz-Bearer"})
-
-	SendEventResponse_Id = SendEventResponse.AddMember("Id", _ChatItemId)
-
-	SendEventResponse_AbsoluteTime = SendEventResponse.AddMember("AbsoluteTime", _Instant)
-
-	SendMessageRequest_ContentType = SendMessageRequest.AddMember("ContentType", _ChatContentType)
-
-	SendMessageRequest_Content = SendMessageRequest.AddMember("Content", _ChatContent)
-
-	SendMessageRequest_ClientToken = SendMessageRequest.AddMember("ClientToken", _ClientToken)
-
-	SendMessageRequest_ConnectionToken = SendMessageRequest.AddMember("ConnectionToken", _ParticipantToken, &smithytraits.HTTPHeader{Name: "X-Amz-Bearer"})
-
-	SendMessageResponse_Id = SendMessageResponse.AddMember("Id", _ChatItemId)
-
-	SendMessageResponse_AbsoluteTime = SendMessageResponse.AddMember("AbsoluteTime", _Instant)
-
-	SendMessageResponse_MessageMetadata = SendMessageResponse.AddMember("MessageMetadata", MessageProcessingMetadata)
-
-	StartAttachmentUploadRequest_ContentType = StartAttachmentUploadRequest.AddMember("ContentType", _ContentType)
-
-	StartAttachmentUploadRequest_AttachmentSizeInBytes = StartAttachmentUploadRequest.AddMember("AttachmentSizeInBytes", _AttachmentSizeInBytes)
-
-	StartAttachmentUploadRequest_AttachmentName = StartAttachmentUploadRequest.AddMember("AttachmentName", _AttachmentName)
-
-	StartAttachmentUploadRequest_ClientToken = StartAttachmentUploadRequest.AddMember("ClientToken", _NonEmptyClientToken)
-
-	StartAttachmentUploadRequest_ConnectionToken = StartAttachmentUploadRequest.AddMember("ConnectionToken", _ParticipantToken, &smithytraits.HTTPHeader{Name: "X-Amz-Bearer"})
-
-	StartAttachmentUploadResponse_AttachmentId = StartAttachmentUploadResponse.AddMember("AttachmentId", _ArtifactId)
-
-	StartAttachmentUploadResponse_UploadMetadata = StartAttachmentUploadResponse.AddMember("UploadMetadata", UploadMetadata)
-
+const ns = "com.amazonaws.connectparticipant"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var efVol,
+	eib0r,
+	eyeIk,
+	ePaeK,
+	ejzJL,
+	eAa8U,
+	ek55T,
+	eOSAD,
+	eCs3x,
+	eIkcY,
+	eQ4vm,
+	eS1dt,
+	erhKV, exSnA,
+	ev8pW,
+	e7KvU,
+	esUjg, eZrbN, eLjye, e6PVW,
+	evRjv, e7LcD,
+	ewiuX, ekdVC, evljC, ek8my, ehd2i,
+	eE2xK,
+	eUkqy, eKZOl,
+	eaiJo,
+	e5oOx, ehS4K, e4HWU,
+	eGbRc,
+	eTef0, eLwlK,
+	eBE3o,
+	elC0f,
+	ePmYf,
+	e61IP,
+	eiiVM,
+	eNFe5, evs6d, eTTlR, eSIoY, eiwgg, e9CFx, egtuL, eWe30, entEl, eqyvT, e9pIw, eJ6TX, emDE4,
+	eMQq9,
+	erXRE, eNc7w,
+	eJJDP, eCTI3, e5H6Y,
+	eaPAp, eWqhw, eA3eX, e2HES,
+	eSrVf, eQNdZ,
+	eHdif,
+	ebHkv, eSkr3, eBRCJ,
+	euBZk,
+	eKtJd,
+	eyMuy,
+	eVkY4,
+	ew1MU, evx6u,
+	eJpFY,
+	er3CN, eHcH1, eCPJX, e0oqE, eiRUk, ezrvH, emqcv, eoSXI, ep9a4, eQWsw, eS4kY, eUgAe, eGFD3,
+	eMkyW,
+	eXYwW,
+	eVPEn, eUUpL,
+	eBJA6, eIPEV, eUrd4,
+	eJJJN,
+	emwQW, ef2El, eyi11, edp17,
+	e9bKf, eIwqH,
+	e1Mv0, ePQ48, eoE6T, eTOCg,
+	eCsod,
+	etEqp,
+	eEW8R,
+	eOYIv,
+	e6D9j,
+	eFvza, eGg7Z, ee3Nh, ewibw, exuu9, ernZ2,
+	elO6N,
+	eO1Cl,
+	eS6M9,
+	eciLx,
+	eY0PH, e3iaM, e2YBn, eJh0i,
+	e85a3, eELhv,
+	eWbHj,
+	eeUog,
+	evunP, eYgrR, ePVt0, ezgDS,
+	e7i0o, ev5nF, evl8y, e8bV1, e5XWj, e1rPs, epcKn, e9Jux, egqBd,
+	eCqlg, eDEKj, eAT4B,
+	e0a0b, eCqnO,
+	em8VT,
+	eClA5, evK9q, eVhs1,
+	elOhu, e94wf, eVq9z, eZ8NZ,
+	eOkKV, emGb8,
+	ekojJ, eGXz7,
+	epTuH, etw2M, e7ZeH, e6oLd,
+	ePrAY,
+	eCfpd,
+	e6amB, e9fdx, endlK,
+	eelPh,
+	eHtlr,
+	eOfYK, ed9Ix,
+	ezr5P, e3LoL, epXGD, e2Gw8, e8UX7, e0Ebd,
+	ey882,
+	eTS9d, euq2A,
+	ejE7d, eAz6F, elT3x, ezxhF,
+	efpco,
+	e2H7y,
+	eBilg,
+	eMYJG,
+	ehY2b,
+	ehxQV,
+	eiJ9v, eJvgg, eTlIg,
+	eV9YZ, e4tsO, eQacD, eK0nA, eF0UA,
+	eutGj, eddek, ezOyo, ex8nS,
+	eV3Qw, ebZmk, eALRy,
+	ebOHa, eyGOc, ef139,
+	e4ZQo,
+	eMQj9, elVkd, ekWE5, erIF2,
+	eCV52,
+	ek49x, eeaw9, esWJc, ebtXA,
+	eajPt, e9r3U, evNoZ, eOJ8J,
+	e34Ht, ePV0S, emozD,
+	eoCxY, eRtwo,
+	e9GHA, ePOXC, e41Wa,
+	eK4S7,
+	em5ZO, eUcFk, ejf6Z, epjbs, ec5pB,
+	eg5DZ, eBtnt, e5m3p, e0qeF,
+	eLtKf, eHpBi, eOYjv, eWez3,
+	euqNt, eLbnh,
+	ebFGD, ePoJu, e8BuW, eJqWs, eCzXl, ehnju, enALh, eQYaT,
+	eoXhl, eNcJE, exAM2, eGFXg,
+	e2waW, eBhNr, eqNAV, eH1QT, eFhvS,
+	eQWSP, epazT, eifYl,
+	eKOSc, eGNkr, e9jRI, ey3X3, e25ev,
+	e9VBQ, e9U0g, eDZBa, eFMVQ,
+	eSmhy, erogO, eLiXN, eJzLR, eGHpJ, eQNMM,
+	eq0OS, eACsK, evmLu smithy.SchemaExtensions
+
+var ifVol = n("CancelParticipantAuthentication")
+var iib0r = n("CompleteAttachmentUpload")
+var iyeIk = n("CreateParticipantConnection")
+var iPaeK = n("DescribeView")
+var ijzJL = n("DisconnectParticipant")
+var iAa8U = n("GetAttachment")
+var ik55T = n("GetAuthenticationUrl")
+var iOSAD = n("GetTranscript")
+var iCs3x = n("SendEvent")
+var iIkcY = n("SendMessage")
+var iQ4vm = n("StartAttachmentUpload")
+var iS1dt = n("AmazonConnectParticipantServiceLambda")
+var irhKV = n("AccessDeniedException")
+var iv8pW = n("ARN")
+var i7KvU = n("ArtifactId")
+var isUjg = n("ArtifactStatus")
+var ivRjv = n("AttachmentIdList")
+var iwiuX = n("AttachmentItem")
+var iE2xK = n("AttachmentName")
+var iUkqy = n("Attachments")
+var iaiJo = n("AttachmentSizeInBytes")
+var i5oOx = n("Attendee")
+var iGbRc = n("AttendeeId")
+var iTef0 = n("AudioFeatures")
+var iBE3o = n("AuthenticationUrl")
+var ilC0f = n("Bool")
+var iPmYf = n("ChatContent")
+var i61IP = n("ChatContentType")
+var iiiVM = n("ChatItemId")
+var iNFe5 = n("ChatItemType")
+var iMQq9 = n("ClientToken")
+var irXRE = n("ConflictException")
+var iJJDP = n("ConnectionCredentials")
+var iaPAp = n("ConnectionType")
+var iSrVf = n("ConnectionTypeList")
+var iHdif = n("ContactId")
+var ibHkv = n("ContentDisposition")
+var iuBZk = n("ContentType")
+var iKtJd = n("DisplayName")
+var iyMuy = n("GuidString")
+var iVkY4 = n("Instant")
+var iw1MU = n("InternalServerException")
+var iJpFY = n("ISO8601Datetime")
+var ir3CN = n("Item")
+var iMkyW = n("JoinToken")
+var iXYwW = n("MaxResults")
+var iVPEn = n("MeetingFeaturesConfiguration")
+var iBJA6 = n("MeetingFeatureStatus")
+var iJJJN = n("Message")
+var imwQW = n("MessageMetadata")
+var i9bKf = n("MessageProcessingMetadata")
+var i1Mv0 = n("MessageProcessingStatus")
+var iCsod = n("MetadataUrl")
+var itEqp = n("MostRecent")
+var iEW8R = n("NextToken")
+var iOYIv = n("NonEmptyClientToken")
+var i6D9j = n("ParticipantId")
+var iFvza = n("ParticipantRole")
+var ilO6N = n("ParticipantToken")
+var iO1Cl = n("PreSignedAttachmentUrl")
+var iS6M9 = n("PreSignedConnectionUrl")
+var iciLx = n("Reason")
+var iY0PH = n("Receipt")
+var i85a3 = n("Receipts")
+var iWbHj = n("RedirectURI")
+var ieUog = n("ResourceId")
+var ivunP = n("ResourceNotFoundException")
+var i7i0o = n("ResourceType")
+var iCqlg = n("ScanDirection")
+var i0a0b = n("ServiceQuotaExceededException")
+var im8VT = n("SessionId")
+var iClA5 = n("SortKey")
+var ilOhu = n("StartPosition")
+var iOkKV = n("ThrottlingException")
+var ikojJ = n("Transcript")
+var ipTuH = n("UploadMetadata")
+var iPrAY = n("URI")
+var iCfpd = n("URLExpiryInSeconds")
+var i6amB = n("UrlMetadataSignedHeaders")
+var ielPh = n("UrlMetadataSignedHeadersKey")
+var iHtlr = n("UrlMetadataSignedHeadersValue")
+var iOfYK = n("ValidationException")
+var izr5P = n("View")
+var iy882 = n("ViewAction")
+var iTS9d = n("ViewActions")
+var ijE7d = n("ViewContent")
+var ifpco = n("ViewId")
+var i2H7y = n("ViewInputSchema")
+var iBilg = n("ViewName")
+var iMYJG = n("ViewTemplate")
+var ihY2b = n("ViewToken")
+var ihxQV = n("ViewVersion")
+var iiJ9v = n("WebRTCConnection")
+var iV9YZ = n("WebRTCMediaPlacement")
+var iutGj = n("WebRTCMeeting")
+var iV3Qw = n("Websocket")
+var ibOHa = n("CancelParticipantAuthenticationRequest")
+var i4ZQo = n("CancelParticipantAuthenticationResponse")
+var iMQj9 = n("CompleteAttachmentUploadRequest")
+var iCV52 = n("CompleteAttachmentUploadResponse")
+var ik49x = n("CreateParticipantConnectionRequest")
+var iajPt = n("CreateParticipantConnectionResponse")
+var i34Ht = n("DescribeViewRequest")
+var ioCxY = n("DescribeViewResponse")
+var i9GHA = n("DisconnectParticipantRequest")
+var iK4S7 = n("DisconnectParticipantResponse")
+var im5ZO = n("GetAttachmentRequest")
+var ig5DZ = n("GetAttachmentResponse")
+var iLtKf = n("GetAuthenticationUrlRequest")
+var iuqNt = n("GetAuthenticationUrlResponse")
+var ibFGD = n("GetTranscriptRequest")
+var ioXhl = n("GetTranscriptResponse")
+var i2waW = n("SendEventRequest")
+var iQWSP = n("SendEventResponse")
+var iKOSc = n("SendMessageRequest")
+var i9VBQ = n("SendMessageResponse")
+var iSmhy = n("StartAttachmentUploadRequest")
+var iq0OS = n("StartAttachmentUploadResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/participant/cancel-authentication",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/participant/complete-attachment-upload",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/participant/connection",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/participant/views/{ViewToken}",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/participant/disconnect",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/participant/attachment",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/participant/authentication-url",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/participant/transcript",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/participant/event",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/participant/message",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/participant/start-attachment-upload",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amz-Bearer"}}, DirectMask: 0x80}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+
+var mrhKV = l(&sxSnA)
+var msUjg = l(&sZrbN, &sLjye, &s6PVW)
+var mvRjv = l(&s7LcD)
+var mwiuX = l(&skdVC, &svljC, &sk8my, &shd2i)
+var mUkqy = l(&sKZOl)
+var m5oOx = l(&shS4K, &s4HWU)
+var mTef0 = l(&sLwlK)
+var mNFe5 = lh(&hNFe5, &svs6d, &sTTlR, &sSIoY, &siwgg, &s9CFx, &sgtuL, &sWe30, &sntEl, &sqyvT, &s9pIw, &sJ6TX, &smDE4)
+var mrXRE = l(&sNc7w)
+var mJJDP = l(&sCTI3, &s5H6Y)
+var maPAp = l(&sWqhw, &sA3eX, &s2HES)
+var mSrVf = l(&sQNdZ)
+var mbHkv = l(&sSkr3, &sBRCJ)
+var mw1MU = l(&svx6u)
+var mr3CN = lh(&hr3CN, &sHcH1, &sCPJX, &s0oqE, &siRUk, &szrvH, &smqcv, &soSXI, &sp9a4, &sQWsw, &sS4kY, &sUgAe, &sGFD3)
+var mVPEn = l(&sUUpL)
+var mBJA6 = l(&sIPEV, &sUrd4)
+var mmwQW = l(&sf2El, &syi11, &sdp17)
+var m9bKf = l(&sIwqH)
+var m1Mv0 = l(&sPQ48, &soE6T, &sTOCg)
+var mFvza = l(&sGg7Z, &se3Nh, &swibw, &sxuu9, &srnZ2)
+var mY0PH = l(&s3iaM, &s2YBn, &sJh0i)
+var m85a3 = l(&sELhv)
+var mvunP = l(&sYgrR, &sPVt0, &szgDS)
+var m7i0o = l(&sv5nF, &svl8y, &s8bV1, &s5XWj, &s1rPs, &spcKn, &s9Jux, &sgqBd)
+var mCqlg = l(&sDEKj, &sAT4B)
+var m0a0b = l(&sCqnO)
+var mClA5 = l(&svK9q, &sVhs1)
+var mlOhu = l(&s94wf, &sVq9z, &sZ8NZ)
+var mOkKV = l(&smGb8)
+var mkojJ = l(&sGXz7)
+var mpTuH = l(&stw2M, &s7ZeH, &s6oLd)
+var m6amB = l(&s9fdx, &sndlK)
+var mOfYK = l(&sd9Ix)
+var mzr5P = l(&s3LoL, &spXGD, &s2Gw8, &s8UX7, &s0Ebd)
+var mTS9d = l(&suq2A)
+var mjE7d = l(&sAz6F, &slT3x, &szxhF)
+var miJ9v = l(&sJvgg, &sTlIg)
+var mV9YZ = l(&s4tsO, &sQacD, &sK0nA, &sF0UA)
+var mutGj = l(&sddek, &szOyo, &sx8nS)
+var mV3Qw = l(&sbZmk, &sALRy)
+var mbOHa = l(&syGOc, &sf139)
+var mMQj9 = l(&slVkd, &skWE5, &srIF2)
+var mk49x = l(&seaw9, &ssWJc, &sbtXA)
+var majPt = l(&s9r3U, &svNoZ, &sOJ8J)
+var m34Ht = l(&sPV0S, &smozD)
+var moCxY = l(&sRtwo)
+var m9GHA = l(&sPOXC, &s41Wa)
+var mm5ZO = l(&sUcFk, &sjf6Z, &spjbs, &sc5pB)
+var mg5DZ = l(&sBtnt, &s5m3p, &s0qeF)
+var mLtKf = l(&sHpBi, &sOYjv, &sWez3)
+var muqNt = l(&sLbnh)
+var mbFGD = l(&sPoJu, &s8BuW, &sJqWs, &sCzXl, &shnju, &snALh, &sQYaT)
+var moXhl = l(&sNcJE, &sxAM2, &sGFXg)
+var m2waW = l(&sBhNr, &sqNAV, &sH1QT, &sFhvS)
+var mQWSP = l(&spazT, &sifYl)
+var mKOSc = l(&sGNkr, &s9jRI, &sy3X3, &s25ev)
+var m9VBQ = l(&s9U0g, &sDZBa, &sFMVQ)
+var mSmhy = l(&srogO, &sLiXN, &sJzLR, &sGHpJ, &sQNMM)
+var mq0OS = l(&sACsK, &svmLu)
+
+var hNFe5 = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 11, 0, 0, 0, 0, 6, 0, 3, 0, 0, 0, 0, 0, 0, 8, 0, 9, 7, 2, 4, 1, 0,
+	12, 10, 0, 0, 0, 0, 0, 5,
+}}
+var hr3CN = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 7, 4, 0, 0, 8, 1, 0, 3, 0, 0, 0, 11, 12, 9, 0, 0, 5, 6, 0, 2, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 10,
+}}
+
+var sfVol = s(&ifVol, nil, &t1, kO, &efVol)
+var sib0r = s(&iib0r, nil, &t2, kO, &eib0r)
+var syeIk = s(&iyeIk, nil, &t3, kO, &eyeIk)
+var sPaeK = s(&iPaeK, nil, &t4, kO, &ePaeK)
+var sjzJL = s(&ijzJL, nil, &t5, kO, &ejzJL)
+var sAa8U = s(&iAa8U, nil, &t6, kO, &eAa8U)
+var sk55T = s(&ik55T, nil, &t7, kO, &ek55T)
+var sOSAD = s(&iOSAD, nil, &t8, kO, &eOSAD)
+var sCs3x = s(&iCs3x, nil, &t9, kO, &eCs3x)
+var sIkcY = s(&iIkcY, nil, &t10, kO, &eIkcY)
+var sQ4vm = s(&iQ4vm, nil, &t11, kO, &eQ4vm)
+var sS1dt = s(&iS1dt, nil, nil, kV, &eS1dt)
+var srhKV = s(&irhKV, &mrhKV, &t12, kT, &erhKV)
+var sxSnA = f("Message", &iJJJN, nil, nil, ks, &exSnA)
+var sv8pW = s(&iv8pW, nil, nil, ks, &ev8pW)
+var s7KvU = s(&i7KvU, nil, nil, ks, &e7KvU)
+var ssUjg = s(&isUjg, &msUjg, nil, ke, &esUjg)
+var sZrbN = f("APPROVED", &pUnit, nil, nil, kT, &eZrbN)
+var sLjye = f("REJECTED", &pUnit, nil, nil, kT, &eLjye)
+var s6PVW = f("IN_PROGRESS", &pUnit, nil, nil, kT, &e6PVW)
+var svRjv = s(&ivRjv, &mvRjv, nil, kL, &evRjv)
+var s7LcD = f("member", &i7KvU, nil, nil, ks, &e7LcD)
+var swiuX = s(&iwiuX, &mwiuX, nil, kT, &ewiuX)
+var skdVC = f("ContentType", &iuBZk, nil, nil, ks, &ekdVC)
+var svljC = f("AttachmentId", &i7KvU, nil, nil, ks, &evljC)
+var sk8my = f("AttachmentName", &iE2xK, nil, nil, ks, &ek8my)
+var shd2i = f("Status", &isUjg, &msUjg, nil, ke, &ehd2i)
+var sE2xK = s(&iE2xK, nil, nil, ks, &eE2xK)
+var sUkqy = s(&iUkqy, &mUkqy, nil, kL, &eUkqy)
+var sKZOl = f("member", &iwiuX, &mwiuX, nil, kT, &eKZOl)
+var saiJo = s(&iaiJo, nil, nil, kl, &eaiJo)
+var s5oOx = s(&i5oOx, &m5oOx, nil, kT, &e5oOx)
+var shS4K = f("AttendeeId", &iGbRc, nil, nil, ks, &ehS4K)
+var s4HWU = f("JoinToken", &iMkyW, nil, &t13, ks, &e4HWU)
+var sGbRc = s(&iGbRc, nil, nil, ks, &eGbRc)
+var sTef0 = s(&iTef0, &mTef0, nil, kT, &eTef0)
+var sLwlK = f("EchoReduction", &iBJA6, &mBJA6, nil, ke, &eLwlK)
+var sBE3o = s(&iBE3o, nil, nil, ks, &eBE3o)
+var slC0f = s(&ilC0f, nil, nil, kz, &elC0f)
+var sPmYf = s(&iPmYf, nil, nil, ks, &ePmYf)
+var s61IP = s(&i61IP, nil, nil, ks, &e61IP)
+var siiVM = s(&iiiVM, nil, nil, ks, &eiiVM)
+var sNFe5 = s(&iNFe5, &mNFe5, nil, ke, &eNFe5)
+var svs6d = f("TYPING", &pUnit, nil, nil, kT, &evs6d)
+var sTTlR = f("PARTICIPANT_JOINED", &pUnit, nil, nil, kT, &eTTlR)
+var sSIoY = f("PARTICIPANT_LEFT", &pUnit, nil, nil, kT, &eSIoY)
+var siwgg = f("CHAT_ENDED", &pUnit, nil, nil, kT, &eiwgg)
+var s9CFx = f("TRANSFER_SUCCEEDED", &pUnit, nil, nil, kT, &e9CFx)
+var sgtuL = f("TRANSFER_FAILED", &pUnit, nil, nil, kT, &egtuL)
+var sWe30 = f("MESSAGE", &pUnit, nil, nil, kT, &eWe30)
+var sntEl = f("EVENT", &pUnit, nil, nil, kT, &entEl)
+var sqyvT = f("ATTACHMENT", &pUnit, nil, nil, kT, &eqyvT)
+var s9pIw = f("CONNECTION_ACK", &pUnit, nil, nil, kT, &e9pIw)
+var sJ6TX = f("MESSAGE_DELIVERED", &pUnit, nil, nil, kT, &eJ6TX)
+var smDE4 = f("MESSAGE_READ", &pUnit, nil, nil, kT, &emDE4)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var srXRE = s(&irXRE, &mrXRE, &t14, kT, &erXRE)
+var sNc7w = f("Message", &iciLx, nil, nil, ks, &eNc7w)
+var sJJDP = s(&iJJDP, &mJJDP, nil, kT, &eJJDP)
+var sCTI3 = f("ConnectionToken", &ilO6N, nil, nil, ks, &eCTI3)
+var s5H6Y = f("Expiry", &iJpFY, nil, nil, ks, &e5H6Y)
+var saPAp = s(&iaPAp, &maPAp, nil, ke, &eaPAp)
+var sWqhw = f("WEBSOCKET", &pUnit, nil, nil, kT, &eWqhw)
+var sA3eX = f("CONNECTION_CREDENTIALS", &pUnit, nil, nil, kT, &eA3eX)
+var s2HES = f("WEBRTC_CONNECTION", &pUnit, nil, nil, kT, &e2HES)
+var sSrVf = s(&iSrVf, &mSrVf, nil, kL, &eSrVf)
+var sQNdZ = f("member", &iaPAp, &maPAp, nil, ke, &eQNdZ)
+var sHdif = s(&iHdif, nil, nil, ks, &eHdif)
+var sbHkv = s(&ibHkv, &mbHkv, nil, ke, &ebHkv)
+var sSkr3 = f("INLINE", &pUnit, nil, nil, kT, &eSkr3)
+var sBRCJ = f("ATTACHMENT", &pUnit, nil, nil, kT, &eBRCJ)
+var suBZk = s(&iuBZk, nil, nil, ks, &euBZk)
+var sKtJd = s(&iKtJd, nil, nil, ks, &eKtJd)
+var syMuy = s(&iyMuy, nil, nil, ks, &eyMuy)
+var sVkY4 = s(&iVkY4, nil, nil, ks, &eVkY4)
+var sw1MU = s(&iw1MU, &mw1MU, &t15, kT, &ew1MU)
+var svx6u = f("Message", &iJJJN, nil, nil, ks, &evx6u)
+var sJpFY = s(&iJpFY, nil, nil, ks, &eJpFY)
+var sr3CN = s(&ir3CN, &mr3CN, nil, kT, &er3CN)
+var sHcH1 = f("AbsoluteTime", &iVkY4, nil, nil, ks, &eHcH1)
+var sCPJX = f("Content", &iPmYf, nil, nil, ks, &eCPJX)
+var s0oqE = f("ContentType", &i61IP, nil, nil, ks, &e0oqE)
+var siRUk = f("Id", &iiiVM, nil, nil, ks, &eiRUk)
+var szrvH = f("Type", &iNFe5, &mNFe5, nil, ke, &ezrvH)
+var smqcv = f("ParticipantId", &i6D9j, nil, nil, ks, &emqcv)
+var soSXI = f("DisplayName", &iKtJd, nil, nil, ks, &eoSXI)
+var sp9a4 = f("ParticipantRole", &iFvza, &mFvza, nil, ke, &ep9a4)
+var sQWsw = f("Attachments", &iUkqy, &mUkqy, nil, kL, &eQWsw)
+var sS4kY = f("MessageMetadata", &imwQW, &mmwQW, nil, kT, &eS4kY)
+var sUgAe = f("RelatedContactId", &iHdif, nil, nil, ks, &eUgAe)
+var sGFD3 = f("ContactId", &iHdif, nil, nil, ks, &eGFD3)
+var sMkyW = s(&iMkyW, nil, &t16, ks, &eMkyW)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sVPEn = s(&iVPEn, &mVPEn, nil, kT, &eVPEn)
+var sUUpL = f("Audio", &iTef0, &mTef0, nil, kT, &eUUpL)
+var sBJA6 = s(&iBJA6, &mBJA6, nil, ke, &eBJA6)
+var sIPEV = f("AVAILABLE", &pUnit, nil, nil, kT, &eIPEV)
+var sUrd4 = f("UNAVAILABLE", &pUnit, nil, nil, kT, &eUrd4)
+var sJJJN = s(&iJJJN, nil, nil, ks, &eJJJN)
+var smwQW = s(&imwQW, &mmwQW, nil, kT, &emwQW)
+var sf2El = f("MessageId", &iiiVM, nil, nil, ks, &ef2El)
+var syi11 = f("Receipts", &i85a3, &m85a3, nil, kL, &eyi11)
+var sdp17 = f("MessageProcessingStatus", &i1Mv0, &m1Mv0, nil, ke, &edp17)
+var s9bKf = s(&i9bKf, &m9bKf, nil, kT, &e9bKf)
+var sIwqH = f("MessageProcessingStatus", &i1Mv0, &m1Mv0, nil, ke, &eIwqH)
+var s1Mv0 = s(&i1Mv0, &m1Mv0, nil, ke, &e1Mv0)
+var sPQ48 = f("PROCESSING", &pUnit, nil, nil, kT, &ePQ48)
+var soE6T = f("FAILED", &pUnit, nil, nil, kT, &eoE6T)
+var sTOCg = f("REJECTED", &pUnit, nil, nil, kT, &eTOCg)
+var sCsod = s(&iCsod, nil, nil, ks, &eCsod)
+var stEqp = s(&itEqp, nil, nil, ki, &etEqp)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sOYIv = s(&iOYIv, nil, nil, ks, &eOYIv)
+var s6D9j = s(&i6D9j, nil, nil, ks, &e6D9j)
+var sFvza = s(&iFvza, &mFvza, nil, ke, &eFvza)
+var sGg7Z = f("AGENT", &pUnit, nil, nil, kT, &eGg7Z)
+var se3Nh = f("CUSTOMER", &pUnit, nil, nil, kT, &ee3Nh)
+var swibw = f("SYSTEM", &pUnit, nil, nil, kT, &ewibw)
+var sxuu9 = f("CUSTOM_BOT", &pUnit, nil, nil, kT, &exuu9)
+var srnZ2 = f("SUPERVISOR", &pUnit, nil, nil, kT, &ernZ2)
+var slO6N = s(&ilO6N, nil, nil, ks, &elO6N)
+var sO1Cl = s(&iO1Cl, nil, nil, ks, &eO1Cl)
+var sS6M9 = s(&iS6M9, nil, nil, ks, &eS6M9)
+var sciLx = s(&iciLx, nil, nil, ks, &eciLx)
+var sY0PH = s(&iY0PH, &mY0PH, nil, kT, &eY0PH)
+var s3iaM = f("DeliveredTimestamp", &iVkY4, nil, nil, ks, &e3iaM)
+var s2YBn = f("ReadTimestamp", &iVkY4, nil, nil, ks, &e2YBn)
+var sJh0i = f("RecipientParticipantId", &i6D9j, nil, nil, ks, &eJh0i)
+var s85a3 = s(&i85a3, &m85a3, nil, kL, &e85a3)
+var sELhv = f("member", &iY0PH, &mY0PH, nil, kT, &eELhv)
+var sWbHj = s(&iWbHj, nil, nil, ks, &eWbHj)
+var seUog = s(&ieUog, nil, nil, ks, &eeUog)
+var svunP = s(&ivunP, &mvunP, &t17, kT, &evunP)
+var sYgrR = f("Message", &iJJJN, nil, nil, ks, &eYgrR)
+var sPVt0 = f("ResourceId", &ieUog, nil, nil, ks, &ePVt0)
+var szgDS = f("ResourceType", &i7i0o, &m7i0o, nil, ke, &ezgDS)
+var s7i0o = s(&i7i0o, &m7i0o, nil, ke, &e7i0o)
+var sv5nF = f("CONTACT", &pUnit, nil, nil, kT, &ev5nF)
+var svl8y = f("CONTACT_FLOW", &pUnit, nil, nil, kT, &evl8y)
+var s8bV1 = f("INSTANCE", &pUnit, nil, nil, kT, &e8bV1)
+var s5XWj = f("PARTICIPANT", &pUnit, nil, nil, kT, &e5XWj)
+var s1rPs = f("HIERARCHY_LEVEL", &pUnit, nil, nil, kT, &e1rPs)
+var spcKn = f("HIERARCHY_GROUP", &pUnit, nil, nil, kT, &epcKn)
+var s9Jux = f("USER", &pUnit, nil, nil, kT, &e9Jux)
+var sgqBd = f("PHONE_NUMBER", &pUnit, nil, nil, kT, &egqBd)
+var sCqlg = s(&iCqlg, &mCqlg, nil, ke, &eCqlg)
+var sDEKj = f("FORWARD", &pUnit, nil, nil, kT, &eDEKj)
+var sAT4B = f("BACKWARD", &pUnit, nil, nil, kT, &eAT4B)
+var s0a0b = s(&i0a0b, &m0a0b, &t18, kT, &e0a0b)
+var sCqnO = f("Message", &iJJJN, nil, nil, ks, &eCqnO)
+var sm8VT = s(&im8VT, nil, nil, ks, &em8VT)
+var sClA5 = s(&iClA5, &mClA5, nil, ke, &eClA5)
+var svK9q = f("DESCENDING", &pUnit, nil, nil, kT, &evK9q)
+var sVhs1 = f("ASCENDING", &pUnit, nil, nil, kT, &eVhs1)
+var slOhu = s(&ilOhu, &mlOhu, nil, kT, &elOhu)
+var s94wf = f("Id", &iiiVM, nil, nil, ks, &e94wf)
+var sVq9z = f("AbsoluteTime", &iVkY4, nil, nil, ks, &eVq9z)
+var sZ8NZ = f("MostRecent", &itEqp, nil, nil, ki, &eZ8NZ)
+var sOkKV = s(&iOkKV, &mOkKV, &t19, kT, &eOkKV)
+var smGb8 = f("Message", &iJJJN, nil, nil, ks, &emGb8)
+var skojJ = s(&ikojJ, &mkojJ, nil, kL, &ekojJ)
+var sGXz7 = f("member", &ir3CN, &mr3CN, nil, kT, &eGXz7)
+var spTuH = s(&ipTuH, &mpTuH, nil, kT, &epTuH)
+var stw2M = f("Url", &iCsod, nil, nil, ks, &etw2M)
+var s7ZeH = f("UrlExpiry", &iJpFY, nil, nil, ks, &e7ZeH)
+var s6oLd = f("HeadersToInclude", &i6amB, &m6amB, nil, kM, &e6oLd)
+var sPrAY = s(&iPrAY, nil, nil, ks, &ePrAY)
+var sCfpd = s(&iCfpd, nil, nil, ki, &eCfpd)
+var s6amB = s(&i6amB, &m6amB, nil, kM, &e6amB)
+var s9fdx = f("key", &ielPh, nil, nil, ks, &e9fdx)
+var sndlK = f("value", &iHtlr, nil, nil, ks, &endlK)
+var selPh = s(&ielPh, nil, nil, ks, &eelPh)
+var sHtlr = s(&iHtlr, nil, nil, ks, &eHtlr)
+var sOfYK = s(&iOfYK, &mOfYK, &t20, kT, &eOfYK)
+var sd9Ix = f("Message", &iciLx, nil, nil, ks, &ed9Ix)
+var szr5P = s(&izr5P, &mzr5P, nil, kT, &ezr5P)
+var s3LoL = f("Id", &ifpco, nil, nil, ks, &e3LoL)
+var spXGD = f("Arn", &iv8pW, nil, nil, ks, &epXGD)
+var s2Gw8 = f("Name", &iBilg, nil, &t13, ks, &e2Gw8)
+var s8UX7 = f("Version", &ihxQV, nil, nil, ki, &e8UX7)
+var s0Ebd = f("Content", &ijE7d, &mjE7d, nil, kT, &e0Ebd)
+var sy882 = s(&iy882, nil, &t16, ks, &ey882)
+var sTS9d = s(&iTS9d, &mTS9d, nil, kL, &eTS9d)
+var suq2A = f("member", &iy882, nil, &t13, ks, &euq2A)
+var sjE7d = s(&ijE7d, &mjE7d, nil, kT, &ejE7d)
+var sAz6F = f("InputSchema", &i2H7y, nil, &t13, ks, &eAz6F)
+var slT3x = f("Template", &iMYJG, nil, &t13, ks, &elT3x)
+var szxhF = f("Actions", &iTS9d, &mTS9d, nil, kL, &ezxhF)
+var sfpco = s(&ifpco, nil, nil, ks, &efpco)
+var s2H7y = s(&i2H7y, nil, &t16, ks, &e2H7y)
+var sBilg = s(&iBilg, nil, &t16, ks, &eBilg)
+var sMYJG = s(&iMYJG, nil, &t16, ks, &eMYJG)
+var shY2b = s(&ihY2b, nil, nil, ks, &ehY2b)
+var shxQV = s(&ihxQV, nil, nil, ki, &ehxQV)
+var siJ9v = s(&iiJ9v, &miJ9v, nil, kT, &eiJ9v)
+var sJvgg = f("Attendee", &i5oOx, &m5oOx, nil, kT, &eJvgg)
+var sTlIg = f("Meeting", &iutGj, &mutGj, nil, kT, &eTlIg)
+var sV9YZ = s(&iV9YZ, &mV9YZ, nil, kT, &eV9YZ)
+var s4tsO = f("AudioHostUrl", &iPrAY, nil, nil, ks, &e4tsO)
+var sQacD = f("AudioFallbackUrl", &iPrAY, nil, nil, ks, &eQacD)
+var sK0nA = f("SignalingUrl", &iPrAY, nil, nil, ks, &eK0nA)
+var sF0UA = f("EventIngestionUrl", &iPrAY, nil, nil, ks, &eF0UA)
+var sutGj = s(&iutGj, &mutGj, nil, kT, &eutGj)
+var sddek = f("MediaPlacement", &iV9YZ, &mV9YZ, nil, kT, &eddek)
+var szOyo = f("MeetingFeatures", &iVPEn, &mVPEn, nil, kT, &ezOyo)
+var sx8nS = f("MeetingId", &iyMuy, nil, nil, ks, &ex8nS)
+var sV3Qw = s(&iV3Qw, &mV3Qw, nil, kT, &eV3Qw)
+var sbZmk = f("Url", &iS6M9, nil, nil, ks, &ebZmk)
+var sALRy = f("ConnectionExpiry", &iJpFY, nil, nil, ks, &eALRy)
+var sbOHa = s(&ibOHa, &mbOHa, nil, kT, &ebOHa)
+var syGOc = f("SessionId", &im8VT, nil, nil, ks, &eyGOc)
+var sf139 = f("ConnectionToken", &ilO6N, nil, &t21, ks, &ef139)
+var s4ZQo = s(&i4ZQo, nil, nil, kT, &e4ZQo)
+var sMQj9 = s(&iMQj9, &mMQj9, nil, kT, &eMQj9)
+var slVkd = f("AttachmentIds", &ivRjv, &mvRjv, nil, kL, &elVkd)
+var skWE5 = f("ClientToken", &iOYIv, nil, nil, ks, &ekWE5)
+var srIF2 = f("ConnectionToken", &ilO6N, nil, &t21, ks, &erIF2)
+var sCV52 = s(&iCV52, nil, nil, kT, &eCV52)
+var sk49x = s(&ik49x, &mk49x, nil, kT, &ek49x)
+var seaw9 = f("Type", &iSrVf, &mSrVf, nil, kL, &eeaw9)
+var ssWJc = f("ParticipantToken", &ilO6N, nil, &t21, ks, &esWJc)
+var sbtXA = f("ConnectParticipant", &ilC0f, nil, nil, kz, &ebtXA)
+var sajPt = s(&iajPt, &majPt, nil, kT, &eajPt)
+var s9r3U = f("Websocket", &iV3Qw, &mV3Qw, nil, kT, &e9r3U)
+var svNoZ = f("ConnectionCredentials", &iJJDP, &mJJDP, nil, kT, &evNoZ)
+var sOJ8J = f("WebRTCConnection", &iiJ9v, &miJ9v, nil, kT, &eOJ8J)
+var s34Ht = s(&i34Ht, &m34Ht, nil, kT, &e34Ht)
+var sPV0S = f("ViewToken", &ihY2b, nil, &t22, ks, &ePV0S)
+var smozD = f("ConnectionToken", &ilO6N, nil, &t21, ks, &emozD)
+var soCxY = s(&ioCxY, &moCxY, nil, kT, &eoCxY)
+var sRtwo = f("View", &izr5P, &mzr5P, nil, kT, &eRtwo)
+var s9GHA = s(&i9GHA, &m9GHA, nil, kT, &e9GHA)
+var sPOXC = f("ClientToken", &iMQq9, nil, nil, ks, &ePOXC)
+var s41Wa = f("ConnectionToken", &ilO6N, nil, &t21, ks, &e41Wa)
+var sK4S7 = s(&iK4S7, nil, nil, kT, &eK4S7)
+var sm5ZO = s(&im5ZO, &mm5ZO, nil, kT, &em5ZO)
+var sUcFk = f("AttachmentId", &i7KvU, nil, nil, ks, &eUcFk)
+var sjf6Z = f("ConnectionToken", &ilO6N, nil, &t21, ks, &ejf6Z)
+var spjbs = f("UrlExpiryInSeconds", &iCfpd, nil, nil, ki, &epjbs)
+var sc5pB = f("UrlContentDisposition", &ibHkv, &mbHkv, nil, ke, &ec5pB)
+var sg5DZ = s(&ig5DZ, &mg5DZ, nil, kT, &eg5DZ)
+var sBtnt = f("Url", &iO1Cl, nil, nil, ks, &eBtnt)
+var s5m3p = f("UrlExpiry", &iJpFY, nil, nil, ks, &e5m3p)
+var s0qeF = f("AttachmentSizeInBytes", &iaiJo, nil, nil, kl, &e0qeF)
+var sLtKf = s(&iLtKf, &mLtKf, nil, kT, &eLtKf)
+var sHpBi = f("SessionId", &im8VT, nil, nil, ks, &eHpBi)
+var sOYjv = f("RedirectUri", &iWbHj, nil, nil, ks, &eOYjv)
+var sWez3 = f("ConnectionToken", &ilO6N, nil, &t21, ks, &eWez3)
+var suqNt = s(&iuqNt, &muqNt, nil, kT, &euqNt)
+var sLbnh = f("AuthenticationUrl", &iBE3o, nil, nil, ks, &eLbnh)
+var sbFGD = s(&ibFGD, &mbFGD, nil, kT, &ebFGD)
+var sPoJu = f("ContactId", &iHdif, nil, nil, ks, &ePoJu)
+var s8BuW = f("MaxResults", &iXYwW, nil, nil, ki, &e8BuW)
+var sJqWs = f("NextToken", &iEW8R, nil, nil, ks, &eJqWs)
+var sCzXl = f("ScanDirection", &iCqlg, &mCqlg, nil, ke, &eCzXl)
+var shnju = f("SortOrder", &iClA5, &mClA5, nil, ke, &ehnju)
+var snALh = f("StartPosition", &ilOhu, &mlOhu, nil, kT, &enALh)
+var sQYaT = f("ConnectionToken", &ilO6N, nil, &t21, ks, &eQYaT)
+var soXhl = s(&ioXhl, &moXhl, nil, kT, &eoXhl)
+var sNcJE = f("InitialContactId", &iHdif, nil, nil, ks, &eNcJE)
+var sxAM2 = f("Transcript", &ikojJ, &mkojJ, nil, kL, &exAM2)
+var sGFXg = f("NextToken", &iEW8R, nil, nil, ks, &eGFXg)
+var s2waW = s(&i2waW, &m2waW, nil, kT, &e2waW)
+var sBhNr = f("ContentType", &i61IP, nil, nil, ks, &eBhNr)
+var sqNAV = f("Content", &iPmYf, nil, nil, ks, &eqNAV)
+var sH1QT = f("ClientToken", &iMQq9, nil, nil, ks, &eH1QT)
+var sFhvS = f("ConnectionToken", &ilO6N, nil, &t21, ks, &eFhvS)
+var sQWSP = s(&iQWSP, &mQWSP, nil, kT, &eQWSP)
+var spazT = f("Id", &iiiVM, nil, nil, ks, &epazT)
+var sifYl = f("AbsoluteTime", &iVkY4, nil, nil, ks, &eifYl)
+var sKOSc = s(&iKOSc, &mKOSc, nil, kT, &eKOSc)
+var sGNkr = f("ContentType", &i61IP, nil, nil, ks, &eGNkr)
+var s9jRI = f("Content", &iPmYf, nil, nil, ks, &e9jRI)
+var sy3X3 = f("ClientToken", &iMQq9, nil, nil, ks, &ey3X3)
+var s25ev = f("ConnectionToken", &ilO6N, nil, &t21, ks, &e25ev)
+var s9VBQ = s(&i9VBQ, &m9VBQ, nil, kT, &e9VBQ)
+var s9U0g = f("Id", &iiiVM, nil, nil, ks, &e9U0g)
+var sDZBa = f("AbsoluteTime", &iVkY4, nil, nil, ks, &eDZBa)
+var sFMVQ = f("MessageMetadata", &i9bKf, &m9bKf, nil, kT, &eFMVQ)
+var sSmhy = s(&iSmhy, &mSmhy, nil, kT, &eSmhy)
+var srogO = f("ContentType", &iuBZk, nil, nil, ks, &erogO)
+var sLiXN = f("AttachmentSizeInBytes", &iaiJo, nil, nil, kl, &eLiXN)
+var sJzLR = f("AttachmentName", &iE2xK, nil, nil, ks, &eJzLR)
+var sGHpJ = f("ClientToken", &iOYIv, nil, nil, ks, &eGHpJ)
+var sQNMM = f("ConnectionToken", &ilO6N, nil, &t21, ks, &eQNMM)
+var sq0OS = s(&iq0OS, &mq0OS, nil, kT, &eq0OS)
+var sACsK = f("AttachmentId", &i7KvU, nil, nil, ks, &eACsK)
+var svmLu = f("UploadMetadata", &ipTuH, &mpTuH, nil, kT, &evmLu)
+
+var CancelParticipantAuthentication = &sfVol
+
+var CompleteAttachmentUpload = &sib0r
+
+var CreateParticipantConnection = &syeIk
+
+var DescribeView = &sPaeK
+
+var DisconnectParticipant = &sjzJL
+
+var GetAttachment = &sAa8U
+
+var GetAuthenticationUrl = &sk55T
+
+var GetTranscript = &sOSAD
+
+var SendEvent = &sCs3x
+
+var SendMessage = &sIkcY
+
+var StartAttachmentUpload = &sQ4vm
+
+var _AmazonConnectParticipantServiceLambda = &sS1dt
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var _ARN = &sv8pW
+
+var _ArtifactId = &s7KvU
+
+var ArtifactStatus = &ssUjg
+var ArtifactStatus_APPROVED = &sZrbN
+var ArtifactStatus_REJECTED = &sLjye
+var ArtifactStatus_IN_PROGRESS = &s6PVW
+
+var _AttachmentIdList = &svRjv
+var _AttachmentIdList_member = &s7LcD
+
+var AttachmentItem = &swiuX
+var AttachmentItem_ContentType = &skdVC
+var AttachmentItem_AttachmentId = &svljC
+var AttachmentItem_AttachmentName = &sk8my
+var AttachmentItem_Status = &shd2i
+
+var _AttachmentName = &sE2xK
+
+var _Attachments = &sUkqy
+var _Attachments_member = &sKZOl
+
+var _AttachmentSizeInBytes = &saiJo
+
+var Attendee = &s5oOx
+var Attendee_AttendeeId = &shS4K
+var Attendee_JoinToken = &s4HWU
+
+var _AttendeeId = &sGbRc
+
+var AudioFeatures = &sTef0
+var AudioFeatures_EchoReduction = &sLwlK
+
+var _AuthenticationUrl = &sBE3o
+
+var _Bool = &slC0f
+
+var _ChatContent = &sPmYf
+
+var _ChatContentType = &s61IP
+
+var _ChatItemId = &siiVM
+
+var ChatItemType = &sNFe5
+var ChatItemType_TYPING = &svs6d
+var ChatItemType_PARTICIPANT_JOINED = &sTTlR
+var ChatItemType_PARTICIPANT_LEFT = &sSIoY
+var ChatItemType_CHAT_ENDED = &siwgg
+var ChatItemType_TRANSFER_SUCCEEDED = &s9CFx
+var ChatItemType_TRANSFER_FAILED = &sgtuL
+var ChatItemType_MESSAGE = &sWe30
+var ChatItemType_EVENT = &sntEl
+var ChatItemType_ATTACHMENT = &sqyvT
+var ChatItemType_CONNECTION_ACK = &s9pIw
+var ChatItemType_MESSAGE_DELIVERED = &sJ6TX
+var ChatItemType_MESSAGE_READ = &smDE4
+
+var _ClientToken = &sMQq9
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var ConnectionCredentials = &sJJDP
+var ConnectionCredentials_ConnectionToken = &sCTI3
+var ConnectionCredentials_Expiry = &s5H6Y
+
+var ConnectionType = &saPAp
+var ConnectionType_WEBSOCKET = &sWqhw
+var ConnectionType_CONNECTION_CREDENTIALS = &sA3eX
+var ConnectionType_WEBRTC_CONNECTION = &s2HES
+
+var _ConnectionTypeList = &sSrVf
+var _ConnectionTypeList_member = &sQNdZ
+
+var _ContactId = &sHdif
+
+var ContentDisposition = &sbHkv
+var ContentDisposition_INLINE = &sSkr3
+var ContentDisposition_ATTACHMENT = &sBRCJ
+
+var _ContentType = &suBZk
+
+var _DisplayName = &sKtJd
+
+var _GuidString = &syMuy
+
+var _Instant = &sVkY4
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var _ISO8601Datetime = &sJpFY
+
+var Item = &sr3CN
+var Item_AbsoluteTime = &sHcH1
+var Item_Content = &sCPJX
+var Item_ContentType = &s0oqE
+var Item_Id = &siRUk
+var Item_Type = &szrvH
+var Item_ParticipantId = &smqcv
+var Item_DisplayName = &soSXI
+var Item_ParticipantRole = &sp9a4
+var Item_Attachments = &sQWsw
+var Item_MessageMetadata = &sS4kY
+var Item_RelatedContactId = &sUgAe
+var Item_ContactId = &sGFD3
+
+var _JoinToken = &sMkyW
+
+var _MaxResults = &sXYwW
+
+var MeetingFeaturesConfiguration = &sVPEn
+var MeetingFeaturesConfiguration_Audio = &sUUpL
+
+var MeetingFeatureStatus = &sBJA6
+var MeetingFeatureStatus_AVAILABLE = &sIPEV
+var MeetingFeatureStatus_UNAVAILABLE = &sUrd4
+
+var _Message = &sJJJN
+
+var MessageMetadata = &smwQW
+var MessageMetadata_MessageId = &sf2El
+var MessageMetadata_Receipts = &syi11
+var MessageMetadata_MessageProcessingStatus = &sdp17
+
+var MessageProcessingMetadata = &s9bKf
+var MessageProcessingMetadata_MessageProcessingStatus = &sIwqH
+
+var MessageProcessingStatus = &s1Mv0
+var MessageProcessingStatus_PROCESSING = &sPQ48
+var MessageProcessingStatus_FAILED = &soE6T
+var MessageProcessingStatus_REJECTED = &sTOCg
+
+var _MetadataUrl = &sCsod
+
+var _MostRecent = &stEqp
+
+var _NextToken = &sEW8R
+
+var _NonEmptyClientToken = &sOYIv
+
+var _ParticipantId = &s6D9j
+
+var ParticipantRole = &sFvza
+var ParticipantRole_AGENT = &sGg7Z
+var ParticipantRole_CUSTOMER = &se3Nh
+var ParticipantRole_SYSTEM = &swibw
+var ParticipantRole_CUSTOM_BOT = &sxuu9
+var ParticipantRole_SUPERVISOR = &srnZ2
+
+var _ParticipantToken = &slO6N
+
+var _PreSignedAttachmentUrl = &sO1Cl
+
+var _PreSignedConnectionUrl = &sS6M9
+
+var _Reason = &sciLx
+
+var Receipt = &sY0PH
+var Receipt_DeliveredTimestamp = &s3iaM
+var Receipt_ReadTimestamp = &s2YBn
+var Receipt_RecipientParticipantId = &sJh0i
+
+var _Receipts = &s85a3
+var _Receipts_member = &sELhv
+
+var _RedirectURI = &sWbHj
+
+var _ResourceId = &seUog
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_ResourceId = &sPVt0
+var ResourceNotFoundException_ResourceType = &szgDS
+
+var ResourceType = &s7i0o
+var ResourceType_CONTACT = &sv5nF
+var ResourceType_CONTACT_FLOW = &svl8y
+var ResourceType_INSTANCE = &s8bV1
+var ResourceType_PARTICIPANT = &s5XWj
+var ResourceType_HIERARCHY_LEVEL = &s1rPs
+var ResourceType_HIERARCHY_GROUP = &spcKn
+var ResourceType_USER = &s9Jux
+var ResourceType_PHONE_NUMBER = &sgqBd
+
+var ScanDirection = &sCqlg
+var ScanDirection_FORWARD = &sDEKj
+var ScanDirection_BACKWARD = &sAT4B
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+
+var _SessionId = &sm8VT
+
+var SortKey = &sClA5
+var SortKey_DESCENDING = &svK9q
+var SortKey_ASCENDING = &sVhs1
+
+var StartPosition = &slOhu
+var StartPosition_Id = &s94wf
+var StartPosition_AbsoluteTime = &sVq9z
+var StartPosition_MostRecent = &sZ8NZ
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var _Transcript = &skojJ
+var _Transcript_member = &sGXz7
+
+var UploadMetadata = &spTuH
+var UploadMetadata_Url = &stw2M
+var UploadMetadata_UrlExpiry = &s7ZeH
+var UploadMetadata_HeadersToInclude = &s6oLd
+
+var _URI = &sPrAY
+
+var _URLExpiryInSeconds = &sCfpd
+
+var _UrlMetadataSignedHeaders = &s6amB
+var _UrlMetadataSignedHeaders_key = &s9fdx
+var _UrlMetadataSignedHeaders_value = &sndlK
+
+var _UrlMetadataSignedHeadersKey = &selPh
+
+var _UrlMetadataSignedHeadersValue = &sHtlr
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var View = &szr5P
+var View_Id = &s3LoL
+var View_Arn = &spXGD
+var View_Name = &s2Gw8
+var View_Version = &s8UX7
+var View_Content = &s0Ebd
+
+var _ViewAction = &sy882
+
+var _ViewActions = &sTS9d
+var _ViewActions_member = &suq2A
+
+var ViewContent = &sjE7d
+var ViewContent_InputSchema = &sAz6F
+var ViewContent_Template = &slT3x
+var ViewContent_Actions = &szxhF
+
+var _ViewId = &sfpco
+
+var _ViewInputSchema = &s2H7y
+
+var _ViewName = &sBilg
+
+var _ViewTemplate = &sMYJG
+
+var _ViewToken = &shY2b
+
+var _ViewVersion = &shxQV
+
+var WebRTCConnection = &siJ9v
+var WebRTCConnection_Attendee = &sJvgg
+var WebRTCConnection_Meeting = &sTlIg
+
+var WebRTCMediaPlacement = &sV9YZ
+var WebRTCMediaPlacement_AudioHostUrl = &s4tsO
+var WebRTCMediaPlacement_AudioFallbackUrl = &sQacD
+var WebRTCMediaPlacement_SignalingUrl = &sK0nA
+var WebRTCMediaPlacement_EventIngestionUrl = &sF0UA
+
+var WebRTCMeeting = &sutGj
+var WebRTCMeeting_MediaPlacement = &sddek
+var WebRTCMeeting_MeetingFeatures = &szOyo
+var WebRTCMeeting_MeetingId = &sx8nS
+
+var Websocket = &sV3Qw
+var Websocket_Url = &sbZmk
+var Websocket_ConnectionExpiry = &sALRy
+
+var CancelParticipantAuthenticationRequest = &sbOHa
+var CancelParticipantAuthenticationRequest_SessionId = &syGOc
+var CancelParticipantAuthenticationRequest_ConnectionToken = &sf139
+
+var CancelParticipantAuthenticationResponse = &s4ZQo
+
+var CompleteAttachmentUploadRequest = &sMQj9
+var CompleteAttachmentUploadRequest_AttachmentIds = &slVkd
+var CompleteAttachmentUploadRequest_ClientToken = &skWE5
+var CompleteAttachmentUploadRequest_ConnectionToken = &srIF2
+
+var CompleteAttachmentUploadResponse = &sCV52
+
+var CreateParticipantConnectionRequest = &sk49x
+var CreateParticipantConnectionRequest_Type = &seaw9
+var CreateParticipantConnectionRequest_ParticipantToken = &ssWJc
+var CreateParticipantConnectionRequest_ConnectParticipant = &sbtXA
+
+var CreateParticipantConnectionResponse = &sajPt
+var CreateParticipantConnectionResponse_Websocket = &s9r3U
+var CreateParticipantConnectionResponse_ConnectionCredentials = &svNoZ
+var CreateParticipantConnectionResponse_WebRTCConnection = &sOJ8J
+
+var DescribeViewRequest = &s34Ht
+var DescribeViewRequest_ViewToken = &sPV0S
+var DescribeViewRequest_ConnectionToken = &smozD
+
+var DescribeViewResponse = &soCxY
+var DescribeViewResponse_View = &sRtwo
+
+var DisconnectParticipantRequest = &s9GHA
+var DisconnectParticipantRequest_ClientToken = &sPOXC
+var DisconnectParticipantRequest_ConnectionToken = &s41Wa
+
+var DisconnectParticipantResponse = &sK4S7
+
+var GetAttachmentRequest = &sm5ZO
+var GetAttachmentRequest_AttachmentId = &sUcFk
+var GetAttachmentRequest_ConnectionToken = &sjf6Z
+var GetAttachmentRequest_UrlExpiryInSeconds = &spjbs
+var GetAttachmentRequest_UrlContentDisposition = &sc5pB
+
+var GetAttachmentResponse = &sg5DZ
+var GetAttachmentResponse_Url = &sBtnt
+var GetAttachmentResponse_UrlExpiry = &s5m3p
+var GetAttachmentResponse_AttachmentSizeInBytes = &s0qeF
+
+var GetAuthenticationUrlRequest = &sLtKf
+var GetAuthenticationUrlRequest_SessionId = &sHpBi
+var GetAuthenticationUrlRequest_RedirectUri = &sOYjv
+var GetAuthenticationUrlRequest_ConnectionToken = &sWez3
+
+var GetAuthenticationUrlResponse = &suqNt
+var GetAuthenticationUrlResponse_AuthenticationUrl = &sLbnh
+
+var GetTranscriptRequest = &sbFGD
+var GetTranscriptRequest_ContactId = &sPoJu
+var GetTranscriptRequest_MaxResults = &s8BuW
+var GetTranscriptRequest_NextToken = &sJqWs
+var GetTranscriptRequest_ScanDirection = &sCzXl
+var GetTranscriptRequest_SortOrder = &shnju
+var GetTranscriptRequest_StartPosition = &snALh
+var GetTranscriptRequest_ConnectionToken = &sQYaT
+
+var GetTranscriptResponse = &soXhl
+var GetTranscriptResponse_InitialContactId = &sNcJE
+var GetTranscriptResponse_Transcript = &sxAM2
+var GetTranscriptResponse_NextToken = &sGFXg
+
+var SendEventRequest = &s2waW
+var SendEventRequest_ContentType = &sBhNr
+var SendEventRequest_Content = &sqNAV
+var SendEventRequest_ClientToken = &sH1QT
+var SendEventRequest_ConnectionToken = &sFhvS
+
+var SendEventResponse = &sQWSP
+var SendEventResponse_Id = &spazT
+var SendEventResponse_AbsoluteTime = &sifYl
+
+var SendMessageRequest = &sKOSc
+var SendMessageRequest_ContentType = &sGNkr
+var SendMessageRequest_Content = &s9jRI
+var SendMessageRequest_ClientToken = &sy3X3
+var SendMessageRequest_ConnectionToken = &s25ev
+
+var SendMessageResponse = &s9VBQ
+var SendMessageResponse_Id = &s9U0g
+var SendMessageResponse_AbsoluteTime = &sDZBa
+var SendMessageResponse_MessageMetadata = &sFMVQ
+
+var StartAttachmentUploadRequest = &sSmhy
+var StartAttachmentUploadRequest_ContentType = &srogO
+var StartAttachmentUploadRequest_AttachmentSizeInBytes = &sLiXN
+var StartAttachmentUploadRequest_AttachmentName = &sJzLR
+var StartAttachmentUploadRequest_ClientToken = &sGHpJ
+var StartAttachmentUploadRequest_ConnectionToken = &sQNMM
+
+var StartAttachmentUploadResponse = &sq0OS
+var StartAttachmentUploadResponse_AttachmentId = &sACsK
+var StartAttachmentUploadResponse_UploadMetadata = &svmLu
+
+var AmazonConnectParticipantServiceLambda = &smithy.ServiceSchema{Schema: &sS1dt, Version: "2018-09-07"}

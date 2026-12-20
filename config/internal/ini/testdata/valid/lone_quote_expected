@@ -1,0 +1,7 @@
+{
+	"default": {
+		"region": "\"",
+		"sso_session": "'",
+		"s3": "map[endpoint_url:\"]"
+	}
+}

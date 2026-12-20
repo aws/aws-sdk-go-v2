@@ -12,7 +12,7 @@ import (
 )
 
 // Provides a complete mapping from the public accelerator IP address and port to
-// destination EC2 instance IP addresses and ports in the virtual public cloud
+// destination EC2 instance IP addresses and ports in the virtual private cloud
 // (VPC) subnet endpoint for a custom routing accelerator. For each subnet endpoint
 // that you add, Global Accelerator creates a new static port mapping for the
 // accelerator. The port mappings don't change after Global Accelerator generates
@@ -110,7 +110,9 @@ func (v *ListCustomRoutingPortMappingsOutput) SerializeMembers(s smithy.ShapeSer
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListCustomRoutingPortMappingsResponse_NextToken, *v.NextToken)
 	}
-	serializePortMappings(s, schemas.ListCustomRoutingPortMappingsResponse_PortMappings, v.PortMappings)
+	if v.PortMappings != nil {
+		serializePortMappings(s, schemas.ListCustomRoutingPortMappingsResponse_PortMappings, v.PortMappings)
+	}
 }
 func (v *ListCustomRoutingPortMappingsOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ListCustomRoutingPortMappingsResponse, func(s *smithy.Schema) error {

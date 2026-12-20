@@ -245,11 +245,18 @@ func TestCheckResponseSnapshot_CreateConfigurationSet(t *testing.T) {
 		TrackingOptions: &types.TrackingOptions{
 			CustomRedirectDomain: ptr.String("__CustomRedirectDomain__"),
 			HttpsPolicy:          types.HttpsPolicy("REQUIRE"),
+			MessageThreading: &types.MessageThreading{
+				Status:                 types.FeatureStatus("ENABLED"),
+				ReplyToLocalPartPrefix: ptr.String("__ReplyToLocalPartPrefix__"),
+				ReplyToDisplayName:     ptr.String("__ReplyToDisplayName__"),
+				ReplyRuleSetArn:        ptr.String("__ReplyRuleSetArn__"),
+			},
 		},
 		DeliveryOptions: &types.DeliveryOptions{
-			TlsPolicy:          types.TlsPolicy("REQUIRE"),
-			SendingPoolName:    ptr.String("__SendingPoolName__"),
-			MaxDeliverySeconds: ptr.Int64(1),
+			TlsPolicy:              types.TlsPolicy("REQUIRE"),
+			SendingPoolName:        ptr.String("__SendingPoolName__"),
+			MaxDeliverySeconds:     ptr.Int64(1),
+			SharedPoolDeliveryMode: types.SharedPoolDeliveryMode("GLOBAL"),
 		},
 		ReputationOptions: &types.ReputationOptions{
 			ReputationMetricsEnabled: true,
@@ -298,6 +305,9 @@ func TestCheckResponseSnapshot_CreateConfigurationSet(t *testing.T) {
 			SigningScheme: &types.SigningSchemeMemberDefaultScheme{
 				Value: types.DefaultSigningScheme{},
 			},
+		},
+		ContactListOptions: &types.ContactListOptionsMemberNoContactListOptions{
+			Value: types.NoContactListOptions{},
 		},
 	})
 	if err != nil {
@@ -387,8 +397,9 @@ func TestCheckResponseSnapshot_CreateContact(t *testing.T) {
 				SubscriptionStatus: types.SubscriptionStatus("OPT_IN"),
 			},
 		},
-		UnsubscribeAll: true,
-		AttributesData: ptr.String("__AttributesData__"),
+		UnsubscribeAll:            true,
+		AttributesData:            ptr.String("__AttributesData__"),
+		DefaultSubscriptionStatus: types.DefaultContactSubscriptionStatus("INHERIT"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -416,12 +427,14 @@ func TestCheckResponseSnapshot_CreateContactList(t *testing.T) {
 				DisplayName:               ptr.String("__DisplayName__"),
 				Description:               ptr.String("__Description__"),
 				DefaultSubscriptionStatus: types.SubscriptionStatus("OPT_IN"),
+				SubscriptionManagement:    types.FeatureStatus("ENABLED"),
 			},
 			{
 				TopicName:                 ptr.String("__TopicName__"),
 				DisplayName:               ptr.String("__DisplayName__"),
 				Description:               ptr.String("__Description__"),
 				DefaultSubscriptionStatus: types.SubscriptionStatus("OPT_IN"),
+				SubscriptionManagement:    types.FeatureStatus("ENABLED"),
 			},
 		},
 		Description: ptr.String("__Description__"),
@@ -434,6 +447,9 @@ func TestCheckResponseSnapshot_CreateContactList(t *testing.T) {
 				Key:   ptr.String("__Key__"),
 				Value: ptr.String("__Value__"),
 			},
+		},
+		AttributesSchema: map[string]types.ContactAttributeType{
+			"key0": types.ContactAttributeType("STRING"),
 		},
 	})
 	if err != nil {
@@ -635,6 +651,62 @@ func TestCheckResponseSnapshot_CreateDeliverabilityTestReport(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "CreateDeliverabilityTestReport.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateDnsSetupUrl(t *testing.T) {
+	want := &CreateDnsSetupUrlOutput{
+		SetupUrl: ptr.String("__SetupUrl__"),
+		SetupRecords: &types.DnsSetupRecords{
+			Dkim: &types.DnsSetupRecordsResult{
+				Outcome: types.DnsSetupRecordsOutcome("INCLUDED"),
+				Reason:  types.DnsSetupSkipReason("EXISTING_RECORD"),
+			},
+			MailFrom: &types.DnsSetupRecordsResult{
+				Outcome: types.DnsSetupRecordsOutcome("INCLUDED"),
+				Reason:  types.DnsSetupSkipReason("EXISTING_RECORD"),
+			},
+			Dmarc: &types.DnsSetupRecordsResult{
+				Outcome: types.DnsSetupRecordsOutcome("INCLUDED"),
+				Reason:  types.DnsSetupSkipReason("EXISTING_RECORD"),
+			},
+			Tracking: &types.DnsSetupRecordsResult{
+				Outcome: types.DnsSetupRecordsOutcome("INCLUDED"),
+				Reason:  types.DnsSetupSkipReason("EXISTING_RECORD"),
+			},
+			Bimi: &types.DnsSetupRecordsResult{
+				Outcome: types.DnsSetupRecordsOutcome("INCLUDED"),
+				Reason:  types.DnsSetupSkipReason("EXISTING_RECORD"),
+			},
+		},
+		DnsProvider: ptr.String("__DnsProvider__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateDnsSetupUrl.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateDnsSetupUrl(context.Background(), &CreateDnsSetupUrlInput{
+		EmailIdentity: ptr.String("__EmailIdentity__"),
+		Dkim:          &types.DnsSetupDkim{},
+		MailFrom:      &types.DnsSetupMailFrom{},
+		Dmarc:         &types.DnsSetupDmarc{},
+		Tracking: &types.DnsSetupTracking{
+			SubdomainPrefix: ptr.String("__SubdomainPrefix__"),
+		},
+		Bimi: &types.DnsSetupBimi{
+			LogoUrl:        ptr.String("__LogoUrl__"),
+			CertificateUrl: ptr.String("__CertificateUrl__"),
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateDnsSetupUrl.response", err)
 	}
 }
 
@@ -885,6 +957,10 @@ func TestCheckResponseSnapshot_CreateImportJob(t *testing.T) {
 			ContactListDestination: &types.ContactListDestination{
 				ContactListName:         ptr.String("__ContactListName__"),
 				ContactListImportAction: types.ContactListImportAction("DELETE"),
+				EmailAddressValidation: &types.EmailAddressValidation{
+					Status:                     types.FeatureStatus("ENABLED"),
+					ConfidenceVerdictThreshold: types.EmailAddressValidationConfidenceVerdictThreshold("MEDIUM"),
+				},
 			},
 		},
 		ImportDataSource: &types.ImportDataSource{
@@ -1375,11 +1451,15 @@ func TestCheckResponseSnapshot_GetAccount(t *testing.T) {
 			},
 			GuardianAttributes: &types.GuardianAttributes{
 				OptimizedSharedDelivery: types.FeatureStatus("ENABLED"),
+				ActionMode:              types.RecommendationActionMode("MANUAL"),
 			},
 		},
 		PricingAttributes: &types.PricingAttributes{
 			CurrentPlan: types.PricingPlan("NONE"),
 			NextPlan:    types.PricingPlan("NONE"),
+		},
+		DeliveryAttributes: &types.DeliveryAttributes{
+			SharedPoolDeliveryMode: types.AccountSharedPoolDeliveryMode("GLOBAL"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetAccount.response")
@@ -1444,11 +1524,18 @@ func TestCheckResponseSnapshot_GetConfigurationSet(t *testing.T) {
 		TrackingOptions: &types.TrackingOptions{
 			CustomRedirectDomain: ptr.String("__CustomRedirectDomain__"),
 			HttpsPolicy:          types.HttpsPolicy("REQUIRE"),
+			MessageThreading: &types.MessageThreading{
+				Status:                 types.FeatureStatus("ENABLED"),
+				ReplyToLocalPartPrefix: ptr.String("__ReplyToLocalPartPrefix__"),
+				ReplyToDisplayName:     ptr.String("__ReplyToDisplayName__"),
+				ReplyRuleSetArn:        ptr.String("__ReplyRuleSetArn__"),
+			},
 		},
 		DeliveryOptions: &types.DeliveryOptions{
-			TlsPolicy:          types.TlsPolicy("REQUIRE"),
-			SendingPoolName:    ptr.String("__SendingPoolName__"),
-			MaxDeliverySeconds: ptr.Int64(1),
+			TlsPolicy:              types.TlsPolicy("REQUIRE"),
+			SendingPoolName:        ptr.String("__SendingPoolName__"),
+			MaxDeliverySeconds:     ptr.Int64(1),
+			SharedPoolDeliveryMode: types.SharedPoolDeliveryMode("GLOBAL"),
 		},
 		ReputationOptions: &types.ReputationOptions{
 			ReputationMetricsEnabled: true,
@@ -1497,6 +1584,9 @@ func TestCheckResponseSnapshot_GetConfigurationSet(t *testing.T) {
 			SigningScheme: &types.SigningSchemeMemberDefaultScheme{
 				Value: types.DefaultSigningScheme{},
 			},
+		},
+		ContactListOptions: &types.ContactListOptionsMemberNoContactListOptions{
+			Value: types.NoContactListOptions{},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetConfigurationSet.response")
@@ -1636,10 +1726,12 @@ func TestCheckResponseSnapshot_GetContact(t *testing.T) {
 				SubscriptionStatus: types.SubscriptionStatus("OPT_IN"),
 			},
 		},
-		UnsubscribeAll:       true,
-		AttributesData:       ptr.String("__AttributesData__"),
-		CreatedTimestamp:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		LastUpdatedTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UnsubscribeAll:            true,
+		AttributesData:            ptr.String("__AttributesData__"),
+		CreatedTimestamp:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		LastUpdatedTimestamp:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ContactExpiryTime:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		DefaultSubscriptionStatus: types.DefaultContactSubscriptionStatus("INHERIT"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetContact.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -1670,12 +1762,14 @@ func TestCheckResponseSnapshot_GetContactList(t *testing.T) {
 				DisplayName:               ptr.String("__DisplayName__"),
 				Description:               ptr.String("__Description__"),
 				DefaultSubscriptionStatus: types.SubscriptionStatus("OPT_IN"),
+				SubscriptionManagement:    types.FeatureStatus("ENABLED"),
 			},
 			{
 				TopicName:                 ptr.String("__TopicName__"),
 				DisplayName:               ptr.String("__DisplayName__"),
 				Description:               ptr.String("__Description__"),
 				DefaultSubscriptionStatus: types.SubscriptionStatus("OPT_IN"),
+				SubscriptionManagement:    types.FeatureStatus("ENABLED"),
 			},
 		},
 		Description:          ptr.String("__Description__"),
@@ -1689,6 +1783,12 @@ func TestCheckResponseSnapshot_GetContactList(t *testing.T) {
 			{
 				Key:   ptr.String("__Key__"),
 				Value: ptr.String("__Value__"),
+			},
+		},
+		AttributesSchemaDetails: map[string]types.ContactAttributesSchemaDetail{
+			"key0": {
+				Type:   types.ContactAttributeType("STRING"),
+				Status: types.ContactAttributesSchemaStatus("PENDING"),
 			},
 		},
 	}
@@ -2433,6 +2533,81 @@ func TestCheckResponseSnapshot_GetExportJob(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetHealth(t *testing.T) {
+	want := &GetHealthOutput{
+		Score:                ptr.Int32(1),
+		Status:               types.HealthStatus("HEALTHY"),
+		LastUpdatedTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Vitals: []types.HealthVital{
+			{
+				VitalName: types.HealthVitalName("READINESS"),
+				Status:    types.HealthStatus("HEALTHY"),
+				Reason:    types.HealthStatusReason("PENDING"),
+				Score:     ptr.Int32(1),
+				MaxScore:  ptr.Int32(1),
+				Issues: []types.HealthIssue{
+					{
+						Title:  ptr.String("__Title__"),
+						Points: ptr.Int32(1),
+						RecommendationIds: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						Title:  ptr.String("__Title__"),
+						Points: ptr.Int32(1),
+						RecommendationIds: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+			},
+			{
+				VitalName: types.HealthVitalName("READINESS"),
+				Status:    types.HealthStatus("HEALTHY"),
+				Reason:    types.HealthStatusReason("PENDING"),
+				Score:     ptr.Int32(1),
+				MaxScore:  ptr.Int32(1),
+				Issues: []types.HealthIssue{
+					{
+						Title:  ptr.String("__Title__"),
+						Points: ptr.Int32(1),
+						RecommendationIds: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						Title:  ptr.String("__Title__"),
+						Points: ptr.Int32(1),
+						RecommendationIds: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetHealth.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetHealth(context.Background(), &GetHealthInput{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetHealth.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetImportJob(t *testing.T) {
 	want := &GetImportJobOutput{
 		JobId: ptr.String("__JobId__"),
@@ -2443,6 +2618,10 @@ func TestCheckResponseSnapshot_GetImportJob(t *testing.T) {
 			ContactListDestination: &types.ContactListDestination{
 				ContactListName:         ptr.String("__ContactListName__"),
 				ContactListImportAction: types.ContactListImportAction("DELETE"),
+				EmailAddressValidation: &types.EmailAddressValidation{
+					Status:                     types.FeatureStatus("ENABLED"),
+					ConfidenceVerdictThreshold: types.EmailAddressValidationConfidenceVerdictThreshold("MEDIUM"),
+				},
 			},
 		},
 		ImportDataSource: &types.ImportDataSource{
@@ -2622,6 +2801,47 @@ func TestCheckResponseSnapshot_GetMultiRegionEndpoint(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetRecommendation(t *testing.T) {
+	want := &GetRecommendationOutput{
+		Recommendation: &types.RecommendationDetails{
+			RecommendationId:     ptr.String("__RecommendationId__"),
+			Title:                ptr.String("__Title__"),
+			ResourceArn:          ptr.String("__ResourceArn__"),
+			Type:                 types.RecommendationType("DKIM"),
+			Description:          ptr.String("__Description__"),
+			Status:               types.RecommendationStatus("OPEN"),
+			Impact:               types.RecommendationImpact("LOW"),
+			Vital:                types.HealthVitalName("READINESS"),
+			SuccessCondition:     ptr.String("__SuccessCondition__"),
+			CreatedTimestamp:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LastUpdatedTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Action: &types.RecommendationAction{
+				Description:   ptr.String("__Description__"),
+				ActionType:    types.RecommendationActionType("SES_MANAGED"),
+				Status:        types.RecommendationActionStatus("PENDING"),
+				Reversibility: types.RecommendationActionReversibility("REVERSIBLE"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetRecommendation.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetRecommendation(context.Background(), &GetRecommendationInput{
+		RecommendationId: ptr.String("__RecommendationId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetRecommendation.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetReputationEntity(t *testing.T) {
 	want := &GetReputationEntityOutput{
 		ReputationEntity: &types.ReputationEntity{
@@ -2758,6 +2978,9 @@ func TestCheckResponseSnapshot_ListConfigurationSets(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.ListConfigurationSets(context.Background(), &ListConfigurationSetsInput{
+		Filter: map[string]string{
+			"key0": "__Value__",
+		},
 		NextToken: ptr.String("__NextToken__"),
 		PageSize:  ptr.Int32(1),
 	})
@@ -2828,8 +3051,11 @@ func TestCheckResponseSnapshot_ListContacts(t *testing.T) {
 						SubscriptionStatus: types.SubscriptionStatus("OPT_IN"),
 					},
 				},
-				UnsubscribeAll:       true,
-				LastUpdatedTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UnsubscribeAll:            true,
+				AttributesData:            ptr.String("__AttributesData__"),
+				LastUpdatedTimestamp:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ContactExpiryTime:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DefaultSubscriptionStatus: types.DefaultContactSubscriptionStatus("INHERIT"),
 			},
 			{
 				EmailAddress: ptr.String("__EmailAddress__"),
@@ -2853,8 +3079,11 @@ func TestCheckResponseSnapshot_ListContacts(t *testing.T) {
 						SubscriptionStatus: types.SubscriptionStatus("OPT_IN"),
 					},
 				},
-				UnsubscribeAll:       true,
-				LastUpdatedTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UnsubscribeAll:            true,
+				AttributesData:            ptr.String("__AttributesData__"),
+				LastUpdatedTimestamp:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ContactExpiryTime:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DefaultSubscriptionStatus: types.DefaultContactSubscriptionStatus("INHERIT"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -2875,9 +3104,68 @@ func TestCheckResponseSnapshot_ListContacts(t *testing.T) {
 				TopicName:                         ptr.String("__TopicName__"),
 				UseDefaultIfPreferenceUnavailable: true,
 			},
+			AttributeFilter: &types.ContactAttributeFilter{
+				LogicalOperator: types.ContactAttributeLogicalOperator("AND"),
+				FilterGroups: []types.ContactAttributeFilterGroup{
+					{
+						LogicalOperator: types.ContactAttributeLogicalOperator("AND"),
+						Expressions: []types.ContactAttributeExpression{
+							&types.ContactAttributeExpressionMemberStringExpression{
+								Value: types.ContactAttributeStringExpression{
+									AttributeName: ptr.String("__AttributeName__"),
+									Operator:      types.ContactAttributeStringOperator("EQUALS"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							&types.ContactAttributeExpressionMemberStringExpression{
+								Value: types.ContactAttributeStringExpression{
+									AttributeName: ptr.String("__AttributeName__"),
+									Operator:      types.ContactAttributeStringOperator("EQUALS"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+					},
+					{
+						LogicalOperator: types.ContactAttributeLogicalOperator("AND"),
+						Expressions: []types.ContactAttributeExpression{
+							&types.ContactAttributeExpressionMemberStringExpression{
+								Value: types.ContactAttributeStringExpression{
+									AttributeName: ptr.String("__AttributeName__"),
+									Operator:      types.ContactAttributeStringOperator("EQUALS"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							&types.ContactAttributeExpressionMemberStringExpression{
+								Value: types.ContactAttributeStringExpression{
+									AttributeName: ptr.String("__AttributeName__"),
+									Operator:      types.ContactAttributeStringOperator("EQUALS"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
 		},
 		PageSize:  ptr.Int32(1),
 		NextToken: ptr.String("__NextToken__"),
+		AttributesToGet: []string{
+			"__Member__",
+			"__Member__",
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -3097,6 +3385,9 @@ func TestCheckResponseSnapshot_ListEmailIdentities(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.ListEmailIdentities(context.Background(), &ListEmailIdentitiesInput{
+		Filter: map[string]string{
+			"key0": "__Value__",
+		},
 		NextToken: ptr.String("__NextToken__"),
 		PageSize:  ptr.Int32(1),
 	})
@@ -3235,6 +3526,10 @@ func TestCheckResponseSnapshot_ListImportJobs(t *testing.T) {
 					ContactListDestination: &types.ContactListDestination{
 						ContactListName:         ptr.String("__ContactListName__"),
 						ContactListImportAction: types.ContactListImportAction("DELETE"),
+						EmailAddressValidation: &types.EmailAddressValidation{
+							Status:                     types.FeatureStatus("ENABLED"),
+							ConfidenceVerdictThreshold: types.EmailAddressValidationConfidenceVerdictThreshold("MEDIUM"),
+						},
 					},
 				},
 				JobStatus:             types.JobStatus("CREATED"),
@@ -3251,6 +3546,10 @@ func TestCheckResponseSnapshot_ListImportJobs(t *testing.T) {
 					ContactListDestination: &types.ContactListDestination{
 						ContactListName:         ptr.String("__ContactListName__"),
 						ContactListImportAction: types.ContactListImportAction("DELETE"),
+						EmailAddressValidation: &types.EmailAddressValidation{
+							Status:                     types.FeatureStatus("ENABLED"),
+							ConfidenceVerdictThreshold: types.EmailAddressValidationConfidenceVerdictThreshold("MEDIUM"),
+						},
 					},
 				},
 				JobStatus:             types.JobStatus("CREATED"),
@@ -3330,6 +3629,59 @@ func TestCheckResponseSnapshot_ListMultiRegionEndpoints(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListRecommendationEvents(t *testing.T) {
+	want := &ListRecommendationEventsOutput{
+		Events: []types.RecommendationEvent{
+			{
+				EventId:     ptr.String("__EventId__"),
+				Type:        types.RecommendationEventType("EVIDENCE"),
+				Timestamp:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Description: ptr.String("__Description__"),
+				Metadata: map[string][]string{
+					"key0": {
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+			{
+				EventId:     ptr.String("__EventId__"),
+				Type:        types.RecommendationEventType("EVIDENCE"),
+				Timestamp:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Description: ptr.String("__Description__"),
+				Metadata: map[string][]string{
+					"key0": {
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListRecommendationEvents.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListRecommendationEvents(context.Background(), &ListRecommendationEventsInput{
+		RecommendationId: ptr.String("__RecommendationId__"),
+		Type:             types.RecommendationEventType("EVIDENCE"),
+		SortOrder:        types.SortOrder("ASCENDING"),
+		NextToken:        ptr.String("__NextToken__"),
+		PageSize:         ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListRecommendationEvents.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListRecommendations(t *testing.T) {
 	want := &ListRecommendationsOutput{
 		Recommendations: []types.Recommendation{
@@ -3341,6 +3693,9 @@ func TestCheckResponseSnapshot_ListRecommendations(t *testing.T) {
 				CreatedTimestamp:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				LastUpdatedTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				Impact:               types.RecommendationImpact("LOW"),
+				RecommendationId:     ptr.String("__RecommendationId__"),
+				Title:                ptr.String("__Title__"),
+				Vital:                types.HealthVitalName("READINESS"),
 			},
 			{
 				ResourceArn:          ptr.String("__ResourceArn__"),
@@ -3350,6 +3705,9 @@ func TestCheckResponseSnapshot_ListRecommendations(t *testing.T) {
 				CreatedTimestamp:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				LastUpdatedTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				Impact:               types.RecommendationImpact("LOW"),
+				RecommendationId:     ptr.String("__RecommendationId__"),
+				Title:                ptr.String("__Title__"),
+				Vital:                types.HealthVitalName("READINESS"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -3600,12 +3958,14 @@ func TestCheckResponseSnapshot_ListTenants(t *testing.T) {
 				TenantId:         ptr.String("__TenantId__"),
 				TenantArn:        ptr.String("__TenantArn__"),
 				CreatedTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				SendingStatus:    types.SendingStatus("ENABLED"),
 			},
 			{
 				TenantName:       ptr.String("__TenantName__"),
 				TenantId:         ptr.String("__TenantId__"),
 				TenantArn:        ptr.String("__TenantArn__"),
 				CreatedTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				SendingStatus:    types.SendingStatus("ENABLED"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -3619,6 +3979,9 @@ func TestCheckResponseSnapshot_ListTenants(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.ListTenants(context.Background(), &ListTenantsInput{
+		Filter: map[string]string{
+			"key0": "__Value__",
+		},
 		NextToken: ptr.String("__NextToken__"),
 		PageSize:  ptr.Int32(1),
 	})
@@ -3648,6 +4011,27 @@ func TestCheckResponseSnapshot_PutAccountDedicatedIpWarmupAttributes(t *testing.
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "PutAccountDedicatedIpWarmupAttributes.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_PutAccountDeliveryAttributes(t *testing.T) {
+	want := &PutAccountDeliveryAttributesOutput{}
+	status, header, body, err := serdeRespReadSnapshot("PutAccountDeliveryAttributes.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.PutAccountDeliveryAttributes(context.Background(), &PutAccountDeliveryAttributesInput{
+		SharedPoolDeliveryMode: types.AccountSharedPoolDeliveryMode("GLOBAL"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "PutAccountDeliveryAttributes.response", err)
 	}
 }
 
@@ -3772,6 +4156,7 @@ func TestCheckResponseSnapshot_PutAccountVdmAttributes(t *testing.T) {
 			},
 			GuardianAttributes: &types.GuardianAttributes{
 				OptimizedSharedDelivery: types.FeatureStatus("ENABLED"),
+				ActionMode:              types.RecommendationActionMode("MANUAL"),
 			},
 		},
 	})
@@ -3816,10 +4201,11 @@ func TestCheckResponseSnapshot_PutConfigurationSetDeliveryOptions(t *testing.T) 
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.PutConfigurationSetDeliveryOptions(context.Background(), &PutConfigurationSetDeliveryOptionsInput{
-		ConfigurationSetName: ptr.String("__ConfigurationSetName__"),
-		TlsPolicy:            types.TlsPolicy("REQUIRE"),
-		SendingPoolName:      ptr.String("__SendingPoolName__"),
-		MaxDeliverySeconds:   ptr.Int64(1),
+		ConfigurationSetName:   ptr.String("__ConfigurationSetName__"),
+		TlsPolicy:              types.TlsPolicy("REQUIRE"),
+		SendingPoolName:        ptr.String("__SendingPoolName__"),
+		MaxDeliverySeconds:     ptr.Int64(1),
+		SharedPoolDeliveryMode: types.SharedPoolDeliveryMode("GLOBAL"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -4709,6 +5095,19 @@ func TestCheckResponseSnapshot_UpdateConfigurationSet(t *testing.T) {
 				Value: types.DefaultSigningScheme{},
 			},
 		},
+		TrackingOptions: &types.TrackingOptions{
+			CustomRedirectDomain: ptr.String("__CustomRedirectDomain__"),
+			HttpsPolicy:          types.HttpsPolicy("REQUIRE"),
+			MessageThreading: &types.MessageThreading{
+				Status:                 types.FeatureStatus("ENABLED"),
+				ReplyToLocalPartPrefix: ptr.String("__ReplyToLocalPartPrefix__"),
+				ReplyToDisplayName:     ptr.String("__ReplyToDisplayName__"),
+				ReplyRuleSetArn:        ptr.String("__ReplyRuleSetArn__"),
+			},
+		},
+		ContactListOptions: &types.ContactListOptionsMemberNoContactListOptions{
+			Value: types.NoContactListOptions{},
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -4797,8 +5196,9 @@ func TestCheckResponseSnapshot_UpdateContact(t *testing.T) {
 				SubscriptionStatus: types.SubscriptionStatus("OPT_IN"),
 			},
 		},
-		UnsubscribeAll: true,
-		AttributesData: ptr.String("__AttributesData__"),
+		UnsubscribeAll:            true,
+		AttributesData:            ptr.String("__AttributesData__"),
+		DefaultSubscriptionStatus: types.DefaultContactSubscriptionStatus("INHERIT"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -4826,15 +5226,20 @@ func TestCheckResponseSnapshot_UpdateContactList(t *testing.T) {
 				DisplayName:               ptr.String("__DisplayName__"),
 				Description:               ptr.String("__Description__"),
 				DefaultSubscriptionStatus: types.SubscriptionStatus("OPT_IN"),
+				SubscriptionManagement:    types.FeatureStatus("ENABLED"),
 			},
 			{
 				TopicName:                 ptr.String("__TopicName__"),
 				DisplayName:               ptr.String("__DisplayName__"),
 				Description:               ptr.String("__Description__"),
 				DefaultSubscriptionStatus: types.SubscriptionStatus("OPT_IN"),
+				SubscriptionManagement:    types.FeatureStatus("ENABLED"),
 			},
 		},
 		Description: ptr.String("__Description__"),
+		AttributesSchema: map[string]types.ContactAttributeType{
+			"key0": types.ContactAttributeType("STRING"),
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -4916,6 +5321,28 @@ func TestCheckResponseSnapshot_UpdateEmailTemplate(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "UpdateEmailTemplate.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateRecommendation(t *testing.T) {
+	want := &UpdateRecommendationOutput{}
+	status, header, body, err := serdeRespReadSnapshot("UpdateRecommendation.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateRecommendation(context.Background(), &UpdateRecommendationInput{
+		RecommendationId: ptr.String("__RecommendationId__"),
+		Status:           types.RecommendationDecision("ACCEPTED"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateRecommendation.response", err)
 	}
 }
 
@@ -5169,11 +5596,18 @@ func TestCheckResponseSnapshot_Error_ConcurrentModificationException(t *testing.
 		TrackingOptions: &types.TrackingOptions{
 			CustomRedirectDomain: ptr.String("__CustomRedirectDomain__"),
 			HttpsPolicy:          types.HttpsPolicy("REQUIRE"),
+			MessageThreading: &types.MessageThreading{
+				Status:                 types.FeatureStatus("ENABLED"),
+				ReplyToLocalPartPrefix: ptr.String("__ReplyToLocalPartPrefix__"),
+				ReplyToDisplayName:     ptr.String("__ReplyToDisplayName__"),
+				ReplyRuleSetArn:        ptr.String("__ReplyRuleSetArn__"),
+			},
 		},
 		DeliveryOptions: &types.DeliveryOptions{
-			TlsPolicy:          types.TlsPolicy("REQUIRE"),
-			SendingPoolName:    ptr.String("__SendingPoolName__"),
-			MaxDeliverySeconds: ptr.Int64(1),
+			TlsPolicy:              types.TlsPolicy("REQUIRE"),
+			SendingPoolName:        ptr.String("__SendingPoolName__"),
+			MaxDeliverySeconds:     ptr.Int64(1),
+			SharedPoolDeliveryMode: types.SharedPoolDeliveryMode("GLOBAL"),
 		},
 		ReputationOptions: &types.ReputationOptions{
 			ReputationMetricsEnabled: true,
@@ -5223,6 +5657,9 @@ func TestCheckResponseSnapshot_Error_ConcurrentModificationException(t *testing.
 				Value: types.DefaultSigningScheme{},
 			},
 		},
+		ContactListOptions: &types.ContactListOptionsMemberNoContactListOptions{
+			Value: types.NoContactListOptions{},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -5268,6 +5705,43 @@ func TestCheckResponseSnapshot_Error_ConflictException(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("error response snapshot mismatch for %s: %v", "ConflictException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_DnsSetupNotSupportedException(t *testing.T) {
+	want := &types.DnsSetupNotSupportedException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DnsSetupNotSupportedException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreateDnsSetupUrl(context.Background(), &CreateDnsSetupUrlInput{
+		EmailIdentity: ptr.String("__EmailIdentity__"),
+		Dkim:          &types.DnsSetupDkim{},
+		MailFrom:      &types.DnsSetupMailFrom{},
+		Dmarc:         &types.DnsSetupDmarc{},
+		Tracking: &types.DnsSetupTracking{
+			SubdomainPrefix: ptr.String("__SubdomainPrefix__"),
+		},
+		Bimi: &types.DnsSetupBimi{
+			LogoUrl:        ptr.String("__LogoUrl__"),
+			CertificateUrl: ptr.String("__CertificateUrl__"),
+		},
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.DnsSetupNotSupportedException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.DnsSetupNotSupportedException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "DnsSetupNotSupportedException.error", err)
 	}
 }
 
@@ -5371,11 +5845,18 @@ func TestCheckResponseSnapshot_Error_LimitExceededException(t *testing.T) {
 		TrackingOptions: &types.TrackingOptions{
 			CustomRedirectDomain: ptr.String("__CustomRedirectDomain__"),
 			HttpsPolicy:          types.HttpsPolicy("REQUIRE"),
+			MessageThreading: &types.MessageThreading{
+				Status:                 types.FeatureStatus("ENABLED"),
+				ReplyToLocalPartPrefix: ptr.String("__ReplyToLocalPartPrefix__"),
+				ReplyToDisplayName:     ptr.String("__ReplyToDisplayName__"),
+				ReplyRuleSetArn:        ptr.String("__ReplyRuleSetArn__"),
+			},
 		},
 		DeliveryOptions: &types.DeliveryOptions{
-			TlsPolicy:          types.TlsPolicy("REQUIRE"),
-			SendingPoolName:    ptr.String("__SendingPoolName__"),
-			MaxDeliverySeconds: ptr.Int64(1),
+			TlsPolicy:              types.TlsPolicy("REQUIRE"),
+			SendingPoolName:        ptr.String("__SendingPoolName__"),
+			MaxDeliverySeconds:     ptr.Int64(1),
+			SharedPoolDeliveryMode: types.SharedPoolDeliveryMode("GLOBAL"),
 		},
 		ReputationOptions: &types.ReputationOptions{
 			ReputationMetricsEnabled: true,
@@ -5424,6 +5905,9 @@ func TestCheckResponseSnapshot_Error_LimitExceededException(t *testing.T) {
 			SigningScheme: &types.SigningSchemeMemberDefaultScheme{
 				Value: types.DefaultSigningScheme{},
 			},
+		},
+		ContactListOptions: &types.ContactListOptionsMemberNoContactListOptions{
+			Value: types.NoContactListOptions{},
 		},
 	})
 	if opErr == nil {

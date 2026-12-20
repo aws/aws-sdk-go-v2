@@ -74,7 +74,8 @@ type PutManagedRuleSetVersionsInput struct {
 	Name *string
 
 	// Specifies whether this is for a global resource type, such as a Amazon
-	// CloudFront distribution. For an Amplify application, use CLOUDFRONT .
+	// CloudFront distribution. For an Amplify or Amazon Web Services Amplify Gen 3
+	// application, use CLOUDFRONT .
 	//
 	// To work with CloudFront, you must also specify the Region US East (N. Virginia)
 	// as follows:
@@ -120,7 +121,9 @@ func (v *PutManagedRuleSetVersionsInput) SerializeMembers(s smithy.ShapeSerializ
 	if v.Scope != "" {
 		s.WriteString(schemas.PutManagedRuleSetVersionsRequest_Scope, string(v.Scope))
 	}
-	serializeVersionsToPublish(s, schemas.PutManagedRuleSetVersionsRequest_VersionsToPublish, v.VersionsToPublish)
+	if v.VersionsToPublish != nil {
+		serializeVersionsToPublish(s, schemas.PutManagedRuleSetVersionsRequest_VersionsToPublish, v.VersionsToPublish)
+	}
 }
 
 type PutManagedRuleSetVersionsOutput struct {

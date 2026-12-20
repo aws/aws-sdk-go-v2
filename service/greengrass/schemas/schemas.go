@@ -4,4546 +4,3768 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AssociateRoleToGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "AssociateRoleToGroup",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/greengrass/groups/{GroupId}/role",
-	Code: 200})
-
-var AssociateServiceRoleToAccount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "AssociateServiceRoleToAccount",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/greengrass/servicerole",
-	Code: 200})
-
-var CreateConnectorDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateConnectorDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/greengrass/definition/connectors",
-	Code: 200})
-
-var CreateConnectorDefinitionVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateConnectorDefinitionVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/greengrass/definition/connectors/{ConnectorDefinitionId}/versions",
-	Code: 200})
-
-var CreateCoreDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateCoreDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/greengrass/definition/cores",
-	Code: 200})
-
-var CreateCoreDefinitionVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateCoreDefinitionVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/greengrass/definition/cores/{CoreDefinitionId}/versions",
-	Code: 200})
-
-var CreateDeployment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateDeployment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/greengrass/groups/{GroupId}/deployments",
-	Code: 200})
-
-var CreateDeviceDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateDeviceDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/greengrass/definition/devices",
-	Code: 200})
-
-var CreateDeviceDefinitionVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateDeviceDefinitionVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/greengrass/definition/devices/{DeviceDefinitionId}/versions",
-	Code: 200})
-
-var CreateFunctionDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateFunctionDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/greengrass/definition/functions",
-	Code: 200})
-
-var CreateFunctionDefinitionVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateFunctionDefinitionVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/greengrass/definition/functions/{FunctionDefinitionId}/versions",
-	Code: 200})
-
-var CreateGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateGroup",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/greengrass/groups",
-	Code: 200})
-
-var CreateGroupCertificateAuthority = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateGroupCertificateAuthority",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/greengrass/groups/{GroupId}/certificateauthorities",
-	Code: 200})
-
-var CreateGroupVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateGroupVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/greengrass/groups/{GroupId}/versions",
-	Code: 200})
-
-var CreateLoggerDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateLoggerDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/greengrass/definition/loggers",
-	Code: 200})
-
-var CreateLoggerDefinitionVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateLoggerDefinitionVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/greengrass/definition/loggers/{LoggerDefinitionId}/versions",
-	Code: 200})
-
-var CreateResourceDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateResourceDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/greengrass/definition/resources",
-	Code: 200})
-
-var CreateResourceDefinitionVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateResourceDefinitionVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/greengrass/definition/resources/{ResourceDefinitionId}/versions",
-	Code: 200})
-
-var CreateSoftwareUpdateJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateSoftwareUpdateJob",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/greengrass/updates",
-	Code: 200})
-
-var CreateSubscriptionDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateSubscriptionDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/greengrass/definition/subscriptions",
-	Code: 200})
-
-var CreateSubscriptionDefinitionVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateSubscriptionDefinitionVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/greengrass/definition/subscriptions/{SubscriptionDefinitionId}/versions",
-	Code: 200})
-
-var DeleteConnectorDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DeleteConnectorDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/greengrass/definition/connectors/{ConnectorDefinitionId}",
-	Code: 200})
-
-var DeleteCoreDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DeleteCoreDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/greengrass/definition/cores/{CoreDefinitionId}",
-	Code: 200})
-
-var DeleteDeviceDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DeleteDeviceDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/greengrass/definition/devices/{DeviceDefinitionId}",
-	Code: 200})
-
-var DeleteFunctionDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DeleteFunctionDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/greengrass/definition/functions/{FunctionDefinitionId}",
-	Code: 200})
-
-var DeleteGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DeleteGroup",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/greengrass/groups/{GroupId}",
-	Code: 200})
-
-var DeleteLoggerDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DeleteLoggerDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/greengrass/definition/loggers/{LoggerDefinitionId}",
-	Code: 200})
-
-var DeleteResourceDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DeleteResourceDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/greengrass/definition/resources/{ResourceDefinitionId}",
-	Code: 200})
-
-var DeleteSubscriptionDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DeleteSubscriptionDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/greengrass/definition/subscriptions/{SubscriptionDefinitionId}",
-	Code: 200})
-
-var DisassociateRoleFromGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DisassociateRoleFromGroup",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/greengrass/groups/{GroupId}/role",
-	Code: 200})
-
-var DisassociateServiceRoleFromAccount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DisassociateServiceRoleFromAccount",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/greengrass/servicerole",
-	Code: 200})
-
-var GetAssociatedRole = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetAssociatedRole",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/groups/{GroupId}/role",
-	Code: 200})
-
-var GetBulkDeploymentStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetBulkDeploymentStatus",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/bulk/deployments/{BulkDeploymentId}/status",
-	Code: 200})
-
-var GetConnectivityInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetConnectivityInfo",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/things/{ThingName}/connectivityInfo",
-	Code: 200})
-
-var GetConnectorDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetConnectorDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/definition/connectors/{ConnectorDefinitionId}",
-	Code: 200})
-
-var GetConnectorDefinitionVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetConnectorDefinitionVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/definition/connectors/{ConnectorDefinitionId}/versions/{ConnectorDefinitionVersionId}",
-	Code: 200})
-
-var GetCoreDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetCoreDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/definition/cores/{CoreDefinitionId}",
-	Code: 200})
-
-var GetCoreDefinitionVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetCoreDefinitionVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/definition/cores/{CoreDefinitionId}/versions/{CoreDefinitionVersionId}",
-	Code: 200})
-
-var GetDeploymentStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetDeploymentStatus",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/groups/{GroupId}/deployments/{DeploymentId}/status",
-	Code: 200})
-
-var GetDeviceDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetDeviceDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/definition/devices/{DeviceDefinitionId}",
-	Code: 200})
-
-var GetDeviceDefinitionVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetDeviceDefinitionVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/definition/devices/{DeviceDefinitionId}/versions/{DeviceDefinitionVersionId}",
-	Code: 200})
-
-var GetFunctionDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetFunctionDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/definition/functions/{FunctionDefinitionId}",
-	Code: 200})
-
-var GetFunctionDefinitionVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetFunctionDefinitionVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/definition/functions/{FunctionDefinitionId}/versions/{FunctionDefinitionVersionId}",
-	Code: 200})
-
-var GetGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetGroup",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/groups/{GroupId}",
-	Code: 200})
-
-var GetGroupCertificateAuthority = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetGroupCertificateAuthority",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/groups/{GroupId}/certificateauthorities/{CertificateAuthorityId}",
-	Code: 200})
-
-var GetGroupCertificateConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetGroupCertificateConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/groups/{GroupId}/certificateauthorities/configuration/expiry",
-	Code: 200})
-
-var GetGroupVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetGroupVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/groups/{GroupId}/versions/{GroupVersionId}",
-	Code: 200})
-
-var GetLoggerDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetLoggerDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/definition/loggers/{LoggerDefinitionId}",
-	Code: 200})
-
-var GetLoggerDefinitionVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetLoggerDefinitionVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/definition/loggers/{LoggerDefinitionId}/versions/{LoggerDefinitionVersionId}",
-	Code: 200})
-
-var GetResourceDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetResourceDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/definition/resources/{ResourceDefinitionId}",
-	Code: 200})
-
-var GetResourceDefinitionVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetResourceDefinitionVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/definition/resources/{ResourceDefinitionId}/versions/{ResourceDefinitionVersionId}",
-	Code: 200})
-
-var GetServiceRoleForAccount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetServiceRoleForAccount",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/servicerole",
-	Code: 200})
-
-var GetSubscriptionDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetSubscriptionDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/definition/subscriptions/{SubscriptionDefinitionId}",
-	Code: 200})
-
-var GetSubscriptionDefinitionVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetSubscriptionDefinitionVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/definition/subscriptions/{SubscriptionDefinitionId}/versions/{SubscriptionDefinitionVersionId}",
-	Code: 200})
-
-var GetThingRuntimeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetThingRuntimeConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/things/{ThingName}/runtimeconfig",
-	Code: 200})
-
-var ListBulkDeploymentDetailedReports = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListBulkDeploymentDetailedReports",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/bulk/deployments/{BulkDeploymentId}/detailed-reports",
-	Code: 200})
-
-var ListBulkDeployments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListBulkDeployments",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/bulk/deployments",
-	Code: 200})
-
-var ListConnectorDefinitions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListConnectorDefinitions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/definition/connectors",
-	Code: 200})
-
-var ListConnectorDefinitionVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListConnectorDefinitionVersions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/definition/connectors/{ConnectorDefinitionId}/versions",
-	Code: 200})
-
-var ListCoreDefinitions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListCoreDefinitions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/definition/cores",
-	Code: 200})
-
-var ListCoreDefinitionVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListCoreDefinitionVersions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/definition/cores/{CoreDefinitionId}/versions",
-	Code: 200})
-
-var ListDeployments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListDeployments",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/groups/{GroupId}/deployments",
-	Code: 200})
-
-var ListDeviceDefinitions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListDeviceDefinitions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/definition/devices",
-	Code: 200})
-
-var ListDeviceDefinitionVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListDeviceDefinitionVersions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/definition/devices/{DeviceDefinitionId}/versions",
-	Code: 200})
-
-var ListFunctionDefinitions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListFunctionDefinitions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/definition/functions",
-	Code: 200})
-
-var ListFunctionDefinitionVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListFunctionDefinitionVersions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/definition/functions/{FunctionDefinitionId}/versions",
-	Code: 200})
-
-var ListGroupCertificateAuthorities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListGroupCertificateAuthorities",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/groups/{GroupId}/certificateauthorities",
-	Code: 200})
-
-var ListGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListGroups",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/groups",
-	Code: 200})
-
-var ListGroupVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListGroupVersions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/groups/{GroupId}/versions",
-	Code: 200})
-
-var ListLoggerDefinitions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListLoggerDefinitions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/definition/loggers",
-	Code: 200})
-
-var ListLoggerDefinitionVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListLoggerDefinitionVersions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/definition/loggers/{LoggerDefinitionId}/versions",
-	Code: 200})
-
-var ListResourceDefinitions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListResourceDefinitions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/definition/resources",
-	Code: 200})
-
-var ListResourceDefinitionVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListResourceDefinitionVersions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/definition/resources/{ResourceDefinitionId}/versions",
-	Code: 200})
-
-var ListSubscriptionDefinitions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListSubscriptionDefinitions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/definition/subscriptions",
-	Code: 200})
-
-var ListSubscriptionDefinitionVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListSubscriptionDefinitionVersions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/greengrass/definition/subscriptions/{SubscriptionDefinitionId}/versions",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200})
-
-var ResetDeployments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ResetDeployments",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/greengrass/groups/{GroupId}/deployments/$reset",
-	Code: 200})
-
-var StartBulkDeployment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "StartBulkDeployment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/greengrass/bulk/deployments",
-	Code: 200})
-
-var StopBulkDeployment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "StopBulkDeployment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/greengrass/bulk/deployments/{BulkDeploymentId}/$stop",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{ResourceArn}",
-	Code: 204})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{ResourceArn}",
-	Code: 204})
-
-var UpdateConnectivityInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateConnectivityInfo",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/greengrass/things/{ThingName}/connectivityInfo",
-	Code: 200})
-
-var UpdateConnectorDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateConnectorDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/greengrass/definition/connectors/{ConnectorDefinitionId}",
-	Code: 200})
-
-var UpdateCoreDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateCoreDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/greengrass/definition/cores/{CoreDefinitionId}",
-	Code: 200})
-
-var UpdateDeviceDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateDeviceDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/greengrass/definition/devices/{DeviceDefinitionId}",
-	Code: 200})
-
-var UpdateFunctionDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateFunctionDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/greengrass/definition/functions/{FunctionDefinitionId}",
-	Code: 200})
-
-var UpdateGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateGroup",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/greengrass/groups/{GroupId}",
-	Code: 200})
-
-var UpdateGroupCertificateConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateGroupCertificateConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/greengrass/groups/{GroupId}/certificateauthorities/configuration/expiry",
-	Code: 200})
-
-var UpdateLoggerDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateLoggerDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/greengrass/definition/loggers/{LoggerDefinitionId}",
-	Code: 200})
-
-var UpdateResourceDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateResourceDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/greengrass/definition/resources/{ResourceDefinitionId}",
-	Code: 200})
-
-var UpdateSubscriptionDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateSubscriptionDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/greengrass/definition/subscriptions/{SubscriptionDefinitionId}",
-	Code: 200})
-
-var UpdateThingRuntimeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateThingRuntimeConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/greengrass/things/{ThingName}/runtimeconfig",
-	Code: 200})
-
-var _Greengrass = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "Greengrass",
-}, smithy.ShapeTypeService, 0)
-
-var Greengrass = smithy.NewServiceSchema(_Greengrass, "2017-06-07")
-
-var ___boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "__boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var ___integer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "__integer",
-}, smithy.ShapeTypeInteger, 0)
-
-var ___listOf__string = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "__listOf__string",
-}, smithy.ShapeTypeList, 1)
-var ___listOf__string_member *smithy.Schema
-
-var ___listOfConnectivityInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "__listOfConnectivityInfo",
-}, smithy.ShapeTypeList, 1)
-var ___listOfConnectivityInfo_member *smithy.Schema
-
-var ___listOfConnector = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "__listOfConnector",
-}, smithy.ShapeTypeList, 1)
-var ___listOfConnector_member *smithy.Schema
-
-var ___listOfCore = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "__listOfCore",
-}, smithy.ShapeTypeList, 1)
-var ___listOfCore_member *smithy.Schema
-
-var ___listOfDefinitionInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "__listOfDefinitionInformation",
-}, smithy.ShapeTypeList, 1)
-var ___listOfDefinitionInformation_member *smithy.Schema
-
-var ___listOfDevice = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "__listOfDevice",
-}, smithy.ShapeTypeList, 1)
-var ___listOfDevice_member *smithy.Schema
-
-var ___listOfFunction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "__listOfFunction",
-}, smithy.ShapeTypeList, 1)
-var ___listOfFunction_member *smithy.Schema
-
-var ___listOfGroupCertificateAuthorityProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "__listOfGroupCertificateAuthorityProperties",
-}, smithy.ShapeTypeList, 1)
-var ___listOfGroupCertificateAuthorityProperties_member *smithy.Schema
-
-var ___listOfGroupInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "__listOfGroupInformation",
-}, smithy.ShapeTypeList, 1)
-var ___listOfGroupInformation_member *smithy.Schema
-
-var ___listOfLogger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "__listOfLogger",
-}, smithy.ShapeTypeList, 1)
-var ___listOfLogger_member *smithy.Schema
-
-var ___listOfResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "__listOfResource",
-}, smithy.ShapeTypeList, 1)
-var ___listOfResource_member *smithy.Schema
-
-var ___listOfResourceAccessPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "__listOfResourceAccessPolicy",
-}, smithy.ShapeTypeList, 1)
-var ___listOfResourceAccessPolicy_member *smithy.Schema
-
-var ___listOfSubscription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "__listOfSubscription",
-}, smithy.ShapeTypeList, 1)
-var ___listOfSubscription_member *smithy.Schema
-
-var ___listOfVersionInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "__listOfVersionInformation",
-}, smithy.ShapeTypeList, 1)
-var ___listOfVersionInformation_member *smithy.Schema
-
-var ___mapOf__string = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "__mapOf__string",
-}, smithy.ShapeTypeMap, 2)
-var ___mapOf__string_key *smithy.Schema
-
-var ___mapOf__string_value *smithy.Schema
-
-var ___string = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "__string",
-}, smithy.ShapeTypeString, 0)
-
-var BadRequestException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "BadRequestException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 400})
-var BadRequestException_ErrorDetails *smithy.Schema
-
-var BadRequestException_Message *smithy.Schema
-
-var BulkDeployment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "BulkDeployment",
-}, smithy.ShapeTypeStructure, 3)
-var BulkDeployment_BulkDeploymentArn *smithy.Schema
-
-var BulkDeployment_BulkDeploymentId *smithy.Schema
-
-var BulkDeployment_CreatedAt *smithy.Schema
-
-var BulkDeploymentMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "BulkDeploymentMetrics",
-}, smithy.ShapeTypeStructure, 3)
-var BulkDeploymentMetrics_InvalidInputRecords *smithy.Schema
-
-var BulkDeploymentMetrics_RecordsProcessed *smithy.Schema
-
-var BulkDeploymentMetrics_RetryAttempts *smithy.Schema
-
-var BulkDeploymentResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "BulkDeploymentResult",
-}, smithy.ShapeTypeStructure, 8)
-var BulkDeploymentResult_CreatedAt *smithy.Schema
-
-var BulkDeploymentResult_DeploymentArn *smithy.Schema
-
-var BulkDeploymentResult_DeploymentId *smithy.Schema
-
-var BulkDeploymentResult_DeploymentStatus *smithy.Schema
-
-var BulkDeploymentResult_DeploymentType *smithy.Schema
-
-var BulkDeploymentResult_ErrorDetails *smithy.Schema
-
-var BulkDeploymentResult_ErrorMessage *smithy.Schema
-
-var BulkDeploymentResult_GroupArn *smithy.Schema
-
-var _BulkDeploymentResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "BulkDeploymentResults",
-}, smithy.ShapeTypeList, 1)
-var _BulkDeploymentResults_member *smithy.Schema
-
-var _BulkDeployments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "BulkDeployments",
-}, smithy.ShapeTypeList, 1)
-var _BulkDeployments_member *smithy.Schema
-
-var BulkDeploymentStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "BulkDeploymentStatus",
-}, smithy.ShapeTypeEnum, 6)
-var BulkDeploymentStatus_Initializing *smithy.Schema
-
-var BulkDeploymentStatus_Running *smithy.Schema
-
-var BulkDeploymentStatus_Completed *smithy.Schema
-
-var BulkDeploymentStatus_Stopping *smithy.Schema
-
-var BulkDeploymentStatus_Stopped *smithy.Schema
-
-var BulkDeploymentStatus_Failed *smithy.Schema
-
-var ConfigurationSyncStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ConfigurationSyncStatus",
-}, smithy.ShapeTypeEnum, 2)
-var ConfigurationSyncStatus_InSync *smithy.Schema
-
-var ConfigurationSyncStatus_OutOfSync *smithy.Schema
-
-var ConnectivityInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ConnectivityInfo",
-}, smithy.ShapeTypeStructure, 4)
-var ConnectivityInfo_HostAddress *smithy.Schema
-
-var ConnectivityInfo_Id *smithy.Schema
-
-var ConnectivityInfo_Metadata *smithy.Schema
-
-var ConnectivityInfo_PortNumber *smithy.Schema
-
-var Connector = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "Connector",
-}, smithy.ShapeTypeStructure, 3)
-var Connector_ConnectorArn *smithy.Schema
-
-var Connector_Id *smithy.Schema
-
-var Connector_Parameters *smithy.Schema
-
-var ConnectorDefinitionVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ConnectorDefinitionVersion",
-}, smithy.ShapeTypeStructure, 1)
-var ConnectorDefinitionVersion_Connectors *smithy.Schema
-
-var Core = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "Core",
-}, smithy.ShapeTypeStructure, 4)
-var Core_CertificateArn *smithy.Schema
-
-var Core_Id *smithy.Schema
-
-var Core_SyncShadow *smithy.Schema
-
-var Core_ThingArn *smithy.Schema
-
-var CoreDefinitionVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CoreDefinitionVersion",
-}, smithy.ShapeTypeStructure, 1)
-var CoreDefinitionVersion_Cores *smithy.Schema
-
-var DefinitionInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DefinitionInformation",
-}, smithy.ShapeTypeStructure, 8)
-var DefinitionInformation_Arn *smithy.Schema
-
-var DefinitionInformation_CreationTimestamp *smithy.Schema
-
-var DefinitionInformation_Id *smithy.Schema
-
-var DefinitionInformation_LastUpdatedTimestamp *smithy.Schema
-
-var DefinitionInformation_LatestVersion *smithy.Schema
-
-var DefinitionInformation_LatestVersionArn *smithy.Schema
-
-var DefinitionInformation_Name *smithy.Schema
-
-var DefinitionInformation_Tags *smithy.Schema
-
-var Deployment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "Deployment",
-}, smithy.ShapeTypeStructure, 5)
-var Deployment_CreatedAt *smithy.Schema
-
-var Deployment_DeploymentArn *smithy.Schema
-
-var Deployment_DeploymentId *smithy.Schema
-
-var Deployment_DeploymentType *smithy.Schema
-
-var Deployment_GroupArn *smithy.Schema
-
-var _Deployments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "Deployments",
-}, smithy.ShapeTypeList, 1)
-var _Deployments_member *smithy.Schema
-
-var DeploymentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DeploymentType",
-}, smithy.ShapeTypeEnum, 4)
-var DeploymentType_NewDeployment *smithy.Schema
-
-var DeploymentType_Redeployment *smithy.Schema
-
-var DeploymentType_ResetDeployment *smithy.Schema
-
-var DeploymentType_ForceResetDeployment *smithy.Schema
-
-var Device = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "Device",
-}, smithy.ShapeTypeStructure, 4)
-var Device_CertificateArn *smithy.Schema
-
-var Device_Id *smithy.Schema
-
-var Device_SyncShadow *smithy.Schema
-
-var Device_ThingArn *smithy.Schema
-
-var DeviceDefinitionVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DeviceDefinitionVersion",
-}, smithy.ShapeTypeStructure, 1)
-var DeviceDefinitionVersion_Devices *smithy.Schema
-
-var EncodingType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "EncodingType",
-}, smithy.ShapeTypeEnum, 2)
-var EncodingType_binary *smithy.Schema
-
-var EncodingType_json *smithy.Schema
-
-var ErrorDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ErrorDetail",
-}, smithy.ShapeTypeStructure, 2)
-var ErrorDetail_DetailedErrorCode *smithy.Schema
-
-var ErrorDetail_DetailedErrorMessage *smithy.Schema
-
-var _ErrorDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ErrorDetails",
-}, smithy.ShapeTypeList, 1)
-var _ErrorDetails_member *smithy.Schema
-
-var Function = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "Function",
-}, smithy.ShapeTypeStructure, 3)
-var Function_FunctionArn *smithy.Schema
-
-var Function_FunctionConfiguration *smithy.Schema
-
-var Function_Id *smithy.Schema
-
-var FunctionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "FunctionConfiguration",
-}, smithy.ShapeTypeStructure, 8)
-var FunctionConfiguration_EncodingType *smithy.Schema
-
-var FunctionConfiguration_Environment *smithy.Schema
-
-var FunctionConfiguration_ExecArgs *smithy.Schema
-
-var FunctionConfiguration_Executable *smithy.Schema
-
-var FunctionConfiguration_MemorySize *smithy.Schema
-
-var FunctionConfiguration_Pinned *smithy.Schema
-
-var FunctionConfiguration_Timeout *smithy.Schema
-
-var FunctionConfiguration_FunctionRuntimeOverride *smithy.Schema
-
-var FunctionConfigurationEnvironment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "FunctionConfigurationEnvironment",
-}, smithy.ShapeTypeStructure, 4)
-var FunctionConfigurationEnvironment_AccessSysfs *smithy.Schema
-
-var FunctionConfigurationEnvironment_Execution *smithy.Schema
-
-var FunctionConfigurationEnvironment_ResourceAccessPolicies *smithy.Schema
-
-var FunctionConfigurationEnvironment_Variables *smithy.Schema
-
-var FunctionDefaultConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "FunctionDefaultConfig",
-}, smithy.ShapeTypeStructure, 1)
-var FunctionDefaultConfig_Execution *smithy.Schema
-
-var FunctionDefaultExecutionConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "FunctionDefaultExecutionConfig",
-}, smithy.ShapeTypeStructure, 2)
-var FunctionDefaultExecutionConfig_IsolationMode *smithy.Schema
-
-var FunctionDefaultExecutionConfig_RunAs *smithy.Schema
-
-var FunctionDefinitionVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "FunctionDefinitionVersion",
-}, smithy.ShapeTypeStructure, 2)
-var FunctionDefinitionVersion_DefaultConfig *smithy.Schema
-
-var FunctionDefinitionVersion_Functions *smithy.Schema
-
-var FunctionExecutionConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "FunctionExecutionConfig",
-}, smithy.ShapeTypeStructure, 2)
-var FunctionExecutionConfig_IsolationMode *smithy.Schema
-
-var FunctionExecutionConfig_RunAs *smithy.Schema
-
-var FunctionIsolationMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "FunctionIsolationMode",
-}, smithy.ShapeTypeEnum, 2)
-var FunctionIsolationMode_GreengrassContainer *smithy.Schema
-
-var FunctionIsolationMode_NoContainer *smithy.Schema
-
-var FunctionRunAsConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "FunctionRunAsConfig",
-}, smithy.ShapeTypeStructure, 2)
-var FunctionRunAsConfig_Gid *smithy.Schema
-
-var FunctionRunAsConfig_Uid *smithy.Schema
-
-var GroupCertificateAuthorityProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GroupCertificateAuthorityProperties",
-}, smithy.ShapeTypeStructure, 2)
-var GroupCertificateAuthorityProperties_GroupCertificateAuthorityArn *smithy.Schema
-
-var GroupCertificateAuthorityProperties_GroupCertificateAuthorityId *smithy.Schema
-
-var GroupInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GroupInformation",
-}, smithy.ShapeTypeStructure, 7)
-var GroupInformation_Arn *smithy.Schema
-
-var GroupInformation_CreationTimestamp *smithy.Schema
-
-var GroupInformation_Id *smithy.Schema
-
-var GroupInformation_LastUpdatedTimestamp *smithy.Schema
-
-var GroupInformation_LatestVersion *smithy.Schema
-
-var GroupInformation_LatestVersionArn *smithy.Schema
-
-var GroupInformation_Name *smithy.Schema
-
-var GroupOwnerSetting = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GroupOwnerSetting",
-}, smithy.ShapeTypeStructure, 2)
-var GroupOwnerSetting_AutoAddGroupOwner *smithy.Schema
-
-var GroupOwnerSetting_GroupOwner *smithy.Schema
-
-var GroupVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GroupVersion",
-}, smithy.ShapeTypeStructure, 7)
-var GroupVersion_ConnectorDefinitionVersionArn *smithy.Schema
-
-var GroupVersion_CoreDefinitionVersionArn *smithy.Schema
-
-var GroupVersion_DeviceDefinitionVersionArn *smithy.Schema
-
-var GroupVersion_FunctionDefinitionVersionArn *smithy.Schema
-
-var GroupVersion_LoggerDefinitionVersionArn *smithy.Schema
-
-var GroupVersion_ResourceDefinitionVersionArn *smithy.Schema
-
-var GroupVersion_SubscriptionDefinitionVersionArn *smithy.Schema
-
-var InternalServerErrorException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "InternalServerErrorException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 500})
-var InternalServerErrorException_ErrorDetails *smithy.Schema
-
-var InternalServerErrorException_Message *smithy.Schema
-
-var LocalDeviceResourceData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "LocalDeviceResourceData",
-}, smithy.ShapeTypeStructure, 2)
-var LocalDeviceResourceData_GroupOwnerSetting *smithy.Schema
-
-var LocalDeviceResourceData_SourcePath *smithy.Schema
-
-var LocalVolumeResourceData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "LocalVolumeResourceData",
-}, smithy.ShapeTypeStructure, 3)
-var LocalVolumeResourceData_DestinationPath *smithy.Schema
-
-var LocalVolumeResourceData_GroupOwnerSetting *smithy.Schema
-
-var LocalVolumeResourceData_SourcePath *smithy.Schema
-
-var Logger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "Logger",
-}, smithy.ShapeTypeStructure, 5)
-var Logger_Component *smithy.Schema
-
-var Logger_Id *smithy.Schema
-
-var Logger_Level *smithy.Schema
-
-var Logger_Space *smithy.Schema
-
-var Logger_Type *smithy.Schema
-
-var LoggerComponent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "LoggerComponent",
-}, smithy.ShapeTypeEnum, 2)
-var LoggerComponent_GreengrassSystem *smithy.Schema
-
-var LoggerComponent_Lambda *smithy.Schema
-
-var LoggerDefinitionVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "LoggerDefinitionVersion",
-}, smithy.ShapeTypeStructure, 1)
-var LoggerDefinitionVersion_Loggers *smithy.Schema
-
-var LoggerLevel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "LoggerLevel",
-}, smithy.ShapeTypeEnum, 5)
-var LoggerLevel_DEBUG *smithy.Schema
-
-var LoggerLevel_INFO *smithy.Schema
-
-var LoggerLevel_WARN *smithy.Schema
-
-var LoggerLevel_ERROR *smithy.Schema
-
-var LoggerLevel_FATAL *smithy.Schema
-
-var LoggerType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "LoggerType",
-}, smithy.ShapeTypeEnum, 2)
-var LoggerType_FileSystem *smithy.Schema
-
-var LoggerType_AWSCloudWatch *smithy.Schema
-
-var Permission = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "Permission",
-}, smithy.ShapeTypeEnum, 2)
-var Permission_ro *smithy.Schema
-
-var Permission_rw *smithy.Schema
-
-var Resource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "Resource",
-}, smithy.ShapeTypeStructure, 3)
-var Resource_Id *smithy.Schema
-
-var Resource_Name *smithy.Schema
-
-var Resource_ResourceDataContainer *smithy.Schema
-
-var ResourceAccessPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ResourceAccessPolicy",
-}, smithy.ShapeTypeStructure, 2)
-var ResourceAccessPolicy_Permission *smithy.Schema
-
-var ResourceAccessPolicy_ResourceId *smithy.Schema
-
-var ResourceDataContainer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ResourceDataContainer",
-}, smithy.ShapeTypeStructure, 5)
-var ResourceDataContainer_LocalDeviceResourceData *smithy.Schema
-
-var ResourceDataContainer_LocalVolumeResourceData *smithy.Schema
-
-var ResourceDataContainer_S3MachineLearningModelResourceData *smithy.Schema
-
-var ResourceDataContainer_SageMakerMachineLearningModelResourceData *smithy.Schema
-
-var ResourceDataContainer_SecretsManagerSecretResourceData *smithy.Schema
-
-var ResourceDefinitionVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ResourceDefinitionVersion",
-}, smithy.ShapeTypeStructure, 1)
-var ResourceDefinitionVersion_Resources *smithy.Schema
-
-var ResourceDownloadOwnerSetting = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ResourceDownloadOwnerSetting",
-}, smithy.ShapeTypeStructure, 2)
-var ResourceDownloadOwnerSetting_GroupOwner *smithy.Schema
-
-var ResourceDownloadOwnerSetting_GroupPermission *smithy.Schema
-
-var RuntimeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "RuntimeConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var RuntimeConfiguration_TelemetryConfiguration *smithy.Schema
-
-var S3MachineLearningModelResourceData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "S3MachineLearningModelResourceData",
-}, smithy.ShapeTypeStructure, 3)
-var S3MachineLearningModelResourceData_DestinationPath *smithy.Schema
-
-var S3MachineLearningModelResourceData_OwnerSetting *smithy.Schema
-
-var S3MachineLearningModelResourceData_S3Uri *smithy.Schema
-
-var _S3UrlSignerRole = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "S3UrlSignerRole",
-}, smithy.ShapeTypeString, 0)
-
-var SageMakerMachineLearningModelResourceData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "SageMakerMachineLearningModelResourceData",
-}, smithy.ShapeTypeStructure, 3)
-var SageMakerMachineLearningModelResourceData_DestinationPath *smithy.Schema
-
-var SageMakerMachineLearningModelResourceData_OwnerSetting *smithy.Schema
-
-var SageMakerMachineLearningModelResourceData_SageMakerJobArn *smithy.Schema
-
-var SecretsManagerSecretResourceData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "SecretsManagerSecretResourceData",
-}, smithy.ShapeTypeStructure, 2)
-var SecretsManagerSecretResourceData_ARN *smithy.Schema
-
-var SecretsManagerSecretResourceData_AdditionalStagingLabelsToDownload *smithy.Schema
-
-var SoftwareToUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "SoftwareToUpdate",
-}, smithy.ShapeTypeEnum, 2)
-var SoftwareToUpdate_core *smithy.Schema
-
-var SoftwareToUpdate_ota_agent *smithy.Schema
-
-var Subscription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "Subscription",
-}, smithy.ShapeTypeStructure, 4)
-var Subscription_Id *smithy.Schema
-
-var Subscription_Source *smithy.Schema
-
-var Subscription_Subject *smithy.Schema
-
-var Subscription_Target *smithy.Schema
-
-var SubscriptionDefinitionVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "SubscriptionDefinitionVersion",
-}, smithy.ShapeTypeStructure, 1)
-var SubscriptionDefinitionVersion_Subscriptions *smithy.Schema
-
-var _Tags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "Tags",
-}, smithy.ShapeTypeMap, 2)
-var _Tags_key *smithy.Schema
-
-var _Tags_value *smithy.Schema
-
-var Telemetry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "Telemetry",
-}, smithy.ShapeTypeEnum, 2)
-var Telemetry_On *smithy.Schema
-
-var Telemetry_Off *smithy.Schema
-
-var TelemetryConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "TelemetryConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var TelemetryConfiguration_ConfigurationSyncStatus *smithy.Schema
-
-var TelemetryConfiguration_Telemetry *smithy.Schema
-
-var TelemetryConfigurationUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "TelemetryConfigurationUpdate",
-}, smithy.ShapeTypeStructure, 1)
-var TelemetryConfigurationUpdate_Telemetry *smithy.Schema
-
-var UpdateAgentLogLevel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateAgentLogLevel",
-}, smithy.ShapeTypeEnum, 8)
-var UpdateAgentLogLevel_NONE *smithy.Schema
-
-var UpdateAgentLogLevel_TRACE *smithy.Schema
-
-var UpdateAgentLogLevel_DEBUG *smithy.Schema
-
-var UpdateAgentLogLevel_VERBOSE *smithy.Schema
-
-var UpdateAgentLogLevel_INFO *smithy.Schema
-
-var UpdateAgentLogLevel_WARN *smithy.Schema
-
-var UpdateAgentLogLevel_ERROR *smithy.Schema
-
-var UpdateAgentLogLevel_FATAL *smithy.Schema
-
-var _UpdateTargets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateTargets",
-}, smithy.ShapeTypeList, 1)
-var _UpdateTargets_member *smithy.Schema
-
-var UpdateTargetsArchitecture = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateTargetsArchitecture",
-}, smithy.ShapeTypeEnum, 4)
-var UpdateTargetsArchitecture_armv6l *smithy.Schema
-
-var UpdateTargetsArchitecture_armv7l *smithy.Schema
-
-var UpdateTargetsArchitecture_x86_64 *smithy.Schema
-
-var UpdateTargetsArchitecture_aarch64 *smithy.Schema
-
-var UpdateTargetsOperatingSystem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateTargetsOperatingSystem",
-}, smithy.ShapeTypeEnum, 4)
-var UpdateTargetsOperatingSystem_ubuntu *smithy.Schema
-
-var UpdateTargetsOperatingSystem_raspbian *smithy.Schema
-
-var UpdateTargetsOperatingSystem_amazon_linux *smithy.Schema
-
-var UpdateTargetsOperatingSystem_openwrt *smithy.Schema
-
-var VersionInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "VersionInformation",
-}, smithy.ShapeTypeStructure, 4)
-var VersionInformation_Arn *smithy.Schema
-
-var VersionInformation_CreationTimestamp *smithy.Schema
-
-var VersionInformation_Id *smithy.Schema
-
-var VersionInformation_Version *smithy.Schema
-
-var AssociateRoleToGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "AssociateRoleToGroupRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AssociateRoleToGroupRequest_GroupId *smithy.Schema
-
-var AssociateRoleToGroupRequest_RoleArn *smithy.Schema
-
-var AssociateRoleToGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "AssociateRoleToGroupResponse",
-}, smithy.ShapeTypeStructure, 1)
-var AssociateRoleToGroupResponse_AssociatedAt *smithy.Schema
-
-var AssociateServiceRoleToAccountRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "AssociateServiceRoleToAccountRequest",
-}, smithy.ShapeTypeStructure, 1)
-var AssociateServiceRoleToAccountRequest_RoleArn *smithy.Schema
-
-var AssociateServiceRoleToAccountResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "AssociateServiceRoleToAccountResponse",
-}, smithy.ShapeTypeStructure, 1)
-var AssociateServiceRoleToAccountResponse_AssociatedAt *smithy.Schema
-
-var CreateConnectorDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateConnectorDefinitionRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateConnectorDefinitionRequest_AmznClientToken *smithy.Schema
-
-var CreateConnectorDefinitionRequest_InitialVersion *smithy.Schema
-
-var CreateConnectorDefinitionRequest_Name *smithy.Schema
-
-var CreateConnectorDefinitionRequest_tags *smithy.Schema
-
-var CreateConnectorDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateConnectorDefinitionResponse",
-}, smithy.ShapeTypeStructure, 7)
-var CreateConnectorDefinitionResponse_Arn *smithy.Schema
-
-var CreateConnectorDefinitionResponse_CreationTimestamp *smithy.Schema
-
-var CreateConnectorDefinitionResponse_Id *smithy.Schema
-
-var CreateConnectorDefinitionResponse_LastUpdatedTimestamp *smithy.Schema
-
-var CreateConnectorDefinitionResponse_LatestVersion *smithy.Schema
-
-var CreateConnectorDefinitionResponse_LatestVersionArn *smithy.Schema
-
-var CreateConnectorDefinitionResponse_Name *smithy.Schema
-
-var CreateConnectorDefinitionVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateConnectorDefinitionVersionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateConnectorDefinitionVersionRequest_AmznClientToken *smithy.Schema
-
-var CreateConnectorDefinitionVersionRequest_ConnectorDefinitionId *smithy.Schema
-
-var CreateConnectorDefinitionVersionRequest_Connectors *smithy.Schema
-
-var CreateConnectorDefinitionVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateConnectorDefinitionVersionResponse",
-}, smithy.ShapeTypeStructure, 4)
-var CreateConnectorDefinitionVersionResponse_Arn *smithy.Schema
-
-var CreateConnectorDefinitionVersionResponse_CreationTimestamp *smithy.Schema
-
-var CreateConnectorDefinitionVersionResponse_Id *smithy.Schema
-
-var CreateConnectorDefinitionVersionResponse_Version *smithy.Schema
-
-var CreateCoreDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateCoreDefinitionRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateCoreDefinitionRequest_AmznClientToken *smithy.Schema
-
-var CreateCoreDefinitionRequest_InitialVersion *smithy.Schema
-
-var CreateCoreDefinitionRequest_Name *smithy.Schema
-
-var CreateCoreDefinitionRequest_tags *smithy.Schema
-
-var CreateCoreDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateCoreDefinitionResponse",
-}, smithy.ShapeTypeStructure, 7)
-var CreateCoreDefinitionResponse_Arn *smithy.Schema
-
-var CreateCoreDefinitionResponse_CreationTimestamp *smithy.Schema
-
-var CreateCoreDefinitionResponse_Id *smithy.Schema
-
-var CreateCoreDefinitionResponse_LastUpdatedTimestamp *smithy.Schema
-
-var CreateCoreDefinitionResponse_LatestVersion *smithy.Schema
-
-var CreateCoreDefinitionResponse_LatestVersionArn *smithy.Schema
-
-var CreateCoreDefinitionResponse_Name *smithy.Schema
-
-var CreateCoreDefinitionVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateCoreDefinitionVersionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateCoreDefinitionVersionRequest_AmznClientToken *smithy.Schema
-
-var CreateCoreDefinitionVersionRequest_CoreDefinitionId *smithy.Schema
-
-var CreateCoreDefinitionVersionRequest_Cores *smithy.Schema
-
-var CreateCoreDefinitionVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateCoreDefinitionVersionResponse",
-}, smithy.ShapeTypeStructure, 4)
-var CreateCoreDefinitionVersionResponse_Arn *smithy.Schema
-
-var CreateCoreDefinitionVersionResponse_CreationTimestamp *smithy.Schema
-
-var CreateCoreDefinitionVersionResponse_Id *smithy.Schema
-
-var CreateCoreDefinitionVersionResponse_Version *smithy.Schema
-
-var CreateDeploymentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateDeploymentRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateDeploymentRequest_AmznClientToken *smithy.Schema
-
-var CreateDeploymentRequest_DeploymentId *smithy.Schema
-
-var CreateDeploymentRequest_DeploymentType *smithy.Schema
-
-var CreateDeploymentRequest_GroupId *smithy.Schema
-
-var CreateDeploymentRequest_GroupVersionId *smithy.Schema
-
-var CreateDeploymentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateDeploymentResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateDeploymentResponse_DeploymentArn *smithy.Schema
-
-var CreateDeploymentResponse_DeploymentId *smithy.Schema
-
-var CreateDeviceDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateDeviceDefinitionRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateDeviceDefinitionRequest_AmznClientToken *smithy.Schema
-
-var CreateDeviceDefinitionRequest_InitialVersion *smithy.Schema
-
-var CreateDeviceDefinitionRequest_Name *smithy.Schema
-
-var CreateDeviceDefinitionRequest_tags *smithy.Schema
-
-var CreateDeviceDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateDeviceDefinitionResponse",
-}, smithy.ShapeTypeStructure, 7)
-var CreateDeviceDefinitionResponse_Arn *smithy.Schema
-
-var CreateDeviceDefinitionResponse_CreationTimestamp *smithy.Schema
-
-var CreateDeviceDefinitionResponse_Id *smithy.Schema
-
-var CreateDeviceDefinitionResponse_LastUpdatedTimestamp *smithy.Schema
-
-var CreateDeviceDefinitionResponse_LatestVersion *smithy.Schema
-
-var CreateDeviceDefinitionResponse_LatestVersionArn *smithy.Schema
-
-var CreateDeviceDefinitionResponse_Name *smithy.Schema
-
-var CreateDeviceDefinitionVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateDeviceDefinitionVersionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateDeviceDefinitionVersionRequest_AmznClientToken *smithy.Schema
-
-var CreateDeviceDefinitionVersionRequest_DeviceDefinitionId *smithy.Schema
-
-var CreateDeviceDefinitionVersionRequest_Devices *smithy.Schema
-
-var CreateDeviceDefinitionVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateDeviceDefinitionVersionResponse",
-}, smithy.ShapeTypeStructure, 4)
-var CreateDeviceDefinitionVersionResponse_Arn *smithy.Schema
-
-var CreateDeviceDefinitionVersionResponse_CreationTimestamp *smithy.Schema
-
-var CreateDeviceDefinitionVersionResponse_Id *smithy.Schema
-
-var CreateDeviceDefinitionVersionResponse_Version *smithy.Schema
-
-var CreateFunctionDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateFunctionDefinitionRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateFunctionDefinitionRequest_AmznClientToken *smithy.Schema
-
-var CreateFunctionDefinitionRequest_InitialVersion *smithy.Schema
-
-var CreateFunctionDefinitionRequest_Name *smithy.Schema
-
-var CreateFunctionDefinitionRequest_tags *smithy.Schema
-
-var CreateFunctionDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateFunctionDefinitionResponse",
-}, smithy.ShapeTypeStructure, 7)
-var CreateFunctionDefinitionResponse_Arn *smithy.Schema
-
-var CreateFunctionDefinitionResponse_CreationTimestamp *smithy.Schema
-
-var CreateFunctionDefinitionResponse_Id *smithy.Schema
-
-var CreateFunctionDefinitionResponse_LastUpdatedTimestamp *smithy.Schema
-
-var CreateFunctionDefinitionResponse_LatestVersion *smithy.Schema
-
-var CreateFunctionDefinitionResponse_LatestVersionArn *smithy.Schema
-
-var CreateFunctionDefinitionResponse_Name *smithy.Schema
-
-var CreateFunctionDefinitionVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateFunctionDefinitionVersionRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateFunctionDefinitionVersionRequest_AmznClientToken *smithy.Schema
-
-var CreateFunctionDefinitionVersionRequest_DefaultConfig *smithy.Schema
-
-var CreateFunctionDefinitionVersionRequest_FunctionDefinitionId *smithy.Schema
-
-var CreateFunctionDefinitionVersionRequest_Functions *smithy.Schema
-
-var CreateFunctionDefinitionVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateFunctionDefinitionVersionResponse",
-}, smithy.ShapeTypeStructure, 4)
-var CreateFunctionDefinitionVersionResponse_Arn *smithy.Schema
-
-var CreateFunctionDefinitionVersionResponse_CreationTimestamp *smithy.Schema
-
-var CreateFunctionDefinitionVersionResponse_Id *smithy.Schema
-
-var CreateFunctionDefinitionVersionResponse_Version *smithy.Schema
-
-var CreateGroupCertificateAuthorityRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateGroupCertificateAuthorityRequest",
-}, smithy.ShapeTypeStructure, 2)
-var CreateGroupCertificateAuthorityRequest_AmznClientToken *smithy.Schema
-
-var CreateGroupCertificateAuthorityRequest_GroupId *smithy.Schema
-
-var CreateGroupCertificateAuthorityResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateGroupCertificateAuthorityResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateGroupCertificateAuthorityResponse_GroupCertificateAuthorityArn *smithy.Schema
-
-var CreateGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateGroupRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateGroupRequest_AmznClientToken *smithy.Schema
-
-var CreateGroupRequest_InitialVersion *smithy.Schema
-
-var CreateGroupRequest_Name *smithy.Schema
-
-var CreateGroupRequest_tags *smithy.Schema
-
-var CreateGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateGroupResponse",
-}, smithy.ShapeTypeStructure, 7)
-var CreateGroupResponse_Arn *smithy.Schema
-
-var CreateGroupResponse_CreationTimestamp *smithy.Schema
-
-var CreateGroupResponse_Id *smithy.Schema
-
-var CreateGroupResponse_LastUpdatedTimestamp *smithy.Schema
-
-var CreateGroupResponse_LatestVersion *smithy.Schema
-
-var CreateGroupResponse_LatestVersionArn *smithy.Schema
-
-var CreateGroupResponse_Name *smithy.Schema
-
-var CreateGroupVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateGroupVersionRequest",
-}, smithy.ShapeTypeStructure, 9)
-var CreateGroupVersionRequest_AmznClientToken *smithy.Schema
-
-var CreateGroupVersionRequest_ConnectorDefinitionVersionArn *smithy.Schema
-
-var CreateGroupVersionRequest_CoreDefinitionVersionArn *smithy.Schema
-
-var CreateGroupVersionRequest_DeviceDefinitionVersionArn *smithy.Schema
-
-var CreateGroupVersionRequest_FunctionDefinitionVersionArn *smithy.Schema
-
-var CreateGroupVersionRequest_GroupId *smithy.Schema
-
-var CreateGroupVersionRequest_LoggerDefinitionVersionArn *smithy.Schema
-
-var CreateGroupVersionRequest_ResourceDefinitionVersionArn *smithy.Schema
-
-var CreateGroupVersionRequest_SubscriptionDefinitionVersionArn *smithy.Schema
-
-var CreateGroupVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateGroupVersionResponse",
-}, smithy.ShapeTypeStructure, 4)
-var CreateGroupVersionResponse_Arn *smithy.Schema
-
-var CreateGroupVersionResponse_CreationTimestamp *smithy.Schema
-
-var CreateGroupVersionResponse_Id *smithy.Schema
-
-var CreateGroupVersionResponse_Version *smithy.Schema
-
-var CreateLoggerDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateLoggerDefinitionRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateLoggerDefinitionRequest_AmznClientToken *smithy.Schema
-
-var CreateLoggerDefinitionRequest_InitialVersion *smithy.Schema
-
-var CreateLoggerDefinitionRequest_Name *smithy.Schema
-
-var CreateLoggerDefinitionRequest_tags *smithy.Schema
-
-var CreateLoggerDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateLoggerDefinitionResponse",
-}, smithy.ShapeTypeStructure, 7)
-var CreateLoggerDefinitionResponse_Arn *smithy.Schema
-
-var CreateLoggerDefinitionResponse_CreationTimestamp *smithy.Schema
-
-var CreateLoggerDefinitionResponse_Id *smithy.Schema
-
-var CreateLoggerDefinitionResponse_LastUpdatedTimestamp *smithy.Schema
-
-var CreateLoggerDefinitionResponse_LatestVersion *smithy.Schema
-
-var CreateLoggerDefinitionResponse_LatestVersionArn *smithy.Schema
-
-var CreateLoggerDefinitionResponse_Name *smithy.Schema
-
-var CreateLoggerDefinitionVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateLoggerDefinitionVersionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateLoggerDefinitionVersionRequest_AmznClientToken *smithy.Schema
-
-var CreateLoggerDefinitionVersionRequest_LoggerDefinitionId *smithy.Schema
-
-var CreateLoggerDefinitionVersionRequest_Loggers *smithy.Schema
-
-var CreateLoggerDefinitionVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateLoggerDefinitionVersionResponse",
-}, smithy.ShapeTypeStructure, 4)
-var CreateLoggerDefinitionVersionResponse_Arn *smithy.Schema
-
-var CreateLoggerDefinitionVersionResponse_CreationTimestamp *smithy.Schema
-
-var CreateLoggerDefinitionVersionResponse_Id *smithy.Schema
-
-var CreateLoggerDefinitionVersionResponse_Version *smithy.Schema
-
-var CreateResourceDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateResourceDefinitionRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateResourceDefinitionRequest_AmznClientToken *smithy.Schema
-
-var CreateResourceDefinitionRequest_InitialVersion *smithy.Schema
-
-var CreateResourceDefinitionRequest_Name *smithy.Schema
-
-var CreateResourceDefinitionRequest_tags *smithy.Schema
-
-var CreateResourceDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateResourceDefinitionResponse",
-}, smithy.ShapeTypeStructure, 7)
-var CreateResourceDefinitionResponse_Arn *smithy.Schema
-
-var CreateResourceDefinitionResponse_CreationTimestamp *smithy.Schema
-
-var CreateResourceDefinitionResponse_Id *smithy.Schema
-
-var CreateResourceDefinitionResponse_LastUpdatedTimestamp *smithy.Schema
-
-var CreateResourceDefinitionResponse_LatestVersion *smithy.Schema
-
-var CreateResourceDefinitionResponse_LatestVersionArn *smithy.Schema
-
-var CreateResourceDefinitionResponse_Name *smithy.Schema
-
-var CreateResourceDefinitionVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateResourceDefinitionVersionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateResourceDefinitionVersionRequest_AmznClientToken *smithy.Schema
-
-var CreateResourceDefinitionVersionRequest_ResourceDefinitionId *smithy.Schema
-
-var CreateResourceDefinitionVersionRequest_Resources *smithy.Schema
-
-var CreateResourceDefinitionVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateResourceDefinitionVersionResponse",
-}, smithy.ShapeTypeStructure, 4)
-var CreateResourceDefinitionVersionResponse_Arn *smithy.Schema
-
-var CreateResourceDefinitionVersionResponse_CreationTimestamp *smithy.Schema
-
-var CreateResourceDefinitionVersionResponse_Id *smithy.Schema
-
-var CreateResourceDefinitionVersionResponse_Version *smithy.Schema
-
-var CreateSoftwareUpdateJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateSoftwareUpdateJobRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateSoftwareUpdateJobRequest_AmznClientToken *smithy.Schema
-
-var CreateSoftwareUpdateJobRequest_S3UrlSignerRole *smithy.Schema
-
-var CreateSoftwareUpdateJobRequest_SoftwareToUpdate *smithy.Schema
-
-var CreateSoftwareUpdateJobRequest_UpdateAgentLogLevel *smithy.Schema
-
-var CreateSoftwareUpdateJobRequest_UpdateTargets *smithy.Schema
-
-var CreateSoftwareUpdateJobRequest_UpdateTargetsArchitecture *smithy.Schema
-
-var CreateSoftwareUpdateJobRequest_UpdateTargetsOperatingSystem *smithy.Schema
-
-var CreateSoftwareUpdateJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateSoftwareUpdateJobResponse",
-}, smithy.ShapeTypeStructure, 3)
-var CreateSoftwareUpdateJobResponse_IotJobArn *smithy.Schema
-
-var CreateSoftwareUpdateJobResponse_IotJobId *smithy.Schema
-
-var CreateSoftwareUpdateJobResponse_PlatformSoftwareVersion *smithy.Schema
-
-var CreateSubscriptionDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateSubscriptionDefinitionRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateSubscriptionDefinitionRequest_AmznClientToken *smithy.Schema
-
-var CreateSubscriptionDefinitionRequest_InitialVersion *smithy.Schema
-
-var CreateSubscriptionDefinitionRequest_Name *smithy.Schema
-
-var CreateSubscriptionDefinitionRequest_tags *smithy.Schema
-
-var CreateSubscriptionDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateSubscriptionDefinitionResponse",
-}, smithy.ShapeTypeStructure, 7)
-var CreateSubscriptionDefinitionResponse_Arn *smithy.Schema
-
-var CreateSubscriptionDefinitionResponse_CreationTimestamp *smithy.Schema
-
-var CreateSubscriptionDefinitionResponse_Id *smithy.Schema
-
-var CreateSubscriptionDefinitionResponse_LastUpdatedTimestamp *smithy.Schema
-
-var CreateSubscriptionDefinitionResponse_LatestVersion *smithy.Schema
-
-var CreateSubscriptionDefinitionResponse_LatestVersionArn *smithy.Schema
-
-var CreateSubscriptionDefinitionResponse_Name *smithy.Schema
-
-var CreateSubscriptionDefinitionVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateSubscriptionDefinitionVersionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateSubscriptionDefinitionVersionRequest_AmznClientToken *smithy.Schema
-
-var CreateSubscriptionDefinitionVersionRequest_SubscriptionDefinitionId *smithy.Schema
-
-var CreateSubscriptionDefinitionVersionRequest_Subscriptions *smithy.Schema
-
-var CreateSubscriptionDefinitionVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "CreateSubscriptionDefinitionVersionResponse",
-}, smithy.ShapeTypeStructure, 4)
-var CreateSubscriptionDefinitionVersionResponse_Arn *smithy.Schema
-
-var CreateSubscriptionDefinitionVersionResponse_CreationTimestamp *smithy.Schema
-
-var CreateSubscriptionDefinitionVersionResponse_Id *smithy.Schema
-
-var CreateSubscriptionDefinitionVersionResponse_Version *smithy.Schema
-
-var DeleteConnectorDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DeleteConnectorDefinitionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteConnectorDefinitionRequest_ConnectorDefinitionId *smithy.Schema
-
-var DeleteConnectorDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DeleteConnectorDefinitionResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteCoreDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DeleteCoreDefinitionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteCoreDefinitionRequest_CoreDefinitionId *smithy.Schema
-
-var DeleteCoreDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DeleteCoreDefinitionResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteDeviceDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DeleteDeviceDefinitionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteDeviceDefinitionRequest_DeviceDefinitionId *smithy.Schema
-
-var DeleteDeviceDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DeleteDeviceDefinitionResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteFunctionDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DeleteFunctionDefinitionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteFunctionDefinitionRequest_FunctionDefinitionId *smithy.Schema
-
-var DeleteFunctionDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DeleteFunctionDefinitionResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DeleteGroupRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteGroupRequest_GroupId *smithy.Schema
-
-var DeleteGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DeleteGroupResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteLoggerDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DeleteLoggerDefinitionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteLoggerDefinitionRequest_LoggerDefinitionId *smithy.Schema
-
-var DeleteLoggerDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DeleteLoggerDefinitionResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteResourceDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DeleteResourceDefinitionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteResourceDefinitionRequest_ResourceDefinitionId *smithy.Schema
-
-var DeleteResourceDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DeleteResourceDefinitionResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteSubscriptionDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DeleteSubscriptionDefinitionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteSubscriptionDefinitionRequest_SubscriptionDefinitionId *smithy.Schema
-
-var DeleteSubscriptionDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DeleteSubscriptionDefinitionResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DisassociateRoleFromGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DisassociateRoleFromGroupRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DisassociateRoleFromGroupRequest_GroupId *smithy.Schema
-
-var DisassociateRoleFromGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DisassociateRoleFromGroupResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DisassociateRoleFromGroupResponse_DisassociatedAt *smithy.Schema
-
-var DisassociateServiceRoleFromAccountRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DisassociateServiceRoleFromAccountRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var DisassociateServiceRoleFromAccountResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "DisassociateServiceRoleFromAccountResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DisassociateServiceRoleFromAccountResponse_DisassociatedAt *smithy.Schema
-
-var GetAssociatedRoleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetAssociatedRoleRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetAssociatedRoleRequest_GroupId *smithy.Schema
-
-var GetAssociatedRoleResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetAssociatedRoleResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetAssociatedRoleResponse_AssociatedAt *smithy.Schema
-
-var GetAssociatedRoleResponse_RoleArn *smithy.Schema
-
-var GetBulkDeploymentStatusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetBulkDeploymentStatusRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetBulkDeploymentStatusRequest_BulkDeploymentId *smithy.Schema
-
-var GetBulkDeploymentStatusResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetBulkDeploymentStatusResponse",
-}, smithy.ShapeTypeStructure, 6)
-var GetBulkDeploymentStatusResponse_BulkDeploymentMetrics *smithy.Schema
-
-var GetBulkDeploymentStatusResponse_BulkDeploymentStatus *smithy.Schema
-
-var GetBulkDeploymentStatusResponse_CreatedAt *smithy.Schema
-
-var GetBulkDeploymentStatusResponse_ErrorDetails *smithy.Schema
-
-var GetBulkDeploymentStatusResponse_ErrorMessage *smithy.Schema
-
-var GetBulkDeploymentStatusResponse_tags *smithy.Schema
-
-var GetConnectivityInfoRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetConnectivityInfoRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetConnectivityInfoRequest_ThingName *smithy.Schema
-
-var GetConnectivityInfoResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetConnectivityInfoResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetConnectivityInfoResponse_ConnectivityInfo *smithy.Schema
-
-var GetConnectivityInfoResponse_Message *smithy.Schema
-
-var GetConnectorDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetConnectorDefinitionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetConnectorDefinitionRequest_ConnectorDefinitionId *smithy.Schema
-
-var GetConnectorDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetConnectorDefinitionResponse",
-}, smithy.ShapeTypeStructure, 8)
-var GetConnectorDefinitionResponse_Arn *smithy.Schema
-
-var GetConnectorDefinitionResponse_CreationTimestamp *smithy.Schema
-
-var GetConnectorDefinitionResponse_Id *smithy.Schema
-
-var GetConnectorDefinitionResponse_LastUpdatedTimestamp *smithy.Schema
-
-var GetConnectorDefinitionResponse_LatestVersion *smithy.Schema
-
-var GetConnectorDefinitionResponse_LatestVersionArn *smithy.Schema
-
-var GetConnectorDefinitionResponse_Name *smithy.Schema
-
-var GetConnectorDefinitionResponse_tags *smithy.Schema
-
-var GetConnectorDefinitionVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetConnectorDefinitionVersionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetConnectorDefinitionVersionRequest_ConnectorDefinitionId *smithy.Schema
-
-var GetConnectorDefinitionVersionRequest_ConnectorDefinitionVersionId *smithy.Schema
-
-var GetConnectorDefinitionVersionRequest_NextToken *smithy.Schema
-
-var GetConnectorDefinitionVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetConnectorDefinitionVersionResponse",
-}, smithy.ShapeTypeStructure, 6)
-var GetConnectorDefinitionVersionResponse_Arn *smithy.Schema
-
-var GetConnectorDefinitionVersionResponse_CreationTimestamp *smithy.Schema
-
-var GetConnectorDefinitionVersionResponse_Definition *smithy.Schema
-
-var GetConnectorDefinitionVersionResponse_Id *smithy.Schema
-
-var GetConnectorDefinitionVersionResponse_NextToken *smithy.Schema
-
-var GetConnectorDefinitionVersionResponse_Version *smithy.Schema
-
-var GetCoreDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetCoreDefinitionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetCoreDefinitionRequest_CoreDefinitionId *smithy.Schema
-
-var GetCoreDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetCoreDefinitionResponse",
-}, smithy.ShapeTypeStructure, 8)
-var GetCoreDefinitionResponse_Arn *smithy.Schema
-
-var GetCoreDefinitionResponse_CreationTimestamp *smithy.Schema
-
-var GetCoreDefinitionResponse_Id *smithy.Schema
-
-var GetCoreDefinitionResponse_LastUpdatedTimestamp *smithy.Schema
-
-var GetCoreDefinitionResponse_LatestVersion *smithy.Schema
-
-var GetCoreDefinitionResponse_LatestVersionArn *smithy.Schema
-
-var GetCoreDefinitionResponse_Name *smithy.Schema
-
-var GetCoreDefinitionResponse_tags *smithy.Schema
-
-var GetCoreDefinitionVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetCoreDefinitionVersionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetCoreDefinitionVersionRequest_CoreDefinitionId *smithy.Schema
-
-var GetCoreDefinitionVersionRequest_CoreDefinitionVersionId *smithy.Schema
-
-var GetCoreDefinitionVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetCoreDefinitionVersionResponse",
-}, smithy.ShapeTypeStructure, 6)
-var GetCoreDefinitionVersionResponse_Arn *smithy.Schema
-
-var GetCoreDefinitionVersionResponse_CreationTimestamp *smithy.Schema
-
-var GetCoreDefinitionVersionResponse_Definition *smithy.Schema
-
-var GetCoreDefinitionVersionResponse_Id *smithy.Schema
-
-var GetCoreDefinitionVersionResponse_NextToken *smithy.Schema
-
-var GetCoreDefinitionVersionResponse_Version *smithy.Schema
-
-var GetDeploymentStatusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetDeploymentStatusRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetDeploymentStatusRequest_DeploymentId *smithy.Schema
-
-var GetDeploymentStatusRequest_GroupId *smithy.Schema
-
-var GetDeploymentStatusResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetDeploymentStatusResponse",
-}, smithy.ShapeTypeStructure, 5)
-var GetDeploymentStatusResponse_DeploymentStatus *smithy.Schema
-
-var GetDeploymentStatusResponse_DeploymentType *smithy.Schema
-
-var GetDeploymentStatusResponse_ErrorDetails *smithy.Schema
-
-var GetDeploymentStatusResponse_ErrorMessage *smithy.Schema
-
-var GetDeploymentStatusResponse_UpdatedAt *smithy.Schema
-
-var GetDeviceDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetDeviceDefinitionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetDeviceDefinitionRequest_DeviceDefinitionId *smithy.Schema
-
-var GetDeviceDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetDeviceDefinitionResponse",
-}, smithy.ShapeTypeStructure, 8)
-var GetDeviceDefinitionResponse_Arn *smithy.Schema
-
-var GetDeviceDefinitionResponse_CreationTimestamp *smithy.Schema
-
-var GetDeviceDefinitionResponse_Id *smithy.Schema
-
-var GetDeviceDefinitionResponse_LastUpdatedTimestamp *smithy.Schema
-
-var GetDeviceDefinitionResponse_LatestVersion *smithy.Schema
-
-var GetDeviceDefinitionResponse_LatestVersionArn *smithy.Schema
-
-var GetDeviceDefinitionResponse_Name *smithy.Schema
-
-var GetDeviceDefinitionResponse_tags *smithy.Schema
-
-var GetDeviceDefinitionVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetDeviceDefinitionVersionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetDeviceDefinitionVersionRequest_DeviceDefinitionId *smithy.Schema
-
-var GetDeviceDefinitionVersionRequest_DeviceDefinitionVersionId *smithy.Schema
-
-var GetDeviceDefinitionVersionRequest_NextToken *smithy.Schema
-
-var GetDeviceDefinitionVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetDeviceDefinitionVersionResponse",
-}, smithy.ShapeTypeStructure, 6)
-var GetDeviceDefinitionVersionResponse_Arn *smithy.Schema
-
-var GetDeviceDefinitionVersionResponse_CreationTimestamp *smithy.Schema
-
-var GetDeviceDefinitionVersionResponse_Definition *smithy.Schema
-
-var GetDeviceDefinitionVersionResponse_Id *smithy.Schema
-
-var GetDeviceDefinitionVersionResponse_NextToken *smithy.Schema
-
-var GetDeviceDefinitionVersionResponse_Version *smithy.Schema
-
-var GetFunctionDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetFunctionDefinitionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetFunctionDefinitionRequest_FunctionDefinitionId *smithy.Schema
-
-var GetFunctionDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetFunctionDefinitionResponse",
-}, smithy.ShapeTypeStructure, 8)
-var GetFunctionDefinitionResponse_Arn *smithy.Schema
-
-var GetFunctionDefinitionResponse_CreationTimestamp *smithy.Schema
-
-var GetFunctionDefinitionResponse_Id *smithy.Schema
-
-var GetFunctionDefinitionResponse_LastUpdatedTimestamp *smithy.Schema
-
-var GetFunctionDefinitionResponse_LatestVersion *smithy.Schema
-
-var GetFunctionDefinitionResponse_LatestVersionArn *smithy.Schema
-
-var GetFunctionDefinitionResponse_Name *smithy.Schema
-
-var GetFunctionDefinitionResponse_tags *smithy.Schema
-
-var GetFunctionDefinitionVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetFunctionDefinitionVersionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetFunctionDefinitionVersionRequest_FunctionDefinitionId *smithy.Schema
-
-var GetFunctionDefinitionVersionRequest_FunctionDefinitionVersionId *smithy.Schema
-
-var GetFunctionDefinitionVersionRequest_NextToken *smithy.Schema
-
-var GetFunctionDefinitionVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetFunctionDefinitionVersionResponse",
-}, smithy.ShapeTypeStructure, 6)
-var GetFunctionDefinitionVersionResponse_Arn *smithy.Schema
-
-var GetFunctionDefinitionVersionResponse_CreationTimestamp *smithy.Schema
-
-var GetFunctionDefinitionVersionResponse_Definition *smithy.Schema
-
-var GetFunctionDefinitionVersionResponse_Id *smithy.Schema
-
-var GetFunctionDefinitionVersionResponse_NextToken *smithy.Schema
-
-var GetFunctionDefinitionVersionResponse_Version *smithy.Schema
-
-var GetGroupCertificateAuthorityRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetGroupCertificateAuthorityRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetGroupCertificateAuthorityRequest_CertificateAuthorityId *smithy.Schema
-
-var GetGroupCertificateAuthorityRequest_GroupId *smithy.Schema
-
-var GetGroupCertificateAuthorityResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetGroupCertificateAuthorityResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetGroupCertificateAuthorityResponse_GroupCertificateAuthorityArn *smithy.Schema
-
-var GetGroupCertificateAuthorityResponse_GroupCertificateAuthorityId *smithy.Schema
-
-var GetGroupCertificateAuthorityResponse_PemEncodedCertificate *smithy.Schema
-
-var GetGroupCertificateConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetGroupCertificateConfigurationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetGroupCertificateConfigurationRequest_GroupId *smithy.Schema
-
-var GetGroupCertificateConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetGroupCertificateConfigurationResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetGroupCertificateConfigurationResponse_CertificateAuthorityExpiryInMilliseconds *smithy.Schema
-
-var GetGroupCertificateConfigurationResponse_CertificateExpiryInMilliseconds *smithy.Schema
-
-var GetGroupCertificateConfigurationResponse_GroupId *smithy.Schema
-
-var GetGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetGroupRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetGroupRequest_GroupId *smithy.Schema
-
-var GetGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetGroupResponse",
-}, smithy.ShapeTypeStructure, 8)
-var GetGroupResponse_Arn *smithy.Schema
-
-var GetGroupResponse_CreationTimestamp *smithy.Schema
-
-var GetGroupResponse_Id *smithy.Schema
-
-var GetGroupResponse_LastUpdatedTimestamp *smithy.Schema
-
-var GetGroupResponse_LatestVersion *smithy.Schema
-
-var GetGroupResponse_LatestVersionArn *smithy.Schema
-
-var GetGroupResponse_Name *smithy.Schema
-
-var GetGroupResponse_tags *smithy.Schema
-
-var GetGroupVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetGroupVersionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetGroupVersionRequest_GroupId *smithy.Schema
-
-var GetGroupVersionRequest_GroupVersionId *smithy.Schema
-
-var GetGroupVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetGroupVersionResponse",
-}, smithy.ShapeTypeStructure, 5)
-var GetGroupVersionResponse_Arn *smithy.Schema
-
-var GetGroupVersionResponse_CreationTimestamp *smithy.Schema
-
-var GetGroupVersionResponse_Definition *smithy.Schema
-
-var GetGroupVersionResponse_Id *smithy.Schema
-
-var GetGroupVersionResponse_Version *smithy.Schema
-
-var GetLoggerDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetLoggerDefinitionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetLoggerDefinitionRequest_LoggerDefinitionId *smithy.Schema
-
-var GetLoggerDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetLoggerDefinitionResponse",
-}, smithy.ShapeTypeStructure, 8)
-var GetLoggerDefinitionResponse_Arn *smithy.Schema
-
-var GetLoggerDefinitionResponse_CreationTimestamp *smithy.Schema
-
-var GetLoggerDefinitionResponse_Id *smithy.Schema
-
-var GetLoggerDefinitionResponse_LastUpdatedTimestamp *smithy.Schema
-
-var GetLoggerDefinitionResponse_LatestVersion *smithy.Schema
-
-var GetLoggerDefinitionResponse_LatestVersionArn *smithy.Schema
-
-var GetLoggerDefinitionResponse_Name *smithy.Schema
-
-var GetLoggerDefinitionResponse_tags *smithy.Schema
-
-var GetLoggerDefinitionVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetLoggerDefinitionVersionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetLoggerDefinitionVersionRequest_LoggerDefinitionId *smithy.Schema
-
-var GetLoggerDefinitionVersionRequest_LoggerDefinitionVersionId *smithy.Schema
-
-var GetLoggerDefinitionVersionRequest_NextToken *smithy.Schema
-
-var GetLoggerDefinitionVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetLoggerDefinitionVersionResponse",
-}, smithy.ShapeTypeStructure, 5)
-var GetLoggerDefinitionVersionResponse_Arn *smithy.Schema
-
-var GetLoggerDefinitionVersionResponse_CreationTimestamp *smithy.Schema
-
-var GetLoggerDefinitionVersionResponse_Definition *smithy.Schema
-
-var GetLoggerDefinitionVersionResponse_Id *smithy.Schema
-
-var GetLoggerDefinitionVersionResponse_Version *smithy.Schema
-
-var GetResourceDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetResourceDefinitionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetResourceDefinitionRequest_ResourceDefinitionId *smithy.Schema
-
-var GetResourceDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetResourceDefinitionResponse",
-}, smithy.ShapeTypeStructure, 8)
-var GetResourceDefinitionResponse_Arn *smithy.Schema
-
-var GetResourceDefinitionResponse_CreationTimestamp *smithy.Schema
-
-var GetResourceDefinitionResponse_Id *smithy.Schema
-
-var GetResourceDefinitionResponse_LastUpdatedTimestamp *smithy.Schema
-
-var GetResourceDefinitionResponse_LatestVersion *smithy.Schema
-
-var GetResourceDefinitionResponse_LatestVersionArn *smithy.Schema
-
-var GetResourceDefinitionResponse_Name *smithy.Schema
-
-var GetResourceDefinitionResponse_tags *smithy.Schema
-
-var GetResourceDefinitionVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetResourceDefinitionVersionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetResourceDefinitionVersionRequest_ResourceDefinitionId *smithy.Schema
-
-var GetResourceDefinitionVersionRequest_ResourceDefinitionVersionId *smithy.Schema
-
-var GetResourceDefinitionVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetResourceDefinitionVersionResponse",
-}, smithy.ShapeTypeStructure, 5)
-var GetResourceDefinitionVersionResponse_Arn *smithy.Schema
-
-var GetResourceDefinitionVersionResponse_CreationTimestamp *smithy.Schema
-
-var GetResourceDefinitionVersionResponse_Definition *smithy.Schema
-
-var GetResourceDefinitionVersionResponse_Id *smithy.Schema
-
-var GetResourceDefinitionVersionResponse_Version *smithy.Schema
-
-var GetServiceRoleForAccountRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetServiceRoleForAccountRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetServiceRoleForAccountResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetServiceRoleForAccountResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetServiceRoleForAccountResponse_AssociatedAt *smithy.Schema
-
-var GetServiceRoleForAccountResponse_RoleArn *smithy.Schema
-
-var GetSubscriptionDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetSubscriptionDefinitionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetSubscriptionDefinitionRequest_SubscriptionDefinitionId *smithy.Schema
-
-var GetSubscriptionDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetSubscriptionDefinitionResponse",
-}, smithy.ShapeTypeStructure, 8)
-var GetSubscriptionDefinitionResponse_Arn *smithy.Schema
-
-var GetSubscriptionDefinitionResponse_CreationTimestamp *smithy.Schema
-
-var GetSubscriptionDefinitionResponse_Id *smithy.Schema
-
-var GetSubscriptionDefinitionResponse_LastUpdatedTimestamp *smithy.Schema
-
-var GetSubscriptionDefinitionResponse_LatestVersion *smithy.Schema
-
-var GetSubscriptionDefinitionResponse_LatestVersionArn *smithy.Schema
-
-var GetSubscriptionDefinitionResponse_Name *smithy.Schema
-
-var GetSubscriptionDefinitionResponse_tags *smithy.Schema
-
-var GetSubscriptionDefinitionVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetSubscriptionDefinitionVersionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetSubscriptionDefinitionVersionRequest_NextToken *smithy.Schema
-
-var GetSubscriptionDefinitionVersionRequest_SubscriptionDefinitionId *smithy.Schema
-
-var GetSubscriptionDefinitionVersionRequest_SubscriptionDefinitionVersionId *smithy.Schema
-
-var GetSubscriptionDefinitionVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetSubscriptionDefinitionVersionResponse",
-}, smithy.ShapeTypeStructure, 6)
-var GetSubscriptionDefinitionVersionResponse_Arn *smithy.Schema
-
-var GetSubscriptionDefinitionVersionResponse_CreationTimestamp *smithy.Schema
-
-var GetSubscriptionDefinitionVersionResponse_Definition *smithy.Schema
-
-var GetSubscriptionDefinitionVersionResponse_Id *smithy.Schema
-
-var GetSubscriptionDefinitionVersionResponse_NextToken *smithy.Schema
-
-var GetSubscriptionDefinitionVersionResponse_Version *smithy.Schema
-
-var GetThingRuntimeConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetThingRuntimeConfigurationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetThingRuntimeConfigurationRequest_ThingName *smithy.Schema
-
-var GetThingRuntimeConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "GetThingRuntimeConfigurationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetThingRuntimeConfigurationResponse_RuntimeConfiguration *smithy.Schema
-
-var ListBulkDeploymentDetailedReportsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListBulkDeploymentDetailedReportsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListBulkDeploymentDetailedReportsRequest_BulkDeploymentId *smithy.Schema
-
-var ListBulkDeploymentDetailedReportsRequest_MaxResults *smithy.Schema
-
-var ListBulkDeploymentDetailedReportsRequest_NextToken *smithy.Schema
-
-var ListBulkDeploymentDetailedReportsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListBulkDeploymentDetailedReportsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListBulkDeploymentDetailedReportsResponse_Deployments *smithy.Schema
-
-var ListBulkDeploymentDetailedReportsResponse_NextToken *smithy.Schema
-
-var ListBulkDeploymentsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListBulkDeploymentsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListBulkDeploymentsRequest_MaxResults *smithy.Schema
-
-var ListBulkDeploymentsRequest_NextToken *smithy.Schema
-
-var ListBulkDeploymentsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListBulkDeploymentsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListBulkDeploymentsResponse_BulkDeployments *smithy.Schema
-
-var ListBulkDeploymentsResponse_NextToken *smithy.Schema
-
-var ListConnectorDefinitionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListConnectorDefinitionsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListConnectorDefinitionsRequest_MaxResults *smithy.Schema
-
-var ListConnectorDefinitionsRequest_NextToken *smithy.Schema
-
-var ListConnectorDefinitionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListConnectorDefinitionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListConnectorDefinitionsResponse_Definitions *smithy.Schema
-
-var ListConnectorDefinitionsResponse_NextToken *smithy.Schema
-
-var ListConnectorDefinitionVersionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListConnectorDefinitionVersionsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListConnectorDefinitionVersionsRequest_ConnectorDefinitionId *smithy.Schema
-
-var ListConnectorDefinitionVersionsRequest_MaxResults *smithy.Schema
-
-var ListConnectorDefinitionVersionsRequest_NextToken *smithy.Schema
-
-var ListConnectorDefinitionVersionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListConnectorDefinitionVersionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListConnectorDefinitionVersionsResponse_NextToken *smithy.Schema
-
-var ListConnectorDefinitionVersionsResponse_Versions *smithy.Schema
-
-var ListCoreDefinitionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListCoreDefinitionsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListCoreDefinitionsRequest_MaxResults *smithy.Schema
-
-var ListCoreDefinitionsRequest_NextToken *smithy.Schema
-
-var ListCoreDefinitionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListCoreDefinitionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListCoreDefinitionsResponse_Definitions *smithy.Schema
-
-var ListCoreDefinitionsResponse_NextToken *smithy.Schema
-
-var ListCoreDefinitionVersionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListCoreDefinitionVersionsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListCoreDefinitionVersionsRequest_CoreDefinitionId *smithy.Schema
-
-var ListCoreDefinitionVersionsRequest_MaxResults *smithy.Schema
-
-var ListCoreDefinitionVersionsRequest_NextToken *smithy.Schema
-
-var ListCoreDefinitionVersionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListCoreDefinitionVersionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListCoreDefinitionVersionsResponse_NextToken *smithy.Schema
-
-var ListCoreDefinitionVersionsResponse_Versions *smithy.Schema
-
-var ListDeploymentsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListDeploymentsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListDeploymentsRequest_GroupId *smithy.Schema
-
-var ListDeploymentsRequest_MaxResults *smithy.Schema
-
-var ListDeploymentsRequest_NextToken *smithy.Schema
-
-var ListDeploymentsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListDeploymentsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListDeploymentsResponse_Deployments *smithy.Schema
-
-var ListDeploymentsResponse_NextToken *smithy.Schema
-
-var ListDeviceDefinitionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListDeviceDefinitionsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListDeviceDefinitionsRequest_MaxResults *smithy.Schema
-
-var ListDeviceDefinitionsRequest_NextToken *smithy.Schema
-
-var ListDeviceDefinitionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListDeviceDefinitionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListDeviceDefinitionsResponse_Definitions *smithy.Schema
-
-var ListDeviceDefinitionsResponse_NextToken *smithy.Schema
-
-var ListDeviceDefinitionVersionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListDeviceDefinitionVersionsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListDeviceDefinitionVersionsRequest_DeviceDefinitionId *smithy.Schema
-
-var ListDeviceDefinitionVersionsRequest_MaxResults *smithy.Schema
-
-var ListDeviceDefinitionVersionsRequest_NextToken *smithy.Schema
-
-var ListDeviceDefinitionVersionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListDeviceDefinitionVersionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListDeviceDefinitionVersionsResponse_NextToken *smithy.Schema
-
-var ListDeviceDefinitionVersionsResponse_Versions *smithy.Schema
-
-var ListFunctionDefinitionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListFunctionDefinitionsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListFunctionDefinitionsRequest_MaxResults *smithy.Schema
-
-var ListFunctionDefinitionsRequest_NextToken *smithy.Schema
-
-var ListFunctionDefinitionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListFunctionDefinitionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListFunctionDefinitionsResponse_Definitions *smithy.Schema
-
-var ListFunctionDefinitionsResponse_NextToken *smithy.Schema
-
-var ListFunctionDefinitionVersionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListFunctionDefinitionVersionsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListFunctionDefinitionVersionsRequest_FunctionDefinitionId *smithy.Schema
-
-var ListFunctionDefinitionVersionsRequest_MaxResults *smithy.Schema
-
-var ListFunctionDefinitionVersionsRequest_NextToken *smithy.Schema
-
-var ListFunctionDefinitionVersionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListFunctionDefinitionVersionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListFunctionDefinitionVersionsResponse_NextToken *smithy.Schema
-
-var ListFunctionDefinitionVersionsResponse_Versions *smithy.Schema
-
-var ListGroupCertificateAuthoritiesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListGroupCertificateAuthoritiesRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListGroupCertificateAuthoritiesRequest_GroupId *smithy.Schema
-
-var ListGroupCertificateAuthoritiesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListGroupCertificateAuthoritiesResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListGroupCertificateAuthoritiesResponse_GroupCertificateAuthorities *smithy.Schema
-
-var ListGroupsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListGroupsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListGroupsRequest_MaxResults *smithy.Schema
-
-var ListGroupsRequest_NextToken *smithy.Schema
-
-var ListGroupsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListGroupsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListGroupsResponse_Groups *smithy.Schema
-
-var ListGroupsResponse_NextToken *smithy.Schema
-
-var ListGroupVersionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListGroupVersionsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListGroupVersionsRequest_GroupId *smithy.Schema
-
-var ListGroupVersionsRequest_MaxResults *smithy.Schema
-
-var ListGroupVersionsRequest_NextToken *smithy.Schema
-
-var ListGroupVersionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListGroupVersionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListGroupVersionsResponse_NextToken *smithy.Schema
-
-var ListGroupVersionsResponse_Versions *smithy.Schema
-
-var ListLoggerDefinitionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListLoggerDefinitionsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListLoggerDefinitionsRequest_MaxResults *smithy.Schema
-
-var ListLoggerDefinitionsRequest_NextToken *smithy.Schema
-
-var ListLoggerDefinitionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListLoggerDefinitionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListLoggerDefinitionsResponse_Definitions *smithy.Schema
-
-var ListLoggerDefinitionsResponse_NextToken *smithy.Schema
-
-var ListLoggerDefinitionVersionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListLoggerDefinitionVersionsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListLoggerDefinitionVersionsRequest_LoggerDefinitionId *smithy.Schema
-
-var ListLoggerDefinitionVersionsRequest_MaxResults *smithy.Schema
-
-var ListLoggerDefinitionVersionsRequest_NextToken *smithy.Schema
-
-var ListLoggerDefinitionVersionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListLoggerDefinitionVersionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListLoggerDefinitionVersionsResponse_NextToken *smithy.Schema
-
-var ListLoggerDefinitionVersionsResponse_Versions *smithy.Schema
-
-var ListResourceDefinitionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListResourceDefinitionsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListResourceDefinitionsRequest_MaxResults *smithy.Schema
-
-var ListResourceDefinitionsRequest_NextToken *smithy.Schema
-
-var ListResourceDefinitionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListResourceDefinitionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListResourceDefinitionsResponse_Definitions *smithy.Schema
-
-var ListResourceDefinitionsResponse_NextToken *smithy.Schema
-
-var ListResourceDefinitionVersionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListResourceDefinitionVersionsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListResourceDefinitionVersionsRequest_MaxResults *smithy.Schema
-
-var ListResourceDefinitionVersionsRequest_NextToken *smithy.Schema
-
-var ListResourceDefinitionVersionsRequest_ResourceDefinitionId *smithy.Schema
-
-var ListResourceDefinitionVersionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListResourceDefinitionVersionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListResourceDefinitionVersionsResponse_NextToken *smithy.Schema
-
-var ListResourceDefinitionVersionsResponse_Versions *smithy.Schema
-
-var ListSubscriptionDefinitionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListSubscriptionDefinitionsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListSubscriptionDefinitionsRequest_MaxResults *smithy.Schema
-
-var ListSubscriptionDefinitionsRequest_NextToken *smithy.Schema
-
-var ListSubscriptionDefinitionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListSubscriptionDefinitionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListSubscriptionDefinitionsResponse_Definitions *smithy.Schema
-
-var ListSubscriptionDefinitionsResponse_NextToken *smithy.Schema
-
-var ListSubscriptionDefinitionVersionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListSubscriptionDefinitionVersionsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListSubscriptionDefinitionVersionsRequest_MaxResults *smithy.Schema
-
-var ListSubscriptionDefinitionVersionsRequest_NextToken *smithy.Schema
-
-var ListSubscriptionDefinitionVersionsRequest_SubscriptionDefinitionId *smithy.Schema
-
-var ListSubscriptionDefinitionVersionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListSubscriptionDefinitionVersionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListSubscriptionDefinitionVersionsResponse_NextToken *smithy.Schema
-
-var ListSubscriptionDefinitionVersionsResponse_Versions *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_tags *smithy.Schema
-
-var ResetDeploymentsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ResetDeploymentsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ResetDeploymentsRequest_AmznClientToken *smithy.Schema
-
-var ResetDeploymentsRequest_Force *smithy.Schema
-
-var ResetDeploymentsRequest_GroupId *smithy.Schema
-
-var ResetDeploymentsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "ResetDeploymentsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ResetDeploymentsResponse_DeploymentArn *smithy.Schema
-
-var ResetDeploymentsResponse_DeploymentId *smithy.Schema
-
-var StartBulkDeploymentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "StartBulkDeploymentRequest",
-}, smithy.ShapeTypeStructure, 4)
-var StartBulkDeploymentRequest_AmznClientToken *smithy.Schema
-
-var StartBulkDeploymentRequest_ExecutionRoleArn *smithy.Schema
-
-var StartBulkDeploymentRequest_InputFileUri *smithy.Schema
-
-var StartBulkDeploymentRequest_tags *smithy.Schema
-
-var StartBulkDeploymentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "StartBulkDeploymentResponse",
-}, smithy.ShapeTypeStructure, 2)
-var StartBulkDeploymentResponse_BulkDeploymentArn *smithy.Schema
-
-var StartBulkDeploymentResponse_BulkDeploymentId *smithy.Schema
-
-var StopBulkDeploymentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "StopBulkDeploymentRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopBulkDeploymentRequest_BulkDeploymentId *smithy.Schema
-
-var StopBulkDeploymentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "StopBulkDeploymentResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceArn *smithy.Schema
-
-var TagResourceRequest_tags *smithy.Schema
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceArn *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UpdateConnectivityInfoRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateConnectivityInfoRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateConnectivityInfoRequest_ConnectivityInfo *smithy.Schema
-
-var UpdateConnectivityInfoRequest_ThingName *smithy.Schema
-
-var UpdateConnectivityInfoResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateConnectivityInfoResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateConnectivityInfoResponse_Message *smithy.Schema
-
-var UpdateConnectivityInfoResponse_Version *smithy.Schema
-
-var UpdateConnectorDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateConnectorDefinitionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateConnectorDefinitionRequest_ConnectorDefinitionId *smithy.Schema
-
-var UpdateConnectorDefinitionRequest_Name *smithy.Schema
-
-var UpdateConnectorDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateConnectorDefinitionResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateCoreDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateCoreDefinitionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateCoreDefinitionRequest_CoreDefinitionId *smithy.Schema
-
-var UpdateCoreDefinitionRequest_Name *smithy.Schema
-
-var UpdateCoreDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateCoreDefinitionResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateDeviceDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateDeviceDefinitionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateDeviceDefinitionRequest_DeviceDefinitionId *smithy.Schema
-
-var UpdateDeviceDefinitionRequest_Name *smithy.Schema
-
-var UpdateDeviceDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateDeviceDefinitionResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateFunctionDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateFunctionDefinitionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateFunctionDefinitionRequest_FunctionDefinitionId *smithy.Schema
-
-var UpdateFunctionDefinitionRequest_Name *smithy.Schema
-
-var UpdateFunctionDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateFunctionDefinitionResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateGroupCertificateConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateGroupCertificateConfigurationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateGroupCertificateConfigurationRequest_CertificateExpiryInMilliseconds *smithy.Schema
-
-var UpdateGroupCertificateConfigurationRequest_GroupId *smithy.Schema
-
-var UpdateGroupCertificateConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateGroupCertificateConfigurationResponse",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateGroupCertificateConfigurationResponse_CertificateAuthorityExpiryInMilliseconds *smithy.Schema
-
-var UpdateGroupCertificateConfigurationResponse_CertificateExpiryInMilliseconds *smithy.Schema
-
-var UpdateGroupCertificateConfigurationResponse_GroupId *smithy.Schema
-
-var UpdateGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateGroupRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateGroupRequest_GroupId *smithy.Schema
-
-var UpdateGroupRequest_Name *smithy.Schema
-
-var UpdateGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateGroupResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateLoggerDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateLoggerDefinitionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateLoggerDefinitionRequest_LoggerDefinitionId *smithy.Schema
-
-var UpdateLoggerDefinitionRequest_Name *smithy.Schema
-
-var UpdateLoggerDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateLoggerDefinitionResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateResourceDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateResourceDefinitionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateResourceDefinitionRequest_Name *smithy.Schema
-
-var UpdateResourceDefinitionRequest_ResourceDefinitionId *smithy.Schema
-
-var UpdateResourceDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateResourceDefinitionResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateSubscriptionDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateSubscriptionDefinitionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateSubscriptionDefinitionRequest_Name *smithy.Schema
-
-var UpdateSubscriptionDefinitionRequest_SubscriptionDefinitionId *smithy.Schema
-
-var UpdateSubscriptionDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateSubscriptionDefinitionResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateThingRuntimeConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateThingRuntimeConfigurationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateThingRuntimeConfigurationRequest_TelemetryConfiguration *smithy.Schema
-
-var UpdateThingRuntimeConfigurationRequest_ThingName *smithy.Schema
-
-var UpdateThingRuntimeConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.greengrass",
-	Name:      "UpdateThingRuntimeConfigurationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	___listOf__string_member = ___listOf__string.AddMember("member", ___string)
-
-	ConnectivityInfo_HostAddress = ConnectivityInfo.AddMember("HostAddress", ___string)
-
-	ConnectivityInfo_Id = ConnectivityInfo.AddMember("Id", ___string)
-
-	ConnectivityInfo_Metadata = ConnectivityInfo.AddMember("Metadata", ___string)
-
-	ConnectivityInfo_PortNumber = ConnectivityInfo.AddMember("PortNumber", ___integer)
-
-	___listOfConnectivityInfo_member = ___listOfConnectivityInfo.AddMember("member", ConnectivityInfo)
-
-	___mapOf__string_key = ___mapOf__string.AddMember("key", ___string)
-
-	___mapOf__string_value = ___mapOf__string.AddMember("value", ___string)
-
-	Connector_ConnectorArn = Connector.AddMember("ConnectorArn", ___string)
-
-	Connector_Id = Connector.AddMember("Id", ___string)
-
-	Connector_Parameters = Connector.AddMember("Parameters", ___mapOf__string)
-
-	___listOfConnector_member = ___listOfConnector.AddMember("member", Connector)
-
-	Core_CertificateArn = Core.AddMember("CertificateArn", ___string)
-
-	Core_Id = Core.AddMember("Id", ___string)
-
-	Core_SyncShadow = Core.AddMember("SyncShadow", ___boolean)
-
-	Core_ThingArn = Core.AddMember("ThingArn", ___string)
-
-	___listOfCore_member = ___listOfCore.AddMember("member", Core)
-
-	_Tags_key = _Tags.AddMember("key", ___string)
-
-	_Tags_value = _Tags.AddMember("value", ___string)
-
-	DefinitionInformation_Arn = DefinitionInformation.AddMember("Arn", ___string)
-
-	DefinitionInformation_CreationTimestamp = DefinitionInformation.AddMember("CreationTimestamp", ___string)
-
-	DefinitionInformation_Id = DefinitionInformation.AddMember("Id", ___string)
-
-	DefinitionInformation_LastUpdatedTimestamp = DefinitionInformation.AddMember("LastUpdatedTimestamp", ___string)
-
-	DefinitionInformation_LatestVersion = DefinitionInformation.AddMember("LatestVersion", ___string)
-
-	DefinitionInformation_LatestVersionArn = DefinitionInformation.AddMember("LatestVersionArn", ___string)
-
-	DefinitionInformation_Name = DefinitionInformation.AddMember("Name", ___string)
-
-	DefinitionInformation_Tags = DefinitionInformation.AddMember("Tags", _Tags, &smithytraits.JSONName{Name: "tags"})
-
-	___listOfDefinitionInformation_member = ___listOfDefinitionInformation.AddMember("member", DefinitionInformation)
-
-	Device_CertificateArn = Device.AddMember("CertificateArn", ___string)
-
-	Device_Id = Device.AddMember("Id", ___string)
-
-	Device_SyncShadow = Device.AddMember("SyncShadow", ___boolean)
-
-	Device_ThingArn = Device.AddMember("ThingArn", ___string)
-
-	___listOfDevice_member = ___listOfDevice.AddMember("member", Device)
-
-	EncodingType_binary = EncodingType.AddMember("binary", smithyprelude.Unit)
-
-	EncodingType_json = EncodingType.AddMember("json", smithyprelude.Unit)
-
-	FunctionIsolationMode_GreengrassContainer = FunctionIsolationMode.AddMember("GreengrassContainer", smithyprelude.Unit)
-
-	FunctionIsolationMode_NoContainer = FunctionIsolationMode.AddMember("NoContainer", smithyprelude.Unit)
-
-	FunctionRunAsConfig_Gid = FunctionRunAsConfig.AddMember("Gid", ___integer)
-
-	FunctionRunAsConfig_Uid = FunctionRunAsConfig.AddMember("Uid", ___integer)
-
-	FunctionExecutionConfig_IsolationMode = FunctionExecutionConfig.AddMember("IsolationMode", FunctionIsolationMode)
-
-	FunctionExecutionConfig_RunAs = FunctionExecutionConfig.AddMember("RunAs", FunctionRunAsConfig)
-
-	Permission_ro = Permission.AddMember("ro", smithyprelude.Unit)
-
-	Permission_rw = Permission.AddMember("rw", smithyprelude.Unit)
-
-	ResourceAccessPolicy_Permission = ResourceAccessPolicy.AddMember("Permission", Permission)
-
-	ResourceAccessPolicy_ResourceId = ResourceAccessPolicy.AddMember("ResourceId", ___string)
-
-	___listOfResourceAccessPolicy_member = ___listOfResourceAccessPolicy.AddMember("member", ResourceAccessPolicy)
-
-	FunctionConfigurationEnvironment_AccessSysfs = FunctionConfigurationEnvironment.AddMember("AccessSysfs", ___boolean)
-
-	FunctionConfigurationEnvironment_Execution = FunctionConfigurationEnvironment.AddMember("Execution", FunctionExecutionConfig)
-
-	FunctionConfigurationEnvironment_ResourceAccessPolicies = FunctionConfigurationEnvironment.AddMember("ResourceAccessPolicies", ___listOfResourceAccessPolicy)
-
-	FunctionConfigurationEnvironment_Variables = FunctionConfigurationEnvironment.AddMember("Variables", ___mapOf__string)
-
-	FunctionConfiguration_EncodingType = FunctionConfiguration.AddMember("EncodingType", EncodingType)
-
-	FunctionConfiguration_Environment = FunctionConfiguration.AddMember("Environment", FunctionConfigurationEnvironment)
-
-	FunctionConfiguration_ExecArgs = FunctionConfiguration.AddMember("ExecArgs", ___string)
-
-	FunctionConfiguration_Executable = FunctionConfiguration.AddMember("Executable", ___string)
-
-	FunctionConfiguration_MemorySize = FunctionConfiguration.AddMember("MemorySize", ___integer)
-
-	FunctionConfiguration_Pinned = FunctionConfiguration.AddMember("Pinned", ___boolean)
-
-	FunctionConfiguration_Timeout = FunctionConfiguration.AddMember("Timeout", ___integer)
-
-	FunctionConfiguration_FunctionRuntimeOverride = FunctionConfiguration.AddMember("FunctionRuntimeOverride", ___string)
-
-	Function_FunctionArn = Function.AddMember("FunctionArn", ___string)
-
-	Function_FunctionConfiguration = Function.AddMember("FunctionConfiguration", FunctionConfiguration)
-
-	Function_Id = Function.AddMember("Id", ___string)
-
-	___listOfFunction_member = ___listOfFunction.AddMember("member", Function)
-
-	GroupCertificateAuthorityProperties_GroupCertificateAuthorityArn = GroupCertificateAuthorityProperties.AddMember("GroupCertificateAuthorityArn", ___string)
-
-	GroupCertificateAuthorityProperties_GroupCertificateAuthorityId = GroupCertificateAuthorityProperties.AddMember("GroupCertificateAuthorityId", ___string)
-
-	___listOfGroupCertificateAuthorityProperties_member = ___listOfGroupCertificateAuthorityProperties.AddMember("member", GroupCertificateAuthorityProperties)
-
-	GroupInformation_Arn = GroupInformation.AddMember("Arn", ___string)
-
-	GroupInformation_CreationTimestamp = GroupInformation.AddMember("CreationTimestamp", ___string)
-
-	GroupInformation_Id = GroupInformation.AddMember("Id", ___string)
-
-	GroupInformation_LastUpdatedTimestamp = GroupInformation.AddMember("LastUpdatedTimestamp", ___string)
-
-	GroupInformation_LatestVersion = GroupInformation.AddMember("LatestVersion", ___string)
-
-	GroupInformation_LatestVersionArn = GroupInformation.AddMember("LatestVersionArn", ___string)
-
-	GroupInformation_Name = GroupInformation.AddMember("Name", ___string)
-
-	___listOfGroupInformation_member = ___listOfGroupInformation.AddMember("member", GroupInformation)
-
-	LoggerComponent_GreengrassSystem = LoggerComponent.AddMember("GreengrassSystem", smithyprelude.Unit)
-
-	LoggerComponent_Lambda = LoggerComponent.AddMember("Lambda", smithyprelude.Unit)
-
-	LoggerLevel_DEBUG = LoggerLevel.AddMember("DEBUG", smithyprelude.Unit)
-
-	LoggerLevel_INFO = LoggerLevel.AddMember("INFO", smithyprelude.Unit)
-
-	LoggerLevel_WARN = LoggerLevel.AddMember("WARN", smithyprelude.Unit)
-
-	LoggerLevel_ERROR = LoggerLevel.AddMember("ERROR", smithyprelude.Unit)
-
-	LoggerLevel_FATAL = LoggerLevel.AddMember("FATAL", smithyprelude.Unit)
-
-	LoggerType_FileSystem = LoggerType.AddMember("FileSystem", smithyprelude.Unit)
-
-	LoggerType_AWSCloudWatch = LoggerType.AddMember("AWSCloudWatch", smithyprelude.Unit)
-
-	Logger_Component = Logger.AddMember("Component", LoggerComponent)
-
-	Logger_Id = Logger.AddMember("Id", ___string)
-
-	Logger_Level = Logger.AddMember("Level", LoggerLevel)
-
-	Logger_Space = Logger.AddMember("Space", ___integer)
-
-	Logger_Type = Logger.AddMember("Type", LoggerType)
-
-	___listOfLogger_member = ___listOfLogger.AddMember("member", Logger)
-
-	GroupOwnerSetting_AutoAddGroupOwner = GroupOwnerSetting.AddMember("AutoAddGroupOwner", ___boolean)
-
-	GroupOwnerSetting_GroupOwner = GroupOwnerSetting.AddMember("GroupOwner", ___string)
-
-	LocalDeviceResourceData_GroupOwnerSetting = LocalDeviceResourceData.AddMember("GroupOwnerSetting", GroupOwnerSetting)
-
-	LocalDeviceResourceData_SourcePath = LocalDeviceResourceData.AddMember("SourcePath", ___string)
-
-	LocalVolumeResourceData_DestinationPath = LocalVolumeResourceData.AddMember("DestinationPath", ___string)
-
-	LocalVolumeResourceData_GroupOwnerSetting = LocalVolumeResourceData.AddMember("GroupOwnerSetting", GroupOwnerSetting)
-
-	LocalVolumeResourceData_SourcePath = LocalVolumeResourceData.AddMember("SourcePath", ___string)
-
-	ResourceDownloadOwnerSetting_GroupOwner = ResourceDownloadOwnerSetting.AddMember("GroupOwner", ___string)
-
-	ResourceDownloadOwnerSetting_GroupPermission = ResourceDownloadOwnerSetting.AddMember("GroupPermission", Permission)
-
-	S3MachineLearningModelResourceData_DestinationPath = S3MachineLearningModelResourceData.AddMember("DestinationPath", ___string)
-
-	S3MachineLearningModelResourceData_OwnerSetting = S3MachineLearningModelResourceData.AddMember("OwnerSetting", ResourceDownloadOwnerSetting)
-
-	S3MachineLearningModelResourceData_S3Uri = S3MachineLearningModelResourceData.AddMember("S3Uri", ___string)
-
-	SageMakerMachineLearningModelResourceData_DestinationPath = SageMakerMachineLearningModelResourceData.AddMember("DestinationPath", ___string)
-
-	SageMakerMachineLearningModelResourceData_OwnerSetting = SageMakerMachineLearningModelResourceData.AddMember("OwnerSetting", ResourceDownloadOwnerSetting)
-
-	SageMakerMachineLearningModelResourceData_SageMakerJobArn = SageMakerMachineLearningModelResourceData.AddMember("SageMakerJobArn", ___string)
-
-	SecretsManagerSecretResourceData_ARN = SecretsManagerSecretResourceData.AddMember("ARN", ___string)
-
-	SecretsManagerSecretResourceData_AdditionalStagingLabelsToDownload = SecretsManagerSecretResourceData.AddMember("AdditionalStagingLabelsToDownload", ___listOf__string)
-
-	ResourceDataContainer_LocalDeviceResourceData = ResourceDataContainer.AddMember("LocalDeviceResourceData", LocalDeviceResourceData)
-
-	ResourceDataContainer_LocalVolumeResourceData = ResourceDataContainer.AddMember("LocalVolumeResourceData", LocalVolumeResourceData)
-
-	ResourceDataContainer_S3MachineLearningModelResourceData = ResourceDataContainer.AddMember("S3MachineLearningModelResourceData", S3MachineLearningModelResourceData)
-
-	ResourceDataContainer_SageMakerMachineLearningModelResourceData = ResourceDataContainer.AddMember("SageMakerMachineLearningModelResourceData", SageMakerMachineLearningModelResourceData)
-
-	ResourceDataContainer_SecretsManagerSecretResourceData = ResourceDataContainer.AddMember("SecretsManagerSecretResourceData", SecretsManagerSecretResourceData)
-
-	Resource_Id = Resource.AddMember("Id", ___string)
-
-	Resource_Name = Resource.AddMember("Name", ___string)
-
-	Resource_ResourceDataContainer = Resource.AddMember("ResourceDataContainer", ResourceDataContainer)
-
-	___listOfResource_member = ___listOfResource.AddMember("member", Resource)
-
-	Subscription_Id = Subscription.AddMember("Id", ___string)
-
-	Subscription_Source = Subscription.AddMember("Source", ___string)
-
-	Subscription_Subject = Subscription.AddMember("Subject", ___string)
-
-	Subscription_Target = Subscription.AddMember("Target", ___string)
-
-	___listOfSubscription_member = ___listOfSubscription.AddMember("member", Subscription)
-
-	VersionInformation_Arn = VersionInformation.AddMember("Arn", ___string)
-
-	VersionInformation_CreationTimestamp = VersionInformation.AddMember("CreationTimestamp", ___string)
-
-	VersionInformation_Id = VersionInformation.AddMember("Id", ___string)
-
-	VersionInformation_Version = VersionInformation.AddMember("Version", ___string)
-
-	___listOfVersionInformation_member = ___listOfVersionInformation.AddMember("member", VersionInformation)
-
-	ErrorDetail_DetailedErrorCode = ErrorDetail.AddMember("DetailedErrorCode", ___string)
-
-	ErrorDetail_DetailedErrorMessage = ErrorDetail.AddMember("DetailedErrorMessage", ___string)
-
-	_ErrorDetails_member = _ErrorDetails.AddMember("member", ErrorDetail)
-
-	BadRequestException_ErrorDetails = BadRequestException.AddMember("ErrorDetails", _ErrorDetails)
-
-	BadRequestException_Message = BadRequestException.AddMember("Message", ___string)
-
-	BulkDeployment_BulkDeploymentArn = BulkDeployment.AddMember("BulkDeploymentArn", ___string)
-
-	BulkDeployment_BulkDeploymentId = BulkDeployment.AddMember("BulkDeploymentId", ___string)
-
-	BulkDeployment_CreatedAt = BulkDeployment.AddMember("CreatedAt", ___string)
-
-	BulkDeploymentMetrics_InvalidInputRecords = BulkDeploymentMetrics.AddMember("InvalidInputRecords", ___integer)
-
-	BulkDeploymentMetrics_RecordsProcessed = BulkDeploymentMetrics.AddMember("RecordsProcessed", ___integer)
-
-	BulkDeploymentMetrics_RetryAttempts = BulkDeploymentMetrics.AddMember("RetryAttempts", ___integer)
-
-	DeploymentType_NewDeployment = DeploymentType.AddMember("NewDeployment", smithyprelude.Unit)
-
-	DeploymentType_Redeployment = DeploymentType.AddMember("Redeployment", smithyprelude.Unit)
-
-	DeploymentType_ResetDeployment = DeploymentType.AddMember("ResetDeployment", smithyprelude.Unit)
-
-	DeploymentType_ForceResetDeployment = DeploymentType.AddMember("ForceResetDeployment", smithyprelude.Unit)
-
-	BulkDeploymentResult_CreatedAt = BulkDeploymentResult.AddMember("CreatedAt", ___string)
-
-	BulkDeploymentResult_DeploymentArn = BulkDeploymentResult.AddMember("DeploymentArn", ___string)
-
-	BulkDeploymentResult_DeploymentId = BulkDeploymentResult.AddMember("DeploymentId", ___string)
-
-	BulkDeploymentResult_DeploymentStatus = BulkDeploymentResult.AddMember("DeploymentStatus", ___string)
-
-	BulkDeploymentResult_DeploymentType = BulkDeploymentResult.AddMember("DeploymentType", DeploymentType)
-
-	BulkDeploymentResult_ErrorDetails = BulkDeploymentResult.AddMember("ErrorDetails", _ErrorDetails)
-
-	BulkDeploymentResult_ErrorMessage = BulkDeploymentResult.AddMember("ErrorMessage", ___string)
-
-	BulkDeploymentResult_GroupArn = BulkDeploymentResult.AddMember("GroupArn", ___string)
-
-	_BulkDeploymentResults_member = _BulkDeploymentResults.AddMember("member", BulkDeploymentResult)
-
-	_BulkDeployments_member = _BulkDeployments.AddMember("member", BulkDeployment)
-
-	BulkDeploymentStatus_Initializing = BulkDeploymentStatus.AddMember("Initializing", smithyprelude.Unit)
-
-	BulkDeploymentStatus_Running = BulkDeploymentStatus.AddMember("Running", smithyprelude.Unit)
-
-	BulkDeploymentStatus_Completed = BulkDeploymentStatus.AddMember("Completed", smithyprelude.Unit)
-
-	BulkDeploymentStatus_Stopping = BulkDeploymentStatus.AddMember("Stopping", smithyprelude.Unit)
-
-	BulkDeploymentStatus_Stopped = BulkDeploymentStatus.AddMember("Stopped", smithyprelude.Unit)
-
-	BulkDeploymentStatus_Failed = BulkDeploymentStatus.AddMember("Failed", smithyprelude.Unit)
-
-	ConfigurationSyncStatus_InSync = ConfigurationSyncStatus.AddMember("InSync", smithyprelude.Unit)
-
-	ConfigurationSyncStatus_OutOfSync = ConfigurationSyncStatus.AddMember("OutOfSync", smithyprelude.Unit)
-
-	ConnectorDefinitionVersion_Connectors = ConnectorDefinitionVersion.AddMember("Connectors", ___listOfConnector)
-
-	CoreDefinitionVersion_Cores = CoreDefinitionVersion.AddMember("Cores", ___listOfCore)
-
-	Deployment_CreatedAt = Deployment.AddMember("CreatedAt", ___string)
-
-	Deployment_DeploymentArn = Deployment.AddMember("DeploymentArn", ___string)
-
-	Deployment_DeploymentId = Deployment.AddMember("DeploymentId", ___string)
-
-	Deployment_DeploymentType = Deployment.AddMember("DeploymentType", DeploymentType)
-
-	Deployment_GroupArn = Deployment.AddMember("GroupArn", ___string)
-
-	_Deployments_member = _Deployments.AddMember("member", Deployment)
-
-	DeviceDefinitionVersion_Devices = DeviceDefinitionVersion.AddMember("Devices", ___listOfDevice)
-
-	FunctionDefaultExecutionConfig_IsolationMode = FunctionDefaultExecutionConfig.AddMember("IsolationMode", FunctionIsolationMode)
-
-	FunctionDefaultExecutionConfig_RunAs = FunctionDefaultExecutionConfig.AddMember("RunAs", FunctionRunAsConfig)
-
-	FunctionDefaultConfig_Execution = FunctionDefaultConfig.AddMember("Execution", FunctionDefaultExecutionConfig)
-
-	FunctionDefinitionVersion_DefaultConfig = FunctionDefinitionVersion.AddMember("DefaultConfig", FunctionDefaultConfig)
-
-	FunctionDefinitionVersion_Functions = FunctionDefinitionVersion.AddMember("Functions", ___listOfFunction)
-
-	GroupVersion_ConnectorDefinitionVersionArn = GroupVersion.AddMember("ConnectorDefinitionVersionArn", ___string)
-
-	GroupVersion_CoreDefinitionVersionArn = GroupVersion.AddMember("CoreDefinitionVersionArn", ___string)
-
-	GroupVersion_DeviceDefinitionVersionArn = GroupVersion.AddMember("DeviceDefinitionVersionArn", ___string)
-
-	GroupVersion_FunctionDefinitionVersionArn = GroupVersion.AddMember("FunctionDefinitionVersionArn", ___string)
-
-	GroupVersion_LoggerDefinitionVersionArn = GroupVersion.AddMember("LoggerDefinitionVersionArn", ___string)
-
-	GroupVersion_ResourceDefinitionVersionArn = GroupVersion.AddMember("ResourceDefinitionVersionArn", ___string)
-
-	GroupVersion_SubscriptionDefinitionVersionArn = GroupVersion.AddMember("SubscriptionDefinitionVersionArn", ___string)
-
-	InternalServerErrorException_ErrorDetails = InternalServerErrorException.AddMember("ErrorDetails", _ErrorDetails)
-
-	InternalServerErrorException_Message = InternalServerErrorException.AddMember("Message", ___string)
-
-	LoggerDefinitionVersion_Loggers = LoggerDefinitionVersion.AddMember("Loggers", ___listOfLogger)
-
-	ResourceDefinitionVersion_Resources = ResourceDefinitionVersion.AddMember("Resources", ___listOfResource)
-
-	Telemetry_On = Telemetry.AddMember("On", smithyprelude.Unit)
-
-	Telemetry_Off = Telemetry.AddMember("Off", smithyprelude.Unit)
-
-	TelemetryConfiguration_ConfigurationSyncStatus = TelemetryConfiguration.AddMember("ConfigurationSyncStatus", ConfigurationSyncStatus)
-
-	TelemetryConfiguration_Telemetry = TelemetryConfiguration.AddMember("Telemetry", Telemetry)
-
-	RuntimeConfiguration_TelemetryConfiguration = RuntimeConfiguration.AddMember("TelemetryConfiguration", TelemetryConfiguration)
-
-	SoftwareToUpdate_core = SoftwareToUpdate.AddMember("core", smithyprelude.Unit)
-
-	SoftwareToUpdate_ota_agent = SoftwareToUpdate.AddMember("ota_agent", smithyprelude.Unit)
-
-	SubscriptionDefinitionVersion_Subscriptions = SubscriptionDefinitionVersion.AddMember("Subscriptions", ___listOfSubscription)
-
-	TelemetryConfigurationUpdate_Telemetry = TelemetryConfigurationUpdate.AddMember("Telemetry", Telemetry)
-
-	UpdateAgentLogLevel_NONE = UpdateAgentLogLevel.AddMember("NONE", smithyprelude.Unit)
-
-	UpdateAgentLogLevel_TRACE = UpdateAgentLogLevel.AddMember("TRACE", smithyprelude.Unit)
-
-	UpdateAgentLogLevel_DEBUG = UpdateAgentLogLevel.AddMember("DEBUG", smithyprelude.Unit)
-
-	UpdateAgentLogLevel_VERBOSE = UpdateAgentLogLevel.AddMember("VERBOSE", smithyprelude.Unit)
-
-	UpdateAgentLogLevel_INFO = UpdateAgentLogLevel.AddMember("INFO", smithyprelude.Unit)
-
-	UpdateAgentLogLevel_WARN = UpdateAgentLogLevel.AddMember("WARN", smithyprelude.Unit)
-
-	UpdateAgentLogLevel_ERROR = UpdateAgentLogLevel.AddMember("ERROR", smithyprelude.Unit)
-
-	UpdateAgentLogLevel_FATAL = UpdateAgentLogLevel.AddMember("FATAL", smithyprelude.Unit)
-
-	_UpdateTargets_member = _UpdateTargets.AddMember("member", ___string)
-
-	UpdateTargetsArchitecture_armv6l = UpdateTargetsArchitecture.AddMember("armv6l", smithyprelude.Unit)
-
-	UpdateTargetsArchitecture_armv7l = UpdateTargetsArchitecture.AddMember("armv7l", smithyprelude.Unit)
-
-	UpdateTargetsArchitecture_x86_64 = UpdateTargetsArchitecture.AddMember("x86_64", smithyprelude.Unit)
-
-	UpdateTargetsArchitecture_aarch64 = UpdateTargetsArchitecture.AddMember("aarch64", smithyprelude.Unit)
-
-	UpdateTargetsOperatingSystem_ubuntu = UpdateTargetsOperatingSystem.AddMember("ubuntu", smithyprelude.Unit)
-
-	UpdateTargetsOperatingSystem_raspbian = UpdateTargetsOperatingSystem.AddMember("raspbian", smithyprelude.Unit)
-
-	UpdateTargetsOperatingSystem_amazon_linux = UpdateTargetsOperatingSystem.AddMember("amazon_linux", smithyprelude.Unit)
-
-	UpdateTargetsOperatingSystem_openwrt = UpdateTargetsOperatingSystem.AddMember("openwrt", smithyprelude.Unit)
-
-	AssociateRoleToGroupRequest_GroupId = AssociateRoleToGroupRequest.AddMember("GroupId", ___string, &smithytraits.HTTPLabel{})
-
-	AssociateRoleToGroupRequest_RoleArn = AssociateRoleToGroupRequest.AddMember("RoleArn", ___string)
-
-	AssociateRoleToGroupResponse_AssociatedAt = AssociateRoleToGroupResponse.AddMember("AssociatedAt", ___string)
-
-	AssociateServiceRoleToAccountRequest_RoleArn = AssociateServiceRoleToAccountRequest.AddMember("RoleArn", ___string)
-
-	AssociateServiceRoleToAccountResponse_AssociatedAt = AssociateServiceRoleToAccountResponse.AddMember("AssociatedAt", ___string)
-
-	CreateConnectorDefinitionRequest_AmznClientToken = CreateConnectorDefinitionRequest.AddMember("AmznClientToken", ___string, &smithytraits.HTTPHeader{Name: "X-Amzn-Client-Token"})
-
-	CreateConnectorDefinitionRequest_InitialVersion = CreateConnectorDefinitionRequest.AddMember("InitialVersion", ConnectorDefinitionVersion)
-
-	CreateConnectorDefinitionRequest_Name = CreateConnectorDefinitionRequest.AddMember("Name", ___string)
-
-	CreateConnectorDefinitionRequest_tags = CreateConnectorDefinitionRequest.AddMember("tags", _Tags)
-
-	CreateConnectorDefinitionResponse_Arn = CreateConnectorDefinitionResponse.AddMember("Arn", ___string)
-
-	CreateConnectorDefinitionResponse_CreationTimestamp = CreateConnectorDefinitionResponse.AddMember("CreationTimestamp", ___string)
-
-	CreateConnectorDefinitionResponse_Id = CreateConnectorDefinitionResponse.AddMember("Id", ___string)
-
-	CreateConnectorDefinitionResponse_LastUpdatedTimestamp = CreateConnectorDefinitionResponse.AddMember("LastUpdatedTimestamp", ___string)
-
-	CreateConnectorDefinitionResponse_LatestVersion = CreateConnectorDefinitionResponse.AddMember("LatestVersion", ___string)
-
-	CreateConnectorDefinitionResponse_LatestVersionArn = CreateConnectorDefinitionResponse.AddMember("LatestVersionArn", ___string)
-
-	CreateConnectorDefinitionResponse_Name = CreateConnectorDefinitionResponse.AddMember("Name", ___string)
-
-	CreateConnectorDefinitionVersionRequest_AmznClientToken = CreateConnectorDefinitionVersionRequest.AddMember("AmznClientToken", ___string, &smithytraits.HTTPHeader{Name: "X-Amzn-Client-Token"})
-
-	CreateConnectorDefinitionVersionRequest_ConnectorDefinitionId = CreateConnectorDefinitionVersionRequest.AddMember("ConnectorDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	CreateConnectorDefinitionVersionRequest_Connectors = CreateConnectorDefinitionVersionRequest.AddMember("Connectors", ___listOfConnector)
-
-	CreateConnectorDefinitionVersionResponse_Arn = CreateConnectorDefinitionVersionResponse.AddMember("Arn", ___string)
-
-	CreateConnectorDefinitionVersionResponse_CreationTimestamp = CreateConnectorDefinitionVersionResponse.AddMember("CreationTimestamp", ___string)
-
-	CreateConnectorDefinitionVersionResponse_Id = CreateConnectorDefinitionVersionResponse.AddMember("Id", ___string)
-
-	CreateConnectorDefinitionVersionResponse_Version = CreateConnectorDefinitionVersionResponse.AddMember("Version", ___string)
-
-	CreateCoreDefinitionRequest_AmznClientToken = CreateCoreDefinitionRequest.AddMember("AmznClientToken", ___string, &smithytraits.HTTPHeader{Name: "X-Amzn-Client-Token"})
-
-	CreateCoreDefinitionRequest_InitialVersion = CreateCoreDefinitionRequest.AddMember("InitialVersion", CoreDefinitionVersion)
-
-	CreateCoreDefinitionRequest_Name = CreateCoreDefinitionRequest.AddMember("Name", ___string)
-
-	CreateCoreDefinitionRequest_tags = CreateCoreDefinitionRequest.AddMember("tags", _Tags)
-
-	CreateCoreDefinitionResponse_Arn = CreateCoreDefinitionResponse.AddMember("Arn", ___string)
-
-	CreateCoreDefinitionResponse_CreationTimestamp = CreateCoreDefinitionResponse.AddMember("CreationTimestamp", ___string)
-
-	CreateCoreDefinitionResponse_Id = CreateCoreDefinitionResponse.AddMember("Id", ___string)
-
-	CreateCoreDefinitionResponse_LastUpdatedTimestamp = CreateCoreDefinitionResponse.AddMember("LastUpdatedTimestamp", ___string)
-
-	CreateCoreDefinitionResponse_LatestVersion = CreateCoreDefinitionResponse.AddMember("LatestVersion", ___string)
-
-	CreateCoreDefinitionResponse_LatestVersionArn = CreateCoreDefinitionResponse.AddMember("LatestVersionArn", ___string)
-
-	CreateCoreDefinitionResponse_Name = CreateCoreDefinitionResponse.AddMember("Name", ___string)
-
-	CreateCoreDefinitionVersionRequest_AmznClientToken = CreateCoreDefinitionVersionRequest.AddMember("AmznClientToken", ___string, &smithytraits.HTTPHeader{Name: "X-Amzn-Client-Token"})
-
-	CreateCoreDefinitionVersionRequest_CoreDefinitionId = CreateCoreDefinitionVersionRequest.AddMember("CoreDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	CreateCoreDefinitionVersionRequest_Cores = CreateCoreDefinitionVersionRequest.AddMember("Cores", ___listOfCore)
-
-	CreateCoreDefinitionVersionResponse_Arn = CreateCoreDefinitionVersionResponse.AddMember("Arn", ___string)
-
-	CreateCoreDefinitionVersionResponse_CreationTimestamp = CreateCoreDefinitionVersionResponse.AddMember("CreationTimestamp", ___string)
-
-	CreateCoreDefinitionVersionResponse_Id = CreateCoreDefinitionVersionResponse.AddMember("Id", ___string)
-
-	CreateCoreDefinitionVersionResponse_Version = CreateCoreDefinitionVersionResponse.AddMember("Version", ___string)
-
-	CreateDeploymentRequest_AmznClientToken = CreateDeploymentRequest.AddMember("AmznClientToken", ___string, &smithytraits.HTTPHeader{Name: "X-Amzn-Client-Token"})
-
-	CreateDeploymentRequest_DeploymentId = CreateDeploymentRequest.AddMember("DeploymentId", ___string)
-
-	CreateDeploymentRequest_DeploymentType = CreateDeploymentRequest.AddMember("DeploymentType", DeploymentType)
-
-	CreateDeploymentRequest_GroupId = CreateDeploymentRequest.AddMember("GroupId", ___string, &smithytraits.HTTPLabel{})
-
-	CreateDeploymentRequest_GroupVersionId = CreateDeploymentRequest.AddMember("GroupVersionId", ___string)
-
-	CreateDeploymentResponse_DeploymentArn = CreateDeploymentResponse.AddMember("DeploymentArn", ___string)
-
-	CreateDeploymentResponse_DeploymentId = CreateDeploymentResponse.AddMember("DeploymentId", ___string)
-
-	CreateDeviceDefinitionRequest_AmznClientToken = CreateDeviceDefinitionRequest.AddMember("AmznClientToken", ___string, &smithytraits.HTTPHeader{Name: "X-Amzn-Client-Token"})
-
-	CreateDeviceDefinitionRequest_InitialVersion = CreateDeviceDefinitionRequest.AddMember("InitialVersion", DeviceDefinitionVersion)
-
-	CreateDeviceDefinitionRequest_Name = CreateDeviceDefinitionRequest.AddMember("Name", ___string)
-
-	CreateDeviceDefinitionRequest_tags = CreateDeviceDefinitionRequest.AddMember("tags", _Tags)
-
-	CreateDeviceDefinitionResponse_Arn = CreateDeviceDefinitionResponse.AddMember("Arn", ___string)
-
-	CreateDeviceDefinitionResponse_CreationTimestamp = CreateDeviceDefinitionResponse.AddMember("CreationTimestamp", ___string)
-
-	CreateDeviceDefinitionResponse_Id = CreateDeviceDefinitionResponse.AddMember("Id", ___string)
-
-	CreateDeviceDefinitionResponse_LastUpdatedTimestamp = CreateDeviceDefinitionResponse.AddMember("LastUpdatedTimestamp", ___string)
-
-	CreateDeviceDefinitionResponse_LatestVersion = CreateDeviceDefinitionResponse.AddMember("LatestVersion", ___string)
-
-	CreateDeviceDefinitionResponse_LatestVersionArn = CreateDeviceDefinitionResponse.AddMember("LatestVersionArn", ___string)
-
-	CreateDeviceDefinitionResponse_Name = CreateDeviceDefinitionResponse.AddMember("Name", ___string)
-
-	CreateDeviceDefinitionVersionRequest_AmznClientToken = CreateDeviceDefinitionVersionRequest.AddMember("AmznClientToken", ___string, &smithytraits.HTTPHeader{Name: "X-Amzn-Client-Token"})
-
-	CreateDeviceDefinitionVersionRequest_DeviceDefinitionId = CreateDeviceDefinitionVersionRequest.AddMember("DeviceDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	CreateDeviceDefinitionVersionRequest_Devices = CreateDeviceDefinitionVersionRequest.AddMember("Devices", ___listOfDevice)
-
-	CreateDeviceDefinitionVersionResponse_Arn = CreateDeviceDefinitionVersionResponse.AddMember("Arn", ___string)
-
-	CreateDeviceDefinitionVersionResponse_CreationTimestamp = CreateDeviceDefinitionVersionResponse.AddMember("CreationTimestamp", ___string)
-
-	CreateDeviceDefinitionVersionResponse_Id = CreateDeviceDefinitionVersionResponse.AddMember("Id", ___string)
-
-	CreateDeviceDefinitionVersionResponse_Version = CreateDeviceDefinitionVersionResponse.AddMember("Version", ___string)
-
-	CreateFunctionDefinitionRequest_AmznClientToken = CreateFunctionDefinitionRequest.AddMember("AmznClientToken", ___string, &smithytraits.HTTPHeader{Name: "X-Amzn-Client-Token"})
-
-	CreateFunctionDefinitionRequest_InitialVersion = CreateFunctionDefinitionRequest.AddMember("InitialVersion", FunctionDefinitionVersion)
-
-	CreateFunctionDefinitionRequest_Name = CreateFunctionDefinitionRequest.AddMember("Name", ___string)
-
-	CreateFunctionDefinitionRequest_tags = CreateFunctionDefinitionRequest.AddMember("tags", _Tags)
-
-	CreateFunctionDefinitionResponse_Arn = CreateFunctionDefinitionResponse.AddMember("Arn", ___string)
-
-	CreateFunctionDefinitionResponse_CreationTimestamp = CreateFunctionDefinitionResponse.AddMember("CreationTimestamp", ___string)
-
-	CreateFunctionDefinitionResponse_Id = CreateFunctionDefinitionResponse.AddMember("Id", ___string)
-
-	CreateFunctionDefinitionResponse_LastUpdatedTimestamp = CreateFunctionDefinitionResponse.AddMember("LastUpdatedTimestamp", ___string)
-
-	CreateFunctionDefinitionResponse_LatestVersion = CreateFunctionDefinitionResponse.AddMember("LatestVersion", ___string)
-
-	CreateFunctionDefinitionResponse_LatestVersionArn = CreateFunctionDefinitionResponse.AddMember("LatestVersionArn", ___string)
-
-	CreateFunctionDefinitionResponse_Name = CreateFunctionDefinitionResponse.AddMember("Name", ___string)
-
-	CreateFunctionDefinitionVersionRequest_AmznClientToken = CreateFunctionDefinitionVersionRequest.AddMember("AmznClientToken", ___string, &smithytraits.HTTPHeader{Name: "X-Amzn-Client-Token"})
-
-	CreateFunctionDefinitionVersionRequest_DefaultConfig = CreateFunctionDefinitionVersionRequest.AddMember("DefaultConfig", FunctionDefaultConfig)
-
-	CreateFunctionDefinitionVersionRequest_FunctionDefinitionId = CreateFunctionDefinitionVersionRequest.AddMember("FunctionDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	CreateFunctionDefinitionVersionRequest_Functions = CreateFunctionDefinitionVersionRequest.AddMember("Functions", ___listOfFunction)
-
-	CreateFunctionDefinitionVersionResponse_Arn = CreateFunctionDefinitionVersionResponse.AddMember("Arn", ___string)
-
-	CreateFunctionDefinitionVersionResponse_CreationTimestamp = CreateFunctionDefinitionVersionResponse.AddMember("CreationTimestamp", ___string)
-
-	CreateFunctionDefinitionVersionResponse_Id = CreateFunctionDefinitionVersionResponse.AddMember("Id", ___string)
-
-	CreateFunctionDefinitionVersionResponse_Version = CreateFunctionDefinitionVersionResponse.AddMember("Version", ___string)
-
-	CreateGroupCertificateAuthorityRequest_AmznClientToken = CreateGroupCertificateAuthorityRequest.AddMember("AmznClientToken", ___string, &smithytraits.HTTPHeader{Name: "X-Amzn-Client-Token"})
-
-	CreateGroupCertificateAuthorityRequest_GroupId = CreateGroupCertificateAuthorityRequest.AddMember("GroupId", ___string, &smithytraits.HTTPLabel{})
-
-	CreateGroupCertificateAuthorityResponse_GroupCertificateAuthorityArn = CreateGroupCertificateAuthorityResponse.AddMember("GroupCertificateAuthorityArn", ___string)
-
-	CreateGroupRequest_AmznClientToken = CreateGroupRequest.AddMember("AmznClientToken", ___string, &smithytraits.HTTPHeader{Name: "X-Amzn-Client-Token"})
-
-	CreateGroupRequest_InitialVersion = CreateGroupRequest.AddMember("InitialVersion", GroupVersion)
-
-	CreateGroupRequest_Name = CreateGroupRequest.AddMember("Name", ___string)
-
-	CreateGroupRequest_tags = CreateGroupRequest.AddMember("tags", _Tags)
-
-	CreateGroupResponse_Arn = CreateGroupResponse.AddMember("Arn", ___string)
-
-	CreateGroupResponse_CreationTimestamp = CreateGroupResponse.AddMember("CreationTimestamp", ___string)
-
-	CreateGroupResponse_Id = CreateGroupResponse.AddMember("Id", ___string)
-
-	CreateGroupResponse_LastUpdatedTimestamp = CreateGroupResponse.AddMember("LastUpdatedTimestamp", ___string)
-
-	CreateGroupResponse_LatestVersion = CreateGroupResponse.AddMember("LatestVersion", ___string)
-
-	CreateGroupResponse_LatestVersionArn = CreateGroupResponse.AddMember("LatestVersionArn", ___string)
-
-	CreateGroupResponse_Name = CreateGroupResponse.AddMember("Name", ___string)
-
-	CreateGroupVersionRequest_AmznClientToken = CreateGroupVersionRequest.AddMember("AmznClientToken", ___string, &smithytraits.HTTPHeader{Name: "X-Amzn-Client-Token"})
-
-	CreateGroupVersionRequest_ConnectorDefinitionVersionArn = CreateGroupVersionRequest.AddMember("ConnectorDefinitionVersionArn", ___string)
-
-	CreateGroupVersionRequest_CoreDefinitionVersionArn = CreateGroupVersionRequest.AddMember("CoreDefinitionVersionArn", ___string)
-
-	CreateGroupVersionRequest_DeviceDefinitionVersionArn = CreateGroupVersionRequest.AddMember("DeviceDefinitionVersionArn", ___string)
-
-	CreateGroupVersionRequest_FunctionDefinitionVersionArn = CreateGroupVersionRequest.AddMember("FunctionDefinitionVersionArn", ___string)
-
-	CreateGroupVersionRequest_GroupId = CreateGroupVersionRequest.AddMember("GroupId", ___string, &smithytraits.HTTPLabel{})
-
-	CreateGroupVersionRequest_LoggerDefinitionVersionArn = CreateGroupVersionRequest.AddMember("LoggerDefinitionVersionArn", ___string)
-
-	CreateGroupVersionRequest_ResourceDefinitionVersionArn = CreateGroupVersionRequest.AddMember("ResourceDefinitionVersionArn", ___string)
-
-	CreateGroupVersionRequest_SubscriptionDefinitionVersionArn = CreateGroupVersionRequest.AddMember("SubscriptionDefinitionVersionArn", ___string)
-
-	CreateGroupVersionResponse_Arn = CreateGroupVersionResponse.AddMember("Arn", ___string)
-
-	CreateGroupVersionResponse_CreationTimestamp = CreateGroupVersionResponse.AddMember("CreationTimestamp", ___string)
-
-	CreateGroupVersionResponse_Id = CreateGroupVersionResponse.AddMember("Id", ___string)
-
-	CreateGroupVersionResponse_Version = CreateGroupVersionResponse.AddMember("Version", ___string)
-
-	CreateLoggerDefinitionRequest_AmznClientToken = CreateLoggerDefinitionRequest.AddMember("AmznClientToken", ___string, &smithytraits.HTTPHeader{Name: "X-Amzn-Client-Token"})
-
-	CreateLoggerDefinitionRequest_InitialVersion = CreateLoggerDefinitionRequest.AddMember("InitialVersion", LoggerDefinitionVersion)
-
-	CreateLoggerDefinitionRequest_Name = CreateLoggerDefinitionRequest.AddMember("Name", ___string)
-
-	CreateLoggerDefinitionRequest_tags = CreateLoggerDefinitionRequest.AddMember("tags", _Tags)
-
-	CreateLoggerDefinitionResponse_Arn = CreateLoggerDefinitionResponse.AddMember("Arn", ___string)
-
-	CreateLoggerDefinitionResponse_CreationTimestamp = CreateLoggerDefinitionResponse.AddMember("CreationTimestamp", ___string)
-
-	CreateLoggerDefinitionResponse_Id = CreateLoggerDefinitionResponse.AddMember("Id", ___string)
-
-	CreateLoggerDefinitionResponse_LastUpdatedTimestamp = CreateLoggerDefinitionResponse.AddMember("LastUpdatedTimestamp", ___string)
-
-	CreateLoggerDefinitionResponse_LatestVersion = CreateLoggerDefinitionResponse.AddMember("LatestVersion", ___string)
-
-	CreateLoggerDefinitionResponse_LatestVersionArn = CreateLoggerDefinitionResponse.AddMember("LatestVersionArn", ___string)
-
-	CreateLoggerDefinitionResponse_Name = CreateLoggerDefinitionResponse.AddMember("Name", ___string)
-
-	CreateLoggerDefinitionVersionRequest_AmznClientToken = CreateLoggerDefinitionVersionRequest.AddMember("AmznClientToken", ___string, &smithytraits.HTTPHeader{Name: "X-Amzn-Client-Token"})
-
-	CreateLoggerDefinitionVersionRequest_LoggerDefinitionId = CreateLoggerDefinitionVersionRequest.AddMember("LoggerDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	CreateLoggerDefinitionVersionRequest_Loggers = CreateLoggerDefinitionVersionRequest.AddMember("Loggers", ___listOfLogger)
-
-	CreateLoggerDefinitionVersionResponse_Arn = CreateLoggerDefinitionVersionResponse.AddMember("Arn", ___string)
-
-	CreateLoggerDefinitionVersionResponse_CreationTimestamp = CreateLoggerDefinitionVersionResponse.AddMember("CreationTimestamp", ___string)
-
-	CreateLoggerDefinitionVersionResponse_Id = CreateLoggerDefinitionVersionResponse.AddMember("Id", ___string)
-
-	CreateLoggerDefinitionVersionResponse_Version = CreateLoggerDefinitionVersionResponse.AddMember("Version", ___string)
-
-	CreateResourceDefinitionRequest_AmznClientToken = CreateResourceDefinitionRequest.AddMember("AmznClientToken", ___string, &smithytraits.HTTPHeader{Name: "X-Amzn-Client-Token"})
-
-	CreateResourceDefinitionRequest_InitialVersion = CreateResourceDefinitionRequest.AddMember("InitialVersion", ResourceDefinitionVersion)
-
-	CreateResourceDefinitionRequest_Name = CreateResourceDefinitionRequest.AddMember("Name", ___string)
-
-	CreateResourceDefinitionRequest_tags = CreateResourceDefinitionRequest.AddMember("tags", _Tags)
-
-	CreateResourceDefinitionResponse_Arn = CreateResourceDefinitionResponse.AddMember("Arn", ___string)
-
-	CreateResourceDefinitionResponse_CreationTimestamp = CreateResourceDefinitionResponse.AddMember("CreationTimestamp", ___string)
-
-	CreateResourceDefinitionResponse_Id = CreateResourceDefinitionResponse.AddMember("Id", ___string)
-
-	CreateResourceDefinitionResponse_LastUpdatedTimestamp = CreateResourceDefinitionResponse.AddMember("LastUpdatedTimestamp", ___string)
-
-	CreateResourceDefinitionResponse_LatestVersion = CreateResourceDefinitionResponse.AddMember("LatestVersion", ___string)
-
-	CreateResourceDefinitionResponse_LatestVersionArn = CreateResourceDefinitionResponse.AddMember("LatestVersionArn", ___string)
-
-	CreateResourceDefinitionResponse_Name = CreateResourceDefinitionResponse.AddMember("Name", ___string)
-
-	CreateResourceDefinitionVersionRequest_AmznClientToken = CreateResourceDefinitionVersionRequest.AddMember("AmznClientToken", ___string, &smithytraits.HTTPHeader{Name: "X-Amzn-Client-Token"})
-
-	CreateResourceDefinitionVersionRequest_ResourceDefinitionId = CreateResourceDefinitionVersionRequest.AddMember("ResourceDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	CreateResourceDefinitionVersionRequest_Resources = CreateResourceDefinitionVersionRequest.AddMember("Resources", ___listOfResource)
-
-	CreateResourceDefinitionVersionResponse_Arn = CreateResourceDefinitionVersionResponse.AddMember("Arn", ___string)
-
-	CreateResourceDefinitionVersionResponse_CreationTimestamp = CreateResourceDefinitionVersionResponse.AddMember("CreationTimestamp", ___string)
-
-	CreateResourceDefinitionVersionResponse_Id = CreateResourceDefinitionVersionResponse.AddMember("Id", ___string)
-
-	CreateResourceDefinitionVersionResponse_Version = CreateResourceDefinitionVersionResponse.AddMember("Version", ___string)
-
-	CreateSoftwareUpdateJobRequest_AmznClientToken = CreateSoftwareUpdateJobRequest.AddMember("AmznClientToken", ___string, &smithytraits.HTTPHeader{Name: "X-Amzn-Client-Token"})
-
-	CreateSoftwareUpdateJobRequest_S3UrlSignerRole = CreateSoftwareUpdateJobRequest.AddMember("S3UrlSignerRole", _S3UrlSignerRole)
-
-	CreateSoftwareUpdateJobRequest_SoftwareToUpdate = CreateSoftwareUpdateJobRequest.AddMember("SoftwareToUpdate", SoftwareToUpdate)
-
-	CreateSoftwareUpdateJobRequest_UpdateAgentLogLevel = CreateSoftwareUpdateJobRequest.AddMember("UpdateAgentLogLevel", UpdateAgentLogLevel)
-
-	CreateSoftwareUpdateJobRequest_UpdateTargets = CreateSoftwareUpdateJobRequest.AddMember("UpdateTargets", _UpdateTargets)
-
-	CreateSoftwareUpdateJobRequest_UpdateTargetsArchitecture = CreateSoftwareUpdateJobRequest.AddMember("UpdateTargetsArchitecture", UpdateTargetsArchitecture)
-
-	CreateSoftwareUpdateJobRequest_UpdateTargetsOperatingSystem = CreateSoftwareUpdateJobRequest.AddMember("UpdateTargetsOperatingSystem", UpdateTargetsOperatingSystem)
-
-	CreateSoftwareUpdateJobResponse_IotJobArn = CreateSoftwareUpdateJobResponse.AddMember("IotJobArn", ___string)
-
-	CreateSoftwareUpdateJobResponse_IotJobId = CreateSoftwareUpdateJobResponse.AddMember("IotJobId", ___string)
-
-	CreateSoftwareUpdateJobResponse_PlatformSoftwareVersion = CreateSoftwareUpdateJobResponse.AddMember("PlatformSoftwareVersion", ___string)
-
-	CreateSubscriptionDefinitionRequest_AmznClientToken = CreateSubscriptionDefinitionRequest.AddMember("AmznClientToken", ___string, &smithytraits.HTTPHeader{Name: "X-Amzn-Client-Token"})
-
-	CreateSubscriptionDefinitionRequest_InitialVersion = CreateSubscriptionDefinitionRequest.AddMember("InitialVersion", SubscriptionDefinitionVersion)
-
-	CreateSubscriptionDefinitionRequest_Name = CreateSubscriptionDefinitionRequest.AddMember("Name", ___string)
-
-	CreateSubscriptionDefinitionRequest_tags = CreateSubscriptionDefinitionRequest.AddMember("tags", _Tags)
-
-	CreateSubscriptionDefinitionResponse_Arn = CreateSubscriptionDefinitionResponse.AddMember("Arn", ___string)
-
-	CreateSubscriptionDefinitionResponse_CreationTimestamp = CreateSubscriptionDefinitionResponse.AddMember("CreationTimestamp", ___string)
-
-	CreateSubscriptionDefinitionResponse_Id = CreateSubscriptionDefinitionResponse.AddMember("Id", ___string)
-
-	CreateSubscriptionDefinitionResponse_LastUpdatedTimestamp = CreateSubscriptionDefinitionResponse.AddMember("LastUpdatedTimestamp", ___string)
-
-	CreateSubscriptionDefinitionResponse_LatestVersion = CreateSubscriptionDefinitionResponse.AddMember("LatestVersion", ___string)
-
-	CreateSubscriptionDefinitionResponse_LatestVersionArn = CreateSubscriptionDefinitionResponse.AddMember("LatestVersionArn", ___string)
-
-	CreateSubscriptionDefinitionResponse_Name = CreateSubscriptionDefinitionResponse.AddMember("Name", ___string)
-
-	CreateSubscriptionDefinitionVersionRequest_AmznClientToken = CreateSubscriptionDefinitionVersionRequest.AddMember("AmznClientToken", ___string, &smithytraits.HTTPHeader{Name: "X-Amzn-Client-Token"})
-
-	CreateSubscriptionDefinitionVersionRequest_SubscriptionDefinitionId = CreateSubscriptionDefinitionVersionRequest.AddMember("SubscriptionDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	CreateSubscriptionDefinitionVersionRequest_Subscriptions = CreateSubscriptionDefinitionVersionRequest.AddMember("Subscriptions", ___listOfSubscription)
-
-	CreateSubscriptionDefinitionVersionResponse_Arn = CreateSubscriptionDefinitionVersionResponse.AddMember("Arn", ___string)
-
-	CreateSubscriptionDefinitionVersionResponse_CreationTimestamp = CreateSubscriptionDefinitionVersionResponse.AddMember("CreationTimestamp", ___string)
-
-	CreateSubscriptionDefinitionVersionResponse_Id = CreateSubscriptionDefinitionVersionResponse.AddMember("Id", ___string)
-
-	CreateSubscriptionDefinitionVersionResponse_Version = CreateSubscriptionDefinitionVersionResponse.AddMember("Version", ___string)
-
-	DeleteConnectorDefinitionRequest_ConnectorDefinitionId = DeleteConnectorDefinitionRequest.AddMember("ConnectorDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteCoreDefinitionRequest_CoreDefinitionId = DeleteCoreDefinitionRequest.AddMember("CoreDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteDeviceDefinitionRequest_DeviceDefinitionId = DeleteDeviceDefinitionRequest.AddMember("DeviceDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteFunctionDefinitionRequest_FunctionDefinitionId = DeleteFunctionDefinitionRequest.AddMember("FunctionDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteGroupRequest_GroupId = DeleteGroupRequest.AddMember("GroupId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteLoggerDefinitionRequest_LoggerDefinitionId = DeleteLoggerDefinitionRequest.AddMember("LoggerDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteResourceDefinitionRequest_ResourceDefinitionId = DeleteResourceDefinitionRequest.AddMember("ResourceDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	DeleteSubscriptionDefinitionRequest_SubscriptionDefinitionId = DeleteSubscriptionDefinitionRequest.AddMember("SubscriptionDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	DisassociateRoleFromGroupRequest_GroupId = DisassociateRoleFromGroupRequest.AddMember("GroupId", ___string, &smithytraits.HTTPLabel{})
-
-	DisassociateRoleFromGroupResponse_DisassociatedAt = DisassociateRoleFromGroupResponse.AddMember("DisassociatedAt", ___string)
-
-	DisassociateServiceRoleFromAccountResponse_DisassociatedAt = DisassociateServiceRoleFromAccountResponse.AddMember("DisassociatedAt", ___string)
-
-	GetAssociatedRoleRequest_GroupId = GetAssociatedRoleRequest.AddMember("GroupId", ___string, &smithytraits.HTTPLabel{})
-
-	GetAssociatedRoleResponse_AssociatedAt = GetAssociatedRoleResponse.AddMember("AssociatedAt", ___string)
-
-	GetAssociatedRoleResponse_RoleArn = GetAssociatedRoleResponse.AddMember("RoleArn", ___string)
-
-	GetBulkDeploymentStatusRequest_BulkDeploymentId = GetBulkDeploymentStatusRequest.AddMember("BulkDeploymentId", ___string, &smithytraits.HTTPLabel{})
-
-	GetBulkDeploymentStatusResponse_BulkDeploymentMetrics = GetBulkDeploymentStatusResponse.AddMember("BulkDeploymentMetrics", BulkDeploymentMetrics)
-
-	GetBulkDeploymentStatusResponse_BulkDeploymentStatus = GetBulkDeploymentStatusResponse.AddMember("BulkDeploymentStatus", BulkDeploymentStatus)
-
-	GetBulkDeploymentStatusResponse_CreatedAt = GetBulkDeploymentStatusResponse.AddMember("CreatedAt", ___string)
-
-	GetBulkDeploymentStatusResponse_ErrorDetails = GetBulkDeploymentStatusResponse.AddMember("ErrorDetails", _ErrorDetails)
-
-	GetBulkDeploymentStatusResponse_ErrorMessage = GetBulkDeploymentStatusResponse.AddMember("ErrorMessage", ___string)
-
-	GetBulkDeploymentStatusResponse_tags = GetBulkDeploymentStatusResponse.AddMember("tags", _Tags)
-
-	GetConnectivityInfoRequest_ThingName = GetConnectivityInfoRequest.AddMember("ThingName", ___string, &smithytraits.HTTPLabel{})
-
-	GetConnectivityInfoResponse_ConnectivityInfo = GetConnectivityInfoResponse.AddMember("ConnectivityInfo", ___listOfConnectivityInfo)
-
-	GetConnectivityInfoResponse_Message = GetConnectivityInfoResponse.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	GetConnectorDefinitionRequest_ConnectorDefinitionId = GetConnectorDefinitionRequest.AddMember("ConnectorDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	GetConnectorDefinitionResponse_Arn = GetConnectorDefinitionResponse.AddMember("Arn", ___string)
-
-	GetConnectorDefinitionResponse_CreationTimestamp = GetConnectorDefinitionResponse.AddMember("CreationTimestamp", ___string)
-
-	GetConnectorDefinitionResponse_Id = GetConnectorDefinitionResponse.AddMember("Id", ___string)
-
-	GetConnectorDefinitionResponse_LastUpdatedTimestamp = GetConnectorDefinitionResponse.AddMember("LastUpdatedTimestamp", ___string)
-
-	GetConnectorDefinitionResponse_LatestVersion = GetConnectorDefinitionResponse.AddMember("LatestVersion", ___string)
-
-	GetConnectorDefinitionResponse_LatestVersionArn = GetConnectorDefinitionResponse.AddMember("LatestVersionArn", ___string)
-
-	GetConnectorDefinitionResponse_Name = GetConnectorDefinitionResponse.AddMember("Name", ___string)
-
-	GetConnectorDefinitionResponse_tags = GetConnectorDefinitionResponse.AddMember("tags", _Tags)
-
-	GetConnectorDefinitionVersionRequest_ConnectorDefinitionId = GetConnectorDefinitionVersionRequest.AddMember("ConnectorDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	GetConnectorDefinitionVersionRequest_ConnectorDefinitionVersionId = GetConnectorDefinitionVersionRequest.AddMember("ConnectorDefinitionVersionId", ___string, &smithytraits.HTTPLabel{})
-
-	GetConnectorDefinitionVersionRequest_NextToken = GetConnectorDefinitionVersionRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	GetConnectorDefinitionVersionResponse_Arn = GetConnectorDefinitionVersionResponse.AddMember("Arn", ___string)
-
-	GetConnectorDefinitionVersionResponse_CreationTimestamp = GetConnectorDefinitionVersionResponse.AddMember("CreationTimestamp", ___string)
-
-	GetConnectorDefinitionVersionResponse_Definition = GetConnectorDefinitionVersionResponse.AddMember("Definition", ConnectorDefinitionVersion)
-
-	GetConnectorDefinitionVersionResponse_Id = GetConnectorDefinitionVersionResponse.AddMember("Id", ___string)
-
-	GetConnectorDefinitionVersionResponse_NextToken = GetConnectorDefinitionVersionResponse.AddMember("NextToken", ___string)
-
-	GetConnectorDefinitionVersionResponse_Version = GetConnectorDefinitionVersionResponse.AddMember("Version", ___string)
-
-	GetCoreDefinitionRequest_CoreDefinitionId = GetCoreDefinitionRequest.AddMember("CoreDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	GetCoreDefinitionResponse_Arn = GetCoreDefinitionResponse.AddMember("Arn", ___string)
-
-	GetCoreDefinitionResponse_CreationTimestamp = GetCoreDefinitionResponse.AddMember("CreationTimestamp", ___string)
-
-	GetCoreDefinitionResponse_Id = GetCoreDefinitionResponse.AddMember("Id", ___string)
-
-	GetCoreDefinitionResponse_LastUpdatedTimestamp = GetCoreDefinitionResponse.AddMember("LastUpdatedTimestamp", ___string)
-
-	GetCoreDefinitionResponse_LatestVersion = GetCoreDefinitionResponse.AddMember("LatestVersion", ___string)
-
-	GetCoreDefinitionResponse_LatestVersionArn = GetCoreDefinitionResponse.AddMember("LatestVersionArn", ___string)
-
-	GetCoreDefinitionResponse_Name = GetCoreDefinitionResponse.AddMember("Name", ___string)
-
-	GetCoreDefinitionResponse_tags = GetCoreDefinitionResponse.AddMember("tags", _Tags)
-
-	GetCoreDefinitionVersionRequest_CoreDefinitionId = GetCoreDefinitionVersionRequest.AddMember("CoreDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	GetCoreDefinitionVersionRequest_CoreDefinitionVersionId = GetCoreDefinitionVersionRequest.AddMember("CoreDefinitionVersionId", ___string, &smithytraits.HTTPLabel{})
-
-	GetCoreDefinitionVersionResponse_Arn = GetCoreDefinitionVersionResponse.AddMember("Arn", ___string)
-
-	GetCoreDefinitionVersionResponse_CreationTimestamp = GetCoreDefinitionVersionResponse.AddMember("CreationTimestamp", ___string)
-
-	GetCoreDefinitionVersionResponse_Definition = GetCoreDefinitionVersionResponse.AddMember("Definition", CoreDefinitionVersion)
-
-	GetCoreDefinitionVersionResponse_Id = GetCoreDefinitionVersionResponse.AddMember("Id", ___string)
-
-	GetCoreDefinitionVersionResponse_NextToken = GetCoreDefinitionVersionResponse.AddMember("NextToken", ___string)
-
-	GetCoreDefinitionVersionResponse_Version = GetCoreDefinitionVersionResponse.AddMember("Version", ___string)
-
-	GetDeploymentStatusRequest_DeploymentId = GetDeploymentStatusRequest.AddMember("DeploymentId", ___string, &smithytraits.HTTPLabel{})
-
-	GetDeploymentStatusRequest_GroupId = GetDeploymentStatusRequest.AddMember("GroupId", ___string, &smithytraits.HTTPLabel{})
-
-	GetDeploymentStatusResponse_DeploymentStatus = GetDeploymentStatusResponse.AddMember("DeploymentStatus", ___string)
-
-	GetDeploymentStatusResponse_DeploymentType = GetDeploymentStatusResponse.AddMember("DeploymentType", DeploymentType)
-
-	GetDeploymentStatusResponse_ErrorDetails = GetDeploymentStatusResponse.AddMember("ErrorDetails", _ErrorDetails)
-
-	GetDeploymentStatusResponse_ErrorMessage = GetDeploymentStatusResponse.AddMember("ErrorMessage", ___string)
-
-	GetDeploymentStatusResponse_UpdatedAt = GetDeploymentStatusResponse.AddMember("UpdatedAt", ___string)
-
-	GetDeviceDefinitionRequest_DeviceDefinitionId = GetDeviceDefinitionRequest.AddMember("DeviceDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	GetDeviceDefinitionResponse_Arn = GetDeviceDefinitionResponse.AddMember("Arn", ___string)
-
-	GetDeviceDefinitionResponse_CreationTimestamp = GetDeviceDefinitionResponse.AddMember("CreationTimestamp", ___string)
-
-	GetDeviceDefinitionResponse_Id = GetDeviceDefinitionResponse.AddMember("Id", ___string)
-
-	GetDeviceDefinitionResponse_LastUpdatedTimestamp = GetDeviceDefinitionResponse.AddMember("LastUpdatedTimestamp", ___string)
-
-	GetDeviceDefinitionResponse_LatestVersion = GetDeviceDefinitionResponse.AddMember("LatestVersion", ___string)
-
-	GetDeviceDefinitionResponse_LatestVersionArn = GetDeviceDefinitionResponse.AddMember("LatestVersionArn", ___string)
-
-	GetDeviceDefinitionResponse_Name = GetDeviceDefinitionResponse.AddMember("Name", ___string)
-
-	GetDeviceDefinitionResponse_tags = GetDeviceDefinitionResponse.AddMember("tags", _Tags)
-
-	GetDeviceDefinitionVersionRequest_DeviceDefinitionId = GetDeviceDefinitionVersionRequest.AddMember("DeviceDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	GetDeviceDefinitionVersionRequest_DeviceDefinitionVersionId = GetDeviceDefinitionVersionRequest.AddMember("DeviceDefinitionVersionId", ___string, &smithytraits.HTTPLabel{})
-
-	GetDeviceDefinitionVersionRequest_NextToken = GetDeviceDefinitionVersionRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	GetDeviceDefinitionVersionResponse_Arn = GetDeviceDefinitionVersionResponse.AddMember("Arn", ___string)
-
-	GetDeviceDefinitionVersionResponse_CreationTimestamp = GetDeviceDefinitionVersionResponse.AddMember("CreationTimestamp", ___string)
-
-	GetDeviceDefinitionVersionResponse_Definition = GetDeviceDefinitionVersionResponse.AddMember("Definition", DeviceDefinitionVersion)
-
-	GetDeviceDefinitionVersionResponse_Id = GetDeviceDefinitionVersionResponse.AddMember("Id", ___string)
-
-	GetDeviceDefinitionVersionResponse_NextToken = GetDeviceDefinitionVersionResponse.AddMember("NextToken", ___string)
-
-	GetDeviceDefinitionVersionResponse_Version = GetDeviceDefinitionVersionResponse.AddMember("Version", ___string)
-
-	GetFunctionDefinitionRequest_FunctionDefinitionId = GetFunctionDefinitionRequest.AddMember("FunctionDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	GetFunctionDefinitionResponse_Arn = GetFunctionDefinitionResponse.AddMember("Arn", ___string)
-
-	GetFunctionDefinitionResponse_CreationTimestamp = GetFunctionDefinitionResponse.AddMember("CreationTimestamp", ___string)
-
-	GetFunctionDefinitionResponse_Id = GetFunctionDefinitionResponse.AddMember("Id", ___string)
-
-	GetFunctionDefinitionResponse_LastUpdatedTimestamp = GetFunctionDefinitionResponse.AddMember("LastUpdatedTimestamp", ___string)
-
-	GetFunctionDefinitionResponse_LatestVersion = GetFunctionDefinitionResponse.AddMember("LatestVersion", ___string)
-
-	GetFunctionDefinitionResponse_LatestVersionArn = GetFunctionDefinitionResponse.AddMember("LatestVersionArn", ___string)
-
-	GetFunctionDefinitionResponse_Name = GetFunctionDefinitionResponse.AddMember("Name", ___string)
-
-	GetFunctionDefinitionResponse_tags = GetFunctionDefinitionResponse.AddMember("tags", _Tags)
-
-	GetFunctionDefinitionVersionRequest_FunctionDefinitionId = GetFunctionDefinitionVersionRequest.AddMember("FunctionDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	GetFunctionDefinitionVersionRequest_FunctionDefinitionVersionId = GetFunctionDefinitionVersionRequest.AddMember("FunctionDefinitionVersionId", ___string, &smithytraits.HTTPLabel{})
-
-	GetFunctionDefinitionVersionRequest_NextToken = GetFunctionDefinitionVersionRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	GetFunctionDefinitionVersionResponse_Arn = GetFunctionDefinitionVersionResponse.AddMember("Arn", ___string)
-
-	GetFunctionDefinitionVersionResponse_CreationTimestamp = GetFunctionDefinitionVersionResponse.AddMember("CreationTimestamp", ___string)
-
-	GetFunctionDefinitionVersionResponse_Definition = GetFunctionDefinitionVersionResponse.AddMember("Definition", FunctionDefinitionVersion)
-
-	GetFunctionDefinitionVersionResponse_Id = GetFunctionDefinitionVersionResponse.AddMember("Id", ___string)
-
-	GetFunctionDefinitionVersionResponse_NextToken = GetFunctionDefinitionVersionResponse.AddMember("NextToken", ___string)
-
-	GetFunctionDefinitionVersionResponse_Version = GetFunctionDefinitionVersionResponse.AddMember("Version", ___string)
-
-	GetGroupCertificateAuthorityRequest_CertificateAuthorityId = GetGroupCertificateAuthorityRequest.AddMember("CertificateAuthorityId", ___string, &smithytraits.HTTPLabel{})
-
-	GetGroupCertificateAuthorityRequest_GroupId = GetGroupCertificateAuthorityRequest.AddMember("GroupId", ___string, &smithytraits.HTTPLabel{})
-
-	GetGroupCertificateAuthorityResponse_GroupCertificateAuthorityArn = GetGroupCertificateAuthorityResponse.AddMember("GroupCertificateAuthorityArn", ___string)
-
-	GetGroupCertificateAuthorityResponse_GroupCertificateAuthorityId = GetGroupCertificateAuthorityResponse.AddMember("GroupCertificateAuthorityId", ___string)
-
-	GetGroupCertificateAuthorityResponse_PemEncodedCertificate = GetGroupCertificateAuthorityResponse.AddMember("PemEncodedCertificate", ___string)
-
-	GetGroupCertificateConfigurationRequest_GroupId = GetGroupCertificateConfigurationRequest.AddMember("GroupId", ___string, &smithytraits.HTTPLabel{})
-
-	GetGroupCertificateConfigurationResponse_CertificateAuthorityExpiryInMilliseconds = GetGroupCertificateConfigurationResponse.AddMember("CertificateAuthorityExpiryInMilliseconds", ___string)
-
-	GetGroupCertificateConfigurationResponse_CertificateExpiryInMilliseconds = GetGroupCertificateConfigurationResponse.AddMember("CertificateExpiryInMilliseconds", ___string)
-
-	GetGroupCertificateConfigurationResponse_GroupId = GetGroupCertificateConfigurationResponse.AddMember("GroupId", ___string)
-
-	GetGroupRequest_GroupId = GetGroupRequest.AddMember("GroupId", ___string, &smithytraits.HTTPLabel{})
-
-	GetGroupResponse_Arn = GetGroupResponse.AddMember("Arn", ___string)
-
-	GetGroupResponse_CreationTimestamp = GetGroupResponse.AddMember("CreationTimestamp", ___string)
-
-	GetGroupResponse_Id = GetGroupResponse.AddMember("Id", ___string)
-
-	GetGroupResponse_LastUpdatedTimestamp = GetGroupResponse.AddMember("LastUpdatedTimestamp", ___string)
-
-	GetGroupResponse_LatestVersion = GetGroupResponse.AddMember("LatestVersion", ___string)
-
-	GetGroupResponse_LatestVersionArn = GetGroupResponse.AddMember("LatestVersionArn", ___string)
-
-	GetGroupResponse_Name = GetGroupResponse.AddMember("Name", ___string)
-
-	GetGroupResponse_tags = GetGroupResponse.AddMember("tags", _Tags)
-
-	GetGroupVersionRequest_GroupId = GetGroupVersionRequest.AddMember("GroupId", ___string, &smithytraits.HTTPLabel{})
-
-	GetGroupVersionRequest_GroupVersionId = GetGroupVersionRequest.AddMember("GroupVersionId", ___string, &smithytraits.HTTPLabel{})
-
-	GetGroupVersionResponse_Arn = GetGroupVersionResponse.AddMember("Arn", ___string)
-
-	GetGroupVersionResponse_CreationTimestamp = GetGroupVersionResponse.AddMember("CreationTimestamp", ___string)
-
-	GetGroupVersionResponse_Definition = GetGroupVersionResponse.AddMember("Definition", GroupVersion)
-
-	GetGroupVersionResponse_Id = GetGroupVersionResponse.AddMember("Id", ___string)
-
-	GetGroupVersionResponse_Version = GetGroupVersionResponse.AddMember("Version", ___string)
-
-	GetLoggerDefinitionRequest_LoggerDefinitionId = GetLoggerDefinitionRequest.AddMember("LoggerDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	GetLoggerDefinitionResponse_Arn = GetLoggerDefinitionResponse.AddMember("Arn", ___string)
-
-	GetLoggerDefinitionResponse_CreationTimestamp = GetLoggerDefinitionResponse.AddMember("CreationTimestamp", ___string)
-
-	GetLoggerDefinitionResponse_Id = GetLoggerDefinitionResponse.AddMember("Id", ___string)
-
-	GetLoggerDefinitionResponse_LastUpdatedTimestamp = GetLoggerDefinitionResponse.AddMember("LastUpdatedTimestamp", ___string)
-
-	GetLoggerDefinitionResponse_LatestVersion = GetLoggerDefinitionResponse.AddMember("LatestVersion", ___string)
-
-	GetLoggerDefinitionResponse_LatestVersionArn = GetLoggerDefinitionResponse.AddMember("LatestVersionArn", ___string)
-
-	GetLoggerDefinitionResponse_Name = GetLoggerDefinitionResponse.AddMember("Name", ___string)
-
-	GetLoggerDefinitionResponse_tags = GetLoggerDefinitionResponse.AddMember("tags", _Tags)
-
-	GetLoggerDefinitionVersionRequest_LoggerDefinitionId = GetLoggerDefinitionVersionRequest.AddMember("LoggerDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	GetLoggerDefinitionVersionRequest_LoggerDefinitionVersionId = GetLoggerDefinitionVersionRequest.AddMember("LoggerDefinitionVersionId", ___string, &smithytraits.HTTPLabel{})
-
-	GetLoggerDefinitionVersionRequest_NextToken = GetLoggerDefinitionVersionRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	GetLoggerDefinitionVersionResponse_Arn = GetLoggerDefinitionVersionResponse.AddMember("Arn", ___string)
-
-	GetLoggerDefinitionVersionResponse_CreationTimestamp = GetLoggerDefinitionVersionResponse.AddMember("CreationTimestamp", ___string)
-
-	GetLoggerDefinitionVersionResponse_Definition = GetLoggerDefinitionVersionResponse.AddMember("Definition", LoggerDefinitionVersion)
-
-	GetLoggerDefinitionVersionResponse_Id = GetLoggerDefinitionVersionResponse.AddMember("Id", ___string)
-
-	GetLoggerDefinitionVersionResponse_Version = GetLoggerDefinitionVersionResponse.AddMember("Version", ___string)
-
-	GetResourceDefinitionRequest_ResourceDefinitionId = GetResourceDefinitionRequest.AddMember("ResourceDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	GetResourceDefinitionResponse_Arn = GetResourceDefinitionResponse.AddMember("Arn", ___string)
-
-	GetResourceDefinitionResponse_CreationTimestamp = GetResourceDefinitionResponse.AddMember("CreationTimestamp", ___string)
-
-	GetResourceDefinitionResponse_Id = GetResourceDefinitionResponse.AddMember("Id", ___string)
-
-	GetResourceDefinitionResponse_LastUpdatedTimestamp = GetResourceDefinitionResponse.AddMember("LastUpdatedTimestamp", ___string)
-
-	GetResourceDefinitionResponse_LatestVersion = GetResourceDefinitionResponse.AddMember("LatestVersion", ___string)
-
-	GetResourceDefinitionResponse_LatestVersionArn = GetResourceDefinitionResponse.AddMember("LatestVersionArn", ___string)
-
-	GetResourceDefinitionResponse_Name = GetResourceDefinitionResponse.AddMember("Name", ___string)
-
-	GetResourceDefinitionResponse_tags = GetResourceDefinitionResponse.AddMember("tags", _Tags)
-
-	GetResourceDefinitionVersionRequest_ResourceDefinitionId = GetResourceDefinitionVersionRequest.AddMember("ResourceDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	GetResourceDefinitionVersionRequest_ResourceDefinitionVersionId = GetResourceDefinitionVersionRequest.AddMember("ResourceDefinitionVersionId", ___string, &smithytraits.HTTPLabel{})
-
-	GetResourceDefinitionVersionResponse_Arn = GetResourceDefinitionVersionResponse.AddMember("Arn", ___string)
-
-	GetResourceDefinitionVersionResponse_CreationTimestamp = GetResourceDefinitionVersionResponse.AddMember("CreationTimestamp", ___string)
-
-	GetResourceDefinitionVersionResponse_Definition = GetResourceDefinitionVersionResponse.AddMember("Definition", ResourceDefinitionVersion)
-
-	GetResourceDefinitionVersionResponse_Id = GetResourceDefinitionVersionResponse.AddMember("Id", ___string)
-
-	GetResourceDefinitionVersionResponse_Version = GetResourceDefinitionVersionResponse.AddMember("Version", ___string)
-
-	GetServiceRoleForAccountResponse_AssociatedAt = GetServiceRoleForAccountResponse.AddMember("AssociatedAt", ___string)
-
-	GetServiceRoleForAccountResponse_RoleArn = GetServiceRoleForAccountResponse.AddMember("RoleArn", ___string)
-
-	GetSubscriptionDefinitionRequest_SubscriptionDefinitionId = GetSubscriptionDefinitionRequest.AddMember("SubscriptionDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	GetSubscriptionDefinitionResponse_Arn = GetSubscriptionDefinitionResponse.AddMember("Arn", ___string)
-
-	GetSubscriptionDefinitionResponse_CreationTimestamp = GetSubscriptionDefinitionResponse.AddMember("CreationTimestamp", ___string)
-
-	GetSubscriptionDefinitionResponse_Id = GetSubscriptionDefinitionResponse.AddMember("Id", ___string)
-
-	GetSubscriptionDefinitionResponse_LastUpdatedTimestamp = GetSubscriptionDefinitionResponse.AddMember("LastUpdatedTimestamp", ___string)
-
-	GetSubscriptionDefinitionResponse_LatestVersion = GetSubscriptionDefinitionResponse.AddMember("LatestVersion", ___string)
-
-	GetSubscriptionDefinitionResponse_LatestVersionArn = GetSubscriptionDefinitionResponse.AddMember("LatestVersionArn", ___string)
-
-	GetSubscriptionDefinitionResponse_Name = GetSubscriptionDefinitionResponse.AddMember("Name", ___string)
-
-	GetSubscriptionDefinitionResponse_tags = GetSubscriptionDefinitionResponse.AddMember("tags", _Tags)
-
-	GetSubscriptionDefinitionVersionRequest_NextToken = GetSubscriptionDefinitionVersionRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	GetSubscriptionDefinitionVersionRequest_SubscriptionDefinitionId = GetSubscriptionDefinitionVersionRequest.AddMember("SubscriptionDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	GetSubscriptionDefinitionVersionRequest_SubscriptionDefinitionVersionId = GetSubscriptionDefinitionVersionRequest.AddMember("SubscriptionDefinitionVersionId", ___string, &smithytraits.HTTPLabel{})
-
-	GetSubscriptionDefinitionVersionResponse_Arn = GetSubscriptionDefinitionVersionResponse.AddMember("Arn", ___string)
-
-	GetSubscriptionDefinitionVersionResponse_CreationTimestamp = GetSubscriptionDefinitionVersionResponse.AddMember("CreationTimestamp", ___string)
-
-	GetSubscriptionDefinitionVersionResponse_Definition = GetSubscriptionDefinitionVersionResponse.AddMember("Definition", SubscriptionDefinitionVersion)
-
-	GetSubscriptionDefinitionVersionResponse_Id = GetSubscriptionDefinitionVersionResponse.AddMember("Id", ___string)
-
-	GetSubscriptionDefinitionVersionResponse_NextToken = GetSubscriptionDefinitionVersionResponse.AddMember("NextToken", ___string)
-
-	GetSubscriptionDefinitionVersionResponse_Version = GetSubscriptionDefinitionVersionResponse.AddMember("Version", ___string)
-
-	GetThingRuntimeConfigurationRequest_ThingName = GetThingRuntimeConfigurationRequest.AddMember("ThingName", ___string, &smithytraits.HTTPLabel{})
-
-	GetThingRuntimeConfigurationResponse_RuntimeConfiguration = GetThingRuntimeConfigurationResponse.AddMember("RuntimeConfiguration", RuntimeConfiguration)
-
-	ListBulkDeploymentDetailedReportsRequest_BulkDeploymentId = ListBulkDeploymentDetailedReportsRequest.AddMember("BulkDeploymentId", ___string, &smithytraits.HTTPLabel{})
-
-	ListBulkDeploymentDetailedReportsRequest_MaxResults = ListBulkDeploymentDetailedReportsRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListBulkDeploymentDetailedReportsRequest_NextToken = ListBulkDeploymentDetailedReportsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListBulkDeploymentDetailedReportsResponse_Deployments = ListBulkDeploymentDetailedReportsResponse.AddMember("Deployments", _BulkDeploymentResults)
-
-	ListBulkDeploymentDetailedReportsResponse_NextToken = ListBulkDeploymentDetailedReportsResponse.AddMember("NextToken", ___string)
-
-	ListBulkDeploymentsRequest_MaxResults = ListBulkDeploymentsRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListBulkDeploymentsRequest_NextToken = ListBulkDeploymentsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListBulkDeploymentsResponse_BulkDeployments = ListBulkDeploymentsResponse.AddMember("BulkDeployments", _BulkDeployments)
-
-	ListBulkDeploymentsResponse_NextToken = ListBulkDeploymentsResponse.AddMember("NextToken", ___string)
-
-	ListConnectorDefinitionsRequest_MaxResults = ListConnectorDefinitionsRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListConnectorDefinitionsRequest_NextToken = ListConnectorDefinitionsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListConnectorDefinitionsResponse_Definitions = ListConnectorDefinitionsResponse.AddMember("Definitions", ___listOfDefinitionInformation)
-
-	ListConnectorDefinitionsResponse_NextToken = ListConnectorDefinitionsResponse.AddMember("NextToken", ___string)
-
-	ListConnectorDefinitionVersionsRequest_ConnectorDefinitionId = ListConnectorDefinitionVersionsRequest.AddMember("ConnectorDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	ListConnectorDefinitionVersionsRequest_MaxResults = ListConnectorDefinitionVersionsRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListConnectorDefinitionVersionsRequest_NextToken = ListConnectorDefinitionVersionsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListConnectorDefinitionVersionsResponse_NextToken = ListConnectorDefinitionVersionsResponse.AddMember("NextToken", ___string)
-
-	ListConnectorDefinitionVersionsResponse_Versions = ListConnectorDefinitionVersionsResponse.AddMember("Versions", ___listOfVersionInformation)
-
-	ListCoreDefinitionsRequest_MaxResults = ListCoreDefinitionsRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListCoreDefinitionsRequest_NextToken = ListCoreDefinitionsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListCoreDefinitionsResponse_Definitions = ListCoreDefinitionsResponse.AddMember("Definitions", ___listOfDefinitionInformation)
-
-	ListCoreDefinitionsResponse_NextToken = ListCoreDefinitionsResponse.AddMember("NextToken", ___string)
-
-	ListCoreDefinitionVersionsRequest_CoreDefinitionId = ListCoreDefinitionVersionsRequest.AddMember("CoreDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	ListCoreDefinitionVersionsRequest_MaxResults = ListCoreDefinitionVersionsRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListCoreDefinitionVersionsRequest_NextToken = ListCoreDefinitionVersionsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListCoreDefinitionVersionsResponse_NextToken = ListCoreDefinitionVersionsResponse.AddMember("NextToken", ___string)
-
-	ListCoreDefinitionVersionsResponse_Versions = ListCoreDefinitionVersionsResponse.AddMember("Versions", ___listOfVersionInformation)
-
-	ListDeploymentsRequest_GroupId = ListDeploymentsRequest.AddMember("GroupId", ___string, &smithytraits.HTTPLabel{})
-
-	ListDeploymentsRequest_MaxResults = ListDeploymentsRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListDeploymentsRequest_NextToken = ListDeploymentsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListDeploymentsResponse_Deployments = ListDeploymentsResponse.AddMember("Deployments", _Deployments)
-
-	ListDeploymentsResponse_NextToken = ListDeploymentsResponse.AddMember("NextToken", ___string)
-
-	ListDeviceDefinitionsRequest_MaxResults = ListDeviceDefinitionsRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListDeviceDefinitionsRequest_NextToken = ListDeviceDefinitionsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListDeviceDefinitionsResponse_Definitions = ListDeviceDefinitionsResponse.AddMember("Definitions", ___listOfDefinitionInformation)
-
-	ListDeviceDefinitionsResponse_NextToken = ListDeviceDefinitionsResponse.AddMember("NextToken", ___string)
-
-	ListDeviceDefinitionVersionsRequest_DeviceDefinitionId = ListDeviceDefinitionVersionsRequest.AddMember("DeviceDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	ListDeviceDefinitionVersionsRequest_MaxResults = ListDeviceDefinitionVersionsRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListDeviceDefinitionVersionsRequest_NextToken = ListDeviceDefinitionVersionsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListDeviceDefinitionVersionsResponse_NextToken = ListDeviceDefinitionVersionsResponse.AddMember("NextToken", ___string)
-
-	ListDeviceDefinitionVersionsResponse_Versions = ListDeviceDefinitionVersionsResponse.AddMember("Versions", ___listOfVersionInformation)
-
-	ListFunctionDefinitionsRequest_MaxResults = ListFunctionDefinitionsRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListFunctionDefinitionsRequest_NextToken = ListFunctionDefinitionsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListFunctionDefinitionsResponse_Definitions = ListFunctionDefinitionsResponse.AddMember("Definitions", ___listOfDefinitionInformation)
-
-	ListFunctionDefinitionsResponse_NextToken = ListFunctionDefinitionsResponse.AddMember("NextToken", ___string)
-
-	ListFunctionDefinitionVersionsRequest_FunctionDefinitionId = ListFunctionDefinitionVersionsRequest.AddMember("FunctionDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	ListFunctionDefinitionVersionsRequest_MaxResults = ListFunctionDefinitionVersionsRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListFunctionDefinitionVersionsRequest_NextToken = ListFunctionDefinitionVersionsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListFunctionDefinitionVersionsResponse_NextToken = ListFunctionDefinitionVersionsResponse.AddMember("NextToken", ___string)
-
-	ListFunctionDefinitionVersionsResponse_Versions = ListFunctionDefinitionVersionsResponse.AddMember("Versions", ___listOfVersionInformation)
-
-	ListGroupCertificateAuthoritiesRequest_GroupId = ListGroupCertificateAuthoritiesRequest.AddMember("GroupId", ___string, &smithytraits.HTTPLabel{})
-
-	ListGroupCertificateAuthoritiesResponse_GroupCertificateAuthorities = ListGroupCertificateAuthoritiesResponse.AddMember("GroupCertificateAuthorities", ___listOfGroupCertificateAuthorityProperties)
-
-	ListGroupsRequest_MaxResults = ListGroupsRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListGroupsRequest_NextToken = ListGroupsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListGroupsResponse_Groups = ListGroupsResponse.AddMember("Groups", ___listOfGroupInformation)
-
-	ListGroupsResponse_NextToken = ListGroupsResponse.AddMember("NextToken", ___string)
-
-	ListGroupVersionsRequest_GroupId = ListGroupVersionsRequest.AddMember("GroupId", ___string, &smithytraits.HTTPLabel{})
-
-	ListGroupVersionsRequest_MaxResults = ListGroupVersionsRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListGroupVersionsRequest_NextToken = ListGroupVersionsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListGroupVersionsResponse_NextToken = ListGroupVersionsResponse.AddMember("NextToken", ___string)
-
-	ListGroupVersionsResponse_Versions = ListGroupVersionsResponse.AddMember("Versions", ___listOfVersionInformation)
-
-	ListLoggerDefinitionsRequest_MaxResults = ListLoggerDefinitionsRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListLoggerDefinitionsRequest_NextToken = ListLoggerDefinitionsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListLoggerDefinitionsResponse_Definitions = ListLoggerDefinitionsResponse.AddMember("Definitions", ___listOfDefinitionInformation)
-
-	ListLoggerDefinitionsResponse_NextToken = ListLoggerDefinitionsResponse.AddMember("NextToken", ___string)
-
-	ListLoggerDefinitionVersionsRequest_LoggerDefinitionId = ListLoggerDefinitionVersionsRequest.AddMember("LoggerDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	ListLoggerDefinitionVersionsRequest_MaxResults = ListLoggerDefinitionVersionsRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListLoggerDefinitionVersionsRequest_NextToken = ListLoggerDefinitionVersionsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListLoggerDefinitionVersionsResponse_NextToken = ListLoggerDefinitionVersionsResponse.AddMember("NextToken", ___string)
-
-	ListLoggerDefinitionVersionsResponse_Versions = ListLoggerDefinitionVersionsResponse.AddMember("Versions", ___listOfVersionInformation)
-
-	ListResourceDefinitionsRequest_MaxResults = ListResourceDefinitionsRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListResourceDefinitionsRequest_NextToken = ListResourceDefinitionsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListResourceDefinitionsResponse_Definitions = ListResourceDefinitionsResponse.AddMember("Definitions", ___listOfDefinitionInformation)
-
-	ListResourceDefinitionsResponse_NextToken = ListResourceDefinitionsResponse.AddMember("NextToken", ___string)
-
-	ListResourceDefinitionVersionsRequest_MaxResults = ListResourceDefinitionVersionsRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListResourceDefinitionVersionsRequest_NextToken = ListResourceDefinitionVersionsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListResourceDefinitionVersionsRequest_ResourceDefinitionId = ListResourceDefinitionVersionsRequest.AddMember("ResourceDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	ListResourceDefinitionVersionsResponse_NextToken = ListResourceDefinitionVersionsResponse.AddMember("NextToken", ___string)
-
-	ListResourceDefinitionVersionsResponse_Versions = ListResourceDefinitionVersionsResponse.AddMember("Versions", ___listOfVersionInformation)
-
-	ListSubscriptionDefinitionsRequest_MaxResults = ListSubscriptionDefinitionsRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListSubscriptionDefinitionsRequest_NextToken = ListSubscriptionDefinitionsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListSubscriptionDefinitionsResponse_Definitions = ListSubscriptionDefinitionsResponse.AddMember("Definitions", ___listOfDefinitionInformation)
-
-	ListSubscriptionDefinitionsResponse_NextToken = ListSubscriptionDefinitionsResponse.AddMember("NextToken", ___string)
-
-	ListSubscriptionDefinitionVersionsRequest_MaxResults = ListSubscriptionDefinitionVersionsRequest.AddMember("MaxResults", ___string, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListSubscriptionDefinitionVersionsRequest_NextToken = ListSubscriptionDefinitionVersionsRequest.AddMember("NextToken", ___string, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListSubscriptionDefinitionVersionsRequest_SubscriptionDefinitionId = ListSubscriptionDefinitionVersionsRequest.AddMember("SubscriptionDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	ListSubscriptionDefinitionVersionsResponse_NextToken = ListSubscriptionDefinitionVersionsResponse.AddMember("NextToken", ___string)
-
-	ListSubscriptionDefinitionVersionsResponse_Versions = ListSubscriptionDefinitionVersionsResponse.AddMember("Versions", ___listOfVersionInformation)
-
-	ListTagsForResourceRequest_ResourceArn = ListTagsForResourceRequest.AddMember("ResourceArn", ___string, &smithytraits.HTTPLabel{})
-
-	ListTagsForResourceResponse_tags = ListTagsForResourceResponse.AddMember("tags", _Tags)
-
-	ResetDeploymentsRequest_AmznClientToken = ResetDeploymentsRequest.AddMember("AmznClientToken", ___string, &smithytraits.HTTPHeader{Name: "X-Amzn-Client-Token"})
-
-	ResetDeploymentsRequest_Force = ResetDeploymentsRequest.AddMember("Force", ___boolean)
-
-	ResetDeploymentsRequest_GroupId = ResetDeploymentsRequest.AddMember("GroupId", ___string, &smithytraits.HTTPLabel{})
-
-	ResetDeploymentsResponse_DeploymentArn = ResetDeploymentsResponse.AddMember("DeploymentArn", ___string)
-
-	ResetDeploymentsResponse_DeploymentId = ResetDeploymentsResponse.AddMember("DeploymentId", ___string)
-
-	StartBulkDeploymentRequest_AmznClientToken = StartBulkDeploymentRequest.AddMember("AmznClientToken", ___string, &smithytraits.HTTPHeader{Name: "X-Amzn-Client-Token"})
-
-	StartBulkDeploymentRequest_ExecutionRoleArn = StartBulkDeploymentRequest.AddMember("ExecutionRoleArn", ___string)
-
-	StartBulkDeploymentRequest_InputFileUri = StartBulkDeploymentRequest.AddMember("InputFileUri", ___string)
-
-	StartBulkDeploymentRequest_tags = StartBulkDeploymentRequest.AddMember("tags", _Tags)
-
-	StartBulkDeploymentResponse_BulkDeploymentArn = StartBulkDeploymentResponse.AddMember("BulkDeploymentArn", ___string)
-
-	StartBulkDeploymentResponse_BulkDeploymentId = StartBulkDeploymentResponse.AddMember("BulkDeploymentId", ___string)
-
-	StopBulkDeploymentRequest_BulkDeploymentId = StopBulkDeploymentRequest.AddMember("BulkDeploymentId", ___string, &smithytraits.HTTPLabel{})
-
-	TagResourceRequest_ResourceArn = TagResourceRequest.AddMember("ResourceArn", ___string, &smithytraits.HTTPLabel{})
-
-	TagResourceRequest_tags = TagResourceRequest.AddMember("tags", _Tags)
-
-	UntagResourceRequest_ResourceArn = UntagResourceRequest.AddMember("ResourceArn", ___string, &smithytraits.HTTPLabel{})
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", ___listOf__string, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdateConnectivityInfoRequest_ConnectivityInfo = UpdateConnectivityInfoRequest.AddMember("ConnectivityInfo", ___listOfConnectivityInfo)
-
-	UpdateConnectivityInfoRequest_ThingName = UpdateConnectivityInfoRequest.AddMember("ThingName", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateConnectivityInfoResponse_Message = UpdateConnectivityInfoResponse.AddMember("Message", ___string, &smithytraits.JSONName{Name: "message"})
-
-	UpdateConnectivityInfoResponse_Version = UpdateConnectivityInfoResponse.AddMember("Version", ___string)
-
-	UpdateConnectorDefinitionRequest_ConnectorDefinitionId = UpdateConnectorDefinitionRequest.AddMember("ConnectorDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateConnectorDefinitionRequest_Name = UpdateConnectorDefinitionRequest.AddMember("Name", ___string)
-
-	UpdateCoreDefinitionRequest_CoreDefinitionId = UpdateCoreDefinitionRequest.AddMember("CoreDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateCoreDefinitionRequest_Name = UpdateCoreDefinitionRequest.AddMember("Name", ___string)
-
-	UpdateDeviceDefinitionRequest_DeviceDefinitionId = UpdateDeviceDefinitionRequest.AddMember("DeviceDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateDeviceDefinitionRequest_Name = UpdateDeviceDefinitionRequest.AddMember("Name", ___string)
-
-	UpdateFunctionDefinitionRequest_FunctionDefinitionId = UpdateFunctionDefinitionRequest.AddMember("FunctionDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateFunctionDefinitionRequest_Name = UpdateFunctionDefinitionRequest.AddMember("Name", ___string)
-
-	UpdateGroupCertificateConfigurationRequest_CertificateExpiryInMilliseconds = UpdateGroupCertificateConfigurationRequest.AddMember("CertificateExpiryInMilliseconds", ___string)
-
-	UpdateGroupCertificateConfigurationRequest_GroupId = UpdateGroupCertificateConfigurationRequest.AddMember("GroupId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateGroupCertificateConfigurationResponse_CertificateAuthorityExpiryInMilliseconds = UpdateGroupCertificateConfigurationResponse.AddMember("CertificateAuthorityExpiryInMilliseconds", ___string)
-
-	UpdateGroupCertificateConfigurationResponse_CertificateExpiryInMilliseconds = UpdateGroupCertificateConfigurationResponse.AddMember("CertificateExpiryInMilliseconds", ___string)
-
-	UpdateGroupCertificateConfigurationResponse_GroupId = UpdateGroupCertificateConfigurationResponse.AddMember("GroupId", ___string)
-
-	UpdateGroupRequest_GroupId = UpdateGroupRequest.AddMember("GroupId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateGroupRequest_Name = UpdateGroupRequest.AddMember("Name", ___string)
-
-	UpdateLoggerDefinitionRequest_LoggerDefinitionId = UpdateLoggerDefinitionRequest.AddMember("LoggerDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateLoggerDefinitionRequest_Name = UpdateLoggerDefinitionRequest.AddMember("Name", ___string)
-
-	UpdateResourceDefinitionRequest_Name = UpdateResourceDefinitionRequest.AddMember("Name", ___string)
-
-	UpdateResourceDefinitionRequest_ResourceDefinitionId = UpdateResourceDefinitionRequest.AddMember("ResourceDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateSubscriptionDefinitionRequest_Name = UpdateSubscriptionDefinitionRequest.AddMember("Name", ___string)
-
-	UpdateSubscriptionDefinitionRequest_SubscriptionDefinitionId = UpdateSubscriptionDefinitionRequest.AddMember("SubscriptionDefinitionId", ___string, &smithytraits.HTTPLabel{})
-
-	UpdateThingRuntimeConfigurationRequest_TelemetryConfiguration = UpdateThingRuntimeConfigurationRequest.AddMember("TelemetryConfiguration", TelemetryConfigurationUpdate)
-
-	UpdateThingRuntimeConfigurationRequest_ThingName = UpdateThingRuntimeConfigurationRequest.AddMember("ThingName", ___string, &smithytraits.HTTPLabel{})
-
+const ns = "com.amazonaws.greengrass"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eEObO,
+	eF3E3,
+	eFugS,
+	eqclh,
+	efYTp,
+	ekOwF,
+	eDay4,
+	ee0Km,
+	el4xv,
+	eF7Ju,
+	eMYyL,
+	ePU5s,
+	ejmLm,
+	edJnU,
+	eVNHt,
+	elf8A,
+	enMEp,
+	e0o7X,
+	ew5N7,
+	e60Wi,
+	eZRtk,
+	ecd8O,
+	eif8g,
+	eSq90,
+	eJ33q,
+	ebPfK,
+	eDM07,
+	etj6o,
+	eaj63,
+	eFzSb,
+	ezd3W,
+	eiD80,
+	ef1C7,
+	eTLRM,
+	eswpG,
+	exuEl,
+	eKkqw,
+	eQgVZ,
+	e95Om,
+	ePUCJ,
+	enOzX,
+	eXfAo,
+	emRjR,
+	ed5st,
+	e2YkQ,
+	ewJrD,
+	eEAV0,
+	eTw9l,
+	esPoP,
+	emUzx,
+	eEyme,
+	e84RU,
+	ePeCW,
+	eKSq3,
+	eLEqO,
+	eV1Sa,
+	emH1M,
+	eQLxY,
+	ecH27,
+	e2aFD,
+	e3st8,
+	eFl4J,
+	earhW,
+	eCBCM,
+	eCHfS,
+	eE5mW,
+	eIbTs,
+	eS8kT,
+	eux8k,
+	ez2In,
+	eDnC8,
+	enFvO,
+	eonUC,
+	eLDku,
+	exkKR,
+	eM9Sf,
+	ebTOV,
+	e2TUh,
+	e3rcV,
+	eTF9d,
+	edZFM,
+	eDbW7,
+	eNF7V,
+	e6hvG,
+	e6Gbp,
+	eM8fl,
+	en7Qa,
+	eJbLM,
+	eNadM,
+	e4VIz,
+	ewden,
+	eY0I4,
+	eHIH5,
+	ezBjx,
+	eJ8LX,
+	eBfkx, e9UHn,
+	e0rZB, ecc4C,
+	eIIiV, eZhIv,
+	e41th, ekz72,
+	e4sog, eejHd,
+	e5hDw, eTPof,
+	ec5dM, egN9a,
+	eW9aN, e1Epf,
+	eukEM, etpJH,
+	euHDj, ee9Pf,
+	es3ME, eOC5h,
+	eLy3J, eYs1G,
+	e3Os9, eWU2l,
+	eY9dm, epV43,
+	eV5ao, egqVe, ebR6w,
+	eoC68,
+	efMKj, eXhSf, eAEtf,
+	eUJN1, elUPQ, eo5JC, efZCK,
+	eX3WY, eO9nL, eE36q, eEX0v,
+	eS1sv, eku6s, e69Vp, epFVq, eD5Rp, eSdU4, eKkdO, ehRO2, eP8u5,
+	esJE5, e1S6w,
+	eI5DK, etxTL,
+	eYT8T, e4MEw, efcuR, eWxC3, e7lpH, eN8Oh, eTuRp,
+	eesk4, eA9p3, e5kHz,
+	eMe8D, ekn13, eTkPC, eQe6O, eSpyR,
+	epWVN, eWWJX, e77TD, ejwXa,
+	eTDy9, edcFY,
+	ehgXG, edzJR, eQDj2, eBmST, ePcXz,
+	eVCO4, eXIDJ,
+	eBoOt, ejHrt, exigy, e5qsM, ekAkn, e5qe9, eYUvF, eTQm1, ez0xz,
+	eIRM9, eu8lb, eZyCN, eYXpi, eO2ax, eSjCK,
+	eiCez, eWDJy,
+	e1MY9, emCut, eahLt, erdEa, eW6tt,
+	eESkr, eRKqu, eDnPT, esO1d, elBET,
+	ehXZ9, esc7C,
+	eSNys, eyUaZ, ek8NW,
+	eIqub, eV89Q, eGzoj,
+	ex57A, eW9wS,
+	eZwlv, ehfDB, elxry, eeZEP,
+	eRMn8, evDUy, ecV6E, e86EQ, e5SQb, edceY, eiPW0, ed14T, ek6iQ,
+	eZahl, ej5uc, egGcr, eekhW, eLI1x,
+	eenBl, eZW66,
+	eu3Hx, eME93, eFxPY,
+	er0me, eaNzH, ewlG9,
+	eTHl9, evRrT, ezf3g,
+	eeax2, eYsQe, eaW7H,
+	eh9ON, es2NH, emUh5,
+	eergM, ehNFX, eEShL,
+	eCsJQ, erNFq, eQgvi, ewi8x, eHcZN, eOfcS, eRP0x, e53ho,
+	eBRQN, eIhgw, eb3Mp,
+	evuli, eaz3b, ex9zH, ehzcr, ea1oi, ewkgp, eialn, eVarJ,
+	eZcOk, eDxrg, eBb3j,
+	eftk7, eqwTE, eMpmH,
+	e3KBN, e4f79, ezfqJ, e9bOt,
+	eCV62, eRuft, ed0zC, eCfij, e0ALW, eFvzl,
+	eta7N, e4jdj, ets2d,
+	eirI2, erCQp,
+	e3kWQ, eH4Y8, eRAn1, es7qO, ecECa, e3DNp,
+	eos0w, eybAL, erQx2,
+	eKCmR, e9YM1, e7WJN,
+	eUqyo, euRvq, eKhWT, ezjeA,
+	em8ht, eAiSp, eKhOU,
+	efyaw, efP3K, e1Z5W, eZjRS, ejbpN, eE2Mk,
+	esY4t, eAb3Z,
+	eaoRl, eiuwN, eaKOy,
+	e9wXD, eeTx6,
+	eGf5g, edFvb, egGAK, ejMCN,
+	eQQoO,
+	egG2C, eNKjM, eZAtw, ehjox,
+	eFSFc, eT92d, ev29M,
+	eZYNC, e3iAj, eMCIa,
+	eBSvj, e9nlo, eI5iv, eGO34, eEt6y,
+	eAtVq, ef2cd,
+	eoKcR, eprvF, edVqP,
+	e79yN, eay4A, e2hMp,
+	e3KZ3, eLBNS, eGkOq,
+	eCuRY, etBGX,
+	ec5Ch, eDcS8, e7EKH, eRY14, eMJtq, edqbw, eGPnY, eASyJ, e3LLx,
+	eSBE8, erNzx,
+	erkxN, ephwE, eK4ID, eNHny, eYVhF,
+	eP7zh, eGRnC, eja8m, ect99, enFQ2,
+	eUf7E, eypYg, epa49, emGF0, e7vjK,
+	eBI92, etUi9, e2ckB,
+	eyKWs, enclY,
+	e5sQB, efJ8B,
+	ecHoU, engkv,
+	elEWn, erZRN, eoo7k, eIkXp, ehcxS,
+	eLogH, eIEg7, eiFaG, emJqe, eWJnh, eyFa4, ep6mb, eQZ9B,
+	eje5W, e1sXl, eXF3w, eFwoW,
+	eWRel, eA3LI, eGfA6, ezh22, eKShn,
+	eavjP, et67k, eYlDN, eEmXo, erQHW,
+	eSuD8, eRtNA, eW8au, ez9jr, enXAQ, eGRtM, esZbE, eoeSL,
+	eCC1I, eQTWV, euRoo, eHgPq,
+	eWA76, e5S6U, eJAy4, ekMi1, epdgn,
+	eyzqx, eOwAO, ec6xZ, eImHs, ezDc3, edC6B,
+	e91e5, eal9m, eLuqL,
+	ecbqx, e00zj, e7pmP, e3CTL, ep5FJ,
+	exVAQ, eJdEn, ea6x4, eWwpz, enlIG, e9t5P, eURKf, ejVHx,
+	eUgOc, eCKmF, eriI4, eutex,
+	eY4C0, eKgOo, eNlqV, e6cjL, ePbgL,
+	e3Fyb, eWw31, ebRrR, ehLpS, ezXzV,
+	eeGAU, ek6u4, eeTrl, e8YNb, esAmX, e3mMr, eIkLo, eH3mN,
+	ez5p6, eZrL0, e1Edz, eB2Li, epycX,
+	eyxlP, eKOTD, eaEVv, eNiAS, e1AWE,
+	eLGQv, esJAX, egyn0,
+	eBtlV, e7n5N,
+	erbql, eDbT5, e4I81, eNYsr, e8agd,
+	eAymr, eY7o5, eZxZB, epht5, eYK6R, ehdmv, eIi8b, eDhvX,
+	eB9CC, eFmiy, eHIcA, eLhBG, e6sZq, egxU7, eSMl9, eTQcD, eJOwj, eIwE9,
+	e81j7, ecOIj, eog5Z, emf08, eHCLD,
+	eVAjY, eRuUv, eQnOE, ewgKh, e4ZYa,
+	ef3vU, eZfop, eutWv, e8QZv, el4pN, eLNUD, eEurN, ed99b,
+	ehA2M, eikR2, eNlJO, eTQFw,
+	e3S7O, eWt4N, eLSKl, eN6vN, eXNoI,
+	eV3nP, ewylD, ekjbf, egDJ6, eku5B,
+	emGig, elvKb, ej0RH, e2L9g, emyBd, eGgux, eJHjJ, e4Dmg,
+	ekRhB, eehrX, elHvX, efFCd,
+	eCLTI, eB1FR, efYxq, e4Fmm, emU85,
+	e08wF, eE1OD, e6ePJ, eKPvr, eRDEz, eP7NQ, elDKf, epHw4,
+	ejvwL, ePk20, egcy6, ecnmK,
+	eYMcL, e50QL, eiBPx, eUUDT, eBxFA,
+	eeivB, e4SAE, eaSl7, egOXJ, eX8g5, eDyVg, evRoR, epfgK,
+	efveC, eFXME, e0nVK, e1xwZ,
+	ep0MZ, eP7R2, eSu3b, eqiMC, erR1t,
+	eAkiX, e8VgD,
+	eXRxt,
+	ewNqX, e3UqO,
+	eHMjk,
+	eNcd3, eUFd4,
+	esdGX,
+	eYtSl, e2ops,
+	e7jSL,
+	e2WgV, eNgPh,
+	ezyMM,
+	eHb3l, e3VDe,
+	ePuuk,
+	eNOgX, elMD4,
+	ep3P6,
+	eXejf, e4vBb,
+	ek7Ju,
+	egrUS, e9ZbT,
+	e2eSZ, eZtlr,
+	efSND,
+	eZ86O, ezgaE,
+	ejcrh, ezZYN,
+	eFJtm, ek5jd, euAP9,
+	eg1vz, eEcuH,
+	eQdCn, emP0N, eerOl, e23JW, eYfRN, e312F, erbmn,
+	eSshf, ez03P,
+	ehO72, eVcx9, envGH,
+	emoq6, ejysb,
+	ezvAF, eITmi, eBqwW, eM3vY, eyNBB, eT67R, e0zu9, ed9xk, eaP5O,
+	eJyko, epPfo, eEtD9, eyxIT,
+	eVWdB, eklyI, exMqp, eE2lB, ePM5S, e9XTY, e4Rck,
+	e3Y1X, euhdi,
+	e6FNk, eDXyz, e6wvZ, eMZxF, e0ELM, evl6G, eMx3e, ebd8E, eTcWs,
+	ePeKd, ePZKF, ebw2A,
+	eokxq, eJ4aT, eSih2, eRhZC, euzh3, eC3KR, egXZc,
+	ejVol, eOKxj, eEfKQ,
+	e1BwO, el8DC, em6zq, eaoiO, emCbx, eAUlQ,
+	eTSI4, eUygQ,
+	eLO6u, e0Guv, e15Tk, e4ELg, eCg8H, eaKTu, ePtws, eeJoQ, eIqV0,
+	erCU5, elA0q, eh416, eHmPz,
+	elTgp, eRFVA, ecRmS, e4mqe, egyR9, eIVEt, eL5XU,
+	eNIqw, em3vG,
+	e68aC, eGeQV, eVG5h, e4dTP, enEYv, eIUC1, ez0F7, e4TA7, eto9O,
+	eqOTG, eh0iM, eJ5Xj, eawKP,
+	eqZ3N, eF13m, eKCf2, eiDjw, edy2n, eJit3, eK1jy,
+	ePLF9, euYUp, eSzvv,
+	e0Pla, ekZoV, emYjy, eMa6S,
+	eHpbF, edPep,
+	e5AMM, eKdf2, eDGph, ebUjv,
+	esCBM, eIdON,
+	eHoun, eTpGC, ekBLj, ejAi3, eSbaB, eFHXA, eD8nL, eTKdj, eYFJt,
+	ewaMC, e7raI, ebzIn,
+	eSuug, e5zjN, eB0xG, e8XYr, eRCqZ, eUZY4,
+	ewX2L, eAFQ4,
+	e1JM0, ebX8m, e4One, eX5Ru, eshvz, e6tLm, eWmta, emEPk, eSKIO,
+	esnWW, eeqq6, eMDxZ, eyb5b,
+	elfvI, eQ6Cw, eqWPa, ebxo5, ehDAZ, eoZzV,
+	e8xGu, ewj0w,
+	eZNma, eoY6u, ecNvp, e66iS, etirJ, epkdT, et8I6, eshQN, e2Nz3,
+	e53mT, e9BqX, erZOi,
+	eWNkz, ePYuG, ebZ9g, epiWi, eKFqL, eqQC3,
+	eEDgS,
+	ezNWk, e79rq, eQOir,
+	ejrnW, e5TpG,
+	eExDT, ebjNy, evK0p, efHk0, euieX, eVZTQ, e8Zly, eiePw, eMDQr,
+	ePZy1, eneFu, ey4B5, eegWb,
+	eYiyG, epEHB, eeQR5, eE9M4, eMcf4, eGles, ej9XV,
+	enwHU, ears9,
+	eAsAg, efvNZ,
+	eCrdN, eDmX6, ezLBl, e3bog,
+	eLwtx, eCjXe, eFbna,
+	e5Kgt, e5rDy, ef3V1,
+	eIvnw, eD8pB, eLXyW,
+	ePKUB, eos89, eorl6,
+	ejhzR, eLAr5, e4VbN,
+	eG1CE, eFVRx, e3Wr6, ejCLf,
+	eyTNf, ejnyB, exoC6,
+	e2vTj, eVPjC, eRUSu,
+	eCp0E, etQWM, eYG4i,
+	eM9Gh, exuio, ejmvw, emi7D,
+	eCXzz, eBWzw, eoxRB,
+	edNtZ, epsFt, elQZ5, eLRZw,
+	edZeC, e1pKe, eUCNH,
+	e2BKz, eycy8, eiD1C,
+	eALfS, eTGGU, egt71,
+	ejcqO, e1knV, eX2mo, eI5C0,
+	eRYMn, ed1hB, eDMiS,
+	eSdhi, efvnt, eKFMV,
+	eFH40, esPEG, eOyvU,
+	e9bEl, eRc9E, evQRR, eczMV,
+	eNfxP, e3A93, ewpGa,
+	e0z77, eEzgJ,
+	epV33, eUoyG,
+	elRfA, eOPuV, e7lZ6,
+	eER2J, etXVM, enPxO,
+	ePxUB, ePSqK, elHIf, eTNBb,
+	epN3A, et3L4, euDbT,
+	eaJ6G, eT3m5, ebYi5,
+	e198d, elqnK, e953u,
+	e3jXN, eSkcy, ebfiX, e50Hu,
+	eDFL7, eddSd, eAIzI,
+	ehOvs, eYNKO, eUvsd,
+	eqO2h, eMcoS, elqnq,
+	exYTc, eE1lG, eY9OH, e7sG9,
+	emAUh, eU4Ij, eeYR8,
+	eh3gb, eVrjf, eK5BJ,
+	eiCM1, eBWKq, e9CqQ,
+	eLJm8, eA8SJ, eEv5R, eDFtp,
+	efgPo, elFG5, ewDOT,
+	ehTxW, ecWhG,
+	eafXZ, eHWdi,
+	esLwt, eyiUY, egeTG, eH5FT,
+	egoe0, eciMz, eI1Jw,
+	eRzGs, emWSo, e5nX7, ejtDL, eQlot,
+	e9GYk, eEg99, erK0I,
+	esUls, e8tr6,
+	eb4pA,
+	eHpCO, eRXzc, eTwZT,
+	eHL0K, etqNI, eK3Vp,
+	elYcf, esLAx, e0URh,
+	ecRUr, ebjbY, efPWh,
+	eunAP, e3c4Y, eIKPP,
+	eXNH8,
+	e8oH5, eaNEm, e7btA,
+	eMSX2,
+	edCKG, expBt, eATdn,
+	eswQN,
+	enYmb, efbdk, eeo8J,
+	elXW3,
+	eKWy8, ex1eU, etFeS,
+	eMGrK, eEInD, euyzc, eGwpc,
+	epjV1, ehaY1, eb87A,
+	egBYo,
+	ejLJK, eVnDN, e5HTB,
+	epkyc,
+	evhZm, eaxFz, etKwc,
+	etB3u,
+	eNSKQ, eGt1w, eN4jP,
+	eP6wp,
+	ebpu6, eHPYg, eHIal,
+	euzwt smithy.SchemaExtensions
+
+var iEObO = n("AssociateRoleToGroup")
+var iF3E3 = n("AssociateServiceRoleToAccount")
+var iFugS = n("CreateConnectorDefinition")
+var iqclh = n("CreateConnectorDefinitionVersion")
+var ifYTp = n("CreateCoreDefinition")
+var ikOwF = n("CreateCoreDefinitionVersion")
+var iDay4 = n("CreateDeployment")
+var ie0Km = n("CreateDeviceDefinition")
+var il4xv = n("CreateDeviceDefinitionVersion")
+var iF7Ju = n("CreateFunctionDefinition")
+var iMYyL = n("CreateFunctionDefinitionVersion")
+var iPU5s = n("CreateGroup")
+var ijmLm = n("CreateGroupCertificateAuthority")
+var idJnU = n("CreateGroupVersion")
+var iVNHt = n("CreateLoggerDefinition")
+var ilf8A = n("CreateLoggerDefinitionVersion")
+var inMEp = n("CreateResourceDefinition")
+var i0o7X = n("CreateResourceDefinitionVersion")
+var iw5N7 = n("CreateSoftwareUpdateJob")
+var i60Wi = n("CreateSubscriptionDefinition")
+var iZRtk = n("CreateSubscriptionDefinitionVersion")
+var icd8O = n("DeleteConnectorDefinition")
+var iif8g = n("DeleteCoreDefinition")
+var iSq90 = n("DeleteDeviceDefinition")
+var iJ33q = n("DeleteFunctionDefinition")
+var ibPfK = n("DeleteGroup")
+var iDM07 = n("DeleteLoggerDefinition")
+var itj6o = n("DeleteResourceDefinition")
+var iaj63 = n("DeleteSubscriptionDefinition")
+var iFzSb = n("DisassociateRoleFromGroup")
+var izd3W = n("DisassociateServiceRoleFromAccount")
+var iiD80 = n("GetAssociatedRole")
+var if1C7 = n("GetBulkDeploymentStatus")
+var iTLRM = n("GetConnectivityInfo")
+var iswpG = n("GetConnectorDefinition")
+var ixuEl = n("GetConnectorDefinitionVersion")
+var iKkqw = n("GetCoreDefinition")
+var iQgVZ = n("GetCoreDefinitionVersion")
+var i95Om = n("GetDeploymentStatus")
+var iPUCJ = n("GetDeviceDefinition")
+var inOzX = n("GetDeviceDefinitionVersion")
+var iXfAo = n("GetFunctionDefinition")
+var imRjR = n("GetFunctionDefinitionVersion")
+var id5st = n("GetGroup")
+var i2YkQ = n("GetGroupCertificateAuthority")
+var iwJrD = n("GetGroupCertificateConfiguration")
+var iEAV0 = n("GetGroupVersion")
+var iTw9l = n("GetLoggerDefinition")
+var isPoP = n("GetLoggerDefinitionVersion")
+var imUzx = n("GetResourceDefinition")
+var iEyme = n("GetResourceDefinitionVersion")
+var i84RU = n("GetServiceRoleForAccount")
+var iPeCW = n("GetSubscriptionDefinition")
+var iKSq3 = n("GetSubscriptionDefinitionVersion")
+var iLEqO = n("GetThingRuntimeConfiguration")
+var iV1Sa = n("ListBulkDeploymentDetailedReports")
+var imH1M = n("ListBulkDeployments")
+var iQLxY = n("ListConnectorDefinitions")
+var icH27 = n("ListConnectorDefinitionVersions")
+var i2aFD = n("ListCoreDefinitions")
+var i3st8 = n("ListCoreDefinitionVersions")
+var iFl4J = n("ListDeployments")
+var iarhW = n("ListDeviceDefinitions")
+var iCBCM = n("ListDeviceDefinitionVersions")
+var iCHfS = n("ListFunctionDefinitions")
+var iE5mW = n("ListFunctionDefinitionVersions")
+var iIbTs = n("ListGroupCertificateAuthorities")
+var iS8kT = n("ListGroups")
+var iux8k = n("ListGroupVersions")
+var iz2In = n("ListLoggerDefinitions")
+var iDnC8 = n("ListLoggerDefinitionVersions")
+var inFvO = n("ListResourceDefinitions")
+var ionUC = n("ListResourceDefinitionVersions")
+var iLDku = n("ListSubscriptionDefinitions")
+var ixkKR = n("ListSubscriptionDefinitionVersions")
+var iM9Sf = n("ListTagsForResource")
+var ibTOV = n("ResetDeployments")
+var i2TUh = n("StartBulkDeployment")
+var i3rcV = n("StopBulkDeployment")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iDbW7 = n("UpdateConnectivityInfo")
+var iNF7V = n("UpdateConnectorDefinition")
+var i6hvG = n("UpdateCoreDefinition")
+var i6Gbp = n("UpdateDeviceDefinition")
+var iM8fl = n("UpdateFunctionDefinition")
+var in7Qa = n("UpdateGroup")
+var iJbLM = n("UpdateGroupCertificateConfiguration")
+var iNadM = n("UpdateLoggerDefinition")
+var i4VIz = n("UpdateResourceDefinition")
+var iwden = n("UpdateSubscriptionDefinition")
+var iY0I4 = n("UpdateThingRuntimeConfiguration")
+var iHIH5 = n("Greengrass")
+var izBjx = n("__boolean")
+var iJ8LX = n("__integer")
+var iBfkx = n("__listOf__string")
+var i0rZB = n("__listOfConnectivityInfo")
+var iIIiV = n("__listOfConnector")
+var i41th = n("__listOfCore")
+var i4sog = n("__listOfDefinitionInformation")
+var i5hDw = n("__listOfDevice")
+var ic5dM = n("__listOfFunction")
+var iW9aN = n("__listOfGroupCertificateAuthorityProperties")
+var iukEM = n("__listOfGroupInformation")
+var iuHDj = n("__listOfLogger")
+var is3ME = n("__listOfResource")
+var iLy3J = n("__listOfResourceAccessPolicy")
+var i3Os9 = n("__listOfSubscription")
+var iY9dm = n("__listOfVersionInformation")
+var iV5ao = n("__mapOf__string")
+var ioC68 = n("__string")
+var ifMKj = n("BadRequestException")
+var iUJN1 = n("BulkDeployment")
+var iX3WY = n("BulkDeploymentMetrics")
+var iS1sv = n("BulkDeploymentResult")
+var isJE5 = n("BulkDeploymentResults")
+var iI5DK = n("BulkDeployments")
+var iYT8T = n("BulkDeploymentStatus")
+var iesk4 = n("ConfigurationSyncStatus")
+var iMe8D = n("ConnectivityInfo")
+var ipWVN = n("Connector")
+var iTDy9 = n("ConnectorDefinitionVersion")
+var ihgXG = n("Core")
+var iVCO4 = n("CoreDefinitionVersion")
+var iBoOt = n("DefinitionInformation")
+var iIRM9 = n("Deployment")
+var iiCez = n("Deployments")
+var i1MY9 = n("DeploymentType")
+var iESkr = n("Device")
+var ihXZ9 = n("DeviceDefinitionVersion")
+var iSNys = n("EncodingType")
+var iIqub = n("ErrorDetail")
+var ix57A = n("ErrorDetails")
+var iZwlv = n("Function")
+var iRMn8 = n("FunctionConfiguration")
+var iZahl = n("FunctionConfigurationEnvironment")
+var ienBl = n("FunctionDefaultConfig")
+var iu3Hx = n("FunctionDefaultExecutionConfig")
+var ir0me = n("FunctionDefinitionVersion")
+var iTHl9 = n("FunctionExecutionConfig")
+var ieax2 = n("FunctionIsolationMode")
+var ih9ON = n("FunctionRunAsConfig")
+var iergM = n("GroupCertificateAuthorityProperties")
+var iCsJQ = n("GroupInformation")
+var iBRQN = n("GroupOwnerSetting")
+var ivuli = n("GroupVersion")
+var iZcOk = n("InternalServerErrorException")
+var iftk7 = n("LocalDeviceResourceData")
+var i3KBN = n("LocalVolumeResourceData")
+var iCV62 = n("Logger")
+var ita7N = n("LoggerComponent")
+var iirI2 = n("LoggerDefinitionVersion")
+var i3kWQ = n("LoggerLevel")
+var ios0w = n("LoggerType")
+var iKCmR = n("Permission")
+var iUqyo = n("Resource")
+var im8ht = n("ResourceAccessPolicy")
+var ifyaw = n("ResourceDataContainer")
+var isY4t = n("ResourceDefinitionVersion")
+var iaoRl = n("ResourceDownloadOwnerSetting")
+var i9wXD = n("RuntimeConfiguration")
+var iGf5g = n("S3MachineLearningModelResourceData")
+var iQQoO = n("S3UrlSignerRole")
+var igG2C = n("SageMakerMachineLearningModelResourceData")
+var iFSFc = n("SecretsManagerSecretResourceData")
+var iZYNC = n("SoftwareToUpdate")
+var iBSvj = n("Subscription")
+var iAtVq = n("SubscriptionDefinitionVersion")
+var ioKcR = n("Tags")
+var i79yN = n("Telemetry")
+var i3KZ3 = n("TelemetryConfiguration")
+var iCuRY = n("TelemetryConfigurationUpdate")
+var ic5Ch = n("UpdateAgentLogLevel")
+var iSBE8 = n("UpdateTargets")
+var irkxN = n("UpdateTargetsArchitecture")
+var iP7zh = n("UpdateTargetsOperatingSystem")
+var iUf7E = n("VersionInformation")
+var iBI92 = n("AssociateRoleToGroupRequest")
+var iyKWs = n("AssociateRoleToGroupResponse")
+var i5sQB = n("AssociateServiceRoleToAccountRequest")
+var icHoU = n("AssociateServiceRoleToAccountResponse")
+var ilEWn = n("CreateConnectorDefinitionRequest")
+var iLogH = n("CreateConnectorDefinitionResponse")
+var ije5W = n("CreateConnectorDefinitionVersionRequest")
+var iWRel = n("CreateConnectorDefinitionVersionResponse")
+var iavjP = n("CreateCoreDefinitionRequest")
+var iSuD8 = n("CreateCoreDefinitionResponse")
+var iCC1I = n("CreateCoreDefinitionVersionRequest")
+var iWA76 = n("CreateCoreDefinitionVersionResponse")
+var iyzqx = n("CreateDeploymentRequest")
+var i91e5 = n("CreateDeploymentResponse")
+var icbqx = n("CreateDeviceDefinitionRequest")
+var ixVAQ = n("CreateDeviceDefinitionResponse")
+var iUgOc = n("CreateDeviceDefinitionVersionRequest")
+var iY4C0 = n("CreateDeviceDefinitionVersionResponse")
+var i3Fyb = n("CreateFunctionDefinitionRequest")
+var ieGAU = n("CreateFunctionDefinitionResponse")
+var iz5p6 = n("CreateFunctionDefinitionVersionRequest")
+var iyxlP = n("CreateFunctionDefinitionVersionResponse")
+var iLGQv = n("CreateGroupCertificateAuthorityRequest")
+var iBtlV = n("CreateGroupCertificateAuthorityResponse")
+var irbql = n("CreateGroupRequest")
+var iAymr = n("CreateGroupResponse")
+var iB9CC = n("CreateGroupVersionRequest")
+var i81j7 = n("CreateGroupVersionResponse")
+var iVAjY = n("CreateLoggerDefinitionRequest")
+var if3vU = n("CreateLoggerDefinitionResponse")
+var ihA2M = n("CreateLoggerDefinitionVersionRequest")
+var i3S7O = n("CreateLoggerDefinitionVersionResponse")
+var iV3nP = n("CreateResourceDefinitionRequest")
+var imGig = n("CreateResourceDefinitionResponse")
+var ikRhB = n("CreateResourceDefinitionVersionRequest")
+var iCLTI = n("CreateResourceDefinitionVersionResponse")
+var i08wF = n("CreateSoftwareUpdateJobRequest")
+var ijvwL = n("CreateSoftwareUpdateJobResponse")
+var iYMcL = n("CreateSubscriptionDefinitionRequest")
+var ieivB = n("CreateSubscriptionDefinitionResponse")
+var ifveC = n("CreateSubscriptionDefinitionVersionRequest")
+var ip0MZ = n("CreateSubscriptionDefinitionVersionResponse")
+var iAkiX = n("DeleteConnectorDefinitionRequest")
+var iXRxt = n("DeleteConnectorDefinitionResponse")
+var iwNqX = n("DeleteCoreDefinitionRequest")
+var iHMjk = n("DeleteCoreDefinitionResponse")
+var iNcd3 = n("DeleteDeviceDefinitionRequest")
+var isdGX = n("DeleteDeviceDefinitionResponse")
+var iYtSl = n("DeleteFunctionDefinitionRequest")
+var i7jSL = n("DeleteFunctionDefinitionResponse")
+var i2WgV = n("DeleteGroupRequest")
+var izyMM = n("DeleteGroupResponse")
+var iHb3l = n("DeleteLoggerDefinitionRequest")
+var iPuuk = n("DeleteLoggerDefinitionResponse")
+var iNOgX = n("DeleteResourceDefinitionRequest")
+var ip3P6 = n("DeleteResourceDefinitionResponse")
+var iXejf = n("DeleteSubscriptionDefinitionRequest")
+var ik7Ju = n("DeleteSubscriptionDefinitionResponse")
+var igrUS = n("DisassociateRoleFromGroupRequest")
+var i2eSZ = n("DisassociateRoleFromGroupResponse")
+var ifSND = n("DisassociateServiceRoleFromAccountRequest")
+var iZ86O = n("DisassociateServiceRoleFromAccountResponse")
+var ijcrh = n("GetAssociatedRoleRequest")
+var iFJtm = n("GetAssociatedRoleResponse")
+var ig1vz = n("GetBulkDeploymentStatusRequest")
+var iQdCn = n("GetBulkDeploymentStatusResponse")
+var iSshf = n("GetConnectivityInfoRequest")
+var ihO72 = n("GetConnectivityInfoResponse")
+var imoq6 = n("GetConnectorDefinitionRequest")
+var izvAF = n("GetConnectorDefinitionResponse")
+var iJyko = n("GetConnectorDefinitionVersionRequest")
+var iVWdB = n("GetConnectorDefinitionVersionResponse")
+var i3Y1X = n("GetCoreDefinitionRequest")
+var i6FNk = n("GetCoreDefinitionResponse")
+var iPeKd = n("GetCoreDefinitionVersionRequest")
+var iokxq = n("GetCoreDefinitionVersionResponse")
+var ijVol = n("GetDeploymentStatusRequest")
+var i1BwO = n("GetDeploymentStatusResponse")
+var iTSI4 = n("GetDeviceDefinitionRequest")
+var iLO6u = n("GetDeviceDefinitionResponse")
+var irCU5 = n("GetDeviceDefinitionVersionRequest")
+var ilTgp = n("GetDeviceDefinitionVersionResponse")
+var iNIqw = n("GetFunctionDefinitionRequest")
+var i68aC = n("GetFunctionDefinitionResponse")
+var iqOTG = n("GetFunctionDefinitionVersionRequest")
+var iqZ3N = n("GetFunctionDefinitionVersionResponse")
+var iPLF9 = n("GetGroupCertificateAuthorityRequest")
+var i0Pla = n("GetGroupCertificateAuthorityResponse")
+var iHpbF = n("GetGroupCertificateConfigurationRequest")
+var i5AMM = n("GetGroupCertificateConfigurationResponse")
+var isCBM = n("GetGroupRequest")
+var iHoun = n("GetGroupResponse")
+var iwaMC = n("GetGroupVersionRequest")
+var iSuug = n("GetGroupVersionResponse")
+var iwX2L = n("GetLoggerDefinitionRequest")
+var i1JM0 = n("GetLoggerDefinitionResponse")
+var isnWW = n("GetLoggerDefinitionVersionRequest")
+var ilfvI = n("GetLoggerDefinitionVersionResponse")
+var i8xGu = n("GetResourceDefinitionRequest")
+var iZNma = n("GetResourceDefinitionResponse")
+var i53mT = n("GetResourceDefinitionVersionRequest")
+var iWNkz = n("GetResourceDefinitionVersionResponse")
+var iEDgS = n("GetServiceRoleForAccountRequest")
+var izNWk = n("GetServiceRoleForAccountResponse")
+var ijrnW = n("GetSubscriptionDefinitionRequest")
+var iExDT = n("GetSubscriptionDefinitionResponse")
+var iPZy1 = n("GetSubscriptionDefinitionVersionRequest")
+var iYiyG = n("GetSubscriptionDefinitionVersionResponse")
+var inwHU = n("GetThingRuntimeConfigurationRequest")
+var iAsAg = n("GetThingRuntimeConfigurationResponse")
+var iCrdN = n("ListBulkDeploymentDetailedReportsRequest")
+var iLwtx = n("ListBulkDeploymentDetailedReportsResponse")
+var i5Kgt = n("ListBulkDeploymentsRequest")
+var iIvnw = n("ListBulkDeploymentsResponse")
+var iPKUB = n("ListConnectorDefinitionsRequest")
+var ijhzR = n("ListConnectorDefinitionsResponse")
+var iG1CE = n("ListConnectorDefinitionVersionsRequest")
+var iyTNf = n("ListConnectorDefinitionVersionsResponse")
+var i2vTj = n("ListCoreDefinitionsRequest")
+var iCp0E = n("ListCoreDefinitionsResponse")
+var iM9Gh = n("ListCoreDefinitionVersionsRequest")
+var iCXzz = n("ListCoreDefinitionVersionsResponse")
+var idNtZ = n("ListDeploymentsRequest")
+var idZeC = n("ListDeploymentsResponse")
+var i2BKz = n("ListDeviceDefinitionsRequest")
+var iALfS = n("ListDeviceDefinitionsResponse")
+var ijcqO = n("ListDeviceDefinitionVersionsRequest")
+var iRYMn = n("ListDeviceDefinitionVersionsResponse")
+var iSdhi = n("ListFunctionDefinitionsRequest")
+var iFH40 = n("ListFunctionDefinitionsResponse")
+var i9bEl = n("ListFunctionDefinitionVersionsRequest")
+var iNfxP = n("ListFunctionDefinitionVersionsResponse")
+var i0z77 = n("ListGroupCertificateAuthoritiesRequest")
+var ipV33 = n("ListGroupCertificateAuthoritiesResponse")
+var ilRfA = n("ListGroupsRequest")
+var iER2J = n("ListGroupsResponse")
+var iPxUB = n("ListGroupVersionsRequest")
+var ipN3A = n("ListGroupVersionsResponse")
+var iaJ6G = n("ListLoggerDefinitionsRequest")
+var i198d = n("ListLoggerDefinitionsResponse")
+var i3jXN = n("ListLoggerDefinitionVersionsRequest")
+var iDFL7 = n("ListLoggerDefinitionVersionsResponse")
+var ihOvs = n("ListResourceDefinitionsRequest")
+var iqO2h = n("ListResourceDefinitionsResponse")
+var ixYTc = n("ListResourceDefinitionVersionsRequest")
+var imAUh = n("ListResourceDefinitionVersionsResponse")
+var ih3gb = n("ListSubscriptionDefinitionsRequest")
+var iiCM1 = n("ListSubscriptionDefinitionsResponse")
+var iLJm8 = n("ListSubscriptionDefinitionVersionsRequest")
+var ifgPo = n("ListSubscriptionDefinitionVersionsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var isLwt = n("ResetDeploymentsRequest")
+var igoe0 = n("ResetDeploymentsResponse")
+var iRzGs = n("StartBulkDeploymentRequest")
+var i9GYk = n("StartBulkDeploymentResponse")
+var isUls = n("StopBulkDeploymentRequest")
+var ib4pA = n("StopBulkDeploymentResponse")
+var iHpCO = n("TagResourceRequest")
+var iHL0K = n("UntagResourceRequest")
+var ilYcf = n("UpdateConnectivityInfoRequest")
+var icRUr = n("UpdateConnectivityInfoResponse")
+var iunAP = n("UpdateConnectorDefinitionRequest")
+var iXNH8 = n("UpdateConnectorDefinitionResponse")
+var i8oH5 = n("UpdateCoreDefinitionRequest")
+var iMSX2 = n("UpdateCoreDefinitionResponse")
+var idCKG = n("UpdateDeviceDefinitionRequest")
+var iswQN = n("UpdateDeviceDefinitionResponse")
+var inYmb = n("UpdateFunctionDefinitionRequest")
+var ilXW3 = n("UpdateFunctionDefinitionResponse")
+var iKWy8 = n("UpdateGroupCertificateConfigurationRequest")
+var iMGrK = n("UpdateGroupCertificateConfigurationResponse")
+var ipjV1 = n("UpdateGroupRequest")
+var igBYo = n("UpdateGroupResponse")
+var ijLJK = n("UpdateLoggerDefinitionRequest")
+var ipkyc = n("UpdateLoggerDefinitionResponse")
+var ivhZm = n("UpdateResourceDefinitionRequest")
+var itB3u = n("UpdateResourceDefinitionResponse")
+var iNSKQ = n("UpdateSubscriptionDefinitionRequest")
+var iP6wp = n("UpdateSubscriptionDefinitionResponse")
+var ibpu6 = n("UpdateThingRuntimeConfigurationRequest")
+var iuzwt = n("UpdateThingRuntimeConfigurationResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/greengrass/groups/{GroupId}/role",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/greengrass/servicerole",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/greengrass/definition/connectors",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/greengrass/definition/connectors/{ConnectorDefinitionId}/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/greengrass/definition/cores",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/greengrass/definition/cores/{CoreDefinitionId}/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/greengrass/groups/{GroupId}/deployments",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/greengrass/definition/devices",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/greengrass/definition/devices/{DeviceDefinitionId}/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/greengrass/definition/functions",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/greengrass/definition/functions/{FunctionDefinitionId}/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/greengrass/groups",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/greengrass/groups/{GroupId}/certificateauthorities",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/greengrass/groups/{GroupId}/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/greengrass/definition/loggers",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/greengrass/definition/loggers/{LoggerDefinitionId}/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/greengrass/definition/resources",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/greengrass/definition/resources/{ResourceDefinitionId}/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/greengrass/updates",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/greengrass/definition/subscriptions",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/greengrass/definition/subscriptions/{SubscriptionDefinitionId}/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/greengrass/definition/connectors/{ConnectorDefinitionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/greengrass/definition/cores/{CoreDefinitionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/greengrass/definition/devices/{DeviceDefinitionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/greengrass/definition/functions/{FunctionDefinitionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/greengrass/groups/{GroupId}",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/greengrass/definition/loggers/{LoggerDefinitionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/greengrass/definition/resources/{ResourceDefinitionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/greengrass/definition/subscriptions/{SubscriptionDefinitionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/greengrass/groups/{GroupId}/role",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/greengrass/servicerole",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/groups/{GroupId}/role",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/bulk/deployments/{BulkDeploymentId}/status",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/things/{ThingName}/connectivityInfo",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/definition/connectors/{ConnectorDefinitionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/definition/connectors/{ConnectorDefinitionId}/versions/{ConnectorDefinitionVersionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/definition/cores/{CoreDefinitionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/definition/cores/{CoreDefinitionId}/versions/{CoreDefinitionVersionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/groups/{GroupId}/deployments/{DeploymentId}/status",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/definition/devices/{DeviceDefinitionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/definition/devices/{DeviceDefinitionId}/versions/{DeviceDefinitionVersionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/definition/functions/{FunctionDefinitionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/definition/functions/{FunctionDefinitionId}/versions/{FunctionDefinitionVersionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/groups/{GroupId}",
+	Code: 200}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/groups/{GroupId}/certificateauthorities/{CertificateAuthorityId}",
+	Code: 200}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/groups/{GroupId}/certificateauthorities/configuration/expiry",
+	Code: 200}}, DirectMask: 0x2}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/groups/{GroupId}/versions/{GroupVersionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/definition/loggers/{LoggerDefinitionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/definition/loggers/{LoggerDefinitionId}/versions/{LoggerDefinitionVersionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/definition/resources/{ResourceDefinitionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/definition/resources/{ResourceDefinitionId}/versions/{ResourceDefinitionVersionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/servicerole",
+	Code: 200}}, DirectMask: 0x2}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/definition/subscriptions/{SubscriptionDefinitionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/definition/subscriptions/{SubscriptionDefinitionId}/versions/{SubscriptionDefinitionVersionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/things/{ThingName}/runtimeconfig",
+	Code: 200}}, DirectMask: 0x2}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/bulk/deployments/{BulkDeploymentId}/detailed-reports",
+	Code: 200}}, DirectMask: 0x2}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/bulk/deployments",
+	Code: 200}}, DirectMask: 0x2}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/definition/connectors",
+	Code: 200}}, DirectMask: 0x2}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/definition/connectors/{ConnectorDefinitionId}/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/definition/cores",
+	Code: 200}}, DirectMask: 0x2}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/definition/cores/{CoreDefinitionId}/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/groups/{GroupId}/deployments",
+	Code: 200}}, DirectMask: 0x2}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/definition/devices",
+	Code: 200}}, DirectMask: 0x2}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/definition/devices/{DeviceDefinitionId}/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/definition/functions",
+	Code: 200}}, DirectMask: 0x2}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/definition/functions/{FunctionDefinitionId}/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/groups/{GroupId}/certificateauthorities",
+	Code: 200}}, DirectMask: 0x2}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/groups",
+	Code: 200}}, DirectMask: 0x2}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/groups/{GroupId}/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/definition/loggers",
+	Code: 200}}, DirectMask: 0x2}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/definition/loggers/{LoggerDefinitionId}/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/definition/resources",
+	Code: 200}}, DirectMask: 0x2}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/definition/resources/{ResourceDefinitionId}/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/definition/subscriptions",
+	Code: 200}}, DirectMask: 0x2}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/greengrass/definition/subscriptions/{SubscriptionDefinitionId}/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/greengrass/groups/{GroupId}/deployments/$reset",
+	Code: 200}}, DirectMask: 0x2}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/greengrass/bulk/deployments",
+	Code: 200}}, DirectMask: 0x2}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/greengrass/bulk/deployments/{BulkDeploymentId}/$stop",
+	Code: 200}}, DirectMask: 0x2}
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{ResourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{ResourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/greengrass/things/{ThingName}/connectivityInfo",
+	Code: 200}}, DirectMask: 0x2}
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/greengrass/definition/connectors/{ConnectorDefinitionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/greengrass/definition/cores/{CoreDefinitionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/greengrass/definition/devices/{DeviceDefinitionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/greengrass/definition/functions/{FunctionDefinitionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/greengrass/groups/{GroupId}",
+	Code: 200}}, DirectMask: 0x2}
+var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/greengrass/groups/{GroupId}/certificateauthorities/configuration/expiry",
+	Code: 200}}, DirectMask: 0x2}
+var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/greengrass/definition/loggers/{LoggerDefinitionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t90 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/greengrass/definition/resources/{ResourceDefinitionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t91 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/greengrass/definition/subscriptions/{SubscriptionDefinitionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t92 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/greengrass/things/{ThingName}/runtimeconfig",
+	Code: 200}}, DirectMask: 0x2}
+var t93 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t94 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "tags"}}, DirectMask: 0x1}
+var t95 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t96 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t97 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-Client-Token"}}, DirectMask: 0x80}
+var t98 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "message"}}, DirectMask: 0x1}
+var t99 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
+var t100 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
+var t101 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var mBfkx = l(&s9UHn)
+var m0rZB = l(&scc4C)
+var mIIiV = l(&sZhIv)
+var m41th = l(&skz72)
+var m4sog = l(&sejHd)
+var m5hDw = l(&sTPof)
+var mc5dM = l(&sgN9a)
+var mW9aN = l(&s1Epf)
+var mukEM = l(&stpJH)
+var muHDj = l(&se9Pf)
+var ms3ME = l(&sOC5h)
+var mLy3J = l(&sYs1G)
+var m3Os9 = l(&sWU2l)
+var mY9dm = l(&spV43)
+var mV5ao = l(&sgqVe, &sbR6w)
+var mfMKj = l(&sXhSf, &sAEtf)
+var mUJN1 = l(&slUPQ, &so5JC, &sfZCK)
+var mX3WY = l(&sO9nL, &sE36q, &sEX0v)
+var mS1sv = l(&sku6s, &s69Vp, &spFVq, &sD5Rp, &sSdU4, &sKkdO, &shRO2, &sP8u5)
+var msJE5 = l(&s1S6w)
+var mI5DK = l(&stxTL)
+var mYT8T = l(&s4MEw, &sfcuR, &sWxC3, &s7lpH, &sN8Oh, &sTuRp)
+var mesk4 = l(&sA9p3, &s5kHz)
+var mMe8D = l(&skn13, &sTkPC, &sQe6O, &sSpyR)
+var mpWVN = l(&sWWJX, &s77TD, &sjwXa)
+var mTDy9 = l(&sdcFY)
+var mhgXG = l(&sdzJR, &sQDj2, &sBmST, &sPcXz)
+var mVCO4 = l(&sXIDJ)
+var mBoOt = l(&sjHrt, &sxigy, &s5qsM, &skAkn, &s5qe9, &sYUvF, &sTQm1, &sz0xz)
+var mIRM9 = l(&su8lb, &sZyCN, &sYXpi, &sO2ax, &sSjCK)
+var miCez = l(&sWDJy)
+var m1MY9 = l(&smCut, &sahLt, &srdEa, &sW6tt)
+var mESkr = l(&sRKqu, &sDnPT, &ssO1d, &slBET)
+var mhXZ9 = l(&ssc7C)
+var mSNys = l(&syUaZ, &sk8NW)
+var mIqub = l(&sV89Q, &sGzoj)
+var mx57A = l(&sW9wS)
+var mZwlv = l(&shfDB, &slxry, &seZEP)
+var mRMn8 = l(&svDUy, &scV6E, &s86EQ, &s5SQb, &sdceY, &siPW0, &sd14T, &sk6iQ)
+var mZahl = l(&sj5uc, &sgGcr, &sekhW, &sLI1x)
+var menBl = l(&sZW66)
+var mu3Hx = l(&sME93, &sFxPY)
+var mr0me = l(&saNzH, &swlG9)
+var mTHl9 = l(&svRrT, &szf3g)
+var meax2 = l(&sYsQe, &saW7H)
+var mh9ON = l(&ss2NH, &smUh5)
+var mergM = l(&shNFX, &sEShL)
+var mCsJQ = l(&srNFq, &sQgvi, &swi8x, &sHcZN, &sOfcS, &sRP0x, &s53ho)
+var mBRQN = l(&sIhgw, &sb3Mp)
+var mvuli = l(&saz3b, &sx9zH, &shzcr, &sa1oi, &swkgp, &sialn, &sVarJ)
+var mZcOk = l(&sDxrg, &sBb3j)
+var mftk7 = l(&sqwTE, &sMpmH)
+var m3KBN = l(&s4f79, &szfqJ, &s9bOt)
+var mCV62 = l(&sRuft, &sd0zC, &sCfij, &s0ALW, &sFvzl)
+var mta7N = l(&s4jdj, &sts2d)
+var mirI2 = l(&srCQp)
+var m3kWQ = l(&sH4Y8, &sRAn1, &ss7qO, &scECa, &s3DNp)
+var mos0w = l(&sybAL, &srQx2)
+var mKCmR = l(&s9YM1, &s7WJN)
+var mUqyo = l(&suRvq, &sKhWT, &szjeA)
+var mm8ht = l(&sAiSp, &sKhOU)
+var mfyaw = l(&sfP3K, &s1Z5W, &sZjRS, &sjbpN, &sE2Mk)
+var msY4t = l(&sAb3Z)
+var maoRl = l(&siuwN, &saKOy)
+var m9wXD = l(&seTx6)
+var mGf5g = l(&sdFvb, &sgGAK, &sjMCN)
+var mgG2C = l(&sNKjM, &sZAtw, &shjox)
+var mFSFc = l(&sT92d, &sv29M)
+var mZYNC = l(&s3iAj, &sMCIa)
+var mBSvj = l(&s9nlo, &sI5iv, &sGO34, &sEt6y)
+var mAtVq = l(&sf2cd)
+var moKcR = l(&sprvF, &sdVqP)
+var m79yN = l(&say4A, &s2hMp)
+var m3KZ3 = l(&sLBNS, &sGkOq)
+var mCuRY = l(&stBGX)
+var mc5Ch = l(&sDcS8, &s7EKH, &sRY14, &sMJtq, &sdqbw, &sGPnY, &sASyJ, &s3LLx)
+var mSBE8 = l(&srNzx)
+var mrkxN = l(&sphwE, &sK4ID, &sNHny, &sYVhF)
+var mP7zh = l(&sGRnC, &sja8m, &sct99, &snFQ2)
+var mUf7E = l(&sypYg, &spa49, &smGF0, &s7vjK)
+var mBI92 = l(&stUi9, &s2ckB)
+var myKWs = l(&snclY)
+var m5sQB = l(&sfJ8B)
+var mcHoU = l(&sngkv)
+var mlEWn = l(&srZRN, &soo7k, &sIkXp, &shcxS)
+var mLogH = l(&sIEg7, &siFaG, &smJqe, &sWJnh, &syFa4, &sp6mb, &sQZ9B)
+var mje5W = l(&s1sXl, &sXF3w, &sFwoW)
+var mWRel = l(&sA3LI, &sGfA6, &szh22, &sKShn)
+var mavjP = l(&st67k, &sYlDN, &sEmXo, &srQHW)
+var mSuD8 = l(&sRtNA, &sW8au, &sz9jr, &snXAQ, &sGRtM, &ssZbE, &soeSL)
+var mCC1I = l(&sQTWV, &suRoo, &sHgPq)
+var mWA76 = l(&s5S6U, &sJAy4, &skMi1, &spdgn)
+var myzqx = l(&sOwAO, &sc6xZ, &sImHs, &szDc3, &sdC6B)
+var m91e5 = l(&sal9m, &sLuqL)
+var mcbqx = l(&s00zj, &s7pmP, &s3CTL, &sp5FJ)
+var mxVAQ = l(&sJdEn, &sa6x4, &sWwpz, &snlIG, &s9t5P, &sURKf, &sjVHx)
+var mUgOc = l(&sCKmF, &sriI4, &sutex)
+var mY4C0 = l(&sKgOo, &sNlqV, &s6cjL, &sPbgL)
+var m3Fyb = l(&sWw31, &sbRrR, &shLpS, &szXzV)
+var meGAU = l(&sk6u4, &seTrl, &s8YNb, &ssAmX, &s3mMr, &sIkLo, &sH3mN)
+var mz5p6 = l(&sZrL0, &s1Edz, &sB2Li, &spycX)
+var myxlP = l(&sKOTD, &saEVv, &sNiAS, &s1AWE)
+var mLGQv = l(&ssJAX, &sgyn0)
+var mBtlV = l(&s7n5N)
+var mrbql = l(&sDbT5, &s4I81, &sNYsr, &s8agd)
+var mAymr = l(&sY7o5, &sZxZB, &spht5, &sYK6R, &shdmv, &sIi8b, &sDhvX)
+var mB9CC = lh(&hB9CC, &sFmiy, &sHIcA, &sLhBG, &s6sZq, &sgxU7, &sSMl9, &sTQcD, &sJOwj, &sIwE9)
+var m81j7 = l(&scOIj, &sog5Z, &smf08, &sHCLD)
+var mVAjY = l(&sRuUv, &sQnOE, &swgKh, &s4ZYa)
+var mf3vU = l(&sZfop, &sutWv, &s8QZv, &sl4pN, &sLNUD, &sEurN, &sd99b)
+var mhA2M = l(&sikR2, &sNlJO, &sTQFw)
+var m3S7O = l(&sWt4N, &sLSKl, &sN6vN, &sXNoI)
+var mV3nP = l(&swylD, &skjbf, &sgDJ6, &sku5B)
+var mmGig = l(&slvKb, &sj0RH, &s2L9g, &smyBd, &sGgux, &sJHjJ, &s4Dmg)
+var mkRhB = l(&sehrX, &slHvX, &sfFCd)
+var mCLTI = l(&sB1FR, &sfYxq, &s4Fmm, &smU85)
+var m08wF = l(&sE1OD, &s6ePJ, &sKPvr, &sRDEz, &sP7NQ, &slDKf, &spHw4)
+var mjvwL = l(&sPk20, &sgcy6, &scnmK)
+var mYMcL = l(&s50QL, &siBPx, &sUUDT, &sBxFA)
+var meivB = l(&s4SAE, &saSl7, &sgOXJ, &sX8g5, &sDyVg, &svRoR, &spfgK)
+var mfveC = l(&sFXME, &s0nVK, &s1xwZ)
+var mp0MZ = l(&sP7R2, &sSu3b, &sqiMC, &srR1t)
+var mAkiX = l(&s8VgD)
+var mwNqX = l(&s3UqO)
+var mNcd3 = l(&sUFd4)
+var mYtSl = l(&s2ops)
+var m2WgV = l(&sNgPh)
+var mHb3l = l(&s3VDe)
+var mNOgX = l(&slMD4)
+var mXejf = l(&s4vBb)
+var mgrUS = l(&s9ZbT)
+var m2eSZ = l(&sZtlr)
+var mZ86O = l(&szgaE)
+var mjcrh = l(&szZYN)
+var mFJtm = l(&sk5jd, &suAP9)
+var mg1vz = l(&sEcuH)
+var mQdCn = l(&smP0N, &serOl, &s23JW, &sYfRN, &s312F, &srbmn)
+var mSshf = l(&sz03P)
+var mhO72 = l(&sVcx9, &snvGH)
+var mmoq6 = l(&sjysb)
+var mzvAF = l(&sITmi, &sBqwW, &sM3vY, &syNBB, &sT67R, &s0zu9, &sd9xk, &saP5O)
+var mJyko = l(&spPfo, &sEtD9, &syxIT)
+var mVWdB = l(&sklyI, &sxMqp, &sE2lB, &sPM5S, &s9XTY, &s4Rck)
+var m3Y1X = l(&suhdi)
+var m6FNk = l(&sDXyz, &s6wvZ, &sMZxF, &s0ELM, &svl6G, &sMx3e, &sbd8E, &sTcWs)
+var mPeKd = l(&sPZKF, &sbw2A)
+var mokxq = l(&sJ4aT, &sSih2, &sRhZC, &suzh3, &sC3KR, &sgXZc)
+var mjVol = l(&sOKxj, &sEfKQ)
+var m1BwO = l(&sl8DC, &sm6zq, &saoiO, &smCbx, &sAUlQ)
+var mTSI4 = l(&sUygQ)
+var mLO6u = l(&s0Guv, &s15Tk, &s4ELg, &sCg8H, &saKTu, &sPtws, &seJoQ, &sIqV0)
+var mrCU5 = l(&slA0q, &sh416, &sHmPz)
+var mlTgp = l(&sRFVA, &scRmS, &s4mqe, &sgyR9, &sIVEt, &sL5XU)
+var mNIqw = l(&sm3vG)
+var m68aC = l(&sGeQV, &sVG5h, &s4dTP, &snEYv, &sIUC1, &sz0F7, &s4TA7, &sto9O)
+var mqOTG = l(&sh0iM, &sJ5Xj, &sawKP)
+var mqZ3N = l(&sF13m, &sKCf2, &siDjw, &sdy2n, &sJit3, &sK1jy)
+var mPLF9 = l(&suYUp, &sSzvv)
+var m0Pla = l(&skZoV, &smYjy, &sMa6S)
+var mHpbF = l(&sdPep)
+var m5AMM = l(&sKdf2, &sDGph, &sbUjv)
+var msCBM = l(&sIdON)
+var mHoun = l(&sTpGC, &skBLj, &sjAi3, &sSbaB, &sFHXA, &sD8nL, &sTKdj, &sYFJt)
+var mwaMC = l(&s7raI, &sbzIn)
+var mSuug = l(&s5zjN, &sB0xG, &s8XYr, &sRCqZ, &sUZY4)
+var mwX2L = l(&sAFQ4)
+var m1JM0 = l(&sbX8m, &s4One, &sX5Ru, &sshvz, &s6tLm, &sWmta, &smEPk, &sSKIO)
+var msnWW = l(&seqq6, &sMDxZ, &syb5b)
+var mlfvI = l(&sQ6Cw, &sqWPa, &sbxo5, &shDAZ, &soZzV)
+var m8xGu = l(&swj0w)
+var mZNma = l(&soY6u, &scNvp, &s66iS, &stirJ, &spkdT, &st8I6, &sshQN, &s2Nz3)
+var m53mT = l(&s9BqX, &srZOi)
+var mWNkz = l(&sPYuG, &sbZ9g, &spiWi, &sKFqL, &sqQC3)
+var mzNWk = l(&s79rq, &sQOir)
+var mjrnW = l(&s5TpG)
+var mExDT = l(&sbjNy, &svK0p, &sfHk0, &suieX, &sVZTQ, &s8Zly, &siePw, &sMDQr)
+var mPZy1 = l(&sneFu, &sy4B5, &segWb)
+var mYiyG = l(&spEHB, &seQR5, &sE9M4, &sMcf4, &sGles, &sj9XV)
+var mnwHU = l(&sars9)
+var mAsAg = l(&sfvNZ)
+var mCrdN = l(&sDmX6, &szLBl, &s3bog)
+var mLwtx = l(&sCjXe, &sFbna)
+var m5Kgt = l(&s5rDy, &sf3V1)
+var mIvnw = l(&sD8pB, &sLXyW)
+var mPKUB = l(&sos89, &sorl6)
+var mjhzR = l(&sLAr5, &s4VbN)
+var mG1CE = l(&sFVRx, &s3Wr6, &sjCLf)
+var myTNf = l(&sjnyB, &sxoC6)
+var m2vTj = l(&sVPjC, &sRUSu)
+var mCp0E = l(&stQWM, &sYG4i)
+var mM9Gh = l(&sxuio, &sjmvw, &smi7D)
+var mCXzz = l(&sBWzw, &soxRB)
+var mdNtZ = l(&spsFt, &slQZ5, &sLRZw)
+var mdZeC = l(&s1pKe, &sUCNH)
+var m2BKz = l(&sycy8, &siD1C)
+var mALfS = l(&sTGGU, &sgt71)
+var mjcqO = l(&s1knV, &sX2mo, &sI5C0)
+var mRYMn = l(&sd1hB, &sDMiS)
+var mSdhi = l(&sfvnt, &sKFMV)
+var mFH40 = l(&ssPEG, &sOyvU)
+var m9bEl = l(&sRc9E, &svQRR, &sczMV)
+var mNfxP = l(&s3A93, &swpGa)
+var m0z77 = l(&sEzgJ)
+var mpV33 = l(&sUoyG)
+var mlRfA = l(&sOPuV, &s7lZ6)
+var mER2J = l(&stXVM, &snPxO)
+var mPxUB = l(&sPSqK, &slHIf, &sTNBb)
+var mpN3A = l(&st3L4, &suDbT)
+var maJ6G = l(&sT3m5, &sbYi5)
+var m198d = l(&slqnK, &s953u)
+var m3jXN = l(&sSkcy, &sbfiX, &s50Hu)
+var mDFL7 = l(&sddSd, &sAIzI)
+var mhOvs = l(&sYNKO, &sUvsd)
+var mqO2h = l(&sMcoS, &slqnq)
+var mxYTc = l(&sE1lG, &sY9OH, &s7sG9)
+var mmAUh = l(&sU4Ij, &seYR8)
+var mh3gb = l(&sVrjf, &sK5BJ)
+var miCM1 = l(&sBWKq, &s9CqQ)
+var mLJm8 = l(&sA8SJ, &sEv5R, &sDFtp)
+var mfgPo = l(&slFG5, &swDOT)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sHWdi)
+var msLwt = l(&syiUY, &sgeTG, &sH5FT)
+var mgoe0 = l(&sciMz, &sI1Jw)
+var mRzGs = l(&smWSo, &s5nX7, &sjtDL, &sQlot)
+var m9GYk = l(&sEg99, &srK0I)
+var msUls = l(&s8tr6)
+var mHpCO = l(&sRXzc, &sTwZT)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mlYcf = l(&ssLAx, &s0URh)
+var mcRUr = l(&sbjbY, &sfPWh)
+var munAP = l(&s3c4Y, &sIKPP)
+var m8oH5 = l(&saNEm, &s7btA)
+var mdCKG = l(&sxpBt, &sATdn)
+var mnYmb = l(&sfbdk, &seo8J)
+var mKWy8 = l(&sx1eU, &stFeS)
+var mMGrK = l(&sEInD, &suyzc, &sGwpc)
+var mpjV1 = l(&shaY1, &sb87A)
+var mjLJK = l(&sVnDN, &s5HTB)
+var mvhZm = l(&saxFz, &stKwc)
+var mNSKQ = l(&sGt1w, &sN4jP)
+var mbpu6 = l(&sHPYg, &sHIal)
+
+var hB9CC = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 5, 0, 0, 0, 0, 6, 0, 0, 0, 7, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 8, 2,
+	0, 9, 1, 0, 0, 0, 3, 0,
+}}
+
+var sEObO = s(&iEObO, nil, &t1, kO, &eEObO)
+var sF3E3 = s(&iF3E3, nil, &t2, kO, &eF3E3)
+var sFugS = s(&iFugS, nil, &t3, kO, &eFugS)
+var sqclh = s(&iqclh, nil, &t4, kO, &eqclh)
+var sfYTp = s(&ifYTp, nil, &t5, kO, &efYTp)
+var skOwF = s(&ikOwF, nil, &t6, kO, &ekOwF)
+var sDay4 = s(&iDay4, nil, &t7, kO, &eDay4)
+var se0Km = s(&ie0Km, nil, &t8, kO, &ee0Km)
+var sl4xv = s(&il4xv, nil, &t9, kO, &el4xv)
+var sF7Ju = s(&iF7Ju, nil, &t10, kO, &eF7Ju)
+var sMYyL = s(&iMYyL, nil, &t11, kO, &eMYyL)
+var sPU5s = s(&iPU5s, nil, &t12, kO, &ePU5s)
+var sjmLm = s(&ijmLm, nil, &t13, kO, &ejmLm)
+var sdJnU = s(&idJnU, nil, &t14, kO, &edJnU)
+var sVNHt = s(&iVNHt, nil, &t15, kO, &eVNHt)
+var slf8A = s(&ilf8A, nil, &t16, kO, &elf8A)
+var snMEp = s(&inMEp, nil, &t17, kO, &enMEp)
+var s0o7X = s(&i0o7X, nil, &t18, kO, &e0o7X)
+var sw5N7 = s(&iw5N7, nil, &t19, kO, &ew5N7)
+var s60Wi = s(&i60Wi, nil, &t20, kO, &e60Wi)
+var sZRtk = s(&iZRtk, nil, &t21, kO, &eZRtk)
+var scd8O = s(&icd8O, nil, &t22, kO, &ecd8O)
+var sif8g = s(&iif8g, nil, &t23, kO, &eif8g)
+var sSq90 = s(&iSq90, nil, &t24, kO, &eSq90)
+var sJ33q = s(&iJ33q, nil, &t25, kO, &eJ33q)
+var sbPfK = s(&ibPfK, nil, &t26, kO, &ebPfK)
+var sDM07 = s(&iDM07, nil, &t27, kO, &eDM07)
+var stj6o = s(&itj6o, nil, &t28, kO, &etj6o)
+var saj63 = s(&iaj63, nil, &t29, kO, &eaj63)
+var sFzSb = s(&iFzSb, nil, &t30, kO, &eFzSb)
+var szd3W = s(&izd3W, nil, &t31, kO, &ezd3W)
+var siD80 = s(&iiD80, nil, &t32, kO, &eiD80)
+var sf1C7 = s(&if1C7, nil, &t33, kO, &ef1C7)
+var sTLRM = s(&iTLRM, nil, &t34, kO, &eTLRM)
+var sswpG = s(&iswpG, nil, &t35, kO, &eswpG)
+var sxuEl = s(&ixuEl, nil, &t36, kO, &exuEl)
+var sKkqw = s(&iKkqw, nil, &t37, kO, &eKkqw)
+var sQgVZ = s(&iQgVZ, nil, &t38, kO, &eQgVZ)
+var s95Om = s(&i95Om, nil, &t39, kO, &e95Om)
+var sPUCJ = s(&iPUCJ, nil, &t40, kO, &ePUCJ)
+var snOzX = s(&inOzX, nil, &t41, kO, &enOzX)
+var sXfAo = s(&iXfAo, nil, &t42, kO, &eXfAo)
+var smRjR = s(&imRjR, nil, &t43, kO, &emRjR)
+var sd5st = s(&id5st, nil, &t44, kO, &ed5st)
+var s2YkQ = s(&i2YkQ, nil, &t45, kO, &e2YkQ)
+var swJrD = s(&iwJrD, nil, &t46, kO, &ewJrD)
+var sEAV0 = s(&iEAV0, nil, &t47, kO, &eEAV0)
+var sTw9l = s(&iTw9l, nil, &t48, kO, &eTw9l)
+var ssPoP = s(&isPoP, nil, &t49, kO, &esPoP)
+var smUzx = s(&imUzx, nil, &t50, kO, &emUzx)
+var sEyme = s(&iEyme, nil, &t51, kO, &eEyme)
+var s84RU = s(&i84RU, nil, &t52, kO, &e84RU)
+var sPeCW = s(&iPeCW, nil, &t53, kO, &ePeCW)
+var sKSq3 = s(&iKSq3, nil, &t54, kO, &eKSq3)
+var sLEqO = s(&iLEqO, nil, &t55, kO, &eLEqO)
+var sV1Sa = s(&iV1Sa, nil, &t56, kO, &eV1Sa)
+var smH1M = s(&imH1M, nil, &t57, kO, &emH1M)
+var sQLxY = s(&iQLxY, nil, &t58, kO, &eQLxY)
+var scH27 = s(&icH27, nil, &t59, kO, &ecH27)
+var s2aFD = s(&i2aFD, nil, &t60, kO, &e2aFD)
+var s3st8 = s(&i3st8, nil, &t61, kO, &e3st8)
+var sFl4J = s(&iFl4J, nil, &t62, kO, &eFl4J)
+var sarhW = s(&iarhW, nil, &t63, kO, &earhW)
+var sCBCM = s(&iCBCM, nil, &t64, kO, &eCBCM)
+var sCHfS = s(&iCHfS, nil, &t65, kO, &eCHfS)
+var sE5mW = s(&iE5mW, nil, &t66, kO, &eE5mW)
+var sIbTs = s(&iIbTs, nil, &t67, kO, &eIbTs)
+var sS8kT = s(&iS8kT, nil, &t68, kO, &eS8kT)
+var sux8k = s(&iux8k, nil, &t69, kO, &eux8k)
+var sz2In = s(&iz2In, nil, &t70, kO, &ez2In)
+var sDnC8 = s(&iDnC8, nil, &t71, kO, &eDnC8)
+var snFvO = s(&inFvO, nil, &t72, kO, &enFvO)
+var sonUC = s(&ionUC, nil, &t73, kO, &eonUC)
+var sLDku = s(&iLDku, nil, &t74, kO, &eLDku)
+var sxkKR = s(&ixkKR, nil, &t75, kO, &exkKR)
+var sM9Sf = s(&iM9Sf, nil, &t76, kO, &eM9Sf)
+var sbTOV = s(&ibTOV, nil, &t77, kO, &ebTOV)
+var s2TUh = s(&i2TUh, nil, &t78, kO, &e2TUh)
+var s3rcV = s(&i3rcV, nil, &t79, kO, &e3rcV)
+var sTF9d = s(&iTF9d, nil, &t80, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t81, kO, &edZFM)
+var sDbW7 = s(&iDbW7, nil, &t82, kO, &eDbW7)
+var sNF7V = s(&iNF7V, nil, &t83, kO, &eNF7V)
+var s6hvG = s(&i6hvG, nil, &t84, kO, &e6hvG)
+var s6Gbp = s(&i6Gbp, nil, &t85, kO, &e6Gbp)
+var sM8fl = s(&iM8fl, nil, &t86, kO, &eM8fl)
+var sn7Qa = s(&in7Qa, nil, &t87, kO, &en7Qa)
+var sJbLM = s(&iJbLM, nil, &t88, kO, &eJbLM)
+var sNadM = s(&iNadM, nil, &t89, kO, &eNadM)
+var s4VIz = s(&i4VIz, nil, &t90, kO, &e4VIz)
+var swden = s(&iwden, nil, &t91, kO, &ewden)
+var sY0I4 = s(&iY0I4, nil, &t92, kO, &eY0I4)
+var sHIH5 = s(&iHIH5, nil, nil, kV, &eHIH5)
+var szBjx = s(&izBjx, nil, nil, kz, &ezBjx)
+var sJ8LX = s(&iJ8LX, nil, nil, ki, &eJ8LX)
+var sBfkx = s(&iBfkx, &mBfkx, nil, kL, &eBfkx)
+var s9UHn = f("member", &ioC68, nil, nil, ks, &e9UHn)
+var s0rZB = s(&i0rZB, &m0rZB, nil, kL, &e0rZB)
+var scc4C = f("member", &iMe8D, &mMe8D, nil, kT, &ecc4C)
+var sIIiV = s(&iIIiV, &mIIiV, nil, kL, &eIIiV)
+var sZhIv = f("member", &ipWVN, &mpWVN, nil, kT, &eZhIv)
+var s41th = s(&i41th, &m41th, nil, kL, &e41th)
+var skz72 = f("member", &ihgXG, &mhgXG, nil, kT, &ekz72)
+var s4sog = s(&i4sog, &m4sog, nil, kL, &e4sog)
+var sejHd = f("member", &iBoOt, &mBoOt, nil, kT, &eejHd)
+var s5hDw = s(&i5hDw, &m5hDw, nil, kL, &e5hDw)
+var sTPof = f("member", &iESkr, &mESkr, nil, kT, &eTPof)
+var sc5dM = s(&ic5dM, &mc5dM, nil, kL, &ec5dM)
+var sgN9a = f("member", &iZwlv, &mZwlv, nil, kT, &egN9a)
+var sW9aN = s(&iW9aN, &mW9aN, nil, kL, &eW9aN)
+var s1Epf = f("member", &iergM, &mergM, nil, kT, &e1Epf)
+var sukEM = s(&iukEM, &mukEM, nil, kL, &eukEM)
+var stpJH = f("member", &iCsJQ, &mCsJQ, nil, kT, &etpJH)
+var suHDj = s(&iuHDj, &muHDj, nil, kL, &euHDj)
+var se9Pf = f("member", &iCV62, &mCV62, nil, kT, &ee9Pf)
+var ss3ME = s(&is3ME, &ms3ME, nil, kL, &es3ME)
+var sOC5h = f("member", &iUqyo, &mUqyo, nil, kT, &eOC5h)
+var sLy3J = s(&iLy3J, &mLy3J, nil, kL, &eLy3J)
+var sYs1G = f("member", &im8ht, &mm8ht, nil, kT, &eYs1G)
+var s3Os9 = s(&i3Os9, &m3Os9, nil, kL, &e3Os9)
+var sWU2l = f("member", &iBSvj, &mBSvj, nil, kT, &eWU2l)
+var sY9dm = s(&iY9dm, &mY9dm, nil, kL, &eY9dm)
+var spV43 = f("member", &iUf7E, &mUf7E, nil, kT, &epV43)
+var sV5ao = s(&iV5ao, &mV5ao, nil, kM, &eV5ao)
+var sgqVe = f("key", &ioC68, nil, nil, ks, &egqVe)
+var sbR6w = f("value", &ioC68, nil, nil, ks, &ebR6w)
+var soC68 = s(&ioC68, nil, nil, ks, &eoC68)
+var sfMKj = s(&ifMKj, &mfMKj, &t93, kT, &efMKj)
+var sXhSf = f("ErrorDetails", &ix57A, &mx57A, nil, kL, &eXhSf)
+var sAEtf = f("Message", &ioC68, nil, nil, ks, &eAEtf)
+var sUJN1 = s(&iUJN1, &mUJN1, nil, kT, &eUJN1)
+var slUPQ = f("BulkDeploymentArn", &ioC68, nil, nil, ks, &elUPQ)
+var so5JC = f("BulkDeploymentId", &ioC68, nil, nil, ks, &eo5JC)
+var sfZCK = f("CreatedAt", &ioC68, nil, nil, ks, &efZCK)
+var sX3WY = s(&iX3WY, &mX3WY, nil, kT, &eX3WY)
+var sO9nL = f("InvalidInputRecords", &iJ8LX, nil, nil, ki, &eO9nL)
+var sE36q = f("RecordsProcessed", &iJ8LX, nil, nil, ki, &eE36q)
+var sEX0v = f("RetryAttempts", &iJ8LX, nil, nil, ki, &eEX0v)
+var sS1sv = s(&iS1sv, &mS1sv, nil, kT, &eS1sv)
+var sku6s = f("CreatedAt", &ioC68, nil, nil, ks, &eku6s)
+var s69Vp = f("DeploymentArn", &ioC68, nil, nil, ks, &e69Vp)
+var spFVq = f("DeploymentId", &ioC68, nil, nil, ks, &epFVq)
+var sD5Rp = f("DeploymentStatus", &ioC68, nil, nil, ks, &eD5Rp)
+var sSdU4 = f("DeploymentType", &i1MY9, &m1MY9, nil, ke, &eSdU4)
+var sKkdO = f("ErrorDetails", &ix57A, &mx57A, nil, kL, &eKkdO)
+var shRO2 = f("ErrorMessage", &ioC68, nil, nil, ks, &ehRO2)
+var sP8u5 = f("GroupArn", &ioC68, nil, nil, ks, &eP8u5)
+var ssJE5 = s(&isJE5, &msJE5, nil, kL, &esJE5)
+var s1S6w = f("member", &iS1sv, &mS1sv, nil, kT, &e1S6w)
+var sI5DK = s(&iI5DK, &mI5DK, nil, kL, &eI5DK)
+var stxTL = f("member", &iUJN1, &mUJN1, nil, kT, &etxTL)
+var sYT8T = s(&iYT8T, &mYT8T, nil, ke, &eYT8T)
+var s4MEw = f("Initializing", &pUnit, nil, nil, kT, &e4MEw)
+var sfcuR = f("Running", &pUnit, nil, nil, kT, &efcuR)
+var sWxC3 = f("Completed", &pUnit, nil, nil, kT, &eWxC3)
+var s7lpH = f("Stopping", &pUnit, nil, nil, kT, &e7lpH)
+var sN8Oh = f("Stopped", &pUnit, nil, nil, kT, &eN8Oh)
+var sTuRp = f("Failed", &pUnit, nil, nil, kT, &eTuRp)
+var sesk4 = s(&iesk4, &mesk4, nil, ke, &eesk4)
+var sA9p3 = f("InSync", &pUnit, nil, nil, kT, &eA9p3)
+var s5kHz = f("OutOfSync", &pUnit, nil, nil, kT, &e5kHz)
+var sMe8D = s(&iMe8D, &mMe8D, nil, kT, &eMe8D)
+var skn13 = f("HostAddress", &ioC68, nil, nil, ks, &ekn13)
+var sTkPC = f("Id", &ioC68, nil, nil, ks, &eTkPC)
+var sQe6O = f("Metadata", &ioC68, nil, nil, ks, &eQe6O)
+var sSpyR = f("PortNumber", &iJ8LX, nil, nil, ki, &eSpyR)
+var spWVN = s(&ipWVN, &mpWVN, nil, kT, &epWVN)
+var sWWJX = f("ConnectorArn", &ioC68, nil, nil, ks, &eWWJX)
+var s77TD = f("Id", &ioC68, nil, nil, ks, &e77TD)
+var sjwXa = f("Parameters", &iV5ao, &mV5ao, nil, kM, &ejwXa)
+var sTDy9 = s(&iTDy9, &mTDy9, nil, kT, &eTDy9)
+var sdcFY = f("Connectors", &iIIiV, &mIIiV, nil, kL, &edcFY)
+var shgXG = s(&ihgXG, &mhgXG, nil, kT, &ehgXG)
+var sdzJR = f("CertificateArn", &ioC68, nil, nil, ks, &edzJR)
+var sQDj2 = f("Id", &ioC68, nil, nil, ks, &eQDj2)
+var sBmST = f("SyncShadow", &izBjx, nil, nil, kz, &eBmST)
+var sPcXz = f("ThingArn", &ioC68, nil, nil, ks, &ePcXz)
+var sVCO4 = s(&iVCO4, &mVCO4, nil, kT, &eVCO4)
+var sXIDJ = f("Cores", &i41th, &m41th, nil, kL, &eXIDJ)
+var sBoOt = s(&iBoOt, &mBoOt, nil, kT, &eBoOt)
+var sjHrt = f("Arn", &ioC68, nil, nil, ks, &ejHrt)
+var sxigy = f("CreationTimestamp", &ioC68, nil, nil, ks, &exigy)
+var s5qsM = f("Id", &ioC68, nil, nil, ks, &e5qsM)
+var skAkn = f("LastUpdatedTimestamp", &ioC68, nil, nil, ks, &ekAkn)
+var s5qe9 = f("LatestVersion", &ioC68, nil, nil, ks, &e5qe9)
+var sYUvF = f("LatestVersionArn", &ioC68, nil, nil, ks, &eYUvF)
+var sTQm1 = f("Name", &ioC68, nil, nil, ks, &eTQm1)
+var sz0xz = f("Tags", &ioKcR, &moKcR, &t94, kM, &ez0xz)
+var sIRM9 = s(&iIRM9, &mIRM9, nil, kT, &eIRM9)
+var su8lb = f("CreatedAt", &ioC68, nil, nil, ks, &eu8lb)
+var sZyCN = f("DeploymentArn", &ioC68, nil, nil, ks, &eZyCN)
+var sYXpi = f("DeploymentId", &ioC68, nil, nil, ks, &eYXpi)
+var sO2ax = f("DeploymentType", &i1MY9, &m1MY9, nil, ke, &eO2ax)
+var sSjCK = f("GroupArn", &ioC68, nil, nil, ks, &eSjCK)
+var siCez = s(&iiCez, &miCez, nil, kL, &eiCez)
+var sWDJy = f("member", &iIRM9, &mIRM9, nil, kT, &eWDJy)
+var s1MY9 = s(&i1MY9, &m1MY9, nil, ke, &e1MY9)
+var smCut = f("NewDeployment", &pUnit, nil, nil, kT, &emCut)
+var sahLt = f("Redeployment", &pUnit, nil, nil, kT, &eahLt)
+var srdEa = f("ResetDeployment", &pUnit, nil, nil, kT, &erdEa)
+var sW6tt = f("ForceResetDeployment", &pUnit, nil, nil, kT, &eW6tt)
+var sESkr = s(&iESkr, &mESkr, nil, kT, &eESkr)
+var sRKqu = f("CertificateArn", &ioC68, nil, nil, ks, &eRKqu)
+var sDnPT = f("Id", &ioC68, nil, nil, ks, &eDnPT)
+var ssO1d = f("SyncShadow", &izBjx, nil, nil, kz, &esO1d)
+var slBET = f("ThingArn", &ioC68, nil, nil, ks, &elBET)
+var shXZ9 = s(&ihXZ9, &mhXZ9, nil, kT, &ehXZ9)
+var ssc7C = f("Devices", &i5hDw, &m5hDw, nil, kL, &esc7C)
+var sSNys = s(&iSNys, &mSNys, nil, ke, &eSNys)
+var syUaZ = f("binary", &pUnit, nil, nil, kT, &eyUaZ)
+var sk8NW = f("json", &pUnit, nil, nil, kT, &ek8NW)
+var sIqub = s(&iIqub, &mIqub, nil, kT, &eIqub)
+var sV89Q = f("DetailedErrorCode", &ioC68, nil, nil, ks, &eV89Q)
+var sGzoj = f("DetailedErrorMessage", &ioC68, nil, nil, ks, &eGzoj)
+var sx57A = s(&ix57A, &mx57A, nil, kL, &ex57A)
+var sW9wS = f("member", &iIqub, &mIqub, nil, kT, &eW9wS)
+var sZwlv = s(&iZwlv, &mZwlv, nil, kT, &eZwlv)
+var shfDB = f("FunctionArn", &ioC68, nil, nil, ks, &ehfDB)
+var slxry = f("FunctionConfiguration", &iRMn8, &mRMn8, nil, kT, &elxry)
+var seZEP = f("Id", &ioC68, nil, nil, ks, &eeZEP)
+var sRMn8 = s(&iRMn8, &mRMn8, nil, kT, &eRMn8)
+var svDUy = f("EncodingType", &iSNys, &mSNys, nil, ke, &evDUy)
+var scV6E = f("Environment", &iZahl, &mZahl, nil, kT, &ecV6E)
+var s86EQ = f("ExecArgs", &ioC68, nil, nil, ks, &e86EQ)
+var s5SQb = f("Executable", &ioC68, nil, nil, ks, &e5SQb)
+var sdceY = f("MemorySize", &iJ8LX, nil, nil, ki, &edceY)
+var siPW0 = f("Pinned", &izBjx, nil, nil, kz, &eiPW0)
+var sd14T = f("Timeout", &iJ8LX, nil, nil, ki, &ed14T)
+var sk6iQ = f("FunctionRuntimeOverride", &ioC68, nil, nil, ks, &ek6iQ)
+var sZahl = s(&iZahl, &mZahl, nil, kT, &eZahl)
+var sj5uc = f("AccessSysfs", &izBjx, nil, nil, kz, &ej5uc)
+var sgGcr = f("Execution", &iTHl9, &mTHl9, nil, kT, &egGcr)
+var sekhW = f("ResourceAccessPolicies", &iLy3J, &mLy3J, nil, kL, &eekhW)
+var sLI1x = f("Variables", &iV5ao, &mV5ao, nil, kM, &eLI1x)
+var senBl = s(&ienBl, &menBl, nil, kT, &eenBl)
+var sZW66 = f("Execution", &iu3Hx, &mu3Hx, nil, kT, &eZW66)
+var su3Hx = s(&iu3Hx, &mu3Hx, nil, kT, &eu3Hx)
+var sME93 = f("IsolationMode", &ieax2, &meax2, nil, ke, &eME93)
+var sFxPY = f("RunAs", &ih9ON, &mh9ON, nil, kT, &eFxPY)
+var sr0me = s(&ir0me, &mr0me, nil, kT, &er0me)
+var saNzH = f("DefaultConfig", &ienBl, &menBl, nil, kT, &eaNzH)
+var swlG9 = f("Functions", &ic5dM, &mc5dM, nil, kL, &ewlG9)
+var sTHl9 = s(&iTHl9, &mTHl9, nil, kT, &eTHl9)
+var svRrT = f("IsolationMode", &ieax2, &meax2, nil, ke, &evRrT)
+var szf3g = f("RunAs", &ih9ON, &mh9ON, nil, kT, &ezf3g)
+var seax2 = s(&ieax2, &meax2, nil, ke, &eeax2)
+var sYsQe = f("GreengrassContainer", &pUnit, nil, nil, kT, &eYsQe)
+var saW7H = f("NoContainer", &pUnit, nil, nil, kT, &eaW7H)
+var sh9ON = s(&ih9ON, &mh9ON, nil, kT, &eh9ON)
+var ss2NH = f("Gid", &iJ8LX, nil, nil, ki, &es2NH)
+var smUh5 = f("Uid", &iJ8LX, nil, nil, ki, &emUh5)
+var sergM = s(&iergM, &mergM, nil, kT, &eergM)
+var shNFX = f("GroupCertificateAuthorityArn", &ioC68, nil, nil, ks, &ehNFX)
+var sEShL = f("GroupCertificateAuthorityId", &ioC68, nil, nil, ks, &eEShL)
+var sCsJQ = s(&iCsJQ, &mCsJQ, nil, kT, &eCsJQ)
+var srNFq = f("Arn", &ioC68, nil, nil, ks, &erNFq)
+var sQgvi = f("CreationTimestamp", &ioC68, nil, nil, ks, &eQgvi)
+var swi8x = f("Id", &ioC68, nil, nil, ks, &ewi8x)
+var sHcZN = f("LastUpdatedTimestamp", &ioC68, nil, nil, ks, &eHcZN)
+var sOfcS = f("LatestVersion", &ioC68, nil, nil, ks, &eOfcS)
+var sRP0x = f("LatestVersionArn", &ioC68, nil, nil, ks, &eRP0x)
+var s53ho = f("Name", &ioC68, nil, nil, ks, &e53ho)
+var sBRQN = s(&iBRQN, &mBRQN, nil, kT, &eBRQN)
+var sIhgw = f("AutoAddGroupOwner", &izBjx, nil, nil, kz, &eIhgw)
+var sb3Mp = f("GroupOwner", &ioC68, nil, nil, ks, &eb3Mp)
+var svuli = s(&ivuli, &mvuli, nil, kT, &evuli)
+var saz3b = f("ConnectorDefinitionVersionArn", &ioC68, nil, nil, ks, &eaz3b)
+var sx9zH = f("CoreDefinitionVersionArn", &ioC68, nil, nil, ks, &ex9zH)
+var shzcr = f("DeviceDefinitionVersionArn", &ioC68, nil, nil, ks, &ehzcr)
+var sa1oi = f("FunctionDefinitionVersionArn", &ioC68, nil, nil, ks, &ea1oi)
+var swkgp = f("LoggerDefinitionVersionArn", &ioC68, nil, nil, ks, &ewkgp)
+var sialn = f("ResourceDefinitionVersionArn", &ioC68, nil, nil, ks, &eialn)
+var sVarJ = f("SubscriptionDefinitionVersionArn", &ioC68, nil, nil, ks, &eVarJ)
+var sZcOk = s(&iZcOk, &mZcOk, &t95, kT, &eZcOk)
+var sDxrg = f("ErrorDetails", &ix57A, &mx57A, nil, kL, &eDxrg)
+var sBb3j = f("Message", &ioC68, nil, nil, ks, &eBb3j)
+var sftk7 = s(&iftk7, &mftk7, nil, kT, &eftk7)
+var sqwTE = f("GroupOwnerSetting", &iBRQN, &mBRQN, nil, kT, &eqwTE)
+var sMpmH = f("SourcePath", &ioC68, nil, nil, ks, &eMpmH)
+var s3KBN = s(&i3KBN, &m3KBN, nil, kT, &e3KBN)
+var s4f79 = f("DestinationPath", &ioC68, nil, nil, ks, &e4f79)
+var szfqJ = f("GroupOwnerSetting", &iBRQN, &mBRQN, nil, kT, &ezfqJ)
+var s9bOt = f("SourcePath", &ioC68, nil, nil, ks, &e9bOt)
+var sCV62 = s(&iCV62, &mCV62, nil, kT, &eCV62)
+var sRuft = f("Component", &ita7N, &mta7N, nil, ke, &eRuft)
+var sd0zC = f("Id", &ioC68, nil, nil, ks, &ed0zC)
+var sCfij = f("Level", &i3kWQ, &m3kWQ, nil, ke, &eCfij)
+var s0ALW = f("Space", &iJ8LX, nil, nil, ki, &e0ALW)
+var sFvzl = f("Type", &ios0w, &mos0w, nil, ke, &eFvzl)
+var sta7N = s(&ita7N, &mta7N, nil, ke, &eta7N)
+var s4jdj = f("GreengrassSystem", &pUnit, nil, nil, kT, &e4jdj)
+var sts2d = f("Lambda", &pUnit, nil, nil, kT, &ets2d)
+var sirI2 = s(&iirI2, &mirI2, nil, kT, &eirI2)
+var srCQp = f("Loggers", &iuHDj, &muHDj, nil, kL, &erCQp)
+var s3kWQ = s(&i3kWQ, &m3kWQ, nil, ke, &e3kWQ)
+var sH4Y8 = f("DEBUG", &pUnit, nil, nil, kT, &eH4Y8)
+var sRAn1 = f("INFO", &pUnit, nil, nil, kT, &eRAn1)
+var ss7qO = f("WARN", &pUnit, nil, nil, kT, &es7qO)
+var scECa = f("ERROR", &pUnit, nil, nil, kT, &ecECa)
+var s3DNp = f("FATAL", &pUnit, nil, nil, kT, &e3DNp)
+var sos0w = s(&ios0w, &mos0w, nil, ke, &eos0w)
+var sybAL = f("FileSystem", &pUnit, nil, nil, kT, &eybAL)
+var srQx2 = f("AWSCloudWatch", &pUnit, nil, nil, kT, &erQx2)
+var sKCmR = s(&iKCmR, &mKCmR, nil, ke, &eKCmR)
+var s9YM1 = f("ro", &pUnit, nil, nil, kT, &e9YM1)
+var s7WJN = f("rw", &pUnit, nil, nil, kT, &e7WJN)
+var sUqyo = s(&iUqyo, &mUqyo, nil, kT, &eUqyo)
+var suRvq = f("Id", &ioC68, nil, nil, ks, &euRvq)
+var sKhWT = f("Name", &ioC68, nil, nil, ks, &eKhWT)
+var szjeA = f("ResourceDataContainer", &ifyaw, &mfyaw, nil, kT, &ezjeA)
+var sm8ht = s(&im8ht, &mm8ht, nil, kT, &em8ht)
+var sAiSp = f("Permission", &iKCmR, &mKCmR, nil, ke, &eAiSp)
+var sKhOU = f("ResourceId", &ioC68, nil, nil, ks, &eKhOU)
+var sfyaw = s(&ifyaw, &mfyaw, nil, kT, &efyaw)
+var sfP3K = f("LocalDeviceResourceData", &iftk7, &mftk7, nil, kT, &efP3K)
+var s1Z5W = f("LocalVolumeResourceData", &i3KBN, &m3KBN, nil, kT, &e1Z5W)
+var sZjRS = f("S3MachineLearningModelResourceData", &iGf5g, &mGf5g, nil, kT, &eZjRS)
+var sjbpN = f("SageMakerMachineLearningModelResourceData", &igG2C, &mgG2C, nil, kT, &ejbpN)
+var sE2Mk = f("SecretsManagerSecretResourceData", &iFSFc, &mFSFc, nil, kT, &eE2Mk)
+var ssY4t = s(&isY4t, &msY4t, nil, kT, &esY4t)
+var sAb3Z = f("Resources", &is3ME, &ms3ME, nil, kL, &eAb3Z)
+var saoRl = s(&iaoRl, &maoRl, nil, kT, &eaoRl)
+var siuwN = f("GroupOwner", &ioC68, nil, nil, ks, &eiuwN)
+var saKOy = f("GroupPermission", &iKCmR, &mKCmR, nil, ke, &eaKOy)
+var s9wXD = s(&i9wXD, &m9wXD, nil, kT, &e9wXD)
+var seTx6 = f("TelemetryConfiguration", &i3KZ3, &m3KZ3, nil, kT, &eeTx6)
+var sGf5g = s(&iGf5g, &mGf5g, nil, kT, &eGf5g)
+var sdFvb = f("DestinationPath", &ioC68, nil, nil, ks, &edFvb)
+var sgGAK = f("OwnerSetting", &iaoRl, &maoRl, nil, kT, &egGAK)
+var sjMCN = f("S3Uri", &ioC68, nil, nil, ks, &ejMCN)
+var sQQoO = s(&iQQoO, nil, nil, ks, &eQQoO)
+var sgG2C = s(&igG2C, &mgG2C, nil, kT, &egG2C)
+var sNKjM = f("DestinationPath", &ioC68, nil, nil, ks, &eNKjM)
+var sZAtw = f("OwnerSetting", &iaoRl, &maoRl, nil, kT, &eZAtw)
+var shjox = f("SageMakerJobArn", &ioC68, nil, nil, ks, &ehjox)
+var sFSFc = s(&iFSFc, &mFSFc, nil, kT, &eFSFc)
+var sT92d = f("ARN", &ioC68, nil, nil, ks, &eT92d)
+var sv29M = f("AdditionalStagingLabelsToDownload", &iBfkx, &mBfkx, nil, kL, &ev29M)
+var sZYNC = s(&iZYNC, &mZYNC, nil, ke, &eZYNC)
+var s3iAj = f("core", &pUnit, nil, nil, kT, &e3iAj)
+var sMCIa = f("ota_agent", &pUnit, nil, nil, kT, &eMCIa)
+var sBSvj = s(&iBSvj, &mBSvj, nil, kT, &eBSvj)
+var s9nlo = f("Id", &ioC68, nil, nil, ks, &e9nlo)
+var sI5iv = f("Source", &ioC68, nil, nil, ks, &eI5iv)
+var sGO34 = f("Subject", &ioC68, nil, nil, ks, &eGO34)
+var sEt6y = f("Target", &ioC68, nil, nil, ks, &eEt6y)
+var sAtVq = s(&iAtVq, &mAtVq, nil, kT, &eAtVq)
+var sf2cd = f("Subscriptions", &i3Os9, &m3Os9, nil, kL, &ef2cd)
+var soKcR = s(&ioKcR, &moKcR, nil, kM, &eoKcR)
+var sprvF = f("key", &ioC68, nil, nil, ks, &eprvF)
+var sdVqP = f("value", &ioC68, nil, nil, ks, &edVqP)
+var s79yN = s(&i79yN, &m79yN, nil, ke, &e79yN)
+var say4A = f("On", &pUnit, nil, nil, kT, &eay4A)
+var s2hMp = f("Off", &pUnit, nil, nil, kT, &e2hMp)
+var s3KZ3 = s(&i3KZ3, &m3KZ3, nil, kT, &e3KZ3)
+var sLBNS = f("ConfigurationSyncStatus", &iesk4, &mesk4, nil, ke, &eLBNS)
+var sGkOq = f("Telemetry", &i79yN, &m79yN, nil, ke, &eGkOq)
+var sCuRY = s(&iCuRY, &mCuRY, nil, kT, &eCuRY)
+var stBGX = f("Telemetry", &i79yN, &m79yN, nil, ke, &etBGX)
+var sc5Ch = s(&ic5Ch, &mc5Ch, nil, ke, &ec5Ch)
+var sDcS8 = f("NONE", &pUnit, nil, nil, kT, &eDcS8)
+var s7EKH = f("TRACE", &pUnit, nil, nil, kT, &e7EKH)
+var sRY14 = f("DEBUG", &pUnit, nil, nil, kT, &eRY14)
+var sMJtq = f("VERBOSE", &pUnit, nil, nil, kT, &eMJtq)
+var sdqbw = f("INFO", &pUnit, nil, nil, kT, &edqbw)
+var sGPnY = f("WARN", &pUnit, nil, nil, kT, &eGPnY)
+var sASyJ = f("ERROR", &pUnit, nil, nil, kT, &eASyJ)
+var s3LLx = f("FATAL", &pUnit, nil, nil, kT, &e3LLx)
+var sSBE8 = s(&iSBE8, &mSBE8, nil, kL, &eSBE8)
+var srNzx = f("member", &ioC68, nil, nil, ks, &erNzx)
+var srkxN = s(&irkxN, &mrkxN, nil, ke, &erkxN)
+var sphwE = f("armv6l", &pUnit, nil, nil, kT, &ephwE)
+var sK4ID = f("armv7l", &pUnit, nil, nil, kT, &eK4ID)
+var sNHny = f("x86_64", &pUnit, nil, nil, kT, &eNHny)
+var sYVhF = f("aarch64", &pUnit, nil, nil, kT, &eYVhF)
+var sP7zh = s(&iP7zh, &mP7zh, nil, ke, &eP7zh)
+var sGRnC = f("ubuntu", &pUnit, nil, nil, kT, &eGRnC)
+var sja8m = f("raspbian", &pUnit, nil, nil, kT, &eja8m)
+var sct99 = f("amazon_linux", &pUnit, nil, nil, kT, &ect99)
+var snFQ2 = f("openwrt", &pUnit, nil, nil, kT, &enFQ2)
+var sUf7E = s(&iUf7E, &mUf7E, nil, kT, &eUf7E)
+var sypYg = f("Arn", &ioC68, nil, nil, ks, &eypYg)
+var spa49 = f("CreationTimestamp", &ioC68, nil, nil, ks, &epa49)
+var smGF0 = f("Id", &ioC68, nil, nil, ks, &emGF0)
+var s7vjK = f("Version", &ioC68, nil, nil, ks, &e7vjK)
+var sBI92 = s(&iBI92, &mBI92, nil, kT, &eBI92)
+var stUi9 = f("GroupId", &ioC68, nil, &t96, ks, &etUi9)
+var s2ckB = f("RoleArn", &ioC68, nil, nil, ks, &e2ckB)
+var syKWs = s(&iyKWs, &myKWs, nil, kT, &eyKWs)
+var snclY = f("AssociatedAt", &ioC68, nil, nil, ks, &enclY)
+var s5sQB = s(&i5sQB, &m5sQB, nil, kT, &e5sQB)
+var sfJ8B = f("RoleArn", &ioC68, nil, nil, ks, &efJ8B)
+var scHoU = s(&icHoU, &mcHoU, nil, kT, &ecHoU)
+var sngkv = f("AssociatedAt", &ioC68, nil, nil, ks, &engkv)
+var slEWn = s(&ilEWn, &mlEWn, nil, kT, &elEWn)
+var srZRN = f("AmznClientToken", &ioC68, nil, &t97, ks, &erZRN)
+var soo7k = f("InitialVersion", &iTDy9, &mTDy9, nil, kT, &eoo7k)
+var sIkXp = f("Name", &ioC68, nil, nil, ks, &eIkXp)
+var shcxS = f("tags", &ioKcR, &moKcR, nil, kM, &ehcxS)
+var sLogH = s(&iLogH, &mLogH, nil, kT, &eLogH)
+var sIEg7 = f("Arn", &ioC68, nil, nil, ks, &eIEg7)
+var siFaG = f("CreationTimestamp", &ioC68, nil, nil, ks, &eiFaG)
+var smJqe = f("Id", &ioC68, nil, nil, ks, &emJqe)
+var sWJnh = f("LastUpdatedTimestamp", &ioC68, nil, nil, ks, &eWJnh)
+var syFa4 = f("LatestVersion", &ioC68, nil, nil, ks, &eyFa4)
+var sp6mb = f("LatestVersionArn", &ioC68, nil, nil, ks, &ep6mb)
+var sQZ9B = f("Name", &ioC68, nil, nil, ks, &eQZ9B)
+var sje5W = s(&ije5W, &mje5W, nil, kT, &eje5W)
+var s1sXl = f("AmznClientToken", &ioC68, nil, &t97, ks, &e1sXl)
+var sXF3w = f("ConnectorDefinitionId", &ioC68, nil, &t96, ks, &eXF3w)
+var sFwoW = f("Connectors", &iIIiV, &mIIiV, nil, kL, &eFwoW)
+var sWRel = s(&iWRel, &mWRel, nil, kT, &eWRel)
+var sA3LI = f("Arn", &ioC68, nil, nil, ks, &eA3LI)
+var sGfA6 = f("CreationTimestamp", &ioC68, nil, nil, ks, &eGfA6)
+var szh22 = f("Id", &ioC68, nil, nil, ks, &ezh22)
+var sKShn = f("Version", &ioC68, nil, nil, ks, &eKShn)
+var savjP = s(&iavjP, &mavjP, nil, kT, &eavjP)
+var st67k = f("AmznClientToken", &ioC68, nil, &t97, ks, &et67k)
+var sYlDN = f("InitialVersion", &iVCO4, &mVCO4, nil, kT, &eYlDN)
+var sEmXo = f("Name", &ioC68, nil, nil, ks, &eEmXo)
+var srQHW = f("tags", &ioKcR, &moKcR, nil, kM, &erQHW)
+var sSuD8 = s(&iSuD8, &mSuD8, nil, kT, &eSuD8)
+var sRtNA = f("Arn", &ioC68, nil, nil, ks, &eRtNA)
+var sW8au = f("CreationTimestamp", &ioC68, nil, nil, ks, &eW8au)
+var sz9jr = f("Id", &ioC68, nil, nil, ks, &ez9jr)
+var snXAQ = f("LastUpdatedTimestamp", &ioC68, nil, nil, ks, &enXAQ)
+var sGRtM = f("LatestVersion", &ioC68, nil, nil, ks, &eGRtM)
+var ssZbE = f("LatestVersionArn", &ioC68, nil, nil, ks, &esZbE)
+var soeSL = f("Name", &ioC68, nil, nil, ks, &eoeSL)
+var sCC1I = s(&iCC1I, &mCC1I, nil, kT, &eCC1I)
+var sQTWV = f("AmznClientToken", &ioC68, nil, &t97, ks, &eQTWV)
+var suRoo = f("CoreDefinitionId", &ioC68, nil, &t96, ks, &euRoo)
+var sHgPq = f("Cores", &i41th, &m41th, nil, kL, &eHgPq)
+var sWA76 = s(&iWA76, &mWA76, nil, kT, &eWA76)
+var s5S6U = f("Arn", &ioC68, nil, nil, ks, &e5S6U)
+var sJAy4 = f("CreationTimestamp", &ioC68, nil, nil, ks, &eJAy4)
+var skMi1 = f("Id", &ioC68, nil, nil, ks, &ekMi1)
+var spdgn = f("Version", &ioC68, nil, nil, ks, &epdgn)
+var syzqx = s(&iyzqx, &myzqx, nil, kT, &eyzqx)
+var sOwAO = f("AmznClientToken", &ioC68, nil, &t97, ks, &eOwAO)
+var sc6xZ = f("DeploymentId", &ioC68, nil, nil, ks, &ec6xZ)
+var sImHs = f("DeploymentType", &i1MY9, &m1MY9, nil, ke, &eImHs)
+var szDc3 = f("GroupId", &ioC68, nil, &t96, ks, &ezDc3)
+var sdC6B = f("GroupVersionId", &ioC68, nil, nil, ks, &edC6B)
+var s91e5 = s(&i91e5, &m91e5, nil, kT, &e91e5)
+var sal9m = f("DeploymentArn", &ioC68, nil, nil, ks, &eal9m)
+var sLuqL = f("DeploymentId", &ioC68, nil, nil, ks, &eLuqL)
+var scbqx = s(&icbqx, &mcbqx, nil, kT, &ecbqx)
+var s00zj = f("AmznClientToken", &ioC68, nil, &t97, ks, &e00zj)
+var s7pmP = f("InitialVersion", &ihXZ9, &mhXZ9, nil, kT, &e7pmP)
+var s3CTL = f("Name", &ioC68, nil, nil, ks, &e3CTL)
+var sp5FJ = f("tags", &ioKcR, &moKcR, nil, kM, &ep5FJ)
+var sxVAQ = s(&ixVAQ, &mxVAQ, nil, kT, &exVAQ)
+var sJdEn = f("Arn", &ioC68, nil, nil, ks, &eJdEn)
+var sa6x4 = f("CreationTimestamp", &ioC68, nil, nil, ks, &ea6x4)
+var sWwpz = f("Id", &ioC68, nil, nil, ks, &eWwpz)
+var snlIG = f("LastUpdatedTimestamp", &ioC68, nil, nil, ks, &enlIG)
+var s9t5P = f("LatestVersion", &ioC68, nil, nil, ks, &e9t5P)
+var sURKf = f("LatestVersionArn", &ioC68, nil, nil, ks, &eURKf)
+var sjVHx = f("Name", &ioC68, nil, nil, ks, &ejVHx)
+var sUgOc = s(&iUgOc, &mUgOc, nil, kT, &eUgOc)
+var sCKmF = f("AmznClientToken", &ioC68, nil, &t97, ks, &eCKmF)
+var sriI4 = f("DeviceDefinitionId", &ioC68, nil, &t96, ks, &eriI4)
+var sutex = f("Devices", &i5hDw, &m5hDw, nil, kL, &eutex)
+var sY4C0 = s(&iY4C0, &mY4C0, nil, kT, &eY4C0)
+var sKgOo = f("Arn", &ioC68, nil, nil, ks, &eKgOo)
+var sNlqV = f("CreationTimestamp", &ioC68, nil, nil, ks, &eNlqV)
+var s6cjL = f("Id", &ioC68, nil, nil, ks, &e6cjL)
+var sPbgL = f("Version", &ioC68, nil, nil, ks, &ePbgL)
+var s3Fyb = s(&i3Fyb, &m3Fyb, nil, kT, &e3Fyb)
+var sWw31 = f("AmznClientToken", &ioC68, nil, &t97, ks, &eWw31)
+var sbRrR = f("InitialVersion", &ir0me, &mr0me, nil, kT, &ebRrR)
+var shLpS = f("Name", &ioC68, nil, nil, ks, &ehLpS)
+var szXzV = f("tags", &ioKcR, &moKcR, nil, kM, &ezXzV)
+var seGAU = s(&ieGAU, &meGAU, nil, kT, &eeGAU)
+var sk6u4 = f("Arn", &ioC68, nil, nil, ks, &ek6u4)
+var seTrl = f("CreationTimestamp", &ioC68, nil, nil, ks, &eeTrl)
+var s8YNb = f("Id", &ioC68, nil, nil, ks, &e8YNb)
+var ssAmX = f("LastUpdatedTimestamp", &ioC68, nil, nil, ks, &esAmX)
+var s3mMr = f("LatestVersion", &ioC68, nil, nil, ks, &e3mMr)
+var sIkLo = f("LatestVersionArn", &ioC68, nil, nil, ks, &eIkLo)
+var sH3mN = f("Name", &ioC68, nil, nil, ks, &eH3mN)
+var sz5p6 = s(&iz5p6, &mz5p6, nil, kT, &ez5p6)
+var sZrL0 = f("AmznClientToken", &ioC68, nil, &t97, ks, &eZrL0)
+var s1Edz = f("DefaultConfig", &ienBl, &menBl, nil, kT, &e1Edz)
+var sB2Li = f("FunctionDefinitionId", &ioC68, nil, &t96, ks, &eB2Li)
+var spycX = f("Functions", &ic5dM, &mc5dM, nil, kL, &epycX)
+var syxlP = s(&iyxlP, &myxlP, nil, kT, &eyxlP)
+var sKOTD = f("Arn", &ioC68, nil, nil, ks, &eKOTD)
+var saEVv = f("CreationTimestamp", &ioC68, nil, nil, ks, &eaEVv)
+var sNiAS = f("Id", &ioC68, nil, nil, ks, &eNiAS)
+var s1AWE = f("Version", &ioC68, nil, nil, ks, &e1AWE)
+var sLGQv = s(&iLGQv, &mLGQv, nil, kT, &eLGQv)
+var ssJAX = f("AmznClientToken", &ioC68, nil, &t97, ks, &esJAX)
+var sgyn0 = f("GroupId", &ioC68, nil, &t96, ks, &egyn0)
+var sBtlV = s(&iBtlV, &mBtlV, nil, kT, &eBtlV)
+var s7n5N = f("GroupCertificateAuthorityArn", &ioC68, nil, nil, ks, &e7n5N)
+var srbql = s(&irbql, &mrbql, nil, kT, &erbql)
+var sDbT5 = f("AmznClientToken", &ioC68, nil, &t97, ks, &eDbT5)
+var s4I81 = f("InitialVersion", &ivuli, &mvuli, nil, kT, &e4I81)
+var sNYsr = f("Name", &ioC68, nil, nil, ks, &eNYsr)
+var s8agd = f("tags", &ioKcR, &moKcR, nil, kM, &e8agd)
+var sAymr = s(&iAymr, &mAymr, nil, kT, &eAymr)
+var sY7o5 = f("Arn", &ioC68, nil, nil, ks, &eY7o5)
+var sZxZB = f("CreationTimestamp", &ioC68, nil, nil, ks, &eZxZB)
+var spht5 = f("Id", &ioC68, nil, nil, ks, &epht5)
+var sYK6R = f("LastUpdatedTimestamp", &ioC68, nil, nil, ks, &eYK6R)
+var shdmv = f("LatestVersion", &ioC68, nil, nil, ks, &ehdmv)
+var sIi8b = f("LatestVersionArn", &ioC68, nil, nil, ks, &eIi8b)
+var sDhvX = f("Name", &ioC68, nil, nil, ks, &eDhvX)
+var sB9CC = s(&iB9CC, &mB9CC, nil, kT, &eB9CC)
+var sFmiy = f("AmznClientToken", &ioC68, nil, &t97, ks, &eFmiy)
+var sHIcA = f("ConnectorDefinitionVersionArn", &ioC68, nil, nil, ks, &eHIcA)
+var sLhBG = f("CoreDefinitionVersionArn", &ioC68, nil, nil, ks, &eLhBG)
+var s6sZq = f("DeviceDefinitionVersionArn", &ioC68, nil, nil, ks, &e6sZq)
+var sgxU7 = f("FunctionDefinitionVersionArn", &ioC68, nil, nil, ks, &egxU7)
+var sSMl9 = f("GroupId", &ioC68, nil, &t96, ks, &eSMl9)
+var sTQcD = f("LoggerDefinitionVersionArn", &ioC68, nil, nil, ks, &eTQcD)
+var sJOwj = f("ResourceDefinitionVersionArn", &ioC68, nil, nil, ks, &eJOwj)
+var sIwE9 = f("SubscriptionDefinitionVersionArn", &ioC68, nil, nil, ks, &eIwE9)
+var s81j7 = s(&i81j7, &m81j7, nil, kT, &e81j7)
+var scOIj = f("Arn", &ioC68, nil, nil, ks, &ecOIj)
+var sog5Z = f("CreationTimestamp", &ioC68, nil, nil, ks, &eog5Z)
+var smf08 = f("Id", &ioC68, nil, nil, ks, &emf08)
+var sHCLD = f("Version", &ioC68, nil, nil, ks, &eHCLD)
+var sVAjY = s(&iVAjY, &mVAjY, nil, kT, &eVAjY)
+var sRuUv = f("AmznClientToken", &ioC68, nil, &t97, ks, &eRuUv)
+var sQnOE = f("InitialVersion", &iirI2, &mirI2, nil, kT, &eQnOE)
+var swgKh = f("Name", &ioC68, nil, nil, ks, &ewgKh)
+var s4ZYa = f("tags", &ioKcR, &moKcR, nil, kM, &e4ZYa)
+var sf3vU = s(&if3vU, &mf3vU, nil, kT, &ef3vU)
+var sZfop = f("Arn", &ioC68, nil, nil, ks, &eZfop)
+var sutWv = f("CreationTimestamp", &ioC68, nil, nil, ks, &eutWv)
+var s8QZv = f("Id", &ioC68, nil, nil, ks, &e8QZv)
+var sl4pN = f("LastUpdatedTimestamp", &ioC68, nil, nil, ks, &el4pN)
+var sLNUD = f("LatestVersion", &ioC68, nil, nil, ks, &eLNUD)
+var sEurN = f("LatestVersionArn", &ioC68, nil, nil, ks, &eEurN)
+var sd99b = f("Name", &ioC68, nil, nil, ks, &ed99b)
+var shA2M = s(&ihA2M, &mhA2M, nil, kT, &ehA2M)
+var sikR2 = f("AmznClientToken", &ioC68, nil, &t97, ks, &eikR2)
+var sNlJO = f("LoggerDefinitionId", &ioC68, nil, &t96, ks, &eNlJO)
+var sTQFw = f("Loggers", &iuHDj, &muHDj, nil, kL, &eTQFw)
+var s3S7O = s(&i3S7O, &m3S7O, nil, kT, &e3S7O)
+var sWt4N = f("Arn", &ioC68, nil, nil, ks, &eWt4N)
+var sLSKl = f("CreationTimestamp", &ioC68, nil, nil, ks, &eLSKl)
+var sN6vN = f("Id", &ioC68, nil, nil, ks, &eN6vN)
+var sXNoI = f("Version", &ioC68, nil, nil, ks, &eXNoI)
+var sV3nP = s(&iV3nP, &mV3nP, nil, kT, &eV3nP)
+var swylD = f("AmznClientToken", &ioC68, nil, &t97, ks, &ewylD)
+var skjbf = f("InitialVersion", &isY4t, &msY4t, nil, kT, &ekjbf)
+var sgDJ6 = f("Name", &ioC68, nil, nil, ks, &egDJ6)
+var sku5B = f("tags", &ioKcR, &moKcR, nil, kM, &eku5B)
+var smGig = s(&imGig, &mmGig, nil, kT, &emGig)
+var slvKb = f("Arn", &ioC68, nil, nil, ks, &elvKb)
+var sj0RH = f("CreationTimestamp", &ioC68, nil, nil, ks, &ej0RH)
+var s2L9g = f("Id", &ioC68, nil, nil, ks, &e2L9g)
+var smyBd = f("LastUpdatedTimestamp", &ioC68, nil, nil, ks, &emyBd)
+var sGgux = f("LatestVersion", &ioC68, nil, nil, ks, &eGgux)
+var sJHjJ = f("LatestVersionArn", &ioC68, nil, nil, ks, &eJHjJ)
+var s4Dmg = f("Name", &ioC68, nil, nil, ks, &e4Dmg)
+var skRhB = s(&ikRhB, &mkRhB, nil, kT, &ekRhB)
+var sehrX = f("AmznClientToken", &ioC68, nil, &t97, ks, &eehrX)
+var slHvX = f("ResourceDefinitionId", &ioC68, nil, &t96, ks, &elHvX)
+var sfFCd = f("Resources", &is3ME, &ms3ME, nil, kL, &efFCd)
+var sCLTI = s(&iCLTI, &mCLTI, nil, kT, &eCLTI)
+var sB1FR = f("Arn", &ioC68, nil, nil, ks, &eB1FR)
+var sfYxq = f("CreationTimestamp", &ioC68, nil, nil, ks, &efYxq)
+var s4Fmm = f("Id", &ioC68, nil, nil, ks, &e4Fmm)
+var smU85 = f("Version", &ioC68, nil, nil, ks, &emU85)
+var s08wF = s(&i08wF, &m08wF, nil, kT, &e08wF)
+var sE1OD = f("AmznClientToken", &ioC68, nil, &t97, ks, &eE1OD)
+var s6ePJ = f("S3UrlSignerRole", &iQQoO, nil, nil, ks, &e6ePJ)
+var sKPvr = f("SoftwareToUpdate", &iZYNC, &mZYNC, nil, ke, &eKPvr)
+var sRDEz = f("UpdateAgentLogLevel", &ic5Ch, &mc5Ch, nil, ke, &eRDEz)
+var sP7NQ = f("UpdateTargets", &iSBE8, &mSBE8, nil, kL, &eP7NQ)
+var slDKf = f("UpdateTargetsArchitecture", &irkxN, &mrkxN, nil, ke, &elDKf)
+var spHw4 = f("UpdateTargetsOperatingSystem", &iP7zh, &mP7zh, nil, ke, &epHw4)
+var sjvwL = s(&ijvwL, &mjvwL, nil, kT, &ejvwL)
+var sPk20 = f("IotJobArn", &ioC68, nil, nil, ks, &ePk20)
+var sgcy6 = f("IotJobId", &ioC68, nil, nil, ks, &egcy6)
+var scnmK = f("PlatformSoftwareVersion", &ioC68, nil, nil, ks, &ecnmK)
+var sYMcL = s(&iYMcL, &mYMcL, nil, kT, &eYMcL)
+var s50QL = f("AmznClientToken", &ioC68, nil, &t97, ks, &e50QL)
+var siBPx = f("InitialVersion", &iAtVq, &mAtVq, nil, kT, &eiBPx)
+var sUUDT = f("Name", &ioC68, nil, nil, ks, &eUUDT)
+var sBxFA = f("tags", &ioKcR, &moKcR, nil, kM, &eBxFA)
+var seivB = s(&ieivB, &meivB, nil, kT, &eeivB)
+var s4SAE = f("Arn", &ioC68, nil, nil, ks, &e4SAE)
+var saSl7 = f("CreationTimestamp", &ioC68, nil, nil, ks, &eaSl7)
+var sgOXJ = f("Id", &ioC68, nil, nil, ks, &egOXJ)
+var sX8g5 = f("LastUpdatedTimestamp", &ioC68, nil, nil, ks, &eX8g5)
+var sDyVg = f("LatestVersion", &ioC68, nil, nil, ks, &eDyVg)
+var svRoR = f("LatestVersionArn", &ioC68, nil, nil, ks, &evRoR)
+var spfgK = f("Name", &ioC68, nil, nil, ks, &epfgK)
+var sfveC = s(&ifveC, &mfveC, nil, kT, &efveC)
+var sFXME = f("AmznClientToken", &ioC68, nil, &t97, ks, &eFXME)
+var s0nVK = f("SubscriptionDefinitionId", &ioC68, nil, &t96, ks, &e0nVK)
+var s1xwZ = f("Subscriptions", &i3Os9, &m3Os9, nil, kL, &e1xwZ)
+var sp0MZ = s(&ip0MZ, &mp0MZ, nil, kT, &ep0MZ)
+var sP7R2 = f("Arn", &ioC68, nil, nil, ks, &eP7R2)
+var sSu3b = f("CreationTimestamp", &ioC68, nil, nil, ks, &eSu3b)
+var sqiMC = f("Id", &ioC68, nil, nil, ks, &eqiMC)
+var srR1t = f("Version", &ioC68, nil, nil, ks, &erR1t)
+var sAkiX = s(&iAkiX, &mAkiX, nil, kT, &eAkiX)
+var s8VgD = f("ConnectorDefinitionId", &ioC68, nil, &t96, ks, &e8VgD)
+var sXRxt = s(&iXRxt, nil, nil, kT, &eXRxt)
+var swNqX = s(&iwNqX, &mwNqX, nil, kT, &ewNqX)
+var s3UqO = f("CoreDefinitionId", &ioC68, nil, &t96, ks, &e3UqO)
+var sHMjk = s(&iHMjk, nil, nil, kT, &eHMjk)
+var sNcd3 = s(&iNcd3, &mNcd3, nil, kT, &eNcd3)
+var sUFd4 = f("DeviceDefinitionId", &ioC68, nil, &t96, ks, &eUFd4)
+var ssdGX = s(&isdGX, nil, nil, kT, &esdGX)
+var sYtSl = s(&iYtSl, &mYtSl, nil, kT, &eYtSl)
+var s2ops = f("FunctionDefinitionId", &ioC68, nil, &t96, ks, &e2ops)
+var s7jSL = s(&i7jSL, nil, nil, kT, &e7jSL)
+var s2WgV = s(&i2WgV, &m2WgV, nil, kT, &e2WgV)
+var sNgPh = f("GroupId", &ioC68, nil, &t96, ks, &eNgPh)
+var szyMM = s(&izyMM, nil, nil, kT, &ezyMM)
+var sHb3l = s(&iHb3l, &mHb3l, nil, kT, &eHb3l)
+var s3VDe = f("LoggerDefinitionId", &ioC68, nil, &t96, ks, &e3VDe)
+var sPuuk = s(&iPuuk, nil, nil, kT, &ePuuk)
+var sNOgX = s(&iNOgX, &mNOgX, nil, kT, &eNOgX)
+var slMD4 = f("ResourceDefinitionId", &ioC68, nil, &t96, ks, &elMD4)
+var sp3P6 = s(&ip3P6, nil, nil, kT, &ep3P6)
+var sXejf = s(&iXejf, &mXejf, nil, kT, &eXejf)
+var s4vBb = f("SubscriptionDefinitionId", &ioC68, nil, &t96, ks, &e4vBb)
+var sk7Ju = s(&ik7Ju, nil, nil, kT, &ek7Ju)
+var sgrUS = s(&igrUS, &mgrUS, nil, kT, &egrUS)
+var s9ZbT = f("GroupId", &ioC68, nil, &t96, ks, &e9ZbT)
+var s2eSZ = s(&i2eSZ, &m2eSZ, nil, kT, &e2eSZ)
+var sZtlr = f("DisassociatedAt", &ioC68, nil, nil, ks, &eZtlr)
+var sfSND = s(&ifSND, nil, nil, kT, &efSND)
+var sZ86O = s(&iZ86O, &mZ86O, nil, kT, &eZ86O)
+var szgaE = f("DisassociatedAt", &ioC68, nil, nil, ks, &ezgaE)
+var sjcrh = s(&ijcrh, &mjcrh, nil, kT, &ejcrh)
+var szZYN = f("GroupId", &ioC68, nil, &t96, ks, &ezZYN)
+var sFJtm = s(&iFJtm, &mFJtm, nil, kT, &eFJtm)
+var sk5jd = f("AssociatedAt", &ioC68, nil, nil, ks, &ek5jd)
+var suAP9 = f("RoleArn", &ioC68, nil, nil, ks, &euAP9)
+var sg1vz = s(&ig1vz, &mg1vz, nil, kT, &eg1vz)
+var sEcuH = f("BulkDeploymentId", &ioC68, nil, &t96, ks, &eEcuH)
+var sQdCn = s(&iQdCn, &mQdCn, nil, kT, &eQdCn)
+var smP0N = f("BulkDeploymentMetrics", &iX3WY, &mX3WY, nil, kT, &emP0N)
+var serOl = f("BulkDeploymentStatus", &iYT8T, &mYT8T, nil, ke, &eerOl)
+var s23JW = f("CreatedAt", &ioC68, nil, nil, ks, &e23JW)
+var sYfRN = f("ErrorDetails", &ix57A, &mx57A, nil, kL, &eYfRN)
+var s312F = f("ErrorMessage", &ioC68, nil, nil, ks, &e312F)
+var srbmn = f("tags", &ioKcR, &moKcR, nil, kM, &erbmn)
+var sSshf = s(&iSshf, &mSshf, nil, kT, &eSshf)
+var sz03P = f("ThingName", &ioC68, nil, &t96, ks, &ez03P)
+var shO72 = s(&ihO72, &mhO72, nil, kT, &ehO72)
+var sVcx9 = f("ConnectivityInfo", &i0rZB, &m0rZB, nil, kL, &eVcx9)
+var snvGH = f("Message", &ioC68, nil, &t98, ks, &envGH)
+var smoq6 = s(&imoq6, &mmoq6, nil, kT, &emoq6)
+var sjysb = f("ConnectorDefinitionId", &ioC68, nil, &t96, ks, &ejysb)
+var szvAF = s(&izvAF, &mzvAF, nil, kT, &ezvAF)
+var sITmi = f("Arn", &ioC68, nil, nil, ks, &eITmi)
+var sBqwW = f("CreationTimestamp", &ioC68, nil, nil, ks, &eBqwW)
+var sM3vY = f("Id", &ioC68, nil, nil, ks, &eM3vY)
+var syNBB = f("LastUpdatedTimestamp", &ioC68, nil, nil, ks, &eyNBB)
+var sT67R = f("LatestVersion", &ioC68, nil, nil, ks, &eT67R)
+var s0zu9 = f("LatestVersionArn", &ioC68, nil, nil, ks, &e0zu9)
+var sd9xk = f("Name", &ioC68, nil, nil, ks, &ed9xk)
+var saP5O = f("tags", &ioKcR, &moKcR, nil, kM, &eaP5O)
+var sJyko = s(&iJyko, &mJyko, nil, kT, &eJyko)
+var spPfo = f("ConnectorDefinitionId", &ioC68, nil, &t96, ks, &epPfo)
+var sEtD9 = f("ConnectorDefinitionVersionId", &ioC68, nil, &t96, ks, &eEtD9)
+var syxIT = f("NextToken", &ioC68, nil, &t99, ks, &eyxIT)
+var sVWdB = s(&iVWdB, &mVWdB, nil, kT, &eVWdB)
+var sklyI = f("Arn", &ioC68, nil, nil, ks, &eklyI)
+var sxMqp = f("CreationTimestamp", &ioC68, nil, nil, ks, &exMqp)
+var sE2lB = f("Definition", &iTDy9, &mTDy9, nil, kT, &eE2lB)
+var sPM5S = f("Id", &ioC68, nil, nil, ks, &ePM5S)
+var s9XTY = f("NextToken", &ioC68, nil, nil, ks, &e9XTY)
+var s4Rck = f("Version", &ioC68, nil, nil, ks, &e4Rck)
+var s3Y1X = s(&i3Y1X, &m3Y1X, nil, kT, &e3Y1X)
+var suhdi = f("CoreDefinitionId", &ioC68, nil, &t96, ks, &euhdi)
+var s6FNk = s(&i6FNk, &m6FNk, nil, kT, &e6FNk)
+var sDXyz = f("Arn", &ioC68, nil, nil, ks, &eDXyz)
+var s6wvZ = f("CreationTimestamp", &ioC68, nil, nil, ks, &e6wvZ)
+var sMZxF = f("Id", &ioC68, nil, nil, ks, &eMZxF)
+var s0ELM = f("LastUpdatedTimestamp", &ioC68, nil, nil, ks, &e0ELM)
+var svl6G = f("LatestVersion", &ioC68, nil, nil, ks, &evl6G)
+var sMx3e = f("LatestVersionArn", &ioC68, nil, nil, ks, &eMx3e)
+var sbd8E = f("Name", &ioC68, nil, nil, ks, &ebd8E)
+var sTcWs = f("tags", &ioKcR, &moKcR, nil, kM, &eTcWs)
+var sPeKd = s(&iPeKd, &mPeKd, nil, kT, &ePeKd)
+var sPZKF = f("CoreDefinitionId", &ioC68, nil, &t96, ks, &ePZKF)
+var sbw2A = f("CoreDefinitionVersionId", &ioC68, nil, &t96, ks, &ebw2A)
+var sokxq = s(&iokxq, &mokxq, nil, kT, &eokxq)
+var sJ4aT = f("Arn", &ioC68, nil, nil, ks, &eJ4aT)
+var sSih2 = f("CreationTimestamp", &ioC68, nil, nil, ks, &eSih2)
+var sRhZC = f("Definition", &iVCO4, &mVCO4, nil, kT, &eRhZC)
+var suzh3 = f("Id", &ioC68, nil, nil, ks, &euzh3)
+var sC3KR = f("NextToken", &ioC68, nil, nil, ks, &eC3KR)
+var sgXZc = f("Version", &ioC68, nil, nil, ks, &egXZc)
+var sjVol = s(&ijVol, &mjVol, nil, kT, &ejVol)
+var sOKxj = f("DeploymentId", &ioC68, nil, &t96, ks, &eOKxj)
+var sEfKQ = f("GroupId", &ioC68, nil, &t96, ks, &eEfKQ)
+var s1BwO = s(&i1BwO, &m1BwO, nil, kT, &e1BwO)
+var sl8DC = f("DeploymentStatus", &ioC68, nil, nil, ks, &el8DC)
+var sm6zq = f("DeploymentType", &i1MY9, &m1MY9, nil, ke, &em6zq)
+var saoiO = f("ErrorDetails", &ix57A, &mx57A, nil, kL, &eaoiO)
+var smCbx = f("ErrorMessage", &ioC68, nil, nil, ks, &emCbx)
+var sAUlQ = f("UpdatedAt", &ioC68, nil, nil, ks, &eAUlQ)
+var sTSI4 = s(&iTSI4, &mTSI4, nil, kT, &eTSI4)
+var sUygQ = f("DeviceDefinitionId", &ioC68, nil, &t96, ks, &eUygQ)
+var sLO6u = s(&iLO6u, &mLO6u, nil, kT, &eLO6u)
+var s0Guv = f("Arn", &ioC68, nil, nil, ks, &e0Guv)
+var s15Tk = f("CreationTimestamp", &ioC68, nil, nil, ks, &e15Tk)
+var s4ELg = f("Id", &ioC68, nil, nil, ks, &e4ELg)
+var sCg8H = f("LastUpdatedTimestamp", &ioC68, nil, nil, ks, &eCg8H)
+var saKTu = f("LatestVersion", &ioC68, nil, nil, ks, &eaKTu)
+var sPtws = f("LatestVersionArn", &ioC68, nil, nil, ks, &ePtws)
+var seJoQ = f("Name", &ioC68, nil, nil, ks, &eeJoQ)
+var sIqV0 = f("tags", &ioKcR, &moKcR, nil, kM, &eIqV0)
+var srCU5 = s(&irCU5, &mrCU5, nil, kT, &erCU5)
+var slA0q = f("DeviceDefinitionId", &ioC68, nil, &t96, ks, &elA0q)
+var sh416 = f("DeviceDefinitionVersionId", &ioC68, nil, &t96, ks, &eh416)
+var sHmPz = f("NextToken", &ioC68, nil, &t99, ks, &eHmPz)
+var slTgp = s(&ilTgp, &mlTgp, nil, kT, &elTgp)
+var sRFVA = f("Arn", &ioC68, nil, nil, ks, &eRFVA)
+var scRmS = f("CreationTimestamp", &ioC68, nil, nil, ks, &ecRmS)
+var s4mqe = f("Definition", &ihXZ9, &mhXZ9, nil, kT, &e4mqe)
+var sgyR9 = f("Id", &ioC68, nil, nil, ks, &egyR9)
+var sIVEt = f("NextToken", &ioC68, nil, nil, ks, &eIVEt)
+var sL5XU = f("Version", &ioC68, nil, nil, ks, &eL5XU)
+var sNIqw = s(&iNIqw, &mNIqw, nil, kT, &eNIqw)
+var sm3vG = f("FunctionDefinitionId", &ioC68, nil, &t96, ks, &em3vG)
+var s68aC = s(&i68aC, &m68aC, nil, kT, &e68aC)
+var sGeQV = f("Arn", &ioC68, nil, nil, ks, &eGeQV)
+var sVG5h = f("CreationTimestamp", &ioC68, nil, nil, ks, &eVG5h)
+var s4dTP = f("Id", &ioC68, nil, nil, ks, &e4dTP)
+var snEYv = f("LastUpdatedTimestamp", &ioC68, nil, nil, ks, &enEYv)
+var sIUC1 = f("LatestVersion", &ioC68, nil, nil, ks, &eIUC1)
+var sz0F7 = f("LatestVersionArn", &ioC68, nil, nil, ks, &ez0F7)
+var s4TA7 = f("Name", &ioC68, nil, nil, ks, &e4TA7)
+var sto9O = f("tags", &ioKcR, &moKcR, nil, kM, &eto9O)
+var sqOTG = s(&iqOTG, &mqOTG, nil, kT, &eqOTG)
+var sh0iM = f("FunctionDefinitionId", &ioC68, nil, &t96, ks, &eh0iM)
+var sJ5Xj = f("FunctionDefinitionVersionId", &ioC68, nil, &t96, ks, &eJ5Xj)
+var sawKP = f("NextToken", &ioC68, nil, &t99, ks, &eawKP)
+var sqZ3N = s(&iqZ3N, &mqZ3N, nil, kT, &eqZ3N)
+var sF13m = f("Arn", &ioC68, nil, nil, ks, &eF13m)
+var sKCf2 = f("CreationTimestamp", &ioC68, nil, nil, ks, &eKCf2)
+var siDjw = f("Definition", &ir0me, &mr0me, nil, kT, &eiDjw)
+var sdy2n = f("Id", &ioC68, nil, nil, ks, &edy2n)
+var sJit3 = f("NextToken", &ioC68, nil, nil, ks, &eJit3)
+var sK1jy = f("Version", &ioC68, nil, nil, ks, &eK1jy)
+var sPLF9 = s(&iPLF9, &mPLF9, nil, kT, &ePLF9)
+var suYUp = f("CertificateAuthorityId", &ioC68, nil, &t96, ks, &euYUp)
+var sSzvv = f("GroupId", &ioC68, nil, &t96, ks, &eSzvv)
+var s0Pla = s(&i0Pla, &m0Pla, nil, kT, &e0Pla)
+var skZoV = f("GroupCertificateAuthorityArn", &ioC68, nil, nil, ks, &ekZoV)
+var smYjy = f("GroupCertificateAuthorityId", &ioC68, nil, nil, ks, &emYjy)
+var sMa6S = f("PemEncodedCertificate", &ioC68, nil, nil, ks, &eMa6S)
+var sHpbF = s(&iHpbF, &mHpbF, nil, kT, &eHpbF)
+var sdPep = f("GroupId", &ioC68, nil, &t96, ks, &edPep)
+var s5AMM = s(&i5AMM, &m5AMM, nil, kT, &e5AMM)
+var sKdf2 = f("CertificateAuthorityExpiryInMilliseconds", &ioC68, nil, nil, ks, &eKdf2)
+var sDGph = f("CertificateExpiryInMilliseconds", &ioC68, nil, nil, ks, &eDGph)
+var sbUjv = f("GroupId", &ioC68, nil, nil, ks, &ebUjv)
+var ssCBM = s(&isCBM, &msCBM, nil, kT, &esCBM)
+var sIdON = f("GroupId", &ioC68, nil, &t96, ks, &eIdON)
+var sHoun = s(&iHoun, &mHoun, nil, kT, &eHoun)
+var sTpGC = f("Arn", &ioC68, nil, nil, ks, &eTpGC)
+var skBLj = f("CreationTimestamp", &ioC68, nil, nil, ks, &ekBLj)
+var sjAi3 = f("Id", &ioC68, nil, nil, ks, &ejAi3)
+var sSbaB = f("LastUpdatedTimestamp", &ioC68, nil, nil, ks, &eSbaB)
+var sFHXA = f("LatestVersion", &ioC68, nil, nil, ks, &eFHXA)
+var sD8nL = f("LatestVersionArn", &ioC68, nil, nil, ks, &eD8nL)
+var sTKdj = f("Name", &ioC68, nil, nil, ks, &eTKdj)
+var sYFJt = f("tags", &ioKcR, &moKcR, nil, kM, &eYFJt)
+var swaMC = s(&iwaMC, &mwaMC, nil, kT, &ewaMC)
+var s7raI = f("GroupId", &ioC68, nil, &t96, ks, &e7raI)
+var sbzIn = f("GroupVersionId", &ioC68, nil, &t96, ks, &ebzIn)
+var sSuug = s(&iSuug, &mSuug, nil, kT, &eSuug)
+var s5zjN = f("Arn", &ioC68, nil, nil, ks, &e5zjN)
+var sB0xG = f("CreationTimestamp", &ioC68, nil, nil, ks, &eB0xG)
+var s8XYr = f("Definition", &ivuli, &mvuli, nil, kT, &e8XYr)
+var sRCqZ = f("Id", &ioC68, nil, nil, ks, &eRCqZ)
+var sUZY4 = f("Version", &ioC68, nil, nil, ks, &eUZY4)
+var swX2L = s(&iwX2L, &mwX2L, nil, kT, &ewX2L)
+var sAFQ4 = f("LoggerDefinitionId", &ioC68, nil, &t96, ks, &eAFQ4)
+var s1JM0 = s(&i1JM0, &m1JM0, nil, kT, &e1JM0)
+var sbX8m = f("Arn", &ioC68, nil, nil, ks, &ebX8m)
+var s4One = f("CreationTimestamp", &ioC68, nil, nil, ks, &e4One)
+var sX5Ru = f("Id", &ioC68, nil, nil, ks, &eX5Ru)
+var sshvz = f("LastUpdatedTimestamp", &ioC68, nil, nil, ks, &eshvz)
+var s6tLm = f("LatestVersion", &ioC68, nil, nil, ks, &e6tLm)
+var sWmta = f("LatestVersionArn", &ioC68, nil, nil, ks, &eWmta)
+var smEPk = f("Name", &ioC68, nil, nil, ks, &emEPk)
+var sSKIO = f("tags", &ioKcR, &moKcR, nil, kM, &eSKIO)
+var ssnWW = s(&isnWW, &msnWW, nil, kT, &esnWW)
+var seqq6 = f("LoggerDefinitionId", &ioC68, nil, &t96, ks, &eeqq6)
+var sMDxZ = f("LoggerDefinitionVersionId", &ioC68, nil, &t96, ks, &eMDxZ)
+var syb5b = f("NextToken", &ioC68, nil, &t99, ks, &eyb5b)
+var slfvI = s(&ilfvI, &mlfvI, nil, kT, &elfvI)
+var sQ6Cw = f("Arn", &ioC68, nil, nil, ks, &eQ6Cw)
+var sqWPa = f("CreationTimestamp", &ioC68, nil, nil, ks, &eqWPa)
+var sbxo5 = f("Definition", &iirI2, &mirI2, nil, kT, &ebxo5)
+var shDAZ = f("Id", &ioC68, nil, nil, ks, &ehDAZ)
+var soZzV = f("Version", &ioC68, nil, nil, ks, &eoZzV)
+var s8xGu = s(&i8xGu, &m8xGu, nil, kT, &e8xGu)
+var swj0w = f("ResourceDefinitionId", &ioC68, nil, &t96, ks, &ewj0w)
+var sZNma = s(&iZNma, &mZNma, nil, kT, &eZNma)
+var soY6u = f("Arn", &ioC68, nil, nil, ks, &eoY6u)
+var scNvp = f("CreationTimestamp", &ioC68, nil, nil, ks, &ecNvp)
+var s66iS = f("Id", &ioC68, nil, nil, ks, &e66iS)
+var stirJ = f("LastUpdatedTimestamp", &ioC68, nil, nil, ks, &etirJ)
+var spkdT = f("LatestVersion", &ioC68, nil, nil, ks, &epkdT)
+var st8I6 = f("LatestVersionArn", &ioC68, nil, nil, ks, &et8I6)
+var sshQN = f("Name", &ioC68, nil, nil, ks, &eshQN)
+var s2Nz3 = f("tags", &ioKcR, &moKcR, nil, kM, &e2Nz3)
+var s53mT = s(&i53mT, &m53mT, nil, kT, &e53mT)
+var s9BqX = f("ResourceDefinitionId", &ioC68, nil, &t96, ks, &e9BqX)
+var srZOi = f("ResourceDefinitionVersionId", &ioC68, nil, &t96, ks, &erZOi)
+var sWNkz = s(&iWNkz, &mWNkz, nil, kT, &eWNkz)
+var sPYuG = f("Arn", &ioC68, nil, nil, ks, &ePYuG)
+var sbZ9g = f("CreationTimestamp", &ioC68, nil, nil, ks, &ebZ9g)
+var spiWi = f("Definition", &isY4t, &msY4t, nil, kT, &epiWi)
+var sKFqL = f("Id", &ioC68, nil, nil, ks, &eKFqL)
+var sqQC3 = f("Version", &ioC68, nil, nil, ks, &eqQC3)
+var sEDgS = s(&iEDgS, nil, nil, kT, &eEDgS)
+var szNWk = s(&izNWk, &mzNWk, nil, kT, &ezNWk)
+var s79rq = f("AssociatedAt", &ioC68, nil, nil, ks, &e79rq)
+var sQOir = f("RoleArn", &ioC68, nil, nil, ks, &eQOir)
+var sjrnW = s(&ijrnW, &mjrnW, nil, kT, &ejrnW)
+var s5TpG = f("SubscriptionDefinitionId", &ioC68, nil, &t96, ks, &e5TpG)
+var sExDT = s(&iExDT, &mExDT, nil, kT, &eExDT)
+var sbjNy = f("Arn", &ioC68, nil, nil, ks, &ebjNy)
+var svK0p = f("CreationTimestamp", &ioC68, nil, nil, ks, &evK0p)
+var sfHk0 = f("Id", &ioC68, nil, nil, ks, &efHk0)
+var suieX = f("LastUpdatedTimestamp", &ioC68, nil, nil, ks, &euieX)
+var sVZTQ = f("LatestVersion", &ioC68, nil, nil, ks, &eVZTQ)
+var s8Zly = f("LatestVersionArn", &ioC68, nil, nil, ks, &e8Zly)
+var siePw = f("Name", &ioC68, nil, nil, ks, &eiePw)
+var sMDQr = f("tags", &ioKcR, &moKcR, nil, kM, &eMDQr)
+var sPZy1 = s(&iPZy1, &mPZy1, nil, kT, &ePZy1)
+var sneFu = f("NextToken", &ioC68, nil, &t99, ks, &eneFu)
+var sy4B5 = f("SubscriptionDefinitionId", &ioC68, nil, &t96, ks, &ey4B5)
+var segWb = f("SubscriptionDefinitionVersionId", &ioC68, nil, &t96, ks, &eegWb)
+var sYiyG = s(&iYiyG, &mYiyG, nil, kT, &eYiyG)
+var spEHB = f("Arn", &ioC68, nil, nil, ks, &epEHB)
+var seQR5 = f("CreationTimestamp", &ioC68, nil, nil, ks, &eeQR5)
+var sE9M4 = f("Definition", &iAtVq, &mAtVq, nil, kT, &eE9M4)
+var sMcf4 = f("Id", &ioC68, nil, nil, ks, &eMcf4)
+var sGles = f("NextToken", &ioC68, nil, nil, ks, &eGles)
+var sj9XV = f("Version", &ioC68, nil, nil, ks, &ej9XV)
+var snwHU = s(&inwHU, &mnwHU, nil, kT, &enwHU)
+var sars9 = f("ThingName", &ioC68, nil, &t96, ks, &ears9)
+var sAsAg = s(&iAsAg, &mAsAg, nil, kT, &eAsAg)
+var sfvNZ = f("RuntimeConfiguration", &i9wXD, &m9wXD, nil, kT, &efvNZ)
+var sCrdN = s(&iCrdN, &mCrdN, nil, kT, &eCrdN)
+var sDmX6 = f("BulkDeploymentId", &ioC68, nil, &t96, ks, &eDmX6)
+var szLBl = f("MaxResults", &ioC68, nil, &t100, ks, &ezLBl)
+var s3bog = f("NextToken", &ioC68, nil, &t99, ks, &e3bog)
+var sLwtx = s(&iLwtx, &mLwtx, nil, kT, &eLwtx)
+var sCjXe = f("Deployments", &isJE5, &msJE5, nil, kL, &eCjXe)
+var sFbna = f("NextToken", &ioC68, nil, nil, ks, &eFbna)
+var s5Kgt = s(&i5Kgt, &m5Kgt, nil, kT, &e5Kgt)
+var s5rDy = f("MaxResults", &ioC68, nil, &t100, ks, &e5rDy)
+var sf3V1 = f("NextToken", &ioC68, nil, &t99, ks, &ef3V1)
+var sIvnw = s(&iIvnw, &mIvnw, nil, kT, &eIvnw)
+var sD8pB = f("BulkDeployments", &iI5DK, &mI5DK, nil, kL, &eD8pB)
+var sLXyW = f("NextToken", &ioC68, nil, nil, ks, &eLXyW)
+var sPKUB = s(&iPKUB, &mPKUB, nil, kT, &ePKUB)
+var sos89 = f("MaxResults", &ioC68, nil, &t100, ks, &eos89)
+var sorl6 = f("NextToken", &ioC68, nil, &t99, ks, &eorl6)
+var sjhzR = s(&ijhzR, &mjhzR, nil, kT, &ejhzR)
+var sLAr5 = f("Definitions", &i4sog, &m4sog, nil, kL, &eLAr5)
+var s4VbN = f("NextToken", &ioC68, nil, nil, ks, &e4VbN)
+var sG1CE = s(&iG1CE, &mG1CE, nil, kT, &eG1CE)
+var sFVRx = f("ConnectorDefinitionId", &ioC68, nil, &t96, ks, &eFVRx)
+var s3Wr6 = f("MaxResults", &ioC68, nil, &t100, ks, &e3Wr6)
+var sjCLf = f("NextToken", &ioC68, nil, &t99, ks, &ejCLf)
+var syTNf = s(&iyTNf, &myTNf, nil, kT, &eyTNf)
+var sjnyB = f("NextToken", &ioC68, nil, nil, ks, &ejnyB)
+var sxoC6 = f("Versions", &iY9dm, &mY9dm, nil, kL, &exoC6)
+var s2vTj = s(&i2vTj, &m2vTj, nil, kT, &e2vTj)
+var sVPjC = f("MaxResults", &ioC68, nil, &t100, ks, &eVPjC)
+var sRUSu = f("NextToken", &ioC68, nil, &t99, ks, &eRUSu)
+var sCp0E = s(&iCp0E, &mCp0E, nil, kT, &eCp0E)
+var stQWM = f("Definitions", &i4sog, &m4sog, nil, kL, &etQWM)
+var sYG4i = f("NextToken", &ioC68, nil, nil, ks, &eYG4i)
+var sM9Gh = s(&iM9Gh, &mM9Gh, nil, kT, &eM9Gh)
+var sxuio = f("CoreDefinitionId", &ioC68, nil, &t96, ks, &exuio)
+var sjmvw = f("MaxResults", &ioC68, nil, &t100, ks, &ejmvw)
+var smi7D = f("NextToken", &ioC68, nil, &t99, ks, &emi7D)
+var sCXzz = s(&iCXzz, &mCXzz, nil, kT, &eCXzz)
+var sBWzw = f("NextToken", &ioC68, nil, nil, ks, &eBWzw)
+var soxRB = f("Versions", &iY9dm, &mY9dm, nil, kL, &eoxRB)
+var sdNtZ = s(&idNtZ, &mdNtZ, nil, kT, &edNtZ)
+var spsFt = f("GroupId", &ioC68, nil, &t96, ks, &epsFt)
+var slQZ5 = f("MaxResults", &ioC68, nil, &t100, ks, &elQZ5)
+var sLRZw = f("NextToken", &ioC68, nil, &t99, ks, &eLRZw)
+var sdZeC = s(&idZeC, &mdZeC, nil, kT, &edZeC)
+var s1pKe = f("Deployments", &iiCez, &miCez, nil, kL, &e1pKe)
+var sUCNH = f("NextToken", &ioC68, nil, nil, ks, &eUCNH)
+var s2BKz = s(&i2BKz, &m2BKz, nil, kT, &e2BKz)
+var sycy8 = f("MaxResults", &ioC68, nil, &t100, ks, &eycy8)
+var siD1C = f("NextToken", &ioC68, nil, &t99, ks, &eiD1C)
+var sALfS = s(&iALfS, &mALfS, nil, kT, &eALfS)
+var sTGGU = f("Definitions", &i4sog, &m4sog, nil, kL, &eTGGU)
+var sgt71 = f("NextToken", &ioC68, nil, nil, ks, &egt71)
+var sjcqO = s(&ijcqO, &mjcqO, nil, kT, &ejcqO)
+var s1knV = f("DeviceDefinitionId", &ioC68, nil, &t96, ks, &e1knV)
+var sX2mo = f("MaxResults", &ioC68, nil, &t100, ks, &eX2mo)
+var sI5C0 = f("NextToken", &ioC68, nil, &t99, ks, &eI5C0)
+var sRYMn = s(&iRYMn, &mRYMn, nil, kT, &eRYMn)
+var sd1hB = f("NextToken", &ioC68, nil, nil, ks, &ed1hB)
+var sDMiS = f("Versions", &iY9dm, &mY9dm, nil, kL, &eDMiS)
+var sSdhi = s(&iSdhi, &mSdhi, nil, kT, &eSdhi)
+var sfvnt = f("MaxResults", &ioC68, nil, &t100, ks, &efvnt)
+var sKFMV = f("NextToken", &ioC68, nil, &t99, ks, &eKFMV)
+var sFH40 = s(&iFH40, &mFH40, nil, kT, &eFH40)
+var ssPEG = f("Definitions", &i4sog, &m4sog, nil, kL, &esPEG)
+var sOyvU = f("NextToken", &ioC68, nil, nil, ks, &eOyvU)
+var s9bEl = s(&i9bEl, &m9bEl, nil, kT, &e9bEl)
+var sRc9E = f("FunctionDefinitionId", &ioC68, nil, &t96, ks, &eRc9E)
+var svQRR = f("MaxResults", &ioC68, nil, &t100, ks, &evQRR)
+var sczMV = f("NextToken", &ioC68, nil, &t99, ks, &eczMV)
+var sNfxP = s(&iNfxP, &mNfxP, nil, kT, &eNfxP)
+var s3A93 = f("NextToken", &ioC68, nil, nil, ks, &e3A93)
+var swpGa = f("Versions", &iY9dm, &mY9dm, nil, kL, &ewpGa)
+var s0z77 = s(&i0z77, &m0z77, nil, kT, &e0z77)
+var sEzgJ = f("GroupId", &ioC68, nil, &t96, ks, &eEzgJ)
+var spV33 = s(&ipV33, &mpV33, nil, kT, &epV33)
+var sUoyG = f("GroupCertificateAuthorities", &iW9aN, &mW9aN, nil, kL, &eUoyG)
+var slRfA = s(&ilRfA, &mlRfA, nil, kT, &elRfA)
+var sOPuV = f("MaxResults", &ioC68, nil, &t100, ks, &eOPuV)
+var s7lZ6 = f("NextToken", &ioC68, nil, &t99, ks, &e7lZ6)
+var sER2J = s(&iER2J, &mER2J, nil, kT, &eER2J)
+var stXVM = f("Groups", &iukEM, &mukEM, nil, kL, &etXVM)
+var snPxO = f("NextToken", &ioC68, nil, nil, ks, &enPxO)
+var sPxUB = s(&iPxUB, &mPxUB, nil, kT, &ePxUB)
+var sPSqK = f("GroupId", &ioC68, nil, &t96, ks, &ePSqK)
+var slHIf = f("MaxResults", &ioC68, nil, &t100, ks, &elHIf)
+var sTNBb = f("NextToken", &ioC68, nil, &t99, ks, &eTNBb)
+var spN3A = s(&ipN3A, &mpN3A, nil, kT, &epN3A)
+var st3L4 = f("NextToken", &ioC68, nil, nil, ks, &et3L4)
+var suDbT = f("Versions", &iY9dm, &mY9dm, nil, kL, &euDbT)
+var saJ6G = s(&iaJ6G, &maJ6G, nil, kT, &eaJ6G)
+var sT3m5 = f("MaxResults", &ioC68, nil, &t100, ks, &eT3m5)
+var sbYi5 = f("NextToken", &ioC68, nil, &t99, ks, &ebYi5)
+var s198d = s(&i198d, &m198d, nil, kT, &e198d)
+var slqnK = f("Definitions", &i4sog, &m4sog, nil, kL, &elqnK)
+var s953u = f("NextToken", &ioC68, nil, nil, ks, &e953u)
+var s3jXN = s(&i3jXN, &m3jXN, nil, kT, &e3jXN)
+var sSkcy = f("LoggerDefinitionId", &ioC68, nil, &t96, ks, &eSkcy)
+var sbfiX = f("MaxResults", &ioC68, nil, &t100, ks, &ebfiX)
+var s50Hu = f("NextToken", &ioC68, nil, &t99, ks, &e50Hu)
+var sDFL7 = s(&iDFL7, &mDFL7, nil, kT, &eDFL7)
+var sddSd = f("NextToken", &ioC68, nil, nil, ks, &eddSd)
+var sAIzI = f("Versions", &iY9dm, &mY9dm, nil, kL, &eAIzI)
+var shOvs = s(&ihOvs, &mhOvs, nil, kT, &ehOvs)
+var sYNKO = f("MaxResults", &ioC68, nil, &t100, ks, &eYNKO)
+var sUvsd = f("NextToken", &ioC68, nil, &t99, ks, &eUvsd)
+var sqO2h = s(&iqO2h, &mqO2h, nil, kT, &eqO2h)
+var sMcoS = f("Definitions", &i4sog, &m4sog, nil, kL, &eMcoS)
+var slqnq = f("NextToken", &ioC68, nil, nil, ks, &elqnq)
+var sxYTc = s(&ixYTc, &mxYTc, nil, kT, &exYTc)
+var sE1lG = f("MaxResults", &ioC68, nil, &t100, ks, &eE1lG)
+var sY9OH = f("NextToken", &ioC68, nil, &t99, ks, &eY9OH)
+var s7sG9 = f("ResourceDefinitionId", &ioC68, nil, &t96, ks, &e7sG9)
+var smAUh = s(&imAUh, &mmAUh, nil, kT, &emAUh)
+var sU4Ij = f("NextToken", &ioC68, nil, nil, ks, &eU4Ij)
+var seYR8 = f("Versions", &iY9dm, &mY9dm, nil, kL, &eeYR8)
+var sh3gb = s(&ih3gb, &mh3gb, nil, kT, &eh3gb)
+var sVrjf = f("MaxResults", &ioC68, nil, &t100, ks, &eVrjf)
+var sK5BJ = f("NextToken", &ioC68, nil, &t99, ks, &eK5BJ)
+var siCM1 = s(&iiCM1, &miCM1, nil, kT, &eiCM1)
+var sBWKq = f("Definitions", &i4sog, &m4sog, nil, kL, &eBWKq)
+var s9CqQ = f("NextToken", &ioC68, nil, nil, ks, &e9CqQ)
+var sLJm8 = s(&iLJm8, &mLJm8, nil, kT, &eLJm8)
+var sA8SJ = f("MaxResults", &ioC68, nil, &t100, ks, &eA8SJ)
+var sEv5R = f("NextToken", &ioC68, nil, &t99, ks, &eEv5R)
+var sDFtp = f("SubscriptionDefinitionId", &ioC68, nil, &t96, ks, &eDFtp)
+var sfgPo = s(&ifgPo, &mfgPo, nil, kT, &efgPo)
+var slFG5 = f("NextToken", &ioC68, nil, nil, ks, &elFG5)
+var swDOT = f("Versions", &iY9dm, &mY9dm, nil, kL, &ewDOT)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &ioC68, nil, &t96, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &ioKcR, &moKcR, nil, kM, &eHWdi)
+var ssLwt = s(&isLwt, &msLwt, nil, kT, &esLwt)
+var syiUY = f("AmznClientToken", &ioC68, nil, &t97, ks, &eyiUY)
+var sgeTG = f("Force", &izBjx, nil, nil, kz, &egeTG)
+var sH5FT = f("GroupId", &ioC68, nil, &t96, ks, &eH5FT)
+var sgoe0 = s(&igoe0, &mgoe0, nil, kT, &egoe0)
+var sciMz = f("DeploymentArn", &ioC68, nil, nil, ks, &eciMz)
+var sI1Jw = f("DeploymentId", &ioC68, nil, nil, ks, &eI1Jw)
+var sRzGs = s(&iRzGs, &mRzGs, nil, kT, &eRzGs)
+var smWSo = f("AmznClientToken", &ioC68, nil, &t97, ks, &emWSo)
+var s5nX7 = f("ExecutionRoleArn", &ioC68, nil, nil, ks, &e5nX7)
+var sjtDL = f("InputFileUri", &ioC68, nil, nil, ks, &ejtDL)
+var sQlot = f("tags", &ioKcR, &moKcR, nil, kM, &eQlot)
+var s9GYk = s(&i9GYk, &m9GYk, nil, kT, &e9GYk)
+var sEg99 = f("BulkDeploymentArn", &ioC68, nil, nil, ks, &eEg99)
+var srK0I = f("BulkDeploymentId", &ioC68, nil, nil, ks, &erK0I)
+var ssUls = s(&isUls, &msUls, nil, kT, &esUls)
+var s8tr6 = f("BulkDeploymentId", &ioC68, nil, &t96, ks, &e8tr6)
+var sb4pA = s(&ib4pA, nil, nil, kT, &eb4pA)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &ioC68, nil, &t96, ks, &eRXzc)
+var sTwZT = f("tags", &ioKcR, &moKcR, nil, kM, &eTwZT)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &ioC68, nil, &t96, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iBfkx, &mBfkx, &t101, kL, &eK3Vp)
+var slYcf = s(&ilYcf, &mlYcf, nil, kT, &elYcf)
+var ssLAx = f("ConnectivityInfo", &i0rZB, &m0rZB, nil, kL, &esLAx)
+var s0URh = f("ThingName", &ioC68, nil, &t96, ks, &e0URh)
+var scRUr = s(&icRUr, &mcRUr, nil, kT, &ecRUr)
+var sbjbY = f("Message", &ioC68, nil, &t98, ks, &ebjbY)
+var sfPWh = f("Version", &ioC68, nil, nil, ks, &efPWh)
+var sunAP = s(&iunAP, &munAP, nil, kT, &eunAP)
+var s3c4Y = f("ConnectorDefinitionId", &ioC68, nil, &t96, ks, &e3c4Y)
+var sIKPP = f("Name", &ioC68, nil, nil, ks, &eIKPP)
+var sXNH8 = s(&iXNH8, nil, nil, kT, &eXNH8)
+var s8oH5 = s(&i8oH5, &m8oH5, nil, kT, &e8oH5)
+var saNEm = f("CoreDefinitionId", &ioC68, nil, &t96, ks, &eaNEm)
+var s7btA = f("Name", &ioC68, nil, nil, ks, &e7btA)
+var sMSX2 = s(&iMSX2, nil, nil, kT, &eMSX2)
+var sdCKG = s(&idCKG, &mdCKG, nil, kT, &edCKG)
+var sxpBt = f("DeviceDefinitionId", &ioC68, nil, &t96, ks, &expBt)
+var sATdn = f("Name", &ioC68, nil, nil, ks, &eATdn)
+var sswQN = s(&iswQN, nil, nil, kT, &eswQN)
+var snYmb = s(&inYmb, &mnYmb, nil, kT, &enYmb)
+var sfbdk = f("FunctionDefinitionId", &ioC68, nil, &t96, ks, &efbdk)
+var seo8J = f("Name", &ioC68, nil, nil, ks, &eeo8J)
+var slXW3 = s(&ilXW3, nil, nil, kT, &elXW3)
+var sKWy8 = s(&iKWy8, &mKWy8, nil, kT, &eKWy8)
+var sx1eU = f("CertificateExpiryInMilliseconds", &ioC68, nil, nil, ks, &ex1eU)
+var stFeS = f("GroupId", &ioC68, nil, &t96, ks, &etFeS)
+var sMGrK = s(&iMGrK, &mMGrK, nil, kT, &eMGrK)
+var sEInD = f("CertificateAuthorityExpiryInMilliseconds", &ioC68, nil, nil, ks, &eEInD)
+var suyzc = f("CertificateExpiryInMilliseconds", &ioC68, nil, nil, ks, &euyzc)
+var sGwpc = f("GroupId", &ioC68, nil, nil, ks, &eGwpc)
+var spjV1 = s(&ipjV1, &mpjV1, nil, kT, &epjV1)
+var shaY1 = f("GroupId", &ioC68, nil, &t96, ks, &ehaY1)
+var sb87A = f("Name", &ioC68, nil, nil, ks, &eb87A)
+var sgBYo = s(&igBYo, nil, nil, kT, &egBYo)
+var sjLJK = s(&ijLJK, &mjLJK, nil, kT, &ejLJK)
+var sVnDN = f("LoggerDefinitionId", &ioC68, nil, &t96, ks, &eVnDN)
+var s5HTB = f("Name", &ioC68, nil, nil, ks, &e5HTB)
+var spkyc = s(&ipkyc, nil, nil, kT, &epkyc)
+var svhZm = s(&ivhZm, &mvhZm, nil, kT, &evhZm)
+var saxFz = f("Name", &ioC68, nil, nil, ks, &eaxFz)
+var stKwc = f("ResourceDefinitionId", &ioC68, nil, &t96, ks, &etKwc)
+var stB3u = s(&itB3u, nil, nil, kT, &etB3u)
+var sNSKQ = s(&iNSKQ, &mNSKQ, nil, kT, &eNSKQ)
+var sGt1w = f("Name", &ioC68, nil, nil, ks, &eGt1w)
+var sN4jP = f("SubscriptionDefinitionId", &ioC68, nil, &t96, ks, &eN4jP)
+var sP6wp = s(&iP6wp, nil, nil, kT, &eP6wp)
+var sbpu6 = s(&ibpu6, &mbpu6, nil, kT, &ebpu6)
+var sHPYg = f("TelemetryConfiguration", &iCuRY, &mCuRY, nil, kT, &eHPYg)
+var sHIal = f("ThingName", &ioC68, nil, &t96, ks, &eHIal)
+var suzwt = s(&iuzwt, nil, nil, kT, &euzwt)
+
+var AssociateRoleToGroup = &sEObO
+
+var AssociateServiceRoleToAccount = &sF3E3
+
+var CreateConnectorDefinition = &sFugS
+
+var CreateConnectorDefinitionVersion = &sqclh
+
+var CreateCoreDefinition = &sfYTp
+
+var CreateCoreDefinitionVersion = &skOwF
+
+var CreateDeployment = &sDay4
+
+var CreateDeviceDefinition = &se0Km
+
+var CreateDeviceDefinitionVersion = &sl4xv
+
+var CreateFunctionDefinition = &sF7Ju
+
+var CreateFunctionDefinitionVersion = &sMYyL
+
+var CreateGroup = &sPU5s
+
+var CreateGroupCertificateAuthority = &sjmLm
+
+var CreateGroupVersion = &sdJnU
+
+var CreateLoggerDefinition = &sVNHt
+
+var CreateLoggerDefinitionVersion = &slf8A
+
+var CreateResourceDefinition = &snMEp
+
+var CreateResourceDefinitionVersion = &s0o7X
+
+var CreateSoftwareUpdateJob = &sw5N7
+
+var CreateSubscriptionDefinition = &s60Wi
+
+var CreateSubscriptionDefinitionVersion = &sZRtk
+
+var DeleteConnectorDefinition = &scd8O
+
+var DeleteCoreDefinition = &sif8g
+
+var DeleteDeviceDefinition = &sSq90
+
+var DeleteFunctionDefinition = &sJ33q
+
+var DeleteGroup = &sbPfK
+
+var DeleteLoggerDefinition = &sDM07
+
+var DeleteResourceDefinition = &stj6o
+
+var DeleteSubscriptionDefinition = &saj63
+
+var DisassociateRoleFromGroup = &sFzSb
+
+var DisassociateServiceRoleFromAccount = &szd3W
+
+var GetAssociatedRole = &siD80
+
+var GetBulkDeploymentStatus = &sf1C7
+
+var GetConnectivityInfo = &sTLRM
+
+var GetConnectorDefinition = &sswpG
+
+var GetConnectorDefinitionVersion = &sxuEl
+
+var GetCoreDefinition = &sKkqw
+
+var GetCoreDefinitionVersion = &sQgVZ
+
+var GetDeploymentStatus = &s95Om
+
+var GetDeviceDefinition = &sPUCJ
+
+var GetDeviceDefinitionVersion = &snOzX
+
+var GetFunctionDefinition = &sXfAo
+
+var GetFunctionDefinitionVersion = &smRjR
+
+var GetGroup = &sd5st
+
+var GetGroupCertificateAuthority = &s2YkQ
+
+var GetGroupCertificateConfiguration = &swJrD
+
+var GetGroupVersion = &sEAV0
+
+var GetLoggerDefinition = &sTw9l
+
+var GetLoggerDefinitionVersion = &ssPoP
+
+var GetResourceDefinition = &smUzx
+
+var GetResourceDefinitionVersion = &sEyme
+
+var GetServiceRoleForAccount = &s84RU
+
+var GetSubscriptionDefinition = &sPeCW
+
+var GetSubscriptionDefinitionVersion = &sKSq3
+
+var GetThingRuntimeConfiguration = &sLEqO
+
+var ListBulkDeploymentDetailedReports = &sV1Sa
+
+var ListBulkDeployments = &smH1M
+
+var ListConnectorDefinitions = &sQLxY
+
+var ListConnectorDefinitionVersions = &scH27
+
+var ListCoreDefinitions = &s2aFD
+
+var ListCoreDefinitionVersions = &s3st8
+
+var ListDeployments = &sFl4J
+
+var ListDeviceDefinitions = &sarhW
+
+var ListDeviceDefinitionVersions = &sCBCM
+
+var ListFunctionDefinitions = &sCHfS
+
+var ListFunctionDefinitionVersions = &sE5mW
+
+var ListGroupCertificateAuthorities = &sIbTs
+
+var ListGroups = &sS8kT
+
+var ListGroupVersions = &sux8k
+
+var ListLoggerDefinitions = &sz2In
+
+var ListLoggerDefinitionVersions = &sDnC8
+
+var ListResourceDefinitions = &snFvO
+
+var ListResourceDefinitionVersions = &sonUC
+
+var ListSubscriptionDefinitions = &sLDku
+
+var ListSubscriptionDefinitionVersions = &sxkKR
+
+var ListTagsForResource = &sM9Sf
+
+var ResetDeployments = &sbTOV
+
+var StartBulkDeployment = &s2TUh
+
+var StopBulkDeployment = &s3rcV
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateConnectivityInfo = &sDbW7
+
+var UpdateConnectorDefinition = &sNF7V
+
+var UpdateCoreDefinition = &s6hvG
+
+var UpdateDeviceDefinition = &s6Gbp
+
+var UpdateFunctionDefinition = &sM8fl
+
+var UpdateGroup = &sn7Qa
+
+var UpdateGroupCertificateConfiguration = &sJbLM
+
+var UpdateLoggerDefinition = &sNadM
+
+var UpdateResourceDefinition = &s4VIz
+
+var UpdateSubscriptionDefinition = &swden
+
+var UpdateThingRuntimeConfiguration = &sY0I4
+
+var _Greengrass = &sHIH5
+
+var ___boolean = &szBjx
+
+var ___integer = &sJ8LX
+
+var ___listOf__string = &sBfkx
+var ___listOf__string_member = &s9UHn
+
+var ___listOfConnectivityInfo = &s0rZB
+var ___listOfConnectivityInfo_member = &scc4C
+
+var ___listOfConnector = &sIIiV
+var ___listOfConnector_member = &sZhIv
+
+var ___listOfCore = &s41th
+var ___listOfCore_member = &skz72
+
+var ___listOfDefinitionInformation = &s4sog
+var ___listOfDefinitionInformation_member = &sejHd
+
+var ___listOfDevice = &s5hDw
+var ___listOfDevice_member = &sTPof
+
+var ___listOfFunction = &sc5dM
+var ___listOfFunction_member = &sgN9a
+
+var ___listOfGroupCertificateAuthorityProperties = &sW9aN
+var ___listOfGroupCertificateAuthorityProperties_member = &s1Epf
+
+var ___listOfGroupInformation = &sukEM
+var ___listOfGroupInformation_member = &stpJH
+
+var ___listOfLogger = &suHDj
+var ___listOfLogger_member = &se9Pf
+
+var ___listOfResource = &ss3ME
+var ___listOfResource_member = &sOC5h
+
+var ___listOfResourceAccessPolicy = &sLy3J
+var ___listOfResourceAccessPolicy_member = &sYs1G
+
+var ___listOfSubscription = &s3Os9
+var ___listOfSubscription_member = &sWU2l
+
+var ___listOfVersionInformation = &sY9dm
+var ___listOfVersionInformation_member = &spV43
+
+var ___mapOf__string = &sV5ao
+var ___mapOf__string_key = &sgqVe
+var ___mapOf__string_value = &sbR6w
+
+var ___string = &soC68
+
+var BadRequestException = &sfMKj
+var BadRequestException_ErrorDetails = &sXhSf
+var BadRequestException_Message = &sAEtf
+
+var BulkDeployment = &sUJN1
+var BulkDeployment_BulkDeploymentArn = &slUPQ
+var BulkDeployment_BulkDeploymentId = &so5JC
+var BulkDeployment_CreatedAt = &sfZCK
+
+var BulkDeploymentMetrics = &sX3WY
+var BulkDeploymentMetrics_InvalidInputRecords = &sO9nL
+var BulkDeploymentMetrics_RecordsProcessed = &sE36q
+var BulkDeploymentMetrics_RetryAttempts = &sEX0v
+
+var BulkDeploymentResult = &sS1sv
+var BulkDeploymentResult_CreatedAt = &sku6s
+var BulkDeploymentResult_DeploymentArn = &s69Vp
+var BulkDeploymentResult_DeploymentId = &spFVq
+var BulkDeploymentResult_DeploymentStatus = &sD5Rp
+var BulkDeploymentResult_DeploymentType = &sSdU4
+var BulkDeploymentResult_ErrorDetails = &sKkdO
+var BulkDeploymentResult_ErrorMessage = &shRO2
+var BulkDeploymentResult_GroupArn = &sP8u5
+
+var _BulkDeploymentResults = &ssJE5
+var _BulkDeploymentResults_member = &s1S6w
+
+var _BulkDeployments = &sI5DK
+var _BulkDeployments_member = &stxTL
+
+var BulkDeploymentStatus = &sYT8T
+var BulkDeploymentStatus_Initializing = &s4MEw
+var BulkDeploymentStatus_Running = &sfcuR
+var BulkDeploymentStatus_Completed = &sWxC3
+var BulkDeploymentStatus_Stopping = &s7lpH
+var BulkDeploymentStatus_Stopped = &sN8Oh
+var BulkDeploymentStatus_Failed = &sTuRp
+
+var ConfigurationSyncStatus = &sesk4
+var ConfigurationSyncStatus_InSync = &sA9p3
+var ConfigurationSyncStatus_OutOfSync = &s5kHz
+
+var ConnectivityInfo = &sMe8D
+var ConnectivityInfo_HostAddress = &skn13
+var ConnectivityInfo_Id = &sTkPC
+var ConnectivityInfo_Metadata = &sQe6O
+var ConnectivityInfo_PortNumber = &sSpyR
+
+var Connector = &spWVN
+var Connector_ConnectorArn = &sWWJX
+var Connector_Id = &s77TD
+var Connector_Parameters = &sjwXa
+
+var ConnectorDefinitionVersion = &sTDy9
+var ConnectorDefinitionVersion_Connectors = &sdcFY
+
+var Core = &shgXG
+var Core_CertificateArn = &sdzJR
+var Core_Id = &sQDj2
+var Core_SyncShadow = &sBmST
+var Core_ThingArn = &sPcXz
+
+var CoreDefinitionVersion = &sVCO4
+var CoreDefinitionVersion_Cores = &sXIDJ
+
+var DefinitionInformation = &sBoOt
+var DefinitionInformation_Arn = &sjHrt
+var DefinitionInformation_CreationTimestamp = &sxigy
+var DefinitionInformation_Id = &s5qsM
+var DefinitionInformation_LastUpdatedTimestamp = &skAkn
+var DefinitionInformation_LatestVersion = &s5qe9
+var DefinitionInformation_LatestVersionArn = &sYUvF
+var DefinitionInformation_Name = &sTQm1
+var DefinitionInformation_Tags = &sz0xz
+
+var Deployment = &sIRM9
+var Deployment_CreatedAt = &su8lb
+var Deployment_DeploymentArn = &sZyCN
+var Deployment_DeploymentId = &sYXpi
+var Deployment_DeploymentType = &sO2ax
+var Deployment_GroupArn = &sSjCK
+
+var _Deployments = &siCez
+var _Deployments_member = &sWDJy
+
+var DeploymentType = &s1MY9
+var DeploymentType_NewDeployment = &smCut
+var DeploymentType_Redeployment = &sahLt
+var DeploymentType_ResetDeployment = &srdEa
+var DeploymentType_ForceResetDeployment = &sW6tt
+
+var Device = &sESkr
+var Device_CertificateArn = &sRKqu
+var Device_Id = &sDnPT
+var Device_SyncShadow = &ssO1d
+var Device_ThingArn = &slBET
+
+var DeviceDefinitionVersion = &shXZ9
+var DeviceDefinitionVersion_Devices = &ssc7C
+
+var EncodingType = &sSNys
+var EncodingType_binary = &syUaZ
+var EncodingType_json = &sk8NW
+
+var ErrorDetail = &sIqub
+var ErrorDetail_DetailedErrorCode = &sV89Q
+var ErrorDetail_DetailedErrorMessage = &sGzoj
+
+var _ErrorDetails = &sx57A
+var _ErrorDetails_member = &sW9wS
+
+var Function = &sZwlv
+var Function_FunctionArn = &shfDB
+var Function_FunctionConfiguration = &slxry
+var Function_Id = &seZEP
+
+var FunctionConfiguration = &sRMn8
+var FunctionConfiguration_EncodingType = &svDUy
+var FunctionConfiguration_Environment = &scV6E
+var FunctionConfiguration_ExecArgs = &s86EQ
+var FunctionConfiguration_Executable = &s5SQb
+var FunctionConfiguration_MemorySize = &sdceY
+var FunctionConfiguration_Pinned = &siPW0
+var FunctionConfiguration_Timeout = &sd14T
+var FunctionConfiguration_FunctionRuntimeOverride = &sk6iQ
+
+var FunctionConfigurationEnvironment = &sZahl
+var FunctionConfigurationEnvironment_AccessSysfs = &sj5uc
+var FunctionConfigurationEnvironment_Execution = &sgGcr
+var FunctionConfigurationEnvironment_ResourceAccessPolicies = &sekhW
+var FunctionConfigurationEnvironment_Variables = &sLI1x
+
+var FunctionDefaultConfig = &senBl
+var FunctionDefaultConfig_Execution = &sZW66
+
+var FunctionDefaultExecutionConfig = &su3Hx
+var FunctionDefaultExecutionConfig_IsolationMode = &sME93
+var FunctionDefaultExecutionConfig_RunAs = &sFxPY
+
+var FunctionDefinitionVersion = &sr0me
+var FunctionDefinitionVersion_DefaultConfig = &saNzH
+var FunctionDefinitionVersion_Functions = &swlG9
+
+var FunctionExecutionConfig = &sTHl9
+var FunctionExecutionConfig_IsolationMode = &svRrT
+var FunctionExecutionConfig_RunAs = &szf3g
+
+var FunctionIsolationMode = &seax2
+var FunctionIsolationMode_GreengrassContainer = &sYsQe
+var FunctionIsolationMode_NoContainer = &saW7H
+
+var FunctionRunAsConfig = &sh9ON
+var FunctionRunAsConfig_Gid = &ss2NH
+var FunctionRunAsConfig_Uid = &smUh5
+
+var GroupCertificateAuthorityProperties = &sergM
+var GroupCertificateAuthorityProperties_GroupCertificateAuthorityArn = &shNFX
+var GroupCertificateAuthorityProperties_GroupCertificateAuthorityId = &sEShL
+
+var GroupInformation = &sCsJQ
+var GroupInformation_Arn = &srNFq
+var GroupInformation_CreationTimestamp = &sQgvi
+var GroupInformation_Id = &swi8x
+var GroupInformation_LastUpdatedTimestamp = &sHcZN
+var GroupInformation_LatestVersion = &sOfcS
+var GroupInformation_LatestVersionArn = &sRP0x
+var GroupInformation_Name = &s53ho
+
+var GroupOwnerSetting = &sBRQN
+var GroupOwnerSetting_AutoAddGroupOwner = &sIhgw
+var GroupOwnerSetting_GroupOwner = &sb3Mp
+
+var GroupVersion = &svuli
+var GroupVersion_ConnectorDefinitionVersionArn = &saz3b
+var GroupVersion_CoreDefinitionVersionArn = &sx9zH
+var GroupVersion_DeviceDefinitionVersionArn = &shzcr
+var GroupVersion_FunctionDefinitionVersionArn = &sa1oi
+var GroupVersion_LoggerDefinitionVersionArn = &swkgp
+var GroupVersion_ResourceDefinitionVersionArn = &sialn
+var GroupVersion_SubscriptionDefinitionVersionArn = &sVarJ
+
+var InternalServerErrorException = &sZcOk
+var InternalServerErrorException_ErrorDetails = &sDxrg
+var InternalServerErrorException_Message = &sBb3j
+
+var LocalDeviceResourceData = &sftk7
+var LocalDeviceResourceData_GroupOwnerSetting = &sqwTE
+var LocalDeviceResourceData_SourcePath = &sMpmH
+
+var LocalVolumeResourceData = &s3KBN
+var LocalVolumeResourceData_DestinationPath = &s4f79
+var LocalVolumeResourceData_GroupOwnerSetting = &szfqJ
+var LocalVolumeResourceData_SourcePath = &s9bOt
+
+var Logger = &sCV62
+var Logger_Component = &sRuft
+var Logger_Id = &sd0zC
+var Logger_Level = &sCfij
+var Logger_Space = &s0ALW
+var Logger_Type = &sFvzl
+
+var LoggerComponent = &sta7N
+var LoggerComponent_GreengrassSystem = &s4jdj
+var LoggerComponent_Lambda = &sts2d
+
+var LoggerDefinitionVersion = &sirI2
+var LoggerDefinitionVersion_Loggers = &srCQp
+
+var LoggerLevel = &s3kWQ
+var LoggerLevel_DEBUG = &sH4Y8
+var LoggerLevel_INFO = &sRAn1
+var LoggerLevel_WARN = &ss7qO
+var LoggerLevel_ERROR = &scECa
+var LoggerLevel_FATAL = &s3DNp
+
+var LoggerType = &sos0w
+var LoggerType_FileSystem = &sybAL
+var LoggerType_AWSCloudWatch = &srQx2
+
+var Permission = &sKCmR
+var Permission_ro = &s9YM1
+var Permission_rw = &s7WJN
+
+var Resource = &sUqyo
+var Resource_Id = &suRvq
+var Resource_Name = &sKhWT
+var Resource_ResourceDataContainer = &szjeA
+
+var ResourceAccessPolicy = &sm8ht
+var ResourceAccessPolicy_Permission = &sAiSp
+var ResourceAccessPolicy_ResourceId = &sKhOU
+
+var ResourceDataContainer = &sfyaw
+var ResourceDataContainer_LocalDeviceResourceData = &sfP3K
+var ResourceDataContainer_LocalVolumeResourceData = &s1Z5W
+var ResourceDataContainer_S3MachineLearningModelResourceData = &sZjRS
+var ResourceDataContainer_SageMakerMachineLearningModelResourceData = &sjbpN
+var ResourceDataContainer_SecretsManagerSecretResourceData = &sE2Mk
+
+var ResourceDefinitionVersion = &ssY4t
+var ResourceDefinitionVersion_Resources = &sAb3Z
+
+var ResourceDownloadOwnerSetting = &saoRl
+var ResourceDownloadOwnerSetting_GroupOwner = &siuwN
+var ResourceDownloadOwnerSetting_GroupPermission = &saKOy
+
+var RuntimeConfiguration = &s9wXD
+var RuntimeConfiguration_TelemetryConfiguration = &seTx6
+
+var S3MachineLearningModelResourceData = &sGf5g
+var S3MachineLearningModelResourceData_DestinationPath = &sdFvb
+var S3MachineLearningModelResourceData_OwnerSetting = &sgGAK
+var S3MachineLearningModelResourceData_S3Uri = &sjMCN
+
+var _S3UrlSignerRole = &sQQoO
+
+var SageMakerMachineLearningModelResourceData = &sgG2C
+var SageMakerMachineLearningModelResourceData_DestinationPath = &sNKjM
+var SageMakerMachineLearningModelResourceData_OwnerSetting = &sZAtw
+var SageMakerMachineLearningModelResourceData_SageMakerJobArn = &shjox
+
+var SecretsManagerSecretResourceData = &sFSFc
+var SecretsManagerSecretResourceData_ARN = &sT92d
+var SecretsManagerSecretResourceData_AdditionalStagingLabelsToDownload = &sv29M
+
+var SoftwareToUpdate = &sZYNC
+var SoftwareToUpdate_core = &s3iAj
+var SoftwareToUpdate_ota_agent = &sMCIa
+
+var Subscription = &sBSvj
+var Subscription_Id = &s9nlo
+var Subscription_Source = &sI5iv
+var Subscription_Subject = &sGO34
+var Subscription_Target = &sEt6y
+
+var SubscriptionDefinitionVersion = &sAtVq
+var SubscriptionDefinitionVersion_Subscriptions = &sf2cd
+
+var _Tags = &soKcR
+var _Tags_key = &sprvF
+var _Tags_value = &sdVqP
+
+var Telemetry = &s79yN
+var Telemetry_On = &say4A
+var Telemetry_Off = &s2hMp
+
+var TelemetryConfiguration = &s3KZ3
+var TelemetryConfiguration_ConfigurationSyncStatus = &sLBNS
+var TelemetryConfiguration_Telemetry = &sGkOq
+
+var TelemetryConfigurationUpdate = &sCuRY
+var TelemetryConfigurationUpdate_Telemetry = &stBGX
+
+var UpdateAgentLogLevel = &sc5Ch
+var UpdateAgentLogLevel_NONE = &sDcS8
+var UpdateAgentLogLevel_TRACE = &s7EKH
+var UpdateAgentLogLevel_DEBUG = &sRY14
+var UpdateAgentLogLevel_VERBOSE = &sMJtq
+var UpdateAgentLogLevel_INFO = &sdqbw
+var UpdateAgentLogLevel_WARN = &sGPnY
+var UpdateAgentLogLevel_ERROR = &sASyJ
+var UpdateAgentLogLevel_FATAL = &s3LLx
+
+var _UpdateTargets = &sSBE8
+var _UpdateTargets_member = &srNzx
+
+var UpdateTargetsArchitecture = &srkxN
+var UpdateTargetsArchitecture_armv6l = &sphwE
+var UpdateTargetsArchitecture_armv7l = &sK4ID
+var UpdateTargetsArchitecture_x86_64 = &sNHny
+var UpdateTargetsArchitecture_aarch64 = &sYVhF
+
+var UpdateTargetsOperatingSystem = &sP7zh
+var UpdateTargetsOperatingSystem_ubuntu = &sGRnC
+var UpdateTargetsOperatingSystem_raspbian = &sja8m
+var UpdateTargetsOperatingSystem_amazon_linux = &sct99
+var UpdateTargetsOperatingSystem_openwrt = &snFQ2
+
+var VersionInformation = &sUf7E
+var VersionInformation_Arn = &sypYg
+var VersionInformation_CreationTimestamp = &spa49
+var VersionInformation_Id = &smGF0
+var VersionInformation_Version = &s7vjK
+
+var AssociateRoleToGroupRequest = &sBI92
+var AssociateRoleToGroupRequest_GroupId = &stUi9
+var AssociateRoleToGroupRequest_RoleArn = &s2ckB
+
+var AssociateRoleToGroupResponse = &syKWs
+var AssociateRoleToGroupResponse_AssociatedAt = &snclY
+
+var AssociateServiceRoleToAccountRequest = &s5sQB
+var AssociateServiceRoleToAccountRequest_RoleArn = &sfJ8B
+
+var AssociateServiceRoleToAccountResponse = &scHoU
+var AssociateServiceRoleToAccountResponse_AssociatedAt = &sngkv
+
+var CreateConnectorDefinitionRequest = &slEWn
+var CreateConnectorDefinitionRequest_AmznClientToken = &srZRN
+var CreateConnectorDefinitionRequest_InitialVersion = &soo7k
+var CreateConnectorDefinitionRequest_Name = &sIkXp
+var CreateConnectorDefinitionRequest_tags = &shcxS
+
+var CreateConnectorDefinitionResponse = &sLogH
+var CreateConnectorDefinitionResponse_Arn = &sIEg7
+var CreateConnectorDefinitionResponse_CreationTimestamp = &siFaG
+var CreateConnectorDefinitionResponse_Id = &smJqe
+var CreateConnectorDefinitionResponse_LastUpdatedTimestamp = &sWJnh
+var CreateConnectorDefinitionResponse_LatestVersion = &syFa4
+var CreateConnectorDefinitionResponse_LatestVersionArn = &sp6mb
+var CreateConnectorDefinitionResponse_Name = &sQZ9B
+
+var CreateConnectorDefinitionVersionRequest = &sje5W
+var CreateConnectorDefinitionVersionRequest_AmznClientToken = &s1sXl
+var CreateConnectorDefinitionVersionRequest_ConnectorDefinitionId = &sXF3w
+var CreateConnectorDefinitionVersionRequest_Connectors = &sFwoW
+
+var CreateConnectorDefinitionVersionResponse = &sWRel
+var CreateConnectorDefinitionVersionResponse_Arn = &sA3LI
+var CreateConnectorDefinitionVersionResponse_CreationTimestamp = &sGfA6
+var CreateConnectorDefinitionVersionResponse_Id = &szh22
+var CreateConnectorDefinitionVersionResponse_Version = &sKShn
+
+var CreateCoreDefinitionRequest = &savjP
+var CreateCoreDefinitionRequest_AmznClientToken = &st67k
+var CreateCoreDefinitionRequest_InitialVersion = &sYlDN
+var CreateCoreDefinitionRequest_Name = &sEmXo
+var CreateCoreDefinitionRequest_tags = &srQHW
+
+var CreateCoreDefinitionResponse = &sSuD8
+var CreateCoreDefinitionResponse_Arn = &sRtNA
+var CreateCoreDefinitionResponse_CreationTimestamp = &sW8au
+var CreateCoreDefinitionResponse_Id = &sz9jr
+var CreateCoreDefinitionResponse_LastUpdatedTimestamp = &snXAQ
+var CreateCoreDefinitionResponse_LatestVersion = &sGRtM
+var CreateCoreDefinitionResponse_LatestVersionArn = &ssZbE
+var CreateCoreDefinitionResponse_Name = &soeSL
+
+var CreateCoreDefinitionVersionRequest = &sCC1I
+var CreateCoreDefinitionVersionRequest_AmznClientToken = &sQTWV
+var CreateCoreDefinitionVersionRequest_CoreDefinitionId = &suRoo
+var CreateCoreDefinitionVersionRequest_Cores = &sHgPq
+
+var CreateCoreDefinitionVersionResponse = &sWA76
+var CreateCoreDefinitionVersionResponse_Arn = &s5S6U
+var CreateCoreDefinitionVersionResponse_CreationTimestamp = &sJAy4
+var CreateCoreDefinitionVersionResponse_Id = &skMi1
+var CreateCoreDefinitionVersionResponse_Version = &spdgn
+
+var CreateDeploymentRequest = &syzqx
+var CreateDeploymentRequest_AmznClientToken = &sOwAO
+var CreateDeploymentRequest_DeploymentId = &sc6xZ
+var CreateDeploymentRequest_DeploymentType = &sImHs
+var CreateDeploymentRequest_GroupId = &szDc3
+var CreateDeploymentRequest_GroupVersionId = &sdC6B
+
+var CreateDeploymentResponse = &s91e5
+var CreateDeploymentResponse_DeploymentArn = &sal9m
+var CreateDeploymentResponse_DeploymentId = &sLuqL
+
+var CreateDeviceDefinitionRequest = &scbqx
+var CreateDeviceDefinitionRequest_AmznClientToken = &s00zj
+var CreateDeviceDefinitionRequest_InitialVersion = &s7pmP
+var CreateDeviceDefinitionRequest_Name = &s3CTL
+var CreateDeviceDefinitionRequest_tags = &sp5FJ
+
+var CreateDeviceDefinitionResponse = &sxVAQ
+var CreateDeviceDefinitionResponse_Arn = &sJdEn
+var CreateDeviceDefinitionResponse_CreationTimestamp = &sa6x4
+var CreateDeviceDefinitionResponse_Id = &sWwpz
+var CreateDeviceDefinitionResponse_LastUpdatedTimestamp = &snlIG
+var CreateDeviceDefinitionResponse_LatestVersion = &s9t5P
+var CreateDeviceDefinitionResponse_LatestVersionArn = &sURKf
+var CreateDeviceDefinitionResponse_Name = &sjVHx
+
+var CreateDeviceDefinitionVersionRequest = &sUgOc
+var CreateDeviceDefinitionVersionRequest_AmznClientToken = &sCKmF
+var CreateDeviceDefinitionVersionRequest_DeviceDefinitionId = &sriI4
+var CreateDeviceDefinitionVersionRequest_Devices = &sutex
+
+var CreateDeviceDefinitionVersionResponse = &sY4C0
+var CreateDeviceDefinitionVersionResponse_Arn = &sKgOo
+var CreateDeviceDefinitionVersionResponse_CreationTimestamp = &sNlqV
+var CreateDeviceDefinitionVersionResponse_Id = &s6cjL
+var CreateDeviceDefinitionVersionResponse_Version = &sPbgL
+
+var CreateFunctionDefinitionRequest = &s3Fyb
+var CreateFunctionDefinitionRequest_AmznClientToken = &sWw31
+var CreateFunctionDefinitionRequest_InitialVersion = &sbRrR
+var CreateFunctionDefinitionRequest_Name = &shLpS
+var CreateFunctionDefinitionRequest_tags = &szXzV
+
+var CreateFunctionDefinitionResponse = &seGAU
+var CreateFunctionDefinitionResponse_Arn = &sk6u4
+var CreateFunctionDefinitionResponse_CreationTimestamp = &seTrl
+var CreateFunctionDefinitionResponse_Id = &s8YNb
+var CreateFunctionDefinitionResponse_LastUpdatedTimestamp = &ssAmX
+var CreateFunctionDefinitionResponse_LatestVersion = &s3mMr
+var CreateFunctionDefinitionResponse_LatestVersionArn = &sIkLo
+var CreateFunctionDefinitionResponse_Name = &sH3mN
+
+var CreateFunctionDefinitionVersionRequest = &sz5p6
+var CreateFunctionDefinitionVersionRequest_AmznClientToken = &sZrL0
+var CreateFunctionDefinitionVersionRequest_DefaultConfig = &s1Edz
+var CreateFunctionDefinitionVersionRequest_FunctionDefinitionId = &sB2Li
+var CreateFunctionDefinitionVersionRequest_Functions = &spycX
+
+var CreateFunctionDefinitionVersionResponse = &syxlP
+var CreateFunctionDefinitionVersionResponse_Arn = &sKOTD
+var CreateFunctionDefinitionVersionResponse_CreationTimestamp = &saEVv
+var CreateFunctionDefinitionVersionResponse_Id = &sNiAS
+var CreateFunctionDefinitionVersionResponse_Version = &s1AWE
+
+var CreateGroupCertificateAuthorityRequest = &sLGQv
+var CreateGroupCertificateAuthorityRequest_AmznClientToken = &ssJAX
+var CreateGroupCertificateAuthorityRequest_GroupId = &sgyn0
+
+var CreateGroupCertificateAuthorityResponse = &sBtlV
+var CreateGroupCertificateAuthorityResponse_GroupCertificateAuthorityArn = &s7n5N
+
+var CreateGroupRequest = &srbql
+var CreateGroupRequest_AmznClientToken = &sDbT5
+var CreateGroupRequest_InitialVersion = &s4I81
+var CreateGroupRequest_Name = &sNYsr
+var CreateGroupRequest_tags = &s8agd
+
+var CreateGroupResponse = &sAymr
+var CreateGroupResponse_Arn = &sY7o5
+var CreateGroupResponse_CreationTimestamp = &sZxZB
+var CreateGroupResponse_Id = &spht5
+var CreateGroupResponse_LastUpdatedTimestamp = &sYK6R
+var CreateGroupResponse_LatestVersion = &shdmv
+var CreateGroupResponse_LatestVersionArn = &sIi8b
+var CreateGroupResponse_Name = &sDhvX
+
+var CreateGroupVersionRequest = &sB9CC
+var CreateGroupVersionRequest_AmznClientToken = &sFmiy
+var CreateGroupVersionRequest_ConnectorDefinitionVersionArn = &sHIcA
+var CreateGroupVersionRequest_CoreDefinitionVersionArn = &sLhBG
+var CreateGroupVersionRequest_DeviceDefinitionVersionArn = &s6sZq
+var CreateGroupVersionRequest_FunctionDefinitionVersionArn = &sgxU7
+var CreateGroupVersionRequest_GroupId = &sSMl9
+var CreateGroupVersionRequest_LoggerDefinitionVersionArn = &sTQcD
+var CreateGroupVersionRequest_ResourceDefinitionVersionArn = &sJOwj
+var CreateGroupVersionRequest_SubscriptionDefinitionVersionArn = &sIwE9
+
+var CreateGroupVersionResponse = &s81j7
+var CreateGroupVersionResponse_Arn = &scOIj
+var CreateGroupVersionResponse_CreationTimestamp = &sog5Z
+var CreateGroupVersionResponse_Id = &smf08
+var CreateGroupVersionResponse_Version = &sHCLD
+
+var CreateLoggerDefinitionRequest = &sVAjY
+var CreateLoggerDefinitionRequest_AmznClientToken = &sRuUv
+var CreateLoggerDefinitionRequest_InitialVersion = &sQnOE
+var CreateLoggerDefinitionRequest_Name = &swgKh
+var CreateLoggerDefinitionRequest_tags = &s4ZYa
+
+var CreateLoggerDefinitionResponse = &sf3vU
+var CreateLoggerDefinitionResponse_Arn = &sZfop
+var CreateLoggerDefinitionResponse_CreationTimestamp = &sutWv
+var CreateLoggerDefinitionResponse_Id = &s8QZv
+var CreateLoggerDefinitionResponse_LastUpdatedTimestamp = &sl4pN
+var CreateLoggerDefinitionResponse_LatestVersion = &sLNUD
+var CreateLoggerDefinitionResponse_LatestVersionArn = &sEurN
+var CreateLoggerDefinitionResponse_Name = &sd99b
+
+var CreateLoggerDefinitionVersionRequest = &shA2M
+var CreateLoggerDefinitionVersionRequest_AmznClientToken = &sikR2
+var CreateLoggerDefinitionVersionRequest_LoggerDefinitionId = &sNlJO
+var CreateLoggerDefinitionVersionRequest_Loggers = &sTQFw
+
+var CreateLoggerDefinitionVersionResponse = &s3S7O
+var CreateLoggerDefinitionVersionResponse_Arn = &sWt4N
+var CreateLoggerDefinitionVersionResponse_CreationTimestamp = &sLSKl
+var CreateLoggerDefinitionVersionResponse_Id = &sN6vN
+var CreateLoggerDefinitionVersionResponse_Version = &sXNoI
+
+var CreateResourceDefinitionRequest = &sV3nP
+var CreateResourceDefinitionRequest_AmznClientToken = &swylD
+var CreateResourceDefinitionRequest_InitialVersion = &skjbf
+var CreateResourceDefinitionRequest_Name = &sgDJ6
+var CreateResourceDefinitionRequest_tags = &sku5B
+
+var CreateResourceDefinitionResponse = &smGig
+var CreateResourceDefinitionResponse_Arn = &slvKb
+var CreateResourceDefinitionResponse_CreationTimestamp = &sj0RH
+var CreateResourceDefinitionResponse_Id = &s2L9g
+var CreateResourceDefinitionResponse_LastUpdatedTimestamp = &smyBd
+var CreateResourceDefinitionResponse_LatestVersion = &sGgux
+var CreateResourceDefinitionResponse_LatestVersionArn = &sJHjJ
+var CreateResourceDefinitionResponse_Name = &s4Dmg
+
+var CreateResourceDefinitionVersionRequest = &skRhB
+var CreateResourceDefinitionVersionRequest_AmznClientToken = &sehrX
+var CreateResourceDefinitionVersionRequest_ResourceDefinitionId = &slHvX
+var CreateResourceDefinitionVersionRequest_Resources = &sfFCd
+
+var CreateResourceDefinitionVersionResponse = &sCLTI
+var CreateResourceDefinitionVersionResponse_Arn = &sB1FR
+var CreateResourceDefinitionVersionResponse_CreationTimestamp = &sfYxq
+var CreateResourceDefinitionVersionResponse_Id = &s4Fmm
+var CreateResourceDefinitionVersionResponse_Version = &smU85
+
+var CreateSoftwareUpdateJobRequest = &s08wF
+var CreateSoftwareUpdateJobRequest_AmznClientToken = &sE1OD
+var CreateSoftwareUpdateJobRequest_S3UrlSignerRole = &s6ePJ
+var CreateSoftwareUpdateJobRequest_SoftwareToUpdate = &sKPvr
+var CreateSoftwareUpdateJobRequest_UpdateAgentLogLevel = &sRDEz
+var CreateSoftwareUpdateJobRequest_UpdateTargets = &sP7NQ
+var CreateSoftwareUpdateJobRequest_UpdateTargetsArchitecture = &slDKf
+var CreateSoftwareUpdateJobRequest_UpdateTargetsOperatingSystem = &spHw4
+
+var CreateSoftwareUpdateJobResponse = &sjvwL
+var CreateSoftwareUpdateJobResponse_IotJobArn = &sPk20
+var CreateSoftwareUpdateJobResponse_IotJobId = &sgcy6
+var CreateSoftwareUpdateJobResponse_PlatformSoftwareVersion = &scnmK
+
+var CreateSubscriptionDefinitionRequest = &sYMcL
+var CreateSubscriptionDefinitionRequest_AmznClientToken = &s50QL
+var CreateSubscriptionDefinitionRequest_InitialVersion = &siBPx
+var CreateSubscriptionDefinitionRequest_Name = &sUUDT
+var CreateSubscriptionDefinitionRequest_tags = &sBxFA
+
+var CreateSubscriptionDefinitionResponse = &seivB
+var CreateSubscriptionDefinitionResponse_Arn = &s4SAE
+var CreateSubscriptionDefinitionResponse_CreationTimestamp = &saSl7
+var CreateSubscriptionDefinitionResponse_Id = &sgOXJ
+var CreateSubscriptionDefinitionResponse_LastUpdatedTimestamp = &sX8g5
+var CreateSubscriptionDefinitionResponse_LatestVersion = &sDyVg
+var CreateSubscriptionDefinitionResponse_LatestVersionArn = &svRoR
+var CreateSubscriptionDefinitionResponse_Name = &spfgK
+
+var CreateSubscriptionDefinitionVersionRequest = &sfveC
+var CreateSubscriptionDefinitionVersionRequest_AmznClientToken = &sFXME
+var CreateSubscriptionDefinitionVersionRequest_SubscriptionDefinitionId = &s0nVK
+var CreateSubscriptionDefinitionVersionRequest_Subscriptions = &s1xwZ
+
+var CreateSubscriptionDefinitionVersionResponse = &sp0MZ
+var CreateSubscriptionDefinitionVersionResponse_Arn = &sP7R2
+var CreateSubscriptionDefinitionVersionResponse_CreationTimestamp = &sSu3b
+var CreateSubscriptionDefinitionVersionResponse_Id = &sqiMC
+var CreateSubscriptionDefinitionVersionResponse_Version = &srR1t
+
+var DeleteConnectorDefinitionRequest = &sAkiX
+var DeleteConnectorDefinitionRequest_ConnectorDefinitionId = &s8VgD
+
+var DeleteConnectorDefinitionResponse = &sXRxt
+
+var DeleteCoreDefinitionRequest = &swNqX
+var DeleteCoreDefinitionRequest_CoreDefinitionId = &s3UqO
+
+var DeleteCoreDefinitionResponse = &sHMjk
+
+var DeleteDeviceDefinitionRequest = &sNcd3
+var DeleteDeviceDefinitionRequest_DeviceDefinitionId = &sUFd4
+
+var DeleteDeviceDefinitionResponse = &ssdGX
+
+var DeleteFunctionDefinitionRequest = &sYtSl
+var DeleteFunctionDefinitionRequest_FunctionDefinitionId = &s2ops
+
+var DeleteFunctionDefinitionResponse = &s7jSL
+
+var DeleteGroupRequest = &s2WgV
+var DeleteGroupRequest_GroupId = &sNgPh
+
+var DeleteGroupResponse = &szyMM
+
+var DeleteLoggerDefinitionRequest = &sHb3l
+var DeleteLoggerDefinitionRequest_LoggerDefinitionId = &s3VDe
+
+var DeleteLoggerDefinitionResponse = &sPuuk
+
+var DeleteResourceDefinitionRequest = &sNOgX
+var DeleteResourceDefinitionRequest_ResourceDefinitionId = &slMD4
+
+var DeleteResourceDefinitionResponse = &sp3P6
+
+var DeleteSubscriptionDefinitionRequest = &sXejf
+var DeleteSubscriptionDefinitionRequest_SubscriptionDefinitionId = &s4vBb
+
+var DeleteSubscriptionDefinitionResponse = &sk7Ju
+
+var DisassociateRoleFromGroupRequest = &sgrUS
+var DisassociateRoleFromGroupRequest_GroupId = &s9ZbT
+
+var DisassociateRoleFromGroupResponse = &s2eSZ
+var DisassociateRoleFromGroupResponse_DisassociatedAt = &sZtlr
+
+var DisassociateServiceRoleFromAccountRequest = &sfSND
+
+var DisassociateServiceRoleFromAccountResponse = &sZ86O
+var DisassociateServiceRoleFromAccountResponse_DisassociatedAt = &szgaE
+
+var GetAssociatedRoleRequest = &sjcrh
+var GetAssociatedRoleRequest_GroupId = &szZYN
+
+var GetAssociatedRoleResponse = &sFJtm
+var GetAssociatedRoleResponse_AssociatedAt = &sk5jd
+var GetAssociatedRoleResponse_RoleArn = &suAP9
+
+var GetBulkDeploymentStatusRequest = &sg1vz
+var GetBulkDeploymentStatusRequest_BulkDeploymentId = &sEcuH
+
+var GetBulkDeploymentStatusResponse = &sQdCn
+var GetBulkDeploymentStatusResponse_BulkDeploymentMetrics = &smP0N
+var GetBulkDeploymentStatusResponse_BulkDeploymentStatus = &serOl
+var GetBulkDeploymentStatusResponse_CreatedAt = &s23JW
+var GetBulkDeploymentStatusResponse_ErrorDetails = &sYfRN
+var GetBulkDeploymentStatusResponse_ErrorMessage = &s312F
+var GetBulkDeploymentStatusResponse_tags = &srbmn
+
+var GetConnectivityInfoRequest = &sSshf
+var GetConnectivityInfoRequest_ThingName = &sz03P
+
+var GetConnectivityInfoResponse = &shO72
+var GetConnectivityInfoResponse_ConnectivityInfo = &sVcx9
+var GetConnectivityInfoResponse_Message = &snvGH
+
+var GetConnectorDefinitionRequest = &smoq6
+var GetConnectorDefinitionRequest_ConnectorDefinitionId = &sjysb
+
+var GetConnectorDefinitionResponse = &szvAF
+var GetConnectorDefinitionResponse_Arn = &sITmi
+var GetConnectorDefinitionResponse_CreationTimestamp = &sBqwW
+var GetConnectorDefinitionResponse_Id = &sM3vY
+var GetConnectorDefinitionResponse_LastUpdatedTimestamp = &syNBB
+var GetConnectorDefinitionResponse_LatestVersion = &sT67R
+var GetConnectorDefinitionResponse_LatestVersionArn = &s0zu9
+var GetConnectorDefinitionResponse_Name = &sd9xk
+var GetConnectorDefinitionResponse_tags = &saP5O
+
+var GetConnectorDefinitionVersionRequest = &sJyko
+var GetConnectorDefinitionVersionRequest_ConnectorDefinitionId = &spPfo
+var GetConnectorDefinitionVersionRequest_ConnectorDefinitionVersionId = &sEtD9
+var GetConnectorDefinitionVersionRequest_NextToken = &syxIT
+
+var GetConnectorDefinitionVersionResponse = &sVWdB
+var GetConnectorDefinitionVersionResponse_Arn = &sklyI
+var GetConnectorDefinitionVersionResponse_CreationTimestamp = &sxMqp
+var GetConnectorDefinitionVersionResponse_Definition = &sE2lB
+var GetConnectorDefinitionVersionResponse_Id = &sPM5S
+var GetConnectorDefinitionVersionResponse_NextToken = &s9XTY
+var GetConnectorDefinitionVersionResponse_Version = &s4Rck
+
+var GetCoreDefinitionRequest = &s3Y1X
+var GetCoreDefinitionRequest_CoreDefinitionId = &suhdi
+
+var GetCoreDefinitionResponse = &s6FNk
+var GetCoreDefinitionResponse_Arn = &sDXyz
+var GetCoreDefinitionResponse_CreationTimestamp = &s6wvZ
+var GetCoreDefinitionResponse_Id = &sMZxF
+var GetCoreDefinitionResponse_LastUpdatedTimestamp = &s0ELM
+var GetCoreDefinitionResponse_LatestVersion = &svl6G
+var GetCoreDefinitionResponse_LatestVersionArn = &sMx3e
+var GetCoreDefinitionResponse_Name = &sbd8E
+var GetCoreDefinitionResponse_tags = &sTcWs
+
+var GetCoreDefinitionVersionRequest = &sPeKd
+var GetCoreDefinitionVersionRequest_CoreDefinitionId = &sPZKF
+var GetCoreDefinitionVersionRequest_CoreDefinitionVersionId = &sbw2A
+
+var GetCoreDefinitionVersionResponse = &sokxq
+var GetCoreDefinitionVersionResponse_Arn = &sJ4aT
+var GetCoreDefinitionVersionResponse_CreationTimestamp = &sSih2
+var GetCoreDefinitionVersionResponse_Definition = &sRhZC
+var GetCoreDefinitionVersionResponse_Id = &suzh3
+var GetCoreDefinitionVersionResponse_NextToken = &sC3KR
+var GetCoreDefinitionVersionResponse_Version = &sgXZc
+
+var GetDeploymentStatusRequest = &sjVol
+var GetDeploymentStatusRequest_DeploymentId = &sOKxj
+var GetDeploymentStatusRequest_GroupId = &sEfKQ
+
+var GetDeploymentStatusResponse = &s1BwO
+var GetDeploymentStatusResponse_DeploymentStatus = &sl8DC
+var GetDeploymentStatusResponse_DeploymentType = &sm6zq
+var GetDeploymentStatusResponse_ErrorDetails = &saoiO
+var GetDeploymentStatusResponse_ErrorMessage = &smCbx
+var GetDeploymentStatusResponse_UpdatedAt = &sAUlQ
+
+var GetDeviceDefinitionRequest = &sTSI4
+var GetDeviceDefinitionRequest_DeviceDefinitionId = &sUygQ
+
+var GetDeviceDefinitionResponse = &sLO6u
+var GetDeviceDefinitionResponse_Arn = &s0Guv
+var GetDeviceDefinitionResponse_CreationTimestamp = &s15Tk
+var GetDeviceDefinitionResponse_Id = &s4ELg
+var GetDeviceDefinitionResponse_LastUpdatedTimestamp = &sCg8H
+var GetDeviceDefinitionResponse_LatestVersion = &saKTu
+var GetDeviceDefinitionResponse_LatestVersionArn = &sPtws
+var GetDeviceDefinitionResponse_Name = &seJoQ
+var GetDeviceDefinitionResponse_tags = &sIqV0
+
+var GetDeviceDefinitionVersionRequest = &srCU5
+var GetDeviceDefinitionVersionRequest_DeviceDefinitionId = &slA0q
+var GetDeviceDefinitionVersionRequest_DeviceDefinitionVersionId = &sh416
+var GetDeviceDefinitionVersionRequest_NextToken = &sHmPz
+
+var GetDeviceDefinitionVersionResponse = &slTgp
+var GetDeviceDefinitionVersionResponse_Arn = &sRFVA
+var GetDeviceDefinitionVersionResponse_CreationTimestamp = &scRmS
+var GetDeviceDefinitionVersionResponse_Definition = &s4mqe
+var GetDeviceDefinitionVersionResponse_Id = &sgyR9
+var GetDeviceDefinitionVersionResponse_NextToken = &sIVEt
+var GetDeviceDefinitionVersionResponse_Version = &sL5XU
+
+var GetFunctionDefinitionRequest = &sNIqw
+var GetFunctionDefinitionRequest_FunctionDefinitionId = &sm3vG
+
+var GetFunctionDefinitionResponse = &s68aC
+var GetFunctionDefinitionResponse_Arn = &sGeQV
+var GetFunctionDefinitionResponse_CreationTimestamp = &sVG5h
+var GetFunctionDefinitionResponse_Id = &s4dTP
+var GetFunctionDefinitionResponse_LastUpdatedTimestamp = &snEYv
+var GetFunctionDefinitionResponse_LatestVersion = &sIUC1
+var GetFunctionDefinitionResponse_LatestVersionArn = &sz0F7
+var GetFunctionDefinitionResponse_Name = &s4TA7
+var GetFunctionDefinitionResponse_tags = &sto9O
+
+var GetFunctionDefinitionVersionRequest = &sqOTG
+var GetFunctionDefinitionVersionRequest_FunctionDefinitionId = &sh0iM
+var GetFunctionDefinitionVersionRequest_FunctionDefinitionVersionId = &sJ5Xj
+var GetFunctionDefinitionVersionRequest_NextToken = &sawKP
+
+var GetFunctionDefinitionVersionResponse = &sqZ3N
+var GetFunctionDefinitionVersionResponse_Arn = &sF13m
+var GetFunctionDefinitionVersionResponse_CreationTimestamp = &sKCf2
+var GetFunctionDefinitionVersionResponse_Definition = &siDjw
+var GetFunctionDefinitionVersionResponse_Id = &sdy2n
+var GetFunctionDefinitionVersionResponse_NextToken = &sJit3
+var GetFunctionDefinitionVersionResponse_Version = &sK1jy
+
+var GetGroupCertificateAuthorityRequest = &sPLF9
+var GetGroupCertificateAuthorityRequest_CertificateAuthorityId = &suYUp
+var GetGroupCertificateAuthorityRequest_GroupId = &sSzvv
+
+var GetGroupCertificateAuthorityResponse = &s0Pla
+var GetGroupCertificateAuthorityResponse_GroupCertificateAuthorityArn = &skZoV
+var GetGroupCertificateAuthorityResponse_GroupCertificateAuthorityId = &smYjy
+var GetGroupCertificateAuthorityResponse_PemEncodedCertificate = &sMa6S
+
+var GetGroupCertificateConfigurationRequest = &sHpbF
+var GetGroupCertificateConfigurationRequest_GroupId = &sdPep
+
+var GetGroupCertificateConfigurationResponse = &s5AMM
+var GetGroupCertificateConfigurationResponse_CertificateAuthorityExpiryInMilliseconds = &sKdf2
+var GetGroupCertificateConfigurationResponse_CertificateExpiryInMilliseconds = &sDGph
+var GetGroupCertificateConfigurationResponse_GroupId = &sbUjv
+
+var GetGroupRequest = &ssCBM
+var GetGroupRequest_GroupId = &sIdON
+
+var GetGroupResponse = &sHoun
+var GetGroupResponse_Arn = &sTpGC
+var GetGroupResponse_CreationTimestamp = &skBLj
+var GetGroupResponse_Id = &sjAi3
+var GetGroupResponse_LastUpdatedTimestamp = &sSbaB
+var GetGroupResponse_LatestVersion = &sFHXA
+var GetGroupResponse_LatestVersionArn = &sD8nL
+var GetGroupResponse_Name = &sTKdj
+var GetGroupResponse_tags = &sYFJt
+
+var GetGroupVersionRequest = &swaMC
+var GetGroupVersionRequest_GroupId = &s7raI
+var GetGroupVersionRequest_GroupVersionId = &sbzIn
+
+var GetGroupVersionResponse = &sSuug
+var GetGroupVersionResponse_Arn = &s5zjN
+var GetGroupVersionResponse_CreationTimestamp = &sB0xG
+var GetGroupVersionResponse_Definition = &s8XYr
+var GetGroupVersionResponse_Id = &sRCqZ
+var GetGroupVersionResponse_Version = &sUZY4
+
+var GetLoggerDefinitionRequest = &swX2L
+var GetLoggerDefinitionRequest_LoggerDefinitionId = &sAFQ4
+
+var GetLoggerDefinitionResponse = &s1JM0
+var GetLoggerDefinitionResponse_Arn = &sbX8m
+var GetLoggerDefinitionResponse_CreationTimestamp = &s4One
+var GetLoggerDefinitionResponse_Id = &sX5Ru
+var GetLoggerDefinitionResponse_LastUpdatedTimestamp = &sshvz
+var GetLoggerDefinitionResponse_LatestVersion = &s6tLm
+var GetLoggerDefinitionResponse_LatestVersionArn = &sWmta
+var GetLoggerDefinitionResponse_Name = &smEPk
+var GetLoggerDefinitionResponse_tags = &sSKIO
+
+var GetLoggerDefinitionVersionRequest = &ssnWW
+var GetLoggerDefinitionVersionRequest_LoggerDefinitionId = &seqq6
+var GetLoggerDefinitionVersionRequest_LoggerDefinitionVersionId = &sMDxZ
+var GetLoggerDefinitionVersionRequest_NextToken = &syb5b
+
+var GetLoggerDefinitionVersionResponse = &slfvI
+var GetLoggerDefinitionVersionResponse_Arn = &sQ6Cw
+var GetLoggerDefinitionVersionResponse_CreationTimestamp = &sqWPa
+var GetLoggerDefinitionVersionResponse_Definition = &sbxo5
+var GetLoggerDefinitionVersionResponse_Id = &shDAZ
+var GetLoggerDefinitionVersionResponse_Version = &soZzV
+
+var GetResourceDefinitionRequest = &s8xGu
+var GetResourceDefinitionRequest_ResourceDefinitionId = &swj0w
+
+var GetResourceDefinitionResponse = &sZNma
+var GetResourceDefinitionResponse_Arn = &soY6u
+var GetResourceDefinitionResponse_CreationTimestamp = &scNvp
+var GetResourceDefinitionResponse_Id = &s66iS
+var GetResourceDefinitionResponse_LastUpdatedTimestamp = &stirJ
+var GetResourceDefinitionResponse_LatestVersion = &spkdT
+var GetResourceDefinitionResponse_LatestVersionArn = &st8I6
+var GetResourceDefinitionResponse_Name = &sshQN
+var GetResourceDefinitionResponse_tags = &s2Nz3
+
+var GetResourceDefinitionVersionRequest = &s53mT
+var GetResourceDefinitionVersionRequest_ResourceDefinitionId = &s9BqX
+var GetResourceDefinitionVersionRequest_ResourceDefinitionVersionId = &srZOi
+
+var GetResourceDefinitionVersionResponse = &sWNkz
+var GetResourceDefinitionVersionResponse_Arn = &sPYuG
+var GetResourceDefinitionVersionResponse_CreationTimestamp = &sbZ9g
+var GetResourceDefinitionVersionResponse_Definition = &spiWi
+var GetResourceDefinitionVersionResponse_Id = &sKFqL
+var GetResourceDefinitionVersionResponse_Version = &sqQC3
+
+var GetServiceRoleForAccountRequest = &sEDgS
+
+var GetServiceRoleForAccountResponse = &szNWk
+var GetServiceRoleForAccountResponse_AssociatedAt = &s79rq
+var GetServiceRoleForAccountResponse_RoleArn = &sQOir
+
+var GetSubscriptionDefinitionRequest = &sjrnW
+var GetSubscriptionDefinitionRequest_SubscriptionDefinitionId = &s5TpG
+
+var GetSubscriptionDefinitionResponse = &sExDT
+var GetSubscriptionDefinitionResponse_Arn = &sbjNy
+var GetSubscriptionDefinitionResponse_CreationTimestamp = &svK0p
+var GetSubscriptionDefinitionResponse_Id = &sfHk0
+var GetSubscriptionDefinitionResponse_LastUpdatedTimestamp = &suieX
+var GetSubscriptionDefinitionResponse_LatestVersion = &sVZTQ
+var GetSubscriptionDefinitionResponse_LatestVersionArn = &s8Zly
+var GetSubscriptionDefinitionResponse_Name = &siePw
+var GetSubscriptionDefinitionResponse_tags = &sMDQr
+
+var GetSubscriptionDefinitionVersionRequest = &sPZy1
+var GetSubscriptionDefinitionVersionRequest_NextToken = &sneFu
+var GetSubscriptionDefinitionVersionRequest_SubscriptionDefinitionId = &sy4B5
+var GetSubscriptionDefinitionVersionRequest_SubscriptionDefinitionVersionId = &segWb
+
+var GetSubscriptionDefinitionVersionResponse = &sYiyG
+var GetSubscriptionDefinitionVersionResponse_Arn = &spEHB
+var GetSubscriptionDefinitionVersionResponse_CreationTimestamp = &seQR5
+var GetSubscriptionDefinitionVersionResponse_Definition = &sE9M4
+var GetSubscriptionDefinitionVersionResponse_Id = &sMcf4
+var GetSubscriptionDefinitionVersionResponse_NextToken = &sGles
+var GetSubscriptionDefinitionVersionResponse_Version = &sj9XV
+
+var GetThingRuntimeConfigurationRequest = &snwHU
+var GetThingRuntimeConfigurationRequest_ThingName = &sars9
+
+var GetThingRuntimeConfigurationResponse = &sAsAg
+var GetThingRuntimeConfigurationResponse_RuntimeConfiguration = &sfvNZ
+
+var ListBulkDeploymentDetailedReportsRequest = &sCrdN
+var ListBulkDeploymentDetailedReportsRequest_BulkDeploymentId = &sDmX6
+var ListBulkDeploymentDetailedReportsRequest_MaxResults = &szLBl
+var ListBulkDeploymentDetailedReportsRequest_NextToken = &s3bog
+
+var ListBulkDeploymentDetailedReportsResponse = &sLwtx
+var ListBulkDeploymentDetailedReportsResponse_Deployments = &sCjXe
+var ListBulkDeploymentDetailedReportsResponse_NextToken = &sFbna
+
+var ListBulkDeploymentsRequest = &s5Kgt
+var ListBulkDeploymentsRequest_MaxResults = &s5rDy
+var ListBulkDeploymentsRequest_NextToken = &sf3V1
+
+var ListBulkDeploymentsResponse = &sIvnw
+var ListBulkDeploymentsResponse_BulkDeployments = &sD8pB
+var ListBulkDeploymentsResponse_NextToken = &sLXyW
+
+var ListConnectorDefinitionsRequest = &sPKUB
+var ListConnectorDefinitionsRequest_MaxResults = &sos89
+var ListConnectorDefinitionsRequest_NextToken = &sorl6
+
+var ListConnectorDefinitionsResponse = &sjhzR
+var ListConnectorDefinitionsResponse_Definitions = &sLAr5
+var ListConnectorDefinitionsResponse_NextToken = &s4VbN
+
+var ListConnectorDefinitionVersionsRequest = &sG1CE
+var ListConnectorDefinitionVersionsRequest_ConnectorDefinitionId = &sFVRx
+var ListConnectorDefinitionVersionsRequest_MaxResults = &s3Wr6
+var ListConnectorDefinitionVersionsRequest_NextToken = &sjCLf
+
+var ListConnectorDefinitionVersionsResponse = &syTNf
+var ListConnectorDefinitionVersionsResponse_NextToken = &sjnyB
+var ListConnectorDefinitionVersionsResponse_Versions = &sxoC6
+
+var ListCoreDefinitionsRequest = &s2vTj
+var ListCoreDefinitionsRequest_MaxResults = &sVPjC
+var ListCoreDefinitionsRequest_NextToken = &sRUSu
+
+var ListCoreDefinitionsResponse = &sCp0E
+var ListCoreDefinitionsResponse_Definitions = &stQWM
+var ListCoreDefinitionsResponse_NextToken = &sYG4i
+
+var ListCoreDefinitionVersionsRequest = &sM9Gh
+var ListCoreDefinitionVersionsRequest_CoreDefinitionId = &sxuio
+var ListCoreDefinitionVersionsRequest_MaxResults = &sjmvw
+var ListCoreDefinitionVersionsRequest_NextToken = &smi7D
+
+var ListCoreDefinitionVersionsResponse = &sCXzz
+var ListCoreDefinitionVersionsResponse_NextToken = &sBWzw
+var ListCoreDefinitionVersionsResponse_Versions = &soxRB
+
+var ListDeploymentsRequest = &sdNtZ
+var ListDeploymentsRequest_GroupId = &spsFt
+var ListDeploymentsRequest_MaxResults = &slQZ5
+var ListDeploymentsRequest_NextToken = &sLRZw
+
+var ListDeploymentsResponse = &sdZeC
+var ListDeploymentsResponse_Deployments = &s1pKe
+var ListDeploymentsResponse_NextToken = &sUCNH
+
+var ListDeviceDefinitionsRequest = &s2BKz
+var ListDeviceDefinitionsRequest_MaxResults = &sycy8
+var ListDeviceDefinitionsRequest_NextToken = &siD1C
+
+var ListDeviceDefinitionsResponse = &sALfS
+var ListDeviceDefinitionsResponse_Definitions = &sTGGU
+var ListDeviceDefinitionsResponse_NextToken = &sgt71
+
+var ListDeviceDefinitionVersionsRequest = &sjcqO
+var ListDeviceDefinitionVersionsRequest_DeviceDefinitionId = &s1knV
+var ListDeviceDefinitionVersionsRequest_MaxResults = &sX2mo
+var ListDeviceDefinitionVersionsRequest_NextToken = &sI5C0
+
+var ListDeviceDefinitionVersionsResponse = &sRYMn
+var ListDeviceDefinitionVersionsResponse_NextToken = &sd1hB
+var ListDeviceDefinitionVersionsResponse_Versions = &sDMiS
+
+var ListFunctionDefinitionsRequest = &sSdhi
+var ListFunctionDefinitionsRequest_MaxResults = &sfvnt
+var ListFunctionDefinitionsRequest_NextToken = &sKFMV
+
+var ListFunctionDefinitionsResponse = &sFH40
+var ListFunctionDefinitionsResponse_Definitions = &ssPEG
+var ListFunctionDefinitionsResponse_NextToken = &sOyvU
+
+var ListFunctionDefinitionVersionsRequest = &s9bEl
+var ListFunctionDefinitionVersionsRequest_FunctionDefinitionId = &sRc9E
+var ListFunctionDefinitionVersionsRequest_MaxResults = &svQRR
+var ListFunctionDefinitionVersionsRequest_NextToken = &sczMV
+
+var ListFunctionDefinitionVersionsResponse = &sNfxP
+var ListFunctionDefinitionVersionsResponse_NextToken = &s3A93
+var ListFunctionDefinitionVersionsResponse_Versions = &swpGa
+
+var ListGroupCertificateAuthoritiesRequest = &s0z77
+var ListGroupCertificateAuthoritiesRequest_GroupId = &sEzgJ
+
+var ListGroupCertificateAuthoritiesResponse = &spV33
+var ListGroupCertificateAuthoritiesResponse_GroupCertificateAuthorities = &sUoyG
+
+var ListGroupsRequest = &slRfA
+var ListGroupsRequest_MaxResults = &sOPuV
+var ListGroupsRequest_NextToken = &s7lZ6
+
+var ListGroupsResponse = &sER2J
+var ListGroupsResponse_Groups = &stXVM
+var ListGroupsResponse_NextToken = &snPxO
+
+var ListGroupVersionsRequest = &sPxUB
+var ListGroupVersionsRequest_GroupId = &sPSqK
+var ListGroupVersionsRequest_MaxResults = &slHIf
+var ListGroupVersionsRequest_NextToken = &sTNBb
+
+var ListGroupVersionsResponse = &spN3A
+var ListGroupVersionsResponse_NextToken = &st3L4
+var ListGroupVersionsResponse_Versions = &suDbT
+
+var ListLoggerDefinitionsRequest = &saJ6G
+var ListLoggerDefinitionsRequest_MaxResults = &sT3m5
+var ListLoggerDefinitionsRequest_NextToken = &sbYi5
+
+var ListLoggerDefinitionsResponse = &s198d
+var ListLoggerDefinitionsResponse_Definitions = &slqnK
+var ListLoggerDefinitionsResponse_NextToken = &s953u
+
+var ListLoggerDefinitionVersionsRequest = &s3jXN
+var ListLoggerDefinitionVersionsRequest_LoggerDefinitionId = &sSkcy
+var ListLoggerDefinitionVersionsRequest_MaxResults = &sbfiX
+var ListLoggerDefinitionVersionsRequest_NextToken = &s50Hu
+
+var ListLoggerDefinitionVersionsResponse = &sDFL7
+var ListLoggerDefinitionVersionsResponse_NextToken = &sddSd
+var ListLoggerDefinitionVersionsResponse_Versions = &sAIzI
+
+var ListResourceDefinitionsRequest = &shOvs
+var ListResourceDefinitionsRequest_MaxResults = &sYNKO
+var ListResourceDefinitionsRequest_NextToken = &sUvsd
+
+var ListResourceDefinitionsResponse = &sqO2h
+var ListResourceDefinitionsResponse_Definitions = &sMcoS
+var ListResourceDefinitionsResponse_NextToken = &slqnq
+
+var ListResourceDefinitionVersionsRequest = &sxYTc
+var ListResourceDefinitionVersionsRequest_MaxResults = &sE1lG
+var ListResourceDefinitionVersionsRequest_NextToken = &sY9OH
+var ListResourceDefinitionVersionsRequest_ResourceDefinitionId = &s7sG9
+
+var ListResourceDefinitionVersionsResponse = &smAUh
+var ListResourceDefinitionVersionsResponse_NextToken = &sU4Ij
+var ListResourceDefinitionVersionsResponse_Versions = &seYR8
+
+var ListSubscriptionDefinitionsRequest = &sh3gb
+var ListSubscriptionDefinitionsRequest_MaxResults = &sVrjf
+var ListSubscriptionDefinitionsRequest_NextToken = &sK5BJ
+
+var ListSubscriptionDefinitionsResponse = &siCM1
+var ListSubscriptionDefinitionsResponse_Definitions = &sBWKq
+var ListSubscriptionDefinitionsResponse_NextToken = &s9CqQ
+
+var ListSubscriptionDefinitionVersionsRequest = &sLJm8
+var ListSubscriptionDefinitionVersionsRequest_MaxResults = &sA8SJ
+var ListSubscriptionDefinitionVersionsRequest_NextToken = &sEv5R
+var ListSubscriptionDefinitionVersionsRequest_SubscriptionDefinitionId = &sDFtp
+
+var ListSubscriptionDefinitionVersionsResponse = &sfgPo
+var ListSubscriptionDefinitionVersionsResponse_NextToken = &slFG5
+var ListSubscriptionDefinitionVersionsResponse_Versions = &swDOT
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var ResetDeploymentsRequest = &ssLwt
+var ResetDeploymentsRequest_AmznClientToken = &syiUY
+var ResetDeploymentsRequest_Force = &sgeTG
+var ResetDeploymentsRequest_GroupId = &sH5FT
+
+var ResetDeploymentsResponse = &sgoe0
+var ResetDeploymentsResponse_DeploymentArn = &sciMz
+var ResetDeploymentsResponse_DeploymentId = &sI1Jw
+
+var StartBulkDeploymentRequest = &sRzGs
+var StartBulkDeploymentRequest_AmznClientToken = &smWSo
+var StartBulkDeploymentRequest_ExecutionRoleArn = &s5nX7
+var StartBulkDeploymentRequest_InputFileUri = &sjtDL
+var StartBulkDeploymentRequest_tags = &sQlot
+
+var StartBulkDeploymentResponse = &s9GYk
+var StartBulkDeploymentResponse_BulkDeploymentArn = &sEg99
+var StartBulkDeploymentResponse_BulkDeploymentId = &srK0I
+
+var StopBulkDeploymentRequest = &ssUls
+var StopBulkDeploymentRequest_BulkDeploymentId = &s8tr6
+
+var StopBulkDeploymentResponse = &sb4pA
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_tags = &sTwZT
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UpdateConnectivityInfoRequest = &slYcf
+var UpdateConnectivityInfoRequest_ConnectivityInfo = &ssLAx
+var UpdateConnectivityInfoRequest_ThingName = &s0URh
+
+var UpdateConnectivityInfoResponse = &scRUr
+var UpdateConnectivityInfoResponse_Message = &sbjbY
+var UpdateConnectivityInfoResponse_Version = &sfPWh
+
+var UpdateConnectorDefinitionRequest = &sunAP
+var UpdateConnectorDefinitionRequest_ConnectorDefinitionId = &s3c4Y
+var UpdateConnectorDefinitionRequest_Name = &sIKPP
+
+var UpdateConnectorDefinitionResponse = &sXNH8
+
+var UpdateCoreDefinitionRequest = &s8oH5
+var UpdateCoreDefinitionRequest_CoreDefinitionId = &saNEm
+var UpdateCoreDefinitionRequest_Name = &s7btA
+
+var UpdateCoreDefinitionResponse = &sMSX2
+
+var UpdateDeviceDefinitionRequest = &sdCKG
+var UpdateDeviceDefinitionRequest_DeviceDefinitionId = &sxpBt
+var UpdateDeviceDefinitionRequest_Name = &sATdn
+
+var UpdateDeviceDefinitionResponse = &sswQN
+
+var UpdateFunctionDefinitionRequest = &snYmb
+var UpdateFunctionDefinitionRequest_FunctionDefinitionId = &sfbdk
+var UpdateFunctionDefinitionRequest_Name = &seo8J
+
+var UpdateFunctionDefinitionResponse = &slXW3
+
+var UpdateGroupCertificateConfigurationRequest = &sKWy8
+var UpdateGroupCertificateConfigurationRequest_CertificateExpiryInMilliseconds = &sx1eU
+var UpdateGroupCertificateConfigurationRequest_GroupId = &stFeS
+
+var UpdateGroupCertificateConfigurationResponse = &sMGrK
+var UpdateGroupCertificateConfigurationResponse_CertificateAuthorityExpiryInMilliseconds = &sEInD
+var UpdateGroupCertificateConfigurationResponse_CertificateExpiryInMilliseconds = &suyzc
+var UpdateGroupCertificateConfigurationResponse_GroupId = &sGwpc
+
+var UpdateGroupRequest = &spjV1
+var UpdateGroupRequest_GroupId = &shaY1
+var UpdateGroupRequest_Name = &sb87A
+
+var UpdateGroupResponse = &sgBYo
+
+var UpdateLoggerDefinitionRequest = &sjLJK
+var UpdateLoggerDefinitionRequest_LoggerDefinitionId = &sVnDN
+var UpdateLoggerDefinitionRequest_Name = &s5HTB
+
+var UpdateLoggerDefinitionResponse = &spkyc
+
+var UpdateResourceDefinitionRequest = &svhZm
+var UpdateResourceDefinitionRequest_Name = &saxFz
+var UpdateResourceDefinitionRequest_ResourceDefinitionId = &stKwc
+
+var UpdateResourceDefinitionResponse = &stB3u
+
+var UpdateSubscriptionDefinitionRequest = &sNSKQ
+var UpdateSubscriptionDefinitionRequest_Name = &sGt1w
+var UpdateSubscriptionDefinitionRequest_SubscriptionDefinitionId = &sN4jP
+
+var UpdateSubscriptionDefinitionResponse = &sP6wp
+
+var UpdateThingRuntimeConfigurationRequest = &sbpu6
+var UpdateThingRuntimeConfigurationRequest_TelemetryConfiguration = &sHPYg
+var UpdateThingRuntimeConfigurationRequest_ThingName = &sHIal
+
+var UpdateThingRuntimeConfigurationResponse = &suzwt
+
+var Greengrass = &smithy.ServiceSchema{Schema: &sHIH5, Version: "2017-06-07"}

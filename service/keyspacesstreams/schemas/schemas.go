@@ -4,753 +4,639 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var GetRecords = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "GetRecords",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetShardIterator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "GetShardIterator",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetStream = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "GetStream",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListStreams = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "ListStreams",
-}, smithy.ShapeTypeOperation, 0)
-
-var _KeyspacesStreams = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "KeyspacesStreams",
-}, smithy.ShapeTypeService, 0)
-
-var KeyspacesStreams = smithy.NewServiceSchema(_KeyspacesStreams, "2024-09-09")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403},
-	&smithytraits.AWSQueryError{ErrorCode: "AccessDeniedException",
-		StatusCode: 403})
-var AccessDeniedException_message *smithy.Schema
-
-var _Date = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "Date",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500},
-	&smithytraits.AWSQueryError{ErrorCode: "InternalServerException",
-		StatusCode: 500})
-var InternalServerException_message *smithy.Schema
-
-var IteratorDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "IteratorDescription",
-}, smithy.ShapeTypeStructure, 1)
-var IteratorDescription_iteratorPosition *smithy.Schema
-
-var IteratorPosition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "IteratorPosition",
-}, smithy.ShapeTypeEnum, 2)
-var IteratorPosition_AT_TIP *smithy.Schema
-
-var IteratorPosition_BEHIND_TIP *smithy.Schema
-
-var _KeyspaceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "KeyspaceName",
-}, smithy.ShapeTypeString, 0)
-
-var KeyspacesCell = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "KeyspacesCell",
-}, smithy.ShapeTypeStructure, 2)
-var KeyspacesCell_value *smithy.Schema
-
-var KeyspacesCell_metadata *smithy.Schema
-
-var _KeyspacesCellList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "KeyspacesCellList",
-}, smithy.ShapeTypeList, 1)
-var _KeyspacesCellList_member *smithy.Schema
-
-var _KeyspacesCellMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "KeyspacesCellMap",
-}, smithy.ShapeTypeList, 1)
-var _KeyspacesCellMap_member *smithy.Schema
-
-var KeyspacesCellMapDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "KeyspacesCellMapDefinition",
-}, smithy.ShapeTypeStructure, 3)
-var KeyspacesCellMapDefinition_key *smithy.Schema
-
-var KeyspacesCellMapDefinition_value *smithy.Schema
-
-var KeyspacesCellMapDefinition_metadata *smithy.Schema
-
-var _KeyspacesCells = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "KeyspacesCells",
-}, smithy.ShapeTypeMap, 2)
-var _KeyspacesCells_key *smithy.Schema
-
-var _KeyspacesCells_value *smithy.Schema
-
-var KeyspacesCellValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "KeyspacesCellValue",
-}, smithy.ShapeTypeUnion, 26)
-var KeyspacesCellValue_asciiT *smithy.Schema
-
-var KeyspacesCellValue_bigintT *smithy.Schema
-
-var KeyspacesCellValue_blobT *smithy.Schema
-
-var KeyspacesCellValue_boolT *smithy.Schema
-
-var KeyspacesCellValue_counterT *smithy.Schema
-
-var KeyspacesCellValue_dateT *smithy.Schema
-
-var KeyspacesCellValue_decimalT *smithy.Schema
-
-var KeyspacesCellValue_doubleT *smithy.Schema
-
-var KeyspacesCellValue_durationT *smithy.Schema
-
-var KeyspacesCellValue_floatT *smithy.Schema
-
-var KeyspacesCellValue_inetT *smithy.Schema
-
-var KeyspacesCellValue_intT *smithy.Schema
-
-var KeyspacesCellValue_listT *smithy.Schema
-
-var KeyspacesCellValue_mapT *smithy.Schema
-
-var KeyspacesCellValue_setT *smithy.Schema
-
-var KeyspacesCellValue_smallintT *smithy.Schema
-
-var KeyspacesCellValue_textT *smithy.Schema
-
-var KeyspacesCellValue_timeT *smithy.Schema
-
-var KeyspacesCellValue_timestampT *smithy.Schema
-
-var KeyspacesCellValue_timeuuidT *smithy.Schema
-
-var KeyspacesCellValue_tinyintT *smithy.Schema
-
-var KeyspacesCellValue_tupleT *smithy.Schema
-
-var KeyspacesCellValue_uuidT *smithy.Schema
-
-var KeyspacesCellValue_varcharT *smithy.Schema
-
-var KeyspacesCellValue_varintT *smithy.Schema
-
-var KeyspacesCellValue_udtT *smithy.Schema
-
-var _KeyspacesKeysMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "KeyspacesKeysMap",
-}, smithy.ShapeTypeMap, 2)
-var _KeyspacesKeysMap_key *smithy.Schema
-
-var _KeyspacesKeysMap_value *smithy.Schema
-
-var KeyspacesMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "KeyspacesMetadata",
-}, smithy.ShapeTypeStructure, 2)
-var KeyspacesMetadata_expirationTime *smithy.Schema
-
-var KeyspacesMetadata_writeTime *smithy.Schema
-
-var KeyspacesRow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "KeyspacesRow",
-}, smithy.ShapeTypeStructure, 3)
-var KeyspacesRow_valueCells *smithy.Schema
-
-var KeyspacesRow_staticCells *smithy.Schema
-
-var KeyspacesRow_rowMetadata *smithy.Schema
-
-var _KeyspacesUdtMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "KeyspacesUdtMap",
-}, smithy.ShapeTypeMap, 2)
-var _KeyspacesUdtMap_key *smithy.Schema
-
-var _KeyspacesUdtMap_value *smithy.Schema
-
-var OriginType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "OriginType",
-}, smithy.ShapeTypeEnum, 3)
-var OriginType_USER *smithy.Schema
-
-var OriginType_REPLICATION *smithy.Schema
-
-var OriginType_TTL *smithy.Schema
-
-var Record = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "Record",
-}, smithy.ShapeTypeStructure, 8)
-var Record_eventVersion *smithy.Schema
-
-var Record_createdAt *smithy.Schema
-
-var Record_origin *smithy.Schema
-
-var Record_partitionKeys *smithy.Schema
-
-var Record_clusteringKeys *smithy.Schema
-
-var Record_newImage *smithy.Schema
-
-var Record_oldImage *smithy.Schema
-
-var Record_sequenceNumber *smithy.Schema
-
-var _RecordList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "RecordList",
-}, smithy.ShapeTypeList, 1)
-var _RecordList_member *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404},
-	&smithytraits.AWSQueryError{ErrorCode: "ResourceNotFoundException",
-		StatusCode: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var _SequenceNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "SequenceNumber",
-}, smithy.ShapeTypeString, 0)
-
-var SequenceNumberRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "SequenceNumberRange",
-}, smithy.ShapeTypeStructure, 2)
-var SequenceNumberRange_startingSequenceNumber *smithy.Schema
-
-var SequenceNumberRange_endingSequenceNumber *smithy.Schema
-
-var Shard = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "Shard",
-}, smithy.ShapeTypeStructure, 3)
-var Shard_shardId *smithy.Schema
-
-var Shard_sequenceNumberRange *smithy.Schema
-
-var Shard_parentShardIds *smithy.Schema
-
-var _ShardDescriptionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "ShardDescriptionList",
-}, smithy.ShapeTypeList, 1)
-var _ShardDescriptionList_member *smithy.Schema
-
-var ShardFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "ShardFilter",
-}, smithy.ShapeTypeStructure, 2)
-var ShardFilter_type *smithy.Schema
-
-var ShardFilter_shardId *smithy.Schema
-
-var ShardFilterType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "ShardFilterType",
-}, smithy.ShapeTypeEnum, 1)
-var ShardFilterType_CHILD_SHARDS *smithy.Schema
-
-var _ShardId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "ShardId",
-}, smithy.ShapeTypeString, 0)
-
-var _ShardIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "ShardIdList",
-}, smithy.ShapeTypeList, 1)
-var _ShardIdList_member *smithy.Schema
-
-var _ShardIdToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "ShardIdToken",
-}, smithy.ShapeTypeString, 0)
-
-var _ShardIterator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "ShardIterator",
-}, smithy.ShapeTypeString, 0)
-
-var ShardIteratorType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "ShardIteratorType",
-}, smithy.ShapeTypeEnum, 4)
-var ShardIteratorType_TRIM_HORIZON *smithy.Schema
-
-var ShardIteratorType_LATEST *smithy.Schema
-
-var ShardIteratorType_AT_SEQUENCE_NUMBER *smithy.Schema
-
-var ShardIteratorType_AFTER_SEQUENCE_NUMBER *smithy.Schema
-
-var Stream = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "Stream",
-}, smithy.ShapeTypeStructure, 4)
-var Stream_streamArn *smithy.Schema
-
-var Stream_keyspaceName *smithy.Schema
-
-var Stream_tableName *smithy.Schema
-
-var Stream_streamLabel *smithy.Schema
-
-var _StreamArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "StreamArn",
-}, smithy.ShapeTypeString, 0)
-
-var _StreamArnToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "StreamArnToken",
-}, smithy.ShapeTypeString, 0)
-
-var _StreamList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "StreamList",
-}, smithy.ShapeTypeList, 1)
-var _StreamList_member *smithy.Schema
-
-var StreamStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "StreamStatus",
-}, smithy.ShapeTypeEnum, 4)
-var StreamStatus_ENABLING *smithy.Schema
-
-var StreamStatus_ENABLED *smithy.Schema
-
-var StreamStatus_DISABLING *smithy.Schema
-
-var StreamStatus_DISABLED *smithy.Schema
-
-var StreamViewType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "StreamViewType",
-}, smithy.ShapeTypeEnum, 4)
-var StreamViewType_NEW_IMAGE *smithy.Schema
-
-var StreamViewType_OLD_IMAGE *smithy.Schema
-
-var StreamViewType_NEW_AND_OLD_IMAGES *smithy.Schema
-
-var StreamViewType_KEYS_ONLY *smithy.Schema
-
-var _TableName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "TableName",
-}, smithy.ShapeTypeString, 0)
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429},
-	&smithytraits.AWSQueryError{ErrorCode: "ThrottlingException",
-		StatusCode: 429})
-var ThrottlingException_message *smithy.Schema
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "ValidationException",
-		StatusCode: 400})
-var ValidationException_message *smithy.Schema
-
-var ValidationException_errorCode *smithy.Schema
-
-var ValidationExceptionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "ValidationExceptionType",
-}, smithy.ShapeTypeEnum, 4)
-var ValidationExceptionType_InvalidFormat *smithy.Schema
-
-var ValidationExceptionType_TrimmedDataAccess *smithy.Schema
-
-var ValidationExceptionType_ExpiredIterator *smithy.Schema
-
-var ValidationExceptionType_ExpiredNextToken *smithy.Schema
-
-var GetRecordsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "GetRecordsInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetRecordsInput_shardIterator *smithy.Schema
-
-var GetRecordsInput_maxResults *smithy.Schema
-
-var GetRecordsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "GetRecordsOutput",
-}, smithy.ShapeTypeStructure, 3)
-var GetRecordsOutput_changeRecords *smithy.Schema
-
-var GetRecordsOutput_nextShardIterator *smithy.Schema
-
-var GetRecordsOutput_iteratorDescription *smithy.Schema
-
-var GetShardIteratorInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "GetShardIteratorInput",
-}, smithy.ShapeTypeStructure, 4)
-var GetShardIteratorInput_streamArn *smithy.Schema
-
-var GetShardIteratorInput_shardId *smithy.Schema
-
-var GetShardIteratorInput_shardIteratorType *smithy.Schema
-
-var GetShardIteratorInput_sequenceNumber *smithy.Schema
-
-var GetShardIteratorOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "GetShardIteratorOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetShardIteratorOutput_shardIterator *smithy.Schema
-
-var GetStreamInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "GetStreamInput",
-}, smithy.ShapeTypeStructure, 4)
-var GetStreamInput_streamArn *smithy.Schema
-
-var GetStreamInput_maxResults *smithy.Schema
-
-var GetStreamInput_shardFilter *smithy.Schema
-
-var GetStreamInput_nextToken *smithy.Schema
-
-var GetStreamOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "GetStreamOutput",
-}, smithy.ShapeTypeStructure, 9)
-var GetStreamOutput_streamArn *smithy.Schema
-
-var GetStreamOutput_streamLabel *smithy.Schema
-
-var GetStreamOutput_streamStatus *smithy.Schema
-
-var GetStreamOutput_streamViewType *smithy.Schema
-
-var GetStreamOutput_creationRequestDateTime *smithy.Schema
-
-var GetStreamOutput_keyspaceName *smithy.Schema
-
-var GetStreamOutput_tableName *smithy.Schema
-
-var GetStreamOutput_shards *smithy.Schema
-
-var GetStreamOutput_nextToken *smithy.Schema
-
-var ListStreamsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "ListStreamsInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListStreamsInput_keyspaceName *smithy.Schema
-
-var ListStreamsInput_tableName *smithy.Schema
-
-var ListStreamsInput_maxResults *smithy.Schema
-
-var ListStreamsInput_nextToken *smithy.Schema
-
-var ListStreamsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.keyspacesstreams",
-	Name:      "ListStreamsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListStreamsOutput_streams *smithy.Schema
-
-var ListStreamsOutput_nextToken *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_message = AccessDeniedException.AddMember("message", smithyprelude.String)
-
-	InternalServerException_message = InternalServerException.AddMember("message", smithyprelude.String)
-
-	IteratorPosition_AT_TIP = IteratorPosition.AddMember("AT_TIP", smithyprelude.Unit)
-
-	IteratorPosition_BEHIND_TIP = IteratorPosition.AddMember("BEHIND_TIP", smithyprelude.Unit)
-
-	IteratorDescription_iteratorPosition = IteratorDescription.AddMember("iteratorPosition", IteratorPosition)
-
-	_KeyspacesCellList_member = _KeyspacesCellList.AddMember("member", KeyspacesCell)
-
-	KeyspacesMetadata_expirationTime = KeyspacesMetadata.AddMember("expirationTime", smithyprelude.String)
-
-	KeyspacesMetadata_writeTime = KeyspacesMetadata.AddMember("writeTime", smithyprelude.String)
-
-	KeyspacesCellMapDefinition_key = KeyspacesCellMapDefinition.AddMember("key", KeyspacesCellValue)
-
-	KeyspacesCellMapDefinition_value = KeyspacesCellMapDefinition.AddMember("value", KeyspacesCellValue)
-
-	KeyspacesCellMapDefinition_metadata = KeyspacesCellMapDefinition.AddMember("metadata", KeyspacesMetadata)
-
-	_KeyspacesCellMap_member = _KeyspacesCellMap.AddMember("member", KeyspacesCellMapDefinition)
-
-	_KeyspacesUdtMap_key = _KeyspacesUdtMap.AddMember("key", smithyprelude.String)
-
-	_KeyspacesUdtMap_value = _KeyspacesUdtMap.AddMember("value", KeyspacesCell)
-
-	KeyspacesCellValue_asciiT = KeyspacesCellValue.AddMember("asciiT", smithyprelude.String)
-
-	KeyspacesCellValue_bigintT = KeyspacesCellValue.AddMember("bigintT", smithyprelude.String)
-
-	KeyspacesCellValue_blobT = KeyspacesCellValue.AddMember("blobT", smithyprelude.Blob)
-
-	KeyspacesCellValue_boolT = KeyspacesCellValue.AddMember("boolT", smithyprelude.Boolean)
-
-	KeyspacesCellValue_counterT = KeyspacesCellValue.AddMember("counterT", smithyprelude.String)
-
-	KeyspacesCellValue_dateT = KeyspacesCellValue.AddMember("dateT", smithyprelude.String)
-
-	KeyspacesCellValue_decimalT = KeyspacesCellValue.AddMember("decimalT", smithyprelude.String)
-
-	KeyspacesCellValue_doubleT = KeyspacesCellValue.AddMember("doubleT", smithyprelude.String)
-
-	KeyspacesCellValue_durationT = KeyspacesCellValue.AddMember("durationT", smithyprelude.String)
-
-	KeyspacesCellValue_floatT = KeyspacesCellValue.AddMember("floatT", smithyprelude.String)
-
-	KeyspacesCellValue_inetT = KeyspacesCellValue.AddMember("inetT", smithyprelude.String)
-
-	KeyspacesCellValue_intT = KeyspacesCellValue.AddMember("intT", smithyprelude.String)
-
-	KeyspacesCellValue_listT = KeyspacesCellValue.AddMember("listT", _KeyspacesCellList)
-
-	KeyspacesCellValue_mapT = KeyspacesCellValue.AddMember("mapT", _KeyspacesCellMap)
-
-	KeyspacesCellValue_setT = KeyspacesCellValue.AddMember("setT", _KeyspacesCellList)
-
-	KeyspacesCellValue_smallintT = KeyspacesCellValue.AddMember("smallintT", smithyprelude.String)
-
-	KeyspacesCellValue_textT = KeyspacesCellValue.AddMember("textT", smithyprelude.String)
-
-	KeyspacesCellValue_timeT = KeyspacesCellValue.AddMember("timeT", smithyprelude.String)
-
-	KeyspacesCellValue_timestampT = KeyspacesCellValue.AddMember("timestampT", smithyprelude.String)
-
-	KeyspacesCellValue_timeuuidT = KeyspacesCellValue.AddMember("timeuuidT", smithyprelude.String)
-
-	KeyspacesCellValue_tinyintT = KeyspacesCellValue.AddMember("tinyintT", smithyprelude.String)
-
-	KeyspacesCellValue_tupleT = KeyspacesCellValue.AddMember("tupleT", _KeyspacesCellList)
-
-	KeyspacesCellValue_uuidT = KeyspacesCellValue.AddMember("uuidT", smithyprelude.String)
-
-	KeyspacesCellValue_varcharT = KeyspacesCellValue.AddMember("varcharT", smithyprelude.String)
-
-	KeyspacesCellValue_varintT = KeyspacesCellValue.AddMember("varintT", smithyprelude.String)
-
-	KeyspacesCellValue_udtT = KeyspacesCellValue.AddMember("udtT", _KeyspacesUdtMap)
-
-	KeyspacesCell_value = KeyspacesCell.AddMember("value", KeyspacesCellValue)
-
-	KeyspacesCell_metadata = KeyspacesCell.AddMember("metadata", KeyspacesMetadata)
-
-	_KeyspacesCells_key = _KeyspacesCells.AddMember("key", smithyprelude.String)
-
-	_KeyspacesCells_value = _KeyspacesCells.AddMember("value", KeyspacesCell)
-
-	_KeyspacesKeysMap_key = _KeyspacesKeysMap.AddMember("key", smithyprelude.String)
-
-	_KeyspacesKeysMap_value = _KeyspacesKeysMap.AddMember("value", KeyspacesCellValue)
-
-	KeyspacesRow_valueCells = KeyspacesRow.AddMember("valueCells", _KeyspacesCells)
-
-	KeyspacesRow_staticCells = KeyspacesRow.AddMember("staticCells", _KeyspacesCells)
-
-	KeyspacesRow_rowMetadata = KeyspacesRow.AddMember("rowMetadata", KeyspacesMetadata)
-
-	OriginType_USER = OriginType.AddMember("USER", smithyprelude.Unit)
-
-	OriginType_REPLICATION = OriginType.AddMember("REPLICATION", smithyprelude.Unit)
-
-	OriginType_TTL = OriginType.AddMember("TTL", smithyprelude.Unit)
-
-	Record_eventVersion = Record.AddMember("eventVersion", smithyprelude.String)
-
-	Record_createdAt = Record.AddMember("createdAt", _Date)
-
-	Record_origin = Record.AddMember("origin", OriginType)
-
-	Record_partitionKeys = Record.AddMember("partitionKeys", _KeyspacesKeysMap)
-
-	Record_clusteringKeys = Record.AddMember("clusteringKeys", _KeyspacesKeysMap)
-
-	Record_newImage = Record.AddMember("newImage", KeyspacesRow)
-
-	Record_oldImage = Record.AddMember("oldImage", KeyspacesRow)
-
-	Record_sequenceNumber = Record.AddMember("sequenceNumber", _SequenceNumber)
-
-	_RecordList_member = _RecordList.AddMember("member", Record)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", smithyprelude.String)
-
-	SequenceNumberRange_startingSequenceNumber = SequenceNumberRange.AddMember("startingSequenceNumber", _SequenceNumber)
-
-	SequenceNumberRange_endingSequenceNumber = SequenceNumberRange.AddMember("endingSequenceNumber", _SequenceNumber)
-
-	_ShardIdList_member = _ShardIdList.AddMember("member", _ShardId)
-
-	Shard_shardId = Shard.AddMember("shardId", _ShardId)
-
-	Shard_sequenceNumberRange = Shard.AddMember("sequenceNumberRange", SequenceNumberRange)
-
-	Shard_parentShardIds = Shard.AddMember("parentShardIds", _ShardIdList)
-
-	_ShardDescriptionList_member = _ShardDescriptionList.AddMember("member", Shard)
-
-	ShardFilterType_CHILD_SHARDS = ShardFilterType.AddMember("CHILD_SHARDS", smithyprelude.Unit)
-
-	ShardFilter_type = ShardFilter.AddMember("type", ShardFilterType)
-
-	ShardFilter_shardId = ShardFilter.AddMember("shardId", _ShardId)
-
-	ShardIteratorType_TRIM_HORIZON = ShardIteratorType.AddMember("TRIM_HORIZON", smithyprelude.Unit)
-
-	ShardIteratorType_LATEST = ShardIteratorType.AddMember("LATEST", smithyprelude.Unit)
-
-	ShardIteratorType_AT_SEQUENCE_NUMBER = ShardIteratorType.AddMember("AT_SEQUENCE_NUMBER", smithyprelude.Unit)
-
-	ShardIteratorType_AFTER_SEQUENCE_NUMBER = ShardIteratorType.AddMember("AFTER_SEQUENCE_NUMBER", smithyprelude.Unit)
-
-	Stream_streamArn = Stream.AddMember("streamArn", _StreamArn)
-
-	Stream_keyspaceName = Stream.AddMember("keyspaceName", _KeyspaceName)
-
-	Stream_tableName = Stream.AddMember("tableName", _TableName)
-
-	Stream_streamLabel = Stream.AddMember("streamLabel", smithyprelude.String)
-
-	_StreamList_member = _StreamList.AddMember("member", Stream)
-
-	StreamStatus_ENABLING = StreamStatus.AddMember("ENABLING", smithyprelude.Unit)
-
-	StreamStatus_ENABLED = StreamStatus.AddMember("ENABLED", smithyprelude.Unit)
-
-	StreamStatus_DISABLING = StreamStatus.AddMember("DISABLING", smithyprelude.Unit)
-
-	StreamStatus_DISABLED = StreamStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	StreamViewType_NEW_IMAGE = StreamViewType.AddMember("NEW_IMAGE", smithyprelude.Unit)
-
-	StreamViewType_OLD_IMAGE = StreamViewType.AddMember("OLD_IMAGE", smithyprelude.Unit)
-
-	StreamViewType_NEW_AND_OLD_IMAGES = StreamViewType.AddMember("NEW_AND_OLD_IMAGES", smithyprelude.Unit)
-
-	StreamViewType_KEYS_ONLY = StreamViewType.AddMember("KEYS_ONLY", smithyprelude.Unit)
-
-	ThrottlingException_message = ThrottlingException.AddMember("message", smithyprelude.String)
-
-	ValidationExceptionType_InvalidFormat = ValidationExceptionType.AddMember("InvalidFormat", smithyprelude.Unit)
-
-	ValidationExceptionType_TrimmedDataAccess = ValidationExceptionType.AddMember("TrimmedDataAccess", smithyprelude.Unit)
-
-	ValidationExceptionType_ExpiredIterator = ValidationExceptionType.AddMember("ExpiredIterator", smithyprelude.Unit)
-
-	ValidationExceptionType_ExpiredNextToken = ValidationExceptionType.AddMember("ExpiredNextToken", smithyprelude.Unit)
-
-	ValidationException_message = ValidationException.AddMember("message", smithyprelude.String)
-
-	ValidationException_errorCode = ValidationException.AddMember("errorCode", ValidationExceptionType)
-
-	GetRecordsInput_shardIterator = GetRecordsInput.AddMember("shardIterator", _ShardIterator)
-
-	GetRecordsInput_maxResults = GetRecordsInput.AddMember("maxResults", smithyprelude.Integer)
-
-	GetRecordsOutput_changeRecords = GetRecordsOutput.AddMember("changeRecords", _RecordList)
-
-	GetRecordsOutput_nextShardIterator = GetRecordsOutput.AddMember("nextShardIterator", _ShardIterator)
-
-	GetRecordsOutput_iteratorDescription = GetRecordsOutput.AddMember("iteratorDescription", IteratorDescription)
-
-	GetShardIteratorInput_streamArn = GetShardIteratorInput.AddMember("streamArn", _StreamArn)
-
-	GetShardIteratorInput_shardId = GetShardIteratorInput.AddMember("shardId", _ShardId)
-
-	GetShardIteratorInput_shardIteratorType = GetShardIteratorInput.AddMember("shardIteratorType", ShardIteratorType)
-
-	GetShardIteratorInput_sequenceNumber = GetShardIteratorInput.AddMember("sequenceNumber", _SequenceNumber)
-
-	GetShardIteratorOutput_shardIterator = GetShardIteratorOutput.AddMember("shardIterator", _ShardIterator)
-
-	GetStreamInput_streamArn = GetStreamInput.AddMember("streamArn", _StreamArn)
-
-	GetStreamInput_maxResults = GetStreamInput.AddMember("maxResults", smithyprelude.Integer)
-
-	GetStreamInput_shardFilter = GetStreamInput.AddMember("shardFilter", ShardFilter)
-
-	GetStreamInput_nextToken = GetStreamInput.AddMember("nextToken", _ShardIdToken)
-
-	GetStreamOutput_streamArn = GetStreamOutput.AddMember("streamArn", _StreamArn)
-
-	GetStreamOutput_streamLabel = GetStreamOutput.AddMember("streamLabel", smithyprelude.String)
-
-	GetStreamOutput_streamStatus = GetStreamOutput.AddMember("streamStatus", StreamStatus)
-
-	GetStreamOutput_streamViewType = GetStreamOutput.AddMember("streamViewType", StreamViewType)
-
-	GetStreamOutput_creationRequestDateTime = GetStreamOutput.AddMember("creationRequestDateTime", _Date)
-
-	GetStreamOutput_keyspaceName = GetStreamOutput.AddMember("keyspaceName", _KeyspaceName)
-
-	GetStreamOutput_tableName = GetStreamOutput.AddMember("tableName", _TableName)
-
-	GetStreamOutput_shards = GetStreamOutput.AddMember("shards", _ShardDescriptionList)
-
-	GetStreamOutput_nextToken = GetStreamOutput.AddMember("nextToken", _ShardIdToken)
-
-	ListStreamsInput_keyspaceName = ListStreamsInput.AddMember("keyspaceName", _KeyspaceName)
-
-	ListStreamsInput_tableName = ListStreamsInput.AddMember("tableName", _TableName)
-
-	ListStreamsInput_maxResults = ListStreamsInput.AddMember("maxResults", smithyprelude.Integer)
-
-	ListStreamsInput_nextToken = ListStreamsInput.AddMember("nextToken", _StreamArnToken)
-
-	ListStreamsOutput_streams = ListStreamsOutput.AddMember("streams", _StreamList)
-
-	ListStreamsOutput_nextToken = ListStreamsOutput.AddMember("nextToken", _StreamArnToken)
-
+const ns = "com.amazonaws.keyspacesstreams"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var ezZcx,
+	evonl,
+	e2nRY,
+	egfaK,
+	eO3qT,
+	erhKV, eeVOu,
+	eLagr,
+	ew1MU, eFXmQ,
+	e3g7A, eWmwE,
+	eJ4bX, edcNK, ePAgA,
+	eRyQS,
+	eVwfc, eShbg, e65oy,
+	eK0QI, eCEhg,
+	e2VJ4, eIS4w,
+	e2ilI, ezrSk, ertkM, eVvUx,
+	eJDF0, eMs7d, ehtOt,
+	ezYBu, eBhlR, eDhmR, esv9H, eT6Wx, elCBL, etPjN, enVT7, ejfwZ, efCZw, eWIS0, eSG83, eKl0R, etxwM, eHsUZ, eLd3k, eC1fN, eTOUg, e8909, eU1OS, eoXRI, eHQEc, eoZZl, efsTx, e5880, eGYIl, eEgjw,
+	e5c0z, e0ExD, eFraU,
+	err2u, eEukz, eFqVF,
+	eEBkM, ehWoV, el0IE, eeaGv,
+	eWkeH, e6rQO, ecQKs,
+	eoMKc, eS0YY, eB4qi, eYrQK,
+	e9XKP, e5cs3, evWlz, eu4Yd, epGUd, eaEBa, efyeD, eFf1G, eFqqr,
+	exGZd, eTb3M,
+	evunP, ezfzD,
+	eumV2,
+	etMnQ, eWdtp, esMfL,
+	eabN7, e6r17, e5tIK, eRCQC,
+	eIv25, e8yeq,
+	ecQHN, eTWjt, euDQw,
+	e11sW, eKfto,
+	elDWB,
+	eFK1X, eJWEW,
+	egD4z,
+	e4Sjp,
+	eu8nS, e9Miw, eJpqr, eqUe2, eNNdN,
+	e9qRu, edoSj, eSJ2X, ePTS1, eSCby,
+	eUMww,
+	enR2k,
+	eWK4S, eYrTe,
+	esRad, eglGe, eJz5y, eRvue, e8v6H,
+	ezgmS, eEjSv, eSXpr, evicr, ebTag,
+	eOEXD,
+	eOkKV, eJb8b,
+	eOfYK, eCVAt, eSqsV,
+	eHMxw, e2GGL, ekiiE, eYUz3, e3rxL,
+	eb49I, eHXT4, evOa3,
+	etajL, e1vYE, eScXp, e2iUw,
+	e4Ain, ev36S, e875H, edkPV, eEot8,
+	efQG1, ef7XE,
+	e6IWa, esKOC, efiey, eTsxo, e5vUF,
+	enCB7, eMGZS, evso1, erhsD, eHdmN, esk8U, ep638, euAXG, ew65F, etKmD,
+	ebjUf, eKpB3, e7u91, eWKCd, eilc6,
+	eBdgZ, eBIsL, eplFt smithy.SchemaExtensions
+
+var izZcx = n("GetRecords")
+var ivonl = n("GetShardIterator")
+var i2nRY = n("GetStream")
+var igfaK = n("ListStreams")
+var iO3qT = n("KeyspacesStreams")
+var irhKV = n("AccessDeniedException")
+var iLagr = n("Date")
+var iw1MU = n("InternalServerException")
+var i3g7A = n("IteratorDescription")
+var iJ4bX = n("IteratorPosition")
+var iRyQS = n("KeyspaceName")
+var iVwfc = n("KeyspacesCell")
+var iK0QI = n("KeyspacesCellList")
+var i2VJ4 = n("KeyspacesCellMap")
+var i2ilI = n("KeyspacesCellMapDefinition")
+var iJDF0 = n("KeyspacesCells")
+var izYBu = n("KeyspacesCellValue")
+var i5c0z = n("KeyspacesKeysMap")
+var irr2u = n("KeyspacesMetadata")
+var iEBkM = n("KeyspacesRow")
+var iWkeH = n("KeyspacesUdtMap")
+var ioMKc = n("OriginType")
+var i9XKP = n("Record")
+var ixGZd = n("RecordList")
+var ivunP = n("ResourceNotFoundException")
+var iumV2 = n("SequenceNumber")
+var itMnQ = n("SequenceNumberRange")
+var iabN7 = n("Shard")
+var iIv25 = n("ShardDescriptionList")
+var icQHN = n("ShardFilter")
+var i11sW = n("ShardFilterType")
+var ilDWB = n("ShardId")
+var iFK1X = n("ShardIdList")
+var igD4z = n("ShardIdToken")
+var i4Sjp = n("ShardIterator")
+var iu8nS = n("ShardIteratorType")
+var i9qRu = n("Stream")
+var iUMww = n("StreamArn")
+var inR2k = n("StreamArnToken")
+var iWK4S = n("StreamList")
+var isRad = n("StreamStatus")
+var izgmS = n("StreamViewType")
+var iOEXD = n("TableName")
+var iOkKV = n("ThrottlingException")
+var iOfYK = n("ValidationException")
+var iHMxw = n("ValidationExceptionType")
+var ib49I = n("GetRecordsInput")
+var itajL = n("GetRecordsOutput")
+var i4Ain = n("GetShardIteratorInput")
+var ifQG1 = n("GetShardIteratorOutput")
+var i6IWa = n("GetStreamInput")
+var inCB7 = n("GetStreamOutput")
+var ibjUf = n("ListStreamsInput")
+var iBdgZ = n("ListStreamsOutput")
+var pString = p("String")
+var pUnit = p("Unit")
+var pBlob = p("Blob")
+var pBoolean = p("Boolean")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AccessDeniedException",
+	StatusCode: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InternalServerException",
+	StatusCode: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x240}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceNotFoundException",
+	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ThrottlingException",
+	StatusCode: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ValidationException",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+
+var mrhKV = l(&seVOu)
+var mw1MU = l(&sFXmQ)
+var m3g7A = l(&sWmwE)
+var mJ4bX = l(&sdcNK, &sPAgA)
+var mVwfc = l(&sShbg, &s65oy)
+var mK0QI = l(&sCEhg)
+var m2VJ4 = l(&sIS4w)
+var m2ilI = l(&szrSk, &srtkM, &sVvUx)
+var mJDF0 = l(&sMs7d, &shtOt)
+var mzYBu = lh(&hzYBu, &sBhlR, &sDhmR, &ssv9H, &sT6Wx, &slCBL, &stPjN, &snVT7, &sjfwZ, &sfCZw, &sWIS0, &sSG83, &sKl0R, &stxwM, &sHsUZ, &sLd3k, &sC1fN, &sTOUg, &s8909, &sU1OS, &soXRI, &sHQEc, &soZZl, &sfsTx, &s5880, &sGYIl, &sEgjw)
+var m5c0z = l(&s0ExD, &sFraU)
+var mrr2u = l(&sEukz, &sFqVF)
+var mEBkM = l(&shWoV, &sl0IE, &seaGv)
+var mWkeH = l(&s6rQO, &scQKs)
+var moMKc = l(&sS0YY, &sB4qi, &sYrQK)
+var m9XKP = l(&s5cs3, &svWlz, &su4Yd, &spGUd, &saEBa, &sfyeD, &sFf1G, &sFqqr)
+var mxGZd = l(&sTb3M)
+var mvunP = l(&szfzD)
+var mtMnQ = l(&sWdtp, &ssMfL)
+var mabN7 = l(&s6r17, &s5tIK, &sRCQC)
+var mIv25 = l(&s8yeq)
+var mcQHN = l(&sTWjt, &suDQw)
+var m11sW = l(&sKfto)
+var mFK1X = l(&sJWEW)
+var mu8nS = l(&s9Miw, &sJpqr, &sqUe2, &sNNdN)
+var m9qRu = l(&sdoSj, &sSJ2X, &sPTS1, &sSCby)
+var mWK4S = l(&sYrTe)
+var msRad = l(&sglGe, &sJz5y, &sRvue, &s8v6H)
+var mzgmS = l(&sEjSv, &sSXpr, &svicr, &sbTag)
+var mOkKV = l(&sJb8b)
+var mOfYK = l(&sCVAt, &sSqsV)
+var mHMxw = l(&s2GGL, &skiiE, &sYUz3, &s3rxL)
+var mb49I = l(&sHXT4, &svOa3)
+var mtajL = l(&s1vYE, &sScXp, &s2iUw)
+var m4Ain = l(&sv36S, &s875H, &sdkPV, &sEot8)
+var mfQG1 = l(&sf7XE)
+var m6IWa = l(&ssKOC, &sfiey, &sTsxo, &s5vUF)
+var mnCB7 = lh(&hnCB7, &sMGZS, &svso1, &srhsD, &sHdmN, &ssk8U, &sp638, &suAXG, &sw65F, &stKmD)
+var mbjUf = l(&sKpB3, &s7u91, &sWKCd, &silc6)
+var mBdgZ = l(&sBIsL, &splFt)
+
+var hzYBu = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	11, 0, 12, 21, 4, 26, 0, 23, 0, 0, 0, 20, 0, 5, 0, 0, 19, 8, 0, 0, 0, 0, 3, 7,
+	13, 0, 1, 0, 0, 0, 0, 25, 0, 0, 0, 18, 16, 0, 0, 0, 0, 0, 0, 6, 0, 9, 0, 0,
+	0, 0, 10, 2, 22, 17, 0, 24, 0, 0, 0, 14, 0, 15, 0, 0,
+}}
+var hnCB7 = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 1, 0, 0, 4, 0, 0, 6, 2, 0, 0, 3, 5, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 7,
+	0, 9, 0, 0, 0, 0, 0, 0,
+}}
+
+var szZcx = s(&izZcx, nil, nil, kO, &ezZcx)
+var svonl = s(&ivonl, nil, nil, kO, &evonl)
+var s2nRY = s(&i2nRY, nil, nil, kO, &e2nRY)
+var sgfaK = s(&igfaK, nil, nil, kO, &egfaK)
+var sO3qT = s(&iO3qT, nil, nil, kV, &eO3qT)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sLagr = s(&iLagr, nil, nil, kt, &eLagr)
+var sw1MU = s(&iw1MU, &mw1MU, &t2, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var s3g7A = s(&i3g7A, &m3g7A, nil, kT, &e3g7A)
+var sWmwE = f("iteratorPosition", &iJ4bX, &mJ4bX, nil, ke, &eWmwE)
+var sJ4bX = s(&iJ4bX, &mJ4bX, nil, ke, &eJ4bX)
+var sdcNK = f("AT_TIP", &pUnit, nil, nil, kT, &edcNK)
+var sPAgA = f("BEHIND_TIP", &pUnit, nil, nil, kT, &ePAgA)
+var sRyQS = s(&iRyQS, nil, nil, ks, &eRyQS)
+var sVwfc = s(&iVwfc, &mVwfc, nil, kT, &eVwfc)
+var sShbg = f("value", &izYBu, &mzYBu, nil, kU, &eShbg)
+var s65oy = f("metadata", &irr2u, &mrr2u, nil, kT, &e65oy)
+var sK0QI = s(&iK0QI, &mK0QI, nil, kL, &eK0QI)
+var sCEhg = f("member", &iVwfc, nil, nil, kT, &eCEhg)
+var s2VJ4 = s(&i2VJ4, &m2VJ4, nil, kL, &e2VJ4)
+var sIS4w = f("member", &i2ilI, &m2ilI, nil, kT, &eIS4w)
+var s2ilI = s(&i2ilI, &m2ilI, nil, kT, &e2ilI)
+var szrSk = f("key", &izYBu, nil, nil, kU, &ezrSk)
+var srtkM = f("value", &izYBu, nil, nil, kU, &ertkM)
+var sVvUx = f("metadata", &irr2u, &mrr2u, nil, kT, &eVvUx)
+var sJDF0 = s(&iJDF0, &mJDF0, nil, kM, &eJDF0)
+var sMs7d = f("key", &pString, nil, nil, ks, &eMs7d)
+var shtOt = f("value", &iVwfc, &mVwfc, nil, kT, &ehtOt)
+var szYBu = s(&izYBu, &mzYBu, nil, kU, &ezYBu)
+var sBhlR = f("asciiT", &pString, nil, nil, ks, &eBhlR)
+var sDhmR = f("bigintT", &pString, nil, nil, ks, &eDhmR)
+var ssv9H = f("blobT", &pBlob, nil, nil, kb, &esv9H)
+var sT6Wx = f("boolT", &pBoolean, nil, nil, kz, &eT6Wx)
+var slCBL = f("counterT", &pString, nil, nil, ks, &elCBL)
+var stPjN = f("dateT", &pString, nil, nil, ks, &etPjN)
+var snVT7 = f("decimalT", &pString, nil, nil, ks, &enVT7)
+var sjfwZ = f("doubleT", &pString, nil, nil, ks, &ejfwZ)
+var sfCZw = f("durationT", &pString, nil, nil, ks, &efCZw)
+var sWIS0 = f("floatT", &pString, nil, nil, ks, &eWIS0)
+var sSG83 = f("inetT", &pString, nil, nil, ks, &eSG83)
+var sKl0R = f("intT", &pString, nil, nil, ks, &eKl0R)
+var stxwM = f("listT", &iK0QI, &mK0QI, nil, kL, &etxwM)
+var sHsUZ = f("mapT", &i2VJ4, &m2VJ4, nil, kL, &eHsUZ)
+var sLd3k = f("setT", &iK0QI, &mK0QI, nil, kL, &eLd3k)
+var sC1fN = f("smallintT", &pString, nil, nil, ks, &eC1fN)
+var sTOUg = f("textT", &pString, nil, nil, ks, &eTOUg)
+var s8909 = f("timeT", &pString, nil, nil, ks, &e8909)
+var sU1OS = f("timestampT", &pString, nil, nil, ks, &eU1OS)
+var soXRI = f("timeuuidT", &pString, nil, nil, ks, &eoXRI)
+var sHQEc = f("tinyintT", &pString, nil, nil, ks, &eHQEc)
+var soZZl = f("tupleT", &iK0QI, &mK0QI, nil, kL, &eoZZl)
+var sfsTx = f("uuidT", &pString, nil, nil, ks, &efsTx)
+var s5880 = f("varcharT", &pString, nil, nil, ks, &e5880)
+var sGYIl = f("varintT", &pString, nil, nil, ks, &eGYIl)
+var sEgjw = f("udtT", &iWkeH, &mWkeH, nil, kM, &eEgjw)
+var s5c0z = s(&i5c0z, &m5c0z, nil, kM, &e5c0z)
+var s0ExD = f("key", &pString, nil, nil, ks, &e0ExD)
+var sFraU = f("value", &izYBu, &mzYBu, nil, kU, &eFraU)
+var srr2u = s(&irr2u, &mrr2u, nil, kT, &err2u)
+var sEukz = f("expirationTime", &pString, nil, nil, ks, &eEukz)
+var sFqVF = f("writeTime", &pString, nil, nil, ks, &eFqVF)
+var sEBkM = s(&iEBkM, &mEBkM, nil, kT, &eEBkM)
+var shWoV = f("valueCells", &iJDF0, &mJDF0, nil, kM, &ehWoV)
+var sl0IE = f("staticCells", &iJDF0, &mJDF0, nil, kM, &el0IE)
+var seaGv = f("rowMetadata", &irr2u, &mrr2u, nil, kT, &eeaGv)
+var sWkeH = s(&iWkeH, &mWkeH, nil, kM, &eWkeH)
+var s6rQO = f("key", &pString, nil, nil, ks, &e6rQO)
+var scQKs = f("value", &iVwfc, nil, nil, kT, &ecQKs)
+var soMKc = s(&ioMKc, &moMKc, nil, ke, &eoMKc)
+var sS0YY = f("USER", &pUnit, nil, nil, kT, &eS0YY)
+var sB4qi = f("REPLICATION", &pUnit, nil, nil, kT, &eB4qi)
+var sYrQK = f("TTL", &pUnit, nil, nil, kT, &eYrQK)
+var s9XKP = s(&i9XKP, &m9XKP, nil, kT, &e9XKP)
+var s5cs3 = f("eventVersion", &pString, nil, nil, ks, &e5cs3)
+var svWlz = f("createdAt", &iLagr, nil, nil, kt, &evWlz)
+var su4Yd = f("origin", &ioMKc, &moMKc, nil, ke, &eu4Yd)
+var spGUd = f("partitionKeys", &i5c0z, &m5c0z, nil, kM, &epGUd)
+var saEBa = f("clusteringKeys", &i5c0z, &m5c0z, nil, kM, &eaEBa)
+var sfyeD = f("newImage", &iEBkM, &mEBkM, nil, kT, &efyeD)
+var sFf1G = f("oldImage", &iEBkM, &mEBkM, nil, kT, &eFf1G)
+var sFqqr = f("sequenceNumber", &iumV2, nil, nil, ks, &eFqqr)
+var sxGZd = s(&ixGZd, &mxGZd, nil, kL, &exGZd)
+var sTb3M = f("member", &i9XKP, &m9XKP, nil, kT, &eTb3M)
+var svunP = s(&ivunP, &mvunP, &t3, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sumV2 = s(&iumV2, nil, nil, ks, &eumV2)
+var stMnQ = s(&itMnQ, &mtMnQ, nil, kT, &etMnQ)
+var sWdtp = f("startingSequenceNumber", &iumV2, nil, nil, ks, &eWdtp)
+var ssMfL = f("endingSequenceNumber", &iumV2, nil, nil, ks, &esMfL)
+var sabN7 = s(&iabN7, &mabN7, nil, kT, &eabN7)
+var s6r17 = f("shardId", &ilDWB, nil, nil, ks, &e6r17)
+var s5tIK = f("sequenceNumberRange", &itMnQ, &mtMnQ, nil, kT, &e5tIK)
+var sRCQC = f("parentShardIds", &iFK1X, &mFK1X, nil, kL, &eRCQC)
+var sIv25 = s(&iIv25, &mIv25, nil, kL, &eIv25)
+var s8yeq = f("member", &iabN7, &mabN7, nil, kT, &e8yeq)
+var scQHN = s(&icQHN, &mcQHN, nil, kT, &ecQHN)
+var sTWjt = f("type", &i11sW, &m11sW, nil, ke, &eTWjt)
+var suDQw = f("shardId", &ilDWB, nil, nil, ks, &euDQw)
+var s11sW = s(&i11sW, &m11sW, nil, ke, &e11sW)
+var sKfto = f("CHILD_SHARDS", &pUnit, nil, nil, kT, &eKfto)
+var slDWB = s(&ilDWB, nil, nil, ks, &elDWB)
+var sFK1X = s(&iFK1X, &mFK1X, nil, kL, &eFK1X)
+var sJWEW = f("member", &ilDWB, nil, nil, ks, &eJWEW)
+var sgD4z = s(&igD4z, nil, nil, ks, &egD4z)
+var s4Sjp = s(&i4Sjp, nil, nil, ks, &e4Sjp)
+var su8nS = s(&iu8nS, &mu8nS, nil, ke, &eu8nS)
+var s9Miw = f("TRIM_HORIZON", &pUnit, nil, nil, kT, &e9Miw)
+var sJpqr = f("LATEST", &pUnit, nil, nil, kT, &eJpqr)
+var sqUe2 = f("AT_SEQUENCE_NUMBER", &pUnit, nil, nil, kT, &eqUe2)
+var sNNdN = f("AFTER_SEQUENCE_NUMBER", &pUnit, nil, nil, kT, &eNNdN)
+var s9qRu = s(&i9qRu, &m9qRu, nil, kT, &e9qRu)
+var sdoSj = f("streamArn", &iUMww, nil, nil, ks, &edoSj)
+var sSJ2X = f("keyspaceName", &iRyQS, nil, nil, ks, &eSJ2X)
+var sPTS1 = f("tableName", &iOEXD, nil, nil, ks, &ePTS1)
+var sSCby = f("streamLabel", &pString, nil, nil, ks, &eSCby)
+var sUMww = s(&iUMww, nil, nil, ks, &eUMww)
+var snR2k = s(&inR2k, nil, nil, ks, &enR2k)
+var sWK4S = s(&iWK4S, &mWK4S, nil, kL, &eWK4S)
+var sYrTe = f("member", &i9qRu, &m9qRu, nil, kT, &eYrTe)
+var ssRad = s(&isRad, &msRad, nil, ke, &esRad)
+var sglGe = f("ENABLING", &pUnit, nil, nil, kT, &eglGe)
+var sJz5y = f("ENABLED", &pUnit, nil, nil, kT, &eJz5y)
+var sRvue = f("DISABLING", &pUnit, nil, nil, kT, &eRvue)
+var s8v6H = f("DISABLED", &pUnit, nil, nil, kT, &e8v6H)
+var szgmS = s(&izgmS, &mzgmS, nil, ke, &ezgmS)
+var sEjSv = f("NEW_IMAGE", &pUnit, nil, nil, kT, &eEjSv)
+var sSXpr = f("OLD_IMAGE", &pUnit, nil, nil, kT, &eSXpr)
+var svicr = f("NEW_AND_OLD_IMAGES", &pUnit, nil, nil, kT, &evicr)
+var sbTag = f("KEYS_ONLY", &pUnit, nil, nil, kT, &ebTag)
+var sOEXD = s(&iOEXD, nil, nil, ks, &eOEXD)
+var sOkKV = s(&iOkKV, &mOkKV, &t4, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var sOfYK = s(&iOfYK, &mOfYK, &t5, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var sSqsV = f("errorCode", &iHMxw, &mHMxw, nil, ke, &eSqsV)
+var sHMxw = s(&iHMxw, &mHMxw, nil, ke, &eHMxw)
+var s2GGL = f("InvalidFormat", &pUnit, nil, nil, kT, &e2GGL)
+var skiiE = f("TrimmedDataAccess", &pUnit, nil, nil, kT, &ekiiE)
+var sYUz3 = f("ExpiredIterator", &pUnit, nil, nil, kT, &eYUz3)
+var s3rxL = f("ExpiredNextToken", &pUnit, nil, nil, kT, &e3rxL)
+var sb49I = s(&ib49I, &mb49I, nil, kT, &eb49I)
+var sHXT4 = f("shardIterator", &i4Sjp, nil, nil, ks, &eHXT4)
+var svOa3 = f("maxResults", &pInteger, nil, nil, ki, &evOa3)
+var stajL = s(&itajL, &mtajL, nil, kT, &etajL)
+var s1vYE = f("changeRecords", &ixGZd, &mxGZd, nil, kL, &e1vYE)
+var sScXp = f("nextShardIterator", &i4Sjp, nil, nil, ks, &eScXp)
+var s2iUw = f("iteratorDescription", &i3g7A, &m3g7A, nil, kT, &e2iUw)
+var s4Ain = s(&i4Ain, &m4Ain, nil, kT, &e4Ain)
+var sv36S = f("streamArn", &iUMww, nil, nil, ks, &ev36S)
+var s875H = f("shardId", &ilDWB, nil, nil, ks, &e875H)
+var sdkPV = f("shardIteratorType", &iu8nS, &mu8nS, nil, ke, &edkPV)
+var sEot8 = f("sequenceNumber", &iumV2, nil, nil, ks, &eEot8)
+var sfQG1 = s(&ifQG1, &mfQG1, nil, kT, &efQG1)
+var sf7XE = f("shardIterator", &i4Sjp, nil, nil, ks, &ef7XE)
+var s6IWa = s(&i6IWa, &m6IWa, nil, kT, &e6IWa)
+var ssKOC = f("streamArn", &iUMww, nil, nil, ks, &esKOC)
+var sfiey = f("maxResults", &pInteger, nil, nil, ki, &efiey)
+var sTsxo = f("shardFilter", &icQHN, &mcQHN, nil, kT, &eTsxo)
+var s5vUF = f("nextToken", &igD4z, nil, nil, ks, &e5vUF)
+var snCB7 = s(&inCB7, &mnCB7, nil, kT, &enCB7)
+var sMGZS = f("streamArn", &iUMww, nil, nil, ks, &eMGZS)
+var svso1 = f("streamLabel", &pString, nil, nil, ks, &evso1)
+var srhsD = f("streamStatus", &isRad, &msRad, nil, ke, &erhsD)
+var sHdmN = f("streamViewType", &izgmS, &mzgmS, nil, ke, &eHdmN)
+var ssk8U = f("creationRequestDateTime", &iLagr, nil, nil, kt, &esk8U)
+var sp638 = f("keyspaceName", &iRyQS, nil, nil, ks, &ep638)
+var suAXG = f("tableName", &iOEXD, nil, nil, ks, &euAXG)
+var sw65F = f("shards", &iIv25, &mIv25, nil, kL, &ew65F)
+var stKmD = f("nextToken", &igD4z, nil, nil, ks, &etKmD)
+var sbjUf = s(&ibjUf, &mbjUf, nil, kT, &ebjUf)
+var sKpB3 = f("keyspaceName", &iRyQS, nil, nil, ks, &eKpB3)
+var s7u91 = f("tableName", &iOEXD, nil, nil, ks, &e7u91)
+var sWKCd = f("maxResults", &pInteger, nil, nil, ki, &eWKCd)
+var silc6 = f("nextToken", &inR2k, nil, nil, ks, &eilc6)
+var sBdgZ = s(&iBdgZ, &mBdgZ, nil, kT, &eBdgZ)
+var sBIsL = f("streams", &iWK4S, &mWK4S, nil, kL, &eBIsL)
+var splFt = f("nextToken", &inR2k, nil, nil, ks, &eplFt)
+
+// Members of recursive shapes would make the variables' initializers refer to
+// each other in a cycle, which Go rejects, so they are completed here.
+func init() {
+	sCEhg = f("member", &iVwfc, &mVwfc, nil, kT, &eCEhg)
+	szrSk = f("key", &izYBu, &mzYBu, nil, kU, &ezrSk)
+	srtkM = f("value", &izYBu, &mzYBu, nil, kU, &ertkM)
+	scQKs = f("value", &iVwfc, &mVwfc, nil, kT, &ecQKs)
+}
+
+var GetRecords = &szZcx
+
+var GetShardIterator = &svonl
+
+var GetStream = &s2nRY
+
+var ListStreams = &sgfaK
+
+var _KeyspacesStreams = &sO3qT
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _Date = &sLagr
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var IteratorDescription = &s3g7A
+var IteratorDescription_iteratorPosition = &sWmwE
+
+var IteratorPosition = &sJ4bX
+var IteratorPosition_AT_TIP = &sdcNK
+var IteratorPosition_BEHIND_TIP = &sPAgA
+
+var _KeyspaceName = &sRyQS
+
+var KeyspacesCell = &sVwfc
+var KeyspacesCell_value = &sShbg
+var KeyspacesCell_metadata = &s65oy
+
+var _KeyspacesCellList = &sK0QI
+var _KeyspacesCellList_member = &sCEhg
+
+var _KeyspacesCellMap = &s2VJ4
+var _KeyspacesCellMap_member = &sIS4w
+
+var KeyspacesCellMapDefinition = &s2ilI
+var KeyspacesCellMapDefinition_key = &szrSk
+var KeyspacesCellMapDefinition_value = &srtkM
+var KeyspacesCellMapDefinition_metadata = &sVvUx
+
+var _KeyspacesCells = &sJDF0
+var _KeyspacesCells_key = &sMs7d
+var _KeyspacesCells_value = &shtOt
+
+var KeyspacesCellValue = &szYBu
+var KeyspacesCellValue_asciiT = &sBhlR
+var KeyspacesCellValue_bigintT = &sDhmR
+var KeyspacesCellValue_blobT = &ssv9H
+var KeyspacesCellValue_boolT = &sT6Wx
+var KeyspacesCellValue_counterT = &slCBL
+var KeyspacesCellValue_dateT = &stPjN
+var KeyspacesCellValue_decimalT = &snVT7
+var KeyspacesCellValue_doubleT = &sjfwZ
+var KeyspacesCellValue_durationT = &sfCZw
+var KeyspacesCellValue_floatT = &sWIS0
+var KeyspacesCellValue_inetT = &sSG83
+var KeyspacesCellValue_intT = &sKl0R
+var KeyspacesCellValue_listT = &stxwM
+var KeyspacesCellValue_mapT = &sHsUZ
+var KeyspacesCellValue_setT = &sLd3k
+var KeyspacesCellValue_smallintT = &sC1fN
+var KeyspacesCellValue_textT = &sTOUg
+var KeyspacesCellValue_timeT = &s8909
+var KeyspacesCellValue_timestampT = &sU1OS
+var KeyspacesCellValue_timeuuidT = &soXRI
+var KeyspacesCellValue_tinyintT = &sHQEc
+var KeyspacesCellValue_tupleT = &soZZl
+var KeyspacesCellValue_uuidT = &sfsTx
+var KeyspacesCellValue_varcharT = &s5880
+var KeyspacesCellValue_varintT = &sGYIl
+var KeyspacesCellValue_udtT = &sEgjw
+
+var _KeyspacesKeysMap = &s5c0z
+var _KeyspacesKeysMap_key = &s0ExD
+var _KeyspacesKeysMap_value = &sFraU
+
+var KeyspacesMetadata = &srr2u
+var KeyspacesMetadata_expirationTime = &sEukz
+var KeyspacesMetadata_writeTime = &sFqVF
+
+var KeyspacesRow = &sEBkM
+var KeyspacesRow_valueCells = &shWoV
+var KeyspacesRow_staticCells = &sl0IE
+var KeyspacesRow_rowMetadata = &seaGv
+
+var _KeyspacesUdtMap = &sWkeH
+var _KeyspacesUdtMap_key = &s6rQO
+var _KeyspacesUdtMap_value = &scQKs
+
+var OriginType = &soMKc
+var OriginType_USER = &sS0YY
+var OriginType_REPLICATION = &sB4qi
+var OriginType_TTL = &sYrQK
+
+var Record = &s9XKP
+var Record_eventVersion = &s5cs3
+var Record_createdAt = &svWlz
+var Record_origin = &su4Yd
+var Record_partitionKeys = &spGUd
+var Record_clusteringKeys = &saEBa
+var Record_newImage = &sfyeD
+var Record_oldImage = &sFf1G
+var Record_sequenceNumber = &sFqqr
+
+var _RecordList = &sxGZd
+var _RecordList_member = &sTb3M
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var _SequenceNumber = &sumV2
+
+var SequenceNumberRange = &stMnQ
+var SequenceNumberRange_startingSequenceNumber = &sWdtp
+var SequenceNumberRange_endingSequenceNumber = &ssMfL
+
+var Shard = &sabN7
+var Shard_shardId = &s6r17
+var Shard_sequenceNumberRange = &s5tIK
+var Shard_parentShardIds = &sRCQC
+
+var _ShardDescriptionList = &sIv25
+var _ShardDescriptionList_member = &s8yeq
+
+var ShardFilter = &scQHN
+var ShardFilter_type = &sTWjt
+var ShardFilter_shardId = &suDQw
+
+var ShardFilterType = &s11sW
+var ShardFilterType_CHILD_SHARDS = &sKfto
+
+var _ShardId = &slDWB
+
+var _ShardIdList = &sFK1X
+var _ShardIdList_member = &sJWEW
+
+var _ShardIdToken = &sgD4z
+
+var _ShardIterator = &s4Sjp
+
+var ShardIteratorType = &su8nS
+var ShardIteratorType_TRIM_HORIZON = &s9Miw
+var ShardIteratorType_LATEST = &sJpqr
+var ShardIteratorType_AT_SEQUENCE_NUMBER = &sqUe2
+var ShardIteratorType_AFTER_SEQUENCE_NUMBER = &sNNdN
+
+var Stream = &s9qRu
+var Stream_streamArn = &sdoSj
+var Stream_keyspaceName = &sSJ2X
+var Stream_tableName = &sPTS1
+var Stream_streamLabel = &sSCby
+
+var _StreamArn = &sUMww
+
+var _StreamArnToken = &snR2k
+
+var _StreamList = &sWK4S
+var _StreamList_member = &sYrTe
+
+var StreamStatus = &ssRad
+var StreamStatus_ENABLING = &sglGe
+var StreamStatus_ENABLED = &sJz5y
+var StreamStatus_DISABLING = &sRvue
+var StreamStatus_DISABLED = &s8v6H
+
+var StreamViewType = &szgmS
+var StreamViewType_NEW_IMAGE = &sEjSv
+var StreamViewType_OLD_IMAGE = &sSXpr
+var StreamViewType_NEW_AND_OLD_IMAGES = &svicr
+var StreamViewType_KEYS_ONLY = &sbTag
+
+var _TableName = &sOEXD
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_errorCode = &sSqsV
+
+var ValidationExceptionType = &sHMxw
+var ValidationExceptionType_InvalidFormat = &s2GGL
+var ValidationExceptionType_TrimmedDataAccess = &skiiE
+var ValidationExceptionType_ExpiredIterator = &sYUz3
+var ValidationExceptionType_ExpiredNextToken = &s3rxL
+
+var GetRecordsInput = &sb49I
+var GetRecordsInput_shardIterator = &sHXT4
+var GetRecordsInput_maxResults = &svOa3
+
+var GetRecordsOutput = &stajL
+var GetRecordsOutput_changeRecords = &s1vYE
+var GetRecordsOutput_nextShardIterator = &sScXp
+var GetRecordsOutput_iteratorDescription = &s2iUw
+
+var GetShardIteratorInput = &s4Ain
+var GetShardIteratorInput_streamArn = &sv36S
+var GetShardIteratorInput_shardId = &s875H
+var GetShardIteratorInput_shardIteratorType = &sdkPV
+var GetShardIteratorInput_sequenceNumber = &sEot8
+
+var GetShardIteratorOutput = &sfQG1
+var GetShardIteratorOutput_shardIterator = &sf7XE
+
+var GetStreamInput = &s6IWa
+var GetStreamInput_streamArn = &ssKOC
+var GetStreamInput_maxResults = &sfiey
+var GetStreamInput_shardFilter = &sTsxo
+var GetStreamInput_nextToken = &s5vUF
+
+var GetStreamOutput = &snCB7
+var GetStreamOutput_streamArn = &sMGZS
+var GetStreamOutput_streamLabel = &svso1
+var GetStreamOutput_streamStatus = &srhsD
+var GetStreamOutput_streamViewType = &sHdmN
+var GetStreamOutput_creationRequestDateTime = &ssk8U
+var GetStreamOutput_keyspaceName = &sp638
+var GetStreamOutput_tableName = &suAXG
+var GetStreamOutput_shards = &sw65F
+var GetStreamOutput_nextToken = &stKmD
+
+var ListStreamsInput = &sbjUf
+var ListStreamsInput_keyspaceName = &sKpB3
+var ListStreamsInput_tableName = &s7u91
+var ListStreamsInput_maxResults = &sWKCd
+var ListStreamsInput_nextToken = &silc6
+
+var ListStreamsOutput = &sBdgZ
+var ListStreamsOutput_streams = &sBIsL
+var ListStreamsOutput_nextToken = &splFt
+
+var KeyspacesStreams = &smithy.ServiceSchema{Schema: &sO3qT, Version: "2024-09-09"}

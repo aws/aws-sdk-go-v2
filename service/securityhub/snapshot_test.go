@@ -230,6 +230,18 @@ func TestCheckSnapshot_BatchUpdateStandardsControlAssociations(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CancelExportJobV2(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CancelExportJobV2(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CancelExportJobV2")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_CreateActionTarget(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateActionTarget(context.Background(), nil, func(o *Options) {
@@ -854,6 +866,18 @@ func TestCheckSnapshot_GetEnabledStandards(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetExportJobV2(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetExportJobV2(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetExportJobV2")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetFindingAggregator(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetFindingAggregator(context.Background(), nil, func(o *Options) {
@@ -998,6 +1022,18 @@ func TestCheckSnapshot_GetRecommendedPolicyV2(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetRemediationsV2(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetRemediationsV2(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetRemediationsV2")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetResourcesStatisticsV2(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetResourcesStatisticsV2(context.Background(), nil, func(o *Options) {
@@ -1039,6 +1075,42 @@ func TestCheckSnapshot_GetSecurityControlDefinition(t *testing.T) {
 	_, err := svc.GetSecurityControlDefinition(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetSecurityControlDefinition")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetSoftwareResourcesV2(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSoftwareResourcesV2(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetSoftwareResourcesV2")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetSoftwareStatisticsV2(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSoftwareStatisticsV2(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetSoftwareStatisticsV2")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetSoftwareV2(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSoftwareV2(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetSoftwareV2")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1147,6 +1219,30 @@ func TestCheckSnapshot_ListEnabledProductsForImport(t *testing.T) {
 	_, err := svc.ListEnabledProductsForImport(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListEnabledProductsForImport")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListExportJobsV2(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListExportJobsV2(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListExportJobsV2")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListExposuresByRemediationV2(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListExposuresByRemediationV2(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListExposuresByRemediationV2")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1279,6 +1375,18 @@ func TestCheckSnapshot_StartConfigurationPolicyDisassociation(t *testing.T) {
 	_, err := svc.StartConfigurationPolicyDisassociation(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "StartConfigurationPolicyDisassociation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_StartExportJobV2(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartExportJobV2(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "StartExportJobV2")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1447,6 +1555,18 @@ func TestCheckSnapshot_UpdateSecurityHubConfiguration(t *testing.T) {
 	_, err := svc.UpdateSecurityHubConfiguration(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "UpdateSecurityHubConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateSecurityHubV2(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateSecurityHubV2(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateSecurityHubV2")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1626,6 +1746,18 @@ func TestUpdateSnapshot_BatchUpdateStandardsControlAssociations(t *testing.T) {
 	_, err := svc.BatchUpdateStandardsControlAssociations(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "BatchUpdateStandardsControlAssociations")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CancelExportJobV2(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CancelExportJobV2(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CancelExportJobV2")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2257,6 +2389,18 @@ func TestUpdateSnapshot_GetEnabledStandards(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetExportJobV2(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetExportJobV2(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetExportJobV2")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetFindingAggregator(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetFindingAggregator(context.Background(), nil, func(o *Options) {
@@ -2401,6 +2545,18 @@ func TestUpdateSnapshot_GetRecommendedPolicyV2(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetRemediationsV2(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetRemediationsV2(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetRemediationsV2")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetResourcesStatisticsV2(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetResourcesStatisticsV2(context.Background(), nil, func(o *Options) {
@@ -2442,6 +2598,42 @@ func TestUpdateSnapshot_GetSecurityControlDefinition(t *testing.T) {
 	_, err := svc.GetSecurityControlDefinition(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetSecurityControlDefinition")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetSoftwareResourcesV2(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSoftwareResourcesV2(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetSoftwareResourcesV2")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetSoftwareStatisticsV2(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSoftwareStatisticsV2(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetSoftwareStatisticsV2")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetSoftwareV2(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSoftwareV2(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetSoftwareV2")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2550,6 +2742,30 @@ func TestUpdateSnapshot_ListEnabledProductsForImport(t *testing.T) {
 	_, err := svc.ListEnabledProductsForImport(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListEnabledProductsForImport")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListExportJobsV2(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListExportJobsV2(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListExportJobsV2")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListExposuresByRemediationV2(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListExposuresByRemediationV2(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListExposuresByRemediationV2")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2682,6 +2898,18 @@ func TestUpdateSnapshot_StartConfigurationPolicyDisassociation(t *testing.T) {
 	_, err := svc.StartConfigurationPolicyDisassociation(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "StartConfigurationPolicyDisassociation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_StartExportJobV2(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartExportJobV2(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "StartExportJobV2")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2850,6 +3078,18 @@ func TestUpdateSnapshot_UpdateSecurityHubConfiguration(t *testing.T) {
 	_, err := svc.UpdateSecurityHubConfiguration(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateSecurityHubConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateSecurityHubV2(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateSecurityHubV2(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateSecurityHubV2")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

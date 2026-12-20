@@ -107,6 +107,102 @@ func serdeRespClient(status int, header http.Header, body []byte) *Client {
 		},
 	})
 }
+func TestCheckResponseSnapshot_CreateVoice(t *testing.T) {
+	want := &CreateVoiceOutput{
+		Voice: &types.Voice{
+			Arn:          ptr.String("__Arn__"),
+			Gender:       types.Gender("Female"),
+			Id:           types.VoiceId("Aditi"),
+			LanguageCode: types.LanguageCode("arb"),
+			LanguageName: ptr.String("__LanguageName__"),
+			Name:         ptr.String("__Name__"),
+			Origin:       types.VoiceOrigin("aws"),
+			Status:       types.VoiceStatus("pending"),
+			StatusReason: ptr.String("__StatusReason__"),
+			AdditionalLanguageCodes: []types.LanguageCode{
+				types.LanguageCode("arb"),
+				types.LanguageCode("arb"),
+			},
+			SupportedEngines: []types.Engine{
+				types.Engine("standard"),
+				types.Engine("standard"),
+			},
+			VoiceCreationData: &types.VoiceCreationData{
+				Recordings: []types.Recording{
+					{
+						Format: types.AudioFormat("wav"),
+						Data: &types.RecordingData{
+							S3Url: ptr.String("__S3Url__"),
+							Bytes: []byte("blob"),
+						},
+					},
+					{
+						Format: types.AudioFormat("wav"),
+						Data: &types.RecordingData{
+							S3Url: ptr.String("__S3Url__"),
+							Bytes: []byte("blob"),
+						},
+					},
+				},
+			},
+			CustomerManagedEncryption: &types.CustomerManagedEncryption{
+				KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				EncryptionContext: map[string]string{
+					"key0": "__Value__",
+				},
+			},
+			CreationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateVoice.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateVoice(context.Background(), &CreateVoiceInput{
+		Name:          ptr.String("__Name__"),
+		LanguageCode:  types.CustomVoiceLanguageCode("de-DE"),
+		TermsAccepted: true,
+		VoiceCreationData: &types.VoiceCreationData{
+			Recordings: []types.Recording{
+				{
+					Format: types.AudioFormat("wav"),
+					Data: &types.RecordingData{
+						S3Url: ptr.String("__S3Url__"),
+						Bytes: []byte("blob"),
+					},
+				},
+				{
+					Format: types.AudioFormat("wav"),
+					Data: &types.RecordingData{
+						S3Url: ptr.String("__S3Url__"),
+						Bytes: []byte("blob"),
+					},
+				},
+			},
+		},
+		CustomerManagedEncryption: &types.CustomerManagedEncryption{
+			KmsKeyArn: ptr.String("__KmsKeyArn__"),
+			EncryptionContext: map[string]string{
+				"key0": "__Value__",
+			},
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateVoice.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DeleteLexicon(t *testing.T) {
 	want := &DeleteLexiconOutput{}
 	status, header, body, err := serdeRespReadSnapshot("DeleteLexicon.response")
@@ -128,15 +224,40 @@ func TestCheckResponseSnapshot_DeleteLexicon(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DeleteVoice(t *testing.T) {
+	want := &DeleteVoiceOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteVoice.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteVoice(context.Background(), &DeleteVoiceInput{
+		VoiceId: ptr.String("__VoiceId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteVoice.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DescribeVoices(t *testing.T) {
 	want := &DescribeVoicesOutput{
 		Voices: []types.Voice{
 			{
+				Arn:          ptr.String("__Arn__"),
 				Gender:       types.Gender("Female"),
 				Id:           types.VoiceId("Aditi"),
 				LanguageCode: types.LanguageCode("arb"),
 				LanguageName: ptr.String("__LanguageName__"),
 				Name:         ptr.String("__Name__"),
+				Origin:       types.VoiceOrigin("aws"),
+				Status:       types.VoiceStatus("pending"),
+				StatusReason: ptr.String("__StatusReason__"),
 				AdditionalLanguageCodes: []types.LanguageCode{
 					types.LanguageCode("arb"),
 					types.LanguageCode("arb"),
@@ -145,13 +266,42 @@ func TestCheckResponseSnapshot_DescribeVoices(t *testing.T) {
 					types.Engine("standard"),
 					types.Engine("standard"),
 				},
+				VoiceCreationData: &types.VoiceCreationData{
+					Recordings: []types.Recording{
+						{
+							Format: types.AudioFormat("wav"),
+							Data: &types.RecordingData{
+								S3Url: ptr.String("__S3Url__"),
+								Bytes: []byte("blob"),
+							},
+						},
+						{
+							Format: types.AudioFormat("wav"),
+							Data: &types.RecordingData{
+								S3Url: ptr.String("__S3Url__"),
+								Bytes: []byte("blob"),
+							},
+						},
+					},
+				},
+				CustomerManagedEncryption: &types.CustomerManagedEncryption{
+					KmsKeyArn: ptr.String("__KmsKeyArn__"),
+					EncryptionContext: map[string]string{
+						"key0": "__Value__",
+					},
+				},
+				CreationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 			{
+				Arn:          ptr.String("__Arn__"),
 				Gender:       types.Gender("Female"),
 				Id:           types.VoiceId("Aditi"),
 				LanguageCode: types.LanguageCode("arb"),
 				LanguageName: ptr.String("__LanguageName__"),
 				Name:         ptr.String("__Name__"),
+				Origin:       types.VoiceOrigin("aws"),
+				Status:       types.VoiceStatus("pending"),
+				StatusReason: ptr.String("__StatusReason__"),
 				AdditionalLanguageCodes: []types.LanguageCode{
 					types.LanguageCode("arb"),
 					types.LanguageCode("arb"),
@@ -160,6 +310,31 @@ func TestCheckResponseSnapshot_DescribeVoices(t *testing.T) {
 					types.Engine("standard"),
 					types.Engine("standard"),
 				},
+				VoiceCreationData: &types.VoiceCreationData{
+					Recordings: []types.Recording{
+						{
+							Format: types.AudioFormat("wav"),
+							Data: &types.RecordingData{
+								S3Url: ptr.String("__S3Url__"),
+								Bytes: []byte("blob"),
+							},
+						},
+						{
+							Format: types.AudioFormat("wav"),
+							Data: &types.RecordingData{
+								S3Url: ptr.String("__S3Url__"),
+								Bytes: []byte("blob"),
+							},
+						},
+					},
+				},
+				CustomerManagedEncryption: &types.CustomerManagedEncryption{
+					KmsKeyArn: ptr.String("__KmsKeyArn__"),
+					EncryptionContext: map[string]string{
+						"key0": "__Value__",
+					},
+				},
+				CreationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -262,6 +437,72 @@ func TestCheckResponseSnapshot_GetSpeechSynthesisTask(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetSpeechSynthesisTask.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetVoice(t *testing.T) {
+	want := &GetVoiceOutput{
+		Voice: &types.Voice{
+			Arn:          ptr.String("__Arn__"),
+			Gender:       types.Gender("Female"),
+			Id:           types.VoiceId("Aditi"),
+			LanguageCode: types.LanguageCode("arb"),
+			LanguageName: ptr.String("__LanguageName__"),
+			Name:         ptr.String("__Name__"),
+			Origin:       types.VoiceOrigin("aws"),
+			Status:       types.VoiceStatus("pending"),
+			StatusReason: ptr.String("__StatusReason__"),
+			AdditionalLanguageCodes: []types.LanguageCode{
+				types.LanguageCode("arb"),
+				types.LanguageCode("arb"),
+			},
+			SupportedEngines: []types.Engine{
+				types.Engine("standard"),
+				types.Engine("standard"),
+			},
+			VoiceCreationData: &types.VoiceCreationData{
+				Recordings: []types.Recording{
+					{
+						Format: types.AudioFormat("wav"),
+						Data: &types.RecordingData{
+							S3Url: ptr.String("__S3Url__"),
+							Bytes: []byte("blob"),
+						},
+					},
+					{
+						Format: types.AudioFormat("wav"),
+						Data: &types.RecordingData{
+							S3Url: ptr.String("__S3Url__"),
+							Bytes: []byte("blob"),
+						},
+					},
+				},
+			},
+			CustomerManagedEncryption: &types.CustomerManagedEncryption{
+				KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				EncryptionContext: map[string]string{
+					"key0": "__Value__",
+				},
+			},
+			CreationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetVoice.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetVoice(context.Background(), &GetVoiceInput{
+		VoiceId: ptr.String("__VoiceId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetVoice.response", err)
 	}
 }
 
@@ -385,6 +626,31 @@ func TestCheckResponseSnapshot_ListSpeechSynthesisTasks(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListTagsForResource(t *testing.T) {
+	want := &ListTagsForResourceOutput{
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListTagsForResource.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListTagsForResource(context.Background(), &ListTagsForResourceInput{
+		ResourceArn: ptr.String("__ResourceArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListTagsForResource.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_PutLexicon(t *testing.T) {
 	want := &PutLexiconOutput{}
 	status, header, body, err := serdeRespReadSnapshot("PutLexicon.response")
@@ -398,6 +664,9 @@ func TestCheckResponseSnapshot_PutLexicon(t *testing.T) {
 	got, err := svc.PutLexicon(context.Background(), &PutLexiconInput{
 		Name:    ptr.String("__Name__"),
 		Content: ptr.String("__Content__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -512,6 +781,141 @@ func TestCheckResponseSnapshot_SynthesizeSpeech(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_TagResource(t *testing.T) {
+	want := &TagResourceOutput{}
+	status, header, body, err := serdeRespReadSnapshot("TagResource.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.TagResource(context.Background(), &TagResourceInput{
+		ResourceArn: ptr.String("__ResourceArn__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "TagResource.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UntagResource(t *testing.T) {
+	want := &UntagResourceOutput{}
+	status, header, body, err := serdeRespReadSnapshot("UntagResource.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UntagResource(context.Background(), &UntagResourceInput{
+		ResourceArn: ptr.String("__ResourceArn__"),
+		TagKeys: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UntagResource.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
+	want := &types.AccessDeniedException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("AccessDeniedException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreateVoice(context.Background(), &CreateVoiceInput{
+		Name:          ptr.String("__Name__"),
+		LanguageCode:  types.CustomVoiceLanguageCode("de-DE"),
+		TermsAccepted: true,
+		VoiceCreationData: &types.VoiceCreationData{
+			Recordings: []types.Recording{
+				{
+					Format: types.AudioFormat("wav"),
+					Data: &types.RecordingData{
+						S3Url: ptr.String("__S3Url__"),
+						Bytes: []byte("blob"),
+					},
+				},
+				{
+					Format: types.AudioFormat("wav"),
+					Data: &types.RecordingData{
+						S3Url: ptr.String("__S3Url__"),
+						Bytes: []byte("blob"),
+					},
+				},
+			},
+		},
+		CustomerManagedEncryption: &types.CustomerManagedEncryption{
+			KmsKeyArn: ptr.String("__KmsKeyArn__"),
+			EncryptionContext: map[string]string{
+				"key0": "__Value__",
+			},
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.AccessDeniedException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.AccessDeniedException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "AccessDeniedException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_ConflictException(t *testing.T) {
+	want := &types.ConflictException{
+		Message:      ptr.String("__Message__"),
+		ResourceId:   ptr.String("__ResourceId__"),
+		ResourceType: types.ResourceType("lexicon"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ConflictException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.DeleteVoice(context.Background(), &DeleteVoiceInput{
+		VoiceId: ptr.String("__VoiceId__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.ConflictException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.ConflictException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "ConflictException.error", err)
+	}
+}
+
 func TestCheckResponseSnapshot_Error_EngineNotSupportedException(t *testing.T) {
 	want := &types.EngineNotSupportedException{
 		Message: ptr.String("__Message__"),
@@ -571,6 +975,9 @@ func TestCheckResponseSnapshot_Error_InvalidLexiconException(t *testing.T) {
 	_, opErr := svc.PutLexicon(context.Background(), &PutLexiconInput{
 		Name:    ptr.String("__Name__"),
 		Content: ptr.String("__Content__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -834,6 +1241,63 @@ func TestCheckResponseSnapshot_Error_InvalidSsmlException(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_Error_InvalidTagParameterException(t *testing.T) {
+	want := &types.InvalidTagParameterException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("InvalidTagParameterException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreateVoice(context.Background(), &CreateVoiceInput{
+		Name:          ptr.String("__Name__"),
+		LanguageCode:  types.CustomVoiceLanguageCode("de-DE"),
+		TermsAccepted: true,
+		VoiceCreationData: &types.VoiceCreationData{
+			Recordings: []types.Recording{
+				{
+					Format: types.AudioFormat("wav"),
+					Data: &types.RecordingData{
+						S3Url: ptr.String("__S3Url__"),
+						Bytes: []byte("blob"),
+					},
+				},
+				{
+					Format: types.AudioFormat("wav"),
+					Data: &types.RecordingData{
+						S3Url: ptr.String("__S3Url__"),
+						Bytes: []byte("blob"),
+					},
+				},
+			},
+		},
+		CustomerManagedEncryption: &types.CustomerManagedEncryption{
+			KmsKeyArn: ptr.String("__KmsKeyArn__"),
+			EncryptionContext: map[string]string{
+				"key0": "__Value__",
+			},
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.InvalidTagParameterException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.InvalidTagParameterException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "InvalidTagParameterException.error", err)
+	}
+}
+
 func TestCheckResponseSnapshot_Error_InvalidTaskIdException(t *testing.T) {
 	want := &types.InvalidTaskIdException{
 		Message: ptr.String("__Message__"),
@@ -947,6 +1411,9 @@ func TestCheckResponseSnapshot_Error_LexiconSizeExceededException(t *testing.T) 
 	_, opErr := svc.PutLexicon(context.Background(), &PutLexiconInput{
 		Name:    ptr.String("__Name__"),
 		Content: ptr.String("__Content__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -1019,6 +1486,9 @@ func TestCheckResponseSnapshot_Error_MaxLexemeLengthExceededException(t *testing
 	_, opErr := svc.PutLexicon(context.Background(), &PutLexiconInput{
 		Name:    ptr.String("__Name__"),
 		Content: ptr.String("__Content__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -1047,6 +1517,9 @@ func TestCheckResponseSnapshot_Error_MaxLexiconsNumberExceededException(t *testi
 	_, opErr := svc.PutLexicon(context.Background(), &PutLexiconInput{
 		Name:    ptr.String("__Name__"),
 		Content: ptr.String("__Content__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -1057,6 +1530,35 @@ func TestCheckResponseSnapshot_Error_MaxLexiconsNumberExceededException(t *testi
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("error response snapshot mismatch for %s: %v", "MaxLexiconsNumberExceededException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_ResourceNotFoundException(t *testing.T) {
+	want := &types.ResourceNotFoundException{
+		Message:      ptr.String("__Message__"),
+		ResourceId:   ptr.String("__ResourceId__"),
+		ResourceType: types.ResourceType("lexicon"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ResourceNotFoundException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.DeleteVoice(context.Background(), &DeleteVoiceInput{
+		VoiceId: ptr.String("__VoiceId__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.ResourceNotFoundException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.ResourceNotFoundException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "ResourceNotFoundException.error", err)
 	}
 }
 
@@ -1072,8 +1574,38 @@ func TestCheckResponseSnapshot_Error_ServiceFailureException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.DeleteLexicon(context.Background(), &DeleteLexiconInput{
-		Name: ptr.String("__Name__"),
+	_, opErr := svc.CreateVoice(context.Background(), &CreateVoiceInput{
+		Name:          ptr.String("__Name__"),
+		LanguageCode:  types.CustomVoiceLanguageCode("de-DE"),
+		TermsAccepted: true,
+		VoiceCreationData: &types.VoiceCreationData{
+			Recordings: []types.Recording{
+				{
+					Format: types.AudioFormat("wav"),
+					Data: &types.RecordingData{
+						S3Url: ptr.String("__S3Url__"),
+						Bytes: []byte("blob"),
+					},
+				},
+				{
+					Format: types.AudioFormat("wav"),
+					Data: &types.RecordingData{
+						S3Url: ptr.String("__S3Url__"),
+						Bytes: []byte("blob"),
+					},
+				},
+			},
+		},
+		CustomerManagedEncryption: &types.CustomerManagedEncryption{
+			KmsKeyArn: ptr.String("__KmsKeyArn__"),
+			EncryptionContext: map[string]string{
+				"key0": "__Value__",
+			},
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -1084,6 +1616,65 @@ func TestCheckResponseSnapshot_Error_ServiceFailureException(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("error response snapshot mismatch for %s: %v", "ServiceFailureException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T) {
+	want := &types.ServiceQuotaExceededException{
+		Message:     ptr.String("__Message__"),
+		QuotaCode:   types.QuotaCode("input-stream-inbound-event-timeout"),
+		ServiceCode: types.ServiceCode("polly"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ServiceQuotaExceededException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreateVoice(context.Background(), &CreateVoiceInput{
+		Name:          ptr.String("__Name__"),
+		LanguageCode:  types.CustomVoiceLanguageCode("de-DE"),
+		TermsAccepted: true,
+		VoiceCreationData: &types.VoiceCreationData{
+			Recordings: []types.Recording{
+				{
+					Format: types.AudioFormat("wav"),
+					Data: &types.RecordingData{
+						S3Url: ptr.String("__S3Url__"),
+						Bytes: []byte("blob"),
+					},
+				},
+				{
+					Format: types.AudioFormat("wav"),
+					Data: &types.RecordingData{
+						S3Url: ptr.String("__S3Url__"),
+						Bytes: []byte("blob"),
+					},
+				},
+			},
+		},
+		CustomerManagedEncryption: &types.CustomerManagedEncryption{
+			KmsKeyArn: ptr.String("__KmsKeyArn__"),
+			EncryptionContext: map[string]string{
+				"key0": "__Value__",
+			},
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.ServiceQuotaExceededException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.ServiceQuotaExceededException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "ServiceQuotaExceededException.error", err)
 	}
 }
 
@@ -1202,6 +1793,130 @@ func TestCheckResponseSnapshot_Error_TextLengthExceededException(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_Error_ThrottlingException(t *testing.T) {
+	want := &types.ThrottlingException{
+		Message: ptr.String("__Message__"),
+		ThrottlingReasons: []types.ThrottlingReason{
+			{
+				Reason:   ptr.String("__Reason__"),
+				Resource: ptr.String("__Resource__"),
+			},
+			{
+				Reason:   ptr.String("__Reason__"),
+				Resource: ptr.String("__Resource__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("ThrottlingException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreateVoice(context.Background(), &CreateVoiceInput{
+		Name:          ptr.String("__Name__"),
+		LanguageCode:  types.CustomVoiceLanguageCode("de-DE"),
+		TermsAccepted: true,
+		VoiceCreationData: &types.VoiceCreationData{
+			Recordings: []types.Recording{
+				{
+					Format: types.AudioFormat("wav"),
+					Data: &types.RecordingData{
+						S3Url: ptr.String("__S3Url__"),
+						Bytes: []byte("blob"),
+					},
+				},
+				{
+					Format: types.AudioFormat("wav"),
+					Data: &types.RecordingData{
+						S3Url: ptr.String("__S3Url__"),
+						Bytes: []byte("blob"),
+					},
+				},
+			},
+		},
+		CustomerManagedEncryption: &types.CustomerManagedEncryption{
+			KmsKeyArn: ptr.String("__KmsKeyArn__"),
+			EncryptionContext: map[string]string{
+				"key0": "__Value__",
+			},
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.ThrottlingException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.ThrottlingException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "ThrottlingException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_TooManyTagsException(t *testing.T) {
+	want := &types.TooManyTagsException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("TooManyTagsException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreateVoice(context.Background(), &CreateVoiceInput{
+		Name:          ptr.String("__Name__"),
+		LanguageCode:  types.CustomVoiceLanguageCode("de-DE"),
+		TermsAccepted: true,
+		VoiceCreationData: &types.VoiceCreationData{
+			Recordings: []types.Recording{
+				{
+					Format: types.AudioFormat("wav"),
+					Data: &types.RecordingData{
+						S3Url: ptr.String("__S3Url__"),
+						Bytes: []byte("blob"),
+					},
+				},
+				{
+					Format: types.AudioFormat("wav"),
+					Data: &types.RecordingData{
+						S3Url: ptr.String("__S3Url__"),
+						Bytes: []byte("blob"),
+					},
+				},
+			},
+		},
+		CustomerManagedEncryption: &types.CustomerManagedEncryption{
+			KmsKeyArn: ptr.String("__KmsKeyArn__"),
+			EncryptionContext: map[string]string{
+				"key0": "__Value__",
+			},
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.TooManyTagsException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.TooManyTagsException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "TooManyTagsException.error", err)
+	}
+}
+
 func TestCheckResponseSnapshot_Error_UnsupportedPlsAlphabetException(t *testing.T) {
 	want := &types.UnsupportedPlsAlphabetException{
 		Message: ptr.String("__Message__"),
@@ -1217,6 +1932,9 @@ func TestCheckResponseSnapshot_Error_UnsupportedPlsAlphabetException(t *testing.
 	_, opErr := svc.PutLexicon(context.Background(), &PutLexiconInput{
 		Name:    ptr.String("__Name__"),
 		Content: ptr.String("__Content__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -1245,6 +1963,9 @@ func TestCheckResponseSnapshot_Error_UnsupportedPlsLanguageException(t *testing.
 	_, opErr := svc.PutLexicon(context.Background(), &PutLexiconInput{
 		Name:    ptr.String("__Name__"),
 		Content: ptr.String("__Content__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -1255,5 +1976,73 @@ func TestCheckResponseSnapshot_Error_UnsupportedPlsLanguageException(t *testing.
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("error response snapshot mismatch for %s: %v", "UnsupportedPlsLanguageException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_ValidationException(t *testing.T) {
+	want := &types.ValidationException{
+		Message: ptr.String("__Message__"),
+		Reason:  types.ValidationExceptionReason("unsupportedOperation"),
+		Fields: []types.ValidationExceptionField{
+			{
+				Name:    ptr.String("__Name__"),
+				Message: ptr.String("__Message__"),
+			},
+			{
+				Name:    ptr.String("__Name__"),
+				Message: ptr.String("__Message__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("ValidationException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreateVoice(context.Background(), &CreateVoiceInput{
+		Name:          ptr.String("__Name__"),
+		LanguageCode:  types.CustomVoiceLanguageCode("de-DE"),
+		TermsAccepted: true,
+		VoiceCreationData: &types.VoiceCreationData{
+			Recordings: []types.Recording{
+				{
+					Format: types.AudioFormat("wav"),
+					Data: &types.RecordingData{
+						S3Url: ptr.String("__S3Url__"),
+						Bytes: []byte("blob"),
+					},
+				},
+				{
+					Format: types.AudioFormat("wav"),
+					Data: &types.RecordingData{
+						S3Url: ptr.String("__S3Url__"),
+						Bytes: []byte("blob"),
+					},
+				},
+			},
+		},
+		CustomerManagedEncryption: &types.CustomerManagedEncryption{
+			KmsKeyArn: ptr.String("__KmsKeyArn__"),
+			EncryptionContext: map[string]string{
+				"key0": "__Value__",
+			},
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.ValidationException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.ValidationException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "ValidationException.error", err)
 	}
 }

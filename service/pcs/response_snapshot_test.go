@@ -153,6 +153,26 @@ func TestCheckResponseSnapshot_CreateCluster(t *testing.T) {
 						ParameterValue: ptr.String("__ParameterValue__"),
 					},
 				},
+				JobSubmitPlugins: []types.JobSubmitPlugin{
+					{
+						Name: ptr.String("__Name__"),
+						Type: types.JobSubmitPluginType("STARLARK"),
+						ScriptSource: &types.JobSubmitScriptSource{
+							ScriptLocation: ptr.String("__ScriptLocation__"),
+							S3VersionId:    ptr.String("__S3VersionId__"),
+							Checksum:       ptr.String("__Checksum__"),
+						},
+					},
+					{
+						Name: ptr.String("__Name__"),
+						Type: types.JobSubmitPluginType("STARLARK"),
+						ScriptSource: &types.JobSubmitScriptSource{
+							ScriptLocation: ptr.String("__ScriptLocation__"),
+							S3VersionId:    ptr.String("__S3VersionId__"),
+							Checksum:       ptr.String("__Checksum__"),
+						},
+					},
+				},
 				AuthKey: &types.SlurmAuthKey{
 					SecretArn:     ptr.String("__SecretArn__"),
 					SecretVersion: ptr.String("__SecretVersion__"),
@@ -268,6 +288,26 @@ func TestCheckResponseSnapshot_CreateCluster(t *testing.T) {
 					ParameterValue: ptr.String("__ParameterValue__"),
 				},
 			},
+			JobSubmitPlugins: []types.JobSubmitPlugin{
+				{
+					Name: ptr.String("__Name__"),
+					Type: types.JobSubmitPluginType("STARLARK"),
+					ScriptSource: &types.JobSubmitScriptSource{
+						ScriptLocation: ptr.String("__ScriptLocation__"),
+						S3VersionId:    ptr.String("__S3VersionId__"),
+						Checksum:       ptr.String("__Checksum__"),
+					},
+				},
+				{
+					Name: ptr.String("__Name__"),
+					Type: types.JobSubmitPluginType("STARLARK"),
+					ScriptSource: &types.JobSubmitScriptSource{
+						ScriptLocation: ptr.String("__ScriptLocation__"),
+						S3VersionId:    ptr.String("__S3VersionId__"),
+						Checksum:       ptr.String("__Checksum__"),
+					},
+				},
+			},
 			Accounting: &types.AccountingRequest{
 				DefaultPurgeTimeInDays: ptr.Int32(1),
 				Mode:                   types.AccountingMode("STANDARD"),
@@ -292,6 +332,12 @@ func TestCheckResponseSnapshot_CreateCluster(t *testing.T) {
 func TestCheckResponseSnapshot_CreateComputeNodeGroup(t *testing.T) {
 	want := &CreateComputeNodeGroupOutput{
 		ComputeNodeGroup: &types.ComputeNodeGroup{
+			AmiId: ptr.String("__AmiId__"),
+			SecurityGroupIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			SshKeyName: ptr.String("__SshKeyName__"),
 			Name:       ptr.String("__Name__"),
 			Id:         ptr.String("__Id__"),
 			Arn:        ptr.String("__Arn__"),
@@ -299,12 +345,12 @@ func TestCheckResponseSnapshot_CreateComputeNodeGroup(t *testing.T) {
 			CreatedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			ModifiedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			Status:     types.ComputeNodeGroupStatus("CREATING"),
-			AmiId:      ptr.String("__AmiId__"),
 			SubnetIds: []string{
 				"__Member__",
 				"__Member__",
 			},
-			PurchaseOption: types.PurchaseOption("ONDEMAND"),
+			PurchaseOption:     types.PurchaseOption("ONDEMAND"),
+			LaunchTemplateMode: types.LaunchTemplateMode("CUSTOM"),
 			CustomLaunchTemplate: &types.CustomLaunchTemplate{
 				Id:      ptr.String("__Id__"),
 				Version: ptr.String("__Version__"),
@@ -411,6 +457,18 @@ func TestCheckResponseSnapshot_CreateComputeNodeGroup(t *testing.T) {
 				},
 				ScriptCachingPolicy: types.ScriptCachingPolicy("CACHE_ONCE"),
 			},
+			InstanceHealthChecks: &types.InstanceHealthChecks{
+				HealthMonitoring: &types.HealthMonitoring{
+					Mode:         types.HealthMonitoringMode("NONE"),
+					RepairAction: types.HealthMonitoringRepairAction("AUTO"),
+				},
+				DeepHealthChecks: &types.DeepHealthChecks{
+					OnStart: &types.DeepHealthCheckOnStart{
+						Profile:      types.DeepHealthCheckOnStartProfile("NONE"),
+						RepairAction: types.DeepHealthCheckOnStartRepairAction("AUTO"),
+					},
+				},
+			},
 			ErrorInfo: []types.ErrorInfo{
 				{
 					Code:    ptr.String("__Code__"),
@@ -432,14 +490,20 @@ func TestCheckResponseSnapshot_CreateComputeNodeGroup(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.CreateComputeNodeGroup(context.Background(), &CreateComputeNodeGroupInput{
+		AmiId: ptr.String("__AmiId__"),
+		SecurityGroupIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		SshKeyName:           ptr.String("__SshKeyName__"),
 		ClusterIdentifier:    ptr.String("__ClusterIdentifier__"),
 		ComputeNodeGroupName: ptr.String("__ComputeNodeGroupName__"),
-		AmiId:                ptr.String("__AmiId__"),
 		SubnetIds: []string{
 			"__Member__",
 			"__Member__",
 		},
-		PurchaseOption: types.PurchaseOption("ONDEMAND"),
+		PurchaseOption:     types.PurchaseOption("ONDEMAND"),
+		LaunchTemplateMode: types.LaunchTemplateMode("CUSTOM"),
 		CustomLaunchTemplate: &types.CustomLaunchTemplate{
 			Id:      ptr.String("__Id__"),
 			Version: ptr.String("__Version__"),
@@ -545,6 +609,18 @@ func TestCheckResponseSnapshot_CreateComputeNodeGroup(t *testing.T) {
 				},
 			},
 			ScriptCachingPolicy: types.ScriptCachingPolicy("CACHE_ONCE"),
+		},
+		InstanceHealthChecks: &types.InstanceHealthChecksRequest{
+			HealthMonitoring: &types.HealthMonitoring{
+				Mode:         types.HealthMonitoringMode("NONE"),
+				RepairAction: types.HealthMonitoringRepairAction("AUTO"),
+			},
+			DeepHealthChecks: &types.DeepHealthChecks{
+				OnStart: &types.DeepHealthCheckOnStart{
+					Profile:      types.DeepHealthCheckOnStartProfile("NONE"),
+					RepairAction: types.DeepHealthCheckOnStartRepairAction("AUTO"),
+				},
+			},
 		},
 		ClientToken: ptr.String("__ClientToken__"),
 		Tags: map[string]string{
@@ -759,6 +835,26 @@ func TestCheckResponseSnapshot_GetCluster(t *testing.T) {
 						ParameterValue: ptr.String("__ParameterValue__"),
 					},
 				},
+				JobSubmitPlugins: []types.JobSubmitPlugin{
+					{
+						Name: ptr.String("__Name__"),
+						Type: types.JobSubmitPluginType("STARLARK"),
+						ScriptSource: &types.JobSubmitScriptSource{
+							ScriptLocation: ptr.String("__ScriptLocation__"),
+							S3VersionId:    ptr.String("__S3VersionId__"),
+							Checksum:       ptr.String("__Checksum__"),
+						},
+					},
+					{
+						Name: ptr.String("__Name__"),
+						Type: types.JobSubmitPluginType("STARLARK"),
+						ScriptSource: &types.JobSubmitScriptSource{
+							ScriptLocation: ptr.String("__ScriptLocation__"),
+							S3VersionId:    ptr.String("__S3VersionId__"),
+							Checksum:       ptr.String("__Checksum__"),
+						},
+					},
+				},
 				AuthKey: &types.SlurmAuthKey{
 					SecretArn:     ptr.String("__SecretArn__"),
 					SecretVersion: ptr.String("__SecretVersion__"),
@@ -838,6 +934,12 @@ func TestCheckResponseSnapshot_GetCluster(t *testing.T) {
 func TestCheckResponseSnapshot_GetComputeNodeGroup(t *testing.T) {
 	want := &GetComputeNodeGroupOutput{
 		ComputeNodeGroup: &types.ComputeNodeGroup{
+			AmiId: ptr.String("__AmiId__"),
+			SecurityGroupIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			SshKeyName: ptr.String("__SshKeyName__"),
 			Name:       ptr.String("__Name__"),
 			Id:         ptr.String("__Id__"),
 			Arn:        ptr.String("__Arn__"),
@@ -845,12 +947,12 @@ func TestCheckResponseSnapshot_GetComputeNodeGroup(t *testing.T) {
 			CreatedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			ModifiedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			Status:     types.ComputeNodeGroupStatus("CREATING"),
-			AmiId:      ptr.String("__AmiId__"),
 			SubnetIds: []string{
 				"__Member__",
 				"__Member__",
 			},
-			PurchaseOption: types.PurchaseOption("ONDEMAND"),
+			PurchaseOption:     types.PurchaseOption("ONDEMAND"),
+			LaunchTemplateMode: types.LaunchTemplateMode("CUSTOM"),
 			CustomLaunchTemplate: &types.CustomLaunchTemplate{
 				Id:      ptr.String("__Id__"),
 				Version: ptr.String("__Version__"),
@@ -956,6 +1058,18 @@ func TestCheckResponseSnapshot_GetComputeNodeGroup(t *testing.T) {
 					},
 				},
 				ScriptCachingPolicy: types.ScriptCachingPolicy("CACHE_ONCE"),
+			},
+			InstanceHealthChecks: &types.InstanceHealthChecks{
+				HealthMonitoring: &types.HealthMonitoring{
+					Mode:         types.HealthMonitoringMode("NONE"),
+					RepairAction: types.HealthMonitoringRepairAction("AUTO"),
+				},
+				DeepHealthChecks: &types.DeepHealthChecks{
+					OnStart: &types.DeepHealthCheckOnStart{
+						Profile:      types.DeepHealthCheckOnStartProfile("NONE"),
+						RepairAction: types.DeepHealthCheckOnStartRepairAction("AUTO"),
+					},
+				},
 			},
 			ErrorInfo: []types.ErrorInfo{
 				{
@@ -1296,6 +1410,19 @@ func TestCheckResponseSnapshot_RegisterComputeNodeGroupInstance(t *testing.T) {
 			},
 			ScriptCachingPolicy: types.ScriptCachingPolicy("CACHE_ONCE"),
 		},
+		SchedulerVersion: ptr.String("__SchedulerVersion__"),
+		InstanceHealthChecks: &types.InstanceHealthChecks{
+			HealthMonitoring: &types.HealthMonitoring{
+				Mode:         types.HealthMonitoringMode("NONE"),
+				RepairAction: types.HealthMonitoringRepairAction("AUTO"),
+			},
+			DeepHealthChecks: &types.DeepHealthChecks{
+				OnStart: &types.DeepHealthCheckOnStart{
+					Profile:      types.DeepHealthCheckOnStartProfile("NONE"),
+					RepairAction: types.DeepHealthCheckOnStartRepairAction("AUTO"),
+				},
+			},
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("RegisterComputeNodeGroupInstance.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -1412,6 +1539,26 @@ func TestCheckResponseSnapshot_UpdateCluster(t *testing.T) {
 						ParameterValue: ptr.String("__ParameterValue__"),
 					},
 				},
+				JobSubmitPlugins: []types.JobSubmitPlugin{
+					{
+						Name: ptr.String("__Name__"),
+						Type: types.JobSubmitPluginType("STARLARK"),
+						ScriptSource: &types.JobSubmitScriptSource{
+							ScriptLocation: ptr.String("__ScriptLocation__"),
+							S3VersionId:    ptr.String("__S3VersionId__"),
+							Checksum:       ptr.String("__Checksum__"),
+						},
+					},
+					{
+						Name: ptr.String("__Name__"),
+						Type: types.JobSubmitPluginType("STARLARK"),
+						ScriptSource: &types.JobSubmitScriptSource{
+							ScriptLocation: ptr.String("__ScriptLocation__"),
+							S3VersionId:    ptr.String("__S3VersionId__"),
+							Checksum:       ptr.String("__Checksum__"),
+						},
+					},
+				},
 				AuthKey: &types.SlurmAuthKey{
 					SecretArn:     ptr.String("__SecretArn__"),
 					SecretVersion: ptr.String("__SecretVersion__"),
@@ -1512,6 +1659,26 @@ func TestCheckResponseSnapshot_UpdateCluster(t *testing.T) {
 					ParameterValue: ptr.String("__ParameterValue__"),
 				},
 			},
+			JobSubmitPlugins: []types.JobSubmitPlugin{
+				{
+					Name: ptr.String("__Name__"),
+					Type: types.JobSubmitPluginType("STARLARK"),
+					ScriptSource: &types.JobSubmitScriptSource{
+						ScriptLocation: ptr.String("__ScriptLocation__"),
+						S3VersionId:    ptr.String("__S3VersionId__"),
+						Checksum:       ptr.String("__Checksum__"),
+					},
+				},
+				{
+					Name: ptr.String("__Name__"),
+					Type: types.JobSubmitPluginType("STARLARK"),
+					ScriptSource: &types.JobSubmitScriptSource{
+						ScriptLocation: ptr.String("__ScriptLocation__"),
+						S3VersionId:    ptr.String("__S3VersionId__"),
+						Checksum:       ptr.String("__Checksum__"),
+					},
+				},
+			},
 			Accounting: &types.UpdateAccountingRequest{
 				DefaultPurgeTimeInDays: ptr.Int32(1),
 				Mode:                   types.AccountingMode("STANDARD"),
@@ -1535,6 +1702,12 @@ func TestCheckResponseSnapshot_UpdateCluster(t *testing.T) {
 func TestCheckResponseSnapshot_UpdateComputeNodeGroup(t *testing.T) {
 	want := &UpdateComputeNodeGroupOutput{
 		ComputeNodeGroup: &types.ComputeNodeGroup{
+			AmiId: ptr.String("__AmiId__"),
+			SecurityGroupIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			SshKeyName: ptr.String("__SshKeyName__"),
 			Name:       ptr.String("__Name__"),
 			Id:         ptr.String("__Id__"),
 			Arn:        ptr.String("__Arn__"),
@@ -1542,12 +1715,12 @@ func TestCheckResponseSnapshot_UpdateComputeNodeGroup(t *testing.T) {
 			CreatedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			ModifiedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			Status:     types.ComputeNodeGroupStatus("CREATING"),
-			AmiId:      ptr.String("__AmiId__"),
 			SubnetIds: []string{
 				"__Member__",
 				"__Member__",
 			},
-			PurchaseOption: types.PurchaseOption("ONDEMAND"),
+			PurchaseOption:     types.PurchaseOption("ONDEMAND"),
+			LaunchTemplateMode: types.LaunchTemplateMode("CUSTOM"),
 			CustomLaunchTemplate: &types.CustomLaunchTemplate{
 				Id:      ptr.String("__Id__"),
 				Version: ptr.String("__Version__"),
@@ -1654,6 +1827,18 @@ func TestCheckResponseSnapshot_UpdateComputeNodeGroup(t *testing.T) {
 				},
 				ScriptCachingPolicy: types.ScriptCachingPolicy("CACHE_ONCE"),
 			},
+			InstanceHealthChecks: &types.InstanceHealthChecks{
+				HealthMonitoring: &types.HealthMonitoring{
+					Mode:         types.HealthMonitoringMode("NONE"),
+					RepairAction: types.HealthMonitoringRepairAction("AUTO"),
+				},
+				DeepHealthChecks: &types.DeepHealthChecks{
+					OnStart: &types.DeepHealthCheckOnStart{
+						Profile:      types.DeepHealthCheckOnStartProfile("NONE"),
+						RepairAction: types.DeepHealthCheckOnStartRepairAction("AUTO"),
+					},
+				},
+			},
 			ErrorInfo: []types.ErrorInfo{
 				{
 					Code:    ptr.String("__Code__"),
@@ -1675,13 +1860,19 @@ func TestCheckResponseSnapshot_UpdateComputeNodeGroup(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.UpdateComputeNodeGroup(context.Background(), &UpdateComputeNodeGroupInput{
+		AmiId: ptr.String("__AmiId__"),
+		SecurityGroupIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		SshKeyName:                 ptr.String("__SshKeyName__"),
 		ClusterIdentifier:          ptr.String("__ClusterIdentifier__"),
 		ComputeNodeGroupIdentifier: ptr.String("__ComputeNodeGroupIdentifier__"),
-		AmiId:                      ptr.String("__AmiId__"),
 		SubnetIds: []string{
 			"__Member__",
 			"__Member__",
 		},
+		LaunchTemplateMode: types.LaunchTemplateMode("CUSTOM"),
 		CustomLaunchTemplate: &types.CustomLaunchTemplate{
 			Id:      ptr.String("__Id__"),
 			Version: ptr.String("__Version__"),
@@ -1780,6 +1971,18 @@ func TestCheckResponseSnapshot_UpdateComputeNodeGroup(t *testing.T) {
 				},
 			},
 			ScriptCachingPolicy: types.ScriptCachingPolicy("CACHE_ONCE"),
+		},
+		InstanceHealthChecks: &types.UpdateInstanceHealthChecksRequest{
+			HealthMonitoring: &types.HealthMonitoring{
+				Mode:         types.HealthMonitoringMode("NONE"),
+				RepairAction: types.HealthMonitoringRepairAction("AUTO"),
+			},
+			DeepHealthChecks: &types.DeepHealthChecks{
+				OnStart: &types.DeepHealthCheckOnStart{
+					Profile:      types.DeepHealthCheckOnStartProfile("NONE"),
+					RepairAction: types.DeepHealthCheckOnStartRepairAction("AUTO"),
+				},
+			},
 		},
 		ClientToken: ptr.String("__ClientToken__"),
 	})
@@ -1936,6 +2139,26 @@ func TestCheckResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 					ParameterValue: ptr.String("__ParameterValue__"),
 				},
 			},
+			JobSubmitPlugins: []types.JobSubmitPlugin{
+				{
+					Name: ptr.String("__Name__"),
+					Type: types.JobSubmitPluginType("STARLARK"),
+					ScriptSource: &types.JobSubmitScriptSource{
+						ScriptLocation: ptr.String("__ScriptLocation__"),
+						S3VersionId:    ptr.String("__S3VersionId__"),
+						Checksum:       ptr.String("__Checksum__"),
+					},
+				},
+				{
+					Name: ptr.String("__Name__"),
+					Type: types.JobSubmitPluginType("STARLARK"),
+					ScriptSource: &types.JobSubmitScriptSource{
+						ScriptLocation: ptr.String("__ScriptLocation__"),
+						S3VersionId:    ptr.String("__S3VersionId__"),
+						Checksum:       ptr.String("__Checksum__"),
+					},
+				},
+			},
 			Accounting: &types.AccountingRequest{
 				DefaultPurgeTimeInDays: ptr.Int32(1),
 				Mode:                   types.AccountingMode("STANDARD"),
@@ -2025,6 +2248,26 @@ func TestCheckResponseSnapshot_Error_ConflictException(t *testing.T) {
 					ParameterValue: ptr.String("__ParameterValue__"),
 				},
 			},
+			JobSubmitPlugins: []types.JobSubmitPlugin{
+				{
+					Name: ptr.String("__Name__"),
+					Type: types.JobSubmitPluginType("STARLARK"),
+					ScriptSource: &types.JobSubmitScriptSource{
+						ScriptLocation: ptr.String("__ScriptLocation__"),
+						S3VersionId:    ptr.String("__S3VersionId__"),
+						Checksum:       ptr.String("__Checksum__"),
+					},
+				},
+				{
+					Name: ptr.String("__Name__"),
+					Type: types.JobSubmitPluginType("STARLARK"),
+					ScriptSource: &types.JobSubmitScriptSource{
+						ScriptLocation: ptr.String("__ScriptLocation__"),
+						S3VersionId:    ptr.String("__S3VersionId__"),
+						Checksum:       ptr.String("__Checksum__"),
+					},
+				},
+			},
 			Accounting: &types.AccountingRequest{
 				DefaultPurgeTimeInDays: ptr.Int32(1),
 				Mode:                   types.AccountingMode("STANDARD"),
@@ -2112,6 +2355,26 @@ func TestCheckResponseSnapshot_Error_InternalServerException(t *testing.T) {
 					ParameterValue: ptr.String("__ParameterValue__"),
 				},
 			},
+			JobSubmitPlugins: []types.JobSubmitPlugin{
+				{
+					Name: ptr.String("__Name__"),
+					Type: types.JobSubmitPluginType("STARLARK"),
+					ScriptSource: &types.JobSubmitScriptSource{
+						ScriptLocation: ptr.String("__ScriptLocation__"),
+						S3VersionId:    ptr.String("__S3VersionId__"),
+						Checksum:       ptr.String("__Checksum__"),
+					},
+				},
+				{
+					Name: ptr.String("__Name__"),
+					Type: types.JobSubmitPluginType("STARLARK"),
+					ScriptSource: &types.JobSubmitScriptSource{
+						ScriptLocation: ptr.String("__ScriptLocation__"),
+						S3VersionId:    ptr.String("__S3VersionId__"),
+						Checksum:       ptr.String("__Checksum__"),
+					},
+				},
+			},
 			Accounting: &types.AccountingRequest{
 				DefaultPurgeTimeInDays: ptr.Int32(1),
 				Mode:                   types.AccountingMode("STANDARD"),
@@ -2152,14 +2415,20 @@ func TestCheckResponseSnapshot_Error_ResourceNotFoundException(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	_, opErr := svc.CreateComputeNodeGroup(context.Background(), &CreateComputeNodeGroupInput{
+		AmiId: ptr.String("__AmiId__"),
+		SecurityGroupIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		SshKeyName:           ptr.String("__SshKeyName__"),
 		ClusterIdentifier:    ptr.String("__ClusterIdentifier__"),
 		ComputeNodeGroupName: ptr.String("__ComputeNodeGroupName__"),
-		AmiId:                ptr.String("__AmiId__"),
 		SubnetIds: []string{
 			"__Member__",
 			"__Member__",
 		},
-		PurchaseOption: types.PurchaseOption("ONDEMAND"),
+		PurchaseOption:     types.PurchaseOption("ONDEMAND"),
+		LaunchTemplateMode: types.LaunchTemplateMode("CUSTOM"),
 		CustomLaunchTemplate: &types.CustomLaunchTemplate{
 			Id:      ptr.String("__Id__"),
 			Version: ptr.String("__Version__"),
@@ -2266,6 +2535,18 @@ func TestCheckResponseSnapshot_Error_ResourceNotFoundException(t *testing.T) {
 			},
 			ScriptCachingPolicy: types.ScriptCachingPolicy("CACHE_ONCE"),
 		},
+		InstanceHealthChecks: &types.InstanceHealthChecksRequest{
+			HealthMonitoring: &types.HealthMonitoring{
+				Mode:         types.HealthMonitoringMode("NONE"),
+				RepairAction: types.HealthMonitoringRepairAction("AUTO"),
+			},
+			DeepHealthChecks: &types.DeepHealthChecks{
+				OnStart: &types.DeepHealthCheckOnStart{
+					Profile:      types.DeepHealthCheckOnStartProfile("NONE"),
+					RepairAction: types.DeepHealthCheckOnStartRepairAction("AUTO"),
+				},
+			},
+		},
 		ClientToken: ptr.String("__ClientToken__"),
 		Tags: map[string]string{
 			"key0": "__Value__",
@@ -2347,6 +2628,26 @@ func TestCheckResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T)
 				{
 					ParameterName:  ptr.String("__ParameterName__"),
 					ParameterValue: ptr.String("__ParameterValue__"),
+				},
+			},
+			JobSubmitPlugins: []types.JobSubmitPlugin{
+				{
+					Name: ptr.String("__Name__"),
+					Type: types.JobSubmitPluginType("STARLARK"),
+					ScriptSource: &types.JobSubmitScriptSource{
+						ScriptLocation: ptr.String("__ScriptLocation__"),
+						S3VersionId:    ptr.String("__S3VersionId__"),
+						Checksum:       ptr.String("__Checksum__"),
+					},
+				},
+				{
+					Name: ptr.String("__Name__"),
+					Type: types.JobSubmitPluginType("STARLARK"),
+					ScriptSource: &types.JobSubmitScriptSource{
+						ScriptLocation: ptr.String("__ScriptLocation__"),
+						S3VersionId:    ptr.String("__S3VersionId__"),
+						Checksum:       ptr.String("__Checksum__"),
+					},
 				},
 			},
 			Accounting: &types.AccountingRequest{
@@ -2435,6 +2736,26 @@ func TestCheckResponseSnapshot_Error_ThrottlingException(t *testing.T) {
 				{
 					ParameterName:  ptr.String("__ParameterName__"),
 					ParameterValue: ptr.String("__ParameterValue__"),
+				},
+			},
+			JobSubmitPlugins: []types.JobSubmitPlugin{
+				{
+					Name: ptr.String("__Name__"),
+					Type: types.JobSubmitPluginType("STARLARK"),
+					ScriptSource: &types.JobSubmitScriptSource{
+						ScriptLocation: ptr.String("__ScriptLocation__"),
+						S3VersionId:    ptr.String("__S3VersionId__"),
+						Checksum:       ptr.String("__Checksum__"),
+					},
+				},
+				{
+					Name: ptr.String("__Name__"),
+					Type: types.JobSubmitPluginType("STARLARK"),
+					ScriptSource: &types.JobSubmitScriptSource{
+						ScriptLocation: ptr.String("__ScriptLocation__"),
+						S3VersionId:    ptr.String("__S3VersionId__"),
+						Checksum:       ptr.String("__Checksum__"),
+					},
 				},
 			},
 			Accounting: &types.AccountingRequest{
@@ -2533,6 +2854,26 @@ func TestCheckResponseSnapshot_Error_ValidationException(t *testing.T) {
 				{
 					ParameterName:  ptr.String("__ParameterName__"),
 					ParameterValue: ptr.String("__ParameterValue__"),
+				},
+			},
+			JobSubmitPlugins: []types.JobSubmitPlugin{
+				{
+					Name: ptr.String("__Name__"),
+					Type: types.JobSubmitPluginType("STARLARK"),
+					ScriptSource: &types.JobSubmitScriptSource{
+						ScriptLocation: ptr.String("__ScriptLocation__"),
+						S3VersionId:    ptr.String("__S3VersionId__"),
+						Checksum:       ptr.String("__Checksum__"),
+					},
+				},
+				{
+					Name: ptr.String("__Name__"),
+					Type: types.JobSubmitPluginType("STARLARK"),
+					ScriptSource: &types.JobSubmitScriptSource{
+						ScriptLocation: ptr.String("__ScriptLocation__"),
+						S3VersionId:    ptr.String("__S3VersionId__"),
+						Checksum:       ptr.String("__Checksum__"),
+					},
 				},
 			},
 			Accounting: &types.AccountingRequest{

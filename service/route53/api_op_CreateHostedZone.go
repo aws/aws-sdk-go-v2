@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -107,6 +109,15 @@ type CreateHostedZoneInput struct {
 	// This member is required.
 	Name *string
 
+	// Specify the optional Change Guardrails to turn on for the hosted zone. Each
+	// entry specifies the name and status of a guardrail. For the guardrail names and
+	// statuses, see ChangeGuardrail .
+	//
+	// Route 53 turns on the guardrails that the tier of the hosted zone includes, so
+	// you don't need to specify them. If you turn on a guardrail that the tier doesn't
+	// offer, Route 53 returns an InvalidInput error.
+	ChangeGuardrails []types.ChangeGuardrail
+
 	// If you want to associate a reusable delegation set with this hosted zone, the
 	// ID that Amazon Route 53 assigned to the reusable delegation set when you created
 	// it. For more information about reusable delegation sets, see [CreateReusableDelegationSet].
@@ -118,6 +129,19 @@ type CreateHostedZoneInput struct {
 	//
 	// [CreateReusableDelegationSet]: https://docs.aws.amazon.com/Route53/latest/APIReference/API_CreateReusableDelegationSet.html
 	DelegationSetId *string
+
+	// Specifies whether to enable public DNS fallback for the hosted zone. When
+	// public DNS fallback is enabled and a query for a domain name in the private
+	// hosted zone matches no existing name ( NXDOMAIN ), Route 53 retries the query
+	// against public DNS instead of returning a negative response. Fallback does not
+	// occur when the name exists but has no record of the requested type.
+	//
+	// Set to true to enable public DNS fallback, or false to disable it. The default
+	// is false .
+	//
+	// Public DNS fallback is supported only for private hosted zones. If you specify
+	// true for a public hosted zone, the request fails with an InvalidInput error.
+	EnablePublicDNSFallback *bool
 
 	// (Optional) A complex type that contains the following optional values:
 	//
@@ -143,6 +167,40 @@ type CreateHostedZoneInput struct {
 	VPC *types.VPC
 
 	noSmithyDocumentSerde
+}
+
+func (v *CreateHostedZoneInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateHostedZoneRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateHostedZoneInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CallerReference != nil {
+		s.WriteString(schemas.CreateHostedZoneRequest_CallerReference, *v.CallerReference)
+	}
+	if v.ChangeGuardrails != nil {
+		serializeChangeGuardrails(s, schemas.CreateHostedZoneRequest_ChangeGuardrails, v.ChangeGuardrails)
+	}
+	if v.DelegationSetId != nil {
+		s.WriteString(schemas.CreateHostedZoneRequest_DelegationSetId, *v.DelegationSetId)
+	}
+	if v.EnablePublicDNSFallback != nil {
+		s.WriteBool(schemas.CreateHostedZoneRequest_EnablePublicDNSFallback, *v.EnablePublicDNSFallback)
+	}
+	if v.HostedZoneConfig != nil {
+		s.WriteStruct(schemas.CreateHostedZoneRequest_HostedZoneConfig)
+		v.HostedZoneConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.CreateHostedZoneRequest_Name, *v.Name)
+	}
+	if v.VPC != nil {
+		s.WriteStruct(schemas.CreateHostedZoneRequest_VPC)
+		v.VPC.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 
 // A complex type containing the response information for the hosted zone.
@@ -178,13 +236,64 @@ type CreateHostedZoneOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateHostedZoneOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateHostedZoneResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateHostedZoneOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChangeInfo != nil {
+		s.WriteStruct(schemas.CreateHostedZoneResponse_ChangeInfo)
+		v.ChangeInfo.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DelegationSet != nil {
+		s.WriteStruct(schemas.CreateHostedZoneResponse_DelegationSet)
+		v.DelegationSet.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.HostedZone != nil {
+		s.WriteStruct(schemas.CreateHostedZoneResponse_HostedZone)
+		v.HostedZone.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Location != nil {
+		s.WriteString(schemas.CreateHostedZoneResponse_Location, *v.Location)
+	}
+	if v.VPC != nil {
+		s.WriteStruct(schemas.CreateHostedZoneResponse_VPC)
+		v.VPC.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateHostedZoneOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateHostedZoneResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateHostedZoneResponse_ChangeInfo:
+			v.ChangeInfo = &types.ChangeInfo{}
+			return v.ChangeInfo.Deserialize(d)
+		case schemas.CreateHostedZoneResponse_DelegationSet:
+			v.DelegationSet = &types.DelegationSet{}
+			return v.DelegationSet.Deserialize(d)
+		case schemas.CreateHostedZoneResponse_HostedZone:
+			v.HostedZone = &types.HostedZone{}
+			return v.HostedZone.Deserialize(d)
+		case schemas.CreateHostedZoneResponse_Location:
+			v.Location = new(string)
+			return d.ReadString(schemas.CreateHostedZoneResponse_Location, v.Location)
+		case schemas.CreateHostedZoneResponse_VPC:
+			v.VPC = &types.VPC{}
+			return v.VPC.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateHostedZoneMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpCreateHostedZone{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateHostedZone, schemas.CreateHostedZoneRequest, schemas.CreateHostedZoneResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpCreateHostedZone{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateHostedZone, schemas.CreateHostedZoneRequest, schemas.CreateHostedZoneResponse), output: &CreateHostedZoneOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

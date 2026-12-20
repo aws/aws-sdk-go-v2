@@ -174,10 +174,13 @@ type VirtualClusterState string
 
 // Enum values for VirtualClusterState
 const (
-	VirtualClusterStateRunning     VirtualClusterState = "RUNNING"
-	VirtualClusterStateTerminating VirtualClusterState = "TERMINATING"
-	VirtualClusterStateTerminated  VirtualClusterState = "TERMINATED"
-	VirtualClusterStateArrested    VirtualClusterState = "ARRESTED"
+	VirtualClusterStateRunning              VirtualClusterState = "RUNNING"
+	VirtualClusterStateTerminating          VirtualClusterState = "TERMINATING"
+	VirtualClusterStateTerminated           VirtualClusterState = "TERMINATED"
+	VirtualClusterStateArrested             VirtualClusterState = "ARRESTED"
+	VirtualClusterStateSubmitted            VirtualClusterState = "SUBMITTED"
+	VirtualClusterStateBootstrapping        VirtualClusterState = "BOOTSTRAPPING"
+	VirtualClusterStateTerminatedWithErrors VirtualClusterState = "TERMINATED_WITH_ERRORS"
 )
 
 // Values returns all known values for VirtualClusterState. Note that this can be
@@ -190,5 +193,8 @@ func (VirtualClusterState) Values() []VirtualClusterState {
 		"TERMINATING",
 		"TERMINATED",
 		"ARRESTED",
+		"SUBMITTED",
+		"BOOTSTRAPPING",
+		"TERMINATED_WITH_ERRORS",
 	}
 }

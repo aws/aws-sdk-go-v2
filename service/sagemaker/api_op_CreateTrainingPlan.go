@@ -24,6 +24,9 @@ import (
 // SageMaker HyperPod clusters, automatically provisioning resources, setting up
 // infrastructure, executing workloads, and handling infrastructure failures.
 //
+// After you create a plan, you can associate it with more target resources by
+// using [UpdateTrainingPlan], so that several types of workloads can use one plan's capacity.
+//
 // Plan creation workflow
 //
 //   - Users search for available plan offerings based on their requirements
@@ -53,6 +56,7 @@ import (
 // specific instance type, quantity, Availability Zone, duration, and start and end
 // times. For more information about Reserved Capacity, see [ReservedCapacitySummary].
 //
+// [UpdateTrainingPlan]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html
 // [SearchTrainingPlanOfferings]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_SearchTrainingPlanOfferings.html
 // [ReservedCapacitySummary]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ReservedCapacitySummary.html
 func (c *Client) CreateTrainingPlan(ctx context.Context, params *CreateTrainingPlanInput, optFns ...func(*Options)) (*CreateTrainingPlanOutput, error) {
@@ -103,7 +107,9 @@ func (v *CreateTrainingPlanInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SpareInstanceCountPerUltraServer != nil {
 		s.WriteInt32(schemas.CreateTrainingPlanRequest_SpareInstanceCountPerUltraServer, *v.SpareInstanceCountPerUltraServer)
 	}
-	serializeTagList(s, schemas.CreateTrainingPlanRequest_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateTrainingPlanRequest_Tags, v.Tags)
+	}
 	if v.TrainingPlanName != nil {
 		s.WriteString(schemas.CreateTrainingPlanRequest_TrainingPlanName, *v.TrainingPlanName)
 	}

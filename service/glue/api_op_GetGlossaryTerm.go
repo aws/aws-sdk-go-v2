@@ -7,6 +7,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/glue/schemas"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
+	"time"
 )
 
 // Retrieves a glossary term in Glue Data Catalog by its identifier.
@@ -49,6 +50,9 @@ func (v *GetGlossaryTermInput) SerializeMembers(s smithy.ShapeSerializer) {
 
 type GetGlossaryTermOutput struct {
 
+	// The timestamp at which the glossary term was created.
+	CreatedAt *time.Time
+
 	// The unique identifier of the glossary containing this term.
 	GlossaryId *string
 
@@ -64,6 +68,9 @@ type GetGlossaryTermOutput struct {
 	// The short description of the glossary term.
 	ShortDescription *string
 
+	// The timestamp at which the glossary term was last updated.
+	UpdatedAt *time.Time
+
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
 
@@ -77,6 +84,9 @@ func (v *GetGlossaryTermOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *GetGlossaryTermOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.GetGlossaryTermResponse_CreatedAt, *v.CreatedAt)
+	}
 	if v.GlossaryId != nil {
 		s.WriteString(schemas.GetGlossaryTermResponse_GlossaryId, *v.GlossaryId)
 	}
@@ -92,10 +102,16 @@ func (v *GetGlossaryTermOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ShortDescription != nil {
 		s.WriteString(schemas.GetGlossaryTermResponse_ShortDescription, *v.ShortDescription)
 	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.GetGlossaryTermResponse_UpdatedAt, *v.UpdatedAt)
+	}
 }
 func (v *GetGlossaryTermOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GetGlossaryTermResponse, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.GetGlossaryTermResponse_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetGlossaryTermResponse_CreatedAt, v.CreatedAt)
 		case schemas.GetGlossaryTermResponse_GlossaryId:
 			v.GlossaryId = new(string)
 			return d.ReadString(schemas.GetGlossaryTermResponse_GlossaryId, v.GlossaryId)
@@ -111,6 +127,9 @@ func (v *GetGlossaryTermOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GetGlossaryTermResponse_ShortDescription:
 			v.ShortDescription = new(string)
 			return d.ReadString(schemas.GetGlossaryTermResponse_ShortDescription, v.ShortDescription)
+		case schemas.GetGlossaryTermResponse_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetGlossaryTermResponse_UpdatedAt, v.UpdatedAt)
 		}
 		return nil
 	})

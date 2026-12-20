@@ -86,6 +86,10 @@ type CreateDomainInput struct {
 	// Maximum suspension duration: 3 days.
 	AutomatedSnapshotPauseOptions *types.AutomatedSnapshotPauseRequestOptions
 
+	// Options for publishing the domain's data to a data catalog, such as a
+	// service-managed Amazon S3 Tables catalog.
+	CatalogOptions *types.CatalogOptions
+
 	// Container for the cluster configuration of a domain.
 	ClusterConfig *types.ClusterConfig
 
@@ -181,7 +185,9 @@ func (v *CreateDomainInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AccessPolicies != nil {
 		s.WriteString(schemas.CreateDomainRequest_AccessPolicies, *v.AccessPolicies)
 	}
-	serializeAdvancedOptions(s, schemas.CreateDomainRequest_AdvancedOptions, v.AdvancedOptions)
+	if v.AdvancedOptions != nil {
+		serializeAdvancedOptions(s, schemas.CreateDomainRequest_AdvancedOptions, v.AdvancedOptions)
+	}
 	if v.AdvancedSecurityOptions != nil {
 		s.WriteStruct(schemas.CreateDomainRequest_AdvancedSecurityOptions)
 		v.AdvancedSecurityOptions.SerializeMembers(s)
@@ -195,6 +201,11 @@ func (v *CreateDomainInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AutomatedSnapshotPauseOptions != nil {
 		s.WriteStruct(schemas.CreateDomainRequest_AutomatedSnapshotPauseOptions)
 		v.AutomatedSnapshotPauseOptions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CatalogOptions != nil {
+		s.WriteStruct(schemas.CreateDomainRequest_CatalogOptions)
+		v.CatalogOptions.SerializeMembers(s)
 		s.CloseStruct()
 	}
 	if v.ClusterConfig != nil {
@@ -244,7 +255,9 @@ func (v *CreateDomainInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.IdentityCenterOptions.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeLogPublishingOptions(s, schemas.CreateDomainRequest_LogPublishingOptions, v.LogPublishingOptions)
+	if v.LogPublishingOptions != nil {
+		serializeLogPublishingOptions(s, schemas.CreateDomainRequest_LogPublishingOptions, v.LogPublishingOptions)
+	}
 	if v.NodeToNodeEncryptionOptions != nil {
 		s.WriteStruct(schemas.CreateDomainRequest_NodeToNodeEncryptionOptions)
 		v.NodeToNodeEncryptionOptions.SerializeMembers(s)
@@ -265,7 +278,9 @@ func (v *CreateDomainInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.SoftwareUpdateOptions.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTagList(s, schemas.CreateDomainRequest_TagList, v.TagList)
+	if v.TagList != nil {
+		serializeTagList(s, schemas.CreateDomainRequest_TagList, v.TagList)
+	}
 	if v.UseCase != "" {
 		s.WriteString(schemas.CreateDomainRequest_UseCase, string(v.UseCase))
 	}

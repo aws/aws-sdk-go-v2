@@ -1,5 +1,4 @@
 200
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.GetDatabase
+Content-Type: application/json
 
 {"Database":{"Description":"__Description__","Name":"__Name__","Parameters":{"key0":"__Value__"}}}

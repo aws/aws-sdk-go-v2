@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -64,12 +66,67 @@ type UpdateDistributionTenantInput struct {
 	// An object that contains the CloudFront managed ACM certificate request.
 	ManagedCertificateRequest *types.ManagedCertificateRequest
 
+	// Specifies whether CloudFront moves a domain in this request to this
+	// distribution tenant when the domain is already associated with another standard
+	// distribution or distribution tenant. Valid values are:
+	//
+	//   - allow – CloudFront moves the domain to this distribution tenant when the
+	//   domain's DNS points to this distribution tenant.
+	//
+	//   - reject – CloudFront doesn't move the domain, and the request fails if the
+	//   domain is associated with another resource. This is the default if you don't
+	//   specify a value.
+	OnDomainTakeover types.OnDomainTakeover
+
 	// A list of parameter values to add to the resource. A parameter is specified as
 	// a key-value pair. A valid parameter value must exist for any parameter that is
 	// marked as required in the multi-tenant distribution.
 	Parameters []types.Parameter
 
 	noSmithyDocumentSerde
+}
+
+func (v *UpdateDistributionTenantInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateDistributionTenantRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateDistributionTenantInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConnectionGroupId != nil {
+		s.WriteString(schemas.UpdateDistributionTenantRequest_ConnectionGroupId, *v.ConnectionGroupId)
+	}
+	if v.Customizations != nil {
+		s.WriteStruct(schemas.UpdateDistributionTenantRequest_Customizations)
+		v.Customizations.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DistributionId != nil {
+		s.WriteString(schemas.UpdateDistributionTenantRequest_DistributionId, *v.DistributionId)
+	}
+	if v.Domains != nil {
+		serializeDomainList(s, schemas.UpdateDistributionTenantRequest_Domains, v.Domains)
+	}
+	if v.Enabled != nil {
+		s.WriteBool(schemas.UpdateDistributionTenantRequest_Enabled, *v.Enabled)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.UpdateDistributionTenantRequest_Id, *v.Id)
+	}
+	if v.IfMatch != nil {
+		s.WriteString(schemas.UpdateDistributionTenantRequest_IfMatch, *v.IfMatch)
+	}
+	if v.ManagedCertificateRequest != nil {
+		s.WriteStruct(schemas.UpdateDistributionTenantRequest_ManagedCertificateRequest)
+		v.ManagedCertificateRequest.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.OnDomainTakeover != "" {
+		s.WriteString(schemas.UpdateDistributionTenantRequest_OnDomainTakeover, string(v.OnDomainTakeover))
+	}
+	if v.Parameters != nil {
+		serializeParameters(s, schemas.UpdateDistributionTenantRequest_Parameters, v.Parameters)
+	}
 }
 
 type UpdateDistributionTenantOutput struct {
@@ -86,13 +143,40 @@ type UpdateDistributionTenantOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateDistributionTenantOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateDistributionTenantResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateDistributionTenantOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DistributionTenant != nil {
+		s.WriteStruct(schemas.UpdateDistributionTenantResult_DistributionTenant)
+		v.DistributionTenant.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ETag != nil {
+		s.WriteString(schemas.UpdateDistributionTenantResult_ETag, *v.ETag)
+	}
+}
+func (v *UpdateDistributionTenantOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateDistributionTenantResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateDistributionTenantResult_DistributionTenant:
+			v.DistributionTenant = &types.DistributionTenant{}
+			return v.DistributionTenant.Deserialize(d)
+		case schemas.UpdateDistributionTenantResult_ETag:
+			v.ETag = new(string)
+			return d.ReadString(schemas.UpdateDistributionTenantResult_ETag, v.ETag)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateDistributionTenantMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpUpdateDistributionTenant{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateDistributionTenant, schemas.UpdateDistributionTenantRequest, schemas.UpdateDistributionTenantResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpUpdateDistributionTenant{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateDistributionTenant, schemas.UpdateDistributionTenantRequest, schemas.UpdateDistributionTenantResult), output: &UpdateDistributionTenantOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

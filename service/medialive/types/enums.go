@@ -166,6 +166,29 @@ func (AbWatermarkerIdLength) Values() []AbWatermarkerIdLength {
 	}
 }
 
+type AbWatermarkingFrequencyMode string
+
+// Enum values for AbWatermarkingFrequencyMode
+const (
+	AbWatermarkingFrequencyModeFrames       AbWatermarkingFrequencyMode = "FRAMES"
+	AbWatermarkingFrequencyModeMilliseconds AbWatermarkingFrequencyMode = "MILLISECONDS"
+	AbWatermarkingFrequencyModeNone         AbWatermarkingFrequencyMode = "NONE"
+	AbWatermarkingFrequencyModePeriodical   AbWatermarkingFrequencyMode = "PERIODICAL"
+)
+
+// Values returns all known values for AbWatermarkingFrequencyMode. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AbWatermarkingFrequencyMode) Values() []AbWatermarkingFrequencyMode {
+	return []AbWatermarkingFrequencyMode{
+		"FRAMES",
+		"MILLISECONDS",
+		"NONE",
+		"PERIODICAL",
+	}
+}
+
 type AbWatermarkingProfile string
 
 // Enum values for AbWatermarkingProfile
@@ -176,6 +199,7 @@ const (
 	AbWatermarkingProfileHq         AbWatermarkingProfile = "HQ"
 	AbWatermarkingProfileMezzanine  AbWatermarkingProfile = "MEZZANINE"
 	AbWatermarkingProfileRobust     AbWatermarkingProfile = "ROBUST"
+	AbWatermarkingProfileVmask      AbWatermarkingProfile = "VMASK"
 )
 
 // Values returns all known values for AbWatermarkingProfile. Note that this can
@@ -190,6 +214,30 @@ func (AbWatermarkingProfile) Values() []AbWatermarkingProfile {
 		"HQ",
 		"MEZZANINE",
 		"ROBUST",
+		"VMASK",
+	}
+}
+
+type AbWatermarkingVmaskPreset string
+
+// Enum values for AbWatermarkingVmaskPreset
+const (
+	AbWatermarkingVmaskPresetCustom AbWatermarkingVmaskPreset = "CUSTOM"
+	AbWatermarkingVmaskPresetLight  AbWatermarkingVmaskPreset = "LIGHT"
+	AbWatermarkingVmaskPresetMedium AbWatermarkingVmaskPreset = "MEDIUM"
+	AbWatermarkingVmaskPresetStrong AbWatermarkingVmaskPreset = "STRONG"
+)
+
+// Values returns all known values for AbWatermarkingVmaskPreset. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AbWatermarkingVmaskPreset) Values() []AbWatermarkingVmaskPreset {
+	return []AbWatermarkingVmaskPreset{
+		"CUSTOM",
+		"LIGHT",
+		"MEDIUM",
+		"STRONG",
 	}
 }
 
@@ -1300,6 +1348,7 @@ const (
 	CloudWatchAlarmTemplateTargetResourceTypeMediaconnectFlow                 CloudWatchAlarmTemplateTargetResourceType = "MEDIACONNECT_FLOW"
 	CloudWatchAlarmTemplateTargetResourceTypeS3Bucket                         CloudWatchAlarmTemplateTargetResourceType = "S3_BUCKET"
 	CloudWatchAlarmTemplateTargetResourceTypeMediatailorPlaybackConfiguration CloudWatchAlarmTemplateTargetResourceType = "MEDIATAILOR_PLAYBACK_CONFIGURATION"
+	CloudWatchAlarmTemplateTargetResourceTypeElementalInferenceFeed           CloudWatchAlarmTemplateTargetResourceType = "ELEMENTAL_INFERENCE_FEED"
 )
 
 // Values returns all known values for CloudWatchAlarmTemplateTargetResourceType.
@@ -1318,6 +1367,7 @@ func (CloudWatchAlarmTemplateTargetResourceType) Values() []CloudWatchAlarmTempl
 		"MEDIACONNECT_FLOW",
 		"S3_BUCKET",
 		"MEDIATAILOR_PLAYBACK_CONFIGURATION",
+		"ELEMENTAL_INFERENCE_FEED",
 	}
 }
 
@@ -2424,6 +2474,27 @@ func (EmbeddedDestinationStyleControl) Values() []EmbeddedDestinationStyleContro
 	}
 }
 
+type EmbeddedModeType string
+
+// Enum values for EmbeddedModeType
+const (
+	EmbeddedModeTypeEmbedded608And708 EmbeddedModeType = "EMBEDDED_608_AND_708"
+	EmbeddedModeTypeEmbedded608Only   EmbeddedModeType = "EMBEDDED_608_ONLY"
+	EmbeddedModeTypeEmbedded708Only   EmbeddedModeType = "EMBEDDED_708_ONLY"
+)
+
+// Values returns all known values for EmbeddedModeType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (EmbeddedModeType) Values() []EmbeddedModeType {
+	return []EmbeddedModeType{
+		"EMBEDDED_608_AND_708",
+		"EMBEDDED_608_ONLY",
+		"EMBEDDED_708_ONLY",
+	}
+}
+
 type EmbeddedScte20Detection string
 
 // Enum values for EmbeddedScte20Detection
@@ -2782,6 +2853,26 @@ func (H264AdaptiveQuantization) Values() []H264AdaptiveQuantization {
 		"MAX",
 		"MEDIUM",
 		"OFF",
+	}
+}
+
+type H264AllowExplicitWeightedPrediction string
+
+// Enum values for H264AllowExplicitWeightedPrediction
+const (
+	H264AllowExplicitWeightedPredictionDisabled H264AllowExplicitWeightedPrediction = "DISABLED"
+	H264AllowExplicitWeightedPredictionEnabled  H264AllowExplicitWeightedPrediction = "ENABLED"
+)
+
+// Values returns all known values for H264AllowExplicitWeightedPrediction. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (H264AllowExplicitWeightedPrediction) Values() []H264AllowExplicitWeightedPrediction {
+	return []H264AllowExplicitWeightedPrediction{
+		"DISABLED",
+		"ENABLED",
 	}
 }
 
@@ -4255,9 +4346,10 @@ type InputCodec string
 
 // Enum values for InputCodec
 const (
-	InputCodecMpeg2 InputCodec = "MPEG2"
-	InputCodecAvc   InputCodec = "AVC"
-	InputCodecHevc  InputCodec = "HEVC"
+	InputCodecMpeg2  InputCodec = "MPEG2"
+	InputCodecAvc    InputCodec = "AVC"
+	InputCodecHevc   InputCodec = "HEVC"
+	InputCodecJpegxs InputCodec = "JPEGXS"
 )
 
 // Values returns all known values for InputCodec. Note that this can be expanded
@@ -4269,6 +4361,7 @@ func (InputCodec) Values() []InputCodec {
 		"MPEG2",
 		"AVC",
 		"HEVC",
+		"JPEGXS",
 	}
 }
 
@@ -4919,6 +5012,40 @@ func (InputType) Values() []InputType {
 	}
 }
 
+type JpegXsInputMaximumBitrate string
+
+// Enum values for JpegXsInputMaximumBitrate
+const (
+	JpegXsInputMaximumBitrateMax500Mbps JpegXsInputMaximumBitrate = "MAX_500_MBPS"
+)
+
+// Values returns all known values for JpegXsInputMaximumBitrate. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (JpegXsInputMaximumBitrate) Values() []JpegXsInputMaximumBitrate {
+	return []JpegXsInputMaximumBitrate{
+		"MAX_500_MBPS",
+	}
+}
+
+type JpegXsInputResolution string
+
+// Enum values for JpegXsInputResolution
+const (
+	JpegXsInputResolutionHd JpegXsInputResolution = "HD"
+)
+
+// Values returns all known values for JpegXsInputResolution. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (JpegXsInputResolution) Values() []JpegXsInputResolution {
+	return []JpegXsInputResolution{
+		"HD",
+	}
+}
+
 type LastFrameClippingBehavior string
 
 // Enum values for LastFrameClippingBehavior
@@ -5498,6 +5625,26 @@ func (MediaConnectRouterOutputEncryptionType) Values() []MediaConnectRouterOutpu
 	}
 }
 
+type MediaPackageV2CaptionLanguageSetting string
+
+// Enum values for MediaPackageV2CaptionLanguageSetting
+const (
+	MediaPackageV2CaptionLanguageSettingAuto MediaPackageV2CaptionLanguageSetting = "AUTO"
+	MediaPackageV2CaptionLanguageSettingNone MediaPackageV2CaptionLanguageSetting = "NONE"
+)
+
+// Values returns all known values for MediaPackageV2CaptionLanguageSetting. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (MediaPackageV2CaptionLanguageSetting) Values() []MediaPackageV2CaptionLanguageSetting {
+	return []MediaPackageV2CaptionLanguageSetting{
+		"AUTO",
+		"NONE",
+	}
+}
+
 type MotionGraphicsInsertion string
 
 // Enum values for MotionGraphicsInsertion
@@ -6064,6 +6211,25 @@ func (OutputUsage) Values() []OutputUsage {
 	}
 }
 
+type PerceptualFilterStrength string
+
+// Enum values for PerceptualFilterStrength
+const (
+	PerceptualFilterStrengthStrength1 PerceptualFilterStrength = "STRENGTH_1"
+	PerceptualFilterStrengthStrength2 PerceptualFilterStrength = "STRENGTH_2"
+)
+
+// Values returns all known values for PerceptualFilterStrength. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PerceptualFilterStrength) Values() []PerceptualFilterStrength {
+	return []PerceptualFilterStrength{
+		"STRENGTH_1",
+		"STRENGTH_2",
+	}
+}
+
 type PipelineId string
 
 // Enum values for PipelineId
@@ -6167,12 +6333,13 @@ type ReservationCodec string
 
 // Enum values for ReservationCodec
 const (
-	ReservationCodecMpeg2 ReservationCodec = "MPEG2"
-	ReservationCodecAvc   ReservationCodec = "AVC"
-	ReservationCodecHevc  ReservationCodec = "HEVC"
-	ReservationCodecAudio ReservationCodec = "AUDIO"
-	ReservationCodecLink  ReservationCodec = "LINK"
-	ReservationCodecAv1   ReservationCodec = "AV1"
+	ReservationCodecMpeg2  ReservationCodec = "MPEG2"
+	ReservationCodecAvc    ReservationCodec = "AVC"
+	ReservationCodecHevc   ReservationCodec = "HEVC"
+	ReservationCodecAudio  ReservationCodec = "AUDIO"
+	ReservationCodecLink   ReservationCodec = "LINK"
+	ReservationCodecAv1    ReservationCodec = "AV1"
+	ReservationCodecJpegxs ReservationCodec = "JPEGXS"
 )
 
 // Values returns all known values for ReservationCodec. Note that this can be
@@ -6187,6 +6354,7 @@ func (ReservationCodec) Values() []ReservationCodec {
 		"AUDIO",
 		"LINK",
 		"AV1",
+		"JPEGXS",
 	}
 }
 
@@ -6194,9 +6362,10 @@ type ReservationMaximumBitrate string
 
 // Enum values for ReservationMaximumBitrate
 const (
-	ReservationMaximumBitrateMax10Mbps ReservationMaximumBitrate = "MAX_10_MBPS"
-	ReservationMaximumBitrateMax20Mbps ReservationMaximumBitrate = "MAX_20_MBPS"
-	ReservationMaximumBitrateMax50Mbps ReservationMaximumBitrate = "MAX_50_MBPS"
+	ReservationMaximumBitrateMax10Mbps  ReservationMaximumBitrate = "MAX_10_MBPS"
+	ReservationMaximumBitrateMax20Mbps  ReservationMaximumBitrate = "MAX_20_MBPS"
+	ReservationMaximumBitrateMax50Mbps  ReservationMaximumBitrate = "MAX_50_MBPS"
+	ReservationMaximumBitrateMax500Mbps ReservationMaximumBitrate = "MAX_500_MBPS"
 )
 
 // Values returns all known values for ReservationMaximumBitrate. Note that this
@@ -6208,6 +6377,7 @@ func (ReservationMaximumBitrate) Values() []ReservationMaximumBitrate {
 		"MAX_10_MBPS",
 		"MAX_20_MBPS",
 		"MAX_50_MBPS",
+		"MAX_500_MBPS",
 	}
 }
 

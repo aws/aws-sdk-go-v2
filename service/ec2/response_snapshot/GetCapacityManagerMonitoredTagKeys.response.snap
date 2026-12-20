@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetCapacityManagerMonitoredTagKeysResponse><capacityManagerTagKeySet><item><capacityManagerProvided>true</capacityManagerProvided><earliestDatapointTimestamp>2000-01-01T00:00:00Z</earliestDatapointTimestamp><status>activating</status><statusMessage>__StatusMessage__</statusMessage><tagKey>__TagKey__</tagKey></item><item><capacityManagerProvided>true</capacityManagerProvided><earliestDatapointTimestamp>2000-01-01T00:00:00Z</earliestDatapointTimestamp><status>activating</status><statusMessage>__StatusMessage__</statusMessage><tagKey>__TagKey__</tagKey></item></capacityManagerTagKeySet><nextToken>__NextToken__</nextToken></GetCapacityManagerMonitoredTagKeysResponse>

@@ -500,6 +500,7 @@ func TestCheckResponseSnapshot_CreateContainerGroupDefinition(t *testing.T) {
 						types.LinuxCapability("AUDIT_CONTROL"),
 					},
 				},
+				Vcpu: ptr.Float64(1.0),
 			},
 			SupportContainerDefinitions: []types.SupportContainerDefinition{
 				{
@@ -718,6 +719,7 @@ func TestCheckResponseSnapshot_CreateContainerGroupDefinition(t *testing.T) {
 					types.LinuxCapability("AUDIT_CONTROL"),
 				},
 			},
+			Vcpu: ptr.Float64(1.0),
 		},
 		SupportContainerDefinitions: []types.SupportContainerDefinitionInput{
 			{
@@ -1291,6 +1293,18 @@ func TestCheckResponseSnapshot_CreateGameSessionQueue(t *testing.T) {
 			},
 			CustomEventData:    ptr.String("__CustomEventData__"),
 			NotificationTarget: ptr.String("__NotificationTarget__"),
+			LogConfiguration: &types.GameSessionQueueLogConfiguration{
+				DeliveryDestinations: []types.LogDeliveryDestination{
+					{
+						LogDestination: types.LogDeliveryDestinationType("CLOUDWATCH"),
+						DestinationArn: ptr.String("__DestinationArn__"),
+					},
+					{
+						LogDestination: types.LogDeliveryDestinationType("CLOUDWATCH"),
+						DestinationArn: ptr.String("__DestinationArn__"),
+					},
+				},
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateGameSessionQueue.response")
@@ -1348,6 +1362,18 @@ func TestCheckResponseSnapshot_CreateGameSessionQueue(t *testing.T) {
 			{
 				Key:   ptr.String("__Key__"),
 				Value: ptr.String("__Value__"),
+			},
+		},
+		LogConfiguration: &types.GameSessionQueueLogConfiguration{
+			DeliveryDestinations: []types.LogDeliveryDestination{
+				{
+					LogDestination: types.LogDeliveryDestinationType("CLOUDWATCH"),
+					DestinationArn: ptr.String("__DestinationArn__"),
+				},
+				{
+					LogDestination: types.LogDeliveryDestinationType("CLOUDWATCH"),
+					DestinationArn: ptr.String("__DestinationArn__"),
+				},
 			},
 		},
 	})
@@ -2416,6 +2442,7 @@ func TestCheckResponseSnapshot_DescribeContainerGroupDefinition(t *testing.T) {
 						types.LinuxCapability("AUDIT_CONTROL"),
 					},
 				},
+				Vcpu: ptr.Float64(1.0),
 			},
 			SupportContainerDefinitions: []types.SupportContainerDefinition{
 				{
@@ -3561,6 +3588,18 @@ func TestCheckResponseSnapshot_DescribeGameSessionQueues(t *testing.T) {
 				},
 				CustomEventData:    ptr.String("__CustomEventData__"),
 				NotificationTarget: ptr.String("__NotificationTarget__"),
+				LogConfiguration: &types.GameSessionQueueLogConfiguration{
+					DeliveryDestinations: []types.LogDeliveryDestination{
+						{
+							LogDestination: types.LogDeliveryDestinationType("CLOUDWATCH"),
+							DestinationArn: ptr.String("__DestinationArn__"),
+						},
+						{
+							LogDestination: types.LogDeliveryDestinationType("CLOUDWATCH"),
+							DestinationArn: ptr.String("__DestinationArn__"),
+						},
+					},
+				},
 			},
 			{
 				Name:                ptr.String("__Name__"),
@@ -3602,6 +3641,18 @@ func TestCheckResponseSnapshot_DescribeGameSessionQueues(t *testing.T) {
 				},
 				CustomEventData:    ptr.String("__CustomEventData__"),
 				NotificationTarget: ptr.String("__NotificationTarget__"),
+				LogConfiguration: &types.GameSessionQueueLogConfiguration{
+					DeliveryDestinations: []types.LogDeliveryDestination{
+						{
+							LogDestination: types.LogDeliveryDestinationType("CLOUDWATCH"),
+							DestinationArn: ptr.String("__DestinationArn__"),
+						},
+						{
+							LogDestination: types.LogDeliveryDestinationType("CLOUDWATCH"),
+							DestinationArn: ptr.String("__DestinationArn__"),
+						},
+					},
+				},
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -4959,6 +5010,7 @@ func TestCheckResponseSnapshot_ListContainerGroupDefinitionVersions(t *testing.T
 							types.LinuxCapability("AUDIT_CONTROL"),
 						},
 					},
+					Vcpu: ptr.Float64(1.0),
 				},
 				SupportContainerDefinitions: []types.SupportContainerDefinition{
 					{
@@ -5172,6 +5224,7 @@ func TestCheckResponseSnapshot_ListContainerGroupDefinitionVersions(t *testing.T
 							types.LinuxCapability("AUDIT_CONTROL"),
 						},
 					},
+					Vcpu: ptr.Float64(1.0),
 				},
 				SupportContainerDefinitions: []types.SupportContainerDefinition{
 					{
@@ -5412,6 +5465,7 @@ func TestCheckResponseSnapshot_ListContainerGroupDefinitions(t *testing.T) {
 							types.LinuxCapability("AUDIT_CONTROL"),
 						},
 					},
+					Vcpu: ptr.Float64(1.0),
 				},
 				SupportContainerDefinitions: []types.SupportContainerDefinition{
 					{
@@ -5625,6 +5679,7 @@ func TestCheckResponseSnapshot_ListContainerGroupDefinitions(t *testing.T) {
 							types.LinuxCapability("AUDIT_CONTROL"),
 						},
 					},
+					Vcpu: ptr.Float64(1.0),
 				},
 				SupportContainerDefinitions: []types.SupportContainerDefinition{
 					{
@@ -7488,6 +7543,7 @@ func TestCheckResponseSnapshot_UpdateContainerGroupDefinition(t *testing.T) {
 						types.LinuxCapability("AUDIT_CONTROL"),
 					},
 				},
+				Vcpu: ptr.Float64(1.0),
 			},
 			SupportContainerDefinitions: []types.SupportContainerDefinition{
 				{
@@ -7703,6 +7759,7 @@ func TestCheckResponseSnapshot_UpdateContainerGroupDefinition(t *testing.T) {
 					types.LinuxCapability("AUDIT_CONTROL"),
 				},
 			},
+			Vcpu: ptr.Float64(1.0),
 		},
 		SupportContainerDefinitions: []types.SupportContainerDefinitionInput{
 			{
@@ -7849,6 +7906,10 @@ func TestCheckResponseSnapshot_UpdateContainerGroupDefinition(t *testing.T) {
 		VersionDescription:        ptr.String("__VersionDescription__"),
 		SourceVersionNumber:       ptr.Int32(1),
 		OperatingSystem:           types.ContainerOperatingSystem("AMAZON_LINUX_2023"),
+		RemoveAttributes: []types.ContainerGroupDefinitionRemoveAttribute{
+			types.ContainerGroupDefinitionRemoveAttribute("TOTAL_VCPU_LIMIT"),
+			types.ContainerGroupDefinitionRemoveAttribute("TOTAL_VCPU_LIMIT"),
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -8195,6 +8256,18 @@ func TestCheckResponseSnapshot_UpdateGameSessionQueue(t *testing.T) {
 			},
 			CustomEventData:    ptr.String("__CustomEventData__"),
 			NotificationTarget: ptr.String("__NotificationTarget__"),
+			LogConfiguration: &types.GameSessionQueueLogConfiguration{
+				DeliveryDestinations: []types.LogDeliveryDestination{
+					{
+						LogDestination: types.LogDeliveryDestinationType("CLOUDWATCH"),
+						DestinationArn: ptr.String("__DestinationArn__"),
+					},
+					{
+						LogDestination: types.LogDeliveryDestinationType("CLOUDWATCH"),
+						DestinationArn: ptr.String("__DestinationArn__"),
+					},
+				},
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdateGameSessionQueue.response")
@@ -8244,6 +8317,26 @@ func TestCheckResponseSnapshot_UpdateGameSessionQueue(t *testing.T) {
 		},
 		CustomEventData:    ptr.String("__CustomEventData__"),
 		NotificationTarget: ptr.String("__NotificationTarget__"),
+		AddLogDeliveryDestinations: []types.LogDeliveryDestination{
+			{
+				LogDestination: types.LogDeliveryDestinationType("CLOUDWATCH"),
+				DestinationArn: ptr.String("__DestinationArn__"),
+			},
+			{
+				LogDestination: types.LogDeliveryDestinationType("CLOUDWATCH"),
+				DestinationArn: ptr.String("__DestinationArn__"),
+			},
+		},
+		RemoveLogDeliveryDestinations: []types.LogDeliveryDestination{
+			{
+				LogDestination: types.LogDeliveryDestinationType("CLOUDWATCH"),
+				DestinationArn: ptr.String("__DestinationArn__"),
+			},
+			{
+				LogDestination: types.LogDeliveryDestinationType("CLOUDWATCH"),
+				DestinationArn: ptr.String("__DestinationArn__"),
+			},
+		},
 	})
 	if err != nil {
 		t.Fatal(err)

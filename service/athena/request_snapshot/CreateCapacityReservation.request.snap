@@ -1,6 +1,5 @@
-POST /
+POST /capacity-reservations
 
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.CreateCapacityReservation
+Content-Type: application/json
 
 {"Name":"__Name__","Tags":[{"Key":"__Key__","Value":"__Value__"},{"Key":"__Key__","Value":"__Value__"}],"TargetDpus":1}

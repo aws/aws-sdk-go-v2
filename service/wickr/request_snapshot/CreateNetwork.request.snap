@@ -1,5 +1,6 @@
 POST /networks
 
 Content-Type: application/json
+X-Client-Token: __ClientToken__
 
-{"accessLevel":"STANDARD","enablePremiumFreeTrial":true,"encryptionKeyArn":"__EncryptionKeyArn__","networkName":"__NetworkName__"}
+{"accessLevel":"STANDARD","enablePremiumFreeTrial":true,"encryptionKeyArn":"__EncryptionKeyArn__","networkName":"__NetworkName__","tags":{"key0":"__Value__"}}

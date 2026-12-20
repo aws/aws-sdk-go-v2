@@ -9,6 +9,102 @@ import (
 	"time"
 )
 
+// Specifies where a new cluster's data comes from. To create a cluster from a
+// source cluster's data at a point in time, specify pointInTime . If you don't
+// specify a source, the cluster is created empty.
+//
+// The following types satisfy this interface:
+//
+//	ClusterSourceMemberPointInTime
+type ClusterSource interface {
+	isClusterSource()
+}
+
+// Creates the cluster from a source cluster's data at a point in time.
+type ClusterSourceMemberPointInTime struct {
+	Value PointInTimeSource
+
+	noSmithyDocumentSerde
+}
+
+func (*ClusterSourceMemberPointInTime) isClusterSource() {}
+func (v *ClusterSourceMemberPointInTime) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ClusterSource_pointInTime)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ClusterSourceMemberPointInTime) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Contains information about the source that you created a cluster from,
+// including the source cluster's ARN.
+//
+// The following types satisfy this interface:
+//
+//	ClusterSourceDetailsMemberPointInTime
+type ClusterSourceDetails interface {
+	isClusterSourceDetails()
+}
+
+// The source cluster that the cluster was created from.
+type ClusterSourceDetailsMemberPointInTime struct {
+	Value PointInTimeSourceDetails
+
+	noSmithyDocumentSerde
+}
+
+func (*ClusterSourceDetailsMemberPointInTime) isClusterSourceDetails() {}
+func (v *ClusterSourceDetailsMemberPointInTime) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ClusterSourceDetails_pointInTime)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ClusterSourceDetailsMemberPointInTime) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Contains the reason that a cluster is in its current status. GetCluster returns
+// it when the status is FAILED , for example when a cluster that you create from a
+// source can't be restored.
+type ClusterStatusReason struct {
+
+	// The reason code. For what each code means, see [Troubleshooting point-in-time restore failures] in the Aurora DSQL User Guide.
+	//
+	// [Troubleshooting point-in-time restore failures]: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/point-in-time-recovery.html#pitr-restore-failures
+	//
+	// This member is required.
+	Error ClusterStatusReasonCode
+
+	noSmithyDocumentSerde
+}
+
+func (v *ClusterStatusReason) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ClusterStatusReason)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ClusterStatusReason) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Error != "" {
+		s.WriteString(schemas.ClusterStatusReason_error, string(v.Error))
+	}
+}
+func (v *ClusterStatusReason) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ClusterStatusReason, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ClusterStatusReason_error:
+			var ev string
+			if err := d.ReadString(schemas.ClusterStatusReason_error, &ev); err != nil {
+				return err
+			}
+			v.Error = ClusterStatusReasonCode(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // A summary of the properties of a cluster.
 type ClusterSummary struct {
 
@@ -162,16 +258,124 @@ func (v *KinesisTargetDefinition) Deserialize(d smithy.ShapeDeserializer) error 
 	})
 }
 
-// Defines the structure for multi-Region cluster configurations, containing the
-// witness region and linked cluster settings.
+// A metric group to enable for advanced monitoring.
+type MetricGroupRequest struct {
+
+	// The name of the metric group to enable.
+	//
+	// This member is required.
+	MetricGroup MetricGroup
+
+	noSmithyDocumentSerde
+}
+
+func (v *MetricGroupRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MetricGroupRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MetricGroupRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MetricGroup != "" {
+		s.WriteString(schemas.MetricGroupRequest_metricGroup, string(v.MetricGroup))
+	}
+}
+func (v *MetricGroupRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MetricGroupRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MetricGroupRequest_metricGroup:
+			var ev string
+			if err := d.ReadString(schemas.MetricGroupRequest_metricGroup, &ev); err != nil {
+				return err
+			}
+			v.MetricGroup = MetricGroup(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A metric group that you enabled for advanced monitoring on a cluster.
+type MetricGroupResponse struct {
+
+	// The name of the metric group that you enabled.
+	//
+	// This member is required.
+	MetricGroup MetricGroup
+
+	noSmithyDocumentSerde
+}
+
+func (v *MetricGroupResponse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MetricGroupResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MetricGroupResponse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MetricGroup != "" {
+		s.WriteString(schemas.MetricGroupResponse_metricGroup, string(v.MetricGroup))
+	}
+}
+func (v *MetricGroupResponse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MetricGroupResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MetricGroupResponse_metricGroup:
+			var ev string
+			if err := d.ReadString(schemas.MetricGroupResponse_metricGroup, &ev); err != nil {
+				return err
+			}
+			v.MetricGroup = MetricGroup(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Defines the structure for multi-Region cluster configurations, including the
+// set of linked clusters and, for a cluster that has a witness Region, the witness
+// Region.
 type MultiRegionProperties struct {
 
-	// The set of peered clusters that form the multi-Region cluster configuration.
-	// Each peered cluster represents a database instance in a different Region.
+	// The Amazon Resource Names (ARNs) of the clusters in the multi-Region cluster,
+	// one cluster per Amazon Web Services Region. In a request, specify the ARNs of
+	// the peer clusters. GetCluster returns the ARNs of all the clusters in the
+	// multi-Region cluster, including the cluster that you requested.
 	Clusters []string
 
-	// The Region that serves as the witness region for a multi-Region cluster. The
-	// witness Region helps maintain cluster consistency and quorum.
+	// Specifies whether to create the cluster as part of a multi-Region cluster. To
+	// create a multi-Region cluster that has three peer Regions and no witness Region,
+	// set this property to true and omit witnessRegion . The cluster stays in the
+	// PENDING_SETUP state until you peer it with the other clusters by using
+	// UpdateCluster. For the steps, see [Create a three-Region cluster]in the Aurora DSQL User Guide.
+	//
+	// Specify this property only in requests. GetCluster doesn't return
+	// multiRegionEnabled .
+	//
+	// Aurora DSQL rejects the request in the following cases:
+	//
+	//   - You provide multiRegionProperties without multiRegionEnabled , a
+	//   witnessRegion , or clusters . To create a single-Region cluster, omit
+	//   multiRegionProperties .
+	//
+	//   - In CreateCluster, you set multiRegionEnabled to false and also provide a
+	//   witnessRegion or a non-empty clusters list.
+	//
+	//   - In UpdateCluster, you set multiRegionEnabled to false .
+	//
+	// Removing multiRegionProperties doesn't change a multi-Region cluster into a
+	// single-Region cluster.
+	//
+	// [Create a three-Region cluster]: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/multi-region-aws-cli.html#creating-three-region-clusters
+	MultiRegionEnabled *bool
+
+	// The Amazon Web Services Region that serves as the witness region for a
+	// multi-Region cluster. The witness Region helps maintain cluster consistency and
+	// quorum.
+	//
+	// This property applies only to a multi-Region cluster that has two peer Regions
+	// and a witness Region. A multi-Region cluster that has three peer Regions has no
+	// witness Region and doesn't include this property.
 	WitnessRegion *string
 
 	noSmithyDocumentSerde
@@ -184,7 +388,12 @@ func (v *MultiRegionProperties) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *MultiRegionProperties) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeClusterArnList(s, schemas.MultiRegionProperties_clusters, v.Clusters)
+	if v.Clusters != nil {
+		serializeClusterArnList(s, schemas.MultiRegionProperties_clusters, v.Clusters)
+	}
+	if v.MultiRegionEnabled != nil {
+		s.WriteBool(schemas.MultiRegionProperties_multiRegionEnabled, *v.MultiRegionEnabled)
+	}
 	if v.WitnessRegion != nil {
 		s.WriteString(schemas.MultiRegionProperties_witnessRegion, *v.WitnessRegion)
 	}
@@ -194,9 +403,203 @@ func (v *MultiRegionProperties) Deserialize(d smithy.ShapeDeserializer) error {
 		switch s {
 		case schemas.MultiRegionProperties_clusters:
 			return deserializeClusterArnList(d, schemas.MultiRegionProperties_clusters, &v.Clusters)
+		case schemas.MultiRegionProperties_multiRegionEnabled:
+			v.MultiRegionEnabled = new(bool)
+			return d.ReadBool(schemas.MultiRegionProperties_multiRegionEnabled, v.MultiRegionEnabled)
 		case schemas.MultiRegionProperties_witnessRegion:
 			v.WitnessRegion = new(string)
 			return d.ReadString(schemas.MultiRegionProperties_witnessRegion, v.WitnessRegion)
+		}
+		return nil
+	})
+}
+
+// Specifies the source cluster and the point in its history to create a new
+// cluster from. The point in time must be within the source cluster's recovery
+// window. Creating a cluster from a source doesn't change the source cluster.
+type PointInTimeSource struct {
+
+	// The source cluster's ID or ARN. You can specify the source cluster as either of
+	// the following:
+	//
+	//   - The source cluster ID.
+	//
+	//   - The source cluster ARN.
+	//
+	// The source cluster must be in the same partition, Amazon Web Services Region,
+	// and account as the new cluster. You can specify a deleted cluster until its
+	// recoverableUntil time.
+	//
+	// This member is required.
+	SourceClusterIdentifier *string
+
+	// The point in the source cluster's history to create the cluster from.
+	//
+	// This member is required.
+	Target PointInTimeTarget
+
+	noSmithyDocumentSerde
+}
+
+func (v *PointInTimeSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PointInTimeSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PointInTimeSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SourceClusterIdentifier != nil {
+		s.WriteString(schemas.PointInTimeSource_sourceClusterIdentifier, *v.SourceClusterIdentifier)
+	}
+	if v.Target != nil {
+		serializePointInTimeTarget(s, schemas.PointInTimeSource_target, v.Target)
+	}
+}
+func (v *PointInTimeSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PointInTimeSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PointInTimeSource_sourceClusterIdentifier:
+			v.SourceClusterIdentifier = new(string)
+			return d.ReadString(schemas.PointInTimeSource_sourceClusterIdentifier, v.SourceClusterIdentifier)
+		case schemas.PointInTimeSource_target:
+			return deserializePointInTimeTarget(d, schemas.PointInTimeSource_target, &v.Target)
+		}
+		return nil
+	})
+}
+
+// Contains information about the source cluster that you created a cluster from.
+type PointInTimeSourceDetails struct {
+
+	// The ARN of the source cluster.
+	//
+	// This member is required.
+	SourceClusterArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PointInTimeSourceDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PointInTimeSourceDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PointInTimeSourceDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SourceClusterArn != nil {
+		s.WriteString(schemas.PointInTimeSourceDetails_sourceClusterArn, *v.SourceClusterArn)
+	}
+}
+func (v *PointInTimeSourceDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PointInTimeSourceDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PointInTimeSourceDetails_sourceClusterArn:
+			v.SourceClusterArn = new(string)
+			return d.ReadString(schemas.PointInTimeSourceDetails_sourceClusterArn, v.SourceClusterArn)
+		}
+		return nil
+	})
+}
+
+// Specifies a point in a source cluster's history, either as a timestamp to
+// millisecond precision or as a Timespec to nanosecond precision. Specify exactly
+// one.
+//
+// The following types satisfy this interface:
+//
+//	PointInTimeTargetMemberTimespec
+//	PointInTimeTargetMemberTimestamp
+type PointInTimeTarget interface {
+	isPointInTimeTarget()
+}
+
+// The point in time, to nanosecond precision.
+type PointInTimeTargetMemberTimespec struct {
+	Value Timespec
+
+	noSmithyDocumentSerde
+}
+
+func (*PointInTimeTargetMemberTimespec) isPointInTimeTarget() {}
+func (v *PointInTimeTargetMemberTimespec) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PointInTimeTarget_timespec)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PointInTimeTargetMemberTimespec) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The point in time, to millisecond precision.
+type PointInTimeTargetMemberTimestamp struct {
+	Value time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (*PointInTimeTargetMemberTimestamp) isPointInTimeTarget() {}
+func (v *PointInTimeTargetMemberTimestamp) Serialize(s smithy.ShapeSerializer) {
+	s.WriteTime(schemas.PointInTimeTarget_timestamp, v.Value)
+}
+func (v *PointInTimeTargetMemberTimestamp) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadTime(schemas.PointInTimeTarget_timestamp, &v.Value)
+}
+
+// Contains a cluster's point-in-time recovery settings and recovery window. You
+// can recover a cluster to any point from earliestRecoverableTime to the current
+// time. For a DELETING or DELETED cluster, that range ends at deletionTime . After
+// you delete a cluster, you can recover it until recoverableUntil .
+type RecoveryDetails struct {
+
+	// The number of days that you can recover the cluster to an earlier point in
+	// time. A value of 0 means that the cluster is opted out of point-in-time
+	// recovery.
+	//
+	// This member is required.
+	RecoveryPeriodInDays *int32
+
+	// The earliest point in time that you can recover the cluster to. Absent when
+	// recoveryPeriodInDays is 0, and absent until the cluster first becomes ACTIVE .
+	EarliestRecoverableTime *time.Time
+
+	// The time until which you can restore a deleted cluster: its deletion time plus
+	// its recovery period. After this time, Aurora DSQL permanently deletes the
+	// cluster. Present only when the status is DELETING or DELETED and the cluster
+	// can still be recovered.
+	RecoverableUntil *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *RecoveryDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RecoveryDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RecoveryDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EarliestRecoverableTime != nil {
+		s.WriteTime(schemas.RecoveryDetails_earliestRecoverableTime, *v.EarliestRecoverableTime)
+	}
+	if v.RecoverableUntil != nil {
+		s.WriteTime(schemas.RecoveryDetails_recoverableUntil, *v.RecoverableUntil)
+	}
+	if v.RecoveryPeriodInDays != nil {
+		s.WriteInt32(schemas.RecoveryDetails_recoveryPeriodInDays, *v.RecoveryPeriodInDays)
+	}
+}
+func (v *RecoveryDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RecoveryDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RecoveryDetails_earliestRecoverableTime:
+			v.EarliestRecoverableTime = new(time.Time)
+			return d.ReadTime(schemas.RecoveryDetails_earliestRecoverableTime, v.EarliestRecoverableTime)
+		case schemas.RecoveryDetails_recoverableUntil:
+			v.RecoverableUntil = new(time.Time)
+			return d.ReadTime(schemas.RecoveryDetails_recoverableUntil, v.RecoverableUntil)
+		case schemas.RecoveryDetails_recoveryPeriodInDays:
+			v.RecoveryPeriodInDays = new(int32)
+			return d.ReadInt32(schemas.RecoveryDetails_recoveryPeriodInDays, v.RecoveryPeriodInDays)
 		}
 		return nil
 	})
@@ -357,6 +760,50 @@ func (v *TargetDefinitionMemberKinesis) Deserialize(d smithy.ShapeDeserializer) 
 	return v.Value.Deserialize(d)
 }
 
+// Specifies a point in time to nanosecond precision, as a number of whole seconds
+// since the Unix epoch (1970-01-01T00:00:00Z) plus a number of nanoseconds within
+// that second. Use it when you need finer precision than a timestamp.
+type Timespec struct {
+
+	// The number of whole seconds since the Unix epoch (1970-01-01T00:00:00Z). The
+	// maximum value is 9999-12-31T23:59:59Z.
+	//
+	// This member is required.
+	Seconds *int64
+
+	// The number of nanoseconds after seconds . The default is 0.
+	Nanoseconds int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *Timespec) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Timespec)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Timespec) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Nanoseconds != 0 {
+		s.WriteInt32(schemas.Timespec_nanoseconds, v.Nanoseconds)
+	}
+	if v.Seconds != nil {
+		s.WriteInt64(schemas.Timespec_seconds, *v.Seconds)
+	}
+}
+func (v *Timespec) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Timespec, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Timespec_nanoseconds:
+			return d.ReadInt32(schemas.Timespec_nanoseconds, &v.Nanoseconds)
+		case schemas.Timespec_seconds:
+			v.Seconds = new(int64)
+			return d.ReadInt64(schemas.Timespec_seconds, v.Seconds)
+		}
+		return nil
+	})
+}
+
 // Stores information about a field passed inside a request that resulted in an
 // validation error.
 type ValidationExceptionField struct {
@@ -413,4 +860,7 @@ type UnknownUnionMember struct {
 	noSmithyDocumentSerde
 }
 
-func (*UnknownUnionMember) isTargetDefinition() {}
+func (*UnknownUnionMember) isClusterSource()        {}
+func (*UnknownUnionMember) isClusterSourceDetails() {}
+func (*UnknownUnionMember) isPointInTimeTarget()    {}
+func (*UnknownUnionMember) isTargetDefinition()     {}

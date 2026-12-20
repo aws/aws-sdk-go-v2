@@ -292,11 +292,21 @@ func (v *ControlOperationFilter) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ControlOperationFilter) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeControlIdentifiers(s, schemas.ControlOperationFilter_controlIdentifiers, v.ControlIdentifiers)
-	serializeControlOperationTypes(s, schemas.ControlOperationFilter_controlOperationTypes, v.ControlOperationTypes)
-	serializeEnabledControlIdentifiers(s, schemas.ControlOperationFilter_enabledControlIdentifiers, v.EnabledControlIdentifiers)
-	serializeControlOperationStatuses(s, schemas.ControlOperationFilter_statuses, v.Statuses)
-	serializeTargetIdentifiers(s, schemas.ControlOperationFilter_targetIdentifiers, v.TargetIdentifiers)
+	if v.ControlIdentifiers != nil {
+		serializeControlIdentifiers(s, schemas.ControlOperationFilter_controlIdentifiers, v.ControlIdentifiers)
+	}
+	if v.ControlOperationTypes != nil {
+		serializeControlOperationTypes(s, schemas.ControlOperationFilter_controlOperationTypes, v.ControlOperationTypes)
+	}
+	if v.EnabledControlIdentifiers != nil {
+		serializeEnabledControlIdentifiers(s, schemas.ControlOperationFilter_enabledControlIdentifiers, v.EnabledControlIdentifiers)
+	}
+	if v.Statuses != nil {
+		serializeControlOperationStatuses(s, schemas.ControlOperationFilter_statuses, v.Statuses)
+	}
+	if v.TargetIdentifiers != nil {
+		serializeTargetIdentifiers(s, schemas.ControlOperationFilter_targetIdentifiers, v.TargetIdentifiers)
+	}
 }
 func (v *ControlOperationFilter) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ControlOperationFilter, func(s *smithy.Schema) error {
@@ -554,7 +564,9 @@ func (v *EnabledBaselineDetails) SerializeMembers(s smithy.ShapeSerializer) {
 		v.DriftStatusSummary.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeEnabledBaselineParameterSummaries(s, schemas.EnabledBaselineDetails_parameters, v.Parameters)
+	if v.Parameters != nil {
+		serializeEnabledBaselineParameterSummaries(s, schemas.EnabledBaselineDetails_parameters, v.Parameters)
+	}
 	if v.ParentIdentifier != nil {
 		s.WriteString(schemas.EnabledBaselineDetails_parentIdentifier, *v.ParentIdentifier)
 	}
@@ -669,6 +681,10 @@ type EnabledBaselineDriftTypes struct {
 	// the account is moved.
 	Inheritance *EnabledBaselineInheritanceDrift
 
+	// Source drift occurs when an enabled baseline no longer matches the landing
+	// zone's configuration.
+	Source *EnabledBaselineSourceDrift
+
 	noSmithyDocumentSerde
 }
 
@@ -684,6 +700,11 @@ func (v *EnabledBaselineDriftTypes) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Inheritance.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.Source != nil {
+		s.WriteStruct(schemas.EnabledBaselineDriftTypes_source)
+		v.Source.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 func (v *EnabledBaselineDriftTypes) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.EnabledBaselineDriftTypes, func(s *smithy.Schema) error {
@@ -691,6 +712,9 @@ func (v *EnabledBaselineDriftTypes) Deserialize(d smithy.ShapeDeserializer) erro
 		case schemas.EnabledBaselineDriftTypes_inheritance:
 			v.Inheritance = &EnabledBaselineInheritanceDrift{}
 			return v.Inheritance.Deserialize(d)
+		case schemas.EnabledBaselineDriftTypes_source:
+			v.Source = &EnabledBaselineSourceDrift{}
+			return v.Source.Deserialize(d)
 		}
 		return nil
 	})
@@ -711,6 +735,9 @@ type EnabledBaselineFilter struct {
 	// results of the ListEnabledBaseline output.
 	ParentIdentifiers []string
 
+	// A list of EnabledBaselineDriftStatus items for enabled baselines.
+	SourceDriftStatuses []EnabledBaselineDriftStatus
+
 	// A list of EnablementStatus items.
 	Statuses []EnablementStatus
 
@@ -727,11 +754,24 @@ func (v *EnabledBaselineFilter) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *EnabledBaselineFilter) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeEnabledBaselineBaselineIdentifiers(s, schemas.EnabledBaselineFilter_baselineIdentifiers, v.BaselineIdentifiers)
-	serializeEnabledBaselineDriftStatuses(s, schemas.EnabledBaselineFilter_inheritanceDriftStatuses, v.InheritanceDriftStatuses)
-	serializeEnabledBaselineParentIdentifiers(s, schemas.EnabledBaselineFilter_parentIdentifiers, v.ParentIdentifiers)
-	serializeEnabledBaselineEnablementStatuses(s, schemas.EnabledBaselineFilter_statuses, v.Statuses)
-	serializeEnabledBaselineTargetIdentifiers(s, schemas.EnabledBaselineFilter_targetIdentifiers, v.TargetIdentifiers)
+	if v.BaselineIdentifiers != nil {
+		serializeEnabledBaselineBaselineIdentifiers(s, schemas.EnabledBaselineFilter_baselineIdentifiers, v.BaselineIdentifiers)
+	}
+	if v.InheritanceDriftStatuses != nil {
+		serializeEnabledBaselineDriftStatuses(s, schemas.EnabledBaselineFilter_inheritanceDriftStatuses, v.InheritanceDriftStatuses)
+	}
+	if v.ParentIdentifiers != nil {
+		serializeEnabledBaselineParentIdentifiers(s, schemas.EnabledBaselineFilter_parentIdentifiers, v.ParentIdentifiers)
+	}
+	if v.SourceDriftStatuses != nil {
+		serializeEnabledBaselineDriftStatuses(s, schemas.EnabledBaselineFilter_sourceDriftStatuses, v.SourceDriftStatuses)
+	}
+	if v.Statuses != nil {
+		serializeEnabledBaselineEnablementStatuses(s, schemas.EnabledBaselineFilter_statuses, v.Statuses)
+	}
+	if v.TargetIdentifiers != nil {
+		serializeEnabledBaselineTargetIdentifiers(s, schemas.EnabledBaselineFilter_targetIdentifiers, v.TargetIdentifiers)
+	}
 }
 func (v *EnabledBaselineFilter) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.EnabledBaselineFilter, func(s *smithy.Schema) error {
@@ -742,6 +782,8 @@ func (v *EnabledBaselineFilter) Deserialize(d smithy.ShapeDeserializer) error {
 			return deserializeEnabledBaselineDriftStatuses(d, schemas.EnabledBaselineFilter_inheritanceDriftStatuses, &v.InheritanceDriftStatuses)
 		case schemas.EnabledBaselineFilter_parentIdentifiers:
 			return deserializeEnabledBaselineParentIdentifiers(d, schemas.EnabledBaselineFilter_parentIdentifiers, &v.ParentIdentifiers)
+		case schemas.EnabledBaselineFilter_sourceDriftStatuses:
+			return deserializeEnabledBaselineDriftStatuses(d, schemas.EnabledBaselineFilter_sourceDriftStatuses, &v.SourceDriftStatuses)
 		case schemas.EnabledBaselineFilter_statuses:
 			return deserializeEnabledBaselineEnablementStatuses(d, schemas.EnabledBaselineFilter_statuses, &v.Statuses)
 		case schemas.EnabledBaselineFilter_targetIdentifiers:
@@ -882,6 +924,42 @@ func (v *EnabledBaselineParameterSummary) Deserialize(d smithy.ShapeDeserializer
 			if ov, ok := dv.(smithydocument.Opaque); ok {
 				v.Value = internaldocument.NewDocumentUnmarshaler(ov.Value)
 			}
+			return nil
+		}
+		return nil
+	})
+}
+
+// The source drift summary for the enabled baseline. Source drift occurs when an
+// enabled baseline no longer matches the landing zone's configuration.
+type EnabledBaselineSourceDrift struct {
+
+	// The source drift status for the enabled baseline.
+	Status EnabledBaselineDriftStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *EnabledBaselineSourceDrift) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EnabledBaselineSourceDrift)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EnabledBaselineSourceDrift) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Status != "" {
+		s.WriteString(schemas.EnabledBaselineSourceDrift_status, string(v.Status))
+	}
+}
+func (v *EnabledBaselineSourceDrift) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EnabledBaselineSourceDrift, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EnabledBaselineSourceDrift_status:
+			var ev string
+			if err := d.ReadString(schemas.EnabledBaselineSourceDrift_status, &ev); err != nil {
+				return err
+			}
+			v.Status = EnabledBaselineDriftStatus(ev)
 			return nil
 		}
 		return nil
@@ -1041,7 +1119,9 @@ func (v *EnabledControlDetails) SerializeMembers(s smithy.ShapeSerializer) {
 		v.DriftStatusSummary.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeEnabledControlParameterSummaries(s, schemas.EnabledControlDetails_parameters, v.Parameters)
+	if v.Parameters != nil {
+		serializeEnabledControlParameterSummaries(s, schemas.EnabledControlDetails_parameters, v.Parameters)
+	}
 	if v.ParentIdentifier != nil {
 		s.WriteString(schemas.EnabledControlDetails_parentIdentifier, *v.ParentIdentifier)
 	}
@@ -1053,7 +1133,9 @@ func (v *EnabledControlDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.TargetIdentifier != nil {
 		s.WriteString(schemas.EnabledControlDetails_targetIdentifier, *v.TargetIdentifier)
 	}
-	serializeTargetRegions(s, schemas.EnabledControlDetails_targetRegions, v.TargetRegions)
+	if v.TargetRegions != nil {
+		serializeTargetRegions(s, schemas.EnabledControlDetails_targetRegions, v.TargetRegions)
+	}
 }
 func (v *EnabledControlDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.EnabledControlDetails, func(s *smithy.Schema) error {
@@ -1167,12 +1249,24 @@ func (v *EnabledControlFilter) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *EnabledControlFilter) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeControlIdentifiers(s, schemas.EnabledControlFilter_controlIdentifiers, v.ControlIdentifiers)
-	serializeDriftStatuses(s, schemas.EnabledControlFilter_driftStatuses, v.DriftStatuses)
-	serializeDriftStatuses(s, schemas.EnabledControlFilter_inheritanceDriftStatuses, v.InheritanceDriftStatuses)
-	serializeParentIdentifiers(s, schemas.EnabledControlFilter_parentIdentifiers, v.ParentIdentifiers)
-	serializeDriftStatuses(s, schemas.EnabledControlFilter_resourceDriftStatuses, v.ResourceDriftStatuses)
-	serializeEnablementStatuses(s, schemas.EnabledControlFilter_statuses, v.Statuses)
+	if v.ControlIdentifiers != nil {
+		serializeControlIdentifiers(s, schemas.EnabledControlFilter_controlIdentifiers, v.ControlIdentifiers)
+	}
+	if v.DriftStatuses != nil {
+		serializeDriftStatuses(s, schemas.EnabledControlFilter_driftStatuses, v.DriftStatuses)
+	}
+	if v.InheritanceDriftStatuses != nil {
+		serializeDriftStatuses(s, schemas.EnabledControlFilter_inheritanceDriftStatuses, v.InheritanceDriftStatuses)
+	}
+	if v.ParentIdentifiers != nil {
+		serializeParentIdentifiers(s, schemas.EnabledControlFilter_parentIdentifiers, v.ParentIdentifiers)
+	}
+	if v.ResourceDriftStatuses != nil {
+		serializeDriftStatuses(s, schemas.EnabledControlFilter_resourceDriftStatuses, v.ResourceDriftStatuses)
+	}
+	if v.Statuses != nil {
+		serializeEnablementStatuses(s, schemas.EnabledControlFilter_statuses, v.Statuses)
+	}
 }
 func (v *EnabledControlFilter) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.EnabledControlFilter, func(s *smithy.Schema) error {
@@ -1558,7 +1652,9 @@ func (v *LandingZoneDetail) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Manifest != nil {
 		s.WriteDocument(schemas.LandingZoneDetail_manifest, &smithydocument.Opaque{Value: v.Manifest})
 	}
-	serializeRemediationTypes(s, schemas.LandingZoneDetail_remediationTypes, v.RemediationTypes)
+	if v.RemediationTypes != nil {
+		serializeRemediationTypes(s, schemas.LandingZoneDetail_remediationTypes, v.RemediationTypes)
+	}
 	if v.Status != "" {
 		s.WriteString(schemas.LandingZoneDetail_status, string(v.Status))
 	}
@@ -1771,8 +1867,12 @@ func (v *LandingZoneOperationFilter) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *LandingZoneOperationFilter) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeLandingZoneOperationStatuses(s, schemas.LandingZoneOperationFilter_statuses, v.Statuses)
-	serializeLandingZoneOperationTypes(s, schemas.LandingZoneOperationFilter_types, v.Types)
+	if v.Statuses != nil {
+		serializeLandingZoneOperationStatuses(s, schemas.LandingZoneOperationFilter_statuses, v.Statuses)
+	}
+	if v.Types != nil {
+		serializeLandingZoneOperationTypes(s, schemas.LandingZoneOperationFilter_types, v.Types)
+	}
 }
 func (v *LandingZoneOperationFilter) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.LandingZoneOperationFilter, func(s *smithy.Schema) error {

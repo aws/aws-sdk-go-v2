@@ -628,3 +628,25 @@ func ExampleToolInputSchema_outputUsage() {
 }
 
 var _ document.Interface
+
+func ExampleTrustedIdentitySource_outputUsage() {
+	var union types.TrustedIdentitySource
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.TrustedIdentitySourceMemberIdentityProviderArn:
+		_ = v.Value // Value is string
+
+	case *types.TrustedIdentitySourceMemberIdentityStoreArn:
+		_ = v.Value // Value is string
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *string
+var _ *string

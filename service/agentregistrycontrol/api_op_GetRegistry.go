@@ -108,6 +108,11 @@ type GetRegistryOutput struct {
 	// customer-managed Amazon Web Services KMS key encrypts the registry.
 	EncryptionConfiguration *types.EncryptionConfiguration
 
+	// The registry's record visibility configuration and any pending change. Only the
+	// registry owner's account receives this member. Absent when the registry has no
+	// configuration and no pending change.
+	RecordVisibilityConfigurationState *types.RecordVisibilityConfigurationState
+
 	// The reason for the current status. Typically populated when the status
 	// indicates a failure state.
 	StatusReason *string
@@ -159,6 +164,11 @@ func (v *GetRegistryOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.GetRegistryResponse_name, *v.Name)
 	}
+	if v.RecordVisibilityConfigurationState != nil {
+		s.WriteStruct(schemas.GetRegistryResponse_recordVisibilityConfigurationState)
+		v.RecordVisibilityConfigurationState.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.RegistryArn != nil {
 		s.WriteString(schemas.GetRegistryResponse_registryArn, *v.RegistryArn)
 	}
@@ -202,6 +212,9 @@ func (v *GetRegistryOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GetRegistryResponse_name:
 			v.Name = new(string)
 			return d.ReadString(schemas.GetRegistryResponse_name, v.Name)
+		case schemas.GetRegistryResponse_recordVisibilityConfigurationState:
+			v.RecordVisibilityConfigurationState = &types.RecordVisibilityConfigurationState{}
+			return v.RecordVisibilityConfigurationState.Deserialize(d)
 		case schemas.GetRegistryResponse_registryArn:
 			v.RegistryArn = new(string)
 			return d.ReadString(schemas.GetRegistryResponse_registryArn, v.RegistryArn)

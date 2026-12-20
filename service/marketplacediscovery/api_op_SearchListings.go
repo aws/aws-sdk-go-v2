@@ -5,13 +5,16 @@ package marketplacediscovery
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/marketplacediscovery/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/marketplacediscovery/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Returns a list of product listings based on search criteria and filters. You
-// can search by keyword, filter by category, pricing model, fulfillment type, and
-// other attributes, and sort results by relevance or customer rating.
+// Searches for listings that match your search criteria and filters. You can
+// search by keyword, filter by category, pricing model, fulfillment type, and
+// other attributes, and sort results by relevance or customer rating. The
+// operation returns results in pages. Use nextToken to retrieve the next page.
 func (c *Client) SearchListings(ctx context.Context, params *SearchListingsInput, optFns ...func(*Options)) (*SearchListingsOutput, error) {
 	if params == nil {
 		params = &SearchListingsInput{}
@@ -29,35 +32,77 @@ func (c *Client) SearchListings(ctx context.Context, params *SearchListingsInput
 
 type SearchListingsInput struct {
 
-	// Filters to narrow search results. Multiple filters are combined with AND logic.
-	// Multiple values within the same filter are combined with OR logic.
+	// Filters to narrow search results. A result must match every filter. Within one
+	// filter, a result matches if it has any of the values.
 	Filters []types.SearchFilter
 
-	// A BCP 47 language tag or comma-separated priority list specifying the preferred
-	// locale for response content. See Locale for supported values, constraints,
-	// fallback behavior, and the default locale. If omitted, the service returns
-	// content in the default locale.
+	// The preferred locale for response content, as a Best Current Practice 47 (BCP
+	// 47) language tag or a comma-separated priority list of language tags. See Locale
+	// for supported values, constraints, fallback behavior, and the default locale. If
+	// you omit this field, the service returns content in the default locale.
 	Locale *string
 
-	// The maximum number of results that are returned per call. You can use nextToken
-	// to get more results.
+	// The maximum number of listings to return in each call. If you omit this field,
+	// the default is 25. Use nextToken to retrieve the next page.
 	MaxResults *int32
 
-	// If nextToken is returned, there are more results available. Make the call again
-	// using the returned token to retrieve the next page.
+	// If the service returns nextToken , more results are available. The value of
+	// nextToken is a unique pagination token for each page. Make the call again with
+	// the returned token to retrieve the next page. Keep all other arguments
+	// unchanged. Each pagination token expires after 24 hours. An expired pagination
+	// token returns a ValidationException .
 	NextToken *string
 
 	// The search query text to find relevant listings.
 	SearchText *string
 
-	// The field to sort results by. Valid values are RELEVANCE and
-	// AVERAGE_CUSTOMER_RATING .
+	// The field to sort results by. If you do not specify a value, the service sorts
+	// by RELEVANCE . This field has one of the following values:
+	//
+	// AVERAGE_CUSTOMER_RATING Sorts by average customer rating.
+	//
+	// RELEVANCE Sorts by relevance to the search query.
 	SortBy types.SearchListingsSortBy
 
-	// The sort direction. Valid values are DESCENDING and ASCENDING .
+	// The sort direction. If you do not specify a value, the service sorts in
+	// DESCENDING order. This field has one of the following values:
+	//
+	// ASCENDING Sorts from lowest to highest.
+	//
+	// DESCENDING Sorts from highest to lowest.
 	SortOrder types.SearchListingsSortOrder
 
 	noSmithyDocumentSerde
+}
+
+func (v *SearchListingsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SearchListingsInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SearchListingsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Filters != nil {
+		serializeSearchFilterList(s, schemas.SearchListingsInput_filters, v.Filters)
+	}
+	if v.Locale != nil {
+		s.WriteString(schemas.SearchListingsInput_locale, *v.Locale)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.SearchListingsInput_maxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.SearchListingsInput_nextToken, *v.NextToken)
+	}
+	if v.SearchText != nil {
+		s.WriteString(schemas.SearchListingsInput_searchText, *v.SearchText)
+	}
+	if v.SortBy != "" {
+		s.WriteString(schemas.SearchListingsInput_sortBy, string(v.SortBy))
+	}
+	if v.SortOrder != "" {
+		s.WriteString(schemas.SearchListingsInput_sortOrder, string(v.SortOrder))
+	}
 }
 
 type SearchListingsOutput struct {
@@ -74,8 +119,11 @@ type SearchListingsOutput struct {
 	// This member is required.
 	TotalResults *int64
 
-	// If nextToken is returned, there are more results available. Make the call again
-	// using the returned token to retrieve the next page.
+	// If the service returns nextToken , more results are available. The value of
+	// nextToken is a unique pagination token for each page. Make the call again with
+	// the returned token to retrieve the next page. Keep all other arguments
+	// unchanged. Each pagination token expires after 24 hours. An expired pagination
+	// token returns a ValidationException .
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.
@@ -84,13 +132,43 @@ type SearchListingsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SearchListingsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SearchListingsOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SearchListingsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ListingSummaries != nil {
+		serializeListingSummaryList(s, schemas.SearchListingsOutput_listingSummaries, v.ListingSummaries)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.SearchListingsOutput_nextToken, *v.NextToken)
+	}
+	if v.TotalResults != nil {
+		s.WriteInt64(schemas.SearchListingsOutput_totalResults, *v.TotalResults)
+	}
+}
+func (v *SearchListingsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SearchListingsOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SearchListingsOutput_listingSummaries:
+			return deserializeListingSummaryList(d, schemas.SearchListingsOutput_listingSummaries, &v.ListingSummaries)
+		case schemas.SearchListingsOutput_nextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.SearchListingsOutput_nextToken, v.NextToken)
+		case schemas.SearchListingsOutput_totalResults:
+			v.TotalResults = new(int64)
+			return d.ReadInt64(schemas.SearchListingsOutput_totalResults, v.TotalResults)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationSearchListingsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpSearchListings{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.SearchListings, schemas.SearchListingsInput, schemas.SearchListingsOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpSearchListings{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.SearchListings, schemas.SearchListingsInput, schemas.SearchListingsOutput), output: &SearchListingsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 
@@ -129,8 +207,8 @@ func (c *Client) addOperationSearchListingsMiddlewares(stack *middleware.Stack, 
 
 // SearchListingsPaginatorOptions is the paginator options for SearchListings
 type SearchListingsPaginatorOptions struct {
-	// The maximum number of results that are returned per call. You can use nextToken
-	// to get more results.
+	// The maximum number of listings to return in each call. If you omit this field,
+	// the default is 25. Use nextToken to retrieve the next page.
 	Limit int32
 
 	// Set to true if pagination should stop if the service returns a pagination token

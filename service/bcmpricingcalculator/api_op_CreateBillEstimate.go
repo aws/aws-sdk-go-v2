@@ -96,7 +96,9 @@ func (v *CreateBillEstimateInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.CreateBillEstimateRequest_name, *v.Name)
 	}
-	serializeTags(s, schemas.CreateBillEstimateRequest_tags, v.Tags)
+	if v.Tags != nil {
+		serializeTags(s, schemas.CreateBillEstimateRequest_tags, v.Tags)
+	}
 }
 
 type CreateBillEstimateOutput struct {
@@ -137,7 +139,7 @@ type CreateBillEstimateOutput struct {
 	//  This attribute provides the reason if a Bill estimate result generation fails.
 	FailureMessage *string
 
-	// The setting for the reserved instance and savings plan group sharing used in
+	// The setting for the reserved instance and savings plans group sharing used in
 	// this estimate.
 	GroupSharingPreference types.GroupSharingPreferenceEnum
 

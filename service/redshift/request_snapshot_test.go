@@ -607,6 +607,19 @@ func TestCheckRequestSnapshot_CreateCluster(t *testing.T) {
 		RedshiftIdcApplicationArn:            ptr.String("__RedshiftIdcApplicationArn__"),
 		CatalogName:                          ptr.String("__CatalogName__"),
 		ExtraComputeForAutomaticOptimization: ptr.Bool(true),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3806,6 +3819,43 @@ func TestCheckRequestSnapshot_ListRecommendations(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ModifyAccountAttributes(t *testing.T) {
+	input := &ModifyAccountAttributesInput{
+		IdentityConfiguration: &types.AccountIdentityConfiguration{
+			IdentityFederation: &types.AccountIdentityFederation{
+				Mode: types.IdentityFederationValue("DEFAULT"),
+			},
+			SystemRolesFederation: &types.AccountSystemRolesFederation{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ModifyAccountAttributes(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifyAccountAttributes"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ModifyAquaConfiguration(t *testing.T) {
 	input := &ModifyAquaConfigurationInput{
 		ClusterIdentifier:       ptr.String("__ClusterIdentifier__"),
@@ -3900,6 +3950,19 @@ func TestCheckRequestSnapshot_ModifyCluster(t *testing.T) {
 		IpAddressType:                        ptr.String("__IpAddressType__"),
 		MultiAZ:                              ptr.Bool(true),
 		ExtraComputeForAutomaticOptimization: ptr.Bool(true),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -4872,6 +4935,19 @@ func TestCheckRequestSnapshot_RestoreFromClusterSnapshot(t *testing.T) {
 		MultiAZ:                      ptr.Bool(true),
 		CatalogName:                  ptr.String("__CatalogName__"),
 		RedshiftIdcApplicationArn:    ptr.String("__RedshiftIdcApplicationArn__"),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -5533,6 +5609,19 @@ func TestUpdateRequestSnapshot_CreateCluster(t *testing.T) {
 		RedshiftIdcApplicationArn:            ptr.String("__RedshiftIdcApplicationArn__"),
 		CatalogName:                          ptr.String("__CatalogName__"),
 		ExtraComputeForAutomaticOptimization: ptr.Bool(true),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -8732,6 +8821,43 @@ func TestUpdateRequestSnapshot_ListRecommendations(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_ModifyAccountAttributes(t *testing.T) {
+	input := &ModifyAccountAttributesInput{
+		IdentityConfiguration: &types.AccountIdentityConfiguration{
+			IdentityFederation: &types.AccountIdentityFederation{
+				Mode: types.IdentityFederationValue("DEFAULT"),
+			},
+			SystemRolesFederation: &types.AccountSystemRolesFederation{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ModifyAccountAttributes(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifyAccountAttributes"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ModifyAquaConfiguration(t *testing.T) {
 	input := &ModifyAquaConfigurationInput{
 		ClusterIdentifier:       ptr.String("__ClusterIdentifier__"),
@@ -8826,6 +8952,19 @@ func TestUpdateRequestSnapshot_ModifyCluster(t *testing.T) {
 		IpAddressType:                        ptr.String("__IpAddressType__"),
 		MultiAZ:                              ptr.Bool(true),
 		ExtraComputeForAutomaticOptimization: ptr.Bool(true),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -9798,6 +9937,19 @@ func TestUpdateRequestSnapshot_RestoreFromClusterSnapshot(t *testing.T) {
 		MultiAZ:                      ptr.Bool(true),
 		CatalogName:                  ptr.String("__CatalogName__"),
 		RedshiftIdcApplicationArn:    ptr.String("__RedshiftIdcApplicationArn__"),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""

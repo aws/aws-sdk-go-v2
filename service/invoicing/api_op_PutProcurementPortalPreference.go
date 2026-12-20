@@ -36,12 +36,6 @@ func (c *Client) PutProcurementPortalPreference(ctx context.Context, params *Put
 
 type PutProcurementPortalPreferenceInput struct {
 
-	// Updated list of contact information for portal administrators and technical
-	// contacts.
-	//
-	// This member is required.
-	Contacts []types.Contact
-
 	// Updated flag indicating whether e-invoice delivery is enabled for this
 	// procurement portal preference.
 	//
@@ -54,7 +48,7 @@ type PutProcurementPortalPreferenceInput struct {
 	ProcurementPortalPreferenceArn *string
 
 	// Updated flag indicating whether purchase order retrieval is enabled for this
-	// procurement portal preference.
+	// procurement portal preference. Must be false for a CUSTOM preference.
 	//
 	// This member is required.
 	PurchaseOrderRetrievalEnabled *bool
@@ -63,16 +57,31 @@ type PutProcurementPortalPreferenceInput struct {
 	// the request.
 	ClientToken *string
 
+	// Updated list of contact information for portal administrators and technical
+	// contacts. Specify exactly one contact when EinvoiceDeliveryEnabled or
+	// PurchaseOrderRetrievalEnabled is true , for every procurement portal except
+	// CUSTOM . For a CUSTOM preference, omit this member.
+	Contacts []types.Contact
+
 	// Updated e-invoice delivery configuration including document types, attachment
 	// types, and customization settings for the portal.
 	EinvoiceDeliveryPreference *types.EinvoiceDeliveryPreference
 
+	// Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this
+	// connection. The default value is false.
+	MarketplacePunchOutEnabled *bool
+
+	// The configuration for Amazon Web Services Marketplace PunchOut. This member is
+	// required for Coupa when MarketplacePunchOutEnabled is true .
+	MarketplacePunchOutPreference *types.MarketplacePunchOutPreference
+
 	// The updated endpoint URL where e-invoices will be delivered to the procurement
-	// portal. Must be a valid HTTPS URL.
+	// portal. Must be a valid HTTPS URL. Not supported for a CUSTOM preference.
 	ProcurementPortalInstanceEndpoint *string
 
 	// The updated shared secret or authentication credential for the procurement
-	// portal. This value must be encrypted at rest.
+	// portal. This value must be encrypted at rest. Not supported for a CUSTOM
+	// preference.
 	ProcurementPortalSharedSecret *string
 
 	// Specifies criteria for selecting which invoices should be processed using a
@@ -80,7 +89,7 @@ type PutProcurementPortalPreferenceInput struct {
 	Selector *types.ProcurementPortalPreferenceSelector
 
 	// Updated configuration settings for the test environment of the procurement
-	// portal.
+	// portal. Not supported for a CUSTOM preference.
 	TestEnvPreference *types.TestEnvPreferenceInput
 
 	noSmithyDocumentSerde
@@ -96,13 +105,23 @@ func (v *PutProcurementPortalPreferenceInput) SerializeMembers(s smithy.ShapeSer
 	if v.ClientToken != nil {
 		s.WriteString(schemas.PutProcurementPortalPreferenceRequest_ClientToken, *v.ClientToken)
 	}
-	serializeContacts(s, schemas.PutProcurementPortalPreferenceRequest_Contacts, v.Contacts)
+	if v.Contacts != nil {
+		serializeContacts(s, schemas.PutProcurementPortalPreferenceRequest_Contacts, v.Contacts)
+	}
 	if v.EinvoiceDeliveryEnabled != nil {
 		s.WriteBool(schemas.PutProcurementPortalPreferenceRequest_EinvoiceDeliveryEnabled, *v.EinvoiceDeliveryEnabled)
 	}
 	if v.EinvoiceDeliveryPreference != nil {
 		s.WriteStruct(schemas.PutProcurementPortalPreferenceRequest_EinvoiceDeliveryPreference)
 		v.EinvoiceDeliveryPreference.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MarketplacePunchOutEnabled != nil {
+		s.WriteBool(schemas.PutProcurementPortalPreferenceRequest_MarketplacePunchOutEnabled, *v.MarketplacePunchOutEnabled)
+	}
+	if v.MarketplacePunchOutPreference != nil {
+		s.WriteStruct(schemas.PutProcurementPortalPreferenceRequest_MarketplacePunchOutPreference)
+		v.MarketplacePunchOutPreference.SerializeMembers(s)
 		s.CloseStruct()
 	}
 	if v.ProcurementPortalInstanceEndpoint != nil {

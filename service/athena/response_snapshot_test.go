@@ -117,6 +117,13 @@ func TestCheckResponseSnapshot_BatchGetNamedQuery(t *testing.T) {
 				QueryString:  ptr.String("__QueryString__"),
 				NamedQueryId: ptr.String("__NamedQueryId__"),
 				WorkGroup:    ptr.String("__WorkGroup__"),
+				CompatibilityResult: &types.NamedQueryCompatibilityResult{
+					Id:            ptr.String("__Id__"),
+					TargetQuery:   ptr.String("__TargetQuery__"),
+					Status:        types.CompatibilityStatus("SUCCEEDED"),
+					Confidence:    types.CompatibilityConfidence("NO_TRANSLATION_NEEDED"),
+					ResultSummary: ptr.String("__ResultSummary__"),
+				},
 			},
 			{
 				Name:         ptr.String("__Name__"),
@@ -125,6 +132,13 @@ func TestCheckResponseSnapshot_BatchGetNamedQuery(t *testing.T) {
 				QueryString:  ptr.String("__QueryString__"),
 				NamedQueryId: ptr.String("__NamedQueryId__"),
 				WorkGroup:    ptr.String("__WorkGroup__"),
+				CompatibilityResult: &types.NamedQueryCompatibilityResult{
+					Id:            ptr.String("__Id__"),
+					TargetQuery:   ptr.String("__TargetQuery__"),
+					Status:        types.CompatibilityStatus("SUCCEEDED"),
+					Confidence:    types.CompatibilityConfidence("NO_TRANSLATION_NEEDED"),
+					ResultSummary: ptr.String("__ResultSummary__"),
+				},
 			},
 		},
 		UnprocessedNamedQueryIds: []types.UnprocessedNamedQueryId{
@@ -274,7 +288,8 @@ func TestCheckResponseSnapshot_BatchGetQueryExecution(t *testing.T) {
 					ResultReuseInformation: &types.ResultReuseInformation{
 						ReusedPreviousResult: true,
 					},
-					DpuCount: ptr.Float64(1.0),
+					DpuCount:            ptr.Float64(1.0),
+					DpuConsumedInMillis: ptr.Int64(1),
 				},
 				WorkGroup: ptr.String("__WorkGroup__"),
 				EngineVersion: &types.EngineVersion{
@@ -290,6 +305,49 @@ func TestCheckResponseSnapshot_BatchGetQueryExecution(t *testing.T) {
 					EnableS3AccessGrants:  ptr.Bool(true),
 					CreateUserLevelPrefix: ptr.Bool(true),
 					AuthenticationType:    types.AuthenticationType("DIRECTORY_IDENTITY"),
+				},
+				EngineConfiguration: &types.EngineConfiguration{
+					CoordinatorDpuSize:     ptr.Int32(1),
+					MaxConcurrentDpus:      ptr.Int32(1),
+					DefaultExecutorDpuSize: ptr.Int32(1),
+					AdditionalConfigs: map[string]string{
+						"key0": "__Value__",
+					},
+					SparkProperties: map[string]string{
+						"key0": "__Value__",
+					},
+					Classifications: []types.Classification{
+						{
+							Name: ptr.String("__Name__"),
+							Properties: map[string]string{
+								"key0": "__Value__",
+							},
+						},
+						{
+							Name: ptr.String("__Name__"),
+							Properties: map[string]string{
+								"key0": "__Value__",
+							},
+						},
+					},
+				},
+				CompatibilityResult: &types.CompatibilityResult{
+					Id:                     ptr.String("__Id__"),
+					TargetQuery:            ptr.String("__TargetQuery__"),
+					Status:                 types.CompatibilityStatus("SUCCEEDED"),
+					Confidence:             types.CompatibilityConfidence("NO_TRANSLATION_NEEDED"),
+					SourceQueryExecutionId: ptr.String("__SourceQueryExecutionId__"),
+					TargetQueryExecutionId: ptr.String("__TargetQueryExecutionId__"),
+					TargetQueryExecutionAttempts: []string{
+						"__Member__",
+						"__Member__",
+					},
+					ResultSummary: ptr.String("__ResultSummary__"),
+				},
+				CompatibilityContext: &types.CompatibilityContext{
+					Id:                     ptr.String("__Id__"),
+					SourceQueryExecutionId: ptr.String("__SourceQueryExecutionId__"),
+					SourceWorkGroup:        ptr.String("__SourceWorkGroup__"),
 				},
 			},
 			{
@@ -347,7 +405,8 @@ func TestCheckResponseSnapshot_BatchGetQueryExecution(t *testing.T) {
 					ResultReuseInformation: &types.ResultReuseInformation{
 						ReusedPreviousResult: true,
 					},
-					DpuCount: ptr.Float64(1.0),
+					DpuCount:            ptr.Float64(1.0),
+					DpuConsumedInMillis: ptr.Int64(1),
 				},
 				WorkGroup: ptr.String("__WorkGroup__"),
 				EngineVersion: &types.EngineVersion{
@@ -363,6 +422,49 @@ func TestCheckResponseSnapshot_BatchGetQueryExecution(t *testing.T) {
 					EnableS3AccessGrants:  ptr.Bool(true),
 					CreateUserLevelPrefix: ptr.Bool(true),
 					AuthenticationType:    types.AuthenticationType("DIRECTORY_IDENTITY"),
+				},
+				EngineConfiguration: &types.EngineConfiguration{
+					CoordinatorDpuSize:     ptr.Int32(1),
+					MaxConcurrentDpus:      ptr.Int32(1),
+					DefaultExecutorDpuSize: ptr.Int32(1),
+					AdditionalConfigs: map[string]string{
+						"key0": "__Value__",
+					},
+					SparkProperties: map[string]string{
+						"key0": "__Value__",
+					},
+					Classifications: []types.Classification{
+						{
+							Name: ptr.String("__Name__"),
+							Properties: map[string]string{
+								"key0": "__Value__",
+							},
+						},
+						{
+							Name: ptr.String("__Name__"),
+							Properties: map[string]string{
+								"key0": "__Value__",
+							},
+						},
+					},
+				},
+				CompatibilityResult: &types.CompatibilityResult{
+					Id:                     ptr.String("__Id__"),
+					TargetQuery:            ptr.String("__TargetQuery__"),
+					Status:                 types.CompatibilityStatus("SUCCEEDED"),
+					Confidence:             types.CompatibilityConfidence("NO_TRANSLATION_NEEDED"),
+					SourceQueryExecutionId: ptr.String("__SourceQueryExecutionId__"),
+					TargetQueryExecutionId: ptr.String("__TargetQueryExecutionId__"),
+					TargetQueryExecutionAttempts: []string{
+						"__Member__",
+						"__Member__",
+					},
+					ResultSummary: ptr.String("__ResultSummary__"),
+				},
+				CompatibilityContext: &types.CompatibilityContext{
+					Id:                     ptr.String("__Id__"),
+					SourceQueryExecutionId: ptr.String("__SourceQueryExecutionId__"),
+					SourceWorkGroup:        ptr.String("__SourceWorkGroup__"),
 				},
 			},
 		},
@@ -604,6 +706,44 @@ func TestCheckResponseSnapshot_CreatePresignedNotebookUrl(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_CreateSystemTableConfiguration(t *testing.T) {
+	want := &CreateSystemTableConfigurationOutput{
+		TableName:      types.SystemTableName("ALL"),
+		KmsKeyArn:      ptr.String("__KmsKeyArn__"),
+		CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		LastModifiedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateSystemTableConfiguration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateSystemTableConfiguration(context.Background(), &CreateSystemTableConfigurationInput{
+		ClientRequestToken: ptr.String("__ClientRequestToken__"),
+		TableName:          types.SystemTableName("ALL"),
+		KmsKeyArn:          ptr.String("__KmsKeyArn__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateSystemTableConfiguration.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CreateWorkGroup(t *testing.T) {
 	want := &CreateWorkGroupOutput{}
 	status, header, body, err := serdeRespReadSnapshot("CreateWorkGroup.response")
@@ -703,6 +843,16 @@ func TestCheckResponseSnapshot_CreateWorkGroup(t *testing.T) {
 				EnableS3AccessGrants:  ptr.Bool(true),
 				CreateUserLevelPrefix: ptr.Bool(true),
 				AuthenticationType:    types.AuthenticationType("DIRECTORY_IDENTITY"),
+			},
+			SystemTableStatuses: []types.SystemTableStatus{
+				{
+					TableName: types.SystemTableType("QUERY_EXECUTIONS"),
+					Enabled:   ptr.Bool(true),
+				},
+				{
+					TableName: types.SystemTableType("QUERY_EXECUTIONS"),
+					Enabled:   ptr.Bool(true),
+				},
 			},
 		},
 		Description: ptr.String("__Description__"),
@@ -841,6 +991,27 @@ func TestCheckResponseSnapshot_DeletePreparedStatement(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeletePreparedStatement.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteSystemTableConfiguration(t *testing.T) {
+	want := &DeleteSystemTableConfigurationOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteSystemTableConfiguration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteSystemTableConfiguration(context.Background(), &DeleteSystemTableConfigurationInput{
+		TableName: types.SystemTableName("ALL"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteSystemTableConfiguration.response", err)
 	}
 }
 
@@ -1143,6 +1314,13 @@ func TestCheckResponseSnapshot_GetNamedQuery(t *testing.T) {
 			QueryString:  ptr.String("__QueryString__"),
 			NamedQueryId: ptr.String("__NamedQueryId__"),
 			WorkGroup:    ptr.String("__WorkGroup__"),
+			CompatibilityResult: &types.NamedQueryCompatibilityResult{
+				Id:            ptr.String("__Id__"),
+				TargetQuery:   ptr.String("__TargetQuery__"),
+				Status:        types.CompatibilityStatus("SUCCEEDED"),
+				Confidence:    types.CompatibilityConfidence("NO_TRANSLATION_NEEDED"),
+				ResultSummary: ptr.String("__ResultSummary__"),
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetNamedQuery.response")
@@ -1281,7 +1459,8 @@ func TestCheckResponseSnapshot_GetQueryExecution(t *testing.T) {
 				ResultReuseInformation: &types.ResultReuseInformation{
 					ReusedPreviousResult: true,
 				},
-				DpuCount: ptr.Float64(1.0),
+				DpuCount:            ptr.Float64(1.0),
+				DpuConsumedInMillis: ptr.Int64(1),
 			},
 			WorkGroup: ptr.String("__WorkGroup__"),
 			EngineVersion: &types.EngineVersion{
@@ -1297,6 +1476,49 @@ func TestCheckResponseSnapshot_GetQueryExecution(t *testing.T) {
 				EnableS3AccessGrants:  ptr.Bool(true),
 				CreateUserLevelPrefix: ptr.Bool(true),
 				AuthenticationType:    types.AuthenticationType("DIRECTORY_IDENTITY"),
+			},
+			EngineConfiguration: &types.EngineConfiguration{
+				CoordinatorDpuSize:     ptr.Int32(1),
+				MaxConcurrentDpus:      ptr.Int32(1),
+				DefaultExecutorDpuSize: ptr.Int32(1),
+				AdditionalConfigs: map[string]string{
+					"key0": "__Value__",
+				},
+				SparkProperties: map[string]string{
+					"key0": "__Value__",
+				},
+				Classifications: []types.Classification{
+					{
+						Name: ptr.String("__Name__"),
+						Properties: map[string]string{
+							"key0": "__Value__",
+						},
+					},
+					{
+						Name: ptr.String("__Name__"),
+						Properties: map[string]string{
+							"key0": "__Value__",
+						},
+					},
+				},
+			},
+			CompatibilityResult: &types.CompatibilityResult{
+				Id:                     ptr.String("__Id__"),
+				TargetQuery:            ptr.String("__TargetQuery__"),
+				Status:                 types.CompatibilityStatus("SUCCEEDED"),
+				Confidence:             types.CompatibilityConfidence("NO_TRANSLATION_NEEDED"),
+				SourceQueryExecutionId: ptr.String("__SourceQueryExecutionId__"),
+				TargetQueryExecutionId: ptr.String("__TargetQueryExecutionId__"),
+				TargetQueryExecutionAttempts: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ResultSummary: ptr.String("__ResultSummary__"),
+			},
+			CompatibilityContext: &types.CompatibilityContext{
+				Id:                     ptr.String("__Id__"),
+				SourceQueryExecutionId: ptr.String("__SourceQueryExecutionId__"),
+				SourceWorkGroup:        ptr.String("__SourceWorkGroup__"),
 			},
 		},
 	}
@@ -1316,6 +1538,33 @@ func TestCheckResponseSnapshot_GetQueryExecution(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetQueryExecution.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetQueryResultStream(t *testing.T) {
+	want := &GetQueryResultStreamOutput{
+		Body:         io.NopCloser(bytes.NewReader([]byte("__Body__"))),
+		ContentType:  ptr.String("__ContentType__"),
+		ContentRange: ptr.String("__ContentRange__"),
+		AcceptRanges: ptr.String("__AcceptRanges__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetQueryResultStream.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetQueryResultStream(context.Background(), &GetQueryResultStreamInput{
+		QueryExecutionId: ptr.String("__QueryExecutionId__"),
+		Range:            ptr.String("__Range__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetQueryResultStream.response", err)
 	}
 }
 
@@ -1635,6 +1884,32 @@ func TestCheckResponseSnapshot_GetSessionStatus(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetSystemTableConfiguration(t *testing.T) {
+	want := &GetSystemTableConfigurationOutput{
+		TableName:      types.SystemTableName("ALL"),
+		KmsKeyArn:      ptr.String("__KmsKeyArn__"),
+		CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		LastModifiedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetSystemTableConfiguration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetSystemTableConfiguration(context.Background(), &GetSystemTableConfigurationInput{
+		TableName: types.SystemTableName("ALL"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetSystemTableConfiguration.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetTableMetadata(t *testing.T) {
 	want := &GetTableMetadataOutput{
 		TableMetadata: &types.TableMetadata{
@@ -1785,6 +2060,16 @@ func TestCheckResponseSnapshot_GetWorkGroup(t *testing.T) {
 					EnableS3AccessGrants:  ptr.Bool(true),
 					CreateUserLevelPrefix: ptr.Bool(true),
 					AuthenticationType:    types.AuthenticationType("DIRECTORY_IDENTITY"),
+				},
+				SystemTableStatuses: []types.SystemTableStatus{
+					{
+						TableName: types.SystemTableType("QUERY_EXECUTIONS"),
+						Enabled:   ptr.Bool(true),
+					},
+					{
+						TableName: types.SystemTableType("QUERY_EXECUTIONS"),
+						Enabled:   ptr.Bool(true),
+					},
 				},
 			},
 			Description:                  ptr.String("__Description__"),
@@ -2055,6 +2340,10 @@ func TestCheckResponseSnapshot_ListDatabases(t *testing.T) {
 		NextToken:   ptr.String("__NextToken__"),
 		MaxResults:  ptr.Int32(1),
 		WorkGroup:   ptr.String("__WorkGroup__"),
+		AttributesToGet: []types.DatabaseAttributes{
+			types.DatabaseAttributes("NAME"),
+			types.DatabaseAttributes("NAME"),
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -2379,6 +2668,40 @@ func TestCheckResponseSnapshot_ListSessions(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListSystemTableStatuses(t *testing.T) {
+	want := &ListSystemTableStatusesOutput{
+		Items: []types.SystemTableStatus{
+			{
+				TableName: types.SystemTableType("QUERY_EXECUTIONS"),
+				Enabled:   ptr.Bool(true),
+			},
+			{
+				TableName: types.SystemTableType("QUERY_EXECUTIONS"),
+				Enabled:   ptr.Bool(true),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListSystemTableStatuses.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListSystemTableStatuses(context.Background(), &ListSystemTableStatusesInput{
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListSystemTableStatuses.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListTableMetadata(t *testing.T) {
 	want := &ListTableMetadataOutput{
 		TableMetadataList: []types.TableMetadata{
@@ -2466,6 +2789,10 @@ func TestCheckResponseSnapshot_ListTableMetadata(t *testing.T) {
 		NextToken:    ptr.String("__NextToken__"),
 		MaxResults:   ptr.Int32(1),
 		WorkGroup:    ptr.String("__WorkGroup__"),
+		AttributesToGet: []types.TableAttributes{
+			types.TableAttributes("NAME"),
+			types.TableAttributes("NAME"),
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -2689,6 +3016,7 @@ func TestCheckResponseSnapshot_StartQueryExecution(t *testing.T) {
 				},
 			},
 		},
+		EngineVersion: ptr.String("__EngineVersion__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -3052,6 +3380,33 @@ func TestCheckResponseSnapshot_UpdatePreparedStatement(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_UpdateSystemTableConfiguration(t *testing.T) {
+	want := &UpdateSystemTableConfigurationOutput{
+		TableName:      types.SystemTableName("ALL"),
+		KmsKeyArn:      ptr.String("__KmsKeyArn__"),
+		CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		LastModifiedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateSystemTableConfiguration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateSystemTableConfiguration(context.Background(), &UpdateSystemTableConfigurationInput{
+		TableName: types.SystemTableName("ALL"),
+		KmsKeyArn: ptr.String("__KmsKeyArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateSystemTableConfiguration.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_UpdateWorkGroup(t *testing.T) {
 	want := &UpdateWorkGroupOutput{}
 	status, header, body, err := serdeRespReadSnapshot("UpdateWorkGroup.response")
@@ -3254,6 +3609,34 @@ func TestCheckResponseSnapshot_Error_MetadataException(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("error response snapshot mismatch for %s: %v", "MetadataException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_RangeNotSatisfiableException(t *testing.T) {
+	want := &types.RangeNotSatisfiableException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("RangeNotSatisfiableException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.GetQueryResultStream(context.Background(), &GetQueryResultStreamInput{
+		QueryExecutionId: ptr.String("__QueryExecutionId__"),
+		Range:            ptr.String("__Range__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.RangeNotSatisfiableException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.RangeNotSatisfiableException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "RangeNotSatisfiableException.error", err)
 	}
 }
 

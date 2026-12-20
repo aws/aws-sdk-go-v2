@@ -4,3588 +4,2925 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreateApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "CreateApplication",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/applications",
-	Code: 201})
-
-var CreateConfigurationProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "CreateConfigurationProfile",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/applications/{ApplicationId}/configurationprofiles",
-	Code: 201})
-
-var CreateDeploymentStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "CreateDeploymentStrategy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/deploymentstrategies",
-	Code: 201})
-
-var CreateEnvironment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "CreateEnvironment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/applications/{ApplicationId}/environments",
-	Code: 201})
-
-var CreateExperimentDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "CreateExperimentDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/applications/{ApplicationIdentifier}/experimentdefinitions",
-	Code: 201})
-
-var CreateExtension = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "CreateExtension",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/extensions",
-	Code: 201})
-
-var CreateExtensionAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "CreateExtensionAssociation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/extensionassociations",
-	Code: 201})
-
-var CreateHostedConfigurationVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "CreateHostedConfigurationVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/applications/{ApplicationId}/configurationprofiles/{ConfigurationProfileId}/hostedconfigurationversions",
-	Code: 201})
-
-var DeleteApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DeleteApplication",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/applications/{ApplicationId}",
-	Code: 204})
-
-var DeleteConfigurationProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DeleteConfigurationProfile",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/applications/{ApplicationId}/configurationprofiles/{ConfigurationProfileId}",
-	Code: 204})
-
-var DeleteDeploymentStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DeleteDeploymentStrategy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/deployementstrategies/{DeploymentStrategyId}",
-	Code: 204})
-
-var DeleteEnvironment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DeleteEnvironment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/applications/{ApplicationId}/environments/{EnvironmentId}",
-	Code: 204})
-
-var DeleteExperimentDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DeleteExperimentDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/applications/{ApplicationIdentifier}/experimentdefinitions/{ExperimentDefinitionIdentifier}",
-	Code: 204})
-
-var DeleteExtension = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DeleteExtension",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/extensions/{ExtensionIdentifier}",
-	Code: 204})
-
-var DeleteExtensionAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DeleteExtensionAssociation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/extensionassociations/{ExtensionAssociationId}",
-	Code: 204})
-
-var DeleteHostedConfigurationVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DeleteHostedConfigurationVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/applications/{ApplicationId}/configurationprofiles/{ConfigurationProfileId}/hostedconfigurationversions/{VersionNumber}",
-	Code: 204})
-
-var GetAccountSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "GetAccountSettings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/settings",
-	Code: 200})
-
-var GetApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "GetApplication",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{ApplicationId}",
-	Code: 200})
-
-var GetConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "GetConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{Application}/environments/{Environment}/configurations/{Configuration}",
-	Code: 200})
-
-var GetConfigurationProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "GetConfigurationProfile",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{ApplicationId}/configurationprofiles/{ConfigurationProfileId}",
-	Code: 200})
-
-var GetDeployment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "GetDeployment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{ApplicationId}/environments/{EnvironmentId}/deployments/{DeploymentNumber}",
-	Code: 200})
-
-var GetDeploymentStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "GetDeploymentStrategy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/deploymentstrategies/{DeploymentStrategyId}",
-	Code: 200})
-
-var GetEnvironment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "GetEnvironment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{ApplicationId}/environments/{EnvironmentId}",
-	Code: 200})
-
-var GetExperimentDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "GetExperimentDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{ApplicationIdentifier}/experimentdefinitions/{ExperimentDefinitionIdentifier}",
-	Code: 200})
-
-var GetExperimentRun = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "GetExperimentRun",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{ApplicationIdentifier}/experimentdefinitions/{ExperimentDefinitionIdentifier}/experimentruns/{Run}",
-	Code: 200})
-
-var GetExtension = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "GetExtension",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/extensions/{ExtensionIdentifier}",
-	Code: 200})
-
-var GetExtensionAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "GetExtensionAssociation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/extensionassociations/{ExtensionAssociationId}",
-	Code: 200})
-
-var GetHostedConfigurationVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "GetHostedConfigurationVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{ApplicationId}/configurationprofiles/{ConfigurationProfileId}/hostedconfigurationversions/{VersionNumber}",
-	Code: 200})
-
-var ListApplications = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ListApplications",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications",
-	Code: 200})
-
-var ListConfigurationProfiles = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ListConfigurationProfiles",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{ApplicationId}/configurationprofiles",
-	Code: 200})
-
-var ListDeployments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ListDeployments",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{ApplicationId}/environments/{EnvironmentId}/deployments",
-	Code: 200})
-
-var ListDeploymentStrategies = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ListDeploymentStrategies",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/deploymentstrategies",
-	Code: 200})
-
-var ListEnvironments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ListEnvironments",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{ApplicationId}/environments",
-	Code: 200})
-
-var ListExperimentDefinitions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ListExperimentDefinitions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/experimentdefinitions",
-	Code: 200})
-
-var ListExperimentRunEvents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ListExperimentRunEvents",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{ApplicationIdentifier}/experimentdefinitions/{ExperimentDefinitionIdentifier}/experimentruns/{Run}/events",
-	Code: 200})
-
-var ListExperimentRuns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ListExperimentRuns",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{ApplicationIdentifier}/experimentdefinitions/{ExperimentDefinitionIdentifier}/experimentruns",
-	Code: 200})
-
-var ListExtensionAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ListExtensionAssociations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/extensionassociations",
-	Code: 200})
-
-var ListExtensions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ListExtensions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/extensions",
-	Code: 200})
-
-var ListHostedConfigurationVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ListHostedConfigurationVersions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/applications/{ApplicationId}/configurationprofiles/{ConfigurationProfileId}/hostedconfigurationversions",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200})
-
-var StartDeployment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "StartDeployment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/applications/{ApplicationId}/environments/{EnvironmentId}/deployments",
-	Code: 201})
-
-var StartExperimentRun = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "StartExperimentRun",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/applications/{ApplicationIdentifier}/experimentdefinitions/{ExperimentDefinitionIdentifier}/experimentruns",
-	Code: 201})
-
-var StopDeployment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "StopDeployment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/applications/{ApplicationId}/environments/{EnvironmentId}/deployments/{DeploymentNumber}",
-	Code: 202})
-
-var StopExperimentRun = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "StopExperimentRun",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/applications/{ApplicationIdentifier}/experimentdefinitions/{ExperimentDefinitionIdentifier}/experimentruns/{Run}/stop",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{ResourceArn}",
-	Code: 204})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{ResourceArn}",
-	Code: 204})
-
-var UpdateAccountSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "UpdateAccountSettings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/settings",
-	Code: 200})
-
-var UpdateApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "UpdateApplication",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/applications/{ApplicationId}",
-	Code: 200})
-
-var UpdateConfigurationProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "UpdateConfigurationProfile",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/applications/{ApplicationId}/configurationprofiles/{ConfigurationProfileId}",
-	Code: 200})
-
-var UpdateDeploymentStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "UpdateDeploymentStrategy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/deploymentstrategies/{DeploymentStrategyId}",
-	Code: 200})
-
-var UpdateEnvironment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "UpdateEnvironment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/applications/{ApplicationId}/environments/{EnvironmentId}",
-	Code: 200})
-
-var UpdateExperimentDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "UpdateExperimentDefinition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/applications/{ApplicationIdentifier}/experimentdefinitions/{ExperimentDefinitionIdentifier}",
-	Code: 200})
-
-var UpdateExperimentRun = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "UpdateExperimentRun",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/applications/{ApplicationIdentifier}/experimentdefinitions/{ExperimentDefinitionIdentifier}/experimentruns/{Run}/update",
-	Code: 200})
-
-var UpdateExtension = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "UpdateExtension",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/extensions/{ExtensionIdentifier}",
-	Code: 200})
-
-var UpdateExtensionAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "UpdateExtensionAssociation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/extensionassociations/{ExtensionAssociationId}",
-	Code: 200})
-
-var ValidateConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ValidateConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/applications/{ApplicationId}/configurationprofiles/{ConfigurationProfileId}/validators",
-	Code: 204})
-
-var _AmazonAppConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "AmazonAppConfig",
-}, smithy.ShapeTypeService, 0)
-
-var AmazonAppConfig = smithy.NewServiceSchema(_AmazonAppConfig, "2019-10-09")
-
-var Action = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "Action",
-}, smithy.ShapeTypeStructure, 4)
-var Action_Name *smithy.Schema
-
-var Action_Description *smithy.Schema
-
-var Action_Uri *smithy.Schema
-
-var Action_RoleArn *smithy.Schema
-
-var ActionInvocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ActionInvocation",
-}, smithy.ShapeTypeStructure, 7)
-var ActionInvocation_ExtensionIdentifier *smithy.Schema
-
-var ActionInvocation_ActionName *smithy.Schema
-
-var ActionInvocation_Uri *smithy.Schema
-
-var ActionInvocation_RoleArn *smithy.Schema
-
-var ActionInvocation_ErrorMessage *smithy.Schema
-
-var ActionInvocation_ErrorCode *smithy.Schema
-
-var ActionInvocation_InvocationId *smithy.Schema
-
-var _ActionInvocations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ActionInvocations",
-}, smithy.ShapeTypeList, 1)
-var _ActionInvocations_member *smithy.Schema
-
-var _ActionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ActionList",
-}, smithy.ShapeTypeList, 1)
-var _ActionList_member *smithy.Schema
-
-var ActionPoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ActionPoint",
-}, smithy.ShapeTypeEnum, 8)
-var ActionPoint_PRE_CREATE_HOSTED_CONFIGURATION_VERSION *smithy.Schema
-
-var ActionPoint_PRE_START_DEPLOYMENT *smithy.Schema
-
-var ActionPoint_AT_DEPLOYMENT_TICK *smithy.Schema
-
-var ActionPoint_ON_DEPLOYMENT_START *smithy.Schema
-
-var ActionPoint_ON_DEPLOYMENT_STEP *smithy.Schema
-
-var ActionPoint_ON_DEPLOYMENT_BAKING *smithy.Schema
-
-var ActionPoint_ON_DEPLOYMENT_COMPLETE *smithy.Schema
-
-var ActionPoint_ON_DEPLOYMENT_ROLLED_BACK *smithy.Schema
-
-var _ActionsMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ActionsMap",
-}, smithy.ShapeTypeMap, 2)
-var _ActionsMap_key *smithy.Schema
-
-var _ActionsMap_value *smithy.Schema
-
-var Application = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "Application",
-}, smithy.ShapeTypeStructure, 3)
-var Application_Id *smithy.Schema
-
-var Application_Name *smithy.Schema
-
-var Application_Description *smithy.Schema
-
-var _ApplicationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ApplicationList",
-}, smithy.ShapeTypeList, 1)
-var _ApplicationList_member *smithy.Schema
-
-var AppliedExtension = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "AppliedExtension",
-}, smithy.ShapeTypeStructure, 4)
-var AppliedExtension_ExtensionId *smithy.Schema
-
-var AppliedExtension_ExtensionAssociationId *smithy.Schema
-
-var AppliedExtension_VersionNumber *smithy.Schema
-
-var AppliedExtension_Parameters *smithy.Schema
-
-var _AppliedExtensions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "AppliedExtensions",
-}, smithy.ShapeTypeList, 1)
-var _AppliedExtensions_member *smithy.Schema
-
-var _Arn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "Arn",
-}, smithy.ShapeTypeString, 0)
-
-var _AttributeKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "AttributeKey",
-}, smithy.ShapeTypeString, 0)
-
-var _AttributeString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "AttributeString",
-}, smithy.ShapeTypeString, 0)
-
-var AttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "AttributeValue",
-}, smithy.ShapeTypeUnion, 5)
-var AttributeValue_StringValue *smithy.Schema
-
-var AttributeValue_NumberValue *smithy.Schema
-
-var AttributeValue_BooleanValue *smithy.Schema
-
-var AttributeValue_StringArray *smithy.Schema
-
-var AttributeValue_NumberArray *smithy.Schema
-
-var _AttributeValueMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "AttributeValueMap",
-}, smithy.ShapeTypeMap, 2)
-var _AttributeValueMap_key *smithy.Schema
-
-var _AttributeValueMap_value *smithy.Schema
-
-var BadRequestDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "BadRequestDetails",
-}, smithy.ShapeTypeUnion, 1)
-var BadRequestDetails_InvalidConfiguration *smithy.Schema
-
-var BadRequestException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "BadRequestException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 400})
-var BadRequestException_Message *smithy.Schema
-
-var BadRequestException_Reason *smithy.Schema
-
-var BadRequestException_Details *smithy.Schema
-
-var BadRequestReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "BadRequestReason",
-}, smithy.ShapeTypeEnum, 1)
-var BadRequestReason_INVALID_CONFIGURATION *smithy.Schema
-
-var _Blob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "Blob",
-}, smithy.ShapeTypeBlob, 0, &smithytraits.Sensitive{})
-
-var _Boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "Boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var BytesMeasure = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "BytesMeasure",
-}, smithy.ShapeTypeEnum, 1)
-var BytesMeasure_KILOBYTES *smithy.Schema
-
-var ConfigurationProfileSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ConfigurationProfileSummary",
-}, smithy.ShapeTypeStructure, 6)
-var ConfigurationProfileSummary_ApplicationId *smithy.Schema
-
-var ConfigurationProfileSummary_Id *smithy.Schema
-
-var ConfigurationProfileSummary_Name *smithy.Schema
-
-var ConfigurationProfileSummary_LocationUri *smithy.Schema
-
-var ConfigurationProfileSummary_ValidatorTypes *smithy.Schema
-
-var ConfigurationProfileSummary_Type *smithy.Schema
-
-var _ConfigurationProfileSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ConfigurationProfileSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ConfigurationProfileSummaryList_member *smithy.Schema
-
-var _ConfigurationProfileType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ConfigurationProfileType",
-}, smithy.ShapeTypeString, 0)
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConflictException_Message *smithy.Schema
-
-var DeleteType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DeleteType",
-}, smithy.ShapeTypeEnum, 2)
-var DeleteType_ARCHIVE *smithy.Schema
-
-var DeleteType_DESTROY *smithy.Schema
-
-var DeletionProtectionCheck = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DeletionProtectionCheck",
-}, smithy.ShapeTypeEnum, 3)
-var DeletionProtectionCheck_ACCOUNT_DEFAULT *smithy.Schema
-
-var DeletionProtectionCheck_APPLY *smithy.Schema
-
-var DeletionProtectionCheck_BYPASS *smithy.Schema
-
-var _DeletionProtectionDuration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DeletionProtectionDuration",
-}, smithy.ShapeTypeInteger, 0)
-
-var DeletionProtectionSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DeletionProtectionSettings",
-}, smithy.ShapeTypeStructure, 2)
-var DeletionProtectionSettings_Enabled *smithy.Schema
-
-var DeletionProtectionSettings_ProtectionPeriodInMinutes *smithy.Schema
-
-var DeploymentEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DeploymentEvent",
-}, smithy.ShapeTypeStructure, 5)
-var DeploymentEvent_EventType *smithy.Schema
-
-var DeploymentEvent_TriggeredBy *smithy.Schema
-
-var DeploymentEvent_Description *smithy.Schema
-
-var DeploymentEvent_ActionInvocations *smithy.Schema
-
-var DeploymentEvent_OccurredAt *smithy.Schema
-
-var _DeploymentEvents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DeploymentEvents",
-}, smithy.ShapeTypeList, 1)
-var _DeploymentEvents_member *smithy.Schema
-
-var DeploymentEventType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DeploymentEventType",
-}, smithy.ShapeTypeEnum, 7)
-var DeploymentEventType_PERCENTAGE_UPDATED *smithy.Schema
-
-var DeploymentEventType_ROLLBACK_STARTED *smithy.Schema
-
-var DeploymentEventType_ROLLBACK_COMPLETED *smithy.Schema
-
-var DeploymentEventType_BAKE_TIME_STARTED *smithy.Schema
-
-var DeploymentEventType_DEPLOYMENT_STARTED *smithy.Schema
-
-var DeploymentEventType_DEPLOYMENT_COMPLETED *smithy.Schema
-
-var DeploymentEventType_REVERT_COMPLETED *smithy.Schema
-
-var _DeploymentList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DeploymentList",
-}, smithy.ShapeTypeList, 1)
-var _DeploymentList_member *smithy.Schema
-
-var DeploymentParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DeploymentParameters",
-}, smithy.ShapeTypeStructure, 2)
-var DeploymentParameters_DynamicExtensionParameters *smithy.Schema
-
-var DeploymentParameters_Tags *smithy.Schema
-
-var DeploymentState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DeploymentState",
-}, smithy.ShapeTypeEnum, 7)
-var DeploymentState_BAKING *smithy.Schema
-
-var DeploymentState_VALIDATING *smithy.Schema
-
-var DeploymentState_DEPLOYING *smithy.Schema
-
-var DeploymentState_COMPLETE *smithy.Schema
-
-var DeploymentState_ROLLING_BACK *smithy.Schema
-
-var DeploymentState_ROLLED_BACK *smithy.Schema
-
-var DeploymentState_REVERTED *smithy.Schema
-
-var DeploymentStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DeploymentStrategy",
-}, smithy.ShapeTypeStructure, 8)
-var DeploymentStrategy_Id *smithy.Schema
-
-var DeploymentStrategy_Name *smithy.Schema
-
-var DeploymentStrategy_Description *smithy.Schema
-
-var DeploymentStrategy_DeploymentDurationInMinutes *smithy.Schema
-
-var DeploymentStrategy_GrowthType *smithy.Schema
-
-var DeploymentStrategy_GrowthFactor *smithy.Schema
-
-var DeploymentStrategy_FinalBakeTimeInMinutes *smithy.Schema
-
-var DeploymentStrategy_ReplicateTo *smithy.Schema
-
-var _DeploymentStrategyId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DeploymentStrategyId",
-}, smithy.ShapeTypeString, 0)
-
-var _DeploymentStrategyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DeploymentStrategyList",
-}, smithy.ShapeTypeList, 1)
-var _DeploymentStrategyList_member *smithy.Schema
-
-var DeploymentSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DeploymentSummary",
-}, smithy.ShapeTypeStructure, 14)
-var DeploymentSummary_DeploymentNumber *smithy.Schema
-
-var DeploymentSummary_ConfigurationProfileId *smithy.Schema
-
-var DeploymentSummary_ConfigurationName *smithy.Schema
-
-var DeploymentSummary_ConfigurationVersion *smithy.Schema
-
-var DeploymentSummary_DeploymentDurationInMinutes *smithy.Schema
-
-var DeploymentSummary_GrowthType *smithy.Schema
-
-var DeploymentSummary_GrowthFactor *smithy.Schema
-
-var DeploymentSummary_FinalBakeTimeInMinutes *smithy.Schema
-
-var DeploymentSummary_State *smithy.Schema
-
-var DeploymentSummary_PercentageComplete *smithy.Schema
-
-var DeploymentSummary_StartedAt *smithy.Schema
-
-var DeploymentSummary_CompletedAt *smithy.Schema
-
-var DeploymentSummary_VersionLabel *smithy.Schema
-
-var DeploymentSummary_Type *smithy.Schema
-
-var DeploymentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DeploymentType",
-}, smithy.ShapeTypeEnum, 2)
-var DeploymentType_USER *smithy.Schema
-
-var DeploymentType_MANAGED *smithy.Schema
-
-var _Description = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "Description",
-}, smithy.ShapeTypeString, 0)
-
-var _Double = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "Double",
-}, smithy.ShapeTypeDouble, 0)
-
-var _DynamicParameterKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DynamicParameterKey",
-}, smithy.ShapeTypeString, 0)
-
-var _DynamicParameterMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DynamicParameterMap",
-}, smithy.ShapeTypeMap, 2, &smithytraits.Sensitive{})
-var _DynamicParameterMap_key *smithy.Schema
-
-var _DynamicParameterMap_value *smithy.Schema
-
-var _EntityId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "EntityId",
-}, smithy.ShapeTypeString, 0)
-
-var Environment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "Environment",
-}, smithy.ShapeTypeStructure, 6)
-var Environment_ApplicationId *smithy.Schema
-
-var Environment_Id *smithy.Schema
-
-var Environment_Name *smithy.Schema
-
-var Environment_Description *smithy.Schema
-
-var Environment_State *smithy.Schema
-
-var Environment_Monitors *smithy.Schema
-
-var _EnvironmentList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "EnvironmentList",
-}, smithy.ShapeTypeList, 1)
-var _EnvironmentList_member *smithy.Schema
-
-var EnvironmentState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "EnvironmentState",
-}, smithy.ShapeTypeEnum, 5)
-var EnvironmentState_READY_FOR_DEPLOYMENT *smithy.Schema
-
-var EnvironmentState_DEPLOYING *smithy.Schema
-
-var EnvironmentState_ROLLING_BACK *smithy.Schema
-
-var EnvironmentState_ROLLED_BACK *smithy.Schema
-
-var EnvironmentState_REVERTED *smithy.Schema
-
-var _ExperimentDefinitionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ExperimentDefinitionList",
-}, smithy.ShapeTypeList, 1)
-var _ExperimentDefinitionList_member *smithy.Schema
-
-var ExperimentDefinitionSnapshot = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ExperimentDefinitionSnapshot",
-}, smithy.ShapeTypeStructure, 12)
-var ExperimentDefinitionSnapshot_ApplicationId *smithy.Schema
-
-var ExperimentDefinitionSnapshot_Id *smithy.Schema
-
-var ExperimentDefinitionSnapshot_Name *smithy.Schema
-
-var ExperimentDefinitionSnapshot_Hypothesis *smithy.Schema
-
-var ExperimentDefinitionSnapshot_ConfigurationProfileId *smithy.Schema
-
-var ExperimentDefinitionSnapshot_EnvironmentId *smithy.Schema
-
-var ExperimentDefinitionSnapshot_FlagKey *smithy.Schema
-
-var ExperimentDefinitionSnapshot_AudienceRule *smithy.Schema
-
-var ExperimentDefinitionSnapshot_AudienceDescription *smithy.Schema
-
-var ExperimentDefinitionSnapshot_LaunchCriteria *smithy.Schema
-
-var ExperimentDefinitionSnapshot_Treatments *smithy.Schema
-
-var ExperimentDefinitionSnapshot_Control *smithy.Schema
-
-var ExperimentDefinitionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ExperimentDefinitionStatus",
-}, smithy.ShapeTypeEnum, 3)
-var ExperimentDefinitionStatus_ACTIVE *smithy.Schema
-
-var ExperimentDefinitionStatus_IDLE *smithy.Schema
-
-var ExperimentDefinitionStatus_ARCHIVED *smithy.Schema
-
-var ExperimentDefinitionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ExperimentDefinitionSummary",
-}, smithy.ShapeTypeStructure, 10)
-var ExperimentDefinitionSummary_ApplicationId *smithy.Schema
-
-var ExperimentDefinitionSummary_Id *smithy.Schema
-
-var ExperimentDefinitionSummary_Name *smithy.Schema
-
-var ExperimentDefinitionSummary_Hypothesis *smithy.Schema
-
-var ExperimentDefinitionSummary_Status *smithy.Schema
-
-var ExperimentDefinitionSummary_ConfigurationProfileId *smithy.Schema
-
-var ExperimentDefinitionSummary_EnvironmentId *smithy.Schema
-
-var ExperimentDefinitionSummary_FlagKey *smithy.Schema
-
-var ExperimentDefinitionSummary_CreatedAt *smithy.Schema
-
-var ExperimentDefinitionSummary_UpdatedAt *smithy.Schema
-
-var ExperimentRunEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ExperimentRunEvent",
-}, smithy.ShapeTypeStructure, 7)
-var ExperimentRunEvent_Description *smithy.Schema
-
-var ExperimentRunEvent_AssociatedDeployment *smithy.Schema
-
-var ExperimentRunEvent_EventType *smithy.Schema
-
-var ExperimentRunEvent_OccurredAt *smithy.Schema
-
-var ExperimentRunEvent_TriggeredBy *smithy.Schema
-
-var ExperimentRunEvent_ExposurePercentage *smithy.Schema
-
-var ExperimentRunEvent_TreatmentOverrides *smithy.Schema
-
-var _ExperimentRunEventList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ExperimentRunEventList",
-}, smithy.ShapeTypeList, 1)
-var _ExperimentRunEventList_member *smithy.Schema
-
-var ExperimentRunEventType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ExperimentRunEventType",
-}, smithy.ShapeTypeEnum, 4)
-var ExperimentRunEventType_RUN_STARTED *smithy.Schema
-
-var ExperimentRunEventType_EXPOSURE_UPDATED *smithy.Schema
-
-var ExperimentRunEventType_OVERRIDES_UPDATED *smithy.Schema
-
-var ExperimentRunEventType_RUN_STOPPED *smithy.Schema
-
-var ExperimentRunResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ExperimentRunResult",
-}, smithy.ShapeTypeStructure, 3)
-var ExperimentRunResult_ExecutiveSummary *smithy.Schema
-
-var ExperimentRunResult_ReasonsToLaunch *smithy.Schema
-
-var ExperimentRunResult_ReasonsNotToLaunch *smithy.Schema
-
-var ExperimentRunStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ExperimentRunStatus",
-}, smithy.ShapeTypeEnum, 2)
-var ExperimentRunStatus_RUNNING *smithy.Schema
-
-var ExperimentRunStatus_DONE *smithy.Schema
-
-var ExperimentRunSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ExperimentRunSummary",
-}, smithy.ShapeTypeStructure, 7)
-var ExperimentRunSummary_ExperimentDefinitionId *smithy.Schema
-
-var ExperimentRunSummary_Run *smithy.Schema
-
-var ExperimentRunSummary_Description *smithy.Schema
-
-var ExperimentRunSummary_Status *smithy.Schema
-
-var ExperimentRunSummary_StartedAt *smithy.Schema
-
-var ExperimentRunSummary_UpdatedAt *smithy.Schema
-
-var ExperimentRunSummary_EndedAt *smithy.Schema
-
-var _ExperimentRunSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ExperimentRunSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ExperimentRunSummaryList_member *smithy.Schema
-
-var _ExtensionAssociationSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ExtensionAssociationSummaries",
-}, smithy.ShapeTypeList, 1)
-var _ExtensionAssociationSummaries_member *smithy.Schema
-
-var ExtensionAssociationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ExtensionAssociationSummary",
-}, smithy.ShapeTypeStructure, 3)
-var ExtensionAssociationSummary_Id *smithy.Schema
-
-var ExtensionAssociationSummary_ExtensionArn *smithy.Schema
-
-var ExtensionAssociationSummary_ResourceArn *smithy.Schema
-
-var _ExtensionOrParameterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ExtensionOrParameterName",
-}, smithy.ShapeTypeString, 0)
-
-var _ExtensionSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ExtensionSummaries",
-}, smithy.ShapeTypeList, 1)
-var _ExtensionSummaries_member *smithy.Schema
-
-var ExtensionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ExtensionSummary",
-}, smithy.ShapeTypeStructure, 5)
-var ExtensionSummary_Id *smithy.Schema
-
-var ExtensionSummary_Name *smithy.Schema
-
-var ExtensionSummary_VersionNumber *smithy.Schema
-
-var ExtensionSummary_Arn *smithy.Schema
-
-var ExtensionSummary_Description *smithy.Schema
-
-var _FlagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "FlagKey",
-}, smithy.ShapeTypeString, 0)
-
-var FlagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "FlagValue",
-}, smithy.ShapeTypeStructure, 2)
-var FlagValue_Enabled *smithy.Schema
-
-var FlagValue_AttributeValues *smithy.Schema
-
-var _Float = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "Float",
-}, smithy.ShapeTypeFloat, 0)
-
-var _GrowthFactor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "GrowthFactor",
-}, smithy.ShapeTypeFloat, 0)
-
-var GrowthType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "GrowthType",
-}, smithy.ShapeTypeEnum, 2)
-var GrowthType_LINEAR *smithy.Schema
-
-var GrowthType_EXPONENTIAL *smithy.Schema
-
-var HostedConfigurationVersionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "HostedConfigurationVersionSummary",
-}, smithy.ShapeTypeStructure, 7)
-var HostedConfigurationVersionSummary_ApplicationId *smithy.Schema
-
-var HostedConfigurationVersionSummary_ConfigurationProfileId *smithy.Schema
-
-var HostedConfigurationVersionSummary_VersionNumber *smithy.Schema
-
-var HostedConfigurationVersionSummary_Description *smithy.Schema
-
-var HostedConfigurationVersionSummary_ContentType *smithy.Schema
-
-var HostedConfigurationVersionSummary_VersionLabel *smithy.Schema
-
-var HostedConfigurationVersionSummary_KmsKeyArn *smithy.Schema
-
-var _HostedConfigurationVersionSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "HostedConfigurationVersionSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _HostedConfigurationVersionSummaryList_member *smithy.Schema
-
-var _Id = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "Id",
-}, smithy.ShapeTypeString, 0)
-
-var _Identifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "Identifier",
-}, smithy.ShapeTypeString, 0)
-
-var _Integer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "Integer",
-}, smithy.ShapeTypeInteger, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_Message *smithy.Schema
-
-var InvalidConfigurationDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "InvalidConfigurationDetail",
-}, smithy.ShapeTypeStructure, 5)
-var InvalidConfigurationDetail_Constraint *smithy.Schema
-
-var InvalidConfigurationDetail_Location *smithy.Schema
-
-var InvalidConfigurationDetail_Reason *smithy.Schema
-
-var InvalidConfigurationDetail_Type *smithy.Schema
-
-var InvalidConfigurationDetail_Value *smithy.Schema
-
-var _InvalidConfigurationDetailList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "InvalidConfigurationDetailList",
-}, smithy.ShapeTypeList, 1)
-var _InvalidConfigurationDetailList_member *smithy.Schema
-
-var _Iso8601DateTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "Iso8601DateTime",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var _KmsKeyIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "KmsKeyIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var _KmsKeyIdentifierOrEmpty = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "KmsKeyIdentifierOrEmpty",
-}, smithy.ShapeTypeString, 0)
-
-var _LongName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "LongName",
-}, smithy.ShapeTypeString, 0)
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MinutesBetween0And24Hours = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "MinutesBetween0And24Hours",
-}, smithy.ShapeTypeInteger, 0)
-
-var Monitor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "Monitor",
-}, smithy.ShapeTypeStructure, 2)
-var Monitor_AlarmArn *smithy.Schema
-
-var Monitor_AlarmRoleArn *smithy.Schema
-
-var _MonitorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "MonitorList",
-}, smithy.ShapeTypeList, 1)
-var _MonitorList_member *smithy.Schema
-
-var _Name = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "Name",
-}, smithy.ShapeTypeString, 0)
-
-var _NameWithReservedAwsPrefix = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "NameWithReservedAwsPrefix",
-}, smithy.ShapeTypeString, 0)
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var _NullablePercentage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "NullablePercentage",
-}, smithy.ShapeTypeFloat, 0)
-
-var _NumberList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "NumberList",
-}, smithy.ShapeTypeList, 1)
-var _NumberList_member *smithy.Schema
-
-var Parameter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "Parameter",
-}, smithy.ShapeTypeStructure, 3)
-var Parameter_Description *smithy.Schema
-
-var Parameter_Required *smithy.Schema
-
-var Parameter_Dynamic *smithy.Schema
-
-var _ParameterMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ParameterMap",
-}, smithy.ShapeTypeMap, 2)
-var _ParameterMap_key *smithy.Schema
-
-var _ParameterMap_value *smithy.Schema
-
-var _ParameterValueMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ParameterValueMap",
-}, smithy.ShapeTypeMap, 2)
-var _ParameterValueMap_key *smithy.Schema
-
-var _ParameterValueMap_value *smithy.Schema
-
-var PayloadTooLargeException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "PayloadTooLargeException",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.HTTPError{Code: 413})
-var PayloadTooLargeException_Message *smithy.Schema
-
-var PayloadTooLargeException_Measure *smithy.Schema
-
-var PayloadTooLargeException_Limit *smithy.Schema
-
-var PayloadTooLargeException_Size *smithy.Schema
-
-var _Percentage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "Percentage",
-}, smithy.ShapeTypeFloat, 0)
-
-var _PositiveInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "PositiveInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var _QueryName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "QueryName",
-}, smithy.ShapeTypeString, 0)
-
-var ReplicateTo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ReplicateTo",
-}, smithy.ShapeTypeEnum, 2)
-var ReplicateTo_NONE *smithy.Schema
-
-var ReplicateTo_SSM_DOCUMENT *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_Message *smithy.Schema
-
-var ResourceNotFoundException_ResourceName *smithy.Schema
-
-var _RoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "RoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var _Rule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "Rule",
-}, smithy.ShapeTypeString, 0)
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_Message *smithy.Schema
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var _StringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "StringList",
-}, smithy.ShapeTypeList, 1)
-var _StringList_member *smithy.Schema
-
-var _StringWithLengthBetween0And32768 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "StringWithLengthBetween0And32768",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _StringWithLengthBetween1And2048 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "StringWithLengthBetween1And2048",
-}, smithy.ShapeTypeString, 0)
-
-var _StringWithLengthBetween1And255 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "StringWithLengthBetween1And255",
-}, smithy.ShapeTypeString, 0)
-
-var _StringWithLengthBetween1And64 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "StringWithLengthBetween1And64",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "TagMap",
-}, smithy.ShapeTypeMap, 2)
-var _TagMap_key *smithy.Schema
-
-var _TagMap_value *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var Treatment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "Treatment",
-}, smithy.ShapeTypeStructure, 4)
-var Treatment_Key *smithy.Schema
-
-var Treatment_Weight *smithy.Schema
-
-var Treatment_Description *smithy.Schema
-
-var Treatment_FlagValue *smithy.Schema
-
-var TreatmentInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "TreatmentInput",
-}, smithy.ShapeTypeStructure, 3)
-var TreatmentInput_Weight *smithy.Schema
-
-var TreatmentInput_Description *smithy.Schema
-
-var TreatmentInput_FlagValue *smithy.Schema
-
-var _TreatmentInputList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "TreatmentInputList",
-}, smithy.ShapeTypeList, 1)
-var _TreatmentInputList_member *smithy.Schema
-
-var _TreatmentKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "TreatmentKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TreatmentList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "TreatmentList",
-}, smithy.ShapeTypeList, 1)
-var _TreatmentList_member *smithy.Schema
-
-var _TreatmentOverrideMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "TreatmentOverrideMap",
-}, smithy.ShapeTypeMap, 2)
-var _TreatmentOverrideMap_key *smithy.Schema
-
-var _TreatmentOverrideMap_value *smithy.Schema
-
-var TreatmentOverrides = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "TreatmentOverrides",
-}, smithy.ShapeTypeUnion, 1)
-var TreatmentOverrides_Inline *smithy.Schema
-
-var TriggeredBy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "TriggeredBy",
-}, smithy.ShapeTypeEnum, 4)
-var TriggeredBy_USER *smithy.Schema
-
-var TriggeredBy_APPCONFIG *smithy.Schema
-
-var TriggeredBy_CLOUDWATCH_ALARM *smithy.Schema
-
-var TriggeredBy_INTERNAL_ERROR *smithy.Schema
-
-var _Uri = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "Uri",
-}, smithy.ShapeTypeString, 0)
-
-var Validator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "Validator",
-}, smithy.ShapeTypeStructure, 2)
-var Validator_Type *smithy.Schema
-
-var Validator_Content *smithy.Schema
-
-var _ValidatorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ValidatorList",
-}, smithy.ShapeTypeList, 1)
-var _ValidatorList_member *smithy.Schema
-
-var ValidatorType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ValidatorType",
-}, smithy.ShapeTypeEnum, 2)
-var ValidatorType_JSON_SCHEMA *smithy.Schema
-
-var ValidatorType_LAMBDA *smithy.Schema
-
-var _ValidatorTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ValidatorTypeList",
-}, smithy.ShapeTypeList, 1)
-var _ValidatorTypeList_member *smithy.Schema
-
-var VendedMetricsSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "VendedMetricsSettings",
-}, smithy.ShapeTypeStructure, 1)
-var VendedMetricsSettings_Enabled *smithy.Schema
-
-var _Version = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "Version",
-}, smithy.ShapeTypeString, 0)
-
-var _VersionLabel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "VersionLabel",
-}, smithy.ShapeTypeString, 0)
-
-var _Weight = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "Weight",
-}, smithy.ShapeTypeFloat, 0)
-
-var CreateApplicationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "CreateApplicationRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateApplicationRequest_Name *smithy.Schema
-
-var CreateApplicationRequest_Description *smithy.Schema
-
-var CreateApplicationRequest_Tags *smithy.Schema
-
-var CreateConfigurationProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "CreateConfigurationProfileRequest",
-}, smithy.ShapeTypeStructure, 9)
-var CreateConfigurationProfileRequest_ApplicationId *smithy.Schema
-
-var CreateConfigurationProfileRequest_Name *smithy.Schema
-
-var CreateConfigurationProfileRequest_Description *smithy.Schema
-
-var CreateConfigurationProfileRequest_LocationUri *smithy.Schema
-
-var CreateConfigurationProfileRequest_RetrievalRoleArn *smithy.Schema
-
-var CreateConfigurationProfileRequest_Validators *smithy.Schema
-
-var CreateConfigurationProfileRequest_Tags *smithy.Schema
-
-var CreateConfigurationProfileRequest_Type *smithy.Schema
-
-var CreateConfigurationProfileRequest_KmsKeyIdentifier *smithy.Schema
-
-var ConfigurationProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ConfigurationProfile",
-}, smithy.ShapeTypeStructure, 10)
-var ConfigurationProfile_ApplicationId *smithy.Schema
-
-var ConfigurationProfile_Id *smithy.Schema
-
-var ConfigurationProfile_Name *smithy.Schema
-
-var ConfigurationProfile_Description *smithy.Schema
-
-var ConfigurationProfile_LocationUri *smithy.Schema
-
-var ConfigurationProfile_RetrievalRoleArn *smithy.Schema
-
-var ConfigurationProfile_Validators *smithy.Schema
-
-var ConfigurationProfile_Type *smithy.Schema
-
-var ConfigurationProfile_KmsKeyArn *smithy.Schema
-
-var ConfigurationProfile_KmsKeyIdentifier *smithy.Schema
-
-var CreateDeploymentStrategyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "CreateDeploymentStrategyRequest",
-}, smithy.ShapeTypeStructure, 8)
-var CreateDeploymentStrategyRequest_Name *smithy.Schema
-
-var CreateDeploymentStrategyRequest_Description *smithy.Schema
-
-var CreateDeploymentStrategyRequest_DeploymentDurationInMinutes *smithy.Schema
-
-var CreateDeploymentStrategyRequest_FinalBakeTimeInMinutes *smithy.Schema
-
-var CreateDeploymentStrategyRequest_GrowthFactor *smithy.Schema
-
-var CreateDeploymentStrategyRequest_GrowthType *smithy.Schema
-
-var CreateDeploymentStrategyRequest_ReplicateTo *smithy.Schema
-
-var CreateDeploymentStrategyRequest_Tags *smithy.Schema
-
-var CreateEnvironmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "CreateEnvironmentRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateEnvironmentRequest_ApplicationId *smithy.Schema
-
-var CreateEnvironmentRequest_Name *smithy.Schema
-
-var CreateEnvironmentRequest_Description *smithy.Schema
-
-var CreateEnvironmentRequest_Monitors *smithy.Schema
-
-var CreateEnvironmentRequest_Tags *smithy.Schema
-
-var CreateExperimentDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "CreateExperimentDefinitionRequest",
-}, smithy.ShapeTypeStructure, 12)
-var CreateExperimentDefinitionRequest_ApplicationIdentifier *smithy.Schema
-
-var CreateExperimentDefinitionRequest_Name *smithy.Schema
-
-var CreateExperimentDefinitionRequest_ConfigurationProfileIdentifier *smithy.Schema
-
-var CreateExperimentDefinitionRequest_EnvironmentIdentifier *smithy.Schema
-
-var CreateExperimentDefinitionRequest_FlagKey *smithy.Schema
-
-var CreateExperimentDefinitionRequest_Treatments *smithy.Schema
-
-var CreateExperimentDefinitionRequest_Control *smithy.Schema
-
-var CreateExperimentDefinitionRequest_AudienceRule *smithy.Schema
-
-var CreateExperimentDefinitionRequest_Hypothesis *smithy.Schema
-
-var CreateExperimentDefinitionRequest_AudienceDescription *smithy.Schema
-
-var CreateExperimentDefinitionRequest_LaunchCriteria *smithy.Schema
-
-var CreateExperimentDefinitionRequest_Tags *smithy.Schema
-
-var ExperimentDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ExperimentDefinition",
-}, smithy.ShapeTypeStructure, 16)
-var ExperimentDefinition_ApplicationId *smithy.Schema
-
-var ExperimentDefinition_Id *smithy.Schema
-
-var ExperimentDefinition_Name *smithy.Schema
-
-var ExperimentDefinition_Hypothesis *smithy.Schema
-
-var ExperimentDefinition_Status *smithy.Schema
-
-var ExperimentDefinition_ConfigurationProfileId *smithy.Schema
-
-var ExperimentDefinition_EnvironmentId *smithy.Schema
-
-var ExperimentDefinition_FlagKey *smithy.Schema
-
-var ExperimentDefinition_AudienceRule *smithy.Schema
-
-var ExperimentDefinition_AudienceDescription *smithy.Schema
-
-var ExperimentDefinition_LaunchCriteria *smithy.Schema
-
-var ExperimentDefinition_Treatments *smithy.Schema
-
-var ExperimentDefinition_Control *smithy.Schema
-
-var ExperimentDefinition_CreatedAt *smithy.Schema
-
-var ExperimentDefinition_UpdatedAt *smithy.Schema
-
-var ExperimentDefinition_KmsKeyIdentifier *smithy.Schema
-
-var CreateExtensionAssociationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "CreateExtensionAssociationRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateExtensionAssociationRequest_ExtensionIdentifier *smithy.Schema
-
-var CreateExtensionAssociationRequest_ExtensionVersionNumber *smithy.Schema
-
-var CreateExtensionAssociationRequest_ResourceIdentifier *smithy.Schema
-
-var CreateExtensionAssociationRequest_Parameters *smithy.Schema
-
-var CreateExtensionAssociationRequest_Tags *smithy.Schema
-
-var ExtensionAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ExtensionAssociation",
-}, smithy.ShapeTypeStructure, 6)
-var ExtensionAssociation_Id *smithy.Schema
-
-var ExtensionAssociation_ExtensionArn *smithy.Schema
-
-var ExtensionAssociation_ResourceArn *smithy.Schema
-
-var ExtensionAssociation_Arn *smithy.Schema
-
-var ExtensionAssociation_Parameters *smithy.Schema
-
-var ExtensionAssociation_ExtensionVersionNumber *smithy.Schema
-
-var CreateExtensionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "CreateExtensionRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateExtensionRequest_Name *smithy.Schema
-
-var CreateExtensionRequest_Description *smithy.Schema
-
-var CreateExtensionRequest_Actions *smithy.Schema
-
-var CreateExtensionRequest_Parameters *smithy.Schema
-
-var CreateExtensionRequest_Tags *smithy.Schema
-
-var CreateExtensionRequest_LatestVersionNumber *smithy.Schema
-
-var Extension = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "Extension",
-}, smithy.ShapeTypeStructure, 7)
-var Extension_Id *smithy.Schema
-
-var Extension_Name *smithy.Schema
-
-var Extension_VersionNumber *smithy.Schema
-
-var Extension_Arn *smithy.Schema
-
-var Extension_Description *smithy.Schema
-
-var Extension_Actions *smithy.Schema
-
-var Extension_Parameters *smithy.Schema
-
-var CreateHostedConfigurationVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "CreateHostedConfigurationVersionRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateHostedConfigurationVersionRequest_ApplicationId *smithy.Schema
-
-var CreateHostedConfigurationVersionRequest_ConfigurationProfileId *smithy.Schema
-
-var CreateHostedConfigurationVersionRequest_Description *smithy.Schema
-
-var CreateHostedConfigurationVersionRequest_Content *smithy.Schema
-
-var CreateHostedConfigurationVersionRequest_ContentType *smithy.Schema
-
-var CreateHostedConfigurationVersionRequest_LatestVersionNumber *smithy.Schema
-
-var CreateHostedConfigurationVersionRequest_VersionLabel *smithy.Schema
-
-var HostedConfigurationVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "HostedConfigurationVersion",
-}, smithy.ShapeTypeStructure, 8)
-var HostedConfigurationVersion_ApplicationId *smithy.Schema
-
-var HostedConfigurationVersion_ConfigurationProfileId *smithy.Schema
-
-var HostedConfigurationVersion_VersionNumber *smithy.Schema
-
-var HostedConfigurationVersion_Description *smithy.Schema
-
-var HostedConfigurationVersion_Content *smithy.Schema
-
-var HostedConfigurationVersion_ContentType *smithy.Schema
-
-var HostedConfigurationVersion_VersionLabel *smithy.Schema
-
-var HostedConfigurationVersion_KmsKeyArn *smithy.Schema
-
-var DeleteApplicationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DeleteApplicationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteApplicationRequest_ApplicationId *smithy.Schema
-
-var DeleteConfigurationProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DeleteConfigurationProfileRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteConfigurationProfileRequest_ApplicationId *smithy.Schema
-
-var DeleteConfigurationProfileRequest_ConfigurationProfileId *smithy.Schema
-
-var DeleteConfigurationProfileRequest_DeletionProtectionCheck *smithy.Schema
-
-var DeleteDeploymentStrategyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DeleteDeploymentStrategyRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteDeploymentStrategyRequest_DeploymentStrategyId *smithy.Schema
-
-var DeleteEnvironmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DeleteEnvironmentRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteEnvironmentRequest_EnvironmentId *smithy.Schema
-
-var DeleteEnvironmentRequest_ApplicationId *smithy.Schema
-
-var DeleteEnvironmentRequest_DeletionProtectionCheck *smithy.Schema
-
-var DeleteExperimentDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DeleteExperimentDefinitionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteExperimentDefinitionRequest_ApplicationIdentifier *smithy.Schema
-
-var DeleteExperimentDefinitionRequest_ExperimentDefinitionIdentifier *smithy.Schema
-
-var DeleteExperimentDefinitionRequest_DeleteType *smithy.Schema
-
-var DeleteExtensionAssociationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DeleteExtensionAssociationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteExtensionAssociationRequest_ExtensionAssociationId *smithy.Schema
-
-var DeleteExtensionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DeleteExtensionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteExtensionRequest_ExtensionIdentifier *smithy.Schema
-
-var DeleteExtensionRequest_VersionNumber *smithy.Schema
-
-var DeleteHostedConfigurationVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DeleteHostedConfigurationVersionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteHostedConfigurationVersionRequest_ApplicationId *smithy.Schema
-
-var DeleteHostedConfigurationVersionRequest_ConfigurationProfileId *smithy.Schema
-
-var DeleteHostedConfigurationVersionRequest_VersionNumber *smithy.Schema
-
-var AccountSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "AccountSettings",
-}, smithy.ShapeTypeStructure, 2)
-var AccountSettings_DeletionProtection *smithy.Schema
-
-var AccountSettings_VendedMetrics *smithy.Schema
-
-var GetApplicationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "GetApplicationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetApplicationRequest_ApplicationId *smithy.Schema
-
-var GetConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "GetConfigurationRequest",
-}, smithy.ShapeTypeStructure, 5)
-var GetConfigurationRequest_Application *smithy.Schema
-
-var GetConfigurationRequest_Environment *smithy.Schema
-
-var GetConfigurationRequest_Configuration *smithy.Schema
-
-var GetConfigurationRequest_ClientId *smithy.Schema
-
-var GetConfigurationRequest_ClientConfigurationVersion *smithy.Schema
-
-var Configuration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "Configuration",
-}, smithy.ShapeTypeStructure, 3)
-var Configuration_Content *smithy.Schema
-
-var Configuration_ConfigurationVersion *smithy.Schema
-
-var Configuration_ContentType *smithy.Schema
-
-var GetConfigurationProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "GetConfigurationProfileRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetConfigurationProfileRequest_ApplicationId *smithy.Schema
-
-var GetConfigurationProfileRequest_ConfigurationProfileId *smithy.Schema
-
-var GetDeploymentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "GetDeploymentRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetDeploymentRequest_ApplicationId *smithy.Schema
-
-var GetDeploymentRequest_EnvironmentId *smithy.Schema
-
-var GetDeploymentRequest_DeploymentNumber *smithy.Schema
-
-var Deployment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "Deployment",
-}, smithy.ShapeTypeStructure, 22)
-var Deployment_ApplicationId *smithy.Schema
-
-var Deployment_EnvironmentId *smithy.Schema
-
-var Deployment_DeploymentStrategyId *smithy.Schema
-
-var Deployment_ConfigurationProfileId *smithy.Schema
-
-var Deployment_DeploymentNumber *smithy.Schema
-
-var Deployment_ConfigurationName *smithy.Schema
-
-var Deployment_ConfigurationLocationUri *smithy.Schema
-
-var Deployment_ConfigurationVersion *smithy.Schema
-
-var Deployment_Description *smithy.Schema
-
-var Deployment_DeploymentDurationInMinutes *smithy.Schema
-
-var Deployment_GrowthType *smithy.Schema
-
-var Deployment_GrowthFactor *smithy.Schema
-
-var Deployment_FinalBakeTimeInMinutes *smithy.Schema
-
-var Deployment_State *smithy.Schema
-
-var Deployment_EventLog *smithy.Schema
-
-var Deployment_PercentageComplete *smithy.Schema
-
-var Deployment_StartedAt *smithy.Schema
-
-var Deployment_CompletedAt *smithy.Schema
-
-var Deployment_AppliedExtensions *smithy.Schema
-
-var Deployment_KmsKeyArn *smithy.Schema
-
-var Deployment_KmsKeyIdentifier *smithy.Schema
-
-var Deployment_VersionLabel *smithy.Schema
-
-var GetDeploymentStrategyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "GetDeploymentStrategyRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetDeploymentStrategyRequest_DeploymentStrategyId *smithy.Schema
-
-var GetEnvironmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "GetEnvironmentRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetEnvironmentRequest_ApplicationId *smithy.Schema
-
-var GetEnvironmentRequest_EnvironmentId *smithy.Schema
-
-var GetExperimentDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "GetExperimentDefinitionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetExperimentDefinitionRequest_ApplicationIdentifier *smithy.Schema
-
-var GetExperimentDefinitionRequest_ExperimentDefinitionIdentifier *smithy.Schema
-
-var GetExperimentRunRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "GetExperimentRunRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetExperimentRunRequest_ApplicationIdentifier *smithy.Schema
-
-var GetExperimentRunRequest_ExperimentDefinitionIdentifier *smithy.Schema
-
-var GetExperimentRunRequest_Run *smithy.Schema
-
-var ExperimentRun = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ExperimentRun",
-}, smithy.ShapeTypeStructure, 12)
-var ExperimentRun_ApplicationId *smithy.Schema
-
-var ExperimentRun_ExperimentDefinitionId *smithy.Schema
-
-var ExperimentRun_Run *smithy.Schema
-
-var ExperimentRun_Description *smithy.Schema
-
-var ExperimentRun_Status *smithy.Schema
-
-var ExperimentRun_ExposurePercentage *smithy.Schema
-
-var ExperimentRun_TreatmentOverrides *smithy.Schema
-
-var ExperimentRun_Result *smithy.Schema
-
-var ExperimentRun_StartedAt *smithy.Schema
-
-var ExperimentRun_UpdatedAt *smithy.Schema
-
-var ExperimentRun_EndedAt *smithy.Schema
-
-var ExperimentRun_ExperimentDefinitionSnapshot *smithy.Schema
-
-var GetExtensionAssociationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "GetExtensionAssociationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetExtensionAssociationRequest_ExtensionAssociationId *smithy.Schema
-
-var GetExtensionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "GetExtensionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetExtensionRequest_ExtensionIdentifier *smithy.Schema
-
-var GetExtensionRequest_VersionNumber *smithy.Schema
-
-var GetHostedConfigurationVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "GetHostedConfigurationVersionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetHostedConfigurationVersionRequest_ApplicationId *smithy.Schema
-
-var GetHostedConfigurationVersionRequest_ConfigurationProfileId *smithy.Schema
-
-var GetHostedConfigurationVersionRequest_VersionNumber *smithy.Schema
-
-var ListApplicationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ListApplicationsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListApplicationsRequest_MaxResults *smithy.Schema
-
-var ListApplicationsRequest_NextToken *smithy.Schema
-
-var Applications = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "Applications",
-}, smithy.ShapeTypeStructure, 2)
-var Applications_Items *smithy.Schema
-
-var Applications_NextToken *smithy.Schema
-
-var ListConfigurationProfilesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ListConfigurationProfilesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListConfigurationProfilesRequest_ApplicationId *smithy.Schema
-
-var ListConfigurationProfilesRequest_MaxResults *smithy.Schema
-
-var ListConfigurationProfilesRequest_NextToken *smithy.Schema
-
-var ListConfigurationProfilesRequest_Type *smithy.Schema
-
-var ConfigurationProfiles = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ConfigurationProfiles",
-}, smithy.ShapeTypeStructure, 2)
-var ConfigurationProfiles_Items *smithy.Schema
-
-var ConfigurationProfiles_NextToken *smithy.Schema
-
-var ListDeploymentsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ListDeploymentsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListDeploymentsRequest_ApplicationId *smithy.Schema
-
-var ListDeploymentsRequest_EnvironmentId *smithy.Schema
-
-var ListDeploymentsRequest_MaxResults *smithy.Schema
-
-var ListDeploymentsRequest_NextToken *smithy.Schema
-
-var Deployments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "Deployments",
-}, smithy.ShapeTypeStructure, 2)
-var Deployments_Items *smithy.Schema
-
-var Deployments_NextToken *smithy.Schema
-
-var ListDeploymentStrategiesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ListDeploymentStrategiesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListDeploymentStrategiesRequest_MaxResults *smithy.Schema
-
-var ListDeploymentStrategiesRequest_NextToken *smithy.Schema
-
-var DeploymentStrategies = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "DeploymentStrategies",
-}, smithy.ShapeTypeStructure, 2)
-var DeploymentStrategies_Items *smithy.Schema
-
-var DeploymentStrategies_NextToken *smithy.Schema
-
-var ListEnvironmentsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ListEnvironmentsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListEnvironmentsRequest_ApplicationId *smithy.Schema
-
-var ListEnvironmentsRequest_MaxResults *smithy.Schema
-
-var ListEnvironmentsRequest_NextToken *smithy.Schema
-
-var Environments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "Environments",
-}, smithy.ShapeTypeStructure, 2)
-var Environments_Items *smithy.Schema
-
-var Environments_NextToken *smithy.Schema
-
-var ListExperimentDefinitionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ListExperimentDefinitionsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ListExperimentDefinitionsRequest_ApplicationIdentifier *smithy.Schema
-
-var ListExperimentDefinitionsRequest_ConfigurationProfileIdentifier *smithy.Schema
-
-var ListExperimentDefinitionsRequest_EnvironmentIdentifier *smithy.Schema
-
-var ListExperimentDefinitionsRequest_Status *smithy.Schema
-
-var ListExperimentDefinitionsRequest_MaxResults *smithy.Schema
-
-var ListExperimentDefinitionsRequest_NextToken *smithy.Schema
-
-var ExperimentDefinitions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ExperimentDefinitions",
-}, smithy.ShapeTypeStructure, 2)
-var ExperimentDefinitions_Items *smithy.Schema
-
-var ExperimentDefinitions_NextToken *smithy.Schema
-
-var ListExperimentRunEventsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ListExperimentRunEventsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListExperimentRunEventsRequest_ApplicationIdentifier *smithy.Schema
-
-var ListExperimentRunEventsRequest_ExperimentDefinitionIdentifier *smithy.Schema
-
-var ListExperimentRunEventsRequest_Run *smithy.Schema
-
-var ListExperimentRunEventsRequest_MaxResults *smithy.Schema
-
-var ListExperimentRunEventsRequest_NextToken *smithy.Schema
-
-var ExperimentRunEvents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ExperimentRunEvents",
-}, smithy.ShapeTypeStructure, 2)
-var ExperimentRunEvents_Items *smithy.Schema
-
-var ExperimentRunEvents_NextToken *smithy.Schema
-
-var ListExperimentRunsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ListExperimentRunsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListExperimentRunsRequest_ApplicationIdentifier *smithy.Schema
-
-var ListExperimentRunsRequest_ExperimentDefinitionIdentifier *smithy.Schema
-
-var ListExperimentRunsRequest_MaxResults *smithy.Schema
-
-var ListExperimentRunsRequest_NextToken *smithy.Schema
-
-var ListExperimentRunsRequest_Status *smithy.Schema
-
-var ExperimentRuns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ExperimentRuns",
-}, smithy.ShapeTypeStructure, 2)
-var ExperimentRuns_Items *smithy.Schema
-
-var ExperimentRuns_NextToken *smithy.Schema
-
-var ListExtensionAssociationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ListExtensionAssociationsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListExtensionAssociationsRequest_ResourceIdentifier *smithy.Schema
-
-var ListExtensionAssociationsRequest_ExtensionIdentifier *smithy.Schema
-
-var ListExtensionAssociationsRequest_ExtensionVersionNumber *smithy.Schema
-
-var ListExtensionAssociationsRequest_MaxResults *smithy.Schema
-
-var ListExtensionAssociationsRequest_NextToken *smithy.Schema
-
-var ExtensionAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ExtensionAssociations",
-}, smithy.ShapeTypeStructure, 2)
-var ExtensionAssociations_Items *smithy.Schema
-
-var ExtensionAssociations_NextToken *smithy.Schema
-
-var ListExtensionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ListExtensionsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListExtensionsRequest_MaxResults *smithy.Schema
-
-var ListExtensionsRequest_NextToken *smithy.Schema
-
-var ListExtensionsRequest_Name *smithy.Schema
-
-var Extensions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "Extensions",
-}, smithy.ShapeTypeStructure, 2)
-var Extensions_Items *smithy.Schema
-
-var Extensions_NextToken *smithy.Schema
-
-var ListHostedConfigurationVersionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ListHostedConfigurationVersionsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListHostedConfigurationVersionsRequest_ApplicationId *smithy.Schema
-
-var ListHostedConfigurationVersionsRequest_ConfigurationProfileId *smithy.Schema
-
-var ListHostedConfigurationVersionsRequest_MaxResults *smithy.Schema
-
-var ListHostedConfigurationVersionsRequest_NextToken *smithy.Schema
-
-var ListHostedConfigurationVersionsRequest_VersionLabel *smithy.Schema
-
-var HostedConfigurationVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "HostedConfigurationVersions",
-}, smithy.ShapeTypeStructure, 2)
-var HostedConfigurationVersions_Items *smithy.Schema
-
-var HostedConfigurationVersions_NextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceArn *smithy.Schema
-
-var ResourceTags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ResourceTags",
-}, smithy.ShapeTypeStructure, 1)
-var ResourceTags_Tags *smithy.Schema
-
-var StartDeploymentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "StartDeploymentRequest",
-}, smithy.ShapeTypeStructure, 10)
-var StartDeploymentRequest_ApplicationId *smithy.Schema
-
-var StartDeploymentRequest_EnvironmentId *smithy.Schema
-
-var StartDeploymentRequest_DeploymentStrategyId *smithy.Schema
-
-var StartDeploymentRequest_ConfigurationProfileId *smithy.Schema
-
-var StartDeploymentRequest_ConfigurationVersion *smithy.Schema
-
-var StartDeploymentRequest_Description *smithy.Schema
-
-var StartDeploymentRequest_Tags *smithy.Schema
-
-var StartDeploymentRequest_KmsKeyIdentifier *smithy.Schema
-
-var StartDeploymentRequest_DynamicExtensionParameters *smithy.Schema
-
-var StartDeploymentRequest_LatestDeploymentNumber *smithy.Schema
-
-var StartExperimentRunRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "StartExperimentRunRequest",
-}, smithy.ShapeTypeStructure, 7)
-var StartExperimentRunRequest_ApplicationIdentifier *smithy.Schema
-
-var StartExperimentRunRequest_ExperimentDefinitionIdentifier *smithy.Schema
-
-var StartExperimentRunRequest_Description *smithy.Schema
-
-var StartExperimentRunRequest_ExposurePercentage *smithy.Schema
-
-var StartExperimentRunRequest_TreatmentOverrides *smithy.Schema
-
-var StartExperimentRunRequest_Tags *smithy.Schema
-
-var StartExperimentRunRequest_DeploymentParameters *smithy.Schema
-
-var StopDeploymentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "StopDeploymentRequest",
-}, smithy.ShapeTypeStructure, 4)
-var StopDeploymentRequest_ApplicationId *smithy.Schema
-
-var StopDeploymentRequest_EnvironmentId *smithy.Schema
-
-var StopDeploymentRequest_DeploymentNumber *smithy.Schema
-
-var StopDeploymentRequest_AllowRevert *smithy.Schema
-
-var StopExperimentRunRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "StopExperimentRunRequest",
-}, smithy.ShapeTypeStructure, 5)
-var StopExperimentRunRequest_ApplicationIdentifier *smithy.Schema
-
-var StopExperimentRunRequest_ExperimentDefinitionIdentifier *smithy.Schema
-
-var StopExperimentRunRequest_Run *smithy.Schema
-
-var StopExperimentRunRequest_Result *smithy.Schema
-
-var StopExperimentRunRequest_DeploymentParameters *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceArn *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceArn *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UpdateAccountSettingsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "UpdateAccountSettingsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateAccountSettingsRequest_DeletionProtection *smithy.Schema
-
-var UpdateAccountSettingsRequest_VendedMetrics *smithy.Schema
-
-var UpdateApplicationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "UpdateApplicationRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateApplicationRequest_ApplicationId *smithy.Schema
-
-var UpdateApplicationRequest_Name *smithy.Schema
-
-var UpdateApplicationRequest_Description *smithy.Schema
-
-var UpdateConfigurationProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "UpdateConfigurationProfileRequest",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateConfigurationProfileRequest_ApplicationId *smithy.Schema
-
-var UpdateConfigurationProfileRequest_ConfigurationProfileId *smithy.Schema
-
-var UpdateConfigurationProfileRequest_Name *smithy.Schema
-
-var UpdateConfigurationProfileRequest_Description *smithy.Schema
-
-var UpdateConfigurationProfileRequest_RetrievalRoleArn *smithy.Schema
-
-var UpdateConfigurationProfileRequest_Validators *smithy.Schema
-
-var UpdateConfigurationProfileRequest_KmsKeyIdentifier *smithy.Schema
-
-var UpdateDeploymentStrategyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "UpdateDeploymentStrategyRequest",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateDeploymentStrategyRequest_DeploymentStrategyId *smithy.Schema
-
-var UpdateDeploymentStrategyRequest_Description *smithy.Schema
-
-var UpdateDeploymentStrategyRequest_DeploymentDurationInMinutes *smithy.Schema
-
-var UpdateDeploymentStrategyRequest_FinalBakeTimeInMinutes *smithy.Schema
-
-var UpdateDeploymentStrategyRequest_GrowthFactor *smithy.Schema
-
-var UpdateDeploymentStrategyRequest_GrowthType *smithy.Schema
-
-var UpdateEnvironmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "UpdateEnvironmentRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateEnvironmentRequest_ApplicationId *smithy.Schema
-
-var UpdateEnvironmentRequest_EnvironmentId *smithy.Schema
-
-var UpdateEnvironmentRequest_Name *smithy.Schema
-
-var UpdateEnvironmentRequest_Description *smithy.Schema
-
-var UpdateEnvironmentRequest_Monitors *smithy.Schema
-
-var UpdateExperimentDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "UpdateExperimentDefinitionRequest",
-}, smithy.ShapeTypeStructure, 8)
-var UpdateExperimentDefinitionRequest_ApplicationIdentifier *smithy.Schema
-
-var UpdateExperimentDefinitionRequest_ExperimentDefinitionIdentifier *smithy.Schema
-
-var UpdateExperimentDefinitionRequest_Treatments *smithy.Schema
-
-var UpdateExperimentDefinitionRequest_Control *smithy.Schema
-
-var UpdateExperimentDefinitionRequest_Hypothesis *smithy.Schema
-
-var UpdateExperimentDefinitionRequest_AudienceRule *smithy.Schema
-
-var UpdateExperimentDefinitionRequest_AudienceDescription *smithy.Schema
-
-var UpdateExperimentDefinitionRequest_LaunchCriteria *smithy.Schema
-
-var UpdateExperimentRunRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "UpdateExperimentRunRequest",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateExperimentRunRequest_ApplicationIdentifier *smithy.Schema
-
-var UpdateExperimentRunRequest_ExperimentDefinitionIdentifier *smithy.Schema
-
-var UpdateExperimentRunRequest_Run *smithy.Schema
-
-var UpdateExperimentRunRequest_Description *smithy.Schema
-
-var UpdateExperimentRunRequest_ExposurePercentage *smithy.Schema
-
-var UpdateExperimentRunRequest_TreatmentOverrides *smithy.Schema
-
-var UpdateExperimentRunRequest_DeploymentParameters *smithy.Schema
-
-var UpdateExtensionAssociationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "UpdateExtensionAssociationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateExtensionAssociationRequest_ExtensionAssociationId *smithy.Schema
-
-var UpdateExtensionAssociationRequest_Parameters *smithy.Schema
-
-var UpdateExtensionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "UpdateExtensionRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateExtensionRequest_ExtensionIdentifier *smithy.Schema
-
-var UpdateExtensionRequest_Description *smithy.Schema
-
-var UpdateExtensionRequest_Actions *smithy.Schema
-
-var UpdateExtensionRequest_Parameters *smithy.Schema
-
-var UpdateExtensionRequest_VersionNumber *smithy.Schema
-
-var ValidateConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfig",
-	Name:      "ValidateConfigurationRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ValidateConfigurationRequest_ApplicationId *smithy.Schema
-
-var ValidateConfigurationRequest_ConfigurationProfileId *smithy.Schema
-
-var ValidateConfigurationRequest_ConfigurationVersion *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	Action_Name = Action.AddMember("Name", _Name)
-
-	Action_Description = Action.AddMember("Description", _Description)
-
-	Action_Uri = Action.AddMember("Uri", _Uri)
-
-	Action_RoleArn = Action.AddMember("RoleArn", _Arn)
-
-	ActionInvocation_ExtensionIdentifier = ActionInvocation.AddMember("ExtensionIdentifier", _Identifier)
-
-	ActionInvocation_ActionName = ActionInvocation.AddMember("ActionName", _Name)
-
-	ActionInvocation_Uri = ActionInvocation.AddMember("Uri", _Uri)
-
-	ActionInvocation_RoleArn = ActionInvocation.AddMember("RoleArn", _Arn)
-
-	ActionInvocation_ErrorMessage = ActionInvocation.AddMember("ErrorMessage", _String)
-
-	ActionInvocation_ErrorCode = ActionInvocation.AddMember("ErrorCode", _String)
-
-	ActionInvocation_InvocationId = ActionInvocation.AddMember("InvocationId", _Id)
-
-	_ActionInvocations_member = _ActionInvocations.AddMember("member", ActionInvocation)
-
-	_ActionList_member = _ActionList.AddMember("member", Action)
-
-	ActionPoint_PRE_CREATE_HOSTED_CONFIGURATION_VERSION = ActionPoint.AddMember("PRE_CREATE_HOSTED_CONFIGURATION_VERSION", smithyprelude.Unit)
-
-	ActionPoint_PRE_START_DEPLOYMENT = ActionPoint.AddMember("PRE_START_DEPLOYMENT", smithyprelude.Unit)
-
-	ActionPoint_AT_DEPLOYMENT_TICK = ActionPoint.AddMember("AT_DEPLOYMENT_TICK", smithyprelude.Unit)
-
-	ActionPoint_ON_DEPLOYMENT_START = ActionPoint.AddMember("ON_DEPLOYMENT_START", smithyprelude.Unit)
-
-	ActionPoint_ON_DEPLOYMENT_STEP = ActionPoint.AddMember("ON_DEPLOYMENT_STEP", smithyprelude.Unit)
-
-	ActionPoint_ON_DEPLOYMENT_BAKING = ActionPoint.AddMember("ON_DEPLOYMENT_BAKING", smithyprelude.Unit)
-
-	ActionPoint_ON_DEPLOYMENT_COMPLETE = ActionPoint.AddMember("ON_DEPLOYMENT_COMPLETE", smithyprelude.Unit)
-
-	ActionPoint_ON_DEPLOYMENT_ROLLED_BACK = ActionPoint.AddMember("ON_DEPLOYMENT_ROLLED_BACK", smithyprelude.Unit)
-
-	_ActionsMap_key = _ActionsMap.AddMember("key", ActionPoint)
-
-	_ActionsMap_value = _ActionsMap.AddMember("value", _ActionList)
-
-	Application_Id = Application.AddMember("Id", _Id)
-
-	Application_Name = Application.AddMember("Name", _Name)
-
-	Application_Description = Application.AddMember("Description", _Description)
-
-	_ApplicationList_member = _ApplicationList.AddMember("member", Application)
-
-	_ParameterValueMap_key = _ParameterValueMap.AddMember("key", _ExtensionOrParameterName)
-
-	_ParameterValueMap_value = _ParameterValueMap.AddMember("value", _StringWithLengthBetween1And2048)
-
-	AppliedExtension_ExtensionId = AppliedExtension.AddMember("ExtensionId", _Id)
-
-	AppliedExtension_ExtensionAssociationId = AppliedExtension.AddMember("ExtensionAssociationId", _Id)
-
-	AppliedExtension_VersionNumber = AppliedExtension.AddMember("VersionNumber", _Integer)
-
-	AppliedExtension_Parameters = AppliedExtension.AddMember("Parameters", _ParameterValueMap)
-
-	_AppliedExtensions_member = _AppliedExtensions.AddMember("member", AppliedExtension)
-
-	_StringList_member = _StringList.AddMember("member", _AttributeString)
-
-	_NumberList_member = _NumberList.AddMember("member", _Double)
-
-	AttributeValue_StringValue = AttributeValue.AddMember("StringValue", _AttributeString)
-
-	AttributeValue_NumberValue = AttributeValue.AddMember("NumberValue", _Double)
-
-	AttributeValue_BooleanValue = AttributeValue.AddMember("BooleanValue", _Boolean)
-
-	AttributeValue_StringArray = AttributeValue.AddMember("StringArray", _StringList)
-
-	AttributeValue_NumberArray = AttributeValue.AddMember("NumberArray", _NumberList)
-
-	_AttributeValueMap_key = _AttributeValueMap.AddMember("key", _AttributeKey)
-
-	_AttributeValueMap_value = _AttributeValueMap.AddMember("value", AttributeValue)
-
-	InvalidConfigurationDetail_Constraint = InvalidConfigurationDetail.AddMember("Constraint", _String)
-
-	InvalidConfigurationDetail_Location = InvalidConfigurationDetail.AddMember("Location", _String)
-
-	InvalidConfigurationDetail_Reason = InvalidConfigurationDetail.AddMember("Reason", _String)
-
-	InvalidConfigurationDetail_Type = InvalidConfigurationDetail.AddMember("Type", _String)
-
-	InvalidConfigurationDetail_Value = InvalidConfigurationDetail.AddMember("Value", _String)
-
-	_InvalidConfigurationDetailList_member = _InvalidConfigurationDetailList.AddMember("member", InvalidConfigurationDetail)
-
-	BadRequestDetails_InvalidConfiguration = BadRequestDetails.AddMember("InvalidConfiguration", _InvalidConfigurationDetailList)
-
-	BadRequestReason_INVALID_CONFIGURATION = BadRequestReason.AddMember("INVALID_CONFIGURATION", smithyprelude.Unit)
-
-	BadRequestException_Message = BadRequestException.AddMember("Message", _String)
-
-	BadRequestException_Reason = BadRequestException.AddMember("Reason", BadRequestReason)
-
-	BadRequestException_Details = BadRequestException.AddMember("Details", BadRequestDetails)
-
-	BytesMeasure_KILOBYTES = BytesMeasure.AddMember("KILOBYTES", smithyprelude.Unit)
-
-	ValidatorType_JSON_SCHEMA = ValidatorType.AddMember("JSON_SCHEMA", smithyprelude.Unit)
-
-	ValidatorType_LAMBDA = ValidatorType.AddMember("LAMBDA", smithyprelude.Unit)
-
-	_ValidatorTypeList_member = _ValidatorTypeList.AddMember("member", ValidatorType)
-
-	ConfigurationProfileSummary_ApplicationId = ConfigurationProfileSummary.AddMember("ApplicationId", _Id)
-
-	ConfigurationProfileSummary_Id = ConfigurationProfileSummary.AddMember("Id", _Id)
-
-	ConfigurationProfileSummary_Name = ConfigurationProfileSummary.AddMember("Name", _LongName)
-
-	ConfigurationProfileSummary_LocationUri = ConfigurationProfileSummary.AddMember("LocationUri", _Uri)
-
-	ConfigurationProfileSummary_ValidatorTypes = ConfigurationProfileSummary.AddMember("ValidatorTypes", _ValidatorTypeList)
-
-	ConfigurationProfileSummary_Type = ConfigurationProfileSummary.AddMember("Type", _ConfigurationProfileType)
-
-	_ConfigurationProfileSummaryList_member = _ConfigurationProfileSummaryList.AddMember("member", ConfigurationProfileSummary)
-
-	ConflictException_Message = ConflictException.AddMember("Message", _String)
-
-	DeleteType_ARCHIVE = DeleteType.AddMember("ARCHIVE", smithyprelude.Unit)
-
-	DeleteType_DESTROY = DeleteType.AddMember("DESTROY", smithyprelude.Unit)
-
-	DeletionProtectionCheck_ACCOUNT_DEFAULT = DeletionProtectionCheck.AddMember("ACCOUNT_DEFAULT", smithyprelude.Unit)
-
-	DeletionProtectionCheck_APPLY = DeletionProtectionCheck.AddMember("APPLY", smithyprelude.Unit)
-
-	DeletionProtectionCheck_BYPASS = DeletionProtectionCheck.AddMember("BYPASS", smithyprelude.Unit)
-
-	DeletionProtectionSettings_Enabled = DeletionProtectionSettings.AddMember("Enabled", _Boolean)
-
-	DeletionProtectionSettings_ProtectionPeriodInMinutes = DeletionProtectionSettings.AddMember("ProtectionPeriodInMinutes", _DeletionProtectionDuration)
-
-	DeploymentEventType_PERCENTAGE_UPDATED = DeploymentEventType.AddMember("PERCENTAGE_UPDATED", smithyprelude.Unit)
-
-	DeploymentEventType_ROLLBACK_STARTED = DeploymentEventType.AddMember("ROLLBACK_STARTED", smithyprelude.Unit)
-
-	DeploymentEventType_ROLLBACK_COMPLETED = DeploymentEventType.AddMember("ROLLBACK_COMPLETED", smithyprelude.Unit)
-
-	DeploymentEventType_BAKE_TIME_STARTED = DeploymentEventType.AddMember("BAKE_TIME_STARTED", smithyprelude.Unit)
-
-	DeploymentEventType_DEPLOYMENT_STARTED = DeploymentEventType.AddMember("DEPLOYMENT_STARTED", smithyprelude.Unit)
-
-	DeploymentEventType_DEPLOYMENT_COMPLETED = DeploymentEventType.AddMember("DEPLOYMENT_COMPLETED", smithyprelude.Unit)
-
-	DeploymentEventType_REVERT_COMPLETED = DeploymentEventType.AddMember("REVERT_COMPLETED", smithyprelude.Unit)
-
-	TriggeredBy_USER = TriggeredBy.AddMember("USER", smithyprelude.Unit)
-
-	TriggeredBy_APPCONFIG = TriggeredBy.AddMember("APPCONFIG", smithyprelude.Unit)
-
-	TriggeredBy_CLOUDWATCH_ALARM = TriggeredBy.AddMember("CLOUDWATCH_ALARM", smithyprelude.Unit)
-
-	TriggeredBy_INTERNAL_ERROR = TriggeredBy.AddMember("INTERNAL_ERROR", smithyprelude.Unit)
-
-	DeploymentEvent_EventType = DeploymentEvent.AddMember("EventType", DeploymentEventType)
-
-	DeploymentEvent_TriggeredBy = DeploymentEvent.AddMember("TriggeredBy", TriggeredBy)
-
-	DeploymentEvent_Description = DeploymentEvent.AddMember("Description", _Description)
-
-	DeploymentEvent_ActionInvocations = DeploymentEvent.AddMember("ActionInvocations", _ActionInvocations)
-
-	DeploymentEvent_OccurredAt = DeploymentEvent.AddMember("OccurredAt", _Iso8601DateTime)
-
-	_DeploymentEvents_member = _DeploymentEvents.AddMember("member", DeploymentEvent)
-
-	GrowthType_LINEAR = GrowthType.AddMember("LINEAR", smithyprelude.Unit)
-
-	GrowthType_EXPONENTIAL = GrowthType.AddMember("EXPONENTIAL", smithyprelude.Unit)
-
-	DeploymentState_BAKING = DeploymentState.AddMember("BAKING", smithyprelude.Unit)
-
-	DeploymentState_VALIDATING = DeploymentState.AddMember("VALIDATING", smithyprelude.Unit)
-
-	DeploymentState_DEPLOYING = DeploymentState.AddMember("DEPLOYING", smithyprelude.Unit)
-
-	DeploymentState_COMPLETE = DeploymentState.AddMember("COMPLETE", smithyprelude.Unit)
-
-	DeploymentState_ROLLING_BACK = DeploymentState.AddMember("ROLLING_BACK", smithyprelude.Unit)
-
-	DeploymentState_ROLLED_BACK = DeploymentState.AddMember("ROLLED_BACK", smithyprelude.Unit)
-
-	DeploymentState_REVERTED = DeploymentState.AddMember("REVERTED", smithyprelude.Unit)
-
-	DeploymentType_USER = DeploymentType.AddMember("USER", smithyprelude.Unit)
-
-	DeploymentType_MANAGED = DeploymentType.AddMember("MANAGED", smithyprelude.Unit)
-
-	DeploymentSummary_DeploymentNumber = DeploymentSummary.AddMember("DeploymentNumber", _Integer)
-
-	DeploymentSummary_ConfigurationProfileId = DeploymentSummary.AddMember("ConfigurationProfileId", _Id)
-
-	DeploymentSummary_ConfigurationName = DeploymentSummary.AddMember("ConfigurationName", _Name)
-
-	DeploymentSummary_ConfigurationVersion = DeploymentSummary.AddMember("ConfigurationVersion", _Version)
-
-	DeploymentSummary_DeploymentDurationInMinutes = DeploymentSummary.AddMember("DeploymentDurationInMinutes", _MinutesBetween0And24Hours)
-
-	DeploymentSummary_GrowthType = DeploymentSummary.AddMember("GrowthType", GrowthType)
-
-	DeploymentSummary_GrowthFactor = DeploymentSummary.AddMember("GrowthFactor", _Percentage)
-
-	DeploymentSummary_FinalBakeTimeInMinutes = DeploymentSummary.AddMember("FinalBakeTimeInMinutes", _MinutesBetween0And24Hours)
-
-	DeploymentSummary_State = DeploymentSummary.AddMember("State", DeploymentState)
-
-	DeploymentSummary_PercentageComplete = DeploymentSummary.AddMember("PercentageComplete", _Percentage)
-
-	DeploymentSummary_StartedAt = DeploymentSummary.AddMember("StartedAt", _Iso8601DateTime)
-
-	DeploymentSummary_CompletedAt = DeploymentSummary.AddMember("CompletedAt", _Iso8601DateTime)
-
-	DeploymentSummary_VersionLabel = DeploymentSummary.AddMember("VersionLabel", _VersionLabel)
-
-	DeploymentSummary_Type = DeploymentSummary.AddMember("Type", DeploymentType)
-
-	_DeploymentList_member = _DeploymentList.AddMember("member", DeploymentSummary)
-
-	_DynamicParameterMap_key = _DynamicParameterMap.AddMember("key", _DynamicParameterKey)
-
-	_DynamicParameterMap_value = _DynamicParameterMap.AddMember("value", _StringWithLengthBetween1And2048)
-
-	_TagMap_key = _TagMap.AddMember("key", _TagKey)
-
-	_TagMap_value = _TagMap.AddMember("value", _TagValue)
-
-	DeploymentParameters_DynamicExtensionParameters = DeploymentParameters.AddMember("DynamicExtensionParameters", _DynamicParameterMap)
-
-	DeploymentParameters_Tags = DeploymentParameters.AddMember("Tags", _TagMap)
-
-	ReplicateTo_NONE = ReplicateTo.AddMember("NONE", smithyprelude.Unit)
-
-	ReplicateTo_SSM_DOCUMENT = ReplicateTo.AddMember("SSM_DOCUMENT", smithyprelude.Unit)
-
-	DeploymentStrategy_Id = DeploymentStrategy.AddMember("Id", _Id)
-
-	DeploymentStrategy_Name = DeploymentStrategy.AddMember("Name", _Name)
-
-	DeploymentStrategy_Description = DeploymentStrategy.AddMember("Description", _Description)
-
-	DeploymentStrategy_DeploymentDurationInMinutes = DeploymentStrategy.AddMember("DeploymentDurationInMinutes", _MinutesBetween0And24Hours)
-
-	DeploymentStrategy_GrowthType = DeploymentStrategy.AddMember("GrowthType", GrowthType)
-
-	DeploymentStrategy_GrowthFactor = DeploymentStrategy.AddMember("GrowthFactor", _Percentage)
-
-	DeploymentStrategy_FinalBakeTimeInMinutes = DeploymentStrategy.AddMember("FinalBakeTimeInMinutes", _MinutesBetween0And24Hours)
-
-	DeploymentStrategy_ReplicateTo = DeploymentStrategy.AddMember("ReplicateTo", ReplicateTo)
-
-	_DeploymentStrategyList_member = _DeploymentStrategyList.AddMember("member", DeploymentStrategy)
-
-	EnvironmentState_READY_FOR_DEPLOYMENT = EnvironmentState.AddMember("READY_FOR_DEPLOYMENT", smithyprelude.Unit)
-
-	EnvironmentState_DEPLOYING = EnvironmentState.AddMember("DEPLOYING", smithyprelude.Unit)
-
-	EnvironmentState_ROLLING_BACK = EnvironmentState.AddMember("ROLLING_BACK", smithyprelude.Unit)
-
-	EnvironmentState_ROLLED_BACK = EnvironmentState.AddMember("ROLLED_BACK", smithyprelude.Unit)
-
-	EnvironmentState_REVERTED = EnvironmentState.AddMember("REVERTED", smithyprelude.Unit)
-
-	Monitor_AlarmArn = Monitor.AddMember("AlarmArn", _StringWithLengthBetween1And2048)
-
-	Monitor_AlarmRoleArn = Monitor.AddMember("AlarmRoleArn", _RoleArn)
-
-	_MonitorList_member = _MonitorList.AddMember("member", Monitor)
-
-	Environment_ApplicationId = Environment.AddMember("ApplicationId", _Id)
-
-	Environment_Id = Environment.AddMember("Id", _Id)
-
-	Environment_Name = Environment.AddMember("Name", _Name)
-
-	Environment_Description = Environment.AddMember("Description", _Description)
-
-	Environment_State = Environment.AddMember("State", EnvironmentState)
-
-	Environment_Monitors = Environment.AddMember("Monitors", _MonitorList)
-
-	_EnvironmentList_member = _EnvironmentList.AddMember("member", Environment)
-
-	ExperimentDefinitionStatus_ACTIVE = ExperimentDefinitionStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	ExperimentDefinitionStatus_IDLE = ExperimentDefinitionStatus.AddMember("IDLE", smithyprelude.Unit)
-
-	ExperimentDefinitionStatus_ARCHIVED = ExperimentDefinitionStatus.AddMember("ARCHIVED", smithyprelude.Unit)
-
-	ExperimentDefinitionSummary_ApplicationId = ExperimentDefinitionSummary.AddMember("ApplicationId", _Id)
-
-	ExperimentDefinitionSummary_Id = ExperimentDefinitionSummary.AddMember("Id", _Id)
-
-	ExperimentDefinitionSummary_Name = ExperimentDefinitionSummary.AddMember("Name", _Name)
-
-	ExperimentDefinitionSummary_Hypothesis = ExperimentDefinitionSummary.AddMember("Hypothesis", _Description)
-
-	ExperimentDefinitionSummary_Status = ExperimentDefinitionSummary.AddMember("Status", ExperimentDefinitionStatus)
-
-	ExperimentDefinitionSummary_ConfigurationProfileId = ExperimentDefinitionSummary.AddMember("ConfigurationProfileId", _Id)
-
-	ExperimentDefinitionSummary_EnvironmentId = ExperimentDefinitionSummary.AddMember("EnvironmentId", _Id)
-
-	ExperimentDefinitionSummary_FlagKey = ExperimentDefinitionSummary.AddMember("FlagKey", _FlagKey)
-
-	ExperimentDefinitionSummary_CreatedAt = ExperimentDefinitionSummary.AddMember("CreatedAt", _Iso8601DateTime)
-
-	ExperimentDefinitionSummary_UpdatedAt = ExperimentDefinitionSummary.AddMember("UpdatedAt", _Iso8601DateTime)
-
-	_ExperimentDefinitionList_member = _ExperimentDefinitionList.AddMember("member", ExperimentDefinitionSummary)
-
-	FlagValue_Enabled = FlagValue.AddMember("Enabled", _Boolean)
-
-	FlagValue_AttributeValues = FlagValue.AddMember("AttributeValues", _AttributeValueMap)
-
-	Treatment_Key = Treatment.AddMember("Key", _TreatmentKey)
-
-	Treatment_Weight = Treatment.AddMember("Weight", _Weight)
-
-	Treatment_Description = Treatment.AddMember("Description", _Description)
-
-	Treatment_FlagValue = Treatment.AddMember("FlagValue", FlagValue)
-
-	_TreatmentList_member = _TreatmentList.AddMember("member", Treatment)
-
-	ExperimentDefinitionSnapshot_ApplicationId = ExperimentDefinitionSnapshot.AddMember("ApplicationId", _Id)
-
-	ExperimentDefinitionSnapshot_Id = ExperimentDefinitionSnapshot.AddMember("Id", _Id)
-
-	ExperimentDefinitionSnapshot_Name = ExperimentDefinitionSnapshot.AddMember("Name", _Name)
-
-	ExperimentDefinitionSnapshot_Hypothesis = ExperimentDefinitionSnapshot.AddMember("Hypothesis", _Description)
-
-	ExperimentDefinitionSnapshot_ConfigurationProfileId = ExperimentDefinitionSnapshot.AddMember("ConfigurationProfileId", _Id)
-
-	ExperimentDefinitionSnapshot_EnvironmentId = ExperimentDefinitionSnapshot.AddMember("EnvironmentId", _Id)
-
-	ExperimentDefinitionSnapshot_FlagKey = ExperimentDefinitionSnapshot.AddMember("FlagKey", _FlagKey)
-
-	ExperimentDefinitionSnapshot_AudienceRule = ExperimentDefinitionSnapshot.AddMember("AudienceRule", _Rule)
-
-	ExperimentDefinitionSnapshot_AudienceDescription = ExperimentDefinitionSnapshot.AddMember("AudienceDescription", _Description)
-
-	ExperimentDefinitionSnapshot_LaunchCriteria = ExperimentDefinitionSnapshot.AddMember("LaunchCriteria", _Description)
-
-	ExperimentDefinitionSnapshot_Treatments = ExperimentDefinitionSnapshot.AddMember("Treatments", _TreatmentList)
-
-	ExperimentDefinitionSnapshot_Control = ExperimentDefinitionSnapshot.AddMember("Control", Treatment)
-
-	ExperimentRunEventType_RUN_STARTED = ExperimentRunEventType.AddMember("RUN_STARTED", smithyprelude.Unit)
-
-	ExperimentRunEventType_EXPOSURE_UPDATED = ExperimentRunEventType.AddMember("EXPOSURE_UPDATED", smithyprelude.Unit)
-
-	ExperimentRunEventType_OVERRIDES_UPDATED = ExperimentRunEventType.AddMember("OVERRIDES_UPDATED", smithyprelude.Unit)
-
-	ExperimentRunEventType_RUN_STOPPED = ExperimentRunEventType.AddMember("RUN_STOPPED", smithyprelude.Unit)
-
-	_TreatmentOverrideMap_key = _TreatmentOverrideMap.AddMember("key", _EntityId)
-
-	_TreatmentOverrideMap_value = _TreatmentOverrideMap.AddMember("value", _TreatmentKey)
-
-	TreatmentOverrides_Inline = TreatmentOverrides.AddMember("Inline", _TreatmentOverrideMap)
-
-	ExperimentRunEvent_Description = ExperimentRunEvent.AddMember("Description", _Description)
-
-	ExperimentRunEvent_AssociatedDeployment = ExperimentRunEvent.AddMember("AssociatedDeployment", _Arn)
-
-	ExperimentRunEvent_EventType = ExperimentRunEvent.AddMember("EventType", ExperimentRunEventType)
-
-	ExperimentRunEvent_OccurredAt = ExperimentRunEvent.AddMember("OccurredAt", _Iso8601DateTime)
-
-	ExperimentRunEvent_TriggeredBy = ExperimentRunEvent.AddMember("TriggeredBy", TriggeredBy)
-
-	ExperimentRunEvent_ExposurePercentage = ExperimentRunEvent.AddMember("ExposurePercentage", _NullablePercentage)
-
-	ExperimentRunEvent_TreatmentOverrides = ExperimentRunEvent.AddMember("TreatmentOverrides", TreatmentOverrides)
-
-	_ExperimentRunEventList_member = _ExperimentRunEventList.AddMember("member", ExperimentRunEvent)
-
-	ExperimentRunResult_ExecutiveSummary = ExperimentRunResult.AddMember("ExecutiveSummary", _Description)
-
-	ExperimentRunResult_ReasonsToLaunch = ExperimentRunResult.AddMember("ReasonsToLaunch", _Description)
-
-	ExperimentRunResult_ReasonsNotToLaunch = ExperimentRunResult.AddMember("ReasonsNotToLaunch", _Description)
-
-	ExperimentRunStatus_RUNNING = ExperimentRunStatus.AddMember("RUNNING", smithyprelude.Unit)
-
-	ExperimentRunStatus_DONE = ExperimentRunStatus.AddMember("DONE", smithyprelude.Unit)
-
-	ExperimentRunSummary_ExperimentDefinitionId = ExperimentRunSummary.AddMember("ExperimentDefinitionId", _Id)
-
-	ExperimentRunSummary_Run = ExperimentRunSummary.AddMember("Run", _Integer)
-
-	ExperimentRunSummary_Description = ExperimentRunSummary.AddMember("Description", _Description)
-
-	ExperimentRunSummary_Status = ExperimentRunSummary.AddMember("Status", ExperimentRunStatus)
-
-	ExperimentRunSummary_StartedAt = ExperimentRunSummary.AddMember("StartedAt", _Iso8601DateTime)
-
-	ExperimentRunSummary_UpdatedAt = ExperimentRunSummary.AddMember("UpdatedAt", _Iso8601DateTime)
-
-	ExperimentRunSummary_EndedAt = ExperimentRunSummary.AddMember("EndedAt", _Iso8601DateTime)
-
-	_ExperimentRunSummaryList_member = _ExperimentRunSummaryList.AddMember("member", ExperimentRunSummary)
-
-	ExtensionAssociationSummary_Id = ExtensionAssociationSummary.AddMember("Id", _Identifier)
-
-	ExtensionAssociationSummary_ExtensionArn = ExtensionAssociationSummary.AddMember("ExtensionArn", _Arn)
-
-	ExtensionAssociationSummary_ResourceArn = ExtensionAssociationSummary.AddMember("ResourceArn", _Arn)
-
-	_ExtensionAssociationSummaries_member = _ExtensionAssociationSummaries.AddMember("member", ExtensionAssociationSummary)
-
-	ExtensionSummary_Id = ExtensionSummary.AddMember("Id", _Id)
-
-	ExtensionSummary_Name = ExtensionSummary.AddMember("Name", _Name)
-
-	ExtensionSummary_VersionNumber = ExtensionSummary.AddMember("VersionNumber", _Integer)
-
-	ExtensionSummary_Arn = ExtensionSummary.AddMember("Arn", _Arn)
-
-	ExtensionSummary_Description = ExtensionSummary.AddMember("Description", _Description)
-
-	_ExtensionSummaries_member = _ExtensionSummaries.AddMember("member", ExtensionSummary)
-
-	HostedConfigurationVersionSummary_ApplicationId = HostedConfigurationVersionSummary.AddMember("ApplicationId", _Id)
-
-	HostedConfigurationVersionSummary_ConfigurationProfileId = HostedConfigurationVersionSummary.AddMember("ConfigurationProfileId", _Id)
-
-	HostedConfigurationVersionSummary_VersionNumber = HostedConfigurationVersionSummary.AddMember("VersionNumber", _Integer)
-
-	HostedConfigurationVersionSummary_Description = HostedConfigurationVersionSummary.AddMember("Description", _Description)
-
-	HostedConfigurationVersionSummary_ContentType = HostedConfigurationVersionSummary.AddMember("ContentType", _StringWithLengthBetween1And255)
-
-	HostedConfigurationVersionSummary_VersionLabel = HostedConfigurationVersionSummary.AddMember("VersionLabel", _VersionLabel)
-
-	HostedConfigurationVersionSummary_KmsKeyArn = HostedConfigurationVersionSummary.AddMember("KmsKeyArn", _Arn)
-
-	_HostedConfigurationVersionSummaryList_member = _HostedConfigurationVersionSummaryList.AddMember("member", HostedConfigurationVersionSummary)
-
-	InternalServerException_Message = InternalServerException.AddMember("Message", _String)
-
-	Parameter_Description = Parameter.AddMember("Description", _Description)
-
-	Parameter_Required = Parameter.AddMember("Required", _Boolean)
-
-	Parameter_Dynamic = Parameter.AddMember("Dynamic", _Boolean)
-
-	_ParameterMap_key = _ParameterMap.AddMember("key", _ExtensionOrParameterName)
-
-	_ParameterMap_value = _ParameterMap.AddMember("value", Parameter)
-
-	PayloadTooLargeException_Message = PayloadTooLargeException.AddMember("Message", _String)
-
-	PayloadTooLargeException_Measure = PayloadTooLargeException.AddMember("Measure", BytesMeasure)
-
-	PayloadTooLargeException_Limit = PayloadTooLargeException.AddMember("Limit", _Float)
-
-	PayloadTooLargeException_Size = PayloadTooLargeException.AddMember("Size", _Float)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _String)
-
-	ResourceNotFoundException_ResourceName = ResourceNotFoundException.AddMember("ResourceName", _String)
-
-	ServiceQuotaExceededException_Message = ServiceQuotaExceededException.AddMember("Message", _String)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	TreatmentInput_Weight = TreatmentInput.AddMember("Weight", _Weight)
-
-	TreatmentInput_Description = TreatmentInput.AddMember("Description", _Description)
-
-	TreatmentInput_FlagValue = TreatmentInput.AddMember("FlagValue", FlagValue)
-
-	_TreatmentInputList_member = _TreatmentInputList.AddMember("member", TreatmentInput)
-
-	Validator_Type = Validator.AddMember("Type", ValidatorType)
-
-	Validator_Content = Validator.AddMember("Content", _StringWithLengthBetween0And32768)
-
-	_ValidatorList_member = _ValidatorList.AddMember("member", Validator)
-
-	VendedMetricsSettings_Enabled = VendedMetricsSettings.AddMember("Enabled", _Boolean)
-
-	CreateApplicationRequest_Name = CreateApplicationRequest.AddMember("Name", _Name)
-
-	CreateApplicationRequest_Description = CreateApplicationRequest.AddMember("Description", _Description)
-
-	CreateApplicationRequest_Tags = CreateApplicationRequest.AddMember("Tags", _TagMap)
-
-	CreateConfigurationProfileRequest_ApplicationId = CreateConfigurationProfileRequest.AddMember("ApplicationId", _Name, &smithytraits.HTTPLabel{})
-
-	CreateConfigurationProfileRequest_Name = CreateConfigurationProfileRequest.AddMember("Name", _LongName)
-
-	CreateConfigurationProfileRequest_Description = CreateConfigurationProfileRequest.AddMember("Description", _Description)
-
-	CreateConfigurationProfileRequest_LocationUri = CreateConfigurationProfileRequest.AddMember("LocationUri", _Uri)
-
-	CreateConfigurationProfileRequest_RetrievalRoleArn = CreateConfigurationProfileRequest.AddMember("RetrievalRoleArn", _RoleArn)
-
-	CreateConfigurationProfileRequest_Validators = CreateConfigurationProfileRequest.AddMember("Validators", _ValidatorList)
-
-	CreateConfigurationProfileRequest_Tags = CreateConfigurationProfileRequest.AddMember("Tags", _TagMap)
-
-	CreateConfigurationProfileRequest_Type = CreateConfigurationProfileRequest.AddMember("Type", _ConfigurationProfileType)
-
-	CreateConfigurationProfileRequest_KmsKeyIdentifier = CreateConfigurationProfileRequest.AddMember("KmsKeyIdentifier", _KmsKeyIdentifier)
-
-	ConfigurationProfile_ApplicationId = ConfigurationProfile.AddMember("ApplicationId", _Id)
-
-	ConfigurationProfile_Id = ConfigurationProfile.AddMember("Id", _Id)
-
-	ConfigurationProfile_Name = ConfigurationProfile.AddMember("Name", _LongName)
-
-	ConfigurationProfile_Description = ConfigurationProfile.AddMember("Description", _Description)
-
-	ConfigurationProfile_LocationUri = ConfigurationProfile.AddMember("LocationUri", _Uri)
-
-	ConfigurationProfile_RetrievalRoleArn = ConfigurationProfile.AddMember("RetrievalRoleArn", _RoleArn)
-
-	ConfigurationProfile_Validators = ConfigurationProfile.AddMember("Validators", _ValidatorList)
-
-	ConfigurationProfile_Type = ConfigurationProfile.AddMember("Type", _ConfigurationProfileType)
-
-	ConfigurationProfile_KmsKeyArn = ConfigurationProfile.AddMember("KmsKeyArn", _Arn)
-
-	ConfigurationProfile_KmsKeyIdentifier = ConfigurationProfile.AddMember("KmsKeyIdentifier", _KmsKeyIdentifier)
-
-	CreateDeploymentStrategyRequest_Name = CreateDeploymentStrategyRequest.AddMember("Name", _Name)
-
-	CreateDeploymentStrategyRequest_Description = CreateDeploymentStrategyRequest.AddMember("Description", _Description)
-
-	CreateDeploymentStrategyRequest_DeploymentDurationInMinutes = CreateDeploymentStrategyRequest.AddMember("DeploymentDurationInMinutes", _MinutesBetween0And24Hours)
-
-	CreateDeploymentStrategyRequest_FinalBakeTimeInMinutes = CreateDeploymentStrategyRequest.AddMember("FinalBakeTimeInMinutes", _MinutesBetween0And24Hours)
-
-	CreateDeploymentStrategyRequest_GrowthFactor = CreateDeploymentStrategyRequest.AddMember("GrowthFactor", _GrowthFactor)
-
-	CreateDeploymentStrategyRequest_GrowthType = CreateDeploymentStrategyRequest.AddMember("GrowthType", GrowthType)
-
-	CreateDeploymentStrategyRequest_ReplicateTo = CreateDeploymentStrategyRequest.AddMember("ReplicateTo", ReplicateTo)
-
-	CreateDeploymentStrategyRequest_Tags = CreateDeploymentStrategyRequest.AddMember("Tags", _TagMap)
-
-	CreateEnvironmentRequest_ApplicationId = CreateEnvironmentRequest.AddMember("ApplicationId", _Name, &smithytraits.HTTPLabel{})
-
-	CreateEnvironmentRequest_Name = CreateEnvironmentRequest.AddMember("Name", _Name)
-
-	CreateEnvironmentRequest_Description = CreateEnvironmentRequest.AddMember("Description", _Description)
-
-	CreateEnvironmentRequest_Monitors = CreateEnvironmentRequest.AddMember("Monitors", _MonitorList)
-
-	CreateEnvironmentRequest_Tags = CreateEnvironmentRequest.AddMember("Tags", _TagMap)
-
-	CreateExperimentDefinitionRequest_ApplicationIdentifier = CreateExperimentDefinitionRequest.AddMember("ApplicationIdentifier", _Identifier, &smithytraits.HTTPLabel{})
-
-	CreateExperimentDefinitionRequest_Name = CreateExperimentDefinitionRequest.AddMember("Name", _NameWithReservedAwsPrefix)
-
-	CreateExperimentDefinitionRequest_ConfigurationProfileIdentifier = CreateExperimentDefinitionRequest.AddMember("ConfigurationProfileIdentifier", _Identifier)
-
-	CreateExperimentDefinitionRequest_EnvironmentIdentifier = CreateExperimentDefinitionRequest.AddMember("EnvironmentIdentifier", _Identifier)
-
-	CreateExperimentDefinitionRequest_FlagKey = CreateExperimentDefinitionRequest.AddMember("FlagKey", _FlagKey)
-
-	CreateExperimentDefinitionRequest_Treatments = CreateExperimentDefinitionRequest.AddMember("Treatments", _TreatmentInputList)
-
-	CreateExperimentDefinitionRequest_Control = CreateExperimentDefinitionRequest.AddMember("Control", TreatmentInput)
-
-	CreateExperimentDefinitionRequest_AudienceRule = CreateExperimentDefinitionRequest.AddMember("AudienceRule", _Rule)
-
-	CreateExperimentDefinitionRequest_Hypothesis = CreateExperimentDefinitionRequest.AddMember("Hypothesis", _Description)
-
-	CreateExperimentDefinitionRequest_AudienceDescription = CreateExperimentDefinitionRequest.AddMember("AudienceDescription", _Description)
-
-	CreateExperimentDefinitionRequest_LaunchCriteria = CreateExperimentDefinitionRequest.AddMember("LaunchCriteria", _Description)
-
-	CreateExperimentDefinitionRequest_Tags = CreateExperimentDefinitionRequest.AddMember("Tags", _TagMap)
-
-	ExperimentDefinition_ApplicationId = ExperimentDefinition.AddMember("ApplicationId", _Id)
-
-	ExperimentDefinition_Id = ExperimentDefinition.AddMember("Id", _Id)
-
-	ExperimentDefinition_Name = ExperimentDefinition.AddMember("Name", _Name)
-
-	ExperimentDefinition_Hypothesis = ExperimentDefinition.AddMember("Hypothesis", _Description)
-
-	ExperimentDefinition_Status = ExperimentDefinition.AddMember("Status", ExperimentDefinitionStatus)
-
-	ExperimentDefinition_ConfigurationProfileId = ExperimentDefinition.AddMember("ConfigurationProfileId", _Id)
-
-	ExperimentDefinition_EnvironmentId = ExperimentDefinition.AddMember("EnvironmentId", _Id)
-
-	ExperimentDefinition_FlagKey = ExperimentDefinition.AddMember("FlagKey", _FlagKey)
-
-	ExperimentDefinition_AudienceRule = ExperimentDefinition.AddMember("AudienceRule", _Rule)
-
-	ExperimentDefinition_AudienceDescription = ExperimentDefinition.AddMember("AudienceDescription", _Description)
-
-	ExperimentDefinition_LaunchCriteria = ExperimentDefinition.AddMember("LaunchCriteria", _Description)
-
-	ExperimentDefinition_Treatments = ExperimentDefinition.AddMember("Treatments", _TreatmentList)
-
-	ExperimentDefinition_Control = ExperimentDefinition.AddMember("Control", Treatment)
-
-	ExperimentDefinition_CreatedAt = ExperimentDefinition.AddMember("CreatedAt", _Iso8601DateTime)
-
-	ExperimentDefinition_UpdatedAt = ExperimentDefinition.AddMember("UpdatedAt", _Iso8601DateTime)
-
-	ExperimentDefinition_KmsKeyIdentifier = ExperimentDefinition.AddMember("KmsKeyIdentifier", _KmsKeyIdentifier)
-
-	CreateExtensionAssociationRequest_ExtensionIdentifier = CreateExtensionAssociationRequest.AddMember("ExtensionIdentifier", _Identifier)
-
-	CreateExtensionAssociationRequest_ExtensionVersionNumber = CreateExtensionAssociationRequest.AddMember("ExtensionVersionNumber", _Integer)
-
-	CreateExtensionAssociationRequest_ResourceIdentifier = CreateExtensionAssociationRequest.AddMember("ResourceIdentifier", _Identifier)
-
-	CreateExtensionAssociationRequest_Parameters = CreateExtensionAssociationRequest.AddMember("Parameters", _ParameterValueMap)
-
-	CreateExtensionAssociationRequest_Tags = CreateExtensionAssociationRequest.AddMember("Tags", _TagMap)
-
-	ExtensionAssociation_Id = ExtensionAssociation.AddMember("Id", _Identifier)
-
-	ExtensionAssociation_ExtensionArn = ExtensionAssociation.AddMember("ExtensionArn", _Arn)
-
-	ExtensionAssociation_ResourceArn = ExtensionAssociation.AddMember("ResourceArn", _Arn)
-
-	ExtensionAssociation_Arn = ExtensionAssociation.AddMember("Arn", _Arn)
-
-	ExtensionAssociation_Parameters = ExtensionAssociation.AddMember("Parameters", _ParameterValueMap)
-
-	ExtensionAssociation_ExtensionVersionNumber = ExtensionAssociation.AddMember("ExtensionVersionNumber", _Integer)
-
-	CreateExtensionRequest_Name = CreateExtensionRequest.AddMember("Name", _ExtensionOrParameterName)
-
-	CreateExtensionRequest_Description = CreateExtensionRequest.AddMember("Description", _Description)
-
-	CreateExtensionRequest_Actions = CreateExtensionRequest.AddMember("Actions", _ActionsMap)
-
-	CreateExtensionRequest_Parameters = CreateExtensionRequest.AddMember("Parameters", _ParameterMap)
-
-	CreateExtensionRequest_Tags = CreateExtensionRequest.AddMember("Tags", _TagMap)
-
-	CreateExtensionRequest_LatestVersionNumber = CreateExtensionRequest.AddMember("LatestVersionNumber", _Integer, &smithytraits.HTTPHeader{Name: "Latest-Version-Number"})
-
-	Extension_Id = Extension.AddMember("Id", _Id)
-
-	Extension_Name = Extension.AddMember("Name", _Name)
-
-	Extension_VersionNumber = Extension.AddMember("VersionNumber", _Integer)
-
-	Extension_Arn = Extension.AddMember("Arn", _Arn)
-
-	Extension_Description = Extension.AddMember("Description", _Description)
-
-	Extension_Actions = Extension.AddMember("Actions", _ActionsMap)
-
-	Extension_Parameters = Extension.AddMember("Parameters", _ParameterMap)
-
-	CreateHostedConfigurationVersionRequest_ApplicationId = CreateHostedConfigurationVersionRequest.AddMember("ApplicationId", _Name, &smithytraits.HTTPLabel{})
-
-	CreateHostedConfigurationVersionRequest_ConfigurationProfileId = CreateHostedConfigurationVersionRequest.AddMember("ConfigurationProfileId", _LongName, &smithytraits.HTTPLabel{})
-
-	CreateHostedConfigurationVersionRequest_Description = CreateHostedConfigurationVersionRequest.AddMember("Description", _Description, &smithytraits.HTTPHeader{Name: "Description"})
-
-	CreateHostedConfigurationVersionRequest_Content = CreateHostedConfigurationVersionRequest.AddMember("Content", _Blob, &smithytraits.HTTPPayload{})
-
-	CreateHostedConfigurationVersionRequest_ContentType = CreateHostedConfigurationVersionRequest.AddMember("ContentType", _StringWithLengthBetween1And255, &smithytraits.HTTPHeader{Name: "Content-Type"})
-
-	CreateHostedConfigurationVersionRequest_LatestVersionNumber = CreateHostedConfigurationVersionRequest.AddMember("LatestVersionNumber", _Integer, &smithytraits.HTTPHeader{Name: "Latest-Version-Number"})
-
-	CreateHostedConfigurationVersionRequest_VersionLabel = CreateHostedConfigurationVersionRequest.AddMember("VersionLabel", _VersionLabel, &smithytraits.HTTPHeader{Name: "VersionLabel"})
-
-	HostedConfigurationVersion_ApplicationId = HostedConfigurationVersion.AddMember("ApplicationId", _Id, &smithytraits.HTTPHeader{Name: "Application-Id"})
-
-	HostedConfigurationVersion_ConfigurationProfileId = HostedConfigurationVersion.AddMember("ConfigurationProfileId", _Id, &smithytraits.HTTPHeader{Name: "Configuration-Profile-Id"})
-
-	HostedConfigurationVersion_VersionNumber = HostedConfigurationVersion.AddMember("VersionNumber", _Integer, &smithytraits.HTTPHeader{Name: "Version-Number"})
-
-	HostedConfigurationVersion_Description = HostedConfigurationVersion.AddMember("Description", _Description, &smithytraits.HTTPHeader{Name: "Description"})
-
-	HostedConfigurationVersion_Content = HostedConfigurationVersion.AddMember("Content", _Blob, &smithytraits.HTTPPayload{})
-
-	HostedConfigurationVersion_ContentType = HostedConfigurationVersion.AddMember("ContentType", _StringWithLengthBetween1And255, &smithytraits.HTTPHeader{Name: "Content-Type"})
-
-	HostedConfigurationVersion_VersionLabel = HostedConfigurationVersion.AddMember("VersionLabel", _VersionLabel, &smithytraits.HTTPHeader{Name: "VersionLabel"})
-
-	HostedConfigurationVersion_KmsKeyArn = HostedConfigurationVersion.AddMember("KmsKeyArn", _Arn, &smithytraits.HTTPHeader{Name: "KmsKeyArn"})
-
-	DeleteApplicationRequest_ApplicationId = DeleteApplicationRequest.AddMember("ApplicationId", _Name, &smithytraits.HTTPLabel{})
-
-	DeleteConfigurationProfileRequest_ApplicationId = DeleteConfigurationProfileRequest.AddMember("ApplicationId", _Name, &smithytraits.HTTPLabel{})
-
-	DeleteConfigurationProfileRequest_ConfigurationProfileId = DeleteConfigurationProfileRequest.AddMember("ConfigurationProfileId", _LongName, &smithytraits.HTTPLabel{})
-
-	DeleteConfigurationProfileRequest_DeletionProtectionCheck = DeleteConfigurationProfileRequest.AddMember("DeletionProtectionCheck", DeletionProtectionCheck, &smithytraits.HTTPHeader{Name: "x-amzn-deletion-protection-check"})
-
-	DeleteDeploymentStrategyRequest_DeploymentStrategyId = DeleteDeploymentStrategyRequest.AddMember("DeploymentStrategyId", _DeploymentStrategyId, &smithytraits.HTTPLabel{})
-
-	DeleteEnvironmentRequest_EnvironmentId = DeleteEnvironmentRequest.AddMember("EnvironmentId", _Name, &smithytraits.HTTPLabel{})
-
-	DeleteEnvironmentRequest_ApplicationId = DeleteEnvironmentRequest.AddMember("ApplicationId", _Name, &smithytraits.HTTPLabel{})
-
-	DeleteEnvironmentRequest_DeletionProtectionCheck = DeleteEnvironmentRequest.AddMember("DeletionProtectionCheck", DeletionProtectionCheck, &smithytraits.HTTPHeader{Name: "x-amzn-deletion-protection-check"})
-
-	DeleteExperimentDefinitionRequest_ApplicationIdentifier = DeleteExperimentDefinitionRequest.AddMember("ApplicationIdentifier", _Identifier, &smithytraits.HTTPLabel{})
-
-	DeleteExperimentDefinitionRequest_ExperimentDefinitionIdentifier = DeleteExperimentDefinitionRequest.AddMember("ExperimentDefinitionIdentifier", _Identifier, &smithytraits.HTTPLabel{})
-
-	DeleteExperimentDefinitionRequest_DeleteType = DeleteExperimentDefinitionRequest.AddMember("DeleteType", DeleteType, &smithytraits.HTTPQuery{Name: "delete_type"})
-
-	DeleteExtensionAssociationRequest_ExtensionAssociationId = DeleteExtensionAssociationRequest.AddMember("ExtensionAssociationId", _Id, &smithytraits.HTTPLabel{})
-
-	DeleteExtensionRequest_ExtensionIdentifier = DeleteExtensionRequest.AddMember("ExtensionIdentifier", _Identifier, &smithytraits.HTTPLabel{})
-
-	DeleteExtensionRequest_VersionNumber = DeleteExtensionRequest.AddMember("VersionNumber", _Integer, &smithytraits.HTTPQuery{Name: "version"})
-
-	DeleteHostedConfigurationVersionRequest_ApplicationId = DeleteHostedConfigurationVersionRequest.AddMember("ApplicationId", _Name, &smithytraits.HTTPLabel{})
-
-	DeleteHostedConfigurationVersionRequest_ConfigurationProfileId = DeleteHostedConfigurationVersionRequest.AddMember("ConfigurationProfileId", _LongName, &smithytraits.HTTPLabel{})
-
-	DeleteHostedConfigurationVersionRequest_VersionNumber = DeleteHostedConfigurationVersionRequest.AddMember("VersionNumber", _Integer, &smithytraits.HTTPLabel{})
-
-	AccountSettings_DeletionProtection = AccountSettings.AddMember("DeletionProtection", DeletionProtectionSettings)
-
-	AccountSettings_VendedMetrics = AccountSettings.AddMember("VendedMetrics", VendedMetricsSettings)
-
-	GetApplicationRequest_ApplicationId = GetApplicationRequest.AddMember("ApplicationId", _Name, &smithytraits.HTTPLabel{})
-
-	GetConfigurationRequest_Application = GetConfigurationRequest.AddMember("Application", _StringWithLengthBetween1And64, &smithytraits.HTTPLabel{})
-
-	GetConfigurationRequest_Environment = GetConfigurationRequest.AddMember("Environment", _StringWithLengthBetween1And64, &smithytraits.HTTPLabel{})
-
-	GetConfigurationRequest_Configuration = GetConfigurationRequest.AddMember("Configuration", _StringWithLengthBetween1And64, &smithytraits.HTTPLabel{})
-
-	GetConfigurationRequest_ClientId = GetConfigurationRequest.AddMember("ClientId", _StringWithLengthBetween1And64, &smithytraits.HTTPQuery{Name: "client_id"})
-
-	GetConfigurationRequest_ClientConfigurationVersion = GetConfigurationRequest.AddMember("ClientConfigurationVersion", _Version, &smithytraits.HTTPQuery{Name: "client_configuration_version"})
-
-	Configuration_Content = Configuration.AddMember("Content", _Blob, &smithytraits.HTTPPayload{})
-
-	Configuration_ConfigurationVersion = Configuration.AddMember("ConfigurationVersion", _Version, &smithytraits.HTTPHeader{Name: "Configuration-Version"})
-
-	Configuration_ContentType = Configuration.AddMember("ContentType", _String, &smithytraits.HTTPHeader{Name: "Content-Type"})
-
-	GetConfigurationProfileRequest_ApplicationId = GetConfigurationProfileRequest.AddMember("ApplicationId", _Name, &smithytraits.HTTPLabel{})
-
-	GetConfigurationProfileRequest_ConfigurationProfileId = GetConfigurationProfileRequest.AddMember("ConfigurationProfileId", _LongName, &smithytraits.HTTPLabel{})
-
-	GetDeploymentRequest_ApplicationId = GetDeploymentRequest.AddMember("ApplicationId", _Name, &smithytraits.HTTPLabel{})
-
-	GetDeploymentRequest_EnvironmentId = GetDeploymentRequest.AddMember("EnvironmentId", _Name, &smithytraits.HTTPLabel{})
-
-	GetDeploymentRequest_DeploymentNumber = GetDeploymentRequest.AddMember("DeploymentNumber", _Integer, &smithytraits.HTTPLabel{})
-
-	Deployment_ApplicationId = Deployment.AddMember("ApplicationId", _Id)
-
-	Deployment_EnvironmentId = Deployment.AddMember("EnvironmentId", _Id)
-
-	Deployment_DeploymentStrategyId = Deployment.AddMember("DeploymentStrategyId", _Id)
-
-	Deployment_ConfigurationProfileId = Deployment.AddMember("ConfigurationProfileId", _Id)
-
-	Deployment_DeploymentNumber = Deployment.AddMember("DeploymentNumber", _Integer)
-
-	Deployment_ConfigurationName = Deployment.AddMember("ConfigurationName", _Name)
-
-	Deployment_ConfigurationLocationUri = Deployment.AddMember("ConfigurationLocationUri", _Uri)
-
-	Deployment_ConfigurationVersion = Deployment.AddMember("ConfigurationVersion", _Version)
-
-	Deployment_Description = Deployment.AddMember("Description", _Description)
-
-	Deployment_DeploymentDurationInMinutes = Deployment.AddMember("DeploymentDurationInMinutes", _MinutesBetween0And24Hours)
-
-	Deployment_GrowthType = Deployment.AddMember("GrowthType", GrowthType)
-
-	Deployment_GrowthFactor = Deployment.AddMember("GrowthFactor", _Percentage)
-
-	Deployment_FinalBakeTimeInMinutes = Deployment.AddMember("FinalBakeTimeInMinutes", _MinutesBetween0And24Hours)
-
-	Deployment_State = Deployment.AddMember("State", DeploymentState)
-
-	Deployment_EventLog = Deployment.AddMember("EventLog", _DeploymentEvents)
-
-	Deployment_PercentageComplete = Deployment.AddMember("PercentageComplete", _Percentage)
-
-	Deployment_StartedAt = Deployment.AddMember("StartedAt", _Iso8601DateTime)
-
-	Deployment_CompletedAt = Deployment.AddMember("CompletedAt", _Iso8601DateTime)
-
-	Deployment_AppliedExtensions = Deployment.AddMember("AppliedExtensions", _AppliedExtensions)
-
-	Deployment_KmsKeyArn = Deployment.AddMember("KmsKeyArn", _Arn)
-
-	Deployment_KmsKeyIdentifier = Deployment.AddMember("KmsKeyIdentifier", _KmsKeyIdentifier)
-
-	Deployment_VersionLabel = Deployment.AddMember("VersionLabel", _VersionLabel)
-
-	GetDeploymentStrategyRequest_DeploymentStrategyId = GetDeploymentStrategyRequest.AddMember("DeploymentStrategyId", _DeploymentStrategyId, &smithytraits.HTTPLabel{})
-
-	GetEnvironmentRequest_ApplicationId = GetEnvironmentRequest.AddMember("ApplicationId", _Name, &smithytraits.HTTPLabel{})
-
-	GetEnvironmentRequest_EnvironmentId = GetEnvironmentRequest.AddMember("EnvironmentId", _Name, &smithytraits.HTTPLabel{})
-
-	GetExperimentDefinitionRequest_ApplicationIdentifier = GetExperimentDefinitionRequest.AddMember("ApplicationIdentifier", _Identifier, &smithytraits.HTTPLabel{})
-
-	GetExperimentDefinitionRequest_ExperimentDefinitionIdentifier = GetExperimentDefinitionRequest.AddMember("ExperimentDefinitionIdentifier", _Identifier, &smithytraits.HTTPLabel{})
-
-	GetExperimentRunRequest_ApplicationIdentifier = GetExperimentRunRequest.AddMember("ApplicationIdentifier", _Identifier, &smithytraits.HTTPLabel{})
-
-	GetExperimentRunRequest_ExperimentDefinitionIdentifier = GetExperimentRunRequest.AddMember("ExperimentDefinitionIdentifier", _Identifier, &smithytraits.HTTPLabel{})
-
-	GetExperimentRunRequest_Run = GetExperimentRunRequest.AddMember("Run", _PositiveInteger, &smithytraits.HTTPLabel{})
-
-	ExperimentRun_ApplicationId = ExperimentRun.AddMember("ApplicationId", _Id)
-
-	ExperimentRun_ExperimentDefinitionId = ExperimentRun.AddMember("ExperimentDefinitionId", _Id)
-
-	ExperimentRun_Run = ExperimentRun.AddMember("Run", _Integer)
-
-	ExperimentRun_Description = ExperimentRun.AddMember("Description", _Description)
-
-	ExperimentRun_Status = ExperimentRun.AddMember("Status", ExperimentRunStatus)
-
-	ExperimentRun_ExposurePercentage = ExperimentRun.AddMember("ExposurePercentage", _NullablePercentage)
-
-	ExperimentRun_TreatmentOverrides = ExperimentRun.AddMember("TreatmentOverrides", TreatmentOverrides)
-
-	ExperimentRun_Result = ExperimentRun.AddMember("Result", ExperimentRunResult)
-
-	ExperimentRun_StartedAt = ExperimentRun.AddMember("StartedAt", _Iso8601DateTime)
-
-	ExperimentRun_UpdatedAt = ExperimentRun.AddMember("UpdatedAt", _Iso8601DateTime)
-
-	ExperimentRun_EndedAt = ExperimentRun.AddMember("EndedAt", _Iso8601DateTime)
-
-	ExperimentRun_ExperimentDefinitionSnapshot = ExperimentRun.AddMember("ExperimentDefinitionSnapshot", ExperimentDefinitionSnapshot)
-
-	GetExtensionAssociationRequest_ExtensionAssociationId = GetExtensionAssociationRequest.AddMember("ExtensionAssociationId", _Id, &smithytraits.HTTPLabel{})
-
-	GetExtensionRequest_ExtensionIdentifier = GetExtensionRequest.AddMember("ExtensionIdentifier", _Identifier, &smithytraits.HTTPLabel{})
-
-	GetExtensionRequest_VersionNumber = GetExtensionRequest.AddMember("VersionNumber", _Integer, &smithytraits.HTTPQuery{Name: "version_number"})
-
-	GetHostedConfigurationVersionRequest_ApplicationId = GetHostedConfigurationVersionRequest.AddMember("ApplicationId", _Name, &smithytraits.HTTPLabel{})
-
-	GetHostedConfigurationVersionRequest_ConfigurationProfileId = GetHostedConfigurationVersionRequest.AddMember("ConfigurationProfileId", _LongName, &smithytraits.HTTPLabel{})
-
-	GetHostedConfigurationVersionRequest_VersionNumber = GetHostedConfigurationVersionRequest.AddMember("VersionNumber", _Integer, &smithytraits.HTTPLabel{})
-
-	ListApplicationsRequest_MaxResults = ListApplicationsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "max_results"})
-
-	ListApplicationsRequest_NextToken = ListApplicationsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "next_token"})
-
-	Applications_Items = Applications.AddMember("Items", _ApplicationList)
-
-	Applications_NextToken = Applications.AddMember("NextToken", _NextToken)
-
-	ListConfigurationProfilesRequest_ApplicationId = ListConfigurationProfilesRequest.AddMember("ApplicationId", _Name, &smithytraits.HTTPLabel{})
-
-	ListConfigurationProfilesRequest_MaxResults = ListConfigurationProfilesRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "max_results"})
-
-	ListConfigurationProfilesRequest_NextToken = ListConfigurationProfilesRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "next_token"})
-
-	ListConfigurationProfilesRequest_Type = ListConfigurationProfilesRequest.AddMember("Type", _ConfigurationProfileType, &smithytraits.HTTPQuery{Name: "type"})
-
-	ConfigurationProfiles_Items = ConfigurationProfiles.AddMember("Items", _ConfigurationProfileSummaryList)
-
-	ConfigurationProfiles_NextToken = ConfigurationProfiles.AddMember("NextToken", _NextToken)
-
-	ListDeploymentsRequest_ApplicationId = ListDeploymentsRequest.AddMember("ApplicationId", _Name, &smithytraits.HTTPLabel{})
-
-	ListDeploymentsRequest_EnvironmentId = ListDeploymentsRequest.AddMember("EnvironmentId", _Name, &smithytraits.HTTPLabel{})
-
-	ListDeploymentsRequest_MaxResults = ListDeploymentsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "max_results"})
-
-	ListDeploymentsRequest_NextToken = ListDeploymentsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "next_token"})
-
-	Deployments_Items = Deployments.AddMember("Items", _DeploymentList)
-
-	Deployments_NextToken = Deployments.AddMember("NextToken", _NextToken)
-
-	ListDeploymentStrategiesRequest_MaxResults = ListDeploymentStrategiesRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "max_results"})
-
-	ListDeploymentStrategiesRequest_NextToken = ListDeploymentStrategiesRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "next_token"})
-
-	DeploymentStrategies_Items = DeploymentStrategies.AddMember("Items", _DeploymentStrategyList)
-
-	DeploymentStrategies_NextToken = DeploymentStrategies.AddMember("NextToken", _NextToken)
-
-	ListEnvironmentsRequest_ApplicationId = ListEnvironmentsRequest.AddMember("ApplicationId", _Name, &smithytraits.HTTPLabel{})
-
-	ListEnvironmentsRequest_MaxResults = ListEnvironmentsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "max_results"})
-
-	ListEnvironmentsRequest_NextToken = ListEnvironmentsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "next_token"})
-
-	Environments_Items = Environments.AddMember("Items", _EnvironmentList)
-
-	Environments_NextToken = Environments.AddMember("NextToken", _NextToken)
-
-	ListExperimentDefinitionsRequest_ApplicationIdentifier = ListExperimentDefinitionsRequest.AddMember("ApplicationIdentifier", _Identifier, &smithytraits.HTTPQuery{Name: "application_identifier"})
-
-	ListExperimentDefinitionsRequest_ConfigurationProfileIdentifier = ListExperimentDefinitionsRequest.AddMember("ConfigurationProfileIdentifier", _Identifier, &smithytraits.HTTPQuery{Name: "configuration_profile_identifier"})
-
-	ListExperimentDefinitionsRequest_EnvironmentIdentifier = ListExperimentDefinitionsRequest.AddMember("EnvironmentIdentifier", _Identifier, &smithytraits.HTTPQuery{Name: "environment_identifier"})
-
-	ListExperimentDefinitionsRequest_Status = ListExperimentDefinitionsRequest.AddMember("Status", ExperimentDefinitionStatus, &smithytraits.HTTPQuery{Name: "status"})
-
-	ListExperimentDefinitionsRequest_MaxResults = ListExperimentDefinitionsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "max_results"})
-
-	ListExperimentDefinitionsRequest_NextToken = ListExperimentDefinitionsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "next_token"})
-
-	ExperimentDefinitions_Items = ExperimentDefinitions.AddMember("Items", _ExperimentDefinitionList)
-
-	ExperimentDefinitions_NextToken = ExperimentDefinitions.AddMember("NextToken", _NextToken)
-
-	ListExperimentRunEventsRequest_ApplicationIdentifier = ListExperimentRunEventsRequest.AddMember("ApplicationIdentifier", _Identifier, &smithytraits.HTTPLabel{})
-
-	ListExperimentRunEventsRequest_ExperimentDefinitionIdentifier = ListExperimentRunEventsRequest.AddMember("ExperimentDefinitionIdentifier", _Identifier, &smithytraits.HTTPLabel{})
-
-	ListExperimentRunEventsRequest_Run = ListExperimentRunEventsRequest.AddMember("Run", _PositiveInteger, &smithytraits.HTTPLabel{})
-
-	ListExperimentRunEventsRequest_MaxResults = ListExperimentRunEventsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "max_results"})
-
-	ListExperimentRunEventsRequest_NextToken = ListExperimentRunEventsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "next_token"})
-
-	ExperimentRunEvents_Items = ExperimentRunEvents.AddMember("Items", _ExperimentRunEventList)
-
-	ExperimentRunEvents_NextToken = ExperimentRunEvents.AddMember("NextToken", _NextToken)
-
-	ListExperimentRunsRequest_ApplicationIdentifier = ListExperimentRunsRequest.AddMember("ApplicationIdentifier", _Identifier, &smithytraits.HTTPLabel{})
-
-	ListExperimentRunsRequest_ExperimentDefinitionIdentifier = ListExperimentRunsRequest.AddMember("ExperimentDefinitionIdentifier", _Identifier, &smithytraits.HTTPLabel{})
-
-	ListExperimentRunsRequest_MaxResults = ListExperimentRunsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "max_results"})
-
-	ListExperimentRunsRequest_NextToken = ListExperimentRunsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "next_token"})
-
-	ListExperimentRunsRequest_Status = ListExperimentRunsRequest.AddMember("Status", ExperimentRunStatus, &smithytraits.HTTPQuery{Name: "status"})
-
-	ExperimentRuns_Items = ExperimentRuns.AddMember("Items", _ExperimentRunSummaryList)
-
-	ExperimentRuns_NextToken = ExperimentRuns.AddMember("NextToken", _NextToken)
-
-	ListExtensionAssociationsRequest_ResourceIdentifier = ListExtensionAssociationsRequest.AddMember("ResourceIdentifier", _Arn, &smithytraits.HTTPQuery{Name: "resource_identifier"})
-
-	ListExtensionAssociationsRequest_ExtensionIdentifier = ListExtensionAssociationsRequest.AddMember("ExtensionIdentifier", _Identifier, &smithytraits.HTTPQuery{Name: "extension_identifier"})
-
-	ListExtensionAssociationsRequest_ExtensionVersionNumber = ListExtensionAssociationsRequest.AddMember("ExtensionVersionNumber", _Integer, &smithytraits.HTTPQuery{Name: "extension_version_number"})
-
-	ListExtensionAssociationsRequest_MaxResults = ListExtensionAssociationsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "max_results"})
-
-	ListExtensionAssociationsRequest_NextToken = ListExtensionAssociationsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "next_token"})
-
-	ExtensionAssociations_Items = ExtensionAssociations.AddMember("Items", _ExtensionAssociationSummaries)
-
-	ExtensionAssociations_NextToken = ExtensionAssociations.AddMember("NextToken", _NextToken)
-
-	ListExtensionsRequest_MaxResults = ListExtensionsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "max_results"})
-
-	ListExtensionsRequest_NextToken = ListExtensionsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "next_token"})
-
-	ListExtensionsRequest_Name = ListExtensionsRequest.AddMember("Name", _QueryName, &smithytraits.HTTPQuery{Name: "name"})
-
-	Extensions_Items = Extensions.AddMember("Items", _ExtensionSummaries)
-
-	Extensions_NextToken = Extensions.AddMember("NextToken", _NextToken)
-
-	ListHostedConfigurationVersionsRequest_ApplicationId = ListHostedConfigurationVersionsRequest.AddMember("ApplicationId", _Name, &smithytraits.HTTPLabel{})
-
-	ListHostedConfigurationVersionsRequest_ConfigurationProfileId = ListHostedConfigurationVersionsRequest.AddMember("ConfigurationProfileId", _LongName, &smithytraits.HTTPLabel{})
-
-	ListHostedConfigurationVersionsRequest_MaxResults = ListHostedConfigurationVersionsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "max_results"})
-
-	ListHostedConfigurationVersionsRequest_NextToken = ListHostedConfigurationVersionsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "next_token"})
-
-	ListHostedConfigurationVersionsRequest_VersionLabel = ListHostedConfigurationVersionsRequest.AddMember("VersionLabel", _QueryName, &smithytraits.HTTPQuery{Name: "version_label"})
-
-	HostedConfigurationVersions_Items = HostedConfigurationVersions.AddMember("Items", _HostedConfigurationVersionSummaryList)
-
-	HostedConfigurationVersions_NextToken = HostedConfigurationVersions.AddMember("NextToken", _NextToken)
-
-	ListTagsForResourceRequest_ResourceArn = ListTagsForResourceRequest.AddMember("ResourceArn", _Arn, &smithytraits.HTTPLabel{})
-
-	ResourceTags_Tags = ResourceTags.AddMember("Tags", _TagMap)
-
-	StartDeploymentRequest_ApplicationId = StartDeploymentRequest.AddMember("ApplicationId", _Name, &smithytraits.HTTPLabel{})
-
-	StartDeploymentRequest_EnvironmentId = StartDeploymentRequest.AddMember("EnvironmentId", _Name, &smithytraits.HTTPLabel{})
-
-	StartDeploymentRequest_DeploymentStrategyId = StartDeploymentRequest.AddMember("DeploymentStrategyId", _DeploymentStrategyId)
-
-	StartDeploymentRequest_ConfigurationProfileId = StartDeploymentRequest.AddMember("ConfigurationProfileId", _LongName)
-
-	StartDeploymentRequest_ConfigurationVersion = StartDeploymentRequest.AddMember("ConfigurationVersion", _Version)
-
-	StartDeploymentRequest_Description = StartDeploymentRequest.AddMember("Description", _Description)
-
-	StartDeploymentRequest_Tags = StartDeploymentRequest.AddMember("Tags", _TagMap)
-
-	StartDeploymentRequest_KmsKeyIdentifier = StartDeploymentRequest.AddMember("KmsKeyIdentifier", _KmsKeyIdentifier)
-
-	StartDeploymentRequest_DynamicExtensionParameters = StartDeploymentRequest.AddMember("DynamicExtensionParameters", _DynamicParameterMap)
-
-	StartDeploymentRequest_LatestDeploymentNumber = StartDeploymentRequest.AddMember("LatestDeploymentNumber", _Integer)
-
-	StartExperimentRunRequest_ApplicationIdentifier = StartExperimentRunRequest.AddMember("ApplicationIdentifier", _Identifier, &smithytraits.HTTPLabel{})
-
-	StartExperimentRunRequest_ExperimentDefinitionIdentifier = StartExperimentRunRequest.AddMember("ExperimentDefinitionIdentifier", _Identifier, &smithytraits.HTTPLabel{})
-
-	StartExperimentRunRequest_Description = StartExperimentRunRequest.AddMember("Description", _Description)
-
-	StartExperimentRunRequest_ExposurePercentage = StartExperimentRunRequest.AddMember("ExposurePercentage", _NullablePercentage)
-
-	StartExperimentRunRequest_TreatmentOverrides = StartExperimentRunRequest.AddMember("TreatmentOverrides", TreatmentOverrides)
-
-	StartExperimentRunRequest_Tags = StartExperimentRunRequest.AddMember("Tags", _TagMap)
-
-	StartExperimentRunRequest_DeploymentParameters = StartExperimentRunRequest.AddMember("DeploymentParameters", DeploymentParameters)
-
-	StopDeploymentRequest_ApplicationId = StopDeploymentRequest.AddMember("ApplicationId", _Name, &smithytraits.HTTPLabel{})
-
-	StopDeploymentRequest_EnvironmentId = StopDeploymentRequest.AddMember("EnvironmentId", _Name, &smithytraits.HTTPLabel{})
-
-	StopDeploymentRequest_DeploymentNumber = StopDeploymentRequest.AddMember("DeploymentNumber", _Integer, &smithytraits.HTTPLabel{})
-
-	StopDeploymentRequest_AllowRevert = StopDeploymentRequest.AddMember("AllowRevert", _Boolean, &smithytraits.HTTPHeader{Name: "Allow-Revert"})
-
-	StopExperimentRunRequest_ApplicationIdentifier = StopExperimentRunRequest.AddMember("ApplicationIdentifier", _Identifier, &smithytraits.HTTPLabel{})
-
-	StopExperimentRunRequest_ExperimentDefinitionIdentifier = StopExperimentRunRequest.AddMember("ExperimentDefinitionIdentifier", _Identifier, &smithytraits.HTTPLabel{})
-
-	StopExperimentRunRequest_Run = StopExperimentRunRequest.AddMember("Run", _PositiveInteger, &smithytraits.HTTPLabel{})
-
-	StopExperimentRunRequest_Result = StopExperimentRunRequest.AddMember("Result", ExperimentRunResult)
-
-	StopExperimentRunRequest_DeploymentParameters = StopExperimentRunRequest.AddMember("DeploymentParameters", DeploymentParameters)
-
-	TagResourceRequest_ResourceArn = TagResourceRequest.AddMember("ResourceArn", _Arn, &smithytraits.HTTPLabel{})
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _TagMap)
-
-	UntagResourceRequest_ResourceArn = UntagResourceRequest.AddMember("ResourceArn", _Arn, &smithytraits.HTTPLabel{})
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyList, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdateAccountSettingsRequest_DeletionProtection = UpdateAccountSettingsRequest.AddMember("DeletionProtection", DeletionProtectionSettings)
-
-	UpdateAccountSettingsRequest_VendedMetrics = UpdateAccountSettingsRequest.AddMember("VendedMetrics", VendedMetricsSettings)
-
-	UpdateApplicationRequest_ApplicationId = UpdateApplicationRequest.AddMember("ApplicationId", _Name, &smithytraits.HTTPLabel{})
-
-	UpdateApplicationRequest_Name = UpdateApplicationRequest.AddMember("Name", _Name)
-
-	UpdateApplicationRequest_Description = UpdateApplicationRequest.AddMember("Description", _Description)
-
-	UpdateConfigurationProfileRequest_ApplicationId = UpdateConfigurationProfileRequest.AddMember("ApplicationId", _Name, &smithytraits.HTTPLabel{})
-
-	UpdateConfigurationProfileRequest_ConfigurationProfileId = UpdateConfigurationProfileRequest.AddMember("ConfigurationProfileId", _LongName, &smithytraits.HTTPLabel{})
-
-	UpdateConfigurationProfileRequest_Name = UpdateConfigurationProfileRequest.AddMember("Name", _LongName)
-
-	UpdateConfigurationProfileRequest_Description = UpdateConfigurationProfileRequest.AddMember("Description", _Description)
-
-	UpdateConfigurationProfileRequest_RetrievalRoleArn = UpdateConfigurationProfileRequest.AddMember("RetrievalRoleArn", _RoleArn)
-
-	UpdateConfigurationProfileRequest_Validators = UpdateConfigurationProfileRequest.AddMember("Validators", _ValidatorList)
-
-	UpdateConfigurationProfileRequest_KmsKeyIdentifier = UpdateConfigurationProfileRequest.AddMember("KmsKeyIdentifier", _KmsKeyIdentifierOrEmpty)
-
-	UpdateDeploymentStrategyRequest_DeploymentStrategyId = UpdateDeploymentStrategyRequest.AddMember("DeploymentStrategyId", _DeploymentStrategyId, &smithytraits.HTTPLabel{})
-
-	UpdateDeploymentStrategyRequest_Description = UpdateDeploymentStrategyRequest.AddMember("Description", _Description)
-
-	UpdateDeploymentStrategyRequest_DeploymentDurationInMinutes = UpdateDeploymentStrategyRequest.AddMember("DeploymentDurationInMinutes", _MinutesBetween0And24Hours)
-
-	UpdateDeploymentStrategyRequest_FinalBakeTimeInMinutes = UpdateDeploymentStrategyRequest.AddMember("FinalBakeTimeInMinutes", _MinutesBetween0And24Hours)
-
-	UpdateDeploymentStrategyRequest_GrowthFactor = UpdateDeploymentStrategyRequest.AddMember("GrowthFactor", _GrowthFactor)
-
-	UpdateDeploymentStrategyRequest_GrowthType = UpdateDeploymentStrategyRequest.AddMember("GrowthType", GrowthType)
-
-	UpdateEnvironmentRequest_ApplicationId = UpdateEnvironmentRequest.AddMember("ApplicationId", _Name, &smithytraits.HTTPLabel{})
-
-	UpdateEnvironmentRequest_EnvironmentId = UpdateEnvironmentRequest.AddMember("EnvironmentId", _Name, &smithytraits.HTTPLabel{})
-
-	UpdateEnvironmentRequest_Name = UpdateEnvironmentRequest.AddMember("Name", _Name)
-
-	UpdateEnvironmentRequest_Description = UpdateEnvironmentRequest.AddMember("Description", _Description)
-
-	UpdateEnvironmentRequest_Monitors = UpdateEnvironmentRequest.AddMember("Monitors", _MonitorList)
-
-	UpdateExperimentDefinitionRequest_ApplicationIdentifier = UpdateExperimentDefinitionRequest.AddMember("ApplicationIdentifier", _Identifier, &smithytraits.HTTPLabel{})
-
-	UpdateExperimentDefinitionRequest_ExperimentDefinitionIdentifier = UpdateExperimentDefinitionRequest.AddMember("ExperimentDefinitionIdentifier", _Identifier, &smithytraits.HTTPLabel{})
-
-	UpdateExperimentDefinitionRequest_Treatments = UpdateExperimentDefinitionRequest.AddMember("Treatments", _TreatmentInputList)
-
-	UpdateExperimentDefinitionRequest_Control = UpdateExperimentDefinitionRequest.AddMember("Control", TreatmentInput)
-
-	UpdateExperimentDefinitionRequest_Hypothesis = UpdateExperimentDefinitionRequest.AddMember("Hypothesis", _Description)
-
-	UpdateExperimentDefinitionRequest_AudienceRule = UpdateExperimentDefinitionRequest.AddMember("AudienceRule", _Rule)
-
-	UpdateExperimentDefinitionRequest_AudienceDescription = UpdateExperimentDefinitionRequest.AddMember("AudienceDescription", _Description)
-
-	UpdateExperimentDefinitionRequest_LaunchCriteria = UpdateExperimentDefinitionRequest.AddMember("LaunchCriteria", _Description)
-
-	UpdateExperimentRunRequest_ApplicationIdentifier = UpdateExperimentRunRequest.AddMember("ApplicationIdentifier", _Identifier, &smithytraits.HTTPLabel{})
-
-	UpdateExperimentRunRequest_ExperimentDefinitionIdentifier = UpdateExperimentRunRequest.AddMember("ExperimentDefinitionIdentifier", _Identifier, &smithytraits.HTTPLabel{})
-
-	UpdateExperimentRunRequest_Run = UpdateExperimentRunRequest.AddMember("Run", _PositiveInteger, &smithytraits.HTTPLabel{})
-
-	UpdateExperimentRunRequest_Description = UpdateExperimentRunRequest.AddMember("Description", _Description)
-
-	UpdateExperimentRunRequest_ExposurePercentage = UpdateExperimentRunRequest.AddMember("ExposurePercentage", _NullablePercentage)
-
-	UpdateExperimentRunRequest_TreatmentOverrides = UpdateExperimentRunRequest.AddMember("TreatmentOverrides", TreatmentOverrides)
-
-	UpdateExperimentRunRequest_DeploymentParameters = UpdateExperimentRunRequest.AddMember("DeploymentParameters", DeploymentParameters)
-
-	UpdateExtensionAssociationRequest_ExtensionAssociationId = UpdateExtensionAssociationRequest.AddMember("ExtensionAssociationId", _Id, &smithytraits.HTTPLabel{})
-
-	UpdateExtensionAssociationRequest_Parameters = UpdateExtensionAssociationRequest.AddMember("Parameters", _ParameterValueMap)
-
-	UpdateExtensionRequest_ExtensionIdentifier = UpdateExtensionRequest.AddMember("ExtensionIdentifier", _Identifier, &smithytraits.HTTPLabel{})
-
-	UpdateExtensionRequest_Description = UpdateExtensionRequest.AddMember("Description", _Description)
-
-	UpdateExtensionRequest_Actions = UpdateExtensionRequest.AddMember("Actions", _ActionsMap)
-
-	UpdateExtensionRequest_Parameters = UpdateExtensionRequest.AddMember("Parameters", _ParameterMap)
-
-	UpdateExtensionRequest_VersionNumber = UpdateExtensionRequest.AddMember("VersionNumber", _Integer)
-
-	ValidateConfigurationRequest_ApplicationId = ValidateConfigurationRequest.AddMember("ApplicationId", _Name, &smithytraits.HTTPLabel{})
-
-	ValidateConfigurationRequest_ConfigurationProfileId = ValidateConfigurationRequest.AddMember("ConfigurationProfileId", _LongName, &smithytraits.HTTPLabel{})
-
-	ValidateConfigurationRequest_ConfigurationVersion = ValidateConfigurationRequest.AddMember("ConfigurationVersion", _Version, &smithytraits.HTTPQuery{Name: "configuration_version"})
-
+const ns = "com.amazonaws.appconfig"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e3gdN,
+	egoXq,
+	e5lTs,
+	erm17,
+	eDXcS,
+	eaZpA,
+	e1F3p,
+	eagfe,
+	eE6nC,
+	e1BIj,
+	eriqD,
+	e6PRf,
+	eUrK5,
+	e8mt3,
+	e3kJ5,
+	eZCq6,
+	e8p2r,
+	e6YBE,
+	e6NAN,
+	erKDP,
+	eE2Gq,
+	egR2h,
+	e8Qmn,
+	ei2Ng,
+	etYEv,
+	eORC9,
+	eh6Ct,
+	e7dh4,
+	evyQH,
+	ea1lH,
+	eFl4J,
+	eCZmY,
+	enuhj,
+	er8Cm,
+	e49gI,
+	exbUm,
+	ecHHW,
+	ehy1W,
+	e3BF5,
+	eM9Sf,
+	ekH4s,
+	eo3E9,
+	em3QE,
+	eMKSc,
+	eTF9d,
+	edZFM,
+	eUNRB,
+	emJVB,
+	eM2hV,
+	e34yy,
+	eAwjC,
+	eSVaU,
+	ePugT,
+	e79Oi,
+	e2W1B,
+	enmRe,
+	eO2Zw,
+	ewjkT, ei9Oh, e6pjL, e6afv, ej3YD,
+	eMFQs, eY1Hm, expbF, e1EdG, eEexj, eOKiL, eScK4, ei8Gd,
+	e7rXH, eGT2j,
+	elTWH, e3IQv,
+	eEYwi, e0gIi, eiWTu, eyXyU, eqpz6, eTq8W, etUeH, eui36, eco4M,
+	exuAF, e6Pwb, e9G0W,
+	eDHGW, eK0xu, e5uEF, euTaF,
+	ezHcs, e6yKz,
+	eyx6x, eP2vJ, eu82Y, esFHS, exHWl,
+	esLSO, eBW75,
+	ec9eP,
+	eLhWu,
+	eRIec,
+	eVNik, ePZpE, eYl1l, eNBFB, edn4N, eoJwb,
+	e0ehw, e6mRu, ePUpI,
+	eg9Bq, eKMPa,
+	efMKj, eAEtf, etrMt, esflW,
+	ejisQ, ejred,
+	eI5ZS,
+	eQ92R,
+	efJgH, eahPN,
+	ec9jr, edIbI, e7dDP, eTzaY, eLmWq, eaxq6, e6zAo,
+	etyNe, e4hui,
+	ebzOH,
+	erXRE, eNc7w,
+	ecT9g, edanY, eDeBw,
+	eS0GE, egvgz, eLdqy, e0tRm,
+	eHool,
+	eXy09, eOg5j, eiNqK,
+	e0z7P, e9ynD, eF1RV, etXzG, eDJO9, eNNqN,
+	ehma1, eSV1b,
+	eRO6t, exriK, eIWLG, eTGCE, ed4Bk, enWRb, eKXq8, esYRg,
+	enttY, eeX9b,
+	ebIE7, eoJ9a, e2C8r,
+	eFxBm, eaGFW, e5a3V, equbJ, eK3m5, eCpTX, e9wBA, eoweg,
+	ewRdr, evtch, es168, e0YMn, eSG2n, eNMhK, e1IHM, eI1QA, e1gKN,
+	eQbrM,
+	eY79t, eKq6q,
+	eEAG6, e7TR4, e8o8n, erA2h, ecp2y, ejy6t, eqUhg, ezvJo, eZbEQ, eOa0j, ejPZD, e7uZk, ehSdc, ec41o, e3jw7,
+	e1MY9, emYht, eV4bK,
+	eaKgY,
+	ey7ad,
+	eN5YU,
+	exLkb, e4plR, ePI1b,
+	eD6Hj,
+	ePFhA, eZ2XM, e0yxI, eKz29, efYdb, eVMYS, e4Lml,
+	e1XVE, ejMht,
+	eLGkq, eg4yN, ek89y, eH7wL, eHe97, ejqRl,
+	eyHDU, esY8X,
+	eU7Zr, eKrNl, elkPU, eoyLN, ei4XY, eF10u, e2EmO, e1ZUx, eCo12, eDxtn, eXl4W, ef1Mw, eGjlE,
+	eheT5, eb8Iu, eO3Ew, eudY2,
+	eVHzq, e9q7l, epJkY, efUvl, ehfE8, eh4Rt, eOaeN, eCKdn, e2n6D, e3hJw, epbsS,
+	eHVcX, eJN8e, enlLf, eY2q2, eyr7l, epbGB, eL5QF, eEd2j,
+	eFE97, e489N,
+	eYiiA, eVuik, eMBME, efLNS, eV317,
+	e1bwx, e62MC, ezhVc, en6fT,
+	ekZx0, eNpLH, e3Er3,
+	eiwoL, e9Lam, enazv, edSrN, eYNaI, eAa8B, eU4pG, eF9HD,
+	edzP3, eSaeg,
+	epbtR, eUlJM,
+	eivZ8, ek3Dk, exbo0, eGg4F,
+	eM1Lr,
+	eYBGd, eOASj,
+	et1pI, eJOpE, eKvob, eXFEJ, eeTsm, es1pe,
+	eoe1k,
+	eg5y5, eoqnL, eg4FM,
+	eCA4B,
+	eycBp,
+	eFbCU, eYlYb, eFWeI,
+	eI4Jg, eit55, eBmfX, e4APW, eCyPK, eMM9Z, exgbZ, ejwRZ,
+	e8IcA, eDJmh,
+	etlYD,
+	egsCd,
+	eaffA,
+	ew1MU, evx6u,
+	ew3I6, egHjt, eIpng, epuTR, eEcHP, eiVXQ,
+	e9aPF, eWQL7,
+	eHA1M,
+	eBctP,
+	ePhlH,
+	egkP4,
+	eXYwW,
+	eOzxN,
+	edGWG, eGsU7, eDKhZ,
+	erykF, ez24s,
+	eLDAO,
+	e3ri9,
+	eEW8R,
+	ePKuj,
+	eirF3, e165j,
+	ev6mh, eDf3G, eKNUt, etii9,
+	eiH6J, eiTjx, eCj7J,
+	ehJbU, efEir, ee7wK,
+	eBUyw, eCiZ8, emeis, ecSzb, e7sYR,
+	ePEzu,
+	e3j1L,
+	ehGE8,
+	eUCQv, eMN7i, epDpw,
+	evunP, eYgrR, eke6S,
+	eRsV6,
+	ej3m6,
+	e0a0b, eCqnO,
+	eLdlk,
+	e8AwC, eC1Gl,
+	ePxZU,
+	ePi48,
+	eSnn2,
+	e4jkk,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eHkBc, eFBBN, e3475, eZqNj, eDCg1,
+	emRZ8, e7TAj, eOg9B, ehyTw,
+	eKY7W, eL8br,
+	eQWOS,
+	eN10g, enj57,
+	eEVAy, ezBOM, e63MY,
+	exd0a, e15Bz,
+	ejIWA, eCSew, e0Ycy, e4gPJ, eh7pT,
+	e2NH3,
+	eMhH3, e7lFP, eIKzw,
+	eOKFW, eHiM3,
+	eygL3, etaGy, eAdep,
+	et7F6, em2ja,
+	ek4ED, eqfqI,
+	eo6Dg,
+	e40G6,
+	edQlv,
+	extqj, ekDP8, eRyc0, eE8FS,
+	eYlf3, e7rsV, eyDoE, eWMJy, e5PPe, e7p5q, ecAgv, eWXkE, evdZg, enSEh,
+	eXFL2, etwB1, eM01Z, e3Q3H, e3EEP, eZ42a, eXfvZ, eE6hX, ewETT, eVIY5, eFq1G,
+	eHyv7, e9OaV, eyqT4, e4Zyi, eCeK3, ek7Zh, eBrqP, eJ3jO, esHkO,
+	e2igb, exmBM, ekA7y, ej9gG, eFD8m, eNyBY,
+	eV2UY, eufpS, eKbh2, ehznC, esGGn, etxdX, ekTtz, eQ7b6, eB0qO, ef3WI, eSh80, efprE, eKdLQ,
+	eobQj, eVQ1W, eaAhN, e7C1Y, ehIJm, eDZcQ, eYkbE, eG42V, eBREE, e0eH2, e4CjY, ezNJB, eyToi, etwIn, ekXd1, edJxl, eQv7a,
+	eP74z, eVugn, eRVJL, eLL27, eMyrn, efXbt,
+	eEXp8, eePQ6, eNi8q, eKQxj, eE108, eKEG9, eI1yk,
+	ePB9U, eB6Ny, e9jQc, eUksk, eGdbB, emvjO, eckxp,
+	e3hAU, efETu, evTHS, eI41r, epkac, epxGz, e0pqZ, ek3vN,
+	edCnX, e7V1X, eRMm6, eOYXB, eQMDr, eCZtf, eVxEg, eeQJv,
+	eNtiI, e1aQI, eQmKS, emAc2, eyFFM, e1aM0, eJ52T, esqRk, elROr,
+	eU60K, ecR66,
+	eyLZJ, ewsBR, ekxRL, eMbgd,
+	eR9qN, ezqpx,
+	eNATt, eWeQe, eVgRQ, eTBf2,
+	esd6G, ewnaz, eCf6p, eSMTA,
+	eEnEw, eCpqR,
+	elnO9, e8mBd, e08TU,
+	eo4Ei, epv46, e6DdN, ek3aZ,
+	e56yS, emX5Q, edzPC,
+	eOhYn, e3dsI,
+	eWLL7, eP280, eZPIm, eJRE3, evzz8, e4GNr,
+	e50Se, ett20, e3Q01, eJcvU,
+	eUV6Q, ehR1j, efHjh,
+	edSZ5, ezias, ewxBw, eZdEi,
+	eIRM9, ePOos, edXAN, e9fwx, eFfb0, eeyY3, eAUFu, eC6OK, e4Ftn, eFEOA, e6n8t, enbL2, embcV, eTgwX, e19Qq, eUbqG, eHUXO, e1oL9, eR7fI, e7E9l, ewzXH, eA48v, esjH5,
+	eikug, eyLJb,
+	e2a79, enLX1, eyabf,
+	eU46T, ek2DY, eNmKM,
+	eHy9f, ep13Z, eehXO, ezWdd,
+	eZSle, eovRN, eZWSc, e37vi, eXejh, eWecX, e7Auh, egRvG, eTEqk, ey6Dc, ewTEg, eP5d8, edUJJ,
+	ekYRn, eLUxd,
+	el8Wc, eWUYX, eu2uz,
+	eouFd, eNRCK, efrUb, eM8sH,
+	elCNQ, eeCXC, eCqVT,
+	ewCQN, e6JpT, eiQ3P,
+	eQtna, eY2ck, egju9, ewma9, efWv1,
+	ekdRL, eGYgP, ePBA9,
+	edNtZ, eHzoJ, eyH8g, elQZ5, eLRZw,
+	eoHpw, eqDKG, eka6X,
+	eVlpJ, eAc2U, eEt81,
+	eEt8R, eNpsc, e0jvc,
+	enBNF, eTcLW, eHhLX, e4LDW,
+	eoTOm, eL5iX, eRKAn,
+	eaSpG, eAWBs, e14gl, eDI7Q, eurEQ, e06aS, eNjRI,
+	eRH2U, eomDp, egKIB,
+	eEWbO, emmR7, ekVTJ, eQrKB, esBlf, eDfOu,
+	eQfdT, e24P6, eaPbG,
+	ebCKL, ePkEP, e4HVR, eJbPV, eqvaD, ePGPh,
+	ebILV, eIfwh, eVmtP,
+	eCtHX, eJJc1, ePiNV, e5jJc, elG7v, e4DIJ,
+	ebA15, ejaXs, e2jD9,
+	eJeHB, eqQIp, eDocq, ekXvH,
+	eWbp8, eSx4f, ewDzR,
+	e07tN, erobP, eJe6j, eycWC, eE4ju, eDqmS,
+	eJI6N, ez5s9, ez7am,
+	ehTxW, ecWhG,
+	eAOPf, eVgnI,
+	ezzOK, eJ3cr, enVjD, eZ8LY, e50y9, etE7c, efuxD, eC9ZY, eVLIV, e7qHd, emMed,
+	eAQwy, eYFyr, eG5Fe, e7138, eb8Z9, efzIU, eA3vx, euYYM,
+	erQgF, eVAZw, e5Jmp, eOzSW, eRFRI,
+	ewdbG, eECgX, eG2dj, eYvcd, esNTZ, eZeBJ,
+	eHpCO, eRXzc, eeLaW,
+	eHL0K, etqNI, eK3Vp,
+	eLzh3, egcby, e2HPb,
+	eS3Ed, et2dn, ewCKc, eUtzg,
+	evQqF, eZkk2, e4mLC, euVs8, eVePV, exWUs, e01JQ, eruX8,
+	eWnIt, eL4gv, eXcaX, eXJJD, eLBkH, efXNZ, ektY7,
+	eiNsE, eHjCT, e3KuH, eN4rk, e4AlM, eqgR9,
+	eIB2x, enDm2, edbyA, eH40v, e5ghz, ezgoh, eCdK3, evft1, ec2hg,
+	eXrwc, eqYbW, eGEVF, emuL7, e0h7Y, ejpbV, ed8De, eZEBC,
+	efeSt, eJQjD, eBZ2o,
+	ef8Xk, epYd0, etmMx, eAozq, esoeC, egr0N,
+	e00jG, eRKc7, eCHcz, eS9t1 smithy.SchemaExtensions
+
+var i3gdN = n("CreateApplication")
+var igoXq = n("CreateConfigurationProfile")
+var i5lTs = n("CreateDeploymentStrategy")
+var irm17 = n("CreateEnvironment")
+var iDXcS = n("CreateExperimentDefinition")
+var iaZpA = n("CreateExtension")
+var i1F3p = n("CreateExtensionAssociation")
+var iagfe = n("CreateHostedConfigurationVersion")
+var iE6nC = n("DeleteApplication")
+var i1BIj = n("DeleteConfigurationProfile")
+var iriqD = n("DeleteDeploymentStrategy")
+var i6PRf = n("DeleteEnvironment")
+var iUrK5 = n("DeleteExperimentDefinition")
+var i8mt3 = n("DeleteExtension")
+var i3kJ5 = n("DeleteExtensionAssociation")
+var iZCq6 = n("DeleteHostedConfigurationVersion")
+var i8p2r = n("GetAccountSettings")
+var i6YBE = n("GetApplication")
+var i6NAN = n("GetConfiguration")
+var irKDP = n("GetConfigurationProfile")
+var iE2Gq = n("GetDeployment")
+var igR2h = n("GetDeploymentStrategy")
+var i8Qmn = n("GetEnvironment")
+var ii2Ng = n("GetExperimentDefinition")
+var itYEv = n("GetExperimentRun")
+var iORC9 = n("GetExtension")
+var ih6Ct = n("GetExtensionAssociation")
+var i7dh4 = n("GetHostedConfigurationVersion")
+var ivyQH = n("ListApplications")
+var ia1lH = n("ListConfigurationProfiles")
+var iFl4J = n("ListDeployments")
+var iCZmY = n("ListDeploymentStrategies")
+var inuhj = n("ListEnvironments")
+var ir8Cm = n("ListExperimentDefinitions")
+var i49gI = n("ListExperimentRunEvents")
+var ixbUm = n("ListExperimentRuns")
+var icHHW = n("ListExtensionAssociations")
+var ihy1W = n("ListExtensions")
+var i3BF5 = n("ListHostedConfigurationVersions")
+var iM9Sf = n("ListTagsForResource")
+var ikH4s = n("StartDeployment")
+var io3E9 = n("StartExperimentRun")
+var im3QE = n("StopDeployment")
+var iMKSc = n("StopExperimentRun")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iUNRB = n("UpdateAccountSettings")
+var imJVB = n("UpdateApplication")
+var iM2hV = n("UpdateConfigurationProfile")
+var i34yy = n("UpdateDeploymentStrategy")
+var iAwjC = n("UpdateEnvironment")
+var iSVaU = n("UpdateExperimentDefinition")
+var iPugT = n("UpdateExperimentRun")
+var i79Oi = n("UpdateExtension")
+var i2W1B = n("UpdateExtensionAssociation")
+var inmRe = n("ValidateConfiguration")
+var iO2Zw = n("AmazonAppConfig")
+var iwjkT = n("Action")
+var iMFQs = n("ActionInvocation")
+var i7rXH = n("ActionInvocations")
+var ilTWH = n("ActionList")
+var iEYwi = n("ActionPoint")
+var ixuAF = n("ActionsMap")
+var iDHGW = n("Application")
+var izHcs = n("ApplicationList")
+var iyx6x = n("AppliedExtension")
+var isLSO = n("AppliedExtensions")
+var ic9eP = n("Arn")
+var iLhWu = n("AttributeKey")
+var iRIec = n("AttributeString")
+var iVNik = n("AttributeValue")
+var i0ehw = n("AttributeValueMap")
+var ig9Bq = n("BadRequestDetails")
+var ifMKj = n("BadRequestException")
+var ijisQ = n("BadRequestReason")
+var iI5ZS = n("Blob")
+var iQ92R = n("Boolean")
+var ifJgH = n("BytesMeasure")
+var ic9jr = n("ConfigurationProfileSummary")
+var ityNe = n("ConfigurationProfileSummaryList")
+var ibzOH = n("ConfigurationProfileType")
+var irXRE = n("ConflictException")
+var icT9g = n("DeleteType")
+var iS0GE = n("DeletionProtectionCheck")
+var iHool = n("DeletionProtectionDuration")
+var iXy09 = n("DeletionProtectionSettings")
+var i0z7P = n("DeploymentEvent")
+var ihma1 = n("DeploymentEvents")
+var iRO6t = n("DeploymentEventType")
+var inttY = n("DeploymentList")
+var ibIE7 = n("DeploymentParameters")
+var iFxBm = n("DeploymentState")
+var iwRdr = n("DeploymentStrategy")
+var iQbrM = n("DeploymentStrategyId")
+var iY79t = n("DeploymentStrategyList")
+var iEAG6 = n("DeploymentSummary")
+var i1MY9 = n("DeploymentType")
+var iaKgY = n("Description")
+var iy7ad = n("Double")
+var iN5YU = n("DynamicParameterKey")
+var ixLkb = n("DynamicParameterMap")
+var iD6Hj = n("EntityId")
+var iPFhA = n("Environment")
+var i1XVE = n("EnvironmentList")
+var iLGkq = n("EnvironmentState")
+var iyHDU = n("ExperimentDefinitionList")
+var iU7Zr = n("ExperimentDefinitionSnapshot")
+var iheT5 = n("ExperimentDefinitionStatus")
+var iVHzq = n("ExperimentDefinitionSummary")
+var iHVcX = n("ExperimentRunEvent")
+var iFE97 = n("ExperimentRunEventList")
+var iYiiA = n("ExperimentRunEventType")
+var i1bwx = n("ExperimentRunResult")
+var ikZx0 = n("ExperimentRunStatus")
+var iiwoL = n("ExperimentRunSummary")
+var idzP3 = n("ExperimentRunSummaryList")
+var ipbtR = n("ExtensionAssociationSummaries")
+var iivZ8 = n("ExtensionAssociationSummary")
+var iM1Lr = n("ExtensionOrParameterName")
+var iYBGd = n("ExtensionSummaries")
+var it1pI = n("ExtensionSummary")
+var ioe1k = n("FlagKey")
+var ig5y5 = n("FlagValue")
+var iCA4B = n("Float")
+var iycBp = n("GrowthFactor")
+var iFbCU = n("GrowthType")
+var iI4Jg = n("HostedConfigurationVersionSummary")
+var i8IcA = n("HostedConfigurationVersionSummaryList")
+var itlYD = n("Id")
+var igsCd = n("Identifier")
+var iaffA = n("Integer")
+var iw1MU = n("InternalServerException")
+var iw3I6 = n("InvalidConfigurationDetail")
+var i9aPF = n("InvalidConfigurationDetailList")
+var iHA1M = n("Iso8601DateTime")
+var iBctP = n("KmsKeyIdentifier")
+var iPhlH = n("KmsKeyIdentifierOrEmpty")
+var igkP4 = n("LongName")
+var iXYwW = n("MaxResults")
+var iOzxN = n("MinutesBetween0And24Hours")
+var idGWG = n("Monitor")
+var irykF = n("MonitorList")
+var iLDAO = n("Name")
+var i3ri9 = n("NameWithReservedAwsPrefix")
+var iEW8R = n("NextToken")
+var iPKuj = n("NullablePercentage")
+var iirF3 = n("NumberList")
+var iv6mh = n("Parameter")
+var iiH6J = n("ParameterMap")
+var ihJbU = n("ParameterValueMap")
+var iBUyw = n("PayloadTooLargeException")
+var iPEzu = n("Percentage")
+var i3j1L = n("PositiveInteger")
+var ihGE8 = n("QueryName")
+var iUCQv = n("ReplicateTo")
+var ivunP = n("ResourceNotFoundException")
+var iRsV6 = n("RoleArn")
+var ij3m6 = n("Rule")
+var i0a0b = n("ServiceQuotaExceededException")
+var iLdlk = n("String")
+var i8AwC = n("StringList")
+var iPxZU = n("StringWithLengthBetween0And32768")
+var iPi48 = n("StringWithLengthBetween1And2048")
+var iSnn2 = n("StringWithLengthBetween1And255")
+var i4jkk = n("StringWithLengthBetween1And64")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iHkBc = n("Treatment")
+var imRZ8 = n("TreatmentInput")
+var iKY7W = n("TreatmentInputList")
+var iQWOS = n("TreatmentKey")
+var iN10g = n("TreatmentList")
+var iEVAy = n("TreatmentOverrideMap")
+var ixd0a = n("TreatmentOverrides")
+var ijIWA = n("TriggeredBy")
+var i2NH3 = n("Uri")
+var iMhH3 = n("Validator")
+var iOKFW = n("ValidatorList")
+var iygL3 = n("ValidatorType")
+var it7F6 = n("ValidatorTypeList")
+var ik4ED = n("VendedMetricsSettings")
+var io6Dg = n("Version")
+var i40G6 = n("VersionLabel")
+var idQlv = n("Weight")
+var ixtqj = n("CreateApplicationRequest")
+var iYlf3 = n("CreateConfigurationProfileRequest")
+var iXFL2 = n("ConfigurationProfile")
+var iHyv7 = n("CreateDeploymentStrategyRequest")
+var i2igb = n("CreateEnvironmentRequest")
+var iV2UY = n("CreateExperimentDefinitionRequest")
+var iobQj = n("ExperimentDefinition")
+var iP74z = n("CreateExtensionAssociationRequest")
+var iEXp8 = n("ExtensionAssociation")
+var iPB9U = n("CreateExtensionRequest")
+var i3hAU = n("Extension")
+var idCnX = n("CreateHostedConfigurationVersionRequest")
+var iNtiI = n("HostedConfigurationVersion")
+var iU60K = n("DeleteApplicationRequest")
+var iyLZJ = n("DeleteConfigurationProfileRequest")
+var iR9qN = n("DeleteDeploymentStrategyRequest")
+var iNATt = n("DeleteEnvironmentRequest")
+var isd6G = n("DeleteExperimentDefinitionRequest")
+var iEnEw = n("DeleteExtensionAssociationRequest")
+var ilnO9 = n("DeleteExtensionRequest")
+var io4Ei = n("DeleteHostedConfigurationVersionRequest")
+var i56yS = n("AccountSettings")
+var iOhYn = n("GetApplicationRequest")
+var iWLL7 = n("GetConfigurationRequest")
+var i50Se = n("Configuration")
+var iUV6Q = n("GetConfigurationProfileRequest")
+var idSZ5 = n("GetDeploymentRequest")
+var iIRM9 = n("Deployment")
+var iikug = n("GetDeploymentStrategyRequest")
+var i2a79 = n("GetEnvironmentRequest")
+var iU46T = n("GetExperimentDefinitionRequest")
+var iHy9f = n("GetExperimentRunRequest")
+var iZSle = n("ExperimentRun")
+var ikYRn = n("GetExtensionAssociationRequest")
+var il8Wc = n("GetExtensionRequest")
+var iouFd = n("GetHostedConfigurationVersionRequest")
+var ilCNQ = n("ListApplicationsRequest")
+var iwCQN = n("Applications")
+var iQtna = n("ListConfigurationProfilesRequest")
+var ikdRL = n("ConfigurationProfiles")
+var idNtZ = n("ListDeploymentsRequest")
+var ioHpw = n("Deployments")
+var iVlpJ = n("ListDeploymentStrategiesRequest")
+var iEt8R = n("DeploymentStrategies")
+var inBNF = n("ListEnvironmentsRequest")
+var ioTOm = n("Environments")
+var iaSpG = n("ListExperimentDefinitionsRequest")
+var iRH2U = n("ExperimentDefinitions")
+var iEWbO = n("ListExperimentRunEventsRequest")
+var iQfdT = n("ExperimentRunEvents")
+var ibCKL = n("ListExperimentRunsRequest")
+var ibILV = n("ExperimentRuns")
+var iCtHX = n("ListExtensionAssociationsRequest")
+var ibA15 = n("ExtensionAssociations")
+var iJeHB = n("ListExtensionsRequest")
+var iWbp8 = n("Extensions")
+var i07tN = n("ListHostedConfigurationVersionsRequest")
+var iJI6N = n("HostedConfigurationVersions")
+var ihTxW = n("ListTagsForResourceRequest")
+var iAOPf = n("ResourceTags")
+var izzOK = n("StartDeploymentRequest")
+var iAQwy = n("StartExperimentRunRequest")
+var irQgF = n("StopDeploymentRequest")
+var iwdbG = n("StopExperimentRunRequest")
+var iHpCO = n("TagResourceRequest")
+var iHL0K = n("UntagResourceRequest")
+var iLzh3 = n("UpdateAccountSettingsRequest")
+var iS3Ed = n("UpdateApplicationRequest")
+var ivQqF = n("UpdateConfigurationProfileRequest")
+var iWnIt = n("UpdateDeploymentStrategyRequest")
+var iiNsE = n("UpdateEnvironmentRequest")
+var iIB2x = n("UpdateExperimentDefinitionRequest")
+var iXrwc = n("UpdateExperimentRunRequest")
+var ifeSt = n("UpdateExtensionAssociationRequest")
+var if8Xk = n("UpdateExtensionRequest")
+var i00jG = n("ValidateConfigurationRequest")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/applications",
+	Code: 201}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/applications/{ApplicationId}/configurationprofiles",
+	Code: 201}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/deploymentstrategies",
+	Code: 201}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/applications/{ApplicationId}/environments",
+	Code: 201}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/applications/{ApplicationIdentifier}/experimentdefinitions",
+	Code: 201}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/extensions",
+	Code: 201}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/extensionassociations",
+	Code: 201}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/applications/{ApplicationId}/configurationprofiles/{ConfigurationProfileId}/hostedconfigurationversions",
+	Code: 201}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/applications/{ApplicationId}",
+	Code: 204}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/applications/{ApplicationId}/configurationprofiles/{ConfigurationProfileId}",
+	Code: 204}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/deployementstrategies/{DeploymentStrategyId}",
+	Code: 204}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/applications/{ApplicationId}/environments/{EnvironmentId}",
+	Code: 204}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/applications/{ApplicationIdentifier}/experimentdefinitions/{ExperimentDefinitionIdentifier}",
+	Code: 204}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/extensions/{ExtensionIdentifier}",
+	Code: 204}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/extensionassociations/{ExtensionAssociationId}",
+	Code: 204}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/applications/{ApplicationId}/configurationprofiles/{ConfigurationProfileId}/hostedconfigurationversions/{VersionNumber}",
+	Code: 204}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/settings",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{ApplicationId}",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{Application}/environments/{Environment}/configurations/{Configuration}",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{ApplicationId}/configurationprofiles/{ConfigurationProfileId}",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{ApplicationId}/environments/{EnvironmentId}/deployments/{DeploymentNumber}",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/deploymentstrategies/{DeploymentStrategyId}",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{ApplicationId}/environments/{EnvironmentId}",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{ApplicationIdentifier}/experimentdefinitions/{ExperimentDefinitionIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{ApplicationIdentifier}/experimentdefinitions/{ExperimentDefinitionIdentifier}/experimentruns/{Run}",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/extensions/{ExtensionIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/extensionassociations/{ExtensionAssociationId}",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{ApplicationId}/configurationprofiles/{ConfigurationProfileId}/hostedconfigurationversions/{VersionNumber}",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{ApplicationId}/configurationprofiles",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{ApplicationId}/environments/{EnvironmentId}/deployments",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/deploymentstrategies",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{ApplicationId}/environments",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/experimentdefinitions",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{ApplicationIdentifier}/experimentdefinitions/{ExperimentDefinitionIdentifier}/experimentruns/{Run}/events",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{ApplicationIdentifier}/experimentdefinitions/{ExperimentDefinitionIdentifier}/experimentruns",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/extensionassociations",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/extensions",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/applications/{ApplicationId}/configurationprofiles/{ConfigurationProfileId}/hostedconfigurationversions",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/applications/{ApplicationId}/environments/{EnvironmentId}/deployments",
+	Code: 201}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/applications/{ApplicationIdentifier}/experimentdefinitions/{ExperimentDefinitionIdentifier}/experimentruns",
+	Code: 201}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/applications/{ApplicationId}/environments/{EnvironmentId}/deployments/{DeploymentNumber}",
+	Code: 202}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/applications/{ApplicationIdentifier}/experimentdefinitions/{ExperimentDefinitionIdentifier}/experimentruns/{Run}/stop",
+	Code: 200}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{ResourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{ResourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/settings",
+	Code: 200}}, DirectMask: 0x2}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/applications/{ApplicationId}",
+	Code: 200}}, DirectMask: 0x2}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/applications/{ApplicationId}/configurationprofiles/{ConfigurationProfileId}",
+	Code: 200}}, DirectMask: 0x2}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/deploymentstrategies/{DeploymentStrategyId}",
+	Code: 200}}, DirectMask: 0x2}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/applications/{ApplicationId}/environments/{EnvironmentId}",
+	Code: 200}}, DirectMask: 0x2}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/applications/{ApplicationIdentifier}/experimentdefinitions/{ExperimentDefinitionIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/applications/{ApplicationIdentifier}/experimentdefinitions/{ExperimentDefinitionIdentifier}/experimentruns/{Run}/update",
+	Code: 200}}, DirectMask: 0x2}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/extensions/{ExtensionIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/extensionassociations/{ExtensionAssociationId}",
+	Code: 200}}, DirectMask: 0x2}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/applications/{ApplicationId}/configurationprofiles/{ConfigurationProfileId}/validators",
+	Code: 204}}, DirectMask: 0x2}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 413}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Latest-Version-Number"}}, DirectMask: 0x80}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Description"}}, DirectMask: 0x80}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "VersionLabel"}}, DirectMask: 0x80}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Application-Id"}}, DirectMask: 0x80}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Configuration-Profile-Id"}}, DirectMask: 0x80}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Version-Number"}}, DirectMask: 0x80}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "KmsKeyArn"}}, DirectMask: 0x80}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-deletion-protection-check"}}, DirectMask: 0x80}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "delete_type"}}, DirectMask: 0x10}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "version"}}, DirectMask: 0x10}
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "client_id"}}, DirectMask: 0x10}
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "client_configuration_version"}}, DirectMask: 0x10}
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Configuration-Version"}}, DirectMask: 0x80}
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "version_number"}}, DirectMask: 0x10}
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "max_results"}}, DirectMask: 0x10}
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "next_token"}}, DirectMask: 0x10}
+var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "type"}}, DirectMask: 0x10}
+var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "application_identifier"}}, DirectMask: 0x10}
+var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "configuration_profile_identifier"}}, DirectMask: 0x10}
+var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "environment_identifier"}}, DirectMask: 0x10}
+var t90 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
+var t91 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resource_identifier"}}, DirectMask: 0x10}
+var t92 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "extension_identifier"}}, DirectMask: 0x10}
+var t93 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "extension_version_number"}}, DirectMask: 0x10}
+var t94 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "name"}}, DirectMask: 0x10}
+var t95 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "version_label"}}, DirectMask: 0x10}
+var t96 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Allow-Revert"}}, DirectMask: 0x80}
+var t97 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+var t98 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "configuration_version"}}, DirectMask: 0x10}
+
+var mwjkT = l(&si9Oh, &s6pjL, &s6afv, &sj3YD)
+var mMFQs = l(&sY1Hm, &sxpbF, &s1EdG, &sEexj, &sOKiL, &sScK4, &si8Gd)
+var m7rXH = l(&sGT2j)
+var mlTWH = l(&s3IQv)
+var mEYwi = l(&s0gIi, &siWTu, &syXyU, &sqpz6, &sTq8W, &stUeH, &sui36, &sco4M)
+var mxuAF = l(&s6Pwb, &s9G0W)
+var mDHGW = l(&sK0xu, &s5uEF, &suTaF)
+var mzHcs = l(&s6yKz)
+var myx6x = l(&sP2vJ, &su82Y, &ssFHS, &sxHWl)
+var msLSO = l(&sBW75)
+var mVNik = l(&sPZpE, &sYl1l, &sNBFB, &sdn4N, &soJwb)
+var m0ehw = l(&s6mRu, &sPUpI)
+var mg9Bq = l(&sKMPa)
+var mfMKj = l(&sAEtf, &strMt, &ssflW)
+var mjisQ = l(&sjred)
+var mfJgH = l(&sahPN)
+var mc9jr = l(&sdIbI, &s7dDP, &sTzaY, &sLmWq, &saxq6, &s6zAo)
+var mtyNe = l(&s4hui)
+var mrXRE = l(&sNc7w)
+var mcT9g = l(&sdanY, &sDeBw)
+var mS0GE = l(&sgvgz, &sLdqy, &s0tRm)
+var mXy09 = l(&sOg5j, &siNqK)
+var m0z7P = l(&s9ynD, &sF1RV, &stXzG, &sDJO9, &sNNqN)
+var mhma1 = l(&sSV1b)
+var mRO6t = l(&sxriK, &sIWLG, &sTGCE, &sd4Bk, &snWRb, &sKXq8, &ssYRg)
+var mnttY = l(&seX9b)
+var mbIE7 = l(&soJ9a, &s2C8r)
+var mFxBm = l(&saGFW, &s5a3V, &squbJ, &sK3m5, &sCpTX, &s9wBA, &soweg)
+var mwRdr = l(&svtch, &ss168, &s0YMn, &sSG2n, &sNMhK, &s1IHM, &sI1QA, &s1gKN)
+var mY79t = l(&sKq6q)
+var mEAG6 = lh(&hEAG6, &s7TR4, &s8o8n, &srA2h, &scp2y, &sjy6t, &sqUhg, &szvJo, &sZbEQ, &sOa0j, &sjPZD, &s7uZk, &shSdc, &sc41o, &s3jw7)
+var m1MY9 = l(&smYht, &sV4bK)
+var mxLkb = l(&s4plR, &sPI1b)
+var mPFhA = l(&sZ2XM, &s0yxI, &sKz29, &sfYdb, &sVMYS, &s4Lml)
+var m1XVE = l(&sjMht)
+var mLGkq = l(&sg4yN, &sk89y, &sH7wL, &sHe97, &sjqRl)
+var myHDU = l(&ssY8X)
+var mU7Zr = lh(&hU7Zr, &sKrNl, &slkPU, &soyLN, &si4XY, &sF10u, &s2EmO, &s1ZUx, &sCo12, &sDxtn, &sXl4W, &sf1Mw, &sGjlE)
+var mheT5 = l(&sb8Iu, &sO3Ew, &sudY2)
+var mVHzq = lh(&hVHzq, &s9q7l, &spJkY, &sfUvl, &shfE8, &sh4Rt, &sOaeN, &sCKdn, &s2n6D, &s3hJw, &spbsS)
+var mHVcX = l(&sJN8e, &snlLf, &sY2q2, &syr7l, &spbGB, &sL5QF, &sEd2j)
+var mFE97 = l(&s489N)
+var mYiiA = l(&sVuik, &sMBME, &sfLNS, &sV317)
+var m1bwx = l(&s62MC, &szhVc, &sn6fT)
+var mkZx0 = l(&sNpLH, &s3Er3)
+var miwoL = l(&s9Lam, &snazv, &sdSrN, &sYNaI, &sAa8B, &sU4pG, &sF9HD)
+var mdzP3 = l(&sSaeg)
+var mpbtR = l(&sUlJM)
+var mivZ8 = l(&sk3Dk, &sxbo0, &sGg4F)
+var mYBGd = l(&sOASj)
+var mt1pI = l(&sJOpE, &sKvob, &sXFEJ, &seTsm, &ss1pe)
+var mg5y5 = l(&soqnL, &sg4FM)
+var mFbCU = l(&sYlYb, &sFWeI)
+var mI4Jg = l(&sit55, &sBmfX, &s4APW, &sCyPK, &sMM9Z, &sxgbZ, &sjwRZ)
+var m8IcA = l(&sDJmh)
+var mw1MU = l(&svx6u)
+var mw3I6 = l(&sgHjt, &sIpng, &spuTR, &sEcHP, &siVXQ)
+var m9aPF = l(&sWQL7)
+var mdGWG = l(&sGsU7, &sDKhZ)
+var mrykF = l(&sz24s)
+var mirF3 = l(&s165j)
+var mv6mh = l(&sDf3G, &sKNUt, &stii9)
+var miH6J = l(&siTjx, &sCj7J)
+var mhJbU = l(&sfEir, &se7wK)
+var mBUyw = l(&sCiZ8, &smeis, &scSzb, &s7sYR)
+var mUCQv = l(&sMN7i, &spDpw)
+var mvunP = l(&sYgrR, &ske6S)
+var m0a0b = l(&sCqnO)
+var m8AwC = l(&sC1Gl)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mHkBc = l(&sFBBN, &s3475, &sZqNj, &sDCg1)
+var mmRZ8 = l(&s7TAj, &sOg9B, &shyTw)
+var mKY7W = l(&sL8br)
+var mN10g = l(&snj57)
+var mEVAy = l(&szBOM, &s63MY)
+var mxd0a = l(&s15Bz)
+var mjIWA = l(&sCSew, &s0Ycy, &s4gPJ, &sh7pT)
+var mMhH3 = l(&s7lFP, &sIKzw)
+var mOKFW = l(&sHiM3)
+var mygL3 = l(&staGy, &sAdep)
+var mt7F6 = l(&sm2ja)
+var mk4ED = l(&sqfqI)
+var mxtqj = l(&skDP8, &sRyc0, &sE8FS)
+var mYlf3 = lh(&hYlf3, &s7rsV, &syDoE, &sWMJy, &s5PPe, &s7p5q, &scAgv, &sWXkE, &svdZg, &snSEh)
+var mXFL2 = lh(&hXFL2, &stwB1, &sM01Z, &s3Q3H, &s3EEP, &sZ42a, &sXfvZ, &sE6hX, &swETT, &sVIY5, &sFq1G)
+var mHyv7 = l(&s9OaV, &syqT4, &s4Zyi, &sCeK3, &sk7Zh, &sBrqP, &sJ3jO, &ssHkO)
+var m2igb = l(&sxmBM, &skA7y, &sj9gG, &sFD8m, &sNyBY)
+var mV2UY = lh(&hV2UY, &sufpS, &sKbh2, &shznC, &ssGGn, &stxdX, &skTtz, &sQ7b6, &sB0qO, &sf3WI, &sSh80, &sfprE, &sKdLQ)
+var mobQj = lh(&hobQj, &sVQ1W, &saAhN, &s7C1Y, &shIJm, &sDZcQ, &sYkbE, &sG42V, &sBREE, &s0eH2, &s4CjY, &szNJB, &syToi, &stwIn, &skXd1, &sdJxl, &sQv7a)
+var mP74z = l(&sVugn, &sRVJL, &sLL27, &sMyrn, &sfXbt)
+var mEXp8 = l(&sePQ6, &sNi8q, &sKQxj, &sE108, &sKEG9, &sI1yk)
+var mPB9U = l(&sB6Ny, &s9jQc, &sUksk, &sGdbB, &smvjO, &sckxp)
+var m3hAU = l(&sfETu, &svTHS, &sI41r, &spkac, &spxGz, &s0pqZ, &sk3vN)
+var mdCnX = l(&s7V1X, &sRMm6, &sOYXB, &sQMDr, &sCZtf, &sVxEg, &seQJv)
+var mNtiI = l(&s1aQI, &sQmKS, &smAc2, &syFFM, &s1aM0, &sJ52T, &ssqRk, &slROr)
+var mU60K = l(&scR66)
+var myLZJ = l(&swsBR, &skxRL, &sMbgd)
+var mR9qN = l(&szqpx)
+var mNATt = l(&sWeQe, &sVgRQ, &sTBf2)
+var msd6G = l(&swnaz, &sCf6p, &sSMTA)
+var mEnEw = l(&sCpqR)
+var mlnO9 = l(&s8mBd, &s08TU)
+var mo4Ei = l(&spv46, &s6DdN, &sk3aZ)
+var m56yS = l(&smX5Q, &sdzPC)
+var mOhYn = l(&s3dsI)
+var mWLL7 = l(&sP280, &sZPIm, &sJRE3, &svzz8, &s4GNr)
+var m50Se = l(&stt20, &s3Q01, &sJcvU)
+var mUV6Q = l(&shR1j, &sfHjh)
+var mdSZ5 = l(&szias, &swxBw, &sZdEi)
+var mIRM9 = lh(&hIRM9, &sPOos, &sdXAN, &s9fwx, &sFfb0, &seyY3, &sAUFu, &sC6OK, &s4Ftn, &sFEOA, &s6n8t, &snbL2, &smbcV, &sTgwX, &s19Qq, &sUbqG, &sHUXO, &s1oL9, &sR7fI, &s7E9l, &swzXH, &sA48v, &ssjH5)
+var mikug = l(&syLJb)
+var m2a79 = l(&snLX1, &syabf)
+var mU46T = l(&sk2DY, &sNmKM)
+var mHy9f = l(&sp13Z, &sehXO, &szWdd)
+var mZSle = lh(&hZSle, &sovRN, &sZWSc, &s37vi, &sXejh, &sWecX, &s7Auh, &sgRvG, &sTEqk, &sy6Dc, &swTEg, &sP5d8, &sdUJJ)
+var mkYRn = l(&sLUxd)
+var ml8Wc = l(&sWUYX, &su2uz)
+var mouFd = l(&sNRCK, &sfrUb, &sM8sH)
+var mlCNQ = l(&seCXC, &sCqVT)
+var mwCQN = l(&s6JpT, &siQ3P)
+var mQtna = l(&sY2ck, &sgju9, &swma9, &sfWv1)
+var mkdRL = l(&sGYgP, &sPBA9)
+var mdNtZ = l(&sHzoJ, &syH8g, &slQZ5, &sLRZw)
+var moHpw = l(&sqDKG, &ska6X)
+var mVlpJ = l(&sAc2U, &sEt81)
+var mEt8R = l(&sNpsc, &s0jvc)
+var mnBNF = l(&sTcLW, &sHhLX, &s4LDW)
+var moTOm = l(&sL5iX, &sRKAn)
+var maSpG = l(&sAWBs, &s14gl, &sDI7Q, &surEQ, &s06aS, &sNjRI)
+var mRH2U = l(&somDp, &sgKIB)
+var mEWbO = l(&smmR7, &skVTJ, &sQrKB, &ssBlf, &sDfOu)
+var mQfdT = l(&s24P6, &saPbG)
+var mbCKL = l(&sPkEP, &s4HVR, &sJbPV, &sqvaD, &sPGPh)
+var mbILV = l(&sIfwh, &sVmtP)
+var mCtHX = l(&sJJc1, &sPiNV, &s5jJc, &slG7v, &s4DIJ)
+var mbA15 = l(&sjaXs, &s2jD9)
+var mJeHB = l(&sqQIp, &sDocq, &skXvH)
+var mWbp8 = l(&sSx4f, &swDzR)
+var m07tN = l(&srobP, &sJe6j, &sycWC, &sE4ju, &sDqmS)
+var mJI6N = l(&sz5s9, &sz7am)
+var mhTxW = l(&scWhG)
+var mAOPf = l(&sVgnI)
+var mzzOK = lh(&hzzOK, &sJ3cr, &snVjD, &sZ8LY, &s50y9, &stE7c, &sfuxD, &sC9ZY, &sVLIV, &s7qHd, &smMed)
+var mAQwy = l(&sYFyr, &sG5Fe, &s7138, &sb8Z9, &sfzIU, &sA3vx, &suYYM)
+var mrQgF = l(&sVAZw, &s5Jmp, &sOzSW, &sRFRI)
+var mwdbG = l(&sECgX, &sG2dj, &sYvcd, &ssNTZ, &sZeBJ)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mLzh3 = l(&sgcby, &s2HPb)
+var mS3Ed = l(&st2dn, &swCKc, &sUtzg)
+var mvQqF = l(&sZkk2, &s4mLC, &suVs8, &sVePV, &sxWUs, &s01JQ, &sruX8)
+var mWnIt = l(&sL4gv, &sXcaX, &sXJJD, &sLBkH, &sfXNZ, &sktY7)
+var miNsE = l(&sHjCT, &s3KuH, &sN4rk, &s4AlM, &sqgR9)
+var mIB2x = l(&snDm2, &sdbyA, &sH40v, &s5ghz, &szgoh, &sCdK3, &svft1, &sc2hg)
+var mXrwc = l(&sqYbW, &sGEVF, &smuL7, &s0h7Y, &sjpbV, &sd8De, &sZEBC)
+var mfeSt = l(&sJQjD, &sBZ2o)
+var mf8Xk = l(&spYd0, &stmMx, &sAozq, &ssoeC, &sgr0N)
+var m00jG = l(&sRKc7, &sCHcz, &sS9t1)
+
+var hEAG6 = smithy.MemberHash{Seed: 29, Slots: []uint16{
+	6, 14, 13, 9, 8, 5, 0, 0, 0, 0, 0, 0, 0, 4, 3, 0, 12, 0, 10, 0, 0, 1, 0, 0,
+	0, 0, 2, 7, 0, 11, 0, 0,
+}}
+var hU7Zr = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	12, 0, 0, 7, 0, 0, 0, 0, 6, 11, 0, 0, 9, 8, 3, 0, 0, 1, 0, 0, 0, 0, 2, 10,
+	0, 4, 0, 0, 0, 5, 0, 0,
+}}
+var hVHzq = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	3, 10, 0, 7, 0, 0, 0, 6, 0, 0, 0, 4, 9, 0, 0, 0, 0, 0, 1, 2, 0, 8, 0, 0,
+	5, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hYlf3 = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	5, 7, 0, 2, 0, 0, 0, 8, 0, 0, 0, 1, 6, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0,
+	0, 0, 0, 4, 9, 0, 0, 0,
+}}
+var hXFL2 = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 4, 5, 0, 0, 0, 8, 9, 2, 3, 6, 0, 0, 10, 0, 7, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 1,
+}}
+var hV2UY = smithy.MemberHash{Seed: 26, Slots: []uint16{
+	0, 0, 0, 10, 11, 8, 0, 2, 4, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 12, 0, 0, 0,
+	5, 9, 1, 0, 7, 0, 0, 3,
+}}
+var hobQj = smithy.MemberHash{Seed: 26, Slots: []uint16{
+	0, 0, 0, 10, 11, 9, 0, 3, 1, 5, 2, 0, 15, 14, 0, 0, 12, 0, 0, 0, 16, 0, 0, 0,
+	8, 4, 6, 0, 13, 0, 7, 0,
+}}
+var hIRM9 = smithy.MemberHash{Seed: 37, Slots: []uint16{
+	4, 2, 0, 13, 8, 0, 14, 5, 7, 0, 0, 0, 16, 0, 0, 19, 0, 9, 0, 17, 0, 20, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 22, 0, 0, 0, 0, 0, 0, 15, 0, 1, 0, 0, 0, 3, 12, 0, 0,
+	21, 0, 0, 0, 0, 0, 0, 0, 10, 11, 0, 0, 6, 0, 0, 18,
+}}
+var hZSle = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 2, 0, 0, 10, 0, 0, 5, 0, 0, 3, 9, 0, 7, 0, 0, 1, 0, 0, 11, 0, 12, 0, 0,
+	0, 0, 6, 0, 8, 0, 0, 4,
+}}
+var hzzOK = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 2, 8, 4, 0, 0, 9, 0,
+	10, 0, 0, 0, 5, 3, 0, 1,
+}}
+
+var s3gdN = s(&i3gdN, nil, &t1, kO, &e3gdN)
+var sgoXq = s(&igoXq, nil, &t2, kO, &egoXq)
+var s5lTs = s(&i5lTs, nil, &t3, kO, &e5lTs)
+var srm17 = s(&irm17, nil, &t4, kO, &erm17)
+var sDXcS = s(&iDXcS, nil, &t5, kO, &eDXcS)
+var saZpA = s(&iaZpA, nil, &t6, kO, &eaZpA)
+var s1F3p = s(&i1F3p, nil, &t7, kO, &e1F3p)
+var sagfe = s(&iagfe, nil, &t8, kO, &eagfe)
+var sE6nC = s(&iE6nC, nil, &t9, kO, &eE6nC)
+var s1BIj = s(&i1BIj, nil, &t10, kO, &e1BIj)
+var sriqD = s(&iriqD, nil, &t11, kO, &eriqD)
+var s6PRf = s(&i6PRf, nil, &t12, kO, &e6PRf)
+var sUrK5 = s(&iUrK5, nil, &t13, kO, &eUrK5)
+var s8mt3 = s(&i8mt3, nil, &t14, kO, &e8mt3)
+var s3kJ5 = s(&i3kJ5, nil, &t15, kO, &e3kJ5)
+var sZCq6 = s(&iZCq6, nil, &t16, kO, &eZCq6)
+var s8p2r = s(&i8p2r, nil, &t17, kO, &e8p2r)
+var s6YBE = s(&i6YBE, nil, &t18, kO, &e6YBE)
+var s6NAN = s(&i6NAN, nil, &t19, kO, &e6NAN)
+var srKDP = s(&irKDP, nil, &t20, kO, &erKDP)
+var sE2Gq = s(&iE2Gq, nil, &t21, kO, &eE2Gq)
+var sgR2h = s(&igR2h, nil, &t22, kO, &egR2h)
+var s8Qmn = s(&i8Qmn, nil, &t23, kO, &e8Qmn)
+var si2Ng = s(&ii2Ng, nil, &t24, kO, &ei2Ng)
+var stYEv = s(&itYEv, nil, &t25, kO, &etYEv)
+var sORC9 = s(&iORC9, nil, &t26, kO, &eORC9)
+var sh6Ct = s(&ih6Ct, nil, &t27, kO, &eh6Ct)
+var s7dh4 = s(&i7dh4, nil, &t28, kO, &e7dh4)
+var svyQH = s(&ivyQH, nil, &t29, kO, &evyQH)
+var sa1lH = s(&ia1lH, nil, &t30, kO, &ea1lH)
+var sFl4J = s(&iFl4J, nil, &t31, kO, &eFl4J)
+var sCZmY = s(&iCZmY, nil, &t32, kO, &eCZmY)
+var snuhj = s(&inuhj, nil, &t33, kO, &enuhj)
+var sr8Cm = s(&ir8Cm, nil, &t34, kO, &er8Cm)
+var s49gI = s(&i49gI, nil, &t35, kO, &e49gI)
+var sxbUm = s(&ixbUm, nil, &t36, kO, &exbUm)
+var scHHW = s(&icHHW, nil, &t37, kO, &ecHHW)
+var shy1W = s(&ihy1W, nil, &t38, kO, &ehy1W)
+var s3BF5 = s(&i3BF5, nil, &t39, kO, &e3BF5)
+var sM9Sf = s(&iM9Sf, nil, &t40, kO, &eM9Sf)
+var skH4s = s(&ikH4s, nil, &t41, kO, &ekH4s)
+var so3E9 = s(&io3E9, nil, &t42, kO, &eo3E9)
+var sm3QE = s(&im3QE, nil, &t43, kO, &em3QE)
+var sMKSc = s(&iMKSc, nil, &t44, kO, &eMKSc)
+var sTF9d = s(&iTF9d, nil, &t45, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t46, kO, &edZFM)
+var sUNRB = s(&iUNRB, nil, &t47, kO, &eUNRB)
+var smJVB = s(&imJVB, nil, &t48, kO, &emJVB)
+var sM2hV = s(&iM2hV, nil, &t49, kO, &eM2hV)
+var s34yy = s(&i34yy, nil, &t50, kO, &e34yy)
+var sAwjC = s(&iAwjC, nil, &t51, kO, &eAwjC)
+var sSVaU = s(&iSVaU, nil, &t52, kO, &eSVaU)
+var sPugT = s(&iPugT, nil, &t53, kO, &ePugT)
+var s79Oi = s(&i79Oi, nil, &t54, kO, &e79Oi)
+var s2W1B = s(&i2W1B, nil, &t55, kO, &e2W1B)
+var snmRe = s(&inmRe, nil, &t56, kO, &enmRe)
+var sO2Zw = s(&iO2Zw, nil, nil, kV, &eO2Zw)
+var swjkT = s(&iwjkT, &mwjkT, nil, kT, &ewjkT)
+var si9Oh = f("Name", &iLDAO, nil, nil, ks, &ei9Oh)
+var s6pjL = f("Description", &iaKgY, nil, nil, ks, &e6pjL)
+var s6afv = f("Uri", &i2NH3, nil, nil, ks, &e6afv)
+var sj3YD = f("RoleArn", &ic9eP, nil, nil, ks, &ej3YD)
+var sMFQs = s(&iMFQs, &mMFQs, nil, kT, &eMFQs)
+var sY1Hm = f("ExtensionIdentifier", &igsCd, nil, nil, ks, &eY1Hm)
+var sxpbF = f("ActionName", &iLDAO, nil, nil, ks, &expbF)
+var s1EdG = f("Uri", &i2NH3, nil, nil, ks, &e1EdG)
+var sEexj = f("RoleArn", &ic9eP, nil, nil, ks, &eEexj)
+var sOKiL = f("ErrorMessage", &iLdlk, nil, nil, ks, &eOKiL)
+var sScK4 = f("ErrorCode", &iLdlk, nil, nil, ks, &eScK4)
+var si8Gd = f("InvocationId", &itlYD, nil, nil, ks, &ei8Gd)
+var s7rXH = s(&i7rXH, &m7rXH, nil, kL, &e7rXH)
+var sGT2j = f("member", &iMFQs, &mMFQs, nil, kT, &eGT2j)
+var slTWH = s(&ilTWH, &mlTWH, nil, kL, &elTWH)
+var s3IQv = f("member", &iwjkT, &mwjkT, nil, kT, &e3IQv)
+var sEYwi = s(&iEYwi, &mEYwi, nil, ke, &eEYwi)
+var s0gIi = f("PRE_CREATE_HOSTED_CONFIGURATION_VERSION", &pUnit, nil, nil, kT, &e0gIi)
+var siWTu = f("PRE_START_DEPLOYMENT", &pUnit, nil, nil, kT, &eiWTu)
+var syXyU = f("AT_DEPLOYMENT_TICK", &pUnit, nil, nil, kT, &eyXyU)
+var sqpz6 = f("ON_DEPLOYMENT_START", &pUnit, nil, nil, kT, &eqpz6)
+var sTq8W = f("ON_DEPLOYMENT_STEP", &pUnit, nil, nil, kT, &eTq8W)
+var stUeH = f("ON_DEPLOYMENT_BAKING", &pUnit, nil, nil, kT, &etUeH)
+var sui36 = f("ON_DEPLOYMENT_COMPLETE", &pUnit, nil, nil, kT, &eui36)
+var sco4M = f("ON_DEPLOYMENT_ROLLED_BACK", &pUnit, nil, nil, kT, &eco4M)
+var sxuAF = s(&ixuAF, &mxuAF, nil, kM, &exuAF)
+var s6Pwb = f("key", &iEYwi, &mEYwi, nil, ke, &e6Pwb)
+var s9G0W = f("value", &ilTWH, &mlTWH, nil, kL, &e9G0W)
+var sDHGW = s(&iDHGW, &mDHGW, nil, kT, &eDHGW)
+var sK0xu = f("Id", &itlYD, nil, nil, ks, &eK0xu)
+var s5uEF = f("Name", &iLDAO, nil, nil, ks, &e5uEF)
+var suTaF = f("Description", &iaKgY, nil, nil, ks, &euTaF)
+var szHcs = s(&izHcs, &mzHcs, nil, kL, &ezHcs)
+var s6yKz = f("member", &iDHGW, &mDHGW, nil, kT, &e6yKz)
+var syx6x = s(&iyx6x, &myx6x, nil, kT, &eyx6x)
+var sP2vJ = f("ExtensionId", &itlYD, nil, nil, ks, &eP2vJ)
+var su82Y = f("ExtensionAssociationId", &itlYD, nil, nil, ks, &eu82Y)
+var ssFHS = f("VersionNumber", &iaffA, nil, nil, ki, &esFHS)
+var sxHWl = f("Parameters", &ihJbU, &mhJbU, nil, kM, &exHWl)
+var ssLSO = s(&isLSO, &msLSO, nil, kL, &esLSO)
+var sBW75 = f("member", &iyx6x, &myx6x, nil, kT, &eBW75)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sLhWu = s(&iLhWu, nil, nil, ks, &eLhWu)
+var sRIec = s(&iRIec, nil, nil, ks, &eRIec)
+var sVNik = s(&iVNik, &mVNik, nil, kU, &eVNik)
+var sPZpE = f("StringValue", &iRIec, nil, nil, ks, &ePZpE)
+var sYl1l = f("NumberValue", &iy7ad, nil, nil, kx, &eYl1l)
+var sNBFB = f("BooleanValue", &iQ92R, nil, nil, kz, &eNBFB)
+var sdn4N = f("StringArray", &i8AwC, &m8AwC, nil, kL, &edn4N)
+var soJwb = f("NumberArray", &iirF3, &mirF3, nil, kL, &eoJwb)
+var s0ehw = s(&i0ehw, &m0ehw, nil, kM, &e0ehw)
+var s6mRu = f("key", &iLhWu, nil, nil, ks, &e6mRu)
+var sPUpI = f("value", &iVNik, &mVNik, nil, kU, &ePUpI)
+var sg9Bq = s(&ig9Bq, &mg9Bq, nil, kU, &eg9Bq)
+var sKMPa = f("InvalidConfiguration", &i9aPF, &m9aPF, nil, kL, &eKMPa)
+var sfMKj = s(&ifMKj, &mfMKj, &t57, kT, &efMKj)
+var sAEtf = f("Message", &iLdlk, nil, nil, ks, &eAEtf)
+var strMt = f("Reason", &ijisQ, &mjisQ, nil, ke, &etrMt)
+var ssflW = f("Details", &ig9Bq, &mg9Bq, nil, kU, &esflW)
+var sjisQ = s(&ijisQ, &mjisQ, nil, ke, &ejisQ)
+var sjred = f("INVALID_CONFIGURATION", &pUnit, nil, nil, kT, &ejred)
+var sI5ZS = s(&iI5ZS, nil, &t58, kb, &eI5ZS)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sfJgH = s(&ifJgH, &mfJgH, nil, ke, &efJgH)
+var sahPN = f("KILOBYTES", &pUnit, nil, nil, kT, &eahPN)
+var sc9jr = s(&ic9jr, &mc9jr, nil, kT, &ec9jr)
+var sdIbI = f("ApplicationId", &itlYD, nil, nil, ks, &edIbI)
+var s7dDP = f("Id", &itlYD, nil, nil, ks, &e7dDP)
+var sTzaY = f("Name", &igkP4, nil, nil, ks, &eTzaY)
+var sLmWq = f("LocationUri", &i2NH3, nil, nil, ks, &eLmWq)
+var saxq6 = f("ValidatorTypes", &it7F6, &mt7F6, nil, kL, &eaxq6)
+var s6zAo = f("Type", &ibzOH, nil, nil, ks, &e6zAo)
+var styNe = s(&ityNe, &mtyNe, nil, kL, &etyNe)
+var s4hui = f("member", &ic9jr, &mc9jr, nil, kT, &e4hui)
+var sbzOH = s(&ibzOH, nil, nil, ks, &ebzOH)
+var srXRE = s(&irXRE, &mrXRE, &t59, kT, &erXRE)
+var sNc7w = f("Message", &iLdlk, nil, nil, ks, &eNc7w)
+var scT9g = s(&icT9g, &mcT9g, nil, ke, &ecT9g)
+var sdanY = f("ARCHIVE", &pUnit, nil, nil, kT, &edanY)
+var sDeBw = f("DESTROY", &pUnit, nil, nil, kT, &eDeBw)
+var sS0GE = s(&iS0GE, &mS0GE, nil, ke, &eS0GE)
+var sgvgz = f("ACCOUNT_DEFAULT", &pUnit, nil, nil, kT, &egvgz)
+var sLdqy = f("APPLY", &pUnit, nil, nil, kT, &eLdqy)
+var s0tRm = f("BYPASS", &pUnit, nil, nil, kT, &e0tRm)
+var sHool = s(&iHool, nil, nil, ki, &eHool)
+var sXy09 = s(&iXy09, &mXy09, nil, kT, &eXy09)
+var sOg5j = f("Enabled", &iQ92R, nil, nil, kz, &eOg5j)
+var siNqK = f("ProtectionPeriodInMinutes", &iHool, nil, nil, ki, &eiNqK)
+var s0z7P = s(&i0z7P, &m0z7P, nil, kT, &e0z7P)
+var s9ynD = f("EventType", &iRO6t, &mRO6t, nil, ke, &e9ynD)
+var sF1RV = f("TriggeredBy", &ijIWA, &mjIWA, nil, ke, &eF1RV)
+var stXzG = f("Description", &iaKgY, nil, nil, ks, &etXzG)
+var sDJO9 = f("ActionInvocations", &i7rXH, &m7rXH, nil, kL, &eDJO9)
+var sNNqN = f("OccurredAt", &iHA1M, nil, &t60, kt, &eNNqN)
+var shma1 = s(&ihma1, &mhma1, nil, kL, &ehma1)
+var sSV1b = f("member", &i0z7P, &m0z7P, nil, kT, &eSV1b)
+var sRO6t = s(&iRO6t, &mRO6t, nil, ke, &eRO6t)
+var sxriK = f("PERCENTAGE_UPDATED", &pUnit, nil, nil, kT, &exriK)
+var sIWLG = f("ROLLBACK_STARTED", &pUnit, nil, nil, kT, &eIWLG)
+var sTGCE = f("ROLLBACK_COMPLETED", &pUnit, nil, nil, kT, &eTGCE)
+var sd4Bk = f("BAKE_TIME_STARTED", &pUnit, nil, nil, kT, &ed4Bk)
+var snWRb = f("DEPLOYMENT_STARTED", &pUnit, nil, nil, kT, &enWRb)
+var sKXq8 = f("DEPLOYMENT_COMPLETED", &pUnit, nil, nil, kT, &eKXq8)
+var ssYRg = f("REVERT_COMPLETED", &pUnit, nil, nil, kT, &esYRg)
+var snttY = s(&inttY, &mnttY, nil, kL, &enttY)
+var seX9b = f("member", &iEAG6, &mEAG6, nil, kT, &eeX9b)
+var sbIE7 = s(&ibIE7, &mbIE7, nil, kT, &ebIE7)
+var soJ9a = f("DynamicExtensionParameters", &ixLkb, &mxLkb, &t61, kM, &eoJ9a)
+var s2C8r = f("Tags", &i3suJ, &m3suJ, nil, kM, &e2C8r)
+var sFxBm = s(&iFxBm, &mFxBm, nil, ke, &eFxBm)
+var saGFW = f("BAKING", &pUnit, nil, nil, kT, &eaGFW)
+var s5a3V = f("VALIDATING", &pUnit, nil, nil, kT, &e5a3V)
+var squbJ = f("DEPLOYING", &pUnit, nil, nil, kT, &equbJ)
+var sK3m5 = f("COMPLETE", &pUnit, nil, nil, kT, &eK3m5)
+var sCpTX = f("ROLLING_BACK", &pUnit, nil, nil, kT, &eCpTX)
+var s9wBA = f("ROLLED_BACK", &pUnit, nil, nil, kT, &e9wBA)
+var soweg = f("REVERTED", &pUnit, nil, nil, kT, &eoweg)
+var swRdr = s(&iwRdr, &mwRdr, nil, kT, &ewRdr)
+var svtch = f("Id", &itlYD, nil, nil, ks, &evtch)
+var ss168 = f("Name", &iLDAO, nil, nil, ks, &es168)
+var s0YMn = f("Description", &iaKgY, nil, nil, ks, &e0YMn)
+var sSG2n = f("DeploymentDurationInMinutes", &iOzxN, nil, nil, ki, &eSG2n)
+var sNMhK = f("GrowthType", &iFbCU, &mFbCU, nil, ke, &eNMhK)
+var s1IHM = f("GrowthFactor", &iPEzu, nil, nil, kf, &e1IHM)
+var sI1QA = f("FinalBakeTimeInMinutes", &iOzxN, nil, nil, ki, &eI1QA)
+var s1gKN = f("ReplicateTo", &iUCQv, &mUCQv, nil, ke, &e1gKN)
+var sQbrM = s(&iQbrM, nil, nil, ks, &eQbrM)
+var sY79t = s(&iY79t, &mY79t, nil, kL, &eY79t)
+var sKq6q = f("member", &iwRdr, &mwRdr, nil, kT, &eKq6q)
+var sEAG6 = s(&iEAG6, &mEAG6, nil, kT, &eEAG6)
+var s7TR4 = f("DeploymentNumber", &iaffA, nil, nil, ki, &e7TR4)
+var s8o8n = f("ConfigurationProfileId", &itlYD, nil, nil, ks, &e8o8n)
+var srA2h = f("ConfigurationName", &iLDAO, nil, nil, ks, &erA2h)
+var scp2y = f("ConfigurationVersion", &io6Dg, nil, nil, ks, &ecp2y)
+var sjy6t = f("DeploymentDurationInMinutes", &iOzxN, nil, nil, ki, &ejy6t)
+var sqUhg = f("GrowthType", &iFbCU, &mFbCU, nil, ke, &eqUhg)
+var szvJo = f("GrowthFactor", &iPEzu, nil, nil, kf, &ezvJo)
+var sZbEQ = f("FinalBakeTimeInMinutes", &iOzxN, nil, nil, ki, &eZbEQ)
+var sOa0j = f("State", &iFxBm, &mFxBm, nil, ke, &eOa0j)
+var sjPZD = f("PercentageComplete", &iPEzu, nil, nil, kf, &ejPZD)
+var s7uZk = f("StartedAt", &iHA1M, nil, &t60, kt, &e7uZk)
+var shSdc = f("CompletedAt", &iHA1M, nil, &t60, kt, &ehSdc)
+var sc41o = f("VersionLabel", &i40G6, nil, nil, ks, &ec41o)
+var s3jw7 = f("Type", &i1MY9, &m1MY9, nil, ke, &e3jw7)
+var s1MY9 = s(&i1MY9, &m1MY9, nil, ke, &e1MY9)
+var smYht = f("USER", &pUnit, nil, nil, kT, &emYht)
+var sV4bK = f("MANAGED", &pUnit, nil, nil, kT, &eV4bK)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var sy7ad = s(&iy7ad, nil, nil, kx, &ey7ad)
+var sN5YU = s(&iN5YU, nil, nil, ks, &eN5YU)
+var sxLkb = s(&ixLkb, &mxLkb, &t58, kM, &exLkb)
+var s4plR = f("key", &iN5YU, nil, nil, ks, &e4plR)
+var sPI1b = f("value", &iPi48, nil, nil, ks, &ePI1b)
+var sD6Hj = s(&iD6Hj, nil, nil, ks, &eD6Hj)
+var sPFhA = s(&iPFhA, &mPFhA, nil, kT, &ePFhA)
+var sZ2XM = f("ApplicationId", &itlYD, nil, nil, ks, &eZ2XM)
+var s0yxI = f("Id", &itlYD, nil, nil, ks, &e0yxI)
+var sKz29 = f("Name", &iLDAO, nil, nil, ks, &eKz29)
+var sfYdb = f("Description", &iaKgY, nil, nil, ks, &efYdb)
+var sVMYS = f("State", &iLGkq, &mLGkq, nil, ke, &eVMYS)
+var s4Lml = f("Monitors", &irykF, &mrykF, nil, kL, &e4Lml)
+var s1XVE = s(&i1XVE, &m1XVE, nil, kL, &e1XVE)
+var sjMht = f("member", &iPFhA, &mPFhA, nil, kT, &ejMht)
+var sLGkq = s(&iLGkq, &mLGkq, nil, ke, &eLGkq)
+var sg4yN = f("READY_FOR_DEPLOYMENT", &pUnit, nil, nil, kT, &eg4yN)
+var sk89y = f("DEPLOYING", &pUnit, nil, nil, kT, &ek89y)
+var sH7wL = f("ROLLING_BACK", &pUnit, nil, nil, kT, &eH7wL)
+var sHe97 = f("ROLLED_BACK", &pUnit, nil, nil, kT, &eHe97)
+var sjqRl = f("REVERTED", &pUnit, nil, nil, kT, &ejqRl)
+var syHDU = s(&iyHDU, &myHDU, nil, kL, &eyHDU)
+var ssY8X = f("member", &iVHzq, &mVHzq, nil, kT, &esY8X)
+var sU7Zr = s(&iU7Zr, &mU7Zr, nil, kT, &eU7Zr)
+var sKrNl = f("ApplicationId", &itlYD, nil, nil, ks, &eKrNl)
+var slkPU = f("Id", &itlYD, nil, nil, ks, &elkPU)
+var soyLN = f("Name", &iLDAO, nil, nil, ks, &eoyLN)
+var si4XY = f("Hypothesis", &iaKgY, nil, nil, ks, &ei4XY)
+var sF10u = f("ConfigurationProfileId", &itlYD, nil, nil, ks, &eF10u)
+var s2EmO = f("EnvironmentId", &itlYD, nil, nil, ks, &e2EmO)
+var s1ZUx = f("FlagKey", &ioe1k, nil, nil, ks, &e1ZUx)
+var sCo12 = f("AudienceRule", &ij3m6, nil, nil, ks, &eCo12)
+var sDxtn = f("AudienceDescription", &iaKgY, nil, nil, ks, &eDxtn)
+var sXl4W = f("LaunchCriteria", &iaKgY, nil, nil, ks, &eXl4W)
+var sf1Mw = f("Treatments", &iN10g, &mN10g, nil, kL, &ef1Mw)
+var sGjlE = f("Control", &iHkBc, &mHkBc, nil, kT, &eGjlE)
+var sheT5 = s(&iheT5, &mheT5, nil, ke, &eheT5)
+var sb8Iu = f("ACTIVE", &pUnit, nil, nil, kT, &eb8Iu)
+var sO3Ew = f("IDLE", &pUnit, nil, nil, kT, &eO3Ew)
+var sudY2 = f("ARCHIVED", &pUnit, nil, nil, kT, &eudY2)
+var sVHzq = s(&iVHzq, &mVHzq, nil, kT, &eVHzq)
+var s9q7l = f("ApplicationId", &itlYD, nil, nil, ks, &e9q7l)
+var spJkY = f("Id", &itlYD, nil, nil, ks, &epJkY)
+var sfUvl = f("Name", &iLDAO, nil, nil, ks, &efUvl)
+var shfE8 = f("Hypothesis", &iaKgY, nil, nil, ks, &ehfE8)
+var sh4Rt = f("Status", &iheT5, &mheT5, nil, ke, &eh4Rt)
+var sOaeN = f("ConfigurationProfileId", &itlYD, nil, nil, ks, &eOaeN)
+var sCKdn = f("EnvironmentId", &itlYD, nil, nil, ks, &eCKdn)
+var s2n6D = f("FlagKey", &ioe1k, nil, nil, ks, &e2n6D)
+var s3hJw = f("CreatedAt", &iHA1M, nil, &t60, kt, &e3hJw)
+var spbsS = f("UpdatedAt", &iHA1M, nil, &t60, kt, &epbsS)
+var sHVcX = s(&iHVcX, &mHVcX, nil, kT, &eHVcX)
+var sJN8e = f("Description", &iaKgY, nil, nil, ks, &eJN8e)
+var snlLf = f("AssociatedDeployment", &ic9eP, nil, nil, ks, &enlLf)
+var sY2q2 = f("EventType", &iYiiA, &mYiiA, nil, ke, &eY2q2)
+var syr7l = f("OccurredAt", &iHA1M, nil, &t60, kt, &eyr7l)
+var spbGB = f("TriggeredBy", &ijIWA, &mjIWA, nil, ke, &epbGB)
+var sL5QF = f("ExposurePercentage", &iPKuj, nil, nil, kf, &eL5QF)
+var sEd2j = f("TreatmentOverrides", &ixd0a, &mxd0a, nil, kU, &eEd2j)
+var sFE97 = s(&iFE97, &mFE97, nil, kL, &eFE97)
+var s489N = f("member", &iHVcX, &mHVcX, nil, kT, &e489N)
+var sYiiA = s(&iYiiA, &mYiiA, nil, ke, &eYiiA)
+var sVuik = f("RUN_STARTED", &pUnit, nil, nil, kT, &eVuik)
+var sMBME = f("EXPOSURE_UPDATED", &pUnit, nil, nil, kT, &eMBME)
+var sfLNS = f("OVERRIDES_UPDATED", &pUnit, nil, nil, kT, &efLNS)
+var sV317 = f("RUN_STOPPED", &pUnit, nil, nil, kT, &eV317)
+var s1bwx = s(&i1bwx, &m1bwx, nil, kT, &e1bwx)
+var s62MC = f("ExecutiveSummary", &iaKgY, nil, nil, ks, &e62MC)
+var szhVc = f("ReasonsToLaunch", &iaKgY, nil, nil, ks, &ezhVc)
+var sn6fT = f("ReasonsNotToLaunch", &iaKgY, nil, nil, ks, &en6fT)
+var skZx0 = s(&ikZx0, &mkZx0, nil, ke, &ekZx0)
+var sNpLH = f("RUNNING", &pUnit, nil, nil, kT, &eNpLH)
+var s3Er3 = f("DONE", &pUnit, nil, nil, kT, &e3Er3)
+var siwoL = s(&iiwoL, &miwoL, nil, kT, &eiwoL)
+var s9Lam = f("ExperimentDefinitionId", &itlYD, nil, nil, ks, &e9Lam)
+var snazv = f("Run", &iaffA, nil, nil, ki, &enazv)
+var sdSrN = f("Description", &iaKgY, nil, nil, ks, &edSrN)
+var sYNaI = f("Status", &ikZx0, &mkZx0, nil, ke, &eYNaI)
+var sAa8B = f("StartedAt", &iHA1M, nil, &t60, kt, &eAa8B)
+var sU4pG = f("UpdatedAt", &iHA1M, nil, &t60, kt, &eU4pG)
+var sF9HD = f("EndedAt", &iHA1M, nil, &t60, kt, &eF9HD)
+var sdzP3 = s(&idzP3, &mdzP3, nil, kL, &edzP3)
+var sSaeg = f("member", &iiwoL, &miwoL, nil, kT, &eSaeg)
+var spbtR = s(&ipbtR, &mpbtR, nil, kL, &epbtR)
+var sUlJM = f("member", &iivZ8, &mivZ8, nil, kT, &eUlJM)
+var sivZ8 = s(&iivZ8, &mivZ8, nil, kT, &eivZ8)
+var sk3Dk = f("Id", &igsCd, nil, nil, ks, &ek3Dk)
+var sxbo0 = f("ExtensionArn", &ic9eP, nil, nil, ks, &exbo0)
+var sGg4F = f("ResourceArn", &ic9eP, nil, nil, ks, &eGg4F)
+var sM1Lr = s(&iM1Lr, nil, nil, ks, &eM1Lr)
+var sYBGd = s(&iYBGd, &mYBGd, nil, kL, &eYBGd)
+var sOASj = f("member", &it1pI, &mt1pI, nil, kT, &eOASj)
+var st1pI = s(&it1pI, &mt1pI, nil, kT, &et1pI)
+var sJOpE = f("Id", &itlYD, nil, nil, ks, &eJOpE)
+var sKvob = f("Name", &iLDAO, nil, nil, ks, &eKvob)
+var sXFEJ = f("VersionNumber", &iaffA, nil, nil, ki, &eXFEJ)
+var seTsm = f("Arn", &ic9eP, nil, nil, ks, &eeTsm)
+var ss1pe = f("Description", &iaKgY, nil, nil, ks, &es1pe)
+var soe1k = s(&ioe1k, nil, nil, ks, &eoe1k)
+var sg5y5 = s(&ig5y5, &mg5y5, nil, kT, &eg5y5)
+var soqnL = f("Enabled", &iQ92R, nil, nil, kz, &eoqnL)
+var sg4FM = f("AttributeValues", &i0ehw, &m0ehw, nil, kM, &eg4FM)
+var sCA4B = s(&iCA4B, nil, nil, kf, &eCA4B)
+var sycBp = s(&iycBp, nil, nil, kf, &eycBp)
+var sFbCU = s(&iFbCU, &mFbCU, nil, ke, &eFbCU)
+var sYlYb = f("LINEAR", &pUnit, nil, nil, kT, &eYlYb)
+var sFWeI = f("EXPONENTIAL", &pUnit, nil, nil, kT, &eFWeI)
+var sI4Jg = s(&iI4Jg, &mI4Jg, nil, kT, &eI4Jg)
+var sit55 = f("ApplicationId", &itlYD, nil, nil, ks, &eit55)
+var sBmfX = f("ConfigurationProfileId", &itlYD, nil, nil, ks, &eBmfX)
+var s4APW = f("VersionNumber", &iaffA, nil, nil, ki, &e4APW)
+var sCyPK = f("Description", &iaKgY, nil, nil, ks, &eCyPK)
+var sMM9Z = f("ContentType", &iSnn2, nil, nil, ks, &eMM9Z)
+var sxgbZ = f("VersionLabel", &i40G6, nil, nil, ks, &exgbZ)
+var sjwRZ = f("KmsKeyArn", &ic9eP, nil, nil, ks, &ejwRZ)
+var s8IcA = s(&i8IcA, &m8IcA, nil, kL, &e8IcA)
+var sDJmh = f("member", &iI4Jg, &mI4Jg, nil, kT, &eDJmh)
+var stlYD = s(&itlYD, nil, nil, ks, &etlYD)
+var sgsCd = s(&igsCd, nil, nil, ks, &egsCd)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sw1MU = s(&iw1MU, &mw1MU, &t62, kT, &ew1MU)
+var svx6u = f("Message", &iLdlk, nil, nil, ks, &evx6u)
+var sw3I6 = s(&iw3I6, &mw3I6, nil, kT, &ew3I6)
+var sgHjt = f("Constraint", &iLdlk, nil, nil, ks, &egHjt)
+var sIpng = f("Location", &iLdlk, nil, nil, ks, &eIpng)
+var spuTR = f("Reason", &iLdlk, nil, nil, ks, &epuTR)
+var sEcHP = f("Type", &iLdlk, nil, nil, ks, &eEcHP)
+var siVXQ = f("Value", &iLdlk, nil, nil, ks, &eiVXQ)
+var s9aPF = s(&i9aPF, &m9aPF, nil, kL, &e9aPF)
+var sWQL7 = f("member", &iw3I6, &mw3I6, nil, kT, &eWQL7)
+var sHA1M = s(&iHA1M, nil, &t63, kt, &eHA1M)
+var sBctP = s(&iBctP, nil, nil, ks, &eBctP)
+var sPhlH = s(&iPhlH, nil, nil, ks, &ePhlH)
+var sgkP4 = s(&igkP4, nil, nil, ks, &egkP4)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sOzxN = s(&iOzxN, nil, nil, ki, &eOzxN)
+var sdGWG = s(&idGWG, &mdGWG, nil, kT, &edGWG)
+var sGsU7 = f("AlarmArn", &iPi48, nil, nil, ks, &eGsU7)
+var sDKhZ = f("AlarmRoleArn", &iRsV6, nil, nil, ks, &eDKhZ)
+var srykF = s(&irykF, &mrykF, nil, kL, &erykF)
+var sz24s = f("member", &idGWG, &mdGWG, nil, kT, &ez24s)
+var sLDAO = s(&iLDAO, nil, nil, ks, &eLDAO)
+var s3ri9 = s(&i3ri9, nil, nil, ks, &e3ri9)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sPKuj = s(&iPKuj, nil, nil, kf, &ePKuj)
+var sirF3 = s(&iirF3, &mirF3, nil, kL, &eirF3)
+var s165j = f("member", &iy7ad, nil, nil, kx, &e165j)
+var sv6mh = s(&iv6mh, &mv6mh, nil, kT, &ev6mh)
+var sDf3G = f("Description", &iaKgY, nil, nil, ks, &eDf3G)
+var sKNUt = f("Required", &iQ92R, nil, nil, kz, &eKNUt)
+var stii9 = f("Dynamic", &iQ92R, nil, nil, kz, &etii9)
+var siH6J = s(&iiH6J, &miH6J, nil, kM, &eiH6J)
+var siTjx = f("key", &iM1Lr, nil, nil, ks, &eiTjx)
+var sCj7J = f("value", &iv6mh, &mv6mh, nil, kT, &eCj7J)
+var shJbU = s(&ihJbU, &mhJbU, nil, kM, &ehJbU)
+var sfEir = f("key", &iM1Lr, nil, nil, ks, &efEir)
+var se7wK = f("value", &iPi48, nil, nil, ks, &ee7wK)
+var sBUyw = s(&iBUyw, &mBUyw, &t64, kT, &eBUyw)
+var sCiZ8 = f("Message", &iLdlk, nil, nil, ks, &eCiZ8)
+var smeis = f("Measure", &ifJgH, &mfJgH, nil, ke, &emeis)
+var scSzb = f("Limit", &iCA4B, nil, nil, kf, &ecSzb)
+var s7sYR = f("Size", &iCA4B, nil, nil, kf, &e7sYR)
+var sPEzu = s(&iPEzu, nil, nil, kf, &ePEzu)
+var s3j1L = s(&i3j1L, nil, nil, ki, &e3j1L)
+var shGE8 = s(&ihGE8, nil, nil, ks, &ehGE8)
+var sUCQv = s(&iUCQv, &mUCQv, nil, ke, &eUCQv)
+var sMN7i = f("NONE", &pUnit, nil, nil, kT, &eMN7i)
+var spDpw = f("SSM_DOCUMENT", &pUnit, nil, nil, kT, &epDpw)
+var svunP = s(&ivunP, &mvunP, &t65, kT, &evunP)
+var sYgrR = f("Message", &iLdlk, nil, nil, ks, &eYgrR)
+var ske6S = f("ResourceName", &iLdlk, nil, nil, ks, &eke6S)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var sj3m6 = s(&ij3m6, nil, nil, ks, &ej3m6)
+var s0a0b = s(&i0a0b, &m0a0b, &t66, kT, &e0a0b)
+var sCqnO = f("Message", &iLdlk, nil, nil, ks, &eCqnO)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &iRIec, nil, nil, ks, &eC1Gl)
+var sPxZU = s(&iPxZU, nil, &t58, ks, &ePxZU)
+var sPi48 = s(&iPi48, nil, nil, ks, &ePi48)
+var sSnn2 = s(&iSnn2, nil, nil, ks, &eSnn2)
+var s4jkk = s(&i4jkk, nil, nil, ks, &e4jkk)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sHkBc = s(&iHkBc, &mHkBc, nil, kT, &eHkBc)
+var sFBBN = f("Key", &iQWOS, nil, nil, ks, &eFBBN)
+var s3475 = f("Weight", &idQlv, nil, nil, kf, &e3475)
+var sZqNj = f("Description", &iaKgY, nil, nil, ks, &eZqNj)
+var sDCg1 = f("FlagValue", &ig5y5, &mg5y5, nil, kT, &eDCg1)
+var smRZ8 = s(&imRZ8, &mmRZ8, nil, kT, &emRZ8)
+var s7TAj = f("Weight", &idQlv, nil, nil, kf, &e7TAj)
+var sOg9B = f("Description", &iaKgY, nil, nil, ks, &eOg9B)
+var shyTw = f("FlagValue", &ig5y5, &mg5y5, nil, kT, &ehyTw)
+var sKY7W = s(&iKY7W, &mKY7W, nil, kL, &eKY7W)
+var sL8br = f("member", &imRZ8, &mmRZ8, nil, kT, &eL8br)
+var sQWOS = s(&iQWOS, nil, nil, ks, &eQWOS)
+var sN10g = s(&iN10g, &mN10g, nil, kL, &eN10g)
+var snj57 = f("member", &iHkBc, &mHkBc, nil, kT, &enj57)
+var sEVAy = s(&iEVAy, &mEVAy, nil, kM, &eEVAy)
+var szBOM = f("key", &iD6Hj, nil, nil, ks, &ezBOM)
+var s63MY = f("value", &iQWOS, nil, nil, ks, &e63MY)
+var sxd0a = s(&ixd0a, &mxd0a, nil, kU, &exd0a)
+var s15Bz = f("Inline", &iEVAy, &mEVAy, nil, kM, &e15Bz)
+var sjIWA = s(&ijIWA, &mjIWA, nil, ke, &ejIWA)
+var sCSew = f("USER", &pUnit, nil, nil, kT, &eCSew)
+var s0Ycy = f("APPCONFIG", &pUnit, nil, nil, kT, &e0Ycy)
+var s4gPJ = f("CLOUDWATCH_ALARM", &pUnit, nil, nil, kT, &e4gPJ)
+var sh7pT = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &eh7pT)
+var s2NH3 = s(&i2NH3, nil, nil, ks, &e2NH3)
+var sMhH3 = s(&iMhH3, &mMhH3, nil, kT, &eMhH3)
+var s7lFP = f("Type", &iygL3, &mygL3, nil, ke, &e7lFP)
+var sIKzw = f("Content", &iPxZU, nil, &t61, ks, &eIKzw)
+var sOKFW = s(&iOKFW, &mOKFW, nil, kL, &eOKFW)
+var sHiM3 = f("member", &iMhH3, &mMhH3, nil, kT, &eHiM3)
+var sygL3 = s(&iygL3, &mygL3, nil, ke, &eygL3)
+var staGy = f("JSON_SCHEMA", &pUnit, nil, nil, kT, &etaGy)
+var sAdep = f("LAMBDA", &pUnit, nil, nil, kT, &eAdep)
+var st7F6 = s(&it7F6, &mt7F6, nil, kL, &et7F6)
+var sm2ja = f("member", &iygL3, &mygL3, nil, ke, &em2ja)
+var sk4ED = s(&ik4ED, &mk4ED, nil, kT, &ek4ED)
+var sqfqI = f("Enabled", &iQ92R, nil, nil, kz, &eqfqI)
+var so6Dg = s(&io6Dg, nil, nil, ks, &eo6Dg)
+var s40G6 = s(&i40G6, nil, nil, ks, &e40G6)
+var sdQlv = s(&idQlv, nil, nil, kf, &edQlv)
+var sxtqj = s(&ixtqj, &mxtqj, nil, kT, &extqj)
+var skDP8 = f("Name", &iLDAO, nil, nil, ks, &ekDP8)
+var sRyc0 = f("Description", &iaKgY, nil, nil, ks, &eRyc0)
+var sE8FS = f("Tags", &i3suJ, &m3suJ, nil, kM, &eE8FS)
+var sYlf3 = s(&iYlf3, &mYlf3, nil, kT, &eYlf3)
+var s7rsV = f("ApplicationId", &iLDAO, nil, &t67, ks, &e7rsV)
+var syDoE = f("Name", &igkP4, nil, nil, ks, &eyDoE)
+var sWMJy = f("Description", &iaKgY, nil, nil, ks, &eWMJy)
+var s5PPe = f("LocationUri", &i2NH3, nil, nil, ks, &e5PPe)
+var s7p5q = f("RetrievalRoleArn", &iRsV6, nil, nil, ks, &e7p5q)
+var scAgv = f("Validators", &iOKFW, &mOKFW, nil, kL, &ecAgv)
+var sWXkE = f("Tags", &i3suJ, &m3suJ, nil, kM, &eWXkE)
+var svdZg = f("Type", &ibzOH, nil, nil, ks, &evdZg)
+var snSEh = f("KmsKeyIdentifier", &iBctP, nil, nil, ks, &enSEh)
+var sXFL2 = s(&iXFL2, &mXFL2, nil, kT, &eXFL2)
+var stwB1 = f("ApplicationId", &itlYD, nil, nil, ks, &etwB1)
+var sM01Z = f("Id", &itlYD, nil, nil, ks, &eM01Z)
+var s3Q3H = f("Name", &igkP4, nil, nil, ks, &e3Q3H)
+var s3EEP = f("Description", &iaKgY, nil, nil, ks, &e3EEP)
+var sZ42a = f("LocationUri", &i2NH3, nil, nil, ks, &eZ42a)
+var sXfvZ = f("RetrievalRoleArn", &iRsV6, nil, nil, ks, &eXfvZ)
+var sE6hX = f("Validators", &iOKFW, &mOKFW, nil, kL, &eE6hX)
+var swETT = f("Type", &ibzOH, nil, nil, ks, &ewETT)
+var sVIY5 = f("KmsKeyArn", &ic9eP, nil, nil, ks, &eVIY5)
+var sFq1G = f("KmsKeyIdentifier", &iBctP, nil, nil, ks, &eFq1G)
+var sHyv7 = s(&iHyv7, &mHyv7, nil, kT, &eHyv7)
+var s9OaV = f("Name", &iLDAO, nil, nil, ks, &e9OaV)
+var syqT4 = f("Description", &iaKgY, nil, nil, ks, &eyqT4)
+var s4Zyi = f("DeploymentDurationInMinutes", &iOzxN, nil, nil, ki, &e4Zyi)
+var sCeK3 = f("FinalBakeTimeInMinutes", &iOzxN, nil, nil, ki, &eCeK3)
+var sk7Zh = f("GrowthFactor", &iycBp, nil, nil, kf, &ek7Zh)
+var sBrqP = f("GrowthType", &iFbCU, &mFbCU, nil, ke, &eBrqP)
+var sJ3jO = f("ReplicateTo", &iUCQv, &mUCQv, nil, ke, &eJ3jO)
+var ssHkO = f("Tags", &i3suJ, &m3suJ, nil, kM, &esHkO)
+var s2igb = s(&i2igb, &m2igb, nil, kT, &e2igb)
+var sxmBM = f("ApplicationId", &iLDAO, nil, &t67, ks, &exmBM)
+var skA7y = f("Name", &iLDAO, nil, nil, ks, &ekA7y)
+var sj9gG = f("Description", &iaKgY, nil, nil, ks, &ej9gG)
+var sFD8m = f("Monitors", &irykF, &mrykF, nil, kL, &eFD8m)
+var sNyBY = f("Tags", &i3suJ, &m3suJ, nil, kM, &eNyBY)
+var sV2UY = s(&iV2UY, &mV2UY, nil, kT, &eV2UY)
+var sufpS = f("ApplicationIdentifier", &igsCd, nil, &t67, ks, &eufpS)
+var sKbh2 = f("Name", &i3ri9, nil, nil, ks, &eKbh2)
+var shznC = f("ConfigurationProfileIdentifier", &igsCd, nil, nil, ks, &ehznC)
+var ssGGn = f("EnvironmentIdentifier", &igsCd, nil, nil, ks, &esGGn)
+var stxdX = f("FlagKey", &ioe1k, nil, nil, ks, &etxdX)
+var skTtz = f("Treatments", &iKY7W, &mKY7W, nil, kL, &ekTtz)
+var sQ7b6 = f("Control", &imRZ8, &mmRZ8, nil, kT, &eQ7b6)
+var sB0qO = f("AudienceRule", &ij3m6, nil, nil, ks, &eB0qO)
+var sf3WI = f("Hypothesis", &iaKgY, nil, nil, ks, &ef3WI)
+var sSh80 = f("AudienceDescription", &iaKgY, nil, nil, ks, &eSh80)
+var sfprE = f("LaunchCriteria", &iaKgY, nil, nil, ks, &efprE)
+var sKdLQ = f("Tags", &i3suJ, &m3suJ, nil, kM, &eKdLQ)
+var sobQj = s(&iobQj, &mobQj, nil, kT, &eobQj)
+var sVQ1W = f("ApplicationId", &itlYD, nil, nil, ks, &eVQ1W)
+var saAhN = f("Id", &itlYD, nil, nil, ks, &eaAhN)
+var s7C1Y = f("Name", &iLDAO, nil, nil, ks, &e7C1Y)
+var shIJm = f("Hypothesis", &iaKgY, nil, nil, ks, &ehIJm)
+var sDZcQ = f("Status", &iheT5, &mheT5, nil, ke, &eDZcQ)
+var sYkbE = f("ConfigurationProfileId", &itlYD, nil, nil, ks, &eYkbE)
+var sG42V = f("EnvironmentId", &itlYD, nil, nil, ks, &eG42V)
+var sBREE = f("FlagKey", &ioe1k, nil, nil, ks, &eBREE)
+var s0eH2 = f("AudienceRule", &ij3m6, nil, nil, ks, &e0eH2)
+var s4CjY = f("AudienceDescription", &iaKgY, nil, nil, ks, &e4CjY)
+var szNJB = f("LaunchCriteria", &iaKgY, nil, nil, ks, &ezNJB)
+var syToi = f("Treatments", &iN10g, &mN10g, nil, kL, &eyToi)
+var stwIn = f("Control", &iHkBc, &mHkBc, nil, kT, &etwIn)
+var skXd1 = f("CreatedAt", &iHA1M, nil, &t60, kt, &ekXd1)
+var sdJxl = f("UpdatedAt", &iHA1M, nil, &t60, kt, &edJxl)
+var sQv7a = f("KmsKeyIdentifier", &iBctP, nil, nil, ks, &eQv7a)
+var sP74z = s(&iP74z, &mP74z, nil, kT, &eP74z)
+var sVugn = f("ExtensionIdentifier", &igsCd, nil, nil, ks, &eVugn)
+var sRVJL = f("ExtensionVersionNumber", &iaffA, nil, nil, ki, &eRVJL)
+var sLL27 = f("ResourceIdentifier", &igsCd, nil, nil, ks, &eLL27)
+var sMyrn = f("Parameters", &ihJbU, &mhJbU, nil, kM, &eMyrn)
+var sfXbt = f("Tags", &i3suJ, &m3suJ, nil, kM, &efXbt)
+var sEXp8 = s(&iEXp8, &mEXp8, nil, kT, &eEXp8)
+var sePQ6 = f("Id", &igsCd, nil, nil, ks, &eePQ6)
+var sNi8q = f("ExtensionArn", &ic9eP, nil, nil, ks, &eNi8q)
+var sKQxj = f("ResourceArn", &ic9eP, nil, nil, ks, &eKQxj)
+var sE108 = f("Arn", &ic9eP, nil, nil, ks, &eE108)
+var sKEG9 = f("Parameters", &ihJbU, &mhJbU, nil, kM, &eKEG9)
+var sI1yk = f("ExtensionVersionNumber", &iaffA, nil, nil, ki, &eI1yk)
+var sPB9U = s(&iPB9U, &mPB9U, nil, kT, &ePB9U)
+var sB6Ny = f("Name", &iM1Lr, nil, nil, ks, &eB6Ny)
+var s9jQc = f("Description", &iaKgY, nil, nil, ks, &e9jQc)
+var sUksk = f("Actions", &ixuAF, &mxuAF, nil, kM, &eUksk)
+var sGdbB = f("Parameters", &iiH6J, &miH6J, nil, kM, &eGdbB)
+var smvjO = f("Tags", &i3suJ, &m3suJ, nil, kM, &emvjO)
+var sckxp = f("LatestVersionNumber", &iaffA, nil, &t68, ki, &eckxp)
+var s3hAU = s(&i3hAU, &m3hAU, nil, kT, &e3hAU)
+var sfETu = f("Id", &itlYD, nil, nil, ks, &efETu)
+var svTHS = f("Name", &iLDAO, nil, nil, ks, &evTHS)
+var sI41r = f("VersionNumber", &iaffA, nil, nil, ki, &eI41r)
+var spkac = f("Arn", &ic9eP, nil, nil, ks, &epkac)
+var spxGz = f("Description", &iaKgY, nil, nil, ks, &epxGz)
+var s0pqZ = f("Actions", &ixuAF, &mxuAF, nil, kM, &e0pqZ)
+var sk3vN = f("Parameters", &iiH6J, &miH6J, nil, kM, &ek3vN)
+var sdCnX = s(&idCnX, &mdCnX, nil, kT, &edCnX)
+var s7V1X = f("ApplicationId", &iLDAO, nil, &t67, ks, &e7V1X)
+var sRMm6 = f("ConfigurationProfileId", &igkP4, nil, &t67, ks, &eRMm6)
+var sOYXB = f("Description", &iaKgY, nil, &t69, ks, &eOYXB)
+var sQMDr = f("Content", &iI5ZS, nil, &t70, kb, &eQMDr)
+var sCZtf = f("ContentType", &iSnn2, nil, &t71, ks, &eCZtf)
+var sVxEg = f("LatestVersionNumber", &iaffA, nil, &t68, ki, &eVxEg)
+var seQJv = f("VersionLabel", &i40G6, nil, &t72, ks, &eeQJv)
+var sNtiI = s(&iNtiI, &mNtiI, nil, kT, &eNtiI)
+var s1aQI = f("ApplicationId", &itlYD, nil, &t73, ks, &e1aQI)
+var sQmKS = f("ConfigurationProfileId", &itlYD, nil, &t74, ks, &eQmKS)
+var smAc2 = f("VersionNumber", &iaffA, nil, &t75, ki, &emAc2)
+var syFFM = f("Description", &iaKgY, nil, &t69, ks, &eyFFM)
+var s1aM0 = f("Content", &iI5ZS, nil, &t70, kb, &e1aM0)
+var sJ52T = f("ContentType", &iSnn2, nil, &t71, ks, &eJ52T)
+var ssqRk = f("VersionLabel", &i40G6, nil, &t72, ks, &esqRk)
+var slROr = f("KmsKeyArn", &ic9eP, nil, &t76, ks, &elROr)
+var sU60K = s(&iU60K, &mU60K, nil, kT, &eU60K)
+var scR66 = f("ApplicationId", &iLDAO, nil, &t67, ks, &ecR66)
+var syLZJ = s(&iyLZJ, &myLZJ, nil, kT, &eyLZJ)
+var swsBR = f("ApplicationId", &iLDAO, nil, &t67, ks, &ewsBR)
+var skxRL = f("ConfigurationProfileId", &igkP4, nil, &t67, ks, &ekxRL)
+var sMbgd = f("DeletionProtectionCheck", &iS0GE, &mS0GE, &t77, ke, &eMbgd)
+var sR9qN = s(&iR9qN, &mR9qN, nil, kT, &eR9qN)
+var szqpx = f("DeploymentStrategyId", &iQbrM, nil, &t67, ks, &ezqpx)
+var sNATt = s(&iNATt, &mNATt, nil, kT, &eNATt)
+var sWeQe = f("EnvironmentId", &iLDAO, nil, &t67, ks, &eWeQe)
+var sVgRQ = f("ApplicationId", &iLDAO, nil, &t67, ks, &eVgRQ)
+var sTBf2 = f("DeletionProtectionCheck", &iS0GE, &mS0GE, &t77, ke, &eTBf2)
+var ssd6G = s(&isd6G, &msd6G, nil, kT, &esd6G)
+var swnaz = f("ApplicationIdentifier", &igsCd, nil, &t67, ks, &ewnaz)
+var sCf6p = f("ExperimentDefinitionIdentifier", &igsCd, nil, &t67, ks, &eCf6p)
+var sSMTA = f("DeleteType", &icT9g, &mcT9g, &t78, ke, &eSMTA)
+var sEnEw = s(&iEnEw, &mEnEw, nil, kT, &eEnEw)
+var sCpqR = f("ExtensionAssociationId", &itlYD, nil, &t67, ks, &eCpqR)
+var slnO9 = s(&ilnO9, &mlnO9, nil, kT, &elnO9)
+var s8mBd = f("ExtensionIdentifier", &igsCd, nil, &t67, ks, &e8mBd)
+var s08TU = f("VersionNumber", &iaffA, nil, &t79, ki, &e08TU)
+var so4Ei = s(&io4Ei, &mo4Ei, nil, kT, &eo4Ei)
+var spv46 = f("ApplicationId", &iLDAO, nil, &t67, ks, &epv46)
+var s6DdN = f("ConfigurationProfileId", &igkP4, nil, &t67, ks, &e6DdN)
+var sk3aZ = f("VersionNumber", &iaffA, nil, &t67, ki, &ek3aZ)
+var s56yS = s(&i56yS, &m56yS, nil, kT, &e56yS)
+var smX5Q = f("DeletionProtection", &iXy09, &mXy09, nil, kT, &emX5Q)
+var sdzPC = f("VendedMetrics", &ik4ED, &mk4ED, nil, kT, &edzPC)
+var sOhYn = s(&iOhYn, &mOhYn, nil, kT, &eOhYn)
+var s3dsI = f("ApplicationId", &iLDAO, nil, &t67, ks, &e3dsI)
+var sWLL7 = s(&iWLL7, &mWLL7, nil, kT, &eWLL7)
+var sP280 = f("Application", &i4jkk, nil, &t67, ks, &eP280)
+var sZPIm = f("Environment", &i4jkk, nil, &t67, ks, &eZPIm)
+var sJRE3 = f("Configuration", &i4jkk, nil, &t67, ks, &eJRE3)
+var svzz8 = f("ClientId", &i4jkk, nil, &t80, ks, &evzz8)
+var s4GNr = f("ClientConfigurationVersion", &io6Dg, nil, &t81, ks, &e4GNr)
+var s50Se = s(&i50Se, &m50Se, nil, kT, &e50Se)
+var stt20 = f("Content", &iI5ZS, nil, &t70, kb, &ett20)
+var s3Q01 = f("ConfigurationVersion", &io6Dg, nil, &t82, ks, &e3Q01)
+var sJcvU = f("ContentType", &iLdlk, nil, &t71, ks, &eJcvU)
+var sUV6Q = s(&iUV6Q, &mUV6Q, nil, kT, &eUV6Q)
+var shR1j = f("ApplicationId", &iLDAO, nil, &t67, ks, &ehR1j)
+var sfHjh = f("ConfigurationProfileId", &igkP4, nil, &t67, ks, &efHjh)
+var sdSZ5 = s(&idSZ5, &mdSZ5, nil, kT, &edSZ5)
+var szias = f("ApplicationId", &iLDAO, nil, &t67, ks, &ezias)
+var swxBw = f("EnvironmentId", &iLDAO, nil, &t67, ks, &ewxBw)
+var sZdEi = f("DeploymentNumber", &iaffA, nil, &t67, ki, &eZdEi)
+var sIRM9 = s(&iIRM9, &mIRM9, nil, kT, &eIRM9)
+var sPOos = f("ApplicationId", &itlYD, nil, nil, ks, &ePOos)
+var sdXAN = f("EnvironmentId", &itlYD, nil, nil, ks, &edXAN)
+var s9fwx = f("DeploymentStrategyId", &itlYD, nil, nil, ks, &e9fwx)
+var sFfb0 = f("ConfigurationProfileId", &itlYD, nil, nil, ks, &eFfb0)
+var seyY3 = f("DeploymentNumber", &iaffA, nil, nil, ki, &eeyY3)
+var sAUFu = f("ConfigurationName", &iLDAO, nil, nil, ks, &eAUFu)
+var sC6OK = f("ConfigurationLocationUri", &i2NH3, nil, nil, ks, &eC6OK)
+var s4Ftn = f("ConfigurationVersion", &io6Dg, nil, nil, ks, &e4Ftn)
+var sFEOA = f("Description", &iaKgY, nil, nil, ks, &eFEOA)
+var s6n8t = f("DeploymentDurationInMinutes", &iOzxN, nil, nil, ki, &e6n8t)
+var snbL2 = f("GrowthType", &iFbCU, &mFbCU, nil, ke, &enbL2)
+var smbcV = f("GrowthFactor", &iPEzu, nil, nil, kf, &embcV)
+var sTgwX = f("FinalBakeTimeInMinutes", &iOzxN, nil, nil, ki, &eTgwX)
+var s19Qq = f("State", &iFxBm, &mFxBm, nil, ke, &e19Qq)
+var sUbqG = f("EventLog", &ihma1, &mhma1, nil, kL, &eUbqG)
+var sHUXO = f("PercentageComplete", &iPEzu, nil, nil, kf, &eHUXO)
+var s1oL9 = f("StartedAt", &iHA1M, nil, &t60, kt, &e1oL9)
+var sR7fI = f("CompletedAt", &iHA1M, nil, &t60, kt, &eR7fI)
+var s7E9l = f("AppliedExtensions", &isLSO, &msLSO, nil, kL, &e7E9l)
+var swzXH = f("KmsKeyArn", &ic9eP, nil, nil, ks, &ewzXH)
+var sA48v = f("KmsKeyIdentifier", &iBctP, nil, nil, ks, &eA48v)
+var ssjH5 = f("VersionLabel", &i40G6, nil, nil, ks, &esjH5)
+var sikug = s(&iikug, &mikug, nil, kT, &eikug)
+var syLJb = f("DeploymentStrategyId", &iQbrM, nil, &t67, ks, &eyLJb)
+var s2a79 = s(&i2a79, &m2a79, nil, kT, &e2a79)
+var snLX1 = f("ApplicationId", &iLDAO, nil, &t67, ks, &enLX1)
+var syabf = f("EnvironmentId", &iLDAO, nil, &t67, ks, &eyabf)
+var sU46T = s(&iU46T, &mU46T, nil, kT, &eU46T)
+var sk2DY = f("ApplicationIdentifier", &igsCd, nil, &t67, ks, &ek2DY)
+var sNmKM = f("ExperimentDefinitionIdentifier", &igsCd, nil, &t67, ks, &eNmKM)
+var sHy9f = s(&iHy9f, &mHy9f, nil, kT, &eHy9f)
+var sp13Z = f("ApplicationIdentifier", &igsCd, nil, &t67, ks, &ep13Z)
+var sehXO = f("ExperimentDefinitionIdentifier", &igsCd, nil, &t67, ks, &eehXO)
+var szWdd = f("Run", &i3j1L, nil, &t67, ki, &ezWdd)
+var sZSle = s(&iZSle, &mZSle, nil, kT, &eZSle)
+var sovRN = f("ApplicationId", &itlYD, nil, nil, ks, &eovRN)
+var sZWSc = f("ExperimentDefinitionId", &itlYD, nil, nil, ks, &eZWSc)
+var s37vi = f("Run", &iaffA, nil, nil, ki, &e37vi)
+var sXejh = f("Description", &iaKgY, nil, nil, ks, &eXejh)
+var sWecX = f("Status", &ikZx0, &mkZx0, nil, ke, &eWecX)
+var s7Auh = f("ExposurePercentage", &iPKuj, nil, nil, kf, &e7Auh)
+var sgRvG = f("TreatmentOverrides", &ixd0a, &mxd0a, nil, kU, &egRvG)
+var sTEqk = f("Result", &i1bwx, &m1bwx, nil, kT, &eTEqk)
+var sy6Dc = f("StartedAt", &iHA1M, nil, &t60, kt, &ey6Dc)
+var swTEg = f("UpdatedAt", &iHA1M, nil, &t60, kt, &ewTEg)
+var sP5d8 = f("EndedAt", &iHA1M, nil, &t60, kt, &eP5d8)
+var sdUJJ = f("ExperimentDefinitionSnapshot", &iU7Zr, &mU7Zr, nil, kT, &edUJJ)
+var skYRn = s(&ikYRn, &mkYRn, nil, kT, &ekYRn)
+var sLUxd = f("ExtensionAssociationId", &itlYD, nil, &t67, ks, &eLUxd)
+var sl8Wc = s(&il8Wc, &ml8Wc, nil, kT, &el8Wc)
+var sWUYX = f("ExtensionIdentifier", &igsCd, nil, &t67, ks, &eWUYX)
+var su2uz = f("VersionNumber", &iaffA, nil, &t83, ki, &eu2uz)
+var souFd = s(&iouFd, &mouFd, nil, kT, &eouFd)
+var sNRCK = f("ApplicationId", &iLDAO, nil, &t67, ks, &eNRCK)
+var sfrUb = f("ConfigurationProfileId", &igkP4, nil, &t67, ks, &efrUb)
+var sM8sH = f("VersionNumber", &iaffA, nil, &t67, ki, &eM8sH)
+var slCNQ = s(&ilCNQ, &mlCNQ, nil, kT, &elCNQ)
+var seCXC = f("MaxResults", &iXYwW, nil, &t84, ki, &eeCXC)
+var sCqVT = f("NextToken", &iEW8R, nil, &t85, ks, &eCqVT)
+var swCQN = s(&iwCQN, &mwCQN, nil, kT, &ewCQN)
+var s6JpT = f("Items", &izHcs, &mzHcs, nil, kL, &e6JpT)
+var siQ3P = f("NextToken", &iEW8R, nil, nil, ks, &eiQ3P)
+var sQtna = s(&iQtna, &mQtna, nil, kT, &eQtna)
+var sY2ck = f("ApplicationId", &iLDAO, nil, &t67, ks, &eY2ck)
+var sgju9 = f("MaxResults", &iXYwW, nil, &t84, ki, &egju9)
+var swma9 = f("NextToken", &iEW8R, nil, &t85, ks, &ewma9)
+var sfWv1 = f("Type", &ibzOH, nil, &t86, ks, &efWv1)
+var skdRL = s(&ikdRL, &mkdRL, nil, kT, &ekdRL)
+var sGYgP = f("Items", &ityNe, &mtyNe, nil, kL, &eGYgP)
+var sPBA9 = f("NextToken", &iEW8R, nil, nil, ks, &ePBA9)
+var sdNtZ = s(&idNtZ, &mdNtZ, nil, kT, &edNtZ)
+var sHzoJ = f("ApplicationId", &iLDAO, nil, &t67, ks, &eHzoJ)
+var syH8g = f("EnvironmentId", &iLDAO, nil, &t67, ks, &eyH8g)
+var slQZ5 = f("MaxResults", &iXYwW, nil, &t84, ki, &elQZ5)
+var sLRZw = f("NextToken", &iEW8R, nil, &t85, ks, &eLRZw)
+var soHpw = s(&ioHpw, &moHpw, nil, kT, &eoHpw)
+var sqDKG = f("Items", &inttY, &mnttY, nil, kL, &eqDKG)
+var ska6X = f("NextToken", &iEW8R, nil, nil, ks, &eka6X)
+var sVlpJ = s(&iVlpJ, &mVlpJ, nil, kT, &eVlpJ)
+var sAc2U = f("MaxResults", &iXYwW, nil, &t84, ki, &eAc2U)
+var sEt81 = f("NextToken", &iEW8R, nil, &t85, ks, &eEt81)
+var sEt8R = s(&iEt8R, &mEt8R, nil, kT, &eEt8R)
+var sNpsc = f("Items", &iY79t, &mY79t, nil, kL, &eNpsc)
+var s0jvc = f("NextToken", &iEW8R, nil, nil, ks, &e0jvc)
+var snBNF = s(&inBNF, &mnBNF, nil, kT, &enBNF)
+var sTcLW = f("ApplicationId", &iLDAO, nil, &t67, ks, &eTcLW)
+var sHhLX = f("MaxResults", &iXYwW, nil, &t84, ki, &eHhLX)
+var s4LDW = f("NextToken", &iEW8R, nil, &t85, ks, &e4LDW)
+var soTOm = s(&ioTOm, &moTOm, nil, kT, &eoTOm)
+var sL5iX = f("Items", &i1XVE, &m1XVE, nil, kL, &eL5iX)
+var sRKAn = f("NextToken", &iEW8R, nil, nil, ks, &eRKAn)
+var saSpG = s(&iaSpG, &maSpG, nil, kT, &eaSpG)
+var sAWBs = f("ApplicationIdentifier", &igsCd, nil, &t87, ks, &eAWBs)
+var s14gl = f("ConfigurationProfileIdentifier", &igsCd, nil, &t88, ks, &e14gl)
+var sDI7Q = f("EnvironmentIdentifier", &igsCd, nil, &t89, ks, &eDI7Q)
+var surEQ = f("Status", &iheT5, &mheT5, &t90, ke, &eurEQ)
+var s06aS = f("MaxResults", &iXYwW, nil, &t84, ki, &e06aS)
+var sNjRI = f("NextToken", &iEW8R, nil, &t85, ks, &eNjRI)
+var sRH2U = s(&iRH2U, &mRH2U, nil, kT, &eRH2U)
+var somDp = f("Items", &iyHDU, &myHDU, nil, kL, &eomDp)
+var sgKIB = f("NextToken", &iEW8R, nil, nil, ks, &egKIB)
+var sEWbO = s(&iEWbO, &mEWbO, nil, kT, &eEWbO)
+var smmR7 = f("ApplicationIdentifier", &igsCd, nil, &t67, ks, &emmR7)
+var skVTJ = f("ExperimentDefinitionIdentifier", &igsCd, nil, &t67, ks, &ekVTJ)
+var sQrKB = f("Run", &i3j1L, nil, &t67, ki, &eQrKB)
+var ssBlf = f("MaxResults", &iXYwW, nil, &t84, ki, &esBlf)
+var sDfOu = f("NextToken", &iEW8R, nil, &t85, ks, &eDfOu)
+var sQfdT = s(&iQfdT, &mQfdT, nil, kT, &eQfdT)
+var s24P6 = f("Items", &iFE97, &mFE97, nil, kL, &e24P6)
+var saPbG = f("NextToken", &iEW8R, nil, nil, ks, &eaPbG)
+var sbCKL = s(&ibCKL, &mbCKL, nil, kT, &ebCKL)
+var sPkEP = f("ApplicationIdentifier", &igsCd, nil, &t67, ks, &ePkEP)
+var s4HVR = f("ExperimentDefinitionIdentifier", &igsCd, nil, &t67, ks, &e4HVR)
+var sJbPV = f("MaxResults", &iXYwW, nil, &t84, ki, &eJbPV)
+var sqvaD = f("NextToken", &iEW8R, nil, &t85, ks, &eqvaD)
+var sPGPh = f("Status", &ikZx0, &mkZx0, &t90, ke, &ePGPh)
+var sbILV = s(&ibILV, &mbILV, nil, kT, &ebILV)
+var sIfwh = f("Items", &idzP3, &mdzP3, nil, kL, &eIfwh)
+var sVmtP = f("NextToken", &iEW8R, nil, nil, ks, &eVmtP)
+var sCtHX = s(&iCtHX, &mCtHX, nil, kT, &eCtHX)
+var sJJc1 = f("ResourceIdentifier", &ic9eP, nil, &t91, ks, &eJJc1)
+var sPiNV = f("ExtensionIdentifier", &igsCd, nil, &t92, ks, &ePiNV)
+var s5jJc = f("ExtensionVersionNumber", &iaffA, nil, &t93, ki, &e5jJc)
+var slG7v = f("MaxResults", &iXYwW, nil, &t84, ki, &elG7v)
+var s4DIJ = f("NextToken", &iEW8R, nil, &t85, ks, &e4DIJ)
+var sbA15 = s(&ibA15, &mbA15, nil, kT, &ebA15)
+var sjaXs = f("Items", &ipbtR, &mpbtR, nil, kL, &ejaXs)
+var s2jD9 = f("NextToken", &iEW8R, nil, nil, ks, &e2jD9)
+var sJeHB = s(&iJeHB, &mJeHB, nil, kT, &eJeHB)
+var sqQIp = f("MaxResults", &iXYwW, nil, &t84, ki, &eqQIp)
+var sDocq = f("NextToken", &iEW8R, nil, &t85, ks, &eDocq)
+var skXvH = f("Name", &ihGE8, nil, &t94, ks, &ekXvH)
+var sWbp8 = s(&iWbp8, &mWbp8, nil, kT, &eWbp8)
+var sSx4f = f("Items", &iYBGd, &mYBGd, nil, kL, &eSx4f)
+var swDzR = f("NextToken", &iEW8R, nil, nil, ks, &ewDzR)
+var s07tN = s(&i07tN, &m07tN, nil, kT, &e07tN)
+var srobP = f("ApplicationId", &iLDAO, nil, &t67, ks, &erobP)
+var sJe6j = f("ConfigurationProfileId", &igkP4, nil, &t67, ks, &eJe6j)
+var sycWC = f("MaxResults", &iXYwW, nil, &t84, ki, &eycWC)
+var sE4ju = f("NextToken", &iEW8R, nil, &t85, ks, &eE4ju)
+var sDqmS = f("VersionLabel", &ihGE8, nil, &t95, ks, &eDqmS)
+var sJI6N = s(&iJI6N, &mJI6N, nil, kT, &eJI6N)
+var sz5s9 = f("Items", &i8IcA, &m8IcA, nil, kL, &ez5s9)
+var sz7am = f("NextToken", &iEW8R, nil, nil, ks, &ez7am)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &ic9eP, nil, &t67, ks, &ecWhG)
+var sAOPf = s(&iAOPf, &mAOPf, nil, kT, &eAOPf)
+var sVgnI = f("Tags", &i3suJ, &m3suJ, nil, kM, &eVgnI)
+var szzOK = s(&izzOK, &mzzOK, nil, kT, &ezzOK)
+var sJ3cr = f("ApplicationId", &iLDAO, nil, &t67, ks, &eJ3cr)
+var snVjD = f("EnvironmentId", &iLDAO, nil, &t67, ks, &enVjD)
+var sZ8LY = f("DeploymentStrategyId", &iQbrM, nil, nil, ks, &eZ8LY)
+var s50y9 = f("ConfigurationProfileId", &igkP4, nil, nil, ks, &e50y9)
+var stE7c = f("ConfigurationVersion", &io6Dg, nil, nil, ks, &etE7c)
+var sfuxD = f("Description", &iaKgY, nil, nil, ks, &efuxD)
+var sC9ZY = f("Tags", &i3suJ, &m3suJ, nil, kM, &eC9ZY)
+var sVLIV = f("KmsKeyIdentifier", &iBctP, nil, nil, ks, &eVLIV)
+var s7qHd = f("DynamicExtensionParameters", &ixLkb, &mxLkb, &t61, kM, &e7qHd)
+var smMed = f("LatestDeploymentNumber", &iaffA, nil, nil, ki, &emMed)
+var sAQwy = s(&iAQwy, &mAQwy, nil, kT, &eAQwy)
+var sYFyr = f("ApplicationIdentifier", &igsCd, nil, &t67, ks, &eYFyr)
+var sG5Fe = f("ExperimentDefinitionIdentifier", &igsCd, nil, &t67, ks, &eG5Fe)
+var s7138 = f("Description", &iaKgY, nil, nil, ks, &e7138)
+var sb8Z9 = f("ExposurePercentage", &iPKuj, nil, nil, kf, &eb8Z9)
+var sfzIU = f("TreatmentOverrides", &ixd0a, &mxd0a, nil, kU, &efzIU)
+var sA3vx = f("Tags", &i3suJ, &m3suJ, nil, kM, &eA3vx)
+var suYYM = f("DeploymentParameters", &ibIE7, &mbIE7, nil, kT, &euYYM)
+var srQgF = s(&irQgF, &mrQgF, nil, kT, &erQgF)
+var sVAZw = f("ApplicationId", &iLDAO, nil, &t67, ks, &eVAZw)
+var s5Jmp = f("EnvironmentId", &iLDAO, nil, &t67, ks, &e5Jmp)
+var sOzSW = f("DeploymentNumber", &iaffA, nil, &t67, ki, &eOzSW)
+var sRFRI = f("AllowRevert", &iQ92R, nil, &t96, kz, &eRFRI)
+var swdbG = s(&iwdbG, &mwdbG, nil, kT, &ewdbG)
+var sECgX = f("ApplicationIdentifier", &igsCd, nil, &t67, ks, &eECgX)
+var sG2dj = f("ExperimentDefinitionIdentifier", &igsCd, nil, &t67, ks, &eG2dj)
+var sYvcd = f("Run", &i3j1L, nil, &t67, ki, &eYvcd)
+var ssNTZ = f("Result", &i1bwx, &m1bwx, nil, kT, &esNTZ)
+var sZeBJ = f("DeploymentParameters", &ibIE7, &mbIE7, nil, kT, &eZeBJ)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &ic9eP, nil, &t67, ks, &eRXzc)
+var seLaW = f("Tags", &i3suJ, &m3suJ, nil, kM, &eeLaW)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &ic9eP, nil, &t67, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, &t97, kL, &eK3Vp)
+var sLzh3 = s(&iLzh3, &mLzh3, nil, kT, &eLzh3)
+var sgcby = f("DeletionProtection", &iXy09, &mXy09, nil, kT, &egcby)
+var s2HPb = f("VendedMetrics", &ik4ED, &mk4ED, nil, kT, &e2HPb)
+var sS3Ed = s(&iS3Ed, &mS3Ed, nil, kT, &eS3Ed)
+var st2dn = f("ApplicationId", &iLDAO, nil, &t67, ks, &et2dn)
+var swCKc = f("Name", &iLDAO, nil, nil, ks, &ewCKc)
+var sUtzg = f("Description", &iaKgY, nil, nil, ks, &eUtzg)
+var svQqF = s(&ivQqF, &mvQqF, nil, kT, &evQqF)
+var sZkk2 = f("ApplicationId", &iLDAO, nil, &t67, ks, &eZkk2)
+var s4mLC = f("ConfigurationProfileId", &igkP4, nil, &t67, ks, &e4mLC)
+var suVs8 = f("Name", &igkP4, nil, nil, ks, &euVs8)
+var sVePV = f("Description", &iaKgY, nil, nil, ks, &eVePV)
+var sxWUs = f("RetrievalRoleArn", &iRsV6, nil, nil, ks, &exWUs)
+var s01JQ = f("Validators", &iOKFW, &mOKFW, nil, kL, &e01JQ)
+var sruX8 = f("KmsKeyIdentifier", &iPhlH, nil, nil, ks, &eruX8)
+var sWnIt = s(&iWnIt, &mWnIt, nil, kT, &eWnIt)
+var sL4gv = f("DeploymentStrategyId", &iQbrM, nil, &t67, ks, &eL4gv)
+var sXcaX = f("Description", &iaKgY, nil, nil, ks, &eXcaX)
+var sXJJD = f("DeploymentDurationInMinutes", &iOzxN, nil, nil, ki, &eXJJD)
+var sLBkH = f("FinalBakeTimeInMinutes", &iOzxN, nil, nil, ki, &eLBkH)
+var sfXNZ = f("GrowthFactor", &iycBp, nil, nil, kf, &efXNZ)
+var sktY7 = f("GrowthType", &iFbCU, &mFbCU, nil, ke, &ektY7)
+var siNsE = s(&iiNsE, &miNsE, nil, kT, &eiNsE)
+var sHjCT = f("ApplicationId", &iLDAO, nil, &t67, ks, &eHjCT)
+var s3KuH = f("EnvironmentId", &iLDAO, nil, &t67, ks, &e3KuH)
+var sN4rk = f("Name", &iLDAO, nil, nil, ks, &eN4rk)
+var s4AlM = f("Description", &iaKgY, nil, nil, ks, &e4AlM)
+var sqgR9 = f("Monitors", &irykF, &mrykF, nil, kL, &eqgR9)
+var sIB2x = s(&iIB2x, &mIB2x, nil, kT, &eIB2x)
+var snDm2 = f("ApplicationIdentifier", &igsCd, nil, &t67, ks, &enDm2)
+var sdbyA = f("ExperimentDefinitionIdentifier", &igsCd, nil, &t67, ks, &edbyA)
+var sH40v = f("Treatments", &iKY7W, &mKY7W, nil, kL, &eH40v)
+var s5ghz = f("Control", &imRZ8, &mmRZ8, nil, kT, &e5ghz)
+var szgoh = f("Hypothesis", &iaKgY, nil, nil, ks, &ezgoh)
+var sCdK3 = f("AudienceRule", &ij3m6, nil, nil, ks, &eCdK3)
+var svft1 = f("AudienceDescription", &iaKgY, nil, nil, ks, &evft1)
+var sc2hg = f("LaunchCriteria", &iaKgY, nil, nil, ks, &ec2hg)
+var sXrwc = s(&iXrwc, &mXrwc, nil, kT, &eXrwc)
+var sqYbW = f("ApplicationIdentifier", &igsCd, nil, &t67, ks, &eqYbW)
+var sGEVF = f("ExperimentDefinitionIdentifier", &igsCd, nil, &t67, ks, &eGEVF)
+var smuL7 = f("Run", &i3j1L, nil, &t67, ki, &emuL7)
+var s0h7Y = f("Description", &iaKgY, nil, nil, ks, &e0h7Y)
+var sjpbV = f("ExposurePercentage", &iPKuj, nil, nil, kf, &ejpbV)
+var sd8De = f("TreatmentOverrides", &ixd0a, &mxd0a, nil, kU, &ed8De)
+var sZEBC = f("DeploymentParameters", &ibIE7, &mbIE7, nil, kT, &eZEBC)
+var sfeSt = s(&ifeSt, &mfeSt, nil, kT, &efeSt)
+var sJQjD = f("ExtensionAssociationId", &itlYD, nil, &t67, ks, &eJQjD)
+var sBZ2o = f("Parameters", &ihJbU, &mhJbU, nil, kM, &eBZ2o)
+var sf8Xk = s(&if8Xk, &mf8Xk, nil, kT, &ef8Xk)
+var spYd0 = f("ExtensionIdentifier", &igsCd, nil, &t67, ks, &epYd0)
+var stmMx = f("Description", &iaKgY, nil, nil, ks, &etmMx)
+var sAozq = f("Actions", &ixuAF, &mxuAF, nil, kM, &eAozq)
+var ssoeC = f("Parameters", &iiH6J, &miH6J, nil, kM, &esoeC)
+var sgr0N = f("VersionNumber", &iaffA, nil, nil, ki, &egr0N)
+var s00jG = s(&i00jG, &m00jG, nil, kT, &e00jG)
+var sRKc7 = f("ApplicationId", &iLDAO, nil, &t67, ks, &eRKc7)
+var sCHcz = f("ConfigurationProfileId", &igkP4, nil, &t67, ks, &eCHcz)
+var sS9t1 = f("ConfigurationVersion", &io6Dg, nil, &t98, ks, &eS9t1)
+
+var CreateApplication = &s3gdN
+
+var CreateConfigurationProfile = &sgoXq
+
+var CreateDeploymentStrategy = &s5lTs
+
+var CreateEnvironment = &srm17
+
+var CreateExperimentDefinition = &sDXcS
+
+var CreateExtension = &saZpA
+
+var CreateExtensionAssociation = &s1F3p
+
+var CreateHostedConfigurationVersion = &sagfe
+
+var DeleteApplication = &sE6nC
+
+var DeleteConfigurationProfile = &s1BIj
+
+var DeleteDeploymentStrategy = &sriqD
+
+var DeleteEnvironment = &s6PRf
+
+var DeleteExperimentDefinition = &sUrK5
+
+var DeleteExtension = &s8mt3
+
+var DeleteExtensionAssociation = &s3kJ5
+
+var DeleteHostedConfigurationVersion = &sZCq6
+
+var GetAccountSettings = &s8p2r
+
+var GetApplication = &s6YBE
+
+var GetConfiguration = &s6NAN
+
+var GetConfigurationProfile = &srKDP
+
+var GetDeployment = &sE2Gq
+
+var GetDeploymentStrategy = &sgR2h
+
+var GetEnvironment = &s8Qmn
+
+var GetExperimentDefinition = &si2Ng
+
+var GetExperimentRun = &stYEv
+
+var GetExtension = &sORC9
+
+var GetExtensionAssociation = &sh6Ct
+
+var GetHostedConfigurationVersion = &s7dh4
+
+var ListApplications = &svyQH
+
+var ListConfigurationProfiles = &sa1lH
+
+var ListDeployments = &sFl4J
+
+var ListDeploymentStrategies = &sCZmY
+
+var ListEnvironments = &snuhj
+
+var ListExperimentDefinitions = &sr8Cm
+
+var ListExperimentRunEvents = &s49gI
+
+var ListExperimentRuns = &sxbUm
+
+var ListExtensionAssociations = &scHHW
+
+var ListExtensions = &shy1W
+
+var ListHostedConfigurationVersions = &s3BF5
+
+var ListTagsForResource = &sM9Sf
+
+var StartDeployment = &skH4s
+
+var StartExperimentRun = &so3E9
+
+var StopDeployment = &sm3QE
+
+var StopExperimentRun = &sMKSc
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateAccountSettings = &sUNRB
+
+var UpdateApplication = &smJVB
+
+var UpdateConfigurationProfile = &sM2hV
+
+var UpdateDeploymentStrategy = &s34yy
+
+var UpdateEnvironment = &sAwjC
+
+var UpdateExperimentDefinition = &sSVaU
+
+var UpdateExperimentRun = &sPugT
+
+var UpdateExtension = &s79Oi
+
+var UpdateExtensionAssociation = &s2W1B
+
+var ValidateConfiguration = &snmRe
+
+var _AmazonAppConfig = &sO2Zw
+
+var Action = &swjkT
+var Action_Name = &si9Oh
+var Action_Description = &s6pjL
+var Action_Uri = &s6afv
+var Action_RoleArn = &sj3YD
+
+var ActionInvocation = &sMFQs
+var ActionInvocation_ExtensionIdentifier = &sY1Hm
+var ActionInvocation_ActionName = &sxpbF
+var ActionInvocation_Uri = &s1EdG
+var ActionInvocation_RoleArn = &sEexj
+var ActionInvocation_ErrorMessage = &sOKiL
+var ActionInvocation_ErrorCode = &sScK4
+var ActionInvocation_InvocationId = &si8Gd
+
+var _ActionInvocations = &s7rXH
+var _ActionInvocations_member = &sGT2j
+
+var _ActionList = &slTWH
+var _ActionList_member = &s3IQv
+
+var ActionPoint = &sEYwi
+var ActionPoint_PRE_CREATE_HOSTED_CONFIGURATION_VERSION = &s0gIi
+var ActionPoint_PRE_START_DEPLOYMENT = &siWTu
+var ActionPoint_AT_DEPLOYMENT_TICK = &syXyU
+var ActionPoint_ON_DEPLOYMENT_START = &sqpz6
+var ActionPoint_ON_DEPLOYMENT_STEP = &sTq8W
+var ActionPoint_ON_DEPLOYMENT_BAKING = &stUeH
+var ActionPoint_ON_DEPLOYMENT_COMPLETE = &sui36
+var ActionPoint_ON_DEPLOYMENT_ROLLED_BACK = &sco4M
+
+var _ActionsMap = &sxuAF
+var _ActionsMap_key = &s6Pwb
+var _ActionsMap_value = &s9G0W
+
+var Application = &sDHGW
+var Application_Id = &sK0xu
+var Application_Name = &s5uEF
+var Application_Description = &suTaF
+
+var _ApplicationList = &szHcs
+var _ApplicationList_member = &s6yKz
+
+var AppliedExtension = &syx6x
+var AppliedExtension_ExtensionId = &sP2vJ
+var AppliedExtension_ExtensionAssociationId = &su82Y
+var AppliedExtension_VersionNumber = &ssFHS
+var AppliedExtension_Parameters = &sxHWl
+
+var _AppliedExtensions = &ssLSO
+var _AppliedExtensions_member = &sBW75
+
+var _Arn = &sc9eP
+
+var _AttributeKey = &sLhWu
+
+var _AttributeString = &sRIec
+
+var AttributeValue = &sVNik
+var AttributeValue_StringValue = &sPZpE
+var AttributeValue_NumberValue = &sYl1l
+var AttributeValue_BooleanValue = &sNBFB
+var AttributeValue_StringArray = &sdn4N
+var AttributeValue_NumberArray = &soJwb
+
+var _AttributeValueMap = &s0ehw
+var _AttributeValueMap_key = &s6mRu
+var _AttributeValueMap_value = &sPUpI
+
+var BadRequestDetails = &sg9Bq
+var BadRequestDetails_InvalidConfiguration = &sKMPa
+
+var BadRequestException = &sfMKj
+var BadRequestException_Message = &sAEtf
+var BadRequestException_Reason = &strMt
+var BadRequestException_Details = &ssflW
+
+var BadRequestReason = &sjisQ
+var BadRequestReason_INVALID_CONFIGURATION = &sjred
+
+var _Blob = &sI5ZS
+
+var _Boolean = &sQ92R
+
+var BytesMeasure = &sfJgH
+var BytesMeasure_KILOBYTES = &sahPN
+
+var ConfigurationProfileSummary = &sc9jr
+var ConfigurationProfileSummary_ApplicationId = &sdIbI
+var ConfigurationProfileSummary_Id = &s7dDP
+var ConfigurationProfileSummary_Name = &sTzaY
+var ConfigurationProfileSummary_LocationUri = &sLmWq
+var ConfigurationProfileSummary_ValidatorTypes = &saxq6
+var ConfigurationProfileSummary_Type = &s6zAo
+
+var _ConfigurationProfileSummaryList = &styNe
+var _ConfigurationProfileSummaryList_member = &s4hui
+
+var _ConfigurationProfileType = &sbzOH
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var DeleteType = &scT9g
+var DeleteType_ARCHIVE = &sdanY
+var DeleteType_DESTROY = &sDeBw
+
+var DeletionProtectionCheck = &sS0GE
+var DeletionProtectionCheck_ACCOUNT_DEFAULT = &sgvgz
+var DeletionProtectionCheck_APPLY = &sLdqy
+var DeletionProtectionCheck_BYPASS = &s0tRm
+
+var _DeletionProtectionDuration = &sHool
+
+var DeletionProtectionSettings = &sXy09
+var DeletionProtectionSettings_Enabled = &sOg5j
+var DeletionProtectionSettings_ProtectionPeriodInMinutes = &siNqK
+
+var DeploymentEvent = &s0z7P
+var DeploymentEvent_EventType = &s9ynD
+var DeploymentEvent_TriggeredBy = &sF1RV
+var DeploymentEvent_Description = &stXzG
+var DeploymentEvent_ActionInvocations = &sDJO9
+var DeploymentEvent_OccurredAt = &sNNqN
+
+var _DeploymentEvents = &shma1
+var _DeploymentEvents_member = &sSV1b
+
+var DeploymentEventType = &sRO6t
+var DeploymentEventType_PERCENTAGE_UPDATED = &sxriK
+var DeploymentEventType_ROLLBACK_STARTED = &sIWLG
+var DeploymentEventType_ROLLBACK_COMPLETED = &sTGCE
+var DeploymentEventType_BAKE_TIME_STARTED = &sd4Bk
+var DeploymentEventType_DEPLOYMENT_STARTED = &snWRb
+var DeploymentEventType_DEPLOYMENT_COMPLETED = &sKXq8
+var DeploymentEventType_REVERT_COMPLETED = &ssYRg
+
+var _DeploymentList = &snttY
+var _DeploymentList_member = &seX9b
+
+var DeploymentParameters = &sbIE7
+var DeploymentParameters_DynamicExtensionParameters = &soJ9a
+var DeploymentParameters_Tags = &s2C8r
+
+var DeploymentState = &sFxBm
+var DeploymentState_BAKING = &saGFW
+var DeploymentState_VALIDATING = &s5a3V
+var DeploymentState_DEPLOYING = &squbJ
+var DeploymentState_COMPLETE = &sK3m5
+var DeploymentState_ROLLING_BACK = &sCpTX
+var DeploymentState_ROLLED_BACK = &s9wBA
+var DeploymentState_REVERTED = &soweg
+
+var DeploymentStrategy = &swRdr
+var DeploymentStrategy_Id = &svtch
+var DeploymentStrategy_Name = &ss168
+var DeploymentStrategy_Description = &s0YMn
+var DeploymentStrategy_DeploymentDurationInMinutes = &sSG2n
+var DeploymentStrategy_GrowthType = &sNMhK
+var DeploymentStrategy_GrowthFactor = &s1IHM
+var DeploymentStrategy_FinalBakeTimeInMinutes = &sI1QA
+var DeploymentStrategy_ReplicateTo = &s1gKN
+
+var _DeploymentStrategyId = &sQbrM
+
+var _DeploymentStrategyList = &sY79t
+var _DeploymentStrategyList_member = &sKq6q
+
+var DeploymentSummary = &sEAG6
+var DeploymentSummary_DeploymentNumber = &s7TR4
+var DeploymentSummary_ConfigurationProfileId = &s8o8n
+var DeploymentSummary_ConfigurationName = &srA2h
+var DeploymentSummary_ConfigurationVersion = &scp2y
+var DeploymentSummary_DeploymentDurationInMinutes = &sjy6t
+var DeploymentSummary_GrowthType = &sqUhg
+var DeploymentSummary_GrowthFactor = &szvJo
+var DeploymentSummary_FinalBakeTimeInMinutes = &sZbEQ
+var DeploymentSummary_State = &sOa0j
+var DeploymentSummary_PercentageComplete = &sjPZD
+var DeploymentSummary_StartedAt = &s7uZk
+var DeploymentSummary_CompletedAt = &shSdc
+var DeploymentSummary_VersionLabel = &sc41o
+var DeploymentSummary_Type = &s3jw7
+
+var DeploymentType = &s1MY9
+var DeploymentType_USER = &smYht
+var DeploymentType_MANAGED = &sV4bK
+
+var _Description = &saKgY
+
+var _Double = &sy7ad
+
+var _DynamicParameterKey = &sN5YU
+
+var _DynamicParameterMap = &sxLkb
+var _DynamicParameterMap_key = &s4plR
+var _DynamicParameterMap_value = &sPI1b
+
+var _EntityId = &sD6Hj
+
+var Environment = &sPFhA
+var Environment_ApplicationId = &sZ2XM
+var Environment_Id = &s0yxI
+var Environment_Name = &sKz29
+var Environment_Description = &sfYdb
+var Environment_State = &sVMYS
+var Environment_Monitors = &s4Lml
+
+var _EnvironmentList = &s1XVE
+var _EnvironmentList_member = &sjMht
+
+var EnvironmentState = &sLGkq
+var EnvironmentState_READY_FOR_DEPLOYMENT = &sg4yN
+var EnvironmentState_DEPLOYING = &sk89y
+var EnvironmentState_ROLLING_BACK = &sH7wL
+var EnvironmentState_ROLLED_BACK = &sHe97
+var EnvironmentState_REVERTED = &sjqRl
+
+var _ExperimentDefinitionList = &syHDU
+var _ExperimentDefinitionList_member = &ssY8X
+
+var ExperimentDefinitionSnapshot = &sU7Zr
+var ExperimentDefinitionSnapshot_ApplicationId = &sKrNl
+var ExperimentDefinitionSnapshot_Id = &slkPU
+var ExperimentDefinitionSnapshot_Name = &soyLN
+var ExperimentDefinitionSnapshot_Hypothesis = &si4XY
+var ExperimentDefinitionSnapshot_ConfigurationProfileId = &sF10u
+var ExperimentDefinitionSnapshot_EnvironmentId = &s2EmO
+var ExperimentDefinitionSnapshot_FlagKey = &s1ZUx
+var ExperimentDefinitionSnapshot_AudienceRule = &sCo12
+var ExperimentDefinitionSnapshot_AudienceDescription = &sDxtn
+var ExperimentDefinitionSnapshot_LaunchCriteria = &sXl4W
+var ExperimentDefinitionSnapshot_Treatments = &sf1Mw
+var ExperimentDefinitionSnapshot_Control = &sGjlE
+
+var ExperimentDefinitionStatus = &sheT5
+var ExperimentDefinitionStatus_ACTIVE = &sb8Iu
+var ExperimentDefinitionStatus_IDLE = &sO3Ew
+var ExperimentDefinitionStatus_ARCHIVED = &sudY2
+
+var ExperimentDefinitionSummary = &sVHzq
+var ExperimentDefinitionSummary_ApplicationId = &s9q7l
+var ExperimentDefinitionSummary_Id = &spJkY
+var ExperimentDefinitionSummary_Name = &sfUvl
+var ExperimentDefinitionSummary_Hypothesis = &shfE8
+var ExperimentDefinitionSummary_Status = &sh4Rt
+var ExperimentDefinitionSummary_ConfigurationProfileId = &sOaeN
+var ExperimentDefinitionSummary_EnvironmentId = &sCKdn
+var ExperimentDefinitionSummary_FlagKey = &s2n6D
+var ExperimentDefinitionSummary_CreatedAt = &s3hJw
+var ExperimentDefinitionSummary_UpdatedAt = &spbsS
+
+var ExperimentRunEvent = &sHVcX
+var ExperimentRunEvent_Description = &sJN8e
+var ExperimentRunEvent_AssociatedDeployment = &snlLf
+var ExperimentRunEvent_EventType = &sY2q2
+var ExperimentRunEvent_OccurredAt = &syr7l
+var ExperimentRunEvent_TriggeredBy = &spbGB
+var ExperimentRunEvent_ExposurePercentage = &sL5QF
+var ExperimentRunEvent_TreatmentOverrides = &sEd2j
+
+var _ExperimentRunEventList = &sFE97
+var _ExperimentRunEventList_member = &s489N
+
+var ExperimentRunEventType = &sYiiA
+var ExperimentRunEventType_RUN_STARTED = &sVuik
+var ExperimentRunEventType_EXPOSURE_UPDATED = &sMBME
+var ExperimentRunEventType_OVERRIDES_UPDATED = &sfLNS
+var ExperimentRunEventType_RUN_STOPPED = &sV317
+
+var ExperimentRunResult = &s1bwx
+var ExperimentRunResult_ExecutiveSummary = &s62MC
+var ExperimentRunResult_ReasonsToLaunch = &szhVc
+var ExperimentRunResult_ReasonsNotToLaunch = &sn6fT
+
+var ExperimentRunStatus = &skZx0
+var ExperimentRunStatus_RUNNING = &sNpLH
+var ExperimentRunStatus_DONE = &s3Er3
+
+var ExperimentRunSummary = &siwoL
+var ExperimentRunSummary_ExperimentDefinitionId = &s9Lam
+var ExperimentRunSummary_Run = &snazv
+var ExperimentRunSummary_Description = &sdSrN
+var ExperimentRunSummary_Status = &sYNaI
+var ExperimentRunSummary_StartedAt = &sAa8B
+var ExperimentRunSummary_UpdatedAt = &sU4pG
+var ExperimentRunSummary_EndedAt = &sF9HD
+
+var _ExperimentRunSummaryList = &sdzP3
+var _ExperimentRunSummaryList_member = &sSaeg
+
+var _ExtensionAssociationSummaries = &spbtR
+var _ExtensionAssociationSummaries_member = &sUlJM
+
+var ExtensionAssociationSummary = &sivZ8
+var ExtensionAssociationSummary_Id = &sk3Dk
+var ExtensionAssociationSummary_ExtensionArn = &sxbo0
+var ExtensionAssociationSummary_ResourceArn = &sGg4F
+
+var _ExtensionOrParameterName = &sM1Lr
+
+var _ExtensionSummaries = &sYBGd
+var _ExtensionSummaries_member = &sOASj
+
+var ExtensionSummary = &st1pI
+var ExtensionSummary_Id = &sJOpE
+var ExtensionSummary_Name = &sKvob
+var ExtensionSummary_VersionNumber = &sXFEJ
+var ExtensionSummary_Arn = &seTsm
+var ExtensionSummary_Description = &ss1pe
+
+var _FlagKey = &soe1k
+
+var FlagValue = &sg5y5
+var FlagValue_Enabled = &soqnL
+var FlagValue_AttributeValues = &sg4FM
+
+var _Float = &sCA4B
+
+var _GrowthFactor = &sycBp
+
+var GrowthType = &sFbCU
+var GrowthType_LINEAR = &sYlYb
+var GrowthType_EXPONENTIAL = &sFWeI
+
+var HostedConfigurationVersionSummary = &sI4Jg
+var HostedConfigurationVersionSummary_ApplicationId = &sit55
+var HostedConfigurationVersionSummary_ConfigurationProfileId = &sBmfX
+var HostedConfigurationVersionSummary_VersionNumber = &s4APW
+var HostedConfigurationVersionSummary_Description = &sCyPK
+var HostedConfigurationVersionSummary_ContentType = &sMM9Z
+var HostedConfigurationVersionSummary_VersionLabel = &sxgbZ
+var HostedConfigurationVersionSummary_KmsKeyArn = &sjwRZ
+
+var _HostedConfigurationVersionSummaryList = &s8IcA
+var _HostedConfigurationVersionSummaryList_member = &sDJmh
+
+var _Id = &stlYD
+
+var _Identifier = &sgsCd
+
+var _Integer = &saffA
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var InvalidConfigurationDetail = &sw3I6
+var InvalidConfigurationDetail_Constraint = &sgHjt
+var InvalidConfigurationDetail_Location = &sIpng
+var InvalidConfigurationDetail_Reason = &spuTR
+var InvalidConfigurationDetail_Type = &sEcHP
+var InvalidConfigurationDetail_Value = &siVXQ
+
+var _InvalidConfigurationDetailList = &s9aPF
+var _InvalidConfigurationDetailList_member = &sWQL7
+
+var _Iso8601DateTime = &sHA1M
+
+var _KmsKeyIdentifier = &sBctP
+
+var _KmsKeyIdentifierOrEmpty = &sPhlH
+
+var _LongName = &sgkP4
+
+var _MaxResults = &sXYwW
+
+var _MinutesBetween0And24Hours = &sOzxN
+
+var Monitor = &sdGWG
+var Monitor_AlarmArn = &sGsU7
+var Monitor_AlarmRoleArn = &sDKhZ
+
+var _MonitorList = &srykF
+var _MonitorList_member = &sz24s
+
+var _Name = &sLDAO
+
+var _NameWithReservedAwsPrefix = &s3ri9
+
+var _NextToken = &sEW8R
+
+var _NullablePercentage = &sPKuj
+
+var _NumberList = &sirF3
+var _NumberList_member = &s165j
+
+var Parameter = &sv6mh
+var Parameter_Description = &sDf3G
+var Parameter_Required = &sKNUt
+var Parameter_Dynamic = &stii9
+
+var _ParameterMap = &siH6J
+var _ParameterMap_key = &siTjx
+var _ParameterMap_value = &sCj7J
+
+var _ParameterValueMap = &shJbU
+var _ParameterValueMap_key = &sfEir
+var _ParameterValueMap_value = &se7wK
+
+var PayloadTooLargeException = &sBUyw
+var PayloadTooLargeException_Message = &sCiZ8
+var PayloadTooLargeException_Measure = &smeis
+var PayloadTooLargeException_Limit = &scSzb
+var PayloadTooLargeException_Size = &s7sYR
+
+var _Percentage = &sPEzu
+
+var _PositiveInteger = &s3j1L
+
+var _QueryName = &shGE8
+
+var ReplicateTo = &sUCQv
+var ReplicateTo_NONE = &sMN7i
+var ReplicateTo_SSM_DOCUMENT = &spDpw
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_ResourceName = &ske6S
+
+var _RoleArn = &sRsV6
+
+var _Rule = &sj3m6
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+
+var _String = &sLdlk
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var _StringWithLengthBetween0And32768 = &sPxZU
+
+var _StringWithLengthBetween1And2048 = &sPi48
+
+var _StringWithLengthBetween1And255 = &sSnn2
+
+var _StringWithLengthBetween1And64 = &s4jkk
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var Treatment = &sHkBc
+var Treatment_Key = &sFBBN
+var Treatment_Weight = &s3475
+var Treatment_Description = &sZqNj
+var Treatment_FlagValue = &sDCg1
+
+var TreatmentInput = &smRZ8
+var TreatmentInput_Weight = &s7TAj
+var TreatmentInput_Description = &sOg9B
+var TreatmentInput_FlagValue = &shyTw
+
+var _TreatmentInputList = &sKY7W
+var _TreatmentInputList_member = &sL8br
+
+var _TreatmentKey = &sQWOS
+
+var _TreatmentList = &sN10g
+var _TreatmentList_member = &snj57
+
+var _TreatmentOverrideMap = &sEVAy
+var _TreatmentOverrideMap_key = &szBOM
+var _TreatmentOverrideMap_value = &s63MY
+
+var TreatmentOverrides = &sxd0a
+var TreatmentOverrides_Inline = &s15Bz
+
+var TriggeredBy = &sjIWA
+var TriggeredBy_USER = &sCSew
+var TriggeredBy_APPCONFIG = &s0Ycy
+var TriggeredBy_CLOUDWATCH_ALARM = &s4gPJ
+var TriggeredBy_INTERNAL_ERROR = &sh7pT
+
+var _Uri = &s2NH3
+
+var Validator = &sMhH3
+var Validator_Type = &s7lFP
+var Validator_Content = &sIKzw
+
+var _ValidatorList = &sOKFW
+var _ValidatorList_member = &sHiM3
+
+var ValidatorType = &sygL3
+var ValidatorType_JSON_SCHEMA = &staGy
+var ValidatorType_LAMBDA = &sAdep
+
+var _ValidatorTypeList = &st7F6
+var _ValidatorTypeList_member = &sm2ja
+
+var VendedMetricsSettings = &sk4ED
+var VendedMetricsSettings_Enabled = &sqfqI
+
+var _Version = &so6Dg
+
+var _VersionLabel = &s40G6
+
+var _Weight = &sdQlv
+
+var CreateApplicationRequest = &sxtqj
+var CreateApplicationRequest_Name = &skDP8
+var CreateApplicationRequest_Description = &sRyc0
+var CreateApplicationRequest_Tags = &sE8FS
+
+var CreateConfigurationProfileRequest = &sYlf3
+var CreateConfigurationProfileRequest_ApplicationId = &s7rsV
+var CreateConfigurationProfileRequest_Name = &syDoE
+var CreateConfigurationProfileRequest_Description = &sWMJy
+var CreateConfigurationProfileRequest_LocationUri = &s5PPe
+var CreateConfigurationProfileRequest_RetrievalRoleArn = &s7p5q
+var CreateConfigurationProfileRequest_Validators = &scAgv
+var CreateConfigurationProfileRequest_Tags = &sWXkE
+var CreateConfigurationProfileRequest_Type = &svdZg
+var CreateConfigurationProfileRequest_KmsKeyIdentifier = &snSEh
+
+var ConfigurationProfile = &sXFL2
+var ConfigurationProfile_ApplicationId = &stwB1
+var ConfigurationProfile_Id = &sM01Z
+var ConfigurationProfile_Name = &s3Q3H
+var ConfigurationProfile_Description = &s3EEP
+var ConfigurationProfile_LocationUri = &sZ42a
+var ConfigurationProfile_RetrievalRoleArn = &sXfvZ
+var ConfigurationProfile_Validators = &sE6hX
+var ConfigurationProfile_Type = &swETT
+var ConfigurationProfile_KmsKeyArn = &sVIY5
+var ConfigurationProfile_KmsKeyIdentifier = &sFq1G
+
+var CreateDeploymentStrategyRequest = &sHyv7
+var CreateDeploymentStrategyRequest_Name = &s9OaV
+var CreateDeploymentStrategyRequest_Description = &syqT4
+var CreateDeploymentStrategyRequest_DeploymentDurationInMinutes = &s4Zyi
+var CreateDeploymentStrategyRequest_FinalBakeTimeInMinutes = &sCeK3
+var CreateDeploymentStrategyRequest_GrowthFactor = &sk7Zh
+var CreateDeploymentStrategyRequest_GrowthType = &sBrqP
+var CreateDeploymentStrategyRequest_ReplicateTo = &sJ3jO
+var CreateDeploymentStrategyRequest_Tags = &ssHkO
+
+var CreateEnvironmentRequest = &s2igb
+var CreateEnvironmentRequest_ApplicationId = &sxmBM
+var CreateEnvironmentRequest_Name = &skA7y
+var CreateEnvironmentRequest_Description = &sj9gG
+var CreateEnvironmentRequest_Monitors = &sFD8m
+var CreateEnvironmentRequest_Tags = &sNyBY
+
+var CreateExperimentDefinitionRequest = &sV2UY
+var CreateExperimentDefinitionRequest_ApplicationIdentifier = &sufpS
+var CreateExperimentDefinitionRequest_Name = &sKbh2
+var CreateExperimentDefinitionRequest_ConfigurationProfileIdentifier = &shznC
+var CreateExperimentDefinitionRequest_EnvironmentIdentifier = &ssGGn
+var CreateExperimentDefinitionRequest_FlagKey = &stxdX
+var CreateExperimentDefinitionRequest_Treatments = &skTtz
+var CreateExperimentDefinitionRequest_Control = &sQ7b6
+var CreateExperimentDefinitionRequest_AudienceRule = &sB0qO
+var CreateExperimentDefinitionRequest_Hypothesis = &sf3WI
+var CreateExperimentDefinitionRequest_AudienceDescription = &sSh80
+var CreateExperimentDefinitionRequest_LaunchCriteria = &sfprE
+var CreateExperimentDefinitionRequest_Tags = &sKdLQ
+
+var ExperimentDefinition = &sobQj
+var ExperimentDefinition_ApplicationId = &sVQ1W
+var ExperimentDefinition_Id = &saAhN
+var ExperimentDefinition_Name = &s7C1Y
+var ExperimentDefinition_Hypothesis = &shIJm
+var ExperimentDefinition_Status = &sDZcQ
+var ExperimentDefinition_ConfigurationProfileId = &sYkbE
+var ExperimentDefinition_EnvironmentId = &sG42V
+var ExperimentDefinition_FlagKey = &sBREE
+var ExperimentDefinition_AudienceRule = &s0eH2
+var ExperimentDefinition_AudienceDescription = &s4CjY
+var ExperimentDefinition_LaunchCriteria = &szNJB
+var ExperimentDefinition_Treatments = &syToi
+var ExperimentDefinition_Control = &stwIn
+var ExperimentDefinition_CreatedAt = &skXd1
+var ExperimentDefinition_UpdatedAt = &sdJxl
+var ExperimentDefinition_KmsKeyIdentifier = &sQv7a
+
+var CreateExtensionAssociationRequest = &sP74z
+var CreateExtensionAssociationRequest_ExtensionIdentifier = &sVugn
+var CreateExtensionAssociationRequest_ExtensionVersionNumber = &sRVJL
+var CreateExtensionAssociationRequest_ResourceIdentifier = &sLL27
+var CreateExtensionAssociationRequest_Parameters = &sMyrn
+var CreateExtensionAssociationRequest_Tags = &sfXbt
+
+var ExtensionAssociation = &sEXp8
+var ExtensionAssociation_Id = &sePQ6
+var ExtensionAssociation_ExtensionArn = &sNi8q
+var ExtensionAssociation_ResourceArn = &sKQxj
+var ExtensionAssociation_Arn = &sE108
+var ExtensionAssociation_Parameters = &sKEG9
+var ExtensionAssociation_ExtensionVersionNumber = &sI1yk
+
+var CreateExtensionRequest = &sPB9U
+var CreateExtensionRequest_Name = &sB6Ny
+var CreateExtensionRequest_Description = &s9jQc
+var CreateExtensionRequest_Actions = &sUksk
+var CreateExtensionRequest_Parameters = &sGdbB
+var CreateExtensionRequest_Tags = &smvjO
+var CreateExtensionRequest_LatestVersionNumber = &sckxp
+
+var Extension = &s3hAU
+var Extension_Id = &sfETu
+var Extension_Name = &svTHS
+var Extension_VersionNumber = &sI41r
+var Extension_Arn = &spkac
+var Extension_Description = &spxGz
+var Extension_Actions = &s0pqZ
+var Extension_Parameters = &sk3vN
+
+var CreateHostedConfigurationVersionRequest = &sdCnX
+var CreateHostedConfigurationVersionRequest_ApplicationId = &s7V1X
+var CreateHostedConfigurationVersionRequest_ConfigurationProfileId = &sRMm6
+var CreateHostedConfigurationVersionRequest_Description = &sOYXB
+var CreateHostedConfigurationVersionRequest_Content = &sQMDr
+var CreateHostedConfigurationVersionRequest_ContentType = &sCZtf
+var CreateHostedConfigurationVersionRequest_LatestVersionNumber = &sVxEg
+var CreateHostedConfigurationVersionRequest_VersionLabel = &seQJv
+
+var HostedConfigurationVersion = &sNtiI
+var HostedConfigurationVersion_ApplicationId = &s1aQI
+var HostedConfigurationVersion_ConfigurationProfileId = &sQmKS
+var HostedConfigurationVersion_VersionNumber = &smAc2
+var HostedConfigurationVersion_Description = &syFFM
+var HostedConfigurationVersion_Content = &s1aM0
+var HostedConfigurationVersion_ContentType = &sJ52T
+var HostedConfigurationVersion_VersionLabel = &ssqRk
+var HostedConfigurationVersion_KmsKeyArn = &slROr
+
+var DeleteApplicationRequest = &sU60K
+var DeleteApplicationRequest_ApplicationId = &scR66
+
+var DeleteConfigurationProfileRequest = &syLZJ
+var DeleteConfigurationProfileRequest_ApplicationId = &swsBR
+var DeleteConfigurationProfileRequest_ConfigurationProfileId = &skxRL
+var DeleteConfigurationProfileRequest_DeletionProtectionCheck = &sMbgd
+
+var DeleteDeploymentStrategyRequest = &sR9qN
+var DeleteDeploymentStrategyRequest_DeploymentStrategyId = &szqpx
+
+var DeleteEnvironmentRequest = &sNATt
+var DeleteEnvironmentRequest_EnvironmentId = &sWeQe
+var DeleteEnvironmentRequest_ApplicationId = &sVgRQ
+var DeleteEnvironmentRequest_DeletionProtectionCheck = &sTBf2
+
+var DeleteExperimentDefinitionRequest = &ssd6G
+var DeleteExperimentDefinitionRequest_ApplicationIdentifier = &swnaz
+var DeleteExperimentDefinitionRequest_ExperimentDefinitionIdentifier = &sCf6p
+var DeleteExperimentDefinitionRequest_DeleteType = &sSMTA
+
+var DeleteExtensionAssociationRequest = &sEnEw
+var DeleteExtensionAssociationRequest_ExtensionAssociationId = &sCpqR
+
+var DeleteExtensionRequest = &slnO9
+var DeleteExtensionRequest_ExtensionIdentifier = &s8mBd
+var DeleteExtensionRequest_VersionNumber = &s08TU
+
+var DeleteHostedConfigurationVersionRequest = &so4Ei
+var DeleteHostedConfigurationVersionRequest_ApplicationId = &spv46
+var DeleteHostedConfigurationVersionRequest_ConfigurationProfileId = &s6DdN
+var DeleteHostedConfigurationVersionRequest_VersionNumber = &sk3aZ
+
+var AccountSettings = &s56yS
+var AccountSettings_DeletionProtection = &smX5Q
+var AccountSettings_VendedMetrics = &sdzPC
+
+var GetApplicationRequest = &sOhYn
+var GetApplicationRequest_ApplicationId = &s3dsI
+
+var GetConfigurationRequest = &sWLL7
+var GetConfigurationRequest_Application = &sP280
+var GetConfigurationRequest_Environment = &sZPIm
+var GetConfigurationRequest_Configuration = &sJRE3
+var GetConfigurationRequest_ClientId = &svzz8
+var GetConfigurationRequest_ClientConfigurationVersion = &s4GNr
+
+var Configuration = &s50Se
+var Configuration_Content = &stt20
+var Configuration_ConfigurationVersion = &s3Q01
+var Configuration_ContentType = &sJcvU
+
+var GetConfigurationProfileRequest = &sUV6Q
+var GetConfigurationProfileRequest_ApplicationId = &shR1j
+var GetConfigurationProfileRequest_ConfigurationProfileId = &sfHjh
+
+var GetDeploymentRequest = &sdSZ5
+var GetDeploymentRequest_ApplicationId = &szias
+var GetDeploymentRequest_EnvironmentId = &swxBw
+var GetDeploymentRequest_DeploymentNumber = &sZdEi
+
+var Deployment = &sIRM9
+var Deployment_ApplicationId = &sPOos
+var Deployment_EnvironmentId = &sdXAN
+var Deployment_DeploymentStrategyId = &s9fwx
+var Deployment_ConfigurationProfileId = &sFfb0
+var Deployment_DeploymentNumber = &seyY3
+var Deployment_ConfigurationName = &sAUFu
+var Deployment_ConfigurationLocationUri = &sC6OK
+var Deployment_ConfigurationVersion = &s4Ftn
+var Deployment_Description = &sFEOA
+var Deployment_DeploymentDurationInMinutes = &s6n8t
+var Deployment_GrowthType = &snbL2
+var Deployment_GrowthFactor = &smbcV
+var Deployment_FinalBakeTimeInMinutes = &sTgwX
+var Deployment_State = &s19Qq
+var Deployment_EventLog = &sUbqG
+var Deployment_PercentageComplete = &sHUXO
+var Deployment_StartedAt = &s1oL9
+var Deployment_CompletedAt = &sR7fI
+var Deployment_AppliedExtensions = &s7E9l
+var Deployment_KmsKeyArn = &swzXH
+var Deployment_KmsKeyIdentifier = &sA48v
+var Deployment_VersionLabel = &ssjH5
+
+var GetDeploymentStrategyRequest = &sikug
+var GetDeploymentStrategyRequest_DeploymentStrategyId = &syLJb
+
+var GetEnvironmentRequest = &s2a79
+var GetEnvironmentRequest_ApplicationId = &snLX1
+var GetEnvironmentRequest_EnvironmentId = &syabf
+
+var GetExperimentDefinitionRequest = &sU46T
+var GetExperimentDefinitionRequest_ApplicationIdentifier = &sk2DY
+var GetExperimentDefinitionRequest_ExperimentDefinitionIdentifier = &sNmKM
+
+var GetExperimentRunRequest = &sHy9f
+var GetExperimentRunRequest_ApplicationIdentifier = &sp13Z
+var GetExperimentRunRequest_ExperimentDefinitionIdentifier = &sehXO
+var GetExperimentRunRequest_Run = &szWdd
+
+var ExperimentRun = &sZSle
+var ExperimentRun_ApplicationId = &sovRN
+var ExperimentRun_ExperimentDefinitionId = &sZWSc
+var ExperimentRun_Run = &s37vi
+var ExperimentRun_Description = &sXejh
+var ExperimentRun_Status = &sWecX
+var ExperimentRun_ExposurePercentage = &s7Auh
+var ExperimentRun_TreatmentOverrides = &sgRvG
+var ExperimentRun_Result = &sTEqk
+var ExperimentRun_StartedAt = &sy6Dc
+var ExperimentRun_UpdatedAt = &swTEg
+var ExperimentRun_EndedAt = &sP5d8
+var ExperimentRun_ExperimentDefinitionSnapshot = &sdUJJ
+
+var GetExtensionAssociationRequest = &skYRn
+var GetExtensionAssociationRequest_ExtensionAssociationId = &sLUxd
+
+var GetExtensionRequest = &sl8Wc
+var GetExtensionRequest_ExtensionIdentifier = &sWUYX
+var GetExtensionRequest_VersionNumber = &su2uz
+
+var GetHostedConfigurationVersionRequest = &souFd
+var GetHostedConfigurationVersionRequest_ApplicationId = &sNRCK
+var GetHostedConfigurationVersionRequest_ConfigurationProfileId = &sfrUb
+var GetHostedConfigurationVersionRequest_VersionNumber = &sM8sH
+
+var ListApplicationsRequest = &slCNQ
+var ListApplicationsRequest_MaxResults = &seCXC
+var ListApplicationsRequest_NextToken = &sCqVT
+
+var Applications = &swCQN
+var Applications_Items = &s6JpT
+var Applications_NextToken = &siQ3P
+
+var ListConfigurationProfilesRequest = &sQtna
+var ListConfigurationProfilesRequest_ApplicationId = &sY2ck
+var ListConfigurationProfilesRequest_MaxResults = &sgju9
+var ListConfigurationProfilesRequest_NextToken = &swma9
+var ListConfigurationProfilesRequest_Type = &sfWv1
+
+var ConfigurationProfiles = &skdRL
+var ConfigurationProfiles_Items = &sGYgP
+var ConfigurationProfiles_NextToken = &sPBA9
+
+var ListDeploymentsRequest = &sdNtZ
+var ListDeploymentsRequest_ApplicationId = &sHzoJ
+var ListDeploymentsRequest_EnvironmentId = &syH8g
+var ListDeploymentsRequest_MaxResults = &slQZ5
+var ListDeploymentsRequest_NextToken = &sLRZw
+
+var Deployments = &soHpw
+var Deployments_Items = &sqDKG
+var Deployments_NextToken = &ska6X
+
+var ListDeploymentStrategiesRequest = &sVlpJ
+var ListDeploymentStrategiesRequest_MaxResults = &sAc2U
+var ListDeploymentStrategiesRequest_NextToken = &sEt81
+
+var DeploymentStrategies = &sEt8R
+var DeploymentStrategies_Items = &sNpsc
+var DeploymentStrategies_NextToken = &s0jvc
+
+var ListEnvironmentsRequest = &snBNF
+var ListEnvironmentsRequest_ApplicationId = &sTcLW
+var ListEnvironmentsRequest_MaxResults = &sHhLX
+var ListEnvironmentsRequest_NextToken = &s4LDW
+
+var Environments = &soTOm
+var Environments_Items = &sL5iX
+var Environments_NextToken = &sRKAn
+
+var ListExperimentDefinitionsRequest = &saSpG
+var ListExperimentDefinitionsRequest_ApplicationIdentifier = &sAWBs
+var ListExperimentDefinitionsRequest_ConfigurationProfileIdentifier = &s14gl
+var ListExperimentDefinitionsRequest_EnvironmentIdentifier = &sDI7Q
+var ListExperimentDefinitionsRequest_Status = &surEQ
+var ListExperimentDefinitionsRequest_MaxResults = &s06aS
+var ListExperimentDefinitionsRequest_NextToken = &sNjRI
+
+var ExperimentDefinitions = &sRH2U
+var ExperimentDefinitions_Items = &somDp
+var ExperimentDefinitions_NextToken = &sgKIB
+
+var ListExperimentRunEventsRequest = &sEWbO
+var ListExperimentRunEventsRequest_ApplicationIdentifier = &smmR7
+var ListExperimentRunEventsRequest_ExperimentDefinitionIdentifier = &skVTJ
+var ListExperimentRunEventsRequest_Run = &sQrKB
+var ListExperimentRunEventsRequest_MaxResults = &ssBlf
+var ListExperimentRunEventsRequest_NextToken = &sDfOu
+
+var ExperimentRunEvents = &sQfdT
+var ExperimentRunEvents_Items = &s24P6
+var ExperimentRunEvents_NextToken = &saPbG
+
+var ListExperimentRunsRequest = &sbCKL
+var ListExperimentRunsRequest_ApplicationIdentifier = &sPkEP
+var ListExperimentRunsRequest_ExperimentDefinitionIdentifier = &s4HVR
+var ListExperimentRunsRequest_MaxResults = &sJbPV
+var ListExperimentRunsRequest_NextToken = &sqvaD
+var ListExperimentRunsRequest_Status = &sPGPh
+
+var ExperimentRuns = &sbILV
+var ExperimentRuns_Items = &sIfwh
+var ExperimentRuns_NextToken = &sVmtP
+
+var ListExtensionAssociationsRequest = &sCtHX
+var ListExtensionAssociationsRequest_ResourceIdentifier = &sJJc1
+var ListExtensionAssociationsRequest_ExtensionIdentifier = &sPiNV
+var ListExtensionAssociationsRequest_ExtensionVersionNumber = &s5jJc
+var ListExtensionAssociationsRequest_MaxResults = &slG7v
+var ListExtensionAssociationsRequest_NextToken = &s4DIJ
+
+var ExtensionAssociations = &sbA15
+var ExtensionAssociations_Items = &sjaXs
+var ExtensionAssociations_NextToken = &s2jD9
+
+var ListExtensionsRequest = &sJeHB
+var ListExtensionsRequest_MaxResults = &sqQIp
+var ListExtensionsRequest_NextToken = &sDocq
+var ListExtensionsRequest_Name = &skXvH
+
+var Extensions = &sWbp8
+var Extensions_Items = &sSx4f
+var Extensions_NextToken = &swDzR
+
+var ListHostedConfigurationVersionsRequest = &s07tN
+var ListHostedConfigurationVersionsRequest_ApplicationId = &srobP
+var ListHostedConfigurationVersionsRequest_ConfigurationProfileId = &sJe6j
+var ListHostedConfigurationVersionsRequest_MaxResults = &sycWC
+var ListHostedConfigurationVersionsRequest_NextToken = &sE4ju
+var ListHostedConfigurationVersionsRequest_VersionLabel = &sDqmS
+
+var HostedConfigurationVersions = &sJI6N
+var HostedConfigurationVersions_Items = &sz5s9
+var HostedConfigurationVersions_NextToken = &sz7am
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ResourceTags = &sAOPf
+var ResourceTags_Tags = &sVgnI
+
+var StartDeploymentRequest = &szzOK
+var StartDeploymentRequest_ApplicationId = &sJ3cr
+var StartDeploymentRequest_EnvironmentId = &snVjD
+var StartDeploymentRequest_DeploymentStrategyId = &sZ8LY
+var StartDeploymentRequest_ConfigurationProfileId = &s50y9
+var StartDeploymentRequest_ConfigurationVersion = &stE7c
+var StartDeploymentRequest_Description = &sfuxD
+var StartDeploymentRequest_Tags = &sC9ZY
+var StartDeploymentRequest_KmsKeyIdentifier = &sVLIV
+var StartDeploymentRequest_DynamicExtensionParameters = &s7qHd
+var StartDeploymentRequest_LatestDeploymentNumber = &smMed
+
+var StartExperimentRunRequest = &sAQwy
+var StartExperimentRunRequest_ApplicationIdentifier = &sYFyr
+var StartExperimentRunRequest_ExperimentDefinitionIdentifier = &sG5Fe
+var StartExperimentRunRequest_Description = &s7138
+var StartExperimentRunRequest_ExposurePercentage = &sb8Z9
+var StartExperimentRunRequest_TreatmentOverrides = &sfzIU
+var StartExperimentRunRequest_Tags = &sA3vx
+var StartExperimentRunRequest_DeploymentParameters = &suYYM
+
+var StopDeploymentRequest = &srQgF
+var StopDeploymentRequest_ApplicationId = &sVAZw
+var StopDeploymentRequest_EnvironmentId = &s5Jmp
+var StopDeploymentRequest_DeploymentNumber = &sOzSW
+var StopDeploymentRequest_AllowRevert = &sRFRI
+
+var StopExperimentRunRequest = &swdbG
+var StopExperimentRunRequest_ApplicationIdentifier = &sECgX
+var StopExperimentRunRequest_ExperimentDefinitionIdentifier = &sG2dj
+var StopExperimentRunRequest_Run = &sYvcd
+var StopExperimentRunRequest_Result = &ssNTZ
+var StopExperimentRunRequest_DeploymentParameters = &sZeBJ
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UpdateAccountSettingsRequest = &sLzh3
+var UpdateAccountSettingsRequest_DeletionProtection = &sgcby
+var UpdateAccountSettingsRequest_VendedMetrics = &s2HPb
+
+var UpdateApplicationRequest = &sS3Ed
+var UpdateApplicationRequest_ApplicationId = &st2dn
+var UpdateApplicationRequest_Name = &swCKc
+var UpdateApplicationRequest_Description = &sUtzg
+
+var UpdateConfigurationProfileRequest = &svQqF
+var UpdateConfigurationProfileRequest_ApplicationId = &sZkk2
+var UpdateConfigurationProfileRequest_ConfigurationProfileId = &s4mLC
+var UpdateConfigurationProfileRequest_Name = &suVs8
+var UpdateConfigurationProfileRequest_Description = &sVePV
+var UpdateConfigurationProfileRequest_RetrievalRoleArn = &sxWUs
+var UpdateConfigurationProfileRequest_Validators = &s01JQ
+var UpdateConfigurationProfileRequest_KmsKeyIdentifier = &sruX8
+
+var UpdateDeploymentStrategyRequest = &sWnIt
+var UpdateDeploymentStrategyRequest_DeploymentStrategyId = &sL4gv
+var UpdateDeploymentStrategyRequest_Description = &sXcaX
+var UpdateDeploymentStrategyRequest_DeploymentDurationInMinutes = &sXJJD
+var UpdateDeploymentStrategyRequest_FinalBakeTimeInMinutes = &sLBkH
+var UpdateDeploymentStrategyRequest_GrowthFactor = &sfXNZ
+var UpdateDeploymentStrategyRequest_GrowthType = &sktY7
+
+var UpdateEnvironmentRequest = &siNsE
+var UpdateEnvironmentRequest_ApplicationId = &sHjCT
+var UpdateEnvironmentRequest_EnvironmentId = &s3KuH
+var UpdateEnvironmentRequest_Name = &sN4rk
+var UpdateEnvironmentRequest_Description = &s4AlM
+var UpdateEnvironmentRequest_Monitors = &sqgR9
+
+var UpdateExperimentDefinitionRequest = &sIB2x
+var UpdateExperimentDefinitionRequest_ApplicationIdentifier = &snDm2
+var UpdateExperimentDefinitionRequest_ExperimentDefinitionIdentifier = &sdbyA
+var UpdateExperimentDefinitionRequest_Treatments = &sH40v
+var UpdateExperimentDefinitionRequest_Control = &s5ghz
+var UpdateExperimentDefinitionRequest_Hypothesis = &szgoh
+var UpdateExperimentDefinitionRequest_AudienceRule = &sCdK3
+var UpdateExperimentDefinitionRequest_AudienceDescription = &svft1
+var UpdateExperimentDefinitionRequest_LaunchCriteria = &sc2hg
+
+var UpdateExperimentRunRequest = &sXrwc
+var UpdateExperimentRunRequest_ApplicationIdentifier = &sqYbW
+var UpdateExperimentRunRequest_ExperimentDefinitionIdentifier = &sGEVF
+var UpdateExperimentRunRequest_Run = &smuL7
+var UpdateExperimentRunRequest_Description = &s0h7Y
+var UpdateExperimentRunRequest_ExposurePercentage = &sjpbV
+var UpdateExperimentRunRequest_TreatmentOverrides = &sd8De
+var UpdateExperimentRunRequest_DeploymentParameters = &sZEBC
+
+var UpdateExtensionAssociationRequest = &sfeSt
+var UpdateExtensionAssociationRequest_ExtensionAssociationId = &sJQjD
+var UpdateExtensionAssociationRequest_Parameters = &sBZ2o
+
+var UpdateExtensionRequest = &sf8Xk
+var UpdateExtensionRequest_ExtensionIdentifier = &spYd0
+var UpdateExtensionRequest_Description = &stmMx
+var UpdateExtensionRequest_Actions = &sAozq
+var UpdateExtensionRequest_Parameters = &ssoeC
+var UpdateExtensionRequest_VersionNumber = &sgr0N
+
+var ValidateConfigurationRequest = &s00jG
+var ValidateConfigurationRequest_ApplicationId = &sRKc7
+var ValidateConfigurationRequest_ConfigurationProfileId = &sCHcz
+var ValidateConfigurationRequest_ConfigurationVersion = &sS9t1
+
+var AmazonAppConfig = &smithy.ServiceSchema{Schema: &sO2Zw, Version: "2019-10-09"}

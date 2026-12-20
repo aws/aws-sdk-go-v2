@@ -4,9617 +4,7237 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AcceptMarketplaceRegistration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AcceptMarketplaceRegistration",
-}, smithy.ShapeTypeOperation, 0)
-
-var AssociateIamRoleToResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AssociateIamRoleToResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var AssociateVirtualMachinesToExadbVmCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AssociateVirtualMachinesToExadbVmCluster",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateAutonomousDatabase = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CreateAutonomousDatabase",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateAutonomousDatabaseBackup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CreateAutonomousDatabaseBackup",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateAutonomousDatabaseWallet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CreateAutonomousDatabaseWallet",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateCloudAutonomousVmCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CreateCloudAutonomousVmCluster",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateCloudExadataInfrastructure = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CreateCloudExadataInfrastructure",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateCloudVmCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CreateCloudVmCluster",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateExadbVmCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CreateExadbVmCluster",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateExascaleDbStorageVault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CreateExascaleDbStorageVault",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateOdbNetwork = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CreateOdbNetwork",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateOdbPeeringConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CreateOdbPeeringConnection",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteAutonomousDatabase = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DeleteAutonomousDatabase",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteAutonomousDatabaseBackup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DeleteAutonomousDatabaseBackup",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteCloudAutonomousVmCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DeleteCloudAutonomousVmCluster",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteCloudExadataInfrastructure = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DeleteCloudExadataInfrastructure",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteCloudVmCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DeleteCloudVmCluster",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteExadbVmCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DeleteExadbVmCluster",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteExascaleDbStorageVault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DeleteExascaleDbStorageVault",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteOdbNetwork = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DeleteOdbNetwork",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteOdbPeeringConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DeleteOdbPeeringConnection",
-}, smithy.ShapeTypeOperation, 0)
-
-var DisassociateIamRoleFromResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DisassociateIamRoleFromResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var DisassociateVirtualMachinesFromExadbVmCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DisassociateVirtualMachinesFromExadbVmCluster",
-}, smithy.ShapeTypeOperation, 0)
-
-var FailoverAutonomousDatabase = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "FailoverAutonomousDatabase",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetAutonomousDatabase = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetAutonomousDatabase",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetAutonomousDatabaseBackup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetAutonomousDatabaseBackup",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetAutonomousDatabaseWalletDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetAutonomousDatabaseWalletDetails",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetCloudAutonomousVmCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetCloudAutonomousVmCluster",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetCloudExadataInfrastructure = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetCloudExadataInfrastructure",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetCloudExadataInfrastructureUnallocatedResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetCloudExadataInfrastructureUnallocatedResources",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetCloudVmCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetCloudVmCluster",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetDbNode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetDbNode",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetDbServer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetDbServer",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetExadbVmCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetExadbVmCluster",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetExascaleDbStorageVault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetExascaleDbStorageVault",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetOciOnboardingStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetOciOnboardingStatus",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetOdbNetwork = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetOdbNetwork",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetOdbPeeringConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetOdbPeeringConnection",
-}, smithy.ShapeTypeOperation, 0)
-
-var InitializeService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "InitializeService",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAutonomousDatabaseBackups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListAutonomousDatabaseBackups",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAutonomousDatabaseCharacterSets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListAutonomousDatabaseCharacterSets",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAutonomousDatabaseClones = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListAutonomousDatabaseClones",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAutonomousDatabasePeers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListAutonomousDatabasePeers",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAutonomousDatabases = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListAutonomousDatabases",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAutonomousDatabaseVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListAutonomousDatabaseVersions",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAutonomousVirtualMachines = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListAutonomousVirtualMachines",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListCloudAutonomousVmClusters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListCloudAutonomousVmClusters",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListCloudExadataInfrastructures = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListCloudExadataInfrastructures",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListCloudVmClusters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListCloudVmClusters",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListDbNodes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListDbNodes",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListDbServers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListDbServers",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListDbSystemShapes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListDbSystemShapes",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListExadbVmClusters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListExadbVmClusters",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListExascaleDbStorageVaults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListExascaleDbStorageVaults",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListFlexComponents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListFlexComponents",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListGiMinorVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListGiMinorVersions",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListGiVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListGiVersions",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListOdbNetworks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListOdbNetworks",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListOdbPeeringConnections = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListOdbPeeringConnections",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListSystemVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListSystemVersions",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var RebootAutonomousDatabase = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "RebootAutonomousDatabase",
-}, smithy.ShapeTypeOperation, 0)
-
-var RebootDbNode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "RebootDbNode",
-}, smithy.ShapeTypeOperation, 0)
-
-var RestoreAutonomousDatabase = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "RestoreAutonomousDatabase",
-}, smithy.ShapeTypeOperation, 0)
-
-var ShrinkAutonomousDatabase = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ShrinkAutonomousDatabase",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartAutonomousDatabase = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "StartAutonomousDatabase",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartDbNode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "StartDbNode",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopAutonomousDatabase = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "StopAutonomousDatabase",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopDbNode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "StopDbNode",
-}, smithy.ShapeTypeOperation, 0)
-
-var SwitchoverAutonomousDatabase = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "SwitchoverAutonomousDatabase",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateAutonomousDatabase = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "UpdateAutonomousDatabase",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateAutonomousDatabaseBackup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "UpdateAutonomousDatabaseBackup",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateCloudExadataInfrastructure = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "UpdateCloudExadataInfrastructure",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateExadbVmCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "UpdateExadbVmCluster",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateExascaleDbStorageVault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "UpdateExascaleDbStorageVault",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateOdbNetwork = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "UpdateOdbNetwork",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateOdbPeeringConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "UpdateOdbPeeringConnection",
-}, smithy.ShapeTypeOperation, 0)
-
-var _Odb = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "Odb",
-}, smithy.ShapeTypeService, 0)
-
-var Odb = smithy.NewServiceSchema(_Odb, "2024-08-20")
-
-var Access = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "Access",
-}, smithy.ShapeTypeEnum, 2)
-var Access_ENABLED *smithy.Schema
-
-var Access_DISABLED *smithy.Schema
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_message *smithy.Schema
-
-var AdminPasswordSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AdminPasswordSource",
-}, smithy.ShapeTypeEnum, 2)
-var AdminPasswordSource_CUSTOMER_MANAGED_AWS_SECRET *smithy.Schema
-
-var AdminPasswordSource_API_REQUEST_PARAMETER *smithy.Schema
-
-var AdminPasswordSourceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AdminPasswordSourceConfiguration",
-}, smithy.ShapeTypeUnion, 1)
-var AdminPasswordSourceConfiguration_customerManagedAwsSecret *smithy.Schema
-
-var AdminPasswordSourceConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AdminPasswordSourceConfigurationInput",
-}, smithy.ShapeTypeUnion, 1)
-var AdminPasswordSourceConfigurationInput_customerManagedAwsSecret *smithy.Schema
-
-var AdminPasswordSourceSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AdminPasswordSourceSummary",
-}, smithy.ShapeTypeStructure, 2)
-var AdminPasswordSourceSummary_adminPasswordSource *smithy.Schema
-
-var AdminPasswordSourceSummary_adminPasswordSourceConfiguration *smithy.Schema
-
-var _Arn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "Arn",
-}, smithy.ShapeTypeString, 0)
-
-var AutonomousDatabase = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AutonomousDatabase",
-}, smithy.ShapeTypeStructure, 104)
-var AutonomousDatabase_autonomousDatabaseId *smithy.Schema
-
-var AutonomousDatabase_autonomousDatabaseArn *smithy.Schema
-
-var AutonomousDatabase_ociResourceAnchorName *smithy.Schema
-
-var AutonomousDatabase_percentProgress *smithy.Schema
-
-var AutonomousDatabase_ocid *smithy.Schema
-
-var AutonomousDatabase_ociUrl *smithy.Schema
-
-var AutonomousDatabase_displayName *smithy.Schema
-
-var AutonomousDatabase_dbName *smithy.Schema
-
-var AutonomousDatabase_sourceId *smithy.Schema
-
-var AutonomousDatabase_status *smithy.Schema
-
-var AutonomousDatabase_statusReason *smithy.Schema
-
-var AutonomousDatabase_databaseType *smithy.Schema
-
-var AutonomousDatabase_dbVersion *smithy.Schema
-
-var AutonomousDatabase_dbWorkload *smithy.Schema
-
-var AutonomousDatabase_characterSet *smithy.Schema
-
-var AutonomousDatabase_ncharacterSet *smithy.Schema
-
-var AutonomousDatabase_databaseEdition *smithy.Schema
-
-var AutonomousDatabase_licenseModel *smithy.Schema
-
-var AutonomousDatabase_openMode *smithy.Schema
-
-var AutonomousDatabase_permissionLevel *smithy.Schema
-
-var AutonomousDatabase_isMtlsConnectionRequired *smithy.Schema
-
-var AutonomousDatabase_autonomousMaintenanceScheduleType *smithy.Schema
-
-var AutonomousDatabase_netServicesArchitecture *smithy.Schema
-
-var AutonomousDatabase_availableUpgradeVersions *smithy.Schema
-
-var AutonomousDatabase_byolComputeCountLimit *smithy.Schema
-
-var AutonomousDatabase_connectionStringDetails *smithy.Schema
-
-var AutonomousDatabase_serviceConsoleUrl *smithy.Schema
-
-var AutonomousDatabase_sqlWebDeveloperUrl *smithy.Schema
-
-var AutonomousDatabase_customerContacts *smithy.Schema
-
-var AutonomousDatabase_apexDetails *smithy.Schema
-
-var AutonomousDatabase_standbyDb *smithy.Schema
-
-var AutonomousDatabase_localStandbyDb *smithy.Schema
-
-var AutonomousDatabase_dataSafeStatus *smithy.Schema
-
-var AutonomousDatabase_databaseManagementStatus *smithy.Schema
-
-var AutonomousDatabase_operationsInsightsStatus *smithy.Schema
-
-var AutonomousDatabase_availabilityZone *smithy.Schema
-
-var AutonomousDatabase_availabilityZoneId *smithy.Schema
-
-var AutonomousDatabase_maintenanceTargetComponent *smithy.Schema
-
-var AutonomousDatabase_connectionUrls *smithy.Schema
-
-var AutonomousDatabase_dbToolsDetails *smithy.Schema
-
-var AutonomousDatabase_scheduledOperations *smithy.Schema
-
-var AutonomousDatabase_resourcePoolLeaderId *smithy.Schema
-
-var AutonomousDatabase_computeCount *smithy.Schema
-
-var AutonomousDatabase_computeModel *smithy.Schema
-
-var AutonomousDatabase_cpuCoreCount *smithy.Schema
-
-var AutonomousDatabase_memoryPerOracleComputeUnitInGBs *smithy.Schema
-
-var AutonomousDatabase_provisionableCpus *smithy.Schema
-
-var AutonomousDatabase_isAutoScalingEnabled *smithy.Schema
-
-var AutonomousDatabase_dataStorageSizeInTBs *smithy.Schema
-
-var AutonomousDatabase_dataStorageSizeInGBs *smithy.Schema
-
-var AutonomousDatabase_usedDataStorageSizeInTBs *smithy.Schema
-
-var AutonomousDatabase_usedDataStorageSizeInGBs *smithy.Schema
-
-var AutonomousDatabase_actualUsedDataStorageSizeInTBs *smithy.Schema
-
-var AutonomousDatabase_allocatedStorageSizeInTBs *smithy.Schema
-
-var AutonomousDatabase_inMemoryAreaInGBs *smithy.Schema
-
-var AutonomousDatabase_isAutoScalingForStorageEnabled *smithy.Schema
-
-var AutonomousDatabase_odbNetworkId *smithy.Schema
-
-var AutonomousDatabase_odbNetworkArn *smithy.Schema
-
-var AutonomousDatabase_privateEndpoint *smithy.Schema
-
-var AutonomousDatabase_privateEndpointIp *smithy.Schema
-
-var AutonomousDatabase_privateEndpointLabel *smithy.Schema
-
-var AutonomousDatabase_allowlistedIps *smithy.Schema
-
-var AutonomousDatabase_standbyAllowlistedIps *smithy.Schema
-
-var AutonomousDatabase_standbyAllowlistedIpsSource *smithy.Schema
-
-var AutonomousDatabase_isLocalDataGuardEnabled *smithy.Schema
-
-var AutonomousDatabase_isRemoteDataGuardEnabled *smithy.Schema
-
-var AutonomousDatabase_localDisasterRecoveryType *smithy.Schema
-
-var AutonomousDatabase_role *smithy.Schema
-
-var AutonomousDatabase_peerDbIds *smithy.Schema
-
-var AutonomousDatabase_failedDataRecoveryInSeconds *smithy.Schema
-
-var AutonomousDatabase_localAdgAutoFailoverMaxDataLossLimit *smithy.Schema
-
-var AutonomousDatabase_remoteDisasterRecoveryConfiguration *smithy.Schema
-
-var AutonomousDatabase_isRefreshableClone *smithy.Schema
-
-var AutonomousDatabase_refreshableMode *smithy.Schema
-
-var AutonomousDatabase_refreshableStatus *smithy.Schema
-
-var AutonomousDatabase_autoRefreshFrequencyInSeconds *smithy.Schema
-
-var AutonomousDatabase_autoRefreshPointLagInSeconds *smithy.Schema
-
-var AutonomousDatabase_isReconnectCloneEnabled *smithy.Schema
-
-var AutonomousDatabase_cloneTableSpaceList *smithy.Schema
-
-var AutonomousDatabase_backupRetentionPeriodInDays *smithy.Schema
-
-var AutonomousDatabase_longTermBackupSchedule *smithy.Schema
-
-var AutonomousDatabase_isBackupRetentionLocked *smithy.Schema
-
-var AutonomousDatabase_totalBackupStorageSizeInGBs *smithy.Schema
-
-var AutonomousDatabase_resourcePoolSummary *smithy.Schema
-
-var AutonomousDatabase_encryptionSummary *smithy.Schema
-
-var AutonomousDatabase_createdAt *smithy.Schema
-
-var AutonomousDatabase_timeOfLastBackup *smithy.Schema
-
-var AutonomousDatabase_timeMaintenanceBegin *smithy.Schema
-
-var AutonomousDatabase_timeMaintenanceEnd *smithy.Schema
-
-var AutonomousDatabase_timeLocalDataGuardEnabled *smithy.Schema
-
-var AutonomousDatabase_timeDataGuardRoleChanged *smithy.Schema
-
-var AutonomousDatabase_timeOfLastSwitchover *smithy.Schema
-
-var AutonomousDatabase_timeOfLastFailover *smithy.Schema
-
-var AutonomousDatabase_timeOfLastRefresh *smithy.Schema
-
-var AutonomousDatabase_timeOfLastRefreshPoint *smithy.Schema
-
-var AutonomousDatabase_timeOfNextRefresh *smithy.Schema
-
-var AutonomousDatabase_timeOfAutoRefreshStart *smithy.Schema
-
-var AutonomousDatabase_timeDeletionOfFreeAutonomousDatabase *smithy.Schema
-
-var AutonomousDatabase_timeReclamationOfFreeAutonomousDatabase *smithy.Schema
-
-var AutonomousDatabase_timeDisasterRecoveryRoleChanged *smithy.Schema
-
-var AutonomousDatabase_timeUntilReconnectCloneEnabled *smithy.Schema
-
-var AutonomousDatabase_nextLongTermBackupTimeStamp *smithy.Schema
-
-var AutonomousDatabase_timeUndeleted *smithy.Schema
-
-var AutonomousDatabase_adminPasswordSourceSummary *smithy.Schema
-
-var AutonomousDatabaseApex = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AutonomousDatabaseApex",
-}, smithy.ShapeTypeStructure, 2)
-var AutonomousDatabaseApex_apexVersion *smithy.Schema
-
-var AutonomousDatabaseApex_ordsVersion *smithy.Schema
-
-var AutonomousDatabaseBackup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AutonomousDatabaseBackup",
-}, smithy.ShapeTypeStructure, 15)
-var AutonomousDatabaseBackup_autonomousDatabaseBackupId *smithy.Schema
-
-var AutonomousDatabaseBackup_autonomousDatabaseBackupArn *smithy.Schema
-
-var AutonomousDatabaseBackup_autonomousDatabaseId *smithy.Schema
-
-var AutonomousDatabaseBackup_ocid *smithy.Schema
-
-var AutonomousDatabaseBackup_displayName *smithy.Schema
-
-var AutonomousDatabaseBackup_dbVersion *smithy.Schema
-
-var AutonomousDatabaseBackup_status *smithy.Schema
-
-var AutonomousDatabaseBackup_statusReason *smithy.Schema
-
-var AutonomousDatabaseBackup_isAutomatic *smithy.Schema
-
-var AutonomousDatabaseBackup_retentionPeriodInDays *smithy.Schema
-
-var AutonomousDatabaseBackup_sizeInTBs *smithy.Schema
-
-var AutonomousDatabaseBackup_timeAvailableTill *smithy.Schema
-
-var AutonomousDatabaseBackup_timeStarted *smithy.Schema
-
-var AutonomousDatabaseBackup_timeEnded *smithy.Schema
-
-var AutonomousDatabaseBackup_type *smithy.Schema
-
-var _AutonomousDatabaseBackupList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AutonomousDatabaseBackupList",
-}, smithy.ShapeTypeList, 1)
-var _AutonomousDatabaseBackupList_member *smithy.Schema
-
-var AutonomousDatabaseBackupStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AutonomousDatabaseBackupStatus",
-}, smithy.ShapeTypeEnum, 5)
-var AutonomousDatabaseBackupStatus_ACTIVE *smithy.Schema
-
-var AutonomousDatabaseBackupStatus_CREATING *smithy.Schema
-
-var AutonomousDatabaseBackupStatus_UPDATING *smithy.Schema
-
-var AutonomousDatabaseBackupStatus_DELETING *smithy.Schema
-
-var AutonomousDatabaseBackupStatus_FAILED *smithy.Schema
-
-var AutonomousDatabaseBackupSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AutonomousDatabaseBackupSummary",
-}, smithy.ShapeTypeStructure, 15)
-var AutonomousDatabaseBackupSummary_autonomousDatabaseBackupId *smithy.Schema
-
-var AutonomousDatabaseBackupSummary_autonomousDatabaseBackupArn *smithy.Schema
-
-var AutonomousDatabaseBackupSummary_autonomousDatabaseId *smithy.Schema
-
-var AutonomousDatabaseBackupSummary_ocid *smithy.Schema
-
-var AutonomousDatabaseBackupSummary_displayName *smithy.Schema
-
-var AutonomousDatabaseBackupSummary_dbVersion *smithy.Schema
-
-var AutonomousDatabaseBackupSummary_status *smithy.Schema
-
-var AutonomousDatabaseBackupSummary_statusReason *smithy.Schema
-
-var AutonomousDatabaseBackupSummary_isAutomatic *smithy.Schema
-
-var AutonomousDatabaseBackupSummary_retentionPeriodInDays *smithy.Schema
-
-var AutonomousDatabaseBackupSummary_sizeInTBs *smithy.Schema
-
-var AutonomousDatabaseBackupSummary_timeAvailableTill *smithy.Schema
-
-var AutonomousDatabaseBackupSummary_timeStarted *smithy.Schema
-
-var AutonomousDatabaseBackupSummary_timeEnded *smithy.Schema
-
-var AutonomousDatabaseBackupSummary_type *smithy.Schema
-
-var AutonomousDatabaseBackupType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AutonomousDatabaseBackupType",
-}, smithy.ShapeTypeEnum, 6)
-var AutonomousDatabaseBackupType_INCREMENTAL *smithy.Schema
-
-var AutonomousDatabaseBackupType_FULL *smithy.Schema
-
-var AutonomousDatabaseBackupType_LONGTERM *smithy.Schema
-
-var AutonomousDatabaseBackupType_VIRTUAL_FULL *smithy.Schema
-
-var AutonomousDatabaseBackupType_CUMULATIVE_INCREMENTAL *smithy.Schema
-
-var AutonomousDatabaseBackupType_ROLL_FORWARD_IMAGE_COPY *smithy.Schema
-
-var _AutonomousDatabaseCharacterSetList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AutonomousDatabaseCharacterSetList",
-}, smithy.ShapeTypeList, 1)
-var _AutonomousDatabaseCharacterSetList_member *smithy.Schema
-
-var AutonomousDatabaseCharacterSetSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AutonomousDatabaseCharacterSetSummary",
-}, smithy.ShapeTypeStructure, 1)
-var AutonomousDatabaseCharacterSetSummary_characterSet *smithy.Schema
-
-var AutonomousDatabaseConnectionStrings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AutonomousDatabaseConnectionStrings",
-}, smithy.ShapeTypeStructure, 6)
-var AutonomousDatabaseConnectionStrings_allConnectionStrings *smithy.Schema
-
-var AutonomousDatabaseConnectionStrings_dedicated *smithy.Schema
-
-var AutonomousDatabaseConnectionStrings_high *smithy.Schema
-
-var AutonomousDatabaseConnectionStrings_medium *smithy.Schema
-
-var AutonomousDatabaseConnectionStrings_low *smithy.Schema
-
-var AutonomousDatabaseConnectionStrings_profiles *smithy.Schema
-
-var AutonomousDatabaseConnectionUrls = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AutonomousDatabaseConnectionUrls",
-}, smithy.ShapeTypeStructure, 9)
-var AutonomousDatabaseConnectionUrls_apexUrl *smithy.Schema
-
-var AutonomousDatabaseConnectionUrls_databaseTransformsUrl *smithy.Schema
-
-var AutonomousDatabaseConnectionUrls_graphStudioUrl *smithy.Schema
-
-var AutonomousDatabaseConnectionUrls_machineLearningNotebookUrl *smithy.Schema
-
-var AutonomousDatabaseConnectionUrls_machineLearningUserManagementUrl *smithy.Schema
-
-var AutonomousDatabaseConnectionUrls_mongoDbUrl *smithy.Schema
-
-var AutonomousDatabaseConnectionUrls_ordsUrl *smithy.Schema
-
-var AutonomousDatabaseConnectionUrls_spatialStudioUrl *smithy.Schema
-
-var AutonomousDatabaseConnectionUrls_sqlDevWebUrl *smithy.Schema
-
-var _AutonomousDatabaseList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AutonomousDatabaseList",
-}, smithy.ShapeTypeList, 1)
-var _AutonomousDatabaseList_member *smithy.Schema
-
-var _AutonomousDatabasePeerList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AutonomousDatabasePeerList",
-}, smithy.ShapeTypeList, 1)
-var _AutonomousDatabasePeerList_member *smithy.Schema
-
-var AutonomousDatabasePeerSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AutonomousDatabasePeerSummary",
-}, smithy.ShapeTypeStructure, 4)
-var AutonomousDatabasePeerSummary_autonomousDatabaseId *smithy.Schema
-
-var AutonomousDatabasePeerSummary_autonomousDatabaseArn *smithy.Schema
-
-var AutonomousDatabasePeerSummary_ocid *smithy.Schema
-
-var AutonomousDatabasePeerSummary_region *smithy.Schema
-
-var AutonomousDatabaseResourceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AutonomousDatabaseResourceStatus",
-}, smithy.ShapeTypeEnum, 22)
-var AutonomousDatabaseResourceStatus_AVAILABLE *smithy.Schema
-
-var AutonomousDatabaseResourceStatus_FAILED *smithy.Schema
-
-var AutonomousDatabaseResourceStatus_PROVISIONING *smithy.Schema
-
-var AutonomousDatabaseResourceStatus_TERMINATED *smithy.Schema
-
-var AutonomousDatabaseResourceStatus_TERMINATING *smithy.Schema
-
-var AutonomousDatabaseResourceStatus_UPDATING *smithy.Schema
-
-var AutonomousDatabaseResourceStatus_MAINTENANCE_IN_PROGRESS *smithy.Schema
-
-var AutonomousDatabaseResourceStatus_STOPPING *smithy.Schema
-
-var AutonomousDatabaseResourceStatus_STOPPED *smithy.Schema
-
-var AutonomousDatabaseResourceStatus_STARTING *smithy.Schema
-
-var AutonomousDatabaseResourceStatus_UNAVAILABLE *smithy.Schema
-
-var AutonomousDatabaseResourceStatus_RESTORE_IN_PROGRESS *smithy.Schema
-
-var AutonomousDatabaseResourceStatus_RESTORE_FAILED *smithy.Schema
-
-var AutonomousDatabaseResourceStatus_BACKUP_IN_PROGRESS *smithy.Schema
-
-var AutonomousDatabaseResourceStatus_SCALE_IN_PROGRESS *smithy.Schema
-
-var AutonomousDatabaseResourceStatus_AVAILABLE_NEEDS_ATTENTION *smithy.Schema
-
-var AutonomousDatabaseResourceStatus_RESTARTING *smithy.Schema
-
-var AutonomousDatabaseResourceStatus_RECREATING *smithy.Schema
-
-var AutonomousDatabaseResourceStatus_ROLE_CHANGE_IN_PROGRESS *smithy.Schema
-
-var AutonomousDatabaseResourceStatus_UPGRADING *smithy.Schema
-
-var AutonomousDatabaseResourceStatus_INACCESSIBLE *smithy.Schema
-
-var AutonomousDatabaseResourceStatus_STANDBY *smithy.Schema
-
-var AutonomousDatabaseSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AutonomousDatabaseSummary",
-}, smithy.ShapeTypeStructure, 104)
-var AutonomousDatabaseSummary_autonomousDatabaseId *smithy.Schema
-
-var AutonomousDatabaseSummary_autonomousDatabaseArn *smithy.Schema
-
-var AutonomousDatabaseSummary_ociResourceAnchorName *smithy.Schema
-
-var AutonomousDatabaseSummary_percentProgress *smithy.Schema
-
-var AutonomousDatabaseSummary_ocid *smithy.Schema
-
-var AutonomousDatabaseSummary_ociUrl *smithy.Schema
-
-var AutonomousDatabaseSummary_displayName *smithy.Schema
-
-var AutonomousDatabaseSummary_dbName *smithy.Schema
-
-var AutonomousDatabaseSummary_sourceId *smithy.Schema
-
-var AutonomousDatabaseSummary_status *smithy.Schema
-
-var AutonomousDatabaseSummary_statusReason *smithy.Schema
-
-var AutonomousDatabaseSummary_databaseType *smithy.Schema
-
-var AutonomousDatabaseSummary_dbVersion *smithy.Schema
-
-var AutonomousDatabaseSummary_dbWorkload *smithy.Schema
-
-var AutonomousDatabaseSummary_characterSet *smithy.Schema
-
-var AutonomousDatabaseSummary_ncharacterSet *smithy.Schema
-
-var AutonomousDatabaseSummary_databaseEdition *smithy.Schema
-
-var AutonomousDatabaseSummary_licenseModel *smithy.Schema
-
-var AutonomousDatabaseSummary_openMode *smithy.Schema
-
-var AutonomousDatabaseSummary_permissionLevel *smithy.Schema
-
-var AutonomousDatabaseSummary_isMtlsConnectionRequired *smithy.Schema
-
-var AutonomousDatabaseSummary_autonomousMaintenanceScheduleType *smithy.Schema
-
-var AutonomousDatabaseSummary_netServicesArchitecture *smithy.Schema
-
-var AutonomousDatabaseSummary_availableUpgradeVersions *smithy.Schema
-
-var AutonomousDatabaseSummary_byolComputeCountLimit *smithy.Schema
-
-var AutonomousDatabaseSummary_connectionStringDetails *smithy.Schema
-
-var AutonomousDatabaseSummary_serviceConsoleUrl *smithy.Schema
-
-var AutonomousDatabaseSummary_sqlWebDeveloperUrl *smithy.Schema
-
-var AutonomousDatabaseSummary_customerContacts *smithy.Schema
-
-var AutonomousDatabaseSummary_apexDetails *smithy.Schema
-
-var AutonomousDatabaseSummary_standbyDb *smithy.Schema
-
-var AutonomousDatabaseSummary_localStandbyDb *smithy.Schema
-
-var AutonomousDatabaseSummary_dataSafeStatus *smithy.Schema
-
-var AutonomousDatabaseSummary_databaseManagementStatus *smithy.Schema
-
-var AutonomousDatabaseSummary_operationsInsightsStatus *smithy.Schema
-
-var AutonomousDatabaseSummary_availabilityZone *smithy.Schema
-
-var AutonomousDatabaseSummary_availabilityZoneId *smithy.Schema
-
-var AutonomousDatabaseSummary_maintenanceTargetComponent *smithy.Schema
-
-var AutonomousDatabaseSummary_connectionUrls *smithy.Schema
-
-var AutonomousDatabaseSummary_dbToolsDetails *smithy.Schema
-
-var AutonomousDatabaseSummary_scheduledOperations *smithy.Schema
-
-var AutonomousDatabaseSummary_resourcePoolLeaderId *smithy.Schema
-
-var AutonomousDatabaseSummary_computeCount *smithy.Schema
-
-var AutonomousDatabaseSummary_computeModel *smithy.Schema
-
-var AutonomousDatabaseSummary_cpuCoreCount *smithy.Schema
-
-var AutonomousDatabaseSummary_memoryPerOracleComputeUnitInGBs *smithy.Schema
-
-var AutonomousDatabaseSummary_provisionableCpus *smithy.Schema
-
-var AutonomousDatabaseSummary_isAutoScalingEnabled *smithy.Schema
-
-var AutonomousDatabaseSummary_dataStorageSizeInTBs *smithy.Schema
-
-var AutonomousDatabaseSummary_dataStorageSizeInGBs *smithy.Schema
-
-var AutonomousDatabaseSummary_usedDataStorageSizeInTBs *smithy.Schema
-
-var AutonomousDatabaseSummary_usedDataStorageSizeInGBs *smithy.Schema
-
-var AutonomousDatabaseSummary_actualUsedDataStorageSizeInTBs *smithy.Schema
-
-var AutonomousDatabaseSummary_allocatedStorageSizeInTBs *smithy.Schema
-
-var AutonomousDatabaseSummary_inMemoryAreaInGBs *smithy.Schema
-
-var AutonomousDatabaseSummary_isAutoScalingForStorageEnabled *smithy.Schema
-
-var AutonomousDatabaseSummary_odbNetworkId *smithy.Schema
-
-var AutonomousDatabaseSummary_odbNetworkArn *smithy.Schema
-
-var AutonomousDatabaseSummary_privateEndpoint *smithy.Schema
-
-var AutonomousDatabaseSummary_privateEndpointIp *smithy.Schema
-
-var AutonomousDatabaseSummary_privateEndpointLabel *smithy.Schema
-
-var AutonomousDatabaseSummary_allowlistedIps *smithy.Schema
-
-var AutonomousDatabaseSummary_standbyAllowlistedIps *smithy.Schema
-
-var AutonomousDatabaseSummary_standbyAllowlistedIpsSource *smithy.Schema
-
-var AutonomousDatabaseSummary_isLocalDataGuardEnabled *smithy.Schema
-
-var AutonomousDatabaseSummary_isRemoteDataGuardEnabled *smithy.Schema
-
-var AutonomousDatabaseSummary_localDisasterRecoveryType *smithy.Schema
-
-var AutonomousDatabaseSummary_role *smithy.Schema
-
-var AutonomousDatabaseSummary_peerDbIds *smithy.Schema
-
-var AutonomousDatabaseSummary_failedDataRecoveryInSeconds *smithy.Schema
-
-var AutonomousDatabaseSummary_localAdgAutoFailoverMaxDataLossLimit *smithy.Schema
-
-var AutonomousDatabaseSummary_remoteDisasterRecoveryConfiguration *smithy.Schema
-
-var AutonomousDatabaseSummary_isRefreshableClone *smithy.Schema
-
-var AutonomousDatabaseSummary_refreshableMode *smithy.Schema
-
-var AutonomousDatabaseSummary_refreshableStatus *smithy.Schema
-
-var AutonomousDatabaseSummary_autoRefreshFrequencyInSeconds *smithy.Schema
-
-var AutonomousDatabaseSummary_autoRefreshPointLagInSeconds *smithy.Schema
-
-var AutonomousDatabaseSummary_isReconnectCloneEnabled *smithy.Schema
-
-var AutonomousDatabaseSummary_cloneTableSpaceList *smithy.Schema
-
-var AutonomousDatabaseSummary_backupRetentionPeriodInDays *smithy.Schema
-
-var AutonomousDatabaseSummary_longTermBackupSchedule *smithy.Schema
-
-var AutonomousDatabaseSummary_isBackupRetentionLocked *smithy.Schema
-
-var AutonomousDatabaseSummary_totalBackupStorageSizeInGBs *smithy.Schema
-
-var AutonomousDatabaseSummary_resourcePoolSummary *smithy.Schema
-
-var AutonomousDatabaseSummary_encryptionSummary *smithy.Schema
-
-var AutonomousDatabaseSummary_createdAt *smithy.Schema
-
-var AutonomousDatabaseSummary_timeOfLastBackup *smithy.Schema
-
-var AutonomousDatabaseSummary_timeMaintenanceBegin *smithy.Schema
-
-var AutonomousDatabaseSummary_timeMaintenanceEnd *smithy.Schema
-
-var AutonomousDatabaseSummary_timeLocalDataGuardEnabled *smithy.Schema
-
-var AutonomousDatabaseSummary_timeDataGuardRoleChanged *smithy.Schema
-
-var AutonomousDatabaseSummary_timeOfLastSwitchover *smithy.Schema
-
-var AutonomousDatabaseSummary_timeOfLastFailover *smithy.Schema
-
-var AutonomousDatabaseSummary_timeOfLastRefresh *smithy.Schema
-
-var AutonomousDatabaseSummary_timeOfLastRefreshPoint *smithy.Schema
-
-var AutonomousDatabaseSummary_timeOfNextRefresh *smithy.Schema
-
-var AutonomousDatabaseSummary_timeOfAutoRefreshStart *smithy.Schema
-
-var AutonomousDatabaseSummary_timeDeletionOfFreeAutonomousDatabase *smithy.Schema
-
-var AutonomousDatabaseSummary_timeReclamationOfFreeAutonomousDatabase *smithy.Schema
-
-var AutonomousDatabaseSummary_timeDisasterRecoveryRoleChanged *smithy.Schema
-
-var AutonomousDatabaseSummary_timeUntilReconnectCloneEnabled *smithy.Schema
-
-var AutonomousDatabaseSummary_nextLongTermBackupTimeStamp *smithy.Schema
-
-var AutonomousDatabaseSummary_timeUndeleted *smithy.Schema
-
-var AutonomousDatabaseSummary_adminPasswordSourceSummary *smithy.Schema
-
-var _AutonomousDatabaseVersionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AutonomousDatabaseVersionList",
-}, smithy.ShapeTypeList, 1)
-var _AutonomousDatabaseVersionList_member *smithy.Schema
-
-var AutonomousDatabaseVersionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AutonomousDatabaseVersionSummary",
-}, smithy.ShapeTypeStructure, 3)
-var AutonomousDatabaseVersionSummary_dbWorkload *smithy.Schema
-
-var AutonomousDatabaseVersionSummary_details *smithy.Schema
-
-var AutonomousDatabaseVersionSummary_version *smithy.Schema
-
-var AutonomousDatabaseWalletDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AutonomousDatabaseWalletDetails",
-}, smithy.ShapeTypeStructure, 3)
-var AutonomousDatabaseWalletDetails_status *smithy.Schema
-
-var AutonomousDatabaseWalletDetails_timeRotated *smithy.Schema
-
-var AutonomousDatabaseWalletDetails_passwordSourceSummary *smithy.Schema
-
-var _AutonomousDatabaseWalletFile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AutonomousDatabaseWalletFile",
-}, smithy.ShapeTypeBlob, 0, &smithytraits.MediaType{Type: "application/zip"},
-	&smithytraits.Sensitive{})
-
-var AutonomousDatabaseWalletStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AutonomousDatabaseWalletStatus",
-}, smithy.ShapeTypeEnum, 2)
-var AutonomousDatabaseWalletStatus_ACTIVE *smithy.Schema
-
-var AutonomousDatabaseWalletStatus_UPDATING *smithy.Schema
-
-var AutonomousMaintenanceScheduleType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AutonomousMaintenanceScheduleType",
-}, smithy.ShapeTypeEnum, 2)
-var AutonomousMaintenanceScheduleType_EARLY *smithy.Schema
-
-var AutonomousMaintenanceScheduleType_REGULAR *smithy.Schema
-
-var _AutonomousVirtualMachineList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AutonomousVirtualMachineList",
-}, smithy.ShapeTypeList, 1)
-var _AutonomousVirtualMachineList_member *smithy.Schema
-
-var AutonomousVirtualMachineSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AutonomousVirtualMachineSummary",
-}, smithy.ShapeTypeStructure, 13)
-var AutonomousVirtualMachineSummary_autonomousVirtualMachineId *smithy.Schema
-
-var AutonomousVirtualMachineSummary_status *smithy.Schema
-
-var AutonomousVirtualMachineSummary_statusReason *smithy.Schema
-
-var AutonomousVirtualMachineSummary_vmName *smithy.Schema
-
-var AutonomousVirtualMachineSummary_dbServerId *smithy.Schema
-
-var AutonomousVirtualMachineSummary_dbServerDisplayName *smithy.Schema
-
-var AutonomousVirtualMachineSummary_cpuCoreCount *smithy.Schema
-
-var AutonomousVirtualMachineSummary_memorySizeInGBs *smithy.Schema
-
-var AutonomousVirtualMachineSummary_dbNodeStorageSizeInGBs *smithy.Schema
-
-var AutonomousVirtualMachineSummary_clientIpAddress *smithy.Schema
-
-var AutonomousVirtualMachineSummary_cloudAutonomousVmClusterId *smithy.Schema
-
-var AutonomousVirtualMachineSummary_ocid *smithy.Schema
-
-var AutonomousVirtualMachineSummary_ociResourceAnchorName *smithy.Schema
-
-var AwsEncryptionKeyConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AwsEncryptionKeyConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var AwsEncryptionKeyConfiguration_iamRoleArn *smithy.Schema
-
-var AwsEncryptionKeyConfiguration_externalIdType *smithy.Schema
-
-var AwsEncryptionKeyConfiguration_kmsKeyId *smithy.Schema
-
-var AwsEncryptionKeyConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AwsEncryptionKeyConfigurationInput",
-}, smithy.ShapeTypeStructure, 3)
-var AwsEncryptionKeyConfigurationInput_iamRoleArn *smithy.Schema
-
-var AwsEncryptionKeyConfigurationInput_externalIdType *smithy.Schema
-
-var AwsEncryptionKeyConfigurationInput_kmsKeyId *smithy.Schema
-
-var characterSetType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "characterSetType",
-}, smithy.ShapeTypeEnum, 2)
-var characterSetType_DATABASE *smithy.Schema
-
-var characterSetType_NATIONAL *smithy.Schema
-
-var CloneToRefreshableConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CloneToRefreshableConfiguration",
-}, smithy.ShapeTypeStructure, 7)
-var CloneToRefreshableConfiguration_sourceAutonomousDatabaseId *smithy.Schema
-
-var CloneToRefreshableConfiguration_refreshableMode *smithy.Schema
-
-var CloneToRefreshableConfiguration_autoRefreshFrequencyInSeconds *smithy.Schema
-
-var CloneToRefreshableConfiguration_autoRefreshPointLagInSeconds *smithy.Schema
-
-var CloneToRefreshableConfiguration_timeOfAutoRefreshStart *smithy.Schema
-
-var CloneToRefreshableConfiguration_openMode *smithy.Schema
-
-var CloneToRefreshableConfiguration_cloneType *smithy.Schema
-
-var CloneType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CloneType",
-}, smithy.ShapeTypeEnum, 3)
-var CloneType_FULL *smithy.Schema
-
-var CloneType_METADATA *smithy.Schema
-
-var CloneType_PARTIAL *smithy.Schema
-
-var CloudAutonomousVmCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CloudAutonomousVmCluster",
-}, smithy.ShapeTypeStructure, 52)
-var CloudAutonomousVmCluster_cloudAutonomousVmClusterId *smithy.Schema
-
-var CloudAutonomousVmCluster_cloudAutonomousVmClusterArn *smithy.Schema
-
-var CloudAutonomousVmCluster_odbNetworkId *smithy.Schema
-
-var CloudAutonomousVmCluster_odbNetworkArn *smithy.Schema
-
-var CloudAutonomousVmCluster_ociResourceAnchorName *smithy.Schema
-
-var CloudAutonomousVmCluster_percentProgress *smithy.Schema
-
-var CloudAutonomousVmCluster_displayName *smithy.Schema
-
-var CloudAutonomousVmCluster_status *smithy.Schema
-
-var CloudAutonomousVmCluster_statusReason *smithy.Schema
-
-var CloudAutonomousVmCluster_cloudExadataInfrastructureId *smithy.Schema
-
-var CloudAutonomousVmCluster_cloudExadataInfrastructureArn *smithy.Schema
-
-var CloudAutonomousVmCluster_autonomousDataStoragePercentage *smithy.Schema
-
-var CloudAutonomousVmCluster_autonomousDataStorageSizeInTBs *smithy.Schema
-
-var CloudAutonomousVmCluster_availableAutonomousDataStorageSizeInTBs *smithy.Schema
-
-var CloudAutonomousVmCluster_availableContainerDatabases *smithy.Schema
-
-var CloudAutonomousVmCluster_availableCpus *smithy.Schema
-
-var CloudAutonomousVmCluster_computeModel *smithy.Schema
-
-var CloudAutonomousVmCluster_cpuCoreCount *smithy.Schema
-
-var CloudAutonomousVmCluster_cpuCoreCountPerNode *smithy.Schema
-
-var CloudAutonomousVmCluster_cpuPercentage *smithy.Schema
-
-var CloudAutonomousVmCluster_dataStorageSizeInGBs *smithy.Schema
-
-var CloudAutonomousVmCluster_dataStorageSizeInTBs *smithy.Schema
-
-var CloudAutonomousVmCluster_dbNodeStorageSizeInGBs *smithy.Schema
-
-var CloudAutonomousVmCluster_dbServers *smithy.Schema
-
-var CloudAutonomousVmCluster_description *smithy.Schema
-
-var CloudAutonomousVmCluster_domain *smithy.Schema
-
-var CloudAutonomousVmCluster_exadataStorageInTBsLowestScaledValue *smithy.Schema
-
-var CloudAutonomousVmCluster_hostname *smithy.Schema
-
-var CloudAutonomousVmCluster_ocid *smithy.Schema
-
-var CloudAutonomousVmCluster_ociUrl *smithy.Schema
-
-var CloudAutonomousVmCluster_isMtlsEnabledVmCluster *smithy.Schema
-
-var CloudAutonomousVmCluster_licenseModel *smithy.Schema
-
-var CloudAutonomousVmCluster_maintenanceWindow *smithy.Schema
-
-var CloudAutonomousVmCluster_maxAcdsLowestScaledValue *smithy.Schema
-
-var CloudAutonomousVmCluster_memoryPerOracleComputeUnitInGBs *smithy.Schema
-
-var CloudAutonomousVmCluster_memorySizeInGBs *smithy.Schema
-
-var CloudAutonomousVmCluster_nodeCount *smithy.Schema
-
-var CloudAutonomousVmCluster_nonProvisionableAutonomousContainerDatabases *smithy.Schema
-
-var CloudAutonomousVmCluster_provisionableAutonomousContainerDatabases *smithy.Schema
-
-var CloudAutonomousVmCluster_provisionedAutonomousContainerDatabases *smithy.Schema
-
-var CloudAutonomousVmCluster_provisionedCpus *smithy.Schema
-
-var CloudAutonomousVmCluster_reclaimableCpus *smithy.Schema
-
-var CloudAutonomousVmCluster_reservedCpus *smithy.Schema
-
-var CloudAutonomousVmCluster_scanListenerPortNonTls *smithy.Schema
-
-var CloudAutonomousVmCluster_scanListenerPortTls *smithy.Schema
-
-var CloudAutonomousVmCluster_shape *smithy.Schema
-
-var CloudAutonomousVmCluster_createdAt *smithy.Schema
-
-var CloudAutonomousVmCluster_timeDatabaseSslCertificateExpires *smithy.Schema
-
-var CloudAutonomousVmCluster_timeOrdsCertificateExpires *smithy.Schema
-
-var CloudAutonomousVmCluster_timeZone *smithy.Schema
-
-var CloudAutonomousVmCluster_totalContainerDatabases *smithy.Schema
-
-var CloudAutonomousVmCluster_iamRoles *smithy.Schema
-
-var _CloudAutonomousVmClusterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CloudAutonomousVmClusterList",
-}, smithy.ShapeTypeList, 1)
-var _CloudAutonomousVmClusterList_member *smithy.Schema
-
-var CloudAutonomousVmClusterResourceDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CloudAutonomousVmClusterResourceDetails",
-}, smithy.ShapeTypeStructure, 2)
-var CloudAutonomousVmClusterResourceDetails_cloudAutonomousVmClusterId *smithy.Schema
-
-var CloudAutonomousVmClusterResourceDetails_unallocatedAdbStorageInTBs *smithy.Schema
-
-var _CloudAutonomousVmClusterResourceDetailsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CloudAutonomousVmClusterResourceDetailsList",
-}, smithy.ShapeTypeList, 1)
-var _CloudAutonomousVmClusterResourceDetailsList_member *smithy.Schema
-
-var CloudAutonomousVmClusterSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CloudAutonomousVmClusterSummary",
-}, smithy.ShapeTypeStructure, 52)
-var CloudAutonomousVmClusterSummary_cloudAutonomousVmClusterId *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_cloudAutonomousVmClusterArn *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_odbNetworkId *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_odbNetworkArn *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_ociResourceAnchorName *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_percentProgress *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_displayName *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_status *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_statusReason *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_cloudExadataInfrastructureId *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_cloudExadataInfrastructureArn *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_autonomousDataStoragePercentage *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_autonomousDataStorageSizeInTBs *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_availableAutonomousDataStorageSizeInTBs *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_availableContainerDatabases *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_availableCpus *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_computeModel *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_cpuCoreCount *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_cpuCoreCountPerNode *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_cpuPercentage *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_dataStorageSizeInGBs *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_dataStorageSizeInTBs *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_dbNodeStorageSizeInGBs *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_dbServers *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_description *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_domain *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_exadataStorageInTBsLowestScaledValue *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_hostname *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_ocid *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_ociUrl *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_isMtlsEnabledVmCluster *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_licenseModel *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_maintenanceWindow *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_maxAcdsLowestScaledValue *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_memoryPerOracleComputeUnitInGBs *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_memorySizeInGBs *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_nodeCount *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_nonProvisionableAutonomousContainerDatabases *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_provisionableAutonomousContainerDatabases *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_provisionedAutonomousContainerDatabases *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_provisionedCpus *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_reclaimableCpus *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_reservedCpus *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_scanListenerPortNonTls *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_scanListenerPortTls *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_shape *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_createdAt *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_timeDatabaseSslCertificateExpires *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_timeOrdsCertificateExpires *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_timeZone *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_totalContainerDatabases *smithy.Schema
-
-var CloudAutonomousVmClusterSummary_iamRoles *smithy.Schema
-
-var CloudExadataInfrastructure = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CloudExadataInfrastructure",
-}, smithy.ShapeTypeStructure, 38)
-var CloudExadataInfrastructure_cloudExadataInfrastructureId *smithy.Schema
-
-var CloudExadataInfrastructure_displayName *smithy.Schema
-
-var CloudExadataInfrastructure_status *smithy.Schema
-
-var CloudExadataInfrastructure_statusReason *smithy.Schema
-
-var CloudExadataInfrastructure_cloudExadataInfrastructureArn *smithy.Schema
-
-var CloudExadataInfrastructure_activatedStorageCount *smithy.Schema
-
-var CloudExadataInfrastructure_additionalStorageCount *smithy.Schema
-
-var CloudExadataInfrastructure_availableStorageSizeInGBs *smithy.Schema
-
-var CloudExadataInfrastructure_availabilityZone *smithy.Schema
-
-var CloudExadataInfrastructure_availabilityZoneId *smithy.Schema
-
-var CloudExadataInfrastructure_computeCount *smithy.Schema
-
-var CloudExadataInfrastructure_cpuCount *smithy.Schema
-
-var CloudExadataInfrastructure_customerContactsToSendToOCI *smithy.Schema
-
-var CloudExadataInfrastructure_dataStorageSizeInTBs *smithy.Schema
-
-var CloudExadataInfrastructure_dbNodeStorageSizeInGBs *smithy.Schema
-
-var CloudExadataInfrastructure_dbServerVersion *smithy.Schema
-
-var CloudExadataInfrastructure_lastMaintenanceRunId *smithy.Schema
-
-var CloudExadataInfrastructure_maintenanceWindow *smithy.Schema
-
-var CloudExadataInfrastructure_maxCpuCount *smithy.Schema
-
-var CloudExadataInfrastructure_maxDataStorageInTBs *smithy.Schema
-
-var CloudExadataInfrastructure_maxDbNodeStorageSizeInGBs *smithy.Schema
-
-var CloudExadataInfrastructure_maxMemoryInGBs *smithy.Schema
-
-var CloudExadataInfrastructure_memorySizeInGBs *smithy.Schema
-
-var CloudExadataInfrastructure_monthlyDbServerVersion *smithy.Schema
-
-var CloudExadataInfrastructure_monthlyStorageServerVersion *smithy.Schema
-
-var CloudExadataInfrastructure_nextMaintenanceRunId *smithy.Schema
-
-var CloudExadataInfrastructure_ociResourceAnchorName *smithy.Schema
-
-var CloudExadataInfrastructure_ociUrl *smithy.Schema
-
-var CloudExadataInfrastructure_ocid *smithy.Schema
-
-var CloudExadataInfrastructure_shape *smithy.Schema
-
-var CloudExadataInfrastructure_storageCount *smithy.Schema
-
-var CloudExadataInfrastructure_storageServerVersion *smithy.Schema
-
-var CloudExadataInfrastructure_createdAt *smithy.Schema
-
-var CloudExadataInfrastructure_totalStorageSizeInGBs *smithy.Schema
-
-var CloudExadataInfrastructure_percentProgress *smithy.Schema
-
-var CloudExadataInfrastructure_databaseServerType *smithy.Schema
-
-var CloudExadataInfrastructure_storageServerType *smithy.Schema
-
-var CloudExadataInfrastructure_computeModel *smithy.Schema
-
-var _CloudExadataInfrastructureList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CloudExadataInfrastructureList",
-}, smithy.ShapeTypeList, 1)
-var _CloudExadataInfrastructureList_member *smithy.Schema
-
-var CloudExadataInfrastructureSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CloudExadataInfrastructureSummary",
-}, smithy.ShapeTypeStructure, 38)
-var CloudExadataInfrastructureSummary_cloudExadataInfrastructureId *smithy.Schema
-
-var CloudExadataInfrastructureSummary_displayName *smithy.Schema
-
-var CloudExadataInfrastructureSummary_status *smithy.Schema
-
-var CloudExadataInfrastructureSummary_statusReason *smithy.Schema
-
-var CloudExadataInfrastructureSummary_cloudExadataInfrastructureArn *smithy.Schema
-
-var CloudExadataInfrastructureSummary_activatedStorageCount *smithy.Schema
-
-var CloudExadataInfrastructureSummary_additionalStorageCount *smithy.Schema
-
-var CloudExadataInfrastructureSummary_availableStorageSizeInGBs *smithy.Schema
-
-var CloudExadataInfrastructureSummary_availabilityZone *smithy.Schema
-
-var CloudExadataInfrastructureSummary_availabilityZoneId *smithy.Schema
-
-var CloudExadataInfrastructureSummary_computeCount *smithy.Schema
-
-var CloudExadataInfrastructureSummary_cpuCount *smithy.Schema
-
-var CloudExadataInfrastructureSummary_customerContactsToSendToOCI *smithy.Schema
-
-var CloudExadataInfrastructureSummary_dataStorageSizeInTBs *smithy.Schema
-
-var CloudExadataInfrastructureSummary_dbNodeStorageSizeInGBs *smithy.Schema
-
-var CloudExadataInfrastructureSummary_dbServerVersion *smithy.Schema
-
-var CloudExadataInfrastructureSummary_lastMaintenanceRunId *smithy.Schema
-
-var CloudExadataInfrastructureSummary_maintenanceWindow *smithy.Schema
-
-var CloudExadataInfrastructureSummary_maxCpuCount *smithy.Schema
-
-var CloudExadataInfrastructureSummary_maxDataStorageInTBs *smithy.Schema
-
-var CloudExadataInfrastructureSummary_maxDbNodeStorageSizeInGBs *smithy.Schema
-
-var CloudExadataInfrastructureSummary_maxMemoryInGBs *smithy.Schema
-
-var CloudExadataInfrastructureSummary_memorySizeInGBs *smithy.Schema
-
-var CloudExadataInfrastructureSummary_monthlyDbServerVersion *smithy.Schema
-
-var CloudExadataInfrastructureSummary_monthlyStorageServerVersion *smithy.Schema
-
-var CloudExadataInfrastructureSummary_nextMaintenanceRunId *smithy.Schema
-
-var CloudExadataInfrastructureSummary_ociResourceAnchorName *smithy.Schema
-
-var CloudExadataInfrastructureSummary_ociUrl *smithy.Schema
-
-var CloudExadataInfrastructureSummary_ocid *smithy.Schema
-
-var CloudExadataInfrastructureSummary_shape *smithy.Schema
-
-var CloudExadataInfrastructureSummary_storageCount *smithy.Schema
-
-var CloudExadataInfrastructureSummary_storageServerVersion *smithy.Schema
-
-var CloudExadataInfrastructureSummary_createdAt *smithy.Schema
-
-var CloudExadataInfrastructureSummary_totalStorageSizeInGBs *smithy.Schema
-
-var CloudExadataInfrastructureSummary_percentProgress *smithy.Schema
-
-var CloudExadataInfrastructureSummary_databaseServerType *smithy.Schema
-
-var CloudExadataInfrastructureSummary_storageServerType *smithy.Schema
-
-var CloudExadataInfrastructureSummary_computeModel *smithy.Schema
-
-var CloudExadataInfrastructureUnallocatedResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CloudExadataInfrastructureUnallocatedResources",
-}, smithy.ShapeTypeStructure, 7)
-var CloudExadataInfrastructureUnallocatedResources_cloudAutonomousVmClusters *smithy.Schema
-
-var CloudExadataInfrastructureUnallocatedResources_cloudExadataInfrastructureDisplayName *smithy.Schema
-
-var CloudExadataInfrastructureUnallocatedResources_exadataStorageInTBs *smithy.Schema
-
-var CloudExadataInfrastructureUnallocatedResources_cloudExadataInfrastructureId *smithy.Schema
-
-var CloudExadataInfrastructureUnallocatedResources_localStorageInGBs *smithy.Schema
-
-var CloudExadataInfrastructureUnallocatedResources_memoryInGBs *smithy.Schema
-
-var CloudExadataInfrastructureUnallocatedResources_ocpus *smithy.Schema
-
-var CloudVmCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CloudVmCluster",
-}, smithy.ShapeTypeStructure, 43)
-var CloudVmCluster_cloudVmClusterId *smithy.Schema
-
-var CloudVmCluster_displayName *smithy.Schema
-
-var CloudVmCluster_status *smithy.Schema
-
-var CloudVmCluster_statusReason *smithy.Schema
-
-var CloudVmCluster_cloudVmClusterArn *smithy.Schema
-
-var CloudVmCluster_cloudExadataInfrastructureId *smithy.Schema
-
-var CloudVmCluster_cloudExadataInfrastructureArn *smithy.Schema
-
-var CloudVmCluster_clusterName *smithy.Schema
-
-var CloudVmCluster_cpuCoreCount *smithy.Schema
-
-var CloudVmCluster_dataCollectionOptions *smithy.Schema
-
-var CloudVmCluster_dataStorageSizeInTBs *smithy.Schema
-
-var CloudVmCluster_dbNodeStorageSizeInGBs *smithy.Schema
-
-var CloudVmCluster_dbServers *smithy.Schema
-
-var CloudVmCluster_diskRedundancy *smithy.Schema
-
-var CloudVmCluster_giVersion *smithy.Schema
-
-var CloudVmCluster_hostname *smithy.Schema
-
-var CloudVmCluster_iormConfigCache *smithy.Schema
-
-var CloudVmCluster_isLocalBackupEnabled *smithy.Schema
-
-var CloudVmCluster_isSparseDiskgroupEnabled *smithy.Schema
-
-var CloudVmCluster_lastUpdateHistoryEntryId *smithy.Schema
-
-var CloudVmCluster_licenseModel *smithy.Schema
-
-var CloudVmCluster_listenerPort *smithy.Schema
-
-var CloudVmCluster_memorySizeInGBs *smithy.Schema
-
-var CloudVmCluster_nodeCount *smithy.Schema
-
-var CloudVmCluster_ocid *smithy.Schema
-
-var CloudVmCluster_ociResourceAnchorName *smithy.Schema
-
-var CloudVmCluster_ociUrl *smithy.Schema
-
-var CloudVmCluster_domain *smithy.Schema
-
-var CloudVmCluster_scanDnsName *smithy.Schema
-
-var CloudVmCluster_scanDnsRecordId *smithy.Schema
-
-var CloudVmCluster_scanIpIds *smithy.Schema
-
-var CloudVmCluster_shape *smithy.Schema
-
-var CloudVmCluster_sshPublicKeys *smithy.Schema
-
-var CloudVmCluster_storageSizeInGBs *smithy.Schema
-
-var CloudVmCluster_systemVersion *smithy.Schema
-
-var CloudVmCluster_createdAt *smithy.Schema
-
-var CloudVmCluster_timeZone *smithy.Schema
-
-var CloudVmCluster_vipIds *smithy.Schema
-
-var CloudVmCluster_odbNetworkId *smithy.Schema
-
-var CloudVmCluster_odbNetworkArn *smithy.Schema
-
-var CloudVmCluster_percentProgress *smithy.Schema
-
-var CloudVmCluster_computeModel *smithy.Schema
-
-var CloudVmCluster_iamRoles *smithy.Schema
-
-var _CloudVmClusterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CloudVmClusterList",
-}, smithy.ShapeTypeList, 1)
-var _CloudVmClusterList_member *smithy.Schema
-
-var CloudVmClusterSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CloudVmClusterSummary",
-}, smithy.ShapeTypeStructure, 43)
-var CloudVmClusterSummary_cloudVmClusterId *smithy.Schema
-
-var CloudVmClusterSummary_displayName *smithy.Schema
-
-var CloudVmClusterSummary_status *smithy.Schema
-
-var CloudVmClusterSummary_statusReason *smithy.Schema
-
-var CloudVmClusterSummary_cloudVmClusterArn *smithy.Schema
-
-var CloudVmClusterSummary_cloudExadataInfrastructureId *smithy.Schema
-
-var CloudVmClusterSummary_cloudExadataInfrastructureArn *smithy.Schema
-
-var CloudVmClusterSummary_clusterName *smithy.Schema
-
-var CloudVmClusterSummary_cpuCoreCount *smithy.Schema
-
-var CloudVmClusterSummary_dataCollectionOptions *smithy.Schema
-
-var CloudVmClusterSummary_dataStorageSizeInTBs *smithy.Schema
-
-var CloudVmClusterSummary_dbNodeStorageSizeInGBs *smithy.Schema
-
-var CloudVmClusterSummary_dbServers *smithy.Schema
-
-var CloudVmClusterSummary_diskRedundancy *smithy.Schema
-
-var CloudVmClusterSummary_giVersion *smithy.Schema
-
-var CloudVmClusterSummary_hostname *smithy.Schema
-
-var CloudVmClusterSummary_iormConfigCache *smithy.Schema
-
-var CloudVmClusterSummary_isLocalBackupEnabled *smithy.Schema
-
-var CloudVmClusterSummary_isSparseDiskgroupEnabled *smithy.Schema
-
-var CloudVmClusterSummary_lastUpdateHistoryEntryId *smithy.Schema
-
-var CloudVmClusterSummary_licenseModel *smithy.Schema
-
-var CloudVmClusterSummary_listenerPort *smithy.Schema
-
-var CloudVmClusterSummary_memorySizeInGBs *smithy.Schema
-
-var CloudVmClusterSummary_nodeCount *smithy.Schema
-
-var CloudVmClusterSummary_ocid *smithy.Schema
-
-var CloudVmClusterSummary_ociResourceAnchorName *smithy.Schema
-
-var CloudVmClusterSummary_ociUrl *smithy.Schema
-
-var CloudVmClusterSummary_domain *smithy.Schema
-
-var CloudVmClusterSummary_scanDnsName *smithy.Schema
-
-var CloudVmClusterSummary_scanDnsRecordId *smithy.Schema
-
-var CloudVmClusterSummary_scanIpIds *smithy.Schema
-
-var CloudVmClusterSummary_shape *smithy.Schema
-
-var CloudVmClusterSummary_sshPublicKeys *smithy.Schema
-
-var CloudVmClusterSummary_storageSizeInGBs *smithy.Schema
-
-var CloudVmClusterSummary_systemVersion *smithy.Schema
-
-var CloudVmClusterSummary_createdAt *smithy.Schema
-
-var CloudVmClusterSummary_timeZone *smithy.Schema
-
-var CloudVmClusterSummary_vipIds *smithy.Schema
-
-var CloudVmClusterSummary_odbNetworkId *smithy.Schema
-
-var CloudVmClusterSummary_odbNetworkArn *smithy.Schema
-
-var CloudVmClusterSummary_percentProgress *smithy.Schema
-
-var CloudVmClusterSummary_computeModel *smithy.Schema
-
-var CloudVmClusterSummary_iamRoles *smithy.Schema
-
-var _ClusterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ClusterName",
-}, smithy.ShapeTypeString, 0)
-
-var ComputeModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ComputeModel",
-}, smithy.ShapeTypeEnum, 2)
-var ComputeModel_ECPU *smithy.Schema
-
-var ComputeModel_OCPU *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 409})
-var ConflictException_message *smithy.Schema
-
-var ConflictException_resourceId *smithy.Schema
-
-var ConflictException_resourceType *smithy.Schema
-
-var CrossRegionDataGuardConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CrossRegionDataGuardConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var CrossRegionDataGuardConfiguration_sourceAutonomousDatabaseArn *smithy.Schema
-
-var CrossRegionDisasterRecoveryConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CrossRegionDisasterRecoveryConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var CrossRegionDisasterRecoveryConfiguration_sourceAutonomousDatabaseArn *smithy.Schema
-
-var CrossRegionDisasterRecoveryConfiguration_remoteDisasterRecoveryType *smithy.Schema
-
-var CrossRegionDisasterRecoveryConfiguration_isReplicateAutomaticBackups *smithy.Schema
-
-var CrossRegionS3RestoreSourcesAccess = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CrossRegionS3RestoreSourcesAccess",
-}, smithy.ShapeTypeStructure, 3)
-var CrossRegionS3RestoreSourcesAccess_region *smithy.Schema
-
-var CrossRegionS3RestoreSourcesAccess_ipv4Addresses *smithy.Schema
-
-var CrossRegionS3RestoreSourcesAccess_status *smithy.Schema
-
-var _CrossRegionS3RestoreSourcesAccessList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CrossRegionS3RestoreSourcesAccessList",
-}, smithy.ShapeTypeList, 1)
-var _CrossRegionS3RestoreSourcesAccessList_member *smithy.Schema
-
-var CustomerContact = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CustomerContact",
-}, smithy.ShapeTypeStructure, 1)
-var CustomerContact_email *smithy.Schema
-
-var _CustomerContacts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CustomerContacts",
-}, smithy.ShapeTypeList, 1)
-var _CustomerContacts_member *smithy.Schema
-
-var CustomerManagedAwsSecretConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CustomerManagedAwsSecretConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var CustomerManagedAwsSecretConfiguration_iamRoleArn *smithy.Schema
-
-var CustomerManagedAwsSecretConfiguration_secretId *smithy.Schema
-
-var CustomerManagedAwsSecretConfiguration_externalIdType *smithy.Schema
-
-var CustomerManagedAwsSecretConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CustomerManagedAwsSecretConfigurationInput",
-}, smithy.ShapeTypeStructure, 3)
-var CustomerManagedAwsSecretConfigurationInput_secretId *smithy.Schema
-
-var CustomerManagedAwsSecretConfigurationInput_iamRoleArn *smithy.Schema
-
-var CustomerManagedAwsSecretConfigurationInput_externalIdType *smithy.Schema
-
-var DatabaseCloneConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DatabaseCloneConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var DatabaseCloneConfiguration_sourceAutonomousDatabaseId *smithy.Schema
-
-var DatabaseCloneConfiguration_cloneType *smithy.Schema
-
-var _DatabaseConnectionStringMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DatabaseConnectionStringMap",
-}, smithy.ShapeTypeMap, 2)
-var _DatabaseConnectionStringMap_key *smithy.Schema
-
-var _DatabaseConnectionStringMap_value *smithy.Schema
-
-var DatabaseConnectionStringProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DatabaseConnectionStringProfile",
-}, smithy.ShapeTypeStructure, 9)
-var DatabaseConnectionStringProfile_consumerGroup *smithy.Schema
-
-var DatabaseConnectionStringProfile_displayName *smithy.Schema
-
-var DatabaseConnectionStringProfile_hostFormat *smithy.Schema
-
-var DatabaseConnectionStringProfile_isRegional *smithy.Schema
-
-var DatabaseConnectionStringProfile_protocol *smithy.Schema
-
-var DatabaseConnectionStringProfile_sessionMode *smithy.Schema
-
-var DatabaseConnectionStringProfile_syntaxFormat *smithy.Schema
-
-var DatabaseConnectionStringProfile_tlsAuthentication *smithy.Schema
-
-var DatabaseConnectionStringProfile_value *smithy.Schema
-
-var _DatabaseConnectionStringProfileList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DatabaseConnectionStringProfileList",
-}, smithy.ShapeTypeList, 1)
-var _DatabaseConnectionStringProfileList_member *smithy.Schema
-
-var DatabaseEdition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DatabaseEdition",
-}, smithy.ShapeTypeEnum, 2)
-var DatabaseEdition_STANDARD_EDITION *smithy.Schema
-
-var DatabaseEdition_ENTERPRISE_EDITION *smithy.Schema
-
-var DatabaseManagementStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DatabaseManagementStatus",
-}, smithy.ShapeTypeEnum, 6)
-var DatabaseManagementStatus_ENABLING *smithy.Schema
-
-var DatabaseManagementStatus_ENABLED *smithy.Schema
-
-var DatabaseManagementStatus_DISABLING *smithy.Schema
-
-var DatabaseManagementStatus_NOT_ENABLED *smithy.Schema
-
-var DatabaseManagementStatus_FAILED_ENABLING *smithy.Schema
-
-var DatabaseManagementStatus_FAILED_DISABLING *smithy.Schema
-
-var DatabaseStandbySummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DatabaseStandbySummary",
-}, smithy.ShapeTypeStructure, 9)
-var DatabaseStandbySummary_availabilityDomain *smithy.Schema
-
-var DatabaseStandbySummary_lagTimeInSeconds *smithy.Schema
-
-var DatabaseStandbySummary_status *smithy.Schema
-
-var DatabaseStandbySummary_statusReason *smithy.Schema
-
-var DatabaseStandbySummary_maintenanceTargetComponent *smithy.Schema
-
-var DatabaseStandbySummary_timeDataGuardRoleChanged *smithy.Schema
-
-var DatabaseStandbySummary_timeDisasterRecoveryRoleChanged *smithy.Schema
-
-var DatabaseStandbySummary_timeMaintenanceBegin *smithy.Schema
-
-var DatabaseStandbySummary_timeMaintenanceEnd *smithy.Schema
-
-var DatabaseTool = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DatabaseTool",
-}, smithy.ShapeTypeStructure, 4)
-var DatabaseTool_isEnabled *smithy.Schema
-
-var DatabaseTool_name *smithy.Schema
-
-var DatabaseTool_computeCount *smithy.Schema
-
-var DatabaseTool_maxIdleTimeInMinutes *smithy.Schema
-
-var _DatabaseToolList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DatabaseToolList",
-}, smithy.ShapeTypeList, 1)
-var _DatabaseToolList_member *smithy.Schema
-
-var DatabaseType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DatabaseType",
-}, smithy.ShapeTypeEnum, 2)
-var DatabaseType_REGULAR *smithy.Schema
-
-var DatabaseType_CLONE *smithy.Schema
-
-var DataCollectionOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DataCollectionOptions",
-}, smithy.ShapeTypeStructure, 3)
-var DataCollectionOptions_isDiagnosticsEventsEnabled *smithy.Schema
-
-var DataCollectionOptions_isHealthMonitoringEnabled *smithy.Schema
-
-var DataCollectionOptions_isIncidentLogsEnabled *smithy.Schema
-
-var DataGuardRole = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DataGuardRole",
-}, smithy.ShapeTypeEnum, 5)
-var DataGuardRole_PRIMARY *smithy.Schema
-
-var DataGuardRole_STANDBY *smithy.Schema
-
-var DataGuardRole_DISABLED_STANDBY *smithy.Schema
-
-var DataGuardRole_BACKUP_COPY *smithy.Schema
-
-var DataGuardRole_SNAPSHOT_STANDBY *smithy.Schema
-
-var DataSafeStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DataSafeStatus",
-}, smithy.ShapeTypeEnum, 5)
-var DataSafeStatus_REGISTERING *smithy.Schema
-
-var DataSafeStatus_REGISTERED *smithy.Schema
-
-var DataSafeStatus_DEREGISTERING *smithy.Schema
-
-var DataSafeStatus_NOT_REGISTERED *smithy.Schema
-
-var DataSafeStatus_FAILED *smithy.Schema
-
-var DayOfWeek = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DayOfWeek",
-}, smithy.ShapeTypeStructure, 1)
-var DayOfWeek_name *smithy.Schema
-
-var DayOfWeekName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DayOfWeekName",
-}, smithy.ShapeTypeEnum, 7)
-var DayOfWeekName_MONDAY *smithy.Schema
-
-var DayOfWeekName_TUESDAY *smithy.Schema
-
-var DayOfWeekName_WEDNESDAY *smithy.Schema
-
-var DayOfWeekName_THURSDAY *smithy.Schema
-
-var DayOfWeekName_FRIDAY *smithy.Schema
-
-var DayOfWeekName_SATURDAY *smithy.Schema
-
-var DayOfWeekName_SUNDAY *smithy.Schema
-
-var _DaysOfWeek = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DaysOfWeek",
-}, smithy.ShapeTypeList, 1)
-var _DaysOfWeek_member *smithy.Schema
-
-var DbIormConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DbIormConfig",
-}, smithy.ShapeTypeStructure, 3)
-var DbIormConfig_dbName *smithy.Schema
-
-var DbIormConfig_flashCacheLimit *smithy.Schema
-
-var DbIormConfig_share *smithy.Schema
-
-var _DbIormConfigList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DbIormConfigList",
-}, smithy.ShapeTypeList, 1)
-var _DbIormConfigList_member *smithy.Schema
-
-var DbNode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DbNode",
-}, smithy.ShapeTypeStructure, 28)
-var DbNode_dbNodeId *smithy.Schema
-
-var DbNode_dbNodeArn *smithy.Schema
-
-var DbNode_status *smithy.Schema
-
-var DbNode_statusReason *smithy.Schema
-
-var DbNode_additionalDetails *smithy.Schema
-
-var DbNode_backupIpId *smithy.Schema
-
-var DbNode_backupVnic2Id *smithy.Schema
-
-var DbNode_backupVnicId *smithy.Schema
-
-var DbNode_cpuCoreCount *smithy.Schema
-
-var DbNode_dbNodeStorageSizeInGBs *smithy.Schema
-
-var DbNode_dbServerId *smithy.Schema
-
-var DbNode_dbSystemId *smithy.Schema
-
-var DbNode_faultDomain *smithy.Schema
-
-var DbNode_hostIpId *smithy.Schema
-
-var DbNode_hostname *smithy.Schema
-
-var DbNode_ocid *smithy.Schema
-
-var DbNode_ociResourceAnchorName *smithy.Schema
-
-var DbNode_maintenanceType *smithy.Schema
-
-var DbNode_memorySizeInGBs *smithy.Schema
-
-var DbNode_softwareStorageSizeInGB *smithy.Schema
-
-var DbNode_createdAt *smithy.Schema
-
-var DbNode_timeMaintenanceWindowEnd *smithy.Schema
-
-var DbNode_timeMaintenanceWindowStart *smithy.Schema
-
-var DbNode_totalCpuCoreCount *smithy.Schema
-
-var DbNode_vnic2Id *smithy.Schema
-
-var DbNode_vnicId *smithy.Schema
-
-var DbNode_privateIpAddress *smithy.Schema
-
-var DbNode_floatingIpAddress *smithy.Schema
-
-var _DbNodeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DbNodeList",
-}, smithy.ShapeTypeList, 1)
-var _DbNodeList_member *smithy.Schema
-
-var DbNodeMaintenanceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DbNodeMaintenanceType",
-}, smithy.ShapeTypeEnum, 1)
-var DbNodeMaintenanceType_VMDB_REBOOT_MIGRATION *smithy.Schema
-
-var DbNodeResourceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DbNodeResourceStatus",
-}, smithy.ShapeTypeEnum, 9)
-var DbNodeResourceStatus_AVAILABLE *smithy.Schema
-
-var DbNodeResourceStatus_FAILED *smithy.Schema
-
-var DbNodeResourceStatus_PROVISIONING *smithy.Schema
-
-var DbNodeResourceStatus_TERMINATED *smithy.Schema
-
-var DbNodeResourceStatus_TERMINATING *smithy.Schema
-
-var DbNodeResourceStatus_UPDATING *smithy.Schema
-
-var DbNodeResourceStatus_STOPPING *smithy.Schema
-
-var DbNodeResourceStatus_STOPPED *smithy.Schema
-
-var DbNodeResourceStatus_STARTING *smithy.Schema
-
-var DbNodeSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DbNodeSummary",
-}, smithy.ShapeTypeStructure, 26)
-var DbNodeSummary_dbNodeId *smithy.Schema
-
-var DbNodeSummary_dbNodeArn *smithy.Schema
-
-var DbNodeSummary_status *smithy.Schema
-
-var DbNodeSummary_statusReason *smithy.Schema
-
-var DbNodeSummary_additionalDetails *smithy.Schema
-
-var DbNodeSummary_backupIpId *smithy.Schema
-
-var DbNodeSummary_backupVnic2Id *smithy.Schema
-
-var DbNodeSummary_backupVnicId *smithy.Schema
-
-var DbNodeSummary_cpuCoreCount *smithy.Schema
-
-var DbNodeSummary_dbNodeStorageSizeInGBs *smithy.Schema
-
-var DbNodeSummary_dbServerId *smithy.Schema
-
-var DbNodeSummary_dbSystemId *smithy.Schema
-
-var DbNodeSummary_faultDomain *smithy.Schema
-
-var DbNodeSummary_hostIpId *smithy.Schema
-
-var DbNodeSummary_hostname *smithy.Schema
-
-var DbNodeSummary_ocid *smithy.Schema
-
-var DbNodeSummary_ociResourceAnchorName *smithy.Schema
-
-var DbNodeSummary_maintenanceType *smithy.Schema
-
-var DbNodeSummary_memorySizeInGBs *smithy.Schema
-
-var DbNodeSummary_softwareStorageSizeInGB *smithy.Schema
-
-var DbNodeSummary_createdAt *smithy.Schema
-
-var DbNodeSummary_timeMaintenanceWindowEnd *smithy.Schema
-
-var DbNodeSummary_timeMaintenanceWindowStart *smithy.Schema
-
-var DbNodeSummary_totalCpuCoreCount *smithy.Schema
-
-var DbNodeSummary_vnic2Id *smithy.Schema
-
-var DbNodeSummary_vnicId *smithy.Schema
-
-var DbServer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DbServer",
-}, smithy.ShapeTypeStructure, 20)
-var DbServer_dbServerId *smithy.Schema
-
-var DbServer_status *smithy.Schema
-
-var DbServer_statusReason *smithy.Schema
-
-var DbServer_cpuCoreCount *smithy.Schema
-
-var DbServer_dbNodeStorageSizeInGBs *smithy.Schema
-
-var DbServer_dbServerPatchingDetails *smithy.Schema
-
-var DbServer_displayName *smithy.Schema
-
-var DbServer_exadataInfrastructureId *smithy.Schema
-
-var DbServer_ocid *smithy.Schema
-
-var DbServer_ociResourceAnchorName *smithy.Schema
-
-var DbServer_maxCpuCount *smithy.Schema
-
-var DbServer_maxDbNodeStorageInGBs *smithy.Schema
-
-var DbServer_maxMemoryInGBs *smithy.Schema
-
-var DbServer_memorySizeInGBs *smithy.Schema
-
-var DbServer_shape *smithy.Schema
-
-var DbServer_createdAt *smithy.Schema
-
-var DbServer_vmClusterIds *smithy.Schema
-
-var DbServer_computeModel *smithy.Schema
-
-var DbServer_autonomousVmClusterIds *smithy.Schema
-
-var DbServer_autonomousVirtualMachineIds *smithy.Schema
-
-var _DbServerList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DbServerList",
-}, smithy.ShapeTypeList, 1)
-var _DbServerList_member *smithy.Schema
-
-var DbServerPatchingDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DbServerPatchingDetails",
-}, smithy.ShapeTypeStructure, 4)
-var DbServerPatchingDetails_estimatedPatchDuration *smithy.Schema
-
-var DbServerPatchingDetails_patchingStatus *smithy.Schema
-
-var DbServerPatchingDetails_timePatchingEnded *smithy.Schema
-
-var DbServerPatchingDetails_timePatchingStarted *smithy.Schema
-
-var DbServerPatchingStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DbServerPatchingStatus",
-}, smithy.ShapeTypeEnum, 4)
-var DbServerPatchingStatus_COMPLETE *smithy.Schema
-
-var DbServerPatchingStatus_FAILED *smithy.Schema
-
-var DbServerPatchingStatus_MAINTENANCE_IN_PROGRESS *smithy.Schema
-
-var DbServerPatchingStatus_SCHEDULED *smithy.Schema
-
-var DbServerSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DbServerSummary",
-}, smithy.ShapeTypeStructure, 20)
-var DbServerSummary_dbServerId *smithy.Schema
-
-var DbServerSummary_status *smithy.Schema
-
-var DbServerSummary_statusReason *smithy.Schema
-
-var DbServerSummary_cpuCoreCount *smithy.Schema
-
-var DbServerSummary_dbNodeStorageSizeInGBs *smithy.Schema
-
-var DbServerSummary_dbServerPatchingDetails *smithy.Schema
-
-var DbServerSummary_displayName *smithy.Schema
-
-var DbServerSummary_exadataInfrastructureId *smithy.Schema
-
-var DbServerSummary_ocid *smithy.Schema
-
-var DbServerSummary_ociResourceAnchorName *smithy.Schema
-
-var DbServerSummary_maxCpuCount *smithy.Schema
-
-var DbServerSummary_maxDbNodeStorageInGBs *smithy.Schema
-
-var DbServerSummary_maxMemoryInGBs *smithy.Schema
-
-var DbServerSummary_memorySizeInGBs *smithy.Schema
-
-var DbServerSummary_shape *smithy.Schema
-
-var DbServerSummary_createdAt *smithy.Schema
-
-var DbServerSummary_vmClusterIds *smithy.Schema
-
-var DbServerSummary_computeModel *smithy.Schema
-
-var DbServerSummary_autonomousVmClusterIds *smithy.Schema
-
-var DbServerSummary_autonomousVirtualMachineIds *smithy.Schema
-
-var _DbSystemShapeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DbSystemShapeList",
-}, smithy.ShapeTypeList, 1)
-var _DbSystemShapeList_member *smithy.Schema
-
-var DbSystemShapeSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DbSystemShapeSummary",
-}, smithy.ShapeTypeStructure, 25)
-var DbSystemShapeSummary_availableCoreCount *smithy.Schema
-
-var DbSystemShapeSummary_availableCoreCountPerNode *smithy.Schema
-
-var DbSystemShapeSummary_availableDataStorageInTBs *smithy.Schema
-
-var DbSystemShapeSummary_availableDataStoragePerServerInTBs *smithy.Schema
-
-var DbSystemShapeSummary_availableDbNodePerNodeInGBs *smithy.Schema
-
-var DbSystemShapeSummary_availableDbNodeStorageInGBs *smithy.Schema
-
-var DbSystemShapeSummary_availableMemoryInGBs *smithy.Schema
-
-var DbSystemShapeSummary_availableMemoryPerNodeInGBs *smithy.Schema
-
-var DbSystemShapeSummary_coreCountIncrement *smithy.Schema
-
-var DbSystemShapeSummary_maxStorageCount *smithy.Schema
-
-var DbSystemShapeSummary_maximumNodeCount *smithy.Schema
-
-var DbSystemShapeSummary_minCoreCountPerNode *smithy.Schema
-
-var DbSystemShapeSummary_minDataStorageInTBs *smithy.Schema
-
-var DbSystemShapeSummary_minDbNodeStoragePerNodeInGBs *smithy.Schema
-
-var DbSystemShapeSummary_minMemoryPerNodeInGBs *smithy.Schema
-
-var DbSystemShapeSummary_minStorageCount *smithy.Schema
-
-var DbSystemShapeSummary_minimumCoreCount *smithy.Schema
-
-var DbSystemShapeSummary_minimumNodeCount *smithy.Schema
-
-var DbSystemShapeSummary_runtimeMinimumCoreCount *smithy.Schema
-
-var DbSystemShapeSummary_shapeFamily *smithy.Schema
-
-var DbSystemShapeSummary_shapeType *smithy.Schema
-
-var DbSystemShapeSummary_shapeAttributes *smithy.Schema
-
-var DbSystemShapeSummary_name *smithy.Schema
-
-var DbSystemShapeSummary_computeModel *smithy.Schema
-
-var DbSystemShapeSummary_areServerTypesSupported *smithy.Schema
-
-var DbWorkload = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DbWorkload",
-}, smithy.ShapeTypeEnum, 4)
-var DbWorkload_OLTP *smithy.Schema
-
-var DbWorkload_AJD *smithy.Schema
-
-var DbWorkload_APEX *smithy.Schema
-
-var DbWorkload_LH *smithy.Schema
-
-var DisasterRecoveryConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DisasterRecoveryConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var DisasterRecoveryConfiguration_disasterRecoveryType *smithy.Schema
-
-var DisasterRecoveryConfiguration_isReplicateAutomaticBackups *smithy.Schema
-
-var DisasterRecoveryConfiguration_isSnapshotStandby *smithy.Schema
-
-var DisasterRecoveryConfiguration_timeSnapshotStandbyEnabledTill *smithy.Schema
-
-var DisasterRecoveryType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DisasterRecoveryType",
-}, smithy.ShapeTypeEnum, 2)
-var DisasterRecoveryType_ADG *smithy.Schema
-
-var DisasterRecoveryType_BACKUP_BASED *smithy.Schema
-
-var DiskRedundancy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DiskRedundancy",
-}, smithy.ShapeTypeEnum, 2)
-var DiskRedundancy_HIGH *smithy.Schema
-
-var DiskRedundancy_NORMAL *smithy.Schema
-
-var EncryptionKeyConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "EncryptionKeyConfiguration",
-}, smithy.ShapeTypeUnion, 3)
-var EncryptionKeyConfiguration_awsEncryptionKey *smithy.Schema
-
-var EncryptionKeyConfiguration_ociEncryptionKey *smithy.Schema
-
-var EncryptionKeyConfiguration_okvEncryptionKey *smithy.Schema
-
-var EncryptionKeyConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "EncryptionKeyConfigurationInput",
-}, smithy.ShapeTypeUnion, 1)
-var EncryptionKeyConfigurationInput_awsEncryptionKey *smithy.Schema
-
-var EncryptionKeyProvider = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "EncryptionKeyProvider",
-}, smithy.ShapeTypeEnum, 4)
-var EncryptionKeyProvider_ORACLE_MANAGED *smithy.Schema
-
-var EncryptionKeyProvider_AWS_KMS *smithy.Schema
-
-var EncryptionKeyProvider_OKV *smithy.Schema
-
-var EncryptionKeyProvider_OCI *smithy.Schema
-
-var EncryptionKeyProviderInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "EncryptionKeyProviderInput",
-}, smithy.ShapeTypeEnum, 2)
-var EncryptionKeyProviderInput_ORACLE_MANAGED *smithy.Schema
-
-var EncryptionKeyProviderInput_AWS_KMS *smithy.Schema
-
-var EncryptionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "EncryptionSummary",
-}, smithy.ShapeTypeStructure, 2)
-var EncryptionSummary_encryptionKeyProvider *smithy.Schema
-
-var EncryptionSummary_encryptionKeyConfiguration *smithy.Schema
-
-var ExadataIormConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ExadataIormConfig",
-}, smithy.ShapeTypeStructure, 4)
-var ExadataIormConfig_dbPlans *smithy.Schema
-
-var ExadataIormConfig_lifecycleDetails *smithy.Schema
-
-var ExadataIormConfig_lifecycleState *smithy.Schema
-
-var ExadataIormConfig_objective *smithy.Schema
-
-var ExadbVmCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ExadbVmCluster",
-}, smithy.ShapeTypeStructure, 44)
-var ExadbVmCluster_exadbVmClusterId *smithy.Schema
-
-var ExadbVmCluster_clusterName *smithy.Schema
-
-var ExadbVmCluster_createdAt *smithy.Schema
-
-var ExadbVmCluster_dataCollectionOptions *smithy.Schema
-
-var ExadbVmCluster_displayName *smithy.Schema
-
-var ExadbVmCluster_domain *smithy.Schema
-
-var ExadbVmCluster_enabledEcpuCount *smithy.Schema
-
-var ExadbVmCluster_exadbVmClusterArn *smithy.Schema
-
-var ExadbVmCluster_exascaleDbStorageVaultArn *smithy.Schema
-
-var ExadbVmCluster_exascaleDbStorageVaultId *smithy.Schema
-
-var ExadbVmCluster_giVersion *smithy.Schema
-
-var ExadbVmCluster_gridImageId *smithy.Schema
-
-var ExadbVmCluster_gridImageType *smithy.Schema
-
-var ExadbVmCluster_hostname *smithy.Schema
-
-var ExadbVmCluster_iamRoles *smithy.Schema
-
-var ExadbVmCluster_iormConfigCache *smithy.Schema
-
-var ExadbVmCluster_lastUpdateHistoryEntryId *smithy.Schema
-
-var ExadbVmCluster_licenseModel *smithy.Schema
-
-var ExadbVmCluster_listenerPort *smithy.Schema
-
-var ExadbVmCluster_memorySizeInGBs *smithy.Schema
-
-var ExadbVmCluster_nodeCount *smithy.Schema
-
-var ExadbVmCluster_ocid *smithy.Schema
-
-var ExadbVmCluster_ociResourceAnchorName *smithy.Schema
-
-var ExadbVmCluster_ociUrl *smithy.Schema
-
-var ExadbVmCluster_odbNetworkArn *smithy.Schema
-
-var ExadbVmCluster_odbNetworkId *smithy.Schema
-
-var ExadbVmCluster_percentProgress *smithy.Schema
-
-var ExadbVmCluster_scanDnsName *smithy.Schema
-
-var ExadbVmCluster_scanDnsRecordId *smithy.Schema
-
-var ExadbVmCluster_scanIpIds *smithy.Schema
-
-var ExadbVmCluster_scanListenerPortTcp *smithy.Schema
-
-var ExadbVmCluster_scanListenerPortTcpSsl *smithy.Schema
-
-var ExadbVmCluster_shape *smithy.Schema
-
-var ExadbVmCluster_shapeAttribute *smithy.Schema
-
-var ExadbVmCluster_snapshotFileSystemStorage *smithy.Schema
-
-var ExadbVmCluster_sshPublicKeys *smithy.Schema
-
-var ExadbVmCluster_status *smithy.Schema
-
-var ExadbVmCluster_statusReason *smithy.Schema
-
-var ExadbVmCluster_systemVersion *smithy.Schema
-
-var ExadbVmCluster_timeZone *smithy.Schema
-
-var ExadbVmCluster_totalEcpuCount *smithy.Schema
-
-var ExadbVmCluster_totalFileSystemStorage *smithy.Schema
-
-var ExadbVmCluster_vipIds *smithy.Schema
-
-var ExadbVmCluster_vmFileSystemStorage *smithy.Schema
-
-var _ExadbVmClusterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ExadbVmClusterList",
-}, smithy.ShapeTypeList, 1)
-var _ExadbVmClusterList_member *smithy.Schema
-
-var ExadbVmClusterStorageDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ExadbVmClusterStorageDetails",
-}, smithy.ShapeTypeStructure, 1)
-var ExadbVmClusterStorageDetails_totalSizeInGBs *smithy.Schema
-
-var ExadbVmClusterSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ExadbVmClusterSummary",
-}, smithy.ShapeTypeStructure, 44)
-var ExadbVmClusterSummary_exadbVmClusterId *smithy.Schema
-
-var ExadbVmClusterSummary_clusterName *smithy.Schema
-
-var ExadbVmClusterSummary_createdAt *smithy.Schema
-
-var ExadbVmClusterSummary_dataCollectionOptions *smithy.Schema
-
-var ExadbVmClusterSummary_displayName *smithy.Schema
-
-var ExadbVmClusterSummary_domain *smithy.Schema
-
-var ExadbVmClusterSummary_enabledEcpuCount *smithy.Schema
-
-var ExadbVmClusterSummary_exadbVmClusterArn *smithy.Schema
-
-var ExadbVmClusterSummary_exascaleDbStorageVaultArn *smithy.Schema
-
-var ExadbVmClusterSummary_exascaleDbStorageVaultId *smithy.Schema
-
-var ExadbVmClusterSummary_giVersion *smithy.Schema
-
-var ExadbVmClusterSummary_gridImageId *smithy.Schema
-
-var ExadbVmClusterSummary_gridImageType *smithy.Schema
-
-var ExadbVmClusterSummary_hostname *smithy.Schema
-
-var ExadbVmClusterSummary_iamRoles *smithy.Schema
-
-var ExadbVmClusterSummary_iormConfigCache *smithy.Schema
-
-var ExadbVmClusterSummary_lastUpdateHistoryEntryId *smithy.Schema
-
-var ExadbVmClusterSummary_licenseModel *smithy.Schema
-
-var ExadbVmClusterSummary_listenerPort *smithy.Schema
-
-var ExadbVmClusterSummary_memorySizeInGBs *smithy.Schema
-
-var ExadbVmClusterSummary_nodeCount *smithy.Schema
-
-var ExadbVmClusterSummary_ocid *smithy.Schema
-
-var ExadbVmClusterSummary_ociResourceAnchorName *smithy.Schema
-
-var ExadbVmClusterSummary_ociUrl *smithy.Schema
-
-var ExadbVmClusterSummary_odbNetworkArn *smithy.Schema
-
-var ExadbVmClusterSummary_odbNetworkId *smithy.Schema
-
-var ExadbVmClusterSummary_percentProgress *smithy.Schema
-
-var ExadbVmClusterSummary_scanDnsName *smithy.Schema
-
-var ExadbVmClusterSummary_scanDnsRecordId *smithy.Schema
-
-var ExadbVmClusterSummary_scanIpIds *smithy.Schema
-
-var ExadbVmClusterSummary_scanListenerPortTcp *smithy.Schema
-
-var ExadbVmClusterSummary_scanListenerPortTcpSsl *smithy.Schema
-
-var ExadbVmClusterSummary_shape *smithy.Schema
-
-var ExadbVmClusterSummary_shapeAttribute *smithy.Schema
-
-var ExadbVmClusterSummary_snapshotFileSystemStorage *smithy.Schema
-
-var ExadbVmClusterSummary_sshPublicKeys *smithy.Schema
-
-var ExadbVmClusterSummary_status *smithy.Schema
-
-var ExadbVmClusterSummary_statusReason *smithy.Schema
-
-var ExadbVmClusterSummary_systemVersion *smithy.Schema
-
-var ExadbVmClusterSummary_timeZone *smithy.Schema
-
-var ExadbVmClusterSummary_totalEcpuCount *smithy.Schema
-
-var ExadbVmClusterSummary_totalFileSystemStorage *smithy.Schema
-
-var ExadbVmClusterSummary_vipIds *smithy.Schema
-
-var ExadbVmClusterSummary_vmFileSystemStorage *smithy.Schema
-
-var ExascaleDbStorageDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ExascaleDbStorageDetails",
-}, smithy.ShapeTypeStructure, 2)
-var ExascaleDbStorageDetails_availableSizeInGBs *smithy.Schema
-
-var ExascaleDbStorageDetails_totalSizeInGBs *smithy.Schema
-
-var ExascaleDbStorageVault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ExascaleDbStorageVault",
-}, smithy.ShapeTypeStructure, 22)
-var ExascaleDbStorageVault_exascaleDbStorageVaultId *smithy.Schema
-
-var ExascaleDbStorageVault_additionalFlashCacheInPercent *smithy.Schema
-
-var ExascaleDbStorageVault_attachedShapeAttributes *smithy.Schema
-
-var ExascaleDbStorageVault_autoscaleLimitInGBs *smithy.Schema
-
-var ExascaleDbStorageVault_availabilityZone *smithy.Schema
-
-var ExascaleDbStorageVault_availabilityZoneId *smithy.Schema
-
-var ExascaleDbStorageVault_createdAt *smithy.Schema
-
-var ExascaleDbStorageVault_description *smithy.Schema
-
-var ExascaleDbStorageVault_displayName *smithy.Schema
-
-var ExascaleDbStorageVault_vmClusterArns *smithy.Schema
-
-var ExascaleDbStorageVault_vmClusterCount *smithy.Schema
-
-var ExascaleDbStorageVault_vmClusterIds *smithy.Schema
-
-var ExascaleDbStorageVault_exascaleDbStorageVaultArn *smithy.Schema
-
-var ExascaleDbStorageVault_highCapacityDatabaseStorage *smithy.Schema
-
-var ExascaleDbStorageVault_isAutoscaleEnabled *smithy.Schema
-
-var ExascaleDbStorageVault_ocid *smithy.Schema
-
-var ExascaleDbStorageVault_ociResourceAnchorName *smithy.Schema
-
-var ExascaleDbStorageVault_ociUrl *smithy.Schema
-
-var ExascaleDbStorageVault_percentProgress *smithy.Schema
-
-var ExascaleDbStorageVault_status *smithy.Schema
-
-var ExascaleDbStorageVault_statusReason *smithy.Schema
-
-var ExascaleDbStorageVault_timeZone *smithy.Schema
-
-var _ExascaleDbStorageVaultList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ExascaleDbStorageVaultList",
-}, smithy.ShapeTypeList, 1)
-var _ExascaleDbStorageVaultList_member *smithy.Schema
-
-var ExascaleDbStorageVaultSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ExascaleDbStorageVaultSummary",
-}, smithy.ShapeTypeStructure, 22)
-var ExascaleDbStorageVaultSummary_exascaleDbStorageVaultId *smithy.Schema
-
-var ExascaleDbStorageVaultSummary_additionalFlashCacheInPercent *smithy.Schema
-
-var ExascaleDbStorageVaultSummary_attachedShapeAttributes *smithy.Schema
-
-var ExascaleDbStorageVaultSummary_autoscaleLimitInGBs *smithy.Schema
-
-var ExascaleDbStorageVaultSummary_availabilityZone *smithy.Schema
-
-var ExascaleDbStorageVaultSummary_availabilityZoneId *smithy.Schema
-
-var ExascaleDbStorageVaultSummary_createdAt *smithy.Schema
-
-var ExascaleDbStorageVaultSummary_description *smithy.Schema
-
-var ExascaleDbStorageVaultSummary_displayName *smithy.Schema
-
-var ExascaleDbStorageVaultSummary_vmClusterArns *smithy.Schema
-
-var ExascaleDbStorageVaultSummary_vmClusterCount *smithy.Schema
-
-var ExascaleDbStorageVaultSummary_vmClusterIds *smithy.Schema
-
-var ExascaleDbStorageVaultSummary_exascaleDbStorageVaultArn *smithy.Schema
-
-var ExascaleDbStorageVaultSummary_highCapacityDatabaseStorage *smithy.Schema
-
-var ExascaleDbStorageVaultSummary_isAutoscaleEnabled *smithy.Schema
-
-var ExascaleDbStorageVaultSummary_ocid *smithy.Schema
-
-var ExascaleDbStorageVaultSummary_ociResourceAnchorName *smithy.Schema
-
-var ExascaleDbStorageVaultSummary_ociUrl *smithy.Schema
-
-var ExascaleDbStorageVaultSummary_percentProgress *smithy.Schema
-
-var ExascaleDbStorageVaultSummary_status *smithy.Schema
-
-var ExascaleDbStorageVaultSummary_statusReason *smithy.Schema
-
-var ExascaleDbStorageVaultSummary_timeZone *smithy.Schema
-
-var ExternalIdType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ExternalIdType",
-}, smithy.ShapeTypeEnum, 3)
-var ExternalIdType_DATABASE_OCID *smithy.Schema
-
-var ExternalIdType_COMPARTMENT_OCID *smithy.Schema
-
-var ExternalIdType_TENANT_OCID *smithy.Schema
-
-var _FlexComponentList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "FlexComponentList",
-}, smithy.ShapeTypeList, 1)
-var _FlexComponentList_member *smithy.Schema
-
-var FlexComponentSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "FlexComponentSummary",
-}, smithy.ShapeTypeStructure, 11)
-var FlexComponentSummary_availableCoreCount *smithy.Schema
-
-var FlexComponentSummary_availableDbStorageInGBs *smithy.Schema
-
-var FlexComponentSummary_availableLocalStorageInGBs *smithy.Schema
-
-var FlexComponentSummary_availableMemoryInGBs *smithy.Schema
-
-var FlexComponentSummary_computeModel *smithy.Schema
-
-var FlexComponentSummary_descriptionSummary *smithy.Schema
-
-var FlexComponentSummary_hardwareType *smithy.Schema
-
-var FlexComponentSummary_minimumCoreCount *smithy.Schema
-
-var FlexComponentSummary_name *smithy.Schema
-
-var FlexComponentSummary_runtimeMinimumCoreCount *smithy.Schema
-
-var FlexComponentSummary_shape *smithy.Schema
-
-var _GeneralInputString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GeneralInputString",
-}, smithy.ShapeTypeString, 0)
-
-var _GiMinorVersionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GiMinorVersionList",
-}, smithy.ShapeTypeList, 1)
-var _GiMinorVersionList_member *smithy.Schema
-
-var GiMinorVersionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GiMinorVersionSummary",
-}, smithy.ShapeTypeStructure, 2)
-var GiMinorVersionSummary_version *smithy.Schema
-
-var GiMinorVersionSummary_gridImageId *smithy.Schema
-
-var _GiVersionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GiVersionList",
-}, smithy.ShapeTypeList, 1)
-var _GiVersionList_member *smithy.Schema
-
-var GiVersionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GiVersionSummary",
-}, smithy.ShapeTypeStructure, 1)
-var GiVersionSummary_version *smithy.Schema
-
-var GridImageType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GridImageType",
-}, smithy.ShapeTypeEnum, 2)
-var GridImageType_RELEASE_UPDATE *smithy.Schema
-
-var GridImageType_CUSTOM_IMAGE *smithy.Schema
-
-var HardwareType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "HardwareType",
-}, smithy.ShapeTypeEnum, 2)
-var HardwareType_COMPUTE *smithy.Schema
-
-var HardwareType_CELL *smithy.Schema
-
-var _Hostname = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "Hostname",
-}, smithy.ShapeTypeString, 0)
-
-var _HoursOfDay = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "HoursOfDay",
-}, smithy.ShapeTypeList, 1)
-var _HoursOfDay_member *smithy.Schema
-
-var IamRole = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "IamRole",
-}, smithy.ShapeTypeStructure, 4)
-var IamRole_iamRoleArn *smithy.Schema
-
-var IamRole_status *smithy.Schema
-
-var IamRole_statusReason *smithy.Schema
-
-var IamRole_awsIntegration *smithy.Schema
-
-var _IamRoleList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "IamRoleList",
-}, smithy.ShapeTypeList, 1)
-var _IamRoleList_member *smithy.Schema
-
-var IamRoleStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "IamRoleStatus",
-}, smithy.ShapeTypeEnum, 7)
-var IamRoleStatus_ASSOCIATING *smithy.Schema
-
-var IamRoleStatus_DISASSOCIATING *smithy.Schema
-
-var IamRoleStatus_FAILED *smithy.Schema
-
-var IamRoleStatus_CONNECTED *smithy.Schema
-
-var IamRoleStatus_DISCONNECTED *smithy.Schema
-
-var IamRoleStatus_PARTIALLY_CONNECTED *smithy.Schema
-
-var IamRoleStatus_UNKNOWN *smithy.Schema
-
-var _IntegerList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "IntegerList",
-}, smithy.ShapeTypeList, 1)
-var _IntegerList_member *smithy.Schema
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_message *smithy.Schema
-
-var InternalServerException_retryAfterSeconds *smithy.Schema
-
-var IormLifecycleState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "IormLifecycleState",
-}, smithy.ShapeTypeEnum, 5)
-var IormLifecycleState_BOOTSTRAPPING *smithy.Schema
-
-var IormLifecycleState_DISABLED *smithy.Schema
-
-var IormLifecycleState_ENABLED *smithy.Schema
-
-var IormLifecycleState_FAILED *smithy.Schema
-
-var IormLifecycleState_UPDATING *smithy.Schema
-
-var KmsAccess = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "KmsAccess",
-}, smithy.ShapeTypeStructure, 4)
-var KmsAccess_status *smithy.Schema
-
-var KmsAccess_ipv4Addresses *smithy.Schema
-
-var KmsAccess_domainName *smithy.Schema
-
-var KmsAccess_kmsPolicyDocument *smithy.Schema
-
-var _KmsKeyIdOrArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "KmsKeyIdOrArn",
-}, smithy.ShapeTypeString, 0)
-
-var LicenseModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "LicenseModel",
-}, smithy.ShapeTypeEnum, 2)
-var LicenseModel_BRING_YOUR_OWN_LICENSE *smithy.Schema
-
-var LicenseModel_LICENSE_INCLUDED *smithy.Schema
-
-var LongTermBackupSchedule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "LongTermBackupSchedule",
-}, smithy.ShapeTypeStructure, 4)
-var LongTermBackupSchedule_isDisabled *smithy.Schema
-
-var LongTermBackupSchedule_repeatCadence *smithy.Schema
-
-var LongTermBackupSchedule_retentionPeriodInDays *smithy.Schema
-
-var LongTermBackupSchedule_timeOfBackup *smithy.Schema
-
-var MaintenanceWindow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "MaintenanceWindow",
-}, smithy.ShapeTypeStructure, 10)
-var MaintenanceWindow_customActionTimeoutInMins *smithy.Schema
-
-var MaintenanceWindow_daysOfWeek *smithy.Schema
-
-var MaintenanceWindow_hoursOfDay *smithy.Schema
-
-var MaintenanceWindow_isCustomActionTimeoutEnabled *smithy.Schema
-
-var MaintenanceWindow_leadTimeInWeeks *smithy.Schema
-
-var MaintenanceWindow_months *smithy.Schema
-
-var MaintenanceWindow_patchingMode *smithy.Schema
-
-var MaintenanceWindow_preference *smithy.Schema
-
-var MaintenanceWindow_skipRu *smithy.Schema
-
-var MaintenanceWindow_weeksOfMonth *smithy.Schema
-
-var ManagedResourceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ManagedResourceStatus",
-}, smithy.ShapeTypeEnum, 4)
-var ManagedResourceStatus_ENABLED *smithy.Schema
-
-var ManagedResourceStatus_ENABLING *smithy.Schema
-
-var ManagedResourceStatus_DISABLED *smithy.Schema
-
-var ManagedResourceStatus_DISABLING *smithy.Schema
-
-var ManagedS3BackupAccess = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ManagedS3BackupAccess",
-}, smithy.ShapeTypeStructure, 2)
-var ManagedS3BackupAccess_status *smithy.Schema
-
-var ManagedS3BackupAccess_ipv4Addresses *smithy.Schema
-
-var ManagedServices = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ManagedServices",
-}, smithy.ShapeTypeStructure, 10)
-var ManagedServices_serviceNetworkArn *smithy.Schema
-
-var ManagedServices_resourceGatewayArn *smithy.Schema
-
-var ManagedServices_managedServicesIpv4Cidrs *smithy.Schema
-
-var ManagedServices_serviceNetworkEndpoint *smithy.Schema
-
-var ManagedServices_managedS3BackupAccess *smithy.Schema
-
-var ManagedServices_zeroEtlAccess *smithy.Schema
-
-var ManagedServices_s3Access *smithy.Schema
-
-var ManagedServices_stsAccess *smithy.Schema
-
-var ManagedServices_kmsAccess *smithy.Schema
-
-var ManagedServices_crossRegionS3RestoreSourcesAccess *smithy.Schema
-
-var Month = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "Month",
-}, smithy.ShapeTypeStructure, 1)
-var Month_name *smithy.Schema
-
-var MonthName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "MonthName",
-}, smithy.ShapeTypeEnum, 12)
-var MonthName_JANUARY *smithy.Schema
-
-var MonthName_FEBRUARY *smithy.Schema
-
-var MonthName_MARCH *smithy.Schema
-
-var MonthName_APRIL *smithy.Schema
-
-var MonthName_MAY *smithy.Schema
-
-var MonthName_JUNE *smithy.Schema
-
-var MonthName_JULY *smithy.Schema
-
-var MonthName_AUGUST *smithy.Schema
-
-var MonthName_SEPTEMBER *smithy.Schema
-
-var MonthName_OCTOBER *smithy.Schema
-
-var MonthName_NOVEMBER *smithy.Schema
-
-var MonthName_DECEMBER *smithy.Schema
-
-var _Months = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "Months",
-}, smithy.ShapeTypeList, 1)
-var _Months_member *smithy.Schema
-
-var NetServicesArchitecture = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "NetServicesArchitecture",
-}, smithy.ShapeTypeEnum, 2)
-var NetServicesArchitecture_DEDICATED *smithy.Schema
-
-var NetServicesArchitecture_SHARED *smithy.Schema
-
-var Objective = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "Objective",
-}, smithy.ShapeTypeEnum, 5)
-var Objective_AUTO *smithy.Schema
-
-var Objective_BALANCED *smithy.Schema
-
-var Objective_BASIC *smithy.Schema
-
-var Objective_HIGH_THROUGHPUT *smithy.Schema
-
-var Objective_LOW_LATENCY *smithy.Schema
-
-var OciAwsIntegration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "OciAwsIntegration",
-}, smithy.ShapeTypeEnum, 2)
-var OciAwsIntegration_KmsTde *smithy.Schema
-
-var OciAwsIntegration_SecretsManager *smithy.Schema
-
-var OciDnsForwardingConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "OciDnsForwardingConfig",
-}, smithy.ShapeTypeStructure, 2)
-var OciDnsForwardingConfig_domainName *smithy.Schema
-
-var OciDnsForwardingConfig_ociDnsListenerIp *smithy.Schema
-
-var _OciDnsForwardingConfigList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "OciDnsForwardingConfigList",
-}, smithy.ShapeTypeList, 1)
-var _OciDnsForwardingConfigList_member *smithy.Schema
-
-var OciEncryptionKeyConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "OciEncryptionKeyConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var OciEncryptionKeyConfiguration_kmsKeyId *smithy.Schema
-
-var OciEncryptionKeyConfiguration_vaultId *smithy.Schema
-
-var OciIamRole = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "OciIamRole",
-}, smithy.ShapeTypeStructure, 4)
-var OciIamRole_iamRoleArn *smithy.Schema
-
-var OciIamRole_awsIntegration *smithy.Schema
-
-var OciIamRole_status *smithy.Schema
-
-var OciIamRole_statusReason *smithy.Schema
-
-var _OciIamRoleList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "OciIamRoleList",
-}, smithy.ShapeTypeList, 1)
-var _OciIamRoleList_member *smithy.Schema
-
-var OciIamRoleStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "OciIamRoleStatus",
-}, smithy.ShapeTypeEnum, 5)
-var OciIamRoleStatus_PROVISIONING *smithy.Schema
-
-var OciIamRoleStatus_AVAILABLE *smithy.Schema
-
-var OciIamRoleStatus_PROVISION_FAILED *smithy.Schema
-
-var OciIamRoleStatus_TERMINATING *smithy.Schema
-
-var OciIamRoleStatus_TERMINATE_FAILED *smithy.Schema
-
-var OciIdentityDomain = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "OciIdentityDomain",
-}, smithy.ShapeTypeStructure, 6)
-var OciIdentityDomain_ociIdentityDomainId *smithy.Schema
-
-var OciIdentityDomain_ociIdentityDomainResourceUrl *smithy.Schema
-
-var OciIdentityDomain_ociIdentityDomainUrl *smithy.Schema
-
-var OciIdentityDomain_status *smithy.Schema
-
-var OciIdentityDomain_statusReason *smithy.Schema
-
-var OciIdentityDomain_accountSetupCloudFormationUrl *smithy.Schema
-
-var OciOnboardingStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "OciOnboardingStatus",
-}, smithy.ShapeTypeEnum, 12)
-var OciOnboardingStatus_NOT_STARTED *smithy.Schema
-
-var OciOnboardingStatus_PENDING_LINK_GENERATION *smithy.Schema
-
-var OciOnboardingStatus_PENDING_CUSTOMER_ACTION *smithy.Schema
-
-var OciOnboardingStatus_PENDING_INITIALIZATION *smithy.Schema
-
-var OciOnboardingStatus_ACTIVATING *smithy.Schema
-
-var OciOnboardingStatus_ACTIVE_IN_HOME_REGION *smithy.Schema
-
-var OciOnboardingStatus_ACTIVE *smithy.Schema
-
-var OciOnboardingStatus_ACTIVE_LIMITED *smithy.Schema
-
-var OciOnboardingStatus_FAILED *smithy.Schema
-
-var OciOnboardingStatus_PUBLIC_OFFER_UNSUPPORTED *smithy.Schema
-
-var OciOnboardingStatus_SUSPENDED *smithy.Schema
-
-var OciOnboardingStatus_CANCELED *smithy.Schema
-
-var OdbNetwork = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "OdbNetwork",
-}, smithy.ShapeTypeStructure, 22)
-var OdbNetwork_odbNetworkId *smithy.Schema
-
-var OdbNetwork_displayName *smithy.Schema
-
-var OdbNetwork_status *smithy.Schema
-
-var OdbNetwork_statusReason *smithy.Schema
-
-var OdbNetwork_odbNetworkArn *smithy.Schema
-
-var OdbNetwork_availabilityZone *smithy.Schema
-
-var OdbNetwork_availabilityZoneId *smithy.Schema
-
-var OdbNetwork_clientSubnetCidr *smithy.Schema
-
-var OdbNetwork_backupSubnetCidr *smithy.Schema
-
-var OdbNetwork_customDomainName *smithy.Schema
-
-var OdbNetwork_defaultDnsPrefix *smithy.Schema
-
-var OdbNetwork_peeredCidrs *smithy.Schema
-
-var OdbNetwork_ociNetworkAnchorId *smithy.Schema
-
-var OdbNetwork_ociNetworkAnchorUrl *smithy.Schema
-
-var OdbNetwork_ociResourceAnchorName *smithy.Schema
-
-var OdbNetwork_ociVcnId *smithy.Schema
-
-var OdbNetwork_ociVcnUrl *smithy.Schema
-
-var OdbNetwork_ociDnsForwardingConfigs *smithy.Schema
-
-var OdbNetwork_createdAt *smithy.Schema
-
-var OdbNetwork_percentProgress *smithy.Schema
-
-var OdbNetwork_managedServices *smithy.Schema
-
-var OdbNetwork_ec2PlacementGroupIds *smithy.Schema
-
-var _OdbNetworkList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "OdbNetworkList",
-}, smithy.ShapeTypeList, 1)
-var _OdbNetworkList_member *smithy.Schema
-
-var OdbNetworkSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "OdbNetworkSummary",
-}, smithy.ShapeTypeStructure, 22)
-var OdbNetworkSummary_odbNetworkId *smithy.Schema
-
-var OdbNetworkSummary_displayName *smithy.Schema
-
-var OdbNetworkSummary_status *smithy.Schema
-
-var OdbNetworkSummary_statusReason *smithy.Schema
-
-var OdbNetworkSummary_odbNetworkArn *smithy.Schema
-
-var OdbNetworkSummary_availabilityZone *smithy.Schema
-
-var OdbNetworkSummary_availabilityZoneId *smithy.Schema
-
-var OdbNetworkSummary_clientSubnetCidr *smithy.Schema
-
-var OdbNetworkSummary_backupSubnetCidr *smithy.Schema
-
-var OdbNetworkSummary_customDomainName *smithy.Schema
-
-var OdbNetworkSummary_defaultDnsPrefix *smithy.Schema
-
-var OdbNetworkSummary_peeredCidrs *smithy.Schema
-
-var OdbNetworkSummary_ociNetworkAnchorId *smithy.Schema
-
-var OdbNetworkSummary_ociNetworkAnchorUrl *smithy.Schema
-
-var OdbNetworkSummary_ociResourceAnchorName *smithy.Schema
-
-var OdbNetworkSummary_ociVcnId *smithy.Schema
-
-var OdbNetworkSummary_ociVcnUrl *smithy.Schema
-
-var OdbNetworkSummary_ociDnsForwardingConfigs *smithy.Schema
-
-var OdbNetworkSummary_createdAt *smithy.Schema
-
-var OdbNetworkSummary_percentProgress *smithy.Schema
-
-var OdbNetworkSummary_managedServices *smithy.Schema
-
-var OdbNetworkSummary_ec2PlacementGroupIds *smithy.Schema
-
-var OdbPeeringConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "OdbPeeringConnection",
-}, smithy.ShapeTypeStructure, 11)
-var OdbPeeringConnection_odbPeeringConnectionId *smithy.Schema
-
-var OdbPeeringConnection_displayName *smithy.Schema
-
-var OdbPeeringConnection_status *smithy.Schema
-
-var OdbPeeringConnection_statusReason *smithy.Schema
-
-var OdbPeeringConnection_odbPeeringConnectionArn *smithy.Schema
-
-var OdbPeeringConnection_odbNetworkArn *smithy.Schema
-
-var OdbPeeringConnection_peerNetworkArn *smithy.Schema
-
-var OdbPeeringConnection_odbPeeringConnectionType *smithy.Schema
-
-var OdbPeeringConnection_peerNetworkCidrs *smithy.Schema
-
-var OdbPeeringConnection_createdAt *smithy.Schema
-
-var OdbPeeringConnection_percentProgress *smithy.Schema
-
-var _OdbPeeringConnectionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "OdbPeeringConnectionList",
-}, smithy.ShapeTypeList, 1)
-var _OdbPeeringConnectionList_member *smithy.Schema
-
-var OdbPeeringConnectionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "OdbPeeringConnectionSummary",
-}, smithy.ShapeTypeStructure, 11)
-var OdbPeeringConnectionSummary_odbPeeringConnectionId *smithy.Schema
-
-var OdbPeeringConnectionSummary_displayName *smithy.Schema
-
-var OdbPeeringConnectionSummary_status *smithy.Schema
-
-var OdbPeeringConnectionSummary_statusReason *smithy.Schema
-
-var OdbPeeringConnectionSummary_odbPeeringConnectionArn *smithy.Schema
-
-var OdbPeeringConnectionSummary_odbNetworkArn *smithy.Schema
-
-var OdbPeeringConnectionSummary_peerNetworkArn *smithy.Schema
-
-var OdbPeeringConnectionSummary_odbPeeringConnectionType *smithy.Schema
-
-var OdbPeeringConnectionSummary_peerNetworkCidrs *smithy.Schema
-
-var OdbPeeringConnectionSummary_createdAt *smithy.Schema
-
-var OdbPeeringConnectionSummary_percentProgress *smithy.Schema
-
-var OkvEncryptionKeyConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "OkvEncryptionKeyConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var OkvEncryptionKeyConfiguration_certificateDirectoryName *smithy.Schema
-
-var OkvEncryptionKeyConfiguration_certificateId *smithy.Schema
-
-var OkvEncryptionKeyConfiguration_directoryName *smithy.Schema
-
-var OkvEncryptionKeyConfiguration_okvKmsKey *smithy.Schema
-
-var OkvEncryptionKeyConfiguration_okvUri *smithy.Schema
-
-var OpenMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "OpenMode",
-}, smithy.ShapeTypeEnum, 2)
-var OpenMode_READ_ONLY *smithy.Schema
-
-var OpenMode_READ_WRITE *smithy.Schema
-
-var OperationsInsightsStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "OperationsInsightsStatus",
-}, smithy.ShapeTypeEnum, 6)
-var OperationsInsightsStatus_ENABLING *smithy.Schema
-
-var OperationsInsightsStatus_ENABLED *smithy.Schema
-
-var OperationsInsightsStatus_DISABLING *smithy.Schema
-
-var OperationsInsightsStatus_NOT_ENABLED *smithy.Schema
-
-var OperationsInsightsStatus_FAILED_ENABLING *smithy.Schema
-
-var OperationsInsightsStatus_FAILED_DISABLING *smithy.Schema
-
-var PatchingModeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "PatchingModeType",
-}, smithy.ShapeTypeEnum, 2)
-var PatchingModeType_ROLLING *smithy.Schema
-
-var PatchingModeType_NONROLLING *smithy.Schema
-
-var _PeeredCidr = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "PeeredCidr",
-}, smithy.ShapeTypeString, 0)
-
-var _PeeredCidrList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "PeeredCidrList",
-}, smithy.ShapeTypeList, 1)
-var _PeeredCidrList_member *smithy.Schema
-
-var _PeerNetworkRouteTableId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "PeerNetworkRouteTableId",
-}, smithy.ShapeTypeString, 0)
-
-var _PeerNetworkRouteTableIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "PeerNetworkRouteTableIdList",
-}, smithy.ShapeTypeList, 1)
-var _PeerNetworkRouteTableIdList_member *smithy.Schema
-
-var PermissionLevel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "PermissionLevel",
-}, smithy.ShapeTypeEnum, 2)
-var PermissionLevel_RESTRICTED *smithy.Schema
-
-var PermissionLevel_UNRESTRICTED *smithy.Schema
-
-var PointInTimeRestoreConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "PointInTimeRestoreConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var PointInTimeRestoreConfiguration_sourceAutonomousDatabaseId *smithy.Schema
-
-var PointInTimeRestoreConfiguration_cloneType *smithy.Schema
-
-var PointInTimeRestoreConfiguration_timestamp *smithy.Schema
-
-var PointInTimeRestoreConfiguration_useLatestAvailableBackupTimestamp *smithy.Schema
-
-var PointInTimeRestoreConfiguration_cloneTableSpaceList *smithy.Schema
-
-var _PolicyDocument = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "PolicyDocument",
-}, smithy.ShapeTypeString, 0)
-
-var PreferenceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "PreferenceType",
-}, smithy.ShapeTypeEnum, 2)
-var PreferenceType_NO_PREFERENCE *smithy.Schema
-
-var PreferenceType_CUSTOM_PREFERENCE *smithy.Schema
-
-var RefreshableMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "RefreshableMode",
-}, smithy.ShapeTypeEnum, 2)
-var RefreshableMode_AUTOMATIC *smithy.Schema
-
-var RefreshableMode_MANUAL *smithy.Schema
-
-var RefreshableStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "RefreshableStatus",
-}, smithy.ShapeTypeEnum, 2)
-var RefreshableStatus_REFRESHING *smithy.Schema
-
-var RefreshableStatus_NOT_REFRESHING *smithy.Schema
-
-var RepeatCadence = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "RepeatCadence",
-}, smithy.ShapeTypeEnum, 4)
-var RepeatCadence_ONE_TIME *smithy.Schema
-
-var RepeatCadence_WEEKLY *smithy.Schema
-
-var RepeatCadence_MONTHLY *smithy.Schema
-
-var RepeatCadence_YEARLY *smithy.Schema
-
-var _RequestTagMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "RequestTagMap",
-}, smithy.ShapeTypeMap, 2)
-var _RequestTagMap_key *smithy.Schema
-
-var _RequestTagMap_value *smithy.Schema
-
-var _ResourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ResourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ResourceArnList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceArnList_member *smithy.Schema
-
-var _ResourceDisplayName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ResourceDisplayName",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ResourceId",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ResourceIdList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceIdList_member *smithy.Schema
-
-var _ResourceIdOrArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ResourceIdOrArn",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var ResourceNotFoundException_resourceId *smithy.Schema
-
-var ResourceNotFoundException_resourceType *smithy.Schema
-
-var ResourcePoolSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ResourcePoolSummary",
-}, smithy.ShapeTypeStructure, 6)
-var ResourcePoolSummary_isDisabled *smithy.Schema
-
-var ResourcePoolSummary_poolSize *smithy.Schema
-
-var ResourcePoolSummary_poolStorageSizeInTBs *smithy.Schema
-
-var ResourcePoolSummary_availableStorageCapacityInTBs *smithy.Schema
-
-var ResourcePoolSummary_totalComputeCapacity *smithy.Schema
-
-var ResourcePoolSummary_availableComputeCapacity *smithy.Schema
-
-var ResourceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ResourceStatus",
-}, smithy.ShapeTypeEnum, 7)
-var ResourceStatus_AVAILABLE *smithy.Schema
-
-var ResourceStatus_FAILED *smithy.Schema
-
-var ResourceStatus_PROVISIONING *smithy.Schema
-
-var ResourceStatus_TERMINATED *smithy.Schema
-
-var ResourceStatus_TERMINATING *smithy.Schema
-
-var ResourceStatus_UPDATING *smithy.Schema
-
-var ResourceStatus_MAINTENANCE_IN_PROGRESS *smithy.Schema
-
-var _ResponseTagMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ResponseTagMap",
-}, smithy.ShapeTypeMap, 2)
-var _ResponseTagMap_key *smithy.Schema
-
-var _ResponseTagMap_value *smithy.Schema
-
-var RestoreFromBackupConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "RestoreFromBackupConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var RestoreFromBackupConfiguration_autonomousDatabaseBackupId *smithy.Schema
-
-var RestoreFromBackupConfiguration_cloneType *smithy.Schema
-
-var RestoreFromBackupConfiguration_cloneTableSpaceList *smithy.Schema
-
-var _RoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "RoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var S3Access = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "S3Access",
-}, smithy.ShapeTypeStructure, 4)
-var S3Access_status *smithy.Schema
-
-var S3Access_ipv4Addresses *smithy.Schema
-
-var S3Access_domainName *smithy.Schema
-
-var S3Access_s3PolicyDocument *smithy.Schema
-
-var ScheduledOperationDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ScheduledOperationDetails",
-}, smithy.ShapeTypeStructure, 3)
-var ScheduledOperationDetails_dayOfWeek *smithy.Schema
-
-var ScheduledOperationDetails_scheduledStartTime *smithy.Schema
-
-var ScheduledOperationDetails_scheduledStopTime *smithy.Schema
-
-var _ScheduledOperationDetailsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ScheduledOperationDetailsList",
-}, smithy.ShapeTypeList, 1)
-var _ScheduledOperationDetailsList_member *smithy.Schema
-
-var _SecretIdOrArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "SecretIdOrArn",
-}, smithy.ShapeTypeString, 0)
-
-var _SensitiveString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "SensitiveString",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _SensitiveStringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "SensitiveStringList",
-}, smithy.ShapeTypeList, 1)
-var _SensitiveStringList_member *smithy.Schema
-
-var ServiceNetworkEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ServiceNetworkEndpoint",
-}, smithy.ShapeTypeStructure, 2)
-var ServiceNetworkEndpoint_vpcEndpointId *smithy.Schema
-
-var ServiceNetworkEndpoint_vpcEndpointType *smithy.Schema
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_message *smithy.Schema
-
-var ServiceQuotaExceededException_resourceId *smithy.Schema
-
-var ServiceQuotaExceededException_resourceType *smithy.Schema
-
-var ServiceQuotaExceededException_quotaCode *smithy.Schema
-
-var ShapeAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ShapeAttribute",
-}, smithy.ShapeTypeEnum, 2)
-var ShapeAttribute_SMART_STORAGE *smithy.Schema
-
-var ShapeAttribute_BLOCK_STORAGE *smithy.Schema
-
-var _ShapeAttributeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ShapeAttributeList",
-}, smithy.ShapeTypeList, 1)
-var _ShapeAttributeList_member *smithy.Schema
-
-var ShapeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ShapeType",
-}, smithy.ShapeTypeEnum, 4)
-var ShapeType_AMD *smithy.Schema
-
-var ShapeType_INTEL *smithy.Schema
-
-var ShapeType_INTEL_FLEX_X9 *smithy.Schema
-
-var ShapeType_AMPERE_FLEX_A1 *smithy.Schema
-
-var SourceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "SourceConfiguration",
-}, smithy.ShapeTypeUnion, 6)
-var SourceConfiguration_databaseClone *smithy.Schema
-
-var SourceConfiguration_restoreFromBackup *smithy.Schema
-
-var SourceConfiguration_pointInTimeRestore *smithy.Schema
-
-var SourceConfiguration_crossRegionDataGuard *smithy.Schema
-
-var SourceConfiguration_crossRegionDisasterRecovery *smithy.Schema
-
-var SourceConfiguration_cloneToRefreshable *smithy.Schema
-
-var SourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "SourceType",
-}, smithy.ShapeTypeEnum, 7)
-var SourceType_NONE *smithy.Schema
-
-var SourceType_DATABASE *smithy.Schema
-
-var SourceType_BACKUP_FROM_ID *smithy.Schema
-
-var SourceType_BACKUP_FROM_TIMESTAMP *smithy.Schema
-
-var SourceType_CROSS_REGION_DATAGUARD *smithy.Schema
-
-var SourceType_CROSS_REGION_DISASTER_RECOVERY *smithy.Schema
-
-var SourceType_CLONE_TO_REFRESHABLE *smithy.Schema
-
-var StandbyAllowlistedIpsSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "StandbyAllowlistedIpsSource",
-}, smithy.ShapeTypeEnum, 3)
-var StandbyAllowlistedIpsSource_PRIMARY *smithy.Schema
-
-var StandbyAllowlistedIpsSource_SEPARATE *smithy.Schema
-
-var StandbyAllowlistedIpsSource_NOT_APPLICABLE *smithy.Schema
-
-var _StringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "StringList",
-}, smithy.ShapeTypeList, 1)
-var _StringList_member *smithy.Schema
-
-var StsAccess = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "StsAccess",
-}, smithy.ShapeTypeStructure, 4)
-var StsAccess_status *smithy.Schema
-
-var StsAccess_ipv4Addresses *smithy.Schema
-
-var StsAccess_domainName *smithy.Schema
-
-var StsAccess_stsPolicyDocument *smithy.Schema
-
-var SubscriptionError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "SubscriptionError",
-}, smithy.ShapeTypeStructure, 1)
-var SubscriptionError_errorMessage *smithy.Schema
-
-var _SubscriptionErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "SubscriptionErrors",
-}, smithy.ShapeTypeList, 1)
-var _SubscriptionErrors_member *smithy.Schema
-
-var SupportedAwsIntegration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "SupportedAwsIntegration",
-}, smithy.ShapeTypeEnum, 1)
-var SupportedAwsIntegration_KmsTde *smithy.Schema
-
-var _SystemVersionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "SystemVersionList",
-}, smithy.ShapeTypeList, 1)
-var _SystemVersionList_member *smithy.Schema
-
-var SystemVersionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "SystemVersionSummary",
-}, smithy.ShapeTypeStructure, 3)
-var SystemVersionSummary_giVersion *smithy.Schema
-
-var SystemVersionSummary_shape *smithy.Schema
-
-var SystemVersionSummary_systemVersions *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeys = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "TagKeys",
-}, smithy.ShapeTypeList, 1)
-var _TagKeys_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_message *smithy.Schema
-
-var ThrottlingException_retryAfterSeconds *smithy.Schema
-
-var TransportableTablespace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "TransportableTablespace",
-}, smithy.ShapeTypeStructure, 1)
-var TransportableTablespace_ttsBundleUrl *smithy.Schema
-
-var UpdateAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "UpdateAction",
-}, smithy.ShapeTypeEnum, 4)
-var UpdateAction_ROLLING_APPLY *smithy.Schema
-
-var UpdateAction_NON_ROLLING_APPLY *smithy.Schema
-
-var UpdateAction_PRECHECK *smithy.Schema
-
-var UpdateAction_ROLLBACK *smithy.Schema
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 400})
-var ValidationException_message *smithy.Schema
-
-var ValidationException_reason *smithy.Schema
-
-var ValidationException_fieldList *smithy.Schema
-
-var ValidationExceptionField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ValidationExceptionField",
-}, smithy.ShapeTypeStructure, 2)
-var ValidationExceptionField_name *smithy.Schema
-
-var ValidationExceptionField_message *smithy.Schema
-
-var _ValidationExceptionFieldList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ValidationExceptionFieldList",
-}, smithy.ShapeTypeList, 1)
-var _ValidationExceptionFieldList_member *smithy.Schema
-
-var ValidationExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ValidationExceptionReason",
-}, smithy.ShapeTypeEnum, 4)
-var ValidationExceptionReason_UNKNOWN_OPERATION *smithy.Schema
-
-var ValidationExceptionReason_CANNOT_PARSE *smithy.Schema
-
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED *smithy.Schema
-
-var ValidationExceptionReason_OTHER *smithy.Schema
-
-var VpcEndpointType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "VpcEndpointType",
-}, smithy.ShapeTypeEnum, 1)
-var VpcEndpointType_SERVICENETWORK *smithy.Schema
-
-var WalletPasswordSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "WalletPasswordSource",
-}, smithy.ShapeTypeEnum, 2)
-var WalletPasswordSource_CUSTOMER_MANAGED_AWS_SECRET *smithy.Schema
-
-var WalletPasswordSource_API_REQUEST_PARAMETER *smithy.Schema
-
-var WalletPasswordSourceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "WalletPasswordSourceConfiguration",
-}, smithy.ShapeTypeUnion, 1)
-var WalletPasswordSourceConfiguration_customerManagedAwsSecret *smithy.Schema
-
-var WalletPasswordSourceConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "WalletPasswordSourceConfigurationInput",
-}, smithy.ShapeTypeUnion, 1)
-var WalletPasswordSourceConfigurationInput_customerManagedAwsSecret *smithy.Schema
-
-var WalletPasswordSourceSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "WalletPasswordSourceSummary",
-}, smithy.ShapeTypeStructure, 2)
-var WalletPasswordSourceSummary_passwordSource *smithy.Schema
-
-var WalletPasswordSourceSummary_passwordSourceConfiguration *smithy.Schema
-
-var WalletType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "WalletType",
-}, smithy.ShapeTypeEnum, 2)
-var WalletType_REGIONAL *smithy.Schema
-
-var WalletType_INSTANCE *smithy.Schema
-
-var _WeeksOfMonth = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "WeeksOfMonth",
-}, smithy.ShapeTypeList, 1)
-var _WeeksOfMonth_member *smithy.Schema
-
-var ZeroEtlAccess = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ZeroEtlAccess",
-}, smithy.ShapeTypeStructure, 2)
-var ZeroEtlAccess_status *smithy.Schema
-
-var ZeroEtlAccess_cidr *smithy.Schema
-
-var AcceptMarketplaceRegistrationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AcceptMarketplaceRegistrationInput",
-}, smithy.ShapeTypeStructure, 1)
-var AcceptMarketplaceRegistrationInput_marketplaceRegistrationToken *smithy.Schema
-
-var AcceptMarketplaceRegistrationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AcceptMarketplaceRegistrationOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var AssociateIamRoleToResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AssociateIamRoleToResourceInput",
-}, smithy.ShapeTypeStructure, 3)
-var AssociateIamRoleToResourceInput_iamRoleArn *smithy.Schema
-
-var AssociateIamRoleToResourceInput_awsIntegration *smithy.Schema
-
-var AssociateIamRoleToResourceInput_resourceArn *smithy.Schema
-
-var AssociateIamRoleToResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AssociateIamRoleToResourceOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var AssociateVirtualMachinesToExadbVmClusterInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AssociateVirtualMachinesToExadbVmClusterInput",
-}, smithy.ShapeTypeStructure, 2)
-var AssociateVirtualMachinesToExadbVmClusterInput_exadbVmClusterId *smithy.Schema
-
-var AssociateVirtualMachinesToExadbVmClusterInput_desiredNodeCount *smithy.Schema
-
-var AssociateVirtualMachinesToExadbVmClusterOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "AssociateVirtualMachinesToExadbVmClusterOutput",
-}, smithy.ShapeTypeStructure, 4)
-var AssociateVirtualMachinesToExadbVmClusterOutput_displayName *smithy.Schema
-
-var AssociateVirtualMachinesToExadbVmClusterOutput_status *smithy.Schema
-
-var AssociateVirtualMachinesToExadbVmClusterOutput_statusReason *smithy.Schema
-
-var AssociateVirtualMachinesToExadbVmClusterOutput_exadbVmClusterId *smithy.Schema
-
-var CreateAutonomousDatabaseBackupInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CreateAutonomousDatabaseBackupInput",
-}, smithy.ShapeTypeStructure, 5)
-var CreateAutonomousDatabaseBackupInput_autonomousDatabaseId *smithy.Schema
-
-var CreateAutonomousDatabaseBackupInput_displayName *smithy.Schema
-
-var CreateAutonomousDatabaseBackupInput_retentionPeriodInDays *smithy.Schema
-
-var CreateAutonomousDatabaseBackupInput_clientToken *smithy.Schema
-
-var CreateAutonomousDatabaseBackupInput_tags *smithy.Schema
-
-var CreateAutonomousDatabaseBackupOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CreateAutonomousDatabaseBackupOutput",
-}, smithy.ShapeTypeStructure, 4)
-var CreateAutonomousDatabaseBackupOutput_displayName *smithy.Schema
-
-var CreateAutonomousDatabaseBackupOutput_status *smithy.Schema
-
-var CreateAutonomousDatabaseBackupOutput_statusReason *smithy.Schema
-
-var CreateAutonomousDatabaseBackupOutput_autonomousDatabaseBackupId *smithy.Schema
-
-var CreateAutonomousDatabaseInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CreateAutonomousDatabaseInput",
-}, smithy.ShapeTypeStructure, 41)
-var CreateAutonomousDatabaseInput_odbNetworkId *smithy.Schema
-
-var CreateAutonomousDatabaseInput_displayName *smithy.Schema
-
-var CreateAutonomousDatabaseInput_dbName *smithy.Schema
-
-var CreateAutonomousDatabaseInput_adminPassword *smithy.Schema
-
-var CreateAutonomousDatabaseInput_computeCount *smithy.Schema
-
-var CreateAutonomousDatabaseInput_dataStorageSizeInTBs *smithy.Schema
-
-var CreateAutonomousDatabaseInput_dataStorageSizeInGBs *smithy.Schema
-
-var CreateAutonomousDatabaseInput_dbWorkload *smithy.Schema
-
-var CreateAutonomousDatabaseInput_isAutoScalingEnabled *smithy.Schema
-
-var CreateAutonomousDatabaseInput_isAutoScalingForStorageEnabled *smithy.Schema
-
-var CreateAutonomousDatabaseInput_licenseModel *smithy.Schema
-
-var CreateAutonomousDatabaseInput_characterSet *smithy.Schema
-
-var CreateAutonomousDatabaseInput_ncharacterSet *smithy.Schema
-
-var CreateAutonomousDatabaseInput_dbVersion *smithy.Schema
-
-var CreateAutonomousDatabaseInput_databaseEdition *smithy.Schema
-
-var CreateAutonomousDatabaseInput_standbyAllowlistedIpsSource *smithy.Schema
-
-var CreateAutonomousDatabaseInput_autonomousMaintenanceScheduleType *smithy.Schema
-
-var CreateAutonomousDatabaseInput_backupRetentionPeriodInDays *smithy.Schema
-
-var CreateAutonomousDatabaseInput_byolComputeCountLimit *smithy.Schema
-
-var CreateAutonomousDatabaseInput_cpuCoreCount *smithy.Schema
-
-var CreateAutonomousDatabaseInput_customerContactsToSendToOCI *smithy.Schema
-
-var CreateAutonomousDatabaseInput_privateEndpointIp *smithy.Schema
-
-var CreateAutonomousDatabaseInput_privateEndpointLabel *smithy.Schema
-
-var CreateAutonomousDatabaseInput_resourcePoolLeaderId *smithy.Schema
-
-var CreateAutonomousDatabaseInput_resourcePoolSummary *smithy.Schema
-
-var CreateAutonomousDatabaseInput_scheduledOperations *smithy.Schema
-
-var CreateAutonomousDatabaseInput_standbyAllowlistedIps *smithy.Schema
-
-var CreateAutonomousDatabaseInput_allowlistedIps *smithy.Schema
-
-var CreateAutonomousDatabaseInput_transportableTablespace *smithy.Schema
-
-var CreateAutonomousDatabaseInput_isBackupRetentionLocked *smithy.Schema
-
-var CreateAutonomousDatabaseInput_isLocalDataGuardEnabled *smithy.Schema
-
-var CreateAutonomousDatabaseInput_isMtlsConnectionRequired *smithy.Schema
-
-var CreateAutonomousDatabaseInput_dbToolsDetails *smithy.Schema
-
-var CreateAutonomousDatabaseInput_source *smithy.Schema
-
-var CreateAutonomousDatabaseInput_sourceConfiguration *smithy.Schema
-
-var CreateAutonomousDatabaseInput_encryptionKeyProvider *smithy.Schema
-
-var CreateAutonomousDatabaseInput_encryptionKeyConfiguration *smithy.Schema
-
-var CreateAutonomousDatabaseInput_adminPasswordSource *smithy.Schema
-
-var CreateAutonomousDatabaseInput_adminPasswordSourceConfiguration *smithy.Schema
-
-var CreateAutonomousDatabaseInput_clientToken *smithy.Schema
-
-var CreateAutonomousDatabaseInput_tags *smithy.Schema
-
-var CreateAutonomousDatabaseOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CreateAutonomousDatabaseOutput",
-}, smithy.ShapeTypeStructure, 4)
-var CreateAutonomousDatabaseOutput_autonomousDatabaseId *smithy.Schema
-
-var CreateAutonomousDatabaseOutput_displayName *smithy.Schema
-
-var CreateAutonomousDatabaseOutput_status *smithy.Schema
-
-var CreateAutonomousDatabaseOutput_statusReason *smithy.Schema
-
-var CreateAutonomousDatabaseWalletInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CreateAutonomousDatabaseWalletInput",
-}, smithy.ShapeTypeStructure, 6)
-var CreateAutonomousDatabaseWalletInput_autonomousDatabaseId *smithy.Schema
-
-var CreateAutonomousDatabaseWalletInput_walletType *smithy.Schema
-
-var CreateAutonomousDatabaseWalletInput_password *smithy.Schema
-
-var CreateAutonomousDatabaseWalletInput_passwordSource *smithy.Schema
-
-var CreateAutonomousDatabaseWalletInput_passwordSourceConfiguration *smithy.Schema
-
-var CreateAutonomousDatabaseWalletInput_clientToken *smithy.Schema
-
-var CreateAutonomousDatabaseWalletOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CreateAutonomousDatabaseWalletOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateAutonomousDatabaseWalletOutput_autonomousDatabaseWalletFile *smithy.Schema
-
-var CreateCloudAutonomousVmClusterInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CreateCloudAutonomousVmClusterInput",
-}, smithy.ShapeTypeStructure, 17)
-var CreateCloudAutonomousVmClusterInput_cloudExadataInfrastructureId *smithy.Schema
-
-var CreateCloudAutonomousVmClusterInput_odbNetworkId *smithy.Schema
-
-var CreateCloudAutonomousVmClusterInput_displayName *smithy.Schema
-
-var CreateCloudAutonomousVmClusterInput_clientToken *smithy.Schema
-
-var CreateCloudAutonomousVmClusterInput_autonomousDataStorageSizeInTBs *smithy.Schema
-
-var CreateCloudAutonomousVmClusterInput_cpuCoreCountPerNode *smithy.Schema
-
-var CreateCloudAutonomousVmClusterInput_dbServers *smithy.Schema
-
-var CreateCloudAutonomousVmClusterInput_description *smithy.Schema
-
-var CreateCloudAutonomousVmClusterInput_isMtlsEnabledVmCluster *smithy.Schema
-
-var CreateCloudAutonomousVmClusterInput_licenseModel *smithy.Schema
-
-var CreateCloudAutonomousVmClusterInput_maintenanceWindow *smithy.Schema
-
-var CreateCloudAutonomousVmClusterInput_memoryPerOracleComputeUnitInGBs *smithy.Schema
-
-var CreateCloudAutonomousVmClusterInput_scanListenerPortNonTls *smithy.Schema
-
-var CreateCloudAutonomousVmClusterInput_scanListenerPortTls *smithy.Schema
-
-var CreateCloudAutonomousVmClusterInput_tags *smithy.Schema
-
-var CreateCloudAutonomousVmClusterInput_timeZone *smithy.Schema
-
-var CreateCloudAutonomousVmClusterInput_totalContainerDatabases *smithy.Schema
-
-var CreateCloudAutonomousVmClusterOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CreateCloudAutonomousVmClusterOutput",
-}, smithy.ShapeTypeStructure, 4)
-var CreateCloudAutonomousVmClusterOutput_displayName *smithy.Schema
-
-var CreateCloudAutonomousVmClusterOutput_status *smithy.Schema
-
-var CreateCloudAutonomousVmClusterOutput_statusReason *smithy.Schema
-
-var CreateCloudAutonomousVmClusterOutput_cloudAutonomousVmClusterId *smithy.Schema
-
-var CreateCloudExadataInfrastructureInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CreateCloudExadataInfrastructureInput",
-}, smithy.ShapeTypeStructure, 12)
-var CreateCloudExadataInfrastructureInput_displayName *smithy.Schema
-
-var CreateCloudExadataInfrastructureInput_shape *smithy.Schema
-
-var CreateCloudExadataInfrastructureInput_availabilityZone *smithy.Schema
-
-var CreateCloudExadataInfrastructureInput_availabilityZoneId *smithy.Schema
-
-var CreateCloudExadataInfrastructureInput_tags *smithy.Schema
-
-var CreateCloudExadataInfrastructureInput_computeCount *smithy.Schema
-
-var CreateCloudExadataInfrastructureInput_customerContactsToSendToOCI *smithy.Schema
-
-var CreateCloudExadataInfrastructureInput_maintenanceWindow *smithy.Schema
-
-var CreateCloudExadataInfrastructureInput_storageCount *smithy.Schema
-
-var CreateCloudExadataInfrastructureInput_clientToken *smithy.Schema
-
-var CreateCloudExadataInfrastructureInput_databaseServerType *smithy.Schema
-
-var CreateCloudExadataInfrastructureInput_storageServerType *smithy.Schema
-
-var CreateCloudExadataInfrastructureOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CreateCloudExadataInfrastructureOutput",
-}, smithy.ShapeTypeStructure, 4)
-var CreateCloudExadataInfrastructureOutput_displayName *smithy.Schema
-
-var CreateCloudExadataInfrastructureOutput_status *smithy.Schema
-
-var CreateCloudExadataInfrastructureOutput_statusReason *smithy.Schema
-
-var CreateCloudExadataInfrastructureOutput_cloudExadataInfrastructureId *smithy.Schema
-
-var CreateCloudVmClusterInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CreateCloudVmClusterInput",
-}, smithy.ShapeTypeStructure, 21)
-var CreateCloudVmClusterInput_cloudExadataInfrastructureId *smithy.Schema
-
-var CreateCloudVmClusterInput_cpuCoreCount *smithy.Schema
-
-var CreateCloudVmClusterInput_displayName *smithy.Schema
-
-var CreateCloudVmClusterInput_giVersion *smithy.Schema
-
-var CreateCloudVmClusterInput_hostname *smithy.Schema
-
-var CreateCloudVmClusterInput_sshPublicKeys *smithy.Schema
-
-var CreateCloudVmClusterInput_odbNetworkId *smithy.Schema
-
-var CreateCloudVmClusterInput_clusterName *smithy.Schema
-
-var CreateCloudVmClusterInput_dataCollectionOptions *smithy.Schema
-
-var CreateCloudVmClusterInput_dataStorageSizeInTBs *smithy.Schema
-
-var CreateCloudVmClusterInput_dbNodeStorageSizeInGBs *smithy.Schema
-
-var CreateCloudVmClusterInput_dbServers *smithy.Schema
-
-var CreateCloudVmClusterInput_tags *smithy.Schema
-
-var CreateCloudVmClusterInput_isLocalBackupEnabled *smithy.Schema
-
-var CreateCloudVmClusterInput_isSparseDiskgroupEnabled *smithy.Schema
-
-var CreateCloudVmClusterInput_licenseModel *smithy.Schema
-
-var CreateCloudVmClusterInput_memorySizeInGBs *smithy.Schema
-
-var CreateCloudVmClusterInput_systemVersion *smithy.Schema
-
-var CreateCloudVmClusterInput_timeZone *smithy.Schema
-
-var CreateCloudVmClusterInput_clientToken *smithy.Schema
-
-var CreateCloudVmClusterInput_scanListenerPortTcp *smithy.Schema
-
-var CreateCloudVmClusterOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CreateCloudVmClusterOutput",
-}, smithy.ShapeTypeStructure, 4)
-var CreateCloudVmClusterOutput_displayName *smithy.Schema
-
-var CreateCloudVmClusterOutput_status *smithy.Schema
-
-var CreateCloudVmClusterOutput_statusReason *smithy.Schema
-
-var CreateCloudVmClusterOutput_cloudVmClusterId *smithy.Schema
-
-var CreateExadbVmClusterInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CreateExadbVmClusterInput",
-}, smithy.ShapeTypeStructure, 21)
-var CreateExadbVmClusterInput_displayName *smithy.Schema
-
-var CreateExadbVmClusterInput_enabledEcpuCount *smithy.Schema
-
-var CreateExadbVmClusterInput_exascaleDbStorageVaultId *smithy.Schema
-
-var CreateExadbVmClusterInput_gridImageId *smithy.Schema
-
-var CreateExadbVmClusterInput_hostname *smithy.Schema
-
-var CreateExadbVmClusterInput_nodeCount *smithy.Schema
-
-var CreateExadbVmClusterInput_odbNetworkId *smithy.Schema
-
-var CreateExadbVmClusterInput_shape *smithy.Schema
-
-var CreateExadbVmClusterInput_sshPublicKeys *smithy.Schema
-
-var CreateExadbVmClusterInput_totalEcpuCount *smithy.Schema
-
-var CreateExadbVmClusterInput_vmFileSystemStorageTotalSizeInGBs *smithy.Schema
-
-var CreateExadbVmClusterInput_clusterName *smithy.Schema
-
-var CreateExadbVmClusterInput_dataCollectionOptions *smithy.Schema
-
-var CreateExadbVmClusterInput_licenseModel *smithy.Schema
-
-var CreateExadbVmClusterInput_scanListenerPortTcp *smithy.Schema
-
-var CreateExadbVmClusterInput_scanListenerPortTcpSsl *smithy.Schema
-
-var CreateExadbVmClusterInput_shapeAttribute *smithy.Schema
-
-var CreateExadbVmClusterInput_systemVersion *smithy.Schema
-
-var CreateExadbVmClusterInput_tags *smithy.Schema
-
-var CreateExadbVmClusterInput_timeZone *smithy.Schema
-
-var CreateExadbVmClusterInput_clientToken *smithy.Schema
-
-var CreateExadbVmClusterOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CreateExadbVmClusterOutput",
-}, smithy.ShapeTypeStructure, 4)
-var CreateExadbVmClusterOutput_displayName *smithy.Schema
-
-var CreateExadbVmClusterOutput_status *smithy.Schema
-
-var CreateExadbVmClusterOutput_statusReason *smithy.Schema
-
-var CreateExadbVmClusterOutput_exadbVmClusterId *smithy.Schema
-
-var CreateExascaleDbStorageVaultInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CreateExascaleDbStorageVaultInput",
-}, smithy.ShapeTypeStructure, 11)
-var CreateExascaleDbStorageVaultInput_displayName *smithy.Schema
-
-var CreateExascaleDbStorageVaultInput_highCapacityDatabaseStorageTotalSizeInGBs *smithy.Schema
-
-var CreateExascaleDbStorageVaultInput_additionalFlashCacheInPercent *smithy.Schema
-
-var CreateExascaleDbStorageVaultInput_autoscaleLimitInGBs *smithy.Schema
-
-var CreateExascaleDbStorageVaultInput_availabilityZoneId *smithy.Schema
-
-var CreateExascaleDbStorageVaultInput_availabilityZone *smithy.Schema
-
-var CreateExascaleDbStorageVaultInput_description *smithy.Schema
-
-var CreateExascaleDbStorageVaultInput_isAutoscaleEnabled *smithy.Schema
-
-var CreateExascaleDbStorageVaultInput_tags *smithy.Schema
-
-var CreateExascaleDbStorageVaultInput_timeZone *smithy.Schema
-
-var CreateExascaleDbStorageVaultInput_clientToken *smithy.Schema
-
-var CreateExascaleDbStorageVaultOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CreateExascaleDbStorageVaultOutput",
-}, smithy.ShapeTypeStructure, 4)
-var CreateExascaleDbStorageVaultOutput_displayName *smithy.Schema
-
-var CreateExascaleDbStorageVaultOutput_status *smithy.Schema
-
-var CreateExascaleDbStorageVaultOutput_statusReason *smithy.Schema
-
-var CreateExascaleDbStorageVaultOutput_exascaleDbStorageVaultId *smithy.Schema
-
-var CreateOdbNetworkInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CreateOdbNetworkInput",
-}, smithy.ShapeTypeStructure, 17)
-var CreateOdbNetworkInput_displayName *smithy.Schema
-
-var CreateOdbNetworkInput_availabilityZone *smithy.Schema
-
-var CreateOdbNetworkInput_availabilityZoneId *smithy.Schema
-
-var CreateOdbNetworkInput_clientSubnetCidr *smithy.Schema
-
-var CreateOdbNetworkInput_backupSubnetCidr *smithy.Schema
-
-var CreateOdbNetworkInput_customDomainName *smithy.Schema
-
-var CreateOdbNetworkInput_defaultDnsPrefix *smithy.Schema
-
-var CreateOdbNetworkInput_clientToken *smithy.Schema
-
-var CreateOdbNetworkInput_s3Access *smithy.Schema
-
-var CreateOdbNetworkInput_zeroEtlAccess *smithy.Schema
-
-var CreateOdbNetworkInput_stsAccess *smithy.Schema
-
-var CreateOdbNetworkInput_kmsAccess *smithy.Schema
-
-var CreateOdbNetworkInput_s3PolicyDocument *smithy.Schema
-
-var CreateOdbNetworkInput_stsPolicyDocument *smithy.Schema
-
-var CreateOdbNetworkInput_kmsPolicyDocument *smithy.Schema
-
-var CreateOdbNetworkInput_crossRegionS3RestoreSourcesToEnable *smithy.Schema
-
-var CreateOdbNetworkInput_tags *smithy.Schema
-
-var CreateOdbNetworkOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CreateOdbNetworkOutput",
-}, smithy.ShapeTypeStructure, 4)
-var CreateOdbNetworkOutput_displayName *smithy.Schema
-
-var CreateOdbNetworkOutput_status *smithy.Schema
-
-var CreateOdbNetworkOutput_statusReason *smithy.Schema
-
-var CreateOdbNetworkOutput_odbNetworkId *smithy.Schema
-
-var CreateOdbPeeringConnectionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CreateOdbPeeringConnectionInput",
-}, smithy.ShapeTypeStructure, 7)
-var CreateOdbPeeringConnectionInput_odbNetworkId *smithy.Schema
-
-var CreateOdbPeeringConnectionInput_peerNetworkId *smithy.Schema
-
-var CreateOdbPeeringConnectionInput_displayName *smithy.Schema
-
-var CreateOdbPeeringConnectionInput_peerNetworkCidrsToBeAdded *smithy.Schema
-
-var CreateOdbPeeringConnectionInput_peerNetworkRouteTableIds *smithy.Schema
-
-var CreateOdbPeeringConnectionInput_clientToken *smithy.Schema
-
-var CreateOdbPeeringConnectionInput_tags *smithy.Schema
-
-var CreateOdbPeeringConnectionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "CreateOdbPeeringConnectionOutput",
-}, smithy.ShapeTypeStructure, 4)
-var CreateOdbPeeringConnectionOutput_displayName *smithy.Schema
-
-var CreateOdbPeeringConnectionOutput_status *smithy.Schema
-
-var CreateOdbPeeringConnectionOutput_statusReason *smithy.Schema
-
-var CreateOdbPeeringConnectionOutput_odbPeeringConnectionId *smithy.Schema
-
-var DeleteAutonomousDatabaseBackupInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DeleteAutonomousDatabaseBackupInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteAutonomousDatabaseBackupInput_autonomousDatabaseBackupId *smithy.Schema
-
-var DeleteAutonomousDatabaseBackupOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DeleteAutonomousDatabaseBackupOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteAutonomousDatabaseInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DeleteAutonomousDatabaseInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteAutonomousDatabaseInput_autonomousDatabaseId *smithy.Schema
-
-var DeleteAutonomousDatabaseOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DeleteAutonomousDatabaseOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteCloudAutonomousVmClusterInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DeleteCloudAutonomousVmClusterInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteCloudAutonomousVmClusterInput_cloudAutonomousVmClusterId *smithy.Schema
-
-var DeleteCloudAutonomousVmClusterOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DeleteCloudAutonomousVmClusterOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteCloudExadataInfrastructureInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DeleteCloudExadataInfrastructureInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteCloudExadataInfrastructureInput_cloudExadataInfrastructureId *smithy.Schema
-
-var DeleteCloudExadataInfrastructureOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DeleteCloudExadataInfrastructureOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteCloudVmClusterInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DeleteCloudVmClusterInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteCloudVmClusterInput_cloudVmClusterId *smithy.Schema
-
-var DeleteCloudVmClusterOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DeleteCloudVmClusterOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteExadbVmClusterInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DeleteExadbVmClusterInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteExadbVmClusterInput_exadbVmClusterId *smithy.Schema
-
-var DeleteExadbVmClusterOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DeleteExadbVmClusterOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteExascaleDbStorageVaultInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DeleteExascaleDbStorageVaultInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteExascaleDbStorageVaultInput_exascaleDbStorageVaultId *smithy.Schema
-
-var DeleteExascaleDbStorageVaultOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DeleteExascaleDbStorageVaultOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteOdbNetworkInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DeleteOdbNetworkInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteOdbNetworkInput_odbNetworkId *smithy.Schema
-
-var DeleteOdbNetworkInput_deleteAssociatedResources *smithy.Schema
-
-var DeleteOdbNetworkOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DeleteOdbNetworkOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteOdbPeeringConnectionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DeleteOdbPeeringConnectionInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteOdbPeeringConnectionInput_odbPeeringConnectionId *smithy.Schema
-
-var DeleteOdbPeeringConnectionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DeleteOdbPeeringConnectionOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DisassociateIamRoleFromResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DisassociateIamRoleFromResourceInput",
-}, smithy.ShapeTypeStructure, 3)
-var DisassociateIamRoleFromResourceInput_iamRoleArn *smithy.Schema
-
-var DisassociateIamRoleFromResourceInput_awsIntegration *smithy.Schema
-
-var DisassociateIamRoleFromResourceInput_resourceArn *smithy.Schema
-
-var DisassociateIamRoleFromResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DisassociateIamRoleFromResourceOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DisassociateVirtualMachinesFromExadbVmClusterInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DisassociateVirtualMachinesFromExadbVmClusterInput",
-}, smithy.ShapeTypeStructure, 2)
-var DisassociateVirtualMachinesFromExadbVmClusterInput_exadbVmClusterId *smithy.Schema
-
-var DisassociateVirtualMachinesFromExadbVmClusterInput_dbNodeIds *smithy.Schema
-
-var DisassociateVirtualMachinesFromExadbVmClusterOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "DisassociateVirtualMachinesFromExadbVmClusterOutput",
-}, smithy.ShapeTypeStructure, 4)
-var DisassociateVirtualMachinesFromExadbVmClusterOutput_displayName *smithy.Schema
-
-var DisassociateVirtualMachinesFromExadbVmClusterOutput_status *smithy.Schema
-
-var DisassociateVirtualMachinesFromExadbVmClusterOutput_statusReason *smithy.Schema
-
-var DisassociateVirtualMachinesFromExadbVmClusterOutput_exadbVmClusterId *smithy.Schema
-
-var FailoverAutonomousDatabaseInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "FailoverAutonomousDatabaseInput",
-}, smithy.ShapeTypeStructure, 2)
-var FailoverAutonomousDatabaseInput_autonomousDatabaseId *smithy.Schema
-
-var FailoverAutonomousDatabaseInput_peerDbArn *smithy.Schema
-
-var FailoverAutonomousDatabaseOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "FailoverAutonomousDatabaseOutput",
-}, smithy.ShapeTypeStructure, 4)
-var FailoverAutonomousDatabaseOutput_autonomousDatabaseId *smithy.Schema
-
-var FailoverAutonomousDatabaseOutput_displayName *smithy.Schema
-
-var FailoverAutonomousDatabaseOutput_status *smithy.Schema
-
-var FailoverAutonomousDatabaseOutput_statusReason *smithy.Schema
-
-var GetAutonomousDatabaseBackupInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetAutonomousDatabaseBackupInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetAutonomousDatabaseBackupInput_autonomousDatabaseBackupId *smithy.Schema
-
-var GetAutonomousDatabaseBackupOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetAutonomousDatabaseBackupOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetAutonomousDatabaseBackupOutput_autonomousDatabaseBackup *smithy.Schema
-
-var GetAutonomousDatabaseInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetAutonomousDatabaseInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetAutonomousDatabaseInput_autonomousDatabaseId *smithy.Schema
-
-var GetAutonomousDatabaseOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetAutonomousDatabaseOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetAutonomousDatabaseOutput_autonomousDatabase *smithy.Schema
-
-var GetAutonomousDatabaseWalletDetailsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetAutonomousDatabaseWalletDetailsInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetAutonomousDatabaseWalletDetailsInput_autonomousDatabaseId *smithy.Schema
-
-var GetAutonomousDatabaseWalletDetailsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetAutonomousDatabaseWalletDetailsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetAutonomousDatabaseWalletDetailsOutput_autonomousDatabaseWalletDetails *smithy.Schema
-
-var GetCloudAutonomousVmClusterInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetCloudAutonomousVmClusterInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetCloudAutonomousVmClusterInput_cloudAutonomousVmClusterId *smithy.Schema
-
-var GetCloudAutonomousVmClusterOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetCloudAutonomousVmClusterOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetCloudAutonomousVmClusterOutput_cloudAutonomousVmCluster *smithy.Schema
-
-var GetCloudExadataInfrastructureInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetCloudExadataInfrastructureInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetCloudExadataInfrastructureInput_cloudExadataInfrastructureId *smithy.Schema
-
-var GetCloudExadataInfrastructureOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetCloudExadataInfrastructureOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetCloudExadataInfrastructureOutput_cloudExadataInfrastructure *smithy.Schema
-
-var GetCloudExadataInfrastructureUnallocatedResourcesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetCloudExadataInfrastructureUnallocatedResourcesInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetCloudExadataInfrastructureUnallocatedResourcesInput_cloudExadataInfrastructureId *smithy.Schema
-
-var GetCloudExadataInfrastructureUnallocatedResourcesInput_dbServers *smithy.Schema
-
-var GetCloudExadataInfrastructureUnallocatedResourcesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetCloudExadataInfrastructureUnallocatedResourcesOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetCloudExadataInfrastructureUnallocatedResourcesOutput_cloudExadataInfrastructureUnallocatedResources *smithy.Schema
-
-var GetCloudVmClusterInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetCloudVmClusterInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetCloudVmClusterInput_cloudVmClusterId *smithy.Schema
-
-var GetCloudVmClusterOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetCloudVmClusterOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetCloudVmClusterOutput_cloudVmCluster *smithy.Schema
-
-var GetDbNodeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetDbNodeInput",
-}, smithy.ShapeTypeStructure, 3)
-var GetDbNodeInput_cloudVmClusterId *smithy.Schema
-
-var GetDbNodeInput_exadbVmClusterId *smithy.Schema
-
-var GetDbNodeInput_dbNodeId *smithy.Schema
-
-var GetDbNodeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetDbNodeOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetDbNodeOutput_dbNode *smithy.Schema
-
-var GetDbServerInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetDbServerInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetDbServerInput_cloudExadataInfrastructureId *smithy.Schema
-
-var GetDbServerInput_dbServerId *smithy.Schema
-
-var GetDbServerOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetDbServerOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetDbServerOutput_dbServer *smithy.Schema
-
-var GetExadbVmClusterInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetExadbVmClusterInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetExadbVmClusterInput_exadbVmClusterId *smithy.Schema
-
-var GetExadbVmClusterOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetExadbVmClusterOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetExadbVmClusterOutput_exadbVmCluster *smithy.Schema
-
-var GetExascaleDbStorageVaultInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetExascaleDbStorageVaultInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetExascaleDbStorageVaultInput_exascaleDbStorageVaultId *smithy.Schema
-
-var GetExascaleDbStorageVaultOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetExascaleDbStorageVaultOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetExascaleDbStorageVaultOutput_exascaleDbStorageVault *smithy.Schema
-
-var GetOciOnboardingStatusInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetOciOnboardingStatusInput",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetOciOnboardingStatusOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetOciOnboardingStatusOutput",
-}, smithy.ShapeTypeStructure, 8)
-var GetOciOnboardingStatusOutput_status *smithy.Schema
-
-var GetOciOnboardingStatusOutput_existingTenancyActivationLink *smithy.Schema
-
-var GetOciOnboardingStatusOutput_newTenancyActivationLink *smithy.Schema
-
-var GetOciOnboardingStatusOutput_ociIdentityDomain *smithy.Schema
-
-var GetOciOnboardingStatusOutput_autonomousDatabaseOciIntegrationIamRoles *smithy.Schema
-
-var GetOciOnboardingStatusOutput_linkedOciTenancyId *smithy.Schema
-
-var GetOciOnboardingStatusOutput_linkedOciCompartmentId *smithy.Schema
-
-var GetOciOnboardingStatusOutput_subscriptionErrors *smithy.Schema
-
-var GetOdbNetworkInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetOdbNetworkInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetOdbNetworkInput_odbNetworkId *smithy.Schema
-
-var GetOdbNetworkOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetOdbNetworkOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetOdbNetworkOutput_odbNetwork *smithy.Schema
-
-var GetOdbPeeringConnectionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetOdbPeeringConnectionInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetOdbPeeringConnectionInput_odbPeeringConnectionId *smithy.Schema
-
-var GetOdbPeeringConnectionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "GetOdbPeeringConnectionOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetOdbPeeringConnectionOutput_odbPeeringConnection *smithy.Schema
-
-var InitializeServiceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "InitializeServiceInput",
-}, smithy.ShapeTypeStructure, 2)
-var InitializeServiceInput_ociIdentityDomain *smithy.Schema
-
-var InitializeServiceInput_autonomousDatabaseOciAwsSecretsManagerIntegration *smithy.Schema
-
-var InitializeServiceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "InitializeServiceOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var ListAutonomousDatabaseBackupsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListAutonomousDatabaseBackupsInput",
-}, smithy.ShapeTypeStructure, 5)
-var ListAutonomousDatabaseBackupsInput_maxResults *smithy.Schema
-
-var ListAutonomousDatabaseBackupsInput_nextToken *smithy.Schema
-
-var ListAutonomousDatabaseBackupsInput_autonomousDatabaseId *smithy.Schema
-
-var ListAutonomousDatabaseBackupsInput_status *smithy.Schema
-
-var ListAutonomousDatabaseBackupsInput_type *smithy.Schema
-
-var ListAutonomousDatabaseBackupsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListAutonomousDatabaseBackupsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListAutonomousDatabaseBackupsOutput_nextToken *smithy.Schema
-
-var ListAutonomousDatabaseBackupsOutput_autonomousDatabaseBackups *smithy.Schema
-
-var ListAutonomousDatabaseCharacterSetsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListAutonomousDatabaseCharacterSetsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListAutonomousDatabaseCharacterSetsInput_maxResults *smithy.Schema
-
-var ListAutonomousDatabaseCharacterSetsInput_nextToken *smithy.Schema
-
-var ListAutonomousDatabaseCharacterSetsInput_characterSetType *smithy.Schema
-
-var ListAutonomousDatabaseCharacterSetsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListAutonomousDatabaseCharacterSetsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListAutonomousDatabaseCharacterSetsOutput_nextToken *smithy.Schema
-
-var ListAutonomousDatabaseCharacterSetsOutput_autonomousDatabaseCharacterSets *smithy.Schema
-
-var ListAutonomousDatabaseClonesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListAutonomousDatabaseClonesInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListAutonomousDatabaseClonesInput_maxResults *smithy.Schema
-
-var ListAutonomousDatabaseClonesInput_nextToken *smithy.Schema
-
-var ListAutonomousDatabaseClonesInput_autonomousDatabaseId *smithy.Schema
-
-var ListAutonomousDatabaseClonesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListAutonomousDatabaseClonesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListAutonomousDatabaseClonesOutput_nextToken *smithy.Schema
-
-var ListAutonomousDatabaseClonesOutput_autonomousDatabaseClones *smithy.Schema
-
-var ListAutonomousDatabasePeersInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListAutonomousDatabasePeersInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListAutonomousDatabasePeersInput_maxResults *smithy.Schema
-
-var ListAutonomousDatabasePeersInput_nextToken *smithy.Schema
-
-var ListAutonomousDatabasePeersInput_autonomousDatabaseId *smithy.Schema
-
-var ListAutonomousDatabasePeersOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListAutonomousDatabasePeersOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListAutonomousDatabasePeersOutput_nextToken *smithy.Schema
-
-var ListAutonomousDatabasePeersOutput_autonomousDatabasePeers *smithy.Schema
-
-var ListAutonomousDatabasesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListAutonomousDatabasesInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListAutonomousDatabasesInput_maxResults *smithy.Schema
-
-var ListAutonomousDatabasesInput_nextToken *smithy.Schema
-
-var ListAutonomousDatabasesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListAutonomousDatabasesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListAutonomousDatabasesOutput_nextToken *smithy.Schema
-
-var ListAutonomousDatabasesOutput_autonomousDatabases *smithy.Schema
-
-var ListAutonomousDatabaseVersionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListAutonomousDatabaseVersionsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListAutonomousDatabaseVersionsInput_maxResults *smithy.Schema
-
-var ListAutonomousDatabaseVersionsInput_nextToken *smithy.Schema
-
-var ListAutonomousDatabaseVersionsInput_dbWorkload *smithy.Schema
-
-var ListAutonomousDatabaseVersionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListAutonomousDatabaseVersionsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListAutonomousDatabaseVersionsOutput_nextToken *smithy.Schema
-
-var ListAutonomousDatabaseVersionsOutput_autonomousDatabaseVersions *smithy.Schema
-
-var ListAutonomousVirtualMachinesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListAutonomousVirtualMachinesInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListAutonomousVirtualMachinesInput_maxResults *smithy.Schema
-
-var ListAutonomousVirtualMachinesInput_nextToken *smithy.Schema
-
-var ListAutonomousVirtualMachinesInput_cloudAutonomousVmClusterId *smithy.Schema
-
-var ListAutonomousVirtualMachinesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListAutonomousVirtualMachinesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListAutonomousVirtualMachinesOutput_nextToken *smithy.Schema
-
-var ListAutonomousVirtualMachinesOutput_autonomousVirtualMachines *smithy.Schema
-
-var ListCloudAutonomousVmClustersInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListCloudAutonomousVmClustersInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListCloudAutonomousVmClustersInput_maxResults *smithy.Schema
-
-var ListCloudAutonomousVmClustersInput_nextToken *smithy.Schema
-
-var ListCloudAutonomousVmClustersInput_cloudExadataInfrastructureId *smithy.Schema
-
-var ListCloudAutonomousVmClustersOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListCloudAutonomousVmClustersOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListCloudAutonomousVmClustersOutput_nextToken *smithy.Schema
-
-var ListCloudAutonomousVmClustersOutput_cloudAutonomousVmClusters *smithy.Schema
-
-var ListCloudExadataInfrastructuresInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListCloudExadataInfrastructuresInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListCloudExadataInfrastructuresInput_maxResults *smithy.Schema
-
-var ListCloudExadataInfrastructuresInput_nextToken *smithy.Schema
-
-var ListCloudExadataInfrastructuresOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListCloudExadataInfrastructuresOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListCloudExadataInfrastructuresOutput_nextToken *smithy.Schema
-
-var ListCloudExadataInfrastructuresOutput_cloudExadataInfrastructures *smithy.Schema
-
-var ListCloudVmClustersInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListCloudVmClustersInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListCloudVmClustersInput_maxResults *smithy.Schema
-
-var ListCloudVmClustersInput_nextToken *smithy.Schema
-
-var ListCloudVmClustersInput_cloudExadataInfrastructureId *smithy.Schema
-
-var ListCloudVmClustersOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListCloudVmClustersOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListCloudVmClustersOutput_nextToken *smithy.Schema
-
-var ListCloudVmClustersOutput_cloudVmClusters *smithy.Schema
-
-var ListDbNodesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListDbNodesInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListDbNodesInput_maxResults *smithy.Schema
-
-var ListDbNodesInput_nextToken *smithy.Schema
-
-var ListDbNodesInput_cloudVmClusterId *smithy.Schema
-
-var ListDbNodesInput_exadbVmClusterId *smithy.Schema
-
-var ListDbNodesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListDbNodesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListDbNodesOutput_nextToken *smithy.Schema
-
-var ListDbNodesOutput_dbNodes *smithy.Schema
-
-var ListDbServersInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListDbServersInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListDbServersInput_cloudExadataInfrastructureId *smithy.Schema
-
-var ListDbServersInput_maxResults *smithy.Schema
-
-var ListDbServersInput_nextToken *smithy.Schema
-
-var ListDbServersOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListDbServersOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListDbServersOutput_nextToken *smithy.Schema
-
-var ListDbServersOutput_dbServers *smithy.Schema
-
-var ListDbSystemShapesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListDbSystemShapesInput",
-}, smithy.ShapeTypeStructure, 5)
-var ListDbSystemShapesInput_maxResults *smithy.Schema
-
-var ListDbSystemShapesInput_nextToken *smithy.Schema
-
-var ListDbSystemShapesInput_availabilityZone *smithy.Schema
-
-var ListDbSystemShapesInput_availabilityZoneId *smithy.Schema
-
-var ListDbSystemShapesInput_shapeFamily *smithy.Schema
-
-var ListDbSystemShapesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListDbSystemShapesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListDbSystemShapesOutput_nextToken *smithy.Schema
-
-var ListDbSystemShapesOutput_dbSystemShapes *smithy.Schema
-
-var ListExadbVmClustersInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListExadbVmClustersInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListExadbVmClustersInput_exascaleDbStorageVaultId *smithy.Schema
-
-var ListExadbVmClustersInput_maxResults *smithy.Schema
-
-var ListExadbVmClustersInput_nextToken *smithy.Schema
-
-var ListExadbVmClustersOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListExadbVmClustersOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListExadbVmClustersOutput_nextToken *smithy.Schema
-
-var ListExadbVmClustersOutput_exadbVmClusters *smithy.Schema
-
-var ListExascaleDbStorageVaultsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListExascaleDbStorageVaultsInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListExascaleDbStorageVaultsInput_maxResults *smithy.Schema
-
-var ListExascaleDbStorageVaultsInput_nextToken *smithy.Schema
-
-var ListExascaleDbStorageVaultsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListExascaleDbStorageVaultsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListExascaleDbStorageVaultsOutput_nextToken *smithy.Schema
-
-var ListExascaleDbStorageVaultsOutput_exascaleDbStorageVaults *smithy.Schema
-
-var ListFlexComponentsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListFlexComponentsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListFlexComponentsInput_maxResults *smithy.Schema
-
-var ListFlexComponentsInput_nextToken *smithy.Schema
-
-var ListFlexComponentsInput_shape *smithy.Schema
-
-var ListFlexComponentsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListFlexComponentsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListFlexComponentsOutput_nextToken *smithy.Schema
-
-var ListFlexComponentsOutput_flexComponents *smithy.Schema
-
-var ListGiMinorVersionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListGiMinorVersionsInput",
-}, smithy.ShapeTypeStructure, 6)
-var ListGiMinorVersionsInput_giVersion *smithy.Schema
-
-var ListGiMinorVersionsInput_maxResults *smithy.Schema
-
-var ListGiMinorVersionsInput_nextToken *smithy.Schema
-
-var ListGiMinorVersionsInput_shapeFamily *smithy.Schema
-
-var ListGiMinorVersionsInput_availabilityZone *smithy.Schema
-
-var ListGiMinorVersionsInput_availabilityZoneId *smithy.Schema
-
-var ListGiMinorVersionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListGiMinorVersionsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListGiMinorVersionsOutput_nextToken *smithy.Schema
-
-var ListGiMinorVersionsOutput_giMinorVersions *smithy.Schema
-
-var ListGiVersionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListGiVersionsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListGiVersionsInput_maxResults *smithy.Schema
-
-var ListGiVersionsInput_nextToken *smithy.Schema
-
-var ListGiVersionsInput_shape *smithy.Schema
-
-var ListGiVersionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListGiVersionsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListGiVersionsOutput_nextToken *smithy.Schema
-
-var ListGiVersionsOutput_giVersions *smithy.Schema
-
-var ListOdbNetworksInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListOdbNetworksInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListOdbNetworksInput_maxResults *smithy.Schema
-
-var ListOdbNetworksInput_nextToken *smithy.Schema
-
-var ListOdbNetworksOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListOdbNetworksOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListOdbNetworksOutput_nextToken *smithy.Schema
-
-var ListOdbNetworksOutput_odbNetworks *smithy.Schema
-
-var ListOdbPeeringConnectionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListOdbPeeringConnectionsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListOdbPeeringConnectionsInput_maxResults *smithy.Schema
-
-var ListOdbPeeringConnectionsInput_nextToken *smithy.Schema
-
-var ListOdbPeeringConnectionsInput_odbNetworkId *smithy.Schema
-
-var ListOdbPeeringConnectionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListOdbPeeringConnectionsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListOdbPeeringConnectionsOutput_nextToken *smithy.Schema
-
-var ListOdbPeeringConnectionsOutput_odbPeeringConnections *smithy.Schema
-
-var ListSystemVersionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListSystemVersionsInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListSystemVersionsInput_maxResults *smithy.Schema
-
-var ListSystemVersionsInput_nextToken *smithy.Schema
-
-var ListSystemVersionsInput_giVersion *smithy.Schema
-
-var ListSystemVersionsInput_shape *smithy.Schema
-
-var ListSystemVersionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListSystemVersionsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListSystemVersionsOutput_nextToken *smithy.Schema
-
-var ListSystemVersionsOutput_systemVersions *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_resourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_tags *smithy.Schema
-
-var RebootAutonomousDatabaseInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "RebootAutonomousDatabaseInput",
-}, smithy.ShapeTypeStructure, 2)
-var RebootAutonomousDatabaseInput_autonomousDatabaseId *smithy.Schema
-
-var RebootAutonomousDatabaseInput_isOnlineReboot *smithy.Schema
-
-var RebootAutonomousDatabaseOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "RebootAutonomousDatabaseOutput",
-}, smithy.ShapeTypeStructure, 4)
-var RebootAutonomousDatabaseOutput_autonomousDatabaseId *smithy.Schema
-
-var RebootAutonomousDatabaseOutput_displayName *smithy.Schema
-
-var RebootAutonomousDatabaseOutput_status *smithy.Schema
-
-var RebootAutonomousDatabaseOutput_statusReason *smithy.Schema
-
-var RebootDbNodeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "RebootDbNodeInput",
-}, smithy.ShapeTypeStructure, 3)
-var RebootDbNodeInput_cloudVmClusterId *smithy.Schema
-
-var RebootDbNodeInput_exadbVmClusterId *smithy.Schema
-
-var RebootDbNodeInput_dbNodeId *smithy.Schema
-
-var RebootDbNodeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "RebootDbNodeOutput",
-}, smithy.ShapeTypeStructure, 3)
-var RebootDbNodeOutput_dbNodeId *smithy.Schema
-
-var RebootDbNodeOutput_status *smithy.Schema
-
-var RebootDbNodeOutput_statusReason *smithy.Schema
-
-var RestoreAutonomousDatabaseInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "RestoreAutonomousDatabaseInput",
-}, smithy.ShapeTypeStructure, 2)
-var RestoreAutonomousDatabaseInput_autonomousDatabaseId *smithy.Schema
-
-var RestoreAutonomousDatabaseInput_timestamp *smithy.Schema
-
-var RestoreAutonomousDatabaseOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "RestoreAutonomousDatabaseOutput",
-}, smithy.ShapeTypeStructure, 4)
-var RestoreAutonomousDatabaseOutput_autonomousDatabaseId *smithy.Schema
-
-var RestoreAutonomousDatabaseOutput_displayName *smithy.Schema
-
-var RestoreAutonomousDatabaseOutput_status *smithy.Schema
-
-var RestoreAutonomousDatabaseOutput_statusReason *smithy.Schema
-
-var ShrinkAutonomousDatabaseInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ShrinkAutonomousDatabaseInput",
-}, smithy.ShapeTypeStructure, 1)
-var ShrinkAutonomousDatabaseInput_autonomousDatabaseId *smithy.Schema
-
-var ShrinkAutonomousDatabaseOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "ShrinkAutonomousDatabaseOutput",
-}, smithy.ShapeTypeStructure, 4)
-var ShrinkAutonomousDatabaseOutput_autonomousDatabaseId *smithy.Schema
-
-var ShrinkAutonomousDatabaseOutput_displayName *smithy.Schema
-
-var ShrinkAutonomousDatabaseOutput_status *smithy.Schema
-
-var ShrinkAutonomousDatabaseOutput_statusReason *smithy.Schema
-
-var StartAutonomousDatabaseInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "StartAutonomousDatabaseInput",
-}, smithy.ShapeTypeStructure, 1)
-var StartAutonomousDatabaseInput_autonomousDatabaseId *smithy.Schema
-
-var StartAutonomousDatabaseOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "StartAutonomousDatabaseOutput",
-}, smithy.ShapeTypeStructure, 4)
-var StartAutonomousDatabaseOutput_autonomousDatabaseId *smithy.Schema
-
-var StartAutonomousDatabaseOutput_displayName *smithy.Schema
-
-var StartAutonomousDatabaseOutput_status *smithy.Schema
-
-var StartAutonomousDatabaseOutput_statusReason *smithy.Schema
-
-var StartDbNodeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "StartDbNodeInput",
-}, smithy.ShapeTypeStructure, 3)
-var StartDbNodeInput_cloudVmClusterId *smithy.Schema
-
-var StartDbNodeInput_exadbVmClusterId *smithy.Schema
-
-var StartDbNodeInput_dbNodeId *smithy.Schema
-
-var StartDbNodeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "StartDbNodeOutput",
-}, smithy.ShapeTypeStructure, 3)
-var StartDbNodeOutput_dbNodeId *smithy.Schema
-
-var StartDbNodeOutput_status *smithy.Schema
-
-var StartDbNodeOutput_statusReason *smithy.Schema
-
-var StopAutonomousDatabaseInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "StopAutonomousDatabaseInput",
-}, smithy.ShapeTypeStructure, 1)
-var StopAutonomousDatabaseInput_autonomousDatabaseId *smithy.Schema
-
-var StopAutonomousDatabaseOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "StopAutonomousDatabaseOutput",
-}, smithy.ShapeTypeStructure, 4)
-var StopAutonomousDatabaseOutput_autonomousDatabaseId *smithy.Schema
-
-var StopAutonomousDatabaseOutput_displayName *smithy.Schema
-
-var StopAutonomousDatabaseOutput_status *smithy.Schema
-
-var StopAutonomousDatabaseOutput_statusReason *smithy.Schema
-
-var StopDbNodeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "StopDbNodeInput",
-}, smithy.ShapeTypeStructure, 3)
-var StopDbNodeInput_cloudVmClusterId *smithy.Schema
-
-var StopDbNodeInput_exadbVmClusterId *smithy.Schema
-
-var StopDbNodeInput_dbNodeId *smithy.Schema
-
-var StopDbNodeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "StopDbNodeOutput",
-}, smithy.ShapeTypeStructure, 3)
-var StopDbNodeOutput_dbNodeId *smithy.Schema
-
-var StopDbNodeOutput_status *smithy.Schema
-
-var StopDbNodeOutput_statusReason *smithy.Schema
-
-var SwitchoverAutonomousDatabaseInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "SwitchoverAutonomousDatabaseInput",
-}, smithy.ShapeTypeStructure, 2)
-var SwitchoverAutonomousDatabaseInput_autonomousDatabaseId *smithy.Schema
-
-var SwitchoverAutonomousDatabaseInput_peerDbArn *smithy.Schema
-
-var SwitchoverAutonomousDatabaseOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "SwitchoverAutonomousDatabaseOutput",
-}, smithy.ShapeTypeStructure, 4)
-var SwitchoverAutonomousDatabaseOutput_autonomousDatabaseId *smithy.Schema
-
-var SwitchoverAutonomousDatabaseOutput_displayName *smithy.Schema
-
-var SwitchoverAutonomousDatabaseOutput_status *smithy.Schema
-
-var SwitchoverAutonomousDatabaseOutput_statusReason *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_resourceArn *smithy.Schema
-
-var TagResourceRequest_tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_resourceArn *smithy.Schema
-
-var UntagResourceRequest_tagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateAutonomousDatabaseBackupInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "UpdateAutonomousDatabaseBackupInput",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateAutonomousDatabaseBackupInput_autonomousDatabaseBackupId *smithy.Schema
-
-var UpdateAutonomousDatabaseBackupInput_retentionPeriodInDays *smithy.Schema
-
-var UpdateAutonomousDatabaseBackupOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "UpdateAutonomousDatabaseBackupOutput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateAutonomousDatabaseBackupOutput_displayName *smithy.Schema
-
-var UpdateAutonomousDatabaseBackupOutput_status *smithy.Schema
-
-var UpdateAutonomousDatabaseBackupOutput_statusReason *smithy.Schema
-
-var UpdateAutonomousDatabaseBackupOutput_autonomousDatabaseBackupId *smithy.Schema
-
-var UpdateAutonomousDatabaseInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "UpdateAutonomousDatabaseInput",
-}, smithy.ShapeTypeStructure, 45)
-var UpdateAutonomousDatabaseInput_autonomousDatabaseId *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_adminPassword *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_computeCount *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_cpuCoreCount *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_dataStorageSizeInTBs *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_dataStorageSizeInGBs *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_displayName *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_dbName *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_dbVersion *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_dbWorkload *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_dbToolsDetails *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_databaseEdition *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_licenseModel *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_isAutoScalingEnabled *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_isAutoScalingForStorageEnabled *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_isBackupRetentionLocked *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_isLocalDataGuardEnabled *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_isMtlsConnectionRequired *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_isRefreshableClone *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_isDisconnectPeer *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_backupRetentionPeriodInDays *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_byolComputeCountLimit *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_localAdgAutoFailoverMaxDataLossLimit *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_autonomousMaintenanceScheduleType *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_customerContactsToSendToOCI *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_scheduledOperations *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_longTermBackupSchedule *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_openMode *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_permissionLevel *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_refreshableMode *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_privateEndpointIp *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_privateEndpointLabel *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_peerDbId *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_resourcePoolLeaderId *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_resourcePoolSummary *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_standbyAllowlistedIpsSource *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_standbyAllowlistedIps *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_allowlistedIps *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_autoRefreshFrequencyInSeconds *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_autoRefreshPointLagInSeconds *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_timeOfAutoRefreshStart *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_encryptionKeyProvider *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_encryptionKeyConfiguration *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_adminPasswordSource *smithy.Schema
-
-var UpdateAutonomousDatabaseInput_adminPasswordSourceConfiguration *smithy.Schema
-
-var UpdateAutonomousDatabaseOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "UpdateAutonomousDatabaseOutput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateAutonomousDatabaseOutput_autonomousDatabaseId *smithy.Schema
-
-var UpdateAutonomousDatabaseOutput_displayName *smithy.Schema
-
-var UpdateAutonomousDatabaseOutput_status *smithy.Schema
-
-var UpdateAutonomousDatabaseOutput_statusReason *smithy.Schema
-
-var UpdateCloudExadataInfrastructureInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "UpdateCloudExadataInfrastructureInput",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateCloudExadataInfrastructureInput_cloudExadataInfrastructureId *smithy.Schema
-
-var UpdateCloudExadataInfrastructureInput_maintenanceWindow *smithy.Schema
-
-var UpdateCloudExadataInfrastructureOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "UpdateCloudExadataInfrastructureOutput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateCloudExadataInfrastructureOutput_displayName *smithy.Schema
-
-var UpdateCloudExadataInfrastructureOutput_status *smithy.Schema
-
-var UpdateCloudExadataInfrastructureOutput_statusReason *smithy.Schema
-
-var UpdateCloudExadataInfrastructureOutput_cloudExadataInfrastructureId *smithy.Schema
-
-var UpdateExadbVmClusterInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "UpdateExadbVmClusterInput",
-}, smithy.ShapeTypeStructure, 11)
-var UpdateExadbVmClusterInput_exadbVmClusterId *smithy.Schema
-
-var UpdateExadbVmClusterInput_dataCollectionOptions *smithy.Schema
-
-var UpdateExadbVmClusterInput_displayName *smithy.Schema
-
-var UpdateExadbVmClusterInput_enabledEcpuCount *smithy.Schema
-
-var UpdateExadbVmClusterInput_gridImageId *smithy.Schema
-
-var UpdateExadbVmClusterInput_licenseModel *smithy.Schema
-
-var UpdateExadbVmClusterInput_sshPublicKeys *smithy.Schema
-
-var UpdateExadbVmClusterInput_systemVersion *smithy.Schema
-
-var UpdateExadbVmClusterInput_totalEcpuCount *smithy.Schema
-
-var UpdateExadbVmClusterInput_updateAction *smithy.Schema
-
-var UpdateExadbVmClusterInput_vmFileSystemStorageTotalSizeInGBs *smithy.Schema
-
-var UpdateExadbVmClusterOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "UpdateExadbVmClusterOutput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateExadbVmClusterOutput_displayName *smithy.Schema
-
-var UpdateExadbVmClusterOutput_status *smithy.Schema
-
-var UpdateExadbVmClusterOutput_statusReason *smithy.Schema
-
-var UpdateExadbVmClusterOutput_exadbVmClusterId *smithy.Schema
-
-var UpdateExascaleDbStorageVaultInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "UpdateExascaleDbStorageVaultInput",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateExascaleDbStorageVaultInput_exascaleDbStorageVaultId *smithy.Schema
-
-var UpdateExascaleDbStorageVaultInput_additionalFlashCacheInPercent *smithy.Schema
-
-var UpdateExascaleDbStorageVaultInput_autoscaleLimitInGBs *smithy.Schema
-
-var UpdateExascaleDbStorageVaultInput_description *smithy.Schema
-
-var UpdateExascaleDbStorageVaultInput_displayName *smithy.Schema
-
-var UpdateExascaleDbStorageVaultInput_highCapacityDatabaseStorageTotalSizeInGBs *smithy.Schema
-
-var UpdateExascaleDbStorageVaultInput_isAutoscaleEnabled *smithy.Schema
-
-var UpdateExascaleDbStorageVaultOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "UpdateExascaleDbStorageVaultOutput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateExascaleDbStorageVaultOutput_displayName *smithy.Schema
-
-var UpdateExascaleDbStorageVaultOutput_status *smithy.Schema
-
-var UpdateExascaleDbStorageVaultOutput_statusReason *smithy.Schema
-
-var UpdateExascaleDbStorageVaultOutput_exascaleDbStorageVaultId *smithy.Schema
-
-var UpdateOdbNetworkInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "UpdateOdbNetworkInput",
-}, smithy.ShapeTypeStructure, 13)
-var UpdateOdbNetworkInput_odbNetworkId *smithy.Schema
-
-var UpdateOdbNetworkInput_displayName *smithy.Schema
-
-var UpdateOdbNetworkInput_peeredCidrsToBeAdded *smithy.Schema
-
-var UpdateOdbNetworkInput_peeredCidrsToBeRemoved *smithy.Schema
-
-var UpdateOdbNetworkInput_s3Access *smithy.Schema
-
-var UpdateOdbNetworkInput_zeroEtlAccess *smithy.Schema
-
-var UpdateOdbNetworkInput_stsAccess *smithy.Schema
-
-var UpdateOdbNetworkInput_kmsAccess *smithy.Schema
-
-var UpdateOdbNetworkInput_s3PolicyDocument *smithy.Schema
-
-var UpdateOdbNetworkInput_stsPolicyDocument *smithy.Schema
-
-var UpdateOdbNetworkInput_kmsPolicyDocument *smithy.Schema
-
-var UpdateOdbNetworkInput_crossRegionS3RestoreSourcesToEnable *smithy.Schema
-
-var UpdateOdbNetworkInput_crossRegionS3RestoreSourcesToDisable *smithy.Schema
-
-var UpdateOdbNetworkOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "UpdateOdbNetworkOutput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateOdbNetworkOutput_displayName *smithy.Schema
-
-var UpdateOdbNetworkOutput_status *smithy.Schema
-
-var UpdateOdbNetworkOutput_statusReason *smithy.Schema
-
-var UpdateOdbNetworkOutput_odbNetworkId *smithy.Schema
-
-var UpdateOdbPeeringConnectionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "UpdateOdbPeeringConnectionInput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateOdbPeeringConnectionInput_odbPeeringConnectionId *smithy.Schema
-
-var UpdateOdbPeeringConnectionInput_displayName *smithy.Schema
-
-var UpdateOdbPeeringConnectionInput_peerNetworkCidrsToBeAdded *smithy.Schema
-
-var UpdateOdbPeeringConnectionInput_peerNetworkCidrsToBeRemoved *smithy.Schema
-
-var UpdateOdbPeeringConnectionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.odb",
-	Name:      "UpdateOdbPeeringConnectionOutput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateOdbPeeringConnectionOutput_displayName *smithy.Schema
-
-var UpdateOdbPeeringConnectionOutput_status *smithy.Schema
-
-var UpdateOdbPeeringConnectionOutput_statusReason *smithy.Schema
-
-var UpdateOdbPeeringConnectionOutput_odbPeeringConnectionId *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	Access_ENABLED = Access.AddMember("ENABLED", smithyprelude.Unit)
-
-	Access_DISABLED = Access.AddMember("DISABLED", smithyprelude.Unit)
-
-	AccessDeniedException_message = AccessDeniedException.AddMember("message", smithyprelude.String)
-
-	AdminPasswordSource_CUSTOMER_MANAGED_AWS_SECRET = AdminPasswordSource.AddMember("CUSTOMER_MANAGED_AWS_SECRET", smithyprelude.Unit)
-
-	AdminPasswordSource_API_REQUEST_PARAMETER = AdminPasswordSource.AddMember("API_REQUEST_PARAMETER", smithyprelude.Unit)
-
-	ExternalIdType_DATABASE_OCID = ExternalIdType.AddMember("DATABASE_OCID", smithyprelude.Unit)
-
-	ExternalIdType_COMPARTMENT_OCID = ExternalIdType.AddMember("COMPARTMENT_OCID", smithyprelude.Unit)
-
-	ExternalIdType_TENANT_OCID = ExternalIdType.AddMember("TENANT_OCID", smithyprelude.Unit)
-
-	CustomerManagedAwsSecretConfiguration_iamRoleArn = CustomerManagedAwsSecretConfiguration.AddMember("iamRoleArn", _RoleArn)
-
-	CustomerManagedAwsSecretConfiguration_secretId = CustomerManagedAwsSecretConfiguration.AddMember("secretId", _SecretIdOrArn)
-
-	CustomerManagedAwsSecretConfiguration_externalIdType = CustomerManagedAwsSecretConfiguration.AddMember("externalIdType", ExternalIdType)
-
-	AdminPasswordSourceConfiguration_customerManagedAwsSecret = AdminPasswordSourceConfiguration.AddMember("customerManagedAwsSecret", CustomerManagedAwsSecretConfiguration)
-
-	CustomerManagedAwsSecretConfigurationInput_secretId = CustomerManagedAwsSecretConfigurationInput.AddMember("secretId", _SecretIdOrArn)
-
-	CustomerManagedAwsSecretConfigurationInput_iamRoleArn = CustomerManagedAwsSecretConfigurationInput.AddMember("iamRoleArn", _RoleArn)
-
-	CustomerManagedAwsSecretConfigurationInput_externalIdType = CustomerManagedAwsSecretConfigurationInput.AddMember("externalIdType", ExternalIdType)
-
-	AdminPasswordSourceConfigurationInput_customerManagedAwsSecret = AdminPasswordSourceConfigurationInput.AddMember("customerManagedAwsSecret", CustomerManagedAwsSecretConfigurationInput)
-
-	AdminPasswordSourceSummary_adminPasswordSource = AdminPasswordSourceSummary.AddMember("adminPasswordSource", AdminPasswordSource)
-
-	AdminPasswordSourceSummary_adminPasswordSourceConfiguration = AdminPasswordSourceSummary.AddMember("adminPasswordSourceConfiguration", AdminPasswordSourceConfiguration)
-
-	AutonomousDatabaseResourceStatus_AVAILABLE = AutonomousDatabaseResourceStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	AutonomousDatabaseResourceStatus_FAILED = AutonomousDatabaseResourceStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	AutonomousDatabaseResourceStatus_PROVISIONING = AutonomousDatabaseResourceStatus.AddMember("PROVISIONING", smithyprelude.Unit)
-
-	AutonomousDatabaseResourceStatus_TERMINATED = AutonomousDatabaseResourceStatus.AddMember("TERMINATED", smithyprelude.Unit)
-
-	AutonomousDatabaseResourceStatus_TERMINATING = AutonomousDatabaseResourceStatus.AddMember("TERMINATING", smithyprelude.Unit)
-
-	AutonomousDatabaseResourceStatus_UPDATING = AutonomousDatabaseResourceStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	AutonomousDatabaseResourceStatus_MAINTENANCE_IN_PROGRESS = AutonomousDatabaseResourceStatus.AddMember("MAINTENANCE_IN_PROGRESS", smithyprelude.Unit)
-
-	AutonomousDatabaseResourceStatus_STOPPING = AutonomousDatabaseResourceStatus.AddMember("STOPPING", smithyprelude.Unit)
-
-	AutonomousDatabaseResourceStatus_STOPPED = AutonomousDatabaseResourceStatus.AddMember("STOPPED", smithyprelude.Unit)
-
-	AutonomousDatabaseResourceStatus_STARTING = AutonomousDatabaseResourceStatus.AddMember("STARTING", smithyprelude.Unit)
-
-	AutonomousDatabaseResourceStatus_UNAVAILABLE = AutonomousDatabaseResourceStatus.AddMember("UNAVAILABLE", smithyprelude.Unit)
-
-	AutonomousDatabaseResourceStatus_RESTORE_IN_PROGRESS = AutonomousDatabaseResourceStatus.AddMember("RESTORE_IN_PROGRESS", smithyprelude.Unit)
-
-	AutonomousDatabaseResourceStatus_RESTORE_FAILED = AutonomousDatabaseResourceStatus.AddMember("RESTORE_FAILED", smithyprelude.Unit)
-
-	AutonomousDatabaseResourceStatus_BACKUP_IN_PROGRESS = AutonomousDatabaseResourceStatus.AddMember("BACKUP_IN_PROGRESS", smithyprelude.Unit)
-
-	AutonomousDatabaseResourceStatus_SCALE_IN_PROGRESS = AutonomousDatabaseResourceStatus.AddMember("SCALE_IN_PROGRESS", smithyprelude.Unit)
-
-	AutonomousDatabaseResourceStatus_AVAILABLE_NEEDS_ATTENTION = AutonomousDatabaseResourceStatus.AddMember("AVAILABLE_NEEDS_ATTENTION", smithyprelude.Unit)
-
-	AutonomousDatabaseResourceStatus_RESTARTING = AutonomousDatabaseResourceStatus.AddMember("RESTARTING", smithyprelude.Unit)
-
-	AutonomousDatabaseResourceStatus_RECREATING = AutonomousDatabaseResourceStatus.AddMember("RECREATING", smithyprelude.Unit)
-
-	AutonomousDatabaseResourceStatus_ROLE_CHANGE_IN_PROGRESS = AutonomousDatabaseResourceStatus.AddMember("ROLE_CHANGE_IN_PROGRESS", smithyprelude.Unit)
-
-	AutonomousDatabaseResourceStatus_UPGRADING = AutonomousDatabaseResourceStatus.AddMember("UPGRADING", smithyprelude.Unit)
-
-	AutonomousDatabaseResourceStatus_INACCESSIBLE = AutonomousDatabaseResourceStatus.AddMember("INACCESSIBLE", smithyprelude.Unit)
-
-	AutonomousDatabaseResourceStatus_STANDBY = AutonomousDatabaseResourceStatus.AddMember("STANDBY", smithyprelude.Unit)
-
-	DatabaseType_REGULAR = DatabaseType.AddMember("REGULAR", smithyprelude.Unit)
-
-	DatabaseType_CLONE = DatabaseType.AddMember("CLONE", smithyprelude.Unit)
-
-	DbWorkload_OLTP = DbWorkload.AddMember("OLTP", smithyprelude.Unit)
-
-	DbWorkload_AJD = DbWorkload.AddMember("AJD", smithyprelude.Unit)
-
-	DbWorkload_APEX = DbWorkload.AddMember("APEX", smithyprelude.Unit)
-
-	DbWorkload_LH = DbWorkload.AddMember("LH", smithyprelude.Unit)
-
-	DatabaseEdition_STANDARD_EDITION = DatabaseEdition.AddMember("STANDARD_EDITION", smithyprelude.Unit)
-
-	DatabaseEdition_ENTERPRISE_EDITION = DatabaseEdition.AddMember("ENTERPRISE_EDITION", smithyprelude.Unit)
-
-	LicenseModel_BRING_YOUR_OWN_LICENSE = LicenseModel.AddMember("BRING_YOUR_OWN_LICENSE", smithyprelude.Unit)
-
-	LicenseModel_LICENSE_INCLUDED = LicenseModel.AddMember("LICENSE_INCLUDED", smithyprelude.Unit)
-
-	OpenMode_READ_ONLY = OpenMode.AddMember("READ_ONLY", smithyprelude.Unit)
-
-	OpenMode_READ_WRITE = OpenMode.AddMember("READ_WRITE", smithyprelude.Unit)
-
-	PermissionLevel_RESTRICTED = PermissionLevel.AddMember("RESTRICTED", smithyprelude.Unit)
-
-	PermissionLevel_UNRESTRICTED = PermissionLevel.AddMember("UNRESTRICTED", smithyprelude.Unit)
-
-	AutonomousMaintenanceScheduleType_EARLY = AutonomousMaintenanceScheduleType.AddMember("EARLY", smithyprelude.Unit)
-
-	AutonomousMaintenanceScheduleType_REGULAR = AutonomousMaintenanceScheduleType.AddMember("REGULAR", smithyprelude.Unit)
-
-	NetServicesArchitecture_DEDICATED = NetServicesArchitecture.AddMember("DEDICATED", smithyprelude.Unit)
-
-	NetServicesArchitecture_SHARED = NetServicesArchitecture.AddMember("SHARED", smithyprelude.Unit)
-
-	_StringList_member = _StringList.AddMember("member", smithyprelude.String)
-
-	_DatabaseConnectionStringMap_key = _DatabaseConnectionStringMap.AddMember("key", smithyprelude.String)
-
-	_DatabaseConnectionStringMap_value = _DatabaseConnectionStringMap.AddMember("value", smithyprelude.String)
-
-	DatabaseConnectionStringProfile_consumerGroup = DatabaseConnectionStringProfile.AddMember("consumerGroup", smithyprelude.String)
-
-	DatabaseConnectionStringProfile_displayName = DatabaseConnectionStringProfile.AddMember("displayName", smithyprelude.String)
-
-	DatabaseConnectionStringProfile_hostFormat = DatabaseConnectionStringProfile.AddMember("hostFormat", smithyprelude.String)
-
-	DatabaseConnectionStringProfile_isRegional = DatabaseConnectionStringProfile.AddMember("isRegional", smithyprelude.Boolean)
-
-	DatabaseConnectionStringProfile_protocol = DatabaseConnectionStringProfile.AddMember("protocol", smithyprelude.String)
-
-	DatabaseConnectionStringProfile_sessionMode = DatabaseConnectionStringProfile.AddMember("sessionMode", smithyprelude.String)
-
-	DatabaseConnectionStringProfile_syntaxFormat = DatabaseConnectionStringProfile.AddMember("syntaxFormat", smithyprelude.String)
-
-	DatabaseConnectionStringProfile_tlsAuthentication = DatabaseConnectionStringProfile.AddMember("tlsAuthentication", smithyprelude.String)
-
-	DatabaseConnectionStringProfile_value = DatabaseConnectionStringProfile.AddMember("value", smithyprelude.String)
-
-	_DatabaseConnectionStringProfileList_member = _DatabaseConnectionStringProfileList.AddMember("member", DatabaseConnectionStringProfile)
-
-	AutonomousDatabaseConnectionStrings_allConnectionStrings = AutonomousDatabaseConnectionStrings.AddMember("allConnectionStrings", _DatabaseConnectionStringMap)
-
-	AutonomousDatabaseConnectionStrings_dedicated = AutonomousDatabaseConnectionStrings.AddMember("dedicated", smithyprelude.String)
-
-	AutonomousDatabaseConnectionStrings_high = AutonomousDatabaseConnectionStrings.AddMember("high", smithyprelude.String)
-
-	AutonomousDatabaseConnectionStrings_medium = AutonomousDatabaseConnectionStrings.AddMember("medium", smithyprelude.String)
-
-	AutonomousDatabaseConnectionStrings_low = AutonomousDatabaseConnectionStrings.AddMember("low", smithyprelude.String)
-
-	AutonomousDatabaseConnectionStrings_profiles = AutonomousDatabaseConnectionStrings.AddMember("profiles", _DatabaseConnectionStringProfileList)
-
-	CustomerContact_email = CustomerContact.AddMember("email", _SensitiveString)
-
-	_CustomerContacts_member = _CustomerContacts.AddMember("member", CustomerContact)
-
-	AutonomousDatabaseApex_apexVersion = AutonomousDatabaseApex.AddMember("apexVersion", smithyprelude.String)
-
-	AutonomousDatabaseApex_ordsVersion = AutonomousDatabaseApex.AddMember("ordsVersion", smithyprelude.String)
-
-	DatabaseStandbySummary_availabilityDomain = DatabaseStandbySummary.AddMember("availabilityDomain", smithyprelude.String)
-
-	DatabaseStandbySummary_lagTimeInSeconds = DatabaseStandbySummary.AddMember("lagTimeInSeconds", smithyprelude.Integer)
-
-	DatabaseStandbySummary_status = DatabaseStandbySummary.AddMember("status", AutonomousDatabaseResourceStatus)
-
-	DatabaseStandbySummary_statusReason = DatabaseStandbySummary.AddMember("statusReason", smithyprelude.String)
-
-	DatabaseStandbySummary_maintenanceTargetComponent = DatabaseStandbySummary.AddMember("maintenanceTargetComponent", smithyprelude.String)
-
-	DatabaseStandbySummary_timeDataGuardRoleChanged = DatabaseStandbySummary.AddMember("timeDataGuardRoleChanged", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	DatabaseStandbySummary_timeDisasterRecoveryRoleChanged = DatabaseStandbySummary.AddMember("timeDisasterRecoveryRoleChanged", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	DatabaseStandbySummary_timeMaintenanceBegin = DatabaseStandbySummary.AddMember("timeMaintenanceBegin", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	DatabaseStandbySummary_timeMaintenanceEnd = DatabaseStandbySummary.AddMember("timeMaintenanceEnd", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	DataSafeStatus_REGISTERING = DataSafeStatus.AddMember("REGISTERING", smithyprelude.Unit)
-
-	DataSafeStatus_REGISTERED = DataSafeStatus.AddMember("REGISTERED", smithyprelude.Unit)
-
-	DataSafeStatus_DEREGISTERING = DataSafeStatus.AddMember("DEREGISTERING", smithyprelude.Unit)
-
-	DataSafeStatus_NOT_REGISTERED = DataSafeStatus.AddMember("NOT_REGISTERED", smithyprelude.Unit)
-
-	DataSafeStatus_FAILED = DataSafeStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	DatabaseManagementStatus_ENABLING = DatabaseManagementStatus.AddMember("ENABLING", smithyprelude.Unit)
-
-	DatabaseManagementStatus_ENABLED = DatabaseManagementStatus.AddMember("ENABLED", smithyprelude.Unit)
-
-	DatabaseManagementStatus_DISABLING = DatabaseManagementStatus.AddMember("DISABLING", smithyprelude.Unit)
-
-	DatabaseManagementStatus_NOT_ENABLED = DatabaseManagementStatus.AddMember("NOT_ENABLED", smithyprelude.Unit)
-
-	DatabaseManagementStatus_FAILED_ENABLING = DatabaseManagementStatus.AddMember("FAILED_ENABLING", smithyprelude.Unit)
-
-	DatabaseManagementStatus_FAILED_DISABLING = DatabaseManagementStatus.AddMember("FAILED_DISABLING", smithyprelude.Unit)
-
-	OperationsInsightsStatus_ENABLING = OperationsInsightsStatus.AddMember("ENABLING", smithyprelude.Unit)
-
-	OperationsInsightsStatus_ENABLED = OperationsInsightsStatus.AddMember("ENABLED", smithyprelude.Unit)
-
-	OperationsInsightsStatus_DISABLING = OperationsInsightsStatus.AddMember("DISABLING", smithyprelude.Unit)
-
-	OperationsInsightsStatus_NOT_ENABLED = OperationsInsightsStatus.AddMember("NOT_ENABLED", smithyprelude.Unit)
-
-	OperationsInsightsStatus_FAILED_ENABLING = OperationsInsightsStatus.AddMember("FAILED_ENABLING", smithyprelude.Unit)
-
-	OperationsInsightsStatus_FAILED_DISABLING = OperationsInsightsStatus.AddMember("FAILED_DISABLING", smithyprelude.Unit)
-
-	AutonomousDatabaseConnectionUrls_apexUrl = AutonomousDatabaseConnectionUrls.AddMember("apexUrl", smithyprelude.String)
-
-	AutonomousDatabaseConnectionUrls_databaseTransformsUrl = AutonomousDatabaseConnectionUrls.AddMember("databaseTransformsUrl", smithyprelude.String)
-
-	AutonomousDatabaseConnectionUrls_graphStudioUrl = AutonomousDatabaseConnectionUrls.AddMember("graphStudioUrl", smithyprelude.String)
-
-	AutonomousDatabaseConnectionUrls_machineLearningNotebookUrl = AutonomousDatabaseConnectionUrls.AddMember("machineLearningNotebookUrl", smithyprelude.String)
-
-	AutonomousDatabaseConnectionUrls_machineLearningUserManagementUrl = AutonomousDatabaseConnectionUrls.AddMember("machineLearningUserManagementUrl", smithyprelude.String)
-
-	AutonomousDatabaseConnectionUrls_mongoDbUrl = AutonomousDatabaseConnectionUrls.AddMember("mongoDbUrl", smithyprelude.String)
-
-	AutonomousDatabaseConnectionUrls_ordsUrl = AutonomousDatabaseConnectionUrls.AddMember("ordsUrl", smithyprelude.String)
-
-	AutonomousDatabaseConnectionUrls_spatialStudioUrl = AutonomousDatabaseConnectionUrls.AddMember("spatialStudioUrl", smithyprelude.String)
-
-	AutonomousDatabaseConnectionUrls_sqlDevWebUrl = AutonomousDatabaseConnectionUrls.AddMember("sqlDevWebUrl", smithyprelude.String)
-
-	DatabaseTool_isEnabled = DatabaseTool.AddMember("isEnabled", smithyprelude.Boolean)
-
-	DatabaseTool_name = DatabaseTool.AddMember("name", smithyprelude.String)
-
-	DatabaseTool_computeCount = DatabaseTool.AddMember("computeCount", smithyprelude.Double)
-
-	DatabaseTool_maxIdleTimeInMinutes = DatabaseTool.AddMember("maxIdleTimeInMinutes", smithyprelude.Integer)
-
-	_DatabaseToolList_member = _DatabaseToolList.AddMember("member", DatabaseTool)
-
-	DayOfWeekName_MONDAY = DayOfWeekName.AddMember("MONDAY", smithyprelude.Unit)
-
-	DayOfWeekName_TUESDAY = DayOfWeekName.AddMember("TUESDAY", smithyprelude.Unit)
-
-	DayOfWeekName_WEDNESDAY = DayOfWeekName.AddMember("WEDNESDAY", smithyprelude.Unit)
-
-	DayOfWeekName_THURSDAY = DayOfWeekName.AddMember("THURSDAY", smithyprelude.Unit)
-
-	DayOfWeekName_FRIDAY = DayOfWeekName.AddMember("FRIDAY", smithyprelude.Unit)
-
-	DayOfWeekName_SATURDAY = DayOfWeekName.AddMember("SATURDAY", smithyprelude.Unit)
-
-	DayOfWeekName_SUNDAY = DayOfWeekName.AddMember("SUNDAY", smithyprelude.Unit)
-
-	DayOfWeek_name = DayOfWeek.AddMember("name", DayOfWeekName)
-
-	ScheduledOperationDetails_dayOfWeek = ScheduledOperationDetails.AddMember("dayOfWeek", DayOfWeek)
-
-	ScheduledOperationDetails_scheduledStartTime = ScheduledOperationDetails.AddMember("scheduledStartTime", smithyprelude.String)
-
-	ScheduledOperationDetails_scheduledStopTime = ScheduledOperationDetails.AddMember("scheduledStopTime", smithyprelude.String)
-
-	_ScheduledOperationDetailsList_member = _ScheduledOperationDetailsList.AddMember("member", ScheduledOperationDetails)
-
-	ComputeModel_ECPU = ComputeModel.AddMember("ECPU", smithyprelude.Unit)
-
-	ComputeModel_OCPU = ComputeModel.AddMember("OCPU", smithyprelude.Unit)
-
-	_IntegerList_member = _IntegerList.AddMember("member", smithyprelude.Integer)
-
-	StandbyAllowlistedIpsSource_PRIMARY = StandbyAllowlistedIpsSource.AddMember("PRIMARY", smithyprelude.Unit)
-
-	StandbyAllowlistedIpsSource_SEPARATE = StandbyAllowlistedIpsSource.AddMember("SEPARATE", smithyprelude.Unit)
-
-	StandbyAllowlistedIpsSource_NOT_APPLICABLE = StandbyAllowlistedIpsSource.AddMember("NOT_APPLICABLE", smithyprelude.Unit)
-
-	DisasterRecoveryType_ADG = DisasterRecoveryType.AddMember("ADG", smithyprelude.Unit)
-
-	DisasterRecoveryType_BACKUP_BASED = DisasterRecoveryType.AddMember("BACKUP_BASED", smithyprelude.Unit)
-
-	DataGuardRole_PRIMARY = DataGuardRole.AddMember("PRIMARY", smithyprelude.Unit)
-
-	DataGuardRole_STANDBY = DataGuardRole.AddMember("STANDBY", smithyprelude.Unit)
-
-	DataGuardRole_DISABLED_STANDBY = DataGuardRole.AddMember("DISABLED_STANDBY", smithyprelude.Unit)
-
-	DataGuardRole_BACKUP_COPY = DataGuardRole.AddMember("BACKUP_COPY", smithyprelude.Unit)
-
-	DataGuardRole_SNAPSHOT_STANDBY = DataGuardRole.AddMember("SNAPSHOT_STANDBY", smithyprelude.Unit)
-
-	DisasterRecoveryConfiguration_disasterRecoveryType = DisasterRecoveryConfiguration.AddMember("disasterRecoveryType", DisasterRecoveryType)
-
-	DisasterRecoveryConfiguration_isReplicateAutomaticBackups = DisasterRecoveryConfiguration.AddMember("isReplicateAutomaticBackups", smithyprelude.Boolean)
-
-	DisasterRecoveryConfiguration_isSnapshotStandby = DisasterRecoveryConfiguration.AddMember("isSnapshotStandby", smithyprelude.Boolean)
-
-	DisasterRecoveryConfiguration_timeSnapshotStandbyEnabledTill = DisasterRecoveryConfiguration.AddMember("timeSnapshotStandbyEnabledTill", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	RefreshableMode_AUTOMATIC = RefreshableMode.AddMember("AUTOMATIC", smithyprelude.Unit)
-
-	RefreshableMode_MANUAL = RefreshableMode.AddMember("MANUAL", smithyprelude.Unit)
-
-	RefreshableStatus_REFRESHING = RefreshableStatus.AddMember("REFRESHING", smithyprelude.Unit)
-
-	RefreshableStatus_NOT_REFRESHING = RefreshableStatus.AddMember("NOT_REFRESHING", smithyprelude.Unit)
-
-	RepeatCadence_ONE_TIME = RepeatCadence.AddMember("ONE_TIME", smithyprelude.Unit)
-
-	RepeatCadence_WEEKLY = RepeatCadence.AddMember("WEEKLY", smithyprelude.Unit)
-
-	RepeatCadence_MONTHLY = RepeatCadence.AddMember("MONTHLY", smithyprelude.Unit)
-
-	RepeatCadence_YEARLY = RepeatCadence.AddMember("YEARLY", smithyprelude.Unit)
-
-	LongTermBackupSchedule_isDisabled = LongTermBackupSchedule.AddMember("isDisabled", smithyprelude.Boolean)
-
-	LongTermBackupSchedule_repeatCadence = LongTermBackupSchedule.AddMember("repeatCadence", RepeatCadence)
-
-	LongTermBackupSchedule_retentionPeriodInDays = LongTermBackupSchedule.AddMember("retentionPeriodInDays", smithyprelude.Integer)
-
-	LongTermBackupSchedule_timeOfBackup = LongTermBackupSchedule.AddMember("timeOfBackup", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	ResourcePoolSummary_isDisabled = ResourcePoolSummary.AddMember("isDisabled", smithyprelude.Boolean)
-
-	ResourcePoolSummary_poolSize = ResourcePoolSummary.AddMember("poolSize", smithyprelude.Integer)
-
-	ResourcePoolSummary_poolStorageSizeInTBs = ResourcePoolSummary.AddMember("poolStorageSizeInTBs", smithyprelude.Integer)
-
-	ResourcePoolSummary_availableStorageCapacityInTBs = ResourcePoolSummary.AddMember("availableStorageCapacityInTBs", smithyprelude.Double)
-
-	ResourcePoolSummary_totalComputeCapacity = ResourcePoolSummary.AddMember("totalComputeCapacity", smithyprelude.Integer)
-
-	ResourcePoolSummary_availableComputeCapacity = ResourcePoolSummary.AddMember("availableComputeCapacity", smithyprelude.Integer)
-
-	EncryptionKeyProvider_ORACLE_MANAGED = EncryptionKeyProvider.AddMember("ORACLE_MANAGED", smithyprelude.Unit)
-
-	EncryptionKeyProvider_AWS_KMS = EncryptionKeyProvider.AddMember("AWS_KMS", smithyprelude.Unit)
-
-	EncryptionKeyProvider_OKV = EncryptionKeyProvider.AddMember("OKV", smithyprelude.Unit)
-
-	EncryptionKeyProvider_OCI = EncryptionKeyProvider.AddMember("OCI", smithyprelude.Unit)
-
-	AwsEncryptionKeyConfiguration_iamRoleArn = AwsEncryptionKeyConfiguration.AddMember("iamRoleArn", _RoleArn)
-
-	AwsEncryptionKeyConfiguration_externalIdType = AwsEncryptionKeyConfiguration.AddMember("externalIdType", ExternalIdType)
-
-	AwsEncryptionKeyConfiguration_kmsKeyId = AwsEncryptionKeyConfiguration.AddMember("kmsKeyId", _KmsKeyIdOrArn)
-
-	OciEncryptionKeyConfiguration_kmsKeyId = OciEncryptionKeyConfiguration.AddMember("kmsKeyId", smithyprelude.String)
-
-	OciEncryptionKeyConfiguration_vaultId = OciEncryptionKeyConfiguration.AddMember("vaultId", smithyprelude.String)
-
-	OkvEncryptionKeyConfiguration_certificateDirectoryName = OkvEncryptionKeyConfiguration.AddMember("certificateDirectoryName", smithyprelude.String)
-
-	OkvEncryptionKeyConfiguration_certificateId = OkvEncryptionKeyConfiguration.AddMember("certificateId", smithyprelude.String)
-
-	OkvEncryptionKeyConfiguration_directoryName = OkvEncryptionKeyConfiguration.AddMember("directoryName", smithyprelude.String)
-
-	OkvEncryptionKeyConfiguration_okvKmsKey = OkvEncryptionKeyConfiguration.AddMember("okvKmsKey", smithyprelude.String)
-
-	OkvEncryptionKeyConfiguration_okvUri = OkvEncryptionKeyConfiguration.AddMember("okvUri", smithyprelude.String)
-
-	EncryptionKeyConfiguration_awsEncryptionKey = EncryptionKeyConfiguration.AddMember("awsEncryptionKey", AwsEncryptionKeyConfiguration)
-
-	EncryptionKeyConfiguration_ociEncryptionKey = EncryptionKeyConfiguration.AddMember("ociEncryptionKey", OciEncryptionKeyConfiguration)
-
-	EncryptionKeyConfiguration_okvEncryptionKey = EncryptionKeyConfiguration.AddMember("okvEncryptionKey", OkvEncryptionKeyConfiguration)
-
-	EncryptionSummary_encryptionKeyProvider = EncryptionSummary.AddMember("encryptionKeyProvider", EncryptionKeyProvider)
-
-	EncryptionSummary_encryptionKeyConfiguration = EncryptionSummary.AddMember("encryptionKeyConfiguration", EncryptionKeyConfiguration)
-
-	AutonomousDatabase_autonomousDatabaseId = AutonomousDatabase.AddMember("autonomousDatabaseId", _ResourceIdOrArn)
-
-	AutonomousDatabase_autonomousDatabaseArn = AutonomousDatabase.AddMember("autonomousDatabaseArn", _ResourceArn)
-
-	AutonomousDatabase_ociResourceAnchorName = AutonomousDatabase.AddMember("ociResourceAnchorName", smithyprelude.String)
-
-	AutonomousDatabase_percentProgress = AutonomousDatabase.AddMember("percentProgress", smithyprelude.Float)
-
-	AutonomousDatabase_ocid = AutonomousDatabase.AddMember("ocid", smithyprelude.String)
-
-	AutonomousDatabase_ociUrl = AutonomousDatabase.AddMember("ociUrl", smithyprelude.String)
-
-	AutonomousDatabase_displayName = AutonomousDatabase.AddMember("displayName", smithyprelude.String)
-
-	AutonomousDatabase_dbName = AutonomousDatabase.AddMember("dbName", smithyprelude.String)
-
-	AutonomousDatabase_sourceId = AutonomousDatabase.AddMember("sourceId", smithyprelude.String)
-
-	AutonomousDatabase_status = AutonomousDatabase.AddMember("status", AutonomousDatabaseResourceStatus)
-
-	AutonomousDatabase_statusReason = AutonomousDatabase.AddMember("statusReason", smithyprelude.String)
-
-	AutonomousDatabase_databaseType = AutonomousDatabase.AddMember("databaseType", DatabaseType)
-
-	AutonomousDatabase_dbVersion = AutonomousDatabase.AddMember("dbVersion", smithyprelude.String)
-
-	AutonomousDatabase_dbWorkload = AutonomousDatabase.AddMember("dbWorkload", DbWorkload)
-
-	AutonomousDatabase_characterSet = AutonomousDatabase.AddMember("characterSet", smithyprelude.String)
-
-	AutonomousDatabase_ncharacterSet = AutonomousDatabase.AddMember("ncharacterSet", smithyprelude.String)
-
-	AutonomousDatabase_databaseEdition = AutonomousDatabase.AddMember("databaseEdition", DatabaseEdition)
-
-	AutonomousDatabase_licenseModel = AutonomousDatabase.AddMember("licenseModel", LicenseModel)
-
-	AutonomousDatabase_openMode = AutonomousDatabase.AddMember("openMode", OpenMode)
-
-	AutonomousDatabase_permissionLevel = AutonomousDatabase.AddMember("permissionLevel", PermissionLevel)
-
-	AutonomousDatabase_isMtlsConnectionRequired = AutonomousDatabase.AddMember("isMtlsConnectionRequired", smithyprelude.Boolean)
-
-	AutonomousDatabase_autonomousMaintenanceScheduleType = AutonomousDatabase.AddMember("autonomousMaintenanceScheduleType", AutonomousMaintenanceScheduleType)
-
-	AutonomousDatabase_netServicesArchitecture = AutonomousDatabase.AddMember("netServicesArchitecture", NetServicesArchitecture)
-
-	AutonomousDatabase_availableUpgradeVersions = AutonomousDatabase.AddMember("availableUpgradeVersions", _StringList)
-
-	AutonomousDatabase_byolComputeCountLimit = AutonomousDatabase.AddMember("byolComputeCountLimit", smithyprelude.Integer)
-
-	AutonomousDatabase_connectionStringDetails = AutonomousDatabase.AddMember("connectionStringDetails", AutonomousDatabaseConnectionStrings)
-
-	AutonomousDatabase_serviceConsoleUrl = AutonomousDatabase.AddMember("serviceConsoleUrl", smithyprelude.String)
-
-	AutonomousDatabase_sqlWebDeveloperUrl = AutonomousDatabase.AddMember("sqlWebDeveloperUrl", smithyprelude.String)
-
-	AutonomousDatabase_customerContacts = AutonomousDatabase.AddMember("customerContacts", _CustomerContacts)
-
-	AutonomousDatabase_apexDetails = AutonomousDatabase.AddMember("apexDetails", AutonomousDatabaseApex)
-
-	AutonomousDatabase_standbyDb = AutonomousDatabase.AddMember("standbyDb", DatabaseStandbySummary)
-
-	AutonomousDatabase_localStandbyDb = AutonomousDatabase.AddMember("localStandbyDb", DatabaseStandbySummary)
-
-	AutonomousDatabase_dataSafeStatus = AutonomousDatabase.AddMember("dataSafeStatus", DataSafeStatus)
-
-	AutonomousDatabase_databaseManagementStatus = AutonomousDatabase.AddMember("databaseManagementStatus", DatabaseManagementStatus)
-
-	AutonomousDatabase_operationsInsightsStatus = AutonomousDatabase.AddMember("operationsInsightsStatus", OperationsInsightsStatus)
-
-	AutonomousDatabase_availabilityZone = AutonomousDatabase.AddMember("availabilityZone", smithyprelude.String)
-
-	AutonomousDatabase_availabilityZoneId = AutonomousDatabase.AddMember("availabilityZoneId", smithyprelude.String)
-
-	AutonomousDatabase_maintenanceTargetComponent = AutonomousDatabase.AddMember("maintenanceTargetComponent", smithyprelude.String)
-
-	AutonomousDatabase_connectionUrls = AutonomousDatabase.AddMember("connectionUrls", AutonomousDatabaseConnectionUrls)
-
-	AutonomousDatabase_dbToolsDetails = AutonomousDatabase.AddMember("dbToolsDetails", _DatabaseToolList)
-
-	AutonomousDatabase_scheduledOperations = AutonomousDatabase.AddMember("scheduledOperations", _ScheduledOperationDetailsList)
-
-	AutonomousDatabase_resourcePoolLeaderId = AutonomousDatabase.AddMember("resourcePoolLeaderId", smithyprelude.String)
-
-	AutonomousDatabase_computeCount = AutonomousDatabase.AddMember("computeCount", smithyprelude.Float)
-
-	AutonomousDatabase_computeModel = AutonomousDatabase.AddMember("computeModel", ComputeModel)
-
-	AutonomousDatabase_cpuCoreCount = AutonomousDatabase.AddMember("cpuCoreCount", smithyprelude.Integer)
-
-	AutonomousDatabase_memoryPerOracleComputeUnitInGBs = AutonomousDatabase.AddMember("memoryPerOracleComputeUnitInGBs", smithyprelude.Integer)
-
-	AutonomousDatabase_provisionableCpus = AutonomousDatabase.AddMember("provisionableCpus", _IntegerList)
-
-	AutonomousDatabase_isAutoScalingEnabled = AutonomousDatabase.AddMember("isAutoScalingEnabled", smithyprelude.Boolean)
-
-	AutonomousDatabase_dataStorageSizeInTBs = AutonomousDatabase.AddMember("dataStorageSizeInTBs", smithyprelude.Double)
-
-	AutonomousDatabase_dataStorageSizeInGBs = AutonomousDatabase.AddMember("dataStorageSizeInGBs", smithyprelude.Integer)
-
-	AutonomousDatabase_usedDataStorageSizeInTBs = AutonomousDatabase.AddMember("usedDataStorageSizeInTBs", smithyprelude.Double)
-
-	AutonomousDatabase_usedDataStorageSizeInGBs = AutonomousDatabase.AddMember("usedDataStorageSizeInGBs", smithyprelude.Integer)
-
-	AutonomousDatabase_actualUsedDataStorageSizeInTBs = AutonomousDatabase.AddMember("actualUsedDataStorageSizeInTBs", smithyprelude.Double)
-
-	AutonomousDatabase_allocatedStorageSizeInTBs = AutonomousDatabase.AddMember("allocatedStorageSizeInTBs", smithyprelude.Double)
-
-	AutonomousDatabase_inMemoryAreaInGBs = AutonomousDatabase.AddMember("inMemoryAreaInGBs", smithyprelude.Integer)
-
-	AutonomousDatabase_isAutoScalingForStorageEnabled = AutonomousDatabase.AddMember("isAutoScalingForStorageEnabled", smithyprelude.Boolean)
-
-	AutonomousDatabase_odbNetworkId = AutonomousDatabase.AddMember("odbNetworkId", _ResourceId)
-
-	AutonomousDatabase_odbNetworkArn = AutonomousDatabase.AddMember("odbNetworkArn", _ResourceArn)
-
-	AutonomousDatabase_privateEndpoint = AutonomousDatabase.AddMember("privateEndpoint", smithyprelude.String)
-
-	AutonomousDatabase_privateEndpointIp = AutonomousDatabase.AddMember("privateEndpointIp", smithyprelude.String)
-
-	AutonomousDatabase_privateEndpointLabel = AutonomousDatabase.AddMember("privateEndpointLabel", smithyprelude.String)
-
-	AutonomousDatabase_allowlistedIps = AutonomousDatabase.AddMember("allowlistedIps", _StringList)
-
-	AutonomousDatabase_standbyAllowlistedIps = AutonomousDatabase.AddMember("standbyAllowlistedIps", _StringList)
-
-	AutonomousDatabase_standbyAllowlistedIpsSource = AutonomousDatabase.AddMember("standbyAllowlistedIpsSource", StandbyAllowlistedIpsSource)
-
-	AutonomousDatabase_isLocalDataGuardEnabled = AutonomousDatabase.AddMember("isLocalDataGuardEnabled", smithyprelude.Boolean)
-
-	AutonomousDatabase_isRemoteDataGuardEnabled = AutonomousDatabase.AddMember("isRemoteDataGuardEnabled", smithyprelude.Boolean)
-
-	AutonomousDatabase_localDisasterRecoveryType = AutonomousDatabase.AddMember("localDisasterRecoveryType", DisasterRecoveryType)
-
-	AutonomousDatabase_role = AutonomousDatabase.AddMember("role", DataGuardRole)
-
-	AutonomousDatabase_peerDbIds = AutonomousDatabase.AddMember("peerDbIds", _StringList)
-
-	AutonomousDatabase_failedDataRecoveryInSeconds = AutonomousDatabase.AddMember("failedDataRecoveryInSeconds", smithyprelude.Integer)
-
-	AutonomousDatabase_localAdgAutoFailoverMaxDataLossLimit = AutonomousDatabase.AddMember("localAdgAutoFailoverMaxDataLossLimit", smithyprelude.Integer)
-
-	AutonomousDatabase_remoteDisasterRecoveryConfiguration = AutonomousDatabase.AddMember("remoteDisasterRecoveryConfiguration", DisasterRecoveryConfiguration)
-
-	AutonomousDatabase_isRefreshableClone = AutonomousDatabase.AddMember("isRefreshableClone", smithyprelude.Boolean)
-
-	AutonomousDatabase_refreshableMode = AutonomousDatabase.AddMember("refreshableMode", RefreshableMode)
-
-	AutonomousDatabase_refreshableStatus = AutonomousDatabase.AddMember("refreshableStatus", RefreshableStatus)
-
-	AutonomousDatabase_autoRefreshFrequencyInSeconds = AutonomousDatabase.AddMember("autoRefreshFrequencyInSeconds", smithyprelude.Integer)
-
-	AutonomousDatabase_autoRefreshPointLagInSeconds = AutonomousDatabase.AddMember("autoRefreshPointLagInSeconds", smithyprelude.Integer)
-
-	AutonomousDatabase_isReconnectCloneEnabled = AutonomousDatabase.AddMember("isReconnectCloneEnabled", smithyprelude.Boolean)
-
-	AutonomousDatabase_cloneTableSpaceList = AutonomousDatabase.AddMember("cloneTableSpaceList", _IntegerList)
-
-	AutonomousDatabase_backupRetentionPeriodInDays = AutonomousDatabase.AddMember("backupRetentionPeriodInDays", smithyprelude.Integer)
-
-	AutonomousDatabase_longTermBackupSchedule = AutonomousDatabase.AddMember("longTermBackupSchedule", LongTermBackupSchedule)
-
-	AutonomousDatabase_isBackupRetentionLocked = AutonomousDatabase.AddMember("isBackupRetentionLocked", smithyprelude.Boolean)
-
-	AutonomousDatabase_totalBackupStorageSizeInGBs = AutonomousDatabase.AddMember("totalBackupStorageSizeInGBs", smithyprelude.Double)
-
-	AutonomousDatabase_resourcePoolSummary = AutonomousDatabase.AddMember("resourcePoolSummary", ResourcePoolSummary)
-
-	AutonomousDatabase_encryptionSummary = AutonomousDatabase.AddMember("encryptionSummary", EncryptionSummary)
-
-	AutonomousDatabase_createdAt = AutonomousDatabase.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabase_timeOfLastBackup = AutonomousDatabase.AddMember("timeOfLastBackup", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabase_timeMaintenanceBegin = AutonomousDatabase.AddMember("timeMaintenanceBegin", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabase_timeMaintenanceEnd = AutonomousDatabase.AddMember("timeMaintenanceEnd", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabase_timeLocalDataGuardEnabled = AutonomousDatabase.AddMember("timeLocalDataGuardEnabled", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabase_timeDataGuardRoleChanged = AutonomousDatabase.AddMember("timeDataGuardRoleChanged", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabase_timeOfLastSwitchover = AutonomousDatabase.AddMember("timeOfLastSwitchover", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabase_timeOfLastFailover = AutonomousDatabase.AddMember("timeOfLastFailover", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabase_timeOfLastRefresh = AutonomousDatabase.AddMember("timeOfLastRefresh", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabase_timeOfLastRefreshPoint = AutonomousDatabase.AddMember("timeOfLastRefreshPoint", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabase_timeOfNextRefresh = AutonomousDatabase.AddMember("timeOfNextRefresh", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabase_timeOfAutoRefreshStart = AutonomousDatabase.AddMember("timeOfAutoRefreshStart", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabase_timeDeletionOfFreeAutonomousDatabase = AutonomousDatabase.AddMember("timeDeletionOfFreeAutonomousDatabase", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabase_timeReclamationOfFreeAutonomousDatabase = AutonomousDatabase.AddMember("timeReclamationOfFreeAutonomousDatabase", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabase_timeDisasterRecoveryRoleChanged = AutonomousDatabase.AddMember("timeDisasterRecoveryRoleChanged", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabase_timeUntilReconnectCloneEnabled = AutonomousDatabase.AddMember("timeUntilReconnectCloneEnabled", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabase_nextLongTermBackupTimeStamp = AutonomousDatabase.AddMember("nextLongTermBackupTimeStamp", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabase_timeUndeleted = AutonomousDatabase.AddMember("timeUndeleted", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabase_adminPasswordSourceSummary = AutonomousDatabase.AddMember("adminPasswordSourceSummary", AdminPasswordSourceSummary)
-
-	AutonomousDatabaseBackupStatus_ACTIVE = AutonomousDatabaseBackupStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	AutonomousDatabaseBackupStatus_CREATING = AutonomousDatabaseBackupStatus.AddMember("CREATING", smithyprelude.Unit)
-
-	AutonomousDatabaseBackupStatus_UPDATING = AutonomousDatabaseBackupStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	AutonomousDatabaseBackupStatus_DELETING = AutonomousDatabaseBackupStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	AutonomousDatabaseBackupStatus_FAILED = AutonomousDatabaseBackupStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	AutonomousDatabaseBackupType_INCREMENTAL = AutonomousDatabaseBackupType.AddMember("INCREMENTAL", smithyprelude.Unit)
-
-	AutonomousDatabaseBackupType_FULL = AutonomousDatabaseBackupType.AddMember("FULL", smithyprelude.Unit)
-
-	AutonomousDatabaseBackupType_LONGTERM = AutonomousDatabaseBackupType.AddMember("LONGTERM", smithyprelude.Unit)
-
-	AutonomousDatabaseBackupType_VIRTUAL_FULL = AutonomousDatabaseBackupType.AddMember("VIRTUAL_FULL", smithyprelude.Unit)
-
-	AutonomousDatabaseBackupType_CUMULATIVE_INCREMENTAL = AutonomousDatabaseBackupType.AddMember("CUMULATIVE_INCREMENTAL", smithyprelude.Unit)
-
-	AutonomousDatabaseBackupType_ROLL_FORWARD_IMAGE_COPY = AutonomousDatabaseBackupType.AddMember("ROLL_FORWARD_IMAGE_COPY", smithyprelude.Unit)
-
-	AutonomousDatabaseBackup_autonomousDatabaseBackupId = AutonomousDatabaseBackup.AddMember("autonomousDatabaseBackupId", _ResourceId)
-
-	AutonomousDatabaseBackup_autonomousDatabaseBackupArn = AutonomousDatabaseBackup.AddMember("autonomousDatabaseBackupArn", _ResourceArn)
-
-	AutonomousDatabaseBackup_autonomousDatabaseId = AutonomousDatabaseBackup.AddMember("autonomousDatabaseId", _ResourceId)
-
-	AutonomousDatabaseBackup_ocid = AutonomousDatabaseBackup.AddMember("ocid", smithyprelude.String)
-
-	AutonomousDatabaseBackup_displayName = AutonomousDatabaseBackup.AddMember("displayName", smithyprelude.String)
-
-	AutonomousDatabaseBackup_dbVersion = AutonomousDatabaseBackup.AddMember("dbVersion", smithyprelude.String)
-
-	AutonomousDatabaseBackup_status = AutonomousDatabaseBackup.AddMember("status", AutonomousDatabaseBackupStatus)
-
-	AutonomousDatabaseBackup_statusReason = AutonomousDatabaseBackup.AddMember("statusReason", smithyprelude.String)
-
-	AutonomousDatabaseBackup_isAutomatic = AutonomousDatabaseBackup.AddMember("isAutomatic", smithyprelude.Boolean)
-
-	AutonomousDatabaseBackup_retentionPeriodInDays = AutonomousDatabaseBackup.AddMember("retentionPeriodInDays", smithyprelude.Integer)
-
-	AutonomousDatabaseBackup_sizeInTBs = AutonomousDatabaseBackup.AddMember("sizeInTBs", smithyprelude.Double)
-
-	AutonomousDatabaseBackup_timeAvailableTill = AutonomousDatabaseBackup.AddMember("timeAvailableTill", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabaseBackup_timeStarted = AutonomousDatabaseBackup.AddMember("timeStarted", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabaseBackup_timeEnded = AutonomousDatabaseBackup.AddMember("timeEnded", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabaseBackup_type = AutonomousDatabaseBackup.AddMember("type", AutonomousDatabaseBackupType)
-
-	AutonomousDatabaseBackupSummary_autonomousDatabaseBackupId = AutonomousDatabaseBackupSummary.AddMember("autonomousDatabaseBackupId", _ResourceId)
-
-	AutonomousDatabaseBackupSummary_autonomousDatabaseBackupArn = AutonomousDatabaseBackupSummary.AddMember("autonomousDatabaseBackupArn", _ResourceArn)
-
-	AutonomousDatabaseBackupSummary_autonomousDatabaseId = AutonomousDatabaseBackupSummary.AddMember("autonomousDatabaseId", _ResourceId)
-
-	AutonomousDatabaseBackupSummary_ocid = AutonomousDatabaseBackupSummary.AddMember("ocid", smithyprelude.String)
-
-	AutonomousDatabaseBackupSummary_displayName = AutonomousDatabaseBackupSummary.AddMember("displayName", smithyprelude.String)
-
-	AutonomousDatabaseBackupSummary_dbVersion = AutonomousDatabaseBackupSummary.AddMember("dbVersion", smithyprelude.String)
-
-	AutonomousDatabaseBackupSummary_status = AutonomousDatabaseBackupSummary.AddMember("status", AutonomousDatabaseBackupStatus)
-
-	AutonomousDatabaseBackupSummary_statusReason = AutonomousDatabaseBackupSummary.AddMember("statusReason", smithyprelude.String)
-
-	AutonomousDatabaseBackupSummary_isAutomatic = AutonomousDatabaseBackupSummary.AddMember("isAutomatic", smithyprelude.Boolean)
-
-	AutonomousDatabaseBackupSummary_retentionPeriodInDays = AutonomousDatabaseBackupSummary.AddMember("retentionPeriodInDays", smithyprelude.Integer)
-
-	AutonomousDatabaseBackupSummary_sizeInTBs = AutonomousDatabaseBackupSummary.AddMember("sizeInTBs", smithyprelude.Double)
-
-	AutonomousDatabaseBackupSummary_timeAvailableTill = AutonomousDatabaseBackupSummary.AddMember("timeAvailableTill", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabaseBackupSummary_timeStarted = AutonomousDatabaseBackupSummary.AddMember("timeStarted", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabaseBackupSummary_timeEnded = AutonomousDatabaseBackupSummary.AddMember("timeEnded", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabaseBackupSummary_type = AutonomousDatabaseBackupSummary.AddMember("type", AutonomousDatabaseBackupType)
-
-	_AutonomousDatabaseBackupList_member = _AutonomousDatabaseBackupList.AddMember("member", AutonomousDatabaseBackupSummary)
-
-	AutonomousDatabaseCharacterSetSummary_characterSet = AutonomousDatabaseCharacterSetSummary.AddMember("characterSet", smithyprelude.String)
-
-	_AutonomousDatabaseCharacterSetList_member = _AutonomousDatabaseCharacterSetList.AddMember("member", AutonomousDatabaseCharacterSetSummary)
-
-	AutonomousDatabaseSummary_autonomousDatabaseId = AutonomousDatabaseSummary.AddMember("autonomousDatabaseId", _ResourceIdOrArn)
-
-	AutonomousDatabaseSummary_autonomousDatabaseArn = AutonomousDatabaseSummary.AddMember("autonomousDatabaseArn", _ResourceArn)
-
-	AutonomousDatabaseSummary_ociResourceAnchorName = AutonomousDatabaseSummary.AddMember("ociResourceAnchorName", smithyprelude.String)
-
-	AutonomousDatabaseSummary_percentProgress = AutonomousDatabaseSummary.AddMember("percentProgress", smithyprelude.Float)
-
-	AutonomousDatabaseSummary_ocid = AutonomousDatabaseSummary.AddMember("ocid", smithyprelude.String)
-
-	AutonomousDatabaseSummary_ociUrl = AutonomousDatabaseSummary.AddMember("ociUrl", smithyprelude.String)
-
-	AutonomousDatabaseSummary_displayName = AutonomousDatabaseSummary.AddMember("displayName", smithyprelude.String)
-
-	AutonomousDatabaseSummary_dbName = AutonomousDatabaseSummary.AddMember("dbName", smithyprelude.String)
-
-	AutonomousDatabaseSummary_sourceId = AutonomousDatabaseSummary.AddMember("sourceId", smithyprelude.String)
-
-	AutonomousDatabaseSummary_status = AutonomousDatabaseSummary.AddMember("status", AutonomousDatabaseResourceStatus)
-
-	AutonomousDatabaseSummary_statusReason = AutonomousDatabaseSummary.AddMember("statusReason", smithyprelude.String)
-
-	AutonomousDatabaseSummary_databaseType = AutonomousDatabaseSummary.AddMember("databaseType", DatabaseType)
-
-	AutonomousDatabaseSummary_dbVersion = AutonomousDatabaseSummary.AddMember("dbVersion", smithyprelude.String)
-
-	AutonomousDatabaseSummary_dbWorkload = AutonomousDatabaseSummary.AddMember("dbWorkload", DbWorkload)
-
-	AutonomousDatabaseSummary_characterSet = AutonomousDatabaseSummary.AddMember("characterSet", smithyprelude.String)
-
-	AutonomousDatabaseSummary_ncharacterSet = AutonomousDatabaseSummary.AddMember("ncharacterSet", smithyprelude.String)
-
-	AutonomousDatabaseSummary_databaseEdition = AutonomousDatabaseSummary.AddMember("databaseEdition", DatabaseEdition)
-
-	AutonomousDatabaseSummary_licenseModel = AutonomousDatabaseSummary.AddMember("licenseModel", LicenseModel)
-
-	AutonomousDatabaseSummary_openMode = AutonomousDatabaseSummary.AddMember("openMode", OpenMode)
-
-	AutonomousDatabaseSummary_permissionLevel = AutonomousDatabaseSummary.AddMember("permissionLevel", PermissionLevel)
-
-	AutonomousDatabaseSummary_isMtlsConnectionRequired = AutonomousDatabaseSummary.AddMember("isMtlsConnectionRequired", smithyprelude.Boolean)
-
-	AutonomousDatabaseSummary_autonomousMaintenanceScheduleType = AutonomousDatabaseSummary.AddMember("autonomousMaintenanceScheduleType", AutonomousMaintenanceScheduleType)
-
-	AutonomousDatabaseSummary_netServicesArchitecture = AutonomousDatabaseSummary.AddMember("netServicesArchitecture", NetServicesArchitecture)
-
-	AutonomousDatabaseSummary_availableUpgradeVersions = AutonomousDatabaseSummary.AddMember("availableUpgradeVersions", _StringList)
-
-	AutonomousDatabaseSummary_byolComputeCountLimit = AutonomousDatabaseSummary.AddMember("byolComputeCountLimit", smithyprelude.Integer)
-
-	AutonomousDatabaseSummary_connectionStringDetails = AutonomousDatabaseSummary.AddMember("connectionStringDetails", AutonomousDatabaseConnectionStrings)
-
-	AutonomousDatabaseSummary_serviceConsoleUrl = AutonomousDatabaseSummary.AddMember("serviceConsoleUrl", smithyprelude.String)
-
-	AutonomousDatabaseSummary_sqlWebDeveloperUrl = AutonomousDatabaseSummary.AddMember("sqlWebDeveloperUrl", smithyprelude.String)
-
-	AutonomousDatabaseSummary_customerContacts = AutonomousDatabaseSummary.AddMember("customerContacts", _CustomerContacts)
-
-	AutonomousDatabaseSummary_apexDetails = AutonomousDatabaseSummary.AddMember("apexDetails", AutonomousDatabaseApex)
-
-	AutonomousDatabaseSummary_standbyDb = AutonomousDatabaseSummary.AddMember("standbyDb", DatabaseStandbySummary)
-
-	AutonomousDatabaseSummary_localStandbyDb = AutonomousDatabaseSummary.AddMember("localStandbyDb", DatabaseStandbySummary)
-
-	AutonomousDatabaseSummary_dataSafeStatus = AutonomousDatabaseSummary.AddMember("dataSafeStatus", DataSafeStatus)
-
-	AutonomousDatabaseSummary_databaseManagementStatus = AutonomousDatabaseSummary.AddMember("databaseManagementStatus", DatabaseManagementStatus)
-
-	AutonomousDatabaseSummary_operationsInsightsStatus = AutonomousDatabaseSummary.AddMember("operationsInsightsStatus", OperationsInsightsStatus)
-
-	AutonomousDatabaseSummary_availabilityZone = AutonomousDatabaseSummary.AddMember("availabilityZone", smithyprelude.String)
-
-	AutonomousDatabaseSummary_availabilityZoneId = AutonomousDatabaseSummary.AddMember("availabilityZoneId", smithyprelude.String)
-
-	AutonomousDatabaseSummary_maintenanceTargetComponent = AutonomousDatabaseSummary.AddMember("maintenanceTargetComponent", smithyprelude.String)
-
-	AutonomousDatabaseSummary_connectionUrls = AutonomousDatabaseSummary.AddMember("connectionUrls", AutonomousDatabaseConnectionUrls)
-
-	AutonomousDatabaseSummary_dbToolsDetails = AutonomousDatabaseSummary.AddMember("dbToolsDetails", _DatabaseToolList)
-
-	AutonomousDatabaseSummary_scheduledOperations = AutonomousDatabaseSummary.AddMember("scheduledOperations", _ScheduledOperationDetailsList)
-
-	AutonomousDatabaseSummary_resourcePoolLeaderId = AutonomousDatabaseSummary.AddMember("resourcePoolLeaderId", smithyprelude.String)
-
-	AutonomousDatabaseSummary_computeCount = AutonomousDatabaseSummary.AddMember("computeCount", smithyprelude.Float)
-
-	AutonomousDatabaseSummary_computeModel = AutonomousDatabaseSummary.AddMember("computeModel", ComputeModel)
-
-	AutonomousDatabaseSummary_cpuCoreCount = AutonomousDatabaseSummary.AddMember("cpuCoreCount", smithyprelude.Integer)
-
-	AutonomousDatabaseSummary_memoryPerOracleComputeUnitInGBs = AutonomousDatabaseSummary.AddMember("memoryPerOracleComputeUnitInGBs", smithyprelude.Integer)
-
-	AutonomousDatabaseSummary_provisionableCpus = AutonomousDatabaseSummary.AddMember("provisionableCpus", _IntegerList)
-
-	AutonomousDatabaseSummary_isAutoScalingEnabled = AutonomousDatabaseSummary.AddMember("isAutoScalingEnabled", smithyprelude.Boolean)
-
-	AutonomousDatabaseSummary_dataStorageSizeInTBs = AutonomousDatabaseSummary.AddMember("dataStorageSizeInTBs", smithyprelude.Double)
-
-	AutonomousDatabaseSummary_dataStorageSizeInGBs = AutonomousDatabaseSummary.AddMember("dataStorageSizeInGBs", smithyprelude.Integer)
-
-	AutonomousDatabaseSummary_usedDataStorageSizeInTBs = AutonomousDatabaseSummary.AddMember("usedDataStorageSizeInTBs", smithyprelude.Double)
-
-	AutonomousDatabaseSummary_usedDataStorageSizeInGBs = AutonomousDatabaseSummary.AddMember("usedDataStorageSizeInGBs", smithyprelude.Integer)
-
-	AutonomousDatabaseSummary_actualUsedDataStorageSizeInTBs = AutonomousDatabaseSummary.AddMember("actualUsedDataStorageSizeInTBs", smithyprelude.Double)
-
-	AutonomousDatabaseSummary_allocatedStorageSizeInTBs = AutonomousDatabaseSummary.AddMember("allocatedStorageSizeInTBs", smithyprelude.Double)
-
-	AutonomousDatabaseSummary_inMemoryAreaInGBs = AutonomousDatabaseSummary.AddMember("inMemoryAreaInGBs", smithyprelude.Integer)
-
-	AutonomousDatabaseSummary_isAutoScalingForStorageEnabled = AutonomousDatabaseSummary.AddMember("isAutoScalingForStorageEnabled", smithyprelude.Boolean)
-
-	AutonomousDatabaseSummary_odbNetworkId = AutonomousDatabaseSummary.AddMember("odbNetworkId", _ResourceId)
-
-	AutonomousDatabaseSummary_odbNetworkArn = AutonomousDatabaseSummary.AddMember("odbNetworkArn", _ResourceArn)
-
-	AutonomousDatabaseSummary_privateEndpoint = AutonomousDatabaseSummary.AddMember("privateEndpoint", smithyprelude.String)
-
-	AutonomousDatabaseSummary_privateEndpointIp = AutonomousDatabaseSummary.AddMember("privateEndpointIp", smithyprelude.String)
-
-	AutonomousDatabaseSummary_privateEndpointLabel = AutonomousDatabaseSummary.AddMember("privateEndpointLabel", smithyprelude.String)
-
-	AutonomousDatabaseSummary_allowlistedIps = AutonomousDatabaseSummary.AddMember("allowlistedIps", _StringList)
-
-	AutonomousDatabaseSummary_standbyAllowlistedIps = AutonomousDatabaseSummary.AddMember("standbyAllowlistedIps", _StringList)
-
-	AutonomousDatabaseSummary_standbyAllowlistedIpsSource = AutonomousDatabaseSummary.AddMember("standbyAllowlistedIpsSource", StandbyAllowlistedIpsSource)
-
-	AutonomousDatabaseSummary_isLocalDataGuardEnabled = AutonomousDatabaseSummary.AddMember("isLocalDataGuardEnabled", smithyprelude.Boolean)
-
-	AutonomousDatabaseSummary_isRemoteDataGuardEnabled = AutonomousDatabaseSummary.AddMember("isRemoteDataGuardEnabled", smithyprelude.Boolean)
-
-	AutonomousDatabaseSummary_localDisasterRecoveryType = AutonomousDatabaseSummary.AddMember("localDisasterRecoveryType", DisasterRecoveryType)
-
-	AutonomousDatabaseSummary_role = AutonomousDatabaseSummary.AddMember("role", DataGuardRole)
-
-	AutonomousDatabaseSummary_peerDbIds = AutonomousDatabaseSummary.AddMember("peerDbIds", _StringList)
-
-	AutonomousDatabaseSummary_failedDataRecoveryInSeconds = AutonomousDatabaseSummary.AddMember("failedDataRecoveryInSeconds", smithyprelude.Integer)
-
-	AutonomousDatabaseSummary_localAdgAutoFailoverMaxDataLossLimit = AutonomousDatabaseSummary.AddMember("localAdgAutoFailoverMaxDataLossLimit", smithyprelude.Integer)
-
-	AutonomousDatabaseSummary_remoteDisasterRecoveryConfiguration = AutonomousDatabaseSummary.AddMember("remoteDisasterRecoveryConfiguration", DisasterRecoveryConfiguration)
-
-	AutonomousDatabaseSummary_isRefreshableClone = AutonomousDatabaseSummary.AddMember("isRefreshableClone", smithyprelude.Boolean)
-
-	AutonomousDatabaseSummary_refreshableMode = AutonomousDatabaseSummary.AddMember("refreshableMode", RefreshableMode)
-
-	AutonomousDatabaseSummary_refreshableStatus = AutonomousDatabaseSummary.AddMember("refreshableStatus", RefreshableStatus)
-
-	AutonomousDatabaseSummary_autoRefreshFrequencyInSeconds = AutonomousDatabaseSummary.AddMember("autoRefreshFrequencyInSeconds", smithyprelude.Integer)
-
-	AutonomousDatabaseSummary_autoRefreshPointLagInSeconds = AutonomousDatabaseSummary.AddMember("autoRefreshPointLagInSeconds", smithyprelude.Integer)
-
-	AutonomousDatabaseSummary_isReconnectCloneEnabled = AutonomousDatabaseSummary.AddMember("isReconnectCloneEnabled", smithyprelude.Boolean)
-
-	AutonomousDatabaseSummary_cloneTableSpaceList = AutonomousDatabaseSummary.AddMember("cloneTableSpaceList", _IntegerList)
-
-	AutonomousDatabaseSummary_backupRetentionPeriodInDays = AutonomousDatabaseSummary.AddMember("backupRetentionPeriodInDays", smithyprelude.Integer)
-
-	AutonomousDatabaseSummary_longTermBackupSchedule = AutonomousDatabaseSummary.AddMember("longTermBackupSchedule", LongTermBackupSchedule)
-
-	AutonomousDatabaseSummary_isBackupRetentionLocked = AutonomousDatabaseSummary.AddMember("isBackupRetentionLocked", smithyprelude.Boolean)
-
-	AutonomousDatabaseSummary_totalBackupStorageSizeInGBs = AutonomousDatabaseSummary.AddMember("totalBackupStorageSizeInGBs", smithyprelude.Double)
-
-	AutonomousDatabaseSummary_resourcePoolSummary = AutonomousDatabaseSummary.AddMember("resourcePoolSummary", ResourcePoolSummary)
-
-	AutonomousDatabaseSummary_encryptionSummary = AutonomousDatabaseSummary.AddMember("encryptionSummary", EncryptionSummary)
-
-	AutonomousDatabaseSummary_createdAt = AutonomousDatabaseSummary.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabaseSummary_timeOfLastBackup = AutonomousDatabaseSummary.AddMember("timeOfLastBackup", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabaseSummary_timeMaintenanceBegin = AutonomousDatabaseSummary.AddMember("timeMaintenanceBegin", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabaseSummary_timeMaintenanceEnd = AutonomousDatabaseSummary.AddMember("timeMaintenanceEnd", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabaseSummary_timeLocalDataGuardEnabled = AutonomousDatabaseSummary.AddMember("timeLocalDataGuardEnabled", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabaseSummary_timeDataGuardRoleChanged = AutonomousDatabaseSummary.AddMember("timeDataGuardRoleChanged", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabaseSummary_timeOfLastSwitchover = AutonomousDatabaseSummary.AddMember("timeOfLastSwitchover", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabaseSummary_timeOfLastFailover = AutonomousDatabaseSummary.AddMember("timeOfLastFailover", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabaseSummary_timeOfLastRefresh = AutonomousDatabaseSummary.AddMember("timeOfLastRefresh", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabaseSummary_timeOfLastRefreshPoint = AutonomousDatabaseSummary.AddMember("timeOfLastRefreshPoint", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabaseSummary_timeOfNextRefresh = AutonomousDatabaseSummary.AddMember("timeOfNextRefresh", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabaseSummary_timeOfAutoRefreshStart = AutonomousDatabaseSummary.AddMember("timeOfAutoRefreshStart", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabaseSummary_timeDeletionOfFreeAutonomousDatabase = AutonomousDatabaseSummary.AddMember("timeDeletionOfFreeAutonomousDatabase", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabaseSummary_timeReclamationOfFreeAutonomousDatabase = AutonomousDatabaseSummary.AddMember("timeReclamationOfFreeAutonomousDatabase", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabaseSummary_timeDisasterRecoveryRoleChanged = AutonomousDatabaseSummary.AddMember("timeDisasterRecoveryRoleChanged", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabaseSummary_timeUntilReconnectCloneEnabled = AutonomousDatabaseSummary.AddMember("timeUntilReconnectCloneEnabled", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabaseSummary_nextLongTermBackupTimeStamp = AutonomousDatabaseSummary.AddMember("nextLongTermBackupTimeStamp", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabaseSummary_timeUndeleted = AutonomousDatabaseSummary.AddMember("timeUndeleted", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabaseSummary_adminPasswordSourceSummary = AutonomousDatabaseSummary.AddMember("adminPasswordSourceSummary", AdminPasswordSourceSummary)
-
-	_AutonomousDatabaseList_member = _AutonomousDatabaseList.AddMember("member", AutonomousDatabaseSummary)
-
-	AutonomousDatabasePeerSummary_autonomousDatabaseId = AutonomousDatabasePeerSummary.AddMember("autonomousDatabaseId", _ResourceId)
-
-	AutonomousDatabasePeerSummary_autonomousDatabaseArn = AutonomousDatabasePeerSummary.AddMember("autonomousDatabaseArn", _ResourceArn)
-
-	AutonomousDatabasePeerSummary_ocid = AutonomousDatabasePeerSummary.AddMember("ocid", smithyprelude.String)
-
-	AutonomousDatabasePeerSummary_region = AutonomousDatabasePeerSummary.AddMember("region", smithyprelude.String)
-
-	_AutonomousDatabasePeerList_member = _AutonomousDatabasePeerList.AddMember("member", AutonomousDatabasePeerSummary)
-
-	AutonomousDatabaseVersionSummary_dbWorkload = AutonomousDatabaseVersionSummary.AddMember("dbWorkload", DbWorkload)
-
-	AutonomousDatabaseVersionSummary_details = AutonomousDatabaseVersionSummary.AddMember("details", smithyprelude.String)
-
-	AutonomousDatabaseVersionSummary_version = AutonomousDatabaseVersionSummary.AddMember("version", smithyprelude.String)
-
-	_AutonomousDatabaseVersionList_member = _AutonomousDatabaseVersionList.AddMember("member", AutonomousDatabaseVersionSummary)
-
-	AutonomousDatabaseWalletStatus_ACTIVE = AutonomousDatabaseWalletStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	AutonomousDatabaseWalletStatus_UPDATING = AutonomousDatabaseWalletStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	WalletPasswordSource_CUSTOMER_MANAGED_AWS_SECRET = WalletPasswordSource.AddMember("CUSTOMER_MANAGED_AWS_SECRET", smithyprelude.Unit)
-
-	WalletPasswordSource_API_REQUEST_PARAMETER = WalletPasswordSource.AddMember("API_REQUEST_PARAMETER", smithyprelude.Unit)
-
-	WalletPasswordSourceConfiguration_customerManagedAwsSecret = WalletPasswordSourceConfiguration.AddMember("customerManagedAwsSecret", CustomerManagedAwsSecretConfiguration)
-
-	WalletPasswordSourceSummary_passwordSource = WalletPasswordSourceSummary.AddMember("passwordSource", WalletPasswordSource)
-
-	WalletPasswordSourceSummary_passwordSourceConfiguration = WalletPasswordSourceSummary.AddMember("passwordSourceConfiguration", WalletPasswordSourceConfiguration)
-
-	AutonomousDatabaseWalletDetails_status = AutonomousDatabaseWalletDetails.AddMember("status", AutonomousDatabaseWalletStatus)
-
-	AutonomousDatabaseWalletDetails_timeRotated = AutonomousDatabaseWalletDetails.AddMember("timeRotated", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	AutonomousDatabaseWalletDetails_passwordSourceSummary = AutonomousDatabaseWalletDetails.AddMember("passwordSourceSummary", WalletPasswordSourceSummary)
-
-	ResourceStatus_AVAILABLE = ResourceStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	ResourceStatus_FAILED = ResourceStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	ResourceStatus_PROVISIONING = ResourceStatus.AddMember("PROVISIONING", smithyprelude.Unit)
-
-	ResourceStatus_TERMINATED = ResourceStatus.AddMember("TERMINATED", smithyprelude.Unit)
-
-	ResourceStatus_TERMINATING = ResourceStatus.AddMember("TERMINATING", smithyprelude.Unit)
-
-	ResourceStatus_UPDATING = ResourceStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	ResourceStatus_MAINTENANCE_IN_PROGRESS = ResourceStatus.AddMember("MAINTENANCE_IN_PROGRESS", smithyprelude.Unit)
-
-	AutonomousVirtualMachineSummary_autonomousVirtualMachineId = AutonomousVirtualMachineSummary.AddMember("autonomousVirtualMachineId", _ResourceId)
-
-	AutonomousVirtualMachineSummary_status = AutonomousVirtualMachineSummary.AddMember("status", ResourceStatus)
-
-	AutonomousVirtualMachineSummary_statusReason = AutonomousVirtualMachineSummary.AddMember("statusReason", smithyprelude.String)
-
-	AutonomousVirtualMachineSummary_vmName = AutonomousVirtualMachineSummary.AddMember("vmName", smithyprelude.String)
-
-	AutonomousVirtualMachineSummary_dbServerId = AutonomousVirtualMachineSummary.AddMember("dbServerId", _ResourceId)
-
-	AutonomousVirtualMachineSummary_dbServerDisplayName = AutonomousVirtualMachineSummary.AddMember("dbServerDisplayName", smithyprelude.String)
-
-	AutonomousVirtualMachineSummary_cpuCoreCount = AutonomousVirtualMachineSummary.AddMember("cpuCoreCount", smithyprelude.Integer)
-
-	AutonomousVirtualMachineSummary_memorySizeInGBs = AutonomousVirtualMachineSummary.AddMember("memorySizeInGBs", smithyprelude.Integer)
-
-	AutonomousVirtualMachineSummary_dbNodeStorageSizeInGBs = AutonomousVirtualMachineSummary.AddMember("dbNodeStorageSizeInGBs", smithyprelude.Integer)
-
-	AutonomousVirtualMachineSummary_clientIpAddress = AutonomousVirtualMachineSummary.AddMember("clientIpAddress", smithyprelude.String)
-
-	AutonomousVirtualMachineSummary_cloudAutonomousVmClusterId = AutonomousVirtualMachineSummary.AddMember("cloudAutonomousVmClusterId", smithyprelude.String)
-
-	AutonomousVirtualMachineSummary_ocid = AutonomousVirtualMachineSummary.AddMember("ocid", smithyprelude.String)
-
-	AutonomousVirtualMachineSummary_ociResourceAnchorName = AutonomousVirtualMachineSummary.AddMember("ociResourceAnchorName", smithyprelude.String)
-
-	_AutonomousVirtualMachineList_member = _AutonomousVirtualMachineList.AddMember("member", AutonomousVirtualMachineSummary)
-
-	AwsEncryptionKeyConfigurationInput_iamRoleArn = AwsEncryptionKeyConfigurationInput.AddMember("iamRoleArn", _RoleArn)
-
-	AwsEncryptionKeyConfigurationInput_externalIdType = AwsEncryptionKeyConfigurationInput.AddMember("externalIdType", ExternalIdType)
-
-	AwsEncryptionKeyConfigurationInput_kmsKeyId = AwsEncryptionKeyConfigurationInput.AddMember("kmsKeyId", _KmsKeyIdOrArn)
-
-	characterSetType_DATABASE = characterSetType.AddMember("DATABASE", smithyprelude.Unit)
-
-	characterSetType_NATIONAL = characterSetType.AddMember("NATIONAL", smithyprelude.Unit)
-
-	CloneType_FULL = CloneType.AddMember("FULL", smithyprelude.Unit)
-
-	CloneType_METADATA = CloneType.AddMember("METADATA", smithyprelude.Unit)
-
-	CloneType_PARTIAL = CloneType.AddMember("PARTIAL", smithyprelude.Unit)
-
-	CloneToRefreshableConfiguration_sourceAutonomousDatabaseId = CloneToRefreshableConfiguration.AddMember("sourceAutonomousDatabaseId", _ResourceIdOrArn)
-
-	CloneToRefreshableConfiguration_refreshableMode = CloneToRefreshableConfiguration.AddMember("refreshableMode", RefreshableMode)
-
-	CloneToRefreshableConfiguration_autoRefreshFrequencyInSeconds = CloneToRefreshableConfiguration.AddMember("autoRefreshFrequencyInSeconds", smithyprelude.Integer)
-
-	CloneToRefreshableConfiguration_autoRefreshPointLagInSeconds = CloneToRefreshableConfiguration.AddMember("autoRefreshPointLagInSeconds", smithyprelude.Integer)
-
-	CloneToRefreshableConfiguration_timeOfAutoRefreshStart = CloneToRefreshableConfiguration.AddMember("timeOfAutoRefreshStart", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	CloneToRefreshableConfiguration_openMode = CloneToRefreshableConfiguration.AddMember("openMode", OpenMode)
-
-	CloneToRefreshableConfiguration_cloneType = CloneToRefreshableConfiguration.AddMember("cloneType", CloneType)
-
-	_DaysOfWeek_member = _DaysOfWeek.AddMember("member", DayOfWeek)
-
-	_HoursOfDay_member = _HoursOfDay.AddMember("member", smithyprelude.Integer)
-
-	MonthName_JANUARY = MonthName.AddMember("JANUARY", smithyprelude.Unit)
-
-	MonthName_FEBRUARY = MonthName.AddMember("FEBRUARY", smithyprelude.Unit)
-
-	MonthName_MARCH = MonthName.AddMember("MARCH", smithyprelude.Unit)
-
-	MonthName_APRIL = MonthName.AddMember("APRIL", smithyprelude.Unit)
-
-	MonthName_MAY = MonthName.AddMember("MAY", smithyprelude.Unit)
-
-	MonthName_JUNE = MonthName.AddMember("JUNE", smithyprelude.Unit)
-
-	MonthName_JULY = MonthName.AddMember("JULY", smithyprelude.Unit)
-
-	MonthName_AUGUST = MonthName.AddMember("AUGUST", smithyprelude.Unit)
-
-	MonthName_SEPTEMBER = MonthName.AddMember("SEPTEMBER", smithyprelude.Unit)
-
-	MonthName_OCTOBER = MonthName.AddMember("OCTOBER", smithyprelude.Unit)
-
-	MonthName_NOVEMBER = MonthName.AddMember("NOVEMBER", smithyprelude.Unit)
-
-	MonthName_DECEMBER = MonthName.AddMember("DECEMBER", smithyprelude.Unit)
-
-	Month_name = Month.AddMember("name", MonthName)
-
-	_Months_member = _Months.AddMember("member", Month)
-
-	PatchingModeType_ROLLING = PatchingModeType.AddMember("ROLLING", smithyprelude.Unit)
-
-	PatchingModeType_NONROLLING = PatchingModeType.AddMember("NONROLLING", smithyprelude.Unit)
-
-	PreferenceType_NO_PREFERENCE = PreferenceType.AddMember("NO_PREFERENCE", smithyprelude.Unit)
-
-	PreferenceType_CUSTOM_PREFERENCE = PreferenceType.AddMember("CUSTOM_PREFERENCE", smithyprelude.Unit)
-
-	_WeeksOfMonth_member = _WeeksOfMonth.AddMember("member", smithyprelude.Integer)
-
-	MaintenanceWindow_customActionTimeoutInMins = MaintenanceWindow.AddMember("customActionTimeoutInMins", smithyprelude.Integer)
-
-	MaintenanceWindow_daysOfWeek = MaintenanceWindow.AddMember("daysOfWeek", _DaysOfWeek)
-
-	MaintenanceWindow_hoursOfDay = MaintenanceWindow.AddMember("hoursOfDay", _HoursOfDay)
-
-	MaintenanceWindow_isCustomActionTimeoutEnabled = MaintenanceWindow.AddMember("isCustomActionTimeoutEnabled", smithyprelude.Boolean)
-
-	MaintenanceWindow_leadTimeInWeeks = MaintenanceWindow.AddMember("leadTimeInWeeks", smithyprelude.Integer)
-
-	MaintenanceWindow_months = MaintenanceWindow.AddMember("months", _Months)
-
-	MaintenanceWindow_patchingMode = MaintenanceWindow.AddMember("patchingMode", PatchingModeType)
-
-	MaintenanceWindow_preference = MaintenanceWindow.AddMember("preference", PreferenceType)
-
-	MaintenanceWindow_skipRu = MaintenanceWindow.AddMember("skipRu", smithyprelude.Boolean)
-
-	MaintenanceWindow_weeksOfMonth = MaintenanceWindow.AddMember("weeksOfMonth", _WeeksOfMonth)
-
-	IamRoleStatus_ASSOCIATING = IamRoleStatus.AddMember("ASSOCIATING", smithyprelude.Unit)
-
-	IamRoleStatus_DISASSOCIATING = IamRoleStatus.AddMember("DISASSOCIATING", smithyprelude.Unit)
-
-	IamRoleStatus_FAILED = IamRoleStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	IamRoleStatus_CONNECTED = IamRoleStatus.AddMember("CONNECTED", smithyprelude.Unit)
-
-	IamRoleStatus_DISCONNECTED = IamRoleStatus.AddMember("DISCONNECTED", smithyprelude.Unit)
-
-	IamRoleStatus_PARTIALLY_CONNECTED = IamRoleStatus.AddMember("PARTIALLY_CONNECTED", smithyprelude.Unit)
-
-	IamRoleStatus_UNKNOWN = IamRoleStatus.AddMember("UNKNOWN", smithyprelude.Unit)
-
-	SupportedAwsIntegration_KmsTde = SupportedAwsIntegration.AddMember("KmsTde", smithyprelude.Unit)
-
-	IamRole_iamRoleArn = IamRole.AddMember("iamRoleArn", _RoleArn)
-
-	IamRole_status = IamRole.AddMember("status", IamRoleStatus)
-
-	IamRole_statusReason = IamRole.AddMember("statusReason", smithyprelude.String)
-
-	IamRole_awsIntegration = IamRole.AddMember("awsIntegration", SupportedAwsIntegration)
-
-	_IamRoleList_member = _IamRoleList.AddMember("member", IamRole)
-
-	CloudAutonomousVmCluster_cloudAutonomousVmClusterId = CloudAutonomousVmCluster.AddMember("cloudAutonomousVmClusterId", _ResourceId)
-
-	CloudAutonomousVmCluster_cloudAutonomousVmClusterArn = CloudAutonomousVmCluster.AddMember("cloudAutonomousVmClusterArn", smithyprelude.String)
-
-	CloudAutonomousVmCluster_odbNetworkId = CloudAutonomousVmCluster.AddMember("odbNetworkId", _ResourceIdOrArn)
-
-	CloudAutonomousVmCluster_odbNetworkArn = CloudAutonomousVmCluster.AddMember("odbNetworkArn", _ResourceArn)
-
-	CloudAutonomousVmCluster_ociResourceAnchorName = CloudAutonomousVmCluster.AddMember("ociResourceAnchorName", smithyprelude.String)
-
-	CloudAutonomousVmCluster_percentProgress = CloudAutonomousVmCluster.AddMember("percentProgress", smithyprelude.Float)
-
-	CloudAutonomousVmCluster_displayName = CloudAutonomousVmCluster.AddMember("displayName", _ResourceDisplayName)
-
-	CloudAutonomousVmCluster_status = CloudAutonomousVmCluster.AddMember("status", ResourceStatus)
-
-	CloudAutonomousVmCluster_statusReason = CloudAutonomousVmCluster.AddMember("statusReason", smithyprelude.String)
-
-	CloudAutonomousVmCluster_cloudExadataInfrastructureId = CloudAutonomousVmCluster.AddMember("cloudExadataInfrastructureId", _ResourceIdOrArn)
-
-	CloudAutonomousVmCluster_cloudExadataInfrastructureArn = CloudAutonomousVmCluster.AddMember("cloudExadataInfrastructureArn", _ResourceArn)
-
-	CloudAutonomousVmCluster_autonomousDataStoragePercentage = CloudAutonomousVmCluster.AddMember("autonomousDataStoragePercentage", smithyprelude.Float)
-
-	CloudAutonomousVmCluster_autonomousDataStorageSizeInTBs = CloudAutonomousVmCluster.AddMember("autonomousDataStorageSizeInTBs", smithyprelude.Double)
-
-	CloudAutonomousVmCluster_availableAutonomousDataStorageSizeInTBs = CloudAutonomousVmCluster.AddMember("availableAutonomousDataStorageSizeInTBs", smithyprelude.Double)
-
-	CloudAutonomousVmCluster_availableContainerDatabases = CloudAutonomousVmCluster.AddMember("availableContainerDatabases", smithyprelude.Integer)
-
-	CloudAutonomousVmCluster_availableCpus = CloudAutonomousVmCluster.AddMember("availableCpus", smithyprelude.Float)
-
-	CloudAutonomousVmCluster_computeModel = CloudAutonomousVmCluster.AddMember("computeModel", ComputeModel)
-
-	CloudAutonomousVmCluster_cpuCoreCount = CloudAutonomousVmCluster.AddMember("cpuCoreCount", smithyprelude.Integer)
-
-	CloudAutonomousVmCluster_cpuCoreCountPerNode = CloudAutonomousVmCluster.AddMember("cpuCoreCountPerNode", smithyprelude.Integer)
-
-	CloudAutonomousVmCluster_cpuPercentage = CloudAutonomousVmCluster.AddMember("cpuPercentage", smithyprelude.Float)
-
-	CloudAutonomousVmCluster_dataStorageSizeInGBs = CloudAutonomousVmCluster.AddMember("dataStorageSizeInGBs", smithyprelude.Double)
-
-	CloudAutonomousVmCluster_dataStorageSizeInTBs = CloudAutonomousVmCluster.AddMember("dataStorageSizeInTBs", smithyprelude.Double)
-
-	CloudAutonomousVmCluster_dbNodeStorageSizeInGBs = CloudAutonomousVmCluster.AddMember("dbNodeStorageSizeInGBs", smithyprelude.Integer)
-
-	CloudAutonomousVmCluster_dbServers = CloudAutonomousVmCluster.AddMember("dbServers", _StringList)
-
-	CloudAutonomousVmCluster_description = CloudAutonomousVmCluster.AddMember("description", smithyprelude.String)
-
-	CloudAutonomousVmCluster_domain = CloudAutonomousVmCluster.AddMember("domain", smithyprelude.String)
-
-	CloudAutonomousVmCluster_exadataStorageInTBsLowestScaledValue = CloudAutonomousVmCluster.AddMember("exadataStorageInTBsLowestScaledValue", smithyprelude.Double)
-
-	CloudAutonomousVmCluster_hostname = CloudAutonomousVmCluster.AddMember("hostname", smithyprelude.String)
-
-	CloudAutonomousVmCluster_ocid = CloudAutonomousVmCluster.AddMember("ocid", smithyprelude.String)
-
-	CloudAutonomousVmCluster_ociUrl = CloudAutonomousVmCluster.AddMember("ociUrl", smithyprelude.String)
-
-	CloudAutonomousVmCluster_isMtlsEnabledVmCluster = CloudAutonomousVmCluster.AddMember("isMtlsEnabledVmCluster", smithyprelude.Boolean)
-
-	CloudAutonomousVmCluster_licenseModel = CloudAutonomousVmCluster.AddMember("licenseModel", LicenseModel)
-
-	CloudAutonomousVmCluster_maintenanceWindow = CloudAutonomousVmCluster.AddMember("maintenanceWindow", MaintenanceWindow)
-
-	CloudAutonomousVmCluster_maxAcdsLowestScaledValue = CloudAutonomousVmCluster.AddMember("maxAcdsLowestScaledValue", smithyprelude.Integer)
-
-	CloudAutonomousVmCluster_memoryPerOracleComputeUnitInGBs = CloudAutonomousVmCluster.AddMember("memoryPerOracleComputeUnitInGBs", smithyprelude.Integer)
-
-	CloudAutonomousVmCluster_memorySizeInGBs = CloudAutonomousVmCluster.AddMember("memorySizeInGBs", smithyprelude.Integer)
-
-	CloudAutonomousVmCluster_nodeCount = CloudAutonomousVmCluster.AddMember("nodeCount", smithyprelude.Integer)
-
-	CloudAutonomousVmCluster_nonProvisionableAutonomousContainerDatabases = CloudAutonomousVmCluster.AddMember("nonProvisionableAutonomousContainerDatabases", smithyprelude.Integer)
-
-	CloudAutonomousVmCluster_provisionableAutonomousContainerDatabases = CloudAutonomousVmCluster.AddMember("provisionableAutonomousContainerDatabases", smithyprelude.Integer)
-
-	CloudAutonomousVmCluster_provisionedAutonomousContainerDatabases = CloudAutonomousVmCluster.AddMember("provisionedAutonomousContainerDatabases", smithyprelude.Integer)
-
-	CloudAutonomousVmCluster_provisionedCpus = CloudAutonomousVmCluster.AddMember("provisionedCpus", smithyprelude.Float)
-
-	CloudAutonomousVmCluster_reclaimableCpus = CloudAutonomousVmCluster.AddMember("reclaimableCpus", smithyprelude.Float)
-
-	CloudAutonomousVmCluster_reservedCpus = CloudAutonomousVmCluster.AddMember("reservedCpus", smithyprelude.Float)
-
-	CloudAutonomousVmCluster_scanListenerPortNonTls = CloudAutonomousVmCluster.AddMember("scanListenerPortNonTls", smithyprelude.Integer)
-
-	CloudAutonomousVmCluster_scanListenerPortTls = CloudAutonomousVmCluster.AddMember("scanListenerPortTls", smithyprelude.Integer)
-
-	CloudAutonomousVmCluster_shape = CloudAutonomousVmCluster.AddMember("shape", smithyprelude.String)
-
-	CloudAutonomousVmCluster_createdAt = CloudAutonomousVmCluster.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	CloudAutonomousVmCluster_timeDatabaseSslCertificateExpires = CloudAutonomousVmCluster.AddMember("timeDatabaseSslCertificateExpires", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	CloudAutonomousVmCluster_timeOrdsCertificateExpires = CloudAutonomousVmCluster.AddMember("timeOrdsCertificateExpires", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	CloudAutonomousVmCluster_timeZone = CloudAutonomousVmCluster.AddMember("timeZone", smithyprelude.String)
-
-	CloudAutonomousVmCluster_totalContainerDatabases = CloudAutonomousVmCluster.AddMember("totalContainerDatabases", smithyprelude.Integer)
-
-	CloudAutonomousVmCluster_iamRoles = CloudAutonomousVmCluster.AddMember("iamRoles", _IamRoleList)
-
-	CloudAutonomousVmClusterSummary_cloudAutonomousVmClusterId = CloudAutonomousVmClusterSummary.AddMember("cloudAutonomousVmClusterId", _ResourceId)
-
-	CloudAutonomousVmClusterSummary_cloudAutonomousVmClusterArn = CloudAutonomousVmClusterSummary.AddMember("cloudAutonomousVmClusterArn", smithyprelude.String)
-
-	CloudAutonomousVmClusterSummary_odbNetworkId = CloudAutonomousVmClusterSummary.AddMember("odbNetworkId", _ResourceIdOrArn)
-
-	CloudAutonomousVmClusterSummary_odbNetworkArn = CloudAutonomousVmClusterSummary.AddMember("odbNetworkArn", _ResourceArn)
-
-	CloudAutonomousVmClusterSummary_ociResourceAnchorName = CloudAutonomousVmClusterSummary.AddMember("ociResourceAnchorName", smithyprelude.String)
-
-	CloudAutonomousVmClusterSummary_percentProgress = CloudAutonomousVmClusterSummary.AddMember("percentProgress", smithyprelude.Float)
-
-	CloudAutonomousVmClusterSummary_displayName = CloudAutonomousVmClusterSummary.AddMember("displayName", _ResourceDisplayName)
-
-	CloudAutonomousVmClusterSummary_status = CloudAutonomousVmClusterSummary.AddMember("status", ResourceStatus)
-
-	CloudAutonomousVmClusterSummary_statusReason = CloudAutonomousVmClusterSummary.AddMember("statusReason", smithyprelude.String)
-
-	CloudAutonomousVmClusterSummary_cloudExadataInfrastructureId = CloudAutonomousVmClusterSummary.AddMember("cloudExadataInfrastructureId", _ResourceIdOrArn)
-
-	CloudAutonomousVmClusterSummary_cloudExadataInfrastructureArn = CloudAutonomousVmClusterSummary.AddMember("cloudExadataInfrastructureArn", _ResourceArn)
-
-	CloudAutonomousVmClusterSummary_autonomousDataStoragePercentage = CloudAutonomousVmClusterSummary.AddMember("autonomousDataStoragePercentage", smithyprelude.Float)
-
-	CloudAutonomousVmClusterSummary_autonomousDataStorageSizeInTBs = CloudAutonomousVmClusterSummary.AddMember("autonomousDataStorageSizeInTBs", smithyprelude.Double)
-
-	CloudAutonomousVmClusterSummary_availableAutonomousDataStorageSizeInTBs = CloudAutonomousVmClusterSummary.AddMember("availableAutonomousDataStorageSizeInTBs", smithyprelude.Double)
-
-	CloudAutonomousVmClusterSummary_availableContainerDatabases = CloudAutonomousVmClusterSummary.AddMember("availableContainerDatabases", smithyprelude.Integer)
-
-	CloudAutonomousVmClusterSummary_availableCpus = CloudAutonomousVmClusterSummary.AddMember("availableCpus", smithyprelude.Float)
-
-	CloudAutonomousVmClusterSummary_computeModel = CloudAutonomousVmClusterSummary.AddMember("computeModel", ComputeModel)
-
-	CloudAutonomousVmClusterSummary_cpuCoreCount = CloudAutonomousVmClusterSummary.AddMember("cpuCoreCount", smithyprelude.Integer)
-
-	CloudAutonomousVmClusterSummary_cpuCoreCountPerNode = CloudAutonomousVmClusterSummary.AddMember("cpuCoreCountPerNode", smithyprelude.Integer)
-
-	CloudAutonomousVmClusterSummary_cpuPercentage = CloudAutonomousVmClusterSummary.AddMember("cpuPercentage", smithyprelude.Float)
-
-	CloudAutonomousVmClusterSummary_dataStorageSizeInGBs = CloudAutonomousVmClusterSummary.AddMember("dataStorageSizeInGBs", smithyprelude.Double)
-
-	CloudAutonomousVmClusterSummary_dataStorageSizeInTBs = CloudAutonomousVmClusterSummary.AddMember("dataStorageSizeInTBs", smithyprelude.Double)
-
-	CloudAutonomousVmClusterSummary_dbNodeStorageSizeInGBs = CloudAutonomousVmClusterSummary.AddMember("dbNodeStorageSizeInGBs", smithyprelude.Integer)
-
-	CloudAutonomousVmClusterSummary_dbServers = CloudAutonomousVmClusterSummary.AddMember("dbServers", _StringList)
-
-	CloudAutonomousVmClusterSummary_description = CloudAutonomousVmClusterSummary.AddMember("description", smithyprelude.String)
-
-	CloudAutonomousVmClusterSummary_domain = CloudAutonomousVmClusterSummary.AddMember("domain", smithyprelude.String)
-
-	CloudAutonomousVmClusterSummary_exadataStorageInTBsLowestScaledValue = CloudAutonomousVmClusterSummary.AddMember("exadataStorageInTBsLowestScaledValue", smithyprelude.Double)
-
-	CloudAutonomousVmClusterSummary_hostname = CloudAutonomousVmClusterSummary.AddMember("hostname", smithyprelude.String)
-
-	CloudAutonomousVmClusterSummary_ocid = CloudAutonomousVmClusterSummary.AddMember("ocid", smithyprelude.String)
-
-	CloudAutonomousVmClusterSummary_ociUrl = CloudAutonomousVmClusterSummary.AddMember("ociUrl", smithyprelude.String)
-
-	CloudAutonomousVmClusterSummary_isMtlsEnabledVmCluster = CloudAutonomousVmClusterSummary.AddMember("isMtlsEnabledVmCluster", smithyprelude.Boolean)
-
-	CloudAutonomousVmClusterSummary_licenseModel = CloudAutonomousVmClusterSummary.AddMember("licenseModel", LicenseModel)
-
-	CloudAutonomousVmClusterSummary_maintenanceWindow = CloudAutonomousVmClusterSummary.AddMember("maintenanceWindow", MaintenanceWindow)
-
-	CloudAutonomousVmClusterSummary_maxAcdsLowestScaledValue = CloudAutonomousVmClusterSummary.AddMember("maxAcdsLowestScaledValue", smithyprelude.Integer)
-
-	CloudAutonomousVmClusterSummary_memoryPerOracleComputeUnitInGBs = CloudAutonomousVmClusterSummary.AddMember("memoryPerOracleComputeUnitInGBs", smithyprelude.Integer)
-
-	CloudAutonomousVmClusterSummary_memorySizeInGBs = CloudAutonomousVmClusterSummary.AddMember("memorySizeInGBs", smithyprelude.Integer)
-
-	CloudAutonomousVmClusterSummary_nodeCount = CloudAutonomousVmClusterSummary.AddMember("nodeCount", smithyprelude.Integer)
-
-	CloudAutonomousVmClusterSummary_nonProvisionableAutonomousContainerDatabases = CloudAutonomousVmClusterSummary.AddMember("nonProvisionableAutonomousContainerDatabases", smithyprelude.Integer)
-
-	CloudAutonomousVmClusterSummary_provisionableAutonomousContainerDatabases = CloudAutonomousVmClusterSummary.AddMember("provisionableAutonomousContainerDatabases", smithyprelude.Integer)
-
-	CloudAutonomousVmClusterSummary_provisionedAutonomousContainerDatabases = CloudAutonomousVmClusterSummary.AddMember("provisionedAutonomousContainerDatabases", smithyprelude.Integer)
-
-	CloudAutonomousVmClusterSummary_provisionedCpus = CloudAutonomousVmClusterSummary.AddMember("provisionedCpus", smithyprelude.Float)
-
-	CloudAutonomousVmClusterSummary_reclaimableCpus = CloudAutonomousVmClusterSummary.AddMember("reclaimableCpus", smithyprelude.Float)
-
-	CloudAutonomousVmClusterSummary_reservedCpus = CloudAutonomousVmClusterSummary.AddMember("reservedCpus", smithyprelude.Float)
-
-	CloudAutonomousVmClusterSummary_scanListenerPortNonTls = CloudAutonomousVmClusterSummary.AddMember("scanListenerPortNonTls", smithyprelude.Integer)
-
-	CloudAutonomousVmClusterSummary_scanListenerPortTls = CloudAutonomousVmClusterSummary.AddMember("scanListenerPortTls", smithyprelude.Integer)
-
-	CloudAutonomousVmClusterSummary_shape = CloudAutonomousVmClusterSummary.AddMember("shape", smithyprelude.String)
-
-	CloudAutonomousVmClusterSummary_createdAt = CloudAutonomousVmClusterSummary.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	CloudAutonomousVmClusterSummary_timeDatabaseSslCertificateExpires = CloudAutonomousVmClusterSummary.AddMember("timeDatabaseSslCertificateExpires", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	CloudAutonomousVmClusterSummary_timeOrdsCertificateExpires = CloudAutonomousVmClusterSummary.AddMember("timeOrdsCertificateExpires", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	CloudAutonomousVmClusterSummary_timeZone = CloudAutonomousVmClusterSummary.AddMember("timeZone", smithyprelude.String)
-
-	CloudAutonomousVmClusterSummary_totalContainerDatabases = CloudAutonomousVmClusterSummary.AddMember("totalContainerDatabases", smithyprelude.Integer)
-
-	CloudAutonomousVmClusterSummary_iamRoles = CloudAutonomousVmClusterSummary.AddMember("iamRoles", _IamRoleList)
-
-	_CloudAutonomousVmClusterList_member = _CloudAutonomousVmClusterList.AddMember("member", CloudAutonomousVmClusterSummary)
-
-	CloudAutonomousVmClusterResourceDetails_cloudAutonomousVmClusterId = CloudAutonomousVmClusterResourceDetails.AddMember("cloudAutonomousVmClusterId", _ResourceId)
-
-	CloudAutonomousVmClusterResourceDetails_unallocatedAdbStorageInTBs = CloudAutonomousVmClusterResourceDetails.AddMember("unallocatedAdbStorageInTBs", smithyprelude.Double)
-
-	_CloudAutonomousVmClusterResourceDetailsList_member = _CloudAutonomousVmClusterResourceDetailsList.AddMember("member", CloudAutonomousVmClusterResourceDetails)
-
-	CloudExadataInfrastructure_cloudExadataInfrastructureId = CloudExadataInfrastructure.AddMember("cloudExadataInfrastructureId", _ResourceIdOrArn)
-
-	CloudExadataInfrastructure_displayName = CloudExadataInfrastructure.AddMember("displayName", smithyprelude.String)
-
-	CloudExadataInfrastructure_status = CloudExadataInfrastructure.AddMember("status", ResourceStatus)
-
-	CloudExadataInfrastructure_statusReason = CloudExadataInfrastructure.AddMember("statusReason", smithyprelude.String)
-
-	CloudExadataInfrastructure_cloudExadataInfrastructureArn = CloudExadataInfrastructure.AddMember("cloudExadataInfrastructureArn", smithyprelude.String)
-
-	CloudExadataInfrastructure_activatedStorageCount = CloudExadataInfrastructure.AddMember("activatedStorageCount", smithyprelude.Integer)
-
-	CloudExadataInfrastructure_additionalStorageCount = CloudExadataInfrastructure.AddMember("additionalStorageCount", smithyprelude.Integer)
-
-	CloudExadataInfrastructure_availableStorageSizeInGBs = CloudExadataInfrastructure.AddMember("availableStorageSizeInGBs", smithyprelude.Integer)
-
-	CloudExadataInfrastructure_availabilityZone = CloudExadataInfrastructure.AddMember("availabilityZone", smithyprelude.String)
-
-	CloudExadataInfrastructure_availabilityZoneId = CloudExadataInfrastructure.AddMember("availabilityZoneId", smithyprelude.String)
-
-	CloudExadataInfrastructure_computeCount = CloudExadataInfrastructure.AddMember("computeCount", smithyprelude.Integer)
-
-	CloudExadataInfrastructure_cpuCount = CloudExadataInfrastructure.AddMember("cpuCount", smithyprelude.Integer)
-
-	CloudExadataInfrastructure_customerContactsToSendToOCI = CloudExadataInfrastructure.AddMember("customerContactsToSendToOCI", _CustomerContacts)
-
-	CloudExadataInfrastructure_dataStorageSizeInTBs = CloudExadataInfrastructure.AddMember("dataStorageSizeInTBs", smithyprelude.Double)
-
-	CloudExadataInfrastructure_dbNodeStorageSizeInGBs = CloudExadataInfrastructure.AddMember("dbNodeStorageSizeInGBs", smithyprelude.Integer)
-
-	CloudExadataInfrastructure_dbServerVersion = CloudExadataInfrastructure.AddMember("dbServerVersion", smithyprelude.String)
-
-	CloudExadataInfrastructure_lastMaintenanceRunId = CloudExadataInfrastructure.AddMember("lastMaintenanceRunId", smithyprelude.String)
-
-	CloudExadataInfrastructure_maintenanceWindow = CloudExadataInfrastructure.AddMember("maintenanceWindow", MaintenanceWindow)
-
-	CloudExadataInfrastructure_maxCpuCount = CloudExadataInfrastructure.AddMember("maxCpuCount", smithyprelude.Integer)
-
-	CloudExadataInfrastructure_maxDataStorageInTBs = CloudExadataInfrastructure.AddMember("maxDataStorageInTBs", smithyprelude.Double)
-
-	CloudExadataInfrastructure_maxDbNodeStorageSizeInGBs = CloudExadataInfrastructure.AddMember("maxDbNodeStorageSizeInGBs", smithyprelude.Integer)
-
-	CloudExadataInfrastructure_maxMemoryInGBs = CloudExadataInfrastructure.AddMember("maxMemoryInGBs", smithyprelude.Integer)
-
-	CloudExadataInfrastructure_memorySizeInGBs = CloudExadataInfrastructure.AddMember("memorySizeInGBs", smithyprelude.Integer)
-
-	CloudExadataInfrastructure_monthlyDbServerVersion = CloudExadataInfrastructure.AddMember("monthlyDbServerVersion", smithyprelude.String)
-
-	CloudExadataInfrastructure_monthlyStorageServerVersion = CloudExadataInfrastructure.AddMember("monthlyStorageServerVersion", smithyprelude.String)
-
-	CloudExadataInfrastructure_nextMaintenanceRunId = CloudExadataInfrastructure.AddMember("nextMaintenanceRunId", smithyprelude.String)
-
-	CloudExadataInfrastructure_ociResourceAnchorName = CloudExadataInfrastructure.AddMember("ociResourceAnchorName", smithyprelude.String)
-
-	CloudExadataInfrastructure_ociUrl = CloudExadataInfrastructure.AddMember("ociUrl", smithyprelude.String)
-
-	CloudExadataInfrastructure_ocid = CloudExadataInfrastructure.AddMember("ocid", smithyprelude.String)
-
-	CloudExadataInfrastructure_shape = CloudExadataInfrastructure.AddMember("shape", smithyprelude.String)
-
-	CloudExadataInfrastructure_storageCount = CloudExadataInfrastructure.AddMember("storageCount", smithyprelude.Integer)
-
-	CloudExadataInfrastructure_storageServerVersion = CloudExadataInfrastructure.AddMember("storageServerVersion", smithyprelude.String)
-
-	CloudExadataInfrastructure_createdAt = CloudExadataInfrastructure.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	CloudExadataInfrastructure_totalStorageSizeInGBs = CloudExadataInfrastructure.AddMember("totalStorageSizeInGBs", smithyprelude.Integer)
-
-	CloudExadataInfrastructure_percentProgress = CloudExadataInfrastructure.AddMember("percentProgress", smithyprelude.Float)
-
-	CloudExadataInfrastructure_databaseServerType = CloudExadataInfrastructure.AddMember("databaseServerType", smithyprelude.String)
-
-	CloudExadataInfrastructure_storageServerType = CloudExadataInfrastructure.AddMember("storageServerType", smithyprelude.String)
-
-	CloudExadataInfrastructure_computeModel = CloudExadataInfrastructure.AddMember("computeModel", ComputeModel)
-
-	CloudExadataInfrastructureSummary_cloudExadataInfrastructureId = CloudExadataInfrastructureSummary.AddMember("cloudExadataInfrastructureId", _ResourceIdOrArn)
-
-	CloudExadataInfrastructureSummary_displayName = CloudExadataInfrastructureSummary.AddMember("displayName", smithyprelude.String)
-
-	CloudExadataInfrastructureSummary_status = CloudExadataInfrastructureSummary.AddMember("status", ResourceStatus)
-
-	CloudExadataInfrastructureSummary_statusReason = CloudExadataInfrastructureSummary.AddMember("statusReason", smithyprelude.String)
-
-	CloudExadataInfrastructureSummary_cloudExadataInfrastructureArn = CloudExadataInfrastructureSummary.AddMember("cloudExadataInfrastructureArn", smithyprelude.String)
-
-	CloudExadataInfrastructureSummary_activatedStorageCount = CloudExadataInfrastructureSummary.AddMember("activatedStorageCount", smithyprelude.Integer)
-
-	CloudExadataInfrastructureSummary_additionalStorageCount = CloudExadataInfrastructureSummary.AddMember("additionalStorageCount", smithyprelude.Integer)
-
-	CloudExadataInfrastructureSummary_availableStorageSizeInGBs = CloudExadataInfrastructureSummary.AddMember("availableStorageSizeInGBs", smithyprelude.Integer)
-
-	CloudExadataInfrastructureSummary_availabilityZone = CloudExadataInfrastructureSummary.AddMember("availabilityZone", smithyprelude.String)
-
-	CloudExadataInfrastructureSummary_availabilityZoneId = CloudExadataInfrastructureSummary.AddMember("availabilityZoneId", smithyprelude.String)
-
-	CloudExadataInfrastructureSummary_computeCount = CloudExadataInfrastructureSummary.AddMember("computeCount", smithyprelude.Integer)
-
-	CloudExadataInfrastructureSummary_cpuCount = CloudExadataInfrastructureSummary.AddMember("cpuCount", smithyprelude.Integer)
-
-	CloudExadataInfrastructureSummary_customerContactsToSendToOCI = CloudExadataInfrastructureSummary.AddMember("customerContactsToSendToOCI", _CustomerContacts)
-
-	CloudExadataInfrastructureSummary_dataStorageSizeInTBs = CloudExadataInfrastructureSummary.AddMember("dataStorageSizeInTBs", smithyprelude.Double)
-
-	CloudExadataInfrastructureSummary_dbNodeStorageSizeInGBs = CloudExadataInfrastructureSummary.AddMember("dbNodeStorageSizeInGBs", smithyprelude.Integer)
-
-	CloudExadataInfrastructureSummary_dbServerVersion = CloudExadataInfrastructureSummary.AddMember("dbServerVersion", smithyprelude.String)
-
-	CloudExadataInfrastructureSummary_lastMaintenanceRunId = CloudExadataInfrastructureSummary.AddMember("lastMaintenanceRunId", smithyprelude.String)
-
-	CloudExadataInfrastructureSummary_maintenanceWindow = CloudExadataInfrastructureSummary.AddMember("maintenanceWindow", MaintenanceWindow)
-
-	CloudExadataInfrastructureSummary_maxCpuCount = CloudExadataInfrastructureSummary.AddMember("maxCpuCount", smithyprelude.Integer)
-
-	CloudExadataInfrastructureSummary_maxDataStorageInTBs = CloudExadataInfrastructureSummary.AddMember("maxDataStorageInTBs", smithyprelude.Double)
-
-	CloudExadataInfrastructureSummary_maxDbNodeStorageSizeInGBs = CloudExadataInfrastructureSummary.AddMember("maxDbNodeStorageSizeInGBs", smithyprelude.Integer)
-
-	CloudExadataInfrastructureSummary_maxMemoryInGBs = CloudExadataInfrastructureSummary.AddMember("maxMemoryInGBs", smithyprelude.Integer)
-
-	CloudExadataInfrastructureSummary_memorySizeInGBs = CloudExadataInfrastructureSummary.AddMember("memorySizeInGBs", smithyprelude.Integer)
-
-	CloudExadataInfrastructureSummary_monthlyDbServerVersion = CloudExadataInfrastructureSummary.AddMember("monthlyDbServerVersion", smithyprelude.String)
-
-	CloudExadataInfrastructureSummary_monthlyStorageServerVersion = CloudExadataInfrastructureSummary.AddMember("monthlyStorageServerVersion", smithyprelude.String)
-
-	CloudExadataInfrastructureSummary_nextMaintenanceRunId = CloudExadataInfrastructureSummary.AddMember("nextMaintenanceRunId", smithyprelude.String)
-
-	CloudExadataInfrastructureSummary_ociResourceAnchorName = CloudExadataInfrastructureSummary.AddMember("ociResourceAnchorName", smithyprelude.String)
-
-	CloudExadataInfrastructureSummary_ociUrl = CloudExadataInfrastructureSummary.AddMember("ociUrl", smithyprelude.String)
-
-	CloudExadataInfrastructureSummary_ocid = CloudExadataInfrastructureSummary.AddMember("ocid", smithyprelude.String)
-
-	CloudExadataInfrastructureSummary_shape = CloudExadataInfrastructureSummary.AddMember("shape", smithyprelude.String)
-
-	CloudExadataInfrastructureSummary_storageCount = CloudExadataInfrastructureSummary.AddMember("storageCount", smithyprelude.Integer)
-
-	CloudExadataInfrastructureSummary_storageServerVersion = CloudExadataInfrastructureSummary.AddMember("storageServerVersion", smithyprelude.String)
-
-	CloudExadataInfrastructureSummary_createdAt = CloudExadataInfrastructureSummary.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	CloudExadataInfrastructureSummary_totalStorageSizeInGBs = CloudExadataInfrastructureSummary.AddMember("totalStorageSizeInGBs", smithyprelude.Integer)
-
-	CloudExadataInfrastructureSummary_percentProgress = CloudExadataInfrastructureSummary.AddMember("percentProgress", smithyprelude.Float)
-
-	CloudExadataInfrastructureSummary_databaseServerType = CloudExadataInfrastructureSummary.AddMember("databaseServerType", smithyprelude.String)
-
-	CloudExadataInfrastructureSummary_storageServerType = CloudExadataInfrastructureSummary.AddMember("storageServerType", smithyprelude.String)
-
-	CloudExadataInfrastructureSummary_computeModel = CloudExadataInfrastructureSummary.AddMember("computeModel", ComputeModel)
-
-	_CloudExadataInfrastructureList_member = _CloudExadataInfrastructureList.AddMember("member", CloudExadataInfrastructureSummary)
-
-	CloudExadataInfrastructureUnallocatedResources_cloudAutonomousVmClusters = CloudExadataInfrastructureUnallocatedResources.AddMember("cloudAutonomousVmClusters", _CloudAutonomousVmClusterResourceDetailsList)
-
-	CloudExadataInfrastructureUnallocatedResources_cloudExadataInfrastructureDisplayName = CloudExadataInfrastructureUnallocatedResources.AddMember("cloudExadataInfrastructureDisplayName", smithyprelude.String)
-
-	CloudExadataInfrastructureUnallocatedResources_exadataStorageInTBs = CloudExadataInfrastructureUnallocatedResources.AddMember("exadataStorageInTBs", smithyprelude.Double)
-
-	CloudExadataInfrastructureUnallocatedResources_cloudExadataInfrastructureId = CloudExadataInfrastructureUnallocatedResources.AddMember("cloudExadataInfrastructureId", _ResourceIdOrArn)
-
-	CloudExadataInfrastructureUnallocatedResources_localStorageInGBs = CloudExadataInfrastructureUnallocatedResources.AddMember("localStorageInGBs", smithyprelude.Integer)
-
-	CloudExadataInfrastructureUnallocatedResources_memoryInGBs = CloudExadataInfrastructureUnallocatedResources.AddMember("memoryInGBs", smithyprelude.Integer)
-
-	CloudExadataInfrastructureUnallocatedResources_ocpus = CloudExadataInfrastructureUnallocatedResources.AddMember("ocpus", smithyprelude.Integer)
-
-	DataCollectionOptions_isDiagnosticsEventsEnabled = DataCollectionOptions.AddMember("isDiagnosticsEventsEnabled", smithyprelude.Boolean)
-
-	DataCollectionOptions_isHealthMonitoringEnabled = DataCollectionOptions.AddMember("isHealthMonitoringEnabled", smithyprelude.Boolean)
-
-	DataCollectionOptions_isIncidentLogsEnabled = DataCollectionOptions.AddMember("isIncidentLogsEnabled", smithyprelude.Boolean)
-
-	DiskRedundancy_HIGH = DiskRedundancy.AddMember("HIGH", smithyprelude.Unit)
-
-	DiskRedundancy_NORMAL = DiskRedundancy.AddMember("NORMAL", smithyprelude.Unit)
-
-	DbIormConfig_dbName = DbIormConfig.AddMember("dbName", smithyprelude.String)
-
-	DbIormConfig_flashCacheLimit = DbIormConfig.AddMember("flashCacheLimit", smithyprelude.String)
-
-	DbIormConfig_share = DbIormConfig.AddMember("share", smithyprelude.Integer)
-
-	_DbIormConfigList_member = _DbIormConfigList.AddMember("member", DbIormConfig)
-
-	IormLifecycleState_BOOTSTRAPPING = IormLifecycleState.AddMember("BOOTSTRAPPING", smithyprelude.Unit)
-
-	IormLifecycleState_DISABLED = IormLifecycleState.AddMember("DISABLED", smithyprelude.Unit)
-
-	IormLifecycleState_ENABLED = IormLifecycleState.AddMember("ENABLED", smithyprelude.Unit)
-
-	IormLifecycleState_FAILED = IormLifecycleState.AddMember("FAILED", smithyprelude.Unit)
-
-	IormLifecycleState_UPDATING = IormLifecycleState.AddMember("UPDATING", smithyprelude.Unit)
-
-	Objective_AUTO = Objective.AddMember("AUTO", smithyprelude.Unit)
-
-	Objective_BALANCED = Objective.AddMember("BALANCED", smithyprelude.Unit)
-
-	Objective_BASIC = Objective.AddMember("BASIC", smithyprelude.Unit)
-
-	Objective_HIGH_THROUGHPUT = Objective.AddMember("HIGH_THROUGHPUT", smithyprelude.Unit)
-
-	Objective_LOW_LATENCY = Objective.AddMember("LOW_LATENCY", smithyprelude.Unit)
-
-	ExadataIormConfig_dbPlans = ExadataIormConfig.AddMember("dbPlans", _DbIormConfigList)
-
-	ExadataIormConfig_lifecycleDetails = ExadataIormConfig.AddMember("lifecycleDetails", smithyprelude.String)
-
-	ExadataIormConfig_lifecycleState = ExadataIormConfig.AddMember("lifecycleState", IormLifecycleState)
-
-	ExadataIormConfig_objective = ExadataIormConfig.AddMember("objective", Objective)
-
-	_SensitiveStringList_member = _SensitiveStringList.AddMember("member", _SensitiveString)
-
-	CloudVmCluster_cloudVmClusterId = CloudVmCluster.AddMember("cloudVmClusterId", _ResourceId)
-
-	CloudVmCluster_displayName = CloudVmCluster.AddMember("displayName", smithyprelude.String)
-
-	CloudVmCluster_status = CloudVmCluster.AddMember("status", ResourceStatus)
-
-	CloudVmCluster_statusReason = CloudVmCluster.AddMember("statusReason", smithyprelude.String)
-
-	CloudVmCluster_cloudVmClusterArn = CloudVmCluster.AddMember("cloudVmClusterArn", smithyprelude.String)
-
-	CloudVmCluster_cloudExadataInfrastructureId = CloudVmCluster.AddMember("cloudExadataInfrastructureId", smithyprelude.String)
-
-	CloudVmCluster_cloudExadataInfrastructureArn = CloudVmCluster.AddMember("cloudExadataInfrastructureArn", _ResourceArn)
-
-	CloudVmCluster_clusterName = CloudVmCluster.AddMember("clusterName", smithyprelude.String)
-
-	CloudVmCluster_cpuCoreCount = CloudVmCluster.AddMember("cpuCoreCount", smithyprelude.Integer)
-
-	CloudVmCluster_dataCollectionOptions = CloudVmCluster.AddMember("dataCollectionOptions", DataCollectionOptions)
-
-	CloudVmCluster_dataStorageSizeInTBs = CloudVmCluster.AddMember("dataStorageSizeInTBs", smithyprelude.Double)
-
-	CloudVmCluster_dbNodeStorageSizeInGBs = CloudVmCluster.AddMember("dbNodeStorageSizeInGBs", smithyprelude.Integer)
-
-	CloudVmCluster_dbServers = CloudVmCluster.AddMember("dbServers", _StringList)
-
-	CloudVmCluster_diskRedundancy = CloudVmCluster.AddMember("diskRedundancy", DiskRedundancy)
-
-	CloudVmCluster_giVersion = CloudVmCluster.AddMember("giVersion", smithyprelude.String)
-
-	CloudVmCluster_hostname = CloudVmCluster.AddMember("hostname", smithyprelude.String)
-
-	CloudVmCluster_iormConfigCache = CloudVmCluster.AddMember("iormConfigCache", ExadataIormConfig)
-
-	CloudVmCluster_isLocalBackupEnabled = CloudVmCluster.AddMember("isLocalBackupEnabled", smithyprelude.Boolean)
-
-	CloudVmCluster_isSparseDiskgroupEnabled = CloudVmCluster.AddMember("isSparseDiskgroupEnabled", smithyprelude.Boolean)
-
-	CloudVmCluster_lastUpdateHistoryEntryId = CloudVmCluster.AddMember("lastUpdateHistoryEntryId", smithyprelude.String)
-
-	CloudVmCluster_licenseModel = CloudVmCluster.AddMember("licenseModel", LicenseModel)
-
-	CloudVmCluster_listenerPort = CloudVmCluster.AddMember("listenerPort", smithyprelude.Integer)
-
-	CloudVmCluster_memorySizeInGBs = CloudVmCluster.AddMember("memorySizeInGBs", smithyprelude.Integer)
-
-	CloudVmCluster_nodeCount = CloudVmCluster.AddMember("nodeCount", smithyprelude.Integer)
-
-	CloudVmCluster_ocid = CloudVmCluster.AddMember("ocid", smithyprelude.String)
-
-	CloudVmCluster_ociResourceAnchorName = CloudVmCluster.AddMember("ociResourceAnchorName", smithyprelude.String)
-
-	CloudVmCluster_ociUrl = CloudVmCluster.AddMember("ociUrl", smithyprelude.String)
-
-	CloudVmCluster_domain = CloudVmCluster.AddMember("domain", smithyprelude.String)
-
-	CloudVmCluster_scanDnsName = CloudVmCluster.AddMember("scanDnsName", smithyprelude.String)
-
-	CloudVmCluster_scanDnsRecordId = CloudVmCluster.AddMember("scanDnsRecordId", smithyprelude.String)
-
-	CloudVmCluster_scanIpIds = CloudVmCluster.AddMember("scanIpIds", _StringList)
-
-	CloudVmCluster_shape = CloudVmCluster.AddMember("shape", smithyprelude.String)
-
-	CloudVmCluster_sshPublicKeys = CloudVmCluster.AddMember("sshPublicKeys", _SensitiveStringList)
-
-	CloudVmCluster_storageSizeInGBs = CloudVmCluster.AddMember("storageSizeInGBs", smithyprelude.Integer)
-
-	CloudVmCluster_systemVersion = CloudVmCluster.AddMember("systemVersion", smithyprelude.String)
-
-	CloudVmCluster_createdAt = CloudVmCluster.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	CloudVmCluster_timeZone = CloudVmCluster.AddMember("timeZone", smithyprelude.String)
-
-	CloudVmCluster_vipIds = CloudVmCluster.AddMember("vipIds", _StringList)
-
-	CloudVmCluster_odbNetworkId = CloudVmCluster.AddMember("odbNetworkId", _ResourceIdOrArn)
-
-	CloudVmCluster_odbNetworkArn = CloudVmCluster.AddMember("odbNetworkArn", _ResourceArn)
-
-	CloudVmCluster_percentProgress = CloudVmCluster.AddMember("percentProgress", smithyprelude.Float)
-
-	CloudVmCluster_computeModel = CloudVmCluster.AddMember("computeModel", ComputeModel)
-
-	CloudVmCluster_iamRoles = CloudVmCluster.AddMember("iamRoles", _IamRoleList)
-
-	CloudVmClusterSummary_cloudVmClusterId = CloudVmClusterSummary.AddMember("cloudVmClusterId", _ResourceId)
-
-	CloudVmClusterSummary_displayName = CloudVmClusterSummary.AddMember("displayName", smithyprelude.String)
-
-	CloudVmClusterSummary_status = CloudVmClusterSummary.AddMember("status", ResourceStatus)
-
-	CloudVmClusterSummary_statusReason = CloudVmClusterSummary.AddMember("statusReason", smithyprelude.String)
-
-	CloudVmClusterSummary_cloudVmClusterArn = CloudVmClusterSummary.AddMember("cloudVmClusterArn", smithyprelude.String)
-
-	CloudVmClusterSummary_cloudExadataInfrastructureId = CloudVmClusterSummary.AddMember("cloudExadataInfrastructureId", smithyprelude.String)
-
-	CloudVmClusterSummary_cloudExadataInfrastructureArn = CloudVmClusterSummary.AddMember("cloudExadataInfrastructureArn", _ResourceArn)
-
-	CloudVmClusterSummary_clusterName = CloudVmClusterSummary.AddMember("clusterName", smithyprelude.String)
-
-	CloudVmClusterSummary_cpuCoreCount = CloudVmClusterSummary.AddMember("cpuCoreCount", smithyprelude.Integer)
-
-	CloudVmClusterSummary_dataCollectionOptions = CloudVmClusterSummary.AddMember("dataCollectionOptions", DataCollectionOptions)
-
-	CloudVmClusterSummary_dataStorageSizeInTBs = CloudVmClusterSummary.AddMember("dataStorageSizeInTBs", smithyprelude.Double)
-
-	CloudVmClusterSummary_dbNodeStorageSizeInGBs = CloudVmClusterSummary.AddMember("dbNodeStorageSizeInGBs", smithyprelude.Integer)
-
-	CloudVmClusterSummary_dbServers = CloudVmClusterSummary.AddMember("dbServers", _StringList)
-
-	CloudVmClusterSummary_diskRedundancy = CloudVmClusterSummary.AddMember("diskRedundancy", DiskRedundancy)
-
-	CloudVmClusterSummary_giVersion = CloudVmClusterSummary.AddMember("giVersion", smithyprelude.String)
-
-	CloudVmClusterSummary_hostname = CloudVmClusterSummary.AddMember("hostname", smithyprelude.String)
-
-	CloudVmClusterSummary_iormConfigCache = CloudVmClusterSummary.AddMember("iormConfigCache", ExadataIormConfig)
-
-	CloudVmClusterSummary_isLocalBackupEnabled = CloudVmClusterSummary.AddMember("isLocalBackupEnabled", smithyprelude.Boolean)
-
-	CloudVmClusterSummary_isSparseDiskgroupEnabled = CloudVmClusterSummary.AddMember("isSparseDiskgroupEnabled", smithyprelude.Boolean)
-
-	CloudVmClusterSummary_lastUpdateHistoryEntryId = CloudVmClusterSummary.AddMember("lastUpdateHistoryEntryId", smithyprelude.String)
-
-	CloudVmClusterSummary_licenseModel = CloudVmClusterSummary.AddMember("licenseModel", LicenseModel)
-
-	CloudVmClusterSummary_listenerPort = CloudVmClusterSummary.AddMember("listenerPort", smithyprelude.Integer)
-
-	CloudVmClusterSummary_memorySizeInGBs = CloudVmClusterSummary.AddMember("memorySizeInGBs", smithyprelude.Integer)
-
-	CloudVmClusterSummary_nodeCount = CloudVmClusterSummary.AddMember("nodeCount", smithyprelude.Integer)
-
-	CloudVmClusterSummary_ocid = CloudVmClusterSummary.AddMember("ocid", smithyprelude.String)
-
-	CloudVmClusterSummary_ociResourceAnchorName = CloudVmClusterSummary.AddMember("ociResourceAnchorName", smithyprelude.String)
-
-	CloudVmClusterSummary_ociUrl = CloudVmClusterSummary.AddMember("ociUrl", smithyprelude.String)
-
-	CloudVmClusterSummary_domain = CloudVmClusterSummary.AddMember("domain", smithyprelude.String)
-
-	CloudVmClusterSummary_scanDnsName = CloudVmClusterSummary.AddMember("scanDnsName", smithyprelude.String)
-
-	CloudVmClusterSummary_scanDnsRecordId = CloudVmClusterSummary.AddMember("scanDnsRecordId", smithyprelude.String)
-
-	CloudVmClusterSummary_scanIpIds = CloudVmClusterSummary.AddMember("scanIpIds", _StringList)
-
-	CloudVmClusterSummary_shape = CloudVmClusterSummary.AddMember("shape", smithyprelude.String)
-
-	CloudVmClusterSummary_sshPublicKeys = CloudVmClusterSummary.AddMember("sshPublicKeys", _SensitiveStringList)
-
-	CloudVmClusterSummary_storageSizeInGBs = CloudVmClusterSummary.AddMember("storageSizeInGBs", smithyprelude.Integer)
-
-	CloudVmClusterSummary_systemVersion = CloudVmClusterSummary.AddMember("systemVersion", smithyprelude.String)
-
-	CloudVmClusterSummary_createdAt = CloudVmClusterSummary.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	CloudVmClusterSummary_timeZone = CloudVmClusterSummary.AddMember("timeZone", smithyprelude.String)
-
-	CloudVmClusterSummary_vipIds = CloudVmClusterSummary.AddMember("vipIds", _StringList)
-
-	CloudVmClusterSummary_odbNetworkId = CloudVmClusterSummary.AddMember("odbNetworkId", _ResourceIdOrArn)
-
-	CloudVmClusterSummary_odbNetworkArn = CloudVmClusterSummary.AddMember("odbNetworkArn", _ResourceArn)
-
-	CloudVmClusterSummary_percentProgress = CloudVmClusterSummary.AddMember("percentProgress", smithyprelude.Float)
-
-	CloudVmClusterSummary_computeModel = CloudVmClusterSummary.AddMember("computeModel", ComputeModel)
-
-	CloudVmClusterSummary_iamRoles = CloudVmClusterSummary.AddMember("iamRoles", _IamRoleList)
-
-	_CloudVmClusterList_member = _CloudVmClusterList.AddMember("member", CloudVmClusterSummary)
-
-	ConflictException_message = ConflictException.AddMember("message", smithyprelude.String)
-
-	ConflictException_resourceId = ConflictException.AddMember("resourceId", smithyprelude.String)
-
-	ConflictException_resourceType = ConflictException.AddMember("resourceType", smithyprelude.String)
-
-	CrossRegionDataGuardConfiguration_sourceAutonomousDatabaseArn = CrossRegionDataGuardConfiguration.AddMember("sourceAutonomousDatabaseArn", _Arn)
-
-	CrossRegionDisasterRecoveryConfiguration_sourceAutonomousDatabaseArn = CrossRegionDisasterRecoveryConfiguration.AddMember("sourceAutonomousDatabaseArn", _Arn)
-
-	CrossRegionDisasterRecoveryConfiguration_remoteDisasterRecoveryType = CrossRegionDisasterRecoveryConfiguration.AddMember("remoteDisasterRecoveryType", DisasterRecoveryType)
-
-	CrossRegionDisasterRecoveryConfiguration_isReplicateAutomaticBackups = CrossRegionDisasterRecoveryConfiguration.AddMember("isReplicateAutomaticBackups", smithyprelude.Boolean)
-
-	ManagedResourceStatus_ENABLED = ManagedResourceStatus.AddMember("ENABLED", smithyprelude.Unit)
-
-	ManagedResourceStatus_ENABLING = ManagedResourceStatus.AddMember("ENABLING", smithyprelude.Unit)
-
-	ManagedResourceStatus_DISABLED = ManagedResourceStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	ManagedResourceStatus_DISABLING = ManagedResourceStatus.AddMember("DISABLING", smithyprelude.Unit)
-
-	CrossRegionS3RestoreSourcesAccess_region = CrossRegionS3RestoreSourcesAccess.AddMember("region", smithyprelude.String)
-
-	CrossRegionS3RestoreSourcesAccess_ipv4Addresses = CrossRegionS3RestoreSourcesAccess.AddMember("ipv4Addresses", _StringList)
-
-	CrossRegionS3RestoreSourcesAccess_status = CrossRegionS3RestoreSourcesAccess.AddMember("status", ManagedResourceStatus)
-
-	_CrossRegionS3RestoreSourcesAccessList_member = _CrossRegionS3RestoreSourcesAccessList.AddMember("member", CrossRegionS3RestoreSourcesAccess)
-
-	DatabaseCloneConfiguration_sourceAutonomousDatabaseId = DatabaseCloneConfiguration.AddMember("sourceAutonomousDatabaseId", _ResourceIdOrArn)
-
-	DatabaseCloneConfiguration_cloneType = DatabaseCloneConfiguration.AddMember("cloneType", CloneType)
-
-	DbNodeResourceStatus_AVAILABLE = DbNodeResourceStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	DbNodeResourceStatus_FAILED = DbNodeResourceStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	DbNodeResourceStatus_PROVISIONING = DbNodeResourceStatus.AddMember("PROVISIONING", smithyprelude.Unit)
-
-	DbNodeResourceStatus_TERMINATED = DbNodeResourceStatus.AddMember("TERMINATED", smithyprelude.Unit)
-
-	DbNodeResourceStatus_TERMINATING = DbNodeResourceStatus.AddMember("TERMINATING", smithyprelude.Unit)
-
-	DbNodeResourceStatus_UPDATING = DbNodeResourceStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	DbNodeResourceStatus_STOPPING = DbNodeResourceStatus.AddMember("STOPPING", smithyprelude.Unit)
-
-	DbNodeResourceStatus_STOPPED = DbNodeResourceStatus.AddMember("STOPPED", smithyprelude.Unit)
-
-	DbNodeResourceStatus_STARTING = DbNodeResourceStatus.AddMember("STARTING", smithyprelude.Unit)
-
-	DbNodeMaintenanceType_VMDB_REBOOT_MIGRATION = DbNodeMaintenanceType.AddMember("VMDB_REBOOT_MIGRATION", smithyprelude.Unit)
-
-	DbNode_dbNodeId = DbNode.AddMember("dbNodeId", _ResourceId)
-
-	DbNode_dbNodeArn = DbNode.AddMember("dbNodeArn", _ResourceArn)
-
-	DbNode_status = DbNode.AddMember("status", DbNodeResourceStatus)
-
-	DbNode_statusReason = DbNode.AddMember("statusReason", smithyprelude.String)
-
-	DbNode_additionalDetails = DbNode.AddMember("additionalDetails", smithyprelude.String)
-
-	DbNode_backupIpId = DbNode.AddMember("backupIpId", smithyprelude.String)
-
-	DbNode_backupVnic2Id = DbNode.AddMember("backupVnic2Id", smithyprelude.String)
-
-	DbNode_backupVnicId = DbNode.AddMember("backupVnicId", smithyprelude.String)
-
-	DbNode_cpuCoreCount = DbNode.AddMember("cpuCoreCount", smithyprelude.Integer)
-
-	DbNode_dbNodeStorageSizeInGBs = DbNode.AddMember("dbNodeStorageSizeInGBs", smithyprelude.Integer)
-
-	DbNode_dbServerId = DbNode.AddMember("dbServerId", _ResourceId)
-
-	DbNode_dbSystemId = DbNode.AddMember("dbSystemId", smithyprelude.String)
-
-	DbNode_faultDomain = DbNode.AddMember("faultDomain", smithyprelude.String)
-
-	DbNode_hostIpId = DbNode.AddMember("hostIpId", smithyprelude.String)
-
-	DbNode_hostname = DbNode.AddMember("hostname", smithyprelude.String)
-
-	DbNode_ocid = DbNode.AddMember("ocid", smithyprelude.String)
-
-	DbNode_ociResourceAnchorName = DbNode.AddMember("ociResourceAnchorName", smithyprelude.String)
-
-	DbNode_maintenanceType = DbNode.AddMember("maintenanceType", DbNodeMaintenanceType)
-
-	DbNode_memorySizeInGBs = DbNode.AddMember("memorySizeInGBs", smithyprelude.Integer)
-
-	DbNode_softwareStorageSizeInGB = DbNode.AddMember("softwareStorageSizeInGB", smithyprelude.Integer)
-
-	DbNode_createdAt = DbNode.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	DbNode_timeMaintenanceWindowEnd = DbNode.AddMember("timeMaintenanceWindowEnd", smithyprelude.String)
-
-	DbNode_timeMaintenanceWindowStart = DbNode.AddMember("timeMaintenanceWindowStart", smithyprelude.String)
-
-	DbNode_totalCpuCoreCount = DbNode.AddMember("totalCpuCoreCount", smithyprelude.Integer)
-
-	DbNode_vnic2Id = DbNode.AddMember("vnic2Id", smithyprelude.String)
-
-	DbNode_vnicId = DbNode.AddMember("vnicId", smithyprelude.String)
-
-	DbNode_privateIpAddress = DbNode.AddMember("privateIpAddress", smithyprelude.String)
-
-	DbNode_floatingIpAddress = DbNode.AddMember("floatingIpAddress", smithyprelude.String)
-
-	DbNodeSummary_dbNodeId = DbNodeSummary.AddMember("dbNodeId", _ResourceId)
-
-	DbNodeSummary_dbNodeArn = DbNodeSummary.AddMember("dbNodeArn", _ResourceArn)
-
-	DbNodeSummary_status = DbNodeSummary.AddMember("status", DbNodeResourceStatus)
-
-	DbNodeSummary_statusReason = DbNodeSummary.AddMember("statusReason", smithyprelude.String)
-
-	DbNodeSummary_additionalDetails = DbNodeSummary.AddMember("additionalDetails", smithyprelude.String)
-
-	DbNodeSummary_backupIpId = DbNodeSummary.AddMember("backupIpId", smithyprelude.String)
-
-	DbNodeSummary_backupVnic2Id = DbNodeSummary.AddMember("backupVnic2Id", smithyprelude.String)
-
-	DbNodeSummary_backupVnicId = DbNodeSummary.AddMember("backupVnicId", smithyprelude.String)
-
-	DbNodeSummary_cpuCoreCount = DbNodeSummary.AddMember("cpuCoreCount", smithyprelude.Integer)
-
-	DbNodeSummary_dbNodeStorageSizeInGBs = DbNodeSummary.AddMember("dbNodeStorageSizeInGBs", smithyprelude.Integer)
-
-	DbNodeSummary_dbServerId = DbNodeSummary.AddMember("dbServerId", _ResourceId)
-
-	DbNodeSummary_dbSystemId = DbNodeSummary.AddMember("dbSystemId", smithyprelude.String)
-
-	DbNodeSummary_faultDomain = DbNodeSummary.AddMember("faultDomain", smithyprelude.String)
-
-	DbNodeSummary_hostIpId = DbNodeSummary.AddMember("hostIpId", smithyprelude.String)
-
-	DbNodeSummary_hostname = DbNodeSummary.AddMember("hostname", smithyprelude.String)
-
-	DbNodeSummary_ocid = DbNodeSummary.AddMember("ocid", smithyprelude.String)
-
-	DbNodeSummary_ociResourceAnchorName = DbNodeSummary.AddMember("ociResourceAnchorName", smithyprelude.String)
-
-	DbNodeSummary_maintenanceType = DbNodeSummary.AddMember("maintenanceType", DbNodeMaintenanceType)
-
-	DbNodeSummary_memorySizeInGBs = DbNodeSummary.AddMember("memorySizeInGBs", smithyprelude.Integer)
-
-	DbNodeSummary_softwareStorageSizeInGB = DbNodeSummary.AddMember("softwareStorageSizeInGB", smithyprelude.Integer)
-
-	DbNodeSummary_createdAt = DbNodeSummary.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	DbNodeSummary_timeMaintenanceWindowEnd = DbNodeSummary.AddMember("timeMaintenanceWindowEnd", smithyprelude.String)
-
-	DbNodeSummary_timeMaintenanceWindowStart = DbNodeSummary.AddMember("timeMaintenanceWindowStart", smithyprelude.String)
-
-	DbNodeSummary_totalCpuCoreCount = DbNodeSummary.AddMember("totalCpuCoreCount", smithyprelude.Integer)
-
-	DbNodeSummary_vnic2Id = DbNodeSummary.AddMember("vnic2Id", smithyprelude.String)
-
-	DbNodeSummary_vnicId = DbNodeSummary.AddMember("vnicId", smithyprelude.String)
-
-	_DbNodeList_member = _DbNodeList.AddMember("member", DbNodeSummary)
-
-	DbServerPatchingStatus_COMPLETE = DbServerPatchingStatus.AddMember("COMPLETE", smithyprelude.Unit)
-
-	DbServerPatchingStatus_FAILED = DbServerPatchingStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	DbServerPatchingStatus_MAINTENANCE_IN_PROGRESS = DbServerPatchingStatus.AddMember("MAINTENANCE_IN_PROGRESS", smithyprelude.Unit)
-
-	DbServerPatchingStatus_SCHEDULED = DbServerPatchingStatus.AddMember("SCHEDULED", smithyprelude.Unit)
-
-	DbServerPatchingDetails_estimatedPatchDuration = DbServerPatchingDetails.AddMember("estimatedPatchDuration", smithyprelude.Integer)
-
-	DbServerPatchingDetails_patchingStatus = DbServerPatchingDetails.AddMember("patchingStatus", DbServerPatchingStatus)
-
-	DbServerPatchingDetails_timePatchingEnded = DbServerPatchingDetails.AddMember("timePatchingEnded", smithyprelude.String)
-
-	DbServerPatchingDetails_timePatchingStarted = DbServerPatchingDetails.AddMember("timePatchingStarted", smithyprelude.String)
-
-	DbServer_dbServerId = DbServer.AddMember("dbServerId", _ResourceId)
-
-	DbServer_status = DbServer.AddMember("status", ResourceStatus)
-
-	DbServer_statusReason = DbServer.AddMember("statusReason", smithyprelude.String)
-
-	DbServer_cpuCoreCount = DbServer.AddMember("cpuCoreCount", smithyprelude.Integer)
-
-	DbServer_dbNodeStorageSizeInGBs = DbServer.AddMember("dbNodeStorageSizeInGBs", smithyprelude.Integer)
-
-	DbServer_dbServerPatchingDetails = DbServer.AddMember("dbServerPatchingDetails", DbServerPatchingDetails)
-
-	DbServer_displayName = DbServer.AddMember("displayName", smithyprelude.String)
-
-	DbServer_exadataInfrastructureId = DbServer.AddMember("exadataInfrastructureId", smithyprelude.String)
-
-	DbServer_ocid = DbServer.AddMember("ocid", smithyprelude.String)
-
-	DbServer_ociResourceAnchorName = DbServer.AddMember("ociResourceAnchorName", smithyprelude.String)
-
-	DbServer_maxCpuCount = DbServer.AddMember("maxCpuCount", smithyprelude.Integer)
-
-	DbServer_maxDbNodeStorageInGBs = DbServer.AddMember("maxDbNodeStorageInGBs", smithyprelude.Integer)
-
-	DbServer_maxMemoryInGBs = DbServer.AddMember("maxMemoryInGBs", smithyprelude.Integer)
-
-	DbServer_memorySizeInGBs = DbServer.AddMember("memorySizeInGBs", smithyprelude.Integer)
-
-	DbServer_shape = DbServer.AddMember("shape", smithyprelude.String)
-
-	DbServer_createdAt = DbServer.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	DbServer_vmClusterIds = DbServer.AddMember("vmClusterIds", _StringList)
-
-	DbServer_computeModel = DbServer.AddMember("computeModel", ComputeModel)
-
-	DbServer_autonomousVmClusterIds = DbServer.AddMember("autonomousVmClusterIds", _StringList)
-
-	DbServer_autonomousVirtualMachineIds = DbServer.AddMember("autonomousVirtualMachineIds", _StringList)
-
-	DbServerSummary_dbServerId = DbServerSummary.AddMember("dbServerId", _ResourceId)
-
-	DbServerSummary_status = DbServerSummary.AddMember("status", ResourceStatus)
-
-	DbServerSummary_statusReason = DbServerSummary.AddMember("statusReason", smithyprelude.String)
-
-	DbServerSummary_cpuCoreCount = DbServerSummary.AddMember("cpuCoreCount", smithyprelude.Integer)
-
-	DbServerSummary_dbNodeStorageSizeInGBs = DbServerSummary.AddMember("dbNodeStorageSizeInGBs", smithyprelude.Integer)
-
-	DbServerSummary_dbServerPatchingDetails = DbServerSummary.AddMember("dbServerPatchingDetails", DbServerPatchingDetails)
-
-	DbServerSummary_displayName = DbServerSummary.AddMember("displayName", smithyprelude.String)
-
-	DbServerSummary_exadataInfrastructureId = DbServerSummary.AddMember("exadataInfrastructureId", smithyprelude.String)
-
-	DbServerSummary_ocid = DbServerSummary.AddMember("ocid", smithyprelude.String)
-
-	DbServerSummary_ociResourceAnchorName = DbServerSummary.AddMember("ociResourceAnchorName", smithyprelude.String)
-
-	DbServerSummary_maxCpuCount = DbServerSummary.AddMember("maxCpuCount", smithyprelude.Integer)
-
-	DbServerSummary_maxDbNodeStorageInGBs = DbServerSummary.AddMember("maxDbNodeStorageInGBs", smithyprelude.Integer)
-
-	DbServerSummary_maxMemoryInGBs = DbServerSummary.AddMember("maxMemoryInGBs", smithyprelude.Integer)
-
-	DbServerSummary_memorySizeInGBs = DbServerSummary.AddMember("memorySizeInGBs", smithyprelude.Integer)
-
-	DbServerSummary_shape = DbServerSummary.AddMember("shape", smithyprelude.String)
-
-	DbServerSummary_createdAt = DbServerSummary.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	DbServerSummary_vmClusterIds = DbServerSummary.AddMember("vmClusterIds", _StringList)
-
-	DbServerSummary_computeModel = DbServerSummary.AddMember("computeModel", ComputeModel)
-
-	DbServerSummary_autonomousVmClusterIds = DbServerSummary.AddMember("autonomousVmClusterIds", _StringList)
-
-	DbServerSummary_autonomousVirtualMachineIds = DbServerSummary.AddMember("autonomousVirtualMachineIds", _StringList)
-
-	_DbServerList_member = _DbServerList.AddMember("member", DbServerSummary)
-
-	ShapeType_AMD = ShapeType.AddMember("AMD", smithyprelude.Unit)
-
-	ShapeType_INTEL = ShapeType.AddMember("INTEL", smithyprelude.Unit)
-
-	ShapeType_INTEL_FLEX_X9 = ShapeType.AddMember("INTEL_FLEX_X9", smithyprelude.Unit)
-
-	ShapeType_AMPERE_FLEX_A1 = ShapeType.AddMember("AMPERE_FLEX_A1", smithyprelude.Unit)
-
-	ShapeAttribute_SMART_STORAGE = ShapeAttribute.AddMember("SMART_STORAGE", smithyprelude.Unit)
-
-	ShapeAttribute_BLOCK_STORAGE = ShapeAttribute.AddMember("BLOCK_STORAGE", smithyprelude.Unit)
-
-	_ShapeAttributeList_member = _ShapeAttributeList.AddMember("member", ShapeAttribute)
-
-	DbSystemShapeSummary_availableCoreCount = DbSystemShapeSummary.AddMember("availableCoreCount", smithyprelude.Integer)
-
-	DbSystemShapeSummary_availableCoreCountPerNode = DbSystemShapeSummary.AddMember("availableCoreCountPerNode", smithyprelude.Integer)
-
-	DbSystemShapeSummary_availableDataStorageInTBs = DbSystemShapeSummary.AddMember("availableDataStorageInTBs", smithyprelude.Integer)
-
-	DbSystemShapeSummary_availableDataStoragePerServerInTBs = DbSystemShapeSummary.AddMember("availableDataStoragePerServerInTBs", smithyprelude.Integer)
-
-	DbSystemShapeSummary_availableDbNodePerNodeInGBs = DbSystemShapeSummary.AddMember("availableDbNodePerNodeInGBs", smithyprelude.Integer)
-
-	DbSystemShapeSummary_availableDbNodeStorageInGBs = DbSystemShapeSummary.AddMember("availableDbNodeStorageInGBs", smithyprelude.Integer)
-
-	DbSystemShapeSummary_availableMemoryInGBs = DbSystemShapeSummary.AddMember("availableMemoryInGBs", smithyprelude.Integer)
-
-	DbSystemShapeSummary_availableMemoryPerNodeInGBs = DbSystemShapeSummary.AddMember("availableMemoryPerNodeInGBs", smithyprelude.Integer)
-
-	DbSystemShapeSummary_coreCountIncrement = DbSystemShapeSummary.AddMember("coreCountIncrement", smithyprelude.Integer)
-
-	DbSystemShapeSummary_maxStorageCount = DbSystemShapeSummary.AddMember("maxStorageCount", smithyprelude.Integer)
-
-	DbSystemShapeSummary_maximumNodeCount = DbSystemShapeSummary.AddMember("maximumNodeCount", smithyprelude.Integer)
-
-	DbSystemShapeSummary_minCoreCountPerNode = DbSystemShapeSummary.AddMember("minCoreCountPerNode", smithyprelude.Integer)
-
-	DbSystemShapeSummary_minDataStorageInTBs = DbSystemShapeSummary.AddMember("minDataStorageInTBs", smithyprelude.Integer)
-
-	DbSystemShapeSummary_minDbNodeStoragePerNodeInGBs = DbSystemShapeSummary.AddMember("minDbNodeStoragePerNodeInGBs", smithyprelude.Integer)
-
-	DbSystemShapeSummary_minMemoryPerNodeInGBs = DbSystemShapeSummary.AddMember("minMemoryPerNodeInGBs", smithyprelude.Integer)
-
-	DbSystemShapeSummary_minStorageCount = DbSystemShapeSummary.AddMember("minStorageCount", smithyprelude.Integer)
-
-	DbSystemShapeSummary_minimumCoreCount = DbSystemShapeSummary.AddMember("minimumCoreCount", smithyprelude.Integer)
-
-	DbSystemShapeSummary_minimumNodeCount = DbSystemShapeSummary.AddMember("minimumNodeCount", smithyprelude.Integer)
-
-	DbSystemShapeSummary_runtimeMinimumCoreCount = DbSystemShapeSummary.AddMember("runtimeMinimumCoreCount", smithyprelude.Integer)
-
-	DbSystemShapeSummary_shapeFamily = DbSystemShapeSummary.AddMember("shapeFamily", smithyprelude.String)
-
-	DbSystemShapeSummary_shapeType = DbSystemShapeSummary.AddMember("shapeType", ShapeType)
-
-	DbSystemShapeSummary_shapeAttributes = DbSystemShapeSummary.AddMember("shapeAttributes", _ShapeAttributeList)
-
-	DbSystemShapeSummary_name = DbSystemShapeSummary.AddMember("name", smithyprelude.String)
-
-	DbSystemShapeSummary_computeModel = DbSystemShapeSummary.AddMember("computeModel", ComputeModel)
-
-	DbSystemShapeSummary_areServerTypesSupported = DbSystemShapeSummary.AddMember("areServerTypesSupported", smithyprelude.Boolean)
-
-	_DbSystemShapeList_member = _DbSystemShapeList.AddMember("member", DbSystemShapeSummary)
-
-	EncryptionKeyConfigurationInput_awsEncryptionKey = EncryptionKeyConfigurationInput.AddMember("awsEncryptionKey", AwsEncryptionKeyConfigurationInput)
-
-	EncryptionKeyProviderInput_ORACLE_MANAGED = EncryptionKeyProviderInput.AddMember("ORACLE_MANAGED", smithyprelude.Unit)
-
-	EncryptionKeyProviderInput_AWS_KMS = EncryptionKeyProviderInput.AddMember("AWS_KMS", smithyprelude.Unit)
-
-	GridImageType_RELEASE_UPDATE = GridImageType.AddMember("RELEASE_UPDATE", smithyprelude.Unit)
-
-	GridImageType_CUSTOM_IMAGE = GridImageType.AddMember("CUSTOM_IMAGE", smithyprelude.Unit)
-
-	ExadbVmClusterStorageDetails_totalSizeInGBs = ExadbVmClusterStorageDetails.AddMember("totalSizeInGBs", smithyprelude.Integer)
-
-	ExadbVmCluster_exadbVmClusterId = ExadbVmCluster.AddMember("exadbVmClusterId", _ResourceIdOrArn)
-
-	ExadbVmCluster_clusterName = ExadbVmCluster.AddMember("clusterName", _ClusterName)
-
-	ExadbVmCluster_createdAt = ExadbVmCluster.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	ExadbVmCluster_dataCollectionOptions = ExadbVmCluster.AddMember("dataCollectionOptions", DataCollectionOptions)
-
-	ExadbVmCluster_displayName = ExadbVmCluster.AddMember("displayName", _ResourceDisplayName)
-
-	ExadbVmCluster_domain = ExadbVmCluster.AddMember("domain", smithyprelude.String)
-
-	ExadbVmCluster_enabledEcpuCount = ExadbVmCluster.AddMember("enabledEcpuCount", smithyprelude.Integer)
-
-	ExadbVmCluster_exadbVmClusterArn = ExadbVmCluster.AddMember("exadbVmClusterArn", _ResourceArn)
-
-	ExadbVmCluster_exascaleDbStorageVaultArn = ExadbVmCluster.AddMember("exascaleDbStorageVaultArn", _ResourceArn)
-
-	ExadbVmCluster_exascaleDbStorageVaultId = ExadbVmCluster.AddMember("exascaleDbStorageVaultId", _ResourceIdOrArn)
-
-	ExadbVmCluster_giVersion = ExadbVmCluster.AddMember("giVersion", smithyprelude.String)
-
-	ExadbVmCluster_gridImageId = ExadbVmCluster.AddMember("gridImageId", smithyprelude.String)
-
-	ExadbVmCluster_gridImageType = ExadbVmCluster.AddMember("gridImageType", GridImageType)
-
-	ExadbVmCluster_hostname = ExadbVmCluster.AddMember("hostname", _Hostname)
-
-	ExadbVmCluster_iamRoles = ExadbVmCluster.AddMember("iamRoles", _IamRoleList)
-
-	ExadbVmCluster_iormConfigCache = ExadbVmCluster.AddMember("iormConfigCache", ExadataIormConfig)
-
-	ExadbVmCluster_lastUpdateHistoryEntryId = ExadbVmCluster.AddMember("lastUpdateHistoryEntryId", smithyprelude.String)
-
-	ExadbVmCluster_licenseModel = ExadbVmCluster.AddMember("licenseModel", LicenseModel)
-
-	ExadbVmCluster_listenerPort = ExadbVmCluster.AddMember("listenerPort", smithyprelude.Integer)
-
-	ExadbVmCluster_memorySizeInGBs = ExadbVmCluster.AddMember("memorySizeInGBs", smithyprelude.Integer)
-
-	ExadbVmCluster_nodeCount = ExadbVmCluster.AddMember("nodeCount", smithyprelude.Integer)
-
-	ExadbVmCluster_ocid = ExadbVmCluster.AddMember("ocid", smithyprelude.String)
-
-	ExadbVmCluster_ociResourceAnchorName = ExadbVmCluster.AddMember("ociResourceAnchorName", smithyprelude.String)
-
-	ExadbVmCluster_ociUrl = ExadbVmCluster.AddMember("ociUrl", smithyprelude.String)
-
-	ExadbVmCluster_odbNetworkArn = ExadbVmCluster.AddMember("odbNetworkArn", _ResourceArn)
-
-	ExadbVmCluster_odbNetworkId = ExadbVmCluster.AddMember("odbNetworkId", _ResourceIdOrArn)
-
-	ExadbVmCluster_percentProgress = ExadbVmCluster.AddMember("percentProgress", smithyprelude.Float)
-
-	ExadbVmCluster_scanDnsName = ExadbVmCluster.AddMember("scanDnsName", smithyprelude.String)
-
-	ExadbVmCluster_scanDnsRecordId = ExadbVmCluster.AddMember("scanDnsRecordId", smithyprelude.String)
-
-	ExadbVmCluster_scanIpIds = ExadbVmCluster.AddMember("scanIpIds", _StringList)
-
-	ExadbVmCluster_scanListenerPortTcp = ExadbVmCluster.AddMember("scanListenerPortTcp", smithyprelude.Integer)
-
-	ExadbVmCluster_scanListenerPortTcpSsl = ExadbVmCluster.AddMember("scanListenerPortTcpSsl", smithyprelude.Integer)
-
-	ExadbVmCluster_shape = ExadbVmCluster.AddMember("shape", smithyprelude.String)
-
-	ExadbVmCluster_shapeAttribute = ExadbVmCluster.AddMember("shapeAttribute", ShapeAttribute)
-
-	ExadbVmCluster_snapshotFileSystemStorage = ExadbVmCluster.AddMember("snapshotFileSystemStorage", ExadbVmClusterStorageDetails)
-
-	ExadbVmCluster_sshPublicKeys = ExadbVmCluster.AddMember("sshPublicKeys", _StringList)
-
-	ExadbVmCluster_status = ExadbVmCluster.AddMember("status", ResourceStatus)
-
-	ExadbVmCluster_statusReason = ExadbVmCluster.AddMember("statusReason", smithyprelude.String)
-
-	ExadbVmCluster_systemVersion = ExadbVmCluster.AddMember("systemVersion", smithyprelude.String)
-
-	ExadbVmCluster_timeZone = ExadbVmCluster.AddMember("timeZone", smithyprelude.String)
-
-	ExadbVmCluster_totalEcpuCount = ExadbVmCluster.AddMember("totalEcpuCount", smithyprelude.Integer)
-
-	ExadbVmCluster_totalFileSystemStorage = ExadbVmCluster.AddMember("totalFileSystemStorage", ExadbVmClusterStorageDetails)
-
-	ExadbVmCluster_vipIds = ExadbVmCluster.AddMember("vipIds", _StringList)
-
-	ExadbVmCluster_vmFileSystemStorage = ExadbVmCluster.AddMember("vmFileSystemStorage", ExadbVmClusterStorageDetails)
-
-	ExadbVmClusterSummary_exadbVmClusterId = ExadbVmClusterSummary.AddMember("exadbVmClusterId", _ResourceIdOrArn)
-
-	ExadbVmClusterSummary_clusterName = ExadbVmClusterSummary.AddMember("clusterName", _ClusterName)
-
-	ExadbVmClusterSummary_createdAt = ExadbVmClusterSummary.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	ExadbVmClusterSummary_dataCollectionOptions = ExadbVmClusterSummary.AddMember("dataCollectionOptions", DataCollectionOptions)
-
-	ExadbVmClusterSummary_displayName = ExadbVmClusterSummary.AddMember("displayName", _ResourceDisplayName)
-
-	ExadbVmClusterSummary_domain = ExadbVmClusterSummary.AddMember("domain", smithyprelude.String)
-
-	ExadbVmClusterSummary_enabledEcpuCount = ExadbVmClusterSummary.AddMember("enabledEcpuCount", smithyprelude.Integer)
-
-	ExadbVmClusterSummary_exadbVmClusterArn = ExadbVmClusterSummary.AddMember("exadbVmClusterArn", _ResourceArn)
-
-	ExadbVmClusterSummary_exascaleDbStorageVaultArn = ExadbVmClusterSummary.AddMember("exascaleDbStorageVaultArn", _ResourceArn)
-
-	ExadbVmClusterSummary_exascaleDbStorageVaultId = ExadbVmClusterSummary.AddMember("exascaleDbStorageVaultId", _ResourceIdOrArn)
-
-	ExadbVmClusterSummary_giVersion = ExadbVmClusterSummary.AddMember("giVersion", smithyprelude.String)
-
-	ExadbVmClusterSummary_gridImageId = ExadbVmClusterSummary.AddMember("gridImageId", smithyprelude.String)
-
-	ExadbVmClusterSummary_gridImageType = ExadbVmClusterSummary.AddMember("gridImageType", GridImageType)
-
-	ExadbVmClusterSummary_hostname = ExadbVmClusterSummary.AddMember("hostname", _Hostname)
-
-	ExadbVmClusterSummary_iamRoles = ExadbVmClusterSummary.AddMember("iamRoles", _IamRoleList)
-
-	ExadbVmClusterSummary_iormConfigCache = ExadbVmClusterSummary.AddMember("iormConfigCache", ExadataIormConfig)
-
-	ExadbVmClusterSummary_lastUpdateHistoryEntryId = ExadbVmClusterSummary.AddMember("lastUpdateHistoryEntryId", smithyprelude.String)
-
-	ExadbVmClusterSummary_licenseModel = ExadbVmClusterSummary.AddMember("licenseModel", LicenseModel)
-
-	ExadbVmClusterSummary_listenerPort = ExadbVmClusterSummary.AddMember("listenerPort", smithyprelude.Integer)
-
-	ExadbVmClusterSummary_memorySizeInGBs = ExadbVmClusterSummary.AddMember("memorySizeInGBs", smithyprelude.Integer)
-
-	ExadbVmClusterSummary_nodeCount = ExadbVmClusterSummary.AddMember("nodeCount", smithyprelude.Integer)
-
-	ExadbVmClusterSummary_ocid = ExadbVmClusterSummary.AddMember("ocid", smithyprelude.String)
-
-	ExadbVmClusterSummary_ociResourceAnchorName = ExadbVmClusterSummary.AddMember("ociResourceAnchorName", smithyprelude.String)
-
-	ExadbVmClusterSummary_ociUrl = ExadbVmClusterSummary.AddMember("ociUrl", smithyprelude.String)
-
-	ExadbVmClusterSummary_odbNetworkArn = ExadbVmClusterSummary.AddMember("odbNetworkArn", _ResourceArn)
-
-	ExadbVmClusterSummary_odbNetworkId = ExadbVmClusterSummary.AddMember("odbNetworkId", _ResourceIdOrArn)
-
-	ExadbVmClusterSummary_percentProgress = ExadbVmClusterSummary.AddMember("percentProgress", smithyprelude.Float)
-
-	ExadbVmClusterSummary_scanDnsName = ExadbVmClusterSummary.AddMember("scanDnsName", smithyprelude.String)
-
-	ExadbVmClusterSummary_scanDnsRecordId = ExadbVmClusterSummary.AddMember("scanDnsRecordId", smithyprelude.String)
-
-	ExadbVmClusterSummary_scanIpIds = ExadbVmClusterSummary.AddMember("scanIpIds", _StringList)
-
-	ExadbVmClusterSummary_scanListenerPortTcp = ExadbVmClusterSummary.AddMember("scanListenerPortTcp", smithyprelude.Integer)
-
-	ExadbVmClusterSummary_scanListenerPortTcpSsl = ExadbVmClusterSummary.AddMember("scanListenerPortTcpSsl", smithyprelude.Integer)
-
-	ExadbVmClusterSummary_shape = ExadbVmClusterSummary.AddMember("shape", smithyprelude.String)
-
-	ExadbVmClusterSummary_shapeAttribute = ExadbVmClusterSummary.AddMember("shapeAttribute", ShapeAttribute)
-
-	ExadbVmClusterSummary_snapshotFileSystemStorage = ExadbVmClusterSummary.AddMember("snapshotFileSystemStorage", ExadbVmClusterStorageDetails)
-
-	ExadbVmClusterSummary_sshPublicKeys = ExadbVmClusterSummary.AddMember("sshPublicKeys", _StringList)
-
-	ExadbVmClusterSummary_status = ExadbVmClusterSummary.AddMember("status", ResourceStatus)
-
-	ExadbVmClusterSummary_statusReason = ExadbVmClusterSummary.AddMember("statusReason", smithyprelude.String)
-
-	ExadbVmClusterSummary_systemVersion = ExadbVmClusterSummary.AddMember("systemVersion", smithyprelude.String)
-
-	ExadbVmClusterSummary_timeZone = ExadbVmClusterSummary.AddMember("timeZone", smithyprelude.String)
-
-	ExadbVmClusterSummary_totalEcpuCount = ExadbVmClusterSummary.AddMember("totalEcpuCount", smithyprelude.Integer)
-
-	ExadbVmClusterSummary_totalFileSystemStorage = ExadbVmClusterSummary.AddMember("totalFileSystemStorage", ExadbVmClusterStorageDetails)
-
-	ExadbVmClusterSummary_vipIds = ExadbVmClusterSummary.AddMember("vipIds", _StringList)
-
-	ExadbVmClusterSummary_vmFileSystemStorage = ExadbVmClusterSummary.AddMember("vmFileSystemStorage", ExadbVmClusterStorageDetails)
-
-	_ExadbVmClusterList_member = _ExadbVmClusterList.AddMember("member", ExadbVmClusterSummary)
-
-	ExascaleDbStorageDetails_availableSizeInGBs = ExascaleDbStorageDetails.AddMember("availableSizeInGBs", smithyprelude.Integer)
-
-	ExascaleDbStorageDetails_totalSizeInGBs = ExascaleDbStorageDetails.AddMember("totalSizeInGBs", smithyprelude.Integer)
-
-	_ResourceArnList_member = _ResourceArnList.AddMember("member", _ResourceArn)
-
-	_ResourceIdList_member = _ResourceIdList.AddMember("member", _ResourceId)
-
-	ExascaleDbStorageVault_exascaleDbStorageVaultId = ExascaleDbStorageVault.AddMember("exascaleDbStorageVaultId", _ResourceIdOrArn)
-
-	ExascaleDbStorageVault_additionalFlashCacheInPercent = ExascaleDbStorageVault.AddMember("additionalFlashCacheInPercent", smithyprelude.Integer)
-
-	ExascaleDbStorageVault_attachedShapeAttributes = ExascaleDbStorageVault.AddMember("attachedShapeAttributes", _ShapeAttributeList)
-
-	ExascaleDbStorageVault_autoscaleLimitInGBs = ExascaleDbStorageVault.AddMember("autoscaleLimitInGBs", smithyprelude.Integer)
-
-	ExascaleDbStorageVault_availabilityZone = ExascaleDbStorageVault.AddMember("availabilityZone", smithyprelude.String)
-
-	ExascaleDbStorageVault_availabilityZoneId = ExascaleDbStorageVault.AddMember("availabilityZoneId", smithyprelude.String)
-
-	ExascaleDbStorageVault_createdAt = ExascaleDbStorageVault.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	ExascaleDbStorageVault_description = ExascaleDbStorageVault.AddMember("description", smithyprelude.String)
-
-	ExascaleDbStorageVault_displayName = ExascaleDbStorageVault.AddMember("displayName", smithyprelude.String)
-
-	ExascaleDbStorageVault_vmClusterArns = ExascaleDbStorageVault.AddMember("vmClusterArns", _ResourceArnList)
-
-	ExascaleDbStorageVault_vmClusterCount = ExascaleDbStorageVault.AddMember("vmClusterCount", smithyprelude.Integer)
-
-	ExascaleDbStorageVault_vmClusterIds = ExascaleDbStorageVault.AddMember("vmClusterIds", _ResourceIdList)
-
-	ExascaleDbStorageVault_exascaleDbStorageVaultArn = ExascaleDbStorageVault.AddMember("exascaleDbStorageVaultArn", _ResourceArn)
-
-	ExascaleDbStorageVault_highCapacityDatabaseStorage = ExascaleDbStorageVault.AddMember("highCapacityDatabaseStorage", ExascaleDbStorageDetails)
-
-	ExascaleDbStorageVault_isAutoscaleEnabled = ExascaleDbStorageVault.AddMember("isAutoscaleEnabled", smithyprelude.Boolean)
-
-	ExascaleDbStorageVault_ocid = ExascaleDbStorageVault.AddMember("ocid", smithyprelude.String)
-
-	ExascaleDbStorageVault_ociResourceAnchorName = ExascaleDbStorageVault.AddMember("ociResourceAnchorName", smithyprelude.String)
-
-	ExascaleDbStorageVault_ociUrl = ExascaleDbStorageVault.AddMember("ociUrl", smithyprelude.String)
-
-	ExascaleDbStorageVault_percentProgress = ExascaleDbStorageVault.AddMember("percentProgress", smithyprelude.Float)
-
-	ExascaleDbStorageVault_status = ExascaleDbStorageVault.AddMember("status", ResourceStatus)
-
-	ExascaleDbStorageVault_statusReason = ExascaleDbStorageVault.AddMember("statusReason", smithyprelude.String)
-
-	ExascaleDbStorageVault_timeZone = ExascaleDbStorageVault.AddMember("timeZone", smithyprelude.String)
-
-	ExascaleDbStorageVaultSummary_exascaleDbStorageVaultId = ExascaleDbStorageVaultSummary.AddMember("exascaleDbStorageVaultId", _ResourceIdOrArn)
-
-	ExascaleDbStorageVaultSummary_additionalFlashCacheInPercent = ExascaleDbStorageVaultSummary.AddMember("additionalFlashCacheInPercent", smithyprelude.Integer)
-
-	ExascaleDbStorageVaultSummary_attachedShapeAttributes = ExascaleDbStorageVaultSummary.AddMember("attachedShapeAttributes", _ShapeAttributeList)
-
-	ExascaleDbStorageVaultSummary_autoscaleLimitInGBs = ExascaleDbStorageVaultSummary.AddMember("autoscaleLimitInGBs", smithyprelude.Integer)
-
-	ExascaleDbStorageVaultSummary_availabilityZone = ExascaleDbStorageVaultSummary.AddMember("availabilityZone", smithyprelude.String)
-
-	ExascaleDbStorageVaultSummary_availabilityZoneId = ExascaleDbStorageVaultSummary.AddMember("availabilityZoneId", smithyprelude.String)
-
-	ExascaleDbStorageVaultSummary_createdAt = ExascaleDbStorageVaultSummary.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	ExascaleDbStorageVaultSummary_description = ExascaleDbStorageVaultSummary.AddMember("description", smithyprelude.String)
-
-	ExascaleDbStorageVaultSummary_displayName = ExascaleDbStorageVaultSummary.AddMember("displayName", smithyprelude.String)
-
-	ExascaleDbStorageVaultSummary_vmClusterArns = ExascaleDbStorageVaultSummary.AddMember("vmClusterArns", _ResourceArnList)
-
-	ExascaleDbStorageVaultSummary_vmClusterCount = ExascaleDbStorageVaultSummary.AddMember("vmClusterCount", smithyprelude.Integer)
-
-	ExascaleDbStorageVaultSummary_vmClusterIds = ExascaleDbStorageVaultSummary.AddMember("vmClusterIds", _ResourceIdList)
-
-	ExascaleDbStorageVaultSummary_exascaleDbStorageVaultArn = ExascaleDbStorageVaultSummary.AddMember("exascaleDbStorageVaultArn", _ResourceArn)
-
-	ExascaleDbStorageVaultSummary_highCapacityDatabaseStorage = ExascaleDbStorageVaultSummary.AddMember("highCapacityDatabaseStorage", ExascaleDbStorageDetails)
-
-	ExascaleDbStorageVaultSummary_isAutoscaleEnabled = ExascaleDbStorageVaultSummary.AddMember("isAutoscaleEnabled", smithyprelude.Boolean)
-
-	ExascaleDbStorageVaultSummary_ocid = ExascaleDbStorageVaultSummary.AddMember("ocid", smithyprelude.String)
-
-	ExascaleDbStorageVaultSummary_ociResourceAnchorName = ExascaleDbStorageVaultSummary.AddMember("ociResourceAnchorName", smithyprelude.String)
-
-	ExascaleDbStorageVaultSummary_ociUrl = ExascaleDbStorageVaultSummary.AddMember("ociUrl", smithyprelude.String)
-
-	ExascaleDbStorageVaultSummary_percentProgress = ExascaleDbStorageVaultSummary.AddMember("percentProgress", smithyprelude.Float)
-
-	ExascaleDbStorageVaultSummary_status = ExascaleDbStorageVaultSummary.AddMember("status", ResourceStatus)
-
-	ExascaleDbStorageVaultSummary_statusReason = ExascaleDbStorageVaultSummary.AddMember("statusReason", smithyprelude.String)
-
-	ExascaleDbStorageVaultSummary_timeZone = ExascaleDbStorageVaultSummary.AddMember("timeZone", smithyprelude.String)
-
-	_ExascaleDbStorageVaultList_member = _ExascaleDbStorageVaultList.AddMember("member", ExascaleDbStorageVaultSummary)
-
-	HardwareType_COMPUTE = HardwareType.AddMember("COMPUTE", smithyprelude.Unit)
-
-	HardwareType_CELL = HardwareType.AddMember("CELL", smithyprelude.Unit)
-
-	FlexComponentSummary_availableCoreCount = FlexComponentSummary.AddMember("availableCoreCount", smithyprelude.Integer)
-
-	FlexComponentSummary_availableDbStorageInGBs = FlexComponentSummary.AddMember("availableDbStorageInGBs", smithyprelude.Integer)
-
-	FlexComponentSummary_availableLocalStorageInGBs = FlexComponentSummary.AddMember("availableLocalStorageInGBs", smithyprelude.Integer)
-
-	FlexComponentSummary_availableMemoryInGBs = FlexComponentSummary.AddMember("availableMemoryInGBs", smithyprelude.Integer)
-
-	FlexComponentSummary_computeModel = FlexComponentSummary.AddMember("computeModel", ComputeModel)
-
-	FlexComponentSummary_descriptionSummary = FlexComponentSummary.AddMember("descriptionSummary", smithyprelude.String)
-
-	FlexComponentSummary_hardwareType = FlexComponentSummary.AddMember("hardwareType", HardwareType)
-
-	FlexComponentSummary_minimumCoreCount = FlexComponentSummary.AddMember("minimumCoreCount", smithyprelude.Integer)
-
-	FlexComponentSummary_name = FlexComponentSummary.AddMember("name", smithyprelude.String)
-
-	FlexComponentSummary_runtimeMinimumCoreCount = FlexComponentSummary.AddMember("runtimeMinimumCoreCount", smithyprelude.Integer)
-
-	FlexComponentSummary_shape = FlexComponentSummary.AddMember("shape", smithyprelude.String)
-
-	_FlexComponentList_member = _FlexComponentList.AddMember("member", FlexComponentSummary)
-
-	GiMinorVersionSummary_version = GiMinorVersionSummary.AddMember("version", smithyprelude.String)
-
-	GiMinorVersionSummary_gridImageId = GiMinorVersionSummary.AddMember("gridImageId", smithyprelude.String)
-
-	_GiMinorVersionList_member = _GiMinorVersionList.AddMember("member", GiMinorVersionSummary)
-
-	GiVersionSummary_version = GiVersionSummary.AddMember("version", smithyprelude.String)
-
-	_GiVersionList_member = _GiVersionList.AddMember("member", GiVersionSummary)
-
-	InternalServerException_message = InternalServerException.AddMember("message", smithyprelude.String)
-
-	InternalServerException_retryAfterSeconds = InternalServerException.AddMember("retryAfterSeconds", smithyprelude.Integer, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	KmsAccess_status = KmsAccess.AddMember("status", ManagedResourceStatus)
-
-	KmsAccess_ipv4Addresses = KmsAccess.AddMember("ipv4Addresses", _StringList)
-
-	KmsAccess_domainName = KmsAccess.AddMember("domainName", smithyprelude.String)
-
-	KmsAccess_kmsPolicyDocument = KmsAccess.AddMember("kmsPolicyDocument", smithyprelude.String)
-
-	ManagedS3BackupAccess_status = ManagedS3BackupAccess.AddMember("status", ManagedResourceStatus)
-
-	ManagedS3BackupAccess_ipv4Addresses = ManagedS3BackupAccess.AddMember("ipv4Addresses", _StringList)
-
-	VpcEndpointType_SERVICENETWORK = VpcEndpointType.AddMember("SERVICENETWORK", smithyprelude.Unit)
-
-	ServiceNetworkEndpoint_vpcEndpointId = ServiceNetworkEndpoint.AddMember("vpcEndpointId", smithyprelude.String)
-
-	ServiceNetworkEndpoint_vpcEndpointType = ServiceNetworkEndpoint.AddMember("vpcEndpointType", VpcEndpointType)
-
-	ZeroEtlAccess_status = ZeroEtlAccess.AddMember("status", ManagedResourceStatus)
-
-	ZeroEtlAccess_cidr = ZeroEtlAccess.AddMember("cidr", smithyprelude.String)
-
-	S3Access_status = S3Access.AddMember("status", ManagedResourceStatus)
-
-	S3Access_ipv4Addresses = S3Access.AddMember("ipv4Addresses", _StringList)
-
-	S3Access_domainName = S3Access.AddMember("domainName", smithyprelude.String)
-
-	S3Access_s3PolicyDocument = S3Access.AddMember("s3PolicyDocument", smithyprelude.String)
-
-	StsAccess_status = StsAccess.AddMember("status", ManagedResourceStatus)
-
-	StsAccess_ipv4Addresses = StsAccess.AddMember("ipv4Addresses", _StringList)
-
-	StsAccess_domainName = StsAccess.AddMember("domainName", smithyprelude.String)
-
-	StsAccess_stsPolicyDocument = StsAccess.AddMember("stsPolicyDocument", smithyprelude.String)
-
-	ManagedServices_serviceNetworkArn = ManagedServices.AddMember("serviceNetworkArn", _ResourceArn)
-
-	ManagedServices_resourceGatewayArn = ManagedServices.AddMember("resourceGatewayArn", _ResourceArn)
-
-	ManagedServices_managedServicesIpv4Cidrs = ManagedServices.AddMember("managedServicesIpv4Cidrs", _StringList)
-
-	ManagedServices_serviceNetworkEndpoint = ManagedServices.AddMember("serviceNetworkEndpoint", ServiceNetworkEndpoint)
-
-	ManagedServices_managedS3BackupAccess = ManagedServices.AddMember("managedS3BackupAccess", ManagedS3BackupAccess)
-
-	ManagedServices_zeroEtlAccess = ManagedServices.AddMember("zeroEtlAccess", ZeroEtlAccess)
-
-	ManagedServices_s3Access = ManagedServices.AddMember("s3Access", S3Access)
-
-	ManagedServices_stsAccess = ManagedServices.AddMember("stsAccess", StsAccess)
-
-	ManagedServices_kmsAccess = ManagedServices.AddMember("kmsAccess", KmsAccess)
-
-	ManagedServices_crossRegionS3RestoreSourcesAccess = ManagedServices.AddMember("crossRegionS3RestoreSourcesAccess", _CrossRegionS3RestoreSourcesAccessList)
-
-	OciAwsIntegration_KmsTde = OciAwsIntegration.AddMember("KmsTde", smithyprelude.Unit)
-
-	OciAwsIntegration_SecretsManager = OciAwsIntegration.AddMember("SecretsManager", smithyprelude.Unit)
-
-	OciDnsForwardingConfig_domainName = OciDnsForwardingConfig.AddMember("domainName", smithyprelude.String)
-
-	OciDnsForwardingConfig_ociDnsListenerIp = OciDnsForwardingConfig.AddMember("ociDnsListenerIp", smithyprelude.String)
-
-	_OciDnsForwardingConfigList_member = _OciDnsForwardingConfigList.AddMember("member", OciDnsForwardingConfig)
-
-	OciIamRoleStatus_PROVISIONING = OciIamRoleStatus.AddMember("PROVISIONING", smithyprelude.Unit)
-
-	OciIamRoleStatus_AVAILABLE = OciIamRoleStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	OciIamRoleStatus_PROVISION_FAILED = OciIamRoleStatus.AddMember("PROVISION_FAILED", smithyprelude.Unit)
-
-	OciIamRoleStatus_TERMINATING = OciIamRoleStatus.AddMember("TERMINATING", smithyprelude.Unit)
-
-	OciIamRoleStatus_TERMINATE_FAILED = OciIamRoleStatus.AddMember("TERMINATE_FAILED", smithyprelude.Unit)
-
-	OciIamRole_iamRoleArn = OciIamRole.AddMember("iamRoleArn", _RoleArn)
-
-	OciIamRole_awsIntegration = OciIamRole.AddMember("awsIntegration", OciAwsIntegration)
-
-	OciIamRole_status = OciIamRole.AddMember("status", OciIamRoleStatus)
-
-	OciIamRole_statusReason = OciIamRole.AddMember("statusReason", smithyprelude.String)
-
-	_OciIamRoleList_member = _OciIamRoleList.AddMember("member", OciIamRole)
-
-	OciIdentityDomain_ociIdentityDomainId = OciIdentityDomain.AddMember("ociIdentityDomainId", smithyprelude.String)
-
-	OciIdentityDomain_ociIdentityDomainResourceUrl = OciIdentityDomain.AddMember("ociIdentityDomainResourceUrl", smithyprelude.String)
-
-	OciIdentityDomain_ociIdentityDomainUrl = OciIdentityDomain.AddMember("ociIdentityDomainUrl", smithyprelude.String)
-
-	OciIdentityDomain_status = OciIdentityDomain.AddMember("status", ResourceStatus)
-
-	OciIdentityDomain_statusReason = OciIdentityDomain.AddMember("statusReason", smithyprelude.String)
-
-	OciIdentityDomain_accountSetupCloudFormationUrl = OciIdentityDomain.AddMember("accountSetupCloudFormationUrl", smithyprelude.String)
-
-	OciOnboardingStatus_NOT_STARTED = OciOnboardingStatus.AddMember("NOT_STARTED", smithyprelude.Unit)
-
-	OciOnboardingStatus_PENDING_LINK_GENERATION = OciOnboardingStatus.AddMember("PENDING_LINK_GENERATION", smithyprelude.Unit)
-
-	OciOnboardingStatus_PENDING_CUSTOMER_ACTION = OciOnboardingStatus.AddMember("PENDING_CUSTOMER_ACTION", smithyprelude.Unit)
-
-	OciOnboardingStatus_PENDING_INITIALIZATION = OciOnboardingStatus.AddMember("PENDING_INITIALIZATION", smithyprelude.Unit)
-
-	OciOnboardingStatus_ACTIVATING = OciOnboardingStatus.AddMember("ACTIVATING", smithyprelude.Unit)
-
-	OciOnboardingStatus_ACTIVE_IN_HOME_REGION = OciOnboardingStatus.AddMember("ACTIVE_IN_HOME_REGION", smithyprelude.Unit)
-
-	OciOnboardingStatus_ACTIVE = OciOnboardingStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	OciOnboardingStatus_ACTIVE_LIMITED = OciOnboardingStatus.AddMember("ACTIVE_LIMITED", smithyprelude.Unit)
-
-	OciOnboardingStatus_FAILED = OciOnboardingStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	OciOnboardingStatus_PUBLIC_OFFER_UNSUPPORTED = OciOnboardingStatus.AddMember("PUBLIC_OFFER_UNSUPPORTED", smithyprelude.Unit)
-
-	OciOnboardingStatus_SUSPENDED = OciOnboardingStatus.AddMember("SUSPENDED", smithyprelude.Unit)
-
-	OciOnboardingStatus_CANCELED = OciOnboardingStatus.AddMember("CANCELED", smithyprelude.Unit)
-
-	OdbNetwork_odbNetworkId = OdbNetwork.AddMember("odbNetworkId", _ResourceIdOrArn)
-
-	OdbNetwork_displayName = OdbNetwork.AddMember("displayName", smithyprelude.String)
-
-	OdbNetwork_status = OdbNetwork.AddMember("status", ResourceStatus)
-
-	OdbNetwork_statusReason = OdbNetwork.AddMember("statusReason", smithyprelude.String)
-
-	OdbNetwork_odbNetworkArn = OdbNetwork.AddMember("odbNetworkArn", smithyprelude.String)
-
-	OdbNetwork_availabilityZone = OdbNetwork.AddMember("availabilityZone", smithyprelude.String)
-
-	OdbNetwork_availabilityZoneId = OdbNetwork.AddMember("availabilityZoneId", smithyprelude.String)
-
-	OdbNetwork_clientSubnetCidr = OdbNetwork.AddMember("clientSubnetCidr", smithyprelude.String)
-
-	OdbNetwork_backupSubnetCidr = OdbNetwork.AddMember("backupSubnetCidr", smithyprelude.String)
-
-	OdbNetwork_customDomainName = OdbNetwork.AddMember("customDomainName", smithyprelude.String)
-
-	OdbNetwork_defaultDnsPrefix = OdbNetwork.AddMember("defaultDnsPrefix", smithyprelude.String)
-
-	OdbNetwork_peeredCidrs = OdbNetwork.AddMember("peeredCidrs", _StringList)
-
-	OdbNetwork_ociNetworkAnchorId = OdbNetwork.AddMember("ociNetworkAnchorId", smithyprelude.String)
-
-	OdbNetwork_ociNetworkAnchorUrl = OdbNetwork.AddMember("ociNetworkAnchorUrl", smithyprelude.String)
-
-	OdbNetwork_ociResourceAnchorName = OdbNetwork.AddMember("ociResourceAnchorName", smithyprelude.String)
-
-	OdbNetwork_ociVcnId = OdbNetwork.AddMember("ociVcnId", smithyprelude.String)
-
-	OdbNetwork_ociVcnUrl = OdbNetwork.AddMember("ociVcnUrl", smithyprelude.String)
-
-	OdbNetwork_ociDnsForwardingConfigs = OdbNetwork.AddMember("ociDnsForwardingConfigs", _OciDnsForwardingConfigList)
-
-	OdbNetwork_createdAt = OdbNetwork.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	OdbNetwork_percentProgress = OdbNetwork.AddMember("percentProgress", smithyprelude.Float)
-
-	OdbNetwork_managedServices = OdbNetwork.AddMember("managedServices", ManagedServices)
-
-	OdbNetwork_ec2PlacementGroupIds = OdbNetwork.AddMember("ec2PlacementGroupIds", _ResourceIdList)
-
-	OdbNetworkSummary_odbNetworkId = OdbNetworkSummary.AddMember("odbNetworkId", _ResourceIdOrArn)
-
-	OdbNetworkSummary_displayName = OdbNetworkSummary.AddMember("displayName", smithyprelude.String)
-
-	OdbNetworkSummary_status = OdbNetworkSummary.AddMember("status", ResourceStatus)
-
-	OdbNetworkSummary_statusReason = OdbNetworkSummary.AddMember("statusReason", smithyprelude.String)
-
-	OdbNetworkSummary_odbNetworkArn = OdbNetworkSummary.AddMember("odbNetworkArn", smithyprelude.String)
-
-	OdbNetworkSummary_availabilityZone = OdbNetworkSummary.AddMember("availabilityZone", smithyprelude.String)
-
-	OdbNetworkSummary_availabilityZoneId = OdbNetworkSummary.AddMember("availabilityZoneId", smithyprelude.String)
-
-	OdbNetworkSummary_clientSubnetCidr = OdbNetworkSummary.AddMember("clientSubnetCidr", smithyprelude.String)
-
-	OdbNetworkSummary_backupSubnetCidr = OdbNetworkSummary.AddMember("backupSubnetCidr", smithyprelude.String)
-
-	OdbNetworkSummary_customDomainName = OdbNetworkSummary.AddMember("customDomainName", smithyprelude.String)
-
-	OdbNetworkSummary_defaultDnsPrefix = OdbNetworkSummary.AddMember("defaultDnsPrefix", smithyprelude.String)
-
-	OdbNetworkSummary_peeredCidrs = OdbNetworkSummary.AddMember("peeredCidrs", _StringList)
-
-	OdbNetworkSummary_ociNetworkAnchorId = OdbNetworkSummary.AddMember("ociNetworkAnchorId", smithyprelude.String)
-
-	OdbNetworkSummary_ociNetworkAnchorUrl = OdbNetworkSummary.AddMember("ociNetworkAnchorUrl", smithyprelude.String)
-
-	OdbNetworkSummary_ociResourceAnchorName = OdbNetworkSummary.AddMember("ociResourceAnchorName", smithyprelude.String)
-
-	OdbNetworkSummary_ociVcnId = OdbNetworkSummary.AddMember("ociVcnId", smithyprelude.String)
-
-	OdbNetworkSummary_ociVcnUrl = OdbNetworkSummary.AddMember("ociVcnUrl", smithyprelude.String)
-
-	OdbNetworkSummary_ociDnsForwardingConfigs = OdbNetworkSummary.AddMember("ociDnsForwardingConfigs", _OciDnsForwardingConfigList)
-
-	OdbNetworkSummary_createdAt = OdbNetworkSummary.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	OdbNetworkSummary_percentProgress = OdbNetworkSummary.AddMember("percentProgress", smithyprelude.Float)
-
-	OdbNetworkSummary_managedServices = OdbNetworkSummary.AddMember("managedServices", ManagedServices)
-
-	OdbNetworkSummary_ec2PlacementGroupIds = OdbNetworkSummary.AddMember("ec2PlacementGroupIds", _ResourceIdList)
-
-	_OdbNetworkList_member = _OdbNetworkList.AddMember("member", OdbNetworkSummary)
-
-	_PeeredCidrList_member = _PeeredCidrList.AddMember("member", _PeeredCidr)
-
-	OdbPeeringConnection_odbPeeringConnectionId = OdbPeeringConnection.AddMember("odbPeeringConnectionId", _ResourceIdOrArn)
-
-	OdbPeeringConnection_displayName = OdbPeeringConnection.AddMember("displayName", smithyprelude.String)
-
-	OdbPeeringConnection_status = OdbPeeringConnection.AddMember("status", ResourceStatus)
-
-	OdbPeeringConnection_statusReason = OdbPeeringConnection.AddMember("statusReason", smithyprelude.String)
-
-	OdbPeeringConnection_odbPeeringConnectionArn = OdbPeeringConnection.AddMember("odbPeeringConnectionArn", smithyprelude.String)
-
-	OdbPeeringConnection_odbNetworkArn = OdbPeeringConnection.AddMember("odbNetworkArn", smithyprelude.String)
-
-	OdbPeeringConnection_peerNetworkArn = OdbPeeringConnection.AddMember("peerNetworkArn", smithyprelude.String)
-
-	OdbPeeringConnection_odbPeeringConnectionType = OdbPeeringConnection.AddMember("odbPeeringConnectionType", smithyprelude.String)
-
-	OdbPeeringConnection_peerNetworkCidrs = OdbPeeringConnection.AddMember("peerNetworkCidrs", _PeeredCidrList)
-
-	OdbPeeringConnection_createdAt = OdbPeeringConnection.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	OdbPeeringConnection_percentProgress = OdbPeeringConnection.AddMember("percentProgress", smithyprelude.Float)
-
-	OdbPeeringConnectionSummary_odbPeeringConnectionId = OdbPeeringConnectionSummary.AddMember("odbPeeringConnectionId", _ResourceIdOrArn)
-
-	OdbPeeringConnectionSummary_displayName = OdbPeeringConnectionSummary.AddMember("displayName", smithyprelude.String)
-
-	OdbPeeringConnectionSummary_status = OdbPeeringConnectionSummary.AddMember("status", ResourceStatus)
-
-	OdbPeeringConnectionSummary_statusReason = OdbPeeringConnectionSummary.AddMember("statusReason", smithyprelude.String)
-
-	OdbPeeringConnectionSummary_odbPeeringConnectionArn = OdbPeeringConnectionSummary.AddMember("odbPeeringConnectionArn", smithyprelude.String)
-
-	OdbPeeringConnectionSummary_odbNetworkArn = OdbPeeringConnectionSummary.AddMember("odbNetworkArn", smithyprelude.String)
-
-	OdbPeeringConnectionSummary_peerNetworkArn = OdbPeeringConnectionSummary.AddMember("peerNetworkArn", smithyprelude.String)
-
-	OdbPeeringConnectionSummary_odbPeeringConnectionType = OdbPeeringConnectionSummary.AddMember("odbPeeringConnectionType", smithyprelude.String)
-
-	OdbPeeringConnectionSummary_peerNetworkCidrs = OdbPeeringConnectionSummary.AddMember("peerNetworkCidrs", _PeeredCidrList)
-
-	OdbPeeringConnectionSummary_createdAt = OdbPeeringConnectionSummary.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	OdbPeeringConnectionSummary_percentProgress = OdbPeeringConnectionSummary.AddMember("percentProgress", smithyprelude.Float)
-
-	_OdbPeeringConnectionList_member = _OdbPeeringConnectionList.AddMember("member", OdbPeeringConnectionSummary)
-
-	_PeerNetworkRouteTableIdList_member = _PeerNetworkRouteTableIdList.AddMember("member", _PeerNetworkRouteTableId)
-
-	PointInTimeRestoreConfiguration_sourceAutonomousDatabaseId = PointInTimeRestoreConfiguration.AddMember("sourceAutonomousDatabaseId", _ResourceIdOrArn)
-
-	PointInTimeRestoreConfiguration_cloneType = PointInTimeRestoreConfiguration.AddMember("cloneType", CloneType)
-
-	PointInTimeRestoreConfiguration_timestamp = PointInTimeRestoreConfiguration.AddMember("timestamp", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	PointInTimeRestoreConfiguration_useLatestAvailableBackupTimestamp = PointInTimeRestoreConfiguration.AddMember("useLatestAvailableBackupTimestamp", smithyprelude.Boolean)
-
-	PointInTimeRestoreConfiguration_cloneTableSpaceList = PointInTimeRestoreConfiguration.AddMember("cloneTableSpaceList", _IntegerList)
-
-	_RequestTagMap_key = _RequestTagMap.AddMember("key", _TagKey)
-
-	_RequestTagMap_value = _RequestTagMap.AddMember("value", _TagValue)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", smithyprelude.String)
-
-	ResourceNotFoundException_resourceId = ResourceNotFoundException.AddMember("resourceId", smithyprelude.String)
-
-	ResourceNotFoundException_resourceType = ResourceNotFoundException.AddMember("resourceType", smithyprelude.String)
-
-	_ResponseTagMap_key = _ResponseTagMap.AddMember("key", _TagKey)
-
-	_ResponseTagMap_value = _ResponseTagMap.AddMember("value", _TagValue)
-
-	RestoreFromBackupConfiguration_autonomousDatabaseBackupId = RestoreFromBackupConfiguration.AddMember("autonomousDatabaseBackupId", _ResourceIdOrArn)
-
-	RestoreFromBackupConfiguration_cloneType = RestoreFromBackupConfiguration.AddMember("cloneType", CloneType)
-
-	RestoreFromBackupConfiguration_cloneTableSpaceList = RestoreFromBackupConfiguration.AddMember("cloneTableSpaceList", _IntegerList)
-
-	ServiceQuotaExceededException_message = ServiceQuotaExceededException.AddMember("message", smithyprelude.String)
-
-	ServiceQuotaExceededException_resourceId = ServiceQuotaExceededException.AddMember("resourceId", smithyprelude.String)
-
-	ServiceQuotaExceededException_resourceType = ServiceQuotaExceededException.AddMember("resourceType", smithyprelude.String)
-
-	ServiceQuotaExceededException_quotaCode = ServiceQuotaExceededException.AddMember("quotaCode", smithyprelude.String)
-
-	SourceConfiguration_databaseClone = SourceConfiguration.AddMember("databaseClone", DatabaseCloneConfiguration)
-
-	SourceConfiguration_restoreFromBackup = SourceConfiguration.AddMember("restoreFromBackup", RestoreFromBackupConfiguration)
-
-	SourceConfiguration_pointInTimeRestore = SourceConfiguration.AddMember("pointInTimeRestore", PointInTimeRestoreConfiguration)
-
-	SourceConfiguration_crossRegionDataGuard = SourceConfiguration.AddMember("crossRegionDataGuard", CrossRegionDataGuardConfiguration)
-
-	SourceConfiguration_crossRegionDisasterRecovery = SourceConfiguration.AddMember("crossRegionDisasterRecovery", CrossRegionDisasterRecoveryConfiguration)
-
-	SourceConfiguration_cloneToRefreshable = SourceConfiguration.AddMember("cloneToRefreshable", CloneToRefreshableConfiguration)
-
-	SourceType_NONE = SourceType.AddMember("NONE", smithyprelude.Unit)
-
-	SourceType_DATABASE = SourceType.AddMember("DATABASE", smithyprelude.Unit)
-
-	SourceType_BACKUP_FROM_ID = SourceType.AddMember("BACKUP_FROM_ID", smithyprelude.Unit)
-
-	SourceType_BACKUP_FROM_TIMESTAMP = SourceType.AddMember("BACKUP_FROM_TIMESTAMP", smithyprelude.Unit)
-
-	SourceType_CROSS_REGION_DATAGUARD = SourceType.AddMember("CROSS_REGION_DATAGUARD", smithyprelude.Unit)
-
-	SourceType_CROSS_REGION_DISASTER_RECOVERY = SourceType.AddMember("CROSS_REGION_DISASTER_RECOVERY", smithyprelude.Unit)
-
-	SourceType_CLONE_TO_REFRESHABLE = SourceType.AddMember("CLONE_TO_REFRESHABLE", smithyprelude.Unit)
-
-	SubscriptionError_errorMessage = SubscriptionError.AddMember("errorMessage", smithyprelude.String)
-
-	_SubscriptionErrors_member = _SubscriptionErrors.AddMember("member", SubscriptionError)
-
-	SystemVersionSummary_giVersion = SystemVersionSummary.AddMember("giVersion", smithyprelude.String)
-
-	SystemVersionSummary_shape = SystemVersionSummary.AddMember("shape", smithyprelude.String)
-
-	SystemVersionSummary_systemVersions = SystemVersionSummary.AddMember("systemVersions", _StringList)
-
-	_SystemVersionList_member = _SystemVersionList.AddMember("member", SystemVersionSummary)
-
-	_TagKeys_member = _TagKeys.AddMember("member", _TagKey)
-
-	ThrottlingException_message = ThrottlingException.AddMember("message", smithyprelude.String)
-
-	ThrottlingException_retryAfterSeconds = ThrottlingException.AddMember("retryAfterSeconds", smithyprelude.Integer, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	TransportableTablespace_ttsBundleUrl = TransportableTablespace.AddMember("ttsBundleUrl", smithyprelude.String)
-
-	UpdateAction_ROLLING_APPLY = UpdateAction.AddMember("ROLLING_APPLY", smithyprelude.Unit)
-
-	UpdateAction_NON_ROLLING_APPLY = UpdateAction.AddMember("NON_ROLLING_APPLY", smithyprelude.Unit)
-
-	UpdateAction_PRECHECK = UpdateAction.AddMember("PRECHECK", smithyprelude.Unit)
-
-	UpdateAction_ROLLBACK = UpdateAction.AddMember("ROLLBACK", smithyprelude.Unit)
-
-	ValidationExceptionReason_UNKNOWN_OPERATION = ValidationExceptionReason.AddMember("UNKNOWN_OPERATION", smithyprelude.Unit)
-
-	ValidationExceptionReason_CANNOT_PARSE = ValidationExceptionReason.AddMember("CANNOT_PARSE", smithyprelude.Unit)
-
-	ValidationExceptionReason_FIELD_VALIDATION_FAILED = ValidationExceptionReason.AddMember("FIELD_VALIDATION_FAILED", smithyprelude.Unit)
-
-	ValidationExceptionReason_OTHER = ValidationExceptionReason.AddMember("OTHER", smithyprelude.Unit)
-
-	ValidationExceptionField_name = ValidationExceptionField.AddMember("name", smithyprelude.String)
-
-	ValidationExceptionField_message = ValidationExceptionField.AddMember("message", smithyprelude.String)
-
-	_ValidationExceptionFieldList_member = _ValidationExceptionFieldList.AddMember("member", ValidationExceptionField)
-
-	ValidationException_message = ValidationException.AddMember("message", smithyprelude.String)
-
-	ValidationException_reason = ValidationException.AddMember("reason", ValidationExceptionReason)
-
-	ValidationException_fieldList = ValidationException.AddMember("fieldList", _ValidationExceptionFieldList)
-
-	WalletPasswordSourceConfigurationInput_customerManagedAwsSecret = WalletPasswordSourceConfigurationInput.AddMember("customerManagedAwsSecret", CustomerManagedAwsSecretConfigurationInput)
-
-	WalletType_REGIONAL = WalletType.AddMember("REGIONAL", smithyprelude.Unit)
-
-	WalletType_INSTANCE = WalletType.AddMember("INSTANCE", smithyprelude.Unit)
-
-	AcceptMarketplaceRegistrationInput_marketplaceRegistrationToken = AcceptMarketplaceRegistrationInput.AddMember("marketplaceRegistrationToken", smithyprelude.String)
-
-	AssociateIamRoleToResourceInput_iamRoleArn = AssociateIamRoleToResourceInput.AddMember("iamRoleArn", _RoleArn)
-
-	AssociateIamRoleToResourceInput_awsIntegration = AssociateIamRoleToResourceInput.AddMember("awsIntegration", SupportedAwsIntegration)
-
-	AssociateIamRoleToResourceInput_resourceArn = AssociateIamRoleToResourceInput.AddMember("resourceArn", _Arn)
-
-	AssociateVirtualMachinesToExadbVmClusterInput_exadbVmClusterId = AssociateVirtualMachinesToExadbVmClusterInput.AddMember("exadbVmClusterId", _ResourceIdOrArn)
-
-	AssociateVirtualMachinesToExadbVmClusterInput_desiredNodeCount = AssociateVirtualMachinesToExadbVmClusterInput.AddMember("desiredNodeCount", smithyprelude.Integer)
-
-	AssociateVirtualMachinesToExadbVmClusterOutput_displayName = AssociateVirtualMachinesToExadbVmClusterOutput.AddMember("displayName", smithyprelude.String)
-
-	AssociateVirtualMachinesToExadbVmClusterOutput_status = AssociateVirtualMachinesToExadbVmClusterOutput.AddMember("status", ResourceStatus)
-
-	AssociateVirtualMachinesToExadbVmClusterOutput_statusReason = AssociateVirtualMachinesToExadbVmClusterOutput.AddMember("statusReason", smithyprelude.String)
-
-	AssociateVirtualMachinesToExadbVmClusterOutput_exadbVmClusterId = AssociateVirtualMachinesToExadbVmClusterOutput.AddMember("exadbVmClusterId", smithyprelude.String)
-
-	CreateAutonomousDatabaseBackupInput_autonomousDatabaseId = CreateAutonomousDatabaseBackupInput.AddMember("autonomousDatabaseId", _ResourceIdOrArn)
-
-	CreateAutonomousDatabaseBackupInput_displayName = CreateAutonomousDatabaseBackupInput.AddMember("displayName", _ResourceDisplayName)
-
-	CreateAutonomousDatabaseBackupInput_retentionPeriodInDays = CreateAutonomousDatabaseBackupInput.AddMember("retentionPeriodInDays", smithyprelude.Integer)
-
-	CreateAutonomousDatabaseBackupInput_clientToken = CreateAutonomousDatabaseBackupInput.AddMember("clientToken", _GeneralInputString)
-
-	CreateAutonomousDatabaseBackupInput_tags = CreateAutonomousDatabaseBackupInput.AddMember("tags", _RequestTagMap)
-
-	CreateAutonomousDatabaseBackupOutput_displayName = CreateAutonomousDatabaseBackupOutput.AddMember("displayName", smithyprelude.String)
-
-	CreateAutonomousDatabaseBackupOutput_status = CreateAutonomousDatabaseBackupOutput.AddMember("status", ResourceStatus)
-
-	CreateAutonomousDatabaseBackupOutput_statusReason = CreateAutonomousDatabaseBackupOutput.AddMember("statusReason", smithyprelude.String)
-
-	CreateAutonomousDatabaseBackupOutput_autonomousDatabaseBackupId = CreateAutonomousDatabaseBackupOutput.AddMember("autonomousDatabaseBackupId", smithyprelude.String)
-
-	CreateAutonomousDatabaseInput_odbNetworkId = CreateAutonomousDatabaseInput.AddMember("odbNetworkId", _ResourceIdOrArn)
-
-	CreateAutonomousDatabaseInput_displayName = CreateAutonomousDatabaseInput.AddMember("displayName", _ResourceDisplayName)
-
-	CreateAutonomousDatabaseInput_dbName = CreateAutonomousDatabaseInput.AddMember("dbName", smithyprelude.String)
-
-	CreateAutonomousDatabaseInput_adminPassword = CreateAutonomousDatabaseInput.AddMember("adminPassword", _SensitiveString)
-
-	CreateAutonomousDatabaseInput_computeCount = CreateAutonomousDatabaseInput.AddMember("computeCount", smithyprelude.Double)
-
-	CreateAutonomousDatabaseInput_dataStorageSizeInTBs = CreateAutonomousDatabaseInput.AddMember("dataStorageSizeInTBs", smithyprelude.Integer)
-
-	CreateAutonomousDatabaseInput_dataStorageSizeInGBs = CreateAutonomousDatabaseInput.AddMember("dataStorageSizeInGBs", smithyprelude.Integer)
-
-	CreateAutonomousDatabaseInput_dbWorkload = CreateAutonomousDatabaseInput.AddMember("dbWorkload", DbWorkload)
-
-	CreateAutonomousDatabaseInput_isAutoScalingEnabled = CreateAutonomousDatabaseInput.AddMember("isAutoScalingEnabled", smithyprelude.Boolean)
-
-	CreateAutonomousDatabaseInput_isAutoScalingForStorageEnabled = CreateAutonomousDatabaseInput.AddMember("isAutoScalingForStorageEnabled", smithyprelude.Boolean)
-
-	CreateAutonomousDatabaseInput_licenseModel = CreateAutonomousDatabaseInput.AddMember("licenseModel", LicenseModel)
-
-	CreateAutonomousDatabaseInput_characterSet = CreateAutonomousDatabaseInput.AddMember("characterSet", smithyprelude.String)
-
-	CreateAutonomousDatabaseInput_ncharacterSet = CreateAutonomousDatabaseInput.AddMember("ncharacterSet", smithyprelude.String)
-
-	CreateAutonomousDatabaseInput_dbVersion = CreateAutonomousDatabaseInput.AddMember("dbVersion", smithyprelude.String)
-
-	CreateAutonomousDatabaseInput_databaseEdition = CreateAutonomousDatabaseInput.AddMember("databaseEdition", DatabaseEdition)
-
-	CreateAutonomousDatabaseInput_standbyAllowlistedIpsSource = CreateAutonomousDatabaseInput.AddMember("standbyAllowlistedIpsSource", StandbyAllowlistedIpsSource)
-
-	CreateAutonomousDatabaseInput_autonomousMaintenanceScheduleType = CreateAutonomousDatabaseInput.AddMember("autonomousMaintenanceScheduleType", AutonomousMaintenanceScheduleType)
-
-	CreateAutonomousDatabaseInput_backupRetentionPeriodInDays = CreateAutonomousDatabaseInput.AddMember("backupRetentionPeriodInDays", smithyprelude.Integer)
-
-	CreateAutonomousDatabaseInput_byolComputeCountLimit = CreateAutonomousDatabaseInput.AddMember("byolComputeCountLimit", smithyprelude.Double)
-
-	CreateAutonomousDatabaseInput_cpuCoreCount = CreateAutonomousDatabaseInput.AddMember("cpuCoreCount", smithyprelude.Integer)
-
-	CreateAutonomousDatabaseInput_customerContactsToSendToOCI = CreateAutonomousDatabaseInput.AddMember("customerContactsToSendToOCI", _CustomerContacts)
-
-	CreateAutonomousDatabaseInput_privateEndpointIp = CreateAutonomousDatabaseInput.AddMember("privateEndpointIp", smithyprelude.String)
-
-	CreateAutonomousDatabaseInput_privateEndpointLabel = CreateAutonomousDatabaseInput.AddMember("privateEndpointLabel", smithyprelude.String)
-
-	CreateAutonomousDatabaseInput_resourcePoolLeaderId = CreateAutonomousDatabaseInput.AddMember("resourcePoolLeaderId", _ResourceIdOrArn)
-
-	CreateAutonomousDatabaseInput_resourcePoolSummary = CreateAutonomousDatabaseInput.AddMember("resourcePoolSummary", ResourcePoolSummary)
-
-	CreateAutonomousDatabaseInput_scheduledOperations = CreateAutonomousDatabaseInput.AddMember("scheduledOperations", _ScheduledOperationDetailsList)
-
-	CreateAutonomousDatabaseInput_standbyAllowlistedIps = CreateAutonomousDatabaseInput.AddMember("standbyAllowlistedIps", _StringList)
-
-	CreateAutonomousDatabaseInput_allowlistedIps = CreateAutonomousDatabaseInput.AddMember("allowlistedIps", _StringList)
-
-	CreateAutonomousDatabaseInput_transportableTablespace = CreateAutonomousDatabaseInput.AddMember("transportableTablespace", TransportableTablespace)
-
-	CreateAutonomousDatabaseInput_isBackupRetentionLocked = CreateAutonomousDatabaseInput.AddMember("isBackupRetentionLocked", smithyprelude.Boolean)
-
-	CreateAutonomousDatabaseInput_isLocalDataGuardEnabled = CreateAutonomousDatabaseInput.AddMember("isLocalDataGuardEnabled", smithyprelude.Boolean)
-
-	CreateAutonomousDatabaseInput_isMtlsConnectionRequired = CreateAutonomousDatabaseInput.AddMember("isMtlsConnectionRequired", smithyprelude.Boolean)
-
-	CreateAutonomousDatabaseInput_dbToolsDetails = CreateAutonomousDatabaseInput.AddMember("dbToolsDetails", _DatabaseToolList)
-
-	CreateAutonomousDatabaseInput_source = CreateAutonomousDatabaseInput.AddMember("source", SourceType)
-
-	CreateAutonomousDatabaseInput_sourceConfiguration = CreateAutonomousDatabaseInput.AddMember("sourceConfiguration", SourceConfiguration)
-
-	CreateAutonomousDatabaseInput_encryptionKeyProvider = CreateAutonomousDatabaseInput.AddMember("encryptionKeyProvider", EncryptionKeyProviderInput)
-
-	CreateAutonomousDatabaseInput_encryptionKeyConfiguration = CreateAutonomousDatabaseInput.AddMember("encryptionKeyConfiguration", EncryptionKeyConfigurationInput)
-
-	CreateAutonomousDatabaseInput_adminPasswordSource = CreateAutonomousDatabaseInput.AddMember("adminPasswordSource", AdminPasswordSource)
-
-	CreateAutonomousDatabaseInput_adminPasswordSourceConfiguration = CreateAutonomousDatabaseInput.AddMember("adminPasswordSourceConfiguration", AdminPasswordSourceConfigurationInput)
-
-	CreateAutonomousDatabaseInput_clientToken = CreateAutonomousDatabaseInput.AddMember("clientToken", _GeneralInputString)
-
-	CreateAutonomousDatabaseInput_tags = CreateAutonomousDatabaseInput.AddMember("tags", _RequestTagMap)
-
-	CreateAutonomousDatabaseOutput_autonomousDatabaseId = CreateAutonomousDatabaseOutput.AddMember("autonomousDatabaseId", smithyprelude.String)
-
-	CreateAutonomousDatabaseOutput_displayName = CreateAutonomousDatabaseOutput.AddMember("displayName", smithyprelude.String)
-
-	CreateAutonomousDatabaseOutput_status = CreateAutonomousDatabaseOutput.AddMember("status", AutonomousDatabaseResourceStatus)
-
-	CreateAutonomousDatabaseOutput_statusReason = CreateAutonomousDatabaseOutput.AddMember("statusReason", smithyprelude.String)
-
-	CreateAutonomousDatabaseWalletInput_autonomousDatabaseId = CreateAutonomousDatabaseWalletInput.AddMember("autonomousDatabaseId", _ResourceIdOrArn)
-
-	CreateAutonomousDatabaseWalletInput_walletType = CreateAutonomousDatabaseWalletInput.AddMember("walletType", WalletType)
-
-	CreateAutonomousDatabaseWalletInput_password = CreateAutonomousDatabaseWalletInput.AddMember("password", _SensitiveString)
-
-	CreateAutonomousDatabaseWalletInput_passwordSource = CreateAutonomousDatabaseWalletInput.AddMember("passwordSource", WalletPasswordSource)
-
-	CreateAutonomousDatabaseWalletInput_passwordSourceConfiguration = CreateAutonomousDatabaseWalletInput.AddMember("passwordSourceConfiguration", WalletPasswordSourceConfigurationInput)
-
-	CreateAutonomousDatabaseWalletInput_clientToken = CreateAutonomousDatabaseWalletInput.AddMember("clientToken", _GeneralInputString)
-
-	CreateAutonomousDatabaseWalletOutput_autonomousDatabaseWalletFile = CreateAutonomousDatabaseWalletOutput.AddMember("autonomousDatabaseWalletFile", _AutonomousDatabaseWalletFile)
-
-	CreateCloudAutonomousVmClusterInput_cloudExadataInfrastructureId = CreateCloudAutonomousVmClusterInput.AddMember("cloudExadataInfrastructureId", _ResourceIdOrArn)
-
-	CreateCloudAutonomousVmClusterInput_odbNetworkId = CreateCloudAutonomousVmClusterInput.AddMember("odbNetworkId", _ResourceIdOrArn)
-
-	CreateCloudAutonomousVmClusterInput_displayName = CreateCloudAutonomousVmClusterInput.AddMember("displayName", _ResourceDisplayName)
-
-	CreateCloudAutonomousVmClusterInput_clientToken = CreateCloudAutonomousVmClusterInput.AddMember("clientToken", _GeneralInputString)
-
-	CreateCloudAutonomousVmClusterInput_autonomousDataStorageSizeInTBs = CreateCloudAutonomousVmClusterInput.AddMember("autonomousDataStorageSizeInTBs", smithyprelude.Double)
-
-	CreateCloudAutonomousVmClusterInput_cpuCoreCountPerNode = CreateCloudAutonomousVmClusterInput.AddMember("cpuCoreCountPerNode", smithyprelude.Integer)
-
-	CreateCloudAutonomousVmClusterInput_dbServers = CreateCloudAutonomousVmClusterInput.AddMember("dbServers", _StringList)
-
-	CreateCloudAutonomousVmClusterInput_description = CreateCloudAutonomousVmClusterInput.AddMember("description", smithyprelude.String)
-
-	CreateCloudAutonomousVmClusterInput_isMtlsEnabledVmCluster = CreateCloudAutonomousVmClusterInput.AddMember("isMtlsEnabledVmCluster", smithyprelude.Boolean)
-
-	CreateCloudAutonomousVmClusterInput_licenseModel = CreateCloudAutonomousVmClusterInput.AddMember("licenseModel", LicenseModel)
-
-	CreateCloudAutonomousVmClusterInput_maintenanceWindow = CreateCloudAutonomousVmClusterInput.AddMember("maintenanceWindow", MaintenanceWindow)
-
-	CreateCloudAutonomousVmClusterInput_memoryPerOracleComputeUnitInGBs = CreateCloudAutonomousVmClusterInput.AddMember("memoryPerOracleComputeUnitInGBs", smithyprelude.Integer)
-
-	CreateCloudAutonomousVmClusterInput_scanListenerPortNonTls = CreateCloudAutonomousVmClusterInput.AddMember("scanListenerPortNonTls", smithyprelude.Integer)
-
-	CreateCloudAutonomousVmClusterInput_scanListenerPortTls = CreateCloudAutonomousVmClusterInput.AddMember("scanListenerPortTls", smithyprelude.Integer)
-
-	CreateCloudAutonomousVmClusterInput_tags = CreateCloudAutonomousVmClusterInput.AddMember("tags", _RequestTagMap)
-
-	CreateCloudAutonomousVmClusterInput_timeZone = CreateCloudAutonomousVmClusterInput.AddMember("timeZone", smithyprelude.String)
-
-	CreateCloudAutonomousVmClusterInput_totalContainerDatabases = CreateCloudAutonomousVmClusterInput.AddMember("totalContainerDatabases", smithyprelude.Integer)
-
-	CreateCloudAutonomousVmClusterOutput_displayName = CreateCloudAutonomousVmClusterOutput.AddMember("displayName", smithyprelude.String)
-
-	CreateCloudAutonomousVmClusterOutput_status = CreateCloudAutonomousVmClusterOutput.AddMember("status", ResourceStatus)
-
-	CreateCloudAutonomousVmClusterOutput_statusReason = CreateCloudAutonomousVmClusterOutput.AddMember("statusReason", smithyprelude.String)
-
-	CreateCloudAutonomousVmClusterOutput_cloudAutonomousVmClusterId = CreateCloudAutonomousVmClusterOutput.AddMember("cloudAutonomousVmClusterId", smithyprelude.String)
-
-	CreateCloudExadataInfrastructureInput_displayName = CreateCloudExadataInfrastructureInput.AddMember("displayName", _ResourceDisplayName)
-
-	CreateCloudExadataInfrastructureInput_shape = CreateCloudExadataInfrastructureInput.AddMember("shape", _GeneralInputString)
-
-	CreateCloudExadataInfrastructureInput_availabilityZone = CreateCloudExadataInfrastructureInput.AddMember("availabilityZone", smithyprelude.String)
-
-	CreateCloudExadataInfrastructureInput_availabilityZoneId = CreateCloudExadataInfrastructureInput.AddMember("availabilityZoneId", smithyprelude.String)
-
-	CreateCloudExadataInfrastructureInput_tags = CreateCloudExadataInfrastructureInput.AddMember("tags", _RequestTagMap)
-
-	CreateCloudExadataInfrastructureInput_computeCount = CreateCloudExadataInfrastructureInput.AddMember("computeCount", smithyprelude.Integer)
-
-	CreateCloudExadataInfrastructureInput_customerContactsToSendToOCI = CreateCloudExadataInfrastructureInput.AddMember("customerContactsToSendToOCI", _CustomerContacts)
-
-	CreateCloudExadataInfrastructureInput_maintenanceWindow = CreateCloudExadataInfrastructureInput.AddMember("maintenanceWindow", MaintenanceWindow)
-
-	CreateCloudExadataInfrastructureInput_storageCount = CreateCloudExadataInfrastructureInput.AddMember("storageCount", smithyprelude.Integer)
-
-	CreateCloudExadataInfrastructureInput_clientToken = CreateCloudExadataInfrastructureInput.AddMember("clientToken", _GeneralInputString)
-
-	CreateCloudExadataInfrastructureInput_databaseServerType = CreateCloudExadataInfrastructureInput.AddMember("databaseServerType", _GeneralInputString)
-
-	CreateCloudExadataInfrastructureInput_storageServerType = CreateCloudExadataInfrastructureInput.AddMember("storageServerType", _GeneralInputString)
-
-	CreateCloudExadataInfrastructureOutput_displayName = CreateCloudExadataInfrastructureOutput.AddMember("displayName", smithyprelude.String)
-
-	CreateCloudExadataInfrastructureOutput_status = CreateCloudExadataInfrastructureOutput.AddMember("status", ResourceStatus)
-
-	CreateCloudExadataInfrastructureOutput_statusReason = CreateCloudExadataInfrastructureOutput.AddMember("statusReason", smithyprelude.String)
-
-	CreateCloudExadataInfrastructureOutput_cloudExadataInfrastructureId = CreateCloudExadataInfrastructureOutput.AddMember("cloudExadataInfrastructureId", smithyprelude.String)
-
-	CreateCloudVmClusterInput_cloudExadataInfrastructureId = CreateCloudVmClusterInput.AddMember("cloudExadataInfrastructureId", _ResourceIdOrArn)
-
-	CreateCloudVmClusterInput_cpuCoreCount = CreateCloudVmClusterInput.AddMember("cpuCoreCount", smithyprelude.Integer)
-
-	CreateCloudVmClusterInput_displayName = CreateCloudVmClusterInput.AddMember("displayName", _ResourceDisplayName)
-
-	CreateCloudVmClusterInput_giVersion = CreateCloudVmClusterInput.AddMember("giVersion", smithyprelude.String)
-
-	CreateCloudVmClusterInput_hostname = CreateCloudVmClusterInput.AddMember("hostname", _Hostname)
-
-	CreateCloudVmClusterInput_sshPublicKeys = CreateCloudVmClusterInput.AddMember("sshPublicKeys", _StringList)
-
-	CreateCloudVmClusterInput_odbNetworkId = CreateCloudVmClusterInput.AddMember("odbNetworkId", _ResourceIdOrArn)
-
-	CreateCloudVmClusterInput_clusterName = CreateCloudVmClusterInput.AddMember("clusterName", _ClusterName)
-
-	CreateCloudVmClusterInput_dataCollectionOptions = CreateCloudVmClusterInput.AddMember("dataCollectionOptions", DataCollectionOptions)
-
-	CreateCloudVmClusterInput_dataStorageSizeInTBs = CreateCloudVmClusterInput.AddMember("dataStorageSizeInTBs", smithyprelude.Double)
-
-	CreateCloudVmClusterInput_dbNodeStorageSizeInGBs = CreateCloudVmClusterInput.AddMember("dbNodeStorageSizeInGBs", smithyprelude.Integer)
-
-	CreateCloudVmClusterInput_dbServers = CreateCloudVmClusterInput.AddMember("dbServers", _StringList)
-
-	CreateCloudVmClusterInput_tags = CreateCloudVmClusterInput.AddMember("tags", _RequestTagMap)
-
-	CreateCloudVmClusterInput_isLocalBackupEnabled = CreateCloudVmClusterInput.AddMember("isLocalBackupEnabled", smithyprelude.Boolean)
-
-	CreateCloudVmClusterInput_isSparseDiskgroupEnabled = CreateCloudVmClusterInput.AddMember("isSparseDiskgroupEnabled", smithyprelude.Boolean)
-
-	CreateCloudVmClusterInput_licenseModel = CreateCloudVmClusterInput.AddMember("licenseModel", LicenseModel)
-
-	CreateCloudVmClusterInput_memorySizeInGBs = CreateCloudVmClusterInput.AddMember("memorySizeInGBs", smithyprelude.Integer)
-
-	CreateCloudVmClusterInput_systemVersion = CreateCloudVmClusterInput.AddMember("systemVersion", smithyprelude.String)
-
-	CreateCloudVmClusterInput_timeZone = CreateCloudVmClusterInput.AddMember("timeZone", smithyprelude.String)
-
-	CreateCloudVmClusterInput_clientToken = CreateCloudVmClusterInput.AddMember("clientToken", _GeneralInputString)
-
-	CreateCloudVmClusterInput_scanListenerPortTcp = CreateCloudVmClusterInput.AddMember("scanListenerPortTcp", smithyprelude.Integer)
-
-	CreateCloudVmClusterOutput_displayName = CreateCloudVmClusterOutput.AddMember("displayName", smithyprelude.String)
-
-	CreateCloudVmClusterOutput_status = CreateCloudVmClusterOutput.AddMember("status", ResourceStatus)
-
-	CreateCloudVmClusterOutput_statusReason = CreateCloudVmClusterOutput.AddMember("statusReason", smithyprelude.String)
-
-	CreateCloudVmClusterOutput_cloudVmClusterId = CreateCloudVmClusterOutput.AddMember("cloudVmClusterId", smithyprelude.String)
-
-	CreateExadbVmClusterInput_displayName = CreateExadbVmClusterInput.AddMember("displayName", _ResourceDisplayName)
-
-	CreateExadbVmClusterInput_enabledEcpuCount = CreateExadbVmClusterInput.AddMember("enabledEcpuCount", smithyprelude.Integer)
-
-	CreateExadbVmClusterInput_exascaleDbStorageVaultId = CreateExadbVmClusterInput.AddMember("exascaleDbStorageVaultId", _ResourceIdOrArn)
-
-	CreateExadbVmClusterInput_gridImageId = CreateExadbVmClusterInput.AddMember("gridImageId", smithyprelude.String)
-
-	CreateExadbVmClusterInput_hostname = CreateExadbVmClusterInput.AddMember("hostname", _Hostname)
-
-	CreateExadbVmClusterInput_nodeCount = CreateExadbVmClusterInput.AddMember("nodeCount", smithyprelude.Integer)
-
-	CreateExadbVmClusterInput_odbNetworkId = CreateExadbVmClusterInput.AddMember("odbNetworkId", _ResourceIdOrArn)
-
-	CreateExadbVmClusterInput_shape = CreateExadbVmClusterInput.AddMember("shape", smithyprelude.String)
-
-	CreateExadbVmClusterInput_sshPublicKeys = CreateExadbVmClusterInput.AddMember("sshPublicKeys", _StringList)
-
-	CreateExadbVmClusterInput_totalEcpuCount = CreateExadbVmClusterInput.AddMember("totalEcpuCount", smithyprelude.Integer)
-
-	CreateExadbVmClusterInput_vmFileSystemStorageTotalSizeInGBs = CreateExadbVmClusterInput.AddMember("vmFileSystemStorageTotalSizeInGBs", smithyprelude.Integer)
-
-	CreateExadbVmClusterInput_clusterName = CreateExadbVmClusterInput.AddMember("clusterName", _ClusterName)
-
-	CreateExadbVmClusterInput_dataCollectionOptions = CreateExadbVmClusterInput.AddMember("dataCollectionOptions", DataCollectionOptions)
-
-	CreateExadbVmClusterInput_licenseModel = CreateExadbVmClusterInput.AddMember("licenseModel", LicenseModel)
-
-	CreateExadbVmClusterInput_scanListenerPortTcp = CreateExadbVmClusterInput.AddMember("scanListenerPortTcp", smithyprelude.Integer)
-
-	CreateExadbVmClusterInput_scanListenerPortTcpSsl = CreateExadbVmClusterInput.AddMember("scanListenerPortTcpSsl", smithyprelude.Integer)
-
-	CreateExadbVmClusterInput_shapeAttribute = CreateExadbVmClusterInput.AddMember("shapeAttribute", ShapeAttribute)
-
-	CreateExadbVmClusterInput_systemVersion = CreateExadbVmClusterInput.AddMember("systemVersion", smithyprelude.String)
-
-	CreateExadbVmClusterInput_tags = CreateExadbVmClusterInput.AddMember("tags", _RequestTagMap)
-
-	CreateExadbVmClusterInput_timeZone = CreateExadbVmClusterInput.AddMember("timeZone", smithyprelude.String)
-
-	CreateExadbVmClusterInput_clientToken = CreateExadbVmClusterInput.AddMember("clientToken", _GeneralInputString)
-
-	CreateExadbVmClusterOutput_displayName = CreateExadbVmClusterOutput.AddMember("displayName", smithyprelude.String)
-
-	CreateExadbVmClusterOutput_status = CreateExadbVmClusterOutput.AddMember("status", ResourceStatus)
-
-	CreateExadbVmClusterOutput_statusReason = CreateExadbVmClusterOutput.AddMember("statusReason", smithyprelude.String)
-
-	CreateExadbVmClusterOutput_exadbVmClusterId = CreateExadbVmClusterOutput.AddMember("exadbVmClusterId", smithyprelude.String)
-
-	CreateExascaleDbStorageVaultInput_displayName = CreateExascaleDbStorageVaultInput.AddMember("displayName", _ResourceDisplayName)
-
-	CreateExascaleDbStorageVaultInput_highCapacityDatabaseStorageTotalSizeInGBs = CreateExascaleDbStorageVaultInput.AddMember("highCapacityDatabaseStorageTotalSizeInGBs", smithyprelude.Integer)
-
-	CreateExascaleDbStorageVaultInput_additionalFlashCacheInPercent = CreateExascaleDbStorageVaultInput.AddMember("additionalFlashCacheInPercent", smithyprelude.Integer)
-
-	CreateExascaleDbStorageVaultInput_autoscaleLimitInGBs = CreateExascaleDbStorageVaultInput.AddMember("autoscaleLimitInGBs", smithyprelude.Integer)
-
-	CreateExascaleDbStorageVaultInput_availabilityZoneId = CreateExascaleDbStorageVaultInput.AddMember("availabilityZoneId", smithyprelude.String)
-
-	CreateExascaleDbStorageVaultInput_availabilityZone = CreateExascaleDbStorageVaultInput.AddMember("availabilityZone", smithyprelude.String)
-
-	CreateExascaleDbStorageVaultInput_description = CreateExascaleDbStorageVaultInput.AddMember("description", smithyprelude.String)
-
-	CreateExascaleDbStorageVaultInput_isAutoscaleEnabled = CreateExascaleDbStorageVaultInput.AddMember("isAutoscaleEnabled", smithyprelude.Boolean)
-
-	CreateExascaleDbStorageVaultInput_tags = CreateExascaleDbStorageVaultInput.AddMember("tags", _RequestTagMap)
-
-	CreateExascaleDbStorageVaultInput_timeZone = CreateExascaleDbStorageVaultInput.AddMember("timeZone", smithyprelude.String)
-
-	CreateExascaleDbStorageVaultInput_clientToken = CreateExascaleDbStorageVaultInput.AddMember("clientToken", _GeneralInputString)
-
-	CreateExascaleDbStorageVaultOutput_displayName = CreateExascaleDbStorageVaultOutput.AddMember("displayName", smithyprelude.String)
-
-	CreateExascaleDbStorageVaultOutput_status = CreateExascaleDbStorageVaultOutput.AddMember("status", ResourceStatus)
-
-	CreateExascaleDbStorageVaultOutput_statusReason = CreateExascaleDbStorageVaultOutput.AddMember("statusReason", smithyprelude.String)
-
-	CreateExascaleDbStorageVaultOutput_exascaleDbStorageVaultId = CreateExascaleDbStorageVaultOutput.AddMember("exascaleDbStorageVaultId", smithyprelude.String)
-
-	CreateOdbNetworkInput_displayName = CreateOdbNetworkInput.AddMember("displayName", _ResourceDisplayName)
-
-	CreateOdbNetworkInput_availabilityZone = CreateOdbNetworkInput.AddMember("availabilityZone", smithyprelude.String)
-
-	CreateOdbNetworkInput_availabilityZoneId = CreateOdbNetworkInput.AddMember("availabilityZoneId", smithyprelude.String)
-
-	CreateOdbNetworkInput_clientSubnetCidr = CreateOdbNetworkInput.AddMember("clientSubnetCidr", smithyprelude.String)
-
-	CreateOdbNetworkInput_backupSubnetCidr = CreateOdbNetworkInput.AddMember("backupSubnetCidr", smithyprelude.String)
-
-	CreateOdbNetworkInput_customDomainName = CreateOdbNetworkInput.AddMember("customDomainName", smithyprelude.String)
-
-	CreateOdbNetworkInput_defaultDnsPrefix = CreateOdbNetworkInput.AddMember("defaultDnsPrefix", smithyprelude.String)
-
-	CreateOdbNetworkInput_clientToken = CreateOdbNetworkInput.AddMember("clientToken", _GeneralInputString)
-
-	CreateOdbNetworkInput_s3Access = CreateOdbNetworkInput.AddMember("s3Access", Access)
-
-	CreateOdbNetworkInput_zeroEtlAccess = CreateOdbNetworkInput.AddMember("zeroEtlAccess", Access)
-
-	CreateOdbNetworkInput_stsAccess = CreateOdbNetworkInput.AddMember("stsAccess", Access)
-
-	CreateOdbNetworkInput_kmsAccess = CreateOdbNetworkInput.AddMember("kmsAccess", Access)
-
-	CreateOdbNetworkInput_s3PolicyDocument = CreateOdbNetworkInput.AddMember("s3PolicyDocument", _PolicyDocument)
-
-	CreateOdbNetworkInput_stsPolicyDocument = CreateOdbNetworkInput.AddMember("stsPolicyDocument", _PolicyDocument)
-
-	CreateOdbNetworkInput_kmsPolicyDocument = CreateOdbNetworkInput.AddMember("kmsPolicyDocument", _PolicyDocument)
-
-	CreateOdbNetworkInput_crossRegionS3RestoreSourcesToEnable = CreateOdbNetworkInput.AddMember("crossRegionS3RestoreSourcesToEnable", _StringList)
-
-	CreateOdbNetworkInput_tags = CreateOdbNetworkInput.AddMember("tags", _RequestTagMap)
-
-	CreateOdbNetworkOutput_displayName = CreateOdbNetworkOutput.AddMember("displayName", smithyprelude.String)
-
-	CreateOdbNetworkOutput_status = CreateOdbNetworkOutput.AddMember("status", ResourceStatus)
-
-	CreateOdbNetworkOutput_statusReason = CreateOdbNetworkOutput.AddMember("statusReason", smithyprelude.String)
-
-	CreateOdbNetworkOutput_odbNetworkId = CreateOdbNetworkOutput.AddMember("odbNetworkId", smithyprelude.String)
-
-	CreateOdbPeeringConnectionInput_odbNetworkId = CreateOdbPeeringConnectionInput.AddMember("odbNetworkId", _ResourceIdOrArn)
-
-	CreateOdbPeeringConnectionInput_peerNetworkId = CreateOdbPeeringConnectionInput.AddMember("peerNetworkId", _ResourceIdOrArn)
-
-	CreateOdbPeeringConnectionInput_displayName = CreateOdbPeeringConnectionInput.AddMember("displayName", _ResourceDisplayName)
-
-	CreateOdbPeeringConnectionInput_peerNetworkCidrsToBeAdded = CreateOdbPeeringConnectionInput.AddMember("peerNetworkCidrsToBeAdded", _PeeredCidrList)
-
-	CreateOdbPeeringConnectionInput_peerNetworkRouteTableIds = CreateOdbPeeringConnectionInput.AddMember("peerNetworkRouteTableIds", _PeerNetworkRouteTableIdList)
-
-	CreateOdbPeeringConnectionInput_clientToken = CreateOdbPeeringConnectionInput.AddMember("clientToken", _GeneralInputString)
-
-	CreateOdbPeeringConnectionInput_tags = CreateOdbPeeringConnectionInput.AddMember("tags", _RequestTagMap)
-
-	CreateOdbPeeringConnectionOutput_displayName = CreateOdbPeeringConnectionOutput.AddMember("displayName", smithyprelude.String)
-
-	CreateOdbPeeringConnectionOutput_status = CreateOdbPeeringConnectionOutput.AddMember("status", ResourceStatus)
-
-	CreateOdbPeeringConnectionOutput_statusReason = CreateOdbPeeringConnectionOutput.AddMember("statusReason", smithyprelude.String)
-
-	CreateOdbPeeringConnectionOutput_odbPeeringConnectionId = CreateOdbPeeringConnectionOutput.AddMember("odbPeeringConnectionId", smithyprelude.String)
-
-	DeleteAutonomousDatabaseBackupInput_autonomousDatabaseBackupId = DeleteAutonomousDatabaseBackupInput.AddMember("autonomousDatabaseBackupId", _ResourceId, &smithytraits.HTTPLabel{})
-
-	DeleteAutonomousDatabaseInput_autonomousDatabaseId = DeleteAutonomousDatabaseInput.AddMember("autonomousDatabaseId", _ResourceIdOrArn, &smithytraits.HTTPLabel{})
-
-	DeleteCloudAutonomousVmClusterInput_cloudAutonomousVmClusterId = DeleteCloudAutonomousVmClusterInput.AddMember("cloudAutonomousVmClusterId", _ResourceId, &smithytraits.HTTPLabel{})
-
-	DeleteCloudExadataInfrastructureInput_cloudExadataInfrastructureId = DeleteCloudExadataInfrastructureInput.AddMember("cloudExadataInfrastructureId", _ResourceIdOrArn, &smithytraits.HTTPLabel{})
-
-	DeleteCloudVmClusterInput_cloudVmClusterId = DeleteCloudVmClusterInput.AddMember("cloudVmClusterId", _ResourceId, &smithytraits.HTTPLabel{})
-
-	DeleteExadbVmClusterInput_exadbVmClusterId = DeleteExadbVmClusterInput.AddMember("exadbVmClusterId", _ResourceIdOrArn)
-
-	DeleteExascaleDbStorageVaultInput_exascaleDbStorageVaultId = DeleteExascaleDbStorageVaultInput.AddMember("exascaleDbStorageVaultId", _ResourceIdOrArn)
-
-	DeleteOdbNetworkInput_odbNetworkId = DeleteOdbNetworkInput.AddMember("odbNetworkId", _ResourceIdOrArn, &smithytraits.HTTPLabel{})
-
-	DeleteOdbNetworkInput_deleteAssociatedResources = DeleteOdbNetworkInput.AddMember("deleteAssociatedResources", smithyprelude.Boolean)
-
-	DeleteOdbPeeringConnectionInput_odbPeeringConnectionId = DeleteOdbPeeringConnectionInput.AddMember("odbPeeringConnectionId", _ResourceIdOrArn, &smithytraits.HTTPLabel{})
-
-	DisassociateIamRoleFromResourceInput_iamRoleArn = DisassociateIamRoleFromResourceInput.AddMember("iamRoleArn", _RoleArn)
-
-	DisassociateIamRoleFromResourceInput_awsIntegration = DisassociateIamRoleFromResourceInput.AddMember("awsIntegration", SupportedAwsIntegration)
-
-	DisassociateIamRoleFromResourceInput_resourceArn = DisassociateIamRoleFromResourceInput.AddMember("resourceArn", _Arn)
-
-	DisassociateVirtualMachinesFromExadbVmClusterInput_exadbVmClusterId = DisassociateVirtualMachinesFromExadbVmClusterInput.AddMember("exadbVmClusterId", _ResourceIdOrArn)
-
-	DisassociateVirtualMachinesFromExadbVmClusterInput_dbNodeIds = DisassociateVirtualMachinesFromExadbVmClusterInput.AddMember("dbNodeIds", _ResourceIdList)
-
-	DisassociateVirtualMachinesFromExadbVmClusterOutput_displayName = DisassociateVirtualMachinesFromExadbVmClusterOutput.AddMember("displayName", smithyprelude.String)
-
-	DisassociateVirtualMachinesFromExadbVmClusterOutput_status = DisassociateVirtualMachinesFromExadbVmClusterOutput.AddMember("status", ResourceStatus)
-
-	DisassociateVirtualMachinesFromExadbVmClusterOutput_statusReason = DisassociateVirtualMachinesFromExadbVmClusterOutput.AddMember("statusReason", smithyprelude.String)
-
-	DisassociateVirtualMachinesFromExadbVmClusterOutput_exadbVmClusterId = DisassociateVirtualMachinesFromExadbVmClusterOutput.AddMember("exadbVmClusterId", smithyprelude.String)
-
-	FailoverAutonomousDatabaseInput_autonomousDatabaseId = FailoverAutonomousDatabaseInput.AddMember("autonomousDatabaseId", _ResourceIdOrArn)
-
-	FailoverAutonomousDatabaseInput_peerDbArn = FailoverAutonomousDatabaseInput.AddMember("peerDbArn", _ResourceArn)
-
-	FailoverAutonomousDatabaseOutput_autonomousDatabaseId = FailoverAutonomousDatabaseOutput.AddMember("autonomousDatabaseId", smithyprelude.String)
-
-	FailoverAutonomousDatabaseOutput_displayName = FailoverAutonomousDatabaseOutput.AddMember("displayName", smithyprelude.String)
-
-	FailoverAutonomousDatabaseOutput_status = FailoverAutonomousDatabaseOutput.AddMember("status", AutonomousDatabaseResourceStatus)
-
-	FailoverAutonomousDatabaseOutput_statusReason = FailoverAutonomousDatabaseOutput.AddMember("statusReason", smithyprelude.String)
-
-	GetAutonomousDatabaseBackupInput_autonomousDatabaseBackupId = GetAutonomousDatabaseBackupInput.AddMember("autonomousDatabaseBackupId", _ResourceId, &smithytraits.HTTPLabel{})
-
-	GetAutonomousDatabaseBackupOutput_autonomousDatabaseBackup = GetAutonomousDatabaseBackupOutput.AddMember("autonomousDatabaseBackup", AutonomousDatabaseBackup)
-
-	GetAutonomousDatabaseInput_autonomousDatabaseId = GetAutonomousDatabaseInput.AddMember("autonomousDatabaseId", _ResourceIdOrArn, &smithytraits.HTTPLabel{})
-
-	GetAutonomousDatabaseOutput_autonomousDatabase = GetAutonomousDatabaseOutput.AddMember("autonomousDatabase", AutonomousDatabase)
-
-	GetAutonomousDatabaseWalletDetailsInput_autonomousDatabaseId = GetAutonomousDatabaseWalletDetailsInput.AddMember("autonomousDatabaseId", _ResourceIdOrArn)
-
-	GetAutonomousDatabaseWalletDetailsOutput_autonomousDatabaseWalletDetails = GetAutonomousDatabaseWalletDetailsOutput.AddMember("autonomousDatabaseWalletDetails", AutonomousDatabaseWalletDetails)
-
-	GetCloudAutonomousVmClusterInput_cloudAutonomousVmClusterId = GetCloudAutonomousVmClusterInput.AddMember("cloudAutonomousVmClusterId", _ResourceId, &smithytraits.HTTPLabel{})
-
-	GetCloudAutonomousVmClusterOutput_cloudAutonomousVmCluster = GetCloudAutonomousVmClusterOutput.AddMember("cloudAutonomousVmCluster", CloudAutonomousVmCluster)
-
-	GetCloudExadataInfrastructureInput_cloudExadataInfrastructureId = GetCloudExadataInfrastructureInput.AddMember("cloudExadataInfrastructureId", _ResourceIdOrArn, &smithytraits.HTTPLabel{})
-
-	GetCloudExadataInfrastructureOutput_cloudExadataInfrastructure = GetCloudExadataInfrastructureOutput.AddMember("cloudExadataInfrastructure", CloudExadataInfrastructure)
-
-	GetCloudExadataInfrastructureUnallocatedResourcesInput_cloudExadataInfrastructureId = GetCloudExadataInfrastructureUnallocatedResourcesInput.AddMember("cloudExadataInfrastructureId", _ResourceIdOrArn, &smithytraits.HTTPLabel{})
-
-	GetCloudExadataInfrastructureUnallocatedResourcesInput_dbServers = GetCloudExadataInfrastructureUnallocatedResourcesInput.AddMember("dbServers", _StringList)
-
-	GetCloudExadataInfrastructureUnallocatedResourcesOutput_cloudExadataInfrastructureUnallocatedResources = GetCloudExadataInfrastructureUnallocatedResourcesOutput.AddMember("cloudExadataInfrastructureUnallocatedResources", CloudExadataInfrastructureUnallocatedResources)
-
-	GetCloudVmClusterInput_cloudVmClusterId = GetCloudVmClusterInput.AddMember("cloudVmClusterId", _ResourceId, &smithytraits.HTTPLabel{})
-
-	GetCloudVmClusterOutput_cloudVmCluster = GetCloudVmClusterOutput.AddMember("cloudVmCluster", CloudVmCluster)
-
-	GetDbNodeInput_cloudVmClusterId = GetDbNodeInput.AddMember("cloudVmClusterId", _ResourceId)
-
-	GetDbNodeInput_exadbVmClusterId = GetDbNodeInput.AddMember("exadbVmClusterId", _ResourceId)
-
-	GetDbNodeInput_dbNodeId = GetDbNodeInput.AddMember("dbNodeId", _ResourceId, &smithytraits.HTTPLabel{})
-
-	GetDbNodeOutput_dbNode = GetDbNodeOutput.AddMember("dbNode", DbNode)
-
-	GetDbServerInput_cloudExadataInfrastructureId = GetDbServerInput.AddMember("cloudExadataInfrastructureId", _ResourceIdOrArn, &smithytraits.HTTPLabel{})
-
-	GetDbServerInput_dbServerId = GetDbServerInput.AddMember("dbServerId", _ResourceId, &smithytraits.HTTPLabel{})
-
-	GetDbServerOutput_dbServer = GetDbServerOutput.AddMember("dbServer", DbServer)
-
-	GetExadbVmClusterInput_exadbVmClusterId = GetExadbVmClusterInput.AddMember("exadbVmClusterId", _ResourceIdOrArn)
-
-	GetExadbVmClusterOutput_exadbVmCluster = GetExadbVmClusterOutput.AddMember("exadbVmCluster", ExadbVmCluster)
-
-	GetExascaleDbStorageVaultInput_exascaleDbStorageVaultId = GetExascaleDbStorageVaultInput.AddMember("exascaleDbStorageVaultId", _ResourceIdOrArn)
-
-	GetExascaleDbStorageVaultOutput_exascaleDbStorageVault = GetExascaleDbStorageVaultOutput.AddMember("exascaleDbStorageVault", ExascaleDbStorageVault)
-
-	GetOciOnboardingStatusOutput_status = GetOciOnboardingStatusOutput.AddMember("status", OciOnboardingStatus)
-
-	GetOciOnboardingStatusOutput_existingTenancyActivationLink = GetOciOnboardingStatusOutput.AddMember("existingTenancyActivationLink", smithyprelude.String)
-
-	GetOciOnboardingStatusOutput_newTenancyActivationLink = GetOciOnboardingStatusOutput.AddMember("newTenancyActivationLink", smithyprelude.String)
-
-	GetOciOnboardingStatusOutput_ociIdentityDomain = GetOciOnboardingStatusOutput.AddMember("ociIdentityDomain", OciIdentityDomain)
-
-	GetOciOnboardingStatusOutput_autonomousDatabaseOciIntegrationIamRoles = GetOciOnboardingStatusOutput.AddMember("autonomousDatabaseOciIntegrationIamRoles", _OciIamRoleList)
-
-	GetOciOnboardingStatusOutput_linkedOciTenancyId = GetOciOnboardingStatusOutput.AddMember("linkedOciTenancyId", smithyprelude.String)
-
-	GetOciOnboardingStatusOutput_linkedOciCompartmentId = GetOciOnboardingStatusOutput.AddMember("linkedOciCompartmentId", smithyprelude.String)
-
-	GetOciOnboardingStatusOutput_subscriptionErrors = GetOciOnboardingStatusOutput.AddMember("subscriptionErrors", _SubscriptionErrors)
-
-	GetOdbNetworkInput_odbNetworkId = GetOdbNetworkInput.AddMember("odbNetworkId", _ResourceIdOrArn, &smithytraits.HTTPLabel{})
-
-	GetOdbNetworkOutput_odbNetwork = GetOdbNetworkOutput.AddMember("odbNetwork", OdbNetwork)
-
-	GetOdbPeeringConnectionInput_odbPeeringConnectionId = GetOdbPeeringConnectionInput.AddMember("odbPeeringConnectionId", _ResourceIdOrArn, &smithytraits.HTTPLabel{})
-
-	GetOdbPeeringConnectionOutput_odbPeeringConnection = GetOdbPeeringConnectionOutput.AddMember("odbPeeringConnection", OdbPeeringConnection)
-
-	InitializeServiceInput_ociIdentityDomain = InitializeServiceInput.AddMember("ociIdentityDomain", smithyprelude.Boolean)
-
-	InitializeServiceInput_autonomousDatabaseOciAwsSecretsManagerIntegration = InitializeServiceInput.AddMember("autonomousDatabaseOciAwsSecretsManagerIntegration", Access)
-
-	ListAutonomousDatabaseBackupsInput_maxResults = ListAutonomousDatabaseBackupsInput.AddMember("maxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListAutonomousDatabaseBackupsInput_nextToken = ListAutonomousDatabaseBackupsInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListAutonomousDatabaseBackupsInput_autonomousDatabaseId = ListAutonomousDatabaseBackupsInput.AddMember("autonomousDatabaseId", _ResourceId, &smithytraits.HTTPLabel{})
-
-	ListAutonomousDatabaseBackupsInput_status = ListAutonomousDatabaseBackupsInput.AddMember("status", AutonomousDatabaseBackupStatus)
-
-	ListAutonomousDatabaseBackupsInput_type = ListAutonomousDatabaseBackupsInput.AddMember("type", AutonomousDatabaseBackupType)
-
-	ListAutonomousDatabaseBackupsOutput_nextToken = ListAutonomousDatabaseBackupsOutput.AddMember("nextToken", smithyprelude.String)
-
-	ListAutonomousDatabaseBackupsOutput_autonomousDatabaseBackups = ListAutonomousDatabaseBackupsOutput.AddMember("autonomousDatabaseBackups", _AutonomousDatabaseBackupList)
-
-	ListAutonomousDatabaseCharacterSetsInput_maxResults = ListAutonomousDatabaseCharacterSetsInput.AddMember("maxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListAutonomousDatabaseCharacterSetsInput_nextToken = ListAutonomousDatabaseCharacterSetsInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListAutonomousDatabaseCharacterSetsInput_characterSetType = ListAutonomousDatabaseCharacterSetsInput.AddMember("characterSetType", characterSetType)
-
-	ListAutonomousDatabaseCharacterSetsOutput_nextToken = ListAutonomousDatabaseCharacterSetsOutput.AddMember("nextToken", smithyprelude.String)
-
-	ListAutonomousDatabaseCharacterSetsOutput_autonomousDatabaseCharacterSets = ListAutonomousDatabaseCharacterSetsOutput.AddMember("autonomousDatabaseCharacterSets", _AutonomousDatabaseCharacterSetList)
-
-	ListAutonomousDatabaseClonesInput_maxResults = ListAutonomousDatabaseClonesInput.AddMember("maxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListAutonomousDatabaseClonesInput_nextToken = ListAutonomousDatabaseClonesInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListAutonomousDatabaseClonesInput_autonomousDatabaseId = ListAutonomousDatabaseClonesInput.AddMember("autonomousDatabaseId", _ResourceIdOrArn, &smithytraits.HTTPLabel{})
-
-	ListAutonomousDatabaseClonesOutput_nextToken = ListAutonomousDatabaseClonesOutput.AddMember("nextToken", smithyprelude.String)
-
-	ListAutonomousDatabaseClonesOutput_autonomousDatabaseClones = ListAutonomousDatabaseClonesOutput.AddMember("autonomousDatabaseClones", _AutonomousDatabaseList)
-
-	ListAutonomousDatabasePeersInput_maxResults = ListAutonomousDatabasePeersInput.AddMember("maxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListAutonomousDatabasePeersInput_nextToken = ListAutonomousDatabasePeersInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListAutonomousDatabasePeersInput_autonomousDatabaseId = ListAutonomousDatabasePeersInput.AddMember("autonomousDatabaseId", _ResourceIdOrArn, &smithytraits.HTTPLabel{})
-
-	ListAutonomousDatabasePeersOutput_nextToken = ListAutonomousDatabasePeersOutput.AddMember("nextToken", smithyprelude.String)
-
-	ListAutonomousDatabasePeersOutput_autonomousDatabasePeers = ListAutonomousDatabasePeersOutput.AddMember("autonomousDatabasePeers", _AutonomousDatabasePeerList)
-
-	ListAutonomousDatabasesInput_maxResults = ListAutonomousDatabasesInput.AddMember("maxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListAutonomousDatabasesInput_nextToken = ListAutonomousDatabasesInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListAutonomousDatabasesOutput_nextToken = ListAutonomousDatabasesOutput.AddMember("nextToken", smithyprelude.String)
-
-	ListAutonomousDatabasesOutput_autonomousDatabases = ListAutonomousDatabasesOutput.AddMember("autonomousDatabases", _AutonomousDatabaseList)
-
-	ListAutonomousDatabaseVersionsInput_maxResults = ListAutonomousDatabaseVersionsInput.AddMember("maxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListAutonomousDatabaseVersionsInput_nextToken = ListAutonomousDatabaseVersionsInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListAutonomousDatabaseVersionsInput_dbWorkload = ListAutonomousDatabaseVersionsInput.AddMember("dbWorkload", DbWorkload)
-
-	ListAutonomousDatabaseVersionsOutput_nextToken = ListAutonomousDatabaseVersionsOutput.AddMember("nextToken", smithyprelude.String)
-
-	ListAutonomousDatabaseVersionsOutput_autonomousDatabaseVersions = ListAutonomousDatabaseVersionsOutput.AddMember("autonomousDatabaseVersions", _AutonomousDatabaseVersionList)
-
-	ListAutonomousVirtualMachinesInput_maxResults = ListAutonomousVirtualMachinesInput.AddMember("maxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListAutonomousVirtualMachinesInput_nextToken = ListAutonomousVirtualMachinesInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListAutonomousVirtualMachinesInput_cloudAutonomousVmClusterId = ListAutonomousVirtualMachinesInput.AddMember("cloudAutonomousVmClusterId", _ResourceId, &smithytraits.HTTPLabel{})
-
-	ListAutonomousVirtualMachinesOutput_nextToken = ListAutonomousVirtualMachinesOutput.AddMember("nextToken", smithyprelude.String)
-
-	ListAutonomousVirtualMachinesOutput_autonomousVirtualMachines = ListAutonomousVirtualMachinesOutput.AddMember("autonomousVirtualMachines", _AutonomousVirtualMachineList)
-
-	ListCloudAutonomousVmClustersInput_maxResults = ListCloudAutonomousVmClustersInput.AddMember("maxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListCloudAutonomousVmClustersInput_nextToken = ListCloudAutonomousVmClustersInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListCloudAutonomousVmClustersInput_cloudExadataInfrastructureId = ListCloudAutonomousVmClustersInput.AddMember("cloudExadataInfrastructureId", _ResourceIdOrArn)
-
-	ListCloudAutonomousVmClustersOutput_nextToken = ListCloudAutonomousVmClustersOutput.AddMember("nextToken", smithyprelude.String)
-
-	ListCloudAutonomousVmClustersOutput_cloudAutonomousVmClusters = ListCloudAutonomousVmClustersOutput.AddMember("cloudAutonomousVmClusters", _CloudAutonomousVmClusterList)
-
-	ListCloudExadataInfrastructuresInput_maxResults = ListCloudExadataInfrastructuresInput.AddMember("maxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListCloudExadataInfrastructuresInput_nextToken = ListCloudExadataInfrastructuresInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListCloudExadataInfrastructuresOutput_nextToken = ListCloudExadataInfrastructuresOutput.AddMember("nextToken", smithyprelude.String)
-
-	ListCloudExadataInfrastructuresOutput_cloudExadataInfrastructures = ListCloudExadataInfrastructuresOutput.AddMember("cloudExadataInfrastructures", _CloudExadataInfrastructureList)
-
-	ListCloudVmClustersInput_maxResults = ListCloudVmClustersInput.AddMember("maxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListCloudVmClustersInput_nextToken = ListCloudVmClustersInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListCloudVmClustersInput_cloudExadataInfrastructureId = ListCloudVmClustersInput.AddMember("cloudExadataInfrastructureId", _ResourceIdOrArn)
-
-	ListCloudVmClustersOutput_nextToken = ListCloudVmClustersOutput.AddMember("nextToken", smithyprelude.String)
-
-	ListCloudVmClustersOutput_cloudVmClusters = ListCloudVmClustersOutput.AddMember("cloudVmClusters", _CloudVmClusterList)
-
-	ListDbNodesInput_maxResults = ListDbNodesInput.AddMember("maxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListDbNodesInput_nextToken = ListDbNodesInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListDbNodesInput_cloudVmClusterId = ListDbNodesInput.AddMember("cloudVmClusterId", _ResourceId)
-
-	ListDbNodesInput_exadbVmClusterId = ListDbNodesInput.AddMember("exadbVmClusterId", _ResourceId)
-
-	ListDbNodesOutput_nextToken = ListDbNodesOutput.AddMember("nextToken", smithyprelude.String)
-
-	ListDbNodesOutput_dbNodes = ListDbNodesOutput.AddMember("dbNodes", _DbNodeList)
-
-	ListDbServersInput_cloudExadataInfrastructureId = ListDbServersInput.AddMember("cloudExadataInfrastructureId", _ResourceIdOrArn, &smithytraits.HTTPLabel{})
-
-	ListDbServersInput_maxResults = ListDbServersInput.AddMember("maxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListDbServersInput_nextToken = ListDbServersInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListDbServersOutput_nextToken = ListDbServersOutput.AddMember("nextToken", smithyprelude.String)
-
-	ListDbServersOutput_dbServers = ListDbServersOutput.AddMember("dbServers", _DbServerList)
-
-	ListDbSystemShapesInput_maxResults = ListDbSystemShapesInput.AddMember("maxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListDbSystemShapesInput_nextToken = ListDbSystemShapesInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListDbSystemShapesInput_availabilityZone = ListDbSystemShapesInput.AddMember("availabilityZone", smithyprelude.String)
-
-	ListDbSystemShapesInput_availabilityZoneId = ListDbSystemShapesInput.AddMember("availabilityZoneId", smithyprelude.String)
-
-	ListDbSystemShapesInput_shapeFamily = ListDbSystemShapesInput.AddMember("shapeFamily", smithyprelude.String)
-
-	ListDbSystemShapesOutput_nextToken = ListDbSystemShapesOutput.AddMember("nextToken", smithyprelude.String)
-
-	ListDbSystemShapesOutput_dbSystemShapes = ListDbSystemShapesOutput.AddMember("dbSystemShapes", _DbSystemShapeList)
-
-	ListExadbVmClustersInput_exascaleDbStorageVaultId = ListExadbVmClustersInput.AddMember("exascaleDbStorageVaultId", _ResourceIdOrArn, &smithytraits.HTTPQuery{Name: "exascaleDbStorageVaultId"})
-
-	ListExadbVmClustersInput_maxResults = ListExadbVmClustersInput.AddMember("maxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListExadbVmClustersInput_nextToken = ListExadbVmClustersInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListExadbVmClustersOutput_nextToken = ListExadbVmClustersOutput.AddMember("nextToken", smithyprelude.String)
-
-	ListExadbVmClustersOutput_exadbVmClusters = ListExadbVmClustersOutput.AddMember("exadbVmClusters", _ExadbVmClusterList)
-
-	ListExascaleDbStorageVaultsInput_maxResults = ListExascaleDbStorageVaultsInput.AddMember("maxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListExascaleDbStorageVaultsInput_nextToken = ListExascaleDbStorageVaultsInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListExascaleDbStorageVaultsOutput_nextToken = ListExascaleDbStorageVaultsOutput.AddMember("nextToken", smithyprelude.String)
-
-	ListExascaleDbStorageVaultsOutput_exascaleDbStorageVaults = ListExascaleDbStorageVaultsOutput.AddMember("exascaleDbStorageVaults", _ExascaleDbStorageVaultList)
-
-	ListFlexComponentsInput_maxResults = ListFlexComponentsInput.AddMember("maxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListFlexComponentsInput_nextToken = ListFlexComponentsInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListFlexComponentsInput_shape = ListFlexComponentsInput.AddMember("shape", smithyprelude.String)
-
-	ListFlexComponentsOutput_nextToken = ListFlexComponentsOutput.AddMember("nextToken", smithyprelude.String)
-
-	ListFlexComponentsOutput_flexComponents = ListFlexComponentsOutput.AddMember("flexComponents", _FlexComponentList)
-
-	ListGiMinorVersionsInput_giVersion = ListGiMinorVersionsInput.AddMember("giVersion", smithyprelude.String)
-
-	ListGiMinorVersionsInput_maxResults = ListGiMinorVersionsInput.AddMember("maxResults", smithyprelude.Integer)
-
-	ListGiMinorVersionsInput_nextToken = ListGiMinorVersionsInput.AddMember("nextToken", smithyprelude.String)
-
-	ListGiMinorVersionsInput_shapeFamily = ListGiMinorVersionsInput.AddMember("shapeFamily", smithyprelude.String)
-
-	ListGiMinorVersionsInput_availabilityZone = ListGiMinorVersionsInput.AddMember("availabilityZone", smithyprelude.String)
-
-	ListGiMinorVersionsInput_availabilityZoneId = ListGiMinorVersionsInput.AddMember("availabilityZoneId", smithyprelude.String)
-
-	ListGiMinorVersionsOutput_nextToken = ListGiMinorVersionsOutput.AddMember("nextToken", smithyprelude.String)
-
-	ListGiMinorVersionsOutput_giMinorVersions = ListGiMinorVersionsOutput.AddMember("giMinorVersions", _GiMinorVersionList)
-
-	ListGiVersionsInput_maxResults = ListGiVersionsInput.AddMember("maxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListGiVersionsInput_nextToken = ListGiVersionsInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListGiVersionsInput_shape = ListGiVersionsInput.AddMember("shape", smithyprelude.String)
-
-	ListGiVersionsOutput_nextToken = ListGiVersionsOutput.AddMember("nextToken", smithyprelude.String)
-
-	ListGiVersionsOutput_giVersions = ListGiVersionsOutput.AddMember("giVersions", _GiVersionList)
-
-	ListOdbNetworksInput_maxResults = ListOdbNetworksInput.AddMember("maxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListOdbNetworksInput_nextToken = ListOdbNetworksInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListOdbNetworksOutput_nextToken = ListOdbNetworksOutput.AddMember("nextToken", smithyprelude.String)
-
-	ListOdbNetworksOutput_odbNetworks = ListOdbNetworksOutput.AddMember("odbNetworks", _OdbNetworkList)
-
-	ListOdbPeeringConnectionsInput_maxResults = ListOdbPeeringConnectionsInput.AddMember("maxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListOdbPeeringConnectionsInput_nextToken = ListOdbPeeringConnectionsInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListOdbPeeringConnectionsInput_odbNetworkId = ListOdbPeeringConnectionsInput.AddMember("odbNetworkId", _ResourceIdOrArn)
-
-	ListOdbPeeringConnectionsOutput_nextToken = ListOdbPeeringConnectionsOutput.AddMember("nextToken", smithyprelude.String)
-
-	ListOdbPeeringConnectionsOutput_odbPeeringConnections = ListOdbPeeringConnectionsOutput.AddMember("odbPeeringConnections", _OdbPeeringConnectionList)
-
-	ListSystemVersionsInput_maxResults = ListSystemVersionsInput.AddMember("maxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListSystemVersionsInput_nextToken = ListSystemVersionsInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListSystemVersionsInput_giVersion = ListSystemVersionsInput.AddMember("giVersion", smithyprelude.String)
-
-	ListSystemVersionsInput_shape = ListSystemVersionsInput.AddMember("shape", smithyprelude.String)
-
-	ListSystemVersionsOutput_nextToken = ListSystemVersionsOutput.AddMember("nextToken", smithyprelude.String)
-
-	ListSystemVersionsOutput_systemVersions = ListSystemVersionsOutput.AddMember("systemVersions", _SystemVersionList)
-
-	ListTagsForResourceRequest_resourceArn = ListTagsForResourceRequest.AddMember("resourceArn", _ResourceArn)
-
-	ListTagsForResourceResponse_tags = ListTagsForResourceResponse.AddMember("tags", _ResponseTagMap)
-
-	RebootAutonomousDatabaseInput_autonomousDatabaseId = RebootAutonomousDatabaseInput.AddMember("autonomousDatabaseId", _ResourceIdOrArn)
-
-	RebootAutonomousDatabaseInput_isOnlineReboot = RebootAutonomousDatabaseInput.AddMember("isOnlineReboot", smithyprelude.Boolean)
-
-	RebootAutonomousDatabaseOutput_autonomousDatabaseId = RebootAutonomousDatabaseOutput.AddMember("autonomousDatabaseId", smithyprelude.String)
-
-	RebootAutonomousDatabaseOutput_displayName = RebootAutonomousDatabaseOutput.AddMember("displayName", smithyprelude.String)
-
-	RebootAutonomousDatabaseOutput_status = RebootAutonomousDatabaseOutput.AddMember("status", AutonomousDatabaseResourceStatus)
-
-	RebootAutonomousDatabaseOutput_statusReason = RebootAutonomousDatabaseOutput.AddMember("statusReason", smithyprelude.String)
-
-	RebootDbNodeInput_cloudVmClusterId = RebootDbNodeInput.AddMember("cloudVmClusterId", _ResourceId)
-
-	RebootDbNodeInput_exadbVmClusterId = RebootDbNodeInput.AddMember("exadbVmClusterId", _ResourceId)
-
-	RebootDbNodeInput_dbNodeId = RebootDbNodeInput.AddMember("dbNodeId", _ResourceId, &smithytraits.HTTPLabel{})
-
-	RebootDbNodeOutput_dbNodeId = RebootDbNodeOutput.AddMember("dbNodeId", smithyprelude.String)
-
-	RebootDbNodeOutput_status = RebootDbNodeOutput.AddMember("status", DbNodeResourceStatus)
-
-	RebootDbNodeOutput_statusReason = RebootDbNodeOutput.AddMember("statusReason", smithyprelude.String)
-
-	RestoreAutonomousDatabaseInput_autonomousDatabaseId = RestoreAutonomousDatabaseInput.AddMember("autonomousDatabaseId", _ResourceIdOrArn)
-
-	RestoreAutonomousDatabaseInput_timestamp = RestoreAutonomousDatabaseInput.AddMember("timestamp", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	RestoreAutonomousDatabaseOutput_autonomousDatabaseId = RestoreAutonomousDatabaseOutput.AddMember("autonomousDatabaseId", smithyprelude.String)
-
-	RestoreAutonomousDatabaseOutput_displayName = RestoreAutonomousDatabaseOutput.AddMember("displayName", smithyprelude.String)
-
-	RestoreAutonomousDatabaseOutput_status = RestoreAutonomousDatabaseOutput.AddMember("status", AutonomousDatabaseResourceStatus)
-
-	RestoreAutonomousDatabaseOutput_statusReason = RestoreAutonomousDatabaseOutput.AddMember("statusReason", smithyprelude.String)
-
-	ShrinkAutonomousDatabaseInput_autonomousDatabaseId = ShrinkAutonomousDatabaseInput.AddMember("autonomousDatabaseId", _ResourceIdOrArn)
-
-	ShrinkAutonomousDatabaseOutput_autonomousDatabaseId = ShrinkAutonomousDatabaseOutput.AddMember("autonomousDatabaseId", smithyprelude.String)
-
-	ShrinkAutonomousDatabaseOutput_displayName = ShrinkAutonomousDatabaseOutput.AddMember("displayName", smithyprelude.String)
-
-	ShrinkAutonomousDatabaseOutput_status = ShrinkAutonomousDatabaseOutput.AddMember("status", AutonomousDatabaseResourceStatus)
-
-	ShrinkAutonomousDatabaseOutput_statusReason = ShrinkAutonomousDatabaseOutput.AddMember("statusReason", smithyprelude.String)
-
-	StartAutonomousDatabaseInput_autonomousDatabaseId = StartAutonomousDatabaseInput.AddMember("autonomousDatabaseId", _ResourceIdOrArn)
-
-	StartAutonomousDatabaseOutput_autonomousDatabaseId = StartAutonomousDatabaseOutput.AddMember("autonomousDatabaseId", smithyprelude.String)
-
-	StartAutonomousDatabaseOutput_displayName = StartAutonomousDatabaseOutput.AddMember("displayName", smithyprelude.String)
-
-	StartAutonomousDatabaseOutput_status = StartAutonomousDatabaseOutput.AddMember("status", AutonomousDatabaseResourceStatus)
-
-	StartAutonomousDatabaseOutput_statusReason = StartAutonomousDatabaseOutput.AddMember("statusReason", smithyprelude.String)
-
-	StartDbNodeInput_cloudVmClusterId = StartDbNodeInput.AddMember("cloudVmClusterId", _ResourceId)
-
-	StartDbNodeInput_exadbVmClusterId = StartDbNodeInput.AddMember("exadbVmClusterId", _ResourceId)
-
-	StartDbNodeInput_dbNodeId = StartDbNodeInput.AddMember("dbNodeId", _ResourceId, &smithytraits.HTTPLabel{})
-
-	StartDbNodeOutput_dbNodeId = StartDbNodeOutput.AddMember("dbNodeId", smithyprelude.String)
-
-	StartDbNodeOutput_status = StartDbNodeOutput.AddMember("status", DbNodeResourceStatus)
-
-	StartDbNodeOutput_statusReason = StartDbNodeOutput.AddMember("statusReason", smithyprelude.String)
-
-	StopAutonomousDatabaseInput_autonomousDatabaseId = StopAutonomousDatabaseInput.AddMember("autonomousDatabaseId", _ResourceIdOrArn)
-
-	StopAutonomousDatabaseOutput_autonomousDatabaseId = StopAutonomousDatabaseOutput.AddMember("autonomousDatabaseId", smithyprelude.String)
-
-	StopAutonomousDatabaseOutput_displayName = StopAutonomousDatabaseOutput.AddMember("displayName", smithyprelude.String)
-
-	StopAutonomousDatabaseOutput_status = StopAutonomousDatabaseOutput.AddMember("status", AutonomousDatabaseResourceStatus)
-
-	StopAutonomousDatabaseOutput_statusReason = StopAutonomousDatabaseOutput.AddMember("statusReason", smithyprelude.String)
-
-	StopDbNodeInput_cloudVmClusterId = StopDbNodeInput.AddMember("cloudVmClusterId", _ResourceId)
-
-	StopDbNodeInput_exadbVmClusterId = StopDbNodeInput.AddMember("exadbVmClusterId", _ResourceId)
-
-	StopDbNodeInput_dbNodeId = StopDbNodeInput.AddMember("dbNodeId", _ResourceId, &smithytraits.HTTPLabel{})
-
-	StopDbNodeOutput_dbNodeId = StopDbNodeOutput.AddMember("dbNodeId", smithyprelude.String)
-
-	StopDbNodeOutput_status = StopDbNodeOutput.AddMember("status", DbNodeResourceStatus)
-
-	StopDbNodeOutput_statusReason = StopDbNodeOutput.AddMember("statusReason", smithyprelude.String)
-
-	SwitchoverAutonomousDatabaseInput_autonomousDatabaseId = SwitchoverAutonomousDatabaseInput.AddMember("autonomousDatabaseId", _ResourceIdOrArn)
-
-	SwitchoverAutonomousDatabaseInput_peerDbArn = SwitchoverAutonomousDatabaseInput.AddMember("peerDbArn", _ResourceArn)
-
-	SwitchoverAutonomousDatabaseOutput_autonomousDatabaseId = SwitchoverAutonomousDatabaseOutput.AddMember("autonomousDatabaseId", smithyprelude.String)
-
-	SwitchoverAutonomousDatabaseOutput_displayName = SwitchoverAutonomousDatabaseOutput.AddMember("displayName", smithyprelude.String)
-
-	SwitchoverAutonomousDatabaseOutput_status = SwitchoverAutonomousDatabaseOutput.AddMember("status", AutonomousDatabaseResourceStatus)
-
-	SwitchoverAutonomousDatabaseOutput_statusReason = SwitchoverAutonomousDatabaseOutput.AddMember("statusReason", smithyprelude.String)
-
-	TagResourceRequest_resourceArn = TagResourceRequest.AddMember("resourceArn", _ResourceArn)
-
-	TagResourceRequest_tags = TagResourceRequest.AddMember("tags", _RequestTagMap)
-
-	UntagResourceRequest_resourceArn = UntagResourceRequest.AddMember("resourceArn", _ResourceArn, &smithytraits.HTTPLabel{})
-
-	UntagResourceRequest_tagKeys = UntagResourceRequest.AddMember("tagKeys", _TagKeys)
-
-	UpdateAutonomousDatabaseBackupInput_autonomousDatabaseBackupId = UpdateAutonomousDatabaseBackupInput.AddMember("autonomousDatabaseBackupId", _ResourceId, &smithytraits.HTTPLabel{})
-
-	UpdateAutonomousDatabaseBackupInput_retentionPeriodInDays = UpdateAutonomousDatabaseBackupInput.AddMember("retentionPeriodInDays", smithyprelude.Integer)
-
-	UpdateAutonomousDatabaseBackupOutput_displayName = UpdateAutonomousDatabaseBackupOutput.AddMember("displayName", smithyprelude.String)
-
-	UpdateAutonomousDatabaseBackupOutput_status = UpdateAutonomousDatabaseBackupOutput.AddMember("status", ResourceStatus)
-
-	UpdateAutonomousDatabaseBackupOutput_statusReason = UpdateAutonomousDatabaseBackupOutput.AddMember("statusReason", smithyprelude.String)
-
-	UpdateAutonomousDatabaseBackupOutput_autonomousDatabaseBackupId = UpdateAutonomousDatabaseBackupOutput.AddMember("autonomousDatabaseBackupId", smithyprelude.String)
-
-	UpdateAutonomousDatabaseInput_autonomousDatabaseId = UpdateAutonomousDatabaseInput.AddMember("autonomousDatabaseId", _ResourceIdOrArn)
-
-	UpdateAutonomousDatabaseInput_adminPassword = UpdateAutonomousDatabaseInput.AddMember("adminPassword", _SensitiveString)
-
-	UpdateAutonomousDatabaseInput_computeCount = UpdateAutonomousDatabaseInput.AddMember("computeCount", smithyprelude.Double)
-
-	UpdateAutonomousDatabaseInput_cpuCoreCount = UpdateAutonomousDatabaseInput.AddMember("cpuCoreCount", smithyprelude.Integer)
-
-	UpdateAutonomousDatabaseInput_dataStorageSizeInTBs = UpdateAutonomousDatabaseInput.AddMember("dataStorageSizeInTBs", smithyprelude.Integer)
-
-	UpdateAutonomousDatabaseInput_dataStorageSizeInGBs = UpdateAutonomousDatabaseInput.AddMember("dataStorageSizeInGBs", smithyprelude.Integer)
-
-	UpdateAutonomousDatabaseInput_displayName = UpdateAutonomousDatabaseInput.AddMember("displayName", _ResourceDisplayName)
-
-	UpdateAutonomousDatabaseInput_dbName = UpdateAutonomousDatabaseInput.AddMember("dbName", smithyprelude.String)
-
-	UpdateAutonomousDatabaseInput_dbVersion = UpdateAutonomousDatabaseInput.AddMember("dbVersion", smithyprelude.String)
-
-	UpdateAutonomousDatabaseInput_dbWorkload = UpdateAutonomousDatabaseInput.AddMember("dbWorkload", DbWorkload)
-
-	UpdateAutonomousDatabaseInput_dbToolsDetails = UpdateAutonomousDatabaseInput.AddMember("dbToolsDetails", _DatabaseToolList)
-
-	UpdateAutonomousDatabaseInput_databaseEdition = UpdateAutonomousDatabaseInput.AddMember("databaseEdition", DatabaseEdition)
-
-	UpdateAutonomousDatabaseInput_licenseModel = UpdateAutonomousDatabaseInput.AddMember("licenseModel", LicenseModel)
-
-	UpdateAutonomousDatabaseInput_isAutoScalingEnabled = UpdateAutonomousDatabaseInput.AddMember("isAutoScalingEnabled", smithyprelude.Boolean)
-
-	UpdateAutonomousDatabaseInput_isAutoScalingForStorageEnabled = UpdateAutonomousDatabaseInput.AddMember("isAutoScalingForStorageEnabled", smithyprelude.Boolean)
-
-	UpdateAutonomousDatabaseInput_isBackupRetentionLocked = UpdateAutonomousDatabaseInput.AddMember("isBackupRetentionLocked", smithyprelude.Boolean)
-
-	UpdateAutonomousDatabaseInput_isLocalDataGuardEnabled = UpdateAutonomousDatabaseInput.AddMember("isLocalDataGuardEnabled", smithyprelude.Boolean)
-
-	UpdateAutonomousDatabaseInput_isMtlsConnectionRequired = UpdateAutonomousDatabaseInput.AddMember("isMtlsConnectionRequired", smithyprelude.Boolean)
-
-	UpdateAutonomousDatabaseInput_isRefreshableClone = UpdateAutonomousDatabaseInput.AddMember("isRefreshableClone", smithyprelude.Boolean)
-
-	UpdateAutonomousDatabaseInput_isDisconnectPeer = UpdateAutonomousDatabaseInput.AddMember("isDisconnectPeer", smithyprelude.Boolean)
-
-	UpdateAutonomousDatabaseInput_backupRetentionPeriodInDays = UpdateAutonomousDatabaseInput.AddMember("backupRetentionPeriodInDays", smithyprelude.Integer)
-
-	UpdateAutonomousDatabaseInput_byolComputeCountLimit = UpdateAutonomousDatabaseInput.AddMember("byolComputeCountLimit", smithyprelude.Double)
-
-	UpdateAutonomousDatabaseInput_localAdgAutoFailoverMaxDataLossLimit = UpdateAutonomousDatabaseInput.AddMember("localAdgAutoFailoverMaxDataLossLimit", smithyprelude.Integer)
-
-	UpdateAutonomousDatabaseInput_autonomousMaintenanceScheduleType = UpdateAutonomousDatabaseInput.AddMember("autonomousMaintenanceScheduleType", AutonomousMaintenanceScheduleType)
-
-	UpdateAutonomousDatabaseInput_customerContactsToSendToOCI = UpdateAutonomousDatabaseInput.AddMember("customerContactsToSendToOCI", _CustomerContacts)
-
-	UpdateAutonomousDatabaseInput_scheduledOperations = UpdateAutonomousDatabaseInput.AddMember("scheduledOperations", _ScheduledOperationDetailsList)
-
-	UpdateAutonomousDatabaseInput_longTermBackupSchedule = UpdateAutonomousDatabaseInput.AddMember("longTermBackupSchedule", LongTermBackupSchedule)
-
-	UpdateAutonomousDatabaseInput_openMode = UpdateAutonomousDatabaseInput.AddMember("openMode", OpenMode)
-
-	UpdateAutonomousDatabaseInput_permissionLevel = UpdateAutonomousDatabaseInput.AddMember("permissionLevel", PermissionLevel)
-
-	UpdateAutonomousDatabaseInput_refreshableMode = UpdateAutonomousDatabaseInput.AddMember("refreshableMode", RefreshableMode)
-
-	UpdateAutonomousDatabaseInput_privateEndpointIp = UpdateAutonomousDatabaseInput.AddMember("privateEndpointIp", smithyprelude.String)
-
-	UpdateAutonomousDatabaseInput_privateEndpointLabel = UpdateAutonomousDatabaseInput.AddMember("privateEndpointLabel", smithyprelude.String)
-
-	UpdateAutonomousDatabaseInput_peerDbId = UpdateAutonomousDatabaseInput.AddMember("peerDbId", _ResourceIdOrArn)
-
-	UpdateAutonomousDatabaseInput_resourcePoolLeaderId = UpdateAutonomousDatabaseInput.AddMember("resourcePoolLeaderId", _ResourceIdOrArn)
-
-	UpdateAutonomousDatabaseInput_resourcePoolSummary = UpdateAutonomousDatabaseInput.AddMember("resourcePoolSummary", ResourcePoolSummary)
-
-	UpdateAutonomousDatabaseInput_standbyAllowlistedIpsSource = UpdateAutonomousDatabaseInput.AddMember("standbyAllowlistedIpsSource", StandbyAllowlistedIpsSource)
-
-	UpdateAutonomousDatabaseInput_standbyAllowlistedIps = UpdateAutonomousDatabaseInput.AddMember("standbyAllowlistedIps", _StringList)
-
-	UpdateAutonomousDatabaseInput_allowlistedIps = UpdateAutonomousDatabaseInput.AddMember("allowlistedIps", _StringList)
-
-	UpdateAutonomousDatabaseInput_autoRefreshFrequencyInSeconds = UpdateAutonomousDatabaseInput.AddMember("autoRefreshFrequencyInSeconds", smithyprelude.Integer)
-
-	UpdateAutonomousDatabaseInput_autoRefreshPointLagInSeconds = UpdateAutonomousDatabaseInput.AddMember("autoRefreshPointLagInSeconds", smithyprelude.Integer)
-
-	UpdateAutonomousDatabaseInput_timeOfAutoRefreshStart = UpdateAutonomousDatabaseInput.AddMember("timeOfAutoRefreshStart", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	UpdateAutonomousDatabaseInput_encryptionKeyProvider = UpdateAutonomousDatabaseInput.AddMember("encryptionKeyProvider", EncryptionKeyProviderInput)
-
-	UpdateAutonomousDatabaseInput_encryptionKeyConfiguration = UpdateAutonomousDatabaseInput.AddMember("encryptionKeyConfiguration", EncryptionKeyConfigurationInput)
-
-	UpdateAutonomousDatabaseInput_adminPasswordSource = UpdateAutonomousDatabaseInput.AddMember("adminPasswordSource", AdminPasswordSource)
-
-	UpdateAutonomousDatabaseInput_adminPasswordSourceConfiguration = UpdateAutonomousDatabaseInput.AddMember("adminPasswordSourceConfiguration", AdminPasswordSourceConfigurationInput)
-
-	UpdateAutonomousDatabaseOutput_autonomousDatabaseId = UpdateAutonomousDatabaseOutput.AddMember("autonomousDatabaseId", smithyprelude.String)
-
-	UpdateAutonomousDatabaseOutput_displayName = UpdateAutonomousDatabaseOutput.AddMember("displayName", smithyprelude.String)
-
-	UpdateAutonomousDatabaseOutput_status = UpdateAutonomousDatabaseOutput.AddMember("status", AutonomousDatabaseResourceStatus)
-
-	UpdateAutonomousDatabaseOutput_statusReason = UpdateAutonomousDatabaseOutput.AddMember("statusReason", smithyprelude.String)
-
-	UpdateCloudExadataInfrastructureInput_cloudExadataInfrastructureId = UpdateCloudExadataInfrastructureInput.AddMember("cloudExadataInfrastructureId", _ResourceIdOrArn, &smithytraits.HTTPLabel{})
-
-	UpdateCloudExadataInfrastructureInput_maintenanceWindow = UpdateCloudExadataInfrastructureInput.AddMember("maintenanceWindow", MaintenanceWindow)
-
-	UpdateCloudExadataInfrastructureOutput_displayName = UpdateCloudExadataInfrastructureOutput.AddMember("displayName", smithyprelude.String)
-
-	UpdateCloudExadataInfrastructureOutput_status = UpdateCloudExadataInfrastructureOutput.AddMember("status", ResourceStatus)
-
-	UpdateCloudExadataInfrastructureOutput_statusReason = UpdateCloudExadataInfrastructureOutput.AddMember("statusReason", smithyprelude.String)
-
-	UpdateCloudExadataInfrastructureOutput_cloudExadataInfrastructureId = UpdateCloudExadataInfrastructureOutput.AddMember("cloudExadataInfrastructureId", smithyprelude.String)
-
-	UpdateExadbVmClusterInput_exadbVmClusterId = UpdateExadbVmClusterInput.AddMember("exadbVmClusterId", _ResourceIdOrArn)
-
-	UpdateExadbVmClusterInput_dataCollectionOptions = UpdateExadbVmClusterInput.AddMember("dataCollectionOptions", DataCollectionOptions)
-
-	UpdateExadbVmClusterInput_displayName = UpdateExadbVmClusterInput.AddMember("displayName", _ResourceDisplayName)
-
-	UpdateExadbVmClusterInput_enabledEcpuCount = UpdateExadbVmClusterInput.AddMember("enabledEcpuCount", smithyprelude.Integer)
-
-	UpdateExadbVmClusterInput_gridImageId = UpdateExadbVmClusterInput.AddMember("gridImageId", smithyprelude.String)
-
-	UpdateExadbVmClusterInput_licenseModel = UpdateExadbVmClusterInput.AddMember("licenseModel", LicenseModel)
-
-	UpdateExadbVmClusterInput_sshPublicKeys = UpdateExadbVmClusterInput.AddMember("sshPublicKeys", _StringList)
-
-	UpdateExadbVmClusterInput_systemVersion = UpdateExadbVmClusterInput.AddMember("systemVersion", smithyprelude.String)
-
-	UpdateExadbVmClusterInput_totalEcpuCount = UpdateExadbVmClusterInput.AddMember("totalEcpuCount", smithyprelude.Integer)
-
-	UpdateExadbVmClusterInput_updateAction = UpdateExadbVmClusterInput.AddMember("updateAction", UpdateAction)
-
-	UpdateExadbVmClusterInput_vmFileSystemStorageTotalSizeInGBs = UpdateExadbVmClusterInput.AddMember("vmFileSystemStorageTotalSizeInGBs", smithyprelude.Integer)
-
-	UpdateExadbVmClusterOutput_displayName = UpdateExadbVmClusterOutput.AddMember("displayName", smithyprelude.String)
-
-	UpdateExadbVmClusterOutput_status = UpdateExadbVmClusterOutput.AddMember("status", ResourceStatus)
-
-	UpdateExadbVmClusterOutput_statusReason = UpdateExadbVmClusterOutput.AddMember("statusReason", smithyprelude.String)
-
-	UpdateExadbVmClusterOutput_exadbVmClusterId = UpdateExadbVmClusterOutput.AddMember("exadbVmClusterId", smithyprelude.String)
-
-	UpdateExascaleDbStorageVaultInput_exascaleDbStorageVaultId = UpdateExascaleDbStorageVaultInput.AddMember("exascaleDbStorageVaultId", _ResourceIdOrArn)
-
-	UpdateExascaleDbStorageVaultInput_additionalFlashCacheInPercent = UpdateExascaleDbStorageVaultInput.AddMember("additionalFlashCacheInPercent", smithyprelude.Integer)
-
-	UpdateExascaleDbStorageVaultInput_autoscaleLimitInGBs = UpdateExascaleDbStorageVaultInput.AddMember("autoscaleLimitInGBs", smithyprelude.Integer)
-
-	UpdateExascaleDbStorageVaultInput_description = UpdateExascaleDbStorageVaultInput.AddMember("description", smithyprelude.String)
-
-	UpdateExascaleDbStorageVaultInput_displayName = UpdateExascaleDbStorageVaultInput.AddMember("displayName", _ResourceDisplayName)
-
-	UpdateExascaleDbStorageVaultInput_highCapacityDatabaseStorageTotalSizeInGBs = UpdateExascaleDbStorageVaultInput.AddMember("highCapacityDatabaseStorageTotalSizeInGBs", smithyprelude.Integer)
-
-	UpdateExascaleDbStorageVaultInput_isAutoscaleEnabled = UpdateExascaleDbStorageVaultInput.AddMember("isAutoscaleEnabled", smithyprelude.Boolean)
-
-	UpdateExascaleDbStorageVaultOutput_displayName = UpdateExascaleDbStorageVaultOutput.AddMember("displayName", smithyprelude.String)
-
-	UpdateExascaleDbStorageVaultOutput_status = UpdateExascaleDbStorageVaultOutput.AddMember("status", ResourceStatus)
-
-	UpdateExascaleDbStorageVaultOutput_statusReason = UpdateExascaleDbStorageVaultOutput.AddMember("statusReason", smithyprelude.String)
-
-	UpdateExascaleDbStorageVaultOutput_exascaleDbStorageVaultId = UpdateExascaleDbStorageVaultOutput.AddMember("exascaleDbStorageVaultId", smithyprelude.String)
-
-	UpdateOdbNetworkInput_odbNetworkId = UpdateOdbNetworkInput.AddMember("odbNetworkId", _ResourceIdOrArn, &smithytraits.HTTPLabel{})
-
-	UpdateOdbNetworkInput_displayName = UpdateOdbNetworkInput.AddMember("displayName", _ResourceDisplayName)
-
-	UpdateOdbNetworkInput_peeredCidrsToBeAdded = UpdateOdbNetworkInput.AddMember("peeredCidrsToBeAdded", _StringList)
-
-	UpdateOdbNetworkInput_peeredCidrsToBeRemoved = UpdateOdbNetworkInput.AddMember("peeredCidrsToBeRemoved", _StringList)
-
-	UpdateOdbNetworkInput_s3Access = UpdateOdbNetworkInput.AddMember("s3Access", Access)
-
-	UpdateOdbNetworkInput_zeroEtlAccess = UpdateOdbNetworkInput.AddMember("zeroEtlAccess", Access)
-
-	UpdateOdbNetworkInput_stsAccess = UpdateOdbNetworkInput.AddMember("stsAccess", Access)
-
-	UpdateOdbNetworkInput_kmsAccess = UpdateOdbNetworkInput.AddMember("kmsAccess", Access)
-
-	UpdateOdbNetworkInput_s3PolicyDocument = UpdateOdbNetworkInput.AddMember("s3PolicyDocument", _PolicyDocument)
-
-	UpdateOdbNetworkInput_stsPolicyDocument = UpdateOdbNetworkInput.AddMember("stsPolicyDocument", _PolicyDocument)
-
-	UpdateOdbNetworkInput_kmsPolicyDocument = UpdateOdbNetworkInput.AddMember("kmsPolicyDocument", _PolicyDocument)
-
-	UpdateOdbNetworkInput_crossRegionS3RestoreSourcesToEnable = UpdateOdbNetworkInput.AddMember("crossRegionS3RestoreSourcesToEnable", _StringList)
-
-	UpdateOdbNetworkInput_crossRegionS3RestoreSourcesToDisable = UpdateOdbNetworkInput.AddMember("crossRegionS3RestoreSourcesToDisable", _StringList)
-
-	UpdateOdbNetworkOutput_displayName = UpdateOdbNetworkOutput.AddMember("displayName", smithyprelude.String)
-
-	UpdateOdbNetworkOutput_status = UpdateOdbNetworkOutput.AddMember("status", ResourceStatus)
-
-	UpdateOdbNetworkOutput_statusReason = UpdateOdbNetworkOutput.AddMember("statusReason", smithyprelude.String)
-
-	UpdateOdbNetworkOutput_odbNetworkId = UpdateOdbNetworkOutput.AddMember("odbNetworkId", smithyprelude.String)
-
-	UpdateOdbPeeringConnectionInput_odbPeeringConnectionId = UpdateOdbPeeringConnectionInput.AddMember("odbPeeringConnectionId", _ResourceIdOrArn, &smithytraits.HTTPLabel{})
-
-	UpdateOdbPeeringConnectionInput_displayName = UpdateOdbPeeringConnectionInput.AddMember("displayName", _ResourceDisplayName)
-
-	UpdateOdbPeeringConnectionInput_peerNetworkCidrsToBeAdded = UpdateOdbPeeringConnectionInput.AddMember("peerNetworkCidrsToBeAdded", _PeeredCidrList)
-
-	UpdateOdbPeeringConnectionInput_peerNetworkCidrsToBeRemoved = UpdateOdbPeeringConnectionInput.AddMember("peerNetworkCidrsToBeRemoved", _PeeredCidrList)
-
-	UpdateOdbPeeringConnectionOutput_displayName = UpdateOdbPeeringConnectionOutput.AddMember("displayName", smithyprelude.String)
-
-	UpdateOdbPeeringConnectionOutput_status = UpdateOdbPeeringConnectionOutput.AddMember("status", ResourceStatus)
-
-	UpdateOdbPeeringConnectionOutput_statusReason = UpdateOdbPeeringConnectionOutput.AddMember("statusReason", smithyprelude.String)
-
-	UpdateOdbPeeringConnectionOutput_odbPeeringConnectionId = UpdateOdbPeeringConnectionOutput.AddMember("odbPeeringConnectionId", smithyprelude.String)
-
+const ns = "com.amazonaws.odb"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eqOFg,
+	eKN3L,
+	eoi94,
+	erBWc,
+	eluRT,
+	evzju,
+	eTAjc,
+	egSWD,
+	ekvbj,
+	eyvBa,
+	ehemu,
+	e7SGe,
+	ex2Cz,
+	eDJlT,
+	eX8pV,
+	eE3Kt,
+	eY1hj,
+	etk98,
+	ex6o0,
+	en1dg,
+	el4sI,
+	etp3a,
+	enR0w,
+	eIBf6,
+	eOjhc,
+	eEQZt,
+	eWTPU,
+	e2kJo,
+	egVgB,
+	e6w37,
+	elRww,
+	ebt0F,
+	eJ7P2,
+	eEkZR,
+	ebpQB,
+	egn1j,
+	eMwtz,
+	eq1j3,
+	euNPN,
+	eVP6y,
+	eI6eb,
+	edrz8,
+	ez1zY,
+	e1ZiF,
+	e8FhX,
+	eA0lr,
+	eUmYH,
+	eag8i,
+	eq70o,
+	eM0L4,
+	enrym,
+	eu1T9,
+	eFwnY,
+	ePLxm,
+	ebT9q,
+	eb6de,
+	efXe0,
+	epHjb,
+	eZLTk,
+	eydm1,
+	eIkfQ,
+	eBlmv,
+	evI0G,
+	eKrz5,
+	eM9Sf,
+	eZrEw,
+	ezDsz,
+	e2UJv,
+	e7aR3,
+	eo1MX,
+	eyIMt,
+	eL977,
+	evgR9,
+	eyLvQ,
+	eBMng,
+	eTF9d,
+	edZFM,
+	eOR40,
+	eToaw,
+	eYJKP,
+	eDDD3,
+	ezTBT,
+	eR4vE,
+	eOFb4,
+	eSuNu,
+	eSE7s,
+	ejmVp,
+	eIVf1,
+	esSLz,
+	eIXyf, eqfCP, ebGpW,
+	erhKV, eeVOu,
+	eqBni, eHtQx, eTJco,
+	e2O1U, elmYJ,
+	ebjXy, eIp36,
+	eX3n9, eHvEO, eTnbh,
+	ec9eP,
+	eXVmU, eY047, ekVWq, ePym1, elhvV, eWW1E, eR3Ae, eYhz8, eQk9a, ef8TV, ekyBM, euhgR, ehVrw, e83sU, ewzVL, ec4pm, et2cf, emQDr, eLqNX, e4wu4, efLXb, e7rRS, emkZA, eYqtQ, e3t1W, eSVWR, ersp3, egYoa, erXyF, eUEto, e3j2F, ej636, evp9q, ehBRF, eWA2i, efBCO, euUQt, eTOVQ, ewTxe, e2vc9, e5TZ2, eCRsk, e51ag, eYLiM, eeuue, eTS5E, eq8mt, epl1t, eoySK, eezLw, eA5Jj, e8LgL, e5HrC, eL80e, eNpRy, efK5r, eIDfm, epHCU, eJ9CA, eTp8J, e479J, eyiz8, eNOuW, eiGUe, ebwpr, eCNJ0, eDniH, emZ2K, eu4fn, encIv, eXV36, efJPX, eJzDY, eg2jb, eLql5, eGce3, eyFpB, eOI58, e38tf, ed2oO, eXNoT, eqJ44, eth0J, eiaUT, ePx2i, eF1fI, e4mf8, ezIbj, eQPrU, e3icp, eyuhG, engmm, eFfTv, edO1v, evxgR, ehgUd, e6FcR, ehfc2, ey4bo, eoZ8N, eys63, ePETG, eHizA, epr0k, eOE9T,
+	e3J6s, eMSXF, eQxUu,
+	eWRUp, eV2Ou, eNWoi, eeOtz, eWpf8, e0bms, e6v79, eMgv9, eHc1Z, e44Bj, enKXG, eYYWk, e7lUW, eqHNc, eqD5D, e908x,
+	eOT4D, ePneS,
+	e4Wta, eV9hA, eCvnN, eyeQr, emfCr, eWYGO,
+	e68DD, eLkmK, eCOjG, eOeiT, eUIWR, e9iNG, eS4LU, ecFUM, ezjrh, eELlQ, erGpl, eNQxw, ef9Xe, eZMel, e0tGG, exJdx,
+	e3FiM, evXHx, eY6Ek, e7ab5, eaKCo, eMo4K, e1O9R,
+	eP4y8, erzAg,
+	e7M0m, eSOFj,
+	evr6q, etEB2, ekxwj, e9rFN, eujhA, ez8FP, enr6P,
+	eChmN, evgIp, e1PNy, e3HkI, e7C4r, eLwU2, eWZu3, ep0bn, e6j1g, en5rg,
+	eM4C0, eRhqZ,
+	ekkto, eegfl,
+	e53yc, e0UGb, esTCq, eARJT, e0QX9,
+	eszxR, eB0Hf,
+	ePUoV, eTfv1, eSE6M, eRSRU, eLJjK,
+	ea3kJ, eOqLu, eD4f9, e6oKd, eINyO, e9DK7, ev4yD, ej15t, enbBF, efhbx, emwD9, egRfZ, ea5rm, eV9Vh, eb904, e6rfq, eYpGA, ehuSO, eSmiC, eHVMF, e925F, ebnZr, ejwgl,
+	eAa1o, et0KW, eG3kL, eM9Fh, eRtsK, ecT8Q, eq8uT, eDWpY, eRIql, eY2uN, eDazU, egQmk, efeVV, eBEtG, esqPC, eoMNe, eYmhq, epth8, ecl3W, euZwU, eaqw2, ezb6K, elPEC, eGyDT, ezF29, eCRQ6, eaXEp, eyXOW, etVsC, eyy6D, eAHq6, eOIN4, el1p3, e5hN0, eDAFz, ePlXw, efu3r, en5nB, eMd6S, eoq3z, ef5BT, exdsY, eLLuO, eShN0, e6SA5, e21dX, euu6P, eJRd8, e3idC, eTU7r, eOfrR, ejxzn, eAA7A, eVJ62, eNIIO, eUBlB, eKfzN, e56hB, eAjVn, edeVN, esKMd, eGscD, e7ZnN, eLZDW, ezlX3, ep8r1, e1WCg, eJV1y, e0YGE, e74vw, exAN6, eQHNk, eJkWt, e17Oh, eFyOz, eZDUe, e4uPU, eqPGp, ejB0I, e1iGD, eCA0l, e6w91, eFP8n, erZS8, ewWzb, eeXzO, ekzDL, eaE4z, eV1pH, eeMJA, eUReP, e1PYz, eBkM7, eWfwP, eRij3, eYWUm, eg0Pt, ejc4h, e8Owr, edtrL, erA1Z, eAww1, ekDOE, eHrlL, eVYEh,
+	epfAp, eyCgr,
+	eBgE1, eptC1, emeRf, ekOhx,
+	ev7ZD, eTskp, eR9M8, ewv1B,
+	eqIj2,
+	eUWLb, etERT, eDkXc,
+	eShGB, enU4g, eq9Ut,
+	efrCv, eaYit,
+	eskXG, e38B4, efYG3, erHP1, ehER9, eIqJd, e9oZm, exCtr, e6waZ, eHLTW, e8j3f, e04q0, eCakB, e7DkH,
+	eEXZK, eG4ks, eYdji, eFm0b,
+	eMrIu, e1mWe, ecZkn, eYBPY,
+	exKe7, eqmIS, eZrQt,
+	e40yT, ezwQ8, e1Eu9, eamga, eLP8s, ek838, efBzx, evlHf,
+	eNXIy, ezNqS, eQU38, eJiug,
+	eW5Jh, eK4fP, euSBJ, e3Ytp, ePjIZ, ey1i8, eHvWP, eMWuV, eYMN2, eSA3p, eHhkH, eknZV, ez0B0, exXV0, eyYfR, eJ89z, eTneg, ee8Rj, eDs14, eBtPY, eT1yr, e9ZTX, eIyAw, eBZ3Q, ekKD8, eegc2, e1r4a, enzFm, eJv7U, ev0NI, eTMee, eel0d, eZArF, eaVus, eRejP, eEWIy, eabUe, egm1W, edP43, et1KU, eRCMe, eW079, eOnLv, eVnOi, eTdAt, eIh6B, erDd9, eYexC, eY3aO, eRxFt, e1pBN, eqGzU, eEPvM, ep9ZE,
+	eOeHZ, egcYq,
+	eb95W, eddhr, ef20u,
+	eIO9i, eYDfM,
+	e8Y26, etLqQ, ehweI, eC7ra, ewBQ9, emlgz, ekSHI, eKBNT, eucNS, erTFr, etHb1, etQuR, e6lzf, eVhJW, eF7Ty, eeHPr, esmYw, ejPs8, ekreT, eKBQh, eVZJi, e6cnp, ewqYL, eGsUF, e8uTy, eu8bu, eSKAP, eQ2j9, esPyM, eRBgN, eHRtz, eUs6Y, e1SsF, etZzO, e5wth, elZSu, eJE7D, e8OrU, ezmHL, epTmD, eXplB, e89TX, eAoR6, exSin, eSWRM, eiXPN, e9tFZ, e9E6Q, eIfAJ, eqiD4, eUUsf, eJG0z, eduaR, eqw7O,
+	eh1tJ, euwFp, eeDb9, e80LC, eer1q, eX8Bg, eSOf2, emzTZ, epYIQ, ewngY, eoXEd, eoIlA, ewDhj, effHS, eUuVF, eS8nS, ezWyp, eDMgF, ei8a6, eVeX6, ecYoY, euAGY, eIP0V, ev7bl, eJefa, eSR3O, e32iJ, eOrPd, eRqFN, eB0xH, ejD6k, e8ajH, e1gON, eH7QW, eEKKT, eD3kN, eciHW, eFvo7, euCuh, eaVqA,
+	eJwb2, eOX5d,
+	e4cdu, erZMK, ekVs4, eqSbE, ewCQv, eRotb, eClv7, ebsLl, ee6eP, e2caw, eDn3p, eH59N, ePfax, eVGcx, eWfyP, ek5uW, eTo3A, eGmPD, eBbZ0, eV5DO, ehYpe, eJ1cM, eB3id, entc7, eg5TL, eYv5A, eRnWo, eNmDO, eDBDv, erpJQ, eLmM8, eqY2u, eKBGj, ekfzB, eCzVU, ebO4C, eaBPV, ePRHu, eywAe, eySeG,
+	eEW37, eTtTA, eOsuO, e2Rae, en0xU, e4zFs, eeceL, eE3Gx,
+	exJdv, ehefk, eB4oo, eShm1, ex2UF, emwnF, eqTrq, eoH5h, eJQY2, eyTQ7, e4KQr, eIp3z, eCFtf, eUHEF, eGL5T, eTu31, eXguI, eaRsg, eliqI, enkaU, eLITu, e9jta, eT0Kb, eEKMw, eJNBx, eCLjA, eCmWm, exdwP, eEnMh, eizUH, eR6cs, eml12, eEPpL, ezhLK, eULDk, exrVs, e9YXN, erQ9t, ecE05, eY7CQ, eDNt2, e1MkI, ekED9, eGmbc, eNgaG, eCKxa, enfXW, erRUf, eVBlz, eqCjh,
+	eAQ1r, enh87,
+	eh2xu, eB5RQ, eWXG6, eem68, eSk9D, evTTK, eAS9o, e034t, eZOLe, eAOhN, eqTlh, egNR0, ekj0C, edNGR, eAdTW, eILcI, e78Co, eaJpK, eldlo, e8CR3, eMX7Z, eMW4d, e2yZV, esByJ, ek4kA, e9Gwp, ekvVI, eihoO, evTna, ebONY, e7aSR, e0RUf, eDrF8, eT5Yh, eYuKX, e9Btv, eeWeW, eLXBW, e8VPq, en0w1, e1I4h, evbBp, esx8U, e1Kun, e4CxD, esqYP, epjJz, e2tYS, eJ43M, ewcRW,
+	epQ6x,
+	eO4yf, eFDbr, eeLqW,
+	erXRE, eXdI4, euFRI, erLQn,
+	eRgPk, ebXY1,
+	e9f7M, eHnIy, ehDRC, eApnE,
+	ewMWU, eyG55, ea7HQ, eYLt0,
+	e3sVS, e3cil,
+	ee4hj, e5txF,
+	eOEC0, eYf6F,
+	evlHM, eDzDn, eImCY, ezE2U,
+	eXyLQ, eWXIP, eOapS, e1dY2,
+	e51xR, eABJW, eRwYZ,
+	egMZL, edqvS, e5HgX,
+	egoJ5, e6moS, ecLBN, eQg6M, etnvx, e9tvU, eM8zl, erlQn, entCM, e9vjY,
+	eMvVg, e24Mc,
+	eOlfg, e7fsL, eHoYT,
+	ePCAJ, e1irI, emnlt, egwLf, ezL9z, eH7Wv, eCl6v,
+	ermqi, ed0DS, emHGb, ezzhL, eKljQ, ep8JY, en3Uy, eGLzf, eXJDq, exES4,
+	etjVT, e3qbf, e5jVj, eq3xW, emJtl,
+	eB43F, euWJr,
+	erLFF, eLq3q, eRXHx,
+	eDYNv, eC2eJ, elcBU, eeRAx,
+	eCfrs, evpkR, e6rF8, eZQwF, eTbXI, eR6IJ,
+	eBiHq, eLAz5, eXgy2, e3w9M, eHL5P, egxTU,
+	em5JB, egbSU,
+	eur5b, eqpUP, ena0J, eWIm1, eysvJ, ebReW, eUIwd, er4SH,
+	e7jDs, eSoAZ,
+	eHHS2, ev3eI, ehCSk, ei74m,
+	e3qDW, eOZfv,
+	eT5pV, eWOdA, e16cp, ewTKp, eDzti, e4A9E, el0AU, e6uHS, edbKj, eaZXC, enPwI, esCsw, esEXR, e8p6P, eKnIj, e0nrd, e0dqN, epNF3, e7C6e, e13TX, eB7z8, eTKH3, eoSQ0, eyKYU, e6AKr, eTsjs, ep3gD, ehjnY, eBCI5,
+	e1UXB, ei2jE,
+	e8Biy, eJjxf,
+	e2ZaF, eg8um, eOITj, eNR6T, eWl2w, eMefk, eAwzj, eVFWo, eHLRA, eXWN8,
+	ebPok, eg4TM, ed70d, eNpSB, e39ez, eFDQx, enCPb, eV1QZ, eqQMf, eocbU, eMKAl, eDIAt, exs9w, eXxkY, eSVSl, eIDAj, emead, erRp8, esmCt, ehFmR, eFSw5, eyiHh, euXVj, ePpte, eM9mb, eiN4a, eGYdL,
+	enRw2, eyfcP, ezXUf, eA9o4, eJSGO, eCpdA, e9vKG, eZut9, ek0Yh, eIUbm, edEUg, erPJb, eUdld, eJkod, eURsA, e01Fi, e4fBF, e51tX, eerbZ, eOg5Q, eNtRX,
+	eQr8C, ehtn3,
+	eCVWH, eeFh3, enxDY, eNvsS, efBou,
+	eljKj, erMdx, eoaPt, eaAs0, eJD41,
+	ei9F4, ed8W2, ewPHg, e1s0u, e6xaL, ema7b, edEEU, e1RvZ, e8ZqO, eiSbw, e4HOq, encvD, ebHeV, erSSn, eO1de, exVnM, eafdb, enkFT, eBV0P, ef30h, eqdRe,
+	eNpGV, eoS9b,
+	eLe1B, emQXK, exkMw, edeDd, eaZCl, eZl6Y, emACs, exZiS, eAJvL, eSYAr, enI7x, emQcE, ehiM3, e0mx8, emHz4, eEbuh, eqrcp, esDE1, eS8Dw, eQXrs, exvrO, e027l, ebp5Q, ellro, e6146, eaiUZ,
+	eHrSY, ep24J, eIO0K, e0iD9, eSd06,
+	eOTbI, eW6T9, eX4za, eUkjR, eFQOd,
+	eYeCg, ehkni, eJ7zR,
+	eS0ck, eiWNH, elt1L,
+	eGV6C, eak8y, eOF4s, ezsFa,
+	eyI5u, ebPb0,
+	eoATP, e5gaV, ek8oW, eKyKH, ek9IH,
+	etnKq, eKTFK, eMAVu,
+	eKzLV, ehj3f, eHOIR,
+	e4AsN, e7Sjb, eYcyk, eiEol, ehXBh,
+	e01cL, eAjBM, e06Ts, e0SWU, ekb7e, eiNiz, e6Fxw, eaAy6, ee2q4, eyMqt, e4foj, eUNbE, ezZdA, emvbI, eR7o1, elGI1, eY07q, eTb0V, et7D6, eB98G, eVdhY, eOj55, e5IVj, eXPOm, e5v57, eJ37r, ecZvq, ejyi7, eRVDM, eir61, eJQ5U, euzqy, esdC9, e2vMt, eibxz, e3Dxh, ecJaH, eTpk0, eifR0, eXAUV, eJ9mE, e0TFo, eeJOF, eXYTS, ejM9j,
+	ehaOD, eMlx6,
+	erQR5, eIfr7,
+	ex1Yw, e6PbX, ezLdc, ekg20, eWrmY, epzhG, eQkv7, eQAJn, evSq2, edrO3, e0rHb, ecoHo, eFy2f, erOsP, ebqRW, eaiZy, eaNUO, e55sv, ec5Cm, e3LBP, eMGGN, eG2KJ, ezy62, eL7Rt, epBPI, efIOv, euU6y, e05SW, eH6w5, eb8H4, etIkl, e9A0F, ebzg3, eu9OX, eJHGr, eJ4xq, eOKcN, emZbx, e3LFQ, eFu2y, erBNc, eKDNP, eDef8, e2O2i, eZRlu,
+	eMh4P, eQuxz, eqGDZ, emmXU, efvcv,
+	eyQE8, eT2Cg, eSCAJ,
+	elKAg, eeSYW, emZU8, eG6wY, eYzI3, eWt1L, e83p5, eAov3, eg9Ew, eNn2f, eS6Mo, eBJaj, ewnlg, eAunu, e3MdO, eT03l, e3EOz, eLeLj, egDpJ, eH1hc, eJsVq, ea4sv, ejmqQ, e3hny, eWR4C, e1Jjb,
+	eGK9c, eGe2u,
+	eaTed, etzn9, eGjlh, eqNXb, ex8sN, erGU2, eWFhi, eLIsx, eTNkr, e46Sd, eA2HA, eZWT7, e1KyQ, eQHEh, eS9JM, eYCqi, eWrti, enR9L, ebdvH, eMVFk, eTm1U, ekjjG, eq1Em, eGTlE, e4RCP, eS8HI,
+	eDZnI, e7i5H, eXghZ,
+	e3BH2, eaxFn, eC6cj, eJVJi,
+	eGbbm, emQTu, eiZAo,
+	emwgE, erInS,
+	eWcCX, eCo2a,
+	e7zin, eklu4, epUII, epJoH, eKuu5, eeVtP, ePeHk, eDyvB, emZ8Y, eWjJy, eCUf9, eD4a5,
+	eLrxu,
+	ehUet, eeW8y,
+	e2TKj, eIm5D, edPSj,
+	ezxbl, eWVDc,
+	ez8aw, eoanF,
+	e33uf, eB8S7, euGkO,
+	eDFwK, eQzxb, eFI2n,
+	e55xb,
+	e2U6q, epBDU,
+	enK7L, eqLoL, eHlKX, eO2oS, ebI4z,
+	esRMg, es6Ww,
+	ebGvt, e2Pfj, eW5OD, eP3bT, eIjiV, eNXOC, enXzp, eFISy,
+	eXs6v, eZgJy,
+	ew1MU, eFXmQ, eYgVK,
+	eIuFG, eqnpJ, ejUX6, eBFof, eVU7I, e4609,
+	eyiMh, eWtOI, e4KiW, eylsE, eXXvp,
+	eF6Uw,
+	eWky3, eNfry, eF90d,
+	e5Ti0, esaPU, eKxDN, e2NN1, erntT,
+	e73Tx, eTetm, eWQzp, evQzU, ehaB8, eJXQA, esSPm, egeAr, eSTLl, eGOLc, eXRzw,
+	eyubG, eKCy6, e61WH, erQlH, eXnni,
+	eTEAn, eKykZ, ex6Yw,
+	eREJz, epWEv, eq4k1, ef1y4, esOLv, ewg4F, etJW9, e0PMM, e7CpM, eCI2F, eBIHy,
+	eUsNV, eAb73,
+	eWkm9, eMRUh, elx8B, eNcdv, eXuvk, eudU7, eU6EI, ecaoU, e9yIB, e3rmN, eJdEa, epF4r, ekxIl,
+	eWupZ, eQacC,
+	euXxq, egs5k, efUi6,
+	eFfBr, esuNb, ekfbz, ehCEa, enM02, ema0N,
+	eRpWY, e7BPH, ekt5D,
+	egio4, eKGeC, eFxjf,
+	ecHLT, eZg6e,
+	eLtGj, e3Htg, e2s4G,
+	eW8xH, elR4o, eSb9e, e4j3O, eU9Qg,
+	eY3r4, e0Z06,
+	ePWFh, eXMvK, e2WUw, eVZSV, eBSCW, egjHn,
+	e55X9, eDzqA, etuI2, eZz8Y, eFOhd, eL0am, eTFZg,
+	eyqey, e3DMr, eRSzc, esN7H, eRC24, eHACR, ebevw, eMsoV, ecJpJ, eW5qr, enECH, e3Cmq, eTvag,
+	e6inT, efpX3, eQdr3, e9yPX, epd2L, e44zq, eqDS7, eIjGy, eHyp7, eEChU, ez9eh, ee6Jv, eQqVO, eS6Os, eFiUO, eFiAh, eOx4r, eQyz4, eBLSz, ehLy7, ey8zD, eanLm, egI8J,
+	ePciH, edkrJ,
+	eKnsm, es8pJ, eI82p, erukJ, eiziH, eeNbv, esKWU, eOv5S, edz1s, e6A9Y, eJ6Bh, ekOeA, eTquj, exeyU, eQ0qj, eWgsa, ejJwf, e7oIJ, ea3QZ, embg8, eUDDO, ekLQc, eElVz,
+	epURA, eZ7ZV, el3al, eemXq, e90Gc, eupeE, e2wyI, eDIcA, e777e, eQiUQ, engcE, eNWm8,
+	eY7e8, eX4MM,
+	eA93g, e385R, e95QO, eCU12, e1wq3, eMhOG, ejd8I, efVcH, eDwau, evbIz, evzrv, ew9FK,
+	exBaj, erK8J, eQVLS, eiCoS, ezLd6, eAlRy,
+	e22mw, erSZF, eJhj9,
+	elHWw, eQwv6, eQ51S, eMSPm, e5ELt, eMfRt, eCFS0,
+	e5V1O, eZNPp, eMfrn,
+	eofPH,
+	erNB7, exS3j,
+	etUeg,
+	eURbT, e2cV0,
+	ee22V, e6p1n, eLL90,
+	eTpvA, eYKun, engjJ, eRPJ0, ernrE, e771e,
+	eYAeA,
+	eDMbJ, eSVH5, eJwhi,
+	ed7b1, eytiY, eMCnN,
+	eTfQO, euR3w, eZhb4,
+	edTQv, en6pL, eyZ9u, eIoLK, etxJg,
+	eJUSk, eZjEO, ecPON,
+	eL3Ec,
+	e2wrj, el0QT,
+	eJeZG,
+	eeUog,
+	eIKFQ, eq6S6,
+	e5NcX,
+	evunP, ezfzD, eZmpz, eG52Y,
+	eIjJm, e4zyF, ecDrm, eWckK, eWays, e0BF8, eSD1N,
+	eG4rh, e0p2b, eio7u, enA7A, emD2c, eYuTN, edpKS, e4nJP,
+	eyRe7, epRf6, ep0ZT,
+	e6ywb, e9cuz, e2qmM, e0zH0,
+	eRsV6,
+	eNnTM, e484k, emqMS, eF9xU, ehFrn,
+	eop04, eKnog, erotf, eAEO9,
+	eiQnJ, eYSh8,
+	eKR9C,
+	eoSOf,
+	eagXf, e2W9c,
+	eHxDq, ehVRf, etQgA,
+	e0a0b, eqpX5, ee4zS, es6ug, eIfFT,
+	el8Mx, eO3Gy, eiYvR,
+	ep3GK, epKBO,
+	etSRu, ev0DS, eUGos, eStPI, eHgRC,
+	eqn2n, etB63, eElMb, eMfif, eV6AN, eZo0p, e1cSN,
+	ecspI, e6FA0, e9cPt, eGvoL, eXOGt, eFwJ1, eK4Ve, eq928,
+	eAIPD, eKxWh, eRKb5, eVOzK,
+	eniVe, eB5Nu, eEf0q,
+	e8AwC, eC1Gl,
+	eev66, eI60u, eAkri, e28Xc, egULo,
+	eHDQz, eikgb,
+	e4vwv, e5eIH,
+	evyzp, eLtSK,
+	eI2Sb, eDCGc,
+	ej283, em10L, eLzzb, e9vLT,
+	enU9A,
+	eZ7sN, eliN7,
+	eH8rv,
+	eOkKV, eJb8b, ezMF9,
+	eqWO8, eO7Rg,
+	e0znI, eHWGP, euTH8, ebyu6, eXURi,
+	eOfYK, eCVAt, epjkU, egzqr,
+	eaupK, eAgyP, efV2R,
+	ein10, efRly,
+	eKUWJ, eSppT, e8IQy, eY0BF, eaUct,
+	eMdHs, eeGNb, epQgh,
+	eSX4a, eyzCs,
+	efxQK, egRkx, eppm8,
+	eKloq, edxxo,
+	etylT, eV89G,
+	e1qz5, eE2rm, eaq91,
+	eVQL6, e7yzK, eumem,
+	eHZbA, eSFWs,
+	ebrYO, eInRd, e5rGw,
+	eZsz6, e4Lhv,
+	eF4jE,
+	eyWFL, eb7QO, et1EJ, eQGR3,
+	emx3f,
+	eEV2Q, eHnFp, etpTQ,
+	ebdzj, ezGFM, erh5X, ea9qq, eza5g,
+	eyjsE, eCggt, eQs1Y,
+	eUWPq, eTmsu, eAaCY, eJKVm, exJqm,
+	eJDTa, eldqq, e2vRh, ecDuv, e4iaq, e504H,
+	ebmhu, eM6Pp, eUKYY, epoYW, e7LnX,
+	ecFdm, eYj8k, e0je7, etwUJ, ez6Nh, ewFuQ, ercqG, ePISR, eygrb, e4Ixi, eCyds, e3ilv, ehD6i, ehN8r, eqzkd, eLXoe, efuVq, e4wdP, ebHT9, e2xIO, ezzQR, eyoLP, eycbV, e4hN9, e2jBP, e8U4i, elxDV, eElLX, en3aa, eUumc, eC4p2, eL2xJ, efGWO, e6BzK, eXbqn, eJy2q, eeL9z, eGEIJ, etFZE, eDb1r, eCz5O, eaWOL,
+	e3A9h, eCjWJ, eNIax, eVzc6, e1DOn,
+	e9Wqr, eIA13, emcfG, eNKla, e73ST, eRXuY, euElx,
+	egcOh, etpk8,
+	eWxqH, ezbRv, epIwj, eHo2d, elVm3, e9n32, ehCzp, ezyih, e6Wc8, eMjPp, eR0B6, eXiiH, edogu, eQvxV, eQSiM, eJRvh, e7LPn, e7Nzk,
+	exuqK, eIYRz, exuPx, e3Gg0, elkLp,
+	eX620, e3Ktp, e7xef, elTVp, eds7J, e0yV4, eL2Yt, ehRFT, epovF, eDUPa, ed2BT, efy69, eUHie,
+	eshmC, eurGa, e3PA2, euoXM, eMfzk,
+	e4e6o, e8u2o, esNS8, ezq9l, eTbLb, e1evM, eFdpr, eID2H, emw6f, e23Kb, eDr1t, eog5Z, eWgN7, e39tg, eQJOx, eX4b7, etJtv, e8XSV, eK2eA, ePoWo, evDiq, eN5UD, eITIF, efCTm, eN8jQ, ecCI1,
+	ewmXj, ejwpl, eYuW1, ey70P, egP1j,
+	eki4G, e8SAF, evTcb, eJckH, e3ksm, eEH2z, eYMh9, e2BIA, eYNjn, eMoFW, ey74x, eiX4f, eqfLD, eiJIN, e7pZR, eDorf, e8e2U, eGaO3, exF74, epuCv, eYxPf, ezVct,
+	eQH0E, eJxws, eQW9B, edEh0, eWzUe,
+	ezvQQ, e9dta, eEcIT, eGOhC, eqTgw, eaDii, ecuWN, egetR, euK47, engYA, eomoA, eIlxa, e0rtu,
+	eL5Kr, e9lRC, e7X6S, e9xu8, ejvr8,
+	eNceu, e6ET2, eZwqt, eis1p, e0XtB, eyCmF, emfkt, eYscl, ejicZ, eFuyd, en38g, eh4GW, eqsFF, eTNoN, eEZR8, e979C, eYki1, e8Vcr,
+	ecyGW, e9HIV, e7nOm, etTZT, eRcVz,
+	eNpf9, eKNB3, eSIJu, efkKR, esySX, eQjD5, e6nbW, e0nRs,
+	eRrhK, eTbZa, ewFUh, eUW2G, eiRue,
+	e16Zo, emBQ7,
+	e5ibH,
+	eLyz2, ec1ov,
+	eZfkP,
+	evTZs, e1Xre,
+	eK7f9,
+	eMfJ4, eYQeK,
+	ennUn,
+	eaYi0, ebMpY,
+	ezi74,
+	eTPsw, eYBfW,
+	eWufQ,
+	eUjW2, eVm9X,
+	em5vw,
+	eDWsN, erfXf, ekYqT,
+	eKna6,
+	ed4JH, e6siY,
+	eLEmL,
+	e3amM, euOQj, e3jT0, ervUj,
+	euCBk,
+	eTxKO, e6UHc, eLIU7,
+	ex0zg, eRtQ7, eetTG, e20Zr, es3Tb,
+	eBevU, eBTJ0, etsUx,
+	eVSSB, e4K1m, eRAfq, enRQ3, eG0fR,
+	e4gC6, eeKAo, e2S9o,
+	eSwpD, eJbQw, eiZH5, eZQv3, eit0F,
+	e7FWh, eVjo9,
+	e12n6, e4Z1v,
+	e80uK, ebD8u,
+	eLfOC, eTsLk,
+	eAlyM, exntM,
+	eSx8k, edRHv,
+	e7ywI, e8Vtq,
+	ePbDr, eubj4,
+	ejJlT, esm0j,
+	eOWQE, e0Tkc,
+	eCPRL, e4n7Q, ePnnu,
+	ew0vn, ex7Z4,
+	e50O4, egb1m,
+	e9jv2, eA3N1,
+	edzyi, e83pg, ehWfo, eySR8,
+	eVcXM, e0Z5N,
+	eliRa, eKJH0, eFBGo,
+	epLBg, eA72M,
+	eKoT8, eFBBj,
+	erX3d, eeh4q,
+	e1DM7, ebCAg,
+	es2Nf, eKotH,
+	exEmc,
+	e8CLo, ekX8N, eghXN, e1LZL, eSLQY, emQey, ebMFJ, ev8Ff, ePv2J,
+	ehHSN, eWNaR,
+	eWCCq, eWl5j,
+	eQXzT, eKrM9,
+	em3j7, eZw35,
+	e3niS, elLhb, eqFL6,
+	elGWQ,
+	eBi33, ehDFF, eIJBJ, edHmW, eWhUc, e9VZu,
+	e2wi0, e39Sa, eSw2e,
+	eJQgs, eCLfi, e9RZp, ebqaL,
+	efSqJ, eFZuj, eoRuU,
+	eIlIJ, eVnVZ, eqm8b, eRPbX,
+	eU2oB, eZGM2, eNGlE,
+	eYxma, eJYqb, efWBX, ezPU6,
+	esrg5, eZmB2, eTG6Q,
+	eUmBs, e4Tld, e6dga, eLBea,
+	eLWOo, ekS2c, edIhf,
+	ePnch, e31hK, e6elJ,
+	ekqcj, eAGk9, exdBZ,
+	ebsFl, eFtb7, eWDAQ, eeDpp,
+	ei5Bo, eten0, eBx9P,
+	eYkdM, e00Q8, epd9B, eYRaE,
+	eWgz9, enNIM, evlne,
+	eZXaO, eoEgs, eI2P2, ewT6e,
+	eejR5, eRqRH, eISRg,
+	efTSc, egweq, eIFDB,
+	eDFVC, eQV2c, emRwd,
+	eBd4E, e3HqM, eSGiC, ehmY6,
+	epMVe, eYfGs, eRgEn,
+	eqp7J, eIlhr, eYA2e, eXwQC, ewBd3,
+	eo63L, eAOEI, eQglV,
+	elaVA, ejORk, eoee6, eBpqG,
+	eI8Dq, ezTfM, eo3WT,
+	eKUjt, eAxSA, eslOD, eFRIV, eWQlt, eLXeY,
+	etSor, e2aDp, eMga5,
+	eZcmH, eei58, eFc4u, e971k,
+	e8w5y, e0WmU, emd5h,
+	eept3, eGqFB, eqmGr, eZwxj, ePC9y,
+	eMRSq, etOBl, e0vBI,
+	eOzQP, erR1o, ejY5i, eeGHf,
+	eJCfy, e6OVU, eayEj,
+	ey1U2, ebXt7, ey4vU, e7juC, eenTW, ehINP, eIpW8,
+	eofdo, eRcyB, evKfW,
+	ex9sN, eVHBS, eGE2U, enA0F,
+	eVeTs, elidj, euOF0,
+	eHK8I, eNyHE, eD6yF,
+	eXes2, evzoe, eIXBx,
+	efNXx, eJ2hy, ejD5r, eW9rI,
+	eQ5cH, eQor7, ehsmK,
+	eyLFn, ei9Hs, exbLj, eXQy2, e5BxS,
+	eayij, ecDCP, eUBfF,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	em28A, el0XA, eWlrJ,
+	e6ZZu, eYEDj, eLG0r, ekOTD, eqFoF,
+	e4sOe, e5kOQ, eUAx1, eo3DA,
+	eCgIN, eyZ1Q, egIHS, eqtC3,
+	ecPzL, eYzEW, eRPjs,
+	e9oUx, elqP2, eUTUV, eG5h6, eyHFe,
+	eK42i, eiEeU,
+	eZr3F, eaP6o, eqATc, eY9jx, eoYdI,
+	el8iQ, enAh5,
+	euW7E, e40iS, eo2hm, eRuvD, eMw3z,
+	e5Yoj, eUnY0, eParX,
+	eE3PM, epeZJ, eHwpm, ejjrs, eNLvK, e70Uq,
+	eeiOk, ebs58, eRdLV, ejgs7,
+	eh5BA, eVrhe, essE8, eO01P,
+	enNIU, e2JS7,
+	eg2bW, eQxW7, elbCK, euswh, eLV0X,
+	eK7WF, eB7QM, ehIx5, eOhA4,
+	e9div, eLuaZ, eP8Be, eLg1X,
+	egZ6j, euTAh, ePK8k,
+	e2Xzb, ebEI2, efJpl, exK23, eh2cC,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	ewKyO, eoV9n, eLN4h,
+	e1eOD, en5zY, e2viO, eIb3L, eqQkz,
+	eCl2A, et5sE, e0FHr, egzJD, esKeW, eid8W, eEH3S, er735, e0cVd, eHdrN, eCOy3, enrPp, eUSwf, etiwz, eQj3n, eALaP, eit7b, etRiY, eYSln, eQUNz, efBrr, eeAU0, eNkVI, eGhIt, epwCO, eGeum, eAsku, e97Am, eEtFr, e1vti, ebvoZ, eI9Bc, ebxTN, eRpda, eW0my, ejqV7, eCWY3, eG0kl, e6ezk, ejnZj, eL28o, ePBRW, eVh9e, e4F7Z, e5QNs, erK7N,
+	ePTJG, eUlYD, eTmOG, egZ2D, esOj6,
+	eWb4B, e9DuE, et7OC, eFHZS, ep3ZD, eKAtd, ef292, ePZna, eNSOO,
+	eTLUZ, eNz3o, e2sSE, eNSzw, euhGw,
+	eSmQ6, ea5Ja, eypdI, eI0p1, etmGN, ea0zP,
+	eWBQP, e6dIU, emjwW, eZFlD, ebplU,
+	ej1pb, eVW1w,
+	emeAc, eGVav, eISqd, eM2X7, eEI5C,
+	eyNHq, eAJe6, eZ7eq, erO6u, eQ9Rm, eSW3G, eRpJ9, epLSQ, eax0n, eL48J, epJzv,
+	eVEQr, eEb3l, e1cwE, edHBg, e040f,
+	eJyKd, eDitP, e6V7k, eW6Bs, e665b, euvOe, e7YJ2, e0zY3, eNHW9, eNVzH, eBN58, eKtkA,
+	efNkS, eF5Qn, eUgCr, eZiD7, eehsg,
+	eaM5p, eq1K2, e9x15, esiZS,
+	euiNJ, ejwYd, eUVBg, e8x33, eo3OQ,
+	efcho, ewVLs, eAop1, eEU1p, eHwIz, exvkB, e7wPs, ezE6c,
+	eOWwC, e88j2, eiCNI, e6obu, e2eLG,
+	ereEe, e1QHN, esHv8, eDGpp, e5yVP, eBd28, esfDG, esozQ, e2dad, em3YG, eAA9E, eL6OD, e8068, etJP5,
+	en84C, epyfw, eSOpr, eOF2x, eUgd7,
+	eZl23, ehqIL, ejGDn, eSQ1B, eppHs,
+	eFPWO, esmq0, ef1oV, etiow, eGrFF smithy.SchemaExtensions
+
+var iqOFg = n("AcceptMarketplaceRegistration")
+var iKN3L = n("AssociateIamRoleToResource")
+var ioi94 = n("AssociateVirtualMachinesToCloudVmCluster")
+var irBWc = n("AssociateVirtualMachinesToExadbVmCluster")
+var iluRT = n("CreateAutonomousDatabase")
+var ivzju = n("CreateAutonomousDatabaseBackup")
+var iTAjc = n("CreateAutonomousDatabaseWallet")
+var igSWD = n("CreateCloudAutonomousVmCluster")
+var ikvbj = n("CreateCloudExadataInfrastructure")
+var iyvBa = n("CreateCloudVmCluster")
+var ihemu = n("CreateExadbVmCluster")
+var i7SGe = n("CreateExascaleDbStorageVault")
+var ix2Cz = n("CreateOdbNetwork")
+var iDJlT = n("CreateOdbPeeringConnection")
+var iX8pV = n("DeleteAutonomousDatabase")
+var iE3Kt = n("DeleteAutonomousDatabaseBackup")
+var iY1hj = n("DeleteCloudAutonomousVmCluster")
+var itk98 = n("DeleteCloudExadataInfrastructure")
+var ix6o0 = n("DeleteCloudVmCluster")
+var in1dg = n("DeleteExadbVmCluster")
+var il4sI = n("DeleteExascaleDbStorageVault")
+var itp3a = n("DeleteOdbNetwork")
+var inR0w = n("DeleteOdbPeeringConnection")
+var iIBf6 = n("DisassociateIamRoleFromResource")
+var iOjhc = n("DisassociateVirtualMachinesFromCloudVmCluster")
+var iEQZt = n("DisassociateVirtualMachinesFromExadbVmCluster")
+var iWTPU = n("FailoverAutonomousDatabase")
+var i2kJo = n("GetAutonomousDatabase")
+var igVgB = n("GetAutonomousDatabaseBackup")
+var i6w37 = n("GetAutonomousDatabaseWalletDetails")
+var ilRww = n("GetCloudAutonomousVmCluster")
+var ibt0F = n("GetCloudExadataInfrastructure")
+var iJ7P2 = n("GetCloudExadataInfrastructureUnallocatedResources")
+var iEkZR = n("GetCloudVmCluster")
+var ibpQB = n("GetDbNode")
+var ign1j = n("GetDbServer")
+var iMwtz = n("GetExadbVmCluster")
+var iq1j3 = n("GetExascaleDbStorageVault")
+var iuNPN = n("GetOciOnboardingStatus")
+var iVP6y = n("GetOdbNetwork")
+var iI6eb = n("GetOdbPeeringConnection")
+var idrz8 = n("InitializeService")
+var iz1zY = n("ListAutonomousDatabaseBackups")
+var i1ZiF = n("ListAutonomousDatabaseCharacterSets")
+var i8FhX = n("ListAutonomousDatabaseClones")
+var iA0lr = n("ListAutonomousDatabasePeers")
+var iUmYH = n("ListAutonomousDatabaseRefreshableClones")
+var iag8i = n("ListAutonomousDatabases")
+var iq70o = n("ListAutonomousDatabaseVersions")
+var iM0L4 = n("ListAutonomousVirtualMachines")
+var inrym = n("ListCloudAutonomousVmClusters")
+var iu1T9 = n("ListCloudExadataInfrastructures")
+var iFwnY = n("ListCloudVmClusters")
+var iPLxm = n("ListDbNodes")
+var ibT9q = n("ListDbServers")
+var ib6de = n("ListDbSystemShapes")
+var ifXe0 = n("ListExadbVmClusters")
+var ipHjb = n("ListExascaleDbStorageVaults")
+var iZLTk = n("ListFlexComponents")
+var iydm1 = n("ListGiMinorVersions")
+var iIkfQ = n("ListGiVersions")
+var iBlmv = n("ListOdbNetworks")
+var ivI0G = n("ListOdbPeeringConnections")
+var iKrz5 = n("ListSystemVersions")
+var iM9Sf = n("ListTagsForResource")
+var iZrEw = n("RebootAutonomousDatabase")
+var izDsz = n("RebootDbNode")
+var i2UJv = n("RestoreAutonomousDatabase")
+var i7aR3 = n("ShrinkAutonomousDatabase")
+var io1MX = n("StartAutonomousDatabase")
+var iyIMt = n("StartAutonomousDatabaseRefresh")
+var iL977 = n("StartDbNode")
+var ivgR9 = n("StopAutonomousDatabase")
+var iyLvQ = n("StopDbNode")
+var iBMng = n("SwitchoverAutonomousDatabase")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iOR40 = n("UpdateAutonomousDatabase")
+var iToaw = n("UpdateAutonomousDatabaseBackup")
+var iYJKP = n("UpdateCloudAutonomousVmCluster")
+var iDDD3 = n("UpdateCloudExadataInfrastructure")
+var izTBT = n("UpdateCloudExadataInfrastructureStorageCapacity")
+var iR4vE = n("UpdateCloudVmCluster")
+var iOFb4 = n("UpdateExadbVmCluster")
+var iSuNu = n("UpdateExascaleCloudExadataInfrastructure")
+var iSE7s = n("UpdateExascaleDbStorageVault")
+var ijmVp = n("UpdateOdbNetwork")
+var iIVf1 = n("UpdateOdbPeeringConnection")
+var isSLz = n("Odb")
+var iIXyf = n("Access")
+var irhKV = n("AccessDeniedException")
+var iqBni = n("AdminPasswordSource")
+var i2O1U = n("AdminPasswordSourceConfiguration")
+var ibjXy = n("AdminPasswordSourceConfigurationInput")
+var iX3n9 = n("AdminPasswordSourceSummary")
+var ic9eP = n("Arn")
+var iXVmU = n("AutonomousDatabase")
+var i3J6s = n("AutonomousDatabaseApex")
+var iWRUp = n("AutonomousDatabaseBackup")
+var iOT4D = n("AutonomousDatabaseBackupList")
+var i4Wta = n("AutonomousDatabaseBackupStatus")
+var i68DD = n("AutonomousDatabaseBackupSummary")
+var i3FiM = n("AutonomousDatabaseBackupType")
+var iP4y8 = n("AutonomousDatabaseCharacterSetList")
+var i7M0m = n("AutonomousDatabaseCharacterSetSummary")
+var ivr6q = n("AutonomousDatabaseConnectionStrings")
+var iChmN = n("AutonomousDatabaseConnectionUrls")
+var iM4C0 = n("AutonomousDatabaseList")
+var ikkto = n("AutonomousDatabasePeerList")
+var i53yc = n("AutonomousDatabasePeerSummary")
+var iszxR = n("AutonomousDatabaseRefreshableCloneList")
+var iPUoV = n("AutonomousDatabaseRefreshableCloneSummary")
+var ia3kJ = n("AutonomousDatabaseResourceStatus")
+var iAa1o = n("AutonomousDatabaseSummary")
+var ipfAp = n("AutonomousDatabaseVersionList")
+var iBgE1 = n("AutonomousDatabaseVersionSummary")
+var iv7ZD = n("AutonomousDatabaseWalletDetails")
+var iqIj2 = n("AutonomousDatabaseWalletFile")
+var iUWLb = n("AutonomousDatabaseWalletStatus")
+var iShGB = n("AutonomousMaintenanceScheduleType")
+var ifrCv = n("AutonomousVirtualMachineList")
+var iskXG = n("AutonomousVirtualMachineSummary")
+var iEXZK = n("AwsEncryptionKeyConfiguration")
+var iMrIu = n("AwsEncryptionKeyConfigurationInput")
+var ixKe7 = n("characterSetType")
+var i40yT = n("CloneToRefreshableConfiguration")
+var iNXIy = n("CloneType")
+var iW5Jh = n("CloudAutonomousVmCluster")
+var iOeHZ = n("CloudAutonomousVmClusterList")
+var ib95W = n("CloudAutonomousVmClusterResourceDetails")
+var iIO9i = n("CloudAutonomousVmClusterResourceDetailsList")
+var i8Y26 = n("CloudAutonomousVmClusterSummary")
+var ih1tJ = n("CloudExadataInfrastructure")
+var iJwb2 = n("CloudExadataInfrastructureList")
+var i4cdu = n("CloudExadataInfrastructureSummary")
+var iEW37 = n("CloudExadataInfrastructureUnallocatedResources")
+var ixJdv = n("CloudVmCluster")
+var iAQ1r = n("CloudVmClusterList")
+var ih2xu = n("CloudVmClusterSummary")
+var ipQ6x = n("ClusterName")
+var iO4yf = n("ComputeModel")
+var irXRE = n("ConflictException")
+var iRgPk = n("CrossRegionDataGuardConfiguration")
+var i9f7M = n("CrossRegionDisasterRecoveryConfiguration")
+var iwMWU = n("CrossRegionS3RestoreSourcesAccess")
+var i3sVS = n("CrossRegionS3RestoreSourcesAccessList")
+var ie4hj = n("CustomerContact")
+var iOEC0 = n("CustomerContacts")
+var ivlHM = n("CustomerManagedAwsSecretConfiguration")
+var iXyLQ = n("CustomerManagedAwsSecretConfigurationInput")
+var i51xR = n("DatabaseCloneConfiguration")
+var igMZL = n("DatabaseConnectionStringMap")
+var igoJ5 = n("DatabaseConnectionStringProfile")
+var iMvVg = n("DatabaseConnectionStringProfileList")
+var iOlfg = n("DatabaseEdition")
+var iPCAJ = n("DatabaseManagementStatus")
+var irmqi = n("DatabaseStandbySummary")
+var itjVT = n("DatabaseTool")
+var iB43F = n("DatabaseToolList")
+var irLFF = n("DatabaseType")
+var iDYNv = n("DataCollectionOptions")
+var iCfrs = n("DataGuardRole")
+var iBiHq = n("DataSafeStatus")
+var im5JB = n("DayOfWeek")
+var iur5b = n("DayOfWeekName")
+var i7jDs = n("DaysOfWeek")
+var iHHS2 = n("DbIormConfig")
+var i3qDW = n("DbIormConfigList")
+var iT5pV = n("DbNode")
+var i1UXB = n("DbNodeList")
+var i8Biy = n("DbNodeMaintenanceType")
+var i2ZaF = n("DbNodeResourceStatus")
+var ibPok = n("DbNodeSummary")
+var inRw2 = n("DbServer")
+var iQr8C = n("DbServerList")
+var iCVWH = n("DbServerPatchingDetails")
+var iljKj = n("DbServerPatchingStatus")
+var ii9F4 = n("DbServerSummary")
+var iNpGV = n("DbSystemShapeList")
+var iLe1B = n("DbSystemShapeSummary")
+var iHrSY = n("DbWorkload")
+var iOTbI = n("DisasterRecoveryConfiguration")
+var iYeCg = n("DisasterRecoveryType")
+var iS0ck = n("DiskRedundancy")
+var iGV6C = n("EncryptionKeyConfiguration")
+var iyI5u = n("EncryptionKeyConfigurationInput")
+var ioATP = n("EncryptionKeyProvider")
+var itnKq = n("EncryptionKeyProviderInput")
+var iKzLV = n("EncryptionSummary")
+var i4AsN = n("ExadataIormConfig")
+var i01cL = n("ExadbVmCluster")
+var ihaOD = n("ExadbVmClusterList")
+var irQR5 = n("ExadbVmClusterStorageDetails")
+var ix1Yw = n("ExadbVmClusterSummary")
+var iMh4P = n("ExascaleConfiguration")
+var iyQE8 = n("ExascaleDbStorageDetails")
+var ilKAg = n("ExascaleDbStorageVault")
+var iGK9c = n("ExascaleDbStorageVaultList")
+var iaTed = n("ExascaleDbStorageVaultSummary")
+var iDZnI = n("ExascaleDbStorageVaultType")
+var i3BH2 = n("ExternalIdType")
+var iGbbm = n("FileSystemConfigurationDetails")
+var imwgE = n("FileSystemConfigurationDetailsList")
+var iWcCX = n("FlexComponentList")
+var i7zin = n("FlexComponentSummary")
+var iLrxu = n("GeneralInputString")
+var ihUet = n("GiMinorVersionList")
+var i2TKj = n("GiMinorVersionSummary")
+var izxbl = n("GiVersionList")
+var iz8aw = n("GiVersionSummary")
+var i33uf = n("GridImageType")
+var iDFwK = n("HardwareType")
+var i55xb = n("Hostname")
+var i2U6q = n("HoursOfDay")
+var inK7L = n("IamRole")
+var isRMg = n("IamRoleList")
+var ibGvt = n("IamRoleStatus")
+var iXs6v = n("IntegerList")
+var iw1MU = n("InternalServerException")
+var iIuFG = n("IormLifecycleState")
+var iyiMh = n("KmsAccess")
+var iF6Uw = n("KmsKeyIdOrArn")
+var iWky3 = n("LicenseModel")
+var i5Ti0 = n("LongTermBackupSchedule")
+var i73Tx = n("MaintenanceWindow")
+var iyubG = n("ManagedResourceStatus")
+var iTEAn = n("ManagedS3BackupAccess")
+var iREJz = n("ManagedServices")
+var iUsNV = n("Month")
+var iWkm9 = n("MonthName")
+var iWupZ = n("Months")
+var iuXxq = n("NetServicesArchitecture")
+var iFfBr = n("Objective")
+var iRpWY = n("OciAwsIntegration")
+var igio4 = n("OciDnsForwardingConfig")
+var icHLT = n("OciDnsForwardingConfigList")
+var iLtGj = n("OciEncryptionKeyConfiguration")
+var iW8xH = n("OciIamRole")
+var iY3r4 = n("OciIamRoleList")
+var iPWFh = n("OciIamRoleStatus")
+var i55X9 = n("OciIdentityDomain")
+var iyqey = n("OciOnboardingStatus")
+var i6inT = n("OdbNetwork")
+var iPciH = n("OdbNetworkList")
+var iKnsm = n("OdbNetworkSummary")
+var ipURA = n("OdbPeeringConnection")
+var iY7e8 = n("OdbPeeringConnectionList")
+var iA93g = n("OdbPeeringConnectionSummary")
+var ixBaj = n("OkvEncryptionKeyConfiguration")
+var i22mw = n("OpenMode")
+var ilHWw = n("OperationsInsightsStatus")
+var i5V1O = n("PatchingModeType")
+var iofPH = n("PeeredCidr")
+var irNB7 = n("PeeredCidrList")
+var itUeg = n("PeerNetworkRouteTableId")
+var iURbT = n("PeerNetworkRouteTableIdList")
+var ie22V = n("PermissionLevel")
+var iTpvA = n("PointInTimeRestoreConfiguration")
+var iYAeA = n("PolicyDocument")
+var iDMbJ = n("PreferenceType")
+var id7b1 = n("RefreshableMode")
+var iTfQO = n("RefreshableStatus")
+var idTQv = n("RepeatCadence")
+var iJUSk = n("RequestTagMap")
+var iL3Ec = n("ResourceArn")
+var i2wrj = n("ResourceArnList")
+var iJeZG = n("ResourceDisplayName")
+var ieUog = n("ResourceId")
+var iIKFQ = n("ResourceIdList")
+var i5NcX = n("ResourceIdOrArn")
+var ivunP = n("ResourceNotFoundException")
+var iIjJm = n("ResourcePoolSummary")
+var iG4rh = n("ResourceStatus")
+var iyRe7 = n("ResponseTagMap")
+var i6ywb = n("RestoreFromBackupConfiguration")
+var iRsV6 = n("RoleArn")
+var iNnTM = n("S3Access")
+var iop04 = n("ScheduledOperationDetails")
+var iiQnJ = n("ScheduledOperationDetailsList")
+var iKR9C = n("SecretIdOrArn")
+var ioSOf = n("SensitiveString")
+var iagXf = n("SensitiveStringList")
+var iHxDq = n("ServiceNetworkEndpoint")
+var i0a0b = n("ServiceQuotaExceededException")
+var il8Mx = n("ShapeAttribute")
+var ip3GK = n("ShapeAttributeList")
+var itSRu = n("ShapeType")
+var iqn2n = n("SourceConfiguration")
+var icspI = n("SourceType")
+var iAIPD = n("StandbyAllowlistedIpsSource")
+var iniVe = n("StorageManagementType")
+var i8AwC = n("StringList")
+var iev66 = n("StsAccess")
+var iHDQz = n("SubscriptionError")
+var i4vwv = n("SubscriptionErrors")
+var ivyzp = n("SupportedAwsIntegration")
+var iI2Sb = n("SystemVersionList")
+var ij283 = n("SystemVersionSummary")
+var inU9A = n("TagKey")
+var iZ7sN = n("TagKeys")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var iqWO8 = n("TransportableTablespace")
+var i0znI = n("UpdateAction")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iKUWJ = n("ValidationExceptionReason")
+var iMdHs = n("VmStorageType")
+var iSX4a = n("VpcEndpointType")
+var ifxQK = n("WalletPasswordSource")
+var iKloq = n("WalletPasswordSourceConfiguration")
+var itylT = n("WalletPasswordSourceConfigurationInput")
+var i1qz5 = n("WalletPasswordSourceSummary")
+var iVQL6 = n("WalletType")
+var iHZbA = n("WeeksOfMonth")
+var ibrYO = n("ZeroEtlAccess")
+var iZsz6 = n("AcceptMarketplaceRegistrationInput")
+var iF4jE = n("AcceptMarketplaceRegistrationOutput")
+var iyWFL = n("AssociateIamRoleToResourceInput")
+var imx3f = n("AssociateIamRoleToResourceOutput")
+var iEV2Q = n("AssociateVirtualMachinesToCloudVmClusterInput")
+var ibdzj = n("AssociateVirtualMachinesToCloudVmClusterOutput")
+var iyjsE = n("AssociateVirtualMachinesToExadbVmClusterInput")
+var iUWPq = n("AssociateVirtualMachinesToExadbVmClusterOutput")
+var iJDTa = n("CreateAutonomousDatabaseBackupInput")
+var ibmhu = n("CreateAutonomousDatabaseBackupOutput")
+var icFdm = n("CreateAutonomousDatabaseInput")
+var i3A9h = n("CreateAutonomousDatabaseOutput")
+var i9Wqr = n("CreateAutonomousDatabaseWalletInput")
+var igcOh = n("CreateAutonomousDatabaseWalletOutput")
+var iWxqH = n("CreateCloudAutonomousVmClusterInput")
+var ixuqK = n("CreateCloudAutonomousVmClusterOutput")
+var iX620 = n("CreateCloudExadataInfrastructureInput")
+var ishmC = n("CreateCloudExadataInfrastructureOutput")
+var i4e6o = n("CreateCloudVmClusterInput")
+var iwmXj = n("CreateCloudVmClusterOutput")
+var iki4G = n("CreateExadbVmClusterInput")
+var iQH0E = n("CreateExadbVmClusterOutput")
+var izvQQ = n("CreateExascaleDbStorageVaultInput")
+var iL5Kr = n("CreateExascaleDbStorageVaultOutput")
+var iNceu = n("CreateOdbNetworkInput")
+var icyGW = n("CreateOdbNetworkOutput")
+var iNpf9 = n("CreateOdbPeeringConnectionInput")
+var iRrhK = n("CreateOdbPeeringConnectionOutput")
+var i16Zo = n("DeleteAutonomousDatabaseBackupInput")
+var i5ibH = n("DeleteAutonomousDatabaseBackupOutput")
+var iLyz2 = n("DeleteAutonomousDatabaseInput")
+var iZfkP = n("DeleteAutonomousDatabaseOutput")
+var ivTZs = n("DeleteCloudAutonomousVmClusterInput")
+var iK7f9 = n("DeleteCloudAutonomousVmClusterOutput")
+var iMfJ4 = n("DeleteCloudExadataInfrastructureInput")
+var innUn = n("DeleteCloudExadataInfrastructureOutput")
+var iaYi0 = n("DeleteCloudVmClusterInput")
+var izi74 = n("DeleteCloudVmClusterOutput")
+var iTPsw = n("DeleteExadbVmClusterInput")
+var iWufQ = n("DeleteExadbVmClusterOutput")
+var iUjW2 = n("DeleteExascaleDbStorageVaultInput")
+var im5vw = n("DeleteExascaleDbStorageVaultOutput")
+var iDWsN = n("DeleteOdbNetworkInput")
+var iKna6 = n("DeleteOdbNetworkOutput")
+var id4JH = n("DeleteOdbPeeringConnectionInput")
+var iLEmL = n("DeleteOdbPeeringConnectionOutput")
+var i3amM = n("DisassociateIamRoleFromResourceInput")
+var iuCBk = n("DisassociateIamRoleFromResourceOutput")
+var iTxKO = n("DisassociateVirtualMachinesFromCloudVmClusterInput")
+var ix0zg = n("DisassociateVirtualMachinesFromCloudVmClusterOutput")
+var iBevU = n("DisassociateVirtualMachinesFromExadbVmClusterInput")
+var iVSSB = n("DisassociateVirtualMachinesFromExadbVmClusterOutput")
+var i4gC6 = n("FailoverAutonomousDatabaseInput")
+var iSwpD = n("FailoverAutonomousDatabaseOutput")
+var i7FWh = n("GetAutonomousDatabaseBackupInput")
+var i12n6 = n("GetAutonomousDatabaseBackupOutput")
+var i80uK = n("GetAutonomousDatabaseInput")
+var iLfOC = n("GetAutonomousDatabaseOutput")
+var iAlyM = n("GetAutonomousDatabaseWalletDetailsInput")
+var iSx8k = n("GetAutonomousDatabaseWalletDetailsOutput")
+var i7ywI = n("GetCloudAutonomousVmClusterInput")
+var iPbDr = n("GetCloudAutonomousVmClusterOutput")
+var ijJlT = n("GetCloudExadataInfrastructureInput")
+var iOWQE = n("GetCloudExadataInfrastructureOutput")
+var iCPRL = n("GetCloudExadataInfrastructureUnallocatedResourcesInput")
+var iw0vn = n("GetCloudExadataInfrastructureUnallocatedResourcesOutput")
+var i50O4 = n("GetCloudVmClusterInput")
+var i9jv2 = n("GetCloudVmClusterOutput")
+var idzyi = n("GetDbNodeInput")
+var iVcXM = n("GetDbNodeOutput")
+var iliRa = n("GetDbServerInput")
+var ipLBg = n("GetDbServerOutput")
+var iKoT8 = n("GetExadbVmClusterInput")
+var irX3d = n("GetExadbVmClusterOutput")
+var i1DM7 = n("GetExascaleDbStorageVaultInput")
+var is2Nf = n("GetExascaleDbStorageVaultOutput")
+var ixEmc = n("GetOciOnboardingStatusInput")
+var i8CLo = n("GetOciOnboardingStatusOutput")
+var ihHSN = n("GetOdbNetworkInput")
+var iWCCq = n("GetOdbNetworkOutput")
+var iQXzT = n("GetOdbPeeringConnectionInput")
+var im3j7 = n("GetOdbPeeringConnectionOutput")
+var i3niS = n("InitializeServiceInput")
+var ilGWQ = n("InitializeServiceOutput")
+var iBi33 = n("ListAutonomousDatabaseBackupsInput")
+var i2wi0 = n("ListAutonomousDatabaseBackupsOutput")
+var iJQgs = n("ListAutonomousDatabaseCharacterSetsInput")
+var ifSqJ = n("ListAutonomousDatabaseCharacterSetsOutput")
+var iIlIJ = n("ListAutonomousDatabaseClonesInput")
+var iU2oB = n("ListAutonomousDatabaseClonesOutput")
+var iYxma = n("ListAutonomousDatabasePeersInput")
+var isrg5 = n("ListAutonomousDatabasePeersOutput")
+var iUmBs = n("ListAutonomousDatabaseRefreshableClonesInput")
+var iLWOo = n("ListAutonomousDatabaseRefreshableClonesOutput")
+var iPnch = n("ListAutonomousDatabasesInput")
+var ikqcj = n("ListAutonomousDatabasesOutput")
+var ibsFl = n("ListAutonomousDatabaseVersionsInput")
+var ii5Bo = n("ListAutonomousDatabaseVersionsOutput")
+var iYkdM = n("ListAutonomousVirtualMachinesInput")
+var iWgz9 = n("ListAutonomousVirtualMachinesOutput")
+var iZXaO = n("ListCloudAutonomousVmClustersInput")
+var iejR5 = n("ListCloudAutonomousVmClustersOutput")
+var ifTSc = n("ListCloudExadataInfrastructuresInput")
+var iDFVC = n("ListCloudExadataInfrastructuresOutput")
+var iBd4E = n("ListCloudVmClustersInput")
+var ipMVe = n("ListCloudVmClustersOutput")
+var iqp7J = n("ListDbNodesInput")
+var io63L = n("ListDbNodesOutput")
+var ilaVA = n("ListDbServersInput")
+var iI8Dq = n("ListDbServersOutput")
+var iKUjt = n("ListDbSystemShapesInput")
+var itSor = n("ListDbSystemShapesOutput")
+var iZcmH = n("ListExadbVmClustersInput")
+var i8w5y = n("ListExadbVmClustersOutput")
+var iept3 = n("ListExascaleDbStorageVaultsInput")
+var iMRSq = n("ListExascaleDbStorageVaultsOutput")
+var iOzQP = n("ListFlexComponentsInput")
+var iJCfy = n("ListFlexComponentsOutput")
+var iy1U2 = n("ListGiMinorVersionsInput")
+var iofdo = n("ListGiMinorVersionsOutput")
+var ix9sN = n("ListGiVersionsInput")
+var iVeTs = n("ListGiVersionsOutput")
+var iHK8I = n("ListOdbNetworksInput")
+var iXes2 = n("ListOdbNetworksOutput")
+var ifNXx = n("ListOdbPeeringConnectionsInput")
+var iQ5cH = n("ListOdbPeeringConnectionsOutput")
+var iyLFn = n("ListSystemVersionsInput")
+var iayij = n("ListSystemVersionsOutput")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var im28A = n("RebootAutonomousDatabaseInput")
+var i6ZZu = n("RebootAutonomousDatabaseOutput")
+var i4sOe = n("RebootDbNodeInput")
+var iCgIN = n("RebootDbNodeOutput")
+var icPzL = n("RestoreAutonomousDatabaseInput")
+var i9oUx = n("RestoreAutonomousDatabaseOutput")
+var iK42i = n("ShrinkAutonomousDatabaseInput")
+var iZr3F = n("ShrinkAutonomousDatabaseOutput")
+var il8iQ = n("StartAutonomousDatabaseInput")
+var iuW7E = n("StartAutonomousDatabaseOutput")
+var i5Yoj = n("StartAutonomousDatabaseRefreshInput")
+var iE3PM = n("StartAutonomousDatabaseRefreshOutput")
+var ieiOk = n("StartDbNodeInput")
+var ih5BA = n("StartDbNodeOutput")
+var inNIU = n("StopAutonomousDatabaseInput")
+var ig2bW = n("StopAutonomousDatabaseOutput")
+var iK7WF = n("StopDbNodeInput")
+var i9div = n("StopDbNodeOutput")
+var igZ6j = n("SwitchoverAutonomousDatabaseInput")
+var i2Xzb = n("SwitchoverAutonomousDatabaseOutput")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iwKyO = n("UpdateAutonomousDatabaseBackupInput")
+var i1eOD = n("UpdateAutonomousDatabaseBackupOutput")
+var iCl2A = n("UpdateAutonomousDatabaseInput")
+var iPTJG = n("UpdateAutonomousDatabaseOutput")
+var iWb4B = n("UpdateCloudAutonomousVmClusterInput")
+var iTLUZ = n("UpdateCloudAutonomousVmClusterOutput")
+var iSmQ6 = n("UpdateCloudExadataInfrastructureInput")
+var iWBQP = n("UpdateCloudExadataInfrastructureOutput")
+var ij1pb = n("UpdateCloudExadataInfrastructureStorageCapacityInput")
+var imeAc = n("UpdateCloudExadataInfrastructureStorageCapacityOutput")
+var iyNHq = n("UpdateCloudVmClusterInput")
+var iVEQr = n("UpdateCloudVmClusterOutput")
+var iJyKd = n("UpdateExadbVmClusterInput")
+var ifNkS = n("UpdateExadbVmClusterOutput")
+var iaM5p = n("UpdateExascaleCloudExadataInfrastructureInput")
+var iuiNJ = n("UpdateExascaleCloudExadataInfrastructureOutput")
+var ifcho = n("UpdateExascaleDbStorageVaultInput")
+var iOWwC = n("UpdateExascaleDbStorageVaultOutput")
+var ireEe = n("UpdateOdbNetworkInput")
+var in84C = n("UpdateOdbNetworkOutput")
+var iZl23 = n("UpdateOdbPeeringConnectionInput")
+var iFPWO = n("UpdateOdbPeeringConnectionOutput")
+var pUnit = p("Unit")
+var pString = p("String")
+var pFloat = p("Float")
+var pBoolean = p("Boolean")
+var pInteger = p("Integer")
+var pDouble = p("Double")
+var pTimestamp = p("Timestamp")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/zip"}}, DirectMask: 0x40100}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/zip"}}}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "exascaleDbStorageVaultId"}}, DirectMask: 0x10}
+
+var mIXyf = l(&sqfCP, &sbGpW)
+var mrhKV = l(&seVOu)
+var mqBni = l(&sHtQx, &sTJco)
+var m2O1U = l(&slmYJ)
+var mbjXy = l(&sIp36)
+var mX3n9 = l(&sHvEO, &sTnbh)
+var mXVmU = lh(&hXVmU, &sY047, &skVWq, &sPym1, &slhvV, &sWW1E, &sR3Ae, &sYhz8, &sQk9a, &sf8TV, &skyBM, &suhgR, &shVrw, &s83sU, &swzVL, &sc4pm, &st2cf, &smQDr, &sLqNX, &s4wu4, &sfLXb, &s7rRS, &smkZA, &sYqtQ, &s3t1W, &sSVWR, &srsp3, &sgYoa, &srXyF, &sUEto, &s3j2F, &sj636, &svp9q, &shBRF, &sWA2i, &sfBCO, &suUQt, &sTOVQ, &swTxe, &s2vc9, &s5TZ2, &sCRsk, &s51ag, &sYLiM, &seuue, &sTS5E, &sq8mt, &spl1t, &soySK, &sezLw, &sA5Jj, &s8LgL, &s5HrC, &sL80e, &sNpRy, &sfK5r, &sIDfm, &spHCU, &sJ9CA, &sTp8J, &s479J, &syiz8, &sNOuW, &siGUe, &sbwpr, &sCNJ0, &sDniH, &smZ2K, &su4fn, &sncIv, &sXV36, &sfJPX, &sJzDY, &sg2jb, &sLql5, &sGce3, &syFpB, &sOI58, &s38tf, &sd2oO, &sXNoT, &sqJ44, &sth0J, &siaUT, &sPx2i, &sF1fI, &s4mf8, &szIbj, &sQPrU, &s3icp, &syuhG, &sngmm, &sFfTv, &sdO1v, &svxgR, &shgUd, &s6FcR, &shfc2, &sy4bo, &soZ8N, &sys63, &sPETG, &sHizA, &spr0k, &sOE9T)
+var m3J6s = l(&sMSXF, &sQxUu)
+var mWRUp = lh(&hWRUp, &sV2Ou, &sNWoi, &seOtz, &sWpf8, &s0bms, &s6v79, &sMgv9, &sHc1Z, &s44Bj, &snKXG, &sYYWk, &s7lUW, &sqHNc, &sqD5D, &s908x)
+var mOT4D = l(&sPneS)
+var m4Wta = l(&sV9hA, &sCvnN, &syeQr, &smfCr, &sWYGO)
+var m68DD = lh(&h68DD, &sLkmK, &sCOjG, &sOeiT, &sUIWR, &s9iNG, &sS4LU, &scFUM, &szjrh, &sELlQ, &srGpl, &sNQxw, &sf9Xe, &sZMel, &s0tGG, &sxJdx)
+var m3FiM = l(&svXHx, &sY6Ek, &s7ab5, &saKCo, &sMo4K, &s1O9R)
+var mP4y8 = l(&srzAg)
+var m7M0m = l(&sSOFj)
+var mvr6q = l(&stEB2, &skxwj, &s9rFN, &sujhA, &sz8FP, &snr6P)
+var mChmN = lh(&hChmN, &svgIp, &s1PNy, &s3HkI, &s7C4r, &sLwU2, &sWZu3, &sp0bn, &s6j1g, &sn5rg)
+var mM4C0 = l(&sRhqZ)
+var mkkto = l(&segfl)
+var m53yc = l(&s0UGb, &ssTCq, &sARJT, &s0QX9)
+var mszxR = l(&sB0Hf)
+var mPUoV = l(&sTfv1, &sSE6M, &sRSRU, &sLJjK)
+var ma3kJ = lh(&ha3kJ, &sOqLu, &sD4f9, &s6oKd, &sINyO, &s9DK7, &sv4yD, &sj15t, &snbBF, &sfhbx, &smwD9, &sgRfZ, &sa5rm, &sV9Vh, &sb904, &s6rfq, &sYpGA, &shuSO, &sSmiC, &sHVMF, &s925F, &sbnZr, &sjwgl)
+var mAa1o = lh(&hAa1o, &st0KW, &sG3kL, &sM9Fh, &sRtsK, &scT8Q, &sq8uT, &sDWpY, &sRIql, &sY2uN, &sDazU, &sgQmk, &sfeVV, &sBEtG, &ssqPC, &soMNe, &sYmhq, &spth8, &scl3W, &suZwU, &saqw2, &szb6K, &slPEC, &sGyDT, &szF29, &sCRQ6, &saXEp, &syXOW, &stVsC, &syy6D, &sAHq6, &sOIN4, &sl1p3, &s5hN0, &sDAFz, &sPlXw, &sfu3r, &sn5nB, &sMd6S, &soq3z, &sf5BT, &sxdsY, &sLLuO, &sShN0, &s6SA5, &s21dX, &suu6P, &sJRd8, &s3idC, &sTU7r, &sOfrR, &sjxzn, &sAA7A, &sVJ62, &sNIIO, &sUBlB, &sKfzN, &s56hB, &sAjVn, &sdeVN, &ssKMd, &sGscD, &s7ZnN, &sLZDW, &szlX3, &sp8r1, &s1WCg, &sJV1y, &s0YGE, &s74vw, &sxAN6, &sQHNk, &sJkWt, &s17Oh, &sFyOz, &sZDUe, &s4uPU, &sqPGp, &sjB0I, &s1iGD, &sCA0l, &s6w91, &sFP8n, &srZS8, &swWzb, &seXzO, &skzDL, &saE4z, &sV1pH, &seMJA, &sUReP, &s1PYz, &sBkM7, &sWfwP, &sRij3, &sYWUm, &sg0Pt, &sjc4h, &s8Owr, &sdtrL, &srA1Z, &sAww1, &skDOE, &sHrlL, &sVYEh)
+var mpfAp = l(&syCgr)
+var mBgE1 = l(&sptC1, &smeRf, &skOhx)
+var mv7ZD = l(&sTskp, &sR9M8, &swv1B)
+var mUWLb = l(&stERT, &sDkXc)
+var mShGB = l(&snU4g, &sq9Ut)
+var mfrCv = l(&saYit)
+var mskXG = lh(&hskXG, &s38B4, &sfYG3, &srHP1, &shER9, &sIqJd, &s9oZm, &sxCtr, &s6waZ, &sHLTW, &s8j3f, &s04q0, &sCakB, &s7DkH)
+var mEXZK = l(&sG4ks, &sYdji, &sFm0b)
+var mMrIu = l(&s1mWe, &scZkn, &sYBPY)
+var mxKe7 = l(&sqmIS, &sZrQt)
+var m40yT = l(&szwQ8, &s1Eu9, &samga, &sLP8s, &sk838, &sfBzx, &svlHf)
+var mNXIy = l(&szNqS, &sQU38, &sJiug)
+var mW5Jh = lh(&hW5Jh, &sK4fP, &suSBJ, &s3Ytp, &sPjIZ, &sy1i8, &sHvWP, &sMWuV, &sYMN2, &sSA3p, &sHhkH, &sknZV, &sz0B0, &sxXV0, &syYfR, &sJ89z, &sTneg, &se8Rj, &sDs14, &sBtPY, &sT1yr, &s9ZTX, &sIyAw, &sBZ3Q, &skKD8, &segc2, &s1r4a, &snzFm, &sJv7U, &sv0NI, &sTMee, &sel0d, &sZArF, &saVus, &sRejP, &sEWIy, &sabUe, &sgm1W, &sdP43, &st1KU, &sRCMe, &sW079, &sOnLv, &sVnOi, &sTdAt, &sIh6B, &srDd9, &sYexC, &sY3aO, &sRxFt, &s1pBN, &sqGzU, &sEPvM, &sp9ZE)
+var mOeHZ = l(&sgcYq)
+var mb95W = l(&sddhr, &sf20u)
+var mIO9i = l(&sYDfM)
+var m8Y26 = lh(&h8Y26, &stLqQ, &shweI, &sC7ra, &swBQ9, &smlgz, &skSHI, &sKBNT, &sucNS, &srTFr, &stHb1, &stQuR, &s6lzf, &sVhJW, &sF7Ty, &seHPr, &ssmYw, &sjPs8, &skreT, &sKBQh, &sVZJi, &s6cnp, &swqYL, &sGsUF, &s8uTy, &su8bu, &sSKAP, &sQ2j9, &ssPyM, &sRBgN, &sHRtz, &sUs6Y, &s1SsF, &stZzO, &s5wth, &slZSu, &sJE7D, &s8OrU, &szmHL, &spTmD, &sXplB, &s89TX, &sAoR6, &sxSin, &sSWRM, &siXPN, &s9tFZ, &s9E6Q, &sIfAJ, &sqiD4, &sUUsf, &sJG0z, &sduaR, &sqw7O)
+var mh1tJ = lh(&hh1tJ, &suwFp, &seDb9, &s80LC, &ser1q, &sX8Bg, &sSOf2, &smzTZ, &spYIQ, &swngY, &soXEd, &soIlA, &swDhj, &sffHS, &sUuVF, &sS8nS, &szWyp, &sDMgF, &si8a6, &sVeX6, &scYoY, &suAGY, &sIP0V, &sv7bl, &sJefa, &sSR3O, &s32iJ, &sOrPd, &sRqFN, &sB0xH, &sjD6k, &s8ajH, &s1gON, &sH7QW, &sEKKT, &sD3kN, &sciHW, &sFvo7, &suCuh, &saVqA)
+var mJwb2 = l(&sOX5d)
+var m4cdu = lh(&h4cdu, &srZMK, &skVs4, &sqSbE, &swCQv, &sRotb, &sClv7, &sbsLl, &se6eP, &s2caw, &sDn3p, &sH59N, &sPfax, &sVGcx, &sWfyP, &sk5uW, &sTo3A, &sGmPD, &sBbZ0, &sV5DO, &shYpe, &sJ1cM, &sB3id, &sntc7, &sg5TL, &sYv5A, &sRnWo, &sNmDO, &sDBDv, &srpJQ, &sLmM8, &sqY2u, &sKBGj, &skfzB, &sCzVU, &sbO4C, &saBPV, &sPRHu, &sywAe, &sySeG)
+var mEW37 = l(&sTtTA, &sOsuO, &s2Rae, &sn0xU, &s4zFs, &seceL, &sE3Gx)
+var mxJdv = lh(&hxJdv, &shefk, &sB4oo, &sShm1, &sx2UF, &smwnF, &sqTrq, &soH5h, &sJQY2, &syTQ7, &s4KQr, &sIp3z, &sCFtf, &sUHEF, &sGL5T, &sTu31, &sXguI, &saRsg, &sliqI, &snkaU, &sLITu, &s9jta, &sT0Kb, &sEKMw, &sJNBx, &sCLjA, &sCmWm, &sxdwP, &sEnMh, &sizUH, &sR6cs, &sml12, &sEPpL, &szhLK, &sULDk, &sxrVs, &s9YXN, &srQ9t, &scE05, &sY7CQ, &sDNt2, &s1MkI, &skED9, &sGmbc, &sNgaG, &sCKxa, &snfXW, &srRUf, &sVBlz, &sqCjh)
+var mAQ1r = l(&snh87)
+var mh2xu = lh(&hh2xu, &sB5RQ, &sWXG6, &sem68, &sSk9D, &svTTK, &sAS9o, &s034t, &sZOLe, &sAOhN, &sqTlh, &sgNR0, &skj0C, &sdNGR, &sAdTW, &sILcI, &s78Co, &saJpK, &sldlo, &s8CR3, &sMX7Z, &sMW4d, &s2yZV, &ssByJ, &sk4kA, &s9Gwp, &skvVI, &sihoO, &svTna, &sbONY, &s7aSR, &s0RUf, &sDrF8, &sT5Yh, &sYuKX, &s9Btv, &seWeW, &sLXBW, &s8VPq, &sn0w1, &s1I4h, &svbBp, &ssx8U, &s1Kun, &s4CxD, &ssqYP, &spjJz, &s2tYS, &sJ43M, &swcRW)
+var mO4yf = l(&sFDbr, &seLqW)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn)
+var mRgPk = l(&sbXY1)
+var m9f7M = l(&sHnIy, &shDRC, &sApnE)
+var mwMWU = l(&syG55, &sa7HQ, &sYLt0)
+var m3sVS = l(&s3cil)
+var me4hj = l(&s5txF)
+var mOEC0 = l(&sYf6F)
+var mvlHM = l(&sDzDn, &sImCY, &szE2U)
+var mXyLQ = l(&sWXIP, &sOapS, &s1dY2)
+var m51xR = l(&sABJW, &sRwYZ)
+var mgMZL = l(&sdqvS, &s5HgX)
+var mgoJ5 = lh(&hgoJ5, &s6moS, &scLBN, &sQg6M, &stnvx, &s9tvU, &sM8zl, &srlQn, &sntCM, &s9vjY)
+var mMvVg = l(&s24Mc)
+var mOlfg = l(&s7fsL, &sHoYT)
+var mPCAJ = l(&s1irI, &smnlt, &sgwLf, &szL9z, &sH7Wv, &sCl6v)
+var mrmqi = lh(&hrmqi, &sd0DS, &smHGb, &szzhL, &sKljQ, &sp8JY, &sn3Uy, &sGLzf, &sXJDq, &sxES4)
+var mtjVT = l(&s3qbf, &s5jVj, &sq3xW, &smJtl)
+var mB43F = l(&suWJr)
+var mrLFF = l(&sLq3q, &sRXHx)
+var mDYNv = l(&sC2eJ, &slcBU, &seRAx)
+var mCfrs = l(&svpkR, &s6rF8, &sZQwF, &sTbXI, &sR6IJ)
+var mBiHq = l(&sLAz5, &sXgy2, &s3w9M, &sHL5P, &sgxTU)
+var mm5JB = l(&sgbSU)
+var mur5b = l(&sqpUP, &sna0J, &sWIm1, &sysvJ, &sbReW, &sUIwd, &sr4SH)
+var m7jDs = l(&sSoAZ)
+var mHHS2 = l(&sv3eI, &shCSk, &si74m)
+var m3qDW = l(&sOZfv)
+var mT5pV = lh(&hT5pV, &sWOdA, &s16cp, &swTKp, &sDzti, &s4A9E, &sl0AU, &s6uHS, &sdbKj, &saZXC, &snPwI, &ssCsw, &ssEXR, &s8p6P, &sKnIj, &s0nrd, &s0dqN, &spNF3, &s7C6e, &s13TX, &sB7z8, &sTKH3, &soSQ0, &syKYU, &s6AKr, &sTsjs, &sp3gD, &shjnY, &sBCI5)
+var m1UXB = l(&si2jE)
+var m8Biy = l(&sJjxf)
+var m2ZaF = lh(&h2ZaF, &sg8um, &sOITj, &sNR6T, &sWl2w, &sMefk, &sAwzj, &sVFWo, &sHLRA, &sXWN8)
+var mbPok = lh(&hbPok, &sg4TM, &sd70d, &sNpSB, &s39ez, &sFDQx, &snCPb, &sV1QZ, &sqQMf, &socbU, &sMKAl, &sDIAt, &sxs9w, &sXxkY, &sSVSl, &sIDAj, &smead, &srRp8, &ssmCt, &shFmR, &sFSw5, &syiHh, &suXVj, &sPpte, &sM9mb, &siN4a, &sGYdL)
+var mnRw2 = lh(&hnRw2, &syfcP, &szXUf, &sA9o4, &sJSGO, &sCpdA, &s9vKG, &sZut9, &sk0Yh, &sIUbm, &sdEUg, &srPJb, &sUdld, &sJkod, &sURsA, &s01Fi, &s4fBF, &s51tX, &serbZ, &sOg5Q, &sNtRX)
+var mQr8C = l(&shtn3)
+var mCVWH = l(&seFh3, &snxDY, &sNvsS, &sfBou)
+var mljKj = l(&srMdx, &soaPt, &saAs0, &sJD41)
+var mi9F4 = lh(&hi9F4, &sd8W2, &swPHg, &s1s0u, &s6xaL, &sma7b, &sdEEU, &s1RvZ, &s8ZqO, &siSbw, &s4HOq, &sncvD, &sbHeV, &srSSn, &sO1de, &sxVnM, &safdb, &snkFT, &sBV0P, &sf30h, &sqdRe)
+var mNpGV = l(&soS9b)
+var mLe1B = lh(&hLe1B, &smQXK, &sxkMw, &sdeDd, &saZCl, &sZl6Y, &smACs, &sxZiS, &sAJvL, &sSYAr, &snI7x, &smQcE, &shiM3, &s0mx8, &smHz4, &sEbuh, &sqrcp, &ssDE1, &sS8Dw, &sQXrs, &sxvrO, &s027l, &sbp5Q, &sllro, &s6146, &saiUZ)
+var mHrSY = l(&sp24J, &sIO0K, &s0iD9, &sSd06)
+var mOTbI = l(&sW6T9, &sX4za, &sUkjR, &sFQOd)
+var mYeCg = l(&shkni, &sJ7zR)
+var mS0ck = l(&siWNH, &slt1L)
+var mGV6C = l(&sak8y, &sOF4s, &szsFa)
+var myI5u = l(&sbPb0)
+var moATP = l(&s5gaV, &sk8oW, &sKyKH, &sk9IH)
+var mtnKq = l(&sKTFK, &sMAVu)
+var mKzLV = l(&shj3f, &sHOIR)
+var m4AsN = l(&s7Sjb, &sYcyk, &siEol, &shXBh)
+var m01cL = lh(&h01cL, &sAjBM, &s06Ts, &s0SWU, &skb7e, &siNiz, &s6Fxw, &saAy6, &se2q4, &syMqt, &s4foj, &sUNbE, &szZdA, &smvbI, &sR7o1, &slGI1, &sY07q, &sTb0V, &st7D6, &sB98G, &sVdhY, &sOj55, &s5IVj, &sXPOm, &s5v57, &sJ37r, &scZvq, &sjyi7, &sRVDM, &sir61, &sJQ5U, &suzqy, &ssdC9, &s2vMt, &sibxz, &s3Dxh, &scJaH, &sTpk0, &sifR0, &sXAUV, &sJ9mE, &s0TFo, &seJOF, &sXYTS, &sjM9j)
+var mhaOD = l(&sMlx6)
+var mrQR5 = l(&sIfr7)
+var mx1Yw = lh(&hx1Yw, &s6PbX, &szLdc, &skg20, &sWrmY, &spzhG, &sQkv7, &sQAJn, &svSq2, &sdrO3, &s0rHb, &scoHo, &sFy2f, &srOsP, &sbqRW, &saiZy, &saNUO, &s55sv, &sc5Cm, &s3LBP, &sMGGN, &sG2KJ, &szy62, &sL7Rt, &spBPI, &sfIOv, &suU6y, &s05SW, &sH6w5, &sb8H4, &stIkl, &s9A0F, &sbzg3, &su9OX, &sJHGr, &sJ4xq, &sOKcN, &smZbx, &s3LFQ, &sFu2y, &srBNc, &sKDNP, &sDef8, &s2O2i, &sZRlu)
+var mMh4P = l(&sQuxz, &sqGDZ, &smmXU, &sfvcv)
+var myQE8 = l(&sT2Cg, &sSCAJ)
+var mlKAg = lh(&hlKAg, &seSYW, &smZU8, &sG6wY, &sYzI3, &sWt1L, &s83p5, &sAov3, &sg9Ew, &sNn2f, &sS6Mo, &sBJaj, &swnlg, &sAunu, &s3MdO, &sT03l, &s3EOz, &sLeLj, &sgDpJ, &sH1hc, &sJsVq, &sa4sv, &sjmqQ, &s3hny, &sWR4C, &s1Jjb)
+var mGK9c = l(&sGe2u)
+var maTed = lh(&haTed, &stzn9, &sGjlh, &sqNXb, &sx8sN, &srGU2, &sWFhi, &sLIsx, &sTNkr, &s46Sd, &sA2HA, &sZWT7, &s1KyQ, &sQHEh, &sS9JM, &sYCqi, &sWrti, &snR9L, &sbdvH, &sMVFk, &sTm1U, &skjjG, &sq1Em, &sGTlE, &s4RCP, &sS8HI)
+var mDZnI = l(&s7i5H, &sXghZ)
+var m3BH2 = l(&saxFn, &sC6cj, &sJVJi)
+var mGbbm = l(&smQTu, &siZAo)
+var mmwgE = l(&srInS)
+var mWcCX = l(&sCo2a)
+var m7zin = lh(&h7zin, &sklu4, &spUII, &spJoH, &sKuu5, &seVtP, &sPeHk, &sDyvB, &smZ8Y, &sWjJy, &sCUf9, &sD4a5)
+var mhUet = l(&seW8y)
+var m2TKj = l(&sIm5D, &sdPSj)
+var mzxbl = l(&sWVDc)
+var mz8aw = l(&soanF)
+var m33uf = l(&sB8S7, &suGkO)
+var mDFwK = l(&sQzxb, &sFI2n)
+var m2U6q = l(&spBDU)
+var mnK7L = l(&sqLoL, &sHlKX, &sO2oS, &sbI4z)
+var msRMg = l(&ss6Ww)
+var mbGvt = l(&s2Pfj, &sW5OD, &sP3bT, &sIjiV, &sNXOC, &snXzp, &sFISy)
+var mXs6v = l(&sZgJy)
+var mw1MU = l(&sFXmQ, &sYgVK)
+var mIuFG = l(&sqnpJ, &sjUX6, &sBFof, &sVU7I, &s4609)
+var myiMh = l(&sWtOI, &s4KiW, &sylsE, &sXXvp)
+var mWky3 = l(&sNfry, &sF90d)
+var m5Ti0 = l(&ssaPU, &sKxDN, &s2NN1, &srntT)
+var m73Tx = lh(&h73Tx, &sTetm, &sWQzp, &svQzU, &shaB8, &sJXQA, &ssSPm, &sgeAr, &sSTLl, &sGOLc, &sXRzw)
+var myubG = l(&sKCy6, &s61WH, &srQlH, &sXnni)
+var mTEAn = l(&sKykZ, &sx6Yw)
+var mREJz = lh(&hREJz, &spWEv, &sq4k1, &sf1y4, &ssOLv, &swg4F, &stJW9, &s0PMM, &s7CpM, &sCI2F, &sBIHy)
+var mUsNV = l(&sAb73)
+var mWkm9 = lh(&hWkm9, &sMRUh, &slx8B, &sNcdv, &sXuvk, &sudU7, &sU6EI, &scaoU, &s9yIB, &s3rmN, &sJdEa, &spF4r, &skxIl)
+var mWupZ = l(&sQacC)
+var muXxq = l(&sgs5k, &sfUi6)
+var mFfBr = l(&ssuNb, &skfbz, &shCEa, &snM02, &sma0N)
+var mRpWY = l(&s7BPH, &skt5D)
+var mgio4 = l(&sKGeC, &sFxjf)
+var mcHLT = l(&sZg6e)
+var mLtGj = l(&s3Htg, &s2s4G)
+var mW8xH = l(&slR4o, &sSb9e, &s4j3O, &sU9Qg)
+var mY3r4 = l(&s0Z06)
+var mPWFh = l(&sXMvK, &s2WUw, &sVZSV, &sBSCW, &sgjHn)
+var m55X9 = l(&sDzqA, &stuI2, &sZz8Y, &sFOhd, &sL0am, &sTFZg)
+var myqey = lh(&hyqey, &s3DMr, &sRSzc, &ssN7H, &sRC24, &sHACR, &sbevw, &sMsoV, &scJpJ, &sW5qr, &snECH, &s3Cmq, &sTvag)
+var m6inT = lh(&h6inT, &sfpX3, &sQdr3, &s9yPX, &spd2L, &s44zq, &sqDS7, &sIjGy, &sHyp7, &sEChU, &sz9eh, &se6Jv, &sQqVO, &sS6Os, &sFiUO, &sFiAh, &sOx4r, &sQyz4, &sBLSz, &shLy7, &sy8zD, &sanLm, &sgI8J)
+var mPciH = l(&sdkrJ)
+var mKnsm = lh(&hKnsm, &ss8pJ, &sI82p, &srukJ, &siziH, &seNbv, &ssKWU, &sOv5S, &sdz1s, &s6A9Y, &sJ6Bh, &skOeA, &sTquj, &sxeyU, &sQ0qj, &sWgsa, &sjJwf, &s7oIJ, &sa3QZ, &smbg8, &sUDDO, &skLQc, &sElVz)
+var mpURA = lh(&hpURA, &sZ7ZV, &sl3al, &semXq, &s90Gc, &supeE, &s2wyI, &sDIcA, &s777e, &sQiUQ, &sngcE, &sNWm8)
+var mY7e8 = l(&sX4MM)
+var mA93g = lh(&hA93g, &s385R, &s95QO, &sCU12, &s1wq3, &sMhOG, &sjd8I, &sfVcH, &sDwau, &svbIz, &svzrv, &sw9FK)
+var mxBaj = l(&srK8J, &sQVLS, &siCoS, &szLd6, &sAlRy)
+var m22mw = l(&srSZF, &sJhj9)
+var mlHWw = l(&sQwv6, &sQ51S, &sMSPm, &s5ELt, &sMfRt, &sCFS0)
+var m5V1O = l(&sZNPp, &sMfrn)
+var mrNB7 = l(&sxS3j)
+var mURbT = l(&s2cV0)
+var me22V = l(&s6p1n, &sLL90)
+var mTpvA = l(&sYKun, &sngjJ, &sRPJ0, &srnrE, &s771e)
+var mDMbJ = l(&sSVH5, &sJwhi)
+var md7b1 = l(&sytiY, &sMCnN)
+var mTfQO = l(&suR3w, &sZhb4)
+var mdTQv = l(&sn6pL, &syZ9u, &sIoLK, &stxJg)
+var mJUSk = l(&sZjEO, &scPON)
+var m2wrj = l(&sl0QT)
+var mIKFQ = l(&sq6S6)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var mIjJm = l(&s4zyF, &scDrm, &sWckK, &sWays, &s0BF8, &sSD1N)
+var mG4rh = l(&s0p2b, &sio7u, &snA7A, &smD2c, &sYuTN, &sdpKS, &s4nJP)
+var myRe7 = l(&spRf6, &sp0ZT)
+var m6ywb = l(&s9cuz, &s2qmM, &s0zH0)
+var mNnTM = l(&s484k, &smqMS, &sF9xU, &shFrn)
+var mop04 = l(&sKnog, &srotf, &sAEO9)
+var miQnJ = l(&sYSh8)
+var magXf = l(&s2W9c)
+var mHxDq = l(&shVRf, &stQgA)
+var m0a0b = l(&sqpX5, &se4zS, &ss6ug, &sIfFT)
+var ml8Mx = l(&sO3Gy, &siYvR)
+var mp3GK = l(&spKBO)
+var mtSRu = l(&sv0DS, &sUGos, &sStPI, &sHgRC)
+var mqn2n = l(&stB63, &sElMb, &sMfif, &sV6AN, &sZo0p, &s1cSN)
+var mcspI = l(&s6FA0, &s9cPt, &sGvoL, &sXOGt, &sFwJ1, &sK4Ve, &sq928)
+var mAIPD = l(&sKxWh, &sRKb5, &sVOzK)
+var mniVe = l(&sB5Nu, &sEf0q)
+var m8AwC = l(&sC1Gl)
+var mev66 = l(&sI60u, &sAkri, &s28Xc, &sgULo)
+var mHDQz = l(&sikgb)
+var m4vwv = l(&s5eIH)
+var mvyzp = l(&sLtSK)
+var mI2Sb = l(&sDCGc)
+var mj283 = l(&sm10L, &sLzzb, &s9vLT)
+var mZ7sN = l(&sliN7)
+var mOkKV = l(&sJb8b, &szMF9)
+var mqWO8 = l(&sO7Rg)
+var m0znI = l(&sHWGP, &suTH8, &sbyu6, &sXURi)
+var mOfYK = l(&sCVAt, &spjkU, &sgzqr)
+var maupK = l(&sAgyP, &sfV2R)
+var min10 = l(&sfRly)
+var mKUWJ = l(&sSppT, &s8IQy, &sY0BF, &saUct)
+var mMdHs = l(&seGNb, &spQgh)
+var mSX4a = l(&syzCs)
+var mfxQK = l(&sgRkx, &sppm8)
+var mKloq = l(&sdxxo)
+var mtylT = l(&sV89G)
+var m1qz5 = l(&sE2rm, &saq91)
+var mVQL6 = l(&s7yzK, &sumem)
+var mHZbA = l(&sSFWs)
+var mbrYO = l(&sInRd, &s5rGw)
+var mZsz6 = l(&s4Lhv)
+var myWFL = l(&sb7QO, &st1EJ, &sQGR3)
+var mEV2Q = l(&sHnFp, &stpTQ)
+var mbdzj = l(&szGFM, &srh5X, &sa9qq, &sza5g)
+var myjsE = l(&sCggt, &sQs1Y)
+var mUWPq = l(&sTmsu, &sAaCY, &sJKVm, &sxJqm)
+var mJDTa = l(&sldqq, &s2vRh, &scDuv, &s4iaq, &s504H)
+var mbmhu = l(&sM6Pp, &sUKYY, &spoYW, &s7LnX)
+var mcFdm = lh(&hcFdm, &sYj8k, &s0je7, &stwUJ, &sz6Nh, &swFuQ, &srcqG, &sPISR, &sygrb, &s4Ixi, &sCyds, &s3ilv, &shD6i, &shN8r, &sqzkd, &sLXoe, &sfuVq, &s4wdP, &sbHT9, &s2xIO, &szzQR, &syoLP, &sycbV, &s4hN9, &s2jBP, &s8U4i, &slxDV, &sElLX, &sn3aa, &sUumc, &sC4p2, &sL2xJ, &sfGWO, &s6BzK, &sXbqn, &sJy2q, &seL9z, &sGEIJ, &stFZE, &sDb1r, &sCz5O, &saWOL)
+var m3A9h = l(&sCjWJ, &sNIax, &sVzc6, &s1DOn)
+var m9Wqr = l(&sIA13, &smcfG, &sNKla, &s73ST, &sRXuY, &suElx)
+var mgcOh = l(&stpk8)
+var mWxqH = lh(&hWxqH, &szbRv, &spIwj, &sHo2d, &slVm3, &s9n32, &shCzp, &szyih, &s6Wc8, &sMjPp, &sR0B6, &sXiiH, &sdogu, &sQvxV, &sQSiM, &sJRvh, &s7LPn, &s7Nzk)
+var mxuqK = l(&sIYRz, &sxuPx, &s3Gg0, &slkLp)
+var mX620 = lh(&hX620, &s3Ktp, &s7xef, &slTVp, &sds7J, &s0yV4, &sL2Yt, &shRFT, &spovF, &sDUPa, &sd2BT, &sfy69, &sUHie)
+var mshmC = l(&surGa, &s3PA2, &suoXM, &sMfzk)
+var m4e6o = lh(&h4e6o, &s8u2o, &ssNS8, &szq9l, &sTbLb, &s1evM, &sFdpr, &sID2H, &smw6f, &s23Kb, &sDr1t, &sog5Z, &sWgN7, &s39tg, &sQJOx, &sX4b7, &stJtv, &s8XSV, &sK2eA, &sPoWo, &svDiq, &sN5UD, &sITIF, &sfCTm, &sN8jQ, &scCI1)
+var mwmXj = l(&sjwpl, &sYuW1, &sy70P, &sgP1j)
+var mki4G = lh(&hki4G, &s8SAF, &svTcb, &sJckH, &s3ksm, &sEH2z, &sYMh9, &s2BIA, &sYNjn, &sMoFW, &sy74x, &siX4f, &sqfLD, &siJIN, &s7pZR, &sDorf, &s8e2U, &sGaO3, &sxF74, &spuCv, &sYxPf, &szVct)
+var mQH0E = l(&sJxws, &sQW9B, &sdEh0, &sWzUe)
+var mzvQQ = lh(&hzvQQ, &s9dta, &sEcIT, &sGOhC, &sqTgw, &saDii, &scuWN, &sgetR, &suK47, &sngYA, &somoA, &sIlxa, &s0rtu)
+var mL5Kr = l(&s9lRC, &s7X6S, &s9xu8, &sjvr8)
+var mNceu = lh(&hNceu, &s6ET2, &sZwqt, &sis1p, &s0XtB, &syCmF, &smfkt, &sYscl, &sjicZ, &sFuyd, &sn38g, &sh4GW, &sqsFF, &sTNoN, &sEZR8, &s979C, &sYki1, &s8Vcr)
+var mcyGW = l(&s9HIV, &s7nOm, &stTZT, &sRcVz)
+var mNpf9 = l(&sKNB3, &sSIJu, &sfkKR, &ssySX, &sQjD5, &s6nbW, &s0nRs)
+var mRrhK = l(&sTbZa, &swFUh, &sUW2G, &siRue)
+var m16Zo = l(&smBQ7)
+var mLyz2 = l(&sc1ov)
+var mvTZs = l(&s1Xre)
+var mMfJ4 = l(&sYQeK)
+var maYi0 = l(&sbMpY)
+var mTPsw = l(&sYBfW)
+var mUjW2 = l(&sVm9X)
+var mDWsN = l(&srfXf, &skYqT)
+var md4JH = l(&s6siY)
+var m3amM = l(&suOQj, &s3jT0, &srvUj)
+var mTxKO = l(&s6UHc, &sLIU7)
+var mx0zg = l(&sRtQ7, &setTG, &s20Zr, &ss3Tb)
+var mBevU = l(&sBTJ0, &stsUx)
+var mVSSB = l(&s4K1m, &sRAfq, &snRQ3, &sG0fR)
+var m4gC6 = l(&seKAo, &s2S9o)
+var mSwpD = l(&sJbQw, &siZH5, &sZQv3, &sit0F)
+var m7FWh = l(&sVjo9)
+var m12n6 = l(&s4Z1v)
+var m80uK = l(&sbD8u)
+var mLfOC = l(&sTsLk)
+var mAlyM = l(&sxntM)
+var mSx8k = l(&sdRHv)
+var m7ywI = l(&s8Vtq)
+var mPbDr = l(&subj4)
+var mjJlT = l(&ssm0j)
+var mOWQE = l(&s0Tkc)
+var mCPRL = l(&s4n7Q, &sPnnu)
+var mw0vn = l(&sx7Z4)
+var m50O4 = l(&sgb1m)
+var m9jv2 = l(&sA3N1)
+var mdzyi = l(&s83pg, &shWfo, &sySR8)
+var mVcXM = l(&s0Z5N)
+var mliRa = l(&sKJH0, &sFBGo)
+var mpLBg = l(&sA72M)
+var mKoT8 = l(&sFBBj)
+var mrX3d = l(&seh4q)
+var m1DM7 = l(&sbCAg)
+var ms2Nf = l(&sKotH)
+var m8CLo = l(&skX8N, &sghXN, &s1LZL, &sSLQY, &smQey, &sbMFJ, &sv8Ff, &sPv2J)
+var mhHSN = l(&sWNaR)
+var mWCCq = l(&sWl5j)
+var mQXzT = l(&sKrM9)
+var mm3j7 = l(&sZw35)
+var m3niS = l(&slLhb, &sqFL6)
+var mBi33 = l(&shDFF, &sIJBJ, &sdHmW, &sWhUc, &s9VZu)
+var m2wi0 = l(&s39Sa, &sSw2e)
+var mJQgs = l(&sCLfi, &s9RZp, &sbqaL)
+var mfSqJ = l(&sFZuj, &soRuU)
+var mIlIJ = l(&sVnVZ, &sqm8b, &sRPbX)
+var mU2oB = l(&sZGM2, &sNGlE)
+var mYxma = l(&sJYqb, &sfWBX, &szPU6)
+var msrg5 = l(&sZmB2, &sTG6Q)
+var mUmBs = l(&s4Tld, &s6dga, &sLBea)
+var mLWOo = l(&skS2c, &sdIhf)
+var mPnch = l(&s31hK, &s6elJ)
+var mkqcj = l(&sAGk9, &sxdBZ)
+var mbsFl = l(&sFtb7, &sWDAQ, &seDpp)
+var mi5Bo = l(&sten0, &sBx9P)
+var mYkdM = l(&s00Q8, &spd9B, &sYRaE)
+var mWgz9 = l(&snNIM, &svlne)
+var mZXaO = l(&soEgs, &sI2P2, &swT6e)
+var mejR5 = l(&sRqRH, &sISRg)
+var mfTSc = l(&sgweq, &sIFDB)
+var mDFVC = l(&sQV2c, &smRwd)
+var mBd4E = l(&s3HqM, &sSGiC, &shmY6)
+var mpMVe = l(&sYfGs, &sRgEn)
+var mqp7J = l(&sIlhr, &sYA2e, &sXwQC, &swBd3)
+var mo63L = l(&sAOEI, &sQglV)
+var mlaVA = l(&sjORk, &soee6, &sBpqG)
+var mI8Dq = l(&szTfM, &so3WT)
+var mKUjt = l(&sAxSA, &sslOD, &sFRIV, &sWQlt, &sLXeY)
+var mtSor = l(&s2aDp, &sMga5)
+var mZcmH = l(&sei58, &sFc4u, &s971k)
+var m8w5y = l(&s0WmU, &smd5h)
+var mept3 = l(&sGqFB, &sqmGr, &sZwxj, &sPC9y)
+var mMRSq = l(&stOBl, &s0vBI)
+var mOzQP = l(&srR1o, &sjY5i, &seGHf)
+var mJCfy = l(&s6OVU, &sayEj)
+var my1U2 = l(&sbXt7, &sy4vU, &s7juC, &senTW, &shINP, &sIpW8)
+var mofdo = l(&sRcyB, &svKfW)
+var mx9sN = l(&sVHBS, &sGE2U, &snA0F)
+var mVeTs = l(&slidj, &suOF0)
+var mHK8I = l(&sNyHE, &sD6yF)
+var mXes2 = l(&svzoe, &sIXBx)
+var mfNXx = l(&sJ2hy, &sjD5r, &sW9rI)
+var mQ5cH = l(&sQor7, &shsmK)
+var myLFn = l(&si9Hs, &sxbLj, &sXQy2, &s5BxS)
+var mayij = l(&scDCP, &sUBfF)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mm28A = l(&sl0XA, &sWlrJ)
+var m6ZZu = l(&sYEDj, &sLG0r, &skOTD, &sqFoF)
+var m4sOe = l(&s5kOQ, &sUAx1, &so3DA)
+var mCgIN = l(&syZ1Q, &sgIHS, &sqtC3)
+var mcPzL = l(&sYzEW, &sRPjs)
+var m9oUx = l(&slqP2, &sUTUV, &sG5h6, &syHFe)
+var mK42i = l(&siEeU)
+var mZr3F = l(&saP6o, &sqATc, &sY9jx, &soYdI)
+var ml8iQ = l(&snAh5)
+var muW7E = l(&s40iS, &so2hm, &sRuvD, &sMw3z)
+var m5Yoj = l(&sUnY0, &sParX)
+var mE3PM = l(&speZJ, &sHwpm, &sjjrs, &sNLvK, &s70Uq)
+var meiOk = l(&sbs58, &sRdLV, &sjgs7)
+var mh5BA = l(&sVrhe, &sssE8, &sO01P)
+var mnNIU = l(&s2JS7)
+var mg2bW = l(&sQxW7, &slbCK, &suswh, &sLV0X)
+var mK7WF = l(&sB7QM, &shIx5, &sOhA4)
+var m9div = l(&sLuaZ, &sP8Be, &sLg1X)
+var mgZ6j = l(&suTAh, &sPK8k)
+var m2Xzb = l(&sbEI2, &sfJpl, &sxK23, &sh2cC)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var mwKyO = l(&soV9n, &sLN4h)
+var m1eOD = l(&sn5zY, &s2viO, &sIb3L, &sqQkz)
+var mCl2A = lh(&hCl2A, &st5sE, &s0FHr, &sgzJD, &ssKeW, &sid8W, &sEH3S, &sr735, &s0cVd, &sHdrN, &sCOy3, &snrPp, &sUSwf, &stiwz, &sQj3n, &sALaP, &sit7b, &stRiY, &sYSln, &sQUNz, &sfBrr, &seAU0, &sNkVI, &sGhIt, &spwCO, &sGeum, &sAsku, &s97Am, &sEtFr, &s1vti, &sbvoZ, &sI9Bc, &sbxTN, &sRpda, &sW0my, &sjqV7, &sCWY3, &sG0kl, &s6ezk, &sjnZj, &sL28o, &sPBRW, &sVh9e, &s4F7Z, &s5QNs, &srK7N)
+var mPTJG = l(&sUlYD, &sTmOG, &sgZ2D, &ssOj6)
+var mWb4B = l(&s9DuE, &st7OC, &sFHZS, &sp3ZD, &sKAtd, &sf292, &sPZna, &sNSOO)
+var mTLUZ = l(&sNz3o, &s2sSE, &sNSzw, &suhGw)
+var mSmQ6 = l(&sa5Ja, &sypdI, &sI0p1, &stmGN, &sa0zP)
+var mWBQP = l(&s6dIU, &smjwW, &sZFlD, &sbplU)
+var mj1pb = l(&sVW1w)
+var mmeAc = l(&sGVav, &sISqd, &sM2X7, &sEI5C)
+var myNHq = lh(&hyNHq, &sAJe6, &sZ7eq, &srO6u, &sQ9Rm, &sSW3G, &sRpJ9, &spLSQ, &sax0n, &sL48J, &spJzv)
+var mVEQr = l(&sEb3l, &s1cwE, &sdHBg, &s040f)
+var mJyKd = lh(&hJyKd, &sDitP, &s6V7k, &sW6Bs, &s665b, &suvOe, &s7YJ2, &s0zY3, &sNHW9, &sNVzH, &sBN58, &sKtkA)
+var mfNkS = l(&sF5Qn, &sUgCr, &sZiD7, &sehsg)
+var maM5p = l(&sq1K2, &s9x15, &ssiZS)
+var muiNJ = l(&sjwYd, &sUVBg, &s8x33, &so3OQ)
+var mfcho = l(&swVLs, &sAop1, &sEU1p, &sHwIz, &sxvkB, &s7wPs, &szE6c)
+var mOWwC = l(&s88j2, &siCNI, &s6obu, &s2eLG)
+var mreEe = lh(&hreEe, &s1QHN, &ssHv8, &sDGpp, &s5yVP, &sBd28, &ssfDG, &ssozQ, &s2dad, &sm3YG, &sAA9E, &sL6OD, &s8068, &stJP5)
+var mn84C = l(&spyfw, &sSOpr, &sOF2x, &sUgd7)
+var mZl23 = l(&shqIL, &sjGDn, &sSQ1B, &sppHs)
+var mFPWO = l(&ssmq0, &sf1oV, &stiow, &sGrFF)
+
+var hXVmU = smithy.MemberHash{Seed: 21309, Slots: []uint16{
+	0, 0, 1, 0, 96, 0, 0, 0, 0, 74, 0, 94, 0, 47, 17, 0, 0, 0, 79, 80, 0, 12, 39, 32,
+	0, 0, 0, 0, 0, 0, 0, 0, 75, 0, 0, 0, 0, 0, 19, 0, 0, 0, 0, 0, 0, 71, 41, 52,
+	0, 22, 0, 0, 0, 0, 0, 62, 0, 0, 0, 56, 0, 20, 0, 78, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 91, 0, 16, 0, 0, 0, 0, 18, 0, 0, 0, 23, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 31, 0, 0, 0, 0, 0, 0, 0, 89, 72, 0, 0, 0, 0, 0, 38, 0, 0, 0, 3,
+	0, 0, 0, 0, 0, 0, 0, 54, 0, 0, 0, 0, 0, 37, 0, 0, 0, 93, 0, 0, 0, 30, 0, 7,
+	14, 43, 0, 35, 0, 0, 0, 0, 0, 0, 0, 76, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 36,
+	0, 0, 0, 48, 0, 0, 0, 99, 0, 0, 0, 0, 84, 26, 0, 0, 0, 0, 0, 0, 0, 0, 0, 34,
+	0, 0, 0, 0, 0, 0, 6, 66, 0, 0, 0, 0, 0, 28, 0, 0, 0, 0, 0, 0, 0, 11, 0, 0,
+	0, 0, 81, 67, 21, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 86, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 69, 0, 0, 0, 98, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 92, 27, 0, 63,
+	0, 0, 85, 53, 0, 0, 0, 0, 0, 0, 0, 95, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 103, 0, 45, 46, 0, 0, 0, 0, 0, 40, 60, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 102,
+	104, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 90, 0, 0, 0, 10, 0, 0, 61, 0, 0, 100, 0,
+	0, 0, 0, 0, 0, 0, 0, 64, 77, 0, 0, 0, 0, 0, 0, 0, 0, 0, 97, 88, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 42, 8, 0, 0, 0, 0, 0, 0, 0, 57, 13, 68, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 29, 58, 0, 55, 87, 0, 0, 0, 0, 0, 0, 49, 0, 0, 0, 0, 0, 65,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 59, 0, 70, 5, 0, 0, 0, 0, 0, 0,
+	2, 0, 0, 83, 33, 0, 0, 51, 0, 0, 0, 0, 0, 101, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	82, 73, 44, 0, 25, 0, 0, 0,
+}}
+var hWRUp = smithy.MemberHash{Seed: 25, Slots: []uint16{
+	11, 0, 0, 5, 0, 0, 6, 7, 0, 0, 2, 10, 0, 0, 0, 0, 0, 0, 14, 15, 1, 4, 3, 0,
+	13, 0, 0, 0, 0, 8, 12, 9,
+}}
+var h68DD = smithy.MemberHash{Seed: 25, Slots: []uint16{
+	11, 0, 0, 5, 0, 0, 6, 7, 0, 0, 2, 10, 0, 0, 0, 0, 0, 0, 14, 15, 1, 4, 3, 0,
+	13, 0, 0, 0, 0, 8, 12, 9,
+}}
+var hChmN = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 5, 0, 0, 0, 2, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 1, 0, 9, 0, 0, 0, 4, 8,
+	0, 0, 7, 0, 6, 0, 0, 0,
+}}
+var ha3kJ = smithy.MemberHash{Seed: 70, Slots: []uint16{
+	0, 0, 0, 13, 0, 0, 17, 0, 8, 3, 6, 19, 0, 0, 4, 0, 11, 0, 5, 0, 0, 0, 0, 10,
+	0, 16, 0, 0, 0, 22, 2, 0, 0, 0, 0, 0, 0, 0, 0, 9, 21, 15, 0, 18, 20, 7, 0, 0,
+	0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 14, 0, 0, 0, 0, 12,
+}}
+var hAa1o = smithy.MemberHash{Seed: 21309, Slots: []uint16{
+	0, 0, 1, 0, 96, 0, 0, 0, 0, 74, 0, 94, 0, 47, 17, 0, 0, 0, 79, 80, 0, 12, 39, 32,
+	0, 0, 0, 0, 0, 0, 0, 0, 75, 0, 0, 0, 0, 0, 19, 0, 0, 0, 0, 0, 0, 71, 41, 52,
+	0, 22, 0, 0, 0, 0, 0, 62, 0, 0, 0, 56, 0, 20, 0, 78, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 91, 0, 16, 0, 0, 0, 0, 18, 0, 0, 0, 23, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 31, 0, 0, 0, 0, 0, 0, 0, 89, 72, 0, 0, 0, 0, 0, 38, 0, 0, 0, 3,
+	0, 0, 0, 0, 0, 0, 0, 54, 0, 0, 0, 0, 0, 37, 0, 0, 0, 93, 0, 0, 0, 30, 0, 7,
+	14, 43, 0, 35, 0, 0, 0, 0, 0, 0, 0, 76, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 36,
+	0, 0, 0, 48, 0, 0, 0, 99, 0, 0, 0, 0, 84, 26, 0, 0, 0, 0, 0, 0, 0, 0, 0, 34,
+	0, 0, 0, 0, 0, 0, 6, 66, 0, 0, 0, 0, 0, 28, 0, 0, 0, 0, 0, 0, 0, 11, 0, 0,
+	0, 0, 81, 67, 21, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 86, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 69, 0, 0, 0, 98, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 92, 27, 0, 63,
+	0, 0, 85, 53, 0, 0, 0, 0, 0, 0, 0, 95, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 103, 0, 45, 46, 0, 0, 0, 0, 0, 40, 60, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 102,
+	104, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 90, 0, 0, 0, 10, 0, 0, 61, 0, 0, 100, 0,
+	0, 0, 0, 0, 0, 0, 0, 64, 77, 0, 0, 0, 0, 0, 0, 0, 0, 0, 97, 88, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 42, 8, 0, 0, 0, 0, 0, 0, 0, 57, 13, 68, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 29, 58, 0, 55, 87, 0, 0, 0, 0, 0, 0, 49, 0, 0, 0, 0, 0, 65,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 59, 0, 70, 5, 0, 0, 0, 0, 0, 0,
+	2, 0, 0, 83, 33, 0, 0, 51, 0, 0, 0, 0, 0, 101, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	82, 73, 44, 0, 25, 0, 0, 0,
+}}
+var hskXG = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	10, 8, 12, 6, 3, 0, 0, 0, 7, 1, 0, 11, 5, 13, 0, 2, 0, 0, 0, 0, 0, 9, 0, 0,
+	0, 0, 0, 0, 0, 4, 0, 0,
+}}
+var hW5Jh = smithy.MemberHash{Seed: 236, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 35, 0, 0, 0, 0, 0, 0, 0, 3, 0, 48, 0, 0, 0, 0, 0, 0,
+	12, 0, 2, 0, 0, 0, 44, 0, 0, 0, 0, 47, 0, 0, 38, 0, 0, 0, 27, 22, 20, 0, 0, 0,
+	0, 0, 0, 23, 34, 0, 45, 0, 0, 0, 31, 0, 0, 0, 0, 42, 0, 39, 0, 0, 0, 26, 0, 0,
+	0, 0, 0, 0, 0, 33, 0, 51, 0, 6, 1, 0, 0, 0, 0, 0, 0, 49, 0, 0, 0, 0, 0, 0,
+	0, 0, 46, 0, 28, 0, 0, 29, 16, 0, 0, 0, 0, 0, 0, 25, 0, 0, 0, 43, 0, 0, 0, 0,
+	0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 37, 4, 0, 0, 0, 0, 13, 0, 0, 0, 0, 0,
+	9, 0, 0, 0, 50, 0, 0, 0, 0, 0, 0, 0, 0, 41, 52, 17, 0, 7, 0, 10, 0, 0, 0, 0,
+	11, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 15, 36, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 53, 0, 0, 0, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 30, 0, 0, 0, 0, 0,
+	21, 0, 0, 0, 40, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 0, 0, 14, 0, 0, 0, 0, 0,
+	0, 18, 0, 0, 0, 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var h8Y26 = smithy.MemberHash{Seed: 236, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 35, 0, 0, 0, 0, 0, 0, 0, 3, 0, 48, 0, 0, 0, 0, 0, 0,
+	12, 0, 2, 0, 0, 0, 44, 0, 0, 0, 0, 47, 0, 0, 38, 0, 0, 0, 27, 22, 20, 0, 0, 0,
+	0, 0, 0, 23, 34, 0, 45, 0, 0, 0, 31, 0, 0, 0, 0, 42, 0, 39, 0, 0, 0, 26, 0, 0,
+	0, 0, 0, 0, 0, 33, 0, 51, 0, 6, 1, 0, 0, 0, 0, 0, 0, 49, 0, 0, 0, 0, 0, 0,
+	0, 0, 46, 0, 28, 0, 0, 29, 16, 0, 0, 0, 0, 0, 0, 25, 0, 0, 0, 43, 0, 0, 0, 0,
+	0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 37, 4, 0, 0, 0, 0, 13, 0, 0, 0, 0, 0,
+	9, 0, 0, 0, 50, 0, 0, 0, 0, 0, 0, 0, 0, 41, 52, 17, 0, 7, 0, 10, 0, 0, 0, 0,
+	11, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 15, 36, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 53, 0, 0, 0, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 30, 0, 0, 0, 0, 0,
+	21, 0, 0, 0, 40, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 0, 0, 14, 0, 0, 0, 0, 0,
+	0, 18, 0, 0, 0, 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hh1tJ = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	29, 0, 0, 0, 0, 0, 0, 9, 0, 12, 0, 0, 0, 0, 0, 0, 34, 33, 1, 16, 13, 0, 0, 0,
+	0, 0, 31, 35, 15, 0, 3, 0, 39, 0, 0, 0, 0, 0, 0, 0, 27, 0, 17, 0, 0, 0, 4, 0,
+	0, 38, 20, 0, 0, 0, 0, 25, 0, 21, 0, 24, 30, 0, 7, 0, 0, 0, 0, 5, 0, 14, 0, 32,
+	28, 0, 0, 0, 0, 0, 0, 23, 37, 0, 0, 0, 0, 0, 10, 0, 11, 0, 8, 0, 2, 0, 0, 0,
+	26, 0, 0, 36, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 19, 0, 0, 18, 0, 0,
+	6, 22, 0, 0, 0, 0, 0, 0,
+}}
+var h4cdu = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	29, 0, 0, 0, 0, 0, 0, 9, 0, 12, 0, 0, 0, 0, 0, 0, 34, 33, 1, 16, 13, 0, 0, 0,
+	0, 0, 31, 35, 15, 0, 3, 0, 39, 0, 0, 0, 0, 0, 0, 0, 27, 0, 17, 0, 0, 0, 4, 0,
+	0, 38, 20, 0, 0, 0, 0, 25, 0, 21, 0, 24, 30, 0, 7, 0, 0, 0, 0, 5, 0, 14, 0, 32,
+	28, 0, 0, 0, 0, 0, 0, 23, 37, 0, 0, 0, 0, 0, 10, 0, 11, 0, 8, 0, 2, 0, 0, 0,
+	26, 0, 0, 36, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 19, 0, 0, 18, 0, 0,
+	6, 22, 0, 0, 0, 0, 0, 0,
+}}
+var hxJdv = smithy.MemberHash{Seed: 32959, Slots: []uint16{
+	27, 0, 42, 0, 0, 0, 0, 0, 46, 8, 21, 0, 39, 0, 45, 0, 36, 0, 0, 0, 0, 26, 0, 0,
+	0, 0, 0, 29, 0, 7, 0, 0, 0, 12, 14, 33, 0, 0, 48, 0, 0, 0, 0, 0, 0, 0, 11, 0,
+	16, 25, 49, 0, 0, 0, 0, 0, 31, 0, 0, 22, 23, 0, 47, 0, 0, 0, 0, 0, 0, 0, 19, 0,
+	24, 0, 0, 43, 0, 0, 4, 30, 20, 0, 0, 0, 28, 37, 9, 0, 0, 0, 2, 35, 0, 32, 0, 0,
+	5, 0, 15, 0, 38, 34, 0, 18, 13, 0, 40, 1, 0, 6, 17, 10, 0, 0, 0, 44, 0, 3, 0, 0,
+	0, 0, 0, 41, 0, 0, 0, 0,
+}}
+var hh2xu = smithy.MemberHash{Seed: 32959, Slots: []uint16{
+	27, 0, 42, 0, 0, 0, 0, 0, 46, 8, 21, 0, 39, 0, 45, 0, 36, 0, 0, 0, 0, 26, 0, 0,
+	0, 0, 0, 29, 0, 7, 0, 0, 0, 12, 14, 33, 0, 0, 48, 0, 0, 0, 0, 0, 0, 0, 11, 0,
+	16, 25, 49, 0, 0, 0, 0, 0, 31, 0, 0, 22, 23, 0, 47, 0, 0, 0, 0, 0, 0, 0, 19, 0,
+	24, 0, 0, 43, 0, 0, 4, 30, 20, 0, 0, 0, 28, 37, 9, 0, 0, 0, 2, 35, 0, 32, 0, 0,
+	5, 0, 15, 0, 38, 34, 0, 18, 13, 0, 40, 1, 0, 6, 17, 10, 0, 0, 0, 44, 0, 3, 0, 0,
+	0, 0, 0, 41, 0, 0, 0, 0,
+}}
+var hgoJ5 = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 0, 9, 0, 0, 3, 4, 0, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 5, 0, 0, 0, 0,
+	6, 0, 0, 0, 0, 0, 7, 8,
+}}
+var hrmqi = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 0, 0, 0, 5, 0, 8, 3, 0, 0, 1, 0, 9, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	4, 0, 0, 0, 0, 7, 6, 0,
+}}
+var hT5pV = smithy.MemberHash{Seed: 279, Slots: []uint16{
+	0, 5, 10, 28, 25, 0, 0, 12, 22, 14, 27, 4, 11, 0, 0, 8, 0, 3, 0, 21, 24, 6, 23, 26,
+	0, 13, 0, 16, 9, 0, 18, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 2, 0, 19, 0, 0, 15, 0,
+	7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 0, 0, 17,
+}}
+var h2ZaF = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 0, 0, 0, 0, 3, 2, 0, 1, 0, 0, 0, 0, 4, 0, 0, 6, 0, 7, 0, 0, 0, 0, 0,
+	9, 0, 0, 0, 0, 5, 0, 8,
+}}
+var hbPok = smithy.MemberHash{Seed: 126, Slots: []uint16{
+	1, 0, 13, 5, 0, 7, 0, 0, 8, 4, 24, 16, 0, 0, 0, 19, 0, 0, 0, 11, 3, 2, 0, 0,
+	0, 0, 22, 0, 0, 0, 0, 0, 0, 0, 0, 12, 23, 0, 0, 0, 17, 0, 0, 14, 25, 0, 18, 6,
+	0, 0, 15, 0, 0, 0, 0, 0, 26, 0, 10, 9, 0, 20, 21, 0,
+}}
+var hnRw2 = smithy.MemberHash{Seed: 38, Slots: []uint16{
+	0, 7, 0, 0, 0, 8, 0, 0, 20, 4, 12, 0, 11, 0, 0, 16, 0, 0, 0, 2, 5, 19, 15, 0,
+	0, 0, 17, 0, 18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 10, 0, 6, 0, 0, 0, 0,
+	0, 3, 9, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13,
+}}
+var hi9F4 = smithy.MemberHash{Seed: 38, Slots: []uint16{
+	0, 7, 0, 0, 0, 8, 0, 0, 20, 4, 12, 0, 11, 0, 0, 16, 0, 0, 0, 2, 5, 19, 15, 0,
+	0, 0, 17, 0, 18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 10, 0, 6, 0, 0, 0, 0,
+	0, 3, 9, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13,
+}}
+var hLe1B = smithy.MemberHash{Seed: 14, Slots: []uint16{
+	12, 2, 0, 0, 0, 25, 17, 16, 0, 0, 7, 0, 11, 23, 0, 0, 22, 1, 0, 14, 0, 9, 0, 24,
+	0, 0, 0, 13, 0, 0, 15, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 3, 0, 0, 0, 0, 0, 21,
+	18, 8, 0, 19, 6, 10, 20, 5, 0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var h01cL = smithy.MemberHash{Seed: 324, Slots: []uint16{
+	25, 0, 0, 18, 0, 0, 28, 0, 13, 30, 0, 0, 0, 0, 39, 22, 0, 37, 0, 0, 23, 0, 0, 0,
+	0, 9, 0, 6, 0, 0, 0, 12, 10, 0, 0, 0, 0, 0, 0, 41, 0, 0, 4, 3, 2, 0, 0, 0,
+	0, 0, 26, 31, 17, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 34, 42, 0,
+	24, 33, 35, 38, 32, 0, 0, 19, 20, 0, 0, 14, 36, 0, 0, 0, 16, 21, 7, 0, 15, 0, 0, 0,
+	0, 44, 40, 0, 29, 0, 0, 0, 0, 0, 0, 0, 0, 0, 43, 1, 11, 0, 0, 0, 0, 0, 0, 27,
+	0, 0, 0, 0, 0, 8, 0, 0,
+}}
+var hx1Yw = smithy.MemberHash{Seed: 324, Slots: []uint16{
+	25, 0, 0, 18, 0, 0, 28, 0, 13, 30, 0, 0, 0, 0, 39, 22, 0, 37, 0, 0, 23, 0, 0, 0,
+	0, 9, 0, 6, 0, 0, 0, 12, 10, 0, 0, 0, 0, 0, 0, 41, 0, 0, 4, 3, 2, 0, 0, 0,
+	0, 0, 26, 31, 17, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 34, 42, 0,
+	24, 33, 35, 38, 32, 0, 0, 19, 20, 0, 0, 14, 36, 0, 0, 0, 16, 21, 7, 0, 15, 0, 0, 0,
+	0, 44, 40, 0, 29, 0, 0, 0, 0, 0, 0, 0, 0, 0, 43, 1, 11, 0, 0, 0, 0, 0, 0, 27,
+	0, 0, 0, 0, 0, 8, 0, 0,
+}}
+var hlKAg = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	18, 24, 0, 7, 0, 0, 0, 5, 20, 0, 0, 0, 0, 0, 0, 0, 3, 9, 8, 0, 0, 0, 6, 0,
+	0, 0, 0, 21, 11, 16, 22, 17, 13, 0, 0, 0, 4, 0, 15, 1, 19, 0, 0, 0, 0, 0, 23, 0,
+	10, 12, 0, 14, 0, 0, 2, 0, 0, 0, 0, 25, 0, 0, 0, 0,
+}}
+var haTed = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	18, 24, 0, 7, 0, 0, 0, 5, 20, 0, 0, 0, 0, 0, 0, 0, 3, 9, 8, 0, 0, 0, 6, 0,
+	0, 0, 0, 21, 11, 16, 22, 17, 13, 0, 0, 0, 4, 0, 15, 1, 19, 0, 0, 0, 0, 0, 23, 0,
+	10, 12, 0, 14, 0, 0, 2, 0, 0, 0, 0, 25, 0, 0, 0, 0,
+}}
+var h7zin = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 4, 5, 0, 9, 0, 0, 0, 0, 7, 8, 0, 0, 2, 0, 10, 0, 0, 0, 0, 1, 0,
+	6, 3, 11, 0, 0, 0, 0, 0,
+}}
+var h73Tx = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	0, 0, 2, 0, 0, 0, 9, 0, 0, 0, 0, 0, 1, 6, 0, 5, 0, 0, 0, 0, 10, 0, 0, 0,
+	7, 0, 4, 0, 0, 3, 0, 8,
+}}
+var hREJz = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 3, 0, 0, 10, 0, 2, 9, 0, 0, 0, 0, 0, 1, 0, 0, 7, 0, 0, 0, 4, 0, 0, 6,
+	0, 0, 0, 8, 0, 5, 0, 0,
+}}
+var hWkm9 = smithy.MemberHash{Seed: 26, Slots: []uint16{
+	0, 0, 5, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 12, 1, 0, 0, 0, 10, 6, 0, 0,
+	7, 9, 0, 0, 11, 0, 2, 0,
+}}
+var hyqey = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 0, 0, 7, 0, 3, 9, 0, 1, 0, 0, 0, 2, 5, 0, 8, 11, 0, 0, 0, 0, 0, 0, 0,
+	4, 0, 10, 0, 6, 0, 12, 0,
+}}
+var h6inT = smithy.MemberHash{Seed: 181, Slots: []uint16{
+	11, 21, 0, 0, 0, 0, 0, 0, 0, 22, 7, 0, 0, 0, 18, 0, 0, 0, 8, 0, 1, 0, 0, 0,
+	0, 0, 0, 16, 6, 0, 0, 13, 0, 0, 17, 2, 12, 10, 0, 0, 0, 15, 9, 0, 0, 4, 3, 0,
+	0, 0, 0, 0, 14, 0, 0, 0, 20, 19, 0, 0, 0, 0, 0, 5,
+}}
+var hKnsm = smithy.MemberHash{Seed: 181, Slots: []uint16{
+	11, 21, 0, 0, 0, 0, 0, 0, 0, 22, 7, 0, 0, 0, 18, 0, 0, 0, 8, 0, 1, 0, 0, 0,
+	0, 0, 0, 16, 6, 0, 0, 13, 0, 0, 17, 2, 12, 10, 0, 0, 0, 15, 9, 0, 0, 4, 3, 0,
+	0, 0, 0, 0, 14, 0, 0, 0, 20, 19, 0, 0, 0, 0, 0, 5,
+}}
+var hpURA = smithy.MemberHash{Seed: 14, Slots: []uint16{
+	0, 0, 0, 7, 8, 0, 0, 0, 0, 0, 3, 0, 10, 6, 0, 0, 9, 0, 4, 11, 0, 0, 1, 2,
+	0, 0, 0, 5, 0, 0, 0, 0,
+}}
+var hA93g = smithy.MemberHash{Seed: 14, Slots: []uint16{
+	0, 0, 0, 7, 8, 0, 0, 0, 0, 0, 3, 0, 10, 6, 0, 0, 9, 0, 4, 11, 0, 0, 1, 2,
+	0, 0, 0, 5, 0, 0, 0, 0,
+}}
+var hcFdm = smithy.MemberHash{Seed: 498, Slots: []uint16{
+	0, 0, 0, 12, 7, 0, 0, 3, 18, 32, 0, 0, 0, 37, 0, 0, 0, 0, 10, 27, 0, 26, 2, 0,
+	0, 0, 33, 0, 30, 0, 0, 0, 34, 0, 21, 0, 0, 0, 0, 0, 38, 0, 39, 0, 0, 0, 0, 22,
+	0, 0, 0, 11, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 20, 0, 0, 36, 0, 0, 0,
+	41, 0, 17, 0, 28, 0, 0, 15, 8, 0, 6, 0, 0, 0, 1, 0, 14, 0, 0, 0, 0, 0, 0, 0,
+	29, 0, 16, 25, 40, 0, 0, 35, 13, 0, 0, 0, 4, 0, 31, 0, 0, 24, 19, 0, 0, 23, 5, 0,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hWxqH = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	0, 0, 3, 0, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 1, 13, 0, 0, 0,
+	9, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 2, 0, 10, 0, 0, 16, 6, 0, 0, 0, 0, 4,
+	12, 0, 0, 0, 0, 14, 0, 15, 0, 0, 8, 0, 0, 11, 0, 0,
+}}
+var hX620 = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 0, 0, 0, 0, 5, 0, 0, 0, 7, 4, 0, 0, 2, 6, 0, 0, 12, 0, 10, 0, 0, 11, 0,
+	0, 9, 0, 1, 0, 3, 0, 8,
+}}
+var h4e6o = smithy.MemberHash{Seed: 556, Slots: []uint16{
+	16, 24, 0, 0, 0, 0, 0, 20, 0, 13, 0, 0, 6, 0, 18, 0, 1, 0, 0, 0, 0, 0, 8, 17,
+	0, 0, 14, 0, 0, 0, 0, 2, 11, 25, 0, 12, 0, 0, 0, 4, 19, 0, 0, 0, 15, 23, 9, 10,
+	0, 0, 5, 0, 0, 0, 7, 0, 0, 21, 0, 0, 22, 3, 0, 0,
+}}
+var hki4G = smithy.MemberHash{Seed: 20, Slots: []uint16{
+	17, 0, 0, 15, 0, 10, 0, 0, 0, 0, 0, 8, 20, 0, 1, 16, 0, 0, 0, 3, 0, 0, 0, 19,
+	0, 13, 0, 0, 2, 5, 0, 0, 0, 0, 7, 0, 0, 0, 0, 11, 0, 0, 0, 0, 0, 0, 6, 0,
+	0, 4, 0, 12, 0, 0, 14, 0, 0, 18, 0, 9, 21, 0, 0, 0,
+}}
+var hzvQQ = smithy.MemberHash{Seed: 10, Slots: []uint16{
+	0, 3, 5, 0, 0, 0, 0, 0, 12, 0, 0, 10, 8, 11, 0, 9, 0, 4, 0, 0, 0, 7, 0, 0,
+	1, 0, 0, 2, 6, 0, 0, 0,
+}}
+var hNceu = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	0, 3, 1, 4, 0, 0, 2, 0, 0, 0, 0, 0, 0, 5, 0, 13, 0, 0, 14, 0, 0, 0, 10, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 12, 0, 8,
+	0, 6, 7, 0, 11, 0, 0, 17, 0, 0, 9, 0, 0, 15, 0, 0,
+}}
+var hCl2A = smithy.MemberHash{Seed: 6243, Slots: []uint16{
+	9, 19, 0, 0, 0, 0, 0, 0, 0, 34, 44, 35, 0, 0, 0, 0, 0, 0, 5, 32, 0, 0, 0, 43,
+	0, 0, 0, 0, 0, 0, 31, 0, 0, 0, 0, 0, 0, 37, 41, 0, 0, 17, 25, 0, 38, 0, 0, 0,
+	0, 0, 0, 4, 29, 0, 0, 0, 0, 0, 42, 7, 0, 0, 1, 0, 33, 0, 20, 3, 0, 11, 0, 14,
+	0, 0, 0, 0, 26, 0, 0, 16, 0, 0, 45, 13, 23, 0, 12, 36, 0, 0, 0, 24, 0, 15, 22, 10,
+	0, 21, 0, 39, 18, 0, 0, 6, 2, 0, 0, 0, 0, 0, 27, 0, 0, 30, 0, 0, 40, 0, 0, 0,
+	0, 28, 0, 0, 0, 0, 8, 0,
+}}
+var hyNHq = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	3, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 5, 9, 0, 0, 0, 1,
+	0, 2, 0, 7, 4, 8, 0, 0,
+}}
+var hJyKd = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	2, 8, 0, 0, 1, 0, 0, 3, 0, 4, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0,
+	9, 0, 0, 7, 10, 6, 0, 11,
+}}
+var hreEe = smithy.MemberHash{Seed: 22, Slots: []uint16{
+	0, 11, 8, 0, 1, 0, 2, 3, 0, 0, 7, 0, 0, 0, 0, 0, 0, 10, 5, 0, 9, 0, 4, 0,
+	0, 0, 0, 0, 0, 12, 13, 6,
+}}
+
+var sqOFg = s(&iqOFg, nil, nil, kO, &eqOFg)
+var sKN3L = s(&iKN3L, nil, nil, kO, &eKN3L)
+var soi94 = s(&ioi94, nil, nil, kO, &eoi94)
+var srBWc = s(&irBWc, nil, nil, kO, &erBWc)
+var sluRT = s(&iluRT, nil, nil, kO, &eluRT)
+var svzju = s(&ivzju, nil, nil, kO, &evzju)
+var sTAjc = s(&iTAjc, nil, nil, kO, &eTAjc)
+var sgSWD = s(&igSWD, nil, nil, kO, &egSWD)
+var skvbj = s(&ikvbj, nil, nil, kO, &ekvbj)
+var syvBa = s(&iyvBa, nil, nil, kO, &eyvBa)
+var shemu = s(&ihemu, nil, nil, kO, &ehemu)
+var s7SGe = s(&i7SGe, nil, nil, kO, &e7SGe)
+var sx2Cz = s(&ix2Cz, nil, nil, kO, &ex2Cz)
+var sDJlT = s(&iDJlT, nil, nil, kO, &eDJlT)
+var sX8pV = s(&iX8pV, nil, nil, kO, &eX8pV)
+var sE3Kt = s(&iE3Kt, nil, nil, kO, &eE3Kt)
+var sY1hj = s(&iY1hj, nil, nil, kO, &eY1hj)
+var stk98 = s(&itk98, nil, nil, kO, &etk98)
+var sx6o0 = s(&ix6o0, nil, nil, kO, &ex6o0)
+var sn1dg = s(&in1dg, nil, nil, kO, &en1dg)
+var sl4sI = s(&il4sI, nil, nil, kO, &el4sI)
+var stp3a = s(&itp3a, nil, nil, kO, &etp3a)
+var snR0w = s(&inR0w, nil, nil, kO, &enR0w)
+var sIBf6 = s(&iIBf6, nil, nil, kO, &eIBf6)
+var sOjhc = s(&iOjhc, nil, nil, kO, &eOjhc)
+var sEQZt = s(&iEQZt, nil, nil, kO, &eEQZt)
+var sWTPU = s(&iWTPU, nil, nil, kO, &eWTPU)
+var s2kJo = s(&i2kJo, nil, nil, kO, &e2kJo)
+var sgVgB = s(&igVgB, nil, nil, kO, &egVgB)
+var s6w37 = s(&i6w37, nil, nil, kO, &e6w37)
+var slRww = s(&ilRww, nil, nil, kO, &elRww)
+var sbt0F = s(&ibt0F, nil, nil, kO, &ebt0F)
+var sJ7P2 = s(&iJ7P2, nil, nil, kO, &eJ7P2)
+var sEkZR = s(&iEkZR, nil, nil, kO, &eEkZR)
+var sbpQB = s(&ibpQB, nil, nil, kO, &ebpQB)
+var sgn1j = s(&ign1j, nil, nil, kO, &egn1j)
+var sMwtz = s(&iMwtz, nil, nil, kO, &eMwtz)
+var sq1j3 = s(&iq1j3, nil, nil, kO, &eq1j3)
+var suNPN = s(&iuNPN, nil, nil, kO, &euNPN)
+var sVP6y = s(&iVP6y, nil, nil, kO, &eVP6y)
+var sI6eb = s(&iI6eb, nil, nil, kO, &eI6eb)
+var sdrz8 = s(&idrz8, nil, nil, kO, &edrz8)
+var sz1zY = s(&iz1zY, nil, nil, kO, &ez1zY)
+var s1ZiF = s(&i1ZiF, nil, nil, kO, &e1ZiF)
+var s8FhX = s(&i8FhX, nil, nil, kO, &e8FhX)
+var sA0lr = s(&iA0lr, nil, nil, kO, &eA0lr)
+var sUmYH = s(&iUmYH, nil, nil, kO, &eUmYH)
+var sag8i = s(&iag8i, nil, nil, kO, &eag8i)
+var sq70o = s(&iq70o, nil, nil, kO, &eq70o)
+var sM0L4 = s(&iM0L4, nil, nil, kO, &eM0L4)
+var snrym = s(&inrym, nil, nil, kO, &enrym)
+var su1T9 = s(&iu1T9, nil, nil, kO, &eu1T9)
+var sFwnY = s(&iFwnY, nil, nil, kO, &eFwnY)
+var sPLxm = s(&iPLxm, nil, nil, kO, &ePLxm)
+var sbT9q = s(&ibT9q, nil, nil, kO, &ebT9q)
+var sb6de = s(&ib6de, nil, nil, kO, &eb6de)
+var sfXe0 = s(&ifXe0, nil, nil, kO, &efXe0)
+var spHjb = s(&ipHjb, nil, nil, kO, &epHjb)
+var sZLTk = s(&iZLTk, nil, nil, kO, &eZLTk)
+var sydm1 = s(&iydm1, nil, nil, kO, &eydm1)
+var sIkfQ = s(&iIkfQ, nil, nil, kO, &eIkfQ)
+var sBlmv = s(&iBlmv, nil, nil, kO, &eBlmv)
+var svI0G = s(&ivI0G, nil, nil, kO, &evI0G)
+var sKrz5 = s(&iKrz5, nil, nil, kO, &eKrz5)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sZrEw = s(&iZrEw, nil, nil, kO, &eZrEw)
+var szDsz = s(&izDsz, nil, nil, kO, &ezDsz)
+var s2UJv = s(&i2UJv, nil, nil, kO, &e2UJv)
+var s7aR3 = s(&i7aR3, nil, nil, kO, &e7aR3)
+var so1MX = s(&io1MX, nil, nil, kO, &eo1MX)
+var syIMt = s(&iyIMt, nil, nil, kO, &eyIMt)
+var sL977 = s(&iL977, nil, nil, kO, &eL977)
+var svgR9 = s(&ivgR9, nil, nil, kO, &evgR9)
+var syLvQ = s(&iyLvQ, nil, nil, kO, &eyLvQ)
+var sBMng = s(&iBMng, nil, nil, kO, &eBMng)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sOR40 = s(&iOR40, nil, nil, kO, &eOR40)
+var sToaw = s(&iToaw, nil, nil, kO, &eToaw)
+var sYJKP = s(&iYJKP, nil, nil, kO, &eYJKP)
+var sDDD3 = s(&iDDD3, nil, nil, kO, &eDDD3)
+var szTBT = s(&izTBT, nil, nil, kO, &ezTBT)
+var sR4vE = s(&iR4vE, nil, nil, kO, &eR4vE)
+var sOFb4 = s(&iOFb4, nil, nil, kO, &eOFb4)
+var sSuNu = s(&iSuNu, nil, nil, kO, &eSuNu)
+var sSE7s = s(&iSE7s, nil, nil, kO, &eSE7s)
+var sjmVp = s(&ijmVp, nil, nil, kO, &ejmVp)
+var sIVf1 = s(&iIVf1, nil, nil, kO, &eIVf1)
+var ssSLz = s(&isSLz, nil, nil, kV, &esSLz)
+var sIXyf = s(&iIXyf, &mIXyf, nil, ke, &eIXyf)
+var sqfCP = f("ENABLED", &pUnit, nil, nil, kT, &eqfCP)
+var sbGpW = f("DISABLED", &pUnit, nil, nil, kT, &ebGpW)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sqBni = s(&iqBni, &mqBni, nil, ke, &eqBni)
+var sHtQx = f("CUSTOMER_MANAGED_AWS_SECRET", &pUnit, nil, nil, kT, &eHtQx)
+var sTJco = f("API_REQUEST_PARAMETER", &pUnit, nil, nil, kT, &eTJco)
+var s2O1U = s(&i2O1U, &m2O1U, nil, kU, &e2O1U)
+var slmYJ = f("customerManagedAwsSecret", &ivlHM, &mvlHM, nil, kT, &elmYJ)
+var sbjXy = s(&ibjXy, &mbjXy, nil, kU, &ebjXy)
+var sIp36 = f("customerManagedAwsSecret", &iXyLQ, &mXyLQ, nil, kT, &eIp36)
+var sX3n9 = s(&iX3n9, &mX3n9, nil, kT, &eX3n9)
+var sHvEO = f("adminPasswordSource", &iqBni, &mqBni, nil, ke, &eHvEO)
+var sTnbh = f("adminPasswordSourceConfiguration", &i2O1U, &m2O1U, nil, kU, &eTnbh)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sXVmU = s(&iXVmU, &mXVmU, nil, kT, &eXVmU)
+var sY047 = f("autonomousDatabaseId", &i5NcX, nil, nil, ks, &eY047)
+var skVWq = f("autonomousDatabaseArn", &iL3Ec, nil, nil, ks, &ekVWq)
+var sPym1 = f("ociResourceAnchorName", &pString, nil, nil, ks, &ePym1)
+var slhvV = f("percentProgress", &pFloat, nil, nil, kf, &elhvV)
+var sWW1E = f("ocid", &pString, nil, nil, ks, &eWW1E)
+var sR3Ae = f("ociUrl", &pString, nil, nil, ks, &eR3Ae)
+var sYhz8 = f("displayName", &pString, nil, nil, ks, &eYhz8)
+var sQk9a = f("dbName", &pString, nil, nil, ks, &eQk9a)
+var sf8TV = f("sourceId", &pString, nil, nil, ks, &ef8TV)
+var skyBM = f("status", &ia3kJ, &ma3kJ, nil, ke, &ekyBM)
+var suhgR = f("statusReason", &pString, nil, nil, ks, &euhgR)
+var shVrw = f("databaseType", &irLFF, &mrLFF, nil, ke, &ehVrw)
+var s83sU = f("dbVersion", &pString, nil, nil, ks, &e83sU)
+var swzVL = f("dbWorkload", &iHrSY, &mHrSY, nil, ke, &ewzVL)
+var sc4pm = f("characterSet", &pString, nil, nil, ks, &ec4pm)
+var st2cf = f("ncharacterSet", &pString, nil, nil, ks, &et2cf)
+var smQDr = f("databaseEdition", &iOlfg, &mOlfg, nil, ke, &emQDr)
+var sLqNX = f("licenseModel", &iWky3, &mWky3, nil, ke, &eLqNX)
+var s4wu4 = f("openMode", &i22mw, &m22mw, nil, ke, &e4wu4)
+var sfLXb = f("permissionLevel", &ie22V, &me22V, nil, ke, &efLXb)
+var s7rRS = f("isMtlsConnectionRequired", &pBoolean, nil, nil, kz, &e7rRS)
+var smkZA = f("autonomousMaintenanceScheduleType", &iShGB, &mShGB, nil, ke, &emkZA)
+var sYqtQ = f("netServicesArchitecture", &iuXxq, &muXxq, nil, ke, &eYqtQ)
+var s3t1W = f("availableUpgradeVersions", &i8AwC, &m8AwC, nil, kL, &e3t1W)
+var sSVWR = f("byolComputeCountLimit", &pInteger, nil, nil, ki, &eSVWR)
+var srsp3 = f("connectionStringDetails", &ivr6q, &mvr6q, nil, kT, &ersp3)
+var sgYoa = f("serviceConsoleUrl", &pString, nil, nil, ks, &egYoa)
+var srXyF = f("sqlWebDeveloperUrl", &pString, nil, nil, ks, &erXyF)
+var sUEto = f("customerContacts", &iOEC0, &mOEC0, nil, kL, &eUEto)
+var s3j2F = f("apexDetails", &i3J6s, &m3J6s, nil, kT, &e3j2F)
+var sj636 = f("standbyDb", &irmqi, &mrmqi, nil, kT, &ej636)
+var svp9q = f("localStandbyDb", &irmqi, &mrmqi, nil, kT, &evp9q)
+var shBRF = f("dataSafeStatus", &iBiHq, &mBiHq, nil, ke, &ehBRF)
+var sWA2i = f("databaseManagementStatus", &iPCAJ, &mPCAJ, nil, ke, &eWA2i)
+var sfBCO = f("operationsInsightsStatus", &ilHWw, &mlHWw, nil, ke, &efBCO)
+var suUQt = f("availabilityZone", &pString, nil, nil, ks, &euUQt)
+var sTOVQ = f("availabilityZoneId", &pString, nil, nil, ks, &eTOVQ)
+var swTxe = f("maintenanceTargetComponent", &pString, nil, nil, ks, &ewTxe)
+var s2vc9 = f("connectionUrls", &iChmN, &mChmN, nil, kT, &e2vc9)
+var s5TZ2 = f("dbToolsDetails", &iB43F, &mB43F, nil, kL, &e5TZ2)
+var sCRsk = f("scheduledOperations", &iiQnJ, &miQnJ, nil, kL, &eCRsk)
+var s51ag = f("resourcePoolLeaderId", &pString, nil, nil, ks, &e51ag)
+var sYLiM = f("computeCount", &pFloat, nil, nil, kf, &eYLiM)
+var seuue = f("computeModel", &iO4yf, &mO4yf, nil, ke, &eeuue)
+var sTS5E = f("cpuCoreCount", &pInteger, nil, nil, ki, &eTS5E)
+var sq8mt = f("memoryPerOracleComputeUnitInGBs", &pInteger, nil, nil, ki, &eq8mt)
+var spl1t = f("provisionableCpus", &iXs6v, &mXs6v, nil, kL, &epl1t)
+var soySK = f("isAutoScalingEnabled", &pBoolean, nil, nil, kz, &eoySK)
+var sezLw = f("dataStorageSizeInTBs", &pDouble, nil, nil, kx, &eezLw)
+var sA5Jj = f("dataStorageSizeInGBs", &pInteger, nil, nil, ki, &eA5Jj)
+var s8LgL = f("usedDataStorageSizeInTBs", &pDouble, nil, nil, kx, &e8LgL)
+var s5HrC = f("usedDataStorageSizeInGBs", &pInteger, nil, nil, ki, &e5HrC)
+var sL80e = f("actualUsedDataStorageSizeInTBs", &pDouble, nil, nil, kx, &eL80e)
+var sNpRy = f("allocatedStorageSizeInTBs", &pDouble, nil, nil, kx, &eNpRy)
+var sfK5r = f("inMemoryAreaInGBs", &pInteger, nil, nil, ki, &efK5r)
+var sIDfm = f("isAutoScalingForStorageEnabled", &pBoolean, nil, nil, kz, &eIDfm)
+var spHCU = f("odbNetworkId", &ieUog, nil, nil, ks, &epHCU)
+var sJ9CA = f("odbNetworkArn", &iL3Ec, nil, nil, ks, &eJ9CA)
+var sTp8J = f("privateEndpoint", &pString, nil, nil, ks, &eTp8J)
+var s479J = f("privateEndpointIp", &pString, nil, nil, ks, &e479J)
+var syiz8 = f("privateEndpointLabel", &pString, nil, nil, ks, &eyiz8)
+var sNOuW = f("allowlistedIps", &i8AwC, &m8AwC, nil, kL, &eNOuW)
+var siGUe = f("standbyAllowlistedIps", &i8AwC, &m8AwC, nil, kL, &eiGUe)
+var sbwpr = f("standbyAllowlistedIpsSource", &iAIPD, &mAIPD, nil, ke, &ebwpr)
+var sCNJ0 = f("isLocalDataGuardEnabled", &pBoolean, nil, nil, kz, &eCNJ0)
+var sDniH = f("isRemoteDataGuardEnabled", &pBoolean, nil, nil, kz, &eDniH)
+var smZ2K = f("localDisasterRecoveryType", &iYeCg, &mYeCg, nil, ke, &emZ2K)
+var su4fn = f("role", &iCfrs, &mCfrs, nil, ke, &eu4fn)
+var sncIv = f("peerDbIds", &i8AwC, &m8AwC, nil, kL, &encIv)
+var sXV36 = f("failedDataRecoveryInSeconds", &pInteger, nil, nil, ki, &eXV36)
+var sfJPX = f("localAdgAutoFailoverMaxDataLossLimit", &pInteger, nil, nil, ki, &efJPX)
+var sJzDY = f("remoteDisasterRecoveryConfiguration", &iOTbI, &mOTbI, nil, kT, &eJzDY)
+var sg2jb = f("isRefreshableClone", &pBoolean, nil, nil, kz, &eg2jb)
+var sLql5 = f("refreshableMode", &id7b1, &md7b1, nil, ke, &eLql5)
+var sGce3 = f("refreshableStatus", &iTfQO, &mTfQO, nil, ke, &eGce3)
+var syFpB = f("autoRefreshFrequencyInSeconds", &pInteger, nil, nil, ki, &eyFpB)
+var sOI58 = f("autoRefreshPointLagInSeconds", &pInteger, nil, nil, ki, &eOI58)
+var s38tf = f("isReconnectCloneEnabled", &pBoolean, nil, nil, kz, &e38tf)
+var sd2oO = f("cloneTableSpaceList", &iXs6v, &mXs6v, nil, kL, &ed2oO)
+var sXNoT = f("backupRetentionPeriodInDays", &pInteger, nil, nil, ki, &eXNoT)
+var sqJ44 = f("longTermBackupSchedule", &i5Ti0, &m5Ti0, nil, kT, &eqJ44)
+var sth0J = f("isBackupRetentionLocked", &pBoolean, nil, nil, kz, &eth0J)
+var siaUT = f("totalBackupStorageSizeInGBs", &pDouble, nil, nil, kx, &eiaUT)
+var sPx2i = f("resourcePoolSummary", &iIjJm, &mIjJm, nil, kT, &ePx2i)
+var sF1fI = f("encryptionSummary", &iKzLV, &mKzLV, nil, kT, &eF1fI)
+var s4mf8 = f("createdAt", &pTimestamp, nil, &t2, kt, &e4mf8)
+var szIbj = f("timeOfLastBackup", &pTimestamp, nil, &t2, kt, &ezIbj)
+var sQPrU = f("timeMaintenanceBegin", &pTimestamp, nil, &t2, kt, &eQPrU)
+var s3icp = f("timeMaintenanceEnd", &pTimestamp, nil, &t2, kt, &e3icp)
+var syuhG = f("timeLocalDataGuardEnabled", &pTimestamp, nil, &t2, kt, &eyuhG)
+var sngmm = f("timeDataGuardRoleChanged", &pTimestamp, nil, &t2, kt, &engmm)
+var sFfTv = f("timeOfLastSwitchover", &pTimestamp, nil, &t2, kt, &eFfTv)
+var sdO1v = f("timeOfLastFailover", &pTimestamp, nil, &t2, kt, &edO1v)
+var svxgR = f("timeOfLastRefresh", &pTimestamp, nil, &t2, kt, &evxgR)
+var shgUd = f("timeOfLastRefreshPoint", &pTimestamp, nil, &t2, kt, &ehgUd)
+var s6FcR = f("timeOfNextRefresh", &pTimestamp, nil, &t2, kt, &e6FcR)
+var shfc2 = f("timeOfAutoRefreshStart", &pTimestamp, nil, &t2, kt, &ehfc2)
+var sy4bo = f("timeDeletionOfFreeAutonomousDatabase", &pTimestamp, nil, &t2, kt, &ey4bo)
+var soZ8N = f("timeReclamationOfFreeAutonomousDatabase", &pTimestamp, nil, &t2, kt, &eoZ8N)
+var sys63 = f("timeDisasterRecoveryRoleChanged", &pTimestamp, nil, &t2, kt, &eys63)
+var sPETG = f("timeUntilReconnectCloneEnabled", &pTimestamp, nil, &t2, kt, &ePETG)
+var sHizA = f("nextLongTermBackupTimeStamp", &pTimestamp, nil, &t2, kt, &eHizA)
+var spr0k = f("timeUndeleted", &pTimestamp, nil, &t2, kt, &epr0k)
+var sOE9T = f("adminPasswordSourceSummary", &iX3n9, &mX3n9, nil, kT, &eOE9T)
+var s3J6s = s(&i3J6s, &m3J6s, nil, kT, &e3J6s)
+var sMSXF = f("apexVersion", &pString, nil, nil, ks, &eMSXF)
+var sQxUu = f("ordsVersion", &pString, nil, nil, ks, &eQxUu)
+var sWRUp = s(&iWRUp, &mWRUp, nil, kT, &eWRUp)
+var sV2Ou = f("autonomousDatabaseBackupId", &ieUog, nil, nil, ks, &eV2Ou)
+var sNWoi = f("autonomousDatabaseBackupArn", &iL3Ec, nil, nil, ks, &eNWoi)
+var seOtz = f("autonomousDatabaseId", &ieUog, nil, nil, ks, &eeOtz)
+var sWpf8 = f("ocid", &pString, nil, nil, ks, &eWpf8)
+var s0bms = f("displayName", &pString, nil, nil, ks, &e0bms)
+var s6v79 = f("dbVersion", &pString, nil, nil, ks, &e6v79)
+var sMgv9 = f("status", &i4Wta, &m4Wta, nil, ke, &eMgv9)
+var sHc1Z = f("statusReason", &pString, nil, nil, ks, &eHc1Z)
+var s44Bj = f("isAutomatic", &pBoolean, nil, nil, kz, &e44Bj)
+var snKXG = f("retentionPeriodInDays", &pInteger, nil, nil, ki, &enKXG)
+var sYYWk = f("sizeInTBs", &pDouble, nil, nil, kx, &eYYWk)
+var s7lUW = f("timeAvailableTill", &pTimestamp, nil, &t2, kt, &e7lUW)
+var sqHNc = f("timeStarted", &pTimestamp, nil, &t2, kt, &eqHNc)
+var sqD5D = f("timeEnded", &pTimestamp, nil, &t2, kt, &eqD5D)
+var s908x = f("type", &i3FiM, &m3FiM, nil, ke, &e908x)
+var sOT4D = s(&iOT4D, &mOT4D, nil, kL, &eOT4D)
+var sPneS = f("member", &i68DD, &m68DD, nil, kT, &ePneS)
+var s4Wta = s(&i4Wta, &m4Wta, nil, ke, &e4Wta)
+var sV9hA = f("ACTIVE", &pUnit, nil, nil, kT, &eV9hA)
+var sCvnN = f("CREATING", &pUnit, nil, nil, kT, &eCvnN)
+var syeQr = f("UPDATING", &pUnit, nil, nil, kT, &eyeQr)
+var smfCr = f("DELETING", &pUnit, nil, nil, kT, &emfCr)
+var sWYGO = f("FAILED", &pUnit, nil, nil, kT, &eWYGO)
+var s68DD = s(&i68DD, &m68DD, nil, kT, &e68DD)
+var sLkmK = f("autonomousDatabaseBackupId", &ieUog, nil, nil, ks, &eLkmK)
+var sCOjG = f("autonomousDatabaseBackupArn", &iL3Ec, nil, nil, ks, &eCOjG)
+var sOeiT = f("autonomousDatabaseId", &ieUog, nil, nil, ks, &eOeiT)
+var sUIWR = f("ocid", &pString, nil, nil, ks, &eUIWR)
+var s9iNG = f("displayName", &pString, nil, nil, ks, &e9iNG)
+var sS4LU = f("dbVersion", &pString, nil, nil, ks, &eS4LU)
+var scFUM = f("status", &i4Wta, &m4Wta, nil, ke, &ecFUM)
+var szjrh = f("statusReason", &pString, nil, nil, ks, &ezjrh)
+var sELlQ = f("isAutomatic", &pBoolean, nil, nil, kz, &eELlQ)
+var srGpl = f("retentionPeriodInDays", &pInteger, nil, nil, ki, &erGpl)
+var sNQxw = f("sizeInTBs", &pDouble, nil, nil, kx, &eNQxw)
+var sf9Xe = f("timeAvailableTill", &pTimestamp, nil, &t2, kt, &ef9Xe)
+var sZMel = f("timeStarted", &pTimestamp, nil, &t2, kt, &eZMel)
+var s0tGG = f("timeEnded", &pTimestamp, nil, &t2, kt, &e0tGG)
+var sxJdx = f("type", &i3FiM, &m3FiM, nil, ke, &exJdx)
+var s3FiM = s(&i3FiM, &m3FiM, nil, ke, &e3FiM)
+var svXHx = f("INCREMENTAL", &pUnit, nil, nil, kT, &evXHx)
+var sY6Ek = f("FULL", &pUnit, nil, nil, kT, &eY6Ek)
+var s7ab5 = f("LONGTERM", &pUnit, nil, nil, kT, &e7ab5)
+var saKCo = f("VIRTUAL_FULL", &pUnit, nil, nil, kT, &eaKCo)
+var sMo4K = f("CUMULATIVE_INCREMENTAL", &pUnit, nil, nil, kT, &eMo4K)
+var s1O9R = f("ROLL_FORWARD_IMAGE_COPY", &pUnit, nil, nil, kT, &e1O9R)
+var sP4y8 = s(&iP4y8, &mP4y8, nil, kL, &eP4y8)
+var srzAg = f("member", &i7M0m, &m7M0m, nil, kT, &erzAg)
+var s7M0m = s(&i7M0m, &m7M0m, nil, kT, &e7M0m)
+var sSOFj = f("characterSet", &pString, nil, nil, ks, &eSOFj)
+var svr6q = s(&ivr6q, &mvr6q, nil, kT, &evr6q)
+var stEB2 = f("allConnectionStrings", &igMZL, &mgMZL, nil, kM, &etEB2)
+var skxwj = f("dedicated", &pString, nil, nil, ks, &ekxwj)
+var s9rFN = f("high", &pString, nil, nil, ks, &e9rFN)
+var sujhA = f("medium", &pString, nil, nil, ks, &eujhA)
+var sz8FP = f("low", &pString, nil, nil, ks, &ez8FP)
+var snr6P = f("profiles", &iMvVg, &mMvVg, nil, kL, &enr6P)
+var sChmN = s(&iChmN, &mChmN, nil, kT, &eChmN)
+var svgIp = f("apexUrl", &pString, nil, nil, ks, &evgIp)
+var s1PNy = f("databaseTransformsUrl", &pString, nil, nil, ks, &e1PNy)
+var s3HkI = f("graphStudioUrl", &pString, nil, nil, ks, &e3HkI)
+var s7C4r = f("machineLearningNotebookUrl", &pString, nil, nil, ks, &e7C4r)
+var sLwU2 = f("machineLearningUserManagementUrl", &pString, nil, nil, ks, &eLwU2)
+var sWZu3 = f("mongoDbUrl", &pString, nil, nil, ks, &eWZu3)
+var sp0bn = f("ordsUrl", &pString, nil, nil, ks, &ep0bn)
+var s6j1g = f("spatialStudioUrl", &pString, nil, nil, ks, &e6j1g)
+var sn5rg = f("sqlDevWebUrl", &pString, nil, nil, ks, &en5rg)
+var sM4C0 = s(&iM4C0, &mM4C0, nil, kL, &eM4C0)
+var sRhqZ = f("member", &iAa1o, &mAa1o, nil, kT, &eRhqZ)
+var skkto = s(&ikkto, &mkkto, nil, kL, &ekkto)
+var segfl = f("member", &i53yc, &m53yc, nil, kT, &eegfl)
+var s53yc = s(&i53yc, &m53yc, nil, kT, &e53yc)
+var s0UGb = f("autonomousDatabaseId", &ieUog, nil, nil, ks, &e0UGb)
+var ssTCq = f("autonomousDatabaseArn", &iL3Ec, nil, nil, ks, &esTCq)
+var sARJT = f("ocid", &pString, nil, nil, ks, &eARJT)
+var s0QX9 = f("region", &pString, nil, nil, ks, &e0QX9)
+var sszxR = s(&iszxR, &mszxR, nil, kL, &eszxR)
+var sB0Hf = f("member", &iPUoV, &mPUoV, nil, kT, &eB0Hf)
+var sPUoV = s(&iPUoV, &mPUoV, nil, kT, &ePUoV)
+var sTfv1 = f("autonomousDatabaseId", &ieUog, nil, nil, ks, &eTfv1)
+var sSE6M = f("autonomousDatabaseArn", &iL3Ec, nil, nil, ks, &eSE6M)
+var sRSRU = f("ocid", &pString, nil, nil, ks, &eRSRU)
+var sLJjK = f("region", &pString, nil, nil, ks, &eLJjK)
+var sa3kJ = s(&ia3kJ, &ma3kJ, nil, ke, &ea3kJ)
+var sOqLu = f("AVAILABLE", &pUnit, nil, nil, kT, &eOqLu)
+var sD4f9 = f("FAILED", &pUnit, nil, nil, kT, &eD4f9)
+var s6oKd = f("PROVISIONING", &pUnit, nil, nil, kT, &e6oKd)
+var sINyO = f("TERMINATED", &pUnit, nil, nil, kT, &eINyO)
+var s9DK7 = f("TERMINATING", &pUnit, nil, nil, kT, &e9DK7)
+var sv4yD = f("UPDATING", &pUnit, nil, nil, kT, &ev4yD)
+var sj15t = f("MAINTENANCE_IN_PROGRESS", &pUnit, nil, nil, kT, &ej15t)
+var snbBF = f("STOPPING", &pUnit, nil, nil, kT, &enbBF)
+var sfhbx = f("STOPPED", &pUnit, nil, nil, kT, &efhbx)
+var smwD9 = f("STARTING", &pUnit, nil, nil, kT, &emwD9)
+var sgRfZ = f("UNAVAILABLE", &pUnit, nil, nil, kT, &egRfZ)
+var sa5rm = f("RESTORE_IN_PROGRESS", &pUnit, nil, nil, kT, &ea5rm)
+var sV9Vh = f("RESTORE_FAILED", &pUnit, nil, nil, kT, &eV9Vh)
+var sb904 = f("BACKUP_IN_PROGRESS", &pUnit, nil, nil, kT, &eb904)
+var s6rfq = f("SCALE_IN_PROGRESS", &pUnit, nil, nil, kT, &e6rfq)
+var sYpGA = f("AVAILABLE_NEEDS_ATTENTION", &pUnit, nil, nil, kT, &eYpGA)
+var shuSO = f("RESTARTING", &pUnit, nil, nil, kT, &ehuSO)
+var sSmiC = f("RECREATING", &pUnit, nil, nil, kT, &eSmiC)
+var sHVMF = f("ROLE_CHANGE_IN_PROGRESS", &pUnit, nil, nil, kT, &eHVMF)
+var s925F = f("UPGRADING", &pUnit, nil, nil, kT, &e925F)
+var sbnZr = f("INACCESSIBLE", &pUnit, nil, nil, kT, &ebnZr)
+var sjwgl = f("STANDBY", &pUnit, nil, nil, kT, &ejwgl)
+var sAa1o = s(&iAa1o, &mAa1o, nil, kT, &eAa1o)
+var st0KW = f("autonomousDatabaseId", &i5NcX, nil, nil, ks, &et0KW)
+var sG3kL = f("autonomousDatabaseArn", &iL3Ec, nil, nil, ks, &eG3kL)
+var sM9Fh = f("ociResourceAnchorName", &pString, nil, nil, ks, &eM9Fh)
+var sRtsK = f("percentProgress", &pFloat, nil, nil, kf, &eRtsK)
+var scT8Q = f("ocid", &pString, nil, nil, ks, &ecT8Q)
+var sq8uT = f("ociUrl", &pString, nil, nil, ks, &eq8uT)
+var sDWpY = f("displayName", &pString, nil, nil, ks, &eDWpY)
+var sRIql = f("dbName", &pString, nil, nil, ks, &eRIql)
+var sY2uN = f("sourceId", &pString, nil, nil, ks, &eY2uN)
+var sDazU = f("status", &ia3kJ, &ma3kJ, nil, ke, &eDazU)
+var sgQmk = f("statusReason", &pString, nil, nil, ks, &egQmk)
+var sfeVV = f("databaseType", &irLFF, &mrLFF, nil, ke, &efeVV)
+var sBEtG = f("dbVersion", &pString, nil, nil, ks, &eBEtG)
+var ssqPC = f("dbWorkload", &iHrSY, &mHrSY, nil, ke, &esqPC)
+var soMNe = f("characterSet", &pString, nil, nil, ks, &eoMNe)
+var sYmhq = f("ncharacterSet", &pString, nil, nil, ks, &eYmhq)
+var spth8 = f("databaseEdition", &iOlfg, &mOlfg, nil, ke, &epth8)
+var scl3W = f("licenseModel", &iWky3, &mWky3, nil, ke, &ecl3W)
+var suZwU = f("openMode", &i22mw, &m22mw, nil, ke, &euZwU)
+var saqw2 = f("permissionLevel", &ie22V, &me22V, nil, ke, &eaqw2)
+var szb6K = f("isMtlsConnectionRequired", &pBoolean, nil, nil, kz, &ezb6K)
+var slPEC = f("autonomousMaintenanceScheduleType", &iShGB, &mShGB, nil, ke, &elPEC)
+var sGyDT = f("netServicesArchitecture", &iuXxq, &muXxq, nil, ke, &eGyDT)
+var szF29 = f("availableUpgradeVersions", &i8AwC, &m8AwC, nil, kL, &ezF29)
+var sCRQ6 = f("byolComputeCountLimit", &pInteger, nil, nil, ki, &eCRQ6)
+var saXEp = f("connectionStringDetails", &ivr6q, &mvr6q, nil, kT, &eaXEp)
+var syXOW = f("serviceConsoleUrl", &pString, nil, nil, ks, &eyXOW)
+var stVsC = f("sqlWebDeveloperUrl", &pString, nil, nil, ks, &etVsC)
+var syy6D = f("customerContacts", &iOEC0, &mOEC0, nil, kL, &eyy6D)
+var sAHq6 = f("apexDetails", &i3J6s, &m3J6s, nil, kT, &eAHq6)
+var sOIN4 = f("standbyDb", &irmqi, &mrmqi, nil, kT, &eOIN4)
+var sl1p3 = f("localStandbyDb", &irmqi, &mrmqi, nil, kT, &el1p3)
+var s5hN0 = f("dataSafeStatus", &iBiHq, &mBiHq, nil, ke, &e5hN0)
+var sDAFz = f("databaseManagementStatus", &iPCAJ, &mPCAJ, nil, ke, &eDAFz)
+var sPlXw = f("operationsInsightsStatus", &ilHWw, &mlHWw, nil, ke, &ePlXw)
+var sfu3r = f("availabilityZone", &pString, nil, nil, ks, &efu3r)
+var sn5nB = f("availabilityZoneId", &pString, nil, nil, ks, &en5nB)
+var sMd6S = f("maintenanceTargetComponent", &pString, nil, nil, ks, &eMd6S)
+var soq3z = f("connectionUrls", &iChmN, &mChmN, nil, kT, &eoq3z)
+var sf5BT = f("dbToolsDetails", &iB43F, &mB43F, nil, kL, &ef5BT)
+var sxdsY = f("scheduledOperations", &iiQnJ, &miQnJ, nil, kL, &exdsY)
+var sLLuO = f("resourcePoolLeaderId", &pString, nil, nil, ks, &eLLuO)
+var sShN0 = f("computeCount", &pFloat, nil, nil, kf, &eShN0)
+var s6SA5 = f("computeModel", &iO4yf, &mO4yf, nil, ke, &e6SA5)
+var s21dX = f("cpuCoreCount", &pInteger, nil, nil, ki, &e21dX)
+var suu6P = f("memoryPerOracleComputeUnitInGBs", &pInteger, nil, nil, ki, &euu6P)
+var sJRd8 = f("provisionableCpus", &iXs6v, &mXs6v, nil, kL, &eJRd8)
+var s3idC = f("isAutoScalingEnabled", &pBoolean, nil, nil, kz, &e3idC)
+var sTU7r = f("dataStorageSizeInTBs", &pDouble, nil, nil, kx, &eTU7r)
+var sOfrR = f("dataStorageSizeInGBs", &pInteger, nil, nil, ki, &eOfrR)
+var sjxzn = f("usedDataStorageSizeInTBs", &pDouble, nil, nil, kx, &ejxzn)
+var sAA7A = f("usedDataStorageSizeInGBs", &pInteger, nil, nil, ki, &eAA7A)
+var sVJ62 = f("actualUsedDataStorageSizeInTBs", &pDouble, nil, nil, kx, &eVJ62)
+var sNIIO = f("allocatedStorageSizeInTBs", &pDouble, nil, nil, kx, &eNIIO)
+var sUBlB = f("inMemoryAreaInGBs", &pInteger, nil, nil, ki, &eUBlB)
+var sKfzN = f("isAutoScalingForStorageEnabled", &pBoolean, nil, nil, kz, &eKfzN)
+var s56hB = f("odbNetworkId", &ieUog, nil, nil, ks, &e56hB)
+var sAjVn = f("odbNetworkArn", &iL3Ec, nil, nil, ks, &eAjVn)
+var sdeVN = f("privateEndpoint", &pString, nil, nil, ks, &edeVN)
+var ssKMd = f("privateEndpointIp", &pString, nil, nil, ks, &esKMd)
+var sGscD = f("privateEndpointLabel", &pString, nil, nil, ks, &eGscD)
+var s7ZnN = f("allowlistedIps", &i8AwC, &m8AwC, nil, kL, &e7ZnN)
+var sLZDW = f("standbyAllowlistedIps", &i8AwC, &m8AwC, nil, kL, &eLZDW)
+var szlX3 = f("standbyAllowlistedIpsSource", &iAIPD, &mAIPD, nil, ke, &ezlX3)
+var sp8r1 = f("isLocalDataGuardEnabled", &pBoolean, nil, nil, kz, &ep8r1)
+var s1WCg = f("isRemoteDataGuardEnabled", &pBoolean, nil, nil, kz, &e1WCg)
+var sJV1y = f("localDisasterRecoveryType", &iYeCg, &mYeCg, nil, ke, &eJV1y)
+var s0YGE = f("role", &iCfrs, &mCfrs, nil, ke, &e0YGE)
+var s74vw = f("peerDbIds", &i8AwC, &m8AwC, nil, kL, &e74vw)
+var sxAN6 = f("failedDataRecoveryInSeconds", &pInteger, nil, nil, ki, &exAN6)
+var sQHNk = f("localAdgAutoFailoverMaxDataLossLimit", &pInteger, nil, nil, ki, &eQHNk)
+var sJkWt = f("remoteDisasterRecoveryConfiguration", &iOTbI, &mOTbI, nil, kT, &eJkWt)
+var s17Oh = f("isRefreshableClone", &pBoolean, nil, nil, kz, &e17Oh)
+var sFyOz = f("refreshableMode", &id7b1, &md7b1, nil, ke, &eFyOz)
+var sZDUe = f("refreshableStatus", &iTfQO, &mTfQO, nil, ke, &eZDUe)
+var s4uPU = f("autoRefreshFrequencyInSeconds", &pInteger, nil, nil, ki, &e4uPU)
+var sqPGp = f("autoRefreshPointLagInSeconds", &pInteger, nil, nil, ki, &eqPGp)
+var sjB0I = f("isReconnectCloneEnabled", &pBoolean, nil, nil, kz, &ejB0I)
+var s1iGD = f("cloneTableSpaceList", &iXs6v, &mXs6v, nil, kL, &e1iGD)
+var sCA0l = f("backupRetentionPeriodInDays", &pInteger, nil, nil, ki, &eCA0l)
+var s6w91 = f("longTermBackupSchedule", &i5Ti0, &m5Ti0, nil, kT, &e6w91)
+var sFP8n = f("isBackupRetentionLocked", &pBoolean, nil, nil, kz, &eFP8n)
+var srZS8 = f("totalBackupStorageSizeInGBs", &pDouble, nil, nil, kx, &erZS8)
+var swWzb = f("resourcePoolSummary", &iIjJm, &mIjJm, nil, kT, &ewWzb)
+var seXzO = f("encryptionSummary", &iKzLV, &mKzLV, nil, kT, &eeXzO)
+var skzDL = f("createdAt", &pTimestamp, nil, &t2, kt, &ekzDL)
+var saE4z = f("timeOfLastBackup", &pTimestamp, nil, &t2, kt, &eaE4z)
+var sV1pH = f("timeMaintenanceBegin", &pTimestamp, nil, &t2, kt, &eV1pH)
+var seMJA = f("timeMaintenanceEnd", &pTimestamp, nil, &t2, kt, &eeMJA)
+var sUReP = f("timeLocalDataGuardEnabled", &pTimestamp, nil, &t2, kt, &eUReP)
+var s1PYz = f("timeDataGuardRoleChanged", &pTimestamp, nil, &t2, kt, &e1PYz)
+var sBkM7 = f("timeOfLastSwitchover", &pTimestamp, nil, &t2, kt, &eBkM7)
+var sWfwP = f("timeOfLastFailover", &pTimestamp, nil, &t2, kt, &eWfwP)
+var sRij3 = f("timeOfLastRefresh", &pTimestamp, nil, &t2, kt, &eRij3)
+var sYWUm = f("timeOfLastRefreshPoint", &pTimestamp, nil, &t2, kt, &eYWUm)
+var sg0Pt = f("timeOfNextRefresh", &pTimestamp, nil, &t2, kt, &eg0Pt)
+var sjc4h = f("timeOfAutoRefreshStart", &pTimestamp, nil, &t2, kt, &ejc4h)
+var s8Owr = f("timeDeletionOfFreeAutonomousDatabase", &pTimestamp, nil, &t2, kt, &e8Owr)
+var sdtrL = f("timeReclamationOfFreeAutonomousDatabase", &pTimestamp, nil, &t2, kt, &edtrL)
+var srA1Z = f("timeDisasterRecoveryRoleChanged", &pTimestamp, nil, &t2, kt, &erA1Z)
+var sAww1 = f("timeUntilReconnectCloneEnabled", &pTimestamp, nil, &t2, kt, &eAww1)
+var skDOE = f("nextLongTermBackupTimeStamp", &pTimestamp, nil, &t2, kt, &ekDOE)
+var sHrlL = f("timeUndeleted", &pTimestamp, nil, &t2, kt, &eHrlL)
+var sVYEh = f("adminPasswordSourceSummary", &iX3n9, &mX3n9, nil, kT, &eVYEh)
+var spfAp = s(&ipfAp, &mpfAp, nil, kL, &epfAp)
+var syCgr = f("member", &iBgE1, &mBgE1, nil, kT, &eyCgr)
+var sBgE1 = s(&iBgE1, &mBgE1, nil, kT, &eBgE1)
+var sptC1 = f("dbWorkload", &iHrSY, &mHrSY, nil, ke, &eptC1)
+var smeRf = f("details", &pString, nil, nil, ks, &emeRf)
+var skOhx = f("version", &pString, nil, nil, ks, &ekOhx)
+var sv7ZD = s(&iv7ZD, &mv7ZD, nil, kT, &ev7ZD)
+var sTskp = f("status", &iUWLb, &mUWLb, nil, ke, &eTskp)
+var sR9M8 = f("timeRotated", &pTimestamp, nil, &t2, kt, &eR9M8)
+var swv1B = f("passwordSourceSummary", &i1qz5, &m1qz5, nil, kT, &ewv1B)
+var sqIj2 = s(&iqIj2, nil, &t3, kb, &eqIj2)
+var sUWLb = s(&iUWLb, &mUWLb, nil, ke, &eUWLb)
+var stERT = f("ACTIVE", &pUnit, nil, nil, kT, &etERT)
+var sDkXc = f("UPDATING", &pUnit, nil, nil, kT, &eDkXc)
+var sShGB = s(&iShGB, &mShGB, nil, ke, &eShGB)
+var snU4g = f("EARLY", &pUnit, nil, nil, kT, &enU4g)
+var sq9Ut = f("REGULAR", &pUnit, nil, nil, kT, &eq9Ut)
+var sfrCv = s(&ifrCv, &mfrCv, nil, kL, &efrCv)
+var saYit = f("member", &iskXG, &mskXG, nil, kT, &eaYit)
+var sskXG = s(&iskXG, &mskXG, nil, kT, &eskXG)
+var s38B4 = f("autonomousVirtualMachineId", &ieUog, nil, nil, ks, &e38B4)
+var sfYG3 = f("status", &iG4rh, &mG4rh, nil, ke, &efYG3)
+var srHP1 = f("statusReason", &pString, nil, nil, ks, &erHP1)
+var shER9 = f("vmName", &pString, nil, nil, ks, &ehER9)
+var sIqJd = f("dbServerId", &ieUog, nil, nil, ks, &eIqJd)
+var s9oZm = f("dbServerDisplayName", &pString, nil, nil, ks, &e9oZm)
+var sxCtr = f("cpuCoreCount", &pInteger, nil, nil, ki, &exCtr)
+var s6waZ = f("memorySizeInGBs", &pInteger, nil, nil, ki, &e6waZ)
+var sHLTW = f("dbNodeStorageSizeInGBs", &pInteger, nil, nil, ki, &eHLTW)
+var s8j3f = f("clientIpAddress", &pString, nil, nil, ks, &e8j3f)
+var s04q0 = f("cloudAutonomousVmClusterId", &pString, nil, nil, ks, &e04q0)
+var sCakB = f("ocid", &pString, nil, nil, ks, &eCakB)
+var s7DkH = f("ociResourceAnchorName", &pString, nil, nil, ks, &e7DkH)
+var sEXZK = s(&iEXZK, &mEXZK, nil, kT, &eEXZK)
+var sG4ks = f("iamRoleArn", &iRsV6, nil, nil, ks, &eG4ks)
+var sYdji = f("externalIdType", &i3BH2, &m3BH2, nil, ke, &eYdji)
+var sFm0b = f("kmsKeyId", &iF6Uw, nil, nil, ks, &eFm0b)
+var sMrIu = s(&iMrIu, &mMrIu, nil, kT, &eMrIu)
+var s1mWe = f("iamRoleArn", &iRsV6, nil, nil, ks, &e1mWe)
+var scZkn = f("externalIdType", &i3BH2, &m3BH2, nil, ke, &ecZkn)
+var sYBPY = f("kmsKeyId", &iF6Uw, nil, nil, ks, &eYBPY)
+var sxKe7 = s(&ixKe7, &mxKe7, nil, ke, &exKe7)
+var sqmIS = f("DATABASE", &pUnit, nil, nil, kT, &eqmIS)
+var sZrQt = f("NATIONAL", &pUnit, nil, nil, kT, &eZrQt)
+var s40yT = s(&i40yT, &m40yT, nil, kT, &e40yT)
+var szwQ8 = f("sourceAutonomousDatabaseId", &i5NcX, nil, nil, ks, &ezwQ8)
+var s1Eu9 = f("refreshableMode", &id7b1, &md7b1, nil, ke, &e1Eu9)
+var samga = f("autoRefreshFrequencyInSeconds", &pInteger, nil, nil, ki, &eamga)
+var sLP8s = f("autoRefreshPointLagInSeconds", &pInteger, nil, nil, ki, &eLP8s)
+var sk838 = f("timeOfAutoRefreshStart", &pTimestamp, nil, &t2, kt, &ek838)
+var sfBzx = f("openMode", &i22mw, &m22mw, nil, ke, &efBzx)
+var svlHf = f("cloneType", &iNXIy, &mNXIy, nil, ke, &evlHf)
+var sNXIy = s(&iNXIy, &mNXIy, nil, ke, &eNXIy)
+var szNqS = f("FULL", &pUnit, nil, nil, kT, &ezNqS)
+var sQU38 = f("METADATA", &pUnit, nil, nil, kT, &eQU38)
+var sJiug = f("PARTIAL", &pUnit, nil, nil, kT, &eJiug)
+var sW5Jh = s(&iW5Jh, &mW5Jh, nil, kT, &eW5Jh)
+var sK4fP = f("cloudAutonomousVmClusterId", &ieUog, nil, nil, ks, &eK4fP)
+var suSBJ = f("cloudAutonomousVmClusterArn", &pString, nil, nil, ks, &euSBJ)
+var s3Ytp = f("odbNetworkId", &i5NcX, nil, nil, ks, &e3Ytp)
+var sPjIZ = f("odbNetworkArn", &iL3Ec, nil, nil, ks, &ePjIZ)
+var sy1i8 = f("ociResourceAnchorName", &pString, nil, nil, ks, &ey1i8)
+var sHvWP = f("percentProgress", &pFloat, nil, nil, kf, &eHvWP)
+var sMWuV = f("displayName", &iJeZG, nil, nil, ks, &eMWuV)
+var sYMN2 = f("status", &iG4rh, &mG4rh, nil, ke, &eYMN2)
+var sSA3p = f("statusReason", &pString, nil, nil, ks, &eSA3p)
+var sHhkH = f("cloudExadataInfrastructureId", &i5NcX, nil, nil, ks, &eHhkH)
+var sknZV = f("cloudExadataInfrastructureArn", &iL3Ec, nil, nil, ks, &eknZV)
+var sz0B0 = f("autonomousDataStoragePercentage", &pFloat, nil, nil, kf, &ez0B0)
+var sxXV0 = f("autonomousDataStorageSizeInTBs", &pDouble, nil, nil, kx, &exXV0)
+var syYfR = f("availableAutonomousDataStorageSizeInTBs", &pDouble, nil, nil, kx, &eyYfR)
+var sJ89z = f("availableContainerDatabases", &pInteger, nil, nil, ki, &eJ89z)
+var sTneg = f("availableCpus", &pFloat, nil, nil, kf, &eTneg)
+var se8Rj = f("computeModel", &iO4yf, &mO4yf, nil, ke, &ee8Rj)
+var sDs14 = f("cpuCoreCount", &pInteger, nil, nil, ki, &eDs14)
+var sBtPY = f("cpuCoreCountPerNode", &pInteger, nil, nil, ki, &eBtPY)
+var sT1yr = f("cpuPercentage", &pFloat, nil, nil, kf, &eT1yr)
+var s9ZTX = f("dataStorageSizeInGBs", &pDouble, nil, nil, kx, &e9ZTX)
+var sIyAw = f("dataStorageSizeInTBs", &pDouble, nil, nil, kx, &eIyAw)
+var sBZ3Q = f("dbNodeStorageSizeInGBs", &pInteger, nil, nil, ki, &eBZ3Q)
+var skKD8 = f("dbServers", &i8AwC, &m8AwC, nil, kL, &ekKD8)
+var segc2 = f("description", &pString, nil, nil, ks, &eegc2)
+var s1r4a = f("domain", &pString, nil, nil, ks, &e1r4a)
+var snzFm = f("exadataStorageInTBsLowestScaledValue", &pDouble, nil, nil, kx, &enzFm)
+var sJv7U = f("hostname", &pString, nil, nil, ks, &eJv7U)
+var sv0NI = f("ocid", &pString, nil, nil, ks, &ev0NI)
+var sTMee = f("ociUrl", &pString, nil, nil, ks, &eTMee)
+var sel0d = f("isMtlsEnabledVmCluster", &pBoolean, nil, nil, kz, &eel0d)
+var sZArF = f("licenseModel", &iWky3, &mWky3, nil, ke, &eZArF)
+var saVus = f("maintenanceWindow", &i73Tx, &m73Tx, nil, kT, &eaVus)
+var sRejP = f("maxAcdsLowestScaledValue", &pInteger, nil, nil, ki, &eRejP)
+var sEWIy = f("memoryPerOracleComputeUnitInGBs", &pInteger, nil, nil, ki, &eEWIy)
+var sabUe = f("memorySizeInGBs", &pInteger, nil, nil, ki, &eabUe)
+var sgm1W = f("nodeCount", &pInteger, nil, nil, ki, &egm1W)
+var sdP43 = f("nonProvisionableAutonomousContainerDatabases", &pInteger, nil, nil, ki, &edP43)
+var st1KU = f("ocpusLowestScaledValue", &pInteger, nil, nil, ki, &et1KU)
+var sRCMe = f("provisionableAutonomousContainerDatabases", &pInteger, nil, nil, ki, &eRCMe)
+var sW079 = f("provisionedAutonomousContainerDatabases", &pInteger, nil, nil, ki, &eW079)
+var sOnLv = f("provisionedCpus", &pFloat, nil, nil, kf, &eOnLv)
+var sVnOi = f("reclaimableCpus", &pFloat, nil, nil, kf, &eVnOi)
+var sTdAt = f("reservedCpus", &pFloat, nil, nil, kf, &eTdAt)
+var sIh6B = f("scanListenerPortNonTls", &pInteger, nil, nil, ki, &eIh6B)
+var srDd9 = f("scanListenerPortTls", &pInteger, nil, nil, ki, &erDd9)
+var sYexC = f("shape", &pString, nil, nil, ks, &eYexC)
+var sY3aO = f("createdAt", &pTimestamp, nil, &t2, kt, &eY3aO)
+var sRxFt = f("timeDatabaseSslCertificateExpires", &pTimestamp, nil, &t2, kt, &eRxFt)
+var s1pBN = f("timeOrdsCertificateExpires", &pTimestamp, nil, &t2, kt, &e1pBN)
+var sqGzU = f("timeZone", &pString, nil, nil, ks, &eqGzU)
+var sEPvM = f("totalContainerDatabases", &pInteger, nil, nil, ki, &eEPvM)
+var sp9ZE = f("iamRoles", &isRMg, &msRMg, nil, kL, &ep9ZE)
+var sOeHZ = s(&iOeHZ, &mOeHZ, nil, kL, &eOeHZ)
+var sgcYq = f("member", &i8Y26, &m8Y26, nil, kT, &egcYq)
+var sb95W = s(&ib95W, &mb95W, nil, kT, &eb95W)
+var sddhr = f("cloudAutonomousVmClusterId", &ieUog, nil, nil, ks, &eddhr)
+var sf20u = f("unallocatedAdbStorageInTBs", &pDouble, nil, nil, kx, &ef20u)
+var sIO9i = s(&iIO9i, &mIO9i, nil, kL, &eIO9i)
+var sYDfM = f("member", &ib95W, &mb95W, nil, kT, &eYDfM)
+var s8Y26 = s(&i8Y26, &m8Y26, nil, kT, &e8Y26)
+var stLqQ = f("cloudAutonomousVmClusterId", &ieUog, nil, nil, ks, &etLqQ)
+var shweI = f("cloudAutonomousVmClusterArn", &pString, nil, nil, ks, &ehweI)
+var sC7ra = f("odbNetworkId", &i5NcX, nil, nil, ks, &eC7ra)
+var swBQ9 = f("odbNetworkArn", &iL3Ec, nil, nil, ks, &ewBQ9)
+var smlgz = f("ociResourceAnchorName", &pString, nil, nil, ks, &emlgz)
+var skSHI = f("percentProgress", &pFloat, nil, nil, kf, &ekSHI)
+var sKBNT = f("displayName", &iJeZG, nil, nil, ks, &eKBNT)
+var sucNS = f("status", &iG4rh, &mG4rh, nil, ke, &eucNS)
+var srTFr = f("statusReason", &pString, nil, nil, ks, &erTFr)
+var stHb1 = f("cloudExadataInfrastructureId", &i5NcX, nil, nil, ks, &etHb1)
+var stQuR = f("cloudExadataInfrastructureArn", &iL3Ec, nil, nil, ks, &etQuR)
+var s6lzf = f("autonomousDataStoragePercentage", &pFloat, nil, nil, kf, &e6lzf)
+var sVhJW = f("autonomousDataStorageSizeInTBs", &pDouble, nil, nil, kx, &eVhJW)
+var sF7Ty = f("availableAutonomousDataStorageSizeInTBs", &pDouble, nil, nil, kx, &eF7Ty)
+var seHPr = f("availableContainerDatabases", &pInteger, nil, nil, ki, &eeHPr)
+var ssmYw = f("availableCpus", &pFloat, nil, nil, kf, &esmYw)
+var sjPs8 = f("computeModel", &iO4yf, &mO4yf, nil, ke, &ejPs8)
+var skreT = f("cpuCoreCount", &pInteger, nil, nil, ki, &ekreT)
+var sKBQh = f("cpuCoreCountPerNode", &pInteger, nil, nil, ki, &eKBQh)
+var sVZJi = f("cpuPercentage", &pFloat, nil, nil, kf, &eVZJi)
+var s6cnp = f("dataStorageSizeInGBs", &pDouble, nil, nil, kx, &e6cnp)
+var swqYL = f("dataStorageSizeInTBs", &pDouble, nil, nil, kx, &ewqYL)
+var sGsUF = f("dbNodeStorageSizeInGBs", &pInteger, nil, nil, ki, &eGsUF)
+var s8uTy = f("dbServers", &i8AwC, &m8AwC, nil, kL, &e8uTy)
+var su8bu = f("description", &pString, nil, nil, ks, &eu8bu)
+var sSKAP = f("domain", &pString, nil, nil, ks, &eSKAP)
+var sQ2j9 = f("exadataStorageInTBsLowestScaledValue", &pDouble, nil, nil, kx, &eQ2j9)
+var ssPyM = f("hostname", &pString, nil, nil, ks, &esPyM)
+var sRBgN = f("ocid", &pString, nil, nil, ks, &eRBgN)
+var sHRtz = f("ociUrl", &pString, nil, nil, ks, &eHRtz)
+var sUs6Y = f("isMtlsEnabledVmCluster", &pBoolean, nil, nil, kz, &eUs6Y)
+var s1SsF = f("licenseModel", &iWky3, &mWky3, nil, ke, &e1SsF)
+var stZzO = f("maintenanceWindow", &i73Tx, &m73Tx, nil, kT, &etZzO)
+var s5wth = f("maxAcdsLowestScaledValue", &pInteger, nil, nil, ki, &e5wth)
+var slZSu = f("memoryPerOracleComputeUnitInGBs", &pInteger, nil, nil, ki, &elZSu)
+var sJE7D = f("memorySizeInGBs", &pInteger, nil, nil, ki, &eJE7D)
+var s8OrU = f("nodeCount", &pInteger, nil, nil, ki, &e8OrU)
+var szmHL = f("nonProvisionableAutonomousContainerDatabases", &pInteger, nil, nil, ki, &ezmHL)
+var spTmD = f("ocpusLowestScaledValue", &pInteger, nil, nil, ki, &epTmD)
+var sXplB = f("provisionableAutonomousContainerDatabases", &pInteger, nil, nil, ki, &eXplB)
+var s89TX = f("provisionedAutonomousContainerDatabases", &pInteger, nil, nil, ki, &e89TX)
+var sAoR6 = f("provisionedCpus", &pFloat, nil, nil, kf, &eAoR6)
+var sxSin = f("reclaimableCpus", &pFloat, nil, nil, kf, &exSin)
+var sSWRM = f("reservedCpus", &pFloat, nil, nil, kf, &eSWRM)
+var siXPN = f("scanListenerPortNonTls", &pInteger, nil, nil, ki, &eiXPN)
+var s9tFZ = f("scanListenerPortTls", &pInteger, nil, nil, ki, &e9tFZ)
+var s9E6Q = f("shape", &pString, nil, nil, ks, &e9E6Q)
+var sIfAJ = f("createdAt", &pTimestamp, nil, &t2, kt, &eIfAJ)
+var sqiD4 = f("timeDatabaseSslCertificateExpires", &pTimestamp, nil, &t2, kt, &eqiD4)
+var sUUsf = f("timeOrdsCertificateExpires", &pTimestamp, nil, &t2, kt, &eUUsf)
+var sJG0z = f("timeZone", &pString, nil, nil, ks, &eJG0z)
+var sduaR = f("totalContainerDatabases", &pInteger, nil, nil, ki, &eduaR)
+var sqw7O = f("iamRoles", &isRMg, &msRMg, nil, kL, &eqw7O)
+var sh1tJ = s(&ih1tJ, &mh1tJ, nil, kT, &eh1tJ)
+var suwFp = f("cloudExadataInfrastructureId", &i5NcX, nil, nil, ks, &euwFp)
+var seDb9 = f("displayName", &pString, nil, nil, ks, &eeDb9)
+var s80LC = f("status", &iG4rh, &mG4rh, nil, ke, &e80LC)
+var ser1q = f("statusReason", &pString, nil, nil, ks, &eer1q)
+var sX8Bg = f("cloudExadataInfrastructureArn", &pString, nil, nil, ks, &eX8Bg)
+var sSOf2 = f("activatedStorageCount", &pInteger, nil, nil, ki, &eSOf2)
+var smzTZ = f("additionalStorageCount", &pInteger, nil, nil, ki, &emzTZ)
+var spYIQ = f("availableStorageSizeInGBs", &pInteger, nil, nil, ki, &epYIQ)
+var swngY = f("availabilityZone", &pString, nil, nil, ks, &ewngY)
+var soXEd = f("availabilityZoneId", &pString, nil, nil, ks, &eoXEd)
+var soIlA = f("computeCount", &pInteger, nil, nil, ki, &eoIlA)
+var swDhj = f("cpuCount", &pInteger, nil, nil, ki, &ewDhj)
+var sffHS = f("customerContactsToSendToOCI", &iOEC0, &mOEC0, nil, kL, &effHS)
+var sUuVF = f("dataStorageSizeInTBs", &pDouble, nil, nil, kx, &eUuVF)
+var sS8nS = f("dbNodeStorageSizeInGBs", &pInteger, nil, nil, ki, &eS8nS)
+var szWyp = f("dbServerVersion", &pString, nil, nil, ks, &ezWyp)
+var sDMgF = f("lastMaintenanceRunId", &pString, nil, nil, ks, &eDMgF)
+var si8a6 = f("maintenanceWindow", &i73Tx, &m73Tx, nil, kT, &ei8a6)
+var sVeX6 = f("maxCpuCount", &pInteger, nil, nil, ki, &eVeX6)
+var scYoY = f("maxDataStorageInTBs", &pDouble, nil, nil, kx, &ecYoY)
+var suAGY = f("maxDbNodeStorageSizeInGBs", &pInteger, nil, nil, ki, &euAGY)
+var sIP0V = f("maxMemoryInGBs", &pInteger, nil, nil, ki, &eIP0V)
+var sv7bl = f("memorySizeInGBs", &pInteger, nil, nil, ki, &ev7bl)
+var sJefa = f("monthlyDbServerVersion", &pString, nil, nil, ks, &eJefa)
+var sSR3O = f("monthlyStorageServerVersion", &pString, nil, nil, ks, &eSR3O)
+var s32iJ = f("nextMaintenanceRunId", &pString, nil, nil, ks, &e32iJ)
+var sOrPd = f("ociResourceAnchorName", &pString, nil, nil, ks, &eOrPd)
+var sRqFN = f("ociUrl", &pString, nil, nil, ks, &eRqFN)
+var sB0xH = f("ocid", &pString, nil, nil, ks, &eB0xH)
+var sjD6k = f("shape", &pString, nil, nil, ks, &ejD6k)
+var s8ajH = f("storageCount", &pInteger, nil, nil, ki, &e8ajH)
+var s1gON = f("storageServerVersion", &pString, nil, nil, ks, &e1gON)
+var sH7QW = f("createdAt", &pTimestamp, nil, &t2, kt, &eH7QW)
+var sEKKT = f("totalStorageSizeInGBs", &pInteger, nil, nil, ki, &eEKKT)
+var sD3kN = f("percentProgress", &pFloat, nil, nil, kf, &eD3kN)
+var sciHW = f("databaseServerType", &pString, nil, nil, ks, &eciHW)
+var sFvo7 = f("storageServerType", &pString, nil, nil, ks, &eFvo7)
+var suCuh = f("computeModel", &iO4yf, &mO4yf, nil, ke, &euCuh)
+var saVqA = f("exascaleConfiguration", &iMh4P, &mMh4P, nil, kT, &eaVqA)
+var sJwb2 = s(&iJwb2, &mJwb2, nil, kL, &eJwb2)
+var sOX5d = f("member", &i4cdu, &m4cdu, nil, kT, &eOX5d)
+var s4cdu = s(&i4cdu, &m4cdu, nil, kT, &e4cdu)
+var srZMK = f("cloudExadataInfrastructureId", &i5NcX, nil, nil, ks, &erZMK)
+var skVs4 = f("displayName", &pString, nil, nil, ks, &ekVs4)
+var sqSbE = f("status", &iG4rh, &mG4rh, nil, ke, &eqSbE)
+var swCQv = f("statusReason", &pString, nil, nil, ks, &ewCQv)
+var sRotb = f("cloudExadataInfrastructureArn", &pString, nil, nil, ks, &eRotb)
+var sClv7 = f("activatedStorageCount", &pInteger, nil, nil, ki, &eClv7)
+var sbsLl = f("additionalStorageCount", &pInteger, nil, nil, ki, &ebsLl)
+var se6eP = f("availableStorageSizeInGBs", &pInteger, nil, nil, ki, &ee6eP)
+var s2caw = f("availabilityZone", &pString, nil, nil, ks, &e2caw)
+var sDn3p = f("availabilityZoneId", &pString, nil, nil, ks, &eDn3p)
+var sH59N = f("computeCount", &pInteger, nil, nil, ki, &eH59N)
+var sPfax = f("cpuCount", &pInteger, nil, nil, ki, &ePfax)
+var sVGcx = f("customerContactsToSendToOCI", &iOEC0, &mOEC0, nil, kL, &eVGcx)
+var sWfyP = f("dataStorageSizeInTBs", &pDouble, nil, nil, kx, &eWfyP)
+var sk5uW = f("dbNodeStorageSizeInGBs", &pInteger, nil, nil, ki, &ek5uW)
+var sTo3A = f("dbServerVersion", &pString, nil, nil, ks, &eTo3A)
+var sGmPD = f("lastMaintenanceRunId", &pString, nil, nil, ks, &eGmPD)
+var sBbZ0 = f("maintenanceWindow", &i73Tx, &m73Tx, nil, kT, &eBbZ0)
+var sV5DO = f("maxCpuCount", &pInteger, nil, nil, ki, &eV5DO)
+var shYpe = f("maxDataStorageInTBs", &pDouble, nil, nil, kx, &ehYpe)
+var sJ1cM = f("maxDbNodeStorageSizeInGBs", &pInteger, nil, nil, ki, &eJ1cM)
+var sB3id = f("maxMemoryInGBs", &pInteger, nil, nil, ki, &eB3id)
+var sntc7 = f("memorySizeInGBs", &pInteger, nil, nil, ki, &entc7)
+var sg5TL = f("monthlyDbServerVersion", &pString, nil, nil, ks, &eg5TL)
+var sYv5A = f("monthlyStorageServerVersion", &pString, nil, nil, ks, &eYv5A)
+var sRnWo = f("nextMaintenanceRunId", &pString, nil, nil, ks, &eRnWo)
+var sNmDO = f("ociResourceAnchorName", &pString, nil, nil, ks, &eNmDO)
+var sDBDv = f("ociUrl", &pString, nil, nil, ks, &eDBDv)
+var srpJQ = f("ocid", &pString, nil, nil, ks, &erpJQ)
+var sLmM8 = f("shape", &pString, nil, nil, ks, &eLmM8)
+var sqY2u = f("storageCount", &pInteger, nil, nil, ki, &eqY2u)
+var sKBGj = f("storageServerVersion", &pString, nil, nil, ks, &eKBGj)
+var skfzB = f("createdAt", &pTimestamp, nil, &t2, kt, &ekfzB)
+var sCzVU = f("totalStorageSizeInGBs", &pInteger, nil, nil, ki, &eCzVU)
+var sbO4C = f("percentProgress", &pFloat, nil, nil, kf, &ebO4C)
+var saBPV = f("databaseServerType", &pString, nil, nil, ks, &eaBPV)
+var sPRHu = f("storageServerType", &pString, nil, nil, ks, &ePRHu)
+var sywAe = f("computeModel", &iO4yf, &mO4yf, nil, ke, &eywAe)
+var sySeG = f("exascaleConfiguration", &iMh4P, &mMh4P, nil, kT, &eySeG)
+var sEW37 = s(&iEW37, &mEW37, nil, kT, &eEW37)
+var sTtTA = f("cloudAutonomousVmClusters", &iIO9i, &mIO9i, nil, kL, &eTtTA)
+var sOsuO = f("cloudExadataInfrastructureDisplayName", &pString, nil, nil, ks, &eOsuO)
+var s2Rae = f("exadataStorageInTBs", &pDouble, nil, nil, kx, &e2Rae)
+var sn0xU = f("cloudExadataInfrastructureId", &i5NcX, nil, nil, ks, &en0xU)
+var s4zFs = f("localStorageInGBs", &pInteger, nil, nil, ki, &e4zFs)
+var seceL = f("memoryInGBs", &pInteger, nil, nil, ki, &eeceL)
+var sE3Gx = f("ocpus", &pInteger, nil, nil, ki, &eE3Gx)
+var sxJdv = s(&ixJdv, &mxJdv, nil, kT, &exJdv)
+var shefk = f("cloudVmClusterId", &ieUog, nil, nil, ks, &ehefk)
+var sB4oo = f("displayName", &pString, nil, nil, ks, &eB4oo)
+var sShm1 = f("status", &iG4rh, &mG4rh, nil, ke, &eShm1)
+var sx2UF = f("statusReason", &pString, nil, nil, ks, &ex2UF)
+var smwnF = f("cloudVmClusterArn", &pString, nil, nil, ks, &emwnF)
+var sqTrq = f("cloudExadataInfrastructureId", &pString, nil, nil, ks, &eqTrq)
+var soH5h = f("cloudExadataInfrastructureArn", &iL3Ec, nil, nil, ks, &eoH5h)
+var sJQY2 = f("exascaleDbStorageVaultId", &ieUog, nil, nil, ks, &eJQY2)
+var syTQ7 = f("exascaleDbStorageVaultArn", &iL3Ec, nil, nil, ks, &eyTQ7)
+var s4KQr = f("storageManagementType", &iniVe, &mniVe, nil, ke, &e4KQr)
+var sIp3z = f("vmFileSystemStorageType", &iMdHs, &mMdHs, nil, ke, &eIp3z)
+var sCFtf = f("vmBackupStorageType", &iMdHs, &mMdHs, nil, ke, &eCFtf)
+var sUHEF = f("fileSystemConfigurationDetails", &imwgE, &mmwgE, nil, kL, &eUHEF)
+var sGL5T = f("clusterName", &pString, nil, nil, ks, &eGL5T)
+var sTu31 = f("cpuCoreCount", &pInteger, nil, nil, ki, &eTu31)
+var sXguI = f("dataCollectionOptions", &iDYNv, &mDYNv, nil, kT, &eXguI)
+var saRsg = f("dataStorageSizeInTBs", &pDouble, nil, nil, kx, &eaRsg)
+var sliqI = f("dbNodeStorageSizeInGBs", &pInteger, nil, nil, ki, &eliqI)
+var snkaU = f("dbServers", &i8AwC, &m8AwC, nil, kL, &enkaU)
+var sLITu = f("diskRedundancy", &iS0ck, &mS0ck, nil, ke, &eLITu)
+var s9jta = f("giVersion", &pString, nil, nil, ks, &e9jta)
+var sT0Kb = f("hostname", &pString, nil, nil, ks, &eT0Kb)
+var sEKMw = f("iormConfigCache", &i4AsN, &m4AsN, nil, kT, &eEKMw)
+var sJNBx = f("isLocalBackupEnabled", &pBoolean, nil, nil, kz, &eJNBx)
+var sCLjA = f("isSparseDiskgroupEnabled", &pBoolean, nil, nil, kz, &eCLjA)
+var sCmWm = f("lastUpdateHistoryEntryId", &pString, nil, nil, ks, &eCmWm)
+var sxdwP = f("licenseModel", &iWky3, &mWky3, nil, ke, &exdwP)
+var sEnMh = f("listenerPort", &pInteger, nil, nil, ki, &eEnMh)
+var sizUH = f("memorySizeInGBs", &pInteger, nil, nil, ki, &eizUH)
+var sR6cs = f("nodeCount", &pInteger, nil, nil, ki, &eR6cs)
+var sml12 = f("ocid", &pString, nil, nil, ks, &eml12)
+var sEPpL = f("ociResourceAnchorName", &pString, nil, nil, ks, &eEPpL)
+var szhLK = f("ociUrl", &pString, nil, nil, ks, &ezhLK)
+var sULDk = f("domain", &pString, nil, nil, ks, &eULDk)
+var sxrVs = f("scanDnsName", &pString, nil, nil, ks, &exrVs)
+var s9YXN = f("scanDnsRecordId", &pString, nil, nil, ks, &e9YXN)
+var srQ9t = f("scanIpIds", &i8AwC, &m8AwC, nil, kL, &erQ9t)
+var scE05 = f("shape", &pString, nil, nil, ks, &ecE05)
+var sY7CQ = f("sshPublicKeys", &iagXf, &magXf, nil, kL, &eY7CQ)
+var sDNt2 = f("storageSizeInGBs", &pInteger, nil, nil, ki, &eDNt2)
+var s1MkI = f("systemVersion", &pString, nil, nil, ks, &e1MkI)
+var skED9 = f("createdAt", &pTimestamp, nil, &t2, kt, &ekED9)
+var sGmbc = f("timeZone", &pString, nil, nil, ks, &eGmbc)
+var sNgaG = f("vipIds", &i8AwC, &m8AwC, nil, kL, &eNgaG)
+var sCKxa = f("odbNetworkId", &i5NcX, nil, nil, ks, &eCKxa)
+var snfXW = f("odbNetworkArn", &iL3Ec, nil, nil, ks, &enfXW)
+var srRUf = f("percentProgress", &pFloat, nil, nil, kf, &erRUf)
+var sVBlz = f("computeModel", &iO4yf, &mO4yf, nil, ke, &eVBlz)
+var sqCjh = f("iamRoles", &isRMg, &msRMg, nil, kL, &eqCjh)
+var sAQ1r = s(&iAQ1r, &mAQ1r, nil, kL, &eAQ1r)
+var snh87 = f("member", &ih2xu, &mh2xu, nil, kT, &enh87)
+var sh2xu = s(&ih2xu, &mh2xu, nil, kT, &eh2xu)
+var sB5RQ = f("cloudVmClusterId", &ieUog, nil, nil, ks, &eB5RQ)
+var sWXG6 = f("displayName", &pString, nil, nil, ks, &eWXG6)
+var sem68 = f("status", &iG4rh, &mG4rh, nil, ke, &eem68)
+var sSk9D = f("statusReason", &pString, nil, nil, ks, &eSk9D)
+var svTTK = f("cloudVmClusterArn", &pString, nil, nil, ks, &evTTK)
+var sAS9o = f("cloudExadataInfrastructureId", &pString, nil, nil, ks, &eAS9o)
+var s034t = f("cloudExadataInfrastructureArn", &iL3Ec, nil, nil, ks, &e034t)
+var sZOLe = f("exascaleDbStorageVaultId", &ieUog, nil, nil, ks, &eZOLe)
+var sAOhN = f("exascaleDbStorageVaultArn", &iL3Ec, nil, nil, ks, &eAOhN)
+var sqTlh = f("storageManagementType", &iniVe, &mniVe, nil, ke, &eqTlh)
+var sgNR0 = f("vmFileSystemStorageType", &iMdHs, &mMdHs, nil, ke, &egNR0)
+var skj0C = f("vmBackupStorageType", &iMdHs, &mMdHs, nil, ke, &ekj0C)
+var sdNGR = f("fileSystemConfigurationDetails", &imwgE, &mmwgE, nil, kL, &edNGR)
+var sAdTW = f("clusterName", &pString, nil, nil, ks, &eAdTW)
+var sILcI = f("cpuCoreCount", &pInteger, nil, nil, ki, &eILcI)
+var s78Co = f("dataCollectionOptions", &iDYNv, &mDYNv, nil, kT, &e78Co)
+var saJpK = f("dataStorageSizeInTBs", &pDouble, nil, nil, kx, &eaJpK)
+var sldlo = f("dbNodeStorageSizeInGBs", &pInteger, nil, nil, ki, &eldlo)
+var s8CR3 = f("dbServers", &i8AwC, &m8AwC, nil, kL, &e8CR3)
+var sMX7Z = f("diskRedundancy", &iS0ck, &mS0ck, nil, ke, &eMX7Z)
+var sMW4d = f("giVersion", &pString, nil, nil, ks, &eMW4d)
+var s2yZV = f("hostname", &pString, nil, nil, ks, &e2yZV)
+var ssByJ = f("iormConfigCache", &i4AsN, &m4AsN, nil, kT, &esByJ)
+var sk4kA = f("isLocalBackupEnabled", &pBoolean, nil, nil, kz, &ek4kA)
+var s9Gwp = f("isSparseDiskgroupEnabled", &pBoolean, nil, nil, kz, &e9Gwp)
+var skvVI = f("lastUpdateHistoryEntryId", &pString, nil, nil, ks, &ekvVI)
+var sihoO = f("licenseModel", &iWky3, &mWky3, nil, ke, &eihoO)
+var svTna = f("listenerPort", &pInteger, nil, nil, ki, &evTna)
+var sbONY = f("memorySizeInGBs", &pInteger, nil, nil, ki, &ebONY)
+var s7aSR = f("nodeCount", &pInteger, nil, nil, ki, &e7aSR)
+var s0RUf = f("ocid", &pString, nil, nil, ks, &e0RUf)
+var sDrF8 = f("ociResourceAnchorName", &pString, nil, nil, ks, &eDrF8)
+var sT5Yh = f("ociUrl", &pString, nil, nil, ks, &eT5Yh)
+var sYuKX = f("domain", &pString, nil, nil, ks, &eYuKX)
+var s9Btv = f("scanDnsName", &pString, nil, nil, ks, &e9Btv)
+var seWeW = f("scanDnsRecordId", &pString, nil, nil, ks, &eeWeW)
+var sLXBW = f("scanIpIds", &i8AwC, &m8AwC, nil, kL, &eLXBW)
+var s8VPq = f("shape", &pString, nil, nil, ks, &e8VPq)
+var sn0w1 = f("sshPublicKeys", &iagXf, &magXf, nil, kL, &en0w1)
+var s1I4h = f("storageSizeInGBs", &pInteger, nil, nil, ki, &e1I4h)
+var svbBp = f("systemVersion", &pString, nil, nil, ks, &evbBp)
+var ssx8U = f("createdAt", &pTimestamp, nil, &t2, kt, &esx8U)
+var s1Kun = f("timeZone", &pString, nil, nil, ks, &e1Kun)
+var s4CxD = f("vipIds", &i8AwC, &m8AwC, nil, kL, &e4CxD)
+var ssqYP = f("odbNetworkId", &i5NcX, nil, nil, ks, &esqYP)
+var spjJz = f("odbNetworkArn", &iL3Ec, nil, nil, ks, &epjJz)
+var s2tYS = f("percentProgress", &pFloat, nil, nil, kf, &e2tYS)
+var sJ43M = f("computeModel", &iO4yf, &mO4yf, nil, ke, &eJ43M)
+var swcRW = f("iamRoles", &isRMg, &msRMg, nil, kL, &ewcRW)
+var spQ6x = s(&ipQ6x, nil, nil, ks, &epQ6x)
+var sO4yf = s(&iO4yf, &mO4yf, nil, ke, &eO4yf)
+var sFDbr = f("ECPU", &pUnit, nil, nil, kT, &eFDbr)
+var seLqW = f("OCPU", &pUnit, nil, nil, kT, &eeLqW)
+var srXRE = s(&irXRE, &mrXRE, &t4, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &pString, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &pString, nil, nil, ks, &erLQn)
+var sRgPk = s(&iRgPk, &mRgPk, nil, kT, &eRgPk)
+var sbXY1 = f("sourceAutonomousDatabaseArn", &ic9eP, nil, nil, ks, &ebXY1)
+var s9f7M = s(&i9f7M, &m9f7M, nil, kT, &e9f7M)
+var sHnIy = f("sourceAutonomousDatabaseArn", &ic9eP, nil, nil, ks, &eHnIy)
+var shDRC = f("remoteDisasterRecoveryType", &iYeCg, &mYeCg, nil, ke, &ehDRC)
+var sApnE = f("isReplicateAutomaticBackups", &pBoolean, nil, nil, kz, &eApnE)
+var swMWU = s(&iwMWU, &mwMWU, nil, kT, &ewMWU)
+var syG55 = f("region", &pString, nil, nil, ks, &eyG55)
+var sa7HQ = f("ipv4Addresses", &i8AwC, &m8AwC, nil, kL, &ea7HQ)
+var sYLt0 = f("status", &iyubG, &myubG, nil, ke, &eYLt0)
+var s3sVS = s(&i3sVS, &m3sVS, nil, kL, &e3sVS)
+var s3cil = f("member", &iwMWU, &mwMWU, nil, kT, &e3cil)
+var se4hj = s(&ie4hj, &me4hj, nil, kT, &ee4hj)
+var s5txF = f("email", &ioSOf, nil, &t5, ks, &e5txF)
+var sOEC0 = s(&iOEC0, &mOEC0, nil, kL, &eOEC0)
+var sYf6F = f("member", &ie4hj, &me4hj, nil, kT, &eYf6F)
+var svlHM = s(&ivlHM, &mvlHM, nil, kT, &evlHM)
+var sDzDn = f("iamRoleArn", &iRsV6, nil, nil, ks, &eDzDn)
+var sImCY = f("secretId", &iKR9C, nil, nil, ks, &eImCY)
+var szE2U = f("externalIdType", &i3BH2, &m3BH2, nil, ke, &ezE2U)
+var sXyLQ = s(&iXyLQ, &mXyLQ, nil, kT, &eXyLQ)
+var sWXIP = f("secretId", &iKR9C, nil, nil, ks, &eWXIP)
+var sOapS = f("iamRoleArn", &iRsV6, nil, nil, ks, &eOapS)
+var s1dY2 = f("externalIdType", &i3BH2, &m3BH2, nil, ke, &e1dY2)
+var s51xR = s(&i51xR, &m51xR, nil, kT, &e51xR)
+var sABJW = f("sourceAutonomousDatabaseId", &i5NcX, nil, nil, ks, &eABJW)
+var sRwYZ = f("cloneType", &iNXIy, &mNXIy, nil, ke, &eRwYZ)
+var sgMZL = s(&igMZL, &mgMZL, nil, kM, &egMZL)
+var sdqvS = f("key", &pString, nil, nil, ks, &edqvS)
+var s5HgX = f("value", &pString, nil, nil, ks, &e5HgX)
+var sgoJ5 = s(&igoJ5, &mgoJ5, nil, kT, &egoJ5)
+var s6moS = f("consumerGroup", &pString, nil, nil, ks, &e6moS)
+var scLBN = f("displayName", &pString, nil, nil, ks, &ecLBN)
+var sQg6M = f("hostFormat", &pString, nil, nil, ks, &eQg6M)
+var stnvx = f("isRegional", &pBoolean, nil, nil, kz, &etnvx)
+var s9tvU = f("protocol", &pString, nil, nil, ks, &e9tvU)
+var sM8zl = f("sessionMode", &pString, nil, nil, ks, &eM8zl)
+var srlQn = f("syntaxFormat", &pString, nil, nil, ks, &erlQn)
+var sntCM = f("tlsAuthentication", &pString, nil, nil, ks, &entCM)
+var s9vjY = f("value", &pString, nil, nil, ks, &e9vjY)
+var sMvVg = s(&iMvVg, &mMvVg, nil, kL, &eMvVg)
+var s24Mc = f("member", &igoJ5, &mgoJ5, nil, kT, &e24Mc)
+var sOlfg = s(&iOlfg, &mOlfg, nil, ke, &eOlfg)
+var s7fsL = f("STANDARD_EDITION", &pUnit, nil, nil, kT, &e7fsL)
+var sHoYT = f("ENTERPRISE_EDITION", &pUnit, nil, nil, kT, &eHoYT)
+var sPCAJ = s(&iPCAJ, &mPCAJ, nil, ke, &ePCAJ)
+var s1irI = f("ENABLING", &pUnit, nil, nil, kT, &e1irI)
+var smnlt = f("ENABLED", &pUnit, nil, nil, kT, &emnlt)
+var sgwLf = f("DISABLING", &pUnit, nil, nil, kT, &egwLf)
+var szL9z = f("NOT_ENABLED", &pUnit, nil, nil, kT, &ezL9z)
+var sH7Wv = f("FAILED_ENABLING", &pUnit, nil, nil, kT, &eH7Wv)
+var sCl6v = f("FAILED_DISABLING", &pUnit, nil, nil, kT, &eCl6v)
+var srmqi = s(&irmqi, &mrmqi, nil, kT, &ermqi)
+var sd0DS = f("availabilityDomain", &pString, nil, nil, ks, &ed0DS)
+var smHGb = f("lagTimeInSeconds", &pInteger, nil, nil, ki, &emHGb)
+var szzhL = f("status", &ia3kJ, &ma3kJ, nil, ke, &ezzhL)
+var sKljQ = f("statusReason", &pString, nil, nil, ks, &eKljQ)
+var sp8JY = f("maintenanceTargetComponent", &pString, nil, nil, ks, &ep8JY)
+var sn3Uy = f("timeDataGuardRoleChanged", &pTimestamp, nil, &t2, kt, &en3Uy)
+var sGLzf = f("timeDisasterRecoveryRoleChanged", &pTimestamp, nil, &t2, kt, &eGLzf)
+var sXJDq = f("timeMaintenanceBegin", &pTimestamp, nil, &t2, kt, &eXJDq)
+var sxES4 = f("timeMaintenanceEnd", &pTimestamp, nil, &t2, kt, &exES4)
+var stjVT = s(&itjVT, &mtjVT, nil, kT, &etjVT)
+var s3qbf = f("isEnabled", &pBoolean, nil, nil, kz, &e3qbf)
+var s5jVj = f("name", &pString, nil, nil, ks, &e5jVj)
+var sq3xW = f("computeCount", &pDouble, nil, nil, kx, &eq3xW)
+var smJtl = f("maxIdleTimeInMinutes", &pInteger, nil, nil, ki, &emJtl)
+var sB43F = s(&iB43F, &mB43F, nil, kL, &eB43F)
+var suWJr = f("member", &itjVT, &mtjVT, nil, kT, &euWJr)
+var srLFF = s(&irLFF, &mrLFF, nil, ke, &erLFF)
+var sLq3q = f("REGULAR", &pUnit, nil, nil, kT, &eLq3q)
+var sRXHx = f("CLONE", &pUnit, nil, nil, kT, &eRXHx)
+var sDYNv = s(&iDYNv, &mDYNv, nil, kT, &eDYNv)
+var sC2eJ = f("isDiagnosticsEventsEnabled", &pBoolean, nil, nil, kz, &eC2eJ)
+var slcBU = f("isHealthMonitoringEnabled", &pBoolean, nil, nil, kz, &elcBU)
+var seRAx = f("isIncidentLogsEnabled", &pBoolean, nil, nil, kz, &eeRAx)
+var sCfrs = s(&iCfrs, &mCfrs, nil, ke, &eCfrs)
+var svpkR = f("PRIMARY", &pUnit, nil, nil, kT, &evpkR)
+var s6rF8 = f("STANDBY", &pUnit, nil, nil, kT, &e6rF8)
+var sZQwF = f("DISABLED_STANDBY", &pUnit, nil, nil, kT, &eZQwF)
+var sTbXI = f("BACKUP_COPY", &pUnit, nil, nil, kT, &eTbXI)
+var sR6IJ = f("SNAPSHOT_STANDBY", &pUnit, nil, nil, kT, &eR6IJ)
+var sBiHq = s(&iBiHq, &mBiHq, nil, ke, &eBiHq)
+var sLAz5 = f("REGISTERING", &pUnit, nil, nil, kT, &eLAz5)
+var sXgy2 = f("REGISTERED", &pUnit, nil, nil, kT, &eXgy2)
+var s3w9M = f("DEREGISTERING", &pUnit, nil, nil, kT, &e3w9M)
+var sHL5P = f("NOT_REGISTERED", &pUnit, nil, nil, kT, &eHL5P)
+var sgxTU = f("FAILED", &pUnit, nil, nil, kT, &egxTU)
+var sm5JB = s(&im5JB, &mm5JB, nil, kT, &em5JB)
+var sgbSU = f("name", &iur5b, &mur5b, nil, ke, &egbSU)
+var sur5b = s(&iur5b, &mur5b, nil, ke, &eur5b)
+var sqpUP = f("MONDAY", &pUnit, nil, nil, kT, &eqpUP)
+var sna0J = f("TUESDAY", &pUnit, nil, nil, kT, &ena0J)
+var sWIm1 = f("WEDNESDAY", &pUnit, nil, nil, kT, &eWIm1)
+var sysvJ = f("THURSDAY", &pUnit, nil, nil, kT, &eysvJ)
+var sbReW = f("FRIDAY", &pUnit, nil, nil, kT, &ebReW)
+var sUIwd = f("SATURDAY", &pUnit, nil, nil, kT, &eUIwd)
+var sr4SH = f("SUNDAY", &pUnit, nil, nil, kT, &er4SH)
+var s7jDs = s(&i7jDs, &m7jDs, nil, kL, &e7jDs)
+var sSoAZ = f("member", &im5JB, &mm5JB, nil, kT, &eSoAZ)
+var sHHS2 = s(&iHHS2, &mHHS2, nil, kT, &eHHS2)
+var sv3eI = f("dbName", &pString, nil, nil, ks, &ev3eI)
+var shCSk = f("flashCacheLimit", &pString, nil, nil, ks, &ehCSk)
+var si74m = f("share", &pInteger, nil, nil, ki, &ei74m)
+var s3qDW = s(&i3qDW, &m3qDW, nil, kL, &e3qDW)
+var sOZfv = f("member", &iHHS2, &mHHS2, nil, kT, &eOZfv)
+var sT5pV = s(&iT5pV, &mT5pV, nil, kT, &eT5pV)
+var sWOdA = f("dbNodeId", &ieUog, nil, nil, ks, &eWOdA)
+var s16cp = f("dbNodeArn", &iL3Ec, nil, nil, ks, &e16cp)
+var swTKp = f("status", &i2ZaF, &m2ZaF, nil, ke, &ewTKp)
+var sDzti = f("statusReason", &pString, nil, nil, ks, &eDzti)
+var s4A9E = f("additionalDetails", &pString, nil, nil, ks, &e4A9E)
+var sl0AU = f("backupIpId", &pString, nil, nil, ks, &el0AU)
+var s6uHS = f("backupVnic2Id", &pString, nil, nil, ks, &e6uHS)
+var sdbKj = f("backupVnicId", &pString, nil, nil, ks, &edbKj)
+var saZXC = f("cpuCoreCount", &pInteger, nil, nil, ki, &eaZXC)
+var snPwI = f("dbNodeStorageSizeInGBs", &pInteger, nil, nil, ki, &enPwI)
+var ssCsw = f("dbServerId", &ieUog, nil, nil, ks, &esCsw)
+var ssEXR = f("dbSystemId", &pString, nil, nil, ks, &esEXR)
+var s8p6P = f("faultDomain", &pString, nil, nil, ks, &e8p6P)
+var sKnIj = f("hostIpId", &pString, nil, nil, ks, &eKnIj)
+var s0nrd = f("hostname", &pString, nil, nil, ks, &e0nrd)
+var s0dqN = f("ocid", &pString, nil, nil, ks, &e0dqN)
+var spNF3 = f("ociResourceAnchorName", &pString, nil, nil, ks, &epNF3)
+var s7C6e = f("maintenanceType", &i8Biy, &m8Biy, nil, ke, &e7C6e)
+var s13TX = f("memorySizeInGBs", &pInteger, nil, nil, ki, &e13TX)
+var sB7z8 = f("softwareStorageSizeInGB", &pInteger, nil, nil, ki, &eB7z8)
+var sTKH3 = f("createdAt", &pTimestamp, nil, &t2, kt, &eTKH3)
+var soSQ0 = f("timeMaintenanceWindowEnd", &pString, nil, nil, ks, &eoSQ0)
+var syKYU = f("timeMaintenanceWindowStart", &pString, nil, nil, ks, &eyKYU)
+var s6AKr = f("totalCpuCoreCount", &pInteger, nil, nil, ki, &e6AKr)
+var sTsjs = f("vnic2Id", &pString, nil, nil, ks, &eTsjs)
+var sp3gD = f("vnicId", &pString, nil, nil, ks, &ep3gD)
+var shjnY = f("privateIpAddress", &pString, nil, nil, ks, &ehjnY)
+var sBCI5 = f("floatingIpAddress", &pString, nil, nil, ks, &eBCI5)
+var s1UXB = s(&i1UXB, &m1UXB, nil, kL, &e1UXB)
+var si2jE = f("member", &ibPok, &mbPok, nil, kT, &ei2jE)
+var s8Biy = s(&i8Biy, &m8Biy, nil, ke, &e8Biy)
+var sJjxf = f("VMDB_REBOOT_MIGRATION", &pUnit, nil, nil, kT, &eJjxf)
+var s2ZaF = s(&i2ZaF, &m2ZaF, nil, ke, &e2ZaF)
+var sg8um = f("AVAILABLE", &pUnit, nil, nil, kT, &eg8um)
+var sOITj = f("FAILED", &pUnit, nil, nil, kT, &eOITj)
+var sNR6T = f("PROVISIONING", &pUnit, nil, nil, kT, &eNR6T)
+var sWl2w = f("TERMINATED", &pUnit, nil, nil, kT, &eWl2w)
+var sMefk = f("TERMINATING", &pUnit, nil, nil, kT, &eMefk)
+var sAwzj = f("UPDATING", &pUnit, nil, nil, kT, &eAwzj)
+var sVFWo = f("STOPPING", &pUnit, nil, nil, kT, &eVFWo)
+var sHLRA = f("STOPPED", &pUnit, nil, nil, kT, &eHLRA)
+var sXWN8 = f("STARTING", &pUnit, nil, nil, kT, &eXWN8)
+var sbPok = s(&ibPok, &mbPok, nil, kT, &ebPok)
+var sg4TM = f("dbNodeId", &ieUog, nil, nil, ks, &eg4TM)
+var sd70d = f("dbNodeArn", &iL3Ec, nil, nil, ks, &ed70d)
+var sNpSB = f("status", &i2ZaF, &m2ZaF, nil, ke, &eNpSB)
+var s39ez = f("statusReason", &pString, nil, nil, ks, &e39ez)
+var sFDQx = f("additionalDetails", &pString, nil, nil, ks, &eFDQx)
+var snCPb = f("backupIpId", &pString, nil, nil, ks, &enCPb)
+var sV1QZ = f("backupVnic2Id", &pString, nil, nil, ks, &eV1QZ)
+var sqQMf = f("backupVnicId", &pString, nil, nil, ks, &eqQMf)
+var socbU = f("cpuCoreCount", &pInteger, nil, nil, ki, &eocbU)
+var sMKAl = f("dbNodeStorageSizeInGBs", &pInteger, nil, nil, ki, &eMKAl)
+var sDIAt = f("dbServerId", &ieUog, nil, nil, ks, &eDIAt)
+var sxs9w = f("dbSystemId", &pString, nil, nil, ks, &exs9w)
+var sXxkY = f("faultDomain", &pString, nil, nil, ks, &eXxkY)
+var sSVSl = f("hostIpId", &pString, nil, nil, ks, &eSVSl)
+var sIDAj = f("hostname", &pString, nil, nil, ks, &eIDAj)
+var smead = f("ocid", &pString, nil, nil, ks, &emead)
+var srRp8 = f("ociResourceAnchorName", &pString, nil, nil, ks, &erRp8)
+var ssmCt = f("maintenanceType", &i8Biy, &m8Biy, nil, ke, &esmCt)
+var shFmR = f("memorySizeInGBs", &pInteger, nil, nil, ki, &ehFmR)
+var sFSw5 = f("softwareStorageSizeInGB", &pInteger, nil, nil, ki, &eFSw5)
+var syiHh = f("createdAt", &pTimestamp, nil, &t2, kt, &eyiHh)
+var suXVj = f("timeMaintenanceWindowEnd", &pString, nil, nil, ks, &euXVj)
+var sPpte = f("timeMaintenanceWindowStart", &pString, nil, nil, ks, &ePpte)
+var sM9mb = f("totalCpuCoreCount", &pInteger, nil, nil, ki, &eM9mb)
+var siN4a = f("vnic2Id", &pString, nil, nil, ks, &eiN4a)
+var sGYdL = f("vnicId", &pString, nil, nil, ks, &eGYdL)
+var snRw2 = s(&inRw2, &mnRw2, nil, kT, &enRw2)
+var syfcP = f("dbServerId", &ieUog, nil, nil, ks, &eyfcP)
+var szXUf = f("status", &iG4rh, &mG4rh, nil, ke, &ezXUf)
+var sA9o4 = f("statusReason", &pString, nil, nil, ks, &eA9o4)
+var sJSGO = f("cpuCoreCount", &pInteger, nil, nil, ki, &eJSGO)
+var sCpdA = f("dbNodeStorageSizeInGBs", &pInteger, nil, nil, ki, &eCpdA)
+var s9vKG = f("dbServerPatchingDetails", &iCVWH, &mCVWH, nil, kT, &e9vKG)
+var sZut9 = f("displayName", &pString, nil, nil, ks, &eZut9)
+var sk0Yh = f("exadataInfrastructureId", &pString, nil, nil, ks, &ek0Yh)
+var sIUbm = f("ocid", &pString, nil, nil, ks, &eIUbm)
+var sdEUg = f("ociResourceAnchorName", &pString, nil, nil, ks, &edEUg)
+var srPJb = f("maxCpuCount", &pInteger, nil, nil, ki, &erPJb)
+var sUdld = f("maxDbNodeStorageInGBs", &pInteger, nil, nil, ki, &eUdld)
+var sJkod = f("maxMemoryInGBs", &pInteger, nil, nil, ki, &eJkod)
+var sURsA = f("memorySizeInGBs", &pInteger, nil, nil, ki, &eURsA)
+var s01Fi = f("shape", &pString, nil, nil, ks, &e01Fi)
+var s4fBF = f("createdAt", &pTimestamp, nil, &t2, kt, &e4fBF)
+var s51tX = f("vmClusterIds", &i8AwC, &m8AwC, nil, kL, &e51tX)
+var serbZ = f("computeModel", &iO4yf, &mO4yf, nil, ke, &eerbZ)
+var sOg5Q = f("autonomousVmClusterIds", &i8AwC, &m8AwC, nil, kL, &eOg5Q)
+var sNtRX = f("autonomousVirtualMachineIds", &i8AwC, &m8AwC, nil, kL, &eNtRX)
+var sQr8C = s(&iQr8C, &mQr8C, nil, kL, &eQr8C)
+var shtn3 = f("member", &ii9F4, &mi9F4, nil, kT, &ehtn3)
+var sCVWH = s(&iCVWH, &mCVWH, nil, kT, &eCVWH)
+var seFh3 = f("estimatedPatchDuration", &pInteger, nil, nil, ki, &eeFh3)
+var snxDY = f("patchingStatus", &iljKj, &mljKj, nil, ke, &enxDY)
+var sNvsS = f("timePatchingEnded", &pString, nil, nil, ks, &eNvsS)
+var sfBou = f("timePatchingStarted", &pString, nil, nil, ks, &efBou)
+var sljKj = s(&iljKj, &mljKj, nil, ke, &eljKj)
+var srMdx = f("COMPLETE", &pUnit, nil, nil, kT, &erMdx)
+var soaPt = f("FAILED", &pUnit, nil, nil, kT, &eoaPt)
+var saAs0 = f("MAINTENANCE_IN_PROGRESS", &pUnit, nil, nil, kT, &eaAs0)
+var sJD41 = f("SCHEDULED", &pUnit, nil, nil, kT, &eJD41)
+var si9F4 = s(&ii9F4, &mi9F4, nil, kT, &ei9F4)
+var sd8W2 = f("dbServerId", &ieUog, nil, nil, ks, &ed8W2)
+var swPHg = f("status", &iG4rh, &mG4rh, nil, ke, &ewPHg)
+var s1s0u = f("statusReason", &pString, nil, nil, ks, &e1s0u)
+var s6xaL = f("cpuCoreCount", &pInteger, nil, nil, ki, &e6xaL)
+var sma7b = f("dbNodeStorageSizeInGBs", &pInteger, nil, nil, ki, &ema7b)
+var sdEEU = f("dbServerPatchingDetails", &iCVWH, &mCVWH, nil, kT, &edEEU)
+var s1RvZ = f("displayName", &pString, nil, nil, ks, &e1RvZ)
+var s8ZqO = f("exadataInfrastructureId", &pString, nil, nil, ks, &e8ZqO)
+var siSbw = f("ocid", &pString, nil, nil, ks, &eiSbw)
+var s4HOq = f("ociResourceAnchorName", &pString, nil, nil, ks, &e4HOq)
+var sncvD = f("maxCpuCount", &pInteger, nil, nil, ki, &encvD)
+var sbHeV = f("maxDbNodeStorageInGBs", &pInteger, nil, nil, ki, &ebHeV)
+var srSSn = f("maxMemoryInGBs", &pInteger, nil, nil, ki, &erSSn)
+var sO1de = f("memorySizeInGBs", &pInteger, nil, nil, ki, &eO1de)
+var sxVnM = f("shape", &pString, nil, nil, ks, &exVnM)
+var safdb = f("createdAt", &pTimestamp, nil, &t2, kt, &eafdb)
+var snkFT = f("vmClusterIds", &i8AwC, &m8AwC, nil, kL, &enkFT)
+var sBV0P = f("computeModel", &iO4yf, &mO4yf, nil, ke, &eBV0P)
+var sf30h = f("autonomousVmClusterIds", &i8AwC, &m8AwC, nil, kL, &ef30h)
+var sqdRe = f("autonomousVirtualMachineIds", &i8AwC, &m8AwC, nil, kL, &eqdRe)
+var sNpGV = s(&iNpGV, &mNpGV, nil, kL, &eNpGV)
+var soS9b = f("member", &iLe1B, &mLe1B, nil, kT, &eoS9b)
+var sLe1B = s(&iLe1B, &mLe1B, nil, kT, &eLe1B)
+var smQXK = f("availableCoreCount", &pInteger, nil, nil, ki, &emQXK)
+var sxkMw = f("availableCoreCountPerNode", &pInteger, nil, nil, ki, &exkMw)
+var sdeDd = f("availableDataStorageInTBs", &pInteger, nil, nil, ki, &edeDd)
+var saZCl = f("availableDataStoragePerServerInTBs", &pInteger, nil, nil, ki, &eaZCl)
+var sZl6Y = f("availableDbNodePerNodeInGBs", &pInteger, nil, nil, ki, &eZl6Y)
+var smACs = f("availableDbNodeStorageInGBs", &pInteger, nil, nil, ki, &emACs)
+var sxZiS = f("availableMemoryInGBs", &pInteger, nil, nil, ki, &exZiS)
+var sAJvL = f("availableMemoryPerNodeInGBs", &pInteger, nil, nil, ki, &eAJvL)
+var sSYAr = f("coreCountIncrement", &pInteger, nil, nil, ki, &eSYAr)
+var snI7x = f("maxStorageCount", &pInteger, nil, nil, ki, &enI7x)
+var smQcE = f("maximumNodeCount", &pInteger, nil, nil, ki, &emQcE)
+var shiM3 = f("minCoreCountPerNode", &pInteger, nil, nil, ki, &ehiM3)
+var s0mx8 = f("minDataStorageInTBs", &pInteger, nil, nil, ki, &e0mx8)
+var smHz4 = f("minDbNodeStoragePerNodeInGBs", &pInteger, nil, nil, ki, &emHz4)
+var sEbuh = f("minMemoryPerNodeInGBs", &pInteger, nil, nil, ki, &eEbuh)
+var sqrcp = f("minStorageCount", &pInteger, nil, nil, ki, &eqrcp)
+var ssDE1 = f("minimumCoreCount", &pInteger, nil, nil, ki, &esDE1)
+var sS8Dw = f("minimumNodeCount", &pInteger, nil, nil, ki, &eS8Dw)
+var sQXrs = f("runtimeMinimumCoreCount", &pInteger, nil, nil, ki, &eQXrs)
+var sxvrO = f("shapeFamily", &pString, nil, nil, ks, &exvrO)
+var s027l = f("shapeType", &itSRu, &mtSRu, nil, ke, &e027l)
+var sbp5Q = f("shapeAttributes", &ip3GK, &mp3GK, nil, kL, &ebp5Q)
+var sllro = f("name", &pString, nil, nil, ks, &ellro)
+var s6146 = f("computeModel", &iO4yf, &mO4yf, nil, ke, &e6146)
+var saiUZ = f("areServerTypesSupported", &pBoolean, nil, nil, kz, &eaiUZ)
+var sHrSY = s(&iHrSY, &mHrSY, nil, ke, &eHrSY)
+var sp24J = f("OLTP", &pUnit, nil, nil, kT, &ep24J)
+var sIO0K = f("AJD", &pUnit, nil, nil, kT, &eIO0K)
+var s0iD9 = f("APEX", &pUnit, nil, nil, kT, &e0iD9)
+var sSd06 = f("LH", &pUnit, nil, nil, kT, &eSd06)
+var sOTbI = s(&iOTbI, &mOTbI, nil, kT, &eOTbI)
+var sW6T9 = f("disasterRecoveryType", &iYeCg, &mYeCg, nil, ke, &eW6T9)
+var sX4za = f("isReplicateAutomaticBackups", &pBoolean, nil, nil, kz, &eX4za)
+var sUkjR = f("isSnapshotStandby", &pBoolean, nil, nil, kz, &eUkjR)
+var sFQOd = f("timeSnapshotStandbyEnabledTill", &pTimestamp, nil, &t2, kt, &eFQOd)
+var sYeCg = s(&iYeCg, &mYeCg, nil, ke, &eYeCg)
+var shkni = f("ADG", &pUnit, nil, nil, kT, &ehkni)
+var sJ7zR = f("BACKUP_BASED", &pUnit, nil, nil, kT, &eJ7zR)
+var sS0ck = s(&iS0ck, &mS0ck, nil, ke, &eS0ck)
+var siWNH = f("HIGH", &pUnit, nil, nil, kT, &eiWNH)
+var slt1L = f("NORMAL", &pUnit, nil, nil, kT, &elt1L)
+var sGV6C = s(&iGV6C, &mGV6C, nil, kU, &eGV6C)
+var sak8y = f("awsEncryptionKey", &iEXZK, &mEXZK, nil, kT, &eak8y)
+var sOF4s = f("ociEncryptionKey", &iLtGj, &mLtGj, nil, kT, &eOF4s)
+var szsFa = f("okvEncryptionKey", &ixBaj, &mxBaj, nil, kT, &ezsFa)
+var syI5u = s(&iyI5u, &myI5u, nil, kU, &eyI5u)
+var sbPb0 = f("awsEncryptionKey", &iMrIu, &mMrIu, nil, kT, &ebPb0)
+var soATP = s(&ioATP, &moATP, nil, ke, &eoATP)
+var s5gaV = f("ORACLE_MANAGED", &pUnit, nil, nil, kT, &e5gaV)
+var sk8oW = f("AWS_KMS", &pUnit, nil, nil, kT, &ek8oW)
+var sKyKH = f("OKV", &pUnit, nil, nil, kT, &eKyKH)
+var sk9IH = f("OCI", &pUnit, nil, nil, kT, &ek9IH)
+var stnKq = s(&itnKq, &mtnKq, nil, ke, &etnKq)
+var sKTFK = f("ORACLE_MANAGED", &pUnit, nil, nil, kT, &eKTFK)
+var sMAVu = f("AWS_KMS", &pUnit, nil, nil, kT, &eMAVu)
+var sKzLV = s(&iKzLV, &mKzLV, nil, kT, &eKzLV)
+var shj3f = f("encryptionKeyProvider", &ioATP, &moATP, nil, ke, &ehj3f)
+var sHOIR = f("encryptionKeyConfiguration", &iGV6C, &mGV6C, nil, kU, &eHOIR)
+var s4AsN = s(&i4AsN, &m4AsN, nil, kT, &e4AsN)
+var s7Sjb = f("dbPlans", &i3qDW, &m3qDW, nil, kL, &e7Sjb)
+var sYcyk = f("lifecycleDetails", &pString, nil, nil, ks, &eYcyk)
+var siEol = f("lifecycleState", &iIuFG, &mIuFG, nil, ke, &eiEol)
+var shXBh = f("objective", &iFfBr, &mFfBr, nil, ke, &ehXBh)
+var s01cL = s(&i01cL, &m01cL, nil, kT, &e01cL)
+var sAjBM = f("exadbVmClusterId", &i5NcX, nil, nil, ks, &eAjBM)
+var s06Ts = f("clusterName", &ipQ6x, nil, nil, ks, &e06Ts)
+var s0SWU = f("createdAt", &pTimestamp, nil, &t2, kt, &e0SWU)
+var skb7e = f("dataCollectionOptions", &iDYNv, &mDYNv, nil, kT, &ekb7e)
+var siNiz = f("displayName", &iJeZG, nil, nil, ks, &eiNiz)
+var s6Fxw = f("domain", &pString, nil, nil, ks, &e6Fxw)
+var saAy6 = f("enabledEcpuCount", &pInteger, nil, nil, ki, &eaAy6)
+var se2q4 = f("exadbVmClusterArn", &iL3Ec, nil, nil, ks, &ee2q4)
+var syMqt = f("exascaleDbStorageVaultArn", &iL3Ec, nil, nil, ks, &eyMqt)
+var s4foj = f("exascaleDbStorageVaultId", &i5NcX, nil, nil, ks, &e4foj)
+var sUNbE = f("giVersion", &pString, nil, nil, ks, &eUNbE)
+var szZdA = f("gridImageId", &pString, nil, nil, ks, &ezZdA)
+var smvbI = f("gridImageType", &i33uf, &m33uf, nil, ke, &emvbI)
+var sR7o1 = f("hostname", &i55xb, nil, nil, ks, &eR7o1)
+var slGI1 = f("iamRoles", &isRMg, &msRMg, nil, kL, &elGI1)
+var sY07q = f("iormConfigCache", &i4AsN, &m4AsN, nil, kT, &eY07q)
+var sTb0V = f("lastUpdateHistoryEntryId", &pString, nil, nil, ks, &eTb0V)
+var st7D6 = f("licenseModel", &iWky3, &mWky3, nil, ke, &et7D6)
+var sB98G = f("listenerPort", &pInteger, nil, nil, ki, &eB98G)
+var sVdhY = f("memorySizeInGBs", &pInteger, nil, nil, ki, &eVdhY)
+var sOj55 = f("nodeCount", &pInteger, nil, nil, ki, &eOj55)
+var s5IVj = f("ocid", &pString, nil, nil, ks, &e5IVj)
+var sXPOm = f("ociResourceAnchorName", &pString, nil, nil, ks, &eXPOm)
+var s5v57 = f("ociUrl", &pString, nil, nil, ks, &e5v57)
+var sJ37r = f("odbNetworkArn", &iL3Ec, nil, nil, ks, &eJ37r)
+var scZvq = f("odbNetworkId", &i5NcX, nil, nil, ks, &ecZvq)
+var sjyi7 = f("percentProgress", &pFloat, nil, nil, kf, &ejyi7)
+var sRVDM = f("scanDnsName", &pString, nil, nil, ks, &eRVDM)
+var sir61 = f("scanDnsRecordId", &pString, nil, nil, ks, &eir61)
+var sJQ5U = f("scanIpIds", &i8AwC, &m8AwC, nil, kL, &eJQ5U)
+var suzqy = f("scanListenerPortTcp", &pInteger, nil, nil, ki, &euzqy)
+var ssdC9 = f("scanListenerPortTcpSsl", &pInteger, nil, nil, ki, &esdC9)
+var s2vMt = f("shape", &pString, nil, nil, ks, &e2vMt)
+var sibxz = f("shapeAttribute", &il8Mx, &ml8Mx, nil, ke, &eibxz)
+var s3Dxh = f("snapshotFileSystemStorage", &irQR5, &mrQR5, nil, kT, &e3Dxh)
+var scJaH = f("sshPublicKeys", &i8AwC, &m8AwC, nil, kL, &ecJaH)
+var sTpk0 = f("status", &iG4rh, &mG4rh, nil, ke, &eTpk0)
+var sifR0 = f("statusReason", &pString, nil, nil, ks, &eifR0)
+var sXAUV = f("systemVersion", &pString, nil, nil, ks, &eXAUV)
+var sJ9mE = f("timeZone", &pString, nil, nil, ks, &eJ9mE)
+var s0TFo = f("totalEcpuCount", &pInteger, nil, nil, ki, &e0TFo)
+var seJOF = f("totalFileSystemStorage", &irQR5, &mrQR5, nil, kT, &eeJOF)
+var sXYTS = f("vipIds", &i8AwC, &m8AwC, nil, kL, &eXYTS)
+var sjM9j = f("vmFileSystemStorage", &irQR5, &mrQR5, nil, kT, &ejM9j)
+var shaOD = s(&ihaOD, &mhaOD, nil, kL, &ehaOD)
+var sMlx6 = f("member", &ix1Yw, &mx1Yw, nil, kT, &eMlx6)
+var srQR5 = s(&irQR5, &mrQR5, nil, kT, &erQR5)
+var sIfr7 = f("totalSizeInGBs", &pInteger, nil, nil, ki, &eIfr7)
+var sx1Yw = s(&ix1Yw, &mx1Yw, nil, kT, &ex1Yw)
+var s6PbX = f("exadbVmClusterId", &i5NcX, nil, nil, ks, &e6PbX)
+var szLdc = f("clusterName", &ipQ6x, nil, nil, ks, &ezLdc)
+var skg20 = f("createdAt", &pTimestamp, nil, &t2, kt, &ekg20)
+var sWrmY = f("dataCollectionOptions", &iDYNv, &mDYNv, nil, kT, &eWrmY)
+var spzhG = f("displayName", &iJeZG, nil, nil, ks, &epzhG)
+var sQkv7 = f("domain", &pString, nil, nil, ks, &eQkv7)
+var sQAJn = f("enabledEcpuCount", &pInteger, nil, nil, ki, &eQAJn)
+var svSq2 = f("exadbVmClusterArn", &iL3Ec, nil, nil, ks, &evSq2)
+var sdrO3 = f("exascaleDbStorageVaultArn", &iL3Ec, nil, nil, ks, &edrO3)
+var s0rHb = f("exascaleDbStorageVaultId", &i5NcX, nil, nil, ks, &e0rHb)
+var scoHo = f("giVersion", &pString, nil, nil, ks, &ecoHo)
+var sFy2f = f("gridImageId", &pString, nil, nil, ks, &eFy2f)
+var srOsP = f("gridImageType", &i33uf, &m33uf, nil, ke, &erOsP)
+var sbqRW = f("hostname", &i55xb, nil, nil, ks, &ebqRW)
+var saiZy = f("iamRoles", &isRMg, &msRMg, nil, kL, &eaiZy)
+var saNUO = f("iormConfigCache", &i4AsN, &m4AsN, nil, kT, &eaNUO)
+var s55sv = f("lastUpdateHistoryEntryId", &pString, nil, nil, ks, &e55sv)
+var sc5Cm = f("licenseModel", &iWky3, &mWky3, nil, ke, &ec5Cm)
+var s3LBP = f("listenerPort", &pInteger, nil, nil, ki, &e3LBP)
+var sMGGN = f("memorySizeInGBs", &pInteger, nil, nil, ki, &eMGGN)
+var sG2KJ = f("nodeCount", &pInteger, nil, nil, ki, &eG2KJ)
+var szy62 = f("ocid", &pString, nil, nil, ks, &ezy62)
+var sL7Rt = f("ociResourceAnchorName", &pString, nil, nil, ks, &eL7Rt)
+var spBPI = f("ociUrl", &pString, nil, nil, ks, &epBPI)
+var sfIOv = f("odbNetworkArn", &iL3Ec, nil, nil, ks, &efIOv)
+var suU6y = f("odbNetworkId", &i5NcX, nil, nil, ks, &euU6y)
+var s05SW = f("percentProgress", &pFloat, nil, nil, kf, &e05SW)
+var sH6w5 = f("scanDnsName", &pString, nil, nil, ks, &eH6w5)
+var sb8H4 = f("scanDnsRecordId", &pString, nil, nil, ks, &eb8H4)
+var stIkl = f("scanIpIds", &i8AwC, &m8AwC, nil, kL, &etIkl)
+var s9A0F = f("scanListenerPortTcp", &pInteger, nil, nil, ki, &e9A0F)
+var sbzg3 = f("scanListenerPortTcpSsl", &pInteger, nil, nil, ki, &ebzg3)
+var su9OX = f("shape", &pString, nil, nil, ks, &eu9OX)
+var sJHGr = f("shapeAttribute", &il8Mx, &ml8Mx, nil, ke, &eJHGr)
+var sJ4xq = f("snapshotFileSystemStorage", &irQR5, &mrQR5, nil, kT, &eJ4xq)
+var sOKcN = f("sshPublicKeys", &i8AwC, &m8AwC, nil, kL, &eOKcN)
+var smZbx = f("status", &iG4rh, &mG4rh, nil, ke, &emZbx)
+var s3LFQ = f("statusReason", &pString, nil, nil, ks, &e3LFQ)
+var sFu2y = f("systemVersion", &pString, nil, nil, ks, &eFu2y)
+var srBNc = f("timeZone", &pString, nil, nil, ks, &erBNc)
+var sKDNP = f("totalEcpuCount", &pInteger, nil, nil, ki, &eKDNP)
+var sDef8 = f("totalFileSystemStorage", &irQR5, &mrQR5, nil, kT, &eDef8)
+var s2O2i = f("vipIds", &i8AwC, &m8AwC, nil, kL, &e2O2i)
+var sZRlu = f("vmFileSystemStorage", &irQR5, &mrQR5, nil, kT, &eZRlu)
+var sMh4P = s(&iMh4P, &mMh4P, nil, kT, &eMh4P)
+var sQuxz = f("totalStorageSizeInGBs", &pInteger, nil, nil, ki, &eQuxz)
+var sqGDZ = f("availableStorageSizeInGBs", &pInteger, nil, nil, ki, &eqGDZ)
+var smmXU = f("totalVmStorageSizeInGBs", &pInteger, nil, nil, ki, &emmXU)
+var sfvcv = f("availableVmStorageSizeInGBs", &pInteger, nil, nil, ki, &efvcv)
+var syQE8 = s(&iyQE8, &myQE8, nil, kT, &eyQE8)
+var sT2Cg = f("availableSizeInGBs", &pInteger, nil, nil, ki, &eT2Cg)
+var sSCAJ = f("totalSizeInGBs", &pInteger, nil, nil, ki, &eSCAJ)
+var slKAg = s(&ilKAg, &mlKAg, nil, kT, &elKAg)
+var seSYW = f("exascaleDbStorageVaultId", &i5NcX, nil, nil, ks, &eeSYW)
+var smZU8 = f("additionalFlashCacheInPercent", &pInteger, nil, nil, ki, &emZU8)
+var sG6wY = f("attachedShapeAttributes", &ip3GK, &mp3GK, nil, kL, &eG6wY)
+var sYzI3 = f("autoscaleLimitInGBs", &pInteger, nil, nil, ki, &eYzI3)
+var sWt1L = f("availabilityZone", &pString, nil, nil, ks, &eWt1L)
+var s83p5 = f("availabilityZoneId", &pString, nil, nil, ks, &e83p5)
+var sAov3 = f("cloudExadataInfrastructureArn", &iL3Ec, nil, nil, ks, &eAov3)
+var sg9Ew = f("cloudExadataInfrastructureId", &ieUog, nil, nil, ks, &eg9Ew)
+var sNn2f = f("createdAt", &pTimestamp, nil, &t2, kt, &eNn2f)
+var sS6Mo = f("description", &pString, nil, nil, ks, &eS6Mo)
+var sBJaj = f("displayName", &pString, nil, nil, ks, &eBJaj)
+var swnlg = f("vmClusterArns", &i2wrj, &m2wrj, nil, kL, &ewnlg)
+var sAunu = f("vmClusterCount", &pInteger, nil, nil, ki, &eAunu)
+var s3MdO = f("vmClusterIds", &iIKFQ, &mIKFQ, nil, kL, &e3MdO)
+var sT03l = f("exascaleDbStorageVaultArn", &iL3Ec, nil, nil, ks, &eT03l)
+var s3EOz = f("highCapacityDatabaseStorage", &iyQE8, &myQE8, nil, kT, &e3EOz)
+var sLeLj = f("isAutoscaleEnabled", &pBoolean, nil, nil, kz, &eLeLj)
+var sgDpJ = f("ocid", &pString, nil, nil, ks, &egDpJ)
+var sH1hc = f("ociResourceAnchorName", &pString, nil, nil, ks, &eH1hc)
+var sJsVq = f("ociUrl", &pString, nil, nil, ks, &eJsVq)
+var sa4sv = f("percentProgress", &pFloat, nil, nil, kf, &ea4sv)
+var sjmqQ = f("status", &iG4rh, &mG4rh, nil, ke, &ejmqQ)
+var s3hny = f("statusReason", &pString, nil, nil, ks, &e3hny)
+var sWR4C = f("timeZone", &pString, nil, nil, ks, &eWR4C)
+var s1Jjb = f("vaultType", &iDZnI, &mDZnI, nil, ke, &e1Jjb)
+var sGK9c = s(&iGK9c, &mGK9c, nil, kL, &eGK9c)
+var sGe2u = f("member", &iaTed, &maTed, nil, kT, &eGe2u)
+var saTed = s(&iaTed, &maTed, nil, kT, &eaTed)
+var stzn9 = f("exascaleDbStorageVaultId", &i5NcX, nil, nil, ks, &etzn9)
+var sGjlh = f("additionalFlashCacheInPercent", &pInteger, nil, nil, ki, &eGjlh)
+var sqNXb = f("attachedShapeAttributes", &ip3GK, &mp3GK, nil, kL, &eqNXb)
+var sx8sN = f("autoscaleLimitInGBs", &pInteger, nil, nil, ki, &ex8sN)
+var srGU2 = f("availabilityZone", &pString, nil, nil, ks, &erGU2)
+var sWFhi = f("availabilityZoneId", &pString, nil, nil, ks, &eWFhi)
+var sLIsx = f("cloudExadataInfrastructureArn", &iL3Ec, nil, nil, ks, &eLIsx)
+var sTNkr = f("cloudExadataInfrastructureId", &ieUog, nil, nil, ks, &eTNkr)
+var s46Sd = f("createdAt", &pTimestamp, nil, &t2, kt, &e46Sd)
+var sA2HA = f("description", &pString, nil, nil, ks, &eA2HA)
+var sZWT7 = f("displayName", &pString, nil, nil, ks, &eZWT7)
+var s1KyQ = f("vmClusterArns", &i2wrj, &m2wrj, nil, kL, &e1KyQ)
+var sQHEh = f("vmClusterCount", &pInteger, nil, nil, ki, &eQHEh)
+var sS9JM = f("vmClusterIds", &iIKFQ, &mIKFQ, nil, kL, &eS9JM)
+var sYCqi = f("exascaleDbStorageVaultArn", &iL3Ec, nil, nil, ks, &eYCqi)
+var sWrti = f("highCapacityDatabaseStorage", &iyQE8, &myQE8, nil, kT, &eWrti)
+var snR9L = f("isAutoscaleEnabled", &pBoolean, nil, nil, kz, &enR9L)
+var sbdvH = f("ocid", &pString, nil, nil, ks, &ebdvH)
+var sMVFk = f("ociResourceAnchorName", &pString, nil, nil, ks, &eMVFk)
+var sTm1U = f("ociUrl", &pString, nil, nil, ks, &eTm1U)
+var skjjG = f("percentProgress", &pFloat, nil, nil, kf, &ekjjG)
+var sq1Em = f("status", &iG4rh, &mG4rh, nil, ke, &eq1Em)
+var sGTlE = f("statusReason", &pString, nil, nil, ks, &eGTlE)
+var s4RCP = f("timeZone", &pString, nil, nil, ks, &e4RCP)
+var sS8HI = f("vaultType", &iDZnI, &mDZnI, nil, ke, &eS8HI)
+var sDZnI = s(&iDZnI, &mDZnI, nil, ke, &eDZnI)
+var s7i5H = f("EXASCALE_INFRASTRUCTURE", &pUnit, nil, nil, kT, &e7i5H)
+var sXghZ = f("DEDICATED_INFRASTRUCTURE", &pUnit, nil, nil, kT, &eXghZ)
+var s3BH2 = s(&i3BH2, &m3BH2, nil, ke, &e3BH2)
+var saxFn = f("DATABASE_OCID", &pUnit, nil, nil, kT, &eaxFn)
+var sC6cj = f("COMPARTMENT_OCID", &pUnit, nil, nil, kT, &eC6cj)
+var sJVJi = f("TENANT_OCID", &pUnit, nil, nil, kT, &eJVJi)
+var sGbbm = s(&iGbbm, &mGbbm, nil, kT, &eGbbm)
+var smQTu = f("mountPoint", &pString, nil, nil, ks, &emQTu)
+var siZAo = f("fileSystemSizeInGBs", &pInteger, nil, nil, ki, &eiZAo)
+var smwgE = s(&imwgE, &mmwgE, nil, kL, &emwgE)
+var srInS = f("member", &iGbbm, &mGbbm, nil, kT, &erInS)
+var sWcCX = s(&iWcCX, &mWcCX, nil, kL, &eWcCX)
+var sCo2a = f("member", &i7zin, &m7zin, nil, kT, &eCo2a)
+var s7zin = s(&i7zin, &m7zin, nil, kT, &e7zin)
+var sklu4 = f("availableCoreCount", &pInteger, nil, nil, ki, &eklu4)
+var spUII = f("availableDbStorageInGBs", &pInteger, nil, nil, ki, &epUII)
+var spJoH = f("availableLocalStorageInGBs", &pInteger, nil, nil, ki, &epJoH)
+var sKuu5 = f("availableMemoryInGBs", &pInteger, nil, nil, ki, &eKuu5)
+var seVtP = f("computeModel", &iO4yf, &mO4yf, nil, ke, &eeVtP)
+var sPeHk = f("descriptionSummary", &pString, nil, nil, ks, &ePeHk)
+var sDyvB = f("hardwareType", &iDFwK, &mDFwK, nil, ke, &eDyvB)
+var smZ8Y = f("minimumCoreCount", &pInteger, nil, nil, ki, &emZ8Y)
+var sWjJy = f("name", &pString, nil, nil, ks, &eWjJy)
+var sCUf9 = f("runtimeMinimumCoreCount", &pInteger, nil, nil, ki, &eCUf9)
+var sD4a5 = f("shape", &pString, nil, nil, ks, &eD4a5)
+var sLrxu = s(&iLrxu, nil, nil, ks, &eLrxu)
+var shUet = s(&ihUet, &mhUet, nil, kL, &ehUet)
+var seW8y = f("member", &i2TKj, &m2TKj, nil, kT, &eeW8y)
+var s2TKj = s(&i2TKj, &m2TKj, nil, kT, &e2TKj)
+var sIm5D = f("version", &pString, nil, nil, ks, &eIm5D)
+var sdPSj = f("gridImageId", &pString, nil, nil, ks, &edPSj)
+var szxbl = s(&izxbl, &mzxbl, nil, kL, &ezxbl)
+var sWVDc = f("member", &iz8aw, &mz8aw, nil, kT, &eWVDc)
+var sz8aw = s(&iz8aw, &mz8aw, nil, kT, &ez8aw)
+var soanF = f("version", &pString, nil, nil, ks, &eoanF)
+var s33uf = s(&i33uf, &m33uf, nil, ke, &e33uf)
+var sB8S7 = f("RELEASE_UPDATE", &pUnit, nil, nil, kT, &eB8S7)
+var suGkO = f("CUSTOM_IMAGE", &pUnit, nil, nil, kT, &euGkO)
+var sDFwK = s(&iDFwK, &mDFwK, nil, ke, &eDFwK)
+var sQzxb = f("COMPUTE", &pUnit, nil, nil, kT, &eQzxb)
+var sFI2n = f("CELL", &pUnit, nil, nil, kT, &eFI2n)
+var s55xb = s(&i55xb, nil, nil, ks, &e55xb)
+var s2U6q = s(&i2U6q, &m2U6q, nil, kL, &e2U6q)
+var spBDU = f("member", &pInteger, nil, nil, ki, &epBDU)
+var snK7L = s(&inK7L, &mnK7L, nil, kT, &enK7L)
+var sqLoL = f("iamRoleArn", &iRsV6, nil, nil, ks, &eqLoL)
+var sHlKX = f("status", &ibGvt, &mbGvt, nil, ke, &eHlKX)
+var sO2oS = f("statusReason", &pString, nil, nil, ks, &eO2oS)
+var sbI4z = f("awsIntegration", &ivyzp, &mvyzp, nil, ke, &ebI4z)
+var ssRMg = s(&isRMg, &msRMg, nil, kL, &esRMg)
+var ss6Ww = f("member", &inK7L, &mnK7L, nil, kT, &es6Ww)
+var sbGvt = s(&ibGvt, &mbGvt, nil, ke, &ebGvt)
+var s2Pfj = f("ASSOCIATING", &pUnit, nil, nil, kT, &e2Pfj)
+var sW5OD = f("DISASSOCIATING", &pUnit, nil, nil, kT, &eW5OD)
+var sP3bT = f("FAILED", &pUnit, nil, nil, kT, &eP3bT)
+var sIjiV = f("CONNECTED", &pUnit, nil, nil, kT, &eIjiV)
+var sNXOC = f("DISCONNECTED", &pUnit, nil, nil, kT, &eNXOC)
+var snXzp = f("PARTIALLY_CONNECTED", &pUnit, nil, nil, kT, &enXzp)
+var sFISy = f("UNKNOWN", &pUnit, nil, nil, kT, &eFISy)
+var sXs6v = s(&iXs6v, &mXs6v, nil, kL, &eXs6v)
+var sZgJy = f("member", &pInteger, nil, nil, ki, &eZgJy)
+var sw1MU = s(&iw1MU, &mw1MU, &t6, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sYgVK = f("retryAfterSeconds", &pInteger, nil, &t7, ki, &eYgVK)
+var sIuFG = s(&iIuFG, &mIuFG, nil, ke, &eIuFG)
+var sqnpJ = f("BOOTSTRAPPING", &pUnit, nil, nil, kT, &eqnpJ)
+var sjUX6 = f("DISABLED", &pUnit, nil, nil, kT, &ejUX6)
+var sBFof = f("ENABLED", &pUnit, nil, nil, kT, &eBFof)
+var sVU7I = f("FAILED", &pUnit, nil, nil, kT, &eVU7I)
+var s4609 = f("UPDATING", &pUnit, nil, nil, kT, &e4609)
+var syiMh = s(&iyiMh, &myiMh, nil, kT, &eyiMh)
+var sWtOI = f("status", &iyubG, &myubG, nil, ke, &eWtOI)
+var s4KiW = f("ipv4Addresses", &i8AwC, &m8AwC, nil, kL, &e4KiW)
+var sylsE = f("domainName", &pString, nil, nil, ks, &eylsE)
+var sXXvp = f("kmsPolicyDocument", &pString, nil, nil, ks, &eXXvp)
+var sF6Uw = s(&iF6Uw, nil, nil, ks, &eF6Uw)
+var sWky3 = s(&iWky3, &mWky3, nil, ke, &eWky3)
+var sNfry = f("BRING_YOUR_OWN_LICENSE", &pUnit, nil, nil, kT, &eNfry)
+var sF90d = f("LICENSE_INCLUDED", &pUnit, nil, nil, kT, &eF90d)
+var s5Ti0 = s(&i5Ti0, &m5Ti0, nil, kT, &e5Ti0)
+var ssaPU = f("isDisabled", &pBoolean, nil, nil, kz, &esaPU)
+var sKxDN = f("repeatCadence", &idTQv, &mdTQv, nil, ke, &eKxDN)
+var s2NN1 = f("retentionPeriodInDays", &pInteger, nil, nil, ki, &e2NN1)
+var srntT = f("timeOfBackup", &pTimestamp, nil, &t2, kt, &erntT)
+var s73Tx = s(&i73Tx, &m73Tx, nil, kT, &e73Tx)
+var sTetm = f("customActionTimeoutInMins", &pInteger, nil, nil, ki, &eTetm)
+var sWQzp = f("daysOfWeek", &i7jDs, &m7jDs, nil, kL, &eWQzp)
+var svQzU = f("hoursOfDay", &i2U6q, &m2U6q, nil, kL, &evQzU)
+var shaB8 = f("isCustomActionTimeoutEnabled", &pBoolean, nil, nil, kz, &ehaB8)
+var sJXQA = f("leadTimeInWeeks", &pInteger, nil, nil, ki, &eJXQA)
+var ssSPm = f("months", &iWupZ, &mWupZ, nil, kL, &esSPm)
+var sgeAr = f("patchingMode", &i5V1O, &m5V1O, nil, ke, &egeAr)
+var sSTLl = f("preference", &iDMbJ, &mDMbJ, nil, ke, &eSTLl)
+var sGOLc = f("skipRu", &pBoolean, nil, nil, kz, &eGOLc)
+var sXRzw = f("weeksOfMonth", &iHZbA, &mHZbA, nil, kL, &eXRzw)
+var syubG = s(&iyubG, &myubG, nil, ke, &eyubG)
+var sKCy6 = f("ENABLED", &pUnit, nil, nil, kT, &eKCy6)
+var s61WH = f("ENABLING", &pUnit, nil, nil, kT, &e61WH)
+var srQlH = f("DISABLED", &pUnit, nil, nil, kT, &erQlH)
+var sXnni = f("DISABLING", &pUnit, nil, nil, kT, &eXnni)
+var sTEAn = s(&iTEAn, &mTEAn, nil, kT, &eTEAn)
+var sKykZ = f("status", &iyubG, &myubG, nil, ke, &eKykZ)
+var sx6Yw = f("ipv4Addresses", &i8AwC, &m8AwC, nil, kL, &ex6Yw)
+var sREJz = s(&iREJz, &mREJz, nil, kT, &eREJz)
+var spWEv = f("serviceNetworkArn", &iL3Ec, nil, nil, ks, &epWEv)
+var sq4k1 = f("resourceGatewayArn", &iL3Ec, nil, nil, ks, &eq4k1)
+var sf1y4 = f("managedServicesIpv4Cidrs", &i8AwC, &m8AwC, nil, kL, &ef1y4)
+var ssOLv = f("serviceNetworkEndpoint", &iHxDq, &mHxDq, nil, kT, &esOLv)
+var swg4F = f("managedS3BackupAccess", &iTEAn, &mTEAn, nil, kT, &ewg4F)
+var stJW9 = f("zeroEtlAccess", &ibrYO, &mbrYO, nil, kT, &etJW9)
+var s0PMM = f("s3Access", &iNnTM, &mNnTM, nil, kT, &e0PMM)
+var s7CpM = f("stsAccess", &iev66, &mev66, nil, kT, &e7CpM)
+var sCI2F = f("kmsAccess", &iyiMh, &myiMh, nil, kT, &eCI2F)
+var sBIHy = f("crossRegionS3RestoreSourcesAccess", &i3sVS, &m3sVS, nil, kL, &eBIHy)
+var sUsNV = s(&iUsNV, &mUsNV, nil, kT, &eUsNV)
+var sAb73 = f("name", &iWkm9, &mWkm9, nil, ke, &eAb73)
+var sWkm9 = s(&iWkm9, &mWkm9, nil, ke, &eWkm9)
+var sMRUh = f("JANUARY", &pUnit, nil, nil, kT, &eMRUh)
+var slx8B = f("FEBRUARY", &pUnit, nil, nil, kT, &elx8B)
+var sNcdv = f("MARCH", &pUnit, nil, nil, kT, &eNcdv)
+var sXuvk = f("APRIL", &pUnit, nil, nil, kT, &eXuvk)
+var sudU7 = f("MAY", &pUnit, nil, nil, kT, &eudU7)
+var sU6EI = f("JUNE", &pUnit, nil, nil, kT, &eU6EI)
+var scaoU = f("JULY", &pUnit, nil, nil, kT, &ecaoU)
+var s9yIB = f("AUGUST", &pUnit, nil, nil, kT, &e9yIB)
+var s3rmN = f("SEPTEMBER", &pUnit, nil, nil, kT, &e3rmN)
+var sJdEa = f("OCTOBER", &pUnit, nil, nil, kT, &eJdEa)
+var spF4r = f("NOVEMBER", &pUnit, nil, nil, kT, &epF4r)
+var skxIl = f("DECEMBER", &pUnit, nil, nil, kT, &ekxIl)
+var sWupZ = s(&iWupZ, &mWupZ, nil, kL, &eWupZ)
+var sQacC = f("member", &iUsNV, &mUsNV, nil, kT, &eQacC)
+var suXxq = s(&iuXxq, &muXxq, nil, ke, &euXxq)
+var sgs5k = f("DEDICATED", &pUnit, nil, nil, kT, &egs5k)
+var sfUi6 = f("SHARED", &pUnit, nil, nil, kT, &efUi6)
+var sFfBr = s(&iFfBr, &mFfBr, nil, ke, &eFfBr)
+var ssuNb = f("AUTO", &pUnit, nil, nil, kT, &esuNb)
+var skfbz = f("BALANCED", &pUnit, nil, nil, kT, &ekfbz)
+var shCEa = f("BASIC", &pUnit, nil, nil, kT, &ehCEa)
+var snM02 = f("HIGH_THROUGHPUT", &pUnit, nil, nil, kT, &enM02)
+var sma0N = f("LOW_LATENCY", &pUnit, nil, nil, kT, &ema0N)
+var sRpWY = s(&iRpWY, &mRpWY, nil, ke, &eRpWY)
+var s7BPH = f("KmsTde", &pUnit, nil, nil, kT, &e7BPH)
+var skt5D = f("SecretsManager", &pUnit, nil, nil, kT, &ekt5D)
+var sgio4 = s(&igio4, &mgio4, nil, kT, &egio4)
+var sKGeC = f("domainName", &pString, nil, nil, ks, &eKGeC)
+var sFxjf = f("ociDnsListenerIp", &pString, nil, nil, ks, &eFxjf)
+var scHLT = s(&icHLT, &mcHLT, nil, kL, &ecHLT)
+var sZg6e = f("member", &igio4, &mgio4, nil, kT, &eZg6e)
+var sLtGj = s(&iLtGj, &mLtGj, nil, kT, &eLtGj)
+var s3Htg = f("kmsKeyId", &pString, nil, nil, ks, &e3Htg)
+var s2s4G = f("vaultId", &pString, nil, nil, ks, &e2s4G)
+var sW8xH = s(&iW8xH, &mW8xH, nil, kT, &eW8xH)
+var slR4o = f("iamRoleArn", &iRsV6, nil, nil, ks, &elR4o)
+var sSb9e = f("awsIntegration", &iRpWY, &mRpWY, nil, ke, &eSb9e)
+var s4j3O = f("status", &iPWFh, &mPWFh, nil, ke, &e4j3O)
+var sU9Qg = f("statusReason", &pString, nil, nil, ks, &eU9Qg)
+var sY3r4 = s(&iY3r4, &mY3r4, nil, kL, &eY3r4)
+var s0Z06 = f("member", &iW8xH, &mW8xH, nil, kT, &e0Z06)
+var sPWFh = s(&iPWFh, &mPWFh, nil, ke, &ePWFh)
+var sXMvK = f("PROVISIONING", &pUnit, nil, nil, kT, &eXMvK)
+var s2WUw = f("AVAILABLE", &pUnit, nil, nil, kT, &e2WUw)
+var sVZSV = f("PROVISION_FAILED", &pUnit, nil, nil, kT, &eVZSV)
+var sBSCW = f("TERMINATING", &pUnit, nil, nil, kT, &eBSCW)
+var sgjHn = f("TERMINATE_FAILED", &pUnit, nil, nil, kT, &egjHn)
+var s55X9 = s(&i55X9, &m55X9, nil, kT, &e55X9)
+var sDzqA = f("ociIdentityDomainId", &pString, nil, nil, ks, &eDzqA)
+var stuI2 = f("ociIdentityDomainResourceUrl", &pString, nil, nil, ks, &etuI2)
+var sZz8Y = f("ociIdentityDomainUrl", &pString, nil, nil, ks, &eZz8Y)
+var sFOhd = f("status", &iG4rh, &mG4rh, nil, ke, &eFOhd)
+var sL0am = f("statusReason", &pString, nil, nil, ks, &eL0am)
+var sTFZg = f("accountSetupCloudFormationUrl", &pString, nil, nil, ks, &eTFZg)
+var syqey = s(&iyqey, &myqey, nil, ke, &eyqey)
+var s3DMr = f("NOT_STARTED", &pUnit, nil, nil, kT, &e3DMr)
+var sRSzc = f("PENDING_LINK_GENERATION", &pUnit, nil, nil, kT, &eRSzc)
+var ssN7H = f("PENDING_CUSTOMER_ACTION", &pUnit, nil, nil, kT, &esN7H)
+var sRC24 = f("PENDING_INITIALIZATION", &pUnit, nil, nil, kT, &eRC24)
+var sHACR = f("ACTIVATING", &pUnit, nil, nil, kT, &eHACR)
+var sbevw = f("ACTIVE_IN_HOME_REGION", &pUnit, nil, nil, kT, &ebevw)
+var sMsoV = f("ACTIVE", &pUnit, nil, nil, kT, &eMsoV)
+var scJpJ = f("ACTIVE_LIMITED", &pUnit, nil, nil, kT, &ecJpJ)
+var sW5qr = f("FAILED", &pUnit, nil, nil, kT, &eW5qr)
+var snECH = f("PUBLIC_OFFER_UNSUPPORTED", &pUnit, nil, nil, kT, &enECH)
+var s3Cmq = f("SUSPENDED", &pUnit, nil, nil, kT, &e3Cmq)
+var sTvag = f("CANCELED", &pUnit, nil, nil, kT, &eTvag)
+var s6inT = s(&i6inT, &m6inT, nil, kT, &e6inT)
+var sfpX3 = f("odbNetworkId", &i5NcX, nil, nil, ks, &efpX3)
+var sQdr3 = f("displayName", &pString, nil, nil, ks, &eQdr3)
+var s9yPX = f("status", &iG4rh, &mG4rh, nil, ke, &e9yPX)
+var spd2L = f("statusReason", &pString, nil, nil, ks, &epd2L)
+var s44zq = f("odbNetworkArn", &pString, nil, nil, ks, &e44zq)
+var sqDS7 = f("availabilityZone", &pString, nil, nil, ks, &eqDS7)
+var sIjGy = f("availabilityZoneId", &pString, nil, nil, ks, &eIjGy)
+var sHyp7 = f("clientSubnetCidr", &pString, nil, nil, ks, &eHyp7)
+var sEChU = f("backupSubnetCidr", &pString, nil, nil, ks, &eEChU)
+var sz9eh = f("customDomainName", &pString, nil, nil, ks, &ez9eh)
+var se6Jv = f("defaultDnsPrefix", &pString, nil, nil, ks, &ee6Jv)
+var sQqVO = f("peeredCidrs", &i8AwC, &m8AwC, nil, kL, &eQqVO)
+var sS6Os = f("ociNetworkAnchorId", &pString, nil, nil, ks, &eS6Os)
+var sFiUO = f("ociNetworkAnchorUrl", &pString, nil, nil, ks, &eFiUO)
+var sFiAh = f("ociResourceAnchorName", &pString, nil, nil, ks, &eFiAh)
+var sOx4r = f("ociVcnId", &pString, nil, nil, ks, &eOx4r)
+var sQyz4 = f("ociVcnUrl", &pString, nil, nil, ks, &eQyz4)
+var sBLSz = f("ociDnsForwardingConfigs", &icHLT, &mcHLT, nil, kL, &eBLSz)
+var shLy7 = f("createdAt", &pTimestamp, nil, &t2, kt, &ehLy7)
+var sy8zD = f("percentProgress", &pFloat, nil, nil, kf, &ey8zD)
+var sanLm = f("managedServices", &iREJz, &mREJz, nil, kT, &eanLm)
+var sgI8J = f("ec2PlacementGroupIds", &iIKFQ, &mIKFQ, nil, kL, &egI8J)
+var sPciH = s(&iPciH, &mPciH, nil, kL, &ePciH)
+var sdkrJ = f("member", &iKnsm, &mKnsm, nil, kT, &edkrJ)
+var sKnsm = s(&iKnsm, &mKnsm, nil, kT, &eKnsm)
+var ss8pJ = f("odbNetworkId", &i5NcX, nil, nil, ks, &es8pJ)
+var sI82p = f("displayName", &pString, nil, nil, ks, &eI82p)
+var srukJ = f("status", &iG4rh, &mG4rh, nil, ke, &erukJ)
+var siziH = f("statusReason", &pString, nil, nil, ks, &eiziH)
+var seNbv = f("odbNetworkArn", &pString, nil, nil, ks, &eeNbv)
+var ssKWU = f("availabilityZone", &pString, nil, nil, ks, &esKWU)
+var sOv5S = f("availabilityZoneId", &pString, nil, nil, ks, &eOv5S)
+var sdz1s = f("clientSubnetCidr", &pString, nil, nil, ks, &edz1s)
+var s6A9Y = f("backupSubnetCidr", &pString, nil, nil, ks, &e6A9Y)
+var sJ6Bh = f("customDomainName", &pString, nil, nil, ks, &eJ6Bh)
+var skOeA = f("defaultDnsPrefix", &pString, nil, nil, ks, &ekOeA)
+var sTquj = f("peeredCidrs", &i8AwC, &m8AwC, nil, kL, &eTquj)
+var sxeyU = f("ociNetworkAnchorId", &pString, nil, nil, ks, &exeyU)
+var sQ0qj = f("ociNetworkAnchorUrl", &pString, nil, nil, ks, &eQ0qj)
+var sWgsa = f("ociResourceAnchorName", &pString, nil, nil, ks, &eWgsa)
+var sjJwf = f("ociVcnId", &pString, nil, nil, ks, &ejJwf)
+var s7oIJ = f("ociVcnUrl", &pString, nil, nil, ks, &e7oIJ)
+var sa3QZ = f("ociDnsForwardingConfigs", &icHLT, &mcHLT, nil, kL, &ea3QZ)
+var smbg8 = f("createdAt", &pTimestamp, nil, &t2, kt, &embg8)
+var sUDDO = f("percentProgress", &pFloat, nil, nil, kf, &eUDDO)
+var skLQc = f("managedServices", &iREJz, &mREJz, nil, kT, &ekLQc)
+var sElVz = f("ec2PlacementGroupIds", &iIKFQ, &mIKFQ, nil, kL, &eElVz)
+var spURA = s(&ipURA, &mpURA, nil, kT, &epURA)
+var sZ7ZV = f("odbPeeringConnectionId", &i5NcX, nil, nil, ks, &eZ7ZV)
+var sl3al = f("displayName", &pString, nil, nil, ks, &el3al)
+var semXq = f("status", &iG4rh, &mG4rh, nil, ke, &eemXq)
+var s90Gc = f("statusReason", &pString, nil, nil, ks, &e90Gc)
+var supeE = f("odbPeeringConnectionArn", &pString, nil, nil, ks, &eupeE)
+var s2wyI = f("odbNetworkArn", &pString, nil, nil, ks, &e2wyI)
+var sDIcA = f("peerNetworkArn", &pString, nil, nil, ks, &eDIcA)
+var s777e = f("odbPeeringConnectionType", &pString, nil, nil, ks, &e777e)
+var sQiUQ = f("peerNetworkCidrs", &irNB7, &mrNB7, nil, kL, &eQiUQ)
+var sngcE = f("createdAt", &pTimestamp, nil, &t2, kt, &engcE)
+var sNWm8 = f("percentProgress", &pFloat, nil, nil, kf, &eNWm8)
+var sY7e8 = s(&iY7e8, &mY7e8, nil, kL, &eY7e8)
+var sX4MM = f("member", &iA93g, &mA93g, nil, kT, &eX4MM)
+var sA93g = s(&iA93g, &mA93g, nil, kT, &eA93g)
+var s385R = f("odbPeeringConnectionId", &i5NcX, nil, nil, ks, &e385R)
+var s95QO = f("displayName", &pString, nil, nil, ks, &e95QO)
+var sCU12 = f("status", &iG4rh, &mG4rh, nil, ke, &eCU12)
+var s1wq3 = f("statusReason", &pString, nil, nil, ks, &e1wq3)
+var sMhOG = f("odbPeeringConnectionArn", &pString, nil, nil, ks, &eMhOG)
+var sjd8I = f("odbNetworkArn", &pString, nil, nil, ks, &ejd8I)
+var sfVcH = f("peerNetworkArn", &pString, nil, nil, ks, &efVcH)
+var sDwau = f("odbPeeringConnectionType", &pString, nil, nil, ks, &eDwau)
+var svbIz = f("peerNetworkCidrs", &irNB7, &mrNB7, nil, kL, &evbIz)
+var svzrv = f("createdAt", &pTimestamp, nil, &t2, kt, &evzrv)
+var sw9FK = f("percentProgress", &pFloat, nil, nil, kf, &ew9FK)
+var sxBaj = s(&ixBaj, &mxBaj, nil, kT, &exBaj)
+var srK8J = f("certificateDirectoryName", &pString, nil, nil, ks, &erK8J)
+var sQVLS = f("certificateId", &pString, nil, nil, ks, &eQVLS)
+var siCoS = f("directoryName", &pString, nil, nil, ks, &eiCoS)
+var szLd6 = f("okvKmsKey", &pString, nil, nil, ks, &ezLd6)
+var sAlRy = f("okvUri", &pString, nil, nil, ks, &eAlRy)
+var s22mw = s(&i22mw, &m22mw, nil, ke, &e22mw)
+var srSZF = f("READ_ONLY", &pUnit, nil, nil, kT, &erSZF)
+var sJhj9 = f("READ_WRITE", &pUnit, nil, nil, kT, &eJhj9)
+var slHWw = s(&ilHWw, &mlHWw, nil, ke, &elHWw)
+var sQwv6 = f("ENABLING", &pUnit, nil, nil, kT, &eQwv6)
+var sQ51S = f("ENABLED", &pUnit, nil, nil, kT, &eQ51S)
+var sMSPm = f("DISABLING", &pUnit, nil, nil, kT, &eMSPm)
+var s5ELt = f("NOT_ENABLED", &pUnit, nil, nil, kT, &e5ELt)
+var sMfRt = f("FAILED_ENABLING", &pUnit, nil, nil, kT, &eMfRt)
+var sCFS0 = f("FAILED_DISABLING", &pUnit, nil, nil, kT, &eCFS0)
+var s5V1O = s(&i5V1O, &m5V1O, nil, ke, &e5V1O)
+var sZNPp = f("ROLLING", &pUnit, nil, nil, kT, &eZNPp)
+var sMfrn = f("NONROLLING", &pUnit, nil, nil, kT, &eMfrn)
+var sofPH = s(&iofPH, nil, nil, ks, &eofPH)
+var srNB7 = s(&irNB7, &mrNB7, nil, kL, &erNB7)
+var sxS3j = f("member", &iofPH, nil, nil, ks, &exS3j)
+var stUeg = s(&itUeg, nil, nil, ks, &etUeg)
+var sURbT = s(&iURbT, &mURbT, nil, kL, &eURbT)
+var s2cV0 = f("member", &itUeg, nil, nil, ks, &e2cV0)
+var se22V = s(&ie22V, &me22V, nil, ke, &ee22V)
+var s6p1n = f("RESTRICTED", &pUnit, nil, nil, kT, &e6p1n)
+var sLL90 = f("UNRESTRICTED", &pUnit, nil, nil, kT, &eLL90)
+var sTpvA = s(&iTpvA, &mTpvA, nil, kT, &eTpvA)
+var sYKun = f("sourceAutonomousDatabaseId", &i5NcX, nil, nil, ks, &eYKun)
+var sngjJ = f("cloneType", &iNXIy, &mNXIy, nil, ke, &engjJ)
+var sRPJ0 = f("timestamp", &pTimestamp, nil, &t2, kt, &eRPJ0)
+var srnrE = f("useLatestAvailableBackupTimestamp", &pBoolean, nil, nil, kz, &ernrE)
+var s771e = f("cloneTableSpaceList", &iXs6v, &mXs6v, nil, kL, &e771e)
+var sYAeA = s(&iYAeA, nil, nil, ks, &eYAeA)
+var sDMbJ = s(&iDMbJ, &mDMbJ, nil, ke, &eDMbJ)
+var sSVH5 = f("NO_PREFERENCE", &pUnit, nil, nil, kT, &eSVH5)
+var sJwhi = f("CUSTOM_PREFERENCE", &pUnit, nil, nil, kT, &eJwhi)
+var sd7b1 = s(&id7b1, &md7b1, nil, ke, &ed7b1)
+var sytiY = f("AUTOMATIC", &pUnit, nil, nil, kT, &eytiY)
+var sMCnN = f("MANUAL", &pUnit, nil, nil, kT, &eMCnN)
+var sTfQO = s(&iTfQO, &mTfQO, nil, ke, &eTfQO)
+var suR3w = f("REFRESHING", &pUnit, nil, nil, kT, &euR3w)
+var sZhb4 = f("NOT_REFRESHING", &pUnit, nil, nil, kT, &eZhb4)
+var sdTQv = s(&idTQv, &mdTQv, nil, ke, &edTQv)
+var sn6pL = f("ONE_TIME", &pUnit, nil, nil, kT, &en6pL)
+var syZ9u = f("WEEKLY", &pUnit, nil, nil, kT, &eyZ9u)
+var sIoLK = f("MONTHLY", &pUnit, nil, nil, kT, &eIoLK)
+var stxJg = f("YEARLY", &pUnit, nil, nil, kT, &etxJg)
+var sJUSk = s(&iJUSk, &mJUSk, nil, kM, &eJUSk)
+var sZjEO = f("key", &inU9A, nil, nil, ks, &eZjEO)
+var scPON = f("value", &iH8rv, nil, nil, ks, &ecPON)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var s2wrj = s(&i2wrj, &m2wrj, nil, kL, &e2wrj)
+var sl0QT = f("member", &iL3Ec, nil, nil, ks, &el0QT)
+var sJeZG = s(&iJeZG, nil, nil, ks, &eJeZG)
+var seUog = s(&ieUog, nil, nil, ks, &eeUog)
+var sIKFQ = s(&iIKFQ, &mIKFQ, nil, kL, &eIKFQ)
+var sq6S6 = f("member", &ieUog, nil, nil, ks, &eq6S6)
+var s5NcX = s(&i5NcX, nil, nil, ks, &e5NcX)
+var svunP = s(&ivunP, &mvunP, &t8, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &pString, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &pString, nil, nil, ks, &eG52Y)
+var sIjJm = s(&iIjJm, &mIjJm, nil, kT, &eIjJm)
+var s4zyF = f("isDisabled", &pBoolean, nil, nil, kz, &e4zyF)
+var scDrm = f("poolSize", &pInteger, nil, nil, ki, &ecDrm)
+var sWckK = f("poolStorageSizeInTBs", &pInteger, nil, nil, ki, &eWckK)
+var sWays = f("availableStorageCapacityInTBs", &pDouble, nil, nil, kx, &eWays)
+var s0BF8 = f("totalComputeCapacity", &pInteger, nil, nil, ki, &e0BF8)
+var sSD1N = f("availableComputeCapacity", &pInteger, nil, nil, ki, &eSD1N)
+var sG4rh = s(&iG4rh, &mG4rh, nil, ke, &eG4rh)
+var s0p2b = f("AVAILABLE", &pUnit, nil, nil, kT, &e0p2b)
+var sio7u = f("FAILED", &pUnit, nil, nil, kT, &eio7u)
+var snA7A = f("PROVISIONING", &pUnit, nil, nil, kT, &enA7A)
+var smD2c = f("TERMINATED", &pUnit, nil, nil, kT, &emD2c)
+var sYuTN = f("TERMINATING", &pUnit, nil, nil, kT, &eYuTN)
+var sdpKS = f("UPDATING", &pUnit, nil, nil, kT, &edpKS)
+var s4nJP = f("MAINTENANCE_IN_PROGRESS", &pUnit, nil, nil, kT, &e4nJP)
+var syRe7 = s(&iyRe7, &myRe7, nil, kM, &eyRe7)
+var spRf6 = f("key", &inU9A, nil, nil, ks, &epRf6)
+var sp0ZT = f("value", &iH8rv, nil, nil, ks, &ep0ZT)
+var s6ywb = s(&i6ywb, &m6ywb, nil, kT, &e6ywb)
+var s9cuz = f("autonomousDatabaseBackupId", &i5NcX, nil, nil, ks, &e9cuz)
+var s2qmM = f("cloneType", &iNXIy, &mNXIy, nil, ke, &e2qmM)
+var s0zH0 = f("cloneTableSpaceList", &iXs6v, &mXs6v, nil, kL, &e0zH0)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var sNnTM = s(&iNnTM, &mNnTM, nil, kT, &eNnTM)
+var s484k = f("status", &iyubG, &myubG, nil, ke, &e484k)
+var smqMS = f("ipv4Addresses", &i8AwC, &m8AwC, nil, kL, &emqMS)
+var sF9xU = f("domainName", &pString, nil, nil, ks, &eF9xU)
+var shFrn = f("s3PolicyDocument", &pString, nil, nil, ks, &ehFrn)
+var sop04 = s(&iop04, &mop04, nil, kT, &eop04)
+var sKnog = f("dayOfWeek", &im5JB, &mm5JB, nil, kT, &eKnog)
+var srotf = f("scheduledStartTime", &pString, nil, nil, ks, &erotf)
+var sAEO9 = f("scheduledStopTime", &pString, nil, nil, ks, &eAEO9)
+var siQnJ = s(&iiQnJ, &miQnJ, nil, kL, &eiQnJ)
+var sYSh8 = f("member", &iop04, &mop04, nil, kT, &eYSh8)
+var sKR9C = s(&iKR9C, nil, nil, ks, &eKR9C)
+var soSOf = s(&ioSOf, nil, &t9, ks, &eoSOf)
+var sagXf = s(&iagXf, &magXf, nil, kL, &eagXf)
+var s2W9c = f("member", &ioSOf, nil, &t5, ks, &e2W9c)
+var sHxDq = s(&iHxDq, &mHxDq, nil, kT, &eHxDq)
+var shVRf = f("vpcEndpointId", &pString, nil, nil, ks, &ehVRf)
+var stQgA = f("vpcEndpointType", &iSX4a, &mSX4a, nil, ke, &etQgA)
+var s0a0b = s(&i0a0b, &m0a0b, &t10, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var se4zS = f("resourceId", &pString, nil, nil, ks, &ee4zS)
+var ss6ug = f("resourceType", &pString, nil, nil, ks, &es6ug)
+var sIfFT = f("quotaCode", &pString, nil, nil, ks, &eIfFT)
+var sl8Mx = s(&il8Mx, &ml8Mx, nil, ke, &el8Mx)
+var sO3Gy = f("SMART_STORAGE", &pUnit, nil, nil, kT, &eO3Gy)
+var siYvR = f("BLOCK_STORAGE", &pUnit, nil, nil, kT, &eiYvR)
+var sp3GK = s(&ip3GK, &mp3GK, nil, kL, &ep3GK)
+var spKBO = f("member", &il8Mx, &ml8Mx, nil, ke, &epKBO)
+var stSRu = s(&itSRu, &mtSRu, nil, ke, &etSRu)
+var sv0DS = f("AMD", &pUnit, nil, nil, kT, &ev0DS)
+var sUGos = f("INTEL", &pUnit, nil, nil, kT, &eUGos)
+var sStPI = f("INTEL_FLEX_X9", &pUnit, nil, nil, kT, &eStPI)
+var sHgRC = f("AMPERE_FLEX_A1", &pUnit, nil, nil, kT, &eHgRC)
+var sqn2n = s(&iqn2n, &mqn2n, nil, kU, &eqn2n)
+var stB63 = f("databaseClone", &i51xR, &m51xR, nil, kT, &etB63)
+var sElMb = f("restoreFromBackup", &i6ywb, &m6ywb, nil, kT, &eElMb)
+var sMfif = f("pointInTimeRestore", &iTpvA, &mTpvA, nil, kT, &eMfif)
+var sV6AN = f("crossRegionDataGuard", &iRgPk, &mRgPk, nil, kT, &eV6AN)
+var sZo0p = f("crossRegionDisasterRecovery", &i9f7M, &m9f7M, nil, kT, &eZo0p)
+var s1cSN = f("cloneToRefreshable", &i40yT, &m40yT, nil, kT, &e1cSN)
+var scspI = s(&icspI, &mcspI, nil, ke, &ecspI)
+var s6FA0 = f("NONE", &pUnit, nil, nil, kT, &e6FA0)
+var s9cPt = f("DATABASE", &pUnit, nil, nil, kT, &e9cPt)
+var sGvoL = f("BACKUP_FROM_ID", &pUnit, nil, nil, kT, &eGvoL)
+var sXOGt = f("BACKUP_FROM_TIMESTAMP", &pUnit, nil, nil, kT, &eXOGt)
+var sFwJ1 = f("CROSS_REGION_DATAGUARD", &pUnit, nil, nil, kT, &eFwJ1)
+var sK4Ve = f("CROSS_REGION_DISASTER_RECOVERY", &pUnit, nil, nil, kT, &eK4Ve)
+var sq928 = f("CLONE_TO_REFRESHABLE", &pUnit, nil, nil, kT, &eq928)
+var sAIPD = s(&iAIPD, &mAIPD, nil, ke, &eAIPD)
+var sKxWh = f("PRIMARY", &pUnit, nil, nil, kT, &eKxWh)
+var sRKb5 = f("SEPARATE", &pUnit, nil, nil, kT, &eRKb5)
+var sVOzK = f("NOT_APPLICABLE", &pUnit, nil, nil, kT, &eVOzK)
+var sniVe = s(&iniVe, &mniVe, nil, ke, &eniVe)
+var sB5Nu = f("ASM", &pUnit, nil, nil, kT, &eB5Nu)
+var sEf0q = f("EXASCALE", &pUnit, nil, nil, kT, &eEf0q)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &pString, nil, nil, ks, &eC1Gl)
+var sev66 = s(&iev66, &mev66, nil, kT, &eev66)
+var sI60u = f("status", &iyubG, &myubG, nil, ke, &eI60u)
+var sAkri = f("ipv4Addresses", &i8AwC, &m8AwC, nil, kL, &eAkri)
+var s28Xc = f("domainName", &pString, nil, nil, ks, &e28Xc)
+var sgULo = f("stsPolicyDocument", &pString, nil, nil, ks, &egULo)
+var sHDQz = s(&iHDQz, &mHDQz, nil, kT, &eHDQz)
+var sikgb = f("errorMessage", &pString, nil, nil, ks, &eikgb)
+var s4vwv = s(&i4vwv, &m4vwv, nil, kL, &e4vwv)
+var s5eIH = f("member", &iHDQz, &mHDQz, nil, kT, &e5eIH)
+var svyzp = s(&ivyzp, &mvyzp, nil, ke, &evyzp)
+var sLtSK = f("KmsTde", &pUnit, nil, nil, kT, &eLtSK)
+var sI2Sb = s(&iI2Sb, &mI2Sb, nil, kL, &eI2Sb)
+var sDCGc = f("member", &ij283, &mj283, nil, kT, &eDCGc)
+var sj283 = s(&ij283, &mj283, nil, kT, &ej283)
+var sm10L = f("giVersion", &pString, nil, nil, ks, &em10L)
+var sLzzb = f("shape", &pString, nil, nil, ks, &eLzzb)
+var s9vLT = f("systemVersions", &i8AwC, &m8AwC, nil, kL, &e9vLT)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &inU9A, nil, nil, ks, &eliN7)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t11, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var szMF9 = f("retryAfterSeconds", &pInteger, nil, &t7, ki, &ezMF9)
+var sqWO8 = s(&iqWO8, &mqWO8, nil, kT, &eqWO8)
+var sO7Rg = f("ttsBundleUrl", &pString, nil, nil, ks, &eO7Rg)
+var s0znI = s(&i0znI, &m0znI, nil, ke, &e0znI)
+var sHWGP = f("ROLLING_APPLY", &pUnit, nil, nil, kT, &eHWGP)
+var suTH8 = f("NON_ROLLING_APPLY", &pUnit, nil, nil, kT, &euTH8)
+var sbyu6 = f("PRECHECK", &pUnit, nil, nil, kT, &ebyu6)
+var sXURi = f("ROLLBACK", &pUnit, nil, nil, kT, &eXURi)
+var sOfYK = s(&iOfYK, &mOfYK, &t12, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iKUWJ, &mKUWJ, nil, ke, &epjkU)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &pString, nil, nil, ks, &eAgyP)
+var sfV2R = f("message", &pString, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sSppT = f("UNKNOWN_OPERATION", &pUnit, nil, nil, kT, &eSppT)
+var s8IQy = f("CANNOT_PARSE", &pUnit, nil, nil, kT, &e8IQy)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
+var sMdHs = s(&iMdHs, &mMdHs, nil, ke, &eMdHs)
+var seGNb = f("LOCAL", &pUnit, nil, nil, kT, &eeGNb)
+var spQgh = f("EXASCALE", &pUnit, nil, nil, kT, &epQgh)
+var sSX4a = s(&iSX4a, &mSX4a, nil, ke, &eSX4a)
+var syzCs = f("SERVICENETWORK", &pUnit, nil, nil, kT, &eyzCs)
+var sfxQK = s(&ifxQK, &mfxQK, nil, ke, &efxQK)
+var sgRkx = f("CUSTOMER_MANAGED_AWS_SECRET", &pUnit, nil, nil, kT, &egRkx)
+var sppm8 = f("API_REQUEST_PARAMETER", &pUnit, nil, nil, kT, &eppm8)
+var sKloq = s(&iKloq, &mKloq, nil, kU, &eKloq)
+var sdxxo = f("customerManagedAwsSecret", &ivlHM, &mvlHM, nil, kT, &edxxo)
+var stylT = s(&itylT, &mtylT, nil, kU, &etylT)
+var sV89G = f("customerManagedAwsSecret", &iXyLQ, &mXyLQ, nil, kT, &eV89G)
+var s1qz5 = s(&i1qz5, &m1qz5, nil, kT, &e1qz5)
+var sE2rm = f("passwordSource", &ifxQK, &mfxQK, nil, ke, &eE2rm)
+var saq91 = f("passwordSourceConfiguration", &iKloq, &mKloq, nil, kU, &eaq91)
+var sVQL6 = s(&iVQL6, &mVQL6, nil, ke, &eVQL6)
+var s7yzK = f("REGIONAL", &pUnit, nil, nil, kT, &e7yzK)
+var sumem = f("INSTANCE", &pUnit, nil, nil, kT, &eumem)
+var sHZbA = s(&iHZbA, &mHZbA, nil, kL, &eHZbA)
+var sSFWs = f("member", &pInteger, nil, nil, ki, &eSFWs)
+var sbrYO = s(&ibrYO, &mbrYO, nil, kT, &ebrYO)
+var sInRd = f("status", &iyubG, &myubG, nil, ke, &eInRd)
+var s5rGw = f("cidr", &pString, nil, nil, ks, &e5rGw)
+var sZsz6 = s(&iZsz6, &mZsz6, nil, kT, &eZsz6)
+var s4Lhv = f("marketplaceRegistrationToken", &pString, nil, nil, ks, &e4Lhv)
+var sF4jE = s(&iF4jE, nil, nil, kT, &eF4jE)
+var syWFL = s(&iyWFL, &myWFL, nil, kT, &eyWFL)
+var sb7QO = f("iamRoleArn", &iRsV6, nil, nil, ks, &eb7QO)
+var st1EJ = f("awsIntegration", &ivyzp, &mvyzp, nil, ke, &et1EJ)
+var sQGR3 = f("resourceArn", &ic9eP, nil, nil, ks, &eQGR3)
+var smx3f = s(&imx3f, nil, nil, kT, &emx3f)
+var sEV2Q = s(&iEV2Q, &mEV2Q, nil, kT, &eEV2Q)
+var sHnFp = f("cloudVmClusterId", &ieUog, nil, &t13, ks, &eHnFp)
+var stpTQ = f("dbServers", &i8AwC, &m8AwC, nil, kL, &etpTQ)
+var sbdzj = s(&ibdzj, &mbdzj, nil, kT, &ebdzj)
+var szGFM = f("displayName", &pString, nil, nil, ks, &ezGFM)
+var srh5X = f("status", &iG4rh, &mG4rh, nil, ke, &erh5X)
+var sa9qq = f("statusReason", &pString, nil, nil, ks, &ea9qq)
+var sza5g = f("cloudVmClusterId", &pString, nil, nil, ks, &eza5g)
+var syjsE = s(&iyjsE, &myjsE, nil, kT, &eyjsE)
+var sCggt = f("exadbVmClusterId", &i5NcX, nil, nil, ks, &eCggt)
+var sQs1Y = f("desiredNodeCount", &pInteger, nil, nil, ki, &eQs1Y)
+var sUWPq = s(&iUWPq, &mUWPq, nil, kT, &eUWPq)
+var sTmsu = f("displayName", &pString, nil, nil, ks, &eTmsu)
+var sAaCY = f("status", &iG4rh, &mG4rh, nil, ke, &eAaCY)
+var sJKVm = f("statusReason", &pString, nil, nil, ks, &eJKVm)
+var sxJqm = f("exadbVmClusterId", &pString, nil, nil, ks, &exJqm)
+var sJDTa = s(&iJDTa, &mJDTa, nil, kT, &eJDTa)
+var sldqq = f("autonomousDatabaseId", &i5NcX, nil, nil, ks, &eldqq)
+var s2vRh = f("displayName", &iJeZG, nil, nil, ks, &e2vRh)
+var scDuv = f("retentionPeriodInDays", &pInteger, nil, nil, ki, &ecDuv)
+var s4iaq = f("clientToken", &iLrxu, nil, nil, ks, &e4iaq)
+var s504H = f("tags", &iJUSk, &mJUSk, nil, kM, &e504H)
+var sbmhu = s(&ibmhu, &mbmhu, nil, kT, &ebmhu)
+var sM6Pp = f("displayName", &pString, nil, nil, ks, &eM6Pp)
+var sUKYY = f("status", &iG4rh, &mG4rh, nil, ke, &eUKYY)
+var spoYW = f("statusReason", &pString, nil, nil, ks, &epoYW)
+var s7LnX = f("autonomousDatabaseBackupId", &pString, nil, nil, ks, &e7LnX)
+var scFdm = s(&icFdm, &mcFdm, nil, kT, &ecFdm)
+var sYj8k = f("odbNetworkId", &i5NcX, nil, nil, ks, &eYj8k)
+var s0je7 = f("displayName", &iJeZG, nil, nil, ks, &e0je7)
+var stwUJ = f("dbName", &pString, nil, nil, ks, &etwUJ)
+var sz6Nh = f("adminPassword", &ioSOf, nil, &t5, ks, &ez6Nh)
+var swFuQ = f("computeCount", &pDouble, nil, nil, kx, &ewFuQ)
+var srcqG = f("dataStorageSizeInTBs", &pInteger, nil, nil, ki, &ercqG)
+var sPISR = f("dataStorageSizeInGBs", &pInteger, nil, nil, ki, &ePISR)
+var sygrb = f("dbWorkload", &iHrSY, &mHrSY, nil, ke, &eygrb)
+var s4Ixi = f("isAutoScalingEnabled", &pBoolean, nil, nil, kz, &e4Ixi)
+var sCyds = f("isAutoScalingForStorageEnabled", &pBoolean, nil, nil, kz, &eCyds)
+var s3ilv = f("licenseModel", &iWky3, &mWky3, nil, ke, &e3ilv)
+var shD6i = f("characterSet", &pString, nil, nil, ks, &ehD6i)
+var shN8r = f("ncharacterSet", &pString, nil, nil, ks, &ehN8r)
+var sqzkd = f("dbVersion", &pString, nil, nil, ks, &eqzkd)
+var sLXoe = f("databaseEdition", &iOlfg, &mOlfg, nil, ke, &eLXoe)
+var sfuVq = f("standbyAllowlistedIpsSource", &iAIPD, &mAIPD, nil, ke, &efuVq)
+var s4wdP = f("autonomousMaintenanceScheduleType", &iShGB, &mShGB, nil, ke, &e4wdP)
+var sbHT9 = f("backupRetentionPeriodInDays", &pInteger, nil, nil, ki, &ebHT9)
+var s2xIO = f("byolComputeCountLimit", &pDouble, nil, nil, kx, &e2xIO)
+var szzQR = f("cpuCoreCount", &pInteger, nil, nil, ki, &ezzQR)
+var syoLP = f("customerContactsToSendToOCI", &iOEC0, &mOEC0, nil, kL, &eyoLP)
+var sycbV = f("privateEndpointIp", &pString, nil, nil, ks, &eycbV)
+var s4hN9 = f("privateEndpointLabel", &pString, nil, nil, ks, &e4hN9)
+var s2jBP = f("resourcePoolLeaderId", &i5NcX, nil, nil, ks, &e2jBP)
+var s8U4i = f("resourcePoolSummary", &iIjJm, &mIjJm, nil, kT, &e8U4i)
+var slxDV = f("scheduledOperations", &iiQnJ, &miQnJ, nil, kL, &elxDV)
+var sElLX = f("standbyAllowlistedIps", &i8AwC, &m8AwC, nil, kL, &eElLX)
+var sn3aa = f("allowlistedIps", &i8AwC, &m8AwC, nil, kL, &en3aa)
+var sUumc = f("transportableTablespace", &iqWO8, &mqWO8, nil, kT, &eUumc)
+var sC4p2 = f("isBackupRetentionLocked", &pBoolean, nil, nil, kz, &eC4p2)
+var sL2xJ = f("isLocalDataGuardEnabled", &pBoolean, nil, nil, kz, &eL2xJ)
+var sfGWO = f("isMtlsConnectionRequired", &pBoolean, nil, nil, kz, &efGWO)
+var s6BzK = f("dbToolsDetails", &iB43F, &mB43F, nil, kL, &e6BzK)
+var sXbqn = f("source", &icspI, &mcspI, nil, ke, &eXbqn)
+var sJy2q = f("sourceConfiguration", &iqn2n, &mqn2n, nil, kU, &eJy2q)
+var seL9z = f("encryptionKeyProvider", &itnKq, &mtnKq, nil, ke, &eeL9z)
+var sGEIJ = f("encryptionKeyConfiguration", &iyI5u, &myI5u, nil, kU, &eGEIJ)
+var stFZE = f("adminPasswordSource", &iqBni, &mqBni, nil, ke, &etFZE)
+var sDb1r = f("adminPasswordSourceConfiguration", &ibjXy, &mbjXy, nil, kU, &eDb1r)
+var sCz5O = f("clientToken", &iLrxu, nil, nil, ks, &eCz5O)
+var saWOL = f("tags", &iJUSk, &mJUSk, nil, kM, &eaWOL)
+var s3A9h = s(&i3A9h, &m3A9h, nil, kT, &e3A9h)
+var sCjWJ = f("autonomousDatabaseId", &pString, nil, nil, ks, &eCjWJ)
+var sNIax = f("displayName", &pString, nil, nil, ks, &eNIax)
+var sVzc6 = f("status", &ia3kJ, &ma3kJ, nil, ke, &eVzc6)
+var s1DOn = f("statusReason", &pString, nil, nil, ks, &e1DOn)
+var s9Wqr = s(&i9Wqr, &m9Wqr, nil, kT, &e9Wqr)
+var sIA13 = f("autonomousDatabaseId", &i5NcX, nil, nil, ks, &eIA13)
+var smcfG = f("walletType", &iVQL6, &mVQL6, nil, ke, &emcfG)
+var sNKla = f("password", &ioSOf, nil, &t5, ks, &eNKla)
+var s73ST = f("passwordSource", &ifxQK, &mfxQK, nil, ke, &e73ST)
+var sRXuY = f("passwordSourceConfiguration", &itylT, &mtylT, nil, kU, &eRXuY)
+var suElx = f("clientToken", &iLrxu, nil, nil, ks, &euElx)
+var sgcOh = s(&igcOh, &mgcOh, nil, kT, &egcOh)
+var stpk8 = f("autonomousDatabaseWalletFile", &iqIj2, nil, &t14, kb, &etpk8)
+var sWxqH = s(&iWxqH, &mWxqH, nil, kT, &eWxqH)
+var szbRv = f("cloudExadataInfrastructureId", &i5NcX, nil, nil, ks, &ezbRv)
+var spIwj = f("odbNetworkId", &i5NcX, nil, nil, ks, &epIwj)
+var sHo2d = f("displayName", &iJeZG, nil, nil, ks, &eHo2d)
+var slVm3 = f("clientToken", &iLrxu, nil, nil, ks, &elVm3)
+var s9n32 = f("autonomousDataStorageSizeInTBs", &pDouble, nil, nil, kx, &e9n32)
+var shCzp = f("cpuCoreCountPerNode", &pInteger, nil, nil, ki, &ehCzp)
+var szyih = f("dbServers", &i8AwC, &m8AwC, nil, kL, &ezyih)
+var s6Wc8 = f("description", &pString, nil, nil, ks, &e6Wc8)
+var sMjPp = f("isMtlsEnabledVmCluster", &pBoolean, nil, nil, kz, &eMjPp)
+var sR0B6 = f("licenseModel", &iWky3, &mWky3, nil, ke, &eR0B6)
+var sXiiH = f("maintenanceWindow", &i73Tx, &m73Tx, nil, kT, &eXiiH)
+var sdogu = f("memoryPerOracleComputeUnitInGBs", &pInteger, nil, nil, ki, &edogu)
+var sQvxV = f("scanListenerPortNonTls", &pInteger, nil, nil, ki, &eQvxV)
+var sQSiM = f("scanListenerPortTls", &pInteger, nil, nil, ki, &eQSiM)
+var sJRvh = f("tags", &iJUSk, &mJUSk, nil, kM, &eJRvh)
+var s7LPn = f("timeZone", &pString, nil, nil, ks, &e7LPn)
+var s7Nzk = f("totalContainerDatabases", &pInteger, nil, nil, ki, &e7Nzk)
+var sxuqK = s(&ixuqK, &mxuqK, nil, kT, &exuqK)
+var sIYRz = f("displayName", &pString, nil, nil, ks, &eIYRz)
+var sxuPx = f("status", &iG4rh, &mG4rh, nil, ke, &exuPx)
+var s3Gg0 = f("statusReason", &pString, nil, nil, ks, &e3Gg0)
+var slkLp = f("cloudAutonomousVmClusterId", &pString, nil, nil, ks, &elkLp)
+var sX620 = s(&iX620, &mX620, nil, kT, &eX620)
+var s3Ktp = f("displayName", &iJeZG, nil, nil, ks, &e3Ktp)
+var s7xef = f("shape", &iLrxu, nil, nil, ks, &e7xef)
+var slTVp = f("availabilityZone", &pString, nil, nil, ks, &elTVp)
+var sds7J = f("availabilityZoneId", &pString, nil, nil, ks, &eds7J)
+var s0yV4 = f("tags", &iJUSk, &mJUSk, nil, kM, &e0yV4)
+var sL2Yt = f("computeCount", &pInteger, nil, nil, ki, &eL2Yt)
+var shRFT = f("customerContactsToSendToOCI", &iOEC0, &mOEC0, nil, kL, &ehRFT)
+var spovF = f("maintenanceWindow", &i73Tx, &m73Tx, nil, kT, &epovF)
+var sDUPa = f("storageCount", &pInteger, nil, nil, ki, &eDUPa)
+var sd2BT = f("clientToken", &iLrxu, nil, nil, ks, &ed2BT)
+var sfy69 = f("databaseServerType", &iLrxu, nil, nil, ks, &efy69)
+var sUHie = f("storageServerType", &iLrxu, nil, nil, ks, &eUHie)
+var sshmC = s(&ishmC, &mshmC, nil, kT, &eshmC)
+var surGa = f("displayName", &pString, nil, nil, ks, &eurGa)
+var s3PA2 = f("status", &iG4rh, &mG4rh, nil, ke, &e3PA2)
+var suoXM = f("statusReason", &pString, nil, nil, ks, &euoXM)
+var sMfzk = f("cloudExadataInfrastructureId", &pString, nil, nil, ks, &eMfzk)
+var s4e6o = s(&i4e6o, &m4e6o, nil, kT, &e4e6o)
+var s8u2o = f("cloudExadataInfrastructureId", &i5NcX, nil, nil, ks, &e8u2o)
+var ssNS8 = f("exascaleDbStorageVaultId", &i5NcX, nil, nil, ks, &esNS8)
+var szq9l = f("vmFileSystemStorageType", &iMdHs, &mMdHs, nil, ke, &ezq9l)
+var sTbLb = f("vmBackupStorageType", &iMdHs, &mMdHs, nil, ke, &eTbLb)
+var s1evM = f("fileSystemConfigurationDetails", &imwgE, &mmwgE, nil, kL, &e1evM)
+var sFdpr = f("cpuCoreCount", &pInteger, nil, nil, ki, &eFdpr)
+var sID2H = f("displayName", &iJeZG, nil, nil, ks, &eID2H)
+var smw6f = f("giVersion", &pString, nil, nil, ks, &emw6f)
+var s23Kb = f("hostname", &i55xb, nil, nil, ks, &e23Kb)
+var sDr1t = f("sshPublicKeys", &i8AwC, &m8AwC, nil, kL, &eDr1t)
+var sog5Z = f("odbNetworkId", &i5NcX, nil, nil, ks, &eog5Z)
+var sWgN7 = f("clusterName", &ipQ6x, nil, nil, ks, &eWgN7)
+var s39tg = f("dataCollectionOptions", &iDYNv, &mDYNv, nil, kT, &e39tg)
+var sQJOx = f("dataStorageSizeInTBs", &pDouble, nil, nil, kx, &eQJOx)
+var sX4b7 = f("dbNodeStorageSizeInGBs", &pInteger, nil, nil, ki, &eX4b7)
+var stJtv = f("dbServers", &i8AwC, &m8AwC, nil, kL, &etJtv)
+var s8XSV = f("tags", &iJUSk, &mJUSk, nil, kM, &e8XSV)
+var sK2eA = f("isLocalBackupEnabled", &pBoolean, nil, nil, kz, &eK2eA)
+var sPoWo = f("isSparseDiskgroupEnabled", &pBoolean, nil, nil, kz, &ePoWo)
+var svDiq = f("licenseModel", &iWky3, &mWky3, nil, ke, &evDiq)
+var sN5UD = f("memorySizeInGBs", &pInteger, nil, nil, ki, &eN5UD)
+var sITIF = f("systemVersion", &pString, nil, nil, ks, &eITIF)
+var sfCTm = f("timeZone", &pString, nil, nil, ks, &efCTm)
+var sN8jQ = f("clientToken", &iLrxu, nil, nil, ks, &eN8jQ)
+var scCI1 = f("scanListenerPortTcp", &pInteger, nil, nil, ki, &ecCI1)
+var swmXj = s(&iwmXj, &mwmXj, nil, kT, &ewmXj)
+var sjwpl = f("displayName", &pString, nil, nil, ks, &ejwpl)
+var sYuW1 = f("status", &iG4rh, &mG4rh, nil, ke, &eYuW1)
+var sy70P = f("statusReason", &pString, nil, nil, ks, &ey70P)
+var sgP1j = f("cloudVmClusterId", &pString, nil, nil, ks, &egP1j)
+var ski4G = s(&iki4G, &mki4G, nil, kT, &eki4G)
+var s8SAF = f("displayName", &iJeZG, nil, nil, ks, &e8SAF)
+var svTcb = f("enabledEcpuCount", &pInteger, nil, nil, ki, &evTcb)
+var sJckH = f("exascaleDbStorageVaultId", &i5NcX, nil, nil, ks, &eJckH)
+var s3ksm = f("gridImageId", &pString, nil, nil, ks, &e3ksm)
+var sEH2z = f("hostname", &i55xb, nil, nil, ks, &eEH2z)
+var sYMh9 = f("nodeCount", &pInteger, nil, nil, ki, &eYMh9)
+var s2BIA = f("odbNetworkId", &i5NcX, nil, nil, ks, &e2BIA)
+var sYNjn = f("shape", &pString, nil, nil, ks, &eYNjn)
+var sMoFW = f("sshPublicKeys", &i8AwC, &m8AwC, nil, kL, &eMoFW)
+var sy74x = f("totalEcpuCount", &pInteger, nil, nil, ki, &ey74x)
+var siX4f = f("vmFileSystemStorageTotalSizeInGBs", &pInteger, nil, nil, ki, &eiX4f)
+var sqfLD = f("clusterName", &ipQ6x, nil, nil, ks, &eqfLD)
+var siJIN = f("dataCollectionOptions", &iDYNv, &mDYNv, nil, kT, &eiJIN)
+var s7pZR = f("licenseModel", &iWky3, &mWky3, nil, ke, &e7pZR)
+var sDorf = f("scanListenerPortTcp", &pInteger, nil, nil, ki, &eDorf)
+var s8e2U = f("scanListenerPortTcpSsl", &pInteger, nil, nil, ki, &e8e2U)
+var sGaO3 = f("shapeAttribute", &il8Mx, &ml8Mx, nil, ke, &eGaO3)
+var sxF74 = f("systemVersion", &pString, nil, nil, ks, &exF74)
+var spuCv = f("tags", &iJUSk, &mJUSk, nil, kM, &epuCv)
+var sYxPf = f("timeZone", &pString, nil, nil, ks, &eYxPf)
+var szVct = f("clientToken", &iLrxu, nil, nil, ks, &ezVct)
+var sQH0E = s(&iQH0E, &mQH0E, nil, kT, &eQH0E)
+var sJxws = f("displayName", &pString, nil, nil, ks, &eJxws)
+var sQW9B = f("status", &iG4rh, &mG4rh, nil, ke, &eQW9B)
+var sdEh0 = f("statusReason", &pString, nil, nil, ks, &edEh0)
+var sWzUe = f("exadbVmClusterId", &pString, nil, nil, ks, &eWzUe)
+var szvQQ = s(&izvQQ, &mzvQQ, nil, kT, &ezvQQ)
+var s9dta = f("displayName", &iJeZG, nil, nil, ks, &e9dta)
+var sEcIT = f("highCapacityDatabaseStorageTotalSizeInGBs", &pInteger, nil, nil, ki, &eEcIT)
+var sGOhC = f("additionalFlashCacheInPercent", &pInteger, nil, nil, ki, &eGOhC)
+var sqTgw = f("autoscaleLimitInGBs", &pInteger, nil, nil, ki, &eqTgw)
+var saDii = f("cloudExadataInfrastructureId", &i5NcX, nil, nil, ks, &eaDii)
+var scuWN = f("availabilityZoneId", &pString, nil, nil, ks, &ecuWN)
+var sgetR = f("availabilityZone", &pString, nil, nil, ks, &egetR)
+var suK47 = f("description", &pString, nil, nil, ks, &euK47)
+var sngYA = f("isAutoscaleEnabled", &pBoolean, nil, nil, kz, &engYA)
+var somoA = f("tags", &iJUSk, &mJUSk, nil, kM, &eomoA)
+var sIlxa = f("timeZone", &pString, nil, nil, ks, &eIlxa)
+var s0rtu = f("clientToken", &iLrxu, nil, nil, ks, &e0rtu)
+var sL5Kr = s(&iL5Kr, &mL5Kr, nil, kT, &eL5Kr)
+var s9lRC = f("displayName", &pString, nil, nil, ks, &e9lRC)
+var s7X6S = f("status", &iG4rh, &mG4rh, nil, ke, &e7X6S)
+var s9xu8 = f("statusReason", &pString, nil, nil, ks, &e9xu8)
+var sjvr8 = f("exascaleDbStorageVaultId", &pString, nil, nil, ks, &ejvr8)
+var sNceu = s(&iNceu, &mNceu, nil, kT, &eNceu)
+var s6ET2 = f("displayName", &iJeZG, nil, nil, ks, &e6ET2)
+var sZwqt = f("availabilityZone", &pString, nil, nil, ks, &eZwqt)
+var sis1p = f("availabilityZoneId", &pString, nil, nil, ks, &eis1p)
+var s0XtB = f("clientSubnetCidr", &pString, nil, nil, ks, &e0XtB)
+var syCmF = f("backupSubnetCidr", &pString, nil, nil, ks, &eyCmF)
+var smfkt = f("customDomainName", &pString, nil, nil, ks, &emfkt)
+var sYscl = f("defaultDnsPrefix", &pString, nil, nil, ks, &eYscl)
+var sjicZ = f("clientToken", &iLrxu, nil, nil, ks, &ejicZ)
+var sFuyd = f("s3Access", &iIXyf, &mIXyf, nil, ke, &eFuyd)
+var sn38g = f("zeroEtlAccess", &iIXyf, &mIXyf, nil, ke, &en38g)
+var sh4GW = f("stsAccess", &iIXyf, &mIXyf, nil, ke, &eh4GW)
+var sqsFF = f("kmsAccess", &iIXyf, &mIXyf, nil, ke, &eqsFF)
+var sTNoN = f("s3PolicyDocument", &iYAeA, nil, nil, ks, &eTNoN)
+var sEZR8 = f("stsPolicyDocument", &iYAeA, nil, nil, ks, &eEZR8)
+var s979C = f("kmsPolicyDocument", &iYAeA, nil, nil, ks, &e979C)
+var sYki1 = f("crossRegionS3RestoreSourcesToEnable", &i8AwC, &m8AwC, nil, kL, &eYki1)
+var s8Vcr = f("tags", &iJUSk, &mJUSk, nil, kM, &e8Vcr)
+var scyGW = s(&icyGW, &mcyGW, nil, kT, &ecyGW)
+var s9HIV = f("displayName", &pString, nil, nil, ks, &e9HIV)
+var s7nOm = f("status", &iG4rh, &mG4rh, nil, ke, &e7nOm)
+var stTZT = f("statusReason", &pString, nil, nil, ks, &etTZT)
+var sRcVz = f("odbNetworkId", &pString, nil, nil, ks, &eRcVz)
+var sNpf9 = s(&iNpf9, &mNpf9, nil, kT, &eNpf9)
+var sKNB3 = f("odbNetworkId", &i5NcX, nil, nil, ks, &eKNB3)
+var sSIJu = f("peerNetworkId", &i5NcX, nil, nil, ks, &eSIJu)
+var sfkKR = f("displayName", &iJeZG, nil, nil, ks, &efkKR)
+var ssySX = f("peerNetworkCidrsToBeAdded", &irNB7, &mrNB7, nil, kL, &esySX)
+var sQjD5 = f("peerNetworkRouteTableIds", &iURbT, &mURbT, nil, kL, &eQjD5)
+var s6nbW = f("clientToken", &iLrxu, nil, nil, ks, &e6nbW)
+var s0nRs = f("tags", &iJUSk, &mJUSk, nil, kM, &e0nRs)
+var sRrhK = s(&iRrhK, &mRrhK, nil, kT, &eRrhK)
+var sTbZa = f("displayName", &pString, nil, nil, ks, &eTbZa)
+var swFUh = f("status", &iG4rh, &mG4rh, nil, ke, &ewFUh)
+var sUW2G = f("statusReason", &pString, nil, nil, ks, &eUW2G)
+var siRue = f("odbPeeringConnectionId", &pString, nil, nil, ks, &eiRue)
+var s16Zo = s(&i16Zo, &m16Zo, nil, kT, &e16Zo)
+var smBQ7 = f("autonomousDatabaseBackupId", &ieUog, nil, &t13, ks, &emBQ7)
+var s5ibH = s(&i5ibH, nil, nil, kT, &e5ibH)
+var sLyz2 = s(&iLyz2, &mLyz2, nil, kT, &eLyz2)
+var sc1ov = f("autonomousDatabaseId", &i5NcX, nil, &t13, ks, &ec1ov)
+var sZfkP = s(&iZfkP, nil, nil, kT, &eZfkP)
+var svTZs = s(&ivTZs, &mvTZs, nil, kT, &evTZs)
+var s1Xre = f("cloudAutonomousVmClusterId", &ieUog, nil, &t13, ks, &e1Xre)
+var sK7f9 = s(&iK7f9, nil, nil, kT, &eK7f9)
+var sMfJ4 = s(&iMfJ4, &mMfJ4, nil, kT, &eMfJ4)
+var sYQeK = f("cloudExadataInfrastructureId", &i5NcX, nil, &t13, ks, &eYQeK)
+var snnUn = s(&innUn, nil, nil, kT, &ennUn)
+var saYi0 = s(&iaYi0, &maYi0, nil, kT, &eaYi0)
+var sbMpY = f("cloudVmClusterId", &ieUog, nil, &t13, ks, &ebMpY)
+var szi74 = s(&izi74, nil, nil, kT, &ezi74)
+var sTPsw = s(&iTPsw, &mTPsw, nil, kT, &eTPsw)
+var sYBfW = f("exadbVmClusterId", &i5NcX, nil, nil, ks, &eYBfW)
+var sWufQ = s(&iWufQ, nil, nil, kT, &eWufQ)
+var sUjW2 = s(&iUjW2, &mUjW2, nil, kT, &eUjW2)
+var sVm9X = f("exascaleDbStorageVaultId", &i5NcX, nil, nil, ks, &eVm9X)
+var sm5vw = s(&im5vw, nil, nil, kT, &em5vw)
+var sDWsN = s(&iDWsN, &mDWsN, nil, kT, &eDWsN)
+var srfXf = f("odbNetworkId", &i5NcX, nil, &t13, ks, &erfXf)
+var skYqT = f("deleteAssociatedResources", &pBoolean, nil, nil, kz, &ekYqT)
+var sKna6 = s(&iKna6, nil, nil, kT, &eKna6)
+var sd4JH = s(&id4JH, &md4JH, nil, kT, &ed4JH)
+var s6siY = f("odbPeeringConnectionId", &i5NcX, nil, &t13, ks, &e6siY)
+var sLEmL = s(&iLEmL, nil, nil, kT, &eLEmL)
+var s3amM = s(&i3amM, &m3amM, nil, kT, &e3amM)
+var suOQj = f("iamRoleArn", &iRsV6, nil, nil, ks, &euOQj)
+var s3jT0 = f("awsIntegration", &ivyzp, &mvyzp, nil, ke, &e3jT0)
+var srvUj = f("resourceArn", &ic9eP, nil, nil, ks, &ervUj)
+var suCBk = s(&iuCBk, nil, nil, kT, &euCBk)
+var sTxKO = s(&iTxKO, &mTxKO, nil, kT, &eTxKO)
+var s6UHc = f("cloudVmClusterId", &ieUog, nil, &t13, ks, &e6UHc)
+var sLIU7 = f("dbServers", &i8AwC, &m8AwC, nil, kL, &eLIU7)
+var sx0zg = s(&ix0zg, &mx0zg, nil, kT, &ex0zg)
+var sRtQ7 = f("displayName", &pString, nil, nil, ks, &eRtQ7)
+var setTG = f("status", &iG4rh, &mG4rh, nil, ke, &eetTG)
+var s20Zr = f("statusReason", &pString, nil, nil, ks, &e20Zr)
+var ss3Tb = f("cloudVmClusterId", &pString, nil, nil, ks, &es3Tb)
+var sBevU = s(&iBevU, &mBevU, nil, kT, &eBevU)
+var sBTJ0 = f("exadbVmClusterId", &i5NcX, nil, nil, ks, &eBTJ0)
+var stsUx = f("dbNodeIds", &iIKFQ, &mIKFQ, nil, kL, &etsUx)
+var sVSSB = s(&iVSSB, &mVSSB, nil, kT, &eVSSB)
+var s4K1m = f("displayName", &pString, nil, nil, ks, &e4K1m)
+var sRAfq = f("status", &iG4rh, &mG4rh, nil, ke, &eRAfq)
+var snRQ3 = f("statusReason", &pString, nil, nil, ks, &enRQ3)
+var sG0fR = f("exadbVmClusterId", &pString, nil, nil, ks, &eG0fR)
+var s4gC6 = s(&i4gC6, &m4gC6, nil, kT, &e4gC6)
+var seKAo = f("autonomousDatabaseId", &i5NcX, nil, nil, ks, &eeKAo)
+var s2S9o = f("peerDbArn", &iL3Ec, nil, nil, ks, &e2S9o)
+var sSwpD = s(&iSwpD, &mSwpD, nil, kT, &eSwpD)
+var sJbQw = f("autonomousDatabaseId", &pString, nil, nil, ks, &eJbQw)
+var siZH5 = f("displayName", &pString, nil, nil, ks, &eiZH5)
+var sZQv3 = f("status", &ia3kJ, &ma3kJ, nil, ke, &eZQv3)
+var sit0F = f("statusReason", &pString, nil, nil, ks, &eit0F)
+var s7FWh = s(&i7FWh, &m7FWh, nil, kT, &e7FWh)
+var sVjo9 = f("autonomousDatabaseBackupId", &ieUog, nil, &t13, ks, &eVjo9)
+var s12n6 = s(&i12n6, &m12n6, nil, kT, &e12n6)
+var s4Z1v = f("autonomousDatabaseBackup", &iWRUp, &mWRUp, nil, kT, &e4Z1v)
+var s80uK = s(&i80uK, &m80uK, nil, kT, &e80uK)
+var sbD8u = f("autonomousDatabaseId", &i5NcX, nil, &t13, ks, &ebD8u)
+var sLfOC = s(&iLfOC, &mLfOC, nil, kT, &eLfOC)
+var sTsLk = f("autonomousDatabase", &iXVmU, &mXVmU, nil, kT, &eTsLk)
+var sAlyM = s(&iAlyM, &mAlyM, nil, kT, &eAlyM)
+var sxntM = f("autonomousDatabaseId", &i5NcX, nil, nil, ks, &exntM)
+var sSx8k = s(&iSx8k, &mSx8k, nil, kT, &eSx8k)
+var sdRHv = f("autonomousDatabaseWalletDetails", &iv7ZD, &mv7ZD, nil, kT, &edRHv)
+var s7ywI = s(&i7ywI, &m7ywI, nil, kT, &e7ywI)
+var s8Vtq = f("cloudAutonomousVmClusterId", &ieUog, nil, &t13, ks, &e8Vtq)
+var sPbDr = s(&iPbDr, &mPbDr, nil, kT, &ePbDr)
+var subj4 = f("cloudAutonomousVmCluster", &iW5Jh, &mW5Jh, nil, kT, &eubj4)
+var sjJlT = s(&ijJlT, &mjJlT, nil, kT, &ejJlT)
+var ssm0j = f("cloudExadataInfrastructureId", &i5NcX, nil, &t13, ks, &esm0j)
+var sOWQE = s(&iOWQE, &mOWQE, nil, kT, &eOWQE)
+var s0Tkc = f("cloudExadataInfrastructure", &ih1tJ, &mh1tJ, nil, kT, &e0Tkc)
+var sCPRL = s(&iCPRL, &mCPRL, nil, kT, &eCPRL)
+var s4n7Q = f("cloudExadataInfrastructureId", &i5NcX, nil, &t13, ks, &e4n7Q)
+var sPnnu = f("dbServers", &i8AwC, &m8AwC, nil, kL, &ePnnu)
+var sw0vn = s(&iw0vn, &mw0vn, nil, kT, &ew0vn)
+var sx7Z4 = f("cloudExadataInfrastructureUnallocatedResources", &iEW37, &mEW37, nil, kT, &ex7Z4)
+var s50O4 = s(&i50O4, &m50O4, nil, kT, &e50O4)
+var sgb1m = f("cloudVmClusterId", &ieUog, nil, &t13, ks, &egb1m)
+var s9jv2 = s(&i9jv2, &m9jv2, nil, kT, &e9jv2)
+var sA3N1 = f("cloudVmCluster", &ixJdv, &mxJdv, nil, kT, &eA3N1)
+var sdzyi = s(&idzyi, &mdzyi, nil, kT, &edzyi)
+var s83pg = f("cloudVmClusterId", &ieUog, nil, nil, ks, &e83pg)
+var shWfo = f("exadbVmClusterId", &ieUog, nil, nil, ks, &ehWfo)
+var sySR8 = f("dbNodeId", &ieUog, nil, &t13, ks, &eySR8)
+var sVcXM = s(&iVcXM, &mVcXM, nil, kT, &eVcXM)
+var s0Z5N = f("dbNode", &iT5pV, &mT5pV, nil, kT, &e0Z5N)
+var sliRa = s(&iliRa, &mliRa, nil, kT, &eliRa)
+var sKJH0 = f("cloudExadataInfrastructureId", &i5NcX, nil, &t13, ks, &eKJH0)
+var sFBGo = f("dbServerId", &ieUog, nil, &t13, ks, &eFBGo)
+var spLBg = s(&ipLBg, &mpLBg, nil, kT, &epLBg)
+var sA72M = f("dbServer", &inRw2, &mnRw2, nil, kT, &eA72M)
+var sKoT8 = s(&iKoT8, &mKoT8, nil, kT, &eKoT8)
+var sFBBj = f("exadbVmClusterId", &i5NcX, nil, nil, ks, &eFBBj)
+var srX3d = s(&irX3d, &mrX3d, nil, kT, &erX3d)
+var seh4q = f("exadbVmCluster", &i01cL, &m01cL, nil, kT, &eeh4q)
+var s1DM7 = s(&i1DM7, &m1DM7, nil, kT, &e1DM7)
+var sbCAg = f("exascaleDbStorageVaultId", &i5NcX, nil, nil, ks, &ebCAg)
+var ss2Nf = s(&is2Nf, &ms2Nf, nil, kT, &es2Nf)
+var sKotH = f("exascaleDbStorageVault", &ilKAg, &mlKAg, nil, kT, &eKotH)
+var sxEmc = s(&ixEmc, nil, nil, kT, &exEmc)
+var s8CLo = s(&i8CLo, &m8CLo, nil, kT, &e8CLo)
+var skX8N = f("status", &iyqey, &myqey, nil, ke, &ekX8N)
+var sghXN = f("existingTenancyActivationLink", &pString, nil, nil, ks, &eghXN)
+var s1LZL = f("newTenancyActivationLink", &pString, nil, nil, ks, &e1LZL)
+var sSLQY = f("ociIdentityDomain", &i55X9, &m55X9, nil, kT, &eSLQY)
+var smQey = f("autonomousDatabaseOciIntegrationIamRoles", &iY3r4, &mY3r4, nil, kL, &emQey)
+var sbMFJ = f("linkedOciTenancyId", &pString, nil, nil, ks, &ebMFJ)
+var sv8Ff = f("linkedOciCompartmentId", &pString, nil, nil, ks, &ev8Ff)
+var sPv2J = f("subscriptionErrors", &i4vwv, &m4vwv, nil, kL, &ePv2J)
+var shHSN = s(&ihHSN, &mhHSN, nil, kT, &ehHSN)
+var sWNaR = f("odbNetworkId", &i5NcX, nil, &t13, ks, &eWNaR)
+var sWCCq = s(&iWCCq, &mWCCq, nil, kT, &eWCCq)
+var sWl5j = f("odbNetwork", &i6inT, &m6inT, nil, kT, &eWl5j)
+var sQXzT = s(&iQXzT, &mQXzT, nil, kT, &eQXzT)
+var sKrM9 = f("odbPeeringConnectionId", &i5NcX, nil, &t13, ks, &eKrM9)
+var sm3j7 = s(&im3j7, &mm3j7, nil, kT, &em3j7)
+var sZw35 = f("odbPeeringConnection", &ipURA, &mpURA, nil, kT, &eZw35)
+var s3niS = s(&i3niS, &m3niS, nil, kT, &e3niS)
+var slLhb = f("ociIdentityDomain", &pBoolean, nil, nil, kz, &elLhb)
+var sqFL6 = f("autonomousDatabaseOciAwsSecretsManagerIntegration", &iIXyf, &mIXyf, nil, ke, &eqFL6)
+var slGWQ = s(&ilGWQ, nil, nil, kT, &elGWQ)
+var sBi33 = s(&iBi33, &mBi33, nil, kT, &eBi33)
+var shDFF = f("maxResults", &pInteger, nil, &t15, ki, &ehDFF)
+var sIJBJ = f("nextToken", &pString, nil, &t16, ks, &eIJBJ)
+var sdHmW = f("autonomousDatabaseId", &ieUog, nil, &t13, ks, &edHmW)
+var sWhUc = f("status", &i4Wta, &m4Wta, nil, ke, &eWhUc)
+var s9VZu = f("type", &i3FiM, &m3FiM, nil, ke, &e9VZu)
+var s2wi0 = s(&i2wi0, &m2wi0, nil, kT, &e2wi0)
+var s39Sa = f("nextToken", &pString, nil, nil, ks, &e39Sa)
+var sSw2e = f("autonomousDatabaseBackups", &iOT4D, &mOT4D, nil, kL, &eSw2e)
+var sJQgs = s(&iJQgs, &mJQgs, nil, kT, &eJQgs)
+var sCLfi = f("maxResults", &pInteger, nil, &t15, ki, &eCLfi)
+var s9RZp = f("nextToken", &pString, nil, &t16, ks, &e9RZp)
+var sbqaL = f("characterSetType", &ixKe7, &mxKe7, nil, ke, &ebqaL)
+var sfSqJ = s(&ifSqJ, &mfSqJ, nil, kT, &efSqJ)
+var sFZuj = f("nextToken", &pString, nil, nil, ks, &eFZuj)
+var soRuU = f("autonomousDatabaseCharacterSets", &iP4y8, &mP4y8, nil, kL, &eoRuU)
+var sIlIJ = s(&iIlIJ, &mIlIJ, nil, kT, &eIlIJ)
+var sVnVZ = f("maxResults", &pInteger, nil, &t15, ki, &eVnVZ)
+var sqm8b = f("nextToken", &pString, nil, &t16, ks, &eqm8b)
+var sRPbX = f("autonomousDatabaseId", &i5NcX, nil, &t13, ks, &eRPbX)
+var sU2oB = s(&iU2oB, &mU2oB, nil, kT, &eU2oB)
+var sZGM2 = f("nextToken", &pString, nil, nil, ks, &eZGM2)
+var sNGlE = f("autonomousDatabaseClones", &iM4C0, &mM4C0, nil, kL, &eNGlE)
+var sYxma = s(&iYxma, &mYxma, nil, kT, &eYxma)
+var sJYqb = f("maxResults", &pInteger, nil, &t15, ki, &eJYqb)
+var sfWBX = f("nextToken", &pString, nil, &t16, ks, &efWBX)
+var szPU6 = f("autonomousDatabaseId", &i5NcX, nil, &t13, ks, &ezPU6)
+var ssrg5 = s(&isrg5, &msrg5, nil, kT, &esrg5)
+var sZmB2 = f("nextToken", &pString, nil, nil, ks, &eZmB2)
+var sTG6Q = f("autonomousDatabasePeers", &ikkto, &mkkto, nil, kL, &eTG6Q)
+var sUmBs = s(&iUmBs, &mUmBs, nil, kT, &eUmBs)
+var s4Tld = f("maxResults", &pInteger, nil, &t15, ki, &e4Tld)
+var s6dga = f("nextToken", &pString, nil, &t16, ks, &e6dga)
+var sLBea = f("autonomousDatabaseId", &i5NcX, nil, &t13, ks, &eLBea)
+var sLWOo = s(&iLWOo, &mLWOo, nil, kT, &eLWOo)
+var skS2c = f("nextToken", &pString, nil, nil, ks, &ekS2c)
+var sdIhf = f("autonomousDatabaseRefreshableClones", &iszxR, &mszxR, nil, kL, &edIhf)
+var sPnch = s(&iPnch, &mPnch, nil, kT, &ePnch)
+var s31hK = f("maxResults", &pInteger, nil, &t15, ki, &e31hK)
+var s6elJ = f("nextToken", &pString, nil, &t16, ks, &e6elJ)
+var skqcj = s(&ikqcj, &mkqcj, nil, kT, &ekqcj)
+var sAGk9 = f("nextToken", &pString, nil, nil, ks, &eAGk9)
+var sxdBZ = f("autonomousDatabases", &iM4C0, &mM4C0, nil, kL, &exdBZ)
+var sbsFl = s(&ibsFl, &mbsFl, nil, kT, &ebsFl)
+var sFtb7 = f("maxResults", &pInteger, nil, &t15, ki, &eFtb7)
+var sWDAQ = f("nextToken", &pString, nil, &t16, ks, &eWDAQ)
+var seDpp = f("dbWorkload", &iHrSY, &mHrSY, nil, ke, &eeDpp)
+var si5Bo = s(&ii5Bo, &mi5Bo, nil, kT, &ei5Bo)
+var sten0 = f("nextToken", &pString, nil, nil, ks, &eten0)
+var sBx9P = f("autonomousDatabaseVersions", &ipfAp, &mpfAp, nil, kL, &eBx9P)
+var sYkdM = s(&iYkdM, &mYkdM, nil, kT, &eYkdM)
+var s00Q8 = f("maxResults", &pInteger, nil, &t15, ki, &e00Q8)
+var spd9B = f("nextToken", &pString, nil, &t16, ks, &epd9B)
+var sYRaE = f("cloudAutonomousVmClusterId", &ieUog, nil, &t13, ks, &eYRaE)
+var sWgz9 = s(&iWgz9, &mWgz9, nil, kT, &eWgz9)
+var snNIM = f("nextToken", &pString, nil, nil, ks, &enNIM)
+var svlne = f("autonomousVirtualMachines", &ifrCv, &mfrCv, nil, kL, &evlne)
+var sZXaO = s(&iZXaO, &mZXaO, nil, kT, &eZXaO)
+var soEgs = f("maxResults", &pInteger, nil, &t15, ki, &eoEgs)
+var sI2P2 = f("nextToken", &pString, nil, &t16, ks, &eI2P2)
+var swT6e = f("cloudExadataInfrastructureId", &i5NcX, nil, nil, ks, &ewT6e)
+var sejR5 = s(&iejR5, &mejR5, nil, kT, &eejR5)
+var sRqRH = f("nextToken", &pString, nil, nil, ks, &eRqRH)
+var sISRg = f("cloudAutonomousVmClusters", &iOeHZ, &mOeHZ, nil, kL, &eISRg)
+var sfTSc = s(&ifTSc, &mfTSc, nil, kT, &efTSc)
+var sgweq = f("maxResults", &pInteger, nil, &t15, ki, &egweq)
+var sIFDB = f("nextToken", &pString, nil, &t16, ks, &eIFDB)
+var sDFVC = s(&iDFVC, &mDFVC, nil, kT, &eDFVC)
+var sQV2c = f("nextToken", &pString, nil, nil, ks, &eQV2c)
+var smRwd = f("cloudExadataInfrastructures", &iJwb2, &mJwb2, nil, kL, &emRwd)
+var sBd4E = s(&iBd4E, &mBd4E, nil, kT, &eBd4E)
+var s3HqM = f("maxResults", &pInteger, nil, &t15, ki, &e3HqM)
+var sSGiC = f("nextToken", &pString, nil, &t16, ks, &eSGiC)
+var shmY6 = f("cloudExadataInfrastructureId", &i5NcX, nil, nil, ks, &ehmY6)
+var spMVe = s(&ipMVe, &mpMVe, nil, kT, &epMVe)
+var sYfGs = f("nextToken", &pString, nil, nil, ks, &eYfGs)
+var sRgEn = f("cloudVmClusters", &iAQ1r, &mAQ1r, nil, kL, &eRgEn)
+var sqp7J = s(&iqp7J, &mqp7J, nil, kT, &eqp7J)
+var sIlhr = f("maxResults", &pInteger, nil, &t15, ki, &eIlhr)
+var sYA2e = f("nextToken", &pString, nil, &t16, ks, &eYA2e)
+var sXwQC = f("cloudVmClusterId", &ieUog, nil, nil, ks, &eXwQC)
+var swBd3 = f("exadbVmClusterId", &ieUog, nil, nil, ks, &ewBd3)
+var so63L = s(&io63L, &mo63L, nil, kT, &eo63L)
+var sAOEI = f("nextToken", &pString, nil, nil, ks, &eAOEI)
+var sQglV = f("dbNodes", &i1UXB, &m1UXB, nil, kL, &eQglV)
+var slaVA = s(&ilaVA, &mlaVA, nil, kT, &elaVA)
+var sjORk = f("cloudExadataInfrastructureId", &i5NcX, nil, &t13, ks, &ejORk)
+var soee6 = f("maxResults", &pInteger, nil, &t15, ki, &eoee6)
+var sBpqG = f("nextToken", &pString, nil, &t16, ks, &eBpqG)
+var sI8Dq = s(&iI8Dq, &mI8Dq, nil, kT, &eI8Dq)
+var szTfM = f("nextToken", &pString, nil, nil, ks, &ezTfM)
+var so3WT = f("dbServers", &iQr8C, &mQr8C, nil, kL, &eo3WT)
+var sKUjt = s(&iKUjt, &mKUjt, nil, kT, &eKUjt)
+var sAxSA = f("maxResults", &pInteger, nil, &t15, ki, &eAxSA)
+var sslOD = f("nextToken", &pString, nil, &t16, ks, &eslOD)
+var sFRIV = f("availabilityZone", &pString, nil, nil, ks, &eFRIV)
+var sWQlt = f("availabilityZoneId", &pString, nil, nil, ks, &eWQlt)
+var sLXeY = f("shapeFamily", &pString, nil, nil, ks, &eLXeY)
+var stSor = s(&itSor, &mtSor, nil, kT, &etSor)
+var s2aDp = f("nextToken", &pString, nil, nil, ks, &e2aDp)
+var sMga5 = f("dbSystemShapes", &iNpGV, &mNpGV, nil, kL, &eMga5)
+var sZcmH = s(&iZcmH, &mZcmH, nil, kT, &eZcmH)
+var sei58 = f("exascaleDbStorageVaultId", &i5NcX, nil, &t17, ks, &eei58)
+var sFc4u = f("maxResults", &pInteger, nil, &t15, ki, &eFc4u)
+var s971k = f("nextToken", &pString, nil, &t16, ks, &e971k)
+var s8w5y = s(&i8w5y, &m8w5y, nil, kT, &e8w5y)
+var s0WmU = f("nextToken", &pString, nil, nil, ks, &e0WmU)
+var smd5h = f("exadbVmClusters", &ihaOD, &mhaOD, nil, kL, &emd5h)
+var sept3 = s(&iept3, &mept3, nil, kT, &eept3)
+var sGqFB = f("maxResults", &pInteger, nil, &t15, ki, &eGqFB)
+var sqmGr = f("nextToken", &pString, nil, &t16, ks, &eqmGr)
+var sZwxj = f("cloudExadataInfrastructureId", &i5NcX, nil, nil, ks, &eZwxj)
+var sPC9y = f("vaultType", &iDZnI, &mDZnI, nil, ke, &ePC9y)
+var sMRSq = s(&iMRSq, &mMRSq, nil, kT, &eMRSq)
+var stOBl = f("nextToken", &pString, nil, nil, ks, &etOBl)
+var s0vBI = f("exascaleDbStorageVaults", &iGK9c, &mGK9c, nil, kL, &e0vBI)
+var sOzQP = s(&iOzQP, &mOzQP, nil, kT, &eOzQP)
+var srR1o = f("maxResults", &pInteger, nil, &t15, ki, &erR1o)
+var sjY5i = f("nextToken", &pString, nil, &t16, ks, &ejY5i)
+var seGHf = f("shape", &pString, nil, nil, ks, &eeGHf)
+var sJCfy = s(&iJCfy, &mJCfy, nil, kT, &eJCfy)
+var s6OVU = f("nextToken", &pString, nil, nil, ks, &e6OVU)
+var sayEj = f("flexComponents", &iWcCX, &mWcCX, nil, kL, &eayEj)
+var sy1U2 = s(&iy1U2, &my1U2, nil, kT, &ey1U2)
+var sbXt7 = f("giVersion", &pString, nil, nil, ks, &ebXt7)
+var sy4vU = f("maxResults", &pInteger, nil, nil, ki, &ey4vU)
+var s7juC = f("nextToken", &pString, nil, nil, ks, &e7juC)
+var senTW = f("shapeFamily", &pString, nil, nil, ks, &eenTW)
+var shINP = f("availabilityZone", &pString, nil, nil, ks, &ehINP)
+var sIpW8 = f("availabilityZoneId", &pString, nil, nil, ks, &eIpW8)
+var sofdo = s(&iofdo, &mofdo, nil, kT, &eofdo)
+var sRcyB = f("nextToken", &pString, nil, nil, ks, &eRcyB)
+var svKfW = f("giMinorVersions", &ihUet, &mhUet, nil, kL, &evKfW)
+var sx9sN = s(&ix9sN, &mx9sN, nil, kT, &ex9sN)
+var sVHBS = f("maxResults", &pInteger, nil, &t15, ki, &eVHBS)
+var sGE2U = f("nextToken", &pString, nil, &t16, ks, &eGE2U)
+var snA0F = f("shape", &pString, nil, nil, ks, &enA0F)
+var sVeTs = s(&iVeTs, &mVeTs, nil, kT, &eVeTs)
+var slidj = f("nextToken", &pString, nil, nil, ks, &elidj)
+var suOF0 = f("giVersions", &izxbl, &mzxbl, nil, kL, &euOF0)
+var sHK8I = s(&iHK8I, &mHK8I, nil, kT, &eHK8I)
+var sNyHE = f("maxResults", &pInteger, nil, &t15, ki, &eNyHE)
+var sD6yF = f("nextToken", &pString, nil, &t16, ks, &eD6yF)
+var sXes2 = s(&iXes2, &mXes2, nil, kT, &eXes2)
+var svzoe = f("nextToken", &pString, nil, nil, ks, &evzoe)
+var sIXBx = f("odbNetworks", &iPciH, &mPciH, nil, kL, &eIXBx)
+var sfNXx = s(&ifNXx, &mfNXx, nil, kT, &efNXx)
+var sJ2hy = f("maxResults", &pInteger, nil, &t15, ki, &eJ2hy)
+var sjD5r = f("nextToken", &pString, nil, &t16, ks, &ejD5r)
+var sW9rI = f("odbNetworkId", &i5NcX, nil, nil, ks, &eW9rI)
+var sQ5cH = s(&iQ5cH, &mQ5cH, nil, kT, &eQ5cH)
+var sQor7 = f("nextToken", &pString, nil, nil, ks, &eQor7)
+var shsmK = f("odbPeeringConnections", &iY7e8, &mY7e8, nil, kL, &ehsmK)
+var syLFn = s(&iyLFn, &myLFn, nil, kT, &eyLFn)
+var si9Hs = f("maxResults", &pInteger, nil, &t15, ki, &ei9Hs)
+var sxbLj = f("nextToken", &pString, nil, &t16, ks, &exbLj)
+var sXQy2 = f("giVersion", &pString, nil, nil, ks, &eXQy2)
+var s5BxS = f("shape", &pString, nil, nil, ks, &e5BxS)
+var sayij = s(&iayij, &mayij, nil, kT, &eayij)
+var scDCP = f("nextToken", &pString, nil, nil, ks, &ecDCP)
+var sUBfF = f("systemVersions", &iI2Sb, &mI2Sb, nil, kL, &eUBfF)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &iL3Ec, nil, nil, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &iyRe7, &myRe7, nil, kM, &eHWdi)
+var sm28A = s(&im28A, &mm28A, nil, kT, &em28A)
+var sl0XA = f("autonomousDatabaseId", &i5NcX, nil, nil, ks, &el0XA)
+var sWlrJ = f("isOnlineReboot", &pBoolean, nil, nil, kz, &eWlrJ)
+var s6ZZu = s(&i6ZZu, &m6ZZu, nil, kT, &e6ZZu)
+var sYEDj = f("autonomousDatabaseId", &pString, nil, nil, ks, &eYEDj)
+var sLG0r = f("displayName", &pString, nil, nil, ks, &eLG0r)
+var skOTD = f("status", &ia3kJ, &ma3kJ, nil, ke, &ekOTD)
+var sqFoF = f("statusReason", &pString, nil, nil, ks, &eqFoF)
+var s4sOe = s(&i4sOe, &m4sOe, nil, kT, &e4sOe)
+var s5kOQ = f("cloudVmClusterId", &ieUog, nil, nil, ks, &e5kOQ)
+var sUAx1 = f("exadbVmClusterId", &ieUog, nil, nil, ks, &eUAx1)
+var so3DA = f("dbNodeId", &ieUog, nil, &t13, ks, &eo3DA)
+var sCgIN = s(&iCgIN, &mCgIN, nil, kT, &eCgIN)
+var syZ1Q = f("dbNodeId", &pString, nil, nil, ks, &eyZ1Q)
+var sgIHS = f("status", &i2ZaF, &m2ZaF, nil, ke, &egIHS)
+var sqtC3 = f("statusReason", &pString, nil, nil, ks, &eqtC3)
+var scPzL = s(&icPzL, &mcPzL, nil, kT, &ecPzL)
+var sYzEW = f("autonomousDatabaseId", &i5NcX, nil, nil, ks, &eYzEW)
+var sRPjs = f("timestamp", &pTimestamp, nil, &t2, kt, &eRPjs)
+var s9oUx = s(&i9oUx, &m9oUx, nil, kT, &e9oUx)
+var slqP2 = f("autonomousDatabaseId", &pString, nil, nil, ks, &elqP2)
+var sUTUV = f("displayName", &pString, nil, nil, ks, &eUTUV)
+var sG5h6 = f("status", &ia3kJ, &ma3kJ, nil, ke, &eG5h6)
+var syHFe = f("statusReason", &pString, nil, nil, ks, &eyHFe)
+var sK42i = s(&iK42i, &mK42i, nil, kT, &eK42i)
+var siEeU = f("autonomousDatabaseId", &i5NcX, nil, nil, ks, &eiEeU)
+var sZr3F = s(&iZr3F, &mZr3F, nil, kT, &eZr3F)
+var saP6o = f("autonomousDatabaseId", &pString, nil, nil, ks, &eaP6o)
+var sqATc = f("displayName", &pString, nil, nil, ks, &eqATc)
+var sY9jx = f("status", &ia3kJ, &ma3kJ, nil, ke, &eY9jx)
+var soYdI = f("statusReason", &pString, nil, nil, ks, &eoYdI)
+var sl8iQ = s(&il8iQ, &ml8iQ, nil, kT, &el8iQ)
+var snAh5 = f("autonomousDatabaseId", &i5NcX, nil, nil, ks, &enAh5)
+var suW7E = s(&iuW7E, &muW7E, nil, kT, &euW7E)
+var s40iS = f("autonomousDatabaseId", &pString, nil, nil, ks, &e40iS)
+var so2hm = f("displayName", &pString, nil, nil, ks, &eo2hm)
+var sRuvD = f("status", &ia3kJ, &ma3kJ, nil, ke, &eRuvD)
+var sMw3z = f("statusReason", &pString, nil, nil, ks, &eMw3z)
+var s5Yoj = s(&i5Yoj, &m5Yoj, nil, kT, &e5Yoj)
+var sUnY0 = f("autonomousDatabaseId", &i5NcX, nil, nil, ks, &eUnY0)
+var sParX = f("timeOfRefreshCutoff", &pTimestamp, nil, &t2, kt, &eParX)
+var sE3PM = s(&iE3PM, &mE3PM, nil, kT, &eE3PM)
+var speZJ = f("autonomousDatabaseId", &pString, nil, nil, ks, &epeZJ)
+var sHwpm = f("displayName", &pString, nil, nil, ks, &eHwpm)
+var sjjrs = f("status", &ia3kJ, &ma3kJ, nil, ke, &ejjrs)
+var sNLvK = f("statusReason", &pString, nil, nil, ks, &eNLvK)
+var s70Uq = f("refreshableStatus", &iTfQO, &mTfQO, nil, ke, &e70Uq)
+var seiOk = s(&ieiOk, &meiOk, nil, kT, &eeiOk)
+var sbs58 = f("cloudVmClusterId", &ieUog, nil, nil, ks, &ebs58)
+var sRdLV = f("exadbVmClusterId", &ieUog, nil, nil, ks, &eRdLV)
+var sjgs7 = f("dbNodeId", &ieUog, nil, &t13, ks, &ejgs7)
+var sh5BA = s(&ih5BA, &mh5BA, nil, kT, &eh5BA)
+var sVrhe = f("dbNodeId", &pString, nil, nil, ks, &eVrhe)
+var sssE8 = f("status", &i2ZaF, &m2ZaF, nil, ke, &essE8)
+var sO01P = f("statusReason", &pString, nil, nil, ks, &eO01P)
+var snNIU = s(&inNIU, &mnNIU, nil, kT, &enNIU)
+var s2JS7 = f("autonomousDatabaseId", &i5NcX, nil, nil, ks, &e2JS7)
+var sg2bW = s(&ig2bW, &mg2bW, nil, kT, &eg2bW)
+var sQxW7 = f("autonomousDatabaseId", &pString, nil, nil, ks, &eQxW7)
+var slbCK = f("displayName", &pString, nil, nil, ks, &elbCK)
+var suswh = f("status", &ia3kJ, &ma3kJ, nil, ke, &euswh)
+var sLV0X = f("statusReason", &pString, nil, nil, ks, &eLV0X)
+var sK7WF = s(&iK7WF, &mK7WF, nil, kT, &eK7WF)
+var sB7QM = f("cloudVmClusterId", &ieUog, nil, nil, ks, &eB7QM)
+var shIx5 = f("exadbVmClusterId", &ieUog, nil, nil, ks, &ehIx5)
+var sOhA4 = f("dbNodeId", &ieUog, nil, &t13, ks, &eOhA4)
+var s9div = s(&i9div, &m9div, nil, kT, &e9div)
+var sLuaZ = f("dbNodeId", &pString, nil, nil, ks, &eLuaZ)
+var sP8Be = f("status", &i2ZaF, &m2ZaF, nil, ke, &eP8Be)
+var sLg1X = f("statusReason", &pString, nil, nil, ks, &eLg1X)
+var sgZ6j = s(&igZ6j, &mgZ6j, nil, kT, &egZ6j)
+var suTAh = f("autonomousDatabaseId", &i5NcX, nil, nil, ks, &euTAh)
+var sPK8k = f("peerDbArn", &iL3Ec, nil, nil, ks, &ePK8k)
+var s2Xzb = s(&i2Xzb, &m2Xzb, nil, kT, &e2Xzb)
+var sbEI2 = f("autonomousDatabaseId", &pString, nil, nil, ks, &ebEI2)
+var sfJpl = f("displayName", &pString, nil, nil, ks, &efJpl)
+var sxK23 = f("status", &ia3kJ, &ma3kJ, nil, ke, &exK23)
+var sh2cC = f("statusReason", &pString, nil, nil, ks, &eh2cC)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &iL3Ec, nil, nil, ks, &eyYnI)
+var sTwZT = f("tags", &iJUSk, &mJUSk, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &iL3Ec, nil, &t13, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iZ7sN, &mZ7sN, nil, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var swKyO = s(&iwKyO, &mwKyO, nil, kT, &ewKyO)
+var soV9n = f("autonomousDatabaseBackupId", &ieUog, nil, &t13, ks, &eoV9n)
+var sLN4h = f("retentionPeriodInDays", &pInteger, nil, nil, ki, &eLN4h)
+var s1eOD = s(&i1eOD, &m1eOD, nil, kT, &e1eOD)
+var sn5zY = f("displayName", &pString, nil, nil, ks, &en5zY)
+var s2viO = f("status", &iG4rh, &mG4rh, nil, ke, &e2viO)
+var sIb3L = f("statusReason", &pString, nil, nil, ks, &eIb3L)
+var sqQkz = f("autonomousDatabaseBackupId", &pString, nil, nil, ks, &eqQkz)
+var sCl2A = s(&iCl2A, &mCl2A, nil, kT, &eCl2A)
+var st5sE = f("autonomousDatabaseId", &i5NcX, nil, nil, ks, &et5sE)
+var s0FHr = f("adminPassword", &ioSOf, nil, &t5, ks, &e0FHr)
+var sgzJD = f("computeCount", &pDouble, nil, nil, kx, &egzJD)
+var ssKeW = f("cpuCoreCount", &pInteger, nil, nil, ki, &esKeW)
+var sid8W = f("dataStorageSizeInTBs", &pInteger, nil, nil, ki, &eid8W)
+var sEH3S = f("dataStorageSizeInGBs", &pInteger, nil, nil, ki, &eEH3S)
+var sr735 = f("displayName", &iJeZG, nil, nil, ks, &er735)
+var s0cVd = f("dbName", &pString, nil, nil, ks, &e0cVd)
+var sHdrN = f("dbVersion", &pString, nil, nil, ks, &eHdrN)
+var sCOy3 = f("dbWorkload", &iHrSY, &mHrSY, nil, ke, &eCOy3)
+var snrPp = f("dbToolsDetails", &iB43F, &mB43F, nil, kL, &enrPp)
+var sUSwf = f("databaseEdition", &iOlfg, &mOlfg, nil, ke, &eUSwf)
+var stiwz = f("licenseModel", &iWky3, &mWky3, nil, ke, &etiwz)
+var sQj3n = f("isAutoScalingEnabled", &pBoolean, nil, nil, kz, &eQj3n)
+var sALaP = f("isAutoScalingForStorageEnabled", &pBoolean, nil, nil, kz, &eALaP)
+var sit7b = f("isBackupRetentionLocked", &pBoolean, nil, nil, kz, &eit7b)
+var stRiY = f("isLocalDataGuardEnabled", &pBoolean, nil, nil, kz, &etRiY)
+var sYSln = f("isMtlsConnectionRequired", &pBoolean, nil, nil, kz, &eYSln)
+var sQUNz = f("isRefreshableClone", &pBoolean, nil, nil, kz, &eQUNz)
+var sfBrr = f("isDisconnectPeer", &pBoolean, nil, nil, kz, &efBrr)
+var seAU0 = f("backupRetentionPeriodInDays", &pInteger, nil, nil, ki, &eeAU0)
+var sNkVI = f("byolComputeCountLimit", &pDouble, nil, nil, kx, &eNkVI)
+var sGhIt = f("localAdgAutoFailoverMaxDataLossLimit", &pInteger, nil, nil, ki, &eGhIt)
+var spwCO = f("autonomousMaintenanceScheduleType", &iShGB, &mShGB, nil, ke, &epwCO)
+var sGeum = f("customerContactsToSendToOCI", &iOEC0, &mOEC0, nil, kL, &eGeum)
+var sAsku = f("scheduledOperations", &iiQnJ, &miQnJ, nil, kL, &eAsku)
+var s97Am = f("longTermBackupSchedule", &i5Ti0, &m5Ti0, nil, kT, &e97Am)
+var sEtFr = f("openMode", &i22mw, &m22mw, nil, ke, &eEtFr)
+var s1vti = f("permissionLevel", &ie22V, &me22V, nil, ke, &e1vti)
+var sbvoZ = f("refreshableMode", &id7b1, &md7b1, nil, ke, &ebvoZ)
+var sI9Bc = f("privateEndpointIp", &pString, nil, nil, ks, &eI9Bc)
+var sbxTN = f("privateEndpointLabel", &pString, nil, nil, ks, &ebxTN)
+var sRpda = f("peerDbId", &i5NcX, nil, nil, ks, &eRpda)
+var sW0my = f("resourcePoolLeaderId", &i5NcX, nil, nil, ks, &eW0my)
+var sjqV7 = f("resourcePoolSummary", &iIjJm, &mIjJm, nil, kT, &ejqV7)
+var sCWY3 = f("standbyAllowlistedIpsSource", &iAIPD, &mAIPD, nil, ke, &eCWY3)
+var sG0kl = f("standbyAllowlistedIps", &i8AwC, &m8AwC, nil, kL, &eG0kl)
+var s6ezk = f("allowlistedIps", &i8AwC, &m8AwC, nil, kL, &e6ezk)
+var sjnZj = f("autoRefreshFrequencyInSeconds", &pInteger, nil, nil, ki, &ejnZj)
+var sL28o = f("autoRefreshPointLagInSeconds", &pInteger, nil, nil, ki, &eL28o)
+var sPBRW = f("timeOfAutoRefreshStart", &pTimestamp, nil, &t2, kt, &ePBRW)
+var sVh9e = f("encryptionKeyProvider", &itnKq, &mtnKq, nil, ke, &eVh9e)
+var s4F7Z = f("encryptionKeyConfiguration", &iyI5u, &myI5u, nil, kU, &e4F7Z)
+var s5QNs = f("adminPasswordSource", &iqBni, &mqBni, nil, ke, &e5QNs)
+var srK7N = f("adminPasswordSourceConfiguration", &ibjXy, &mbjXy, nil, kU, &erK7N)
+var sPTJG = s(&iPTJG, &mPTJG, nil, kT, &ePTJG)
+var sUlYD = f("autonomousDatabaseId", &pString, nil, nil, ks, &eUlYD)
+var sTmOG = f("displayName", &pString, nil, nil, ks, &eTmOG)
+var sgZ2D = f("status", &ia3kJ, &ma3kJ, nil, ke, &egZ2D)
+var ssOj6 = f("statusReason", &pString, nil, nil, ks, &esOj6)
+var sWb4B = s(&iWb4B, &mWb4B, nil, kT, &eWb4B)
+var s9DuE = f("cloudAutonomousVmClusterId", &ieUog, nil, &t13, ks, &e9DuE)
+var st7OC = f("autonomousDataStorageSizeInTBs", &pDouble, nil, nil, kx, &et7OC)
+var sFHZS = f("cpuCoreCountPerNode", &pInteger, nil, nil, ki, &eFHZS)
+var sp3ZD = f("description", &pString, nil, nil, ks, &ep3ZD)
+var sKAtd = f("displayName", &iJeZG, nil, nil, ks, &eKAtd)
+var sf292 = f("licenseModel", &iWky3, &mWky3, nil, ke, &ef292)
+var sPZna = f("maintenanceWindow", &i73Tx, &m73Tx, nil, kT, &ePZna)
+var sNSOO = f("totalContainerDatabases", &pInteger, nil, nil, ki, &eNSOO)
+var sTLUZ = s(&iTLUZ, &mTLUZ, nil, kT, &eTLUZ)
+var sNz3o = f("displayName", &pString, nil, nil, ks, &eNz3o)
+var s2sSE = f("status", &iG4rh, &mG4rh, nil, ke, &e2sSE)
+var sNSzw = f("statusReason", &pString, nil, nil, ks, &eNSzw)
+var suhGw = f("cloudAutonomousVmClusterId", &pString, nil, nil, ks, &euhGw)
+var sSmQ6 = s(&iSmQ6, &mSmQ6, nil, kT, &eSmQ6)
+var sa5Ja = f("cloudExadataInfrastructureId", &i5NcX, nil, &t13, ks, &ea5Ja)
+var sypdI = f("displayName", &iJeZG, nil, nil, ks, &eypdI)
+var sI0p1 = f("computeCount", &pInteger, nil, nil, ki, &eI0p1)
+var stmGN = f("maintenanceWindow", &i73Tx, &m73Tx, nil, kT, &etmGN)
+var sa0zP = f("storageCount", &pInteger, nil, nil, ki, &ea0zP)
+var sWBQP = s(&iWBQP, &mWBQP, nil, kT, &eWBQP)
+var s6dIU = f("displayName", &pString, nil, nil, ks, &e6dIU)
+var smjwW = f("status", &iG4rh, &mG4rh, nil, ke, &emjwW)
+var sZFlD = f("statusReason", &pString, nil, nil, ks, &eZFlD)
+var sbplU = f("cloudExadataInfrastructureId", &pString, nil, nil, ks, &ebplU)
+var sj1pb = s(&ij1pb, &mj1pb, nil, kT, &ej1pb)
+var sVW1w = f("cloudExadataInfrastructureId", &i5NcX, nil, &t13, ks, &eVW1w)
+var smeAc = s(&imeAc, &mmeAc, nil, kT, &emeAc)
+var sGVav = f("displayName", &pString, nil, nil, ks, &eGVav)
+var sISqd = f("status", &iG4rh, &mG4rh, nil, ke, &eISqd)
+var sM2X7 = f("statusReason", &pString, nil, nil, ks, &eM2X7)
+var sEI5C = f("cloudExadataInfrastructureId", &pString, nil, nil, ks, &eEI5C)
+var syNHq = s(&iyNHq, &myNHq, nil, kT, &eyNHq)
+var sAJe6 = f("cloudVmClusterId", &ieUog, nil, &t13, ks, &eAJe6)
+var sZ7eq = f("cpuCoreCount", &pInteger, nil, nil, ki, &eZ7eq)
+var srO6u = f("dataCollectionOptions", &iDYNv, &mDYNv, nil, kT, &erO6u)
+var sQ9Rm = f("dataStorageSizeInTBs", &pDouble, nil, nil, kx, &eQ9Rm)
+var sSW3G = f("dbNodeStorageSizeInGBs", &pInteger, nil, nil, ki, &eSW3G)
+var sRpJ9 = f("displayName", &iJeZG, nil, nil, ks, &eRpJ9)
+var spLSQ = f("sshPublicKeys", &i8AwC, &m8AwC, nil, kL, &epLSQ)
+var sax0n = f("licenseModel", &iWky3, &mWky3, nil, ke, &eax0n)
+var sL48J = f("memorySizeInGBs", &pInteger, nil, nil, ki, &eL48J)
+var spJzv = f("storageSizeInGBs", &pInteger, nil, nil, ki, &epJzv)
+var sVEQr = s(&iVEQr, &mVEQr, nil, kT, &eVEQr)
+var sEb3l = f("displayName", &pString, nil, nil, ks, &eEb3l)
+var s1cwE = f("status", &iG4rh, &mG4rh, nil, ke, &e1cwE)
+var sdHBg = f("statusReason", &pString, nil, nil, ks, &edHBg)
+var s040f = f("cloudVmClusterId", &pString, nil, nil, ks, &e040f)
+var sJyKd = s(&iJyKd, &mJyKd, nil, kT, &eJyKd)
+var sDitP = f("exadbVmClusterId", &i5NcX, nil, nil, ks, &eDitP)
+var s6V7k = f("dataCollectionOptions", &iDYNv, &mDYNv, nil, kT, &e6V7k)
+var sW6Bs = f("displayName", &iJeZG, nil, nil, ks, &eW6Bs)
+var s665b = f("enabledEcpuCount", &pInteger, nil, nil, ki, &e665b)
+var suvOe = f("gridImageId", &pString, nil, nil, ks, &euvOe)
+var s7YJ2 = f("licenseModel", &iWky3, &mWky3, nil, ke, &e7YJ2)
+var s0zY3 = f("sshPublicKeys", &i8AwC, &m8AwC, nil, kL, &e0zY3)
+var sNHW9 = f("systemVersion", &pString, nil, nil, ks, &eNHW9)
+var sNVzH = f("totalEcpuCount", &pInteger, nil, nil, ki, &eNVzH)
+var sBN58 = f("updateAction", &i0znI, &m0znI, nil, ke, &eBN58)
+var sKtkA = f("vmFileSystemStorageTotalSizeInGBs", &pInteger, nil, nil, ki, &eKtkA)
+var sfNkS = s(&ifNkS, &mfNkS, nil, kT, &efNkS)
+var sF5Qn = f("displayName", &pString, nil, nil, ks, &eF5Qn)
+var sUgCr = f("status", &iG4rh, &mG4rh, nil, ke, &eUgCr)
+var sZiD7 = f("statusReason", &pString, nil, nil, ks, &eZiD7)
+var sehsg = f("exadbVmClusterId", &pString, nil, nil, ks, &eehsg)
+var saM5p = s(&iaM5p, &maM5p, nil, kT, &eaM5p)
+var sq1K2 = f("cloudExadataInfrastructureId", &i5NcX, nil, &t13, ks, &eq1K2)
+var s9x15 = f("totalStorageSizeInGBs", &pInteger, nil, nil, ki, &e9x15)
+var ssiZS = f("totalVmStorageSizeInGBs", &pInteger, nil, nil, ki, &esiZS)
+var suiNJ = s(&iuiNJ, &muiNJ, nil, kT, &euiNJ)
+var sjwYd = f("displayName", &pString, nil, nil, ks, &ejwYd)
+var sUVBg = f("status", &iG4rh, &mG4rh, nil, ke, &eUVBg)
+var s8x33 = f("statusReason", &pString, nil, nil, ks, &e8x33)
+var so3OQ = f("cloudExadataInfrastructureId", &pString, nil, nil, ks, &eo3OQ)
+var sfcho = s(&ifcho, &mfcho, nil, kT, &efcho)
+var swVLs = f("exascaleDbStorageVaultId", &i5NcX, nil, nil, ks, &ewVLs)
+var sAop1 = f("additionalFlashCacheInPercent", &pInteger, nil, nil, ki, &eAop1)
+var sEU1p = f("autoscaleLimitInGBs", &pInteger, nil, nil, ki, &eEU1p)
+var sHwIz = f("description", &pString, nil, nil, ks, &eHwIz)
+var sxvkB = f("displayName", &iJeZG, nil, nil, ks, &exvkB)
+var s7wPs = f("highCapacityDatabaseStorageTotalSizeInGBs", &pInteger, nil, nil, ki, &e7wPs)
+var szE6c = f("isAutoscaleEnabled", &pBoolean, nil, nil, kz, &ezE6c)
+var sOWwC = s(&iOWwC, &mOWwC, nil, kT, &eOWwC)
+var s88j2 = f("displayName", &pString, nil, nil, ks, &e88j2)
+var siCNI = f("status", &iG4rh, &mG4rh, nil, ke, &eiCNI)
+var s6obu = f("statusReason", &pString, nil, nil, ks, &e6obu)
+var s2eLG = f("exascaleDbStorageVaultId", &pString, nil, nil, ks, &e2eLG)
+var sreEe = s(&ireEe, &mreEe, nil, kT, &ereEe)
+var s1QHN = f("odbNetworkId", &i5NcX, nil, &t13, ks, &e1QHN)
+var ssHv8 = f("displayName", &iJeZG, nil, nil, ks, &esHv8)
+var sDGpp = f("peeredCidrsToBeAdded", &i8AwC, &m8AwC, nil, kL, &eDGpp)
+var s5yVP = f("peeredCidrsToBeRemoved", &i8AwC, &m8AwC, nil, kL, &e5yVP)
+var sBd28 = f("s3Access", &iIXyf, &mIXyf, nil, ke, &eBd28)
+var ssfDG = f("zeroEtlAccess", &iIXyf, &mIXyf, nil, ke, &esfDG)
+var ssozQ = f("stsAccess", &iIXyf, &mIXyf, nil, ke, &esozQ)
+var s2dad = f("kmsAccess", &iIXyf, &mIXyf, nil, ke, &e2dad)
+var sm3YG = f("s3PolicyDocument", &iYAeA, nil, nil, ks, &em3YG)
+var sAA9E = f("stsPolicyDocument", &iYAeA, nil, nil, ks, &eAA9E)
+var sL6OD = f("kmsPolicyDocument", &iYAeA, nil, nil, ks, &eL6OD)
+var s8068 = f("crossRegionS3RestoreSourcesToEnable", &i8AwC, &m8AwC, nil, kL, &e8068)
+var stJP5 = f("crossRegionS3RestoreSourcesToDisable", &i8AwC, &m8AwC, nil, kL, &etJP5)
+var sn84C = s(&in84C, &mn84C, nil, kT, &en84C)
+var spyfw = f("displayName", &pString, nil, nil, ks, &epyfw)
+var sSOpr = f("status", &iG4rh, &mG4rh, nil, ke, &eSOpr)
+var sOF2x = f("statusReason", &pString, nil, nil, ks, &eOF2x)
+var sUgd7 = f("odbNetworkId", &pString, nil, nil, ks, &eUgd7)
+var sZl23 = s(&iZl23, &mZl23, nil, kT, &eZl23)
+var shqIL = f("odbPeeringConnectionId", &i5NcX, nil, &t13, ks, &ehqIL)
+var sjGDn = f("displayName", &iJeZG, nil, nil, ks, &ejGDn)
+var sSQ1B = f("peerNetworkCidrsToBeAdded", &irNB7, &mrNB7, nil, kL, &eSQ1B)
+var sppHs = f("peerNetworkCidrsToBeRemoved", &irNB7, &mrNB7, nil, kL, &eppHs)
+var sFPWO = s(&iFPWO, &mFPWO, nil, kT, &eFPWO)
+var ssmq0 = f("displayName", &pString, nil, nil, ks, &esmq0)
+var sf1oV = f("status", &iG4rh, &mG4rh, nil, ke, &ef1oV)
+var stiow = f("statusReason", &pString, nil, nil, ks, &etiow)
+var sGrFF = f("odbPeeringConnectionId", &pString, nil, nil, ks, &eGrFF)
+
+var AcceptMarketplaceRegistration = &sqOFg
+
+var AssociateIamRoleToResource = &sKN3L
+
+var AssociateVirtualMachinesToCloudVmCluster = &soi94
+
+var AssociateVirtualMachinesToExadbVmCluster = &srBWc
+
+var CreateAutonomousDatabase = &sluRT
+
+var CreateAutonomousDatabaseBackup = &svzju
+
+var CreateAutonomousDatabaseWallet = &sTAjc
+
+var CreateCloudAutonomousVmCluster = &sgSWD
+
+var CreateCloudExadataInfrastructure = &skvbj
+
+var CreateCloudVmCluster = &syvBa
+
+var CreateExadbVmCluster = &shemu
+
+var CreateExascaleDbStorageVault = &s7SGe
+
+var CreateOdbNetwork = &sx2Cz
+
+var CreateOdbPeeringConnection = &sDJlT
+
+var DeleteAutonomousDatabase = &sX8pV
+
+var DeleteAutonomousDatabaseBackup = &sE3Kt
+
+var DeleteCloudAutonomousVmCluster = &sY1hj
+
+var DeleteCloudExadataInfrastructure = &stk98
+
+var DeleteCloudVmCluster = &sx6o0
+
+var DeleteExadbVmCluster = &sn1dg
+
+var DeleteExascaleDbStorageVault = &sl4sI
+
+var DeleteOdbNetwork = &stp3a
+
+var DeleteOdbPeeringConnection = &snR0w
+
+var DisassociateIamRoleFromResource = &sIBf6
+
+var DisassociateVirtualMachinesFromCloudVmCluster = &sOjhc
+
+var DisassociateVirtualMachinesFromExadbVmCluster = &sEQZt
+
+var FailoverAutonomousDatabase = &sWTPU
+
+var GetAutonomousDatabase = &s2kJo
+
+var GetAutonomousDatabaseBackup = &sgVgB
+
+var GetAutonomousDatabaseWalletDetails = &s6w37
+
+var GetCloudAutonomousVmCluster = &slRww
+
+var GetCloudExadataInfrastructure = &sbt0F
+
+var GetCloudExadataInfrastructureUnallocatedResources = &sJ7P2
+
+var GetCloudVmCluster = &sEkZR
+
+var GetDbNode = &sbpQB
+
+var GetDbServer = &sgn1j
+
+var GetExadbVmCluster = &sMwtz
+
+var GetExascaleDbStorageVault = &sq1j3
+
+var GetOciOnboardingStatus = &suNPN
+
+var GetOdbNetwork = &sVP6y
+
+var GetOdbPeeringConnection = &sI6eb
+
+var InitializeService = &sdrz8
+
+var ListAutonomousDatabaseBackups = &sz1zY
+
+var ListAutonomousDatabaseCharacterSets = &s1ZiF
+
+var ListAutonomousDatabaseClones = &s8FhX
+
+var ListAutonomousDatabasePeers = &sA0lr
+
+var ListAutonomousDatabaseRefreshableClones = &sUmYH
+
+var ListAutonomousDatabases = &sag8i
+
+var ListAutonomousDatabaseVersions = &sq70o
+
+var ListAutonomousVirtualMachines = &sM0L4
+
+var ListCloudAutonomousVmClusters = &snrym
+
+var ListCloudExadataInfrastructures = &su1T9
+
+var ListCloudVmClusters = &sFwnY
+
+var ListDbNodes = &sPLxm
+
+var ListDbServers = &sbT9q
+
+var ListDbSystemShapes = &sb6de
+
+var ListExadbVmClusters = &sfXe0
+
+var ListExascaleDbStorageVaults = &spHjb
+
+var ListFlexComponents = &sZLTk
+
+var ListGiMinorVersions = &sydm1
+
+var ListGiVersions = &sIkfQ
+
+var ListOdbNetworks = &sBlmv
+
+var ListOdbPeeringConnections = &svI0G
+
+var ListSystemVersions = &sKrz5
+
+var ListTagsForResource = &sM9Sf
+
+var RebootAutonomousDatabase = &sZrEw
+
+var RebootDbNode = &szDsz
+
+var RestoreAutonomousDatabase = &s2UJv
+
+var ShrinkAutonomousDatabase = &s7aR3
+
+var StartAutonomousDatabase = &so1MX
+
+var StartAutonomousDatabaseRefresh = &syIMt
+
+var StartDbNode = &sL977
+
+var StopAutonomousDatabase = &svgR9
+
+var StopDbNode = &syLvQ
+
+var SwitchoverAutonomousDatabase = &sBMng
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateAutonomousDatabase = &sOR40
+
+var UpdateAutonomousDatabaseBackup = &sToaw
+
+var UpdateCloudAutonomousVmCluster = &sYJKP
+
+var UpdateCloudExadataInfrastructure = &sDDD3
+
+var UpdateCloudExadataInfrastructureStorageCapacity = &szTBT
+
+var UpdateCloudVmCluster = &sR4vE
+
+var UpdateExadbVmCluster = &sOFb4
+
+var UpdateExascaleCloudExadataInfrastructure = &sSuNu
+
+var UpdateExascaleDbStorageVault = &sSE7s
+
+var UpdateOdbNetwork = &sjmVp
+
+var UpdateOdbPeeringConnection = &sIVf1
+
+var _Odb = &ssSLz
+
+var Access = &sIXyf
+var Access_ENABLED = &sqfCP
+var Access_DISABLED = &sbGpW
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var AdminPasswordSource = &sqBni
+var AdminPasswordSource_CUSTOMER_MANAGED_AWS_SECRET = &sHtQx
+var AdminPasswordSource_API_REQUEST_PARAMETER = &sTJco
+
+var AdminPasswordSourceConfiguration = &s2O1U
+var AdminPasswordSourceConfiguration_customerManagedAwsSecret = &slmYJ
+
+var AdminPasswordSourceConfigurationInput = &sbjXy
+var AdminPasswordSourceConfigurationInput_customerManagedAwsSecret = &sIp36
+
+var AdminPasswordSourceSummary = &sX3n9
+var AdminPasswordSourceSummary_adminPasswordSource = &sHvEO
+var AdminPasswordSourceSummary_adminPasswordSourceConfiguration = &sTnbh
+
+var _Arn = &sc9eP
+
+var AutonomousDatabase = &sXVmU
+var AutonomousDatabase_autonomousDatabaseId = &sY047
+var AutonomousDatabase_autonomousDatabaseArn = &skVWq
+var AutonomousDatabase_ociResourceAnchorName = &sPym1
+var AutonomousDatabase_percentProgress = &slhvV
+var AutonomousDatabase_ocid = &sWW1E
+var AutonomousDatabase_ociUrl = &sR3Ae
+var AutonomousDatabase_displayName = &sYhz8
+var AutonomousDatabase_dbName = &sQk9a
+var AutonomousDatabase_sourceId = &sf8TV
+var AutonomousDatabase_status = &skyBM
+var AutonomousDatabase_statusReason = &suhgR
+var AutonomousDatabase_databaseType = &shVrw
+var AutonomousDatabase_dbVersion = &s83sU
+var AutonomousDatabase_dbWorkload = &swzVL
+var AutonomousDatabase_characterSet = &sc4pm
+var AutonomousDatabase_ncharacterSet = &st2cf
+var AutonomousDatabase_databaseEdition = &smQDr
+var AutonomousDatabase_licenseModel = &sLqNX
+var AutonomousDatabase_openMode = &s4wu4
+var AutonomousDatabase_permissionLevel = &sfLXb
+var AutonomousDatabase_isMtlsConnectionRequired = &s7rRS
+var AutonomousDatabase_autonomousMaintenanceScheduleType = &smkZA
+var AutonomousDatabase_netServicesArchitecture = &sYqtQ
+var AutonomousDatabase_availableUpgradeVersions = &s3t1W
+var AutonomousDatabase_byolComputeCountLimit = &sSVWR
+var AutonomousDatabase_connectionStringDetails = &srsp3
+var AutonomousDatabase_serviceConsoleUrl = &sgYoa
+var AutonomousDatabase_sqlWebDeveloperUrl = &srXyF
+var AutonomousDatabase_customerContacts = &sUEto
+var AutonomousDatabase_apexDetails = &s3j2F
+var AutonomousDatabase_standbyDb = &sj636
+var AutonomousDatabase_localStandbyDb = &svp9q
+var AutonomousDatabase_dataSafeStatus = &shBRF
+var AutonomousDatabase_databaseManagementStatus = &sWA2i
+var AutonomousDatabase_operationsInsightsStatus = &sfBCO
+var AutonomousDatabase_availabilityZone = &suUQt
+var AutonomousDatabase_availabilityZoneId = &sTOVQ
+var AutonomousDatabase_maintenanceTargetComponent = &swTxe
+var AutonomousDatabase_connectionUrls = &s2vc9
+var AutonomousDatabase_dbToolsDetails = &s5TZ2
+var AutonomousDatabase_scheduledOperations = &sCRsk
+var AutonomousDatabase_resourcePoolLeaderId = &s51ag
+var AutonomousDatabase_computeCount = &sYLiM
+var AutonomousDatabase_computeModel = &seuue
+var AutonomousDatabase_cpuCoreCount = &sTS5E
+var AutonomousDatabase_memoryPerOracleComputeUnitInGBs = &sq8mt
+var AutonomousDatabase_provisionableCpus = &spl1t
+var AutonomousDatabase_isAutoScalingEnabled = &soySK
+var AutonomousDatabase_dataStorageSizeInTBs = &sezLw
+var AutonomousDatabase_dataStorageSizeInGBs = &sA5Jj
+var AutonomousDatabase_usedDataStorageSizeInTBs = &s8LgL
+var AutonomousDatabase_usedDataStorageSizeInGBs = &s5HrC
+var AutonomousDatabase_actualUsedDataStorageSizeInTBs = &sL80e
+var AutonomousDatabase_allocatedStorageSizeInTBs = &sNpRy
+var AutonomousDatabase_inMemoryAreaInGBs = &sfK5r
+var AutonomousDatabase_isAutoScalingForStorageEnabled = &sIDfm
+var AutonomousDatabase_odbNetworkId = &spHCU
+var AutonomousDatabase_odbNetworkArn = &sJ9CA
+var AutonomousDatabase_privateEndpoint = &sTp8J
+var AutonomousDatabase_privateEndpointIp = &s479J
+var AutonomousDatabase_privateEndpointLabel = &syiz8
+var AutonomousDatabase_allowlistedIps = &sNOuW
+var AutonomousDatabase_standbyAllowlistedIps = &siGUe
+var AutonomousDatabase_standbyAllowlistedIpsSource = &sbwpr
+var AutonomousDatabase_isLocalDataGuardEnabled = &sCNJ0
+var AutonomousDatabase_isRemoteDataGuardEnabled = &sDniH
+var AutonomousDatabase_localDisasterRecoveryType = &smZ2K
+var AutonomousDatabase_role = &su4fn
+var AutonomousDatabase_peerDbIds = &sncIv
+var AutonomousDatabase_failedDataRecoveryInSeconds = &sXV36
+var AutonomousDatabase_localAdgAutoFailoverMaxDataLossLimit = &sfJPX
+var AutonomousDatabase_remoteDisasterRecoveryConfiguration = &sJzDY
+var AutonomousDatabase_isRefreshableClone = &sg2jb
+var AutonomousDatabase_refreshableMode = &sLql5
+var AutonomousDatabase_refreshableStatus = &sGce3
+var AutonomousDatabase_autoRefreshFrequencyInSeconds = &syFpB
+var AutonomousDatabase_autoRefreshPointLagInSeconds = &sOI58
+var AutonomousDatabase_isReconnectCloneEnabled = &s38tf
+var AutonomousDatabase_cloneTableSpaceList = &sd2oO
+var AutonomousDatabase_backupRetentionPeriodInDays = &sXNoT
+var AutonomousDatabase_longTermBackupSchedule = &sqJ44
+var AutonomousDatabase_isBackupRetentionLocked = &sth0J
+var AutonomousDatabase_totalBackupStorageSizeInGBs = &siaUT
+var AutonomousDatabase_resourcePoolSummary = &sPx2i
+var AutonomousDatabase_encryptionSummary = &sF1fI
+var AutonomousDatabase_createdAt = &s4mf8
+var AutonomousDatabase_timeOfLastBackup = &szIbj
+var AutonomousDatabase_timeMaintenanceBegin = &sQPrU
+var AutonomousDatabase_timeMaintenanceEnd = &s3icp
+var AutonomousDatabase_timeLocalDataGuardEnabled = &syuhG
+var AutonomousDatabase_timeDataGuardRoleChanged = &sngmm
+var AutonomousDatabase_timeOfLastSwitchover = &sFfTv
+var AutonomousDatabase_timeOfLastFailover = &sdO1v
+var AutonomousDatabase_timeOfLastRefresh = &svxgR
+var AutonomousDatabase_timeOfLastRefreshPoint = &shgUd
+var AutonomousDatabase_timeOfNextRefresh = &s6FcR
+var AutonomousDatabase_timeOfAutoRefreshStart = &shfc2
+var AutonomousDatabase_timeDeletionOfFreeAutonomousDatabase = &sy4bo
+var AutonomousDatabase_timeReclamationOfFreeAutonomousDatabase = &soZ8N
+var AutonomousDatabase_timeDisasterRecoveryRoleChanged = &sys63
+var AutonomousDatabase_timeUntilReconnectCloneEnabled = &sPETG
+var AutonomousDatabase_nextLongTermBackupTimeStamp = &sHizA
+var AutonomousDatabase_timeUndeleted = &spr0k
+var AutonomousDatabase_adminPasswordSourceSummary = &sOE9T
+
+var AutonomousDatabaseApex = &s3J6s
+var AutonomousDatabaseApex_apexVersion = &sMSXF
+var AutonomousDatabaseApex_ordsVersion = &sQxUu
+
+var AutonomousDatabaseBackup = &sWRUp
+var AutonomousDatabaseBackup_autonomousDatabaseBackupId = &sV2Ou
+var AutonomousDatabaseBackup_autonomousDatabaseBackupArn = &sNWoi
+var AutonomousDatabaseBackup_autonomousDatabaseId = &seOtz
+var AutonomousDatabaseBackup_ocid = &sWpf8
+var AutonomousDatabaseBackup_displayName = &s0bms
+var AutonomousDatabaseBackup_dbVersion = &s6v79
+var AutonomousDatabaseBackup_status = &sMgv9
+var AutonomousDatabaseBackup_statusReason = &sHc1Z
+var AutonomousDatabaseBackup_isAutomatic = &s44Bj
+var AutonomousDatabaseBackup_retentionPeriodInDays = &snKXG
+var AutonomousDatabaseBackup_sizeInTBs = &sYYWk
+var AutonomousDatabaseBackup_timeAvailableTill = &s7lUW
+var AutonomousDatabaseBackup_timeStarted = &sqHNc
+var AutonomousDatabaseBackup_timeEnded = &sqD5D
+var AutonomousDatabaseBackup_type = &s908x
+
+var _AutonomousDatabaseBackupList = &sOT4D
+var _AutonomousDatabaseBackupList_member = &sPneS
+
+var AutonomousDatabaseBackupStatus = &s4Wta
+var AutonomousDatabaseBackupStatus_ACTIVE = &sV9hA
+var AutonomousDatabaseBackupStatus_CREATING = &sCvnN
+var AutonomousDatabaseBackupStatus_UPDATING = &syeQr
+var AutonomousDatabaseBackupStatus_DELETING = &smfCr
+var AutonomousDatabaseBackupStatus_FAILED = &sWYGO
+
+var AutonomousDatabaseBackupSummary = &s68DD
+var AutonomousDatabaseBackupSummary_autonomousDatabaseBackupId = &sLkmK
+var AutonomousDatabaseBackupSummary_autonomousDatabaseBackupArn = &sCOjG
+var AutonomousDatabaseBackupSummary_autonomousDatabaseId = &sOeiT
+var AutonomousDatabaseBackupSummary_ocid = &sUIWR
+var AutonomousDatabaseBackupSummary_displayName = &s9iNG
+var AutonomousDatabaseBackupSummary_dbVersion = &sS4LU
+var AutonomousDatabaseBackupSummary_status = &scFUM
+var AutonomousDatabaseBackupSummary_statusReason = &szjrh
+var AutonomousDatabaseBackupSummary_isAutomatic = &sELlQ
+var AutonomousDatabaseBackupSummary_retentionPeriodInDays = &srGpl
+var AutonomousDatabaseBackupSummary_sizeInTBs = &sNQxw
+var AutonomousDatabaseBackupSummary_timeAvailableTill = &sf9Xe
+var AutonomousDatabaseBackupSummary_timeStarted = &sZMel
+var AutonomousDatabaseBackupSummary_timeEnded = &s0tGG
+var AutonomousDatabaseBackupSummary_type = &sxJdx
+
+var AutonomousDatabaseBackupType = &s3FiM
+var AutonomousDatabaseBackupType_INCREMENTAL = &svXHx
+var AutonomousDatabaseBackupType_FULL = &sY6Ek
+var AutonomousDatabaseBackupType_LONGTERM = &s7ab5
+var AutonomousDatabaseBackupType_VIRTUAL_FULL = &saKCo
+var AutonomousDatabaseBackupType_CUMULATIVE_INCREMENTAL = &sMo4K
+var AutonomousDatabaseBackupType_ROLL_FORWARD_IMAGE_COPY = &s1O9R
+
+var _AutonomousDatabaseCharacterSetList = &sP4y8
+var _AutonomousDatabaseCharacterSetList_member = &srzAg
+
+var AutonomousDatabaseCharacterSetSummary = &s7M0m
+var AutonomousDatabaseCharacterSetSummary_characterSet = &sSOFj
+
+var AutonomousDatabaseConnectionStrings = &svr6q
+var AutonomousDatabaseConnectionStrings_allConnectionStrings = &stEB2
+var AutonomousDatabaseConnectionStrings_dedicated = &skxwj
+var AutonomousDatabaseConnectionStrings_high = &s9rFN
+var AutonomousDatabaseConnectionStrings_medium = &sujhA
+var AutonomousDatabaseConnectionStrings_low = &sz8FP
+var AutonomousDatabaseConnectionStrings_profiles = &snr6P
+
+var AutonomousDatabaseConnectionUrls = &sChmN
+var AutonomousDatabaseConnectionUrls_apexUrl = &svgIp
+var AutonomousDatabaseConnectionUrls_databaseTransformsUrl = &s1PNy
+var AutonomousDatabaseConnectionUrls_graphStudioUrl = &s3HkI
+var AutonomousDatabaseConnectionUrls_machineLearningNotebookUrl = &s7C4r
+var AutonomousDatabaseConnectionUrls_machineLearningUserManagementUrl = &sLwU2
+var AutonomousDatabaseConnectionUrls_mongoDbUrl = &sWZu3
+var AutonomousDatabaseConnectionUrls_ordsUrl = &sp0bn
+var AutonomousDatabaseConnectionUrls_spatialStudioUrl = &s6j1g
+var AutonomousDatabaseConnectionUrls_sqlDevWebUrl = &sn5rg
+
+var _AutonomousDatabaseList = &sM4C0
+var _AutonomousDatabaseList_member = &sRhqZ
+
+var _AutonomousDatabasePeerList = &skkto
+var _AutonomousDatabasePeerList_member = &segfl
+
+var AutonomousDatabasePeerSummary = &s53yc
+var AutonomousDatabasePeerSummary_autonomousDatabaseId = &s0UGb
+var AutonomousDatabasePeerSummary_autonomousDatabaseArn = &ssTCq
+var AutonomousDatabasePeerSummary_ocid = &sARJT
+var AutonomousDatabasePeerSummary_region = &s0QX9
+
+var _AutonomousDatabaseRefreshableCloneList = &sszxR
+var _AutonomousDatabaseRefreshableCloneList_member = &sB0Hf
+
+var AutonomousDatabaseRefreshableCloneSummary = &sPUoV
+var AutonomousDatabaseRefreshableCloneSummary_autonomousDatabaseId = &sTfv1
+var AutonomousDatabaseRefreshableCloneSummary_autonomousDatabaseArn = &sSE6M
+var AutonomousDatabaseRefreshableCloneSummary_ocid = &sRSRU
+var AutonomousDatabaseRefreshableCloneSummary_region = &sLJjK
+
+var AutonomousDatabaseResourceStatus = &sa3kJ
+var AutonomousDatabaseResourceStatus_AVAILABLE = &sOqLu
+var AutonomousDatabaseResourceStatus_FAILED = &sD4f9
+var AutonomousDatabaseResourceStatus_PROVISIONING = &s6oKd
+var AutonomousDatabaseResourceStatus_TERMINATED = &sINyO
+var AutonomousDatabaseResourceStatus_TERMINATING = &s9DK7
+var AutonomousDatabaseResourceStatus_UPDATING = &sv4yD
+var AutonomousDatabaseResourceStatus_MAINTENANCE_IN_PROGRESS = &sj15t
+var AutonomousDatabaseResourceStatus_STOPPING = &snbBF
+var AutonomousDatabaseResourceStatus_STOPPED = &sfhbx
+var AutonomousDatabaseResourceStatus_STARTING = &smwD9
+var AutonomousDatabaseResourceStatus_UNAVAILABLE = &sgRfZ
+var AutonomousDatabaseResourceStatus_RESTORE_IN_PROGRESS = &sa5rm
+var AutonomousDatabaseResourceStatus_RESTORE_FAILED = &sV9Vh
+var AutonomousDatabaseResourceStatus_BACKUP_IN_PROGRESS = &sb904
+var AutonomousDatabaseResourceStatus_SCALE_IN_PROGRESS = &s6rfq
+var AutonomousDatabaseResourceStatus_AVAILABLE_NEEDS_ATTENTION = &sYpGA
+var AutonomousDatabaseResourceStatus_RESTARTING = &shuSO
+var AutonomousDatabaseResourceStatus_RECREATING = &sSmiC
+var AutonomousDatabaseResourceStatus_ROLE_CHANGE_IN_PROGRESS = &sHVMF
+var AutonomousDatabaseResourceStatus_UPGRADING = &s925F
+var AutonomousDatabaseResourceStatus_INACCESSIBLE = &sbnZr
+var AutonomousDatabaseResourceStatus_STANDBY = &sjwgl
+
+var AutonomousDatabaseSummary = &sAa1o
+var AutonomousDatabaseSummary_autonomousDatabaseId = &st0KW
+var AutonomousDatabaseSummary_autonomousDatabaseArn = &sG3kL
+var AutonomousDatabaseSummary_ociResourceAnchorName = &sM9Fh
+var AutonomousDatabaseSummary_percentProgress = &sRtsK
+var AutonomousDatabaseSummary_ocid = &scT8Q
+var AutonomousDatabaseSummary_ociUrl = &sq8uT
+var AutonomousDatabaseSummary_displayName = &sDWpY
+var AutonomousDatabaseSummary_dbName = &sRIql
+var AutonomousDatabaseSummary_sourceId = &sY2uN
+var AutonomousDatabaseSummary_status = &sDazU
+var AutonomousDatabaseSummary_statusReason = &sgQmk
+var AutonomousDatabaseSummary_databaseType = &sfeVV
+var AutonomousDatabaseSummary_dbVersion = &sBEtG
+var AutonomousDatabaseSummary_dbWorkload = &ssqPC
+var AutonomousDatabaseSummary_characterSet = &soMNe
+var AutonomousDatabaseSummary_ncharacterSet = &sYmhq
+var AutonomousDatabaseSummary_databaseEdition = &spth8
+var AutonomousDatabaseSummary_licenseModel = &scl3W
+var AutonomousDatabaseSummary_openMode = &suZwU
+var AutonomousDatabaseSummary_permissionLevel = &saqw2
+var AutonomousDatabaseSummary_isMtlsConnectionRequired = &szb6K
+var AutonomousDatabaseSummary_autonomousMaintenanceScheduleType = &slPEC
+var AutonomousDatabaseSummary_netServicesArchitecture = &sGyDT
+var AutonomousDatabaseSummary_availableUpgradeVersions = &szF29
+var AutonomousDatabaseSummary_byolComputeCountLimit = &sCRQ6
+var AutonomousDatabaseSummary_connectionStringDetails = &saXEp
+var AutonomousDatabaseSummary_serviceConsoleUrl = &syXOW
+var AutonomousDatabaseSummary_sqlWebDeveloperUrl = &stVsC
+var AutonomousDatabaseSummary_customerContacts = &syy6D
+var AutonomousDatabaseSummary_apexDetails = &sAHq6
+var AutonomousDatabaseSummary_standbyDb = &sOIN4
+var AutonomousDatabaseSummary_localStandbyDb = &sl1p3
+var AutonomousDatabaseSummary_dataSafeStatus = &s5hN0
+var AutonomousDatabaseSummary_databaseManagementStatus = &sDAFz
+var AutonomousDatabaseSummary_operationsInsightsStatus = &sPlXw
+var AutonomousDatabaseSummary_availabilityZone = &sfu3r
+var AutonomousDatabaseSummary_availabilityZoneId = &sn5nB
+var AutonomousDatabaseSummary_maintenanceTargetComponent = &sMd6S
+var AutonomousDatabaseSummary_connectionUrls = &soq3z
+var AutonomousDatabaseSummary_dbToolsDetails = &sf5BT
+var AutonomousDatabaseSummary_scheduledOperations = &sxdsY
+var AutonomousDatabaseSummary_resourcePoolLeaderId = &sLLuO
+var AutonomousDatabaseSummary_computeCount = &sShN0
+var AutonomousDatabaseSummary_computeModel = &s6SA5
+var AutonomousDatabaseSummary_cpuCoreCount = &s21dX
+var AutonomousDatabaseSummary_memoryPerOracleComputeUnitInGBs = &suu6P
+var AutonomousDatabaseSummary_provisionableCpus = &sJRd8
+var AutonomousDatabaseSummary_isAutoScalingEnabled = &s3idC
+var AutonomousDatabaseSummary_dataStorageSizeInTBs = &sTU7r
+var AutonomousDatabaseSummary_dataStorageSizeInGBs = &sOfrR
+var AutonomousDatabaseSummary_usedDataStorageSizeInTBs = &sjxzn
+var AutonomousDatabaseSummary_usedDataStorageSizeInGBs = &sAA7A
+var AutonomousDatabaseSummary_actualUsedDataStorageSizeInTBs = &sVJ62
+var AutonomousDatabaseSummary_allocatedStorageSizeInTBs = &sNIIO
+var AutonomousDatabaseSummary_inMemoryAreaInGBs = &sUBlB
+var AutonomousDatabaseSummary_isAutoScalingForStorageEnabled = &sKfzN
+var AutonomousDatabaseSummary_odbNetworkId = &s56hB
+var AutonomousDatabaseSummary_odbNetworkArn = &sAjVn
+var AutonomousDatabaseSummary_privateEndpoint = &sdeVN
+var AutonomousDatabaseSummary_privateEndpointIp = &ssKMd
+var AutonomousDatabaseSummary_privateEndpointLabel = &sGscD
+var AutonomousDatabaseSummary_allowlistedIps = &s7ZnN
+var AutonomousDatabaseSummary_standbyAllowlistedIps = &sLZDW
+var AutonomousDatabaseSummary_standbyAllowlistedIpsSource = &szlX3
+var AutonomousDatabaseSummary_isLocalDataGuardEnabled = &sp8r1
+var AutonomousDatabaseSummary_isRemoteDataGuardEnabled = &s1WCg
+var AutonomousDatabaseSummary_localDisasterRecoveryType = &sJV1y
+var AutonomousDatabaseSummary_role = &s0YGE
+var AutonomousDatabaseSummary_peerDbIds = &s74vw
+var AutonomousDatabaseSummary_failedDataRecoveryInSeconds = &sxAN6
+var AutonomousDatabaseSummary_localAdgAutoFailoverMaxDataLossLimit = &sQHNk
+var AutonomousDatabaseSummary_remoteDisasterRecoveryConfiguration = &sJkWt
+var AutonomousDatabaseSummary_isRefreshableClone = &s17Oh
+var AutonomousDatabaseSummary_refreshableMode = &sFyOz
+var AutonomousDatabaseSummary_refreshableStatus = &sZDUe
+var AutonomousDatabaseSummary_autoRefreshFrequencyInSeconds = &s4uPU
+var AutonomousDatabaseSummary_autoRefreshPointLagInSeconds = &sqPGp
+var AutonomousDatabaseSummary_isReconnectCloneEnabled = &sjB0I
+var AutonomousDatabaseSummary_cloneTableSpaceList = &s1iGD
+var AutonomousDatabaseSummary_backupRetentionPeriodInDays = &sCA0l
+var AutonomousDatabaseSummary_longTermBackupSchedule = &s6w91
+var AutonomousDatabaseSummary_isBackupRetentionLocked = &sFP8n
+var AutonomousDatabaseSummary_totalBackupStorageSizeInGBs = &srZS8
+var AutonomousDatabaseSummary_resourcePoolSummary = &swWzb
+var AutonomousDatabaseSummary_encryptionSummary = &seXzO
+var AutonomousDatabaseSummary_createdAt = &skzDL
+var AutonomousDatabaseSummary_timeOfLastBackup = &saE4z
+var AutonomousDatabaseSummary_timeMaintenanceBegin = &sV1pH
+var AutonomousDatabaseSummary_timeMaintenanceEnd = &seMJA
+var AutonomousDatabaseSummary_timeLocalDataGuardEnabled = &sUReP
+var AutonomousDatabaseSummary_timeDataGuardRoleChanged = &s1PYz
+var AutonomousDatabaseSummary_timeOfLastSwitchover = &sBkM7
+var AutonomousDatabaseSummary_timeOfLastFailover = &sWfwP
+var AutonomousDatabaseSummary_timeOfLastRefresh = &sRij3
+var AutonomousDatabaseSummary_timeOfLastRefreshPoint = &sYWUm
+var AutonomousDatabaseSummary_timeOfNextRefresh = &sg0Pt
+var AutonomousDatabaseSummary_timeOfAutoRefreshStart = &sjc4h
+var AutonomousDatabaseSummary_timeDeletionOfFreeAutonomousDatabase = &s8Owr
+var AutonomousDatabaseSummary_timeReclamationOfFreeAutonomousDatabase = &sdtrL
+var AutonomousDatabaseSummary_timeDisasterRecoveryRoleChanged = &srA1Z
+var AutonomousDatabaseSummary_timeUntilReconnectCloneEnabled = &sAww1
+var AutonomousDatabaseSummary_nextLongTermBackupTimeStamp = &skDOE
+var AutonomousDatabaseSummary_timeUndeleted = &sHrlL
+var AutonomousDatabaseSummary_adminPasswordSourceSummary = &sVYEh
+
+var _AutonomousDatabaseVersionList = &spfAp
+var _AutonomousDatabaseVersionList_member = &syCgr
+
+var AutonomousDatabaseVersionSummary = &sBgE1
+var AutonomousDatabaseVersionSummary_dbWorkload = &sptC1
+var AutonomousDatabaseVersionSummary_details = &smeRf
+var AutonomousDatabaseVersionSummary_version = &skOhx
+
+var AutonomousDatabaseWalletDetails = &sv7ZD
+var AutonomousDatabaseWalletDetails_status = &sTskp
+var AutonomousDatabaseWalletDetails_timeRotated = &sR9M8
+var AutonomousDatabaseWalletDetails_passwordSourceSummary = &swv1B
+
+var _AutonomousDatabaseWalletFile = &sqIj2
+
+var AutonomousDatabaseWalletStatus = &sUWLb
+var AutonomousDatabaseWalletStatus_ACTIVE = &stERT
+var AutonomousDatabaseWalletStatus_UPDATING = &sDkXc
+
+var AutonomousMaintenanceScheduleType = &sShGB
+var AutonomousMaintenanceScheduleType_EARLY = &snU4g
+var AutonomousMaintenanceScheduleType_REGULAR = &sq9Ut
+
+var _AutonomousVirtualMachineList = &sfrCv
+var _AutonomousVirtualMachineList_member = &saYit
+
+var AutonomousVirtualMachineSummary = &sskXG
+var AutonomousVirtualMachineSummary_autonomousVirtualMachineId = &s38B4
+var AutonomousVirtualMachineSummary_status = &sfYG3
+var AutonomousVirtualMachineSummary_statusReason = &srHP1
+var AutonomousVirtualMachineSummary_vmName = &shER9
+var AutonomousVirtualMachineSummary_dbServerId = &sIqJd
+var AutonomousVirtualMachineSummary_dbServerDisplayName = &s9oZm
+var AutonomousVirtualMachineSummary_cpuCoreCount = &sxCtr
+var AutonomousVirtualMachineSummary_memorySizeInGBs = &s6waZ
+var AutonomousVirtualMachineSummary_dbNodeStorageSizeInGBs = &sHLTW
+var AutonomousVirtualMachineSummary_clientIpAddress = &s8j3f
+var AutonomousVirtualMachineSummary_cloudAutonomousVmClusterId = &s04q0
+var AutonomousVirtualMachineSummary_ocid = &sCakB
+var AutonomousVirtualMachineSummary_ociResourceAnchorName = &s7DkH
+
+var AwsEncryptionKeyConfiguration = &sEXZK
+var AwsEncryptionKeyConfiguration_iamRoleArn = &sG4ks
+var AwsEncryptionKeyConfiguration_externalIdType = &sYdji
+var AwsEncryptionKeyConfiguration_kmsKeyId = &sFm0b
+
+var AwsEncryptionKeyConfigurationInput = &sMrIu
+var AwsEncryptionKeyConfigurationInput_iamRoleArn = &s1mWe
+var AwsEncryptionKeyConfigurationInput_externalIdType = &scZkn
+var AwsEncryptionKeyConfigurationInput_kmsKeyId = &sYBPY
+
+var characterSetType = &sxKe7
+var characterSetType_DATABASE = &sqmIS
+var characterSetType_NATIONAL = &sZrQt
+
+var CloneToRefreshableConfiguration = &s40yT
+var CloneToRefreshableConfiguration_sourceAutonomousDatabaseId = &szwQ8
+var CloneToRefreshableConfiguration_refreshableMode = &s1Eu9
+var CloneToRefreshableConfiguration_autoRefreshFrequencyInSeconds = &samga
+var CloneToRefreshableConfiguration_autoRefreshPointLagInSeconds = &sLP8s
+var CloneToRefreshableConfiguration_timeOfAutoRefreshStart = &sk838
+var CloneToRefreshableConfiguration_openMode = &sfBzx
+var CloneToRefreshableConfiguration_cloneType = &svlHf
+
+var CloneType = &sNXIy
+var CloneType_FULL = &szNqS
+var CloneType_METADATA = &sQU38
+var CloneType_PARTIAL = &sJiug
+
+var CloudAutonomousVmCluster = &sW5Jh
+var CloudAutonomousVmCluster_cloudAutonomousVmClusterId = &sK4fP
+var CloudAutonomousVmCluster_cloudAutonomousVmClusterArn = &suSBJ
+var CloudAutonomousVmCluster_odbNetworkId = &s3Ytp
+var CloudAutonomousVmCluster_odbNetworkArn = &sPjIZ
+var CloudAutonomousVmCluster_ociResourceAnchorName = &sy1i8
+var CloudAutonomousVmCluster_percentProgress = &sHvWP
+var CloudAutonomousVmCluster_displayName = &sMWuV
+var CloudAutonomousVmCluster_status = &sYMN2
+var CloudAutonomousVmCluster_statusReason = &sSA3p
+var CloudAutonomousVmCluster_cloudExadataInfrastructureId = &sHhkH
+var CloudAutonomousVmCluster_cloudExadataInfrastructureArn = &sknZV
+var CloudAutonomousVmCluster_autonomousDataStoragePercentage = &sz0B0
+var CloudAutonomousVmCluster_autonomousDataStorageSizeInTBs = &sxXV0
+var CloudAutonomousVmCluster_availableAutonomousDataStorageSizeInTBs = &syYfR
+var CloudAutonomousVmCluster_availableContainerDatabases = &sJ89z
+var CloudAutonomousVmCluster_availableCpus = &sTneg
+var CloudAutonomousVmCluster_computeModel = &se8Rj
+var CloudAutonomousVmCluster_cpuCoreCount = &sDs14
+var CloudAutonomousVmCluster_cpuCoreCountPerNode = &sBtPY
+var CloudAutonomousVmCluster_cpuPercentage = &sT1yr
+var CloudAutonomousVmCluster_dataStorageSizeInGBs = &s9ZTX
+var CloudAutonomousVmCluster_dataStorageSizeInTBs = &sIyAw
+var CloudAutonomousVmCluster_dbNodeStorageSizeInGBs = &sBZ3Q
+var CloudAutonomousVmCluster_dbServers = &skKD8
+var CloudAutonomousVmCluster_description = &segc2
+var CloudAutonomousVmCluster_domain = &s1r4a
+var CloudAutonomousVmCluster_exadataStorageInTBsLowestScaledValue = &snzFm
+var CloudAutonomousVmCluster_hostname = &sJv7U
+var CloudAutonomousVmCluster_ocid = &sv0NI
+var CloudAutonomousVmCluster_ociUrl = &sTMee
+var CloudAutonomousVmCluster_isMtlsEnabledVmCluster = &sel0d
+var CloudAutonomousVmCluster_licenseModel = &sZArF
+var CloudAutonomousVmCluster_maintenanceWindow = &saVus
+var CloudAutonomousVmCluster_maxAcdsLowestScaledValue = &sRejP
+var CloudAutonomousVmCluster_memoryPerOracleComputeUnitInGBs = &sEWIy
+var CloudAutonomousVmCluster_memorySizeInGBs = &sabUe
+var CloudAutonomousVmCluster_nodeCount = &sgm1W
+var CloudAutonomousVmCluster_nonProvisionableAutonomousContainerDatabases = &sdP43
+var CloudAutonomousVmCluster_ocpusLowestScaledValue = &st1KU
+var CloudAutonomousVmCluster_provisionableAutonomousContainerDatabases = &sRCMe
+var CloudAutonomousVmCluster_provisionedAutonomousContainerDatabases = &sW079
+var CloudAutonomousVmCluster_provisionedCpus = &sOnLv
+var CloudAutonomousVmCluster_reclaimableCpus = &sVnOi
+var CloudAutonomousVmCluster_reservedCpus = &sTdAt
+var CloudAutonomousVmCluster_scanListenerPortNonTls = &sIh6B
+var CloudAutonomousVmCluster_scanListenerPortTls = &srDd9
+var CloudAutonomousVmCluster_shape = &sYexC
+var CloudAutonomousVmCluster_createdAt = &sY3aO
+var CloudAutonomousVmCluster_timeDatabaseSslCertificateExpires = &sRxFt
+var CloudAutonomousVmCluster_timeOrdsCertificateExpires = &s1pBN
+var CloudAutonomousVmCluster_timeZone = &sqGzU
+var CloudAutonomousVmCluster_totalContainerDatabases = &sEPvM
+var CloudAutonomousVmCluster_iamRoles = &sp9ZE
+
+var _CloudAutonomousVmClusterList = &sOeHZ
+var _CloudAutonomousVmClusterList_member = &sgcYq
+
+var CloudAutonomousVmClusterResourceDetails = &sb95W
+var CloudAutonomousVmClusterResourceDetails_cloudAutonomousVmClusterId = &sddhr
+var CloudAutonomousVmClusterResourceDetails_unallocatedAdbStorageInTBs = &sf20u
+
+var _CloudAutonomousVmClusterResourceDetailsList = &sIO9i
+var _CloudAutonomousVmClusterResourceDetailsList_member = &sYDfM
+
+var CloudAutonomousVmClusterSummary = &s8Y26
+var CloudAutonomousVmClusterSummary_cloudAutonomousVmClusterId = &stLqQ
+var CloudAutonomousVmClusterSummary_cloudAutonomousVmClusterArn = &shweI
+var CloudAutonomousVmClusterSummary_odbNetworkId = &sC7ra
+var CloudAutonomousVmClusterSummary_odbNetworkArn = &swBQ9
+var CloudAutonomousVmClusterSummary_ociResourceAnchorName = &smlgz
+var CloudAutonomousVmClusterSummary_percentProgress = &skSHI
+var CloudAutonomousVmClusterSummary_displayName = &sKBNT
+var CloudAutonomousVmClusterSummary_status = &sucNS
+var CloudAutonomousVmClusterSummary_statusReason = &srTFr
+var CloudAutonomousVmClusterSummary_cloudExadataInfrastructureId = &stHb1
+var CloudAutonomousVmClusterSummary_cloudExadataInfrastructureArn = &stQuR
+var CloudAutonomousVmClusterSummary_autonomousDataStoragePercentage = &s6lzf
+var CloudAutonomousVmClusterSummary_autonomousDataStorageSizeInTBs = &sVhJW
+var CloudAutonomousVmClusterSummary_availableAutonomousDataStorageSizeInTBs = &sF7Ty
+var CloudAutonomousVmClusterSummary_availableContainerDatabases = &seHPr
+var CloudAutonomousVmClusterSummary_availableCpus = &ssmYw
+var CloudAutonomousVmClusterSummary_computeModel = &sjPs8
+var CloudAutonomousVmClusterSummary_cpuCoreCount = &skreT
+var CloudAutonomousVmClusterSummary_cpuCoreCountPerNode = &sKBQh
+var CloudAutonomousVmClusterSummary_cpuPercentage = &sVZJi
+var CloudAutonomousVmClusterSummary_dataStorageSizeInGBs = &s6cnp
+var CloudAutonomousVmClusterSummary_dataStorageSizeInTBs = &swqYL
+var CloudAutonomousVmClusterSummary_dbNodeStorageSizeInGBs = &sGsUF
+var CloudAutonomousVmClusterSummary_dbServers = &s8uTy
+var CloudAutonomousVmClusterSummary_description = &su8bu
+var CloudAutonomousVmClusterSummary_domain = &sSKAP
+var CloudAutonomousVmClusterSummary_exadataStorageInTBsLowestScaledValue = &sQ2j9
+var CloudAutonomousVmClusterSummary_hostname = &ssPyM
+var CloudAutonomousVmClusterSummary_ocid = &sRBgN
+var CloudAutonomousVmClusterSummary_ociUrl = &sHRtz
+var CloudAutonomousVmClusterSummary_isMtlsEnabledVmCluster = &sUs6Y
+var CloudAutonomousVmClusterSummary_licenseModel = &s1SsF
+var CloudAutonomousVmClusterSummary_maintenanceWindow = &stZzO
+var CloudAutonomousVmClusterSummary_maxAcdsLowestScaledValue = &s5wth
+var CloudAutonomousVmClusterSummary_memoryPerOracleComputeUnitInGBs = &slZSu
+var CloudAutonomousVmClusterSummary_memorySizeInGBs = &sJE7D
+var CloudAutonomousVmClusterSummary_nodeCount = &s8OrU
+var CloudAutonomousVmClusterSummary_nonProvisionableAutonomousContainerDatabases = &szmHL
+var CloudAutonomousVmClusterSummary_ocpusLowestScaledValue = &spTmD
+var CloudAutonomousVmClusterSummary_provisionableAutonomousContainerDatabases = &sXplB
+var CloudAutonomousVmClusterSummary_provisionedAutonomousContainerDatabases = &s89TX
+var CloudAutonomousVmClusterSummary_provisionedCpus = &sAoR6
+var CloudAutonomousVmClusterSummary_reclaimableCpus = &sxSin
+var CloudAutonomousVmClusterSummary_reservedCpus = &sSWRM
+var CloudAutonomousVmClusterSummary_scanListenerPortNonTls = &siXPN
+var CloudAutonomousVmClusterSummary_scanListenerPortTls = &s9tFZ
+var CloudAutonomousVmClusterSummary_shape = &s9E6Q
+var CloudAutonomousVmClusterSummary_createdAt = &sIfAJ
+var CloudAutonomousVmClusterSummary_timeDatabaseSslCertificateExpires = &sqiD4
+var CloudAutonomousVmClusterSummary_timeOrdsCertificateExpires = &sUUsf
+var CloudAutonomousVmClusterSummary_timeZone = &sJG0z
+var CloudAutonomousVmClusterSummary_totalContainerDatabases = &sduaR
+var CloudAutonomousVmClusterSummary_iamRoles = &sqw7O
+
+var CloudExadataInfrastructure = &sh1tJ
+var CloudExadataInfrastructure_cloudExadataInfrastructureId = &suwFp
+var CloudExadataInfrastructure_displayName = &seDb9
+var CloudExadataInfrastructure_status = &s80LC
+var CloudExadataInfrastructure_statusReason = &ser1q
+var CloudExadataInfrastructure_cloudExadataInfrastructureArn = &sX8Bg
+var CloudExadataInfrastructure_activatedStorageCount = &sSOf2
+var CloudExadataInfrastructure_additionalStorageCount = &smzTZ
+var CloudExadataInfrastructure_availableStorageSizeInGBs = &spYIQ
+var CloudExadataInfrastructure_availabilityZone = &swngY
+var CloudExadataInfrastructure_availabilityZoneId = &soXEd
+var CloudExadataInfrastructure_computeCount = &soIlA
+var CloudExadataInfrastructure_cpuCount = &swDhj
+var CloudExadataInfrastructure_customerContactsToSendToOCI = &sffHS
+var CloudExadataInfrastructure_dataStorageSizeInTBs = &sUuVF
+var CloudExadataInfrastructure_dbNodeStorageSizeInGBs = &sS8nS
+var CloudExadataInfrastructure_dbServerVersion = &szWyp
+var CloudExadataInfrastructure_lastMaintenanceRunId = &sDMgF
+var CloudExadataInfrastructure_maintenanceWindow = &si8a6
+var CloudExadataInfrastructure_maxCpuCount = &sVeX6
+var CloudExadataInfrastructure_maxDataStorageInTBs = &scYoY
+var CloudExadataInfrastructure_maxDbNodeStorageSizeInGBs = &suAGY
+var CloudExadataInfrastructure_maxMemoryInGBs = &sIP0V
+var CloudExadataInfrastructure_memorySizeInGBs = &sv7bl
+var CloudExadataInfrastructure_monthlyDbServerVersion = &sJefa
+var CloudExadataInfrastructure_monthlyStorageServerVersion = &sSR3O
+var CloudExadataInfrastructure_nextMaintenanceRunId = &s32iJ
+var CloudExadataInfrastructure_ociResourceAnchorName = &sOrPd
+var CloudExadataInfrastructure_ociUrl = &sRqFN
+var CloudExadataInfrastructure_ocid = &sB0xH
+var CloudExadataInfrastructure_shape = &sjD6k
+var CloudExadataInfrastructure_storageCount = &s8ajH
+var CloudExadataInfrastructure_storageServerVersion = &s1gON
+var CloudExadataInfrastructure_createdAt = &sH7QW
+var CloudExadataInfrastructure_totalStorageSizeInGBs = &sEKKT
+var CloudExadataInfrastructure_percentProgress = &sD3kN
+var CloudExadataInfrastructure_databaseServerType = &sciHW
+var CloudExadataInfrastructure_storageServerType = &sFvo7
+var CloudExadataInfrastructure_computeModel = &suCuh
+var CloudExadataInfrastructure_exascaleConfiguration = &saVqA
+
+var _CloudExadataInfrastructureList = &sJwb2
+var _CloudExadataInfrastructureList_member = &sOX5d
+
+var CloudExadataInfrastructureSummary = &s4cdu
+var CloudExadataInfrastructureSummary_cloudExadataInfrastructureId = &srZMK
+var CloudExadataInfrastructureSummary_displayName = &skVs4
+var CloudExadataInfrastructureSummary_status = &sqSbE
+var CloudExadataInfrastructureSummary_statusReason = &swCQv
+var CloudExadataInfrastructureSummary_cloudExadataInfrastructureArn = &sRotb
+var CloudExadataInfrastructureSummary_activatedStorageCount = &sClv7
+var CloudExadataInfrastructureSummary_additionalStorageCount = &sbsLl
+var CloudExadataInfrastructureSummary_availableStorageSizeInGBs = &se6eP
+var CloudExadataInfrastructureSummary_availabilityZone = &s2caw
+var CloudExadataInfrastructureSummary_availabilityZoneId = &sDn3p
+var CloudExadataInfrastructureSummary_computeCount = &sH59N
+var CloudExadataInfrastructureSummary_cpuCount = &sPfax
+var CloudExadataInfrastructureSummary_customerContactsToSendToOCI = &sVGcx
+var CloudExadataInfrastructureSummary_dataStorageSizeInTBs = &sWfyP
+var CloudExadataInfrastructureSummary_dbNodeStorageSizeInGBs = &sk5uW
+var CloudExadataInfrastructureSummary_dbServerVersion = &sTo3A
+var CloudExadataInfrastructureSummary_lastMaintenanceRunId = &sGmPD
+var CloudExadataInfrastructureSummary_maintenanceWindow = &sBbZ0
+var CloudExadataInfrastructureSummary_maxCpuCount = &sV5DO
+var CloudExadataInfrastructureSummary_maxDataStorageInTBs = &shYpe
+var CloudExadataInfrastructureSummary_maxDbNodeStorageSizeInGBs = &sJ1cM
+var CloudExadataInfrastructureSummary_maxMemoryInGBs = &sB3id
+var CloudExadataInfrastructureSummary_memorySizeInGBs = &sntc7
+var CloudExadataInfrastructureSummary_monthlyDbServerVersion = &sg5TL
+var CloudExadataInfrastructureSummary_monthlyStorageServerVersion = &sYv5A
+var CloudExadataInfrastructureSummary_nextMaintenanceRunId = &sRnWo
+var CloudExadataInfrastructureSummary_ociResourceAnchorName = &sNmDO
+var CloudExadataInfrastructureSummary_ociUrl = &sDBDv
+var CloudExadataInfrastructureSummary_ocid = &srpJQ
+var CloudExadataInfrastructureSummary_shape = &sLmM8
+var CloudExadataInfrastructureSummary_storageCount = &sqY2u
+var CloudExadataInfrastructureSummary_storageServerVersion = &sKBGj
+var CloudExadataInfrastructureSummary_createdAt = &skfzB
+var CloudExadataInfrastructureSummary_totalStorageSizeInGBs = &sCzVU
+var CloudExadataInfrastructureSummary_percentProgress = &sbO4C
+var CloudExadataInfrastructureSummary_databaseServerType = &saBPV
+var CloudExadataInfrastructureSummary_storageServerType = &sPRHu
+var CloudExadataInfrastructureSummary_computeModel = &sywAe
+var CloudExadataInfrastructureSummary_exascaleConfiguration = &sySeG
+
+var CloudExadataInfrastructureUnallocatedResources = &sEW37
+var CloudExadataInfrastructureUnallocatedResources_cloudAutonomousVmClusters = &sTtTA
+var CloudExadataInfrastructureUnallocatedResources_cloudExadataInfrastructureDisplayName = &sOsuO
+var CloudExadataInfrastructureUnallocatedResources_exadataStorageInTBs = &s2Rae
+var CloudExadataInfrastructureUnallocatedResources_cloudExadataInfrastructureId = &sn0xU
+var CloudExadataInfrastructureUnallocatedResources_localStorageInGBs = &s4zFs
+var CloudExadataInfrastructureUnallocatedResources_memoryInGBs = &seceL
+var CloudExadataInfrastructureUnallocatedResources_ocpus = &sE3Gx
+
+var CloudVmCluster = &sxJdv
+var CloudVmCluster_cloudVmClusterId = &shefk
+var CloudVmCluster_displayName = &sB4oo
+var CloudVmCluster_status = &sShm1
+var CloudVmCluster_statusReason = &sx2UF
+var CloudVmCluster_cloudVmClusterArn = &smwnF
+var CloudVmCluster_cloudExadataInfrastructureId = &sqTrq
+var CloudVmCluster_cloudExadataInfrastructureArn = &soH5h
+var CloudVmCluster_exascaleDbStorageVaultId = &sJQY2
+var CloudVmCluster_exascaleDbStorageVaultArn = &syTQ7
+var CloudVmCluster_storageManagementType = &s4KQr
+var CloudVmCluster_vmFileSystemStorageType = &sIp3z
+var CloudVmCluster_vmBackupStorageType = &sCFtf
+var CloudVmCluster_fileSystemConfigurationDetails = &sUHEF
+var CloudVmCluster_clusterName = &sGL5T
+var CloudVmCluster_cpuCoreCount = &sTu31
+var CloudVmCluster_dataCollectionOptions = &sXguI
+var CloudVmCluster_dataStorageSizeInTBs = &saRsg
+var CloudVmCluster_dbNodeStorageSizeInGBs = &sliqI
+var CloudVmCluster_dbServers = &snkaU
+var CloudVmCluster_diskRedundancy = &sLITu
+var CloudVmCluster_giVersion = &s9jta
+var CloudVmCluster_hostname = &sT0Kb
+var CloudVmCluster_iormConfigCache = &sEKMw
+var CloudVmCluster_isLocalBackupEnabled = &sJNBx
+var CloudVmCluster_isSparseDiskgroupEnabled = &sCLjA
+var CloudVmCluster_lastUpdateHistoryEntryId = &sCmWm
+var CloudVmCluster_licenseModel = &sxdwP
+var CloudVmCluster_listenerPort = &sEnMh
+var CloudVmCluster_memorySizeInGBs = &sizUH
+var CloudVmCluster_nodeCount = &sR6cs
+var CloudVmCluster_ocid = &sml12
+var CloudVmCluster_ociResourceAnchorName = &sEPpL
+var CloudVmCluster_ociUrl = &szhLK
+var CloudVmCluster_domain = &sULDk
+var CloudVmCluster_scanDnsName = &sxrVs
+var CloudVmCluster_scanDnsRecordId = &s9YXN
+var CloudVmCluster_scanIpIds = &srQ9t
+var CloudVmCluster_shape = &scE05
+var CloudVmCluster_sshPublicKeys = &sY7CQ
+var CloudVmCluster_storageSizeInGBs = &sDNt2
+var CloudVmCluster_systemVersion = &s1MkI
+var CloudVmCluster_createdAt = &skED9
+var CloudVmCluster_timeZone = &sGmbc
+var CloudVmCluster_vipIds = &sNgaG
+var CloudVmCluster_odbNetworkId = &sCKxa
+var CloudVmCluster_odbNetworkArn = &snfXW
+var CloudVmCluster_percentProgress = &srRUf
+var CloudVmCluster_computeModel = &sVBlz
+var CloudVmCluster_iamRoles = &sqCjh
+
+var _CloudVmClusterList = &sAQ1r
+var _CloudVmClusterList_member = &snh87
+
+var CloudVmClusterSummary = &sh2xu
+var CloudVmClusterSummary_cloudVmClusterId = &sB5RQ
+var CloudVmClusterSummary_displayName = &sWXG6
+var CloudVmClusterSummary_status = &sem68
+var CloudVmClusterSummary_statusReason = &sSk9D
+var CloudVmClusterSummary_cloudVmClusterArn = &svTTK
+var CloudVmClusterSummary_cloudExadataInfrastructureId = &sAS9o
+var CloudVmClusterSummary_cloudExadataInfrastructureArn = &s034t
+var CloudVmClusterSummary_exascaleDbStorageVaultId = &sZOLe
+var CloudVmClusterSummary_exascaleDbStorageVaultArn = &sAOhN
+var CloudVmClusterSummary_storageManagementType = &sqTlh
+var CloudVmClusterSummary_vmFileSystemStorageType = &sgNR0
+var CloudVmClusterSummary_vmBackupStorageType = &skj0C
+var CloudVmClusterSummary_fileSystemConfigurationDetails = &sdNGR
+var CloudVmClusterSummary_clusterName = &sAdTW
+var CloudVmClusterSummary_cpuCoreCount = &sILcI
+var CloudVmClusterSummary_dataCollectionOptions = &s78Co
+var CloudVmClusterSummary_dataStorageSizeInTBs = &saJpK
+var CloudVmClusterSummary_dbNodeStorageSizeInGBs = &sldlo
+var CloudVmClusterSummary_dbServers = &s8CR3
+var CloudVmClusterSummary_diskRedundancy = &sMX7Z
+var CloudVmClusterSummary_giVersion = &sMW4d
+var CloudVmClusterSummary_hostname = &s2yZV
+var CloudVmClusterSummary_iormConfigCache = &ssByJ
+var CloudVmClusterSummary_isLocalBackupEnabled = &sk4kA
+var CloudVmClusterSummary_isSparseDiskgroupEnabled = &s9Gwp
+var CloudVmClusterSummary_lastUpdateHistoryEntryId = &skvVI
+var CloudVmClusterSummary_licenseModel = &sihoO
+var CloudVmClusterSummary_listenerPort = &svTna
+var CloudVmClusterSummary_memorySizeInGBs = &sbONY
+var CloudVmClusterSummary_nodeCount = &s7aSR
+var CloudVmClusterSummary_ocid = &s0RUf
+var CloudVmClusterSummary_ociResourceAnchorName = &sDrF8
+var CloudVmClusterSummary_ociUrl = &sT5Yh
+var CloudVmClusterSummary_domain = &sYuKX
+var CloudVmClusterSummary_scanDnsName = &s9Btv
+var CloudVmClusterSummary_scanDnsRecordId = &seWeW
+var CloudVmClusterSummary_scanIpIds = &sLXBW
+var CloudVmClusterSummary_shape = &s8VPq
+var CloudVmClusterSummary_sshPublicKeys = &sn0w1
+var CloudVmClusterSummary_storageSizeInGBs = &s1I4h
+var CloudVmClusterSummary_systemVersion = &svbBp
+var CloudVmClusterSummary_createdAt = &ssx8U
+var CloudVmClusterSummary_timeZone = &s1Kun
+var CloudVmClusterSummary_vipIds = &s4CxD
+var CloudVmClusterSummary_odbNetworkId = &ssqYP
+var CloudVmClusterSummary_odbNetworkArn = &spjJz
+var CloudVmClusterSummary_percentProgress = &s2tYS
+var CloudVmClusterSummary_computeModel = &sJ43M
+var CloudVmClusterSummary_iamRoles = &swcRW
+
+var _ClusterName = &spQ6x
+
+var ComputeModel = &sO4yf
+var ComputeModel_ECPU = &sFDbr
+var ComputeModel_OCPU = &seLqW
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+
+var CrossRegionDataGuardConfiguration = &sRgPk
+var CrossRegionDataGuardConfiguration_sourceAutonomousDatabaseArn = &sbXY1
+
+var CrossRegionDisasterRecoveryConfiguration = &s9f7M
+var CrossRegionDisasterRecoveryConfiguration_sourceAutonomousDatabaseArn = &sHnIy
+var CrossRegionDisasterRecoveryConfiguration_remoteDisasterRecoveryType = &shDRC
+var CrossRegionDisasterRecoveryConfiguration_isReplicateAutomaticBackups = &sApnE
+
+var CrossRegionS3RestoreSourcesAccess = &swMWU
+var CrossRegionS3RestoreSourcesAccess_region = &syG55
+var CrossRegionS3RestoreSourcesAccess_ipv4Addresses = &sa7HQ
+var CrossRegionS3RestoreSourcesAccess_status = &sYLt0
+
+var _CrossRegionS3RestoreSourcesAccessList = &s3sVS
+var _CrossRegionS3RestoreSourcesAccessList_member = &s3cil
+
+var CustomerContact = &se4hj
+var CustomerContact_email = &s5txF
+
+var _CustomerContacts = &sOEC0
+var _CustomerContacts_member = &sYf6F
+
+var CustomerManagedAwsSecretConfiguration = &svlHM
+var CustomerManagedAwsSecretConfiguration_iamRoleArn = &sDzDn
+var CustomerManagedAwsSecretConfiguration_secretId = &sImCY
+var CustomerManagedAwsSecretConfiguration_externalIdType = &szE2U
+
+var CustomerManagedAwsSecretConfigurationInput = &sXyLQ
+var CustomerManagedAwsSecretConfigurationInput_secretId = &sWXIP
+var CustomerManagedAwsSecretConfigurationInput_iamRoleArn = &sOapS
+var CustomerManagedAwsSecretConfigurationInput_externalIdType = &s1dY2
+
+var DatabaseCloneConfiguration = &s51xR
+var DatabaseCloneConfiguration_sourceAutonomousDatabaseId = &sABJW
+var DatabaseCloneConfiguration_cloneType = &sRwYZ
+
+var _DatabaseConnectionStringMap = &sgMZL
+var _DatabaseConnectionStringMap_key = &sdqvS
+var _DatabaseConnectionStringMap_value = &s5HgX
+
+var DatabaseConnectionStringProfile = &sgoJ5
+var DatabaseConnectionStringProfile_consumerGroup = &s6moS
+var DatabaseConnectionStringProfile_displayName = &scLBN
+var DatabaseConnectionStringProfile_hostFormat = &sQg6M
+var DatabaseConnectionStringProfile_isRegional = &stnvx
+var DatabaseConnectionStringProfile_protocol = &s9tvU
+var DatabaseConnectionStringProfile_sessionMode = &sM8zl
+var DatabaseConnectionStringProfile_syntaxFormat = &srlQn
+var DatabaseConnectionStringProfile_tlsAuthentication = &sntCM
+var DatabaseConnectionStringProfile_value = &s9vjY
+
+var _DatabaseConnectionStringProfileList = &sMvVg
+var _DatabaseConnectionStringProfileList_member = &s24Mc
+
+var DatabaseEdition = &sOlfg
+var DatabaseEdition_STANDARD_EDITION = &s7fsL
+var DatabaseEdition_ENTERPRISE_EDITION = &sHoYT
+
+var DatabaseManagementStatus = &sPCAJ
+var DatabaseManagementStatus_ENABLING = &s1irI
+var DatabaseManagementStatus_ENABLED = &smnlt
+var DatabaseManagementStatus_DISABLING = &sgwLf
+var DatabaseManagementStatus_NOT_ENABLED = &szL9z
+var DatabaseManagementStatus_FAILED_ENABLING = &sH7Wv
+var DatabaseManagementStatus_FAILED_DISABLING = &sCl6v
+
+var DatabaseStandbySummary = &srmqi
+var DatabaseStandbySummary_availabilityDomain = &sd0DS
+var DatabaseStandbySummary_lagTimeInSeconds = &smHGb
+var DatabaseStandbySummary_status = &szzhL
+var DatabaseStandbySummary_statusReason = &sKljQ
+var DatabaseStandbySummary_maintenanceTargetComponent = &sp8JY
+var DatabaseStandbySummary_timeDataGuardRoleChanged = &sn3Uy
+var DatabaseStandbySummary_timeDisasterRecoveryRoleChanged = &sGLzf
+var DatabaseStandbySummary_timeMaintenanceBegin = &sXJDq
+var DatabaseStandbySummary_timeMaintenanceEnd = &sxES4
+
+var DatabaseTool = &stjVT
+var DatabaseTool_isEnabled = &s3qbf
+var DatabaseTool_name = &s5jVj
+var DatabaseTool_computeCount = &sq3xW
+var DatabaseTool_maxIdleTimeInMinutes = &smJtl
+
+var _DatabaseToolList = &sB43F
+var _DatabaseToolList_member = &suWJr
+
+var DatabaseType = &srLFF
+var DatabaseType_REGULAR = &sLq3q
+var DatabaseType_CLONE = &sRXHx
+
+var DataCollectionOptions = &sDYNv
+var DataCollectionOptions_isDiagnosticsEventsEnabled = &sC2eJ
+var DataCollectionOptions_isHealthMonitoringEnabled = &slcBU
+var DataCollectionOptions_isIncidentLogsEnabled = &seRAx
+
+var DataGuardRole = &sCfrs
+var DataGuardRole_PRIMARY = &svpkR
+var DataGuardRole_STANDBY = &s6rF8
+var DataGuardRole_DISABLED_STANDBY = &sZQwF
+var DataGuardRole_BACKUP_COPY = &sTbXI
+var DataGuardRole_SNAPSHOT_STANDBY = &sR6IJ
+
+var DataSafeStatus = &sBiHq
+var DataSafeStatus_REGISTERING = &sLAz5
+var DataSafeStatus_REGISTERED = &sXgy2
+var DataSafeStatus_DEREGISTERING = &s3w9M
+var DataSafeStatus_NOT_REGISTERED = &sHL5P
+var DataSafeStatus_FAILED = &sgxTU
+
+var DayOfWeek = &sm5JB
+var DayOfWeek_name = &sgbSU
+
+var DayOfWeekName = &sur5b
+var DayOfWeekName_MONDAY = &sqpUP
+var DayOfWeekName_TUESDAY = &sna0J
+var DayOfWeekName_WEDNESDAY = &sWIm1
+var DayOfWeekName_THURSDAY = &sysvJ
+var DayOfWeekName_FRIDAY = &sbReW
+var DayOfWeekName_SATURDAY = &sUIwd
+var DayOfWeekName_SUNDAY = &sr4SH
+
+var _DaysOfWeek = &s7jDs
+var _DaysOfWeek_member = &sSoAZ
+
+var DbIormConfig = &sHHS2
+var DbIormConfig_dbName = &sv3eI
+var DbIormConfig_flashCacheLimit = &shCSk
+var DbIormConfig_share = &si74m
+
+var _DbIormConfigList = &s3qDW
+var _DbIormConfigList_member = &sOZfv
+
+var DbNode = &sT5pV
+var DbNode_dbNodeId = &sWOdA
+var DbNode_dbNodeArn = &s16cp
+var DbNode_status = &swTKp
+var DbNode_statusReason = &sDzti
+var DbNode_additionalDetails = &s4A9E
+var DbNode_backupIpId = &sl0AU
+var DbNode_backupVnic2Id = &s6uHS
+var DbNode_backupVnicId = &sdbKj
+var DbNode_cpuCoreCount = &saZXC
+var DbNode_dbNodeStorageSizeInGBs = &snPwI
+var DbNode_dbServerId = &ssCsw
+var DbNode_dbSystemId = &ssEXR
+var DbNode_faultDomain = &s8p6P
+var DbNode_hostIpId = &sKnIj
+var DbNode_hostname = &s0nrd
+var DbNode_ocid = &s0dqN
+var DbNode_ociResourceAnchorName = &spNF3
+var DbNode_maintenanceType = &s7C6e
+var DbNode_memorySizeInGBs = &s13TX
+var DbNode_softwareStorageSizeInGB = &sB7z8
+var DbNode_createdAt = &sTKH3
+var DbNode_timeMaintenanceWindowEnd = &soSQ0
+var DbNode_timeMaintenanceWindowStart = &syKYU
+var DbNode_totalCpuCoreCount = &s6AKr
+var DbNode_vnic2Id = &sTsjs
+var DbNode_vnicId = &sp3gD
+var DbNode_privateIpAddress = &shjnY
+var DbNode_floatingIpAddress = &sBCI5
+
+var _DbNodeList = &s1UXB
+var _DbNodeList_member = &si2jE
+
+var DbNodeMaintenanceType = &s8Biy
+var DbNodeMaintenanceType_VMDB_REBOOT_MIGRATION = &sJjxf
+
+var DbNodeResourceStatus = &s2ZaF
+var DbNodeResourceStatus_AVAILABLE = &sg8um
+var DbNodeResourceStatus_FAILED = &sOITj
+var DbNodeResourceStatus_PROVISIONING = &sNR6T
+var DbNodeResourceStatus_TERMINATED = &sWl2w
+var DbNodeResourceStatus_TERMINATING = &sMefk
+var DbNodeResourceStatus_UPDATING = &sAwzj
+var DbNodeResourceStatus_STOPPING = &sVFWo
+var DbNodeResourceStatus_STOPPED = &sHLRA
+var DbNodeResourceStatus_STARTING = &sXWN8
+
+var DbNodeSummary = &sbPok
+var DbNodeSummary_dbNodeId = &sg4TM
+var DbNodeSummary_dbNodeArn = &sd70d
+var DbNodeSummary_status = &sNpSB
+var DbNodeSummary_statusReason = &s39ez
+var DbNodeSummary_additionalDetails = &sFDQx
+var DbNodeSummary_backupIpId = &snCPb
+var DbNodeSummary_backupVnic2Id = &sV1QZ
+var DbNodeSummary_backupVnicId = &sqQMf
+var DbNodeSummary_cpuCoreCount = &socbU
+var DbNodeSummary_dbNodeStorageSizeInGBs = &sMKAl
+var DbNodeSummary_dbServerId = &sDIAt
+var DbNodeSummary_dbSystemId = &sxs9w
+var DbNodeSummary_faultDomain = &sXxkY
+var DbNodeSummary_hostIpId = &sSVSl
+var DbNodeSummary_hostname = &sIDAj
+var DbNodeSummary_ocid = &smead
+var DbNodeSummary_ociResourceAnchorName = &srRp8
+var DbNodeSummary_maintenanceType = &ssmCt
+var DbNodeSummary_memorySizeInGBs = &shFmR
+var DbNodeSummary_softwareStorageSizeInGB = &sFSw5
+var DbNodeSummary_createdAt = &syiHh
+var DbNodeSummary_timeMaintenanceWindowEnd = &suXVj
+var DbNodeSummary_timeMaintenanceWindowStart = &sPpte
+var DbNodeSummary_totalCpuCoreCount = &sM9mb
+var DbNodeSummary_vnic2Id = &siN4a
+var DbNodeSummary_vnicId = &sGYdL
+
+var DbServer = &snRw2
+var DbServer_dbServerId = &syfcP
+var DbServer_status = &szXUf
+var DbServer_statusReason = &sA9o4
+var DbServer_cpuCoreCount = &sJSGO
+var DbServer_dbNodeStorageSizeInGBs = &sCpdA
+var DbServer_dbServerPatchingDetails = &s9vKG
+var DbServer_displayName = &sZut9
+var DbServer_exadataInfrastructureId = &sk0Yh
+var DbServer_ocid = &sIUbm
+var DbServer_ociResourceAnchorName = &sdEUg
+var DbServer_maxCpuCount = &srPJb
+var DbServer_maxDbNodeStorageInGBs = &sUdld
+var DbServer_maxMemoryInGBs = &sJkod
+var DbServer_memorySizeInGBs = &sURsA
+var DbServer_shape = &s01Fi
+var DbServer_createdAt = &s4fBF
+var DbServer_vmClusterIds = &s51tX
+var DbServer_computeModel = &serbZ
+var DbServer_autonomousVmClusterIds = &sOg5Q
+var DbServer_autonomousVirtualMachineIds = &sNtRX
+
+var _DbServerList = &sQr8C
+var _DbServerList_member = &shtn3
+
+var DbServerPatchingDetails = &sCVWH
+var DbServerPatchingDetails_estimatedPatchDuration = &seFh3
+var DbServerPatchingDetails_patchingStatus = &snxDY
+var DbServerPatchingDetails_timePatchingEnded = &sNvsS
+var DbServerPatchingDetails_timePatchingStarted = &sfBou
+
+var DbServerPatchingStatus = &sljKj
+var DbServerPatchingStatus_COMPLETE = &srMdx
+var DbServerPatchingStatus_FAILED = &soaPt
+var DbServerPatchingStatus_MAINTENANCE_IN_PROGRESS = &saAs0
+var DbServerPatchingStatus_SCHEDULED = &sJD41
+
+var DbServerSummary = &si9F4
+var DbServerSummary_dbServerId = &sd8W2
+var DbServerSummary_status = &swPHg
+var DbServerSummary_statusReason = &s1s0u
+var DbServerSummary_cpuCoreCount = &s6xaL
+var DbServerSummary_dbNodeStorageSizeInGBs = &sma7b
+var DbServerSummary_dbServerPatchingDetails = &sdEEU
+var DbServerSummary_displayName = &s1RvZ
+var DbServerSummary_exadataInfrastructureId = &s8ZqO
+var DbServerSummary_ocid = &siSbw
+var DbServerSummary_ociResourceAnchorName = &s4HOq
+var DbServerSummary_maxCpuCount = &sncvD
+var DbServerSummary_maxDbNodeStorageInGBs = &sbHeV
+var DbServerSummary_maxMemoryInGBs = &srSSn
+var DbServerSummary_memorySizeInGBs = &sO1de
+var DbServerSummary_shape = &sxVnM
+var DbServerSummary_createdAt = &safdb
+var DbServerSummary_vmClusterIds = &snkFT
+var DbServerSummary_computeModel = &sBV0P
+var DbServerSummary_autonomousVmClusterIds = &sf30h
+var DbServerSummary_autonomousVirtualMachineIds = &sqdRe
+
+var _DbSystemShapeList = &sNpGV
+var _DbSystemShapeList_member = &soS9b
+
+var DbSystemShapeSummary = &sLe1B
+var DbSystemShapeSummary_availableCoreCount = &smQXK
+var DbSystemShapeSummary_availableCoreCountPerNode = &sxkMw
+var DbSystemShapeSummary_availableDataStorageInTBs = &sdeDd
+var DbSystemShapeSummary_availableDataStoragePerServerInTBs = &saZCl
+var DbSystemShapeSummary_availableDbNodePerNodeInGBs = &sZl6Y
+var DbSystemShapeSummary_availableDbNodeStorageInGBs = &smACs
+var DbSystemShapeSummary_availableMemoryInGBs = &sxZiS
+var DbSystemShapeSummary_availableMemoryPerNodeInGBs = &sAJvL
+var DbSystemShapeSummary_coreCountIncrement = &sSYAr
+var DbSystemShapeSummary_maxStorageCount = &snI7x
+var DbSystemShapeSummary_maximumNodeCount = &smQcE
+var DbSystemShapeSummary_minCoreCountPerNode = &shiM3
+var DbSystemShapeSummary_minDataStorageInTBs = &s0mx8
+var DbSystemShapeSummary_minDbNodeStoragePerNodeInGBs = &smHz4
+var DbSystemShapeSummary_minMemoryPerNodeInGBs = &sEbuh
+var DbSystemShapeSummary_minStorageCount = &sqrcp
+var DbSystemShapeSummary_minimumCoreCount = &ssDE1
+var DbSystemShapeSummary_minimumNodeCount = &sS8Dw
+var DbSystemShapeSummary_runtimeMinimumCoreCount = &sQXrs
+var DbSystemShapeSummary_shapeFamily = &sxvrO
+var DbSystemShapeSummary_shapeType = &s027l
+var DbSystemShapeSummary_shapeAttributes = &sbp5Q
+var DbSystemShapeSummary_name = &sllro
+var DbSystemShapeSummary_computeModel = &s6146
+var DbSystemShapeSummary_areServerTypesSupported = &saiUZ
+
+var DbWorkload = &sHrSY
+var DbWorkload_OLTP = &sp24J
+var DbWorkload_AJD = &sIO0K
+var DbWorkload_APEX = &s0iD9
+var DbWorkload_LH = &sSd06
+
+var DisasterRecoveryConfiguration = &sOTbI
+var DisasterRecoveryConfiguration_disasterRecoveryType = &sW6T9
+var DisasterRecoveryConfiguration_isReplicateAutomaticBackups = &sX4za
+var DisasterRecoveryConfiguration_isSnapshotStandby = &sUkjR
+var DisasterRecoveryConfiguration_timeSnapshotStandbyEnabledTill = &sFQOd
+
+var DisasterRecoveryType = &sYeCg
+var DisasterRecoveryType_ADG = &shkni
+var DisasterRecoveryType_BACKUP_BASED = &sJ7zR
+
+var DiskRedundancy = &sS0ck
+var DiskRedundancy_HIGH = &siWNH
+var DiskRedundancy_NORMAL = &slt1L
+
+var EncryptionKeyConfiguration = &sGV6C
+var EncryptionKeyConfiguration_awsEncryptionKey = &sak8y
+var EncryptionKeyConfiguration_ociEncryptionKey = &sOF4s
+var EncryptionKeyConfiguration_okvEncryptionKey = &szsFa
+
+var EncryptionKeyConfigurationInput = &syI5u
+var EncryptionKeyConfigurationInput_awsEncryptionKey = &sbPb0
+
+var EncryptionKeyProvider = &soATP
+var EncryptionKeyProvider_ORACLE_MANAGED = &s5gaV
+var EncryptionKeyProvider_AWS_KMS = &sk8oW
+var EncryptionKeyProvider_OKV = &sKyKH
+var EncryptionKeyProvider_OCI = &sk9IH
+
+var EncryptionKeyProviderInput = &stnKq
+var EncryptionKeyProviderInput_ORACLE_MANAGED = &sKTFK
+var EncryptionKeyProviderInput_AWS_KMS = &sMAVu
+
+var EncryptionSummary = &sKzLV
+var EncryptionSummary_encryptionKeyProvider = &shj3f
+var EncryptionSummary_encryptionKeyConfiguration = &sHOIR
+
+var ExadataIormConfig = &s4AsN
+var ExadataIormConfig_dbPlans = &s7Sjb
+var ExadataIormConfig_lifecycleDetails = &sYcyk
+var ExadataIormConfig_lifecycleState = &siEol
+var ExadataIormConfig_objective = &shXBh
+
+var ExadbVmCluster = &s01cL
+var ExadbVmCluster_exadbVmClusterId = &sAjBM
+var ExadbVmCluster_clusterName = &s06Ts
+var ExadbVmCluster_createdAt = &s0SWU
+var ExadbVmCluster_dataCollectionOptions = &skb7e
+var ExadbVmCluster_displayName = &siNiz
+var ExadbVmCluster_domain = &s6Fxw
+var ExadbVmCluster_enabledEcpuCount = &saAy6
+var ExadbVmCluster_exadbVmClusterArn = &se2q4
+var ExadbVmCluster_exascaleDbStorageVaultArn = &syMqt
+var ExadbVmCluster_exascaleDbStorageVaultId = &s4foj
+var ExadbVmCluster_giVersion = &sUNbE
+var ExadbVmCluster_gridImageId = &szZdA
+var ExadbVmCluster_gridImageType = &smvbI
+var ExadbVmCluster_hostname = &sR7o1
+var ExadbVmCluster_iamRoles = &slGI1
+var ExadbVmCluster_iormConfigCache = &sY07q
+var ExadbVmCluster_lastUpdateHistoryEntryId = &sTb0V
+var ExadbVmCluster_licenseModel = &st7D6
+var ExadbVmCluster_listenerPort = &sB98G
+var ExadbVmCluster_memorySizeInGBs = &sVdhY
+var ExadbVmCluster_nodeCount = &sOj55
+var ExadbVmCluster_ocid = &s5IVj
+var ExadbVmCluster_ociResourceAnchorName = &sXPOm
+var ExadbVmCluster_ociUrl = &s5v57
+var ExadbVmCluster_odbNetworkArn = &sJ37r
+var ExadbVmCluster_odbNetworkId = &scZvq
+var ExadbVmCluster_percentProgress = &sjyi7
+var ExadbVmCluster_scanDnsName = &sRVDM
+var ExadbVmCluster_scanDnsRecordId = &sir61
+var ExadbVmCluster_scanIpIds = &sJQ5U
+var ExadbVmCluster_scanListenerPortTcp = &suzqy
+var ExadbVmCluster_scanListenerPortTcpSsl = &ssdC9
+var ExadbVmCluster_shape = &s2vMt
+var ExadbVmCluster_shapeAttribute = &sibxz
+var ExadbVmCluster_snapshotFileSystemStorage = &s3Dxh
+var ExadbVmCluster_sshPublicKeys = &scJaH
+var ExadbVmCluster_status = &sTpk0
+var ExadbVmCluster_statusReason = &sifR0
+var ExadbVmCluster_systemVersion = &sXAUV
+var ExadbVmCluster_timeZone = &sJ9mE
+var ExadbVmCluster_totalEcpuCount = &s0TFo
+var ExadbVmCluster_totalFileSystemStorage = &seJOF
+var ExadbVmCluster_vipIds = &sXYTS
+var ExadbVmCluster_vmFileSystemStorage = &sjM9j
+
+var _ExadbVmClusterList = &shaOD
+var _ExadbVmClusterList_member = &sMlx6
+
+var ExadbVmClusterStorageDetails = &srQR5
+var ExadbVmClusterStorageDetails_totalSizeInGBs = &sIfr7
+
+var ExadbVmClusterSummary = &sx1Yw
+var ExadbVmClusterSummary_exadbVmClusterId = &s6PbX
+var ExadbVmClusterSummary_clusterName = &szLdc
+var ExadbVmClusterSummary_createdAt = &skg20
+var ExadbVmClusterSummary_dataCollectionOptions = &sWrmY
+var ExadbVmClusterSummary_displayName = &spzhG
+var ExadbVmClusterSummary_domain = &sQkv7
+var ExadbVmClusterSummary_enabledEcpuCount = &sQAJn
+var ExadbVmClusterSummary_exadbVmClusterArn = &svSq2
+var ExadbVmClusterSummary_exascaleDbStorageVaultArn = &sdrO3
+var ExadbVmClusterSummary_exascaleDbStorageVaultId = &s0rHb
+var ExadbVmClusterSummary_giVersion = &scoHo
+var ExadbVmClusterSummary_gridImageId = &sFy2f
+var ExadbVmClusterSummary_gridImageType = &srOsP
+var ExadbVmClusterSummary_hostname = &sbqRW
+var ExadbVmClusterSummary_iamRoles = &saiZy
+var ExadbVmClusterSummary_iormConfigCache = &saNUO
+var ExadbVmClusterSummary_lastUpdateHistoryEntryId = &s55sv
+var ExadbVmClusterSummary_licenseModel = &sc5Cm
+var ExadbVmClusterSummary_listenerPort = &s3LBP
+var ExadbVmClusterSummary_memorySizeInGBs = &sMGGN
+var ExadbVmClusterSummary_nodeCount = &sG2KJ
+var ExadbVmClusterSummary_ocid = &szy62
+var ExadbVmClusterSummary_ociResourceAnchorName = &sL7Rt
+var ExadbVmClusterSummary_ociUrl = &spBPI
+var ExadbVmClusterSummary_odbNetworkArn = &sfIOv
+var ExadbVmClusterSummary_odbNetworkId = &suU6y
+var ExadbVmClusterSummary_percentProgress = &s05SW
+var ExadbVmClusterSummary_scanDnsName = &sH6w5
+var ExadbVmClusterSummary_scanDnsRecordId = &sb8H4
+var ExadbVmClusterSummary_scanIpIds = &stIkl
+var ExadbVmClusterSummary_scanListenerPortTcp = &s9A0F
+var ExadbVmClusterSummary_scanListenerPortTcpSsl = &sbzg3
+var ExadbVmClusterSummary_shape = &su9OX
+var ExadbVmClusterSummary_shapeAttribute = &sJHGr
+var ExadbVmClusterSummary_snapshotFileSystemStorage = &sJ4xq
+var ExadbVmClusterSummary_sshPublicKeys = &sOKcN
+var ExadbVmClusterSummary_status = &smZbx
+var ExadbVmClusterSummary_statusReason = &s3LFQ
+var ExadbVmClusterSummary_systemVersion = &sFu2y
+var ExadbVmClusterSummary_timeZone = &srBNc
+var ExadbVmClusterSummary_totalEcpuCount = &sKDNP
+var ExadbVmClusterSummary_totalFileSystemStorage = &sDef8
+var ExadbVmClusterSummary_vipIds = &s2O2i
+var ExadbVmClusterSummary_vmFileSystemStorage = &sZRlu
+
+var ExascaleConfiguration = &sMh4P
+var ExascaleConfiguration_totalStorageSizeInGBs = &sQuxz
+var ExascaleConfiguration_availableStorageSizeInGBs = &sqGDZ
+var ExascaleConfiguration_totalVmStorageSizeInGBs = &smmXU
+var ExascaleConfiguration_availableVmStorageSizeInGBs = &sfvcv
+
+var ExascaleDbStorageDetails = &syQE8
+var ExascaleDbStorageDetails_availableSizeInGBs = &sT2Cg
+var ExascaleDbStorageDetails_totalSizeInGBs = &sSCAJ
+
+var ExascaleDbStorageVault = &slKAg
+var ExascaleDbStorageVault_exascaleDbStorageVaultId = &seSYW
+var ExascaleDbStorageVault_additionalFlashCacheInPercent = &smZU8
+var ExascaleDbStorageVault_attachedShapeAttributes = &sG6wY
+var ExascaleDbStorageVault_autoscaleLimitInGBs = &sYzI3
+var ExascaleDbStorageVault_availabilityZone = &sWt1L
+var ExascaleDbStorageVault_availabilityZoneId = &s83p5
+var ExascaleDbStorageVault_cloudExadataInfrastructureArn = &sAov3
+var ExascaleDbStorageVault_cloudExadataInfrastructureId = &sg9Ew
+var ExascaleDbStorageVault_createdAt = &sNn2f
+var ExascaleDbStorageVault_description = &sS6Mo
+var ExascaleDbStorageVault_displayName = &sBJaj
+var ExascaleDbStorageVault_vmClusterArns = &swnlg
+var ExascaleDbStorageVault_vmClusterCount = &sAunu
+var ExascaleDbStorageVault_vmClusterIds = &s3MdO
+var ExascaleDbStorageVault_exascaleDbStorageVaultArn = &sT03l
+var ExascaleDbStorageVault_highCapacityDatabaseStorage = &s3EOz
+var ExascaleDbStorageVault_isAutoscaleEnabled = &sLeLj
+var ExascaleDbStorageVault_ocid = &sgDpJ
+var ExascaleDbStorageVault_ociResourceAnchorName = &sH1hc
+var ExascaleDbStorageVault_ociUrl = &sJsVq
+var ExascaleDbStorageVault_percentProgress = &sa4sv
+var ExascaleDbStorageVault_status = &sjmqQ
+var ExascaleDbStorageVault_statusReason = &s3hny
+var ExascaleDbStorageVault_timeZone = &sWR4C
+var ExascaleDbStorageVault_vaultType = &s1Jjb
+
+var _ExascaleDbStorageVaultList = &sGK9c
+var _ExascaleDbStorageVaultList_member = &sGe2u
+
+var ExascaleDbStorageVaultSummary = &saTed
+var ExascaleDbStorageVaultSummary_exascaleDbStorageVaultId = &stzn9
+var ExascaleDbStorageVaultSummary_additionalFlashCacheInPercent = &sGjlh
+var ExascaleDbStorageVaultSummary_attachedShapeAttributes = &sqNXb
+var ExascaleDbStorageVaultSummary_autoscaleLimitInGBs = &sx8sN
+var ExascaleDbStorageVaultSummary_availabilityZone = &srGU2
+var ExascaleDbStorageVaultSummary_availabilityZoneId = &sWFhi
+var ExascaleDbStorageVaultSummary_cloudExadataInfrastructureArn = &sLIsx
+var ExascaleDbStorageVaultSummary_cloudExadataInfrastructureId = &sTNkr
+var ExascaleDbStorageVaultSummary_createdAt = &s46Sd
+var ExascaleDbStorageVaultSummary_description = &sA2HA
+var ExascaleDbStorageVaultSummary_displayName = &sZWT7
+var ExascaleDbStorageVaultSummary_vmClusterArns = &s1KyQ
+var ExascaleDbStorageVaultSummary_vmClusterCount = &sQHEh
+var ExascaleDbStorageVaultSummary_vmClusterIds = &sS9JM
+var ExascaleDbStorageVaultSummary_exascaleDbStorageVaultArn = &sYCqi
+var ExascaleDbStorageVaultSummary_highCapacityDatabaseStorage = &sWrti
+var ExascaleDbStorageVaultSummary_isAutoscaleEnabled = &snR9L
+var ExascaleDbStorageVaultSummary_ocid = &sbdvH
+var ExascaleDbStorageVaultSummary_ociResourceAnchorName = &sMVFk
+var ExascaleDbStorageVaultSummary_ociUrl = &sTm1U
+var ExascaleDbStorageVaultSummary_percentProgress = &skjjG
+var ExascaleDbStorageVaultSummary_status = &sq1Em
+var ExascaleDbStorageVaultSummary_statusReason = &sGTlE
+var ExascaleDbStorageVaultSummary_timeZone = &s4RCP
+var ExascaleDbStorageVaultSummary_vaultType = &sS8HI
+
+var ExascaleDbStorageVaultType = &sDZnI
+var ExascaleDbStorageVaultType_EXASCALE_INFRASTRUCTURE = &s7i5H
+var ExascaleDbStorageVaultType_DEDICATED_INFRASTRUCTURE = &sXghZ
+
+var ExternalIdType = &s3BH2
+var ExternalIdType_DATABASE_OCID = &saxFn
+var ExternalIdType_COMPARTMENT_OCID = &sC6cj
+var ExternalIdType_TENANT_OCID = &sJVJi
+
+var FileSystemConfigurationDetails = &sGbbm
+var FileSystemConfigurationDetails_mountPoint = &smQTu
+var FileSystemConfigurationDetails_fileSystemSizeInGBs = &siZAo
+
+var _FileSystemConfigurationDetailsList = &smwgE
+var _FileSystemConfigurationDetailsList_member = &srInS
+
+var _FlexComponentList = &sWcCX
+var _FlexComponentList_member = &sCo2a
+
+var FlexComponentSummary = &s7zin
+var FlexComponentSummary_availableCoreCount = &sklu4
+var FlexComponentSummary_availableDbStorageInGBs = &spUII
+var FlexComponentSummary_availableLocalStorageInGBs = &spJoH
+var FlexComponentSummary_availableMemoryInGBs = &sKuu5
+var FlexComponentSummary_computeModel = &seVtP
+var FlexComponentSummary_descriptionSummary = &sPeHk
+var FlexComponentSummary_hardwareType = &sDyvB
+var FlexComponentSummary_minimumCoreCount = &smZ8Y
+var FlexComponentSummary_name = &sWjJy
+var FlexComponentSummary_runtimeMinimumCoreCount = &sCUf9
+var FlexComponentSummary_shape = &sD4a5
+
+var _GeneralInputString = &sLrxu
+
+var _GiMinorVersionList = &shUet
+var _GiMinorVersionList_member = &seW8y
+
+var GiMinorVersionSummary = &s2TKj
+var GiMinorVersionSummary_version = &sIm5D
+var GiMinorVersionSummary_gridImageId = &sdPSj
+
+var _GiVersionList = &szxbl
+var _GiVersionList_member = &sWVDc
+
+var GiVersionSummary = &sz8aw
+var GiVersionSummary_version = &soanF
+
+var GridImageType = &s33uf
+var GridImageType_RELEASE_UPDATE = &sB8S7
+var GridImageType_CUSTOM_IMAGE = &suGkO
+
+var HardwareType = &sDFwK
+var HardwareType_COMPUTE = &sQzxb
+var HardwareType_CELL = &sFI2n
+
+var _Hostname = &s55xb
+
+var _HoursOfDay = &s2U6q
+var _HoursOfDay_member = &spBDU
+
+var IamRole = &snK7L
+var IamRole_iamRoleArn = &sqLoL
+var IamRole_status = &sHlKX
+var IamRole_statusReason = &sO2oS
+var IamRole_awsIntegration = &sbI4z
+
+var _IamRoleList = &ssRMg
+var _IamRoleList_member = &ss6Ww
+
+var IamRoleStatus = &sbGvt
+var IamRoleStatus_ASSOCIATING = &s2Pfj
+var IamRoleStatus_DISASSOCIATING = &sW5OD
+var IamRoleStatus_FAILED = &sP3bT
+var IamRoleStatus_CONNECTED = &sIjiV
+var IamRoleStatus_DISCONNECTED = &sNXOC
+var IamRoleStatus_PARTIALLY_CONNECTED = &snXzp
+var IamRoleStatus_UNKNOWN = &sFISy
+
+var _IntegerList = &sXs6v
+var _IntegerList_member = &sZgJy
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+var InternalServerException_retryAfterSeconds = &sYgVK
+
+var IormLifecycleState = &sIuFG
+var IormLifecycleState_BOOTSTRAPPING = &sqnpJ
+var IormLifecycleState_DISABLED = &sjUX6
+var IormLifecycleState_ENABLED = &sBFof
+var IormLifecycleState_FAILED = &sVU7I
+var IormLifecycleState_UPDATING = &s4609
+
+var KmsAccess = &syiMh
+var KmsAccess_status = &sWtOI
+var KmsAccess_ipv4Addresses = &s4KiW
+var KmsAccess_domainName = &sylsE
+var KmsAccess_kmsPolicyDocument = &sXXvp
+
+var _KmsKeyIdOrArn = &sF6Uw
+
+var LicenseModel = &sWky3
+var LicenseModel_BRING_YOUR_OWN_LICENSE = &sNfry
+var LicenseModel_LICENSE_INCLUDED = &sF90d
+
+var LongTermBackupSchedule = &s5Ti0
+var LongTermBackupSchedule_isDisabled = &ssaPU
+var LongTermBackupSchedule_repeatCadence = &sKxDN
+var LongTermBackupSchedule_retentionPeriodInDays = &s2NN1
+var LongTermBackupSchedule_timeOfBackup = &srntT
+
+var MaintenanceWindow = &s73Tx
+var MaintenanceWindow_customActionTimeoutInMins = &sTetm
+var MaintenanceWindow_daysOfWeek = &sWQzp
+var MaintenanceWindow_hoursOfDay = &svQzU
+var MaintenanceWindow_isCustomActionTimeoutEnabled = &shaB8
+var MaintenanceWindow_leadTimeInWeeks = &sJXQA
+var MaintenanceWindow_months = &ssSPm
+var MaintenanceWindow_patchingMode = &sgeAr
+var MaintenanceWindow_preference = &sSTLl
+var MaintenanceWindow_skipRu = &sGOLc
+var MaintenanceWindow_weeksOfMonth = &sXRzw
+
+var ManagedResourceStatus = &syubG
+var ManagedResourceStatus_ENABLED = &sKCy6
+var ManagedResourceStatus_ENABLING = &s61WH
+var ManagedResourceStatus_DISABLED = &srQlH
+var ManagedResourceStatus_DISABLING = &sXnni
+
+var ManagedS3BackupAccess = &sTEAn
+var ManagedS3BackupAccess_status = &sKykZ
+var ManagedS3BackupAccess_ipv4Addresses = &sx6Yw
+
+var ManagedServices = &sREJz
+var ManagedServices_serviceNetworkArn = &spWEv
+var ManagedServices_resourceGatewayArn = &sq4k1
+var ManagedServices_managedServicesIpv4Cidrs = &sf1y4
+var ManagedServices_serviceNetworkEndpoint = &ssOLv
+var ManagedServices_managedS3BackupAccess = &swg4F
+var ManagedServices_zeroEtlAccess = &stJW9
+var ManagedServices_s3Access = &s0PMM
+var ManagedServices_stsAccess = &s7CpM
+var ManagedServices_kmsAccess = &sCI2F
+var ManagedServices_crossRegionS3RestoreSourcesAccess = &sBIHy
+
+var Month = &sUsNV
+var Month_name = &sAb73
+
+var MonthName = &sWkm9
+var MonthName_JANUARY = &sMRUh
+var MonthName_FEBRUARY = &slx8B
+var MonthName_MARCH = &sNcdv
+var MonthName_APRIL = &sXuvk
+var MonthName_MAY = &sudU7
+var MonthName_JUNE = &sU6EI
+var MonthName_JULY = &scaoU
+var MonthName_AUGUST = &s9yIB
+var MonthName_SEPTEMBER = &s3rmN
+var MonthName_OCTOBER = &sJdEa
+var MonthName_NOVEMBER = &spF4r
+var MonthName_DECEMBER = &skxIl
+
+var _Months = &sWupZ
+var _Months_member = &sQacC
+
+var NetServicesArchitecture = &suXxq
+var NetServicesArchitecture_DEDICATED = &sgs5k
+var NetServicesArchitecture_SHARED = &sfUi6
+
+var Objective = &sFfBr
+var Objective_AUTO = &ssuNb
+var Objective_BALANCED = &skfbz
+var Objective_BASIC = &shCEa
+var Objective_HIGH_THROUGHPUT = &snM02
+var Objective_LOW_LATENCY = &sma0N
+
+var OciAwsIntegration = &sRpWY
+var OciAwsIntegration_KmsTde = &s7BPH
+var OciAwsIntegration_SecretsManager = &skt5D
+
+var OciDnsForwardingConfig = &sgio4
+var OciDnsForwardingConfig_domainName = &sKGeC
+var OciDnsForwardingConfig_ociDnsListenerIp = &sFxjf
+
+var _OciDnsForwardingConfigList = &scHLT
+var _OciDnsForwardingConfigList_member = &sZg6e
+
+var OciEncryptionKeyConfiguration = &sLtGj
+var OciEncryptionKeyConfiguration_kmsKeyId = &s3Htg
+var OciEncryptionKeyConfiguration_vaultId = &s2s4G
+
+var OciIamRole = &sW8xH
+var OciIamRole_iamRoleArn = &slR4o
+var OciIamRole_awsIntegration = &sSb9e
+var OciIamRole_status = &s4j3O
+var OciIamRole_statusReason = &sU9Qg
+
+var _OciIamRoleList = &sY3r4
+var _OciIamRoleList_member = &s0Z06
+
+var OciIamRoleStatus = &sPWFh
+var OciIamRoleStatus_PROVISIONING = &sXMvK
+var OciIamRoleStatus_AVAILABLE = &s2WUw
+var OciIamRoleStatus_PROVISION_FAILED = &sVZSV
+var OciIamRoleStatus_TERMINATING = &sBSCW
+var OciIamRoleStatus_TERMINATE_FAILED = &sgjHn
+
+var OciIdentityDomain = &s55X9
+var OciIdentityDomain_ociIdentityDomainId = &sDzqA
+var OciIdentityDomain_ociIdentityDomainResourceUrl = &stuI2
+var OciIdentityDomain_ociIdentityDomainUrl = &sZz8Y
+var OciIdentityDomain_status = &sFOhd
+var OciIdentityDomain_statusReason = &sL0am
+var OciIdentityDomain_accountSetupCloudFormationUrl = &sTFZg
+
+var OciOnboardingStatus = &syqey
+var OciOnboardingStatus_NOT_STARTED = &s3DMr
+var OciOnboardingStatus_PENDING_LINK_GENERATION = &sRSzc
+var OciOnboardingStatus_PENDING_CUSTOMER_ACTION = &ssN7H
+var OciOnboardingStatus_PENDING_INITIALIZATION = &sRC24
+var OciOnboardingStatus_ACTIVATING = &sHACR
+var OciOnboardingStatus_ACTIVE_IN_HOME_REGION = &sbevw
+var OciOnboardingStatus_ACTIVE = &sMsoV
+var OciOnboardingStatus_ACTIVE_LIMITED = &scJpJ
+var OciOnboardingStatus_FAILED = &sW5qr
+var OciOnboardingStatus_PUBLIC_OFFER_UNSUPPORTED = &snECH
+var OciOnboardingStatus_SUSPENDED = &s3Cmq
+var OciOnboardingStatus_CANCELED = &sTvag
+
+var OdbNetwork = &s6inT
+var OdbNetwork_odbNetworkId = &sfpX3
+var OdbNetwork_displayName = &sQdr3
+var OdbNetwork_status = &s9yPX
+var OdbNetwork_statusReason = &spd2L
+var OdbNetwork_odbNetworkArn = &s44zq
+var OdbNetwork_availabilityZone = &sqDS7
+var OdbNetwork_availabilityZoneId = &sIjGy
+var OdbNetwork_clientSubnetCidr = &sHyp7
+var OdbNetwork_backupSubnetCidr = &sEChU
+var OdbNetwork_customDomainName = &sz9eh
+var OdbNetwork_defaultDnsPrefix = &se6Jv
+var OdbNetwork_peeredCidrs = &sQqVO
+var OdbNetwork_ociNetworkAnchorId = &sS6Os
+var OdbNetwork_ociNetworkAnchorUrl = &sFiUO
+var OdbNetwork_ociResourceAnchorName = &sFiAh
+var OdbNetwork_ociVcnId = &sOx4r
+var OdbNetwork_ociVcnUrl = &sQyz4
+var OdbNetwork_ociDnsForwardingConfigs = &sBLSz
+var OdbNetwork_createdAt = &shLy7
+var OdbNetwork_percentProgress = &sy8zD
+var OdbNetwork_managedServices = &sanLm
+var OdbNetwork_ec2PlacementGroupIds = &sgI8J
+
+var _OdbNetworkList = &sPciH
+var _OdbNetworkList_member = &sdkrJ
+
+var OdbNetworkSummary = &sKnsm
+var OdbNetworkSummary_odbNetworkId = &ss8pJ
+var OdbNetworkSummary_displayName = &sI82p
+var OdbNetworkSummary_status = &srukJ
+var OdbNetworkSummary_statusReason = &siziH
+var OdbNetworkSummary_odbNetworkArn = &seNbv
+var OdbNetworkSummary_availabilityZone = &ssKWU
+var OdbNetworkSummary_availabilityZoneId = &sOv5S
+var OdbNetworkSummary_clientSubnetCidr = &sdz1s
+var OdbNetworkSummary_backupSubnetCidr = &s6A9Y
+var OdbNetworkSummary_customDomainName = &sJ6Bh
+var OdbNetworkSummary_defaultDnsPrefix = &skOeA
+var OdbNetworkSummary_peeredCidrs = &sTquj
+var OdbNetworkSummary_ociNetworkAnchorId = &sxeyU
+var OdbNetworkSummary_ociNetworkAnchorUrl = &sQ0qj
+var OdbNetworkSummary_ociResourceAnchorName = &sWgsa
+var OdbNetworkSummary_ociVcnId = &sjJwf
+var OdbNetworkSummary_ociVcnUrl = &s7oIJ
+var OdbNetworkSummary_ociDnsForwardingConfigs = &sa3QZ
+var OdbNetworkSummary_createdAt = &smbg8
+var OdbNetworkSummary_percentProgress = &sUDDO
+var OdbNetworkSummary_managedServices = &skLQc
+var OdbNetworkSummary_ec2PlacementGroupIds = &sElVz
+
+var OdbPeeringConnection = &spURA
+var OdbPeeringConnection_odbPeeringConnectionId = &sZ7ZV
+var OdbPeeringConnection_displayName = &sl3al
+var OdbPeeringConnection_status = &semXq
+var OdbPeeringConnection_statusReason = &s90Gc
+var OdbPeeringConnection_odbPeeringConnectionArn = &supeE
+var OdbPeeringConnection_odbNetworkArn = &s2wyI
+var OdbPeeringConnection_peerNetworkArn = &sDIcA
+var OdbPeeringConnection_odbPeeringConnectionType = &s777e
+var OdbPeeringConnection_peerNetworkCidrs = &sQiUQ
+var OdbPeeringConnection_createdAt = &sngcE
+var OdbPeeringConnection_percentProgress = &sNWm8
+
+var _OdbPeeringConnectionList = &sY7e8
+var _OdbPeeringConnectionList_member = &sX4MM
+
+var OdbPeeringConnectionSummary = &sA93g
+var OdbPeeringConnectionSummary_odbPeeringConnectionId = &s385R
+var OdbPeeringConnectionSummary_displayName = &s95QO
+var OdbPeeringConnectionSummary_status = &sCU12
+var OdbPeeringConnectionSummary_statusReason = &s1wq3
+var OdbPeeringConnectionSummary_odbPeeringConnectionArn = &sMhOG
+var OdbPeeringConnectionSummary_odbNetworkArn = &sjd8I
+var OdbPeeringConnectionSummary_peerNetworkArn = &sfVcH
+var OdbPeeringConnectionSummary_odbPeeringConnectionType = &sDwau
+var OdbPeeringConnectionSummary_peerNetworkCidrs = &svbIz
+var OdbPeeringConnectionSummary_createdAt = &svzrv
+var OdbPeeringConnectionSummary_percentProgress = &sw9FK
+
+var OkvEncryptionKeyConfiguration = &sxBaj
+var OkvEncryptionKeyConfiguration_certificateDirectoryName = &srK8J
+var OkvEncryptionKeyConfiguration_certificateId = &sQVLS
+var OkvEncryptionKeyConfiguration_directoryName = &siCoS
+var OkvEncryptionKeyConfiguration_okvKmsKey = &szLd6
+var OkvEncryptionKeyConfiguration_okvUri = &sAlRy
+
+var OpenMode = &s22mw
+var OpenMode_READ_ONLY = &srSZF
+var OpenMode_READ_WRITE = &sJhj9
+
+var OperationsInsightsStatus = &slHWw
+var OperationsInsightsStatus_ENABLING = &sQwv6
+var OperationsInsightsStatus_ENABLED = &sQ51S
+var OperationsInsightsStatus_DISABLING = &sMSPm
+var OperationsInsightsStatus_NOT_ENABLED = &s5ELt
+var OperationsInsightsStatus_FAILED_ENABLING = &sMfRt
+var OperationsInsightsStatus_FAILED_DISABLING = &sCFS0
+
+var PatchingModeType = &s5V1O
+var PatchingModeType_ROLLING = &sZNPp
+var PatchingModeType_NONROLLING = &sMfrn
+
+var _PeeredCidr = &sofPH
+
+var _PeeredCidrList = &srNB7
+var _PeeredCidrList_member = &sxS3j
+
+var _PeerNetworkRouteTableId = &stUeg
+
+var _PeerNetworkRouteTableIdList = &sURbT
+var _PeerNetworkRouteTableIdList_member = &s2cV0
+
+var PermissionLevel = &se22V
+var PermissionLevel_RESTRICTED = &s6p1n
+var PermissionLevel_UNRESTRICTED = &sLL90
+
+var PointInTimeRestoreConfiguration = &sTpvA
+var PointInTimeRestoreConfiguration_sourceAutonomousDatabaseId = &sYKun
+var PointInTimeRestoreConfiguration_cloneType = &sngjJ
+var PointInTimeRestoreConfiguration_timestamp = &sRPJ0
+var PointInTimeRestoreConfiguration_useLatestAvailableBackupTimestamp = &srnrE
+var PointInTimeRestoreConfiguration_cloneTableSpaceList = &s771e
+
+var _PolicyDocument = &sYAeA
+
+var PreferenceType = &sDMbJ
+var PreferenceType_NO_PREFERENCE = &sSVH5
+var PreferenceType_CUSTOM_PREFERENCE = &sJwhi
+
+var RefreshableMode = &sd7b1
+var RefreshableMode_AUTOMATIC = &sytiY
+var RefreshableMode_MANUAL = &sMCnN
+
+var RefreshableStatus = &sTfQO
+var RefreshableStatus_REFRESHING = &suR3w
+var RefreshableStatus_NOT_REFRESHING = &sZhb4
+
+var RepeatCadence = &sdTQv
+var RepeatCadence_ONE_TIME = &sn6pL
+var RepeatCadence_WEEKLY = &syZ9u
+var RepeatCadence_MONTHLY = &sIoLK
+var RepeatCadence_YEARLY = &stxJg
+
+var _RequestTagMap = &sJUSk
+var _RequestTagMap_key = &sZjEO
+var _RequestTagMap_value = &scPON
+
+var _ResourceArn = &sL3Ec
+
+var _ResourceArnList = &s2wrj
+var _ResourceArnList_member = &sl0QT
+
+var _ResourceDisplayName = &sJeZG
+
+var _ResourceId = &seUog
+
+var _ResourceIdList = &sIKFQ
+var _ResourceIdList_member = &sq6S6
+
+var _ResourceIdOrArn = &s5NcX
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var ResourcePoolSummary = &sIjJm
+var ResourcePoolSummary_isDisabled = &s4zyF
+var ResourcePoolSummary_poolSize = &scDrm
+var ResourcePoolSummary_poolStorageSizeInTBs = &sWckK
+var ResourcePoolSummary_availableStorageCapacityInTBs = &sWays
+var ResourcePoolSummary_totalComputeCapacity = &s0BF8
+var ResourcePoolSummary_availableComputeCapacity = &sSD1N
+
+var ResourceStatus = &sG4rh
+var ResourceStatus_AVAILABLE = &s0p2b
+var ResourceStatus_FAILED = &sio7u
+var ResourceStatus_PROVISIONING = &snA7A
+var ResourceStatus_TERMINATED = &smD2c
+var ResourceStatus_TERMINATING = &sYuTN
+var ResourceStatus_UPDATING = &sdpKS
+var ResourceStatus_MAINTENANCE_IN_PROGRESS = &s4nJP
+
+var _ResponseTagMap = &syRe7
+var _ResponseTagMap_key = &spRf6
+var _ResponseTagMap_value = &sp0ZT
+
+var RestoreFromBackupConfiguration = &s6ywb
+var RestoreFromBackupConfiguration_autonomousDatabaseBackupId = &s9cuz
+var RestoreFromBackupConfiguration_cloneType = &s2qmM
+var RestoreFromBackupConfiguration_cloneTableSpaceList = &s0zH0
+
+var _RoleArn = &sRsV6
+
+var S3Access = &sNnTM
+var S3Access_status = &s484k
+var S3Access_ipv4Addresses = &smqMS
+var S3Access_domainName = &sF9xU
+var S3Access_s3PolicyDocument = &shFrn
+
+var ScheduledOperationDetails = &sop04
+var ScheduledOperationDetails_dayOfWeek = &sKnog
+var ScheduledOperationDetails_scheduledStartTime = &srotf
+var ScheduledOperationDetails_scheduledStopTime = &sAEO9
+
+var _ScheduledOperationDetailsList = &siQnJ
+var _ScheduledOperationDetailsList_member = &sYSh8
+
+var _SecretIdOrArn = &sKR9C
+
+var _SensitiveString = &soSOf
+
+var _SensitiveStringList = &sagXf
+var _SensitiveStringList_member = &s2W9c
+
+var ServiceNetworkEndpoint = &sHxDq
+var ServiceNetworkEndpoint_vpcEndpointId = &shVRf
+var ServiceNetworkEndpoint_vpcEndpointType = &stQgA
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_resourceType = &ss6ug
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+
+var ShapeAttribute = &sl8Mx
+var ShapeAttribute_SMART_STORAGE = &sO3Gy
+var ShapeAttribute_BLOCK_STORAGE = &siYvR
+
+var _ShapeAttributeList = &sp3GK
+var _ShapeAttributeList_member = &spKBO
+
+var ShapeType = &stSRu
+var ShapeType_AMD = &sv0DS
+var ShapeType_INTEL = &sUGos
+var ShapeType_INTEL_FLEX_X9 = &sStPI
+var ShapeType_AMPERE_FLEX_A1 = &sHgRC
+
+var SourceConfiguration = &sqn2n
+var SourceConfiguration_databaseClone = &stB63
+var SourceConfiguration_restoreFromBackup = &sElMb
+var SourceConfiguration_pointInTimeRestore = &sMfif
+var SourceConfiguration_crossRegionDataGuard = &sV6AN
+var SourceConfiguration_crossRegionDisasterRecovery = &sZo0p
+var SourceConfiguration_cloneToRefreshable = &s1cSN
+
+var SourceType = &scspI
+var SourceType_NONE = &s6FA0
+var SourceType_DATABASE = &s9cPt
+var SourceType_BACKUP_FROM_ID = &sGvoL
+var SourceType_BACKUP_FROM_TIMESTAMP = &sXOGt
+var SourceType_CROSS_REGION_DATAGUARD = &sFwJ1
+var SourceType_CROSS_REGION_DISASTER_RECOVERY = &sK4Ve
+var SourceType_CLONE_TO_REFRESHABLE = &sq928
+
+var StandbyAllowlistedIpsSource = &sAIPD
+var StandbyAllowlistedIpsSource_PRIMARY = &sKxWh
+var StandbyAllowlistedIpsSource_SEPARATE = &sRKb5
+var StandbyAllowlistedIpsSource_NOT_APPLICABLE = &sVOzK
+
+var StorageManagementType = &sniVe
+var StorageManagementType_ASM = &sB5Nu
+var StorageManagementType_EXASCALE = &sEf0q
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var StsAccess = &sev66
+var StsAccess_status = &sI60u
+var StsAccess_ipv4Addresses = &sAkri
+var StsAccess_domainName = &s28Xc
+var StsAccess_stsPolicyDocument = &sgULo
+
+var SubscriptionError = &sHDQz
+var SubscriptionError_errorMessage = &sikgb
+
+var _SubscriptionErrors = &s4vwv
+var _SubscriptionErrors_member = &s5eIH
+
+var SupportedAwsIntegration = &svyzp
+var SupportedAwsIntegration_KmsTde = &sLtSK
+
+var _SystemVersionList = &sI2Sb
+var _SystemVersionList_member = &sDCGc
+
+var SystemVersionSummary = &sj283
+var SystemVersionSummary_giVersion = &sm10L
+var SystemVersionSummary_shape = &sLzzb
+var SystemVersionSummary_systemVersions = &s9vLT
+
+var _TagKey = &snU9A
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var TransportableTablespace = &sqWO8
+var TransportableTablespace_ttsBundleUrl = &sO7Rg
+
+var UpdateAction = &s0znI
+var UpdateAction_ROLLING_APPLY = &sHWGP
+var UpdateAction_NON_ROLLING_APPLY = &suTH8
+var UpdateAction_PRECHECK = &sbyu6
+var UpdateAction_ROLLBACK = &sXURi
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+var ValidationException_fieldList = &sgzqr
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_UNKNOWN_OPERATION = &sSppT
+var ValidationExceptionReason_CANNOT_PARSE = &s8IQy
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_OTHER = &saUct
+
+var VmStorageType = &sMdHs
+var VmStorageType_LOCAL = &seGNb
+var VmStorageType_EXASCALE = &spQgh
+
+var VpcEndpointType = &sSX4a
+var VpcEndpointType_SERVICENETWORK = &syzCs
+
+var WalletPasswordSource = &sfxQK
+var WalletPasswordSource_CUSTOMER_MANAGED_AWS_SECRET = &sgRkx
+var WalletPasswordSource_API_REQUEST_PARAMETER = &sppm8
+
+var WalletPasswordSourceConfiguration = &sKloq
+var WalletPasswordSourceConfiguration_customerManagedAwsSecret = &sdxxo
+
+var WalletPasswordSourceConfigurationInput = &stylT
+var WalletPasswordSourceConfigurationInput_customerManagedAwsSecret = &sV89G
+
+var WalletPasswordSourceSummary = &s1qz5
+var WalletPasswordSourceSummary_passwordSource = &sE2rm
+var WalletPasswordSourceSummary_passwordSourceConfiguration = &saq91
+
+var WalletType = &sVQL6
+var WalletType_REGIONAL = &s7yzK
+var WalletType_INSTANCE = &sumem
+
+var _WeeksOfMonth = &sHZbA
+var _WeeksOfMonth_member = &sSFWs
+
+var ZeroEtlAccess = &sbrYO
+var ZeroEtlAccess_status = &sInRd
+var ZeroEtlAccess_cidr = &s5rGw
+
+var AcceptMarketplaceRegistrationInput = &sZsz6
+var AcceptMarketplaceRegistrationInput_marketplaceRegistrationToken = &s4Lhv
+
+var AcceptMarketplaceRegistrationOutput = &sF4jE
+
+var AssociateIamRoleToResourceInput = &syWFL
+var AssociateIamRoleToResourceInput_iamRoleArn = &sb7QO
+var AssociateIamRoleToResourceInput_awsIntegration = &st1EJ
+var AssociateIamRoleToResourceInput_resourceArn = &sQGR3
+
+var AssociateIamRoleToResourceOutput = &smx3f
+
+var AssociateVirtualMachinesToCloudVmClusterInput = &sEV2Q
+var AssociateVirtualMachinesToCloudVmClusterInput_cloudVmClusterId = &sHnFp
+var AssociateVirtualMachinesToCloudVmClusterInput_dbServers = &stpTQ
+
+var AssociateVirtualMachinesToCloudVmClusterOutput = &sbdzj
+var AssociateVirtualMachinesToCloudVmClusterOutput_displayName = &szGFM
+var AssociateVirtualMachinesToCloudVmClusterOutput_status = &srh5X
+var AssociateVirtualMachinesToCloudVmClusterOutput_statusReason = &sa9qq
+var AssociateVirtualMachinesToCloudVmClusterOutput_cloudVmClusterId = &sza5g
+
+var AssociateVirtualMachinesToExadbVmClusterInput = &syjsE
+var AssociateVirtualMachinesToExadbVmClusterInput_exadbVmClusterId = &sCggt
+var AssociateVirtualMachinesToExadbVmClusterInput_desiredNodeCount = &sQs1Y
+
+var AssociateVirtualMachinesToExadbVmClusterOutput = &sUWPq
+var AssociateVirtualMachinesToExadbVmClusterOutput_displayName = &sTmsu
+var AssociateVirtualMachinesToExadbVmClusterOutput_status = &sAaCY
+var AssociateVirtualMachinesToExadbVmClusterOutput_statusReason = &sJKVm
+var AssociateVirtualMachinesToExadbVmClusterOutput_exadbVmClusterId = &sxJqm
+
+var CreateAutonomousDatabaseBackupInput = &sJDTa
+var CreateAutonomousDatabaseBackupInput_autonomousDatabaseId = &sldqq
+var CreateAutonomousDatabaseBackupInput_displayName = &s2vRh
+var CreateAutonomousDatabaseBackupInput_retentionPeriodInDays = &scDuv
+var CreateAutonomousDatabaseBackupInput_clientToken = &s4iaq
+var CreateAutonomousDatabaseBackupInput_tags = &s504H
+
+var CreateAutonomousDatabaseBackupOutput = &sbmhu
+var CreateAutonomousDatabaseBackupOutput_displayName = &sM6Pp
+var CreateAutonomousDatabaseBackupOutput_status = &sUKYY
+var CreateAutonomousDatabaseBackupOutput_statusReason = &spoYW
+var CreateAutonomousDatabaseBackupOutput_autonomousDatabaseBackupId = &s7LnX
+
+var CreateAutonomousDatabaseInput = &scFdm
+var CreateAutonomousDatabaseInput_odbNetworkId = &sYj8k
+var CreateAutonomousDatabaseInput_displayName = &s0je7
+var CreateAutonomousDatabaseInput_dbName = &stwUJ
+var CreateAutonomousDatabaseInput_adminPassword = &sz6Nh
+var CreateAutonomousDatabaseInput_computeCount = &swFuQ
+var CreateAutonomousDatabaseInput_dataStorageSizeInTBs = &srcqG
+var CreateAutonomousDatabaseInput_dataStorageSizeInGBs = &sPISR
+var CreateAutonomousDatabaseInput_dbWorkload = &sygrb
+var CreateAutonomousDatabaseInput_isAutoScalingEnabled = &s4Ixi
+var CreateAutonomousDatabaseInput_isAutoScalingForStorageEnabled = &sCyds
+var CreateAutonomousDatabaseInput_licenseModel = &s3ilv
+var CreateAutonomousDatabaseInput_characterSet = &shD6i
+var CreateAutonomousDatabaseInput_ncharacterSet = &shN8r
+var CreateAutonomousDatabaseInput_dbVersion = &sqzkd
+var CreateAutonomousDatabaseInput_databaseEdition = &sLXoe
+var CreateAutonomousDatabaseInput_standbyAllowlistedIpsSource = &sfuVq
+var CreateAutonomousDatabaseInput_autonomousMaintenanceScheduleType = &s4wdP
+var CreateAutonomousDatabaseInput_backupRetentionPeriodInDays = &sbHT9
+var CreateAutonomousDatabaseInput_byolComputeCountLimit = &s2xIO
+var CreateAutonomousDatabaseInput_cpuCoreCount = &szzQR
+var CreateAutonomousDatabaseInput_customerContactsToSendToOCI = &syoLP
+var CreateAutonomousDatabaseInput_privateEndpointIp = &sycbV
+var CreateAutonomousDatabaseInput_privateEndpointLabel = &s4hN9
+var CreateAutonomousDatabaseInput_resourcePoolLeaderId = &s2jBP
+var CreateAutonomousDatabaseInput_resourcePoolSummary = &s8U4i
+var CreateAutonomousDatabaseInput_scheduledOperations = &slxDV
+var CreateAutonomousDatabaseInput_standbyAllowlistedIps = &sElLX
+var CreateAutonomousDatabaseInput_allowlistedIps = &sn3aa
+var CreateAutonomousDatabaseInput_transportableTablespace = &sUumc
+var CreateAutonomousDatabaseInput_isBackupRetentionLocked = &sC4p2
+var CreateAutonomousDatabaseInput_isLocalDataGuardEnabled = &sL2xJ
+var CreateAutonomousDatabaseInput_isMtlsConnectionRequired = &sfGWO
+var CreateAutonomousDatabaseInput_dbToolsDetails = &s6BzK
+var CreateAutonomousDatabaseInput_source = &sXbqn
+var CreateAutonomousDatabaseInput_sourceConfiguration = &sJy2q
+var CreateAutonomousDatabaseInput_encryptionKeyProvider = &seL9z
+var CreateAutonomousDatabaseInput_encryptionKeyConfiguration = &sGEIJ
+var CreateAutonomousDatabaseInput_adminPasswordSource = &stFZE
+var CreateAutonomousDatabaseInput_adminPasswordSourceConfiguration = &sDb1r
+var CreateAutonomousDatabaseInput_clientToken = &sCz5O
+var CreateAutonomousDatabaseInput_tags = &saWOL
+
+var CreateAutonomousDatabaseOutput = &s3A9h
+var CreateAutonomousDatabaseOutput_autonomousDatabaseId = &sCjWJ
+var CreateAutonomousDatabaseOutput_displayName = &sNIax
+var CreateAutonomousDatabaseOutput_status = &sVzc6
+var CreateAutonomousDatabaseOutput_statusReason = &s1DOn
+
+var CreateAutonomousDatabaseWalletInput = &s9Wqr
+var CreateAutonomousDatabaseWalletInput_autonomousDatabaseId = &sIA13
+var CreateAutonomousDatabaseWalletInput_walletType = &smcfG
+var CreateAutonomousDatabaseWalletInput_password = &sNKla
+var CreateAutonomousDatabaseWalletInput_passwordSource = &s73ST
+var CreateAutonomousDatabaseWalletInput_passwordSourceConfiguration = &sRXuY
+var CreateAutonomousDatabaseWalletInput_clientToken = &suElx
+
+var CreateAutonomousDatabaseWalletOutput = &sgcOh
+var CreateAutonomousDatabaseWalletOutput_autonomousDatabaseWalletFile = &stpk8
+
+var CreateCloudAutonomousVmClusterInput = &sWxqH
+var CreateCloudAutonomousVmClusterInput_cloudExadataInfrastructureId = &szbRv
+var CreateCloudAutonomousVmClusterInput_odbNetworkId = &spIwj
+var CreateCloudAutonomousVmClusterInput_displayName = &sHo2d
+var CreateCloudAutonomousVmClusterInput_clientToken = &slVm3
+var CreateCloudAutonomousVmClusterInput_autonomousDataStorageSizeInTBs = &s9n32
+var CreateCloudAutonomousVmClusterInput_cpuCoreCountPerNode = &shCzp
+var CreateCloudAutonomousVmClusterInput_dbServers = &szyih
+var CreateCloudAutonomousVmClusterInput_description = &s6Wc8
+var CreateCloudAutonomousVmClusterInput_isMtlsEnabledVmCluster = &sMjPp
+var CreateCloudAutonomousVmClusterInput_licenseModel = &sR0B6
+var CreateCloudAutonomousVmClusterInput_maintenanceWindow = &sXiiH
+var CreateCloudAutonomousVmClusterInput_memoryPerOracleComputeUnitInGBs = &sdogu
+var CreateCloudAutonomousVmClusterInput_scanListenerPortNonTls = &sQvxV
+var CreateCloudAutonomousVmClusterInput_scanListenerPortTls = &sQSiM
+var CreateCloudAutonomousVmClusterInput_tags = &sJRvh
+var CreateCloudAutonomousVmClusterInput_timeZone = &s7LPn
+var CreateCloudAutonomousVmClusterInput_totalContainerDatabases = &s7Nzk
+
+var CreateCloudAutonomousVmClusterOutput = &sxuqK
+var CreateCloudAutonomousVmClusterOutput_displayName = &sIYRz
+var CreateCloudAutonomousVmClusterOutput_status = &sxuPx
+var CreateCloudAutonomousVmClusterOutput_statusReason = &s3Gg0
+var CreateCloudAutonomousVmClusterOutput_cloudAutonomousVmClusterId = &slkLp
+
+var CreateCloudExadataInfrastructureInput = &sX620
+var CreateCloudExadataInfrastructureInput_displayName = &s3Ktp
+var CreateCloudExadataInfrastructureInput_shape = &s7xef
+var CreateCloudExadataInfrastructureInput_availabilityZone = &slTVp
+var CreateCloudExadataInfrastructureInput_availabilityZoneId = &sds7J
+var CreateCloudExadataInfrastructureInput_tags = &s0yV4
+var CreateCloudExadataInfrastructureInput_computeCount = &sL2Yt
+var CreateCloudExadataInfrastructureInput_customerContactsToSendToOCI = &shRFT
+var CreateCloudExadataInfrastructureInput_maintenanceWindow = &spovF
+var CreateCloudExadataInfrastructureInput_storageCount = &sDUPa
+var CreateCloudExadataInfrastructureInput_clientToken = &sd2BT
+var CreateCloudExadataInfrastructureInput_databaseServerType = &sfy69
+var CreateCloudExadataInfrastructureInput_storageServerType = &sUHie
+
+var CreateCloudExadataInfrastructureOutput = &sshmC
+var CreateCloudExadataInfrastructureOutput_displayName = &surGa
+var CreateCloudExadataInfrastructureOutput_status = &s3PA2
+var CreateCloudExadataInfrastructureOutput_statusReason = &suoXM
+var CreateCloudExadataInfrastructureOutput_cloudExadataInfrastructureId = &sMfzk
+
+var CreateCloudVmClusterInput = &s4e6o
+var CreateCloudVmClusterInput_cloudExadataInfrastructureId = &s8u2o
+var CreateCloudVmClusterInput_exascaleDbStorageVaultId = &ssNS8
+var CreateCloudVmClusterInput_vmFileSystemStorageType = &szq9l
+var CreateCloudVmClusterInput_vmBackupStorageType = &sTbLb
+var CreateCloudVmClusterInput_fileSystemConfigurationDetails = &s1evM
+var CreateCloudVmClusterInput_cpuCoreCount = &sFdpr
+var CreateCloudVmClusterInput_displayName = &sID2H
+var CreateCloudVmClusterInput_giVersion = &smw6f
+var CreateCloudVmClusterInput_hostname = &s23Kb
+var CreateCloudVmClusterInput_sshPublicKeys = &sDr1t
+var CreateCloudVmClusterInput_odbNetworkId = &sog5Z
+var CreateCloudVmClusterInput_clusterName = &sWgN7
+var CreateCloudVmClusterInput_dataCollectionOptions = &s39tg
+var CreateCloudVmClusterInput_dataStorageSizeInTBs = &sQJOx
+var CreateCloudVmClusterInput_dbNodeStorageSizeInGBs = &sX4b7
+var CreateCloudVmClusterInput_dbServers = &stJtv
+var CreateCloudVmClusterInput_tags = &s8XSV
+var CreateCloudVmClusterInput_isLocalBackupEnabled = &sK2eA
+var CreateCloudVmClusterInput_isSparseDiskgroupEnabled = &sPoWo
+var CreateCloudVmClusterInput_licenseModel = &svDiq
+var CreateCloudVmClusterInput_memorySizeInGBs = &sN5UD
+var CreateCloudVmClusterInput_systemVersion = &sITIF
+var CreateCloudVmClusterInput_timeZone = &sfCTm
+var CreateCloudVmClusterInput_clientToken = &sN8jQ
+var CreateCloudVmClusterInput_scanListenerPortTcp = &scCI1
+
+var CreateCloudVmClusterOutput = &swmXj
+var CreateCloudVmClusterOutput_displayName = &sjwpl
+var CreateCloudVmClusterOutput_status = &sYuW1
+var CreateCloudVmClusterOutput_statusReason = &sy70P
+var CreateCloudVmClusterOutput_cloudVmClusterId = &sgP1j
+
+var CreateExadbVmClusterInput = &ski4G
+var CreateExadbVmClusterInput_displayName = &s8SAF
+var CreateExadbVmClusterInput_enabledEcpuCount = &svTcb
+var CreateExadbVmClusterInput_exascaleDbStorageVaultId = &sJckH
+var CreateExadbVmClusterInput_gridImageId = &s3ksm
+var CreateExadbVmClusterInput_hostname = &sEH2z
+var CreateExadbVmClusterInput_nodeCount = &sYMh9
+var CreateExadbVmClusterInput_odbNetworkId = &s2BIA
+var CreateExadbVmClusterInput_shape = &sYNjn
+var CreateExadbVmClusterInput_sshPublicKeys = &sMoFW
+var CreateExadbVmClusterInput_totalEcpuCount = &sy74x
+var CreateExadbVmClusterInput_vmFileSystemStorageTotalSizeInGBs = &siX4f
+var CreateExadbVmClusterInput_clusterName = &sqfLD
+var CreateExadbVmClusterInput_dataCollectionOptions = &siJIN
+var CreateExadbVmClusterInput_licenseModel = &s7pZR
+var CreateExadbVmClusterInput_scanListenerPortTcp = &sDorf
+var CreateExadbVmClusterInput_scanListenerPortTcpSsl = &s8e2U
+var CreateExadbVmClusterInput_shapeAttribute = &sGaO3
+var CreateExadbVmClusterInput_systemVersion = &sxF74
+var CreateExadbVmClusterInput_tags = &spuCv
+var CreateExadbVmClusterInput_timeZone = &sYxPf
+var CreateExadbVmClusterInput_clientToken = &szVct
+
+var CreateExadbVmClusterOutput = &sQH0E
+var CreateExadbVmClusterOutput_displayName = &sJxws
+var CreateExadbVmClusterOutput_status = &sQW9B
+var CreateExadbVmClusterOutput_statusReason = &sdEh0
+var CreateExadbVmClusterOutput_exadbVmClusterId = &sWzUe
+
+var CreateExascaleDbStorageVaultInput = &szvQQ
+var CreateExascaleDbStorageVaultInput_displayName = &s9dta
+var CreateExascaleDbStorageVaultInput_highCapacityDatabaseStorageTotalSizeInGBs = &sEcIT
+var CreateExascaleDbStorageVaultInput_additionalFlashCacheInPercent = &sGOhC
+var CreateExascaleDbStorageVaultInput_autoscaleLimitInGBs = &sqTgw
+var CreateExascaleDbStorageVaultInput_cloudExadataInfrastructureId = &saDii
+var CreateExascaleDbStorageVaultInput_availabilityZoneId = &scuWN
+var CreateExascaleDbStorageVaultInput_availabilityZone = &sgetR
+var CreateExascaleDbStorageVaultInput_description = &suK47
+var CreateExascaleDbStorageVaultInput_isAutoscaleEnabled = &sngYA
+var CreateExascaleDbStorageVaultInput_tags = &somoA
+var CreateExascaleDbStorageVaultInput_timeZone = &sIlxa
+var CreateExascaleDbStorageVaultInput_clientToken = &s0rtu
+
+var CreateExascaleDbStorageVaultOutput = &sL5Kr
+var CreateExascaleDbStorageVaultOutput_displayName = &s9lRC
+var CreateExascaleDbStorageVaultOutput_status = &s7X6S
+var CreateExascaleDbStorageVaultOutput_statusReason = &s9xu8
+var CreateExascaleDbStorageVaultOutput_exascaleDbStorageVaultId = &sjvr8
+
+var CreateOdbNetworkInput = &sNceu
+var CreateOdbNetworkInput_displayName = &s6ET2
+var CreateOdbNetworkInput_availabilityZone = &sZwqt
+var CreateOdbNetworkInput_availabilityZoneId = &sis1p
+var CreateOdbNetworkInput_clientSubnetCidr = &s0XtB
+var CreateOdbNetworkInput_backupSubnetCidr = &syCmF
+var CreateOdbNetworkInput_customDomainName = &smfkt
+var CreateOdbNetworkInput_defaultDnsPrefix = &sYscl
+var CreateOdbNetworkInput_clientToken = &sjicZ
+var CreateOdbNetworkInput_s3Access = &sFuyd
+var CreateOdbNetworkInput_zeroEtlAccess = &sn38g
+var CreateOdbNetworkInput_stsAccess = &sh4GW
+var CreateOdbNetworkInput_kmsAccess = &sqsFF
+var CreateOdbNetworkInput_s3PolicyDocument = &sTNoN
+var CreateOdbNetworkInput_stsPolicyDocument = &sEZR8
+var CreateOdbNetworkInput_kmsPolicyDocument = &s979C
+var CreateOdbNetworkInput_crossRegionS3RestoreSourcesToEnable = &sYki1
+var CreateOdbNetworkInput_tags = &s8Vcr
+
+var CreateOdbNetworkOutput = &scyGW
+var CreateOdbNetworkOutput_displayName = &s9HIV
+var CreateOdbNetworkOutput_status = &s7nOm
+var CreateOdbNetworkOutput_statusReason = &stTZT
+var CreateOdbNetworkOutput_odbNetworkId = &sRcVz
+
+var CreateOdbPeeringConnectionInput = &sNpf9
+var CreateOdbPeeringConnectionInput_odbNetworkId = &sKNB3
+var CreateOdbPeeringConnectionInput_peerNetworkId = &sSIJu
+var CreateOdbPeeringConnectionInput_displayName = &sfkKR
+var CreateOdbPeeringConnectionInput_peerNetworkCidrsToBeAdded = &ssySX
+var CreateOdbPeeringConnectionInput_peerNetworkRouteTableIds = &sQjD5
+var CreateOdbPeeringConnectionInput_clientToken = &s6nbW
+var CreateOdbPeeringConnectionInput_tags = &s0nRs
+
+var CreateOdbPeeringConnectionOutput = &sRrhK
+var CreateOdbPeeringConnectionOutput_displayName = &sTbZa
+var CreateOdbPeeringConnectionOutput_status = &swFUh
+var CreateOdbPeeringConnectionOutput_statusReason = &sUW2G
+var CreateOdbPeeringConnectionOutput_odbPeeringConnectionId = &siRue
+
+var DeleteAutonomousDatabaseBackupInput = &s16Zo
+var DeleteAutonomousDatabaseBackupInput_autonomousDatabaseBackupId = &smBQ7
+
+var DeleteAutonomousDatabaseBackupOutput = &s5ibH
+
+var DeleteAutonomousDatabaseInput = &sLyz2
+var DeleteAutonomousDatabaseInput_autonomousDatabaseId = &sc1ov
+
+var DeleteAutonomousDatabaseOutput = &sZfkP
+
+var DeleteCloudAutonomousVmClusterInput = &svTZs
+var DeleteCloudAutonomousVmClusterInput_cloudAutonomousVmClusterId = &s1Xre
+
+var DeleteCloudAutonomousVmClusterOutput = &sK7f9
+
+var DeleteCloudExadataInfrastructureInput = &sMfJ4
+var DeleteCloudExadataInfrastructureInput_cloudExadataInfrastructureId = &sYQeK
+
+var DeleteCloudExadataInfrastructureOutput = &snnUn
+
+var DeleteCloudVmClusterInput = &saYi0
+var DeleteCloudVmClusterInput_cloudVmClusterId = &sbMpY
+
+var DeleteCloudVmClusterOutput = &szi74
+
+var DeleteExadbVmClusterInput = &sTPsw
+var DeleteExadbVmClusterInput_exadbVmClusterId = &sYBfW
+
+var DeleteExadbVmClusterOutput = &sWufQ
+
+var DeleteExascaleDbStorageVaultInput = &sUjW2
+var DeleteExascaleDbStorageVaultInput_exascaleDbStorageVaultId = &sVm9X
+
+var DeleteExascaleDbStorageVaultOutput = &sm5vw
+
+var DeleteOdbNetworkInput = &sDWsN
+var DeleteOdbNetworkInput_odbNetworkId = &srfXf
+var DeleteOdbNetworkInput_deleteAssociatedResources = &skYqT
+
+var DeleteOdbNetworkOutput = &sKna6
+
+var DeleteOdbPeeringConnectionInput = &sd4JH
+var DeleteOdbPeeringConnectionInput_odbPeeringConnectionId = &s6siY
+
+var DeleteOdbPeeringConnectionOutput = &sLEmL
+
+var DisassociateIamRoleFromResourceInput = &s3amM
+var DisassociateIamRoleFromResourceInput_iamRoleArn = &suOQj
+var DisassociateIamRoleFromResourceInput_awsIntegration = &s3jT0
+var DisassociateIamRoleFromResourceInput_resourceArn = &srvUj
+
+var DisassociateIamRoleFromResourceOutput = &suCBk
+
+var DisassociateVirtualMachinesFromCloudVmClusterInput = &sTxKO
+var DisassociateVirtualMachinesFromCloudVmClusterInput_cloudVmClusterId = &s6UHc
+var DisassociateVirtualMachinesFromCloudVmClusterInput_dbServers = &sLIU7
+
+var DisassociateVirtualMachinesFromCloudVmClusterOutput = &sx0zg
+var DisassociateVirtualMachinesFromCloudVmClusterOutput_displayName = &sRtQ7
+var DisassociateVirtualMachinesFromCloudVmClusterOutput_status = &setTG
+var DisassociateVirtualMachinesFromCloudVmClusterOutput_statusReason = &s20Zr
+var DisassociateVirtualMachinesFromCloudVmClusterOutput_cloudVmClusterId = &ss3Tb
+
+var DisassociateVirtualMachinesFromExadbVmClusterInput = &sBevU
+var DisassociateVirtualMachinesFromExadbVmClusterInput_exadbVmClusterId = &sBTJ0
+var DisassociateVirtualMachinesFromExadbVmClusterInput_dbNodeIds = &stsUx
+
+var DisassociateVirtualMachinesFromExadbVmClusterOutput = &sVSSB
+var DisassociateVirtualMachinesFromExadbVmClusterOutput_displayName = &s4K1m
+var DisassociateVirtualMachinesFromExadbVmClusterOutput_status = &sRAfq
+var DisassociateVirtualMachinesFromExadbVmClusterOutput_statusReason = &snRQ3
+var DisassociateVirtualMachinesFromExadbVmClusterOutput_exadbVmClusterId = &sG0fR
+
+var FailoverAutonomousDatabaseInput = &s4gC6
+var FailoverAutonomousDatabaseInput_autonomousDatabaseId = &seKAo
+var FailoverAutonomousDatabaseInput_peerDbArn = &s2S9o
+
+var FailoverAutonomousDatabaseOutput = &sSwpD
+var FailoverAutonomousDatabaseOutput_autonomousDatabaseId = &sJbQw
+var FailoverAutonomousDatabaseOutput_displayName = &siZH5
+var FailoverAutonomousDatabaseOutput_status = &sZQv3
+var FailoverAutonomousDatabaseOutput_statusReason = &sit0F
+
+var GetAutonomousDatabaseBackupInput = &s7FWh
+var GetAutonomousDatabaseBackupInput_autonomousDatabaseBackupId = &sVjo9
+
+var GetAutonomousDatabaseBackupOutput = &s12n6
+var GetAutonomousDatabaseBackupOutput_autonomousDatabaseBackup = &s4Z1v
+
+var GetAutonomousDatabaseInput = &s80uK
+var GetAutonomousDatabaseInput_autonomousDatabaseId = &sbD8u
+
+var GetAutonomousDatabaseOutput = &sLfOC
+var GetAutonomousDatabaseOutput_autonomousDatabase = &sTsLk
+
+var GetAutonomousDatabaseWalletDetailsInput = &sAlyM
+var GetAutonomousDatabaseWalletDetailsInput_autonomousDatabaseId = &sxntM
+
+var GetAutonomousDatabaseWalletDetailsOutput = &sSx8k
+var GetAutonomousDatabaseWalletDetailsOutput_autonomousDatabaseWalletDetails = &sdRHv
+
+var GetCloudAutonomousVmClusterInput = &s7ywI
+var GetCloudAutonomousVmClusterInput_cloudAutonomousVmClusterId = &s8Vtq
+
+var GetCloudAutonomousVmClusterOutput = &sPbDr
+var GetCloudAutonomousVmClusterOutput_cloudAutonomousVmCluster = &subj4
+
+var GetCloudExadataInfrastructureInput = &sjJlT
+var GetCloudExadataInfrastructureInput_cloudExadataInfrastructureId = &ssm0j
+
+var GetCloudExadataInfrastructureOutput = &sOWQE
+var GetCloudExadataInfrastructureOutput_cloudExadataInfrastructure = &s0Tkc
+
+var GetCloudExadataInfrastructureUnallocatedResourcesInput = &sCPRL
+var GetCloudExadataInfrastructureUnallocatedResourcesInput_cloudExadataInfrastructureId = &s4n7Q
+var GetCloudExadataInfrastructureUnallocatedResourcesInput_dbServers = &sPnnu
+
+var GetCloudExadataInfrastructureUnallocatedResourcesOutput = &sw0vn
+var GetCloudExadataInfrastructureUnallocatedResourcesOutput_cloudExadataInfrastructureUnallocatedResources = &sx7Z4
+
+var GetCloudVmClusterInput = &s50O4
+var GetCloudVmClusterInput_cloudVmClusterId = &sgb1m
+
+var GetCloudVmClusterOutput = &s9jv2
+var GetCloudVmClusterOutput_cloudVmCluster = &sA3N1
+
+var GetDbNodeInput = &sdzyi
+var GetDbNodeInput_cloudVmClusterId = &s83pg
+var GetDbNodeInput_exadbVmClusterId = &shWfo
+var GetDbNodeInput_dbNodeId = &sySR8
+
+var GetDbNodeOutput = &sVcXM
+var GetDbNodeOutput_dbNode = &s0Z5N
+
+var GetDbServerInput = &sliRa
+var GetDbServerInput_cloudExadataInfrastructureId = &sKJH0
+var GetDbServerInput_dbServerId = &sFBGo
+
+var GetDbServerOutput = &spLBg
+var GetDbServerOutput_dbServer = &sA72M
+
+var GetExadbVmClusterInput = &sKoT8
+var GetExadbVmClusterInput_exadbVmClusterId = &sFBBj
+
+var GetExadbVmClusterOutput = &srX3d
+var GetExadbVmClusterOutput_exadbVmCluster = &seh4q
+
+var GetExascaleDbStorageVaultInput = &s1DM7
+var GetExascaleDbStorageVaultInput_exascaleDbStorageVaultId = &sbCAg
+
+var GetExascaleDbStorageVaultOutput = &ss2Nf
+var GetExascaleDbStorageVaultOutput_exascaleDbStorageVault = &sKotH
+
+var GetOciOnboardingStatusInput = &sxEmc
+
+var GetOciOnboardingStatusOutput = &s8CLo
+var GetOciOnboardingStatusOutput_status = &skX8N
+var GetOciOnboardingStatusOutput_existingTenancyActivationLink = &sghXN
+var GetOciOnboardingStatusOutput_newTenancyActivationLink = &s1LZL
+var GetOciOnboardingStatusOutput_ociIdentityDomain = &sSLQY
+var GetOciOnboardingStatusOutput_autonomousDatabaseOciIntegrationIamRoles = &smQey
+var GetOciOnboardingStatusOutput_linkedOciTenancyId = &sbMFJ
+var GetOciOnboardingStatusOutput_linkedOciCompartmentId = &sv8Ff
+var GetOciOnboardingStatusOutput_subscriptionErrors = &sPv2J
+
+var GetOdbNetworkInput = &shHSN
+var GetOdbNetworkInput_odbNetworkId = &sWNaR
+
+var GetOdbNetworkOutput = &sWCCq
+var GetOdbNetworkOutput_odbNetwork = &sWl5j
+
+var GetOdbPeeringConnectionInput = &sQXzT
+var GetOdbPeeringConnectionInput_odbPeeringConnectionId = &sKrM9
+
+var GetOdbPeeringConnectionOutput = &sm3j7
+var GetOdbPeeringConnectionOutput_odbPeeringConnection = &sZw35
+
+var InitializeServiceInput = &s3niS
+var InitializeServiceInput_ociIdentityDomain = &slLhb
+var InitializeServiceInput_autonomousDatabaseOciAwsSecretsManagerIntegration = &sqFL6
+
+var InitializeServiceOutput = &slGWQ
+
+var ListAutonomousDatabaseBackupsInput = &sBi33
+var ListAutonomousDatabaseBackupsInput_maxResults = &shDFF
+var ListAutonomousDatabaseBackupsInput_nextToken = &sIJBJ
+var ListAutonomousDatabaseBackupsInput_autonomousDatabaseId = &sdHmW
+var ListAutonomousDatabaseBackupsInput_status = &sWhUc
+var ListAutonomousDatabaseBackupsInput_type = &s9VZu
+
+var ListAutonomousDatabaseBackupsOutput = &s2wi0
+var ListAutonomousDatabaseBackupsOutput_nextToken = &s39Sa
+var ListAutonomousDatabaseBackupsOutput_autonomousDatabaseBackups = &sSw2e
+
+var ListAutonomousDatabaseCharacterSetsInput = &sJQgs
+var ListAutonomousDatabaseCharacterSetsInput_maxResults = &sCLfi
+var ListAutonomousDatabaseCharacterSetsInput_nextToken = &s9RZp
+var ListAutonomousDatabaseCharacterSetsInput_characterSetType = &sbqaL
+
+var ListAutonomousDatabaseCharacterSetsOutput = &sfSqJ
+var ListAutonomousDatabaseCharacterSetsOutput_nextToken = &sFZuj
+var ListAutonomousDatabaseCharacterSetsOutput_autonomousDatabaseCharacterSets = &soRuU
+
+var ListAutonomousDatabaseClonesInput = &sIlIJ
+var ListAutonomousDatabaseClonesInput_maxResults = &sVnVZ
+var ListAutonomousDatabaseClonesInput_nextToken = &sqm8b
+var ListAutonomousDatabaseClonesInput_autonomousDatabaseId = &sRPbX
+
+var ListAutonomousDatabaseClonesOutput = &sU2oB
+var ListAutonomousDatabaseClonesOutput_nextToken = &sZGM2
+var ListAutonomousDatabaseClonesOutput_autonomousDatabaseClones = &sNGlE
+
+var ListAutonomousDatabasePeersInput = &sYxma
+var ListAutonomousDatabasePeersInput_maxResults = &sJYqb
+var ListAutonomousDatabasePeersInput_nextToken = &sfWBX
+var ListAutonomousDatabasePeersInput_autonomousDatabaseId = &szPU6
+
+var ListAutonomousDatabasePeersOutput = &ssrg5
+var ListAutonomousDatabasePeersOutput_nextToken = &sZmB2
+var ListAutonomousDatabasePeersOutput_autonomousDatabasePeers = &sTG6Q
+
+var ListAutonomousDatabaseRefreshableClonesInput = &sUmBs
+var ListAutonomousDatabaseRefreshableClonesInput_maxResults = &s4Tld
+var ListAutonomousDatabaseRefreshableClonesInput_nextToken = &s6dga
+var ListAutonomousDatabaseRefreshableClonesInput_autonomousDatabaseId = &sLBea
+
+var ListAutonomousDatabaseRefreshableClonesOutput = &sLWOo
+var ListAutonomousDatabaseRefreshableClonesOutput_nextToken = &skS2c
+var ListAutonomousDatabaseRefreshableClonesOutput_autonomousDatabaseRefreshableClones = &sdIhf
+
+var ListAutonomousDatabasesInput = &sPnch
+var ListAutonomousDatabasesInput_maxResults = &s31hK
+var ListAutonomousDatabasesInput_nextToken = &s6elJ
+
+var ListAutonomousDatabasesOutput = &skqcj
+var ListAutonomousDatabasesOutput_nextToken = &sAGk9
+var ListAutonomousDatabasesOutput_autonomousDatabases = &sxdBZ
+
+var ListAutonomousDatabaseVersionsInput = &sbsFl
+var ListAutonomousDatabaseVersionsInput_maxResults = &sFtb7
+var ListAutonomousDatabaseVersionsInput_nextToken = &sWDAQ
+var ListAutonomousDatabaseVersionsInput_dbWorkload = &seDpp
+
+var ListAutonomousDatabaseVersionsOutput = &si5Bo
+var ListAutonomousDatabaseVersionsOutput_nextToken = &sten0
+var ListAutonomousDatabaseVersionsOutput_autonomousDatabaseVersions = &sBx9P
+
+var ListAutonomousVirtualMachinesInput = &sYkdM
+var ListAutonomousVirtualMachinesInput_maxResults = &s00Q8
+var ListAutonomousVirtualMachinesInput_nextToken = &spd9B
+var ListAutonomousVirtualMachinesInput_cloudAutonomousVmClusterId = &sYRaE
+
+var ListAutonomousVirtualMachinesOutput = &sWgz9
+var ListAutonomousVirtualMachinesOutput_nextToken = &snNIM
+var ListAutonomousVirtualMachinesOutput_autonomousVirtualMachines = &svlne
+
+var ListCloudAutonomousVmClustersInput = &sZXaO
+var ListCloudAutonomousVmClustersInput_maxResults = &soEgs
+var ListCloudAutonomousVmClustersInput_nextToken = &sI2P2
+var ListCloudAutonomousVmClustersInput_cloudExadataInfrastructureId = &swT6e
+
+var ListCloudAutonomousVmClustersOutput = &sejR5
+var ListCloudAutonomousVmClustersOutput_nextToken = &sRqRH
+var ListCloudAutonomousVmClustersOutput_cloudAutonomousVmClusters = &sISRg
+
+var ListCloudExadataInfrastructuresInput = &sfTSc
+var ListCloudExadataInfrastructuresInput_maxResults = &sgweq
+var ListCloudExadataInfrastructuresInput_nextToken = &sIFDB
+
+var ListCloudExadataInfrastructuresOutput = &sDFVC
+var ListCloudExadataInfrastructuresOutput_nextToken = &sQV2c
+var ListCloudExadataInfrastructuresOutput_cloudExadataInfrastructures = &smRwd
+
+var ListCloudVmClustersInput = &sBd4E
+var ListCloudVmClustersInput_maxResults = &s3HqM
+var ListCloudVmClustersInput_nextToken = &sSGiC
+var ListCloudVmClustersInput_cloudExadataInfrastructureId = &shmY6
+
+var ListCloudVmClustersOutput = &spMVe
+var ListCloudVmClustersOutput_nextToken = &sYfGs
+var ListCloudVmClustersOutput_cloudVmClusters = &sRgEn
+
+var ListDbNodesInput = &sqp7J
+var ListDbNodesInput_maxResults = &sIlhr
+var ListDbNodesInput_nextToken = &sYA2e
+var ListDbNodesInput_cloudVmClusterId = &sXwQC
+var ListDbNodesInput_exadbVmClusterId = &swBd3
+
+var ListDbNodesOutput = &so63L
+var ListDbNodesOutput_nextToken = &sAOEI
+var ListDbNodesOutput_dbNodes = &sQglV
+
+var ListDbServersInput = &slaVA
+var ListDbServersInput_cloudExadataInfrastructureId = &sjORk
+var ListDbServersInput_maxResults = &soee6
+var ListDbServersInput_nextToken = &sBpqG
+
+var ListDbServersOutput = &sI8Dq
+var ListDbServersOutput_nextToken = &szTfM
+var ListDbServersOutput_dbServers = &so3WT
+
+var ListDbSystemShapesInput = &sKUjt
+var ListDbSystemShapesInput_maxResults = &sAxSA
+var ListDbSystemShapesInput_nextToken = &sslOD
+var ListDbSystemShapesInput_availabilityZone = &sFRIV
+var ListDbSystemShapesInput_availabilityZoneId = &sWQlt
+var ListDbSystemShapesInput_shapeFamily = &sLXeY
+
+var ListDbSystemShapesOutput = &stSor
+var ListDbSystemShapesOutput_nextToken = &s2aDp
+var ListDbSystemShapesOutput_dbSystemShapes = &sMga5
+
+var ListExadbVmClustersInput = &sZcmH
+var ListExadbVmClustersInput_exascaleDbStorageVaultId = &sei58
+var ListExadbVmClustersInput_maxResults = &sFc4u
+var ListExadbVmClustersInput_nextToken = &s971k
+
+var ListExadbVmClustersOutput = &s8w5y
+var ListExadbVmClustersOutput_nextToken = &s0WmU
+var ListExadbVmClustersOutput_exadbVmClusters = &smd5h
+
+var ListExascaleDbStorageVaultsInput = &sept3
+var ListExascaleDbStorageVaultsInput_maxResults = &sGqFB
+var ListExascaleDbStorageVaultsInput_nextToken = &sqmGr
+var ListExascaleDbStorageVaultsInput_cloudExadataInfrastructureId = &sZwxj
+var ListExascaleDbStorageVaultsInput_vaultType = &sPC9y
+
+var ListExascaleDbStorageVaultsOutput = &sMRSq
+var ListExascaleDbStorageVaultsOutput_nextToken = &stOBl
+var ListExascaleDbStorageVaultsOutput_exascaleDbStorageVaults = &s0vBI
+
+var ListFlexComponentsInput = &sOzQP
+var ListFlexComponentsInput_maxResults = &srR1o
+var ListFlexComponentsInput_nextToken = &sjY5i
+var ListFlexComponentsInput_shape = &seGHf
+
+var ListFlexComponentsOutput = &sJCfy
+var ListFlexComponentsOutput_nextToken = &s6OVU
+var ListFlexComponentsOutput_flexComponents = &sayEj
+
+var ListGiMinorVersionsInput = &sy1U2
+var ListGiMinorVersionsInput_giVersion = &sbXt7
+var ListGiMinorVersionsInput_maxResults = &sy4vU
+var ListGiMinorVersionsInput_nextToken = &s7juC
+var ListGiMinorVersionsInput_shapeFamily = &senTW
+var ListGiMinorVersionsInput_availabilityZone = &shINP
+var ListGiMinorVersionsInput_availabilityZoneId = &sIpW8
+
+var ListGiMinorVersionsOutput = &sofdo
+var ListGiMinorVersionsOutput_nextToken = &sRcyB
+var ListGiMinorVersionsOutput_giMinorVersions = &svKfW
+
+var ListGiVersionsInput = &sx9sN
+var ListGiVersionsInput_maxResults = &sVHBS
+var ListGiVersionsInput_nextToken = &sGE2U
+var ListGiVersionsInput_shape = &snA0F
+
+var ListGiVersionsOutput = &sVeTs
+var ListGiVersionsOutput_nextToken = &slidj
+var ListGiVersionsOutput_giVersions = &suOF0
+
+var ListOdbNetworksInput = &sHK8I
+var ListOdbNetworksInput_maxResults = &sNyHE
+var ListOdbNetworksInput_nextToken = &sD6yF
+
+var ListOdbNetworksOutput = &sXes2
+var ListOdbNetworksOutput_nextToken = &svzoe
+var ListOdbNetworksOutput_odbNetworks = &sIXBx
+
+var ListOdbPeeringConnectionsInput = &sfNXx
+var ListOdbPeeringConnectionsInput_maxResults = &sJ2hy
+var ListOdbPeeringConnectionsInput_nextToken = &sjD5r
+var ListOdbPeeringConnectionsInput_odbNetworkId = &sW9rI
+
+var ListOdbPeeringConnectionsOutput = &sQ5cH
+var ListOdbPeeringConnectionsOutput_nextToken = &sQor7
+var ListOdbPeeringConnectionsOutput_odbPeeringConnections = &shsmK
+
+var ListSystemVersionsInput = &syLFn
+var ListSystemVersionsInput_maxResults = &si9Hs
+var ListSystemVersionsInput_nextToken = &sxbLj
+var ListSystemVersionsInput_giVersion = &sXQy2
+var ListSystemVersionsInput_shape = &s5BxS
+
+var ListSystemVersionsOutput = &sayij
+var ListSystemVersionsOutput_nextToken = &scDCP
+var ListSystemVersionsOutput_systemVersions = &sUBfF
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var RebootAutonomousDatabaseInput = &sm28A
+var RebootAutonomousDatabaseInput_autonomousDatabaseId = &sl0XA
+var RebootAutonomousDatabaseInput_isOnlineReboot = &sWlrJ
+
+var RebootAutonomousDatabaseOutput = &s6ZZu
+var RebootAutonomousDatabaseOutput_autonomousDatabaseId = &sYEDj
+var RebootAutonomousDatabaseOutput_displayName = &sLG0r
+var RebootAutonomousDatabaseOutput_status = &skOTD
+var RebootAutonomousDatabaseOutput_statusReason = &sqFoF
+
+var RebootDbNodeInput = &s4sOe
+var RebootDbNodeInput_cloudVmClusterId = &s5kOQ
+var RebootDbNodeInput_exadbVmClusterId = &sUAx1
+var RebootDbNodeInput_dbNodeId = &so3DA
+
+var RebootDbNodeOutput = &sCgIN
+var RebootDbNodeOutput_dbNodeId = &syZ1Q
+var RebootDbNodeOutput_status = &sgIHS
+var RebootDbNodeOutput_statusReason = &sqtC3
+
+var RestoreAutonomousDatabaseInput = &scPzL
+var RestoreAutonomousDatabaseInput_autonomousDatabaseId = &sYzEW
+var RestoreAutonomousDatabaseInput_timestamp = &sRPjs
+
+var RestoreAutonomousDatabaseOutput = &s9oUx
+var RestoreAutonomousDatabaseOutput_autonomousDatabaseId = &slqP2
+var RestoreAutonomousDatabaseOutput_displayName = &sUTUV
+var RestoreAutonomousDatabaseOutput_status = &sG5h6
+var RestoreAutonomousDatabaseOutput_statusReason = &syHFe
+
+var ShrinkAutonomousDatabaseInput = &sK42i
+var ShrinkAutonomousDatabaseInput_autonomousDatabaseId = &siEeU
+
+var ShrinkAutonomousDatabaseOutput = &sZr3F
+var ShrinkAutonomousDatabaseOutput_autonomousDatabaseId = &saP6o
+var ShrinkAutonomousDatabaseOutput_displayName = &sqATc
+var ShrinkAutonomousDatabaseOutput_status = &sY9jx
+var ShrinkAutonomousDatabaseOutput_statusReason = &soYdI
+
+var StartAutonomousDatabaseInput = &sl8iQ
+var StartAutonomousDatabaseInput_autonomousDatabaseId = &snAh5
+
+var StartAutonomousDatabaseOutput = &suW7E
+var StartAutonomousDatabaseOutput_autonomousDatabaseId = &s40iS
+var StartAutonomousDatabaseOutput_displayName = &so2hm
+var StartAutonomousDatabaseOutput_status = &sRuvD
+var StartAutonomousDatabaseOutput_statusReason = &sMw3z
+
+var StartAutonomousDatabaseRefreshInput = &s5Yoj
+var StartAutonomousDatabaseRefreshInput_autonomousDatabaseId = &sUnY0
+var StartAutonomousDatabaseRefreshInput_timeOfRefreshCutoff = &sParX
+
+var StartAutonomousDatabaseRefreshOutput = &sE3PM
+var StartAutonomousDatabaseRefreshOutput_autonomousDatabaseId = &speZJ
+var StartAutonomousDatabaseRefreshOutput_displayName = &sHwpm
+var StartAutonomousDatabaseRefreshOutput_status = &sjjrs
+var StartAutonomousDatabaseRefreshOutput_statusReason = &sNLvK
+var StartAutonomousDatabaseRefreshOutput_refreshableStatus = &s70Uq
+
+var StartDbNodeInput = &seiOk
+var StartDbNodeInput_cloudVmClusterId = &sbs58
+var StartDbNodeInput_exadbVmClusterId = &sRdLV
+var StartDbNodeInput_dbNodeId = &sjgs7
+
+var StartDbNodeOutput = &sh5BA
+var StartDbNodeOutput_dbNodeId = &sVrhe
+var StartDbNodeOutput_status = &sssE8
+var StartDbNodeOutput_statusReason = &sO01P
+
+var StopAutonomousDatabaseInput = &snNIU
+var StopAutonomousDatabaseInput_autonomousDatabaseId = &s2JS7
+
+var StopAutonomousDatabaseOutput = &sg2bW
+var StopAutonomousDatabaseOutput_autonomousDatabaseId = &sQxW7
+var StopAutonomousDatabaseOutput_displayName = &slbCK
+var StopAutonomousDatabaseOutput_status = &suswh
+var StopAutonomousDatabaseOutput_statusReason = &sLV0X
+
+var StopDbNodeInput = &sK7WF
+var StopDbNodeInput_cloudVmClusterId = &sB7QM
+var StopDbNodeInput_exadbVmClusterId = &shIx5
+var StopDbNodeInput_dbNodeId = &sOhA4
+
+var StopDbNodeOutput = &s9div
+var StopDbNodeOutput_dbNodeId = &sLuaZ
+var StopDbNodeOutput_status = &sP8Be
+var StopDbNodeOutput_statusReason = &sLg1X
+
+var SwitchoverAutonomousDatabaseInput = &sgZ6j
+var SwitchoverAutonomousDatabaseInput_autonomousDatabaseId = &suTAh
+var SwitchoverAutonomousDatabaseInput_peerDbArn = &sPK8k
+
+var SwitchoverAutonomousDatabaseOutput = &s2Xzb
+var SwitchoverAutonomousDatabaseOutput_autonomousDatabaseId = &sbEI2
+var SwitchoverAutonomousDatabaseOutput_displayName = &sfJpl
+var SwitchoverAutonomousDatabaseOutput_status = &sxK23
+var SwitchoverAutonomousDatabaseOutput_statusReason = &sh2cC
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateAutonomousDatabaseBackupInput = &swKyO
+var UpdateAutonomousDatabaseBackupInput_autonomousDatabaseBackupId = &soV9n
+var UpdateAutonomousDatabaseBackupInput_retentionPeriodInDays = &sLN4h
+
+var UpdateAutonomousDatabaseBackupOutput = &s1eOD
+var UpdateAutonomousDatabaseBackupOutput_displayName = &sn5zY
+var UpdateAutonomousDatabaseBackupOutput_status = &s2viO
+var UpdateAutonomousDatabaseBackupOutput_statusReason = &sIb3L
+var UpdateAutonomousDatabaseBackupOutput_autonomousDatabaseBackupId = &sqQkz
+
+var UpdateAutonomousDatabaseInput = &sCl2A
+var UpdateAutonomousDatabaseInput_autonomousDatabaseId = &st5sE
+var UpdateAutonomousDatabaseInput_adminPassword = &s0FHr
+var UpdateAutonomousDatabaseInput_computeCount = &sgzJD
+var UpdateAutonomousDatabaseInput_cpuCoreCount = &ssKeW
+var UpdateAutonomousDatabaseInput_dataStorageSizeInTBs = &sid8W
+var UpdateAutonomousDatabaseInput_dataStorageSizeInGBs = &sEH3S
+var UpdateAutonomousDatabaseInput_displayName = &sr735
+var UpdateAutonomousDatabaseInput_dbName = &s0cVd
+var UpdateAutonomousDatabaseInput_dbVersion = &sHdrN
+var UpdateAutonomousDatabaseInput_dbWorkload = &sCOy3
+var UpdateAutonomousDatabaseInput_dbToolsDetails = &snrPp
+var UpdateAutonomousDatabaseInput_databaseEdition = &sUSwf
+var UpdateAutonomousDatabaseInput_licenseModel = &stiwz
+var UpdateAutonomousDatabaseInput_isAutoScalingEnabled = &sQj3n
+var UpdateAutonomousDatabaseInput_isAutoScalingForStorageEnabled = &sALaP
+var UpdateAutonomousDatabaseInput_isBackupRetentionLocked = &sit7b
+var UpdateAutonomousDatabaseInput_isLocalDataGuardEnabled = &stRiY
+var UpdateAutonomousDatabaseInput_isMtlsConnectionRequired = &sYSln
+var UpdateAutonomousDatabaseInput_isRefreshableClone = &sQUNz
+var UpdateAutonomousDatabaseInput_isDisconnectPeer = &sfBrr
+var UpdateAutonomousDatabaseInput_backupRetentionPeriodInDays = &seAU0
+var UpdateAutonomousDatabaseInput_byolComputeCountLimit = &sNkVI
+var UpdateAutonomousDatabaseInput_localAdgAutoFailoverMaxDataLossLimit = &sGhIt
+var UpdateAutonomousDatabaseInput_autonomousMaintenanceScheduleType = &spwCO
+var UpdateAutonomousDatabaseInput_customerContactsToSendToOCI = &sGeum
+var UpdateAutonomousDatabaseInput_scheduledOperations = &sAsku
+var UpdateAutonomousDatabaseInput_longTermBackupSchedule = &s97Am
+var UpdateAutonomousDatabaseInput_openMode = &sEtFr
+var UpdateAutonomousDatabaseInput_permissionLevel = &s1vti
+var UpdateAutonomousDatabaseInput_refreshableMode = &sbvoZ
+var UpdateAutonomousDatabaseInput_privateEndpointIp = &sI9Bc
+var UpdateAutonomousDatabaseInput_privateEndpointLabel = &sbxTN
+var UpdateAutonomousDatabaseInput_peerDbId = &sRpda
+var UpdateAutonomousDatabaseInput_resourcePoolLeaderId = &sW0my
+var UpdateAutonomousDatabaseInput_resourcePoolSummary = &sjqV7
+var UpdateAutonomousDatabaseInput_standbyAllowlistedIpsSource = &sCWY3
+var UpdateAutonomousDatabaseInput_standbyAllowlistedIps = &sG0kl
+var UpdateAutonomousDatabaseInput_allowlistedIps = &s6ezk
+var UpdateAutonomousDatabaseInput_autoRefreshFrequencyInSeconds = &sjnZj
+var UpdateAutonomousDatabaseInput_autoRefreshPointLagInSeconds = &sL28o
+var UpdateAutonomousDatabaseInput_timeOfAutoRefreshStart = &sPBRW
+var UpdateAutonomousDatabaseInput_encryptionKeyProvider = &sVh9e
+var UpdateAutonomousDatabaseInput_encryptionKeyConfiguration = &s4F7Z
+var UpdateAutonomousDatabaseInput_adminPasswordSource = &s5QNs
+var UpdateAutonomousDatabaseInput_adminPasswordSourceConfiguration = &srK7N
+
+var UpdateAutonomousDatabaseOutput = &sPTJG
+var UpdateAutonomousDatabaseOutput_autonomousDatabaseId = &sUlYD
+var UpdateAutonomousDatabaseOutput_displayName = &sTmOG
+var UpdateAutonomousDatabaseOutput_status = &sgZ2D
+var UpdateAutonomousDatabaseOutput_statusReason = &ssOj6
+
+var UpdateCloudAutonomousVmClusterInput = &sWb4B
+var UpdateCloudAutonomousVmClusterInput_cloudAutonomousVmClusterId = &s9DuE
+var UpdateCloudAutonomousVmClusterInput_autonomousDataStorageSizeInTBs = &st7OC
+var UpdateCloudAutonomousVmClusterInput_cpuCoreCountPerNode = &sFHZS
+var UpdateCloudAutonomousVmClusterInput_description = &sp3ZD
+var UpdateCloudAutonomousVmClusterInput_displayName = &sKAtd
+var UpdateCloudAutonomousVmClusterInput_licenseModel = &sf292
+var UpdateCloudAutonomousVmClusterInput_maintenanceWindow = &sPZna
+var UpdateCloudAutonomousVmClusterInput_totalContainerDatabases = &sNSOO
+
+var UpdateCloudAutonomousVmClusterOutput = &sTLUZ
+var UpdateCloudAutonomousVmClusterOutput_displayName = &sNz3o
+var UpdateCloudAutonomousVmClusterOutput_status = &s2sSE
+var UpdateCloudAutonomousVmClusterOutput_statusReason = &sNSzw
+var UpdateCloudAutonomousVmClusterOutput_cloudAutonomousVmClusterId = &suhGw
+
+var UpdateCloudExadataInfrastructureInput = &sSmQ6
+var UpdateCloudExadataInfrastructureInput_cloudExadataInfrastructureId = &sa5Ja
+var UpdateCloudExadataInfrastructureInput_displayName = &sypdI
+var UpdateCloudExadataInfrastructureInput_computeCount = &sI0p1
+var UpdateCloudExadataInfrastructureInput_maintenanceWindow = &stmGN
+var UpdateCloudExadataInfrastructureInput_storageCount = &sa0zP
+
+var UpdateCloudExadataInfrastructureOutput = &sWBQP
+var UpdateCloudExadataInfrastructureOutput_displayName = &s6dIU
+var UpdateCloudExadataInfrastructureOutput_status = &smjwW
+var UpdateCloudExadataInfrastructureOutput_statusReason = &sZFlD
+var UpdateCloudExadataInfrastructureOutput_cloudExadataInfrastructureId = &sbplU
+
+var UpdateCloudExadataInfrastructureStorageCapacityInput = &sj1pb
+var UpdateCloudExadataInfrastructureStorageCapacityInput_cloudExadataInfrastructureId = &sVW1w
+
+var UpdateCloudExadataInfrastructureStorageCapacityOutput = &smeAc
+var UpdateCloudExadataInfrastructureStorageCapacityOutput_displayName = &sGVav
+var UpdateCloudExadataInfrastructureStorageCapacityOutput_status = &sISqd
+var UpdateCloudExadataInfrastructureStorageCapacityOutput_statusReason = &sM2X7
+var UpdateCloudExadataInfrastructureStorageCapacityOutput_cloudExadataInfrastructureId = &sEI5C
+
+var UpdateCloudVmClusterInput = &syNHq
+var UpdateCloudVmClusterInput_cloudVmClusterId = &sAJe6
+var UpdateCloudVmClusterInput_cpuCoreCount = &sZ7eq
+var UpdateCloudVmClusterInput_dataCollectionOptions = &srO6u
+var UpdateCloudVmClusterInput_dataStorageSizeInTBs = &sQ9Rm
+var UpdateCloudVmClusterInput_dbNodeStorageSizeInGBs = &sSW3G
+var UpdateCloudVmClusterInput_displayName = &sRpJ9
+var UpdateCloudVmClusterInput_sshPublicKeys = &spLSQ
+var UpdateCloudVmClusterInput_licenseModel = &sax0n
+var UpdateCloudVmClusterInput_memorySizeInGBs = &sL48J
+var UpdateCloudVmClusterInput_storageSizeInGBs = &spJzv
+
+var UpdateCloudVmClusterOutput = &sVEQr
+var UpdateCloudVmClusterOutput_displayName = &sEb3l
+var UpdateCloudVmClusterOutput_status = &s1cwE
+var UpdateCloudVmClusterOutput_statusReason = &sdHBg
+var UpdateCloudVmClusterOutput_cloudVmClusterId = &s040f
+
+var UpdateExadbVmClusterInput = &sJyKd
+var UpdateExadbVmClusterInput_exadbVmClusterId = &sDitP
+var UpdateExadbVmClusterInput_dataCollectionOptions = &s6V7k
+var UpdateExadbVmClusterInput_displayName = &sW6Bs
+var UpdateExadbVmClusterInput_enabledEcpuCount = &s665b
+var UpdateExadbVmClusterInput_gridImageId = &suvOe
+var UpdateExadbVmClusterInput_licenseModel = &s7YJ2
+var UpdateExadbVmClusterInput_sshPublicKeys = &s0zY3
+var UpdateExadbVmClusterInput_systemVersion = &sNHW9
+var UpdateExadbVmClusterInput_totalEcpuCount = &sNVzH
+var UpdateExadbVmClusterInput_updateAction = &sBN58
+var UpdateExadbVmClusterInput_vmFileSystemStorageTotalSizeInGBs = &sKtkA
+
+var UpdateExadbVmClusterOutput = &sfNkS
+var UpdateExadbVmClusterOutput_displayName = &sF5Qn
+var UpdateExadbVmClusterOutput_status = &sUgCr
+var UpdateExadbVmClusterOutput_statusReason = &sZiD7
+var UpdateExadbVmClusterOutput_exadbVmClusterId = &sehsg
+
+var UpdateExascaleCloudExadataInfrastructureInput = &saM5p
+var UpdateExascaleCloudExadataInfrastructureInput_cloudExadataInfrastructureId = &sq1K2
+var UpdateExascaleCloudExadataInfrastructureInput_totalStorageSizeInGBs = &s9x15
+var UpdateExascaleCloudExadataInfrastructureInput_totalVmStorageSizeInGBs = &ssiZS
+
+var UpdateExascaleCloudExadataInfrastructureOutput = &suiNJ
+var UpdateExascaleCloudExadataInfrastructureOutput_displayName = &sjwYd
+var UpdateExascaleCloudExadataInfrastructureOutput_status = &sUVBg
+var UpdateExascaleCloudExadataInfrastructureOutput_statusReason = &s8x33
+var UpdateExascaleCloudExadataInfrastructureOutput_cloudExadataInfrastructureId = &so3OQ
+
+var UpdateExascaleDbStorageVaultInput = &sfcho
+var UpdateExascaleDbStorageVaultInput_exascaleDbStorageVaultId = &swVLs
+var UpdateExascaleDbStorageVaultInput_additionalFlashCacheInPercent = &sAop1
+var UpdateExascaleDbStorageVaultInput_autoscaleLimitInGBs = &sEU1p
+var UpdateExascaleDbStorageVaultInput_description = &sHwIz
+var UpdateExascaleDbStorageVaultInput_displayName = &sxvkB
+var UpdateExascaleDbStorageVaultInput_highCapacityDatabaseStorageTotalSizeInGBs = &s7wPs
+var UpdateExascaleDbStorageVaultInput_isAutoscaleEnabled = &szE6c
+
+var UpdateExascaleDbStorageVaultOutput = &sOWwC
+var UpdateExascaleDbStorageVaultOutput_displayName = &s88j2
+var UpdateExascaleDbStorageVaultOutput_status = &siCNI
+var UpdateExascaleDbStorageVaultOutput_statusReason = &s6obu
+var UpdateExascaleDbStorageVaultOutput_exascaleDbStorageVaultId = &s2eLG
+
+var UpdateOdbNetworkInput = &sreEe
+var UpdateOdbNetworkInput_odbNetworkId = &s1QHN
+var UpdateOdbNetworkInput_displayName = &ssHv8
+var UpdateOdbNetworkInput_peeredCidrsToBeAdded = &sDGpp
+var UpdateOdbNetworkInput_peeredCidrsToBeRemoved = &s5yVP
+var UpdateOdbNetworkInput_s3Access = &sBd28
+var UpdateOdbNetworkInput_zeroEtlAccess = &ssfDG
+var UpdateOdbNetworkInput_stsAccess = &ssozQ
+var UpdateOdbNetworkInput_kmsAccess = &s2dad
+var UpdateOdbNetworkInput_s3PolicyDocument = &sm3YG
+var UpdateOdbNetworkInput_stsPolicyDocument = &sAA9E
+var UpdateOdbNetworkInput_kmsPolicyDocument = &sL6OD
+var UpdateOdbNetworkInput_crossRegionS3RestoreSourcesToEnable = &s8068
+var UpdateOdbNetworkInput_crossRegionS3RestoreSourcesToDisable = &stJP5
+
+var UpdateOdbNetworkOutput = &sn84C
+var UpdateOdbNetworkOutput_displayName = &spyfw
+var UpdateOdbNetworkOutput_status = &sSOpr
+var UpdateOdbNetworkOutput_statusReason = &sOF2x
+var UpdateOdbNetworkOutput_odbNetworkId = &sUgd7
+
+var UpdateOdbPeeringConnectionInput = &sZl23
+var UpdateOdbPeeringConnectionInput_odbPeeringConnectionId = &shqIL
+var UpdateOdbPeeringConnectionInput_displayName = &sjGDn
+var UpdateOdbPeeringConnectionInput_peerNetworkCidrsToBeAdded = &sSQ1B
+var UpdateOdbPeeringConnectionInput_peerNetworkCidrsToBeRemoved = &sppHs
+
+var UpdateOdbPeeringConnectionOutput = &sFPWO
+var UpdateOdbPeeringConnectionOutput_displayName = &ssmq0
+var UpdateOdbPeeringConnectionOutput_status = &sf1oV
+var UpdateOdbPeeringConnectionOutput_statusReason = &stiow
+var UpdateOdbPeeringConnectionOutput_odbPeeringConnectionId = &sGrFF
+
+var Odb = &smithy.ServiceSchema{Schema: &ssSLz, Version: "2024-08-20"}

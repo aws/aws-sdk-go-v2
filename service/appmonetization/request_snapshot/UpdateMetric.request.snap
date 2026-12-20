@@ -1,0 +1,5 @@
+PUT /apps/__AppId__/metrics/__MetricId__
+
+Content-Type: application/json
+
+{"definition":{"filters":[{"field":"__Field__","operator":"EQUALS","values":["__Member__","__Member__"]},{"field":"__Field__","operator":"EQUALS","values":["__Member__","__Member__"]}],"function":"SUM","functionField":"__FunctionField__","groupBy":["__Member__","__Member__"],"period":"MONTHLY"},"description":"__Description__","eventType":"__EventType__","name":"__Name__","unitName":"__UnitName__"}

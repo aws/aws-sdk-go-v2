@@ -4,632 +4,618 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreateInvestigationGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "CreateInvestigationGroup",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/investigationGroups",
-	Code: 201})
-
-var DeleteInvestigationGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "DeleteInvestigationGroup",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/investigationGroups/{identifier}",
-	Code: 200})
-
-var DeleteInvestigationGroupPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "DeleteInvestigationGroupPolicy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/investigationGroups/{identifier}/policy",
-	Code: 200})
-
-var GetInvestigationGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "GetInvestigationGroup",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/investigationGroups/{identifier}",
-	Code: 200})
-
-var GetInvestigationGroupPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "GetInvestigationGroupPolicy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/investigationGroups/{identifier}/policy",
-	Code: 200})
-
-var ListInvestigationGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "ListInvestigationGroups",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/investigationGroups",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var PutInvestigationGroupPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "PutInvestigationGroupPolicy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/investigationGroups/{identifier}/policy",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var UpdateInvestigationGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "UpdateInvestigationGroup",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/investigationGroups/{identifier}",
-	Code: 200})
-
-var _AIOps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "AIOps",
-}, smithy.ShapeTypeService, 0)
-
-var AIOps = smithy.NewServiceSchema(_AIOps, "2018-05-10")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_message *smithy.Schema
-
-var _ChatbotNotificationChannel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "ChatbotNotificationChannel",
-}, smithy.ShapeTypeMap, 2)
-var _ChatbotNotificationChannel_key *smithy.Schema
-
-var _ChatbotNotificationChannel_value *smithy.Schema
-
-var _ChatConfigurationArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "ChatConfigurationArn",
-}, smithy.ShapeTypeString, 0)
-
-var _ChatConfigurationArns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "ChatConfigurationArns",
-}, smithy.ShapeTypeList, 1)
-var _ChatConfigurationArns_member *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConflictException_message *smithy.Schema
-
-var CrossAccountConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "CrossAccountConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var CrossAccountConfiguration_sourceRoleArn *smithy.Schema
-
-var _CrossAccountConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "CrossAccountConfigurations",
-}, smithy.ShapeTypeList, 1)
-var _CrossAccountConfigurations_member *smithy.Schema
-
-var EncryptionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "EncryptionConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var EncryptionConfiguration_type *smithy.Schema
-
-var EncryptionConfiguration_kmsKeyId *smithy.Schema
-
-var EncryptionConfigurationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "EncryptionConfigurationType",
-}, smithy.ShapeTypeEnum, 2)
-var EncryptionConfigurationType_AWS_OWNED_KEY *smithy.Schema
-
-var EncryptionConfigurationType_CUSTOMER_MANAGED_KMS_KEY *smithy.Schema
-
-var ForbiddenException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "ForbiddenException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var ForbiddenException_message *smithy.Schema
-
-var _IdentifierStringWithPatternAndLengthLimits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "IdentifierStringWithPatternAndLengthLimits",
-}, smithy.ShapeTypeString, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_message *smithy.Schema
-
-var _InvestigationGroupArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "InvestigationGroupArn",
-}, smithy.ShapeTypeString, 0)
-
-var _InvestigationGroupIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "InvestigationGroupIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var _InvestigationGroupPolicyDocument = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "InvestigationGroupPolicyDocument",
-}, smithy.ShapeTypeString, 0)
-
-var _InvestigationGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "InvestigationGroups",
-}, smithy.ShapeTypeList, 1)
-var _InvestigationGroups_member *smithy.Schema
-
-var _KmsKeyId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "KmsKeyId",
-}, smithy.ShapeTypeString, 0)
-
-var ListInvestigationGroupsModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "ListInvestigationGroupsModel",
-}, smithy.ShapeTypeStructure, 2)
-var ListInvestigationGroupsModel_arn *smithy.Schema
-
-var ListInvestigationGroupsModel_name *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var _Retention = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "Retention",
-}, smithy.ShapeTypeLong, 0)
-
-var _RoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "RoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var _SensitiveStringWithLengthLimits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "SensitiveStringWithLengthLimits",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 5, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_message *smithy.Schema
-
-var ServiceQuotaExceededException_resourceId *smithy.Schema
-
-var ServiceQuotaExceededException_resourceType *smithy.Schema
-
-var ServiceQuotaExceededException_serviceCode *smithy.Schema
-
-var ServiceQuotaExceededException_quotaCode *smithy.Schema
-
-var _SNSTopicArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "SNSTopicArn",
-}, smithy.ShapeTypeString, 0)
-
-var _StringWithPatternAndLengthLimits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "StringWithPatternAndLengthLimits",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyBoundaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "TagKeyBoundaries",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyBoundaries_member *smithy.Schema
-
-var _TagKeys = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "TagKeys",
-}, smithy.ShapeTypeList, 1)
-var _TagKeys_member *smithy.Schema
-
-var _Tags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "Tags",
-}, smithy.ShapeTypeMap, 2)
-var _Tags_key *smithy.Schema
-
-var _Tags_value *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_message *smithy.Schema
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ValidationException_message *smithy.Schema
-
-var CreateInvestigationGroupInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "CreateInvestigationGroupInput",
-}, smithy.ShapeTypeStructure, 9)
-var CreateInvestigationGroupInput_name *smithy.Schema
-
-var CreateInvestigationGroupInput_roleArn *smithy.Schema
-
-var CreateInvestigationGroupInput_encryptionConfiguration *smithy.Schema
-
-var CreateInvestigationGroupInput_retentionInDays *smithy.Schema
-
-var CreateInvestigationGroupInput_tags *smithy.Schema
-
-var CreateInvestigationGroupInput_tagKeyBoundaries *smithy.Schema
-
-var CreateInvestigationGroupInput_chatbotNotificationChannel *smithy.Schema
-
-var CreateInvestigationGroupInput_isCloudTrailEventHistoryEnabled *smithy.Schema
-
-var CreateInvestigationGroupInput_crossAccountConfigurations *smithy.Schema
-
-var CreateInvestigationGroupOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "CreateInvestigationGroupOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateInvestigationGroupOutput_arn *smithy.Schema
-
-var DeleteInvestigationGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "DeleteInvestigationGroupRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteInvestigationGroupRequest_identifier *smithy.Schema
-
-var DeleteInvestigationGroupPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "DeleteInvestigationGroupPolicyRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteInvestigationGroupPolicyRequest_identifier *smithy.Schema
-
-var DeleteInvestigationGroupPolicyOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "DeleteInvestigationGroupPolicyOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetInvestigationGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "GetInvestigationGroupRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetInvestigationGroupRequest_identifier *smithy.Schema
-
-var GetInvestigationGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "GetInvestigationGroupResponse",
-}, smithy.ShapeTypeStructure, 13)
-var GetInvestigationGroupResponse_createdBy *smithy.Schema
-
-var GetInvestigationGroupResponse_createdAt *smithy.Schema
-
-var GetInvestigationGroupResponse_lastModifiedBy *smithy.Schema
-
-var GetInvestigationGroupResponse_lastModifiedAt *smithy.Schema
-
-var GetInvestigationGroupResponse_name *smithy.Schema
-
-var GetInvestigationGroupResponse_arn *smithy.Schema
-
-var GetInvestigationGroupResponse_roleArn *smithy.Schema
-
-var GetInvestigationGroupResponse_encryptionConfiguration *smithy.Schema
-
-var GetInvestigationGroupResponse_retentionInDays *smithy.Schema
-
-var GetInvestigationGroupResponse_chatbotNotificationChannel *smithy.Schema
-
-var GetInvestigationGroupResponse_tagKeyBoundaries *smithy.Schema
-
-var GetInvestigationGroupResponse_isCloudTrailEventHistoryEnabled *smithy.Schema
-
-var GetInvestigationGroupResponse_crossAccountConfigurations *smithy.Schema
-
-var GetInvestigationGroupPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "GetInvestigationGroupPolicyRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetInvestigationGroupPolicyRequest_identifier *smithy.Schema
-
-var GetInvestigationGroupPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "GetInvestigationGroupPolicyResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetInvestigationGroupPolicyResponse_investigationGroupArn *smithy.Schema
-
-var GetInvestigationGroupPolicyResponse_policy *smithy.Schema
-
-var ListInvestigationGroupsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "ListInvestigationGroupsInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListInvestigationGroupsInput_nextToken *smithy.Schema
-
-var ListInvestigationGroupsInput_maxResults *smithy.Schema
-
-var ListInvestigationGroupsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "ListInvestigationGroupsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListInvestigationGroupsOutput_nextToken *smithy.Schema
-
-var ListInvestigationGroupsOutput_investigationGroups *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_resourceArn *smithy.Schema
-
-var ListTagsForResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "ListTagsForResourceOutput",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceOutput_tags *smithy.Schema
-
-var PutInvestigationGroupPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "PutInvestigationGroupPolicyRequest",
-}, smithy.ShapeTypeStructure, 2)
-var PutInvestigationGroupPolicyRequest_identifier *smithy.Schema
-
-var PutInvestigationGroupPolicyRequest_policy *smithy.Schema
-
-var PutInvestigationGroupPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "PutInvestigationGroupPolicyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var PutInvestigationGroupPolicyResponse_investigationGroupArn *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_resourceArn *smithy.Schema
-
-var TagResourceRequest_tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_resourceArn *smithy.Schema
-
-var UntagResourceRequest_tagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateInvestigationGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "UpdateInvestigationGroupRequest",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateInvestigationGroupRequest_identifier *smithy.Schema
-
-var UpdateInvestigationGroupRequest_roleArn *smithy.Schema
-
-var UpdateInvestigationGroupRequest_encryptionConfiguration *smithy.Schema
-
-var UpdateInvestigationGroupRequest_tagKeyBoundaries *smithy.Schema
-
-var UpdateInvestigationGroupRequest_chatbotNotificationChannel *smithy.Schema
-
-var UpdateInvestigationGroupRequest_isCloudTrailEventHistoryEnabled *smithy.Schema
-
-var UpdateInvestigationGroupRequest_crossAccountConfigurations *smithy.Schema
-
-var UpdateInvestigationGroupOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.aiops",
-	Name:      "UpdateInvestigationGroupOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_message = AccessDeniedException.AddMember("message", smithyprelude.String)
-
-	_ChatConfigurationArns_member = _ChatConfigurationArns.AddMember("member", _ChatConfigurationArn)
-
-	_ChatbotNotificationChannel_key = _ChatbotNotificationChannel.AddMember("key", _SNSTopicArn)
-
-	_ChatbotNotificationChannel_value = _ChatbotNotificationChannel.AddMember("value", _ChatConfigurationArns)
-
-	ConflictException_message = ConflictException.AddMember("message", smithyprelude.String)
-
-	CrossAccountConfiguration_sourceRoleArn = CrossAccountConfiguration.AddMember("sourceRoleArn", _RoleArn)
-
-	_CrossAccountConfigurations_member = _CrossAccountConfigurations.AddMember("member", CrossAccountConfiguration)
-
-	EncryptionConfigurationType_AWS_OWNED_KEY = EncryptionConfigurationType.AddMember("AWS_OWNED_KEY", smithyprelude.Unit)
-
-	EncryptionConfigurationType_CUSTOMER_MANAGED_KMS_KEY = EncryptionConfigurationType.AddMember("CUSTOMER_MANAGED_KMS_KEY", smithyprelude.Unit)
-
-	EncryptionConfiguration_type = EncryptionConfiguration.AddMember("type", EncryptionConfigurationType)
-
-	EncryptionConfiguration_kmsKeyId = EncryptionConfiguration.AddMember("kmsKeyId", _KmsKeyId)
-
-	ForbiddenException_message = ForbiddenException.AddMember("message", smithyprelude.String)
-
-	InternalServerException_message = InternalServerException.AddMember("message", smithyprelude.String)
-
-	ListInvestigationGroupsModel_arn = ListInvestigationGroupsModel.AddMember("arn", _InvestigationGroupArn)
-
-	ListInvestigationGroupsModel_name = ListInvestigationGroupsModel.AddMember("name", _StringWithPatternAndLengthLimits)
-
-	_InvestigationGroups_member = _InvestigationGroups.AddMember("member", ListInvestigationGroupsModel)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", smithyprelude.String)
-
-	ServiceQuotaExceededException_message = ServiceQuotaExceededException.AddMember("message", smithyprelude.String)
-
-	ServiceQuotaExceededException_resourceId = ServiceQuotaExceededException.AddMember("resourceId", smithyprelude.String)
-
-	ServiceQuotaExceededException_resourceType = ServiceQuotaExceededException.AddMember("resourceType", smithyprelude.String)
-
-	ServiceQuotaExceededException_serviceCode = ServiceQuotaExceededException.AddMember("serviceCode", smithyprelude.String)
-
-	ServiceQuotaExceededException_quotaCode = ServiceQuotaExceededException.AddMember("quotaCode", smithyprelude.String)
-
-	_TagKeyBoundaries_member = _TagKeyBoundaries.AddMember("member", _TagKey)
-
-	_TagKeys_member = _TagKeys.AddMember("member", _TagKey)
-
-	_Tags_key = _Tags.AddMember("key", _TagKey)
-
-	_Tags_value = _Tags.AddMember("value", _TagValue)
-
-	ThrottlingException_message = ThrottlingException.AddMember("message", smithyprelude.String)
-
-	ValidationException_message = ValidationException.AddMember("message", smithyprelude.String)
-
-	CreateInvestigationGroupInput_name = CreateInvestigationGroupInput.AddMember("name", _StringWithPatternAndLengthLimits)
-
-	CreateInvestigationGroupInput_roleArn = CreateInvestigationGroupInput.AddMember("roleArn", _RoleArn)
-
-	CreateInvestigationGroupInput_encryptionConfiguration = CreateInvestigationGroupInput.AddMember("encryptionConfiguration", EncryptionConfiguration)
-
-	CreateInvestigationGroupInput_retentionInDays = CreateInvestigationGroupInput.AddMember("retentionInDays", _Retention)
-
-	CreateInvestigationGroupInput_tags = CreateInvestigationGroupInput.AddMember("tags", _Tags)
-
-	CreateInvestigationGroupInput_tagKeyBoundaries = CreateInvestigationGroupInput.AddMember("tagKeyBoundaries", _TagKeyBoundaries)
-
-	CreateInvestigationGroupInput_chatbotNotificationChannel = CreateInvestigationGroupInput.AddMember("chatbotNotificationChannel", _ChatbotNotificationChannel)
-
-	CreateInvestigationGroupInput_isCloudTrailEventHistoryEnabled = CreateInvestigationGroupInput.AddMember("isCloudTrailEventHistoryEnabled", smithyprelude.Boolean)
-
-	CreateInvestigationGroupInput_crossAccountConfigurations = CreateInvestigationGroupInput.AddMember("crossAccountConfigurations", _CrossAccountConfigurations)
-
-	CreateInvestigationGroupOutput_arn = CreateInvestigationGroupOutput.AddMember("arn", _InvestigationGroupArn)
-
-	DeleteInvestigationGroupRequest_identifier = DeleteInvestigationGroupRequest.AddMember("identifier", _InvestigationGroupIdentifier, &smithytraits.HTTPLabel{})
-
-	DeleteInvestigationGroupPolicyRequest_identifier = DeleteInvestigationGroupPolicyRequest.AddMember("identifier", _InvestigationGroupIdentifier, &smithytraits.HTTPLabel{})
-
-	GetInvestigationGroupRequest_identifier = GetInvestigationGroupRequest.AddMember("identifier", _InvestigationGroupIdentifier, &smithytraits.HTTPLabel{})
-
-	GetInvestigationGroupResponse_createdBy = GetInvestigationGroupResponse.AddMember("createdBy", _IdentifierStringWithPatternAndLengthLimits)
-
-	GetInvestigationGroupResponse_createdAt = GetInvestigationGroupResponse.AddMember("createdAt", smithyprelude.Long)
-
-	GetInvestigationGroupResponse_lastModifiedBy = GetInvestigationGroupResponse.AddMember("lastModifiedBy", _IdentifierStringWithPatternAndLengthLimits)
-
-	GetInvestigationGroupResponse_lastModifiedAt = GetInvestigationGroupResponse.AddMember("lastModifiedAt", smithyprelude.Long)
-
-	GetInvestigationGroupResponse_name = GetInvestigationGroupResponse.AddMember("name", _StringWithPatternAndLengthLimits)
-
-	GetInvestigationGroupResponse_arn = GetInvestigationGroupResponse.AddMember("arn", _InvestigationGroupArn)
-
-	GetInvestigationGroupResponse_roleArn = GetInvestigationGroupResponse.AddMember("roleArn", _RoleArn)
-
-	GetInvestigationGroupResponse_encryptionConfiguration = GetInvestigationGroupResponse.AddMember("encryptionConfiguration", EncryptionConfiguration)
-
-	GetInvestigationGroupResponse_retentionInDays = GetInvestigationGroupResponse.AddMember("retentionInDays", _Retention)
-
-	GetInvestigationGroupResponse_chatbotNotificationChannel = GetInvestigationGroupResponse.AddMember("chatbotNotificationChannel", _ChatbotNotificationChannel)
-
-	GetInvestigationGroupResponse_tagKeyBoundaries = GetInvestigationGroupResponse.AddMember("tagKeyBoundaries", _TagKeyBoundaries)
-
-	GetInvestigationGroupResponse_isCloudTrailEventHistoryEnabled = GetInvestigationGroupResponse.AddMember("isCloudTrailEventHistoryEnabled", smithyprelude.Boolean)
-
-	GetInvestigationGroupResponse_crossAccountConfigurations = GetInvestigationGroupResponse.AddMember("crossAccountConfigurations", _CrossAccountConfigurations)
-
-	GetInvestigationGroupPolicyRequest_identifier = GetInvestigationGroupPolicyRequest.AddMember("identifier", _InvestigationGroupIdentifier, &smithytraits.HTTPLabel{})
-
-	GetInvestigationGroupPolicyResponse_investigationGroupArn = GetInvestigationGroupPolicyResponse.AddMember("investigationGroupArn", _InvestigationGroupArn)
-
-	GetInvestigationGroupPolicyResponse_policy = GetInvestigationGroupPolicyResponse.AddMember("policy", _InvestigationGroupPolicyDocument)
-
-	ListInvestigationGroupsInput_nextToken = ListInvestigationGroupsInput.AddMember("nextToken", _SensitiveStringWithLengthLimits, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListInvestigationGroupsInput_maxResults = ListInvestigationGroupsInput.AddMember("maxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListInvestigationGroupsOutput_nextToken = ListInvestigationGroupsOutput.AddMember("nextToken", _SensitiveStringWithLengthLimits)
-
-	ListInvestigationGroupsOutput_investigationGroups = ListInvestigationGroupsOutput.AddMember("investigationGroups", _InvestigationGroups)
-
-	ListTagsForResourceRequest_resourceArn = ListTagsForResourceRequest.AddMember("resourceArn", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	ListTagsForResourceOutput_tags = ListTagsForResourceOutput.AddMember("tags", _Tags)
-
-	PutInvestigationGroupPolicyRequest_identifier = PutInvestigationGroupPolicyRequest.AddMember("identifier", _InvestigationGroupIdentifier, &smithytraits.HTTPLabel{})
-
-	PutInvestigationGroupPolicyRequest_policy = PutInvestigationGroupPolicyRequest.AddMember("policy", _InvestigationGroupPolicyDocument)
-
-	PutInvestigationGroupPolicyResponse_investigationGroupArn = PutInvestigationGroupPolicyResponse.AddMember("investigationGroupArn", _InvestigationGroupArn)
-
-	TagResourceRequest_resourceArn = TagResourceRequest.AddMember("resourceArn", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	TagResourceRequest_tags = TagResourceRequest.AddMember("tags", _Tags)
-
-	UntagResourceRequest_resourceArn = UntagResourceRequest.AddMember("resourceArn", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	UntagResourceRequest_tagKeys = UntagResourceRequest.AddMember("tagKeys", _TagKeys, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdateInvestigationGroupRequest_identifier = UpdateInvestigationGroupRequest.AddMember("identifier", _InvestigationGroupIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateInvestigationGroupRequest_roleArn = UpdateInvestigationGroupRequest.AddMember("roleArn", _RoleArn)
-
-	UpdateInvestigationGroupRequest_encryptionConfiguration = UpdateInvestigationGroupRequest.AddMember("encryptionConfiguration", EncryptionConfiguration)
-
-	UpdateInvestigationGroupRequest_tagKeyBoundaries = UpdateInvestigationGroupRequest.AddMember("tagKeyBoundaries", _TagKeyBoundaries)
-
-	UpdateInvestigationGroupRequest_chatbotNotificationChannel = UpdateInvestigationGroupRequest.AddMember("chatbotNotificationChannel", _ChatbotNotificationChannel)
-
-	UpdateInvestigationGroupRequest_isCloudTrailEventHistoryEnabled = UpdateInvestigationGroupRequest.AddMember("isCloudTrailEventHistoryEnabled", smithyprelude.Boolean)
-
-	UpdateInvestigationGroupRequest_crossAccountConfigurations = UpdateInvestigationGroupRequest.AddMember("crossAccountConfigurations", _CrossAccountConfigurations)
-
+const ns = "com.amazonaws.aiops"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eUCBN,
+	e1Ndw,
+	ez8OY,
+	evzbl,
+	eiSxD,
+	e3A6U,
+	eM9Sf,
+	eL49X,
+	eTF9d,
+	edZFM,
+	eZtHG,
+	eQme9,
+	erhKV, eeVOu,
+	eCave, eutFz, e4XtR,
+	eWGiw,
+	e5Zls, eGAAi,
+	erXRE, eXdI4,
+	eNbax, epu75,
+	eGTPT, eCMRt,
+	eNS4F, eG1WD, evddC,
+	ehUR6, eaT13, eOcnk,
+	ejwP3, euAIt,
+	e2CV3,
+	ew1MU, eFXmQ,
+	eULZ1,
+	eBEva,
+	eCvb1,
+	eXFwP, eQOmH,
+	eKbe2,
+	e84we, eAEeW, eZD46,
+	evunP, ezfzD,
+	e4F3i,
+	eRsV6,
+	eQgia,
+	e0a0b, eqpX5, ee4zS, es6ug, ecihz, eIfFT,
+	eEAPF,
+	ebOny,
+	enU9A,
+	ejwtr, ehcdW,
+	eZ7sN, eliN7,
+	eoKcR, eprvF, edVqP,
+	eH8rv,
+	eOkKV, eJb8b,
+	eOfYK, eCVAt,
+	eXxZp, eaF5m, elJMk, e2nA4, eNKUW, eFP04, eaqrK, e6lB8, eZU8e, epOyZ,
+	eYtkN, eEknN,
+	eCpWG, eTFGh,
+	eS0uc, eoZ5P,
+	e55nw,
+	esU1P, em3Fu,
+	eKuLj, eJYE9, e1kZC, e8Ie3, eAcns, erDnK, eMBPY, eJYiM, e4hvB, eQara, eaeLl, eyhpq, edEzQ, eUn7k,
+	eyK2s, eaqa6,
+	eb7FA, eV8pd, e9cq4,
+	ezLS4, eixAo, eUdIn,
+	eC6ac, eGY1D, eiNWO,
+	ehTxW, er9js,
+	e1Zyj, e1hHY,
+	eKRRv, e0lhL, enLZr,
+	e4DKh, eEXFs,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	eoMaS, eJFLb, eb8U6, eiHNy, eB48t, e7adY, eC5zk, eP7nn,
+	eS5GU smithy.SchemaExtensions
+
+var iUCBN = n("CreateInvestigationGroup")
+var i1Ndw = n("DeleteInvestigationGroup")
+var iz8OY = n("DeleteInvestigationGroupPolicy")
+var ivzbl = n("GetInvestigationGroup")
+var iiSxD = n("GetInvestigationGroupPolicy")
+var i3A6U = n("ListInvestigationGroups")
+var iM9Sf = n("ListTagsForResource")
+var iL49X = n("PutInvestigationGroupPolicy")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iZtHG = n("UpdateInvestigationGroup")
+var iQme9 = n("AIOps")
+var irhKV = n("AccessDeniedException")
+var iCave = n("ChatbotNotificationChannel")
+var iWGiw = n("ChatConfigurationArn")
+var i5Zls = n("ChatConfigurationArns")
+var irXRE = n("ConflictException")
+var iNbax = n("CrossAccountConfiguration")
+var iGTPT = n("CrossAccountConfigurations")
+var iNS4F = n("EncryptionConfiguration")
+var ihUR6 = n("EncryptionConfigurationType")
+var ijwP3 = n("ForbiddenException")
+var i2CV3 = n("IdentifierStringWithPatternAndLengthLimits")
+var iw1MU = n("InternalServerException")
+var iULZ1 = n("InvestigationGroupArn")
+var iBEva = n("InvestigationGroupIdentifier")
+var iCvb1 = n("InvestigationGroupPolicyDocument")
+var iXFwP = n("InvestigationGroups")
+var iKbe2 = n("KmsKeyId")
+var i84we = n("ListInvestigationGroupsModel")
+var ivunP = n("ResourceNotFoundException")
+var i4F3i = n("Retention")
+var iRsV6 = n("RoleArn")
+var iQgia = n("SensitiveStringWithLengthLimits")
+var i0a0b = n("ServiceQuotaExceededException")
+var iEAPF = n("SNSTopicArn")
+var ibOny = n("StringWithPatternAndLengthLimits")
+var inU9A = n("TagKey")
+var ijwtr = n("TagKeyBoundaries")
+var iZ7sN = n("TagKeys")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var iOfYK = n("ValidationException")
+var iXxZp = n("CreateInvestigationGroupInput")
+var iYtkN = n("CreateInvestigationGroupOutput")
+var iCpWG = n("DeleteInvestigationGroupRequest")
+var iS0uc = n("DeleteInvestigationGroupPolicyRequest")
+var i55nw = n("DeleteInvestigationGroupPolicyOutput")
+var isU1P = n("GetInvestigationGroupRequest")
+var iKuLj = n("GetInvestigationGroupResponse")
+var iyK2s = n("GetInvestigationGroupPolicyRequest")
+var ib7FA = n("GetInvestigationGroupPolicyResponse")
+var izLS4 = n("ListInvestigationGroupsInput")
+var iC6ac = n("ListInvestigationGroupsOutput")
+var ihTxW = n("ListTagsForResourceRequest")
+var i1Zyj = n("ListTagsForResourceOutput")
+var iKRRv = n("PutInvestigationGroupPolicyRequest")
+var i4DKh = n("PutInvestigationGroupPolicyResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var ioMaS = n("UpdateInvestigationGroupRequest")
+var iS5GU = n("UpdateInvestigationGroupOutput")
+var pString = p("String")
+var pUnit = p("Unit")
+var pBoolean = p("Boolean")
+var pLong = p("Long")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/investigationGroups",
+	Code: 201}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/investigationGroups/{identifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/investigationGroups/{identifier}/policy",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/investigationGroups/{identifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/investigationGroups/{identifier}/policy",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/investigationGroups",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/investigationGroups/{identifier}/policy",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/investigationGroups/{identifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var mrhKV = l(&seVOu)
+var mCave = l(&sutFz, &s4XtR)
+var m5Zls = l(&sGAAi)
+var mrXRE = l(&sXdI4)
+var mNbax = l(&spu75)
+var mGTPT = l(&sCMRt)
+var mNS4F = l(&sG1WD, &svddC)
+var mhUR6 = l(&saT13, &sOcnk)
+var mjwP3 = l(&suAIt)
+var mw1MU = l(&sFXmQ)
+var mXFwP = l(&sQOmH)
+var m84we = l(&sAEeW, &sZD46)
+var mvunP = l(&szfzD)
+var m0a0b = l(&sqpX5, &se4zS, &ss6ug, &scihz, &sIfFT)
+var mjwtr = l(&shcdW)
+var mZ7sN = l(&sliN7)
+var moKcR = l(&sprvF, &sdVqP)
+var mOkKV = l(&sJb8b)
+var mOfYK = l(&sCVAt)
+var mXxZp = lh(&hXxZp, &saF5m, &slJMk, &s2nA4, &sNKUW, &sFP04, &saqrK, &s6lB8, &sZU8e, &spOyZ)
+var mYtkN = l(&sEknN)
+var mCpWG = l(&sTFGh)
+var mS0uc = l(&soZ5P)
+var msU1P = l(&sm3Fu)
+var mKuLj = lh(&hKuLj, &sJYE9, &s1kZC, &s8Ie3, &sAcns, &srDnK, &sMBPY, &sJYiM, &s4hvB, &sQara, &saeLl, &syhpq, &sdEzQ, &sUn7k)
+var myK2s = l(&saqa6)
+var mb7FA = l(&sV8pd, &s9cq4)
+var mzLS4 = l(&sixAo, &sUdIn)
+var mC6ac = l(&sGY1D, &siNWO)
+var mhTxW = l(&sr9js)
+var m1Zyj = l(&s1hHY)
+var mKRRv = l(&s0lhL, &snLZr)
+var m4DKh = l(&sEXFs)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var moMaS = l(&sJFLb, &sb8U6, &siHNy, &sB48t, &s7adY, &sC5zk, &sP7nn)
+
+var hXxZp = smithy.MemberHash{Seed: 14, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 1, 8, 0, 3, 0, 0, 0, 7, 0, 0, 0,
+	0, 2, 6, 0, 4, 5, 0, 0,
+}}
+var hKuLj = smithy.MemberHash{Seed: 15, Slots: []uint16{
+	9, 0, 0, 0, 0, 6, 4, 0, 0, 0, 0, 12, 5, 0, 3, 0, 0, 1, 0, 0, 0, 0, 0, 7,
+	8, 10, 0, 0, 11, 0, 13, 2,
+}}
+
+var sUCBN = s(&iUCBN, nil, &t1, kO, &eUCBN)
+var s1Ndw = s(&i1Ndw, nil, &t2, kO, &e1Ndw)
+var sz8OY = s(&iz8OY, nil, &t3, kO, &ez8OY)
+var svzbl = s(&ivzbl, nil, &t4, kO, &evzbl)
+var siSxD = s(&iiSxD, nil, &t5, kO, &eiSxD)
+var s3A6U = s(&i3A6U, nil, &t6, kO, &e3A6U)
+var sM9Sf = s(&iM9Sf, nil, &t7, kO, &eM9Sf)
+var sL49X = s(&iL49X, nil, &t8, kO, &eL49X)
+var sTF9d = s(&iTF9d, nil, &t9, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t10, kO, &edZFM)
+var sZtHG = s(&iZtHG, nil, &t11, kO, &eZtHG)
+var sQme9 = s(&iQme9, nil, nil, kV, &eQme9)
+var srhKV = s(&irhKV, &mrhKV, &t12, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sCave = s(&iCave, &mCave, nil, kM, &eCave)
+var sutFz = f("key", &iEAPF, nil, nil, ks, &eutFz)
+var s4XtR = f("value", &i5Zls, &m5Zls, nil, kL, &e4XtR)
+var sWGiw = s(&iWGiw, nil, nil, ks, &eWGiw)
+var s5Zls = s(&i5Zls, &m5Zls, nil, kL, &e5Zls)
+var sGAAi = f("member", &iWGiw, nil, nil, ks, &eGAAi)
+var srXRE = s(&irXRE, &mrXRE, &t13, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var sNbax = s(&iNbax, &mNbax, nil, kT, &eNbax)
+var spu75 = f("sourceRoleArn", &iRsV6, nil, nil, ks, &epu75)
+var sGTPT = s(&iGTPT, &mGTPT, nil, kL, &eGTPT)
+var sCMRt = f("member", &iNbax, &mNbax, nil, kT, &eCMRt)
+var sNS4F = s(&iNS4F, &mNS4F, nil, kT, &eNS4F)
+var sG1WD = f("type", &ihUR6, &mhUR6, nil, ke, &eG1WD)
+var svddC = f("kmsKeyId", &iKbe2, nil, nil, ks, &evddC)
+var shUR6 = s(&ihUR6, &mhUR6, nil, ke, &ehUR6)
+var saT13 = f("AWS_OWNED_KEY", &pUnit, nil, nil, kT, &eaT13)
+var sOcnk = f("CUSTOMER_MANAGED_KMS_KEY", &pUnit, nil, nil, kT, &eOcnk)
+var sjwP3 = s(&ijwP3, &mjwP3, &t12, kT, &ejwP3)
+var suAIt = f("message", &pString, nil, nil, ks, &euAIt)
+var s2CV3 = s(&i2CV3, nil, nil, ks, &e2CV3)
+var sw1MU = s(&iw1MU, &mw1MU, &t14, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sULZ1 = s(&iULZ1, nil, nil, ks, &eULZ1)
+var sBEva = s(&iBEva, nil, nil, ks, &eBEva)
+var sCvb1 = s(&iCvb1, nil, nil, ks, &eCvb1)
+var sXFwP = s(&iXFwP, &mXFwP, nil, kL, &eXFwP)
+var sQOmH = f("member", &i84we, &m84we, nil, kT, &eQOmH)
+var sKbe2 = s(&iKbe2, nil, nil, ks, &eKbe2)
+var s84we = s(&i84we, &m84we, nil, kT, &e84we)
+var sAEeW = f("arn", &iULZ1, nil, nil, ks, &eAEeW)
+var sZD46 = f("name", &ibOny, nil, nil, ks, &eZD46)
+var svunP = s(&ivunP, &mvunP, &t15, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var s4F3i = s(&i4F3i, nil, nil, kl, &e4F3i)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var sQgia = s(&iQgia, nil, &t16, ks, &eQgia)
+var s0a0b = s(&i0a0b, &m0a0b, &t17, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var se4zS = f("resourceId", &pString, nil, nil, ks, &ee4zS)
+var ss6ug = f("resourceType", &pString, nil, nil, ks, &es6ug)
+var scihz = f("serviceCode", &pString, nil, nil, ks, &ecihz)
+var sIfFT = f("quotaCode", &pString, nil, nil, ks, &eIfFT)
+var sEAPF = s(&iEAPF, nil, nil, ks, &eEAPF)
+var sbOny = s(&ibOny, nil, nil, ks, &ebOny)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sjwtr = s(&ijwtr, &mjwtr, nil, kL, &ejwtr)
+var shcdW = f("member", &inU9A, nil, nil, ks, &ehcdW)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &inU9A, nil, nil, ks, &eliN7)
+var soKcR = s(&ioKcR, &moKcR, nil, kM, &eoKcR)
+var sprvF = f("key", &inU9A, nil, nil, ks, &eprvF)
+var sdVqP = f("value", &iH8rv, nil, nil, ks, &edVqP)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t18, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var sOfYK = s(&iOfYK, &mOfYK, &t19, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var sXxZp = s(&iXxZp, &mXxZp, nil, kT, &eXxZp)
+var saF5m = f("name", &ibOny, nil, nil, ks, &eaF5m)
+var slJMk = f("roleArn", &iRsV6, nil, nil, ks, &elJMk)
+var s2nA4 = f("encryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &e2nA4)
+var sNKUW = f("retentionInDays", &i4F3i, nil, nil, kl, &eNKUW)
+var sFP04 = f("tags", &ioKcR, &moKcR, nil, kM, &eFP04)
+var saqrK = f("tagKeyBoundaries", &ijwtr, &mjwtr, nil, kL, &eaqrK)
+var s6lB8 = f("chatbotNotificationChannel", &iCave, &mCave, nil, kM, &e6lB8)
+var sZU8e = f("isCloudTrailEventHistoryEnabled", &pBoolean, nil, nil, kz, &eZU8e)
+var spOyZ = f("crossAccountConfigurations", &iGTPT, &mGTPT, nil, kL, &epOyZ)
+var sYtkN = s(&iYtkN, &mYtkN, nil, kT, &eYtkN)
+var sEknN = f("arn", &iULZ1, nil, nil, ks, &eEknN)
+var sCpWG = s(&iCpWG, &mCpWG, nil, kT, &eCpWG)
+var sTFGh = f("identifier", &iBEva, nil, &t20, ks, &eTFGh)
+var sS0uc = s(&iS0uc, &mS0uc, nil, kT, &eS0uc)
+var soZ5P = f("identifier", &iBEva, nil, &t20, ks, &eoZ5P)
+var s55nw = s(&i55nw, nil, nil, kT, &e55nw)
+var ssU1P = s(&isU1P, &msU1P, nil, kT, &esU1P)
+var sm3Fu = f("identifier", &iBEva, nil, &t20, ks, &em3Fu)
+var sKuLj = s(&iKuLj, &mKuLj, nil, kT, &eKuLj)
+var sJYE9 = f("createdBy", &i2CV3, nil, nil, ks, &eJYE9)
+var s1kZC = f("createdAt", &pLong, nil, nil, kl, &e1kZC)
+var s8Ie3 = f("lastModifiedBy", &i2CV3, nil, nil, ks, &e8Ie3)
+var sAcns = f("lastModifiedAt", &pLong, nil, nil, kl, &eAcns)
+var srDnK = f("name", &ibOny, nil, nil, ks, &erDnK)
+var sMBPY = f("arn", &iULZ1, nil, nil, ks, &eMBPY)
+var sJYiM = f("roleArn", &iRsV6, nil, nil, ks, &eJYiM)
+var s4hvB = f("encryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &e4hvB)
+var sQara = f("retentionInDays", &i4F3i, nil, nil, kl, &eQara)
+var saeLl = f("chatbotNotificationChannel", &iCave, &mCave, nil, kM, &eaeLl)
+var syhpq = f("tagKeyBoundaries", &ijwtr, &mjwtr, nil, kL, &eyhpq)
+var sdEzQ = f("isCloudTrailEventHistoryEnabled", &pBoolean, nil, nil, kz, &edEzQ)
+var sUn7k = f("crossAccountConfigurations", &iGTPT, &mGTPT, nil, kL, &eUn7k)
+var syK2s = s(&iyK2s, &myK2s, nil, kT, &eyK2s)
+var saqa6 = f("identifier", &iBEva, nil, &t20, ks, &eaqa6)
+var sb7FA = s(&ib7FA, &mb7FA, nil, kT, &eb7FA)
+var sV8pd = f("investigationGroupArn", &iULZ1, nil, nil, ks, &eV8pd)
+var s9cq4 = f("policy", &iCvb1, nil, nil, ks, &e9cq4)
+var szLS4 = s(&izLS4, &mzLS4, nil, kT, &ezLS4)
+var sixAo = f("nextToken", &iQgia, nil, &t21, ks, &eixAo)
+var sUdIn = f("maxResults", &pInteger, nil, &t22, ki, &eUdIn)
+var sC6ac = s(&iC6ac, &mC6ac, nil, kT, &eC6ac)
+var sGY1D = f("nextToken", &iQgia, nil, &t23, ks, &eGY1D)
+var siNWO = f("investigationGroups", &iXFwP, &mXFwP, nil, kL, &eiNWO)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &pString, nil, &t20, ks, &er9js)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var s1hHY = f("tags", &ioKcR, &moKcR, nil, kM, &e1hHY)
+var sKRRv = s(&iKRRv, &mKRRv, nil, kT, &eKRRv)
+var s0lhL = f("identifier", &iBEva, nil, &t20, ks, &e0lhL)
+var snLZr = f("policy", &iCvb1, nil, nil, ks, &enLZr)
+var s4DKh = s(&i4DKh, &m4DKh, nil, kT, &e4DKh)
+var sEXFs = f("investigationGroupArn", &iULZ1, nil, nil, ks, &eEXFs)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &pString, nil, &t20, ks, &eyYnI)
+var sTwZT = f("tags", &ioKcR, &moKcR, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &pString, nil, &t20, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iZ7sN, &mZ7sN, &t24, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var soMaS = s(&ioMaS, &moMaS, nil, kT, &eoMaS)
+var sJFLb = f("identifier", &iBEva, nil, &t20, ks, &eJFLb)
+var sb8U6 = f("roleArn", &iRsV6, nil, nil, ks, &eb8U6)
+var siHNy = f("encryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &eiHNy)
+var sB48t = f("tagKeyBoundaries", &ijwtr, &mjwtr, nil, kL, &eB48t)
+var s7adY = f("chatbotNotificationChannel", &iCave, &mCave, nil, kM, &e7adY)
+var sC5zk = f("isCloudTrailEventHistoryEnabled", &pBoolean, nil, nil, kz, &eC5zk)
+var sP7nn = f("crossAccountConfigurations", &iGTPT, &mGTPT, nil, kL, &eP7nn)
+var sS5GU = s(&iS5GU, nil, nil, kT, &eS5GU)
+
+var CreateInvestigationGroup = &sUCBN
+
+var DeleteInvestigationGroup = &s1Ndw
+
+var DeleteInvestigationGroupPolicy = &sz8OY
+
+var GetInvestigationGroup = &svzbl
+
+var GetInvestigationGroupPolicy = &siSxD
+
+var ListInvestigationGroups = &s3A6U
+
+var ListTagsForResource = &sM9Sf
+
+var PutInvestigationGroupPolicy = &sL49X
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateInvestigationGroup = &sZtHG
+
+var _AIOps = &sQme9
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _ChatbotNotificationChannel = &sCave
+var _ChatbotNotificationChannel_key = &sutFz
+var _ChatbotNotificationChannel_value = &s4XtR
+
+var _ChatConfigurationArn = &sWGiw
+
+var _ChatConfigurationArns = &s5Zls
+var _ChatConfigurationArns_member = &sGAAi
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var CrossAccountConfiguration = &sNbax
+var CrossAccountConfiguration_sourceRoleArn = &spu75
+
+var _CrossAccountConfigurations = &sGTPT
+var _CrossAccountConfigurations_member = &sCMRt
+
+var EncryptionConfiguration = &sNS4F
+var EncryptionConfiguration_type = &sG1WD
+var EncryptionConfiguration_kmsKeyId = &svddC
+
+var EncryptionConfigurationType = &shUR6
+var EncryptionConfigurationType_AWS_OWNED_KEY = &saT13
+var EncryptionConfigurationType_CUSTOMER_MANAGED_KMS_KEY = &sOcnk
+
+var ForbiddenException = &sjwP3
+var ForbiddenException_message = &suAIt
+
+var _IdentifierStringWithPatternAndLengthLimits = &s2CV3
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var _InvestigationGroupArn = &sULZ1
+
+var _InvestigationGroupIdentifier = &sBEva
+
+var _InvestigationGroupPolicyDocument = &sCvb1
+
+var _InvestigationGroups = &sXFwP
+var _InvestigationGroups_member = &sQOmH
+
+var _KmsKeyId = &sKbe2
+
+var ListInvestigationGroupsModel = &s84we
+var ListInvestigationGroupsModel_arn = &sAEeW
+var ListInvestigationGroupsModel_name = &sZD46
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var _Retention = &s4F3i
+
+var _RoleArn = &sRsV6
+
+var _SensitiveStringWithLengthLimits = &sQgia
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_resourceType = &ss6ug
+var ServiceQuotaExceededException_serviceCode = &scihz
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+
+var _SNSTopicArn = &sEAPF
+
+var _StringWithPatternAndLengthLimits = &sbOny
+
+var _TagKey = &snU9A
+
+var _TagKeyBoundaries = &sjwtr
+var _TagKeyBoundaries_member = &shcdW
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _Tags = &soKcR
+var _Tags_key = &sprvF
+var _Tags_value = &sdVqP
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var CreateInvestigationGroupInput = &sXxZp
+var CreateInvestigationGroupInput_name = &saF5m
+var CreateInvestigationGroupInput_roleArn = &slJMk
+var CreateInvestigationGroupInput_encryptionConfiguration = &s2nA4
+var CreateInvestigationGroupInput_retentionInDays = &sNKUW
+var CreateInvestigationGroupInput_tags = &sFP04
+var CreateInvestigationGroupInput_tagKeyBoundaries = &saqrK
+var CreateInvestigationGroupInput_chatbotNotificationChannel = &s6lB8
+var CreateInvestigationGroupInput_isCloudTrailEventHistoryEnabled = &sZU8e
+var CreateInvestigationGroupInput_crossAccountConfigurations = &spOyZ
+
+var CreateInvestigationGroupOutput = &sYtkN
+var CreateInvestigationGroupOutput_arn = &sEknN
+
+var DeleteInvestigationGroupRequest = &sCpWG
+var DeleteInvestigationGroupRequest_identifier = &sTFGh
+
+var DeleteInvestigationGroupPolicyRequest = &sS0uc
+var DeleteInvestigationGroupPolicyRequest_identifier = &soZ5P
+
+var DeleteInvestigationGroupPolicyOutput = &s55nw
+
+var GetInvestigationGroupRequest = &ssU1P
+var GetInvestigationGroupRequest_identifier = &sm3Fu
+
+var GetInvestigationGroupResponse = &sKuLj
+var GetInvestigationGroupResponse_createdBy = &sJYE9
+var GetInvestigationGroupResponse_createdAt = &s1kZC
+var GetInvestigationGroupResponse_lastModifiedBy = &s8Ie3
+var GetInvestigationGroupResponse_lastModifiedAt = &sAcns
+var GetInvestigationGroupResponse_name = &srDnK
+var GetInvestigationGroupResponse_arn = &sMBPY
+var GetInvestigationGroupResponse_roleArn = &sJYiM
+var GetInvestigationGroupResponse_encryptionConfiguration = &s4hvB
+var GetInvestigationGroupResponse_retentionInDays = &sQara
+var GetInvestigationGroupResponse_chatbotNotificationChannel = &saeLl
+var GetInvestigationGroupResponse_tagKeyBoundaries = &syhpq
+var GetInvestigationGroupResponse_isCloudTrailEventHistoryEnabled = &sdEzQ
+var GetInvestigationGroupResponse_crossAccountConfigurations = &sUn7k
+
+var GetInvestigationGroupPolicyRequest = &syK2s
+var GetInvestigationGroupPolicyRequest_identifier = &saqa6
+
+var GetInvestigationGroupPolicyResponse = &sb7FA
+var GetInvestigationGroupPolicyResponse_investigationGroupArn = &sV8pd
+var GetInvestigationGroupPolicyResponse_policy = &s9cq4
+
+var ListInvestigationGroupsInput = &szLS4
+var ListInvestigationGroupsInput_nextToken = &sixAo
+var ListInvestigationGroupsInput_maxResults = &sUdIn
+
+var ListInvestigationGroupsOutput = &sC6ac
+var ListInvestigationGroupsOutput_nextToken = &sGY1D
+var ListInvestigationGroupsOutput_investigationGroups = &siNWO
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_tags = &s1hHY
+
+var PutInvestigationGroupPolicyRequest = &sKRRv
+var PutInvestigationGroupPolicyRequest_identifier = &s0lhL
+var PutInvestigationGroupPolicyRequest_policy = &snLZr
+
+var PutInvestigationGroupPolicyResponse = &s4DKh
+var PutInvestigationGroupPolicyResponse_investigationGroupArn = &sEXFs
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateInvestigationGroupRequest = &soMaS
+var UpdateInvestigationGroupRequest_identifier = &sJFLb
+var UpdateInvestigationGroupRequest_roleArn = &sb8U6
+var UpdateInvestigationGroupRequest_encryptionConfiguration = &siHNy
+var UpdateInvestigationGroupRequest_tagKeyBoundaries = &sB48t
+var UpdateInvestigationGroupRequest_chatbotNotificationChannel = &s7adY
+var UpdateInvestigationGroupRequest_isCloudTrailEventHistoryEnabled = &sC5zk
+var UpdateInvestigationGroupRequest_crossAccountConfigurations = &sP7nn
+
+var UpdateInvestigationGroupOutput = &sS5GU
+
+var AIOps = &smithy.ServiceSchema{Schema: &sQme9, Version: "2018-05-10"}

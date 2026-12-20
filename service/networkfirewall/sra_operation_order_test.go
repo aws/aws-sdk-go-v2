@@ -159,41 +159,6 @@ func TestOpAssociateSubnetsSRAOperationOrder(t *testing.T) {
 		t.Errorf("order mismatch:\nexpect: %v\nactual: %v\nall: %v", expect, actual, all)
 	}
 }
-func TestOpAttachRuleGroupsToProxyConfigurationSRAOperationOrder(t *testing.T) {
-	expect := []string{
-		"OperationSerializer",
-		"Retry",
-		"ResolveAuthScheme",
-		"GetIdentity",
-		"ResolveEndpointV2",
-		"Signing",
-		"OperationDeserializer",
-	}
-
-	var captured middleware.Stack
-	svc := New(Options{
-		APIOptions: []func(*middleware.Stack) error{
-			captureMiddlewareStack(&captured),
-		},
-	})
-	_, err := svc.AttachRuleGroupsToProxyConfiguration(context.Background(), nil)
-	if err != nil && !errors.Is(err, errTestReturnEarly) {
-		t.Fatalf("unexpected error: %v", err)
-	}
-
-	var actual, all []string
-	for _, step := range strings.Split(captured.String(), "\n") {
-		trimmed := strings.TrimSpace(step)
-		all = append(all, trimmed)
-		if slices.Contains(expect, trimmed) {
-			actual = append(actual, trimmed)
-		}
-	}
-
-	if !slices.Equal(expect, actual) {
-		t.Errorf("order mismatch:\nexpect: %v\nactual: %v\nall: %v", expect, actual, all)
-	}
-}
 func TestOpCreateContainerAssociationSRAOperationOrder(t *testing.T) {
 	expect := []string{
 		"OperationSerializer",
@@ -299,7 +264,7 @@ func TestOpCreateFirewallPolicySRAOperationOrder(t *testing.T) {
 		t.Errorf("order mismatch:\nexpect: %v\nactual: %v\nall: %v", expect, actual, all)
 	}
 }
-func TestOpCreateProxySRAOperationOrder(t *testing.T) {
+func TestOpCreateFirewallPolicyV2SRAOperationOrder(t *testing.T) {
 	expect := []string{
 		"OperationSerializer",
 		"Retry",
@@ -316,112 +281,7 @@ func TestOpCreateProxySRAOperationOrder(t *testing.T) {
 			captureMiddlewareStack(&captured),
 		},
 	})
-	_, err := svc.CreateProxy(context.Background(), nil)
-	if err != nil && !errors.Is(err, errTestReturnEarly) {
-		t.Fatalf("unexpected error: %v", err)
-	}
-
-	var actual, all []string
-	for _, step := range strings.Split(captured.String(), "\n") {
-		trimmed := strings.TrimSpace(step)
-		all = append(all, trimmed)
-		if slices.Contains(expect, trimmed) {
-			actual = append(actual, trimmed)
-		}
-	}
-
-	if !slices.Equal(expect, actual) {
-		t.Errorf("order mismatch:\nexpect: %v\nactual: %v\nall: %v", expect, actual, all)
-	}
-}
-func TestOpCreateProxyConfigurationSRAOperationOrder(t *testing.T) {
-	expect := []string{
-		"OperationSerializer",
-		"Retry",
-		"ResolveAuthScheme",
-		"GetIdentity",
-		"ResolveEndpointV2",
-		"Signing",
-		"OperationDeserializer",
-	}
-
-	var captured middleware.Stack
-	svc := New(Options{
-		APIOptions: []func(*middleware.Stack) error{
-			captureMiddlewareStack(&captured),
-		},
-	})
-	_, err := svc.CreateProxyConfiguration(context.Background(), nil)
-	if err != nil && !errors.Is(err, errTestReturnEarly) {
-		t.Fatalf("unexpected error: %v", err)
-	}
-
-	var actual, all []string
-	for _, step := range strings.Split(captured.String(), "\n") {
-		trimmed := strings.TrimSpace(step)
-		all = append(all, trimmed)
-		if slices.Contains(expect, trimmed) {
-			actual = append(actual, trimmed)
-		}
-	}
-
-	if !slices.Equal(expect, actual) {
-		t.Errorf("order mismatch:\nexpect: %v\nactual: %v\nall: %v", expect, actual, all)
-	}
-}
-func TestOpCreateProxyRuleGroupSRAOperationOrder(t *testing.T) {
-	expect := []string{
-		"OperationSerializer",
-		"Retry",
-		"ResolveAuthScheme",
-		"GetIdentity",
-		"ResolveEndpointV2",
-		"Signing",
-		"OperationDeserializer",
-	}
-
-	var captured middleware.Stack
-	svc := New(Options{
-		APIOptions: []func(*middleware.Stack) error{
-			captureMiddlewareStack(&captured),
-		},
-	})
-	_, err := svc.CreateProxyRuleGroup(context.Background(), nil)
-	if err != nil && !errors.Is(err, errTestReturnEarly) {
-		t.Fatalf("unexpected error: %v", err)
-	}
-
-	var actual, all []string
-	for _, step := range strings.Split(captured.String(), "\n") {
-		trimmed := strings.TrimSpace(step)
-		all = append(all, trimmed)
-		if slices.Contains(expect, trimmed) {
-			actual = append(actual, trimmed)
-		}
-	}
-
-	if !slices.Equal(expect, actual) {
-		t.Errorf("order mismatch:\nexpect: %v\nactual: %v\nall: %v", expect, actual, all)
-	}
-}
-func TestOpCreateProxyRulesSRAOperationOrder(t *testing.T) {
-	expect := []string{
-		"OperationSerializer",
-		"Retry",
-		"ResolveAuthScheme",
-		"GetIdentity",
-		"ResolveEndpointV2",
-		"Signing",
-		"OperationDeserializer",
-	}
-
-	var captured middleware.Stack
-	svc := New(Options{
-		APIOptions: []func(*middleware.Stack) error{
-			captureMiddlewareStack(&captured),
-		},
-	})
-	_, err := svc.CreateProxyRules(context.Background(), nil)
+	_, err := svc.CreateFirewallPolicyV2(context.Background(), nil)
 	if err != nil && !errors.Is(err, errTestReturnEarly) {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -649,6 +509,41 @@ func TestOpDeleteFirewallPolicySRAOperationOrder(t *testing.T) {
 		t.Errorf("order mismatch:\nexpect: %v\nactual: %v\nall: %v", expect, actual, all)
 	}
 }
+func TestOpDeleteFirewallPolicyV2SRAOperationOrder(t *testing.T) {
+	expect := []string{
+		"OperationSerializer",
+		"Retry",
+		"ResolveAuthScheme",
+		"GetIdentity",
+		"ResolveEndpointV2",
+		"Signing",
+		"OperationDeserializer",
+	}
+
+	var captured middleware.Stack
+	svc := New(Options{
+		APIOptions: []func(*middleware.Stack) error{
+			captureMiddlewareStack(&captured),
+		},
+	})
+	_, err := svc.DeleteFirewallPolicyV2(context.Background(), nil)
+	if err != nil && !errors.Is(err, errTestReturnEarly) {
+		t.Fatalf("unexpected error: %v", err)
+	}
+
+	var actual, all []string
+	for _, step := range strings.Split(captured.String(), "\n") {
+		trimmed := strings.TrimSpace(step)
+		all = append(all, trimmed)
+		if slices.Contains(expect, trimmed) {
+			actual = append(actual, trimmed)
+		}
+	}
+
+	if !slices.Equal(expect, actual) {
+		t.Errorf("order mismatch:\nexpect: %v\nactual: %v\nall: %v", expect, actual, all)
+	}
+}
 func TestOpDeleteNetworkFirewallTransitGatewayAttachmentSRAOperationOrder(t *testing.T) {
 	expect := []string{
 		"OperationSerializer",
@@ -702,111 +597,6 @@ func TestOpDeleteProxySRAOperationOrder(t *testing.T) {
 		},
 	})
 	_, err := svc.DeleteProxy(context.Background(), nil)
-	if err != nil && !errors.Is(err, errTestReturnEarly) {
-		t.Fatalf("unexpected error: %v", err)
-	}
-
-	var actual, all []string
-	for _, step := range strings.Split(captured.String(), "\n") {
-		trimmed := strings.TrimSpace(step)
-		all = append(all, trimmed)
-		if slices.Contains(expect, trimmed) {
-			actual = append(actual, trimmed)
-		}
-	}
-
-	if !slices.Equal(expect, actual) {
-		t.Errorf("order mismatch:\nexpect: %v\nactual: %v\nall: %v", expect, actual, all)
-	}
-}
-func TestOpDeleteProxyConfigurationSRAOperationOrder(t *testing.T) {
-	expect := []string{
-		"OperationSerializer",
-		"Retry",
-		"ResolveAuthScheme",
-		"GetIdentity",
-		"ResolveEndpointV2",
-		"Signing",
-		"OperationDeserializer",
-	}
-
-	var captured middleware.Stack
-	svc := New(Options{
-		APIOptions: []func(*middleware.Stack) error{
-			captureMiddlewareStack(&captured),
-		},
-	})
-	_, err := svc.DeleteProxyConfiguration(context.Background(), nil)
-	if err != nil && !errors.Is(err, errTestReturnEarly) {
-		t.Fatalf("unexpected error: %v", err)
-	}
-
-	var actual, all []string
-	for _, step := range strings.Split(captured.String(), "\n") {
-		trimmed := strings.TrimSpace(step)
-		all = append(all, trimmed)
-		if slices.Contains(expect, trimmed) {
-			actual = append(actual, trimmed)
-		}
-	}
-
-	if !slices.Equal(expect, actual) {
-		t.Errorf("order mismatch:\nexpect: %v\nactual: %v\nall: %v", expect, actual, all)
-	}
-}
-func TestOpDeleteProxyRuleGroupSRAOperationOrder(t *testing.T) {
-	expect := []string{
-		"OperationSerializer",
-		"Retry",
-		"ResolveAuthScheme",
-		"GetIdentity",
-		"ResolveEndpointV2",
-		"Signing",
-		"OperationDeserializer",
-	}
-
-	var captured middleware.Stack
-	svc := New(Options{
-		APIOptions: []func(*middleware.Stack) error{
-			captureMiddlewareStack(&captured),
-		},
-	})
-	_, err := svc.DeleteProxyRuleGroup(context.Background(), nil)
-	if err != nil && !errors.Is(err, errTestReturnEarly) {
-		t.Fatalf("unexpected error: %v", err)
-	}
-
-	var actual, all []string
-	for _, step := range strings.Split(captured.String(), "\n") {
-		trimmed := strings.TrimSpace(step)
-		all = append(all, trimmed)
-		if slices.Contains(expect, trimmed) {
-			actual = append(actual, trimmed)
-		}
-	}
-
-	if !slices.Equal(expect, actual) {
-		t.Errorf("order mismatch:\nexpect: %v\nactual: %v\nall: %v", expect, actual, all)
-	}
-}
-func TestOpDeleteProxyRulesSRAOperationOrder(t *testing.T) {
-	expect := []string{
-		"OperationSerializer",
-		"Retry",
-		"ResolveAuthScheme",
-		"GetIdentity",
-		"ResolveEndpointV2",
-		"Signing",
-		"OperationDeserializer",
-	}
-
-	var captured middleware.Stack
-	svc := New(Options{
-		APIOptions: []func(*middleware.Stack) error{
-			captureMiddlewareStack(&captured),
-		},
-	})
-	_, err := svc.DeleteProxyRules(context.Background(), nil)
 	if err != nil && !errors.Is(err, errTestReturnEarly) {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -1104,6 +894,41 @@ func TestOpDescribeFirewallPolicySRAOperationOrder(t *testing.T) {
 		t.Errorf("order mismatch:\nexpect: %v\nactual: %v\nall: %v", expect, actual, all)
 	}
 }
+func TestOpDescribeFirewallPolicyV2SRAOperationOrder(t *testing.T) {
+	expect := []string{
+		"OperationSerializer",
+		"Retry",
+		"ResolveAuthScheme",
+		"GetIdentity",
+		"ResolveEndpointV2",
+		"Signing",
+		"OperationDeserializer",
+	}
+
+	var captured middleware.Stack
+	svc := New(Options{
+		APIOptions: []func(*middleware.Stack) error{
+			captureMiddlewareStack(&captured),
+		},
+	})
+	_, err := svc.DescribeFirewallPolicyV2(context.Background(), nil)
+	if err != nil && !errors.Is(err, errTestReturnEarly) {
+		t.Fatalf("unexpected error: %v", err)
+	}
+
+	var actual, all []string
+	for _, step := range strings.Split(captured.String(), "\n") {
+		trimmed := strings.TrimSpace(step)
+		all = append(all, trimmed)
+		if slices.Contains(expect, trimmed) {
+			actual = append(actual, trimmed)
+		}
+	}
+
+	if !slices.Equal(expect, actual) {
+		t.Errorf("order mismatch:\nexpect: %v\nactual: %v\nall: %v", expect, actual, all)
+	}
+}
 func TestOpDescribeFlowOperationSRAOperationOrder(t *testing.T) {
 	expect := []string{
 		"OperationSerializer",
@@ -1192,111 +1017,6 @@ func TestOpDescribeProxySRAOperationOrder(t *testing.T) {
 		},
 	})
 	_, err := svc.DescribeProxy(context.Background(), nil)
-	if err != nil && !errors.Is(err, errTestReturnEarly) {
-		t.Fatalf("unexpected error: %v", err)
-	}
-
-	var actual, all []string
-	for _, step := range strings.Split(captured.String(), "\n") {
-		trimmed := strings.TrimSpace(step)
-		all = append(all, trimmed)
-		if slices.Contains(expect, trimmed) {
-			actual = append(actual, trimmed)
-		}
-	}
-
-	if !slices.Equal(expect, actual) {
-		t.Errorf("order mismatch:\nexpect: %v\nactual: %v\nall: %v", expect, actual, all)
-	}
-}
-func TestOpDescribeProxyConfigurationSRAOperationOrder(t *testing.T) {
-	expect := []string{
-		"OperationSerializer",
-		"Retry",
-		"ResolveAuthScheme",
-		"GetIdentity",
-		"ResolveEndpointV2",
-		"Signing",
-		"OperationDeserializer",
-	}
-
-	var captured middleware.Stack
-	svc := New(Options{
-		APIOptions: []func(*middleware.Stack) error{
-			captureMiddlewareStack(&captured),
-		},
-	})
-	_, err := svc.DescribeProxyConfiguration(context.Background(), nil)
-	if err != nil && !errors.Is(err, errTestReturnEarly) {
-		t.Fatalf("unexpected error: %v", err)
-	}
-
-	var actual, all []string
-	for _, step := range strings.Split(captured.String(), "\n") {
-		trimmed := strings.TrimSpace(step)
-		all = append(all, trimmed)
-		if slices.Contains(expect, trimmed) {
-			actual = append(actual, trimmed)
-		}
-	}
-
-	if !slices.Equal(expect, actual) {
-		t.Errorf("order mismatch:\nexpect: %v\nactual: %v\nall: %v", expect, actual, all)
-	}
-}
-func TestOpDescribeProxyRuleSRAOperationOrder(t *testing.T) {
-	expect := []string{
-		"OperationSerializer",
-		"Retry",
-		"ResolveAuthScheme",
-		"GetIdentity",
-		"ResolveEndpointV2",
-		"Signing",
-		"OperationDeserializer",
-	}
-
-	var captured middleware.Stack
-	svc := New(Options{
-		APIOptions: []func(*middleware.Stack) error{
-			captureMiddlewareStack(&captured),
-		},
-	})
-	_, err := svc.DescribeProxyRule(context.Background(), nil)
-	if err != nil && !errors.Is(err, errTestReturnEarly) {
-		t.Fatalf("unexpected error: %v", err)
-	}
-
-	var actual, all []string
-	for _, step := range strings.Split(captured.String(), "\n") {
-		trimmed := strings.TrimSpace(step)
-		all = append(all, trimmed)
-		if slices.Contains(expect, trimmed) {
-			actual = append(actual, trimmed)
-		}
-	}
-
-	if !slices.Equal(expect, actual) {
-		t.Errorf("order mismatch:\nexpect: %v\nactual: %v\nall: %v", expect, actual, all)
-	}
-}
-func TestOpDescribeProxyRuleGroupSRAOperationOrder(t *testing.T) {
-	expect := []string{
-		"OperationSerializer",
-		"Retry",
-		"ResolveAuthScheme",
-		"GetIdentity",
-		"ResolveEndpointV2",
-		"Signing",
-		"OperationDeserializer",
-	}
-
-	var captured middleware.Stack
-	svc := New(Options{
-		APIOptions: []func(*middleware.Stack) error{
-			captureMiddlewareStack(&captured),
-		},
-	})
-	_, err := svc.DescribeProxyRuleGroup(context.Background(), nil)
 	if err != nil && !errors.Is(err, errTestReturnEarly) {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -1524,41 +1244,6 @@ func TestOpDescribeVpcEndpointAssociationSRAOperationOrder(t *testing.T) {
 		t.Errorf("order mismatch:\nexpect: %v\nactual: %v\nall: %v", expect, actual, all)
 	}
 }
-func TestOpDetachRuleGroupsFromProxyConfigurationSRAOperationOrder(t *testing.T) {
-	expect := []string{
-		"OperationSerializer",
-		"Retry",
-		"ResolveAuthScheme",
-		"GetIdentity",
-		"ResolveEndpointV2",
-		"Signing",
-		"OperationDeserializer",
-	}
-
-	var captured middleware.Stack
-	svc := New(Options{
-		APIOptions: []func(*middleware.Stack) error{
-			captureMiddlewareStack(&captured),
-		},
-	})
-	_, err := svc.DetachRuleGroupsFromProxyConfiguration(context.Background(), nil)
-	if err != nil && !errors.Is(err, errTestReturnEarly) {
-		t.Fatalf("unexpected error: %v", err)
-	}
-
-	var actual, all []string
-	for _, step := range strings.Split(captured.String(), "\n") {
-		trimmed := strings.TrimSpace(step)
-		all = append(all, trimmed)
-		if slices.Contains(expect, trimmed) {
-			actual = append(actual, trimmed)
-		}
-	}
-
-	if !slices.Equal(expect, actual) {
-		t.Errorf("order mismatch:\nexpect: %v\nactual: %v\nall: %v", expect, actual, all)
-	}
-}
 func TestOpDisassociateAvailabilityZonesSRAOperationOrder(t *testing.T) {
 	expect := []string{
 		"OperationSerializer",
@@ -1734,6 +1419,41 @@ func TestOpListContainerAssociationsSRAOperationOrder(t *testing.T) {
 		t.Errorf("order mismatch:\nexpect: %v\nactual: %v\nall: %v", expect, actual, all)
 	}
 }
+func TestOpListContextStoresSRAOperationOrder(t *testing.T) {
+	expect := []string{
+		"OperationSerializer",
+		"Retry",
+		"ResolveAuthScheme",
+		"GetIdentity",
+		"ResolveEndpointV2",
+		"Signing",
+		"OperationDeserializer",
+	}
+
+	var captured middleware.Stack
+	svc := New(Options{
+		APIOptions: []func(*middleware.Stack) error{
+			captureMiddlewareStack(&captured),
+		},
+	})
+	_, err := svc.ListContextStores(context.Background(), nil)
+	if err != nil && !errors.Is(err, errTestReturnEarly) {
+		t.Fatalf("unexpected error: %v", err)
+	}
+
+	var actual, all []string
+	for _, step := range strings.Split(captured.String(), "\n") {
+		trimmed := strings.TrimSpace(step)
+		all = append(all, trimmed)
+		if slices.Contains(expect, trimmed) {
+			actual = append(actual, trimmed)
+		}
+	}
+
+	if !slices.Equal(expect, actual) {
+		t.Errorf("order mismatch:\nexpect: %v\nactual: %v\nall: %v", expect, actual, all)
+	}
+}
 func TestOpListFirewallPoliciesSRAOperationOrder(t *testing.T) {
 	expect := []string{
 		"OperationSerializer",
@@ -1752,6 +1472,41 @@ func TestOpListFirewallPoliciesSRAOperationOrder(t *testing.T) {
 		},
 	})
 	_, err := svc.ListFirewallPolicies(context.Background(), nil)
+	if err != nil && !errors.Is(err, errTestReturnEarly) {
+		t.Fatalf("unexpected error: %v", err)
+	}
+
+	var actual, all []string
+	for _, step := range strings.Split(captured.String(), "\n") {
+		trimmed := strings.TrimSpace(step)
+		all = append(all, trimmed)
+		if slices.Contains(expect, trimmed) {
+			actual = append(actual, trimmed)
+		}
+	}
+
+	if !slices.Equal(expect, actual) {
+		t.Errorf("order mismatch:\nexpect: %v\nactual: %v\nall: %v", expect, actual, all)
+	}
+}
+func TestOpListFirewallPoliciesV2SRAOperationOrder(t *testing.T) {
+	expect := []string{
+		"OperationSerializer",
+		"Retry",
+		"ResolveAuthScheme",
+		"GetIdentity",
+		"ResolveEndpointV2",
+		"Signing",
+		"OperationDeserializer",
+	}
+
+	var captured middleware.Stack
+	svc := New(Options{
+		APIOptions: []func(*middleware.Stack) error{
+			captureMiddlewareStack(&captured),
+		},
+	})
+	_, err := svc.ListFirewallPoliciesV2(context.Background(), nil)
 	if err != nil && !errors.Is(err, errTestReturnEarly) {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -1874,7 +1629,7 @@ func TestOpListFlowOperationsSRAOperationOrder(t *testing.T) {
 		t.Errorf("order mismatch:\nexpect: %v\nactual: %v\nall: %v", expect, actual, all)
 	}
 }
-func TestOpListProxiesSRAOperationOrder(t *testing.T) {
+func TestOpListResourcesInContextStoreSRAOperationOrder(t *testing.T) {
 	expect := []string{
 		"OperationSerializer",
 		"Retry",
@@ -1891,77 +1646,7 @@ func TestOpListProxiesSRAOperationOrder(t *testing.T) {
 			captureMiddlewareStack(&captured),
 		},
 	})
-	_, err := svc.ListProxies(context.Background(), nil)
-	if err != nil && !errors.Is(err, errTestReturnEarly) {
-		t.Fatalf("unexpected error: %v", err)
-	}
-
-	var actual, all []string
-	for _, step := range strings.Split(captured.String(), "\n") {
-		trimmed := strings.TrimSpace(step)
-		all = append(all, trimmed)
-		if slices.Contains(expect, trimmed) {
-			actual = append(actual, trimmed)
-		}
-	}
-
-	if !slices.Equal(expect, actual) {
-		t.Errorf("order mismatch:\nexpect: %v\nactual: %v\nall: %v", expect, actual, all)
-	}
-}
-func TestOpListProxyConfigurationsSRAOperationOrder(t *testing.T) {
-	expect := []string{
-		"OperationSerializer",
-		"Retry",
-		"ResolveAuthScheme",
-		"GetIdentity",
-		"ResolveEndpointV2",
-		"Signing",
-		"OperationDeserializer",
-	}
-
-	var captured middleware.Stack
-	svc := New(Options{
-		APIOptions: []func(*middleware.Stack) error{
-			captureMiddlewareStack(&captured),
-		},
-	})
-	_, err := svc.ListProxyConfigurations(context.Background(), nil)
-	if err != nil && !errors.Is(err, errTestReturnEarly) {
-		t.Fatalf("unexpected error: %v", err)
-	}
-
-	var actual, all []string
-	for _, step := range strings.Split(captured.String(), "\n") {
-		trimmed := strings.TrimSpace(step)
-		all = append(all, trimmed)
-		if slices.Contains(expect, trimmed) {
-			actual = append(actual, trimmed)
-		}
-	}
-
-	if !slices.Equal(expect, actual) {
-		t.Errorf("order mismatch:\nexpect: %v\nactual: %v\nall: %v", expect, actual, all)
-	}
-}
-func TestOpListProxyRuleGroupsSRAOperationOrder(t *testing.T) {
-	expect := []string{
-		"OperationSerializer",
-		"Retry",
-		"ResolveAuthScheme",
-		"GetIdentity",
-		"ResolveEndpointV2",
-		"Signing",
-		"OperationDeserializer",
-	}
-
-	var captured middleware.Stack
-	svc := New(Options{
-		APIOptions: []func(*middleware.Stack) error{
-			captureMiddlewareStack(&captured),
-		},
-	})
-	_, err := svc.ListProxyRuleGroups(context.Background(), nil)
+	_, err := svc.ListResourcesInContextStore(context.Background(), nil)
 	if err != nil && !errors.Is(err, errTestReturnEarly) {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -2644,6 +2329,41 @@ func TestOpUpdateFirewallPolicyChangeProtectionSRAOperationOrder(t *testing.T) {
 		t.Errorf("order mismatch:\nexpect: %v\nactual: %v\nall: %v", expect, actual, all)
 	}
 }
+func TestOpUpdateFirewallPolicyV2SRAOperationOrder(t *testing.T) {
+	expect := []string{
+		"OperationSerializer",
+		"Retry",
+		"ResolveAuthScheme",
+		"GetIdentity",
+		"ResolveEndpointV2",
+		"Signing",
+		"OperationDeserializer",
+	}
+
+	var captured middleware.Stack
+	svc := New(Options{
+		APIOptions: []func(*middleware.Stack) error{
+			captureMiddlewareStack(&captured),
+		},
+	})
+	_, err := svc.UpdateFirewallPolicyV2(context.Background(), nil)
+	if err != nil && !errors.Is(err, errTestReturnEarly) {
+		t.Fatalf("unexpected error: %v", err)
+	}
+
+	var actual, all []string
+	for _, step := range strings.Split(captured.String(), "\n") {
+		trimmed := strings.TrimSpace(step)
+		all = append(all, trimmed)
+		if slices.Contains(expect, trimmed) {
+			actual = append(actual, trimmed)
+		}
+	}
+
+	if !slices.Equal(expect, actual) {
+		t.Errorf("order mismatch:\nexpect: %v\nactual: %v\nall: %v", expect, actual, all)
+	}
+}
 func TestOpUpdateLoggingConfigurationSRAOperationOrder(t *testing.T) {
 	expect := []string{
 		"OperationSerializer",
@@ -2662,181 +2382,6 @@ func TestOpUpdateLoggingConfigurationSRAOperationOrder(t *testing.T) {
 		},
 	})
 	_, err := svc.UpdateLoggingConfiguration(context.Background(), nil)
-	if err != nil && !errors.Is(err, errTestReturnEarly) {
-		t.Fatalf("unexpected error: %v", err)
-	}
-
-	var actual, all []string
-	for _, step := range strings.Split(captured.String(), "\n") {
-		trimmed := strings.TrimSpace(step)
-		all = append(all, trimmed)
-		if slices.Contains(expect, trimmed) {
-			actual = append(actual, trimmed)
-		}
-	}
-
-	if !slices.Equal(expect, actual) {
-		t.Errorf("order mismatch:\nexpect: %v\nactual: %v\nall: %v", expect, actual, all)
-	}
-}
-func TestOpUpdateProxySRAOperationOrder(t *testing.T) {
-	expect := []string{
-		"OperationSerializer",
-		"Retry",
-		"ResolveAuthScheme",
-		"GetIdentity",
-		"ResolveEndpointV2",
-		"Signing",
-		"OperationDeserializer",
-	}
-
-	var captured middleware.Stack
-	svc := New(Options{
-		APIOptions: []func(*middleware.Stack) error{
-			captureMiddlewareStack(&captured),
-		},
-	})
-	_, err := svc.UpdateProxy(context.Background(), nil)
-	if err != nil && !errors.Is(err, errTestReturnEarly) {
-		t.Fatalf("unexpected error: %v", err)
-	}
-
-	var actual, all []string
-	for _, step := range strings.Split(captured.String(), "\n") {
-		trimmed := strings.TrimSpace(step)
-		all = append(all, trimmed)
-		if slices.Contains(expect, trimmed) {
-			actual = append(actual, trimmed)
-		}
-	}
-
-	if !slices.Equal(expect, actual) {
-		t.Errorf("order mismatch:\nexpect: %v\nactual: %v\nall: %v", expect, actual, all)
-	}
-}
-func TestOpUpdateProxyConfigurationSRAOperationOrder(t *testing.T) {
-	expect := []string{
-		"OperationSerializer",
-		"Retry",
-		"ResolveAuthScheme",
-		"GetIdentity",
-		"ResolveEndpointV2",
-		"Signing",
-		"OperationDeserializer",
-	}
-
-	var captured middleware.Stack
-	svc := New(Options{
-		APIOptions: []func(*middleware.Stack) error{
-			captureMiddlewareStack(&captured),
-		},
-	})
-	_, err := svc.UpdateProxyConfiguration(context.Background(), nil)
-	if err != nil && !errors.Is(err, errTestReturnEarly) {
-		t.Fatalf("unexpected error: %v", err)
-	}
-
-	var actual, all []string
-	for _, step := range strings.Split(captured.String(), "\n") {
-		trimmed := strings.TrimSpace(step)
-		all = append(all, trimmed)
-		if slices.Contains(expect, trimmed) {
-			actual = append(actual, trimmed)
-		}
-	}
-
-	if !slices.Equal(expect, actual) {
-		t.Errorf("order mismatch:\nexpect: %v\nactual: %v\nall: %v", expect, actual, all)
-	}
-}
-func TestOpUpdateProxyRuleSRAOperationOrder(t *testing.T) {
-	expect := []string{
-		"OperationSerializer",
-		"Retry",
-		"ResolveAuthScheme",
-		"GetIdentity",
-		"ResolveEndpointV2",
-		"Signing",
-		"OperationDeserializer",
-	}
-
-	var captured middleware.Stack
-	svc := New(Options{
-		APIOptions: []func(*middleware.Stack) error{
-			captureMiddlewareStack(&captured),
-		},
-	})
-	_, err := svc.UpdateProxyRule(context.Background(), nil)
-	if err != nil && !errors.Is(err, errTestReturnEarly) {
-		t.Fatalf("unexpected error: %v", err)
-	}
-
-	var actual, all []string
-	for _, step := range strings.Split(captured.String(), "\n") {
-		trimmed := strings.TrimSpace(step)
-		all = append(all, trimmed)
-		if slices.Contains(expect, trimmed) {
-			actual = append(actual, trimmed)
-		}
-	}
-
-	if !slices.Equal(expect, actual) {
-		t.Errorf("order mismatch:\nexpect: %v\nactual: %v\nall: %v", expect, actual, all)
-	}
-}
-func TestOpUpdateProxyRuleGroupPrioritiesSRAOperationOrder(t *testing.T) {
-	expect := []string{
-		"OperationSerializer",
-		"Retry",
-		"ResolveAuthScheme",
-		"GetIdentity",
-		"ResolveEndpointV2",
-		"Signing",
-		"OperationDeserializer",
-	}
-
-	var captured middleware.Stack
-	svc := New(Options{
-		APIOptions: []func(*middleware.Stack) error{
-			captureMiddlewareStack(&captured),
-		},
-	})
-	_, err := svc.UpdateProxyRuleGroupPriorities(context.Background(), nil)
-	if err != nil && !errors.Is(err, errTestReturnEarly) {
-		t.Fatalf("unexpected error: %v", err)
-	}
-
-	var actual, all []string
-	for _, step := range strings.Split(captured.String(), "\n") {
-		trimmed := strings.TrimSpace(step)
-		all = append(all, trimmed)
-		if slices.Contains(expect, trimmed) {
-			actual = append(actual, trimmed)
-		}
-	}
-
-	if !slices.Equal(expect, actual) {
-		t.Errorf("order mismatch:\nexpect: %v\nactual: %v\nall: %v", expect, actual, all)
-	}
-}
-func TestOpUpdateProxyRulePrioritiesSRAOperationOrder(t *testing.T) {
-	expect := []string{
-		"OperationSerializer",
-		"Retry",
-		"ResolveAuthScheme",
-		"GetIdentity",
-		"ResolveEndpointV2",
-		"Signing",
-		"OperationDeserializer",
-	}
-
-	var captured middleware.Stack
-	svc := New(Options{
-		APIOptions: []func(*middleware.Stack) error{
-			captureMiddlewareStack(&captured),
-		},
-	})
-	_, err := svc.UpdateProxyRulePriorities(context.Background(), nil)
 	if err != nil && !errors.Is(err, errTestReturnEarly) {
 		t.Fatalf("unexpected error: %v", err)
 	}

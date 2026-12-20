@@ -15,7 +15,7 @@ import (
 	smithycbor "github.com/aws/smithy-go/encoding/cbor"
 	"github.com/aws/smithy-go/ptr"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
-	"github.com/aws/smithy-go/transport/http/protocol/awsjson"
+	"github.com/aws/smithy-go/transport/http/protocol/rpcv2"
 	"io"
 	"io/fs"
 	"net/http"
@@ -141,6 +141,28 @@ func serdeRespXMLErrorEnvelope(body []byte, code string) []byte {
 	}
 	return []byte("<ErrorResponse><Error><Code>" + code + "</Code>" + inner + "</Error></ErrorResponse>")
 }
+func TestUpdateResponseSnapshot_AcceptAgreementApproval(t *testing.T) {
+	want := &AcceptAgreementApprovalOutput{}
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
+	opSchema := smithy.NewOperationSchema(schemas.AcceptAgreementApproval, schemas.AcceptAgreementApprovalOutput, schemas.AcceptAgreementApprovalOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("AcceptAgreementApproval.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_AcceptAgreementCancellationRequest(t *testing.T) {
 	want := &AcceptAgreementCancellationRequestOutput{
 		AgreementId:                    ptr.String("__AgreementId__"),
@@ -151,7 +173,7 @@ func TestUpdateResponseSnapshot_AcceptAgreementCancellationRequest(t *testing.T)
 		CreatedAt:                      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		UpdatedAt:                      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
-	proto := awsjson.New10(schemas.AWSMPCommerceService_v20200301)
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
 	opSchema := smithy.NewOperationSchema(schemas.AcceptAgreementCancellationRequest, schemas.AcceptAgreementCancellationRequestOutput, schemas.AcceptAgreementCancellationRequestOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -183,7 +205,7 @@ func TestUpdateResponseSnapshot_AcceptAgreementPaymentRequest(t *testing.T) {
 		CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
-	proto := awsjson.New10(schemas.AWSMPCommerceService_v20200301)
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
 	opSchema := smithy.NewOperationSchema(schemas.AcceptAgreementPaymentRequest, schemas.AcceptAgreementPaymentRequestOutput, schemas.AcceptAgreementPaymentRequestOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -207,7 +229,7 @@ func TestUpdateResponseSnapshot_AcceptAgreementRequest(t *testing.T) {
 	want := &AcceptAgreementRequestOutput{
 		AgreementId: ptr.String("__AgreementId__"),
 	}
-	proto := awsjson.New10(schemas.AWSMPCommerceService_v20200301)
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
 	opSchema := smithy.NewOperationSchema(schemas.AcceptAgreementRequest, schemas.AcceptAgreementRequestOutput, schemas.AcceptAgreementRequestOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -252,7 +274,7 @@ func TestUpdateResponseSnapshot_BatchCreateBillingAdjustmentRequest(t *testing.T
 			},
 		},
 	}
-	proto := awsjson.New10(schemas.AWSMPCommerceService_v20200301)
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
 	opSchema := smithy.NewOperationSchema(schemas.BatchCreateBillingAdjustmentRequest, schemas.BatchCreateBillingAdjustmentRequestOutput, schemas.BatchCreateBillingAdjustmentRequestOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -274,7 +296,7 @@ func TestUpdateResponseSnapshot_BatchCreateBillingAdjustmentRequest(t *testing.T
 
 func TestUpdateResponseSnapshot_CancelAgreement(t *testing.T) {
 	want := &CancelAgreementOutput{}
-	proto := awsjson.New10(schemas.AWSMPCommerceService_v20200301)
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
 	opSchema := smithy.NewOperationSchema(schemas.CancelAgreement, schemas.CancelAgreementOutput, schemas.CancelAgreementOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -305,7 +327,7 @@ func TestUpdateResponseSnapshot_CancelAgreementCancellationRequest(t *testing.T)
 		CreatedAt:                      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		UpdatedAt:                      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
-	proto := awsjson.New10(schemas.AWSMPCommerceService_v20200301)
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
 	opSchema := smithy.NewOperationSchema(schemas.CancelAgreementCancellationRequest, schemas.CancelAgreementCancellationRequestOutput, schemas.CancelAgreementCancellationRequestOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -337,7 +359,7 @@ func TestUpdateResponseSnapshot_CancelAgreementPaymentRequest(t *testing.T) {
 		CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
-	proto := awsjson.New10(schemas.AWSMPCommerceService_v20200301)
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
 	opSchema := smithy.NewOperationSchema(schemas.CancelAgreementPaymentRequest, schemas.CancelAgreementPaymentRequestOutput, schemas.CancelAgreementPaymentRequestOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -357,9 +379,32 @@ func TestUpdateResponseSnapshot_CancelAgreementPaymentRequest(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_CancelAgreementRequest(t *testing.T) {
+	want := &CancelAgreementRequestOutput{}
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
+	opSchema := smithy.NewOperationSchema(schemas.CancelAgreementRequest, schemas.CancelAgreementRequestOutput, schemas.CancelAgreementRequestOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CancelAgreementRequest.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_CreateAgreementRequest(t *testing.T) {
 	want := &CreateAgreementRequestOutput{
 		AgreementRequestId: ptr.String("__AgreementRequestId__"),
+		AgreementType:      ptr.String("__AgreementType__"),
 		ChargeSummary: &types.ChargeSummary{
 			CurrencyCode:              ptr.String("__CurrencyCode__"),
 			NewAgreementValue:         ptr.String("__NewAgreementValue__"),
@@ -386,6 +431,7 @@ func TestUpdateResponseSnapshot_CreateAgreementRequest(t *testing.T) {
 						},
 						TotalAmount: ptr.String("__TotalAmount__"),
 					},
+					PurchaseOrderReference: ptr.String("__PurchaseOrderReference__"),
 				},
 				{
 					Id:             ptr.String("__Id__"),
@@ -408,6 +454,7 @@ func TestUpdateResponseSnapshot_CreateAgreementRequest(t *testing.T) {
 						},
 						TotalAmount: ptr.String("__TotalAmount__"),
 					},
+					PurchaseOrderReference: ptr.String("__PurchaseOrderReference__"),
 				},
 			},
 			EstimatedTaxes: &types.EstimatedTaxes{
@@ -446,8 +493,11 @@ func TestUpdateResponseSnapshot_CreateAgreementRequest(t *testing.T) {
 				BranchName: ptr.String("__BranchName__"),
 			},
 		},
+		Status:              types.AgreementRequestStatus("DRAFT"),
+		ApprovalRequirement: types.ApprovalRequirement("REQUIRED"),
+		CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
-	proto := awsjson.New10(schemas.AWSMPCommerceService_v20200301)
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
 	opSchema := smithy.NewOperationSchema(schemas.CreateAgreementRequest, schemas.CreateAgreementRequestOutput, schemas.CreateAgreementRequestOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -495,8 +545,9 @@ func TestUpdateResponseSnapshot_DescribeAgreement(t *testing.T) {
 					Type: ptr.String("__Type__"),
 				},
 			},
-			OfferId:    ptr.String("__OfferId__"),
-			OfferSetId: ptr.String("__OfferSetId__"),
+			OfferId:          ptr.String("__OfferId__"),
+			OfferSetId:       ptr.String("__OfferSetId__"),
+			PrincipalOfferId: ptr.String("__PrincipalOfferId__"),
 		},
 		Status:             types.AgreementStatus("ACTIVE"),
 		InitialAgreementId: ptr.String("__InitialAgreementId__"),
@@ -507,8 +558,11 @@ func TestUpdateResponseSnapshot_DescribeAgreement(t *testing.T) {
 				OfferId: ptr.String("__OfferId__"),
 			},
 		},
+		FreeTrialSummary: &types.FreeTrialSummary{
+			TrialEndTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
 	}
-	proto := awsjson.New10(schemas.AWSMPCommerceService_v20200301)
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeAgreement, schemas.DescribeAgreementOutput, schemas.DescribeAgreementOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -528,6 +582,295 @@ func TestUpdateResponseSnapshot_DescribeAgreement(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_GetAgreementApproval(t *testing.T) {
+	want := &GetAgreementApprovalOutput{
+		BuyerAgreementApproval: &types.BuyerAgreementApproval{
+			ApprovalType:        types.AgreementApprovalType("BUYER_AGREEMENT_APPROVAL"),
+			AgreementApprovalId: ptr.String("__AgreementApprovalId__"),
+			Name:                ptr.String("__Name__"),
+			AgreementRequestId:  ptr.String("__AgreementRequestId__"),
+			Status:              types.AgreementApprovalStatus("PENDING_APPROVAL"),
+			Requester: &types.AgreementApprovalRequester{
+				AccountId: ptr.String("__AccountId__"),
+			},
+			CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			StartedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			ExpiresAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			ApprovalNeededBy: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Levels: []types.BuyerAgreementApprovalLevel{
+				{
+					Name: ptr.String("__Name__"),
+					Groups: []types.BuyerAgreementApprovalGroup{
+						{
+							ApprovalCriteria: &types.BuyerAgreementApprovalCriteria{
+								RequiredApprovalCount: ptr.Int32(1),
+							},
+							Approvers: []types.ApproverOutcome{
+								&types.ApproverOutcomeMemberEmailApproverOutcome{
+									Value: types.EmailApproverOutcome{
+										Note:              ptr.String("__Note__"),
+										Status:            types.ApproverOutcomeStatus("QUEUED"),
+										UpdatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+										ApproverOutcomeId: ptr.String("__ApproverOutcomeId__"),
+										EmailAddress:      ptr.String("__EmailAddress__"),
+										Name:              ptr.String("__Name__"),
+										PurchaseOrders: []types.AgreementApprovalPurchaseOrder{
+											{
+												ChargeId:               ptr.String("__ChargeId__"),
+												PurchaseOrderReference: ptr.String("__PurchaseOrderReference__"),
+											},
+											{
+												ChargeId:               ptr.String("__ChargeId__"),
+												PurchaseOrderReference: ptr.String("__PurchaseOrderReference__"),
+											},
+										},
+										OverriddenBy: &types.CallerIdentity{
+											PrincipalArn: ptr.String("__PrincipalArn__"),
+										},
+									},
+								},
+								&types.ApproverOutcomeMemberEmailApproverOutcome{
+									Value: types.EmailApproverOutcome{
+										Note:              ptr.String("__Note__"),
+										Status:            types.ApproverOutcomeStatus("QUEUED"),
+										UpdatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+										ApproverOutcomeId: ptr.String("__ApproverOutcomeId__"),
+										EmailAddress:      ptr.String("__EmailAddress__"),
+										Name:              ptr.String("__Name__"),
+										PurchaseOrders: []types.AgreementApprovalPurchaseOrder{
+											{
+												ChargeId:               ptr.String("__ChargeId__"),
+												PurchaseOrderReference: ptr.String("__PurchaseOrderReference__"),
+											},
+											{
+												ChargeId:               ptr.String("__ChargeId__"),
+												PurchaseOrderReference: ptr.String("__PurchaseOrderReference__"),
+											},
+										},
+										OverriddenBy: &types.CallerIdentity{
+											PrincipalArn: ptr.String("__PrincipalArn__"),
+										},
+									},
+								},
+							},
+						},
+						{
+							ApprovalCriteria: &types.BuyerAgreementApprovalCriteria{
+								RequiredApprovalCount: ptr.Int32(1),
+							},
+							Approvers: []types.ApproverOutcome{
+								&types.ApproverOutcomeMemberEmailApproverOutcome{
+									Value: types.EmailApproverOutcome{
+										Note:              ptr.String("__Note__"),
+										Status:            types.ApproverOutcomeStatus("QUEUED"),
+										UpdatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+										ApproverOutcomeId: ptr.String("__ApproverOutcomeId__"),
+										EmailAddress:      ptr.String("__EmailAddress__"),
+										Name:              ptr.String("__Name__"),
+										PurchaseOrders: []types.AgreementApprovalPurchaseOrder{
+											{
+												ChargeId:               ptr.String("__ChargeId__"),
+												PurchaseOrderReference: ptr.String("__PurchaseOrderReference__"),
+											},
+											{
+												ChargeId:               ptr.String("__ChargeId__"),
+												PurchaseOrderReference: ptr.String("__PurchaseOrderReference__"),
+											},
+										},
+										OverriddenBy: &types.CallerIdentity{
+											PrincipalArn: ptr.String("__PrincipalArn__"),
+										},
+									},
+								},
+								&types.ApproverOutcomeMemberEmailApproverOutcome{
+									Value: types.EmailApproverOutcome{
+										Note:              ptr.String("__Note__"),
+										Status:            types.ApproverOutcomeStatus("QUEUED"),
+										UpdatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+										ApproverOutcomeId: ptr.String("__ApproverOutcomeId__"),
+										EmailAddress:      ptr.String("__EmailAddress__"),
+										Name:              ptr.String("__Name__"),
+										PurchaseOrders: []types.AgreementApprovalPurchaseOrder{
+											{
+												ChargeId:               ptr.String("__ChargeId__"),
+												PurchaseOrderReference: ptr.String("__PurchaseOrderReference__"),
+											},
+											{
+												ChargeId:               ptr.String("__ChargeId__"),
+												PurchaseOrderReference: ptr.String("__PurchaseOrderReference__"),
+											},
+										},
+										OverriddenBy: &types.CallerIdentity{
+											PrincipalArn: ptr.String("__PrincipalArn__"),
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+				{
+					Name: ptr.String("__Name__"),
+					Groups: []types.BuyerAgreementApprovalGroup{
+						{
+							ApprovalCriteria: &types.BuyerAgreementApprovalCriteria{
+								RequiredApprovalCount: ptr.Int32(1),
+							},
+							Approvers: []types.ApproverOutcome{
+								&types.ApproverOutcomeMemberEmailApproverOutcome{
+									Value: types.EmailApproverOutcome{
+										Note:              ptr.String("__Note__"),
+										Status:            types.ApproverOutcomeStatus("QUEUED"),
+										UpdatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+										ApproverOutcomeId: ptr.String("__ApproverOutcomeId__"),
+										EmailAddress:      ptr.String("__EmailAddress__"),
+										Name:              ptr.String("__Name__"),
+										PurchaseOrders: []types.AgreementApprovalPurchaseOrder{
+											{
+												ChargeId:               ptr.String("__ChargeId__"),
+												PurchaseOrderReference: ptr.String("__PurchaseOrderReference__"),
+											},
+											{
+												ChargeId:               ptr.String("__ChargeId__"),
+												PurchaseOrderReference: ptr.String("__PurchaseOrderReference__"),
+											},
+										},
+										OverriddenBy: &types.CallerIdentity{
+											PrincipalArn: ptr.String("__PrincipalArn__"),
+										},
+									},
+								},
+								&types.ApproverOutcomeMemberEmailApproverOutcome{
+									Value: types.EmailApproverOutcome{
+										Note:              ptr.String("__Note__"),
+										Status:            types.ApproverOutcomeStatus("QUEUED"),
+										UpdatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+										ApproverOutcomeId: ptr.String("__ApproverOutcomeId__"),
+										EmailAddress:      ptr.String("__EmailAddress__"),
+										Name:              ptr.String("__Name__"),
+										PurchaseOrders: []types.AgreementApprovalPurchaseOrder{
+											{
+												ChargeId:               ptr.String("__ChargeId__"),
+												PurchaseOrderReference: ptr.String("__PurchaseOrderReference__"),
+											},
+											{
+												ChargeId:               ptr.String("__ChargeId__"),
+												PurchaseOrderReference: ptr.String("__PurchaseOrderReference__"),
+											},
+										},
+										OverriddenBy: &types.CallerIdentity{
+											PrincipalArn: ptr.String("__PrincipalArn__"),
+										},
+									},
+								},
+							},
+						},
+						{
+							ApprovalCriteria: &types.BuyerAgreementApprovalCriteria{
+								RequiredApprovalCount: ptr.Int32(1),
+							},
+							Approvers: []types.ApproverOutcome{
+								&types.ApproverOutcomeMemberEmailApproverOutcome{
+									Value: types.EmailApproverOutcome{
+										Note:              ptr.String("__Note__"),
+										Status:            types.ApproverOutcomeStatus("QUEUED"),
+										UpdatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+										ApproverOutcomeId: ptr.String("__ApproverOutcomeId__"),
+										EmailAddress:      ptr.String("__EmailAddress__"),
+										Name:              ptr.String("__Name__"),
+										PurchaseOrders: []types.AgreementApprovalPurchaseOrder{
+											{
+												ChargeId:               ptr.String("__ChargeId__"),
+												PurchaseOrderReference: ptr.String("__PurchaseOrderReference__"),
+											},
+											{
+												ChargeId:               ptr.String("__ChargeId__"),
+												PurchaseOrderReference: ptr.String("__PurchaseOrderReference__"),
+											},
+										},
+										OverriddenBy: &types.CallerIdentity{
+											PrincipalArn: ptr.String("__PrincipalArn__"),
+										},
+									},
+								},
+								&types.ApproverOutcomeMemberEmailApproverOutcome{
+									Value: types.EmailApproverOutcome{
+										Note:              ptr.String("__Note__"),
+										Status:            types.ApproverOutcomeStatus("QUEUED"),
+										UpdatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+										ApproverOutcomeId: ptr.String("__ApproverOutcomeId__"),
+										EmailAddress:      ptr.String("__EmailAddress__"),
+										Name:              ptr.String("__Name__"),
+										PurchaseOrders: []types.AgreementApprovalPurchaseOrder{
+											{
+												ChargeId:               ptr.String("__ChargeId__"),
+												PurchaseOrderReference: ptr.String("__PurchaseOrderReference__"),
+											},
+											{
+												ChargeId:               ptr.String("__ChargeId__"),
+												PurchaseOrderReference: ptr.String("__PurchaseOrderReference__"),
+											},
+										},
+										OverriddenBy: &types.CallerIdentity{
+											PrincipalArn: ptr.String("__PrincipalArn__"),
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+			PlanInput: &types.BuyerAgreementApprovalPlanInput{
+				PlanReference: ptr.String("__PlanReference__"),
+				RequesterNote: ptr.String("__RequesterNote__"),
+			},
+			Proposer: &types.AgreementApprovalProposer{
+				AccountId: ptr.String("__AccountId__"),
+				LegalName: ptr.String("__LegalName__"),
+			},
+			ProposalSummary: &types.AgreementApprovalProposalSummary{
+				OfferId:    ptr.String("__OfferId__"),
+				OfferSetId: ptr.String("__OfferSetId__"),
+				Resources: []types.AgreementApprovalResource{
+					{
+						Id:            ptr.String("__Id__"),
+						Type:          ptr.String("__Type__"),
+						Name:          ptr.String("__Name__"),
+						DeployedOnAws: ptr.String("__DeployedOnAws__"),
+					},
+					{
+						Id:            ptr.String("__Id__"),
+						Type:          ptr.String("__Type__"),
+						Name:          ptr.String("__Name__"),
+						DeployedOnAws: ptr.String("__DeployedOnAws__"),
+					},
+				},
+				VisibilityScope: types.OfferVisibilityScope("PUBLIC"),
+			},
+		},
+	}
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
+	opSchema := smithy.NewOperationSchema(schemas.GetAgreementApproval, schemas.GetAgreementApprovalOutput, schemas.GetAgreementApprovalOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetAgreementApproval.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_GetAgreementCancellationRequest(t *testing.T) {
 	want := &GetAgreementCancellationRequestOutput{
 		AgreementCancellationRequestId: ptr.String("__AgreementCancellationRequestId__"),
@@ -539,7 +882,7 @@ func TestUpdateResponseSnapshot_GetAgreementCancellationRequest(t *testing.T) {
 		CreatedAt:                      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		UpdatedAt:                      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
-	proto := awsjson.New10(schemas.AWSMPCommerceService_v20200301)
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
 	opSchema := smithy.NewOperationSchema(schemas.GetAgreementCancellationRequest, schemas.GetAgreementCancellationRequestOutput, schemas.GetAgreementCancellationRequestOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -555,6 +898,36 @@ func TestUpdateResponseSnapshot_GetAgreementCancellationRequest(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("GetAgreementCancellationRequest.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetAgreementContacts(t *testing.T) {
+	want := &GetAgreementContactsOutput{
+		AcceptorContact: &types.AcceptorContact{
+			FirstName:    ptr.String("__FirstName__"),
+			LastName:     ptr.String("__LastName__"),
+			EmailAddress: ptr.String("__EmailAddress__"),
+			CompanyName:  ptr.String("__CompanyName__"),
+			CountryCode:  ptr.String("__CountryCode__"),
+		},
+	}
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
+	opSchema := smithy.NewOperationSchema(schemas.GetAgreementContacts, schemas.GetAgreementContactsOutput, schemas.GetAgreementContactsOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetAgreementContacts.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -587,7 +960,7 @@ func TestUpdateResponseSnapshot_GetAgreementEntitlements(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New10(schemas.AWSMPCommerceService_v20200301)
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
 	opSchema := smithy.NewOperationSchema(schemas.GetAgreementEntitlements, schemas.GetAgreementEntitlementsOutput, schemas.GetAgreementEntitlementsOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -609,19 +982,21 @@ func TestUpdateResponseSnapshot_GetAgreementEntitlements(t *testing.T) {
 
 func TestUpdateResponseSnapshot_GetAgreementPaymentRequest(t *testing.T) {
 	want := &GetAgreementPaymentRequestOutput{
-		PaymentRequestId: ptr.String("__PaymentRequestId__"),
-		AgreementId:      ptr.String("__AgreementId__"),
-		Status:           types.PaymentRequestStatus("VALIDATING"),
-		StatusMessage:    ptr.String("__StatusMessage__"),
-		Name:             ptr.String("__Name__"),
-		Description:      ptr.String("__Description__"),
-		ChargeId:         ptr.String("__ChargeId__"),
-		ChargeAmount:     ptr.String("__ChargeAmount__"),
-		CurrencyCode:     ptr.String("__CurrencyCode__"),
-		CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		PaymentRequestId:   ptr.String("__PaymentRequestId__"),
+		AgreementId:        ptr.String("__AgreementId__"),
+		Status:             types.PaymentRequestStatus("VALIDATING"),
+		StatusMessage:      ptr.String("__StatusMessage__"),
+		Name:               ptr.String("__Name__"),
+		Description:        ptr.String("__Description__"),
+		InvoiceDescription: ptr.String("__InvoiceDescription__"),
+		ChargeId:           ptr.String("__ChargeId__"),
+		ChargeAmount:       ptr.String("__ChargeAmount__"),
+		CurrencyCode:       ptr.String("__CurrencyCode__"),
+		InvoiceId:          ptr.String("__InvoiceId__"),
+		CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
-	proto := awsjson.New10(schemas.AWSMPCommerceService_v20200301)
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
 	opSchema := smithy.NewOperationSchema(schemas.GetAgreementPaymentRequest, schemas.GetAgreementPaymentRequestOutput, schemas.GetAgreementPaymentRequestOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -637,6 +1012,442 @@ func TestUpdateResponseSnapshot_GetAgreementPaymentRequest(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("GetAgreementPaymentRequest.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetAgreementRequest(t *testing.T) {
+	want := &GetAgreementRequestOutput{
+		AgreementRequestId:  ptr.String("__AgreementRequestId__"),
+		AgreementType:       ptr.String("__AgreementType__"),
+		Status:              types.AgreementRequestStatus("DRAFT"),
+		ApprovalRequirement: types.ApprovalRequirement("REQUIRED"),
+		AgreementId:         ptr.String("__AgreementId__"),
+		Intent:              types.Intent("NEW"),
+		CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ChargeSummary: &types.ChargeSummary{
+			CurrencyCode:              ptr.String("__CurrencyCode__"),
+			NewAgreementValue:         ptr.String("__NewAgreementValue__"),
+			NewAgreementValueAfterTax: ptr.String("__NewAgreementValueAfterTax__"),
+			ExpectedCharges: []types.ExpectedCharge{
+				{
+					Id:             ptr.String("__Id__"),
+					Time:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Amount:         ptr.String("__Amount__"),
+					AmountAfterTax: ptr.String("__AmountAfterTax__"),
+					Timing:         types.Timing("ON_ACCEPTANCE"),
+					EstimatedTaxes: &types.EstimatedTaxes{
+						Breakdown: []types.TaxBreakdownItem{
+							{
+								Amount: ptr.String("__Amount__"),
+								Rate:   ptr.String("__Rate__"),
+								Type:   ptr.String("__Type__"),
+							},
+							{
+								Amount: ptr.String("__Amount__"),
+								Rate:   ptr.String("__Rate__"),
+								Type:   ptr.String("__Type__"),
+							},
+						},
+						TotalAmount: ptr.String("__TotalAmount__"),
+					},
+					PurchaseOrderReference: ptr.String("__PurchaseOrderReference__"),
+				},
+				{
+					Id:             ptr.String("__Id__"),
+					Time:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Amount:         ptr.String("__Amount__"),
+					AmountAfterTax: ptr.String("__AmountAfterTax__"),
+					Timing:         types.Timing("ON_ACCEPTANCE"),
+					EstimatedTaxes: &types.EstimatedTaxes{
+						Breakdown: []types.TaxBreakdownItem{
+							{
+								Amount: ptr.String("__Amount__"),
+								Rate:   ptr.String("__Rate__"),
+								Type:   ptr.String("__Type__"),
+							},
+							{
+								Amount: ptr.String("__Amount__"),
+								Rate:   ptr.String("__Rate__"),
+								Type:   ptr.String("__Type__"),
+							},
+						},
+						TotalAmount: ptr.String("__TotalAmount__"),
+					},
+					PurchaseOrderReference: ptr.String("__PurchaseOrderReference__"),
+				},
+			},
+			EstimatedTaxes: &types.EstimatedTaxes{
+				Breakdown: []types.TaxBreakdownItem{
+					{
+						Amount: ptr.String("__Amount__"),
+						Rate:   ptr.String("__Rate__"),
+						Type:   ptr.String("__Type__"),
+					},
+					{
+						Amount: ptr.String("__Amount__"),
+						Rate:   ptr.String("__Rate__"),
+						Type:   ptr.String("__Type__"),
+					},
+				},
+				TotalAmount: ptr.String("__TotalAmount__"),
+			},
+			ItemizedCharges: []types.ItemizedCharge{
+				{
+					DimensionKey:            ptr.String("__DimensionKey__"),
+					NewQuantity:             ptr.Int32(1),
+					OldQuantity:             ptr.Int32(1),
+					ChargeReference:         ptr.String("__ChargeReference__"),
+					IncrementalChargeAmount: ptr.String("__IncrementalChargeAmount__"),
+				},
+				{
+					DimensionKey:            ptr.String("__DimensionKey__"),
+					NewQuantity:             ptr.Int32(1),
+					OldQuantity:             ptr.Int32(1),
+					ChargeReference:         ptr.String("__ChargeReference__"),
+					IncrementalChargeAmount: ptr.String("__IncrementalChargeAmount__"),
+				},
+			},
+			InvoicingEntity: &types.InvoicingEntity{
+				LegalName:  ptr.String("__LegalName__"),
+				BranchName: ptr.String("__BranchName__"),
+			},
+		},
+		Proposer: &types.Proposer{
+			AccountId: ptr.String("__AccountId__"),
+		},
+		ProposalSummary: &types.ProposalSummary{
+			Resources: []types.Resource{
+				{
+					Id:   ptr.String("__Id__"),
+					Type: ptr.String("__Type__"),
+				},
+				{
+					Id:   ptr.String("__Id__"),
+					Type: ptr.String("__Type__"),
+				},
+			},
+			OfferId:          ptr.String("__OfferId__"),
+			OfferSetId:       ptr.String("__OfferSetId__"),
+			PrincipalOfferId: ptr.String("__PrincipalOfferId__"),
+		},
+	}
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
+	opSchema := smithy.NewOperationSchema(schemas.GetAgreementRequest, schemas.GetAgreementRequestOutput, schemas.GetAgreementRequestOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetAgreementRequest.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetAgreementRequestApprovalPlans(t *testing.T) {
+	want := &GetAgreementRequestApprovalPlansOutput{
+		Items: []types.AgreementApprovalPlan{
+			&types.AgreementApprovalPlanMemberBuyerAgreementApprovalPlan{
+				Value: types.BuyerAgreementApprovalPlan{
+					PlanReference: ptr.String("__PlanReference__"),
+					Name:          ptr.String("__Name__"),
+					Levels: []types.BuyerAgreementApprovalPlanLevel{
+						{
+							Name: ptr.String("__Name__"),
+							Groups: []types.BuyerAgreementApprovalPlanGroup{
+								{
+									ApprovalCriteria: &types.BuyerAgreementApprovalCriteria{
+										RequiredApprovalCount: ptr.Int32(1),
+									},
+									Approvers: []types.Approver{
+										&types.ApproverMemberEmailApprover{
+											Value: types.EmailApprover{
+												EmailAddress: ptr.String("__EmailAddress__"),
+												Name:         ptr.String("__Name__"),
+											},
+										},
+										&types.ApproverMemberEmailApprover{
+											Value: types.EmailApprover{
+												EmailAddress: ptr.String("__EmailAddress__"),
+												Name:         ptr.String("__Name__"),
+											},
+										},
+									},
+								},
+								{
+									ApprovalCriteria: &types.BuyerAgreementApprovalCriteria{
+										RequiredApprovalCount: ptr.Int32(1),
+									},
+									Approvers: []types.Approver{
+										&types.ApproverMemberEmailApprover{
+											Value: types.EmailApprover{
+												EmailAddress: ptr.String("__EmailAddress__"),
+												Name:         ptr.String("__Name__"),
+											},
+										},
+										&types.ApproverMemberEmailApprover{
+											Value: types.EmailApprover{
+												EmailAddress: ptr.String("__EmailAddress__"),
+												Name:         ptr.String("__Name__"),
+											},
+										},
+									},
+								},
+							},
+						},
+						{
+							Name: ptr.String("__Name__"),
+							Groups: []types.BuyerAgreementApprovalPlanGroup{
+								{
+									ApprovalCriteria: &types.BuyerAgreementApprovalCriteria{
+										RequiredApprovalCount: ptr.Int32(1),
+									},
+									Approvers: []types.Approver{
+										&types.ApproverMemberEmailApprover{
+											Value: types.EmailApprover{
+												EmailAddress: ptr.String("__EmailAddress__"),
+												Name:         ptr.String("__Name__"),
+											},
+										},
+										&types.ApproverMemberEmailApprover{
+											Value: types.EmailApprover{
+												EmailAddress: ptr.String("__EmailAddress__"),
+												Name:         ptr.String("__Name__"),
+											},
+										},
+									},
+								},
+								{
+									ApprovalCriteria: &types.BuyerAgreementApprovalCriteria{
+										RequiredApprovalCount: ptr.Int32(1),
+									},
+									Approvers: []types.Approver{
+										&types.ApproverMemberEmailApprover{
+											Value: types.EmailApprover{
+												EmailAddress: ptr.String("__EmailAddress__"),
+												Name:         ptr.String("__Name__"),
+											},
+										},
+										&types.ApproverMemberEmailApprover{
+											Value: types.EmailApprover{
+												EmailAddress: ptr.String("__EmailAddress__"),
+												Name:         ptr.String("__Name__"),
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+					PolicySource: &types.BuyerAgreementApprovalPolicySource{
+						ApprovalPolicyId:       ptr.String("__ApprovalPolicyId__"),
+						ApprovalPolicyRevision: ptr.Int64(1),
+						MatchedRules: []types.BuyerAgreementApprovalPolicyRule{
+							{
+								Name: ptr.String("__Name__"),
+							},
+							{
+								Name: ptr.String("__Name__"),
+							},
+						},
+					},
+				},
+			},
+			&types.AgreementApprovalPlanMemberBuyerAgreementApprovalPlan{
+				Value: types.BuyerAgreementApprovalPlan{
+					PlanReference: ptr.String("__PlanReference__"),
+					Name:          ptr.String("__Name__"),
+					Levels: []types.BuyerAgreementApprovalPlanLevel{
+						{
+							Name: ptr.String("__Name__"),
+							Groups: []types.BuyerAgreementApprovalPlanGroup{
+								{
+									ApprovalCriteria: &types.BuyerAgreementApprovalCriteria{
+										RequiredApprovalCount: ptr.Int32(1),
+									},
+									Approvers: []types.Approver{
+										&types.ApproverMemberEmailApprover{
+											Value: types.EmailApprover{
+												EmailAddress: ptr.String("__EmailAddress__"),
+												Name:         ptr.String("__Name__"),
+											},
+										},
+										&types.ApproverMemberEmailApprover{
+											Value: types.EmailApprover{
+												EmailAddress: ptr.String("__EmailAddress__"),
+												Name:         ptr.String("__Name__"),
+											},
+										},
+									},
+								},
+								{
+									ApprovalCriteria: &types.BuyerAgreementApprovalCriteria{
+										RequiredApprovalCount: ptr.Int32(1),
+									},
+									Approvers: []types.Approver{
+										&types.ApproverMemberEmailApprover{
+											Value: types.EmailApprover{
+												EmailAddress: ptr.String("__EmailAddress__"),
+												Name:         ptr.String("__Name__"),
+											},
+										},
+										&types.ApproverMemberEmailApprover{
+											Value: types.EmailApprover{
+												EmailAddress: ptr.String("__EmailAddress__"),
+												Name:         ptr.String("__Name__"),
+											},
+										},
+									},
+								},
+							},
+						},
+						{
+							Name: ptr.String("__Name__"),
+							Groups: []types.BuyerAgreementApprovalPlanGroup{
+								{
+									ApprovalCriteria: &types.BuyerAgreementApprovalCriteria{
+										RequiredApprovalCount: ptr.Int32(1),
+									},
+									Approvers: []types.Approver{
+										&types.ApproverMemberEmailApprover{
+											Value: types.EmailApprover{
+												EmailAddress: ptr.String("__EmailAddress__"),
+												Name:         ptr.String("__Name__"),
+											},
+										},
+										&types.ApproverMemberEmailApprover{
+											Value: types.EmailApprover{
+												EmailAddress: ptr.String("__EmailAddress__"),
+												Name:         ptr.String("__Name__"),
+											},
+										},
+									},
+								},
+								{
+									ApprovalCriteria: &types.BuyerAgreementApprovalCriteria{
+										RequiredApprovalCount: ptr.Int32(1),
+									},
+									Approvers: []types.Approver{
+										&types.ApproverMemberEmailApprover{
+											Value: types.EmailApprover{
+												EmailAddress: ptr.String("__EmailAddress__"),
+												Name:         ptr.String("__Name__"),
+											},
+										},
+										&types.ApproverMemberEmailApprover{
+											Value: types.EmailApprover{
+												EmailAddress: ptr.String("__EmailAddress__"),
+												Name:         ptr.String("__Name__"),
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+					PolicySource: &types.BuyerAgreementApprovalPolicySource{
+						ApprovalPolicyId:       ptr.String("__ApprovalPolicyId__"),
+						ApprovalPolicyRevision: ptr.Int64(1),
+						MatchedRules: []types.BuyerAgreementApprovalPolicyRule{
+							{
+								Name: ptr.String("__Name__"),
+							},
+							{
+								Name: ptr.String("__Name__"),
+							},
+						},
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
+	opSchema := smithy.NewOperationSchema(schemas.GetAgreementRequestApprovalPlans, schemas.GetAgreementRequestApprovalPlansOutput, schemas.GetAgreementRequestApprovalPlansOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetAgreementRequestApprovalPlans.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetAgreementRequestTerms(t *testing.T) {
+	want := &GetAgreementRequestTermsOutput{
+		Terms: []types.AgreementRequestTerm{
+			&types.AgreementRequestTermMemberLegalTerm{
+				Value: types.LegalTerm{
+					Type: ptr.String("__Type__"),
+					Id:   ptr.String("__Id__"),
+					Documents: []types.DocumentItem{
+						{
+							Type:    ptr.String("__Type__"),
+							Url:     ptr.String("__Url__"),
+							Version: ptr.String("__Version__"),
+						},
+						{
+							Type:    ptr.String("__Type__"),
+							Url:     ptr.String("__Url__"),
+							Version: ptr.String("__Version__"),
+						},
+					},
+				},
+			},
+			&types.AgreementRequestTermMemberLegalTerm{
+				Value: types.LegalTerm{
+					Type: ptr.String("__Type__"),
+					Id:   ptr.String("__Id__"),
+					Documents: []types.DocumentItem{
+						{
+							Type:    ptr.String("__Type__"),
+							Url:     ptr.String("__Url__"),
+							Version: ptr.String("__Version__"),
+						},
+						{
+							Type:    ptr.String("__Type__"),
+							Url:     ptr.String("__Url__"),
+							Version: ptr.String("__Version__"),
+						},
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
+	opSchema := smithy.NewOperationSchema(schemas.GetAgreementRequestTerms, schemas.GetAgreementRequestTermsOutput, schemas.GetAgreementRequestTermsOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetAgreementRequestTerms.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -683,7 +1494,7 @@ func TestUpdateResponseSnapshot_GetAgreementTerms(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New10(schemas.AWSMPCommerceService_v20200301)
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
 	opSchema := smithy.NewOperationSchema(schemas.GetAgreementTerms, schemas.GetAgreementTermsOutput, schemas.GetAgreementTermsOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -717,7 +1528,7 @@ func TestUpdateResponseSnapshot_GetBillingAdjustmentRequest(t *testing.T) {
 		CreatedAt:                  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		UpdatedAt:                  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
-	proto := awsjson.New10(schemas.AWSMPCommerceService_v20200301)
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
 	opSchema := smithy.NewOperationSchema(schemas.GetBillingAdjustmentRequest, schemas.GetBillingAdjustmentRequestOutput, schemas.GetBillingAdjustmentRequestOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -733,6 +1544,56 @@ func TestUpdateResponseSnapshot_GetBillingAdjustmentRequest(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("GetBillingAdjustmentRequest.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListAgreementApprovals(t *testing.T) {
+	want := &ListAgreementApprovalsOutput{
+		Items: []types.AgreementApprovalSummary{
+			{
+				ApprovalType:        types.AgreementApprovalType("BUYER_AGREEMENT_APPROVAL"),
+				AgreementRequestId:  ptr.String("__AgreementRequestId__"),
+				AgreementApprovalId: ptr.String("__AgreementApprovalId__"),
+				Name:                ptr.String("__Name__"),
+				Status:              types.AgreementApprovalStatus("PENDING_APPROVAL"),
+				CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				StartedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExpiresAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ApprovalNeededBy:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				ApprovalType:        types.AgreementApprovalType("BUYER_AGREEMENT_APPROVAL"),
+				AgreementRequestId:  ptr.String("__AgreementRequestId__"),
+				AgreementApprovalId: ptr.String("__AgreementApprovalId__"),
+				Name:                ptr.String("__Name__"),
+				Status:              types.AgreementApprovalStatus("PENDING_APPROVAL"),
+				CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				StartedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExpiresAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ApprovalNeededBy:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
+	opSchema := smithy.NewOperationSchema(schemas.ListAgreementApprovals, schemas.ListAgreementApprovalsOutput, schemas.ListAgreementApprovalsOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListAgreementApprovals.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -763,7 +1624,7 @@ func TestUpdateResponseSnapshot_ListAgreementCancellationRequests(t *testing.T) 
 			},
 		},
 	}
-	proto := awsjson.New10(schemas.AWSMPCommerceService_v20200301)
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
 	opSchema := smithy.NewOperationSchema(schemas.ListAgreementCancellationRequests, schemas.ListAgreementCancellationRequestsOutput, schemas.ListAgreementCancellationRequestsOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -809,7 +1670,7 @@ func TestUpdateResponseSnapshot_ListAgreementCharges(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New10(schemas.AWSMPCommerceService_v20200301)
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
 	opSchema := smithy.NewOperationSchema(schemas.ListAgreementCharges, schemas.ListAgreementChargesOutput, schemas.ListAgreementChargesOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -873,7 +1734,7 @@ func TestUpdateResponseSnapshot_ListAgreementInvoiceLineItems(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New10(schemas.AWSMPCommerceService_v20200301)
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
 	opSchema := smithy.NewOperationSchema(schemas.ListAgreementInvoiceLineItems, schemas.ListAgreementInvoiceLineItemsOutput, schemas.ListAgreementInvoiceLineItemsOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -905,6 +1766,7 @@ func TestUpdateResponseSnapshot_ListAgreementPaymentRequests(t *testing.T) {
 				ChargeId:         ptr.String("__ChargeId__"),
 				ChargeAmount:     ptr.String("__ChargeAmount__"),
 				CurrencyCode:     ptr.String("__CurrencyCode__"),
+				InvoiceId:        ptr.String("__InvoiceId__"),
 				CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
@@ -916,12 +1778,13 @@ func TestUpdateResponseSnapshot_ListAgreementPaymentRequests(t *testing.T) {
 				ChargeId:         ptr.String("__ChargeId__"),
 				ChargeAmount:     ptr.String("__ChargeAmount__"),
 				CurrencyCode:     ptr.String("__CurrencyCode__"),
+				InvoiceId:        ptr.String("__InvoiceId__"),
 				CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 		},
 	}
-	proto := awsjson.New10(schemas.AWSMPCommerceService_v20200301)
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
 	opSchema := smithy.NewOperationSchema(schemas.ListAgreementPaymentRequests, schemas.ListAgreementPaymentRequestsOutput, schemas.ListAgreementPaymentRequestsOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -937,6 +1800,74 @@ func TestUpdateResponseSnapshot_ListAgreementPaymentRequests(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("ListAgreementPaymentRequests.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListAgreementRequests(t *testing.T) {
+	want := &ListAgreementRequestsOutput{
+		Items: []types.AgreementRequestSummary{
+			{
+				AgreementRequestId: ptr.String("__AgreementRequestId__"),
+				AgreementType:      ptr.String("__AgreementType__"),
+				Status:             types.AgreementRequestStatus("DRAFT"),
+				AgreementId:        ptr.String("__AgreementId__"),
+				ProposalSummary: &types.ProposalSummary{
+					Resources: []types.Resource{
+						{
+							Id:   ptr.String("__Id__"),
+							Type: ptr.String("__Type__"),
+						},
+						{
+							Id:   ptr.String("__Id__"),
+							Type: ptr.String("__Type__"),
+						},
+					},
+					OfferId:          ptr.String("__OfferId__"),
+					OfferSetId:       ptr.String("__OfferSetId__"),
+					PrincipalOfferId: ptr.String("__PrincipalOfferId__"),
+				},
+			},
+			{
+				AgreementRequestId: ptr.String("__AgreementRequestId__"),
+				AgreementType:      ptr.String("__AgreementType__"),
+				Status:             types.AgreementRequestStatus("DRAFT"),
+				AgreementId:        ptr.String("__AgreementId__"),
+				ProposalSummary: &types.ProposalSummary{
+					Resources: []types.Resource{
+						{
+							Id:   ptr.String("__Id__"),
+							Type: ptr.String("__Type__"),
+						},
+						{
+							Id:   ptr.String("__Id__"),
+							Type: ptr.String("__Type__"),
+						},
+					},
+					OfferId:          ptr.String("__OfferId__"),
+					OfferSetId:       ptr.String("__OfferSetId__"),
+					PrincipalOfferId: ptr.String("__PrincipalOfferId__"),
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
+	opSchema := smithy.NewOperationSchema(schemas.ListAgreementRequests, schemas.ListAgreementRequestsOutput, schemas.ListAgreementRequestsOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListAgreementRequests.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -971,7 +1902,7 @@ func TestUpdateResponseSnapshot_ListBillingAdjustmentRequests(t *testing.T) {
 			},
 		},
 	}
-	proto := awsjson.New10(schemas.AWSMPCommerceService_v20200301)
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
 	opSchema := smithy.NewOperationSchema(schemas.ListBillingAdjustmentRequests, schemas.ListBillingAdjustmentRequestsOutput, schemas.ListBillingAdjustmentRequestsOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -991,6 +1922,28 @@ func TestUpdateResponseSnapshot_ListBillingAdjustmentRequests(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_RejectAgreementApproval(t *testing.T) {
+	want := &RejectAgreementApprovalOutput{}
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
+	opSchema := smithy.NewOperationSchema(schemas.RejectAgreementApproval, schemas.RejectAgreementApprovalOutput, schemas.RejectAgreementApprovalOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("RejectAgreementApproval.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_RejectAgreementCancellationRequest(t *testing.T) {
 	want := &RejectAgreementCancellationRequestOutput{
 		AgreementId:                    ptr.String("__AgreementId__"),
@@ -1002,7 +1955,7 @@ func TestUpdateResponseSnapshot_RejectAgreementCancellationRequest(t *testing.T)
 		CreatedAt:                      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		UpdatedAt:                      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
-	proto := awsjson.New10(schemas.AWSMPCommerceService_v20200301)
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
 	opSchema := smithy.NewOperationSchema(schemas.RejectAgreementCancellationRequest, schemas.RejectAgreementCancellationRequestOutput, schemas.RejectAgreementCancellationRequestOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1035,7 +1988,7 @@ func TestUpdateResponseSnapshot_RejectAgreementPaymentRequest(t *testing.T) {
 		CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
-	proto := awsjson.New10(schemas.AWSMPCommerceService_v20200301)
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
 	opSchema := smithy.NewOperationSchema(schemas.RejectAgreementPaymentRequest, schemas.RejectAgreementPaymentRequestOutput, schemas.RejectAgreementPaymentRequestOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1082,8 +2035,9 @@ func TestUpdateResponseSnapshot_SearchAgreements(t *testing.T) {
 							Type: ptr.String("__Type__"),
 						},
 					},
-					OfferId:    ptr.String("__OfferId__"),
-					OfferSetId: ptr.String("__OfferSetId__"),
+					OfferId:          ptr.String("__OfferId__"),
+					OfferSetId:       ptr.String("__OfferSetId__"),
+					PrincipalOfferId: ptr.String("__PrincipalOfferId__"),
 				},
 				Status: types.AgreementStatus("ACTIVE"),
 				Entitlements: []types.Entitlement{
@@ -1097,6 +2051,11 @@ func TestUpdateResponseSnapshot_SearchAgreements(t *testing.T) {
 				InitialAgreementId:        ptr.String("__InitialAgreementId__"),
 				EndTimeBehaviorType:       types.EndTimeBehaviorType("RENEW"),
 				EndTimeBehaviorReasonCode: types.EndTimeBehaviorReasonCode("PROPOSER_RENEW_OPTED_OUT"),
+				FreeTrialEndTime:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				IncludesContactOfType: []types.ContactType{
+					types.ContactType("ACCEPTOR"),
+					types.ContactType("ACCEPTOR"),
+				},
 			},
 			{
 				AgreementId:    ptr.String("__AgreementId__"),
@@ -1122,8 +2081,9 @@ func TestUpdateResponseSnapshot_SearchAgreements(t *testing.T) {
 							Type: ptr.String("__Type__"),
 						},
 					},
-					OfferId:    ptr.String("__OfferId__"),
-					OfferSetId: ptr.String("__OfferSetId__"),
+					OfferId:          ptr.String("__OfferId__"),
+					OfferSetId:       ptr.String("__OfferSetId__"),
+					PrincipalOfferId: ptr.String("__PrincipalOfferId__"),
 				},
 				Status: types.AgreementStatus("ACTIVE"),
 				Entitlements: []types.Entitlement{
@@ -1137,11 +2097,16 @@ func TestUpdateResponseSnapshot_SearchAgreements(t *testing.T) {
 				InitialAgreementId:        ptr.String("__InitialAgreementId__"),
 				EndTimeBehaviorType:       types.EndTimeBehaviorType("RENEW"),
 				EndTimeBehaviorReasonCode: types.EndTimeBehaviorReasonCode("PROPOSER_RENEW_OPTED_OUT"),
+				FreeTrialEndTime:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				IncludesContactOfType: []types.ContactType{
+					types.ContactType("ACCEPTOR"),
+					types.ContactType("ACCEPTOR"),
+				},
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New10(schemas.AWSMPCommerceService_v20200301)
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
 	opSchema := smithy.NewOperationSchema(schemas.SearchAgreements, schemas.SearchAgreementsOutput, schemas.SearchAgreementsOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1171,7 +2136,7 @@ func TestUpdateResponseSnapshot_SendAgreementCancellationRequest(t *testing.T) {
 		CreatedAt:                      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		UpdatedAt:                      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
-	proto := awsjson.New10(schemas.AWSMPCommerceService_v20200301)
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
 	opSchema := smithy.NewOperationSchema(schemas.SendAgreementCancellationRequest, schemas.SendAgreementCancellationRequestOutput, schemas.SendAgreementCancellationRequestOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1193,16 +2158,17 @@ func TestUpdateResponseSnapshot_SendAgreementCancellationRequest(t *testing.T) {
 
 func TestUpdateResponseSnapshot_SendAgreementPaymentRequest(t *testing.T) {
 	want := &SendAgreementPaymentRequestOutput{
-		PaymentRequestId: ptr.String("__PaymentRequestId__"),
-		AgreementId:      ptr.String("__AgreementId__"),
-		Status:           types.PaymentRequestStatus("VALIDATING"),
-		Name:             ptr.String("__Name__"),
-		Description:      ptr.String("__Description__"),
-		ChargeAmount:     ptr.String("__ChargeAmount__"),
-		CurrencyCode:     ptr.String("__CurrencyCode__"),
-		CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		PaymentRequestId:   ptr.String("__PaymentRequestId__"),
+		AgreementId:        ptr.String("__AgreementId__"),
+		Status:             types.PaymentRequestStatus("VALIDATING"),
+		Name:               ptr.String("__Name__"),
+		Description:        ptr.String("__Description__"),
+		InvoiceDescription: ptr.String("__InvoiceDescription__"),
+		ChargeAmount:       ptr.String("__ChargeAmount__"),
+		CurrencyCode:       ptr.String("__CurrencyCode__"),
+		CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
-	proto := awsjson.New10(schemas.AWSMPCommerceService_v20200301)
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
 	opSchema := smithy.NewOperationSchema(schemas.SendAgreementPaymentRequest, schemas.SendAgreementPaymentRequestOutput, schemas.SendAgreementPaymentRequestOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1222,9 +2188,58 @@ func TestUpdateResponseSnapshot_SendAgreementPaymentRequest(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_StartAgreementApprovals(t *testing.T) {
+	want := &StartAgreementApprovalsOutput{
+		ApprovalSummaries: []types.AgreementApprovalSummary{
+			{
+				ApprovalType:        types.AgreementApprovalType("BUYER_AGREEMENT_APPROVAL"),
+				AgreementRequestId:  ptr.String("__AgreementRequestId__"),
+				AgreementApprovalId: ptr.String("__AgreementApprovalId__"),
+				Name:                ptr.String("__Name__"),
+				Status:              types.AgreementApprovalStatus("PENDING_APPROVAL"),
+				CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				StartedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExpiresAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ApprovalNeededBy:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				ApprovalType:        types.AgreementApprovalType("BUYER_AGREEMENT_APPROVAL"),
+				AgreementRequestId:  ptr.String("__AgreementRequestId__"),
+				AgreementApprovalId: ptr.String("__AgreementApprovalId__"),
+				Name:                ptr.String("__Name__"),
+				Status:              types.AgreementApprovalStatus("PENDING_APPROVAL"),
+				CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				StartedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExpiresAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ApprovalNeededBy:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+	}
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
+	opSchema := smithy.NewOperationSchema(schemas.StartAgreementApprovals, schemas.StartAgreementApprovalsOutput, schemas.StartAgreementApprovalsOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("StartAgreementApprovals.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_UpdatePurchaseOrders(t *testing.T) {
 	want := &UpdatePurchaseOrdersOutput{}
-	proto := awsjson.New10(schemas.AWSMPCommerceService_v20200301)
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
 	opSchema := smithy.NewOperationSchema(schemas.UpdatePurchaseOrders, schemas.UpdatePurchaseOrdersOutput, schemas.UpdatePurchaseOrdersOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1250,8 +2265,8 @@ func TestUpdateResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 		Message:   ptr.String("__Message__"),
 		Reason:    types.AccessDeniedExceptionReason("INVALID_ACCOUNT_STATE"),
 	}
-	proto := awsjson.New10(schemas.AWSMPCommerceService_v20200301)
-	opSchema := smithy.NewOperationSchema(schemas.AcceptAgreementCancellationRequest, schemas.AccessDeniedException, schemas.AccessDeniedException)
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
+	opSchema := smithy.NewOperationSchema(schemas.AcceptAgreementApproval, schemas.AccessDeniedException, schemas.AccessDeniedException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -1265,7 +2280,7 @@ func TestUpdateResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("AccessDeniedException.error", 403, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -1278,8 +2293,8 @@ func TestUpdateResponseSnapshot_Error_ConflictException(t *testing.T) {
 		ResourceId:   ptr.String("__ResourceId__"),
 		ResourceType: types.ResourceType("Agreement"),
 	}
-	proto := awsjson.New10(schemas.AWSMPCommerceService_v20200301)
-	opSchema := smithy.NewOperationSchema(schemas.AcceptAgreementCancellationRequest, schemas.ConflictException, schemas.ConflictException)
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
+	opSchema := smithy.NewOperationSchema(schemas.AcceptAgreementApproval, schemas.ConflictException, schemas.ConflictException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -1293,7 +2308,7 @@ func TestUpdateResponseSnapshot_Error_ConflictException(t *testing.T) {
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("ConflictException.error", 409, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -1304,8 +2319,8 @@ func TestUpdateResponseSnapshot_Error_InternalServerException(t *testing.T) {
 		RequestId: ptr.String("__RequestId__"),
 		Message:   ptr.String("__Message__"),
 	}
-	proto := awsjson.New10(schemas.AWSMPCommerceService_v20200301)
-	opSchema := smithy.NewOperationSchema(schemas.AcceptAgreementCancellationRequest, schemas.InternalServerException, schemas.InternalServerException)
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
+	opSchema := smithy.NewOperationSchema(schemas.AcceptAgreementApproval, schemas.InternalServerException, schemas.InternalServerException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -1319,7 +2334,7 @@ func TestUpdateResponseSnapshot_Error_InternalServerException(t *testing.T) {
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("InternalServerException.error", 500, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -1332,8 +2347,8 @@ func TestUpdateResponseSnapshot_Error_ResourceNotFoundException(t *testing.T) {
 		ResourceId:   ptr.String("__ResourceId__"),
 		ResourceType: types.ResourceType("Agreement"),
 	}
-	proto := awsjson.New10(schemas.AWSMPCommerceService_v20200301)
-	opSchema := smithy.NewOperationSchema(schemas.AcceptAgreementCancellationRequest, schemas.ResourceNotFoundException, schemas.ResourceNotFoundException)
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
+	opSchema := smithy.NewOperationSchema(schemas.AcceptAgreementApproval, schemas.ResourceNotFoundException, schemas.ResourceNotFoundException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -1347,7 +2362,7 @@ func TestUpdateResponseSnapshot_Error_ResourceNotFoundException(t *testing.T) {
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("ResourceNotFoundException.error", 404, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -1362,8 +2377,8 @@ func TestUpdateResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T
 		ResourceType: ptr.String("__ResourceType__"),
 		ResourceId:   ptr.String("__ResourceId__"),
 	}
-	proto := awsjson.New10(schemas.AWSMPCommerceService_v20200301)
-	opSchema := smithy.NewOperationSchema(schemas.CreateAgreementRequest, schemas.ServiceQuotaExceededException, schemas.ServiceQuotaExceededException)
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
+	opSchema := smithy.NewOperationSchema(schemas.AcceptAgreementRequest, schemas.ServiceQuotaExceededException, schemas.ServiceQuotaExceededException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -1377,7 +2392,7 @@ func TestUpdateResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("ServiceQuotaExceededException.error", 402, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -1388,8 +2403,8 @@ func TestUpdateResponseSnapshot_Error_ThrottlingException(t *testing.T) {
 		RequestId: ptr.String("__RequestId__"),
 		Message:   ptr.String("__Message__"),
 	}
-	proto := awsjson.New10(schemas.AWSMPCommerceService_v20200301)
-	opSchema := smithy.NewOperationSchema(schemas.AcceptAgreementCancellationRequest, schemas.ThrottlingException, schemas.ThrottlingException)
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
+	opSchema := smithy.NewOperationSchema(schemas.AcceptAgreementApproval, schemas.ThrottlingException, schemas.ThrottlingException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -1403,7 +2418,7 @@ func TestUpdateResponseSnapshot_Error_ThrottlingException(t *testing.T) {
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("ThrottlingException.error", 429, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -1413,7 +2428,7 @@ func TestUpdateResponseSnapshot_Error_ValidationException(t *testing.T) {
 	want := &types.ValidationException{
 		RequestId: ptr.String("__RequestId__"),
 		Message:   ptr.String("__Message__"),
-		Reason:    types.ValidationExceptionReason("MISSING_BILLING_ADJUSTMENTS"),
+		Reason:    types.ValidationExceptionReason("CLOSED_AGREEMENT_APPROVAL"),
 		Fields: []types.ValidationExceptionField{
 			{
 				Name:    ptr.String("__Name__"),
@@ -1425,8 +2440,8 @@ func TestUpdateResponseSnapshot_Error_ValidationException(t *testing.T) {
 			},
 		},
 	}
-	proto := awsjson.New10(schemas.AWSMPCommerceService_v20200301)
-	opSchema := smithy.NewOperationSchema(schemas.AcceptAgreementCancellationRequest, schemas.ValidationException, schemas.ValidationException)
+	proto := rpcv2.NewCBOR(schemas.AWSMPCommerceService_v20200301)
+	opSchema := smithy.NewOperationSchema(schemas.AcceptAgreementApproval, schemas.ValidationException, schemas.ValidationException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -1440,7 +2455,7 @@ func TestUpdateResponseSnapshot_Error_ValidationException(t *testing.T) {
 		}
 		body = b
 	}
-	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("ValidationException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}

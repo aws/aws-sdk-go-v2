@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetWorkloadIdentityTemplateAttestationPolicyResponse><GetWorkloadIdentityTemplateAttestationPolicyResult><AttestationPolicy>__AttestationPolicy__</AttestationPolicy><WorkloadIdentityTemplateArn>__WorkloadIdentityTemplateArn__</WorkloadIdentityTemplateArn></GetWorkloadIdentityTemplateAttestationPolicyResult></GetWorkloadIdentityTemplateAttestationPolicyResponse>

@@ -8,9 +8,6 @@ import (
 )
 
 func serializeChatConfigurationArns(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -19,9 +16,6 @@ func serializeChatConfigurationArns(s smithy.ShapeSerializer, schema *smithy.Sch
 }
 
 func serializeCrossAccountConfigurations(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.CrossAccountConfiguration) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -32,9 +26,6 @@ func serializeCrossAccountConfigurations(s smithy.ShapeSerializer, schema *smith
 }
 
 func serializeInvestigationGroups(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ListInvestigationGroupsModel) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -45,9 +36,6 @@ func serializeInvestigationGroups(s smithy.ShapeSerializer, schema *smithy.Schem
 }
 
 func serializeTagKeyBoundaries(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -56,9 +44,6 @@ func serializeTagKeyBoundaries(s smithy.ShapeSerializer, schema *smithy.Schema, 
 }
 
 func serializeTagKeys(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -70,6 +55,13 @@ func deserializeChatConfigurationArns(d smithy.ShapeDeserializer, s *smithy.Sche
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -84,6 +76,14 @@ func deserializeCrossAccountConfigurations(d smithy.ShapeDeserializer, s *smithy
 	*v = make([]types.CrossAccountConfiguration, 0)
 	var vv types.CrossAccountConfiguration
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.CrossAccountConfiguration
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.CrossAccountConfiguration{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -98,6 +98,14 @@ func deserializeInvestigationGroups(d smithy.ShapeDeserializer, s *smithy.Schema
 	*v = make([]types.ListInvestigationGroupsModel, 0)
 	var vv types.ListInvestigationGroupsModel
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ListInvestigationGroupsModel
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.ListInvestigationGroupsModel{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -112,6 +120,13 @@ func deserializeTagKeyBoundaries(d smithy.ShapeDeserializer, s *smithy.Schema, v
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -126,6 +141,13 @@ func deserializeTagKeys(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]strin
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -137,9 +159,6 @@ func deserializeTagKeys(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]strin
 }
 
 func serializeChatbotNotificationChannel(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string][]string) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -149,9 +168,6 @@ func serializeChatbotNotificationChannel(s smithy.ShapeSerializer, schema *smith
 }
 
 func serializeTags(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -164,6 +180,14 @@ func deserializeChatbotNotificationChannel(d smithy.ShapeDeserializer, s *smithy
 	*v = make(map[string][]string)
 	var vv []string
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero []string
+			(*v)[k] = zero
+			return nil
+		}
+
 		vv = nil
 		if err := deserializeChatConfigurationArns(d, s.MapValue(), &vv); err != nil {
 			return err
@@ -178,6 +202,13 @@ func deserializeTags(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string
 	*v = make(map[string]string)
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			(*v)[k] = zero
+			return nil
+		}
 
 		if err := d.ReadString(s.MapValue(), &vv); err != nil {
 			return err

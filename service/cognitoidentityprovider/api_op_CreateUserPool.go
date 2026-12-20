@@ -83,6 +83,26 @@ type CreateUserPoolInput struct {
 	// with one having a higher priority than the other.
 	AccountRecoverySetting *types.AccountRecoverySettingType
 
+	// The custom names for the authentication context class reference (ACR) levels in
+	// your user pool. Amazon Cognito defines four fixed ACR levels that represent
+	// increasing authentication assurance. The combination of authentication factors
+	// that satisfies each level is fixed and you can't change it. With this
+	// configuration, you customize only the URI name that Amazon Cognito reports for
+	// each level in the acr token claim.
+	//
+	// You can override a subset of the levels. By default, the levels are named
+	// urn:cognito:loa:1 through urn:cognito:loa:4 , and Amazon Cognito applies the
+	// default name to any level that you don't specify. Each name must be unique
+	// across all four levels, including any default names that apply to levels you
+	// don't override. A name can contain any character that is valid in a URL or a
+	// URN.
+	//
+	// Configuring custom ACR level names requires the Essentials or Plus feature
+	// plan. To activate this setting, your user pool must be in the [Essentials tier]or higher.
+	//
+	// [Essentials tier]: https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-essentials.html
+	AcrConfiguration map[string]types.AcrLevelConfigType
+
 	// The configuration for administrative creation of users. Includes the template
 	// for the invitation message for new users, the duration of temporary passwords,
 	// and permitting self-service sign-up.
@@ -99,6 +119,14 @@ type CreateUserPoolInput struct {
 	//
 	// [Verifying contact information at sign-up]: https://docs.aws.amazon.com/cognito/latest/developerguide/signing-up-users-in-your-app.html#allowing-users-to-sign-up-and-confirm-themselves
 	AutoVerifiedAttributes []types.VerifiedAttributeType
+
+	// The dynamic client registration configuration for the user pool. With dynamic
+	// client registration, applications can register their own app clients at runtime
+	// through the registration endpoint of your user pool domain. To activate this
+	// setting, your user pool must be in the [Essentials tier]or higher.
+	//
+	// [Essentials tier]: https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-essentials.html
+	DcrConfiguration *types.DcrConfigurationType
 
 	// When active, DeletionProtection prevents accidental deletion of your user pool.
 	// Before you can delete a user pool that you have protected against deletion, you
@@ -283,13 +311,25 @@ func (v *CreateUserPoolInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.AccountRecoverySetting.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.AcrConfiguration != nil {
+		serializeAcrConfigurationType(s, schemas.CreateUserPoolRequest_AcrConfiguration, v.AcrConfiguration)
+	}
 	if v.AdminCreateUserConfig != nil {
 		s.WriteStruct(schemas.CreateUserPoolRequest_AdminCreateUserConfig)
 		v.AdminCreateUserConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAliasAttributesListType(s, schemas.CreateUserPoolRequest_AliasAttributes, v.AliasAttributes)
-	serializeVerifiedAttributesListType(s, schemas.CreateUserPoolRequest_AutoVerifiedAttributes, v.AutoVerifiedAttributes)
+	if v.AliasAttributes != nil {
+		serializeAliasAttributesListType(s, schemas.CreateUserPoolRequest_AliasAttributes, v.AliasAttributes)
+	}
+	if v.AutoVerifiedAttributes != nil {
+		serializeVerifiedAttributesListType(s, schemas.CreateUserPoolRequest_AutoVerifiedAttributes, v.AutoVerifiedAttributes)
+	}
+	if v.DcrConfiguration != nil {
+		s.WriteStruct(schemas.CreateUserPoolRequest_DcrConfiguration)
+		v.DcrConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.DeletionProtection != "" {
 		s.WriteString(schemas.CreateUserPoolRequest_DeletionProtection, string(v.DeletionProtection))
 	}
@@ -335,7 +375,9 @@ func (v *CreateUserPoolInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.PoolName != nil {
 		s.WriteString(schemas.CreateUserPoolRequest_PoolName, *v.PoolName)
 	}
-	serializeSchemaAttributesListType(s, schemas.CreateUserPoolRequest_Schema, v.Schema)
+	if v.Schema != nil {
+		serializeSchemaAttributesListType(s, schemas.CreateUserPoolRequest_Schema, v.Schema)
+	}
 	if v.SmsAuthenticationMessage != nil {
 		s.WriteString(schemas.CreateUserPoolRequest_SmsAuthenticationMessage, *v.SmsAuthenticationMessage)
 	}
@@ -357,11 +399,15 @@ func (v *CreateUserPoolInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.UserPoolAddOns.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeUserPoolTagsType(s, schemas.CreateUserPoolRequest_UserPoolTags, v.UserPoolTags)
+	if v.UserPoolTags != nil {
+		serializeUserPoolTagsType(s, schemas.CreateUserPoolRequest_UserPoolTags, v.UserPoolTags)
+	}
 	if v.UserPoolTier != "" {
 		s.WriteString(schemas.CreateUserPoolRequest_UserPoolTier, string(v.UserPoolTier))
 	}
-	serializeUsernameAttributesListType(s, schemas.CreateUserPoolRequest_UsernameAttributes, v.UsernameAttributes)
+	if v.UsernameAttributes != nil {
+		serializeUsernameAttributesListType(s, schemas.CreateUserPoolRequest_UsernameAttributes, v.UsernameAttributes)
+	}
 	if v.UsernameConfiguration != nil {
 		s.WriteStruct(schemas.CreateUserPoolRequest_UsernameConfiguration)
 		v.UsernameConfiguration.SerializeMembers(s)

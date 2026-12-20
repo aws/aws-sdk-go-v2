@@ -1,0 +1,5 @@
+200
+Content-Type: application/xml
+Location: __Location__
+
+<CreateTrafficPolicyInstanceResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/"><TrafficPolicyInstance><HostedZoneId>__HostedZoneId__</HostedZoneId><Id>__Id__</Id><Message>__Message__</Message><Name>__Name__</Name><State>__State__</State><TTL>1</TTL><TrafficPolicyId>__TrafficPolicyId__</TrafficPolicyId><TrafficPolicyType>SOA</TrafficPolicyType><TrafficPolicyVersion>1</TrafficPolicyVersion></TrafficPolicyInstance></CreateTrafficPolicyInstanceResponse>

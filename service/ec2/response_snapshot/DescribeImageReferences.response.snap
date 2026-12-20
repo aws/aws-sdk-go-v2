@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeImageReferencesResponse><imageReferenceSet><item><arn>__Arn__</arn><imageId>__ImageId__</imageId><resourceType>ec2:Instance</resourceType></item><item><arn>__Arn__</arn><imageId>__ImageId__</imageId><resourceType>ec2:Instance</resourceType></item></imageReferenceSet><nextToken>__NextToken__</nextToken></DescribeImageReferencesResponse>

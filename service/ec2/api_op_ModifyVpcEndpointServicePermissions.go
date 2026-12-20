@@ -4,7 +4,9 @@ package ec2
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -17,6 +19,13 @@ import (
 // who know the name of a public service can send a request to attach an endpoint.
 // If the service does not require manual approval, attachments are automatically
 // approved.
+//
+// By default, principals that you grant permissions to can create VPC endpoints
+// that connect to your endpoint service. For Gateway Load Balancer endpoint
+// services, you can instead grant permissions so that principals can create
+// transit gateway attachments that connect to your endpoint service. To do so,
+// specify transit-gateway-attachment for PermissionType . The two permission types
+// are independent. A principal can have either or both.
 func (c *Client) ModifyVpcEndpointServicePermissions(ctx context.Context, params *ModifyVpcEndpointServicePermissionsInput, optFns ...func(*Options)) (*ModifyVpcEndpointServicePermissionsOutput, error) {
 	if params == nil {
 		params = &ModifyVpcEndpointServicePermissionsInput{}
@@ -50,11 +59,51 @@ type ModifyVpcEndpointServicePermissionsInput struct {
 	// UnauthorizedOperation .
 	DryRun *bool
 
+	// The type of permission to add or remove. The permission type applies to all
+	// principals in AddAllowedPrincipals and RemoveAllowedPrincipals .
+	//
+	//   - vpc-endpoint - Principals can create VPC endpoints that connect to the
+	//   endpoint service.
+	//
+	//   - transit-gateway-attachment - Principals can create transit gateway
+	//   attachments that connect to the endpoint service. This permission type is
+	//   supported only for Gateway Load Balancer endpoint services. You can grant it
+	//   only to Amazon Web Services accounts ( arn:aws:iam::account-id:root ). You
+	//   can't grant it to users, IAM roles, organizations, organizational units, or all
+	//   principals (*).
+	//
+	// Default: vpc-endpoint
+	PermissionType types.PermissionType
+
 	// The Amazon Resource Names (ARN) of the principals. Permissions are revoked for
 	// principals in this list.
 	RemoveAllowedPrincipals []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ModifyVpcEndpointServicePermissionsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyVpcEndpointServicePermissionsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyVpcEndpointServicePermissionsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AddAllowedPrincipals != nil {
+		serializeValueStringList(s, schemas.ModifyVpcEndpointServicePermissionsRequest_AddAllowedPrincipals, v.AddAllowedPrincipals)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.ModifyVpcEndpointServicePermissionsRequest_DryRun, *v.DryRun)
+	}
+	if v.PermissionType != "" {
+		s.WriteString(schemas.ModifyVpcEndpointServicePermissionsRequest_PermissionType, string(v.PermissionType))
+	}
+	if v.RemoveAllowedPrincipals != nil {
+		serializeValueStringList(s, schemas.ModifyVpcEndpointServicePermissionsRequest_RemoveAllowedPrincipals, v.RemoveAllowedPrincipals)
+	}
+	if v.ServiceId != nil {
+		s.WriteString(schemas.ModifyVpcEndpointServicePermissionsRequest_ServiceId, *v.ServiceId)
+	}
 }
 
 type ModifyVpcEndpointServicePermissionsOutput struct {
@@ -71,13 +120,37 @@ type ModifyVpcEndpointServicePermissionsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyVpcEndpointServicePermissionsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyVpcEndpointServicePermissionsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyVpcEndpointServicePermissionsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AddedPrincipals != nil {
+		serializeAddedPrincipalSet(s, schemas.ModifyVpcEndpointServicePermissionsResult_AddedPrincipals, v.AddedPrincipals)
+	}
+	if v.ReturnValue != nil {
+		s.WriteBool(schemas.ModifyVpcEndpointServicePermissionsResult_ReturnValue, *v.ReturnValue)
+	}
+}
+func (v *ModifyVpcEndpointServicePermissionsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModifyVpcEndpointServicePermissionsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModifyVpcEndpointServicePermissionsResult_AddedPrincipals:
+			return deserializeAddedPrincipalSet(d, schemas.ModifyVpcEndpointServicePermissionsResult_AddedPrincipals, &v.AddedPrincipals)
+		case schemas.ModifyVpcEndpointServicePermissionsResult_ReturnValue:
+			v.ReturnValue = new(bool)
+			return d.ReadBool(schemas.ModifyVpcEndpointServicePermissionsResult_ReturnValue, v.ReturnValue)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyVpcEndpointServicePermissionsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsEc2query_serializeOpModifyVpcEndpointServicePermissions{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyVpcEndpointServicePermissions, schemas.ModifyVpcEndpointServicePermissionsRequest, schemas.ModifyVpcEndpointServicePermissionsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpModifyVpcEndpointServicePermissions{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyVpcEndpointServicePermissions, schemas.ModifyVpcEndpointServicePermissionsRequest, schemas.ModifyVpcEndpointServicePermissionsResult), output: &ModifyVpcEndpointServicePermissionsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

@@ -151,6 +151,36 @@ func TestCheckResponseSnapshot_AssociateIamRoleToResource(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_AssociateVirtualMachinesToCloudVmCluster(t *testing.T) {
+	want := &AssociateVirtualMachinesToCloudVmClusterOutput{
+		DisplayName:      ptr.String("__DisplayName__"),
+		Status:           types.ResourceStatus("AVAILABLE"),
+		StatusReason:     ptr.String("__StatusReason__"),
+		CloudVmClusterId: ptr.String("__CloudVmClusterId__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("AssociateVirtualMachinesToCloudVmCluster.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.AssociateVirtualMachinesToCloudVmCluster(context.Background(), &AssociateVirtualMachinesToCloudVmClusterInput{
+		CloudVmClusterId: ptr.String("__CloudVmClusterId__"),
+		DbServers: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "AssociateVirtualMachinesToCloudVmCluster.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_AssociateVirtualMachinesToExadbVmCluster(t *testing.T) {
 	want := &AssociateVirtualMachinesToExadbVmClusterOutput{
 		DisplayName:      ptr.String("__DisplayName__"),
@@ -551,10 +581,23 @@ func TestCheckResponseSnapshot_CreateCloudVmCluster(t *testing.T) {
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.CreateCloudVmCluster(context.Background(), &CreateCloudVmClusterInput{
 		CloudExadataInfrastructureId: ptr.String("__CloudExadataInfrastructureId__"),
-		CpuCoreCount:                 ptr.Int32(1),
-		DisplayName:                  ptr.String("__DisplayName__"),
-		GiVersion:                    ptr.String("__GiVersion__"),
-		Hostname:                     ptr.String("__Hostname__"),
+		ExascaleDbStorageVaultId:     ptr.String("__ExascaleDbStorageVaultId__"),
+		VmFileSystemStorageType:      types.VmStorageType("LOCAL"),
+		VmBackupStorageType:          types.VmStorageType("LOCAL"),
+		FileSystemConfigurationDetails: []types.FileSystemConfigurationDetails{
+			{
+				MountPoint:          ptr.String("__MountPoint__"),
+				FileSystemSizeInGBs: ptr.Int32(1),
+			},
+			{
+				MountPoint:          ptr.String("__MountPoint__"),
+				FileSystemSizeInGBs: ptr.Int32(1),
+			},
+		},
+		CpuCoreCount: ptr.Int32(1),
+		DisplayName:  ptr.String("__DisplayName__"),
+		GiVersion:    ptr.String("__GiVersion__"),
+		Hostname:     ptr.String("__Hostname__"),
 		SshPublicKeys: []string{
 			"__Member__",
 			"__Member__",
@@ -667,6 +710,7 @@ func TestCheckResponseSnapshot_CreateExascaleDbStorageVault(t *testing.T) {
 		HighCapacityDatabaseStorageTotalSizeInGBs: ptr.Int32(1),
 		AdditionalFlashCacheInPercent:             ptr.Int32(1),
 		AutoscaleLimitInGBs:                       ptr.Int32(1),
+		CloudExadataInfrastructureId:              ptr.String("__CloudExadataInfrastructureId__"),
 		AvailabilityZoneId:                        ptr.String("__AvailabilityZoneId__"),
 		AvailabilityZone:                          ptr.String("__AvailabilityZone__"),
 		Description:                               ptr.String("__Description__"),
@@ -982,6 +1026,36 @@ func TestCheckResponseSnapshot_DisassociateIamRoleFromResource(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DisassociateIamRoleFromResource.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DisassociateVirtualMachinesFromCloudVmCluster(t *testing.T) {
+	want := &DisassociateVirtualMachinesFromCloudVmClusterOutput{
+		DisplayName:      ptr.String("__DisplayName__"),
+		Status:           types.ResourceStatus("AVAILABLE"),
+		StatusReason:     ptr.String("__StatusReason__"),
+		CloudVmClusterId: ptr.String("__CloudVmClusterId__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DisassociateVirtualMachinesFromCloudVmCluster.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DisassociateVirtualMachinesFromCloudVmCluster(context.Background(), &DisassociateVirtualMachinesFromCloudVmClusterInput{
+		CloudVmClusterId: ptr.String("__CloudVmClusterId__"),
+		DbServers: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DisassociateVirtualMachinesFromCloudVmCluster.response", err)
 	}
 }
 
@@ -1473,6 +1547,7 @@ func TestCheckResponseSnapshot_GetCloudAutonomousVmCluster(t *testing.T) {
 			MemorySizeInGBs:                              ptr.Int32(1),
 			NodeCount:                                    ptr.Int32(1),
 			NonProvisionableAutonomousContainerDatabases: ptr.Int32(1),
+			OcpusLowestScaledValue:                       ptr.Int32(1),
 			ProvisionableAutonomousContainerDatabases:    ptr.Int32(1),
 			ProvisionedAutonomousContainerDatabases:      ptr.Int32(1),
 			ProvisionedCpus:                              ptr.Float32(1.0),
@@ -1600,6 +1675,12 @@ func TestCheckResponseSnapshot_GetCloudExadataInfrastructure(t *testing.T) {
 			DatabaseServerType:          ptr.String("__DatabaseServerType__"),
 			StorageServerType:           ptr.String("__StorageServerType__"),
 			ComputeModel:                types.ComputeModel("ECPU"),
+			ExascaleConfiguration: &types.ExascaleConfiguration{
+				TotalStorageSizeInGBs:       ptr.Int32(1),
+				AvailableStorageSizeInGBs:   ptr.Int32(1),
+				TotalVmStorageSizeInGBs:     ptr.Int32(1),
+				AvailableVmStorageSizeInGBs: ptr.Int32(1),
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetCloudExadataInfrastructure.response")
@@ -1675,8 +1756,23 @@ func TestCheckResponseSnapshot_GetCloudVmCluster(t *testing.T) {
 			CloudVmClusterArn:             ptr.String("__CloudVmClusterArn__"),
 			CloudExadataInfrastructureId:  ptr.String("__CloudExadataInfrastructureId__"),
 			CloudExadataInfrastructureArn: ptr.String("__CloudExadataInfrastructureArn__"),
-			ClusterName:                   ptr.String("__ClusterName__"),
-			CpuCoreCount:                  ptr.Int32(1),
+			ExascaleDbStorageVaultId:      ptr.String("__ExascaleDbStorageVaultId__"),
+			ExascaleDbStorageVaultArn:     ptr.String("__ExascaleDbStorageVaultArn__"),
+			StorageManagementType:         types.StorageManagementType("ASM"),
+			VmFileSystemStorageType:       types.VmStorageType("LOCAL"),
+			VmBackupStorageType:           types.VmStorageType("LOCAL"),
+			FileSystemConfigurationDetails: []types.FileSystemConfigurationDetails{
+				{
+					MountPoint:          ptr.String("__MountPoint__"),
+					FileSystemSizeInGBs: ptr.Int32(1),
+				},
+				{
+					MountPoint:          ptr.String("__MountPoint__"),
+					FileSystemSizeInGBs: ptr.Int32(1),
+				},
+			},
+			ClusterName:  ptr.String("__ClusterName__"),
+			CpuCoreCount: ptr.Int32(1),
 			DataCollectionOptions: &types.DataCollectionOptions{
 				IsDiagnosticsEventsEnabled: ptr.Bool(true),
 				IsHealthMonitoringEnabled:  ptr.Bool(true),
@@ -2015,12 +2111,14 @@ func TestCheckResponseSnapshot_GetExascaleDbStorageVault(t *testing.T) {
 				types.ShapeAttribute("SMART_STORAGE"),
 				types.ShapeAttribute("SMART_STORAGE"),
 			},
-			AutoscaleLimitInGBs: ptr.Int32(1),
-			AvailabilityZone:    ptr.String("__AvailabilityZone__"),
-			AvailabilityZoneId:  ptr.String("__AvailabilityZoneId__"),
-			CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-			Description:         ptr.String("__Description__"),
-			DisplayName:         ptr.String("__DisplayName__"),
+			AutoscaleLimitInGBs:           ptr.Int32(1),
+			AvailabilityZone:              ptr.String("__AvailabilityZone__"),
+			AvailabilityZoneId:            ptr.String("__AvailabilityZoneId__"),
+			CloudExadataInfrastructureArn: ptr.String("__CloudExadataInfrastructureArn__"),
+			CloudExadataInfrastructureId:  ptr.String("__CloudExadataInfrastructureId__"),
+			CreatedAt:                     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Description:                   ptr.String("__Description__"),
+			DisplayName:                   ptr.String("__DisplayName__"),
 			VmClusterArns: []string{
 				"__Member__",
 				"__Member__",
@@ -2043,6 +2141,7 @@ func TestCheckResponseSnapshot_GetExascaleDbStorageVault(t *testing.T) {
 			Status:                types.ResourceStatus("AVAILABLE"),
 			StatusReason:          ptr.String("__StatusReason__"),
 			TimeZone:              ptr.String("__TimeZone__"),
+			VaultType:             types.ExascaleDbStorageVaultType("EXASCALE_INFRASTRUCTURE"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetExascaleDbStorageVault.response")
@@ -2987,6 +3086,45 @@ func TestCheckResponseSnapshot_ListAutonomousDatabasePeers(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListAutonomousDatabaseRefreshableClones(t *testing.T) {
+	want := &ListAutonomousDatabaseRefreshableClonesOutput{
+		NextToken: ptr.String("__NextToken__"),
+		AutonomousDatabaseRefreshableClones: []types.AutonomousDatabaseRefreshableCloneSummary{
+			{
+				AutonomousDatabaseId:  ptr.String("__AutonomousDatabaseId__"),
+				AutonomousDatabaseArn: ptr.String("__AutonomousDatabaseArn__"),
+				Ocid:                  ptr.String("__Ocid__"),
+				Region:                ptr.String("__Region__"),
+			},
+			{
+				AutonomousDatabaseId:  ptr.String("__AutonomousDatabaseId__"),
+				AutonomousDatabaseArn: ptr.String("__AutonomousDatabaseArn__"),
+				Ocid:                  ptr.String("__Ocid__"),
+				Region:                ptr.String("__Region__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListAutonomousDatabaseRefreshableClones.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListAutonomousDatabaseRefreshableClones(context.Background(), &ListAutonomousDatabaseRefreshableClonesInput{
+		MaxResults:           ptr.Int32(1),
+		NextToken:            ptr.String("__NextToken__"),
+		AutonomousDatabaseId: ptr.String("__AutonomousDatabaseId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListAutonomousDatabaseRefreshableClones.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListAutonomousDatabaseVersions(t *testing.T) {
 	want := &ListAutonomousDatabaseVersionsOutput{
 		NextToken: ptr.String("__NextToken__"),
@@ -3702,6 +3840,7 @@ func TestCheckResponseSnapshot_ListCloudAutonomousVmClusters(t *testing.T) {
 				MemorySizeInGBs:                              ptr.Int32(1),
 				NodeCount:                                    ptr.Int32(1),
 				NonProvisionableAutonomousContainerDatabases: ptr.Int32(1),
+				OcpusLowestScaledValue:                       ptr.Int32(1),
 				ProvisionableAutonomousContainerDatabases:    ptr.Int32(1),
 				ProvisionedAutonomousContainerDatabases:      ptr.Int32(1),
 				ProvisionedCpus:                              ptr.Float32(1.0),
@@ -3803,6 +3942,7 @@ func TestCheckResponseSnapshot_ListCloudAutonomousVmClusters(t *testing.T) {
 				MemorySizeInGBs:                              ptr.Int32(1),
 				NodeCount:                                    ptr.Int32(1),
 				NonProvisionableAutonomousContainerDatabases: ptr.Int32(1),
+				OcpusLowestScaledValue:                       ptr.Int32(1),
 				ProvisionableAutonomousContainerDatabases:    ptr.Int32(1),
 				ProvisionedAutonomousContainerDatabases:      ptr.Int32(1),
 				ProvisionedCpus:                              ptr.Float32(1.0),
@@ -3935,6 +4075,12 @@ func TestCheckResponseSnapshot_ListCloudExadataInfrastructures(t *testing.T) {
 				DatabaseServerType:          ptr.String("__DatabaseServerType__"),
 				StorageServerType:           ptr.String("__StorageServerType__"),
 				ComputeModel:                types.ComputeModel("ECPU"),
+				ExascaleConfiguration: &types.ExascaleConfiguration{
+					TotalStorageSizeInGBs:       ptr.Int32(1),
+					AvailableStorageSizeInGBs:   ptr.Int32(1),
+					TotalVmStorageSizeInGBs:     ptr.Int32(1),
+					AvailableVmStorageSizeInGBs: ptr.Int32(1),
+				},
 			},
 			{
 				CloudExadataInfrastructureId:  ptr.String("__CloudExadataInfrastructureId__"),
@@ -4013,6 +4159,12 @@ func TestCheckResponseSnapshot_ListCloudExadataInfrastructures(t *testing.T) {
 				DatabaseServerType:          ptr.String("__DatabaseServerType__"),
 				StorageServerType:           ptr.String("__StorageServerType__"),
 				ComputeModel:                types.ComputeModel("ECPU"),
+				ExascaleConfiguration: &types.ExascaleConfiguration{
+					TotalStorageSizeInGBs:       ptr.Int32(1),
+					AvailableStorageSizeInGBs:   ptr.Int32(1),
+					TotalVmStorageSizeInGBs:     ptr.Int32(1),
+					AvailableVmStorageSizeInGBs: ptr.Int32(1),
+				},
 			},
 		},
 	}
@@ -4048,8 +4200,23 @@ func TestCheckResponseSnapshot_ListCloudVmClusters(t *testing.T) {
 				CloudVmClusterArn:             ptr.String("__CloudVmClusterArn__"),
 				CloudExadataInfrastructureId:  ptr.String("__CloudExadataInfrastructureId__"),
 				CloudExadataInfrastructureArn: ptr.String("__CloudExadataInfrastructureArn__"),
-				ClusterName:                   ptr.String("__ClusterName__"),
-				CpuCoreCount:                  ptr.Int32(1),
+				ExascaleDbStorageVaultId:      ptr.String("__ExascaleDbStorageVaultId__"),
+				ExascaleDbStorageVaultArn:     ptr.String("__ExascaleDbStorageVaultArn__"),
+				StorageManagementType:         types.StorageManagementType("ASM"),
+				VmFileSystemStorageType:       types.VmStorageType("LOCAL"),
+				VmBackupStorageType:           types.VmStorageType("LOCAL"),
+				FileSystemConfigurationDetails: []types.FileSystemConfigurationDetails{
+					{
+						MountPoint:          ptr.String("__MountPoint__"),
+						FileSystemSizeInGBs: ptr.Int32(1),
+					},
+					{
+						MountPoint:          ptr.String("__MountPoint__"),
+						FileSystemSizeInGBs: ptr.Int32(1),
+					},
+				},
+				ClusterName:  ptr.String("__ClusterName__"),
+				CpuCoreCount: ptr.Int32(1),
 				DataCollectionOptions: &types.DataCollectionOptions{
 					IsDiagnosticsEventsEnabled: ptr.Bool(true),
 					IsHealthMonitoringEnabled:  ptr.Bool(true),
@@ -4138,8 +4305,23 @@ func TestCheckResponseSnapshot_ListCloudVmClusters(t *testing.T) {
 				CloudVmClusterArn:             ptr.String("__CloudVmClusterArn__"),
 				CloudExadataInfrastructureId:  ptr.String("__CloudExadataInfrastructureId__"),
 				CloudExadataInfrastructureArn: ptr.String("__CloudExadataInfrastructureArn__"),
-				ClusterName:                   ptr.String("__ClusterName__"),
-				CpuCoreCount:                  ptr.Int32(1),
+				ExascaleDbStorageVaultId:      ptr.String("__ExascaleDbStorageVaultId__"),
+				ExascaleDbStorageVaultArn:     ptr.String("__ExascaleDbStorageVaultArn__"),
+				StorageManagementType:         types.StorageManagementType("ASM"),
+				VmFileSystemStorageType:       types.VmStorageType("LOCAL"),
+				VmBackupStorageType:           types.VmStorageType("LOCAL"),
+				FileSystemConfigurationDetails: []types.FileSystemConfigurationDetails{
+					{
+						MountPoint:          ptr.String("__MountPoint__"),
+						FileSystemSizeInGBs: ptr.Int32(1),
+					},
+					{
+						MountPoint:          ptr.String("__MountPoint__"),
+						FileSystemSizeInGBs: ptr.Int32(1),
+					},
+				},
+				ClusterName:  ptr.String("__ClusterName__"),
+				CpuCoreCount: ptr.Int32(1),
 				DataCollectionOptions: &types.DataCollectionOptions{
 					IsDiagnosticsEventsEnabled: ptr.Bool(true),
 					IsHealthMonitoringEnabled:  ptr.Bool(true),
@@ -4741,12 +4923,14 @@ func TestCheckResponseSnapshot_ListExascaleDbStorageVaults(t *testing.T) {
 					types.ShapeAttribute("SMART_STORAGE"),
 					types.ShapeAttribute("SMART_STORAGE"),
 				},
-				AutoscaleLimitInGBs: ptr.Int32(1),
-				AvailabilityZone:    ptr.String("__AvailabilityZone__"),
-				AvailabilityZoneId:  ptr.String("__AvailabilityZoneId__"),
-				CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				Description:         ptr.String("__Description__"),
-				DisplayName:         ptr.String("__DisplayName__"),
+				AutoscaleLimitInGBs:           ptr.Int32(1),
+				AvailabilityZone:              ptr.String("__AvailabilityZone__"),
+				AvailabilityZoneId:            ptr.String("__AvailabilityZoneId__"),
+				CloudExadataInfrastructureArn: ptr.String("__CloudExadataInfrastructureArn__"),
+				CloudExadataInfrastructureId:  ptr.String("__CloudExadataInfrastructureId__"),
+				CreatedAt:                     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Description:                   ptr.String("__Description__"),
+				DisplayName:                   ptr.String("__DisplayName__"),
 				VmClusterArns: []string{
 					"__Member__",
 					"__Member__",
@@ -4769,6 +4953,7 @@ func TestCheckResponseSnapshot_ListExascaleDbStorageVaults(t *testing.T) {
 				Status:                types.ResourceStatus("AVAILABLE"),
 				StatusReason:          ptr.String("__StatusReason__"),
 				TimeZone:              ptr.String("__TimeZone__"),
+				VaultType:             types.ExascaleDbStorageVaultType("EXASCALE_INFRASTRUCTURE"),
 			},
 			{
 				ExascaleDbStorageVaultId:      ptr.String("__ExascaleDbStorageVaultId__"),
@@ -4777,12 +4962,14 @@ func TestCheckResponseSnapshot_ListExascaleDbStorageVaults(t *testing.T) {
 					types.ShapeAttribute("SMART_STORAGE"),
 					types.ShapeAttribute("SMART_STORAGE"),
 				},
-				AutoscaleLimitInGBs: ptr.Int32(1),
-				AvailabilityZone:    ptr.String("__AvailabilityZone__"),
-				AvailabilityZoneId:  ptr.String("__AvailabilityZoneId__"),
-				CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				Description:         ptr.String("__Description__"),
-				DisplayName:         ptr.String("__DisplayName__"),
+				AutoscaleLimitInGBs:           ptr.Int32(1),
+				AvailabilityZone:              ptr.String("__AvailabilityZone__"),
+				AvailabilityZoneId:            ptr.String("__AvailabilityZoneId__"),
+				CloudExadataInfrastructureArn: ptr.String("__CloudExadataInfrastructureArn__"),
+				CloudExadataInfrastructureId:  ptr.String("__CloudExadataInfrastructureId__"),
+				CreatedAt:                     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Description:                   ptr.String("__Description__"),
+				DisplayName:                   ptr.String("__DisplayName__"),
 				VmClusterArns: []string{
 					"__Member__",
 					"__Member__",
@@ -4805,6 +4992,7 @@ func TestCheckResponseSnapshot_ListExascaleDbStorageVaults(t *testing.T) {
 				Status:                types.ResourceStatus("AVAILABLE"),
 				StatusReason:          ptr.String("__StatusReason__"),
 				TimeZone:              ptr.String("__TimeZone__"),
+				VaultType:             types.ExascaleDbStorageVaultType("EXASCALE_INFRASTRUCTURE"),
 			},
 		},
 	}
@@ -4817,8 +5005,10 @@ func TestCheckResponseSnapshot_ListExascaleDbStorageVaults(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.ListExascaleDbStorageVaults(context.Background(), &ListExascaleDbStorageVaultsInput{
-		MaxResults: ptr.Int32(1),
-		NextToken:  ptr.String("__NextToken__"),
+		MaxResults:                   ptr.Int32(1),
+		NextToken:                    ptr.String("__NextToken__"),
+		CloudExadataInfrastructureId: ptr.String("__CloudExadataInfrastructureId__"),
+		VaultType:                    types.ExascaleDbStorageVaultType("EXASCALE_INFRASTRUCTURE"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -5451,6 +5641,34 @@ func TestCheckResponseSnapshot_StartAutonomousDatabase(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_StartAutonomousDatabaseRefresh(t *testing.T) {
+	want := &StartAutonomousDatabaseRefreshOutput{
+		AutonomousDatabaseId: ptr.String("__AutonomousDatabaseId__"),
+		DisplayName:          ptr.String("__DisplayName__"),
+		Status:               types.AutonomousDatabaseResourceStatus("AVAILABLE"),
+		StatusReason:         ptr.String("__StatusReason__"),
+		RefreshableStatus:    types.RefreshableStatus("REFRESHING"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("StartAutonomousDatabaseRefresh.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.StartAutonomousDatabaseRefresh(context.Background(), &StartAutonomousDatabaseRefreshInput{
+		AutonomousDatabaseId: ptr.String("__AutonomousDatabaseId__"),
+		TimeOfRefreshCutoff:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "StartAutonomousDatabaseRefresh.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_StartDbNode(t *testing.T) {
 	want := &StartDbNodeOutput{
 		DbNodeId:     ptr.String("__DbNodeId__"),
@@ -5769,14 +5987,14 @@ func TestCheckResponseSnapshot_UpdateAutonomousDatabaseBackup(t *testing.T) {
 	}
 }
 
-func TestCheckResponseSnapshot_UpdateCloudExadataInfrastructure(t *testing.T) {
-	want := &UpdateCloudExadataInfrastructureOutput{
-		DisplayName:                  ptr.String("__DisplayName__"),
-		Status:                       types.ResourceStatus("AVAILABLE"),
-		StatusReason:                 ptr.String("__StatusReason__"),
-		CloudExadataInfrastructureId: ptr.String("__CloudExadataInfrastructureId__"),
+func TestCheckResponseSnapshot_UpdateCloudAutonomousVmCluster(t *testing.T) {
+	want := &UpdateCloudAutonomousVmClusterOutput{
+		DisplayName:                ptr.String("__DisplayName__"),
+		Status:                     types.ResourceStatus("AVAILABLE"),
+		StatusReason:               ptr.String("__StatusReason__"),
+		CloudAutonomousVmClusterId: ptr.String("__CloudAutonomousVmClusterId__"),
 	}
-	status, header, body, err := serdeRespReadSnapshot("UpdateCloudExadataInfrastructure.response")
+	status, header, body, err := serdeRespReadSnapshot("UpdateCloudAutonomousVmCluster.response")
 	if errors.Is(err, fs.ErrNotExist) {
 		t.Skip("no response snapshot fixture")
 	}
@@ -5784,8 +6002,13 @@ func TestCheckResponseSnapshot_UpdateCloudExadataInfrastructure(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	got, err := svc.UpdateCloudExadataInfrastructure(context.Background(), &UpdateCloudExadataInfrastructureInput{
-		CloudExadataInfrastructureId: ptr.String("__CloudExadataInfrastructureId__"),
+	got, err := svc.UpdateCloudAutonomousVmCluster(context.Background(), &UpdateCloudAutonomousVmClusterInput{
+		CloudAutonomousVmClusterId:     ptr.String("__CloudAutonomousVmClusterId__"),
+		AutonomousDataStorageSizeInTBs: ptr.Float64(1.0),
+		CpuCoreCountPerNode:            ptr.Int32(1),
+		Description:                    ptr.String("__Description__"),
+		DisplayName:                    ptr.String("__DisplayName__"),
+		LicenseModel:                   types.LicenseModel("BRING_YOUR_OWN_LICENSE"),
 		MaintenanceWindow: &types.MaintenanceWindow{
 			CustomActionTimeoutInMins: ptr.Int32(1),
 			DaysOfWeek: []types.DayOfWeek{
@@ -5818,12 +6041,142 @@ func TestCheckResponseSnapshot_UpdateCloudExadataInfrastructure(t *testing.T) {
 				1,
 			},
 		},
+		TotalContainerDatabases: ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateCloudAutonomousVmCluster.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateCloudExadataInfrastructure(t *testing.T) {
+	want := &UpdateCloudExadataInfrastructureOutput{
+		DisplayName:                  ptr.String("__DisplayName__"),
+		Status:                       types.ResourceStatus("AVAILABLE"),
+		StatusReason:                 ptr.String("__StatusReason__"),
+		CloudExadataInfrastructureId: ptr.String("__CloudExadataInfrastructureId__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateCloudExadataInfrastructure.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateCloudExadataInfrastructure(context.Background(), &UpdateCloudExadataInfrastructureInput{
+		CloudExadataInfrastructureId: ptr.String("__CloudExadataInfrastructureId__"),
+		DisplayName:                  ptr.String("__DisplayName__"),
+		ComputeCount:                 ptr.Int32(1),
+		MaintenanceWindow: &types.MaintenanceWindow{
+			CustomActionTimeoutInMins: ptr.Int32(1),
+			DaysOfWeek: []types.DayOfWeek{
+				{
+					Name: types.DayOfWeekName("MONDAY"),
+				},
+				{
+					Name: types.DayOfWeekName("MONDAY"),
+				},
+			},
+			HoursOfDay: []int32{
+				1,
+				1,
+			},
+			IsCustomActionTimeoutEnabled: ptr.Bool(true),
+			LeadTimeInWeeks:              ptr.Int32(1),
+			Months: []types.Month{
+				{
+					Name: types.MonthName("JANUARY"),
+				},
+				{
+					Name: types.MonthName("JANUARY"),
+				},
+			},
+			PatchingMode: types.PatchingModeType("ROLLING"),
+			Preference:   types.PreferenceType("NO_PREFERENCE"),
+			SkipRu:       ptr.Bool(true),
+			WeeksOfMonth: []int32{
+				1,
+				1,
+			},
+		},
+		StorageCount: ptr.Int32(1),
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "UpdateCloudExadataInfrastructure.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateCloudExadataInfrastructureStorageCapacity(t *testing.T) {
+	want := &UpdateCloudExadataInfrastructureStorageCapacityOutput{
+		DisplayName:                  ptr.String("__DisplayName__"),
+		Status:                       types.ResourceStatus("AVAILABLE"),
+		StatusReason:                 ptr.String("__StatusReason__"),
+		CloudExadataInfrastructureId: ptr.String("__CloudExadataInfrastructureId__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateCloudExadataInfrastructureStorageCapacity.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateCloudExadataInfrastructureStorageCapacity(context.Background(), &UpdateCloudExadataInfrastructureStorageCapacityInput{
+		CloudExadataInfrastructureId: ptr.String("__CloudExadataInfrastructureId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateCloudExadataInfrastructureStorageCapacity.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateCloudVmCluster(t *testing.T) {
+	want := &UpdateCloudVmClusterOutput{
+		DisplayName:      ptr.String("__DisplayName__"),
+		Status:           types.ResourceStatus("AVAILABLE"),
+		StatusReason:     ptr.String("__StatusReason__"),
+		CloudVmClusterId: ptr.String("__CloudVmClusterId__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateCloudVmCluster.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateCloudVmCluster(context.Background(), &UpdateCloudVmClusterInput{
+		CloudVmClusterId: ptr.String("__CloudVmClusterId__"),
+		CpuCoreCount:     ptr.Int32(1),
+		DataCollectionOptions: &types.DataCollectionOptions{
+			IsDiagnosticsEventsEnabled: ptr.Bool(true),
+			IsHealthMonitoringEnabled:  ptr.Bool(true),
+			IsIncidentLogsEnabled:      ptr.Bool(true),
+		},
+		DataStorageSizeInTBs:   ptr.Float64(1.0),
+		DbNodeStorageSizeInGBs: ptr.Int32(1),
+		DisplayName:            ptr.String("__DisplayName__"),
+		SshPublicKeys: []string{
+			"__Member__",
+			"__Member__",
+		},
+		LicenseModel:     types.LicenseModel("BRING_YOUR_OWN_LICENSE"),
+		MemorySizeInGBs:  ptr.Int32(1),
+		StorageSizeInGBs: ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateCloudVmCluster.response", err)
 	}
 }
 
@@ -5867,6 +6220,34 @@ func TestCheckResponseSnapshot_UpdateExadbVmCluster(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "UpdateExadbVmCluster.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateExascaleCloudExadataInfrastructure(t *testing.T) {
+	want := &UpdateExascaleCloudExadataInfrastructureOutput{
+		DisplayName:                  ptr.String("__DisplayName__"),
+		Status:                       types.ResourceStatus("AVAILABLE"),
+		StatusReason:                 ptr.String("__StatusReason__"),
+		CloudExadataInfrastructureId: ptr.String("__CloudExadataInfrastructureId__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateExascaleCloudExadataInfrastructure.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateExascaleCloudExadataInfrastructure(context.Background(), &UpdateExascaleCloudExadataInfrastructureInput{
+		CloudExadataInfrastructureId: ptr.String("__CloudExadataInfrastructureId__"),
+		TotalStorageSizeInGBs:        ptr.Int32(1),
+		TotalVmStorageSizeInGBs:      ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateExascaleCloudExadataInfrastructure.response", err)
 	}
 }
 

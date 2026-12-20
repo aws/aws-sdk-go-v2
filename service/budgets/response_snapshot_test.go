@@ -125,6 +125,20 @@ func TestCheckResponseSnapshot_CreateBudget(t *testing.T) {
 				Amount: ptr.String("__Amount__"),
 				Unit:   ptr.String("__Unit__"),
 			},
+			BudgetLimitDimensions: []types.BudgetLimitDimension{
+				{
+					Type: types.BudgetLimitDimensionType("DIMENSION"),
+					Key:  ptr.String("__Key__"),
+				},
+				{
+					Type: types.BudgetLimitDimensionType("DIMENSION"),
+					Key:  ptr.String("__Key__"),
+				},
+			},
+			SpendAttributions: []types.SpendAttribution{
+				types.SpendAttribution("IDENTITY_CENTER_USER"),
+				types.SpendAttribution("IDENTITY_CENTER_USER"),
+			},
 			PlannedBudgetLimits: map[string]types.Spend{
 				"key0": {
 					Amount: ptr.String("__Amount__"),
@@ -196,6 +210,17 @@ func TestCheckResponseSnapshot_CreateBudget(t *testing.T) {
 						types.MatchOption("EQUALS"),
 					},
 				},
+				IdentityCenterAttributes: &types.IdentityCenterAttributeValues{
+					Key: types.IdentityCenterAttributeName("organization"),
+					Values: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MatchOptions: []types.MatchOption{
+						types.MatchOption("EQUALS"),
+						types.MatchOption("EQUALS"),
+					},
+				},
 				Tags: &types.TagValues{
 					Key: ptr.String("__Key__"),
 					Values: []string{
@@ -218,6 +243,17 @@ func TestCheckResponseSnapshot_CreateBudget(t *testing.T) {
 						types.MatchOption("EQUALS"),
 					},
 				},
+				ProductAttributes: &types.ProductAttributeValues{
+					Key: ptr.String("__Key__"),
+					Values: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MatchOptions: []types.MatchOption{
+						types.MatchOption("EQUALS"),
+						types.MatchOption("EQUALS"),
+					},
+				},
 			},
 			Metrics: []types.Metric{
 				types.Metric("BlendedCost"),
@@ -229,6 +265,15 @@ func TestCheckResponseSnapshot_CreateBudget(t *testing.T) {
 				StatusReason:    types.HealthStatusReason("BILLING_VIEW_NO_ACCESS"),
 				LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
+			SpendSummary: &types.SpendSummary{
+				PrincipalsWithSpend: ptr.Int32(1),
+				LimitsReached:       ptr.Int32(1),
+				TotalSpend: &types.Spend{
+					Amount: ptr.String("__Amount__"),
+					Unit:   ptr.String("__Unit__"),
+				},
+				LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
 		},
 		NotificationsWithSubscribers: []types.NotificationWithSubscribers{
 			{
@@ -238,6 +283,7 @@ func TestCheckResponseSnapshot_CreateBudget(t *testing.T) {
 					Threshold:          1.0,
 					ThresholdType:      types.ThresholdType("PERCENTAGE"),
 					NotificationState:  types.NotificationState("OK"),
+					InAlarmCount:       ptr.Int32(1),
 				},
 				Subscribers: []types.Subscriber{
 					{
@@ -257,6 +303,7 @@ func TestCheckResponseSnapshot_CreateBudget(t *testing.T) {
 					Threshold:          1.0,
 					ThresholdType:      types.ThresholdType("PERCENTAGE"),
 					NotificationState:  types.NotificationState("OK"),
+					InAlarmCount:       ptr.Int32(1),
 				},
 				Subscribers: []types.Subscriber{
 					{
@@ -343,6 +390,9 @@ func TestCheckResponseSnapshot_CreateBudgetAction(t *testing.T) {
 					"__Member__",
 				},
 			},
+			BlockServiceActionDefinition: &types.BlockServiceActionDefinition{
+				Service: types.BlockedService("BEDROCK"),
+			},
 		},
 		ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
 		ApprovalModel:    types.ApprovalModel("AUTOMATIC"),
@@ -394,6 +444,7 @@ func TestCheckResponseSnapshot_CreateNotification(t *testing.T) {
 			Threshold:          1.0,
 			ThresholdType:      types.ThresholdType("PERCENTAGE"),
 			NotificationState:  types.NotificationState("OK"),
+			InAlarmCount:       ptr.Int32(1),
 		},
 		Subscribers: []types.Subscriber{
 			{
@@ -433,6 +484,7 @@ func TestCheckResponseSnapshot_CreateSubscriber(t *testing.T) {
 			Threshold:          1.0,
 			ThresholdType:      types.ThresholdType("PERCENTAGE"),
 			NotificationState:  types.NotificationState("OK"),
+			InAlarmCount:       ptr.Int32(1),
 		},
 		Subscriber: &types.Subscriber{
 			SubscriptionType: types.SubscriptionType("SNS"),
@@ -513,6 +565,9 @@ func TestCheckResponseSnapshot_DeleteBudgetAction(t *testing.T) {
 						"__Member__",
 					},
 				},
+				BlockServiceActionDefinition: &types.BlockServiceActionDefinition{
+					Service: types.BlockedService("BEDROCK"),
+				},
 			},
 			ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
 			ApprovalModel:    types.ApprovalModel("AUTOMATIC"),
@@ -569,6 +624,7 @@ func TestCheckResponseSnapshot_DeleteNotification(t *testing.T) {
 			Threshold:          1.0,
 			ThresholdType:      types.ThresholdType("PERCENTAGE"),
 			NotificationState:  types.NotificationState("OK"),
+			InAlarmCount:       ptr.Int32(1),
 		},
 	})
 	if err != nil {
@@ -598,6 +654,7 @@ func TestCheckResponseSnapshot_DeleteSubscriber(t *testing.T) {
 			Threshold:          1.0,
 			ThresholdType:      types.ThresholdType("PERCENTAGE"),
 			NotificationState:  types.NotificationState("OK"),
+			InAlarmCount:       ptr.Int32(1),
 		},
 		Subscriber: &types.Subscriber{
 			SubscriptionType: types.SubscriptionType("SNS"),
@@ -619,6 +676,20 @@ func TestCheckResponseSnapshot_DescribeBudget(t *testing.T) {
 			BudgetLimit: &types.Spend{
 				Amount: ptr.String("__Amount__"),
 				Unit:   ptr.String("__Unit__"),
+			},
+			BudgetLimitDimensions: []types.BudgetLimitDimension{
+				{
+					Type: types.BudgetLimitDimensionType("DIMENSION"),
+					Key:  ptr.String("__Key__"),
+				},
+				{
+					Type: types.BudgetLimitDimensionType("DIMENSION"),
+					Key:  ptr.String("__Key__"),
+				},
+			},
+			SpendAttributions: []types.SpendAttribution{
+				types.SpendAttribution("IDENTITY_CENTER_USER"),
+				types.SpendAttribution("IDENTITY_CENTER_USER"),
 			},
 			PlannedBudgetLimits: map[string]types.Spend{
 				"key0": {
@@ -691,6 +762,17 @@ func TestCheckResponseSnapshot_DescribeBudget(t *testing.T) {
 						types.MatchOption("EQUALS"),
 					},
 				},
+				IdentityCenterAttributes: &types.IdentityCenterAttributeValues{
+					Key: types.IdentityCenterAttributeName("organization"),
+					Values: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MatchOptions: []types.MatchOption{
+						types.MatchOption("EQUALS"),
+						types.MatchOption("EQUALS"),
+					},
+				},
 				Tags: &types.TagValues{
 					Key: ptr.String("__Key__"),
 					Values: []string{
@@ -713,6 +795,17 @@ func TestCheckResponseSnapshot_DescribeBudget(t *testing.T) {
 						types.MatchOption("EQUALS"),
 					},
 				},
+				ProductAttributes: &types.ProductAttributeValues{
+					Key: ptr.String("__Key__"),
+					Values: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MatchOptions: []types.MatchOption{
+						types.MatchOption("EQUALS"),
+						types.MatchOption("EQUALS"),
+					},
+				},
 			},
 			Metrics: []types.Metric{
 				types.Metric("BlendedCost"),
@@ -722,6 +815,15 @@ func TestCheckResponseSnapshot_DescribeBudget(t *testing.T) {
 			HealthStatus: &types.HealthStatus{
 				Status:          types.HealthStatusValue("HEALTHY"),
 				StatusReason:    types.HealthStatusReason("BILLING_VIEW_NO_ACCESS"),
+				LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			SpendSummary: &types.SpendSummary{
+				PrincipalsWithSpend: ptr.Int32(1),
+				LimitsReached:       ptr.Int32(1),
+				TotalSpend: &types.Spend{
+					Amount: ptr.String("__Amount__"),
+					Unit:   ptr.String("__Unit__"),
+				},
 				LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 		},
@@ -790,6 +892,9 @@ func TestCheckResponseSnapshot_DescribeBudgetAction(t *testing.T) {
 						"__Member__",
 						"__Member__",
 					},
+				},
+				BlockServiceActionDefinition: &types.BlockServiceActionDefinition{
+					Service: types.BlockedService("BEDROCK"),
 				},
 			},
 			ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
@@ -877,6 +982,9 @@ func TestCheckResponseSnapshot_DescribeBudgetActionHistories(t *testing.T) {
 									"__Member__",
 								},
 							},
+							BlockServiceActionDefinition: &types.BlockServiceActionDefinition{
+								Service: types.BlockedService("BEDROCK"),
+							},
 						},
 						ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
 						ApprovalModel:    types.ApprovalModel("AUTOMATIC"),
@@ -939,6 +1047,9 @@ func TestCheckResponseSnapshot_DescribeBudgetActionHistories(t *testing.T) {
 									"__Member__",
 									"__Member__",
 								},
+							},
+							BlockServiceActionDefinition: &types.BlockServiceActionDefinition{
+								Service: types.BlockedService("BEDROCK"),
 							},
 						},
 						ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
@@ -1030,6 +1141,9 @@ func TestCheckResponseSnapshot_DescribeBudgetActionsForAccount(t *testing.T) {
 							"__Member__",
 						},
 					},
+					BlockServiceActionDefinition: &types.BlockServiceActionDefinition{
+						Service: types.BlockedService("BEDROCK"),
+					},
 				},
 				ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
 				ApprovalModel:    types.ApprovalModel("AUTOMATIC"),
@@ -1085,6 +1199,9 @@ func TestCheckResponseSnapshot_DescribeBudgetActionsForAccount(t *testing.T) {
 							"__Member__",
 						},
 					},
+					BlockServiceActionDefinition: &types.BlockServiceActionDefinition{
+						Service: types.BlockedService("BEDROCK"),
+					},
 				},
 				ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
 				ApprovalModel:    types.ApprovalModel("AUTOMATIC"),
@@ -1115,6 +1232,10 @@ func TestCheckResponseSnapshot_DescribeBudgetActionsForAccount(t *testing.T) {
 		AccountId:  ptr.String("__AccountId__"),
 		MaxResults: ptr.Int32(1),
 		NextToken:  ptr.String("__NextToken__"),
+		Metrics: []types.Metric{
+			types.Metric("BlendedCost"),
+			types.Metric("BlendedCost"),
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -1167,6 +1288,9 @@ func TestCheckResponseSnapshot_DescribeBudgetActionsForBudget(t *testing.T) {
 							"__Member__",
 						},
 					},
+					BlockServiceActionDefinition: &types.BlockServiceActionDefinition{
+						Service: types.BlockedService("BEDROCK"),
+					},
 				},
 				ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
 				ApprovalModel:    types.ApprovalModel("AUTOMATIC"),
@@ -1222,6 +1346,9 @@ func TestCheckResponseSnapshot_DescribeBudgetActionsForBudget(t *testing.T) {
 							"__Member__",
 						},
 					},
+					BlockServiceActionDefinition: &types.BlockServiceActionDefinition{
+						Service: types.BlockedService("BEDROCK"),
+					},
 				},
 				ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
 				ApprovalModel:    types.ApprovalModel("AUTOMATIC"),
@@ -1273,6 +1400,7 @@ func TestCheckResponseSnapshot_DescribeBudgetNotificationsForAccount(t *testing.
 						Threshold:          1.0,
 						ThresholdType:      types.ThresholdType("PERCENTAGE"),
 						NotificationState:  types.NotificationState("OK"),
+						InAlarmCount:       ptr.Int32(1),
 					},
 					{
 						NotificationType:   types.NotificationType("ACTUAL"),
@@ -1280,6 +1408,7 @@ func TestCheckResponseSnapshot_DescribeBudgetNotificationsForAccount(t *testing.
 						Threshold:          1.0,
 						ThresholdType:      types.ThresholdType("PERCENTAGE"),
 						NotificationState:  types.NotificationState("OK"),
+						InAlarmCount:       ptr.Int32(1),
 					},
 				},
 				BudgetName: ptr.String("__BudgetName__"),
@@ -1292,6 +1421,7 @@ func TestCheckResponseSnapshot_DescribeBudgetNotificationsForAccount(t *testing.
 						Threshold:          1.0,
 						ThresholdType:      types.ThresholdType("PERCENTAGE"),
 						NotificationState:  types.NotificationState("OK"),
+						InAlarmCount:       ptr.Int32(1),
 					},
 					{
 						NotificationType:   types.NotificationType("ACTUAL"),
@@ -1299,6 +1429,7 @@ func TestCheckResponseSnapshot_DescribeBudgetNotificationsForAccount(t *testing.
 						Threshold:          1.0,
 						ThresholdType:      types.ThresholdType("PERCENTAGE"),
 						NotificationState:  types.NotificationState("OK"),
+						InAlarmCount:       ptr.Int32(1),
 					},
 				},
 				BudgetName: ptr.String("__BudgetName__"),
@@ -1318,6 +1449,10 @@ func TestCheckResponseSnapshot_DescribeBudgetNotificationsForAccount(t *testing.
 		AccountId:  ptr.String("__AccountId__"),
 		MaxResults: ptr.Int32(1),
 		NextToken:  ptr.String("__NextToken__"),
+		Metrics: []types.Metric{
+			types.Metric("BlendedCost"),
+			types.Metric("BlendedCost"),
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -1404,6 +1539,17 @@ func TestCheckResponseSnapshot_DescribeBudgetPerformanceHistory(t *testing.T) {
 						types.MatchOption("EQUALS"),
 					},
 				},
+				IdentityCenterAttributes: &types.IdentityCenterAttributeValues{
+					Key: types.IdentityCenterAttributeName("organization"),
+					Values: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MatchOptions: []types.MatchOption{
+						types.MatchOption("EQUALS"),
+						types.MatchOption("EQUALS"),
+					},
+				},
 				Tags: &types.TagValues{
 					Key: ptr.String("__Key__"),
 					Values: []string{
@@ -1416,6 +1562,17 @@ func TestCheckResponseSnapshot_DescribeBudgetPerformanceHistory(t *testing.T) {
 					},
 				},
 				CostCategories: &types.CostCategoryValues{
+					Key: ptr.String("__Key__"),
+					Values: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MatchOptions: []types.MatchOption{
+						types.MatchOption("EQUALS"),
+						types.MatchOption("EQUALS"),
+					},
+				},
+				ProductAttributes: &types.ProductAttributeValues{
 					Key: ptr.String("__Key__"),
 					Values: []string{
 						"__Member__",
@@ -1460,6 +1617,258 @@ func TestCheckResponseSnapshot_DescribeBudgetPerformanceHistory(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DescribeBudgetSpend(t *testing.T) {
+	want := &DescribeBudgetSpendOutput{
+		BudgetLimit: &types.Spend{
+			Amount: ptr.String("__Amount__"),
+			Unit:   ptr.String("__Unit__"),
+		},
+		BudgetLimitDimensions: []types.BudgetLimitDimension{
+			{
+				Type: types.BudgetLimitDimensionType("DIMENSION"),
+				Key:  ptr.String("__Key__"),
+			},
+			{
+				Type: types.BudgetLimitDimensionType("DIMENSION"),
+				Key:  ptr.String("__Key__"),
+			},
+		},
+		GroupDefinitions: []types.GroupDefinition{
+			{
+				Type: types.BudgetLimitDimensionType("DIMENSION"),
+				Key:  ptr.String("__Key__"),
+			},
+			{
+				Type: types.BudgetLimitDimensionType("DIMENSION"),
+				Key:  ptr.String("__Key__"),
+			},
+		},
+		SpendByGroup: []types.SpendGroup{
+			{
+				Keys: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Spend: &types.Spend{
+					Amount: ptr.String("__Amount__"),
+					Unit:   ptr.String("__Unit__"),
+				},
+				LimitStatus:   types.LimitStatus("WITHIN_LIMIT"),
+				LastUsageTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				Keys: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Spend: &types.Spend{
+					Amount: ptr.String("__Amount__"),
+					Unit:   ptr.String("__Unit__"),
+				},
+				LimitStatus:   types.LimitStatus("WITHIN_LIMIT"),
+				LastUsageTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		TimePeriod: &types.TimePeriod{
+			Start: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			End:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+		LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		NextToken:       ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeBudgetSpend.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeBudgetSpend(context.Background(), &DescribeBudgetSpendInput{
+		AccountId:  ptr.String("__AccountId__"),
+		BudgetName: ptr.String("__BudgetName__"),
+		GroupBy: []types.GroupDefinition{
+			{
+				Type: types.BudgetLimitDimensionType("DIMENSION"),
+				Key:  ptr.String("__Key__"),
+			},
+			{
+				Type: types.BudgetLimitDimensionType("DIMENSION"),
+				Key:  ptr.String("__Key__"),
+			},
+		},
+		FilterExpression: &types.Expression{
+			Or: []types.Expression{
+				{},
+				{},
+			},
+			And: []types.Expression{
+				{},
+				{},
+			},
+			Not: nil,
+			Dimensions: &types.ExpressionDimensionValues{
+				Key: types.Dimension("AZ"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+				MatchOptions: []types.MatchOption{
+					types.MatchOption("EQUALS"),
+					types.MatchOption("EQUALS"),
+				},
+			},
+			IdentityCenterAttributes: &types.IdentityCenterAttributeValues{
+				Key: types.IdentityCenterAttributeName("organization"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+				MatchOptions: []types.MatchOption{
+					types.MatchOption("EQUALS"),
+					types.MatchOption("EQUALS"),
+				},
+			},
+			Tags: &types.TagValues{
+				Key: ptr.String("__Key__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+				MatchOptions: []types.MatchOption{
+					types.MatchOption("EQUALS"),
+					types.MatchOption("EQUALS"),
+				},
+			},
+			CostCategories: &types.CostCategoryValues{
+				Key: ptr.String("__Key__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+				MatchOptions: []types.MatchOption{
+					types.MatchOption("EQUALS"),
+					types.MatchOption("EQUALS"),
+				},
+			},
+			ProductAttributes: &types.ProductAttributeValues{
+				Key: ptr.String("__Key__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+				MatchOptions: []types.MatchOption{
+					types.MatchOption("EQUALS"),
+					types.MatchOption("EQUALS"),
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeBudgetSpend.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeBudgetSpendForPrincipal(t *testing.T) {
+	want := &DescribeBudgetSpendForPrincipalOutput{
+		SpendByBudget: []types.PerBudgetSpendItem{
+			{
+				BudgetName: ptr.String("__BudgetName__"),
+				BudgetLimit: &types.Spend{
+					Amount: ptr.String("__Amount__"),
+					Unit:   ptr.String("__Unit__"),
+				},
+				TimePeriod: &types.TimePeriod{
+					Start: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					End:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				Spend: &types.Spend{
+					Amount: ptr.String("__Amount__"),
+					Unit:   ptr.String("__Unit__"),
+				},
+				LimitStatus:   types.LimitStatus("WITHIN_LIMIT"),
+				LastUsageTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				BudgetLimitDimensions: []types.BudgetLimitDimension{
+					{
+						Type: types.BudgetLimitDimensionType("DIMENSION"),
+						Key:  ptr.String("__Key__"),
+					},
+					{
+						Type: types.BudgetLimitDimensionType("DIMENSION"),
+						Key:  ptr.String("__Key__"),
+					},
+				},
+				LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Keys: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				BudgetName: ptr.String("__BudgetName__"),
+				BudgetLimit: &types.Spend{
+					Amount: ptr.String("__Amount__"),
+					Unit:   ptr.String("__Unit__"),
+				},
+				TimePeriod: &types.TimePeriod{
+					Start: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					End:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				Spend: &types.Spend{
+					Amount: ptr.String("__Amount__"),
+					Unit:   ptr.String("__Unit__"),
+				},
+				LimitStatus:   types.LimitStatus("WITHIN_LIMIT"),
+				LastUsageTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				BudgetLimitDimensions: []types.BudgetLimitDimension{
+					{
+						Type: types.BudgetLimitDimensionType("DIMENSION"),
+						Key:  ptr.String("__Key__"),
+					},
+					{
+						Type: types.BudgetLimitDimensionType("DIMENSION"),
+						Key:  ptr.String("__Key__"),
+					},
+				},
+				LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Keys: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeBudgetSpendForPrincipal.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeBudgetSpendForPrincipal(context.Background(), &DescribeBudgetSpendForPrincipalInput{
+		AccountId: ptr.String("__AccountId__"),
+		Principal: &types.SpendPrincipal{
+			Type: types.SpendPrincipalType("IDENTITY_CENTER_USER"),
+			Id:   ptr.String("__Id__"),
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeBudgetSpendForPrincipal.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DescribeBudgets(t *testing.T) {
 	want := &DescribeBudgetsOutput{
 		Budgets: []types.Budget{
@@ -1468,6 +1877,20 @@ func TestCheckResponseSnapshot_DescribeBudgets(t *testing.T) {
 				BudgetLimit: &types.Spend{
 					Amount: ptr.String("__Amount__"),
 					Unit:   ptr.String("__Unit__"),
+				},
+				BudgetLimitDimensions: []types.BudgetLimitDimension{
+					{
+						Type: types.BudgetLimitDimensionType("DIMENSION"),
+						Key:  ptr.String("__Key__"),
+					},
+					{
+						Type: types.BudgetLimitDimensionType("DIMENSION"),
+						Key:  ptr.String("__Key__"),
+					},
+				},
+				SpendAttributions: []types.SpendAttribution{
+					types.SpendAttribution("IDENTITY_CENTER_USER"),
+					types.SpendAttribution("IDENTITY_CENTER_USER"),
 				},
 				PlannedBudgetLimits: map[string]types.Spend{
 					"key0": {
@@ -1540,6 +1963,17 @@ func TestCheckResponseSnapshot_DescribeBudgets(t *testing.T) {
 							types.MatchOption("EQUALS"),
 						},
 					},
+					IdentityCenterAttributes: &types.IdentityCenterAttributeValues{
+						Key: types.IdentityCenterAttributeName("organization"),
+						Values: []string{
+							"__Member__",
+							"__Member__",
+						},
+						MatchOptions: []types.MatchOption{
+							types.MatchOption("EQUALS"),
+							types.MatchOption("EQUALS"),
+						},
+					},
 					Tags: &types.TagValues{
 						Key: ptr.String("__Key__"),
 						Values: []string{
@@ -1552,6 +1986,17 @@ func TestCheckResponseSnapshot_DescribeBudgets(t *testing.T) {
 						},
 					},
 					CostCategories: &types.CostCategoryValues{
+						Key: ptr.String("__Key__"),
+						Values: []string{
+							"__Member__",
+							"__Member__",
+						},
+						MatchOptions: []types.MatchOption{
+							types.MatchOption("EQUALS"),
+							types.MatchOption("EQUALS"),
+						},
+					},
+					ProductAttributes: &types.ProductAttributeValues{
 						Key: ptr.String("__Key__"),
 						Values: []string{
 							"__Member__",
@@ -1573,12 +2018,35 @@ func TestCheckResponseSnapshot_DescribeBudgets(t *testing.T) {
 					StatusReason:    types.HealthStatusReason("BILLING_VIEW_NO_ACCESS"),
 					LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				},
+				SpendSummary: &types.SpendSummary{
+					PrincipalsWithSpend: ptr.Int32(1),
+					LimitsReached:       ptr.Int32(1),
+					TotalSpend: &types.Spend{
+						Amount: ptr.String("__Amount__"),
+						Unit:   ptr.String("__Unit__"),
+					},
+					LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
 			},
 			{
 				BudgetName: ptr.String("__BudgetName__"),
 				BudgetLimit: &types.Spend{
 					Amount: ptr.String("__Amount__"),
 					Unit:   ptr.String("__Unit__"),
+				},
+				BudgetLimitDimensions: []types.BudgetLimitDimension{
+					{
+						Type: types.BudgetLimitDimensionType("DIMENSION"),
+						Key:  ptr.String("__Key__"),
+					},
+					{
+						Type: types.BudgetLimitDimensionType("DIMENSION"),
+						Key:  ptr.String("__Key__"),
+					},
+				},
+				SpendAttributions: []types.SpendAttribution{
+					types.SpendAttribution("IDENTITY_CENTER_USER"),
+					types.SpendAttribution("IDENTITY_CENTER_USER"),
 				},
 				PlannedBudgetLimits: map[string]types.Spend{
 					"key0": {
@@ -1651,6 +2119,17 @@ func TestCheckResponseSnapshot_DescribeBudgets(t *testing.T) {
 							types.MatchOption("EQUALS"),
 						},
 					},
+					IdentityCenterAttributes: &types.IdentityCenterAttributeValues{
+						Key: types.IdentityCenterAttributeName("organization"),
+						Values: []string{
+							"__Member__",
+							"__Member__",
+						},
+						MatchOptions: []types.MatchOption{
+							types.MatchOption("EQUALS"),
+							types.MatchOption("EQUALS"),
+						},
+					},
 					Tags: &types.TagValues{
 						Key: ptr.String("__Key__"),
 						Values: []string{
@@ -1673,6 +2152,17 @@ func TestCheckResponseSnapshot_DescribeBudgets(t *testing.T) {
 							types.MatchOption("EQUALS"),
 						},
 					},
+					ProductAttributes: &types.ProductAttributeValues{
+						Key: ptr.String("__Key__"),
+						Values: []string{
+							"__Member__",
+							"__Member__",
+						},
+						MatchOptions: []types.MatchOption{
+							types.MatchOption("EQUALS"),
+							types.MatchOption("EQUALS"),
+						},
+					},
 				},
 				Metrics: []types.Metric{
 					types.Metric("BlendedCost"),
@@ -1682,6 +2172,15 @@ func TestCheckResponseSnapshot_DescribeBudgets(t *testing.T) {
 				HealthStatus: &types.HealthStatus{
 					Status:          types.HealthStatusValue("HEALTHY"),
 					StatusReason:    types.HealthStatusReason("BILLING_VIEW_NO_ACCESS"),
+					LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				SpendSummary: &types.SpendSummary{
+					PrincipalsWithSpend: ptr.Int32(1),
+					LimitsReached:       ptr.Int32(1),
+					TotalSpend: &types.Spend{
+						Amount: ptr.String("__Amount__"),
+						Unit:   ptr.String("__Unit__"),
+					},
 					LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				},
 			},
@@ -1701,6 +2200,10 @@ func TestCheckResponseSnapshot_DescribeBudgets(t *testing.T) {
 		MaxResults:           ptr.Int32(1),
 		NextToken:            ptr.String("__NextToken__"),
 		ShowFilterExpression: ptr.Bool(true),
+		Metrics: []types.Metric{
+			types.Metric("BlendedCost"),
+			types.Metric("BlendedCost"),
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -1719,6 +2222,7 @@ func TestCheckResponseSnapshot_DescribeNotificationsForBudget(t *testing.T) {
 				Threshold:          1.0,
 				ThresholdType:      types.ThresholdType("PERCENTAGE"),
 				NotificationState:  types.NotificationState("OK"),
+				InAlarmCount:       ptr.Int32(1),
 			},
 			{
 				NotificationType:   types.NotificationType("ACTUAL"),
@@ -1726,6 +2230,7 @@ func TestCheckResponseSnapshot_DescribeNotificationsForBudget(t *testing.T) {
 				Threshold:          1.0,
 				ThresholdType:      types.ThresholdType("PERCENTAGE"),
 				NotificationState:  types.NotificationState("OK"),
+				InAlarmCount:       ptr.Int32(1),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -1783,6 +2288,7 @@ func TestCheckResponseSnapshot_DescribeSubscribersForNotification(t *testing.T) 
 			Threshold:          1.0,
 			ThresholdType:      types.ThresholdType("PERCENTAGE"),
 			NotificationState:  types.NotificationState("OK"),
+			InAlarmCount:       ptr.Int32(1),
 		},
 		MaxResults: ptr.Int32(1),
 		NextToken:  ptr.String("__NextToken__"),
@@ -1930,6 +2436,20 @@ func TestCheckResponseSnapshot_UpdateBudget(t *testing.T) {
 				Amount: ptr.String("__Amount__"),
 				Unit:   ptr.String("__Unit__"),
 			},
+			BudgetLimitDimensions: []types.BudgetLimitDimension{
+				{
+					Type: types.BudgetLimitDimensionType("DIMENSION"),
+					Key:  ptr.String("__Key__"),
+				},
+				{
+					Type: types.BudgetLimitDimensionType("DIMENSION"),
+					Key:  ptr.String("__Key__"),
+				},
+			},
+			SpendAttributions: []types.SpendAttribution{
+				types.SpendAttribution("IDENTITY_CENTER_USER"),
+				types.SpendAttribution("IDENTITY_CENTER_USER"),
+			},
 			PlannedBudgetLimits: map[string]types.Spend{
 				"key0": {
 					Amount: ptr.String("__Amount__"),
@@ -2001,6 +2521,17 @@ func TestCheckResponseSnapshot_UpdateBudget(t *testing.T) {
 						types.MatchOption("EQUALS"),
 					},
 				},
+				IdentityCenterAttributes: &types.IdentityCenterAttributeValues{
+					Key: types.IdentityCenterAttributeName("organization"),
+					Values: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MatchOptions: []types.MatchOption{
+						types.MatchOption("EQUALS"),
+						types.MatchOption("EQUALS"),
+					},
+				},
 				Tags: &types.TagValues{
 					Key: ptr.String("__Key__"),
 					Values: []string{
@@ -2023,6 +2554,17 @@ func TestCheckResponseSnapshot_UpdateBudget(t *testing.T) {
 						types.MatchOption("EQUALS"),
 					},
 				},
+				ProductAttributes: &types.ProductAttributeValues{
+					Key: ptr.String("__Key__"),
+					Values: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MatchOptions: []types.MatchOption{
+						types.MatchOption("EQUALS"),
+						types.MatchOption("EQUALS"),
+					},
+				},
 			},
 			Metrics: []types.Metric{
 				types.Metric("BlendedCost"),
@@ -2032,6 +2574,15 @@ func TestCheckResponseSnapshot_UpdateBudget(t *testing.T) {
 			HealthStatus: &types.HealthStatus{
 				Status:          types.HealthStatusValue("HEALTHY"),
 				StatusReason:    types.HealthStatusReason("BILLING_VIEW_NO_ACCESS"),
+				LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			SpendSummary: &types.SpendSummary{
+				PrincipalsWithSpend: ptr.Int32(1),
+				LimitsReached:       ptr.Int32(1),
+				TotalSpend: &types.Spend{
+					Amount: ptr.String("__Amount__"),
+					Unit:   ptr.String("__Unit__"),
+				},
 				LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 		},
@@ -2088,6 +2639,9 @@ func TestCheckResponseSnapshot_UpdateBudgetAction(t *testing.T) {
 						"__Member__",
 					},
 				},
+				BlockServiceActionDefinition: &types.BlockServiceActionDefinition{
+					Service: types.BlockedService("BEDROCK"),
+				},
 			},
 			ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
 			ApprovalModel:    types.ApprovalModel("AUTOMATIC"),
@@ -2142,6 +2696,9 @@ func TestCheckResponseSnapshot_UpdateBudgetAction(t *testing.T) {
 						"__Member__",
 						"__Member__",
 					},
+				},
+				BlockServiceActionDefinition: &types.BlockServiceActionDefinition{
+					Service: types.BlockedService("BEDROCK"),
 				},
 			},
 			ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
@@ -2207,6 +2764,9 @@ func TestCheckResponseSnapshot_UpdateBudgetAction(t *testing.T) {
 					"__Member__",
 				},
 			},
+			BlockServiceActionDefinition: &types.BlockServiceActionDefinition{
+				Service: types.BlockedService("BEDROCK"),
+			},
 		},
 		ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
 		ApprovalModel:    types.ApprovalModel("AUTOMATIC"),
@@ -2248,6 +2808,7 @@ func TestCheckResponseSnapshot_UpdateNotification(t *testing.T) {
 			Threshold:          1.0,
 			ThresholdType:      types.ThresholdType("PERCENTAGE"),
 			NotificationState:  types.NotificationState("OK"),
+			InAlarmCount:       ptr.Int32(1),
 		},
 		NewNotification: &types.Notification{
 			NotificationType:   types.NotificationType("ACTUAL"),
@@ -2255,6 +2816,7 @@ func TestCheckResponseSnapshot_UpdateNotification(t *testing.T) {
 			Threshold:          1.0,
 			ThresholdType:      types.ThresholdType("PERCENTAGE"),
 			NotificationState:  types.NotificationState("OK"),
+			InAlarmCount:       ptr.Int32(1),
 		},
 	})
 	if err != nil {
@@ -2284,6 +2846,7 @@ func TestCheckResponseSnapshot_UpdateSubscriber(t *testing.T) {
 			Threshold:          1.0,
 			ThresholdType:      types.ThresholdType("PERCENTAGE"),
 			NotificationState:  types.NotificationState("OK"),
+			InAlarmCount:       ptr.Int32(1),
 		},
 		OldSubscriber: &types.Subscriber{
 			SubscriptionType: types.SubscriptionType("SNS"),
@@ -2321,6 +2884,20 @@ func TestCheckResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 			BudgetLimit: &types.Spend{
 				Amount: ptr.String("__Amount__"),
 				Unit:   ptr.String("__Unit__"),
+			},
+			BudgetLimitDimensions: []types.BudgetLimitDimension{
+				{
+					Type: types.BudgetLimitDimensionType("DIMENSION"),
+					Key:  ptr.String("__Key__"),
+				},
+				{
+					Type: types.BudgetLimitDimensionType("DIMENSION"),
+					Key:  ptr.String("__Key__"),
+				},
+			},
+			SpendAttributions: []types.SpendAttribution{
+				types.SpendAttribution("IDENTITY_CENTER_USER"),
+				types.SpendAttribution("IDENTITY_CENTER_USER"),
 			},
 			PlannedBudgetLimits: map[string]types.Spend{
 				"key0": {
@@ -2393,6 +2970,17 @@ func TestCheckResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 						types.MatchOption("EQUALS"),
 					},
 				},
+				IdentityCenterAttributes: &types.IdentityCenterAttributeValues{
+					Key: types.IdentityCenterAttributeName("organization"),
+					Values: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MatchOptions: []types.MatchOption{
+						types.MatchOption("EQUALS"),
+						types.MatchOption("EQUALS"),
+					},
+				},
 				Tags: &types.TagValues{
 					Key: ptr.String("__Key__"),
 					Values: []string{
@@ -2415,6 +3003,17 @@ func TestCheckResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 						types.MatchOption("EQUALS"),
 					},
 				},
+				ProductAttributes: &types.ProductAttributeValues{
+					Key: ptr.String("__Key__"),
+					Values: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MatchOptions: []types.MatchOption{
+						types.MatchOption("EQUALS"),
+						types.MatchOption("EQUALS"),
+					},
+				},
 			},
 			Metrics: []types.Metric{
 				types.Metric("BlendedCost"),
@@ -2426,6 +3025,15 @@ func TestCheckResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 				StatusReason:    types.HealthStatusReason("BILLING_VIEW_NO_ACCESS"),
 				LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
+			SpendSummary: &types.SpendSummary{
+				PrincipalsWithSpend: ptr.Int32(1),
+				LimitsReached:       ptr.Int32(1),
+				TotalSpend: &types.Spend{
+					Amount: ptr.String("__Amount__"),
+					Unit:   ptr.String("__Unit__"),
+				},
+				LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
 		},
 		NotificationsWithSubscribers: []types.NotificationWithSubscribers{
 			{
@@ -2435,6 +3043,7 @@ func TestCheckResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 					Threshold:          1.0,
 					ThresholdType:      types.ThresholdType("PERCENTAGE"),
 					NotificationState:  types.NotificationState("OK"),
+					InAlarmCount:       ptr.Int32(1),
 				},
 				Subscribers: []types.Subscriber{
 					{
@@ -2454,6 +3063,7 @@ func TestCheckResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 					Threshold:          1.0,
 					ThresholdType:      types.ThresholdType("PERCENTAGE"),
 					NotificationState:  types.NotificationState("OK"),
+					InAlarmCount:       ptr.Int32(1),
 				},
 				Subscribers: []types.Subscriber{
 					{
@@ -2510,6 +3120,20 @@ func TestCheckResponseSnapshot_Error_BillingViewHealthStatusException(t *testing
 				Amount: ptr.String("__Amount__"),
 				Unit:   ptr.String("__Unit__"),
 			},
+			BudgetLimitDimensions: []types.BudgetLimitDimension{
+				{
+					Type: types.BudgetLimitDimensionType("DIMENSION"),
+					Key:  ptr.String("__Key__"),
+				},
+				{
+					Type: types.BudgetLimitDimensionType("DIMENSION"),
+					Key:  ptr.String("__Key__"),
+				},
+			},
+			SpendAttributions: []types.SpendAttribution{
+				types.SpendAttribution("IDENTITY_CENTER_USER"),
+				types.SpendAttribution("IDENTITY_CENTER_USER"),
+			},
 			PlannedBudgetLimits: map[string]types.Spend{
 				"key0": {
 					Amount: ptr.String("__Amount__"),
@@ -2581,6 +3205,17 @@ func TestCheckResponseSnapshot_Error_BillingViewHealthStatusException(t *testing
 						types.MatchOption("EQUALS"),
 					},
 				},
+				IdentityCenterAttributes: &types.IdentityCenterAttributeValues{
+					Key: types.IdentityCenterAttributeName("organization"),
+					Values: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MatchOptions: []types.MatchOption{
+						types.MatchOption("EQUALS"),
+						types.MatchOption("EQUALS"),
+					},
+				},
 				Tags: &types.TagValues{
 					Key: ptr.String("__Key__"),
 					Values: []string{
@@ -2603,6 +3238,17 @@ func TestCheckResponseSnapshot_Error_BillingViewHealthStatusException(t *testing
 						types.MatchOption("EQUALS"),
 					},
 				},
+				ProductAttributes: &types.ProductAttributeValues{
+					Key: ptr.String("__Key__"),
+					Values: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MatchOptions: []types.MatchOption{
+						types.MatchOption("EQUALS"),
+						types.MatchOption("EQUALS"),
+					},
+				},
 			},
 			Metrics: []types.Metric{
 				types.Metric("BlendedCost"),
@@ -2614,6 +3260,15 @@ func TestCheckResponseSnapshot_Error_BillingViewHealthStatusException(t *testing
 				StatusReason:    types.HealthStatusReason("BILLING_VIEW_NO_ACCESS"),
 				LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
+			SpendSummary: &types.SpendSummary{
+				PrincipalsWithSpend: ptr.Int32(1),
+				LimitsReached:       ptr.Int32(1),
+				TotalSpend: &types.Spend{
+					Amount: ptr.String("__Amount__"),
+					Unit:   ptr.String("__Unit__"),
+				},
+				LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
 		},
 		NotificationsWithSubscribers: []types.NotificationWithSubscribers{
 			{
@@ -2623,6 +3278,7 @@ func TestCheckResponseSnapshot_Error_BillingViewHealthStatusException(t *testing
 					Threshold:          1.0,
 					ThresholdType:      types.ThresholdType("PERCENTAGE"),
 					NotificationState:  types.NotificationState("OK"),
+					InAlarmCount:       ptr.Int32(1),
 				},
 				Subscribers: []types.Subscriber{
 					{
@@ -2642,6 +3298,7 @@ func TestCheckResponseSnapshot_Error_BillingViewHealthStatusException(t *testing
 					Threshold:          1.0,
 					ThresholdType:      types.ThresholdType("PERCENTAGE"),
 					NotificationState:  types.NotificationState("OK"),
+					InAlarmCount:       ptr.Int32(1),
 				},
 				Subscribers: []types.Subscriber{
 					{
@@ -2698,6 +3355,20 @@ func TestCheckResponseSnapshot_Error_CreationLimitExceededException(t *testing.T
 				Amount: ptr.String("__Amount__"),
 				Unit:   ptr.String("__Unit__"),
 			},
+			BudgetLimitDimensions: []types.BudgetLimitDimension{
+				{
+					Type: types.BudgetLimitDimensionType("DIMENSION"),
+					Key:  ptr.String("__Key__"),
+				},
+				{
+					Type: types.BudgetLimitDimensionType("DIMENSION"),
+					Key:  ptr.String("__Key__"),
+				},
+			},
+			SpendAttributions: []types.SpendAttribution{
+				types.SpendAttribution("IDENTITY_CENTER_USER"),
+				types.SpendAttribution("IDENTITY_CENTER_USER"),
+			},
 			PlannedBudgetLimits: map[string]types.Spend{
 				"key0": {
 					Amount: ptr.String("__Amount__"),
@@ -2769,6 +3440,17 @@ func TestCheckResponseSnapshot_Error_CreationLimitExceededException(t *testing.T
 						types.MatchOption("EQUALS"),
 					},
 				},
+				IdentityCenterAttributes: &types.IdentityCenterAttributeValues{
+					Key: types.IdentityCenterAttributeName("organization"),
+					Values: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MatchOptions: []types.MatchOption{
+						types.MatchOption("EQUALS"),
+						types.MatchOption("EQUALS"),
+					},
+				},
 				Tags: &types.TagValues{
 					Key: ptr.String("__Key__"),
 					Values: []string{
@@ -2791,6 +3473,17 @@ func TestCheckResponseSnapshot_Error_CreationLimitExceededException(t *testing.T
 						types.MatchOption("EQUALS"),
 					},
 				},
+				ProductAttributes: &types.ProductAttributeValues{
+					Key: ptr.String("__Key__"),
+					Values: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MatchOptions: []types.MatchOption{
+						types.MatchOption("EQUALS"),
+						types.MatchOption("EQUALS"),
+					},
+				},
 			},
 			Metrics: []types.Metric{
 				types.Metric("BlendedCost"),
@@ -2802,6 +3495,15 @@ func TestCheckResponseSnapshot_Error_CreationLimitExceededException(t *testing.T
 				StatusReason:    types.HealthStatusReason("BILLING_VIEW_NO_ACCESS"),
 				LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
+			SpendSummary: &types.SpendSummary{
+				PrincipalsWithSpend: ptr.Int32(1),
+				LimitsReached:       ptr.Int32(1),
+				TotalSpend: &types.Spend{
+					Amount: ptr.String("__Amount__"),
+					Unit:   ptr.String("__Unit__"),
+				},
+				LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
 		},
 		NotificationsWithSubscribers: []types.NotificationWithSubscribers{
 			{
@@ -2811,6 +3513,7 @@ func TestCheckResponseSnapshot_Error_CreationLimitExceededException(t *testing.T
 					Threshold:          1.0,
 					ThresholdType:      types.ThresholdType("PERCENTAGE"),
 					NotificationState:  types.NotificationState("OK"),
+					InAlarmCount:       ptr.Int32(1),
 				},
 				Subscribers: []types.Subscriber{
 					{
@@ -2830,6 +3533,7 @@ func TestCheckResponseSnapshot_Error_CreationLimitExceededException(t *testing.T
 					Threshold:          1.0,
 					ThresholdType:      types.ThresholdType("PERCENTAGE"),
 					NotificationState:  types.NotificationState("OK"),
+					InAlarmCount:       ptr.Int32(1),
 				},
 				Subscribers: []types.Subscriber{
 					{
@@ -2886,6 +3590,20 @@ func TestCheckResponseSnapshot_Error_DuplicateRecordException(t *testing.T) {
 				Amount: ptr.String("__Amount__"),
 				Unit:   ptr.String("__Unit__"),
 			},
+			BudgetLimitDimensions: []types.BudgetLimitDimension{
+				{
+					Type: types.BudgetLimitDimensionType("DIMENSION"),
+					Key:  ptr.String("__Key__"),
+				},
+				{
+					Type: types.BudgetLimitDimensionType("DIMENSION"),
+					Key:  ptr.String("__Key__"),
+				},
+			},
+			SpendAttributions: []types.SpendAttribution{
+				types.SpendAttribution("IDENTITY_CENTER_USER"),
+				types.SpendAttribution("IDENTITY_CENTER_USER"),
+			},
 			PlannedBudgetLimits: map[string]types.Spend{
 				"key0": {
 					Amount: ptr.String("__Amount__"),
@@ -2957,6 +3675,17 @@ func TestCheckResponseSnapshot_Error_DuplicateRecordException(t *testing.T) {
 						types.MatchOption("EQUALS"),
 					},
 				},
+				IdentityCenterAttributes: &types.IdentityCenterAttributeValues{
+					Key: types.IdentityCenterAttributeName("organization"),
+					Values: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MatchOptions: []types.MatchOption{
+						types.MatchOption("EQUALS"),
+						types.MatchOption("EQUALS"),
+					},
+				},
 				Tags: &types.TagValues{
 					Key: ptr.String("__Key__"),
 					Values: []string{
@@ -2979,6 +3708,17 @@ func TestCheckResponseSnapshot_Error_DuplicateRecordException(t *testing.T) {
 						types.MatchOption("EQUALS"),
 					},
 				},
+				ProductAttributes: &types.ProductAttributeValues{
+					Key: ptr.String("__Key__"),
+					Values: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MatchOptions: []types.MatchOption{
+						types.MatchOption("EQUALS"),
+						types.MatchOption("EQUALS"),
+					},
+				},
 			},
 			Metrics: []types.Metric{
 				types.Metric("BlendedCost"),
@@ -2990,6 +3730,15 @@ func TestCheckResponseSnapshot_Error_DuplicateRecordException(t *testing.T) {
 				StatusReason:    types.HealthStatusReason("BILLING_VIEW_NO_ACCESS"),
 				LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
+			SpendSummary: &types.SpendSummary{
+				PrincipalsWithSpend: ptr.Int32(1),
+				LimitsReached:       ptr.Int32(1),
+				TotalSpend: &types.Spend{
+					Amount: ptr.String("__Amount__"),
+					Unit:   ptr.String("__Unit__"),
+				},
+				LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
 		},
 		NotificationsWithSubscribers: []types.NotificationWithSubscribers{
 			{
@@ -2999,6 +3748,7 @@ func TestCheckResponseSnapshot_Error_DuplicateRecordException(t *testing.T) {
 					Threshold:          1.0,
 					ThresholdType:      types.ThresholdType("PERCENTAGE"),
 					NotificationState:  types.NotificationState("OK"),
+					InAlarmCount:       ptr.Int32(1),
 				},
 				Subscribers: []types.Subscriber{
 					{
@@ -3018,6 +3768,7 @@ func TestCheckResponseSnapshot_Error_DuplicateRecordException(t *testing.T) {
 					Threshold:          1.0,
 					ThresholdType:      types.ThresholdType("PERCENTAGE"),
 					NotificationState:  types.NotificationState("OK"),
+					InAlarmCount:       ptr.Int32(1),
 				},
 				Subscribers: []types.Subscriber{
 					{
@@ -3070,6 +3821,10 @@ func TestCheckResponseSnapshot_Error_ExpiredNextTokenException(t *testing.T) {
 		AccountId:  ptr.String("__AccountId__"),
 		MaxResults: ptr.Int32(1),
 		NextToken:  ptr.String("__NextToken__"),
+		Metrics: []types.Metric{
+			types.Metric("BlendedCost"),
+			types.Metric("BlendedCost"),
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -3102,6 +3857,20 @@ func TestCheckResponseSnapshot_Error_InternalErrorException(t *testing.T) {
 			BudgetLimit: &types.Spend{
 				Amount: ptr.String("__Amount__"),
 				Unit:   ptr.String("__Unit__"),
+			},
+			BudgetLimitDimensions: []types.BudgetLimitDimension{
+				{
+					Type: types.BudgetLimitDimensionType("DIMENSION"),
+					Key:  ptr.String("__Key__"),
+				},
+				{
+					Type: types.BudgetLimitDimensionType("DIMENSION"),
+					Key:  ptr.String("__Key__"),
+				},
+			},
+			SpendAttributions: []types.SpendAttribution{
+				types.SpendAttribution("IDENTITY_CENTER_USER"),
+				types.SpendAttribution("IDENTITY_CENTER_USER"),
 			},
 			PlannedBudgetLimits: map[string]types.Spend{
 				"key0": {
@@ -3174,6 +3943,17 @@ func TestCheckResponseSnapshot_Error_InternalErrorException(t *testing.T) {
 						types.MatchOption("EQUALS"),
 					},
 				},
+				IdentityCenterAttributes: &types.IdentityCenterAttributeValues{
+					Key: types.IdentityCenterAttributeName("organization"),
+					Values: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MatchOptions: []types.MatchOption{
+						types.MatchOption("EQUALS"),
+						types.MatchOption("EQUALS"),
+					},
+				},
 				Tags: &types.TagValues{
 					Key: ptr.String("__Key__"),
 					Values: []string{
@@ -3196,6 +3976,17 @@ func TestCheckResponseSnapshot_Error_InternalErrorException(t *testing.T) {
 						types.MatchOption("EQUALS"),
 					},
 				},
+				ProductAttributes: &types.ProductAttributeValues{
+					Key: ptr.String("__Key__"),
+					Values: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MatchOptions: []types.MatchOption{
+						types.MatchOption("EQUALS"),
+						types.MatchOption("EQUALS"),
+					},
+				},
 			},
 			Metrics: []types.Metric{
 				types.Metric("BlendedCost"),
@@ -3207,6 +3998,15 @@ func TestCheckResponseSnapshot_Error_InternalErrorException(t *testing.T) {
 				StatusReason:    types.HealthStatusReason("BILLING_VIEW_NO_ACCESS"),
 				LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
+			SpendSummary: &types.SpendSummary{
+				PrincipalsWithSpend: ptr.Int32(1),
+				LimitsReached:       ptr.Int32(1),
+				TotalSpend: &types.Spend{
+					Amount: ptr.String("__Amount__"),
+					Unit:   ptr.String("__Unit__"),
+				},
+				LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
 		},
 		NotificationsWithSubscribers: []types.NotificationWithSubscribers{
 			{
@@ -3216,6 +4016,7 @@ func TestCheckResponseSnapshot_Error_InternalErrorException(t *testing.T) {
 					Threshold:          1.0,
 					ThresholdType:      types.ThresholdType("PERCENTAGE"),
 					NotificationState:  types.NotificationState("OK"),
+					InAlarmCount:       ptr.Int32(1),
 				},
 				Subscribers: []types.Subscriber{
 					{
@@ -3235,6 +4036,7 @@ func TestCheckResponseSnapshot_Error_InternalErrorException(t *testing.T) {
 					Threshold:          1.0,
 					ThresholdType:      types.ThresholdType("PERCENTAGE"),
 					NotificationState:  types.NotificationState("OK"),
+					InAlarmCount:       ptr.Int32(1),
 				},
 				Subscribers: []types.Subscriber{
 					{
@@ -3326,6 +4128,20 @@ func TestCheckResponseSnapshot_Error_InvalidParameterException(t *testing.T) {
 				Amount: ptr.String("__Amount__"),
 				Unit:   ptr.String("__Unit__"),
 			},
+			BudgetLimitDimensions: []types.BudgetLimitDimension{
+				{
+					Type: types.BudgetLimitDimensionType("DIMENSION"),
+					Key:  ptr.String("__Key__"),
+				},
+				{
+					Type: types.BudgetLimitDimensionType("DIMENSION"),
+					Key:  ptr.String("__Key__"),
+				},
+			},
+			SpendAttributions: []types.SpendAttribution{
+				types.SpendAttribution("IDENTITY_CENTER_USER"),
+				types.SpendAttribution("IDENTITY_CENTER_USER"),
+			},
 			PlannedBudgetLimits: map[string]types.Spend{
 				"key0": {
 					Amount: ptr.String("__Amount__"),
@@ -3397,6 +4213,17 @@ func TestCheckResponseSnapshot_Error_InvalidParameterException(t *testing.T) {
 						types.MatchOption("EQUALS"),
 					},
 				},
+				IdentityCenterAttributes: &types.IdentityCenterAttributeValues{
+					Key: types.IdentityCenterAttributeName("organization"),
+					Values: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MatchOptions: []types.MatchOption{
+						types.MatchOption("EQUALS"),
+						types.MatchOption("EQUALS"),
+					},
+				},
 				Tags: &types.TagValues{
 					Key: ptr.String("__Key__"),
 					Values: []string{
@@ -3419,6 +4246,17 @@ func TestCheckResponseSnapshot_Error_InvalidParameterException(t *testing.T) {
 						types.MatchOption("EQUALS"),
 					},
 				},
+				ProductAttributes: &types.ProductAttributeValues{
+					Key: ptr.String("__Key__"),
+					Values: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MatchOptions: []types.MatchOption{
+						types.MatchOption("EQUALS"),
+						types.MatchOption("EQUALS"),
+					},
+				},
 			},
 			Metrics: []types.Metric{
 				types.Metric("BlendedCost"),
@@ -3430,6 +4268,15 @@ func TestCheckResponseSnapshot_Error_InvalidParameterException(t *testing.T) {
 				StatusReason:    types.HealthStatusReason("BILLING_VIEW_NO_ACCESS"),
 				LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
+			SpendSummary: &types.SpendSummary{
+				PrincipalsWithSpend: ptr.Int32(1),
+				LimitsReached:       ptr.Int32(1),
+				TotalSpend: &types.Spend{
+					Amount: ptr.String("__Amount__"),
+					Unit:   ptr.String("__Unit__"),
+				},
+				LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
 		},
 		NotificationsWithSubscribers: []types.NotificationWithSubscribers{
 			{
@@ -3439,6 +4286,7 @@ func TestCheckResponseSnapshot_Error_InvalidParameterException(t *testing.T) {
 					Threshold:          1.0,
 					ThresholdType:      types.ThresholdType("PERCENTAGE"),
 					NotificationState:  types.NotificationState("OK"),
+					InAlarmCount:       ptr.Int32(1),
 				},
 				Subscribers: []types.Subscriber{
 					{
@@ -3458,6 +4306,7 @@ func TestCheckResponseSnapshot_Error_InvalidParameterException(t *testing.T) {
 					Threshold:          1.0,
 					ThresholdType:      types.ThresholdType("PERCENTAGE"),
 					NotificationState:  types.NotificationState("OK"),
+					InAlarmCount:       ptr.Int32(1),
 				},
 				Subscribers: []types.Subscriber{
 					{
@@ -3514,6 +4363,20 @@ func TestCheckResponseSnapshot_Error_NotFoundException(t *testing.T) {
 				Amount: ptr.String("__Amount__"),
 				Unit:   ptr.String("__Unit__"),
 			},
+			BudgetLimitDimensions: []types.BudgetLimitDimension{
+				{
+					Type: types.BudgetLimitDimensionType("DIMENSION"),
+					Key:  ptr.String("__Key__"),
+				},
+				{
+					Type: types.BudgetLimitDimensionType("DIMENSION"),
+					Key:  ptr.String("__Key__"),
+				},
+			},
+			SpendAttributions: []types.SpendAttribution{
+				types.SpendAttribution("IDENTITY_CENTER_USER"),
+				types.SpendAttribution("IDENTITY_CENTER_USER"),
+			},
 			PlannedBudgetLimits: map[string]types.Spend{
 				"key0": {
 					Amount: ptr.String("__Amount__"),
@@ -3585,6 +4448,17 @@ func TestCheckResponseSnapshot_Error_NotFoundException(t *testing.T) {
 						types.MatchOption("EQUALS"),
 					},
 				},
+				IdentityCenterAttributes: &types.IdentityCenterAttributeValues{
+					Key: types.IdentityCenterAttributeName("organization"),
+					Values: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MatchOptions: []types.MatchOption{
+						types.MatchOption("EQUALS"),
+						types.MatchOption("EQUALS"),
+					},
+				},
 				Tags: &types.TagValues{
 					Key: ptr.String("__Key__"),
 					Values: []string{
@@ -3607,6 +4481,17 @@ func TestCheckResponseSnapshot_Error_NotFoundException(t *testing.T) {
 						types.MatchOption("EQUALS"),
 					},
 				},
+				ProductAttributes: &types.ProductAttributeValues{
+					Key: ptr.String("__Key__"),
+					Values: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MatchOptions: []types.MatchOption{
+						types.MatchOption("EQUALS"),
+						types.MatchOption("EQUALS"),
+					},
+				},
 			},
 			Metrics: []types.Metric{
 				types.Metric("BlendedCost"),
@@ -3618,6 +4503,15 @@ func TestCheckResponseSnapshot_Error_NotFoundException(t *testing.T) {
 				StatusReason:    types.HealthStatusReason("BILLING_VIEW_NO_ACCESS"),
 				LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
+			SpendSummary: &types.SpendSummary{
+				PrincipalsWithSpend: ptr.Int32(1),
+				LimitsReached:       ptr.Int32(1),
+				TotalSpend: &types.Spend{
+					Amount: ptr.String("__Amount__"),
+					Unit:   ptr.String("__Unit__"),
+				},
+				LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
 		},
 		NotificationsWithSubscribers: []types.NotificationWithSubscribers{
 			{
@@ -3627,6 +4521,7 @@ func TestCheckResponseSnapshot_Error_NotFoundException(t *testing.T) {
 					Threshold:          1.0,
 					ThresholdType:      types.ThresholdType("PERCENTAGE"),
 					NotificationState:  types.NotificationState("OK"),
+					InAlarmCount:       ptr.Int32(1),
 				},
 				Subscribers: []types.Subscriber{
 					{
@@ -3646,6 +4541,7 @@ func TestCheckResponseSnapshot_Error_NotFoundException(t *testing.T) {
 					Threshold:          1.0,
 					ThresholdType:      types.ThresholdType("PERCENTAGE"),
 					NotificationState:  types.NotificationState("OK"),
+					InAlarmCount:       ptr.Int32(1),
 				},
 				Subscribers: []types.Subscriber{
 					{
@@ -3731,6 +4627,20 @@ func TestCheckResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T)
 				Amount: ptr.String("__Amount__"),
 				Unit:   ptr.String("__Unit__"),
 			},
+			BudgetLimitDimensions: []types.BudgetLimitDimension{
+				{
+					Type: types.BudgetLimitDimensionType("DIMENSION"),
+					Key:  ptr.String("__Key__"),
+				},
+				{
+					Type: types.BudgetLimitDimensionType("DIMENSION"),
+					Key:  ptr.String("__Key__"),
+				},
+			},
+			SpendAttributions: []types.SpendAttribution{
+				types.SpendAttribution("IDENTITY_CENTER_USER"),
+				types.SpendAttribution("IDENTITY_CENTER_USER"),
+			},
 			PlannedBudgetLimits: map[string]types.Spend{
 				"key0": {
 					Amount: ptr.String("__Amount__"),
@@ -3802,6 +4712,17 @@ func TestCheckResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T)
 						types.MatchOption("EQUALS"),
 					},
 				},
+				IdentityCenterAttributes: &types.IdentityCenterAttributeValues{
+					Key: types.IdentityCenterAttributeName("organization"),
+					Values: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MatchOptions: []types.MatchOption{
+						types.MatchOption("EQUALS"),
+						types.MatchOption("EQUALS"),
+					},
+				},
 				Tags: &types.TagValues{
 					Key: ptr.String("__Key__"),
 					Values: []string{
@@ -3824,6 +4745,17 @@ func TestCheckResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T)
 						types.MatchOption("EQUALS"),
 					},
 				},
+				ProductAttributes: &types.ProductAttributeValues{
+					Key: ptr.String("__Key__"),
+					Values: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MatchOptions: []types.MatchOption{
+						types.MatchOption("EQUALS"),
+						types.MatchOption("EQUALS"),
+					},
+				},
 			},
 			Metrics: []types.Metric{
 				types.Metric("BlendedCost"),
@@ -3835,6 +4767,15 @@ func TestCheckResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T)
 				StatusReason:    types.HealthStatusReason("BILLING_VIEW_NO_ACCESS"),
 				LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
+			SpendSummary: &types.SpendSummary{
+				PrincipalsWithSpend: ptr.Int32(1),
+				LimitsReached:       ptr.Int32(1),
+				TotalSpend: &types.Spend{
+					Amount: ptr.String("__Amount__"),
+					Unit:   ptr.String("__Unit__"),
+				},
+				LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
 		},
 		NotificationsWithSubscribers: []types.NotificationWithSubscribers{
 			{
@@ -3844,6 +4785,7 @@ func TestCheckResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T)
 					Threshold:          1.0,
 					ThresholdType:      types.ThresholdType("PERCENTAGE"),
 					NotificationState:  types.NotificationState("OK"),
+					InAlarmCount:       ptr.Int32(1),
 				},
 				Subscribers: []types.Subscriber{
 					{
@@ -3863,6 +4805,7 @@ func TestCheckResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T)
 					Threshold:          1.0,
 					ThresholdType:      types.ThresholdType("PERCENTAGE"),
 					NotificationState:  types.NotificationState("OK"),
+					InAlarmCount:       ptr.Int32(1),
 				},
 				Subscribers: []types.Subscriber{
 					{
@@ -3919,6 +4862,20 @@ func TestCheckResponseSnapshot_Error_ThrottlingException(t *testing.T) {
 				Amount: ptr.String("__Amount__"),
 				Unit:   ptr.String("__Unit__"),
 			},
+			BudgetLimitDimensions: []types.BudgetLimitDimension{
+				{
+					Type: types.BudgetLimitDimensionType("DIMENSION"),
+					Key:  ptr.String("__Key__"),
+				},
+				{
+					Type: types.BudgetLimitDimensionType("DIMENSION"),
+					Key:  ptr.String("__Key__"),
+				},
+			},
+			SpendAttributions: []types.SpendAttribution{
+				types.SpendAttribution("IDENTITY_CENTER_USER"),
+				types.SpendAttribution("IDENTITY_CENTER_USER"),
+			},
 			PlannedBudgetLimits: map[string]types.Spend{
 				"key0": {
 					Amount: ptr.String("__Amount__"),
@@ -3990,6 +4947,17 @@ func TestCheckResponseSnapshot_Error_ThrottlingException(t *testing.T) {
 						types.MatchOption("EQUALS"),
 					},
 				},
+				IdentityCenterAttributes: &types.IdentityCenterAttributeValues{
+					Key: types.IdentityCenterAttributeName("organization"),
+					Values: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MatchOptions: []types.MatchOption{
+						types.MatchOption("EQUALS"),
+						types.MatchOption("EQUALS"),
+					},
+				},
 				Tags: &types.TagValues{
 					Key: ptr.String("__Key__"),
 					Values: []string{
@@ -4012,6 +4980,17 @@ func TestCheckResponseSnapshot_Error_ThrottlingException(t *testing.T) {
 						types.MatchOption("EQUALS"),
 					},
 				},
+				ProductAttributes: &types.ProductAttributeValues{
+					Key: ptr.String("__Key__"),
+					Values: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MatchOptions: []types.MatchOption{
+						types.MatchOption("EQUALS"),
+						types.MatchOption("EQUALS"),
+					},
+				},
 			},
 			Metrics: []types.Metric{
 				types.Metric("BlendedCost"),
@@ -4023,6 +5002,15 @@ func TestCheckResponseSnapshot_Error_ThrottlingException(t *testing.T) {
 				StatusReason:    types.HealthStatusReason("BILLING_VIEW_NO_ACCESS"),
 				LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
+			SpendSummary: &types.SpendSummary{
+				PrincipalsWithSpend: ptr.Int32(1),
+				LimitsReached:       ptr.Int32(1),
+				TotalSpend: &types.Spend{
+					Amount: ptr.String("__Amount__"),
+					Unit:   ptr.String("__Unit__"),
+				},
+				LastUpdatedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
 		},
 		NotificationsWithSubscribers: []types.NotificationWithSubscribers{
 			{
@@ -4032,6 +5020,7 @@ func TestCheckResponseSnapshot_Error_ThrottlingException(t *testing.T) {
 					Threshold:          1.0,
 					ThresholdType:      types.ThresholdType("PERCENTAGE"),
 					NotificationState:  types.NotificationState("OK"),
+					InAlarmCount:       ptr.Int32(1),
 				},
 				Subscribers: []types.Subscriber{
 					{
@@ -4051,6 +5040,7 @@ func TestCheckResponseSnapshot_Error_ThrottlingException(t *testing.T) {
 					Threshold:          1.0,
 					ThresholdType:      types.ThresholdType("PERCENTAGE"),
 					NotificationState:  types.NotificationState("OK"),
+					InAlarmCount:       ptr.Int32(1),
 				},
 				Subscribers: []types.Subscriber{
 					{

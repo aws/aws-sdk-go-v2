@@ -226,6 +226,18 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.opensearch#AcceptedWarningsList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.opensearch#String"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 25
+                }
+            }
+        },
         "com.amazonaws.opensearch#AccessDeniedException": {
             "type": "structure",
             "members": {
@@ -537,6 +549,88 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.opensearch#AddReplicationPeer": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.opensearch#AddReplicationPeerRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.opensearch#AddReplicationPeerResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.opensearch#DisabledOperationException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#InternalException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ResourceAlreadyExistsException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Starts replicating a domain to a peer domain in another AWS Region. A domain can have one\n  peer. The domain you call becomes the primary and the peer becomes the secondary, which\n  receives a copy of the primary's indexes and serves read requests.</p>\n         <p>Replication is established asynchronously. Use the <code>DescribeDomainReplication</code> operation to check whether the\n  relationship has reached the <code>ACTIVE</code> state.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/2021-01-01/opensearch/domain/{DomainName}/replication/addPeer",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.opensearch#AddReplicationPeerRequest": {
+            "type": "structure",
+            "members": {
+                "DomainName": {
+                    "target": "com.amazonaws.opensearch#DomainName",
+                    "traits": {
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "PeerDomainArn": {
+                    "target": "com.amazonaws.opensearch#DomainArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the domain to replicate to. The peer must be in a\n  different Region from the domain you are calling, and in the same AWS account.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DryRun": {
+                    "target": "com.amazonaws.opensearch#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>When <code>true</code>, validates the request and reports whether replication could be\n  established, without changing either domain.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.opensearch#AddReplicationPeerResponse": {
+            "type": "structure",
+            "members": {
+                "DomainArn": {
+                    "target": "com.amazonaws.opensearch#DomainArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the domain that is now replicating to the peer.</p>"
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.opensearch#ReplicationStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The state of the replication relationship. This is <code>PENDING_SETUP</code> immediately\n  after the request is accepted.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.opensearch#AddTags": {
             "type": "operation",
             "input": {
@@ -787,6 +881,9 @@
                     "target": "com.amazonaws.opensearch#AddDirectQueryDataSource"
                 },
                 {
+                    "target": "com.amazonaws.opensearch#AddReplicationPeer"
+                },
+                {
                     "target": "com.amazonaws.opensearch#AddTags"
                 },
                 {
@@ -805,7 +902,13 @@
                     "target": "com.amazonaws.opensearch#CancelDomainConfigChange"
                 },
                 {
+                    "target": "com.amazonaws.opensearch#CancelIngestionJob"
+                },
+                {
                     "target": "com.amazonaws.opensearch#CancelServiceSoftwareUpdate"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#CompareDomainConfiguration"
                 },
                 {
                     "target": "com.amazonaws.opensearch#CreateApplication"
@@ -815,6 +918,12 @@
                 },
                 {
                     "target": "com.amazonaws.opensearch#CreateIndex"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#CreateIngestionJob"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#CreateIngestionStream"
                 },
                 {
                     "target": "com.amazonaws.opensearch#CreateOutboundConnection"
@@ -842,6 +951,9 @@
                 },
                 {
                     "target": "com.amazonaws.opensearch#DeleteIndex"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#DeleteIngestionStream"
                 },
                 {
                     "target": "com.amazonaws.opensearch#DeleteOutboundConnection"
@@ -875,6 +987,9 @@
                 },
                 {
                     "target": "com.amazonaws.opensearch#DescribeDomainNodes"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#DescribeDomainReplication"
                 },
                 {
                     "target": "com.amazonaws.opensearch#DescribeDomains"
@@ -916,6 +1031,9 @@
                     "target": "com.amazonaws.opensearch#DissociatePackages"
                 },
                 {
+                    "target": "com.amazonaws.opensearch#FailoverReplication"
+                },
+                {
                     "target": "com.amazonaws.opensearch#GetApplication"
                 },
                 {
@@ -938,6 +1056,12 @@
                 },
                 {
                     "target": "com.amazonaws.opensearch#GetIndex"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#GetIngestionJob"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#GetIngestionStream"
                 },
                 {
                     "target": "com.amazonaws.opensearch#GetMigration"
@@ -974,6 +1098,12 @@
                 },
                 {
                     "target": "com.amazonaws.opensearch#ListDomainsForPackage"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ListIngestionJobs"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ListIngestionStreams"
                 },
                 {
                     "target": "com.amazonaws.opensearch#ListInsights"
@@ -1018,6 +1148,9 @@
                     "target": "com.amazonaws.opensearch#RejectInboundConnection"
                 },
                 {
+                    "target": "com.amazonaws.opensearch#RemoveReplicationPeer"
+                },
+                {
                     "target": "com.amazonaws.opensearch#RemoveTags"
                 },
                 {
@@ -1036,7 +1169,13 @@
                     "target": "com.amazonaws.opensearch#StartServiceSoftwareUpdate"
                 },
                 {
+                    "target": "com.amazonaws.opensearch#SwitchoverReplication"
+                },
+                {
                     "target": "com.amazonaws.opensearch#UpdateApplication"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#UpdateClone"
                 },
                 {
                     "target": "com.amazonaws.opensearch#UpdateDataSource"
@@ -3502,6 +3641,102 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.opensearch#CancelIngestionJob": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.opensearch#CancelIngestionJobRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.opensearch#CancelIngestionJobResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.opensearch#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#DisabledOperationException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#InternalException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Cancels an in-progress ingestion job. Documents that were already indexed before the\n            cancellation remain in the index.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/2021-01-01/opensearch/domain/{DomainName}/ingestionJob/{IngestionJobId}/cancel",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.opensearch#CancelIngestionJobRequest": {
+            "type": "structure",
+            "members": {
+                "DomainName": {
+                    "target": "com.amazonaws.opensearch#DomainName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the domain that the ingestion job belongs to.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "IngestionJobId": {
+                    "target": "com.amazonaws.opensearch#IngestionJobId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the ingestion job to cancel.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.opensearch#CancelIngestionJobResponse": {
+            "type": "structure",
+            "members": {
+                "IngestionJobId": {
+                    "target": "com.amazonaws.opensearch#IngestionJobId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the cancelled ingestion job.</p>"
+                    }
+                },
+                "DomainName": {
+                    "target": "com.amazonaws.opensearch#DomainName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the domain that the ingestion job belongs to.</p>"
+                    }
+                },
+                "IngestionJobName": {
+                    "target": "com.amazonaws.opensearch#IngestionJobName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the cancelled ingestion job.</p>"
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.opensearch#IngestionJobStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current status of the ingestion job.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.opensearch#CancelServiceSoftwareUpdate": {
             "type": "operation",
             "input": {
@@ -3742,6 +3977,115 @@
                 "smithy.api#documentation": "<p>The status of a capability. Possible values: <code>creating</code>, <code>create_failed</code>, <code>active</code>, <code>updating</code>, <code>update_failed</code>, <code>deleting</code>, <code>delete_failed</code>.</p>"
             }
         },
+        "com.amazonaws.opensearch#CatalogConfiguration": {
+            "type": "union",
+            "members": {
+                "ServiceManagedS3Tables": {
+                    "target": "com.amazonaws.opensearch#ServiceManagedS3TablesCatalog",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An Amazon S3 Tables catalog that OpenSearch Service creates and manages for the\n            domain.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The catalog that a domain publishes to. Specify exactly one catalog type.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#CatalogOptions": {
+            "type": "structure",
+            "members": {
+                "Enabled": {
+                    "target": "com.amazonaws.opensearch#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Whether the domain publishes data to the catalog.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Catalog": {
+                    "target": "com.amazonaws.opensearch#CatalogConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The catalog that the domain publishes to.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Container for the parameters that configure the domain's integration with a data\n            catalog, so that the domain can publish its data as tables. The only supported\n            catalog is an Amazon S3 Tables catalog that OpenSearch Service creates and manages\n            for the domain.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#CatalogOptionsStatus": {
+            "type": "structure",
+            "members": {
+                "Options": {
+                    "target": "com.amazonaws.opensearch#CatalogOptions",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The catalog options configured for the domain.</p>"
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.opensearch#OptionStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The status of the catalog options for the domain.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The configured catalog options for the domain and their current status.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#CategoryDiffResult": {
+            "type": "structure",
+            "members": {
+                "Status": {
+                    "target": "com.amazonaws.opensearch#DiffStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Whether the category was compared successfully. <code>compared</code> means the result is\n  complete; <code>error</code> means the category could not be read.</p>"
+                    }
+                },
+                "InSync": {
+                    "target": "com.amazonaws.opensearch#DiffCount",
+                    "traits": {
+                        "smithy.api#default": 0,
+                        "smithy.api#documentation": "<p>The number of items that are identical on both domains.</p>"
+                    }
+                },
+                "SourceOnly": {
+                    "target": "com.amazonaws.opensearch#DiffCount",
+                    "traits": {
+                        "smithy.api#default": 0,
+                        "smithy.api#documentation": "<p>The number of items that exist only on the source domain.</p>"
+                    }
+                },
+                "TargetOnly": {
+                    "target": "com.amazonaws.opensearch#DiffCount",
+                    "traits": {
+                        "smithy.api#default": 0,
+                        "smithy.api#documentation": "<p>The number of items that exist only on the target domain.</p>"
+                    }
+                },
+                "Diverged": {
+                    "target": "com.amazonaws.opensearch#DiffCount",
+                    "traits": {
+                        "smithy.api#default": 0,
+                        "smithy.api#documentation": "<p>The number of items that exist on both domains but differ.</p>"
+                    }
+                },
+                "Items": {
+                    "target": "com.amazonaws.opensearch#DiffItems",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The names of the items that differ, and for diverging items, the fields that differ.</p>"
+                    }
+                },
+                "Truncated": {
+                    "target": "com.amazonaws.opensearch#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Whether <code>Items</code> omits some differences because the category contained more than\n  the response can carry. The counts remain complete when this is <code>true</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The result of comparing one metadata category between two domains.</p>"
+            }
+        },
         "com.amazonaws.opensearch#ChangeProgressDetails": {
             "type": "structure",
             "members": {
@@ -3908,6 +4252,24 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The IAM principal who initiated the configuration change.</p>"
                     }
+                },
+                "ClonedBlueGreenUpgradeDetails": {
+                    "target": "com.amazonaws.opensearch#ClonedBlueGreenUpgradeDetails",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Details about a cloned blue/green upgrade, when the change is one.</p>"
+                    }
+                },
+                "ValidationFailures": {
+                    "target": "com.amazonaws.opensearch#ValidationFailures",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The validation failures that occurred as a result of the configuration change.</p>"
+                    }
+                },
+                "AcceptedWarnings": {
+                    "target": "com.amazonaws.opensearch#AcceptedWarningsList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The list of advisory warning codes that were accepted for the configuration change.</p>"
+                    }
                 }
             },
             "traits": {
@@ -3921,6 +4283,86 @@
                     "min": 1,
                     "max": 64
                 }
+            }
+        },
+        "com.amazonaws.opensearch#ClonedBlueGreenOptions": {
+            "type": "structure",
+            "members": {
+                "RetentionOptions": {
+                    "target": "com.amazonaws.opensearch#RetentionOptions",
+                    "traits": {
+                        "smithy.api#documentation": "<p>How long to keep the cluster that you cut over from after cutover completes. When you start the upgrade, only <code>RetentionInHours</code> is accepted.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Options for a cloned blue/green upgrade.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#ClonedBlueGreenScheduledAction": {
+            "type": "structure",
+            "members": {
+                "Action": {
+                    "target": "com.amazonaws.opensearch#ClonedBlueGreenScheduledActionType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The action that the service takes.</p>"
+                    }
+                },
+                "ScheduledTime": {
+                    "target": "com.amazonaws.opensearch#UpdateTimestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The time at which the service takes the action.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>An action that the service takes automatically at a scheduled time during a cloned blue/green upgrade.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#ClonedBlueGreenScheduledActionType": {
+            "type": "enum",
+            "members": {
+                "AUTOMATIC_CUTOVER_TO_PRIMARY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AutomaticCutoverToPrimaryCluster"
+                    }
+                },
+                "DELETE_PRIMARY_CLUSTER": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DeletePrimaryCluster"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>\n            <code>AutomaticCutoverToPrimaryCluster</code> cuts the domain back over to the primary cluster if you haven't cut over by the scheduled time. <code>DeletePrimaryCluster</code> deletes the primary cluster when the retention period ends.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#ClonedBlueGreenUpgradeDetails": {
+            "type": "structure",
+            "members": {
+                "TrafficSplit": {
+                    "target": "com.amazonaws.opensearch#TrafficPercents",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current split of search traffic between the primary and cloned clusters.</p>"
+                    }
+                },
+                "ScheduledAction": {
+                    "target": "com.amazonaws.opensearch#ClonedBlueGreenScheduledAction",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The action that the service takes automatically if you don't act before the scheduled time.</p>"
+                    }
+                },
+                "RetentionInHours": {
+                    "target": "com.amazonaws.opensearch#IntegerClass",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The retention period, in hours, for the cluster that you cut over from.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The state of a cloned blue/green upgrade. Members that don't apply are omitted.</p>"
             }
         },
         "com.amazonaws.opensearch#CloudWatchDirectQueryDataSource": {
@@ -4133,6 +4575,108 @@
                     "min": 0,
                     "max": 160
                 }
+            }
+        },
+        "com.amazonaws.opensearch#CompareDomainConfiguration": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.opensearch#CompareDomainConfigurationRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.opensearch#CompareDomainConfigurationResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.opensearch#DisabledOperationException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#InternalException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Compares the metadata of two domains and reports where they differ. Use this operation to\n  check that a secondary domain is configured consistently with its primary before you rely on\n  it, because replication copies index data but does not copy domain metadata such as index\n  templates, ingest pipelines, or security roles.</p>\n         <p>You choose which categories to compare. The response reports, for each category, how many\n  items match, how many exist on only one domain, and which fields diverge.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/2021-01-01/opensearch/compareDomainConfiguration",
+                    "code": 200
+                },
+                "smithy.api#readonly": {}
+            }
+        },
+        "com.amazonaws.opensearch#CompareDomainConfigurationCategoryMap": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.opensearch#MetadataCategory"
+            },
+            "value": {
+                "target": "com.amazonaws.opensearch#CategoryDiffResult"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 20
+                }
+            }
+        },
+        "com.amazonaws.opensearch#CompareDomainConfigurationRequest": {
+            "type": "structure",
+            "members": {
+                "SourceDomainArn": {
+                    "target": "com.amazonaws.opensearch#DomainArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the domain to compare from.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TargetDomainArn": {
+                    "target": "com.amazonaws.opensearch#DomainArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the domain to compare against.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Categories": {
+                    "target": "com.amazonaws.opensearch#MetadataCategoryList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The metadata categories to compare. At least one is required, and only the categories you\n  name are read and returned.</p>\n         <ul>\n            <li>\n               <p>\n                  <code>aliases</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>alerting_monitors</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>cluster_settings</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>component_templates</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>ingest_pipelines</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>ism_policies</code> — index state management policies</p>\n            </li>\n            <li>\n               <p>\n                  <code>security_action_groups</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>security_internal_users</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>security_role_mappings</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>security_roles</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>templates</code> — index templates</p>\n            </li>\n         </ul>\n         <p>The set of categories grows over time, so this list is not fixed. A category the service does\n  not recognise is rejected with the supported categories named in the error message.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.opensearch#CompareDomainConfigurationResponse": {
+            "type": "structure",
+            "members": {
+                "SourceDomainArn": {
+                    "target": "com.amazonaws.opensearch#DomainArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the domain that was compared from.</p>"
+                    }
+                },
+                "TargetDomainArn": {
+                    "target": "com.amazonaws.opensearch#DomainArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the domain that was compared against.</p>"
+                    }
+                },
+                "Categories": {
+                    "target": "com.amazonaws.opensearch#CompareDomainConfigurationCategoryMap",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The comparison result for each category you requested, keyed by category name.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
             }
         },
         "com.amazonaws.opensearch#CompatibleVersionsList": {
@@ -4557,6 +5101,12 @@
                         "smithy.api#documentation": "<p>Key-value pairs to configure log publishing.</p>"
                     }
                 },
+                "CatalogOptions": {
+                    "target": "com.amazonaws.opensearch#CatalogOptions",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Options for publishing the domain's data to a data catalog, such as a\n            service-managed Amazon S3 Tables catalog.</p>"
+                    }
+                },
                 "DomainEndpointOptions": {
                     "target": "com.amazonaws.opensearch#DomainEndpointOptions",
                     "traits": {
@@ -4729,6 +5279,237 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The status of the index creation operation.</p>",
                         "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.opensearch#CreateIngestionJob": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.opensearch#CreateIngestionJobRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.opensearch#CreateIngestionJobResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.opensearch#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#DependencyFailureException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#DisabledOperationException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#InternalException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#LimitExceededException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ServiceQuotaExceededException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Creates an ingestion job that performs a one-time bulk ingestion of data from an\n            Amazon S3 bucket into an index in an OpenSearch Service domain. An ingestion job scans\n            the source bucket, indexes the documents it finds, and then completes. To continuously\n            ingest new data as it arrives, use <code>CreateIngestionStream</code> instead.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/2021-01-01/opensearch/domain/{DomainName}/ingestionJob",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.opensearch#CreateIngestionJobRequest": {
+            "type": "structure",
+            "members": {
+                "DomainName": {
+                    "target": "com.amazonaws.opensearch#DomainName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the domain to ingest data into.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "IngestionJobName": {
+                    "target": "com.amazonaws.opensearch#IngestionJobName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the ingestion job. The name must be unique within the domain.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "IndexName": {
+                    "target": "com.amazonaws.opensearch#IngestionIndexName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the index to ingest documents into.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "FailureIndexName": {
+                    "target": "com.amazonaws.opensearch#IngestionIndexName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the index where documents that fail to be ingested are recorded.</p>"
+                    }
+                },
+                "Source": {
+                    "target": "com.amazonaws.opensearch#IngestionJobSource",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon S3 source to ingest data from.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TagList": {
+                    "target": "com.amazonaws.opensearch#TagList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of tags to add to the ingestion job upon creation. You can specify up to 50\n            tags.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.opensearch#CreateIngestionJobResponse": {
+            "type": "structure",
+            "members": {
+                "IngestionJobDetail": {
+                    "target": "com.amazonaws.opensearch#IngestionJobDetail",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Details about the created ingestion job.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.opensearch#CreateIngestionStream": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.opensearch#CreateIngestionStreamRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.opensearch#CreateIngestionStreamResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.opensearch#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#DependencyFailureException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#DisabledOperationException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#InternalException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#LimitExceededException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ServiceQuotaExceededException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Creates an ingestion stream that continuously ingests data from Amazon S3 buckets\n            into an index in an OpenSearch Service domain. An ingestion stream processes Amazon S3\n            event notifications delivered to an Amazon SQS queue and ingests new objects as they\n            arrive. The stream continues to ingest data until you delete it. To perform a one-time\n            bulk ingestion instead, use <code>CreateIngestionJob</code>.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/2021-01-01/opensearch/domain/{DomainName}/ingestionStream",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.opensearch#CreateIngestionStreamRequest": {
+            "type": "structure",
+            "members": {
+                "DomainName": {
+                    "target": "com.amazonaws.opensearch#DomainName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the domain to ingest data into.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "IngestionStreamName": {
+                    "target": "com.amazonaws.opensearch#IngestionStreamName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the ingestion stream. The name must be unique within the domain.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "IndexName": {
+                    "target": "com.amazonaws.opensearch#IngestionIndexName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the index to ingest documents into.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "FailureIndexName": {
+                    "target": "com.amazonaws.opensearch#IngestionIndexName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the index where documents that fail to be ingested are recorded.</p>"
+                    }
+                },
+                "Source": {
+                    "target": "com.amazonaws.opensearch#IngestionStreamSource",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon S3 source to ingest data from, including the Amazon SQS queue that\n            receives Amazon S3 event notifications.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "RoleArn": {
+                    "target": "com.amazonaws.opensearch#IngestionRoleArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the IAM role that OpenSearch Service assumes to\n            read data from the source. You must use a role that is in the same account as the\n            domain.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TagList": {
+                    "target": "com.amazonaws.opensearch#TagList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of tags to add to the ingestion stream upon creation. You can specify up to 50\n            tags.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.opensearch#CreateIngestionStreamResponse": {
+            "type": "structure",
+            "members": {
+                "IngestionStreamDetail": {
+                    "target": "com.amazonaws.opensearch#IngestionStreamDetail",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Details about the created ingestion stream.</p>"
                     }
                 }
             },
@@ -5070,6 +5851,89 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Cross-cluster search specific connection properties.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#CutoverOptions": {
+            "type": "structure",
+            "members": {
+                "Target": {
+                    "target": "com.amazonaws.opensearch#CutoverTarget",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The cluster that the domain is cutting over to.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.opensearch#CutoverStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The status of the cutover.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The cutover target and status for a cloned blue/green upgrade.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#CutoverRequestOptions": {
+            "type": "structure",
+            "members": {
+                "Target": {
+                    "target": "com.amazonaws.opensearch#CutoverTarget",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The cluster to cut over to. <code>ClonedCluster</code> makes the cloned cluster serve the domain. <code>PrimaryCluster</code> keeps the primary cluster and ends the upgrade.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The cutover to perform for a cloned blue/green upgrade.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#CutoverStatus": {
+            "type": "enum",
+            "members": {
+                "IN_PROGRESS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "InProgress"
+                    }
+                },
+                "COMPLETED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Completed"
+                    }
+                },
+                "FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Failed"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The status of a cutover.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#CutoverTarget": {
+            "type": "enum",
+            "members": {
+                "CLONED_CLUSTER": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ClonedCluster"
+                    }
+                },
+                "PRIMARY_CLUSTER": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PrimaryCluster"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The cluster to cut over to in a cloned blue/green upgrade.</p>"
             }
         },
         "com.amazonaws.opensearch#DataSource": {
@@ -5630,6 +6494,103 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.opensearch#DeleteIngestionStream": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.opensearch#DeleteIngestionStreamRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.opensearch#DeleteIngestionStreamResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.opensearch#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#DisabledOperationException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#InternalException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Deletes an ingestion stream. Documents that were already indexed by the stream remain\n            in the index.</p>",
+                "smithy.api#http": {
+                    "method": "DELETE",
+                    "uri": "/2021-01-01/opensearch/domain/{DomainName}/ingestionStream/{IngestionStreamId}",
+                    "code": 200
+                },
+                "smithy.api#idempotent": {}
+            }
+        },
+        "com.amazonaws.opensearch#DeleteIngestionStreamRequest": {
+            "type": "structure",
+            "members": {
+                "DomainName": {
+                    "target": "com.amazonaws.opensearch#DomainName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the domain that the ingestion stream belongs to.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "IngestionStreamId": {
+                    "target": "com.amazonaws.opensearch#IngestionStreamId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the ingestion stream to delete.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.opensearch#DeleteIngestionStreamResponse": {
+            "type": "structure",
+            "members": {
+                "IngestionStreamId": {
+                    "target": "com.amazonaws.opensearch#IngestionStreamId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the deleted ingestion stream.</p>"
+                    }
+                },
+                "DomainName": {
+                    "target": "com.amazonaws.opensearch#DomainName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the domain that the ingestion stream belonged to.</p>"
+                    }
+                },
+                "IngestionStreamName": {
+                    "target": "com.amazonaws.opensearch#IngestionStreamName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the deleted ingestion stream.</p>"
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.opensearch#IngestionStreamStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current status of the ingestion stream.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.opensearch#DeleteOutboundConnection": {
             "type": "operation",
             "input": {
@@ -5927,6 +6888,41 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>The status of deployment strategy options for the domain.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#DeploymentStrategyOverride": {
+            "type": "enum",
+            "members": {
+                "CLONED_BLUE_GREEN": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ClonedBlueGreen"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The deployment strategy override for an operation. The only valid value is <code>ClonedBlueGreen</code>.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#DeploymentStrategyOverrideOptions": {
+            "type": "structure",
+            "members": {
+                "DeploymentStrategy": {
+                    "target": "com.amazonaws.opensearch#DeploymentStrategyOverride",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The deployment strategy to use for this operation. The only valid value is <code>ClonedBlueGreen</code>, which creates a cloned cluster on the target version next to the primary cluster so that you can validate it and shift traffic to it before you cut over.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ClonedBlueGreenOptions": {
+                    "target": "com.amazonaws.opensearch#ClonedBlueGreenOptions",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Options that apply when <code>DeploymentStrategy</code> is <code>ClonedBlueGreen</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Overrides the deployment strategy for a single operation, such as a version upgrade.</p>"
             }
         },
         "com.amazonaws.opensearch#DeploymentType": {
@@ -6561,6 +7557,79 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>The result of a <code>DescribeDomainNodes</code> request. Contains information about\n            the nodes on the requested domain. </p>",
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.opensearch#DescribeDomainReplication": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.opensearch#DescribeDomainReplicationRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.opensearch#DescribeDomainReplicationResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.opensearch#DisabledOperationException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#InternalException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Describes the replication arrangement that a domain participates in, including the domain's\n  role and the state of its relationship with each peer.</p>\n         <p>A domain that is not replicating is returned with an empty <code>Peers</code> list and no\n  <code>Role</code>. Returns <code>ResourceNotFoundException</code> if the domain does not\n  exist.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/2021-01-01/opensearch/domain/{DomainName}/replication",
+                    "code": 200
+                },
+                "smithy.api#readonly": {}
+            }
+        },
+        "com.amazonaws.opensearch#DescribeDomainReplicationRequest": {
+            "type": "structure",
+            "members": {
+                "DomainName": {
+                    "target": "com.amazonaws.opensearch#DomainName",
+                    "traits": {
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.opensearch#DescribeDomainReplicationResponse": {
+            "type": "structure",
+            "members": {
+                "DomainArn": {
+                    "target": "com.amazonaws.opensearch#DomainArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the domain described.</p>"
+                    }
+                },
+                "Role": {
+                    "target": "com.amazonaws.opensearch#ReplicationRole",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The domain's role in the arrangement, either <code>PRIMARY</code> or\n  <code>SECONDARY</code>. Absent when the domain is not replicating.</p>"
+                    }
+                },
+                "Peers": {
+                    "target": "com.amazonaws.opensearch#ReplicationPeerList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The domains that this domain replicates with. Each entry carries the state of that one\n  relationship. Empty when the domain is not replicating.</p>"
+                    }
+                }
+            },
+            "traits": {
                 "smithy.api#output": {}
             }
         },
@@ -7572,6 +8641,108 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.opensearch#DiffCount": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#default": 0,
+                "smithy.api#range": {
+                    "min": 0
+                }
+            }
+        },
+        "com.amazonaws.opensearch#DiffFieldPath": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 512
+                }
+            }
+        },
+        "com.amazonaws.opensearch#DiffFieldPolicy": {
+            "type": "enum",
+            "members": {
+                "REDACTED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "redacted"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.opensearch#DiffFieldValue": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 10240
+                }
+            }
+        },
+        "com.amazonaws.opensearch#DiffItemName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 256
+                }
+            }
+        },
+        "com.amazonaws.opensearch#DiffItemNameList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.opensearch#DiffItemName"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 1000
+                }
+            }
+        },
+        "com.amazonaws.opensearch#DiffItems": {
+            "type": "structure",
+            "members": {
+                "SourceOnly": {
+                    "target": "com.amazonaws.opensearch#DiffItemNameList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The names of items that exist only on the source domain.</p>"
+                    }
+                },
+                "TargetOnly": {
+                    "target": "com.amazonaws.opensearch#DiffItemNameList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The names of items that exist only on the target domain.</p>"
+                    }
+                },
+                "Diverged": {
+                    "target": "com.amazonaws.opensearch#DivergentItemList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The items that exist on both domains but differ, with the diverging fields.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The items that differ within one metadata category.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#DiffStatus": {
+            "type": "enum",
+            "members": {
+                "COMPARED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "compared"
+                    }
+                },
+                "ERROR": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "error"
+                    }
+                }
+            }
+        },
         "com.amazonaws.opensearch#DirectQueryDataSource": {
             "type": "structure",
             "members": {
@@ -7852,6 +9023,82 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.opensearch#DivergentField": {
+            "type": "structure",
+            "members": {
+                "Path": {
+                    "target": "com.amazonaws.opensearch#DiffFieldPath",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The location of the field within the item.</p>"
+                    }
+                },
+                "SourceValue": {
+                    "target": "com.amazonaws.opensearch#DiffFieldValue",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The field's value on the source domain.</p>"
+                    }
+                },
+                "TargetValue": {
+                    "target": "com.amazonaws.opensearch#DiffFieldValue",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The field's value on the target domain.</p>"
+                    }
+                },
+                "Policy": {
+                    "target": "com.amazonaws.opensearch#DiffFieldPolicy",
+                    "traits": {
+                        "smithy.api#documentation": "<p>How the comparison treats this field.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A single field that differs between the source and target copies of an item.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#DivergentFieldList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.opensearch#DivergentField"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.opensearch#DivergentItem": {
+            "type": "structure",
+            "members": {
+                "Name": {
+                    "target": "com.amazonaws.opensearch#DiffItemName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the item.</p>"
+                    }
+                },
+                "Fields": {
+                    "target": "com.amazonaws.opensearch#DivergentFieldList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The fields of the item that differ.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>An item that exists on both domains but whose contents differ.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#DivergentItemList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.opensearch#DivergentItem"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 1000
+                }
+            }
+        },
         "com.amazonaws.opensearch#DomainArn": {
             "type": "string",
             "traits": {
@@ -7935,6 +9182,12 @@
                     "target": "com.amazonaws.opensearch#LogPublishingOptionsStatus",
                     "traits": {
                         "smithy.api#documentation": "<p>Key-value pairs to configure log publishing.</p>"
+                    }
+                },
+                "CatalogOptions": {
+                    "target": "com.amazonaws.opensearch#CatalogOptionsStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The catalog options configured for the domain and their current status.</p>"
                     }
                 },
                 "DomainEndpointOptions": {
@@ -8032,7 +9285,7 @@
                 "TLSSecurityPolicy": {
                     "target": "com.amazonaws.opensearch#TLSSecurityPolicy",
                     "traits": {
-                        "smithy.api#documentation": "<p>Specify the TLS security policy to apply to the HTTPS endpoint of the domain. The\n            policy can be one of the following values:</p>\n         <ul>\n            <li>\n               <p>\n                  <b>Policy-Min-TLS-1-0-2019-07:</b> TLS security\n                    policy that supports TLS version 1.0 to TLS version 1.2</p>\n            </li>\n            <li>\n               <p>\n                  <b>Policy-Min-TLS-1-2-2019-07:</b> TLS security\n                    policy that supports only TLS version 1.2</p>\n            </li>\n            <li>\n               <p>\n                  <b>Policy-Min-TLS-1-2-PFS-2023-10:</b> TLS security\n                    policy that supports TLS version 1.2 to TLS version 1.3 with perfect forward\n                    secrecy cipher suites</p>\n            </li>\n            <li>\n               <p>\n                  <b>Policy-Min-TLS-1-2-RFC9151-FIPS-2024-08:</b> TLS \n                security policy that supports TLS version 1.3 with FIPS</p>\n            </li>\n         </ul>"
+                        "smithy.api#documentation": "<p>Specify the TLS security policy to apply to the HTTPS endpoint of the domain. The\n            policy can be one of the following values:</p>\n         <ul>\n            <li>\n               <p>\n                  <b>Policy-Min-TLS-1-0-2019-07:</b> TLS security\n                    policy that supports TLS version 1.0 to TLS version 1.2</p>\n            </li>\n            <li>\n               <p>\n                  <b>Policy-Min-TLS-1-2-2019-07:</b> TLS security\n                    policy that supports only TLS version 1.2</p>\n            </li>\n            <li>\n               <p>\n                  <b>Policy-Min-TLS-1-2-PFS-2023-10:</b> TLS security\n                    policy that supports TLS version 1.2 to TLS version 1.3 with perfect forward\n                    secrecy cipher suites</p>\n            </li>\n            <li>\n               <p>\n                  <b>Policy-Min-TLS-1-2-RFC9151-FIPS-2024-08:</b> TLS \n                security policy that supports TLS version 1.3 with FIPS</p>\n            </li>\n            <li>\n               <p>\n                  <b>Policy-Min-TLS-1-2-FIPS-PQ-2026-10:</b> TLS\n                security policy that supports TLS version 1.2 to TLS version 1.3 with FIPS and post-quantum cipher suites</p>\n            </li>\n         </ul>"
                     }
                 },
                 "CustomEndpointEnabled": {
@@ -8649,6 +9902,12 @@
                         "smithy.api#documentation": "<p>Log publishing options for the domain.</p>"
                     }
                 },
+                "CatalogOptions": {
+                    "target": "com.amazonaws.opensearch#CatalogOptions",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The catalog options for the domain.</p>"
+                    }
+                },
                 "ServiceSoftwareOptions": {
                     "target": "com.amazonaws.opensearch#ServiceSoftwareOptions",
                     "traits": {
@@ -8842,7 +10101,13 @@
                 "ValidationFailures": {
                     "target": "com.amazonaws.opensearch#ValidationFailures",
                     "traits": {
-                        "smithy.api#documentation": "<p>Any validation failures that occurred as a result of the dry run.</p>"
+                        "smithy.api#documentation": "<p>The validation failures that occurred as a result of the dry run.</p>"
+                    }
+                },
+                "AcceptedWarnings": {
+                    "target": "com.amazonaws.opensearch#AcceptedWarningsList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The list of advisory warning codes that were accepted for the configuration change.</p>"
                     }
                 }
             },
@@ -8974,6 +10239,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The KMS key ID. Takes the form\n            <code>1a2a3a4-1a2a-3a4a-5a6a-1a2a3a4a5a6a</code>.</p>"
                     }
+                },
+                "EncryptionMode": {
+                    "target": "com.amazonaws.opensearch#EncryptionMode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of encryption at rest applied to the domain's data. Valid values are\n            <code>DISK</code> and <code>NATIVE</code>. <code>DISK</code> is the default and uses\n            volume-level encryption. <code>NATIVE</code> uses engine-native, index-level encryption\n            and requires encryption at rest to be enabled and OpenSearch version 3.3 or later. After\n            the mode is set to <code>NATIVE</code>, it can't be changed back to\n            <code>DISK</code>.</p>"
+                    }
                 }
             },
             "traits": {
@@ -9000,6 +10271,26 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Status of the encryption at rest options for the specified OpenSearch Service\n            domain.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#EncryptionMode": {
+            "type": "enum",
+            "members": {
+                "Disk": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DISK"
+                    }
+                },
+                "Native": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "NATIVE"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The type of encryption at rest applied to a domain's data: <code>DISK</code> for\n            volume-level encryption or <code>NATIVE</code> for engine-native, index-level\n            encryption.</p>"
             }
         },
         "com.amazonaws.opensearch#Endpoint": {
@@ -9152,6 +10443,86 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Options to filter the scope of saved objects to export during a migration.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#FailoverReplication": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.opensearch#FailoverReplicationRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.opensearch#FailoverReplicationResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.opensearch#DisabledOperationException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#InternalException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Promotes a secondary domain to primary without coordinating with the current primary. Use\n  this operation when the primary is unreachable and you cannot wait for it to recover.</p>\n         <p>Writes that had not yet replicated when the primary became unreachable are lost. You must\n  set <code>AllowDataLoss</code> to acknowledge this. To promote a domain without losing writes,\n  use the <code>SwitchoverReplication</code> operation instead.</p>\n         <p>Call this operation in the Region of the domain you want to promote.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/2021-01-01/opensearch/domain/{DomainName}/replication/failover",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.opensearch#FailoverReplicationRequest": {
+            "type": "structure",
+            "members": {
+                "DomainName": {
+                    "target": "com.amazonaws.opensearch#DomainName",
+                    "traits": {
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "PeerDomainArn": {
+                    "target": "com.amazonaws.opensearch#DomainArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the relationship's current primary. The request is\n  rejected if this domain is no longer the peer of the domain you are calling.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "AllowDataLoss": {
+                    "target": "com.amazonaws.opensearch#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Acknowledges that writes which had not yet replicated are lost. You must set this to\n  <code>true</code>; the request is rejected otherwise.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.opensearch#FailoverReplicationResponse": {
+            "type": "structure",
+            "members": {
+                "DomainArn": {
+                    "target": "com.amazonaws.opensearch#DomainArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the domain being promoted.</p>"
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.opensearch#ReplicationStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The state of the replication relationship. This is <code>FAILING_OVER</code> while the\n  promotion is in progress.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
             }
         },
         "com.amazonaws.opensearch#Filter": {
@@ -9896,6 +11267,158 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The JSON schema of the index including mappings, settings, and semantic enrichment configuration.</p>",
                         "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.opensearch#GetIngestionJob": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.opensearch#GetIngestionJobRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.opensearch#GetIngestionJobResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.opensearch#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#DisabledOperationException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#InternalException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns information about an ingestion job, including its configuration, status, and\n            processing state.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/2021-01-01/opensearch/domain/{DomainName}/ingestionJob/{IngestionJobId}",
+                    "code": 200
+                },
+                "smithy.api#readonly": {}
+            }
+        },
+        "com.amazonaws.opensearch#GetIngestionJobRequest": {
+            "type": "structure",
+            "members": {
+                "DomainName": {
+                    "target": "com.amazonaws.opensearch#DomainName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the domain that the ingestion job belongs to.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "IngestionJobId": {
+                    "target": "com.amazonaws.opensearch#IngestionJobId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the ingestion job to retrieve.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.opensearch#GetIngestionJobResponse": {
+            "type": "structure",
+            "members": {
+                "IngestionJobDetail": {
+                    "target": "com.amazonaws.opensearch#IngestionJobDetail",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Details about the requested ingestion job.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.opensearch#GetIngestionStream": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.opensearch#GetIngestionStreamRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.opensearch#GetIngestionStreamResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.opensearch#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#DisabledOperationException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#InternalException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns information about an ingestion stream, including its configuration, status,\n            and processing state.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/2021-01-01/opensearch/domain/{DomainName}/ingestionStream/{IngestionStreamId}",
+                    "code": 200
+                },
+                "smithy.api#readonly": {}
+            }
+        },
+        "com.amazonaws.opensearch#GetIngestionStreamRequest": {
+            "type": "structure",
+            "members": {
+                "DomainName": {
+                    "target": "com.amazonaws.opensearch#DomainName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the domain that the ingestion stream belongs to.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "IngestionStreamId": {
+                    "target": "com.amazonaws.opensearch#IngestionStreamId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the ingestion stream to retrieve.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.opensearch#GetIngestionStreamResponse": {
+            "type": "structure",
+            "members": {
+                "IngestionStreamDetail": {
+                    "target": "com.amazonaws.opensearch#IngestionStreamDetail",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Details about the requested ingestion stream.</p>"
                     }
                 }
             },
@@ -10755,6 +12278,839 @@
                         "smithy.api#enumValue": "DELETED"
                     }
                 }
+            }
+        },
+        "com.amazonaws.opensearch#IngestionBucketOwnerAccountId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 12,
+                    "max": 12
+                },
+                "smithy.api#pattern": "^[0-9]{12}$"
+            }
+        },
+        "com.amazonaws.opensearch#IngestionIndexName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                },
+                "smithy.api#pattern": "^([a-z0-9][a-z0-9._-]*|\\.[a-z0-9_-][a-z0-9._-]*|\\.\\.[a-z0-9._-]+)$"
+            }
+        },
+        "com.amazonaws.opensearch#IngestionInitialScan": {
+            "type": "enum",
+            "members": {
+                "ENABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ENABLED"
+                    }
+                },
+                "DISABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DISABLED"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Specifies whether an ingestion stream scans the objects that already exist in an\n            Amazon S3 bucket before it begins processing Amazon S3 event notifications.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#IngestionIssue": {
+            "type": "structure",
+            "members": {
+                "Code": {
+                    "target": "com.amazonaws.opensearch#IngestionIssueCode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The code that identifies the issue.</p>"
+                    }
+                },
+                "Message": {
+                    "target": "com.amazonaws.opensearch#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A description of the issue.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>An issue that affects an ingestion job or ingestion stream. An issue is either a\n            reason that the ingestion reached a terminal failure state or an active alert about an\n            operational problem.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#IngestionIssueCode": {
+            "type": "enum",
+            "members": {
+                "SOURCE_ACCESS_DENIED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SOURCE_ACCESS_DENIED"
+                    }
+                },
+                "SOURCE_RESOURCE_NOT_FOUND": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SOURCE_RESOURCE_NOT_FOUND"
+                    }
+                },
+                "DESTINATION_ACCESS_DENIED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DESTINATION_ACCESS_DENIED"
+                    }
+                },
+                "DESTINATION_RESOURCE_NOT_FOUND": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DESTINATION_RESOURCE_NOT_FOUND"
+                    }
+                },
+                "INTERNAL_SERVER_ERROR": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "INTERNAL_SERVER_ERROR"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The code that identifies an ingestion issue.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#IngestionIssues": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.opensearch#IngestionIssue"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.opensearch#IngestionJobArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 20,
+                    "max": 2048
+                },
+                "smithy.api#pattern": "^arn:aws[a-z-]*:es:[a-z0-9-]+:[0-9]{12}:domain/[a-z][a-z0-9-]{2,27}/ingestion-job/[a-z0-9]{20,64}$"
+            }
+        },
+        "com.amazonaws.opensearch#IngestionJobDetail": {
+            "type": "structure",
+            "members": {
+                "IngestionJobId": {
+                    "target": "com.amazonaws.opensearch#IngestionJobId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the ingestion job.</p>"
+                    }
+                },
+                "Arn": {
+                    "target": "com.amazonaws.opensearch#IngestionJobArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the ingestion job.</p>"
+                    }
+                },
+                "DomainArn": {
+                    "target": "com.amazonaws.opensearch#DomainArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the domain that the ingestion job belongs\n            to.</p>"
+                    }
+                },
+                "DomainName": {
+                    "target": "com.amazonaws.opensearch#DomainName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the domain that the ingestion job belongs to.</p>"
+                    }
+                },
+                "IngestionJobName": {
+                    "target": "com.amazonaws.opensearch#IngestionJobName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the ingestion job.</p>"
+                    }
+                },
+                "IndexName": {
+                    "target": "com.amazonaws.opensearch#IngestionIndexName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the index that documents are ingested into.</p>"
+                    }
+                },
+                "FailureIndexName": {
+                    "target": "com.amazonaws.opensearch#IngestionIndexName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the index where documents that fail to be ingested are recorded.</p>"
+                    }
+                },
+                "Source": {
+                    "target": "com.amazonaws.opensearch#IngestionJobSource",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon S3 source that the ingestion job ingests data from.</p>"
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.opensearch#IngestionJobStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current lifecycle status of the ingestion job can be one of the following values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>CREATING</code> - The ingestion job is being created.</p>\n            </li>\n            <li>\n               <p>\n                  <code>ACTIVE</code> - The ingestion job is running.</p>\n            </li>\n            <li>\n               <p>\n                  <code>COMPLETED</code> - The ingestion job finished processing the\n                    source.</p>\n            </li>\n            <li>\n               <p>\n                  <code>CANCELLING</code> - The ingestion job is being cancelled.</p>\n            </li>\n            <li>\n               <p>\n                  <code>CANCELLED</code> - The ingestion job was cancelled.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FAILED</code> - The ingestion job stopped because of an error. For\n                    details, see <code>FailureReasons</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>CREATE_FAILED</code> - The ingestion job could not be created.</p>\n            </li>\n            <li>\n               <p>\n                  <code>CANCEL_FAILED</code> - The ingestion job could not be\n                    cancelled.</p>\n            </li>\n         </ul>"
+                    }
+                },
+                "CreatedAt": {
+                    "target": "com.amazonaws.opensearch#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time when the ingestion job was created.</p>"
+                    }
+                },
+                "UpdatedAt": {
+                    "target": "com.amazonaws.opensearch#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time when the ingestion job was last updated.</p>"
+                    }
+                },
+                "State": {
+                    "target": "com.amazonaws.opensearch#IngestionState",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current processing state of the ingestion job can be one of the following values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>STARTING</code> - The ingestion job is preparing to process the\n                    source.</p>\n            </li>\n            <li>\n               <p>\n                  <code>SCANNING</code> - The ingestion job is listing objects in the Amazon S3\n                    source.</p>\n            </li>\n            <li>\n               <p>\n                  <code>INGESTION_IN_PROGRESS</code> - The ingestion job is indexing\n                    documents.</p>\n            </li>\n            <li>\n               <p>\n                  <code>INGESTION_COMPLETE</code> - The ingestion job finished indexing all\n                    discovered objects.</p>\n            </li>\n            <li>\n               <p>\n                  <code>STOPPED</code> - Processing stopped, for example because the job was\n                    cancelled.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FAILED</code> - Processing stopped because of an error.</p>\n            </li>\n         </ul>"
+                    }
+                },
+                "Statistics": {
+                    "target": "com.amazonaws.opensearch#IngestionStatistics",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Processing statistics for the ingestion job, such as the number of Amazon S3\n            objects discovered, ingested, and failed.</p>"
+                    }
+                },
+                "FailureReasons": {
+                    "target": "com.amazonaws.opensearch#IngestionIssues",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reasons that the ingestion job reached a terminal failure state, if\n            applicable.</p>"
+                    }
+                },
+                "ActiveAlerts": {
+                    "target": "com.amazonaws.opensearch#IngestionIssues",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Active alerts about operational issues that currently affect the ingestion job.\n            Alerts are cleared when the issue is resolved.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Details about an ingestion job.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#IngestionJobId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 20,
+                    "max": 64
+                },
+                "smithy.api#pattern": "^[a-z0-9]+$"
+            }
+        },
+        "com.amazonaws.opensearch#IngestionJobName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 3,
+                    "max": 32
+                },
+                "smithy.api#pattern": "^[a-z][a-z0-9-]*$"
+            }
+        },
+        "com.amazonaws.opensearch#IngestionJobS3Source": {
+            "type": "structure",
+            "members": {
+                "Bucket": {
+                    "target": "com.amazonaws.opensearch#IngestionS3BucketNameOrArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name or Amazon Resource Name (ARN) of the Amazon S3 bucket to ingest data\n            from.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "BucketOwnerAccountId": {
+                    "target": "com.amazonaws.opensearch#IngestionBucketOwnerAccountId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services account ID that owns the Amazon S3 bucket.</p>"
+                    }
+                },
+                "KeyPrefix": {
+                    "target": "com.amazonaws.opensearch#IngestionS3KeyPrefix",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A key prefix that limits ingestion to objects in the Amazon S3 bucket whose keys\n            begin with the prefix.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The Amazon S3 source configuration for an ingestion job.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#IngestionJobSource": {
+            "type": "structure",
+            "members": {
+                "S3": {
+                    "target": "com.amazonaws.opensearch#IngestionJobS3Source",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon S3 source configuration for the ingestion job.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The source that an ingestion job ingests data from.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#IngestionJobStatus": {
+            "type": "enum",
+            "members": {
+                "CREATING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CREATING"
+                    }
+                },
+                "ACTIVE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ACTIVE"
+                    }
+                },
+                "COMPLETED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "COMPLETED"
+                    }
+                },
+                "CANCELLING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CANCELLING"
+                    }
+                },
+                "CANCELLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CANCELLED"
+                    }
+                },
+                "FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FAILED"
+                    }
+                },
+                "CREATE_FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CREATE_FAILED"
+                    }
+                },
+                "CANCEL_FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CANCEL_FAILED"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The lifecycle status of an ingestion job.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#IngestionJobSummaries": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.opensearch#IngestionJobSummary"
+            }
+        },
+        "com.amazonaws.opensearch#IngestionJobSummary": {
+            "type": "structure",
+            "members": {
+                "IngestionJobId": {
+                    "target": "com.amazonaws.opensearch#IngestionJobId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the ingestion job.</p>"
+                    }
+                },
+                "Arn": {
+                    "target": "com.amazonaws.opensearch#IngestionJobArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the ingestion job.</p>"
+                    }
+                },
+                "IngestionJobName": {
+                    "target": "com.amazonaws.opensearch#IngestionJobName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the ingestion job.</p>"
+                    }
+                },
+                "IndexName": {
+                    "target": "com.amazonaws.opensearch#IngestionIndexName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the index that documents are ingested into.</p>"
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.opensearch#IngestionJobStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current lifecycle status of the ingestion job.</p>"
+                    }
+                },
+                "CreatedAt": {
+                    "target": "com.amazonaws.opensearch#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time when the ingestion job was created.</p>"
+                    }
+                },
+                "UpdatedAt": {
+                    "target": "com.amazonaws.opensearch#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time when the ingestion job was last updated.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Summary information about an ingestion job.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#IngestionMaxResults": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 1,
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.opensearch#IngestionRoleArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 20,
+                    "max": 2048
+                },
+                "smithy.api#pattern": "^arn:aws[a-z-]*:iam::\\d{12}:role/.+$"
+            }
+        },
+        "com.amazonaws.opensearch#IngestionS3BucketNameOrArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 3,
+                    "max": 2048
+                },
+                "smithy.api#pattern": "^(arn:[a-z0-9\\-]+:s3:::[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]|[a-z0-9][a-z0-9.-]{1,61}[a-z0-9])$"
+            }
+        },
+        "com.amazonaws.opensearch#IngestionS3KeyPrefix": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 1024
+                }
+            }
+        },
+        "com.amazonaws.opensearch#IngestionS3Statistics": {
+            "type": "structure",
+            "members": {
+                "ObjectsDiscovered": {
+                    "target": "com.amazonaws.opensearch#Long",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of Amazon S3 objects discovered for ingestion.</p>"
+                    }
+                },
+                "ObjectsIngested": {
+                    "target": "com.amazonaws.opensearch#Long",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of Amazon S3 objects successfully ingested.</p>"
+                    }
+                },
+                "ObjectsFailed": {
+                    "target": "com.amazonaws.opensearch#Long",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of Amazon S3 objects that failed to be ingested.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Processing statistics for the Amazon S3 objects in an ingestion source.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#IngestionSqsArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 2048
+                },
+                "smithy.api#pattern": "^arn:aws[a-z-]*:sqs:[a-z0-9-]+:\\d{12}:.+$"
+            }
+        },
+        "com.amazonaws.opensearch#IngestionState": {
+            "type": "enum",
+            "members": {
+                "STARTING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "STARTING"
+                    }
+                },
+                "SCANNING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SCANNING"
+                    }
+                },
+                "INGESTION_IN_PROGRESS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "INGESTION_IN_PROGRESS"
+                    }
+                },
+                "INGESTION_COMPLETE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "INGESTION_COMPLETE"
+                    }
+                },
+                "STOPPED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "STOPPED"
+                    }
+                },
+                "FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FAILED"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The processing state of an ingestion job or ingestion stream.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#IngestionStatistics": {
+            "type": "structure",
+            "members": {
+                "S3": {
+                    "target": "com.amazonaws.opensearch#IngestionS3Statistics",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Processing statistics for the Amazon S3 source.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Processing statistics for an ingestion job or ingestion stream.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#IngestionStreamArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 20,
+                    "max": 2048
+                },
+                "smithy.api#pattern": "^arn:aws[a-z-]*:es:[a-z0-9-]+:[0-9]{12}:domain/[a-z][a-z0-9-]{2,27}/ingestion-stream/[a-z0-9]{20,64}$"
+            }
+        },
+        "com.amazonaws.opensearch#IngestionStreamBucketConfig": {
+            "type": "structure",
+            "members": {
+                "Bucket": {
+                    "target": "com.amazonaws.opensearch#IngestionS3BucketNameOrArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name or Amazon Resource Name (ARN) of the Amazon S3 bucket to ingest data\n            from.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "BucketOwnerAccountId": {
+                    "target": "com.amazonaws.opensearch#IngestionBucketOwnerAccountId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services account ID that owns the Amazon S3 bucket. If omitted, the\n            bucket is assumed to be owned by the same account as the one in\n                <code>SqsArn</code>. For cross-account buckets, you must set this value to the\n            account ID of the bucket owner.</p>"
+                    }
+                },
+                "InitialScan": {
+                    "target": "com.amazonaws.opensearch#IngestionInitialScan",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether to perform a one-time scan of the objects that already exist in the\n            bucket before the stream begins processing Amazon S3 event notifications. If\n                <code>DISABLED</code>, only new objects are ingested.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The configuration for an Amazon S3 bucket that an ingestion stream ingests data\n            from.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#IngestionStreamBucketConfigs": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.opensearch#IngestionStreamBucketConfig"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 5
+                }
+            }
+        },
+        "com.amazonaws.opensearch#IngestionStreamDetail": {
+            "type": "structure",
+            "members": {
+                "IngestionStreamId": {
+                    "target": "com.amazonaws.opensearch#IngestionStreamId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the ingestion stream.</p>"
+                    }
+                },
+                "Arn": {
+                    "target": "com.amazonaws.opensearch#IngestionStreamArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the ingestion stream.</p>"
+                    }
+                },
+                "DomainArn": {
+                    "target": "com.amazonaws.opensearch#DomainArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the domain that the ingestion stream belongs\n            to.</p>"
+                    }
+                },
+                "DomainName": {
+                    "target": "com.amazonaws.opensearch#DomainName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the domain that the ingestion stream belongs to.</p>"
+                    }
+                },
+                "IngestionStreamName": {
+                    "target": "com.amazonaws.opensearch#IngestionStreamName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the ingestion stream.</p>"
+                    }
+                },
+                "IndexName": {
+                    "target": "com.amazonaws.opensearch#IngestionIndexName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the index that documents are ingested into.</p>"
+                    }
+                },
+                "FailureIndexName": {
+                    "target": "com.amazonaws.opensearch#IngestionIndexName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the index where documents that fail to be ingested are recorded.</p>"
+                    }
+                },
+                "Source": {
+                    "target": "com.amazonaws.opensearch#IngestionStreamSource",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon S3 source that the ingestion stream ingests data from.</p>"
+                    }
+                },
+                "RoleArn": {
+                    "target": "com.amazonaws.opensearch#IngestionRoleArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the IAM role that OpenSearch Service assumes to\n            read data from the source.</p>"
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.opensearch#IngestionStreamStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current lifecycle status of the ingestion stream can be one of the following values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>CREATING</code> - The ingestion stream is being created.</p>\n            </li>\n            <li>\n               <p>\n                  <code>ACTIVE</code> - The ingestion stream is running.</p>\n            </li>\n            <li>\n               <p>\n                  <code>DELETING</code> - The ingestion stream is being deleted.</p>\n            </li>\n            <li>\n               <p>\n                  <code>DELETED</code> - The ingestion stream was deleted.</p>\n            </li>\n            <li>\n               <p>\n                  <code>CREATE_FAILED</code> - The ingestion stream could not be\n                    created.</p>\n            </li>\n            <li>\n               <p>\n                  <code>DELETE_FAILED</code> - The ingestion stream could not be\n                    deleted.</p>\n            </li>\n         </ul>"
+                    }
+                },
+                "CreatedAt": {
+                    "target": "com.amazonaws.opensearch#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time when the ingestion stream was created.</p>"
+                    }
+                },
+                "UpdatedAt": {
+                    "target": "com.amazonaws.opensearch#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time when the ingestion stream was last updated.</p>"
+                    }
+                },
+                "State": {
+                    "target": "com.amazonaws.opensearch#IngestionState",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current processing state of the ingestion stream can be one of the following values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>STARTING</code> - The ingestion stream is preparing to process the\n                    source.</p>\n            </li>\n            <li>\n               <p>\n                  <code>SCANNING</code> - The ingestion stream is scanning existing objects in\n                    a bucket that has <code>InitialScan</code> enabled.</p>\n            </li>\n            <li>\n               <p>\n                  <code>INGESTION_IN_PROGRESS</code> - The ingestion stream is indexing\n                    documents.</p>\n            </li>\n            <li>\n               <p>\n                  <code>INGESTION_COMPLETE</code> - The ingestion stream finished indexing all\n                    objects received so far.</p>\n            </li>\n            <li>\n               <p>\n                  <code>STOPPED</code> - Processing stopped, for example because the stream was\n                    deleted.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FAILED</code> - Processing stopped because of an error.</p>\n            </li>\n         </ul>"
+                    }
+                },
+                "Statistics": {
+                    "target": "com.amazonaws.opensearch#IngestionStatistics",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Processing statistics for the ingestion stream, such as the number of Amazon S3\n            objects discovered, ingested, and failed.</p>"
+                    }
+                },
+                "FailureReasons": {
+                    "target": "com.amazonaws.opensearch#IngestionIssues",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reasons that the ingestion stream reached a terminal failure state, if\n            applicable.</p>"
+                    }
+                },
+                "ActiveAlerts": {
+                    "target": "com.amazonaws.opensearch#IngestionIssues",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Active alerts about operational issues that currently affect the ingestion stream.\n            Alerts are cleared when the issue is resolved.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Details about an ingestion stream.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#IngestionStreamId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 20,
+                    "max": 64
+                },
+                "smithy.api#pattern": "^[a-z0-9]+$"
+            }
+        },
+        "com.amazonaws.opensearch#IngestionStreamName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 3,
+                    "max": 32
+                },
+                "smithy.api#pattern": "^[a-z][a-z0-9-]*$"
+            }
+        },
+        "com.amazonaws.opensearch#IngestionStreamS3Source": {
+            "type": "structure",
+            "members": {
+                "SqsArn": {
+                    "target": "com.amazonaws.opensearch#IngestionSqsArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the Amazon SQS queue that receives Amazon S3 event\n            notifications for the source buckets.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Buckets": {
+                    "target": "com.amazonaws.opensearch#IngestionStreamBucketConfigs",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration for each Amazon S3 bucket that the ingestion stream ingests data\n            from. You can specify up to 5 buckets.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The Amazon S3 source configuration for an ingestion stream.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#IngestionStreamSource": {
+            "type": "structure",
+            "members": {
+                "S3": {
+                    "target": "com.amazonaws.opensearch#IngestionStreamS3Source",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon S3 source configuration for the ingestion stream.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The source that an ingestion stream ingests data from.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#IngestionStreamStatus": {
+            "type": "enum",
+            "members": {
+                "CREATING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CREATING"
+                    }
+                },
+                "ACTIVE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ACTIVE"
+                    }
+                },
+                "DELETING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DELETING"
+                    }
+                },
+                "DELETED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DELETED"
+                    }
+                },
+                "CREATE_FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CREATE_FAILED"
+                    }
+                },
+                "DELETE_FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DELETE_FAILED"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The lifecycle status of an ingestion stream.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#IngestionStreamSummaries": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.opensearch#IngestionStreamSummary"
+            }
+        },
+        "com.amazonaws.opensearch#IngestionStreamSummary": {
+            "type": "structure",
+            "members": {
+                "IngestionStreamId": {
+                    "target": "com.amazonaws.opensearch#IngestionStreamId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the ingestion stream.</p>"
+                    }
+                },
+                "Arn": {
+                    "target": "com.amazonaws.opensearch#IngestionStreamArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the ingestion stream.</p>"
+                    }
+                },
+                "IngestionStreamName": {
+                    "target": "com.amazonaws.opensearch#IngestionStreamName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the ingestion stream.</p>"
+                    }
+                },
+                "IndexName": {
+                    "target": "com.amazonaws.opensearch#IngestionIndexName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the index that documents are ingested into.</p>"
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.opensearch#IngestionStreamStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current lifecycle status of the ingestion stream.</p>"
+                    }
+                },
+                "CreatedAt": {
+                    "target": "com.amazonaws.opensearch#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time when the ingestion stream was created.</p>"
+                    }
+                },
+                "UpdatedAt": {
+                    "target": "com.amazonaws.opensearch#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time when the ingestion stream was last updated.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Summary information about an ingestion stream.</p>"
             }
         },
         "com.amazonaws.opensearch#InitiatedBy": {
@@ -12210,6 +14566,194 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.opensearch#ListIngestionJobs": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.opensearch#ListIngestionJobsRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.opensearch#ListIngestionJobsResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.opensearch#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#DisabledOperationException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#InternalException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns a list of ingestion jobs in a domain.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/2021-01-01/opensearch/domain/{DomainName}/ingestionJobs",
+                    "code": 200
+                },
+                "smithy.api#paginated": {
+                    "inputToken": "NextToken",
+                    "outputToken": "NextToken",
+                    "items": "IngestionJobSummaries",
+                    "pageSize": "MaxResults"
+                },
+                "smithy.api#readonly": {}
+            }
+        },
+        "com.amazonaws.opensearch#ListIngestionJobsRequest": {
+            "type": "structure",
+            "members": {
+                "DomainName": {
+                    "target": "com.amazonaws.opensearch#DomainName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the domain to list ingestion jobs for.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "MaxResults": {
+                    "target": "com.amazonaws.opensearch#IngestionMaxResults",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum number of results to return. Valid values are 1 to 100. If you don't\n            specify a value, the default is 100. You can use <code>nextToken</code> to get the next\n            page of results.</p>",
+                        "smithy.api#httpQuery": "maxResults"
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.opensearch#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>If your initial <code>ListIngestionJobs</code> operation returns a\n                <code>nextToken</code>, you can include the returned <code>nextToken</code> in\n            subsequent <code>ListIngestionJobs</code> operations, which returns results in the next\n            page.</p>",
+                        "smithy.api#httpQuery": "nextToken"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.opensearch#ListIngestionJobsResponse": {
+            "type": "structure",
+            "members": {
+                "IngestionJobSummaries": {
+                    "target": "com.amazonaws.opensearch#IngestionJobSummaries",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Summary information about each ingestion job.</p>"
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.opensearch#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>When <code>nextToken</code> is returned, there are more results available. The value\n            of <code>nextToken</code> is a unique pagination token for each page. Make the call\n            again using the returned token to retrieve the next page.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.opensearch#ListIngestionStreams": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.opensearch#ListIngestionStreamsRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.opensearch#ListIngestionStreamsResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.opensearch#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#DisabledOperationException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#InternalException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns a list of ingestion streams in a domain.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/2021-01-01/opensearch/domain/{DomainName}/ingestionStreams",
+                    "code": 200
+                },
+                "smithy.api#paginated": {
+                    "inputToken": "NextToken",
+                    "outputToken": "NextToken",
+                    "items": "IngestionStreamSummaries",
+                    "pageSize": "MaxResults"
+                },
+                "smithy.api#readonly": {}
+            }
+        },
+        "com.amazonaws.opensearch#ListIngestionStreamsRequest": {
+            "type": "structure",
+            "members": {
+                "DomainName": {
+                    "target": "com.amazonaws.opensearch#DomainName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the domain to list ingestion streams for.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "MaxResults": {
+                    "target": "com.amazonaws.opensearch#IngestionMaxResults",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum number of results to return. Valid values are 1 to 100. If you don't\n            specify a value, the default is 100. You can use <code>nextToken</code> to get the next\n            page of results.</p>",
+                        "smithy.api#httpQuery": "maxResults"
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.opensearch#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>If your initial <code>ListIngestionStreams</code> operation returns a\n                <code>nextToken</code>, you can include the returned <code>nextToken</code> in\n            subsequent <code>ListIngestionStreams</code> operations, which returns results in the\n            next page.</p>",
+                        "smithy.api#httpQuery": "nextToken"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.opensearch#ListIngestionStreamsResponse": {
+            "type": "structure",
+            "members": {
+                "IngestionStreamSummaries": {
+                    "target": "com.amazonaws.opensearch#IngestionStreamSummaries",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Summary information about each ingestion stream.</p>"
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.opensearch#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>When <code>nextToken</code> is returned, there are more results available. The value\n            of <code>nextToken</code> is a unique pagination token for each page. Make the call\n            again using the returned token to retrieve the next page.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.opensearch#ListInsights": {
             "type": "operation",
             "input": {
@@ -13266,6 +15810,27 @@
                 "smithy.api#length": {
                     "min": 0,
                     "max": 1024
+                }
+            }
+        },
+        "com.amazonaws.opensearch#MetadataCategory": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 128
+                }
+            }
+        },
+        "com.amazonaws.opensearch#MetadataCategoryList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.opensearch#MetadataCategory"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 20
                 }
             }
         },
@@ -15727,6 +18292,79 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.opensearch#RemoveReplicationPeer": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.opensearch#RemoveReplicationPeerRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.opensearch#RemoveReplicationPeerResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.opensearch#DisabledOperationException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#InternalException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Stops replicating a domain to its peer. Replication ends for both domains, and each domain\n  keeps the data it holds at that point. Neither domain is deleted.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/2021-01-01/opensearch/domain/{DomainName}/replication/removePeer",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.opensearch#RemoveReplicationPeerRequest": {
+            "type": "structure",
+            "members": {
+                "DomainName": {
+                    "target": "com.amazonaws.opensearch#DomainName",
+                    "traits": {
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "PeerDomainArn": {
+                    "target": "com.amazonaws.opensearch#DomainArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the peer to stop replicating with. Both domains are named\n  so that the request identifies exactly one replication relationship.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.opensearch#RemoveReplicationPeerResponse": {
+            "type": "structure",
+            "members": {
+                "DomainArn": {
+                    "target": "com.amazonaws.opensearch#DomainArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the domain that is no longer replicating.</p>"
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.opensearch#ReplicationStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The state of the replication relationship. This is <code>PENDING_REMOVAL</code> while\n  replication is being stopped.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.opensearch#RemoveTags": {
             "type": "operation",
             "input": {
@@ -15776,6 +18414,123 @@
             "traits": {
                 "smithy.api#documentation": "<p>Container for the request parameters to the <code>RemoveTags</code> operation.</p>",
                 "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.opensearch#ReplicationPeer": {
+            "type": "structure",
+            "members": {
+                "PeerDomainArn": {
+                    "target": "com.amazonaws.opensearch#DomainArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the peer domain.</p>"
+                    }
+                },
+                "PeerRole": {
+                    "target": "com.amazonaws.opensearch#ReplicationRole",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The peer's role in the relationship, either <code>PRIMARY</code> or\n  <code>SECONDARY</code>.</p>"
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.opensearch#ReplicationStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The state of the relationship:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>PENDING_SETUP</code> - replication is being established.</p>\n            </li>\n            <li>\n               <p>\n                  <code>ACTIVE</code> - replication is running.</p>\n            </li>\n            <li>\n               <p>\n                  <code>SWITCHING_OVER</code> - a planned promotion is in progress.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FAILING_OVER</code> - an unplanned promotion is in progress.</p>\n            </li>\n            <li>\n               <p>\n                  <code>PENDING_REMOVAL</code> - replication is being stopped.</p>\n            </li>\n            <li>\n               <p>\n                  <code>DETACHED</code> - the relationship has ended.</p>\n            </li>\n            <li>\n               <p>\n                  <code>EJECTED</code> - a failover promoted the other domain. The former primary\n   keeps the data it had when it was ejected and stays read-only until you remove the peer, or\n   discard that data and pair again.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FAILED</code> - setup or teardown could not complete. You can still remove\n   the relationship.</p>\n            </li>\n         </ul>\n         <p>A relationship that is removed successfully no longer appears in <code>Peers</code>.</p>"
+                    }
+                },
+                "StatusMessage": {
+                    "target": "com.amazonaws.opensearch#ReplicationStatusMessage",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An explanation of why the relationship is in its current state, when more detail is\n  available.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A domain that another domain replicates with, and the state of that relationship.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#ReplicationPeerList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.opensearch#ReplicationPeer"
+            }
+        },
+        "com.amazonaws.opensearch#ReplicationRole": {
+            "type": "enum",
+            "members": {
+                "PRIMARY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PRIMARY"
+                    }
+                },
+                "SECONDARY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SECONDARY"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.opensearch#ReplicationStatus": {
+            "type": "enum",
+            "members": {
+                "PENDING_SETUP": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PENDING_SETUP"
+                    }
+                },
+                "ACTIVE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ACTIVE"
+                    }
+                },
+                "SWITCHING_OVER": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SWITCHING_OVER"
+                    }
+                },
+                "FAILING_OVER": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FAILING_OVER"
+                    }
+                },
+                "PENDING_REMOVAL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PENDING_REMOVAL"
+                    }
+                },
+                "DETACHED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DETACHED"
+                    }
+                },
+                "EJECTED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "EJECTED"
+                    }
+                },
+                "FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FAILED"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.opensearch#ReplicationStatusMessage": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 2048
+                }
             }
         },
         "com.amazonaws.opensearch#RequestId": {
@@ -16042,6 +18797,46 @@
                 "smithy.api#httpError": 409
             }
         },
+        "com.amazonaws.opensearch#RetentionAction": {
+            "type": "enum",
+            "members": {
+                "ROLLBACK_TO_PRIMARY_CLUSTER": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "RollbackToPrimaryCluster"
+                    }
+                },
+                "DELETE_PRIMARY_CLUSTER": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DeletePrimaryCluster"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The action that ends the retention period. <code>RollbackToPrimaryCluster</code> moves the domain back to the primary cluster. <code>DeletePrimaryCluster</code> deletes the primary cluster.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#RetentionOptions": {
+            "type": "union",
+            "members": {
+                "RetentionInHours": {
+                    "target": "com.amazonaws.opensearch#IntegerClass",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of hours to keep the cluster that you cut over from. The retention period starts when cutover completes. The minimum is 1 hour. In an <code>UpdateClone</code> response after cutover completes, this value is the number of hours remaining in the retention period, rounded up.</p>"
+                    }
+                },
+                "RetentionAction": {
+                    "target": "com.amazonaws.opensearch#RetentionAction",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Ends the retention period now. Valid only after cutover completes.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Controls how long the cluster that you cut over from is kept after cutover completes. Specify exactly one of <code>RetentionInHours</code> or <code>RetentionAction</code>.</p>"
+            }
+        },
         "com.amazonaws.opensearch#RevokeVpcEndpointAccess": {
             "type": "operation",
             "input": {
@@ -16300,6 +19095,26 @@
                     "min": 1,
                     "max": 1024
                 }
+            }
+        },
+        "com.amazonaws.opensearch#S3TablesEncryptionConfiguration": {
+            "type": "structure",
+            "members": {
+                "Enabled": {
+                    "target": "com.amazonaws.opensearch#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Whether to encrypt the tables with the AWS KMS key specified in\n            <code>KmsKeyArn</code>.</p>"
+                    }
+                },
+                "KmsKeyArn": {
+                    "target": "com.amazonaws.opensearch#KmsKeyArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the AWS KMS key to encrypt the tables with. Takes the form\n            <code>arn:aws:kms:region:account-id:key/key-id</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Encryption settings for the tables in a service-managed Amazon S3 Tables\n            catalog.</p>"
             }
         },
         "com.amazonaws.opensearch#S3VectorsEngine": {
@@ -16695,6 +19510,20 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Configuration for serverless vector acceleration, which provides <a href=\"https://docs.aws.amazon.com/opensearch-service/latest/developerguide/gpu-acceleration-vector-index.html\">GPU-accelerated</a> vector\n         search capabilities for improved performance on vector workloads.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#ServiceManagedS3TablesCatalog": {
+            "type": "structure",
+            "members": {
+                "EncryptionConfiguration": {
+                    "target": "com.amazonaws.opensearch#S3TablesEncryptionConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Encryption settings for the tables in the catalog.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Configuration for an Amazon S3 Tables catalog that OpenSearch Service creates and\n            manages for the domain.</p>"
             }
         },
         "com.amazonaws.opensearch#ServiceOptions": {
@@ -17288,6 +20117,79 @@
                 }
             }
         },
+        "com.amazonaws.opensearch#SwitchoverReplication": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.opensearch#SwitchoverReplicationRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.opensearch#SwitchoverReplicationResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.opensearch#DisabledOperationException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#InternalException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Promotes a secondary domain to primary, coordinating with the current primary so that no\n  writes are lost. Use this operation for planned role changes, such as testing your recovery\n  procedure or moving write traffic to another Region.</p>\n         <p>Call this operation in the Region of the domain you want to promote. If the current primary\n  is unreachable, use the <code>FailoverReplication</code> operation\n  instead.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/2021-01-01/opensearch/domain/{DomainName}/replication/switchover",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.opensearch#SwitchoverReplicationRequest": {
+            "type": "structure",
+            "members": {
+                "DomainName": {
+                    "target": "com.amazonaws.opensearch#DomainName",
+                    "traits": {
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "PeerDomainArn": {
+                    "target": "com.amazonaws.opensearch#DomainArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the relationship's current primary. The request is\n  rejected if this domain is no longer the peer of the domain you are calling.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.opensearch#SwitchoverReplicationResponse": {
+            "type": "structure",
+            "members": {
+                "DomainArn": {
+                    "target": "com.amazonaws.opensearch#DomainArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the domain being promoted.</p>"
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.opensearch#ReplicationStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The state of the replication relationship. This is <code>SWITCHING_OVER</code> while the\n  promotion is in progress.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.opensearch#TLSSecurityPolicy": {
             "type": "enum",
             "members": {
@@ -17313,6 +20215,12 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "Policy-Min-TLS-1-2-RFC9151-FIPS-2024-08"
+                    }
+                },
+                "POLICY_MIN_TLS_1_2_FIPS_PQ_2026_10": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Policy-Min-TLS-1-2-FIPS-PQ-2026-10"
                     }
                 }
             }
@@ -17407,6 +20315,133 @@
             "type": "integer",
             "traits": {
                 "smithy.api#default": 0
+            }
+        },
+        "com.amazonaws.opensearch#TrafficPercent": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#default": 0,
+                "smithy.api#documentation": "<p>A traffic percentage from 0 to 100.</p>",
+                "smithy.api#range": {
+                    "min": 0,
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.opensearch#TrafficPercents": {
+            "type": "structure",
+            "members": {
+                "PrimaryReadTrafficPercent": {
+                    "target": "com.amazonaws.opensearch#TrafficPercent",
+                    "traits": {
+                        "smithy.api#default": 0,
+                        "smithy.api#documentation": "<p>The percentage of search traffic sent to the primary cluster.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CloneReadTrafficPercent": {
+                    "target": "com.amazonaws.opensearch#TrafficPercent",
+                    "traits": {
+                        "smithy.api#default": 0,
+                        "smithy.api#documentation": "<p>The percentage of search traffic sent to the cloned cluster.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The split of search traffic between the primary and cloned clusters.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#TrafficSplitOptions": {
+            "type": "structure",
+            "members": {
+                "Current": {
+                    "target": "com.amazonaws.opensearch#TrafficPercents",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The traffic split currently in effect.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Target": {
+                    "target": "com.amazonaws.opensearch#TrafficPercents",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The requested traffic split.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.opensearch#TrafficSplitStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The status of the traffic shift.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The traffic split and status for a cloned blue/green upgrade.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#TrafficSplitRequestOptions": {
+            "type": "structure",
+            "members": {
+                "Strategy": {
+                    "target": "com.amazonaws.opensearch#TrafficStrategy",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The traffic shifting strategy. The only valid value is <code>ShiftReadTrafficPercent</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CloneReadTrafficPercent": {
+                    "target": "com.amazonaws.opensearch#TrafficPercent",
+                    "traits": {
+                        "smithy.api#default": 0,
+                        "smithy.api#documentation": "<p>The percentage of search traffic, from 0 to 100, to send to the cloned cluster. The rest goes to the primary cluster.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The traffic shift to perform for a cloned blue/green upgrade.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#TrafficSplitStatus": {
+            "type": "enum",
+            "members": {
+                "IN_PROGRESS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "InProgress"
+                    }
+                },
+                "COMPLETED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Completed"
+                    }
+                },
+                "FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Failed"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The status of a traffic shift.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#TrafficStrategy": {
+            "type": "enum",
+            "members": {
+                "SHIFT_READ_TRAFFIC_PERCENT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ShiftReadTrafficPercent"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The strategy used to shift traffic between the primary and cloned clusters.</p>"
             }
         },
         "com.amazonaws.opensearch#UIntValue": {
@@ -17545,6 +20580,116 @@
                 }
             },
             "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.opensearch#UpdateClone": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.opensearch#UpdateCloneRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.opensearch#UpdateCloneResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.opensearch#BaseException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#DisabledOperationException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#InternalException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.opensearch#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Manages a cloned blue/green upgrade that is in progress on a domain. Use it to shift a percentage of search traffic to the cloned cluster, to cut over to the cloned cluster or back to the primary cluster, or to change the retention period. Specify exactly one of <code>TrafficSplitOptions</code>, <code>CutoverOptions</code>, or <code>RetentionOptions</code> in each request.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/2021-01-01/opensearch/domain/{DomainName}/clone",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.opensearch#UpdateCloneRequest": {
+            "type": "structure",
+            "members": {
+                "DomainName": {
+                    "target": "com.amazonaws.opensearch#DomainName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the domain that has a cloned blue/green upgrade in progress.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "TrafficSplitOptions": {
+                    "target": "com.amazonaws.opensearch#TrafficSplitRequestOptions",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Shifts a percentage of search traffic from the primary cluster to the cloned cluster.</p>"
+                    }
+                },
+                "CutoverOptions": {
+                    "target": "com.amazonaws.opensearch#CutoverRequestOptions",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Cuts the domain over to the cloned cluster or back to the primary cluster.</p>"
+                    }
+                },
+                "RetentionOptions": {
+                    "target": "com.amazonaws.opensearch#RetentionOptions",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Changes the retention period, or ends it after cutover completes.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Container for the request parameters to the <code>UpdateClone</code> operation.</p>",
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.opensearch#UpdateCloneResponse": {
+            "type": "structure",
+            "members": {
+                "DomainName": {
+                    "target": "com.amazonaws.opensearch#DomainName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the domain.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ChangeId": {
+                    "target": "com.amazonaws.opensearch#GUID",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the configuration change. Use it with <code>DescribeDomainChangeProgress</code> to track the change.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CutoverOptions": {
+                    "target": "com.amazonaws.opensearch#CutoverOptions",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The requested cutover target and the status of the cutover.</p>"
+                    }
+                },
+                "TrafficSplitOptions": {
+                    "target": "com.amazonaws.opensearch#TrafficSplitOptions",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current and requested traffic split, and the status of the traffic shift.</p>"
+                    }
+                },
+                "RetentionOptions": {
+                    "target": "com.amazonaws.opensearch#RetentionOptions",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The retention settings for the upgrade.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Container for the response returned by the <code>UpdateClone</code> operation.</p>",
                 "smithy.api#output": {}
             }
         },
@@ -17838,6 +20983,12 @@
                         "smithy.api#documentation": "<p>Options to publish OpenSearch logs to Amazon CloudWatch Logs.</p>"
                     }
                 },
+                "CatalogOptions": {
+                    "target": "com.amazonaws.opensearch#CatalogOptions",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Options for publishing the domain's data to a data catalog, such as a\n            service-managed Amazon S3 Tables catalog.</p>"
+                    }
+                },
                 "EncryptionAtRestOptions": {
                     "target": "com.amazonaws.opensearch#EncryptionAtRestOptions",
                     "traits": {
@@ -17923,6 +21074,12 @@
                     "target": "com.amazonaws.opensearch#EngineMode",
                     "traits": {
                         "smithy.api#documentation": "<p>The engine mode for the domain. The engine mode can't be changed after the domain is created. For valid values, see <code>EngineMode</code>.</p>"
+                    }
+                },
+                "AcceptedWarnings": {
+                    "target": "com.amazonaws.opensearch#AcceptedWarningsList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of advisory warning codes to accept for this configuration change. By default, any advisory warning blocks the change. Include the code of each warning you want to accept so the change can proceed. You can find warning codes in the <code>ValidationFailures</code> list returned by <code>DescribeDomainChangeProgress</code> and <code>DescribeDryRunProgress</code>. Critical validation failures cannot be accepted and always block the change. If you omit this parameter or pass an empty list, all warnings block the change. For more information, see <a href=\"https://docs.aws.amazon.com/opensearch-service/latest/developerguide/managedomains-configuration-changes#validation-check\">Validating a domain update</a>.</p>"
                     }
                 }
             },
@@ -18471,6 +21628,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Only supports the <code>override_main_response_version</code> parameter and not other\n            advanced options. You can only include this option when upgrading to an OpenSearch\n            version. Specifies whether the domain reports its version as 7.10 so that it continues\n            to work with Elasticsearch OSS clients and plugins.</p>"
                     }
+                },
+                "DeploymentStrategyOptions": {
+                    "target": "com.amazonaws.opensearch#DeploymentStrategyOverrideOptions",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Overrides the deployment strategy for this upgrade. To run a cloned blue/green upgrade, set <code>DeploymentStrategy</code> to <code>ClonedBlueGreen</code>.</p>"
+                    }
                 }
             },
             "traits": {
@@ -18509,6 +21672,12 @@
                     "target": "com.amazonaws.opensearch#AdvancedOptions",
                     "traits": {
                         "smithy.api#documentation": "<p>The advanced options configuration for the domain.</p>"
+                    }
+                },
+                "DeploymentStrategyOptions": {
+                    "target": "com.amazonaws.opensearch#DeploymentStrategyOverrideOptions",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The deployment strategy override used for the upgrade.</p>"
                     }
                 },
                 "ChangeProgressDetails": {
@@ -18813,10 +21982,33 @@
                     "traits": {
                         "smithy.api#documentation": "<p>A message corresponding to the failure.</p>"
                     }
+                },
+                "Severity": {
+                    "target": "com.amazonaws.opensearch#ValidationFailureSeverity",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The severity of the validation failure.</p>"
+                    }
                 }
             },
             "traits": {
                 "smithy.api#documentation": "<p>A validation failure that occurred as the result of a pre-update validation check\n            (verbose dry run) on a domain.</p>"
+            }
+        },
+        "com.amazonaws.opensearch#ValidationFailureSeverity": {
+            "type": "enum",
+            "members": {
+                "CRITICAL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Critical"
+                    }
+                },
+                "WARNING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Warning"
+                    }
+                }
             }
         },
         "com.amazonaws.opensearch#ValidationFailures": {

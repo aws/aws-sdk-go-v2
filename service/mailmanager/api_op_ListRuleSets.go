@@ -29,6 +29,12 @@ func (c *Client) ListRuleSets(ctx context.Context, params *ListRuleSetsInput, op
 
 type ListRuleSetsInput struct {
 
+	// The filters to apply to the list. Each key is a filter name and each value is a
+	// filter value. The only supported key is CONTAINS_ACTION_TYPE . For example, the
+	// key CONTAINS_ACTION_TYPE with the value REPLY returns only the rule sets that
+	// contain at least one Reply action.
+	Filter map[string]string
+
 	// If you received a pagination token from a previous call to this API, you can
 	// provide it here to continue paginating through the next page of results.
 	NextToken *string
@@ -47,6 +53,9 @@ func (v *ListRuleSetsInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ListRuleSetsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Filter != nil {
+		serializeRuleSetFilter(s, schemas.ListRuleSetsRequest_Filter, v.Filter)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListRuleSetsRequest_NextToken, *v.NextToken)
 	}
@@ -83,7 +92,9 @@ func (v *ListRuleSetsOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListRuleSetsResponse_NextToken, *v.NextToken)
 	}
-	serializeRuleSets(s, schemas.ListRuleSetsResponse_RuleSets, v.RuleSets)
+	if v.RuleSets != nil {
+		serializeRuleSets(s, schemas.ListRuleSetsResponse_RuleSets, v.RuleSets)
+	}
 }
 func (v *ListRuleSetsOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ListRuleSetsResponse, func(s *smithy.Schema) error {

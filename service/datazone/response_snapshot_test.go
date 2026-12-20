@@ -278,6 +278,10 @@ func TestCheckResponseSnapshot_AcceptSubscriptionRequest(t *testing.T) {
 				Content:      ptr.String("__Content__"),
 			},
 		},
+		DefaultSubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("AcceptSubscriptionRequest.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -691,6 +695,10 @@ func TestCheckResponseSnapshot_CancelSubscription(t *testing.T) {
 		},
 		SubscriptionRequestId: ptr.String("__SubscriptionRequestId__"),
 		RetainPermissions:     ptr.Bool(true),
+		DefaultSubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CancelSubscription.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -1801,6 +1809,42 @@ func TestCheckResponseSnapshot_CreateDataSource(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_CreateDesignation(t *testing.T) {
+	want := &CreateDesignationOutput{
+		DomainId:           ptr.String("__DomainId__"),
+		Id:                 ptr.String("__Id__"),
+		Name:               ptr.String("__Name__"),
+		Description:        ptr.String("__Description__"),
+		DesignationType:    types.DesignationType("MANAGED"),
+		Policy:             ptr.String("__Policy__"),
+		DeletionProtection: ptr.Bool(true),
+		CreatedBy:          ptr.String("__CreatedBy__"),
+		CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		LastUpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateDesignation.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateDesignation(context.Background(), &CreateDesignationInput{
+		DomainIdentifier:   ptr.String("__DomainIdentifier__"),
+		Name:               ptr.String("__Name__"),
+		Description:        ptr.String("__Description__"),
+		Policy:             ptr.String("__Policy__"),
+		DeletionProtection: ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateDesignation.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CreateDomain(t *testing.T) {
 	want := &CreateDomainOutput{
 		Id:               ptr.String("__Id__"),
@@ -2571,7 +2615,8 @@ func TestCheckResponseSnapshot_CreateProject(t *testing.T) {
 		ProjectProfileId: ptr.String("__ProjectProfileId__"),
 		UserParameters: []types.EnvironmentConfigurationUserParameter{
 			{
-				EnvironmentId: ptr.String("__EnvironmentId__"),
+				EnvironmentId:          ptr.String("__EnvironmentId__"),
+				EnvironmentBlueprintId: ptr.String("__EnvironmentBlueprintId__"),
 				EnvironmentResolvedAccount: &types.EnvironmentResolvedAccount{
 					AwsAccountId:        ptr.String("__AwsAccountId__"),
 					RegionName:          ptr.String("__RegionName__"),
@@ -2590,7 +2635,8 @@ func TestCheckResponseSnapshot_CreateProject(t *testing.T) {
 				},
 			},
 			{
-				EnvironmentId: ptr.String("__EnvironmentId__"),
+				EnvironmentId:          ptr.String("__EnvironmentId__"),
+				EnvironmentBlueprintId: ptr.String("__EnvironmentBlueprintId__"),
 				EnvironmentResolvedAccount: &types.EnvironmentResolvedAccount{
 					AwsAccountId:        ptr.String("__AwsAccountId__"),
 					RegionName:          ptr.String("__RegionName__"),
@@ -2649,7 +2695,8 @@ func TestCheckResponseSnapshot_CreateProject(t *testing.T) {
 		ProjectProfileId: ptr.String("__ProjectProfileId__"),
 		UserParameters: []types.EnvironmentConfigurationUserParameter{
 			{
-				EnvironmentId: ptr.String("__EnvironmentId__"),
+				EnvironmentId:          ptr.String("__EnvironmentId__"),
+				EnvironmentBlueprintId: ptr.String("__EnvironmentBlueprintId__"),
 				EnvironmentResolvedAccount: &types.EnvironmentResolvedAccount{
 					AwsAccountId:        ptr.String("__AwsAccountId__"),
 					RegionName:          ptr.String("__RegionName__"),
@@ -2668,7 +2715,8 @@ func TestCheckResponseSnapshot_CreateProject(t *testing.T) {
 				},
 			},
 			{
-				EnvironmentId: ptr.String("__EnvironmentId__"),
+				EnvironmentId:          ptr.String("__EnvironmentId__"),
+				EnvironmentBlueprintId: ptr.String("__EnvironmentBlueprintId__"),
 				EnvironmentResolvedAccount: &types.EnvironmentResolvedAccount{
 					AwsAccountId:        ptr.String("__AwsAccountId__"),
 					RegionName:          ptr.String("__RegionName__"),
@@ -2694,13 +2742,15 @@ func TestCheckResponseSnapshot_CreateProject(t *testing.T) {
 				Member: &types.MemberMemberUserIdentifier{
 					Value: "__MemberMemberUserIdentifier__",
 				},
-				Designation: types.UserDesignation("PROJECT_OWNER"),
+				Designation:              types.UserDesignation("PROJECT_OWNER"),
+				UserCreatedDesignationId: ptr.String("__UserCreatedDesignationId__"),
 			},
 			{
 				Member: &types.MemberMemberUserIdentifier{
 					Value: "__MemberMemberUserIdentifier__",
 				},
-				Designation: types.UserDesignation("PROJECT_OWNER"),
+				Designation:              types.UserDesignation("PROJECT_OWNER"),
+				UserCreatedDesignationId: ptr.String("__UserCreatedDesignationId__"),
 			},
 		},
 	})
@@ -2728,7 +2778,8 @@ func TestCheckResponseSnapshot_CreateProjectMembership(t *testing.T) {
 		Member: &types.MemberMemberUserIdentifier{
 			Value: "__MemberMemberUserIdentifier__",
 		},
-		Designation: types.UserDesignation("PROJECT_OWNER"),
+		Designation:              types.UserDesignation("PROJECT_OWNER"),
+		UserCreatedDesignationId: ptr.String("__UserCreatedDesignationId__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -3166,6 +3217,16 @@ func TestCheckResponseSnapshot_CreateSubscriptionGrant(t *testing.T) {
 				},
 			},
 		},
+		SubscribedPrincipal: &types.SubscribedPrincipalMemberProject{
+			Value: types.SubscribedProject{
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
+			},
+		},
+		SubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
+		},
 		SubscriptionId: ptr.String("__SubscriptionId__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateSubscriptionGrant.response")
@@ -3197,6 +3258,15 @@ func TestCheckResponseSnapshot_CreateSubscriptionGrant(t *testing.T) {
 			},
 		},
 		ClientToken: ptr.String("__ClientToken__"),
+		SubscribedPrincipal: &types.SubscribedPrincipalInputMemberProject{
+			Value: types.SubscribedProjectInput{
+				Identifier: ptr.String("__Identifier__"),
+			},
+		},
+		SubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -3333,6 +3403,10 @@ func TestCheckResponseSnapshot_CreateSubscriptionRequest(t *testing.T) {
 				Content:      ptr.String("__Content__"),
 			},
 		},
+		DefaultSubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateSubscriptionRequest.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -3415,6 +3489,10 @@ func TestCheckResponseSnapshot_CreateSubscriptionRequest(t *testing.T) {
 					"__Member__",
 				},
 			},
+		},
+		DefaultSubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
 		},
 	})
 	if err != nil {
@@ -3818,6 +3896,28 @@ func TestCheckResponseSnapshot_DeleteDataSource(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeleteDataSource.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteDesignation(t *testing.T) {
+	want := &DeleteDesignationOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteDesignation.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteDesignation(context.Background(), &DeleteDesignationInput{
+		DomainIdentifier: ptr.String("__DomainIdentifier__"),
+		Identifier:       ptr.String("__Identifier__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteDesignation.response", err)
 	}
 }
 
@@ -4281,6 +4381,16 @@ func TestCheckResponseSnapshot_DeleteSubscriptionGrant(t *testing.T) {
 				},
 			},
 		},
+		SubscribedPrincipal: &types.SubscribedPrincipalMemberProject{
+			Value: types.SubscribedProject{
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
+			},
+		},
+		SubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
+		},
 		SubscriptionId: ptr.String("__SubscriptionId__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("DeleteSubscriptionGrant.response")
@@ -4548,6 +4658,13 @@ func TestCheckResponseSnapshot_GetAsset(t *testing.T) {
 				ContentSummary: ptr.String("__ContentSummary__"),
 				Id:             ptr.String("__Id__"),
 			},
+		},
+		OwnershipTransfer: &types.AssetOwnershipTransfer{
+			Status:          types.AssetOwnershipTransferStatus("IN_PROGRESS"),
+			SourceProjectId: ptr.String("__SourceProjectId__"),
+			TargetProjectId: ptr.String("__TargetProjectId__"),
+			StartedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetAsset.response")
@@ -5167,6 +5284,39 @@ func TestCheckResponseSnapshot_GetDataSourceRun(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetDataSourceRun.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetDesignation(t *testing.T) {
+	want := &GetDesignationOutput{
+		DomainId:           ptr.String("__DomainId__"),
+		Id:                 ptr.String("__Id__"),
+		Name:               ptr.String("__Name__"),
+		Description:        ptr.String("__Description__"),
+		DesignationType:    types.DesignationType("MANAGED"),
+		Policy:             ptr.String("__Policy__"),
+		DeletionProtection: ptr.Bool(true),
+		CreatedBy:          ptr.String("__CreatedBy__"),
+		CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		LastUpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetDesignation.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetDesignation(context.Background(), &GetDesignationInput{
+		DomainIdentifier: ptr.String("__DomainIdentifier__"),
+		Identifier:       ptr.String("__Identifier__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetDesignation.response", err)
 	}
 }
 
@@ -6282,6 +6432,12 @@ func TestCheckResponseSnapshot_GetNotebookRun(t *testing.T) {
 			ProjectS3Path: ptr.String("__ProjectS3Path__"),
 			KmsKeyArn:     ptr.String("__KmsKeyArn__"),
 		},
+		NotificationConfiguration: &types.NotificationConfig{
+			NotifyOn: []types.NotifyOnState{
+				types.NotifyOnState("SUCCEEDED"),
+				types.NotifyOnState("SUCCEEDED"),
+			},
+		},
 		TriggerSource: &types.TriggerSource{
 			Type: types.TriggerSourceType("MANUAL"),
 			Name: ptr.String("__Name__"),
@@ -6356,7 +6512,8 @@ func TestCheckResponseSnapshot_GetProject(t *testing.T) {
 		ProjectProfileId: ptr.String("__ProjectProfileId__"),
 		UserParameters: []types.EnvironmentConfigurationUserParameter{
 			{
-				EnvironmentId: ptr.String("__EnvironmentId__"),
+				EnvironmentId:          ptr.String("__EnvironmentId__"),
+				EnvironmentBlueprintId: ptr.String("__EnvironmentBlueprintId__"),
 				EnvironmentResolvedAccount: &types.EnvironmentResolvedAccount{
 					AwsAccountId:        ptr.String("__AwsAccountId__"),
 					RegionName:          ptr.String("__RegionName__"),
@@ -6375,7 +6532,8 @@ func TestCheckResponseSnapshot_GetProject(t *testing.T) {
 				},
 			},
 			{
-				EnvironmentId: ptr.String("__EnvironmentId__"),
+				EnvironmentId:          ptr.String("__EnvironmentId__"),
+				EnvironmentBlueprintId: ptr.String("__EnvironmentBlueprintId__"),
 				EnvironmentResolvedAccount: &types.EnvironmentResolvedAccount{
 					AwsAccountId:        ptr.String("__AwsAccountId__"),
 					RegionName:          ptr.String("__RegionName__"),
@@ -6700,6 +6858,10 @@ func TestCheckResponseSnapshot_GetSubscription(t *testing.T) {
 		},
 		SubscriptionRequestId: ptr.String("__SubscriptionRequestId__"),
 		RetainPermissions:     ptr.Bool(true),
+		DefaultSubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetSubscription.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -6793,6 +6955,16 @@ func TestCheckResponseSnapshot_GetSubscriptionGrant(t *testing.T) {
 					},
 				},
 			},
+		},
+		SubscribedPrincipal: &types.SubscribedPrincipalMemberProject{
+			Value: types.SubscribedProject{
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
+			},
+		},
+		SubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
 		},
 		SubscriptionId: ptr.String("__SubscriptionId__"),
 	}
@@ -6942,6 +7114,10 @@ func TestCheckResponseSnapshot_GetSubscriptionRequestDetails(t *testing.T) {
 				TypeRevision: ptr.String("__TypeRevision__"),
 				Content:      ptr.String("__Content__"),
 			},
+		},
+		DefaultSubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetSubscriptionRequestDetails.response")
@@ -7999,6 +8175,55 @@ func TestCheckResponseSnapshot_ListDataSources(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListDataSources.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListDesignations(t *testing.T) {
+	want := &ListDesignationsOutput{
+		Items: []types.DesignationSummary{
+			{
+				DomainId:           ptr.String("__DomainId__"),
+				Id:                 ptr.String("__Id__"),
+				Name:               ptr.String("__Name__"),
+				Description:        ptr.String("__Description__"),
+				DesignationType:    types.DesignationType("MANAGED"),
+				DeletionProtection: ptr.Bool(true),
+				CreatedBy:          ptr.String("__CreatedBy__"),
+				CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				DomainId:           ptr.String("__DomainId__"),
+				Id:                 ptr.String("__Id__"),
+				Name:               ptr.String("__Name__"),
+				Description:        ptr.String("__Description__"),
+				DesignationType:    types.DesignationType("MANAGED"),
+				DeletionProtection: ptr.Bool(true),
+				CreatedBy:          ptr.String("__CreatedBy__"),
+				CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListDesignations.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListDesignations(context.Background(), &ListDesignationsInput{
+		DomainIdentifier: ptr.String("__DomainIdentifier__"),
+		NextToken:        ptr.String("__NextToken__"),
+		MaxResults:       ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListDesignations.response", err)
 	}
 }
 
@@ -9078,7 +9303,8 @@ func TestCheckResponseSnapshot_ListProjectMemberships(t *testing.T) {
 						UserId: ptr.String("__UserId__"),
 					},
 				},
-				Designation: types.UserDesignation("PROJECT_OWNER"),
+				Designation:              types.UserDesignation("PROJECT_OWNER"),
+				UserCreatedDesignationId: ptr.String("__UserCreatedDesignationId__"),
 			},
 			{
 				MemberDetails: &types.MemberDetailsMemberUser{
@@ -9086,7 +9312,8 @@ func TestCheckResponseSnapshot_ListProjectMemberships(t *testing.T) {
 						UserId: ptr.String("__UserId__"),
 					},
 				},
-				Designation: types.UserDesignation("PROJECT_OWNER"),
+				Designation:              types.UserDesignation("PROJECT_OWNER"),
+				UserCreatedDesignationId: ptr.String("__UserCreatedDesignationId__"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -9424,6 +9651,16 @@ func TestCheckResponseSnapshot_ListSubscriptionGrants(t *testing.T) {
 						},
 					},
 				},
+				SubscribedPrincipal: &types.SubscribedPrincipalMemberProject{
+					Value: types.SubscribedProject{
+						Id:   ptr.String("__Id__"),
+						Name: ptr.String("__Name__"),
+					},
+				},
+				SubscribedLocation: &types.SubscribedLocation{
+					AccountId: ptr.String("__AccountId__"),
+					Region:    ptr.String("__Region__"),
+				},
 				SubscriptionId: ptr.String("__SubscriptionId__"),
 			},
 			{
@@ -9498,6 +9735,16 @@ func TestCheckResponseSnapshot_ListSubscriptionGrants(t *testing.T) {
 						},
 					},
 				},
+				SubscribedPrincipal: &types.SubscribedPrincipalMemberProject{
+					Value: types.SubscribedProject{
+						Id:   ptr.String("__Id__"),
+						Name: ptr.String("__Name__"),
+					},
+				},
+				SubscribedLocation: &types.SubscribedLocation{
+					AccountId: ptr.String("__AccountId__"),
+					Region:    ptr.String("__Region__"),
+				},
 				SubscriptionId: ptr.String("__SubscriptionId__"),
 			},
 		},
@@ -9521,6 +9768,7 @@ func TestCheckResponseSnapshot_ListSubscriptionGrants(t *testing.T) {
 		OwningIamPrincipalArn: ptr.String("__OwningIamPrincipalArn__"),
 		OwningUserId:          ptr.String("__OwningUserId__"),
 		OwningGroupId:         ptr.String("__OwningGroupId__"),
+		RequesterId:           ptr.String("__RequesterId__"),
 		SortBy:                types.SortKey("CREATED_AT"),
 		SortOrder:             types.SortOrder("ASCENDING"),
 		MaxResults:            ptr.Int32(1),
@@ -9661,6 +9909,10 @@ func TestCheckResponseSnapshot_ListSubscriptionRequests(t *testing.T) {
 						TypeRevision: ptr.String("__TypeRevision__"),
 					},
 				},
+				DefaultSubscribedLocation: &types.SubscribedLocation{
+					AccountId: ptr.String("__AccountId__"),
+					Region:    ptr.String("__Region__"),
+				},
 			},
 			{
 				Id:            ptr.String("__Id__"),
@@ -9786,6 +10038,10 @@ func TestCheckResponseSnapshot_ListSubscriptionRequests(t *testing.T) {
 						TypeRevision: ptr.String("__TypeRevision__"),
 					},
 				},
+				DefaultSubscribedLocation: &types.SubscribedLocation{
+					AccountId: ptr.String("__AccountId__"),
+					Region:    ptr.String("__Region__"),
+				},
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -9807,6 +10063,7 @@ func TestCheckResponseSnapshot_ListSubscriptionRequests(t *testing.T) {
 		ApproverProjectId:     ptr.String("__ApproverProjectId__"),
 		OwningUserId:          ptr.String("__OwningUserId__"),
 		OwningGroupId:         ptr.String("__OwningGroupId__"),
+		RequesterId:           ptr.String("__RequesterId__"),
 		SortBy:                types.SortKey("CREATED_AT"),
 		SortOrder:             types.SortOrder("ASCENDING"),
 		MaxResults:            ptr.Int32(1),
@@ -9977,6 +10234,10 @@ func TestCheckResponseSnapshot_ListSubscriptions(t *testing.T) {
 				},
 				SubscriptionRequestId: ptr.String("__SubscriptionRequestId__"),
 				RetainPermissions:     ptr.Bool(true),
+				DefaultSubscribedLocation: &types.SubscribedLocation{
+					AccountId: ptr.String("__AccountId__"),
+					Region:    ptr.String("__Region__"),
+				},
 			},
 			{
 				Id:        ptr.String("__Id__"),
@@ -10036,6 +10297,10 @@ func TestCheckResponseSnapshot_ListSubscriptions(t *testing.T) {
 				},
 				SubscriptionRequestId: ptr.String("__SubscriptionRequestId__"),
 				RetainPermissions:     ptr.Bool(true),
+				DefaultSubscribedLocation: &types.SubscribedLocation{
+					AccountId: ptr.String("__AccountId__"),
+					Region:    ptr.String("__Region__"),
+				},
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -10058,6 +10323,7 @@ func TestCheckResponseSnapshot_ListSubscriptions(t *testing.T) {
 		OwningUserId:                  ptr.String("__OwningUserId__"),
 		OwningGroupId:                 ptr.String("__OwningGroupId__"),
 		ApproverProjectId:             ptr.String("__ApproverProjectId__"),
+		RequesterId:                   ptr.String("__RequesterId__"),
 		SortBy:                        types.SortKey("CREATED_AT"),
 		SortOrder:                     types.SortOrder("ASCENDING"),
 		MaxResults:                    ptr.Int32(1),
@@ -10693,6 +10959,10 @@ func TestCheckResponseSnapshot_RejectSubscriptionRequest(t *testing.T) {
 				Content:      ptr.String("__Content__"),
 			},
 		},
+		DefaultSubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("RejectSubscriptionRequest.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -10834,6 +11104,10 @@ func TestCheckResponseSnapshot_RevokeSubscription(t *testing.T) {
 		},
 		SubscriptionRequestId: ptr.String("__SubscriptionRequestId__"),
 		RetainPermissions:     ptr.Bool(true),
+		DefaultSubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("RevokeSubscription.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -11754,6 +12028,7 @@ func TestCheckResponseSnapshot_StartNotebookImport(t *testing.T) {
 		OwningProjectId: ptr.String("__OwningProjectId__"),
 		Name:            ptr.String("__Name__"),
 		Description:     ptr.String("__Description__"),
+		Type:            types.NotebookType("DATA"),
 		SourceLocation: &types.SourceLocationMemberS3{
 			Value: "__SourceLocationMemberS3__",
 		},
@@ -11776,6 +12051,7 @@ func TestCheckResponseSnapshot_StartNotebookImport(t *testing.T) {
 		},
 		Name:        ptr.String("__Name__"),
 		Description: ptr.String("__Description__"),
+		Type:        types.NotebookType("DATA"),
 		ClientToken: ptr.String("__ClientToken__"),
 	})
 	if err != nil {
@@ -11834,6 +12110,12 @@ func TestCheckResponseSnapshot_StartNotebookRun(t *testing.T) {
 			ProjectS3Path: ptr.String("__ProjectS3Path__"),
 			KmsKeyArn:     ptr.String("__KmsKeyArn__"),
 		},
+		NotificationConfiguration: &types.NotificationConfig{
+			NotifyOn: []types.NotifyOnState{
+				types.NotifyOnState("SUCCEEDED"),
+				types.NotifyOnState("SUCCEEDED"),
+			},
+		},
 		TriggerSource: &types.TriggerSource{
 			Type: types.TriggerSourceType("MANUAL"),
 			Name: ptr.String("__Name__"),
@@ -11879,6 +12161,12 @@ func TestCheckResponseSnapshot_StartNotebookRun(t *testing.T) {
 		},
 		TimeoutConfiguration: &types.TimeoutConfig{
 			RunTimeoutInMinutes: ptr.Int32(1),
+		},
+		NotificationConfiguration: &types.NotificationConfig{
+			NotifyOn: []types.NotifyOnState{
+				types.NotifyOnState("SUCCEEDED"),
+				types.NotifyOnState("SUCCEEDED"),
+			},
 		},
 		TriggerSource: &types.TriggerSource{
 			Type: types.TriggerSourceType("MANUAL"),
@@ -12164,6 +12452,40 @@ func TestCheckResponseSnapshot_UpdateAssetFilter(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "UpdateAssetFilter.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateAssetOwner(t *testing.T) {
+	want := &UpdateAssetOwnerOutput{
+		Id:       ptr.String("__Id__"),
+		Revision: ptr.String("__Revision__"),
+		OwnershipTransfer: &types.AssetOwnershipTransfer{
+			Status:          types.AssetOwnershipTransferStatus("IN_PROGRESS"),
+			SourceProjectId: ptr.String("__SourceProjectId__"),
+			TargetProjectId: ptr.String("__TargetProjectId__"),
+			StartedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateAssetOwner.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateAssetOwner(context.Background(), &UpdateAssetOwnerInput{
+		DomainIdentifier:        ptr.String("__DomainIdentifier__"),
+		Identifier:              ptr.String("__Identifier__"),
+		TargetProjectIdentifier: ptr.String("__TargetProjectIdentifier__"),
+		ClientToken:             ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateAssetOwner.response", err)
 	}
 }
 
@@ -12605,6 +12927,43 @@ func TestCheckResponseSnapshot_UpdateDataSource(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "UpdateDataSource.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateDesignation(t *testing.T) {
+	want := &UpdateDesignationOutput{
+		DomainId:           ptr.String("__DomainId__"),
+		Id:                 ptr.String("__Id__"),
+		Name:               ptr.String("__Name__"),
+		Description:        ptr.String("__Description__"),
+		DesignationType:    types.DesignationType("MANAGED"),
+		Policy:             ptr.String("__Policy__"),
+		DeletionProtection: ptr.Bool(true),
+		CreatedBy:          ptr.String("__CreatedBy__"),
+		CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		LastUpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateDesignation.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateDesignation(context.Background(), &UpdateDesignationInput{
+		DomainIdentifier:   ptr.String("__DomainIdentifier__"),
+		Identifier:         ptr.String("__Identifier__"),
+		Name:               ptr.String("__Name__"),
+		Description:        ptr.String("__Description__"),
+		Policy:             ptr.String("__Policy__"),
+		DeletionProtection: ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateDesignation.response", err)
 	}
 }
 
@@ -13300,7 +13659,8 @@ func TestCheckResponseSnapshot_UpdateProject(t *testing.T) {
 		ProjectProfileId: ptr.String("__ProjectProfileId__"),
 		UserParameters: []types.EnvironmentConfigurationUserParameter{
 			{
-				EnvironmentId: ptr.String("__EnvironmentId__"),
+				EnvironmentId:          ptr.String("__EnvironmentId__"),
+				EnvironmentBlueprintId: ptr.String("__EnvironmentBlueprintId__"),
 				EnvironmentResolvedAccount: &types.EnvironmentResolvedAccount{
 					AwsAccountId:        ptr.String("__AwsAccountId__"),
 					RegionName:          ptr.String("__RegionName__"),
@@ -13319,7 +13679,8 @@ func TestCheckResponseSnapshot_UpdateProject(t *testing.T) {
 				},
 			},
 			{
-				EnvironmentId: ptr.String("__EnvironmentId__"),
+				EnvironmentId:          ptr.String("__EnvironmentId__"),
+				EnvironmentBlueprintId: ptr.String("__EnvironmentBlueprintId__"),
 				EnvironmentResolvedAccount: &types.EnvironmentResolvedAccount{
 					AwsAccountId:        ptr.String("__AwsAccountId__"),
 					RegionName:          ptr.String("__RegionName__"),
@@ -13393,7 +13754,8 @@ func TestCheckResponseSnapshot_UpdateProject(t *testing.T) {
 		},
 		UserParameters: []types.EnvironmentConfigurationUserParameter{
 			{
-				EnvironmentId: ptr.String("__EnvironmentId__"),
+				EnvironmentId:          ptr.String("__EnvironmentId__"),
+				EnvironmentBlueprintId: ptr.String("__EnvironmentBlueprintId__"),
 				EnvironmentResolvedAccount: &types.EnvironmentResolvedAccount{
 					AwsAccountId:        ptr.String("__AwsAccountId__"),
 					RegionName:          ptr.String("__RegionName__"),
@@ -13412,7 +13774,8 @@ func TestCheckResponseSnapshot_UpdateProject(t *testing.T) {
 				},
 			},
 			{
-				EnvironmentId: ptr.String("__EnvironmentId__"),
+				EnvironmentId:          ptr.String("__EnvironmentId__"),
+				EnvironmentBlueprintId: ptr.String("__EnvironmentBlueprintId__"),
 				EnvironmentResolvedAccount: &types.EnvironmentResolvedAccount{
 					AwsAccountId:        ptr.String("__AwsAccountId__"),
 					RegionName:          ptr.String("__RegionName__"),
@@ -13432,6 +13795,7 @@ func TestCheckResponseSnapshot_UpdateProject(t *testing.T) {
 			},
 		},
 		ProjectProfileVersion: ptr.String("__ProjectProfileVersion__"),
+		ProjectProfileAction:  types.ProjectProfileAction("DISASSOCIATE"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -13890,6 +14254,16 @@ func TestCheckResponseSnapshot_UpdateSubscriptionGrantStatus(t *testing.T) {
 				},
 			},
 		},
+		SubscribedPrincipal: &types.SubscribedPrincipalMemberProject{
+			Value: types.SubscribedProject{
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
+			},
+		},
+		SubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
+		},
 		SubscriptionId: ptr.String("__SubscriptionId__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdateSubscriptionGrantStatus.response")
@@ -14044,6 +14418,10 @@ func TestCheckResponseSnapshot_UpdateSubscriptionRequest(t *testing.T) {
 				TypeRevision: ptr.String("__TypeRevision__"),
 				Content:      ptr.String("__Content__"),
 			},
+		},
+		DefaultSubscribedLocation: &types.SubscribedLocation{
+			AccountId: ptr.String("__AccountId__"),
+			Region:    ptr.String("__Region__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdateSubscriptionRequest.response")

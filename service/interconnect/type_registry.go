@@ -15,6 +15,10 @@ var TypeRegistry = &smithy.TypeRegistry{
 			Schema: schemas.AccessDeniedException,
 			New:    func() any { return &types.AccessDeniedException{} },
 		},
+		"com.amazonaws.interconnect#ConflictException": {
+			Schema: schemas.ConflictException,
+			New:    func() any { return &types.ConflictException{} },
+		},
 		"com.amazonaws.interconnect#InterconnectClientException": {
 			Schema: schemas.InterconnectClientException,
 			New:    func() any { return &types.InterconnectClientException{} },

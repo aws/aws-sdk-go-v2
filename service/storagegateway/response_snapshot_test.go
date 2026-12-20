@@ -1865,6 +1865,23 @@ func TestCheckResponseSnapshot_DescribeSMBSettings(t *testing.T) {
 				"__Member__",
 			},
 		},
+		SMBLdapsSettings: &types.SMBLdapsSettings{
+			Transport: types.LdapTransport("LDAP"),
+			Certificates: []types.SMBLdapsCertificateInfo{
+				{
+					CommonName: ptr.String("__CommonName__"),
+					Issuer:     ptr.String("__Issuer__"),
+					ExpiresAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					ImportedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				{
+					CommonName: ptr.String("__CommonName__"),
+					Issuer:     ptr.String("__Issuer__"),
+					ExpiresAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					ImportedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DescribeSMBSettings.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -3554,7 +3571,8 @@ func TestCheckResponseSnapshot_UpdateGatewayInformation(t *testing.T) {
 
 func TestCheckResponseSnapshot_UpdateGatewaySoftwareNow(t *testing.T) {
 	want := &UpdateGatewaySoftwareNowOutput{
-		GatewayARN: ptr.String("__GatewayARN__"),
+		GatewayARN:            ptr.String("__GatewayARN__"),
+		TargetSoftwareVersion: ptr.String("__TargetSoftwareVersion__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdateGatewaySoftwareNow.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -3565,7 +3583,8 @@ func TestCheckResponseSnapshot_UpdateGatewaySoftwareNow(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.UpdateGatewaySoftwareNow(context.Background(), &UpdateGatewaySoftwareNowInput{
-		GatewayARN: ptr.String("__GatewayARN__"),
+		GatewayARN:            ptr.String("__GatewayARN__"),
+		TargetSoftwareVersion: ptr.String("__TargetSoftwareVersion__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -3727,6 +3746,31 @@ func TestCheckResponseSnapshot_UpdateSMBFileShareVisibility(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "UpdateSMBFileShareVisibility.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateSMBLdapsSettings(t *testing.T) {
+	want := &UpdateSMBLdapsSettingsOutput{
+		GatewayARN: ptr.String("__GatewayARN__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateSMBLdapsSettings.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateSMBLdapsSettings(context.Background(), &UpdateSMBLdapsSettingsInput{
+		GatewayARN:               ptr.String("__GatewayARN__"),
+		Transport:                types.LdapTransport("LDAP"),
+		LdapsCaCertificateBundle: ptr.String("__LdapsCaCertificateBundle__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateSMBLdapsSettings.response", err)
 	}
 }
 

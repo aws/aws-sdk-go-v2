@@ -116,7 +116,8 @@ type SendEmailInput struct {
 	FromEmailAddressIdentityArn *string
 
 	// An object used to specify a list or topic to which an email belongs, which will
-	// be used when a contact chooses to unsubscribe.
+	// be used when a contact chooses to unsubscribe. If the configuration set that the
+	// email uses specifies ContactListOptions , this value overrides it for this email.
 	ListManagementOptions *types.ListManagementOptions
 
 	// The "Reply-to" email addresses for the message. When the recipient replies to
@@ -157,7 +158,9 @@ func (v *SendEmailInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Destination.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeMessageTagList(s, schemas.SendEmailRequest_EmailTags, v.EmailTags)
+	if v.EmailTags != nil {
+		serializeMessageTagList(s, schemas.SendEmailRequest_EmailTags, v.EmailTags)
+	}
 	if v.EndpointId != nil {
 		s.WriteString(schemas.SendEmailRequest_EndpointId, *v.EndpointId)
 	}
@@ -178,7 +181,9 @@ func (v *SendEmailInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.ListManagementOptions.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeEmailAddressList(s, schemas.SendEmailRequest_ReplyToAddresses, v.ReplyToAddresses)
+	if v.ReplyToAddresses != nil {
+		serializeEmailAddressList(s, schemas.SendEmailRequest_ReplyToAddresses, v.ReplyToAddresses)
+	}
 	if v.TenantName != nil {
 		s.WriteString(schemas.SendEmailRequest_TenantName, *v.TenantName)
 	}

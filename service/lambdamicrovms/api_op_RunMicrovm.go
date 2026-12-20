@@ -41,7 +41,7 @@ type RunMicrovmInput struct {
 	// the request.
 	ClientToken *string
 
-	// The list of egress network connectors to configure for the MicroVM.
+	// The list of egress network connectors available to the MicroVM at runtime.
 	EgressNetworkConnectors []string
 
 	// The ARN of the IAM role to be assumed by the MicroVM during execution.
@@ -55,6 +55,14 @@ type RunMicrovmInput struct {
 
 	// The list of ingress network connectors to configure for the MicroVM.
 	IngressNetworkConnectors []string
+
+	// The customer managed Amazon Web Services Key Management Service (Amazon Web
+	// Services KMS) key that encrypts your MicroVM configuration at rest. To use this
+	// operation, you must have permission to use the key. Specify the key ARN or the
+	// alias ARN.
+	//
+	// If you don't specify a key, your MicroVM uses an Amazon Web Services owned key.
+	KmsKeyIdentifier *string
 
 	// The logging configuration for this MicroVM instance. Specify {"cloudWatch":
 	// {"logGroup": "..."}} to stream application logs to a custom CloudWatch log
@@ -83,7 +91,9 @@ func (v *RunMicrovmInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ClientToken != nil {
 		s.WriteString(schemas.RunMicrovmRequest_clientToken, *v.ClientToken)
 	}
-	serializeNetworkConnectorList(s, schemas.RunMicrovmRequest_egressNetworkConnectors, v.EgressNetworkConnectors)
+	if v.EgressNetworkConnectors != nil {
+		serializeNetworkConnectorList(s, schemas.RunMicrovmRequest_egressNetworkConnectors, v.EgressNetworkConnectors)
+	}
 	if v.ExecutionRoleArn != nil {
 		s.WriteString(schemas.RunMicrovmRequest_executionRoleArn, *v.ExecutionRoleArn)
 	}
@@ -98,8 +108,15 @@ func (v *RunMicrovmInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ImageVersion != nil {
 		s.WriteString(schemas.RunMicrovmRequest_imageVersion, *v.ImageVersion)
 	}
-	serializeNetworkConnectorList(s, schemas.RunMicrovmRequest_ingressNetworkConnectors, v.IngressNetworkConnectors)
-	serializeLogging(s, schemas.RunMicrovmRequest_logging, v.Logging)
+	if v.IngressNetworkConnectors != nil {
+		serializeNetworkConnectorList(s, schemas.RunMicrovmRequest_ingressNetworkConnectors, v.IngressNetworkConnectors)
+	}
+	if v.KmsKeyIdentifier != nil {
+		s.WriteString(schemas.RunMicrovmRequest_kmsKeyIdentifier, *v.KmsKeyIdentifier)
+	}
+	if v.Logging != nil {
+		serializeLogging(s, schemas.RunMicrovmRequest_logging, v.Logging)
+	}
 	if v.MaximumDurationInSeconds != nil {
 		s.WriteInt32(schemas.RunMicrovmRequest_maximumDurationInSeconds, *v.MaximumDurationInSeconds)
 	}
@@ -146,7 +163,7 @@ type RunMicrovmOutput struct {
 	// This member is required.
 	State types.MicrovmState
 
-	// The list of egress network connectors configured for the MicroVM.
+	// The list of egress network connectors available to the MicroVM at runtime.
 	EgressNetworkConnectors []string
 
 	// The ARN of the IAM execution role assumed by the MicroVM.
@@ -157,6 +174,11 @@ type RunMicrovmOutput struct {
 
 	// The list of ingress network connectors configured for the MicroVM.
 	IngressNetworkConnectors []string
+
+	// The customer managed Amazon Web Services Key Management Service (Amazon Web
+	// Services KMS) key that encrypts your MicroVM configuration at rest. If you don't
+	// specify a key, your MicroVM uses an Amazon Web Services owned key.
+	KmsKeyIdentifier *string
 
 	// The reason for why the MicroVM is in the current state.
 	StateReason *string
@@ -177,7 +199,9 @@ func (v *RunMicrovmOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *RunMicrovmOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeNetworkConnectorList(s, schemas.RunMicrovmResponse_egressNetworkConnectors, v.EgressNetworkConnectors)
+	if v.EgressNetworkConnectors != nil {
+		serializeNetworkConnectorList(s, schemas.RunMicrovmResponse_egressNetworkConnectors, v.EgressNetworkConnectors)
+	}
 	if v.Endpoint != nil {
 		s.WriteString(schemas.RunMicrovmResponse_endpoint, *v.Endpoint)
 	}
@@ -195,7 +219,12 @@ func (v *RunMicrovmOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ImageVersion != nil {
 		s.WriteString(schemas.RunMicrovmResponse_imageVersion, *v.ImageVersion)
 	}
-	serializeNetworkConnectorList(s, schemas.RunMicrovmResponse_ingressNetworkConnectors, v.IngressNetworkConnectors)
+	if v.IngressNetworkConnectors != nil {
+		serializeNetworkConnectorList(s, schemas.RunMicrovmResponse_ingressNetworkConnectors, v.IngressNetworkConnectors)
+	}
+	if v.KmsKeyIdentifier != nil {
+		s.WriteString(schemas.RunMicrovmResponse_kmsKeyIdentifier, *v.KmsKeyIdentifier)
+	}
 	if v.MaximumDurationInSeconds != nil {
 		s.WriteInt32(schemas.RunMicrovmResponse_maximumDurationInSeconds, *v.MaximumDurationInSeconds)
 	}
@@ -237,6 +266,9 @@ func (v *RunMicrovmOutput) Deserialize(d smithy.ShapeDeserializer) error {
 			return d.ReadString(schemas.RunMicrovmResponse_imageVersion, v.ImageVersion)
 		case schemas.RunMicrovmResponse_ingressNetworkConnectors:
 			return deserializeNetworkConnectorList(d, schemas.RunMicrovmResponse_ingressNetworkConnectors, &v.IngressNetworkConnectors)
+		case schemas.RunMicrovmResponse_kmsKeyIdentifier:
+			v.KmsKeyIdentifier = new(string)
+			return d.ReadString(schemas.RunMicrovmResponse_kmsKeyIdentifier, v.KmsKeyIdentifier)
 		case schemas.RunMicrovmResponse_maximumDurationInSeconds:
 			v.MaximumDurationInSeconds = new(int32)
 			return d.ReadInt32(schemas.RunMicrovmResponse_maximumDurationInSeconds, v.MaximumDurationInSeconds)

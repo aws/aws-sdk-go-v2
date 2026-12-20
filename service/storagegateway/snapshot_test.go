@@ -1166,6 +1166,18 @@ func TestCheckSnapshot_UpdateSMBFileShareVisibility(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_UpdateSMBLdapsSettings(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateSMBLdapsSettings(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateSMBLdapsSettings")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_UpdateSMBLocalGroups(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateSMBLocalGroups(context.Background(), nil, func(o *Options) {
@@ -2310,6 +2322,18 @@ func TestUpdateSnapshot_UpdateSMBFileShareVisibility(t *testing.T) {
 	_, err := svc.UpdateSMBFileShareVisibility(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateSMBFileShareVisibility")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateSMBLdapsSettings(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateSMBLdapsSettings(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateSMBLdapsSettings")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

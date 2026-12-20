@@ -1,0 +1,5 @@
+POST /apps/__AppName__/environments/__EnvironmentName__/access-control
+
+Content-Type: application/json
+
+{"ClientToken":"__ClientToken__","Rule":{"AnyAuthenticatedUser":{}},"Scope":"ALL_DEPLOYMENTS"}

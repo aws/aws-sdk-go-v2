@@ -50,7 +50,19 @@ type GetCostAndUsageInput struct {
 	// unblended rates, see [Why does the "blended" annotation appear on some line items in my bill?].
 	//
 	// Valid values are AmortizedCost , BlendedCost , NetAmortizedCost ,
-	// NetUnblendedCost , NormalizedUsageAmount , UnblendedCost , and UsageQuantity .
+	// NetUnblendedCost , NormalizedUsageAmount , UnblendedCost , UsageQuantity ,
+	// BilledCost , ContractedCost , ListCost , PublicEquivalentBilledCost ,
+	// PublicOnDemandCost , and EstimatedContractedCost .
+	//
+	// BilledCost , ContractedCost , ListCost , PublicEquivalentBilledCost , and
+	// PublicOnDemandCost are cost analytics metrics. They use the same definitions as
+	// the cost analytics columns in Cost and Usage Report (CUR) 2.0.
+	//
+	// EstimatedContractedCost is supported only in requests that filter on an
+	// artificial intelligence (AI) usage type group with the USAGE_TYPE_GROUP
+	// dimension, such as Bedrock: Inference Model (Token) . These requests can use
+	// only the PublicOnDemandCost , EstimatedContractedCost , and UsageQuantity
+	// metrics.
 	//
 	// If you return the UsageQuantity metric, the service aggregates all usage
 	// numbers without taking into account the units. For example, if you aggregate
@@ -88,21 +100,61 @@ type GetCostAndUsageInput struct {
 	//
 	// Valid values for MatchOptions for Dimensions are EQUALS and CASE_SENSITIVE .
 	//
-	// Valid values for MatchOptions for CostCategories and Tags are EQUALS , ABSENT ,
-	// and CASE_SENSITIVE . Default values are EQUALS and CASE_SENSITIVE .
+	// Valid values for MatchOptions for CostCategories , Tags , and ProductAttributes
+	// are EQUALS , ABSENT , and CASE_SENSITIVE . Default values are EQUALS and
+	// CASE_SENSITIVE .
+	//
+	// You can filter by product attributes with or without grouping by them. If you
+	// filter or group by product attributes, the results include only the costs of
+	// supported services, and a SERVICE filter is optional. For more information, see [ProductAttributeValues]
+	// .
+	//
+	// If you include a SERVICE filter, it must apply to the whole request: combine it
+	// with other filters by using And , and include it in every branch of an Or . A
+	// SERVICE filter inside Not doesn't meet this requirement, and the request fails
+	// with a ValidationException .
 	//
 	// [Expression]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html
+	// [ProductAttributeValues]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html
 	Filter *types.Expression
 
 	// You can group Amazon Web Services costs using up to two different groups,
-	// either dimensions, tag keys, cost categories, or any two group by types.
+	// either dimensions, tag keys, cost categories, product attributes, or any two
+	// group by types.
 	//
 	// Valid values for the DIMENSION type are AZ , INSTANCE_TYPE , LEGAL_ENTITY_NAME ,
 	// INVOICING_ENTITY , LINKED_ACCOUNT , OPERATION , PLATFORM , PURCHASE_TYPE ,
 	// SERVICE , TENANCY , RECORD_TYPE , and USAGE_TYPE .
 	//
+	// In requests that filter on an AI usage type group, the DIMENSION type also
+	// accepts the following values:
+	//
+	//   - IAM_PRINCIPAL – The IAM principal that made your AI requests.
+	//
+	//   - IDENTITY_CENTER_GROUP – The IAM Identity Center group ID on your AI usage.
+	//
+	//   - IDENTITY_CENTER_USER – The IAM Identity Center user ID on your AI usage.
+	//
+	// These requests support only one group. For more information about these values,
+	// see Context in [GetDimensionValues].
+	//
 	// When you group by the TAG type and include a valid tag key, you get all tag
 	// values, including empty strings.
+	//
+	// To group by the PRODUCT_ATTRIBUTE type, set Key to a product attribute key,
+	// such as model . For the keys of each supported service, see [ProductAttributeValues]. The results
+	// include only the costs of supported services, and if you have no such costs, the
+	// response contains no groups.
+	//
+	// In the response, each group key has the format key$value , for example,
+	// model$Claude Sonnet 5 . Costs that have no value for the key are in the group
+	// key$ , for example, model$ . Remove the key$ prefix before you use a value in a
+	// ProductAttributes filter. Keys are case-sensitive: if you group by a key that
+	// doesn't exist, such as Model , all of your costs of supported services are in
+	// the group Model$ .
+	//
+	// [GetDimensionValues]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetDimensionValues.html
+	// [ProductAttributeValues]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html
 	GroupBy []types.GroupDefinition
 
 	// The token to retrieve the next set of results. Amazon Web Services provides the
@@ -131,8 +183,12 @@ func (v *GetCostAndUsageInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Granularity != "" {
 		s.WriteString(schemas.GetCostAndUsageRequest_Granularity, string(v.Granularity))
 	}
-	serializeGroupDefinitions(s, schemas.GetCostAndUsageRequest_GroupBy, v.GroupBy)
-	serializeMetricNames(s, schemas.GetCostAndUsageRequest_Metrics, v.Metrics)
+	if v.GroupBy != nil {
+		serializeGroupDefinitions(s, schemas.GetCostAndUsageRequest_GroupBy, v.GroupBy)
+	}
+	if v.Metrics != nil {
+		serializeMetricNames(s, schemas.GetCostAndUsageRequest_Metrics, v.Metrics)
+	}
 	if v.NextPageToken != nil {
 		s.WriteString(schemas.GetCostAndUsageRequest_NextPageToken, *v.NextPageToken)
 	}
@@ -174,12 +230,18 @@ func (v *GetCostAndUsageOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *GetCostAndUsageOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDimensionValuesWithAttributesList(s, schemas.GetCostAndUsageResponse_DimensionValueAttributes, v.DimensionValueAttributes)
-	serializeGroupDefinitions(s, schemas.GetCostAndUsageResponse_GroupDefinitions, v.GroupDefinitions)
+	if v.DimensionValueAttributes != nil {
+		serializeDimensionValuesWithAttributesList(s, schemas.GetCostAndUsageResponse_DimensionValueAttributes, v.DimensionValueAttributes)
+	}
+	if v.GroupDefinitions != nil {
+		serializeGroupDefinitions(s, schemas.GetCostAndUsageResponse_GroupDefinitions, v.GroupDefinitions)
+	}
 	if v.NextPageToken != nil {
 		s.WriteString(schemas.GetCostAndUsageResponse_NextPageToken, *v.NextPageToken)
 	}
-	serializeResultsByTime(s, schemas.GetCostAndUsageResponse_ResultsByTime, v.ResultsByTime)
+	if v.ResultsByTime != nil {
+		serializeResultsByTime(s, schemas.GetCostAndUsageResponse_ResultsByTime, v.ResultsByTime)
+	}
 }
 func (v *GetCostAndUsageOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GetCostAndUsageResponse, func(s *smithy.Schema) error {

@@ -6,19 +6,30 @@ import (
 	smithy "github.com/aws/smithy-go"
 )
 
-var NonQueryCompatibleOperation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.rpcv2cbor",
-	Name:      "NonQueryCompatibleOperation",
-}, smithy.ShapeTypeOperation, 0)
+const ns = "aws.protocoltests.rpcv2cbor"
 
-var _NonQueryCompatibleRpcV2Protocol = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "aws.protocoltests.rpcv2cbor",
-	Name:      "NonQueryCompatibleRpcV2Protocol",
-}, smithy.ShapeTypeService, 0)
+const (
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+)
 
-var NonQueryCompatibleRpcV2Protocol = smithy.NewServiceSchema(_NonQueryCompatibleRpcV2Protocol, "2025-06-20")
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
 
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+var eYvda,
+	eS1EY smithy.SchemaExtensions
+
+var iYvda = n("NonQueryCompatibleOperation")
+var iS1EY = n("NonQueryCompatibleRpcV2Protocol")
+
+var sYvda = s(&iYvda, nil, nil, kO, &eYvda)
+var sS1EY = s(&iS1EY, nil, nil, kV, &eS1EY)
+
+var NonQueryCompatibleOperation = &sYvda
+
+var _NonQueryCompatibleRpcV2Protocol = &sS1EY
+
+var NonQueryCompatibleRpcV2Protocol = &smithy.ServiceSchema{Schema: &sS1EY, Version: "2025-06-20"}

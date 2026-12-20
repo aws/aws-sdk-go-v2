@@ -908,6 +908,63 @@ func TestCheckResponseSnapshot_AdminListUserAuthEvents(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_AdminListUserSessions(t *testing.T) {
+	want := &AdminListUserSessionsOutput{
+		Sessions: []types.SessionDescriptionType{
+			{
+				SessionId:      ptr.String("__SessionId__"),
+				SessionType:    types.SessionTypeType("TOKEN"),
+				ClientId:       ptr.String("__ClientId__"),
+				CreateDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastActiveDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DeviceType:     ptr.String("__DeviceType__"),
+				LastIPAddress:  ptr.String("__LastIPAddress__"),
+				LastLocation: &types.SessionLocationType{
+					City:    ptr.String("__City__"),
+					Country: ptr.String("__Country__"),
+				},
+				OriginSessionId:  ptr.String("__OriginSessionId__"),
+				IsCurrentSession: ptr.Bool(true),
+			},
+			{
+				SessionId:      ptr.String("__SessionId__"),
+				SessionType:    types.SessionTypeType("TOKEN"),
+				ClientId:       ptr.String("__ClientId__"),
+				CreateDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastActiveDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DeviceType:     ptr.String("__DeviceType__"),
+				LastIPAddress:  ptr.String("__LastIPAddress__"),
+				LastLocation: &types.SessionLocationType{
+					City:    ptr.String("__City__"),
+					Country: ptr.String("__Country__"),
+				},
+				OriginSessionId:  ptr.String("__OriginSessionId__"),
+				IsCurrentSession: ptr.Bool(true),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("AdminListUserSessions.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.AdminListUserSessions(context.Background(), &AdminListUserSessionsInput{
+		UserPoolId: ptr.String("__UserPoolId__"),
+		Username:   ptr.String("__Username__"),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "AdminListUserSessions.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_AdminRemoveUserFromGroup(t *testing.T) {
 	want := &AdminRemoveUserFromGroupOutput{}
 	status, header, body, err := serdeRespReadSnapshot("AdminRemoveUserFromGroup.response")
@@ -974,6 +1031,10 @@ func TestCheckResponseSnapshot_AdminRespondToAuthChallenge(t *testing.T) {
 				DeviceGroupKey: ptr.String("__DeviceGroupKey__"),
 			},
 		},
+		AvailableChallenges: []types.ChallengeNameType{
+			types.ChallengeNameType("SMS_MFA"),
+			types.ChallengeNameType("SMS_MFA"),
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("AdminRespondToAuthChallenge.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -1019,6 +1080,30 @@ func TestCheckResponseSnapshot_AdminRespondToAuthChallenge(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "AdminRespondToAuthChallenge.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_AdminRevokeUserSession(t *testing.T) {
+	want := &AdminRevokeUserSessionOutput{}
+	status, header, body, err := serdeRespReadSnapshot("AdminRevokeUserSession.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.AdminRevokeUserSession(context.Background(), &AdminRevokeUserSessionInput{
+		UserPoolId:               ptr.String("__UserPoolId__"),
+		Username:                 ptr.String("__Username__"),
+		SessionId:                ptr.String("__SessionId__"),
+		RevokeAssociatedSessions: types.RevokeAssociatedSessionsType("NONE"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "AdminRevokeUserSession.response", err)
 	}
 }
 
@@ -1245,6 +1330,49 @@ func TestCheckResponseSnapshot_AssociateSoftwareToken(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_CancelPointInTimeRecovery(t *testing.T) {
+	want := &CancelPointInTimeRecoveryOutput{
+		Restoration: &types.RestorationType{
+			RestoreId:        ptr.String("__RestoreId__"),
+			RestoreStatus:    types.RestoreStatusType("PREVIEW_GENERATING"),
+			RestoreTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			TriggerTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			RestorePreview: []types.RestorePreviewType{
+				{
+					Entity:      ptr.String("__Entity__"),
+					CreateCount: 1,
+					UpdateCount: 1,
+					DeleteCount: 1,
+				},
+				{
+					Entity:      ptr.String("__Entity__"),
+					CreateCount: 1,
+					UpdateCount: 1,
+					DeleteCount: 1,
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CancelPointInTimeRecovery.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CancelPointInTimeRecovery(context.Background(), &CancelPointInTimeRecoveryInput{
+		UserPoolId: ptr.String("__UserPoolId__"),
+		RestoreId:  ptr.String("__RestoreId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CancelPointInTimeRecovery.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ChangePassword(t *testing.T) {
 	want := &ChangePasswordOutput{}
 	status, header, body, err := serdeRespReadSnapshot("ChangePassword.response")
@@ -1392,6 +1520,48 @@ func TestCheckResponseSnapshot_ConfirmSignUp(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_CreateCIMDPolicy(t *testing.T) {
+	want := &CreateCIMDPolicyOutput{
+		CIMDPolicy: &types.CIMDPolicyType{
+			UserPoolId:    ptr.String("__UserPoolId__"),
+			CIMDPolicyId:  ptr.String("__CIMDPolicyId__"),
+			ClientId:      ptr.String("__ClientId__"),
+			PolicyName:    ptr.String("__PolicyName__"),
+			CacheDuration: ptr.Int32(1),
+			URLPatterns: []string{
+				"__Member__",
+				"__Member__",
+			},
+			CreationDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LastModifiedDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateCIMDPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateCIMDPolicy(context.Background(), &CreateCIMDPolicyInput{
+		UserPoolId:    ptr.String("__UserPoolId__"),
+		ClientId:      ptr.String("__ClientId__"),
+		PolicyName:    ptr.String("__PolicyName__"),
+		CacheDuration: ptr.Int32(1),
+		URLPatterns: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateCIMDPolicy.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CreateGroup(t *testing.T) {
 	want := &CreateGroupOutput{
 		Group: &types.GroupType{
@@ -1443,6 +1613,9 @@ func TestCheckResponseSnapshot_CreateIdentityProvider(t *testing.T) {
 				"__Member__",
 				"__Member__",
 			},
+			AcrMapping: map[string]string{
+				"key0": "__Value__",
+			},
 			LastModifiedDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			CreationDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		},
@@ -1468,6 +1641,9 @@ func TestCheckResponseSnapshot_CreateIdentityProvider(t *testing.T) {
 		IdpIdentifiers: []string{
 			"__Member__",
 			"__Member__",
+		},
+		AcrMapping: map[string]string{
+			"key0": "__Value__",
 		},
 	})
 	if err != nil {
@@ -1559,6 +1735,7 @@ func TestCheckResponseSnapshot_CreateResourceServer(t *testing.T) {
 					ScopeDescription: ptr.String("__ScopeDescription__"),
 				},
 			},
+			ManagedBy: types.ResourceServerManagedByType("COGNITO"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateResourceServer.response")
@@ -1841,6 +2018,22 @@ func TestCheckResponseSnapshot_CreateUserPool(t *testing.T) {
 					CustomAuthMode: types.AdvancedSecurityEnabledModeType("AUDIT"),
 				},
 			},
+			DcrConfiguration: &types.DcrConfigurationType{
+				EnableStatus:   types.StatusType("Enabled"),
+				OpenDcrEnabled: true,
+				AuthenticatedGrantTypes: []types.OAuthFlowType{
+					types.OAuthFlowType("code"),
+					types.OAuthFlowType("code"),
+				},
+				OpenDcrGrantTypes: []types.OAuthFlowType{
+					types.OAuthFlowType("code"),
+					types.OAuthFlowType("code"),
+				},
+				AllowedScopes: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
 			UsernameConfiguration: &types.UsernameConfigurationType{
 				CaseSensitive: ptr.Bool(true),
 			},
@@ -1864,6 +2057,11 @@ func TestCheckResponseSnapshot_CreateUserPool(t *testing.T) {
 			},
 			IssuerConfiguration: &types.IssuerConfigurationType{
 				Type: types.IssuerType("ORIGINAL"),
+			},
+			AcrConfiguration: map[string]types.AcrLevelConfigType{
+				"key0": {
+					AcrValue: ptr.String("__AcrValue__"),
+				},
 			},
 		},
 	}
@@ -2030,6 +2228,22 @@ func TestCheckResponseSnapshot_CreateUserPool(t *testing.T) {
 				CustomAuthMode: types.AdvancedSecurityEnabledModeType("AUDIT"),
 			},
 		},
+		DcrConfiguration: &types.DcrConfigurationType{
+			EnableStatus:   types.StatusType("Enabled"),
+			OpenDcrEnabled: true,
+			AuthenticatedGrantTypes: []types.OAuthFlowType{
+				types.OAuthFlowType("code"),
+				types.OAuthFlowType("code"),
+			},
+			OpenDcrGrantTypes: []types.OAuthFlowType{
+				types.OAuthFlowType("code"),
+				types.OAuthFlowType("code"),
+			},
+			AllowedScopes: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
 		UsernameConfiguration: &types.UsernameConfigurationType{
 			CaseSensitive: ptr.Bool(true),
 		},
@@ -2053,6 +2267,11 @@ func TestCheckResponseSnapshot_CreateUserPool(t *testing.T) {
 		IssuerConfiguration: &types.IssuerConfigurationType{
 			Type: types.IssuerType("ORIGINAL"),
 		},
+		AcrConfiguration: map[string]types.AcrLevelConfigType{
+			"key0": {
+				AcrValue: ptr.String("__AcrValue__"),
+			},
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -2069,6 +2288,7 @@ func TestCheckResponseSnapshot_CreateUserPoolClient(t *testing.T) {
 			ClientName:           ptr.String("__ClientName__"),
 			ClientId:             ptr.String("__ClientId__"),
 			ClientSecret:         ptr.String("__ClientSecret__"),
+			ClientSecretArn:      ptr.String("__ClientSecretArn__"),
 			LastModifiedDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			CreationDate:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			RefreshTokenValidity: 1,
@@ -2128,6 +2348,7 @@ func TestCheckResponseSnapshot_CreateUserPoolClient(t *testing.T) {
 				Feature:                 types.FeatureType("ENABLED"),
 				RetryGracePeriodSeconds: ptr.Int32(1),
 			},
+			ClientType: types.ClientTypeType("REGULAR"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateUserPoolClient.response")
@@ -2200,6 +2421,7 @@ func TestCheckResponseSnapshot_CreateUserPoolClient(t *testing.T) {
 			Feature:                 types.FeatureType("ENABLED"),
 			RetryGracePeriodSeconds: ptr.Int32(1),
 		},
+		PublishSecretsInAWSSecretsManager: ptr.Bool(true),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -2280,6 +2502,28 @@ func TestCheckResponseSnapshot_CreateUserPoolReplica(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "CreateUserPoolReplica.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteCIMDPolicy(t *testing.T) {
+	want := &DeleteCIMDPolicyOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteCIMDPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteCIMDPolicy(context.Background(), &DeleteCIMDPolicyInput{
+		UserPoolId:   ptr.String("__UserPoolId__"),
+		CIMDPolicyId: ptr.String("__CIMDPolicyId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteCIMDPolicy.response", err)
 	}
 }
 
@@ -2578,6 +2822,42 @@ func TestCheckResponseSnapshot_DeleteWebAuthnCredential(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DescribeCIMDPolicy(t *testing.T) {
+	want := &DescribeCIMDPolicyOutput{
+		CIMDPolicy: &types.CIMDPolicyType{
+			UserPoolId:    ptr.String("__UserPoolId__"),
+			CIMDPolicyId:  ptr.String("__CIMDPolicyId__"),
+			ClientId:      ptr.String("__ClientId__"),
+			PolicyName:    ptr.String("__PolicyName__"),
+			CacheDuration: ptr.Int32(1),
+			URLPatterns: []string{
+				"__Member__",
+				"__Member__",
+			},
+			CreationDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LastModifiedDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeCIMDPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeCIMDPolicy(context.Background(), &DescribeCIMDPolicyInput{
+		UserPoolId:   ptr.String("__UserPoolId__"),
+		CIMDPolicyId: ptr.String("__CIMDPolicyId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeCIMDPolicy.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DescribeIdentityProvider(t *testing.T) {
 	want := &DescribeIdentityProviderOutput{
 		IdentityProvider: &types.IdentityProviderType{
@@ -2593,6 +2873,9 @@ func TestCheckResponseSnapshot_DescribeIdentityProvider(t *testing.T) {
 			IdpIdentifiers: []string{
 				"__Member__",
 				"__Member__",
+			},
+			AcrMapping: map[string]string{
+				"key0": "__Value__",
 			},
 			LastModifiedDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			CreationDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -2714,6 +2997,49 @@ func TestCheckResponseSnapshot_DescribeManagedLoginBrandingByClient(t *testing.T
 	}
 }
 
+func TestCheckResponseSnapshot_DescribePointInTimeRecovery(t *testing.T) {
+	want := &DescribePointInTimeRecoveryOutput{
+		Restoration: &types.RestorationType{
+			RestoreId:        ptr.String("__RestoreId__"),
+			RestoreStatus:    types.RestoreStatusType("PREVIEW_GENERATING"),
+			RestoreTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			TriggerTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			RestorePreview: []types.RestorePreviewType{
+				{
+					Entity:      ptr.String("__Entity__"),
+					CreateCount: 1,
+					UpdateCount: 1,
+					DeleteCount: 1,
+				},
+				{
+					Entity:      ptr.String("__Entity__"),
+					CreateCount: 1,
+					UpdateCount: 1,
+					DeleteCount: 1,
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribePointInTimeRecovery.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribePointInTimeRecovery(context.Background(), &DescribePointInTimeRecoveryInput{
+		UserPoolId: ptr.String("__UserPoolId__"),
+		RestoreId:  ptr.String("__RestoreId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribePointInTimeRecovery.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DescribeResourceServer(t *testing.T) {
 	want := &DescribeResourceServerOutput{
 		ResourceServer: &types.ResourceServerType{
@@ -2730,6 +3056,7 @@ func TestCheckResponseSnapshot_DescribeResourceServer(t *testing.T) {
 					ScopeDescription: ptr.String("__ScopeDescription__"),
 				},
 			},
+			ManagedBy: types.ResourceServerManagedByType("COGNITO"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DescribeResourceServer.response")
@@ -3113,6 +3440,22 @@ func TestCheckResponseSnapshot_DescribeUserPool(t *testing.T) {
 					CustomAuthMode: types.AdvancedSecurityEnabledModeType("AUDIT"),
 				},
 			},
+			DcrConfiguration: &types.DcrConfigurationType{
+				EnableStatus:   types.StatusType("Enabled"),
+				OpenDcrEnabled: true,
+				AuthenticatedGrantTypes: []types.OAuthFlowType{
+					types.OAuthFlowType("code"),
+					types.OAuthFlowType("code"),
+				},
+				OpenDcrGrantTypes: []types.OAuthFlowType{
+					types.OAuthFlowType("code"),
+					types.OAuthFlowType("code"),
+				},
+				AllowedScopes: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
 			UsernameConfiguration: &types.UsernameConfigurationType{
 				CaseSensitive: ptr.Bool(true),
 			},
@@ -3136,6 +3479,11 @@ func TestCheckResponseSnapshot_DescribeUserPool(t *testing.T) {
 			},
 			IssuerConfiguration: &types.IssuerConfigurationType{
 				Type: types.IssuerType("ORIGINAL"),
+			},
+			AcrConfiguration: map[string]types.AcrLevelConfigType{
+				"key0": {
+					AcrValue: ptr.String("__AcrValue__"),
+				},
 			},
 		},
 	}
@@ -3165,6 +3513,7 @@ func TestCheckResponseSnapshot_DescribeUserPoolClient(t *testing.T) {
 			ClientName:           ptr.String("__ClientName__"),
 			ClientId:             ptr.String("__ClientId__"),
 			ClientSecret:         ptr.String("__ClientSecret__"),
+			ClientSecretArn:      ptr.String("__ClientSecretArn__"),
 			LastModifiedDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			CreationDate:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			RefreshTokenValidity: 1,
@@ -3224,6 +3573,7 @@ func TestCheckResponseSnapshot_DescribeUserPoolClient(t *testing.T) {
 				Feature:                 types.FeatureType("ENABLED"),
 				RetryGracePeriodSeconds: ptr.Int32(1),
 			},
+			ClientType: types.ClientTypeType("REGULAR"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DescribeUserPoolClient.response")
@@ -3411,6 +3761,56 @@ func TestCheckResponseSnapshot_GetClientToken(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetDerivedToken(t *testing.T) {
+	want := &GetDerivedTokenOutput{
+		IssuedToken:     ptr.String("__IssuedToken__"),
+		IssuedTokenType: types.IssuedTokenTypeIdentifierType("ACCESS_TOKEN"),
+		TokenType:       types.OAuthTokenTypeType("Bearer"),
+		ExpiresIn:       1,
+		Scopes: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetDerivedToken.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetDerivedToken(context.Background(), &GetDerivedTokenInput{
+		ClientId:                 ptr.String("__ClientId__"),
+		ClientSecret:             ptr.String("__ClientSecret__"),
+		SubjectToken:             ptr.String("__SubjectToken__"),
+		SubjectTokenType:         types.TokenTypeIdentifierType("ACCESS_TOKEN"),
+		SubjectTokenProviderName: ptr.String("__SubjectTokenProviderName__"),
+		ActorToken:               ptr.String("__ActorToken__"),
+		ActorTokenType:           types.TokenTypeIdentifierType("ACCESS_TOKEN"),
+		ActorTokenProviderName:   ptr.String("__ActorTokenProviderName__"),
+		Scopes: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Audiences: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Resources: []string{
+			"__Member__",
+			"__Member__",
+		},
+		RequestedTokenType: types.IssuedTokenTypeIdentifierType("ACCESS_TOKEN"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetDerivedToken.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetDevice(t *testing.T) {
 	want := &GetDeviceOutput{
 		Device: &types.DeviceType{
@@ -3497,6 +3897,9 @@ func TestCheckResponseSnapshot_GetIdentityProviderByIdentifier(t *testing.T) {
 			IdpIdentifiers: []string{
 				"__Member__",
 				"__Member__",
+			},
+			AcrMapping: map[string]string{
+				"key0": "__Value__",
 			},
 			LastModifiedDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			CreationDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -3817,6 +4220,34 @@ func TestCheckResponseSnapshot_GetUserAuthFactors(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetUserPoolClientSessionConfiguration(t *testing.T) {
+	want := &GetUserPoolClientSessionConfigurationOutput{
+		UserPoolId: ptr.String("__UserPoolId__"),
+		ClientId:   ptr.String("__ClientId__"),
+		SSOSession: &types.ClientSSOSessionConfigType{
+			MaxValidityMinutes: ptr.Int32(1),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetUserPoolClientSessionConfiguration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetUserPoolClientSessionConfiguration(context.Background(), &GetUserPoolClientSessionConfigurationInput{
+		UserPoolId: ptr.String("__UserPoolId__"),
+		ClientId:   ptr.String("__ClientId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetUserPoolClientSessionConfiguration.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetUserPoolMfaConfig(t *testing.T) {
 	want := &GetUserPoolMfaConfigOutput{
 		SmsMfaConfiguration: &types.SmsMfaConfigType{
@@ -3866,6 +4297,33 @@ func TestCheckResponseSnapshot_GetUserPoolMfaConfig(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetUserPoolMfaConfig.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetUserPoolSessionConfiguration(t *testing.T) {
+	want := &GetUserPoolSessionConfigurationOutput{
+		UserPoolId:          ptr.String("__UserPoolId__"),
+		UserSessionTracking: types.UserSessionTrackingType("ENABLED"),
+		TokenSession: &types.UserPoolTokenSessionConfigType{
+			MaxPerUser: ptr.Int32(1),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetUserPoolSessionConfiguration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetUserPoolSessionConfiguration(context.Background(), &GetUserPoolSessionConfigurationInput{
+		UserPoolId: ptr.String("__UserPoolId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetUserPoolSessionConfiguration.response", err)
 	}
 }
 
@@ -3944,6 +4402,130 @@ func TestCheckResponseSnapshot_InitiateAuth(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "InitiateAuth.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_InitiatePointInTimeRecovery(t *testing.T) {
+	want := &InitiatePointInTimeRecoveryOutput{
+		Restoration: &types.RestorationType{
+			RestoreId:        ptr.String("__RestoreId__"),
+			RestoreStatus:    types.RestoreStatusType("PREVIEW_GENERATING"),
+			RestoreTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			TriggerTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			RestorePreview: []types.RestorePreviewType{
+				{
+					Entity:      ptr.String("__Entity__"),
+					CreateCount: 1,
+					UpdateCount: 1,
+					DeleteCount: 1,
+				},
+				{
+					Entity:      ptr.String("__Entity__"),
+					CreateCount: 1,
+					UpdateCount: 1,
+					DeleteCount: 1,
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("InitiatePointInTimeRecovery.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.InitiatePointInTimeRecovery(context.Background(), &InitiatePointInTimeRecoveryInput{
+		UserPoolId:       ptr.String("__UserPoolId__"),
+		RestoreTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "InitiatePointInTimeRecovery.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListCIMDPolicies(t *testing.T) {
+	want := &ListCIMDPoliciesOutput{
+		NextToken: ptr.String("__NextToken__"),
+		CIMDPolicies: []types.CIMDPolicySummaryType{
+			{
+				CIMDPolicyId:     ptr.String("__CIMDPolicyId__"),
+				ClientId:         ptr.String("__ClientId__"),
+				PolicyName:       ptr.String("__PolicyName__"),
+				CacheDuration:    ptr.Int32(1),
+				CreationDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastModifiedDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				CIMDPolicyId:     ptr.String("__CIMDPolicyId__"),
+				ClientId:         ptr.String("__ClientId__"),
+				PolicyName:       ptr.String("__PolicyName__"),
+				CacheDuration:    ptr.Int32(1),
+				CreationDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastModifiedDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListCIMDPolicies.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListCIMDPolicies(context.Background(), &ListCIMDPoliciesInput{
+		UserPoolId: ptr.String("__UserPoolId__"),
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListCIMDPolicies.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListClientMetadataURLs(t *testing.T) {
+	want := &ListClientMetadataURLsOutput{
+		NextToken: ptr.String("__NextToken__"),
+		ClientMetadataURLs: []types.ClientMetadataURLType{
+			{
+				URL:            ptr.String("__URL__"),
+				CachedDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExpirationDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				URL:            ptr.String("__URL__"),
+				CachedDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExpirationDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListClientMetadataURLs.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListClientMetadataURLs(context.Background(), &ListClientMetadataURLsInput{
+		UserPoolId:   ptr.String("__UserPoolId__"),
+		CIMDPolicyId: ptr.String("__CIMDPolicyId__"),
+		NextToken:    ptr.String("__NextToken__"),
+		MaxResults:   ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListClientMetadataURLs.response", err)
 	}
 }
 
@@ -4090,6 +4672,43 @@ func TestCheckResponseSnapshot_ListIdentityProviders(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListPointInTimeRecoveries(t *testing.T) {
+	want := &ListPointInTimeRecoveriesOutput{
+		Restorations: []types.RestorationDescriptionType{
+			{
+				RestoreId:        ptr.String("__RestoreId__"),
+				RestoreStatus:    types.RestoreStatusType("PREVIEW_GENERATING"),
+				RestoreTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				RestoreId:        ptr.String("__RestoreId__"),
+				RestoreStatus:    types.RestoreStatusType("PREVIEW_GENERATING"),
+				RestoreTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListPointInTimeRecoveries.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListPointInTimeRecoveries(context.Background(), &ListPointInTimeRecoveriesInput{
+		UserPoolId: ptr.String("__UserPoolId__"),
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListPointInTimeRecoveries.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListResourceServers(t *testing.T) {
 	want := &ListResourceServersOutput{
 		ResourceServers: []types.ResourceServerType{
@@ -4107,6 +4726,7 @@ func TestCheckResponseSnapshot_ListResourceServers(t *testing.T) {
 						ScopeDescription: ptr.String("__ScopeDescription__"),
 					},
 				},
+				ManagedBy: types.ResourceServerManagedByType("COGNITO"),
 			},
 			{
 				UserPoolId: ptr.String("__UserPoolId__"),
@@ -4122,6 +4742,7 @@ func TestCheckResponseSnapshot_ListResourceServers(t *testing.T) {
 						ScopeDescription: ptr.String("__ScopeDescription__"),
 					},
 				},
+				ManagedBy: types.ResourceServerManagedByType("COGNITO"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -4337,6 +4958,7 @@ func TestCheckResponseSnapshot_ListUserPoolClients(t *testing.T) {
 		UserPoolId: ptr.String("__UserPoolId__"),
 		MaxResults: ptr.Int32(1),
 		NextToken:  ptr.String("__NextToken__"),
+		ClientType: types.ClientTypeType("REGULAR"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -4487,6 +5109,62 @@ func TestCheckResponseSnapshot_ListUserPools(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListUserPools.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListUserSessions(t *testing.T) {
+	want := &ListUserSessionsOutput{
+		Sessions: []types.SessionDescriptionType{
+			{
+				SessionId:      ptr.String("__SessionId__"),
+				SessionType:    types.SessionTypeType("TOKEN"),
+				ClientId:       ptr.String("__ClientId__"),
+				CreateDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastActiveDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DeviceType:     ptr.String("__DeviceType__"),
+				LastIPAddress:  ptr.String("__LastIPAddress__"),
+				LastLocation: &types.SessionLocationType{
+					City:    ptr.String("__City__"),
+					Country: ptr.String("__Country__"),
+				},
+				OriginSessionId:  ptr.String("__OriginSessionId__"),
+				IsCurrentSession: ptr.Bool(true),
+			},
+			{
+				SessionId:      ptr.String("__SessionId__"),
+				SessionType:    types.SessionTypeType("TOKEN"),
+				ClientId:       ptr.String("__ClientId__"),
+				CreateDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastActiveDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DeviceType:     ptr.String("__DeviceType__"),
+				LastIPAddress:  ptr.String("__LastIPAddress__"),
+				LastLocation: &types.SessionLocationType{
+					City:    ptr.String("__City__"),
+					Country: ptr.String("__Country__"),
+				},
+				OriginSessionId:  ptr.String("__OriginSessionId__"),
+				IsCurrentSession: ptr.Bool(true),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListUserSessions.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListUserSessions(context.Background(), &ListUserSessionsInput{
+		AccessToken: ptr.String("__AccessToken__"),
+		NextToken:   ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListUserSessions.response", err)
 	}
 }
 
@@ -4764,6 +5442,10 @@ func TestCheckResponseSnapshot_RespondToAuthChallenge(t *testing.T) {
 				DeviceGroupKey: ptr.String("__DeviceGroupKey__"),
 			},
 		},
+		AvailableChallenges: []types.ChallengeNameType{
+			types.ChallengeNameType("SMS_MFA"),
+			types.ChallengeNameType("SMS_MFA"),
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("RespondToAuthChallenge.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -4810,15 +5492,39 @@ func TestCheckResponseSnapshot_RevokeToken(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.RevokeToken(context.Background(), &RevokeTokenInput{
-		Token:        ptr.String("__Token__"),
-		ClientId:     ptr.String("__ClientId__"),
-		ClientSecret: ptr.String("__ClientSecret__"),
+		Token:                    ptr.String("__Token__"),
+		ClientId:                 ptr.String("__ClientId__"),
+		ClientSecret:             ptr.String("__ClientSecret__"),
+		RevokeAssociatedSessions: types.RevokeAssociatedSessionsType("NONE"),
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "RevokeToken.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_RevokeUserSession(t *testing.T) {
+	want := &RevokeUserSessionOutput{}
+	status, header, body, err := serdeRespReadSnapshot("RevokeUserSession.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.RevokeUserSession(context.Background(), &RevokeUserSessionInput{
+		AccessToken:              ptr.String("__AccessToken__"),
+		SessionId:                ptr.String("__SessionId__"),
+		RevokeAssociatedSessions: types.RevokeAssociatedSessionsType("NONE"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "RevokeUserSession.response", err)
 	}
 }
 
@@ -5111,6 +5817,37 @@ func TestCheckResponseSnapshot_SetUserMFAPreference(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_SetUserPoolClientSessionConfiguration(t *testing.T) {
+	want := &SetUserPoolClientSessionConfigurationOutput{
+		UserPoolId: ptr.String("__UserPoolId__"),
+		ClientId:   ptr.String("__ClientId__"),
+		SSOSession: &types.ClientSSOSessionConfigType{
+			MaxValidityMinutes: ptr.Int32(1),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("SetUserPoolClientSessionConfiguration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.SetUserPoolClientSessionConfiguration(context.Background(), &SetUserPoolClientSessionConfigurationInput{
+		UserPoolId: ptr.String("__UserPoolId__"),
+		ClientId:   ptr.String("__ClientId__"),
+		SSOSession: &types.ClientSSOSessionConfigType{
+			MaxValidityMinutes: ptr.Int32(1),
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "SetUserPoolClientSessionConfiguration.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_SetUserPoolMfaConfig(t *testing.T) {
 	want := &SetUserPoolMfaConfigOutput{
 		SmsMfaConfiguration: &types.SmsMfaConfigType{
@@ -5190,6 +5927,37 @@ func TestCheckResponseSnapshot_SetUserPoolMfaConfig(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "SetUserPoolMfaConfig.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_SetUserPoolSessionConfiguration(t *testing.T) {
+	want := &SetUserPoolSessionConfigurationOutput{
+		UserPoolId:          ptr.String("__UserPoolId__"),
+		UserSessionTracking: types.UserSessionTrackingType("ENABLED"),
+		TokenSession: &types.UserPoolTokenSessionConfigType{
+			MaxPerUser: ptr.Int32(1),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("SetUserPoolSessionConfiguration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.SetUserPoolSessionConfiguration(context.Background(), &SetUserPoolSessionConfigurationInput{
+		UserPoolId:          ptr.String("__UserPoolId__"),
+		UserSessionTracking: types.UserSessionTrackingType("ENABLED"),
+		TokenSession: &types.UserPoolTokenSessionConfigType{
+			MaxPerUser: ptr.Int32(1),
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "SetUserPoolSessionConfiguration.response", err)
 	}
 }
 
@@ -5284,6 +6052,49 @@ func TestCheckResponseSnapshot_SignUp(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "SignUp.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_StartPointInTimeRecovery(t *testing.T) {
+	want := &StartPointInTimeRecoveryOutput{
+		Restoration: &types.RestorationType{
+			RestoreId:        ptr.String("__RestoreId__"),
+			RestoreStatus:    types.RestoreStatusType("PREVIEW_GENERATING"),
+			RestoreTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			TriggerTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			RestorePreview: []types.RestorePreviewType{
+				{
+					Entity:      ptr.String("__Entity__"),
+					CreateCount: 1,
+					UpdateCount: 1,
+					DeleteCount: 1,
+				},
+				{
+					Entity:      ptr.String("__Entity__"),
+					CreateCount: 1,
+					UpdateCount: 1,
+					DeleteCount: 1,
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("StartPointInTimeRecovery.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.StartPointInTimeRecovery(context.Background(), &StartPointInTimeRecoveryInput{
+		UserPoolId: ptr.String("__UserPoolId__"),
+		RestoreId:  ptr.String("__RestoreId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "StartPointInTimeRecovery.response", err)
 	}
 }
 
@@ -5462,6 +6273,73 @@ func TestCheckResponseSnapshot_UpdateAuthEventFeedback(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_UpdateCIMDPolicy(t *testing.T) {
+	want := &UpdateCIMDPolicyOutput{
+		CIMDPolicy: &types.CIMDPolicyType{
+			UserPoolId:    ptr.String("__UserPoolId__"),
+			CIMDPolicyId:  ptr.String("__CIMDPolicyId__"),
+			ClientId:      ptr.String("__ClientId__"),
+			PolicyName:    ptr.String("__PolicyName__"),
+			CacheDuration: ptr.Int32(1),
+			URLPatterns: []string{
+				"__Member__",
+				"__Member__",
+			},
+			CreationDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LastModifiedDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateCIMDPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateCIMDPolicy(context.Background(), &UpdateCIMDPolicyInput{
+		UserPoolId:    ptr.String("__UserPoolId__"),
+		CIMDPolicyId:  ptr.String("__CIMDPolicyId__"),
+		ClientId:      ptr.String("__ClientId__"),
+		PolicyName:    ptr.String("__PolicyName__"),
+		CacheDuration: ptr.Int32(1),
+		URLPatterns: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateCIMDPolicy.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateClientMetadataURLState(t *testing.T) {
+	want := &UpdateClientMetadataURLStateOutput{}
+	status, header, body, err := serdeRespReadSnapshot("UpdateClientMetadataURLState.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateClientMetadataURLState(context.Background(), &UpdateClientMetadataURLStateInput{
+		UserPoolId:   ptr.String("__UserPoolId__"),
+		CIMDPolicyId: ptr.String("__CIMDPolicyId__"),
+		URL:          ptr.String("__URL__"),
+		Action:       types.CIMDCacheActionType("REFRESH"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateClientMetadataURLState.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_UpdateDeviceStatus(t *testing.T) {
 	want := &UpdateDeviceStatusOutput{}
 	status, header, body, err := serdeRespReadSnapshot("UpdateDeviceStatus.response")
@@ -5536,6 +6414,9 @@ func TestCheckResponseSnapshot_UpdateIdentityProvider(t *testing.T) {
 				"__Member__",
 				"__Member__",
 			},
+			AcrMapping: map[string]string{
+				"key0": "__Value__",
+			},
 			LastModifiedDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			CreationDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		},
@@ -5560,6 +6441,9 @@ func TestCheckResponseSnapshot_UpdateIdentityProvider(t *testing.T) {
 		IdpIdentifiers: []string{
 			"__Member__",
 			"__Member__",
+		},
+		AcrMapping: map[string]string{
+			"key0": "__Value__",
 		},
 	})
 	if err != nil {
@@ -5689,6 +6573,7 @@ func TestCheckResponseSnapshot_UpdateResourceServer(t *testing.T) {
 					ScopeDescription: ptr.String("__ScopeDescription__"),
 				},
 			},
+			ManagedBy: types.ResourceServerManagedByType("COGNITO"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdateResourceServer.response")
@@ -5936,6 +6821,22 @@ func TestCheckResponseSnapshot_UpdateUserPool(t *testing.T) {
 				CustomAuthMode: types.AdvancedSecurityEnabledModeType("AUDIT"),
 			},
 		},
+		DcrConfiguration: &types.DcrConfigurationType{
+			EnableStatus:   types.StatusType("Enabled"),
+			OpenDcrEnabled: true,
+			AuthenticatedGrantTypes: []types.OAuthFlowType{
+				types.OAuthFlowType("code"),
+				types.OAuthFlowType("code"),
+			},
+			OpenDcrGrantTypes: []types.OAuthFlowType{
+				types.OAuthFlowType("code"),
+				types.OAuthFlowType("code"),
+			},
+			AllowedScopes: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
 		AccountRecoverySetting: &types.AccountRecoverySettingType{
 			RecoveryMechanisms: []types.RecoveryOptionType{
 				{
@@ -5957,6 +6858,11 @@ func TestCheckResponseSnapshot_UpdateUserPool(t *testing.T) {
 		IssuerConfiguration: &types.IssuerConfigurationType{
 			Type: types.IssuerType("ORIGINAL"),
 		},
+		AcrConfiguration: map[string]types.AcrLevelConfigType{
+			"key0": {
+				AcrValue: ptr.String("__AcrValue__"),
+			},
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -5973,6 +6879,7 @@ func TestCheckResponseSnapshot_UpdateUserPoolClient(t *testing.T) {
 			ClientName:           ptr.String("__ClientName__"),
 			ClientId:             ptr.String("__ClientId__"),
 			ClientSecret:         ptr.String("__ClientSecret__"),
+			ClientSecretArn:      ptr.String("__ClientSecretArn__"),
 			LastModifiedDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			CreationDate:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			RefreshTokenValidity: 1,
@@ -6032,6 +6939,7 @@ func TestCheckResponseSnapshot_UpdateUserPoolClient(t *testing.T) {
 				Feature:                 types.FeatureType("ENABLED"),
 				RetryGracePeriodSeconds: ptr.Int32(1),
 			},
+			ClientType: types.ClientTypeType("REGULAR"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdateUserPoolClient.response")
@@ -6103,6 +7011,7 @@ func TestCheckResponseSnapshot_UpdateUserPoolClient(t *testing.T) {
 			Feature:                 types.FeatureType("ENABLED"),
 			RetryGracePeriodSeconds: ptr.Int32(1),
 		},
+		PublishSecretsInAWSSecretsManager: ptr.Bool(true),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -6292,6 +7201,36 @@ func TestCheckResponseSnapshot_Error_AliasExistsException(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("error response snapshot mismatch for %s: %v", "AliasExistsException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_CachedCIMDURLDoesNotExistException(t *testing.T) {
+	want := &types.CachedCIMDURLDoesNotExistException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CachedCIMDURLDoesNotExistException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.UpdateClientMetadataURLState(context.Background(), &UpdateClientMetadataURLStateInput{
+		UserPoolId:   ptr.String("__UserPoolId__"),
+		CIMDPolicyId: ptr.String("__CIMDPolicyId__"),
+		URL:          ptr.String("__URL__"),
+		Action:       types.CIMDCacheActionType("REFRESH"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.CachedCIMDURLDoesNotExistException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.CachedCIMDURLDoesNotExistException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "CachedCIMDURLDoesNotExistException.error", err)
 	}
 }
 
@@ -6495,6 +7434,9 @@ func TestCheckResponseSnapshot_Error_DuplicateProviderException(t *testing.T) {
 			"__Member__",
 			"__Member__",
 		},
+		AcrMapping: map[string]string{
+			"key0": "__Value__",
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -6605,184 +7547,36 @@ func TestCheckResponseSnapshot_Error_FeatureUnavailableInTierException(t *testin
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateUserPool(context.Background(), &CreateUserPoolInput{
-		PoolName: ptr.String("__PoolName__"),
-		Policies: &types.UserPoolPolicyType{
-			PasswordPolicy: &types.PasswordPolicyType{
-				MinimumLength:                 ptr.Int32(1),
-				RequireUppercase:              true,
-				RequireLowercase:              true,
-				RequireNumbers:                true,
-				RequireSymbols:                true,
-				PasswordHistorySize:           ptr.Int32(1),
-				TemporaryPasswordValidityDays: 1,
-			},
-			SignInPolicy: &types.SignInPolicyType{
-				AllowedFirstAuthFactors: []types.AuthFactorType{
-					types.AuthFactorType("PASSWORD"),
-					types.AuthFactorType("PASSWORD"),
-				},
-			},
-		},
-		DeletionProtection: types.DeletionProtectionType("ACTIVE"),
-		LambdaConfig: &types.LambdaConfigType{
-			PreSignUp:                   ptr.String("__PreSignUp__"),
-			CustomMessage:               ptr.String("__CustomMessage__"),
-			PostConfirmation:            ptr.String("__PostConfirmation__"),
-			PreAuthentication:           ptr.String("__PreAuthentication__"),
-			PostAuthentication:          ptr.String("__PostAuthentication__"),
-			DefineAuthChallenge:         ptr.String("__DefineAuthChallenge__"),
-			CreateAuthChallenge:         ptr.String("__CreateAuthChallenge__"),
-			VerifyAuthChallengeResponse: ptr.String("__VerifyAuthChallengeResponse__"),
-			PreTokenGeneration:          ptr.String("__PreTokenGeneration__"),
-			UserMigration:               ptr.String("__UserMigration__"),
-			PreTokenGenerationConfig: &types.PreTokenGenerationVersionConfigType{
-				LambdaVersion: types.PreTokenGenerationLambdaVersionType("V1_0"),
-				LambdaArn:     ptr.String("__LambdaArn__"),
-			},
-			CustomSMSSender: &types.CustomSMSLambdaVersionConfigType{
-				LambdaVersion: types.CustomSMSSenderLambdaVersionType("V1_0"),
-				LambdaArn:     ptr.String("__LambdaArn__"),
-			},
-			CustomEmailSender: &types.CustomEmailLambdaVersionConfigType{
-				LambdaVersion: types.CustomEmailSenderLambdaVersionType("V1_0"),
-				LambdaArn:     ptr.String("__LambdaArn__"),
-			},
-			KMSKeyID: ptr.String("__KMSKeyID__"),
-			InboundFederation: &types.InboundFederationLambdaType{
-				LambdaVersion: types.InboundFederationLambdaVersionType("V1_0"),
-				LambdaArn:     ptr.String("__LambdaArn__"),
-			},
-		},
-		AutoVerifiedAttributes: []types.VerifiedAttributeType{
-			types.VerifiedAttributeType("phone_number"),
-			types.VerifiedAttributeType("phone_number"),
-		},
-		AliasAttributes: []types.AliasAttributeType{
-			types.AliasAttributeType("phone_number"),
-			types.AliasAttributeType("phone_number"),
-		},
-		UsernameAttributes: []types.UsernameAttributeType{
-			types.UsernameAttributeType("phone_number"),
-			types.UsernameAttributeType("phone_number"),
-		},
-		SmsVerificationMessage:   ptr.String("__SmsVerificationMessage__"),
-		EmailVerificationMessage: ptr.String("__EmailVerificationMessage__"),
-		EmailVerificationSubject: ptr.String("__EmailVerificationSubject__"),
-		VerificationMessageTemplate: &types.VerificationMessageTemplateType{
-			SmsMessage:         ptr.String("__SmsMessage__"),
-			EmailMessage:       ptr.String("__EmailMessage__"),
-			EmailSubject:       ptr.String("__EmailSubject__"),
-			EmailMessageByLink: ptr.String("__EmailMessageByLink__"),
-			EmailSubjectByLink: ptr.String("__EmailSubjectByLink__"),
-			DefaultEmailOption: types.DefaultEmailOptionType("CONFIRM_WITH_LINK"),
-		},
-		SmsAuthenticationMessage: ptr.String("__SmsAuthenticationMessage__"),
-		MfaConfiguration:         types.UserPoolMfaType("OFF"),
-		UserAttributeUpdateSettings: &types.UserAttributeUpdateSettingsType{
-			AttributesRequireVerificationBeforeUpdate: []types.VerifiedAttributeType{
-				types.VerifiedAttributeType("phone_number"),
-				types.VerifiedAttributeType("phone_number"),
-			},
-		},
-		DeviceConfiguration: &types.DeviceConfigurationType{
-			ChallengeRequiredOnNewDevice:     true,
-			DeviceOnlyRememberedOnUserPrompt: true,
-		},
-		EmailConfiguration: &types.EmailConfigurationType{
-			SourceArn:           ptr.String("__SourceArn__"),
-			ReplyToEmailAddress: ptr.String("__ReplyToEmailAddress__"),
-			EmailSendingAccount: types.EmailSendingAccountType("COGNITO_DEFAULT"),
-			From:                ptr.String("__From__"),
-			ConfigurationSet:    ptr.String("__ConfigurationSet__"),
-		},
-		SmsConfiguration: &types.SmsConfigurationType{
-			SnsCallerArn: ptr.String("__SnsCallerArn__"),
-			ExternalId:   ptr.String("__ExternalId__"),
-			SnsRegion:    ptr.String("__SnsRegion__"),
-			EumsSms: &types.EumsSmsConfigurationType{
-				CallerArn:            ptr.String("__CallerArn__"),
-				ExternalId:           ptr.String("__ExternalId__"),
-				OriginationIdentity:  ptr.String("__OriginationIdentity__"),
-				ConfigurationSetName: ptr.String("__ConfigurationSetName__"),
-				InEntityId:           ptr.String("__InEntityId__"),
-				InTemplateId:         ptr.String("__InTemplateId__"),
-				Region:               ptr.String("__Region__"),
-			},
-		},
-		UserPoolTags: map[string]string{
+	_, opErr := svc.AdminInitiateAuth(context.Background(), &AdminInitiateAuthInput{
+		UserPoolId: ptr.String("__UserPoolId__"),
+		ClientId:   ptr.String("__ClientId__"),
+		AuthFlow:   types.AuthFlowType("USER_SRP_AUTH"),
+		AuthParameters: map[string]string{
 			"key0": "__Value__",
 		},
-		AdminCreateUserConfig: &types.AdminCreateUserConfigType{
-			AllowAdminCreateUserOnly:  true,
-			UnusedAccountValidityDays: 1,
-			InviteMessageTemplate: &types.MessageTemplateType{
-				SMSMessage:   ptr.String("__SMSMessage__"),
-				EmailMessage: ptr.String("__EmailMessage__"),
-				EmailSubject: ptr.String("__EmailSubject__"),
-			},
+		ClientMetadata: map[string]string{
+			"key0": "__Value__",
 		},
-		Schema: []types.SchemaAttributeType{
-			{
-				Name:                   ptr.String("__Name__"),
-				AttributeDataType:      types.AttributeDataType("String"),
-				DeveloperOnlyAttribute: ptr.Bool(true),
-				Mutable:                ptr.Bool(true),
-				Required:               ptr.Bool(true),
-				NumberAttributeConstraints: &types.NumberAttributeConstraintsType{
-					MinValue: ptr.String("__MinValue__"),
-					MaxValue: ptr.String("__MaxValue__"),
-				},
-				StringAttributeConstraints: &types.StringAttributeConstraintsType{
-					MinLength: ptr.String("__MinLength__"),
-					MaxLength: ptr.String("__MaxLength__"),
-				},
-			},
-			{
-				Name:                   ptr.String("__Name__"),
-				AttributeDataType:      types.AttributeDataType("String"),
-				DeveloperOnlyAttribute: ptr.Bool(true),
-				Mutable:                ptr.Bool(true),
-				Required:               ptr.Bool(true),
-				NumberAttributeConstraints: &types.NumberAttributeConstraintsType{
-					MinValue: ptr.String("__MinValue__"),
-					MaxValue: ptr.String("__MaxValue__"),
-				},
-				StringAttributeConstraints: &types.StringAttributeConstraintsType{
-					MinLength: ptr.String("__MinLength__"),
-					MaxLength: ptr.String("__MaxLength__"),
-				},
-			},
+		AnalyticsMetadata: &types.AnalyticsMetadataType{
+			AnalyticsEndpointId: ptr.String("__AnalyticsEndpointId__"),
 		},
-		UserPoolAddOns: &types.UserPoolAddOnsType{
-			AdvancedSecurityMode: types.AdvancedSecurityModeType("OFF"),
-			AdvancedSecurityAdditionalFlows: &types.AdvancedSecurityAdditionalFlowsType{
-				CustomAuthMode: types.AdvancedSecurityEnabledModeType("AUDIT"),
-			},
-		},
-		UsernameConfiguration: &types.UsernameConfigurationType{
-			CaseSensitive: ptr.Bool(true),
-		},
-		AccountRecoverySetting: &types.AccountRecoverySettingType{
-			RecoveryMechanisms: []types.RecoveryOptionType{
+		ContextData: &types.ContextDataType{
+			IpAddress:  ptr.String("__IpAddress__"),
+			ServerName: ptr.String("__ServerName__"),
+			ServerPath: ptr.String("__ServerPath__"),
+			HttpHeaders: []types.HttpHeader{
 				{
-					Priority: ptr.Int32(1),
-					Name:     types.RecoveryOptionNameType("verified_email"),
+					HeaderName:  ptr.String("__HeaderName__"),
+					HeaderValue: ptr.String("__HeaderValue__"),
 				},
 				{
-					Priority: ptr.Int32(1),
-					Name:     types.RecoveryOptionNameType("verified_email"),
+					HeaderName:  ptr.String("__HeaderName__"),
+					HeaderValue: ptr.String("__HeaderValue__"),
 				},
 			},
+			EncodedData: ptr.String("__EncodedData__"),
 		},
-		UserPoolTier: types.UserPoolTierType("LITE"),
-		KeyConfiguration: &types.KeyConfigurationType{
-			KeyType:   types.EncryptionKeyType("AWS_OWNED_KEY"),
-			KmsKeyArn: ptr.String("__KmsKeyArn__"),
-		},
-		IssuerConfiguration: &types.IssuerConfigurationType{
-			Type: types.IssuerType("ORIGINAL"),
-		},
+		Session: ptr.String("__Session__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -7103,6 +7897,7 @@ func TestCheckResponseSnapshot_Error_InvalidOAuthFlowException(t *testing.T) {
 			Feature:                 types.FeatureType("ENABLED"),
 			RetryGracePeriodSeconds: ptr.Int32(1),
 		},
+		PublishSecretsInAWSSecretsManager: ptr.Bool(true),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -7961,6 +8756,7 @@ func TestCheckResponseSnapshot_Error_ScopeDoesNotExistException(t *testing.T) {
 			Feature:                 types.FeatureType("ENABLED"),
 			RetryGracePeriodSeconds: ptr.Int32(1),
 		},
+		PublishSecretsInAWSSecretsManager: ptr.Bool(true),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -8263,6 +9059,22 @@ func TestCheckResponseSnapshot_Error_TierChangeNotAllowedException(t *testing.T)
 				CustomAuthMode: types.AdvancedSecurityEnabledModeType("AUDIT"),
 			},
 		},
+		DcrConfiguration: &types.DcrConfigurationType{
+			EnableStatus:   types.StatusType("Enabled"),
+			OpenDcrEnabled: true,
+			AuthenticatedGrantTypes: []types.OAuthFlowType{
+				types.OAuthFlowType("code"),
+				types.OAuthFlowType("code"),
+			},
+			OpenDcrGrantTypes: []types.OAuthFlowType{
+				types.OAuthFlowType("code"),
+				types.OAuthFlowType("code"),
+			},
+			AllowedScopes: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
 		UsernameConfiguration: &types.UsernameConfigurationType{
 			CaseSensitive: ptr.Bool(true),
 		},
@@ -8285,6 +9097,11 @@ func TestCheckResponseSnapshot_Error_TierChangeNotAllowedException(t *testing.T)
 		},
 		IssuerConfiguration: &types.IssuerConfigurationType{
 			Type: types.IssuerType("ORIGINAL"),
+		},
+		AcrConfiguration: map[string]types.AcrLevelConfigType{
+			"key0": {
+				AcrValue: ptr.String("__AcrValue__"),
+			},
 		},
 	})
 	if opErr == nil {
@@ -8402,9 +9219,10 @@ func TestCheckResponseSnapshot_Error_UnauthorizedException(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	_, opErr := svc.RevokeToken(context.Background(), &RevokeTokenInput{
-		Token:        ptr.String("__Token__"),
-		ClientId:     ptr.String("__ClientId__"),
-		ClientSecret: ptr.String("__ClientSecret__"),
+		Token:                    ptr.String("__Token__"),
+		ClientId:                 ptr.String("__ClientId__"),
+		ClientSecret:             ptr.String("__ClientSecret__"),
+		RevokeAssociatedSessions: types.RevokeAssociatedSessionsType("NONE"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -8545,9 +9363,10 @@ func TestCheckResponseSnapshot_Error_UnsupportedTokenTypeException(t *testing.T)
 	}
 	svc := serdeRespClient(status, header, body)
 	_, opErr := svc.RevokeToken(context.Background(), &RevokeTokenInput{
-		Token:        ptr.String("__Token__"),
-		ClientId:     ptr.String("__ClientId__"),
-		ClientSecret: ptr.String("__ClientSecret__"),
+		Token:                    ptr.String("__Token__"),
+		ClientId:                 ptr.String("__ClientId__"),
+		ClientSecret:             ptr.String("__ClientSecret__"),
+		RevokeAssociatedSessions: types.RevokeAssociatedSessionsType("NONE"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -8963,6 +9782,22 @@ func TestCheckResponseSnapshot_Error_UserPoolTaggingException(t *testing.T) {
 				CustomAuthMode: types.AdvancedSecurityEnabledModeType("AUDIT"),
 			},
 		},
+		DcrConfiguration: &types.DcrConfigurationType{
+			EnableStatus:   types.StatusType("Enabled"),
+			OpenDcrEnabled: true,
+			AuthenticatedGrantTypes: []types.OAuthFlowType{
+				types.OAuthFlowType("code"),
+				types.OAuthFlowType("code"),
+			},
+			OpenDcrGrantTypes: []types.OAuthFlowType{
+				types.OAuthFlowType("code"),
+				types.OAuthFlowType("code"),
+			},
+			AllowedScopes: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
 		UsernameConfiguration: &types.UsernameConfigurationType{
 			CaseSensitive: ptr.Bool(true),
 		},
@@ -8985,6 +9820,11 @@ func TestCheckResponseSnapshot_Error_UserPoolTaggingException(t *testing.T) {
 		},
 		IssuerConfiguration: &types.IssuerConfigurationType{
 			Type: types.IssuerType("ORIGINAL"),
+		},
+		AcrConfiguration: map[string]types.AcrLevelConfigType{
+			"key0": {
+				AcrValue: ptr.String("__AcrValue__"),
+			},
 		},
 	})
 	if opErr == nil {

@@ -14,6 +14,9 @@ import (
 
 // Returns resource trend data based on the specified criteria. This operation
 // helps you analyze patterns and changes in resource compliance over time.
+//
+// If the Security Hub Essentials plan isn't enabled for your account, this
+// operation returns an AccessDeniedException .
 func (c *Client) GetResourcesTrendsV2(ctx context.Context, params *GetResourcesTrendsV2Input, optFns ...func(*Options)) (*GetResourcesTrendsV2Output, error) {
 	if params == nil {
 		params = &GetResourcesTrendsV2Input{}
@@ -119,7 +122,9 @@ func (v *GetResourcesTrendsV2Output) SerializeMembers(s smithy.ShapeSerializer) 
 	if v.NextToken != nil {
 		s.WriteString(schemas.GetResourcesTrendsV2Response_NextToken, *v.NextToken)
 	}
-	serializeResourcesTrendsMetrics(s, schemas.GetResourcesTrendsV2Response_TrendsMetrics, v.TrendsMetrics)
+	if v.TrendsMetrics != nil {
+		serializeResourcesTrendsMetrics(s, schemas.GetResourcesTrendsV2Response_TrendsMetrics, v.TrendsMetrics)
+	}
 }
 func (v *GetResourcesTrendsV2Output) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GetResourcesTrendsV2Response, func(s *smithy.Schema) error {

@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"GradualRolloutState":{"CurrentStageIndex":1,"EndedAt":946684800,"Schedule":[{"EffectiveAt":946684800,"Weight":1},{"EffectiveAt":946684800,"Weight":1}],"SourceRoutingConfig":[{"DeploymentId":"__DeploymentId__","Weight":1},{"DeploymentId":"__DeploymentId__","Weight":1}],"StartedAt":946684800,"Status":"IN_PROGRESS","TargetRoutingConfig":[{"DeploymentId":"__DeploymentId__","Weight":1},{"DeploymentId":"__DeploymentId__","Weight":1}]}}

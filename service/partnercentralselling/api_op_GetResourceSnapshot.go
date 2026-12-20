@@ -27,6 +27,7 @@ func (c *Client) GetResourceSnapshot(ctx context.Context, params *GetResourceSna
 	return out, nil
 }
 
+// Contains the request parameters for the GetResourceSnapshot operation.
 type GetResourceSnapshotInput struct {
 
 	// Specifies the catalog related to the request. Valid values are:
@@ -101,6 +102,7 @@ func (v *GetResourceSnapshotInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 }
 
+// Contains the response that the GetResourceSnapshot action returns.
 type GetResourceSnapshotOutput struct {
 
 	// The catalog in which the snapshot was created. Matches the Catalog specified in
@@ -125,9 +127,8 @@ type GetResourceSnapshotOutput struct {
 	// EngagementIdentifier specified in the request.
 	EngagementId *string
 
-	//  Represents the payload of a resource snapshot. This structure is designed to
-	// accommodate different types of resource snapshots, currently supporting
-	// opportunity summaries.
+	// Contains the data of the resource snapshot. The structure of this payload
+	// depends on the resource type and the snapshot template.
 	Payload types.ResourceSnapshotPayload
 
 	// The identifier of the specific resource that was snapshotted. Matches the
@@ -177,7 +178,9 @@ func (v *GetResourceSnapshotOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.EngagementId != nil {
 		s.WriteString(schemas.GetResourceSnapshotResponse_EngagementId, *v.EngagementId)
 	}
-	serializeResourceSnapshotPayload(s, schemas.GetResourceSnapshotResponse_Payload, v.Payload)
+	if v.Payload != nil {
+		serializeResourceSnapshotPayload(s, schemas.GetResourceSnapshotResponse_Payload, v.Payload)
+	}
 	if v.ResourceId != nil {
 		s.WriteString(schemas.GetResourceSnapshotResponse_ResourceId, *v.ResourceId)
 	}
@@ -190,7 +193,9 @@ func (v *GetResourceSnapshotOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Revision != nil {
 		s.WriteInt32(schemas.GetResourceSnapshotResponse_Revision, *v.Revision)
 	}
-	serializeAwsAccountIdOrAliasList(s, schemas.GetResourceSnapshotResponse_TargetMemberAccounts, v.TargetMemberAccounts)
+	if v.TargetMemberAccounts != nil {
+		serializeAwsAccountIdOrAliasList(s, schemas.GetResourceSnapshotResponse_TargetMemberAccounts, v.TargetMemberAccounts)
+	}
 }
 func (v *GetResourceSnapshotOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GetResourceSnapshotResponse, func(s *smithy.Schema) error {

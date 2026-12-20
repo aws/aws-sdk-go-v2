@@ -256,7 +256,9 @@ func (v *ASN1Subject) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Country != nil {
 		s.WriteString(schemas.ASN1Subject_Country, *v.Country)
 	}
-	serializeCustomAttributeList(s, schemas.ASN1Subject_CustomAttributes, v.CustomAttributes)
+	if v.CustomAttributes != nil {
+		serializeCustomAttributeList(s, schemas.ASN1Subject_CustomAttributes, v.CustomAttributes)
+	}
 	if v.DistinguishedNameQualifier != nil {
 		s.WriteString(schemas.ASN1Subject_DistinguishedNameQualifier, *v.DistinguishedNameQualifier)
 	}
@@ -346,6 +348,120 @@ func (v *ASN1Subject) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Represents an association between a service-affiliated private certificate
+// authority (CA) and an Amazon Web Services resource. The affiliated Amazon Web
+// Services service uses the private CA to issue certificates for the associated
+// resource.
+type Association struct {
+
+	// The Amazon Resource Name (ARN) of the Amazon Web Services resource associated
+	// with the private CA.
+	AssociatedResourceArn *string
+
+	// The Amazon Resource Name (ARN) of the service-affiliated private CA.
+	CertificateAuthorityArn *string
+
+	// The date and time at which the association was created.
+	CreatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *Association) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Association)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Association) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssociatedResourceArn != nil {
+		s.WriteString(schemas.Association_AssociatedResourceArn, *v.AssociatedResourceArn)
+	}
+	if v.CertificateAuthorityArn != nil {
+		s.WriteString(schemas.Association_CertificateAuthorityArn, *v.CertificateAuthorityArn)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.Association_CreatedAt, *v.CreatedAt)
+	}
+}
+func (v *Association) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Association, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Association_AssociatedResourceArn:
+			v.AssociatedResourceArn = new(string)
+			return d.ReadString(schemas.Association_AssociatedResourceArn, v.AssociatedResourceArn)
+		case schemas.Association_CertificateAuthorityArn:
+			v.CertificateAuthorityArn = new(string)
+			return d.ReadString(schemas.Association_CertificateAuthorityArn, v.CertificateAuthorityArn)
+		case schemas.Association_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.Association_CreatedAt, v.CreatedAt)
+		}
+		return nil
+	})
+}
+
+// Describes a replica to create in a [BatchCreateCertificateAuthorityReplica] request.
+//
+// [BatchCreateCertificateAuthorityReplica]: https://docs.aws.amazon.com/privateca/latest/APIReference/API_BatchCreateCertificateAuthorityReplica.html
+type BatchCreateCertificateAuthorityReplicaRequestEntry struct {
+
+	// A unique, case-sensitive string that ensures the
+	// BatchCreateCertificateAuthorityReplica request for this Region completes no more
+	// than one time. If this token matches a previous request, Amazon Web Services
+	// Private CA returns the same replica instead of creating another one.
+	//
+	// This member is required.
+	IdempotencyToken *string
+
+	// The Amazon Web Services Region in which to create the replica. Specify a Region
+	// other than the Region of the primary CA. If the Region is an opt-in Region, you
+	// must enable it for your account first.
+	//
+	// This member is required.
+	ReplicaRegion *string
+
+	// The key-value pairs to attach to the replica. You can attach up to 50 tags to a
+	// private CA. Amazon Web Services Private CA doesn't copy the tags of the primary
+	// CA to the replica.
+	Tags []Tag
+
+	noSmithyDocumentSerde
+}
+
+func (v *BatchCreateCertificateAuthorityReplicaRequestEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchCreateCertificateAuthorityReplicaRequestEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchCreateCertificateAuthorityReplicaRequestEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IdempotencyToken != nil {
+		s.WriteString(schemas.BatchCreateCertificateAuthorityReplicaRequestEntry_IdempotencyToken, *v.IdempotencyToken)
+	}
+	if v.ReplicaRegion != nil {
+		s.WriteString(schemas.BatchCreateCertificateAuthorityReplicaRequestEntry_ReplicaRegion, *v.ReplicaRegion)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.BatchCreateCertificateAuthorityReplicaRequestEntry_Tags, v.Tags)
+	}
+}
+func (v *BatchCreateCertificateAuthorityReplicaRequestEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchCreateCertificateAuthorityReplicaRequestEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchCreateCertificateAuthorityReplicaRequestEntry_IdempotencyToken:
+			v.IdempotencyToken = new(string)
+			return d.ReadString(schemas.BatchCreateCertificateAuthorityReplicaRequestEntry_IdempotencyToken, v.IdempotencyToken)
+		case schemas.BatchCreateCertificateAuthorityReplicaRequestEntry_ReplicaRegion:
+			v.ReplicaRegion = new(string)
+			return d.ReadString(schemas.BatchCreateCertificateAuthorityReplicaRequestEntry_ReplicaRegion, v.ReplicaRegion)
+		case schemas.BatchCreateCertificateAuthorityReplicaRequestEntry_Tags:
+			return deserializeTagList(d, schemas.BatchCreateCertificateAuthorityReplicaRequestEntry_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
+
 // Contains information about your private certificate authority (CA). Your
 // private CA can issue and revoke X.509 digital certificates. Digital certificates
 // verify that the entity named in the certificate Subject field owns or controls
@@ -391,6 +507,10 @@ type CertificateAuthority struct {
 	// Date and time at which your private CA was last updated.
 	LastStateChangeAt *time.Time
 
+	// The multi-Region configuration of the private CA. This field is present only
+	// when the private CA is the primary or a replica of a multi-Region CA.
+	MultiRegionConfiguration *MultiRegionConfiguration
+
 	// Date and time after which your private CA certificate is not valid.
 	NotAfter *time.Time
 
@@ -413,6 +533,10 @@ type CertificateAuthority struct {
 	// Serial number of your private CA.
 	Serial *string
 
+	// Service-affiliation details for the CA. Present only when the CA is
+	// service-affiliated.
+	ServiceAffiliation *ServiceAffiliation
+
 	// Status of your private CA.
 	Status CertificateAuthorityStatus
 
@@ -420,9 +544,13 @@ type CertificateAuthority struct {
 	Type CertificateAuthorityType
 
 	// Specifies whether the CA issues general-purpose certificates that typically
-	// require a revocation mechanism, or short-lived certificates that may optionally
-	// omit revocation because they expire quickly. Short-lived certificate validity is
-	// limited to seven days.
+	// require a revocation mechanism, short-lived certificates that might omit
+	// revocation because they expire quickly, or certificates that only an affiliated
+	// Amazon Web Services service can issue. Short-lived certificate validity is
+	// limited to seven days. For SERVICE_AFFILIATED , you must also specify
+	// ServiceAffiliation .
+	//
+	// You can't change the usage mode after you create the CA.
 	//
 	// The default value is GENERAL_PURPOSE.
 	UsageMode CertificateAuthorityUsageMode
@@ -457,6 +585,11 @@ func (v *CertificateAuthority) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LastStateChangeAt != nil {
 		s.WriteTime(schemas.CertificateAuthority_LastStateChangeAt, *v.LastStateChangeAt)
 	}
+	if v.MultiRegionConfiguration != nil {
+		s.WriteStruct(schemas.CertificateAuthority_MultiRegionConfiguration)
+		v.MultiRegionConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.NotAfter != nil {
 		s.WriteTime(schemas.CertificateAuthority_NotAfter, *v.NotAfter)
 	}
@@ -476,6 +609,11 @@ func (v *CertificateAuthority) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Serial != nil {
 		s.WriteString(schemas.CertificateAuthority_Serial, *v.Serial)
+	}
+	if v.ServiceAffiliation != nil {
+		s.WriteStruct(schemas.CertificateAuthority_ServiceAffiliation)
+		v.ServiceAffiliation.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.Status != "" {
 		s.WriteString(schemas.CertificateAuthority_Status, string(v.Status))
@@ -516,6 +654,9 @@ func (v *CertificateAuthority) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.CertificateAuthority_LastStateChangeAt:
 			v.LastStateChangeAt = new(time.Time)
 			return d.ReadTime(schemas.CertificateAuthority_LastStateChangeAt, v.LastStateChangeAt)
+		case schemas.CertificateAuthority_MultiRegionConfiguration:
+			v.MultiRegionConfiguration = &MultiRegionConfiguration{}
+			return v.MultiRegionConfiguration.Deserialize(d)
 		case schemas.CertificateAuthority_NotAfter:
 			v.NotAfter = new(time.Time)
 			return d.ReadTime(schemas.CertificateAuthority_NotAfter, v.NotAfter)
@@ -534,6 +675,9 @@ func (v *CertificateAuthority) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.CertificateAuthority_Serial:
 			v.Serial = new(string)
 			return d.ReadString(schemas.CertificateAuthority_Serial, v.Serial)
+		case schemas.CertificateAuthority_ServiceAffiliation:
+			v.ServiceAffiliation = &ServiceAffiliation{}
+			return v.ServiceAffiliation.Deserialize(d)
 		case schemas.CertificateAuthority_Status:
 			var ev string
 			if err := d.ReadString(schemas.CertificateAuthority_Status, &ev); err != nil {
@@ -964,7 +1108,9 @@ func (v *CsrExtensions) SerializeMembers(s smithy.ShapeSerializer) {
 		v.KeyUsage.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAccessDescriptionList(s, schemas.CsrExtensions_SubjectInformationAccess, v.SubjectInformationAccess)
+	if v.SubjectInformationAccess != nil {
+		serializeAccessDescriptionList(s, schemas.CsrExtensions_SubjectInformationAccess, v.SubjectInformationAccess)
+	}
 }
 func (v *CsrExtensions) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CsrExtensions, func(s *smithy.Schema) error {
@@ -1221,15 +1367,23 @@ func (v *Extensions) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Extensions) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCertificatePolicyList(s, schemas.Extensions_CertificatePolicies, v.CertificatePolicies)
-	serializeCustomExtensionList(s, schemas.Extensions_CustomExtensions, v.CustomExtensions)
-	serializeExtendedKeyUsageList(s, schemas.Extensions_ExtendedKeyUsage, v.ExtendedKeyUsage)
+	if v.CertificatePolicies != nil {
+		serializeCertificatePolicyList(s, schemas.Extensions_CertificatePolicies, v.CertificatePolicies)
+	}
+	if v.CustomExtensions != nil {
+		serializeCustomExtensionList(s, schemas.Extensions_CustomExtensions, v.CustomExtensions)
+	}
+	if v.ExtendedKeyUsage != nil {
+		serializeExtendedKeyUsageList(s, schemas.Extensions_ExtendedKeyUsage, v.ExtendedKeyUsage)
+	}
 	if v.KeyUsage != nil {
 		s.WriteStruct(schemas.Extensions_KeyUsage)
 		v.KeyUsage.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeGeneralNameList(s, schemas.Extensions_SubjectAlternativeNames, v.SubjectAlternativeNames)
+	if v.SubjectAlternativeNames != nil {
+		serializeGeneralNameList(s, schemas.Extensions_SubjectAlternativeNames, v.SubjectAlternativeNames)
+	}
 }
 func (v *Extensions) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Extensions, func(s *smithy.Schema) error {
@@ -1245,6 +1399,85 @@ func (v *Extensions) Deserialize(d smithy.ShapeDeserializer) error {
 			return v.KeyUsage.Deserialize(d)
 		case schemas.Extensions_SubjectAlternativeNames:
 			return deserializeGeneralNameList(d, schemas.Extensions_SubjectAlternativeNames, &v.SubjectAlternativeNames)
+		}
+		return nil
+	})
+}
+
+// Describes a replica Region where a [BatchCreateCertificateAuthorityReplica] request failed.
+//
+// [BatchCreateCertificateAuthorityReplica]: https://docs.aws.amazon.com/privateca/latest/APIReference/API_BatchCreateCertificateAuthorityReplica.html
+type FailedReplica struct {
+
+	// The reason Amazon Web Services Private CA could not create the replica. Valid
+	// values:
+	//
+	//   - CONFLICT – The Region already has a replica of the CA. You don't need to
+	//   retry this Region.
+	//
+	//   - INVALID_TAG – A tag for the replica is not valid. Fix the tag, and then
+	//   retry the Region.
+	//
+	//   - LIMIT_EXCEEDED – The Region is at its quota for CAs. Delete a CA in the
+	//   Region or request a quota increase, and then retry the Region.
+	//
+	//   - OTHER – The request failed for another reason. For details, see Message .
+	//
+	//   - REQUEST_IN_PROGRESS – An earlier request with the same idempotency token
+	//   hasn't finished. Retry the Region later.
+	//
+	//   - REQUEST_TIMED_OUT – The request for the Region didn't finish in time. Retry
+	//   the Region.
+	//
+	// This member is required.
+	FailureReason ReplicaFailureReason
+
+	// A description of the failure.
+	//
+	// This member is required.
+	Message *string
+
+	// The replica Region where the request failed.
+	//
+	// This member is required.
+	Region *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *FailedReplica) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FailedReplica)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FailedReplica) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FailureReason != "" {
+		s.WriteString(schemas.FailedReplica_FailureReason, string(v.FailureReason))
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.FailedReplica_Message, *v.Message)
+	}
+	if v.Region != nil {
+		s.WriteString(schemas.FailedReplica_Region, *v.Region)
+	}
+}
+func (v *FailedReplica) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FailedReplica, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FailedReplica_FailureReason:
+			var ev string
+			if err := d.ReadString(schemas.FailedReplica_FailureReason, &ev); err != nil {
+				return err
+			}
+			v.FailureReason = ReplicaFailureReason(ev)
+			return nil
+		case schemas.FailedReplica_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.FailedReplica_Message, v.Message)
+		case schemas.FailedReplica_Region:
+			v.Region = new(string)
+			return d.ReadString(schemas.FailedReplica_Region, v.Region)
 		}
 		return nil
 	})
@@ -1456,6 +1689,42 @@ func (v *KeyUsage) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Contains information about the role of a private CA in a multi-Region CA.
+type MultiRegionConfiguration struct {
+
+	// Whether the private CA is the primary ( PRIMARY ) or a replica ( REPLICA ) of a
+	// multi-Region CA.
+	MultiRegionType MultiRegionType
+
+	noSmithyDocumentSerde
+}
+
+func (v *MultiRegionConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MultiRegionConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MultiRegionConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MultiRegionType != "" {
+		s.WriteString(schemas.MultiRegionConfiguration_MultiRegionType, string(v.MultiRegionType))
+	}
+}
+func (v *MultiRegionConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MultiRegionConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MultiRegionConfiguration_MultiRegionType:
+			var ev string
+			if err := d.ReadString(schemas.MultiRegionConfiguration_MultiRegionType, &ev); err != nil {
+				return err
+			}
+			v.MultiRegionType = MultiRegionType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Contains information to enable and configure Online Certificate Status Protocol
 // (OCSP) for validating certificate revocation status.
 //
@@ -1606,7 +1875,9 @@ func (v *Permission) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Permission) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeActionList(s, schemas.Permission_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeActionList(s, schemas.Permission_Actions, v.Actions)
+	}
 	if v.CertificateAuthorityArn != nil {
 		s.WriteString(schemas.Permission_CertificateAuthorityArn, *v.CertificateAuthorityArn)
 	}
@@ -1676,7 +1947,9 @@ func (v *PolicyInformation) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CertPolicyId != nil {
 		s.WriteString(schemas.PolicyInformation_CertPolicyId, *v.CertPolicyId)
 	}
-	serializePolicyQualifierInfoList(s, schemas.PolicyInformation_PolicyQualifiers, v.PolicyQualifiers)
+	if v.PolicyQualifiers != nil {
+		serializePolicyQualifierInfoList(s, schemas.PolicyInformation_PolicyQualifiers, v.PolicyQualifiers)
+	}
 }
 func (v *PolicyInformation) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.PolicyInformation, func(s *smithy.Schema) error {
@@ -1781,6 +2054,82 @@ func (v *Qualifier) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Contains information about a replica of a multi-Region private certificate
+// authority (CA).
+type Replica struct {
+
+	// The Amazon Resource Name (ARN) of the replica.
+	Arn *string
+
+	// The reason Amazon Web Services Private CA could not create the replica.
+	FailureReason FailureReason
+
+	// The Amazon Web Services Region of the replica.
+	Region *string
+
+	// The status of the replica. Valid values:
+	//
+	//   - CREATING – Amazon Web Services Private CA is creating the replica.
+	//
+	//   - ACTIVE – The replica is active.
+	//
+	//   - DISABLED – The replica is disabled.
+	//
+	//   - FAILED – Amazon Web Services Private CA could not create the replica. For
+	//   the cause, see FailureReason .
+	Status CertificateAuthorityStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *Replica) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Replica)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Replica) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.Replica_Arn, *v.Arn)
+	}
+	if v.FailureReason != "" {
+		s.WriteString(schemas.Replica_FailureReason, string(v.FailureReason))
+	}
+	if v.Region != nil {
+		s.WriteString(schemas.Replica_Region, *v.Region)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.Replica_Status, string(v.Status))
+	}
+}
+func (v *Replica) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Replica, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Replica_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.Replica_Arn, v.Arn)
+		case schemas.Replica_FailureReason:
+			var ev string
+			if err := d.ReadString(schemas.Replica_FailureReason, &ev); err != nil {
+				return err
+			}
+			v.FailureReason = FailureReason(ev)
+			return nil
+		case schemas.Replica_Region:
+			v.Region = new(string)
+			return d.ReadString(schemas.Replica_Region, v.Region)
+		case schemas.Replica_Status:
+			var ev string
+			if err := d.ReadString(schemas.Replica_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = CertificateAuthorityStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Certificate revocation information used by the [CreateCertificateAuthority] and [UpdateCertificateAuthority] actions. Your private
 // certificate authority (CA) can configure Online Certificate Status Protocol
 // (OCSP) support and/or maintain a certificate revocation list (CRL). OCSP returns
@@ -1836,6 +2185,44 @@ func (v *RevocationConfiguration) Deserialize(d smithy.ShapeDeserializer) error 
 		case schemas.RevocationConfiguration_OcspConfiguration:
 			v.OcspConfiguration = &OcspConfiguration{}
 			return v.OcspConfiguration.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Contains service-affiliation details, such as the affiliated Amazon Web
+// Services service code, for a service-affiliated private certificate authority
+// (CA). Only the Amazon Web Services service that the CA is affiliated with can
+// issue certificates from it. This field is present only for service-affiliated
+// CAs.
+type ServiceAffiliation struct {
+
+	// A code identifying the Amazon Web Services service that the private CA is
+	// affiliated with.
+	//
+	// This member is required.
+	ServiceAffiliationCode *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ServiceAffiliation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ServiceAffiliation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ServiceAffiliation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ServiceAffiliationCode != nil {
+		s.WriteString(schemas.ServiceAffiliation_ServiceAffiliationCode, *v.ServiceAffiliationCode)
+	}
+}
+func (v *ServiceAffiliation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ServiceAffiliation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ServiceAffiliation_ServiceAffiliationCode:
+			v.ServiceAffiliationCode = new(string)
+			return d.ReadString(schemas.ServiceAffiliation_ServiceAffiliationCode, v.ServiceAffiliationCode)
 		}
 		return nil
 	})

@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"DomainName":"__DomainName__","IngestionJobId":"__IngestionJobId__","IngestionJobName":"__IngestionJobName__","Status":"CREATING"}

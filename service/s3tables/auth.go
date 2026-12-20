@@ -124,7 +124,22 @@ func (*defaultAuthSchemeResolver) ResolveAuthSchemes(ctx context.Context, params
 	return serviceAuthOptions(params), nil
 }
 
-var operationAuthOptions = map[string]func(*AuthResolverParameters) []*smithyauth.Option{}
+var operationAuthOptions = map[string]func(*AuthResolverParameters) []*smithyauth.Option{
+	"PutRows": func(params *AuthResolverParameters) []*smithyauth.Option {
+		return []*smithyauth.Option{
+			{
+				SchemeID: smithyauth.SchemeIDSigV4,
+				SignerProperties: func() smithy.Properties {
+					var props smithy.Properties
+					smithyhttp.SetSigV4SigningName(&props, "s3tables")
+					smithyhttp.SetSigV4SigningRegion(&props, params.Region)
+					smithyhttp.SetIsUnsignedPayload(&props, true)
+					return props
+				}(),
+			},
+		}
+	},
+}
 
 func serviceAuthOptions(params *AuthResolverParameters) []*smithyauth.Option {
 	return []*smithyauth.Option{
@@ -293,7 +308,11 @@ func (m *getIdentityMiddleware) HandleFinalize(ctx context.Context, in middlewar
 	ctx = setIdentity(ctx, identity)
 
 	span.End()
-	return next.HandleFinalize(ctx, in)
+	out, metadata, err = next.HandleFinalize(ctx, in)
+	if v, ok := resolver.(smithyauth.IdentityInvalidator); ok && err != nil {
+		v.InvalidateIdentity(ctx, identity, err)
+	}
+	return out, metadata, err
 }
 
 type identityKey struct{}

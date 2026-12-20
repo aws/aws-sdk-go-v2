@@ -1,6 +1,3 @@
-POST /
+GET /notebooks/__NotebookId__/metadata
 
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.GetNotebookMetadata
 
-{"NotebookId":"__NotebookId__"}

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DeleteVpcBlockPublicAccessExclusionResponse><vpcBlockPublicAccessExclusion><creationTimestamp>2000-01-01T00:00:00Z</creationTimestamp><deletionTimestamp>2000-01-01T00:00:00Z</deletionTimestamp><exclusionId>__ExclusionId__</exclusionId><internetGatewayExclusionMode>allow-bidirectional</internetGatewayExclusionMode><lastUpdateTimestamp>2000-01-01T00:00:00Z</lastUpdateTimestamp><reason>__Reason__</reason><resourceArn>__ResourceArn__</resourceArn><state>create-in-progress</state><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></vpcBlockPublicAccessExclusion></DeleteVpcBlockPublicAccessExclusionResponse>

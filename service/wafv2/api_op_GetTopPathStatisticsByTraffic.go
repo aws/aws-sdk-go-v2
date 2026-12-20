@@ -46,9 +46,9 @@ type GetTopPathStatisticsByTrafficInput struct {
 
 	// Specifies whether the web ACL is for an Amazon Web Services CloudFront
 	// distribution or for a regional application. A regional application can be an
-	// Application Load Balancer, an AppSync GraphQL API, an Amazon Cognito user pool,
-	// an Amazon Web Services App Runner service, or an Amazon Web Services Verified
-	// Access instance.
+	// Application Load Balancer, an Elastic Load Balancing for Envoy proxy, an AppSync
+	// GraphQL API, an Amazon Cognito user pool, an Amazon Web Services App Runner
+	// service, or an Amazon Web Services Verified Access instance.
 	//
 	// This member is required.
 	Scope types.Scope
@@ -181,8 +181,12 @@ func (v *GetTopPathStatisticsByTrafficOutput) SerializeMembers(s smithy.ShapeSer
 	if v.NextMarker != nil {
 		s.WriteString(schemas.GetTopPathStatisticsByTrafficResponse_NextMarker, *v.NextMarker)
 	}
-	serializePathStatisticsList(s, schemas.GetTopPathStatisticsByTrafficResponse_PathStatistics, v.PathStatistics)
-	serializePathStatisticsList(s, schemas.GetTopPathStatisticsByTrafficResponse_TopCategories, v.TopCategories)
+	if v.PathStatistics != nil {
+		serializePathStatisticsList(s, schemas.GetTopPathStatisticsByTrafficResponse_PathStatistics, v.PathStatistics)
+	}
+	if v.TopCategories != nil {
+		serializePathStatisticsList(s, schemas.GetTopPathStatisticsByTrafficResponse_TopCategories, v.TopCategories)
+	}
 	s.WriteInt64(schemas.GetTopPathStatisticsByTrafficResponse_TotalRequestCount, v.TotalRequestCount)
 }
 func (v *GetTopPathStatisticsByTrafficOutput) Deserialize(d smithy.ShapeDeserializer) error {

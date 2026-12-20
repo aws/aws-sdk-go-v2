@@ -104,8 +104,8 @@ type StartChatContactInput struct {
 	// to initiate real-time message streaming when the chat is created. This parameter
 	// is optional.
 	//
-	// When you set this parameter, the response includes StreamingId . You do not need
-	// to call [StartContactStreaming].
+	// Setting this parameter returns a StreamingId in the response, and you do not
+	// need to call [StartContactStreaming].
 	//
 	// This parameter starts message streaming only. The response does not include
 	// connection information, and setting this parameter does not remove the need to
@@ -125,9 +125,14 @@ type StartChatContactInput struct {
 	// The types of connection information to return in the response. This parameter
 	// is optional.
 	//
-	// Specify CONNECTION_CREDENTIALS to receive a connection token. Specify WEBSOCKET
-	// to receive a websocket URL. You can specify both. No other value returns
-	// connection information.
+	// To receive connection information, specify one or both of the following values:
+	//
+	//   - CONNECTION_CREDENTIALS : Returns a connection token.
+	//
+	//   - WEBSOCKET : Returns a websocket URL.
+	//
+	// WEBSOCKET and CONNECTION_CREDENTIALS are the values this operation acts on. No
+	// other value returns connection information.
 	//
 	// Request WEBSOCKET to get a URL the participant connects to directly. You do not
 	// need to call [CreateParticipantConnection]for it. Request CONNECTION_CREDENTIALS on its own and the response
@@ -135,8 +140,10 @@ type StartChatContactInput struct {
 	//
 	// If you omit this parameter, the response has no connection information.
 	//
-	// If the information you request cannot be returned, StartChatContact returns an
-	// error rather than a response that omits it.
+	// When you start a new chat contact and the information you request cannot be
+	// returned, StartChatContact returns an error rather than a response that omits
+	// it. When you retry a request with the same ClientToken , the response repeats
+	// the original contact and can omit a websocket URL if the chat has already ended.
 	//
 	// [CreateParticipantConnection]: https://docs.aws.amazon.com/connect-participant/latest/APIReference/API_CreateParticipantConnection.html
 	ConnectionTypes []types.ConnectionType
@@ -209,7 +216,9 @@ func (v *StartChatContactInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *StartChatContactInput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAttributes(s, schemas.StartChatContactRequest_Attributes, v.Attributes)
+	if v.Attributes != nil {
+		serializeAttributes(s, schemas.StartChatContactRequest_Attributes, v.Attributes)
+	}
 	if v.ChatDurationInMinutes != nil {
 		s.WriteInt32(schemas.StartChatContactRequest_ChatDurationInMinutes, *v.ChatDurationInMinutes)
 	}
@@ -221,14 +230,18 @@ func (v *StartChatContactInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ClientToken != nil {
 		s.WriteString(schemas.StartChatContactRequest_ClientToken, *v.ClientToken)
 	}
-	serializeConnectionTypeList(s, schemas.StartChatContactRequest_ConnectionTypes, v.ConnectionTypes)
+	if v.ConnectionTypes != nil {
+		serializeConnectionTypeList(s, schemas.StartChatContactRequest_ConnectionTypes, v.ConnectionTypes)
+	}
 	if v.ContactFlowId != nil {
 		s.WriteString(schemas.StartChatContactRequest_ContactFlowId, *v.ContactFlowId)
 	}
 	if v.CustomerId != nil {
 		s.WriteString(schemas.StartChatContactRequest_CustomerId, *v.CustomerId)
 	}
-	serializeDisconnectOnCustomerExit(s, schemas.StartChatContactRequest_DisconnectOnCustomerExit, v.DisconnectOnCustomerExit)
+	if v.DisconnectOnCustomerExit != nil {
+		serializeDisconnectOnCustomerExit(s, schemas.StartChatContactRequest_DisconnectOnCustomerExit, v.DisconnectOnCustomerExit)
+	}
 	if v.InitialMessage != nil {
 		s.WriteStruct(schemas.StartChatContactRequest_InitialMessage)
 		v.InitialMessage.SerializeMembers(s)
@@ -255,8 +268,12 @@ func (v *StartChatContactInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.RelatedContactId != nil {
 		s.WriteString(schemas.StartChatContactRequest_RelatedContactId, *v.RelatedContactId)
 	}
-	serializeSegmentAttributes(s, schemas.StartChatContactRequest_SegmentAttributes, v.SegmentAttributes)
-	serializeSupportedMessagingContentTypes(s, schemas.StartChatContactRequest_SupportedMessagingContentTypes, v.SupportedMessagingContentTypes)
+	if v.SegmentAttributes != nil {
+		serializeSegmentAttributes(s, schemas.StartChatContactRequest_SegmentAttributes, v.SegmentAttributes)
+	}
+	if v.SupportedMessagingContentTypes != nil {
+		serializeSupportedMessagingContentTypes(s, schemas.StartChatContactRequest_SupportedMessagingContentTypes, v.SupportedMessagingContentTypes)
+	}
 }
 
 type StartChatContactOutput struct {

@@ -263,7 +263,8 @@ type EndpointParameters struct {
 	// AWS::UseDualStack
 	UseDualStack *bool
 
-	// The service type: ACM or ACM-ACME. Injected via @staticContextParams.
+	// The service type: ACM, ACM-ACME or ACM-INVENTORY. Injected via
+	// @staticContextParams.
 	ServiceType *string
 }
 
@@ -303,8 +304,8 @@ func (p EndpointParameters) WithDefaults() EndpointParameters {
 
 const bddRoot int32 = 2
 
-var bddNodes = [30]int32{
-	-1, 1, -1, 0, 100000001, 3, 1, 4, 100000010, 2, 9, 5, 4, 7, 6, 5, 100000008, 100000009, 5, 100000005, 8, 6, 100000006, 100000007, 3, 10, 100000004, 4, 100000002, 100000003}
+var bddNodes = [33]int32{
+	-1, 1, -1, 0, 100000001, 3, 1, 4, 100000011, 2, 11, 5, 3, 10, 6, 4, 8, 7, 5, 100000009, 100000010, 5, 100000006, 9, 6, 100000007, 100000008, 4, 100000004, 100000005, 4, 100000002, 100000003}
 
 type conditionContext struct {
 	PartitionResult *awsrulesfn.PartitionConfig
@@ -323,7 +324,7 @@ func evalCondition(idx int, params *EndpointParameters, c *conditionContext) boo
 	case 2:
 		return *params.ServiceType == "ACM-ACME"
 	case 3:
-		return c.PartitionResult.Name == "aws"
+		return *params.ServiceType == "ACM-INVENTORY"
 	case 4:
 		return *params.UseFIPS == true
 	case 5:
@@ -368,11 +369,26 @@ func resolveResult(idx int32, params *EndpointParameters, c *conditionContext) (
 			Headers: http.Header{},
 		}, nil
 	case 4:
-		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "ACME operations are only available in commercial AWS partitions")
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://acm-inventory-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
 	case 5:
 		uriString := func() string {
 			var out strings.Builder
-			out.WriteString("https://acm-fips.")
+			out.WriteString("https://acm-inventory.")
 			out.WriteString(*params.Region)
 			out.WriteString(".")
 			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
@@ -389,6 +405,23 @@ func resolveResult(idx int32, params *EndpointParameters, c *conditionContext) (
 	case 6:
 		uriString := func() string {
 			var out strings.Builder
+			out.WriteString("https://acm-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 7:
+		uriString := func() string {
+			var out strings.Builder
 			out.WriteString("https://acm.")
 			out.WriteString(*params.Region)
 			out.WriteString(".amazonaws.com")
@@ -402,7 +435,7 @@ func resolveResult(idx int32, params *EndpointParameters, c *conditionContext) (
 			URI:     *uri,
 			Headers: http.Header{},
 		}, nil
-	case 7:
+	case 8:
 		uriString := func() string {
 			var out strings.Builder
 			out.WriteString("https://acm-fips.")
@@ -419,7 +452,7 @@ func resolveResult(idx int32, params *EndpointParameters, c *conditionContext) (
 			URI:     *uri,
 			Headers: http.Header{},
 		}, nil
-	case 8:
+	case 9:
 		uriString := func() string {
 			var out strings.Builder
 			out.WriteString("https://acm.")
@@ -436,7 +469,7 @@ func resolveResult(idx int32, params *EndpointParameters, c *conditionContext) (
 			URI:     *uri,
 			Headers: http.Header{},
 		}, nil
-	case 9:
+	case 10:
 		uriString := func() string {
 			var out strings.Builder
 			out.WriteString("https://acm.")
@@ -453,7 +486,7 @@ func resolveResult(idx int32, params *EndpointParameters, c *conditionContext) (
 			URI:     *uri,
 			Headers: http.Header{},
 		}, nil
-	case 10:
+	case 11:
 		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "Region must be set to resolve an endpoint.")
 	}
 	return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, invalid result index: %d", idx)

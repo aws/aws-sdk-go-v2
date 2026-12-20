@@ -993,7 +993,9 @@ func (v *AudioChannelTaggingSettings) SerializeMembers(s smithy.ShapeSerializer)
 	if v.ChannelTag != "" {
 		s.WriteString(schemas.AudioChannelTaggingSettings_ChannelTag, string(v.ChannelTag))
 	}
-	serialize__listOfAudioChannelTag(s, schemas.AudioChannelTaggingSettings_ChannelTags, v.ChannelTags)
+	if v.ChannelTags != nil {
+		serialize__listOfAudioChannelTag(s, schemas.AudioChannelTaggingSettings_ChannelTags, v.ChannelTags)
+	}
 }
 func (v *AudioChannelTaggingSettings) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AudioChannelTaggingSettings, func(s *smithy.Schema) error {
@@ -1044,6 +1046,12 @@ type AudioCodecSettings struct {
 	// and
 	// https://docs.aws.amazon.com/mediaconvert/latest/ug/reference-codecs-containers.html#audio-only-output
 	Codec AudioCodec
+
+	// Required when you set Codec to the value DTSC.
+	DtscSettings *DtscSettings
+
+	// Required when you set Codec to the value DTSX.
+	DtsxSettings *DtsxSettings
 
 	// Required when you set Codec to the value EAC3_ATMOS.
 	Eac3AtmosSettings *Eac3AtmosSettings
@@ -1105,6 +1113,16 @@ func (v *AudioCodecSettings) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Codec != "" {
 		s.WriteString(schemas.AudioCodecSettings_Codec, string(v.Codec))
+	}
+	if v.DtscSettings != nil {
+		s.WriteStruct(schemas.AudioCodecSettings_DtscSettings)
+		v.DtscSettings.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DtsxSettings != nil {
+		s.WriteStruct(schemas.AudioCodecSettings_DtsxSettings)
+		v.DtsxSettings.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.Eac3AtmosSettings != nil {
 		s.WriteStruct(schemas.AudioCodecSettings_Eac3AtmosSettings)
@@ -1169,6 +1187,12 @@ func (v *AudioCodecSettings) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.Codec = AudioCodec(ev)
 			return nil
+		case schemas.AudioCodecSettings_DtscSettings:
+			v.DtscSettings = &DtscSettings{}
+			return v.DtscSettings.Deserialize(d)
+		case schemas.AudioCodecSettings_DtsxSettings:
+			v.DtsxSettings = &DtsxSettings{}
+			return v.DtsxSettings.Deserialize(d)
 		case schemas.AudioCodecSettings_Eac3AtmosSettings:
 			v.Eac3AtmosSettings = &Eac3AtmosSettings{}
 			return v.Eac3AtmosSettings.Deserialize(d)
@@ -1824,7 +1848,9 @@ func (v *AudioSelector) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Offset != nil {
 		s.WriteInt32(schemas.AudioSelector_Offset, *v.Offset)
 	}
-	serialize__listOf__integerMin1Max2147483647(s, schemas.AudioSelector_Pids, v.Pids)
+	if v.Pids != nil {
+		serialize__listOf__integerMin1Max2147483647(s, schemas.AudioSelector_Pids, v.Pids)
+	}
 	if v.ProgramSelection != nil {
 		s.WriteInt32(schemas.AudioSelector_ProgramSelection, *v.ProgramSelection)
 	}
@@ -1839,8 +1865,12 @@ func (v *AudioSelector) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Smpte337Passthrough != "" {
 		s.WriteString(schemas.AudioSelector_Smpte337Passthrough, string(v.Smpte337Passthrough))
 	}
-	serialize__listOf__integerMin1Max2147483647(s, schemas.AudioSelector_Streams, v.Streams)
-	serialize__listOf__integerMin1Max2147483647(s, schemas.AudioSelector_Tracks, v.Tracks)
+	if v.Streams != nil {
+		serialize__listOf__integerMin1Max2147483647(s, schemas.AudioSelector_Streams, v.Streams)
+	}
+	if v.Tracks != nil {
+		serialize__listOf__integerMin1Max2147483647(s, schemas.AudioSelector_Tracks, v.Tracks)
+	}
 }
 func (v *AudioSelector) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AudioSelector, func(s *smithy.Schema) error {
@@ -1931,7 +1961,9 @@ func (v *AudioSelectorGroup) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AudioSelectorGroup) SerializeMembers(s smithy.ShapeSerializer) {
-	serialize__listOf__stringMin1(s, schemas.AudioSelectorGroup_AudioSelectorNames, v.AudioSelectorNames)
+	if v.AudioSelectorNames != nil {
+		serialize__listOf__stringMin1(s, schemas.AudioSelectorGroup_AudioSelectorNames, v.AudioSelectorNames)
+	}
 }
 func (v *AudioSelectorGroup) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AudioSelectorGroup, func(s *smithy.Schema) error {
@@ -2017,8 +2049,12 @@ func (v *AutomatedAbrRule) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AutomatedAbrRule) SerializeMembers(s smithy.ShapeSerializer) {
-	serialize__listOfAllowedRenditionSize(s, schemas.AutomatedAbrRule_AllowedRenditions, v.AllowedRenditions)
-	serialize__listOfForceIncludeRenditionSize(s, schemas.AutomatedAbrRule_ForceIncludeRenditions, v.ForceIncludeRenditions)
+	if v.AllowedRenditions != nil {
+		serialize__listOfAllowedRenditionSize(s, schemas.AutomatedAbrRule_AllowedRenditions, v.AllowedRenditions)
+	}
+	if v.ForceIncludeRenditions != nil {
+		serialize__listOfForceIncludeRenditionSize(s, schemas.AutomatedAbrRule_ForceIncludeRenditions, v.ForceIncludeRenditions)
+	}
 	if v.MinBottomRenditionSize != nil {
 		s.WriteStruct(schemas.AutomatedAbrRule_MinBottomRenditionSize)
 		v.MinBottomRenditionSize.SerializeMembers(s)
@@ -2122,7 +2158,9 @@ func (v *AutomatedAbrSettings) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.MinAbrBitrate != nil {
 		s.WriteInt32(schemas.AutomatedAbrSettings_MinAbrBitrate, *v.MinAbrBitrate)
 	}
-	serialize__listOfAutomatedAbrRule(s, schemas.AutomatedAbrSettings_Rules, v.Rules)
+	if v.Rules != nil {
+		serialize__listOfAutomatedAbrRule(s, schemas.AutomatedAbrSettings_Rules, v.Rules)
+	}
 }
 func (v *AutomatedAbrSettings) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AutomatedAbrSettings, func(s *smithy.Schema) error {
@@ -2244,12 +2282,33 @@ func (v *Av1QvbrSettings) Deserialize(d smithy.ShapeDeserializer) error {
 // AV1.
 type Av1Settings struct {
 
-	// Specify the strength of any adaptive quantization filters that you enable. The
-	// value that you choose here applies to Spatial adaptive quantization.
+	// Specify whether MediaConvert applies adaptive quantization in this output. With
+	// AV1, adaptive quantization is on or off; there is no strength to choose. Choose
+	// Auto to let MediaConvert manage adaptive quantization for you. MediaConvert
+	// enables both Spatial adaptive quantization and Temporal adaptive quantization,
+	// and you can't specify either one yourself. To choose the filters yourself, set
+	// Adaptive quantization to any of the strength values, Low, Medium, High, Higher
+	// or Max, and then use the related settings Spatial adaptive quantization and
+	// Temporal adaptive quantization. With AV1 these strength values all behave the
+	// same, because AV1 adaptive quantization has no strength. If you don't want
+	// MediaConvert to do any adaptive quantization in this transcode, set Adaptive
+	// quantization to Off. Related settings: The value that you choose here applies to
+	// the following settings: Av1SpatialAdaptiveQuantization and
+	// Av1TemporalAdaptiveQuantization.
 	AdaptiveQuantization Av1AdaptiveQuantization
 
 	// Specify the Bit depth. You can choose 8-bit or 10-bit.
 	BitDepth Av1BitDepth
+
+	// Specify the average bitrate in bits per second. Required when Rate control mode
+	// is CBR.
+	Bitrate *int32
+
+	// Choose Enabled to limit the AV1 feature set that MediaConvert uses, which
+	// reduces the complexity of decoding your output in software. Keep the default
+	// value, Disabled, unless your playback devices need the simpler bitstream.
+	// Encoding with Fast decode is slightly slower and gives comparable video quality.
+	FastDecode Av1FastDecode
 
 	// Film grain synthesis replaces film grain present in your content with similar
 	// quality synthesized AV1 film grain. We recommend that you choose Enabled to
@@ -2301,18 +2360,26 @@ type Av1Settings struct {
 	// number for Framerate. In this example, specify 23.976.
 	FramerateNumerator *int32
 
-	// Specify the GOP length (keyframe interval) in frames. With AV1, MediaConvert
-	// doesn't support GOP length in seconds. This value must be greater than zero and
-	// preferably equal to 1 + ((numberBFrames + 1) * x), where x is an integer value.
+	// Specify the GOP length (keyframe interval). Use GOP size units to say whether
+	// this value is in frames or in seconds. This value must be greater than zero.
+	// With AV1, MediaConvert can't choose the GOP length for you, so you must specify
+	// it.
 	GopSize *float64
+
+	// Specify the units for GOP size. If you don't specify a value, MediaConvert
+	// treats GOP size as a number of frames. With AV1, MediaConvert can't choose the
+	// GOP length for you, so there is no automatic option here: specify the GOP length
+	// in the related setting GOP size, in frames or in seconds.
+	GopSizeUnits Av1GopSizeUnits
 
 	// Maximum bitrate in bits/second. For example, enter five megabits per second as
 	// 5000000. Required when Rate control mode is QVBR.
 	MaxBitrate *int32
 
-	// Specify from the number of B-frames, in the range of 0-15. For AV1 encoding, we
-	// recommend using 7 or 15. Choose a larger number for a lower bitrate and smaller
-	// file size; choose a smaller number for better video quality.
+	// Specify the number of B-frames between reference frames, in the range of 0-15.
+	// For AV1 encoding, we recommend the default value, 15, which gives the lowest
+	// bitrate and smallest file size. Choose a smaller number for better video quality
+	// at a higher bitrate.
 	NumberBFramesBetweenReferenceFrames *int32
 
 	// Optionally choose one or more per frame metric reports to generate along with
@@ -2334,13 +2401,24 @@ type Av1Settings struct {
 	// uses the QVBR rate control mode. * SHOT_CHANGE: Shot Changes
 	PerFrameMetrics []FrameMetricType
 
-	// Settings for quality-defined variable bitrate encoding with the H.265 codec.
-	// Use these settings only when you set QVBR for Rate control mode.
+	// Settings for quality-defined variable bitrate encoding with the AV1 codec. Use
+	// these settings only when you set QVBR for Rate control mode.
 	QvbrSettings *Av1QvbrSettings
 
-	// 'With AV1 outputs, for rate control mode, MediaConvert supports only
-	// quality-defined variable bitrate (QVBR). You can''t use CBR or VBR.'
+	// 'With AV1 outputs, for rate control mode, MediaConvert supports quality-defined
+	// variable bitrate (QVBR) and constant bitrate (CBR). You can''t use VBR.'
 	RateControlMode Av1RateControlMode
+
+	// Keep the default value, Enabled, to have MediaConvert insert I-frames at scene
+	// changes that it automatically detects, which improves video quality. Choose
+	// Disabled if you need a strictly fixed keyframe cadence instead. With AV1,
+	// MediaConvert doesn't support Transition detection. Transition detection is
+	// accepted for backward compatibility but behaves exactly the same as Enabled, so
+	// we recommend that you use Enabled instead. It also keeps the QVBR requirement it
+	// has for other codecs: if you choose Transition detection in an AV1 output, Rate
+	// control mode must be QVBR. Choose Enabled to get the same result with any rate
+	// control mode.
+	SceneChangeDetect Av1SceneChangeDetect
 
 	// Specify the number of slices per picture. This value must be 1, 2, 4, 8, 16, or
 	// 32. For progressive pictures, this value must be less than or equal to the
@@ -2348,21 +2426,54 @@ type Av1Settings struct {
 	// or equal to half the number of macroblock rows.
 	Slices *int32
 
-	// Keep the default value, Enabled, to adjust quantization within each frame based
-	// on spatial variation of content complexity. When you enable this feature, the
-	// encoder uses fewer bits on areas that can sustain more distortion with no
-	// noticeable visual degradation and uses more bits on areas where any small
-	// distortion will be noticeable. For example, complex textured blocks are encoded
-	// with fewer bits and smooth textured blocks are encoded with more bits. Enabling
-	// this feature will almost always improve your video quality. Note, though, that
-	// this feature doesn't take into account where the viewer's attention is likely to
-	// be. If viewers are likely to be focusing their attention on a part of the screen
-	// with a lot of complex texture, you might choose to disable this feature. Related
-	// setting: When you enable spatial adaptive quantization, set the value for
-	// Adaptive quantization depending on your content. For homogeneous content, such
-	// as cartoons and video games, set it to Low. For content with a wider variety of
-	// textures, set it to High or Higher.
+	// Optional. Specify the duration, in milliseconds, of the sliding window over
+	// which MediaConvert enforces your Peak bitrate. When you specify a Peak bitrate
+	// but omit this value, MediaConvert uses a default sliding window of 1000.
+	SlidingWindowMs *int32
+
+	// Optional. Specify an instantaneous peak bitrate ceiling, in bits/second, that
+	// MediaConvert enforces over the sliding window set by Peak bitrate window. For
+	// example, enter fifty megabits per second as 50000000. Applies in the QVBR rate
+	// control mode. When you specify a value below Max bitrate, MediaConvert raises it
+	// to Max bitrate.
+	SlidingWindowPeakBitrate *int32
+
+	// Only use this setting when you set Adaptive quantization to one of the strength
+	// values, Low, Medium, High, Higher or Max. When you set Adaptive quantization to
+	// Auto, MediaConvert enables this feature for you and you can't specify it
+	// manually. When you enable adaptive quantization, the default value for
+	// Av1SpatialAdaptiveQuantization is Enabled. Keep this default value to adjust
+	// quantization within each frame based on spatial variation of content complexity.
+	// When you enable this feature, the encoder uses fewer bits on areas that can
+	// sustain more distortion with no noticeable visual degradation and uses more bits
+	// on areas where any small distortion will be noticeable. For example, complex
+	// textured blocks are encoded with fewer bits and smooth textured blocks are
+	// encoded with more bits. Enabling this feature will almost always improve your
+	// video quality. Note, though, that this feature doesn't take into account where
+	// the viewer's attention is likely to be. If viewers are likely to be focusing
+	// their attention on a part of the screen with a lot of complex texture, you might
+	// choose to disable this feature. Related setting: With AV1 this filter is on or
+	// off; the Adaptive quantization value does not change its strength.
 	SpatialAdaptiveQuantization Av1SpatialAdaptiveQuantization
+
+	// Only use this setting when you set Adaptive quantization to one of the strength
+	// values, Low, Medium, High, Higher or Max. When you set Adaptive quantization to
+	// Auto, MediaConvert enables this feature for you and you can't specify it
+	// manually. When you enable adaptive quantization, the default value for
+	// Av1TemporalAdaptiveQuantization is Enabled. Keep this default value to adjust
+	// quantization within each frame based on temporal variation of content
+	// complexity. When you enable this feature, the encoder uses fewer bits on areas
+	// of the frame that aren't moving and uses more bits on complex objects with sharp
+	// edges that move a lot. For example, this feature improves the readability of
+	// text tickers on newscasts and scoreboards on sports matches. Enabling this
+	// feature will almost always improve your video quality. Note, though, that this
+	// feature doesn't take into account where the viewer's attention is likely to be.
+	// If viewers are likely to be focusing their attention on a part of the screen
+	// that doesn't have moving objects with sharp edges, such as sports athletes'
+	// faces, you might choose to set Av1TemporalAdaptiveQuantization to Disabled.
+	// Related setting: With AV1 this filter is on or off; the Adaptive quantization
+	// value does not change its strength.
+	TemporalAdaptiveQuantization Av1TemporalAdaptiveQuantization
 
 	noSmithyDocumentSerde
 }
@@ -2379,6 +2490,12 @@ func (v *Av1Settings) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.BitDepth != "" {
 		s.WriteString(schemas.Av1Settings_BitDepth, string(v.BitDepth))
+	}
+	if v.Bitrate != nil {
+		s.WriteInt32(schemas.Av1Settings_Bitrate, *v.Bitrate)
+	}
+	if v.FastDecode != "" {
+		s.WriteString(schemas.Av1Settings_FastDecode, string(v.FastDecode))
 	}
 	if v.FilmGrainSynthesis != "" {
 		s.WriteString(schemas.Av1Settings_FilmGrainSynthesis, string(v.FilmGrainSynthesis))
@@ -2398,13 +2515,18 @@ func (v *Av1Settings) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.GopSize != nil {
 		s.WriteFloat64(schemas.Av1Settings_GopSize, *v.GopSize)
 	}
+	if v.GopSizeUnits != "" {
+		s.WriteString(schemas.Av1Settings_GopSizeUnits, string(v.GopSizeUnits))
+	}
 	if v.MaxBitrate != nil {
 		s.WriteInt32(schemas.Av1Settings_MaxBitrate, *v.MaxBitrate)
 	}
 	if v.NumberBFramesBetweenReferenceFrames != nil {
 		s.WriteInt32(schemas.Av1Settings_NumberBFramesBetweenReferenceFrames, *v.NumberBFramesBetweenReferenceFrames)
 	}
-	serialize__listOfFrameMetricType(s, schemas.Av1Settings_PerFrameMetrics, v.PerFrameMetrics)
+	if v.PerFrameMetrics != nil {
+		serialize__listOfFrameMetricType(s, schemas.Av1Settings_PerFrameMetrics, v.PerFrameMetrics)
+	}
 	if v.QvbrSettings != nil {
 		s.WriteStruct(schemas.Av1Settings_QvbrSettings)
 		v.QvbrSettings.SerializeMembers(s)
@@ -2413,11 +2535,23 @@ func (v *Av1Settings) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.RateControlMode != "" {
 		s.WriteString(schemas.Av1Settings_RateControlMode, string(v.RateControlMode))
 	}
+	if v.SceneChangeDetect != "" {
+		s.WriteString(schemas.Av1Settings_SceneChangeDetect, string(v.SceneChangeDetect))
+	}
 	if v.Slices != nil {
 		s.WriteInt32(schemas.Av1Settings_Slices, *v.Slices)
 	}
+	if v.SlidingWindowMs != nil {
+		s.WriteInt32(schemas.Av1Settings_SlidingWindowMs, *v.SlidingWindowMs)
+	}
+	if v.SlidingWindowPeakBitrate != nil {
+		s.WriteInt32(schemas.Av1Settings_SlidingWindowPeakBitrate, *v.SlidingWindowPeakBitrate)
+	}
 	if v.SpatialAdaptiveQuantization != "" {
 		s.WriteString(schemas.Av1Settings_SpatialAdaptiveQuantization, string(v.SpatialAdaptiveQuantization))
+	}
+	if v.TemporalAdaptiveQuantization != "" {
+		s.WriteString(schemas.Av1Settings_TemporalAdaptiveQuantization, string(v.TemporalAdaptiveQuantization))
 	}
 }
 func (v *Av1Settings) Deserialize(d smithy.ShapeDeserializer) error {
@@ -2436,6 +2570,16 @@ func (v *Av1Settings) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.BitDepth = Av1BitDepth(ev)
+			return nil
+		case schemas.Av1Settings_Bitrate:
+			v.Bitrate = new(int32)
+			return d.ReadInt32(schemas.Av1Settings_Bitrate, v.Bitrate)
+		case schemas.Av1Settings_FastDecode:
+			var ev string
+			if err := d.ReadString(schemas.Av1Settings_FastDecode, &ev); err != nil {
+				return err
+			}
+			v.FastDecode = Av1FastDecode(ev)
 			return nil
 		case schemas.Av1Settings_FilmGrainSynthesis:
 			var ev string
@@ -2467,6 +2611,13 @@ func (v *Av1Settings) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Av1Settings_GopSize:
 			v.GopSize = new(float64)
 			return d.ReadFloat64(schemas.Av1Settings_GopSize, v.GopSize)
+		case schemas.Av1Settings_GopSizeUnits:
+			var ev string
+			if err := d.ReadString(schemas.Av1Settings_GopSizeUnits, &ev); err != nil {
+				return err
+			}
+			v.GopSizeUnits = Av1GopSizeUnits(ev)
+			return nil
 		case schemas.Av1Settings_MaxBitrate:
 			v.MaxBitrate = new(int32)
 			return d.ReadInt32(schemas.Av1Settings_MaxBitrate, v.MaxBitrate)
@@ -2485,15 +2636,35 @@ func (v *Av1Settings) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.RateControlMode = Av1RateControlMode(ev)
 			return nil
+		case schemas.Av1Settings_SceneChangeDetect:
+			var ev string
+			if err := d.ReadString(schemas.Av1Settings_SceneChangeDetect, &ev); err != nil {
+				return err
+			}
+			v.SceneChangeDetect = Av1SceneChangeDetect(ev)
+			return nil
 		case schemas.Av1Settings_Slices:
 			v.Slices = new(int32)
 			return d.ReadInt32(schemas.Av1Settings_Slices, v.Slices)
+		case schemas.Av1Settings_SlidingWindowMs:
+			v.SlidingWindowMs = new(int32)
+			return d.ReadInt32(schemas.Av1Settings_SlidingWindowMs, v.SlidingWindowMs)
+		case schemas.Av1Settings_SlidingWindowPeakBitrate:
+			v.SlidingWindowPeakBitrate = new(int32)
+			return d.ReadInt32(schemas.Av1Settings_SlidingWindowPeakBitrate, v.SlidingWindowPeakBitrate)
 		case schemas.Av1Settings_SpatialAdaptiveQuantization:
 			var ev string
 			if err := d.ReadString(schemas.Av1Settings_SpatialAdaptiveQuantization, &ev); err != nil {
 				return err
 			}
 			v.SpatialAdaptiveQuantization = Av1SpatialAdaptiveQuantization(ev)
+			return nil
+		case schemas.Av1Settings_TemporalAdaptiveQuantization:
+			var ev string
+			if err := d.ReadString(schemas.Av1Settings_TemporalAdaptiveQuantization, &ev); err != nil {
+				return err
+			}
+			v.TemporalAdaptiveQuantization = Av1TemporalAdaptiveQuantization(ev)
 			return nil
 		}
 		return nil
@@ -2689,7 +2860,9 @@ func (v *AvcIntraSettings) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.InterlaceMode != "" {
 		s.WriteString(schemas.AvcIntraSettings_InterlaceMode, string(v.InterlaceMode))
 	}
-	serialize__listOfFrameMetricType(s, schemas.AvcIntraSettings_PerFrameMetrics, v.PerFrameMetrics)
+	if v.PerFrameMetrics != nil {
+		serialize__listOfFrameMetricType(s, schemas.AvcIntraSettings_PerFrameMetrics, v.PerFrameMetrics)
+	}
 	if v.ScanTypeConversionMode != "" {
 		s.WriteString(schemas.AvcIntraSettings_ScanTypeConversionMode, string(v.ScanTypeConversionMode))
 	}
@@ -3260,6 +3433,12 @@ func (v *BurninDestinationSettings) Deserialize(d smithy.ShapeDeserializer) erro
 // each output that has captions, include one instance of CaptionDescriptions.
 type CaptionDescription struct {
 
+	// Specifies the audio selector or audio selector group that MediaConvert uses to
+	// generate Smart subtitles. The audio selector you choose must exist in all inputs
+	// for the job. If MediaConvert can't detect speech in the audio, it can't generate
+	// subtitles. Required when source is SMART_SUBTITLE; not allowed otherwise.
+	AudioSourceNames []string
+
 	// Specifies which "Caption Selector":#inputs-caption_selector to use from each
 	// input when generating captions. The name should be of the format "Caption
 	// Selector ", which denotes that the Nth Caption Selector will be used from each
@@ -3298,6 +3477,13 @@ type CaptionDescription struct {
 	// setting.
 	LanguageDescription *string
 
+	// Specify the source of the captions for this caption description. Choose
+	// Captions input source (INPUT_CAPTION_SELECTOR) to use a caption selector from
+	// your input. Choose Smart subtitling (SMART_SUBTITLE) to have MediaConvert and
+	// Elemental Inference generate subtitles automatically from an audio source that
+	// you specify.
+	Source CaptionSource
+
 	noSmithyDocumentSerde
 }
 
@@ -3308,6 +3494,9 @@ func (v *CaptionDescription) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CaptionDescription) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AudioSourceNames != nil {
+		serialize__listOf__stringMin1(s, schemas.CaptionDescription_AudioSourceNames, v.AudioSourceNames)
+	}
 	if v.CaptionSelectorName != nil {
 		s.WriteString(schemas.CaptionDescription_CaptionSelectorName, *v.CaptionSelectorName)
 	}
@@ -3325,10 +3514,15 @@ func (v *CaptionDescription) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LanguageDescription != nil {
 		s.WriteString(schemas.CaptionDescription_LanguageDescription, *v.LanguageDescription)
 	}
+	if v.Source != "" {
+		s.WriteString(schemas.CaptionDescription_Source, string(v.Source))
+	}
 }
 func (v *CaptionDescription) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CaptionDescription, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.CaptionDescription_AudioSourceNames:
+			return deserialize__listOf__stringMin1(d, schemas.CaptionDescription_AudioSourceNames, &v.AudioSourceNames)
 		case schemas.CaptionDescription_CaptionSelectorName:
 			v.CaptionSelectorName = new(string)
 			return d.ReadString(schemas.CaptionDescription_CaptionSelectorName, v.CaptionSelectorName)
@@ -3348,6 +3542,13 @@ func (v *CaptionDescription) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.CaptionDescription_LanguageDescription:
 			v.LanguageDescription = new(string)
 			return d.ReadString(schemas.CaptionDescription_LanguageDescription, v.LanguageDescription)
+		case schemas.CaptionDescription_Source:
+			var ev string
+			if err := d.ReadString(schemas.CaptionDescription_Source, &ev); err != nil {
+				return err
+			}
+			v.Source = CaptionSource(ev)
+			return nil
 		}
 		return nil
 	})
@@ -3883,7 +4084,9 @@ func (v *ChannelMapping) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ChannelMapping) SerializeMembers(s smithy.ShapeSerializer) {
-	serialize__listOfOutputChannelMapping(s, schemas.ChannelMapping_OutputChannels, v.OutputChannels)
+	if v.OutputChannels != nil {
+		serialize__listOfOutputChannelMapping(s, schemas.ChannelMapping_OutputChannels, v.OutputChannels)
+	}
 }
 func (v *ChannelMapping) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ChannelMapping, func(s *smithy.Schema) error {
@@ -4006,7 +4209,9 @@ func (v *CmafAdditionalManifest) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ManifestNameModifier != nil {
 		s.WriteString(schemas.CmafAdditionalManifest_ManifestNameModifier, *v.ManifestNameModifier)
 	}
-	serialize__listOf__stringMin1(s, schemas.CmafAdditionalManifest_SelectedOutputs, v.SelectedOutputs)
+	if v.SelectedOutputs != nil {
+		serialize__listOf__stringMin1(s, schemas.CmafAdditionalManifest_SelectedOutputs, v.SelectedOutputs)
+	}
 }
 func (v *CmafAdditionalManifest) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CmafAdditionalManifest, func(s *smithy.Schema) error {
@@ -4169,6 +4374,11 @@ type CmafGroupSettings struct {
 	// Specification to use (RFC-6381 or the default RFC-4281) during m3u8 playlist
 	// generation.
 	CodecSpecification CmafCodecSpecification
+
+	// Specify additional criteria for partitioning video outputs into separate
+	// AdaptationSets. These criteria are applied on top of the grouping produced by
+	// DashManifestStyle.
+	DashAdaptationSetGrouping []DashAdaptationSetGrouping
 
 	// Specify whether MediaConvert generates I-frame only video segments for DASH
 	// trick play, also known as trick mode. When specified, the I-frame only video
@@ -4364,7 +4574,9 @@ func (v *CmafGroupSettings) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CmafGroupSettings) SerializeMembers(s smithy.ShapeSerializer) {
-	serialize__listOfCmafAdditionalManifest(s, schemas.CmafGroupSettings_AdditionalManifests, v.AdditionalManifests)
+	if v.AdditionalManifests != nil {
+		serialize__listOfCmafAdditionalManifest(s, schemas.CmafGroupSettings_AdditionalManifests, v.AdditionalManifests)
+	}
 	if v.BaseUrl != nil {
 		s.WriteString(schemas.CmafGroupSettings_BaseUrl, *v.BaseUrl)
 	}
@@ -4373,6 +4585,9 @@ func (v *CmafGroupSettings) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.CodecSpecification != "" {
 		s.WriteString(schemas.CmafGroupSettings_CodecSpecification, string(v.CodecSpecification))
+	}
+	if v.DashAdaptationSetGrouping != nil {
+		serialize__listOfDashAdaptationSetGrouping(s, schemas.CmafGroupSettings_DashAdaptationSetGrouping, v.DashAdaptationSetGrouping)
 	}
 	if v.DashIFrameTrickPlayNameModifier != nil {
 		s.WriteString(schemas.CmafGroupSettings_DashIFrameTrickPlayNameModifier, *v.DashIFrameTrickPlayNameModifier)
@@ -4404,7 +4619,9 @@ func (v *CmafGroupSettings) SerializeMembers(s smithy.ShapeSerializer) {
 		v.ImageBasedTrickPlaySettings.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serialize__listOfCmafImageBasedTrickPlayVariant(s, schemas.CmafGroupSettings_ImageBasedTrickPlayVariants, v.ImageBasedTrickPlayVariants)
+	if v.ImageBasedTrickPlayVariants != nil {
+		serialize__listOfCmafImageBasedTrickPlayVariant(s, schemas.CmafGroupSettings_ImageBasedTrickPlayVariants, v.ImageBasedTrickPlayVariants)
+	}
 	if v.ManifestCompression != "" {
 		s.WriteString(schemas.CmafGroupSettings_ManifestCompression, string(v.ManifestCompression))
 	}
@@ -4476,6 +4693,8 @@ func (v *CmafGroupSettings) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.CodecSpecification = CmafCodecSpecification(ev)
 			return nil
+		case schemas.CmafGroupSettings_DashAdaptationSetGrouping:
+			return deserialize__listOfDashAdaptationSetGrouping(d, schemas.CmafGroupSettings_DashAdaptationSetGrouping, &v.DashAdaptationSetGrouping)
 		case schemas.CmafGroupSettings_DashIFrameTrickPlayNameModifier:
 			v.DashIFrameTrickPlayNameModifier = new(string)
 			return d.ReadString(schemas.CmafGroupSettings_DashIFrameTrickPlayNameModifier, v.DashIFrameTrickPlayNameModifier)
@@ -5726,7 +5945,9 @@ func (v *Container) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.StartTimecode != nil {
 		s.WriteString(schemas.Container_StartTimecode, *v.StartTimecode)
 	}
-	serialize__listOfTrack(s, schemas.Container_Tracks, v.Tracks)
+	if v.Tracks != nil {
+		serialize__listOfTrack(s, schemas.Container_Tracks, v.Tracks)
+	}
 }
 func (v *Container) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Container, func(s *smithy.Schema) error {
@@ -5961,7 +6182,9 @@ func (v *DashAdditionalManifest) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ManifestNameModifier != nil {
 		s.WriteString(schemas.DashAdditionalManifest_ManifestNameModifier, *v.ManifestNameModifier)
 	}
-	serialize__listOf__stringMin1(s, schemas.DashAdditionalManifest_SelectedOutputs, v.SelectedOutputs)
+	if v.SelectedOutputs != nil {
+		serialize__listOf__stringMin1(s, schemas.DashAdditionalManifest_SelectedOutputs, v.SelectedOutputs)
+	}
 }
 func (v *DashAdditionalManifest) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DashAdditionalManifest, func(s *smithy.Schema) error {
@@ -6054,6 +6277,11 @@ type DashIsoGroupSettings struct {
 	// level BaseURL element. Can be used if streams are delivered from a different URL
 	// than the manifest file.
 	BaseUrl *string
+
+	// Specify additional criteria for partitioning video outputs into separate
+	// AdaptationSets. These criteria are applied on top of the grouping produced by
+	// DashManifestStyle.
+	DashAdaptationSetGrouping []DashAdaptationSetGrouping
 
 	// Specify whether MediaConvert generates I-frame only video segments for DASH
 	// trick play, also known as trick mode. When specified, the I-frame only video
@@ -6224,12 +6452,17 @@ func (v *DashIsoGroupSettings) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DashIsoGroupSettings) SerializeMembers(s smithy.ShapeSerializer) {
-	serialize__listOfDashAdditionalManifest(s, schemas.DashIsoGroupSettings_AdditionalManifests, v.AdditionalManifests)
+	if v.AdditionalManifests != nil {
+		serialize__listOfDashAdditionalManifest(s, schemas.DashIsoGroupSettings_AdditionalManifests, v.AdditionalManifests)
+	}
 	if v.AudioChannelConfigSchemeIdUri != "" {
 		s.WriteString(schemas.DashIsoGroupSettings_AudioChannelConfigSchemeIdUri, string(v.AudioChannelConfigSchemeIdUri))
 	}
 	if v.BaseUrl != nil {
 		s.WriteString(schemas.DashIsoGroupSettings_BaseUrl, *v.BaseUrl)
+	}
+	if v.DashAdaptationSetGrouping != nil {
+		serialize__listOfDashAdaptationSetGrouping(s, schemas.DashIsoGroupSettings_DashAdaptationSetGrouping, v.DashAdaptationSetGrouping)
 	}
 	if v.DashIFrameTrickPlayNameModifier != nil {
 		s.WriteString(schemas.DashIsoGroupSettings_DashIFrameTrickPlayNameModifier, *v.DashIFrameTrickPlayNameModifier)
@@ -6264,7 +6497,9 @@ func (v *DashIsoGroupSettings) SerializeMembers(s smithy.ShapeSerializer) {
 		v.ImageBasedTrickPlaySettings.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serialize__listOfDashIsoImageBasedTrickPlayVariant(s, schemas.DashIsoGroupSettings_ImageBasedTrickPlayVariants, v.ImageBasedTrickPlayVariants)
+	if v.ImageBasedTrickPlayVariants != nil {
+		serialize__listOfDashIsoImageBasedTrickPlayVariant(s, schemas.DashIsoGroupSettings_ImageBasedTrickPlayVariants, v.ImageBasedTrickPlayVariants)
+	}
 	if v.MinBufferTime != nil {
 		s.WriteInt32(schemas.DashIsoGroupSettings_MinBufferTime, *v.MinBufferTime)
 	}
@@ -6311,6 +6546,8 @@ func (v *DashIsoGroupSettings) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.DashIsoGroupSettings_BaseUrl:
 			v.BaseUrl = new(string)
 			return d.ReadString(schemas.DashIsoGroupSettings_BaseUrl, v.BaseUrl)
+		case schemas.DashIsoGroupSettings_DashAdaptationSetGrouping:
+			return deserialize__listOfDashAdaptationSetGrouping(d, schemas.DashIsoGroupSettings_DashAdaptationSetGrouping, &v.DashAdaptationSetGrouping)
 		case schemas.DashIsoGroupSettings_DashIFrameTrickPlayNameModifier:
 			v.DashIFrameTrickPlayNameModifier = new(string)
 			return d.ReadString(schemas.DashIsoGroupSettings_DashIFrameTrickPlayNameModifier, v.DashIFrameTrickPlayNameModifier)
@@ -6975,6 +7212,105 @@ func (v *DolbyVisionMetadata) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.Rpu = DolbyVisionPresence(ev)
 			return nil
+		}
+		return nil
+	})
+}
+
+// Required when you set Codec to the value DTSC.
+type DtscSettings struct {
+
+	// Specify the bitrate for the DTS Digital Surround stream, in bits per second.
+	// The only valid value is 768000.
+	Bitrate *int32
+
+	// This value must be 48000. It represents the sample rate in Hz.
+	SampleRate *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *DtscSettings) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DtscSettings)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DtscSettings) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Bitrate != nil {
+		s.WriteInt32(schemas.DtscSettings_Bitrate, *v.Bitrate)
+	}
+	if v.SampleRate != nil {
+		s.WriteInt32(schemas.DtscSettings_SampleRate, *v.SampleRate)
+	}
+}
+func (v *DtscSettings) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DtscSettings, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DtscSettings_Bitrate:
+			v.Bitrate = new(int32)
+			return d.ReadInt32(schemas.DtscSettings_Bitrate, v.Bitrate)
+		case schemas.DtscSettings_SampleRate:
+			v.SampleRate = new(int32)
+			return d.ReadInt32(schemas.DtscSettings_SampleRate, v.SampleRate)
+		}
+		return nil
+	})
+}
+
+// Required when you set Codec to the value DTSX.
+type DtsxSettings struct {
+
+	// Specify the average bitrate for the DTS:X Profile 2 stream, in bits per second.
+	// Valid values depend on the coding mode: 160000, 192000, 224000, 256000, 288000
+	// and 320000 for CODING_MODE_5_1, and 288000, 384000 and 448000 for
+	// CODING_MODE_5_1_4.
+	Bitrate *int32
+
+	// DTS:X coding mode. Determines the number of input channels and the channel
+	// layout that the encoder emits. - CODING_MODE_5_1: 5.1 surround -
+	// CODING_MODE_5_1_4: 5.1.4 immersive
+	CodingMode DtsxCodingMode
+
+	// This value must be 48000. It represents the sample rate in Hz.
+	SampleRate *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *DtsxSettings) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DtsxSettings)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DtsxSettings) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Bitrate != nil {
+		s.WriteInt32(schemas.DtsxSettings_Bitrate, *v.Bitrate)
+	}
+	if v.CodingMode != "" {
+		s.WriteString(schemas.DtsxSettings_CodingMode, string(v.CodingMode))
+	}
+	if v.SampleRate != nil {
+		s.WriteInt32(schemas.DtsxSettings_SampleRate, *v.SampleRate)
+	}
+}
+func (v *DtsxSettings) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DtsxSettings, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DtsxSettings_Bitrate:
+			v.Bitrate = new(int32)
+			return d.ReadInt32(schemas.DtsxSettings_Bitrate, v.Bitrate)
+		case schemas.DtsxSettings_CodingMode:
+			var ev string
+			if err := d.ReadString(schemas.DtsxSettings_CodingMode, &ev); err != nil {
+				return err
+			}
+			v.CodingMode = DtsxCodingMode(ev)
+			return nil
+		case schemas.DtsxSettings_SampleRate:
+			v.SampleRate = new(int32)
+			return d.ReadInt32(schemas.DtsxSettings_SampleRate, v.SampleRate)
 		}
 		return nil
 	})
@@ -7815,6 +8151,61 @@ func (v *DynamicAudioSelector) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Dynamic Multiview settings. Encodes this video output so that a downstream
+// packager can combine it with other outputs in a Dynamic Multiview presentation,
+// or replace parts of it. Available for H.264 and H.265 outputs. Enabling Dynamic
+// Multiview reduces compression efficiency.
+type DynamicMultiviewSettings struct {
+
+	// Choose Enabled to encode this video output for Dynamic Multiview. With no
+	// regions, the whole frame is one view in the presentation. With regions, only
+	// those rectangles can be replaced. Keep the default value, Disabled, to leave
+	// Dynamic Multiview off; regions must then be empty. Dynamic Multiview outputs
+	// must be progressive and use a Dynamic sub-GOP of Static. MediaConvert also
+	// overrides some encoder settings on these outputs: Explicit weighted prediction
+	// for H.264, and Tree block size and MV temporal predictor for H.265.
+	Enabled DynamicMultiviewSettingsEnabled
+
+	// Optional rectangles that a downstream packager can replace with other content,
+	// such as an ad. MediaConvert fills each region with black and encodes it
+	// independently of the rest of the frame. Leave empty to use the whole frame as
+	// one view. H.264 outputs support up to 8 regions; H.265 outputs support 1.
+	Regions []Rectangle
+
+	noSmithyDocumentSerde
+}
+
+func (v *DynamicMultiviewSettings) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DynamicMultiviewSettings)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DynamicMultiviewSettings) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Enabled != "" {
+		s.WriteString(schemas.DynamicMultiviewSettings_Enabled, string(v.Enabled))
+	}
+	if v.Regions != nil {
+		serialize__listOfRectangle(s, schemas.DynamicMultiviewSettings_Regions, v.Regions)
+	}
+}
+func (v *DynamicMultiviewSettings) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DynamicMultiviewSettings, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DynamicMultiviewSettings_Enabled:
+			var ev string
+			if err := d.ReadString(schemas.DynamicMultiviewSettings_Enabled, &ev); err != nil {
+				return err
+			}
+			v.Enabled = DynamicMultiviewSettingsEnabled(ev)
+			return nil
+		case schemas.DynamicMultiviewSettings_Regions:
+			return deserialize__listOfRectangle(d, schemas.DynamicMultiviewSettings_Regions, &v.Regions)
+		}
+		return nil
+	})
+}
+
 // Required when you set Codec to the value EAC3_ATMOS.
 type Eac3AtmosSettings struct {
 
@@ -8424,7 +8815,7 @@ type ElementalInferenceConfiguration struct {
 	// A list of Elemental Inference features used in this job.
 	Features []ElementalInferenceFeature
 
-	// A list of Elemental Inference feeds used by this job.
+	// A list of Elemental Inference feeds created during this job.
 	Feeds []ElementalInferenceFeed
 
 	noSmithyDocumentSerde
@@ -8437,8 +8828,12 @@ func (v *ElementalInferenceConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ElementalInferenceConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serialize__listOfElementalInferenceFeature(s, schemas.ElementalInferenceConfiguration_Features, v.Features)
-	serialize__listOfElementalInferenceFeed(s, schemas.ElementalInferenceConfiguration_Feeds, v.Feeds)
+	if v.Features != nil {
+		serialize__listOfElementalInferenceFeature(s, schemas.ElementalInferenceConfiguration_Features, v.Features)
+	}
+	if v.Feeds != nil {
+		serialize__listOfElementalInferenceFeed(s, schemas.ElementalInferenceConfiguration_Feeds, v.Feeds)
+	}
 }
 func (v *ElementalInferenceConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ElementalInferenceConfiguration, func(s *smithy.Schema) error {
@@ -8452,10 +8847,10 @@ func (v *ElementalInferenceConfiguration) Deserialize(d smithy.ShapeDeserializer
 	})
 }
 
-// Elemental Inference Feed.
+// An AWS Elemental Inference Feed.
 type ElementalInferenceFeed struct {
 
-	// Feed ARN.
+	// The ARN of an AWS Elemental Inference Feed.
 	Arn *string
 
 	// Elemental Inference Feed management state.
@@ -8491,6 +8886,72 @@ func (v *ElementalInferenceFeed) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.FeedManagementState = ElementalInferenceFeedManagementState(ev)
 			return nil
+		}
+		return nil
+	})
+}
+
+// The source of your Elemental Inference Feed configuration.
+type ElementalInferenceFeedConfigurationSource struct {
+
+	// The ARN of an Elemental Inference Feed.
+	FeedArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ElementalInferenceFeedConfigurationSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ElementalInferenceFeedConfigurationSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ElementalInferenceFeedConfigurationSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FeedArn != nil {
+		s.WriteString(schemas.ElementalInferenceFeedConfigurationSource_FeedArn, *v.FeedArn)
+	}
+}
+func (v *ElementalInferenceFeedConfigurationSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ElementalInferenceFeedConfigurationSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ElementalInferenceFeedConfigurationSource_FeedArn:
+			v.FeedArn = new(string)
+			return d.ReadString(schemas.ElementalInferenceFeedConfigurationSource_FeedArn, v.FeedArn)
+		}
+		return nil
+	})
+}
+
+// The Elemental Inference settings used in this job.
+type ElementalInferenceSettings struct {
+
+	// Optional. The source of your Elemental Inference Feed configuration.
+	// MediaConvert will reference this configuration source when you specify job
+	// settings which use Elemental Inference.
+	FeedConfigurationSource *ElementalInferenceFeedConfigurationSource
+
+	noSmithyDocumentSerde
+}
+
+func (v *ElementalInferenceSettings) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ElementalInferenceSettings)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ElementalInferenceSettings) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FeedConfigurationSource != nil {
+		s.WriteStruct(schemas.ElementalInferenceSettings_FeedConfigurationSource)
+		v.FeedConfigurationSource.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ElementalInferenceSettings) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ElementalInferenceSettings, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ElementalInferenceSettings_FeedConfigurationSource:
+			v.FeedConfigurationSource = &ElementalInferenceFeedConfigurationSource{}
+			return v.FeedConfigurationSource.Deserialize(d)
 		}
 		return nil
 	})
@@ -9841,6 +10302,18 @@ type H264Settings struct {
 	// number of macroblock rows for interlaced pictures.
 	Slices *int32
 
+	// Optional. Specify the duration, in milliseconds, of the sliding window over
+	// which MediaConvert enforces your Peak bitrate. When you specify a Peak bitrate
+	// but omit this value, MediaConvert uses a default sliding window of 1000.
+	SlidingWindowMs *int32
+
+	// Optional. Specify an instantaneous peak bitrate ceiling, in bits/second, that
+	// MediaConvert enforces over the sliding window set by Peak bitrate window. For
+	// example, enter fifty megabits per second as 50000000. Applies in the VBR, CBR,
+	// and QVBR rate control modes. When you specify a value below Max bitrate,
+	// MediaConvert raises it to Max bitrate.
+	SlidingWindowPeakBitrate *int32
+
 	// Ignore this setting unless your input frame rate is 23.976 or 24 frames per
 	// second (fps). Enable slow PAL to create a 25 fps output. When you enable slow
 	// PAL, MediaConvert relabels the video frames to 25 fps and resamples your audio
@@ -10034,7 +10507,9 @@ func (v *H264Settings) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ParNumerator != nil {
 		s.WriteInt32(schemas.H264Settings_ParNumerator, *v.ParNumerator)
 	}
-	serialize__listOfFrameMetricType(s, schemas.H264Settings_PerFrameMetrics, v.PerFrameMetrics)
+	if v.PerFrameMetrics != nil {
+		serialize__listOfFrameMetricType(s, schemas.H264Settings_PerFrameMetrics, v.PerFrameMetrics)
+	}
 	if v.QualityTuningLevel != "" {
 		s.WriteString(schemas.H264Settings_QualityTuningLevel, string(v.QualityTuningLevel))
 	}
@@ -10060,6 +10535,12 @@ func (v *H264Settings) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Slices != nil {
 		s.WriteInt32(schemas.H264Settings_Slices, *v.Slices)
+	}
+	if v.SlidingWindowMs != nil {
+		s.WriteInt32(schemas.H264Settings_SlidingWindowMs, *v.SlidingWindowMs)
+	}
+	if v.SlidingWindowPeakBitrate != nil {
+		s.WriteInt32(schemas.H264Settings_SlidingWindowPeakBitrate, *v.SlidingWindowPeakBitrate)
 	}
 	if v.SlowPal != "" {
 		s.WriteString(schemas.H264Settings_SlowPal, string(v.SlowPal))
@@ -10289,6 +10770,12 @@ func (v *H264Settings) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.H264Settings_Slices:
 			v.Slices = new(int32)
 			return d.ReadInt32(schemas.H264Settings_Slices, v.Slices)
+		case schemas.H264Settings_SlidingWindowMs:
+			v.SlidingWindowMs = new(int32)
+			return d.ReadInt32(schemas.H264Settings_SlidingWindowMs, v.SlidingWindowMs)
+		case schemas.H264Settings_SlidingWindowPeakBitrate:
+			v.SlidingWindowPeakBitrate = new(int32)
+			return d.ReadInt32(schemas.H264Settings_SlidingWindowPeakBitrate, v.SlidingWindowPeakBitrate)
 		case schemas.H264Settings_SlowPal:
 			var ev string
 			if err := d.ReadString(schemas.H264Settings_SlowPal, &ev); err != nil {
@@ -10716,6 +11203,18 @@ type H265Settings struct {
 	// number of macroblock rows for interlaced pictures.
 	Slices *int32
 
+	// Optional. Specify the duration, in milliseconds, of the sliding window over
+	// which MediaConvert enforces your Peak bitrate. When you specify a Peak bitrate
+	// but omit this value, MediaConvert uses a default sliding window of 1000.
+	SlidingWindowMs *int32
+
+	// Optional. Specify an instantaneous peak bitrate ceiling, in bits/second, that
+	// MediaConvert enforces over the sliding window set by Peak bitrate window. For
+	// example, enter fifty megabits per second as 50000000. Applies in the VBR, CBR,
+	// and QVBR rate control modes. When you specify a value below Max bitrate,
+	// MediaConvert raises it to Max bitrate.
+	SlidingWindowPeakBitrate *int32
+
 	// Ignore this setting unless your input frame rate is 23.976 or 24 frames per
 	// second (fps). Enable slow PAL to create a 25 fps output. When you enable slow
 	// PAL, MediaConvert relabels the video frames to 25 fps and resamples your audio
@@ -10919,7 +11418,9 @@ func (v *H265Settings) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ParNumerator != nil {
 		s.WriteInt32(schemas.H265Settings_ParNumerator, *v.ParNumerator)
 	}
-	serialize__listOfFrameMetricType(s, schemas.H265Settings_PerFrameMetrics, v.PerFrameMetrics)
+	if v.PerFrameMetrics != nil {
+		serialize__listOfFrameMetricType(s, schemas.H265Settings_PerFrameMetrics, v.PerFrameMetrics)
+	}
 	if v.QualityTuningLevel != "" {
 		s.WriteString(schemas.H265Settings_QualityTuningLevel, string(v.QualityTuningLevel))
 	}
@@ -10942,6 +11443,12 @@ func (v *H265Settings) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Slices != nil {
 		s.WriteInt32(schemas.H265Settings_Slices, *v.Slices)
+	}
+	if v.SlidingWindowMs != nil {
+		s.WriteInt32(schemas.H265Settings_SlidingWindowMs, *v.SlidingWindowMs)
+	}
+	if v.SlidingWindowPeakBitrate != nil {
+		s.WriteInt32(schemas.H265Settings_SlidingWindowPeakBitrate, *v.SlidingWindowPeakBitrate)
 	}
 	if v.SlowPal != "" {
 		s.WriteString(schemas.H265Settings_SlowPal, string(v.SlowPal))
@@ -11183,6 +11690,12 @@ func (v *H265Settings) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.H265Settings_Slices:
 			v.Slices = new(int32)
 			return d.ReadInt32(schemas.H265Settings_Slices, v.Slices)
+		case schemas.H265Settings_SlidingWindowMs:
+			v.SlidingWindowMs = new(int32)
+			return d.ReadInt32(schemas.H265Settings_SlidingWindowMs, v.SlidingWindowMs)
+		case schemas.H265Settings_SlidingWindowPeakBitrate:
+			v.SlidingWindowPeakBitrate = new(int32)
+			return d.ReadInt32(schemas.H265Settings_SlidingWindowPeakBitrate, v.SlidingWindowPeakBitrate)
 		case schemas.H265Settings_SlowPal:
 			var ev string
 			if err := d.ReadString(schemas.H265Settings_SlowPal, &ev); err != nil {
@@ -11543,7 +12056,9 @@ func (v *HlsAdditionalManifest) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ManifestNameModifier != nil {
 		s.WriteString(schemas.HlsAdditionalManifest_ManifestNameModifier, *v.ManifestNameModifier)
 	}
-	serialize__listOf__stringMin1(s, schemas.HlsAdditionalManifest_SelectedOutputs, v.SelectedOutputs)
+	if v.SelectedOutputs != nil {
+		serialize__listOf__stringMin1(s, schemas.HlsAdditionalManifest_SelectedOutputs, v.SelectedOutputs)
+	}
 }
 func (v *HlsAdditionalManifest) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.HlsAdditionalManifest, func(s *smithy.Schema) error {
@@ -11956,15 +12471,21 @@ func (v *HlsGroupSettings) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *HlsGroupSettings) SerializeMembers(s smithy.ShapeSerializer) {
-	serialize__listOfHlsAdMarkers(s, schemas.HlsGroupSettings_AdMarkers, v.AdMarkers)
-	serialize__listOfHlsAdditionalManifest(s, schemas.HlsGroupSettings_AdditionalManifests, v.AdditionalManifests)
+	if v.AdMarkers != nil {
+		serialize__listOfHlsAdMarkers(s, schemas.HlsGroupSettings_AdMarkers, v.AdMarkers)
+	}
+	if v.AdditionalManifests != nil {
+		serialize__listOfHlsAdditionalManifest(s, schemas.HlsGroupSettings_AdditionalManifests, v.AdditionalManifests)
+	}
 	if v.AudioOnlyHeader != "" {
 		s.WriteString(schemas.HlsGroupSettings_AudioOnlyHeader, string(v.AudioOnlyHeader))
 	}
 	if v.BaseUrl != nil {
 		s.WriteString(schemas.HlsGroupSettings_BaseUrl, *v.BaseUrl)
 	}
-	serialize__listOfHlsCaptionLanguageMapping(s, schemas.HlsGroupSettings_CaptionLanguageMappings, v.CaptionLanguageMappings)
+	if v.CaptionLanguageMappings != nil {
+		serialize__listOfHlsCaptionLanguageMapping(s, schemas.HlsGroupSettings_CaptionLanguageMappings, v.CaptionLanguageMappings)
+	}
 	if v.CaptionLanguageSetting != "" {
 		s.WriteString(schemas.HlsGroupSettings_CaptionLanguageSetting, string(v.CaptionLanguageSetting))
 	}
@@ -12001,7 +12522,9 @@ func (v *HlsGroupSettings) SerializeMembers(s smithy.ShapeSerializer) {
 		v.ImageBasedTrickPlaySettings.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serialize__listOfHlsImageBasedTrickPlayVariant(s, schemas.HlsGroupSettings_ImageBasedTrickPlayVariants, v.ImageBasedTrickPlayVariants)
+	if v.ImageBasedTrickPlayVariants != nil {
+		serialize__listOfHlsImageBasedTrickPlayVariant(s, schemas.HlsGroupSettings_ImageBasedTrickPlayVariants, v.ImageBasedTrickPlayVariants)
+	}
 	if v.ManifestCompression != "" {
 		s.WriteString(schemas.HlsGroupSettings_ManifestCompression, string(v.ManifestCompression))
 	}
@@ -12739,7 +13262,9 @@ func (v *ImageInserter) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ImageInserter) SerializeMembers(s smithy.ShapeSerializer) {
-	serialize__listOfInsertableImage(s, schemas.ImageInserter_InsertableImages, v.InsertableImages)
+	if v.InsertableImages != nil {
+		serialize__listOfInsertableImage(s, schemas.ImageInserter_InsertableImages, v.InsertableImages)
+	}
 	if v.SdrReferenceWhiteLevel != nil {
 		s.WriteInt32(schemas.ImageInserter_SdrReferenceWhiteLevel, *v.SdrReferenceWhiteLevel)
 	}
@@ -13052,9 +13577,15 @@ func (v *Input) SerializeMembers(s smithy.ShapeSerializer) {
 		v.AdvancedInputFilterSettings.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serialize__mapOfAudioSelectorGroup(s, schemas.Input_AudioSelectorGroups, v.AudioSelectorGroups)
-	serialize__mapOfAudioSelector(s, schemas.Input_AudioSelectors, v.AudioSelectors)
-	serialize__mapOfCaptionSelector(s, schemas.Input_CaptionSelectors, v.CaptionSelectors)
+	if v.AudioSelectorGroups != nil {
+		serialize__mapOfAudioSelectorGroup(s, schemas.Input_AudioSelectorGroups, v.AudioSelectorGroups)
+	}
+	if v.AudioSelectors != nil {
+		serialize__mapOfAudioSelector(s, schemas.Input_AudioSelectors, v.AudioSelectors)
+	}
+	if v.CaptionSelectors != nil {
+		serialize__mapOfCaptionSelector(s, schemas.Input_CaptionSelectors, v.CaptionSelectors)
+	}
 	if v.Crop != nil {
 		s.WriteStruct(schemas.Input_Crop)
 		v.Crop.SerializeMembers(s)
@@ -13074,7 +13605,9 @@ func (v *Input) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DolbyVisionMetadataXml != nil {
 		s.WriteString(schemas.Input_DolbyVisionMetadataXml, *v.DolbyVisionMetadataXml)
 	}
-	serialize__mapOfDynamicAudioSelector(s, schemas.Input_DynamicAudioSelectors, v.DynamicAudioSelectors)
+	if v.DynamicAudioSelectors != nil {
+		serialize__mapOfDynamicAudioSelector(s, schemas.Input_DynamicAudioSelectors, v.DynamicAudioSelectors)
+	}
 	if v.FileInput != nil {
 		s.WriteString(schemas.Input_FileInput, *v.FileInput)
 	}
@@ -13089,11 +13622,15 @@ func (v *Input) SerializeMembers(s smithy.ShapeSerializer) {
 		v.ImageInserter.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serialize__listOfInputClipping(s, schemas.Input_InputClippings, v.InputClippings)
+	if v.InputClippings != nil {
+		serialize__listOfInputClipping(s, schemas.Input_InputClippings, v.InputClippings)
+	}
 	if v.InputScanType != "" {
 		s.WriteString(schemas.Input_InputScanType, string(v.InputScanType))
 	}
-	serialize__listOfMultiViewSettings(s, schemas.Input_MultiViewSettings, v.MultiViewSettings)
+	if v.MultiViewSettings != nil {
+		serialize__listOfMultiViewSettings(s, schemas.Input_MultiViewSettings, v.MultiViewSettings)
+	}
 	if v.Position != nil {
 		s.WriteStruct(schemas.Input_Position)
 		v.Position.SerializeMembers(s)
@@ -13105,7 +13642,9 @@ func (v *Input) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.PsiControl != "" {
 		s.WriteString(schemas.Input_PsiControl, string(v.PsiControl))
 	}
-	serialize__listOf__stringPatternS3ASSETMAPXml(s, schemas.Input_SupplementalImps, v.SupplementalImps)
+	if v.SupplementalImps != nil {
+		serialize__listOf__stringPatternS3ASSETMAPXml(s, schemas.Input_SupplementalImps, v.SupplementalImps)
+	}
 	if v.TamsSettings != nil {
 		s.WriteStruct(schemas.Input_TamsSettings)
 		v.TamsSettings.SerializeMembers(s)
@@ -13122,7 +13661,9 @@ func (v *Input) SerializeMembers(s smithy.ShapeSerializer) {
 		v.VideoGenerator.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serialize__listOfVideoOverlay(s, schemas.Input_VideoOverlays, v.VideoOverlays)
+	if v.VideoOverlays != nil {
+		serialize__listOfVideoOverlay(s, schemas.Input_VideoOverlays, v.VideoOverlays)
+	}
 	if v.VideoSelector != nil {
 		s.WriteStruct(schemas.Input_VideoSelector)
 		v.VideoSelector.SerializeMembers(s)
@@ -13647,9 +14188,15 @@ func (v *InputTemplate) SerializeMembers(s smithy.ShapeSerializer) {
 		v.AdvancedInputFilterSettings.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serialize__mapOfAudioSelectorGroup(s, schemas.InputTemplate_AudioSelectorGroups, v.AudioSelectorGroups)
-	serialize__mapOfAudioSelector(s, schemas.InputTemplate_AudioSelectors, v.AudioSelectors)
-	serialize__mapOfCaptionSelector(s, schemas.InputTemplate_CaptionSelectors, v.CaptionSelectors)
+	if v.AudioSelectorGroups != nil {
+		serialize__mapOfAudioSelectorGroup(s, schemas.InputTemplate_AudioSelectorGroups, v.AudioSelectorGroups)
+	}
+	if v.AudioSelectors != nil {
+		serialize__mapOfAudioSelector(s, schemas.InputTemplate_AudioSelectors, v.AudioSelectors)
+	}
+	if v.CaptionSelectors != nil {
+		serialize__mapOfCaptionSelector(s, schemas.InputTemplate_CaptionSelectors, v.CaptionSelectors)
+	}
 	if v.Crop != nil {
 		s.WriteStruct(schemas.InputTemplate_Crop)
 		v.Crop.SerializeMembers(s)
@@ -13664,7 +14211,9 @@ func (v *InputTemplate) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DolbyVisionMetadataXml != nil {
 		s.WriteString(schemas.InputTemplate_DolbyVisionMetadataXml, *v.DolbyVisionMetadataXml)
 	}
-	serialize__mapOfDynamicAudioSelector(s, schemas.InputTemplate_DynamicAudioSelectors, v.DynamicAudioSelectors)
+	if v.DynamicAudioSelectors != nil {
+		serialize__mapOfDynamicAudioSelector(s, schemas.InputTemplate_DynamicAudioSelectors, v.DynamicAudioSelectors)
+	}
 	if v.FilterEnable != "" {
 		s.WriteString(schemas.InputTemplate_FilterEnable, string(v.FilterEnable))
 	}
@@ -13676,11 +14225,15 @@ func (v *InputTemplate) SerializeMembers(s smithy.ShapeSerializer) {
 		v.ImageInserter.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serialize__listOfInputClipping(s, schemas.InputTemplate_InputClippings, v.InputClippings)
+	if v.InputClippings != nil {
+		serialize__listOfInputClipping(s, schemas.InputTemplate_InputClippings, v.InputClippings)
+	}
 	if v.InputScanType != "" {
 		s.WriteString(schemas.InputTemplate_InputScanType, string(v.InputScanType))
 	}
-	serialize__listOfMultiViewSettings(s, schemas.InputTemplate_MultiViewSettings, v.MultiViewSettings)
+	if v.MultiViewSettings != nil {
+		serialize__listOfMultiViewSettings(s, schemas.InputTemplate_MultiViewSettings, v.MultiViewSettings)
+	}
 	if v.Position != nil {
 		s.WriteStruct(schemas.InputTemplate_Position)
 		v.Position.SerializeMembers(s)
@@ -13698,7 +14251,9 @@ func (v *InputTemplate) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.TimecodeStart != nil {
 		s.WriteString(schemas.InputTemplate_TimecodeStart, *v.TimecodeStart)
 	}
-	serialize__listOfVideoOverlay(s, schemas.InputTemplate_VideoOverlays, v.VideoOverlays)
+	if v.VideoOverlays != nil {
+		serialize__listOfVideoOverlay(s, schemas.InputTemplate_VideoOverlays, v.VideoOverlays)
+	}
 	if v.VideoSelector != nil {
 		s.WriteStruct(schemas.InputTemplate_VideoSelector)
 		v.VideoSelector.SerializeMembers(s)
@@ -14122,6 +14677,9 @@ type Job struct {
 	// The Elemental Inference configuration used in this job.
 	ElementalInferenceConfiguration *ElementalInferenceConfiguration
 
+	// The Elemental Inference settings used in this job.
+	ElementalInferenceSettings *ElementalInferenceSettings
+
 	// Error code for the job
 	ErrorCode *int32
 
@@ -14259,13 +14817,20 @@ func (v *Job) SerializeMembers(s smithy.ShapeSerializer) {
 		v.ElementalInferenceConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.ElementalInferenceSettings != nil {
+		s.WriteStruct(schemas.Job_ElementalInferenceSettings)
+		v.ElementalInferenceSettings.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.ErrorCode != nil {
 		s.WriteInt32(schemas.Job_ErrorCode, *v.ErrorCode)
 	}
 	if v.ErrorMessage != nil {
 		s.WriteString(schemas.Job_ErrorMessage, *v.ErrorMessage)
 	}
-	serialize__listOfHopDestination(s, schemas.Job_HopDestinations, v.HopDestinations)
+	if v.HopDestinations != nil {
+		serialize__listOfHopDestination(s, schemas.Job_HopDestinations, v.HopDestinations)
+	}
 	if v.Id != nil {
 		s.WriteString(schemas.Job_Id, *v.Id)
 	}
@@ -14289,14 +14854,18 @@ func (v *Job) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Messages.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serialize__listOfOutputGroupDetail(s, schemas.Job_OutputGroupDetails, v.OutputGroupDetails)
+	if v.OutputGroupDetails != nil {
+		serialize__listOfOutputGroupDetail(s, schemas.Job_OutputGroupDetails, v.OutputGroupDetails)
+	}
 	if v.Priority != nil {
 		s.WriteInt32(schemas.Job_Priority, *v.Priority)
 	}
 	if v.Queue != nil {
 		s.WriteString(schemas.Job_Queue, *v.Queue)
 	}
-	serialize__listOfQueueTransition(s, schemas.Job_QueueTransitions, v.QueueTransitions)
+	if v.QueueTransitions != nil {
+		serialize__listOfQueueTransition(s, schemas.Job_QueueTransitions, v.QueueTransitions)
+	}
 	if v.RetryCount != nil {
 		s.WriteInt32(schemas.Job_RetryCount, *v.RetryCount)
 	}
@@ -14325,8 +14894,12 @@ func (v *Job) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Timing.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serialize__mapOf__string(s, schemas.Job_UserMetadata, v.UserMetadata)
-	serialize__listOfWarningGroup(s, schemas.Job_Warnings, v.Warnings)
+	if v.UserMetadata != nil {
+		serialize__mapOf__string(s, schemas.Job_UserMetadata, v.UserMetadata)
+	}
+	if v.Warnings != nil {
+		serialize__listOfWarningGroup(s, schemas.Job_Warnings, v.Warnings)
+	}
 }
 func (v *Job) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Job, func(s *smithy.Schema) error {
@@ -14367,6 +14940,9 @@ func (v *Job) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Job_ElementalInferenceConfiguration:
 			v.ElementalInferenceConfiguration = &ElementalInferenceConfiguration{}
 			return v.ElementalInferenceConfiguration.Deserialize(d)
+		case schemas.Job_ElementalInferenceSettings:
+			v.ElementalInferenceSettings = &ElementalInferenceSettings{}
+			return v.ElementalInferenceSettings.Deserialize(d)
 		case schemas.Job_ErrorCode:
 			v.ErrorCode = new(int32)
 			return d.ReadInt32(schemas.Job_ErrorCode, v.ErrorCode)
@@ -14526,8 +15102,12 @@ func (v *JobMessages) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *JobMessages) SerializeMembers(s smithy.ShapeSerializer) {
-	serialize__listOf__string(s, schemas.JobMessages_Info, v.Info)
-	serialize__listOf__string(s, schemas.JobMessages_Warning, v.Warning)
+	if v.Info != nil {
+		serialize__listOf__string(s, schemas.JobMessages_Info, v.Info)
+	}
+	if v.Warning != nil {
+		serialize__listOf__string(s, schemas.JobMessages_Warning, v.Warning)
+	}
 }
 func (v *JobMessages) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.JobMessages, func(s *smithy.Schema) error {
@@ -14654,7 +15234,9 @@ func (v *JobSettings) SerializeMembers(s smithy.ShapeSerializer) {
 		v.AvailBlanking.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serialize__listOfColorConversion3DLUTSetting(s, schemas.JobSettings_ColorConversion3DLUTSettings, v.ColorConversion3DLUTSettings)
+	if v.ColorConversion3DLUTSettings != nil {
+		serialize__listOfColorConversion3DLUTSetting(s, schemas.JobSettings_ColorConversion3DLUTSettings, v.ColorConversion3DLUTSettings)
+	}
 	if v.Esam != nil {
 		s.WriteStruct(schemas.JobSettings_Esam)
 		v.Esam.SerializeMembers(s)
@@ -14668,7 +15250,9 @@ func (v *JobSettings) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FollowSource != nil {
 		s.WriteInt32(schemas.JobSettings_FollowSource, *v.FollowSource)
 	}
-	serialize__listOfInput(s, schemas.JobSettings_Inputs, v.Inputs)
+	if v.Inputs != nil {
+		serialize__listOfInput(s, schemas.JobSettings_Inputs, v.Inputs)
+	}
 	if v.KantarWatermark != nil {
 		s.WriteStruct(schemas.JobSettings_KantarWatermark)
 		v.KantarWatermark.SerializeMembers(s)
@@ -14679,7 +15263,9 @@ func (v *JobSettings) SerializeMembers(s smithy.ShapeSerializer) {
 		v.MotionImageInserter.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serialize__listOfMotionImageInserter(s, schemas.JobSettings_MotionImageInserters, v.MotionImageInserters)
+	if v.MotionImageInserters != nil {
+		serialize__listOfMotionImageInserter(s, schemas.JobSettings_MotionImageInserters, v.MotionImageInserters)
+	}
 	if v.NielsenConfiguration != nil {
 		s.WriteStruct(schemas.JobSettings_NielsenConfiguration)
 		v.NielsenConfiguration.SerializeMembers(s)
@@ -14690,7 +15276,9 @@ func (v *JobSettings) SerializeMembers(s smithy.ShapeSerializer) {
 		v.NielsenNonLinearWatermark.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serialize__listOfOutputGroup(s, schemas.JobSettings_OutputGroups, v.OutputGroups)
+	if v.OutputGroups != nil {
+		serialize__listOfOutputGroup(s, schemas.JobSettings_OutputGroups, v.OutputGroups)
+	}
 	if v.TimecodeConfig != nil {
 		s.WriteStruct(schemas.JobSettings_TimecodeConfig)
 		v.TimecodeConfig.SerializeMembers(s)
@@ -14789,7 +15377,9 @@ func (v *JobsQueryFilter) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Key != "" {
 		s.WriteString(schemas.JobsQueryFilter_Key, string(v.Key))
 	}
-	serialize__listOf__stringMax100(s, schemas.JobsQueryFilter_Values, v.Values)
+	if v.Values != nil {
+		serialize__listOf__stringMax100(s, schemas.JobsQueryFilter_Values, v.Values)
+	}
 }
 func (v *JobsQueryFilter) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.JobsQueryFilter, func(s *smithy.Schema) error {
@@ -14839,6 +15429,9 @@ type JobTemplate struct {
 
 	// An optional description you create for each job template.
 	Description *string
+
+	// The Elemental Inference settings used in this job.
+	ElementalInferenceSettings *ElementalInferenceSettings
 
 	// Optional list of hop destinations.
 	HopDestinations []HopDestination
@@ -14890,7 +15483,14 @@ func (v *JobTemplate) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Description != nil {
 		s.WriteString(schemas.JobTemplate_Description, *v.Description)
 	}
-	serialize__listOfHopDestination(s, schemas.JobTemplate_HopDestinations, v.HopDestinations)
+	if v.ElementalInferenceSettings != nil {
+		s.WriteStruct(schemas.JobTemplate_ElementalInferenceSettings)
+		v.ElementalInferenceSettings.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.HopDestinations != nil {
+		serialize__listOfHopDestination(s, schemas.JobTemplate_HopDestinations, v.HopDestinations)
+	}
 	if v.LastUpdated != nil {
 		s.WriteTime(schemas.JobTemplate_LastUpdated, *v.LastUpdated)
 	}
@@ -14933,6 +15533,9 @@ func (v *JobTemplate) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.JobTemplate_Description:
 			v.Description = new(string)
 			return d.ReadString(schemas.JobTemplate_Description, v.Description)
+		case schemas.JobTemplate_ElementalInferenceSettings:
+			v.ElementalInferenceSettings = &ElementalInferenceSettings{}
+			return v.ElementalInferenceSettings.Deserialize(d)
 		case schemas.JobTemplate_HopDestinations:
 			return deserialize__listOfHopDestination(d, schemas.JobTemplate_HopDestinations, &v.HopDestinations)
 		case schemas.JobTemplate_LastUpdated:
@@ -15083,7 +15686,9 @@ func (v *JobTemplateSettings) SerializeMembers(s smithy.ShapeSerializer) {
 		v.AvailBlanking.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serialize__listOfColorConversion3DLUTSetting(s, schemas.JobTemplateSettings_ColorConversion3DLUTSettings, v.ColorConversion3DLUTSettings)
+	if v.ColorConversion3DLUTSettings != nil {
+		serialize__listOfColorConversion3DLUTSetting(s, schemas.JobTemplateSettings_ColorConversion3DLUTSettings, v.ColorConversion3DLUTSettings)
+	}
 	if v.Esam != nil {
 		s.WriteStruct(schemas.JobTemplateSettings_Esam)
 		v.Esam.SerializeMembers(s)
@@ -15097,7 +15702,9 @@ func (v *JobTemplateSettings) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FollowSource != nil {
 		s.WriteInt32(schemas.JobTemplateSettings_FollowSource, *v.FollowSource)
 	}
-	serialize__listOfInputTemplate(s, schemas.JobTemplateSettings_Inputs, v.Inputs)
+	if v.Inputs != nil {
+		serialize__listOfInputTemplate(s, schemas.JobTemplateSettings_Inputs, v.Inputs)
+	}
 	if v.KantarWatermark != nil {
 		s.WriteStruct(schemas.JobTemplateSettings_KantarWatermark)
 		v.KantarWatermark.SerializeMembers(s)
@@ -15108,7 +15715,9 @@ func (v *JobTemplateSettings) SerializeMembers(s smithy.ShapeSerializer) {
 		v.MotionImageInserter.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serialize__listOfMotionImageInserter(s, schemas.JobTemplateSettings_MotionImageInserters, v.MotionImageInserters)
+	if v.MotionImageInserters != nil {
+		serialize__listOfMotionImageInserter(s, schemas.JobTemplateSettings_MotionImageInserters, v.MotionImageInserters)
+	}
 	if v.NielsenConfiguration != nil {
 		s.WriteStruct(schemas.JobTemplateSettings_NielsenConfiguration)
 		v.NielsenConfiguration.SerializeMembers(s)
@@ -15119,7 +15728,9 @@ func (v *JobTemplateSettings) SerializeMembers(s smithy.ShapeSerializer) {
 		v.NielsenNonLinearWatermark.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serialize__listOfOutputGroup(s, schemas.JobTemplateSettings_OutputGroups, v.OutputGroups)
+	if v.OutputGroups != nil {
+		serialize__listOfOutputGroup(s, schemas.JobTemplateSettings_OutputGroups, v.OutputGroups)
+	}
 	if v.TimecodeConfig != nil {
 		s.WriteStruct(schemas.JobTemplateSettings_TimecodeConfig)
 		v.TimecodeConfig.SerializeMembers(s)
@@ -15651,7 +16262,9 @@ func (v *M2tsSettings) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AudioFramesPerPes != nil {
 		s.WriteInt32(schemas.M2tsSettings_AudioFramesPerPes, *v.AudioFramesPerPes)
 	}
-	serialize__listOf__integerMin32Max8182(s, schemas.M2tsSettings_AudioPids, v.AudioPids)
+	if v.AudioPids != nil {
+		serialize__listOf__integerMin32Max8182(s, schemas.M2tsSettings_AudioPids, v.AudioPids)
+	}
 	if v.AudioPtsOffsetDelta != nil {
 		s.WriteInt32(schemas.M2tsSettings_AudioPtsOffsetDelta, *v.AudioPtsOffsetDelta)
 	}
@@ -15674,7 +16287,9 @@ func (v *M2tsSettings) SerializeMembers(s smithy.ShapeSerializer) {
 		v.DvbSdtSettings.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serialize__listOf__integerMin32Max8182(s, schemas.M2tsSettings_DvbSubPids, v.DvbSubPids)
+	if v.DvbSubPids != nil {
+		serialize__listOf__integerMin32Max8182(s, schemas.M2tsSettings_DvbSubPids, v.DvbSubPids)
+	}
 	if v.DvbTdtSettings != nil {
 		s.WriteStruct(schemas.M2tsSettings_DvbTdtSettings)
 		v.DvbTdtSettings.SerializeMembers(s)
@@ -16113,7 +16728,9 @@ func (v *M3u8Settings) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AudioFramesPerPes != nil {
 		s.WriteInt32(schemas.M3u8Settings_AudioFramesPerPes, *v.AudioFramesPerPes)
 	}
-	serialize__listOf__integerMin32Max8182(s, schemas.M3u8Settings_AudioPids, v.AudioPids)
+	if v.AudioPids != nil {
+		serialize__listOf__integerMin32Max8182(s, schemas.M3u8Settings_AudioPids, v.AudioPids)
+	}
 	if v.AudioPtsOffsetDelta != nil {
 		s.WriteInt32(schemas.M3u8Settings_AudioPtsOffsetDelta, *v.AudioPtsOffsetDelta)
 	}
@@ -17630,6 +18247,18 @@ type Mpeg2Settings struct {
 	// automatically detects. This improves video quality and is enabled by default.
 	SceneChangeDetect Mpeg2SceneChangeDetect
 
+	// Optional. Specify the duration, in milliseconds, of the sliding window over
+	// which MediaConvert enforces your Peak bitrate. When you specify a Peak bitrate
+	// but omit this value, MediaConvert uses a default sliding window of 1000.
+	SlidingWindowMs *int32
+
+	// Optional. Specify an instantaneous peak bitrate ceiling, in bits/second, that
+	// MediaConvert enforces over the sliding window set by Peak bitrate window. For
+	// example, enter fifty megabits per second as 50000000. Applies in the VBR and CBR
+	// rate control modes. When you specify a value below Max bitrate, MediaConvert
+	// raises it to Max bitrate.
+	SlidingWindowPeakBitrate *int32
+
 	// Ignore this setting unless your input frame rate is 23.976 or 24 frames per
 	// second (fps). Enable slow PAL to create a 25 fps output. When you enable slow
 	// PAL, MediaConvert relabels the video frames to 25 fps and resamples your audio
@@ -17772,7 +18401,9 @@ func (v *Mpeg2Settings) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ParNumerator != nil {
 		s.WriteInt32(schemas.Mpeg2Settings_ParNumerator, *v.ParNumerator)
 	}
-	serialize__listOfFrameMetricType(s, schemas.Mpeg2Settings_PerFrameMetrics, v.PerFrameMetrics)
+	if v.PerFrameMetrics != nil {
+		serialize__listOfFrameMetricType(s, schemas.Mpeg2Settings_PerFrameMetrics, v.PerFrameMetrics)
+	}
 	if v.QualityTuningLevel != "" {
 		s.WriteString(schemas.Mpeg2Settings_QualityTuningLevel, string(v.QualityTuningLevel))
 	}
@@ -17784,6 +18415,12 @@ func (v *Mpeg2Settings) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.SceneChangeDetect != "" {
 		s.WriteString(schemas.Mpeg2Settings_SceneChangeDetect, string(v.SceneChangeDetect))
+	}
+	if v.SlidingWindowMs != nil {
+		s.WriteInt32(schemas.Mpeg2Settings_SlidingWindowMs, *v.SlidingWindowMs)
+	}
+	if v.SlidingWindowPeakBitrate != nil {
+		s.WriteInt32(schemas.Mpeg2Settings_SlidingWindowPeakBitrate, *v.SlidingWindowPeakBitrate)
 	}
 	if v.SlowPal != "" {
 		s.WriteString(schemas.Mpeg2Settings_SlowPal, string(v.SlowPal))
@@ -17946,6 +18583,12 @@ func (v *Mpeg2Settings) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.SceneChangeDetect = Mpeg2SceneChangeDetect(ev)
 			return nil
+		case schemas.Mpeg2Settings_SlidingWindowMs:
+			v.SlidingWindowMs = new(int32)
+			return d.ReadInt32(schemas.Mpeg2Settings_SlidingWindowMs, v.SlidingWindowMs)
+		case schemas.Mpeg2Settings_SlidingWindowPeakBitrate:
+			v.SlidingWindowPeakBitrate = new(int32)
+			return d.ReadInt32(schemas.Mpeg2Settings_SlidingWindowPeakBitrate, v.SlidingWindowPeakBitrate)
 		case schemas.Mpeg2Settings_SlowPal:
 			var ev string
 			if err := d.ReadString(schemas.Mpeg2Settings_SlowPal, &ev); err != nil {
@@ -18019,7 +18662,9 @@ func (v *MsSmoothAdditionalManifest) SerializeMembers(s smithy.ShapeSerializer) 
 	if v.ManifestNameModifier != nil {
 		s.WriteString(schemas.MsSmoothAdditionalManifest_ManifestNameModifier, *v.ManifestNameModifier)
 	}
-	serialize__listOf__stringMin1(s, schemas.MsSmoothAdditionalManifest_SelectedOutputs, v.SelectedOutputs)
+	if v.SelectedOutputs != nil {
+		serialize__listOf__stringMin1(s, schemas.MsSmoothAdditionalManifest_SelectedOutputs, v.SelectedOutputs)
+	}
 }
 func (v *MsSmoothAdditionalManifest) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.MsSmoothAdditionalManifest, func(s *smithy.Schema) error {
@@ -18124,7 +18769,9 @@ func (v *MsSmoothGroupSettings) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *MsSmoothGroupSettings) SerializeMembers(s smithy.ShapeSerializer) {
-	serialize__listOfMsSmoothAdditionalManifest(s, schemas.MsSmoothGroupSettings_AdditionalManifests, v.AdditionalManifests)
+	if v.AdditionalManifests != nil {
+		serialize__listOfMsSmoothAdditionalManifest(s, schemas.MsSmoothGroupSettings_AdditionalManifests, v.AdditionalManifests)
+	}
 	if v.AudioDeduplication != "" {
 		s.WriteString(schemas.MsSmoothGroupSettings_AudioDeduplication, string(v.AudioDeduplication))
 	}
@@ -18702,10 +19349,13 @@ func (v *NielsenNonLinearWatermarkSettings) Deserialize(d smithy.ShapeDeserializ
 }
 
 // Enable the Noise reducer feature to remove noise from your video output if
-// necessary. Enable or disable this feature for each output individually. This
-// setting is disabled by default. When you enable Noise reducer, you must also
-// select a value for Noise reducer filter. For AVC outputs, when you include Noise
-// reducer, you cannot include the Bandwidth reduction filter.
+// necessary. Enable or disable this feature for each output individually. When you
+// enable Noise reducer, you must also select a value for Noise reducer filter.
+// Note that MediaConvert applies the Perceptual filter at Strength 1 by default to
+// AVC, HEVC, AV1, MPEG-2, VP8, and VP9 outputs, whether or not you enable Noise
+// reducer. To turn that off, enable Noise reducer and set Noise reducer filter to
+// None. For AVC outputs, when you include Noise reducer, you cannot include the
+// Bandwidth reduction filter.
 type NoiseReducer struct {
 
 	// Use Noise reducer filter to select one of the following spatial image filtering
@@ -18713,7 +19363,13 @@ type NoiseReducer struct {
 	// preserves edges while reducing noise. * Mean (softest), Gaussian, Lanczos, and
 	// Sharpen (sharpest) do convolution filtering. * Conserve does min/max noise
 	// reduction. * Spatial does frequency-domain filtering based on JND principles. *
-	// Temporal optimizes video quality for complex motion.
+	// Temporal optimizes video quality for complex motion. * Perceptual exploits
+	// perceptual masking, avoiding encoding bits spent on imperceptible detail. * None
+	// disables noise reduction, including the perceptual filter that MediaConvert
+	// otherwise applies by default for AVC, HEVC, AV1, MPEG-2, VP8, and VP9 outputs.
+	// MediaConvert doesn't apply that default to mezzanine and archival outputs
+	// (AVC-Intra, XAVC, Apple ProRes, VC3, Uncompressed), to frame capture outputs, or
+	// to outputs that use Dolby Vision, which doesn't support any noise reducer.
 	Filter NoiseReducerFilter
 
 	// Settings for a noise reducer filter
@@ -19067,8 +19723,12 @@ func (v *Output) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Output) SerializeMembers(s smithy.ShapeSerializer) {
-	serialize__listOfAudioDescription(s, schemas.Output_AudioDescriptions, v.AudioDescriptions)
-	serialize__listOfCaptionDescription(s, schemas.Output_CaptionDescriptions, v.CaptionDescriptions)
+	if v.AudioDescriptions != nil {
+		serialize__listOfAudioDescription(s, schemas.Output_AudioDescriptions, v.AudioDescriptions)
+	}
+	if v.CaptionDescriptions != nil {
+		serialize__listOfCaptionDescription(s, schemas.Output_CaptionDescriptions, v.CaptionDescriptions)
+	}
 	if v.ContainerSettings != nil {
 		s.WriteStruct(schemas.Output_ContainerSettings)
 		v.ContainerSettings.SerializeMembers(s)
@@ -19146,8 +19806,12 @@ func (v *OutputChannelMapping) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *OutputChannelMapping) SerializeMembers(s smithy.ShapeSerializer) {
-	serialize__listOf__integerMinNegative60Max6(s, schemas.OutputChannelMapping_InputChannels, v.InputChannels)
-	serialize__listOf__doubleMinNegative60Max6(s, schemas.OutputChannelMapping_InputChannelsFineTune, v.InputChannelsFineTune)
+	if v.InputChannels != nil {
+		serialize__listOf__integerMinNegative60Max6(s, schemas.OutputChannelMapping_InputChannels, v.InputChannels)
+	}
+	if v.InputChannelsFineTune != nil {
+		serialize__listOf__doubleMinNegative60Max6(s, schemas.OutputChannelMapping_InputChannelsFineTune, v.InputChannelsFineTune)
+	}
 }
 func (v *OutputChannelMapping) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.OutputChannelMapping, func(s *smithy.Schema) error {
@@ -19251,7 +19915,9 @@ func (v *OutputGroup) SerializeMembers(s smithy.ShapeSerializer) {
 		v.OutputGroupSettings.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serialize__listOfOutput(s, schemas.OutputGroup_Outputs, v.Outputs)
+	if v.Outputs != nil {
+		serialize__listOfOutput(s, schemas.OutputGroup_Outputs, v.Outputs)
+	}
 }
 func (v *OutputGroup) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.OutputGroup, func(s *smithy.Schema) error {
@@ -19291,7 +19957,9 @@ func (v *OutputGroupDetail) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *OutputGroupDetail) SerializeMembers(s smithy.ShapeSerializer) {
-	serialize__listOfOutputDetail(s, schemas.OutputGroupDetail_OutputDetails, v.OutputDetails)
+	if v.OutputDetails != nil {
+		serialize__listOfOutputDetail(s, schemas.OutputGroupDetail_OutputDetails, v.OutputDetails)
+	}
 }
 func (v *OutputGroupDetail) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.OutputGroupDetail, func(s *smithy.Schema) error {
@@ -19385,7 +20053,9 @@ func (v *OutputGroupSettings) SerializeMembers(s smithy.ShapeSerializer) {
 		v.MsSmoothGroupSettings.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serialize__listOfFrameMetricType(s, schemas.OutputGroupSettings_PerFrameMetrics, v.PerFrameMetrics)
+	if v.PerFrameMetrics != nil {
+		serialize__listOfFrameMetricType(s, schemas.OutputGroupSettings_PerFrameMetrics, v.PerFrameMetrics)
+	}
 	if v.Type != "" {
 		s.WriteString(schemas.OutputGroupSettings_Type, string(v.Type))
 	}
@@ -19796,8 +20466,12 @@ func (v *PresetSettings) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *PresetSettings) SerializeMembers(s smithy.ShapeSerializer) {
-	serialize__listOfAudioDescription(s, schemas.PresetSettings_AudioDescriptions, v.AudioDescriptions)
-	serialize__listOfCaptionDescriptionPreset(s, schemas.PresetSettings_CaptionDescriptions, v.CaptionDescriptions)
+	if v.AudioDescriptions != nil {
+		serialize__listOfAudioDescription(s, schemas.PresetSettings_AudioDescriptions, v.AudioDescriptions)
+	}
+	if v.CaptionDescriptions != nil {
+		serialize__listOfCaptionDescriptionPreset(s, schemas.PresetSettings_CaptionDescriptions, v.CaptionDescriptions)
+	}
 	if v.ContainerSettings != nil {
 		s.WriteStruct(schemas.PresetSettings_ContainerSettings)
 		v.ContainerSettings.SerializeMembers(s)
@@ -19892,7 +20566,9 @@ func (v *ProbeResult) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Metadata.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serialize__listOfTrackMapping(s, schemas.ProbeResult_TrackMappings, v.TrackMappings)
+	if v.TrackMappings != nil {
+		serialize__listOfTrackMapping(s, schemas.ProbeResult_TrackMappings, v.TrackMappings)
+	}
 }
 func (v *ProbeResult) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ProbeResult, func(s *smithy.Schema) error {
@@ -20090,7 +20766,9 @@ func (v *ProresSettings) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ParNumerator != nil {
 		s.WriteInt32(schemas.ProresSettings_ParNumerator, *v.ParNumerator)
 	}
-	serialize__listOfFrameMetricType(s, schemas.ProresSettings_PerFrameMetrics, v.PerFrameMetrics)
+	if v.PerFrameMetrics != nil {
+		serialize__listOfFrameMetricType(s, schemas.ProresSettings_PerFrameMetrics, v.PerFrameMetrics)
+	}
 	if v.ScanTypeConversionMode != "" {
 		s.WriteString(schemas.ProresSettings_ScanTypeConversionMode, string(v.ScanTypeConversionMode))
 	}
@@ -20291,7 +20969,9 @@ func (v *Queue) SerializeMembers(s smithy.ShapeSerializer) {
 		v.ReservationPlan.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serialize__listOfServiceOverride(s, schemas.Queue_ServiceOverrides, v.ServiceOverrides)
+	if v.ServiceOverrides != nil {
+		serialize__listOfServiceOverride(s, schemas.Queue_ServiceOverrides, v.ServiceOverrides)
+	}
 	if v.Status != "" {
 		s.WriteString(schemas.Queue_Status, string(v.Status))
 	}
@@ -20768,7 +21448,9 @@ func (v *ResourceTags) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Arn != nil {
 		s.WriteString(schemas.ResourceTags_Arn, *v.Arn)
 	}
-	serialize__mapOf__string(s, schemas.ResourceTags_Tags, v.Tags)
+	if v.Tags != nil {
+		serialize__mapOf__string(s, schemas.ResourceTags_Tags, v.Tags)
+	}
 }
 func (v *ResourceTags) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ResourceTags, func(s *smithy.Schema) error {
@@ -21112,7 +21794,9 @@ func (v *SpekeKeyProvider) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ResourceId != nil {
 		s.WriteString(schemas.SpekeKeyProvider_ResourceId, *v.ResourceId)
 	}
-	serialize__listOf__stringPattern09aFAF809aFAF409aFAF409aFAF409aFAF12(s, schemas.SpekeKeyProvider_SystemIds, v.SystemIds)
+	if v.SystemIds != nil {
+		serialize__listOf__stringPattern09aFAF809aFAF409aFAF409aFAF409aFAF12(s, schemas.SpekeKeyProvider_SystemIds, v.SystemIds)
+	}
 	if v.Url != nil {
 		s.WriteString(schemas.SpekeKeyProvider_Url, *v.Url)
 	}
@@ -21188,13 +21872,17 @@ func (v *SpekeKeyProviderCmaf) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CertificateArn != nil {
 		s.WriteString(schemas.SpekeKeyProviderCmaf_CertificateArn, *v.CertificateArn)
 	}
-	serialize__listOf__stringMin36Max36Pattern09aFAF809aFAF409aFAF409aFAF409aFAF12(s, schemas.SpekeKeyProviderCmaf_DashSignaledSystemIds, v.DashSignaledSystemIds)
+	if v.DashSignaledSystemIds != nil {
+		serialize__listOf__stringMin36Max36Pattern09aFAF809aFAF409aFAF409aFAF409aFAF12(s, schemas.SpekeKeyProviderCmaf_DashSignaledSystemIds, v.DashSignaledSystemIds)
+	}
 	if v.EncryptionContractConfiguration != nil {
 		s.WriteStruct(schemas.SpekeKeyProviderCmaf_EncryptionContractConfiguration)
 		v.EncryptionContractConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serialize__listOf__stringMin36Max36Pattern09aFAF809aFAF409aFAF409aFAF409aFAF12(s, schemas.SpekeKeyProviderCmaf_HlsSignaledSystemIds, v.HlsSignaledSystemIds)
+	if v.HlsSignaledSystemIds != nil {
+		serialize__listOf__stringMin36Max36Pattern09aFAF809aFAF409aFAF409aFAF409aFAF12(s, schemas.SpekeKeyProviderCmaf_HlsSignaledSystemIds, v.HlsSignaledSystemIds)
+	}
 	if v.ResourceId != nil {
 		s.WriteString(schemas.SpekeKeyProviderCmaf_ResourceId, *v.ResourceId)
 	}
@@ -21362,7 +22050,9 @@ func (v *TeletextDestinationSettings) SerializeMembers(s smithy.ShapeSerializer)
 	if v.PageNumber != nil {
 		s.WriteString(schemas.TeletextDestinationSettings_PageNumber, *v.PageNumber)
 	}
-	serialize__listOfTeletextPageType(s, schemas.TeletextDestinationSettings_PageTypes, v.PageTypes)
+	if v.PageTypes != nil {
+		serialize__listOfTeletextPageType(s, schemas.TeletextDestinationSettings_PageTypes, v.PageTypes)
+	}
 }
 func (v *TeletextDestinationSettings) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TeletextDestinationSettings, func(s *smithy.Schema) error {
@@ -21574,7 +22264,9 @@ func (v *TimedMetadataInsertion) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TimedMetadataInsertion) SerializeMembers(s smithy.ShapeSerializer) {
-	serialize__listOfId3Insertion(s, schemas.TimedMetadataInsertion_Id3Insertions, v.Id3Insertions)
+	if v.Id3Insertions != nil {
+		serialize__listOfId3Insertion(s, schemas.TimedMetadataInsertion_Id3Insertions, v.Id3Insertions)
+	}
 }
 func (v *TimedMetadataInsertion) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TimedMetadataInsertion, func(s *smithy.Schema) error {
@@ -21757,9 +22449,15 @@ func (v *TrackMapping) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TrackMapping) SerializeMembers(s smithy.ShapeSerializer) {
-	serialize__listOf__integer(s, schemas.TrackMapping_AudioTrackIndexes, v.AudioTrackIndexes)
-	serialize__listOf__integer(s, schemas.TrackMapping_DataTrackIndexes, v.DataTrackIndexes)
-	serialize__listOf__integer(s, schemas.TrackMapping_VideoTrackIndexes, v.VideoTrackIndexes)
+	if v.AudioTrackIndexes != nil {
+		serialize__listOf__integer(s, schemas.TrackMapping_AudioTrackIndexes, v.AudioTrackIndexes)
+	}
+	if v.DataTrackIndexes != nil {
+		serialize__listOf__integer(s, schemas.TrackMapping_DataTrackIndexes, v.DataTrackIndexes)
+	}
+	if v.VideoTrackIndexes != nil {
+		serialize__listOf__integer(s, schemas.TrackMapping_VideoTrackIndexes, v.VideoTrackIndexes)
+	}
 }
 func (v *TrackMapping) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TrackMapping, func(s *smithy.Schema) error {
@@ -22616,6 +23314,12 @@ type VideoDescription struct {
 	// by default when Timecode insertion or Timecode track is enabled.
 	DropFrameTimecode DropFrameTimecode
 
+	// Dynamic Multiview settings. Encodes this video output so that a downstream
+	// packager can combine it with other outputs in a Dynamic Multiview presentation,
+	// or replace parts of it. Available for H.264 and H.265 outputs. Enabling Dynamic
+	// Multiview reduces compression efficiency.
+	DynamicMultiviewSettings *DynamicMultiviewSettings
+
 	// Applies only if you set AFD Signaling to Fixed. Use Fixed to specify a four-bit
 	// AFD value which the service will write on all frames of this video output.
 	FixedAfd *int32
@@ -22720,6 +23424,11 @@ func (v *VideoDescription) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DropFrameTimecode != "" {
 		s.WriteString(schemas.VideoDescription_DropFrameTimecode, string(v.DropFrameTimecode))
 	}
+	if v.DynamicMultiviewSettings != nil {
+		s.WriteStruct(schemas.VideoDescription_DynamicMultiviewSettings)
+		v.DynamicMultiviewSettings.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.FixedAfd != nil {
 		s.WriteInt32(schemas.VideoDescription_FixedAfd, *v.FixedAfd)
 	}
@@ -22799,6 +23508,9 @@ func (v *VideoDescription) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.DropFrameTimecode = DropFrameTimecode(ev)
 			return nil
+		case schemas.VideoDescription_DynamicMultiviewSettings:
+			v.DynamicMultiviewSettings = &DynamicMultiviewSettings{}
+			return v.DynamicMultiviewSettings.Deserialize(d)
 		case schemas.VideoDescription_FixedAfd:
 			v.FixedAfd = new(int32)
 			return d.ReadInt32(schemas.VideoDescription_FixedAfd, v.FixedAfd)
@@ -22977,7 +23689,9 @@ func (v *VideoOverlay) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.StartTimecode != nil {
 		s.WriteString(schemas.VideoOverlay_StartTimecode, *v.StartTimecode)
 	}
-	serialize__listOfVideoOverlayTransition(s, schemas.VideoOverlay_Transitions, v.Transitions)
+	if v.Transitions != nil {
+		serialize__listOfVideoOverlayTransition(s, schemas.VideoOverlay_Transitions, v.Transitions)
+	}
 }
 func (v *VideoOverlay) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.VideoOverlay, func(s *smithy.Schema) error {
@@ -23160,11 +23874,15 @@ func (v *VideoOverlayInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *VideoOverlayInput) SerializeMembers(s smithy.ShapeSerializer) {
-	serialize__mapOfAudioSelector(s, schemas.VideoOverlayInput_AudioSelectors, v.AudioSelectors)
+	if v.AudioSelectors != nil {
+		serialize__mapOfAudioSelector(s, schemas.VideoOverlayInput_AudioSelectors, v.AudioSelectors)
+	}
 	if v.FileInput != nil {
 		s.WriteString(schemas.VideoOverlayInput_FileInput, *v.FileInput)
 	}
-	serialize__listOfVideoOverlayInputClipping(s, schemas.VideoOverlayInput_InputClippings, v.InputClippings)
+	if v.InputClippings != nil {
+		serialize__listOfVideoOverlayInputClipping(s, schemas.VideoOverlayInput_InputClippings, v.InputClippings)
+	}
 	if v.TimecodeSource != "" {
 		s.WriteString(schemas.VideoOverlayInput_TimecodeSource, string(v.TimecodeSource))
 	}
@@ -23934,7 +24652,9 @@ func (v *VideoSelector) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SelectorType != "" {
 		s.WriteString(schemas.VideoSelector_SelectorType, string(v.SelectorType))
 	}
-	serialize__listOf__integerMin1Max2147483647(s, schemas.VideoSelector_Streams, v.Streams)
+	if v.Streams != nil {
+		serialize__listOf__integerMin1Max2147483647(s, schemas.VideoSelector_Streams, v.Streams)
+	}
 }
 func (v *VideoSelector) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.VideoSelector, func(s *smithy.Schema) error {
@@ -25362,7 +26082,9 @@ func (v *XavcSettings) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FramerateNumerator != nil {
 		s.WriteInt32(schemas.XavcSettings_FramerateNumerator, *v.FramerateNumerator)
 	}
-	serialize__listOfFrameMetricType(s, schemas.XavcSettings_PerFrameMetrics, v.PerFrameMetrics)
+	if v.PerFrameMetrics != nil {
+		serialize__listOfFrameMetricType(s, schemas.XavcSettings_PerFrameMetrics, v.PerFrameMetrics)
+	}
 	if v.Profile != "" {
 		s.WriteString(schemas.XavcSettings_Profile, string(v.Profile))
 	}

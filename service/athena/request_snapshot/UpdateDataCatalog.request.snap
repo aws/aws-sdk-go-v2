@@ -1,6 +1,5 @@
-POST /
+PATCH /data-catalogs/__Name__
 
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.UpdateDataCatalog
+Content-Type: application/json
 
-{"Description":"__Description__","Name":"__Name__","Parameters":{"key0":"__Value__"},"Type":"LAMBDA"}
+{"Description":"__Description__","Parameters":{"key0":"__Value__"},"Type":"LAMBDA"}

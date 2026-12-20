@@ -216,12 +216,16 @@ func TestCheckRequestSnapshot_CreateCentralizationRuleForOrganization(t *testing
 				},
 				Scope: ptr.String("__Scope__"),
 				SourceLogsConfiguration: &types.SourceLogsConfiguration{
-					LogGroupSelectionCriteria:   ptr.String("__LogGroupSelectionCriteria__"),
-					DataSourceSelectionCriteria: ptr.String("__DataSourceSelectionCriteria__"),
-					EncryptedLogGroupStrategy:   types.EncryptedLogGroupStrategy("ALLOW"),
+					LogGroupSelectionCriteria:    ptr.String("__LogGroupSelectionCriteria__"),
+					DataSourceSelectionCriteria:  ptr.String("__DataSourceSelectionCriteria__"),
+					EncryptedLogGroupStrategy:    types.EncryptedLogGroupStrategy("ALLOW"),
+					CentralizeWithDataProtection: types.CentralizeWithDataProtection("ENABLED"),
 				},
 				SourceMetricsConfiguration: &types.SourceMetricsConfiguration{
 					MetricsSelectionCriteria: ptr.String("__MetricsSelectionCriteria__"),
+				},
+				SourceProfilesConfiguration: &types.SourceProfilesConfiguration{
+					ProfilesSelectionCriteria: ptr.String("__ProfilesSelectionCriteria__"),
 				},
 				SourceContextGraphConfiguration: &types.SourceContextGraphConfiguration{},
 			},
@@ -246,9 +250,15 @@ func TestCheckRequestSnapshot_CreateCentralizationRuleForOrganization(t *testing
 						DestinationRoleArn:            ptr.String("__DestinationRoleArn__"),
 						TagConflictResolutionStrategy: types.TagConflictResolutionStrategy("IN_SYNC"),
 					},
+					LogGroupDeletionProtection: types.DeletionProtection("ENABLED"),
 				},
 				DestinationMetricsConfiguration: &types.DestinationMetricsConfiguration{
 					BackupConfiguration: &types.MetricsBackupConfiguration{
+						Region: ptr.String("__Region__"),
+					},
+				},
+				DestinationProfilesConfiguration: &types.DestinationProfilesConfiguration{
+					BackupConfiguration: &types.ProfilesBackupConfiguration{
 						Region: ptr.String("__Region__"),
 					},
 				},
@@ -277,6 +287,44 @@ func TestCheckRequestSnapshot_CreateCentralizationRuleForOrganization(t *testing
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateCentralizationRuleForOrganization"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateConnector(t *testing.T) {
+	input := &CreateConnectorInput{
+		ConnectorConfiguration: &types.ConnectorConfigurationMemberAzure{
+			Value: types.AzureConnectorConfiguration{
+				TenantIdentifier: ptr.String("__TenantIdentifier__"),
+				ClientIdentifier: ptr.String("__ClientIdentifier__"),
+			},
+		},
+		RoleArn: ptr.String("__RoleArn__"),
+		Name:    ptr.String("__Name__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateConnector(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateConnector"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -396,6 +444,22 @@ func TestCheckRequestSnapshot_CreateTelemetryRule(t *testing.T) {
 					LogFormat:              ptr.String("__LogFormat__"),
 					TrafficType:            ptr.String("__TrafficType__"),
 					MaxAggregationInterval: ptr.Int32(1),
+					TagFieldSpecifications: []types.VPCFlowLogTagFieldSpecification{
+						{
+							ResourceType: types.VPCFlowLogTagFieldResourceType("network-interface"),
+							TagKeys: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							ResourceType: types.VPCFlowLogTagFieldResourceType("network-interface"),
+							TagKeys: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
 				},
 				CloudtrailParameters: &types.CloudtrailParameters{
 					AdvancedEventSelectors: []types.AdvancedEventSelector{
@@ -658,6 +722,22 @@ func TestCheckRequestSnapshot_CreateTelemetryRuleForOrganization(t *testing.T) {
 					LogFormat:              ptr.String("__LogFormat__"),
 					TrafficType:            ptr.String("__TrafficType__"),
 					MaxAggregationInterval: ptr.Int32(1),
+					TagFieldSpecifications: []types.VPCFlowLogTagFieldSpecification{
+						{
+							ResourceType: types.VPCFlowLogTagFieldResourceType("network-interface"),
+							TagKeys: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							ResourceType: types.VPCFlowLogTagFieldResourceType("network-interface"),
+							TagKeys: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
 				},
 				CloudtrailParameters: &types.CloudtrailParameters{
 					AdvancedEventSelectors: []types.AdvancedEventSelector{
@@ -929,6 +1009,33 @@ func TestCheckRequestSnapshot_DeleteCentralizationRuleForOrganization(t *testing
 	}
 }
 
+func TestCheckRequestSnapshot_DeleteConnector(t *testing.T) {
+	input := &DeleteConnectorInput{
+		ConnectorIdentifier: ptr.String("__ConnectorIdentifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteConnector(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteConnector"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DeleteDatasetIntegration(t *testing.T) {
 	input := &DeleteDatasetIntegrationInput{
 		Arn: ptr.String("__Arn__"),
@@ -1087,6 +1194,88 @@ func TestCheckRequestSnapshot_GetCentralizationRuleForOrganization(t *testing.T)
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetCentralizationRuleForOrganization"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetConnector(t *testing.T) {
+	input := &GetConnectorInput{
+		ConnectorIdentifier: ptr.String("__ConnectorIdentifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetConnector(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetConnector"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetConnectorTelemetryManifest(t *testing.T) {
+	input := &GetConnectorTelemetryManifestInput{
+		ConnectorIdentifier: ptr.String("__ConnectorIdentifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetConnectorTelemetryManifest(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetConnectorTelemetryManifest"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetConnectorTelemetrySetup(t *testing.T) {
+	input := &GetConnectorTelemetrySetupInput{
+		ConnectorIdentifier: ptr.String("__ConnectorIdentifier__"),
+		Format:              types.SetupFormat("BICEP"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetConnectorTelemetrySetup(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetConnectorTelemetrySetup"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1301,6 +1490,33 @@ func TestCheckRequestSnapshot_GetTelemetryRuleForOrganization(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetThirdPartyTelemetryEnrichment(t *testing.T) {
+	input := &GetThirdPartyTelemetryEnrichmentInput{
+		TelemetryEnrichmentIdentifier: ptr.String("__TelemetryEnrichmentIdentifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetThirdPartyTelemetryEnrichment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetThirdPartyTelemetryEnrichment"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ListCentralizationRulesForOrganization(t *testing.T) {
 	input := &ListCentralizationRulesForOrganizationInput{
 		RuleNamePrefix: ptr.String("__RuleNamePrefix__"),
@@ -1331,6 +1547,34 @@ func TestCheckRequestSnapshot_ListCentralizationRulesForOrganization(t *testing.
 	}
 }
 
+func TestCheckRequestSnapshot_ListConnectors(t *testing.T) {
+	input := &ListConnectorsInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListConnectors(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListConnectors"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ListDatasetIntegrations(t *testing.T) {
 	input := &ListDatasetIntegrationsInput{
 		MaxResults: ptr.Int32(1),
@@ -1355,6 +1599,42 @@ func TestCheckRequestSnapshot_ListDatasetIntegrations(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListDatasetIntegrations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListResourcesByConnector(t *testing.T) {
+	input := &ListResourcesByConnectorInput{
+		ConnectorIdentifier: ptr.String("__ConnectorIdentifier__"),
+		Selector: &types.ConnectorQueryMemberAzure{
+			Value: &types.AzureConnectorQueryMemberManagementGroups{
+				Value: types.AzureManagementGroupsQuery{
+					ParentManagementGroupId: ptr.String("__ParentManagementGroupId__"),
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListResourcesByConnector(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListResourcesByConnector"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1590,6 +1870,208 @@ func TestCheckRequestSnapshot_ListTelemetryRulesForOrganization(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ListThirdPartyTelemetryEnrichments(t *testing.T) {
+	input := &ListThirdPartyTelemetryEnrichmentsInput{
+		Status:          types.ThirdPartyTelemetryEnrichmentStatus("Initializing"),
+		TelemetrySource: types.ThirdPartyTelemetrySource("Azure"),
+		MaxResults:      ptr.Int32(1),
+		NextToken:       ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListThirdPartyTelemetryEnrichments(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListThirdPartyTelemetryEnrichments"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_PutConnectorTelemetryManifest(t *testing.T) {
+	input := &PutConnectorTelemetryManifestInput{
+		ConnectorIdentifier: ptr.String("__ConnectorIdentifier__"),
+		Manifest: &types.TelemetryManifest{
+			Source: &types.TelemetryManifestSourceMemberAzure{
+				Value: []types.AzureScopeItem{
+					{
+						TelemetryTypes: []types.AzureTelemetryType{
+							types.AzureTelemetryType("ResourceLogs"),
+							types.AzureTelemetryType("ResourceLogs"),
+						},
+						Scope: &types.AzureScope{
+							Subscriptions: &types.AzureSubscriptionScopeMemberAll{
+								Value: types.AllSubscriptions{},
+							},
+							Regions: []string{
+								"__Member__",
+								"__Member__",
+							},
+							ResourceTypes: []string{
+								"__Member__",
+								"__Member__",
+							},
+							TagFilters: []types.TagFilter{
+								{
+									Key: ptr.String("__Key__"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								{
+									Key: ptr.String("__Key__"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							Resources: []types.AzureResourceIdScope{
+								{
+									Region: ptr.String("__Region__"),
+									ResourceIds: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								{
+									Region: ptr.String("__Region__"),
+									ResourceIds: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+					},
+					{
+						TelemetryTypes: []types.AzureTelemetryType{
+							types.AzureTelemetryType("ResourceLogs"),
+							types.AzureTelemetryType("ResourceLogs"),
+						},
+						Scope: &types.AzureScope{
+							Subscriptions: &types.AzureSubscriptionScopeMemberAll{
+								Value: types.AllSubscriptions{},
+							},
+							Regions: []string{
+								"__Member__",
+								"__Member__",
+							},
+							ResourceTypes: []string{
+								"__Member__",
+								"__Member__",
+							},
+							TagFilters: []types.TagFilter{
+								{
+									Key: ptr.String("__Key__"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								{
+									Key: ptr.String("__Key__"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							Resources: []types.AzureResourceIdScope{
+								{
+									Region: ptr.String("__Region__"),
+									ResourceIds: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								{
+									Region: ptr.String("__Region__"),
+									ResourceIds: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+			Infrastructure: &types.TelemetryManifestInfrastructureMemberAzure{
+				Value: types.AzureInfrastructure{
+					SubscriptionId: ptr.String("__SubscriptionId__"),
+					EventHubs: []types.AzureEventHubConfiguration{
+						{
+							Tier:           types.AzureEventHubTier("Standard"),
+							PartitionCount: ptr.Int32(1),
+						},
+						{
+							Tier:           types.AzureEventHubTier("Standard"),
+							PartitionCount: ptr.Int32(1),
+						},
+					},
+					FlowLogs: &types.AzureFlowLogsInfrastructureMemberCustomerManaged{
+						Value: types.AzureCustomerManagedFlowLogs{
+							StorageAccounts: []types.AzureFlowLogStorageAccountScope{
+								{
+									Region: ptr.String("__Region__"),
+									StorageAccountIds: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								{
+									Region: ptr.String("__Region__"),
+									StorageAccountIds: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		ExpectedVersion: ptr.Int64(1),
+		ClientToken:     ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutConnectorTelemetryManifest(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutConnectorTelemetryManifest"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_StartTelemetryEnrichment(t *testing.T) {
 	input := &StartTelemetryEnrichmentInput{}
 	body := &bytes.Buffer{}
@@ -1677,6 +2159,68 @@ func TestCheckRequestSnapshot_StartTelemetryEvaluationForOrganization(t *testing
 	}
 }
 
+func TestCheckRequestSnapshot_StartTelemetryPipelineRefresh(t *testing.T) {
+	input := &StartTelemetryPipelineRefreshInput{
+		PipelineIdentifier: ptr.String("__PipelineIdentifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.StartTelemetryPipelineRefresh(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StartTelemetryPipelineRefresh"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_StartThirdPartyTelemetryEnrichment(t *testing.T) {
+	input := &StartThirdPartyTelemetryEnrichmentInput{
+		Name: ptr.String("__Name__"),
+		TelemetrySourceConfiguration: &types.TelemetrySourceConfigurationInputMemberAzure{
+			Value: types.AzureTelemetrySourceConfigurationInput{
+				AwsConfigConnectorArn: ptr.String("__AwsConfigConnectorArn__"),
+			},
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.StartThirdPartyTelemetryEnrichment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StartThirdPartyTelemetryEnrichment"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_StopTelemetryEnrichment(t *testing.T) {
 	input := &StopTelemetryEnrichmentInput{}
 	body := &bytes.Buffer{}
@@ -1748,6 +2292,33 @@ func TestCheckRequestSnapshot_StopTelemetryEvaluationForOrganization(t *testing.
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StopTelemetryEvaluationForOrganization"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_StopThirdPartyTelemetryEnrichment(t *testing.T) {
+	input := &StopThirdPartyTelemetryEnrichmentInput{
+		TelemetryEnrichmentIdentifier: ptr.String("__TelemetryEnrichmentIdentifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.StopThirdPartyTelemetryEnrichment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StopThirdPartyTelemetryEnrichment"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1864,12 +2435,16 @@ func TestCheckRequestSnapshot_UpdateCentralizationRuleForOrganization(t *testing
 				},
 				Scope: ptr.String("__Scope__"),
 				SourceLogsConfiguration: &types.SourceLogsConfiguration{
-					LogGroupSelectionCriteria:   ptr.String("__LogGroupSelectionCriteria__"),
-					DataSourceSelectionCriteria: ptr.String("__DataSourceSelectionCriteria__"),
-					EncryptedLogGroupStrategy:   types.EncryptedLogGroupStrategy("ALLOW"),
+					LogGroupSelectionCriteria:    ptr.String("__LogGroupSelectionCriteria__"),
+					DataSourceSelectionCriteria:  ptr.String("__DataSourceSelectionCriteria__"),
+					EncryptedLogGroupStrategy:    types.EncryptedLogGroupStrategy("ALLOW"),
+					CentralizeWithDataProtection: types.CentralizeWithDataProtection("ENABLED"),
 				},
 				SourceMetricsConfiguration: &types.SourceMetricsConfiguration{
 					MetricsSelectionCriteria: ptr.String("__MetricsSelectionCriteria__"),
+				},
+				SourceProfilesConfiguration: &types.SourceProfilesConfiguration{
+					ProfilesSelectionCriteria: ptr.String("__ProfilesSelectionCriteria__"),
 				},
 				SourceContextGraphConfiguration: &types.SourceContextGraphConfiguration{},
 			},
@@ -1894,9 +2469,15 @@ func TestCheckRequestSnapshot_UpdateCentralizationRuleForOrganization(t *testing
 						DestinationRoleArn:            ptr.String("__DestinationRoleArn__"),
 						TagConflictResolutionStrategy: types.TagConflictResolutionStrategy("IN_SYNC"),
 					},
+					LogGroupDeletionProtection: types.DeletionProtection("ENABLED"),
 				},
 				DestinationMetricsConfiguration: &types.DestinationMetricsConfiguration{
 					BackupConfiguration: &types.MetricsBackupConfiguration{
+						Region: ptr.String("__Region__"),
+					},
+				},
+				DestinationProfilesConfiguration: &types.DestinationProfilesConfiguration{
+					BackupConfiguration: &types.ProfilesBackupConfiguration{
 						Region: ptr.String("__Region__"),
 					},
 				},
@@ -2002,6 +2583,22 @@ func TestCheckRequestSnapshot_UpdateTelemetryRule(t *testing.T) {
 					LogFormat:              ptr.String("__LogFormat__"),
 					TrafficType:            ptr.String("__TrafficType__"),
 					MaxAggregationInterval: ptr.Int32(1),
+					TagFieldSpecifications: []types.VPCFlowLogTagFieldSpecification{
+						{
+							ResourceType: types.VPCFlowLogTagFieldResourceType("network-interface"),
+							TagKeys: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							ResourceType: types.VPCFlowLogTagFieldResourceType("network-interface"),
+							TagKeys: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
 				},
 				CloudtrailParameters: &types.CloudtrailParameters{
 					AdvancedEventSelectors: []types.AdvancedEventSelector{
@@ -2261,6 +2858,22 @@ func TestCheckRequestSnapshot_UpdateTelemetryRuleForOrganization(t *testing.T) {
 					LogFormat:              ptr.String("__LogFormat__"),
 					TrafficType:            ptr.String("__TrafficType__"),
 					MaxAggregationInterval: ptr.Int32(1),
+					TagFieldSpecifications: []types.VPCFlowLogTagFieldSpecification{
+						{
+							ResourceType: types.VPCFlowLogTagFieldResourceType("network-interface"),
+							TagKeys: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							ResourceType: types.VPCFlowLogTagFieldResourceType("network-interface"),
+							TagKeys: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
 				},
 				CloudtrailParameters: &types.CloudtrailParameters{
 					AdvancedEventSelectors: []types.AdvancedEventSelector{
@@ -2541,12 +3154,16 @@ func TestUpdateRequestSnapshot_CreateCentralizationRuleForOrganization(t *testin
 				},
 				Scope: ptr.String("__Scope__"),
 				SourceLogsConfiguration: &types.SourceLogsConfiguration{
-					LogGroupSelectionCriteria:   ptr.String("__LogGroupSelectionCriteria__"),
-					DataSourceSelectionCriteria: ptr.String("__DataSourceSelectionCriteria__"),
-					EncryptedLogGroupStrategy:   types.EncryptedLogGroupStrategy("ALLOW"),
+					LogGroupSelectionCriteria:    ptr.String("__LogGroupSelectionCriteria__"),
+					DataSourceSelectionCriteria:  ptr.String("__DataSourceSelectionCriteria__"),
+					EncryptedLogGroupStrategy:    types.EncryptedLogGroupStrategy("ALLOW"),
+					CentralizeWithDataProtection: types.CentralizeWithDataProtection("ENABLED"),
 				},
 				SourceMetricsConfiguration: &types.SourceMetricsConfiguration{
 					MetricsSelectionCriteria: ptr.String("__MetricsSelectionCriteria__"),
+				},
+				SourceProfilesConfiguration: &types.SourceProfilesConfiguration{
+					ProfilesSelectionCriteria: ptr.String("__ProfilesSelectionCriteria__"),
 				},
 				SourceContextGraphConfiguration: &types.SourceContextGraphConfiguration{},
 			},
@@ -2571,9 +3188,15 @@ func TestUpdateRequestSnapshot_CreateCentralizationRuleForOrganization(t *testin
 						DestinationRoleArn:            ptr.String("__DestinationRoleArn__"),
 						TagConflictResolutionStrategy: types.TagConflictResolutionStrategy("IN_SYNC"),
 					},
+					LogGroupDeletionProtection: types.DeletionProtection("ENABLED"),
 				},
 				DestinationMetricsConfiguration: &types.DestinationMetricsConfiguration{
 					BackupConfiguration: &types.MetricsBackupConfiguration{
+						Region: ptr.String("__Region__"),
+					},
+				},
+				DestinationProfilesConfiguration: &types.DestinationProfilesConfiguration{
+					BackupConfiguration: &types.ProfilesBackupConfiguration{
 						Region: ptr.String("__Region__"),
 					},
 				},
@@ -2602,6 +3225,44 @@ func TestUpdateRequestSnapshot_CreateCentralizationRuleForOrganization(t *testin
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateCentralizationRuleForOrganization"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateConnector(t *testing.T) {
+	input := &CreateConnectorInput{
+		ConnectorConfiguration: &types.ConnectorConfigurationMemberAzure{
+			Value: types.AzureConnectorConfiguration{
+				TenantIdentifier: ptr.String("__TenantIdentifier__"),
+				ClientIdentifier: ptr.String("__ClientIdentifier__"),
+			},
+		},
+		RoleArn: ptr.String("__RoleArn__"),
+		Name:    ptr.String("__Name__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateConnector(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateConnector"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2721,6 +3382,22 @@ func TestUpdateRequestSnapshot_CreateTelemetryRule(t *testing.T) {
 					LogFormat:              ptr.String("__LogFormat__"),
 					TrafficType:            ptr.String("__TrafficType__"),
 					MaxAggregationInterval: ptr.Int32(1),
+					TagFieldSpecifications: []types.VPCFlowLogTagFieldSpecification{
+						{
+							ResourceType: types.VPCFlowLogTagFieldResourceType("network-interface"),
+							TagKeys: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							ResourceType: types.VPCFlowLogTagFieldResourceType("network-interface"),
+							TagKeys: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
 				},
 				CloudtrailParameters: &types.CloudtrailParameters{
 					AdvancedEventSelectors: []types.AdvancedEventSelector{
@@ -2983,6 +3660,22 @@ func TestUpdateRequestSnapshot_CreateTelemetryRuleForOrganization(t *testing.T) 
 					LogFormat:              ptr.String("__LogFormat__"),
 					TrafficType:            ptr.String("__TrafficType__"),
 					MaxAggregationInterval: ptr.Int32(1),
+					TagFieldSpecifications: []types.VPCFlowLogTagFieldSpecification{
+						{
+							ResourceType: types.VPCFlowLogTagFieldResourceType("network-interface"),
+							TagKeys: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							ResourceType: types.VPCFlowLogTagFieldResourceType("network-interface"),
+							TagKeys: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
 				},
 				CloudtrailParameters: &types.CloudtrailParameters{
 					AdvancedEventSelectors: []types.AdvancedEventSelector{
@@ -3254,6 +3947,33 @@ func TestUpdateRequestSnapshot_DeleteCentralizationRuleForOrganization(t *testin
 	}
 }
 
+func TestUpdateRequestSnapshot_DeleteConnector(t *testing.T) {
+	input := &DeleteConnectorInput{
+		ConnectorIdentifier: ptr.String("__ConnectorIdentifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteConnector(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteConnector"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DeleteDatasetIntegration(t *testing.T) {
 	input := &DeleteDatasetIntegrationInput{
 		Arn: ptr.String("__Arn__"),
@@ -3412,6 +4132,88 @@ func TestUpdateRequestSnapshot_GetCentralizationRuleForOrganization(t *testing.T
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetCentralizationRuleForOrganization"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetConnector(t *testing.T) {
+	input := &GetConnectorInput{
+		ConnectorIdentifier: ptr.String("__ConnectorIdentifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetConnector(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetConnector"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetConnectorTelemetryManifest(t *testing.T) {
+	input := &GetConnectorTelemetryManifestInput{
+		ConnectorIdentifier: ptr.String("__ConnectorIdentifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetConnectorTelemetryManifest(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetConnectorTelemetryManifest"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetConnectorTelemetrySetup(t *testing.T) {
+	input := &GetConnectorTelemetrySetupInput{
+		ConnectorIdentifier: ptr.String("__ConnectorIdentifier__"),
+		Format:              types.SetupFormat("BICEP"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetConnectorTelemetrySetup(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetConnectorTelemetrySetup"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3626,6 +4428,33 @@ func TestUpdateRequestSnapshot_GetTelemetryRuleForOrganization(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_GetThirdPartyTelemetryEnrichment(t *testing.T) {
+	input := &GetThirdPartyTelemetryEnrichmentInput{
+		TelemetryEnrichmentIdentifier: ptr.String("__TelemetryEnrichmentIdentifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetThirdPartyTelemetryEnrichment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetThirdPartyTelemetryEnrichment"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ListCentralizationRulesForOrganization(t *testing.T) {
 	input := &ListCentralizationRulesForOrganizationInput{
 		RuleNamePrefix: ptr.String("__RuleNamePrefix__"),
@@ -3656,6 +4485,34 @@ func TestUpdateRequestSnapshot_ListCentralizationRulesForOrganization(t *testing
 	}
 }
 
+func TestUpdateRequestSnapshot_ListConnectors(t *testing.T) {
+	input := &ListConnectorsInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListConnectors(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListConnectors"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ListDatasetIntegrations(t *testing.T) {
 	input := &ListDatasetIntegrationsInput{
 		MaxResults: ptr.Int32(1),
@@ -3680,6 +4537,42 @@ func TestUpdateRequestSnapshot_ListDatasetIntegrations(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListDatasetIntegrations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListResourcesByConnector(t *testing.T) {
+	input := &ListResourcesByConnectorInput{
+		ConnectorIdentifier: ptr.String("__ConnectorIdentifier__"),
+		Selector: &types.ConnectorQueryMemberAzure{
+			Value: &types.AzureConnectorQueryMemberManagementGroups{
+				Value: types.AzureManagementGroupsQuery{
+					ParentManagementGroupId: ptr.String("__ParentManagementGroupId__"),
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListResourcesByConnector(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListResourcesByConnector"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3915,6 +4808,208 @@ func TestUpdateRequestSnapshot_ListTelemetryRulesForOrganization(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_ListThirdPartyTelemetryEnrichments(t *testing.T) {
+	input := &ListThirdPartyTelemetryEnrichmentsInput{
+		Status:          types.ThirdPartyTelemetryEnrichmentStatus("Initializing"),
+		TelemetrySource: types.ThirdPartyTelemetrySource("Azure"),
+		MaxResults:      ptr.Int32(1),
+		NextToken:       ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListThirdPartyTelemetryEnrichments(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListThirdPartyTelemetryEnrichments"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_PutConnectorTelemetryManifest(t *testing.T) {
+	input := &PutConnectorTelemetryManifestInput{
+		ConnectorIdentifier: ptr.String("__ConnectorIdentifier__"),
+		Manifest: &types.TelemetryManifest{
+			Source: &types.TelemetryManifestSourceMemberAzure{
+				Value: []types.AzureScopeItem{
+					{
+						TelemetryTypes: []types.AzureTelemetryType{
+							types.AzureTelemetryType("ResourceLogs"),
+							types.AzureTelemetryType("ResourceLogs"),
+						},
+						Scope: &types.AzureScope{
+							Subscriptions: &types.AzureSubscriptionScopeMemberAll{
+								Value: types.AllSubscriptions{},
+							},
+							Regions: []string{
+								"__Member__",
+								"__Member__",
+							},
+							ResourceTypes: []string{
+								"__Member__",
+								"__Member__",
+							},
+							TagFilters: []types.TagFilter{
+								{
+									Key: ptr.String("__Key__"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								{
+									Key: ptr.String("__Key__"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							Resources: []types.AzureResourceIdScope{
+								{
+									Region: ptr.String("__Region__"),
+									ResourceIds: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								{
+									Region: ptr.String("__Region__"),
+									ResourceIds: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+					},
+					{
+						TelemetryTypes: []types.AzureTelemetryType{
+							types.AzureTelemetryType("ResourceLogs"),
+							types.AzureTelemetryType("ResourceLogs"),
+						},
+						Scope: &types.AzureScope{
+							Subscriptions: &types.AzureSubscriptionScopeMemberAll{
+								Value: types.AllSubscriptions{},
+							},
+							Regions: []string{
+								"__Member__",
+								"__Member__",
+							},
+							ResourceTypes: []string{
+								"__Member__",
+								"__Member__",
+							},
+							TagFilters: []types.TagFilter{
+								{
+									Key: ptr.String("__Key__"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								{
+									Key: ptr.String("__Key__"),
+									Values: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							Resources: []types.AzureResourceIdScope{
+								{
+									Region: ptr.String("__Region__"),
+									ResourceIds: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								{
+									Region: ptr.String("__Region__"),
+									ResourceIds: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+			Infrastructure: &types.TelemetryManifestInfrastructureMemberAzure{
+				Value: types.AzureInfrastructure{
+					SubscriptionId: ptr.String("__SubscriptionId__"),
+					EventHubs: []types.AzureEventHubConfiguration{
+						{
+							Tier:           types.AzureEventHubTier("Standard"),
+							PartitionCount: ptr.Int32(1),
+						},
+						{
+							Tier:           types.AzureEventHubTier("Standard"),
+							PartitionCount: ptr.Int32(1),
+						},
+					},
+					FlowLogs: &types.AzureFlowLogsInfrastructureMemberCustomerManaged{
+						Value: types.AzureCustomerManagedFlowLogs{
+							StorageAccounts: []types.AzureFlowLogStorageAccountScope{
+								{
+									Region: ptr.String("__Region__"),
+									StorageAccountIds: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								{
+									Region: ptr.String("__Region__"),
+									StorageAccountIds: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		ExpectedVersion: ptr.Int64(1),
+		ClientToken:     ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutConnectorTelemetryManifest(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutConnectorTelemetryManifest"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_StartTelemetryEnrichment(t *testing.T) {
 	input := &StartTelemetryEnrichmentInput{}
 	body := &bytes.Buffer{}
@@ -4002,6 +5097,68 @@ func TestUpdateRequestSnapshot_StartTelemetryEvaluationForOrganization(t *testin
 	}
 }
 
+func TestUpdateRequestSnapshot_StartTelemetryPipelineRefresh(t *testing.T) {
+	input := &StartTelemetryPipelineRefreshInput{
+		PipelineIdentifier: ptr.String("__PipelineIdentifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.StartTelemetryPipelineRefresh(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StartTelemetryPipelineRefresh"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_StartThirdPartyTelemetryEnrichment(t *testing.T) {
+	input := &StartThirdPartyTelemetryEnrichmentInput{
+		Name: ptr.String("__Name__"),
+		TelemetrySourceConfiguration: &types.TelemetrySourceConfigurationInputMemberAzure{
+			Value: types.AzureTelemetrySourceConfigurationInput{
+				AwsConfigConnectorArn: ptr.String("__AwsConfigConnectorArn__"),
+			},
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.StartThirdPartyTelemetryEnrichment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StartThirdPartyTelemetryEnrichment"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_StopTelemetryEnrichment(t *testing.T) {
 	input := &StopTelemetryEnrichmentInput{}
 	body := &bytes.Buffer{}
@@ -4073,6 +5230,33 @@ func TestUpdateRequestSnapshot_StopTelemetryEvaluationForOrganization(t *testing
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StopTelemetryEvaluationForOrganization"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_StopThirdPartyTelemetryEnrichment(t *testing.T) {
+	input := &StopThirdPartyTelemetryEnrichmentInput{
+		TelemetryEnrichmentIdentifier: ptr.String("__TelemetryEnrichmentIdentifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.StopThirdPartyTelemetryEnrichment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StopThirdPartyTelemetryEnrichment"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -4189,12 +5373,16 @@ func TestUpdateRequestSnapshot_UpdateCentralizationRuleForOrganization(t *testin
 				},
 				Scope: ptr.String("__Scope__"),
 				SourceLogsConfiguration: &types.SourceLogsConfiguration{
-					LogGroupSelectionCriteria:   ptr.String("__LogGroupSelectionCriteria__"),
-					DataSourceSelectionCriteria: ptr.String("__DataSourceSelectionCriteria__"),
-					EncryptedLogGroupStrategy:   types.EncryptedLogGroupStrategy("ALLOW"),
+					LogGroupSelectionCriteria:    ptr.String("__LogGroupSelectionCriteria__"),
+					DataSourceSelectionCriteria:  ptr.String("__DataSourceSelectionCriteria__"),
+					EncryptedLogGroupStrategy:    types.EncryptedLogGroupStrategy("ALLOW"),
+					CentralizeWithDataProtection: types.CentralizeWithDataProtection("ENABLED"),
 				},
 				SourceMetricsConfiguration: &types.SourceMetricsConfiguration{
 					MetricsSelectionCriteria: ptr.String("__MetricsSelectionCriteria__"),
+				},
+				SourceProfilesConfiguration: &types.SourceProfilesConfiguration{
+					ProfilesSelectionCriteria: ptr.String("__ProfilesSelectionCriteria__"),
 				},
 				SourceContextGraphConfiguration: &types.SourceContextGraphConfiguration{},
 			},
@@ -4219,9 +5407,15 @@ func TestUpdateRequestSnapshot_UpdateCentralizationRuleForOrganization(t *testin
 						DestinationRoleArn:            ptr.String("__DestinationRoleArn__"),
 						TagConflictResolutionStrategy: types.TagConflictResolutionStrategy("IN_SYNC"),
 					},
+					LogGroupDeletionProtection: types.DeletionProtection("ENABLED"),
 				},
 				DestinationMetricsConfiguration: &types.DestinationMetricsConfiguration{
 					BackupConfiguration: &types.MetricsBackupConfiguration{
+						Region: ptr.String("__Region__"),
+					},
+				},
+				DestinationProfilesConfiguration: &types.DestinationProfilesConfiguration{
+					BackupConfiguration: &types.ProfilesBackupConfiguration{
 						Region: ptr.String("__Region__"),
 					},
 				},
@@ -4327,6 +5521,22 @@ func TestUpdateRequestSnapshot_UpdateTelemetryRule(t *testing.T) {
 					LogFormat:              ptr.String("__LogFormat__"),
 					TrafficType:            ptr.String("__TrafficType__"),
 					MaxAggregationInterval: ptr.Int32(1),
+					TagFieldSpecifications: []types.VPCFlowLogTagFieldSpecification{
+						{
+							ResourceType: types.VPCFlowLogTagFieldResourceType("network-interface"),
+							TagKeys: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							ResourceType: types.VPCFlowLogTagFieldResourceType("network-interface"),
+							TagKeys: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
 				},
 				CloudtrailParameters: &types.CloudtrailParameters{
 					AdvancedEventSelectors: []types.AdvancedEventSelector{
@@ -4586,6 +5796,22 @@ func TestUpdateRequestSnapshot_UpdateTelemetryRuleForOrganization(t *testing.T) 
 					LogFormat:              ptr.String("__LogFormat__"),
 					TrafficType:            ptr.String("__TrafficType__"),
 					MaxAggregationInterval: ptr.Int32(1),
+					TagFieldSpecifications: []types.VPCFlowLogTagFieldSpecification{
+						{
+							ResourceType: types.VPCFlowLogTagFieldResourceType("network-interface"),
+							TagKeys: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							ResourceType: types.VPCFlowLogTagFieldResourceType("network-interface"),
+							TagKeys: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
 				},
 				CloudtrailParameters: &types.CloudtrailParameters{
 					AdvancedEventSelectors: []types.AdvancedEventSelector{

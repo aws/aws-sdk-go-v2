@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ModifyIpamPolicyAllocationRulesResponse><ipamPolicyDocument><allocationRuleSet><item><sourceIpamPoolId>__SourceIpamPoolId__</sourceIpamPoolId></item><item><sourceIpamPoolId>__SourceIpamPoolId__</sourceIpamPoolId></item></allocationRuleSet><ipamPolicyId>__IpamPolicyId__</ipamPolicyId><locale>__Locale__</locale><resourceType>alb</resourceType></ipamPolicyDocument></ModifyIpamPolicyAllocationRulesResponse>

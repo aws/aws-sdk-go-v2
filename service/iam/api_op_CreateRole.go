@@ -4,7 +4,9 @@ package iam
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/iam/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/iam/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -96,6 +98,16 @@ type CreateRoleInput struct {
 	// [Using IAM roles]: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use.html
 	MaxSessionDuration *int32
 
+	// The maximum Amazon Web Services Sign-In duration (in seconds) for users who
+	// authenticate with the specified role through OAuth-based flows (
+	// signin:CreateOAuth2Token ), such as the AWS CLI ( aws login ), Amazon Web
+	// Services SDKs, and MCP clients. This setting does not affect Amazon Web Services
+	// Management Console browser sessions or traditional STS sessions. This setting
+	// can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds),
+	// inclusive. This setting is independent of MaxSessionDuration . If this parameter
+	// is not set, the default session duration equals the role's MaxSessionDuration .
+	MaxSigninSessionDuration *int32
+
 	//  The path to the role. For more information about paths, see [IAM Identifiers] in the IAM User
 	// Guide.
 	//
@@ -139,6 +151,39 @@ type CreateRoleInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateRoleInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateRoleRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateRoleInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssumeRolePolicyDocument != nil {
+		s.WriteString(schemas.CreateRoleRequest_AssumeRolePolicyDocument, *v.AssumeRolePolicyDocument)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.CreateRoleRequest_Description, *v.Description)
+	}
+	if v.MaxSessionDuration != nil {
+		s.WriteInt32(schemas.CreateRoleRequest_MaxSessionDuration, *v.MaxSessionDuration)
+	}
+	if v.MaxSigninSessionDuration != nil {
+		s.WriteInt32(schemas.CreateRoleRequest_MaxSigninSessionDuration, *v.MaxSigninSessionDuration)
+	}
+	if v.Path != nil {
+		s.WriteString(schemas.CreateRoleRequest_Path, *v.Path)
+	}
+	if v.PermissionsBoundary != nil {
+		s.WriteString(schemas.CreateRoleRequest_PermissionsBoundary, *v.PermissionsBoundary)
+	}
+	if v.RoleName != nil {
+		s.WriteString(schemas.CreateRoleRequest_RoleName, *v.RoleName)
+	}
+	if v.Tags != nil {
+		serializetagListType(s, schemas.CreateRoleRequest_Tags, v.Tags)
+	}
+}
+
 // Contains the response to a successful [CreateRole] request.
 //
 // [CreateRole]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateRole.html
@@ -155,13 +200,34 @@ type CreateRoleOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *CreateRoleOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreateRoleResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreateRoleOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Role != nil {
+		s.WriteStruct(schemas.CreateRoleResponse_Role)
+		v.Role.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *CreateRoleOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreateRoleResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreateRoleResponse_Role:
+			v.Role = &types.Role{}
+			return v.Role.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationCreateRoleMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsAwsquery_serializeOpCreateRole{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateRole, schemas.CreateRoleRequest, schemas.CreateRoleResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsAwsquery_deserializeOpCreateRole{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.CreateRole, schemas.CreateRoleRequest, schemas.CreateRoleResponse), output: &CreateRoleOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

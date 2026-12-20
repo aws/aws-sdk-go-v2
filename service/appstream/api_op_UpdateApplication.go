@@ -72,7 +72,9 @@ func (v *UpdateApplicationInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AppBlockArn != nil {
 		s.WriteString(schemas.UpdateApplicationRequest_AppBlockArn, *v.AppBlockArn)
 	}
-	serializeApplicationAttributes(s, schemas.UpdateApplicationRequest_AttributesToDelete, v.AttributesToDelete)
+	if v.AttributesToDelete != nil {
+		serializeApplicationAttributes(s, schemas.UpdateApplicationRequest_AttributesToDelete, v.AttributesToDelete)
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.UpdateApplicationRequest_Description, *v.Description)
 	}
@@ -100,7 +102,7 @@ func (v *UpdateApplicationInput) SerializeMembers(s smithy.ShapeSerializer) {
 
 type UpdateApplicationOutput struct {
 
-	// Describes an application in the application catalog.
+	// The application.
 	Application *types.Application
 
 	// Metadata pertaining to the operation's result.

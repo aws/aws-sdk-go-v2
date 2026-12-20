@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	"github.com/aws/smithy-go/ptr"
@@ -70,6 +71,21 @@ type UpdateJobPriorityInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateJobPriorityInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateJobPriorityRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateJobPriorityInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.UpdateJobPriorityRequest_AccountId, *v.AccountId)
+	}
+	if v.JobId != nil {
+		s.WriteString(schemas.UpdateJobPriorityRequest_JobId, *v.JobId)
+	}
+	s.WriteInt32(schemas.UpdateJobPriorityRequest_Priority, v.Priority)
+}
 func (in *UpdateJobPriorityInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -94,13 +110,35 @@ type UpdateJobPriorityOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateJobPriorityOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateJobPriorityResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateJobPriorityOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.JobId != nil {
+		s.WriteString(schemas.UpdateJobPriorityResult_JobId, *v.JobId)
+	}
+	s.WriteInt32(schemas.UpdateJobPriorityResult_Priority, v.Priority)
+}
+func (v *UpdateJobPriorityOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateJobPriorityResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateJobPriorityResult_JobId:
+			v.JobId = new(string)
+			return d.ReadString(schemas.UpdateJobPriorityResult_JobId, v.JobId)
+		case schemas.UpdateJobPriorityResult_Priority:
+			return d.ReadInt32(schemas.UpdateJobPriorityResult_Priority, &v.Priority)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateJobPriorityMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpUpdateJobPriority{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateJobPriority, schemas.UpdateJobPriorityRequest, schemas.UpdateJobPriorityResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpUpdateJobPriority{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateJobPriority, schemas.UpdateJobPriorityRequest, schemas.UpdateJobPriorityResult), output: &UpdateJobPriorityOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

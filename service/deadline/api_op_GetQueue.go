@@ -61,8 +61,6 @@ func (v *GetQueueInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 }
 
-// Mixin that adds an optional ARN field to response structures. Apply to
-// SummaryMixins (flows into Get, Summary, and BatchGet) and Create outputs.
 type GetQueueOutput struct {
 
 	// The date and time the resource was created.
@@ -101,11 +99,12 @@ type GetQueueOutput struct {
 
 	// The status of the queue.
 	//
-	//   - ACTIVE –The queue is active.
+	//   - ACTIVE - The queue is active.
 	//
-	//   - SCHEDULING –The queue is scheduling.
+	//   - SCHEDULING - The queue is scheduling.
 	//
-	//   - SCHEDULING_BLOCKED –The queue scheduling is blocked. See the provided reason.
+	//   - SCHEDULING_BLOCKED - The queue scheduling is blocked. See the provided
+	//   reason.
 	//
 	// This member is required.
 	Status types.QueueStatus
@@ -158,7 +157,9 @@ func (v *GetQueueOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *GetQueueOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAllowedStorageProfileIds(s, schemas.GetQueueResponse_allowedStorageProfileIds, v.AllowedStorageProfileIds)
+	if v.AllowedStorageProfileIds != nil {
+		serializeAllowedStorageProfileIds(s, schemas.GetQueueResponse_allowedStorageProfileIds, v.AllowedStorageProfileIds)
+	}
 	if v.BlockedReason != "" {
 		s.WriteString(schemas.GetQueueResponse_blockedReason, string(v.BlockedReason))
 	}
@@ -193,11 +194,15 @@ func (v *GetQueueOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.QueueId != nil {
 		s.WriteString(schemas.GetQueueResponse_queueId, *v.QueueId)
 	}
-	serializeRequiredFileSystemLocationNames(s, schemas.GetQueueResponse_requiredFileSystemLocationNames, v.RequiredFileSystemLocationNames)
+	if v.RequiredFileSystemLocationNames != nil {
+		serializeRequiredFileSystemLocationNames(s, schemas.GetQueueResponse_requiredFileSystemLocationNames, v.RequiredFileSystemLocationNames)
+	}
 	if v.RoleArn != nil {
 		s.WriteString(schemas.GetQueueResponse_roleArn, *v.RoleArn)
 	}
-	serializeSchedulingConfiguration(s, schemas.GetQueueResponse_schedulingConfiguration, v.SchedulingConfiguration)
+	if v.SchedulingConfiguration != nil {
+		serializeSchedulingConfiguration(s, schemas.GetQueueResponse_schedulingConfiguration, v.SchedulingConfiguration)
+	}
 	if v.Status != "" {
 		s.WriteString(schemas.GetQueueResponse_status, string(v.Status))
 	}

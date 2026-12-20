@@ -102,7 +102,9 @@ func (v *CreateUpdatedImageInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.NewImageName != nil {
 		s.WriteString(schemas.CreateUpdatedImageRequest_newImageName, *v.NewImageName)
 	}
-	serializeTags(s, schemas.CreateUpdatedImageRequest_newImageTags, v.NewImageTags)
+	if v.NewImageTags != nil {
+		serializeTags(s, schemas.CreateUpdatedImageRequest_newImageTags, v.NewImageTags)
+	}
 }
 
 type CreateUpdatedImageOutput struct {
@@ -110,7 +112,7 @@ type CreateUpdatedImageOutput struct {
 	// Indicates whether a new image can be created.
 	CanUpdateImage *bool
 
-	// Describes an image.
+	// Information about the image.
 	Image *types.Image
 
 	// Metadata pertaining to the operation's result.

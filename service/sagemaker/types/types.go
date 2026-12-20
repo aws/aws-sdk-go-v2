@@ -63,6 +63,105 @@ func (v *AcceleratorPartitionConfig) Deserialize(d smithy.ShapeDeserializer) err
 	})
 }
 
+// A layout of accelerator partitions for a production variant. On NVIDIA GPUs,
+// the partitions are Multi-Instance GPU (MIG) instances. SageMaker applies the
+// layout to every accelerator on the variant's instance type. You can't change the
+// layout of a running endpoint. To use a different layout, create a new endpoint.
+type AcceleratorPartitionLayout struct {
+
+	// The list of partition profiles to carve on each accelerator that this layout
+	// applies to. On NVIDIA GPUs these are Multi-Instance GPU (MIG) profiles, for
+	// example ["mig-3g.40gb", "mig-4g.40gb"] . The order of the profiles doesn't
+	// change how the accelerator is partitioned. However, when you update an endpoint,
+	// a layout with the same profiles in a different order counts as a different
+	// layout, and the update is rejected. Repeat a profile to request more than one
+	// partition of that size: for example, ["mig-3g.40gb", "mig-3g.40gb"] requests
+	// two mig-3g.40gb partitions.
+	AcceleratorPartitionTypes []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AcceleratorPartitionLayout) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AcceleratorPartitionLayout)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AcceleratorPartitionLayout) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AcceleratorPartitionTypes != nil {
+		serializeAcceleratorPartitionTypeList(s, schemas.AcceleratorPartitionLayout_AcceleratorPartitionTypes, v.AcceleratorPartitionTypes)
+	}
+}
+func (v *AcceleratorPartitionLayout) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AcceleratorPartitionLayout, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AcceleratorPartitionLayout_AcceleratorPartitionTypes:
+			return deserializeAcceleratorPartitionTypeList(d, schemas.AcceleratorPartitionLayout_AcceleratorPartitionTypes, &v.AcceleratorPartitionTypes)
+		}
+		return nil
+	})
+}
+
+// The fine-grained access control (FGAC) configuration for an MLflow App. FGAC is
+// an optional authorization layer that uses workspaces, roles, and permissions to
+// control what an IAM principal can do with MLflow resources in the app. FGAC
+// supplements IAM: a principal must still have sagemaker:CallMlflowAppApi
+// permission to reach the app. For more information, see [Manage fine-grained access control for MLflow Apps].
+//
+// [Manage fine-grained access control for MLflow Apps]: https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow-fine-grained-access-control.html
+type AccessControlConfiguration struct {
+
+	// The ARN of the IAM role that you designate as the Platform Admin for the MLflow
+	// App. When you use this role while FGAC is enabled, you have unrestricted access
+	// inside the app. You can set the Platform Admin only with CreateMlflowApp or
+	// UpdateMlflowApp , not from the MLflow UI or MLflow APIs.
+	AdminPrincipalArn *string
+
+	// Specifies whether the MLflow App uses fine-grained access control (FGAC). If
+	// you don't specify this parameter, the app doesn't use FGAC. Valid values:
+	//
+	//   - ENABLED – You must register each principal other than the Platform Admin and
+	//   grant it access before it has permissions in the app.
+	//
+	//   - DISABLED – The app uses IAM-only access.
+	Status AccessControlStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *AccessControlConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AccessControlConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AccessControlConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AdminPrincipalArn != nil {
+		s.WriteString(schemas.AccessControlConfiguration_AdminPrincipalArn, *v.AdminPrincipalArn)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.AccessControlConfiguration_Status, string(v.Status))
+	}
+}
+func (v *AccessControlConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AccessControlConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AccessControlConfiguration_AdminPrincipalArn:
+			v.AdminPrincipalArn = new(string)
+			return d.ReadString(schemas.AccessControlConfiguration_AdminPrincipalArn, v.AdminPrincipalArn)
+		case schemas.AccessControlConfiguration_Status:
+			var ev string
+			if err := d.ReadString(schemas.AccessControlConfiguration_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = AccessControlStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // A structure describing the source of an action.
 type ActionSource struct {
 
@@ -239,14 +338,18 @@ func (v *AddClusterNodeSpecification) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AddClusterNodeSpecification) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeClusterAvailabilityZones(s, schemas.AddClusterNodeSpecification_AvailabilityZones, v.AvailabilityZones)
+	if v.AvailabilityZones != nil {
+		serializeClusterAvailabilityZones(s, schemas.AddClusterNodeSpecification_AvailabilityZones, v.AvailabilityZones)
+	}
 	if v.IncrementTargetCountBy != nil {
 		s.WriteInt32(schemas.AddClusterNodeSpecification_IncrementTargetCountBy, *v.IncrementTargetCountBy)
 	}
 	if v.InstanceGroupName != nil {
 		s.WriteString(schemas.AddClusterNodeSpecification_InstanceGroupName, *v.InstanceGroupName)
 	}
-	serializeClusterInstanceTypes(s, schemas.AddClusterNodeSpecification_InstanceTypes, v.InstanceTypes)
+	if v.InstanceTypes != nil {
+		serializeClusterInstanceTypes(s, schemas.AddClusterNodeSpecification_InstanceTypes, v.InstanceTypes)
+	}
 }
 func (v *AddClusterNodeSpecification) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AddClusterNodeSpecification, func(s *smithy.Schema) error {
@@ -283,7 +386,9 @@ func (v *AdditionalEnis) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AdditionalEnis) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeEfaEnis(s, schemas.AdditionalEnis_EfaEnis, v.EfaEnis)
+	if v.EfaEnis != nil {
+		serializeEfaEnis(s, schemas.AdditionalEnis_EfaEnis, v.EfaEnis)
+	}
 }
 func (v *AdditionalEnis) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AdditionalEnis, func(s *smithy.Schema) error {
@@ -339,17 +444,27 @@ func (v *AdditionalInferenceSpecificationDefinition) Serialize(s smithy.ShapeSer
 }
 
 func (v *AdditionalInferenceSpecificationDefinition) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeModelPackageContainerDefinitionList(s, schemas.AdditionalInferenceSpecificationDefinition_Containers, v.Containers)
+	if v.Containers != nil {
+		serializeModelPackageContainerDefinitionList(s, schemas.AdditionalInferenceSpecificationDefinition_Containers, v.Containers)
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.AdditionalInferenceSpecificationDefinition_Description, *v.Description)
 	}
 	if v.Name != nil {
 		s.WriteString(schemas.AdditionalInferenceSpecificationDefinition_Name, *v.Name)
 	}
-	serializeContentTypes(s, schemas.AdditionalInferenceSpecificationDefinition_SupportedContentTypes, v.SupportedContentTypes)
-	serializeRealtimeInferenceInstanceTypes(s, schemas.AdditionalInferenceSpecificationDefinition_SupportedRealtimeInferenceInstanceTypes, v.SupportedRealtimeInferenceInstanceTypes)
-	serializeResponseMIMETypes(s, schemas.AdditionalInferenceSpecificationDefinition_SupportedResponseMIMETypes, v.SupportedResponseMIMETypes)
-	serializeTransformInstanceTypes(s, schemas.AdditionalInferenceSpecificationDefinition_SupportedTransformInstanceTypes, v.SupportedTransformInstanceTypes)
+	if v.SupportedContentTypes != nil {
+		serializeContentTypes(s, schemas.AdditionalInferenceSpecificationDefinition_SupportedContentTypes, v.SupportedContentTypes)
+	}
+	if v.SupportedRealtimeInferenceInstanceTypes != nil {
+		serializeRealtimeInferenceInstanceTypes(s, schemas.AdditionalInferenceSpecificationDefinition_SupportedRealtimeInferenceInstanceTypes, v.SupportedRealtimeInferenceInstanceTypes)
+	}
+	if v.SupportedResponseMIMETypes != nil {
+		serializeResponseMIMETypes(s, schemas.AdditionalInferenceSpecificationDefinition_SupportedResponseMIMETypes, v.SupportedResponseMIMETypes)
+	}
+	if v.SupportedTransformInstanceTypes != nil {
+		serializeTransformInstanceTypes(s, schemas.AdditionalInferenceSpecificationDefinition_SupportedTransformInstanceTypes, v.SupportedTransformInstanceTypes)
+	}
 }
 func (v *AdditionalInferenceSpecificationDefinition) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AdditionalInferenceSpecificationDefinition, func(s *smithy.Schema) error {
@@ -708,7 +823,9 @@ func (v *AIBenchmarkEndpoint) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Identifier != nil {
 		s.WriteString(schemas.AIBenchmarkEndpoint_Identifier, *v.Identifier)
 	}
-	serializeAIBenchmarkInferenceComponentList(s, schemas.AIBenchmarkEndpoint_InferenceComponents, v.InferenceComponents)
+	if v.InferenceComponents != nil {
+		serializeAIBenchmarkInferenceComponentList(s, schemas.AIBenchmarkEndpoint_InferenceComponents, v.InferenceComponents)
+	}
 	if v.TargetContainerHostname != nil {
 		s.WriteString(schemas.AIBenchmarkEndpoint_TargetContainerHostname, *v.TargetContainerHostname)
 	}
@@ -953,7 +1070,9 @@ func (v *AIBenchmarkOutputResult) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AIBenchmarkOutputResult) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAICloudWatchLogsList(s, schemas.AIBenchmarkOutputResult_CloudWatchLogs, v.CloudWatchLogs)
+	if v.CloudWatchLogs != nil {
+		serializeAICloudWatchLogsList(s, schemas.AIBenchmarkOutputResult_CloudWatchLogs, v.CloudWatchLogs)
+	}
 	if v.MlflowConfig != nil {
 		s.WriteStruct(schemas.AIBenchmarkOutputResult_MlflowConfig)
 		v.MlflowConfig.SerializeMembers(s)
@@ -1029,7 +1148,9 @@ func (v *AICapacityReservationConfig) SerializeMembers(s smithy.ShapeSerializer)
 	if v.CapacityReservationPreference != "" {
 		s.WriteString(schemas.AICapacityReservationConfig_CapacityReservationPreference, string(v.CapacityReservationPreference))
 	}
-	serializeAIMlReservationArnList(s, schemas.AICapacityReservationConfig_MlReservationArns, v.MlReservationArns)
+	if v.MlReservationArns != nil {
+		serializeAIMlReservationArnList(s, schemas.AICapacityReservationConfig_MlReservationArns, v.MlReservationArns)
+	}
 }
 func (v *AICapacityReservationConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AICapacityReservationConfig, func(s *smithy.Schema) error {
@@ -1239,7 +1360,19 @@ type AIRecommendation struct {
 	// image, instance type, instance count, and environment variables.
 	DeploymentConfiguration *AIRecommendationDeploymentConfiguration
 
-	// The expected performance metrics for this recommendation.
+	// What the whole deployment costs at the public on-demand price when the job ran.
+	// Present only for jobs with numeric performance targets, and only when the Amazon
+	// Web Services Price List returned the instance's price: a price from any other
+	// source is never reported, so an instance the Price List doesn't price in the
+	// job's Region has no EstimatedCost .
+	EstimatedCost *AIRecommendationEstimatedCost
+
+	// The expected performance metrics for this recommendation, measured on one model
+	// copy at the load for each copy in its ClientSideConcurrency entry. Rates are
+	// for each copy. The deployment's rates at full capacity are these values times
+	// InstanceCount times CopyCountPerInstance , a projection. A deployment of several
+	// copies holds the measured latency when it routes requests as
+	// DeploymentConfiguration RoutingConfig says.
 	ExpectedPerformance []AIRecommendationPerformanceMetric
 
 	// Details about the model package associated with this recommendation.
@@ -1248,8 +1381,31 @@ type AIRecommendation struct {
 	// The optimization techniques applied in this recommendation.
 	OptimizationDetails []AIRecommendationOptimizationDetail
 
-	// A description of the recommendation.
+	// A description of the recommendation. When an AcceleratorLimits cap keeps the
+	// deployment from carrying the workload's concurrency, it names the accelerator
+	// devices the instance type needs and the cap. Such a deployment carries less than
+	// the workload needs. On a job with a numeric performance target, its concurrency
+	// target evaluation is NOT_MET and the service doesn't publish it. On a job
+	// without one, the service returns and publishes it like the other
+	// recommendations. On a job with a numeric performance target that names its
+	// instance types, the first recommendation's description also says, for each named
+	// instance type with no recommendation, what happened to it. For example, the
+	// instance type was benchmarked and its best values were further from the target,
+	// no capacity was available, or the model doesn't fit on it.
 	RecommendationDescription *string
+
+	// How this recommendation did against each numeric target, one entry per
+	// constraint, plus, when the AIWorkloadConfig states a concurrency , or a
+	// concurrency_min above 1 without a search_recipe , a last concurrency entry for
+	// the concurrency the deployment must carry. It meets the targets when the list is
+	// non-empty and every Result is MET . Recommendations that meet every target are
+	// listed first, so the job met its targets exactly when the first item does.
+	// Present only for jobs with numeric performance targets. A job whose
+	// recommendations all fall short of the targets still completes, with no
+	// FailureReason . When an AcceleratorLimits cap is why a deployment can't carry
+	// the workload's concurrency, its RecommendationDescription names the accelerator
+	// devices it needs and the cap.
+	TargetEvaluations []AIRecommendationTargetEvaluation
 
 	noSmithyDocumentSerde
 }
@@ -1274,15 +1430,27 @@ func (v *AIRecommendation) SerializeMembers(s smithy.ShapeSerializer) {
 		v.DeploymentConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeExpectedPerformanceList(s, schemas.AIRecommendation_ExpectedPerformance, v.ExpectedPerformance)
+	if v.EstimatedCost != nil {
+		s.WriteStruct(schemas.AIRecommendation_EstimatedCost)
+		v.EstimatedCost.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ExpectedPerformance != nil {
+		serializeExpectedPerformanceList(s, schemas.AIRecommendation_ExpectedPerformance, v.ExpectedPerformance)
+	}
 	if v.ModelDetails != nil {
 		s.WriteStruct(schemas.AIRecommendation_ModelDetails)
 		v.ModelDetails.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAIRecommendationOptimizationDetailList(s, schemas.AIRecommendation_OptimizationDetails, v.OptimizationDetails)
+	if v.OptimizationDetails != nil {
+		serializeAIRecommendationOptimizationDetailList(s, schemas.AIRecommendation_OptimizationDetails, v.OptimizationDetails)
+	}
 	if v.RecommendationDescription != nil {
 		s.WriteString(schemas.AIRecommendation_RecommendationDescription, *v.RecommendationDescription)
+	}
+	if v.TargetEvaluations != nil {
+		serializeAIRecommendationTargetEvaluationList(s, schemas.AIRecommendation_TargetEvaluations, v.TargetEvaluations)
 	}
 }
 func (v *AIRecommendation) Deserialize(d smithy.ShapeDeserializer) error {
@@ -1297,6 +1465,9 @@ func (v *AIRecommendation) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.AIRecommendation_DeploymentConfiguration:
 			v.DeploymentConfiguration = &AIRecommendationDeploymentConfiguration{}
 			return v.DeploymentConfiguration.Deserialize(d)
+		case schemas.AIRecommendation_EstimatedCost:
+			v.EstimatedCost = &AIRecommendationEstimatedCost{}
+			return v.EstimatedCost.Deserialize(d)
 		case schemas.AIRecommendation_ExpectedPerformance:
 			return deserializeExpectedPerformanceList(d, schemas.AIRecommendation_ExpectedPerformance, &v.ExpectedPerformance)
 		case schemas.AIRecommendation_ModelDetails:
@@ -1307,6 +1478,59 @@ func (v *AIRecommendation) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.AIRecommendation_RecommendationDescription:
 			v.RecommendationDescription = new(string)
 			return d.ReadString(schemas.AIRecommendation_RecommendationDescription, v.RecommendationDescription)
+		case schemas.AIRecommendation_TargetEvaluations:
+			return deserializeAIRecommendationTargetEvaluationList(d, schemas.AIRecommendation_TargetEvaluations, &v.TargetEvaluations)
+		}
+		return nil
+	})
+}
+
+// A limit on the accelerator devices (GPUs) a recommended deployment may use on
+// one instance type.
+type AIRecommendationAcceleratorLimit struct {
+
+	// The most accelerator devices (GPUs) a recommended deployment on the selected
+	// instance type may use in total, across all its instances and model copies. The
+	// service chooses how many devices each copy uses within it. At most 8000, the
+	// most devices any recommended deployment can use (1000 instances of an 8-device
+	// instance type).
+	//
+	// This member is required.
+	MaxAcceleratorDevices *int32
+
+	// Which instances the limit applies to.
+	//
+	// This member is required.
+	Selector *AIRecommendationNodeSelector
+
+	noSmithyDocumentSerde
+}
+
+func (v *AIRecommendationAcceleratorLimit) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AIRecommendationAcceleratorLimit)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AIRecommendationAcceleratorLimit) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxAcceleratorDevices != nil {
+		s.WriteInt32(schemas.AIRecommendationAcceleratorLimit_MaxAcceleratorDevices, *v.MaxAcceleratorDevices)
+	}
+	if v.Selector != nil {
+		s.WriteStruct(schemas.AIRecommendationAcceleratorLimit_Selector)
+		v.Selector.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AIRecommendationAcceleratorLimit) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AIRecommendationAcceleratorLimit, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AIRecommendationAcceleratorLimit_MaxAcceleratorDevices:
+			v.MaxAcceleratorDevices = new(int32)
+			return d.ReadInt32(schemas.AIRecommendationAcceleratorLimit_MaxAcceleratorDevices, v.MaxAcceleratorDevices)
+		case schemas.AIRecommendationAcceleratorLimit_Selector:
+			v.Selector = &AIRecommendationNodeSelector{}
+			return v.Selector.Deserialize(d)
 		}
 		return nil
 	})
@@ -1338,8 +1562,12 @@ func (v *AIRecommendationAdapterDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AIRecommendationAdapterDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAIAdapterModelPackageEntryList(s, schemas.AIRecommendationAdapterDetails_ModelPackageArns, v.ModelPackageArns)
-	serializeAIAdapterS3EntryList(s, schemas.AIRecommendationAdapterDetails_S3Uris, v.S3Uris)
+	if v.ModelPackageArns != nil {
+		serializeAIAdapterModelPackageEntryList(s, schemas.AIRecommendationAdapterDetails_ModelPackageArns, v.ModelPackageArns)
+	}
+	if v.S3Uris != nil {
+		serializeAIAdapterS3EntryList(s, schemas.AIRecommendationAdapterDetails_S3Uris, v.S3Uris)
+	}
 }
 func (v *AIRecommendationAdapterDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AIRecommendationAdapterDetails, func(s *smithy.Schema) error {
@@ -1353,15 +1581,155 @@ func (v *AIRecommendationAdapterDetails) Deserialize(d smithy.ShapeDeserializer)
 	})
 }
 
+// The SageMaker HyperPod cluster that an AI recommendation job benchmarks
+// candidate deployments on.
+type AIRecommendationClusterConfig struct {
+
+	// The Amazon Resource Name (ARN) of the HyperPod cluster. The cluster must be in
+	// the same Amazon Web Services Region as the job.
+	//
+	// This member is required.
+	ClusterArn *string
+
+	// The cluster capacity that the job can use for its benchmarks while it runs. It
+	// limits the job within the team's HyperPod compute quota without changing the
+	// quota.
+	//
+	// This member is required.
+	ComputeAllowance *AIRecommendationComputeAllowance
+
+	// The Kubernetes namespace that candidate deployments are created in. If the
+	// cluster uses HyperPod task governance, specify the team's namespace. System
+	// namespaces, such as default and any namespace that starts with kube- , aren't
+	// allowed.
+	//
+	// This member is required.
+	Namespace *string
+
+	// The name of the Kueue workload priority class that candidate deployments are
+	// admitted at under HyperPod task governance. If the job runs without task
+	// governance, SageMaker AI refuses a job that specifies it. The class must exist
+	// on the cluster and have a value of 0 or less. Otherwise, SageMaker AI refuses
+	// the job. If you omit it, candidates are admitted at priority 0. Kueue can
+	// preempt other workloads to admit a candidate, as the team's queue allows.
+	PriorityClassName *string
+
+	// The name of the Kueue local queue that candidate deployments are admitted
+	// through under HyperPod task governance. If you omit it and the namespace is a
+	// team's namespace, SageMaker AI uses that team's local queue. If you omit it and
+	// the namespace isn't a team's namespace, the job runs without task governance.
+	QueueName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AIRecommendationClusterConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AIRecommendationClusterConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AIRecommendationClusterConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClusterArn != nil {
+		s.WriteString(schemas.AIRecommendationClusterConfig_ClusterArn, *v.ClusterArn)
+	}
+	if v.ComputeAllowance != nil {
+		s.WriteStruct(schemas.AIRecommendationClusterConfig_ComputeAllowance)
+		v.ComputeAllowance.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Namespace != nil {
+		s.WriteString(schemas.AIRecommendationClusterConfig_Namespace, *v.Namespace)
+	}
+	if v.PriorityClassName != nil {
+		s.WriteString(schemas.AIRecommendationClusterConfig_PriorityClassName, *v.PriorityClassName)
+	}
+	if v.QueueName != nil {
+		s.WriteString(schemas.AIRecommendationClusterConfig_QueueName, *v.QueueName)
+	}
+}
+func (v *AIRecommendationClusterConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AIRecommendationClusterConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AIRecommendationClusterConfig_ClusterArn:
+			v.ClusterArn = new(string)
+			return d.ReadString(schemas.AIRecommendationClusterConfig_ClusterArn, v.ClusterArn)
+		case schemas.AIRecommendationClusterConfig_ComputeAllowance:
+			v.ComputeAllowance = &AIRecommendationComputeAllowance{}
+			return v.ComputeAllowance.Deserialize(d)
+		case schemas.AIRecommendationClusterConfig_Namespace:
+			v.Namespace = new(string)
+			return d.ReadString(schemas.AIRecommendationClusterConfig_Namespace, v.Namespace)
+		case schemas.AIRecommendationClusterConfig_PriorityClassName:
+			v.PriorityClassName = new(string)
+			return d.ReadString(schemas.AIRecommendationClusterConfig_PriorityClassName, v.PriorityClassName)
+		case schemas.AIRecommendationClusterConfig_QueueName:
+			v.QueueName = new(string)
+			return d.ReadString(schemas.AIRecommendationClusterConfig_QueueName, v.QueueName)
+		}
+		return nil
+	})
+}
+
+// The cluster capacity that an AI recommendation job can use while it runs.
+type AIRecommendationComputeAllowance struct {
+
+	// The instance type of the nodes that the job adds to the cluster for its
+	// benchmarks, and the maximum number of them it can use at one time. Specify one
+	// entry. The limit is a maximum, not a reservation.
+	//
+	// This member is required.
+	NodeLimits []AIRecommendationNodeLimit
+
+	noSmithyDocumentSerde
+}
+
+func (v *AIRecommendationComputeAllowance) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AIRecommendationComputeAllowance)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AIRecommendationComputeAllowance) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NodeLimits != nil {
+		serializeAIRecommendationNodeLimitList(s, schemas.AIRecommendationComputeAllowance_NodeLimits, v.NodeLimits)
+	}
+}
+func (v *AIRecommendationComputeAllowance) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AIRecommendationComputeAllowance, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AIRecommendationComputeAllowance_NodeLimits:
+			return deserializeAIRecommendationNodeLimitList(d, schemas.AIRecommendationComputeAllowance_NodeLimits, &v.NodeLimits)
+		}
+		return nil
+	})
+}
+
 // The compute resource specification for an AI recommendation job.
 type AIRecommendationComputeSpec struct {
 
 	// The capacity reservation configuration.
 	CapacityReservationConfig *AICapacityReservationConfig
 
+	// The SageMaker HyperPod cluster to benchmark candidate deployments on. While the
+	// job runs, SageMaker AI creates an instance group in the cluster, adds nodes of
+	// the instance type in ComputeAllowance to it, up to MaxNodes , and removes them
+	// when the job ends. These nodes are billed as part of your cluster. If
+	// OptimizeModel is true, model optimization runs as SageMaker AI optimization jobs
+	// in your account, not on the cluster. You can't specify ClusterConfig together
+	// with InstanceTypes or CapacityReservationConfig .
+	ClusterConfig *AIRecommendationClusterConfig
+
 	// The list of instance types to consider for recommendations. You can specify up
-	// to 3 instance types.
+	// to 3 instance types, each at most once.
 	InstanceTypes []AIRecommendationInstanceType
+
+	// Limits on the resources a recommended deployment may use. The service chooses
+	// each candidate's layout within them. Available where numeric performance targets
+	// are enabled. Absent means no limit. These limits cap the recommended deployment;
+	// on a job with ComputeSpec.ClusterConfig , ClusterConfig.ComputeAllowance caps
+	// the job's own use of the cluster.
+	ResourceLimits *AIRecommendationResourceLimits
 
 	noSmithyDocumentSerde
 }
@@ -1378,7 +1746,19 @@ func (v *AIRecommendationComputeSpec) SerializeMembers(s smithy.ShapeSerializer)
 		v.CapacityReservationConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAIRecommendationInstanceTypeList(s, schemas.AIRecommendationComputeSpec_InstanceTypes, v.InstanceTypes)
+	if v.ClusterConfig != nil {
+		s.WriteStruct(schemas.AIRecommendationComputeSpec_ClusterConfig)
+		v.ClusterConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.InstanceTypes != nil {
+		serializeAIRecommendationInstanceTypeList(s, schemas.AIRecommendationComputeSpec_InstanceTypes, v.InstanceTypes)
+	}
+	if v.ResourceLimits != nil {
+		s.WriteStruct(schemas.AIRecommendationComputeSpec_ResourceLimits)
+		v.ResourceLimits.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 func (v *AIRecommendationComputeSpec) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AIRecommendationComputeSpec, func(s *smithy.Schema) error {
@@ -1386,21 +1766,96 @@ func (v *AIRecommendationComputeSpec) Deserialize(d smithy.ShapeDeserializer) er
 		case schemas.AIRecommendationComputeSpec_CapacityReservationConfig:
 			v.CapacityReservationConfig = &AICapacityReservationConfig{}
 			return v.CapacityReservationConfig.Deserialize(d)
+		case schemas.AIRecommendationComputeSpec_ClusterConfig:
+			v.ClusterConfig = &AIRecommendationClusterConfig{}
+			return v.ClusterConfig.Deserialize(d)
 		case schemas.AIRecommendationComputeSpec_InstanceTypes:
 			return deserializeAIRecommendationInstanceTypeList(d, schemas.AIRecommendationComputeSpec_InstanceTypes, &v.InstanceTypes)
+		case schemas.AIRecommendationComputeSpec_ResourceLimits:
+			v.ResourceLimits = &AIRecommendationResourceLimits{}
+			return v.ResourceLimits.Deserialize(d)
 		}
 		return nil
 	})
 }
 
-// A performance constraint for an AI recommendation job.
+// A performance constraint for an AI recommendation job. It sets the metric that
+// the service ranks recommendations by or, for a numeric performance target, the
+// Target that recommendations must meet (at its Stat , for a latency metric).
+// Without a Target , the service ranks recommendations by Metric . With a numeric
+// performance target, the service lists the recommendations that meet it first,
+// cheapest first: by the deployment's price per hour when the AIWorkloadConfig
+// states a concurrency , or a concurrency_min above 1 without a search_recipe ,
+// and otherwise by the cost per million output tokens. At an equal price,
+// deployments with fewer accelerator devices per model copy, and then fewer
+// instances, are listed first. When the AIWorkloadConfig states a concurrency , or
+// a concurrency_min above 1 without a search_recipe , each recommended deployment
+// is sized to carry the larger of those stated.
 type AIRecommendationConstraint struct {
 
 	// The performance metric. Valid values are ttft-ms (time to first token in
-	// milliseconds), throughput , and cost .
+	// milliseconds), throughput , cost , request-latency-ms (end-to-end request
+	// latency in milliseconds), requests-per-second , and cost-per-million-tokens .
+	// You can use the last three where numeric performance targets are enabled, and
+	// you must set a Target on them. There, you can't set a Target on throughput or
+	// cost .
 	//
 	// This member is required.
 	Metric AIRecommendationMetric
+
+	// The statistic Target applies to. In a numeric performance target, it may be
+	// omitted for ttft-ms and request-latency-ms , where it defaults to p50 , and is
+	// omitted for every other metric; the valid values are listed on
+	// AIRecommendationStat . Elsewhere, including on a job with
+	// ComputeSpec.ClusterConfig (a HyperPod cluster) and on a job with AdapterSource ,
+	// it is required whenever Target is set.
+	Stat AIRecommendationStat
+
+	// A threshold for Metric at Stat , in the metric's unit. Where numeric performance
+	// targets are enabled, on compute that supports them, and there is no
+	// AdapterSource , Target must be positive and makes the constraint a numeric
+	// performance target: a ceiling or a floor, as each metric's documentation states.
+	// A Target on throughput or cost is rejected there; use requests-per-second or
+	// cost-per-million-tokens . One numeric target is supported for now. A job with
+	// ComputeSpec.ClusterConfig (a HyperPod cluster) doesn't support numeric
+	// performance targets yet: there a single constraint on ttft-ms , throughput , or
+	// cost keeps its Target unapplied, as before, and any other numeric performance
+	// target is rejected. With a concurrency value in the workload config, each
+	// configuration is judged at that load, on a deployment sized to carry it: latency
+	// per copy at each measured level, rates and cost at the stated load, or at the
+	// deployment's full capacity when it carries less. The measured levels are the
+	// stated value and the highest levels a copy holds, which are normally above it,
+	// so on a deployment with several copies latency can be judged at a higher
+	// per-copy load than each copy carries. To have a lower per-copy load measured,
+	// also set concurrency_min to it: it is always one of the measured levels. An
+	// instance type the service can tell up front can't carry the load within its
+	// AcceleratorLimits cap or 1000 instances is left out. A configuration whose
+	// measured deployment can't carry the load is never listed as meeting the targets;
+	// the closest such configurations are returned as near misses. See
+	// AIRecommendation.TargetEvaluations . Without a concurrency value, the service
+	// sweeps the concurrency levels and judges each configuration at each level; a
+	// concurrency_min above 1 without a search_recipe is then the load each
+	// deployment is sized to carry, rates and cost are judged at the deployment's full
+	// capacity, and a configuration that can't carry it is a near miss in the same
+	// way. Numeric targets can't be combined with AdapterSource (LoRA adapters) yet:
+	// such a request with a constraint on another metric is rejected, and a single
+	// constraint on ttft-ms , throughput , or cost keeps its Target unapplied, as
+	// before. A job with a numeric target can use up to 3 instance types; one whose
+	// capacity reservations resolve to more instance types is rejected. Where numeric
+	// performance targets aren't enabled, Target is not applied, and only Metric is
+	// used, as the direction recommendations are ranked in. A rejection is a 400 at
+	// create, except where the service can only decide it when the job starts: when it
+	// couldn't confirm at create that numeric performance targets are enabled for the
+	// account, when it couldn't read the AIWorkloadConfig at create, when the
+	// capacity reservations resolve to more than 3 instance types, and when no
+	// instance type is left that can carry the workload's concurrency within its
+	// AcceleratorLimits cap or 1000 instances. Then the job fails when it starts,
+	// before it uses any capacity; in the last case its FailureReason says why: when
+	// 1000 instances fall short, the highest concurrency the candidates can carry,
+	// with the advice to lower concurrency and concurrency_min to it; and, for each
+	// instance type an AcceleratorLimits cap holds back, the accelerator devices it
+	// needs and its MaxAcceleratorDevices .
+	Target *float32
 
 	noSmithyDocumentSerde
 }
@@ -1415,6 +1870,12 @@ func (v *AIRecommendationConstraint) SerializeMembers(s smithy.ShapeSerializer) 
 	if v.Metric != "" {
 		s.WriteString(schemas.AIRecommendationConstraint_Metric, string(v.Metric))
 	}
+	if v.Stat != "" {
+		s.WriteString(schemas.AIRecommendationConstraint_Stat, string(v.Stat))
+	}
+	if v.Target != nil {
+		s.WriteFloat32(schemas.AIRecommendationConstraint_Target, *v.Target)
+	}
 }
 func (v *AIRecommendationConstraint) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AIRecommendationConstraint, func(s *smithy.Schema) error {
@@ -1426,6 +1887,16 @@ func (v *AIRecommendationConstraint) Deserialize(d smithy.ShapeDeserializer) err
 			}
 			v.Metric = AIRecommendationMetric(ev)
 			return nil
+		case schemas.AIRecommendationConstraint_Stat:
+			var ev string
+			if err := d.ReadString(schemas.AIRecommendationConstraint_Stat, &ev); err != nil {
+				return err
+			}
+			v.Stat = AIRecommendationStat(ev)
+			return nil
+		case schemas.AIRecommendationConstraint_Target:
+			v.Target = new(float32)
+			return d.ReadFloat32(schemas.AIRecommendationConstraint_Target, v.Target)
 		}
 		return nil
 	})
@@ -1454,6 +1925,17 @@ type AIRecommendationDeploymentConfiguration struct {
 	// Inference Component's ComputeResourceRequirements$MinMemoryRequiredInMb field.
 	MinCpuMemoryRequiredInMb *int32
 
+	// How to route requests across the deployment's model copies. On a SageMaker AI
+	// endpoint, set it as the production variant's RoutingConfig when you create the
+	// endpoint configuration. The service recommends LEAST_OUTSTANDING_REQUESTS .
+	// ExpectedPerformance is measured on one model copy, and
+	// least-outstanding-requests routing keeps the load on each copy even, so each
+	// copy runs at about the load measured. With random routing, SageMaker AI's
+	// default, some copies get more requests than others, and a deployment of several
+	// copies can have a tail latency many times the measured one. Absent on
+	// recommendations from jobs that finished before the service returned it.
+	RoutingConfig *AIRecommendationRoutingConfig
+
 	// The Amazon S3 data channels for the deployment.
 	S3 []AIRecommendationDeploymentS3Channel
 
@@ -1470,7 +1952,9 @@ func (v *AIRecommendationDeploymentConfiguration) SerializeMembers(s smithy.Shap
 	if v.CopyCountPerInstance != nil {
 		s.WriteInt32(schemas.AIRecommendationDeploymentConfiguration_CopyCountPerInstance, *v.CopyCountPerInstance)
 	}
-	serializeEnvironmentMap(s, schemas.AIRecommendationDeploymentConfiguration_EnvironmentVariables, v.EnvironmentVariables)
+	if v.EnvironmentVariables != nil {
+		serializeEnvironmentMap(s, schemas.AIRecommendationDeploymentConfiguration_EnvironmentVariables, v.EnvironmentVariables)
+	}
 	if v.ImageUri != nil {
 		s.WriteString(schemas.AIRecommendationDeploymentConfiguration_ImageUri, *v.ImageUri)
 	}
@@ -1483,7 +1967,14 @@ func (v *AIRecommendationDeploymentConfiguration) SerializeMembers(s smithy.Shap
 	if v.MinCpuMemoryRequiredInMb != nil {
 		s.WriteInt32(schemas.AIRecommendationDeploymentConfiguration_MinCpuMemoryRequiredInMb, *v.MinCpuMemoryRequiredInMb)
 	}
-	serializeAIRecommendationDeploymentS3ChannelList(s, schemas.AIRecommendationDeploymentConfiguration_S3, v.S3)
+	if v.RoutingConfig != nil {
+		s.WriteStruct(schemas.AIRecommendationDeploymentConfiguration_RoutingConfig)
+		v.RoutingConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.S3 != nil {
+		serializeAIRecommendationDeploymentS3ChannelList(s, schemas.AIRecommendationDeploymentConfiguration_S3, v.S3)
+	}
 }
 func (v *AIRecommendationDeploymentConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AIRecommendationDeploymentConfiguration, func(s *smithy.Schema) error {
@@ -1509,6 +2000,9 @@ func (v *AIRecommendationDeploymentConfiguration) Deserialize(d smithy.ShapeDese
 		case schemas.AIRecommendationDeploymentConfiguration_MinCpuMemoryRequiredInMb:
 			v.MinCpuMemoryRequiredInMb = new(int32)
 			return d.ReadInt32(schemas.AIRecommendationDeploymentConfiguration_MinCpuMemoryRequiredInMb, v.MinCpuMemoryRequiredInMb)
+		case schemas.AIRecommendationDeploymentConfiguration_RoutingConfig:
+			v.RoutingConfig = &AIRecommendationRoutingConfig{}
+			return v.RoutingConfig.Deserialize(d)
 		case schemas.AIRecommendationDeploymentConfiguration_S3:
 			return deserializeAIRecommendationDeploymentS3ChannelList(d, schemas.AIRecommendationDeploymentConfiguration_S3, &v.S3)
 		}
@@ -1552,6 +2046,84 @@ func (v *AIRecommendationDeploymentS3Channel) Deserialize(d smithy.ShapeDeserial
 		case schemas.AIRecommendationDeploymentS3Channel_Uri:
 			v.Uri = new(string)
 			return d.ReadString(schemas.AIRecommendationDeploymentS3Channel_Uri, v.Uri)
+		}
+		return nil
+	})
+}
+
+// What a recommended deployment costs, and where its price comes from. Prices are
+// the Amazon Web Services Price List's public on-demand prices when the job ran;
+// PriceSource is the Price List query that returns the price. Only a Price List
+// price is reported: when the Price List doesn't return the instance's price, the
+// recommendation has no EstimatedCost . An estimate, not a bill.
+type AIRecommendationEstimatedCost struct {
+
+	// The cost of one million output tokens at the deployment's measured output token
+	// rate, at the load the recommendation was judged at.
+	//
+	// This member is required.
+	CostPerMillionTokens *float64
+
+	// HourlyPrice and CostPerMillionTokens are in this currency.
+	//
+	// This member is required.
+	Currency AIRecommendationCurrency
+
+	// The price of the whole deployment per hour: the instance price times
+	// InstanceCount .
+	//
+	// This member is required.
+	HourlyPrice *float64
+
+	// The Amazon Web Services Price List query that returns the price used.
+	//
+	// This member is required.
+	PriceSource *AIRecommendationPriceSource
+
+	noSmithyDocumentSerde
+}
+
+func (v *AIRecommendationEstimatedCost) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AIRecommendationEstimatedCost)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AIRecommendationEstimatedCost) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CostPerMillionTokens != nil {
+		s.WriteFloat64(schemas.AIRecommendationEstimatedCost_CostPerMillionTokens, *v.CostPerMillionTokens)
+	}
+	if v.Currency != "" {
+		s.WriteString(schemas.AIRecommendationEstimatedCost_Currency, string(v.Currency))
+	}
+	if v.HourlyPrice != nil {
+		s.WriteFloat64(schemas.AIRecommendationEstimatedCost_HourlyPrice, *v.HourlyPrice)
+	}
+	if v.PriceSource != nil {
+		s.WriteStruct(schemas.AIRecommendationEstimatedCost_PriceSource)
+		v.PriceSource.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AIRecommendationEstimatedCost) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AIRecommendationEstimatedCost, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AIRecommendationEstimatedCost_CostPerMillionTokens:
+			v.CostPerMillionTokens = new(float64)
+			return d.ReadFloat64(schemas.AIRecommendationEstimatedCost_CostPerMillionTokens, v.CostPerMillionTokens)
+		case schemas.AIRecommendationEstimatedCost_Currency:
+			var ev string
+			if err := d.ReadString(schemas.AIRecommendationEstimatedCost_Currency, &ev); err != nil {
+				return err
+			}
+			v.Currency = AIRecommendationCurrency(ev)
+			return nil
+		case schemas.AIRecommendationEstimatedCost_HourlyPrice:
+			v.HourlyPrice = new(float64)
+			return d.ReadFloat64(schemas.AIRecommendationEstimatedCost_HourlyPrice, v.HourlyPrice)
+		case schemas.AIRecommendationEstimatedCost_PriceSource:
+			v.PriceSource = &AIRecommendationPriceSource{}
+			return v.PriceSource.Deserialize(d)
 		}
 		return nil
 	})
@@ -1750,7 +2322,9 @@ func (v *AIRecommendationModelDetails) SerializeMembers(s smithy.ShapeSerializer
 	if v.InferenceSpecificationName != nil {
 		s.WriteString(schemas.AIRecommendationModelDetails_InferenceSpecificationName, *v.InferenceSpecificationName)
 	}
-	serializeAIRecommendationInstanceDetailList(s, schemas.AIRecommendationModelDetails_InstanceDetails, v.InstanceDetails)
+	if v.InstanceDetails != nil {
+		serializeAIRecommendationInstanceDetailList(s, schemas.AIRecommendationModelDetails_InstanceDetails, v.InstanceDetails)
+	}
 	if v.ModelPackageArn != nil {
 		s.WriteString(schemas.AIRecommendationModelDetails_ModelPackageArn, *v.ModelPackageArn)
 	}
@@ -1766,6 +2340,89 @@ func (v *AIRecommendationModelDetails) Deserialize(d smithy.ShapeDeserializer) e
 		case schemas.AIRecommendationModelDetails_ModelPackageArn:
 			v.ModelPackageArn = new(string)
 			return d.ReadString(schemas.AIRecommendationModelDetails_ModelPackageArn, v.ModelPackageArn)
+		}
+		return nil
+	})
+}
+
+// A limit on the number of cluster nodes of one instance type that a job can use.
+type AIRecommendationNodeLimit struct {
+
+	// The maximum number of nodes that the job can use at one time.
+	//
+	// This member is required.
+	MaxNodes *int32
+
+	// The cluster nodes that the limit applies to.
+	//
+	// This member is required.
+	Selector *AIRecommendationNodeSelector
+
+	noSmithyDocumentSerde
+}
+
+func (v *AIRecommendationNodeLimit) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AIRecommendationNodeLimit)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AIRecommendationNodeLimit) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxNodes != nil {
+		s.WriteInt32(schemas.AIRecommendationNodeLimit_MaxNodes, *v.MaxNodes)
+	}
+	if v.Selector != nil {
+		s.WriteStruct(schemas.AIRecommendationNodeLimit_Selector)
+		v.Selector.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AIRecommendationNodeLimit) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AIRecommendationNodeLimit, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AIRecommendationNodeLimit_MaxNodes:
+			v.MaxNodes = new(int32)
+			return d.ReadInt32(schemas.AIRecommendationNodeLimit_MaxNodes, v.MaxNodes)
+		case schemas.AIRecommendationNodeLimit_Selector:
+			v.Selector = &AIRecommendationNodeSelector{}
+			return v.Selector.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Selects instances by instance type.
+type AIRecommendationNodeSelector struct {
+
+	// The instance type the selection applies to.
+	//
+	// This member is required.
+	InstanceType AIRecommendationInstanceType
+
+	noSmithyDocumentSerde
+}
+
+func (v *AIRecommendationNodeSelector) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AIRecommendationNodeSelector)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AIRecommendationNodeSelector) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InstanceType != "" {
+		s.WriteString(schemas.AIRecommendationNodeSelector_InstanceType, string(v.InstanceType))
+	}
+}
+func (v *AIRecommendationNodeSelector) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AIRecommendationNodeSelector, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AIRecommendationNodeSelector_InstanceType:
+			var ev string
+			if err := d.ReadString(schemas.AIRecommendationNodeSelector_InstanceType, &ev); err != nil {
+				return err
+			}
+			v.InstanceType = AIRecommendationInstanceType(ev)
+			return nil
 		}
 		return nil
 	})
@@ -1792,7 +2449,9 @@ func (v *AIRecommendationOptimizationDetail) Serialize(s smithy.ShapeSerializer)
 }
 
 func (v *AIRecommendationOptimizationDetail) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAIRecommendationOptimizationConfigMap(s, schemas.AIRecommendationOptimizationDetail_OptimizationConfig, v.OptimizationConfig)
+	if v.OptimizationConfig != nil {
+		serializeAIRecommendationOptimizationConfigMap(s, schemas.AIRecommendationOptimizationDetail_OptimizationConfig, v.OptimizationConfig)
+	}
 	if v.OptimizationType != "" {
 		s.WriteString(schemas.AIRecommendationOptimizationDetail_OptimizationType, string(v.OptimizationType))
 	}
@@ -1987,7 +2646,12 @@ func (v *AIRecommendationPerformanceMetric) Deserialize(d smithy.ShapeDeserializ
 // The performance targets for an AI recommendation job.
 type AIRecommendationPerformanceTarget struct {
 
-	// An array of performance constraints that define the optimization objectives.
+	// An array with one performance constraint: the metric recommendations are ranked
+	// by or, where numeric performance targets are enabled, a Target they must meet.
+	// A job with a numeric performance target can use up to 3 instance types,
+	// including the instance types from your capacity reservations. With AdapterSource
+	// , a Target on ttft-ms , throughput , or cost isn't applied, and a Target on any
+	// other metric is rejected.
 	//
 	// This member is required.
 	Constraints []AIRecommendationConstraint
@@ -2002,13 +2666,285 @@ func (v *AIRecommendationPerformanceTarget) Serialize(s smithy.ShapeSerializer) 
 }
 
 func (v *AIRecommendationPerformanceTarget) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAIRecommendationConstraintList(s, schemas.AIRecommendationPerformanceTarget_Constraints, v.Constraints)
+	if v.Constraints != nil {
+		serializeAIRecommendationConstraintList(s, schemas.AIRecommendationPerformanceTarget_Constraints, v.Constraints)
+	}
 }
 func (v *AIRecommendationPerformanceTarget) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AIRecommendationPerformanceTarget, func(s *smithy.Schema) error {
 		switch s {
 		case schemas.AIRecommendationPerformanceTarget_Constraints:
 			return deserializeAIRecommendationConstraintList(d, schemas.AIRecommendationPerformanceTarget_Constraints, &v.Constraints)
+		}
+		return nil
+	})
+}
+
+// One Price List filter: products whose attribute Field equals Value (the
+// GetProducts filter type TERM_MATCH ).
+type AIRecommendationPriceFilter struct {
+
+	// The product attribute, for example regionCode or instanceName .
+	//
+	// This member is required.
+	Field *string
+
+	// The attribute's value, for example us-west-2 or ml.g6e.12xlarge .
+	//
+	// This member is required.
+	Value *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AIRecommendationPriceFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AIRecommendationPriceFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AIRecommendationPriceFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Field != nil {
+		s.WriteString(schemas.AIRecommendationPriceFilter_Field, *v.Field)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.AIRecommendationPriceFilter_Value, *v.Value)
+	}
+}
+func (v *AIRecommendationPriceFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AIRecommendationPriceFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AIRecommendationPriceFilter_Field:
+			v.Field = new(string)
+			return d.ReadString(schemas.AIRecommendationPriceFilter_Field, v.Field)
+		case schemas.AIRecommendationPriceFilter_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.AIRecommendationPriceFilter_Value, v.Value)
+		}
+		return nil
+	})
+}
+
+// Where a price comes from: an Amazon Web Services Price List query, as the
+// ServiceCode and Filters of a Price List GetProducts request. Run that request
+// and it returns one product, whose on-demand price is the instance price used.
+// For a SageMaker AI real-time hosting instance the query is ServiceCode
+// AmazonSageMaker with the filters regionCode (the job's Region), productFamily (
+// ML Instance ), component ( Hosting ) and instanceName (for example
+// ml.g6e.12xlarge ). A price from another service or component arrives as other
+// filter values in the same shape.
+type AIRecommendationPriceSource struct {
+
+	// The query's filters. Every filter must match for a product to be returned.
+	//
+	// This member is required.
+	Filters []AIRecommendationPriceFilter
+
+	// The Price List service code, for example AmazonSageMaker .
+	//
+	// This member is required.
+	ServiceCode *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AIRecommendationPriceSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AIRecommendationPriceSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AIRecommendationPriceSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Filters != nil {
+		serializeAIRecommendationPriceFilterList(s, schemas.AIRecommendationPriceSource_Filters, v.Filters)
+	}
+	if v.ServiceCode != nil {
+		s.WriteString(schemas.AIRecommendationPriceSource_ServiceCode, *v.ServiceCode)
+	}
+}
+func (v *AIRecommendationPriceSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AIRecommendationPriceSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AIRecommendationPriceSource_Filters:
+			return deserializeAIRecommendationPriceFilterList(d, schemas.AIRecommendationPriceSource_Filters, &v.Filters)
+		case schemas.AIRecommendationPriceSource_ServiceCode:
+			v.ServiceCode = new(string)
+			return d.ReadString(schemas.AIRecommendationPriceSource_ServiceCode, v.ServiceCode)
+		}
+		return nil
+	})
+}
+
+// Limits on the resources a recommended deployment may use. Each is a ceiling,
+// not a reservation.
+type AIRecommendationResourceLimits struct {
+
+	// The most accelerator devices a recommended deployment may use, per instance
+	// type. Each instance type may appear at most once and, when InstanceTypes is
+	// set, must be one of them. On a cluster job it must be the instance type
+	// ClusterConfig.ComputeAllowance.NodeLimits selects. An instance type with no
+	// entry has no limit. Absent means no limit.
+	AcceleratorLimits []AIRecommendationAcceleratorLimit
+
+	noSmithyDocumentSerde
+}
+
+func (v *AIRecommendationResourceLimits) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AIRecommendationResourceLimits)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AIRecommendationResourceLimits) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AcceleratorLimits != nil {
+		serializeAIRecommendationAcceleratorLimitList(s, schemas.AIRecommendationResourceLimits_AcceleratorLimits, v.AcceleratorLimits)
+	}
+}
+func (v *AIRecommendationResourceLimits) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AIRecommendationResourceLimits, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AIRecommendationResourceLimits_AcceleratorLimits:
+			return deserializeAIRecommendationAcceleratorLimitList(d, schemas.AIRecommendationResourceLimits_AcceleratorLimits, &v.AcceleratorLimits)
+		}
+		return nil
+	})
+}
+
+// Request routing for a deployment, as in ProductionVariantRoutingConfig .
+type AIRecommendationRoutingConfig struct {
+
+	// The routing strategy. The service recommends LEAST_OUTSTANDING_REQUESTS .
+	//
+	// This member is required.
+	RoutingStrategy AIRecommendationRoutingStrategy
+
+	noSmithyDocumentSerde
+}
+
+func (v *AIRecommendationRoutingConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AIRecommendationRoutingConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AIRecommendationRoutingConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RoutingStrategy != "" {
+		s.WriteString(schemas.AIRecommendationRoutingConfig_RoutingStrategy, string(v.RoutingStrategy))
+	}
+}
+func (v *AIRecommendationRoutingConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AIRecommendationRoutingConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AIRecommendationRoutingConfig_RoutingStrategy:
+			var ev string
+			if err := d.ReadString(schemas.AIRecommendationRoutingConfig_RoutingStrategy, &ev); err != nil {
+				return err
+			}
+			v.RoutingStrategy = AIRecommendationRoutingStrategy(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// One target's result at a recommendation. Latency targets are judged on one
+// model copy; requests-per-second , cost-per-million-tokens and the concurrency
+// entry on the whole deployment. A deployment of several copies meets a latency
+// target judged on one copy when it routes requests as
+// DeploymentConfiguration.RoutingConfig says.
+type AIRecommendationTargetEvaluation struct {
+
+	// The metric this result is for: a numeric target's, or concurrency .
+	//
+	// This member is required.
+	Metric AIRecommendationTargetEvaluationMetric
+
+	// MET when the measured value is within Target : at or below it for a ceiling, and
+	// at or above it for a floor. Otherwise, NOT_MET . The result is judged on the
+	// unrounded value, so a Value that equals Target after rounding can be NOT_MET .
+	// For the concurrency entry, Target is the larger of the AIWorkloadConfig's
+	// concurrency and its concurrency_min floor, of those that apply, Value is the
+	// concurrency the deployment carries ( InstanceCount times CopyCountPerInstance
+	// times the ClientSideConcurrency of each copy), and the result is MET when Value
+	// is at least Target . A recommendation meets the targets only when every result
+	// is MET .
+	//
+	// This member is required.
+	Result AIRecommendationTargetResult
+
+	// The threshold, as requested; for the concurrency entry, the concurrency the
+	// workload requires.
+	//
+	// This member is required.
+	Target *float32
+
+	// The measured value, rounded; for the concurrency entry, the concurrency the
+	// deployment carries. With a stated concurrency, rates and cost are those at that
+	// load, or at the deployment's full capacity when it carries less. Result is
+	// judged on the unrounded value.
+	//
+	// This member is required.
+	Value *float64
+
+	// Absent for metrics that take no statistic.
+	Stat AIRecommendationStat
+
+	noSmithyDocumentSerde
+}
+
+func (v *AIRecommendationTargetEvaluation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AIRecommendationTargetEvaluation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AIRecommendationTargetEvaluation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Metric != "" {
+		s.WriteString(schemas.AIRecommendationTargetEvaluation_Metric, string(v.Metric))
+	}
+	if v.Result != "" {
+		s.WriteString(schemas.AIRecommendationTargetEvaluation_Result, string(v.Result))
+	}
+	if v.Stat != "" {
+		s.WriteString(schemas.AIRecommendationTargetEvaluation_Stat, string(v.Stat))
+	}
+	if v.Target != nil {
+		s.WriteFloat32(schemas.AIRecommendationTargetEvaluation_Target, *v.Target)
+	}
+	if v.Value != nil {
+		s.WriteFloat64(schemas.AIRecommendationTargetEvaluation_Value, *v.Value)
+	}
+}
+func (v *AIRecommendationTargetEvaluation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AIRecommendationTargetEvaluation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AIRecommendationTargetEvaluation_Metric:
+			var ev string
+			if err := d.ReadString(schemas.AIRecommendationTargetEvaluation_Metric, &ev); err != nil {
+				return err
+			}
+			v.Metric = AIRecommendationTargetEvaluationMetric(ev)
+			return nil
+		case schemas.AIRecommendationTargetEvaluation_Result:
+			var ev string
+			if err := d.ReadString(schemas.AIRecommendationTargetEvaluation_Result, &ev); err != nil {
+				return err
+			}
+			v.Result = AIRecommendationTargetResult(ev)
+			return nil
+		case schemas.AIRecommendationTargetEvaluation_Stat:
+			var ev string
+			if err := d.ReadString(schemas.AIRecommendationTargetEvaluation_Stat, &ev); err != nil {
+				return err
+			}
+			v.Stat = AIRecommendationStat(ev)
+			return nil
+		case schemas.AIRecommendationTargetEvaluation_Target:
+			v.Target = new(float32)
+			return d.ReadFloat32(schemas.AIRecommendationTargetEvaluation_Target, v.Target)
+		case schemas.AIRecommendationTargetEvaluation_Value:
+			v.Value = new(float64)
+			return d.ReadFloat64(schemas.AIRecommendationTargetEvaluation_Value, v.Value)
 		}
 		return nil
 	})
@@ -2032,7 +2968,9 @@ func (v *AIWorkloadConfigs) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AIWorkloadConfigs) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeWorkloadSpec(s, schemas.AIWorkloadConfigs_WorkloadSpec, v.WorkloadSpec)
+	if v.WorkloadSpec != nil {
+		serializeWorkloadSpec(s, schemas.AIWorkloadConfigs_WorkloadSpec, v.WorkloadSpec)
+	}
 }
 func (v *AIWorkloadConfigs) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AIWorkloadConfigs, func(s *smithy.Schema) error {
@@ -2420,12 +3358,18 @@ func (v *AlgorithmSpecification) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AlgorithmName != nil {
 		s.WriteString(schemas.AlgorithmSpecification_AlgorithmName, *v.AlgorithmName)
 	}
-	serializeTrainingContainerArguments(s, schemas.AlgorithmSpecification_ContainerArguments, v.ContainerArguments)
-	serializeTrainingContainerEntrypoint(s, schemas.AlgorithmSpecification_ContainerEntrypoint, v.ContainerEntrypoint)
+	if v.ContainerArguments != nil {
+		serializeTrainingContainerArguments(s, schemas.AlgorithmSpecification_ContainerArguments, v.ContainerArguments)
+	}
+	if v.ContainerEntrypoint != nil {
+		serializeTrainingContainerEntrypoint(s, schemas.AlgorithmSpecification_ContainerEntrypoint, v.ContainerEntrypoint)
+	}
 	if v.EnableSageMakerMetricsTimeSeries != nil {
 		s.WriteBool(schemas.AlgorithmSpecification_EnableSageMakerMetricsTimeSeries, *v.EnableSageMakerMetricsTimeSeries)
 	}
-	serializeMetricDefinitionList(s, schemas.AlgorithmSpecification_MetricDefinitions, v.MetricDefinitions)
+	if v.MetricDefinitions != nil {
+		serializeMetricDefinitionList(s, schemas.AlgorithmSpecification_MetricDefinitions, v.MetricDefinitions)
+	}
 	if v.TrainingImage != nil {
 		s.WriteString(schemas.AlgorithmSpecification_TrainingImage, *v.TrainingImage)
 	}
@@ -2490,8 +3434,12 @@ func (v *AlgorithmStatusDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AlgorithmStatusDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAlgorithmStatusItemList(s, schemas.AlgorithmStatusDetails_ImageScanStatuses, v.ImageScanStatuses)
-	serializeAlgorithmStatusItemList(s, schemas.AlgorithmStatusDetails_ValidationStatuses, v.ValidationStatuses)
+	if v.ImageScanStatuses != nil {
+		serializeAlgorithmStatusItemList(s, schemas.AlgorithmStatusDetails_ImageScanStatuses, v.ImageScanStatuses)
+	}
+	if v.ValidationStatuses != nil {
+		serializeAlgorithmStatusItemList(s, schemas.AlgorithmStatusDetails_ValidationStatuses, v.ValidationStatuses)
+	}
 }
 func (v *AlgorithmStatusDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AlgorithmStatusDetails, func(s *smithy.Schema) error {
@@ -2731,7 +3679,9 @@ func (v *AlgorithmValidationSpecification) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AlgorithmValidationSpecification) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAlgorithmValidationProfiles(s, schemas.AlgorithmValidationSpecification_ValidationProfiles, v.ValidationProfiles)
+	if v.ValidationProfiles != nil {
+		serializeAlgorithmValidationProfiles(s, schemas.AlgorithmValidationSpecification_ValidationProfiles, v.ValidationProfiles)
+	}
 	if v.ValidationRole != nil {
 		s.WriteString(schemas.AlgorithmValidationSpecification_ValidationRole, *v.ValidationRole)
 	}
@@ -2744,6 +3694,47 @@ func (v *AlgorithmValidationSpecification) Deserialize(d smithy.ShapeDeserialize
 		case schemas.AlgorithmValidationSpecification_ValidationRole:
 			v.ValidationRole = new(string)
 			return d.ReadString(schemas.AlgorithmValidationSpecification_ValidationRole, v.ValidationRole)
+		}
+		return nil
+	})
+}
+
+// The aliases to add to and remove from a pipeline version. An alias can't appear
+// in both lists. After the update, the version can have up to 10 aliases.
+type AliasOperations struct {
+
+	// The aliases to add to the pipeline version. If you assigned an alias to another
+	// version of the same pipeline, you must remove it from that version before you
+	// add it here.
+	Add []string
+
+	// The aliases to remove from the pipeline version.
+	Remove []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AliasOperations) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AliasOperations)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AliasOperations) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Add != nil {
+		serializePipelineVersionAliasList(s, schemas.AliasOperations_Add, v.Add)
+	}
+	if v.Remove != nil {
+		serializePipelineVersionAliasList(s, schemas.AliasOperations_Remove, v.Remove)
+	}
+}
+func (v *AliasOperations) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AliasOperations, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AliasOperations_Add:
+			return deserializePipelineVersionAliasList(d, schemas.AliasOperations_Add, &v.Add)
+		case schemas.AliasOperations_Remove:
+			return deserializePipelineVersionAliasList(d, schemas.AliasOperations_Remove, &v.Remove)
 		}
 		return nil
 	})
@@ -3898,8 +4889,12 @@ func (v *AppSpecification) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AppSpecification) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeContainerArguments(s, schemas.AppSpecification_ContainerArguments, v.ContainerArguments)
-	serializeContainerEntrypoint(s, schemas.AppSpecification_ContainerEntrypoint, v.ContainerEntrypoint)
+	if v.ContainerArguments != nil {
+		serializeContainerArguments(s, schemas.AppSpecification_ContainerArguments, v.ContainerArguments)
+	}
+	if v.ContainerEntrypoint != nil {
+		serializeContainerEntrypoint(s, schemas.AppSpecification_ContainerEntrypoint, v.ContainerEntrypoint)
+	}
 	if v.ImageUri != nil {
 		s.WriteString(schemas.AppSpecification_ImageUri, *v.ImageUri)
 	}
@@ -3940,7 +4935,9 @@ func (v *ArtifactSource) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ArtifactSource) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeArtifactSourceTypes(s, schemas.ArtifactSource_SourceTypes, v.SourceTypes)
+	if v.SourceTypes != nil {
+		serializeArtifactSourceTypes(s, schemas.ArtifactSource_SourceTypes, v.SourceTypes)
+	}
 	if v.SourceUri != nil {
 		s.WriteString(schemas.ArtifactSource_SourceUri, *v.SourceUri)
 	}
@@ -4351,7 +5348,9 @@ func (v *AsyncInferenceNotificationConfig) SerializeMembers(s smithy.ShapeSerial
 	if v.ErrorTopic != nil {
 		s.WriteString(schemas.AsyncInferenceNotificationConfig_ErrorTopic, *v.ErrorTopic)
 	}
-	serializeAsyncNotificationTopicTypeList(s, schemas.AsyncInferenceNotificationConfig_IncludeInferenceResponseIn, v.IncludeInferenceResponseIn)
+	if v.IncludeInferenceResponseIn != nil {
+		serializeAsyncNotificationTopicTypeList(s, schemas.AsyncInferenceNotificationConfig_IncludeInferenceResponseIn, v.IncludeInferenceResponseIn)
+	}
 	if v.SuccessTopic != nil {
 		s.WriteString(schemas.AsyncInferenceNotificationConfig_SuccessTopic, *v.SuccessTopic)
 	}
@@ -4548,6 +5547,50 @@ func (v *AthenaDatasetDefinition) Deserialize(d smithy.ShapeDeserializer) error 
 	})
 }
 
+// The query execution identifier and the result output location for the Amazon
+// Athena query that an Athena step runs.
+type AthenaStepMetadata struct {
+
+	// The unique identifier of the Amazon Athena query execution that was run by this
+	// step execution.
+	QueryExecutionId *string
+
+	// The Amazon S3 location of the Amazon Athena query results. This is the
+	// effective output location reported by GetQueryExecution for the query. This
+	// value can be absent when the query uses Athena managed query results.
+	S3OutputLocation *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AthenaStepMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AthenaStepMetadata)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AthenaStepMetadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.QueryExecutionId != nil {
+		s.WriteString(schemas.AthenaStepMetadata_QueryExecutionId, *v.QueryExecutionId)
+	}
+	if v.S3OutputLocation != nil {
+		s.WriteString(schemas.AthenaStepMetadata_S3OutputLocation, *v.S3OutputLocation)
+	}
+}
+func (v *AthenaStepMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AthenaStepMetadata, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AthenaStepMetadata_QueryExecutionId:
+			v.QueryExecutionId = new(string)
+			return d.ReadString(schemas.AthenaStepMetadata_QueryExecutionId, v.QueryExecutionId)
+		case schemas.AthenaStepMetadata_S3OutputLocation:
+			v.S3OutputLocation = new(string)
+			return d.ReadString(schemas.AthenaStepMetadata_S3OutputLocation, v.S3OutputLocation)
+		}
+		return nil
+	})
+}
+
 // Contains a presigned URL and its associated local file path for downloading hub
 // content artifacts.
 type AuthorizedUrl struct {
@@ -4662,7 +5705,9 @@ func (v *AutoMLAlgorithmConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AutoMLAlgorithmConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAutoMLAlgorithms(s, schemas.AutoMLAlgorithmConfig_AutoMLAlgorithms, v.AutoMLAlgorithms)
+	if v.AutoMLAlgorithms != nil {
+		serializeAutoMLAlgorithms(s, schemas.AutoMLAlgorithmConfig_AutoMLAlgorithms, v.AutoMLAlgorithms)
+	}
 }
 func (v *AutoMLAlgorithmConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AutoMLAlgorithmConfig, func(s *smithy.Schema) error {
@@ -4750,7 +5795,9 @@ func (v *AutoMLCandidate) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CandidateStatus != "" {
 		s.WriteString(schemas.AutoMLCandidate_CandidateStatus, string(v.CandidateStatus))
 	}
-	serializeCandidateSteps(s, schemas.AutoMLCandidate_CandidateSteps, v.CandidateSteps)
+	if v.CandidateSteps != nil {
+		serializeCandidateSteps(s, schemas.AutoMLCandidate_CandidateSteps, v.CandidateSteps)
+	}
 	if v.CreationTime != nil {
 		s.WriteTime(schemas.AutoMLCandidate_CreationTime, *v.CreationTime)
 	}
@@ -4765,8 +5812,12 @@ func (v *AutoMLCandidate) SerializeMembers(s smithy.ShapeSerializer) {
 		v.FinalAutoMLJobObjectiveMetric.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAutoMLInferenceContainerDefinitions(s, schemas.AutoMLCandidate_InferenceContainerDefinitions, v.InferenceContainerDefinitions)
-	serializeAutoMLContainerDefinitions(s, schemas.AutoMLCandidate_InferenceContainers, v.InferenceContainers)
+	if v.InferenceContainerDefinitions != nil {
+		serializeAutoMLInferenceContainerDefinitions(s, schemas.AutoMLCandidate_InferenceContainerDefinitions, v.InferenceContainerDefinitions)
+	}
+	if v.InferenceContainers != nil {
+		serializeAutoMLContainerDefinitions(s, schemas.AutoMLCandidate_InferenceContainers, v.InferenceContainers)
+	}
 	if v.LastModifiedTime != nil {
 		s.WriteTime(schemas.AutoMLCandidate_LastModifiedTime, *v.LastModifiedTime)
 	}
@@ -4895,7 +5946,9 @@ func (v *AutoMLCandidateGenerationConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AutoMLCandidateGenerationConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAutoMLAlgorithmsConfig(s, schemas.AutoMLCandidateGenerationConfig_AlgorithmsConfig, v.AlgorithmsConfig)
+	if v.AlgorithmsConfig != nil {
+		serializeAutoMLAlgorithmsConfig(s, schemas.AutoMLCandidateGenerationConfig_AlgorithmsConfig, v.AlgorithmsConfig)
+	}
 	if v.FeatureSpecificationS3Uri != nil {
 		s.WriteString(schemas.AutoMLCandidateGenerationConfig_FeatureSpecificationS3Uri, *v.FeatureSpecificationS3Uri)
 	}
@@ -5174,7 +6227,9 @@ func (v *AutoMLContainerDefinition) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AutoMLContainerDefinition) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeEnvironmentMap(s, schemas.AutoMLContainerDefinition_Environment, v.Environment)
+	if v.Environment != nil {
+		serializeEnvironmentMap(s, schemas.AutoMLContainerDefinition_Environment, v.Environment)
+	}
 	if v.Image != nil {
 		s.WriteString(schemas.AutoMLContainerDefinition_Image, *v.Image)
 	}
@@ -5786,7 +6841,9 @@ func (v *AutoMLJobSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LastModifiedTime != nil {
 		s.WriteTime(schemas.AutoMLJobSummary_LastModifiedTime, *v.LastModifiedTime)
 	}
-	serializeAutoMLPartialFailureReasons(s, schemas.AutoMLJobSummary_PartialFailureReasons, v.PartialFailureReasons)
+	if v.PartialFailureReasons != nil {
+		serializeAutoMLPartialFailureReasons(s, schemas.AutoMLJobSummary_PartialFailureReasons, v.PartialFailureReasons)
+	}
 }
 func (v *AutoMLJobSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AutoMLJobSummary, func(s *smithy.Schema) error {
@@ -6087,7 +7144,9 @@ func (v *AutoMLResolvedAttributes) SerializeMembers(s smithy.ShapeSerializer) {
 		v.AutoMLJobObjective.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAutoMLProblemTypeResolvedAttributes(s, schemas.AutoMLResolvedAttributes_AutoMLProblemTypeResolvedAttributes, v.AutoMLProblemTypeResolvedAttributes)
+	if v.AutoMLProblemTypeResolvedAttributes != nil {
+		serializeAutoMLProblemTypeResolvedAttributes(s, schemas.AutoMLResolvedAttributes_AutoMLProblemTypeResolvedAttributes, v.AutoMLProblemTypeResolvedAttributes)
+	}
 	if v.CompletionCriteria != nil {
 		s.WriteStruct(schemas.AutoMLResolvedAttributes_CompletionCriteria)
 		v.CompletionCriteria.SerializeMembers(s)
@@ -6311,7 +7370,9 @@ func (v *AutoRollbackConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AutoRollbackConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAlarmList(s, schemas.AutoRollbackConfig_Alarms, v.Alarms)
+	if v.Alarms != nil {
+		serializeAlarmList(s, schemas.AutoRollbackConfig_Alarms, v.Alarms)
+	}
 }
 func (v *AutoRollbackConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AutoRollbackConfig, func(s *smithy.Schema) error {
@@ -6414,7 +7475,9 @@ func (v *AvailableUpgrade) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AvailableUpgrade) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeReleaseNotesList(s, schemas.AvailableUpgrade_ReleaseNotes, v.ReleaseNotes)
+	if v.ReleaseNotes != nil {
+		serializeReleaseNotesList(s, schemas.AvailableUpgrade_ReleaseNotes, v.ReleaseNotes)
+	}
 	if v.Version != nil {
 		s.WriteString(schemas.AvailableUpgrade_Version, *v.Version)
 	}
@@ -6520,7 +7583,9 @@ func (v *BatchAddClusterNodesError) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *BatchAddClusterNodesError) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeClusterAvailabilityZones(s, schemas.BatchAddClusterNodesError_AvailabilityZones, v.AvailabilityZones)
+	if v.AvailabilityZones != nil {
+		serializeClusterAvailabilityZones(s, schemas.BatchAddClusterNodesError_AvailabilityZones, v.AvailabilityZones)
+	}
 	if v.ErrorCode != "" {
 		s.WriteString(schemas.BatchAddClusterNodesError_ErrorCode, string(v.ErrorCode))
 	}
@@ -6530,7 +7595,9 @@ func (v *BatchAddClusterNodesError) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.InstanceGroupName != nil {
 		s.WriteString(schemas.BatchAddClusterNodesError_InstanceGroupName, *v.InstanceGroupName)
 	}
-	serializeClusterInstanceTypes(s, schemas.BatchAddClusterNodesError_InstanceTypes, v.InstanceTypes)
+	if v.InstanceTypes != nil {
+		serializeClusterInstanceTypes(s, schemas.BatchAddClusterNodesError_InstanceTypes, v.InstanceTypes)
+	}
 	if v.Message != nil {
 		s.WriteString(schemas.BatchAddClusterNodesError_Message, *v.Message)
 	}
@@ -7471,6 +8538,51 @@ func (v *BedrockModelImportMetadata) Deserialize(d smithy.ShapeDeserializer) err
 	})
 }
 
+// An Amazon Bedrock model that a model monitor configuration monitors.
+type BedrockModelSource struct {
+
+	// The ID of the Amazon Bedrock model.
+	//
+	// This member is required.
+	ModelId *string
+
+	// Limits monitoring to the model invocations that carry these Amazon Bedrock
+	// request metadata entries. For more information, see [request metadata]in the Amazon Bedrock User
+	// Guide.
+	//
+	// [request metadata]: https://docs.aws.amazon.com/bedrock/latest/userguide/cost-mgmt-request-metadata.html
+	RequestMetadata map[string]string
+
+	noSmithyDocumentSerde
+}
+
+func (v *BedrockModelSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BedrockModelSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BedrockModelSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ModelId != nil {
+		s.WriteString(schemas.BedrockModelSource_ModelId, *v.ModelId)
+	}
+	if v.RequestMetadata != nil {
+		serializeBedrockRequestMetadata(s, schemas.BedrockModelSource_RequestMetadata, v.RequestMetadata)
+	}
+}
+func (v *BedrockModelSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BedrockModelSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BedrockModelSource_ModelId:
+			v.ModelId = new(string)
+			return d.ReadString(schemas.BedrockModelSource_ModelId, v.ModelId)
+		case schemas.BedrockModelSource_RequestMetadata:
+			return deserializeBedrockRequestMetadata(d, schemas.BedrockModelSource_RequestMetadata, &v.RequestMetadata)
+		}
+		return nil
+	})
+}
+
 // The metadata of the Amazon Bedrock provisioned model throughput.
 type BedrockProvisionedModelThroughputMetadata struct {
 
@@ -7587,6 +8699,55 @@ func (v *Bias) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Bias_Report:
 			v.Report = &MetricsSource{}
 			return v.Report.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The billable token usage for a training session, broken down by operation type.
+type BillableTokenUsage struct {
+
+	// The number of prefill tokens consumed.
+	PrefillTokenCount *int64
+
+	// The number of sample tokens consumed.
+	SampleTokenCount *int64
+
+	// The number of training tokens consumed.
+	TrainingTokenCount *int64
+
+	noSmithyDocumentSerde
+}
+
+func (v *BillableTokenUsage) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BillableTokenUsage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BillableTokenUsage) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PrefillTokenCount != nil {
+		s.WriteInt64(schemas.BillableTokenUsage_PrefillTokenCount, *v.PrefillTokenCount)
+	}
+	if v.SampleTokenCount != nil {
+		s.WriteInt64(schemas.BillableTokenUsage_SampleTokenCount, *v.SampleTokenCount)
+	}
+	if v.TrainingTokenCount != nil {
+		s.WriteInt64(schemas.BillableTokenUsage_TrainingTokenCount, *v.TrainingTokenCount)
+	}
+}
+func (v *BillableTokenUsage) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BillableTokenUsage, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BillableTokenUsage_PrefillTokenCount:
+			v.PrefillTokenCount = new(int64)
+			return d.ReadInt64(schemas.BillableTokenUsage_PrefillTokenCount, v.PrefillTokenCount)
+		case schemas.BillableTokenUsage_SampleTokenCount:
+			v.SampleTokenCount = new(int64)
+			return d.ReadInt64(schemas.BillableTokenUsage_SampleTokenCount, v.SampleTokenCount)
+		case schemas.BillableTokenUsage_TrainingTokenCount:
+			v.TrainingTokenCount = new(int64)
+			return d.ReadInt64(schemas.BillableTokenUsage_TrainingTokenCount, v.TrainingTokenCount)
 		}
 		return nil
 	})
@@ -7711,7 +8872,9 @@ func (v *CallbackStepMetadata) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CallbackToken != nil {
 		s.WriteString(schemas.CallbackStepMetadata_CallbackToken, *v.CallbackToken)
 	}
-	serializeOutputParameterList(s, schemas.CallbackStepMetadata_OutputParameters, v.OutputParameters)
+	if v.OutputParameters != nil {
+		serializeOutputParameterList(s, schemas.CallbackStepMetadata_OutputParameters, v.OutputParameters)
+	}
 	if v.SqsQueueUrl != nil {
 		s.WriteString(schemas.CallbackStepMetadata_SqsQueueUrl, *v.SqsQueueUrl)
 	}
@@ -7852,7 +9015,9 @@ func (v *CandidateGenerationConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CandidateGenerationConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAutoMLAlgorithmsConfig(s, schemas.CandidateGenerationConfig_AlgorithmsConfig, v.AlgorithmsConfig)
+	if v.AlgorithmsConfig != nil {
+		serializeAutoMLAlgorithmsConfig(s, schemas.CandidateGenerationConfig_AlgorithmsConfig, v.AlgorithmsConfig)
+	}
 }
 func (v *CandidateGenerationConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CandidateGenerationConfig, func(s *smithy.Schema) error {
@@ -7888,7 +9053,9 @@ func (v *CandidateProperties) SerializeMembers(s smithy.ShapeSerializer) {
 		v.CandidateArtifactLocations.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeMetricDataList(s, schemas.CandidateProperties_CandidateMetrics, v.CandidateMetrics)
+	if v.CandidateMetrics != nil {
+		serializeMetricDataList(s, schemas.CandidateProperties_CandidateMetrics, v.CandidateMetrics)
+	}
 }
 func (v *CandidateProperties) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CandidateProperties, func(s *smithy.Schema) error {
@@ -7956,7 +9123,9 @@ func (v *CanvasAppSettings) SerializeMembers(s smithy.ShapeSerializer) {
 		v.GenerativeAiSettings.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeIdentityProviderOAuthSettings(s, schemas.CanvasAppSettings_IdentityProviderOAuthSettings, v.IdentityProviderOAuthSettings)
+	if v.IdentityProviderOAuthSettings != nil {
+		serializeIdentityProviderOAuthSettings(s, schemas.CanvasAppSettings_IdentityProviderOAuthSettings, v.IdentityProviderOAuthSettings)
+	}
 	if v.KendraSettings != nil {
 		s.WriteStruct(schemas.CanvasAppSettings_KendraSettings)
 		v.KendraSettings.SerializeMembers(s)
@@ -8050,6 +9219,736 @@ func (v *CapacityReservation) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.Type = CapacityReservationType(ev)
 			return nil
+		}
+		return nil
+	})
+}
+
+// Details about a SageMaker Capacity Reservation. A SageMaker Capacity
+// Reservation reserves a number of instances of one instance type in one
+// Availability Zone for a period of time.
+type CapacityReservationDetail struct {
+
+	// The ID of the Availability Zone of the reserved instances, for example use1-az1
+	// . An Availability Zone ID identifies the same physical zone in every account.
+	//
+	// This member is required.
+	AvailabilityZoneId *string
+
+	// The time when the SageMaker Capacity Reservation was created.
+	//
+	// This member is required.
+	CreationTime *time.Time
+
+	// The SageMaker AI instance type of the reserved instances, for example
+	// ml.p5.48xlarge .
+	//
+	// This member is required.
+	InstanceType *string
+
+	// The ID of the Amazon Web Services account that owns the SageMaker Capacity
+	// Reservation.
+	//
+	// This member is required.
+	Owner *string
+
+	// The Amazon Resource Name (ARN) of the SageMaker Capacity Reservation.
+	//
+	// This member is required.
+	SMCapacityReservationArn *string
+
+	// The ID of the SageMaker Capacity Reservation. The ID is the last part of the
+	// ARN and starts with smcr- .
+	//
+	// This member is required.
+	SMCapacityReservationId *string
+
+	// The time when the reserved instances become available.
+	//
+	// This member is required.
+	StartTime *time.Time
+
+	// The status of the SageMaker Capacity Reservation. SageMaker AI sets the status
+	// from the start and end times of the reservation. Valid values:
+	//
+	// Scheduled The current time is before StartTime .
+	//
+	// Active The current time is between StartTime and EndTime . You can use the
+	// reserved instances.
+	//
+	// Expired The current time is at or after EndTime .
+	//
+	// This member is required.
+	Status CapacityReservationStatus
+
+	// The number of instances in the SageMaker Capacity Reservation.
+	//
+	// This member is required.
+	TotalInstanceCount *int32
+
+	// The name of the Availability Zone of the reserved instances, for example
+	// us-east-1a . Availability Zone names can map to different physical zones in
+	// different accounts. To identify the same zone across accounts, use
+	// AvailabilityZoneId .
+	AvailabilityZone *string
+
+	// The time when the SageMaker Capacity Reservation ends. This value is not
+	// returned if the reservation has no end time.
+	EndTime *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *CapacityReservationDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CapacityReservationDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CapacityReservationDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailabilityZone != nil {
+		s.WriteString(schemas.CapacityReservationDetail_AvailabilityZone, *v.AvailabilityZone)
+	}
+	if v.AvailabilityZoneId != nil {
+		s.WriteString(schemas.CapacityReservationDetail_AvailabilityZoneId, *v.AvailabilityZoneId)
+	}
+	if v.CreationTime != nil {
+		s.WriteTime(schemas.CapacityReservationDetail_CreationTime, *v.CreationTime)
+	}
+	if v.EndTime != nil {
+		s.WriteTime(schemas.CapacityReservationDetail_EndTime, *v.EndTime)
+	}
+	if v.InstanceType != nil {
+		s.WriteString(schemas.CapacityReservationDetail_InstanceType, *v.InstanceType)
+	}
+	if v.Owner != nil {
+		s.WriteString(schemas.CapacityReservationDetail_Owner, *v.Owner)
+	}
+	if v.SMCapacityReservationArn != nil {
+		s.WriteString(schemas.CapacityReservationDetail_SMCapacityReservationArn, *v.SMCapacityReservationArn)
+	}
+	if v.SMCapacityReservationId != nil {
+		s.WriteString(schemas.CapacityReservationDetail_SMCapacityReservationId, *v.SMCapacityReservationId)
+	}
+	if v.StartTime != nil {
+		s.WriteTime(schemas.CapacityReservationDetail_StartTime, *v.StartTime)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.CapacityReservationDetail_Status, string(v.Status))
+	}
+	if v.TotalInstanceCount != nil {
+		s.WriteInt32(schemas.CapacityReservationDetail_TotalInstanceCount, *v.TotalInstanceCount)
+	}
+}
+func (v *CapacityReservationDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CapacityReservationDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CapacityReservationDetail_AvailabilityZone:
+			v.AvailabilityZone = new(string)
+			return d.ReadString(schemas.CapacityReservationDetail_AvailabilityZone, v.AvailabilityZone)
+		case schemas.CapacityReservationDetail_AvailabilityZoneId:
+			v.AvailabilityZoneId = new(string)
+			return d.ReadString(schemas.CapacityReservationDetail_AvailabilityZoneId, v.AvailabilityZoneId)
+		case schemas.CapacityReservationDetail_CreationTime:
+			v.CreationTime = new(time.Time)
+			return d.ReadTime(schemas.CapacityReservationDetail_CreationTime, v.CreationTime)
+		case schemas.CapacityReservationDetail_EndTime:
+			v.EndTime = new(time.Time)
+			return d.ReadTime(schemas.CapacityReservationDetail_EndTime, v.EndTime)
+		case schemas.CapacityReservationDetail_InstanceType:
+			v.InstanceType = new(string)
+			return d.ReadString(schemas.CapacityReservationDetail_InstanceType, v.InstanceType)
+		case schemas.CapacityReservationDetail_Owner:
+			v.Owner = new(string)
+			return d.ReadString(schemas.CapacityReservationDetail_Owner, v.Owner)
+		case schemas.CapacityReservationDetail_SMCapacityReservationArn:
+			v.SMCapacityReservationArn = new(string)
+			return d.ReadString(schemas.CapacityReservationDetail_SMCapacityReservationArn, v.SMCapacityReservationArn)
+		case schemas.CapacityReservationDetail_SMCapacityReservationId:
+			v.SMCapacityReservationId = new(string)
+			return d.ReadString(schemas.CapacityReservationDetail_SMCapacityReservationId, v.SMCapacityReservationId)
+		case schemas.CapacityReservationDetail_StartTime:
+			v.StartTime = new(time.Time)
+			return d.ReadTime(schemas.CapacityReservationDetail_StartTime, v.StartTime)
+		case schemas.CapacityReservationDetail_Status:
+			var ev string
+			if err := d.ReadString(schemas.CapacityReservationDetail_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = CapacityReservationStatus(ev)
+			return nil
+		case schemas.CapacityReservationDetail_TotalInstanceCount:
+			v.TotalInstanceCount = new(int32)
+			return d.ReadInt32(schemas.CapacityReservationDetail_TotalInstanceCount, v.TotalInstanceCount)
+		}
+		return nil
+	})
+}
+
+// The association between the SageMaker AI endpoints in your account and a
+// SageMaker Capacity Reservation, through one ML capacity reservation. To use the
+// reserved instances for an endpoint, specify the ML capacity reservation ARN in
+// the MlReservationArn field of ProductionVariantCapacityReservationConfig when
+// you call CreateEndpointConfig .
+type CapacityReservationEndpointsAssociation struct {
+
+	// The time when SageMaker AI started the current association. This time resets
+	// when you add the association again after it was removed or after it failed.
+	//
+	// This member is required.
+	AssociatedTime *time.Time
+
+	// The status of the association. Valid values:
+	//
+	// Pending SageMaker AI is adding or removing the association.
+	//
+	// Active The resources are associated with the SageMaker Capacity Reservation and
+	// can use its instances.
+	//
+	// Inactive The resources are not associated with the SageMaker Capacity
+	// Reservation.
+	//
+	// This member is required.
+	Status CapacityReservationOptInStatus
+
+	// Whether one endpoint or multiple endpoints can use the ML capacity reservation.
+	// Valid values:
+	//
+	// SingleEndpoint Only one endpoint can use the ML capacity reservation.
+	//
+	// MultipleEndpoints Multiple endpoints can use the ML capacity reservation.
+	EndpointSharing CapacityReservationEndpointSharing
+
+	// The reason that the most recent attempt to add or remove the association
+	// failed. This value is returned only when the most recent attempt failed. After a
+	// failure to add the association, the status is Inactive . After a failure to
+	// remove the association, the status is Active .
+	FailureReason *string
+
+	// How endpoints in your account match the ML capacity reservation. Valid values:
+	//
+	// Open Endpoints in your account use the ML capacity reservation automatically
+	// when their instance type matches. You don't specify the ML capacity reservation
+	// ARN when you create the endpoint.
+	//
+	// Targeted An endpoint uses the ML capacity reservation only when you specify its
+	// ARN when you create or update the endpoint.
+	MatchCriteria CapacityReservationMatchCriteria
+
+	// The Amazon Resource Name (ARN) of the ML capacity reservation. Specify this ARN
+	// in CreateEndpointConfig to use the reserved instances for an endpoint. For a
+	// new ML capacity reservation, this value is returned when the status is Active .
+	MlReservationArn *string
+
+	// The name of the ML capacity reservation. The name is the last part of the ML
+	// capacity reservation ARN.
+	MlReservationId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *CapacityReservationEndpointsAssociation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CapacityReservationEndpointsAssociation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CapacityReservationEndpointsAssociation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssociatedTime != nil {
+		s.WriteTime(schemas.CapacityReservationEndpointsAssociation_AssociatedTime, *v.AssociatedTime)
+	}
+	if v.EndpointSharing != "" {
+		s.WriteString(schemas.CapacityReservationEndpointsAssociation_EndpointSharing, string(v.EndpointSharing))
+	}
+	if v.FailureReason != nil {
+		s.WriteString(schemas.CapacityReservationEndpointsAssociation_FailureReason, *v.FailureReason)
+	}
+	if v.MatchCriteria != "" {
+		s.WriteString(schemas.CapacityReservationEndpointsAssociation_MatchCriteria, string(v.MatchCriteria))
+	}
+	if v.MlReservationArn != nil {
+		s.WriteString(schemas.CapacityReservationEndpointsAssociation_MlReservationArn, *v.MlReservationArn)
+	}
+	if v.MlReservationId != nil {
+		s.WriteString(schemas.CapacityReservationEndpointsAssociation_MlReservationId, *v.MlReservationId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.CapacityReservationEndpointsAssociation_Status, string(v.Status))
+	}
+}
+func (v *CapacityReservationEndpointsAssociation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CapacityReservationEndpointsAssociation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CapacityReservationEndpointsAssociation_AssociatedTime:
+			v.AssociatedTime = new(time.Time)
+			return d.ReadTime(schemas.CapacityReservationEndpointsAssociation_AssociatedTime, v.AssociatedTime)
+		case schemas.CapacityReservationEndpointsAssociation_EndpointSharing:
+			var ev string
+			if err := d.ReadString(schemas.CapacityReservationEndpointsAssociation_EndpointSharing, &ev); err != nil {
+				return err
+			}
+			v.EndpointSharing = CapacityReservationEndpointSharing(ev)
+			return nil
+		case schemas.CapacityReservationEndpointsAssociation_FailureReason:
+			v.FailureReason = new(string)
+			return d.ReadString(schemas.CapacityReservationEndpointsAssociation_FailureReason, v.FailureReason)
+		case schemas.CapacityReservationEndpointsAssociation_MatchCriteria:
+			var ev string
+			if err := d.ReadString(schemas.CapacityReservationEndpointsAssociation_MatchCriteria, &ev); err != nil {
+				return err
+			}
+			v.MatchCriteria = CapacityReservationMatchCriteria(ev)
+			return nil
+		case schemas.CapacityReservationEndpointsAssociation_MlReservationArn:
+			v.MlReservationArn = new(string)
+			return d.ReadString(schemas.CapacityReservationEndpointsAssociation_MlReservationArn, v.MlReservationArn)
+		case schemas.CapacityReservationEndpointsAssociation_MlReservationId:
+			v.MlReservationId = new(string)
+			return d.ReadString(schemas.CapacityReservationEndpointsAssociation_MlReservationId, v.MlReservationId)
+		case schemas.CapacityReservationEndpointsAssociation_Status:
+			var ev string
+			if err := d.ReadString(schemas.CapacityReservationEndpointsAssociation_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = CapacityReservationOptInStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A filter for the ListCapacityReservations operation. A reservation matches the
+// filter when its value for Name equals any of the values in Values .
+type CapacityReservationFilter struct {
+
+	// The name of the field to filter on. The only supported value is Status .
+	//
+	// This member is required.
+	Name CapacityReservationFilterName
+
+	// The values to match. For the Status filter, valid values are Scheduled , Active
+	// , and Expired . Values are case sensitive. You can specify up to 10 values.
+	//
+	// This member is required.
+	Values []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *CapacityReservationFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CapacityReservationFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CapacityReservationFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != "" {
+		s.WriteString(schemas.CapacityReservationFilter_Name, string(v.Name))
+	}
+	if v.Values != nil {
+		serializeCapacityReservationFilterValues(s, schemas.CapacityReservationFilter_Values, v.Values)
+	}
+}
+func (v *CapacityReservationFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CapacityReservationFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CapacityReservationFilter_Name:
+			var ev string
+			if err := d.ReadString(schemas.CapacityReservationFilter_Name, &ev); err != nil {
+				return err
+			}
+			v.Name = CapacityReservationFilterName(ev)
+			return nil
+		case schemas.CapacityReservationFilter_Values:
+			return deserializeCapacityReservationFilterValues(d, schemas.CapacityReservationFilter_Values, &v.Values)
+		}
+		return nil
+	})
+}
+
+// The association between the SageMaker AI HyperPod clusters in your account and
+// a SageMaker Capacity Reservation.
+type CapacityReservationHyperPodClustersAssociation struct {
+
+	// The time when SageMaker AI started the current association. This time resets
+	// when you add the association again after it was removed or after it failed.
+	//
+	// This member is required.
+	AssociatedTime *time.Time
+
+	// The status of the association. Valid values:
+	//
+	// Pending SageMaker AI is adding or removing the association.
+	//
+	// Active The resources are associated with the SageMaker Capacity Reservation and
+	// can use its instances.
+	//
+	// Inactive The resources are not associated with the SageMaker Capacity
+	// Reservation.
+	//
+	// This member is required.
+	Status CapacityReservationOptInStatus
+
+	// The reason that the most recent attempt to add or remove the association
+	// failed. This value is returned only when the most recent attempt failed. After a
+	// failure to add the association, the status is Inactive . After a failure to
+	// remove the association, the status is Active .
+	FailureReason *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *CapacityReservationHyperPodClustersAssociation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CapacityReservationHyperPodClustersAssociation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CapacityReservationHyperPodClustersAssociation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssociatedTime != nil {
+		s.WriteTime(schemas.CapacityReservationHyperPodClustersAssociation_AssociatedTime, *v.AssociatedTime)
+	}
+	if v.FailureReason != nil {
+		s.WriteString(schemas.CapacityReservationHyperPodClustersAssociation_FailureReason, *v.FailureReason)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.CapacityReservationHyperPodClustersAssociation_Status, string(v.Status))
+	}
+}
+func (v *CapacityReservationHyperPodClustersAssociation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CapacityReservationHyperPodClustersAssociation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CapacityReservationHyperPodClustersAssociation_AssociatedTime:
+			v.AssociatedTime = new(time.Time)
+			return d.ReadTime(schemas.CapacityReservationHyperPodClustersAssociation_AssociatedTime, v.AssociatedTime)
+		case schemas.CapacityReservationHyperPodClustersAssociation_FailureReason:
+			v.FailureReason = new(string)
+			return d.ReadString(schemas.CapacityReservationHyperPodClustersAssociation_FailureReason, v.FailureReason)
+		case schemas.CapacityReservationHyperPodClustersAssociation_Status:
+			var ev string
+			if err := d.ReadString(schemas.CapacityReservationHyperPodClustersAssociation_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = CapacityReservationOptInStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The instances from a SageMaker Capacity Reservation that one account uses.
+type CapacityReservationInstanceUsage struct {
+
+	// The ID of the Amazon Web Services account that uses the instances.
+	//
+	// This member is required.
+	AccountId *string
+
+	// The number of instances that the account uses, across all resource types.
+	//
+	// This member is required.
+	InUseInstanceCount *int32
+
+	// The instance usage for each resource type that has instances in use in the
+	// account.
+	//
+	// This member is required.
+	ResourcesUsage []CapacityReservationResourceUsage
+
+	noSmithyDocumentSerde
+}
+
+func (v *CapacityReservationInstanceUsage) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CapacityReservationInstanceUsage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CapacityReservationInstanceUsage) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.CapacityReservationInstanceUsage_AccountId, *v.AccountId)
+	}
+	if v.InUseInstanceCount != nil {
+		s.WriteInt32(schemas.CapacityReservationInstanceUsage_InUseInstanceCount, *v.InUseInstanceCount)
+	}
+	if v.ResourcesUsage != nil {
+		serializeCapacityReservationResourceUsageSet(s, schemas.CapacityReservationInstanceUsage_ResourcesUsage, v.ResourcesUsage)
+	}
+}
+func (v *CapacityReservationInstanceUsage) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CapacityReservationInstanceUsage, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CapacityReservationInstanceUsage_AccountId:
+			v.AccountId = new(string)
+			return d.ReadString(schemas.CapacityReservationInstanceUsage_AccountId, v.AccountId)
+		case schemas.CapacityReservationInstanceUsage_InUseInstanceCount:
+			v.InUseInstanceCount = new(int32)
+			return d.ReadInt32(schemas.CapacityReservationInstanceUsage_InUseInstanceCount, v.InUseInstanceCount)
+		case schemas.CapacityReservationInstanceUsage_ResourcesUsage:
+			return deserializeCapacityReservationResourceUsageSet(d, schemas.CapacityReservationInstanceUsage_ResourcesUsage, &v.ResourcesUsage)
+		}
+		return nil
+	})
+}
+
+// An association between one type of resource in your account and a SageMaker
+// Capacity Reservation. Each item contains exactly one member.
+//
+// The following types satisfy this interface:
+//
+//	CapacityReservationResourceAssociationMemberEndpoints
+//	CapacityReservationResourceAssociationMemberHyperPodClusters
+type CapacityReservationResourceAssociation interface {
+	isCapacityReservationResourceAssociation()
+}
+
+// The association between the SageMaker AI endpoints in your account and the
+// SageMaker Capacity Reservation, through one ML capacity reservation. The
+// response includes one item for each ML capacity reservation.
+type CapacityReservationResourceAssociationMemberEndpoints struct {
+	Value CapacityReservationEndpointsAssociation
+
+	noSmithyDocumentSerde
+}
+
+func (*CapacityReservationResourceAssociationMemberEndpoints) isCapacityReservationResourceAssociation() {
+}
+func (v *CapacityReservationResourceAssociationMemberEndpoints) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CapacityReservationResourceAssociation_Endpoints)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *CapacityReservationResourceAssociationMemberEndpoints) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The association between the SageMaker AI HyperPod clusters in your account and
+// the SageMaker Capacity Reservation. The association applies to all HyperPod
+// clusters in your account.
+type CapacityReservationResourceAssociationMemberHyperPodClusters struct {
+	Value CapacityReservationHyperPodClustersAssociation
+
+	noSmithyDocumentSerde
+}
+
+func (*CapacityReservationResourceAssociationMemberHyperPodClusters) isCapacityReservationResourceAssociation() {
+}
+func (v *CapacityReservationResourceAssociationMemberHyperPodClusters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CapacityReservationResourceAssociation_HyperPodClusters)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *CapacityReservationResourceAssociationMemberHyperPodClusters) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The instances from a SageMaker Capacity Reservation that one resource type uses
+// in an account.
+type CapacityReservationResourceUsage struct {
+
+	// The number of instances from the SageMaker Capacity Reservation that are in use.
+	//
+	// This member is required.
+	InUseInstanceCount *int32
+
+	// The type of resource that uses the instances. Valid values:
+	//
+	// HyperPodClusters SageMaker AI HyperPod clusters.
+	//
+	// Endpoints SageMaker AI endpoints.
+	//
+	// This member is required.
+	ResourceType CapacityReservationResourceType
+
+	noSmithyDocumentSerde
+}
+
+func (v *CapacityReservationResourceUsage) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CapacityReservationResourceUsage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CapacityReservationResourceUsage) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InUseInstanceCount != nil {
+		s.WriteInt32(schemas.CapacityReservationResourceUsage_InUseInstanceCount, *v.InUseInstanceCount)
+	}
+	if v.ResourceType != "" {
+		s.WriteString(schemas.CapacityReservationResourceUsage_ResourceType, string(v.ResourceType))
+	}
+}
+func (v *CapacityReservationResourceUsage) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CapacityReservationResourceUsage, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CapacityReservationResourceUsage_InUseInstanceCount:
+			v.InUseInstanceCount = new(int32)
+			return d.ReadInt32(schemas.CapacityReservationResourceUsage_InUseInstanceCount, v.InUseInstanceCount)
+		case schemas.CapacityReservationResourceUsage_ResourceType:
+			var ev string
+			if err := d.ReadString(schemas.CapacityReservationResourceUsage_ResourceType, &ev); err != nil {
+				return err
+			}
+			v.ResourceType = CapacityReservationResourceType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Summary information about a SageMaker Capacity Reservation.
+type CapacityReservationSummary struct {
+
+	// The ID of the Availability Zone of the reserved instances, for example use1-az1
+	// . An Availability Zone ID identifies the same physical zone in every account.
+	//
+	// This member is required.
+	AvailabilityZoneId *string
+
+	// The time when the SageMaker Capacity Reservation was created.
+	//
+	// This member is required.
+	CreationTime *time.Time
+
+	// The SageMaker AI instance type of the reserved instances, for example
+	// ml.p5.48xlarge .
+	//
+	// This member is required.
+	InstanceType *string
+
+	// The ID of the Amazon Web Services account that owns the SageMaker Capacity
+	// Reservation.
+	//
+	// This member is required.
+	Owner *string
+
+	// The Amazon Resource Name (ARN) of the SageMaker Capacity Reservation.
+	//
+	// This member is required.
+	SMCapacityReservationArn *string
+
+	// The ID of the SageMaker Capacity Reservation. The ID is the last part of the
+	// ARN and starts with smcr- .
+	//
+	// This member is required.
+	SMCapacityReservationId *string
+
+	// The time when the reserved instances become available.
+	//
+	// This member is required.
+	StartTime *time.Time
+
+	// The status of the SageMaker Capacity Reservation. SageMaker AI sets the status
+	// from the start and end times of the reservation. Valid values:
+	//
+	// Scheduled The current time is before StartTime .
+	//
+	// Active The current time is between StartTime and EndTime . You can use the
+	// reserved instances.
+	//
+	// Expired The current time is at or after EndTime .
+	//
+	// This member is required.
+	Status CapacityReservationStatus
+
+	// The number of instances in the SageMaker Capacity Reservation.
+	//
+	// This member is required.
+	TotalInstanceCount *int32
+
+	// The name of the Availability Zone of the reserved instances, for example
+	// us-east-1a . Availability Zone names can map to different physical zones in
+	// different accounts. To identify the same zone across accounts, use
+	// AvailabilityZoneId .
+	AvailabilityZone *string
+
+	// The time when the SageMaker Capacity Reservation ends. This value is not
+	// returned if the reservation has no end time.
+	EndTime *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *CapacityReservationSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CapacityReservationSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CapacityReservationSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailabilityZone != nil {
+		s.WriteString(schemas.CapacityReservationSummary_AvailabilityZone, *v.AvailabilityZone)
+	}
+	if v.AvailabilityZoneId != nil {
+		s.WriteString(schemas.CapacityReservationSummary_AvailabilityZoneId, *v.AvailabilityZoneId)
+	}
+	if v.CreationTime != nil {
+		s.WriteTime(schemas.CapacityReservationSummary_CreationTime, *v.CreationTime)
+	}
+	if v.EndTime != nil {
+		s.WriteTime(schemas.CapacityReservationSummary_EndTime, *v.EndTime)
+	}
+	if v.InstanceType != nil {
+		s.WriteString(schemas.CapacityReservationSummary_InstanceType, *v.InstanceType)
+	}
+	if v.Owner != nil {
+		s.WriteString(schemas.CapacityReservationSummary_Owner, *v.Owner)
+	}
+	if v.SMCapacityReservationArn != nil {
+		s.WriteString(schemas.CapacityReservationSummary_SMCapacityReservationArn, *v.SMCapacityReservationArn)
+	}
+	if v.SMCapacityReservationId != nil {
+		s.WriteString(schemas.CapacityReservationSummary_SMCapacityReservationId, *v.SMCapacityReservationId)
+	}
+	if v.StartTime != nil {
+		s.WriteTime(schemas.CapacityReservationSummary_StartTime, *v.StartTime)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.CapacityReservationSummary_Status, string(v.Status))
+	}
+	if v.TotalInstanceCount != nil {
+		s.WriteInt32(schemas.CapacityReservationSummary_TotalInstanceCount, *v.TotalInstanceCount)
+	}
+}
+func (v *CapacityReservationSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CapacityReservationSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CapacityReservationSummary_AvailabilityZone:
+			v.AvailabilityZone = new(string)
+			return d.ReadString(schemas.CapacityReservationSummary_AvailabilityZone, v.AvailabilityZone)
+		case schemas.CapacityReservationSummary_AvailabilityZoneId:
+			v.AvailabilityZoneId = new(string)
+			return d.ReadString(schemas.CapacityReservationSummary_AvailabilityZoneId, v.AvailabilityZoneId)
+		case schemas.CapacityReservationSummary_CreationTime:
+			v.CreationTime = new(time.Time)
+			return d.ReadTime(schemas.CapacityReservationSummary_CreationTime, v.CreationTime)
+		case schemas.CapacityReservationSummary_EndTime:
+			v.EndTime = new(time.Time)
+			return d.ReadTime(schemas.CapacityReservationSummary_EndTime, v.EndTime)
+		case schemas.CapacityReservationSummary_InstanceType:
+			v.InstanceType = new(string)
+			return d.ReadString(schemas.CapacityReservationSummary_InstanceType, v.InstanceType)
+		case schemas.CapacityReservationSummary_Owner:
+			v.Owner = new(string)
+			return d.ReadString(schemas.CapacityReservationSummary_Owner, v.Owner)
+		case schemas.CapacityReservationSummary_SMCapacityReservationArn:
+			v.SMCapacityReservationArn = new(string)
+			return d.ReadString(schemas.CapacityReservationSummary_SMCapacityReservationArn, v.SMCapacityReservationArn)
+		case schemas.CapacityReservationSummary_SMCapacityReservationId:
+			v.SMCapacityReservationId = new(string)
+			return d.ReadString(schemas.CapacityReservationSummary_SMCapacityReservationId, v.SMCapacityReservationId)
+		case schemas.CapacityReservationSummary_StartTime:
+			v.StartTime = new(time.Time)
+			return d.ReadTime(schemas.CapacityReservationSummary_StartTime, v.StartTime)
+		case schemas.CapacityReservationSummary_Status:
+			var ev string
+			if err := d.ReadString(schemas.CapacityReservationSummary_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = CapacityReservationStatus(ev)
+			return nil
+		case schemas.CapacityReservationSummary_TotalInstanceCount:
+			v.TotalInstanceCount = new(int32)
+			return d.ReadInt32(schemas.CapacityReservationSummary_TotalInstanceCount, v.TotalInstanceCount)
 		}
 		return nil
 	})
@@ -8190,8 +10089,12 @@ func (v *CaptureContentTypeHeader) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CaptureContentTypeHeader) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCsvContentTypes(s, schemas.CaptureContentTypeHeader_CsvContentTypes, v.CsvContentTypes)
-	serializeJsonContentTypes(s, schemas.CaptureContentTypeHeader_JsonContentTypes, v.JsonContentTypes)
+	if v.CsvContentTypes != nil {
+		serializeCsvContentTypes(s, schemas.CaptureContentTypeHeader_CsvContentTypes, v.CsvContentTypes)
+	}
+	if v.JsonContentTypes != nil {
+		serializeJsonContentTypes(s, schemas.CaptureContentTypeHeader_JsonContentTypes, v.JsonContentTypes)
+	}
 }
 func (v *CaptureContentTypeHeader) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CaptureContentTypeHeader, func(s *smithy.Schema) error {
@@ -8268,7 +10171,9 @@ func (v *CategoricalParameter) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.CategoricalParameter_Name, *v.Name)
 	}
-	serializeCategoricalParameterRangeValues(s, schemas.CategoricalParameter_Value, v.Value)
+	if v.Value != nil {
+		serializeCategoricalParameterRangeValues(s, schemas.CategoricalParameter_Value, v.Value)
+	}
 }
 func (v *CategoricalParameter) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CategoricalParameter, func(s *smithy.Schema) error {
@@ -8309,7 +10214,9 @@ func (v *CategoricalParameterRange) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.CategoricalParameterRange_Name, *v.Name)
 	}
-	serializeParameterValues(s, schemas.CategoricalParameterRange_Values, v.Values)
+	if v.Values != nil {
+		serializeParameterValues(s, schemas.CategoricalParameterRange_Values, v.Values)
+	}
 }
 func (v *CategoricalParameterRange) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CategoricalParameterRange, func(s *smithy.Schema) error {
@@ -8342,7 +10249,9 @@ func (v *CategoricalParameterRangeSpecification) Serialize(s smithy.ShapeSeriali
 }
 
 func (v *CategoricalParameterRangeSpecification) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeParameterValues(s, schemas.CategoricalParameterRangeSpecification_Values, v.Values)
+	if v.Values != nil {
+		serializeParameterValues(s, schemas.CategoricalParameterRangeSpecification_Values, v.Values)
+	}
 }
 func (v *CategoricalParameterRangeSpecification) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CategoricalParameterRangeSpecification, func(s *smithy.Schema) error {
@@ -8385,7 +10294,9 @@ func (v *CfnCreateTemplateProvider) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CfnCreateTemplateProvider) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCfnStackCreateParameters(s, schemas.CfnCreateTemplateProvider_Parameters, v.Parameters)
+	if v.Parameters != nil {
+		serializeCfnStackCreateParameters(s, schemas.CfnCreateTemplateProvider_Parameters, v.Parameters)
+	}
 	if v.RoleARN != nil {
 		s.WriteString(schemas.CfnCreateTemplateProvider_RoleARN, *v.RoleARN)
 	}
@@ -8626,7 +10537,9 @@ func (v *CfnTemplateProviderDetail) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CfnTemplateProviderDetail) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCfnStackParameters(s, schemas.CfnTemplateProviderDetail_Parameters, v.Parameters)
+	if v.Parameters != nil {
+		serializeCfnStackParameters(s, schemas.CfnTemplateProviderDetail_Parameters, v.Parameters)
+	}
 	if v.RoleARN != nil {
 		s.WriteString(schemas.CfnTemplateProviderDetail_RoleARN, *v.RoleARN)
 	}
@@ -8692,7 +10605,9 @@ func (v *CfnUpdateTemplateProvider) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CfnUpdateTemplateProvider) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCfnStackUpdateParameters(s, schemas.CfnUpdateTemplateProvider_Parameters, v.Parameters)
+	if v.Parameters != nil {
+		serializeCfnStackUpdateParameters(s, schemas.CfnUpdateTemplateProvider_Parameters, v.Parameters)
+	}
 	if v.TemplateName != nil {
 		s.WriteString(schemas.CfnUpdateTemplateProvider_TemplateName, *v.TemplateName)
 	}
@@ -8907,9 +10822,15 @@ func (v *ChannelSpecification) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.ChannelSpecification_Name, *v.Name)
 	}
-	serializeCompressionTypes(s, schemas.ChannelSpecification_SupportedCompressionTypes, v.SupportedCompressionTypes)
-	serializeContentTypes(s, schemas.ChannelSpecification_SupportedContentTypes, v.SupportedContentTypes)
-	serializeInputModes(s, schemas.ChannelSpecification_SupportedInputModes, v.SupportedInputModes)
+	if v.SupportedCompressionTypes != nil {
+		serializeCompressionTypes(s, schemas.ChannelSpecification_SupportedCompressionTypes, v.SupportedCompressionTypes)
+	}
+	if v.SupportedContentTypes != nil {
+		serializeContentTypes(s, schemas.ChannelSpecification_SupportedContentTypes, v.SupportedContentTypes)
+	}
+	if v.SupportedInputModes != nil {
+		serializeInputModes(s, schemas.ChannelSpecification_SupportedInputModes, v.SupportedInputModes)
+	}
 }
 func (v *ChannelSpecification) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ChannelSpecification, func(s *smithy.Schema) error {
@@ -9254,15 +11175,21 @@ func (v *ClarifyInferenceConfig) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ContentTemplate != nil {
 		s.WriteString(schemas.ClarifyInferenceConfig_ContentTemplate, *v.ContentTemplate)
 	}
-	serializeClarifyFeatureHeaders(s, schemas.ClarifyInferenceConfig_FeatureHeaders, v.FeatureHeaders)
-	serializeClarifyFeatureTypes(s, schemas.ClarifyInferenceConfig_FeatureTypes, v.FeatureTypes)
+	if v.FeatureHeaders != nil {
+		serializeClarifyFeatureHeaders(s, schemas.ClarifyInferenceConfig_FeatureHeaders, v.FeatureHeaders)
+	}
+	if v.FeatureTypes != nil {
+		serializeClarifyFeatureTypes(s, schemas.ClarifyInferenceConfig_FeatureTypes, v.FeatureTypes)
+	}
 	if v.FeaturesAttribute != nil {
 		s.WriteString(schemas.ClarifyInferenceConfig_FeaturesAttribute, *v.FeaturesAttribute)
 	}
 	if v.LabelAttribute != nil {
 		s.WriteString(schemas.ClarifyInferenceConfig_LabelAttribute, *v.LabelAttribute)
 	}
-	serializeClarifyLabelHeaders(s, schemas.ClarifyInferenceConfig_LabelHeaders, v.LabelHeaders)
+	if v.LabelHeaders != nil {
+		serializeClarifyLabelHeaders(s, schemas.ClarifyInferenceConfig_LabelHeaders, v.LabelHeaders)
+	}
 	if v.LabelIndex != nil {
 		s.WriteInt32(schemas.ClarifyInferenceConfig_LabelIndex, *v.LabelIndex)
 	}
@@ -9543,6 +11470,186 @@ func (v *ClarifyTextConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The Amazon S3 output resources associated with an upstream step that the
+// Cleanup step could not delete.
+type CleanupFailure struct {
+
+	// The error code that identifies why the Cleanup step could not delete the output
+	// resources associated with the upstream step.
+	ErrorCode CleanupFailureErrorCode
+
+	// A message describing why the Cleanup step could not delete the output resources
+	// associated with the upstream step.
+	ErrorMessage *string
+
+	// The name of the upstream step whose Amazon S3 output resources the Cleanup step
+	// could not delete.
+	StepName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *CleanupFailure) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CleanupFailure)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CleanupFailure) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorCode != "" {
+		s.WriteString(schemas.CleanupFailure_ErrorCode, string(v.ErrorCode))
+	}
+	if v.ErrorMessage != nil {
+		s.WriteString(schemas.CleanupFailure_ErrorMessage, *v.ErrorMessage)
+	}
+	if v.StepName != nil {
+		s.WriteString(schemas.CleanupFailure_StepName, *v.StepName)
+	}
+}
+func (v *CleanupFailure) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CleanupFailure, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CleanupFailure_ErrorCode:
+			var ev string
+			if err := d.ReadString(schemas.CleanupFailure_ErrorCode, &ev); err != nil {
+				return err
+			}
+			v.ErrorCode = CleanupFailureErrorCode(ev)
+			return nil
+		case schemas.CleanupFailure_ErrorMessage:
+			v.ErrorMessage = new(string)
+			return d.ReadString(schemas.CleanupFailure_ErrorMessage, v.ErrorMessage)
+		case schemas.CleanupFailure_StepName:
+			v.StepName = new(string)
+			return d.ReadString(schemas.CleanupFailure_StepName, v.StepName)
+		}
+		return nil
+	})
+}
+
+// The cleanup outcomes for Amazon S3 output resources associated with upstream
+// steps.
+type CleanupStepMetadata struct {
+
+	// The names of upstream steps whose Amazon S3 output resources the Cleanup step
+	// deleted successfully.
+	CleanedSteps []string
+
+	// The upstream steps whose Amazon S3 output resources the Cleanup step could not
+	// delete.
+	FailedSteps []CleanupFailure
+
+	// The names of upstream steps that the Cleanup step skipped. The Cleanup step
+	// skips a step when the output properties needed to locate its resources are
+	// unavailable.
+	SkippedSteps []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *CleanupStepMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CleanupStepMetadata)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CleanupStepMetadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CleanedSteps != nil {
+		serializeCleanupStepNameList(s, schemas.CleanupStepMetadata_CleanedSteps, v.CleanedSteps)
+	}
+	if v.FailedSteps != nil {
+		serializeCleanupFailureList(s, schemas.CleanupStepMetadata_FailedSteps, v.FailedSteps)
+	}
+	if v.SkippedSteps != nil {
+		serializeCleanupStepNameList(s, schemas.CleanupStepMetadata_SkippedSteps, v.SkippedSteps)
+	}
+}
+func (v *CleanupStepMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CleanupStepMetadata, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CleanupStepMetadata_CleanedSteps:
+			return deserializeCleanupStepNameList(d, schemas.CleanupStepMetadata_CleanedSteps, &v.CleanedSteps)
+		case schemas.CleanupStepMetadata_FailedSteps:
+			return deserializeCleanupFailureList(d, schemas.CleanupStepMetadata_FailedSteps, &v.FailedSteps)
+		case schemas.CleanupStepMetadata_SkippedSteps:
+			return deserializeCleanupStepNameList(d, schemas.CleanupStepMetadata_SkippedSteps, &v.SkippedSteps)
+		}
+		return nil
+	})
+}
+
+// The external MySQL-compatible database that the Slurm accounting daemon (
+// slurmdbd ) connects to for a SageMaker HyperPod cluster. You provide the
+// database credentials in an Amazon Web Services Secrets Manager secret instead of
+// in the request.
+type ClusterAccountingDatabase struct {
+
+	// The hostname or endpoint of the accounting database, such as the endpoint of an
+	// Amazon RDS for MySQL or Aurora MySQL database. The database must be reachable
+	// from the subnets and security groups that you configure for the cluster.
+	//
+	// This member is required.
+	Endpoint *string
+
+	// The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager
+	// secret that contains the user name and password for the accounting database. The
+	// database user must be able to create the schema and to read from and write to
+	// it.
+	//
+	// This member is required.
+	SecretArn *string
+
+	// The name of the database schema that stores the Slurm accounting data. The
+	// default is slurm_acct_db_ followed by the cluster ID from the cluster ARN, for
+	// example slurm_acct_db_a1b2c3d4e5f6 .
+	Name *string
+
+	// The port that the accounting database listens on. The default is 3306 .
+	Port *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *ClusterAccountingDatabase) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ClusterAccountingDatabase)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ClusterAccountingDatabase) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Endpoint != nil {
+		s.WriteString(schemas.ClusterAccountingDatabase_Endpoint, *v.Endpoint)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ClusterAccountingDatabase_Name, *v.Name)
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.ClusterAccountingDatabase_Port, *v.Port)
+	}
+	if v.SecretArn != nil {
+		s.WriteString(schemas.ClusterAccountingDatabase_SecretArn, *v.SecretArn)
+	}
+}
+func (v *ClusterAccountingDatabase) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ClusterAccountingDatabase, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ClusterAccountingDatabase_Endpoint:
+			v.Endpoint = new(string)
+			return d.ReadString(schemas.ClusterAccountingDatabase_Endpoint, v.Endpoint)
+		case schemas.ClusterAccountingDatabase_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ClusterAccountingDatabase_Name, v.Name)
+		case schemas.ClusterAccountingDatabase_Port:
+			v.Port = new(int32)
+			return d.ReadInt32(schemas.ClusterAccountingDatabase_Port, v.Port)
+		case schemas.ClusterAccountingDatabase_SecretArn:
+			v.SecretArn = new(string)
+			return d.ReadString(schemas.ClusterAccountingDatabase_SecretArn, v.SecretArn)
+		}
+		return nil
+	})
+}
+
 // The configuration for automatic patching of the instance group. When
 // configured, the system automatically applies security patch AMI updates to the
 // instance group.
@@ -9561,6 +11668,13 @@ type ClusterAutoPatchConfig struct {
 	//   instances become idle, no patching occurs and all instances remain on the
 	//   previous AMI version.
 	//
+	//   - DrainFirst : Designed for workloads that never become idle, such as
+	//   inference. Cordons instances, evicts the running pods, and then patches each
+	//   instance in batches. Each instance is uncordoned after patching. Use
+	//   DrainPolicy to control how long to wait for pods to drain and what happens if
+	//   the drain times out. Requires MaximumBatchSize in DeploymentConfig . Available
+	//   only for clusters that use Amazon EKS as the orchestrator.
+	//
 	// This member is required.
 	PatchingStrategy ClusterPatchingStrategy
 
@@ -9568,6 +11682,18 @@ type ClusterAutoPatchConfig struct {
 	// settings and batch sizes. Only applicable when using a rolling patching
 	// strategy.
 	DeploymentConfig *DeploymentConfiguration
+
+	// The policy that controls how pods are evicted from an instance before it is
+	// patched. Valid only when PatchingStrategy is DrainFirst .
+	DrainPolicy *ClusterDrainPolicy
+
+	// The maximum time, in seconds, that automatic patching waits for instances to
+	// become idle after a scheduled patch starts. Automatic patching uncordons
+	// instances that don't become idle within this window, and they remain on the
+	// previous AMI version. Valid values are from 3600 (1 hour) to 2160000 (25 days).
+	// The default is 86400 (24 hours). This setting applies only to the WhenIdle and
+	// WhenAllIdle strategies.
+	IdleWaitWindowInSeconds *int32
 
 	// The schedule for automatic patching, including the next patch date.
 	PatchSchedule *ClusterPatchSchedule
@@ -9587,6 +11713,14 @@ func (v *ClusterAutoPatchConfig) SerializeMembers(s smithy.ShapeSerializer) {
 		v.DeploymentConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.DrainPolicy != nil {
+		s.WriteStruct(schemas.ClusterAutoPatchConfig_DrainPolicy)
+		v.DrainPolicy.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.IdleWaitWindowInSeconds != nil {
+		s.WriteInt32(schemas.ClusterAutoPatchConfig_IdleWaitWindowInSeconds, *v.IdleWaitWindowInSeconds)
+	}
 	if v.PatchSchedule != nil {
 		s.WriteStruct(schemas.ClusterAutoPatchConfig_PatchSchedule)
 		v.PatchSchedule.SerializeMembers(s)
@@ -9602,6 +11736,12 @@ func (v *ClusterAutoPatchConfig) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.ClusterAutoPatchConfig_DeploymentConfig:
 			v.DeploymentConfig = &DeploymentConfiguration{}
 			return v.DeploymentConfig.Deserialize(d)
+		case schemas.ClusterAutoPatchConfig_DrainPolicy:
+			v.DrainPolicy = &ClusterDrainPolicy{}
+			return v.DrainPolicy.Deserialize(d)
+		case schemas.ClusterAutoPatchConfig_IdleWaitWindowInSeconds:
+			v.IdleWaitWindowInSeconds = new(int32)
+			return d.ReadInt32(schemas.ClusterAutoPatchConfig_IdleWaitWindowInSeconds, v.IdleWaitWindowInSeconds)
 		case schemas.ClusterAutoPatchConfig_PatchSchedule:
 			v.PatchSchedule = &ClusterPatchSchedule{}
 			return v.PatchSchedule.Deserialize(d)
@@ -9631,6 +11771,16 @@ type ClusterAutoPatchConfigDetails struct {
 	// reschedule request is pending.
 	DesiredPatchSchedule *ClusterPatchScheduleDetails
 
+	// The policy that controls how pods are evicted from an instance before it is
+	// patched. Applies only when PatchingStrategy is DrainFirst .
+	DrainPolicy *ClusterDrainPolicy
+
+	// The maximum time, in seconds, that automatic patching waits for instances to
+	// become idle after a scheduled patch starts. Automatic patching uncordons
+	// instances that don't become idle within this window, and they remain on the
+	// previous AMI version. The default is 86400 (24 hours).
+	IdleWaitWindowInSeconds *int32
+
 	// The strategy used for applying patches to instances in the group.
 	//
 	//   - WhenIdle : Cordons all instances and patches each instance as it becomes
@@ -9643,6 +11793,13 @@ type ClusterAutoPatchConfigDetails struct {
 	//   patching. All instances are uncordoned after patching completes. If not all
 	//   instances become idle, no patching occurs and all instances remain on the
 	//   previous AMI version.
+	//
+	//   - DrainFirst : Designed for workloads that never become idle, such as
+	//   inference. Cordons instances, evicts the running pods, and then patches each
+	//   instance in batches. Each instance is uncordoned after patching. Use
+	//   DrainPolicy to control how long to wait for pods to drain and what happens if
+	//   the drain times out. Requires MaximumBatchSize in DeploymentConfig . Available
+	//   only for clusters that use Amazon EKS as the orchestrator.
 	PatchingStrategy ClusterPatchingStrategy
 
 	noSmithyDocumentSerde
@@ -9670,6 +11827,14 @@ func (v *ClusterAutoPatchConfigDetails) SerializeMembers(s smithy.ShapeSerialize
 		v.DesiredPatchSchedule.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.DrainPolicy != nil {
+		s.WriteStruct(schemas.ClusterAutoPatchConfigDetails_DrainPolicy)
+		v.DrainPolicy.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.IdleWaitWindowInSeconds != nil {
+		s.WriteInt32(schemas.ClusterAutoPatchConfigDetails_IdleWaitWindowInSeconds, *v.IdleWaitWindowInSeconds)
+	}
 	if v.PatchingStrategy != "" {
 		s.WriteString(schemas.ClusterAutoPatchConfigDetails_PatchingStrategy, string(v.PatchingStrategy))
 	}
@@ -9686,6 +11851,12 @@ func (v *ClusterAutoPatchConfigDetails) Deserialize(d smithy.ShapeDeserializer) 
 		case schemas.ClusterAutoPatchConfigDetails_DesiredPatchSchedule:
 			v.DesiredPatchSchedule = &ClusterPatchScheduleDetails{}
 			return v.DesiredPatchSchedule.Deserialize(d)
+		case schemas.ClusterAutoPatchConfigDetails_DrainPolicy:
+			v.DrainPolicy = &ClusterDrainPolicy{}
+			return v.DrainPolicy.Deserialize(d)
+		case schemas.ClusterAutoPatchConfigDetails_IdleWaitWindowInSeconds:
+			v.IdleWaitWindowInSeconds = new(int32)
+			return d.ReadInt32(schemas.ClusterAutoPatchConfigDetails_IdleWaitWindowInSeconds, v.IdleWaitWindowInSeconds)
 		case schemas.ClusterAutoPatchConfigDetails_PatchingStrategy:
 			var ev string
 			if err := d.ReadString(schemas.ClusterAutoPatchConfigDetails_PatchingStrategy, &ev); err != nil {
@@ -9870,6 +12041,62 @@ func (v *ClusterCapacityRequirements) Deserialize(d smithy.ShapeDeserializer) er
 	})
 }
 
+// Specifies how pods are evicted from an instance before it is patched with the
+// DrainFirst strategy. By default, evictions respect Kubernetes Pod Disruption
+// Budgets.
+type ClusterDrainPolicy struct {
+
+	// The maximum time, in seconds, to wait for the pods on an instance to drain.
+	// Valid values are from 0 to 5400 (90 minutes). The default is 3600 (1 hour).
+	DrainTimeoutInSeconds *int32
+
+	// The action to take if the pods on an instance don't drain within
+	// DrainTimeoutInSeconds . The default is Skip .
+	//
+	//   - Skip : Doesn't patch the instance. The instance is uncordoned and remains on
+	//   the previous AMI version. This can leave the instance group partially patched.
+	//   You can then use UpdateClusterSoftware with the desired ImageReleaseVersion to
+	//   manually update the remaining instances.
+	//
+	//   - Force : Deletes the remaining pods without respecting Pod Disruption
+	//   Budgets, and then patches the instance.
+	OnDrainTimeout ClusterOnDrainTimeout
+
+	noSmithyDocumentSerde
+}
+
+func (v *ClusterDrainPolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ClusterDrainPolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ClusterDrainPolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DrainTimeoutInSeconds != nil {
+		s.WriteInt32(schemas.ClusterDrainPolicy_DrainTimeoutInSeconds, *v.DrainTimeoutInSeconds)
+	}
+	if v.OnDrainTimeout != "" {
+		s.WriteString(schemas.ClusterDrainPolicy_OnDrainTimeout, string(v.OnDrainTimeout))
+	}
+}
+func (v *ClusterDrainPolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ClusterDrainPolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ClusterDrainPolicy_DrainTimeoutInSeconds:
+			v.DrainTimeoutInSeconds = new(int32)
+			return d.ReadInt32(schemas.ClusterDrainPolicy_DrainTimeoutInSeconds, v.DrainTimeoutInSeconds)
+		case schemas.ClusterDrainPolicy_OnDrainTimeout:
+			var ev string
+			if err := d.ReadString(schemas.ClusterDrainPolicy_OnDrainTimeout, &ev); err != nil {
+				return err
+			}
+			v.OnDrainTimeout = ClusterOnDrainTimeout(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Defines the configuration for attaching an additional Amazon Elastic Block
 // Store (EBS) volume to each instance of the SageMaker HyperPod cluster instance
 // group. To learn more, see [SageMaker HyperPod release notes: June 20, 2024].
@@ -9993,6 +12220,11 @@ type ClusterEventDetail struct {
 	// The EC2 instance ID associated with the event, if applicable.
 	InstanceId *string
 
+	// The unique identifier (UUID) of the cluster operation that the event is
+	// associated with, such as a scaling operation. This field is not returned when
+	// the event is not associated with an operation.
+	OperationId *string
+
 	noSmithyDocumentSerde
 }
 
@@ -10032,6 +12264,9 @@ func (v *ClusterEventDetail) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.InstanceId != nil {
 		s.WriteString(schemas.ClusterEventDetail_InstanceId, *v.InstanceId)
 	}
+	if v.OperationId != nil {
+		s.WriteString(schemas.ClusterEventDetail_OperationId, *v.OperationId)
+	}
 	if v.ResourceType != "" {
 		s.WriteString(schemas.ClusterEventDetail_ResourceType, string(v.ResourceType))
 	}
@@ -10070,6 +12305,9 @@ func (v *ClusterEventDetail) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.ClusterEventDetail_InstanceId:
 			v.InstanceId = new(string)
 			return d.ReadString(schemas.ClusterEventDetail_InstanceId, v.InstanceId)
+		case schemas.ClusterEventDetail_OperationId:
+			v.OperationId = new(string)
+			return d.ReadString(schemas.ClusterEventDetail_OperationId, v.OperationId)
 		case schemas.ClusterEventDetail_ResourceType:
 			var ev string
 			if err := d.ReadString(schemas.ClusterEventDetail_ResourceType, &ev); err != nil {
@@ -10125,6 +12363,11 @@ type ClusterEventSummary struct {
 	// if applicable.
 	InstanceId *string
 
+	// The unique identifier (UUID) of the cluster operation that the event is
+	// associated with, such as a scaling operation. This field is not returned when
+	// the event is not associated with an operation.
+	OperationId *string
+
 	noSmithyDocumentSerde
 }
 
@@ -10158,6 +12401,9 @@ func (v *ClusterEventSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.InstanceId != nil {
 		s.WriteString(schemas.ClusterEventSummary_InstanceId, *v.InstanceId)
+	}
+	if v.OperationId != nil {
+		s.WriteString(schemas.ClusterEventSummary_OperationId, *v.OperationId)
 	}
 	if v.ResourceType != "" {
 		s.WriteString(schemas.ClusterEventSummary_ResourceType, string(v.ResourceType))
@@ -10194,6 +12440,9 @@ func (v *ClusterEventSummary) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.ClusterEventSummary_InstanceId:
 			v.InstanceId = new(string)
 			return d.ReadString(schemas.ClusterEventSummary_InstanceId, v.InstanceId)
+		case schemas.ClusterEventSummary_OperationId:
+			v.OperationId = new(string)
+			return d.ReadString(schemas.ClusterEventSummary_OperationId, v.OperationId)
 		case schemas.ClusterEventSummary_ResourceType:
 			var ev string
 			if err := d.ReadString(schemas.ClusterEventSummary_ResourceType, &ev); err != nil {
@@ -10475,7 +12724,9 @@ func (v *ClusterInstanceGroupDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ClusterInstanceGroupDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeActiveOperations(s, schemas.ClusterInstanceGroupDetails_ActiveOperations, v.ActiveOperations)
+	if v.ActiveOperations != nil {
+		serializeActiveOperations(s, schemas.ClusterInstanceGroupDetails_ActiveOperations, v.ActiveOperations)
+	}
 	if v.ActiveSoftwareUpdateConfig != nil {
 		s.WriteStruct(schemas.ClusterInstanceGroupDetails_ActiveSoftwareUpdateConfig)
 		v.ActiveSoftwareUpdateConfig.SerializeMembers(s)
@@ -10520,11 +12771,15 @@ func (v *ClusterInstanceGroupDetails) SerializeMembers(s smithy.ShapeSerializer)
 		v.InstanceRequirements.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeClusterInstanceStorageConfigs(s, schemas.ClusterInstanceGroupDetails_InstanceStorageConfigs, v.InstanceStorageConfigs)
+	if v.InstanceStorageConfigs != nil {
+		serializeClusterInstanceStorageConfigs(s, schemas.ClusterInstanceGroupDetails_InstanceStorageConfigs, v.InstanceStorageConfigs)
+	}
 	if v.InstanceType != "" {
 		s.WriteString(schemas.ClusterInstanceGroupDetails_InstanceType, string(v.InstanceType))
 	}
-	serializeClusterInstanceTypeDetails(s, schemas.ClusterInstanceGroupDetails_InstanceTypeDetails, v.InstanceTypeDetails)
+	if v.InstanceTypeDetails != nil {
+		serializeClusterInstanceTypeDetails(s, schemas.ClusterInstanceGroupDetails_InstanceTypeDetails, v.InstanceTypeDetails)
+	}
 	if v.KubernetesConfig != nil {
 		s.WriteStruct(schemas.ClusterInstanceGroupDetails_KubernetesConfig)
 		v.KubernetesConfig.SerializeMembers(s)
@@ -10543,7 +12798,9 @@ func (v *ClusterInstanceGroupDetails) SerializeMembers(s smithy.ShapeSerializer)
 		v.NetworkInterface.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeOnStartDeepHealthChecks(s, schemas.ClusterInstanceGroupDetails_OnStartDeepHealthChecks, v.OnStartDeepHealthChecks)
+	if v.OnStartDeepHealthChecks != nil {
+		serializeOnStartDeepHealthChecks(s, schemas.ClusterInstanceGroupDetails_OnStartDeepHealthChecks, v.OnStartDeepHealthChecks)
+	}
 	if v.OverrideVpcConfig != nil {
 		s.WriteStruct(schemas.ClusterInstanceGroupDetails_OverrideVpcConfig)
 		v.OverrideVpcConfig.SerializeMembers(s)
@@ -10887,7 +13144,9 @@ func (v *ClusterInstanceGroupSpecification) SerializeMembers(s smithy.ShapeSeria
 		v.InstanceRequirements.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeClusterInstanceStorageConfigs(s, schemas.ClusterInstanceGroupSpecification_InstanceStorageConfigs, v.InstanceStorageConfigs)
+	if v.InstanceStorageConfigs != nil {
+		serializeClusterInstanceStorageConfigs(s, schemas.ClusterInstanceGroupSpecification_InstanceStorageConfigs, v.InstanceStorageConfigs)
+	}
 	if v.InstanceType != "" {
 		s.WriteString(schemas.ClusterInstanceGroupSpecification_InstanceType, string(v.InstanceType))
 	}
@@ -10909,7 +13168,9 @@ func (v *ClusterInstanceGroupSpecification) SerializeMembers(s smithy.ShapeSeria
 		v.NetworkInterface.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeOnStartDeepHealthChecks(s, schemas.ClusterInstanceGroupSpecification_OnStartDeepHealthChecks, v.OnStartDeepHealthChecks)
+	if v.OnStartDeepHealthChecks != nil {
+		serializeOnStartDeepHealthChecks(s, schemas.ClusterInstanceGroupSpecification_OnStartDeepHealthChecks, v.OnStartDeepHealthChecks)
+	}
 	if v.OverrideVpcConfig != nil {
 		s.WriteStruct(schemas.ClusterInstanceGroupSpecification_OverrideVpcConfig)
 		v.OverrideVpcConfig.SerializeMembers(s)
@@ -11067,8 +13328,12 @@ func (v *ClusterInstanceRequirementDetails) Serialize(s smithy.ShapeSerializer) 
 }
 
 func (v *ClusterInstanceRequirementDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeClusterInstanceTypes(s, schemas.ClusterInstanceRequirementDetails_CurrentInstanceTypes, v.CurrentInstanceTypes)
-	serializeClusterInstanceTypes(s, schemas.ClusterInstanceRequirementDetails_DesiredInstanceTypes, v.DesiredInstanceTypes)
+	if v.CurrentInstanceTypes != nil {
+		serializeClusterInstanceTypes(s, schemas.ClusterInstanceRequirementDetails_CurrentInstanceTypes, v.CurrentInstanceTypes)
+	}
+	if v.DesiredInstanceTypes != nil {
+		serializeClusterInstanceTypes(s, schemas.ClusterInstanceRequirementDetails_DesiredInstanceTypes, v.DesiredInstanceTypes)
+	}
 }
 func (v *ClusterInstanceRequirementDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ClusterInstanceRequirementDetails, func(s *smithy.Schema) error {
@@ -11105,7 +13370,9 @@ func (v *ClusterInstanceRequirements) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ClusterInstanceRequirements) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeClusterInstanceTypes(s, schemas.ClusterInstanceRequirements_InstanceTypes, v.InstanceTypes)
+	if v.InstanceTypes != nil {
+		serializeClusterInstanceTypes(s, schemas.ClusterInstanceRequirements_InstanceTypes, v.InstanceTypes)
+	}
 }
 func (v *ClusterInstanceRequirements) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ClusterInstanceRequirements, func(s *smithy.Schema) error {
@@ -11307,8 +13574,12 @@ func (v *ClusterKubernetesConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ClusterKubernetesConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeClusterKubernetesLabels(s, schemas.ClusterKubernetesConfig_Labels, v.Labels)
-	serializeClusterKubernetesTaints(s, schemas.ClusterKubernetesConfig_Taints, v.Taints)
+	if v.Labels != nil {
+		serializeClusterKubernetesLabels(s, schemas.ClusterKubernetesConfig_Labels, v.Labels)
+	}
+	if v.Taints != nil {
+		serializeClusterKubernetesTaints(s, schemas.ClusterKubernetesConfig_Taints, v.Taints)
+	}
 }
 func (v *ClusterKubernetesConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ClusterKubernetesConfig, func(s *smithy.Schema) error {
@@ -11348,10 +13619,18 @@ func (v *ClusterKubernetesConfigDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ClusterKubernetesConfigDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeClusterKubernetesLabels(s, schemas.ClusterKubernetesConfigDetails_CurrentLabels, v.CurrentLabels)
-	serializeClusterKubernetesTaints(s, schemas.ClusterKubernetesConfigDetails_CurrentTaints, v.CurrentTaints)
-	serializeClusterKubernetesLabels(s, schemas.ClusterKubernetesConfigDetails_DesiredLabels, v.DesiredLabels)
-	serializeClusterKubernetesTaints(s, schemas.ClusterKubernetesConfigDetails_DesiredTaints, v.DesiredTaints)
+	if v.CurrentLabels != nil {
+		serializeClusterKubernetesLabels(s, schemas.ClusterKubernetesConfigDetails_CurrentLabels, v.CurrentLabels)
+	}
+	if v.CurrentTaints != nil {
+		serializeClusterKubernetesTaints(s, schemas.ClusterKubernetesConfigDetails_CurrentTaints, v.CurrentTaints)
+	}
+	if v.DesiredLabels != nil {
+		serializeClusterKubernetesLabels(s, schemas.ClusterKubernetesConfigDetails_DesiredLabels, v.DesiredLabels)
+	}
+	if v.DesiredTaints != nil {
+		serializeClusterKubernetesTaints(s, schemas.ClusterKubernetesConfigDetails_DesiredTaints, v.DesiredTaints)
+	}
 }
 func (v *ClusterKubernetesConfigDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ClusterKubernetesConfigDetails, func(s *smithy.Schema) error {
@@ -11395,10 +13674,18 @@ func (v *ClusterKubernetesConfigNodeDetails) Serialize(s smithy.ShapeSerializer)
 }
 
 func (v *ClusterKubernetesConfigNodeDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeClusterKubernetesLabels(s, schemas.ClusterKubernetesConfigNodeDetails_CurrentLabels, v.CurrentLabels)
-	serializeClusterKubernetesTaints(s, schemas.ClusterKubernetesConfigNodeDetails_CurrentTaints, v.CurrentTaints)
-	serializeClusterKubernetesLabels(s, schemas.ClusterKubernetesConfigNodeDetails_DesiredLabels, v.DesiredLabels)
-	serializeClusterKubernetesTaints(s, schemas.ClusterKubernetesConfigNodeDetails_DesiredTaints, v.DesiredTaints)
+	if v.CurrentLabels != nil {
+		serializeClusterKubernetesLabels(s, schemas.ClusterKubernetesConfigNodeDetails_CurrentLabels, v.CurrentLabels)
+	}
+	if v.CurrentTaints != nil {
+		serializeClusterKubernetesTaints(s, schemas.ClusterKubernetesConfigNodeDetails_CurrentTaints, v.CurrentTaints)
+	}
+	if v.DesiredLabels != nil {
+		serializeClusterKubernetesLabels(s, schemas.ClusterKubernetesConfigNodeDetails_DesiredLabels, v.DesiredLabels)
+	}
+	if v.DesiredTaints != nil {
+		serializeClusterKubernetesTaints(s, schemas.ClusterKubernetesConfigNodeDetails_DesiredTaints, v.DesiredTaints)
+	}
 }
 func (v *ClusterKubernetesConfigNodeDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ClusterKubernetesConfigNodeDetails, func(s *smithy.Schema) error {
@@ -11558,7 +13845,9 @@ func (v *ClusterMetadata) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ClusterMetadata) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeEksRoleAccessEntries(s, schemas.ClusterMetadata_EksRoleAccessEntries, v.EksRoleAccessEntries)
+	if v.EksRoleAccessEntries != nil {
+		serializeEksRoleAccessEntries(s, schemas.ClusterMetadata_EksRoleAccessEntries, v.EksRoleAccessEntries)
+	}
 	if v.FailureMessage != nil {
 		s.WriteString(schemas.ClusterMetadata_FailureMessage, *v.FailureMessage)
 	}
@@ -11793,7 +14082,9 @@ func (v *ClusterNodeDetails) SerializeMembers(s smithy.ShapeSerializer) {
 		v.InstanceStatus.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeClusterInstanceStorageConfigs(s, schemas.ClusterNodeDetails_InstanceStorageConfigs, v.InstanceStorageConfigs)
+	if v.InstanceStorageConfigs != nil {
+		serializeClusterInstanceStorageConfigs(s, schemas.ClusterNodeDetails_InstanceStorageConfigs, v.InstanceStorageConfigs)
+	}
 	if v.InstanceType != "" {
 		s.WriteString(schemas.ClusterNodeDetails_InstanceType, string(v.InstanceType))
 	}
@@ -12109,6 +14400,206 @@ func (v *ClusterOnDemandOptions) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// A point-in-time snapshot of an instance group's scaling configuration. This
+// structure represents both the original configuration before the operation and
+// the desired configuration requested by the operation.
+type ClusterOperationScalingConfiguration struct {
+
+	// The number of instances that were in the instance group at the time of the
+	// operation.
+	CurrentCount *int32
+
+	// The minimum number of instances that must be available in the instance group of
+	// a HyperPod cluster before it transitions to InService status.
+	MinCount *int32
+
+	// The target number of instances for the instance group.
+	TargetCount *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *ClusterOperationScalingConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ClusterOperationScalingConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ClusterOperationScalingConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CurrentCount != nil {
+		s.WriteInt32(schemas.ClusterOperationScalingConfiguration_CurrentCount, *v.CurrentCount)
+	}
+	if v.MinCount != nil {
+		s.WriteInt32(schemas.ClusterOperationScalingConfiguration_MinCount, *v.MinCount)
+	}
+	if v.TargetCount != nil {
+		s.WriteInt32(schemas.ClusterOperationScalingConfiguration_TargetCount, *v.TargetCount)
+	}
+}
+func (v *ClusterOperationScalingConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ClusterOperationScalingConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ClusterOperationScalingConfiguration_CurrentCount:
+			v.CurrentCount = new(int32)
+			return d.ReadInt32(schemas.ClusterOperationScalingConfiguration_CurrentCount, v.CurrentCount)
+		case schemas.ClusterOperationScalingConfiguration_MinCount:
+			v.MinCount = new(int32)
+			return d.ReadInt32(schemas.ClusterOperationScalingConfiguration_MinCount, v.MinCount)
+		case schemas.ClusterOperationScalingConfiguration_TargetCount:
+			v.TargetCount = new(int32)
+			return d.ReadInt32(schemas.ClusterOperationScalingConfiguration_TargetCount, v.TargetCount)
+		}
+		return nil
+	})
+}
+
+// The scaling details for a single instance group that is affected by a cluster
+// operation.
+type ClusterOperationScalingDetails struct {
+
+	// The desired scaling configuration of the instance group for the scaling
+	// operation, including its target and minimum instance counts.
+	Desired *ClusterOperationScalingConfiguration
+
+	// The name of the instance group being scaled.
+	InstanceGroupName *string
+
+	// The scaling configuration of the instance group before the scaling operation
+	// was applied, including its current, target, and minimum instance counts.
+	Original *ClusterOperationScalingConfiguration
+
+	// The status of the scaling operation for this instance group. Valid values are
+	// InProgress , Superseded , or Done .
+	Status ClusterOperationStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *ClusterOperationScalingDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ClusterOperationScalingDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ClusterOperationScalingDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Desired != nil {
+		s.WriteStruct(schemas.ClusterOperationScalingDetails_Desired)
+		v.Desired.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.InstanceGroupName != nil {
+		s.WriteString(schemas.ClusterOperationScalingDetails_InstanceGroupName, *v.InstanceGroupName)
+	}
+	if v.Original != nil {
+		s.WriteStruct(schemas.ClusterOperationScalingDetails_Original)
+		v.Original.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ClusterOperationScalingDetails_Status, string(v.Status))
+	}
+}
+func (v *ClusterOperationScalingDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ClusterOperationScalingDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ClusterOperationScalingDetails_Desired:
+			v.Desired = &ClusterOperationScalingConfiguration{}
+			return v.Desired.Deserialize(d)
+		case schemas.ClusterOperationScalingDetails_InstanceGroupName:
+			v.InstanceGroupName = new(string)
+			return d.ReadString(schemas.ClusterOperationScalingDetails_InstanceGroupName, v.InstanceGroupName)
+		case schemas.ClusterOperationScalingDetails_Original:
+			v.Original = &ClusterOperationScalingConfiguration{}
+			return v.Original.Deserialize(d)
+		case schemas.ClusterOperationScalingDetails_Status:
+			var ev string
+			if err := d.ReadString(schemas.ClusterOperationScalingDetails_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = ClusterOperationStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A summary of an operation performed on a HyperPod cluster.
+type ClusterOperationSummary struct {
+
+	// The Amazon Resource Name (ARN) of the HyperPod cluster associated with the
+	// operation.
+	ClusterArn *string
+
+	// The timestamp when the operation was created.
+	CreationTime *time.Time
+
+	// The unique identifier (UUID) of the operation.
+	OperationId *string
+
+	// The current status of the operation. Valid values are InProgress , Superseded ,
+	// or Done .
+	Status ClusterOperationStatus
+
+	// The type of the operation. Valid values are Scaling or DeepHealthCheck .
+	Type ClusterOperationType
+
+	noSmithyDocumentSerde
+}
+
+func (v *ClusterOperationSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ClusterOperationSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ClusterOperationSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClusterArn != nil {
+		s.WriteString(schemas.ClusterOperationSummary_ClusterArn, *v.ClusterArn)
+	}
+	if v.CreationTime != nil {
+		s.WriteTime(schemas.ClusterOperationSummary_CreationTime, *v.CreationTime)
+	}
+	if v.OperationId != nil {
+		s.WriteString(schemas.ClusterOperationSummary_OperationId, *v.OperationId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ClusterOperationSummary_Status, string(v.Status))
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.ClusterOperationSummary_Type, string(v.Type))
+	}
+}
+func (v *ClusterOperationSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ClusterOperationSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ClusterOperationSummary_ClusterArn:
+			v.ClusterArn = new(string)
+			return d.ReadString(schemas.ClusterOperationSummary_ClusterArn, v.ClusterArn)
+		case schemas.ClusterOperationSummary_CreationTime:
+			v.CreationTime = new(time.Time)
+			return d.ReadTime(schemas.ClusterOperationSummary_CreationTime, v.CreationTime)
+		case schemas.ClusterOperationSummary_OperationId:
+			v.OperationId = new(string)
+			return d.ReadString(schemas.ClusterOperationSummary_OperationId, v.OperationId)
+		case schemas.ClusterOperationSummary_Status:
+			var ev string
+			if err := d.ReadString(schemas.ClusterOperationSummary_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = ClusterOperationStatus(ev)
+			return nil
+		case schemas.ClusterOperationSummary_Type:
+			var ev string
+			if err := d.ReadString(schemas.ClusterOperationSummary_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = ClusterOperationType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // The type of orchestrator used for the SageMaker HyperPod cluster.
 type ClusterOrchestrator struct {
 
@@ -12193,6 +14684,14 @@ func (v *ClusterOrchestratorEksConfig) Deserialize(d smithy.ShapeDeserializer) e
 // HyperPod cluster.
 type ClusterOrchestratorSlurmConfig struct {
 
+	// The external database that stores the Slurm accounting data for the cluster,
+	// such as job history, associations, and usage. When you omit this field, Slurm
+	// accounting uses a database on the cluster's controller node.
+	//
+	// This field is only supported for clusters using Continuous as the
+	// NodeProvisioningMode .
+	AccountingDatabase *ClusterAccountingDatabase
+
 	// The strategy for managing partitions for the Slurm configuration. Valid values
 	// are Managed , Overwrite , and Merge .
 	SlurmConfigStrategy ClusterSlurmConfigStrategy
@@ -12207,6 +14706,11 @@ func (v *ClusterOrchestratorSlurmConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ClusterOrchestratorSlurmConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountingDatabase != nil {
+		s.WriteStruct(schemas.ClusterOrchestratorSlurmConfig_AccountingDatabase)
+		v.AccountingDatabase.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.SlurmConfigStrategy != "" {
 		s.WriteString(schemas.ClusterOrchestratorSlurmConfig_SlurmConfigStrategy, string(v.SlurmConfigStrategy))
 	}
@@ -12214,6 +14718,9 @@ func (v *ClusterOrchestratorSlurmConfig) SerializeMembers(s smithy.ShapeSerializ
 func (v *ClusterOrchestratorSlurmConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ClusterOrchestratorSlurmConfig, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.ClusterOrchestratorSlurmConfig_AccountingDatabase:
+			v.AccountingDatabase = &ClusterAccountingDatabase{}
+			return v.AccountingDatabase.Deserialize(d)
 		case schemas.ClusterOrchestratorSlurmConfig_SlurmConfigStrategy:
 			var ev string
 			if err := d.ReadString(schemas.ClusterOrchestratorSlurmConfig_SlurmConfigStrategy, &ev); err != nil {
@@ -12395,11 +14902,15 @@ func (v *ClusterRestrictedInstanceGroupDetails) SerializeMembers(s smithy.ShapeS
 	if v.InstanceGroupName != nil {
 		s.WriteString(schemas.ClusterRestrictedInstanceGroupDetails_InstanceGroupName, *v.InstanceGroupName)
 	}
-	serializeClusterInstanceStorageConfigs(s, schemas.ClusterRestrictedInstanceGroupDetails_InstanceStorageConfigs, v.InstanceStorageConfigs)
+	if v.InstanceStorageConfigs != nil {
+		serializeClusterInstanceStorageConfigs(s, schemas.ClusterRestrictedInstanceGroupDetails_InstanceStorageConfigs, v.InstanceStorageConfigs)
+	}
 	if v.InstanceType != "" {
 		s.WriteString(schemas.ClusterRestrictedInstanceGroupDetails_InstanceType, string(v.InstanceType))
 	}
-	serializeOnStartDeepHealthChecks(s, schemas.ClusterRestrictedInstanceGroupDetails_OnStartDeepHealthChecks, v.OnStartDeepHealthChecks)
+	if v.OnStartDeepHealthChecks != nil {
+		serializeOnStartDeepHealthChecks(s, schemas.ClusterRestrictedInstanceGroupDetails_OnStartDeepHealthChecks, v.OnStartDeepHealthChecks)
+	}
 	if v.OverrideVpcConfig != nil {
 		s.WriteStruct(schemas.ClusterRestrictedInstanceGroupDetails_OverrideVpcConfig)
 		v.OverrideVpcConfig.SerializeMembers(s)
@@ -12641,11 +15152,15 @@ func (v *ClusterRestrictedInstanceGroupSpecification) SerializeMembers(s smithy.
 	if v.InstanceGroupName != nil {
 		s.WriteString(schemas.ClusterRestrictedInstanceGroupSpecification_InstanceGroupName, *v.InstanceGroupName)
 	}
-	serializeClusterInstanceStorageConfigs(s, schemas.ClusterRestrictedInstanceGroupSpecification_InstanceStorageConfigs, v.InstanceStorageConfigs)
+	if v.InstanceStorageConfigs != nil {
+		serializeClusterInstanceStorageConfigs(s, schemas.ClusterRestrictedInstanceGroupSpecification_InstanceStorageConfigs, v.InstanceStorageConfigs)
+	}
 	if v.InstanceType != "" {
 		s.WriteString(schemas.ClusterRestrictedInstanceGroupSpecification_InstanceType, string(v.InstanceType))
 	}
-	serializeOnStartDeepHealthChecks(s, schemas.ClusterRestrictedInstanceGroupSpecification_OnStartDeepHealthChecks, v.OnStartDeepHealthChecks)
+	if v.OnStartDeepHealthChecks != nil {
+		serializeOnStartDeepHealthChecks(s, schemas.ClusterRestrictedInstanceGroupSpecification_OnStartDeepHealthChecks, v.OnStartDeepHealthChecks)
+	}
 	if v.OverrideVpcConfig != nil {
 		s.WriteStruct(schemas.ClusterRestrictedInstanceGroupSpecification_OverrideVpcConfig)
 		v.OverrideVpcConfig.SerializeMembers(s)
@@ -12966,7 +15481,9 @@ func (v *ClusterSlurmConfig) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.NodeType != "" {
 		s.WriteString(schemas.ClusterSlurmConfig_NodeType, string(v.NodeType))
 	}
-	serializeClusterPartitionNames(s, schemas.ClusterSlurmConfig_PartitionNames, v.PartitionNames)
+	if v.PartitionNames != nil {
+		serializeClusterPartitionNames(s, schemas.ClusterSlurmConfig_PartitionNames, v.PartitionNames)
+	}
 }
 func (v *ClusterSlurmConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ClusterSlurmConfig, func(s *smithy.Schema) error {
@@ -13011,7 +15528,9 @@ func (v *ClusterSlurmConfigDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.NodeType != "" {
 		s.WriteString(schemas.ClusterSlurmConfigDetails_NodeType, string(v.NodeType))
 	}
-	serializeClusterPartitionNames(s, schemas.ClusterSlurmConfigDetails_PartitionNames, v.PartitionNames)
+	if v.PartitionNames != nil {
+		serializeClusterPartitionNames(s, schemas.ClusterSlurmConfigDetails_PartitionNames, v.PartitionNames)
+	}
 }
 func (v *ClusterSlurmConfigDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ClusterSlurmConfigDetails, func(s *smithy.Schema) error {
@@ -13111,7 +15630,9 @@ func (v *ClusterSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ImageVersionStatus != "" {
 		s.WriteString(schemas.ClusterSummary_ImageVersionStatus, string(v.ImageVersionStatus))
 	}
-	serializeTrainingPlanArns(s, schemas.ClusterSummary_TrainingPlanArns, v.TrainingPlanArns)
+	if v.TrainingPlanArns != nil {
+		serializeTrainingPlanArns(s, schemas.ClusterSummary_TrainingPlanArns, v.TrainingPlanArns)
+	}
 }
 func (v *ClusterSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ClusterSummary, func(s *smithy.Schema) error {
@@ -13196,6 +15717,40 @@ func (v *ClusterTieredStorageConfig) Deserialize(d smithy.ShapeDeserializer) err
 			}
 			v.Mode = ClusterConfigMode(ev)
 			return nil
+		}
+		return nil
+	})
+}
+
+// Contains the name of an existing Amazon Web Services CodeCommit repository to
+// use for a STANDARD project.
+type CodeCommitConfig struct {
+
+	// The name of an existing CodeCommit repository in your account.
+	//
+	// This member is required.
+	RepositoryName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *CodeCommitConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CodeCommitConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CodeCommitConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RepositoryName != nil {
+		s.WriteString(schemas.CodeCommitConfig_RepositoryName, *v.RepositoryName)
+	}
+}
+func (v *CodeCommitConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CodeCommitConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CodeCommitConfig_RepositoryName:
+			v.RepositoryName = new(string)
+			return d.ReadString(schemas.CodeCommitConfig_RepositoryName, v.RepositoryName)
 		}
 		return nil
 	})
@@ -13298,13 +15853,17 @@ func (v *CodeEditorAppSettings) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.BuiltInLifecycleConfigArn != nil {
 		s.WriteString(schemas.CodeEditorAppSettings_BuiltInLifecycleConfigArn, *v.BuiltInLifecycleConfigArn)
 	}
-	serializeCustomImages(s, schemas.CodeEditorAppSettings_CustomImages, v.CustomImages)
+	if v.CustomImages != nil {
+		serializeCustomImages(s, schemas.CodeEditorAppSettings_CustomImages, v.CustomImages)
+	}
 	if v.DefaultResourceSpec != nil {
 		s.WriteStruct(schemas.CodeEditorAppSettings_DefaultResourceSpec)
 		v.DefaultResourceSpec.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeLifecycleConfigArns(s, schemas.CodeEditorAppSettings_LifecycleConfigArns, v.LifecycleConfigArns)
+	if v.LifecycleConfigArns != nil {
+		serializeLifecycleConfigArns(s, schemas.CodeEditorAppSettings_LifecycleConfigArns, v.LifecycleConfigArns)
+	}
 }
 func (v *CodeEditorAppSettings) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CodeEditorAppSettings, func(s *smithy.Schema) error {
@@ -13604,7 +16163,9 @@ func (v *CollectionConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CollectionName != nil {
 		s.WriteString(schemas.CollectionConfiguration_CollectionName, *v.CollectionName)
 	}
-	serializeCollectionParameters(s, schemas.CollectionConfiguration_CollectionParameters, v.CollectionParameters)
+	if v.CollectionParameters != nil {
+		serializeCollectionParameters(s, schemas.CollectionConfiguration_CollectionParameters, v.CollectionParameters)
+	}
 }
 func (v *CollectionConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CollectionConfiguration, func(s *smithy.Schema) error {
@@ -13800,7 +16361,9 @@ func (v *ComputeQuotaConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ComputeQuotaConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeComputeQuotaResourceConfigList(s, schemas.ComputeQuotaConfig_ComputeQuotaResources, v.ComputeQuotaResources)
+	if v.ComputeQuotaResources != nil {
+		serializeComputeQuotaResourceConfigList(s, schemas.ComputeQuotaConfig_ComputeQuotaResources, v.ComputeQuotaResources)
+	}
 	if v.PreemptTeamTasks != "" {
 		s.WriteString(schemas.ComputeQuotaConfig_PreemptTeamTasks, string(v.PreemptTeamTasks))
 	}
@@ -14180,9 +16743,15 @@ func (v *ContainerConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ContainerConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCustomImageContainerArguments(s, schemas.ContainerConfig_ContainerArguments, v.ContainerArguments)
-	serializeCustomImageContainerEntrypoint(s, schemas.ContainerConfig_ContainerEntrypoint, v.ContainerEntrypoint)
-	serializeCustomImageContainerEnvironmentVariables(s, schemas.ContainerConfig_ContainerEnvironmentVariables, v.ContainerEnvironmentVariables)
+	if v.ContainerArguments != nil {
+		serializeCustomImageContainerArguments(s, schemas.ContainerConfig_ContainerArguments, v.ContainerArguments)
+	}
+	if v.ContainerEntrypoint != nil {
+		serializeCustomImageContainerEntrypoint(s, schemas.ContainerConfig_ContainerEntrypoint, v.ContainerEntrypoint)
+	}
+	if v.ContainerEnvironmentVariables != nil {
+		serializeCustomImageContainerEnvironmentVariables(s, schemas.ContainerConfig_ContainerEnvironmentVariables, v.ContainerEnvironmentVariables)
+	}
 }
 func (v *ContainerConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ContainerConfig, func(s *smithy.Schema) error {
@@ -14314,7 +16883,9 @@ func (v *ContainerDefinition) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ContainerDefinition) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAdditionalModelDataSources(s, schemas.ContainerDefinition_AdditionalModelDataSources, v.AdditionalModelDataSources)
+	if v.AdditionalModelDataSources != nil {
+		serializeAdditionalModelDataSources(s, schemas.ContainerDefinition_AdditionalModelDataSources, v.AdditionalModelDataSources)
+	}
 	if v.ContainerHostname != nil {
 		s.WriteString(schemas.ContainerDefinition_ContainerHostname, *v.ContainerHostname)
 	}
@@ -14323,7 +16894,9 @@ func (v *ContainerDefinition) SerializeMembers(s smithy.ShapeSerializer) {
 		v.ContainerMetricsConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeEnvironmentMap(s, schemas.ContainerDefinition_Environment, v.Environment)
+	if v.Environment != nil {
+		serializeEnvironmentMap(s, schemas.ContainerDefinition_Environment, v.Environment)
+	}
 	if v.Image != nil {
 		s.WriteString(schemas.ContainerDefinition_Image, *v.Image)
 	}
@@ -14426,7 +16999,9 @@ func (v *ContainerMetricsConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ContainerMetricsConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeMetricsEndpointList(s, schemas.ContainerMetricsConfig_MetricsEndpoints, v.MetricsEndpoints)
+	if v.MetricsEndpoints != nil {
+		serializeMetricsEndpointList(s, schemas.ContainerMetricsConfig_MetricsEndpoints, v.MetricsEndpoints)
+	}
 }
 func (v *ContainerMetricsConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ContainerMetricsConfig, func(s *smithy.Schema) error {
@@ -14776,6 +17351,59 @@ func (v *CreateTemplateProvider) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The cross-Region traffic cap for an endpoint. The cap limits the requests per
+// second that the endpoint accepts from inference routers in other Amazon Web
+// Services Regions. The cap is MaxCrossRegionPercentPerEndpoint percent of
+// MaxInvocationsPerSecondPerInstance multiplied by the number of InService
+// instances, rounded up. All production variants and inference components of the
+// endpoint share it. Requests that you send to the endpoint directly aren't
+// counted. A request over the cap fails with a ThrottlingException .
+type CrossRegionTrafficConfig struct {
+
+	// The percentage of the endpoint's capacity that requests from inference routers
+	// in other Amazon Web Services Regions can use.
+	//
+	// This member is required.
+	MaxCrossRegionPercentPerEndpoint *int32
+
+	// The number of invocations per second that you expect one InService instance to
+	// serve. One value applies to every production variant, whatever its instance
+	// type.
+	//
+	// This member is required.
+	MaxInvocationsPerSecondPerInstance *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *CrossRegionTrafficConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CrossRegionTrafficConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CrossRegionTrafficConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxCrossRegionPercentPerEndpoint != nil {
+		s.WriteInt32(schemas.CrossRegionTrafficConfig_MaxCrossRegionPercentPerEndpoint, *v.MaxCrossRegionPercentPerEndpoint)
+	}
+	if v.MaxInvocationsPerSecondPerInstance != nil {
+		s.WriteInt32(schemas.CrossRegionTrafficConfig_MaxInvocationsPerSecondPerInstance, *v.MaxInvocationsPerSecondPerInstance)
+	}
+}
+func (v *CrossRegionTrafficConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CrossRegionTrafficConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CrossRegionTrafficConfig_MaxCrossRegionPercentPerEndpoint:
+			v.MaxCrossRegionPercentPerEndpoint = new(int32)
+			return d.ReadInt32(schemas.CrossRegionTrafficConfig_MaxCrossRegionPercentPerEndpoint, v.MaxCrossRegionPercentPerEndpoint)
+		case schemas.CrossRegionTrafficConfig_MaxInvocationsPerSecondPerInstance:
+			v.MaxInvocationsPerSecondPerInstance = new(int32)
+			return d.ReadInt32(schemas.CrossRegionTrafficConfig_MaxInvocationsPerSecondPerInstance, v.MaxInvocationsPerSecondPerInstance)
+		}
+		return nil
+	})
+}
+
 // A file system, created by you, that you assign to a user profile or space for
 // an Amazon SageMaker AI Domain. Permitted users can access this file system in
 // Amazon SageMaker AI Studio.
@@ -15057,6 +17685,76 @@ func (v *CustomPosixUserConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Metadata information about a change to the external Slurm accounting database
+// of a HyperPod cluster.
+type DatabaseConfigurationMetadata struct {
+
+	// Additional information about a change that succeeded, such as an action to take
+	// on the cluster.
+	Advisory *string
+
+	// An error message describing why the accounting database change failed, and how
+	// to resolve it.
+	FailureMessage *string
+
+	// Whether HyperPod restored the previous accounting database configuration after
+	// the change failed. Valid values:
+	//
+	//   - NotApplicable : The change failed before HyperPod modified the cluster, for
+	//   example because the database could not be reached or rejected the credentials,
+	//   so there was nothing to restore.
+	//
+	//   - Reverted : The change failed after it was applied, and HyperPod restored the
+	//   previous configuration. The cluster continues to use the previous accounting
+	//   database.
+	//
+	//   - RevertFailed : The change failed and HyperPod could not restore the previous
+	//   configuration, so Slurm accounting on the cluster might not be working.
+	//
+	// This field is omitted when the change succeeds.
+	RollbackStatus DatabaseConfigurationRollbackStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *DatabaseConfigurationMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DatabaseConfigurationMetadata)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DatabaseConfigurationMetadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Advisory != nil {
+		s.WriteString(schemas.DatabaseConfigurationMetadata_Advisory, *v.Advisory)
+	}
+	if v.FailureMessage != nil {
+		s.WriteString(schemas.DatabaseConfigurationMetadata_FailureMessage, *v.FailureMessage)
+	}
+	if v.RollbackStatus != "" {
+		s.WriteString(schemas.DatabaseConfigurationMetadata_RollbackStatus, string(v.RollbackStatus))
+	}
+}
+func (v *DatabaseConfigurationMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DatabaseConfigurationMetadata, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DatabaseConfigurationMetadata_Advisory:
+			v.Advisory = new(string)
+			return d.ReadString(schemas.DatabaseConfigurationMetadata_Advisory, v.Advisory)
+		case schemas.DatabaseConfigurationMetadata_FailureMessage:
+			v.FailureMessage = new(string)
+			return d.ReadString(schemas.DatabaseConfigurationMetadata_FailureMessage, v.FailureMessage)
+		case schemas.DatabaseConfigurationMetadata_RollbackStatus:
+			var ev string
+			if err := d.ReadString(schemas.DatabaseConfigurationMetadata_RollbackStatus, &ev); err != nil {
+				return err
+			}
+			v.RollbackStatus = DatabaseConfigurationRollbackStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Configuration to control how SageMaker AI captures inference data.
 type DataCaptureConfig struct {
 
@@ -15115,7 +17813,9 @@ func (v *DataCaptureConfig) SerializeMembers(s smithy.ShapeSerializer) {
 		v.CaptureContentTypeHeader.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeCaptureOptionList(s, schemas.DataCaptureConfig_CaptureOptions, v.CaptureOptions)
+	if v.CaptureOptions != nil {
+		serializeCaptureOptionList(s, schemas.DataCaptureConfig_CaptureOptions, v.CaptureOptions)
+	}
 	if v.DestinationS3Uri != nil {
 		s.WriteString(schemas.DataCaptureConfig_DestinationS3Uri, *v.DestinationS3Uri)
 	}
@@ -15424,9 +18124,15 @@ func (v *DataQualityAppSpecification) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DataQualityAppSpecification) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeMonitoringContainerArguments(s, schemas.DataQualityAppSpecification_ContainerArguments, v.ContainerArguments)
-	serializeContainerEntrypoint(s, schemas.DataQualityAppSpecification_ContainerEntrypoint, v.ContainerEntrypoint)
-	serializeMonitoringEnvironmentMap(s, schemas.DataQualityAppSpecification_Environment, v.Environment)
+	if v.ContainerArguments != nil {
+		serializeMonitoringContainerArguments(s, schemas.DataQualityAppSpecification_ContainerArguments, v.ContainerArguments)
+	}
+	if v.ContainerEntrypoint != nil {
+		serializeContainerEntrypoint(s, schemas.DataQualityAppSpecification_ContainerEntrypoint, v.ContainerEntrypoint)
+	}
+	if v.Environment != nil {
+		serializeMonitoringEnvironmentMap(s, schemas.DataQualityAppSpecification_Environment, v.Environment)
+	}
 	if v.ImageUri != nil {
 		s.WriteString(schemas.DataQualityAppSpecification_ImageUri, *v.ImageUri)
 	}
@@ -15737,6 +18443,50 @@ func (v *DataSource) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The configuration for NVIDIA GPU metrics, which SageMaker collects with NVIDIA
+// Data Center GPU Manager (DCGM).
+type DcgmMetrics struct {
+
+	// The level of NVIDIA GPU metrics to collect. Valid values:
+	//
+	//   - DISABLED : Don't collect NVIDIA GPU metrics.
+	//
+	//   - BASIC : Collect the basic set of NVIDIA GPU metrics.
+	//
+	//   - ADVANCED : Collect the basic set and additional NVIDIA GPU metrics.
+	//
+	// This member is required.
+	MetricLevel DcgmMetricLevel
+
+	noSmithyDocumentSerde
+}
+
+func (v *DcgmMetrics) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DcgmMetrics)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DcgmMetrics) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MetricLevel != "" {
+		s.WriteString(schemas.DcgmMetrics_MetricLevel, string(v.MetricLevel))
+	}
+}
+func (v *DcgmMetrics) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DcgmMetrics, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DcgmMetrics_MetricLevel:
+			var ev string
+			if err := d.ReadString(schemas.DcgmMetrics_MetricLevel, &ev); err != nil {
+				return err
+			}
+			v.MetricLevel = DcgmMetricLevel(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Configuration information for the Amazon SageMaker Debugger hook parameters,
 // metric and tensor collections, and storage paths. To learn more about how to
 // configure the DebugHookConfig parameter, see [Use the SageMaker and Debugger Configuration API Operations to Create, Update, and Debug Your Training Job].
@@ -15772,8 +18522,12 @@ func (v *DebugHookConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DebugHookConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCollectionConfigurations(s, schemas.DebugHookConfig_CollectionConfigurations, v.CollectionConfigurations)
-	serializeHookParameters(s, schemas.DebugHookConfig_HookParameters, v.HookParameters)
+	if v.CollectionConfigurations != nil {
+		serializeCollectionConfigurations(s, schemas.DebugHookConfig_CollectionConfigurations, v.CollectionConfigurations)
+	}
+	if v.HookParameters != nil {
+		serializeHookParameters(s, schemas.DebugHookConfig_HookParameters, v.HookParameters)
+	}
 	if v.LocalPath != nil {
 		s.WriteString(schemas.DebugHookConfig_LocalPath, *v.LocalPath)
 	}
@@ -15854,7 +18608,9 @@ func (v *DebugRuleConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.RuleEvaluatorImage != nil {
 		s.WriteString(schemas.DebugRuleConfiguration_RuleEvaluatorImage, *v.RuleEvaluatorImage)
 	}
-	serializeRuleParameters(s, schemas.DebugRuleConfiguration_RuleParameters, v.RuleParameters)
+	if v.RuleParameters != nil {
+		serializeRuleParameters(s, schemas.DebugRuleConfiguration_RuleParameters, v.RuleParameters)
+	}
 	if v.S3OutputPath != nil {
 		s.WriteString(schemas.DebugRuleConfiguration_S3OutputPath, *v.S3OutputPath)
 	}
@@ -16051,7 +18807,9 @@ func (v *DefaultSpaceSettings) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DefaultSpaceSettings) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCustomFileSystemConfigs(s, schemas.DefaultSpaceSettings_CustomFileSystemConfigs, v.CustomFileSystemConfigs)
+	if v.CustomFileSystemConfigs != nil {
+		serializeCustomFileSystemConfigs(s, schemas.DefaultSpaceSettings_CustomFileSystemConfigs, v.CustomFileSystemConfigs)
+	}
 	if v.CustomPosixUserConfig != nil {
 		s.WriteStruct(schemas.DefaultSpaceSettings_CustomPosixUserConfig)
 		v.CustomPosixUserConfig.SerializeMembers(s)
@@ -16075,7 +18833,9 @@ func (v *DefaultSpaceSettings) SerializeMembers(s smithy.ShapeSerializer) {
 		v.KernelGatewayAppSettings.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeSecurityGroupIds(s, schemas.DefaultSpaceSettings_SecurityGroups, v.SecurityGroups)
+	if v.SecurityGroups != nil {
+		serializeSecurityGroupIds(s, schemas.DefaultSpaceSettings_SecurityGroups, v.SecurityGroups)
+	}
 	if v.SpaceStorageSettings != nil {
 		s.WriteStruct(schemas.DefaultSpaceSettings_SpaceStorageSettings)
 		v.SpaceStorageSettings.SerializeMembers(s)
@@ -16291,7 +19051,9 @@ func (v *DeploymentConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DeploymentConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAutoRollbackAlarms(s, schemas.DeploymentConfiguration_AutoRollbackConfiguration, v.AutoRollbackConfiguration)
+	if v.AutoRollbackConfiguration != nil {
+		serializeAutoRollbackAlarms(s, schemas.DeploymentConfiguration_AutoRollbackConfiguration, v.AutoRollbackConfiguration)
+	}
 	if v.RollingUpdatePolicy != nil {
 		s.WriteStruct(schemas.DeploymentConfiguration_RollingUpdatePolicy)
 		v.RollingUpdatePolicy.SerializeMembers(s)
@@ -16346,7 +19108,9 @@ func (v *DeploymentRecommendation) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DeploymentRecommendation) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeRealTimeInferenceRecommendations(s, schemas.DeploymentRecommendation_RealTimeInferenceRecommendations, v.RealTimeInferenceRecommendations)
+	if v.RealTimeInferenceRecommendations != nil {
+		serializeRealTimeInferenceRecommendations(s, schemas.DeploymentRecommendation_RealTimeInferenceRecommendations, v.RealTimeInferenceRecommendations)
+	}
 	if v.RecommendationStatus != "" {
 		s.WriteString(schemas.DeploymentRecommendation_RecommendationStatus, string(v.RecommendationStatus))
 	}
@@ -16588,6 +19352,170 @@ func (v *DesiredWeightAndCapacity) Deserialize(d smithy.ShapeDeserializer) error
 		case schemas.DesiredWeightAndCapacity_VariantName:
 			v.VariantName = new(string)
 			return d.ReadString(schemas.DesiredWeightAndCapacity_VariantName, v.VariantName)
+		}
+		return nil
+	})
+}
+
+// An endpoint or inference component that serves a routing target.
+type Destination struct {
+
+	// The Amazon Resource Name (ARN) of the endpoint or inference component. The
+	// destination can be in any account, and in any Amazon Web Services Region in the
+	// same partition as the inference router. To use a destination in another account,
+	// its owner must allow your account to invoke it through your router, in an
+	// endpoint policy.
+	//
+	// This member is required.
+	ResourceArn *string
+
+	// Whether the inference router can send requests to the destination, as checked
+	// when you called DescribeInferenceRouter . This value isn't the destination's own
+	// status. SageMaker AI ignores this field in CreateInferenceRouter and
+	// UpdateInferenceRouter requests.
+	//
+	// Routable The destination is serving and the router can send it requests. A
+	// routable destination can still be overloaded.
+	//
+	// Unroutable The destination can't serve requests. For example, it's being
+	// created or has failed, or it has no capacity and no way to get any. A
+	// destination in your account that doesn't exist is also Unroutable .
+	//
+	// Unknown SageMaker AI couldn't check the destination, for example because you
+	// aren't allowed to describe it or the check timed out. The destination might
+	// still be serving.
+	RoutingStatus RoutingStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *Destination) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Destination)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Destination) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ResourceArn != nil {
+		s.WriteString(schemas.Destination_ResourceArn, *v.ResourceArn)
+	}
+	if v.RoutingStatus != "" {
+		s.WriteString(schemas.Destination_RoutingStatus, string(v.RoutingStatus))
+	}
+}
+func (v *Destination) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Destination, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Destination_ResourceArn:
+			v.ResourceArn = new(string)
+			return d.ReadString(schemas.Destination_ResourceArn, v.ResourceArn)
+		case schemas.Destination_RoutingStatus:
+			var ev string
+			if err := d.ReadString(schemas.Destination_RoutingStatus, &ev); err != nil {
+				return err
+			}
+			v.RoutingStatus = RoutingStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The configuration for detailed metrics that SageMaker collects from the
+// instances of a training job and publishes to Amazon CloudWatch in your account.
+// Use these metrics to find slow or failing GPUs, communication bottlenecks, and
+// network problems in distributed training. Each metric group is optional, and
+// SageMaker collects only the metric groups that you specify. Higher metric levels
+// publish more metrics.
+//
+// These are OpenTelemetry metrics, not classic CloudWatch metrics. They have no
+// namespace or dimensions, and you query them with PromQL.
+//
+// To publish the metrics, the training job's execution role must have the
+// cloudwatch:PutMetricData permission, the same permission that the training job's
+// standard metrics use. If CloudWatch rejects the metrics, for example because the
+// role lacks this permission, SageMaker drops the metrics, and the training job
+// continues.
+//
+// For the Regions where detailed metrics are available, see [Supported Amazon Web Services Regions]. Detailed metrics
+// aren't supported for serverless training jobs, Amazon Nova training jobs, or
+// training jobs that use a built-in algorithm or an Amazon Web Services
+// Marketplace algorithm. They also aren't supported for training jobs that another
+// job or platform creates, such as hyperparameter tuning jobs.
+//
+// If a training job uses more than one instance type, at least one of them must
+// meet a metric group's instance type requirement. Only the instances that meet it
+// collect that metric group.
+//
+// For more information, see [Amazon SageMaker AI detailed observability for training jobs].
+//
+// [Supported Amazon Web Services Regions]: https://docs.aws.amazon.com/sagemaker/latest/dg/training-detailed-observability.html#training-detailed-observability-regions
+// [Amazon SageMaker AI detailed observability for training jobs]: https://docs.aws.amazon.com/sagemaker/latest/dg/training-detailed-observability.html
+type DetailedObservabilityConfig struct {
+
+	// The configuration for NVIDIA GPU metrics, which SageMaker collects with NVIDIA
+	// Data Center GPU Manager (DCGM). The training job must use an instance type with
+	// NVIDIA GPUs.
+	DcgmMetrics *DcgmMetrics
+
+	// The configuration for host metrics, such as CPU, memory, and disk I/O.
+	// Available on any instance type.
+	HostMetrics *HostMetrics
+
+	// The configuration for NVIDIA Collective Communications Library (NCCL) metrics.
+	// The training job must use an instance type with NVIDIA GPUs.
+	NcclMetrics *NcclMetrics
+
+	// The configuration for Elastic Fabric Adapter (EFA) network metrics. The
+	// training job must use an instance type that supports EFA.
+	NetworkMetrics *NetworkMetrics
+
+	noSmithyDocumentSerde
+}
+
+func (v *DetailedObservabilityConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DetailedObservabilityConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DetailedObservabilityConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DcgmMetrics != nil {
+		s.WriteStruct(schemas.DetailedObservabilityConfig_DcgmMetrics)
+		v.DcgmMetrics.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.HostMetrics != nil {
+		s.WriteStruct(schemas.DetailedObservabilityConfig_HostMetrics)
+		v.HostMetrics.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.NcclMetrics != nil {
+		s.WriteStruct(schemas.DetailedObservabilityConfig_NcclMetrics)
+		v.NcclMetrics.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.NetworkMetrics != nil {
+		s.WriteStruct(schemas.DetailedObservabilityConfig_NetworkMetrics)
+		v.NetworkMetrics.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DetailedObservabilityConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DetailedObservabilityConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DetailedObservabilityConfig_DcgmMetrics:
+			v.DcgmMetrics = &DcgmMetrics{}
+			return v.DcgmMetrics.Deserialize(d)
+		case schemas.DetailedObservabilityConfig_HostMetrics:
+			v.HostMetrics = &HostMetrics{}
+			return v.HostMetrics.Deserialize(d)
+		case schemas.DetailedObservabilityConfig_NcclMetrics:
+			v.NcclMetrics = &NcclMetrics{}
+			return v.NcclMetrics.Deserialize(d)
+		case schemas.DetailedObservabilityConfig_NetworkMetrics:
+			v.NetworkMetrics = &NetworkMetrics{}
+			return v.NetworkMetrics.Deserialize(d)
 		}
 		return nil
 	})
@@ -16871,7 +19799,9 @@ func (v *DeviceSelectionConfig) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DeviceNameContains != nil {
 		s.WriteString(schemas.DeviceSelectionConfig_DeviceNameContains, *v.DeviceNameContains)
 	}
-	serializeDeviceNames(s, schemas.DeviceSelectionConfig_DeviceNames, v.DeviceNames)
+	if v.DeviceNames != nil {
+		serializeDeviceNames(s, schemas.DeviceSelectionConfig_DeviceNames, v.DeviceNames)
+	}
 	if v.DeviceSubsetType != "" {
 		s.WriteString(schemas.DeviceSelectionConfig_DeviceSubsetType, string(v.DeviceSubsetType))
 	}
@@ -17012,7 +19942,9 @@ func (v *DeviceSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LatestHeartbeat != nil {
 		s.WriteTime(schemas.DeviceSummary_LatestHeartbeat, *v.LatestHeartbeat)
 	}
-	serializeEdgeModelSummaries(s, schemas.DeviceSummary_Models, v.Models)
+	if v.Models != nil {
+		serializeEdgeModelSummaries(s, schemas.DeviceSummary_Models, v.Models)
+	}
 	if v.RegistrationTime != nil {
 		s.WriteTime(schemas.DeviceSummary_RegistrationTime, *v.RegistrationTime)
 	}
@@ -17122,7 +20054,9 @@ func (v *DockerSettings) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.RootlessDocker != "" {
 		s.WriteString(schemas.DockerSettings_RootlessDocker, string(v.RootlessDocker))
 	}
-	serializeVpcOnlyTrustedAccounts(s, schemas.DockerSettings_VpcOnlyTrustedAccounts, v.VpcOnlyTrustedAccounts)
+	if v.VpcOnlyTrustedAccounts != nil {
+		serializeVpcOnlyTrustedAccounts(s, schemas.DockerSettings_VpcOnlyTrustedAccounts, v.VpcOnlyTrustedAccounts)
+	}
 }
 func (v *DockerSettings) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DockerSettings, func(s *smithy.Schema) error {
@@ -17306,7 +20240,9 @@ func (v *DomainSettings) SerializeMembers(s smithy.ShapeSerializer) {
 		v.RStudioServerProDomainSettings.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeDomainSecurityGroupIds(s, schemas.DomainSettings_SecurityGroupIds, v.SecurityGroupIds)
+	if v.SecurityGroupIds != nil {
+		serializeDomainSecurityGroupIds(s, schemas.DomainSettings_SecurityGroupIds, v.SecurityGroupIds)
+	}
 	if v.TrustedIdentityPropagationSettings != nil {
 		s.WriteStruct(schemas.DomainSettings_TrustedIdentityPropagationSettings)
 		v.TrustedIdentityPropagationSettings.SerializeMembers(s)
@@ -17427,7 +20363,9 @@ func (v *DomainSettingsForUpdate) SerializeMembers(s smithy.ShapeSerializer) {
 		v.RStudioServerProDomainSettingsForUpdate.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeDomainSecurityGroupIds(s, schemas.DomainSettingsForUpdate_SecurityGroupIds, v.SecurityGroupIds)
+	if v.SecurityGroupIds != nil {
+		serializeDomainSecurityGroupIds(s, schemas.DomainSettingsForUpdate_SecurityGroupIds, v.SecurityGroupIds)
+	}
 	if v.TrustedIdentityPropagationSettings != nil {
 		s.WriteStruct(schemas.DomainSettingsForUpdate_TrustedIdentityPropagationSettings)
 		v.TrustedIdentityPropagationSettings.SerializeMembers(s)
@@ -17781,7 +20719,9 @@ func (v *DynamicScalingConfiguration) SerializeMembers(s smithy.ShapeSerializer)
 	if v.ScaleOutCooldown != nil {
 		s.WriteInt32(schemas.DynamicScalingConfiguration_ScaleOutCooldown, *v.ScaleOutCooldown)
 	}
-	serializeScalingPolicies(s, schemas.DynamicScalingConfiguration_ScalingPolicies, v.ScalingPolicies)
+	if v.ScalingPolicies != nil {
+		serializeScalingPolicies(s, schemas.DynamicScalingConfiguration_ScalingPolicies, v.ScalingPolicies)
+	}
 }
 func (v *DynamicScalingConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DynamicScalingConfiguration, func(s *smithy.Schema) error {
@@ -18866,6 +21806,64 @@ func (v *EmrServerlessSettings) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The configurations and outcomes of an Amazon EMR Serverless step execution.
+type EMRServerlessStepMetadata struct {
+
+	// The identifier of the Amazon EMR Serverless application.
+	ApplicationId *string
+
+	// The identifier of the Amazon EMR Serverless job run.
+	JobRunId *string
+
+	// The name of the Amazon EMR Serverless job run.
+	JobRunName *string
+
+	// The path to the log file for the Amazon EMR Serverless job run.
+	LogFilePath *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *EMRServerlessStepMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EMRServerlessStepMetadata)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EMRServerlessStepMetadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApplicationId != nil {
+		s.WriteString(schemas.EMRServerlessStepMetadata_ApplicationId, *v.ApplicationId)
+	}
+	if v.JobRunId != nil {
+		s.WriteString(schemas.EMRServerlessStepMetadata_JobRunId, *v.JobRunId)
+	}
+	if v.JobRunName != nil {
+		s.WriteString(schemas.EMRServerlessStepMetadata_JobRunName, *v.JobRunName)
+	}
+	if v.LogFilePath != nil {
+		s.WriteString(schemas.EMRServerlessStepMetadata_LogFilePath, *v.LogFilePath)
+	}
+}
+func (v *EMRServerlessStepMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EMRServerlessStepMetadata, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EMRServerlessStepMetadata_ApplicationId:
+			v.ApplicationId = new(string)
+			return d.ReadString(schemas.EMRServerlessStepMetadata_ApplicationId, v.ApplicationId)
+		case schemas.EMRServerlessStepMetadata_JobRunId:
+			v.JobRunId = new(string)
+			return d.ReadString(schemas.EMRServerlessStepMetadata_JobRunId, v.JobRunId)
+		case schemas.EMRServerlessStepMetadata_JobRunName:
+			v.JobRunName = new(string)
+			return d.ReadString(schemas.EMRServerlessStepMetadata_JobRunName, v.JobRunName)
+		case schemas.EMRServerlessStepMetadata_LogFilePath:
+			v.LogFilePath = new(string)
+			return d.ReadString(schemas.EMRServerlessStepMetadata_LogFilePath, v.LogFilePath)
+		}
+		return nil
+	})
+}
+
 // The configuration parameters that specify the IAM roles assumed by the
 // execution role of SageMaker (assumable roles) and the cluster instances or job
 // execution environments (execution roles or runtime roles) to manage and access
@@ -18902,8 +21900,12 @@ func (v *EmrSettings) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *EmrSettings) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAssumableRoleArns(s, schemas.EmrSettings_AssumableRoleArns, v.AssumableRoleArns)
-	serializeExecutionRoleArns(s, schemas.EmrSettings_ExecutionRoleArns, v.ExecutionRoleArns)
+	if v.AssumableRoleArns != nil {
+		serializeAssumableRoleArns(s, schemas.EmrSettings_AssumableRoleArns, v.AssumableRoleArns)
+	}
+	if v.ExecutionRoleArns != nil {
+		serializeExecutionRoleArns(s, schemas.EmrSettings_ExecutionRoleArns, v.ExecutionRoleArns)
+	}
 }
 func (v *EmrSettings) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.EmrSettings, func(s *smithy.Schema) error {
@@ -19072,10 +22074,18 @@ func (v *Endpoint) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LastModifiedTime != nil {
 		s.WriteTime(schemas.Endpoint_LastModifiedTime, *v.LastModifiedTime)
 	}
-	serializeMonitoringScheduleList(s, schemas.Endpoint_MonitoringSchedules, v.MonitoringSchedules)
-	serializeProductionVariantSummaryList(s, schemas.Endpoint_ProductionVariants, v.ProductionVariants)
-	serializeProductionVariantSummaryList(s, schemas.Endpoint_ShadowProductionVariants, v.ShadowProductionVariants)
-	serializeTagList(s, schemas.Endpoint_Tags, v.Tags)
+	if v.MonitoringSchedules != nil {
+		serializeMonitoringScheduleList(s, schemas.Endpoint_MonitoringSchedules, v.MonitoringSchedules)
+	}
+	if v.ProductionVariants != nil {
+		serializeProductionVariantSummaryList(s, schemas.Endpoint_ProductionVariants, v.ProductionVariants)
+	}
+	if v.ShadowProductionVariants != nil {
+		serializeProductionVariantSummaryList(s, schemas.Endpoint_ShadowProductionVariants, v.ShadowProductionVariants)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.Endpoint_Tags, v.Tags)
+	}
 }
 func (v *Endpoint) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Endpoint, func(s *smithy.Schema) error {
@@ -19942,7 +22952,9 @@ func (v *EnvironmentParameterRanges) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *EnvironmentParameterRanges) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCategoricalParameters(s, schemas.EnvironmentParameterRanges_CategoricalParameterRanges, v.CategoricalParameterRanges)
+	if v.CategoricalParameterRanges != nil {
+		serializeCategoricalParameters(s, schemas.EnvironmentParameterRanges_CategoricalParameterRanges, v.CategoricalParameterRanges)
+	}
 }
 func (v *EnvironmentParameterRanges) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.EnvironmentParameterRanges, func(s *smithy.Schema) error {
@@ -19995,6 +23007,108 @@ func (v *ErrorInfo) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// One Eval Criteria and the sampling settings that every evaluator under it
+// shares.
+type EvalCriteriaConfig struct {
+
+	// The Amazon Resource Name (ARN) of the Eval Criteria, a SageMaker AI hub content
+	// resource. The ARN can end with a version in the form major.minor.patch .
+	//
+	// This member is required.
+	EvalCriteriaArn *string
+
+	// The sampling settings that every evaluator under the Eval Criteria shares.
+	//
+	// This member is required.
+	Sampling *ModelMonitorSampling
+
+	// The version of the Eval Criteria, in the form major.minor.patch . Each part is 1
+	// to 4 digits.
+	EvalCriteriaVersion *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *EvalCriteriaConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EvalCriteriaConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EvalCriteriaConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EvalCriteriaArn != nil {
+		s.WriteString(schemas.EvalCriteriaConfig_EvalCriteriaArn, *v.EvalCriteriaArn)
+	}
+	if v.EvalCriteriaVersion != nil {
+		s.WriteString(schemas.EvalCriteriaConfig_EvalCriteriaVersion, *v.EvalCriteriaVersion)
+	}
+	if v.Sampling != nil {
+		s.WriteStruct(schemas.EvalCriteriaConfig_Sampling)
+		v.Sampling.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *EvalCriteriaConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EvalCriteriaConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EvalCriteriaConfig_EvalCriteriaArn:
+			v.EvalCriteriaArn = new(string)
+			return d.ReadString(schemas.EvalCriteriaConfig_EvalCriteriaArn, v.EvalCriteriaArn)
+		case schemas.EvalCriteriaConfig_EvalCriteriaVersion:
+			v.EvalCriteriaVersion = new(string)
+			return d.ReadString(schemas.EvalCriteriaConfig_EvalCriteriaVersion, v.EvalCriteriaVersion)
+		case schemas.EvalCriteriaConfig_Sampling:
+			v.Sampling = &ModelMonitorSampling{}
+			return v.Sampling.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The evaluation monitoring settings. Specify exactly one member: EvalCriteria
+// for one Eval Criteria, or EvalCriteriaList for a list of Eval Criteria, each
+// with its own sampling.
+//
+// The following types satisfy this interface:
+//
+//	EvaluationConfigMemberEvalCriteria
+//	EvaluationConfigMemberEvalCriteriaList
+type EvaluationConfig interface {
+	isEvaluationConfig()
+}
+
+// One Eval Criteria and its sampling settings.
+type EvaluationConfigMemberEvalCriteria struct {
+	Value EvalCriteriaConfig
+
+	noSmithyDocumentSerde
+}
+
+func (*EvaluationConfigMemberEvalCriteria) isEvaluationConfig() {}
+func (v *EvaluationConfigMemberEvalCriteria) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EvaluationConfig_EvalCriteria)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EvaluationConfigMemberEvalCriteria) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A list of Eval Criteria, each with its own sampling settings.
+type EvaluationConfigMemberEvalCriteriaList struct {
+	Value []EvalCriteriaConfig
+
+	noSmithyDocumentSerde
+}
+
+func (*EvaluationConfigMemberEvalCriteriaList) isEvaluationConfig() {}
+func (v *EvaluationConfigMemberEvalCriteriaList) Serialize(s smithy.ShapeSerializer) {
+	serializeEvalCriteriaConfigList(s, schemas.EvaluationConfig_EvalCriteriaList, v.Value)
+}
+func (v *EvaluationConfigMemberEvalCriteriaList) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeEvalCriteriaConfigList(d, schemas.EvaluationConfig_EvalCriteriaList, &v.Value)
+}
+
 // Detailed information about a specific event, including event metadata.
 type EventDetails struct {
 
@@ -20012,7 +23126,9 @@ func (v *EventDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *EventDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeEventMetadata(s, schemas.EventDetails_EventMetadata, v.EventMetadata)
+	if v.EventMetadata != nil {
+		serializeEventMetadata(s, schemas.EventDetails_EventMetadata, v.EventMetadata)
+	}
 }
 func (v *EventDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.EventDetails, func(s *smithy.Schema) error {
@@ -20030,9 +23146,11 @@ func (v *EventDetails) Deserialize(d smithy.ShapeDeserializer) error {
 // The following types satisfy this interface:
 //
 //	EventMetadataMemberCluster
+//	EventMetadataMemberDatabaseConfiguration
 //	EventMetadataMemberInstance
 //	EventMetadataMemberInstanceGroup
 //	EventMetadataMemberInstanceGroupScaling
+//	EventMetadataMemberSlurmHealth
 type EventMetadata interface {
 	isEventMetadata()
 }
@@ -20051,6 +23169,24 @@ func (v *EventMetadataMemberCluster) Serialize(s smithy.ShapeSerializer) {
 	s.CloseStruct()
 }
 func (v *EventMetadataMemberCluster) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Metadata specific to events about the external Slurm accounting database of the
+// cluster.
+type EventMetadataMemberDatabaseConfiguration struct {
+	Value DatabaseConfigurationMetadata
+
+	noSmithyDocumentSerde
+}
+
+func (*EventMetadataMemberDatabaseConfiguration) isEventMetadata() {}
+func (v *EventMetadataMemberDatabaseConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EventMetadata_DatabaseConfiguration)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EventMetadataMemberDatabaseConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
 }
 
@@ -20102,6 +23238,24 @@ func (v *EventMetadataMemberInstanceGroupScaling) Serialize(s smithy.ShapeSerial
 	s.CloseStruct()
 }
 func (v *EventMetadataMemberInstanceGroupScaling) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Metadata specific to events about the health of the Slurm components on the
+// controller node of the cluster.
+type EventMetadataMemberSlurmHealth struct {
+	Value SlurmHealthMetadata
+
+	noSmithyDocumentSerde
+}
+
+func (*EventMetadataMemberSlurmHealth) isEventMetadata() {}
+func (v *EventMetadataMemberSlurmHealth) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EventMetadata_SlurmHealth)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EventMetadataMemberSlurmHealth) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
 }
 
@@ -20189,7 +23343,9 @@ func (v *Experiment) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Source.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTagList(s, schemas.Experiment_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.Experiment_Tags, v.Tags)
+	}
 }
 func (v *Experiment) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Experiment, func(s *smithy.Schema) error {
@@ -20490,6 +23646,407 @@ func (v *ExplainerConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Details of an extension installed on a SageMaker HyperPod cluster.
+type ExtensionDetails struct {
+
+	// The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster on which the
+	// extension is installed.
+	//
+	// This member is required.
+	ClusterArn *string
+
+	// The Amazon Resource Name (ARN) of the extension.
+	//
+	// This member is required.
+	ExtensionArn *string
+
+	// The name of the extension.
+	//
+	// This member is required.
+	ExtensionName *string
+
+	// The version of the extension. While SageMaker HyperPod creates or updates the
+	// extension, some nodes might still run a different version. To see how many nodes
+	// run this version, see NodeSummary .
+	//
+	// This member is required.
+	ExtensionVersion *string
+
+	// The status of the extension can be one of the following values:
+	//
+	// Creating SageMaker HyperPod is installing the extension on the cluster's nodes.
+	//
+	// Active The extension runs its current version and configuration on all of the
+	// cluster's nodes.
+	//
+	// Updating SageMaker HyperPod is applying a configuration change or version
+	// update to the cluster's nodes.
+	//
+	// Degraded The extension runs its current version and configuration on some of
+	// the cluster's nodes but not all of them. Or, at least one node recently reported
+	// that the extension is unhealthy.
+	//
+	// CreateFailed SageMaker HyperPod couldn't install the extension on any of the
+	// cluster's nodes.
+	//
+	// UpdateFailed SageMaker HyperPod couldn't apply the update on any of the
+	// cluster's nodes.
+	//
+	// Deleting SageMaker HyperPod is removing the extension from the cluster's nodes.
+	//
+	// DeleteFailed SageMaker HyperPod couldn't remove the extension from any of the
+	// cluster's nodes.
+	//
+	// This member is required.
+	Status ExtensionStatus
+
+	// The configuration of the extension, as a JSON object serialized as a string.
+	// The configuration includes the default value of every setting that you didn't
+	// specify.
+	ConfigurationValues *string
+
+	// The time when the extension was created.
+	CreationTime *time.Time
+
+	// The time when the extension was last updated.
+	LastModifiedTime *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExtensionDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExtensionDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExtensionDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClusterArn != nil {
+		s.WriteString(schemas.ExtensionDetails_ClusterArn, *v.ClusterArn)
+	}
+	if v.ConfigurationValues != nil {
+		s.WriteString(schemas.ExtensionDetails_ConfigurationValues, *v.ConfigurationValues)
+	}
+	if v.CreationTime != nil {
+		s.WriteTime(schemas.ExtensionDetails_CreationTime, *v.CreationTime)
+	}
+	if v.ExtensionArn != nil {
+		s.WriteString(schemas.ExtensionDetails_ExtensionArn, *v.ExtensionArn)
+	}
+	if v.ExtensionName != nil {
+		s.WriteString(schemas.ExtensionDetails_ExtensionName, *v.ExtensionName)
+	}
+	if v.ExtensionVersion != nil {
+		s.WriteString(schemas.ExtensionDetails_ExtensionVersion, *v.ExtensionVersion)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.ExtensionDetails_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ExtensionDetails_Status, string(v.Status))
+	}
+}
+func (v *ExtensionDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExtensionDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExtensionDetails_ClusterArn:
+			v.ClusterArn = new(string)
+			return d.ReadString(schemas.ExtensionDetails_ClusterArn, v.ClusterArn)
+		case schemas.ExtensionDetails_ConfigurationValues:
+			v.ConfigurationValues = new(string)
+			return d.ReadString(schemas.ExtensionDetails_ConfigurationValues, v.ConfigurationValues)
+		case schemas.ExtensionDetails_CreationTime:
+			v.CreationTime = new(time.Time)
+			return d.ReadTime(schemas.ExtensionDetails_CreationTime, v.CreationTime)
+		case schemas.ExtensionDetails_ExtensionArn:
+			v.ExtensionArn = new(string)
+			return d.ReadString(schemas.ExtensionDetails_ExtensionArn, v.ExtensionArn)
+		case schemas.ExtensionDetails_ExtensionName:
+			v.ExtensionName = new(string)
+			return d.ReadString(schemas.ExtensionDetails_ExtensionName, v.ExtensionName)
+		case schemas.ExtensionDetails_ExtensionVersion:
+			v.ExtensionVersion = new(string)
+			return d.ReadString(schemas.ExtensionDetails_ExtensionVersion, v.ExtensionVersion)
+		case schemas.ExtensionDetails_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.ExtensionDetails_LastModifiedTime, v.LastModifiedTime)
+		case schemas.ExtensionDetails_Status:
+			var ev string
+			if err := d.ReadString(schemas.ExtensionDetails_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = ExtensionStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Contains information about the problems that affect an extension on the nodes
+// of a SageMaker HyperPod cluster, including how many nodes each problem affects.
+// DescribeClusterExtension returns ExtensionHealth only when at least one node
+// has a problem.
+type ExtensionHealth struct {
+
+	// The problems that affect the extension, grouped by cause, from the problem that
+	// affects the most nodes to the one that affects the fewest. SageMaker HyperPod
+	// counts each node in at most one issue. The list contains at most 20 issues. If
+	// more than 20 different problems exist, the list shows the 19 that affect the
+	// most nodes, and the 20th issue has the code Other and counts the nodes that the
+	// remaining problems affect.
+	//
+	// This member is required.
+	Issues []ExtensionHealthIssue
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExtensionHealth) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExtensionHealth)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExtensionHealth) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Issues != nil {
+		serializeExtensionHealthIssues(s, schemas.ExtensionHealth_Issues, v.Issues)
+	}
+}
+func (v *ExtensionHealth) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExtensionHealth, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExtensionHealth_Issues:
+			return deserializeExtensionHealthIssues(d, schemas.ExtensionHealth_Issues, &v.Issues)
+		}
+		return nil
+	})
+}
+
+// Information about a problem that affects an extension on one or more nodes of a
+// SageMaker HyperPod cluster, including the number of nodes that it affects.
+type ExtensionHealthIssue struct {
+
+	// A code that describes the type of issue.
+	//
+	// This member is required.
+	Code ExtensionHealthIssueCode
+
+	// A description of the problem, for example the setting or component to check.
+	// Every node with the same problem has the same message.
+	//
+	// This member is required.
+	Message *string
+
+	// The number of nodes that have this problem.
+	//
+	// This member is required.
+	NodeCount *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExtensionHealthIssue) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExtensionHealthIssue)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExtensionHealthIssue) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != "" {
+		s.WriteString(schemas.ExtensionHealthIssue_Code, string(v.Code))
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.ExtensionHealthIssue_Message, *v.Message)
+	}
+	if v.NodeCount != nil {
+		s.WriteInt32(schemas.ExtensionHealthIssue_NodeCount, *v.NodeCount)
+	}
+}
+func (v *ExtensionHealthIssue) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExtensionHealthIssue, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExtensionHealthIssue_Code:
+			var ev string
+			if err := d.ReadString(schemas.ExtensionHealthIssue_Code, &ev); err != nil {
+				return err
+			}
+			v.Code = ExtensionHealthIssueCode(ev)
+			return nil
+		case schemas.ExtensionHealthIssue_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ExtensionHealthIssue_Message, v.Message)
+		case schemas.ExtensionHealthIssue_NodeCount:
+			v.NodeCount = new(int32)
+			return d.ReadInt32(schemas.ExtensionHealthIssue_NodeCount, v.NodeCount)
+		}
+		return nil
+	})
+}
+
+// A summary of an extension's installation across the nodes of a SageMaker
+// HyperPod cluster.
+type ExtensionNodeSummary struct {
+
+	// The number of nodes that are running the extension's current version and
+	// configuration. Nodes that report the extension as unhealthy aren't counted.
+	// While SageMaker HyperPod creates or updates the extension, ActiveCount is lower
+	// than TotalCount . To see why nodes aren't counted, see Health in
+	// DescribeClusterExtension .
+	//
+	// This member is required.
+	ActiveCount *int32
+
+	// The number of nodes in your cluster that the extension targets. SageMaker
+	// HyperPod targets every running node in your cluster, including nodes that you
+	// add after you create the extension.
+	//
+	// This member is required.
+	TotalCount *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExtensionNodeSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExtensionNodeSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExtensionNodeSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ActiveCount != nil {
+		s.WriteInt32(schemas.ExtensionNodeSummary_ActiveCount, *v.ActiveCount)
+	}
+	if v.TotalCount != nil {
+		s.WriteInt32(schemas.ExtensionNodeSummary_TotalCount, *v.TotalCount)
+	}
+}
+func (v *ExtensionNodeSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExtensionNodeSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExtensionNodeSummary_ActiveCount:
+			v.ActiveCount = new(int32)
+			return d.ReadInt32(schemas.ExtensionNodeSummary_ActiveCount, v.ActiveCount)
+		case schemas.ExtensionNodeSummary_TotalCount:
+			v.TotalCount = new(int32)
+			return d.ReadInt32(schemas.ExtensionNodeSummary_TotalCount, v.TotalCount)
+		}
+		return nil
+	})
+}
+
+// A summary of an extension installed on a SageMaker HyperPod cluster.
+type ExtensionSummary struct {
+
+	// The Amazon Resource Name (ARN) of the extension.
+	//
+	// This member is required.
+	ExtensionArn *string
+
+	// The name of the extension.
+	//
+	// This member is required.
+	ExtensionName *string
+
+	// The version of the extension.
+	//
+	// This member is required.
+	ExtensionVersion *string
+
+	// The status of the extension. For the meaning of each status, see
+	// ExtensionDetails .
+	//
+	// This member is required.
+	Status ExtensionStatus
+
+	// The time when the extension was created.
+	CreationTime *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExtensionSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExtensionSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExtensionSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreationTime != nil {
+		s.WriteTime(schemas.ExtensionSummary_CreationTime, *v.CreationTime)
+	}
+	if v.ExtensionArn != nil {
+		s.WriteString(schemas.ExtensionSummary_ExtensionArn, *v.ExtensionArn)
+	}
+	if v.ExtensionName != nil {
+		s.WriteString(schemas.ExtensionSummary_ExtensionName, *v.ExtensionName)
+	}
+	if v.ExtensionVersion != nil {
+		s.WriteString(schemas.ExtensionSummary_ExtensionVersion, *v.ExtensionVersion)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ExtensionSummary_Status, string(v.Status))
+	}
+}
+func (v *ExtensionSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExtensionSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExtensionSummary_CreationTime:
+			v.CreationTime = new(time.Time)
+			return d.ReadTime(schemas.ExtensionSummary_CreationTime, v.CreationTime)
+		case schemas.ExtensionSummary_ExtensionArn:
+			v.ExtensionArn = new(string)
+			return d.ReadString(schemas.ExtensionSummary_ExtensionArn, v.ExtensionArn)
+		case schemas.ExtensionSummary_ExtensionName:
+			v.ExtensionName = new(string)
+			return d.ReadString(schemas.ExtensionSummary_ExtensionName, v.ExtensionName)
+		case schemas.ExtensionSummary_ExtensionVersion:
+			v.ExtensionVersion = new(string)
+			return d.ReadString(schemas.ExtensionSummary_ExtensionVersion, v.ExtensionVersion)
+		case schemas.ExtensionSummary_Status:
+			var ev string
+			if err := d.ReadString(schemas.ExtensionSummary_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = ExtensionStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A version of an extension that you can install on a SageMaker HyperPod cluster.
+type ExtensionVersionSummary struct {
+
+	// The version of the extension, in MAJOR.MINOR.PATCH format, for example 1.0.0 .
+	//
+	// This member is required.
+	ExtensionVersion *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExtensionVersionSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExtensionVersionSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExtensionVersionSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ExtensionVersion != nil {
+		s.WriteString(schemas.ExtensionVersionSummary_ExtensionVersion, *v.ExtensionVersion)
+	}
+}
+func (v *ExtensionVersionSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExtensionVersionSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExtensionVersionSummary_ExtensionVersion:
+			v.ExtensionVersion = new(string)
+			return d.ReadString(schemas.ExtensionVersionSummary_ExtensionVersion, v.ExtensionVersion)
+		}
+		return nil
+	})
+}
+
 // The container for the metadata for Fail step.
 type FailStepMetadata struct {
 
@@ -20569,7 +24126,9 @@ func (v *FeatureDefinition) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *FeatureDefinition) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCollectionConfig(s, schemas.FeatureDefinition_CollectionConfig, v.CollectionConfig)
+	if v.CollectionConfig != nil {
+		serializeCollectionConfig(s, schemas.FeatureDefinition_CollectionConfig, v.CollectionConfig)
+	}
 	if v.CollectionType != "" {
 		s.WriteString(schemas.FeatureDefinition_CollectionType, string(v.CollectionType))
 	}
@@ -20708,7 +24267,9 @@ func (v *FeatureGroup) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FailureReason != nil {
 		s.WriteString(schemas.FeatureGroup_FailureReason, *v.FailureReason)
 	}
-	serializeFeatureDefinitions(s, schemas.FeatureGroup_FeatureDefinitions, v.FeatureDefinitions)
+	if v.FeatureDefinitions != nil {
+		serializeFeatureDefinitions(s, schemas.FeatureGroup_FeatureDefinitions, v.FeatureDefinitions)
+	}
 	if v.FeatureGroupArn != nil {
 		s.WriteString(schemas.FeatureGroup_FeatureGroupArn, *v.FeatureGroupArn)
 	}
@@ -20747,7 +24308,9 @@ func (v *FeatureGroup) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.RoleArn != nil {
 		s.WriteString(schemas.FeatureGroup_RoleArn, *v.RoleArn)
 	}
-	serializeTagList(s, schemas.FeatureGroup_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.FeatureGroup_Tags, v.Tags)
+	}
 }
 func (v *FeatureGroup) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.FeatureGroup, func(s *smithy.Schema) error {
@@ -20948,7 +24511,9 @@ func (v *FeatureMetadata) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LastModifiedTime != nil {
 		s.WriteTime(schemas.FeatureMetadata_LastModifiedTime, *v.LastModifiedTime)
 	}
-	serializeFeatureParameters(s, schemas.FeatureMetadata_Parameters, v.Parameters)
+	if v.Parameters != nil {
+		serializeFeatureParameters(s, schemas.FeatureMetadata_Parameters, v.Parameters)
+	}
 }
 func (v *FeatureMetadata) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.FeatureMetadata, func(s *smithy.Schema) error {
@@ -21635,6 +25200,138 @@ func (v *FlowDefinitionSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The result of the selector that identifies an iteration of a ForEach step.
+type ForEachSelectorResult struct {
+
+	// The index of the iteration within the ForEach step.
+	Index *int32
+
+	// The name of the step associated with the iteration.
+	StepName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ForEachSelectorResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ForEachSelectorResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ForEachSelectorResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Index != nil {
+		s.WriteInt32(schemas.ForEachSelectorResult_Index, *v.Index)
+	}
+	if v.StepName != nil {
+		s.WriteString(schemas.ForEachSelectorResult_StepName, *v.StepName)
+	}
+}
+func (v *ForEachSelectorResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ForEachSelectorResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ForEachSelectorResult_Index:
+			v.Index = new(int32)
+			return d.ReadInt32(schemas.ForEachSelectorResult_Index, v.Index)
+		case schemas.ForEachSelectorResult_StepName:
+			v.StepName = new(string)
+			return d.ReadString(schemas.ForEachSelectorResult_StepName, v.StepName)
+		}
+		return nil
+	})
+}
+
+// The status, the iteration-step counts, and the selector information for a
+// ForEach step execution.
+type ForEachStepMetadata struct {
+
+	// The number of iteration steps that failed.
+	FailedStepCount *int32
+
+	// The number of input items that the ForEach step iterates over.
+	InputItemCount *int32
+
+	// Identifies the body step and iteration selected within the ForEach step.
+	Selector *ForEachSelectorResult
+
+	// The status of the ForEach step execution.
+	Status ForEachStatus
+
+	// The number of iteration steps that were stopped.
+	StoppedStepCount *int32
+
+	// The number of iteration steps that completed successfully.
+	SucceededStepCount *int32
+
+	// The total number of steps generated across all iterations of the ForEach step.
+	TotalStepCount *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *ForEachStepMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ForEachStepMetadata)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ForEachStepMetadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FailedStepCount != nil {
+		s.WriteInt32(schemas.ForEachStepMetadata_FailedStepCount, *v.FailedStepCount)
+	}
+	if v.InputItemCount != nil {
+		s.WriteInt32(schemas.ForEachStepMetadata_InputItemCount, *v.InputItemCount)
+	}
+	if v.Selector != nil {
+		s.WriteStruct(schemas.ForEachStepMetadata_Selector)
+		v.Selector.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ForEachStepMetadata_Status, string(v.Status))
+	}
+	if v.StoppedStepCount != nil {
+		s.WriteInt32(schemas.ForEachStepMetadata_StoppedStepCount, *v.StoppedStepCount)
+	}
+	if v.SucceededStepCount != nil {
+		s.WriteInt32(schemas.ForEachStepMetadata_SucceededStepCount, *v.SucceededStepCount)
+	}
+	if v.TotalStepCount != nil {
+		s.WriteInt32(schemas.ForEachStepMetadata_TotalStepCount, *v.TotalStepCount)
+	}
+}
+func (v *ForEachStepMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ForEachStepMetadata, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ForEachStepMetadata_FailedStepCount:
+			v.FailedStepCount = new(int32)
+			return d.ReadInt32(schemas.ForEachStepMetadata_FailedStepCount, v.FailedStepCount)
+		case schemas.ForEachStepMetadata_InputItemCount:
+			v.InputItemCount = new(int32)
+			return d.ReadInt32(schemas.ForEachStepMetadata_InputItemCount, v.InputItemCount)
+		case schemas.ForEachStepMetadata_Selector:
+			v.Selector = &ForEachSelectorResult{}
+			return v.Selector.Deserialize(d)
+		case schemas.ForEachStepMetadata_Status:
+			var ev string
+			if err := d.ReadString(schemas.ForEachStepMetadata_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = ForEachStatus(ev)
+			return nil
+		case schemas.ForEachStepMetadata_StoppedStepCount:
+			v.StoppedStepCount = new(int32)
+			return d.ReadInt32(schemas.ForEachStepMetadata_StoppedStepCount, v.StoppedStepCount)
+		case schemas.ForEachStepMetadata_SucceededStepCount:
+			v.SucceededStepCount = new(int32)
+			return d.ReadInt32(schemas.ForEachStepMetadata_SucceededStepCount, v.SucceededStepCount)
+		case schemas.ForEachStepMetadata_TotalStepCount:
+			v.TotalStepCount = new(int32)
+			return d.ReadInt32(schemas.ForEachStepMetadata_TotalStepCount, v.TotalStepCount)
+		}
+		return nil
+	})
+}
+
 // Configuration settings for an Amazon FSx for Lustre file system to be used with
 // the cluster.
 type FSxLustreConfig struct {
@@ -21893,6 +25590,430 @@ func (v *GitConfigForUpdate) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// A filter for ListGlobalInferenceGateways . The filter matches the global
+// inference gateways whose attribute named by Name equals Value .
+type GlobalInferenceGatewayFilter struct {
+
+	// The attribute to filter global inference gateways on. The only supported value
+	// is Status .
+	//
+	// This member is required.
+	Name GlobalInferenceGatewayFilterName
+
+	// The value to match. For the Status filter, specify a global inference gateway
+	// status.
+	//
+	// This member is required.
+	Value *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *GlobalInferenceGatewayFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GlobalInferenceGatewayFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GlobalInferenceGatewayFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != "" {
+		s.WriteString(schemas.GlobalInferenceGatewayFilter_Name, string(v.Name))
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.GlobalInferenceGatewayFilter_Value, *v.Value)
+	}
+}
+func (v *GlobalInferenceGatewayFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GlobalInferenceGatewayFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GlobalInferenceGatewayFilter_Name:
+			var ev string
+			if err := d.ReadString(schemas.GlobalInferenceGatewayFilter_Name, &ev); err != nil {
+				return err
+			}
+			v.Name = GlobalInferenceGatewayFilterName(ev)
+			return nil
+		case schemas.GlobalInferenceGatewayFilter_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.GlobalInferenceGatewayFilter_Value, v.Value)
+		}
+		return nil
+	})
+}
+
+// An in-cluster inference gateway, identified by the SageMaker HyperPod cluster
+// that runs it ( ClusterArn ), its Kubernetes namespace ( Namespace ), and the
+// name of the InferenceGatewayConfig resource that defines it ( Name ).
+type GlobalInferenceGatewayMember struct {
+
+	// The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster that runs the
+	// in-cluster inference gateway. The cluster must be in the same account and
+	// partition as the global inference gateway. It can be in a different Region, but
+	// not in an opt-in Region.
+	//
+	// This member is required.
+	ClusterArn *string
+
+	// The name of the InferenceGatewayConfig resource that defines the in-cluster
+	// inference gateway.
+	//
+	// This member is required.
+	Name *string
+
+	// The Kubernetes namespace of the in-cluster inference gateway.
+	//
+	// This member is required.
+	Namespace *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *GlobalInferenceGatewayMember) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GlobalInferenceGatewayMember)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GlobalInferenceGatewayMember) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClusterArn != nil {
+		s.WriteString(schemas.GlobalInferenceGatewayMember_ClusterArn, *v.ClusterArn)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.GlobalInferenceGatewayMember_Name, *v.Name)
+	}
+	if v.Namespace != nil {
+		s.WriteString(schemas.GlobalInferenceGatewayMember_Namespace, *v.Namespace)
+	}
+}
+func (v *GlobalInferenceGatewayMember) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GlobalInferenceGatewayMember, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GlobalInferenceGatewayMember_ClusterArn:
+			v.ClusterArn = new(string)
+			return d.ReadString(schemas.GlobalInferenceGatewayMember_ClusterArn, v.ClusterArn)
+		case schemas.GlobalInferenceGatewayMember_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.GlobalInferenceGatewayMember_Name, v.Name)
+		case schemas.GlobalInferenceGatewayMember_Namespace:
+			v.Namespace = new(string)
+			return d.ReadString(schemas.GlobalInferenceGatewayMember_Namespace, v.Namespace)
+		}
+		return nil
+	})
+}
+
+// A filter for ListInferenceGateways . The filter matches the in-cluster inference
+// gateways whose attribute named by Name equals Value .
+type GlobalInferenceGatewayMemberFilter struct {
+
+	// The attribute to filter in-cluster inference gateways on. Supported values are
+	// Status and ClusterArn .
+	//
+	// This member is required.
+	Name GlobalInferenceGatewayMemberFilterName
+
+	// The value to match. For the Status filter, specify a status of an in-cluster
+	// inference gateway. For the ClusterArn filter, specify the Amazon Resource Name
+	// (ARN) of a SageMaker HyperPod cluster.
+	//
+	// This member is required.
+	Value *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *GlobalInferenceGatewayMemberFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GlobalInferenceGatewayMemberFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GlobalInferenceGatewayMemberFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != "" {
+		s.WriteString(schemas.GlobalInferenceGatewayMemberFilter_Name, string(v.Name))
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.GlobalInferenceGatewayMemberFilter_Value, *v.Value)
+	}
+}
+func (v *GlobalInferenceGatewayMemberFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GlobalInferenceGatewayMemberFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GlobalInferenceGatewayMemberFilter_Name:
+			var ev string
+			if err := d.ReadString(schemas.GlobalInferenceGatewayMemberFilter_Name, &ev); err != nil {
+				return err
+			}
+			v.Name = GlobalInferenceGatewayMemberFilterName(ev)
+			return nil
+		case schemas.GlobalInferenceGatewayMemberFilter_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.GlobalInferenceGatewayMemberFilter_Value, v.Value)
+		}
+		return nil
+	})
+}
+
+// Summary information about an in-cluster inference gateway in a global inference
+// gateway, including its status.
+type GlobalInferenceGatewayMemberSummary struct {
+
+	// The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster that runs the
+	// in-cluster inference gateway.
+	//
+	// This member is required.
+	ClusterArn *string
+
+	// The name of the InferenceGatewayConfig resource that defines the in-cluster
+	// inference gateway.
+	//
+	// This member is required.
+	Name *string
+
+	// The Kubernetes namespace of the in-cluster inference gateway.
+	//
+	// This member is required.
+	Namespace *string
+
+	// The reason that adding or removing the in-cluster inference gateway failed.
+	// This value is set only when the status is FAILED .
+	FailureReason *string
+
+	// The status of the in-cluster inference gateway in the global inference gateway.
+	// This status describes the membership in the global inference gateway, not the
+	// health of the in-cluster inference gateway.
+	Status GlobalInferenceGatewayMemberStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *GlobalInferenceGatewayMemberSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GlobalInferenceGatewayMemberSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GlobalInferenceGatewayMemberSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClusterArn != nil {
+		s.WriteString(schemas.GlobalInferenceGatewayMemberSummary_ClusterArn, *v.ClusterArn)
+	}
+	if v.FailureReason != nil {
+		s.WriteString(schemas.GlobalInferenceGatewayMemberSummary_FailureReason, *v.FailureReason)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.GlobalInferenceGatewayMemberSummary_Name, *v.Name)
+	}
+	if v.Namespace != nil {
+		s.WriteString(schemas.GlobalInferenceGatewayMemberSummary_Namespace, *v.Namespace)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.GlobalInferenceGatewayMemberSummary_Status, string(v.Status))
+	}
+}
+func (v *GlobalInferenceGatewayMemberSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GlobalInferenceGatewayMemberSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GlobalInferenceGatewayMemberSummary_ClusterArn:
+			v.ClusterArn = new(string)
+			return d.ReadString(schemas.GlobalInferenceGatewayMemberSummary_ClusterArn, v.ClusterArn)
+		case schemas.GlobalInferenceGatewayMemberSummary_FailureReason:
+			v.FailureReason = new(string)
+			return d.ReadString(schemas.GlobalInferenceGatewayMemberSummary_FailureReason, v.FailureReason)
+		case schemas.GlobalInferenceGatewayMemberSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.GlobalInferenceGatewayMemberSummary_Name, v.Name)
+		case schemas.GlobalInferenceGatewayMemberSummary_Namespace:
+			v.Namespace = new(string)
+			return d.ReadString(schemas.GlobalInferenceGatewayMemberSummary_Namespace, v.Namespace)
+		case schemas.GlobalInferenceGatewayMemberSummary_Status:
+			var ev string
+			if err := d.ReadString(schemas.GlobalInferenceGatewayMemberSummary_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = GlobalInferenceGatewayMemberStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The routing configuration of a global inference gateway. To add or remove
+// in-cluster inference gateways, use AddInferenceGateway and
+// RemoveInferenceGateway .
+type GlobalInferenceGatewayRouting struct {
+
+	// The weights that the global inference gateway applies to each routing signal
+	// when it scores the in-cluster inference gateways for a request.
+	//
+	// This member is required.
+	Weights *GlobalInferenceGatewayRoutingWeights
+
+	noSmithyDocumentSerde
+}
+
+func (v *GlobalInferenceGatewayRouting) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GlobalInferenceGatewayRouting)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GlobalInferenceGatewayRouting) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Weights != nil {
+		s.WriteStruct(schemas.GlobalInferenceGatewayRouting_Weights)
+		v.Weights.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GlobalInferenceGatewayRouting) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GlobalInferenceGatewayRouting, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GlobalInferenceGatewayRouting_Weights:
+			v.Weights = &GlobalInferenceGatewayRoutingWeights{}
+			return v.Weights.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The relative weights of the four routing signals, each from 0 to 1. Specify all
+// four weights or none. If you specify them, they must sum to 1.0, within 0.001.
+// If you specify none, the global inference gateway uses default weights.
+type GlobalInferenceGatewayRoutingWeights struct {
+
+	// The weight of the recent error rate of the cluster.
+	ErrorRate *float32
+
+	// The weight of the free key-value (KV) cache capacity on the cluster.
+	KVHeadroom *float32
+
+	// The weight of the number of requests that are waiting on the cluster.
+	QueueDepth *float32
+
+	// The weight of how close the cluster is to the caller.
+	RegionProximity *float32
+
+	noSmithyDocumentSerde
+}
+
+func (v *GlobalInferenceGatewayRoutingWeights) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GlobalInferenceGatewayRoutingWeights)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GlobalInferenceGatewayRoutingWeights) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorRate != nil {
+		s.WriteFloat32(schemas.GlobalInferenceGatewayRoutingWeights_ErrorRate, *v.ErrorRate)
+	}
+	if v.KVHeadroom != nil {
+		s.WriteFloat32(schemas.GlobalInferenceGatewayRoutingWeights_KVHeadroom, *v.KVHeadroom)
+	}
+	if v.QueueDepth != nil {
+		s.WriteFloat32(schemas.GlobalInferenceGatewayRoutingWeights_QueueDepth, *v.QueueDepth)
+	}
+	if v.RegionProximity != nil {
+		s.WriteFloat32(schemas.GlobalInferenceGatewayRoutingWeights_RegionProximity, *v.RegionProximity)
+	}
+}
+func (v *GlobalInferenceGatewayRoutingWeights) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GlobalInferenceGatewayRoutingWeights, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GlobalInferenceGatewayRoutingWeights_ErrorRate:
+			v.ErrorRate = new(float32)
+			return d.ReadFloat32(schemas.GlobalInferenceGatewayRoutingWeights_ErrorRate, v.ErrorRate)
+		case schemas.GlobalInferenceGatewayRoutingWeights_KVHeadroom:
+			v.KVHeadroom = new(float32)
+			return d.ReadFloat32(schemas.GlobalInferenceGatewayRoutingWeights_KVHeadroom, v.KVHeadroom)
+		case schemas.GlobalInferenceGatewayRoutingWeights_QueueDepth:
+			v.QueueDepth = new(float32)
+			return d.ReadFloat32(schemas.GlobalInferenceGatewayRoutingWeights_QueueDepth, v.QueueDepth)
+		case schemas.GlobalInferenceGatewayRoutingWeights_RegionProximity:
+			v.RegionProximity = new(float32)
+			return d.ReadFloat32(schemas.GlobalInferenceGatewayRoutingWeights_RegionProximity, v.RegionProximity)
+		}
+		return nil
+	})
+}
+
+// Summary information about a global inference gateway.
+type GlobalInferenceGatewaySummary struct {
+
+	// The Amazon Resource Name (ARN) of the global inference gateway.
+	//
+	// This member is required.
+	Arn *string
+
+	// The ID of the global inference gateway.
+	//
+	// This member is required.
+	Id *string
+
+	// The name of the global inference gateway.
+	//
+	// This member is required.
+	Name *string
+
+	// The status of the global inference gateway.
+	//
+	// This member is required.
+	Status GlobalInferenceGatewayStatus
+
+	// The time when the global inference gateway was created.
+	CreationTime *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *GlobalInferenceGatewaySummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GlobalInferenceGatewaySummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GlobalInferenceGatewaySummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.GlobalInferenceGatewaySummary_Arn, *v.Arn)
+	}
+	if v.CreationTime != nil {
+		s.WriteTime(schemas.GlobalInferenceGatewaySummary_CreationTime, *v.CreationTime)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.GlobalInferenceGatewaySummary_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.GlobalInferenceGatewaySummary_Name, *v.Name)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.GlobalInferenceGatewaySummary_Status, string(v.Status))
+	}
+}
+func (v *GlobalInferenceGatewaySummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GlobalInferenceGatewaySummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GlobalInferenceGatewaySummary_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.GlobalInferenceGatewaySummary_Arn, v.Arn)
+		case schemas.GlobalInferenceGatewaySummary_CreationTime:
+			v.CreationTime = new(time.Time)
+			return d.ReadTime(schemas.GlobalInferenceGatewaySummary_CreationTime, v.CreationTime)
+		case schemas.GlobalInferenceGatewaySummary_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.GlobalInferenceGatewaySummary_Id, v.Id)
+		case schemas.GlobalInferenceGatewaySummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.GlobalInferenceGatewaySummary_Name, v.Name)
+		case schemas.GlobalInferenceGatewaySummary_Status:
+			var ev string
+			if err := d.ReadString(schemas.GlobalInferenceGatewaySummary_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = GlobalInferenceGatewayStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // The SageMaker images that are hidden from the Studio user interface. You must
 // specify the SageMaker image name and version aliases.
 type HiddenSageMakerImage struct {
@@ -21916,7 +26037,9 @@ func (v *HiddenSageMakerImage) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SageMakerImageName != "" {
 		s.WriteString(schemas.HiddenSageMakerImage_SageMakerImageName, string(v.SageMakerImageName))
 	}
-	serializeVersionAliasesList(s, schemas.HiddenSageMakerImage_VersionAliases, v.VersionAliases)
+	if v.VersionAliases != nil {
+		serializeVersionAliasesList(s, schemas.HiddenSageMakerImage_VersionAliases, v.VersionAliases)
+	}
 }
 func (v *HiddenSageMakerImage) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.HiddenSageMakerImage, func(s *smithy.Schema) error {
@@ -21968,6 +26091,49 @@ func (v *HolidayConfigAttributes) Deserialize(d smithy.ShapeDeserializer) error 
 		case schemas.HolidayConfigAttributes_CountryCode:
 			v.CountryCode = new(string)
 			return d.ReadString(schemas.HolidayConfigAttributes_CountryCode, v.CountryCode)
+		}
+		return nil
+	})
+}
+
+// The configuration for host metrics, such as CPU, memory, and disk I/O.
+type HostMetrics struct {
+
+	// The level of host metrics to collect. Valid values:
+	//
+	//   - DISABLED : Don't collect host metrics.
+	//
+	//   - BASIC : Collect CPU, memory, and disk I/O metrics.
+	//
+	//   - ADVANCED : Collect the basic set and additional host metrics.
+	//
+	// This member is required.
+	MetricLevel HostMetricLevel
+
+	noSmithyDocumentSerde
+}
+
+func (v *HostMetrics) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HostMetrics)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HostMetrics) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MetricLevel != "" {
+		s.WriteString(schemas.HostMetrics_MetricLevel, string(v.MetricLevel))
+	}
+}
+func (v *HostMetrics) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HostMetrics, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HostMetrics_MetricLevel:
+			var ev string
+			if err := d.ReadString(schemas.HostMetrics_MetricLevel, &ev); err != nil {
+				return err
+			}
+			v.MetricLevel = HostMetricLevel(ev)
+			return nil
 		}
 		return nil
 	})
@@ -22062,6 +26228,9 @@ type HubContent struct {
 	// This member is required.
 	HubName *string
 
+	// Information about the user who created the hub content.
+	CreatedBy *UserContext
+
 	// The failure reason if importing hub content failed.
 	FailureReason *string
 
@@ -22085,6 +26254,9 @@ type HubContent struct {
 
 	// The searchable keywords for the hub content.
 	HubContentSearchKeywords []string
+
+	// Information about the user who last modified the hub content.
+	LastModifiedBy *UserContext
 
 	// The last modified time of the hub content.
 	LastModifiedTime *time.Time
@@ -22111,6 +26283,11 @@ func (v *HubContent) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *HubContent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedBy != nil {
+		s.WriteStruct(schemas.HubContent_CreatedBy)
+		v.CreatedBy.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.CreationTime != nil {
 		s.WriteTime(schemas.HubContent_CreationTime, *v.CreationTime)
 	}
@@ -22126,7 +26303,9 @@ func (v *HubContent) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.HubContentArn != nil {
 		s.WriteString(schemas.HubContent_HubContentArn, *v.HubContentArn)
 	}
-	serializeHubContentDependencyList(s, schemas.HubContent_HubContentDependencies, v.HubContentDependencies)
+	if v.HubContentDependencies != nil {
+		serializeHubContentDependencyList(s, schemas.HubContent_HubContentDependencies, v.HubContentDependencies)
+	}
 	if v.HubContentDescription != nil {
 		s.WriteString(schemas.HubContent_HubContentDescription, *v.HubContentDescription)
 	}
@@ -22142,7 +26321,9 @@ func (v *HubContent) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.HubContentName != nil {
 		s.WriteString(schemas.HubContent_HubContentName, *v.HubContentName)
 	}
-	serializeHubContentSearchKeywordList(s, schemas.HubContent_HubContentSearchKeywords, v.HubContentSearchKeywords)
+	if v.HubContentSearchKeywords != nil {
+		serializeHubContentSearchKeywordList(s, schemas.HubContent_HubContentSearchKeywords, v.HubContentSearchKeywords)
+	}
 	if v.HubContentStatus != "" {
 		s.WriteString(schemas.HubContent_HubContentStatus, string(v.HubContentStatus))
 	}
@@ -22154,6 +26335,11 @@ func (v *HubContent) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.HubName != nil {
 		s.WriteString(schemas.HubContent_HubName, *v.HubName)
+	}
+	if v.LastModifiedBy != nil {
+		s.WriteStruct(schemas.HubContent_LastModifiedBy)
+		v.LastModifiedBy.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.LastModifiedTime != nil {
 		s.WriteTime(schemas.HubContent_LastModifiedTime, *v.LastModifiedTime)
@@ -22167,11 +26353,16 @@ func (v *HubContent) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SupportStatus != "" {
 		s.WriteString(schemas.HubContent_SupportStatus, string(v.SupportStatus))
 	}
-	serializeTagList(s, schemas.HubContent_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.HubContent_Tags, v.Tags)
+	}
 }
 func (v *HubContent) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.HubContent, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.HubContent_CreatedBy:
+			v.CreatedBy = &UserContext{}
+			return v.CreatedBy.Deserialize(d)
 		case schemas.HubContent_CreationTime:
 			v.CreationTime = new(time.Time)
 			return d.ReadTime(schemas.HubContent_CreationTime, v.CreationTime)
@@ -22226,6 +26417,9 @@ func (v *HubContent) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.HubContent_HubName:
 			v.HubName = new(string)
 			return d.ReadString(schemas.HubContent_HubName, v.HubName)
+		case schemas.HubContent_LastModifiedBy:
+			v.LastModifiedBy = &UserContext{}
+			return v.LastModifiedBy.Deserialize(d)
 		case schemas.HubContent_LastModifiedTime:
 			v.LastModifiedTime = new(time.Time)
 			return d.ReadTime(schemas.HubContent_LastModifiedTime, v.LastModifiedTime)
@@ -22375,7 +26569,9 @@ func (v *HubContentInfo) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.HubContentName != nil {
 		s.WriteString(schemas.HubContentInfo_HubContentName, *v.HubContentName)
 	}
-	serializeHubContentSearchKeywordList(s, schemas.HubContentInfo_HubContentSearchKeywords, v.HubContentSearchKeywords)
+	if v.HubContentSearchKeywords != nil {
+		serializeHubContentSearchKeywordList(s, schemas.HubContentInfo_HubContentSearchKeywords, v.HubContentSearchKeywords)
+	}
 	if v.HubContentStatus != "" {
 		s.WriteString(schemas.HubContentInfo_HubContentStatus, string(v.HubContentStatus))
 	}
@@ -22453,6 +26649,48 @@ func (v *HubContentInfo) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The hub and the hub content that a HubContent step imported.
+type HubContentStepMetadata struct {
+
+	// The Amazon Resource Name (ARN) of the hub that the step imported the content
+	// into.
+	HubArn *string
+
+	// The Amazon Resource Name (ARN) of the hub content that was imported by this
+	// step execution.
+	HubContentArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *HubContentStepMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HubContentStepMetadata)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HubContentStepMetadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HubArn != nil {
+		s.WriteString(schemas.HubContentStepMetadata_HubArn, *v.HubArn)
+	}
+	if v.HubContentArn != nil {
+		s.WriteString(schemas.HubContentStepMetadata_HubContentArn, *v.HubContentArn)
+	}
+}
+func (v *HubContentStepMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HubContentStepMetadata, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HubContentStepMetadata_HubArn:
+			v.HubArn = new(string)
+			return d.ReadString(schemas.HubContentStepMetadata_HubArn, v.HubArn)
+		case schemas.HubContentStepMetadata_HubContentArn:
+			v.HubContentArn = new(string)
+			return d.ReadString(schemas.HubContentStepMetadata_HubContentArn, v.HubContentArn)
+		}
+		return nil
+	})
+}
+
 // Information about a hub.
 type HubInfo struct {
 
@@ -22515,7 +26753,9 @@ func (v *HubInfo) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.HubName != nil {
 		s.WriteString(schemas.HubInfo_HubName, *v.HubName)
 	}
-	serializeHubSearchKeywordList(s, schemas.HubInfo_HubSearchKeywords, v.HubSearchKeywords)
+	if v.HubSearchKeywords != nil {
+		serializeHubSearchKeywordList(s, schemas.HubInfo_HubSearchKeywords, v.HubSearchKeywords)
+	}
 	if v.HubStatus != "" {
 		s.WriteString(schemas.HubInfo_HubStatus, string(v.HubStatus))
 	}
@@ -22960,7 +27200,9 @@ func (v *HumanLoopConfig) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.TaskDescription != nil {
 		s.WriteString(schemas.HumanLoopConfig_TaskDescription, *v.TaskDescription)
 	}
-	serializeFlowDefinitionTaskKeywords(s, schemas.HumanLoopConfig_TaskKeywords, v.TaskKeywords)
+	if v.TaskKeywords != nil {
+		serializeFlowDefinitionTaskKeywords(s, schemas.HumanLoopConfig_TaskKeywords, v.TaskKeywords)
+	}
 	if v.TaskTimeLimitInSeconds != nil {
 		s.WriteInt32(schemas.HumanLoopConfig_TaskTimeLimitInSeconds, *v.TaskTimeLimitInSeconds)
 	}
@@ -23970,7 +28212,9 @@ func (v *HumanTaskConfig) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.TaskDescription != nil {
 		s.WriteString(schemas.HumanTaskConfig_TaskDescription, *v.TaskDescription)
 	}
-	serializeTaskKeywords(s, schemas.HumanTaskConfig_TaskKeywords, v.TaskKeywords)
+	if v.TaskKeywords != nil {
+		serializeTaskKeywords(s, schemas.HumanTaskConfig_TaskKeywords, v.TaskKeywords)
+	}
 	if v.TaskTimeLimitInSeconds != nil {
 		s.WriteInt32(schemas.HumanTaskConfig_TaskTimeLimitInSeconds, *v.TaskTimeLimitInSeconds)
 	}
@@ -24235,7 +28479,9 @@ func (v *HyperParameterAlgorithmSpecification) SerializeMembers(s smithy.ShapeSe
 	if v.AlgorithmName != nil {
 		s.WriteString(schemas.HyperParameterAlgorithmSpecification_AlgorithmName, *v.AlgorithmName)
 	}
-	serializeMetricDefinitionList(s, schemas.HyperParameterAlgorithmSpecification_MetricDefinitions, v.MetricDefinitions)
+	if v.MetricDefinitions != nil {
+		serializeMetricDefinitionList(s, schemas.HyperParameterAlgorithmSpecification_MetricDefinitions, v.MetricDefinitions)
+	}
 	if v.TrainingImage != nil {
 		s.WriteString(schemas.HyperParameterAlgorithmSpecification_TrainingImage, *v.TrainingImage)
 	}
@@ -24528,7 +28774,9 @@ func (v *HyperParameterTrainingJobDefinition) SerializeMembers(s smithy.ShapeSer
 	if v.EnableNetworkIsolation != nil {
 		s.WriteBool(schemas.HyperParameterTrainingJobDefinition_EnableNetworkIsolation, *v.EnableNetworkIsolation)
 	}
-	serializeHyperParameterTrainingJobEnvironmentMap(s, schemas.HyperParameterTrainingJobDefinition_Environment, v.Environment)
+	if v.Environment != nil {
+		serializeHyperParameterTrainingJobEnvironmentMap(s, schemas.HyperParameterTrainingJobDefinition_Environment, v.Environment)
+	}
 	if v.HyperParameterRanges != nil {
 		s.WriteStruct(schemas.HyperParameterTrainingJobDefinition_HyperParameterRanges)
 		v.HyperParameterRanges.SerializeMembers(s)
@@ -24539,7 +28787,9 @@ func (v *HyperParameterTrainingJobDefinition) SerializeMembers(s smithy.ShapeSer
 		v.HyperParameterTuningResourceConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeInputDataConfig(s, schemas.HyperParameterTrainingJobDefinition_InputDataConfig, v.InputDataConfig)
+	if v.InputDataConfig != nil {
+		serializeInputDataConfig(s, schemas.HyperParameterTrainingJobDefinition_InputDataConfig, v.InputDataConfig)
+	}
 	if v.OutputDataConfig != nil {
 		s.WriteStruct(schemas.HyperParameterTrainingJobDefinition_OutputDataConfig)
 		v.OutputDataConfig.SerializeMembers(s)
@@ -24558,7 +28808,9 @@ func (v *HyperParameterTrainingJobDefinition) SerializeMembers(s smithy.ShapeSer
 	if v.RoleArn != nil {
 		s.WriteString(schemas.HyperParameterTrainingJobDefinition_RoleArn, *v.RoleArn)
 	}
-	serializeHyperParameters(s, schemas.HyperParameterTrainingJobDefinition_StaticHyperParameters, v.StaticHyperParameters)
+	if v.StaticHyperParameters != nil {
+		serializeHyperParameters(s, schemas.HyperParameterTrainingJobDefinition_StaticHyperParameters, v.StaticHyperParameters)
+	}
 	if v.StoppingCondition != nil {
 		s.WriteStruct(schemas.HyperParameterTrainingJobDefinition_StoppingCondition)
 		v.StoppingCondition.SerializeMembers(s)
@@ -24742,7 +28994,9 @@ func (v *HyperParameterTrainingJobSummary) SerializeMembers(s smithy.ShapeSerial
 	if v.TrainingStartTime != nil {
 		s.WriteTime(schemas.HyperParameterTrainingJobSummary_TrainingStartTime, *v.TrainingStartTime)
 	}
-	serializeHyperParameters(s, schemas.HyperParameterTrainingJobSummary_TunedHyperParameters, v.TunedHyperParameters)
+	if v.TunedHyperParameters != nil {
+		serializeHyperParameters(s, schemas.HyperParameterTrainingJobSummary_TunedHyperParameters, v.TunedHyperParameters)
+	}
 	if v.TuningJobName != nil {
 		s.WriteString(schemas.HyperParameterTrainingJobSummary_TuningJobName, *v.TuningJobName)
 	}
@@ -25283,13 +29537,17 @@ func (v *HyperParameterTuningJobSearchEntity) SerializeMembers(s smithy.ShapeSer
 		v.OverallBestTrainingJob.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTagList(s, schemas.HyperParameterTuningJobSearchEntity_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.HyperParameterTuningJobSearchEntity_Tags, v.Tags)
+	}
 	if v.TrainingJobDefinition != nil {
 		s.WriteStruct(schemas.HyperParameterTuningJobSearchEntity_TrainingJobDefinition)
 		v.TrainingJobDefinition.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeHyperParameterTrainingJobDefinitions(s, schemas.HyperParameterTuningJobSearchEntity_TrainingJobDefinitions, v.TrainingJobDefinitions)
+	if v.TrainingJobDefinitions != nil {
+		serializeHyperParameterTrainingJobDefinitions(s, schemas.HyperParameterTuningJobSearchEntity_TrainingJobDefinitions, v.TrainingJobDefinitions)
+	}
 	if v.TrainingJobStatusCounters != nil {
 		s.WriteStruct(schemas.HyperParameterTuningJobSearchEntity_TrainingJobStatusCounters)
 		v.TrainingJobStatusCounters.SerializeMembers(s)
@@ -25626,7 +29884,9 @@ func (v *HyperParameterTuningJobWarmStartConfig) Serialize(s smithy.ShapeSeriali
 }
 
 func (v *HyperParameterTuningJobWarmStartConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeParentHyperParameterTuningJobs(s, schemas.HyperParameterTuningJobWarmStartConfig_ParentHyperParameterTuningJobs, v.ParentHyperParameterTuningJobs)
+	if v.ParentHyperParameterTuningJobs != nil {
+		serializeParentHyperParameterTuningJobs(s, schemas.HyperParameterTuningJobWarmStartConfig_ParentHyperParameterTuningJobs, v.ParentHyperParameterTuningJobs)
+	}
 	if v.WarmStartType != "" {
 		s.WriteString(schemas.HyperParameterTuningJobWarmStartConfig_WarmStartType, string(v.WarmStartType))
 	}
@@ -25741,7 +30001,9 @@ func (v *HyperParameterTuningResourceConfig) SerializeMembers(s smithy.ShapeSeri
 	if v.AllocationStrategy != "" {
 		s.WriteString(schemas.HyperParameterTuningResourceConfig_AllocationStrategy, string(v.AllocationStrategy))
 	}
-	serializeHyperParameterTuningInstanceConfigs(s, schemas.HyperParameterTuningResourceConfig_InstanceConfigs, v.InstanceConfigs)
+	if v.InstanceConfigs != nil {
+		serializeHyperParameterTuningInstanceConfigs(s, schemas.HyperParameterTuningResourceConfig_InstanceConfigs, v.InstanceConfigs)
+	}
 	if v.InstanceCount != nil {
 		s.WriteInt32(schemas.HyperParameterTuningResourceConfig_InstanceCount, *v.InstanceCount)
 	}
@@ -26541,6 +30803,15 @@ type InferenceComponentComputeResourceRequirements struct {
 	// This member is required.
 	MinMemoryRequiredInMb *int32
 
+	// The accelerator partition profile this inference component occupies; on NVIDIA
+	// GPUs this is a Multi-Instance GPU (MIG) profile such as mig-3g.40gb . It must be
+	// one of the partition profiles declared in the target endpoint's accelerator
+	// partition layout, and when set, NumberOfAcceleratorDevicesRequired must be 1 .
+	// This field is required when the endpoint's production variant has an accelerator
+	// partition layout. For endpoints without a layout, omit this field to place the
+	// inference component on a whole accelerator.
+	AcceleratorPartitionType *string
+
 	// The maximum MB of memory to allocate to run a model that you assign to an
 	// inference component.
 	MaxMemoryRequiredInMb *int32
@@ -26564,6 +30835,9 @@ func (v *InferenceComponentComputeResourceRequirements) Serialize(s smithy.Shape
 }
 
 func (v *InferenceComponentComputeResourceRequirements) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AcceleratorPartitionType != nil {
+		s.WriteString(schemas.InferenceComponentComputeResourceRequirements_AcceleratorPartitionType, *v.AcceleratorPartitionType)
+	}
 	if v.MaxMemoryRequiredInMb != nil {
 		s.WriteInt32(schemas.InferenceComponentComputeResourceRequirements_MaxMemoryRequiredInMb, *v.MaxMemoryRequiredInMb)
 	}
@@ -26580,6 +30854,9 @@ func (v *InferenceComponentComputeResourceRequirements) SerializeMembers(s smith
 func (v *InferenceComponentComputeResourceRequirements) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.InferenceComponentComputeResourceRequirements, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.InferenceComponentComputeResourceRequirements_AcceleratorPartitionType:
+			v.AcceleratorPartitionType = new(string)
+			return d.ReadString(schemas.InferenceComponentComputeResourceRequirements_AcceleratorPartitionType, v.AcceleratorPartitionType)
 		case schemas.InferenceComponentComputeResourceRequirements_MaxMemoryRequiredInMb:
 			v.MaxMemoryRequiredInMb = new(int32)
 			return d.ReadInt32(schemas.InferenceComponentComputeResourceRequirements_MaxMemoryRequiredInMb, v.MaxMemoryRequiredInMb)
@@ -26641,7 +30918,9 @@ func (v *InferenceComponentContainerSpecification) SerializeMembers(s smithy.Sha
 		v.ContainerMetricsConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeEnvironmentMap(s, schemas.InferenceComponentContainerSpecification_Environment, v.Environment)
+	if v.Environment != nil {
+		serializeEnvironmentMap(s, schemas.InferenceComponentContainerSpecification_Environment, v.Environment)
+	}
 	if v.Image != nil {
 		s.WriteString(schemas.InferenceComponentContainerSpecification_Image, *v.Image)
 	}
@@ -26714,7 +30993,9 @@ func (v *InferenceComponentContainerSpecificationSummary) SerializeMembers(s smi
 		v.DeployedImage.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeEnvironmentMap(s, schemas.InferenceComponentContainerSpecificationSummary_Environment, v.Environment)
+	if v.Environment != nil {
+		serializeEnvironmentMap(s, schemas.InferenceComponentContainerSpecificationSummary_Environment, v.Environment)
+	}
 }
 func (v *InferenceComponentContainerSpecificationSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.InferenceComponentContainerSpecificationSummary, func(s *smithy.Schema) error {
@@ -27079,7 +31360,9 @@ func (v *InferenceComponentRuntimeConfigSummary) SerializeMembers(s smithy.Shape
 	if v.DesiredCopyCount != nil {
 		s.WriteInt32(schemas.InferenceComponentRuntimeConfigSummary_DesiredCopyCount, *v.DesiredCopyCount)
 	}
-	serializeInferenceComponentPlacementStatusList(s, schemas.InferenceComponentRuntimeConfigSummary_PlacementStatus, v.PlacementStatus)
+	if v.PlacementStatus != nil {
+		serializeInferenceComponentPlacementStatusList(s, schemas.InferenceComponentRuntimeConfigSummary_PlacementStatus, v.PlacementStatus)
+	}
 }
 func (v *InferenceComponentRuntimeConfigSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.InferenceComponentRuntimeConfigSummary, func(s *smithy.Schema) error {
@@ -28243,6 +32526,72 @@ func (v *InferenceRecommendationsJobStep) Deserialize(d smithy.ShapeDeserializer
 	})
 }
 
+// A summary of an inference router.
+type InferenceRouterSummary struct {
+
+	// The date and time that the inference router was created.
+	//
+	// This member is required.
+	CreationTime *time.Time
+
+	// The Amazon Resource Name (ARN) of the inference router.
+	//
+	// This member is required.
+	InferenceRouterArn *string
+
+	// The name of the inference router.
+	//
+	// This member is required.
+	InferenceRouterName *string
+
+	// The date and time that the inference router was last updated.
+	//
+	// This member is required.
+	LastModifiedTime *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *InferenceRouterSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InferenceRouterSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InferenceRouterSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreationTime != nil {
+		s.WriteTime(schemas.InferenceRouterSummary_CreationTime, *v.CreationTime)
+	}
+	if v.InferenceRouterArn != nil {
+		s.WriteString(schemas.InferenceRouterSummary_InferenceRouterArn, *v.InferenceRouterArn)
+	}
+	if v.InferenceRouterName != nil {
+		s.WriteString(schemas.InferenceRouterSummary_InferenceRouterName, *v.InferenceRouterName)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.InferenceRouterSummary_LastModifiedTime, *v.LastModifiedTime)
+	}
+}
+func (v *InferenceRouterSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InferenceRouterSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InferenceRouterSummary_CreationTime:
+			v.CreationTime = new(time.Time)
+			return d.ReadTime(schemas.InferenceRouterSummary_CreationTime, v.CreationTime)
+		case schemas.InferenceRouterSummary_InferenceRouterArn:
+			v.InferenceRouterArn = new(string)
+			return d.ReadString(schemas.InferenceRouterSummary_InferenceRouterArn, v.InferenceRouterArn)
+		case schemas.InferenceRouterSummary_InferenceRouterName:
+			v.InferenceRouterName = new(string)
+			return d.ReadString(schemas.InferenceRouterSummary_InferenceRouterName, v.InferenceRouterName)
+		case schemas.InferenceRouterSummary_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.InferenceRouterSummary_LastModifiedTime, v.LastModifiedTime)
+		}
+		return nil
+	})
+}
+
 // Defines how to perform inference generation after a training job is run.
 type InferenceSpecification struct {
 
@@ -28281,11 +32630,21 @@ func (v *InferenceSpecification) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *InferenceSpecification) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeModelPackageContainerDefinitionList(s, schemas.InferenceSpecification_Containers, v.Containers)
-	serializeContentTypes(s, schemas.InferenceSpecification_SupportedContentTypes, v.SupportedContentTypes)
-	serializeRealtimeInferenceInstanceTypes(s, schemas.InferenceSpecification_SupportedRealtimeInferenceInstanceTypes, v.SupportedRealtimeInferenceInstanceTypes)
-	serializeResponseMIMETypes(s, schemas.InferenceSpecification_SupportedResponseMIMETypes, v.SupportedResponseMIMETypes)
-	serializeTransformInstanceTypes(s, schemas.InferenceSpecification_SupportedTransformInstanceTypes, v.SupportedTransformInstanceTypes)
+	if v.Containers != nil {
+		serializeModelPackageContainerDefinitionList(s, schemas.InferenceSpecification_Containers, v.Containers)
+	}
+	if v.SupportedContentTypes != nil {
+		serializeContentTypes(s, schemas.InferenceSpecification_SupportedContentTypes, v.SupportedContentTypes)
+	}
+	if v.SupportedRealtimeInferenceInstanceTypes != nil {
+		serializeRealtimeInferenceInstanceTypes(s, schemas.InferenceSpecification_SupportedRealtimeInferenceInstanceTypes, v.SupportedRealtimeInferenceInstanceTypes)
+	}
+	if v.SupportedResponseMIMETypes != nil {
+		serializeResponseMIMETypes(s, schemas.InferenceSpecification_SupportedResponseMIMETypes, v.SupportedResponseMIMETypes)
+	}
+	if v.SupportedTransformInstanceTypes != nil {
+		serializeTransformInstanceTypes(s, schemas.InferenceSpecification_SupportedTransformInstanceTypes, v.SupportedTransformInstanceTypes)
+	}
 }
 func (v *InferenceSpecification) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.InferenceSpecification, func(s *smithy.Schema) error {
@@ -28669,11 +33028,15 @@ func (v *InstanceGroupHealthCheckConfiguration) Serialize(s smithy.ShapeSerializ
 }
 
 func (v *InstanceGroupHealthCheckConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDeepHealthChecks(s, schemas.InstanceGroupHealthCheckConfiguration_DeepHealthChecks, v.DeepHealthChecks)
+	if v.DeepHealthChecks != nil {
+		serializeDeepHealthChecks(s, schemas.InstanceGroupHealthCheckConfiguration_DeepHealthChecks, v.DeepHealthChecks)
+	}
 	if v.InstanceGroupName != nil {
 		s.WriteString(schemas.InstanceGroupHealthCheckConfiguration_InstanceGroupName, *v.InstanceGroupName)
 	}
-	serializeInstanceIds(s, schemas.InstanceGroupHealthCheckConfiguration_InstanceIds, v.InstanceIds)
+	if v.InstanceIds != nil {
+		serializeInstanceIds(s, schemas.InstanceGroupHealthCheckConfiguration_InstanceIds, v.InstanceIds)
+	}
 }
 func (v *InstanceGroupHealthCheckConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.InstanceGroupHealthCheckConfiguration, func(s *smithy.Schema) error {
@@ -28737,7 +33100,9 @@ func (v *InstanceGroupMetadata) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FailureMessage != nil {
 		s.WriteString(schemas.InstanceGroupMetadata_FailureMessage, *v.FailureMessage)
 	}
-	serializeSecurityGroupIds(s, schemas.InstanceGroupMetadata_SecurityGroupIds, v.SecurityGroupIds)
+	if v.SecurityGroupIds != nil {
+		serializeSecurityGroupIds(s, schemas.InstanceGroupMetadata_SecurityGroupIds, v.SecurityGroupIds)
+	}
 	if v.SubnetId != nil {
 		s.WriteString(schemas.InstanceGroupMetadata_SubnetId, *v.SubnetId)
 	}
@@ -28881,7 +33246,9 @@ func (v *InstanceMetadata) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FailureMessage != nil {
 		s.WriteString(schemas.InstanceMetadata_FailureMessage, *v.FailureMessage)
 	}
-	serializeInstanceRequirementsEniConfigurations(s, schemas.InstanceMetadata_InstanceRequirementsEniConfigurations, v.InstanceRequirementsEniConfigurations)
+	if v.InstanceRequirementsEniConfigurations != nil {
+		serializeInstanceRequirementsEniConfigurations(s, schemas.InstanceMetadata_InstanceRequirementsEniConfigurations, v.InstanceRequirementsEniConfigurations)
+	}
 	if v.LcsExecutionState != nil {
 		s.WriteString(schemas.InstanceMetadata_LcsExecutionState, *v.LcsExecutionState)
 	}
@@ -28979,7 +33346,9 @@ func (v *InstancePlacementConfig) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.EnableMultipleJobs != nil {
 		s.WriteBool(schemas.InstancePlacementConfig_EnableMultipleJobs, *v.EnableMultipleJobs)
 	}
-	serializePlacementSpecifications(s, schemas.InstancePlacementConfig_PlacementSpecifications, v.PlacementSpecifications)
+	if v.PlacementSpecifications != nil {
+		serializePlacementSpecifications(s, schemas.InstancePlacementConfig_PlacementSpecifications, v.PlacementSpecifications)
+	}
 }
 func (v *InstancePlacementConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.InstancePlacementConfig, func(s *smithy.Schema) error {
@@ -29159,7 +33528,9 @@ func (v *InstancePreference) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.InstanceType != "" {
 		s.WriteString(schemas.InstancePreference_InstanceType, string(v.InstanceType))
 	}
-	serializeTrainingPlanArnList(s, schemas.InstancePreference_TrainingPlanArns, v.TrainingPlanArns)
+	if v.TrainingPlanArns != nil {
+		serializeTrainingPlanArnList(s, schemas.InstancePreference_TrainingPlanArns, v.TrainingPlanArns)
+	}
 }
 func (v *InstancePreference) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.InstancePreference, func(s *smithy.Schema) error {
@@ -29354,6 +33725,55 @@ func (v *IntegerParameterRangeSpecification) Deserialize(d smithy.ShapeDeseriali
 	})
 }
 
+// The context for an iteration of a ForEach step.
+type IterationContext struct {
+
+	// The index of the iteration within the ForEach step.
+	Index *int32
+
+	// The input item that is being processed in this iteration.
+	Item *string
+
+	// The name of the ForEach step that generated this iteration.
+	ParentStepName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *IterationContext) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IterationContext)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IterationContext) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Index != nil {
+		s.WriteInt32(schemas.IterationContext_Index, *v.Index)
+	}
+	if v.Item != nil {
+		s.WriteString(schemas.IterationContext_Item, *v.Item)
+	}
+	if v.ParentStepName != nil {
+		s.WriteString(schemas.IterationContext_ParentStepName, *v.ParentStepName)
+	}
+}
+func (v *IterationContext) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IterationContext, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IterationContext_Index:
+			v.Index = new(int32)
+			return d.ReadInt32(schemas.IterationContext_Index, v.Index)
+		case schemas.IterationContext_Item:
+			v.Item = new(string)
+			return d.ReadString(schemas.IterationContext_Item, v.Item)
+		case schemas.IterationContext_ParentStepName:
+			v.ParentStepName = new(string)
+			return d.ReadString(schemas.IterationContext_ParentStepName, v.ParentStepName)
+		}
+		return nil
+	})
+}
+
 // The properties of a job returned by the [Search] API.
 //
 // [Search]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_Search.html
@@ -29449,8 +33869,12 @@ func (v *Job) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SecondaryStatus != "" {
 		s.WriteString(schemas.Job_SecondaryStatus, string(v.SecondaryStatus))
 	}
-	serializeJobSecondaryStatusTransitions(s, schemas.Job_SecondaryStatusTransitions, v.SecondaryStatusTransitions)
-	serializeTagList(s, schemas.Job_Tags, v.Tags)
+	if v.SecondaryStatusTransitions != nil {
+		serializeJobSecondaryStatusTransitions(s, schemas.Job_SecondaryStatusTransitions, v.SecondaryStatusTransitions)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.Job_Tags, v.Tags)
+	}
 }
 func (v *Job) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Job, func(s *smithy.Schema) error {
@@ -29872,8 +34296,12 @@ func (v *JupyterLabAppSettings) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.BuiltInLifecycleConfigArn != nil {
 		s.WriteString(schemas.JupyterLabAppSettings_BuiltInLifecycleConfigArn, *v.BuiltInLifecycleConfigArn)
 	}
-	serializeCodeRepositories(s, schemas.JupyterLabAppSettings_CodeRepositories, v.CodeRepositories)
-	serializeCustomImages(s, schemas.JupyterLabAppSettings_CustomImages, v.CustomImages)
+	if v.CodeRepositories != nil {
+		serializeCodeRepositories(s, schemas.JupyterLabAppSettings_CodeRepositories, v.CodeRepositories)
+	}
+	if v.CustomImages != nil {
+		serializeCustomImages(s, schemas.JupyterLabAppSettings_CustomImages, v.CustomImages)
+	}
 	if v.DefaultResourceSpec != nil {
 		s.WriteStruct(schemas.JupyterLabAppSettings_DefaultResourceSpec)
 		v.DefaultResourceSpec.SerializeMembers(s)
@@ -29884,7 +34312,9 @@ func (v *JupyterLabAppSettings) SerializeMembers(s smithy.ShapeSerializer) {
 		v.EmrSettings.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeLifecycleConfigArns(s, schemas.JupyterLabAppSettings_LifecycleConfigArns, v.LifecycleConfigArns)
+	if v.LifecycleConfigArns != nil {
+		serializeLifecycleConfigArns(s, schemas.JupyterLabAppSettings_LifecycleConfigArns, v.LifecycleConfigArns)
+	}
 }
 func (v *JupyterLabAppSettings) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.JupyterLabAppSettings, func(s *smithy.Schema) error {
@@ -29941,13 +34371,17 @@ func (v *JupyterServerAppSettings) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *JupyterServerAppSettings) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCodeRepositories(s, schemas.JupyterServerAppSettings_CodeRepositories, v.CodeRepositories)
+	if v.CodeRepositories != nil {
+		serializeCodeRepositories(s, schemas.JupyterServerAppSettings_CodeRepositories, v.CodeRepositories)
+	}
 	if v.DefaultResourceSpec != nil {
 		s.WriteStruct(schemas.JupyterServerAppSettings_DefaultResourceSpec)
 		v.DefaultResourceSpec.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeLifecycleConfigArns(s, schemas.JupyterServerAppSettings_LifecycleConfigArns, v.LifecycleConfigArns)
+	if v.LifecycleConfigArns != nil {
+		serializeLifecycleConfigArns(s, schemas.JupyterServerAppSettings_LifecycleConfigArns, v.LifecycleConfigArns)
+	}
 }
 func (v *JupyterServerAppSettings) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.JupyterServerAppSettings, func(s *smithy.Schema) error {
@@ -30040,13 +34474,17 @@ func (v *KernelGatewayAppSettings) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *KernelGatewayAppSettings) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCustomImages(s, schemas.KernelGatewayAppSettings_CustomImages, v.CustomImages)
+	if v.CustomImages != nil {
+		serializeCustomImages(s, schemas.KernelGatewayAppSettings_CustomImages, v.CustomImages)
+	}
 	if v.DefaultResourceSpec != nil {
 		s.WriteStruct(schemas.KernelGatewayAppSettings_DefaultResourceSpec)
 		v.DefaultResourceSpec.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeLifecycleConfigArns(s, schemas.KernelGatewayAppSettings_LifecycleConfigArns, v.LifecycleConfigArns)
+	if v.LifecycleConfigArns != nil {
+		serializeLifecycleConfigArns(s, schemas.KernelGatewayAppSettings_LifecycleConfigArns, v.LifecycleConfigArns)
+	}
 }
 func (v *KernelGatewayAppSettings) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.KernelGatewayAppSettings, func(s *smithy.Schema) error {
@@ -30090,7 +34528,9 @@ func (v *KernelGatewayImageConfig) SerializeMembers(s smithy.ShapeSerializer) {
 		v.FileSystemConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeKernelSpecs(s, schemas.KernelGatewayImageConfig_KernelSpecs, v.KernelSpecs)
+	if v.KernelSpecs != nil {
+		serializeKernelSpecs(s, schemas.KernelGatewayImageConfig_KernelSpecs, v.KernelSpecs)
+	}
 }
 func (v *KernelGatewayImageConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.KernelGatewayImageConfig, func(s *smithy.Schema) error {
@@ -30357,7 +34797,9 @@ func (v *LabelingJobDataAttributes) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *LabelingJobDataAttributes) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeContentClassifiers(s, schemas.LabelingJobDataAttributes_ContentClassifiers, v.ContentClassifiers)
+	if v.ContentClassifiers != nil {
+		serializeContentClassifiers(s, schemas.LabelingJobDataAttributes_ContentClassifiers, v.ContentClassifiers)
+	}
 }
 func (v *LabelingJobDataAttributes) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.LabelingJobDataAttributes, func(s *smithy.Schema) error {
@@ -31057,7 +35499,9 @@ func (v *LambdaStepMetadata) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Arn != nil {
 		s.WriteString(schemas.LambdaStepMetadata_Arn, *v.Arn)
 	}
-	serializeOutputParameterList(s, schemas.LambdaStepMetadata_OutputParameters, v.OutputParameters)
+	if v.OutputParameters != nil {
+		serializeOutputParameterList(s, schemas.LambdaStepMetadata_OutputParameters, v.OutputParameters)
+	}
 }
 func (v *LambdaStepMetadata) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.LambdaStepMetadata, func(s *smithy.Schema) error {
@@ -31113,6 +35557,630 @@ func (v *LastUpdateStatus) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.Status = LastUpdateStatusValue(ev)
 			return nil
+		}
+		return nil
+	})
+}
+
+// The configuration that identifies a leaderboard candidate.
+type LeaderboardCandidateConfig struct {
+
+	// The configuration of a candidate that is one of your models.
+	CustomerModelConfig *LeaderboardCustomerModelConfig
+
+	noSmithyDocumentSerde
+}
+
+func (v *LeaderboardCandidateConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LeaderboardCandidateConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LeaderboardCandidateConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CustomerModelConfig != nil {
+		s.WriteStruct(schemas.LeaderboardCandidateConfig_CustomerModelConfig)
+		v.CustomerModelConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *LeaderboardCandidateConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LeaderboardCandidateConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LeaderboardCandidateConfig_CustomerModelConfig:
+			v.CustomerModelConfig = &LeaderboardCustomerModelConfig{}
+			return v.CustomerModelConfig.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// A key-value pair that, together with the other fields of the customer model
+// configuration, defines a leaderboard candidate.
+type LeaderboardCandidateDimension struct {
+
+	// The dimension key.
+	//
+	// This member is required.
+	Key *string
+
+	// The dimension value. The required format depends on the key.
+	//
+	// This member is required.
+	Value *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *LeaderboardCandidateDimension) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LeaderboardCandidateDimension)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LeaderboardCandidateDimension) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.LeaderboardCandidateDimension_Key, *v.Key)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.LeaderboardCandidateDimension_Value, *v.Value)
+	}
+}
+func (v *LeaderboardCandidateDimension) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LeaderboardCandidateDimension, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LeaderboardCandidateDimension_Key:
+			v.Key = new(string)
+			return d.ReadString(schemas.LeaderboardCandidateDimension_Key, v.Key)
+		case schemas.LeaderboardCandidateDimension_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.LeaderboardCandidateDimension_Value, v.Value)
+		}
+		return nil
+	})
+}
+
+// The metrics for one evaluation criterion from a candidate's most recent
+// evaluation run, as returned by ListCandidates .
+type LeaderboardCandidateEvaluationResult struct {
+
+	// The name of the evaluation criterion.
+	CriterionName *string
+
+	// The metric values for the criterion, as a map of metric name to value.
+	Metrics map[string]float64
+
+	// When the evaluation result was produced.
+	RecordedAt *time.Time
+
+	// The identifier of the source run that produced the result, such as an MLflow
+	// run ID.
+	SourceId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *LeaderboardCandidateEvaluationResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LeaderboardCandidateEvaluationResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LeaderboardCandidateEvaluationResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CriterionName != nil {
+		s.WriteString(schemas.LeaderboardCandidateEvaluationResult_CriterionName, *v.CriterionName)
+	}
+	if v.Metrics != nil {
+		serializeLeaderboardMetricMap(s, schemas.LeaderboardCandidateEvaluationResult_Metrics, v.Metrics)
+	}
+	if v.RecordedAt != nil {
+		s.WriteTime(schemas.LeaderboardCandidateEvaluationResult_RecordedAt, *v.RecordedAt)
+	}
+	if v.SourceId != nil {
+		s.WriteString(schemas.LeaderboardCandidateEvaluationResult_SourceId, *v.SourceId)
+	}
+}
+func (v *LeaderboardCandidateEvaluationResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LeaderboardCandidateEvaluationResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LeaderboardCandidateEvaluationResult_CriterionName:
+			v.CriterionName = new(string)
+			return d.ReadString(schemas.LeaderboardCandidateEvaluationResult_CriterionName, v.CriterionName)
+		case schemas.LeaderboardCandidateEvaluationResult_Metrics:
+			return deserializeLeaderboardMetricMap(d, schemas.LeaderboardCandidateEvaluationResult_Metrics, &v.Metrics)
+		case schemas.LeaderboardCandidateEvaluationResult_RecordedAt:
+			v.RecordedAt = new(time.Time)
+			return d.ReadTime(schemas.LeaderboardCandidateEvaluationResult_RecordedAt, v.RecordedAt)
+		case schemas.LeaderboardCandidateEvaluationResult_SourceId:
+			v.SourceId = new(string)
+			return d.ReadString(schemas.LeaderboardCandidateEvaluationResult_SourceId, v.SourceId)
+		}
+		return nil
+	})
+}
+
+// Filters for ListCandidates . If you specify more than one filter, a candidate
+// must match all of them.
+type LeaderboardCandidateFilters struct {
+
+	// Returns only the candidates with this dataset. You can specify:
+	//
+	//   - The ARN of a SageMaker hub content document of type DataSet .
+	//
+	//   - The S3 URI of the dataset.
+	DatasetArn *string
+
+	// Returns only the candidates with this evaluation criteria ARN, the ARN of a
+	// SageMaker hub content document of type JsonDoc .
+	EvalCriteriaArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *LeaderboardCandidateFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LeaderboardCandidateFilters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LeaderboardCandidateFilters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DatasetArn != nil {
+		s.WriteString(schemas.LeaderboardCandidateFilters_DatasetArn, *v.DatasetArn)
+	}
+	if v.EvalCriteriaArn != nil {
+		s.WriteString(schemas.LeaderboardCandidateFilters_EvalCriteriaArn, *v.EvalCriteriaArn)
+	}
+}
+func (v *LeaderboardCandidateFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LeaderboardCandidateFilters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LeaderboardCandidateFilters_DatasetArn:
+			v.DatasetArn = new(string)
+			return d.ReadString(schemas.LeaderboardCandidateFilters_DatasetArn, v.DatasetArn)
+		case schemas.LeaderboardCandidateFilters_EvalCriteriaArn:
+			v.EvalCriteriaArn = new(string)
+			return d.ReadString(schemas.LeaderboardCandidateFilters_EvalCriteriaArn, v.EvalCriteriaArn)
+		}
+		return nil
+	})
+}
+
+// A candidate in a ListCandidates response.
+type LeaderboardCandidateSummary struct {
+
+	// The configuration that identifies the candidate.
+	CandidateConfig *LeaderboardCandidateConfig
+
+	// The ID of the candidate.
+	CandidateId *string
+
+	// The display name of the candidate.
+	DisplayName *string
+
+	// For each evaluation criterion, the metrics from the candidate's most recent
+	// evaluation run.
+	EvaluationResults []LeaderboardCandidateEvaluationResult
+
+	// The labels of the candidate.
+	Labels map[string]string
+
+	noSmithyDocumentSerde
+}
+
+func (v *LeaderboardCandidateSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LeaderboardCandidateSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LeaderboardCandidateSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CandidateConfig != nil {
+		s.WriteStruct(schemas.LeaderboardCandidateSummary_CandidateConfig)
+		v.CandidateConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CandidateId != nil {
+		s.WriteString(schemas.LeaderboardCandidateSummary_CandidateId, *v.CandidateId)
+	}
+	if v.DisplayName != nil {
+		s.WriteString(schemas.LeaderboardCandidateSummary_DisplayName, *v.DisplayName)
+	}
+	if v.EvaluationResults != nil {
+		serializeLeaderboardCandidateEvaluationResultList(s, schemas.LeaderboardCandidateSummary_EvaluationResults, v.EvaluationResults)
+	}
+	if v.Labels != nil {
+		serializeLeaderboardLabelMap(s, schemas.LeaderboardCandidateSummary_Labels, v.Labels)
+	}
+}
+func (v *LeaderboardCandidateSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LeaderboardCandidateSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LeaderboardCandidateSummary_CandidateConfig:
+			v.CandidateConfig = &LeaderboardCandidateConfig{}
+			return v.CandidateConfig.Deserialize(d)
+		case schemas.LeaderboardCandidateSummary_CandidateId:
+			v.CandidateId = new(string)
+			return d.ReadString(schemas.LeaderboardCandidateSummary_CandidateId, v.CandidateId)
+		case schemas.LeaderboardCandidateSummary_DisplayName:
+			v.DisplayName = new(string)
+			return d.ReadString(schemas.LeaderboardCandidateSummary_DisplayName, v.DisplayName)
+		case schemas.LeaderboardCandidateSummary_EvaluationResults:
+			return deserializeLeaderboardCandidateEvaluationResultList(d, schemas.LeaderboardCandidateSummary_EvaluationResults, &v.EvaluationResults)
+		case schemas.LeaderboardCandidateSummary_Labels:
+			return deserializeLeaderboardLabelMap(d, schemas.LeaderboardCandidateSummary_Labels, &v.Labels)
+		}
+		return nil
+	})
+}
+
+// The configuration of a candidate that is one of your models. The values of
+// ModelRef , DatasetArn , EvalCriteriaArn , PromptTemplateArn , and Dimensions
+// together identify the candidate. If any of these values differ, the
+// configurations are different candidates.
+//
+// Dimensions supports the following keys. If you specify another key, AddCandidate
+// returns a ValidationException error.
+//
+//   - RAG_KNOWLEDGE_BASE_ARN - The ARN of the Amazon Bedrock knowledge base used
+//     for retrieval, in the format
+//     arn:partition:bedrock:region:account-id:knowledge-base/knowledge-base-id . The
+//     partition is aws , aws-cn , or aws-us-gov , the account ID is 12 digits, and
+//     the knowledge base ID is 10 letters or digits. You can add a revision suffix, a
+//     colon followed by 12 lowercase hexadecimal characters.
+//
+//   - RAG_NUMBER_OF_RESULTS - The number of passages retrieved from the knowledge
+//     base, from 1 to 100, with no leading zeros. Required when you specify
+//     RAG_KNOWLEDGE_BASE_ARN . Specify the value even if it's the default.
+//
+//   - RAG_PROMPT_TEMPLATE_ARN - The versioned ARN of the Amazon Bedrock prompt
+//     used as the retrieval-augmented generation (RAG) prompt template, in the format
+//     arn:partition:bedrock:region:account-id:prompt/prompt-id:version . The prompt
+//     ID is 10 letters or digits, and the version number (1 to 5 digits) is required.
+//     This key is optional. If you don't specify it, the default RAG prompt template
+//     is used. Requires RAG_KNOWLEDGE_BASE_ARN .
+//
+//   - RAG_KNOWLEDGE_BASE_LAST_MODIFIED_TIME - When the knowledge base's settings
+//     or synced content last changed, as an RFC 3339 timestamp in UTC that ends in Z
+//     , such as 2026-11-20T18:30:00Z . A fractional second can have 1 to 9 digits,
+//     without trailing zeros. Optional. Requires RAG_KNOWLEDGE_BASE_ARN .
+//
+//   - PROMPT_TEMPLATE_ARN - The ARN of the candidate's prompt template, from 20 to
+//     2048 characters. This is the same as PromptTemplateArn . If you specify both,
+//     they must have the same value.
+//
+// You must specify RAG_KNOWLEDGE_BASE_ARN and RAG_NUMBER_OF_RESULTS together.
+// Each key can appear only once. Dimension values can't contain whitespace,
+// control characters, format characters, or the | character.
+type LeaderboardCustomerModelConfig struct {
+
+	// The ARN of the evaluation criteria that the candidate was evaluated with.
+	// Specify the ARN of a SageMaker hub content document of type JsonDoc , optionally
+	// with its version, for example
+	// arn:aws:sagemaker:aa-example-3:111122223333:hub-content/my-hub/JsonDoc/my-criteria/1.0.0
+	// . For content in a public hub, the account is aws .
+	//
+	// This member is required.
+	EvalCriteriaArn *string
+
+	// A reference to the model that was evaluated, such as the ARN of a SageMaker
+	// model package or a model identifier.
+	//
+	// This member is required.
+	ModelRef *string
+
+	// The dataset that the candidate was evaluated on. Optional. Specify the ARN of a
+	// SageMaker hub content DataSet , or the Amazon S3 URI of the dataset.
+	DatasetArn *string
+
+	// Additional key-value pairs that define the candidate, such as the
+	// retrieval-augmented generation (RAG) knowledge base, RAG prompt template, and
+	// RAG number of results. Dimensions are part of the candidate's identity: two
+	// candidates that differ only in their dimensions are distinct candidates. Each
+	// key can appear at most once.
+	Dimensions []LeaderboardCandidateDimension
+
+	// The Amazon Resource Name (ARN) of the prompt template that you use with the
+	// model. Optional. Specify the ARN of a SageMaker hub content document or of an
+	// Amazon Bedrock prompt, such as a prompt version ARN.
+	PromptTemplateArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *LeaderboardCustomerModelConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LeaderboardCustomerModelConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LeaderboardCustomerModelConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DatasetArn != nil {
+		s.WriteString(schemas.LeaderboardCustomerModelConfig_DatasetArn, *v.DatasetArn)
+	}
+	if v.Dimensions != nil {
+		serializeLeaderboardCandidateDimensionList(s, schemas.LeaderboardCustomerModelConfig_Dimensions, v.Dimensions)
+	}
+	if v.EvalCriteriaArn != nil {
+		s.WriteString(schemas.LeaderboardCustomerModelConfig_EvalCriteriaArn, *v.EvalCriteriaArn)
+	}
+	if v.ModelRef != nil {
+		s.WriteString(schemas.LeaderboardCustomerModelConfig_ModelRef, *v.ModelRef)
+	}
+	if v.PromptTemplateArn != nil {
+		s.WriteString(schemas.LeaderboardCustomerModelConfig_PromptTemplateArn, *v.PromptTemplateArn)
+	}
+}
+func (v *LeaderboardCustomerModelConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LeaderboardCustomerModelConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LeaderboardCustomerModelConfig_DatasetArn:
+			v.DatasetArn = new(string)
+			return d.ReadString(schemas.LeaderboardCustomerModelConfig_DatasetArn, v.DatasetArn)
+		case schemas.LeaderboardCustomerModelConfig_Dimensions:
+			return deserializeLeaderboardCandidateDimensionList(d, schemas.LeaderboardCustomerModelConfig_Dimensions, &v.Dimensions)
+		case schemas.LeaderboardCustomerModelConfig_EvalCriteriaArn:
+			v.EvalCriteriaArn = new(string)
+			return d.ReadString(schemas.LeaderboardCustomerModelConfig_EvalCriteriaArn, v.EvalCriteriaArn)
+		case schemas.LeaderboardCustomerModelConfig_ModelRef:
+			v.ModelRef = new(string)
+			return d.ReadString(schemas.LeaderboardCustomerModelConfig_ModelRef, v.ModelRef)
+		case schemas.LeaderboardCustomerModelConfig_PromptTemplateArn:
+			v.PromptTemplateArn = new(string)
+			return d.ReadString(schemas.LeaderboardCustomerModelConfig_PromptTemplateArn, v.PromptTemplateArn)
+		}
+		return nil
+	})
+}
+
+// The result of evaluating a candidate against one evaluation criterion.
+type LeaderboardEvaluationResult struct {
+
+	// The name of the evaluation criterion.
+	//
+	// This member is required.
+	CriterionName *string
+
+	// The metric values for the criterion, as a map of metric name to value.
+	//
+	// This member is required.
+	Metrics map[string]float64
+
+	// When the evaluation result was produced. ListCandidates uses this value to find
+	// the candidate's most recent evaluation run.
+	//
+	// This member is required.
+	RecordedAt *time.Time
+
+	// When SageMaker added the result to the leaderboard. SageMaker sets this value.
+	// If you specify it in AddCandidate , SageMaker ignores it.
+	IngestedAt *time.Time
+
+	// The source that produced the evaluation result.
+	Producer LeaderboardCandidateProducer
+
+	// Key-value pairs that link the result to related resources. Keys can contain
+	// only Unicode letters, numbers, spaces, and the following characters: _ . : / =
+	// + - @ . Values can't contain control characters or format characters.
+	References map[string]string
+
+	// The ID that the producer's system, such as MLflow, assigns to the evaluation
+	// run that produced the result. The ID must begin with a letter or number and can
+	// contain only letters, numbers, hyphens (-), and underscores (_).
+	SourceId *string
+
+	// A URL where you can view the evaluation run that produced the result. The URL
+	// must begin with https:// .
+	SourceUrl *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *LeaderboardEvaluationResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LeaderboardEvaluationResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LeaderboardEvaluationResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CriterionName != nil {
+		s.WriteString(schemas.LeaderboardEvaluationResult_CriterionName, *v.CriterionName)
+	}
+	if v.IngestedAt != nil {
+		s.WriteTime(schemas.LeaderboardEvaluationResult_IngestedAt, *v.IngestedAt)
+	}
+	if v.Metrics != nil {
+		serializeLeaderboardMetricMap(s, schemas.LeaderboardEvaluationResult_Metrics, v.Metrics)
+	}
+	if v.Producer != "" {
+		s.WriteString(schemas.LeaderboardEvaluationResult_Producer, string(v.Producer))
+	}
+	if v.RecordedAt != nil {
+		s.WriteTime(schemas.LeaderboardEvaluationResult_RecordedAt, *v.RecordedAt)
+	}
+	if v.References != nil {
+		serializeLeaderboardReferenceMap(s, schemas.LeaderboardEvaluationResult_References, v.References)
+	}
+	if v.SourceId != nil {
+		s.WriteString(schemas.LeaderboardEvaluationResult_SourceId, *v.SourceId)
+	}
+	if v.SourceUrl != nil {
+		s.WriteString(schemas.LeaderboardEvaluationResult_SourceUrl, *v.SourceUrl)
+	}
+}
+func (v *LeaderboardEvaluationResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LeaderboardEvaluationResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LeaderboardEvaluationResult_CriterionName:
+			v.CriterionName = new(string)
+			return d.ReadString(schemas.LeaderboardEvaluationResult_CriterionName, v.CriterionName)
+		case schemas.LeaderboardEvaluationResult_IngestedAt:
+			v.IngestedAt = new(time.Time)
+			return d.ReadTime(schemas.LeaderboardEvaluationResult_IngestedAt, v.IngestedAt)
+		case schemas.LeaderboardEvaluationResult_Metrics:
+			return deserializeLeaderboardMetricMap(d, schemas.LeaderboardEvaluationResult_Metrics, &v.Metrics)
+		case schemas.LeaderboardEvaluationResult_Producer:
+			var ev string
+			if err := d.ReadString(schemas.LeaderboardEvaluationResult_Producer, &ev); err != nil {
+				return err
+			}
+			v.Producer = LeaderboardCandidateProducer(ev)
+			return nil
+		case schemas.LeaderboardEvaluationResult_RecordedAt:
+			v.RecordedAt = new(time.Time)
+			return d.ReadTime(schemas.LeaderboardEvaluationResult_RecordedAt, v.RecordedAt)
+		case schemas.LeaderboardEvaluationResult_References:
+			return deserializeLeaderboardReferenceMap(d, schemas.LeaderboardEvaluationResult_References, &v.References)
+		case schemas.LeaderboardEvaluationResult_SourceId:
+			v.SourceId = new(string)
+			return d.ReadString(schemas.LeaderboardEvaluationResult_SourceId, v.SourceId)
+		case schemas.LeaderboardEvaluationResult_SourceUrl:
+			v.SourceUrl = new(string)
+			return d.ReadString(schemas.LeaderboardEvaluationResult_SourceUrl, v.SourceUrl)
+		}
+		return nil
+	})
+}
+
+// The metrics that candidates are expected to report for one evaluation criterion.
+type LeaderboardRequiredMetric struct {
+
+	// The name of the evaluation criterion.
+	//
+	// This member is required.
+	CriterionName *string
+
+	// The names of the metrics for the criterion.
+	//
+	// This member is required.
+	MetricNames []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *LeaderboardRequiredMetric) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LeaderboardRequiredMetric)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LeaderboardRequiredMetric) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CriterionName != nil {
+		s.WriteString(schemas.LeaderboardRequiredMetric_CriterionName, *v.CriterionName)
+	}
+	if v.MetricNames != nil {
+		serializeLeaderboardMetricNameList(s, schemas.LeaderboardRequiredMetric_MetricNames, v.MetricNames)
+	}
+}
+func (v *LeaderboardRequiredMetric) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LeaderboardRequiredMetric, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LeaderboardRequiredMetric_CriterionName:
+			v.CriterionName = new(string)
+			return d.ReadString(schemas.LeaderboardRequiredMetric_CriterionName, v.CriterionName)
+		case schemas.LeaderboardRequiredMetric_MetricNames:
+			return deserializeLeaderboardMetricNameList(d, schemas.LeaderboardRequiredMetric_MetricNames, &v.MetricNames)
+		}
+		return nil
+	})
+}
+
+// The metric to sort candidates by in ListCandidates .
+type LeaderboardSortMetric struct {
+
+	// The name of the evaluation criterion that reports the metric.
+	//
+	// This member is required.
+	CriterionName *string
+
+	// The name of the metric.
+	//
+	// This member is required.
+	MetricName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *LeaderboardSortMetric) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LeaderboardSortMetric)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LeaderboardSortMetric) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CriterionName != nil {
+		s.WriteString(schemas.LeaderboardSortMetric_CriterionName, *v.CriterionName)
+	}
+	if v.MetricName != nil {
+		s.WriteString(schemas.LeaderboardSortMetric_MetricName, *v.MetricName)
+	}
+}
+func (v *LeaderboardSortMetric) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LeaderboardSortMetric, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LeaderboardSortMetric_CriterionName:
+			v.CriterionName = new(string)
+			return d.ReadString(schemas.LeaderboardSortMetric_CriterionName, v.CriterionName)
+		case schemas.LeaderboardSortMetric_MetricName:
+			v.MetricName = new(string)
+			return d.ReadString(schemas.LeaderboardSortMetric_MetricName, v.MetricName)
+		}
+		return nil
+	})
+}
+
+// A leaderboard in a ListLeaderboards response.
+type LeaderboardSummary struct {
+
+	// The Amazon Resource Name (ARN) of the leaderboard.
+	Arn *string
+
+	// The time when the leaderboard was created.
+	CreationTime *time.Time
+
+	// The time when the leaderboard was last modified.
+	LastModifiedTime *time.Time
+
+	// The name of the leaderboard.
+	Name *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *LeaderboardSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LeaderboardSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LeaderboardSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.LeaderboardSummary_Arn, *v.Arn)
+	}
+	if v.CreationTime != nil {
+		s.WriteTime(schemas.LeaderboardSummary_CreationTime, *v.CreationTime)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.LeaderboardSummary_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.LeaderboardSummary_Name, *v.Name)
+	}
+}
+func (v *LeaderboardSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LeaderboardSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LeaderboardSummary_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.LeaderboardSummary_Arn, v.Arn)
+		case schemas.LeaderboardSummary_CreationTime:
+			v.CreationTime = new(time.Time)
+			return d.ReadTime(schemas.LeaderboardSummary_CreationTime, v.CreationTime)
+		case schemas.LeaderboardSummary_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.LeaderboardSummary_LastModifiedTime, v.LastModifiedTime)
+		case schemas.LeaderboardSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.LeaderboardSummary_Name, v.Name)
 		}
 		return nil
 	})
@@ -31213,10 +36281,18 @@ func (v *LineageMetadata) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *LineageMetadata) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeMapString2048(s, schemas.LineageMetadata_ActionArns, v.ActionArns)
-	serializeMapString2048(s, schemas.LineageMetadata_ArtifactArns, v.ArtifactArns)
-	serializeAssociationInfoList(s, schemas.LineageMetadata_Associations, v.Associations)
-	serializeMapString2048(s, schemas.LineageMetadata_ContextArns, v.ContextArns)
+	if v.ActionArns != nil {
+		serializeMapString2048(s, schemas.LineageMetadata_ActionArns, v.ActionArns)
+	}
+	if v.ArtifactArns != nil {
+		serializeMapString2048(s, schemas.LineageMetadata_ArtifactArns, v.ArtifactArns)
+	}
+	if v.Associations != nil {
+		serializeAssociationInfoList(s, schemas.LineageMetadata_Associations, v.Associations)
+	}
+	if v.ContextArns != nil {
+		serializeMapString2048(s, schemas.LineageMetadata_ContextArns, v.ContextArns)
+	}
 }
 func (v *LineageMetadata) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.LineageMetadata, func(s *smithy.Schema) error {
@@ -31229,6 +36305,51 @@ func (v *LineageMetadata) Deserialize(d smithy.ShapeDeserializer) error {
 			return deserializeAssociationInfoList(d, schemas.LineageMetadata_Associations, &v.Associations)
 		case schemas.LineageMetadata_ContextArns:
 			return deserializeMapString2048(d, schemas.LineageMetadata_ContextArns, &v.ContextArns)
+		}
+		return nil
+	})
+}
+
+// The Low-Rank Adaptation (LoRA) configuration for a training session, including
+// the rank and alpha parameters.
+type LoraConfig struct {
+
+	// The Low-Rank Adaptation (LoRA) scaling factor.
+	//
+	// This member is required.
+	Alpha *int32
+
+	// The rank of the Low-Rank Adaptation (LoRA) adapter matrices.
+	//
+	// This member is required.
+	Rank *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *LoraConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LoraConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LoraConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Alpha != nil {
+		s.WriteInt32(schemas.LoraConfig_Alpha, *v.Alpha)
+	}
+	if v.Rank != nil {
+		s.WriteInt32(schemas.LoraConfig_Rank, *v.Rank)
+	}
+}
+func (v *LoraConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LoraConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LoraConfig_Alpha:
+			v.Alpha = new(int32)
+			return d.ReadInt32(schemas.LoraConfig_Alpha, v.Alpha)
+		case schemas.LoraConfig_Rank:
+			v.Rank = new(int32)
+			return d.ReadInt32(schemas.LoraConfig_Rank, v.Rank)
 		}
 		return nil
 	})
@@ -32063,7 +37184,9 @@ func (v *Model) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Model) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeContainerDefinitionList(s, schemas.Model_Containers, v.Containers)
+	if v.Containers != nil {
+		serializeContainerDefinitionList(s, schemas.Model_Containers, v.Containers)
+	}
 	if v.CreationTime != nil {
 		s.WriteTime(schemas.Model_CreationTime, *v.CreationTime)
 	}
@@ -32094,7 +37217,9 @@ func (v *Model) SerializeMembers(s smithy.ShapeSerializer) {
 		v.PrimaryContainer.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTagList(s, schemas.Model_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.Model_Tags, v.Tags)
+	}
 	if v.VpcConfig != nil {
 		s.WriteStruct(schemas.Model_VpcConfig)
 		v.VpcConfig.SerializeMembers(s)
@@ -32262,7 +37387,9 @@ func (v *ModelBiasAppSpecification) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ConfigUri != nil {
 		s.WriteString(schemas.ModelBiasAppSpecification_ConfigUri, *v.ConfigUri)
 	}
-	serializeMonitoringEnvironmentMap(s, schemas.ModelBiasAppSpecification_Environment, v.Environment)
+	if v.Environment != nil {
+		serializeMonitoringEnvironmentMap(s, schemas.ModelBiasAppSpecification_Environment, v.Environment)
+	}
 	if v.ImageUri != nil {
 		s.WriteString(schemas.ModelBiasAppSpecification_ImageUri, *v.ImageUri)
 	}
@@ -32498,7 +37625,9 @@ func (v *ModelCard) SerializeMembers(s smithy.ShapeSerializer) {
 		v.SecurityConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTagList(s, schemas.ModelCard_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.ModelCard_Tags, v.Tags)
+	}
 }
 func (v *ModelCard) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ModelCard, func(s *smithy.Schema) error {
@@ -33012,7 +38141,9 @@ func (v *ModelCompilationConfig) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Image != nil {
 		s.WriteString(schemas.ModelCompilationConfig_Image, *v.Image)
 	}
-	serializeOptimizationJobEnvironmentVariables(s, schemas.ModelCompilationConfig_OverrideEnvironment, v.OverrideEnvironment)
+	if v.OverrideEnvironment != nil {
+		serializeOptimizationJobEnvironmentVariables(s, schemas.ModelCompilationConfig_OverrideEnvironment, v.OverrideEnvironment)
+	}
 }
 func (v *ModelCompilationConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ModelCompilationConfig, func(s *smithy.Schema) error {
@@ -33053,7 +38184,9 @@ func (v *ModelConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CompilationJobName != nil {
 		s.WriteString(schemas.ModelConfiguration_CompilationJobName, *v.CompilationJobName)
 	}
-	serializeEnvironmentParameters(s, schemas.ModelConfiguration_EnvironmentParameters, v.EnvironmentParameters)
+	if v.EnvironmentParameters != nil {
+		serializeEnvironmentParameters(s, schemas.ModelConfiguration_EnvironmentParameters, v.EnvironmentParameters)
+	}
 	if v.InferenceSpecificationName != nil {
 		s.WriteString(schemas.ModelConfiguration_InferenceSpecificationName, *v.InferenceSpecificationName)
 	}
@@ -33218,7 +38351,9 @@ func (v *ModelDashboardModel) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ModelDashboardModel) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeModelDashboardEndpoints(s, schemas.ModelDashboardModel_Endpoints, v.Endpoints)
+	if v.Endpoints != nil {
+		serializeModelDashboardEndpoints(s, schemas.ModelDashboardModel_Endpoints, v.Endpoints)
+	}
 	if v.LastBatchTransformJob != nil {
 		s.WriteStruct(schemas.ModelDashboardModel_LastBatchTransformJob)
 		v.LastBatchTransformJob.SerializeMembers(s)
@@ -33234,7 +38369,9 @@ func (v *ModelDashboardModel) SerializeMembers(s smithy.ShapeSerializer) {
 		v.ModelCard.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeModelDashboardMonitoringSchedules(s, schemas.ModelDashboardModel_MonitoringSchedules, v.MonitoringSchedules)
+	if v.MonitoringSchedules != nil {
+		serializeModelDashboardMonitoringSchedules(s, schemas.ModelDashboardModel_MonitoringSchedules, v.MonitoringSchedules)
+	}
 }
 func (v *ModelDashboardModel) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ModelDashboardModel, func(s *smithy.Schema) error {
@@ -33346,7 +38483,9 @@ func (v *ModelDashboardModelCard) SerializeMembers(s smithy.ShapeSerializer) {
 		v.SecurityConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTagList(s, schemas.ModelDashboardModelCard_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.ModelDashboardModelCard_Tags, v.Tags)
+	}
 }
 func (v *ModelDashboardModelCard) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ModelDashboardModelCard, func(s *smithy.Schema) error {
@@ -33467,7 +38606,9 @@ func (v *ModelDashboardMonitoringSchedule) SerializeMembers(s smithy.ShapeSerial
 		v.LastMonitoringExecutionSummary.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeMonitoringAlertSummaryList(s, schemas.ModelDashboardMonitoringSchedule_MonitoringAlertSummaries, v.MonitoringAlertSummaries)
+	if v.MonitoringAlertSummaries != nil {
+		serializeMonitoringAlertSummaryList(s, schemas.ModelDashboardMonitoringSchedule_MonitoringAlertSummaries, v.MonitoringAlertSummaries)
+	}
 	if v.MonitoringScheduleArn != nil {
 		s.WriteString(schemas.ModelDashboardMonitoringSchedule_MonitoringScheduleArn, *v.MonitoringScheduleArn)
 	}
@@ -33760,7 +38901,9 @@ func (v *ModelExplainabilityAppSpecification) SerializeMembers(s smithy.ShapeSer
 	if v.ConfigUri != nil {
 		s.WriteString(schemas.ModelExplainabilityAppSpecification_ConfigUri, *v.ConfigUri)
 	}
-	serializeMonitoringEnvironmentMap(s, schemas.ModelExplainabilityAppSpecification_Environment, v.Environment)
+	if v.Environment != nil {
+		serializeMonitoringEnvironmentMap(s, schemas.ModelExplainabilityAppSpecification_Environment, v.Environment)
+	}
 	if v.ImageUri != nil {
 		s.WriteString(schemas.ModelExplainabilityAppSpecification_ImageUri, *v.ImageUri)
 	}
@@ -34114,7 +39257,9 @@ func (v *ModelMetadataSearchExpression) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ModelMetadataSearchExpression) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeModelMetadataFilters(s, schemas.ModelMetadataSearchExpression_Filters, v.Filters)
+	if v.Filters != nil {
+		serializeModelMetadataFilters(s, schemas.ModelMetadataSearchExpression_Filters, v.Filters)
+	}
 }
 func (v *ModelMetadataSearchExpression) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ModelMetadataSearchExpression, func(s *smithy.Schema) error {
@@ -34264,6 +39409,370 @@ func (v *ModelMetrics) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.ModelMetrics_ModelQuality:
 			v.ModelQuality = &ModelQuality{}
 			return v.ModelQuality.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Summary information about a model monitor configuration.
+type ModelMonitorConfigSummary struct {
+
+	// The date and time that the model monitor configuration was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The Amazon Resource Name (ARN) of the model monitor configuration.
+	//
+	// This member is required.
+	ModelMonitorConfigArn *string
+
+	// The name of the model monitor configuration.
+	//
+	// This member is required.
+	ModelMonitorConfigName *string
+
+	// The status of the model monitor configuration.
+	//
+	// This member is required.
+	Status ModelMonitorConfigStatus
+
+	// The target that the model monitor configuration is attached to.
+	//
+	// This member is required.
+	Target *ModelMonitorTarget
+
+	noSmithyDocumentSerde
+}
+
+func (v *ModelMonitorConfigSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModelMonitorConfigSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModelMonitorConfigSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.ModelMonitorConfigSummary_CreatedAt, *v.CreatedAt)
+	}
+	if v.ModelMonitorConfigArn != nil {
+		s.WriteString(schemas.ModelMonitorConfigSummary_ModelMonitorConfigArn, *v.ModelMonitorConfigArn)
+	}
+	if v.ModelMonitorConfigName != nil {
+		s.WriteString(schemas.ModelMonitorConfigSummary_ModelMonitorConfigName, *v.ModelMonitorConfigName)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ModelMonitorConfigSummary_Status, string(v.Status))
+	}
+	if v.Target != nil {
+		s.WriteStruct(schemas.ModelMonitorConfigSummary_Target)
+		v.Target.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ModelMonitorConfigSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModelMonitorConfigSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModelMonitorConfigSummary_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.ModelMonitorConfigSummary_CreatedAt, v.CreatedAt)
+		case schemas.ModelMonitorConfigSummary_ModelMonitorConfigArn:
+			v.ModelMonitorConfigArn = new(string)
+			return d.ReadString(schemas.ModelMonitorConfigSummary_ModelMonitorConfigArn, v.ModelMonitorConfigArn)
+		case schemas.ModelMonitorConfigSummary_ModelMonitorConfigName:
+			v.ModelMonitorConfigName = new(string)
+			return d.ReadString(schemas.ModelMonitorConfigSummary_ModelMonitorConfigName, v.ModelMonitorConfigName)
+		case schemas.ModelMonitorConfigSummary_Status:
+			var ev string
+			if err := d.ReadString(schemas.ModelMonitorConfigSummary_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = ModelMonitorConfigStatus(ev)
+			return nil
+		case schemas.ModelMonitorConfigSummary_Target:
+			v.Target = &ModelMonitorTarget{}
+			return v.Target.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Summary information about an execution of a model monitor configuration.
+type ModelMonitorExecutionSummary struct {
+
+	// The date and time that the execution was scheduled to run.
+	//
+	// This member is required.
+	ScheduledAt *time.Time
+
+	// The status of the execution.
+	//
+	// This member is required.
+	Status ModelMonitorExecutionStatus
+
+	// The date and time that the execution ended.
+	EndedAt *time.Time
+
+	// The reason that the execution produced no scored result. This field is absent
+	// when the execution produced a scored result.
+	ReasonCode ModelMonitorExecutionReasonCode
+
+	// The date and time that the execution started.
+	StartedAt *time.Time
+
+	// The number of traces that the execution sampled.
+	TracesSampled *int64
+
+	noSmithyDocumentSerde
+}
+
+func (v *ModelMonitorExecutionSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModelMonitorExecutionSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModelMonitorExecutionSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EndedAt != nil {
+		s.WriteTime(schemas.ModelMonitorExecutionSummary_EndedAt, *v.EndedAt)
+	}
+	if v.ReasonCode != "" {
+		s.WriteString(schemas.ModelMonitorExecutionSummary_ReasonCode, string(v.ReasonCode))
+	}
+	if v.ScheduledAt != nil {
+		s.WriteTime(schemas.ModelMonitorExecutionSummary_ScheduledAt, *v.ScheduledAt)
+	}
+	if v.StartedAt != nil {
+		s.WriteTime(schemas.ModelMonitorExecutionSummary_StartedAt, *v.StartedAt)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ModelMonitorExecutionSummary_Status, string(v.Status))
+	}
+	if v.TracesSampled != nil {
+		s.WriteInt64(schemas.ModelMonitorExecutionSummary_TracesSampled, *v.TracesSampled)
+	}
+}
+func (v *ModelMonitorExecutionSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModelMonitorExecutionSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModelMonitorExecutionSummary_EndedAt:
+			v.EndedAt = new(time.Time)
+			return d.ReadTime(schemas.ModelMonitorExecutionSummary_EndedAt, v.EndedAt)
+		case schemas.ModelMonitorExecutionSummary_ReasonCode:
+			var ev string
+			if err := d.ReadString(schemas.ModelMonitorExecutionSummary_ReasonCode, &ev); err != nil {
+				return err
+			}
+			v.ReasonCode = ModelMonitorExecutionReasonCode(ev)
+			return nil
+		case schemas.ModelMonitorExecutionSummary_ScheduledAt:
+			v.ScheduledAt = new(time.Time)
+			return d.ReadTime(schemas.ModelMonitorExecutionSummary_ScheduledAt, v.ScheduledAt)
+		case schemas.ModelMonitorExecutionSummary_StartedAt:
+			v.StartedAt = new(time.Time)
+			return d.ReadTime(schemas.ModelMonitorExecutionSummary_StartedAt, v.StartedAt)
+		case schemas.ModelMonitorExecutionSummary_Status:
+			var ev string
+			if err := d.ReadString(schemas.ModelMonitorExecutionSummary_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = ModelMonitorExecutionStatus(ev)
+			return nil
+		case schemas.ModelMonitorExecutionSummary_TracesSampled:
+			v.TracesSampled = new(int64)
+			return d.ReadInt64(schemas.ModelMonitorExecutionSummary_TracesSampled, v.TracesSampled)
+		}
+		return nil
+	})
+}
+
+// The settings that determine how many traces a model monitor configuration
+// samples.
+type ModelMonitorSampling struct {
+
+	// The percentage of traces to sample. Valid values are from 0.01 to 100.
+	//
+	// This member is required.
+	SamplingPercentage *float64
+
+	// The maximum number of records to sample. Valid values are from 1 to 5000.
+	MaxRecords *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *ModelMonitorSampling) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModelMonitorSampling)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModelMonitorSampling) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxRecords != nil {
+		s.WriteInt32(schemas.ModelMonitorSampling_MaxRecords, *v.MaxRecords)
+	}
+	if v.SamplingPercentage != nil {
+		s.WriteFloat64(schemas.ModelMonitorSampling_SamplingPercentage, *v.SamplingPercentage)
+	}
+}
+func (v *ModelMonitorSampling) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModelMonitorSampling, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModelMonitorSampling_MaxRecords:
+			v.MaxRecords = new(int32)
+			return d.ReadInt32(schemas.ModelMonitorSampling_MaxRecords, v.MaxRecords)
+		case schemas.ModelMonitorSampling_SamplingPercentage:
+			v.SamplingPercentage = new(float64)
+			return d.ReadFloat64(schemas.ModelMonitorSampling_SamplingPercentage, v.SamplingPercentage)
+		}
+		return nil
+	})
+}
+
+// The schedule on which a model monitor configuration runs.
+type ModelMonitorScheduleConfig struct {
+
+	// The schedule expression for the model monitor configuration.
+	//
+	// This member is required.
+	ScheduleExpression *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ModelMonitorScheduleConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModelMonitorScheduleConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModelMonitorScheduleConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ScheduleExpression != nil {
+		s.WriteString(schemas.ModelMonitorScheduleConfig_ScheduleExpression, *v.ScheduleExpression)
+	}
+}
+func (v *ModelMonitorScheduleConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModelMonitorScheduleConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModelMonitorScheduleConfig_ScheduleExpression:
+			v.ScheduleExpression = new(string)
+			return d.ReadString(schemas.ModelMonitorScheduleConfig_ScheduleExpression, v.ScheduleExpression)
+		}
+		return nil
+	})
+}
+
+// The invocation counts for one scorer in an execution.
+type ModelMonitorScorerStat struct {
+
+	// The Amazon Resource Name (ARN) of the evaluator.
+	EvaluatorArn *string
+
+	// The kind of failure, if the scorer's invocations failed.
+	FailureKind *string
+
+	// The number of scorer invocations that failed.
+	ScorerInvocationsFailed *int64
+
+	// The number of scorer invocations that ran.
+	ScorerInvocationsRun *int64
+
+	// The number of scorer invocations that succeeded.
+	ScorerInvocationsSucceeded *int64
+
+	noSmithyDocumentSerde
+}
+
+func (v *ModelMonitorScorerStat) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModelMonitorScorerStat)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModelMonitorScorerStat) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EvaluatorArn != nil {
+		s.WriteString(schemas.ModelMonitorScorerStat_EvaluatorArn, *v.EvaluatorArn)
+	}
+	if v.FailureKind != nil {
+		s.WriteString(schemas.ModelMonitorScorerStat_FailureKind, *v.FailureKind)
+	}
+	if v.ScorerInvocationsFailed != nil {
+		s.WriteInt64(schemas.ModelMonitorScorerStat_ScorerInvocationsFailed, *v.ScorerInvocationsFailed)
+	}
+	if v.ScorerInvocationsRun != nil {
+		s.WriteInt64(schemas.ModelMonitorScorerStat_ScorerInvocationsRun, *v.ScorerInvocationsRun)
+	}
+	if v.ScorerInvocationsSucceeded != nil {
+		s.WriteInt64(schemas.ModelMonitorScorerStat_ScorerInvocationsSucceeded, *v.ScorerInvocationsSucceeded)
+	}
+}
+func (v *ModelMonitorScorerStat) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModelMonitorScorerStat, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModelMonitorScorerStat_EvaluatorArn:
+			v.EvaluatorArn = new(string)
+			return d.ReadString(schemas.ModelMonitorScorerStat_EvaluatorArn, v.EvaluatorArn)
+		case schemas.ModelMonitorScorerStat_FailureKind:
+			v.FailureKind = new(string)
+			return d.ReadString(schemas.ModelMonitorScorerStat_FailureKind, v.FailureKind)
+		case schemas.ModelMonitorScorerStat_ScorerInvocationsFailed:
+			v.ScorerInvocationsFailed = new(int64)
+			return d.ReadInt64(schemas.ModelMonitorScorerStat_ScorerInvocationsFailed, v.ScorerInvocationsFailed)
+		case schemas.ModelMonitorScorerStat_ScorerInvocationsRun:
+			v.ScorerInvocationsRun = new(int64)
+			return d.ReadInt64(schemas.ModelMonitorScorerStat_ScorerInvocationsRun, v.ScorerInvocationsRun)
+		case schemas.ModelMonitorScorerStat_ScorerInvocationsSucceeded:
+			v.ScorerInvocationsSucceeded = new(int64)
+			return d.ReadInt64(schemas.ModelMonitorScorerStat_ScorerInvocationsSucceeded, v.ScorerInvocationsSucceeded)
+		}
+		return nil
+	})
+}
+
+// A monitored target: one SageMaker AI endpoint or Amazon Bedrock model.
+type ModelMonitorTarget struct {
+
+	// The name of the target: the endpoint name or the Amazon Bedrock model ID,
+	// depending on TargetType .
+	//
+	// This member is required.
+	TargetName *string
+
+	// The type of the target.
+	//
+	// This member is required.
+	TargetType ModelMonitorTargetType
+
+	noSmithyDocumentSerde
+}
+
+func (v *ModelMonitorTarget) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModelMonitorTarget)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModelMonitorTarget) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TargetName != nil {
+		s.WriteString(schemas.ModelMonitorTarget_TargetName, *v.TargetName)
+	}
+	if v.TargetType != "" {
+		s.WriteString(schemas.ModelMonitorTarget_TargetType, string(v.TargetType))
+	}
+}
+func (v *ModelMonitorTarget) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModelMonitorTarget, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModelMonitorTarget_TargetName:
+			v.TargetName = new(string)
+			return d.ReadString(schemas.ModelMonitorTarget_TargetName, v.TargetName)
+		case schemas.ModelMonitorTarget_TargetType:
+			var ev string
+			if err := d.ReadString(schemas.ModelMonitorTarget_TargetType, &ev); err != nil {
+				return err
+			}
+			v.TargetType = ModelMonitorTargetType(ev)
+			return nil
 		}
 		return nil
 	})
@@ -34436,7 +39945,9 @@ func (v *ModelPackage) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ModelPackage) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAdditionalInferenceSpecifications(s, schemas.ModelPackage_AdditionalInferenceSpecifications, v.AdditionalInferenceSpecifications)
+	if v.AdditionalInferenceSpecifications != nil {
+		serializeAdditionalInferenceSpecifications(s, schemas.ModelPackage_AdditionalInferenceSpecifications, v.AdditionalInferenceSpecifications)
+	}
 	if v.ApprovalDescription != nil {
 		s.WriteString(schemas.ModelPackage_ApprovalDescription, *v.ApprovalDescription)
 	}
@@ -34451,7 +39962,9 @@ func (v *ModelPackage) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreationTime != nil {
 		s.WriteTime(schemas.ModelPackage_CreationTime, *v.CreationTime)
 	}
-	serializeCustomerMetadataMap(s, schemas.ModelPackage_CustomerMetadataProperties, v.CustomerMetadataProperties)
+	if v.CustomerMetadataProperties != nil {
+		serializeCustomerMetadataMap(s, schemas.ModelPackage_CustomerMetadataProperties, v.CustomerMetadataProperties)
+	}
 	if v.Domain != nil {
 		s.WriteString(schemas.ModelPackage_Domain, *v.Domain)
 	}
@@ -34541,7 +40054,9 @@ func (v *ModelPackage) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SourceUri != nil {
 		s.WriteString(schemas.ModelPackage_SourceUri, *v.SourceUri)
 	}
-	serializeTagList(s, schemas.ModelPackage_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.ModelPackage_Tags, v.Tags)
+	}
 	if v.Task != nil {
 		s.WriteString(schemas.ModelPackage_Task, *v.Task)
 	}
@@ -34794,7 +40309,9 @@ func (v *ModelPackageContainerDefinition) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ModelPackageContainerDefinition) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAdditionalModelDataSources(s, schemas.ModelPackageContainerDefinition_AdditionalModelDataSources, v.AdditionalModelDataSources)
+	if v.AdditionalModelDataSources != nil {
+		serializeAdditionalModelDataSources(s, schemas.ModelPackageContainerDefinition_AdditionalModelDataSources, v.AdditionalModelDataSources)
+	}
 	if v.AdditionalS3DataSource != nil {
 		s.WriteStruct(schemas.ModelPackageContainerDefinition_AdditionalS3DataSource)
 		v.AdditionalS3DataSource.SerializeMembers(s)
@@ -34808,7 +40325,9 @@ func (v *ModelPackageContainerDefinition) SerializeMembers(s smithy.ShapeSeriali
 	if v.ContainerHostname != nil {
 		s.WriteString(schemas.ModelPackageContainerDefinition_ContainerHostname, *v.ContainerHostname)
 	}
-	serializeEnvironmentMap(s, schemas.ModelPackageContainerDefinition_Environment, v.Environment)
+	if v.Environment != nil {
+		serializeEnvironmentMap(s, schemas.ModelPackageContainerDefinition_Environment, v.Environment)
+	}
 	if v.Framework != nil {
 		s.WriteString(schemas.ModelPackageContainerDefinition_Framework, *v.Framework)
 	}
@@ -34970,7 +40489,9 @@ func (v *ModelPackageGroup) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ModelPackageGroupStatus != "" {
 		s.WriteString(schemas.ModelPackageGroup_ModelPackageGroupStatus, string(v.ModelPackageGroupStatus))
 	}
-	serializeTagList(s, schemas.ModelPackageGroup_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.ModelPackageGroup_Tags, v.Tags)
+	}
 }
 func (v *ModelPackageGroup) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ModelPackageGroup, func(s *smithy.Schema) error {
@@ -35215,8 +40736,12 @@ func (v *ModelPackageStatusDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ModelPackageStatusDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeModelPackageStatusItemList(s, schemas.ModelPackageStatusDetails_ImageScanStatuses, v.ImageScanStatuses)
-	serializeModelPackageStatusItemList(s, schemas.ModelPackageStatusDetails_ValidationStatuses, v.ValidationStatuses)
+	if v.ImageScanStatuses != nil {
+		serializeModelPackageStatusItemList(s, schemas.ModelPackageStatusDetails_ImageScanStatuses, v.ImageScanStatuses)
+	}
+	if v.ValidationStatuses != nil {
+		serializeModelPackageStatusItemList(s, schemas.ModelPackageStatusDetails_ValidationStatuses, v.ValidationStatuses)
+	}
 }
 func (v *ModelPackageStatusDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ModelPackageStatusDetails, func(s *smithy.Schema) error {
@@ -35502,7 +41027,9 @@ func (v *ModelPackageValidationSpecification) Serialize(s smithy.ShapeSerializer
 }
 
 func (v *ModelPackageValidationSpecification) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeModelPackageValidationProfiles(s, schemas.ModelPackageValidationSpecification_ValidationProfiles, v.ValidationProfiles)
+	if v.ValidationProfiles != nil {
+		serializeModelPackageValidationProfiles(s, schemas.ModelPackageValidationSpecification_ValidationProfiles, v.ValidationProfiles)
+	}
 	if v.ValidationRole != nil {
 		s.WriteString(schemas.ModelPackageValidationSpecification_ValidationRole, *v.ValidationRole)
 	}
@@ -35604,9 +41131,15 @@ func (v *ModelQualityAppSpecification) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ModelQualityAppSpecification) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeMonitoringContainerArguments(s, schemas.ModelQualityAppSpecification_ContainerArguments, v.ContainerArguments)
-	serializeContainerEntrypoint(s, schemas.ModelQualityAppSpecification_ContainerEntrypoint, v.ContainerEntrypoint)
-	serializeMonitoringEnvironmentMap(s, schemas.ModelQualityAppSpecification_Environment, v.Environment)
+	if v.ContainerArguments != nil {
+		serializeMonitoringContainerArguments(s, schemas.ModelQualityAppSpecification_ContainerArguments, v.ContainerArguments)
+	}
+	if v.ContainerEntrypoint != nil {
+		serializeContainerEntrypoint(s, schemas.ModelQualityAppSpecification_ContainerEntrypoint, v.ContainerEntrypoint)
+	}
+	if v.Environment != nil {
+		serializeMonitoringEnvironmentMap(s, schemas.ModelQualityAppSpecification_Environment, v.Environment)
+	}
 	if v.ImageUri != nil {
 		s.WriteString(schemas.ModelQualityAppSpecification_ImageUri, *v.ImageUri)
 	}
@@ -35776,7 +41309,9 @@ func (v *ModelQuantizationConfig) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Image != nil {
 		s.WriteString(schemas.ModelQuantizationConfig_Image, *v.Image)
 	}
-	serializeOptimizationJobEnvironmentVariables(s, schemas.ModelQuantizationConfig_OverrideEnvironment, v.OverrideEnvironment)
+	if v.OverrideEnvironment != nil {
+		serializeOptimizationJobEnvironmentVariables(s, schemas.ModelQuantizationConfig_OverrideEnvironment, v.OverrideEnvironment)
+	}
 }
 func (v *ModelQuantizationConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ModelQuantizationConfig, func(s *smithy.Schema) error {
@@ -35863,7 +41398,9 @@ func (v *ModelShardingConfig) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Image != nil {
 		s.WriteString(schemas.ModelShardingConfig_Image, *v.Image)
 	}
-	serializeOptimizationJobEnvironmentVariables(s, schemas.ModelShardingConfig_OverrideEnvironment, v.OverrideEnvironment)
+	if v.OverrideEnvironment != nil {
+		serializeOptimizationJobEnvironmentVariables(s, schemas.ModelShardingConfig_OverrideEnvironment, v.OverrideEnvironment)
+	}
 }
 func (v *ModelShardingConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ModelShardingConfig, func(s *smithy.Schema) error {
@@ -36454,8 +41991,12 @@ func (v *MonitoringAppSpecification) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *MonitoringAppSpecification) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeMonitoringContainerArguments(s, schemas.MonitoringAppSpecification_ContainerArguments, v.ContainerArguments)
-	serializeContainerEntrypoint(s, schemas.MonitoringAppSpecification_ContainerEntrypoint, v.ContainerEntrypoint)
+	if v.ContainerArguments != nil {
+		serializeMonitoringContainerArguments(s, schemas.MonitoringAppSpecification_ContainerArguments, v.ContainerArguments)
+	}
+	if v.ContainerEntrypoint != nil {
+		serializeContainerEntrypoint(s, schemas.MonitoringAppSpecification_ContainerEntrypoint, v.ContainerEntrypoint)
+	}
 	if v.ImageUri != nil {
 		s.WriteString(schemas.MonitoringAppSpecification_ImageUri, *v.ImageUri)
 	}
@@ -36999,13 +42540,17 @@ func (v *MonitoringJobDefinition) SerializeMembers(s smithy.ShapeSerializer) {
 		v.BaselineConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeMonitoringEnvironmentMap(s, schemas.MonitoringJobDefinition_Environment, v.Environment)
+	if v.Environment != nil {
+		serializeMonitoringEnvironmentMap(s, schemas.MonitoringJobDefinition_Environment, v.Environment)
+	}
 	if v.MonitoringAppSpecification != nil {
 		s.WriteStruct(schemas.MonitoringJobDefinition_MonitoringAppSpecification)
 		v.MonitoringAppSpecification.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeMonitoringInputs(s, schemas.MonitoringJobDefinition_MonitoringInputs, v.MonitoringInputs)
+	if v.MonitoringInputs != nil {
+		serializeMonitoringInputs(s, schemas.MonitoringJobDefinition_MonitoringInputs, v.MonitoringInputs)
+	}
 	if v.MonitoringOutputConfig != nil {
 		s.WriteStruct(schemas.MonitoringJobDefinition_MonitoringOutputConfig)
 		v.MonitoringOutputConfig.SerializeMembers(s)
@@ -37279,7 +42824,9 @@ func (v *MonitoringOutputConfig) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.KmsKeyId != nil {
 		s.WriteString(schemas.MonitoringOutputConfig_KmsKeyId, *v.KmsKeyId)
 	}
-	serializeMonitoringOutputs(s, schemas.MonitoringOutputConfig_MonitoringOutputs, v.MonitoringOutputs)
+	if v.MonitoringOutputs != nil {
+		serializeMonitoringOutputs(s, schemas.MonitoringOutputConfig_MonitoringOutputs, v.MonitoringOutputs)
+	}
 }
 func (v *MonitoringOutputConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.MonitoringOutputConfig, func(s *smithy.Schema) error {
@@ -37506,7 +43053,9 @@ func (v *MonitoringSchedule) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.MonitoringType != "" {
 		s.WriteString(schemas.MonitoringSchedule_MonitoringType, string(v.MonitoringType))
 	}
-	serializeTagList(s, schemas.MonitoringSchedule_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.MonitoringSchedule_Tags, v.Tags)
+	}
 }
 func (v *MonitoringSchedule) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.MonitoringSchedule, func(s *smithy.Schema) error {
@@ -37734,6 +43283,51 @@ func (v *MonitoringScheduleSummary) Deserialize(d smithy.ShapeDeserializer) erro
 	})
 }
 
+// The source that a model monitor configuration monitors. Specify exactly one
+// member.
+//
+// The following types satisfy this interface:
+//
+//	MonitoringSourceMemberBedrockModel
+//	MonitoringSourceMemberSageMakerEndpoint
+type MonitoringSource interface {
+	isMonitoringSource()
+}
+
+// An Amazon Bedrock model to monitor.
+type MonitoringSourceMemberBedrockModel struct {
+	Value BedrockModelSource
+
+	noSmithyDocumentSerde
+}
+
+func (*MonitoringSourceMemberBedrockModel) isMonitoringSource() {}
+func (v *MonitoringSourceMemberBedrockModel) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MonitoringSource_BedrockModel)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *MonitoringSourceMemberBedrockModel) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A SageMaker AI endpoint to monitor.
+type MonitoringSourceMemberSageMakerEndpoint struct {
+	Value SageMakerEndpointSource
+
+	noSmithyDocumentSerde
+}
+
+func (*MonitoringSourceMemberSageMakerEndpoint) isMonitoringSource() {}
+func (v *MonitoringSourceMemberSageMakerEndpoint) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MonitoringSource_SageMakerEndpoint)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *MonitoringSourceMemberSageMakerEndpoint) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
 // The statistics resource for a monitoring job.
 type MonitoringStatisticsResource struct {
 
@@ -37803,6 +43397,154 @@ func (v *MonitoringStoppingCondition) Deserialize(d smithy.ShapeDeserializer) er
 	})
 }
 
+// Describes why a node, identified by its NodeLogicalId , could not be moved in a
+// MoveClusterNodes request. Contains the NodeLogicalId , an error code, and an
+// error message.
+type MoveClusterNodeLogicalIdsError struct {
+
+	// The error code associated with the error encountered when moving the node. The
+	// error code is one of the following values:
+	//
+	//   - NodeIdNotFound : The node does not exist in the source instance group.
+	//
+	//   - InvalidNodeStatus : The node is not in a state that allows the move. For
+	//   example, the node is not Running , is not in a subnet of the target instance
+	//   group, or has an attached Amazon EBS volume that you must detach first.
+	//
+	//   - NodeIdInUse : Another operation is already in progress for this node. Wait
+	//   for the operation to complete before retrying.
+	//
+	//   - NodeInstanceTypeMismatch : The target instance group does not support the
+	//   node's instance type.
+	//
+	// This member is required.
+	Code MoveClusterNodesErrorCode
+
+	// A human-readable message describing the error encountered when moving the node.
+	//
+	// This member is required.
+	Message *string
+
+	// The NodeLogicalId of the node that could not be moved.
+	//
+	// This member is required.
+	NodeLogicalId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *MoveClusterNodeLogicalIdsError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MoveClusterNodeLogicalIdsError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MoveClusterNodeLogicalIdsError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != "" {
+		s.WriteString(schemas.MoveClusterNodeLogicalIdsError_Code, string(v.Code))
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.MoveClusterNodeLogicalIdsError_Message, *v.Message)
+	}
+	if v.NodeLogicalId != nil {
+		s.WriteString(schemas.MoveClusterNodeLogicalIdsError_NodeLogicalId, *v.NodeLogicalId)
+	}
+}
+func (v *MoveClusterNodeLogicalIdsError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MoveClusterNodeLogicalIdsError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MoveClusterNodeLogicalIdsError_Code:
+			var ev string
+			if err := d.ReadString(schemas.MoveClusterNodeLogicalIdsError_Code, &ev); err != nil {
+				return err
+			}
+			v.Code = MoveClusterNodesErrorCode(ev)
+			return nil
+		case schemas.MoveClusterNodeLogicalIdsError_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.MoveClusterNodeLogicalIdsError_Message, v.Message)
+		case schemas.MoveClusterNodeLogicalIdsError_NodeLogicalId:
+			v.NodeLogicalId = new(string)
+			return d.ReadString(schemas.MoveClusterNodeLogicalIdsError_NodeLogicalId, v.NodeLogicalId)
+		}
+		return nil
+	})
+}
+
+// Describes why a node, identified by its instance ID, could not be moved in a
+// MoveClusterNodes request. Contains the instance ID, an error code, and an error
+// message.
+type MoveClusterNodesError struct {
+
+	// The error code associated with the error encountered when moving the node. The
+	// error code is one of the following values:
+	//
+	//   - NodeIdNotFound : The node does not exist in the source instance group.
+	//
+	//   - InvalidNodeStatus : The node is not in a state that allows the move. For
+	//   example, the node is not Running , is not in a subnet of the target instance
+	//   group, or has an attached Amazon EBS volume that you must detach first.
+	//
+	//   - NodeIdInUse : Another operation is already in progress for this node. Wait
+	//   for the operation to complete before retrying.
+	//
+	//   - NodeInstanceTypeMismatch : The target instance group does not support the
+	//   node's instance type.
+	//
+	// This member is required.
+	Code MoveClusterNodesErrorCode
+
+	// A human-readable message describing the error encountered when moving the node.
+	//
+	// This member is required.
+	Message *string
+
+	// The instance ID of the node that could not be moved.
+	//
+	// This member is required.
+	NodeId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *MoveClusterNodesError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MoveClusterNodesError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MoveClusterNodesError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != "" {
+		s.WriteString(schemas.MoveClusterNodesError_Code, string(v.Code))
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.MoveClusterNodesError_Message, *v.Message)
+	}
+	if v.NodeId != nil {
+		s.WriteString(schemas.MoveClusterNodesError_NodeId, *v.NodeId)
+	}
+}
+func (v *MoveClusterNodesError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MoveClusterNodesError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MoveClusterNodesError_Code:
+			var ev string
+			if err := d.ReadString(schemas.MoveClusterNodesError_Code, &ev); err != nil {
+				return err
+			}
+			v.Code = MoveClusterNodesErrorCode(ev)
+			return nil
+		case schemas.MoveClusterNodesError_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.MoveClusterNodesError_Message, v.Message)
+		case schemas.MoveClusterNodesError_NodeId:
+			v.NodeId = new(string)
+			return d.ReadString(schemas.MoveClusterNodesError_NodeId, v.NodeId)
+		}
+		return nil
+	})
+}
+
 // Specifies additional configuration for hosting multi-model endpoints.
 type MultiModelConfig struct {
 
@@ -37843,6 +43585,67 @@ func (v *MultiModelConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The configuration for NVIDIA Collective Communications Library (NCCL) metrics,
+// such as the duration and bus bandwidth of NCCL operations.
+//
+// For NCCL metrics, the training container must have NCCL 2.28 or later and glibc
+// 2.34 or later. The training code must not set NCCL_PROFILER_PLUGIN . SageMaker
+// can't check these requirements before the training job starts. If the container
+// doesn't meet them, the training job runs without NCCL metrics.
+//
+// SageMaker rejects the configuration if the job's Environment sets any of the
+// following variables, because only one NCCL profiler plugin can be active per
+// process:
+//
+//   - NCCL_PROFILER_PLUGIN
+//
+//   - NCCL_INSPECTOR_ENABLE
+//
+//   - NCCL_INSPECTOR_PROM_DUMP
+//
+//   - NCCL_INSPECTOR_DUMP_THREAD_INTERVAL_MICROSECONDS
+//
+//   - NCCL_INSPECTOR_DUMP_DIR
+type NcclMetrics struct {
+
+	// Whether to collect NCCL metrics. Valid values:
+	//
+	//   - DISABLED : Don't collect NCCL metrics.
+	//
+	//   - ENABLED : Collect NCCL metrics.
+	//
+	// This member is required.
+	MetricLevel NcclMetricLevel
+
+	noSmithyDocumentSerde
+}
+
+func (v *NcclMetrics) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NcclMetrics)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NcclMetrics) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MetricLevel != "" {
+		s.WriteString(schemas.NcclMetrics_MetricLevel, string(v.MetricLevel))
+	}
+}
+func (v *NcclMetrics) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NcclMetrics, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NcclMetrics_MetricLevel:
+			var ev string
+			if err := d.ReadString(schemas.NcclMetrics_MetricLevel, &ev); err != nil {
+				return err
+			}
+			v.MetricLevel = NcclMetricLevel(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // The [VpcConfig] configuration object that specifies the VPC that you want the compilation
 // jobs to connect to. For more information on controlling access to your Amazon S3
 // buckets used for compilation job, see [Give Amazon SageMaker AI Compilation Jobs Access to Resources in Your Amazon VPC].
@@ -37873,8 +43676,12 @@ func (v *NeoVpcConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *NeoVpcConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeNeoVpcSecurityGroupIds(s, schemas.NeoVpcConfig_SecurityGroupIds, v.SecurityGroupIds)
-	serializeNeoVpcSubnets(s, schemas.NeoVpcConfig_Subnets, v.Subnets)
+	if v.SecurityGroupIds != nil {
+		serializeNeoVpcSecurityGroupIds(s, schemas.NeoVpcConfig_SecurityGroupIds, v.SecurityGroupIds)
+	}
+	if v.Subnets != nil {
+		serializeNeoVpcSubnets(s, schemas.NeoVpcConfig_Subnets, v.Subnets)
+	}
 }
 func (v *NeoVpcConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.NeoVpcConfig, func(s *smithy.Schema) error {
@@ -37928,7 +43735,9 @@ func (v *NestedFilters) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *NestedFilters) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeFilterList(s, schemas.NestedFilters_Filters, v.Filters)
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.NestedFilters_Filters, v.Filters)
+	}
 	if v.NestedPropertyName != nil {
 		s.WriteString(schemas.NestedFilters_NestedPropertyName, *v.NestedPropertyName)
 	}
@@ -38006,6 +43815,47 @@ func (v *NetworkConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The configuration for Elastic Fabric Adapter (EFA) network metrics.
+type NetworkMetrics struct {
+
+	// Whether to collect EFA network metrics. Valid values:
+	//
+	//   - DISABLED : Don't collect EFA network metrics.
+	//
+	//   - ENABLED : Collect EFA network metrics.
+	//
+	// This member is required.
+	MetricLevel NetworkMetricLevel
+
+	noSmithyDocumentSerde
+}
+
+func (v *NetworkMetrics) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NetworkMetrics)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NetworkMetrics) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MetricLevel != "" {
+		s.WriteString(schemas.NetworkMetrics_MetricLevel, string(v.MetricLevel))
+	}
+}
+func (v *NetworkMetrics) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NetworkMetrics, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NetworkMetrics_MetricLevel:
+			var ev string
+			if err := d.ReadString(schemas.NetworkMetrics_MetricLevel, &ev); err != nil {
+				return err
+			}
+			v.MetricLevel = NetworkMetricLevel(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Information about a node that was successfully added to the cluster.
 type NodeAdditionResult struct {
 
@@ -38043,11 +43893,15 @@ func (v *NodeAdditionResult) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *NodeAdditionResult) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeClusterAvailabilityZones(s, schemas.NodeAdditionResult_AvailabilityZones, v.AvailabilityZones)
+	if v.AvailabilityZones != nil {
+		serializeClusterAvailabilityZones(s, schemas.NodeAdditionResult_AvailabilityZones, v.AvailabilityZones)
+	}
 	if v.InstanceGroupName != nil {
 		s.WriteString(schemas.NodeAdditionResult_InstanceGroupName, *v.InstanceGroupName)
 	}
-	serializeClusterInstanceTypes(s, schemas.NodeAdditionResult_InstanceTypes, v.InstanceTypes)
+	if v.InstanceTypes != nil {
+		serializeClusterInstanceTypes(s, schemas.NodeAdditionResult_InstanceTypes, v.InstanceTypes)
+	}
 	if v.NodeLogicalId != nil {
 		s.WriteString(schemas.NodeAdditionResult_NodeLogicalId, *v.NodeLogicalId)
 	}
@@ -38258,7 +44112,9 @@ func (v *NotebookInstanceSummary) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *NotebookInstanceSummary) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAdditionalCodeRepositoryNamesOrUrls(s, schemas.NotebookInstanceSummary_AdditionalCodeRepositories, v.AdditionalCodeRepositories)
+	if v.AdditionalCodeRepositories != nil {
+		serializeAdditionalCodeRepositoryNamesOrUrls(s, schemas.NotebookInstanceSummary_AdditionalCodeRepositories, v.AdditionalCodeRepositories)
+	}
 	if v.CreationTime != nil {
 		s.WriteTime(schemas.NotebookInstanceSummary_CreationTime, *v.CreationTime)
 	}
@@ -38622,7 +44478,9 @@ func (v *OidcConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *OidcConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAuthenticationRequestExtraParams(s, schemas.OidcConfig_AuthenticationRequestExtraParams, v.AuthenticationRequestExtraParams)
+	if v.AuthenticationRequestExtraParams != nil {
+		serializeAuthenticationRequestExtraParams(s, schemas.OidcConfig_AuthenticationRequestExtraParams, v.AuthenticationRequestExtraParams)
+	}
 	if v.AuthorizationEndpoint != nil {
 		s.WriteString(schemas.OidcConfig_AuthorizationEndpoint, *v.AuthorizationEndpoint)
 	}
@@ -38731,7 +44589,9 @@ func (v *OidcConfigForResponse) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *OidcConfigForResponse) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAuthenticationRequestExtraParams(s, schemas.OidcConfigForResponse_AuthenticationRequestExtraParams, v.AuthenticationRequestExtraParams)
+	if v.AuthenticationRequestExtraParams != nil {
+		serializeAuthenticationRequestExtraParams(s, schemas.OidcConfigForResponse_AuthenticationRequestExtraParams, v.AuthenticationRequestExtraParams)
+	}
 	if v.AuthorizationEndpoint != nil {
 		s.WriteString(schemas.OidcConfigForResponse_AuthorizationEndpoint, *v.AuthorizationEndpoint)
 	}
@@ -38812,7 +44672,9 @@ func (v *OidcMemberDefinition) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *OidcMemberDefinition) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeGroups(s, schemas.OidcMemberDefinition_Groups, v.Groups)
+	if v.Groups != nil {
+		serializeGroups(s, schemas.OidcMemberDefinition_Groups, v.Groups)
+	}
 }
 func (v *OidcMemberDefinition) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.OidcMemberDefinition, func(s *smithy.Schema) error {
@@ -39346,7 +45208,9 @@ func (v *OptimizationJobSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.OptimizationStartTime != nil {
 		s.WriteTime(schemas.OptimizationJobSummary_OptimizationStartTime, *v.OptimizationStartTime)
 	}
-	serializeOptimizationTypes(s, schemas.OptimizationJobSummary_OptimizationTypes, v.OptimizationTypes)
+	if v.OptimizationTypes != nil {
+		serializeOptimizationTypes(s, schemas.OptimizationJobSummary_OptimizationTypes, v.OptimizationTypes)
+	}
 }
 func (v *OptimizationJobSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.OptimizationJobSummary, func(s *smithy.Schema) error {
@@ -39523,8 +45387,12 @@ func (v *OptimizationVpcConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *OptimizationVpcConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeOptimizationVpcSecurityGroupIds(s, schemas.OptimizationVpcConfig_SecurityGroupIds, v.SecurityGroupIds)
-	serializeOptimizationVpcSubnets(s, schemas.OptimizationVpcConfig_Subnets, v.Subnets)
+	if v.SecurityGroupIds != nil {
+		serializeOptimizationVpcSecurityGroupIds(s, schemas.OptimizationVpcConfig_SecurityGroupIds, v.SecurityGroupIds)
+	}
+	if v.Subnets != nil {
+		serializeOptimizationVpcSubnets(s, schemas.OptimizationVpcConfig_Subnets, v.Subnets)
+	}
 }
 func (v *OptimizationVpcConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.OptimizationVpcConfig, func(s *smithy.Schema) error {
@@ -40131,10 +45999,18 @@ func (v *ParameterRanges) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ParameterRanges) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAutoParameters(s, schemas.ParameterRanges_AutoParameters, v.AutoParameters)
-	serializeCategoricalParameterRanges(s, schemas.ParameterRanges_CategoricalParameterRanges, v.CategoricalParameterRanges)
-	serializeContinuousParameterRanges(s, schemas.ParameterRanges_ContinuousParameterRanges, v.ContinuousParameterRanges)
-	serializeIntegerParameterRanges(s, schemas.ParameterRanges_IntegerParameterRanges, v.IntegerParameterRanges)
+	if v.AutoParameters != nil {
+		serializeAutoParameters(s, schemas.ParameterRanges_AutoParameters, v.AutoParameters)
+	}
+	if v.CategoricalParameterRanges != nil {
+		serializeCategoricalParameterRanges(s, schemas.ParameterRanges_CategoricalParameterRanges, v.CategoricalParameterRanges)
+	}
+	if v.ContinuousParameterRanges != nil {
+		serializeContinuousParameterRanges(s, schemas.ParameterRanges_ContinuousParameterRanges, v.ContinuousParameterRanges)
+	}
+	if v.IntegerParameterRanges != nil {
+		serializeIntegerParameterRanges(s, schemas.ParameterRanges_IntegerParameterRanges, v.IntegerParameterRanges)
+	}
 }
 func (v *ParameterRanges) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ParameterRanges, func(s *smithy.Schema) error {
@@ -40244,6 +46120,11 @@ type PartnerAppConfig struct {
 	// All groups specified in RoleGroupAssignments must match patterns in this list.
 	AssignedGroupPatterns []string
 
+	// The Amazon EventBridge event bus that the SageMaker Partner AI App publishes
+	// alert events to. Supported only for Comet apps. If you don't specify this
+	// parameter, the app publishes to the default event bus in your account.
+	EventBridgeConfiguration *PartnerAppEventBridgeConfiguration
+
 	// A map of in-app roles to Amazon Web Services IAM Identity Center group
 	// patterns. Groups assigned to specific roles receive those permissions, while
 	// groups in AssignedGroupPatterns but not in this map receive default in-app role
@@ -40262,10 +46143,23 @@ func (v *PartnerAppConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *PartnerAppConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializePartnerAppAdminUserList(s, schemas.PartnerAppConfig_AdminUsers, v.AdminUsers)
-	serializePartnerAppArguments(s, schemas.PartnerAppConfig_Arguments, v.Arguments)
-	serializeAssignedGroupPatternsList(s, schemas.PartnerAppConfig_AssignedGroupPatterns, v.AssignedGroupPatterns)
-	serializeRoleGroupAssignmentsList(s, schemas.PartnerAppConfig_RoleGroupAssignments, v.RoleGroupAssignments)
+	if v.AdminUsers != nil {
+		serializePartnerAppAdminUserList(s, schemas.PartnerAppConfig_AdminUsers, v.AdminUsers)
+	}
+	if v.Arguments != nil {
+		serializePartnerAppArguments(s, schemas.PartnerAppConfig_Arguments, v.Arguments)
+	}
+	if v.AssignedGroupPatterns != nil {
+		serializeAssignedGroupPatternsList(s, schemas.PartnerAppConfig_AssignedGroupPatterns, v.AssignedGroupPatterns)
+	}
+	if v.EventBridgeConfiguration != nil {
+		s.WriteStruct(schemas.PartnerAppConfig_EventBridgeConfiguration)
+		v.EventBridgeConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RoleGroupAssignments != nil {
+		serializeRoleGroupAssignmentsList(s, schemas.PartnerAppConfig_RoleGroupAssignments, v.RoleGroupAssignments)
+	}
 }
 func (v *PartnerAppConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.PartnerAppConfig, func(s *smithy.Schema) error {
@@ -40276,8 +46170,48 @@ func (v *PartnerAppConfig) Deserialize(d smithy.ShapeDeserializer) error {
 			return deserializePartnerAppArguments(d, schemas.PartnerAppConfig_Arguments, &v.Arguments)
 		case schemas.PartnerAppConfig_AssignedGroupPatterns:
 			return deserializeAssignedGroupPatternsList(d, schemas.PartnerAppConfig_AssignedGroupPatterns, &v.AssignedGroupPatterns)
+		case schemas.PartnerAppConfig_EventBridgeConfiguration:
+			v.EventBridgeConfiguration = &PartnerAppEventBridgeConfiguration{}
+			return v.EventBridgeConfiguration.Deserialize(d)
 		case schemas.PartnerAppConfig_RoleGroupAssignments:
 			return deserializeRoleGroupAssignmentsList(d, schemas.PartnerAppConfig_RoleGroupAssignments, &v.RoleGroupAssignments)
+		}
+		return nil
+	})
+}
+
+// Specifies the Amazon EventBridge event bus that a SageMaker Partner AI App
+// publishes alert events to.
+type PartnerAppEventBridgeConfiguration struct {
+
+	// The name of an event bus in the same Amazon Web Services account and Region as
+	// the SageMaker Partner AI App. Specify the name, not the ARN. SageMaker doesn't
+	// check that the event bus exists, so create the event bus and allow the app's
+	// execution role to call events:PutEvents on it before you specify it.
+	//
+	// This member is required.
+	EventBusName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PartnerAppEventBridgeConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PartnerAppEventBridgeConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PartnerAppEventBridgeConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EventBusName != nil {
+		s.WriteString(schemas.PartnerAppEventBridgeConfiguration_EventBusName, *v.EventBusName)
+	}
+}
+func (v *PartnerAppEventBridgeConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PartnerAppEventBridgeConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PartnerAppEventBridgeConfiguration_EventBusName:
+			v.EventBusName = new(string)
+			return d.ReadString(schemas.PartnerAppEventBridgeConfiguration_EventBusName, v.EventBusName)
 		}
 		return nil
 	})
@@ -40432,8 +46366,12 @@ func (v *PendingDeploymentSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.EndpointConfigName != nil {
 		s.WriteString(schemas.PendingDeploymentSummary_EndpointConfigName, *v.EndpointConfigName)
 	}
-	serializePendingProductionVariantSummaryList(s, schemas.PendingDeploymentSummary_ProductionVariants, v.ProductionVariants)
-	serializePendingProductionVariantSummaryList(s, schemas.PendingDeploymentSummary_ShadowProductionVariants, v.ShadowProductionVariants)
+	if v.ProductionVariants != nil {
+		serializePendingProductionVariantSummaryList(s, schemas.PendingDeploymentSummary_ProductionVariants, v.ProductionVariants)
+	}
+	if v.ShadowProductionVariants != nil {
+		serializePendingProductionVariantSummaryList(s, schemas.PendingDeploymentSummary_ShadowProductionVariants, v.ShadowProductionVariants)
+	}
 	if v.StartTime != nil {
 		s.WriteTime(schemas.PendingDeploymentSummary_StartTime, *v.StartTime)
 	}
@@ -40468,6 +46406,12 @@ type PendingProductionVariantSummary struct {
 	//
 	// This member is required.
 	VariantName *string
+
+	// The accelerator partition layout that SageMaker is applying to this production
+	// variant. On NVIDIA GPUs, the profiles are Multi-Instance GPU (MIG) profiles.
+	// SageMaker returns the accelerator partition layout as you provided it in the
+	// pending deployment configuration, without normalization.
+	AcceleratorPartitionLayouts []AcceleratorPartitionLayout
 
 	// This parameter is no longer supported. Elastic Inference (EI) is no longer
 	// available.
@@ -40537,6 +46481,9 @@ func (v *PendingProductionVariantSummary) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *PendingProductionVariantSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AcceleratorPartitionLayouts != nil {
+		serializeAcceleratorPartitionLayouts(s, schemas.PendingProductionVariantSummary_AcceleratorPartitionLayouts, v.AcceleratorPartitionLayouts)
+	}
 	if v.AcceleratorType != "" {
 		s.WriteString(schemas.PendingProductionVariantSummary_AcceleratorType, string(v.AcceleratorType))
 	}
@@ -40551,7 +46498,9 @@ func (v *PendingProductionVariantSummary) SerializeMembers(s smithy.ShapeSeriali
 	if v.CurrentWeight != nil {
 		s.WriteFloat32(schemas.PendingProductionVariantSummary_CurrentWeight, *v.CurrentWeight)
 	}
-	serializeDeployedImages(s, schemas.PendingProductionVariantSummary_DeployedImages, v.DeployedImages)
+	if v.DeployedImages != nil {
+		serializeDeployedImages(s, schemas.PendingProductionVariantSummary_DeployedImages, v.DeployedImages)
+	}
 	if v.DesiredInstanceCount != nil {
 		s.WriteInt32(schemas.PendingProductionVariantSummary_DesiredInstanceCount, *v.DesiredInstanceCount)
 	}
@@ -40563,7 +46512,9 @@ func (v *PendingProductionVariantSummary) SerializeMembers(s smithy.ShapeSeriali
 	if v.DesiredWeight != nil {
 		s.WriteFloat32(schemas.PendingProductionVariantSummary_DesiredWeight, *v.DesiredWeight)
 	}
-	serializeInstancePoolSummaryList(s, schemas.PendingProductionVariantSummary_InstancePools, v.InstancePools)
+	if v.InstancePools != nil {
+		serializeInstancePoolSummaryList(s, schemas.PendingProductionVariantSummary_InstancePools, v.InstancePools)
+	}
 	if v.InstanceType != "" {
 		s.WriteString(schemas.PendingProductionVariantSummary_InstanceType, string(v.InstanceType))
 	}
@@ -40580,11 +46531,15 @@ func (v *PendingProductionVariantSummary) SerializeMembers(s smithy.ShapeSeriali
 	if v.VariantName != nil {
 		s.WriteString(schemas.PendingProductionVariantSummary_VariantName, *v.VariantName)
 	}
-	serializeProductionVariantStatusList(s, schemas.PendingProductionVariantSummary_VariantStatus, v.VariantStatus)
+	if v.VariantStatus != nil {
+		serializeProductionVariantStatusList(s, schemas.PendingProductionVariantSummary_VariantStatus, v.VariantStatus)
+	}
 }
 func (v *PendingProductionVariantSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.PendingProductionVariantSummary, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.PendingProductionVariantSummary_AcceleratorPartitionLayouts:
+			return deserializeAcceleratorPartitionLayouts(d, schemas.PendingProductionVariantSummary_AcceleratorPartitionLayouts, &v.AcceleratorPartitionLayouts)
 		case schemas.PendingProductionVariantSummary_AcceleratorType:
 			var ev string
 			if err := d.ReadString(schemas.PendingProductionVariantSummary_AcceleratorType, &ev); err != nil {
@@ -40783,7 +46738,9 @@ func (v *Pipeline) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.RoleArn != nil {
 		s.WriteString(schemas.Pipeline_RoleArn, *v.RoleArn)
 	}
-	serializeTagList(s, schemas.Pipeline_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.Pipeline_Tags, v.Tags)
+	}
 }
 func (v *Pipeline) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Pipeline, func(s *smithy.Schema) error {
@@ -40994,7 +46951,9 @@ func (v *PipelineExecution) SerializeMembers(s smithy.ShapeSerializer) {
 		v.PipelineExperimentConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeParameterList(s, schemas.PipelineExecution_PipelineParameters, v.PipelineParameters)
+	if v.PipelineParameters != nil {
+		serializeParameterList(s, schemas.PipelineExecution_PipelineParameters, v.PipelineParameters)
+	}
 	if v.PipelineVersionDisplayName != nil {
 		s.WriteString(schemas.PipelineExecution_PipelineVersionDisplayName, *v.PipelineVersionDisplayName)
 	}
@@ -41084,6 +47043,10 @@ type PipelineExecutionStep struct {
 	// failed its execution.
 	FailureReason *string
 
+	// The context for the iteration of a ForEach step that generated this step
+	// execution.
+	IterationContext *IterationContext
+
 	// Metadata to run the pipeline step.
 	Metadata *PipelineExecutionStepMetadata
 
@@ -41130,6 +47093,11 @@ func (v *PipelineExecutionStep) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FailureReason != nil {
 		s.WriteString(schemas.PipelineExecutionStep_FailureReason, *v.FailureReason)
 	}
+	if v.IterationContext != nil {
+		s.WriteStruct(schemas.PipelineExecutionStep_IterationContext)
+		v.IterationContext.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.Metadata != nil {
 		s.WriteStruct(schemas.PipelineExecutionStep_Metadata)
 		v.Metadata.SerializeMembers(s)
@@ -41171,6 +47139,9 @@ func (v *PipelineExecutionStep) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.PipelineExecutionStep_FailureReason:
 			v.FailureReason = new(string)
 			return d.ReadString(schemas.PipelineExecutionStep_FailureReason, v.FailureReason)
+		case schemas.PipelineExecutionStep_IterationContext:
+			v.IterationContext = &IterationContext{}
+			return v.IterationContext.Deserialize(d)
 		case schemas.PipelineExecutionStep_Metadata:
 			v.Metadata = &PipelineExecutionStepMetadata{}
 			return v.Metadata.Deserialize(d)
@@ -41203,6 +47174,9 @@ func (v *PipelineExecutionStep) Deserialize(d smithy.ShapeDeserializer) error {
 
 // Metadata for a step execution.
 type PipelineExecutionStepMetadata struct {
+
+	// The metadata for the Athena step execution.
+	Athena *AthenaStepMetadata
 
 	// The Amazon Resource Name (ARN) of the AutoML job that was run by this step.
 	AutoMLJob *AutoMLJobStepMetadata
@@ -41249,11 +47223,17 @@ type PipelineExecutionStepMetadata struct {
 	//   CalculatedBaseline .
 	ClarifyCheck *ClarifyCheckStepMetadata
 
+	// The metadata for the cleanup step execution.
+	Cleanup *CleanupStepMetadata
+
 	// The outcome of the condition evaluation that was run by this step execution.
 	Condition *ConditionStepMetadata
 
 	// The configurations and outcomes of an Amazon EMR step execution.
 	EMR *EMRStepMetadata
+
+	// The configurations and outcomes of an Amazon EMR Serverless step execution.
+	EMRServerless *EMRServerlessStepMetadata
 
 	// The endpoint that was invoked during this step execution.
 	Endpoint *EndpointStepMetadata
@@ -41264,6 +47244,12 @@ type PipelineExecutionStepMetadata struct {
 
 	// The configurations and outcomes of a Fail step execution.
 	Fail *FailStepMetadata
+
+	// The metadata for the ForEach step execution.
+	ForEach *ForEachStepMetadata
+
+	// The metadata for the HubContent step execution.
+	HubContent *HubContentStepMetadata
 
 	//  The metadata of the inference component used in pipeline execution step.
 	InferenceComponent *InferenceComponentMetadata
@@ -41334,6 +47320,11 @@ func (v *PipelineExecutionStepMetadata) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *PipelineExecutionStepMetadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Athena != nil {
+		s.WriteStruct(schemas.PipelineExecutionStepMetadata_Athena)
+		v.Athena.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.AutoMLJob != nil {
 		s.WriteStruct(schemas.PipelineExecutionStepMetadata_AutoMLJob)
 		v.AutoMLJob.SerializeMembers(s)
@@ -41369,6 +47360,11 @@ func (v *PipelineExecutionStepMetadata) SerializeMembers(s smithy.ShapeSerialize
 		v.ClarifyCheck.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.Cleanup != nil {
+		s.WriteStruct(schemas.PipelineExecutionStepMetadata_Cleanup)
+		v.Cleanup.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.Condition != nil {
 		s.WriteStruct(schemas.PipelineExecutionStepMetadata_Condition)
 		v.Condition.SerializeMembers(s)
@@ -41377,6 +47373,11 @@ func (v *PipelineExecutionStepMetadata) SerializeMembers(s smithy.ShapeSerialize
 	if v.EMR != nil {
 		s.WriteStruct(schemas.PipelineExecutionStepMetadata_EMR)
 		v.EMR.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EMRServerless != nil {
+		s.WriteStruct(schemas.PipelineExecutionStepMetadata_EMRServerless)
+		v.EMRServerless.SerializeMembers(s)
 		s.CloseStruct()
 	}
 	if v.Endpoint != nil {
@@ -41392,6 +47393,16 @@ func (v *PipelineExecutionStepMetadata) SerializeMembers(s smithy.ShapeSerialize
 	if v.Fail != nil {
 		s.WriteStruct(schemas.PipelineExecutionStepMetadata_Fail)
 		v.Fail.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ForEach != nil {
+		s.WriteStruct(schemas.PipelineExecutionStepMetadata_ForEach)
+		v.ForEach.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.HubContent != nil {
+		s.WriteStruct(schemas.PipelineExecutionStepMetadata_HubContent)
+		v.HubContent.SerializeMembers(s)
 		s.CloseStruct()
 	}
 	if v.InferenceComponent != nil {
@@ -41453,6 +47464,9 @@ func (v *PipelineExecutionStepMetadata) SerializeMembers(s smithy.ShapeSerialize
 func (v *PipelineExecutionStepMetadata) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.PipelineExecutionStepMetadata, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.PipelineExecutionStepMetadata_Athena:
+			v.Athena = &AthenaStepMetadata{}
+			return v.Athena.Deserialize(d)
 		case schemas.PipelineExecutionStepMetadata_AutoMLJob:
 			v.AutoMLJob = &AutoMLJobStepMetadata{}
 			return v.AutoMLJob.Deserialize(d)
@@ -41474,12 +47488,18 @@ func (v *PipelineExecutionStepMetadata) Deserialize(d smithy.ShapeDeserializer) 
 		case schemas.PipelineExecutionStepMetadata_ClarifyCheck:
 			v.ClarifyCheck = &ClarifyCheckStepMetadata{}
 			return v.ClarifyCheck.Deserialize(d)
+		case schemas.PipelineExecutionStepMetadata_Cleanup:
+			v.Cleanup = &CleanupStepMetadata{}
+			return v.Cleanup.Deserialize(d)
 		case schemas.PipelineExecutionStepMetadata_Condition:
 			v.Condition = &ConditionStepMetadata{}
 			return v.Condition.Deserialize(d)
 		case schemas.PipelineExecutionStepMetadata_EMR:
 			v.EMR = &EMRStepMetadata{}
 			return v.EMR.Deserialize(d)
+		case schemas.PipelineExecutionStepMetadata_EMRServerless:
+			v.EMRServerless = &EMRServerlessStepMetadata{}
+			return v.EMRServerless.Deserialize(d)
 		case schemas.PipelineExecutionStepMetadata_Endpoint:
 			v.Endpoint = &EndpointStepMetadata{}
 			return v.Endpoint.Deserialize(d)
@@ -41489,6 +47509,12 @@ func (v *PipelineExecutionStepMetadata) Deserialize(d smithy.ShapeDeserializer) 
 		case schemas.PipelineExecutionStepMetadata_Fail:
 			v.Fail = &FailStepMetadata{}
 			return v.Fail.Deserialize(d)
+		case schemas.PipelineExecutionStepMetadata_ForEach:
+			v.ForEach = &ForEachStepMetadata{}
+			return v.ForEach.Deserialize(d)
+		case schemas.PipelineExecutionStepMetadata_HubContent:
+			v.HubContent = &HubContentStepMetadata{}
+			return v.HubContent.Deserialize(d)
 		case schemas.PipelineExecutionStepMetadata_InferenceComponent:
 			v.InferenceComponent = &InferenceComponentMetadata{}
 			return v.InferenceComponent.Deserialize(d)
@@ -41546,6 +47572,9 @@ type PipelineExecutionSummary struct {
 	// The status of the pipeline execution.
 	PipelineExecutionStatus PipelineExecutionStatus
 
+	// The aliases currently assigned to the pipeline version that the execution ran.
+	PipelineVersionAliases []string
+
 	// The start time of the pipeline execution.
 	StartTime *time.Time
 
@@ -41574,6 +47603,9 @@ func (v *PipelineExecutionSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.PipelineExecutionStatus != "" {
 		s.WriteString(schemas.PipelineExecutionSummary_PipelineExecutionStatus, string(v.PipelineExecutionStatus))
 	}
+	if v.PipelineVersionAliases != nil {
+		serializePipelineVersionAliasList(s, schemas.PipelineExecutionSummary_PipelineVersionAliases, v.PipelineVersionAliases)
+	}
 	if v.StartTime != nil {
 		s.WriteTime(schemas.PipelineExecutionSummary_StartTime, *v.StartTime)
 	}
@@ -41600,6 +47632,8 @@ func (v *PipelineExecutionSummary) Deserialize(d smithy.ShapeDeserializer) error
 			}
 			v.PipelineExecutionStatus = PipelineExecutionStatus(ev)
 			return nil
+		case schemas.PipelineExecutionSummary_PipelineVersionAliases:
+			return deserializePipelineVersionAliasList(d, schemas.PipelineExecutionSummary_PipelineVersionAliases, &v.PipelineVersionAliases)
 		case schemas.PipelineExecutionSummary_StartTime:
 			v.StartTime = new(time.Time)
 			return d.ReadTime(schemas.PipelineExecutionSummary_StartTime, v.StartTime)
@@ -41772,6 +47806,9 @@ type PipelineVersion struct {
 	// The Amazon Resource Name (ARN) of the pipeline.
 	PipelineArn *string
 
+	// The aliases assigned to the pipeline version.
+	PipelineVersionAliases []string
+
 	// The description of the pipeline version.
 	PipelineVersionDescription *string
 
@@ -41819,6 +47856,9 @@ func (v *PipelineVersion) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.PipelineArn != nil {
 		s.WriteString(schemas.PipelineVersion_PipelineArn, *v.PipelineArn)
 	}
+	if v.PipelineVersionAliases != nil {
+		serializePipelineVersionAliasList(s, schemas.PipelineVersion_PipelineVersionAliases, v.PipelineVersionAliases)
+	}
 	if v.PipelineVersionDescription != nil {
 		s.WriteString(schemas.PipelineVersion_PipelineVersionDescription, *v.PipelineVersionDescription)
 	}
@@ -41860,6 +47900,8 @@ func (v *PipelineVersion) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.PipelineVersion_PipelineArn:
 			v.PipelineArn = new(string)
 			return d.ReadString(schemas.PipelineVersion_PipelineArn, v.PipelineArn)
+		case schemas.PipelineVersion_PipelineVersionAliases:
+			return deserializePipelineVersionAliasList(d, schemas.PipelineVersion_PipelineVersionAliases, &v.PipelineVersionAliases)
 		case schemas.PipelineVersion_PipelineVersionDescription:
 			v.PipelineVersionDescription = new(string)
 			return d.ReadString(schemas.PipelineVersion_PipelineVersionDescription, v.PipelineVersionDescription)
@@ -41886,6 +47928,9 @@ type PipelineVersionSummary struct {
 
 	// The Amazon Resource Name (ARN) of the pipeline.
 	PipelineArn *string
+
+	// The aliases assigned to the pipeline version.
+	PipelineVersionAliases []string
 
 	// The description of the pipeline version.
 	PipelineVersionDescription *string
@@ -41915,6 +47960,9 @@ func (v *PipelineVersionSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.PipelineArn != nil {
 		s.WriteString(schemas.PipelineVersionSummary_PipelineArn, *v.PipelineArn)
 	}
+	if v.PipelineVersionAliases != nil {
+		serializePipelineVersionAliasList(s, schemas.PipelineVersionSummary_PipelineVersionAliases, v.PipelineVersionAliases)
+	}
 	if v.PipelineVersionDescription != nil {
 		s.WriteString(schemas.PipelineVersionSummary_PipelineVersionDescription, *v.PipelineVersionDescription)
 	}
@@ -41937,6 +47985,8 @@ func (v *PipelineVersionSummary) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.PipelineVersionSummary_PipelineArn:
 			v.PipelineArn = new(string)
 			return d.ReadString(schemas.PipelineVersionSummary_PipelineArn, v.PipelineArn)
+		case schemas.PipelineVersionSummary_PipelineVersionAliases:
+			return deserializePipelineVersionAliasList(d, schemas.PipelineVersionSummary_PipelineVersionAliases, &v.PipelineVersionAliases)
 		case schemas.PipelineVersionSummary_PipelineVersionDescription:
 			v.PipelineVersionDescription = new(string)
 			return d.ReadString(schemas.PipelineVersionSummary_PipelineVersionDescription, v.PipelineVersionDescription)
@@ -42031,11 +48081,27 @@ func (v *PredefinedMetricSpecification) Deserialize(d smithy.ShapeDeserializer) 
 // behavior.
 type PrefixAwareRoutingConfig struct {
 
-	// The maximum number of in-flight requests on the target instance before the
-	// endpoint routes to another instance. Required when RoutingStrategy is
-	// PREFIX_AWARE . When in-flight requests on the prefix-selected instance reach
-	// this threshold, the endpoint routes the request to an instance with more
-	// available capacity.
+	// The number of in-flight requests on the selected instance or inference
+	// component copy at which the endpoint routes a request to another copy or
+	// instance. Required when RoutingStrategy is PREFIX_AWARE .
+	//
+	// On an endpoint without inference components, the endpoint compares this
+	// threshold with the number of in-flight requests on the selected instance. When
+	// that number reaches the threshold, the endpoint routes the request to another
+	// instance.
+	//
+	// On an endpoint with inference components, the endpoint compares this threshold
+	// with the number of in-flight requests on the selected copy of the invoked
+	// inference component. Requests to other inference components on the same instance
+	// don't count. When the instance hosts more than one copy of the inference
+	// component, the endpoint routes requests that share a prefix to the same copy
+	// and, while that copy has reached the threshold, to another copy on the instance
+	// that is under the threshold. When every copy on the instance has reached the
+	// threshold, the endpoint routes the request to another instance.
+	//
+	// The threshold applies to every instance and every copy of every inference
+	// component in the production variant, so choose a value that suits the instance
+	// or copy that can serve the fewest concurrent requests.
 	ConcurrencyThreshold *int32
 
 	// The maximum length of the prefix used for routing decisions. Required when
@@ -42048,9 +48114,11 @@ type PrefixAwareRoutingConfig struct {
 	//   - For OpenAI-compatible API, this value specifies the number of characters
 	//   from the text content of the messages array.
 	//
-	// The endpoint routes requests that share the same prefix to the same instance.
-	// Set this value to cover shared content (such as system prompts) plus enough
-	// unique content to distribute workloads across instances.
+	// The endpoint routes requests that share the same prefix to the same instance
+	// and, when that instance hosts more than one copy of the invoked inference
+	// component, to the same copy. Set this value to cover shared content (such as
+	// system prompts) plus enough unique content to distribute workloads across
+	// instances and copies.
 	PrefixLength *int32
 
 	noSmithyDocumentSerde
@@ -42258,7 +48326,9 @@ func (v *ProcessingClusterConfig) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.InstanceCount != nil {
 		s.WriteInt32(schemas.ProcessingClusterConfig_InstanceCount, *v.InstanceCount)
 	}
-	serializeProcessingInstancePreferenceList(s, schemas.ProcessingClusterConfig_InstancePreferences, v.InstancePreferences)
+	if v.InstancePreferences != nil {
+		serializeProcessingInstancePreferenceList(s, schemas.ProcessingClusterConfig_InstancePreferences, v.InstancePreferences)
+	}
 	if v.InstanceType != "" {
 		s.WriteString(schemas.ProcessingClusterConfig_InstanceType, string(v.InstanceType))
 	}
@@ -42593,7 +48663,9 @@ func (v *ProcessingJob) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreationTime != nil {
 		s.WriteTime(schemas.ProcessingJob_CreationTime, *v.CreationTime)
 	}
-	serializeProcessingEnvironmentMap(s, schemas.ProcessingJob_Environment, v.Environment)
+	if v.Environment != nil {
+		serializeProcessingEnvironmentMap(s, schemas.ProcessingJob_Environment, v.Environment)
+	}
 	if v.ExitMessage != nil {
 		s.WriteString(schemas.ProcessingJob_ExitMessage, *v.ExitMessage)
 	}
@@ -42619,7 +48691,9 @@ func (v *ProcessingJob) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ProcessingEndTime != nil {
 		s.WriteTime(schemas.ProcessingJob_ProcessingEndTime, *v.ProcessingEndTime)
 	}
-	serializeProcessingInputs(s, schemas.ProcessingJob_ProcessingInputs, v.ProcessingInputs)
+	if v.ProcessingInputs != nil {
+		serializeProcessingInputs(s, schemas.ProcessingJob_ProcessingInputs, v.ProcessingInputs)
+	}
 	if v.ProcessingJobArn != nil {
 		s.WriteString(schemas.ProcessingJob_ProcessingJobArn, *v.ProcessingJobArn)
 	}
@@ -42650,7 +48724,9 @@ func (v *ProcessingJob) SerializeMembers(s smithy.ShapeSerializer) {
 		v.StoppingCondition.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTagList(s, schemas.ProcessingJob_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.ProcessingJob_Tags, v.Tags)
+	}
 	if v.TrainingJobArn != nil {
 		s.WriteString(schemas.ProcessingJob_TrainingJobArn, *v.TrainingJobArn)
 	}
@@ -42965,7 +49041,9 @@ func (v *ProcessingOutputConfig) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.KmsKeyId != nil {
 		s.WriteString(schemas.ProcessingOutputConfig_KmsKeyId, *v.KmsKeyId)
 	}
-	serializeProcessingOutputs(s, schemas.ProcessingOutputConfig_Outputs, v.Outputs)
+	if v.Outputs != nil {
+		serializeProcessingOutputs(s, schemas.ProcessingOutputConfig_Outputs, v.Outputs)
+	}
 }
 func (v *ProcessingOutputConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ProcessingOutputConfig, func(s *smithy.Schema) error {
@@ -43244,6 +49322,15 @@ type ProductionVariant struct {
 	// This member is required.
 	VariantName *string
 
+	// The accelerator partition layout for the accelerators backing this production
+	// variant. A layout lists the partition profiles to carve on the accelerators it
+	// applies to; on NVIDIA GPUs these are Multi-Instance GPU (MIG) profiles such as
+	// mig-3g.40gb . Specify a single layout: SageMaker applies it uniformly to every
+	// accelerator on the variant's instance type, and you place one inference
+	// component on each partition. Omit this field to use whole, unpartitioned
+	// accelerators.
+	AcceleratorPartitionLayouts []AcceleratorPartitionLayout
+
 	// This parameter is no longer supported. Elastic Inference (EI) is no longer
 	// available.
 	//
@@ -43387,6 +49474,9 @@ func (v *ProductionVariant) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ProductionVariant) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AcceleratorPartitionLayouts != nil {
+		serializeAcceleratorPartitionLayouts(s, schemas.ProductionVariant_AcceleratorPartitionLayouts, v.AcceleratorPartitionLayouts)
+	}
 	if v.AcceleratorType != "" {
 		s.WriteString(schemas.ProductionVariant_AcceleratorType, string(v.AcceleratorType))
 	}
@@ -43415,7 +49505,9 @@ func (v *ProductionVariant) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.InitialVariantWeight != nil {
 		s.WriteFloat32(schemas.ProductionVariant_InitialVariantWeight, *v.InitialVariantWeight)
 	}
-	serializeInstancePoolList(s, schemas.ProductionVariant_InstancePools, v.InstancePools)
+	if v.InstancePools != nil {
+		serializeInstancePoolList(s, schemas.ProductionVariant_InstancePools, v.InstancePools)
+	}
 	if v.InstanceType != "" {
 		s.WriteString(schemas.ProductionVariant_InstanceType, string(v.InstanceType))
 	}
@@ -43453,6 +49545,8 @@ func (v *ProductionVariant) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *ProductionVariant) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ProductionVariant, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.ProductionVariant_AcceleratorPartitionLayouts:
+			return deserializeAcceleratorPartitionLayouts(d, schemas.ProductionVariant_AcceleratorPartitionLayouts, &v.AcceleratorPartitionLayouts)
 		case schemas.ProductionVariant_AcceleratorType:
 			var ev string
 			if err := d.ReadString(schemas.ProductionVariant_AcceleratorType, &ev); err != nil {
@@ -43618,7 +49712,9 @@ func (v *ProductionVariantCapacityReservationSummary) SerializeMembers(s smithy.
 	if v.CapacityReservationPreference != "" {
 		s.WriteString(schemas.ProductionVariantCapacityReservationSummary_CapacityReservationPreference, string(v.CapacityReservationPreference))
 	}
-	serializeEc2CapacityReservationsList(s, schemas.ProductionVariantCapacityReservationSummary_Ec2CapacityReservations, v.Ec2CapacityReservations)
+	if v.Ec2CapacityReservations != nil {
+		serializeEc2CapacityReservationsList(s, schemas.ProductionVariantCapacityReservationSummary_Ec2CapacityReservations, v.Ec2CapacityReservations)
+	}
 	if v.MlReservationArn != nil {
 		s.WriteString(schemas.ProductionVariantCapacityReservationSummary_MlReservationArn, *v.MlReservationArn)
 	}
@@ -43883,9 +49979,21 @@ type ProductionVariantRoutingConfig struct {
 	//   - RANDOM : The endpoint routes each request to a randomly chosen instance.
 	//
 	//   - PREFIX_AWARE : The endpoint routes requests that share the same prompt
-	//   prefix to the same instance. When the number of in-flight requests on the
-	//   selected instance reaches the configured threshold, the endpoint routes the
-	//   request to an instance with more available capacity.
+	//   prefix to the same instance and, when that instance hosts more than one copy of
+	//   the invoked inference component, to the same copy. When the number of in-flight
+	//   requests on the selected instance or copy reaches the ConcurrencyThreshold
+	//   value, the endpoint routes the request to another copy on that instance or to
+	//   another instance. The endpoint applies prefix-aware routing only when two or
+	//   more instances can serve the request.
+	//
+	//   - KV_AWARE : The endpoint routes each request to an instance that already
+	//   holds the start of the request's prompt in its key-value (KV) cache, and weighs
+	//   the length of that match against how busy each instance is. On an endpoint with
+	//   inference components, the endpoint chooses among the copies of the invoked
+	//   inference component in the same way. When the endpoint can't find an instance or
+	//   copy that holds the start of the prompt and isn't too busy, it chooses an
+	//   instance as it does with LEAST_OUTSTANDING_REQUESTS . KV_AWARE works only with
+	//   supported containers, such as the SageMaker AI vLLM Deep Learning Container.
 	//
 	// This member is required.
 	RoutingStrategy RoutingStrategy
@@ -44114,6 +50222,12 @@ type ProductionVariantSummary struct {
 	// This member is required.
 	VariantName *string
 
+	// The accelerator partition layout that SageMaker applies to this production
+	// variant. On NVIDIA GPUs, the profiles are Multi-Instance GPU (MIG) profiles.
+	// SageMaker returns the accelerator partition layout as you provided it when you
+	// created the variant, without normalization.
+	AcceleratorPartitionLayouts []AcceleratorPartitionLayout
+
 	// Settings for the capacity reservation for the compute instances that SageMaker
 	// AI reserves for an endpoint.
 	CapacityReservationConfig *ProductionVariantCapacityReservationSummary
@@ -44169,6 +50283,9 @@ func (v *ProductionVariantSummary) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ProductionVariantSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AcceleratorPartitionLayouts != nil {
+		serializeAcceleratorPartitionLayouts(s, schemas.ProductionVariantSummary_AcceleratorPartitionLayouts, v.AcceleratorPartitionLayouts)
+	}
 	if v.CapacityReservationConfig != nil {
 		s.WriteStruct(schemas.ProductionVariantSummary_CapacityReservationConfig)
 		v.CapacityReservationConfig.SerializeMembers(s)
@@ -44185,7 +50302,9 @@ func (v *ProductionVariantSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CurrentWeight != nil {
 		s.WriteFloat32(schemas.ProductionVariantSummary_CurrentWeight, *v.CurrentWeight)
 	}
-	serializeDeployedImages(s, schemas.ProductionVariantSummary_DeployedImages, v.DeployedImages)
+	if v.DeployedImages != nil {
+		serializeDeployedImages(s, schemas.ProductionVariantSummary_DeployedImages, v.DeployedImages)
+	}
 	if v.DesiredInstanceCount != nil {
 		s.WriteInt32(schemas.ProductionVariantSummary_DesiredInstanceCount, *v.DesiredInstanceCount)
 	}
@@ -44197,7 +50316,9 @@ func (v *ProductionVariantSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DesiredWeight != nil {
 		s.WriteFloat32(schemas.ProductionVariantSummary_DesiredWeight, *v.DesiredWeight)
 	}
-	serializeInstancePoolSummaryList(s, schemas.ProductionVariantSummary_InstancePools, v.InstancePools)
+	if v.InstancePools != nil {
+		serializeInstancePoolSummaryList(s, schemas.ProductionVariantSummary_InstancePools, v.InstancePools)
+	}
 	if v.ManagedInstanceScaling != nil {
 		s.WriteStruct(schemas.ProductionVariantSummary_ManagedInstanceScaling)
 		v.ManagedInstanceScaling.SerializeMembers(s)
@@ -44211,11 +50332,15 @@ func (v *ProductionVariantSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.VariantName != nil {
 		s.WriteString(schemas.ProductionVariantSummary_VariantName, *v.VariantName)
 	}
-	serializeProductionVariantStatusList(s, schemas.ProductionVariantSummary_VariantStatus, v.VariantStatus)
+	if v.VariantStatus != nil {
+		serializeProductionVariantStatusList(s, schemas.ProductionVariantSummary_VariantStatus, v.VariantStatus)
+	}
 }
 func (v *ProductionVariantSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ProductionVariantSummary, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.ProductionVariantSummary_AcceleratorPartitionLayouts:
+			return deserializeAcceleratorPartitionLayouts(d, schemas.ProductionVariantSummary_AcceleratorPartitionLayouts, &v.AcceleratorPartitionLayouts)
 		case schemas.ProductionVariantSummary_CapacityReservationConfig:
 			v.CapacityReservationConfig = &ProductionVariantCapacityReservationSummary{}
 			return v.CapacityReservationConfig.Deserialize(d)
@@ -44298,7 +50423,9 @@ func (v *ProfilerConfig) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ProfilingIntervalInMilliseconds != nil {
 		s.WriteInt64(schemas.ProfilerConfig_ProfilingIntervalInMilliseconds, *v.ProfilingIntervalInMilliseconds)
 	}
-	serializeProfilingParameters(s, schemas.ProfilerConfig_ProfilingParameters, v.ProfilingParameters)
+	if v.ProfilingParameters != nil {
+		serializeProfilingParameters(s, schemas.ProfilerConfig_ProfilingParameters, v.ProfilingParameters)
+	}
 	if v.S3OutputPath != nil {
 		s.WriteString(schemas.ProfilerConfig_S3OutputPath, *v.S3OutputPath)
 	}
@@ -44363,7 +50490,9 @@ func (v *ProfilerConfigForUpdate) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ProfilingIntervalInMilliseconds != nil {
 		s.WriteInt64(schemas.ProfilerConfigForUpdate_ProfilingIntervalInMilliseconds, *v.ProfilingIntervalInMilliseconds)
 	}
-	serializeProfilingParameters(s, schemas.ProfilerConfigForUpdate_ProfilingParameters, v.ProfilingParameters)
+	if v.ProfilingParameters != nil {
+		serializeProfilingParameters(s, schemas.ProfilerConfigForUpdate_ProfilingParameters, v.ProfilingParameters)
+	}
 	if v.S3OutputPath != nil {
 		s.WriteString(schemas.ProfilerConfigForUpdate_S3OutputPath, *v.S3OutputPath)
 	}
@@ -44439,7 +50568,9 @@ func (v *ProfilerRuleConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.RuleEvaluatorImage != nil {
 		s.WriteString(schemas.ProfilerRuleConfiguration_RuleEvaluatorImage, *v.RuleEvaluatorImage)
 	}
-	serializeRuleParameters(s, schemas.ProfilerRuleConfiguration_RuleParameters, v.RuleParameters)
+	if v.RuleParameters != nil {
+		serializeRuleParameters(s, schemas.ProfilerRuleConfiguration_RuleParameters, v.RuleParameters)
+	}
 	if v.S3OutputPath != nil {
 		s.WriteString(schemas.ProfilerRuleConfiguration_S3OutputPath, *v.S3OutputPath)
 	}
@@ -44568,6 +50699,9 @@ type Project struct {
 	// The Amazon Resource Name (ARN) of the project.
 	ProjectArn *string
 
+	// The configuration of a STANDARD project. Returned only for STANDARD projects.
+	ProjectConfigDetails *ProjectConfigDetails
+
 	// The description of the project.
 	ProjectDescription *string
 
@@ -44579,6 +50713,10 @@ type Project struct {
 
 	// The status of the project.
 	ProjectStatus ProjectStatus
+
+	// The type of the project. If this value is not returned, the project is a CLASSIC
+	// project.
+	ProjectType ProjectType
 
 	// Details of a provisioned service catalog product. For information about service
 	// catalog, see [What is Amazon Web Services Service Catalog].
@@ -44631,6 +50769,11 @@ func (v *Project) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ProjectArn != nil {
 		s.WriteString(schemas.Project_ProjectArn, *v.ProjectArn)
 	}
+	if v.ProjectConfigDetails != nil {
+		s.WriteStruct(schemas.Project_ProjectConfigDetails)
+		v.ProjectConfigDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.ProjectDescription != nil {
 		s.WriteString(schemas.Project_ProjectDescription, *v.ProjectDescription)
 	}
@@ -44643,6 +50786,9 @@ func (v *Project) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ProjectStatus != "" {
 		s.WriteString(schemas.Project_ProjectStatus, string(v.ProjectStatus))
 	}
+	if v.ProjectType != "" {
+		s.WriteString(schemas.Project_ProjectType, string(v.ProjectType))
+	}
 	if v.ServiceCatalogProvisionedProductDetails != nil {
 		s.WriteStruct(schemas.Project_ServiceCatalogProvisionedProductDetails)
 		v.ServiceCatalogProvisionedProductDetails.SerializeMembers(s)
@@ -44653,8 +50799,12 @@ func (v *Project) SerializeMembers(s smithy.ShapeSerializer) {
 		v.ServiceCatalogProvisioningDetails.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTagList(s, schemas.Project_Tags, v.Tags)
-	serializeTemplateProviderDetailList(s, schemas.Project_TemplateProviderDetails, v.TemplateProviderDetails)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.Project_Tags, v.Tags)
+	}
+	if v.TemplateProviderDetails != nil {
+		serializeTemplateProviderDetailList(s, schemas.Project_TemplateProviderDetails, v.TemplateProviderDetails)
+	}
 }
 func (v *Project) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Project, func(s *smithy.Schema) error {
@@ -44674,6 +50824,9 @@ func (v *Project) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Project_ProjectArn:
 			v.ProjectArn = new(string)
 			return d.ReadString(schemas.Project_ProjectArn, v.ProjectArn)
+		case schemas.Project_ProjectConfigDetails:
+			v.ProjectConfigDetails = &ProjectConfigDetails{}
+			return v.ProjectConfigDetails.Deserialize(d)
 		case schemas.Project_ProjectDescription:
 			v.ProjectDescription = new(string)
 			return d.ReadString(schemas.Project_ProjectDescription, v.ProjectDescription)
@@ -44690,6 +50843,13 @@ func (v *Project) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ProjectStatus = ProjectStatus(ev)
 			return nil
+		case schemas.Project_ProjectType:
+			var ev string
+			if err := d.ReadString(schemas.Project_ProjectType, &ev); err != nil {
+				return err
+			}
+			v.ProjectType = ProjectType(ev)
+			return nil
 		case schemas.Project_ServiceCatalogProvisionedProductDetails:
 			v.ServiceCatalogProvisionedProductDetails = &ServiceCatalogProvisionedProductDetails{}
 			return v.ServiceCatalogProvisionedProductDetails.Deserialize(d)
@@ -44700,6 +50860,115 @@ func (v *Project) Deserialize(d smithy.ShapeDeserializer) error {
 			return deserializeTagList(d, schemas.Project_Tags, &v.Tags)
 		case schemas.Project_TemplateProviderDetails:
 			return deserializeTemplateProviderDetailList(d, schemas.Project_TemplateProviderDetails, &v.TemplateProviderDetails)
+		}
+		return nil
+	})
+}
+
+// The configuration for a STANDARD project.
+//
+// STANDARD projects are available only in the US East (N. Virginia) and US West
+// (Oregon) Regions.
+type ProjectConfig struct {
+
+	// The Amazon Resource Name (ARN) of an existing leaderboard to use for the
+	// project. If you don't specify a leaderboard, SageMaker creates one.
+	LeaderboardArn *string
+
+	// The source code repository for the project. If you don't specify a repository,
+	// SageMaker creates an Amazon Web Services CodeCommit repository named sagemaker-
+	// followed by the project ID.
+	RepositoryConfig *RepositoryConfig
+
+	noSmithyDocumentSerde
+}
+
+func (v *ProjectConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProjectConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ProjectConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LeaderboardArn != nil {
+		s.WriteString(schemas.ProjectConfig_LeaderboardArn, *v.LeaderboardArn)
+	}
+	if v.RepositoryConfig != nil {
+		s.WriteStruct(schemas.ProjectConfig_RepositoryConfig)
+		v.RepositoryConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ProjectConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ProjectConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ProjectConfig_LeaderboardArn:
+			v.LeaderboardArn = new(string)
+			return d.ReadString(schemas.ProjectConfig_LeaderboardArn, v.LeaderboardArn)
+		case schemas.ProjectConfig_RepositoryConfig:
+			v.RepositoryConfig = &RepositoryConfig{}
+			return v.RepositoryConfig.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The configuration of a STANDARD project.
+type ProjectConfigDetails struct {
+
+	// The Amazon Resource Name (ARN) of the project's leaderboard.
+	LeaderboardArn *string
+
+	// The source code repository for the project.
+	RepositoryConfig *RepositoryConfig
+
+	// The HTTPS clone URL of the project's source code repository.
+	RepositoryUrl *string
+
+	// The reason that the project failed to be created. SageMaker returns this only
+	// when project creation fails.
+	StatusMessage *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ProjectConfigDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProjectConfigDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ProjectConfigDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LeaderboardArn != nil {
+		s.WriteString(schemas.ProjectConfigDetails_LeaderboardArn, *v.LeaderboardArn)
+	}
+	if v.RepositoryConfig != nil {
+		s.WriteStruct(schemas.ProjectConfigDetails_RepositoryConfig)
+		v.RepositoryConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RepositoryUrl != nil {
+		s.WriteString(schemas.ProjectConfigDetails_RepositoryUrl, *v.RepositoryUrl)
+	}
+	if v.StatusMessage != nil {
+		s.WriteString(schemas.ProjectConfigDetails_StatusMessage, *v.StatusMessage)
+	}
+}
+func (v *ProjectConfigDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ProjectConfigDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ProjectConfigDetails_LeaderboardArn:
+			v.LeaderboardArn = new(string)
+			return d.ReadString(schemas.ProjectConfigDetails_LeaderboardArn, v.LeaderboardArn)
+		case schemas.ProjectConfigDetails_RepositoryConfig:
+			v.RepositoryConfig = &RepositoryConfig{}
+			return v.RepositoryConfig.Deserialize(d)
+		case schemas.ProjectConfigDetails_RepositoryUrl:
+			v.RepositoryUrl = new(string)
+			return d.ReadString(schemas.ProjectConfigDetails_RepositoryUrl, v.RepositoryUrl)
+		case schemas.ProjectConfigDetails_StatusMessage:
+			v.StatusMessage = new(string)
+			return d.ReadString(schemas.ProjectConfigDetails_StatusMessage, v.StatusMessage)
 		}
 		return nil
 	})
@@ -44736,6 +51005,9 @@ type ProjectSummary struct {
 	// The description of the project.
 	ProjectDescription *string
 
+	// The type of the project.
+	ProjectType ProjectType
+
 	noSmithyDocumentSerde
 }
 
@@ -44764,6 +51036,9 @@ func (v *ProjectSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ProjectStatus != "" {
 		s.WriteString(schemas.ProjectSummary_ProjectStatus, string(v.ProjectStatus))
 	}
+	if v.ProjectType != "" {
+		s.WriteString(schemas.ProjectSummary_ProjectType, string(v.ProjectType))
+	}
 }
 func (v *ProjectSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ProjectSummary, func(s *smithy.Schema) error {
@@ -44789,6 +51064,13 @@ func (v *ProjectSummary) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.ProjectStatus = ProjectStatus(ev)
+			return nil
+		case schemas.ProjectSummary_ProjectType:
+			var ev string
+			if err := d.ReadString(schemas.ProjectSummary_ProjectType, &ev); err != nil {
+				return err
+			}
+			v.ProjectType = ProjectType(ev)
 			return nil
 		}
 		return nil
@@ -45313,15 +51595,21 @@ func (v *QueryFilters) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreatedBefore != nil {
 		s.WriteTime(schemas.QueryFilters_CreatedBefore, *v.CreatedBefore)
 	}
-	serializeQueryLineageTypes(s, schemas.QueryFilters_LineageTypes, v.LineageTypes)
+	if v.LineageTypes != nil {
+		serializeQueryLineageTypes(s, schemas.QueryFilters_LineageTypes, v.LineageTypes)
+	}
 	if v.ModifiedAfter != nil {
 		s.WriteTime(schemas.QueryFilters_ModifiedAfter, *v.ModifiedAfter)
 	}
 	if v.ModifiedBefore != nil {
 		s.WriteTime(schemas.QueryFilters_ModifiedBefore, *v.ModifiedBefore)
 	}
-	serializeQueryProperties(s, schemas.QueryFilters_Properties, v.Properties)
-	serializeQueryTypes(s, schemas.QueryFilters_Types, v.Types)
+	if v.Properties != nil {
+		serializeQueryProperties(s, schemas.QueryFilters_Properties, v.Properties)
+	}
+	if v.Types != nil {
+		serializeQueryTypes(s, schemas.QueryFilters_Types, v.Types)
+	}
 }
 func (v *QueryFilters) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.QueryFilters, func(s *smithy.Schema) error {
@@ -45425,7 +51713,9 @@ func (v *RealTimeInferenceRecommendation) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *RealTimeInferenceRecommendation) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeEnvironmentMap(s, schemas.RealTimeInferenceRecommendation_Environment, v.Environment)
+	if v.Environment != nil {
+		serializeEnvironmentMap(s, schemas.RealTimeInferenceRecommendation_Environment, v.Environment)
+	}
 	if v.InstanceType != "" {
 		s.WriteString(schemas.RealTimeInferenceRecommendation_InstanceType, string(v.InstanceType))
 	}
@@ -45577,8 +51867,12 @@ func (v *RecommendationJobContainerConfig) SerializeMembers(s smithy.ShapeSerial
 	if v.SupportedEndpointType != "" {
 		s.WriteString(schemas.RecommendationJobContainerConfig_SupportedEndpointType, string(v.SupportedEndpointType))
 	}
-	serializeRecommendationJobSupportedInstanceTypes(s, schemas.RecommendationJobContainerConfig_SupportedInstanceTypes, v.SupportedInstanceTypes)
-	serializeRecommendationJobSupportedResponseMIMETypes(s, schemas.RecommendationJobContainerConfig_SupportedResponseMIMETypes, v.SupportedResponseMIMETypes)
+	if v.SupportedInstanceTypes != nil {
+		serializeRecommendationJobSupportedInstanceTypes(s, schemas.RecommendationJobContainerConfig_SupportedInstanceTypes, v.SupportedInstanceTypes)
+	}
+	if v.SupportedResponseMIMETypes != nil {
+		serializeRecommendationJobSupportedResponseMIMETypes(s, schemas.RecommendationJobContainerConfig_SupportedResponseMIMETypes, v.SupportedResponseMIMETypes)
+	}
 	if v.Task != nil {
 		s.WriteString(schemas.RecommendationJobContainerConfig_Task, *v.Task)
 	}
@@ -45804,8 +52098,12 @@ func (v *RecommendationJobInputConfig) SerializeMembers(s smithy.ShapeSerializer
 		v.ContainerConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeEndpointInputConfigurations(s, schemas.RecommendationJobInputConfig_EndpointConfigurations, v.EndpointConfigurations)
-	serializeEndpoints(s, schemas.RecommendationJobInputConfig_Endpoints, v.Endpoints)
+	if v.EndpointConfigurations != nil {
+		serializeEndpointInputConfigurations(s, schemas.RecommendationJobInputConfig_EndpointConfigurations, v.EndpointConfigurations)
+	}
+	if v.Endpoints != nil {
+		serializeEndpoints(s, schemas.RecommendationJobInputConfig_Endpoints, v.Endpoints)
+	}
 	if v.JobDurationInSeconds != nil {
 		s.WriteInt32(schemas.RecommendationJobInputConfig_JobDurationInSeconds, *v.JobDurationInSeconds)
 	}
@@ -45962,7 +52260,9 @@ func (v *RecommendationJobPayloadConfig) SerializeMembers(s smithy.ShapeSerializ
 	if v.SamplePayloadUrl != nil {
 		s.WriteString(schemas.RecommendationJobPayloadConfig_SamplePayloadUrl, *v.SamplePayloadUrl)
 	}
-	serializeRecommendationJobSupportedContentTypes(s, schemas.RecommendationJobPayloadConfig_SupportedContentTypes, v.SupportedContentTypes)
+	if v.SupportedContentTypes != nil {
+		serializeRecommendationJobSupportedContentTypes(s, schemas.RecommendationJobPayloadConfig_SupportedContentTypes, v.SupportedContentTypes)
+	}
 }
 func (v *RecommendationJobPayloadConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.RecommendationJobPayloadConfig, func(s *smithy.Schema) error {
@@ -46053,7 +52353,9 @@ func (v *RecommendationJobStoppingConditions) SerializeMembers(s smithy.ShapeSer
 	if v.MaxInvocations != nil {
 		s.WriteInt32(schemas.RecommendationJobStoppingConditions_MaxInvocations, *v.MaxInvocations)
 	}
-	serializeModelLatencyThresholds(s, schemas.RecommendationJobStoppingConditions_ModelLatencyThresholds, v.ModelLatencyThresholds)
+	if v.ModelLatencyThresholds != nil {
+		serializeModelLatencyThresholds(s, schemas.RecommendationJobStoppingConditions_ModelLatencyThresholds, v.ModelLatencyThresholds)
+	}
 }
 func (v *RecommendationJobStoppingConditions) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.RecommendationJobStoppingConditions, func(s *smithy.Schema) error {
@@ -46100,8 +52402,12 @@ func (v *RecommendationJobVpcConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *RecommendationJobVpcConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeRecommendationJobVpcSecurityGroupIds(s, schemas.RecommendationJobVpcConfig_SecurityGroupIds, v.SecurityGroupIds)
-	serializeRecommendationJobVpcSubnets(s, schemas.RecommendationJobVpcConfig_Subnets, v.Subnets)
+	if v.SecurityGroupIds != nil {
+		serializeRecommendationJobVpcSecurityGroupIds(s, schemas.RecommendationJobVpcConfig_SecurityGroupIds, v.SecurityGroupIds)
+	}
+	if v.Subnets != nil {
+		serializeRecommendationJobVpcSubnets(s, schemas.RecommendationJobVpcConfig_Subnets, v.Subnets)
+	}
 }
 func (v *RecommendationJobVpcConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.RecommendationJobVpcConfig, func(s *smithy.Schema) error {
@@ -46559,6 +52865,40 @@ func (v *RepositoryAuthConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The source code repository configuration for a project. Specify exactly one
+// repository type.
+type RepositoryConfig struct {
+
+	// An existing Amazon Web Services CodeCommit repository to use for the project.
+	CodeCommitConfig *CodeCommitConfig
+
+	noSmithyDocumentSerde
+}
+
+func (v *RepositoryConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RepositoryConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RepositoryConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CodeCommitConfig != nil {
+		s.WriteStruct(schemas.RepositoryConfig_CodeCommitConfig)
+		v.CodeCommitConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *RepositoryConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RepositoryConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RepositoryConfig_CodeCommitConfig:
+			v.CodeCommitConfig = &CodeCommitConfig{}
+			return v.CodeCommitConfig.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Details about a reserved capacity offering for a training plan offering.
 //
 // For more information about how to reserve GPU capacity for your SageMaker
@@ -46579,6 +52919,10 @@ type ReservedCapacityOffering struct {
 
 	// The availability zone for the reserved capacity offering.
 	AvailabilityZone *string
+
+	// The ID of the Availability Zone for the reserved capacity offering, for example
+	// usw2-az1 .
+	AvailabilityZoneId *string
 
 	// The number of whole hours in the total duration for this reserved capacity
 	// offering.
@@ -46623,6 +52967,9 @@ func (v *ReservedCapacityOffering) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AvailabilityZone != nil {
 		s.WriteString(schemas.ReservedCapacityOffering_AvailabilityZone, *v.AvailabilityZone)
 	}
+	if v.AvailabilityZoneId != nil {
+		s.WriteString(schemas.ReservedCapacityOffering_AvailabilityZoneId, *v.AvailabilityZoneId)
+	}
 	if v.DurationHours != nil {
 		s.WriteInt64(schemas.ReservedCapacityOffering_DurationHours, *v.DurationHours)
 	}
@@ -46663,6 +53010,9 @@ func (v *ReservedCapacityOffering) Deserialize(d smithy.ShapeDeserializer) error
 		case schemas.ReservedCapacityOffering_AvailabilityZone:
 			v.AvailabilityZone = new(string)
 			return d.ReadString(schemas.ReservedCapacityOffering_AvailabilityZone, v.AvailabilityZone)
+		case schemas.ReservedCapacityOffering_AvailabilityZoneId:
+			v.AvailabilityZoneId = new(string)
+			return d.ReadString(schemas.ReservedCapacityOffering_AvailabilityZoneId, v.AvailabilityZoneId)
 		case schemas.ReservedCapacityOffering_DurationHours:
 			v.DurationHours = new(int64)
 			return d.ReadInt64(schemas.ReservedCapacityOffering_DurationHours, v.DurationHours)
@@ -46933,6 +53283,67 @@ func (v *ResolvedAttributes) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The association of a training plan with a target resource.
+type ResourceAssociation struct {
+
+	// The status of the association:
+	//
+	//   - Pending : SageMaker is associating the plan with the target resource. This
+	//   can take several minutes.
+	//
+	//   - Active : The target resource can use the plan's capacity.
+	//
+	//   - Failed : The association didn't complete. You can try again.
+	//
+	//   - Deleting : SageMaker is removing the target resource from the plan.
+	//
+	// This member is required.
+	Status ResourceAssociationStatus
+
+	// The target resource that the training plan is associated with.
+	//
+	// This member is required.
+	TargetResource SageMakerResourceName
+
+	noSmithyDocumentSerde
+}
+
+func (v *ResourceAssociation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResourceAssociation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResourceAssociation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Status != "" {
+		s.WriteString(schemas.ResourceAssociation_Status, string(v.Status))
+	}
+	if v.TargetResource != "" {
+		s.WriteString(schemas.ResourceAssociation_TargetResource, string(v.TargetResource))
+	}
+}
+func (v *ResourceAssociation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResourceAssociation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResourceAssociation_Status:
+			var ev string
+			if err := d.ReadString(schemas.ResourceAssociation_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = ResourceAssociationStatus(ev)
+			return nil
+		case schemas.ResourceAssociation_TargetResource:
+			var ev string
+			if err := d.ReadString(schemas.ResourceAssociation_TargetResource, &ev); err != nil {
+				return err
+			}
+			v.TargetResource = SageMakerResourceName(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 //	A resource catalog containing all of the resources of a specific resource type
 //
 // within a resource owner account. For an example on sharing the Amazon SageMaker
@@ -47127,13 +53538,17 @@ func (v *ResourceConfig) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.InstanceCount != nil {
 		s.WriteInt32(schemas.ResourceConfig_InstanceCount, *v.InstanceCount)
 	}
-	serializeInstanceGroups(s, schemas.ResourceConfig_InstanceGroups, v.InstanceGroups)
+	if v.InstanceGroups != nil {
+		serializeInstanceGroups(s, schemas.ResourceConfig_InstanceGroups, v.InstanceGroups)
+	}
 	if v.InstancePlacementConfig != nil {
 		s.WriteStruct(schemas.ResourceConfig_InstancePlacementConfig)
 		v.InstancePlacementConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeInstancePreferenceList(s, schemas.ResourceConfig_InstancePreferences, v.InstancePreferences)
+	if v.InstancePreferences != nil {
+		serializeInstancePreferenceList(s, schemas.ResourceConfig_InstancePreferences, v.InstancePreferences)
+	}
 	if v.InstanceType != "" {
 		s.WriteString(schemas.ResourceConfig_InstanceType, string(v.InstanceType))
 	}
@@ -47330,7 +53745,9 @@ func (v *ResourceSharingConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ResourceSharingConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAbsoluteBorrowLimitResourceList(s, schemas.ResourceSharingConfig_AbsoluteBorrowLimits, v.AbsoluteBorrowLimits)
+	if v.AbsoluteBorrowLimits != nil {
+		serializeAbsoluteBorrowLimitResourceList(s, schemas.ResourceSharingConfig_AbsoluteBorrowLimits, v.AbsoluteBorrowLimits)
+	}
 	if v.BorrowLimit != nil {
 		s.WriteInt32(schemas.ResourceSharingConfig_BorrowLimit, *v.BorrowLimit)
 	}
@@ -47564,7 +53981,9 @@ func (v *RoleGroupAssignment) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *RoleGroupAssignment) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeGroupPatternsList(s, schemas.RoleGroupAssignment_GroupPatterns, v.GroupPatterns)
+	if v.GroupPatterns != nil {
+		serializeGroupPatternsList(s, schemas.RoleGroupAssignment_GroupPatterns, v.GroupPatterns)
+	}
 	if v.RoleName != nil {
 		s.WriteString(schemas.RoleGroupAssignment_RoleName, *v.RoleName)
 	}
@@ -47703,6 +54122,317 @@ func (v *RollingUpdatePolicy) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// A model that an inference router serves, and the destinations that can serve
+// it. When you invoke the router, you name the routing target, and the router
+// sends the request to one of its destinations.
+//
+// Every destination in a routing target must serve the same model, with the same
+// request and response format.
+type RoutingTarget struct {
+
+	// The endpoints and inference components that serve the routing target. Each
+	// destination can appear only once in a routing target.
+	//
+	// In an asynchronous routing target, every destination must be an asynchronous
+	// inference endpoint. In a real-time routing target, no destination can be one.
+	// SageMaker AI checks an endpoint in another account with your credentials, so
+	// both your IAM policy and the endpoint policy must allow
+	// sagemaker:DescribeEndpoint . If an endpoint can't be checked, for example
+	// because it isn't found or can't be read in time, it's accepted, and requests to
+	// it fail if it's the wrong mode.
+	//
+	// This member is required.
+	Destinations []Destination
+
+	// The name of the routing target. Callers specify this name in the
+	// RoutingTargetName parameter when they invoke the inference router. The name must
+	// be unique within the router.
+	//
+	// This member is required.
+	Name *string
+
+	// The asynchronous inference settings of the routing target. Specify this setting
+	// to make the routing target asynchronous. If you omit it, the routing target
+	// serves real-time requests.
+	//
+	// Asynchronous routing targets aren't available in all Amazon Web Services
+	// Regions. For information about asynchronous routing targets and Region
+	// availability, see [Send asynchronous requests through an inference router].
+	//
+	// Because UpdateInferenceRouter replaces all routing targets, include this
+	// setting in every update of an asynchronous routing target.
+	//
+	// For information about asynchronous routing targets, see [Send asynchronous requests through an inference router].
+	//
+	// [Send asynchronous requests through an inference router]: https://docs.aws.amazon.com/sagemaker/latest/dg/inference-router-async.html
+	AsyncInferenceConfig *RoutingTargetAsyncInferenceConfig
+
+	// How the inference router chooses among the routing target's destinations. The
+	// default is LocalRegionFirst .
+	//
+	// LocalRegionFirst The router uses destinations in its own Region first. When the
+	// request leaves the Region, the router spreads it across healthy destinations in
+	// other Regions.
+	//
+	// InstancePoolOrder The router prefers destinations by instance type first and by
+	// Region second. Every destination must be an endpoint that lists the same two or
+	// more instance types, each with a different priority, in the same priority order.
+	// This value is supported only for asynchronous routing targets.
+	//
+	// With either value, the router uses destinations whose health or capacity is
+	// reduced after the others, but doesn't exclude them.
+	RoutingPreference InferenceRouterRoutingPreference
+
+	noSmithyDocumentSerde
+}
+
+func (v *RoutingTarget) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RoutingTarget)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RoutingTarget) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AsyncInferenceConfig != nil {
+		s.WriteStruct(schemas.RoutingTarget_AsyncInferenceConfig)
+		v.AsyncInferenceConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Destinations != nil {
+		serializeDestinationList(s, schemas.RoutingTarget_Destinations, v.Destinations)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.RoutingTarget_Name, *v.Name)
+	}
+	if v.RoutingPreference != "" {
+		s.WriteString(schemas.RoutingTarget_RoutingPreference, string(v.RoutingPreference))
+	}
+}
+func (v *RoutingTarget) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RoutingTarget, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RoutingTarget_AsyncInferenceConfig:
+			v.AsyncInferenceConfig = &RoutingTargetAsyncInferenceConfig{}
+			return v.AsyncInferenceConfig.Deserialize(d)
+		case schemas.RoutingTarget_Destinations:
+			return deserializeDestinationList(d, schemas.RoutingTarget_Destinations, &v.Destinations)
+		case schemas.RoutingTarget_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.RoutingTarget_Name, v.Name)
+		case schemas.RoutingTarget_RoutingPreference:
+			var ev string
+			if err := d.ReadString(schemas.RoutingTarget_RoutingPreference, &ev); err != nil {
+				return err
+			}
+			v.RoutingPreference = InferenceRouterRoutingPreference(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// How the inference router submits asynchronous requests to the destinations of a
+// routing target.
+type RoutingTargetAsyncInferenceClientConfig struct {
+
+	// The maximum time, in seconds, that a request can wait at a destination before
+	// the inference router moves it to another destination. The default is 900
+	// seconds.
+	MaxTimeInBacklogSeconds *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *RoutingTargetAsyncInferenceClientConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RoutingTargetAsyncInferenceClientConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RoutingTargetAsyncInferenceClientConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxTimeInBacklogSeconds != nil {
+		s.WriteInt32(schemas.RoutingTargetAsyncInferenceClientConfig_MaxTimeInBacklogSeconds, *v.MaxTimeInBacklogSeconds)
+	}
+}
+func (v *RoutingTargetAsyncInferenceClientConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RoutingTargetAsyncInferenceClientConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RoutingTargetAsyncInferenceClientConfig_MaxTimeInBacklogSeconds:
+			v.MaxTimeInBacklogSeconds = new(int32)
+			return d.ReadInt32(schemas.RoutingTargetAsyncInferenceClientConfig_MaxTimeInBacklogSeconds, v.MaxTimeInBacklogSeconds)
+		}
+		return nil
+	})
+}
+
+// The asynchronous inference settings of a routing target.
+type RoutingTargetAsyncInferenceConfig struct {
+
+	// The Amazon S3 locations for the results of asynchronous requests, and the
+	// notification settings.
+	//
+	// This member is required.
+	OutputConfig *RoutingTargetAsyncInferenceOutputConfig
+
+	// How the inference router submits requests to destinations.
+	ClientConfig *RoutingTargetAsyncInferenceClientConfig
+
+	noSmithyDocumentSerde
+}
+
+func (v *RoutingTargetAsyncInferenceConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RoutingTargetAsyncInferenceConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RoutingTargetAsyncInferenceConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientConfig != nil {
+		s.WriteStruct(schemas.RoutingTargetAsyncInferenceConfig_ClientConfig)
+		v.ClientConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.OutputConfig != nil {
+		s.WriteStruct(schemas.RoutingTargetAsyncInferenceConfig_OutputConfig)
+		v.OutputConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *RoutingTargetAsyncInferenceConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RoutingTargetAsyncInferenceConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RoutingTargetAsyncInferenceConfig_ClientConfig:
+			v.ClientConfig = &RoutingTargetAsyncInferenceClientConfig{}
+			return v.ClientConfig.Deserialize(d)
+		case schemas.RoutingTargetAsyncInferenceConfig_OutputConfig:
+			v.OutputConfig = &RoutingTargetAsyncInferenceOutputConfig{}
+			return v.OutputConfig.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The Amazon SNS topics that the inference router publishes to. The router
+// publishes one notification for each request. The notification contains the
+// location of the result, not the result itself. The destination endpoints also
+// send their own notifications, if they're configured to.
+type RoutingTargetAsyncInferenceNotificationConfig struct {
+
+	// The ARN of the Amazon SNS topic to publish to when a request fails, or when the
+	// router can't place it on any destination. The topic must be a standard topic,
+	// and can be in any Amazon Web Services Region.
+	ErrorTopic *string
+
+	// The ARN of the Amazon SNS topic to publish to when a request completes. The
+	// topic must be a standard topic, and can be in any Amazon Web Services Region.
+	SuccessTopic *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RoutingTargetAsyncInferenceNotificationConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RoutingTargetAsyncInferenceNotificationConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RoutingTargetAsyncInferenceNotificationConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorTopic != nil {
+		s.WriteString(schemas.RoutingTargetAsyncInferenceNotificationConfig_ErrorTopic, *v.ErrorTopic)
+	}
+	if v.SuccessTopic != nil {
+		s.WriteString(schemas.RoutingTargetAsyncInferenceNotificationConfig_SuccessTopic, *v.SuccessTopic)
+	}
+}
+func (v *RoutingTargetAsyncInferenceNotificationConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RoutingTargetAsyncInferenceNotificationConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RoutingTargetAsyncInferenceNotificationConfig_ErrorTopic:
+			v.ErrorTopic = new(string)
+			return d.ReadString(schemas.RoutingTargetAsyncInferenceNotificationConfig_ErrorTopic, v.ErrorTopic)
+		case schemas.RoutingTargetAsyncInferenceNotificationConfig_SuccessTopic:
+			v.SuccessTopic = new(string)
+			return d.ReadString(schemas.RoutingTargetAsyncInferenceNotificationConfig_SuccessTopic, v.SuccessTopic)
+		}
+		return nil
+	})
+}
+
+// The output settings for the asynchronous requests of a routing target. Every
+// destination writes to the same locations. CreateInferenceRouter and
+// UpdateInferenceRouter don't check who owns the buckets. If another account owns
+// the output bucket, requests fail.
+type RoutingTargetAsyncInferenceOutputConfig struct {
+
+	// The Amazon S3 location for the failure details of failed requests. The bucket
+	// must be in the inference router's Amazon Web Services Region and owned by the
+	// router's account.
+	//
+	// This member is required.
+	S3FailurePath *string
+
+	// The Amazon S3 location for the results of successful requests. The bucket must
+	// be in the inference router's Amazon Web Services Region and owned by the
+	// router's account.
+	//
+	// This member is required.
+	S3OutputPath *string
+
+	// The KMS key that encrypts the results in Amazon S3. You can specify a key ID,
+	// key ARN, alias name, or alias ARN. If any destination is in a different account
+	// or Amazon Web Services Region from the inference router, specify a key ARN or an
+	// alias ARN.
+	KmsKeyId *string
+
+	// The Amazon SNS topics that the inference router publishes to when a request
+	// completes or fails.
+	NotificationConfig *RoutingTargetAsyncInferenceNotificationConfig
+
+	noSmithyDocumentSerde
+}
+
+func (v *RoutingTargetAsyncInferenceOutputConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RoutingTargetAsyncInferenceOutputConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RoutingTargetAsyncInferenceOutputConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.RoutingTargetAsyncInferenceOutputConfig_KmsKeyId, *v.KmsKeyId)
+	}
+	if v.NotificationConfig != nil {
+		s.WriteStruct(schemas.RoutingTargetAsyncInferenceOutputConfig_NotificationConfig)
+		v.NotificationConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.S3FailurePath != nil {
+		s.WriteString(schemas.RoutingTargetAsyncInferenceOutputConfig_S3FailurePath, *v.S3FailurePath)
+	}
+	if v.S3OutputPath != nil {
+		s.WriteString(schemas.RoutingTargetAsyncInferenceOutputConfig_S3OutputPath, *v.S3OutputPath)
+	}
+}
+func (v *RoutingTargetAsyncInferenceOutputConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RoutingTargetAsyncInferenceOutputConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RoutingTargetAsyncInferenceOutputConfig_KmsKeyId:
+			v.KmsKeyId = new(string)
+			return d.ReadString(schemas.RoutingTargetAsyncInferenceOutputConfig_KmsKeyId, v.KmsKeyId)
+		case schemas.RoutingTargetAsyncInferenceOutputConfig_NotificationConfig:
+			v.NotificationConfig = &RoutingTargetAsyncInferenceNotificationConfig{}
+			return v.NotificationConfig.Deserialize(d)
+		case schemas.RoutingTargetAsyncInferenceOutputConfig_S3FailurePath:
+			v.S3FailurePath = new(string)
+			return d.ReadString(schemas.RoutingTargetAsyncInferenceOutputConfig_S3FailurePath, v.S3FailurePath)
+		case schemas.RoutingTargetAsyncInferenceOutputConfig_S3OutputPath:
+			v.S3OutputPath = new(string)
+			return d.ReadString(schemas.RoutingTargetAsyncInferenceOutputConfig_S3OutputPath, v.S3OutputPath)
+		}
+		return nil
+	})
+}
+
 // A collection of settings that apply to an RSessionGateway app.
 type RSessionAppSettings struct {
 
@@ -47730,7 +54460,9 @@ func (v *RSessionAppSettings) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *RSessionAppSettings) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCustomImages(s, schemas.RSessionAppSettings_CustomImages, v.CustomImages)
+	if v.CustomImages != nil {
+		serializeCustomImages(s, schemas.RSessionAppSettings_CustomImages, v.CustomImages)
+	}
 	if v.DefaultResourceSpec != nil {
 		s.WriteStruct(schemas.RSessionAppSettings_DefaultResourceSpec)
 		v.DefaultResourceSpec.SerializeMembers(s)
@@ -48069,13 +54801,17 @@ func (v *S3DataSource) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *S3DataSource) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAttributeNames(s, schemas.S3DataSource_AttributeNames, v.AttributeNames)
+	if v.AttributeNames != nil {
+		serializeAttributeNames(s, schemas.S3DataSource_AttributeNames, v.AttributeNames)
+	}
 	if v.HubAccessConfig != nil {
 		s.WriteStruct(schemas.S3DataSource_HubAccessConfig)
 		v.HubAccessConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeInstanceGroupNames(s, schemas.S3DataSource_InstanceGroupNames, v.InstanceGroupNames)
+	if v.InstanceGroupNames != nil {
+		serializeInstanceGroupNames(s, schemas.S3DataSource_InstanceGroupNames, v.InstanceGroupNames)
+	}
 	if v.ModelAccessConfig != nil {
 		s.WriteStruct(schemas.S3DataSource_ModelAccessConfig)
 		v.ModelAccessConfig.SerializeMembers(s)
@@ -48483,6 +55219,48 @@ func (v *S3StorageConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// A SageMaker AI endpoint that a model monitor configuration monitors.
+type SageMakerEndpointSource struct {
+
+	// The name of the endpoint.
+	//
+	// This member is required.
+	EndpointName *string
+
+	// The name of the production variant on the endpoint.
+	VariantName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SageMakerEndpointSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SageMakerEndpointSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SageMakerEndpointSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EndpointName != nil {
+		s.WriteString(schemas.SageMakerEndpointSource_EndpointName, *v.EndpointName)
+	}
+	if v.VariantName != nil {
+		s.WriteString(schemas.SageMakerEndpointSource_VariantName, *v.VariantName)
+	}
+}
+func (v *SageMakerEndpointSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SageMakerEndpointSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SageMakerEndpointSource_EndpointName:
+			v.EndpointName = new(string)
+			return d.ReadString(schemas.SageMakerEndpointSource_EndpointName, v.EndpointName)
+		case schemas.SageMakerEndpointSource_VariantName:
+			v.VariantName = new(string)
+			return d.ReadString(schemas.SageMakerEndpointSource_VariantName, v.VariantName)
+		}
+		return nil
+	})
+}
+
 // An object containing a recommended scaling policy.
 //
 // The following types satisfy this interface:
@@ -48793,7 +55571,9 @@ func (v *SchedulerConfig) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.IdleResourceSharing != "" {
 		s.WriteString(schemas.SchedulerConfig_IdleResourceSharing, string(v.IdleResourceSharing))
 	}
-	serializePriorityClassList(s, schemas.SchedulerConfig_PriorityClasses, v.PriorityClasses)
+	if v.PriorityClasses != nil {
+		serializePriorityClassList(s, schemas.SchedulerConfig_PriorityClasses, v.PriorityClasses)
+	}
 }
 func (v *SchedulerConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SchedulerConfig, func(s *smithy.Schema) error {
@@ -48865,12 +55645,18 @@ func (v *SearchExpression) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SearchExpression) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeFilterList(s, schemas.SearchExpression_Filters, v.Filters)
-	serializeNestedFiltersList(s, schemas.SearchExpression_NestedFilters, v.NestedFilters)
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.SearchExpression_Filters, v.Filters)
+	}
+	if v.NestedFilters != nil {
+		serializeNestedFiltersList(s, schemas.SearchExpression_NestedFilters, v.NestedFilters)
+	}
 	if v.Operator != "" {
 		s.WriteString(schemas.SearchExpression_Operator, string(v.Operator))
 	}
-	serializeSearchExpressionList(s, schemas.SearchExpression_SubExpressions, v.SubExpressions)
+	if v.SubExpressions != nil {
+		serializeSearchExpressionList(s, schemas.SearchExpression_SubExpressions, v.SubExpressions)
+	}
 }
 func (v *SearchExpression) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SearchExpression, func(s *smithy.Schema) error {
@@ -49341,7 +56127,9 @@ func (v *SelectiveExecutionConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SelectiveExecutionConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSelectedStepList(s, schemas.SelectiveExecutionConfig_SelectedSteps, v.SelectedSteps)
+	if v.SelectedSteps != nil {
+		serializeSelectedStepList(s, schemas.SelectiveExecutionConfig_SelectedSteps, v.SelectedSteps)
+	}
 	if v.SourcePipelineExecutionArn != nil {
 		s.WriteString(schemas.SelectiveExecutionConfig_SourcePipelineExecutionArn, *v.SourcePipelineExecutionArn)
 	}
@@ -49431,23 +56219,8 @@ type ServerlessJobConfig struct {
 
 	//  The maximum sequence length, in tokens, that the customization job supports.
 	// SageMaker uses this value to select a training configuration for the base model
-	// that you specify. The parameter supports the following values:
-	//
-	//   - 1K
-	//
-	//   - 2K
-	//
-	//   - 4K
-	//
-	//   - 8K
-	//
-	//   - 16K
-	//
-	//   - 32K
-	//
-	//   - 64K
-	//
-	//   - 128K
+	// that you specify. The value must be an integer value from 1K to 1024K (for
+	// example, 32K ).
 	//
 	// If you don't specify a value, SageMaker selects a training configuration based
 	// on the other values that you specify. The selection is not restricted to a
@@ -49640,7 +56413,9 @@ func (v *ServiceCatalogProvisioningDetails) SerializeMembers(s smithy.ShapeSeria
 	if v.ProvisioningArtifactId != nil {
 		s.WriteString(schemas.ServiceCatalogProvisioningDetails_ProvisioningArtifactId, *v.ProvisioningArtifactId)
 	}
-	serializeProvisioningParameters(s, schemas.ServiceCatalogProvisioningDetails_ProvisioningParameters, v.ProvisioningParameters)
+	if v.ProvisioningParameters != nil {
+		serializeProvisioningParameters(s, schemas.ServiceCatalogProvisioningDetails_ProvisioningParameters, v.ProvisioningParameters)
+	}
 }
 func (v *ServiceCatalogProvisioningDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ServiceCatalogProvisioningDetails, func(s *smithy.Schema) error {
@@ -49686,7 +56461,9 @@ func (v *ServiceCatalogProvisioningUpdateDetails) SerializeMembers(s smithy.Shap
 	if v.ProvisioningArtifactId != nil {
 		s.WriteString(schemas.ServiceCatalogProvisioningUpdateDetails_ProvisioningArtifactId, *v.ProvisioningArtifactId)
 	}
-	serializeProvisioningParameters(s, schemas.ServiceCatalogProvisioningUpdateDetails_ProvisioningParameters, v.ProvisioningParameters)
+	if v.ProvisioningParameters != nil {
+		serializeProvisioningParameters(s, schemas.ServiceCatalogProvisioningUpdateDetails_ProvisioningParameters, v.ProvisioningParameters)
+	}
 }
 func (v *ServiceCatalogProvisioningUpdateDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ServiceCatalogProvisioningUpdateDetails, func(s *smithy.Schema) error {
@@ -49767,7 +56544,9 @@ func (v *ShadowModeConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ShadowModeConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeShadowModelVariantConfigList(s, schemas.ShadowModeConfig_ShadowModelVariants, v.ShadowModelVariants)
+	if v.ShadowModelVariants != nil {
+		serializeShadowModelVariantConfigList(s, schemas.ShadowModeConfig_ShadowModelVariants, v.ShadowModelVariants)
+	}
 	if v.SourceModelVariantName != nil {
 		s.WriteString(schemas.ShadowModeConfig_SourceModelVariantName, *v.SourceModelVariantName)
 	}
@@ -49936,6 +56715,85 @@ func (v *ShuffleConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Metadata information about the health of a Slurm component on the controller
+// node of a HyperPod cluster.
+type SlurmHealthMetadata struct {
+
+	// The Slurm component that the health information describes. The valid value is
+	// Slurmdbd , the Slurm accounting daemon.
+	//
+	// This member is required.
+	Component SlurmHealthComponent
+
+	// The health of the component. Valid values are Healthy and Unhealthy .
+	//
+	// This member is required.
+	Status SlurmHealthStatus
+
+	// The reason the component is unhealthy. Valid values:
+	//
+	//   - DaemonDown : The daemon is not running, so job accounting records are not
+	//   being written.
+	//
+	//   - DaemonDisabled : The daemon is running and its accounting database is
+	//   responding, but the daemon is not enabled to start automatically. Job accounting
+	//   stops the next time the controller node restarts.
+	//
+	//   - DbUnreachable : The daemon is running, but its accounting database did not
+	//   respond. Job accounting records might not be written.
+	//
+	// This field is omitted when the component is healthy.
+	Reason SlurmHealthReason
+
+	noSmithyDocumentSerde
+}
+
+func (v *SlurmHealthMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SlurmHealthMetadata)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SlurmHealthMetadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Component != "" {
+		s.WriteString(schemas.SlurmHealthMetadata_Component, string(v.Component))
+	}
+	if v.Reason != "" {
+		s.WriteString(schemas.SlurmHealthMetadata_Reason, string(v.Reason))
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.SlurmHealthMetadata_Status, string(v.Status))
+	}
+}
+func (v *SlurmHealthMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SlurmHealthMetadata, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SlurmHealthMetadata_Component:
+			var ev string
+			if err := d.ReadString(schemas.SlurmHealthMetadata_Component, &ev); err != nil {
+				return err
+			}
+			v.Component = SlurmHealthComponent(ev)
+			return nil
+		case schemas.SlurmHealthMetadata_Reason:
+			var ev string
+			if err := d.ReadString(schemas.SlurmHealthMetadata_Reason, &ev); err != nil {
+				return err
+			}
+			v.Reason = SlurmHealthReason(ev)
+			return nil
+		case schemas.SlurmHealthMetadata_Status:
+			var ev string
+			if err := d.ReadString(schemas.SlurmHealthMetadata_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = SlurmHealthStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Specifies an algorithm that was used to create the model package. The algorithm
 // must be either an algorithm resource in your SageMaker account or an algorithm
 // in Amazon Web Services Marketplace that you are subscribed to.
@@ -50025,7 +56883,9 @@ func (v *SourceAlgorithmSpecification) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SourceAlgorithmSpecification) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSourceAlgorithmList(s, schemas.SourceAlgorithmSpecification_SourceAlgorithms, v.SourceAlgorithms)
+	if v.SourceAlgorithms != nil {
+		serializeSourceAlgorithmList(s, schemas.SourceAlgorithmSpecification_SourceAlgorithms, v.SourceAlgorithms)
+	}
 }
 func (v *SourceAlgorithmSpecification) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SourceAlgorithmSpecification, func(s *smithy.Schema) error {
@@ -50067,7 +56927,9 @@ func (v *SourceIpConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SourceIpConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCidrs(s, schemas.SourceIpConfig_Cidrs, v.Cidrs)
+	if v.Cidrs != nil {
+		serializeCidrs(s, schemas.SourceIpConfig_Cidrs, v.Cidrs)
+	}
 }
 func (v *SourceIpConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SourceIpConfig, func(s *smithy.Schema) error {
@@ -50346,7 +57208,9 @@ func (v *SpaceJupyterLabAppSettings) SerializeMembers(s smithy.ShapeSerializer) 
 		v.AppLifecycleManagement.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeCodeRepositories(s, schemas.SpaceJupyterLabAppSettings_CodeRepositories, v.CodeRepositories)
+	if v.CodeRepositories != nil {
+		serializeCodeRepositories(s, schemas.SpaceJupyterLabAppSettings_CodeRepositories, v.CodeRepositories)
+	}
 	if v.DefaultResourceSpec != nil {
 		s.WriteStruct(schemas.SpaceJupyterLabAppSettings_DefaultResourceSpec)
 		v.DefaultResourceSpec.SerializeMembers(s)
@@ -50430,7 +57294,9 @@ func (v *SpaceSettings) SerializeMembers(s smithy.ShapeSerializer) {
 		v.CodeEditorAppSettings.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeCustomFileSystems(s, schemas.SpaceSettings_CustomFileSystems, v.CustomFileSystems)
+	if v.CustomFileSystems != nil {
+		serializeCustomFileSystems(s, schemas.SpaceSettings_CustomFileSystems, v.CustomFileSystems)
+	}
 	if v.JupyterLabAppSettings != nil {
 		s.WriteStruct(schemas.SpaceSettings_JupyterLabAppSettings)
 		v.JupyterLabAppSettings.SerializeMembers(s)
@@ -50933,6 +57799,18 @@ type StudioWebPortalSettings struct {
 	//  The version aliases you are hiding from the Studio user interface.
 	HiddenSageMakerImageVersionAliases []HiddenSageMakerImage
 
+	// The space features that are hidden from the Studio user interface. Valid values:
+	//
+	//   - RemoteAccess - Hides the remote access option for a space.
+	//
+	//   - QuickStartTemplates - Hides the space templates.
+	//
+	//   - SharedSpaceCreation - Hides the option to create shared spaces.
+	//
+	// Hiding a feature changes only what Studio displays. It does not restrict the
+	// corresponding API operations.
+	HiddenSpaceFeatures []SpaceFeature
+
 	noSmithyDocumentSerde
 }
 
@@ -50946,10 +57824,21 @@ func (v *StudioWebPortalSettings) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ExecutionRoleSessionNameMode != "" {
 		s.WriteString(schemas.StudioWebPortalSettings_ExecutionRoleSessionNameMode, string(v.ExecutionRoleSessionNameMode))
 	}
-	serializeHiddenAppTypesList(s, schemas.StudioWebPortalSettings_HiddenAppTypes, v.HiddenAppTypes)
-	serializeHiddenInstanceTypesList(s, schemas.StudioWebPortalSettings_HiddenInstanceTypes, v.HiddenInstanceTypes)
-	serializeHiddenMlToolsList(s, schemas.StudioWebPortalSettings_HiddenMlTools, v.HiddenMlTools)
-	serializeHiddenSageMakerImageVersionAliasesList(s, schemas.StudioWebPortalSettings_HiddenSageMakerImageVersionAliases, v.HiddenSageMakerImageVersionAliases)
+	if v.HiddenAppTypes != nil {
+		serializeHiddenAppTypesList(s, schemas.StudioWebPortalSettings_HiddenAppTypes, v.HiddenAppTypes)
+	}
+	if v.HiddenInstanceTypes != nil {
+		serializeHiddenInstanceTypesList(s, schemas.StudioWebPortalSettings_HiddenInstanceTypes, v.HiddenInstanceTypes)
+	}
+	if v.HiddenMlTools != nil {
+		serializeHiddenMlToolsList(s, schemas.StudioWebPortalSettings_HiddenMlTools, v.HiddenMlTools)
+	}
+	if v.HiddenSageMakerImageVersionAliases != nil {
+		serializeHiddenSageMakerImageVersionAliasesList(s, schemas.StudioWebPortalSettings_HiddenSageMakerImageVersionAliases, v.HiddenSageMakerImageVersionAliases)
+	}
+	if v.HiddenSpaceFeatures != nil {
+		serializeHiddenSpaceFeaturesList(s, schemas.StudioWebPortalSettings_HiddenSpaceFeatures, v.HiddenSpaceFeatures)
+	}
 }
 func (v *StudioWebPortalSettings) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.StudioWebPortalSettings, func(s *smithy.Schema) error {
@@ -50969,6 +57858,8 @@ func (v *StudioWebPortalSettings) Deserialize(d smithy.ShapeDeserializer) error 
 			return deserializeHiddenMlToolsList(d, schemas.StudioWebPortalSettings_HiddenMlTools, &v.HiddenMlTools)
 		case schemas.StudioWebPortalSettings_HiddenSageMakerImageVersionAliases:
 			return deserializeHiddenSageMakerImageVersionAliasesList(d, schemas.StudioWebPortalSettings_HiddenSageMakerImageVersionAliases, &v.HiddenSageMakerImageVersionAliases)
+		case schemas.StudioWebPortalSettings_HiddenSpaceFeatures:
+			return deserializeHiddenSpaceFeaturesList(d, schemas.StudioWebPortalSettings_HiddenSpaceFeatures, &v.HiddenSpaceFeatures)
 		}
 		return nil
 	})
@@ -51471,7 +58362,9 @@ func (v *TargetTrackingScalingPolicyConfiguration) Serialize(s smithy.ShapeSeria
 }
 
 func (v *TargetTrackingScalingPolicyConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeMetricSpecification(s, schemas.TargetTrackingScalingPolicyConfiguration_MetricSpecification, v.MetricSpecification)
+	if v.MetricSpecification != nil {
+		serializeMetricSpecification(s, schemas.TargetTrackingScalingPolicyConfiguration_MetricSpecification, v.MetricSpecification)
+	}
 	if v.TargetValue != nil {
 		s.WriteFloat64(schemas.TargetTrackingScalingPolicyConfiguration_TargetValue, *v.TargetValue)
 	}
@@ -51751,7 +58644,9 @@ func (v *TextGenerationJobConfig) SerializeMembers(s smithy.ShapeSerializer) {
 		v.ModelAccessConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTextGenerationHyperParameters(s, schemas.TextGenerationJobConfig_TextGenerationHyperParameters, v.TextGenerationHyperParameters)
+	if v.TextGenerationHyperParameters != nil {
+		serializeTextGenerationHyperParameters(s, schemas.TextGenerationJobConfig_TextGenerationHyperParameters, v.TextGenerationHyperParameters)
+	}
 }
 func (v *TextGenerationJobConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TextGenerationJobConfig, func(s *smithy.Schema) error {
@@ -52048,7 +58943,9 @@ func (v *TimeSeriesConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TimeSeriesConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeGroupingAttributeNames(s, schemas.TimeSeriesConfig_GroupingAttributeNames, v.GroupingAttributeNames)
+	if v.GroupingAttributeNames != nil {
+		serializeGroupingAttributeNames(s, schemas.TimeSeriesConfig_GroupingAttributeNames, v.GroupingAttributeNames)
+	}
 	if v.ItemIdentifierAttributeName != nil {
 		s.WriteString(schemas.TimeSeriesConfig_ItemIdentifierAttributeName, *v.ItemIdentifierAttributeName)
 	}
@@ -52193,8 +59090,12 @@ func (v *TimeSeriesForecastingJobConfig) SerializeMembers(s smithy.ShapeSerializ
 	if v.ForecastHorizon != nil {
 		s.WriteInt32(schemas.TimeSeriesForecastingJobConfig_ForecastHorizon, *v.ForecastHorizon)
 	}
-	serializeForecastQuantiles(s, schemas.TimeSeriesForecastingJobConfig_ForecastQuantiles, v.ForecastQuantiles)
-	serializeHolidayConfig(s, schemas.TimeSeriesForecastingJobConfig_HolidayConfig, v.HolidayConfig)
+	if v.ForecastQuantiles != nil {
+		serializeForecastQuantiles(s, schemas.TimeSeriesForecastingJobConfig_ForecastQuantiles, v.ForecastQuantiles)
+	}
+	if v.HolidayConfig != nil {
+		serializeHolidayConfig(s, schemas.TimeSeriesForecastingJobConfig_HolidayConfig, v.HolidayConfig)
+	}
 	if v.TimeSeriesConfig != nil {
 		s.WriteStruct(schemas.TimeSeriesForecastingJobConfig_TimeSeriesConfig)
 		v.TimeSeriesConfig.SerializeMembers(s)
@@ -52337,8 +59238,12 @@ func (v *TimeSeriesTransformations) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TimeSeriesTransformations) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAggregationTransformations(s, schemas.TimeSeriesTransformations_Aggregation, v.Aggregation)
-	serializeFillingTransformations(s, schemas.TimeSeriesTransformations_Filling, v.Filling)
+	if v.Aggregation != nil {
+		serializeAggregationTransformations(s, schemas.TimeSeriesTransformations_Aggregation, v.Aggregation)
+	}
+	if v.Filling != nil {
+		serializeFillingTransformations(s, schemas.TimeSeriesTransformations_Filling, v.Filling)
+	}
 }
 func (v *TimeSeriesTransformations) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TimeSeriesTransformations, func(s *smithy.Schema) error {
@@ -52404,6 +59309,90 @@ func (v *TotalHits) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.TotalHits_Value:
 			v.Value = new(int64)
 			return d.ReadInt64(schemas.TotalHits_Value, v.Value)
+		}
+		return nil
+	})
+}
+
+// The tracing configuration of a SageMaker endpoint. Traces include the request
+// and response payloads, and SageMaker sends them to the Amazon CloudWatch Logs
+// log group /aws/sagemaker/Endpoints/<endpoint-name>/traces .
+//
+// You can't enable tracing together with data capture ( EnableCapture set to True
+// in DataCaptureConfig ), with serverless variants, or with multi-model endpoints.
+type TracingConfig struct {
+
+	// Specifies whether tracing is enabled. Set to true to send traces to the log
+	// group. If you don't specify TracingConfig , tracing is disabled.
+	//
+	// This member is required.
+	EnableTracing *bool
+
+	// The percentage of inference requests to trace. Valid values: 0 to 100 . With 0 ,
+	// SageMaker traces no requests.
+	//
+	// This member is required.
+	InitialSamplingPercentage *int32
+
+	// The ID or ARN of the Key Management Service key that SageMaker uses to encrypt
+	// the payloads that it delivers to LargePayloadDeliveryS3Uri . If you specify a
+	// key, you also need to specify LargePayloadDeliveryS3Uri .
+	//
+	// The KmsKeyId can be any of the following formats, in the endpoint's Region:
+	//
+	//   - Key ID – the unique identifier of the key
+	//
+	//   - Key ARN – the Amazon Resource Name (ARN) of the key
+	//
+	//   - Alias name – an alias for the key, starting with alias/
+	//
+	//   - Alias ARN – the ARN of the alias
+	KmsKeyId *string
+
+	// The Amazon S3 URI that SageMaker delivers large request and response payloads
+	// of traced requests to. SageMaker truncates payloads larger than 512 KiB in the
+	// trace and delivers the full payload to the specified S3 URI. If you don't
+	// specify one, only the truncated payload is available.
+	LargePayloadDeliveryS3Uri *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *TracingConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TracingConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TracingConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EnableTracing != nil {
+		s.WriteBool(schemas.TracingConfig_EnableTracing, *v.EnableTracing)
+	}
+	if v.InitialSamplingPercentage != nil {
+		s.WriteInt32(schemas.TracingConfig_InitialSamplingPercentage, *v.InitialSamplingPercentage)
+	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.TracingConfig_KmsKeyId, *v.KmsKeyId)
+	}
+	if v.LargePayloadDeliveryS3Uri != nil {
+		s.WriteString(schemas.TracingConfig_LargePayloadDeliveryS3Uri, *v.LargePayloadDeliveryS3Uri)
+	}
+}
+func (v *TracingConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TracingConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TracingConfig_EnableTracing:
+			v.EnableTracing = new(bool)
+			return d.ReadBool(schemas.TracingConfig_EnableTracing, v.EnableTracing)
+		case schemas.TracingConfig_InitialSamplingPercentage:
+			v.InitialSamplingPercentage = new(int32)
+			return d.ReadInt32(schemas.TracingConfig_InitialSamplingPercentage, v.InitialSamplingPercentage)
+		case schemas.TracingConfig_KmsKeyId:
+			v.KmsKeyId = new(string)
+			return d.ReadString(schemas.TracingConfig_KmsKeyId, v.KmsKeyId)
+		case schemas.TracingConfig_LargePayloadDeliveryS3Uri:
+			v.LargePayloadDeliveryS3Uri = new(string)
+			return d.ReadString(schemas.TracingConfig_LargePayloadDeliveryS3Uri, v.LargePayloadDeliveryS3Uri)
 		}
 		return nil
 	})
@@ -52524,7 +59513,9 @@ func (v *TrafficPattern) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TrafficPattern) SerializeMembers(s smithy.ShapeSerializer) {
-	serializePhases(s, schemas.TrafficPattern_Phases, v.Phases)
+	if v.Phases != nil {
+		serializePhases(s, schemas.TrafficPattern_Phases, v.Phases)
+	}
 	if v.Stairs != nil {
 		s.WriteStruct(schemas.TrafficPattern_Stairs)
 		v.Stairs.SerializeMembers(s)
@@ -52971,8 +59962,12 @@ func (v *TrainingJob) SerializeMembers(s smithy.ShapeSerializer) {
 		v.DebugHookConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeDebugRuleConfigurations(s, schemas.TrainingJob_DebugRuleConfigurations, v.DebugRuleConfigurations)
-	serializeDebugRuleEvaluationStatuses(s, schemas.TrainingJob_DebugRuleEvaluationStatuses, v.DebugRuleEvaluationStatuses)
+	if v.DebugRuleConfigurations != nil {
+		serializeDebugRuleConfigurations(s, schemas.TrainingJob_DebugRuleConfigurations, v.DebugRuleConfigurations)
+	}
+	if v.DebugRuleEvaluationStatuses != nil {
+		serializeDebugRuleEvaluationStatuses(s, schemas.TrainingJob_DebugRuleEvaluationStatuses, v.DebugRuleEvaluationStatuses)
+	}
 	if v.EnableInterContainerTrafficEncryption != nil {
 		s.WriteBool(schemas.TrainingJob_EnableInterContainerTrafficEncryption, *v.EnableInterContainerTrafficEncryption)
 	}
@@ -52982,7 +59977,9 @@ func (v *TrainingJob) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.EnableNetworkIsolation != nil {
 		s.WriteBool(schemas.TrainingJob_EnableNetworkIsolation, *v.EnableNetworkIsolation)
 	}
-	serializeTrainingEnvironmentMap(s, schemas.TrainingJob_Environment, v.Environment)
+	if v.Environment != nil {
+		serializeTrainingEnvironmentMap(s, schemas.TrainingJob_Environment, v.Environment)
+	}
 	if v.ExperimentConfig != nil {
 		s.WriteStruct(schemas.TrainingJob_ExperimentConfig)
 		v.ExperimentConfig.SerializeMembers(s)
@@ -52991,9 +59988,15 @@ func (v *TrainingJob) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FailureReason != nil {
 		s.WriteString(schemas.TrainingJob_FailureReason, *v.FailureReason)
 	}
-	serializeFinalMetricDataList(s, schemas.TrainingJob_FinalMetricDataList, v.FinalMetricDataList)
-	serializeHyperParameters(s, schemas.TrainingJob_HyperParameters, v.HyperParameters)
-	serializeInputDataConfig(s, schemas.TrainingJob_InputDataConfig, v.InputDataConfig)
+	if v.FinalMetricDataList != nil {
+		serializeFinalMetricDataList(s, schemas.TrainingJob_FinalMetricDataList, v.FinalMetricDataList)
+	}
+	if v.HyperParameters != nil {
+		serializeHyperParameters(s, schemas.TrainingJob_HyperParameters, v.HyperParameters)
+	}
+	if v.InputDataConfig != nil {
+		serializeInputDataConfig(s, schemas.TrainingJob_InputDataConfig, v.InputDataConfig)
+	}
 	if v.LabelingJobArn != nil {
 		s.WriteString(schemas.TrainingJob_LabelingJobArn, *v.LabelingJobArn)
 	}
@@ -53039,13 +60042,17 @@ func (v *TrainingJob) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SecondaryStatus != "" {
 		s.WriteString(schemas.TrainingJob_SecondaryStatus, string(v.SecondaryStatus))
 	}
-	serializeSecondaryStatusTransitions(s, schemas.TrainingJob_SecondaryStatusTransitions, v.SecondaryStatusTransitions)
+	if v.SecondaryStatusTransitions != nil {
+		serializeSecondaryStatusTransitions(s, schemas.TrainingJob_SecondaryStatusTransitions, v.SecondaryStatusTransitions)
+	}
 	if v.StoppingCondition != nil {
 		s.WriteStruct(schemas.TrainingJob_StoppingCondition)
 		v.StoppingCondition.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTagList(s, schemas.TrainingJob_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.TrainingJob_Tags, v.Tags)
+	}
 	if v.TensorBoardOutputConfig != nil {
 		s.WriteStruct(schemas.TrainingJob_TensorBoardOutputConfig)
 		v.TensorBoardOutputConfig.SerializeMembers(s)
@@ -53301,8 +60308,12 @@ func (v *TrainingJobDefinition) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TrainingJobDefinition) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeHyperParameters(s, schemas.TrainingJobDefinition_HyperParameters, v.HyperParameters)
-	serializeInputDataConfig(s, schemas.TrainingJobDefinition_InputDataConfig, v.InputDataConfig)
+	if v.HyperParameters != nil {
+		serializeHyperParameters(s, schemas.TrainingJobDefinition_HyperParameters, v.HyperParameters)
+	}
+	if v.InputDataConfig != nil {
+		serializeInputDataConfig(s, schemas.TrainingJobDefinition_InputDataConfig, v.InputDataConfig)
+	}
 	if v.OutputDataConfig != nil {
 		s.WriteStruct(schemas.TrainingJobDefinition_OutputDataConfig)
 		v.OutputDataConfig.SerializeMembers(s)
@@ -53862,19 +60873,20 @@ type TrainingPlanOffering struct {
 	// The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod,
 	// SageMaker Endpoints, Studio apps) for this training plan offering.
 	//
-	// Training plans are specific to their target resource.
+	// You buy a training plan for one target resource. After you buy it, you can
+	// associate the plan with other target resources by using [UpdateTrainingPlan].
 	//
-	//   - A training plan designed for SageMaker training jobs can only be used to
-	//   schedule and run training jobs.
+	//   - SageMaker training jobs use the capacity to schedule and run training jobs.
 	//
-	//   - A training plan for HyperPod clusters can be used exclusively to provide
-	//   compute resources to a cluster's instance group.
+	//   - HyperPod clusters use the capacity to provide compute resources to a
+	//   cluster's instance group.
 	//
-	//   - A training plan for SageMaker endpoints can be used exclusively to provide
-	//   compute resources to SageMaker endpoints for model deployment.
+	//   - SageMaker endpoints use the capacity to provide compute resources for model
+	//   deployment.
 	//
-	//   - A training plan for Studio apps can be used to launch JupyterLab and Code
-	//   Editor apps on reserved training plan capacity.
+	//   - Studio apps use the capacity to launch JupyterLab and Code Editor apps.
+	//
+	// [UpdateTrainingPlan]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html
 	//
 	// This member is required.
 	TargetResources []SageMakerResourceName
@@ -53893,6 +60905,12 @@ type TrainingPlanOffering struct {
 	// The additional minutes beyond whole hours in the total duration for this
 	// training plan offering.
 	DurationMinutes *int64
+
+	// The target resources that a training plan bought from this offering can be
+	// associated with by using [UpdateTrainingPlan], in addition to the offering's target resource.
+	//
+	// [UpdateTrainingPlan]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html
+	EligibleResources []SageMakerResourceName
 
 	// The requested end time that the user specified when searching for the training
 	// plan offering.
@@ -53928,14 +60946,21 @@ func (v *TrainingPlanOffering) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DurationMinutes != nil {
 		s.WriteInt64(schemas.TrainingPlanOffering_DurationMinutes, *v.DurationMinutes)
 	}
+	if v.EligibleResources != nil {
+		serializeSageMakerResourceNames(s, schemas.TrainingPlanOffering_EligibleResources, v.EligibleResources)
+	}
 	if v.RequestedEndTimeBefore != nil {
 		s.WriteTime(schemas.TrainingPlanOffering_RequestedEndTimeBefore, *v.RequestedEndTimeBefore)
 	}
 	if v.RequestedStartTimeAfter != nil {
 		s.WriteTime(schemas.TrainingPlanOffering_RequestedStartTimeAfter, *v.RequestedStartTimeAfter)
 	}
-	serializeReservedCapacityOfferings(s, schemas.TrainingPlanOffering_ReservedCapacityOfferings, v.ReservedCapacityOfferings)
-	serializeSageMakerResourceNames(s, schemas.TrainingPlanOffering_TargetResources, v.TargetResources)
+	if v.ReservedCapacityOfferings != nil {
+		serializeReservedCapacityOfferings(s, schemas.TrainingPlanOffering_ReservedCapacityOfferings, v.ReservedCapacityOfferings)
+	}
+	if v.TargetResources != nil {
+		serializeSageMakerResourceNames(s, schemas.TrainingPlanOffering_TargetResources, v.TargetResources)
+	}
 	if v.TrainingPlanOfferingId != nil {
 		s.WriteString(schemas.TrainingPlanOffering_TrainingPlanOfferingId, *v.TrainingPlanOfferingId)
 	}
@@ -53955,6 +60980,8 @@ func (v *TrainingPlanOffering) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.TrainingPlanOffering_DurationMinutes:
 			v.DurationMinutes = new(int64)
 			return d.ReadInt64(schemas.TrainingPlanOffering_DurationMinutes, v.DurationMinutes)
+		case schemas.TrainingPlanOffering_EligibleResources:
+			return deserializeSageMakerResourceNames(d, schemas.TrainingPlanOffering_EligibleResources, &v.EligibleResources)
 		case schemas.TrainingPlanOffering_RequestedEndTimeBefore:
 			v.RequestedEndTimeBefore = new(time.Time)
 			return d.ReadTime(schemas.TrainingPlanOffering_RequestedEndTimeBefore, v.RequestedEndTimeBefore)
@@ -54036,19 +61063,23 @@ type TrainingPlanSummary struct {
 	// The target resources (e.g., training jobs, HyperPod clusters, Endpoints, Studio
 	// apps) that can use this training plan.
 	//
-	// Training plans are specific to their target resource.
+	// You buy a training plan for one target resource. After you buy it, you can
+	// associate the plan with other target resources by using [UpdateTrainingPlan].
 	//
-	//   - A training plan designed for SageMaker training jobs can only be used to
-	//   schedule and run training jobs.
+	//   - SageMaker training jobs use the capacity to schedule and run training jobs.
 	//
-	//   - A training plan for HyperPod clusters can be used exclusively to provide
-	//   compute resources to a cluster's instance group.
+	//   - HyperPod clusters use the capacity to provide compute resources to a
+	//   cluster's instance group.
 	//
-	//   - A training plan for SageMaker endpoints can be used exclusively to provide
-	//   compute resources to SageMaker endpoints for model deployment.
+	//   - SageMaker endpoints use the capacity to provide compute resources for model
+	//   deployment.
 	//
-	//   - A training plan for Studio apps can be used to launch JupyterLab and Code
-	//   Editor apps on reserved training plan capacity.
+	//   - Studio apps use the capacity to launch JupyterLab and Code Editor apps.
+	//
+	// The first value is the target resource that the plan was bought for. The other
+	// values are the other target resources that can use the plan's capacity.
+	//
+	// [UpdateTrainingPlan]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html
 	TargetResources []SageMakerResourceName
 
 	// The total number of instances reserved in this training plan.
@@ -54088,7 +61119,9 @@ func (v *TrainingPlanSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.InUseInstanceCount != nil {
 		s.WriteInt32(schemas.TrainingPlanSummary_InUseInstanceCount, *v.InUseInstanceCount)
 	}
-	serializeReservedCapacitySummaries(s, schemas.TrainingPlanSummary_ReservedCapacitySummaries, v.ReservedCapacitySummaries)
+	if v.ReservedCapacitySummaries != nil {
+		serializeReservedCapacitySummaries(s, schemas.TrainingPlanSummary_ReservedCapacitySummaries, v.ReservedCapacitySummaries)
+	}
 	if v.StartTime != nil {
 		s.WriteTime(schemas.TrainingPlanSummary_StartTime, *v.StartTime)
 	}
@@ -54098,7 +61131,9 @@ func (v *TrainingPlanSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.StatusMessage != nil {
 		s.WriteString(schemas.TrainingPlanSummary_StatusMessage, *v.StatusMessage)
 	}
-	serializeSageMakerResourceNames(s, schemas.TrainingPlanSummary_TargetResources, v.TargetResources)
+	if v.TargetResources != nil {
+		serializeSageMakerResourceNames(s, schemas.TrainingPlanSummary_TargetResources, v.TargetResources)
+	}
 	if v.TotalInstanceCount != nil {
 		s.WriteInt32(schemas.TrainingPlanSummary_TotalInstanceCount, *v.TotalInstanceCount)
 	}
@@ -54265,6 +61300,388 @@ func (v *TrainingRepositoryAuthConfig) Deserialize(d smithy.ShapeDeserializer) e
 	})
 }
 
+// Contains detailed information about a training session.
+type TrainingSessionDetail struct {
+
+	// The date and time that the training session was created.
+	//
+	// This member is required.
+	CreationTime *time.Time
+
+	// The Amazon Resource Name (ARN) of the training session.
+	//
+	// This member is required.
+	TrainingSessionArn *string
+
+	// The name of the training session.
+	//
+	// This member is required.
+	TrainingSessionName *string
+
+	// The current status of the training session.
+	//
+	// This member is required.
+	TrainingSessionStatus TrainingSessionStatus
+
+	// The billable token usage for the training session.
+	BillableTokenUsage *BillableTokenUsage
+
+	// The date and time that the training session ended.
+	EndTime *time.Time
+
+	// If the training session failed or is blocked, detailed error information.
+	ErrorDetails *string
+
+	// The date and time that the training session was last modified.
+	LastModifiedTime *time.Time
+
+	// The sequence number of the last training operation received by the session.
+	LastReceivedSequenceNumber *int32
+
+	// The Low-Rank Adaptation (LoRA) configuration for the training session.
+	LoraConfig *LoraConfig
+
+	// The configuration for the base model.
+	ModelConfig *TrainingSessionModelConfig
+
+	// The Amazon Resource Name (ARN) of the model package group where checkpoints are
+	// published.
+	ModelPackageGroupArn *string
+
+	// The output configuration for the training session.
+	OutputConfig *TrainingSessionOutputConfig
+
+	// The Amazon Resource Name (ARN) of the IAM role associated with the training
+	// session.
+	RoleArn *string
+
+	// The tags associated with the training session.
+	Tags []Tag
+
+	// The Virtual Private Cloud (VPC) configuration for the training session.
+	VpcConfig *VpcConfig
+
+	noSmithyDocumentSerde
+}
+
+func (v *TrainingSessionDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TrainingSessionDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TrainingSessionDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BillableTokenUsage != nil {
+		s.WriteStruct(schemas.TrainingSessionDetail_BillableTokenUsage)
+		v.BillableTokenUsage.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CreationTime != nil {
+		s.WriteTime(schemas.TrainingSessionDetail_CreationTime, *v.CreationTime)
+	}
+	if v.EndTime != nil {
+		s.WriteTime(schemas.TrainingSessionDetail_EndTime, *v.EndTime)
+	}
+	if v.ErrorDetails != nil {
+		s.WriteString(schemas.TrainingSessionDetail_ErrorDetails, *v.ErrorDetails)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.TrainingSessionDetail_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.LastReceivedSequenceNumber != nil {
+		s.WriteInt32(schemas.TrainingSessionDetail_LastReceivedSequenceNumber, *v.LastReceivedSequenceNumber)
+	}
+	if v.LoraConfig != nil {
+		s.WriteStruct(schemas.TrainingSessionDetail_LoraConfig)
+		v.LoraConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ModelConfig != nil {
+		s.WriteStruct(schemas.TrainingSessionDetail_ModelConfig)
+		v.ModelConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ModelPackageGroupArn != nil {
+		s.WriteString(schemas.TrainingSessionDetail_ModelPackageGroupArn, *v.ModelPackageGroupArn)
+	}
+	if v.OutputConfig != nil {
+		s.WriteStruct(schemas.TrainingSessionDetail_OutputConfig)
+		v.OutputConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RoleArn != nil {
+		s.WriteString(schemas.TrainingSessionDetail_RoleArn, *v.RoleArn)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.TrainingSessionDetail_Tags, v.Tags)
+	}
+	if v.TrainingSessionArn != nil {
+		s.WriteString(schemas.TrainingSessionDetail_TrainingSessionArn, *v.TrainingSessionArn)
+	}
+	if v.TrainingSessionName != nil {
+		s.WriteString(schemas.TrainingSessionDetail_TrainingSessionName, *v.TrainingSessionName)
+	}
+	if v.TrainingSessionStatus != "" {
+		s.WriteString(schemas.TrainingSessionDetail_TrainingSessionStatus, string(v.TrainingSessionStatus))
+	}
+	if v.VpcConfig != nil {
+		s.WriteStruct(schemas.TrainingSessionDetail_VpcConfig)
+		v.VpcConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *TrainingSessionDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TrainingSessionDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TrainingSessionDetail_BillableTokenUsage:
+			v.BillableTokenUsage = &BillableTokenUsage{}
+			return v.BillableTokenUsage.Deserialize(d)
+		case schemas.TrainingSessionDetail_CreationTime:
+			v.CreationTime = new(time.Time)
+			return d.ReadTime(schemas.TrainingSessionDetail_CreationTime, v.CreationTime)
+		case schemas.TrainingSessionDetail_EndTime:
+			v.EndTime = new(time.Time)
+			return d.ReadTime(schemas.TrainingSessionDetail_EndTime, v.EndTime)
+		case schemas.TrainingSessionDetail_ErrorDetails:
+			v.ErrorDetails = new(string)
+			return d.ReadString(schemas.TrainingSessionDetail_ErrorDetails, v.ErrorDetails)
+		case schemas.TrainingSessionDetail_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.TrainingSessionDetail_LastModifiedTime, v.LastModifiedTime)
+		case schemas.TrainingSessionDetail_LastReceivedSequenceNumber:
+			v.LastReceivedSequenceNumber = new(int32)
+			return d.ReadInt32(schemas.TrainingSessionDetail_LastReceivedSequenceNumber, v.LastReceivedSequenceNumber)
+		case schemas.TrainingSessionDetail_LoraConfig:
+			v.LoraConfig = &LoraConfig{}
+			return v.LoraConfig.Deserialize(d)
+		case schemas.TrainingSessionDetail_ModelConfig:
+			v.ModelConfig = &TrainingSessionModelConfig{}
+			return v.ModelConfig.Deserialize(d)
+		case schemas.TrainingSessionDetail_ModelPackageGroupArn:
+			v.ModelPackageGroupArn = new(string)
+			return d.ReadString(schemas.TrainingSessionDetail_ModelPackageGroupArn, v.ModelPackageGroupArn)
+		case schemas.TrainingSessionDetail_OutputConfig:
+			v.OutputConfig = &TrainingSessionOutputConfig{}
+			return v.OutputConfig.Deserialize(d)
+		case schemas.TrainingSessionDetail_RoleArn:
+			v.RoleArn = new(string)
+			return d.ReadString(schemas.TrainingSessionDetail_RoleArn, v.RoleArn)
+		case schemas.TrainingSessionDetail_Tags:
+			return deserializeTagList(d, schemas.TrainingSessionDetail_Tags, &v.Tags)
+		case schemas.TrainingSessionDetail_TrainingSessionArn:
+			v.TrainingSessionArn = new(string)
+			return d.ReadString(schemas.TrainingSessionDetail_TrainingSessionArn, v.TrainingSessionArn)
+		case schemas.TrainingSessionDetail_TrainingSessionName:
+			v.TrainingSessionName = new(string)
+			return d.ReadString(schemas.TrainingSessionDetail_TrainingSessionName, v.TrainingSessionName)
+		case schemas.TrainingSessionDetail_TrainingSessionStatus:
+			var ev string
+			if err := d.ReadString(schemas.TrainingSessionDetail_TrainingSessionStatus, &ev); err != nil {
+				return err
+			}
+			v.TrainingSessionStatus = TrainingSessionStatus(ev)
+			return nil
+		case schemas.TrainingSessionDetail_VpcConfig:
+			v.VpcConfig = &VpcConfig{}
+			return v.VpcConfig.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The configuration for the base model used in a training session.
+type TrainingSessionModelConfig struct {
+
+	// The Amazon Resource Name (ARN) of the base foundation model from SageMaker Hub.
+	//
+	// This member is required.
+	BaseModelArn *string
+
+	// Specifies whether you accept the end-user license agreement (EULA) for gated
+	// models.
+	AcceptEula *bool
+
+	noSmithyDocumentSerde
+}
+
+func (v *TrainingSessionModelConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TrainingSessionModelConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TrainingSessionModelConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AcceptEula != nil {
+		s.WriteBool(schemas.TrainingSessionModelConfig_AcceptEula, *v.AcceptEula)
+	}
+	if v.BaseModelArn != nil {
+		s.WriteString(schemas.TrainingSessionModelConfig_BaseModelArn, *v.BaseModelArn)
+	}
+}
+func (v *TrainingSessionModelConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TrainingSessionModelConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TrainingSessionModelConfig_AcceptEula:
+			v.AcceptEula = new(bool)
+			return d.ReadBool(schemas.TrainingSessionModelConfig_AcceptEula, v.AcceptEula)
+		case schemas.TrainingSessionModelConfig_BaseModelArn:
+			v.BaseModelArn = new(string)
+			return d.ReadString(schemas.TrainingSessionModelConfig_BaseModelArn, v.BaseModelArn)
+		}
+		return nil
+	})
+}
+
+// The output configuration for a training session, including the Amazon S3
+// location for checkpoints and model artifacts, and optional encryption settings.
+type TrainingSessionOutputConfig struct {
+
+	// The Amazon S3 location where training session outputs, including checkpoints
+	// and model artifacts, are stored.
+	//
+	// This member is required.
+	S3Location *TrainingSessionS3Location
+
+	noSmithyDocumentSerde
+}
+
+func (v *TrainingSessionOutputConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TrainingSessionOutputConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TrainingSessionOutputConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.S3Location != nil {
+		s.WriteStruct(schemas.TrainingSessionOutputConfig_S3Location)
+		v.S3Location.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *TrainingSessionOutputConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TrainingSessionOutputConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TrainingSessionOutputConfig_S3Location:
+			v.S3Location = &TrainingSessionS3Location{}
+			return v.S3Location.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Specifies the Amazon S3 path and optional encryption settings for training
+// session output data, including checkpoints, model artifacts, and invocation
+// results.
+type TrainingSessionS3Location struct {
+
+	// The Amazon S3 path where training session outputs are stored.
+	//
+	// This member is required.
+	Path *string
+
+	// The Amazon Resource Name (ARN) of the KMS key used to encrypt output data. If
+	// not specified, the default Amazon S3 encryption is used.
+	KmsKeyArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *TrainingSessionS3Location) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TrainingSessionS3Location)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TrainingSessionS3Location) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.KmsKeyArn != nil {
+		s.WriteString(schemas.TrainingSessionS3Location_KmsKeyArn, *v.KmsKeyArn)
+	}
+	if v.Path != nil {
+		s.WriteString(schemas.TrainingSessionS3Location_Path, *v.Path)
+	}
+}
+func (v *TrainingSessionS3Location) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TrainingSessionS3Location, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TrainingSessionS3Location_KmsKeyArn:
+			v.KmsKeyArn = new(string)
+			return d.ReadString(schemas.TrainingSessionS3Location_KmsKeyArn, v.KmsKeyArn)
+		case schemas.TrainingSessionS3Location_Path:
+			v.Path = new(string)
+			return d.ReadString(schemas.TrainingSessionS3Location_Path, v.Path)
+		}
+		return nil
+	})
+}
+
+// Contains summary information about a training session.
+type TrainingSessionSummary struct {
+
+	// The date and time that the training session was created.
+	//
+	// This member is required.
+	CreationTime *time.Time
+
+	// The Amazon Resource Name (ARN) of the training session.
+	//
+	// This member is required.
+	TrainingSessionArn *string
+
+	// The current status of the training session.
+	//
+	// This member is required.
+	TrainingSessionStatus TrainingSessionStatus
+
+	// The date and time that the training session was last modified.
+	LastModifiedTime *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *TrainingSessionSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TrainingSessionSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TrainingSessionSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreationTime != nil {
+		s.WriteTime(schemas.TrainingSessionSummary_CreationTime, *v.CreationTime)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.TrainingSessionSummary_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.TrainingSessionArn != nil {
+		s.WriteString(schemas.TrainingSessionSummary_TrainingSessionArn, *v.TrainingSessionArn)
+	}
+	if v.TrainingSessionStatus != "" {
+		s.WriteString(schemas.TrainingSessionSummary_TrainingSessionStatus, string(v.TrainingSessionStatus))
+	}
+}
+func (v *TrainingSessionSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TrainingSessionSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TrainingSessionSummary_CreationTime:
+			v.CreationTime = new(time.Time)
+			return d.ReadTime(schemas.TrainingSessionSummary_CreationTime, v.CreationTime)
+		case schemas.TrainingSessionSummary_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.TrainingSessionSummary_LastModifiedTime, v.LastModifiedTime)
+		case schemas.TrainingSessionSummary_TrainingSessionArn:
+			v.TrainingSessionArn = new(string)
+			return d.ReadString(schemas.TrainingSessionSummary_TrainingSessionArn, v.TrainingSessionArn)
+		case schemas.TrainingSessionSummary_TrainingSessionStatus:
+			var ev string
+			if err := d.ReadString(schemas.TrainingSessionSummary_TrainingSessionStatus, &ev); err != nil {
+				return err
+			}
+			v.TrainingSessionStatus = TrainingSessionStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Defines how the algorithm is used for a training job.
 type TrainingSpecification struct {
 
@@ -54324,14 +61741,24 @@ func (v *TrainingSpecification) SerializeMembers(s smithy.ShapeSerializer) {
 		v.AdditionalS3DataSource.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeMetricDefinitionList(s, schemas.TrainingSpecification_MetricDefinitions, v.MetricDefinitions)
-	serializeHyperParameterSpecifications(s, schemas.TrainingSpecification_SupportedHyperParameters, v.SupportedHyperParameters)
-	serializeTrainingInstanceTypes(s, schemas.TrainingSpecification_SupportedTrainingInstanceTypes, v.SupportedTrainingInstanceTypes)
-	serializeHyperParameterTuningJobObjectives(s, schemas.TrainingSpecification_SupportedTuningJobObjectiveMetrics, v.SupportedTuningJobObjectiveMetrics)
+	if v.MetricDefinitions != nil {
+		serializeMetricDefinitionList(s, schemas.TrainingSpecification_MetricDefinitions, v.MetricDefinitions)
+	}
+	if v.SupportedHyperParameters != nil {
+		serializeHyperParameterSpecifications(s, schemas.TrainingSpecification_SupportedHyperParameters, v.SupportedHyperParameters)
+	}
+	if v.SupportedTrainingInstanceTypes != nil {
+		serializeTrainingInstanceTypes(s, schemas.TrainingSpecification_SupportedTrainingInstanceTypes, v.SupportedTrainingInstanceTypes)
+	}
+	if v.SupportedTuningJobObjectiveMetrics != nil {
+		serializeHyperParameterTuningJobObjectives(s, schemas.TrainingSpecification_SupportedTuningJobObjectiveMetrics, v.SupportedTuningJobObjectiveMetrics)
+	}
 	if v.SupportsDistributedTraining != nil {
 		s.WriteBool(schemas.TrainingSpecification_SupportsDistributedTraining, *v.SupportsDistributedTraining)
 	}
-	serializeChannelSpecifications(s, schemas.TrainingSpecification_TrainingChannels, v.TrainingChannels)
+	if v.TrainingChannels != nil {
+		serializeChannelSpecifications(s, schemas.TrainingSpecification_TrainingChannels, v.TrainingChannels)
+	}
 	if v.TrainingImage != nil {
 		s.WriteString(schemas.TrainingSpecification_TrainingImage, *v.TrainingImage)
 	}
@@ -54664,7 +62091,9 @@ func (v *TransformJob) SerializeMembers(s smithy.ShapeSerializer) {
 		v.DataProcessing.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTransformEnvironmentMap(s, schemas.TransformJob_Environment, v.Environment)
+	if v.Environment != nil {
+		serializeTransformEnvironmentMap(s, schemas.TransformJob_Environment, v.Environment)
+	}
 	if v.ExperimentConfig != nil {
 		s.WriteStruct(schemas.TransformJob_ExperimentConfig)
 		v.ExperimentConfig.SerializeMembers(s)
@@ -54690,7 +62119,9 @@ func (v *TransformJob) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ModelName != nil {
 		s.WriteString(schemas.TransformJob_ModelName, *v.ModelName)
 	}
-	serializeTagList(s, schemas.TransformJob_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.TransformJob_Tags, v.Tags)
+	}
 	if v.TransformEndTime != nil {
 		s.WriteTime(schemas.TransformJob_TransformEndTime, *v.TransformEndTime)
 	}
@@ -54854,7 +62285,9 @@ func (v *TransformJobDefinition) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.BatchStrategy != "" {
 		s.WriteString(schemas.TransformJobDefinition_BatchStrategy, string(v.BatchStrategy))
 	}
-	serializeTransformEnvironmentMap(s, schemas.TransformJobDefinition_Environment, v.Environment)
+	if v.Environment != nil {
+		serializeTransformEnvironmentMap(s, schemas.TransformJobDefinition_Environment, v.Environment)
+	}
 	if v.MaxConcurrentTransforms != nil {
 		s.WriteInt32(schemas.TransformJobDefinition_MaxConcurrentTransforms, *v.MaxConcurrentTransforms)
 	}
@@ -55436,11 +62869,15 @@ func (v *Trial) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Source.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTagList(s, schemas.Trial_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.Trial_Tags, v.Tags)
+	}
 	if v.TrialArn != nil {
 		s.WriteString(schemas.Trial_TrialArn, *v.TrialArn)
 	}
-	serializeTrialComponentSimpleSummaries(s, schemas.Trial_TrialComponentSummaries, v.TrialComponentSummaries)
+	if v.TrialComponentSummaries != nil {
+		serializeTrialComponentSimpleSummaries(s, schemas.Trial_TrialComponentSummaries, v.TrialComponentSummaries)
+	}
 	if v.TrialName != nil {
 		s.WriteString(schemas.Trial_TrialName, *v.TrialName)
 	}
@@ -55585,7 +63022,9 @@ func (v *TrialComponent) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.EndTime != nil {
 		s.WriteTime(schemas.TrialComponent_EndTime, *v.EndTime)
 	}
-	serializeTrialComponentArtifacts(s, schemas.TrialComponent_InputArtifacts, v.InputArtifacts)
+	if v.InputArtifacts != nil {
+		serializeTrialComponentArtifacts(s, schemas.TrialComponent_InputArtifacts, v.InputArtifacts)
+	}
 	if v.LastModifiedBy != nil {
 		s.WriteStruct(schemas.TrialComponent_LastModifiedBy)
 		v.LastModifiedBy.SerializeMembers(s)
@@ -55602,10 +63041,18 @@ func (v *TrialComponent) SerializeMembers(s smithy.ShapeSerializer) {
 		v.MetadataProperties.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTrialComponentMetricSummaries(s, schemas.TrialComponent_Metrics, v.Metrics)
-	serializeTrialComponentArtifacts(s, schemas.TrialComponent_OutputArtifacts, v.OutputArtifacts)
-	serializeTrialComponentParameters(s, schemas.TrialComponent_Parameters, v.Parameters)
-	serializeParents(s, schemas.TrialComponent_Parents, v.Parents)
+	if v.Metrics != nil {
+		serializeTrialComponentMetricSummaries(s, schemas.TrialComponent_Metrics, v.Metrics)
+	}
+	if v.OutputArtifacts != nil {
+		serializeTrialComponentArtifacts(s, schemas.TrialComponent_OutputArtifacts, v.OutputArtifacts)
+	}
+	if v.Parameters != nil {
+		serializeTrialComponentParameters(s, schemas.TrialComponent_Parameters, v.Parameters)
+	}
+	if v.Parents != nil {
+		serializeParents(s, schemas.TrialComponent_Parents, v.Parents)
+	}
 	if v.RunName != nil {
 		s.WriteString(schemas.TrialComponent_RunName, *v.RunName)
 	}
@@ -55627,7 +63074,9 @@ func (v *TrialComponent) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Status.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTagList(s, schemas.TrialComponent_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.TrialComponent_Tags, v.Tags)
+	}
 	if v.TrialComponentArn != nil {
 		s.WriteString(schemas.TrialComponent_TrialComponentArn, *v.TrialComponentArn)
 	}
@@ -57256,7 +64705,8 @@ type UserContext struct {
 	DomainId *string
 
 	// The IAM Identity details associated with the user. These details are associated
-	// with model package groups, model packages, and project entities only.
+	// with model package groups, model packages, project entities, hubs, and hub
+	// content only.
 	IamIdentity *IamIdentity
 
 	// The Amazon Resource Name (ARN) of the user's profile.
@@ -57517,7 +64967,9 @@ func (v *UserSettings) SerializeMembers(s smithy.ShapeSerializer) {
 		v.CodeEditorAppSettings.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeCustomFileSystemConfigs(s, schemas.UserSettings_CustomFileSystemConfigs, v.CustomFileSystemConfigs)
+	if v.CustomFileSystemConfigs != nil {
+		serializeCustomFileSystemConfigs(s, schemas.UserSettings_CustomFileSystemConfigs, v.CustomFileSystemConfigs)
+	}
 	if v.CustomPosixUserConfig != nil {
 		s.WriteStruct(schemas.UserSettings_CustomPosixUserConfig)
 		v.CustomPosixUserConfig.SerializeMembers(s)
@@ -57554,7 +65006,9 @@ func (v *UserSettings) SerializeMembers(s smithy.ShapeSerializer) {
 		v.RStudioServerProAppSettings.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeSecurityGroupIds(s, schemas.UserSettings_SecurityGroups, v.SecurityGroups)
+	if v.SecurityGroups != nil {
+		serializeSecurityGroupIds(s, schemas.UserSettings_SecurityGroups, v.SecurityGroups)
+	}
 	if v.SharingSettings != nil {
 		s.WriteStruct(schemas.UserSettings_SharingSettings)
 		v.SharingSettings.SerializeMembers(s)
@@ -57743,6 +65197,11 @@ type Vertex struct {
 	// The type of resource of the lineage entity.
 	LineageType LineageType
 
+	// The source of the lineage entity. QueryLineage returns this only when you set
+	// IncludeSource to True . QueryLineage doesn't return the source for a deleted
+	// entity or for an entity in another account.
+	Source *VertexSource
+
 	// The type of the lineage entity resource. For example: DataSet , Model , Endpoint
 	// , etc...
 	Type *string
@@ -57763,6 +65222,11 @@ func (v *Vertex) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LineageType != "" {
 		s.WriteString(schemas.Vertex_LineageType, string(v.LineageType))
 	}
+	if v.Source != nil {
+		s.WriteStruct(schemas.Vertex_Source)
+		v.Source.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.Type != nil {
 		s.WriteString(schemas.Vertex_Type, *v.Type)
 	}
@@ -57780,9 +65244,44 @@ func (v *Vertex) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.LineageType = LineageType(ev)
 			return nil
+		case schemas.Vertex_Source:
+			v.Source = &VertexSource{}
+			return v.Source.Deserialize(d)
 		case schemas.Vertex_Type:
 			v.Type = new(string)
 			return d.ReadString(schemas.Vertex_Type, v.Type)
+		}
+		return nil
+	})
+}
+
+// Information about the source of a lineage entity, such as its URI.
+type VertexSource struct {
+
+	// The URI of the source of the lineage entity. For a trial component, this is the
+	// ARN of the job that created it.
+	SourceUri *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *VertexSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VertexSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VertexSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SourceUri != nil {
+		s.WriteString(schemas.VertexSource_SourceUri, *v.SourceUri)
+	}
+}
+func (v *VertexSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VertexSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VertexSource_SourceUri:
+			v.SourceUri = new(string)
+			return d.ReadString(schemas.VertexSource_SourceUri, v.SourceUri)
 		}
 		return nil
 	})
@@ -57866,8 +65365,12 @@ func (v *VpcConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *VpcConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeVpcSecurityGroupIds(s, schemas.VpcConfig_SecurityGroupIds, v.SecurityGroupIds)
-	serializeSubnets(s, schemas.VpcConfig_Subnets, v.Subnets)
+	if v.SecurityGroupIds != nil {
+		serializeVpcSecurityGroupIds(s, schemas.VpcConfig_SecurityGroupIds, v.SecurityGroupIds)
+	}
+	if v.Subnets != nil {
+		serializeSubnets(s, schemas.VpcConfig_Subnets, v.Subnets)
+	}
 }
 func (v *VpcConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.VpcConfig, func(s *smithy.Schema) error {
@@ -58177,8 +65680,12 @@ func (v *WorkforceVpcConfigRequest) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *WorkforceVpcConfigRequest) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeWorkforceSecurityGroupIds(s, schemas.WorkforceVpcConfigRequest_SecurityGroupIds, v.SecurityGroupIds)
-	serializeWorkforceSubnets(s, schemas.WorkforceVpcConfigRequest_Subnets, v.Subnets)
+	if v.SecurityGroupIds != nil {
+		serializeWorkforceSecurityGroupIds(s, schemas.WorkforceVpcConfigRequest_SecurityGroupIds, v.SecurityGroupIds)
+	}
+	if v.Subnets != nil {
+		serializeWorkforceSubnets(s, schemas.WorkforceVpcConfigRequest_Subnets, v.Subnets)
+	}
 	if v.VpcId != nil {
 		s.WriteString(schemas.WorkforceVpcConfigRequest_VpcId, *v.VpcId)
 	}
@@ -58232,8 +65739,12 @@ func (v *WorkforceVpcConfigResponse) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *WorkforceVpcConfigResponse) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeWorkforceSecurityGroupIds(s, schemas.WorkforceVpcConfigResponse_SecurityGroupIds, v.SecurityGroupIds)
-	serializeWorkforceSubnets(s, schemas.WorkforceVpcConfigResponse_Subnets, v.Subnets)
+	if v.SecurityGroupIds != nil {
+		serializeWorkforceSecurityGroupIds(s, schemas.WorkforceVpcConfigResponse_SecurityGroupIds, v.SecurityGroupIds)
+	}
+	if v.Subnets != nil {
+		serializeWorkforceSubnets(s, schemas.WorkforceVpcConfigResponse_Subnets, v.Subnets)
+	}
 	if v.VpcEndpointId != nil {
 		s.WriteString(schemas.WorkforceVpcConfigResponse_VpcEndpointId, *v.VpcEndpointId)
 	}
@@ -58398,13 +65909,17 @@ func (v *Workteam) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LastUpdatedDate != nil {
 		s.WriteTime(schemas.Workteam_LastUpdatedDate, *v.LastUpdatedDate)
 	}
-	serializeMemberDefinitions(s, schemas.Workteam_MemberDefinitions, v.MemberDefinitions)
+	if v.MemberDefinitions != nil {
+		serializeMemberDefinitions(s, schemas.Workteam_MemberDefinitions, v.MemberDefinitions)
+	}
 	if v.NotificationConfiguration != nil {
 		s.WriteStruct(schemas.Workteam_NotificationConfiguration)
 		v.NotificationConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeProductListings(s, schemas.Workteam_ProductListingIds, v.ProductListingIds)
+	if v.ProductListingIds != nil {
+		serializeProductListings(s, schemas.Workteam_ProductListingIds, v.ProductListingIds)
+	}
 	if v.SubDomain != nil {
 		s.WriteString(schemas.Workteam_SubDomain, *v.SubDomain)
 	}
@@ -58473,19 +65988,22 @@ type UnknownUnionMember struct {
 	noSmithyDocumentSerde
 }
 
-func (*UnknownUnionMember) isAIAdapterSource()                     {}
-func (*UnknownUnionMember) isAIBenchmarkTarget()                   {}
-func (*UnknownUnionMember) isAIDatasetConfig()                     {}
-func (*UnknownUnionMember) isAIModelSource()                       {}
-func (*UnknownUnionMember) isAutoMLProblemTypeConfig()             {}
-func (*UnknownUnionMember) isAutoMLProblemTypeResolvedAttributes() {}
-func (*UnknownUnionMember) isClusterInstanceStorageConfig()        {}
-func (*UnknownUnionMember) isCollectionConfig()                    {}
-func (*UnknownUnionMember) isCustomFileSystem()                    {}
-func (*UnknownUnionMember) isCustomFileSystemConfig()              {}
-func (*UnknownUnionMember) isEventMetadata()                       {}
-func (*UnknownUnionMember) isMetricSpecification()                 {}
-func (*UnknownUnionMember) isOptimizationConfig()                  {}
-func (*UnknownUnionMember) isScalingPolicy()                       {}
-func (*UnknownUnionMember) isTrialComponentParameterValue()        {}
-func (*UnknownUnionMember) isWorkloadSpec()                        {}
+func (*UnknownUnionMember) isAIAdapterSource()                        {}
+func (*UnknownUnionMember) isAIBenchmarkTarget()                      {}
+func (*UnknownUnionMember) isAIDatasetConfig()                        {}
+func (*UnknownUnionMember) isAIModelSource()                          {}
+func (*UnknownUnionMember) isAutoMLProblemTypeConfig()                {}
+func (*UnknownUnionMember) isAutoMLProblemTypeResolvedAttributes()    {}
+func (*UnknownUnionMember) isCapacityReservationResourceAssociation() {}
+func (*UnknownUnionMember) isClusterInstanceStorageConfig()           {}
+func (*UnknownUnionMember) isCollectionConfig()                       {}
+func (*UnknownUnionMember) isCustomFileSystem()                       {}
+func (*UnknownUnionMember) isCustomFileSystemConfig()                 {}
+func (*UnknownUnionMember) isEvaluationConfig()                       {}
+func (*UnknownUnionMember) isEventMetadata()                          {}
+func (*UnknownUnionMember) isMetricSpecification()                    {}
+func (*UnknownUnionMember) isMonitoringSource()                       {}
+func (*UnknownUnionMember) isOptimizationConfig()                     {}
+func (*UnknownUnionMember) isScalingPolicy()                          {}
+func (*UnknownUnionMember) isTrialComponentParameterValue()           {}
+func (*UnknownUnionMember) isWorkloadSpec()                           {}

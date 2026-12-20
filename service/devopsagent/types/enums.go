@@ -19,6 +19,29 @@ func (AgentSpacePreferenceKey) Values() []AgentSpacePreferenceKey {
 	}
 }
 
+type AgentSpaceRelationshipType string
+
+// Enum values for AgentSpaceRelationshipType
+const (
+	AgentSpaceRelationshipTypeLead       AgentSpaceRelationshipType = "lead"
+	AgentSpaceRelationshipTypeMember     AgentSpaceRelationshipType = "member"
+	AgentSpaceRelationshipTypeDependency AgentSpaceRelationshipType = "dependency"
+	AgentSpaceRelationshipTypeConsumer   AgentSpaceRelationshipType = "consumer"
+)
+
+// Values returns all known values for AgentSpaceRelationshipType. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AgentSpaceRelationshipType) Values() []AgentSpaceRelationshipType {
+	return []AgentSpaceRelationshipType{
+		"lead",
+		"member",
+		"dependency",
+		"consumer",
+	}
+}
+
 type ApprovalActionType string
 
 // Enum values for ApprovalActionType
@@ -99,6 +122,25 @@ func (AuthFlow) Values() []AuthFlow {
 	}
 }
 
+type AwsSourceMode string
+
+// Enum values for AwsSourceMode
+const (
+	AwsSourceModeStandalone   AwsSourceMode = "standalone"
+	AwsSourceModeOrganization AwsSourceMode = "organization"
+)
+
+// Values returns all known values for AwsSourceMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AwsSourceMode) Values() []AwsSourceMode {
+	return []AwsSourceMode{
+		"standalone",
+		"organization",
+	}
+}
+
 type CapabilityType string
 
 // Enum values for CapabilityType
@@ -107,6 +149,8 @@ const (
 	CapabilityTypeReleaseReadinessReview CapabilityType = "RELEASE_READINESS_REVIEW"
 	// Release readiness review automated testing capability.
 	CapabilityTypeReleaseReadinessReviewAutomatedTesting CapabilityType = "RELEASE_READINESS_REVIEW_AUTOMATED_TESTING"
+	CapabilityTypeCodeChangeRiskAnalysis                 CapabilityType = "CODE_CHANGE_RISK_ANALYSIS"
+	CapabilityTypeCodeChangeRiskAnalysisAutomatedTesting CapabilityType = "CODE_CHANGE_RISK_ANALYSIS_AUTOMATED_TESTING"
 )
 
 // Values returns all known values for CapabilityType. Note that this can be
@@ -117,6 +161,73 @@ func (CapabilityType) Values() []CapabilityType {
 	return []CapabilityType{
 		"RELEASE_READINESS_REVIEW",
 		"RELEASE_READINESS_REVIEW_AUTOMATED_TESTING",
+		"CODE_CHANGE_RISK_ANALYSIS",
+		"CODE_CHANGE_RISK_ANALYSIS_AUTOMATED_TESTING",
+	}
+}
+
+type ChatArchiveStatus string
+
+// Enum values for ChatArchiveStatus
+const (
+	ChatArchiveStatusActive   ChatArchiveStatus = "ACTIVE"
+	ChatArchiveStatusArchived ChatArchiveStatus = "ARCHIVED"
+)
+
+// Values returns all known values for ChatArchiveStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ChatArchiveStatus) Values() []ChatArchiveStatus {
+	return []ChatArchiveStatus{
+		"ACTIVE",
+		"ARCHIVED",
+	}
+}
+
+type ConflictExceptionReason string
+
+// Enum values for ConflictExceptionReason
+const (
+	ConflictExceptionReasonChatArchived ConflictExceptionReason = "CHAT_ARCHIVED"
+)
+
+// Values returns all known values for ConflictExceptionReason. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ConflictExceptionReason) Values() []ConflictExceptionReason {
+	return []ConflictExceptionReason{
+		"CHAT_ARCHIVED",
+	}
+}
+
+type DayOfWeek string
+
+// Enum values for DayOfWeek
+const (
+	DayOfWeekMonday    DayOfWeek = "MONDAY"
+	DayOfWeekTuesday   DayOfWeek = "TUESDAY"
+	DayOfWeekWednesday DayOfWeek = "WEDNESDAY"
+	DayOfWeekThursday  DayOfWeek = "THURSDAY"
+	DayOfWeekFriday    DayOfWeek = "FRIDAY"
+	DayOfWeekSaturday  DayOfWeek = "SATURDAY"
+	DayOfWeekSunday    DayOfWeek = "SUNDAY"
+)
+
+// Values returns all known values for DayOfWeek. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DayOfWeek) Values() []DayOfWeek {
+	return []DayOfWeek{
+		"MONDAY",
+		"TUESDAY",
+		"WEDNESDAY",
+		"THURSDAY",
+		"FRIDAY",
+		"SATURDAY",
+		"SUNDAY",
 	}
 }
 
@@ -257,6 +368,25 @@ func (GoalType) Values() []GoalType {
 	}
 }
 
+type IncludedData string
+
+// Enum values for IncludedData
+const (
+	IncludedDataMetadataOnly IncludedData = "METADATA_ONLY"
+	IncludedDataAllData      IncludedData = "ALL_DATA"
+)
+
+// Values returns all known values for IncludedData. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IncludedData) Values() []IncludedData {
+	return []IncludedData{
+		"METADATA_ONLY",
+		"ALL_DATA",
+	}
+}
+
 type IpAddressType string
 
 // Enum values for IpAddressType
@@ -289,7 +419,8 @@ const (
 	// API key-based authentication.
 	MCPServerAuthorizationMethodApiKey MCPServerAuthorizationMethod = "api-key"
 	// Bearer token authentication (RFC 6750).
-	MCPServerAuthorizationMethodBearerToken MCPServerAuthorizationMethod = "bearer-token"
+	MCPServerAuthorizationMethodBearerToken   MCPServerAuthorizationMethod = "bearer-token"
+	MCPServerAuthorizationMethodCustomHeaders MCPServerAuthorizationMethod = "custom-headers"
 )
 
 // Values returns all known values for MCPServerAuthorizationMethod. Note that
@@ -303,6 +434,7 @@ func (MCPServerAuthorizationMethod) Values() []MCPServerAuthorizationMethod {
 		"oauth-3lo",
 		"api-key",
 		"bearer-token",
+		"custom-headers",
 	}
 }
 
@@ -346,6 +478,70 @@ func (NewRelicRegion) Values() []NewRelicRegion {
 	}
 }
 
+type NotificationDeliveryStatus string
+
+// Enum values for NotificationDeliveryStatus
+const (
+	NotificationDeliveryStatusEnabled  NotificationDeliveryStatus = "ENABLED"
+	NotificationDeliveryStatusDisabled NotificationDeliveryStatus = "DISABLED"
+)
+
+// Values returns all known values for NotificationDeliveryStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NotificationDeliveryStatus) Values() []NotificationDeliveryStatus {
+	return []NotificationDeliveryStatus{
+		"ENABLED",
+		"DISABLED",
+	}
+}
+
+type NotificationFilterPriority string
+
+// Enum values for NotificationFilterPriority
+const (
+	NotificationFilterPriorityCritical NotificationFilterPriority = "CRITICAL"
+	NotificationFilterPriorityHigh     NotificationFilterPriority = "HIGH"
+	NotificationFilterPriorityMedium   NotificationFilterPriority = "MEDIUM"
+	NotificationFilterPriorityLow      NotificationFilterPriority = "LOW"
+	NotificationFilterPriorityMinimal  NotificationFilterPriority = "MINIMAL"
+)
+
+// Values returns all known values for NotificationFilterPriority. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NotificationFilterPriority) Values() []NotificationFilterPriority {
+	return []NotificationFilterPriority{
+		"CRITICAL",
+		"HIGH",
+		"MEDIUM",
+		"LOW",
+		"MINIMAL",
+	}
+}
+
+type NotificationFilterTriageOutcome string
+
+// Enum values for NotificationFilterTriageOutcome
+const (
+	NotificationFilterTriageOutcomeLinked  NotificationFilterTriageOutcome = "LINKED"
+	NotificationFilterTriageOutcomeSkipped NotificationFilterTriageOutcome = "SKIPPED"
+)
+
+// Values returns all known values for NotificationFilterTriageOutcome. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NotificationFilterTriageOutcome) Values() []NotificationFilterTriageOutcome {
+	return []NotificationFilterTriageOutcome{
+		"LINKED",
+		"SKIPPED",
+	}
+}
+
 type OrderType string
 
 // Enum values for OrderType
@@ -364,6 +560,35 @@ func (OrderType) Values() []OrderType {
 	return []OrderType{
 		"ASC",
 		"DESC",
+	}
+}
+
+type OrgSourceAccountReasonCode string
+
+// Enum values for OrgSourceAccountReasonCode
+const (
+	OrgSourceAccountReasonCodeAccountSuspended              OrgSourceAccountReasonCode = "accountSuspended"
+	OrgSourceAccountReasonCodeAccountNotInScope             OrgSourceAccountReasonCode = "accountNotInScope"
+	OrgSourceAccountReasonCodeManagementAccountNotSupported OrgSourceAccountReasonCode = "managementAccountNotSupported"
+	OrgSourceAccountReasonCodeStackInstanceInoperable       OrgSourceAccountReasonCode = "stackInstanceInoperable"
+	OrgSourceAccountReasonCodeAccessDenied                  OrgSourceAccountReasonCode = "accessDenied"
+	OrgSourceAccountReasonCodeDeploymentFailed              OrgSourceAccountReasonCode = "deploymentFailed"
+	OrgSourceAccountReasonCodeSecondaryAccountLimitExceeded OrgSourceAccountReasonCode = "secondaryAccountLimitExceeded"
+)
+
+// Values returns all known values for OrgSourceAccountReasonCode. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (OrgSourceAccountReasonCode) Values() []OrgSourceAccountReasonCode {
+	return []OrgSourceAccountReasonCode{
+		"accountSuspended",
+		"accountNotInScope",
+		"managementAccountNotSupported",
+		"stackInstanceInoperable",
+		"accessDenied",
+		"deploymentFailed",
+		"secondaryAccountLimitExceeded",
 	}
 }
 
@@ -394,6 +619,7 @@ const (
 	PostRegisterServiceSupportedServiceRemoteAgent PostRegisterServiceSupportedService = "remoteagent"
 	// Remote A2A agent with SigV4 authentication.
 	PostRegisterServiceSupportedServiceRemoteAgentSigv4 PostRegisterServiceSupportedService = "remoteagentsigv4"
+	PostRegisterServiceSupportedServiceAgentspace       PostRegisterServiceSupportedService = "agentspace"
 )
 
 // Values returns all known values for PostRegisterServiceSupportedService. Note
@@ -417,6 +643,7 @@ func (PostRegisterServiceSupportedService) Values() []PostRegisterServiceSupport
 		"mcpserversigv4",
 		"remoteagent",
 		"remoteagentsigv4",
+		"agentspace",
 	}
 }
 
@@ -627,6 +854,7 @@ const (
 	ServiceSlack        Service = "slack"
 	ServiceAzure        Service = "azure"
 	ServiceAzureDevops  Service = "azuredevops"
+	ServiceMsTeams      Service = "msteams"
 	ServiceDynatrace    Service = "dynatrace"
 	ServiceServicenow   Service = "servicenow"
 	ServicePagerduty    Service = "pagerduty"
@@ -650,6 +878,7 @@ const (
 	ServiceRemoteAgent Service = "remoteagent"
 	// Remote A2A agent with SigV4 authentication.
 	ServiceRemoteAgentSigv4 Service = "remoteagentsigv4"
+	ServiceAgentspace       Service = "agentspace"
 )
 
 // Values returns all known values for Service. Note that this can be expanded in
@@ -662,6 +891,7 @@ func (Service) Values() []Service {
 		"slack",
 		"azure",
 		"azuredevops",
+		"msteams",
 		"dynatrace",
 		"servicenow",
 		"pagerduty",
@@ -676,6 +906,7 @@ func (Service) Values() []Service {
 		"mcpserversigv4",
 		"remoteagent",
 		"remoteagentsigv4",
+		"agentspace",
 	}
 }
 
@@ -796,7 +1027,8 @@ const (
 	// Task for reviewing changes for production readiness
 	TaskTypeReleaseReadinessReview TaskType = "RELEASE_READINESS_REVIEW"
 	// Task for automated release testing
-	TaskTypeReleaseTesting TaskType = "RELEASE_TESTING"
+	TaskTypeReleaseTesting         TaskType = "RELEASE_TESTING"
+	TaskTypeCodeChangeRiskAnalysis TaskType = "CODE_CHANGE_RISK_ANALYSIS"
 )
 
 // Values returns all known values for TaskType. Note that this can be expanded in
@@ -809,6 +1041,7 @@ func (TaskType) Values() []TaskType {
 		"EVALUATION",
 		"RELEASE_READINESS_REVIEW",
 		"RELEASE_TESTING",
+		"CODE_CHANGE_RISK_ANALYSIS",
 	}
 }
 

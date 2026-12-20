@@ -15,9 +15,21 @@ func serializeAcceptedTerm(s smithy.ShapeSerializer, schema *smithy.Schema, v Ac
 		vv.Value.SerializeMembers(s)
 		s.CloseStruct()
 		s.CloseUnion()
+	case *AcceptedTermMemberCommitmentTerm:
+		s.WriteUnion(schema, schemas.AcceptedTerm_commitmentTerm)
+		s.WriteStruct(schemas.AcceptedTerm_commitmentTerm)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
 	case *AcceptedTermMemberConfigurableUpfrontPricingTerm:
 		s.WriteUnion(schema, schemas.AcceptedTerm_configurableUpfrontPricingTerm)
 		s.WriteStruct(schemas.AcceptedTerm_configurableUpfrontPricingTerm)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *AcceptedTermMemberDiscountPricingTerm:
+		s.WriteUnion(schema, schemas.AcceptedTerm_discountPricingTerm)
+		s.WriteStruct(schemas.AcceptedTerm_discountPricingTerm)
 		vv.Value.SerializeMembers(s)
 		s.CloseStruct()
 		s.CloseUnion()
@@ -90,6 +102,169 @@ func serializeAcceptedTerm(s smithy.ShapeSerializer, schema *smithy.Schema, v Ac
 	}
 }
 
+func serializeAgreementApprovalPlan(s smithy.ShapeSerializer, schema *smithy.Schema, v AgreementApprovalPlan) {
+	switch vv := v.(type) {
+	case *AgreementApprovalPlanMemberBuyerAgreementApprovalPlan:
+		s.WriteUnion(schema, schemas.AgreementApprovalPlan_buyerAgreementApprovalPlan)
+		s.WriteStruct(schemas.AgreementApprovalPlan_buyerAgreementApprovalPlan)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
+func serializeAgreementApprovalPlanInput(s smithy.ShapeSerializer, schema *smithy.Schema, v AgreementApprovalPlanInput) {
+	switch vv := v.(type) {
+	case *AgreementApprovalPlanInputMemberBuyerAgreementApprovalPlanInput:
+		s.WriteUnion(schema, schemas.AgreementApprovalPlanInput_buyerAgreementApprovalPlanInput)
+		s.WriteStruct(schemas.AgreementApprovalPlanInput_buyerAgreementApprovalPlanInput)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
+func serializeAgreementRequestTerm(s smithy.ShapeSerializer, schema *smithy.Schema, v AgreementRequestTerm) {
+	switch vv := v.(type) {
+	case *AgreementRequestTermMemberByolPricingTerm:
+		s.WriteUnion(schema, schemas.AgreementRequestTerm_byolPricingTerm)
+		s.WriteStruct(schemas.AgreementRequestTerm_byolPricingTerm)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *AgreementRequestTermMemberCommitmentTerm:
+		s.WriteUnion(schema, schemas.AgreementRequestTerm_commitmentTerm)
+		s.WriteStruct(schemas.AgreementRequestTerm_commitmentTerm)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *AgreementRequestTermMemberConfigurableUpfrontPricingTerm:
+		s.WriteUnion(schema, schemas.AgreementRequestTerm_configurableUpfrontPricingTerm)
+		s.WriteStruct(schemas.AgreementRequestTerm_configurableUpfrontPricingTerm)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *AgreementRequestTermMemberDiscountPricingTerm:
+		s.WriteUnion(schema, schemas.AgreementRequestTerm_discountPricingTerm)
+		s.WriteStruct(schemas.AgreementRequestTerm_discountPricingTerm)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *AgreementRequestTermMemberFixedUpfrontPricingTerm:
+		s.WriteUnion(schema, schemas.AgreementRequestTerm_fixedUpfrontPricingTerm)
+		s.WriteStruct(schemas.AgreementRequestTerm_fixedUpfrontPricingTerm)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *AgreementRequestTermMemberFreeTrialPricingTerm:
+		s.WriteUnion(schema, schemas.AgreementRequestTerm_freeTrialPricingTerm)
+		s.WriteStruct(schemas.AgreementRequestTerm_freeTrialPricingTerm)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *AgreementRequestTermMemberLegalTerm:
+		s.WriteUnion(schema, schemas.AgreementRequestTerm_legalTerm)
+		s.WriteStruct(schemas.AgreementRequestTerm_legalTerm)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *AgreementRequestTermMemberNetPaymentTerm:
+		s.WriteUnion(schema, schemas.AgreementRequestTerm_netPaymentTerm)
+		s.WriteStruct(schemas.AgreementRequestTerm_netPaymentTerm)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *AgreementRequestTermMemberPaymentScheduleTerm:
+		s.WriteUnion(schema, schemas.AgreementRequestTerm_paymentScheduleTerm)
+		s.WriteStruct(schemas.AgreementRequestTerm_paymentScheduleTerm)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *AgreementRequestTermMemberRecurringPaymentTerm:
+		s.WriteUnion(schema, schemas.AgreementRequestTerm_recurringPaymentTerm)
+		s.WriteStruct(schemas.AgreementRequestTerm_recurringPaymentTerm)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *AgreementRequestTermMemberRenewalTerm:
+		s.WriteUnion(schema, schemas.AgreementRequestTerm_renewalTerm)
+		s.WriteStruct(schemas.AgreementRequestTerm_renewalTerm)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *AgreementRequestTermMemberSupportTerm:
+		s.WriteUnion(schema, schemas.AgreementRequestTerm_supportTerm)
+		s.WriteStruct(schemas.AgreementRequestTerm_supportTerm)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *AgreementRequestTermMemberUsageBasedPricingTerm:
+		s.WriteUnion(schema, schemas.AgreementRequestTerm_usageBasedPricingTerm)
+		s.WriteStruct(schemas.AgreementRequestTerm_usageBasedPricingTerm)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *AgreementRequestTermMemberValidityTerm:
+		s.WriteUnion(schema, schemas.AgreementRequestTerm_validityTerm)
+		s.WriteStruct(schemas.AgreementRequestTerm_validityTerm)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *AgreementRequestTermMemberVariablePaymentTerm:
+		s.WriteUnion(schema, schemas.AgreementRequestTerm_variablePaymentTerm)
+		s.WriteStruct(schemas.AgreementRequestTerm_variablePaymentTerm)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
+func serializeApprover(s smithy.ShapeSerializer, schema *smithy.Schema, v Approver) {
+	switch vv := v.(type) {
+	case *ApproverMemberAwsOrganizationAdminApprover:
+		s.WriteUnion(schema, schemas.Approver_awsOrganizationAdminApprover)
+		s.WriteStruct(schemas.Approver_awsOrganizationAdminApprover)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *ApproverMemberEmailApprover:
+		s.WriteUnion(schema, schemas.Approver_emailApprover)
+		s.WriteStruct(schemas.Approver_emailApprover)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *ApproverMemberProcurementToolApprover:
+		s.WriteUnion(schema, schemas.Approver_procurementToolApprover)
+		s.WriteStruct(schemas.Approver_procurementToolApprover)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
+func serializeApproverOutcome(s smithy.ShapeSerializer, schema *smithy.Schema, v ApproverOutcome) {
+	switch vv := v.(type) {
+	case *ApproverOutcomeMemberAwsOrganizationApproverOutcome:
+		s.WriteUnion(schema, schemas.ApproverOutcome_awsOrganizationApproverOutcome)
+		s.WriteStruct(schemas.ApproverOutcome_awsOrganizationApproverOutcome)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *ApproverOutcomeMemberEmailApproverOutcome:
+		s.WriteUnion(schema, schemas.ApproverOutcome_emailApproverOutcome)
+		s.WriteStruct(schemas.ApproverOutcome_emailApproverOutcome)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *ApproverOutcomeMemberProcurementToolApproverOutcome:
+		s.WriteUnion(schema, schemas.ApproverOutcome_procurementToolApproverOutcome)
+		s.WriteStruct(schemas.ApproverOutcome_procurementToolApproverOutcome)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
 func serializePriceIncrease(s smithy.ShapeSerializer, schema *smithy.Schema, v PriceIncrease) {
 	switch vv := v.(type) {
 	case *PriceIncreaseMemberFixedPercentage:
@@ -148,8 +323,16 @@ func deserializeAcceptedTerm(d smithy.ShapeDeserializer, s *smithy.Schema, v *Ac
 			vv := &AcceptedTermMemberByolPricingTerm{}
 			*v = vv
 			return vv.Deserialize(d)
+		case schemas.AcceptedTerm_commitmentTerm:
+			vv := &AcceptedTermMemberCommitmentTerm{}
+			*v = vv
+			return vv.Deserialize(d)
 		case schemas.AcceptedTerm_configurableUpfrontPricingTerm:
 			vv := &AcceptedTermMemberConfigurableUpfrontPricingTerm{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.AcceptedTerm_discountPricingTerm:
+			vv := &AcceptedTermMemberDiscountPricingTerm{}
 			*v = vv
 			return vv.Deserialize(d)
 		case schemas.AcceptedTerm_fixedUpfrontPricingTerm:
@@ -194,6 +377,138 @@ func deserializeAcceptedTerm(d smithy.ShapeDeserializer, s *smithy.Schema, v *Ac
 			return vv.Deserialize(d)
 		case schemas.AcceptedTerm_variablePaymentTerm:
 			vv := &AcceptedTermMemberVariablePaymentTerm{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+func deserializeAgreementApprovalPlan(d smithy.ShapeDeserializer, s *smithy.Schema, v *AgreementApprovalPlan) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.AgreementApprovalPlan_buyerAgreementApprovalPlan:
+			vv := &AgreementApprovalPlanMemberBuyerAgreementApprovalPlan{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+func deserializeAgreementApprovalPlanInput(d smithy.ShapeDeserializer, s *smithy.Schema, v *AgreementApprovalPlanInput) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.AgreementApprovalPlanInput_buyerAgreementApprovalPlanInput:
+			vv := &AgreementApprovalPlanInputMemberBuyerAgreementApprovalPlanInput{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+func deserializeAgreementRequestTerm(d smithy.ShapeDeserializer, s *smithy.Schema, v *AgreementRequestTerm) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.AgreementRequestTerm_byolPricingTerm:
+			vv := &AgreementRequestTermMemberByolPricingTerm{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.AgreementRequestTerm_commitmentTerm:
+			vv := &AgreementRequestTermMemberCommitmentTerm{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.AgreementRequestTerm_configurableUpfrontPricingTerm:
+			vv := &AgreementRequestTermMemberConfigurableUpfrontPricingTerm{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.AgreementRequestTerm_discountPricingTerm:
+			vv := &AgreementRequestTermMemberDiscountPricingTerm{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.AgreementRequestTerm_fixedUpfrontPricingTerm:
+			vv := &AgreementRequestTermMemberFixedUpfrontPricingTerm{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.AgreementRequestTerm_freeTrialPricingTerm:
+			vv := &AgreementRequestTermMemberFreeTrialPricingTerm{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.AgreementRequestTerm_legalTerm:
+			vv := &AgreementRequestTermMemberLegalTerm{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.AgreementRequestTerm_netPaymentTerm:
+			vv := &AgreementRequestTermMemberNetPaymentTerm{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.AgreementRequestTerm_paymentScheduleTerm:
+			vv := &AgreementRequestTermMemberPaymentScheduleTerm{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.AgreementRequestTerm_recurringPaymentTerm:
+			vv := &AgreementRequestTermMemberRecurringPaymentTerm{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.AgreementRequestTerm_renewalTerm:
+			vv := &AgreementRequestTermMemberRenewalTerm{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.AgreementRequestTerm_supportTerm:
+			vv := &AgreementRequestTermMemberSupportTerm{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.AgreementRequestTerm_usageBasedPricingTerm:
+			vv := &AgreementRequestTermMemberUsageBasedPricingTerm{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.AgreementRequestTerm_validityTerm:
+			vv := &AgreementRequestTermMemberValidityTerm{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.AgreementRequestTerm_variablePaymentTerm:
+			vv := &AgreementRequestTermMemberVariablePaymentTerm{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+func deserializeApprover(d smithy.ShapeDeserializer, s *smithy.Schema, v *Approver) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.Approver_awsOrganizationAdminApprover:
+			vv := &ApproverMemberAwsOrganizationAdminApprover{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.Approver_emailApprover:
+			vv := &ApproverMemberEmailApprover{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.Approver_procurementToolApprover:
+			vv := &ApproverMemberProcurementToolApprover{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+func deserializeApproverOutcome(d smithy.ShapeDeserializer, s *smithy.Schema, v *ApproverOutcome) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.ApproverOutcome_awsOrganizationApproverOutcome:
+			vv := &ApproverOutcomeMemberAwsOrganizationApproverOutcome{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.ApproverOutcome_emailApproverOutcome:
+			vv := &ApproverOutcomeMemberEmailApproverOutcome{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.ApproverOutcome_procurementToolApproverOutcome:
+			vv := &ApproverOutcomeMemberProcurementToolApproverOutcome{}
 			*v = vv
 			return vv.Deserialize(d)
 		}
@@ -250,9 +565,6 @@ func deserializeTermTemplate(d smithy.ShapeDeserializer, s *smithy.Schema, v *Te
 }
 
 func serializeAcceptedTermList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AcceptedTerm) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		serializeAcceptedTerm(s, schema.ListMember(), vv)
@@ -260,10 +572,53 @@ func serializeAcceptedTermList(s smithy.ShapeSerializer, schema *smithy.Schema, 
 	s.CloseList()
 }
 
-func serializeAgreementCancellationRequestSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AgreementCancellationRequestSummary) {
-	if v == nil {
-		return
+func serializeAgreementApprovalPlanInputs(s smithy.ShapeSerializer, schema *smithy.Schema, v []AgreementApprovalPlanInput) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		serializeAgreementApprovalPlanInput(s, schema.ListMember(), vv)
 	}
+	s.CloseList()
+}
+
+func serializeAgreementApprovalPlans(s smithy.ShapeSerializer, schema *smithy.Schema, v []AgreementApprovalPlan) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		serializeAgreementApprovalPlan(s, schema.ListMember(), vv)
+	}
+	s.CloseList()
+}
+
+func serializeAgreementApprovalPurchaseOrders(s smithy.ShapeSerializer, schema *smithy.Schema, v []AgreementApprovalPurchaseOrder) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeAgreementApprovalResources(s smithy.ShapeSerializer, schema *smithy.Schema, v []AgreementApprovalResource) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeAgreementApprovalSummaries(s smithy.ShapeSerializer, schema *smithy.Schema, v []AgreementApprovalSummary) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeAgreementCancellationRequestSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AgreementCancellationRequestSummary) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -274,9 +629,6 @@ func serializeAgreementCancellationRequestSummaryList(s smithy.ShapeSerializer, 
 }
 
 func serializeAgreementEntitlementList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AgreementEntitlement) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -287,9 +639,6 @@ func serializeAgreementEntitlementList(s smithy.ShapeSerializer, schema *smithy.
 }
 
 func serializeAgreementInvoiceLineItemGroupSummaries(s smithy.ShapeSerializer, schema *smithy.Schema, v []AgreementInvoiceLineItemGroupSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -299,10 +648,25 @@ func serializeAgreementInvoiceLineItemGroupSummaries(s smithy.ShapeSerializer, s
 	s.CloseList()
 }
 
-func serializeAgreementViewSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AgreementViewSummary) {
-	if v == nil {
-		return
+func serializeAgreementRequestSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AgreementRequestSummary) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
 	}
+	s.CloseList()
+}
+
+func serializeAgreementRequestTermList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AgreementRequestTerm) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		serializeAgreementRequestTerm(s, schema.ListMember(), vv)
+	}
+	s.CloseList()
+}
+
+func serializeAgreementViewSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AgreementViewSummary) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -313,9 +677,6 @@ func serializeAgreementViewSummaryList(s smithy.ShapeSerializer, schema *smithy.
 }
 
 func serializeBatchCreateBillingAdjustmentErrorList(s smithy.ShapeSerializer, schema *smithy.Schema, v []BatchCreateBillingAdjustmentError) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -326,9 +687,6 @@ func serializeBatchCreateBillingAdjustmentErrorList(s smithy.ShapeSerializer, sc
 }
 
 func serializeBatchCreateBillingAdjustmentItemList(s smithy.ShapeSerializer, schema *smithy.Schema, v []BatchCreateBillingAdjustmentItem) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -339,9 +697,6 @@ func serializeBatchCreateBillingAdjustmentItemList(s smithy.ShapeSerializer, sch
 }
 
 func serializeBatchCreateBillingAdjustmentRequestEntryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []BatchCreateBillingAdjustmentRequestEntry) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -352,9 +707,6 @@ func serializeBatchCreateBillingAdjustmentRequestEntryList(s smithy.ShapeSeriali
 }
 
 func serializeBillingAdjustmentSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []BillingAdjustmentSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -364,10 +716,73 @@ func serializeBillingAdjustmentSummaryList(s smithy.ShapeSerializer, schema *smi
 	s.CloseList()
 }
 
-func serializeCharges(s smithy.ShapeSerializer, schema *smithy.Schema, v []Charge) {
-	if v == nil {
-		return
+func serializeBuyerAgreementApprovalGroups(s smithy.ShapeSerializer, schema *smithy.Schema, v []BuyerAgreementApprovalGroup) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
 	}
+	s.CloseList()
+}
+
+func serializeBuyerAgreementApprovalLevels(s smithy.ShapeSerializer, schema *smithy.Schema, v []BuyerAgreementApprovalLevel) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeBuyerAgreementApprovalPlanGroups(s smithy.ShapeSerializer, schema *smithy.Schema, v []BuyerAgreementApprovalPlanGroup) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeBuyerAgreementApprovalPlanLevels(s smithy.ShapeSerializer, schema *smithy.Schema, v []BuyerAgreementApprovalPlanLevel) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeBuyerAgreementApprovalPolicyRules(s smithy.ShapeSerializer, schema *smithy.Schema, v []BuyerAgreementApprovalPolicyRule) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeBuyerApproverOutcomes(s smithy.ShapeSerializer, schema *smithy.Schema, v []ApproverOutcome) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		serializeApproverOutcome(s, schema.ListMember(), vv)
+	}
+	s.CloseList()
+}
+
+func serializeBuyerApprovers(s smithy.ShapeSerializer, schema *smithy.Schema, v []Approver) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		serializeApprover(s, schema.ListMember(), vv)
+	}
+	s.CloseList()
+}
+
+func serializeCharges(s smithy.ShapeSerializer, schema *smithy.Schema, v []Charge) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -378,9 +793,24 @@ func serializeCharges(s smithy.ShapeSerializer, schema *smithy.Schema, v []Charg
 }
 
 func serializeConfigurableUpfrontRateCardList(s smithy.ShapeSerializer, schema *smithy.Schema, v []ConfigurableUpfrontRateCardItem) {
-	if v == nil {
-		return
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
 	}
+	s.CloseList()
+}
+
+func serializeContactTypeList(s smithy.ShapeSerializer, schema *smithy.Schema, v []ContactType) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeDimensionDiscountList(s smithy.ShapeSerializer, schema *smithy.Schema, v []DimensionDiscount) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -391,9 +821,16 @@ func serializeConfigurableUpfrontRateCardList(s smithy.ShapeSerializer, schema *
 }
 
 func serializeDimensionList(s smithy.ShapeSerializer, schema *smithy.Schema, v []Dimension) {
-	if v == nil {
-		return
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
 	}
+	s.CloseList()
+}
+
+func serializeDiscountRuleList(s smithy.ShapeSerializer, schema *smithy.Schema, v []DiscountRule) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -404,9 +841,6 @@ func serializeDimensionList(s smithy.ShapeSerializer, schema *smithy.Schema, v [
 }
 
 func serializeDocumentList(s smithy.ShapeSerializer, schema *smithy.Schema, v []DocumentItem) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -417,9 +851,6 @@ func serializeDocumentList(s smithy.ShapeSerializer, schema *smithy.Schema, v []
 }
 
 func serializeEntitlementList(s smithy.ShapeSerializer, schema *smithy.Schema, v []Entitlement) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -430,9 +861,6 @@ func serializeEntitlementList(s smithy.ShapeSerializer, schema *smithy.Schema, v
 }
 
 func serializeExpectedChargeList(s smithy.ShapeSerializer, schema *smithy.Schema, v []ExpectedCharge) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -443,9 +871,6 @@ func serializeExpectedChargeList(s smithy.ShapeSerializer, schema *smithy.Schema
 }
 
 func serializeFilterList(s smithy.ShapeSerializer, schema *smithy.Schema, v []Filter) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -456,9 +881,6 @@ func serializeFilterList(s smithy.ShapeSerializer, schema *smithy.Schema, v []Fi
 }
 
 func serializeFilterValueList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -467,9 +889,6 @@ func serializeFilterValueList(s smithy.ShapeSerializer, schema *smithy.Schema, v
 }
 
 func serializeGrantList(s smithy.ShapeSerializer, schema *smithy.Schema, v []GrantItem) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -480,9 +899,6 @@ func serializeGrantList(s smithy.ShapeSerializer, schema *smithy.Schema, v []Gra
 }
 
 func serializeItemizedChargeList(s smithy.ShapeSerializer, schema *smithy.Schema, v []ItemizedCharge) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -492,10 +908,15 @@ func serializeItemizedChargeList(s smithy.ShapeSerializer, schema *smithy.Schema
 	s.CloseList()
 }
 
-func serializePaymentRequestSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PaymentRequestSummary) {
-	if v == nil {
-		return
+func serializePaymentRequestApprovalStrategyList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PaymentRequestApprovalStrategy) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
 	}
+	s.CloseList()
+}
+
+func serializePaymentRequestSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PaymentRequestSummary) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -506,9 +927,16 @@ func serializePaymentRequestSummaryList(s smithy.ShapeSerializer, schema *smithy
 }
 
 func serializePaymentScheduleEntryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PaymentScheduleEntry) {
-	if v == nil {
-		return
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
 	}
+	s.CloseList()
+}
+
+func serializeProductList(s smithy.ShapeSerializer, schema *smithy.Schema, v []DiscountProduct) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -519,9 +947,6 @@ func serializePaymentScheduleEntryList(s smithy.ShapeSerializer, schema *smithy.
 }
 
 func serializePurchaseOrders(s smithy.ShapeSerializer, schema *smithy.Schema, v []PurchaseOrder) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -532,9 +957,16 @@ func serializePurchaseOrders(s smithy.ShapeSerializer, schema *smithy.Schema, v 
 }
 
 func serializeRateCardList(s smithy.ShapeSerializer, schema *smithy.Schema, v []RateCardItem) {
-	if v == nil {
-		return
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
 	}
+	s.CloseList()
+}
+
+func serializeRegionalPriceList(s smithy.ShapeSerializer, schema *smithy.Schema, v []RegionalPrice) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -545,9 +977,6 @@ func serializeRateCardList(s smithy.ShapeSerializer, schema *smithy.Schema, v []
 }
 
 func serializeRequestedTermList(s smithy.ShapeSerializer, schema *smithy.Schema, v []RequestedTerm) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -558,9 +987,6 @@ func serializeRequestedTermList(s smithy.ShapeSerializer, schema *smithy.Schema,
 }
 
 func serializeResources(s smithy.ShapeSerializer, schema *smithy.Schema, v []Resource) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -571,9 +997,6 @@ func serializeResources(s smithy.ShapeSerializer, schema *smithy.Schema, v []Res
 }
 
 func serializeScheduleList(s smithy.ShapeSerializer, schema *smithy.Schema, v []ScheduleItem) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -584,9 +1007,6 @@ func serializeScheduleList(s smithy.ShapeSerializer, schema *smithy.Schema, v []
 }
 
 func serializeTaxBreakdown(s smithy.ShapeSerializer, schema *smithy.Schema, v []TaxBreakdownItem) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -597,9 +1017,6 @@ func serializeTaxBreakdown(s smithy.ShapeSerializer, schema *smithy.Schema, v []
 }
 
 func serializeTermTemplateList(s smithy.ShapeSerializer, schema *smithy.Schema, v []TermTemplate) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		serializeTermTemplate(s, schema.ListMember(), vv)
@@ -608,9 +1025,6 @@ func serializeTermTemplateList(s smithy.ShapeSerializer, schema *smithy.Schema, 
 }
 
 func serializeUsageBasedRateCardList(s smithy.ShapeSerializer, schema *smithy.Schema, v []UsageBasedRateCardItem) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -621,9 +1035,6 @@ func serializeUsageBasedRateCardList(s smithy.ShapeSerializer, schema *smithy.Sc
 }
 
 func serializeValidationExceptionFieldList(s smithy.ShapeSerializer, schema *smithy.Schema, v []ValidationExceptionField) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -637,8 +1048,123 @@ func deserializeAcceptedTermList(d smithy.ShapeDeserializer, s *smithy.Schema, v
 	*v = make([]AcceptedTerm, 0)
 	var vv AcceptedTerm
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AcceptedTerm
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := deserializeAcceptedTerm(d, s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeAgreementApprovalPlanInputs(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]AgreementApprovalPlanInput) error {
+	*v = make([]AgreementApprovalPlanInput, 0)
+	var vv AgreementApprovalPlanInput
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AgreementApprovalPlanInput
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := deserializeAgreementApprovalPlanInput(d, s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeAgreementApprovalPlans(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]AgreementApprovalPlan) error {
+	*v = make([]AgreementApprovalPlan, 0)
+	var vv AgreementApprovalPlan
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AgreementApprovalPlan
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := deserializeAgreementApprovalPlan(d, s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeAgreementApprovalPurchaseOrders(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]AgreementApprovalPurchaseOrder) error {
+	*v = make([]AgreementApprovalPurchaseOrder, 0)
+	var vv AgreementApprovalPurchaseOrder
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AgreementApprovalPurchaseOrder
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = AgreementApprovalPurchaseOrder{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeAgreementApprovalResources(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]AgreementApprovalResource) error {
+	*v = make([]AgreementApprovalResource, 0)
+	var vv AgreementApprovalResource
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AgreementApprovalResource
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = AgreementApprovalResource{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeAgreementApprovalSummaries(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]AgreementApprovalSummary) error {
+	*v = make([]AgreementApprovalSummary, 0)
+	var vv AgreementApprovalSummary
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AgreementApprovalSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = AgreementApprovalSummary{}
+		if err := vv.Deserialize(d); err != nil {
 			return err
 		}
 
@@ -651,6 +1177,14 @@ func deserializeAgreementCancellationRequestSummaryList(d smithy.ShapeDeserializ
 	*v = make([]AgreementCancellationRequestSummary, 0)
 	var vv AgreementCancellationRequestSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AgreementCancellationRequestSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = AgreementCancellationRequestSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -665,6 +1199,14 @@ func deserializeAgreementEntitlementList(d smithy.ShapeDeserializer, s *smithy.S
 	*v = make([]AgreementEntitlement, 0)
 	var vv AgreementEntitlement
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AgreementEntitlement
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = AgreementEntitlement{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -679,8 +1221,59 @@ func deserializeAgreementInvoiceLineItemGroupSummaries(d smithy.ShapeDeserialize
 	*v = make([]AgreementInvoiceLineItemGroupSummary, 0)
 	var vv AgreementInvoiceLineItemGroupSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AgreementInvoiceLineItemGroupSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = AgreementInvoiceLineItemGroupSummary{}
 		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeAgreementRequestSummaryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]AgreementRequestSummary) error {
+	*v = make([]AgreementRequestSummary, 0)
+	var vv AgreementRequestSummary
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AgreementRequestSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = AgreementRequestSummary{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeAgreementRequestTermList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]AgreementRequestTerm) error {
+	*v = make([]AgreementRequestTerm, 0)
+	var vv AgreementRequestTerm
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AgreementRequestTerm
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := deserializeAgreementRequestTerm(d, s.ListMember(), &vv); err != nil {
 			return err
 		}
 
@@ -693,6 +1286,14 @@ func deserializeAgreementViewSummaryList(d smithy.ShapeDeserializer, s *smithy.S
 	*v = make([]AgreementViewSummary, 0)
 	var vv AgreementViewSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AgreementViewSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = AgreementViewSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -707,6 +1308,14 @@ func deserializeBatchCreateBillingAdjustmentErrorList(d smithy.ShapeDeserializer
 	*v = make([]BatchCreateBillingAdjustmentError, 0)
 	var vv BatchCreateBillingAdjustmentError
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero BatchCreateBillingAdjustmentError
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = BatchCreateBillingAdjustmentError{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -721,6 +1330,14 @@ func deserializeBatchCreateBillingAdjustmentItemList(d smithy.ShapeDeserializer,
 	*v = make([]BatchCreateBillingAdjustmentItem, 0)
 	var vv BatchCreateBillingAdjustmentItem
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero BatchCreateBillingAdjustmentItem
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = BatchCreateBillingAdjustmentItem{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -735,6 +1352,14 @@ func deserializeBatchCreateBillingAdjustmentRequestEntryList(d smithy.ShapeDeser
 	*v = make([]BatchCreateBillingAdjustmentRequestEntry, 0)
 	var vv BatchCreateBillingAdjustmentRequestEntry
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero BatchCreateBillingAdjustmentRequestEntry
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = BatchCreateBillingAdjustmentRequestEntry{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -749,8 +1374,168 @@ func deserializeBillingAdjustmentSummaryList(d smithy.ShapeDeserializer, s *smit
 	*v = make([]BillingAdjustmentSummary, 0)
 	var vv BillingAdjustmentSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero BillingAdjustmentSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = BillingAdjustmentSummary{}
 		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeBuyerAgreementApprovalGroups(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]BuyerAgreementApprovalGroup) error {
+	*v = make([]BuyerAgreementApprovalGroup, 0)
+	var vv BuyerAgreementApprovalGroup
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero BuyerAgreementApprovalGroup
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = BuyerAgreementApprovalGroup{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeBuyerAgreementApprovalLevels(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]BuyerAgreementApprovalLevel) error {
+	*v = make([]BuyerAgreementApprovalLevel, 0)
+	var vv BuyerAgreementApprovalLevel
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero BuyerAgreementApprovalLevel
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = BuyerAgreementApprovalLevel{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeBuyerAgreementApprovalPlanGroups(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]BuyerAgreementApprovalPlanGroup) error {
+	*v = make([]BuyerAgreementApprovalPlanGroup, 0)
+	var vv BuyerAgreementApprovalPlanGroup
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero BuyerAgreementApprovalPlanGroup
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = BuyerAgreementApprovalPlanGroup{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeBuyerAgreementApprovalPlanLevels(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]BuyerAgreementApprovalPlanLevel) error {
+	*v = make([]BuyerAgreementApprovalPlanLevel, 0)
+	var vv BuyerAgreementApprovalPlanLevel
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero BuyerAgreementApprovalPlanLevel
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = BuyerAgreementApprovalPlanLevel{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeBuyerAgreementApprovalPolicyRules(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]BuyerAgreementApprovalPolicyRule) error {
+	*v = make([]BuyerAgreementApprovalPolicyRule, 0)
+	var vv BuyerAgreementApprovalPolicyRule
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero BuyerAgreementApprovalPolicyRule
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = BuyerAgreementApprovalPolicyRule{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeBuyerApproverOutcomes(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]ApproverOutcome) error {
+	*v = make([]ApproverOutcome, 0)
+	var vv ApproverOutcome
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero ApproverOutcome
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := deserializeApproverOutcome(d, s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeBuyerApprovers(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]Approver) error {
+	*v = make([]Approver, 0)
+	var vv Approver
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Approver
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := deserializeApprover(d, s.ListMember(), &vv); err != nil {
 			return err
 		}
 
@@ -763,6 +1548,14 @@ func deserializeCharges(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]Charg
 	*v = make([]Charge, 0)
 	var vv Charge
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Charge
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = Charge{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -777,7 +1570,58 @@ func deserializeConfigurableUpfrontRateCardList(d smithy.ShapeDeserializer, s *s
 	*v = make([]ConfigurableUpfrontRateCardItem, 0)
 	var vv ConfigurableUpfrontRateCardItem
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero ConfigurableUpfrontRateCardItem
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = ConfigurableUpfrontRateCardItem{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeContactTypeList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]ContactType) error {
+	*v = make([]ContactType, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero ContactType
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, ContactType(vv))
+		return nil
+	})
+}
+
+func deserializeDimensionDiscountList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]DimensionDiscount) error {
+	*v = make([]DimensionDiscount, 0)
+	var vv DimensionDiscount
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DimensionDiscount
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = DimensionDiscount{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}
@@ -791,7 +1635,37 @@ func deserializeDimensionList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[
 	*v = make([]Dimension, 0)
 	var vv Dimension
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Dimension
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = Dimension{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeDiscountRuleList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]DiscountRule) error {
+	*v = make([]DiscountRule, 0)
+	var vv DiscountRule
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DiscountRule
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = DiscountRule{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}
@@ -805,6 +1679,14 @@ func deserializeDocumentList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]
 	*v = make([]DocumentItem, 0)
 	var vv DocumentItem
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DocumentItem
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = DocumentItem{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -819,6 +1701,14 @@ func deserializeEntitlementList(d smithy.ShapeDeserializer, s *smithy.Schema, v 
 	*v = make([]Entitlement, 0)
 	var vv Entitlement
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Entitlement
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = Entitlement{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -833,6 +1723,14 @@ func deserializeExpectedChargeList(d smithy.ShapeDeserializer, s *smithy.Schema,
 	*v = make([]ExpectedCharge, 0)
 	var vv ExpectedCharge
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero ExpectedCharge
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = ExpectedCharge{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -847,6 +1745,14 @@ func deserializeFilterList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]Fi
 	*v = make([]Filter, 0)
 	var vv Filter
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Filter
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = Filter{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -861,6 +1767,13 @@ func deserializeFilterValueList(d smithy.ShapeDeserializer, s *smithy.Schema, v 
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -875,6 +1788,14 @@ func deserializeGrantList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]Gra
 	*v = make([]GrantItem, 0)
 	var vv GrantItem
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero GrantItem
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = GrantItem{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -889,6 +1810,14 @@ func deserializeItemizedChargeList(d smithy.ShapeDeserializer, s *smithy.Schema,
 	*v = make([]ItemizedCharge, 0)
 	var vv ItemizedCharge
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero ItemizedCharge
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = ItemizedCharge{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -899,10 +1828,39 @@ func deserializeItemizedChargeList(d smithy.ShapeDeserializer, s *smithy.Schema,
 	})
 }
 
+func deserializePaymentRequestApprovalStrategyList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PaymentRequestApprovalStrategy) error {
+	*v = make([]PaymentRequestApprovalStrategy, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PaymentRequestApprovalStrategy
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, PaymentRequestApprovalStrategy(vv))
+		return nil
+	})
+}
+
 func deserializePaymentRequestSummaryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PaymentRequestSummary) error {
 	*v = make([]PaymentRequestSummary, 0)
 	var vv PaymentRequestSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PaymentRequestSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = PaymentRequestSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -917,7 +1875,37 @@ func deserializePaymentScheduleEntryList(d smithy.ShapeDeserializer, s *smithy.S
 	*v = make([]PaymentScheduleEntry, 0)
 	var vv PaymentScheduleEntry
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PaymentScheduleEntry
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = PaymentScheduleEntry{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeProductList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]DiscountProduct) error {
+	*v = make([]DiscountProduct, 0)
+	var vv DiscountProduct
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DiscountProduct
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = DiscountProduct{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}
@@ -931,6 +1919,14 @@ func deserializePurchaseOrders(d smithy.ShapeDeserializer, s *smithy.Schema, v *
 	*v = make([]PurchaseOrder, 0)
 	var vv PurchaseOrder
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PurchaseOrder
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = PurchaseOrder{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -945,7 +1941,37 @@ func deserializeRateCardList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]
 	*v = make([]RateCardItem, 0)
 	var vv RateCardItem
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero RateCardItem
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = RateCardItem{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeRegionalPriceList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]RegionalPrice) error {
+	*v = make([]RegionalPrice, 0)
+	var vv RegionalPrice
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero RegionalPrice
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = RegionalPrice{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}
@@ -959,6 +1985,14 @@ func deserializeRequestedTermList(d smithy.ShapeDeserializer, s *smithy.Schema, 
 	*v = make([]RequestedTerm, 0)
 	var vv RequestedTerm
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero RequestedTerm
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = RequestedTerm{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -973,6 +2007,14 @@ func deserializeResources(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]Res
 	*v = make([]Resource, 0)
 	var vv Resource
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Resource
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = Resource{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -987,6 +2029,14 @@ func deserializeScheduleList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]
 	*v = make([]ScheduleItem, 0)
 	var vv ScheduleItem
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero ScheduleItem
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = ScheduleItem{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -1001,6 +2051,14 @@ func deserializeTaxBreakdown(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]
 	*v = make([]TaxBreakdownItem, 0)
 	var vv TaxBreakdownItem
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero TaxBreakdownItem
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = TaxBreakdownItem{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -1015,6 +2073,13 @@ func deserializeTermTemplateList(d smithy.ShapeDeserializer, s *smithy.Schema, v
 	*v = make([]TermTemplate, 0)
 	var vv TermTemplate
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero TermTemplate
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := deserializeTermTemplate(d, s.ListMember(), &vv); err != nil {
 			return err
@@ -1029,6 +2094,14 @@ func deserializeUsageBasedRateCardList(d smithy.ShapeDeserializer, s *smithy.Sch
 	*v = make([]UsageBasedRateCardItem, 0)
 	var vv UsageBasedRateCardItem
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero UsageBasedRateCardItem
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = UsageBasedRateCardItem{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -1043,6 +2116,14 @@ func deserializeValidationExceptionFieldList(d smithy.ShapeDeserializer, s *smit
 	*v = make([]ValidationExceptionField, 0)
 	var vv ValidationExceptionField
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero ValidationExceptionField
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = ValidationExceptionField{}
 		if err := vv.Deserialize(d); err != nil {
 			return err

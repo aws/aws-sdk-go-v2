@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetHealthCheckCountResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/"><HealthCheckCount>1</HealthCheckCount></GetHealthCheckCountResponse>

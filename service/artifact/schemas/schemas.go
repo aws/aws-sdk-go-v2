@@ -4,1474 +4,1265 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreateComplianceInquiry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "CreateComplianceInquiry",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/compliance-inquiry/create",
-	Code: 202})
-
-var ExportComplianceInquiry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ExportComplianceInquiry",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/compliance-inquiry/export",
-	Code: 200})
-
-var GetAccountSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "GetAccountSettings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/account-settings/get",
-	Code: 200})
-
-var GetComplianceInquiryMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "GetComplianceInquiryMetadata",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/compliance-inquiry/getMetadata",
-	Code: 200})
-
-var GetReport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "GetReport",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/report/get",
-	Code: 200})
-
-var GetReportMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "GetReportMetadata",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/report/getMetadata",
-	Code: 200})
-
-var GetTermForReport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "GetTermForReport",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/report/getTermForReport",
-	Code: 200})
-
-var ListComplianceInquiries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ListComplianceInquiries",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/compliance-inquiry/list",
-	Code: 200})
-
-var ListComplianceInquiryQueries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ListComplianceInquiryQueries",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/compliance-inquiry/listQueries",
-	Code: 200})
-
-var ListCustomerAgreements = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ListCustomerAgreements",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/customer-agreement/list",
-	Code: 200})
-
-var ListReports = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ListReports",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/report/list",
-	Code: 200})
-
-var ListReportVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ListReportVersions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v1/report/listVersions",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var PutAccountSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "PutAccountSettings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/account-settings/put",
-	Code: 200})
-
-var PutComplianceInquiryFeedback = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "PutComplianceInquiryFeedback",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/v1/compliance-inquiry/putFeedback",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
-	Code: 204})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 204})
-
-var _Artifact = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "Artifact",
-}, smithy.ShapeTypeService, 0)
-
-var Artifact = smithy.NewServiceSchema(_Artifact, "2018-05-10")
-
-var AcceptanceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "AcceptanceType",
-}, smithy.ShapeTypeEnum, 2)
-var AcceptanceType_PASSTHROUGH *smithy.Schema
-
-var AcceptanceType_EXPLICIT *smithy.Schema
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_message *smithy.Schema
-
-var AccountSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "AccountSettings",
-}, smithy.ShapeTypeStructure, 1)
-var AccountSettings_notificationSubscriptionStatus *smithy.Schema
-
-var _AgreementTerms = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "AgreementTerms",
-}, smithy.ShapeTypeList, 1)
-var _AgreementTerms_member *smithy.Schema
-
-var AgreementType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "AgreementType",
-}, smithy.ShapeTypeEnum, 3)
-var AgreementType_CUSTOM *smithy.Schema
-
-var AgreementType_DEFAULT *smithy.Schema
-
-var AgreementType_MODIFIED *smithy.Schema
-
-var Citation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "Citation",
-}, smithy.ShapeTypeStructure, 3)
-var Citation_sourceLabel *smithy.Schema
-
-var Citation_sourceContent *smithy.Schema
-
-var Citation_sourceLink *smithy.Schema
-
-var _CitationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "CitationList",
-}, smithy.ShapeTypeList, 1)
-var _CitationList_member *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 409})
-var ConflictException_message *smithy.Schema
-
-var ConflictException_resourceId *smithy.Schema
-
-var ConflictException_resourceType *smithy.Schema
-
-var _CustomerAgreementIdAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "CustomerAgreementIdAttribute",
-}, smithy.ShapeTypeString, 0)
-
-var _CustomerAgreementList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "CustomerAgreementList",
-}, smithy.ShapeTypeList, 1)
-var _CustomerAgreementList_member *smithy.Schema
-
-var CustomerAgreementState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "CustomerAgreementState",
-}, smithy.ShapeTypeEnum, 3)
-var CustomerAgreementState_ACTIVE *smithy.Schema
-
-var CustomerAgreementState_CUSTOMER_TERMINATED *smithy.Schema
-
-var CustomerAgreementState_AWS_TERMINATED *smithy.Schema
-
-var CustomerAgreementSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "CustomerAgreementSummary",
-}, smithy.ShapeTypeStructure, 13)
-var CustomerAgreementSummary_name *smithy.Schema
-
-var CustomerAgreementSummary_arn *smithy.Schema
-
-var CustomerAgreementSummary_id *smithy.Schema
-
-var CustomerAgreementSummary_agreementArn *smithy.Schema
-
-var CustomerAgreementSummary_awsAccountId *smithy.Schema
-
-var CustomerAgreementSummary_organizationArn *smithy.Schema
-
-var CustomerAgreementSummary_effectiveStart *smithy.Schema
-
-var CustomerAgreementSummary_effectiveEnd *smithy.Schema
-
-var CustomerAgreementSummary_state *smithy.Schema
-
-var CustomerAgreementSummary_description *smithy.Schema
-
-var CustomerAgreementSummary_acceptanceTerms *smithy.Schema
-
-var CustomerAgreementSummary_terminateTerms *smithy.Schema
-
-var CustomerAgreementSummary_type *smithy.Schema
-
-var _FeedbackCommentAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "FeedbackCommentAttribute",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var FeedbackRating = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "FeedbackRating",
-}, smithy.ShapeTypeEnum, 2)
-var FeedbackRating_THUMBS_UP *smithy.Schema
-
-var FeedbackRating_THUMBS_DOWN *smithy.Schema
-
-var FeedbackReasonCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "FeedbackReasonCode",
-}, smithy.ShapeTypeEnum, 3)
-var FeedbackReasonCode_OTHER *smithy.Schema
-
-var FeedbackReasonCode_PARTIAL_RESPONSE *smithy.Schema
-
-var FeedbackReasonCode_IRRELEVANT_RESPONSE *smithy.Schema
-
-var _FeedbackReasonCodeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "FeedbackReasonCodeList",
-}, smithy.ShapeTypeList, 1)
-var _FeedbackReasonCodeList_member *smithy.Schema
-
-var _FileSectionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "FileSectionList",
-}, smithy.ShapeTypeList, 1)
-var _FileSectionList_member *smithy.Schema
-
-var _IdempotentClientToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "IdempotentClientToken",
-}, smithy.ShapeTypeString, 0)
-
-var InputSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "InputSource",
-}, smithy.ShapeTypeEnum, 2)
-var InputSource_TEXT *smithy.Schema
-
-var InputSource_FILE *smithy.Schema
-
-var _InquiriesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "InquiriesList",
-}, smithy.ShapeTypeList, 1)
-var _InquiriesList_member *smithy.Schema
-
-var InquiryContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "InquiryContent",
-}, smithy.ShapeTypeUnion, 2, &smithytraits.Sensitive{})
-var InquiryContent_query *smithy.Schema
-
-var InquiryContent_fileContent *smithy.Schema
-
-var InquiryDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "InquiryDetail",
-}, smithy.ShapeTypeStructure, 9)
-var InquiryDetail_arn *smithy.Schema
-
-var InquiryDetail_name *smithy.Schema
-
-var InquiryDetail_id *smithy.Schema
-
-var InquiryDetail_status *smithy.Schema
-
-var InquiryDetail_statusMessage *smithy.Schema
-
-var InquiryDetail_inputSource *smithy.Schema
-
-var InquiryDetail_createdAt *smithy.Schema
-
-var InquiryDetail_updatedAt *smithy.Schema
-
-var InquiryDetail_supportMode *smithy.Schema
-
-var InquiryFileContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "InquiryFileContent",
-}, smithy.ShapeTypeStructure, 2)
-var InquiryFileContent_fileSections *smithy.Schema
-
-var InquiryFileContent_content *smithy.Schema
-
-var _InquiryId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "InquiryId",
-}, smithy.ShapeTypeString, 0)
-
-var _InquiryName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "InquiryName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var InquiryStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "InquiryStatus",
-}, smithy.ShapeTypeEnum, 4)
-var InquiryStatus_PROCESSING *smithy.Schema
-
-var InquiryStatus_HUMAN_REVIEW *smithy.Schema
-
-var InquiryStatus_COMPLETED *smithy.Schema
-
-var InquiryStatus_FAILED *smithy.Schema
-
-var InquiryStatusMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "InquiryStatusMessage",
-}, smithy.ShapeTypeEnum, 6)
-var InquiryStatusMessage_SUCCESS *smithy.Schema
-
-var InquiryStatusMessage_MALWARE_DETECTED_ERROR *smithy.Schema
-
-var InquiryStatusMessage_IN_PROGRESS *smithy.Schema
-
-var InquiryStatusMessage_INTERNAL_ERROR *smithy.Schema
-
-var InquiryStatusMessage_HUMAN_REVIEW_IN_PROGRESS *smithy.Schema
-
-var InquiryStatusMessage_COMPLETED_WITH_ERRORS *smithy.Schema
-
-var InquirySummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "InquirySummary",
-}, smithy.ShapeTypeStructure, 7)
-var InquirySummary_arn *smithy.Schema
-
-var InquirySummary_name *smithy.Schema
-
-var InquirySummary_id *smithy.Schema
-
-var InquirySummary_status *smithy.Schema
-
-var InquirySummary_statusMessage *smithy.Schema
-
-var InquirySummary_inputSource *smithy.Schema
-
-var InquirySummary_createdAt *smithy.Schema
-
-var InquirySupportMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "InquirySupportMode",
-}, smithy.ShapeTypeEnum, 2)
-var InquirySupportMode_AI_ONLY *smithy.Schema
-
-var InquirySupportMode_FULL_SUPPORT *smithy.Schema
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_message *smithy.Schema
-
-var InternalServerException_retryAfterSeconds *smithy.Schema
-
-var _LongStringAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "LongStringAttribute",
-}, smithy.ShapeTypeString, 0)
-
-var _MaxResultsAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "MaxResultsAttribute",
-}, smithy.ShapeTypeInteger, 0)
-
-var _NextTokenAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "NextTokenAttribute",
-}, smithy.ShapeTypeString, 0)
-
-var NotificationSubscriptionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "NotificationSubscriptionStatus",
-}, smithy.ShapeTypeEnum, 2)
-var NotificationSubscriptionStatus_SUBSCRIBED *smithy.Schema
-
-var NotificationSubscriptionStatus_NOT_SUBSCRIBED *smithy.Schema
-
-var _PresignedUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "PresignedUrl",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var PublishedState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "PublishedState",
-}, smithy.ShapeTypeEnum, 2)
-var PublishedState_PUBLISHED *smithy.Schema
-
-var PublishedState_UNPUBLISHED *smithy.Schema
-
-var _QueriesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "QueriesList",
-}, smithy.ShapeTypeList, 1)
-var _QueriesList_member *smithy.Schema
-
-var _QueryIdentifiersList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "QueryIdentifiersList",
-}, smithy.ShapeTypeList, 1)
-var _QueryIdentifiersList_member *smithy.Schema
-
-var QueryStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "QueryStatus",
-}, smithy.ShapeTypeEnum, 3)
-var QueryStatus_PROCESSING *smithy.Schema
-
-var QueryStatus_COMPLETED *smithy.Schema
-
-var QueryStatus_FAILED *smithy.Schema
-
-var QueryStatusMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "QueryStatusMessage",
-}, smithy.ShapeTypeEnum, 5)
-var QueryStatusMessage_SUCCESS *smithy.Schema
-
-var QueryStatusMessage_IN_PROGRESS *smithy.Schema
-
-var QueryStatusMessage_INTERNAL_ERROR *smithy.Schema
-
-var QueryStatusMessage_PENDING_HUMAN_REVIEW *smithy.Schema
-
-var QueryStatusMessage_RESTRICTED *smithy.Schema
-
-var QuerySummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "QuerySummary",
-}, smithy.ShapeTypeStructure, 9)
-var QuerySummary_queryIdentifier *smithy.Schema
-
-var QuerySummary_query *smithy.Schema
-
-var QuerySummary_response *smithy.Schema
-
-var QuerySummary_reviewType *smithy.Schema
-
-var QuerySummary_citations *smithy.Schema
-
-var QuerySummary_status *smithy.Schema
-
-var QuerySummary_statusMessage *smithy.Schema
-
-var QuerySummary_createdAt *smithy.Schema
-
-var QuerySummary_updatedResponseVersions *smithy.Schema
-
-var ReportDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ReportDetail",
-}, smithy.ShapeTypeStructure, 20)
-var ReportDetail_id *smithy.Schema
-
-var ReportDetail_name *smithy.Schema
-
-var ReportDetail_description *smithy.Schema
-
-var ReportDetail_periodStart *smithy.Schema
-
-var ReportDetail_periodEnd *smithy.Schema
-
-var ReportDetail_createdAt *smithy.Schema
-
-var ReportDetail_lastModifiedAt *smithy.Schema
-
-var ReportDetail_deletedAt *smithy.Schema
-
-var ReportDetail_state *smithy.Schema
-
-var ReportDetail_arn *smithy.Schema
-
-var ReportDetail_series *smithy.Schema
-
-var ReportDetail_category *smithy.Schema
-
-var ReportDetail_companyName *smithy.Schema
-
-var ReportDetail_productName *smithy.Schema
-
-var ReportDetail_termArn *smithy.Schema
-
-var ReportDetail_version *smithy.Schema
-
-var ReportDetail_acceptanceType *smithy.Schema
-
-var ReportDetail_sequenceNumber *smithy.Schema
-
-var ReportDetail_uploadState *smithy.Schema
-
-var ReportDetail_statusMessage *smithy.Schema
-
-var _ReportId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ReportId",
-}, smithy.ShapeTypeString, 0)
-
-var _ReportsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ReportsList",
-}, smithy.ShapeTypeList, 1)
-var _ReportsList_member *smithy.Schema
-
-var ReportSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ReportSummary",
-}, smithy.ShapeTypeStructure, 15)
-var ReportSummary_id *smithy.Schema
-
-var ReportSummary_name *smithy.Schema
-
-var ReportSummary_state *smithy.Schema
-
-var ReportSummary_arn *smithy.Schema
-
-var ReportSummary_version *smithy.Schema
-
-var ReportSummary_uploadState *smithy.Schema
-
-var ReportSummary_description *smithy.Schema
-
-var ReportSummary_periodStart *smithy.Schema
-
-var ReportSummary_periodEnd *smithy.Schema
-
-var ReportSummary_series *smithy.Schema
-
-var ReportSummary_category *smithy.Schema
-
-var ReportSummary_companyName *smithy.Schema
-
-var ReportSummary_productName *smithy.Schema
-
-var ReportSummary_statusMessage *smithy.Schema
-
-var ReportSummary_acceptanceType *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var ResourceNotFoundException_resourceId *smithy.Schema
-
-var ResourceNotFoundException_resourceType *smithy.Schema
-
-var ResponseVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ResponseVersion",
-}, smithy.ShapeTypeStructure, 2)
-var ResponseVersion_responseText *smithy.Schema
-
-var ResponseVersion_timestamp *smithy.Schema
-
-var _ResponseVersionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ResponseVersionList",
-}, smithy.ShapeTypeList, 1)
-var _ResponseVersionList_member *smithy.Schema
-
-var ReviewType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ReviewType",
-}, smithy.ShapeTypeEnum, 2)
-var ReviewType_HUMAN *smithy.Schema
-
-var ReviewType_AI *smithy.Schema
-
-var _SequenceNumberAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "SequenceNumberAttribute",
-}, smithy.ShapeTypeLong, 0)
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 5, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_message *smithy.Schema
-
-var ServiceQuotaExceededException_resourceId *smithy.Schema
-
-var ServiceQuotaExceededException_resourceType *smithy.Schema
-
-var ServiceQuotaExceededException_serviceCode *smithy.Schema
-
-var ServiceQuotaExceededException_quotaCode *smithy.Schema
-
-var _ShortStringAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ShortStringAttribute",
-}, smithy.ShapeTypeString, 0)
-
-var _StatusMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "StatusMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeys = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "TagKeys",
-}, smithy.ShapeTypeList, 1)
-var _TagKeys_member *smithy.Schema
-
-var _TagsMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "TagsMap",
-}, smithy.ShapeTypeMap, 2)
-var _TagsMap_key *smithy.Schema
-
-var _TagsMap_value *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_message *smithy.Schema
-
-var ThrottlingException_serviceCode *smithy.Schema
-
-var ThrottlingException_quotaCode *smithy.Schema
-
-var ThrottlingException_retryAfterSeconds *smithy.Schema
-
-var _TimestampAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "TimestampAttribute",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var UploadState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "UploadState",
-}, smithy.ShapeTypeEnum, 4)
-var UploadState_PROCESSING *smithy.Schema
-
-var UploadState_COMPLETE *smithy.Schema
-
-var UploadState_FAILED *smithy.Schema
-
-var UploadState_FAULT *smithy.Schema
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 400})
-var ValidationException_message *smithy.Schema
-
-var ValidationException_reason *smithy.Schema
-
-var ValidationException_fieldList *smithy.Schema
-
-var ValidationExceptionField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ValidationExceptionField",
-}, smithy.ShapeTypeStructure, 2)
-var ValidationExceptionField_name *smithy.Schema
-
-var ValidationExceptionField_message *smithy.Schema
-
-var _ValidationExceptionFieldList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ValidationExceptionFieldList",
-}, smithy.ShapeTypeList, 1)
-var _ValidationExceptionFieldList_member *smithy.Schema
-
-var _ValidationExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ValidationExceptionReason",
-}, smithy.ShapeTypeString, 0)
-
-var _VersionAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "VersionAttribute",
-}, smithy.ShapeTypeLong, 0)
-
-var CreateComplianceInquiryRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "CreateComplianceInquiryRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateComplianceInquiryRequest_name *smithy.Schema
-
-var CreateComplianceInquiryRequest_inquiryContent *smithy.Schema
-
-var CreateComplianceInquiryRequest_clientToken *smithy.Schema
-
-var CreateComplianceInquiryRequest_supportMode *smithy.Schema
-
-var CreateComplianceInquiryRequest_tags *smithy.Schema
-
-var CreateComplianceInquiryResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "CreateComplianceInquiryResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateComplianceInquiryResponse_complianceInquirySummary *smithy.Schema
-
-var CreateComplianceInquiryResponse_tags *smithy.Schema
-
-var ExportComplianceInquiryRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ExportComplianceInquiryRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ExportComplianceInquiryRequest_complianceInquiryId *smithy.Schema
-
-var ExportComplianceInquiryRequest_queryIdentifiers *smithy.Schema
-
-var ExportComplianceInquiryRequest_includeCitations *smithy.Schema
-
-var ExportComplianceInquiryResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ExportComplianceInquiryResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ExportComplianceInquiryResponse_documentPresignedUrl *smithy.Schema
-
-var ExportComplianceInquiryResponse_tags *smithy.Schema
-
-var GetAccountSettingsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "GetAccountSettingsRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetAccountSettingsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "GetAccountSettingsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetAccountSettingsResponse_accountSettings *smithy.Schema
-
-var GetComplianceInquiryMetadataRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "GetComplianceInquiryMetadataRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetComplianceInquiryMetadataRequest_complianceInquiryId *smithy.Schema
-
-var GetComplianceInquiryMetadataResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "GetComplianceInquiryMetadataResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetComplianceInquiryMetadataResponse_complianceInquiryDetail *smithy.Schema
-
-var GetComplianceInquiryMetadataResponse_tags *smithy.Schema
-
-var GetReportRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "GetReportRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetReportRequest_reportId *smithy.Schema
-
-var GetReportRequest_reportVersion *smithy.Schema
-
-var GetReportRequest_termToken *smithy.Schema
-
-var GetReportMetadataRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "GetReportMetadataRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetReportMetadataRequest_reportId *smithy.Schema
-
-var GetReportMetadataRequest_reportVersion *smithy.Schema
-
-var GetReportMetadataResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "GetReportMetadataResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetReportMetadataResponse_reportDetails *smithy.Schema
-
-var GetReportResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "GetReportResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetReportResponse_documentPresignedUrl *smithy.Schema
-
-var GetTermForReportRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "GetTermForReportRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetTermForReportRequest_reportId *smithy.Schema
-
-var GetTermForReportRequest_reportVersion *smithy.Schema
-
-var GetTermForReportResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "GetTermForReportResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetTermForReportResponse_documentPresignedUrl *smithy.Schema
-
-var GetTermForReportResponse_termToken *smithy.Schema
-
-var ListComplianceInquiriesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ListComplianceInquiriesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListComplianceInquiriesRequest_maxResults *smithy.Schema
-
-var ListComplianceInquiriesRequest_nextToken *smithy.Schema
-
-var ListComplianceInquiriesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ListComplianceInquiriesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListComplianceInquiriesResponse_complianceInquiries *smithy.Schema
-
-var ListComplianceInquiriesResponse_nextToken *smithy.Schema
-
-var ListComplianceInquiryQueriesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ListComplianceInquiryQueriesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListComplianceInquiryQueriesRequest_complianceInquiryId *smithy.Schema
-
-var ListComplianceInquiryQueriesRequest_maxResults *smithy.Schema
-
-var ListComplianceInquiryQueriesRequest_nextToken *smithy.Schema
-
-var ListComplianceInquiryQueriesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ListComplianceInquiryQueriesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListComplianceInquiryQueriesResponse_queries *smithy.Schema
-
-var ListComplianceInquiryQueriesResponse_nextToken *smithy.Schema
-
-var ListCustomerAgreementsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ListCustomerAgreementsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListCustomerAgreementsRequest_maxResults *smithy.Schema
-
-var ListCustomerAgreementsRequest_nextToken *smithy.Schema
-
-var ListCustomerAgreementsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ListCustomerAgreementsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListCustomerAgreementsResponse_customerAgreements *smithy.Schema
-
-var ListCustomerAgreementsResponse_nextToken *smithy.Schema
-
-var ListReportsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ListReportsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListReportsRequest_maxResults *smithy.Schema
-
-var ListReportsRequest_nextToken *smithy.Schema
-
-var ListReportsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ListReportsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListReportsResponse_reports *smithy.Schema
-
-var ListReportsResponse_nextToken *smithy.Schema
-
-var ListReportVersionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ListReportVersionsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListReportVersionsRequest_reportId *smithy.Schema
-
-var ListReportVersionsRequest_maxResults *smithy.Schema
-
-var ListReportVersionsRequest_nextToken *smithy.Schema
-
-var ListReportVersionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ListReportVersionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListReportVersionsResponse_reports *smithy.Schema
-
-var ListReportVersionsResponse_nextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_resourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_tags *smithy.Schema
-
-var PutAccountSettingsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "PutAccountSettingsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var PutAccountSettingsRequest_notificationSubscriptionStatus *smithy.Schema
-
-var PutAccountSettingsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "PutAccountSettingsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var PutAccountSettingsResponse_accountSettings *smithy.Schema
-
-var PutComplianceInquiryFeedbackRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "PutComplianceInquiryFeedbackRequest",
-}, smithy.ShapeTypeStructure, 7)
-var PutComplianceInquiryFeedbackRequest_complianceInquiryId *smithy.Schema
-
-var PutComplianceInquiryFeedbackRequest_queryIdentifier *smithy.Schema
-
-var PutComplianceInquiryFeedbackRequest_rating *smithy.Schema
-
-var PutComplianceInquiryFeedbackRequest_responseRevisionId *smithy.Schema
-
-var PutComplianceInquiryFeedbackRequest_reasonCodes *smithy.Schema
-
-var PutComplianceInquiryFeedbackRequest_comment *smithy.Schema
-
-var PutComplianceInquiryFeedbackRequest_clientToken *smithy.Schema
-
-var PutComplianceInquiryFeedbackResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "PutComplianceInquiryFeedbackResponse",
-}, smithy.ShapeTypeStructure, 1)
-var PutComplianceInquiryFeedbackResponse_submittedAt *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_resourceArn *smithy.Schema
-
-var TagResourceRequest_tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_resourceArn *smithy.Schema
-
-var UntagResourceRequest_tagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.artifact",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AcceptanceType_PASSTHROUGH = AcceptanceType.AddMember("PASSTHROUGH", smithyprelude.Unit)
-
-	AcceptanceType_EXPLICIT = AcceptanceType.AddMember("EXPLICIT", smithyprelude.Unit)
-
-	AccessDeniedException_message = AccessDeniedException.AddMember("message", smithyprelude.String)
-
-	NotificationSubscriptionStatus_SUBSCRIBED = NotificationSubscriptionStatus.AddMember("SUBSCRIBED", smithyprelude.Unit)
-
-	NotificationSubscriptionStatus_NOT_SUBSCRIBED = NotificationSubscriptionStatus.AddMember("NOT_SUBSCRIBED", smithyprelude.Unit)
-
-	AccountSettings_notificationSubscriptionStatus = AccountSettings.AddMember("notificationSubscriptionStatus", NotificationSubscriptionStatus)
-
-	_AgreementTerms_member = _AgreementTerms.AddMember("member", _LongStringAttribute)
-
-	AgreementType_CUSTOM = AgreementType.AddMember("CUSTOM", smithyprelude.Unit)
-
-	AgreementType_DEFAULT = AgreementType.AddMember("DEFAULT", smithyprelude.Unit)
-
-	AgreementType_MODIFIED = AgreementType.AddMember("MODIFIED", smithyprelude.Unit)
-
-	Citation_sourceLabel = Citation.AddMember("sourceLabel", _ShortStringAttribute)
-
-	Citation_sourceContent = Citation.AddMember("sourceContent", _LongStringAttribute)
-
-	Citation_sourceLink = Citation.AddMember("sourceLink", _LongStringAttribute)
-
-	_CitationList_member = _CitationList.AddMember("member", Citation)
-
-	ConflictException_message = ConflictException.AddMember("message", smithyprelude.String)
-
-	ConflictException_resourceId = ConflictException.AddMember("resourceId", smithyprelude.String)
-
-	ConflictException_resourceType = ConflictException.AddMember("resourceType", smithyprelude.String)
-
-	CustomerAgreementState_ACTIVE = CustomerAgreementState.AddMember("ACTIVE", smithyprelude.Unit)
-
-	CustomerAgreementState_CUSTOMER_TERMINATED = CustomerAgreementState.AddMember("CUSTOMER_TERMINATED", smithyprelude.Unit)
-
-	CustomerAgreementState_AWS_TERMINATED = CustomerAgreementState.AddMember("AWS_TERMINATED", smithyprelude.Unit)
-
-	CustomerAgreementSummary_name = CustomerAgreementSummary.AddMember("name", _LongStringAttribute)
-
-	CustomerAgreementSummary_arn = CustomerAgreementSummary.AddMember("arn", _LongStringAttribute)
-
-	CustomerAgreementSummary_id = CustomerAgreementSummary.AddMember("id", _CustomerAgreementIdAttribute)
-
-	CustomerAgreementSummary_agreementArn = CustomerAgreementSummary.AddMember("agreementArn", _LongStringAttribute)
-
-	CustomerAgreementSummary_awsAccountId = CustomerAgreementSummary.AddMember("awsAccountId", _ShortStringAttribute)
-
-	CustomerAgreementSummary_organizationArn = CustomerAgreementSummary.AddMember("organizationArn", _LongStringAttribute)
-
-	CustomerAgreementSummary_effectiveStart = CustomerAgreementSummary.AddMember("effectiveStart", _TimestampAttribute)
-
-	CustomerAgreementSummary_effectiveEnd = CustomerAgreementSummary.AddMember("effectiveEnd", _TimestampAttribute)
-
-	CustomerAgreementSummary_state = CustomerAgreementSummary.AddMember("state", CustomerAgreementState)
-
-	CustomerAgreementSummary_description = CustomerAgreementSummary.AddMember("description", _LongStringAttribute)
-
-	CustomerAgreementSummary_acceptanceTerms = CustomerAgreementSummary.AddMember("acceptanceTerms", _AgreementTerms)
-
-	CustomerAgreementSummary_terminateTerms = CustomerAgreementSummary.AddMember("terminateTerms", _AgreementTerms)
-
-	CustomerAgreementSummary_type = CustomerAgreementSummary.AddMember("type", AgreementType)
-
-	_CustomerAgreementList_member = _CustomerAgreementList.AddMember("member", CustomerAgreementSummary)
-
-	FeedbackRating_THUMBS_UP = FeedbackRating.AddMember("THUMBS_UP", smithyprelude.Unit)
-
-	FeedbackRating_THUMBS_DOWN = FeedbackRating.AddMember("THUMBS_DOWN", smithyprelude.Unit)
-
-	FeedbackReasonCode_OTHER = FeedbackReasonCode.AddMember("OTHER", smithyprelude.Unit)
-
-	FeedbackReasonCode_PARTIAL_RESPONSE = FeedbackReasonCode.AddMember("PARTIAL_RESPONSE", smithyprelude.Unit)
-
-	FeedbackReasonCode_IRRELEVANT_RESPONSE = FeedbackReasonCode.AddMember("IRRELEVANT_RESPONSE", smithyprelude.Unit)
-
-	_FeedbackReasonCodeList_member = _FeedbackReasonCodeList.AddMember("member", FeedbackReasonCode)
-
-	_FileSectionList_member = _FileSectionList.AddMember("member", _ShortStringAttribute)
-
-	InputSource_TEXT = InputSource.AddMember("TEXT", smithyprelude.Unit)
-
-	InputSource_FILE = InputSource.AddMember("FILE", smithyprelude.Unit)
-
-	InquiryStatus_PROCESSING = InquiryStatus.AddMember("PROCESSING", smithyprelude.Unit)
-
-	InquiryStatus_HUMAN_REVIEW = InquiryStatus.AddMember("HUMAN_REVIEW", smithyprelude.Unit)
-
-	InquiryStatus_COMPLETED = InquiryStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	InquiryStatus_FAILED = InquiryStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	InquiryStatusMessage_SUCCESS = InquiryStatusMessage.AddMember("SUCCESS", smithyprelude.Unit)
-
-	InquiryStatusMessage_MALWARE_DETECTED_ERROR = InquiryStatusMessage.AddMember("MALWARE_DETECTED_ERROR", smithyprelude.Unit)
-
-	InquiryStatusMessage_IN_PROGRESS = InquiryStatusMessage.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	InquiryStatusMessage_INTERNAL_ERROR = InquiryStatusMessage.AddMember("INTERNAL_ERROR", smithyprelude.Unit)
-
-	InquiryStatusMessage_HUMAN_REVIEW_IN_PROGRESS = InquiryStatusMessage.AddMember("HUMAN_REVIEW_IN_PROGRESS", smithyprelude.Unit)
-
-	InquiryStatusMessage_COMPLETED_WITH_ERRORS = InquiryStatusMessage.AddMember("COMPLETED_WITH_ERRORS", smithyprelude.Unit)
-
-	InquirySummary_arn = InquirySummary.AddMember("arn", smithyprelude.String)
-
-	InquirySummary_name = InquirySummary.AddMember("name", smithyprelude.String)
-
-	InquirySummary_id = InquirySummary.AddMember("id", _InquiryId)
-
-	InquirySummary_status = InquirySummary.AddMember("status", InquiryStatus)
-
-	InquirySummary_statusMessage = InquirySummary.AddMember("statusMessage", InquiryStatusMessage)
-
-	InquirySummary_inputSource = InquirySummary.AddMember("inputSource", InputSource)
-
-	InquirySummary_createdAt = InquirySummary.AddMember("createdAt", _TimestampAttribute)
-
-	_InquiriesList_member = _InquiriesList.AddMember("member", InquirySummary)
-
-	InquiryFileContent_fileSections = InquiryFileContent.AddMember("fileSections", _FileSectionList)
-
-	InquiryFileContent_content = InquiryFileContent.AddMember("content", smithyprelude.Blob)
-
-	InquiryContent_query = InquiryContent.AddMember("query", _LongStringAttribute)
-
-	InquiryContent_fileContent = InquiryContent.AddMember("fileContent", InquiryFileContent)
-
-	InquirySupportMode_AI_ONLY = InquirySupportMode.AddMember("AI_ONLY", smithyprelude.Unit)
-
-	InquirySupportMode_FULL_SUPPORT = InquirySupportMode.AddMember("FULL_SUPPORT", smithyprelude.Unit)
-
-	InquiryDetail_arn = InquiryDetail.AddMember("arn", smithyprelude.String)
-
-	InquiryDetail_name = InquiryDetail.AddMember("name", smithyprelude.String)
-
-	InquiryDetail_id = InquiryDetail.AddMember("id", _InquiryId)
-
-	InquiryDetail_status = InquiryDetail.AddMember("status", InquiryStatus)
-
-	InquiryDetail_statusMessage = InquiryDetail.AddMember("statusMessage", InquiryStatusMessage)
-
-	InquiryDetail_inputSource = InquiryDetail.AddMember("inputSource", InputSource)
-
-	InquiryDetail_createdAt = InquiryDetail.AddMember("createdAt", _TimestampAttribute)
-
-	InquiryDetail_updatedAt = InquiryDetail.AddMember("updatedAt", _TimestampAttribute)
-
-	InquiryDetail_supportMode = InquiryDetail.AddMember("supportMode", InquirySupportMode)
-
-	InternalServerException_message = InternalServerException.AddMember("message", smithyprelude.String)
-
-	InternalServerException_retryAfterSeconds = InternalServerException.AddMember("retryAfterSeconds", smithyprelude.Integer, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	PublishedState_PUBLISHED = PublishedState.AddMember("PUBLISHED", smithyprelude.Unit)
-
-	PublishedState_UNPUBLISHED = PublishedState.AddMember("UNPUBLISHED", smithyprelude.Unit)
-
-	ReviewType_HUMAN = ReviewType.AddMember("HUMAN", smithyprelude.Unit)
-
-	ReviewType_AI = ReviewType.AddMember("AI", smithyprelude.Unit)
-
-	QueryStatus_PROCESSING = QueryStatus.AddMember("PROCESSING", smithyprelude.Unit)
-
-	QueryStatus_COMPLETED = QueryStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	QueryStatus_FAILED = QueryStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	QueryStatusMessage_SUCCESS = QueryStatusMessage.AddMember("SUCCESS", smithyprelude.Unit)
-
-	QueryStatusMessage_IN_PROGRESS = QueryStatusMessage.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	QueryStatusMessage_INTERNAL_ERROR = QueryStatusMessage.AddMember("INTERNAL_ERROR", smithyprelude.Unit)
-
-	QueryStatusMessage_PENDING_HUMAN_REVIEW = QueryStatusMessage.AddMember("PENDING_HUMAN_REVIEW", smithyprelude.Unit)
-
-	QueryStatusMessage_RESTRICTED = QueryStatusMessage.AddMember("RESTRICTED", smithyprelude.Unit)
-
-	ResponseVersion_responseText = ResponseVersion.AddMember("responseText", _LongStringAttribute)
-
-	ResponseVersion_timestamp = ResponseVersion.AddMember("timestamp", _TimestampAttribute)
-
-	_ResponseVersionList_member = _ResponseVersionList.AddMember("member", ResponseVersion)
-
-	QuerySummary_queryIdentifier = QuerySummary.AddMember("queryIdentifier", smithyprelude.Integer)
-
-	QuerySummary_query = QuerySummary.AddMember("query", _LongStringAttribute)
-
-	QuerySummary_response = QuerySummary.AddMember("response", _LongStringAttribute)
-
-	QuerySummary_reviewType = QuerySummary.AddMember("reviewType", ReviewType)
-
-	QuerySummary_citations = QuerySummary.AddMember("citations", _CitationList)
-
-	QuerySummary_status = QuerySummary.AddMember("status", QueryStatus)
-
-	QuerySummary_statusMessage = QuerySummary.AddMember("statusMessage", QueryStatusMessage)
-
-	QuerySummary_createdAt = QuerySummary.AddMember("createdAt", _TimestampAttribute)
-
-	QuerySummary_updatedResponseVersions = QuerySummary.AddMember("updatedResponseVersions", _ResponseVersionList)
-
-	_QueriesList_member = _QueriesList.AddMember("member", QuerySummary)
-
-	_QueryIdentifiersList_member = _QueryIdentifiersList.AddMember("member", smithyprelude.Integer)
-
-	UploadState_PROCESSING = UploadState.AddMember("PROCESSING", smithyprelude.Unit)
-
-	UploadState_COMPLETE = UploadState.AddMember("COMPLETE", smithyprelude.Unit)
-
-	UploadState_FAILED = UploadState.AddMember("FAILED", smithyprelude.Unit)
-
-	UploadState_FAULT = UploadState.AddMember("FAULT", smithyprelude.Unit)
-
-	ReportDetail_id = ReportDetail.AddMember("id", _ReportId)
-
-	ReportDetail_name = ReportDetail.AddMember("name", _ShortStringAttribute)
-
-	ReportDetail_description = ReportDetail.AddMember("description", _LongStringAttribute)
-
-	ReportDetail_periodStart = ReportDetail.AddMember("periodStart", _TimestampAttribute)
-
-	ReportDetail_periodEnd = ReportDetail.AddMember("periodEnd", _TimestampAttribute)
-
-	ReportDetail_createdAt = ReportDetail.AddMember("createdAt", _TimestampAttribute)
-
-	ReportDetail_lastModifiedAt = ReportDetail.AddMember("lastModifiedAt", _TimestampAttribute)
-
-	ReportDetail_deletedAt = ReportDetail.AddMember("deletedAt", _TimestampAttribute)
-
-	ReportDetail_state = ReportDetail.AddMember("state", PublishedState)
-
-	ReportDetail_arn = ReportDetail.AddMember("arn", _LongStringAttribute)
-
-	ReportDetail_series = ReportDetail.AddMember("series", _ShortStringAttribute)
-
-	ReportDetail_category = ReportDetail.AddMember("category", _ShortStringAttribute)
-
-	ReportDetail_companyName = ReportDetail.AddMember("companyName", _ShortStringAttribute)
-
-	ReportDetail_productName = ReportDetail.AddMember("productName", _ShortStringAttribute)
-
-	ReportDetail_termArn = ReportDetail.AddMember("termArn", _LongStringAttribute)
-
-	ReportDetail_version = ReportDetail.AddMember("version", _VersionAttribute)
-
-	ReportDetail_acceptanceType = ReportDetail.AddMember("acceptanceType", AcceptanceType)
-
-	ReportDetail_sequenceNumber = ReportDetail.AddMember("sequenceNumber", _SequenceNumberAttribute)
-
-	ReportDetail_uploadState = ReportDetail.AddMember("uploadState", UploadState)
-
-	ReportDetail_statusMessage = ReportDetail.AddMember("statusMessage", _StatusMessage)
-
-	ReportSummary_id = ReportSummary.AddMember("id", _ReportId)
-
-	ReportSummary_name = ReportSummary.AddMember("name", _ShortStringAttribute)
-
-	ReportSummary_state = ReportSummary.AddMember("state", PublishedState)
-
-	ReportSummary_arn = ReportSummary.AddMember("arn", _LongStringAttribute)
-
-	ReportSummary_version = ReportSummary.AddMember("version", _VersionAttribute)
-
-	ReportSummary_uploadState = ReportSummary.AddMember("uploadState", UploadState)
-
-	ReportSummary_description = ReportSummary.AddMember("description", _LongStringAttribute)
-
-	ReportSummary_periodStart = ReportSummary.AddMember("periodStart", _TimestampAttribute)
-
-	ReportSummary_periodEnd = ReportSummary.AddMember("periodEnd", _TimestampAttribute)
-
-	ReportSummary_series = ReportSummary.AddMember("series", _ShortStringAttribute)
-
-	ReportSummary_category = ReportSummary.AddMember("category", _ShortStringAttribute)
-
-	ReportSummary_companyName = ReportSummary.AddMember("companyName", _ShortStringAttribute)
-
-	ReportSummary_productName = ReportSummary.AddMember("productName", _ShortStringAttribute)
-
-	ReportSummary_statusMessage = ReportSummary.AddMember("statusMessage", _StatusMessage)
-
-	ReportSummary_acceptanceType = ReportSummary.AddMember("acceptanceType", AcceptanceType)
-
-	_ReportsList_member = _ReportsList.AddMember("member", ReportSummary)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", smithyprelude.String)
-
-	ResourceNotFoundException_resourceId = ResourceNotFoundException.AddMember("resourceId", smithyprelude.String)
-
-	ResourceNotFoundException_resourceType = ResourceNotFoundException.AddMember("resourceType", smithyprelude.String)
-
-	ServiceQuotaExceededException_message = ServiceQuotaExceededException.AddMember("message", smithyprelude.String)
-
-	ServiceQuotaExceededException_resourceId = ServiceQuotaExceededException.AddMember("resourceId", smithyprelude.String)
-
-	ServiceQuotaExceededException_resourceType = ServiceQuotaExceededException.AddMember("resourceType", smithyprelude.String)
-
-	ServiceQuotaExceededException_serviceCode = ServiceQuotaExceededException.AddMember("serviceCode", smithyprelude.String)
-
-	ServiceQuotaExceededException_quotaCode = ServiceQuotaExceededException.AddMember("quotaCode", smithyprelude.String)
-
-	_TagKeys_member = _TagKeys.AddMember("member", _TagKey)
-
-	_TagsMap_key = _TagsMap.AddMember("key", _TagKey)
-
-	_TagsMap_value = _TagsMap.AddMember("value", _TagValue)
-
-	ThrottlingException_message = ThrottlingException.AddMember("message", smithyprelude.String)
-
-	ThrottlingException_serviceCode = ThrottlingException.AddMember("serviceCode", smithyprelude.String)
-
-	ThrottlingException_quotaCode = ThrottlingException.AddMember("quotaCode", smithyprelude.String)
-
-	ThrottlingException_retryAfterSeconds = ThrottlingException.AddMember("retryAfterSeconds", smithyprelude.Integer, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	ValidationExceptionField_name = ValidationExceptionField.AddMember("name", smithyprelude.String)
-
-	ValidationExceptionField_message = ValidationExceptionField.AddMember("message", smithyprelude.String)
-
-	_ValidationExceptionFieldList_member = _ValidationExceptionFieldList.AddMember("member", ValidationExceptionField)
-
-	ValidationException_message = ValidationException.AddMember("message", smithyprelude.String)
-
-	ValidationException_reason = ValidationException.AddMember("reason", _ValidationExceptionReason)
-
-	ValidationException_fieldList = ValidationException.AddMember("fieldList", _ValidationExceptionFieldList)
-
-	CreateComplianceInquiryRequest_name = CreateComplianceInquiryRequest.AddMember("name", _InquiryName)
-
-	CreateComplianceInquiryRequest_inquiryContent = CreateComplianceInquiryRequest.AddMember("inquiryContent", InquiryContent)
-
-	CreateComplianceInquiryRequest_clientToken = CreateComplianceInquiryRequest.AddMember("clientToken", _IdempotentClientToken)
-
-	CreateComplianceInquiryRequest_supportMode = CreateComplianceInquiryRequest.AddMember("supportMode", InquirySupportMode)
-
-	CreateComplianceInquiryRequest_tags = CreateComplianceInquiryRequest.AddMember("tags", _TagsMap)
-
-	CreateComplianceInquiryResponse_complianceInquirySummary = CreateComplianceInquiryResponse.AddMember("complianceInquirySummary", InquirySummary)
-
-	CreateComplianceInquiryResponse_tags = CreateComplianceInquiryResponse.AddMember("tags", _TagsMap)
-
-	ExportComplianceInquiryRequest_complianceInquiryId = ExportComplianceInquiryRequest.AddMember("complianceInquiryId", _InquiryId)
-
-	ExportComplianceInquiryRequest_queryIdentifiers = ExportComplianceInquiryRequest.AddMember("queryIdentifiers", _QueryIdentifiersList)
-
-	ExportComplianceInquiryRequest_includeCitations = ExportComplianceInquiryRequest.AddMember("includeCitations", smithyprelude.Boolean)
-
-	ExportComplianceInquiryResponse_documentPresignedUrl = ExportComplianceInquiryResponse.AddMember("documentPresignedUrl", _PresignedUrl)
-
-	ExportComplianceInquiryResponse_tags = ExportComplianceInquiryResponse.AddMember("tags", _TagsMap)
-
-	GetAccountSettingsResponse_accountSettings = GetAccountSettingsResponse.AddMember("accountSettings", AccountSettings)
-
-	GetComplianceInquiryMetadataRequest_complianceInquiryId = GetComplianceInquiryMetadataRequest.AddMember("complianceInquiryId", _InquiryId, &smithytraits.HTTPQuery{Name: "complianceInquiryId"})
-
-	GetComplianceInquiryMetadataResponse_complianceInquiryDetail = GetComplianceInquiryMetadataResponse.AddMember("complianceInquiryDetail", InquiryDetail)
-
-	GetComplianceInquiryMetadataResponse_tags = GetComplianceInquiryMetadataResponse.AddMember("tags", _TagsMap)
-
-	GetReportRequest_reportId = GetReportRequest.AddMember("reportId", _ReportId, &smithytraits.HTTPQuery{Name: "reportId"})
-
-	GetReportRequest_reportVersion = GetReportRequest.AddMember("reportVersion", _VersionAttribute, &smithytraits.HTTPQuery{Name: "reportVersion"})
-
-	GetReportRequest_termToken = GetReportRequest.AddMember("termToken", _ShortStringAttribute, &smithytraits.HTTPQuery{Name: "termToken"})
-
-	GetReportMetadataRequest_reportId = GetReportMetadataRequest.AddMember("reportId", _ReportId, &smithytraits.HTTPQuery{Name: "reportId"})
-
-	GetReportMetadataRequest_reportVersion = GetReportMetadataRequest.AddMember("reportVersion", _VersionAttribute, &smithytraits.HTTPQuery{Name: "reportVersion"})
-
-	GetReportMetadataResponse_reportDetails = GetReportMetadataResponse.AddMember("reportDetails", ReportDetail)
-
-	GetReportResponse_documentPresignedUrl = GetReportResponse.AddMember("documentPresignedUrl", smithyprelude.String)
-
-	GetTermForReportRequest_reportId = GetTermForReportRequest.AddMember("reportId", _ReportId, &smithytraits.HTTPQuery{Name: "reportId"})
-
-	GetTermForReportRequest_reportVersion = GetTermForReportRequest.AddMember("reportVersion", _VersionAttribute, &smithytraits.HTTPQuery{Name: "reportVersion"})
-
-	GetTermForReportResponse_documentPresignedUrl = GetTermForReportResponse.AddMember("documentPresignedUrl", smithyprelude.String)
-
-	GetTermForReportResponse_termToken = GetTermForReportResponse.AddMember("termToken", smithyprelude.String)
-
-	ListComplianceInquiriesRequest_maxResults = ListComplianceInquiriesRequest.AddMember("maxResults", _MaxResultsAttribute, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListComplianceInquiriesRequest_nextToken = ListComplianceInquiriesRequest.AddMember("nextToken", _NextTokenAttribute, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListComplianceInquiriesResponse_complianceInquiries = ListComplianceInquiriesResponse.AddMember("complianceInquiries", _InquiriesList)
-
-	ListComplianceInquiriesResponse_nextToken = ListComplianceInquiriesResponse.AddMember("nextToken", _NextTokenAttribute)
-
-	ListComplianceInquiryQueriesRequest_complianceInquiryId = ListComplianceInquiryQueriesRequest.AddMember("complianceInquiryId", _InquiryId, &smithytraits.HTTPQuery{Name: "complianceInquiryId"})
-
-	ListComplianceInquiryQueriesRequest_maxResults = ListComplianceInquiryQueriesRequest.AddMember("maxResults", _MaxResultsAttribute, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListComplianceInquiryQueriesRequest_nextToken = ListComplianceInquiryQueriesRequest.AddMember("nextToken", _NextTokenAttribute, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListComplianceInquiryQueriesResponse_queries = ListComplianceInquiryQueriesResponse.AddMember("queries", _QueriesList)
-
-	ListComplianceInquiryQueriesResponse_nextToken = ListComplianceInquiryQueriesResponse.AddMember("nextToken", _NextTokenAttribute)
-
-	ListCustomerAgreementsRequest_maxResults = ListCustomerAgreementsRequest.AddMember("maxResults", _MaxResultsAttribute, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListCustomerAgreementsRequest_nextToken = ListCustomerAgreementsRequest.AddMember("nextToken", _NextTokenAttribute, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListCustomerAgreementsResponse_customerAgreements = ListCustomerAgreementsResponse.AddMember("customerAgreements", _CustomerAgreementList)
-
-	ListCustomerAgreementsResponse_nextToken = ListCustomerAgreementsResponse.AddMember("nextToken", _NextTokenAttribute)
-
-	ListReportsRequest_maxResults = ListReportsRequest.AddMember("maxResults", _MaxResultsAttribute, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListReportsRequest_nextToken = ListReportsRequest.AddMember("nextToken", _NextTokenAttribute, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListReportsResponse_reports = ListReportsResponse.AddMember("reports", _ReportsList)
-
-	ListReportsResponse_nextToken = ListReportsResponse.AddMember("nextToken", _NextTokenAttribute)
-
-	ListReportVersionsRequest_reportId = ListReportVersionsRequest.AddMember("reportId", _ReportId, &smithytraits.HTTPQuery{Name: "reportId"})
-
-	ListReportVersionsRequest_maxResults = ListReportVersionsRequest.AddMember("maxResults", _MaxResultsAttribute, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListReportVersionsRequest_nextToken = ListReportVersionsRequest.AddMember("nextToken", _NextTokenAttribute, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListReportVersionsResponse_reports = ListReportVersionsResponse.AddMember("reports", _ReportsList)
-
-	ListReportVersionsResponse_nextToken = ListReportVersionsResponse.AddMember("nextToken", _NextTokenAttribute)
-
-	ListTagsForResourceRequest_resourceArn = ListTagsForResourceRequest.AddMember("resourceArn", _LongStringAttribute, &smithytraits.HTTPLabel{})
-
-	ListTagsForResourceResponse_tags = ListTagsForResourceResponse.AddMember("tags", _TagsMap)
-
-	PutAccountSettingsRequest_notificationSubscriptionStatus = PutAccountSettingsRequest.AddMember("notificationSubscriptionStatus", NotificationSubscriptionStatus)
-
-	PutAccountSettingsResponse_accountSettings = PutAccountSettingsResponse.AddMember("accountSettings", AccountSettings)
-
-	PutComplianceInquiryFeedbackRequest_complianceInquiryId = PutComplianceInquiryFeedbackRequest.AddMember("complianceInquiryId", _InquiryId)
-
-	PutComplianceInquiryFeedbackRequest_queryIdentifier = PutComplianceInquiryFeedbackRequest.AddMember("queryIdentifier", smithyprelude.Integer)
-
-	PutComplianceInquiryFeedbackRequest_rating = PutComplianceInquiryFeedbackRequest.AddMember("rating", FeedbackRating)
-
-	PutComplianceInquiryFeedbackRequest_responseRevisionId = PutComplianceInquiryFeedbackRequest.AddMember("responseRevisionId", smithyprelude.Integer)
-
-	PutComplianceInquiryFeedbackRequest_reasonCodes = PutComplianceInquiryFeedbackRequest.AddMember("reasonCodes", _FeedbackReasonCodeList)
-
-	PutComplianceInquiryFeedbackRequest_comment = PutComplianceInquiryFeedbackRequest.AddMember("comment", _FeedbackCommentAttribute)
-
-	PutComplianceInquiryFeedbackRequest_clientToken = PutComplianceInquiryFeedbackRequest.AddMember("clientToken", _IdempotentClientToken)
-
-	PutComplianceInquiryFeedbackResponse_submittedAt = PutComplianceInquiryFeedbackResponse.AddMember("submittedAt", _TimestampAttribute)
-
-	TagResourceRequest_resourceArn = TagResourceRequest.AddMember("resourceArn", _LongStringAttribute, &smithytraits.HTTPLabel{})
-
-	TagResourceRequest_tags = TagResourceRequest.AddMember("tags", _TagsMap)
-
-	UntagResourceRequest_resourceArn = UntagResourceRequest.AddMember("resourceArn", _LongStringAttribute, &smithytraits.HTTPLabel{})
-
-	UntagResourceRequest_tagKeys = UntagResourceRequest.AddMember("tagKeys", _TagKeys, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
+const ns = "com.amazonaws.artifact"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eKLW4,
+	ewtOt,
+	e8p2r,
+	eNrFP,
+	ei3YM,
+	eZcYc,
+	epWuw,
+	eLE7o,
+	egr2s,
+	euP4v,
+	eUwSn,
+	e8Vzw,
+	eM9Sf,
+	ecqmJ,
+	eQewc,
+	eTF9d,
+	edZFM,
+	eFS7w,
+	elEac, eviY0, ebUYH,
+	erhKV, eeVOu,
+	e56yS, edIkh,
+	eMeb6, eOuYF,
+	eRZ2F, eP2wn, eBa0i, eYXxt,
+	emMGG, eA2bD, eYTdK, eQpdG,
+	e5Q0A, eRGOO,
+	erXRE, eXdI4, euFRI, erLQn,
+	ehQ2g,
+	edCZ4, ePeqY,
+	e1nD8, ey0Bv, eEtAN, eUIau,
+	eZtHF, eZxSP, eSETe, egRPs, eSSqK, eKPti, et9nF, eU1jm, edqXB, es1Fr, eqCjo, eKwsn, exnMM, eFUOk,
+	eSalK,
+	eanFX, ejTDG, esZyM,
+	eMWkS, eSxLw, eO8EV, eCiFY,
+	elus0, e0Aks,
+	efCZt, eJiDp,
+	e7jFE,
+	eRytI, ejkxV, ecQ6d,
+	eaeQ7, eMREn,
+	ejbTz, eJEPg, eWeeL,
+	eXGNE, eqHzO, e6DV3, e4sNR, eczoK, ewfHm, ebaBp, egRC3, eotP5, espa2,
+	eMv5k, evplu, eax45,
+	etmwi,
+	egSrD,
+	ex4MH, eEAlO, eIT0O, emKgG, eqe4w,
+	e1HZ1, eW2aH, eRHOs, e17RC, ehbmu, eAo9B, eWssb,
+	eGegx, eVIw7, eci8x, eGUK5, eJHA1, eXk36, ec5NI, eg9cr,
+	erZ62, eis4J,
+	ew1MU, eFXmQ, eYgVK,
+	eUVMj,
+	es5nJ,
+	eqrUI,
+	edG2s, eQ8Xk, ey5bd,
+	evCH4,
+	ehFtX, euBJK, eGN1w,
+	ekJ9d, ecY4d,
+	eFnWQ, eyQDb,
+	eycBs, ezWkD, elD8Q, e2KFK,
+	ePpMe, e2w1G, eetnO, e8Qta, eiyr3, eJn68,
+	eQZiT, efSzX, eECjT, egfnJ, eMt4H, eKg7A, emzpY, ehr55, e2qd3, eUbA4,
+	edkT7, eHa0V, eHB6a, eURRm, eVP68, ewCuY, eZxLg, epCZ6, eudO0, e0SPz, eb07E, epb2X, ejNgp, eIOLE, eNqxb, eP6cc, eiC9Z, eVQqG, eIopW, eQFde, eKecl,
+	eO798,
+	eYCBa, ewxgw,
+	eAyGx, eIsh9, emHnQ, eyEri, eDBs0, eAM9G, eUc8s, eh2FS, ePC21, eCXuY, eo8is, eam8j, esZyU, e8BCy, eFiG9, eeAVw,
+	evunP, ezfzD, eZmpz, eG52Y,
+	erDfV, e7UTW, e9OG1,
+	eW0hV, ejvmt,
+	efvqg, evK4w, egB29,
+	eT0qC,
+	e0a0b, eqpX5, ee4zS, es6ug, ecihz, eIfFT,
+	e6cCn,
+	ebS30,
+	enU9A,
+	eZ7sN, eliN7,
+	eKRKN, eH8Qe, er0GT,
+	eH8rv,
+	eOkKV, eJb8b, e5seQ, egRGk, ezMF9,
+	enPNs,
+	eX2yd, ePhkb, ellda, eZP9l, euZrI,
+	eOfYK, eCVAt, epjkU, egzqr,
+	eaupK, eAgyP, efV2R,
+	ein10, efRly,
+	eRTRn,
+	eblvg,
+	enNcW, eeBff, e9Vu2, eXUq9, eAduZ, eYo7F,
+	e0ZOy, eH7DC, eyYoj,
+	efWDF, eLJ0o, eQzMn, eWTbh,
+	e0DdI, erbI9, e6HrO,
+	eYi5d,
+	eSNyc, ezjbG,
+	excL3, epURR,
+	eFYE1, eYUpd, eBbtA,
+	efA0R, ehQOr, erImO, eApC2,
+	eXmED, eFhGc, eizpY,
+	eOutS, eqriF,
+	e5YBK, eflys,
+	esrug, e1XkH, eN48h,
+	eTWXd, ecjpv, ejqVZ,
+	ePwIq, e5usG, eb7MD,
+	eeqLA, en0ce, eBemS,
+	eRYnb, elop5, ezZp2, eXXjp,
+	eFGKg, en1d3, eApqB,
+	ed0hy, emuvp, euGjM,
+	eJubZ, eytdo, eKHTU,
+	eQIRS, ezO7h, eoosc,
+	e6bkc, enWJL, emGBC,
+	em08L, eLSkS, ePtpE, eD860,
+	esOLX, eNkXT, elaUm,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	em57v, etf2W,
+	eMhsh, e6e1a,
+	edGl5, excH0, eaG3M, enR4W, e6D2V, eI9rK, eCX7c, eDKQ4,
+	euVuX, eNJv5,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi smithy.SchemaExtensions
+
+var iKLW4 = n("CreateComplianceInquiry")
+var iwtOt = n("ExportComplianceInquiry")
+var i8p2r = n("GetAccountSettings")
+var iNrFP = n("GetComplianceInquiryMetadata")
+var ii3YM = n("GetReport")
+var iZcYc = n("GetReportMetadata")
+var ipWuw = n("GetTermForReport")
+var iLE7o = n("ListComplianceInquiries")
+var igr2s = n("ListComplianceInquiryQueries")
+var iuP4v = n("ListCustomerAgreements")
+var iUwSn = n("ListReports")
+var i8Vzw = n("ListReportVersions")
+var iM9Sf = n("ListTagsForResource")
+var icqmJ = n("PutAccountSettings")
+var iQewc = n("PutComplianceInquiryFeedback")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iFS7w = n("Artifact")
+var ilEac = n("AcceptanceType")
+var irhKV = n("AccessDeniedException")
+var i56yS = n("AccountSettings")
+var iMeb6 = n("AgreementTerms")
+var iRZ2F = n("AgreementType")
+var imMGG = n("Citation")
+var i5Q0A = n("CitationList")
+var irXRE = n("ConflictException")
+var ihQ2g = n("CustomerAgreementIdAttribute")
+var idCZ4 = n("CustomerAgreementList")
+var i1nD8 = n("CustomerAgreementState")
+var iZtHF = n("CustomerAgreementSummary")
+var iSalK = n("FeedbackCommentAttribute")
+var ianFX = n("FeedbackRating")
+var iMWkS = n("FeedbackReasonCode")
+var ilus0 = n("FeedbackReasonCodeList")
+var ifCZt = n("FileSectionList")
+var i7jFE = n("IdempotentClientToken")
+var iRytI = n("InputSource")
+var iaeQ7 = n("InquiriesList")
+var ijbTz = n("InquiryContent")
+var iXGNE = n("InquiryDetail")
+var iMv5k = n("InquiryFileContent")
+var itmwi = n("InquiryId")
+var igSrD = n("InquiryName")
+var ix4MH = n("InquiryStatus")
+var i1HZ1 = n("InquiryStatusMessage")
+var iGegx = n("InquirySummary")
+var irZ62 = n("InquirySupportMode")
+var iw1MU = n("InternalServerException")
+var iUVMj = n("LongStringAttribute")
+var is5nJ = n("MaxResultsAttribute")
+var iqrUI = n("NextTokenAttribute")
+var idG2s = n("NotificationSubscriptionStatus")
+var ivCH4 = n("PresignedUrl")
+var ihFtX = n("PublishedState")
+var ikJ9d = n("QueriesList")
+var iFnWQ = n("QueryIdentifiersList")
+var iycBs = n("QueryStatus")
+var iPpMe = n("QueryStatusMessage")
+var iQZiT = n("QuerySummary")
+var idkT7 = n("ReportDetail")
+var iO798 = n("ReportId")
+var iYCBa = n("ReportsList")
+var iAyGx = n("ReportSummary")
+var ivunP = n("ResourceNotFoundException")
+var irDfV = n("ResponseVersion")
+var iW0hV = n("ResponseVersionList")
+var ifvqg = n("ReviewType")
+var iT0qC = n("SequenceNumberAttribute")
+var i0a0b = n("ServiceQuotaExceededException")
+var i6cCn = n("ShortStringAttribute")
+var ibS30 = n("StatusMessage")
+var inU9A = n("TagKey")
+var iZ7sN = n("TagKeys")
+var iKRKN = n("TagsMap")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var inPNs = n("TimestampAttribute")
+var iX2yd = n("UploadState")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iRTRn = n("ValidationExceptionReason")
+var iblvg = n("VersionAttribute")
+var inNcW = n("CreateComplianceInquiryRequest")
+var i0ZOy = n("CreateComplianceInquiryResponse")
+var ifWDF = n("ExportComplianceInquiryRequest")
+var i0DdI = n("ExportComplianceInquiryResponse")
+var iYi5d = n("GetAccountSettingsRequest")
+var iSNyc = n("GetAccountSettingsResponse")
+var ixcL3 = n("GetComplianceInquiryMetadataRequest")
+var iFYE1 = n("GetComplianceInquiryMetadataResponse")
+var ifA0R = n("GetReportRequest")
+var iXmED = n("GetReportMetadataRequest")
+var iOutS = n("GetReportMetadataResponse")
+var i5YBK = n("GetReportResponse")
+var isrug = n("GetTermForReportRequest")
+var iTWXd = n("GetTermForReportResponse")
+var iPwIq = n("ListComplianceInquiriesRequest")
+var ieqLA = n("ListComplianceInquiriesResponse")
+var iRYnb = n("ListComplianceInquiryQueriesRequest")
+var iFGKg = n("ListComplianceInquiryQueriesResponse")
+var id0hy = n("ListCustomerAgreementsRequest")
+var iJubZ = n("ListCustomerAgreementsResponse")
+var iQIRS = n("ListReportsRequest")
+var i6bkc = n("ListReportsResponse")
+var im08L = n("ListReportVersionsRequest")
+var isOLX = n("ListReportVersionsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var im57v = n("PutAccountSettingsRequest")
+var iMhsh = n("PutAccountSettingsResponse")
+var idGl5 = n("PutComplianceInquiryFeedbackRequest")
+var iuVuX = n("PutComplianceInquiryFeedbackResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var pUnit = p("Unit")
+var pString = p("String")
+var pBlob = p("Blob")
+var pInteger = p("Integer")
+var pBoolean = p("Boolean")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/compliance-inquiry/create",
+	Code: 202}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/compliance-inquiry/export",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/account-settings/get",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/compliance-inquiry/getMetadata",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/report/get",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/report/getMetadata",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/report/getTermForReport",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/compliance-inquiry/list",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/compliance-inquiry/listQueries",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/customer-agreement/list",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/report/list",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v1/report/listVersions",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/account-settings/put",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/v1/compliance-inquiry/putFeedback",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "complianceInquiryId"}}, DirectMask: 0x10}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "reportId"}}, DirectMask: 0x10}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "reportVersion"}}, DirectMask: 0x10}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "termToken"}}, DirectMask: 0x10}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var mlEac = l(&sviY0, &sbUYH)
+var mrhKV = l(&seVOu)
+var m56yS = l(&sdIkh)
+var mMeb6 = l(&sOuYF)
+var mRZ2F = l(&sP2wn, &sBa0i, &sYXxt)
+var mmMGG = l(&sA2bD, &sYTdK, &sQpdG)
+var m5Q0A = l(&sRGOO)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn)
+var mdCZ4 = l(&sPeqY)
+var m1nD8 = l(&sy0Bv, &sEtAN, &sUIau)
+var mZtHF = lh(&hZtHF, &sZxSP, &sSETe, &sgRPs, &sSSqK, &sKPti, &st9nF, &sU1jm, &sdqXB, &ss1Fr, &sqCjo, &sKwsn, &sxnMM, &sFUOk)
+var manFX = l(&sjTDG, &ssZyM)
+var mMWkS = l(&sSxLw, &sO8EV, &sCiFY)
+var mlus0 = l(&s0Aks)
+var mfCZt = l(&sJiDp)
+var mRytI = l(&sjkxV, &scQ6d)
+var maeQ7 = l(&sMREn)
+var mjbTz = l(&sJEPg, &sWeeL)
+var mXGNE = lh(&hXGNE, &sqHzO, &s6DV3, &s4sNR, &sczoK, &swfHm, &sbaBp, &sgRC3, &sotP5, &sspa2)
+var mMv5k = l(&svplu, &sax45)
+var mx4MH = l(&sEAlO, &sIT0O, &smKgG, &sqe4w)
+var m1HZ1 = l(&sW2aH, &sRHOs, &s17RC, &shbmu, &sAo9B, &sWssb)
+var mGegx = l(&sVIw7, &sci8x, &sGUK5, &sJHA1, &sXk36, &sc5NI, &sg9cr)
+var mrZ62 = l(&sis4J)
+var mw1MU = l(&sFXmQ, &sYgVK)
+var mdG2s = l(&sQ8Xk, &sy5bd)
+var mhFtX = l(&suBJK, &sGN1w)
+var mkJ9d = l(&scY4d)
+var mFnWQ = l(&syQDb)
+var mycBs = l(&szWkD, &slD8Q, &s2KFK)
+var mPpMe = l(&s2w1G, &setnO, &s8Qta, &siyr3, &sJn68)
+var mQZiT = lh(&hQZiT, &sfSzX, &sECjT, &sgfnJ, &sMt4H, &sKg7A, &smzpY, &shr55, &s2qd3, &sUbA4)
+var mdkT7 = lh(&hdkT7, &sHa0V, &sHB6a, &sURRm, &sVP68, &swCuY, &sZxLg, &spCZ6, &sudO0, &s0SPz, &sb07E, &spb2X, &sjNgp, &sIOLE, &sNqxb, &sP6cc, &siC9Z, &sVQqG, &sIopW, &sQFde, &sKecl)
+var mYCBa = l(&swxgw)
+var mAyGx = lh(&hAyGx, &sIsh9, &smHnQ, &syEri, &sDBs0, &sAM9G, &sUc8s, &sh2FS, &sPC21, &sCXuY, &so8is, &sam8j, &ssZyU, &s8BCy, &sFiG9, &seAVw)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var mrDfV = l(&s7UTW, &s9OG1)
+var mW0hV = l(&sjvmt)
+var mfvqg = l(&svK4w, &sgB29)
+var m0a0b = l(&sqpX5, &se4zS, &ss6ug, &scihz, &sIfFT)
+var mZ7sN = l(&sliN7)
+var mKRKN = l(&sH8Qe, &sr0GT)
+var mOkKV = l(&sJb8b, &s5seQ, &sgRGk, &szMF9)
+var mX2yd = l(&sPhkb, &sllda, &sZP9l, &suZrI)
+var mOfYK = l(&sCVAt, &spjkU, &sgzqr)
+var maupK = l(&sAgyP, &sfV2R)
+var min10 = l(&sfRly)
+var mnNcW = l(&seBff, &s9Vu2, &sXUq9, &sAduZ, &sYo7F)
+var m0ZOy = l(&sH7DC, &syYoj)
+var mfWDF = l(&sLJ0o, &sQzMn, &sWTbh)
+var m0DdI = l(&srbI9, &s6HrO)
+var mSNyc = l(&szjbG)
+var mxcL3 = l(&spURR)
+var mFYE1 = l(&sYUpd, &sBbtA)
+var mfA0R = l(&shQOr, &srImO, &sApC2)
+var mXmED = l(&sFhGc, &sizpY)
+var mOutS = l(&sqriF)
+var m5YBK = l(&sflys)
+var msrug = l(&s1XkH, &sN48h)
+var mTWXd = l(&scjpv, &sjqVZ)
+var mPwIq = l(&s5usG, &sb7MD)
+var meqLA = l(&sn0ce, &sBemS)
+var mRYnb = l(&slop5, &szZp2, &sXXjp)
+var mFGKg = l(&sn1d3, &sApqB)
+var md0hy = l(&smuvp, &suGjM)
+var mJubZ = l(&sytdo, &sKHTU)
+var mQIRS = l(&szO7h, &soosc)
+var m6bkc = l(&snWJL, &smGBC)
+var mm08L = l(&sLSkS, &sPtpE, &sD860)
+var msOLX = l(&sNkXT, &slaUm)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mm57v = l(&stf2W)
+var mMhsh = l(&s6e1a)
+var mdGl5 = l(&sxcH0, &saG3M, &snR4W, &s6D2V, &sI9rK, &sCX7c, &sDKQ4)
+var muVuX = l(&sNJv5)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+
+var hZtHF = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	2, 0, 0, 1, 0, 0, 4, 5, 0, 0, 0, 0, 0, 10, 3, 0, 9, 0, 0, 0, 13, 12, 0, 0,
+	11, 0, 0, 7, 0, 8, 6, 0,
+}}
+var hXGNE = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	3, 2, 0, 9, 8, 0, 0, 1, 0, 4, 0, 6, 0, 7, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hQZiT = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 3, 0, 1, 6, 0, 0, 0, 8, 0, 0, 0, 0, 7, 4, 0, 0, 0, 2,
+	0, 0, 0, 0, 0, 9, 5, 0,
+}}
+var hdkT7 = smithy.MemberHash{Seed: 25, Slots: []uint16{
+	0, 16, 0, 0, 0, 0, 0, 11, 4, 10, 0, 0, 14, 2, 0, 0, 17, 13, 5, 0, 15, 0, 0, 0,
+	0, 0, 6, 0, 0, 8, 20, 0, 0, 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0,
+	0, 0, 0, 9, 0, 0, 0, 0, 0, 12, 0, 0, 3, 7, 18, 0,
+}}
+var hAyGx = smithy.MemberHash{Seed: 117, Slots: []uint16{
+	0, 0, 3, 0, 0, 2, 6, 0, 0, 0, 13, 0, 1, 15, 9, 4, 0, 8, 0, 7, 0, 0, 10, 0,
+	11, 14, 0, 0, 5, 0, 0, 12,
+}}
+
+var sKLW4 = s(&iKLW4, nil, &t1, kO, &eKLW4)
+var swtOt = s(&iwtOt, nil, &t2, kO, &ewtOt)
+var s8p2r = s(&i8p2r, nil, &t3, kO, &e8p2r)
+var sNrFP = s(&iNrFP, nil, &t4, kO, &eNrFP)
+var si3YM = s(&ii3YM, nil, &t5, kO, &ei3YM)
+var sZcYc = s(&iZcYc, nil, &t6, kO, &eZcYc)
+var spWuw = s(&ipWuw, nil, &t7, kO, &epWuw)
+var sLE7o = s(&iLE7o, nil, &t8, kO, &eLE7o)
+var sgr2s = s(&igr2s, nil, &t9, kO, &egr2s)
+var suP4v = s(&iuP4v, nil, &t10, kO, &euP4v)
+var sUwSn = s(&iUwSn, nil, &t11, kO, &eUwSn)
+var s8Vzw = s(&i8Vzw, nil, &t12, kO, &e8Vzw)
+var sM9Sf = s(&iM9Sf, nil, &t13, kO, &eM9Sf)
+var scqmJ = s(&icqmJ, nil, &t14, kO, &ecqmJ)
+var sQewc = s(&iQewc, nil, &t15, kO, &eQewc)
+var sTF9d = s(&iTF9d, nil, &t16, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t17, kO, &edZFM)
+var sFS7w = s(&iFS7w, nil, nil, kV, &eFS7w)
+var slEac = s(&ilEac, &mlEac, nil, ke, &elEac)
+var sviY0 = f("PASSTHROUGH", &pUnit, nil, nil, kT, &eviY0)
+var sbUYH = f("EXPLICIT", &pUnit, nil, nil, kT, &ebUYH)
+var srhKV = s(&irhKV, &mrhKV, &t18, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var s56yS = s(&i56yS, &m56yS, nil, kT, &e56yS)
+var sdIkh = f("notificationSubscriptionStatus", &idG2s, &mdG2s, nil, ke, &edIkh)
+var sMeb6 = s(&iMeb6, &mMeb6, nil, kL, &eMeb6)
+var sOuYF = f("member", &iUVMj, nil, nil, ks, &eOuYF)
+var sRZ2F = s(&iRZ2F, &mRZ2F, nil, ke, &eRZ2F)
+var sP2wn = f("CUSTOM", &pUnit, nil, nil, kT, &eP2wn)
+var sBa0i = f("DEFAULT", &pUnit, nil, nil, kT, &eBa0i)
+var sYXxt = f("MODIFIED", &pUnit, nil, nil, kT, &eYXxt)
+var smMGG = s(&imMGG, &mmMGG, nil, kT, &emMGG)
+var sA2bD = f("sourceLabel", &i6cCn, nil, nil, ks, &eA2bD)
+var sYTdK = f("sourceContent", &iUVMj, nil, nil, ks, &eYTdK)
+var sQpdG = f("sourceLink", &iUVMj, nil, nil, ks, &eQpdG)
+var s5Q0A = s(&i5Q0A, &m5Q0A, nil, kL, &e5Q0A)
+var sRGOO = f("member", &imMGG, &mmMGG, nil, kT, &eRGOO)
+var srXRE = s(&irXRE, &mrXRE, &t19, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &pString, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &pString, nil, nil, ks, &erLQn)
+var shQ2g = s(&ihQ2g, nil, nil, ks, &ehQ2g)
+var sdCZ4 = s(&idCZ4, &mdCZ4, nil, kL, &edCZ4)
+var sPeqY = f("member", &iZtHF, &mZtHF, nil, kT, &ePeqY)
+var s1nD8 = s(&i1nD8, &m1nD8, nil, ke, &e1nD8)
+var sy0Bv = f("ACTIVE", &pUnit, nil, nil, kT, &ey0Bv)
+var sEtAN = f("CUSTOMER_TERMINATED", &pUnit, nil, nil, kT, &eEtAN)
+var sUIau = f("AWS_TERMINATED", &pUnit, nil, nil, kT, &eUIau)
+var sZtHF = s(&iZtHF, &mZtHF, nil, kT, &eZtHF)
+var sZxSP = f("name", &iUVMj, nil, nil, ks, &eZxSP)
+var sSETe = f("arn", &iUVMj, nil, nil, ks, &eSETe)
+var sgRPs = f("id", &ihQ2g, nil, nil, ks, &egRPs)
+var sSSqK = f("agreementArn", &iUVMj, nil, nil, ks, &eSSqK)
+var sKPti = f("awsAccountId", &i6cCn, nil, nil, ks, &eKPti)
+var st9nF = f("organizationArn", &iUVMj, nil, nil, ks, &et9nF)
+var sU1jm = f("effectiveStart", &inPNs, nil, &t20, kt, &eU1jm)
+var sdqXB = f("effectiveEnd", &inPNs, nil, &t20, kt, &edqXB)
+var ss1Fr = f("state", &i1nD8, &m1nD8, nil, ke, &es1Fr)
+var sqCjo = f("description", &iUVMj, nil, nil, ks, &eqCjo)
+var sKwsn = f("acceptanceTerms", &iMeb6, &mMeb6, nil, kL, &eKwsn)
+var sxnMM = f("terminateTerms", &iMeb6, &mMeb6, nil, kL, &exnMM)
+var sFUOk = f("type", &iRZ2F, &mRZ2F, nil, ke, &eFUOk)
+var sSalK = s(&iSalK, nil, &t21, ks, &eSalK)
+var sanFX = s(&ianFX, &manFX, nil, ke, &eanFX)
+var sjTDG = f("THUMBS_UP", &pUnit, nil, nil, kT, &ejTDG)
+var ssZyM = f("THUMBS_DOWN", &pUnit, nil, nil, kT, &esZyM)
+var sMWkS = s(&iMWkS, &mMWkS, nil, ke, &eMWkS)
+var sSxLw = f("OTHER", &pUnit, nil, nil, kT, &eSxLw)
+var sO8EV = f("PARTIAL_RESPONSE", &pUnit, nil, nil, kT, &eO8EV)
+var sCiFY = f("IRRELEVANT_RESPONSE", &pUnit, nil, nil, kT, &eCiFY)
+var slus0 = s(&ilus0, &mlus0, nil, kL, &elus0)
+var s0Aks = f("member", &iMWkS, &mMWkS, nil, ke, &e0Aks)
+var sfCZt = s(&ifCZt, &mfCZt, nil, kL, &efCZt)
+var sJiDp = f("member", &i6cCn, nil, nil, ks, &eJiDp)
+var s7jFE = s(&i7jFE, nil, nil, ks, &e7jFE)
+var sRytI = s(&iRytI, &mRytI, nil, ke, &eRytI)
+var sjkxV = f("TEXT", &pUnit, nil, nil, kT, &ejkxV)
+var scQ6d = f("FILE", &pUnit, nil, nil, kT, &ecQ6d)
+var saeQ7 = s(&iaeQ7, &maeQ7, nil, kL, &eaeQ7)
+var sMREn = f("member", &iGegx, &mGegx, nil, kT, &eMREn)
+var sjbTz = s(&ijbTz, &mjbTz, &t21, kU, &ejbTz)
+var sJEPg = f("query", &iUVMj, nil, nil, ks, &eJEPg)
+var sWeeL = f("fileContent", &iMv5k, &mMv5k, nil, kT, &eWeeL)
+var sXGNE = s(&iXGNE, &mXGNE, nil, kT, &eXGNE)
+var sqHzO = f("arn", &pString, nil, nil, ks, &eqHzO)
+var s6DV3 = f("name", &pString, nil, nil, ks, &e6DV3)
+var s4sNR = f("id", &itmwi, nil, nil, ks, &e4sNR)
+var sczoK = f("status", &ix4MH, &mx4MH, nil, ke, &eczoK)
+var swfHm = f("statusMessage", &i1HZ1, &m1HZ1, nil, ke, &ewfHm)
+var sbaBp = f("inputSource", &iRytI, &mRytI, nil, ke, &ebaBp)
+var sgRC3 = f("createdAt", &inPNs, nil, &t20, kt, &egRC3)
+var sotP5 = f("updatedAt", &inPNs, nil, &t20, kt, &eotP5)
+var sspa2 = f("supportMode", &irZ62, &mrZ62, nil, ke, &espa2)
+var sMv5k = s(&iMv5k, &mMv5k, nil, kT, &eMv5k)
+var svplu = f("fileSections", &ifCZt, &mfCZt, nil, kL, &evplu)
+var sax45 = f("content", &pBlob, nil, nil, kb, &eax45)
+var stmwi = s(&itmwi, nil, nil, ks, &etmwi)
+var sgSrD = s(&igSrD, nil, &t21, ks, &egSrD)
+var sx4MH = s(&ix4MH, &mx4MH, nil, ke, &ex4MH)
+var sEAlO = f("PROCESSING", &pUnit, nil, nil, kT, &eEAlO)
+var sIT0O = f("HUMAN_REVIEW", &pUnit, nil, nil, kT, &eIT0O)
+var smKgG = f("COMPLETED", &pUnit, nil, nil, kT, &emKgG)
+var sqe4w = f("FAILED", &pUnit, nil, nil, kT, &eqe4w)
+var s1HZ1 = s(&i1HZ1, &m1HZ1, nil, ke, &e1HZ1)
+var sW2aH = f("SUCCESS", &pUnit, nil, nil, kT, &eW2aH)
+var sRHOs = f("MALWARE_DETECTED_ERROR", &pUnit, nil, nil, kT, &eRHOs)
+var s17RC = f("IN_PROGRESS", &pUnit, nil, nil, kT, &e17RC)
+var shbmu = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &ehbmu)
+var sAo9B = f("HUMAN_REVIEW_IN_PROGRESS", &pUnit, nil, nil, kT, &eAo9B)
+var sWssb = f("COMPLETED_WITH_ERRORS", &pUnit, nil, nil, kT, &eWssb)
+var sGegx = s(&iGegx, &mGegx, nil, kT, &eGegx)
+var sVIw7 = f("arn", &pString, nil, nil, ks, &eVIw7)
+var sci8x = f("name", &pString, nil, nil, ks, &eci8x)
+var sGUK5 = f("id", &itmwi, nil, nil, ks, &eGUK5)
+var sJHA1 = f("status", &ix4MH, &mx4MH, nil, ke, &eJHA1)
+var sXk36 = f("statusMessage", &i1HZ1, &m1HZ1, nil, ke, &eXk36)
+var sc5NI = f("inputSource", &iRytI, &mRytI, nil, ke, &ec5NI)
+var sg9cr = f("createdAt", &inPNs, nil, &t20, kt, &eg9cr)
+var srZ62 = s(&irZ62, &mrZ62, nil, ke, &erZ62)
+var sis4J = f("AI_ONLY", &pUnit, nil, nil, kT, &eis4J)
+var sw1MU = s(&iw1MU, &mw1MU, &t22, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sYgVK = f("retryAfterSeconds", &pInteger, nil, &t23, ki, &eYgVK)
+var sUVMj = s(&iUVMj, nil, nil, ks, &eUVMj)
+var ss5nJ = s(&is5nJ, nil, nil, ki, &es5nJ)
+var sqrUI = s(&iqrUI, nil, nil, ks, &eqrUI)
+var sdG2s = s(&idG2s, &mdG2s, nil, ke, &edG2s)
+var sQ8Xk = f("SUBSCRIBED", &pUnit, nil, nil, kT, &eQ8Xk)
+var sy5bd = f("NOT_SUBSCRIBED", &pUnit, nil, nil, kT, &ey5bd)
+var svCH4 = s(&ivCH4, nil, &t21, ks, &evCH4)
+var shFtX = s(&ihFtX, &mhFtX, nil, ke, &ehFtX)
+var suBJK = f("PUBLISHED", &pUnit, nil, nil, kT, &euBJK)
+var sGN1w = f("UNPUBLISHED", &pUnit, nil, nil, kT, &eGN1w)
+var skJ9d = s(&ikJ9d, &mkJ9d, nil, kL, &ekJ9d)
+var scY4d = f("member", &iQZiT, &mQZiT, nil, kT, &ecY4d)
+var sFnWQ = s(&iFnWQ, &mFnWQ, nil, kL, &eFnWQ)
+var syQDb = f("member", &pInteger, nil, nil, ki, &eyQDb)
+var sycBs = s(&iycBs, &mycBs, nil, ke, &eycBs)
+var szWkD = f("PROCESSING", &pUnit, nil, nil, kT, &ezWkD)
+var slD8Q = f("COMPLETED", &pUnit, nil, nil, kT, &elD8Q)
+var s2KFK = f("FAILED", &pUnit, nil, nil, kT, &e2KFK)
+var sPpMe = s(&iPpMe, &mPpMe, nil, ke, &ePpMe)
+var s2w1G = f("SUCCESS", &pUnit, nil, nil, kT, &e2w1G)
+var setnO = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eetnO)
+var s8Qta = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &e8Qta)
+var siyr3 = f("PENDING_HUMAN_REVIEW", &pUnit, nil, nil, kT, &eiyr3)
+var sJn68 = f("RESTRICTED", &pUnit, nil, nil, kT, &eJn68)
+var sQZiT = s(&iQZiT, &mQZiT, nil, kT, &eQZiT)
+var sfSzX = f("queryIdentifier", &pInteger, nil, nil, ki, &efSzX)
+var sECjT = f("query", &iUVMj, nil, nil, ks, &eECjT)
+var sgfnJ = f("response", &iUVMj, nil, nil, ks, &egfnJ)
+var sMt4H = f("reviewType", &ifvqg, &mfvqg, nil, ke, &eMt4H)
+var sKg7A = f("citations", &i5Q0A, &m5Q0A, nil, kL, &eKg7A)
+var smzpY = f("status", &iycBs, &mycBs, nil, ke, &emzpY)
+var shr55 = f("statusMessage", &iPpMe, &mPpMe, nil, ke, &ehr55)
+var s2qd3 = f("createdAt", &inPNs, nil, &t20, kt, &e2qd3)
+var sUbA4 = f("updatedResponseVersions", &iW0hV, &mW0hV, nil, kL, &eUbA4)
+var sdkT7 = s(&idkT7, &mdkT7, nil, kT, &edkT7)
+var sHa0V = f("id", &iO798, nil, nil, ks, &eHa0V)
+var sHB6a = f("name", &i6cCn, nil, nil, ks, &eHB6a)
+var sURRm = f("description", &iUVMj, nil, nil, ks, &eURRm)
+var sVP68 = f("periodStart", &inPNs, nil, &t20, kt, &eVP68)
+var swCuY = f("periodEnd", &inPNs, nil, &t20, kt, &ewCuY)
+var sZxLg = f("createdAt", &inPNs, nil, &t20, kt, &eZxLg)
+var spCZ6 = f("lastModifiedAt", &inPNs, nil, &t20, kt, &epCZ6)
+var sudO0 = f("deletedAt", &inPNs, nil, &t20, kt, &eudO0)
+var s0SPz = f("state", &ihFtX, &mhFtX, nil, ke, &e0SPz)
+var sb07E = f("arn", &iUVMj, nil, nil, ks, &eb07E)
+var spb2X = f("series", &i6cCn, nil, nil, ks, &epb2X)
+var sjNgp = f("category", &i6cCn, nil, nil, ks, &ejNgp)
+var sIOLE = f("companyName", &i6cCn, nil, nil, ks, &eIOLE)
+var sNqxb = f("productName", &i6cCn, nil, nil, ks, &eNqxb)
+var sP6cc = f("termArn", &iUVMj, nil, nil, ks, &eP6cc)
+var siC9Z = f("version", &iblvg, nil, nil, kl, &eiC9Z)
+var sVQqG = f("acceptanceType", &ilEac, &mlEac, nil, ke, &eVQqG)
+var sIopW = f("sequenceNumber", &iT0qC, nil, nil, kl, &eIopW)
+var sQFde = f("uploadState", &iX2yd, &mX2yd, nil, ke, &eQFde)
+var sKecl = f("statusMessage", &ibS30, nil, nil, ks, &eKecl)
+var sO798 = s(&iO798, nil, nil, ks, &eO798)
+var sYCBa = s(&iYCBa, &mYCBa, nil, kL, &eYCBa)
+var swxgw = f("member", &iAyGx, &mAyGx, nil, kT, &ewxgw)
+var sAyGx = s(&iAyGx, &mAyGx, nil, kT, &eAyGx)
+var sIsh9 = f("id", &iO798, nil, nil, ks, &eIsh9)
+var smHnQ = f("name", &i6cCn, nil, nil, ks, &emHnQ)
+var syEri = f("state", &ihFtX, &mhFtX, nil, ke, &eyEri)
+var sDBs0 = f("arn", &iUVMj, nil, nil, ks, &eDBs0)
+var sAM9G = f("version", &iblvg, nil, nil, kl, &eAM9G)
+var sUc8s = f("uploadState", &iX2yd, &mX2yd, nil, ke, &eUc8s)
+var sh2FS = f("description", &iUVMj, nil, nil, ks, &eh2FS)
+var sPC21 = f("periodStart", &inPNs, nil, &t20, kt, &ePC21)
+var sCXuY = f("periodEnd", &inPNs, nil, &t20, kt, &eCXuY)
+var so8is = f("series", &i6cCn, nil, nil, ks, &eo8is)
+var sam8j = f("category", &i6cCn, nil, nil, ks, &eam8j)
+var ssZyU = f("companyName", &i6cCn, nil, nil, ks, &esZyU)
+var s8BCy = f("productName", &i6cCn, nil, nil, ks, &e8BCy)
+var sFiG9 = f("statusMessage", &ibS30, nil, nil, ks, &eFiG9)
+var seAVw = f("acceptanceType", &ilEac, &mlEac, nil, ke, &eeAVw)
+var svunP = s(&ivunP, &mvunP, &t24, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &pString, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &pString, nil, nil, ks, &eG52Y)
+var srDfV = s(&irDfV, &mrDfV, nil, kT, &erDfV)
+var s7UTW = f("responseText", &iUVMj, nil, nil, ks, &e7UTW)
+var s9OG1 = f("timestamp", &inPNs, nil, &t20, kt, &e9OG1)
+var sW0hV = s(&iW0hV, &mW0hV, nil, kL, &eW0hV)
+var sjvmt = f("member", &irDfV, &mrDfV, nil, kT, &ejvmt)
+var sfvqg = s(&ifvqg, &mfvqg, nil, ke, &efvqg)
+var svK4w = f("HUMAN", &pUnit, nil, nil, kT, &evK4w)
+var sgB29 = f("AI", &pUnit, nil, nil, kT, &egB29)
+var sT0qC = s(&iT0qC, nil, nil, kl, &eT0qC)
+var s0a0b = s(&i0a0b, &m0a0b, &t25, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var se4zS = f("resourceId", &pString, nil, nil, ks, &ee4zS)
+var ss6ug = f("resourceType", &pString, nil, nil, ks, &es6ug)
+var scihz = f("serviceCode", &pString, nil, nil, ks, &ecihz)
+var sIfFT = f("quotaCode", &pString, nil, nil, ks, &eIfFT)
+var s6cCn = s(&i6cCn, nil, nil, ks, &e6cCn)
+var sbS30 = s(&ibS30, nil, nil, ks, &ebS30)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &inU9A, nil, nil, ks, &eliN7)
+var sKRKN = s(&iKRKN, &mKRKN, nil, kM, &eKRKN)
+var sH8Qe = f("key", &inU9A, nil, nil, ks, &eH8Qe)
+var sr0GT = f("value", &iH8rv, nil, nil, ks, &er0GT)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t26, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var s5seQ = f("serviceCode", &pString, nil, nil, ks, &e5seQ)
+var sgRGk = f("quotaCode", &pString, nil, nil, ks, &egRGk)
+var szMF9 = f("retryAfterSeconds", &pInteger, nil, &t23, ki, &ezMF9)
+var snPNs = s(&inPNs, nil, &t27, kt, &enPNs)
+var sX2yd = s(&iX2yd, &mX2yd, nil, ke, &eX2yd)
+var sPhkb = f("PROCESSING", &pUnit, nil, nil, kT, &ePhkb)
+var sllda = f("COMPLETE", &pUnit, nil, nil, kT, &ellda)
+var sZP9l = f("FAILED", &pUnit, nil, nil, kT, &eZP9l)
+var suZrI = f("FAULT", &pUnit, nil, nil, kT, &euZrI)
+var sOfYK = s(&iOfYK, &mOfYK, &t28, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iRTRn, nil, nil, ks, &epjkU)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &pString, nil, nil, ks, &eAgyP)
+var sfV2R = f("message", &pString, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sRTRn = s(&iRTRn, nil, nil, ks, &eRTRn)
+var sblvg = s(&iblvg, nil, nil, kl, &eblvg)
+var snNcW = s(&inNcW, &mnNcW, nil, kT, &enNcW)
+var seBff = f("name", &igSrD, nil, &t29, ks, &eeBff)
+var s9Vu2 = f("inquiryContent", &ijbTz, &mjbTz, &t29, kU, &e9Vu2)
+var sXUq9 = f("clientToken", &i7jFE, nil, nil, ks, &eXUq9)
+var sAduZ = f("supportMode", &irZ62, &mrZ62, nil, ke, &eAduZ)
+var sYo7F = f("tags", &iKRKN, &mKRKN, nil, kM, &eYo7F)
+var s0ZOy = s(&i0ZOy, &m0ZOy, nil, kT, &e0ZOy)
+var sH7DC = f("complianceInquirySummary", &iGegx, &mGegx, nil, kT, &eH7DC)
+var syYoj = f("tags", &iKRKN, &mKRKN, nil, kM, &eyYoj)
+var sfWDF = s(&ifWDF, &mfWDF, nil, kT, &efWDF)
+var sLJ0o = f("complianceInquiryId", &itmwi, nil, nil, ks, &eLJ0o)
+var sQzMn = f("queryIdentifiers", &iFnWQ, &mFnWQ, nil, kL, &eQzMn)
+var sWTbh = f("includeCitations", &pBoolean, nil, nil, kz, &eWTbh)
+var s0DdI = s(&i0DdI, &m0DdI, nil, kT, &e0DdI)
+var srbI9 = f("documentPresignedUrl", &ivCH4, nil, &t29, ks, &erbI9)
+var s6HrO = f("tags", &iKRKN, &mKRKN, nil, kM, &e6HrO)
+var sYi5d = s(&iYi5d, nil, nil, kT, &eYi5d)
+var sSNyc = s(&iSNyc, &mSNyc, nil, kT, &eSNyc)
+var szjbG = f("accountSettings", &i56yS, &m56yS, nil, kT, &ezjbG)
+var sxcL3 = s(&ixcL3, &mxcL3, nil, kT, &excL3)
+var spURR = f("complianceInquiryId", &itmwi, nil, &t30, ks, &epURR)
+var sFYE1 = s(&iFYE1, &mFYE1, nil, kT, &eFYE1)
+var sYUpd = f("complianceInquiryDetail", &iXGNE, &mXGNE, nil, kT, &eYUpd)
+var sBbtA = f("tags", &iKRKN, &mKRKN, nil, kM, &eBbtA)
+var sfA0R = s(&ifA0R, &mfA0R, nil, kT, &efA0R)
+var shQOr = f("reportId", &iO798, nil, &t31, ks, &ehQOr)
+var srImO = f("reportVersion", &iblvg, nil, &t32, kl, &erImO)
+var sApC2 = f("termToken", &i6cCn, nil, &t33, ks, &eApC2)
+var sXmED = s(&iXmED, &mXmED, nil, kT, &eXmED)
+var sFhGc = f("reportId", &iO798, nil, &t31, ks, &eFhGc)
+var sizpY = f("reportVersion", &iblvg, nil, &t32, kl, &eizpY)
+var sOutS = s(&iOutS, &mOutS, nil, kT, &eOutS)
+var sqriF = f("reportDetails", &idkT7, &mdkT7, nil, kT, &eqriF)
+var s5YBK = s(&i5YBK, &m5YBK, nil, kT, &e5YBK)
+var sflys = f("documentPresignedUrl", &pString, nil, nil, ks, &eflys)
+var ssrug = s(&isrug, &msrug, nil, kT, &esrug)
+var s1XkH = f("reportId", &iO798, nil, &t31, ks, &e1XkH)
+var sN48h = f("reportVersion", &iblvg, nil, &t32, kl, &eN48h)
+var sTWXd = s(&iTWXd, &mTWXd, nil, kT, &eTWXd)
+var scjpv = f("documentPresignedUrl", &pString, nil, nil, ks, &ecjpv)
+var sjqVZ = f("termToken", &pString, nil, nil, ks, &ejqVZ)
+var sPwIq = s(&iPwIq, &mPwIq, nil, kT, &ePwIq)
+var s5usG = f("maxResults", &is5nJ, nil, &t34, ki, &e5usG)
+var sb7MD = f("nextToken", &iqrUI, nil, &t35, ks, &eb7MD)
+var seqLA = s(&ieqLA, &meqLA, nil, kT, &eeqLA)
+var sn0ce = f("complianceInquiries", &iaeQ7, &maeQ7, nil, kL, &en0ce)
+var sBemS = f("nextToken", &iqrUI, nil, nil, ks, &eBemS)
+var sRYnb = s(&iRYnb, &mRYnb, nil, kT, &eRYnb)
+var slop5 = f("complianceInquiryId", &itmwi, nil, &t30, ks, &elop5)
+var szZp2 = f("maxResults", &is5nJ, nil, &t34, ki, &ezZp2)
+var sXXjp = f("nextToken", &iqrUI, nil, &t35, ks, &eXXjp)
+var sFGKg = s(&iFGKg, &mFGKg, nil, kT, &eFGKg)
+var sn1d3 = f("queries", &ikJ9d, &mkJ9d, nil, kL, &en1d3)
+var sApqB = f("nextToken", &iqrUI, nil, nil, ks, &eApqB)
+var sd0hy = s(&id0hy, &md0hy, nil, kT, &ed0hy)
+var smuvp = f("maxResults", &is5nJ, nil, &t34, ki, &emuvp)
+var suGjM = f("nextToken", &iqrUI, nil, &t35, ks, &euGjM)
+var sJubZ = s(&iJubZ, &mJubZ, nil, kT, &eJubZ)
+var sytdo = f("customerAgreements", &idCZ4, &mdCZ4, nil, kL, &eytdo)
+var sKHTU = f("nextToken", &iqrUI, nil, nil, ks, &eKHTU)
+var sQIRS = s(&iQIRS, &mQIRS, nil, kT, &eQIRS)
+var szO7h = f("maxResults", &is5nJ, nil, &t34, ki, &ezO7h)
+var soosc = f("nextToken", &iqrUI, nil, &t35, ks, &eoosc)
+var s6bkc = s(&i6bkc, &m6bkc, nil, kT, &e6bkc)
+var snWJL = f("reports", &iYCBa, &mYCBa, nil, kL, &enWJL)
+var smGBC = f("nextToken", &iqrUI, nil, nil, ks, &emGBC)
+var sm08L = s(&im08L, &mm08L, nil, kT, &em08L)
+var sLSkS = f("reportId", &iO798, nil, &t31, ks, &eLSkS)
+var sPtpE = f("maxResults", &is5nJ, nil, &t34, ki, &ePtpE)
+var sD860 = f("nextToken", &iqrUI, nil, &t35, ks, &eD860)
+var ssOLX = s(&isOLX, &msOLX, nil, kT, &esOLX)
+var sNkXT = f("reports", &iYCBa, &mYCBa, nil, kL, &eNkXT)
+var slaUm = f("nextToken", &iqrUI, nil, nil, ks, &elaUm)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &iUVMj, nil, &t36, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &iKRKN, &mKRKN, nil, kM, &eHWdi)
+var sm57v = s(&im57v, &mm57v, nil, kT, &em57v)
+var stf2W = f("notificationSubscriptionStatus", &idG2s, &mdG2s, nil, ke, &etf2W)
+var sMhsh = s(&iMhsh, &mMhsh, nil, kT, &eMhsh)
+var s6e1a = f("accountSettings", &i56yS, &m56yS, nil, kT, &e6e1a)
+var sdGl5 = s(&idGl5, &mdGl5, nil, kT, &edGl5)
+var sxcH0 = f("complianceInquiryId", &itmwi, nil, nil, ks, &excH0)
+var saG3M = f("queryIdentifier", &pInteger, nil, nil, ki, &eaG3M)
+var snR4W = f("rating", &ianFX, &manFX, nil, ke, &enR4W)
+var s6D2V = f("responseRevisionId", &pInteger, nil, nil, ki, &e6D2V)
+var sI9rK = f("reasonCodes", &ilus0, &mlus0, nil, kL, &eI9rK)
+var sCX7c = f("comment", &iSalK, nil, &t29, ks, &eCX7c)
+var sDKQ4 = f("clientToken", &i7jFE, nil, nil, ks, &eDKQ4)
+var suVuX = s(&iuVuX, &muVuX, nil, kT, &euVuX)
+var sNJv5 = f("submittedAt", &inPNs, nil, &t20, kt, &eNJv5)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &iUVMj, nil, &t36, ks, &eyYnI)
+var sTwZT = f("tags", &iKRKN, &mKRKN, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &iUVMj, nil, &t36, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iZ7sN, &mZ7sN, &t37, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+
+var CreateComplianceInquiry = &sKLW4
+
+var ExportComplianceInquiry = &swtOt
+
+var GetAccountSettings = &s8p2r
+
+var GetComplianceInquiryMetadata = &sNrFP
+
+var GetReport = &si3YM
+
+var GetReportMetadata = &sZcYc
+
+var GetTermForReport = &spWuw
+
+var ListComplianceInquiries = &sLE7o
+
+var ListComplianceInquiryQueries = &sgr2s
+
+var ListCustomerAgreements = &suP4v
+
+var ListReports = &sUwSn
+
+var ListReportVersions = &s8Vzw
+
+var ListTagsForResource = &sM9Sf
+
+var PutAccountSettings = &scqmJ
+
+var PutComplianceInquiryFeedback = &sQewc
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var _Artifact = &sFS7w
+
+var AcceptanceType = &slEac
+var AcceptanceType_PASSTHROUGH = &sviY0
+var AcceptanceType_EXPLICIT = &sbUYH
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var AccountSettings = &s56yS
+var AccountSettings_notificationSubscriptionStatus = &sdIkh
+
+var _AgreementTerms = &sMeb6
+var _AgreementTerms_member = &sOuYF
+
+var AgreementType = &sRZ2F
+var AgreementType_CUSTOM = &sP2wn
+var AgreementType_DEFAULT = &sBa0i
+var AgreementType_MODIFIED = &sYXxt
+
+var Citation = &smMGG
+var Citation_sourceLabel = &sA2bD
+var Citation_sourceContent = &sYTdK
+var Citation_sourceLink = &sQpdG
+
+var _CitationList = &s5Q0A
+var _CitationList_member = &sRGOO
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+
+var _CustomerAgreementIdAttribute = &shQ2g
+
+var _CustomerAgreementList = &sdCZ4
+var _CustomerAgreementList_member = &sPeqY
+
+var CustomerAgreementState = &s1nD8
+var CustomerAgreementState_ACTIVE = &sy0Bv
+var CustomerAgreementState_CUSTOMER_TERMINATED = &sEtAN
+var CustomerAgreementState_AWS_TERMINATED = &sUIau
+
+var CustomerAgreementSummary = &sZtHF
+var CustomerAgreementSummary_name = &sZxSP
+var CustomerAgreementSummary_arn = &sSETe
+var CustomerAgreementSummary_id = &sgRPs
+var CustomerAgreementSummary_agreementArn = &sSSqK
+var CustomerAgreementSummary_awsAccountId = &sKPti
+var CustomerAgreementSummary_organizationArn = &st9nF
+var CustomerAgreementSummary_effectiveStart = &sU1jm
+var CustomerAgreementSummary_effectiveEnd = &sdqXB
+var CustomerAgreementSummary_state = &ss1Fr
+var CustomerAgreementSummary_description = &sqCjo
+var CustomerAgreementSummary_acceptanceTerms = &sKwsn
+var CustomerAgreementSummary_terminateTerms = &sxnMM
+var CustomerAgreementSummary_type = &sFUOk
+
+var _FeedbackCommentAttribute = &sSalK
+
+var FeedbackRating = &sanFX
+var FeedbackRating_THUMBS_UP = &sjTDG
+var FeedbackRating_THUMBS_DOWN = &ssZyM
+
+var FeedbackReasonCode = &sMWkS
+var FeedbackReasonCode_OTHER = &sSxLw
+var FeedbackReasonCode_PARTIAL_RESPONSE = &sO8EV
+var FeedbackReasonCode_IRRELEVANT_RESPONSE = &sCiFY
+
+var _FeedbackReasonCodeList = &slus0
+var _FeedbackReasonCodeList_member = &s0Aks
+
+var _FileSectionList = &sfCZt
+var _FileSectionList_member = &sJiDp
+
+var _IdempotentClientToken = &s7jFE
+
+var InputSource = &sRytI
+var InputSource_TEXT = &sjkxV
+var InputSource_FILE = &scQ6d
+
+var _InquiriesList = &saeQ7
+var _InquiriesList_member = &sMREn
+
+var InquiryContent = &sjbTz
+var InquiryContent_query = &sJEPg
+var InquiryContent_fileContent = &sWeeL
+
+var InquiryDetail = &sXGNE
+var InquiryDetail_arn = &sqHzO
+var InquiryDetail_name = &s6DV3
+var InquiryDetail_id = &s4sNR
+var InquiryDetail_status = &sczoK
+var InquiryDetail_statusMessage = &swfHm
+var InquiryDetail_inputSource = &sbaBp
+var InquiryDetail_createdAt = &sgRC3
+var InquiryDetail_updatedAt = &sotP5
+var InquiryDetail_supportMode = &sspa2
+
+var InquiryFileContent = &sMv5k
+var InquiryFileContent_fileSections = &svplu
+var InquiryFileContent_content = &sax45
+
+var _InquiryId = &stmwi
+
+var _InquiryName = &sgSrD
+
+var InquiryStatus = &sx4MH
+var InquiryStatus_PROCESSING = &sEAlO
+var InquiryStatus_HUMAN_REVIEW = &sIT0O
+var InquiryStatus_COMPLETED = &smKgG
+var InquiryStatus_FAILED = &sqe4w
+
+var InquiryStatusMessage = &s1HZ1
+var InquiryStatusMessage_SUCCESS = &sW2aH
+var InquiryStatusMessage_MALWARE_DETECTED_ERROR = &sRHOs
+var InquiryStatusMessage_IN_PROGRESS = &s17RC
+var InquiryStatusMessage_INTERNAL_ERROR = &shbmu
+var InquiryStatusMessage_HUMAN_REVIEW_IN_PROGRESS = &sAo9B
+var InquiryStatusMessage_COMPLETED_WITH_ERRORS = &sWssb
+
+var InquirySummary = &sGegx
+var InquirySummary_arn = &sVIw7
+var InquirySummary_name = &sci8x
+var InquirySummary_id = &sGUK5
+var InquirySummary_status = &sJHA1
+var InquirySummary_statusMessage = &sXk36
+var InquirySummary_inputSource = &sc5NI
+var InquirySummary_createdAt = &sg9cr
+
+var InquirySupportMode = &srZ62
+var InquirySupportMode_AI_ONLY = &sis4J
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+var InternalServerException_retryAfterSeconds = &sYgVK
+
+var _LongStringAttribute = &sUVMj
+
+var _MaxResultsAttribute = &ss5nJ
+
+var _NextTokenAttribute = &sqrUI
+
+var NotificationSubscriptionStatus = &sdG2s
+var NotificationSubscriptionStatus_SUBSCRIBED = &sQ8Xk
+var NotificationSubscriptionStatus_NOT_SUBSCRIBED = &sy5bd
+
+var _PresignedUrl = &svCH4
+
+var PublishedState = &shFtX
+var PublishedState_PUBLISHED = &suBJK
+var PublishedState_UNPUBLISHED = &sGN1w
+
+var _QueriesList = &skJ9d
+var _QueriesList_member = &scY4d
+
+var _QueryIdentifiersList = &sFnWQ
+var _QueryIdentifiersList_member = &syQDb
+
+var QueryStatus = &sycBs
+var QueryStatus_PROCESSING = &szWkD
+var QueryStatus_COMPLETED = &slD8Q
+var QueryStatus_FAILED = &s2KFK
+
+var QueryStatusMessage = &sPpMe
+var QueryStatusMessage_SUCCESS = &s2w1G
+var QueryStatusMessage_IN_PROGRESS = &setnO
+var QueryStatusMessage_INTERNAL_ERROR = &s8Qta
+var QueryStatusMessage_PENDING_HUMAN_REVIEW = &siyr3
+var QueryStatusMessage_RESTRICTED = &sJn68
+
+var QuerySummary = &sQZiT
+var QuerySummary_queryIdentifier = &sfSzX
+var QuerySummary_query = &sECjT
+var QuerySummary_response = &sgfnJ
+var QuerySummary_reviewType = &sMt4H
+var QuerySummary_citations = &sKg7A
+var QuerySummary_status = &smzpY
+var QuerySummary_statusMessage = &shr55
+var QuerySummary_createdAt = &s2qd3
+var QuerySummary_updatedResponseVersions = &sUbA4
+
+var ReportDetail = &sdkT7
+var ReportDetail_id = &sHa0V
+var ReportDetail_name = &sHB6a
+var ReportDetail_description = &sURRm
+var ReportDetail_periodStart = &sVP68
+var ReportDetail_periodEnd = &swCuY
+var ReportDetail_createdAt = &sZxLg
+var ReportDetail_lastModifiedAt = &spCZ6
+var ReportDetail_deletedAt = &sudO0
+var ReportDetail_state = &s0SPz
+var ReportDetail_arn = &sb07E
+var ReportDetail_series = &spb2X
+var ReportDetail_category = &sjNgp
+var ReportDetail_companyName = &sIOLE
+var ReportDetail_productName = &sNqxb
+var ReportDetail_termArn = &sP6cc
+var ReportDetail_version = &siC9Z
+var ReportDetail_acceptanceType = &sVQqG
+var ReportDetail_sequenceNumber = &sIopW
+var ReportDetail_uploadState = &sQFde
+var ReportDetail_statusMessage = &sKecl
+
+var _ReportId = &sO798
+
+var _ReportsList = &sYCBa
+var _ReportsList_member = &swxgw
+
+var ReportSummary = &sAyGx
+var ReportSummary_id = &sIsh9
+var ReportSummary_name = &smHnQ
+var ReportSummary_state = &syEri
+var ReportSummary_arn = &sDBs0
+var ReportSummary_version = &sAM9G
+var ReportSummary_uploadState = &sUc8s
+var ReportSummary_description = &sh2FS
+var ReportSummary_periodStart = &sPC21
+var ReportSummary_periodEnd = &sCXuY
+var ReportSummary_series = &so8is
+var ReportSummary_category = &sam8j
+var ReportSummary_companyName = &ssZyU
+var ReportSummary_productName = &s8BCy
+var ReportSummary_statusMessage = &sFiG9
+var ReportSummary_acceptanceType = &seAVw
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var ResponseVersion = &srDfV
+var ResponseVersion_responseText = &s7UTW
+var ResponseVersion_timestamp = &s9OG1
+
+var _ResponseVersionList = &sW0hV
+var _ResponseVersionList_member = &sjvmt
+
+var ReviewType = &sfvqg
+var ReviewType_HUMAN = &svK4w
+var ReviewType_AI = &sgB29
+
+var _SequenceNumberAttribute = &sT0qC
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_resourceType = &ss6ug
+var ServiceQuotaExceededException_serviceCode = &scihz
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+
+var _ShortStringAttribute = &s6cCn
+
+var _StatusMessage = &sbS30
+
+var _TagKey = &snU9A
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _TagsMap = &sKRKN
+var _TagsMap_key = &sH8Qe
+var _TagsMap_value = &sr0GT
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_serviceCode = &s5seQ
+var ThrottlingException_quotaCode = &sgRGk
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var _TimestampAttribute = &snPNs
+
+var UploadState = &sX2yd
+var UploadState_PROCESSING = &sPhkb
+var UploadState_COMPLETE = &sllda
+var UploadState_FAILED = &sZP9l
+var UploadState_FAULT = &suZrI
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+var ValidationException_fieldList = &sgzqr
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var _ValidationExceptionReason = &sRTRn
+
+var _VersionAttribute = &sblvg
+
+var CreateComplianceInquiryRequest = &snNcW
+var CreateComplianceInquiryRequest_name = &seBff
+var CreateComplianceInquiryRequest_inquiryContent = &s9Vu2
+var CreateComplianceInquiryRequest_clientToken = &sXUq9
+var CreateComplianceInquiryRequest_supportMode = &sAduZ
+var CreateComplianceInquiryRequest_tags = &sYo7F
+
+var CreateComplianceInquiryResponse = &s0ZOy
+var CreateComplianceInquiryResponse_complianceInquirySummary = &sH7DC
+var CreateComplianceInquiryResponse_tags = &syYoj
+
+var ExportComplianceInquiryRequest = &sfWDF
+var ExportComplianceInquiryRequest_complianceInquiryId = &sLJ0o
+var ExportComplianceInquiryRequest_queryIdentifiers = &sQzMn
+var ExportComplianceInquiryRequest_includeCitations = &sWTbh
+
+var ExportComplianceInquiryResponse = &s0DdI
+var ExportComplianceInquiryResponse_documentPresignedUrl = &srbI9
+var ExportComplianceInquiryResponse_tags = &s6HrO
+
+var GetAccountSettingsRequest = &sYi5d
+
+var GetAccountSettingsResponse = &sSNyc
+var GetAccountSettingsResponse_accountSettings = &szjbG
+
+var GetComplianceInquiryMetadataRequest = &sxcL3
+var GetComplianceInquiryMetadataRequest_complianceInquiryId = &spURR
+
+var GetComplianceInquiryMetadataResponse = &sFYE1
+var GetComplianceInquiryMetadataResponse_complianceInquiryDetail = &sYUpd
+var GetComplianceInquiryMetadataResponse_tags = &sBbtA
+
+var GetReportRequest = &sfA0R
+var GetReportRequest_reportId = &shQOr
+var GetReportRequest_reportVersion = &srImO
+var GetReportRequest_termToken = &sApC2
+
+var GetReportMetadataRequest = &sXmED
+var GetReportMetadataRequest_reportId = &sFhGc
+var GetReportMetadataRequest_reportVersion = &sizpY
+
+var GetReportMetadataResponse = &sOutS
+var GetReportMetadataResponse_reportDetails = &sqriF
+
+var GetReportResponse = &s5YBK
+var GetReportResponse_documentPresignedUrl = &sflys
+
+var GetTermForReportRequest = &ssrug
+var GetTermForReportRequest_reportId = &s1XkH
+var GetTermForReportRequest_reportVersion = &sN48h
+
+var GetTermForReportResponse = &sTWXd
+var GetTermForReportResponse_documentPresignedUrl = &scjpv
+var GetTermForReportResponse_termToken = &sjqVZ
+
+var ListComplianceInquiriesRequest = &sPwIq
+var ListComplianceInquiriesRequest_maxResults = &s5usG
+var ListComplianceInquiriesRequest_nextToken = &sb7MD
+
+var ListComplianceInquiriesResponse = &seqLA
+var ListComplianceInquiriesResponse_complianceInquiries = &sn0ce
+var ListComplianceInquiriesResponse_nextToken = &sBemS
+
+var ListComplianceInquiryQueriesRequest = &sRYnb
+var ListComplianceInquiryQueriesRequest_complianceInquiryId = &slop5
+var ListComplianceInquiryQueriesRequest_maxResults = &szZp2
+var ListComplianceInquiryQueriesRequest_nextToken = &sXXjp
+
+var ListComplianceInquiryQueriesResponse = &sFGKg
+var ListComplianceInquiryQueriesResponse_queries = &sn1d3
+var ListComplianceInquiryQueriesResponse_nextToken = &sApqB
+
+var ListCustomerAgreementsRequest = &sd0hy
+var ListCustomerAgreementsRequest_maxResults = &smuvp
+var ListCustomerAgreementsRequest_nextToken = &suGjM
+
+var ListCustomerAgreementsResponse = &sJubZ
+var ListCustomerAgreementsResponse_customerAgreements = &sytdo
+var ListCustomerAgreementsResponse_nextToken = &sKHTU
+
+var ListReportsRequest = &sQIRS
+var ListReportsRequest_maxResults = &szO7h
+var ListReportsRequest_nextToken = &soosc
+
+var ListReportsResponse = &s6bkc
+var ListReportsResponse_reports = &snWJL
+var ListReportsResponse_nextToken = &smGBC
+
+var ListReportVersionsRequest = &sm08L
+var ListReportVersionsRequest_reportId = &sLSkS
+var ListReportVersionsRequest_maxResults = &sPtpE
+var ListReportVersionsRequest_nextToken = &sD860
+
+var ListReportVersionsResponse = &ssOLX
+var ListReportVersionsResponse_reports = &sNkXT
+var ListReportVersionsResponse_nextToken = &slaUm
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var PutAccountSettingsRequest = &sm57v
+var PutAccountSettingsRequest_notificationSubscriptionStatus = &stf2W
+
+var PutAccountSettingsResponse = &sMhsh
+var PutAccountSettingsResponse_accountSettings = &s6e1a
+
+var PutComplianceInquiryFeedbackRequest = &sdGl5
+var PutComplianceInquiryFeedbackRequest_complianceInquiryId = &sxcH0
+var PutComplianceInquiryFeedbackRequest_queryIdentifier = &saG3M
+var PutComplianceInquiryFeedbackRequest_rating = &snR4W
+var PutComplianceInquiryFeedbackRequest_responseRevisionId = &s6D2V
+var PutComplianceInquiryFeedbackRequest_reasonCodes = &sI9rK
+var PutComplianceInquiryFeedbackRequest_comment = &sCX7c
+var PutComplianceInquiryFeedbackRequest_clientToken = &sDKQ4
+
+var PutComplianceInquiryFeedbackResponse = &suVuX
+var PutComplianceInquiryFeedbackResponse_submittedAt = &sNJv5
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var Artifact = &smithy.ServiceSchema{Schema: &sFS7w, Version: "2018-05-10"}

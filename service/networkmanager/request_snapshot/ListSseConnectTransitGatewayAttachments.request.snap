@@ -1,0 +1,3 @@
+GET /sse-connect-tgw-attachments?maxResults=1&nextToken=__NextToken__&sseConnectId=__SseConnectId__
+
+

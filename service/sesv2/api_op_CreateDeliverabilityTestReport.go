@@ -83,7 +83,9 @@ func (v *CreateDeliverabilityTestReportInput) SerializeMembers(s smithy.ShapeSer
 	if v.ReportName != nil {
 		s.WriteString(schemas.CreateDeliverabilityTestReportRequest_ReportName, *v.ReportName)
 	}
-	serializeTagList(s, schemas.CreateDeliverabilityTestReportRequest_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateDeliverabilityTestReportRequest_Tags, v.Tags)
+	}
 }
 
 // Information about the predictive inbox placement test that you created.
@@ -92,8 +94,8 @@ type CreateDeliverabilityTestReportOutput struct {
 	// The status of the predictive inbox placement test. If the status is IN_PROGRESS
 	// , then the predictive inbox placement test is currently running. Predictive
 	// inbox placement tests are usually complete within 24 hours of creating the test.
-	// If the status is COMPLETE , then the test is finished, and you can use the
-	// GetDeliverabilityTestReport to view the results of the test.
+	// If the status is COMPLETED , then the test is finished, and you can use the
+	// GetDeliverabilityTestReport operation to view the results of the test.
 	//
 	// This member is required.
 	DeliverabilityTestStatus types.DeliverabilityTestStatus

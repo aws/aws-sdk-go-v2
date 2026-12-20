@@ -4,1636 +4,1543 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreateGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "CreateGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateGroupMembership = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "CreateGroupMembership",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "CreateUser",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "DeleteGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteGroupMembership = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "DeleteGroupMembership",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "DeleteUser",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "DescribeGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeGroupMembership = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "DescribeGroupMembership",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "DescribeUser",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetGroupId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "GetGroupId",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetGroupMembershipId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "GetGroupMembershipId",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetUserId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "GetUserId",
-}, smithy.ShapeTypeOperation, 0)
-
-var IsMemberInGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "IsMemberInGroups",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListGroupMemberships = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "ListGroupMemberships",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListGroupMembershipsForMember = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "ListGroupMembershipsForMember",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "ListGroups",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListUsers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "ListUsers",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "UpdateGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "UpdateUser",
-}, smithy.ShapeTypeOperation, 0)
-
-var _AWSIdentityStore = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "AWSIdentityStore",
-}, smithy.ShapeTypeService, 0)
-
-var AWSIdentityStore = smithy.NewServiceSchema(_AWSIdentityStore, "2020-06-15")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_Message *smithy.Schema
-
-var AccessDeniedException_RequestId *smithy.Schema
-
-var AccessDeniedException_Reason *smithy.Schema
-
-var AccessDeniedExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "AccessDeniedExceptionReason",
-}, smithy.ShapeTypeEnum, 1)
-var AccessDeniedExceptionReason_KMS_ACCESS_DENIED *smithy.Schema
-
-var Address = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "Address",
-}, smithy.ShapeTypeStructure, 8)
-var Address_StreetAddress *smithy.Schema
-
-var Address_Locality *smithy.Schema
-
-var Address_Region *smithy.Schema
-
-var Address_PostalCode *smithy.Schema
-
-var Address_Country *smithy.Schema
-
-var Address_Formatted *smithy.Schema
-
-var Address_Type *smithy.Schema
-
-var Address_Primary *smithy.Schema
-
-var _Addresses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "Addresses",
-}, smithy.ShapeTypeList, 1)
-var _Addresses_member *smithy.Schema
-
-var AlternateIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "AlternateIdentifier",
-}, smithy.ShapeTypeUnion, 2)
-var AlternateIdentifier_ExternalId *smithy.Schema
-
-var AlternateIdentifier_UniqueAttribute *smithy.Schema
-
-var AttributeOperation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "AttributeOperation",
-}, smithy.ShapeTypeStructure, 2)
-var AttributeOperation_AttributePath *smithy.Schema
-
-var AttributeOperation_AttributeValue *smithy.Schema
-
-var _AttributeOperations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "AttributeOperations",
-}, smithy.ShapeTypeList, 1)
-var _AttributeOperations_member *smithy.Schema
-
-var _AttributePath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "AttributePath",
-}, smithy.ShapeTypeString, 0)
-
-var _AttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "AttributeValue",
-}, smithy.ShapeTypeDocument, 0)
-
-var _BooleanType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "BooleanType",
-}, smithy.ShapeTypeBoolean, 0)
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 409})
-var ConflictException_Message *smithy.Schema
-
-var ConflictException_RequestId *smithy.Schema
-
-var ConflictException_Reason *smithy.Schema
-
-var ConflictExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "ConflictExceptionReason",
-}, smithy.ShapeTypeEnum, 2)
-var ConflictExceptionReason_UNIQUENESS_CONSTRAINT_VIOLATION *smithy.Schema
-
-var ConflictExceptionReason_CONCURRENT_MODIFICATION *smithy.Schema
-
-var _DateType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "DateType",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var Email = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "Email",
-}, smithy.ShapeTypeStructure, 3)
-var Email_Value *smithy.Schema
-
-var Email_Type *smithy.Schema
-
-var Email_Primary *smithy.Schema
-
-var _Emails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "Emails",
-}, smithy.ShapeTypeList, 1)
-var _Emails_member *smithy.Schema
-
-var _ExceptionMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "ExceptionMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _ExtensionName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "ExtensionName",
-}, smithy.ShapeTypeString, 0)
-
-var _ExtensionNames = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "ExtensionNames",
-}, smithy.ShapeTypeList, 1)
-var _ExtensionNames_member *smithy.Schema
-
-var _Extensions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "Extensions",
-}, smithy.ShapeTypeMap, 2)
-var _Extensions_key *smithy.Schema
-
-var _Extensions_value *smithy.Schema
-
-var ExternalId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "ExternalId",
-}, smithy.ShapeTypeStructure, 2)
-var ExternalId_Issuer *smithy.Schema
-
-var ExternalId_Id *smithy.Schema
-
-var _ExternalIdIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "ExternalIdIdentifier",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _ExternalIdIssuer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "ExternalIdIssuer",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _ExternalIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "ExternalIds",
-}, smithy.ShapeTypeList, 1)
-var _ExternalIds_member *smithy.Schema
-
-var Filter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "Filter",
-}, smithy.ShapeTypeStructure, 2)
-var Filter_AttributePath *smithy.Schema
-
-var Filter_AttributeValue *smithy.Schema
-
-var _Filters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "Filters",
-}, smithy.ShapeTypeList, 1)
-var _Filters_member *smithy.Schema
-
-var Group = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "Group",
-}, smithy.ShapeTypeStructure, 9)
-var Group_GroupId *smithy.Schema
-
-var Group_DisplayName *smithy.Schema
-
-var Group_ExternalIds *smithy.Schema
-
-var Group_Description *smithy.Schema
-
-var Group_CreatedAt *smithy.Schema
-
-var Group_UpdatedAt *smithy.Schema
-
-var Group_CreatedBy *smithy.Schema
-
-var Group_UpdatedBy *smithy.Schema
-
-var Group_IdentityStoreId *smithy.Schema
-
-var _GroupDisplayName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "GroupDisplayName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _GroupIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "GroupIds",
-}, smithy.ShapeTypeList, 1)
-var _GroupIds_member *smithy.Schema
-
-var GroupMembership = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "GroupMembership",
-}, smithy.ShapeTypeStructure, 8)
-var GroupMembership_IdentityStoreId *smithy.Schema
-
-var GroupMembership_MembershipId *smithy.Schema
-
-var GroupMembership_GroupId *smithy.Schema
-
-var GroupMembership_MemberId *smithy.Schema
-
-var GroupMembership_CreatedAt *smithy.Schema
-
-var GroupMembership_UpdatedAt *smithy.Schema
-
-var GroupMembership_CreatedBy *smithy.Schema
-
-var GroupMembership_UpdatedBy *smithy.Schema
-
-var GroupMembershipExistenceResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "GroupMembershipExistenceResult",
-}, smithy.ShapeTypeStructure, 3)
-var GroupMembershipExistenceResult_GroupId *smithy.Schema
-
-var GroupMembershipExistenceResult_MemberId *smithy.Schema
-
-var GroupMembershipExistenceResult_MembershipExists *smithy.Schema
-
-var _GroupMembershipExistenceResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "GroupMembershipExistenceResults",
-}, smithy.ShapeTypeList, 1)
-var _GroupMembershipExistenceResults_member *smithy.Schema
-
-var _GroupMemberships = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "GroupMemberships",
-}, smithy.ShapeTypeList, 1)
-var _GroupMemberships_member *smithy.Schema
-
-var _Groups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "Groups",
-}, smithy.ShapeTypeList, 1)
-var _Groups_member *smithy.Schema
-
-var _IdentityStoreId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "IdentityStoreId",
-}, smithy.ShapeTypeString, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_Message *smithy.Schema
-
-var InternalServerException_RequestId *smithy.Schema
-
-var InternalServerException_RetryAfterSeconds *smithy.Schema
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var MemberId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "MemberId",
-}, smithy.ShapeTypeUnion, 1)
-var MemberId_UserId *smithy.Schema
-
-var Name = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "Name",
-}, smithy.ShapeTypeStructure, 6)
-var Name_Formatted *smithy.Schema
-
-var Name_FamilyName *smithy.Schema
-
-var Name_GivenName *smithy.Schema
-
-var Name_MiddleName *smithy.Schema
-
-var Name_HonorificPrefix *smithy.Schema
-
-var Name_HonorificSuffix *smithy.Schema
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var PhoneNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "PhoneNumber",
-}, smithy.ShapeTypeStructure, 3)
-var PhoneNumber_Value *smithy.Schema
-
-var PhoneNumber_Type *smithy.Schema
-
-var PhoneNumber_Primary *smithy.Schema
-
-var _PhoneNumbers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "PhoneNumbers",
-}, smithy.ShapeTypeList, 1)
-var _PhoneNumbers_member *smithy.Schema
-
-var Photo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "Photo",
-}, smithy.ShapeTypeStructure, 4)
-var Photo_Value *smithy.Schema
-
-var Photo_Type *smithy.Schema
-
-var Photo_Display *smithy.Schema
-
-var Photo_Primary *smithy.Schema
-
-var _Photos = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "Photos",
-}, smithy.ShapeTypeList, 1)
-var _Photos_member *smithy.Schema
-
-var _RequestId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "RequestId",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "ResourceId",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 5, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_ResourceType *smithy.Schema
-
-var ResourceNotFoundException_ResourceId *smithy.Schema
-
-var ResourceNotFoundException_Reason *smithy.Schema
-
-var ResourceNotFoundException_Message *smithy.Schema
-
-var ResourceNotFoundException_RequestId *smithy.Schema
-
-var ResourceNotFoundExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "ResourceNotFoundExceptionReason",
-}, smithy.ShapeTypeEnum, 1)
-var ResourceNotFoundExceptionReason_KMS_KEY_NOT_FOUND *smithy.Schema
-
-var ResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "ResourceType",
-}, smithy.ShapeTypeEnum, 5)
-var ResourceType_GROUP *smithy.Schema
-
-var ResourceType_USER *smithy.Schema
-
-var ResourceType_IDENTITY_STORE *smithy.Schema
-
-var ResourceType_GROUP_MEMBERSHIP *smithy.Schema
-
-var ResourceType_RESOURCE_POLICY *smithy.Schema
-
-var _RetryAfterSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "RetryAfterSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var Role = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "Role",
-}, smithy.ShapeTypeStructure, 3)
-var Role_Value *smithy.Schema
-
-var Role_Type *smithy.Schema
-
-var Role_Primary *smithy.Schema
-
-var _Roles = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "Roles",
-}, smithy.ShapeTypeList, 1)
-var _Roles_member *smithy.Schema
-
-var _SensitiveStringType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "SensitiveStringType",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_Message *smithy.Schema
-
-var ServiceQuotaExceededException_RequestId *smithy.Schema
-
-var _StringType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "StringType",
-}, smithy.ShapeTypeString, 0)
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_Message *smithy.Schema
-
-var ThrottlingException_RequestId *smithy.Schema
-
-var ThrottlingException_RetryAfterSeconds *smithy.Schema
-
-var ThrottlingException_Reason *smithy.Schema
-
-var ThrottlingExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "ThrottlingExceptionReason",
-}, smithy.ShapeTypeEnum, 1)
-var ThrottlingExceptionReason_KMS_THROTTLING *smithy.Schema
-
-var UniqueAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "UniqueAttribute",
-}, smithy.ShapeTypeStructure, 2)
-var UniqueAttribute_AttributePath *smithy.Schema
-
-var UniqueAttribute_AttributeValue *smithy.Schema
-
-var User = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "User",
-}, smithy.ShapeTypeStructure, 26)
-var User_IdentityStoreId *smithy.Schema
-
-var User_UserId *smithy.Schema
-
-var User_UserName *smithy.Schema
-
-var User_ExternalIds *smithy.Schema
-
-var User_Name *smithy.Schema
-
-var User_DisplayName *smithy.Schema
-
-var User_NickName *smithy.Schema
-
-var User_ProfileUrl *smithy.Schema
-
-var User_Emails *smithy.Schema
-
-var User_Addresses *smithy.Schema
-
-var User_PhoneNumbers *smithy.Schema
-
-var User_UserType *smithy.Schema
-
-var User_Title *smithy.Schema
-
-var User_PreferredLanguage *smithy.Schema
-
-var User_Locale *smithy.Schema
-
-var User_Timezone *smithy.Schema
-
-var User_UserStatus *smithy.Schema
-
-var User_Photos *smithy.Schema
-
-var User_Website *smithy.Schema
-
-var User_Birthdate *smithy.Schema
-
-var User_Roles *smithy.Schema
-
-var User_CreatedAt *smithy.Schema
-
-var User_CreatedBy *smithy.Schema
-
-var User_UpdatedAt *smithy.Schema
-
-var User_UpdatedBy *smithy.Schema
-
-var User_Extensions *smithy.Schema
-
-var _UserName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "UserName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _Users = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "Users",
-}, smithy.ShapeTypeList, 1)
-var _Users_member *smithy.Schema
-
-var UserStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "UserStatus",
-}, smithy.ShapeTypeEnum, 2)
-var UserStatus_ENABLED *smithy.Schema
-
-var UserStatus_DISABLED *smithy.Schema
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 400})
-var ValidationException_Message *smithy.Schema
-
-var ValidationException_RequestId *smithy.Schema
-
-var ValidationException_Reason *smithy.Schema
-
-var ValidationExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "ValidationExceptionReason",
-}, smithy.ShapeTypeEnum, 4)
-var ValidationExceptionReason_KMS_INVALID_ARN *smithy.Schema
-
-var ValidationExceptionReason_KMS_INVALID_KEY_USAGE *smithy.Schema
-
-var ValidationExceptionReason_KMS_INVALID_STATE *smithy.Schema
-
-var ValidationExceptionReason_KMS_DISABLED *smithy.Schema
-
-var CreateGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "CreateGroupRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateGroupRequest_IdentityStoreId *smithy.Schema
-
-var CreateGroupRequest_DisplayName *smithy.Schema
-
-var CreateGroupRequest_Description *smithy.Schema
-
-var CreateGroupMembershipRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "CreateGroupMembershipRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateGroupMembershipRequest_IdentityStoreId *smithy.Schema
-
-var CreateGroupMembershipRequest_GroupId *smithy.Schema
-
-var CreateGroupMembershipRequest_MemberId *smithy.Schema
-
-var CreateGroupMembershipResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "CreateGroupMembershipResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateGroupMembershipResponse_MembershipId *smithy.Schema
-
-var CreateGroupMembershipResponse_IdentityStoreId *smithy.Schema
-
-var CreateGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "CreateGroupResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateGroupResponse_GroupId *smithy.Schema
-
-var CreateGroupResponse_IdentityStoreId *smithy.Schema
-
-var CreateUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "CreateUserRequest",
-}, smithy.ShapeTypeStructure, 19)
-var CreateUserRequest_IdentityStoreId *smithy.Schema
-
-var CreateUserRequest_UserName *smithy.Schema
-
-var CreateUserRequest_Name *smithy.Schema
-
-var CreateUserRequest_DisplayName *smithy.Schema
-
-var CreateUserRequest_NickName *smithy.Schema
-
-var CreateUserRequest_ProfileUrl *smithy.Schema
-
-var CreateUserRequest_Emails *smithy.Schema
-
-var CreateUserRequest_Addresses *smithy.Schema
-
-var CreateUserRequest_PhoneNumbers *smithy.Schema
-
-var CreateUserRequest_UserType *smithy.Schema
-
-var CreateUserRequest_Title *smithy.Schema
-
-var CreateUserRequest_PreferredLanguage *smithy.Schema
-
-var CreateUserRequest_Locale *smithy.Schema
-
-var CreateUserRequest_Timezone *smithy.Schema
-
-var CreateUserRequest_Photos *smithy.Schema
-
-var CreateUserRequest_Website *smithy.Schema
-
-var CreateUserRequest_Birthdate *smithy.Schema
-
-var CreateUserRequest_Roles *smithy.Schema
-
-var CreateUserRequest_Extensions *smithy.Schema
-
-var CreateUserResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "CreateUserResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateUserResponse_IdentityStoreId *smithy.Schema
-
-var CreateUserResponse_UserId *smithy.Schema
-
-var DeleteGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "DeleteGroupRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteGroupRequest_IdentityStoreId *smithy.Schema
-
-var DeleteGroupRequest_GroupId *smithy.Schema
-
-var DeleteGroupMembershipRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "DeleteGroupMembershipRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteGroupMembershipRequest_IdentityStoreId *smithy.Schema
-
-var DeleteGroupMembershipRequest_MembershipId *smithy.Schema
-
-var DeleteGroupMembershipResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "DeleteGroupMembershipResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "DeleteGroupResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "DeleteUserRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteUserRequest_IdentityStoreId *smithy.Schema
-
-var DeleteUserRequest_UserId *smithy.Schema
-
-var DeleteUserResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "DeleteUserResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DescribeGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "DescribeGroupRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeGroupRequest_IdentityStoreId *smithy.Schema
-
-var DescribeGroupRequest_GroupId *smithy.Schema
-
-var DescribeGroupMembershipRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "DescribeGroupMembershipRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeGroupMembershipRequest_IdentityStoreId *smithy.Schema
-
-var DescribeGroupMembershipRequest_MembershipId *smithy.Schema
-
-var DescribeGroupMembershipResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "DescribeGroupMembershipResponse",
-}, smithy.ShapeTypeStructure, 8)
-var DescribeGroupMembershipResponse_IdentityStoreId *smithy.Schema
-
-var DescribeGroupMembershipResponse_MembershipId *smithy.Schema
-
-var DescribeGroupMembershipResponse_GroupId *smithy.Schema
-
-var DescribeGroupMembershipResponse_MemberId *smithy.Schema
-
-var DescribeGroupMembershipResponse_CreatedAt *smithy.Schema
-
-var DescribeGroupMembershipResponse_UpdatedAt *smithy.Schema
-
-var DescribeGroupMembershipResponse_CreatedBy *smithy.Schema
-
-var DescribeGroupMembershipResponse_UpdatedBy *smithy.Schema
-
-var DescribeGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "DescribeGroupResponse",
-}, smithy.ShapeTypeStructure, 9)
-var DescribeGroupResponse_GroupId *smithy.Schema
-
-var DescribeGroupResponse_DisplayName *smithy.Schema
-
-var DescribeGroupResponse_ExternalIds *smithy.Schema
-
-var DescribeGroupResponse_Description *smithy.Schema
-
-var DescribeGroupResponse_CreatedAt *smithy.Schema
-
-var DescribeGroupResponse_UpdatedAt *smithy.Schema
-
-var DescribeGroupResponse_CreatedBy *smithy.Schema
-
-var DescribeGroupResponse_UpdatedBy *smithy.Schema
-
-var DescribeGroupResponse_IdentityStoreId *smithy.Schema
-
-var DescribeUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "DescribeUserRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeUserRequest_IdentityStoreId *smithy.Schema
-
-var DescribeUserRequest_UserId *smithy.Schema
-
-var DescribeUserRequest_Extensions *smithy.Schema
-
-var DescribeUserResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "DescribeUserResponse",
-}, smithy.ShapeTypeStructure, 26)
-var DescribeUserResponse_IdentityStoreId *smithy.Schema
-
-var DescribeUserResponse_UserId *smithy.Schema
-
-var DescribeUserResponse_UserName *smithy.Schema
-
-var DescribeUserResponse_ExternalIds *smithy.Schema
-
-var DescribeUserResponse_Name *smithy.Schema
-
-var DescribeUserResponse_DisplayName *smithy.Schema
-
-var DescribeUserResponse_NickName *smithy.Schema
-
-var DescribeUserResponse_ProfileUrl *smithy.Schema
-
-var DescribeUserResponse_Emails *smithy.Schema
-
-var DescribeUserResponse_Addresses *smithy.Schema
-
-var DescribeUserResponse_PhoneNumbers *smithy.Schema
-
-var DescribeUserResponse_UserType *smithy.Schema
-
-var DescribeUserResponse_Title *smithy.Schema
-
-var DescribeUserResponse_PreferredLanguage *smithy.Schema
-
-var DescribeUserResponse_Locale *smithy.Schema
-
-var DescribeUserResponse_Timezone *smithy.Schema
-
-var DescribeUserResponse_UserStatus *smithy.Schema
-
-var DescribeUserResponse_Photos *smithy.Schema
-
-var DescribeUserResponse_Website *smithy.Schema
-
-var DescribeUserResponse_Birthdate *smithy.Schema
-
-var DescribeUserResponse_Roles *smithy.Schema
-
-var DescribeUserResponse_CreatedAt *smithy.Schema
-
-var DescribeUserResponse_CreatedBy *smithy.Schema
-
-var DescribeUserResponse_UpdatedAt *smithy.Schema
-
-var DescribeUserResponse_UpdatedBy *smithy.Schema
-
-var DescribeUserResponse_Extensions *smithy.Schema
-
-var GetGroupIdRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "GetGroupIdRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetGroupIdRequest_IdentityStoreId *smithy.Schema
-
-var GetGroupIdRequest_AlternateIdentifier *smithy.Schema
-
-var GetGroupIdResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "GetGroupIdResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetGroupIdResponse_GroupId *smithy.Schema
-
-var GetGroupIdResponse_IdentityStoreId *smithy.Schema
-
-var GetGroupMembershipIdRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "GetGroupMembershipIdRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetGroupMembershipIdRequest_IdentityStoreId *smithy.Schema
-
-var GetGroupMembershipIdRequest_GroupId *smithy.Schema
-
-var GetGroupMembershipIdRequest_MemberId *smithy.Schema
-
-var GetGroupMembershipIdResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "GetGroupMembershipIdResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetGroupMembershipIdResponse_MembershipId *smithy.Schema
-
-var GetGroupMembershipIdResponse_IdentityStoreId *smithy.Schema
-
-var GetUserIdRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "GetUserIdRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetUserIdRequest_IdentityStoreId *smithy.Schema
-
-var GetUserIdRequest_AlternateIdentifier *smithy.Schema
-
-var GetUserIdResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "GetUserIdResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetUserIdResponse_IdentityStoreId *smithy.Schema
-
-var GetUserIdResponse_UserId *smithy.Schema
-
-var IsMemberInGroupsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "IsMemberInGroupsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var IsMemberInGroupsRequest_IdentityStoreId *smithy.Schema
-
-var IsMemberInGroupsRequest_MemberId *smithy.Schema
-
-var IsMemberInGroupsRequest_GroupIds *smithy.Schema
-
-var IsMemberInGroupsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "IsMemberInGroupsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var IsMemberInGroupsResponse_Results *smithy.Schema
-
-var ListGroupMembershipsForMemberRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "ListGroupMembershipsForMemberRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListGroupMembershipsForMemberRequest_IdentityStoreId *smithy.Schema
-
-var ListGroupMembershipsForMemberRequest_MemberId *smithy.Schema
-
-var ListGroupMembershipsForMemberRequest_MaxResults *smithy.Schema
-
-var ListGroupMembershipsForMemberRequest_NextToken *smithy.Schema
-
-var ListGroupMembershipsForMemberResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "ListGroupMembershipsForMemberResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListGroupMembershipsForMemberResponse_GroupMemberships *smithy.Schema
-
-var ListGroupMembershipsForMemberResponse_NextToken *smithy.Schema
-
-var ListGroupMembershipsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "ListGroupMembershipsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListGroupMembershipsRequest_IdentityStoreId *smithy.Schema
-
-var ListGroupMembershipsRequest_GroupId *smithy.Schema
-
-var ListGroupMembershipsRequest_MaxResults *smithy.Schema
-
-var ListGroupMembershipsRequest_NextToken *smithy.Schema
-
-var ListGroupMembershipsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "ListGroupMembershipsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListGroupMembershipsResponse_GroupMemberships *smithy.Schema
-
-var ListGroupMembershipsResponse_NextToken *smithy.Schema
-
-var ListGroupsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "ListGroupsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListGroupsRequest_IdentityStoreId *smithy.Schema
-
-var ListGroupsRequest_MaxResults *smithy.Schema
-
-var ListGroupsRequest_NextToken *smithy.Schema
-
-var ListGroupsRequest_Filters *smithy.Schema
-
-var ListGroupsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "ListGroupsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListGroupsResponse_Groups *smithy.Schema
-
-var ListGroupsResponse_NextToken *smithy.Schema
-
-var ListUsersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "ListUsersRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListUsersRequest_IdentityStoreId *smithy.Schema
-
-var ListUsersRequest_Extensions *smithy.Schema
-
-var ListUsersRequest_MaxResults *smithy.Schema
-
-var ListUsersRequest_NextToken *smithy.Schema
-
-var ListUsersRequest_Filters *smithy.Schema
-
-var ListUsersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "ListUsersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListUsersResponse_Users *smithy.Schema
-
-var ListUsersResponse_NextToken *smithy.Schema
-
-var UpdateGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "UpdateGroupRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateGroupRequest_IdentityStoreId *smithy.Schema
-
-var UpdateGroupRequest_GroupId *smithy.Schema
-
-var UpdateGroupRequest_Operations *smithy.Schema
-
-var UpdateGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "UpdateGroupResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "UpdateUserRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateUserRequest_IdentityStoreId *smithy.Schema
-
-var UpdateUserRequest_UserId *smithy.Schema
-
-var UpdateUserRequest_Operations *smithy.Schema
-
-var UpdateUserResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.identitystore",
-	Name:      "UpdateUserResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedExceptionReason_KMS_ACCESS_DENIED = AccessDeniedExceptionReason.AddMember("KMS_ACCESS_DENIED", smithyprelude.Unit)
-
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _ExceptionMessage)
-
-	AccessDeniedException_RequestId = AccessDeniedException.AddMember("RequestId", _RequestId)
-
-	AccessDeniedException_Reason = AccessDeniedException.AddMember("Reason", AccessDeniedExceptionReason)
-
-	Address_StreetAddress = Address.AddMember("StreetAddress", _SensitiveStringType)
-
-	Address_Locality = Address.AddMember("Locality", _SensitiveStringType)
-
-	Address_Region = Address.AddMember("Region", _SensitiveStringType)
-
-	Address_PostalCode = Address.AddMember("PostalCode", _SensitiveStringType)
-
-	Address_Country = Address.AddMember("Country", _SensitiveStringType)
-
-	Address_Formatted = Address.AddMember("Formatted", _SensitiveStringType)
-
-	Address_Type = Address.AddMember("Type", _SensitiveStringType)
-
-	Address_Primary = Address.AddMember("Primary", _BooleanType)
-
-	_Addresses_member = _Addresses.AddMember("member", Address)
-
-	ExternalId_Issuer = ExternalId.AddMember("Issuer", _ExternalIdIssuer)
-
-	ExternalId_Id = ExternalId.AddMember("Id", _ExternalIdIdentifier)
-
-	UniqueAttribute_AttributePath = UniqueAttribute.AddMember("AttributePath", _AttributePath)
-
-	UniqueAttribute_AttributeValue = UniqueAttribute.AddMember("AttributeValue", _AttributeValue)
-
-	AlternateIdentifier_ExternalId = AlternateIdentifier.AddMember("ExternalId", ExternalId)
-
-	AlternateIdentifier_UniqueAttribute = AlternateIdentifier.AddMember("UniqueAttribute", UniqueAttribute)
-
-	AttributeOperation_AttributePath = AttributeOperation.AddMember("AttributePath", _AttributePath)
-
-	AttributeOperation_AttributeValue = AttributeOperation.AddMember("AttributeValue", _AttributeValue)
-
-	_AttributeOperations_member = _AttributeOperations.AddMember("member", AttributeOperation)
-
-	ConflictExceptionReason_UNIQUENESS_CONSTRAINT_VIOLATION = ConflictExceptionReason.AddMember("UNIQUENESS_CONSTRAINT_VIOLATION", smithyprelude.Unit)
-
-	ConflictExceptionReason_CONCURRENT_MODIFICATION = ConflictExceptionReason.AddMember("CONCURRENT_MODIFICATION", smithyprelude.Unit)
-
-	ConflictException_Message = ConflictException.AddMember("Message", _ExceptionMessage)
-
-	ConflictException_RequestId = ConflictException.AddMember("RequestId", _RequestId)
-
-	ConflictException_Reason = ConflictException.AddMember("Reason", ConflictExceptionReason)
-
-	Email_Value = Email.AddMember("Value", _SensitiveStringType)
-
-	Email_Type = Email.AddMember("Type", _SensitiveStringType)
-
-	Email_Primary = Email.AddMember("Primary", _BooleanType)
-
-	_Emails_member = _Emails.AddMember("member", Email)
-
-	_ExtensionNames_member = _ExtensionNames.AddMember("member", _ExtensionName)
-
-	_Extensions_key = _Extensions.AddMember("key", _ExtensionName)
-
-	_Extensions_value = _Extensions.AddMember("value", _AttributeValue)
-
-	_ExternalIds_member = _ExternalIds.AddMember("member", ExternalId)
-
-	Filter_AttributePath = Filter.AddMember("AttributePath", _AttributePath)
-
-	Filter_AttributeValue = Filter.AddMember("AttributeValue", _SensitiveStringType)
-
-	_Filters_member = _Filters.AddMember("member", Filter)
-
-	Group_GroupId = Group.AddMember("GroupId", _ResourceId)
-
-	Group_DisplayName = Group.AddMember("DisplayName", _GroupDisplayName)
-
-	Group_ExternalIds = Group.AddMember("ExternalIds", _ExternalIds)
-
-	Group_Description = Group.AddMember("Description", _SensitiveStringType)
-
-	Group_CreatedAt = Group.AddMember("CreatedAt", _DateType)
-
-	Group_UpdatedAt = Group.AddMember("UpdatedAt", _DateType)
-
-	Group_CreatedBy = Group.AddMember("CreatedBy", _StringType)
-
-	Group_UpdatedBy = Group.AddMember("UpdatedBy", _StringType)
-
-	Group_IdentityStoreId = Group.AddMember("IdentityStoreId", _IdentityStoreId)
-
-	_GroupIds_member = _GroupIds.AddMember("member", _ResourceId)
-
-	MemberId_UserId = MemberId.AddMember("UserId", _ResourceId)
-
-	GroupMembership_IdentityStoreId = GroupMembership.AddMember("IdentityStoreId", _IdentityStoreId)
-
-	GroupMembership_MembershipId = GroupMembership.AddMember("MembershipId", _ResourceId)
-
-	GroupMembership_GroupId = GroupMembership.AddMember("GroupId", _ResourceId)
-
-	GroupMembership_MemberId = GroupMembership.AddMember("MemberId", MemberId)
-
-	GroupMembership_CreatedAt = GroupMembership.AddMember("CreatedAt", _DateType)
-
-	GroupMembership_UpdatedAt = GroupMembership.AddMember("UpdatedAt", _DateType)
-
-	GroupMembership_CreatedBy = GroupMembership.AddMember("CreatedBy", _StringType)
-
-	GroupMembership_UpdatedBy = GroupMembership.AddMember("UpdatedBy", _StringType)
-
-	GroupMembershipExistenceResult_GroupId = GroupMembershipExistenceResult.AddMember("GroupId", _ResourceId)
-
-	GroupMembershipExistenceResult_MemberId = GroupMembershipExistenceResult.AddMember("MemberId", MemberId)
-
-	GroupMembershipExistenceResult_MembershipExists = GroupMembershipExistenceResult.AddMember("MembershipExists", _BooleanType)
-
-	_GroupMembershipExistenceResults_member = _GroupMembershipExistenceResults.AddMember("member", GroupMembershipExistenceResult)
-
-	_GroupMemberships_member = _GroupMemberships.AddMember("member", GroupMembership)
-
-	_Groups_member = _Groups.AddMember("member", Group)
-
-	InternalServerException_Message = InternalServerException.AddMember("Message", _ExceptionMessage)
-
-	InternalServerException_RequestId = InternalServerException.AddMember("RequestId", _RequestId)
-
-	InternalServerException_RetryAfterSeconds = InternalServerException.AddMember("RetryAfterSeconds", _RetryAfterSeconds, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	Name_Formatted = Name.AddMember("Formatted", _SensitiveStringType)
-
-	Name_FamilyName = Name.AddMember("FamilyName", _SensitiveStringType)
-
-	Name_GivenName = Name.AddMember("GivenName", _SensitiveStringType)
-
-	Name_MiddleName = Name.AddMember("MiddleName", _SensitiveStringType)
-
-	Name_HonorificPrefix = Name.AddMember("HonorificPrefix", _SensitiveStringType)
-
-	Name_HonorificSuffix = Name.AddMember("HonorificSuffix", _SensitiveStringType)
-
-	PhoneNumber_Value = PhoneNumber.AddMember("Value", _SensitiveStringType)
-
-	PhoneNumber_Type = PhoneNumber.AddMember("Type", _SensitiveStringType)
-
-	PhoneNumber_Primary = PhoneNumber.AddMember("Primary", _BooleanType)
-
-	_PhoneNumbers_member = _PhoneNumbers.AddMember("member", PhoneNumber)
-
-	Photo_Value = Photo.AddMember("Value", _SensitiveStringType)
-
-	Photo_Type = Photo.AddMember("Type", _SensitiveStringType)
-
-	Photo_Display = Photo.AddMember("Display", _SensitiveStringType)
-
-	Photo_Primary = Photo.AddMember("Primary", _BooleanType)
-
-	_Photos_member = _Photos.AddMember("member", Photo)
-
-	ResourceType_GROUP = ResourceType.AddMember("GROUP", smithyprelude.Unit)
-
-	ResourceType_USER = ResourceType.AddMember("USER", smithyprelude.Unit)
-
-	ResourceType_IDENTITY_STORE = ResourceType.AddMember("IDENTITY_STORE", smithyprelude.Unit)
-
-	ResourceType_GROUP_MEMBERSHIP = ResourceType.AddMember("GROUP_MEMBERSHIP", smithyprelude.Unit)
-
-	ResourceType_RESOURCE_POLICY = ResourceType.AddMember("RESOURCE_POLICY", smithyprelude.Unit)
-
-	ResourceNotFoundExceptionReason_KMS_KEY_NOT_FOUND = ResourceNotFoundExceptionReason.AddMember("KMS_KEY_NOT_FOUND", smithyprelude.Unit)
-
-	ResourceNotFoundException_ResourceType = ResourceNotFoundException.AddMember("ResourceType", ResourceType)
-
-	ResourceNotFoundException_ResourceId = ResourceNotFoundException.AddMember("ResourceId", _ResourceId)
-
-	ResourceNotFoundException_Reason = ResourceNotFoundException.AddMember("Reason", ResourceNotFoundExceptionReason)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _ExceptionMessage)
-
-	ResourceNotFoundException_RequestId = ResourceNotFoundException.AddMember("RequestId", _RequestId)
-
-	Role_Value = Role.AddMember("Value", _SensitiveStringType)
-
-	Role_Type = Role.AddMember("Type", _SensitiveStringType)
-
-	Role_Primary = Role.AddMember("Primary", _BooleanType)
-
-	_Roles_member = _Roles.AddMember("member", Role)
-
-	ServiceQuotaExceededException_Message = ServiceQuotaExceededException.AddMember("Message", _ExceptionMessage)
-
-	ServiceQuotaExceededException_RequestId = ServiceQuotaExceededException.AddMember("RequestId", _RequestId)
-
-	ThrottlingExceptionReason_KMS_THROTTLING = ThrottlingExceptionReason.AddMember("KMS_THROTTLING", smithyprelude.Unit)
-
-	ThrottlingException_Message = ThrottlingException.AddMember("Message", _ExceptionMessage)
-
-	ThrottlingException_RequestId = ThrottlingException.AddMember("RequestId", _RequestId)
-
-	ThrottlingException_RetryAfterSeconds = ThrottlingException.AddMember("RetryAfterSeconds", _RetryAfterSeconds, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	ThrottlingException_Reason = ThrottlingException.AddMember("Reason", ThrottlingExceptionReason)
-
-	UserStatus_ENABLED = UserStatus.AddMember("ENABLED", smithyprelude.Unit)
-
-	UserStatus_DISABLED = UserStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	User_IdentityStoreId = User.AddMember("IdentityStoreId", _IdentityStoreId)
-
-	User_UserId = User.AddMember("UserId", _ResourceId)
-
-	User_UserName = User.AddMember("UserName", _UserName)
-
-	User_ExternalIds = User.AddMember("ExternalIds", _ExternalIds)
-
-	User_Name = User.AddMember("Name", Name)
-
-	User_DisplayName = User.AddMember("DisplayName", _SensitiveStringType)
-
-	User_NickName = User.AddMember("NickName", _SensitiveStringType)
-
-	User_ProfileUrl = User.AddMember("ProfileUrl", _SensitiveStringType)
-
-	User_Emails = User.AddMember("Emails", _Emails)
-
-	User_Addresses = User.AddMember("Addresses", _Addresses)
-
-	User_PhoneNumbers = User.AddMember("PhoneNumbers", _PhoneNumbers)
-
-	User_UserType = User.AddMember("UserType", _SensitiveStringType)
-
-	User_Title = User.AddMember("Title", _SensitiveStringType)
-
-	User_PreferredLanguage = User.AddMember("PreferredLanguage", _SensitiveStringType)
-
-	User_Locale = User.AddMember("Locale", _SensitiveStringType)
-
-	User_Timezone = User.AddMember("Timezone", _SensitiveStringType)
-
-	User_UserStatus = User.AddMember("UserStatus", UserStatus)
-
-	User_Photos = User.AddMember("Photos", _Photos)
-
-	User_Website = User.AddMember("Website", _SensitiveStringType)
-
-	User_Birthdate = User.AddMember("Birthdate", _SensitiveStringType)
-
-	User_Roles = User.AddMember("Roles", _Roles)
-
-	User_CreatedAt = User.AddMember("CreatedAt", _DateType)
-
-	User_CreatedBy = User.AddMember("CreatedBy", _StringType)
-
-	User_UpdatedAt = User.AddMember("UpdatedAt", _DateType)
-
-	User_UpdatedBy = User.AddMember("UpdatedBy", _StringType)
-
-	User_Extensions = User.AddMember("Extensions", _Extensions)
-
-	_Users_member = _Users.AddMember("member", User)
-
-	ValidationExceptionReason_KMS_INVALID_ARN = ValidationExceptionReason.AddMember("KMS_INVALID_ARN", smithyprelude.Unit)
-
-	ValidationExceptionReason_KMS_INVALID_KEY_USAGE = ValidationExceptionReason.AddMember("KMS_INVALID_KEY_USAGE", smithyprelude.Unit)
-
-	ValidationExceptionReason_KMS_INVALID_STATE = ValidationExceptionReason.AddMember("KMS_INVALID_STATE", smithyprelude.Unit)
-
-	ValidationExceptionReason_KMS_DISABLED = ValidationExceptionReason.AddMember("KMS_DISABLED", smithyprelude.Unit)
-
-	ValidationException_Message = ValidationException.AddMember("Message", _ExceptionMessage)
-
-	ValidationException_RequestId = ValidationException.AddMember("RequestId", _RequestId)
-
-	ValidationException_Reason = ValidationException.AddMember("Reason", ValidationExceptionReason)
-
-	CreateGroupRequest_IdentityStoreId = CreateGroupRequest.AddMember("IdentityStoreId", _IdentityStoreId)
-
-	CreateGroupRequest_DisplayName = CreateGroupRequest.AddMember("DisplayName", _GroupDisplayName)
-
-	CreateGroupRequest_Description = CreateGroupRequest.AddMember("Description", _SensitiveStringType)
-
-	CreateGroupMembershipRequest_IdentityStoreId = CreateGroupMembershipRequest.AddMember("IdentityStoreId", _IdentityStoreId)
-
-	CreateGroupMembershipRequest_GroupId = CreateGroupMembershipRequest.AddMember("GroupId", _ResourceId)
-
-	CreateGroupMembershipRequest_MemberId = CreateGroupMembershipRequest.AddMember("MemberId", MemberId)
-
-	CreateGroupMembershipResponse_MembershipId = CreateGroupMembershipResponse.AddMember("MembershipId", _ResourceId)
-
-	CreateGroupMembershipResponse_IdentityStoreId = CreateGroupMembershipResponse.AddMember("IdentityStoreId", _IdentityStoreId)
-
-	CreateGroupResponse_GroupId = CreateGroupResponse.AddMember("GroupId", _ResourceId)
-
-	CreateGroupResponse_IdentityStoreId = CreateGroupResponse.AddMember("IdentityStoreId", _IdentityStoreId)
-
-	CreateUserRequest_IdentityStoreId = CreateUserRequest.AddMember("IdentityStoreId", _IdentityStoreId)
-
-	CreateUserRequest_UserName = CreateUserRequest.AddMember("UserName", _UserName)
-
-	CreateUserRequest_Name = CreateUserRequest.AddMember("Name", Name)
-
-	CreateUserRequest_DisplayName = CreateUserRequest.AddMember("DisplayName", _SensitiveStringType)
-
-	CreateUserRequest_NickName = CreateUserRequest.AddMember("NickName", _SensitiveStringType)
-
-	CreateUserRequest_ProfileUrl = CreateUserRequest.AddMember("ProfileUrl", _SensitiveStringType)
-
-	CreateUserRequest_Emails = CreateUserRequest.AddMember("Emails", _Emails)
-
-	CreateUserRequest_Addresses = CreateUserRequest.AddMember("Addresses", _Addresses)
-
-	CreateUserRequest_PhoneNumbers = CreateUserRequest.AddMember("PhoneNumbers", _PhoneNumbers)
-
-	CreateUserRequest_UserType = CreateUserRequest.AddMember("UserType", _SensitiveStringType)
-
-	CreateUserRequest_Title = CreateUserRequest.AddMember("Title", _SensitiveStringType)
-
-	CreateUserRequest_PreferredLanguage = CreateUserRequest.AddMember("PreferredLanguage", _SensitiveStringType)
-
-	CreateUserRequest_Locale = CreateUserRequest.AddMember("Locale", _SensitiveStringType)
-
-	CreateUserRequest_Timezone = CreateUserRequest.AddMember("Timezone", _SensitiveStringType)
-
-	CreateUserRequest_Photos = CreateUserRequest.AddMember("Photos", _Photos)
-
-	CreateUserRequest_Website = CreateUserRequest.AddMember("Website", _SensitiveStringType)
-
-	CreateUserRequest_Birthdate = CreateUserRequest.AddMember("Birthdate", _SensitiveStringType)
-
-	CreateUserRequest_Roles = CreateUserRequest.AddMember("Roles", _Roles)
-
-	CreateUserRequest_Extensions = CreateUserRequest.AddMember("Extensions", _Extensions)
-
-	CreateUserResponse_IdentityStoreId = CreateUserResponse.AddMember("IdentityStoreId", _IdentityStoreId)
-
-	CreateUserResponse_UserId = CreateUserResponse.AddMember("UserId", _ResourceId)
-
-	DeleteGroupRequest_IdentityStoreId = DeleteGroupRequest.AddMember("IdentityStoreId", _IdentityStoreId)
-
-	DeleteGroupRequest_GroupId = DeleteGroupRequest.AddMember("GroupId", _ResourceId)
-
-	DeleteGroupMembershipRequest_IdentityStoreId = DeleteGroupMembershipRequest.AddMember("IdentityStoreId", _IdentityStoreId)
-
-	DeleteGroupMembershipRequest_MembershipId = DeleteGroupMembershipRequest.AddMember("MembershipId", _ResourceId)
-
-	DeleteUserRequest_IdentityStoreId = DeleteUserRequest.AddMember("IdentityStoreId", _IdentityStoreId)
-
-	DeleteUserRequest_UserId = DeleteUserRequest.AddMember("UserId", _ResourceId)
-
-	DescribeGroupRequest_IdentityStoreId = DescribeGroupRequest.AddMember("IdentityStoreId", _IdentityStoreId)
-
-	DescribeGroupRequest_GroupId = DescribeGroupRequest.AddMember("GroupId", _ResourceId)
-
-	DescribeGroupMembershipRequest_IdentityStoreId = DescribeGroupMembershipRequest.AddMember("IdentityStoreId", _IdentityStoreId)
-
-	DescribeGroupMembershipRequest_MembershipId = DescribeGroupMembershipRequest.AddMember("MembershipId", _ResourceId)
-
-	DescribeGroupMembershipResponse_IdentityStoreId = DescribeGroupMembershipResponse.AddMember("IdentityStoreId", _IdentityStoreId)
-
-	DescribeGroupMembershipResponse_MembershipId = DescribeGroupMembershipResponse.AddMember("MembershipId", _ResourceId)
-
-	DescribeGroupMembershipResponse_GroupId = DescribeGroupMembershipResponse.AddMember("GroupId", _ResourceId)
-
-	DescribeGroupMembershipResponse_MemberId = DescribeGroupMembershipResponse.AddMember("MemberId", MemberId)
-
-	DescribeGroupMembershipResponse_CreatedAt = DescribeGroupMembershipResponse.AddMember("CreatedAt", _DateType)
-
-	DescribeGroupMembershipResponse_UpdatedAt = DescribeGroupMembershipResponse.AddMember("UpdatedAt", _DateType)
-
-	DescribeGroupMembershipResponse_CreatedBy = DescribeGroupMembershipResponse.AddMember("CreatedBy", _StringType)
-
-	DescribeGroupMembershipResponse_UpdatedBy = DescribeGroupMembershipResponse.AddMember("UpdatedBy", _StringType)
-
-	DescribeGroupResponse_GroupId = DescribeGroupResponse.AddMember("GroupId", _ResourceId)
-
-	DescribeGroupResponse_DisplayName = DescribeGroupResponse.AddMember("DisplayName", _GroupDisplayName)
-
-	DescribeGroupResponse_ExternalIds = DescribeGroupResponse.AddMember("ExternalIds", _ExternalIds)
-
-	DescribeGroupResponse_Description = DescribeGroupResponse.AddMember("Description", _SensitiveStringType)
-
-	DescribeGroupResponse_CreatedAt = DescribeGroupResponse.AddMember("CreatedAt", _DateType)
-
-	DescribeGroupResponse_UpdatedAt = DescribeGroupResponse.AddMember("UpdatedAt", _DateType)
-
-	DescribeGroupResponse_CreatedBy = DescribeGroupResponse.AddMember("CreatedBy", _StringType)
-
-	DescribeGroupResponse_UpdatedBy = DescribeGroupResponse.AddMember("UpdatedBy", _StringType)
-
-	DescribeGroupResponse_IdentityStoreId = DescribeGroupResponse.AddMember("IdentityStoreId", _IdentityStoreId)
-
-	DescribeUserRequest_IdentityStoreId = DescribeUserRequest.AddMember("IdentityStoreId", _IdentityStoreId)
-
-	DescribeUserRequest_UserId = DescribeUserRequest.AddMember("UserId", _ResourceId)
-
-	DescribeUserRequest_Extensions = DescribeUserRequest.AddMember("Extensions", _ExtensionNames)
-
-	DescribeUserResponse_IdentityStoreId = DescribeUserResponse.AddMember("IdentityStoreId", _IdentityStoreId)
-
-	DescribeUserResponse_UserId = DescribeUserResponse.AddMember("UserId", _ResourceId)
-
-	DescribeUserResponse_UserName = DescribeUserResponse.AddMember("UserName", _UserName)
-
-	DescribeUserResponse_ExternalIds = DescribeUserResponse.AddMember("ExternalIds", _ExternalIds)
-
-	DescribeUserResponse_Name = DescribeUserResponse.AddMember("Name", Name)
-
-	DescribeUserResponse_DisplayName = DescribeUserResponse.AddMember("DisplayName", _SensitiveStringType)
-
-	DescribeUserResponse_NickName = DescribeUserResponse.AddMember("NickName", _SensitiveStringType)
-
-	DescribeUserResponse_ProfileUrl = DescribeUserResponse.AddMember("ProfileUrl", _SensitiveStringType)
-
-	DescribeUserResponse_Emails = DescribeUserResponse.AddMember("Emails", _Emails)
-
-	DescribeUserResponse_Addresses = DescribeUserResponse.AddMember("Addresses", _Addresses)
-
-	DescribeUserResponse_PhoneNumbers = DescribeUserResponse.AddMember("PhoneNumbers", _PhoneNumbers)
-
-	DescribeUserResponse_UserType = DescribeUserResponse.AddMember("UserType", _SensitiveStringType)
-
-	DescribeUserResponse_Title = DescribeUserResponse.AddMember("Title", _SensitiveStringType)
-
-	DescribeUserResponse_PreferredLanguage = DescribeUserResponse.AddMember("PreferredLanguage", _SensitiveStringType)
-
-	DescribeUserResponse_Locale = DescribeUserResponse.AddMember("Locale", _SensitiveStringType)
-
-	DescribeUserResponse_Timezone = DescribeUserResponse.AddMember("Timezone", _SensitiveStringType)
-
-	DescribeUserResponse_UserStatus = DescribeUserResponse.AddMember("UserStatus", UserStatus)
-
-	DescribeUserResponse_Photos = DescribeUserResponse.AddMember("Photos", _Photos)
-
-	DescribeUserResponse_Website = DescribeUserResponse.AddMember("Website", _SensitiveStringType)
-
-	DescribeUserResponse_Birthdate = DescribeUserResponse.AddMember("Birthdate", _SensitiveStringType)
-
-	DescribeUserResponse_Roles = DescribeUserResponse.AddMember("Roles", _Roles)
-
-	DescribeUserResponse_CreatedAt = DescribeUserResponse.AddMember("CreatedAt", _DateType)
-
-	DescribeUserResponse_CreatedBy = DescribeUserResponse.AddMember("CreatedBy", _StringType)
-
-	DescribeUserResponse_UpdatedAt = DescribeUserResponse.AddMember("UpdatedAt", _DateType)
-
-	DescribeUserResponse_UpdatedBy = DescribeUserResponse.AddMember("UpdatedBy", _StringType)
-
-	DescribeUserResponse_Extensions = DescribeUserResponse.AddMember("Extensions", _Extensions)
-
-	GetGroupIdRequest_IdentityStoreId = GetGroupIdRequest.AddMember("IdentityStoreId", _IdentityStoreId)
-
-	GetGroupIdRequest_AlternateIdentifier = GetGroupIdRequest.AddMember("AlternateIdentifier", AlternateIdentifier)
-
-	GetGroupIdResponse_GroupId = GetGroupIdResponse.AddMember("GroupId", _ResourceId)
-
-	GetGroupIdResponse_IdentityStoreId = GetGroupIdResponse.AddMember("IdentityStoreId", _IdentityStoreId)
-
-	GetGroupMembershipIdRequest_IdentityStoreId = GetGroupMembershipIdRequest.AddMember("IdentityStoreId", _IdentityStoreId)
-
-	GetGroupMembershipIdRequest_GroupId = GetGroupMembershipIdRequest.AddMember("GroupId", _ResourceId)
-
-	GetGroupMembershipIdRequest_MemberId = GetGroupMembershipIdRequest.AddMember("MemberId", MemberId)
-
-	GetGroupMembershipIdResponse_MembershipId = GetGroupMembershipIdResponse.AddMember("MembershipId", _ResourceId)
-
-	GetGroupMembershipIdResponse_IdentityStoreId = GetGroupMembershipIdResponse.AddMember("IdentityStoreId", _IdentityStoreId)
-
-	GetUserIdRequest_IdentityStoreId = GetUserIdRequest.AddMember("IdentityStoreId", _IdentityStoreId)
-
-	GetUserIdRequest_AlternateIdentifier = GetUserIdRequest.AddMember("AlternateIdentifier", AlternateIdentifier)
-
-	GetUserIdResponse_IdentityStoreId = GetUserIdResponse.AddMember("IdentityStoreId", _IdentityStoreId)
-
-	GetUserIdResponse_UserId = GetUserIdResponse.AddMember("UserId", _ResourceId)
-
-	IsMemberInGroupsRequest_IdentityStoreId = IsMemberInGroupsRequest.AddMember("IdentityStoreId", _IdentityStoreId)
-
-	IsMemberInGroupsRequest_MemberId = IsMemberInGroupsRequest.AddMember("MemberId", MemberId)
-
-	IsMemberInGroupsRequest_GroupIds = IsMemberInGroupsRequest.AddMember("GroupIds", _GroupIds)
-
-	IsMemberInGroupsResponse_Results = IsMemberInGroupsResponse.AddMember("Results", _GroupMembershipExistenceResults)
-
-	ListGroupMembershipsForMemberRequest_IdentityStoreId = ListGroupMembershipsForMemberRequest.AddMember("IdentityStoreId", _IdentityStoreId)
-
-	ListGroupMembershipsForMemberRequest_MemberId = ListGroupMembershipsForMemberRequest.AddMember("MemberId", MemberId)
-
-	ListGroupMembershipsForMemberRequest_MaxResults = ListGroupMembershipsForMemberRequest.AddMember("MaxResults", _MaxResults)
-
-	ListGroupMembershipsForMemberRequest_NextToken = ListGroupMembershipsForMemberRequest.AddMember("NextToken", _NextToken)
-
-	ListGroupMembershipsForMemberResponse_GroupMemberships = ListGroupMembershipsForMemberResponse.AddMember("GroupMemberships", _GroupMemberships)
-
-	ListGroupMembershipsForMemberResponse_NextToken = ListGroupMembershipsForMemberResponse.AddMember("NextToken", _NextToken)
-
-	ListGroupMembershipsRequest_IdentityStoreId = ListGroupMembershipsRequest.AddMember("IdentityStoreId", _IdentityStoreId)
-
-	ListGroupMembershipsRequest_GroupId = ListGroupMembershipsRequest.AddMember("GroupId", _ResourceId)
-
-	ListGroupMembershipsRequest_MaxResults = ListGroupMembershipsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListGroupMembershipsRequest_NextToken = ListGroupMembershipsRequest.AddMember("NextToken", _NextToken)
-
-	ListGroupMembershipsResponse_GroupMemberships = ListGroupMembershipsResponse.AddMember("GroupMemberships", _GroupMemberships)
-
-	ListGroupMembershipsResponse_NextToken = ListGroupMembershipsResponse.AddMember("NextToken", _NextToken)
-
-	ListGroupsRequest_IdentityStoreId = ListGroupsRequest.AddMember("IdentityStoreId", _IdentityStoreId)
-
-	ListGroupsRequest_MaxResults = ListGroupsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListGroupsRequest_NextToken = ListGroupsRequest.AddMember("NextToken", _NextToken)
-
-	ListGroupsRequest_Filters = ListGroupsRequest.AddMember("Filters", _Filters)
-
-	ListGroupsResponse_Groups = ListGroupsResponse.AddMember("Groups", _Groups)
-
-	ListGroupsResponse_NextToken = ListGroupsResponse.AddMember("NextToken", _NextToken)
-
-	ListUsersRequest_IdentityStoreId = ListUsersRequest.AddMember("IdentityStoreId", _IdentityStoreId)
-
-	ListUsersRequest_Extensions = ListUsersRequest.AddMember("Extensions", _ExtensionNames)
-
-	ListUsersRequest_MaxResults = ListUsersRequest.AddMember("MaxResults", _MaxResults)
-
-	ListUsersRequest_NextToken = ListUsersRequest.AddMember("NextToken", _NextToken)
-
-	ListUsersRequest_Filters = ListUsersRequest.AddMember("Filters", _Filters)
-
-	ListUsersResponse_Users = ListUsersResponse.AddMember("Users", _Users)
-
-	ListUsersResponse_NextToken = ListUsersResponse.AddMember("NextToken", _NextToken)
-
-	UpdateGroupRequest_IdentityStoreId = UpdateGroupRequest.AddMember("IdentityStoreId", _IdentityStoreId)
-
-	UpdateGroupRequest_GroupId = UpdateGroupRequest.AddMember("GroupId", _ResourceId)
-
-	UpdateGroupRequest_Operations = UpdateGroupRequest.AddMember("Operations", _AttributeOperations)
-
-	UpdateUserRequest_IdentityStoreId = UpdateUserRequest.AddMember("IdentityStoreId", _IdentityStoreId)
-
-	UpdateUserRequest_UserId = UpdateUserRequest.AddMember("UserId", _ResourceId)
-
-	UpdateUserRequest_Operations = UpdateUserRequest.AddMember("Operations", _AttributeOperations)
-
+const ns = "com.amazonaws.identitystore"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kd = smithy.ShapeTypeDocument
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var ePU5s,
+	e9tf5,
+	easjA,
+	ebPfK,
+	et9pF,
+	eP3Ut,
+	eG3Qd,
+	eRmeh,
+	e371o,
+	ewxcZ,
+	eNMTw,
+	ecvjy,
+	eBa4i,
+	ey2Cl,
+	ekXYY,
+	ePHMn,
+	eS8kT,
+	eVtfm,
+	eTUME,
+	en7Qa,
+	eNDrM,
+	eI4rJ,
+	eueC9,
+	erhKV, exSnA, eEUtv, eSATV,
+	eL5m1, e58v9,
+	eghYo, e5eZD, eLyn8, e2VeD, ehim8, eBqtt, eiyAu, eEldI, eSyGH,
+	e0sCE, etRDW,
+	eIYDW, ewjd0, enoeh,
+	eJ2Cq, e2eyP, eANPf,
+	eJw8p, ejv7q,
+	eR8NF,
+	ee00n,
+	e0Rrf,
+	erXRE, eNc7w, eKcq4, eQodh,
+	ee7bz, eDSSx, eJV2X,
+	erPZ3,
+	emTEM, eGmpX, eNx8M, eVwT6,
+	eJlC2, e4TuU,
+	e9iqi,
+	eAGzE,
+	eKeaZ, eHMtm,
+	eT6Kk, e0skW, eTsq7,
+	eeZB7, eLsr9, e0c9g,
+	eXBke,
+	ePjyG,
+	eXHSC, eHLee,
+	eq2Rq, e14vI, eTSFg,
+	e0Bz0, eCgzy,
+	eNoon, ewggl, elepb, eOfQM, eYAes, eQNvK, ePpDX, eBPyj, egWxz, ecsRx, ePeVP, ekZht,
+	et1dg,
+	ekkhh, eKoYz,
+	eLZht, e9sf5, euFSQ, eP2ig, eXtPy, ePHHO, ek0oW, e0ys4, eY84r, eQgO4,
+	eMay2, eK7AY, erjWy, eg4tD,
+	eEglg, elVGi,
+	evEAz, eh3mC,
+	eAnFy, eyUGr,
+	eGwRW, egip0, e2haM,
+	eyHQy,
+	ekdoH,
+	ewRLW, eTeMC,
+	ew1MU, evx6u, eOfCY, e0cRp,
+	eaOl1, ebr1T,
+	eHDL6,
+	eXYwW,
+	eCKP2, eSJN2,
+	e6lsZ, eia6Z, eolcl, eGXvE, etBWs, eu3TP, eG9m0,
+	eEyg1, eoEFM, ebL4J, emkJ8, eqcog,
+	eR20L, eiId0, epnPb, eSpUN, eCx86,
+	eEW8R,
+	eW119, epPDG, ebyaI, eZohx,
+	eGKjq, ev1S7,
+	eGWXv, eeFuG, ee7Bj, eb1BS, emNMn,
+	efNHd, eQdEZ,
+	eq0Uy,
+	eL3Ec,
+	eeUog,
+	evunP, ezgDS, ePVt0, eaJTV, eYgrR, eNKlu,
+	e0P8m, eJRVP,
+	eWklw,
+	e7i0o, eL5gl, e9Jux, eSbw0, e7hFh, eDcih,
+	eidPf,
+	ecrw3, eyItL, ex9t1, egloT,
+	eDnbX, eGc9P,
+	e4Gfb,
+	e0a0b, eCqnO, eZTd2,
+	eJAOs,
+	eOkKV, emGb8, e5khJ, eYM1G, eU3aL,
+	e49FW, ezmGY,
+	e11hK, eSvSK, ejIUE,
+	ev4Z4, efzqV, eyxQ3, e40Cl, erwR8, ePGM9, e7hZ3, efGB1, eMzWI, eRWZ2, ej8DP, eiqfC, eIQas, eMaVz, eopiB, eHmRl, e8BX4, e0H7X, efCR5, eKoAB, eR2Nb, eSY0b, eRtIm, egEZF, eOglp, e0F08, e20az, eKyOA, eSXZP,
+	ec8tB,
+	eTjwB, eeCTZ,
+	epa6T, eCDqM, eLhds,
+	eOfYK, ed9Ix, ePhYx, eD5fK,
+	eKUWJ, ekhCz, eQaOF, elvEz, eUNA1,
+	eVmN3,
+	eycqc, eEU1N,
+	erbql, eyu8I, ePVZn, ewfsO,
+	eB2aH, e01Oa, eoiOd, e2blR,
+	eYB7T, e86xG, e0TWQ, ef3wx,
+	eAymr, eMbs9, eXrYZ, eB5dG, emSEk,
+	e76RU, etEml, eHkbW, eDvBV, eg5Kj, elX4k, em7iB, ebvmC, ei7wD, ehzq8, eKC35, et6Y9, eSBkm, eCIhq, eAbwE, eeHiu, e4RBr, e1SYo, e8fHC, ePzEP,
+	exypG, eeH8a, e36it, e83bR, e1xUp,
+	e2WgV, eXClq, eNgPh, eqIHu,
+	eX8E5, eSF6L, eqCN9,
+	eqSOb,
+	ezyMM,
+	eVr6d, esJJK, eoYvL, eik14,
+	eA8bG,
+	eHQ9N, eolQF, e9Aq6,
+	eGh0C, ewrCe, eEuF8,
+	ereF6, eQqti, eUbyr, eA4ym, eqzk7, eKfmi, e342g, eJRAY, exKFa, eF0qM,
+	eHZQW, eODFM, eDxpE, eNKUu, e5wn3, ecJTi, eVBrq, e7R82, e1CzM, e0RO9, eD2mi, eAK7Z,
+	e0MAn, eIhaA,
+	ep2vq, eDwaY, eUiWE, e5X60,
+	efXMS, eOjaa, eLsv5, eZGlB,
+	eSh2r, exA6W, eHFH8, euWPu, esh0U, edmRl, ew0bB, ebqWG, eZ75d, e4qFe, esuGT, ed5Zr, e9zDA, eeHU4, efunN, ejTjG, eUxmc, e9rqo, ewPnz, evSJZ, eduuF, ePUHL, epyuT, efuEV, eb9YO, e28ek, enXWl, e2PCM, ei3Ak,
+	e431c, eNKmK, eDN02,
+	ej0T6, efeJ1, eI3IS, e9zM2,
+	e99FA, eZH5V, eJhd7, eRpec,
+	ekT7N, eNycD, eZIm3, e1MFE,
+	efCxY, eaSRW, eq2ff,
+	eKYsn, ewEuP, ehmpw, e6zF0,
+	e93PY, eAOFI, e9zBq, emMRy,
+	eUVi7, e9ovt,
+	euf0A, e9ZvP, e7G2e, e0fms, eNhgp,
+	eP8NP, ewtx9, eThfM,
+	ebJCw, eFpGV, e82es, eofCL, ekrXo,
+	egGSz, eiBZ0, exs98,
+	elRfA, eQ7s3, eOPuV, e7lZ6, eqPpa,
+	eER2J, etXVM, enPxO,
+	ev5zr, edYCd, eyH6R,
+	eNuCw, e4aWa, e5p0k,
+	eSB9s, eUs36, e5UES, eCXLK, eajtk, etqoS,
+	e8GFG, eXsaM, ef8JU,
+	epjV1, eJJI7, ehaY1, e2HLt, e0RJi,
+	egBYo, exGqX, e8ra2, eAXKP, eBaxF,
+	eXj0g, eUpw7, ev0N2,
+	eNgAS, e2slS, eMxSW,
+	e5WOX, eB4Ws, e2qfY, eLbue, ehrjI,
+	efKX3, ePGhn, eO8WG, eDk9A, evvhL smithy.SchemaExtensions
+
+var iPU5s = n("CreateGroup")
+var i9tf5 = n("CreateGroupMembership")
+var iasjA = n("CreateUser")
+var ibPfK = n("DeleteGroup")
+var it9pF = n("DeleteGroupMembership")
+var iP3Ut = n("DeleteUser")
+var iG3Qd = n("DescribeGroup")
+var iRmeh = n("DescribeGroupMembership")
+var i371o = n("DescribeIdentityStore")
+var iwxcZ = n("DescribeUser")
+var iNMTw = n("GetGroupId")
+var icvjy = n("GetGroupMembershipId")
+var iBa4i = n("GetUserId")
+var iy2Cl = n("IsMemberInGroups")
+var ikXYY = n("ListGroupMemberships")
+var iPHMn = n("ListGroupMembershipsForMember")
+var iS8kT = n("ListGroups")
+var iVtfm = n("ListIdentityStores")
+var iTUME = n("ListUsers")
+var in7Qa = n("UpdateGroup")
+var iNDrM = n("UpdateIdentityStore")
+var iI4rJ = n("UpdateUser")
+var iueC9 = n("AWSIdentityStore")
+var irhKV = n("AccessDeniedException")
+var iL5m1 = n("AccessDeniedExceptionReason")
+var ighYo = n("Address")
+var i0sCE = n("Addresses")
+var iIYDW = n("AlternateIdentifier")
+var iJ2Cq = n("AttributeOperation")
+var iJw8p = n("AttributeOperations")
+var iR8NF = n("AttributePath")
+var ie00n = n("AttributeValue")
+var i0Rrf = n("BooleanType")
+var irXRE = n("ConflictException")
+var ie7bz = n("ConflictExceptionReason")
+var irPZ3 = n("DateType")
+var imTEM = n("Email")
+var iJlC2 = n("Emails")
+var i9iqi = n("ExceptionMessage")
+var iAGzE = n("ExtensionName")
+var iKeaZ = n("ExtensionNames")
+var iT6Kk = n("Extensions")
+var ieZB7 = n("ExternalId")
+var iXBke = n("ExternalIdIdentifier")
+var iPjyG = n("ExternalIdIssuer")
+var iXHSC = n("ExternalIds")
+var iq2Rq = n("Filter")
+var i0Bz0 = n("Filters")
+var iNoon = n("Group")
+var it1dg = n("GroupDisplayName")
+var ikkhh = n("GroupIds")
+var iLZht = n("GroupMembership")
+var iMay2 = n("GroupMembershipExistenceResult")
+var iEglg = n("GroupMembershipExistenceResults")
+var ivEAz = n("GroupMemberships")
+var iAnFy = n("Groups")
+var iGwRW = n("IdentityStore")
+var iyHQy = n("IdentityStoreArn")
+var ikdoH = n("IdentityStoreId")
+var iwRLW = n("IdentityStores")
+var iw1MU = n("InternalServerException")
+var iaOl1 = n("IpCidrList")
+var iHDL6 = n("IpCidrType")
+var iXYwW = n("MaxResults")
+var iCKP2 = n("MemberId")
+var i6lsZ = n("Name")
+var iEyg1 = n("NetworkConfiguration")
+var iR20L = n("NetworkConfigurationDetails")
+var iEW8R = n("NextToken")
+var iW119 = n("PhoneNumber")
+var iGKjq = n("PhoneNumbers")
+var iGWXv = n("Photo")
+var ifNHd = n("Photos")
+var iq0Uy = n("RequestId")
+var iL3Ec = n("ResourceArn")
+var ieUog = n("ResourceId")
+var ivunP = n("ResourceNotFoundException")
+var i0P8m = n("ResourceNotFoundExceptionReason")
+var iWklw = n("ResourceRevision")
+var i7i0o = n("ResourceType")
+var iidPf = n("RetryAfterSeconds")
+var icrw3 = n("Role")
+var iDnbX = n("Roles")
+var i4Gfb = n("SensitiveStringType")
+var i0a0b = n("ServiceQuotaExceededException")
+var iJAOs = n("StringType")
+var iOkKV = n("ThrottlingException")
+var i49FW = n("ThrottlingExceptionReason")
+var i11hK = n("UniqueAttribute")
+var iv4Z4 = n("User")
+var ic8tB = n("UserName")
+var iTjwB = n("Users")
+var ipa6T = n("UserStatus")
+var iOfYK = n("ValidationException")
+var iKUWJ = n("ValidationExceptionReason")
+var iVmN3 = n("VpcArn")
+var iycqc = n("VpcArnList")
+var irbql = n("CreateGroupRequest")
+var iB2aH = n("CreateGroupMembershipRequest")
+var iYB7T = n("CreateGroupMembershipResponse")
+var iAymr = n("CreateGroupResponse")
+var i76RU = n("CreateUserRequest")
+var ixypG = n("CreateUserResponse")
+var i2WgV = n("DeleteGroupRequest")
+var iX8E5 = n("DeleteGroupMembershipRequest")
+var iqSOb = n("DeleteGroupMembershipResponse")
+var izyMM = n("DeleteGroupResponse")
+var iVr6d = n("DeleteUserRequest")
+var iA8bG = n("DeleteUserResponse")
+var iHQ9N = n("DescribeGroupRequest")
+var iGh0C = n("DescribeGroupMembershipRequest")
+var ireF6 = n("DescribeGroupMembershipResponse")
+var iHZQW = n("DescribeGroupResponse")
+var i0MAn = n("DescribeIdentityStoreRequest")
+var ip2vq = n("DescribeIdentityStoreResponse")
+var ifXMS = n("DescribeUserRequest")
+var iSh2r = n("DescribeUserResponse")
+var i431c = n("GetGroupIdRequest")
+var ij0T6 = n("GetGroupIdResponse")
+var i99FA = n("GetGroupMembershipIdRequest")
+var ikT7N = n("GetGroupMembershipIdResponse")
+var ifCxY = n("GetUserIdRequest")
+var iKYsn = n("GetUserIdResponse")
+var i93PY = n("IsMemberInGroupsRequest")
+var iUVi7 = n("IsMemberInGroupsResponse")
+var iuf0A = n("ListGroupMembershipsForMemberRequest")
+var iP8NP = n("ListGroupMembershipsForMemberResponse")
+var ibJCw = n("ListGroupMembershipsRequest")
+var igGSz = n("ListGroupMembershipsResponse")
+var ilRfA = n("ListGroupsRequest")
+var iER2J = n("ListGroupsResponse")
+var iv5zr = n("ListIdentityStoresRequest")
+var iNuCw = n("ListIdentityStoresResponse")
+var iSB9s = n("ListUsersRequest")
+var i8GFG = n("ListUsersResponse")
+var ipjV1 = n("UpdateGroupRequest")
+var igBYo = n("UpdateGroupResponse")
+var iXj0g = n("UpdateIdentityStoreRequest")
+var iNgAS = n("UpdateIdentityStoreResponse")
+var i5WOX = n("UpdateUserRequest")
+var ifKX3 = n("UpdateUserResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mrhKV = l(&sxSnA, &sEUtv, &sSATV)
+var mL5m1 = l(&s58v9)
+var mghYo = l(&s5eZD, &sLyn8, &s2VeD, &shim8, &sBqtt, &siyAu, &sEldI, &sSyGH)
+var m0sCE = l(&stRDW)
+var mIYDW = l(&swjd0, &snoeh)
+var mJ2Cq = l(&s2eyP, &sANPf)
+var mJw8p = l(&sjv7q)
+var mrXRE = l(&sNc7w, &sKcq4, &sQodh)
+var me7bz = l(&sDSSx, &sJV2X)
+var mmTEM = l(&sGmpX, &sNx8M, &sVwT6)
+var mJlC2 = l(&s4TuU)
+var mKeaZ = l(&sHMtm)
+var mT6Kk = l(&s0skW, &sTsq7)
+var meZB7 = l(&sLsr9, &s0c9g)
+var mXHSC = l(&sHLee)
+var mq2Rq = l(&s14vI, &sTSFg)
+var m0Bz0 = l(&sCgzy)
+var mNoon = lh(&hNoon, &swggl, &slepb, &sOfQM, &sYAes, &sQNvK, &sPpDX, &sBPyj, &sgWxz, &scsRx, &sPeVP, &skZht)
+var mkkhh = l(&sKoYz)
+var mLZht = lh(&hLZht, &s9sf5, &suFSQ, &sP2ig, &sXtPy, &sPHHO, &sk0oW, &s0ys4, &sY84r, &sQgO4)
+var mMay2 = l(&sK7AY, &srjWy, &sg4tD)
+var mEglg = l(&slVGi)
+var mvEAz = l(&sh3mC)
+var mAnFy = l(&syUGr)
+var mGwRW = l(&sgip0, &s2haM)
+var mwRLW = l(&sTeMC)
+var mw1MU = l(&svx6u, &sOfCY, &s0cRp)
+var maOl1 = l(&sbr1T)
+var mCKP2 = l(&sSJN2)
+var m6lsZ = l(&sia6Z, &solcl, &sGXvE, &stBWs, &su3TP, &sG9m0)
+var mEyg1 = l(&soEFM, &sbL4J, &smkJ8, &sqcog)
+var mR20L = l(&siId0, &spnPb, &sSpUN, &sCx86)
+var mW119 = l(&spPDG, &sbyaI, &sZohx)
+var mGKjq = l(&sv1S7)
+var mGWXv = l(&seFuG, &se7Bj, &sb1BS, &smNMn)
+var mfNHd = l(&sQdEZ)
+var mvunP = l(&szgDS, &sPVt0, &saJTV, &sYgrR, &sNKlu)
+var m0P8m = l(&sJRVP)
+var m7i0o = l(&sL5gl, &s9Jux, &sSbw0, &s7hFh, &sDcih)
+var mcrw3 = l(&syItL, &sx9t1, &sgloT)
+var mDnbX = l(&sGc9P)
+var m0a0b = l(&sCqnO, &sZTd2)
+var mOkKV = l(&smGb8, &s5khJ, &sYM1G, &sU3aL)
+var m49FW = l(&szmGY)
+var m11hK = l(&sSvSK, &sjIUE)
+var mv4Z4 = lh(&hv4Z4, &sfzqV, &syxQ3, &s40Cl, &srwR8, &sPGM9, &s7hZ3, &sfGB1, &sMzWI, &sRWZ2, &sj8DP, &siqfC, &sIQas, &sMaVz, &sopiB, &sHmRl, &s8BX4, &s0H7X, &sfCR5, &sKoAB, &sR2Nb, &sSY0b, &sRtIm, &sgEZF, &sOglp, &s0F08, &s20az, &sKyOA, &sSXZP)
+var mTjwB = l(&seCTZ)
+var mpa6T = l(&sCDqM, &sLhds)
+var mOfYK = l(&sd9Ix, &sPhYx, &sD5fK)
+var mKUWJ = l(&skhCz, &sQaOF, &slvEz, &sUNA1)
+var mycqc = l(&sEU1N)
+var mrbql = l(&syu8I, &sPVZn, &swfsO)
+var mB2aH = l(&s01Oa, &soiOd, &s2blR)
+var mYB7T = l(&s86xG, &s0TWQ, &sf3wx)
+var mAymr = l(&sMbs9, &sXrYZ, &sB5dG, &smSEk)
+var m76RU = lh(&h76RU, &stEml, &sHkbW, &sDvBV, &sg5Kj, &slX4k, &sm7iB, &sbvmC, &si7wD, &shzq8, &sKC35, &st6Y9, &sSBkm, &sCIhq, &sAbwE, &seHiu, &s4RBr, &s1SYo, &s8fHC, &sPzEP)
+var mxypG = l(&seH8a, &s36it, &s83bR, &s1xUp)
+var m2WgV = l(&sXClq, &sNgPh, &sqIHu)
+var mX8E5 = l(&sSF6L, &sqCN9)
+var mVr6d = l(&ssJJK, &soYvL, &sik14)
+var mHQ9N = l(&solQF, &s9Aq6)
+var mGh0C = l(&swrCe, &sEuF8)
+var mreF6 = lh(&hreF6, &sQqti, &sUbyr, &sA4ym, &sqzk7, &sKfmi, &s342g, &sJRAY, &sxKFa, &sF0qM)
+var mHZQW = lh(&hHZQW, &sODFM, &sDxpE, &sNKUu, &s5wn3, &scJTi, &sVBrq, &s7R82, &s1CzM, &s0RO9, &sD2mi, &sAK7Z)
+var m0MAn = l(&sIhaA)
+var mp2vq = l(&sDwaY, &sUiWE, &s5X60)
+var mfXMS = l(&sOjaa, &sLsv5, &sZGlB)
+var mSh2r = lh(&hSh2r, &sxA6W, &sHFH8, &suWPu, &ssh0U, &sdmRl, &sw0bB, &sbqWG, &sZ75d, &s4qFe, &ssuGT, &sd5Zr, &s9zDA, &seHU4, &sfunN, &sjTjG, &sUxmc, &s9rqo, &swPnz, &svSJZ, &sduuF, &sPUHL, &spyuT, &sfuEV, &sb9YO, &s28ek, &snXWl, &s2PCM, &si3Ak)
+var m431c = l(&sNKmK, &sDN02)
+var mj0T6 = l(&sfeJ1, &sI3IS, &s9zM2)
+var m99FA = l(&sZH5V, &sJhd7, &sRpec)
+var mkT7N = l(&sNycD, &sZIm3, &s1MFE)
+var mfCxY = l(&saSRW, &sq2ff)
+var mKYsn = l(&swEuP, &shmpw, &s6zF0)
+var m93PY = l(&sAOFI, &s9zBq, &smMRy)
+var mUVi7 = l(&s9ovt)
+var muf0A = l(&s9ZvP, &s7G2e, &s0fms, &sNhgp)
+var mP8NP = l(&swtx9, &sThfM)
+var mbJCw = l(&sFpGV, &s82es, &sofCL, &skrXo)
+var mgGSz = l(&siBZ0, &sxs98)
+var mlRfA = l(&sQ7s3, &sOPuV, &s7lZ6, &sqPpa)
+var mER2J = l(&stXVM, &snPxO)
+var mv5zr = l(&sdYCd, &syH6R)
+var mNuCw = l(&s4aWa, &s5p0k)
+var mSB9s = l(&sUs36, &s5UES, &sCXLK, &sajtk, &stqoS)
+var m8GFG = l(&sXsaM, &sf8JU)
+var mpjV1 = l(&sJJI7, &shaY1, &s2HLt, &s0RJi)
+var mgBYo = l(&sxGqX, &s8ra2, &sAXKP, &sBaxF)
+var mXj0g = l(&sUpw7, &sv0N2)
+var mNgAS = l(&s2slS, &sMxSW)
+var m5WOX = l(&sB4Ws, &s2qfY, &sLbue, &shrjI)
+var mfKX3 = l(&sPGhn, &sO8WG, &sDk9A, &svvhL)
+
+var hNoon = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 5, 0, 9, 0, 2, 0, 0, 0, 0, 0, 8, 11, 0, 0, 6, 1, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 3, 0, 4, 10, 7,
+}}
+var hLZht = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 2, 0, 0, 0, 0, 8, 0, 0, 9, 0, 0, 3, 0, 0, 1, 0, 5, 0, 0, 7, 6, 4,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hv4Z4 = smithy.MemberHash{Seed: 2044, Slots: []uint16{
+	0, 0, 0, 22, 0, 0, 2, 0, 8, 23, 1, 0, 24, 0, 0, 12, 0, 0, 0, 0, 20, 16, 0, 0,
+	0, 0, 0, 0, 0, 11, 0, 0, 0, 28, 0, 0, 14, 6, 0, 4, 0, 13, 26, 0, 0, 0, 0, 9,
+	0, 0, 15, 0, 5, 27, 18, 0, 21, 3, 25, 19, 7, 17, 0, 10,
+}}
+var h76RU = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 6, 0, 0, 0, 2, 4, 0, 0, 17, 0, 0, 3, 0, 10, 0, 0, 0, 0, 0, 0, 11,
+	0, 0, 0, 0, 7, 19, 0, 16, 0, 0, 12, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 18, 0,
+	0, 15, 5, 0, 0, 0, 0, 1, 13, 0, 0, 9, 0, 8, 0, 0,
+}}
+var hreF6 = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 2, 0, 0, 0, 0, 8, 0, 0, 9, 0, 0, 3, 0, 0, 1, 0, 5, 0, 0, 7, 6, 4,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hHZQW = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 5, 0, 9, 0, 2, 0, 0, 0, 0, 0, 8, 11, 0, 0, 6, 1, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 3, 0, 4, 10, 7,
+}}
+var hSh2r = smithy.MemberHash{Seed: 2044, Slots: []uint16{
+	0, 0, 0, 22, 0, 0, 2, 0, 8, 23, 1, 0, 24, 0, 0, 12, 0, 0, 0, 0, 20, 16, 0, 0,
+	0, 0, 0, 0, 0, 11, 0, 0, 0, 28, 0, 0, 14, 6, 0, 4, 0, 13, 26, 0, 0, 0, 0, 9,
+	0, 0, 15, 0, 5, 27, 18, 0, 21, 3, 25, 19, 7, 17, 0, 10,
+}}
+
+var sPU5s = s(&iPU5s, nil, nil, kO, &ePU5s)
+var s9tf5 = s(&i9tf5, nil, nil, kO, &e9tf5)
+var sasjA = s(&iasjA, nil, nil, kO, &easjA)
+var sbPfK = s(&ibPfK, nil, nil, kO, &ebPfK)
+var st9pF = s(&it9pF, nil, nil, kO, &et9pF)
+var sP3Ut = s(&iP3Ut, nil, nil, kO, &eP3Ut)
+var sG3Qd = s(&iG3Qd, nil, nil, kO, &eG3Qd)
+var sRmeh = s(&iRmeh, nil, nil, kO, &eRmeh)
+var s371o = s(&i371o, nil, nil, kO, &e371o)
+var swxcZ = s(&iwxcZ, nil, nil, kO, &ewxcZ)
+var sNMTw = s(&iNMTw, nil, nil, kO, &eNMTw)
+var scvjy = s(&icvjy, nil, nil, kO, &ecvjy)
+var sBa4i = s(&iBa4i, nil, nil, kO, &eBa4i)
+var sy2Cl = s(&iy2Cl, nil, nil, kO, &ey2Cl)
+var skXYY = s(&ikXYY, nil, nil, kO, &ekXYY)
+var sPHMn = s(&iPHMn, nil, nil, kO, &ePHMn)
+var sS8kT = s(&iS8kT, nil, nil, kO, &eS8kT)
+var sVtfm = s(&iVtfm, nil, nil, kO, &eVtfm)
+var sTUME = s(&iTUME, nil, nil, kO, &eTUME)
+var sn7Qa = s(&in7Qa, nil, nil, kO, &en7Qa)
+var sNDrM = s(&iNDrM, nil, nil, kO, &eNDrM)
+var sI4rJ = s(&iI4rJ, nil, nil, kO, &eI4rJ)
+var sueC9 = s(&iueC9, nil, nil, kV, &eueC9)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var sxSnA = f("Message", &i9iqi, nil, nil, ks, &exSnA)
+var sEUtv = f("RequestId", &iq0Uy, nil, nil, ks, &eEUtv)
+var sSATV = f("Reason", &iL5m1, &mL5m1, nil, ke, &eSATV)
+var sL5m1 = s(&iL5m1, &mL5m1, nil, ke, &eL5m1)
+var s58v9 = f("KMS_ACCESS_DENIED", &pUnit, nil, nil, kT, &e58v9)
+var sghYo = s(&ighYo, &mghYo, nil, kT, &eghYo)
+var s5eZD = f("StreetAddress", &i4Gfb, nil, &t2, ks, &e5eZD)
+var sLyn8 = f("Locality", &i4Gfb, nil, &t2, ks, &eLyn8)
+var s2VeD = f("Region", &i4Gfb, nil, &t2, ks, &e2VeD)
+var shim8 = f("PostalCode", &i4Gfb, nil, &t2, ks, &ehim8)
+var sBqtt = f("Country", &i4Gfb, nil, &t2, ks, &eBqtt)
+var siyAu = f("Formatted", &i4Gfb, nil, &t2, ks, &eiyAu)
+var sEldI = f("Type", &i4Gfb, nil, &t2, ks, &eEldI)
+var sSyGH = f("Primary", &i0Rrf, nil, nil, kz, &eSyGH)
+var s0sCE = s(&i0sCE, &m0sCE, nil, kL, &e0sCE)
+var stRDW = f("member", &ighYo, &mghYo, nil, kT, &etRDW)
+var sIYDW = s(&iIYDW, &mIYDW, nil, kU, &eIYDW)
+var swjd0 = f("ExternalId", &ieZB7, &meZB7, nil, kT, &ewjd0)
+var snoeh = f("UniqueAttribute", &i11hK, &m11hK, nil, kT, &enoeh)
+var sJ2Cq = s(&iJ2Cq, &mJ2Cq, nil, kT, &eJ2Cq)
+var s2eyP = f("AttributePath", &iR8NF, nil, nil, ks, &e2eyP)
+var sANPf = f("AttributeValue", &ie00n, nil, nil, kd, &eANPf)
+var sJw8p = s(&iJw8p, &mJw8p, nil, kL, &eJw8p)
+var sjv7q = f("member", &iJ2Cq, &mJ2Cq, nil, kT, &ejv7q)
+var sR8NF = s(&iR8NF, nil, nil, ks, &eR8NF)
+var se00n = s(&ie00n, nil, nil, kd, &ee00n)
+var s0Rrf = s(&i0Rrf, nil, nil, kz, &e0Rrf)
+var srXRE = s(&irXRE, &mrXRE, &t3, kT, &erXRE)
+var sNc7w = f("Message", &i9iqi, nil, nil, ks, &eNc7w)
+var sKcq4 = f("RequestId", &iq0Uy, nil, nil, ks, &eKcq4)
+var sQodh = f("Reason", &ie7bz, &me7bz, nil, ke, &eQodh)
+var se7bz = s(&ie7bz, &me7bz, nil, ke, &ee7bz)
+var sDSSx = f("UNIQUENESS_CONSTRAINT_VIOLATION", &pUnit, nil, nil, kT, &eDSSx)
+var sJV2X = f("CONCURRENT_MODIFICATION", &pUnit, nil, nil, kT, &eJV2X)
+var srPZ3 = s(&irPZ3, nil, nil, kt, &erPZ3)
+var smTEM = s(&imTEM, &mmTEM, nil, kT, &emTEM)
+var sGmpX = f("Value", &i4Gfb, nil, &t2, ks, &eGmpX)
+var sNx8M = f("Type", &i4Gfb, nil, &t2, ks, &eNx8M)
+var sVwT6 = f("Primary", &i0Rrf, nil, nil, kz, &eVwT6)
+var sJlC2 = s(&iJlC2, &mJlC2, nil, kL, &eJlC2)
+var s4TuU = f("member", &imTEM, &mmTEM, nil, kT, &e4TuU)
+var s9iqi = s(&i9iqi, nil, nil, ks, &e9iqi)
+var sAGzE = s(&iAGzE, nil, nil, ks, &eAGzE)
+var sKeaZ = s(&iKeaZ, &mKeaZ, nil, kL, &eKeaZ)
+var sHMtm = f("member", &iAGzE, nil, nil, ks, &eHMtm)
+var sT6Kk = s(&iT6Kk, &mT6Kk, nil, kM, &eT6Kk)
+var s0skW = f("key", &iAGzE, nil, nil, ks, &e0skW)
+var sTsq7 = f("value", &ie00n, nil, nil, kd, &eTsq7)
+var seZB7 = s(&ieZB7, &meZB7, nil, kT, &eeZB7)
+var sLsr9 = f("Issuer", &iPjyG, nil, &t2, ks, &eLsr9)
+var s0c9g = f("Id", &iXBke, nil, &t2, ks, &e0c9g)
+var sXBke = s(&iXBke, nil, &t4, ks, &eXBke)
+var sPjyG = s(&iPjyG, nil, &t4, ks, &ePjyG)
+var sXHSC = s(&iXHSC, &mXHSC, nil, kL, &eXHSC)
+var sHLee = f("member", &ieZB7, &meZB7, nil, kT, &eHLee)
+var sq2Rq = s(&iq2Rq, &mq2Rq, nil, kT, &eq2Rq)
+var s14vI = f("AttributePath", &iR8NF, nil, nil, ks, &e14vI)
+var sTSFg = f("AttributeValue", &i4Gfb, nil, &t2, ks, &eTSFg)
+var s0Bz0 = s(&i0Bz0, &m0Bz0, nil, kL, &e0Bz0)
+var sCgzy = f("member", &iq2Rq, &mq2Rq, nil, kT, &eCgzy)
+var sNoon = s(&iNoon, &mNoon, nil, kT, &eNoon)
+var swggl = f("IdentityStoreId", &ikdoH, nil, nil, ks, &ewggl)
+var slepb = f("GroupId", &ieUog, nil, nil, ks, &elepb)
+var sOfQM = f("GroupArn", &iL3Ec, nil, nil, ks, &eOfQM)
+var sYAes = f("Revision", &iWklw, nil, nil, ks, &eYAes)
+var sQNvK = f("DisplayName", &it1dg, nil, &t2, ks, &eQNvK)
+var sPpDX = f("ExternalIds", &iXHSC, &mXHSC, nil, kL, &ePpDX)
+var sBPyj = f("Description", &i4Gfb, nil, &t2, ks, &eBPyj)
+var sgWxz = f("CreatedAt", &irPZ3, nil, nil, kt, &egWxz)
+var scsRx = f("UpdatedAt", &irPZ3, nil, nil, kt, &ecsRx)
+var sPeVP = f("CreatedBy", &iJAOs, nil, nil, ks, &ePeVP)
+var skZht = f("UpdatedBy", &iJAOs, nil, nil, ks, &ekZht)
+var st1dg = s(&it1dg, nil, &t4, ks, &et1dg)
+var skkhh = s(&ikkhh, &mkkhh, nil, kL, &ekkhh)
+var sKoYz = f("member", &ieUog, nil, nil, ks, &eKoYz)
+var sLZht = s(&iLZht, &mLZht, nil, kT, &eLZht)
+var s9sf5 = f("IdentityStoreId", &ikdoH, nil, nil, ks, &e9sf5)
+var suFSQ = f("MembershipId", &ieUog, nil, nil, ks, &euFSQ)
+var sP2ig = f("MembershipArn", &iL3Ec, nil, nil, ks, &eP2ig)
+var sXtPy = f("GroupId", &ieUog, nil, nil, ks, &eXtPy)
+var sPHHO = f("MemberId", &iCKP2, &mCKP2, nil, kU, &ePHHO)
+var sk0oW = f("CreatedAt", &irPZ3, nil, nil, kt, &ek0oW)
+var s0ys4 = f("UpdatedAt", &irPZ3, nil, nil, kt, &e0ys4)
+var sY84r = f("CreatedBy", &iJAOs, nil, nil, ks, &eY84r)
+var sQgO4 = f("UpdatedBy", &iJAOs, nil, nil, ks, &eQgO4)
+var sMay2 = s(&iMay2, &mMay2, nil, kT, &eMay2)
+var sK7AY = f("GroupId", &ieUog, nil, nil, ks, &eK7AY)
+var srjWy = f("MemberId", &iCKP2, &mCKP2, nil, kU, &erjWy)
+var sg4tD = f("MembershipExists", &i0Rrf, nil, nil, kz, &eg4tD)
+var sEglg = s(&iEglg, &mEglg, nil, kL, &eEglg)
+var slVGi = f("member", &iMay2, &mMay2, nil, kT, &elVGi)
+var svEAz = s(&ivEAz, &mvEAz, nil, kL, &evEAz)
+var sh3mC = f("member", &iLZht, &mLZht, nil, kT, &eh3mC)
+var sAnFy = s(&iAnFy, &mAnFy, nil, kL, &eAnFy)
+var syUGr = f("member", &iNoon, &mNoon, nil, kT, &eyUGr)
+var sGwRW = s(&iGwRW, &mGwRW, nil, kT, &eGwRW)
+var sgip0 = f("IdentityStoreId", &ikdoH, nil, nil, ks, &egip0)
+var s2haM = f("IdentityStoreArn", &iyHQy, nil, nil, ks, &e2haM)
+var syHQy = s(&iyHQy, nil, nil, ks, &eyHQy)
+var skdoH = s(&ikdoH, nil, nil, ks, &ekdoH)
+var swRLW = s(&iwRLW, &mwRLW, nil, kL, &ewRLW)
+var sTeMC = f("member", &iGwRW, &mGwRW, nil, kT, &eTeMC)
+var sw1MU = s(&iw1MU, &mw1MU, &t5, kT, &ew1MU)
+var svx6u = f("Message", &i9iqi, nil, nil, ks, &evx6u)
+var sOfCY = f("RequestId", &iq0Uy, nil, nil, ks, &eOfCY)
+var s0cRp = f("RetryAfterSeconds", &iidPf, nil, &t6, ki, &e0cRp)
+var saOl1 = s(&iaOl1, &maOl1, nil, kL, &eaOl1)
+var sbr1T = f("member", &iHDL6, nil, nil, ks, &ebr1T)
+var sHDL6 = s(&iHDL6, nil, nil, ks, &eHDL6)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sCKP2 = s(&iCKP2, &mCKP2, nil, kU, &eCKP2)
+var sSJN2 = f("UserId", &ieUog, nil, nil, ks, &eSJN2)
+var s6lsZ = s(&i6lsZ, &m6lsZ, nil, kT, &e6lsZ)
+var sia6Z = f("Formatted", &i4Gfb, nil, &t2, ks, &eia6Z)
+var solcl = f("FamilyName", &i4Gfb, nil, &t2, ks, &eolcl)
+var sGXvE = f("GivenName", &i4Gfb, nil, &t2, ks, &eGXvE)
+var stBWs = f("MiddleName", &i4Gfb, nil, &t2, ks, &etBWs)
+var su3TP = f("HonorificPrefix", &i4Gfb, nil, &t2, ks, &eu3TP)
+var sG9m0 = f("HonorificSuffix", &i4Gfb, nil, &t2, ks, &eG9m0)
+var sEyg1 = s(&iEyg1, &mEyg1, nil, kT, &eEyg1)
+var soEFM = f("VpceAccessRequired", &i0Rrf, nil, nil, kz, &eoEFM)
+var sbL4J = f("ApiRestrictSourceVpcs", &iycqc, &mycqc, nil, kL, &ebL4J)
+var smkJ8 = f("ApiAllowSourceIps", &iaOl1, &maOl1, nil, kL, &emkJ8)
+var sqcog = f("ScimAllowSourceIps", &iaOl1, &maOl1, nil, kL, &eqcog)
+var sR20L = s(&iR20L, &mR20L, nil, kT, &eR20L)
+var siId0 = f("VpceAccessRequired", &i0Rrf, nil, nil, kz, &eiId0)
+var spnPb = f("ApiRestrictSourceVpcs", &iycqc, &mycqc, nil, kL, &epnPb)
+var sSpUN = f("ApiAllowSourceIps", &iaOl1, &maOl1, nil, kL, &eSpUN)
+var sCx86 = f("ScimAllowSourceIps", &iaOl1, &maOl1, nil, kL, &eCx86)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sW119 = s(&iW119, &mW119, nil, kT, &eW119)
+var spPDG = f("Value", &i4Gfb, nil, &t2, ks, &epPDG)
+var sbyaI = f("Type", &i4Gfb, nil, &t2, ks, &ebyaI)
+var sZohx = f("Primary", &i0Rrf, nil, nil, kz, &eZohx)
+var sGKjq = s(&iGKjq, &mGKjq, nil, kL, &eGKjq)
+var sv1S7 = f("member", &iW119, &mW119, nil, kT, &ev1S7)
+var sGWXv = s(&iGWXv, &mGWXv, nil, kT, &eGWXv)
+var seFuG = f("Value", &i4Gfb, nil, &t2, ks, &eeFuG)
+var se7Bj = f("Type", &i4Gfb, nil, &t2, ks, &ee7Bj)
+var sb1BS = f("Display", &i4Gfb, nil, &t2, ks, &eb1BS)
+var smNMn = f("Primary", &i0Rrf, nil, nil, kz, &emNMn)
+var sfNHd = s(&ifNHd, &mfNHd, nil, kL, &efNHd)
+var sQdEZ = f("member", &iGWXv, &mGWXv, nil, kT, &eQdEZ)
+var sq0Uy = s(&iq0Uy, nil, nil, ks, &eq0Uy)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var seUog = s(&ieUog, nil, nil, ks, &eeUog)
+var svunP = s(&ivunP, &mvunP, &t7, kT, &evunP)
+var szgDS = f("ResourceType", &i7i0o, &m7i0o, nil, ke, &ezgDS)
+var sPVt0 = f("ResourceId", &ieUog, nil, nil, ks, &ePVt0)
+var saJTV = f("Reason", &i0P8m, &m0P8m, nil, ke, &eaJTV)
+var sYgrR = f("Message", &i9iqi, nil, nil, ks, &eYgrR)
+var sNKlu = f("RequestId", &iq0Uy, nil, nil, ks, &eNKlu)
+var s0P8m = s(&i0P8m, &m0P8m, nil, ke, &e0P8m)
+var sJRVP = f("KMS_KEY_NOT_FOUND", &pUnit, nil, nil, kT, &eJRVP)
+var sWklw = s(&iWklw, nil, nil, ks, &eWklw)
+var s7i0o = s(&i7i0o, &m7i0o, nil, ke, &e7i0o)
+var sL5gl = f("GROUP", &pUnit, nil, nil, kT, &eL5gl)
+var s9Jux = f("USER", &pUnit, nil, nil, kT, &e9Jux)
+var sSbw0 = f("IDENTITY_STORE", &pUnit, nil, nil, kT, &eSbw0)
+var s7hFh = f("GROUP_MEMBERSHIP", &pUnit, nil, nil, kT, &e7hFh)
+var sDcih = f("RESOURCE_POLICY", &pUnit, nil, nil, kT, &eDcih)
+var sidPf = s(&iidPf, nil, nil, ki, &eidPf)
+var scrw3 = s(&icrw3, &mcrw3, nil, kT, &ecrw3)
+var syItL = f("Value", &i4Gfb, nil, &t2, ks, &eyItL)
+var sx9t1 = f("Type", &i4Gfb, nil, &t2, ks, &ex9t1)
+var sgloT = f("Primary", &i0Rrf, nil, nil, kz, &egloT)
+var sDnbX = s(&iDnbX, &mDnbX, nil, kL, &eDnbX)
+var sGc9P = f("member", &icrw3, &mcrw3, nil, kT, &eGc9P)
+var s4Gfb = s(&i4Gfb, nil, &t4, ks, &e4Gfb)
+var s0a0b = s(&i0a0b, &m0a0b, &t8, kT, &e0a0b)
+var sCqnO = f("Message", &i9iqi, nil, nil, ks, &eCqnO)
+var sZTd2 = f("RequestId", &iq0Uy, nil, nil, ks, &eZTd2)
+var sJAOs = s(&iJAOs, nil, nil, ks, &eJAOs)
+var sOkKV = s(&iOkKV, &mOkKV, &t9, kT, &eOkKV)
+var smGb8 = f("Message", &i9iqi, nil, nil, ks, &emGb8)
+var s5khJ = f("RequestId", &iq0Uy, nil, nil, ks, &e5khJ)
+var sYM1G = f("RetryAfterSeconds", &iidPf, nil, &t6, ki, &eYM1G)
+var sU3aL = f("Reason", &i49FW, &m49FW, nil, ke, &eU3aL)
+var s49FW = s(&i49FW, &m49FW, nil, ke, &e49FW)
+var szmGY = f("KMS_THROTTLING", &pUnit, nil, nil, kT, &ezmGY)
+var s11hK = s(&i11hK, &m11hK, nil, kT, &e11hK)
+var sSvSK = f("AttributePath", &iR8NF, nil, nil, ks, &eSvSK)
+var sjIUE = f("AttributeValue", &ie00n, nil, nil, kd, &ejIUE)
+var sv4Z4 = s(&iv4Z4, &mv4Z4, nil, kT, &ev4Z4)
+var sfzqV = f("IdentityStoreId", &ikdoH, nil, nil, ks, &efzqV)
+var syxQ3 = f("UserId", &ieUog, nil, nil, ks, &eyxQ3)
+var s40Cl = f("UserArn", &iL3Ec, nil, nil, ks, &e40Cl)
+var srwR8 = f("Revision", &iWklw, nil, nil, ks, &erwR8)
+var sPGM9 = f("UserName", &ic8tB, nil, &t2, ks, &ePGM9)
+var s7hZ3 = f("ExternalIds", &iXHSC, &mXHSC, nil, kL, &e7hZ3)
+var sfGB1 = f("Name", &i6lsZ, &m6lsZ, nil, kT, &efGB1)
+var sMzWI = f("DisplayName", &i4Gfb, nil, &t2, ks, &eMzWI)
+var sRWZ2 = f("NickName", &i4Gfb, nil, &t2, ks, &eRWZ2)
+var sj8DP = f("ProfileUrl", &i4Gfb, nil, &t2, ks, &ej8DP)
+var siqfC = f("Emails", &iJlC2, &mJlC2, nil, kL, &eiqfC)
+var sIQas = f("Addresses", &i0sCE, &m0sCE, nil, kL, &eIQas)
+var sMaVz = f("PhoneNumbers", &iGKjq, &mGKjq, nil, kL, &eMaVz)
+var sopiB = f("UserType", &i4Gfb, nil, &t2, ks, &eopiB)
+var sHmRl = f("Title", &i4Gfb, nil, &t2, ks, &eHmRl)
+var s8BX4 = f("PreferredLanguage", &i4Gfb, nil, &t2, ks, &e8BX4)
+var s0H7X = f("Locale", &i4Gfb, nil, &t2, ks, &e0H7X)
+var sfCR5 = f("Timezone", &i4Gfb, nil, &t2, ks, &efCR5)
+var sKoAB = f("UserStatus", &ipa6T, &mpa6T, nil, ke, &eKoAB)
+var sR2Nb = f("Photos", &ifNHd, &mfNHd, nil, kL, &eR2Nb)
+var sSY0b = f("Website", &i4Gfb, nil, &t2, ks, &eSY0b)
+var sRtIm = f("Birthdate", &i4Gfb, nil, &t2, ks, &eRtIm)
+var sgEZF = f("Roles", &iDnbX, &mDnbX, nil, kL, &egEZF)
+var sOglp = f("CreatedAt", &irPZ3, nil, nil, kt, &eOglp)
+var s0F08 = f("CreatedBy", &iJAOs, nil, nil, ks, &e0F08)
+var s20az = f("UpdatedAt", &irPZ3, nil, nil, kt, &e20az)
+var sKyOA = f("UpdatedBy", &iJAOs, nil, nil, ks, &eKyOA)
+var sSXZP = f("Extensions", &iT6Kk, &mT6Kk, nil, kM, &eSXZP)
+var sc8tB = s(&ic8tB, nil, &t4, ks, &ec8tB)
+var sTjwB = s(&iTjwB, &mTjwB, nil, kL, &eTjwB)
+var seCTZ = f("member", &iv4Z4, &mv4Z4, nil, kT, &eeCTZ)
+var spa6T = s(&ipa6T, &mpa6T, nil, ke, &epa6T)
+var sCDqM = f("ENABLED", &pUnit, nil, nil, kT, &eCDqM)
+var sLhds = f("DISABLED", &pUnit, nil, nil, kT, &eLhds)
+var sOfYK = s(&iOfYK, &mOfYK, &t10, kT, &eOfYK)
+var sd9Ix = f("Message", &i9iqi, nil, nil, ks, &ed9Ix)
+var sPhYx = f("RequestId", &iq0Uy, nil, nil, ks, &ePhYx)
+var sD5fK = f("Reason", &iKUWJ, &mKUWJ, nil, ke, &eD5fK)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var skhCz = f("KMS_INVALID_ARN", &pUnit, nil, nil, kT, &ekhCz)
+var sQaOF = f("KMS_INVALID_KEY_USAGE", &pUnit, nil, nil, kT, &eQaOF)
+var slvEz = f("KMS_INVALID_STATE", &pUnit, nil, nil, kT, &elvEz)
+var sUNA1 = f("KMS_DISABLED", &pUnit, nil, nil, kT, &eUNA1)
+var sVmN3 = s(&iVmN3, nil, nil, ks, &eVmN3)
+var sycqc = s(&iycqc, &mycqc, nil, kL, &eycqc)
+var sEU1N = f("member", &iVmN3, nil, nil, ks, &eEU1N)
+var srbql = s(&irbql, &mrbql, nil, kT, &erbql)
+var syu8I = f("IdentityStoreId", &ikdoH, nil, nil, ks, &eyu8I)
+var sPVZn = f("DisplayName", &it1dg, nil, &t2, ks, &ePVZn)
+var swfsO = f("Description", &i4Gfb, nil, &t2, ks, &ewfsO)
+var sB2aH = s(&iB2aH, &mB2aH, nil, kT, &eB2aH)
+var s01Oa = f("IdentityStoreId", &ikdoH, nil, nil, ks, &e01Oa)
+var soiOd = f("GroupId", &ieUog, nil, nil, ks, &eoiOd)
+var s2blR = f("MemberId", &iCKP2, &mCKP2, nil, kU, &e2blR)
+var sYB7T = s(&iYB7T, &mYB7T, nil, kT, &eYB7T)
+var s86xG = f("IdentityStoreId", &ikdoH, nil, nil, ks, &e86xG)
+var s0TWQ = f("MembershipId", &ieUog, nil, nil, ks, &e0TWQ)
+var sf3wx = f("MembershipArn", &iL3Ec, nil, nil, ks, &ef3wx)
+var sAymr = s(&iAymr, &mAymr, nil, kT, &eAymr)
+var sMbs9 = f("IdentityStoreId", &ikdoH, nil, nil, ks, &eMbs9)
+var sXrYZ = f("GroupId", &ieUog, nil, nil, ks, &eXrYZ)
+var sB5dG = f("GroupArn", &iL3Ec, nil, nil, ks, &eB5dG)
+var smSEk = f("Revision", &iWklw, nil, nil, ks, &emSEk)
+var s76RU = s(&i76RU, &m76RU, nil, kT, &e76RU)
+var stEml = f("IdentityStoreId", &ikdoH, nil, nil, ks, &etEml)
+var sHkbW = f("UserName", &ic8tB, nil, &t2, ks, &eHkbW)
+var sDvBV = f("Name", &i6lsZ, &m6lsZ, nil, kT, &eDvBV)
+var sg5Kj = f("DisplayName", &i4Gfb, nil, &t2, ks, &eg5Kj)
+var slX4k = f("NickName", &i4Gfb, nil, &t2, ks, &elX4k)
+var sm7iB = f("ProfileUrl", &i4Gfb, nil, &t2, ks, &em7iB)
+var sbvmC = f("Emails", &iJlC2, &mJlC2, nil, kL, &ebvmC)
+var si7wD = f("Addresses", &i0sCE, &m0sCE, nil, kL, &ei7wD)
+var shzq8 = f("PhoneNumbers", &iGKjq, &mGKjq, nil, kL, &ehzq8)
+var sKC35 = f("UserType", &i4Gfb, nil, &t2, ks, &eKC35)
+var st6Y9 = f("Title", &i4Gfb, nil, &t2, ks, &et6Y9)
+var sSBkm = f("PreferredLanguage", &i4Gfb, nil, &t2, ks, &eSBkm)
+var sCIhq = f("Locale", &i4Gfb, nil, &t2, ks, &eCIhq)
+var sAbwE = f("Timezone", &i4Gfb, nil, &t2, ks, &eAbwE)
+var seHiu = f("Photos", &ifNHd, &mfNHd, nil, kL, &eeHiu)
+var s4RBr = f("Website", &i4Gfb, nil, &t2, ks, &e4RBr)
+var s1SYo = f("Birthdate", &i4Gfb, nil, &t2, ks, &e1SYo)
+var s8fHC = f("Roles", &iDnbX, &mDnbX, nil, kL, &e8fHC)
+var sPzEP = f("Extensions", &iT6Kk, &mT6Kk, nil, kM, &ePzEP)
+var sxypG = s(&ixypG, &mxypG, nil, kT, &exypG)
+var seH8a = f("IdentityStoreId", &ikdoH, nil, nil, ks, &eeH8a)
+var s36it = f("UserId", &ieUog, nil, nil, ks, &e36it)
+var s83bR = f("UserArn", &iL3Ec, nil, nil, ks, &e83bR)
+var s1xUp = f("Revision", &iWklw, nil, nil, ks, &e1xUp)
+var s2WgV = s(&i2WgV, &m2WgV, nil, kT, &e2WgV)
+var sXClq = f("IdentityStoreId", &ikdoH, nil, nil, ks, &eXClq)
+var sNgPh = f("GroupId", &ieUog, nil, nil, ks, &eNgPh)
+var sqIHu = f("Revision", &iWklw, nil, nil, ks, &eqIHu)
+var sX8E5 = s(&iX8E5, &mX8E5, nil, kT, &eX8E5)
+var sSF6L = f("IdentityStoreId", &ikdoH, nil, nil, ks, &eSF6L)
+var sqCN9 = f("MembershipId", &ieUog, nil, nil, ks, &eqCN9)
+var sqSOb = s(&iqSOb, nil, nil, kT, &eqSOb)
+var szyMM = s(&izyMM, nil, nil, kT, &ezyMM)
+var sVr6d = s(&iVr6d, &mVr6d, nil, kT, &eVr6d)
+var ssJJK = f("IdentityStoreId", &ikdoH, nil, nil, ks, &esJJK)
+var soYvL = f("UserId", &ieUog, nil, nil, ks, &eoYvL)
+var sik14 = f("Revision", &iWklw, nil, nil, ks, &eik14)
+var sA8bG = s(&iA8bG, nil, nil, kT, &eA8bG)
+var sHQ9N = s(&iHQ9N, &mHQ9N, nil, kT, &eHQ9N)
+var solQF = f("IdentityStoreId", &ikdoH, nil, nil, ks, &eolQF)
+var s9Aq6 = f("GroupId", &ieUog, nil, nil, ks, &e9Aq6)
+var sGh0C = s(&iGh0C, &mGh0C, nil, kT, &eGh0C)
+var swrCe = f("IdentityStoreId", &ikdoH, nil, nil, ks, &ewrCe)
+var sEuF8 = f("MembershipId", &ieUog, nil, nil, ks, &eEuF8)
+var sreF6 = s(&ireF6, &mreF6, nil, kT, &ereF6)
+var sQqti = f("IdentityStoreId", &ikdoH, nil, nil, ks, &eQqti)
+var sUbyr = f("MembershipId", &ieUog, nil, nil, ks, &eUbyr)
+var sA4ym = f("MembershipArn", &iL3Ec, nil, nil, ks, &eA4ym)
+var sqzk7 = f("GroupId", &ieUog, nil, nil, ks, &eqzk7)
+var sKfmi = f("MemberId", &iCKP2, &mCKP2, nil, kU, &eKfmi)
+var s342g = f("CreatedAt", &irPZ3, nil, nil, kt, &e342g)
+var sJRAY = f("UpdatedAt", &irPZ3, nil, nil, kt, &eJRAY)
+var sxKFa = f("CreatedBy", &iJAOs, nil, nil, ks, &exKFa)
+var sF0qM = f("UpdatedBy", &iJAOs, nil, nil, ks, &eF0qM)
+var sHZQW = s(&iHZQW, &mHZQW, nil, kT, &eHZQW)
+var sODFM = f("IdentityStoreId", &ikdoH, nil, nil, ks, &eODFM)
+var sDxpE = f("GroupId", &ieUog, nil, nil, ks, &eDxpE)
+var sNKUu = f("GroupArn", &iL3Ec, nil, nil, ks, &eNKUu)
+var s5wn3 = f("Revision", &iWklw, nil, nil, ks, &e5wn3)
+var scJTi = f("DisplayName", &it1dg, nil, &t2, ks, &ecJTi)
+var sVBrq = f("ExternalIds", &iXHSC, &mXHSC, nil, kL, &eVBrq)
+var s7R82 = f("Description", &i4Gfb, nil, &t2, ks, &e7R82)
+var s1CzM = f("CreatedAt", &irPZ3, nil, nil, kt, &e1CzM)
+var s0RO9 = f("UpdatedAt", &irPZ3, nil, nil, kt, &e0RO9)
+var sD2mi = f("CreatedBy", &iJAOs, nil, nil, ks, &eD2mi)
+var sAK7Z = f("UpdatedBy", &iJAOs, nil, nil, ks, &eAK7Z)
+var s0MAn = s(&i0MAn, &m0MAn, nil, kT, &e0MAn)
+var sIhaA = f("IdentityStoreId", &ikdoH, nil, nil, ks, &eIhaA)
+var sp2vq = s(&ip2vq, &mp2vq, nil, kT, &ep2vq)
+var sDwaY = f("IdentityStoreId", &ikdoH, nil, nil, ks, &eDwaY)
+var sUiWE = f("IdentityStoreArn", &iyHQy, nil, nil, ks, &eUiWE)
+var s5X60 = f("NetworkConfiguration", &iR20L, &mR20L, nil, kT, &e5X60)
+var sfXMS = s(&ifXMS, &mfXMS, nil, kT, &efXMS)
+var sOjaa = f("IdentityStoreId", &ikdoH, nil, nil, ks, &eOjaa)
+var sLsv5 = f("UserId", &ieUog, nil, nil, ks, &eLsv5)
+var sZGlB = f("Extensions", &iKeaZ, &mKeaZ, nil, kL, &eZGlB)
+var sSh2r = s(&iSh2r, &mSh2r, nil, kT, &eSh2r)
+var sxA6W = f("IdentityStoreId", &ikdoH, nil, nil, ks, &exA6W)
+var sHFH8 = f("UserId", &ieUog, nil, nil, ks, &eHFH8)
+var suWPu = f("UserArn", &iL3Ec, nil, nil, ks, &euWPu)
+var ssh0U = f("Revision", &iWklw, nil, nil, ks, &esh0U)
+var sdmRl = f("UserName", &ic8tB, nil, &t2, ks, &edmRl)
+var sw0bB = f("ExternalIds", &iXHSC, &mXHSC, nil, kL, &ew0bB)
+var sbqWG = f("Name", &i6lsZ, &m6lsZ, nil, kT, &ebqWG)
+var sZ75d = f("DisplayName", &i4Gfb, nil, &t2, ks, &eZ75d)
+var s4qFe = f("NickName", &i4Gfb, nil, &t2, ks, &e4qFe)
+var ssuGT = f("ProfileUrl", &i4Gfb, nil, &t2, ks, &esuGT)
+var sd5Zr = f("Emails", &iJlC2, &mJlC2, nil, kL, &ed5Zr)
+var s9zDA = f("Addresses", &i0sCE, &m0sCE, nil, kL, &e9zDA)
+var seHU4 = f("PhoneNumbers", &iGKjq, &mGKjq, nil, kL, &eeHU4)
+var sfunN = f("UserType", &i4Gfb, nil, &t2, ks, &efunN)
+var sjTjG = f("Title", &i4Gfb, nil, &t2, ks, &ejTjG)
+var sUxmc = f("PreferredLanguage", &i4Gfb, nil, &t2, ks, &eUxmc)
+var s9rqo = f("Locale", &i4Gfb, nil, &t2, ks, &e9rqo)
+var swPnz = f("Timezone", &i4Gfb, nil, &t2, ks, &ewPnz)
+var svSJZ = f("UserStatus", &ipa6T, &mpa6T, nil, ke, &evSJZ)
+var sduuF = f("Photos", &ifNHd, &mfNHd, nil, kL, &eduuF)
+var sPUHL = f("Website", &i4Gfb, nil, &t2, ks, &ePUHL)
+var spyuT = f("Birthdate", &i4Gfb, nil, &t2, ks, &epyuT)
+var sfuEV = f("Roles", &iDnbX, &mDnbX, nil, kL, &efuEV)
+var sb9YO = f("CreatedAt", &irPZ3, nil, nil, kt, &eb9YO)
+var s28ek = f("CreatedBy", &iJAOs, nil, nil, ks, &e28ek)
+var snXWl = f("UpdatedAt", &irPZ3, nil, nil, kt, &enXWl)
+var s2PCM = f("UpdatedBy", &iJAOs, nil, nil, ks, &e2PCM)
+var si3Ak = f("Extensions", &iT6Kk, &mT6Kk, nil, kM, &ei3Ak)
+var s431c = s(&i431c, &m431c, nil, kT, &e431c)
+var sNKmK = f("IdentityStoreId", &ikdoH, nil, nil, ks, &eNKmK)
+var sDN02 = f("AlternateIdentifier", &iIYDW, &mIYDW, nil, kU, &eDN02)
+var sj0T6 = s(&ij0T6, &mj0T6, nil, kT, &ej0T6)
+var sfeJ1 = f("IdentityStoreId", &ikdoH, nil, nil, ks, &efeJ1)
+var sI3IS = f("GroupId", &ieUog, nil, nil, ks, &eI3IS)
+var s9zM2 = f("GroupArn", &iL3Ec, nil, nil, ks, &e9zM2)
+var s99FA = s(&i99FA, &m99FA, nil, kT, &e99FA)
+var sZH5V = f("IdentityStoreId", &ikdoH, nil, nil, ks, &eZH5V)
+var sJhd7 = f("GroupId", &ieUog, nil, nil, ks, &eJhd7)
+var sRpec = f("MemberId", &iCKP2, &mCKP2, nil, kU, &eRpec)
+var skT7N = s(&ikT7N, &mkT7N, nil, kT, &ekT7N)
+var sNycD = f("IdentityStoreId", &ikdoH, nil, nil, ks, &eNycD)
+var sZIm3 = f("MembershipId", &ieUog, nil, nil, ks, &eZIm3)
+var s1MFE = f("MembershipArn", &iL3Ec, nil, nil, ks, &e1MFE)
+var sfCxY = s(&ifCxY, &mfCxY, nil, kT, &efCxY)
+var saSRW = f("IdentityStoreId", &ikdoH, nil, nil, ks, &eaSRW)
+var sq2ff = f("AlternateIdentifier", &iIYDW, &mIYDW, nil, kU, &eq2ff)
+var sKYsn = s(&iKYsn, &mKYsn, nil, kT, &eKYsn)
+var swEuP = f("IdentityStoreId", &ikdoH, nil, nil, ks, &ewEuP)
+var shmpw = f("UserId", &ieUog, nil, nil, ks, &ehmpw)
+var s6zF0 = f("UserArn", &iL3Ec, nil, nil, ks, &e6zF0)
+var s93PY = s(&i93PY, &m93PY, nil, kT, &e93PY)
+var sAOFI = f("IdentityStoreId", &ikdoH, nil, nil, ks, &eAOFI)
+var s9zBq = f("MemberId", &iCKP2, &mCKP2, nil, kU, &e9zBq)
+var smMRy = f("GroupIds", &ikkhh, &mkkhh, nil, kL, &emMRy)
+var sUVi7 = s(&iUVi7, &mUVi7, nil, kT, &eUVi7)
+var s9ovt = f("Results", &iEglg, &mEglg, nil, kL, &e9ovt)
+var suf0A = s(&iuf0A, &muf0A, nil, kT, &euf0A)
+var s9ZvP = f("IdentityStoreId", &ikdoH, nil, nil, ks, &e9ZvP)
+var s7G2e = f("MemberId", &iCKP2, &mCKP2, nil, kU, &e7G2e)
+var s0fms = f("MaxResults", &iXYwW, nil, nil, ki, &e0fms)
+var sNhgp = f("NextToken", &iEW8R, nil, nil, ks, &eNhgp)
+var sP8NP = s(&iP8NP, &mP8NP, nil, kT, &eP8NP)
+var swtx9 = f("GroupMemberships", &ivEAz, &mvEAz, nil, kL, &ewtx9)
+var sThfM = f("NextToken", &iEW8R, nil, nil, ks, &eThfM)
+var sbJCw = s(&ibJCw, &mbJCw, nil, kT, &ebJCw)
+var sFpGV = f("IdentityStoreId", &ikdoH, nil, nil, ks, &eFpGV)
+var s82es = f("GroupId", &ieUog, nil, nil, ks, &e82es)
+var sofCL = f("MaxResults", &iXYwW, nil, nil, ki, &eofCL)
+var skrXo = f("NextToken", &iEW8R, nil, nil, ks, &ekrXo)
+var sgGSz = s(&igGSz, &mgGSz, nil, kT, &egGSz)
+var siBZ0 = f("GroupMemberships", &ivEAz, &mvEAz, nil, kL, &eiBZ0)
+var sxs98 = f("NextToken", &iEW8R, nil, nil, ks, &exs98)
+var slRfA = s(&ilRfA, &mlRfA, nil, kT, &elRfA)
+var sQ7s3 = f("IdentityStoreId", &ikdoH, nil, nil, ks, &eQ7s3)
+var sOPuV = f("MaxResults", &iXYwW, nil, nil, ki, &eOPuV)
+var s7lZ6 = f("NextToken", &iEW8R, nil, nil, ks, &e7lZ6)
+var sqPpa = f("Filters", &i0Bz0, &m0Bz0, nil, kL, &eqPpa)
+var sER2J = s(&iER2J, &mER2J, nil, kT, &eER2J)
+var stXVM = f("Groups", &iAnFy, &mAnFy, nil, kL, &etXVM)
+var snPxO = f("NextToken", &iEW8R, nil, nil, ks, &enPxO)
+var sv5zr = s(&iv5zr, &mv5zr, nil, kT, &ev5zr)
+var sdYCd = f("MaxResults", &iXYwW, nil, nil, ki, &edYCd)
+var syH6R = f("NextToken", &iEW8R, nil, nil, ks, &eyH6R)
+var sNuCw = s(&iNuCw, &mNuCw, nil, kT, &eNuCw)
+var s4aWa = f("IdentityStores", &iwRLW, &mwRLW, nil, kL, &e4aWa)
+var s5p0k = f("NextToken", &iEW8R, nil, nil, ks, &e5p0k)
+var sSB9s = s(&iSB9s, &mSB9s, nil, kT, &eSB9s)
+var sUs36 = f("IdentityStoreId", &ikdoH, nil, nil, ks, &eUs36)
+var s5UES = f("Extensions", &iKeaZ, &mKeaZ, nil, kL, &e5UES)
+var sCXLK = f("MaxResults", &iXYwW, nil, nil, ki, &eCXLK)
+var sajtk = f("NextToken", &iEW8R, nil, nil, ks, &eajtk)
+var stqoS = f("Filters", &i0Bz0, &m0Bz0, nil, kL, &etqoS)
+var s8GFG = s(&i8GFG, &m8GFG, nil, kT, &e8GFG)
+var sXsaM = f("Users", &iTjwB, &mTjwB, nil, kL, &eXsaM)
+var sf8JU = f("NextToken", &iEW8R, nil, nil, ks, &ef8JU)
+var spjV1 = s(&ipjV1, &mpjV1, nil, kT, &epjV1)
+var sJJI7 = f("IdentityStoreId", &ikdoH, nil, nil, ks, &eJJI7)
+var shaY1 = f("GroupId", &ieUog, nil, nil, ks, &ehaY1)
+var s2HLt = f("Operations", &iJw8p, &mJw8p, nil, kL, &e2HLt)
+var s0RJi = f("Revision", &iWklw, nil, nil, ks, &e0RJi)
+var sgBYo = s(&igBYo, &mgBYo, nil, kT, &egBYo)
+var sxGqX = f("IdentityStoreId", &ikdoH, nil, nil, ks, &exGqX)
+var s8ra2 = f("GroupId", &ieUog, nil, nil, ks, &e8ra2)
+var sAXKP = f("GroupArn", &iL3Ec, nil, nil, ks, &eAXKP)
+var sBaxF = f("Revision", &iWklw, nil, nil, ks, &eBaxF)
+var sXj0g = s(&iXj0g, &mXj0g, nil, kT, &eXj0g)
+var sUpw7 = f("IdentityStoreId", &ikdoH, nil, nil, ks, &eUpw7)
+var sv0N2 = f("NetworkConfiguration", &iEyg1, &mEyg1, nil, kT, &ev0N2)
+var sNgAS = s(&iNgAS, &mNgAS, nil, kT, &eNgAS)
+var s2slS = f("IdentityStoreId", &ikdoH, nil, nil, ks, &e2slS)
+var sMxSW = f("IdentityStoreArn", &iyHQy, nil, nil, ks, &eMxSW)
+var s5WOX = s(&i5WOX, &m5WOX, nil, kT, &e5WOX)
+var sB4Ws = f("IdentityStoreId", &ikdoH, nil, nil, ks, &eB4Ws)
+var s2qfY = f("UserId", &ieUog, nil, nil, ks, &e2qfY)
+var sLbue = f("Operations", &iJw8p, &mJw8p, nil, kL, &eLbue)
+var shrjI = f("Revision", &iWklw, nil, nil, ks, &ehrjI)
+var sfKX3 = s(&ifKX3, &mfKX3, nil, kT, &efKX3)
+var sPGhn = f("IdentityStoreId", &ikdoH, nil, nil, ks, &ePGhn)
+var sO8WG = f("UserId", &ieUog, nil, nil, ks, &eO8WG)
+var sDk9A = f("UserArn", &iL3Ec, nil, nil, ks, &eDk9A)
+var svvhL = f("Revision", &iWklw, nil, nil, ks, &evvhL)
+
+var CreateGroup = &sPU5s
+
+var CreateGroupMembership = &s9tf5
+
+var CreateUser = &sasjA
+
+var DeleteGroup = &sbPfK
+
+var DeleteGroupMembership = &st9pF
+
+var DeleteUser = &sP3Ut
+
+var DescribeGroup = &sG3Qd
+
+var DescribeGroupMembership = &sRmeh
+
+var DescribeIdentityStore = &s371o
+
+var DescribeUser = &swxcZ
+
+var GetGroupId = &sNMTw
+
+var GetGroupMembershipId = &scvjy
+
+var GetUserId = &sBa4i
+
+var IsMemberInGroups = &sy2Cl
+
+var ListGroupMemberships = &skXYY
+
+var ListGroupMembershipsForMember = &sPHMn
+
+var ListGroups = &sS8kT
+
+var ListIdentityStores = &sVtfm
+
+var ListUsers = &sTUME
+
+var UpdateGroup = &sn7Qa
+
+var UpdateIdentityStore = &sNDrM
+
+var UpdateUser = &sI4rJ
+
+var _AWSIdentityStore = &sueC9
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+var AccessDeniedException_RequestId = &sEUtv
+var AccessDeniedException_Reason = &sSATV
+
+var AccessDeniedExceptionReason = &sL5m1
+var AccessDeniedExceptionReason_KMS_ACCESS_DENIED = &s58v9
+
+var Address = &sghYo
+var Address_StreetAddress = &s5eZD
+var Address_Locality = &sLyn8
+var Address_Region = &s2VeD
+var Address_PostalCode = &shim8
+var Address_Country = &sBqtt
+var Address_Formatted = &siyAu
+var Address_Type = &sEldI
+var Address_Primary = &sSyGH
+
+var _Addresses = &s0sCE
+var _Addresses_member = &stRDW
+
+var AlternateIdentifier = &sIYDW
+var AlternateIdentifier_ExternalId = &swjd0
+var AlternateIdentifier_UniqueAttribute = &snoeh
+
+var AttributeOperation = &sJ2Cq
+var AttributeOperation_AttributePath = &s2eyP
+var AttributeOperation_AttributeValue = &sANPf
+
+var _AttributeOperations = &sJw8p
+var _AttributeOperations_member = &sjv7q
+
+var _AttributePath = &sR8NF
+
+var _AttributeValue = &se00n
+
+var _BooleanType = &s0Rrf
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+var ConflictException_RequestId = &sKcq4
+var ConflictException_Reason = &sQodh
+
+var ConflictExceptionReason = &se7bz
+var ConflictExceptionReason_UNIQUENESS_CONSTRAINT_VIOLATION = &sDSSx
+var ConflictExceptionReason_CONCURRENT_MODIFICATION = &sJV2X
+
+var _DateType = &srPZ3
+
+var Email = &smTEM
+var Email_Value = &sGmpX
+var Email_Type = &sNx8M
+var Email_Primary = &sVwT6
+
+var _Emails = &sJlC2
+var _Emails_member = &s4TuU
+
+var _ExceptionMessage = &s9iqi
+
+var _ExtensionName = &sAGzE
+
+var _ExtensionNames = &sKeaZ
+var _ExtensionNames_member = &sHMtm
+
+var _Extensions = &sT6Kk
+var _Extensions_key = &s0skW
+var _Extensions_value = &sTsq7
+
+var ExternalId = &seZB7
+var ExternalId_Issuer = &sLsr9
+var ExternalId_Id = &s0c9g
+
+var _ExternalIdIdentifier = &sXBke
+
+var _ExternalIdIssuer = &sPjyG
+
+var _ExternalIds = &sXHSC
+var _ExternalIds_member = &sHLee
+
+var Filter = &sq2Rq
+var Filter_AttributePath = &s14vI
+var Filter_AttributeValue = &sTSFg
+
+var _Filters = &s0Bz0
+var _Filters_member = &sCgzy
+
+var Group = &sNoon
+var Group_IdentityStoreId = &swggl
+var Group_GroupId = &slepb
+var Group_GroupArn = &sOfQM
+var Group_Revision = &sYAes
+var Group_DisplayName = &sQNvK
+var Group_ExternalIds = &sPpDX
+var Group_Description = &sBPyj
+var Group_CreatedAt = &sgWxz
+var Group_UpdatedAt = &scsRx
+var Group_CreatedBy = &sPeVP
+var Group_UpdatedBy = &skZht
+
+var _GroupDisplayName = &st1dg
+
+var _GroupIds = &skkhh
+var _GroupIds_member = &sKoYz
+
+var GroupMembership = &sLZht
+var GroupMembership_IdentityStoreId = &s9sf5
+var GroupMembership_MembershipId = &suFSQ
+var GroupMembership_MembershipArn = &sP2ig
+var GroupMembership_GroupId = &sXtPy
+var GroupMembership_MemberId = &sPHHO
+var GroupMembership_CreatedAt = &sk0oW
+var GroupMembership_UpdatedAt = &s0ys4
+var GroupMembership_CreatedBy = &sY84r
+var GroupMembership_UpdatedBy = &sQgO4
+
+var GroupMembershipExistenceResult = &sMay2
+var GroupMembershipExistenceResult_GroupId = &sK7AY
+var GroupMembershipExistenceResult_MemberId = &srjWy
+var GroupMembershipExistenceResult_MembershipExists = &sg4tD
+
+var _GroupMembershipExistenceResults = &sEglg
+var _GroupMembershipExistenceResults_member = &slVGi
+
+var _GroupMemberships = &svEAz
+var _GroupMemberships_member = &sh3mC
+
+var _Groups = &sAnFy
+var _Groups_member = &syUGr
+
+var IdentityStore = &sGwRW
+var IdentityStore_IdentityStoreId = &sgip0
+var IdentityStore_IdentityStoreArn = &s2haM
+
+var _IdentityStoreArn = &syHQy
+
+var _IdentityStoreId = &skdoH
+
+var _IdentityStores = &swRLW
+var _IdentityStores_member = &sTeMC
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+var InternalServerException_RequestId = &sOfCY
+var InternalServerException_RetryAfterSeconds = &s0cRp
+
+var _IpCidrList = &saOl1
+var _IpCidrList_member = &sbr1T
+
+var _IpCidrType = &sHDL6
+
+var _MaxResults = &sXYwW
+
+var MemberId = &sCKP2
+var MemberId_UserId = &sSJN2
+
+var Name = &s6lsZ
+var Name_Formatted = &sia6Z
+var Name_FamilyName = &solcl
+var Name_GivenName = &sGXvE
+var Name_MiddleName = &stBWs
+var Name_HonorificPrefix = &su3TP
+var Name_HonorificSuffix = &sG9m0
+
+var NetworkConfiguration = &sEyg1
+var NetworkConfiguration_VpceAccessRequired = &soEFM
+var NetworkConfiguration_ApiRestrictSourceVpcs = &sbL4J
+var NetworkConfiguration_ApiAllowSourceIps = &smkJ8
+var NetworkConfiguration_ScimAllowSourceIps = &sqcog
+
+var NetworkConfigurationDetails = &sR20L
+var NetworkConfigurationDetails_VpceAccessRequired = &siId0
+var NetworkConfigurationDetails_ApiRestrictSourceVpcs = &spnPb
+var NetworkConfigurationDetails_ApiAllowSourceIps = &sSpUN
+var NetworkConfigurationDetails_ScimAllowSourceIps = &sCx86
+
+var _NextToken = &sEW8R
+
+var PhoneNumber = &sW119
+var PhoneNumber_Value = &spPDG
+var PhoneNumber_Type = &sbyaI
+var PhoneNumber_Primary = &sZohx
+
+var _PhoneNumbers = &sGKjq
+var _PhoneNumbers_member = &sv1S7
+
+var Photo = &sGWXv
+var Photo_Value = &seFuG
+var Photo_Type = &se7Bj
+var Photo_Display = &sb1BS
+var Photo_Primary = &smNMn
+
+var _Photos = &sfNHd
+var _Photos_member = &sQdEZ
+
+var _RequestId = &sq0Uy
+
+var _ResourceArn = &sL3Ec
+
+var _ResourceId = &seUog
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_ResourceType = &szgDS
+var ResourceNotFoundException_ResourceId = &sPVt0
+var ResourceNotFoundException_Reason = &saJTV
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_RequestId = &sNKlu
+
+var ResourceNotFoundExceptionReason = &s0P8m
+var ResourceNotFoundExceptionReason_KMS_KEY_NOT_FOUND = &sJRVP
+
+var _ResourceRevision = &sWklw
+
+var ResourceType = &s7i0o
+var ResourceType_GROUP = &sL5gl
+var ResourceType_USER = &s9Jux
+var ResourceType_IDENTITY_STORE = &sSbw0
+var ResourceType_GROUP_MEMBERSHIP = &s7hFh
+var ResourceType_RESOURCE_POLICY = &sDcih
+
+var _RetryAfterSeconds = &sidPf
+
+var Role = &scrw3
+var Role_Value = &syItL
+var Role_Type = &sx9t1
+var Role_Primary = &sgloT
+
+var _Roles = &sDnbX
+var _Roles_member = &sGc9P
+
+var _SensitiveStringType = &s4Gfb
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+var ServiceQuotaExceededException_RequestId = &sZTd2
+
+var _StringType = &sJAOs
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+var ThrottlingException_RequestId = &s5khJ
+var ThrottlingException_RetryAfterSeconds = &sYM1G
+var ThrottlingException_Reason = &sU3aL
+
+var ThrottlingExceptionReason = &s49FW
+var ThrottlingExceptionReason_KMS_THROTTLING = &szmGY
+
+var UniqueAttribute = &s11hK
+var UniqueAttribute_AttributePath = &sSvSK
+var UniqueAttribute_AttributeValue = &sjIUE
+
+var User = &sv4Z4
+var User_IdentityStoreId = &sfzqV
+var User_UserId = &syxQ3
+var User_UserArn = &s40Cl
+var User_Revision = &srwR8
+var User_UserName = &sPGM9
+var User_ExternalIds = &s7hZ3
+var User_Name = &sfGB1
+var User_DisplayName = &sMzWI
+var User_NickName = &sRWZ2
+var User_ProfileUrl = &sj8DP
+var User_Emails = &siqfC
+var User_Addresses = &sIQas
+var User_PhoneNumbers = &sMaVz
+var User_UserType = &sopiB
+var User_Title = &sHmRl
+var User_PreferredLanguage = &s8BX4
+var User_Locale = &s0H7X
+var User_Timezone = &sfCR5
+var User_UserStatus = &sKoAB
+var User_Photos = &sR2Nb
+var User_Website = &sSY0b
+var User_Birthdate = &sRtIm
+var User_Roles = &sgEZF
+var User_CreatedAt = &sOglp
+var User_CreatedBy = &s0F08
+var User_UpdatedAt = &s20az
+var User_UpdatedBy = &sKyOA
+var User_Extensions = &sSXZP
+
+var _UserName = &sc8tB
+
+var _Users = &sTjwB
+var _Users_member = &seCTZ
+
+var UserStatus = &spa6T
+var UserStatus_ENABLED = &sCDqM
+var UserStatus_DISABLED = &sLhds
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+var ValidationException_RequestId = &sPhYx
+var ValidationException_Reason = &sD5fK
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_KMS_INVALID_ARN = &skhCz
+var ValidationExceptionReason_KMS_INVALID_KEY_USAGE = &sQaOF
+var ValidationExceptionReason_KMS_INVALID_STATE = &slvEz
+var ValidationExceptionReason_KMS_DISABLED = &sUNA1
+
+var _VpcArn = &sVmN3
+
+var _VpcArnList = &sycqc
+var _VpcArnList_member = &sEU1N
+
+var CreateGroupRequest = &srbql
+var CreateGroupRequest_IdentityStoreId = &syu8I
+var CreateGroupRequest_DisplayName = &sPVZn
+var CreateGroupRequest_Description = &swfsO
+
+var CreateGroupMembershipRequest = &sB2aH
+var CreateGroupMembershipRequest_IdentityStoreId = &s01Oa
+var CreateGroupMembershipRequest_GroupId = &soiOd
+var CreateGroupMembershipRequest_MemberId = &s2blR
+
+var CreateGroupMembershipResponse = &sYB7T
+var CreateGroupMembershipResponse_IdentityStoreId = &s86xG
+var CreateGroupMembershipResponse_MembershipId = &s0TWQ
+var CreateGroupMembershipResponse_MembershipArn = &sf3wx
+
+var CreateGroupResponse = &sAymr
+var CreateGroupResponse_IdentityStoreId = &sMbs9
+var CreateGroupResponse_GroupId = &sXrYZ
+var CreateGroupResponse_GroupArn = &sB5dG
+var CreateGroupResponse_Revision = &smSEk
+
+var CreateUserRequest = &s76RU
+var CreateUserRequest_IdentityStoreId = &stEml
+var CreateUserRequest_UserName = &sHkbW
+var CreateUserRequest_Name = &sDvBV
+var CreateUserRequest_DisplayName = &sg5Kj
+var CreateUserRequest_NickName = &slX4k
+var CreateUserRequest_ProfileUrl = &sm7iB
+var CreateUserRequest_Emails = &sbvmC
+var CreateUserRequest_Addresses = &si7wD
+var CreateUserRequest_PhoneNumbers = &shzq8
+var CreateUserRequest_UserType = &sKC35
+var CreateUserRequest_Title = &st6Y9
+var CreateUserRequest_PreferredLanguage = &sSBkm
+var CreateUserRequest_Locale = &sCIhq
+var CreateUserRequest_Timezone = &sAbwE
+var CreateUserRequest_Photos = &seHiu
+var CreateUserRequest_Website = &s4RBr
+var CreateUserRequest_Birthdate = &s1SYo
+var CreateUserRequest_Roles = &s8fHC
+var CreateUserRequest_Extensions = &sPzEP
+
+var CreateUserResponse = &sxypG
+var CreateUserResponse_IdentityStoreId = &seH8a
+var CreateUserResponse_UserId = &s36it
+var CreateUserResponse_UserArn = &s83bR
+var CreateUserResponse_Revision = &s1xUp
+
+var DeleteGroupRequest = &s2WgV
+var DeleteGroupRequest_IdentityStoreId = &sXClq
+var DeleteGroupRequest_GroupId = &sNgPh
+var DeleteGroupRequest_Revision = &sqIHu
+
+var DeleteGroupMembershipRequest = &sX8E5
+var DeleteGroupMembershipRequest_IdentityStoreId = &sSF6L
+var DeleteGroupMembershipRequest_MembershipId = &sqCN9
+
+var DeleteGroupMembershipResponse = &sqSOb
+
+var DeleteGroupResponse = &szyMM
+
+var DeleteUserRequest = &sVr6d
+var DeleteUserRequest_IdentityStoreId = &ssJJK
+var DeleteUserRequest_UserId = &soYvL
+var DeleteUserRequest_Revision = &sik14
+
+var DeleteUserResponse = &sA8bG
+
+var DescribeGroupRequest = &sHQ9N
+var DescribeGroupRequest_IdentityStoreId = &solQF
+var DescribeGroupRequest_GroupId = &s9Aq6
+
+var DescribeGroupMembershipRequest = &sGh0C
+var DescribeGroupMembershipRequest_IdentityStoreId = &swrCe
+var DescribeGroupMembershipRequest_MembershipId = &sEuF8
+
+var DescribeGroupMembershipResponse = &sreF6
+var DescribeGroupMembershipResponse_IdentityStoreId = &sQqti
+var DescribeGroupMembershipResponse_MembershipId = &sUbyr
+var DescribeGroupMembershipResponse_MembershipArn = &sA4ym
+var DescribeGroupMembershipResponse_GroupId = &sqzk7
+var DescribeGroupMembershipResponse_MemberId = &sKfmi
+var DescribeGroupMembershipResponse_CreatedAt = &s342g
+var DescribeGroupMembershipResponse_UpdatedAt = &sJRAY
+var DescribeGroupMembershipResponse_CreatedBy = &sxKFa
+var DescribeGroupMembershipResponse_UpdatedBy = &sF0qM
+
+var DescribeGroupResponse = &sHZQW
+var DescribeGroupResponse_IdentityStoreId = &sODFM
+var DescribeGroupResponse_GroupId = &sDxpE
+var DescribeGroupResponse_GroupArn = &sNKUu
+var DescribeGroupResponse_Revision = &s5wn3
+var DescribeGroupResponse_DisplayName = &scJTi
+var DescribeGroupResponse_ExternalIds = &sVBrq
+var DescribeGroupResponse_Description = &s7R82
+var DescribeGroupResponse_CreatedAt = &s1CzM
+var DescribeGroupResponse_UpdatedAt = &s0RO9
+var DescribeGroupResponse_CreatedBy = &sD2mi
+var DescribeGroupResponse_UpdatedBy = &sAK7Z
+
+var DescribeIdentityStoreRequest = &s0MAn
+var DescribeIdentityStoreRequest_IdentityStoreId = &sIhaA
+
+var DescribeIdentityStoreResponse = &sp2vq
+var DescribeIdentityStoreResponse_IdentityStoreId = &sDwaY
+var DescribeIdentityStoreResponse_IdentityStoreArn = &sUiWE
+var DescribeIdentityStoreResponse_NetworkConfiguration = &s5X60
+
+var DescribeUserRequest = &sfXMS
+var DescribeUserRequest_IdentityStoreId = &sOjaa
+var DescribeUserRequest_UserId = &sLsv5
+var DescribeUserRequest_Extensions = &sZGlB
+
+var DescribeUserResponse = &sSh2r
+var DescribeUserResponse_IdentityStoreId = &sxA6W
+var DescribeUserResponse_UserId = &sHFH8
+var DescribeUserResponse_UserArn = &suWPu
+var DescribeUserResponse_Revision = &ssh0U
+var DescribeUserResponse_UserName = &sdmRl
+var DescribeUserResponse_ExternalIds = &sw0bB
+var DescribeUserResponse_Name = &sbqWG
+var DescribeUserResponse_DisplayName = &sZ75d
+var DescribeUserResponse_NickName = &s4qFe
+var DescribeUserResponse_ProfileUrl = &ssuGT
+var DescribeUserResponse_Emails = &sd5Zr
+var DescribeUserResponse_Addresses = &s9zDA
+var DescribeUserResponse_PhoneNumbers = &seHU4
+var DescribeUserResponse_UserType = &sfunN
+var DescribeUserResponse_Title = &sjTjG
+var DescribeUserResponse_PreferredLanguage = &sUxmc
+var DescribeUserResponse_Locale = &s9rqo
+var DescribeUserResponse_Timezone = &swPnz
+var DescribeUserResponse_UserStatus = &svSJZ
+var DescribeUserResponse_Photos = &sduuF
+var DescribeUserResponse_Website = &sPUHL
+var DescribeUserResponse_Birthdate = &spyuT
+var DescribeUserResponse_Roles = &sfuEV
+var DescribeUserResponse_CreatedAt = &sb9YO
+var DescribeUserResponse_CreatedBy = &s28ek
+var DescribeUserResponse_UpdatedAt = &snXWl
+var DescribeUserResponse_UpdatedBy = &s2PCM
+var DescribeUserResponse_Extensions = &si3Ak
+
+var GetGroupIdRequest = &s431c
+var GetGroupIdRequest_IdentityStoreId = &sNKmK
+var GetGroupIdRequest_AlternateIdentifier = &sDN02
+
+var GetGroupIdResponse = &sj0T6
+var GetGroupIdResponse_IdentityStoreId = &sfeJ1
+var GetGroupIdResponse_GroupId = &sI3IS
+var GetGroupIdResponse_GroupArn = &s9zM2
+
+var GetGroupMembershipIdRequest = &s99FA
+var GetGroupMembershipIdRequest_IdentityStoreId = &sZH5V
+var GetGroupMembershipIdRequest_GroupId = &sJhd7
+var GetGroupMembershipIdRequest_MemberId = &sRpec
+
+var GetGroupMembershipIdResponse = &skT7N
+var GetGroupMembershipIdResponse_IdentityStoreId = &sNycD
+var GetGroupMembershipIdResponse_MembershipId = &sZIm3
+var GetGroupMembershipIdResponse_MembershipArn = &s1MFE
+
+var GetUserIdRequest = &sfCxY
+var GetUserIdRequest_IdentityStoreId = &saSRW
+var GetUserIdRequest_AlternateIdentifier = &sq2ff
+
+var GetUserIdResponse = &sKYsn
+var GetUserIdResponse_IdentityStoreId = &swEuP
+var GetUserIdResponse_UserId = &shmpw
+var GetUserIdResponse_UserArn = &s6zF0
+
+var IsMemberInGroupsRequest = &s93PY
+var IsMemberInGroupsRequest_IdentityStoreId = &sAOFI
+var IsMemberInGroupsRequest_MemberId = &s9zBq
+var IsMemberInGroupsRequest_GroupIds = &smMRy
+
+var IsMemberInGroupsResponse = &sUVi7
+var IsMemberInGroupsResponse_Results = &s9ovt
+
+var ListGroupMembershipsForMemberRequest = &suf0A
+var ListGroupMembershipsForMemberRequest_IdentityStoreId = &s9ZvP
+var ListGroupMembershipsForMemberRequest_MemberId = &s7G2e
+var ListGroupMembershipsForMemberRequest_MaxResults = &s0fms
+var ListGroupMembershipsForMemberRequest_NextToken = &sNhgp
+
+var ListGroupMembershipsForMemberResponse = &sP8NP
+var ListGroupMembershipsForMemberResponse_GroupMemberships = &swtx9
+var ListGroupMembershipsForMemberResponse_NextToken = &sThfM
+
+var ListGroupMembershipsRequest = &sbJCw
+var ListGroupMembershipsRequest_IdentityStoreId = &sFpGV
+var ListGroupMembershipsRequest_GroupId = &s82es
+var ListGroupMembershipsRequest_MaxResults = &sofCL
+var ListGroupMembershipsRequest_NextToken = &skrXo
+
+var ListGroupMembershipsResponse = &sgGSz
+var ListGroupMembershipsResponse_GroupMemberships = &siBZ0
+var ListGroupMembershipsResponse_NextToken = &sxs98
+
+var ListGroupsRequest = &slRfA
+var ListGroupsRequest_IdentityStoreId = &sQ7s3
+var ListGroupsRequest_MaxResults = &sOPuV
+var ListGroupsRequest_NextToken = &s7lZ6
+var ListGroupsRequest_Filters = &sqPpa
+
+var ListGroupsResponse = &sER2J
+var ListGroupsResponse_Groups = &stXVM
+var ListGroupsResponse_NextToken = &snPxO
+
+var ListIdentityStoresRequest = &sv5zr
+var ListIdentityStoresRequest_MaxResults = &sdYCd
+var ListIdentityStoresRequest_NextToken = &syH6R
+
+var ListIdentityStoresResponse = &sNuCw
+var ListIdentityStoresResponse_IdentityStores = &s4aWa
+var ListIdentityStoresResponse_NextToken = &s5p0k
+
+var ListUsersRequest = &sSB9s
+var ListUsersRequest_IdentityStoreId = &sUs36
+var ListUsersRequest_Extensions = &s5UES
+var ListUsersRequest_MaxResults = &sCXLK
+var ListUsersRequest_NextToken = &sajtk
+var ListUsersRequest_Filters = &stqoS
+
+var ListUsersResponse = &s8GFG
+var ListUsersResponse_Users = &sXsaM
+var ListUsersResponse_NextToken = &sf8JU
+
+var UpdateGroupRequest = &spjV1
+var UpdateGroupRequest_IdentityStoreId = &sJJI7
+var UpdateGroupRequest_GroupId = &shaY1
+var UpdateGroupRequest_Operations = &s2HLt
+var UpdateGroupRequest_Revision = &s0RJi
+
+var UpdateGroupResponse = &sgBYo
+var UpdateGroupResponse_IdentityStoreId = &sxGqX
+var UpdateGroupResponse_GroupId = &s8ra2
+var UpdateGroupResponse_GroupArn = &sAXKP
+var UpdateGroupResponse_Revision = &sBaxF
+
+var UpdateIdentityStoreRequest = &sXj0g
+var UpdateIdentityStoreRequest_IdentityStoreId = &sUpw7
+var UpdateIdentityStoreRequest_NetworkConfiguration = &sv0N2
+
+var UpdateIdentityStoreResponse = &sNgAS
+var UpdateIdentityStoreResponse_IdentityStoreId = &s2slS
+var UpdateIdentityStoreResponse_IdentityStoreArn = &sMxSW
+
+var UpdateUserRequest = &s5WOX
+var UpdateUserRequest_IdentityStoreId = &sB4Ws
+var UpdateUserRequest_UserId = &s2qfY
+var UpdateUserRequest_Operations = &sLbue
+var UpdateUserRequest_Revision = &shrjI
+
+var UpdateUserResponse = &sfKX3
+var UpdateUserResponse_IdentityStoreId = &sPGhn
+var UpdateUserResponse_UserId = &sO8WG
+var UpdateUserResponse_UserArn = &sDk9A
+var UpdateUserResponse_Revision = &svvhL
+
+var AWSIdentityStore = &smithy.ServiceSchema{Schema: &sueC9, Version: "2020-06-15"}

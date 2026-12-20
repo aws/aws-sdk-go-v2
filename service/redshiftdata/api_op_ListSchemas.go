@@ -5,6 +5,8 @@ package redshiftdata
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/redshiftdata/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -39,6 +41,13 @@ import (
 //     identifier, the database name, and the database user name. Also, permission to
 //     call the redshift:GetClusterCredentials operation is required.
 //
+//   - Express configuration - to look up schemas, tables, or columns in Amazon
+//     Redshift Serverless with express configuration, set Database to the database
+//     that contains them, and omit ClusterIdentifier and WorkgroupName or set
+//     WorkgroupName to express-default . Access uses your IAM identity. Also,
+//     permission to call the redshift-serverless:GetCredentials operation is
+//     required. SecretArn and ConnectedDatabase aren't supported.
+//
 // For more information about the Amazon Redshift Data API and CLI usage examples,
 // see [Using the Amazon Redshift Data API]in the Amazon Redshift Management Guide.
 //
@@ -72,7 +81,8 @@ type ListSchemasInput struct {
 	ClusterIdentifier *string
 
 	// A database name. The connected database is specified when you connect with your
-	// authentication credentials.
+	// authentication credentials. This parameter isn't supported when connecting to
+	// Amazon Redshift Serverless with express configuration.
 	ConnectedDatabase *string
 
 	// The database user name. This parameter is required when connecting to a cluster
@@ -108,6 +118,42 @@ type ListSchemasInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListSchemasInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListSchemasRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListSchemasInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClusterIdentifier != nil {
+		s.WriteString(schemas.ListSchemasRequest_ClusterIdentifier, *v.ClusterIdentifier)
+	}
+	if v.ConnectedDatabase != nil {
+		s.WriteString(schemas.ListSchemasRequest_ConnectedDatabase, *v.ConnectedDatabase)
+	}
+	if v.Database != nil {
+		s.WriteString(schemas.ListSchemasRequest_Database, *v.Database)
+	}
+	if v.DbUser != nil {
+		s.WriteString(schemas.ListSchemasRequest_DbUser, *v.DbUser)
+	}
+	if v.MaxResults != 0 {
+		s.WriteInt32(schemas.ListSchemasRequest_MaxResults, v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListSchemasRequest_NextToken, *v.NextToken)
+	}
+	if v.SchemaPattern != nil {
+		s.WriteString(schemas.ListSchemasRequest_SchemaPattern, *v.SchemaPattern)
+	}
+	if v.SecretArn != nil {
+		s.WriteString(schemas.ListSchemasRequest_SecretArn, *v.SecretArn)
+	}
+	if v.WorkgroupName != nil {
+		s.WriteString(schemas.ListSchemasRequest_WorkgroupName, *v.WorkgroupName)
+	}
+}
+
 type ListSchemasOutput struct {
 
 	// A value that indicates the starting point for the next set of response records
@@ -126,13 +172,37 @@ type ListSchemasOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListSchemasOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListSchemasResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListSchemasOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListSchemasResponse_NextToken, *v.NextToken)
+	}
+	if v.Schemas != nil {
+		serializeSchemaList(s, schemas.ListSchemasResponse_Schemas, v.Schemas)
+	}
+}
+func (v *ListSchemasOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListSchemasResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListSchemasResponse_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListSchemasResponse_NextToken, v.NextToken)
+		case schemas.ListSchemasResponse_Schemas:
+			return deserializeSchemaList(d, schemas.ListSchemasResponse_Schemas, &v.Schemas)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListSchemasMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpListSchemas{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListSchemas, schemas.ListSchemasRequest, schemas.ListSchemasResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpListSchemas{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListSchemas, schemas.ListSchemasRequest, schemas.ListSchemasResponse), output: &ListSchemasOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

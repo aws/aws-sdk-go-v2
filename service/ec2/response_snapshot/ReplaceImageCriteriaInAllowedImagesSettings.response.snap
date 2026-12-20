@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ReplaceImageCriteriaInAllowedImagesSettingsResponse><return>true</return></ReplaceImageCriteriaInAllowedImagesSettingsResponse>

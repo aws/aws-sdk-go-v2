@@ -4,10775 +4,8859 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var BatchGetCollaborationAnalysisTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "BatchGetCollaborationAnalysisTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/collaborations/{collaborationIdentifier}/batch-analysistemplates",
-	Code: 200})
-
-var BatchGetSchema = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "BatchGetSchema",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/collaborations/{collaborationIdentifier}/batch-schema",
-	Code: 200})
-
-var BatchGetSchemaAnalysisRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "BatchGetSchemaAnalysisRule",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/collaborations/{collaborationIdentifier}/batch-schema-analysis-rule",
-	Code: 200})
-
-var CreateAnalysisTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateAnalysisTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/memberships/{membershipIdentifier}/analysistemplates",
-	Code: 200})
-
-var CreateCollaboration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateCollaboration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/collaborations",
-	Code: 200})
-
-var CreateCollaborationChangeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateCollaborationChangeRequest",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/collaborations/{collaborationIdentifier}/changeRequests",
-	Code: 200})
-
-var CreateConfiguredAudienceModelAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateConfiguredAudienceModelAssociation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/memberships/{membershipIdentifier}/configuredaudiencemodelassociations",
-	Code: 200})
-
-var CreateConfiguredTable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateConfiguredTable",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/configuredTables",
-	Code: 200})
-
-var CreateConfiguredTableAnalysisRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateConfiguredTableAnalysisRule",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/configuredTables/{configuredTableIdentifier}/analysisRule",
-	Code: 200})
-
-var CreateConfiguredTableAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateConfiguredTableAssociation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/memberships/{membershipIdentifier}/configuredTableAssociations",
-	Code: 200})
-
-var CreateConfiguredTableAssociationAnalysisRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateConfiguredTableAssociationAnalysisRule",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/memberships/{membershipIdentifier}/configuredTableAssociations/{configuredTableAssociationIdentifier}/analysisRule",
-	Code: 200})
-
-var CreateIdMappingTable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateIdMappingTable",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/memberships/{membershipIdentifier}/idmappingtables",
-	Code: 200})
-
-var CreateIdNamespaceAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateIdNamespaceAssociation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/memberships/{membershipIdentifier}/idnamespaceassociations",
-	Code: 200})
-
-var CreateIntermediateTable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateIntermediateTable",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/memberships/{membershipIdentifier}/intermediateTables",
-	Code: 200})
-
-var CreateIntermediateTableAnalysisRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateIntermediateTableAnalysisRule",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}/analysisRule",
-	Code: 200})
-
-var CreateMembership = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateMembership",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/memberships",
-	Code: 200})
-
-var CreatePrivacyBudgetTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreatePrivacyBudgetTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/memberships/{membershipIdentifier}/privacybudgettemplates",
-	Code: 200})
-
-var DeleteAnalysisTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteAnalysisTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/memberships/{membershipIdentifier}/analysistemplates/{analysisTemplateIdentifier}",
-	Code: 204})
-
-var DeleteCollaboration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteCollaboration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/collaborations/{collaborationIdentifier}",
-	Code: 204})
-
-var DeleteConfiguredAudienceModelAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteConfiguredAudienceModelAssociation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/memberships/{membershipIdentifier}/configuredaudiencemodelassociations/{configuredAudienceModelAssociationIdentifier}",
-	Code: 204})
-
-var DeleteConfiguredTable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteConfiguredTable",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/configuredTables/{configuredTableIdentifier}",
-	Code: 204})
-
-var DeleteConfiguredTableAnalysisRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteConfiguredTableAnalysisRule",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/configuredTables/{configuredTableIdentifier}/analysisRule/{analysisRuleType}",
-	Code: 204})
-
-var DeleteConfiguredTableAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteConfiguredTableAssociation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/memberships/{membershipIdentifier}/configuredTableAssociations/{configuredTableAssociationIdentifier}",
-	Code: 204})
-
-var DeleteConfiguredTableAssociationAnalysisRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteConfiguredTableAssociationAnalysisRule",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/memberships/{membershipIdentifier}/configuredTableAssociations/{configuredTableAssociationIdentifier}/analysisRule/{analysisRuleType}",
-	Code: 204})
-
-var DeleteIdMappingTable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteIdMappingTable",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/memberships/{membershipIdentifier}/idmappingtables/{idMappingTableIdentifier}",
-	Code: 204})
-
-var DeleteIdNamespaceAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteIdNamespaceAssociation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/memberships/{membershipIdentifier}/idnamespaceassociations/{idNamespaceAssociationIdentifier}",
-	Code: 204})
-
-var DeleteIntermediateTable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteIntermediateTable",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}",
-	Code: 204})
-
-var DeleteIntermediateTableAnalysisRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteIntermediateTableAnalysisRule",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}/analysisRule/{analysisRuleType}",
-	Code: 204})
-
-var DeleteMember = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteMember",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/collaborations/{collaborationIdentifier}/member/{accountId}",
-	Code: 204})
-
-var DeleteMembership = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteMembership",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/memberships/{membershipIdentifier}",
-	Code: 204})
-
-var DeletePrivacyBudgetTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeletePrivacyBudgetTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/memberships/{membershipIdentifier}/privacybudgettemplates/{privacyBudgetTemplateIdentifier}",
-	Code: 204})
-
-var DisallowIntermediateTable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DisallowIntermediateTable",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/memberships/{membershipIdentifier}/disallowIntermediateTable",
-	Code: 200})
-
-var GetAnalysisLogExport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetAnalysisLogExport",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/memberships/{membershipIdentifier}/analysislogexports/{analysisLogExportIdentifier}",
-	Code: 200})
-
-var GetAnalysisTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetAnalysisTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/memberships/{membershipIdentifier}/analysistemplates/{analysisTemplateIdentifier}",
-	Code: 200})
-
-var GetCollaboration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetCollaboration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/collaborations/{collaborationIdentifier}",
-	Code: 200})
-
-var GetCollaborationAnalysisTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetCollaborationAnalysisTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/collaborations/{collaborationIdentifier}/analysistemplates/{analysisTemplateArn}",
-	Code: 200})
-
-var GetCollaborationChangeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetCollaborationChangeRequest",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/collaborations/{collaborationIdentifier}/changeRequests/{changeRequestIdentifier}",
-	Code: 200})
-
-var GetCollaborationConfiguredAudienceModelAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetCollaborationConfiguredAudienceModelAssociation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/collaborations/{collaborationIdentifier}/configuredaudiencemodelassociations/{configuredAudienceModelAssociationIdentifier}",
-	Code: 200})
-
-var GetCollaborationIdNamespaceAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetCollaborationIdNamespaceAssociation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/collaborations/{collaborationIdentifier}/idnamespaceassociations/{idNamespaceAssociationIdentifier}",
-	Code: 200})
-
-var GetCollaborationPrivacyBudgetTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetCollaborationPrivacyBudgetTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/collaborations/{collaborationIdentifier}/privacybudgettemplates/{privacyBudgetTemplateIdentifier}",
-	Code: 200})
-
-var GetConfiguredAudienceModelAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetConfiguredAudienceModelAssociation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/memberships/{membershipIdentifier}/configuredaudiencemodelassociations/{configuredAudienceModelAssociationIdentifier}",
-	Code: 200})
-
-var GetConfiguredTable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetConfiguredTable",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/configuredTables/{configuredTableIdentifier}",
-	Code: 200})
-
-var GetConfiguredTableAnalysisRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetConfiguredTableAnalysisRule",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/configuredTables/{configuredTableIdentifier}/analysisRule/{analysisRuleType}",
-	Code: 200})
-
-var GetConfiguredTableAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetConfiguredTableAssociation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/memberships/{membershipIdentifier}/configuredTableAssociations/{configuredTableAssociationIdentifier}",
-	Code: 200})
-
-var GetConfiguredTableAssociationAnalysisRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetConfiguredTableAssociationAnalysisRule",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/memberships/{membershipIdentifier}/configuredTableAssociations/{configuredTableAssociationIdentifier}/analysisRule/{analysisRuleType}",
-	Code: 200})
-
-var GetIdMappingTable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetIdMappingTable",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/memberships/{membershipIdentifier}/idmappingtables/{idMappingTableIdentifier}",
-	Code: 200})
-
-var GetIdNamespaceAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetIdNamespaceAssociation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/memberships/{membershipIdentifier}/idnamespaceassociations/{idNamespaceAssociationIdentifier}",
-	Code: 200})
-
-var GetIntermediateTable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetIntermediateTable",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}",
-	Code: 200})
-
-var GetIntermediateTableAnalysisRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetIntermediateTableAnalysisRule",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}/analysisRule/{analysisRuleType}",
-	Code: 200})
-
-var GetMembership = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetMembership",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/memberships/{membershipIdentifier}",
-	Code: 200})
-
-var GetPrivacyBudgetTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetPrivacyBudgetTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/memberships/{membershipIdentifier}/privacybudgettemplates/{privacyBudgetTemplateIdentifier}",
-	Code: 200})
-
-var GetProtectedJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetProtectedJob",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/memberships/{membershipIdentifier}/protectedJobs/{protectedJobIdentifier}",
-	Code: 200})
-
-var GetProtectedQuery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetProtectedQuery",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/memberships/{membershipIdentifier}/protectedQueries/{protectedQueryIdentifier}",
-	Code: 200})
-
-var GetSchema = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetSchema",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/collaborations/{collaborationIdentifier}/schemas/{name}",
-	Code: 200})
-
-var GetSchemaAnalysisRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetSchemaAnalysisRule",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/collaborations/{collaborationIdentifier}/schemas/{name}/analysisRule/{type}",
-	Code: 200})
-
-var ListAnalysisLogExports = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListAnalysisLogExports",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/memberships/{membershipIdentifier}/analysislogexports",
-	Code: 200})
-
-var ListAnalysisTemplates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListAnalysisTemplates",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/memberships/{membershipIdentifier}/analysistemplates",
-	Code: 200})
-
-var ListCollaborationAnalysisTemplates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListCollaborationAnalysisTemplates",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/collaborations/{collaborationIdentifier}/analysistemplates",
-	Code: 200})
-
-var ListCollaborationChangeRequests = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListCollaborationChangeRequests",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/collaborations/{collaborationIdentifier}/changeRequests",
-	Code: 200})
-
-var ListCollaborationConfiguredAudienceModelAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListCollaborationConfiguredAudienceModelAssociations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/collaborations/{collaborationIdentifier}/configuredaudiencemodelassociations",
-	Code: 200})
-
-var ListCollaborationIdNamespaceAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListCollaborationIdNamespaceAssociations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/collaborations/{collaborationIdentifier}/idnamespaceassociations",
-	Code: 200})
-
-var ListCollaborationPrivacyBudgets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListCollaborationPrivacyBudgets",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/collaborations/{collaborationIdentifier}/privacybudgets",
-	Code: 200})
-
-var ListCollaborationPrivacyBudgetTemplates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListCollaborationPrivacyBudgetTemplates",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/collaborations/{collaborationIdentifier}/privacybudgettemplates",
-	Code: 200})
-
-var ListCollaborations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListCollaborations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/collaborations",
-	Code: 200})
-
-var ListConfiguredAudienceModelAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListConfiguredAudienceModelAssociations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/memberships/{membershipIdentifier}/configuredaudiencemodelassociations",
-	Code: 200})
-
-var ListConfiguredTableAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListConfiguredTableAssociations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/memberships/{membershipIdentifier}/configuredTableAssociations",
-	Code: 200})
-
-var ListConfiguredTables = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListConfiguredTables",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/configuredTables",
-	Code: 200})
-
-var ListIdMappingTables = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListIdMappingTables",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/memberships/{membershipIdentifier}/idmappingtables",
-	Code: 200})
-
-var ListIdNamespaceAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListIdNamespaceAssociations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/memberships/{membershipIdentifier}/idnamespaceassociations",
-	Code: 200})
-
-var ListIntermediateTables = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListIntermediateTables",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/memberships/{membershipIdentifier}/intermediateTables",
-	Code: 200})
-
-var ListIntermediateTableVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListIntermediateTableVersions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}/versions",
-	Code: 200})
-
-var ListMembers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListMembers",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/collaborations/{collaborationIdentifier}/members",
-	Code: 200})
-
-var ListMemberships = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListMemberships",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/memberships",
-	Code: 200})
-
-var ListPrivacyBudgets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListPrivacyBudgets",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/memberships/{membershipIdentifier}/privacybudgets",
-	Code: 200})
-
-var ListPrivacyBudgetTemplates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListPrivacyBudgetTemplates",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/memberships/{membershipIdentifier}/privacybudgettemplates",
-	Code: 200})
-
-var ListProtectedJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListProtectedJobs",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/memberships/{membershipIdentifier}/protectedJobs",
-	Code: 200})
-
-var ListProtectedQueries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListProtectedQueries",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/memberships/{membershipIdentifier}/protectedQueries",
-	Code: 200})
-
-var ListSchemas = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListSchemas",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/collaborations/{collaborationIdentifier}/schemas",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var PopulateIdMappingTable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "PopulateIdMappingTable",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/memberships/{membershipIdentifier}/idmappingtables/{idMappingTableIdentifier}/populate",
-	Code: 200})
-
-var PopulateIntermediateTable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "PopulateIntermediateTable",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}/populate",
-	Code: 200})
-
-var PreviewPrivacyImpact = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "PreviewPrivacyImpact",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/memberships/{membershipIdentifier}/previewprivacyimpact",
-	Code: 200})
-
-var StartAnalysisLogExport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "StartAnalysisLogExport",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/memberships/{membershipIdentifier}/analysislogexports",
-	Code: 200})
-
-var StartProtectedJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "StartProtectedJob",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/memberships/{membershipIdentifier}/protectedJobs",
-	Code: 200})
-
-var StartProtectedQuery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "StartProtectedQuery",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/memberships/{membershipIdentifier}/protectedQueries",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var UpdateAnalysisTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateAnalysisTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/memberships/{membershipIdentifier}/analysistemplates/{analysisTemplateIdentifier}",
-	Code: 200})
-
-var UpdateCollaboration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateCollaboration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/collaborations/{collaborationIdentifier}",
-	Code: 200})
-
-var UpdateCollaborationChangeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateCollaborationChangeRequest",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/collaborations/{collaborationIdentifier}/changeRequests/{changeRequestIdentifier}",
-	Code: 200})
-
-var UpdateConfiguredAudienceModelAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateConfiguredAudienceModelAssociation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/memberships/{membershipIdentifier}/configuredaudiencemodelassociations/{configuredAudienceModelAssociationIdentifier}",
-	Code: 200})
-
-var UpdateConfiguredTable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateConfiguredTable",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/configuredTables/{configuredTableIdentifier}",
-	Code: 200})
-
-var UpdateConfiguredTableAnalysisRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateConfiguredTableAnalysisRule",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/configuredTables/{configuredTableIdentifier}/analysisRule/{analysisRuleType}",
-	Code: 200})
-
-var UpdateConfiguredTableAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateConfiguredTableAssociation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/memberships/{membershipIdentifier}/configuredTableAssociations/{configuredTableAssociationIdentifier}",
-	Code: 200})
-
-var UpdateConfiguredTableAssociationAnalysisRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateConfiguredTableAssociationAnalysisRule",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/memberships/{membershipIdentifier}/configuredTableAssociations/{configuredTableAssociationIdentifier}/analysisRule/{analysisRuleType}",
-	Code: 200})
-
-var UpdateIdMappingTable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateIdMappingTable",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/memberships/{membershipIdentifier}/idmappingtables/{idMappingTableIdentifier}",
-	Code: 200})
-
-var UpdateIdNamespaceAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateIdNamespaceAssociation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/memberships/{membershipIdentifier}/idnamespaceassociations/{idNamespaceAssociationIdentifier}",
-	Code: 200})
-
-var UpdateIntermediateTable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateIntermediateTable",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}",
-	Code: 200})
-
-var UpdateIntermediateTableAnalysisRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateIntermediateTableAnalysisRule",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}/analysisRule/{analysisRuleType}",
-	Code: 200})
-
-var UpdateMembership = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateMembership",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/memberships/{membershipIdentifier}",
-	Code: 200})
-
-var UpdatePrivacyBudgetTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdatePrivacyBudgetTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/memberships/{membershipIdentifier}/privacybudgettemplates/{privacyBudgetTemplateIdentifier}",
-	Code: 200})
-
-var UpdateProtectedJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateProtectedJob",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/memberships/{membershipIdentifier}/protectedJobs/{protectedJobIdentifier}",
-	Code: 200})
-
-var UpdateProtectedQuery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateProtectedQuery",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/memberships/{membershipIdentifier}/protectedQueries/{protectedQueryIdentifier}",
-	Code: 200})
-
-var _AWSBastionControlPlaneServiceLambda = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AWSBastionControlPlaneServiceLambda",
-}, smithy.ShapeTypeService, 0)
-
-var AWSBastionControlPlaneServiceLambda = smithy.NewServiceSchema(_AWSBastionControlPlaneServiceLambda, "2022-02-17")
-
-var AccessBudget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AccessBudget",
-}, smithy.ShapeTypeStructure, 3)
-var AccessBudget_resourceArn *smithy.Schema
-
-var AccessBudget_details *smithy.Schema
-
-var AccessBudget_aggregateRemainingBudget *smithy.Schema
-
-var AccessBudgetDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AccessBudgetDetails",
-}, smithy.ShapeTypeStructure, 6)
-var AccessBudgetDetails_startTime *smithy.Schema
-
-var AccessBudgetDetails_endTime *smithy.Schema
-
-var AccessBudgetDetails_remainingBudget *smithy.Schema
-
-var AccessBudgetDetails_budget *smithy.Schema
-
-var AccessBudgetDetails_budgetType *smithy.Schema
-
-var AccessBudgetDetails_autoRefresh *smithy.Schema
-
-var _AccessBudgetDetailsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AccessBudgetDetailsList",
-}, smithy.ShapeTypeList, 1)
-var _AccessBudgetDetailsList_member *smithy.Schema
-
-var AccessBudgetsPrivacyTemplateParametersInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AccessBudgetsPrivacyTemplateParametersInput",
-}, smithy.ShapeTypeStructure, 2)
-var AccessBudgetsPrivacyTemplateParametersInput_budgetParameters *smithy.Schema
-
-var AccessBudgetsPrivacyTemplateParametersInput_resourceArn *smithy.Schema
-
-var AccessBudgetsPrivacyTemplateParametersOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AccessBudgetsPrivacyTemplateParametersOutput",
-}, smithy.ShapeTypeStructure, 2)
-var AccessBudgetsPrivacyTemplateParametersOutput_budgetParameters *smithy.Schema
-
-var AccessBudgetsPrivacyTemplateParametersOutput_resourceArn *smithy.Schema
-
-var AccessBudgetsPrivacyTemplateUpdateParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AccessBudgetsPrivacyTemplateUpdateParameters",
-}, smithy.ShapeTypeStructure, 1)
-var AccessBudgetsPrivacyTemplateUpdateParameters_budgetParameters *smithy.Schema
-
-var AccessBudgetType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AccessBudgetType",
-}, smithy.ShapeTypeEnum, 4)
-var AccessBudgetType_CALENDAR_DAY *smithy.Schema
-
-var AccessBudgetType_CALENDAR_MONTH *smithy.Schema
-
-var AccessBudgetType_CALENDAR_WEEK *smithy.Schema
-
-var AccessBudgetType_LIFETIME *smithy.Schema
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_message *smithy.Schema
-
-var AccessDeniedException_reason *smithy.Schema
-
-var _AccessDeniedExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AccessDeniedExceptionReason",
-}, smithy.ShapeTypeString, 0)
-
-var _AccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AccountId",
-}, smithy.ShapeTypeString, 0)
-
-var _AccountIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AccountIdList",
-}, smithy.ShapeTypeList, 1)
-var _AccountIdList_member *smithy.Schema
-
-var AdditionalAnalyses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AdditionalAnalyses",
-}, smithy.ShapeTypeEnum, 3)
-var AdditionalAnalyses_ALLOWED *smithy.Schema
-
-var AdditionalAnalyses_REQUIRED *smithy.Schema
-
-var AdditionalAnalyses_NOT_ALLOWED *smithy.Schema
-
-var _AdditionalAnalysesResourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AdditionalAnalysesResourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var AggregateColumn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AggregateColumn",
-}, smithy.ShapeTypeStructure, 2)
-var AggregateColumn_columnNames *smithy.Schema
-
-var AggregateColumn_function *smithy.Schema
-
-var _AggregateColumnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AggregateColumnList",
-}, smithy.ShapeTypeList, 1)
-var _AggregateColumnList_member *smithy.Schema
-
-var _AggregateFunctionName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AggregateFunctionName",
-}, smithy.ShapeTypeString, 0)
-
-var AggregationConstraint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AggregationConstraint",
-}, smithy.ShapeTypeStructure, 3)
-var AggregationConstraint_columnName *smithy.Schema
-
-var AggregationConstraint_minimum *smithy.Schema
-
-var AggregationConstraint_type *smithy.Schema
-
-var _AggregationConstraints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AggregationConstraints",
-}, smithy.ShapeTypeList, 1)
-var _AggregationConstraints_member *smithy.Schema
-
-var AggregationThreshold = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AggregationThreshold",
-}, smithy.ShapeTypeStructure, 5)
-var AggregationThreshold_identityColumns *smithy.Schema
-
-var AggregationThreshold_minimumIdentityCount *smithy.Schema
-
-var AggregationThreshold_type *smithy.Schema
-
-var AggregationThreshold_outputColumnThresholds *smithy.Schema
-
-var AggregationThreshold_allowedAggregateExpressionType *smithy.Schema
-
-var _AggregationThresholdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AggregationThresholdList",
-}, smithy.ShapeTypeList, 1)
-var _AggregationThresholdList_member *smithy.Schema
-
-var AggregationThresholdType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AggregationThresholdType",
-}, smithy.ShapeTypeEnum, 1)
-var AggregationThresholdType_COUNT_DISTINCT *smithy.Schema
-
-var _AggregationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AggregationType",
-}, smithy.ShapeTypeString, 0)
-
-var _AllowedAdditionalAnalyses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AllowedAdditionalAnalyses",
-}, smithy.ShapeTypeList, 1)
-var _AllowedAdditionalAnalyses_member *smithy.Schema
-
-var AllowedAggregateExpressionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AllowedAggregateExpressionType",
-}, smithy.ShapeTypeEnum, 2)
-var AllowedAggregateExpressionType_COLUMNS_ONLY *smithy.Schema
-
-var AllowedAggregateExpressionType_ANY_EXPRESSION *smithy.Schema
-
-var _AllowedAnalysesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AllowedAnalysesList",
-}, smithy.ShapeTypeList, 1)
-var _AllowedAnalysesList_member *smithy.Schema
-
-var _AllowedAnalysisProviderList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AllowedAnalysisProviderList",
-}, smithy.ShapeTypeList, 1)
-var _AllowedAnalysisProviderList_member *smithy.Schema
-
-var _AllowedColumnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AllowedColumnList",
-}, smithy.ShapeTypeList, 1)
-var _AllowedColumnList_member *smithy.Schema
-
-var _AllowedResultReceivers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AllowedResultReceivers",
-}, smithy.ShapeTypeList, 1)
-var _AllowedResultReceivers_member *smithy.Schema
-
-var _AllowedResultRegions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AllowedResultRegions",
-}, smithy.ShapeTypeList, 1)
-var _AllowedResultRegions_member *smithy.Schema
-
-var AnalysisFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisFormat",
-}, smithy.ShapeTypeEnum, 2)
-var AnalysisFormat_SQL *smithy.Schema
-
-var AnalysisFormat_PYSPARK_1_0 *smithy.Schema
-
-var _AnalysisIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var AnalysisLogExport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisLogExport",
-}, smithy.ShapeTypeStructure, 9)
-var AnalysisLogExport_analysisLogExportId *smithy.Schema
-
-var AnalysisLogExport_analysisId *smithy.Schema
-
-var AnalysisLogExport_analysisType *smithy.Schema
-
-var AnalysisLogExport_membershipId *smithy.Schema
-
-var AnalysisLogExport_status *smithy.Schema
-
-var AnalysisLogExport_resultConfiguration *smithy.Schema
-
-var AnalysisLogExport_createTime *smithy.Schema
-
-var AnalysisLogExport_updateTime *smithy.Schema
-
-var AnalysisLogExport_error *smithy.Schema
-
-var AnalysisLogExportError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisLogExportError",
-}, smithy.ShapeTypeStructure, 2)
-var AnalysisLogExportError_code *smithy.Schema
-
-var AnalysisLogExportError_message *smithy.Schema
-
-var _AnalysisLogExportIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisLogExportIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var AnalysisLogExportOutputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisLogExportOutputConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var AnalysisLogExportOutputConfiguration_s3 *smithy.Schema
-
-var AnalysisLogExportResultConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisLogExportResultConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var AnalysisLogExportResultConfiguration_outputConfiguration *smithy.Schema
-
-var AnalysisLogExportS3OutputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisLogExportS3OutputConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var AnalysisLogExportS3OutputConfiguration_bucket *smithy.Schema
-
-var AnalysisLogExportS3OutputConfiguration_keyPrefix *smithy.Schema
-
-var AnalysisLogExportStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisLogExportStatus",
-}, smithy.ShapeTypeEnum, 3)
-var AnalysisLogExportStatus_IN_PROGRESS *smithy.Schema
-
-var AnalysisLogExportStatus_SUCCESS *smithy.Schema
-
-var AnalysisLogExportStatus_FAILED *smithy.Schema
-
-var AnalysisLogExportSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisLogExportSummary",
-}, smithy.ShapeTypeStructure, 5)
-var AnalysisLogExportSummary_analysisLogExportId *smithy.Schema
-
-var AnalysisLogExportSummary_analysisId *smithy.Schema
-
-var AnalysisLogExportSummary_analysisType *smithy.Schema
-
-var AnalysisLogExportSummary_status *smithy.Schema
-
-var AnalysisLogExportSummary_createTime *smithy.Schema
-
-var _AnalysisLogExportSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisLogExportSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _AnalysisLogExportSummaryList_member *smithy.Schema
-
-var AnalysisMethod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisMethod",
-}, smithy.ShapeTypeEnum, 3)
-var AnalysisMethod_DIRECT_QUERY *smithy.Schema
-
-var AnalysisMethod_DIRECT_JOB *smithy.Schema
-
-var AnalysisMethod_MULTIPLE *smithy.Schema
-
-var AnalysisParameter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisParameter",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var AnalysisParameter_name *smithy.Schema
-
-var AnalysisParameter_type *smithy.Schema
-
-var AnalysisParameter_defaultValue *smithy.Schema
-
-var _AnalysisParameterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisParameterList",
-}, smithy.ShapeTypeList, 1)
-var _AnalysisParameterList_member *smithy.Schema
-
-var AnalysisRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisRule",
-}, smithy.ShapeTypeStructure, 8)
-var AnalysisRule_collaborationId *smithy.Schema
-
-var AnalysisRule_type *smithy.Schema
-
-var AnalysisRule_name *smithy.Schema
-
-var AnalysisRule_createTime *smithy.Schema
-
-var AnalysisRule_updateTime *smithy.Schema
-
-var AnalysisRule_policy *smithy.Schema
-
-var AnalysisRule_collaborationPolicy *smithy.Schema
-
-var AnalysisRule_consolidatedPolicy *smithy.Schema
-
-var AnalysisRuleAggregation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisRuleAggregation",
-}, smithy.ShapeTypeStructure, 8)
-var AnalysisRuleAggregation_aggregateColumns *smithy.Schema
-
-var AnalysisRuleAggregation_joinColumns *smithy.Schema
-
-var AnalysisRuleAggregation_joinRequired *smithy.Schema
-
-var AnalysisRuleAggregation_allowedJoinOperators *smithy.Schema
-
-var AnalysisRuleAggregation_dimensionColumns *smithy.Schema
-
-var AnalysisRuleAggregation_scalarFunctions *smithy.Schema
-
-var AnalysisRuleAggregation_outputConstraints *smithy.Schema
-
-var AnalysisRuleAggregation_additionalAnalyses *smithy.Schema
-
-var _AnalysisRuleColumnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisRuleColumnList",
-}, smithy.ShapeTypeList, 1)
-var _AnalysisRuleColumnList_member *smithy.Schema
-
-var _AnalysisRuleColumnName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisRuleColumnName",
-}, smithy.ShapeTypeString, 0)
-
-var _AnalysisRuleColumnNameList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisRuleColumnNameList",
-}, smithy.ShapeTypeList, 1)
-var _AnalysisRuleColumnNameList_member *smithy.Schema
-
-var AnalysisRuleCustom = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisRuleCustom",
-}, smithy.ShapeTypeStructure, 9)
-var AnalysisRuleCustom_allowedAnalyses *smithy.Schema
-
-var AnalysisRuleCustom_allowedAnalysisProviders *smithy.Schema
-
-var AnalysisRuleCustom_additionalAnalyses *smithy.Schema
-
-var AnalysisRuleCustom_disallowedOutputColumns *smithy.Schema
-
-var AnalysisRuleCustom_differentialPrivacy *smithy.Schema
-
-var AnalysisRuleCustom_aggregationThresholds *smithy.Schema
-
-var AnalysisRuleCustom_comparisonControls *smithy.Schema
-
-var AnalysisRuleCustom_allowedResultReceivers *smithy.Schema
-
-var AnalysisRuleCustom_allowedAdditionalAnalyses *smithy.Schema
-
-var AnalysisRuleIdMappingTable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisRuleIdMappingTable",
-}, smithy.ShapeTypeStructure, 3)
-var AnalysisRuleIdMappingTable_joinColumns *smithy.Schema
-
-var AnalysisRuleIdMappingTable_queryConstraints *smithy.Schema
-
-var AnalysisRuleIdMappingTable_dimensionColumns *smithy.Schema
-
-var AnalysisRuleList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisRuleList",
-}, smithy.ShapeTypeStructure, 4)
-var AnalysisRuleList_joinColumns *smithy.Schema
-
-var AnalysisRuleList_allowedJoinOperators *smithy.Schema
-
-var AnalysisRuleList_listColumns *smithy.Schema
-
-var AnalysisRuleList_additionalAnalyses *smithy.Schema
-
-var AnalysisRulePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisRulePolicy",
-}, smithy.ShapeTypeUnion, 1)
-var AnalysisRulePolicy_v1 *smithy.Schema
-
-var AnalysisRulePolicyV1 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisRulePolicyV1",
-}, smithy.ShapeTypeUnion, 4)
-var AnalysisRulePolicyV1_list *smithy.Schema
-
-var AnalysisRulePolicyV1_aggregation *smithy.Schema
-
-var AnalysisRulePolicyV1_custom *smithy.Schema
-
-var AnalysisRulePolicyV1_idMappingTable *smithy.Schema
-
-var AnalysisRuleType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisRuleType",
-}, smithy.ShapeTypeEnum, 4)
-var AnalysisRuleType_AGGREGATION *smithy.Schema
-
-var AnalysisRuleType_LIST *smithy.Schema
-
-var AnalysisRuleType_CUSTOM *smithy.Schema
-
-var AnalysisRuleType_ID_MAPPING_TABLE *smithy.Schema
-
-var _AnalysisRuleTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisRuleTypeList",
-}, smithy.ShapeTypeList, 1)
-var _AnalysisRuleTypeList_member *smithy.Schema
-
-var AnalysisSchema = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisSchema",
-}, smithy.ShapeTypeStructure, 1)
-var AnalysisSchema_referencedTables *smithy.Schema
-
-var AnalysisSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisSource",
-}, smithy.ShapeTypeUnion, 2)
-var AnalysisSource_text *smithy.Schema
-
-var AnalysisSource_artifacts *smithy.Schema
-
-var AnalysisSourceMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisSourceMetadata",
-}, smithy.ShapeTypeUnion, 1)
-var AnalysisSourceMetadata_artifacts *smithy.Schema
-
-var AnalysisTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisTemplate",
-}, smithy.ShapeTypeStructure, 18)
-var AnalysisTemplate_id *smithy.Schema
-
-var AnalysisTemplate_arn *smithy.Schema
-
-var AnalysisTemplate_collaborationId *smithy.Schema
-
-var AnalysisTemplate_collaborationArn *smithy.Schema
-
-var AnalysisTemplate_membershipId *smithy.Schema
-
-var AnalysisTemplate_membershipArn *smithy.Schema
-
-var AnalysisTemplate_description *smithy.Schema
-
-var AnalysisTemplate_name *smithy.Schema
-
-var AnalysisTemplate_createTime *smithy.Schema
-
-var AnalysisTemplate_updateTime *smithy.Schema
-
-var AnalysisTemplate_schema *smithy.Schema
-
-var AnalysisTemplate_format *smithy.Schema
-
-var AnalysisTemplate_source *smithy.Schema
-
-var AnalysisTemplate_sourceMetadata *smithy.Schema
-
-var AnalysisTemplate_analysisParameters *smithy.Schema
-
-var AnalysisTemplate_validations *smithy.Schema
-
-var AnalysisTemplate_errorMessageConfiguration *smithy.Schema
-
-var AnalysisTemplate_syntheticDataParameters *smithy.Schema
-
-var _AnalysisTemplateArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisTemplateArn",
-}, smithy.ShapeTypeString, 0)
-
-var _AnalysisTemplateArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisTemplateArnList",
-}, smithy.ShapeTypeList, 1)
-var _AnalysisTemplateArnList_member *smithy.Schema
-
-var _AnalysisTemplateArnOrQueryWildcard = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisTemplateArnOrQueryWildcard",
-}, smithy.ShapeTypeString, 0)
-
-var AnalysisTemplateArtifact = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisTemplateArtifact",
-}, smithy.ShapeTypeStructure, 1)
-var AnalysisTemplateArtifact_location *smithy.Schema
-
-var _AnalysisTemplateArtifactList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisTemplateArtifactList",
-}, smithy.ShapeTypeList, 1)
-var _AnalysisTemplateArtifactList_member *smithy.Schema
-
-var AnalysisTemplateArtifactMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisTemplateArtifactMetadata",
-}, smithy.ShapeTypeStructure, 2)
-var AnalysisTemplateArtifactMetadata_entryPointHash *smithy.Schema
-
-var AnalysisTemplateArtifactMetadata_additionalArtifactHashes *smithy.Schema
-
-var AnalysisTemplateArtifacts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisTemplateArtifacts",
-}, smithy.ShapeTypeStructure, 3)
-var AnalysisTemplateArtifacts_entryPoint *smithy.Schema
-
-var AnalysisTemplateArtifacts_additionalArtifacts *smithy.Schema
-
-var AnalysisTemplateArtifacts_roleArn *smithy.Schema
-
-var _AnalysisTemplateIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisTemplateIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var AnalysisTemplateSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisTemplateSummary",
-}, smithy.ShapeTypeStructure, 11)
-var AnalysisTemplateSummary_arn *smithy.Schema
-
-var AnalysisTemplateSummary_createTime *smithy.Schema
-
-var AnalysisTemplateSummary_id *smithy.Schema
-
-var AnalysisTemplateSummary_name *smithy.Schema
-
-var AnalysisTemplateSummary_updateTime *smithy.Schema
-
-var AnalysisTemplateSummary_membershipArn *smithy.Schema
-
-var AnalysisTemplateSummary_membershipId *smithy.Schema
-
-var AnalysisTemplateSummary_collaborationArn *smithy.Schema
-
-var AnalysisTemplateSummary_collaborationId *smithy.Schema
-
-var AnalysisTemplateSummary_description *smithy.Schema
-
-var AnalysisTemplateSummary_isSyntheticData *smithy.Schema
-
-var _AnalysisTemplateSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisTemplateSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _AnalysisTemplateSummaryList_member *smithy.Schema
-
-var _AnalysisTemplateText = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisTemplateText",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var AnalysisTemplateValidationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisTemplateValidationStatus",
-}, smithy.ShapeTypeEnum, 3)
-var AnalysisTemplateValidationStatus_VALID *smithy.Schema
-
-var AnalysisTemplateValidationStatus_INVALID *smithy.Schema
-
-var AnalysisTemplateValidationStatus_UNABLE_TO_VALIDATE *smithy.Schema
-
-var AnalysisTemplateValidationStatusDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisTemplateValidationStatusDetail",
-}, smithy.ShapeTypeStructure, 3)
-var AnalysisTemplateValidationStatusDetail_type *smithy.Schema
-
-var AnalysisTemplateValidationStatusDetail_status *smithy.Schema
-
-var AnalysisTemplateValidationStatusDetail_reasons *smithy.Schema
-
-var _AnalysisTemplateValidationStatusDetailList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisTemplateValidationStatusDetailList",
-}, smithy.ShapeTypeList, 1)
-var _AnalysisTemplateValidationStatusDetailList_member *smithy.Schema
-
-var AnalysisTemplateValidationStatusReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisTemplateValidationStatusReason",
-}, smithy.ShapeTypeStructure, 1)
-var AnalysisTemplateValidationStatusReason_message *smithy.Schema
-
-var _AnalysisTemplateValidationStatusReasonList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisTemplateValidationStatusReasonList",
-}, smithy.ShapeTypeList, 1)
-var _AnalysisTemplateValidationStatusReasonList_member *smithy.Schema
-
-var AnalysisTemplateValidationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisTemplateValidationType",
-}, smithy.ShapeTypeEnum, 1)
-var AnalysisTemplateValidationType_DIFFERENTIAL_PRIVACY *smithy.Schema
-
-var AnalysisType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalysisType",
-}, smithy.ShapeTypeEnum, 2)
-var AnalysisType_DIRECT_ANALYSIS *smithy.Schema
-
-var AnalysisType_ADDITIONAL_ANALYSIS *smithy.Schema
-
-var AnalyticsEngine = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AnalyticsEngine",
-}, smithy.ShapeTypeEnum, 2)
-var AnalyticsEngine_SPARK *smithy.Schema
-
-var AnalyticsEngine_CLEAN_ROOMS_SQL *smithy.Schema
-
-var ApprovalStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ApprovalStatus",
-}, smithy.ShapeTypeEnum, 3)
-var ApprovalStatus_APPROVED *smithy.Schema
-
-var ApprovalStatus_DENIED *smithy.Schema
-
-var ApprovalStatus_PENDING *smithy.Schema
-
-var ApprovalStatusDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ApprovalStatusDetails",
-}, smithy.ShapeTypeStructure, 1)
-var ApprovalStatusDetails_status *smithy.Schema
-
-var _ApprovalStatuses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ApprovalStatuses",
-}, smithy.ShapeTypeMap, 2)
-var _ApprovalStatuses_key *smithy.Schema
-
-var _ApprovalStatuses_value *smithy.Schema
-
-var _AthenaCatalogName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AthenaCatalogName",
-}, smithy.ShapeTypeString, 0)
-
-var _AthenaDatabaseName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AthenaDatabaseName",
-}, smithy.ShapeTypeString, 0)
-
-var _AthenaOutputLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AthenaOutputLocation",
-}, smithy.ShapeTypeString, 0)
-
-var _AthenaTableName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AthenaTableName",
-}, smithy.ShapeTypeString, 0)
-
-var AthenaTableReference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AthenaTableReference",
-}, smithy.ShapeTypeStructure, 6)
-var AthenaTableReference_region *smithy.Schema
-
-var AthenaTableReference_workGroup *smithy.Schema
-
-var AthenaTableReference_outputLocation *smithy.Schema
-
-var AthenaTableReference_databaseName *smithy.Schema
-
-var AthenaTableReference_tableName *smithy.Schema
-
-var AthenaTableReference_catalogName *smithy.Schema
-
-var _AthenaWorkGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AthenaWorkGroup",
-}, smithy.ShapeTypeString, 0)
-
-var AutoApprovedChangeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AutoApprovedChangeType",
-}, smithy.ShapeTypeEnum, 5)
-var AutoApprovedChangeType_ADD_MEMBER *smithy.Schema
-
-var AutoApprovedChangeType_GRANT_RECEIVE_RESULTS_ABILITY *smithy.Schema
-
-var AutoApprovedChangeType_REVOKE_RECEIVE_RESULTS_ABILITY *smithy.Schema
-
-var AutoApprovedChangeType_GRANT_EXPORT_QUERY_ANALYSIS_LOG_ABILITY *smithy.Schema
-
-var AutoApprovedChangeType_REVOKE_EXPORT_QUERY_ANALYSIS_LOG_ABILITY *smithy.Schema
-
-var _AutoApprovedChangeTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AutoApprovedChangeTypeList",
-}, smithy.ShapeTypeList, 1)
-var _AutoApprovedChangeTypeList_member *smithy.Schema
-
-var AutoRefreshMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "AutoRefreshMode",
-}, smithy.ShapeTypeEnum, 2)
-var AutoRefreshMode_ENABLED *smithy.Schema
-
-var AutoRefreshMode_DISABLED *smithy.Schema
-
-var BaseTableDependencyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "BaseTableDependencyType",
-}, smithy.ShapeTypeEnum, 3)
-var BaseTableDependencyType_TABLE *smithy.Schema
-
-var BaseTableDependencyType_INTERMEDIATE_TABLE *smithy.Schema
-
-var BaseTableDependencyType_ID_MAPPING_TABLE *smithy.Schema
-
-var BaseTableParentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "BaseTableParentType",
-}, smithy.ShapeTypeEnum, 2)
-var BaseTableParentType_DIRECT *smithy.Schema
-
-var BaseTableParentType_INDIRECT *smithy.Schema
-
-var BatchGetCollaborationAnalysisTemplateError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "BatchGetCollaborationAnalysisTemplateError",
-}, smithy.ShapeTypeStructure, 3)
-var BatchGetCollaborationAnalysisTemplateError_arn *smithy.Schema
-
-var BatchGetCollaborationAnalysisTemplateError_code *smithy.Schema
-
-var BatchGetCollaborationAnalysisTemplateError_message *smithy.Schema
-
-var _BatchGetCollaborationAnalysisTemplateErrorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "BatchGetCollaborationAnalysisTemplateErrorList",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetCollaborationAnalysisTemplateErrorList_member *smithy.Schema
-
-var BatchGetSchemaAnalysisRuleError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "BatchGetSchemaAnalysisRuleError",
-}, smithy.ShapeTypeStructure, 4)
-var BatchGetSchemaAnalysisRuleError_name *smithy.Schema
-
-var BatchGetSchemaAnalysisRuleError_type *smithy.Schema
-
-var BatchGetSchemaAnalysisRuleError_code *smithy.Schema
-
-var BatchGetSchemaAnalysisRuleError_message *smithy.Schema
-
-var _BatchGetSchemaAnalysisRuleErrorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "BatchGetSchemaAnalysisRuleErrorList",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetSchemaAnalysisRuleErrorList_member *smithy.Schema
-
-var BatchGetSchemaError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "BatchGetSchemaError",
-}, smithy.ShapeTypeStructure, 3)
-var BatchGetSchemaError_name *smithy.Schema
-
-var BatchGetSchemaError_code *smithy.Schema
-
-var BatchGetSchemaError_message *smithy.Schema
-
-var _BatchGetSchemaErrorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "BatchGetSchemaErrorList",
-}, smithy.ShapeTypeList, 1)
-var _BatchGetSchemaErrorList_member *smithy.Schema
-
-var BilledJobResourceUtilization = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "BilledJobResourceUtilization",
-}, smithy.ShapeTypeStructure, 1)
-var BilledJobResourceUtilization_units *smithy.Schema
-
-var BilledResourceUtilization = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "BilledResourceUtilization",
-}, smithy.ShapeTypeStructure, 1)
-var BilledResourceUtilization_units *smithy.Schema
-
-var _Budget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "Budget",
-}, smithy.ShapeTypeInteger, 0)
-
-var _BudgetedResourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "BudgetedResourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var BudgetParameter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "BudgetParameter",
-}, smithy.ShapeTypeStructure, 3)
-var BudgetParameter_type *smithy.Schema
-
-var BudgetParameter_budget *smithy.Schema
-
-var BudgetParameter_autoRefresh *smithy.Schema
-
-var _BudgetParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "BudgetParameters",
-}, smithy.ShapeTypeList, 1)
-var _BudgetParameters_member *smithy.Schema
-
-var Change = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "Change",
-}, smithy.ShapeTypeStructure, 3)
-var Change_specificationType *smithy.Schema
-
-var Change_specification *smithy.Schema
-
-var Change_types *smithy.Schema
-
-var ChangeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ChangeInput",
-}, smithy.ShapeTypeStructure, 2)
-var ChangeInput_specificationType *smithy.Schema
-
-var ChangeInput_specification *smithy.Schema
-
-var _ChangeInputList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ChangeInputList",
-}, smithy.ShapeTypeList, 1)
-var _ChangeInputList_member *smithy.Schema
-
-var _ChangeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ChangeList",
-}, smithy.ShapeTypeList, 1)
-var _ChangeList_member *smithy.Schema
-
-var ChangeRequestAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ChangeRequestAction",
-}, smithy.ShapeTypeEnum, 4)
-var ChangeRequestAction_APPROVE *smithy.Schema
-
-var ChangeRequestAction_DENY *smithy.Schema
-
-var ChangeRequestAction_CANCEL *smithy.Schema
-
-var ChangeRequestAction_COMMIT *smithy.Schema
-
-var ChangeRequestStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ChangeRequestStatus",
-}, smithy.ShapeTypeEnum, 5)
-var ChangeRequestStatus_PENDING *smithy.Schema
-
-var ChangeRequestStatus_APPROVED *smithy.Schema
-
-var ChangeRequestStatus_CANCELLED *smithy.Schema
-
-var ChangeRequestStatus_DENIED *smithy.Schema
-
-var ChangeRequestStatus_COMMITTED *smithy.Schema
-
-var ChangeSpecification = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ChangeSpecification",
-}, smithy.ShapeTypeUnion, 2)
-var ChangeSpecification_member *smithy.Schema
-
-var ChangeSpecification_collaboration *smithy.Schema
-
-var ChangeSpecificationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ChangeSpecificationType",
-}, smithy.ShapeTypeEnum, 2)
-var ChangeSpecificationType_MEMBER *smithy.Schema
-
-var ChangeSpecificationType_COLLABORATION *smithy.Schema
-
-var ChangeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ChangeType",
-}, smithy.ShapeTypeEnum, 12)
-var ChangeType_ADD_MEMBER *smithy.Schema
-
-var ChangeType_GRANT_RECEIVE_RESULTS_ABILITY *smithy.Schema
-
-var ChangeType_REVOKE_RECEIVE_RESULTS_ABILITY *smithy.Schema
-
-var ChangeType_EDIT_AUTO_APPROVED_CHANGE_TYPES *smithy.Schema
-
-var ChangeType_ADD_PAYER_CANDIDATE *smithy.Schema
-
-var ChangeType_REMOVE_PAYER_CANDIDATE *smithy.Schema
-
-var ChangeType_GRANT_CAN_RECEIVE_MODEL_OUTPUT *smithy.Schema
-
-var ChangeType_GRANT_CAN_RECEIVE_INFERENCE_OUTPUT *smithy.Schema
-
-var ChangeType_REVOKE_CAN_RECEIVE_MODEL_OUTPUT *smithy.Schema
-
-var ChangeType_REVOKE_CAN_RECEIVE_INFERENCE_OUTPUT *smithy.Schema
-
-var ChangeType_GRANT_EXPORT_QUERY_ANALYSIS_LOG_ABILITY *smithy.Schema
-
-var ChangeType_REVOKE_EXPORT_QUERY_ANALYSIS_LOG_ABILITY *smithy.Schema
-
-var _ChangeTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ChangeTypeList",
-}, smithy.ShapeTypeList, 1)
-var _ChangeTypeList_member *smithy.Schema
-
-var ChildResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ChildResource",
-}, smithy.ShapeTypeStructure, 5)
-var ChildResource_resourceId *smithy.Schema
-
-var ChildResource_resourceType *smithy.Schema
-
-var ChildResource_resourceName *smithy.Schema
-
-var ChildResource_ownerAccountId *smithy.Schema
-
-var ChildResource_resourceStatus *smithy.Schema
-
-var _ChildResourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ChildResourceList",
-}, smithy.ShapeTypeList, 1)
-var _ChildResourceList_member *smithy.Schema
-
-var ChildResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ChildResourceType",
-}, smithy.ShapeTypeEnum, 1)
-var ChildResourceType_INTERMEDIATE_TABLE *smithy.Schema
-
-var _CleanroomsArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CleanroomsArn",
-}, smithy.ShapeTypeString, 0)
-
-var Collaboration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "Collaboration",
-}, smithy.ShapeTypeStructure, 18)
-var Collaboration_id *smithy.Schema
-
-var Collaboration_arn *smithy.Schema
-
-var Collaboration_name *smithy.Schema
-
-var Collaboration_description *smithy.Schema
-
-var Collaboration_creatorAccountId *smithy.Schema
-
-var Collaboration_creatorDisplayName *smithy.Schema
-
-var Collaboration_createTime *smithy.Schema
-
-var Collaboration_updateTime *smithy.Schema
-
-var Collaboration_memberStatus *smithy.Schema
-
-var Collaboration_membershipId *smithy.Schema
-
-var Collaboration_membershipArn *smithy.Schema
-
-var Collaboration_dataEncryptionMetadata *smithy.Schema
-
-var Collaboration_queryLogStatus *smithy.Schema
-
-var Collaboration_jobLogStatus *smithy.Schema
-
-var Collaboration_analyticsEngine *smithy.Schema
-
-var Collaboration_autoApprovedChangeTypes *smithy.Schema
-
-var Collaboration_allowedResultRegions *smithy.Schema
-
-var Collaboration_isMetricsEnabled *smithy.Schema
-
-var CollaborationAnalysisTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CollaborationAnalysisTemplate",
-}, smithy.ShapeTypeStructure, 17)
-var CollaborationAnalysisTemplate_id *smithy.Schema
-
-var CollaborationAnalysisTemplate_arn *smithy.Schema
-
-var CollaborationAnalysisTemplate_collaborationId *smithy.Schema
-
-var CollaborationAnalysisTemplate_collaborationArn *smithy.Schema
-
-var CollaborationAnalysisTemplate_description *smithy.Schema
-
-var CollaborationAnalysisTemplate_creatorAccountId *smithy.Schema
-
-var CollaborationAnalysisTemplate_name *smithy.Schema
-
-var CollaborationAnalysisTemplate_createTime *smithy.Schema
-
-var CollaborationAnalysisTemplate_updateTime *smithy.Schema
-
-var CollaborationAnalysisTemplate_schema *smithy.Schema
-
-var CollaborationAnalysisTemplate_format *smithy.Schema
-
-var CollaborationAnalysisTemplate_source *smithy.Schema
-
-var CollaborationAnalysisTemplate_sourceMetadata *smithy.Schema
-
-var CollaborationAnalysisTemplate_analysisParameters *smithy.Schema
-
-var CollaborationAnalysisTemplate_validations *smithy.Schema
-
-var CollaborationAnalysisTemplate_errorMessageConfiguration *smithy.Schema
-
-var CollaborationAnalysisTemplate_syntheticDataParameters *smithy.Schema
-
-var _CollaborationAnalysisTemplateList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CollaborationAnalysisTemplateList",
-}, smithy.ShapeTypeList, 1)
-var _CollaborationAnalysisTemplateList_member *smithy.Schema
-
-var CollaborationAnalysisTemplateSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CollaborationAnalysisTemplateSummary",
-}, smithy.ShapeTypeStructure, 10)
-var CollaborationAnalysisTemplateSummary_arn *smithy.Schema
-
-var CollaborationAnalysisTemplateSummary_createTime *smithy.Schema
-
-var CollaborationAnalysisTemplateSummary_id *smithy.Schema
-
-var CollaborationAnalysisTemplateSummary_name *smithy.Schema
-
-var CollaborationAnalysisTemplateSummary_updateTime *smithy.Schema
-
-var CollaborationAnalysisTemplateSummary_collaborationArn *smithy.Schema
-
-var CollaborationAnalysisTemplateSummary_collaborationId *smithy.Schema
-
-var CollaborationAnalysisTemplateSummary_creatorAccountId *smithy.Schema
-
-var CollaborationAnalysisTemplateSummary_description *smithy.Schema
-
-var CollaborationAnalysisTemplateSummary_isSyntheticData *smithy.Schema
-
-var _CollaborationAnalysisTemplateSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CollaborationAnalysisTemplateSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _CollaborationAnalysisTemplateSummaryList_member *smithy.Schema
-
-var _CollaborationArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CollaborationArn",
-}, smithy.ShapeTypeString, 0)
-
-var CollaborationChangeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CollaborationChangeRequest",
-}, smithy.ShapeTypeStructure, 8)
-var CollaborationChangeRequest_id *smithy.Schema
-
-var CollaborationChangeRequest_collaborationId *smithy.Schema
-
-var CollaborationChangeRequest_createTime *smithy.Schema
-
-var CollaborationChangeRequest_updateTime *smithy.Schema
-
-var CollaborationChangeRequest_status *smithy.Schema
-
-var CollaborationChangeRequest_isAutoApproved *smithy.Schema
-
-var CollaborationChangeRequest_changes *smithy.Schema
-
-var CollaborationChangeRequest_approvals *smithy.Schema
-
-var _CollaborationChangeRequestIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CollaborationChangeRequestIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var CollaborationChangeRequestSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CollaborationChangeRequestSummary",
-}, smithy.ShapeTypeStructure, 8)
-var CollaborationChangeRequestSummary_id *smithy.Schema
-
-var CollaborationChangeRequestSummary_collaborationId *smithy.Schema
-
-var CollaborationChangeRequestSummary_createTime *smithy.Schema
-
-var CollaborationChangeRequestSummary_updateTime *smithy.Schema
-
-var CollaborationChangeRequestSummary_status *smithy.Schema
-
-var CollaborationChangeRequestSummary_isAutoApproved *smithy.Schema
-
-var CollaborationChangeRequestSummary_changes *smithy.Schema
-
-var CollaborationChangeRequestSummary_approvals *smithy.Schema
-
-var _CollaborationChangeRequestSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CollaborationChangeRequestSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _CollaborationChangeRequestSummaryList_member *smithy.Schema
-
-var CollaborationChangeSpecification = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CollaborationChangeSpecification",
-}, smithy.ShapeTypeStructure, 1)
-var CollaborationChangeSpecification_autoApprovedChangeTypes *smithy.Schema
-
-var CollaborationConfiguredAudienceModelAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CollaborationConfiguredAudienceModelAssociation",
-}, smithy.ShapeTypeStructure, 10)
-var CollaborationConfiguredAudienceModelAssociation_id *smithy.Schema
-
-var CollaborationConfiguredAudienceModelAssociation_arn *smithy.Schema
-
-var CollaborationConfiguredAudienceModelAssociation_collaborationId *smithy.Schema
-
-var CollaborationConfiguredAudienceModelAssociation_collaborationArn *smithy.Schema
-
-var CollaborationConfiguredAudienceModelAssociation_configuredAudienceModelArn *smithy.Schema
-
-var CollaborationConfiguredAudienceModelAssociation_name *smithy.Schema
-
-var CollaborationConfiguredAudienceModelAssociation_description *smithy.Schema
-
-var CollaborationConfiguredAudienceModelAssociation_creatorAccountId *smithy.Schema
-
-var CollaborationConfiguredAudienceModelAssociation_createTime *smithy.Schema
-
-var CollaborationConfiguredAudienceModelAssociation_updateTime *smithy.Schema
-
-var CollaborationConfiguredAudienceModelAssociationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CollaborationConfiguredAudienceModelAssociationSummary",
-}, smithy.ShapeTypeStructure, 9)
-var CollaborationConfiguredAudienceModelAssociationSummary_arn *smithy.Schema
-
-var CollaborationConfiguredAudienceModelAssociationSummary_createTime *smithy.Schema
-
-var CollaborationConfiguredAudienceModelAssociationSummary_id *smithy.Schema
-
-var CollaborationConfiguredAudienceModelAssociationSummary_name *smithy.Schema
-
-var CollaborationConfiguredAudienceModelAssociationSummary_updateTime *smithy.Schema
-
-var CollaborationConfiguredAudienceModelAssociationSummary_collaborationArn *smithy.Schema
-
-var CollaborationConfiguredAudienceModelAssociationSummary_collaborationId *smithy.Schema
-
-var CollaborationConfiguredAudienceModelAssociationSummary_creatorAccountId *smithy.Schema
-
-var CollaborationConfiguredAudienceModelAssociationSummary_description *smithy.Schema
-
-var _CollaborationConfiguredAudienceModelAssociationSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CollaborationConfiguredAudienceModelAssociationSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _CollaborationConfiguredAudienceModelAssociationSummaryList_member *smithy.Schema
-
-var _CollaborationDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CollaborationDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _CollaborationIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CollaborationIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var CollaborationIdNamespaceAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CollaborationIdNamespaceAssociation",
-}, smithy.ShapeTypeStructure, 12)
-var CollaborationIdNamespaceAssociation_id *smithy.Schema
-
-var CollaborationIdNamespaceAssociation_arn *smithy.Schema
-
-var CollaborationIdNamespaceAssociation_collaborationId *smithy.Schema
-
-var CollaborationIdNamespaceAssociation_collaborationArn *smithy.Schema
-
-var CollaborationIdNamespaceAssociation_name *smithy.Schema
-
-var CollaborationIdNamespaceAssociation_description *smithy.Schema
-
-var CollaborationIdNamespaceAssociation_creatorAccountId *smithy.Schema
-
-var CollaborationIdNamespaceAssociation_createTime *smithy.Schema
-
-var CollaborationIdNamespaceAssociation_updateTime *smithy.Schema
-
-var CollaborationIdNamespaceAssociation_inputReferenceConfig *smithy.Schema
-
-var CollaborationIdNamespaceAssociation_inputReferenceProperties *smithy.Schema
-
-var CollaborationIdNamespaceAssociation_idMappingConfig *smithy.Schema
-
-var CollaborationIdNamespaceAssociationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CollaborationIdNamespaceAssociationSummary",
-}, smithy.ShapeTypeStructure, 11)
-var CollaborationIdNamespaceAssociationSummary_arn *smithy.Schema
-
-var CollaborationIdNamespaceAssociationSummary_createTime *smithy.Schema
-
-var CollaborationIdNamespaceAssociationSummary_id *smithy.Schema
-
-var CollaborationIdNamespaceAssociationSummary_updateTime *smithy.Schema
-
-var CollaborationIdNamespaceAssociationSummary_collaborationArn *smithy.Schema
-
-var CollaborationIdNamespaceAssociationSummary_collaborationId *smithy.Schema
-
-var CollaborationIdNamespaceAssociationSummary_creatorAccountId *smithy.Schema
-
-var CollaborationIdNamespaceAssociationSummary_inputReferenceConfig *smithy.Schema
-
-var CollaborationIdNamespaceAssociationSummary_name *smithy.Schema
-
-var CollaborationIdNamespaceAssociationSummary_description *smithy.Schema
-
-var CollaborationIdNamespaceAssociationSummary_inputReferenceProperties *smithy.Schema
-
-var _CollaborationIdNamespaceAssociationSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CollaborationIdNamespaceAssociationSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _CollaborationIdNamespaceAssociationSummaryList_member *smithy.Schema
-
-var CollaborationJobLogStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CollaborationJobLogStatus",
-}, smithy.ShapeTypeEnum, 2)
-var CollaborationJobLogStatus_ENABLED *smithy.Schema
-
-var CollaborationJobLogStatus_DISABLED *smithy.Schema
-
-var _CollaborationName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CollaborationName",
-}, smithy.ShapeTypeString, 0)
-
-var CollaborationPrivacyBudgetSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CollaborationPrivacyBudgetSummary",
-}, smithy.ShapeTypeStructure, 10)
-var CollaborationPrivacyBudgetSummary_id *smithy.Schema
-
-var CollaborationPrivacyBudgetSummary_privacyBudgetTemplateId *smithy.Schema
-
-var CollaborationPrivacyBudgetSummary_privacyBudgetTemplateArn *smithy.Schema
-
-var CollaborationPrivacyBudgetSummary_collaborationId *smithy.Schema
-
-var CollaborationPrivacyBudgetSummary_collaborationArn *smithy.Schema
-
-var CollaborationPrivacyBudgetSummary_creatorAccountId *smithy.Schema
-
-var CollaborationPrivacyBudgetSummary_type *smithy.Schema
-
-var CollaborationPrivacyBudgetSummary_createTime *smithy.Schema
-
-var CollaborationPrivacyBudgetSummary_updateTime *smithy.Schema
-
-var CollaborationPrivacyBudgetSummary_budget *smithy.Schema
-
-var _CollaborationPrivacyBudgetSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CollaborationPrivacyBudgetSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _CollaborationPrivacyBudgetSummaryList_member *smithy.Schema
-
-var CollaborationPrivacyBudgetTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CollaborationPrivacyBudgetTemplate",
-}, smithy.ShapeTypeStructure, 10)
-var CollaborationPrivacyBudgetTemplate_id *smithy.Schema
-
-var CollaborationPrivacyBudgetTemplate_arn *smithy.Schema
-
-var CollaborationPrivacyBudgetTemplate_collaborationId *smithy.Schema
-
-var CollaborationPrivacyBudgetTemplate_collaborationArn *smithy.Schema
-
-var CollaborationPrivacyBudgetTemplate_creatorAccountId *smithy.Schema
-
-var CollaborationPrivacyBudgetTemplate_createTime *smithy.Schema
-
-var CollaborationPrivacyBudgetTemplate_updateTime *smithy.Schema
-
-var CollaborationPrivacyBudgetTemplate_privacyBudgetType *smithy.Schema
-
-var CollaborationPrivacyBudgetTemplate_autoRefresh *smithy.Schema
-
-var CollaborationPrivacyBudgetTemplate_parameters *smithy.Schema
-
-var CollaborationPrivacyBudgetTemplateSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CollaborationPrivacyBudgetTemplateSummary",
-}, smithy.ShapeTypeStructure, 8)
-var CollaborationPrivacyBudgetTemplateSummary_id *smithy.Schema
-
-var CollaborationPrivacyBudgetTemplateSummary_arn *smithy.Schema
-
-var CollaborationPrivacyBudgetTemplateSummary_collaborationId *smithy.Schema
-
-var CollaborationPrivacyBudgetTemplateSummary_collaborationArn *smithy.Schema
-
-var CollaborationPrivacyBudgetTemplateSummary_creatorAccountId *smithy.Schema
-
-var CollaborationPrivacyBudgetTemplateSummary_privacyBudgetType *smithy.Schema
-
-var CollaborationPrivacyBudgetTemplateSummary_createTime *smithy.Schema
-
-var CollaborationPrivacyBudgetTemplateSummary_updateTime *smithy.Schema
-
-var _CollaborationPrivacyBudgetTemplateSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CollaborationPrivacyBudgetTemplateSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _CollaborationPrivacyBudgetTemplateSummaryList_member *smithy.Schema
-
-var CollaborationQueryLogStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CollaborationQueryLogStatus",
-}, smithy.ShapeTypeEnum, 2)
-var CollaborationQueryLogStatus_ENABLED *smithy.Schema
-
-var CollaborationQueryLogStatus_DISABLED *smithy.Schema
-
-var CollaborationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CollaborationSummary",
-}, smithy.ShapeTypeStructure, 11)
-var CollaborationSummary_id *smithy.Schema
-
-var CollaborationSummary_arn *smithy.Schema
-
-var CollaborationSummary_name *smithy.Schema
-
-var CollaborationSummary_creatorAccountId *smithy.Schema
-
-var CollaborationSummary_creatorDisplayName *smithy.Schema
-
-var CollaborationSummary_createTime *smithy.Schema
-
-var CollaborationSummary_updateTime *smithy.Schema
-
-var CollaborationSummary_memberStatus *smithy.Schema
-
-var CollaborationSummary_membershipId *smithy.Schema
-
-var CollaborationSummary_membershipArn *smithy.Schema
-
-var CollaborationSummary_analyticsEngine *smithy.Schema
-
-var _CollaborationSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CollaborationSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _CollaborationSummaryList_member *smithy.Schema
-
-var Column = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "Column",
-}, smithy.ShapeTypeStructure, 2)
-var Column_name *smithy.Schema
-
-var Column_type *smithy.Schema
-
-var ColumnClassificationDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ColumnClassificationDetails",
-}, smithy.ShapeTypeStructure, 1)
-var ColumnClassificationDetails_columnMapping *smithy.Schema
-
-var ColumnLineageEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ColumnLineageEntry",
-}, smithy.ShapeTypeStructure, 6)
-var ColumnLineageEntry_column *smithy.Schema
-
-var ColumnLineageEntry_sourceColumn *smithy.Schema
-
-var ColumnLineageEntry_sourceName *smithy.Schema
-
-var ColumnLineageEntry_sourceId *smithy.Schema
-
-var ColumnLineageEntry_sourceType *smithy.Schema
-
-var ColumnLineageEntry_sourceAccountId *smithy.Schema
-
-var _ColumnLineageList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ColumnLineageList",
-}, smithy.ShapeTypeList, 1)
-var _ColumnLineageList_member *smithy.Schema
-
-var _ColumnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ColumnList",
-}, smithy.ShapeTypeList, 1)
-var _ColumnList_member *smithy.Schema
-
-var _ColumnMappingList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ColumnMappingList",
-}, smithy.ShapeTypeList, 1)
-var _ColumnMappingList_member *smithy.Schema
-
-var _ColumnName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ColumnName",
-}, smithy.ShapeTypeString, 0)
-
-var _ColumnTypeString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ColumnTypeString",
-}, smithy.ShapeTypeString, 0)
-
-var CommercialRegion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CommercialRegion",
-}, smithy.ShapeTypeEnum, 33)
-var CommercialRegion_US_WEST_1 *smithy.Schema
-
-var CommercialRegion_US_WEST_2 *smithy.Schema
-
-var CommercialRegion_US_EAST_1 *smithy.Schema
-
-var CommercialRegion_US_EAST_2 *smithy.Schema
-
-var CommercialRegion_AF_SOUTH_1 *smithy.Schema
-
-var CommercialRegion_AP_EAST_1 *smithy.Schema
-
-var CommercialRegion_AP_SOUTH_2 *smithy.Schema
-
-var CommercialRegion_AP_SOUTHEAST_1 *smithy.Schema
-
-var CommercialRegion_AP_SOUTHEAST_2 *smithy.Schema
-
-var CommercialRegion_AP_SOUTHEAST_3 *smithy.Schema
-
-var CommercialRegion_AP_SOUTHEAST_5 *smithy.Schema
-
-var CommercialRegion_AP_SOUTHEAST_4 *smithy.Schema
-
-var CommercialRegion_AP_SOUTHEAST_7 *smithy.Schema
-
-var CommercialRegion_AP_SOUTH_1 *smithy.Schema
-
-var CommercialRegion_AP_NORTHEAST_3 *smithy.Schema
-
-var CommercialRegion_AP_NORTHEAST_1 *smithy.Schema
-
-var CommercialRegion_AP_NORTHEAST_2 *smithy.Schema
-
-var CommercialRegion_CA_CENTRAL_1 *smithy.Schema
-
-var CommercialRegion_CA_WEST_1 *smithy.Schema
-
-var CommercialRegion_EU_SOUTH_1 *smithy.Schema
-
-var CommercialRegion_EU_WEST_3 *smithy.Schema
-
-var CommercialRegion_EU_SOUTH_2 *smithy.Schema
-
-var CommercialRegion_EU_CENTRAL_2 *smithy.Schema
-
-var CommercialRegion_EU_CENTRAL_1 *smithy.Schema
-
-var CommercialRegion_EU_NORTH_1 *smithy.Schema
-
-var CommercialRegion_EU_WEST_1 *smithy.Schema
-
-var CommercialRegion_EU_WEST_2 *smithy.Schema
-
-var CommercialRegion_ME_SOUTH_1 *smithy.Schema
-
-var CommercialRegion_ME_CENTRAL_1 *smithy.Schema
-
-var CommercialRegion_IL_CENTRAL_1 *smithy.Schema
-
-var CommercialRegion_SA_EAST_1 *smithy.Schema
-
-var CommercialRegion_MX_CENTRAL_1 *smithy.Schema
-
-var CommercialRegion_AP_EAST_2 *smithy.Schema
-
-var ComparisonControls = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ComparisonControls",
-}, smithy.ShapeTypeStructure, 2)
-var ComparisonControls_allowedLiteralComparisonColumns *smithy.Schema
-
-var ComparisonControls_allowedColumnComparisonColumns *smithy.Schema
-
-var ComputeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ComputeConfiguration",
-}, smithy.ShapeTypeUnion, 1)
-var ComputeConfiguration_worker *smithy.Schema
-
-var ConfigurationDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConfigurationDetails",
-}, smithy.ShapeTypeUnion, 1)
-var ConfigurationDetails_directAnalysisConfigurationDetails *smithy.Schema
-
-var _ConfiguredAudienceModelArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConfiguredAudienceModelArn",
-}, smithy.ShapeTypeString, 0)
-
-var ConfiguredAudienceModelAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConfiguredAudienceModelAssociation",
-}, smithy.ShapeTypeStructure, 12)
-var ConfiguredAudienceModelAssociation_id *smithy.Schema
-
-var ConfiguredAudienceModelAssociation_arn *smithy.Schema
-
-var ConfiguredAudienceModelAssociation_configuredAudienceModelArn *smithy.Schema
-
-var ConfiguredAudienceModelAssociation_membershipId *smithy.Schema
-
-var ConfiguredAudienceModelAssociation_membershipArn *smithy.Schema
-
-var ConfiguredAudienceModelAssociation_collaborationId *smithy.Schema
-
-var ConfiguredAudienceModelAssociation_collaborationArn *smithy.Schema
-
-var ConfiguredAudienceModelAssociation_name *smithy.Schema
-
-var ConfiguredAudienceModelAssociation_manageResourcePolicies *smithy.Schema
-
-var ConfiguredAudienceModelAssociation_description *smithy.Schema
-
-var ConfiguredAudienceModelAssociation_createTime *smithy.Schema
-
-var ConfiguredAudienceModelAssociation_updateTime *smithy.Schema
-
-var _ConfiguredAudienceModelAssociationArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConfiguredAudienceModelAssociationArn",
-}, smithy.ShapeTypeString, 0)
-
-var _ConfiguredAudienceModelAssociationIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConfiguredAudienceModelAssociationIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var _ConfiguredAudienceModelAssociationName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConfiguredAudienceModelAssociationName",
-}, smithy.ShapeTypeString, 0)
-
-var ConfiguredAudienceModelAssociationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConfiguredAudienceModelAssociationSummary",
-}, smithy.ShapeTypeStructure, 11)
-var ConfiguredAudienceModelAssociationSummary_membershipId *smithy.Schema
-
-var ConfiguredAudienceModelAssociationSummary_membershipArn *smithy.Schema
-
-var ConfiguredAudienceModelAssociationSummary_collaborationArn *smithy.Schema
-
-var ConfiguredAudienceModelAssociationSummary_collaborationId *smithy.Schema
-
-var ConfiguredAudienceModelAssociationSummary_createTime *smithy.Schema
-
-var ConfiguredAudienceModelAssociationSummary_updateTime *smithy.Schema
-
-var ConfiguredAudienceModelAssociationSummary_id *smithy.Schema
-
-var ConfiguredAudienceModelAssociationSummary_arn *smithy.Schema
-
-var ConfiguredAudienceModelAssociationSummary_name *smithy.Schema
-
-var ConfiguredAudienceModelAssociationSummary_configuredAudienceModelArn *smithy.Schema
-
-var ConfiguredAudienceModelAssociationSummary_description *smithy.Schema
-
-var _ConfiguredAudienceModelAssociationSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConfiguredAudienceModelAssociationSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ConfiguredAudienceModelAssociationSummaryList_member *smithy.Schema
-
-var ConfiguredTable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConfiguredTable",
-}, smithy.ShapeTypeStructure, 11)
-var ConfiguredTable_id *smithy.Schema
-
-var ConfiguredTable_arn *smithy.Schema
-
-var ConfiguredTable_name *smithy.Schema
-
-var ConfiguredTable_description *smithy.Schema
-
-var ConfiguredTable_tableReference *smithy.Schema
-
-var ConfiguredTable_createTime *smithy.Schema
-
-var ConfiguredTable_updateTime *smithy.Schema
-
-var ConfiguredTable_analysisRuleTypes *smithy.Schema
-
-var ConfiguredTable_analysisMethod *smithy.Schema
-
-var ConfiguredTable_allowedColumns *smithy.Schema
-
-var ConfiguredTable_selectedAnalysisMethods *smithy.Schema
-
-var ConfiguredTableAnalysisRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConfiguredTableAnalysisRule",
-}, smithy.ShapeTypeStructure, 6)
-var ConfiguredTableAnalysisRule_configuredTableId *smithy.Schema
-
-var ConfiguredTableAnalysisRule_configuredTableArn *smithy.Schema
-
-var ConfiguredTableAnalysisRule_policy *smithy.Schema
-
-var ConfiguredTableAnalysisRule_type *smithy.Schema
-
-var ConfiguredTableAnalysisRule_createTime *smithy.Schema
-
-var ConfiguredTableAnalysisRule_updateTime *smithy.Schema
-
-var ConfiguredTableAnalysisRulePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConfiguredTableAnalysisRulePolicy",
-}, smithy.ShapeTypeUnion, 1)
-var ConfiguredTableAnalysisRulePolicy_v1 *smithy.Schema
-
-var ConfiguredTableAnalysisRulePolicyV1 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConfiguredTableAnalysisRulePolicyV1",
-}, smithy.ShapeTypeUnion, 3)
-var ConfiguredTableAnalysisRulePolicyV1_list *smithy.Schema
-
-var ConfiguredTableAnalysisRulePolicyV1_aggregation *smithy.Schema
-
-var ConfiguredTableAnalysisRulePolicyV1_custom *smithy.Schema
-
-var ConfiguredTableAnalysisRuleType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConfiguredTableAnalysisRuleType",
-}, smithy.ShapeTypeEnum, 3)
-var ConfiguredTableAnalysisRuleType_AGGREGATION *smithy.Schema
-
-var ConfiguredTableAnalysisRuleType_LIST *smithy.Schema
-
-var ConfiguredTableAnalysisRuleType_CUSTOM *smithy.Schema
-
-var _ConfiguredTableAnalysisRuleTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConfiguredTableAnalysisRuleTypeList",
-}, smithy.ShapeTypeList, 1)
-var _ConfiguredTableAnalysisRuleTypeList_member *smithy.Schema
-
-var _ConfiguredTableArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConfiguredTableArn",
-}, smithy.ShapeTypeString, 0)
-
-var ConfiguredTableAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConfiguredTableAssociation",
-}, smithy.ShapeTypeStructure, 13)
-var ConfiguredTableAssociation_arn *smithy.Schema
-
-var ConfiguredTableAssociation_id *smithy.Schema
-
-var ConfiguredTableAssociation_configuredTableId *smithy.Schema
-
-var ConfiguredTableAssociation_configuredTableArn *smithy.Schema
-
-var ConfiguredTableAssociation_membershipId *smithy.Schema
-
-var ConfiguredTableAssociation_membershipArn *smithy.Schema
-
-var ConfiguredTableAssociation_roleArn *smithy.Schema
-
-var ConfiguredTableAssociation_name *smithy.Schema
-
-var ConfiguredTableAssociation_description *smithy.Schema
-
-var ConfiguredTableAssociation_analysisRuleTypes *smithy.Schema
-
-var ConfiguredTableAssociation_createTime *smithy.Schema
-
-var ConfiguredTableAssociation_updateTime *smithy.Schema
-
-var ConfiguredTableAssociation_childResources *smithy.Schema
-
-var ConfiguredTableAssociationAnalysisRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConfiguredTableAssociationAnalysisRule",
-}, smithy.ShapeTypeStructure, 7)
-var ConfiguredTableAssociationAnalysisRule_membershipIdentifier *smithy.Schema
-
-var ConfiguredTableAssociationAnalysisRule_configuredTableAssociationId *smithy.Schema
-
-var ConfiguredTableAssociationAnalysisRule_configuredTableAssociationArn *smithy.Schema
-
-var ConfiguredTableAssociationAnalysisRule_policy *smithy.Schema
-
-var ConfiguredTableAssociationAnalysisRule_type *smithy.Schema
-
-var ConfiguredTableAssociationAnalysisRule_createTime *smithy.Schema
-
-var ConfiguredTableAssociationAnalysisRule_updateTime *smithy.Schema
-
-var ConfiguredTableAssociationAnalysisRuleAggregation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConfiguredTableAssociationAnalysisRuleAggregation",
-}, smithy.ShapeTypeStructure, 2)
-var ConfiguredTableAssociationAnalysisRuleAggregation_allowedResultReceivers *smithy.Schema
-
-var ConfiguredTableAssociationAnalysisRuleAggregation_allowedAdditionalAnalyses *smithy.Schema
-
-var ConfiguredTableAssociationAnalysisRuleCustom = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConfiguredTableAssociationAnalysisRuleCustom",
-}, smithy.ShapeTypeStructure, 2)
-var ConfiguredTableAssociationAnalysisRuleCustom_allowedResultReceivers *smithy.Schema
-
-var ConfiguredTableAssociationAnalysisRuleCustom_allowedAdditionalAnalyses *smithy.Schema
-
-var ConfiguredTableAssociationAnalysisRuleList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConfiguredTableAssociationAnalysisRuleList",
-}, smithy.ShapeTypeStructure, 2)
-var ConfiguredTableAssociationAnalysisRuleList_allowedResultReceivers *smithy.Schema
-
-var ConfiguredTableAssociationAnalysisRuleList_allowedAdditionalAnalyses *smithy.Schema
-
-var ConfiguredTableAssociationAnalysisRulePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConfiguredTableAssociationAnalysisRulePolicy",
-}, smithy.ShapeTypeUnion, 1)
-var ConfiguredTableAssociationAnalysisRulePolicy_v1 *smithy.Schema
-
-var ConfiguredTableAssociationAnalysisRulePolicyV1 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConfiguredTableAssociationAnalysisRulePolicyV1",
-}, smithy.ShapeTypeUnion, 3)
-var ConfiguredTableAssociationAnalysisRulePolicyV1_list *smithy.Schema
-
-var ConfiguredTableAssociationAnalysisRulePolicyV1_aggregation *smithy.Schema
-
-var ConfiguredTableAssociationAnalysisRulePolicyV1_custom *smithy.Schema
-
-var ConfiguredTableAssociationAnalysisRuleType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConfiguredTableAssociationAnalysisRuleType",
-}, smithy.ShapeTypeEnum, 3)
-var ConfiguredTableAssociationAnalysisRuleType_AGGREGATION *smithy.Schema
-
-var ConfiguredTableAssociationAnalysisRuleType_LIST *smithy.Schema
-
-var ConfiguredTableAssociationAnalysisRuleType_CUSTOM *smithy.Schema
-
-var _ConfiguredTableAssociationAnalysisRuleTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConfiguredTableAssociationAnalysisRuleTypeList",
-}, smithy.ShapeTypeList, 1)
-var _ConfiguredTableAssociationAnalysisRuleTypeList_member *smithy.Schema
-
-var _ConfiguredTableAssociationArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConfiguredTableAssociationArn",
-}, smithy.ShapeTypeString, 0)
-
-var _ConfiguredTableAssociationIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConfiguredTableAssociationIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var ConfiguredTableAssociationSchemaTypeProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConfiguredTableAssociationSchemaTypeProperties",
-}, smithy.ShapeTypeStructure, 1)
-var ConfiguredTableAssociationSchemaTypeProperties_configuredTableAssociationId *smithy.Schema
-
-var ConfiguredTableAssociationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConfiguredTableAssociationSummary",
-}, smithy.ShapeTypeStructure, 9)
-var ConfiguredTableAssociationSummary_configuredTableId *smithy.Schema
-
-var ConfiguredTableAssociationSummary_membershipId *smithy.Schema
-
-var ConfiguredTableAssociationSummary_membershipArn *smithy.Schema
-
-var ConfiguredTableAssociationSummary_name *smithy.Schema
-
-var ConfiguredTableAssociationSummary_createTime *smithy.Schema
-
-var ConfiguredTableAssociationSummary_updateTime *smithy.Schema
-
-var ConfiguredTableAssociationSummary_id *smithy.Schema
-
-var ConfiguredTableAssociationSummary_arn *smithy.Schema
-
-var ConfiguredTableAssociationSummary_analysisRuleTypes *smithy.Schema
-
-var _ConfiguredTableAssociationSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConfiguredTableAssociationSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ConfiguredTableAssociationSummaryList_member *smithy.Schema
-
-var _ConfiguredTableIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConfiguredTableIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var ConfiguredTableSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConfiguredTableSummary",
-}, smithy.ShapeTypeStructure, 8)
-var ConfiguredTableSummary_id *smithy.Schema
-
-var ConfiguredTableSummary_arn *smithy.Schema
-
-var ConfiguredTableSummary_name *smithy.Schema
-
-var ConfiguredTableSummary_createTime *smithy.Schema
-
-var ConfiguredTableSummary_updateTime *smithy.Schema
-
-var ConfiguredTableSummary_analysisRuleTypes *smithy.Schema
-
-var ConfiguredTableSummary_analysisMethod *smithy.Schema
-
-var ConfiguredTableSummary_selectedAnalysisMethods *smithy.Schema
-
-var _ConfiguredTableSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConfiguredTableSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ConfiguredTableSummaryList_member *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.HTTPError{Code: 409})
-var ConflictException_message *smithy.Schema
-
-var ConflictException_resourceId *smithy.Schema
-
-var ConflictException_resourceType *smithy.Schema
-
-var ConflictException_reason *smithy.Schema
-
-var _ConflictExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConflictExceptionReason",
-}, smithy.ShapeTypeString, 0)
-
-var ConsolidatedPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConsolidatedPolicy",
-}, smithy.ShapeTypeUnion, 1)
-var ConsolidatedPolicy_v1 *smithy.Schema
-
-var ConsolidatedPolicyAggregation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConsolidatedPolicyAggregation",
-}, smithy.ShapeTypeStructure, 10)
-var ConsolidatedPolicyAggregation_aggregateColumns *smithy.Schema
-
-var ConsolidatedPolicyAggregation_joinColumns *smithy.Schema
-
-var ConsolidatedPolicyAggregation_joinRequired *smithy.Schema
-
-var ConsolidatedPolicyAggregation_allowedJoinOperators *smithy.Schema
-
-var ConsolidatedPolicyAggregation_dimensionColumns *smithy.Schema
-
-var ConsolidatedPolicyAggregation_scalarFunctions *smithy.Schema
-
-var ConsolidatedPolicyAggregation_outputConstraints *smithy.Schema
-
-var ConsolidatedPolicyAggregation_additionalAnalyses *smithy.Schema
-
-var ConsolidatedPolicyAggregation_allowedResultReceivers *smithy.Schema
-
-var ConsolidatedPolicyAggregation_allowedAdditionalAnalyses *smithy.Schema
-
-var ConsolidatedPolicyCustom = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConsolidatedPolicyCustom",
-}, smithy.ShapeTypeStructure, 9)
-var ConsolidatedPolicyCustom_allowedAnalyses *smithy.Schema
-
-var ConsolidatedPolicyCustom_allowedAnalysisProviders *smithy.Schema
-
-var ConsolidatedPolicyCustom_additionalAnalyses *smithy.Schema
-
-var ConsolidatedPolicyCustom_disallowedOutputColumns *smithy.Schema
-
-var ConsolidatedPolicyCustom_differentialPrivacy *smithy.Schema
-
-var ConsolidatedPolicyCustom_aggregationThresholds *smithy.Schema
-
-var ConsolidatedPolicyCustom_comparisonControls *smithy.Schema
-
-var ConsolidatedPolicyCustom_allowedResultReceivers *smithy.Schema
-
-var ConsolidatedPolicyCustom_allowedAdditionalAnalyses *smithy.Schema
-
-var ConsolidatedPolicyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConsolidatedPolicyList",
-}, smithy.ShapeTypeStructure, 6)
-var ConsolidatedPolicyList_joinColumns *smithy.Schema
-
-var ConsolidatedPolicyList_allowedJoinOperators *smithy.Schema
-
-var ConsolidatedPolicyList_listColumns *smithy.Schema
-
-var ConsolidatedPolicyList_additionalAnalyses *smithy.Schema
-
-var ConsolidatedPolicyList_allowedResultReceivers *smithy.Schema
-
-var ConsolidatedPolicyList_allowedAdditionalAnalyses *smithy.Schema
-
-var ConsolidatedPolicyV1 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ConsolidatedPolicyV1",
-}, smithy.ShapeTypeUnion, 3)
-var ConsolidatedPolicyV1_list *smithy.Schema
-
-var ConsolidatedPolicyV1_aggregation *smithy.Schema
-
-var ConsolidatedPolicyV1_custom *smithy.Schema
-
-var _CustomMLMemberAbilities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CustomMLMemberAbilities",
-}, smithy.ShapeTypeList, 1)
-var _CustomMLMemberAbilities_member *smithy.Schema
-
-var CustomMLMemberAbility = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CustomMLMemberAbility",
-}, smithy.ShapeTypeEnum, 2)
-var CustomMLMemberAbility_CAN_RECEIVE_MODEL_OUTPUT *smithy.Schema
-
-var CustomMLMemberAbility_CAN_RECEIVE_INFERENCE_OUTPUT *smithy.Schema
-
-var DataEncryptionMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DataEncryptionMetadata",
-}, smithy.ShapeTypeStructure, 4)
-var DataEncryptionMetadata_allowCleartext *smithy.Schema
-
-var DataEncryptionMetadata_allowDuplicates *smithy.Schema
-
-var DataEncryptionMetadata_allowJoinsOnColumnsWithDifferentNames *smithy.Schema
-
-var DataEncryptionMetadata_preserveNulls *smithy.Schema
-
-var _DependencyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DependencyList",
-}, smithy.ShapeTypeList, 1)
-var _DependencyList_member *smithy.Schema
-
-var _DifferentialPrivacyAggregationExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DifferentialPrivacyAggregationExpression",
-}, smithy.ShapeTypeString, 0)
-
-var DifferentialPrivacyAggregationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DifferentialPrivacyAggregationType",
-}, smithy.ShapeTypeEnum, 5)
-var DifferentialPrivacyAggregationType_AVG *smithy.Schema
-
-var DifferentialPrivacyAggregationType_COUNT *smithy.Schema
-
-var DifferentialPrivacyAggregationType_COUNT_DISTINCT *smithy.Schema
-
-var DifferentialPrivacyAggregationType_SUM *smithy.Schema
-
-var DifferentialPrivacyAggregationType_STDDEV *smithy.Schema
-
-var DifferentialPrivacyColumn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DifferentialPrivacyColumn",
-}, smithy.ShapeTypeStructure, 1)
-var DifferentialPrivacyColumn_name *smithy.Schema
-
-var _DifferentialPrivacyColumnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DifferentialPrivacyColumnList",
-}, smithy.ShapeTypeList, 1)
-var _DifferentialPrivacyColumnList_member *smithy.Schema
-
-var DifferentialPrivacyConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DifferentialPrivacyConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var DifferentialPrivacyConfiguration_columns *smithy.Schema
-
-var DifferentialPrivacyParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DifferentialPrivacyParameters",
-}, smithy.ShapeTypeStructure, 1)
-var DifferentialPrivacyParameters_sensitivityParameters *smithy.Schema
-
-var DifferentialPrivacyPreviewAggregation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DifferentialPrivacyPreviewAggregation",
-}, smithy.ShapeTypeStructure, 2)
-var DifferentialPrivacyPreviewAggregation_type *smithy.Schema
-
-var DifferentialPrivacyPreviewAggregation_maxCount *smithy.Schema
-
-var _DifferentialPrivacyPreviewAggregationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DifferentialPrivacyPreviewAggregationList",
-}, smithy.ShapeTypeList, 1)
-var _DifferentialPrivacyPreviewAggregationList_member *smithy.Schema
-
-var DifferentialPrivacyPreviewParametersInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DifferentialPrivacyPreviewParametersInput",
-}, smithy.ShapeTypeStructure, 2)
-var DifferentialPrivacyPreviewParametersInput_epsilon *smithy.Schema
-
-var DifferentialPrivacyPreviewParametersInput_usersNoisePerQuery *smithy.Schema
-
-var DifferentialPrivacyPrivacyBudget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DifferentialPrivacyPrivacyBudget",
-}, smithy.ShapeTypeStructure, 2)
-var DifferentialPrivacyPrivacyBudget_aggregations *smithy.Schema
-
-var DifferentialPrivacyPrivacyBudget_epsilon *smithy.Schema
-
-var DifferentialPrivacyPrivacyBudgetAggregation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DifferentialPrivacyPrivacyBudgetAggregation",
-}, smithy.ShapeTypeStructure, 3)
-var DifferentialPrivacyPrivacyBudgetAggregation_type *smithy.Schema
-
-var DifferentialPrivacyPrivacyBudgetAggregation_maxCount *smithy.Schema
-
-var DifferentialPrivacyPrivacyBudgetAggregation_remainingCount *smithy.Schema
-
-var _DifferentialPrivacyPrivacyBudgetAggregationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DifferentialPrivacyPrivacyBudgetAggregationList",
-}, smithy.ShapeTypeList, 1)
-var _DifferentialPrivacyPrivacyBudgetAggregationList_member *smithy.Schema
-
-var DifferentialPrivacyPrivacyImpact = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DifferentialPrivacyPrivacyImpact",
-}, smithy.ShapeTypeStructure, 1)
-var DifferentialPrivacyPrivacyImpact_aggregations *smithy.Schema
-
-var DifferentialPrivacySensitivityParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DifferentialPrivacySensitivityParameters",
-}, smithy.ShapeTypeStructure, 5)
-var DifferentialPrivacySensitivityParameters_aggregationType *smithy.Schema
-
-var DifferentialPrivacySensitivityParameters_aggregationExpression *smithy.Schema
-
-var DifferentialPrivacySensitivityParameters_userContributionLimit *smithy.Schema
-
-var DifferentialPrivacySensitivityParameters_minColumnValue *smithy.Schema
-
-var DifferentialPrivacySensitivityParameters_maxColumnValue *smithy.Schema
-
-var _DifferentialPrivacySensitivityParametersList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DifferentialPrivacySensitivityParametersList",
-}, smithy.ShapeTypeList, 1)
-var _DifferentialPrivacySensitivityParametersList_member *smithy.Schema
-
-var DifferentialPrivacyTemplateParametersInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DifferentialPrivacyTemplateParametersInput",
-}, smithy.ShapeTypeStructure, 2)
-var DifferentialPrivacyTemplateParametersInput_epsilon *smithy.Schema
-
-var DifferentialPrivacyTemplateParametersInput_usersNoisePerQuery *smithy.Schema
-
-var DifferentialPrivacyTemplateParametersOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DifferentialPrivacyTemplateParametersOutput",
-}, smithy.ShapeTypeStructure, 2)
-var DifferentialPrivacyTemplateParametersOutput_epsilon *smithy.Schema
-
-var DifferentialPrivacyTemplateParametersOutput_usersNoisePerQuery *smithy.Schema
-
-var DifferentialPrivacyTemplateUpdateParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DifferentialPrivacyTemplateUpdateParameters",
-}, smithy.ShapeTypeStructure, 2)
-var DifferentialPrivacyTemplateUpdateParameters_epsilon *smithy.Schema
-
-var DifferentialPrivacyTemplateUpdateParameters_usersNoisePerQuery *smithy.Schema
-
-var DirectAnalysisConfigurationDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DirectAnalysisConfigurationDetails",
-}, smithy.ShapeTypeStructure, 1)
-var DirectAnalysisConfigurationDetails_receiverAccountIds *smithy.Schema
-
-var _DisplayName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DisplayName",
-}, smithy.ShapeTypeString, 0)
-
-var _Epsilon = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "Epsilon",
-}, smithy.ShapeTypeInteger, 0)
-
-var ErrorMessageConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ErrorMessageConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var ErrorMessageConfiguration_type *smithy.Schema
-
-var ErrorMessageType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ErrorMessageType",
-}, smithy.ShapeTypeEnum, 1)
-var ErrorMessageType_DETAILED *smithy.Schema
-
-var _FilterableMemberStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "FilterableMemberStatus",
-}, smithy.ShapeTypeString, 0)
-
-var _GenericResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GenericResourceName",
-}, smithy.ShapeTypeString, 0)
-
-var _GlueDatabaseName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GlueDatabaseName",
-}, smithy.ShapeTypeString, 0)
-
-var _GlueTableName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GlueTableName",
-}, smithy.ShapeTypeString, 0)
-
-var GlueTableReference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GlueTableReference",
-}, smithy.ShapeTypeStructure, 3)
-var GlueTableReference_region *smithy.Schema
-
-var GlueTableReference_tableName *smithy.Schema
-
-var GlueTableReference_databaseName *smithy.Schema
-
-var Hash = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "Hash",
-}, smithy.ShapeTypeStructure, 1)
-var Hash_sha256 *smithy.Schema
-
-var _HashList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "HashList",
-}, smithy.ShapeTypeList, 1)
-var _HashList_member *smithy.Schema
-
-var IdMappingConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IdMappingConfig",
-}, smithy.ShapeTypeStructure, 1)
-var IdMappingConfig_allowUseAsDimensionColumn *smithy.Schema
-
-var IdMappingTable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IdMappingTable",
-}, smithy.ShapeTypeStructure, 14)
-var IdMappingTable_id *smithy.Schema
-
-var IdMappingTable_arn *smithy.Schema
-
-var IdMappingTable_inputReferenceConfig *smithy.Schema
-
-var IdMappingTable_membershipId *smithy.Schema
-
-var IdMappingTable_membershipArn *smithy.Schema
-
-var IdMappingTable_collaborationId *smithy.Schema
-
-var IdMappingTable_collaborationArn *smithy.Schema
-
-var IdMappingTable_description *smithy.Schema
-
-var IdMappingTable_name *smithy.Schema
-
-var IdMappingTable_createTime *smithy.Schema
-
-var IdMappingTable_updateTime *smithy.Schema
-
-var IdMappingTable_inputReferenceProperties *smithy.Schema
-
-var IdMappingTable_kmsKeyArn *smithy.Schema
-
-var IdMappingTable_childResources *smithy.Schema
-
-var _IdMappingTableArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IdMappingTableArn",
-}, smithy.ShapeTypeString, 0)
-
-var _IdMappingTableInputReferenceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IdMappingTableInputReferenceArn",
-}, smithy.ShapeTypeString, 0)
-
-var IdMappingTableInputReferenceConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IdMappingTableInputReferenceConfig",
-}, smithy.ShapeTypeStructure, 2)
-var IdMappingTableInputReferenceConfig_inputReferenceArn *smithy.Schema
-
-var IdMappingTableInputReferenceConfig_manageResourcePolicies *smithy.Schema
-
-var IdMappingTableInputReferenceProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IdMappingTableInputReferenceProperties",
-}, smithy.ShapeTypeStructure, 1)
-var IdMappingTableInputReferenceProperties_idMappingTableInputSource *smithy.Schema
-
-var IdMappingTableInputSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IdMappingTableInputSource",
-}, smithy.ShapeTypeStructure, 2)
-var IdMappingTableInputSource_idNamespaceAssociationId *smithy.Schema
-
-var IdMappingTableInputSource_type *smithy.Schema
-
-var _IdMappingTableInputSourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IdMappingTableInputSourceList",
-}, smithy.ShapeTypeList, 1)
-var _IdMappingTableInputSourceList_member *smithy.Schema
-
-var IdMappingTableSchemaTypeProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IdMappingTableSchemaTypeProperties",
-}, smithy.ShapeTypeStructure, 2)
-var IdMappingTableSchemaTypeProperties_idMappingTableInputSource *smithy.Schema
-
-var IdMappingTableSchemaTypeProperties_idMappingTableId *smithy.Schema
-
-var IdMappingTableSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IdMappingTableSummary",
-}, smithy.ShapeTypeStructure, 11)
-var IdMappingTableSummary_collaborationArn *smithy.Schema
-
-var IdMappingTableSummary_collaborationId *smithy.Schema
-
-var IdMappingTableSummary_membershipId *smithy.Schema
-
-var IdMappingTableSummary_membershipArn *smithy.Schema
-
-var IdMappingTableSummary_createTime *smithy.Schema
-
-var IdMappingTableSummary_updateTime *smithy.Schema
-
-var IdMappingTableSummary_id *smithy.Schema
-
-var IdMappingTableSummary_arn *smithy.Schema
-
-var IdMappingTableSummary_description *smithy.Schema
-
-var IdMappingTableSummary_inputReferenceConfig *smithy.Schema
-
-var IdMappingTableSummary_name *smithy.Schema
-
-var _IdMappingTableSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IdMappingTableSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _IdMappingTableSummaryList_member *smithy.Schema
-
-var _IdMappingWorkflowsSupported = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IdMappingWorkflowsSupported",
-}, smithy.ShapeTypeList, 1)
-var _IdMappingWorkflowsSupported_member *smithy.Schema
-
-var IdNamespaceAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IdNamespaceAssociation",
-}, smithy.ShapeTypeStructure, 13)
-var IdNamespaceAssociation_id *smithy.Schema
-
-var IdNamespaceAssociation_arn *smithy.Schema
-
-var IdNamespaceAssociation_membershipId *smithy.Schema
-
-var IdNamespaceAssociation_membershipArn *smithy.Schema
-
-var IdNamespaceAssociation_collaborationId *smithy.Schema
-
-var IdNamespaceAssociation_collaborationArn *smithy.Schema
-
-var IdNamespaceAssociation_name *smithy.Schema
-
-var IdNamespaceAssociation_description *smithy.Schema
-
-var IdNamespaceAssociation_createTime *smithy.Schema
-
-var IdNamespaceAssociation_updateTime *smithy.Schema
-
-var IdNamespaceAssociation_inputReferenceConfig *smithy.Schema
-
-var IdNamespaceAssociation_inputReferenceProperties *smithy.Schema
-
-var IdNamespaceAssociation_idMappingConfig *smithy.Schema
-
-var _IdNamespaceAssociationArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IdNamespaceAssociationArn",
-}, smithy.ShapeTypeString, 0)
-
-var _IdNamespaceAssociationIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IdNamespaceAssociationIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var _IdNamespaceAssociationInputReferenceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IdNamespaceAssociationInputReferenceArn",
-}, smithy.ShapeTypeString, 0)
-
-var IdNamespaceAssociationInputReferenceConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IdNamespaceAssociationInputReferenceConfig",
-}, smithy.ShapeTypeStructure, 2)
-var IdNamespaceAssociationInputReferenceConfig_inputReferenceArn *smithy.Schema
-
-var IdNamespaceAssociationInputReferenceConfig_manageResourcePolicies *smithy.Schema
-
-var IdNamespaceAssociationInputReferenceProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IdNamespaceAssociationInputReferenceProperties",
-}, smithy.ShapeTypeStructure, 2)
-var IdNamespaceAssociationInputReferenceProperties_idNamespaceType *smithy.Schema
-
-var IdNamespaceAssociationInputReferenceProperties_idMappingWorkflowsSupported *smithy.Schema
-
-var IdNamespaceAssociationInputReferencePropertiesSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IdNamespaceAssociationInputReferencePropertiesSummary",
-}, smithy.ShapeTypeStructure, 1)
-var IdNamespaceAssociationInputReferencePropertiesSummary_idNamespaceType *smithy.Schema
-
-var IdNamespaceAssociationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IdNamespaceAssociationSummary",
-}, smithy.ShapeTypeStructure, 12)
-var IdNamespaceAssociationSummary_membershipId *smithy.Schema
-
-var IdNamespaceAssociationSummary_membershipArn *smithy.Schema
-
-var IdNamespaceAssociationSummary_collaborationArn *smithy.Schema
-
-var IdNamespaceAssociationSummary_collaborationId *smithy.Schema
-
-var IdNamespaceAssociationSummary_createTime *smithy.Schema
-
-var IdNamespaceAssociationSummary_updateTime *smithy.Schema
-
-var IdNamespaceAssociationSummary_id *smithy.Schema
-
-var IdNamespaceAssociationSummary_arn *smithy.Schema
-
-var IdNamespaceAssociationSummary_inputReferenceConfig *smithy.Schema
-
-var IdNamespaceAssociationSummary_name *smithy.Schema
-
-var IdNamespaceAssociationSummary_description *smithy.Schema
-
-var IdNamespaceAssociationSummary_inputReferenceProperties *smithy.Schema
-
-var _IdNamespaceAssociationSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IdNamespaceAssociationSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _IdNamespaceAssociationSummaryList_member *smithy.Schema
-
-var IdNamespaceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IdNamespaceType",
-}, smithy.ShapeTypeEnum, 2)
-var IdNamespaceType_SOURCE *smithy.Schema
-
-var IdNamespaceType_TARGET *smithy.Schema
-
-var InheritedAdditionalAnalyses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "InheritedAdditionalAnalyses",
-}, smithy.ShapeTypeStructure, 2)
-var InheritedAdditionalAnalyses_value *smithy.Schema
-
-var InheritedAdditionalAnalyses_sources *smithy.Schema
-
-var InheritedAdditionalAnalysesSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "InheritedAdditionalAnalysesSource",
-}, smithy.ShapeTypeStructure, 5)
-var InheritedAdditionalAnalysesSource_name *smithy.Schema
-
-var InheritedAdditionalAnalysesSource_id *smithy.Schema
-
-var InheritedAdditionalAnalysesSource_type *smithy.Schema
-
-var InheritedAdditionalAnalysesSource_value *smithy.Schema
-
-var InheritedAdditionalAnalysesSource_sourceAccountId *smithy.Schema
-
-var _InheritedAdditionalAnalysesSourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "InheritedAdditionalAnalysesSourceList",
-}, smithy.ShapeTypeList, 1)
-var _InheritedAdditionalAnalysesSourceList_member *smithy.Schema
-
-var InheritedAllowedAdditionalAnalyses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "InheritedAllowedAdditionalAnalyses",
-}, smithy.ShapeTypeStructure, 2)
-var InheritedAllowedAdditionalAnalyses_value *smithy.Schema
-
-var InheritedAllowedAdditionalAnalyses_sources *smithy.Schema
-
-var InheritedAllowedAdditionalAnalysesSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "InheritedAllowedAdditionalAnalysesSource",
-}, smithy.ShapeTypeStructure, 5)
-var InheritedAllowedAdditionalAnalysesSource_name *smithy.Schema
-
-var InheritedAllowedAdditionalAnalysesSource_id *smithy.Schema
-
-var InheritedAllowedAdditionalAnalysesSource_type *smithy.Schema
-
-var InheritedAllowedAdditionalAnalysesSource_value *smithy.Schema
-
-var InheritedAllowedAdditionalAnalysesSource_sourceAccountId *smithy.Schema
-
-var _InheritedAllowedAdditionalAnalysesSourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "InheritedAllowedAdditionalAnalysesSourceList",
-}, smithy.ShapeTypeList, 1)
-var _InheritedAllowedAdditionalAnalysesSourceList_member *smithy.Schema
-
-var InheritedAllowedResultReceivers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "InheritedAllowedResultReceivers",
-}, smithy.ShapeTypeStructure, 2)
-var InheritedAllowedResultReceivers_value *smithy.Schema
-
-var InheritedAllowedResultReceivers_sources *smithy.Schema
-
-var InheritedAllowedResultReceiversSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "InheritedAllowedResultReceiversSource",
-}, smithy.ShapeTypeStructure, 5)
-var InheritedAllowedResultReceiversSource_name *smithy.Schema
-
-var InheritedAllowedResultReceiversSource_id *smithy.Schema
-
-var InheritedAllowedResultReceiversSource_type *smithy.Schema
-
-var InheritedAllowedResultReceiversSource_value *smithy.Schema
-
-var InheritedAllowedResultReceiversSource_sourceAccountId *smithy.Schema
-
-var _InheritedAllowedResultReceiversSourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "InheritedAllowedResultReceiversSourceList",
-}, smithy.ShapeTypeList, 1)
-var _InheritedAllowedResultReceiversSourceList_member *smithy.Schema
-
-var InheritedDisallowedOutputColumns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "InheritedDisallowedOutputColumns",
-}, smithy.ShapeTypeStructure, 2)
-var InheritedDisallowedOutputColumns_value *smithy.Schema
-
-var InheritedDisallowedOutputColumns_columnLineage *smithy.Schema
-
-var IntermediateTable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IntermediateTable",
-}, smithy.ShapeTypeStructure, 20)
-var IntermediateTable_id *smithy.Schema
-
-var IntermediateTable_arn *smithy.Schema
-
-var IntermediateTable_name *smithy.Schema
-
-var IntermediateTable_description *smithy.Schema
-
-var IntermediateTable_membershipArn *smithy.Schema
-
-var IntermediateTable_membershipId *smithy.Schema
-
-var IntermediateTable_collaborationArn *smithy.Schema
-
-var IntermediateTable_collaborationId *smithy.Schema
-
-var IntermediateTable_childResources *smithy.Schema
-
-var IntermediateTable_createTime *smithy.Schema
-
-var IntermediateTable_updateTime *smithy.Schema
-
-var IntermediateTable_status *smithy.Schema
-
-var IntermediateTable_statusReason *smithy.Schema
-
-var IntermediateTable_kmsKeyArn *smithy.Schema
-
-var IntermediateTable_populationAnalysisConfiguration *smithy.Schema
-
-var IntermediateTable_retentionInDays *smithy.Schema
-
-var IntermediateTable_tableDependencies *smithy.Schema
-
-var IntermediateTable_intermediateTableVersion *smithy.Schema
-
-var IntermediateTable_analysisRuleTypes *smithy.Schema
-
-var IntermediateTable_schema *smithy.Schema
-
-var IntermediateTableActiveVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IntermediateTableActiveVersion",
-}, smithy.ShapeTypeStructure, 7)
-var IntermediateTableActiveVersion_versionId *smithy.Schema
-
-var IntermediateTableActiveVersion_analysisId *smithy.Schema
-
-var IntermediateTableActiveVersion_analysisType *smithy.Schema
-
-var IntermediateTableActiveVersion_kmsKeyArn *smithy.Schema
-
-var IntermediateTableActiveVersion_parameters *smithy.Schema
-
-var IntermediateTableActiveVersion_inheritedConstraints *smithy.Schema
-
-var IntermediateTableActiveVersion_expirationTime *smithy.Schema
-
-var IntermediateTableAnalysisRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IntermediateTableAnalysisRule",
-}, smithy.ShapeTypeStructure, 6)
-var IntermediateTableAnalysisRule_intermediateTableIdentifier *smithy.Schema
-
-var IntermediateTableAnalysisRule_intermediateTableArn *smithy.Schema
-
-var IntermediateTableAnalysisRule_analysisRulePolicy *smithy.Schema
-
-var IntermediateTableAnalysisRule_analysisRuleType *smithy.Schema
-
-var IntermediateTableAnalysisRule_createTime *smithy.Schema
-
-var IntermediateTableAnalysisRule_updateTime *smithy.Schema
-
-var IntermediateTableAnalysisRuleCustom = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IntermediateTableAnalysisRuleCustom",
-}, smithy.ShapeTypeStructure, 9)
-var IntermediateTableAnalysisRuleCustom_allowedAnalyses *smithy.Schema
-
-var IntermediateTableAnalysisRuleCustom_additionalAnalyses *smithy.Schema
-
-var IntermediateTableAnalysisRuleCustom_allowedAdditionalAnalyses *smithy.Schema
-
-var IntermediateTableAnalysisRuleCustom_allowedAnalysisProviders *smithy.Schema
-
-var IntermediateTableAnalysisRuleCustom_allowedResultReceivers *smithy.Schema
-
-var IntermediateTableAnalysisRuleCustom_differentialPrivacy *smithy.Schema
-
-var IntermediateTableAnalysisRuleCustom_disallowedOutputColumns *smithy.Schema
-
-var IntermediateTableAnalysisRuleCustom_aggregationThresholds *smithy.Schema
-
-var IntermediateTableAnalysisRuleCustom_comparisonControls *smithy.Schema
-
-var IntermediateTableAnalysisRulePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IntermediateTableAnalysisRulePolicy",
-}, smithy.ShapeTypeUnion, 1)
-var IntermediateTableAnalysisRulePolicy_v1 *smithy.Schema
-
-var IntermediateTableAnalysisRulePolicyV1 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IntermediateTableAnalysisRulePolicyV1",
-}, smithy.ShapeTypeUnion, 1)
-var IntermediateTableAnalysisRulePolicyV1_custom *smithy.Schema
-
-var IntermediateTableAnalysisRuleType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IntermediateTableAnalysisRuleType",
-}, smithy.ShapeTypeEnum, 1)
-var IntermediateTableAnalysisRuleType_CUSTOM *smithy.Schema
-
-var _IntermediateTableAnalysisRuleTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IntermediateTableAnalysisRuleTypeList",
-}, smithy.ShapeTypeList, 1)
-var _IntermediateTableAnalysisRuleTypeList_member *smithy.Schema
-
-var _IntermediateTableArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IntermediateTableArn",
-}, smithy.ShapeTypeString, 0)
-
-var IntermediateTableColumn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IntermediateTableColumn",
-}, smithy.ShapeTypeStructure, 2)
-var IntermediateTableColumn_name *smithy.Schema
-
-var IntermediateTableColumn_type *smithy.Schema
-
-var _IntermediateTableColumnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IntermediateTableColumnList",
-}, smithy.ShapeTypeList, 1)
-var _IntermediateTableColumnList_member *smithy.Schema
-
-var _IntermediateTableColumnTypeString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IntermediateTableColumnTypeString",
-}, smithy.ShapeTypeString, 0)
-
-var IntermediateTableComputeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IntermediateTableComputeConfiguration",
-}, smithy.ShapeTypeUnion, 1)
-var IntermediateTableComputeConfiguration_queryComputeConfiguration *smithy.Schema
-
-var IntermediateTableDependency = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IntermediateTableDependency",
-}, smithy.ShapeTypeStructure, 5)
-var IntermediateTableDependency_id *smithy.Schema
-
-var IntermediateTableDependency_name *smithy.Schema
-
-var IntermediateTableDependency_type *smithy.Schema
-
-var IntermediateTableDependency_parentType *smithy.Schema
-
-var IntermediateTableDependency_creatorAccountId *smithy.Schema
-
-var _IntermediateTableIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IntermediateTableIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var IntermediateTableInheritedConstraints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IntermediateTableInheritedConstraints",
-}, smithy.ShapeTypeStructure, 4)
-var IntermediateTableInheritedConstraints_additionalAnalyses *smithy.Schema
-
-var IntermediateTableInheritedConstraints_allowedAdditionalAnalyses *smithy.Schema
-
-var IntermediateTableInheritedConstraints_allowedResultReceivers *smithy.Schema
-
-var IntermediateTableInheritedConstraints_disallowedOutputColumns *smithy.Schema
-
-var IntermediateTableOutputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IntermediateTableOutputConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var IntermediateTableOutputConfiguration_id *smithy.Schema
-
-var IntermediateTableOutputConfiguration_arn *smithy.Schema
-
-var IntermediateTableOutputConfiguration_name *smithy.Schema
-
-var IntermediateTableSchema = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IntermediateTableSchema",
-}, smithy.ShapeTypeStructure, 1)
-var IntermediateTableSchema_columns *smithy.Schema
-
-var IntermediateTableSchemaTypeProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IntermediateTableSchemaTypeProperties",
-}, smithy.ShapeTypeStructure, 1)
-var IntermediateTableSchemaTypeProperties_intermediateTableId *smithy.Schema
-
-var IntermediateTableStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IntermediateTableStatus",
-}, smithy.ShapeTypeEnum, 7)
-var IntermediateTableStatus_CREATED *smithy.Schema
-
-var IntermediateTableStatus_POPULATE_STARTED *smithy.Schema
-
-var IntermediateTableStatus_POPULATE_SUCCESS *smithy.Schema
-
-var IntermediateTableStatus_POPULATE_FAILED *smithy.Schema
-
-var IntermediateTableStatus_DISALLOWED_BY_DATA_PROVIDER *smithy.Schema
-
-var IntermediateTableStatus_BASE_TABLE_REMOVED *smithy.Schema
-
-var IntermediateTableStatus_RETENTION_PERIOD_EXPIRED *smithy.Schema
-
-var IntermediateTableSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IntermediateTableSummary",
-}, smithy.ShapeTypeStructure, 13)
-var IntermediateTableSummary_id *smithy.Schema
-
-var IntermediateTableSummary_arn *smithy.Schema
-
-var IntermediateTableSummary_name *smithy.Schema
-
-var IntermediateTableSummary_description *smithy.Schema
-
-var IntermediateTableSummary_membershipArn *smithy.Schema
-
-var IntermediateTableSummary_membershipId *smithy.Schema
-
-var IntermediateTableSummary_collaborationArn *smithy.Schema
-
-var IntermediateTableSummary_collaborationId *smithy.Schema
-
-var IntermediateTableSummary_createTime *smithy.Schema
-
-var IntermediateTableSummary_updateTime *smithy.Schema
-
-var IntermediateTableSummary_status *smithy.Schema
-
-var IntermediateTableSummary_retentionInDays *smithy.Schema
-
-var IntermediateTableSummary_analysisRuleTypes *smithy.Schema
-
-var _IntermediateTableSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IntermediateTableSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _IntermediateTableSummaryList_member *smithy.Schema
-
-var IntermediateTableVersionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IntermediateTableVersionStatus",
-}, smithy.ShapeTypeEnum, 4)
-var IntermediateTableVersionStatus_POPULATE_STARTED *smithy.Schema
-
-var IntermediateTableVersionStatus_POPULATE_SUCCESS *smithy.Schema
-
-var IntermediateTableVersionStatus_POPULATE_FAILED *smithy.Schema
-
-var IntermediateTableVersionStatus_RETENTION_PERIOD_EXPIRED *smithy.Schema
-
-var IntermediateTableVersionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IntermediateTableVersionSummary",
-}, smithy.ShapeTypeStructure, 8)
-var IntermediateTableVersionSummary_versionId *smithy.Schema
-
-var IntermediateTableVersionSummary_tableId *smithy.Schema
-
-var IntermediateTableVersionSummary_createTime *smithy.Schema
-
-var IntermediateTableVersionSummary_analysisId *smithy.Schema
-
-var IntermediateTableVersionSummary_status *smithy.Schema
-
-var IntermediateTableVersionSummary_analysisType *smithy.Schema
-
-var IntermediateTableVersionSummary_kmsKeyArn *smithy.Schema
-
-var IntermediateTableVersionSummary_expirationTime *smithy.Schema
-
-var _IntermediateTableVersionSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "IntermediateTableVersionSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _IntermediateTableVersionSummaryList_member *smithy.Schema
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_message *smithy.Schema
-
-var JobComputePaymentConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "JobComputePaymentConfig",
-}, smithy.ShapeTypeStructure, 1)
-var JobComputePaymentConfig_isResponsible *smithy.Schema
-
-var _JobParameterMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "JobParameterMap",
-}, smithy.ShapeTypeMap, 2, &smithytraits.Sensitive{})
-var _JobParameterMap_key *smithy.Schema
-
-var _JobParameterMap_value *smithy.Schema
-
-var _JobParameterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "JobParameterName",
-}, smithy.ShapeTypeString, 0)
-
-var _JobParameterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "JobParameterValue",
-}, smithy.ShapeTypeString, 0)
-
-var JobType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "JobType",
-}, smithy.ShapeTypeEnum, 3)
-var JobType_BATCH *smithy.Schema
-
-var JobType_INCREMENTAL *smithy.Schema
-
-var JobType_DELETE_ONLY *smithy.Schema
-
-var _JoinOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "JoinOperator",
-}, smithy.ShapeTypeString, 0)
-
-var _JoinOperatorsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "JoinOperatorsList",
-}, smithy.ShapeTypeList, 1)
-var _JoinOperatorsList_member *smithy.Schema
-
-var _JoinRequiredOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "JoinRequiredOption",
-}, smithy.ShapeTypeString, 0)
-
-var _KeyPrefix = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "KeyPrefix",
-}, smithy.ShapeTypeString, 0)
-
-var _KMSKeyArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "KMSKeyArn",
-}, smithy.ShapeTypeString, 0)
-
-var LogExportAnalysisType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "LogExportAnalysisType",
-}, smithy.ShapeTypeEnum, 1)
-var LogExportAnalysisType_PROTECTED_QUERY *smithy.Schema
-
-var _MaxMembershipInferenceAttackScore = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "MaxMembershipInferenceAttackScore",
-}, smithy.ShapeTypeDouble, 0)
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MemberAbilities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "MemberAbilities",
-}, smithy.ShapeTypeList, 1)
-var _MemberAbilities_member *smithy.Schema
-
-var MemberAbility = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "MemberAbility",
-}, smithy.ShapeTypeEnum, 4)
-var MemberAbility_CAN_QUERY *smithy.Schema
-
-var MemberAbility_CAN_RECEIVE_RESULTS *smithy.Schema
-
-var MemberAbility_CAN_RUN_JOB *smithy.Schema
-
-var MemberAbility_CAN_EXPORT_QUERY_ANALYSIS_LOG *smithy.Schema
-
-var MemberChangeSpecification = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "MemberChangeSpecification",
-}, smithy.ShapeTypeStructure, 5)
-var MemberChangeSpecification_accountId *smithy.Schema
-
-var MemberChangeSpecification_memberAbilities *smithy.Schema
-
-var MemberChangeSpecification_mlMemberAbilities *smithy.Schema
-
-var MemberChangeSpecification_paymentConfiguration *smithy.Schema
-
-var MemberChangeSpecification_displayName *smithy.Schema
-
-var _MemberList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "MemberList",
-}, smithy.ShapeTypeList, 1)
-var _MemberList_member *smithy.Schema
-
-var Membership = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "Membership",
-}, smithy.ShapeTypeStructure, 18)
-var Membership_id *smithy.Schema
-
-var Membership_arn *smithy.Schema
-
-var Membership_collaborationArn *smithy.Schema
-
-var Membership_collaborationId *smithy.Schema
-
-var Membership_collaborationCreatorAccountId *smithy.Schema
-
-var Membership_collaborationCreatorDisplayName *smithy.Schema
-
-var Membership_collaborationName *smithy.Schema
-
-var Membership_createTime *smithy.Schema
-
-var Membership_updateTime *smithy.Schema
-
-var Membership_status *smithy.Schema
-
-var Membership_memberAbilities *smithy.Schema
-
-var Membership_mlMemberAbilities *smithy.Schema
-
-var Membership_queryLogStatus *smithy.Schema
-
-var Membership_jobLogStatus *smithy.Schema
-
-var Membership_defaultResultConfiguration *smithy.Schema
-
-var Membership_defaultJobResultConfiguration *smithy.Schema
-
-var Membership_paymentConfiguration *smithy.Schema
-
-var Membership_isMetricsEnabled *smithy.Schema
-
-var _MembershipArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "MembershipArn",
-}, smithy.ShapeTypeString, 0)
-
-var _MembershipIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "MembershipIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var MembershipJobComputePaymentConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "MembershipJobComputePaymentConfig",
-}, smithy.ShapeTypeStructure, 1)
-var MembershipJobComputePaymentConfig_isResponsible *smithy.Schema
-
-var MembershipJobLogStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "MembershipJobLogStatus",
-}, smithy.ShapeTypeEnum, 2)
-var MembershipJobLogStatus_ENABLED *smithy.Schema
-
-var MembershipJobLogStatus_DISABLED *smithy.Schema
-
-var MembershipMLPaymentConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "MembershipMLPaymentConfig",
-}, smithy.ShapeTypeStructure, 3)
-var MembershipMLPaymentConfig_modelTraining *smithy.Schema
-
-var MembershipMLPaymentConfig_modelInference *smithy.Schema
-
-var MembershipMLPaymentConfig_syntheticDataGeneration *smithy.Schema
-
-var MembershipModelInferencePaymentConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "MembershipModelInferencePaymentConfig",
-}, smithy.ShapeTypeStructure, 1)
-var MembershipModelInferencePaymentConfig_isResponsible *smithy.Schema
-
-var MembershipModelTrainingPaymentConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "MembershipModelTrainingPaymentConfig",
-}, smithy.ShapeTypeStructure, 1)
-var MembershipModelTrainingPaymentConfig_isResponsible *smithy.Schema
-
-var MembershipPaymentConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "MembershipPaymentConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var MembershipPaymentConfiguration_queryCompute *smithy.Schema
-
-var MembershipPaymentConfiguration_machineLearning *smithy.Schema
-
-var MembershipPaymentConfiguration_jobCompute *smithy.Schema
-
-var MembershipProtectedJobOutputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "MembershipProtectedJobOutputConfiguration",
-}, smithy.ShapeTypeUnion, 1)
-var MembershipProtectedJobOutputConfiguration_s3 *smithy.Schema
-
-var MembershipProtectedJobResultConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "MembershipProtectedJobResultConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var MembershipProtectedJobResultConfiguration_outputConfiguration *smithy.Schema
-
-var MembershipProtectedJobResultConfiguration_roleArn *smithy.Schema
-
-var MembershipProtectedQueryOutputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "MembershipProtectedQueryOutputConfiguration",
-}, smithy.ShapeTypeUnion, 1)
-var MembershipProtectedQueryOutputConfiguration_s3 *smithy.Schema
-
-var MembershipProtectedQueryResultConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "MembershipProtectedQueryResultConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var MembershipProtectedQueryResultConfiguration_outputConfiguration *smithy.Schema
-
-var MembershipProtectedQueryResultConfiguration_roleArn *smithy.Schema
-
-var MembershipQueryComputePaymentConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "MembershipQueryComputePaymentConfig",
-}, smithy.ShapeTypeStructure, 1)
-var MembershipQueryComputePaymentConfig_isResponsible *smithy.Schema
-
-var MembershipQueryLogStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "MembershipQueryLogStatus",
-}, smithy.ShapeTypeEnum, 2)
-var MembershipQueryLogStatus_ENABLED *smithy.Schema
-
-var MembershipQueryLogStatus_DISABLED *smithy.Schema
-
-var _MembershipStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "MembershipStatus",
-}, smithy.ShapeTypeString, 0)
-
-var MembershipSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "MembershipSummary",
-}, smithy.ShapeTypeStructure, 13)
-var MembershipSummary_id *smithy.Schema
-
-var MembershipSummary_arn *smithy.Schema
-
-var MembershipSummary_collaborationArn *smithy.Schema
-
-var MembershipSummary_collaborationId *smithy.Schema
-
-var MembershipSummary_collaborationCreatorAccountId *smithy.Schema
-
-var MembershipSummary_collaborationCreatorDisplayName *smithy.Schema
-
-var MembershipSummary_collaborationName *smithy.Schema
-
-var MembershipSummary_createTime *smithy.Schema
-
-var MembershipSummary_updateTime *smithy.Schema
-
-var MembershipSummary_status *smithy.Schema
-
-var MembershipSummary_memberAbilities *smithy.Schema
-
-var MembershipSummary_mlMemberAbilities *smithy.Schema
-
-var MembershipSummary_paymentConfiguration *smithy.Schema
-
-var _MembershipSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "MembershipSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _MembershipSummaryList_member *smithy.Schema
-
-var MembershipSyntheticDataGenerationPaymentConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "MembershipSyntheticDataGenerationPaymentConfig",
-}, smithy.ShapeTypeStructure, 1)
-var MembershipSyntheticDataGenerationPaymentConfig_isResponsible *smithy.Schema
-
-var MemberSpecification = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "MemberSpecification",
-}, smithy.ShapeTypeStructure, 5)
-var MemberSpecification_accountId *smithy.Schema
-
-var MemberSpecification_memberAbilities *smithy.Schema
-
-var MemberSpecification_mlMemberAbilities *smithy.Schema
-
-var MemberSpecification_displayName *smithy.Schema
-
-var MemberSpecification_paymentConfiguration *smithy.Schema
-
-var _MemberStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "MemberStatus",
-}, smithy.ShapeTypeString, 0)
-
-var MemberSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "MemberSummary",
-}, smithy.ShapeTypeStructure, 10)
-var MemberSummary_accountId *smithy.Schema
-
-var MemberSummary_status *smithy.Schema
-
-var MemberSummary_displayName *smithy.Schema
-
-var MemberSummary_abilities *smithy.Schema
-
-var MemberSummary_mlAbilities *smithy.Schema
-
-var MemberSummary_createTime *smithy.Schema
-
-var MemberSummary_updateTime *smithy.Schema
-
-var MemberSummary_membershipId *smithy.Schema
-
-var MemberSummary_membershipArn *smithy.Schema
-
-var MemberSummary_paymentConfiguration *smithy.Schema
-
-var _MemberSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "MemberSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _MemberSummaryList_member *smithy.Schema
-
-var MLMemberAbilities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "MLMemberAbilities",
-}, smithy.ShapeTypeStructure, 1)
-var MLMemberAbilities_customMLMemberAbilities *smithy.Schema
-
-var MLPaymentConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "MLPaymentConfig",
-}, smithy.ShapeTypeStructure, 3)
-var MLPaymentConfig_modelTraining *smithy.Schema
-
-var MLPaymentConfig_modelInference *smithy.Schema
-
-var MLPaymentConfig_syntheticDataGeneration *smithy.Schema
-
-var MLSyntheticDataParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "MLSyntheticDataParameters",
-}, smithy.ShapeTypeStructure, 3)
-var MLSyntheticDataParameters_epsilon *smithy.Schema
-
-var MLSyntheticDataParameters_maxMembershipInferenceAttackScore *smithy.Schema
-
-var MLSyntheticDataParameters_columnClassification *smithy.Schema
-
-var ModelInferencePaymentConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ModelInferencePaymentConfig",
-}, smithy.ShapeTypeStructure, 1)
-var ModelInferencePaymentConfig_isResponsible *smithy.Schema
-
-var ModelTrainingPaymentConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ModelTrainingPaymentConfig",
-}, smithy.ShapeTypeStructure, 1)
-var ModelTrainingPaymentConfig_isResponsible *smithy.Schema
-
-var OutputColumnThreshold = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "OutputColumnThreshold",
-}, smithy.ShapeTypeStructure, 2)
-var OutputColumnThreshold_outputColumnName *smithy.Schema
-
-var OutputColumnThreshold_minimumIdentityCount *smithy.Schema
-
-var _OutputColumnThresholdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "OutputColumnThresholdList",
-}, smithy.ShapeTypeList, 1)
-var _OutputColumnThresholdList_member *smithy.Schema
-
-var _PaginationToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "PaginationToken",
-}, smithy.ShapeTypeString, 0)
-
-var _ParameterMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ParameterMap",
-}, smithy.ShapeTypeMap, 2, &smithytraits.Sensitive{})
-var _ParameterMap_key *smithy.Schema
-
-var _ParameterMap_value *smithy.Schema
-
-var _ParameterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ParameterName",
-}, smithy.ShapeTypeString, 0)
-
-var ParameterType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ParameterType",
-}, smithy.ShapeTypeEnum, 28)
-var ParameterType_SMALLINT *smithy.Schema
-
-var ParameterType_INTEGER *smithy.Schema
-
-var ParameterType_BIGINT *smithy.Schema
-
-var ParameterType_DECIMAL *smithy.Schema
-
-var ParameterType_REAL *smithy.Schema
-
-var ParameterType_DOUBLE_PRECISION *smithy.Schema
-
-var ParameterType_BOOLEAN *smithy.Schema
-
-var ParameterType_CHAR *smithy.Schema
-
-var ParameterType_VARCHAR *smithy.Schema
-
-var ParameterType_DATE *smithy.Schema
-
-var ParameterType_TIMESTAMP *smithy.Schema
-
-var ParameterType_TIMESTAMPTZ *smithy.Schema
-
-var ParameterType_TIME *smithy.Schema
-
-var ParameterType_TIMETZ *smithy.Schema
-
-var ParameterType_VARBYTE *smithy.Schema
-
-var ParameterType_BINARY *smithy.Schema
-
-var ParameterType_BYTE *smithy.Schema
-
-var ParameterType_CHARACTER *smithy.Schema
-
-var ParameterType_DOUBLE *smithy.Schema
-
-var ParameterType_FLOAT *smithy.Schema
-
-var ParameterType_INT *smithy.Schema
-
-var ParameterType_LONG *smithy.Schema
-
-var ParameterType_NUMERIC *smithy.Schema
-
-var ParameterType_SHORT *smithy.Schema
-
-var ParameterType_STRING *smithy.Schema
-
-var ParameterType_TIMESTAMP_LTZ *smithy.Schema
-
-var ParameterType_TIMESTAMP_NTZ *smithy.Schema
-
-var ParameterType_TINYINT *smithy.Schema
-
-var _ParameterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ParameterValue",
-}, smithy.ShapeTypeString, 0)
-
-var PaymentConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "PaymentConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var PaymentConfiguration_queryCompute *smithy.Schema
-
-var PaymentConfiguration_machineLearning *smithy.Schema
-
-var PaymentConfiguration_jobCompute *smithy.Schema
-
-var PopulateIntermediateTableAnalysisType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "PopulateIntermediateTableAnalysisType",
-}, smithy.ShapeTypeEnum, 1)
-var PopulateIntermediateTableAnalysisType_QUERY *smithy.Schema
-
-var PopulationAnalysisConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "PopulationAnalysisConfiguration",
-}, smithy.ShapeTypeUnion, 1)
-var PopulationAnalysisConfiguration_sqlParameters *smithy.Schema
-
-var PopulationAnalysisSqlParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "PopulationAnalysisSqlParameters",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var PopulationAnalysisSqlParameters_queryString *smithy.Schema
-
-var PopulationAnalysisSqlParameters_analysisTemplateArn *smithy.Schema
-
-var PreviewPrivacyImpactParametersInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "PreviewPrivacyImpactParametersInput",
-}, smithy.ShapeTypeUnion, 1)
-var PreviewPrivacyImpactParametersInput_differentialPrivacy *smithy.Schema
-
-var PrivacyBudget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "PrivacyBudget",
-}, smithy.ShapeTypeUnion, 2)
-var PrivacyBudget_differentialPrivacy *smithy.Schema
-
-var PrivacyBudget_accessBudget *smithy.Schema
-
-var PrivacyBudgetSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "PrivacyBudgetSummary",
-}, smithy.ShapeTypeStructure, 11)
-var PrivacyBudgetSummary_id *smithy.Schema
-
-var PrivacyBudgetSummary_privacyBudgetTemplateId *smithy.Schema
-
-var PrivacyBudgetSummary_privacyBudgetTemplateArn *smithy.Schema
-
-var PrivacyBudgetSummary_membershipId *smithy.Schema
-
-var PrivacyBudgetSummary_membershipArn *smithy.Schema
-
-var PrivacyBudgetSummary_collaborationId *smithy.Schema
-
-var PrivacyBudgetSummary_collaborationArn *smithy.Schema
-
-var PrivacyBudgetSummary_type *smithy.Schema
-
-var PrivacyBudgetSummary_createTime *smithy.Schema
-
-var PrivacyBudgetSummary_updateTime *smithy.Schema
-
-var PrivacyBudgetSummary_budget *smithy.Schema
-
-var _PrivacyBudgetSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "PrivacyBudgetSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _PrivacyBudgetSummaryList_member *smithy.Schema
-
-var PrivacyBudgetTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "PrivacyBudgetTemplate",
-}, smithy.ShapeTypeStructure, 11)
-var PrivacyBudgetTemplate_id *smithy.Schema
-
-var PrivacyBudgetTemplate_arn *smithy.Schema
-
-var PrivacyBudgetTemplate_membershipId *smithy.Schema
-
-var PrivacyBudgetTemplate_membershipArn *smithy.Schema
-
-var PrivacyBudgetTemplate_collaborationId *smithy.Schema
-
-var PrivacyBudgetTemplate_collaborationArn *smithy.Schema
-
-var PrivacyBudgetTemplate_createTime *smithy.Schema
-
-var PrivacyBudgetTemplate_updateTime *smithy.Schema
-
-var PrivacyBudgetTemplate_privacyBudgetType *smithy.Schema
-
-var PrivacyBudgetTemplate_autoRefresh *smithy.Schema
-
-var PrivacyBudgetTemplate_parameters *smithy.Schema
-
-var _PrivacyBudgetTemplateArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "PrivacyBudgetTemplateArn",
-}, smithy.ShapeTypeString, 0)
-
-var PrivacyBudgetTemplateAutoRefresh = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "PrivacyBudgetTemplateAutoRefresh",
-}, smithy.ShapeTypeEnum, 2)
-var PrivacyBudgetTemplateAutoRefresh_CALENDAR_MONTH *smithy.Schema
-
-var PrivacyBudgetTemplateAutoRefresh_NONE *smithy.Schema
-
-var _PrivacyBudgetTemplateIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "PrivacyBudgetTemplateIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var PrivacyBudgetTemplateParametersInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "PrivacyBudgetTemplateParametersInput",
-}, smithy.ShapeTypeUnion, 2)
-var PrivacyBudgetTemplateParametersInput_differentialPrivacy *smithy.Schema
-
-var PrivacyBudgetTemplateParametersInput_accessBudget *smithy.Schema
-
-var PrivacyBudgetTemplateParametersOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "PrivacyBudgetTemplateParametersOutput",
-}, smithy.ShapeTypeUnion, 2)
-var PrivacyBudgetTemplateParametersOutput_differentialPrivacy *smithy.Schema
-
-var PrivacyBudgetTemplateParametersOutput_accessBudget *smithy.Schema
-
-var PrivacyBudgetTemplateSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "PrivacyBudgetTemplateSummary",
-}, smithy.ShapeTypeStructure, 9)
-var PrivacyBudgetTemplateSummary_id *smithy.Schema
-
-var PrivacyBudgetTemplateSummary_arn *smithy.Schema
-
-var PrivacyBudgetTemplateSummary_membershipId *smithy.Schema
-
-var PrivacyBudgetTemplateSummary_membershipArn *smithy.Schema
-
-var PrivacyBudgetTemplateSummary_collaborationId *smithy.Schema
-
-var PrivacyBudgetTemplateSummary_collaborationArn *smithy.Schema
-
-var PrivacyBudgetTemplateSummary_privacyBudgetType *smithy.Schema
-
-var PrivacyBudgetTemplateSummary_createTime *smithy.Schema
-
-var PrivacyBudgetTemplateSummary_updateTime *smithy.Schema
-
-var _PrivacyBudgetTemplateSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "PrivacyBudgetTemplateSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _PrivacyBudgetTemplateSummaryList_member *smithy.Schema
-
-var PrivacyBudgetTemplateUpdateParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "PrivacyBudgetTemplateUpdateParameters",
-}, smithy.ShapeTypeUnion, 2)
-var PrivacyBudgetTemplateUpdateParameters_differentialPrivacy *smithy.Schema
-
-var PrivacyBudgetTemplateUpdateParameters_accessBudget *smithy.Schema
-
-var PrivacyBudgetType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "PrivacyBudgetType",
-}, smithy.ShapeTypeEnum, 2)
-var PrivacyBudgetType_DIFFERENTIAL_PRIVACY *smithy.Schema
-
-var PrivacyBudgetType_ACCESS_BUDGET *smithy.Schema
-
-var PrivacyImpact = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "PrivacyImpact",
-}, smithy.ShapeTypeUnion, 1)
-var PrivacyImpact_differentialPrivacy *smithy.Schema
-
-var ProtectedJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedJob",
-}, smithy.ShapeTypeStructure, 12)
-var ProtectedJob_id *smithy.Schema
-
-var ProtectedJob_membershipId *smithy.Schema
-
-var ProtectedJob_membershipArn *smithy.Schema
-
-var ProtectedJob_createTime *smithy.Schema
-
-var ProtectedJob_jobParameters *smithy.Schema
-
-var ProtectedJob_status *smithy.Schema
-
-var ProtectedJob_resultConfiguration *smithy.Schema
-
-var ProtectedJob_statistics *smithy.Schema
-
-var ProtectedJob_result *smithy.Schema
-
-var ProtectedJob_error *smithy.Schema
-
-var ProtectedJob_computeConfiguration *smithy.Schema
-
-var ProtectedJob_jobComputePayerAccountId *smithy.Schema
-
-var ProtectedJobAnalysisType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedJobAnalysisType",
-}, smithy.ShapeTypeEnum, 1)
-var ProtectedJobAnalysisType_DIRECT_ANALYSIS *smithy.Schema
-
-var ProtectedJobComputeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedJobComputeConfiguration",
-}, smithy.ShapeTypeUnion, 1)
-var ProtectedJobComputeConfiguration_worker *smithy.Schema
-
-var ProtectedJobConfigurationDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedJobConfigurationDetails",
-}, smithy.ShapeTypeUnion, 1)
-var ProtectedJobConfigurationDetails_directAnalysisConfigurationDetails *smithy.Schema
-
-var ProtectedJobDirectAnalysisConfigurationDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedJobDirectAnalysisConfigurationDetails",
-}, smithy.ShapeTypeStructure, 1)
-var ProtectedJobDirectAnalysisConfigurationDetails_receiverAccountIds *smithy.Schema
-
-var ProtectedJobError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedJobError",
-}, smithy.ShapeTypeStructure, 2)
-var ProtectedJobError_message *smithy.Schema
-
-var ProtectedJobError_code *smithy.Schema
-
-var _ProtectedJobIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedJobIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var ProtectedJobMemberOutputConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedJobMemberOutputConfigurationInput",
-}, smithy.ShapeTypeStructure, 1)
-var ProtectedJobMemberOutputConfigurationInput_accountId *smithy.Schema
-
-var ProtectedJobMemberOutputConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedJobMemberOutputConfigurationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var ProtectedJobMemberOutputConfigurationOutput_accountId *smithy.Schema
-
-var _ProtectedJobMemberOutputList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedJobMemberOutputList",
-}, smithy.ShapeTypeList, 1)
-var _ProtectedJobMemberOutputList_member *smithy.Schema
-
-var ProtectedJobOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedJobOutput",
-}, smithy.ShapeTypeUnion, 2)
-var ProtectedJobOutput_s3 *smithy.Schema
-
-var ProtectedJobOutput_memberList *smithy.Schema
-
-var ProtectedJobOutputConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedJobOutputConfigurationInput",
-}, smithy.ShapeTypeUnion, 1)
-var ProtectedJobOutputConfigurationInput_member *smithy.Schema
-
-var ProtectedJobOutputConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedJobOutputConfigurationOutput",
-}, smithy.ShapeTypeUnion, 2)
-var ProtectedJobOutputConfigurationOutput_s3 *smithy.Schema
-
-var ProtectedJobOutputConfigurationOutput_member *smithy.Schema
-
-var ProtectedJobParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedJobParameters",
-}, smithy.ShapeTypeStructure, 2)
-var ProtectedJobParameters_analysisTemplateArn *smithy.Schema
-
-var ProtectedJobParameters_parameters *smithy.Schema
-
-var _ProtectedJobReceiverAccountIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedJobReceiverAccountIds",
-}, smithy.ShapeTypeList, 1)
-var _ProtectedJobReceiverAccountIds_member *smithy.Schema
-
-var ProtectedJobReceiverConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedJobReceiverConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var ProtectedJobReceiverConfiguration_analysisType *smithy.Schema
-
-var ProtectedJobReceiverConfiguration_configurationDetails *smithy.Schema
-
-var _ProtectedJobReceiverConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedJobReceiverConfigurations",
-}, smithy.ShapeTypeList, 1)
-var _ProtectedJobReceiverConfigurations_member *smithy.Schema
-
-var ProtectedJobResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedJobResult",
-}, smithy.ShapeTypeStructure, 1)
-var ProtectedJobResult_output *smithy.Schema
-
-var ProtectedJobResultConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedJobResultConfigurationInput",
-}, smithy.ShapeTypeStructure, 1)
-var ProtectedJobResultConfigurationInput_outputConfiguration *smithy.Schema
-
-var ProtectedJobResultConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedJobResultConfigurationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var ProtectedJobResultConfigurationOutput_outputConfiguration *smithy.Schema
-
-var ProtectedJobS3Output = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedJobS3Output",
-}, smithy.ShapeTypeStructure, 1)
-var ProtectedJobS3Output_location *smithy.Schema
-
-var ProtectedJobS3OutputConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedJobS3OutputConfigurationInput",
-}, smithy.ShapeTypeStructure, 2)
-var ProtectedJobS3OutputConfigurationInput_bucket *smithy.Schema
-
-var ProtectedJobS3OutputConfigurationInput_keyPrefix *smithy.Schema
-
-var ProtectedJobS3OutputConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedJobS3OutputConfigurationOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ProtectedJobS3OutputConfigurationOutput_bucket *smithy.Schema
-
-var ProtectedJobS3OutputConfigurationOutput_keyPrefix *smithy.Schema
-
-var ProtectedJobSingleMemberOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedJobSingleMemberOutput",
-}, smithy.ShapeTypeStructure, 1)
-var ProtectedJobSingleMemberOutput_accountId *smithy.Schema
-
-var ProtectedJobStatistics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedJobStatistics",
-}, smithy.ShapeTypeStructure, 2)
-var ProtectedJobStatistics_totalDurationInMillis *smithy.Schema
-
-var ProtectedJobStatistics_billedResourceUtilization *smithy.Schema
-
-var ProtectedJobStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedJobStatus",
-}, smithy.ShapeTypeEnum, 6)
-var ProtectedJobStatus_SUBMITTED *smithy.Schema
-
-var ProtectedJobStatus_STARTED *smithy.Schema
-
-var ProtectedJobStatus_CANCELLED *smithy.Schema
-
-var ProtectedJobStatus_CANCELLING *smithy.Schema
-
-var ProtectedJobStatus_FAILED *smithy.Schema
-
-var ProtectedJobStatus_SUCCESS *smithy.Schema
-
-var ProtectedJobSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedJobSummary",
-}, smithy.ShapeTypeStructure, 7)
-var ProtectedJobSummary_id *smithy.Schema
-
-var ProtectedJobSummary_membershipId *smithy.Schema
-
-var ProtectedJobSummary_membershipArn *smithy.Schema
-
-var ProtectedJobSummary_createTime *smithy.Schema
-
-var ProtectedJobSummary_status *smithy.Schema
-
-var ProtectedJobSummary_receiverConfigurations *smithy.Schema
-
-var ProtectedJobSummary_jobComputePayerAccountId *smithy.Schema
-
-var _ProtectedJobSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedJobSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ProtectedJobSummaryList_member *smithy.Schema
-
-var ProtectedJobType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedJobType",
-}, smithy.ShapeTypeEnum, 1)
-var ProtectedJobType_PYSPARK *smithy.Schema
-
-var ProtectedJobWorkerComputeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedJobWorkerComputeConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var ProtectedJobWorkerComputeConfiguration_type *smithy.Schema
-
-var ProtectedJobWorkerComputeConfiguration_number *smithy.Schema
-
-var ProtectedJobWorkerComputeConfiguration_properties *smithy.Schema
-
-var ProtectedJobWorkerComputeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedJobWorkerComputeType",
-}, smithy.ShapeTypeEnum, 2)
-var ProtectedJobWorkerComputeType_CR1X *smithy.Schema
-
-var ProtectedJobWorkerComputeType_CR4X *smithy.Schema
-
-var ProtectedQuery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedQuery",
-}, smithy.ShapeTypeStructure, 13)
-var ProtectedQuery_id *smithy.Schema
-
-var ProtectedQuery_membershipId *smithy.Schema
-
-var ProtectedQuery_membershipArn *smithy.Schema
-
-var ProtectedQuery_createTime *smithy.Schema
-
-var ProtectedQuery_sqlParameters *smithy.Schema
-
-var ProtectedQuery_status *smithy.Schema
-
-var ProtectedQuery_resultConfiguration *smithy.Schema
-
-var ProtectedQuery_statistics *smithy.Schema
-
-var ProtectedQuery_result *smithy.Schema
-
-var ProtectedQuery_error *smithy.Schema
-
-var ProtectedQuery_differentialPrivacy *smithy.Schema
-
-var ProtectedQuery_computeConfiguration *smithy.Schema
-
-var ProtectedQuery_queryComputePayerAccountId *smithy.Schema
-
-var ProtectedQueryDistributeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedQueryDistributeOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ProtectedQueryDistributeOutput_s3 *smithy.Schema
-
-var ProtectedQueryDistributeOutput_memberList *smithy.Schema
-
-var ProtectedQueryDistributeOutputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedQueryDistributeOutputConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var ProtectedQueryDistributeOutputConfiguration_locations *smithy.Schema
-
-var ProtectedQueryDistributeOutputConfigurationLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedQueryDistributeOutputConfigurationLocation",
-}, smithy.ShapeTypeUnion, 2)
-var ProtectedQueryDistributeOutputConfigurationLocation_s3 *smithy.Schema
-
-var ProtectedQueryDistributeOutputConfigurationLocation_member *smithy.Schema
-
-var _ProtectedQueryDistributeOutputConfigurationLocations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedQueryDistributeOutputConfigurationLocations",
-}, smithy.ShapeTypeList, 1)
-var _ProtectedQueryDistributeOutputConfigurationLocations_member *smithy.Schema
-
-var ProtectedQueryError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedQueryError",
-}, smithy.ShapeTypeStructure, 2)
-var ProtectedQueryError_message *smithy.Schema
-
-var ProtectedQueryError_code *smithy.Schema
-
-var _ProtectedQueryIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedQueryIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var ProtectedQueryMemberOutputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedQueryMemberOutputConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var ProtectedQueryMemberOutputConfiguration_accountId *smithy.Schema
-
-var _ProtectedQueryMemberOutputList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedQueryMemberOutputList",
-}, smithy.ShapeTypeList, 1)
-var _ProtectedQueryMemberOutputList_member *smithy.Schema
-
-var ProtectedQueryOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedQueryOutput",
-}, smithy.ShapeTypeUnion, 3)
-var ProtectedQueryOutput_s3 *smithy.Schema
-
-var ProtectedQueryOutput_memberList *smithy.Schema
-
-var ProtectedQueryOutput_distribute *smithy.Schema
-
-var ProtectedQueryOutputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedQueryOutputConfiguration",
-}, smithy.ShapeTypeUnion, 4)
-var ProtectedQueryOutputConfiguration_s3 *smithy.Schema
-
-var ProtectedQueryOutputConfiguration_member *smithy.Schema
-
-var ProtectedQueryOutputConfiguration_distribute *smithy.Schema
-
-var ProtectedQueryOutputConfiguration_intermediateTable *smithy.Schema
-
-var ProtectedQueryResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedQueryResult",
-}, smithy.ShapeTypeStructure, 1)
-var ProtectedQueryResult_output *smithy.Schema
-
-var ProtectedQueryResultConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedQueryResultConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var ProtectedQueryResultConfiguration_outputConfiguration *smithy.Schema
-
-var ProtectedQueryS3Output = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedQueryS3Output",
-}, smithy.ShapeTypeStructure, 1)
-var ProtectedQueryS3Output_location *smithy.Schema
-
-var ProtectedQueryS3OutputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedQueryS3OutputConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var ProtectedQueryS3OutputConfiguration_resultFormat *smithy.Schema
-
-var ProtectedQueryS3OutputConfiguration_bucket *smithy.Schema
-
-var ProtectedQueryS3OutputConfiguration_keyPrefix *smithy.Schema
-
-var ProtectedQueryS3OutputConfiguration_singleFileOutput *smithy.Schema
-
-var ProtectedQuerySingleMemberOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedQuerySingleMemberOutput",
-}, smithy.ShapeTypeStructure, 1)
-var ProtectedQuerySingleMemberOutput_accountId *smithy.Schema
-
-var ProtectedQuerySQLParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedQuerySQLParameters",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var ProtectedQuerySQLParameters_queryString *smithy.Schema
-
-var ProtectedQuerySQLParameters_analysisTemplateArn *smithy.Schema
-
-var ProtectedQuerySQLParameters_parameters *smithy.Schema
-
-var ProtectedQueryStatistics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedQueryStatistics",
-}, smithy.ShapeTypeStructure, 2)
-var ProtectedQueryStatistics_totalDurationInMillis *smithy.Schema
-
-var ProtectedQueryStatistics_billedResourceUtilization *smithy.Schema
-
-var _ProtectedQueryStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedQueryStatus",
-}, smithy.ShapeTypeString, 0)
-
-var ProtectedQuerySummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedQuerySummary",
-}, smithy.ShapeTypeStructure, 8)
-var ProtectedQuerySummary_id *smithy.Schema
-
-var ProtectedQuerySummary_membershipId *smithy.Schema
-
-var ProtectedQuerySummary_membershipArn *smithy.Schema
-
-var ProtectedQuerySummary_createTime *smithy.Schema
-
-var ProtectedQuerySummary_status *smithy.Schema
-
-var ProtectedQuerySummary_receiverConfigurations *smithy.Schema
-
-var ProtectedQuerySummary_queryComputePayerAccountId *smithy.Schema
-
-var ProtectedQuerySummary_intermediateTableConfiguration *smithy.Schema
-
-var _ProtectedQuerySummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedQuerySummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ProtectedQuerySummaryList_member *smithy.Schema
-
-var _ProtectedQueryType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ProtectedQueryType",
-}, smithy.ShapeTypeString, 0)
-
-var QueryComputePaymentConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "QueryComputePaymentConfig",
-}, smithy.ShapeTypeStructure, 1)
-var QueryComputePaymentConfig_isResponsible *smithy.Schema
-
-var QueryConstraint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "QueryConstraint",
-}, smithy.ShapeTypeUnion, 1)
-var QueryConstraint_requireOverlap *smithy.Schema
-
-var _QueryConstraintList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "QueryConstraintList",
-}, smithy.ShapeTypeList, 1)
-var _QueryConstraintList_member *smithy.Schema
-
-var QueryConstraintRequireOverlap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "QueryConstraintRequireOverlap",
-}, smithy.ShapeTypeStructure, 1)
-var QueryConstraintRequireOverlap_columns *smithy.Schema
-
-var _QueryTables = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "QueryTables",
-}, smithy.ShapeTypeList, 1)
-var _QueryTables_member *smithy.Schema
-
-var _ReceiverAccountIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ReceiverAccountIds",
-}, smithy.ShapeTypeList, 1)
-var _ReceiverAccountIds_member *smithy.Schema
-
-var ReceiverConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ReceiverConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var ReceiverConfiguration_analysisType *smithy.Schema
-
-var ReceiverConfiguration_configurationDetails *smithy.Schema
-
-var _ReceiverConfigurationsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ReceiverConfigurationsList",
-}, smithy.ShapeTypeList, 1)
-var _ReceiverConfigurationsList_member *smithy.Schema
-
-var _RemainingBudget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "RemainingBudget",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ResourceAlias = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ResourceAlias",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ResourceDescription",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var ResourceNotFoundException_resourceId *smithy.Schema
-
-var ResourceNotFoundException_resourceType *smithy.Schema
-
-var ResourceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ResourceStatus",
-}, smithy.ShapeTypeEnum, 7)
-var ResourceStatus_CREATED *smithy.Schema
-
-var ResourceStatus_POPULATE_STARTED *smithy.Schema
-
-var ResourceStatus_POPULATE_SUCCESS *smithy.Schema
-
-var ResourceStatus_POPULATE_FAILED *smithy.Schema
-
-var ResourceStatus_DISALLOWED_BY_DATA_PROVIDER *smithy.Schema
-
-var ResourceStatus_BASE_TABLE_REMOVED *smithy.Schema
-
-var ResourceStatus_RETENTION_PERIOD_EXPIRED *smithy.Schema
-
-var _ResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ResourceType",
-}, smithy.ShapeTypeString, 0)
-
-var ResultFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ResultFormat",
-}, smithy.ShapeTypeEnum, 2)
-var ResultFormat_CSV *smithy.Schema
-
-var ResultFormat_PARQUET *smithy.Schema
-
-var _RoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "RoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var S3Location = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "S3Location",
-}, smithy.ShapeTypeStructure, 2)
-var S3Location_bucket *smithy.Schema
-
-var S3Location_key *smithy.Schema
-
-var _ScalarFunctions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ScalarFunctions",
-}, smithy.ShapeTypeString, 0)
-
-var _ScalarFunctionsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ScalarFunctionsList",
-}, smithy.ShapeTypeList, 1)
-var _ScalarFunctionsList_member *smithy.Schema
-
-var Schema = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "Schema",
-}, smithy.ShapeTypeStructure, 16)
-var Schema_columns *smithy.Schema
-
-var Schema_partitionKeys *smithy.Schema
-
-var Schema_analysisRuleTypes *smithy.Schema
-
-var Schema_analysisMethod *smithy.Schema
-
-var Schema_selectedAnalysisMethods *smithy.Schema
-
-var Schema_creatorAccountId *smithy.Schema
-
-var Schema_name *smithy.Schema
-
-var Schema_collaborationId *smithy.Schema
-
-var Schema_collaborationArn *smithy.Schema
-
-var Schema_description *smithy.Schema
-
-var Schema_createTime *smithy.Schema
-
-var Schema_updateTime *smithy.Schema
-
-var Schema_type *smithy.Schema
-
-var Schema_schemaStatusDetails *smithy.Schema
-
-var Schema_resourceArn *smithy.Schema
-
-var Schema_schemaTypeProperties *smithy.Schema
-
-var _SchemaAnalysisRuleList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SchemaAnalysisRuleList",
-}, smithy.ShapeTypeList, 1)
-var _SchemaAnalysisRuleList_member *smithy.Schema
-
-var SchemaAnalysisRuleRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SchemaAnalysisRuleRequest",
-}, smithy.ShapeTypeStructure, 2)
-var SchemaAnalysisRuleRequest_name *smithy.Schema
-
-var SchemaAnalysisRuleRequest_type *smithy.Schema
-
-var _SchemaAnalysisRuleRequestList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SchemaAnalysisRuleRequestList",
-}, smithy.ShapeTypeList, 1)
-var _SchemaAnalysisRuleRequestList_member *smithy.Schema
-
-var SchemaConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SchemaConfiguration",
-}, smithy.ShapeTypeEnum, 1)
-var SchemaConfiguration_DIFFERENTIAL_PRIVACY *smithy.Schema
-
-var _SchemaConfigurationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SchemaConfigurationList",
-}, smithy.ShapeTypeList, 1)
-var _SchemaConfigurationList_member *smithy.Schema
-
-var _SchemaList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SchemaList",
-}, smithy.ShapeTypeList, 1)
-var _SchemaList_member *smithy.Schema
-
-var _SchemaResourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SchemaResourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var SchemaStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SchemaStatus",
-}, smithy.ShapeTypeEnum, 2)
-var SchemaStatus_READY *smithy.Schema
-
-var SchemaStatus_NOT_READY *smithy.Schema
-
-var SchemaStatusDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SchemaStatusDetail",
-}, smithy.ShapeTypeStructure, 5)
-var SchemaStatusDetail_status *smithy.Schema
-
-var SchemaStatusDetail_reasons *smithy.Schema
-
-var SchemaStatusDetail_analysisRuleType *smithy.Schema
-
-var SchemaStatusDetail_configurations *smithy.Schema
-
-var SchemaStatusDetail_analysisType *smithy.Schema
-
-var _SchemaStatusDetailList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SchemaStatusDetailList",
-}, smithy.ShapeTypeList, 1)
-var _SchemaStatusDetailList_member *smithy.Schema
-
-var SchemaStatusReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SchemaStatusReason",
-}, smithy.ShapeTypeStructure, 2)
-var SchemaStatusReason_code *smithy.Schema
-
-var SchemaStatusReason_message *smithy.Schema
-
-var SchemaStatusReasonCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SchemaStatusReasonCode",
-}, smithy.ShapeTypeEnum, 17)
-var SchemaStatusReasonCode_ANALYSIS_RULE_MISSING *smithy.Schema
-
-var SchemaStatusReasonCode_ANALYSIS_TEMPLATES_NOT_CONFIGURED *smithy.Schema
-
-var SchemaStatusReasonCode_ANALYSIS_PROVIDERS_NOT_CONFIGURED *smithy.Schema
-
-var SchemaStatusReasonCode_DIFFERENTIAL_PRIVACY_POLICY_NOT_CONFIGURED *smithy.Schema
-
-var SchemaStatusReasonCode_ID_MAPPING_TABLE_NOT_POPULATED *smithy.Schema
-
-var SchemaStatusReasonCode_COLLABORATION_ANALYSIS_RULE_NOT_CONFIGURED *smithy.Schema
-
-var SchemaStatusReasonCode_ADDITIONAL_ANALYSES_NOT_CONFIGURED *smithy.Schema
-
-var SchemaStatusReasonCode_RESULT_RECEIVERS_NOT_CONFIGURED *smithy.Schema
-
-var SchemaStatusReasonCode_ADDITIONAL_ANALYSES_NOT_ALLOWED *smithy.Schema
-
-var SchemaStatusReasonCode_RESULT_RECEIVERS_NOT_ALLOWED *smithy.Schema
-
-var SchemaStatusReasonCode_ANALYSIS_RULE_TYPES_NOT_COMPATIBLE *smithy.Schema
-
-var SchemaStatusReasonCode_INTERMEDIATE_TABLE_NOT_POPULATED *smithy.Schema
-
-var SchemaStatusReasonCode_INTERMEDIATE_TABLE_ANALYSIS_RULE_MISSING *smithy.Schema
-
-var SchemaStatusReasonCode_INTERMEDIATE_TABLE_BASE_TABLE_REMOVED *smithy.Schema
-
-var SchemaStatusReasonCode_INTERMEDIATE_TABLE_INHERITED_CONSTRAINTS_VIOLATED *smithy.Schema
-
-var SchemaStatusReasonCode_INTERMEDIATE_TABLE_DISALLOWED_BY_DATA_PROVIDER *smithy.Schema
-
-var SchemaStatusReasonCode_INTERMEDIATE_TABLE_RETENTION_PERIOD_EXPIRED *smithy.Schema
-
-var _SchemaStatusReasonList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SchemaStatusReasonList",
-}, smithy.ShapeTypeList, 1)
-var _SchemaStatusReasonList_member *smithy.Schema
-
-var SchemaSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SchemaSummary",
-}, smithy.ShapeTypeStructure, 11)
-var SchemaSummary_name *smithy.Schema
-
-var SchemaSummary_type *smithy.Schema
-
-var SchemaSummary_creatorAccountId *smithy.Schema
-
-var SchemaSummary_createTime *smithy.Schema
-
-var SchemaSummary_updateTime *smithy.Schema
-
-var SchemaSummary_collaborationId *smithy.Schema
-
-var SchemaSummary_collaborationArn *smithy.Schema
-
-var SchemaSummary_analysisRuleTypes *smithy.Schema
-
-var SchemaSummary_analysisMethod *smithy.Schema
-
-var SchemaSummary_resourceArn *smithy.Schema
-
-var SchemaSummary_selectedAnalysisMethods *smithy.Schema
-
-var _SchemaSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SchemaSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _SchemaSummaryList_member *smithy.Schema
-
-var SchemaType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SchemaType",
-}, smithy.ShapeTypeEnum, 3)
-var SchemaType_TABLE *smithy.Schema
-
-var SchemaType_ID_MAPPING_TABLE *smithy.Schema
-
-var SchemaType_INTERMEDIATE_TABLE *smithy.Schema
-
-var SchemaTypeProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SchemaTypeProperties",
-}, smithy.ShapeTypeUnion, 3)
-var SchemaTypeProperties_idMappingTable *smithy.Schema
-
-var SchemaTypeProperties_intermediateTable *smithy.Schema
-
-var SchemaTypeProperties_configuredTableAssociation *smithy.Schema
-
-var _SecretsManagerArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SecretsManagerArn",
-}, smithy.ShapeTypeString, 0)
-
-var SelectedAnalysisMethod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SelectedAnalysisMethod",
-}, smithy.ShapeTypeEnum, 2)
-var SelectedAnalysisMethod_DIRECT_QUERY *smithy.Schema
-
-var SelectedAnalysisMethod_DIRECT_JOB *smithy.Schema
-
-var _SelectedAnalysisMethods = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SelectedAnalysisMethods",
-}, smithy.ShapeTypeList, 1)
-var _SelectedAnalysisMethods_member *smithy.Schema
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_message *smithy.Schema
-
-var ServiceQuotaExceededException_quotaName *smithy.Schema
-
-var ServiceQuotaExceededException_quotaValue *smithy.Schema
-
-var _SnowflakeAccountIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SnowflakeAccountIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var _SnowflakeDatabaseName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SnowflakeDatabaseName",
-}, smithy.ShapeTypeString, 0)
-
-var _SnowflakeSchemaName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SnowflakeSchemaName",
-}, smithy.ShapeTypeString, 0)
-
-var _SnowflakeTableName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SnowflakeTableName",
-}, smithy.ShapeTypeString, 0)
-
-var SnowflakeTableReference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SnowflakeTableReference",
-}, smithy.ShapeTypeStructure, 6)
-var SnowflakeTableReference_secretArn *smithy.Schema
-
-var SnowflakeTableReference_accountIdentifier *smithy.Schema
-
-var SnowflakeTableReference_databaseName *smithy.Schema
-
-var SnowflakeTableReference_tableName *smithy.Schema
-
-var SnowflakeTableReference_schemaName *smithy.Schema
-
-var SnowflakeTableReference_tableSchema *smithy.Schema
-
-var SnowflakeTableSchema = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SnowflakeTableSchema",
-}, smithy.ShapeTypeUnion, 1)
-var SnowflakeTableSchema_v1 *smithy.Schema
-
-var _SnowflakeTableSchemaList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SnowflakeTableSchemaList",
-}, smithy.ShapeTypeList, 1)
-var _SnowflakeTableSchemaList_member *smithy.Schema
-
-var SnowflakeTableSchemaV1 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SnowflakeTableSchemaV1",
-}, smithy.ShapeTypeStructure, 2)
-var SnowflakeTableSchemaV1_columnName *smithy.Schema
-
-var SnowflakeTableSchemaV1_columnType *smithy.Schema
-
-var _SparkProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SparkProperties",
-}, smithy.ShapeTypeMap, 2)
-var _SparkProperties_key *smithy.Schema
-
-var _SparkProperties_value *smithy.Schema
-
-var _SparkPropertyKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SparkPropertyKey",
-}, smithy.ShapeTypeString, 0)
-
-var _SparkPropertyValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SparkPropertyValue",
-}, smithy.ShapeTypeString, 0)
-
-var SupportedS3Region = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SupportedS3Region",
-}, smithy.ShapeTypeEnum, 33)
-var SupportedS3Region_US_WEST_1 *smithy.Schema
-
-var SupportedS3Region_US_WEST_2 *smithy.Schema
-
-var SupportedS3Region_US_EAST_1 *smithy.Schema
-
-var SupportedS3Region_US_EAST_2 *smithy.Schema
-
-var SupportedS3Region_AF_SOUTH_1 *smithy.Schema
-
-var SupportedS3Region_AP_EAST_1 *smithy.Schema
-
-var SupportedS3Region_AP_EAST_2 *smithy.Schema
-
-var SupportedS3Region_AP_SOUTH_2 *smithy.Schema
-
-var SupportedS3Region_AP_SOUTHEAST_1 *smithy.Schema
-
-var SupportedS3Region_AP_SOUTHEAST_2 *smithy.Schema
-
-var SupportedS3Region_AP_SOUTHEAST_3 *smithy.Schema
-
-var SupportedS3Region_AP_SOUTHEAST_5 *smithy.Schema
-
-var SupportedS3Region_AP_SOUTHEAST_4 *smithy.Schema
-
-var SupportedS3Region_AP_SOUTHEAST_7 *smithy.Schema
-
-var SupportedS3Region_AP_SOUTH_1 *smithy.Schema
-
-var SupportedS3Region_AP_NORTHEAST_3 *smithy.Schema
-
-var SupportedS3Region_AP_NORTHEAST_1 *smithy.Schema
-
-var SupportedS3Region_AP_NORTHEAST_2 *smithy.Schema
-
-var SupportedS3Region_CA_CENTRAL_1 *smithy.Schema
-
-var SupportedS3Region_CA_WEST_1 *smithy.Schema
-
-var SupportedS3Region_EU_SOUTH_1 *smithy.Schema
-
-var SupportedS3Region_EU_WEST_3 *smithy.Schema
-
-var SupportedS3Region_EU_SOUTH_2 *smithy.Schema
-
-var SupportedS3Region_EU_CENTRAL_2 *smithy.Schema
-
-var SupportedS3Region_EU_CENTRAL_1 *smithy.Schema
-
-var SupportedS3Region_EU_NORTH_1 *smithy.Schema
-
-var SupportedS3Region_EU_WEST_1 *smithy.Schema
-
-var SupportedS3Region_EU_WEST_2 *smithy.Schema
-
-var SupportedS3Region_ME_SOUTH_1 *smithy.Schema
-
-var SupportedS3Region_ME_CENTRAL_1 *smithy.Schema
-
-var SupportedS3Region_IL_CENTRAL_1 *smithy.Schema
-
-var SupportedS3Region_SA_EAST_1 *smithy.Schema
-
-var SupportedS3Region_MX_CENTRAL_1 *smithy.Schema
-
-var _SyntheticDataColumnName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SyntheticDataColumnName",
-}, smithy.ShapeTypeString, 0)
-
-var SyntheticDataColumnProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SyntheticDataColumnProperties",
-}, smithy.ShapeTypeStructure, 3)
-var SyntheticDataColumnProperties_columnName *smithy.Schema
-
-var SyntheticDataColumnProperties_columnType *smithy.Schema
-
-var SyntheticDataColumnProperties_isPredictiveValue *smithy.Schema
-
-var SyntheticDataColumnType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SyntheticDataColumnType",
-}, smithy.ShapeTypeEnum, 2)
-var SyntheticDataColumnType_CATEGORICAL *smithy.Schema
-
-var SyntheticDataColumnType_NUMERICAL *smithy.Schema
-
-var SyntheticDataGenerationPaymentConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SyntheticDataGenerationPaymentConfig",
-}, smithy.ShapeTypeStructure, 1)
-var SyntheticDataGenerationPaymentConfig_isResponsible *smithy.Schema
-
-var SyntheticDataParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "SyntheticDataParameters",
-}, smithy.ShapeTypeUnion, 1)
-var SyntheticDataParameters_mlSyntheticDataParameters *smithy.Schema
-
-var _TableAlias = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "TableAlias",
-}, smithy.ShapeTypeString, 0)
-
-var _TableAliasList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "TableAliasList",
-}, smithy.ShapeTypeList, 1)
-var _TableAliasList_member *smithy.Schema
-
-var _TableDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "TableDescription",
-}, smithy.ShapeTypeString, 0)
-
-var TableReference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "TableReference",
-}, smithy.ShapeTypeUnion, 3)
-var TableReference_glue *smithy.Schema
-
-var TableReference_snowflake *smithy.Schema
-
-var TableReference_athena *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeys = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "TagKeys",
-}, smithy.ShapeTypeList, 1)
-var _TagKeys_member *smithy.Schema
-
-var _TagMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "TagMap",
-}, smithy.ShapeTypeMap, 2)
-var _TagMap_key *smithy.Schema
-
-var _TagMap_value *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var TargetProtectedJobStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "TargetProtectedJobStatus",
-}, smithy.ShapeTypeEnum, 1)
-var TargetProtectedJobStatus_CANCELLED *smithy.Schema
-
-var _TargetProtectedQueryStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "TargetProtectedQueryStatus",
-}, smithy.ShapeTypeString, 0)
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_message *smithy.Schema
-
-var UpdateMembershipPaymentConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateMembershipPaymentConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateMembershipPaymentConfiguration_queryCompute *smithy.Schema
-
-var UpdateMembershipPaymentConfiguration_machineLearning *smithy.Schema
-
-var UpdateMembershipPaymentConfiguration_jobCompute *smithy.Schema
-
-var _UsersNoisePerQuery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UsersNoisePerQuery",
-}, smithy.ShapeTypeInteger, 0)
-
-var _UUID = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UUID",
-}, smithy.ShapeTypeString, 0)
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 400})
-var ValidationException_message *smithy.Schema
-
-var ValidationException_reason *smithy.Schema
-
-var ValidationException_fieldList *smithy.Schema
-
-var ValidationExceptionField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ValidationExceptionField",
-}, smithy.ShapeTypeStructure, 2)
-var ValidationExceptionField_name *smithy.Schema
-
-var ValidationExceptionField_message *smithy.Schema
-
-var _ValidationExceptionFieldList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ValidationExceptionFieldList",
-}, smithy.ShapeTypeList, 1)
-var _ValidationExceptionFieldList_member *smithy.Schema
-
-var _ValidationExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ValidationExceptionReason",
-}, smithy.ShapeTypeString, 0)
-
-var WorkerComputeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "WorkerComputeConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var WorkerComputeConfiguration_type *smithy.Schema
-
-var WorkerComputeConfiguration_number *smithy.Schema
-
-var WorkerComputeConfiguration_properties *smithy.Schema
-
-var WorkerComputeConfigurationProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "WorkerComputeConfigurationProperties",
-}, smithy.ShapeTypeUnion, 1)
-var WorkerComputeConfigurationProperties_spark *smithy.Schema
-
-var WorkerComputeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "WorkerComputeType",
-}, smithy.ShapeTypeEnum, 3)
-var WorkerComputeType_CR1X *smithy.Schema
-
-var WorkerComputeType_CR4X *smithy.Schema
-
-var WorkerComputeType_CR8X *smithy.Schema
-
-var BatchGetCollaborationAnalysisTemplateInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "BatchGetCollaborationAnalysisTemplateInput",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetCollaborationAnalysisTemplateInput_collaborationIdentifier *smithy.Schema
-
-var BatchGetCollaborationAnalysisTemplateInput_analysisTemplateArns *smithy.Schema
-
-var BatchGetCollaborationAnalysisTemplateOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "BatchGetCollaborationAnalysisTemplateOutput",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetCollaborationAnalysisTemplateOutput_collaborationAnalysisTemplates *smithy.Schema
-
-var BatchGetCollaborationAnalysisTemplateOutput_errors *smithy.Schema
-
-var BatchGetSchemaAnalysisRuleInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "BatchGetSchemaAnalysisRuleInput",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetSchemaAnalysisRuleInput_collaborationIdentifier *smithy.Schema
-
-var BatchGetSchemaAnalysisRuleInput_schemaAnalysisRuleRequests *smithy.Schema
-
-var BatchGetSchemaAnalysisRuleOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "BatchGetSchemaAnalysisRuleOutput",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetSchemaAnalysisRuleOutput_analysisRules *smithy.Schema
-
-var BatchGetSchemaAnalysisRuleOutput_errors *smithy.Schema
-
-var BatchGetSchemaInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "BatchGetSchemaInput",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetSchemaInput_collaborationIdentifier *smithy.Schema
-
-var BatchGetSchemaInput_names *smithy.Schema
-
-var BatchGetSchemaOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "BatchGetSchemaOutput",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetSchemaOutput_schemas *smithy.Schema
-
-var BatchGetSchemaOutput_errors *smithy.Schema
-
-var CreateAnalysisTemplateInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateAnalysisTemplateInput",
-}, smithy.ShapeTypeStructure, 10)
-var CreateAnalysisTemplateInput_description *smithy.Schema
-
-var CreateAnalysisTemplateInput_membershipIdentifier *smithy.Schema
-
-var CreateAnalysisTemplateInput_name *smithy.Schema
-
-var CreateAnalysisTemplateInput_format *smithy.Schema
-
-var CreateAnalysisTemplateInput_source *smithy.Schema
-
-var CreateAnalysisTemplateInput_tags *smithy.Schema
-
-var CreateAnalysisTemplateInput_analysisParameters *smithy.Schema
-
-var CreateAnalysisTemplateInput_schema *smithy.Schema
-
-var CreateAnalysisTemplateInput_errorMessageConfiguration *smithy.Schema
-
-var CreateAnalysisTemplateInput_syntheticDataParameters *smithy.Schema
-
-var CreateAnalysisTemplateOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateAnalysisTemplateOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateAnalysisTemplateOutput_analysisTemplate *smithy.Schema
-
-var CreateCollaborationChangeRequestInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateCollaborationChangeRequestInput",
-}, smithy.ShapeTypeStructure, 2)
-var CreateCollaborationChangeRequestInput_collaborationIdentifier *smithy.Schema
-
-var CreateCollaborationChangeRequestInput_changes *smithy.Schema
-
-var CreateCollaborationChangeRequestOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateCollaborationChangeRequestOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateCollaborationChangeRequestOutput_collaborationChangeRequest *smithy.Schema
-
-var CreateCollaborationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateCollaborationInput",
-}, smithy.ShapeTypeStructure, 15)
-var CreateCollaborationInput_members *smithy.Schema
-
-var CreateCollaborationInput_name *smithy.Schema
-
-var CreateCollaborationInput_description *smithy.Schema
-
-var CreateCollaborationInput_creatorMemberAbilities *smithy.Schema
-
-var CreateCollaborationInput_creatorMLMemberAbilities *smithy.Schema
-
-var CreateCollaborationInput_creatorDisplayName *smithy.Schema
-
-var CreateCollaborationInput_dataEncryptionMetadata *smithy.Schema
-
-var CreateCollaborationInput_queryLogStatus *smithy.Schema
-
-var CreateCollaborationInput_jobLogStatus *smithy.Schema
-
-var CreateCollaborationInput_tags *smithy.Schema
-
-var CreateCollaborationInput_creatorPaymentConfiguration *smithy.Schema
-
-var CreateCollaborationInput_analyticsEngine *smithy.Schema
-
-var CreateCollaborationInput_autoApprovedChangeRequestTypes *smithy.Schema
-
-var CreateCollaborationInput_allowedResultRegions *smithy.Schema
-
-var CreateCollaborationInput_isMetricsEnabled *smithy.Schema
-
-var CreateCollaborationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateCollaborationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateCollaborationOutput_collaboration *smithy.Schema
-
-var CreateConfiguredAudienceModelAssociationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateConfiguredAudienceModelAssociationInput",
-}, smithy.ShapeTypeStructure, 6)
-var CreateConfiguredAudienceModelAssociationInput_membershipIdentifier *smithy.Schema
-
-var CreateConfiguredAudienceModelAssociationInput_configuredAudienceModelArn *smithy.Schema
-
-var CreateConfiguredAudienceModelAssociationInput_configuredAudienceModelAssociationName *smithy.Schema
-
-var CreateConfiguredAudienceModelAssociationInput_manageResourcePolicies *smithy.Schema
-
-var CreateConfiguredAudienceModelAssociationInput_tags *smithy.Schema
-
-var CreateConfiguredAudienceModelAssociationInput_description *smithy.Schema
-
-var CreateConfiguredAudienceModelAssociationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateConfiguredAudienceModelAssociationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateConfiguredAudienceModelAssociationOutput_configuredAudienceModelAssociation *smithy.Schema
-
-var CreateConfiguredTableAnalysisRuleInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateConfiguredTableAnalysisRuleInput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateConfiguredTableAnalysisRuleInput_configuredTableIdentifier *smithy.Schema
-
-var CreateConfiguredTableAnalysisRuleInput_analysisRuleType *smithy.Schema
-
-var CreateConfiguredTableAnalysisRuleInput_analysisRulePolicy *smithy.Schema
-
-var CreateConfiguredTableAnalysisRuleOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateConfiguredTableAnalysisRuleOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateConfiguredTableAnalysisRuleOutput_analysisRule *smithy.Schema
-
-var CreateConfiguredTableAssociationAnalysisRuleInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateConfiguredTableAssociationAnalysisRuleInput",
-}, smithy.ShapeTypeStructure, 4)
-var CreateConfiguredTableAssociationAnalysisRuleInput_membershipIdentifier *smithy.Schema
-
-var CreateConfiguredTableAssociationAnalysisRuleInput_configuredTableAssociationIdentifier *smithy.Schema
-
-var CreateConfiguredTableAssociationAnalysisRuleInput_analysisRuleType *smithy.Schema
-
-var CreateConfiguredTableAssociationAnalysisRuleInput_analysisRulePolicy *smithy.Schema
-
-var CreateConfiguredTableAssociationAnalysisRuleOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateConfiguredTableAssociationAnalysisRuleOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateConfiguredTableAssociationAnalysisRuleOutput_analysisRule *smithy.Schema
-
-var CreateConfiguredTableAssociationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateConfiguredTableAssociationInput",
-}, smithy.ShapeTypeStructure, 6)
-var CreateConfiguredTableAssociationInput_name *smithy.Schema
-
-var CreateConfiguredTableAssociationInput_description *smithy.Schema
-
-var CreateConfiguredTableAssociationInput_membershipIdentifier *smithy.Schema
-
-var CreateConfiguredTableAssociationInput_configuredTableIdentifier *smithy.Schema
-
-var CreateConfiguredTableAssociationInput_roleArn *smithy.Schema
-
-var CreateConfiguredTableAssociationInput_tags *smithy.Schema
-
-var CreateConfiguredTableAssociationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateConfiguredTableAssociationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateConfiguredTableAssociationOutput_configuredTableAssociation *smithy.Schema
-
-var CreateConfiguredTableInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateConfiguredTableInput",
-}, smithy.ShapeTypeStructure, 7)
-var CreateConfiguredTableInput_name *smithy.Schema
-
-var CreateConfiguredTableInput_description *smithy.Schema
-
-var CreateConfiguredTableInput_tableReference *smithy.Schema
-
-var CreateConfiguredTableInput_allowedColumns *smithy.Schema
-
-var CreateConfiguredTableInput_analysisMethod *smithy.Schema
-
-var CreateConfiguredTableInput_selectedAnalysisMethods *smithy.Schema
-
-var CreateConfiguredTableInput_tags *smithy.Schema
-
-var CreateConfiguredTableOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateConfiguredTableOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateConfiguredTableOutput_configuredTable *smithy.Schema
-
-var CreateIdMappingTableInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateIdMappingTableInput",
-}, smithy.ShapeTypeStructure, 6)
-var CreateIdMappingTableInput_membershipIdentifier *smithy.Schema
-
-var CreateIdMappingTableInput_name *smithy.Schema
-
-var CreateIdMappingTableInput_description *smithy.Schema
-
-var CreateIdMappingTableInput_inputReferenceConfig *smithy.Schema
-
-var CreateIdMappingTableInput_tags *smithy.Schema
-
-var CreateIdMappingTableInput_kmsKeyArn *smithy.Schema
-
-var CreateIdMappingTableOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateIdMappingTableOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateIdMappingTableOutput_idMappingTable *smithy.Schema
-
-var CreateIdNamespaceAssociationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateIdNamespaceAssociationInput",
-}, smithy.ShapeTypeStructure, 6)
-var CreateIdNamespaceAssociationInput_membershipIdentifier *smithy.Schema
-
-var CreateIdNamespaceAssociationInput_inputReferenceConfig *smithy.Schema
-
-var CreateIdNamespaceAssociationInput_tags *smithy.Schema
-
-var CreateIdNamespaceAssociationInput_name *smithy.Schema
-
-var CreateIdNamespaceAssociationInput_description *smithy.Schema
-
-var CreateIdNamespaceAssociationInput_idMappingConfig *smithy.Schema
-
-var CreateIdNamespaceAssociationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateIdNamespaceAssociationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateIdNamespaceAssociationOutput_idNamespaceAssociation *smithy.Schema
-
-var CreateIntermediateTableAnalysisRuleInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateIntermediateTableAnalysisRuleInput",
-}, smithy.ShapeTypeStructure, 4)
-var CreateIntermediateTableAnalysisRuleInput_membershipIdentifier *smithy.Schema
-
-var CreateIntermediateTableAnalysisRuleInput_intermediateTableIdentifier *smithy.Schema
-
-var CreateIntermediateTableAnalysisRuleInput_analysisRuleType *smithy.Schema
-
-var CreateIntermediateTableAnalysisRuleInput_analysisRulePolicy *smithy.Schema
-
-var CreateIntermediateTableAnalysisRuleOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateIntermediateTableAnalysisRuleOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateIntermediateTableAnalysisRuleOutput_analysisRule *smithy.Schema
-
-var CreateIntermediateTableInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateIntermediateTableInput",
-}, smithy.ShapeTypeStructure, 7)
-var CreateIntermediateTableInput_membershipIdentifier *smithy.Schema
-
-var CreateIntermediateTableInput_name *smithy.Schema
-
-var CreateIntermediateTableInput_description *smithy.Schema
-
-var CreateIntermediateTableInput_populationAnalysisConfiguration *smithy.Schema
-
-var CreateIntermediateTableInput_kmsKeyArn *smithy.Schema
-
-var CreateIntermediateTableInput_retentionInDays *smithy.Schema
-
-var CreateIntermediateTableInput_tags *smithy.Schema
-
-var CreateIntermediateTableOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateIntermediateTableOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateIntermediateTableOutput_intermediateTable *smithy.Schema
-
-var CreateMembershipInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateMembershipInput",
-}, smithy.ShapeTypeStructure, 8)
-var CreateMembershipInput_collaborationIdentifier *smithy.Schema
-
-var CreateMembershipInput_queryLogStatus *smithy.Schema
-
-var CreateMembershipInput_jobLogStatus *smithy.Schema
-
-var CreateMembershipInput_tags *smithy.Schema
-
-var CreateMembershipInput_defaultResultConfiguration *smithy.Schema
-
-var CreateMembershipInput_defaultJobResultConfiguration *smithy.Schema
-
-var CreateMembershipInput_paymentConfiguration *smithy.Schema
-
-var CreateMembershipInput_isMetricsEnabled *smithy.Schema
-
-var CreateMembershipOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreateMembershipOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateMembershipOutput_membership *smithy.Schema
-
-var CreatePrivacyBudgetTemplateInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreatePrivacyBudgetTemplateInput",
-}, smithy.ShapeTypeStructure, 5)
-var CreatePrivacyBudgetTemplateInput_membershipIdentifier *smithy.Schema
-
-var CreatePrivacyBudgetTemplateInput_autoRefresh *smithy.Schema
-
-var CreatePrivacyBudgetTemplateInput_privacyBudgetType *smithy.Schema
-
-var CreatePrivacyBudgetTemplateInput_parameters *smithy.Schema
-
-var CreatePrivacyBudgetTemplateInput_tags *smithy.Schema
-
-var CreatePrivacyBudgetTemplateOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "CreatePrivacyBudgetTemplateOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreatePrivacyBudgetTemplateOutput_privacyBudgetTemplate *smithy.Schema
-
-var DeleteAnalysisTemplateInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteAnalysisTemplateInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteAnalysisTemplateInput_membershipIdentifier *smithy.Schema
-
-var DeleteAnalysisTemplateInput_analysisTemplateIdentifier *smithy.Schema
-
-var DeleteAnalysisTemplateOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteAnalysisTemplateOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteCollaborationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteCollaborationInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteCollaborationInput_collaborationIdentifier *smithy.Schema
-
-var DeleteCollaborationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteCollaborationOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteConfiguredAudienceModelAssociationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteConfiguredAudienceModelAssociationInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteConfiguredAudienceModelAssociationInput_configuredAudienceModelAssociationIdentifier *smithy.Schema
-
-var DeleteConfiguredAudienceModelAssociationInput_membershipIdentifier *smithy.Schema
-
-var DeleteConfiguredAudienceModelAssociationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteConfiguredAudienceModelAssociationOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteConfiguredTableAnalysisRuleInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteConfiguredTableAnalysisRuleInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteConfiguredTableAnalysisRuleInput_configuredTableIdentifier *smithy.Schema
-
-var DeleteConfiguredTableAnalysisRuleInput_analysisRuleType *smithy.Schema
-
-var DeleteConfiguredTableAnalysisRuleOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteConfiguredTableAnalysisRuleOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteConfiguredTableAssociationAnalysisRuleInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteConfiguredTableAssociationAnalysisRuleInput",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteConfiguredTableAssociationAnalysisRuleInput_membershipIdentifier *smithy.Schema
-
-var DeleteConfiguredTableAssociationAnalysisRuleInput_configuredTableAssociationIdentifier *smithy.Schema
-
-var DeleteConfiguredTableAssociationAnalysisRuleInput_analysisRuleType *smithy.Schema
-
-var DeleteConfiguredTableAssociationAnalysisRuleOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteConfiguredTableAssociationAnalysisRuleOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteConfiguredTableAssociationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteConfiguredTableAssociationInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteConfiguredTableAssociationInput_configuredTableAssociationIdentifier *smithy.Schema
-
-var DeleteConfiguredTableAssociationInput_membershipIdentifier *smithy.Schema
-
-var DeleteConfiguredTableAssociationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteConfiguredTableAssociationOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteConfiguredTableInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteConfiguredTableInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteConfiguredTableInput_configuredTableIdentifier *smithy.Schema
-
-var DeleteConfiguredTableOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteConfiguredTableOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteIdMappingTableInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteIdMappingTableInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteIdMappingTableInput_idMappingTableIdentifier *smithy.Schema
-
-var DeleteIdMappingTableInput_membershipIdentifier *smithy.Schema
-
-var DeleteIdMappingTableOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteIdMappingTableOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteIdNamespaceAssociationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteIdNamespaceAssociationInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteIdNamespaceAssociationInput_idNamespaceAssociationIdentifier *smithy.Schema
-
-var DeleteIdNamespaceAssociationInput_membershipIdentifier *smithy.Schema
-
-var DeleteIdNamespaceAssociationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteIdNamespaceAssociationOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteIntermediateTableAnalysisRuleInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteIntermediateTableAnalysisRuleInput",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteIntermediateTableAnalysisRuleInput_membershipIdentifier *smithy.Schema
-
-var DeleteIntermediateTableAnalysisRuleInput_intermediateTableIdentifier *smithy.Schema
-
-var DeleteIntermediateTableAnalysisRuleInput_analysisRuleType *smithy.Schema
-
-var DeleteIntermediateTableAnalysisRuleOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteIntermediateTableAnalysisRuleOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteIntermediateTableInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteIntermediateTableInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteIntermediateTableInput_membershipIdentifier *smithy.Schema
-
-var DeleteIntermediateTableInput_intermediateTableIdentifier *smithy.Schema
-
-var DeleteIntermediateTableOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteIntermediateTableOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteMemberInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteMemberInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteMemberInput_collaborationIdentifier *smithy.Schema
-
-var DeleteMemberInput_accountId *smithy.Schema
-
-var DeleteMemberOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteMemberOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteMembershipInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteMembershipInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteMembershipInput_membershipIdentifier *smithy.Schema
-
-var DeleteMembershipOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeleteMembershipOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeletePrivacyBudgetTemplateInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeletePrivacyBudgetTemplateInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeletePrivacyBudgetTemplateInput_membershipIdentifier *smithy.Schema
-
-var DeletePrivacyBudgetTemplateInput_privacyBudgetTemplateIdentifier *smithy.Schema
-
-var DeletePrivacyBudgetTemplateOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DeletePrivacyBudgetTemplateOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DisallowIntermediateTableInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DisallowIntermediateTableInput",
-}, smithy.ShapeTypeStructure, 3)
-var DisallowIntermediateTableInput_membershipIdentifier *smithy.Schema
-
-var DisallowIntermediateTableInput_intermediateTableName *smithy.Schema
-
-var DisallowIntermediateTableInput_includeDescendants *smithy.Schema
-
-var DisallowIntermediateTableOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "DisallowIntermediateTableOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetAnalysisLogExportInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetAnalysisLogExportInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetAnalysisLogExportInput_membershipIdentifier *smithy.Schema
-
-var GetAnalysisLogExportInput_analysisLogExportIdentifier *smithy.Schema
-
-var GetAnalysisLogExportOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetAnalysisLogExportOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetAnalysisLogExportOutput_analysisLogExport *smithy.Schema
-
-var GetAnalysisTemplateInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetAnalysisTemplateInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetAnalysisTemplateInput_membershipIdentifier *smithy.Schema
-
-var GetAnalysisTemplateInput_analysisTemplateIdentifier *smithy.Schema
-
-var GetAnalysisTemplateOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetAnalysisTemplateOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetAnalysisTemplateOutput_analysisTemplate *smithy.Schema
-
-var GetCollaborationAnalysisTemplateInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetCollaborationAnalysisTemplateInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetCollaborationAnalysisTemplateInput_collaborationIdentifier *smithy.Schema
-
-var GetCollaborationAnalysisTemplateInput_analysisTemplateArn *smithy.Schema
-
-var GetCollaborationAnalysisTemplateOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetCollaborationAnalysisTemplateOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetCollaborationAnalysisTemplateOutput_collaborationAnalysisTemplate *smithy.Schema
-
-var GetCollaborationChangeRequestInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetCollaborationChangeRequestInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetCollaborationChangeRequestInput_collaborationIdentifier *smithy.Schema
-
-var GetCollaborationChangeRequestInput_changeRequestIdentifier *smithy.Schema
-
-var GetCollaborationChangeRequestOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetCollaborationChangeRequestOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetCollaborationChangeRequestOutput_collaborationChangeRequest *smithy.Schema
-
-var GetCollaborationConfiguredAudienceModelAssociationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetCollaborationConfiguredAudienceModelAssociationInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetCollaborationConfiguredAudienceModelAssociationInput_collaborationIdentifier *smithy.Schema
-
-var GetCollaborationConfiguredAudienceModelAssociationInput_configuredAudienceModelAssociationIdentifier *smithy.Schema
-
-var GetCollaborationConfiguredAudienceModelAssociationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetCollaborationConfiguredAudienceModelAssociationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetCollaborationConfiguredAudienceModelAssociationOutput_collaborationConfiguredAudienceModelAssociation *smithy.Schema
-
-var GetCollaborationIdNamespaceAssociationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetCollaborationIdNamespaceAssociationInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetCollaborationIdNamespaceAssociationInput_collaborationIdentifier *smithy.Schema
-
-var GetCollaborationIdNamespaceAssociationInput_idNamespaceAssociationIdentifier *smithy.Schema
-
-var GetCollaborationIdNamespaceAssociationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetCollaborationIdNamespaceAssociationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetCollaborationIdNamespaceAssociationOutput_collaborationIdNamespaceAssociation *smithy.Schema
-
-var GetCollaborationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetCollaborationInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetCollaborationInput_collaborationIdentifier *smithy.Schema
-
-var GetCollaborationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetCollaborationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetCollaborationOutput_collaboration *smithy.Schema
-
-var GetCollaborationPrivacyBudgetTemplateInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetCollaborationPrivacyBudgetTemplateInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetCollaborationPrivacyBudgetTemplateInput_collaborationIdentifier *smithy.Schema
-
-var GetCollaborationPrivacyBudgetTemplateInput_privacyBudgetTemplateIdentifier *smithy.Schema
-
-var GetCollaborationPrivacyBudgetTemplateOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetCollaborationPrivacyBudgetTemplateOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetCollaborationPrivacyBudgetTemplateOutput_collaborationPrivacyBudgetTemplate *smithy.Schema
-
-var GetConfiguredAudienceModelAssociationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetConfiguredAudienceModelAssociationInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetConfiguredAudienceModelAssociationInput_configuredAudienceModelAssociationIdentifier *smithy.Schema
-
-var GetConfiguredAudienceModelAssociationInput_membershipIdentifier *smithy.Schema
-
-var GetConfiguredAudienceModelAssociationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetConfiguredAudienceModelAssociationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetConfiguredAudienceModelAssociationOutput_configuredAudienceModelAssociation *smithy.Schema
-
-var GetConfiguredTableAnalysisRuleInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetConfiguredTableAnalysisRuleInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetConfiguredTableAnalysisRuleInput_configuredTableIdentifier *smithy.Schema
-
-var GetConfiguredTableAnalysisRuleInput_analysisRuleType *smithy.Schema
-
-var GetConfiguredTableAnalysisRuleOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetConfiguredTableAnalysisRuleOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetConfiguredTableAnalysisRuleOutput_analysisRule *smithy.Schema
-
-var GetConfiguredTableAssociationAnalysisRuleInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetConfiguredTableAssociationAnalysisRuleInput",
-}, smithy.ShapeTypeStructure, 3)
-var GetConfiguredTableAssociationAnalysisRuleInput_membershipIdentifier *smithy.Schema
-
-var GetConfiguredTableAssociationAnalysisRuleInput_configuredTableAssociationIdentifier *smithy.Schema
-
-var GetConfiguredTableAssociationAnalysisRuleInput_analysisRuleType *smithy.Schema
-
-var GetConfiguredTableAssociationAnalysisRuleOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetConfiguredTableAssociationAnalysisRuleOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetConfiguredTableAssociationAnalysisRuleOutput_analysisRule *smithy.Schema
-
-var GetConfiguredTableAssociationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetConfiguredTableAssociationInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetConfiguredTableAssociationInput_configuredTableAssociationIdentifier *smithy.Schema
-
-var GetConfiguredTableAssociationInput_membershipIdentifier *smithy.Schema
-
-var GetConfiguredTableAssociationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetConfiguredTableAssociationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetConfiguredTableAssociationOutput_configuredTableAssociation *smithy.Schema
-
-var GetConfiguredTableInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetConfiguredTableInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetConfiguredTableInput_configuredTableIdentifier *smithy.Schema
-
-var GetConfiguredTableOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetConfiguredTableOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetConfiguredTableOutput_configuredTable *smithy.Schema
-
-var GetIdMappingTableInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetIdMappingTableInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetIdMappingTableInput_idMappingTableIdentifier *smithy.Schema
-
-var GetIdMappingTableInput_membershipIdentifier *smithy.Schema
-
-var GetIdMappingTableOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetIdMappingTableOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetIdMappingTableOutput_idMappingTable *smithy.Schema
-
-var GetIdNamespaceAssociationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetIdNamespaceAssociationInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetIdNamespaceAssociationInput_idNamespaceAssociationIdentifier *smithy.Schema
-
-var GetIdNamespaceAssociationInput_membershipIdentifier *smithy.Schema
-
-var GetIdNamespaceAssociationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetIdNamespaceAssociationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetIdNamespaceAssociationOutput_idNamespaceAssociation *smithy.Schema
-
-var GetIntermediateTableAnalysisRuleInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetIntermediateTableAnalysisRuleInput",
-}, smithy.ShapeTypeStructure, 3)
-var GetIntermediateTableAnalysisRuleInput_membershipIdentifier *smithy.Schema
-
-var GetIntermediateTableAnalysisRuleInput_intermediateTableIdentifier *smithy.Schema
-
-var GetIntermediateTableAnalysisRuleInput_analysisRuleType *smithy.Schema
-
-var GetIntermediateTableAnalysisRuleOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetIntermediateTableAnalysisRuleOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetIntermediateTableAnalysisRuleOutput_analysisRule *smithy.Schema
-
-var GetIntermediateTableInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetIntermediateTableInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetIntermediateTableInput_intermediateTableIdentifier *smithy.Schema
-
-var GetIntermediateTableInput_membershipIdentifier *smithy.Schema
-
-var GetIntermediateTableOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetIntermediateTableOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetIntermediateTableOutput_intermediateTable *smithy.Schema
-
-var GetMembershipInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetMembershipInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetMembershipInput_membershipIdentifier *smithy.Schema
-
-var GetMembershipOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetMembershipOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetMembershipOutput_membership *smithy.Schema
-
-var GetPrivacyBudgetTemplateInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetPrivacyBudgetTemplateInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetPrivacyBudgetTemplateInput_membershipIdentifier *smithy.Schema
-
-var GetPrivacyBudgetTemplateInput_privacyBudgetTemplateIdentifier *smithy.Schema
-
-var GetPrivacyBudgetTemplateOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetPrivacyBudgetTemplateOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetPrivacyBudgetTemplateOutput_privacyBudgetTemplate *smithy.Schema
-
-var GetProtectedJobInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetProtectedJobInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetProtectedJobInput_membershipIdentifier *smithy.Schema
-
-var GetProtectedJobInput_protectedJobIdentifier *smithy.Schema
-
-var GetProtectedJobOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetProtectedJobOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetProtectedJobOutput_protectedJob *smithy.Schema
-
-var GetProtectedQueryInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetProtectedQueryInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetProtectedQueryInput_membershipIdentifier *smithy.Schema
-
-var GetProtectedQueryInput_protectedQueryIdentifier *smithy.Schema
-
-var GetProtectedQueryOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetProtectedQueryOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetProtectedQueryOutput_protectedQuery *smithy.Schema
-
-var GetSchemaAnalysisRuleInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetSchemaAnalysisRuleInput",
-}, smithy.ShapeTypeStructure, 3)
-var GetSchemaAnalysisRuleInput_collaborationIdentifier *smithy.Schema
-
-var GetSchemaAnalysisRuleInput_name *smithy.Schema
-
-var GetSchemaAnalysisRuleInput_type *smithy.Schema
-
-var GetSchemaAnalysisRuleOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetSchemaAnalysisRuleOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetSchemaAnalysisRuleOutput_analysisRule *smithy.Schema
-
-var GetSchemaInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetSchemaInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetSchemaInput_collaborationIdentifier *smithy.Schema
-
-var GetSchemaInput_name *smithy.Schema
-
-var GetSchemaOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "GetSchemaOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetSchemaOutput_schema *smithy.Schema
-
-var ListAnalysisLogExportsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListAnalysisLogExportsInput",
-}, smithy.ShapeTypeStructure, 5)
-var ListAnalysisLogExportsInput_membershipIdentifier *smithy.Schema
-
-var ListAnalysisLogExportsInput_analysisIdentifier *smithy.Schema
-
-var ListAnalysisLogExportsInput_status *smithy.Schema
-
-var ListAnalysisLogExportsInput_nextToken *smithy.Schema
-
-var ListAnalysisLogExportsInput_maxResults *smithy.Schema
-
-var ListAnalysisLogExportsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListAnalysisLogExportsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListAnalysisLogExportsOutput_nextToken *smithy.Schema
-
-var ListAnalysisLogExportsOutput_analysisLogExports *smithy.Schema
-
-var ListAnalysisTemplatesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListAnalysisTemplatesInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListAnalysisTemplatesInput_membershipIdentifier *smithy.Schema
-
-var ListAnalysisTemplatesInput_nextToken *smithy.Schema
-
-var ListAnalysisTemplatesInput_maxResults *smithy.Schema
-
-var ListAnalysisTemplatesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListAnalysisTemplatesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListAnalysisTemplatesOutput_nextToken *smithy.Schema
-
-var ListAnalysisTemplatesOutput_analysisTemplateSummaries *smithy.Schema
-
-var ListCollaborationAnalysisTemplatesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListCollaborationAnalysisTemplatesInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListCollaborationAnalysisTemplatesInput_collaborationIdentifier *smithy.Schema
-
-var ListCollaborationAnalysisTemplatesInput_nextToken *smithy.Schema
-
-var ListCollaborationAnalysisTemplatesInput_maxResults *smithy.Schema
-
-var ListCollaborationAnalysisTemplatesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListCollaborationAnalysisTemplatesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListCollaborationAnalysisTemplatesOutput_nextToken *smithy.Schema
-
-var ListCollaborationAnalysisTemplatesOutput_collaborationAnalysisTemplateSummaries *smithy.Schema
-
-var ListCollaborationChangeRequestsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListCollaborationChangeRequestsInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListCollaborationChangeRequestsInput_collaborationIdentifier *smithy.Schema
-
-var ListCollaborationChangeRequestsInput_status *smithy.Schema
-
-var ListCollaborationChangeRequestsInput_nextToken *smithy.Schema
-
-var ListCollaborationChangeRequestsInput_maxResults *smithy.Schema
-
-var ListCollaborationChangeRequestsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListCollaborationChangeRequestsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListCollaborationChangeRequestsOutput_collaborationChangeRequestSummaries *smithy.Schema
-
-var ListCollaborationChangeRequestsOutput_nextToken *smithy.Schema
-
-var ListCollaborationConfiguredAudienceModelAssociationsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListCollaborationConfiguredAudienceModelAssociationsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListCollaborationConfiguredAudienceModelAssociationsInput_collaborationIdentifier *smithy.Schema
-
-var ListCollaborationConfiguredAudienceModelAssociationsInput_nextToken *smithy.Schema
-
-var ListCollaborationConfiguredAudienceModelAssociationsInput_maxResults *smithy.Schema
-
-var ListCollaborationConfiguredAudienceModelAssociationsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListCollaborationConfiguredAudienceModelAssociationsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListCollaborationConfiguredAudienceModelAssociationsOutput_collaborationConfiguredAudienceModelAssociationSummaries *smithy.Schema
-
-var ListCollaborationConfiguredAudienceModelAssociationsOutput_nextToken *smithy.Schema
-
-var ListCollaborationIdNamespaceAssociationsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListCollaborationIdNamespaceAssociationsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListCollaborationIdNamespaceAssociationsInput_collaborationIdentifier *smithy.Schema
-
-var ListCollaborationIdNamespaceAssociationsInput_nextToken *smithy.Schema
-
-var ListCollaborationIdNamespaceAssociationsInput_maxResults *smithy.Schema
-
-var ListCollaborationIdNamespaceAssociationsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListCollaborationIdNamespaceAssociationsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListCollaborationIdNamespaceAssociationsOutput_nextToken *smithy.Schema
-
-var ListCollaborationIdNamespaceAssociationsOutput_collaborationIdNamespaceAssociationSummaries *smithy.Schema
-
-var ListCollaborationPrivacyBudgetsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListCollaborationPrivacyBudgetsInput",
-}, smithy.ShapeTypeStructure, 5)
-var ListCollaborationPrivacyBudgetsInput_collaborationIdentifier *smithy.Schema
-
-var ListCollaborationPrivacyBudgetsInput_privacyBudgetType *smithy.Schema
-
-var ListCollaborationPrivacyBudgetsInput_maxResults *smithy.Schema
-
-var ListCollaborationPrivacyBudgetsInput_nextToken *smithy.Schema
-
-var ListCollaborationPrivacyBudgetsInput_accessBudgetResourceArn *smithy.Schema
-
-var ListCollaborationPrivacyBudgetsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListCollaborationPrivacyBudgetsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListCollaborationPrivacyBudgetsOutput_collaborationPrivacyBudgetSummaries *smithy.Schema
-
-var ListCollaborationPrivacyBudgetsOutput_nextToken *smithy.Schema
-
-var ListCollaborationPrivacyBudgetTemplatesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListCollaborationPrivacyBudgetTemplatesInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListCollaborationPrivacyBudgetTemplatesInput_collaborationIdentifier *smithy.Schema
-
-var ListCollaborationPrivacyBudgetTemplatesInput_nextToken *smithy.Schema
-
-var ListCollaborationPrivacyBudgetTemplatesInput_maxResults *smithy.Schema
-
-var ListCollaborationPrivacyBudgetTemplatesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListCollaborationPrivacyBudgetTemplatesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListCollaborationPrivacyBudgetTemplatesOutput_nextToken *smithy.Schema
-
-var ListCollaborationPrivacyBudgetTemplatesOutput_collaborationPrivacyBudgetTemplateSummaries *smithy.Schema
-
-var ListCollaborationsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListCollaborationsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListCollaborationsInput_nextToken *smithy.Schema
-
-var ListCollaborationsInput_maxResults *smithy.Schema
-
-var ListCollaborationsInput_memberStatus *smithy.Schema
-
-var ListCollaborationsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListCollaborationsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListCollaborationsOutput_nextToken *smithy.Schema
-
-var ListCollaborationsOutput_collaborationList *smithy.Schema
-
-var ListConfiguredAudienceModelAssociationsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListConfiguredAudienceModelAssociationsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListConfiguredAudienceModelAssociationsInput_membershipIdentifier *smithy.Schema
-
-var ListConfiguredAudienceModelAssociationsInput_nextToken *smithy.Schema
-
-var ListConfiguredAudienceModelAssociationsInput_maxResults *smithy.Schema
-
-var ListConfiguredAudienceModelAssociationsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListConfiguredAudienceModelAssociationsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListConfiguredAudienceModelAssociationsOutput_configuredAudienceModelAssociationSummaries *smithy.Schema
-
-var ListConfiguredAudienceModelAssociationsOutput_nextToken *smithy.Schema
-
-var ListConfiguredTableAssociationsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListConfiguredTableAssociationsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListConfiguredTableAssociationsInput_membershipIdentifier *smithy.Schema
-
-var ListConfiguredTableAssociationsInput_nextToken *smithy.Schema
-
-var ListConfiguredTableAssociationsInput_maxResults *smithy.Schema
-
-var ListConfiguredTableAssociationsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListConfiguredTableAssociationsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListConfiguredTableAssociationsOutput_configuredTableAssociationSummaries *smithy.Schema
-
-var ListConfiguredTableAssociationsOutput_nextToken *smithy.Schema
-
-var ListConfiguredTablesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListConfiguredTablesInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListConfiguredTablesInput_nextToken *smithy.Schema
-
-var ListConfiguredTablesInput_maxResults *smithy.Schema
-
-var ListConfiguredTablesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListConfiguredTablesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListConfiguredTablesOutput_configuredTableSummaries *smithy.Schema
-
-var ListConfiguredTablesOutput_nextToken *smithy.Schema
-
-var ListIdMappingTablesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListIdMappingTablesInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListIdMappingTablesInput_membershipIdentifier *smithy.Schema
-
-var ListIdMappingTablesInput_nextToken *smithy.Schema
-
-var ListIdMappingTablesInput_maxResults *smithy.Schema
-
-var ListIdMappingTablesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListIdMappingTablesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListIdMappingTablesOutput_idMappingTableSummaries *smithy.Schema
-
-var ListIdMappingTablesOutput_nextToken *smithy.Schema
-
-var ListIdNamespaceAssociationsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListIdNamespaceAssociationsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListIdNamespaceAssociationsInput_membershipIdentifier *smithy.Schema
-
-var ListIdNamespaceAssociationsInput_nextToken *smithy.Schema
-
-var ListIdNamespaceAssociationsInput_maxResults *smithy.Schema
-
-var ListIdNamespaceAssociationsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListIdNamespaceAssociationsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListIdNamespaceAssociationsOutput_nextToken *smithy.Schema
-
-var ListIdNamespaceAssociationsOutput_idNamespaceAssociationSummaries *smithy.Schema
-
-var ListIntermediateTablesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListIntermediateTablesInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListIntermediateTablesInput_membershipIdentifier *smithy.Schema
-
-var ListIntermediateTablesInput_nextToken *smithy.Schema
-
-var ListIntermediateTablesInput_maxResults *smithy.Schema
-
-var ListIntermediateTablesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListIntermediateTablesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListIntermediateTablesOutput_intermediateTableSummaries *smithy.Schema
-
-var ListIntermediateTablesOutput_nextToken *smithy.Schema
-
-var ListIntermediateTableVersionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListIntermediateTableVersionsInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListIntermediateTableVersionsInput_membershipIdentifier *smithy.Schema
-
-var ListIntermediateTableVersionsInput_intermediateTableIdentifier *smithy.Schema
-
-var ListIntermediateTableVersionsInput_nextToken *smithy.Schema
-
-var ListIntermediateTableVersionsInput_maxResults *smithy.Schema
-
-var ListIntermediateTableVersionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListIntermediateTableVersionsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListIntermediateTableVersionsOutput_intermediateTableVersionSummaries *smithy.Schema
-
-var ListIntermediateTableVersionsOutput_nextToken *smithy.Schema
-
-var ListMembershipsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListMembershipsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListMembershipsInput_nextToken *smithy.Schema
-
-var ListMembershipsInput_maxResults *smithy.Schema
-
-var ListMembershipsInput_status *smithy.Schema
-
-var ListMembershipsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListMembershipsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListMembershipsOutput_nextToken *smithy.Schema
-
-var ListMembershipsOutput_membershipSummaries *smithy.Schema
-
-var ListMembersInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListMembersInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListMembersInput_collaborationIdentifier *smithy.Schema
-
-var ListMembersInput_nextToken *smithy.Schema
-
-var ListMembersInput_maxResults *smithy.Schema
-
-var ListMembersOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListMembersOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListMembersOutput_nextToken *smithy.Schema
-
-var ListMembersOutput_memberSummaries *smithy.Schema
-
-var ListPrivacyBudgetsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListPrivacyBudgetsInput",
-}, smithy.ShapeTypeStructure, 5)
-var ListPrivacyBudgetsInput_membershipIdentifier *smithy.Schema
-
-var ListPrivacyBudgetsInput_privacyBudgetType *smithy.Schema
-
-var ListPrivacyBudgetsInput_nextToken *smithy.Schema
-
-var ListPrivacyBudgetsInput_maxResults *smithy.Schema
-
-var ListPrivacyBudgetsInput_accessBudgetResourceArn *smithy.Schema
-
-var ListPrivacyBudgetsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListPrivacyBudgetsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListPrivacyBudgetsOutput_privacyBudgetSummaries *smithy.Schema
-
-var ListPrivacyBudgetsOutput_nextToken *smithy.Schema
-
-var ListPrivacyBudgetTemplatesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListPrivacyBudgetTemplatesInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListPrivacyBudgetTemplatesInput_membershipIdentifier *smithy.Schema
-
-var ListPrivacyBudgetTemplatesInput_nextToken *smithy.Schema
-
-var ListPrivacyBudgetTemplatesInput_maxResults *smithy.Schema
-
-var ListPrivacyBudgetTemplatesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListPrivacyBudgetTemplatesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListPrivacyBudgetTemplatesOutput_nextToken *smithy.Schema
-
-var ListPrivacyBudgetTemplatesOutput_privacyBudgetTemplateSummaries *smithy.Schema
-
-var ListProtectedJobsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListProtectedJobsInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListProtectedJobsInput_membershipIdentifier *smithy.Schema
-
-var ListProtectedJobsInput_status *smithy.Schema
-
-var ListProtectedJobsInput_nextToken *smithy.Schema
-
-var ListProtectedJobsInput_maxResults *smithy.Schema
-
-var ListProtectedJobsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListProtectedJobsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListProtectedJobsOutput_nextToken *smithy.Schema
-
-var ListProtectedJobsOutput_protectedJobs *smithy.Schema
-
-var ListProtectedQueriesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListProtectedQueriesInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListProtectedQueriesInput_membershipIdentifier *smithy.Schema
-
-var ListProtectedQueriesInput_status *smithy.Schema
-
-var ListProtectedQueriesInput_nextToken *smithy.Schema
-
-var ListProtectedQueriesInput_maxResults *smithy.Schema
-
-var ListProtectedQueriesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListProtectedQueriesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListProtectedQueriesOutput_nextToken *smithy.Schema
-
-var ListProtectedQueriesOutput_protectedQueries *smithy.Schema
-
-var ListSchemasInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListSchemasInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListSchemasInput_collaborationIdentifier *smithy.Schema
-
-var ListSchemasInput_schemaType *smithy.Schema
-
-var ListSchemasInput_nextToken *smithy.Schema
-
-var ListSchemasInput_maxResults *smithy.Schema
-
-var ListSchemasOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListSchemasOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListSchemasOutput_schemaSummaries *smithy.Schema
-
-var ListSchemasOutput_nextToken *smithy.Schema
-
-var ListTagsForResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListTagsForResourceInput",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceInput_resourceArn *smithy.Schema
-
-var ListTagsForResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "ListTagsForResourceOutput",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceOutput_tags *smithy.Schema
-
-var PopulateIdMappingTableInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "PopulateIdMappingTableInput",
-}, smithy.ShapeTypeStructure, 3)
-var PopulateIdMappingTableInput_idMappingTableIdentifier *smithy.Schema
-
-var PopulateIdMappingTableInput_membershipIdentifier *smithy.Schema
-
-var PopulateIdMappingTableInput_jobType *smithy.Schema
-
-var PopulateIdMappingTableOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "PopulateIdMappingTableOutput",
-}, smithy.ShapeTypeStructure, 1)
-var PopulateIdMappingTableOutput_idMappingJobId *smithy.Schema
-
-var PopulateIntermediateTableInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "PopulateIntermediateTableInput",
-}, smithy.ShapeTypeStructure, 5)
-var PopulateIntermediateTableInput_intermediateTableIdentifier *smithy.Schema
-
-var PopulateIntermediateTableInput_membershipIdentifier *smithy.Schema
-
-var PopulateIntermediateTableInput_parameters *smithy.Schema
-
-var PopulateIntermediateTableInput_computeConfiguration *smithy.Schema
-
-var PopulateIntermediateTableInput_analysisPayerAccountId *smithy.Schema
-
-var PopulateIntermediateTableOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "PopulateIntermediateTableOutput",
-}, smithy.ShapeTypeStructure, 3)
-var PopulateIntermediateTableOutput_analysisId *smithy.Schema
-
-var PopulateIntermediateTableOutput_analysisType *smithy.Schema
-
-var PopulateIntermediateTableOutput_versionId *smithy.Schema
-
-var PreviewPrivacyImpactInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "PreviewPrivacyImpactInput",
-}, smithy.ShapeTypeStructure, 2)
-var PreviewPrivacyImpactInput_membershipIdentifier *smithy.Schema
-
-var PreviewPrivacyImpactInput_parameters *smithy.Schema
-
-var PreviewPrivacyImpactOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "PreviewPrivacyImpactOutput",
-}, smithy.ShapeTypeStructure, 1)
-var PreviewPrivacyImpactOutput_privacyImpact *smithy.Schema
-
-var StartAnalysisLogExportInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "StartAnalysisLogExportInput",
-}, smithy.ShapeTypeStructure, 4)
-var StartAnalysisLogExportInput_membershipIdentifier *smithy.Schema
-
-var StartAnalysisLogExportInput_analysisId *smithy.Schema
-
-var StartAnalysisLogExportInput_analysisType *smithy.Schema
-
-var StartAnalysisLogExportInput_resultConfiguration *smithy.Schema
-
-var StartAnalysisLogExportOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "StartAnalysisLogExportOutput",
-}, smithy.ShapeTypeStructure, 1)
-var StartAnalysisLogExportOutput_analysisLogExport *smithy.Schema
-
-var StartProtectedJobInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "StartProtectedJobInput",
-}, smithy.ShapeTypeStructure, 6)
-var StartProtectedJobInput_type *smithy.Schema
-
-var StartProtectedJobInput_membershipIdentifier *smithy.Schema
-
-var StartProtectedJobInput_jobParameters *smithy.Schema
-
-var StartProtectedJobInput_resultConfiguration *smithy.Schema
-
-var StartProtectedJobInput_computeConfiguration *smithy.Schema
-
-var StartProtectedJobInput_jobComputePayerAccountId *smithy.Schema
-
-var StartProtectedJobOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "StartProtectedJobOutput",
-}, smithy.ShapeTypeStructure, 1)
-var StartProtectedJobOutput_protectedJob *smithy.Schema
-
-var StartProtectedQueryInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "StartProtectedQueryInput",
-}, smithy.ShapeTypeStructure, 6)
-var StartProtectedQueryInput_type *smithy.Schema
-
-var StartProtectedQueryInput_membershipIdentifier *smithy.Schema
-
-var StartProtectedQueryInput_sqlParameters *smithy.Schema
-
-var StartProtectedQueryInput_resultConfiguration *smithy.Schema
-
-var StartProtectedQueryInput_computeConfiguration *smithy.Schema
-
-var StartProtectedQueryInput_queryComputePayerAccountId *smithy.Schema
-
-var StartProtectedQueryOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "StartProtectedQueryOutput",
-}, smithy.ShapeTypeStructure, 1)
-var StartProtectedQueryOutput_protectedQuery *smithy.Schema
-
-var TagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "TagResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceInput_resourceArn *smithy.Schema
-
-var TagResourceInput_tags *smithy.Schema
-
-var TagResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "TagResourceOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UntagResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceInput_resourceArn *smithy.Schema
-
-var UntagResourceInput_tagKeys *smithy.Schema
-
-var UntagResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UntagResourceOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateAnalysisTemplateInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateAnalysisTemplateInput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateAnalysisTemplateInput_membershipIdentifier *smithy.Schema
-
-var UpdateAnalysisTemplateInput_analysisTemplateIdentifier *smithy.Schema
-
-var UpdateAnalysisTemplateInput_description *smithy.Schema
-
-var UpdateAnalysisTemplateOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateAnalysisTemplateOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateAnalysisTemplateOutput_analysisTemplate *smithy.Schema
-
-var UpdateCollaborationChangeRequestInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateCollaborationChangeRequestInput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateCollaborationChangeRequestInput_collaborationIdentifier *smithy.Schema
-
-var UpdateCollaborationChangeRequestInput_changeRequestIdentifier *smithy.Schema
-
-var UpdateCollaborationChangeRequestInput_action *smithy.Schema
-
-var UpdateCollaborationChangeRequestOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateCollaborationChangeRequestOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateCollaborationChangeRequestOutput_collaborationChangeRequest *smithy.Schema
-
-var UpdateCollaborationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateCollaborationInput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateCollaborationInput_collaborationIdentifier *smithy.Schema
-
-var UpdateCollaborationInput_name *smithy.Schema
-
-var UpdateCollaborationInput_description *smithy.Schema
-
-var UpdateCollaborationInput_analyticsEngine *smithy.Schema
-
-var UpdateCollaborationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateCollaborationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateCollaborationOutput_collaboration *smithy.Schema
-
-var UpdateConfiguredAudienceModelAssociationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateConfiguredAudienceModelAssociationInput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateConfiguredAudienceModelAssociationInput_configuredAudienceModelAssociationIdentifier *smithy.Schema
-
-var UpdateConfiguredAudienceModelAssociationInput_membershipIdentifier *smithy.Schema
-
-var UpdateConfiguredAudienceModelAssociationInput_description *smithy.Schema
-
-var UpdateConfiguredAudienceModelAssociationInput_name *smithy.Schema
-
-var UpdateConfiguredAudienceModelAssociationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateConfiguredAudienceModelAssociationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateConfiguredAudienceModelAssociationOutput_configuredAudienceModelAssociation *smithy.Schema
-
-var UpdateConfiguredTableAnalysisRuleInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateConfiguredTableAnalysisRuleInput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateConfiguredTableAnalysisRuleInput_configuredTableIdentifier *smithy.Schema
-
-var UpdateConfiguredTableAnalysisRuleInput_analysisRuleType *smithy.Schema
-
-var UpdateConfiguredTableAnalysisRuleInput_analysisRulePolicy *smithy.Schema
-
-var UpdateConfiguredTableAnalysisRuleOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateConfiguredTableAnalysisRuleOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateConfiguredTableAnalysisRuleOutput_analysisRule *smithy.Schema
-
-var UpdateConfiguredTableAssociationAnalysisRuleInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateConfiguredTableAssociationAnalysisRuleInput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateConfiguredTableAssociationAnalysisRuleInput_membershipIdentifier *smithy.Schema
-
-var UpdateConfiguredTableAssociationAnalysisRuleInput_configuredTableAssociationIdentifier *smithy.Schema
-
-var UpdateConfiguredTableAssociationAnalysisRuleInput_analysisRuleType *smithy.Schema
-
-var UpdateConfiguredTableAssociationAnalysisRuleInput_analysisRulePolicy *smithy.Schema
-
-var UpdateConfiguredTableAssociationAnalysisRuleOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateConfiguredTableAssociationAnalysisRuleOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateConfiguredTableAssociationAnalysisRuleOutput_analysisRule *smithy.Schema
-
-var UpdateConfiguredTableAssociationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateConfiguredTableAssociationInput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateConfiguredTableAssociationInput_configuredTableAssociationIdentifier *smithy.Schema
-
-var UpdateConfiguredTableAssociationInput_membershipIdentifier *smithy.Schema
-
-var UpdateConfiguredTableAssociationInput_description *smithy.Schema
-
-var UpdateConfiguredTableAssociationInput_roleArn *smithy.Schema
-
-var UpdateConfiguredTableAssociationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateConfiguredTableAssociationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateConfiguredTableAssociationOutput_configuredTableAssociation *smithy.Schema
-
-var UpdateConfiguredTableInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateConfiguredTableInput",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateConfiguredTableInput_configuredTableIdentifier *smithy.Schema
-
-var UpdateConfiguredTableInput_name *smithy.Schema
-
-var UpdateConfiguredTableInput_description *smithy.Schema
-
-var UpdateConfiguredTableInput_tableReference *smithy.Schema
-
-var UpdateConfiguredTableInput_allowedColumns *smithy.Schema
-
-var UpdateConfiguredTableInput_analysisMethod *smithy.Schema
-
-var UpdateConfiguredTableInput_selectedAnalysisMethods *smithy.Schema
-
-var UpdateConfiguredTableOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateConfiguredTableOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateConfiguredTableOutput_configuredTable *smithy.Schema
-
-var UpdateIdMappingTableInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateIdMappingTableInput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateIdMappingTableInput_idMappingTableIdentifier *smithy.Schema
-
-var UpdateIdMappingTableInput_membershipIdentifier *smithy.Schema
-
-var UpdateIdMappingTableInput_description *smithy.Schema
-
-var UpdateIdMappingTableInput_kmsKeyArn *smithy.Schema
-
-var UpdateIdMappingTableOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateIdMappingTableOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateIdMappingTableOutput_idMappingTable *smithy.Schema
-
-var UpdateIdNamespaceAssociationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateIdNamespaceAssociationInput",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateIdNamespaceAssociationInput_idNamespaceAssociationIdentifier *smithy.Schema
-
-var UpdateIdNamespaceAssociationInput_membershipIdentifier *smithy.Schema
-
-var UpdateIdNamespaceAssociationInput_name *smithy.Schema
-
-var UpdateIdNamespaceAssociationInput_description *smithy.Schema
-
-var UpdateIdNamespaceAssociationInput_idMappingConfig *smithy.Schema
-
-var UpdateIdNamespaceAssociationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateIdNamespaceAssociationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateIdNamespaceAssociationOutput_idNamespaceAssociation *smithy.Schema
-
-var UpdateIntermediateTableAnalysisRuleInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateIntermediateTableAnalysisRuleInput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateIntermediateTableAnalysisRuleInput_membershipIdentifier *smithy.Schema
-
-var UpdateIntermediateTableAnalysisRuleInput_intermediateTableIdentifier *smithy.Schema
-
-var UpdateIntermediateTableAnalysisRuleInput_analysisRuleType *smithy.Schema
-
-var UpdateIntermediateTableAnalysisRuleInput_analysisRulePolicy *smithy.Schema
-
-var UpdateIntermediateTableAnalysisRuleOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateIntermediateTableAnalysisRuleOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateIntermediateTableAnalysisRuleOutput_analysisRule *smithy.Schema
-
-var UpdateIntermediateTableInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateIntermediateTableInput",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateIntermediateTableInput_intermediateTableIdentifier *smithy.Schema
-
-var UpdateIntermediateTableInput_membershipIdentifier *smithy.Schema
-
-var UpdateIntermediateTableInput_description *smithy.Schema
-
-var UpdateIntermediateTableInput_kmsKeyArn *smithy.Schema
-
-var UpdateIntermediateTableInput_columns *smithy.Schema
-
-var UpdateIntermediateTableOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateIntermediateTableOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateIntermediateTableOutput_intermediateTable *smithy.Schema
-
-var UpdateMembershipInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateMembershipInput",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateMembershipInput_membershipIdentifier *smithy.Schema
-
-var UpdateMembershipInput_queryLogStatus *smithy.Schema
-
-var UpdateMembershipInput_jobLogStatus *smithy.Schema
-
-var UpdateMembershipInput_defaultResultConfiguration *smithy.Schema
-
-var UpdateMembershipInput_defaultJobResultConfiguration *smithy.Schema
-
-var UpdateMembershipInput_membershipPaymentConfiguration *smithy.Schema
-
-var UpdateMembershipOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateMembershipOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateMembershipOutput_membership *smithy.Schema
-
-var UpdatePrivacyBudgetTemplateInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdatePrivacyBudgetTemplateInput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdatePrivacyBudgetTemplateInput_membershipIdentifier *smithy.Schema
-
-var UpdatePrivacyBudgetTemplateInput_privacyBudgetTemplateIdentifier *smithy.Schema
-
-var UpdatePrivacyBudgetTemplateInput_privacyBudgetType *smithy.Schema
-
-var UpdatePrivacyBudgetTemplateInput_parameters *smithy.Schema
-
-var UpdatePrivacyBudgetTemplateOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdatePrivacyBudgetTemplateOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdatePrivacyBudgetTemplateOutput_privacyBudgetTemplate *smithy.Schema
-
-var UpdateProtectedJobInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateProtectedJobInput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateProtectedJobInput_membershipIdentifier *smithy.Schema
-
-var UpdateProtectedJobInput_protectedJobIdentifier *smithy.Schema
-
-var UpdateProtectedJobInput_targetStatus *smithy.Schema
-
-var UpdateProtectedJobOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateProtectedJobOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateProtectedJobOutput_protectedJob *smithy.Schema
-
-var UpdateProtectedQueryInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateProtectedQueryInput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateProtectedQueryInput_membershipIdentifier *smithy.Schema
-
-var UpdateProtectedQueryInput_protectedQueryIdentifier *smithy.Schema
-
-var UpdateProtectedQueryInput_targetStatus *smithy.Schema
-
-var UpdateProtectedQueryOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cleanrooms",
-	Name:      "UpdateProtectedQueryOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateProtectedQueryOutput_protectedQuery *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessBudgetType_CALENDAR_DAY = AccessBudgetType.AddMember("CALENDAR_DAY", smithyprelude.Unit)
-
-	AccessBudgetType_CALENDAR_MONTH = AccessBudgetType.AddMember("CALENDAR_MONTH", smithyprelude.Unit)
-
-	AccessBudgetType_CALENDAR_WEEK = AccessBudgetType.AddMember("CALENDAR_WEEK", smithyprelude.Unit)
-
-	AccessBudgetType_LIFETIME = AccessBudgetType.AddMember("LIFETIME", smithyprelude.Unit)
-
-	AutoRefreshMode_ENABLED = AutoRefreshMode.AddMember("ENABLED", smithyprelude.Unit)
-
-	AutoRefreshMode_DISABLED = AutoRefreshMode.AddMember("DISABLED", smithyprelude.Unit)
-
-	AccessBudgetDetails_startTime = AccessBudgetDetails.AddMember("startTime", smithyprelude.Timestamp)
-
-	AccessBudgetDetails_endTime = AccessBudgetDetails.AddMember("endTime", smithyprelude.Timestamp)
-
-	AccessBudgetDetails_remainingBudget = AccessBudgetDetails.AddMember("remainingBudget", _RemainingBudget)
-
-	AccessBudgetDetails_budget = AccessBudgetDetails.AddMember("budget", _Budget)
-
-	AccessBudgetDetails_budgetType = AccessBudgetDetails.AddMember("budgetType", AccessBudgetType)
-
-	AccessBudgetDetails_autoRefresh = AccessBudgetDetails.AddMember("autoRefresh", AutoRefreshMode)
-
-	_AccessBudgetDetailsList_member = _AccessBudgetDetailsList.AddMember("member", AccessBudgetDetails)
-
-	AccessBudget_resourceArn = AccessBudget.AddMember("resourceArn", _BudgetedResourceArn)
-
-	AccessBudget_details = AccessBudget.AddMember("details", _AccessBudgetDetailsList)
-
-	AccessBudget_aggregateRemainingBudget = AccessBudget.AddMember("aggregateRemainingBudget", _RemainingBudget)
-
-	BudgetParameter_type = BudgetParameter.AddMember("type", AccessBudgetType)
-
-	BudgetParameter_budget = BudgetParameter.AddMember("budget", _Budget)
-
-	BudgetParameter_autoRefresh = BudgetParameter.AddMember("autoRefresh", AutoRefreshMode)
-
-	_BudgetParameters_member = _BudgetParameters.AddMember("member", BudgetParameter)
-
-	AccessBudgetsPrivacyTemplateParametersInput_budgetParameters = AccessBudgetsPrivacyTemplateParametersInput.AddMember("budgetParameters", _BudgetParameters)
-
-	AccessBudgetsPrivacyTemplateParametersInput_resourceArn = AccessBudgetsPrivacyTemplateParametersInput.AddMember("resourceArn", _BudgetedResourceArn)
-
-	AccessBudgetsPrivacyTemplateParametersOutput_budgetParameters = AccessBudgetsPrivacyTemplateParametersOutput.AddMember("budgetParameters", _BudgetParameters)
-
-	AccessBudgetsPrivacyTemplateParametersOutput_resourceArn = AccessBudgetsPrivacyTemplateParametersOutput.AddMember("resourceArn", _BudgetedResourceArn)
-
-	AccessBudgetsPrivacyTemplateUpdateParameters_budgetParameters = AccessBudgetsPrivacyTemplateUpdateParameters.AddMember("budgetParameters", _BudgetParameters)
-
-	AccessDeniedException_message = AccessDeniedException.AddMember("message", smithyprelude.String)
-
-	AccessDeniedException_reason = AccessDeniedException.AddMember("reason", _AccessDeniedExceptionReason)
-
-	_AccountIdList_member = _AccountIdList.AddMember("member", _AccountId)
-
-	AdditionalAnalyses_ALLOWED = AdditionalAnalyses.AddMember("ALLOWED", smithyprelude.Unit)
-
-	AdditionalAnalyses_REQUIRED = AdditionalAnalyses.AddMember("REQUIRED", smithyprelude.Unit)
-
-	AdditionalAnalyses_NOT_ALLOWED = AdditionalAnalyses.AddMember("NOT_ALLOWED", smithyprelude.Unit)
-
-	_AnalysisRuleColumnNameList_member = _AnalysisRuleColumnNameList.AddMember("member", _AnalysisRuleColumnName)
-
-	AggregateColumn_columnNames = AggregateColumn.AddMember("columnNames", _AnalysisRuleColumnNameList)
-
-	AggregateColumn_function = AggregateColumn.AddMember("function", _AggregateFunctionName)
-
-	_AggregateColumnList_member = _AggregateColumnList.AddMember("member", AggregateColumn)
-
-	AggregationConstraint_columnName = AggregationConstraint.AddMember("columnName", _AnalysisRuleColumnName)
-
-	AggregationConstraint_minimum = AggregationConstraint.AddMember("minimum", smithyprelude.Integer)
-
-	AggregationConstraint_type = AggregationConstraint.AddMember("type", _AggregationType)
-
-	_AggregationConstraints_member = _AggregationConstraints.AddMember("member", AggregationConstraint)
-
-	_AnalysisRuleColumnList_member = _AnalysisRuleColumnList.AddMember("member", _AnalysisRuleColumnName)
-
-	AggregationThresholdType_COUNT_DISTINCT = AggregationThresholdType.AddMember("COUNT_DISTINCT", smithyprelude.Unit)
-
-	OutputColumnThreshold_outputColumnName = OutputColumnThreshold.AddMember("outputColumnName", _AnalysisRuleColumnName)
-
-	OutputColumnThreshold_minimumIdentityCount = OutputColumnThreshold.AddMember("minimumIdentityCount", smithyprelude.Integer)
-
-	_OutputColumnThresholdList_member = _OutputColumnThresholdList.AddMember("member", OutputColumnThreshold)
-
-	AllowedAggregateExpressionType_COLUMNS_ONLY = AllowedAggregateExpressionType.AddMember("COLUMNS_ONLY", smithyprelude.Unit)
-
-	AllowedAggregateExpressionType_ANY_EXPRESSION = AllowedAggregateExpressionType.AddMember("ANY_EXPRESSION", smithyprelude.Unit)
-
-	AggregationThreshold_identityColumns = AggregationThreshold.AddMember("identityColumns", _AnalysisRuleColumnList)
-
-	AggregationThreshold_minimumIdentityCount = AggregationThreshold.AddMember("minimumIdentityCount", smithyprelude.Integer)
-
-	AggregationThreshold_type = AggregationThreshold.AddMember("type", AggregationThresholdType)
-
-	AggregationThreshold_outputColumnThresholds = AggregationThreshold.AddMember("outputColumnThresholds", _OutputColumnThresholdList)
-
-	AggregationThreshold_allowedAggregateExpressionType = AggregationThreshold.AddMember("allowedAggregateExpressionType", AllowedAggregateExpressionType)
-
-	_AggregationThresholdList_member = _AggregationThresholdList.AddMember("member", AggregationThreshold)
-
-	_AllowedAdditionalAnalyses_member = _AllowedAdditionalAnalyses.AddMember("member", _AdditionalAnalysesResourceArn)
-
-	_AllowedAnalysesList_member = _AllowedAnalysesList.AddMember("member", _AnalysisTemplateArnOrQueryWildcard)
-
-	_AllowedAnalysisProviderList_member = _AllowedAnalysisProviderList.AddMember("member", _AccountId)
-
-	_AllowedColumnList_member = _AllowedColumnList.AddMember("member", _ColumnName)
-
-	_AllowedResultReceivers_member = _AllowedResultReceivers.AddMember("member", _AccountId)
-
-	SupportedS3Region_US_WEST_1 = SupportedS3Region.AddMember("US_WEST_1", smithyprelude.Unit)
-
-	SupportedS3Region_US_WEST_2 = SupportedS3Region.AddMember("US_WEST_2", smithyprelude.Unit)
-
-	SupportedS3Region_US_EAST_1 = SupportedS3Region.AddMember("US_EAST_1", smithyprelude.Unit)
-
-	SupportedS3Region_US_EAST_2 = SupportedS3Region.AddMember("US_EAST_2", smithyprelude.Unit)
-
-	SupportedS3Region_AF_SOUTH_1 = SupportedS3Region.AddMember("AF_SOUTH_1", smithyprelude.Unit)
-
-	SupportedS3Region_AP_EAST_1 = SupportedS3Region.AddMember("AP_EAST_1", smithyprelude.Unit)
-
-	SupportedS3Region_AP_EAST_2 = SupportedS3Region.AddMember("AP_EAST_2", smithyprelude.Unit)
-
-	SupportedS3Region_AP_SOUTH_2 = SupportedS3Region.AddMember("AP_SOUTH_2", smithyprelude.Unit)
-
-	SupportedS3Region_AP_SOUTHEAST_1 = SupportedS3Region.AddMember("AP_SOUTHEAST_1", smithyprelude.Unit)
-
-	SupportedS3Region_AP_SOUTHEAST_2 = SupportedS3Region.AddMember("AP_SOUTHEAST_2", smithyprelude.Unit)
-
-	SupportedS3Region_AP_SOUTHEAST_3 = SupportedS3Region.AddMember("AP_SOUTHEAST_3", smithyprelude.Unit)
-
-	SupportedS3Region_AP_SOUTHEAST_5 = SupportedS3Region.AddMember("AP_SOUTHEAST_5", smithyprelude.Unit)
-
-	SupportedS3Region_AP_SOUTHEAST_4 = SupportedS3Region.AddMember("AP_SOUTHEAST_4", smithyprelude.Unit)
-
-	SupportedS3Region_AP_SOUTHEAST_7 = SupportedS3Region.AddMember("AP_SOUTHEAST_7", smithyprelude.Unit)
-
-	SupportedS3Region_AP_SOUTH_1 = SupportedS3Region.AddMember("AP_SOUTH_1", smithyprelude.Unit)
-
-	SupportedS3Region_AP_NORTHEAST_3 = SupportedS3Region.AddMember("AP_NORTHEAST_3", smithyprelude.Unit)
-
-	SupportedS3Region_AP_NORTHEAST_1 = SupportedS3Region.AddMember("AP_NORTHEAST_1", smithyprelude.Unit)
-
-	SupportedS3Region_AP_NORTHEAST_2 = SupportedS3Region.AddMember("AP_NORTHEAST_2", smithyprelude.Unit)
-
-	SupportedS3Region_CA_CENTRAL_1 = SupportedS3Region.AddMember("CA_CENTRAL_1", smithyprelude.Unit)
-
-	SupportedS3Region_CA_WEST_1 = SupportedS3Region.AddMember("CA_WEST_1", smithyprelude.Unit)
-
-	SupportedS3Region_EU_SOUTH_1 = SupportedS3Region.AddMember("EU_SOUTH_1", smithyprelude.Unit)
-
-	SupportedS3Region_EU_WEST_3 = SupportedS3Region.AddMember("EU_WEST_3", smithyprelude.Unit)
-
-	SupportedS3Region_EU_SOUTH_2 = SupportedS3Region.AddMember("EU_SOUTH_2", smithyprelude.Unit)
-
-	SupportedS3Region_EU_CENTRAL_2 = SupportedS3Region.AddMember("EU_CENTRAL_2", smithyprelude.Unit)
-
-	SupportedS3Region_EU_CENTRAL_1 = SupportedS3Region.AddMember("EU_CENTRAL_1", smithyprelude.Unit)
-
-	SupportedS3Region_EU_NORTH_1 = SupportedS3Region.AddMember("EU_NORTH_1", smithyprelude.Unit)
-
-	SupportedS3Region_EU_WEST_1 = SupportedS3Region.AddMember("EU_WEST_1", smithyprelude.Unit)
-
-	SupportedS3Region_EU_WEST_2 = SupportedS3Region.AddMember("EU_WEST_2", smithyprelude.Unit)
-
-	SupportedS3Region_ME_SOUTH_1 = SupportedS3Region.AddMember("ME_SOUTH_1", smithyprelude.Unit)
-
-	SupportedS3Region_ME_CENTRAL_1 = SupportedS3Region.AddMember("ME_CENTRAL_1", smithyprelude.Unit)
-
-	SupportedS3Region_IL_CENTRAL_1 = SupportedS3Region.AddMember("IL_CENTRAL_1", smithyprelude.Unit)
-
-	SupportedS3Region_SA_EAST_1 = SupportedS3Region.AddMember("SA_EAST_1", smithyprelude.Unit)
-
-	SupportedS3Region_MX_CENTRAL_1 = SupportedS3Region.AddMember("MX_CENTRAL_1", smithyprelude.Unit)
-
-	_AllowedResultRegions_member = _AllowedResultRegions.AddMember("member", SupportedS3Region)
-
-	AnalysisFormat_SQL = AnalysisFormat.AddMember("SQL", smithyprelude.Unit)
-
-	AnalysisFormat_PYSPARK_1_0 = AnalysisFormat.AddMember("PYSPARK_1_0", smithyprelude.Unit)
-
-	LogExportAnalysisType_PROTECTED_QUERY = LogExportAnalysisType.AddMember("PROTECTED_QUERY", smithyprelude.Unit)
-
-	AnalysisLogExportStatus_IN_PROGRESS = AnalysisLogExportStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	AnalysisLogExportStatus_SUCCESS = AnalysisLogExportStatus.AddMember("SUCCESS", smithyprelude.Unit)
-
-	AnalysisLogExportStatus_FAILED = AnalysisLogExportStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	AnalysisLogExportS3OutputConfiguration_bucket = AnalysisLogExportS3OutputConfiguration.AddMember("bucket", smithyprelude.String)
-
-	AnalysisLogExportS3OutputConfiguration_keyPrefix = AnalysisLogExportS3OutputConfiguration.AddMember("keyPrefix", _KeyPrefix)
-
-	AnalysisLogExportOutputConfiguration_s3 = AnalysisLogExportOutputConfiguration.AddMember("s3", AnalysisLogExportS3OutputConfiguration)
-
-	AnalysisLogExportResultConfiguration_outputConfiguration = AnalysisLogExportResultConfiguration.AddMember("outputConfiguration", AnalysisLogExportOutputConfiguration)
-
-	AnalysisLogExportError_code = AnalysisLogExportError.AddMember("code", smithyprelude.String)
-
-	AnalysisLogExportError_message = AnalysisLogExportError.AddMember("message", smithyprelude.String)
-
-	AnalysisLogExport_analysisLogExportId = AnalysisLogExport.AddMember("analysisLogExportId", _AnalysisLogExportIdentifier)
-
-	AnalysisLogExport_analysisId = AnalysisLogExport.AddMember("analysisId", _UUID)
-
-	AnalysisLogExport_analysisType = AnalysisLogExport.AddMember("analysisType", LogExportAnalysisType)
-
-	AnalysisLogExport_membershipId = AnalysisLogExport.AddMember("membershipId", _UUID)
-
-	AnalysisLogExport_status = AnalysisLogExport.AddMember("status", AnalysisLogExportStatus)
-
-	AnalysisLogExport_resultConfiguration = AnalysisLogExport.AddMember("resultConfiguration", AnalysisLogExportResultConfiguration)
-
-	AnalysisLogExport_createTime = AnalysisLogExport.AddMember("createTime", smithyprelude.Timestamp)
-
-	AnalysisLogExport_updateTime = AnalysisLogExport.AddMember("updateTime", smithyprelude.Timestamp)
-
-	AnalysisLogExport_error = AnalysisLogExport.AddMember("error", AnalysisLogExportError)
-
-	AnalysisLogExportSummary_analysisLogExportId = AnalysisLogExportSummary.AddMember("analysisLogExportId", _AnalysisLogExportIdentifier)
-
-	AnalysisLogExportSummary_analysisId = AnalysisLogExportSummary.AddMember("analysisId", _UUID)
-
-	AnalysisLogExportSummary_analysisType = AnalysisLogExportSummary.AddMember("analysisType", LogExportAnalysisType)
-
-	AnalysisLogExportSummary_status = AnalysisLogExportSummary.AddMember("status", AnalysisLogExportStatus)
-
-	AnalysisLogExportSummary_createTime = AnalysisLogExportSummary.AddMember("createTime", smithyprelude.Timestamp)
-
-	_AnalysisLogExportSummaryList_member = _AnalysisLogExportSummaryList.AddMember("member", AnalysisLogExportSummary)
-
-	AnalysisMethod_DIRECT_QUERY = AnalysisMethod.AddMember("DIRECT_QUERY", smithyprelude.Unit)
-
-	AnalysisMethod_DIRECT_JOB = AnalysisMethod.AddMember("DIRECT_JOB", smithyprelude.Unit)
-
-	AnalysisMethod_MULTIPLE = AnalysisMethod.AddMember("MULTIPLE", smithyprelude.Unit)
-
-	ParameterType_SMALLINT = ParameterType.AddMember("SMALLINT", smithyprelude.Unit)
-
-	ParameterType_INTEGER = ParameterType.AddMember("INTEGER", smithyprelude.Unit)
-
-	ParameterType_BIGINT = ParameterType.AddMember("BIGINT", smithyprelude.Unit)
-
-	ParameterType_DECIMAL = ParameterType.AddMember("DECIMAL", smithyprelude.Unit)
-
-	ParameterType_REAL = ParameterType.AddMember("REAL", smithyprelude.Unit)
-
-	ParameterType_DOUBLE_PRECISION = ParameterType.AddMember("DOUBLE_PRECISION", smithyprelude.Unit)
-
-	ParameterType_BOOLEAN = ParameterType.AddMember("BOOLEAN", smithyprelude.Unit)
-
-	ParameterType_CHAR = ParameterType.AddMember("CHAR", smithyprelude.Unit)
-
-	ParameterType_VARCHAR = ParameterType.AddMember("VARCHAR", smithyprelude.Unit)
-
-	ParameterType_DATE = ParameterType.AddMember("DATE", smithyprelude.Unit)
-
-	ParameterType_TIMESTAMP = ParameterType.AddMember("TIMESTAMP", smithyprelude.Unit)
-
-	ParameterType_TIMESTAMPTZ = ParameterType.AddMember("TIMESTAMPTZ", smithyprelude.Unit)
-
-	ParameterType_TIME = ParameterType.AddMember("TIME", smithyprelude.Unit)
-
-	ParameterType_TIMETZ = ParameterType.AddMember("TIMETZ", smithyprelude.Unit)
-
-	ParameterType_VARBYTE = ParameterType.AddMember("VARBYTE", smithyprelude.Unit)
-
-	ParameterType_BINARY = ParameterType.AddMember("BINARY", smithyprelude.Unit)
-
-	ParameterType_BYTE = ParameterType.AddMember("BYTE", smithyprelude.Unit)
-
-	ParameterType_CHARACTER = ParameterType.AddMember("CHARACTER", smithyprelude.Unit)
-
-	ParameterType_DOUBLE = ParameterType.AddMember("DOUBLE", smithyprelude.Unit)
-
-	ParameterType_FLOAT = ParameterType.AddMember("FLOAT", smithyprelude.Unit)
-
-	ParameterType_INT = ParameterType.AddMember("INT", smithyprelude.Unit)
-
-	ParameterType_LONG = ParameterType.AddMember("LONG", smithyprelude.Unit)
-
-	ParameterType_NUMERIC = ParameterType.AddMember("NUMERIC", smithyprelude.Unit)
-
-	ParameterType_SHORT = ParameterType.AddMember("SHORT", smithyprelude.Unit)
-
-	ParameterType_STRING = ParameterType.AddMember("STRING", smithyprelude.Unit)
-
-	ParameterType_TIMESTAMP_LTZ = ParameterType.AddMember("TIMESTAMP_LTZ", smithyprelude.Unit)
-
-	ParameterType_TIMESTAMP_NTZ = ParameterType.AddMember("TIMESTAMP_NTZ", smithyprelude.Unit)
-
-	ParameterType_TINYINT = ParameterType.AddMember("TINYINT", smithyprelude.Unit)
-
-	AnalysisParameter_name = AnalysisParameter.AddMember("name", _ParameterName)
-
-	AnalysisParameter_type = AnalysisParameter.AddMember("type", ParameterType)
-
-	AnalysisParameter_defaultValue = AnalysisParameter.AddMember("defaultValue", _ParameterValue)
-
-	_AnalysisParameterList_member = _AnalysisParameterList.AddMember("member", AnalysisParameter)
-
-	AnalysisRuleType_AGGREGATION = AnalysisRuleType.AddMember("AGGREGATION", smithyprelude.Unit)
-
-	AnalysisRuleType_LIST = AnalysisRuleType.AddMember("LIST", smithyprelude.Unit)
-
-	AnalysisRuleType_CUSTOM = AnalysisRuleType.AddMember("CUSTOM", smithyprelude.Unit)
-
-	AnalysisRuleType_ID_MAPPING_TABLE = AnalysisRuleType.AddMember("ID_MAPPING_TABLE", smithyprelude.Unit)
-
-	_JoinOperatorsList_member = _JoinOperatorsList.AddMember("member", _JoinOperator)
-
-	AnalysisRuleList_joinColumns = AnalysisRuleList.AddMember("joinColumns", _AnalysisRuleColumnList)
-
-	AnalysisRuleList_allowedJoinOperators = AnalysisRuleList.AddMember("allowedJoinOperators", _JoinOperatorsList)
-
-	AnalysisRuleList_listColumns = AnalysisRuleList.AddMember("listColumns", _AnalysisRuleColumnList)
-
-	AnalysisRuleList_additionalAnalyses = AnalysisRuleList.AddMember("additionalAnalyses", AdditionalAnalyses)
-
-	_ScalarFunctionsList_member = _ScalarFunctionsList.AddMember("member", _ScalarFunctions)
-
-	AnalysisRuleAggregation_aggregateColumns = AnalysisRuleAggregation.AddMember("aggregateColumns", _AggregateColumnList)
-
-	AnalysisRuleAggregation_joinColumns = AnalysisRuleAggregation.AddMember("joinColumns", _AnalysisRuleColumnList)
-
-	AnalysisRuleAggregation_joinRequired = AnalysisRuleAggregation.AddMember("joinRequired", _JoinRequiredOption)
-
-	AnalysisRuleAggregation_allowedJoinOperators = AnalysisRuleAggregation.AddMember("allowedJoinOperators", _JoinOperatorsList)
-
-	AnalysisRuleAggregation_dimensionColumns = AnalysisRuleAggregation.AddMember("dimensionColumns", _AnalysisRuleColumnList)
-
-	AnalysisRuleAggregation_scalarFunctions = AnalysisRuleAggregation.AddMember("scalarFunctions", _ScalarFunctionsList)
-
-	AnalysisRuleAggregation_outputConstraints = AnalysisRuleAggregation.AddMember("outputConstraints", _AggregationConstraints)
-
-	AnalysisRuleAggregation_additionalAnalyses = AnalysisRuleAggregation.AddMember("additionalAnalyses", AdditionalAnalyses)
-
-	DifferentialPrivacyColumn_name = DifferentialPrivacyColumn.AddMember("name", _ColumnName)
-
-	_DifferentialPrivacyColumnList_member = _DifferentialPrivacyColumnList.AddMember("member", DifferentialPrivacyColumn)
-
-	DifferentialPrivacyConfiguration_columns = DifferentialPrivacyConfiguration.AddMember("columns", _DifferentialPrivacyColumnList)
-
-	ComparisonControls_allowedLiteralComparisonColumns = ComparisonControls.AddMember("allowedLiteralComparisonColumns", _AnalysisRuleColumnList)
-
-	ComparisonControls_allowedColumnComparisonColumns = ComparisonControls.AddMember("allowedColumnComparisonColumns", _AnalysisRuleColumnList)
-
-	AnalysisRuleCustom_allowedAnalyses = AnalysisRuleCustom.AddMember("allowedAnalyses", _AllowedAnalysesList)
-
-	AnalysisRuleCustom_allowedAnalysisProviders = AnalysisRuleCustom.AddMember("allowedAnalysisProviders", _AllowedAnalysisProviderList)
-
-	AnalysisRuleCustom_additionalAnalyses = AnalysisRuleCustom.AddMember("additionalAnalyses", AdditionalAnalyses)
-
-	AnalysisRuleCustom_disallowedOutputColumns = AnalysisRuleCustom.AddMember("disallowedOutputColumns", _AnalysisRuleColumnList)
-
-	AnalysisRuleCustom_differentialPrivacy = AnalysisRuleCustom.AddMember("differentialPrivacy", DifferentialPrivacyConfiguration)
-
-	AnalysisRuleCustom_aggregationThresholds = AnalysisRuleCustom.AddMember("aggregationThresholds", _AggregationThresholdList)
-
-	AnalysisRuleCustom_comparisonControls = AnalysisRuleCustom.AddMember("comparisonControls", ComparisonControls)
-
-	AnalysisRuleCustom_allowedResultReceivers = AnalysisRuleCustom.AddMember("allowedResultReceivers", _AllowedResultReceivers)
-
-	AnalysisRuleCustom_allowedAdditionalAnalyses = AnalysisRuleCustom.AddMember("allowedAdditionalAnalyses", _AllowedAdditionalAnalyses)
-
-	QueryConstraintRequireOverlap_columns = QueryConstraintRequireOverlap.AddMember("columns", _AnalysisRuleColumnList)
-
-	QueryConstraint_requireOverlap = QueryConstraint.AddMember("requireOverlap", QueryConstraintRequireOverlap)
-
-	_QueryConstraintList_member = _QueryConstraintList.AddMember("member", QueryConstraint)
-
-	AnalysisRuleIdMappingTable_joinColumns = AnalysisRuleIdMappingTable.AddMember("joinColumns", _AnalysisRuleColumnList)
-
-	AnalysisRuleIdMappingTable_queryConstraints = AnalysisRuleIdMappingTable.AddMember("queryConstraints", _QueryConstraintList)
-
-	AnalysisRuleIdMappingTable_dimensionColumns = AnalysisRuleIdMappingTable.AddMember("dimensionColumns", _AnalysisRuleColumnList)
-
-	AnalysisRulePolicyV1_list = AnalysisRulePolicyV1.AddMember("list", AnalysisRuleList)
-
-	AnalysisRulePolicyV1_aggregation = AnalysisRulePolicyV1.AddMember("aggregation", AnalysisRuleAggregation)
-
-	AnalysisRulePolicyV1_custom = AnalysisRulePolicyV1.AddMember("custom", AnalysisRuleCustom)
-
-	AnalysisRulePolicyV1_idMappingTable = AnalysisRulePolicyV1.AddMember("idMappingTable", AnalysisRuleIdMappingTable)
-
-	AnalysisRulePolicy_v1 = AnalysisRulePolicy.AddMember("v1", AnalysisRulePolicyV1)
-
-	ConfiguredTableAssociationAnalysisRuleList_allowedResultReceivers = ConfiguredTableAssociationAnalysisRuleList.AddMember("allowedResultReceivers", _AllowedResultReceivers)
-
-	ConfiguredTableAssociationAnalysisRuleList_allowedAdditionalAnalyses = ConfiguredTableAssociationAnalysisRuleList.AddMember("allowedAdditionalAnalyses", _AllowedAdditionalAnalyses)
-
-	ConfiguredTableAssociationAnalysisRuleAggregation_allowedResultReceivers = ConfiguredTableAssociationAnalysisRuleAggregation.AddMember("allowedResultReceivers", _AllowedResultReceivers)
-
-	ConfiguredTableAssociationAnalysisRuleAggregation_allowedAdditionalAnalyses = ConfiguredTableAssociationAnalysisRuleAggregation.AddMember("allowedAdditionalAnalyses", _AllowedAdditionalAnalyses)
-
-	ConfiguredTableAssociationAnalysisRuleCustom_allowedResultReceivers = ConfiguredTableAssociationAnalysisRuleCustom.AddMember("allowedResultReceivers", _AllowedResultReceivers)
-
-	ConfiguredTableAssociationAnalysisRuleCustom_allowedAdditionalAnalyses = ConfiguredTableAssociationAnalysisRuleCustom.AddMember("allowedAdditionalAnalyses", _AllowedAdditionalAnalyses)
-
-	ConfiguredTableAssociationAnalysisRulePolicyV1_list = ConfiguredTableAssociationAnalysisRulePolicyV1.AddMember("list", ConfiguredTableAssociationAnalysisRuleList)
-
-	ConfiguredTableAssociationAnalysisRulePolicyV1_aggregation = ConfiguredTableAssociationAnalysisRulePolicyV1.AddMember("aggregation", ConfiguredTableAssociationAnalysisRuleAggregation)
-
-	ConfiguredTableAssociationAnalysisRulePolicyV1_custom = ConfiguredTableAssociationAnalysisRulePolicyV1.AddMember("custom", ConfiguredTableAssociationAnalysisRuleCustom)
-
-	ConfiguredTableAssociationAnalysisRulePolicy_v1 = ConfiguredTableAssociationAnalysisRulePolicy.AddMember("v1", ConfiguredTableAssociationAnalysisRulePolicyV1)
-
-	ConsolidatedPolicyList_joinColumns = ConsolidatedPolicyList.AddMember("joinColumns", _AnalysisRuleColumnList)
-
-	ConsolidatedPolicyList_allowedJoinOperators = ConsolidatedPolicyList.AddMember("allowedJoinOperators", _JoinOperatorsList)
-
-	ConsolidatedPolicyList_listColumns = ConsolidatedPolicyList.AddMember("listColumns", _AnalysisRuleColumnList)
-
-	ConsolidatedPolicyList_additionalAnalyses = ConsolidatedPolicyList.AddMember("additionalAnalyses", AdditionalAnalyses)
-
-	ConsolidatedPolicyList_allowedResultReceivers = ConsolidatedPolicyList.AddMember("allowedResultReceivers", _AllowedResultReceivers)
-
-	ConsolidatedPolicyList_allowedAdditionalAnalyses = ConsolidatedPolicyList.AddMember("allowedAdditionalAnalyses", _AllowedAdditionalAnalyses)
-
-	ConsolidatedPolicyAggregation_aggregateColumns = ConsolidatedPolicyAggregation.AddMember("aggregateColumns", _AggregateColumnList)
-
-	ConsolidatedPolicyAggregation_joinColumns = ConsolidatedPolicyAggregation.AddMember("joinColumns", _AnalysisRuleColumnList)
-
-	ConsolidatedPolicyAggregation_joinRequired = ConsolidatedPolicyAggregation.AddMember("joinRequired", _JoinRequiredOption)
-
-	ConsolidatedPolicyAggregation_allowedJoinOperators = ConsolidatedPolicyAggregation.AddMember("allowedJoinOperators", _JoinOperatorsList)
-
-	ConsolidatedPolicyAggregation_dimensionColumns = ConsolidatedPolicyAggregation.AddMember("dimensionColumns", _AnalysisRuleColumnList)
-
-	ConsolidatedPolicyAggregation_scalarFunctions = ConsolidatedPolicyAggregation.AddMember("scalarFunctions", _ScalarFunctionsList)
-
-	ConsolidatedPolicyAggregation_outputConstraints = ConsolidatedPolicyAggregation.AddMember("outputConstraints", _AggregationConstraints)
-
-	ConsolidatedPolicyAggregation_additionalAnalyses = ConsolidatedPolicyAggregation.AddMember("additionalAnalyses", AdditionalAnalyses)
-
-	ConsolidatedPolicyAggregation_allowedResultReceivers = ConsolidatedPolicyAggregation.AddMember("allowedResultReceivers", _AllowedResultReceivers)
-
-	ConsolidatedPolicyAggregation_allowedAdditionalAnalyses = ConsolidatedPolicyAggregation.AddMember("allowedAdditionalAnalyses", _AllowedAdditionalAnalyses)
-
-	ConsolidatedPolicyCustom_allowedAnalyses = ConsolidatedPolicyCustom.AddMember("allowedAnalyses", _AllowedAnalysesList)
-
-	ConsolidatedPolicyCustom_allowedAnalysisProviders = ConsolidatedPolicyCustom.AddMember("allowedAnalysisProviders", _AllowedAnalysisProviderList)
-
-	ConsolidatedPolicyCustom_additionalAnalyses = ConsolidatedPolicyCustom.AddMember("additionalAnalyses", AdditionalAnalyses)
-
-	ConsolidatedPolicyCustom_disallowedOutputColumns = ConsolidatedPolicyCustom.AddMember("disallowedOutputColumns", _AnalysisRuleColumnList)
-
-	ConsolidatedPolicyCustom_differentialPrivacy = ConsolidatedPolicyCustom.AddMember("differentialPrivacy", DifferentialPrivacyConfiguration)
-
-	ConsolidatedPolicyCustom_aggregationThresholds = ConsolidatedPolicyCustom.AddMember("aggregationThresholds", _AggregationThresholdList)
-
-	ConsolidatedPolicyCustom_comparisonControls = ConsolidatedPolicyCustom.AddMember("comparisonControls", ComparisonControls)
-
-	ConsolidatedPolicyCustom_allowedResultReceivers = ConsolidatedPolicyCustom.AddMember("allowedResultReceivers", _AllowedResultReceivers)
-
-	ConsolidatedPolicyCustom_allowedAdditionalAnalyses = ConsolidatedPolicyCustom.AddMember("allowedAdditionalAnalyses", _AllowedAdditionalAnalyses)
-
-	ConsolidatedPolicyV1_list = ConsolidatedPolicyV1.AddMember("list", ConsolidatedPolicyList)
-
-	ConsolidatedPolicyV1_aggregation = ConsolidatedPolicyV1.AddMember("aggregation", ConsolidatedPolicyAggregation)
-
-	ConsolidatedPolicyV1_custom = ConsolidatedPolicyV1.AddMember("custom", ConsolidatedPolicyCustom)
-
-	ConsolidatedPolicy_v1 = ConsolidatedPolicy.AddMember("v1", ConsolidatedPolicyV1)
-
-	AnalysisRule_collaborationId = AnalysisRule.AddMember("collaborationId", _CollaborationIdentifier)
-
-	AnalysisRule_type = AnalysisRule.AddMember("type", AnalysisRuleType)
-
-	AnalysisRule_name = AnalysisRule.AddMember("name", _TableAlias)
-
-	AnalysisRule_createTime = AnalysisRule.AddMember("createTime", smithyprelude.Timestamp)
-
-	AnalysisRule_updateTime = AnalysisRule.AddMember("updateTime", smithyprelude.Timestamp)
-
-	AnalysisRule_policy = AnalysisRule.AddMember("policy", AnalysisRulePolicy)
-
-	AnalysisRule_collaborationPolicy = AnalysisRule.AddMember("collaborationPolicy", ConfiguredTableAssociationAnalysisRulePolicy)
-
-	AnalysisRule_consolidatedPolicy = AnalysisRule.AddMember("consolidatedPolicy", ConsolidatedPolicy)
-
-	_AnalysisRuleTypeList_member = _AnalysisRuleTypeList.AddMember("member", AnalysisRuleType)
-
-	_QueryTables_member = _QueryTables.AddMember("member", _TableAlias)
-
-	AnalysisSchema_referencedTables = AnalysisSchema.AddMember("referencedTables", _QueryTables)
-
-	S3Location_bucket = S3Location.AddMember("bucket", smithyprelude.String)
-
-	S3Location_key = S3Location.AddMember("key", smithyprelude.String)
-
-	AnalysisTemplateArtifact_location = AnalysisTemplateArtifact.AddMember("location", S3Location)
-
-	_AnalysisTemplateArtifactList_member = _AnalysisTemplateArtifactList.AddMember("member", AnalysisTemplateArtifact)
-
-	AnalysisTemplateArtifacts_entryPoint = AnalysisTemplateArtifacts.AddMember("entryPoint", AnalysisTemplateArtifact)
-
-	AnalysisTemplateArtifacts_additionalArtifacts = AnalysisTemplateArtifacts.AddMember("additionalArtifacts", _AnalysisTemplateArtifactList)
-
-	AnalysisTemplateArtifacts_roleArn = AnalysisTemplateArtifacts.AddMember("roleArn", _RoleArn)
-
-	AnalysisSource_text = AnalysisSource.AddMember("text", _AnalysisTemplateText)
-
-	AnalysisSource_artifacts = AnalysisSource.AddMember("artifacts", AnalysisTemplateArtifacts)
-
-	Hash_sha256 = Hash.AddMember("sha256", smithyprelude.String)
-
-	_HashList_member = _HashList.AddMember("member", Hash)
-
-	AnalysisTemplateArtifactMetadata_entryPointHash = AnalysisTemplateArtifactMetadata.AddMember("entryPointHash", Hash)
-
-	AnalysisTemplateArtifactMetadata_additionalArtifactHashes = AnalysisTemplateArtifactMetadata.AddMember("additionalArtifactHashes", _HashList)
-
-	AnalysisSourceMetadata_artifacts = AnalysisSourceMetadata.AddMember("artifacts", AnalysisTemplateArtifactMetadata)
-
-	AnalysisTemplateValidationType_DIFFERENTIAL_PRIVACY = AnalysisTemplateValidationType.AddMember("DIFFERENTIAL_PRIVACY", smithyprelude.Unit)
-
-	AnalysisTemplateValidationStatus_VALID = AnalysisTemplateValidationStatus.AddMember("VALID", smithyprelude.Unit)
-
-	AnalysisTemplateValidationStatus_INVALID = AnalysisTemplateValidationStatus.AddMember("INVALID", smithyprelude.Unit)
-
-	AnalysisTemplateValidationStatus_UNABLE_TO_VALIDATE = AnalysisTemplateValidationStatus.AddMember("UNABLE_TO_VALIDATE", smithyprelude.Unit)
-
-	AnalysisTemplateValidationStatusReason_message = AnalysisTemplateValidationStatusReason.AddMember("message", smithyprelude.String)
-
-	_AnalysisTemplateValidationStatusReasonList_member = _AnalysisTemplateValidationStatusReasonList.AddMember("member", AnalysisTemplateValidationStatusReason)
-
-	AnalysisTemplateValidationStatusDetail_type = AnalysisTemplateValidationStatusDetail.AddMember("type", AnalysisTemplateValidationType)
-
-	AnalysisTemplateValidationStatusDetail_status = AnalysisTemplateValidationStatusDetail.AddMember("status", AnalysisTemplateValidationStatus)
-
-	AnalysisTemplateValidationStatusDetail_reasons = AnalysisTemplateValidationStatusDetail.AddMember("reasons", _AnalysisTemplateValidationStatusReasonList)
-
-	_AnalysisTemplateValidationStatusDetailList_member = _AnalysisTemplateValidationStatusDetailList.AddMember("member", AnalysisTemplateValidationStatusDetail)
-
-	ErrorMessageType_DETAILED = ErrorMessageType.AddMember("DETAILED", smithyprelude.Unit)
-
-	ErrorMessageConfiguration_type = ErrorMessageConfiguration.AddMember("type", ErrorMessageType)
-
-	SyntheticDataColumnType_CATEGORICAL = SyntheticDataColumnType.AddMember("CATEGORICAL", smithyprelude.Unit)
-
-	SyntheticDataColumnType_NUMERICAL = SyntheticDataColumnType.AddMember("NUMERICAL", smithyprelude.Unit)
-
-	SyntheticDataColumnProperties_columnName = SyntheticDataColumnProperties.AddMember("columnName", _SyntheticDataColumnName)
-
-	SyntheticDataColumnProperties_columnType = SyntheticDataColumnProperties.AddMember("columnType", SyntheticDataColumnType)
-
-	SyntheticDataColumnProperties_isPredictiveValue = SyntheticDataColumnProperties.AddMember("isPredictiveValue", smithyprelude.Boolean)
-
-	_ColumnMappingList_member = _ColumnMappingList.AddMember("member", SyntheticDataColumnProperties)
-
-	ColumnClassificationDetails_columnMapping = ColumnClassificationDetails.AddMember("columnMapping", _ColumnMappingList)
-
-	MLSyntheticDataParameters_epsilon = MLSyntheticDataParameters.AddMember("epsilon", smithyprelude.Double)
-
-	MLSyntheticDataParameters_maxMembershipInferenceAttackScore = MLSyntheticDataParameters.AddMember("maxMembershipInferenceAttackScore", _MaxMembershipInferenceAttackScore)
-
-	MLSyntheticDataParameters_columnClassification = MLSyntheticDataParameters.AddMember("columnClassification", ColumnClassificationDetails)
-
-	SyntheticDataParameters_mlSyntheticDataParameters = SyntheticDataParameters.AddMember("mlSyntheticDataParameters", MLSyntheticDataParameters)
-
-	AnalysisTemplate_id = AnalysisTemplate.AddMember("id", _AnalysisTemplateIdentifier)
-
-	AnalysisTemplate_arn = AnalysisTemplate.AddMember("arn", _AnalysisTemplateArn)
-
-	AnalysisTemplate_collaborationId = AnalysisTemplate.AddMember("collaborationId", _UUID)
-
-	AnalysisTemplate_collaborationArn = AnalysisTemplate.AddMember("collaborationArn", _CollaborationArn)
-
-	AnalysisTemplate_membershipId = AnalysisTemplate.AddMember("membershipId", _UUID)
-
-	AnalysisTemplate_membershipArn = AnalysisTemplate.AddMember("membershipArn", _MembershipArn)
-
-	AnalysisTemplate_description = AnalysisTemplate.AddMember("description", _ResourceDescription)
-
-	AnalysisTemplate_name = AnalysisTemplate.AddMember("name", _ResourceAlias)
-
-	AnalysisTemplate_createTime = AnalysisTemplate.AddMember("createTime", smithyprelude.Timestamp)
-
-	AnalysisTemplate_updateTime = AnalysisTemplate.AddMember("updateTime", smithyprelude.Timestamp)
-
-	AnalysisTemplate_schema = AnalysisTemplate.AddMember("schema", AnalysisSchema)
-
-	AnalysisTemplate_format = AnalysisTemplate.AddMember("format", AnalysisFormat)
-
-	AnalysisTemplate_source = AnalysisTemplate.AddMember("source", AnalysisSource)
-
-	AnalysisTemplate_sourceMetadata = AnalysisTemplate.AddMember("sourceMetadata", AnalysisSourceMetadata)
-
-	AnalysisTemplate_analysisParameters = AnalysisTemplate.AddMember("analysisParameters", _AnalysisParameterList)
-
-	AnalysisTemplate_validations = AnalysisTemplate.AddMember("validations", _AnalysisTemplateValidationStatusDetailList)
-
-	AnalysisTemplate_errorMessageConfiguration = AnalysisTemplate.AddMember("errorMessageConfiguration", ErrorMessageConfiguration)
-
-	AnalysisTemplate_syntheticDataParameters = AnalysisTemplate.AddMember("syntheticDataParameters", SyntheticDataParameters)
-
-	_AnalysisTemplateArnList_member = _AnalysisTemplateArnList.AddMember("member", _AnalysisTemplateArn)
-
-	AnalysisTemplateSummary_arn = AnalysisTemplateSummary.AddMember("arn", _AnalysisTemplateArn)
-
-	AnalysisTemplateSummary_createTime = AnalysisTemplateSummary.AddMember("createTime", smithyprelude.Timestamp)
-
-	AnalysisTemplateSummary_id = AnalysisTemplateSummary.AddMember("id", _AnalysisTemplateIdentifier)
-
-	AnalysisTemplateSummary_name = AnalysisTemplateSummary.AddMember("name", _ResourceAlias)
-
-	AnalysisTemplateSummary_updateTime = AnalysisTemplateSummary.AddMember("updateTime", smithyprelude.Timestamp)
-
-	AnalysisTemplateSummary_membershipArn = AnalysisTemplateSummary.AddMember("membershipArn", _MembershipArn)
-
-	AnalysisTemplateSummary_membershipId = AnalysisTemplateSummary.AddMember("membershipId", _UUID)
-
-	AnalysisTemplateSummary_collaborationArn = AnalysisTemplateSummary.AddMember("collaborationArn", _CollaborationArn)
-
-	AnalysisTemplateSummary_collaborationId = AnalysisTemplateSummary.AddMember("collaborationId", _UUID)
-
-	AnalysisTemplateSummary_description = AnalysisTemplateSummary.AddMember("description", _ResourceDescription)
-
-	AnalysisTemplateSummary_isSyntheticData = AnalysisTemplateSummary.AddMember("isSyntheticData", smithyprelude.Boolean)
-
-	_AnalysisTemplateSummaryList_member = _AnalysisTemplateSummaryList.AddMember("member", AnalysisTemplateSummary)
-
-	AnalysisType_DIRECT_ANALYSIS = AnalysisType.AddMember("DIRECT_ANALYSIS", smithyprelude.Unit)
-
-	AnalysisType_ADDITIONAL_ANALYSIS = AnalysisType.AddMember("ADDITIONAL_ANALYSIS", smithyprelude.Unit)
-
-	AnalyticsEngine_SPARK = AnalyticsEngine.AddMember("SPARK", smithyprelude.Unit)
-
-	AnalyticsEngine_CLEAN_ROOMS_SQL = AnalyticsEngine.AddMember("CLEAN_ROOMS_SQL", smithyprelude.Unit)
-
-	ApprovalStatus_APPROVED = ApprovalStatus.AddMember("APPROVED", smithyprelude.Unit)
-
-	ApprovalStatus_DENIED = ApprovalStatus.AddMember("DENIED", smithyprelude.Unit)
-
-	ApprovalStatus_PENDING = ApprovalStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	ApprovalStatusDetails_status = ApprovalStatusDetails.AddMember("status", ApprovalStatus)
-
-	_ApprovalStatuses_key = _ApprovalStatuses.AddMember("key", _AccountId)
-
-	_ApprovalStatuses_value = _ApprovalStatuses.AddMember("value", ApprovalStatusDetails)
-
-	CommercialRegion_US_WEST_1 = CommercialRegion.AddMember("US_WEST_1", smithyprelude.Unit)
-
-	CommercialRegion_US_WEST_2 = CommercialRegion.AddMember("US_WEST_2", smithyprelude.Unit)
-
-	CommercialRegion_US_EAST_1 = CommercialRegion.AddMember("US_EAST_1", smithyprelude.Unit)
-
-	CommercialRegion_US_EAST_2 = CommercialRegion.AddMember("US_EAST_2", smithyprelude.Unit)
-
-	CommercialRegion_AF_SOUTH_1 = CommercialRegion.AddMember("AF_SOUTH_1", smithyprelude.Unit)
-
-	CommercialRegion_AP_EAST_1 = CommercialRegion.AddMember("AP_EAST_1", smithyprelude.Unit)
-
-	CommercialRegion_AP_SOUTH_2 = CommercialRegion.AddMember("AP_SOUTH_2", smithyprelude.Unit)
-
-	CommercialRegion_AP_SOUTHEAST_1 = CommercialRegion.AddMember("AP_SOUTHEAST_1", smithyprelude.Unit)
-
-	CommercialRegion_AP_SOUTHEAST_2 = CommercialRegion.AddMember("AP_SOUTHEAST_2", smithyprelude.Unit)
-
-	CommercialRegion_AP_SOUTHEAST_3 = CommercialRegion.AddMember("AP_SOUTHEAST_3", smithyprelude.Unit)
-
-	CommercialRegion_AP_SOUTHEAST_5 = CommercialRegion.AddMember("AP_SOUTHEAST_5", smithyprelude.Unit)
-
-	CommercialRegion_AP_SOUTHEAST_4 = CommercialRegion.AddMember("AP_SOUTHEAST_4", smithyprelude.Unit)
-
-	CommercialRegion_AP_SOUTHEAST_7 = CommercialRegion.AddMember("AP_SOUTHEAST_7", smithyprelude.Unit)
-
-	CommercialRegion_AP_SOUTH_1 = CommercialRegion.AddMember("AP_SOUTH_1", smithyprelude.Unit)
-
-	CommercialRegion_AP_NORTHEAST_3 = CommercialRegion.AddMember("AP_NORTHEAST_3", smithyprelude.Unit)
-
-	CommercialRegion_AP_NORTHEAST_1 = CommercialRegion.AddMember("AP_NORTHEAST_1", smithyprelude.Unit)
-
-	CommercialRegion_AP_NORTHEAST_2 = CommercialRegion.AddMember("AP_NORTHEAST_2", smithyprelude.Unit)
-
-	CommercialRegion_CA_CENTRAL_1 = CommercialRegion.AddMember("CA_CENTRAL_1", smithyprelude.Unit)
-
-	CommercialRegion_CA_WEST_1 = CommercialRegion.AddMember("CA_WEST_1", smithyprelude.Unit)
-
-	CommercialRegion_EU_SOUTH_1 = CommercialRegion.AddMember("EU_SOUTH_1", smithyprelude.Unit)
-
-	CommercialRegion_EU_WEST_3 = CommercialRegion.AddMember("EU_WEST_3", smithyprelude.Unit)
-
-	CommercialRegion_EU_SOUTH_2 = CommercialRegion.AddMember("EU_SOUTH_2", smithyprelude.Unit)
-
-	CommercialRegion_EU_CENTRAL_2 = CommercialRegion.AddMember("EU_CENTRAL_2", smithyprelude.Unit)
-
-	CommercialRegion_EU_CENTRAL_1 = CommercialRegion.AddMember("EU_CENTRAL_1", smithyprelude.Unit)
-
-	CommercialRegion_EU_NORTH_1 = CommercialRegion.AddMember("EU_NORTH_1", smithyprelude.Unit)
-
-	CommercialRegion_EU_WEST_1 = CommercialRegion.AddMember("EU_WEST_1", smithyprelude.Unit)
-
-	CommercialRegion_EU_WEST_2 = CommercialRegion.AddMember("EU_WEST_2", smithyprelude.Unit)
-
-	CommercialRegion_ME_SOUTH_1 = CommercialRegion.AddMember("ME_SOUTH_1", smithyprelude.Unit)
-
-	CommercialRegion_ME_CENTRAL_1 = CommercialRegion.AddMember("ME_CENTRAL_1", smithyprelude.Unit)
-
-	CommercialRegion_IL_CENTRAL_1 = CommercialRegion.AddMember("IL_CENTRAL_1", smithyprelude.Unit)
-
-	CommercialRegion_SA_EAST_1 = CommercialRegion.AddMember("SA_EAST_1", smithyprelude.Unit)
-
-	CommercialRegion_MX_CENTRAL_1 = CommercialRegion.AddMember("MX_CENTRAL_1", smithyprelude.Unit)
-
-	CommercialRegion_AP_EAST_2 = CommercialRegion.AddMember("AP_EAST_2", smithyprelude.Unit)
-
-	AthenaTableReference_region = AthenaTableReference.AddMember("region", CommercialRegion)
-
-	AthenaTableReference_workGroup = AthenaTableReference.AddMember("workGroup", _AthenaWorkGroup)
-
-	AthenaTableReference_outputLocation = AthenaTableReference.AddMember("outputLocation", _AthenaOutputLocation)
-
-	AthenaTableReference_databaseName = AthenaTableReference.AddMember("databaseName", _AthenaDatabaseName)
-
-	AthenaTableReference_tableName = AthenaTableReference.AddMember("tableName", _AthenaTableName)
-
-	AthenaTableReference_catalogName = AthenaTableReference.AddMember("catalogName", _AthenaCatalogName)
-
-	AutoApprovedChangeType_ADD_MEMBER = AutoApprovedChangeType.AddMember("ADD_MEMBER", smithyprelude.Unit)
-
-	AutoApprovedChangeType_GRANT_RECEIVE_RESULTS_ABILITY = AutoApprovedChangeType.AddMember("GRANT_RECEIVE_RESULTS_ABILITY", smithyprelude.Unit)
-
-	AutoApprovedChangeType_REVOKE_RECEIVE_RESULTS_ABILITY = AutoApprovedChangeType.AddMember("REVOKE_RECEIVE_RESULTS_ABILITY", smithyprelude.Unit)
-
-	AutoApprovedChangeType_GRANT_EXPORT_QUERY_ANALYSIS_LOG_ABILITY = AutoApprovedChangeType.AddMember("GRANT_EXPORT_QUERY_ANALYSIS_LOG_ABILITY", smithyprelude.Unit)
-
-	AutoApprovedChangeType_REVOKE_EXPORT_QUERY_ANALYSIS_LOG_ABILITY = AutoApprovedChangeType.AddMember("REVOKE_EXPORT_QUERY_ANALYSIS_LOG_ABILITY", smithyprelude.Unit)
-
-	_AutoApprovedChangeTypeList_member = _AutoApprovedChangeTypeList.AddMember("member", AutoApprovedChangeType)
-
-	BaseTableDependencyType_TABLE = BaseTableDependencyType.AddMember("TABLE", smithyprelude.Unit)
-
-	BaseTableDependencyType_INTERMEDIATE_TABLE = BaseTableDependencyType.AddMember("INTERMEDIATE_TABLE", smithyprelude.Unit)
-
-	BaseTableDependencyType_ID_MAPPING_TABLE = BaseTableDependencyType.AddMember("ID_MAPPING_TABLE", smithyprelude.Unit)
-
-	BaseTableParentType_DIRECT = BaseTableParentType.AddMember("DIRECT", smithyprelude.Unit)
-
-	BaseTableParentType_INDIRECT = BaseTableParentType.AddMember("INDIRECT", smithyprelude.Unit)
-
-	BatchGetCollaborationAnalysisTemplateError_arn = BatchGetCollaborationAnalysisTemplateError.AddMember("arn", _AnalysisTemplateArn)
-
-	BatchGetCollaborationAnalysisTemplateError_code = BatchGetCollaborationAnalysisTemplateError.AddMember("code", smithyprelude.String)
-
-	BatchGetCollaborationAnalysisTemplateError_message = BatchGetCollaborationAnalysisTemplateError.AddMember("message", smithyprelude.String)
-
-	_BatchGetCollaborationAnalysisTemplateErrorList_member = _BatchGetCollaborationAnalysisTemplateErrorList.AddMember("member", BatchGetCollaborationAnalysisTemplateError)
-
-	BatchGetSchemaAnalysisRuleError_name = BatchGetSchemaAnalysisRuleError.AddMember("name", _TableAlias)
-
-	BatchGetSchemaAnalysisRuleError_type = BatchGetSchemaAnalysisRuleError.AddMember("type", AnalysisRuleType)
-
-	BatchGetSchemaAnalysisRuleError_code = BatchGetSchemaAnalysisRuleError.AddMember("code", smithyprelude.String)
-
-	BatchGetSchemaAnalysisRuleError_message = BatchGetSchemaAnalysisRuleError.AddMember("message", smithyprelude.String)
-
-	_BatchGetSchemaAnalysisRuleErrorList_member = _BatchGetSchemaAnalysisRuleErrorList.AddMember("member", BatchGetSchemaAnalysisRuleError)
-
-	BatchGetSchemaError_name = BatchGetSchemaError.AddMember("name", _TableAlias)
-
-	BatchGetSchemaError_code = BatchGetSchemaError.AddMember("code", smithyprelude.String)
-
-	BatchGetSchemaError_message = BatchGetSchemaError.AddMember("message", smithyprelude.String)
-
-	_BatchGetSchemaErrorList_member = _BatchGetSchemaErrorList.AddMember("member", BatchGetSchemaError)
-
-	BilledJobResourceUtilization_units = BilledJobResourceUtilization.AddMember("units", smithyprelude.Double)
-
-	BilledResourceUtilization_units = BilledResourceUtilization.AddMember("units", smithyprelude.Double)
-
-	ChangeSpecificationType_MEMBER = ChangeSpecificationType.AddMember("MEMBER", smithyprelude.Unit)
-
-	ChangeSpecificationType_COLLABORATION = ChangeSpecificationType.AddMember("COLLABORATION", smithyprelude.Unit)
-
-	MemberAbility_CAN_QUERY = MemberAbility.AddMember("CAN_QUERY", smithyprelude.Unit)
-
-	MemberAbility_CAN_RECEIVE_RESULTS = MemberAbility.AddMember("CAN_RECEIVE_RESULTS", smithyprelude.Unit)
-
-	MemberAbility_CAN_RUN_JOB = MemberAbility.AddMember("CAN_RUN_JOB", smithyprelude.Unit)
-
-	MemberAbility_CAN_EXPORT_QUERY_ANALYSIS_LOG = MemberAbility.AddMember("CAN_EXPORT_QUERY_ANALYSIS_LOG", smithyprelude.Unit)
-
-	_MemberAbilities_member = _MemberAbilities.AddMember("member", MemberAbility)
-
-	CustomMLMemberAbility_CAN_RECEIVE_MODEL_OUTPUT = CustomMLMemberAbility.AddMember("CAN_RECEIVE_MODEL_OUTPUT", smithyprelude.Unit)
-
-	CustomMLMemberAbility_CAN_RECEIVE_INFERENCE_OUTPUT = CustomMLMemberAbility.AddMember("CAN_RECEIVE_INFERENCE_OUTPUT", smithyprelude.Unit)
-
-	_CustomMLMemberAbilities_member = _CustomMLMemberAbilities.AddMember("member", CustomMLMemberAbility)
-
-	MLMemberAbilities_customMLMemberAbilities = MLMemberAbilities.AddMember("customMLMemberAbilities", _CustomMLMemberAbilities)
-
-	QueryComputePaymentConfig_isResponsible = QueryComputePaymentConfig.AddMember("isResponsible", smithyprelude.Boolean)
-
-	ModelTrainingPaymentConfig_isResponsible = ModelTrainingPaymentConfig.AddMember("isResponsible", smithyprelude.Boolean)
-
-	ModelInferencePaymentConfig_isResponsible = ModelInferencePaymentConfig.AddMember("isResponsible", smithyprelude.Boolean)
-
-	SyntheticDataGenerationPaymentConfig_isResponsible = SyntheticDataGenerationPaymentConfig.AddMember("isResponsible", smithyprelude.Boolean)
-
-	MLPaymentConfig_modelTraining = MLPaymentConfig.AddMember("modelTraining", ModelTrainingPaymentConfig)
-
-	MLPaymentConfig_modelInference = MLPaymentConfig.AddMember("modelInference", ModelInferencePaymentConfig)
-
-	MLPaymentConfig_syntheticDataGeneration = MLPaymentConfig.AddMember("syntheticDataGeneration", SyntheticDataGenerationPaymentConfig)
-
-	JobComputePaymentConfig_isResponsible = JobComputePaymentConfig.AddMember("isResponsible", smithyprelude.Boolean)
-
-	PaymentConfiguration_queryCompute = PaymentConfiguration.AddMember("queryCompute", QueryComputePaymentConfig)
-
-	PaymentConfiguration_machineLearning = PaymentConfiguration.AddMember("machineLearning", MLPaymentConfig)
-
-	PaymentConfiguration_jobCompute = PaymentConfiguration.AddMember("jobCompute", JobComputePaymentConfig)
-
-	MemberChangeSpecification_accountId = MemberChangeSpecification.AddMember("accountId", _AccountId)
-
-	MemberChangeSpecification_memberAbilities = MemberChangeSpecification.AddMember("memberAbilities", _MemberAbilities)
-
-	MemberChangeSpecification_mlMemberAbilities = MemberChangeSpecification.AddMember("mlMemberAbilities", MLMemberAbilities)
-
-	MemberChangeSpecification_paymentConfiguration = MemberChangeSpecification.AddMember("paymentConfiguration", PaymentConfiguration)
-
-	MemberChangeSpecification_displayName = MemberChangeSpecification.AddMember("displayName", _DisplayName)
-
-	CollaborationChangeSpecification_autoApprovedChangeTypes = CollaborationChangeSpecification.AddMember("autoApprovedChangeTypes", _AutoApprovedChangeTypeList)
-
-	ChangeSpecification_member = ChangeSpecification.AddMember("member", MemberChangeSpecification)
-
-	ChangeSpecification_collaboration = ChangeSpecification.AddMember("collaboration", CollaborationChangeSpecification)
-
-	ChangeType_ADD_MEMBER = ChangeType.AddMember("ADD_MEMBER", smithyprelude.Unit)
-
-	ChangeType_GRANT_RECEIVE_RESULTS_ABILITY = ChangeType.AddMember("GRANT_RECEIVE_RESULTS_ABILITY", smithyprelude.Unit)
-
-	ChangeType_REVOKE_RECEIVE_RESULTS_ABILITY = ChangeType.AddMember("REVOKE_RECEIVE_RESULTS_ABILITY", smithyprelude.Unit)
-
-	ChangeType_EDIT_AUTO_APPROVED_CHANGE_TYPES = ChangeType.AddMember("EDIT_AUTO_APPROVED_CHANGE_TYPES", smithyprelude.Unit)
-
-	ChangeType_ADD_PAYER_CANDIDATE = ChangeType.AddMember("ADD_PAYER_CANDIDATE", smithyprelude.Unit)
-
-	ChangeType_REMOVE_PAYER_CANDIDATE = ChangeType.AddMember("REMOVE_PAYER_CANDIDATE", smithyprelude.Unit)
-
-	ChangeType_GRANT_CAN_RECEIVE_MODEL_OUTPUT = ChangeType.AddMember("GRANT_CAN_RECEIVE_MODEL_OUTPUT", smithyprelude.Unit)
-
-	ChangeType_GRANT_CAN_RECEIVE_INFERENCE_OUTPUT = ChangeType.AddMember("GRANT_CAN_RECEIVE_INFERENCE_OUTPUT", smithyprelude.Unit)
-
-	ChangeType_REVOKE_CAN_RECEIVE_MODEL_OUTPUT = ChangeType.AddMember("REVOKE_CAN_RECEIVE_MODEL_OUTPUT", smithyprelude.Unit)
-
-	ChangeType_REVOKE_CAN_RECEIVE_INFERENCE_OUTPUT = ChangeType.AddMember("REVOKE_CAN_RECEIVE_INFERENCE_OUTPUT", smithyprelude.Unit)
-
-	ChangeType_GRANT_EXPORT_QUERY_ANALYSIS_LOG_ABILITY = ChangeType.AddMember("GRANT_EXPORT_QUERY_ANALYSIS_LOG_ABILITY", smithyprelude.Unit)
-
-	ChangeType_REVOKE_EXPORT_QUERY_ANALYSIS_LOG_ABILITY = ChangeType.AddMember("REVOKE_EXPORT_QUERY_ANALYSIS_LOG_ABILITY", smithyprelude.Unit)
-
-	_ChangeTypeList_member = _ChangeTypeList.AddMember("member", ChangeType)
-
-	Change_specificationType = Change.AddMember("specificationType", ChangeSpecificationType)
-
-	Change_specification = Change.AddMember("specification", ChangeSpecification)
-
-	Change_types = Change.AddMember("types", _ChangeTypeList)
-
-	ChangeInput_specificationType = ChangeInput.AddMember("specificationType", ChangeSpecificationType)
-
-	ChangeInput_specification = ChangeInput.AddMember("specification", ChangeSpecification)
-
-	_ChangeInputList_member = _ChangeInputList.AddMember("member", ChangeInput)
-
-	_ChangeList_member = _ChangeList.AddMember("member", Change)
-
-	ChangeRequestAction_APPROVE = ChangeRequestAction.AddMember("APPROVE", smithyprelude.Unit)
-
-	ChangeRequestAction_DENY = ChangeRequestAction.AddMember("DENY", smithyprelude.Unit)
-
-	ChangeRequestAction_CANCEL = ChangeRequestAction.AddMember("CANCEL", smithyprelude.Unit)
-
-	ChangeRequestAction_COMMIT = ChangeRequestAction.AddMember("COMMIT", smithyprelude.Unit)
-
-	ChangeRequestStatus_PENDING = ChangeRequestStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	ChangeRequestStatus_APPROVED = ChangeRequestStatus.AddMember("APPROVED", smithyprelude.Unit)
-
-	ChangeRequestStatus_CANCELLED = ChangeRequestStatus.AddMember("CANCELLED", smithyprelude.Unit)
-
-	ChangeRequestStatus_DENIED = ChangeRequestStatus.AddMember("DENIED", smithyprelude.Unit)
-
-	ChangeRequestStatus_COMMITTED = ChangeRequestStatus.AddMember("COMMITTED", smithyprelude.Unit)
-
-	ChildResourceType_INTERMEDIATE_TABLE = ChildResourceType.AddMember("INTERMEDIATE_TABLE", smithyprelude.Unit)
-
-	ResourceStatus_CREATED = ResourceStatus.AddMember("CREATED", smithyprelude.Unit)
-
-	ResourceStatus_POPULATE_STARTED = ResourceStatus.AddMember("POPULATE_STARTED", smithyprelude.Unit)
-
-	ResourceStatus_POPULATE_SUCCESS = ResourceStatus.AddMember("POPULATE_SUCCESS", smithyprelude.Unit)
-
-	ResourceStatus_POPULATE_FAILED = ResourceStatus.AddMember("POPULATE_FAILED", smithyprelude.Unit)
-
-	ResourceStatus_DISALLOWED_BY_DATA_PROVIDER = ResourceStatus.AddMember("DISALLOWED_BY_DATA_PROVIDER", smithyprelude.Unit)
-
-	ResourceStatus_BASE_TABLE_REMOVED = ResourceStatus.AddMember("BASE_TABLE_REMOVED", smithyprelude.Unit)
-
-	ResourceStatus_RETENTION_PERIOD_EXPIRED = ResourceStatus.AddMember("RETENTION_PERIOD_EXPIRED", smithyprelude.Unit)
-
-	ChildResource_resourceId = ChildResource.AddMember("resourceId", _UUID)
-
-	ChildResource_resourceType = ChildResource.AddMember("resourceType", ChildResourceType)
-
-	ChildResource_resourceName = ChildResource.AddMember("resourceName", _DisplayName)
-
-	ChildResource_ownerAccountId = ChildResource.AddMember("ownerAccountId", _AccountId)
-
-	ChildResource_resourceStatus = ChildResource.AddMember("resourceStatus", ResourceStatus)
-
-	_ChildResourceList_member = _ChildResourceList.AddMember("member", ChildResource)
-
-	DataEncryptionMetadata_allowCleartext = DataEncryptionMetadata.AddMember("allowCleartext", smithyprelude.Boolean)
-
-	DataEncryptionMetadata_allowDuplicates = DataEncryptionMetadata.AddMember("allowDuplicates", smithyprelude.Boolean)
-
-	DataEncryptionMetadata_allowJoinsOnColumnsWithDifferentNames = DataEncryptionMetadata.AddMember("allowJoinsOnColumnsWithDifferentNames", smithyprelude.Boolean)
-
-	DataEncryptionMetadata_preserveNulls = DataEncryptionMetadata.AddMember("preserveNulls", smithyprelude.Boolean)
-
-	CollaborationQueryLogStatus_ENABLED = CollaborationQueryLogStatus.AddMember("ENABLED", smithyprelude.Unit)
-
-	CollaborationQueryLogStatus_DISABLED = CollaborationQueryLogStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	CollaborationJobLogStatus_ENABLED = CollaborationJobLogStatus.AddMember("ENABLED", smithyprelude.Unit)
-
-	CollaborationJobLogStatus_DISABLED = CollaborationJobLogStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	Collaboration_id = Collaboration.AddMember("id", _UUID)
-
-	Collaboration_arn = Collaboration.AddMember("arn", _CollaborationArn)
-
-	Collaboration_name = Collaboration.AddMember("name", _CollaborationName)
-
-	Collaboration_description = Collaboration.AddMember("description", _CollaborationDescription)
-
-	Collaboration_creatorAccountId = Collaboration.AddMember("creatorAccountId", _AccountId)
-
-	Collaboration_creatorDisplayName = Collaboration.AddMember("creatorDisplayName", _DisplayName)
-
-	Collaboration_createTime = Collaboration.AddMember("createTime", smithyprelude.Timestamp)
-
-	Collaboration_updateTime = Collaboration.AddMember("updateTime", smithyprelude.Timestamp)
-
-	Collaboration_memberStatus = Collaboration.AddMember("memberStatus", _MemberStatus)
-
-	Collaboration_membershipId = Collaboration.AddMember("membershipId", _UUID)
-
-	Collaboration_membershipArn = Collaboration.AddMember("membershipArn", _MembershipArn)
-
-	Collaboration_dataEncryptionMetadata = Collaboration.AddMember("dataEncryptionMetadata", DataEncryptionMetadata)
-
-	Collaboration_queryLogStatus = Collaboration.AddMember("queryLogStatus", CollaborationQueryLogStatus)
-
-	Collaboration_jobLogStatus = Collaboration.AddMember("jobLogStatus", CollaborationJobLogStatus)
-
-	Collaboration_analyticsEngine = Collaboration.AddMember("analyticsEngine", AnalyticsEngine)
-
-	Collaboration_autoApprovedChangeTypes = Collaboration.AddMember("autoApprovedChangeTypes", _AutoApprovedChangeTypeList)
-
-	Collaboration_allowedResultRegions = Collaboration.AddMember("allowedResultRegions", _AllowedResultRegions)
-
-	Collaboration_isMetricsEnabled = Collaboration.AddMember("isMetricsEnabled", smithyprelude.Boolean)
-
-	CollaborationAnalysisTemplate_id = CollaborationAnalysisTemplate.AddMember("id", _AnalysisTemplateIdentifier)
-
-	CollaborationAnalysisTemplate_arn = CollaborationAnalysisTemplate.AddMember("arn", _AnalysisTemplateArn)
-
-	CollaborationAnalysisTemplate_collaborationId = CollaborationAnalysisTemplate.AddMember("collaborationId", _UUID)
-
-	CollaborationAnalysisTemplate_collaborationArn = CollaborationAnalysisTemplate.AddMember("collaborationArn", _CollaborationArn)
-
-	CollaborationAnalysisTemplate_description = CollaborationAnalysisTemplate.AddMember("description", _ResourceDescription)
-
-	CollaborationAnalysisTemplate_creatorAccountId = CollaborationAnalysisTemplate.AddMember("creatorAccountId", _AccountId)
-
-	CollaborationAnalysisTemplate_name = CollaborationAnalysisTemplate.AddMember("name", _ResourceAlias)
-
-	CollaborationAnalysisTemplate_createTime = CollaborationAnalysisTemplate.AddMember("createTime", smithyprelude.Timestamp)
-
-	CollaborationAnalysisTemplate_updateTime = CollaborationAnalysisTemplate.AddMember("updateTime", smithyprelude.Timestamp)
-
-	CollaborationAnalysisTemplate_schema = CollaborationAnalysisTemplate.AddMember("schema", AnalysisSchema)
-
-	CollaborationAnalysisTemplate_format = CollaborationAnalysisTemplate.AddMember("format", AnalysisFormat)
-
-	CollaborationAnalysisTemplate_source = CollaborationAnalysisTemplate.AddMember("source", AnalysisSource)
-
-	CollaborationAnalysisTemplate_sourceMetadata = CollaborationAnalysisTemplate.AddMember("sourceMetadata", AnalysisSourceMetadata)
-
-	CollaborationAnalysisTemplate_analysisParameters = CollaborationAnalysisTemplate.AddMember("analysisParameters", _AnalysisParameterList)
-
-	CollaborationAnalysisTemplate_validations = CollaborationAnalysisTemplate.AddMember("validations", _AnalysisTemplateValidationStatusDetailList)
-
-	CollaborationAnalysisTemplate_errorMessageConfiguration = CollaborationAnalysisTemplate.AddMember("errorMessageConfiguration", ErrorMessageConfiguration)
-
-	CollaborationAnalysisTemplate_syntheticDataParameters = CollaborationAnalysisTemplate.AddMember("syntheticDataParameters", SyntheticDataParameters)
-
-	_CollaborationAnalysisTemplateList_member = _CollaborationAnalysisTemplateList.AddMember("member", CollaborationAnalysisTemplate)
-
-	CollaborationAnalysisTemplateSummary_arn = CollaborationAnalysisTemplateSummary.AddMember("arn", _AnalysisTemplateArn)
-
-	CollaborationAnalysisTemplateSummary_createTime = CollaborationAnalysisTemplateSummary.AddMember("createTime", smithyprelude.Timestamp)
-
-	CollaborationAnalysisTemplateSummary_id = CollaborationAnalysisTemplateSummary.AddMember("id", _AnalysisTemplateIdentifier)
-
-	CollaborationAnalysisTemplateSummary_name = CollaborationAnalysisTemplateSummary.AddMember("name", _ResourceAlias)
-
-	CollaborationAnalysisTemplateSummary_updateTime = CollaborationAnalysisTemplateSummary.AddMember("updateTime", smithyprelude.Timestamp)
-
-	CollaborationAnalysisTemplateSummary_collaborationArn = CollaborationAnalysisTemplateSummary.AddMember("collaborationArn", _CollaborationArn)
-
-	CollaborationAnalysisTemplateSummary_collaborationId = CollaborationAnalysisTemplateSummary.AddMember("collaborationId", _UUID)
-
-	CollaborationAnalysisTemplateSummary_creatorAccountId = CollaborationAnalysisTemplateSummary.AddMember("creatorAccountId", _AccountId)
-
-	CollaborationAnalysisTemplateSummary_description = CollaborationAnalysisTemplateSummary.AddMember("description", _ResourceDescription)
-
-	CollaborationAnalysisTemplateSummary_isSyntheticData = CollaborationAnalysisTemplateSummary.AddMember("isSyntheticData", smithyprelude.Boolean)
-
-	_CollaborationAnalysisTemplateSummaryList_member = _CollaborationAnalysisTemplateSummaryList.AddMember("member", CollaborationAnalysisTemplateSummary)
-
-	CollaborationChangeRequest_id = CollaborationChangeRequest.AddMember("id", _UUID)
-
-	CollaborationChangeRequest_collaborationId = CollaborationChangeRequest.AddMember("collaborationId", _UUID)
-
-	CollaborationChangeRequest_createTime = CollaborationChangeRequest.AddMember("createTime", smithyprelude.Timestamp)
-
-	CollaborationChangeRequest_updateTime = CollaborationChangeRequest.AddMember("updateTime", smithyprelude.Timestamp)
-
-	CollaborationChangeRequest_status = CollaborationChangeRequest.AddMember("status", ChangeRequestStatus)
-
-	CollaborationChangeRequest_isAutoApproved = CollaborationChangeRequest.AddMember("isAutoApproved", smithyprelude.Boolean)
-
-	CollaborationChangeRequest_changes = CollaborationChangeRequest.AddMember("changes", _ChangeList)
-
-	CollaborationChangeRequest_approvals = CollaborationChangeRequest.AddMember("approvals", _ApprovalStatuses)
-
-	CollaborationChangeRequestSummary_id = CollaborationChangeRequestSummary.AddMember("id", _UUID)
-
-	CollaborationChangeRequestSummary_collaborationId = CollaborationChangeRequestSummary.AddMember("collaborationId", _UUID)
-
-	CollaborationChangeRequestSummary_createTime = CollaborationChangeRequestSummary.AddMember("createTime", smithyprelude.Timestamp)
-
-	CollaborationChangeRequestSummary_updateTime = CollaborationChangeRequestSummary.AddMember("updateTime", smithyprelude.Timestamp)
-
-	CollaborationChangeRequestSummary_status = CollaborationChangeRequestSummary.AddMember("status", ChangeRequestStatus)
-
-	CollaborationChangeRequestSummary_isAutoApproved = CollaborationChangeRequestSummary.AddMember("isAutoApproved", smithyprelude.Boolean)
-
-	CollaborationChangeRequestSummary_changes = CollaborationChangeRequestSummary.AddMember("changes", _ChangeList)
-
-	CollaborationChangeRequestSummary_approvals = CollaborationChangeRequestSummary.AddMember("approvals", _ApprovalStatuses)
-
-	_CollaborationChangeRequestSummaryList_member = _CollaborationChangeRequestSummaryList.AddMember("member", CollaborationChangeRequestSummary)
-
-	CollaborationConfiguredAudienceModelAssociation_id = CollaborationConfiguredAudienceModelAssociation.AddMember("id", _ConfiguredAudienceModelAssociationIdentifier)
-
-	CollaborationConfiguredAudienceModelAssociation_arn = CollaborationConfiguredAudienceModelAssociation.AddMember("arn", _ConfiguredAudienceModelAssociationArn)
-
-	CollaborationConfiguredAudienceModelAssociation_collaborationId = CollaborationConfiguredAudienceModelAssociation.AddMember("collaborationId", _UUID)
-
-	CollaborationConfiguredAudienceModelAssociation_collaborationArn = CollaborationConfiguredAudienceModelAssociation.AddMember("collaborationArn", _CollaborationArn)
-
-	CollaborationConfiguredAudienceModelAssociation_configuredAudienceModelArn = CollaborationConfiguredAudienceModelAssociation.AddMember("configuredAudienceModelArn", _ConfiguredAudienceModelArn)
-
-	CollaborationConfiguredAudienceModelAssociation_name = CollaborationConfiguredAudienceModelAssociation.AddMember("name", _ConfiguredAudienceModelAssociationName)
-
-	CollaborationConfiguredAudienceModelAssociation_description = CollaborationConfiguredAudienceModelAssociation.AddMember("description", _ResourceDescription)
-
-	CollaborationConfiguredAudienceModelAssociation_creatorAccountId = CollaborationConfiguredAudienceModelAssociation.AddMember("creatorAccountId", _AccountId)
-
-	CollaborationConfiguredAudienceModelAssociation_createTime = CollaborationConfiguredAudienceModelAssociation.AddMember("createTime", smithyprelude.Timestamp)
-
-	CollaborationConfiguredAudienceModelAssociation_updateTime = CollaborationConfiguredAudienceModelAssociation.AddMember("updateTime", smithyprelude.Timestamp)
-
-	CollaborationConfiguredAudienceModelAssociationSummary_arn = CollaborationConfiguredAudienceModelAssociationSummary.AddMember("arn", _ConfiguredAudienceModelAssociationArn)
-
-	CollaborationConfiguredAudienceModelAssociationSummary_createTime = CollaborationConfiguredAudienceModelAssociationSummary.AddMember("createTime", smithyprelude.Timestamp)
-
-	CollaborationConfiguredAudienceModelAssociationSummary_id = CollaborationConfiguredAudienceModelAssociationSummary.AddMember("id", _ConfiguredAudienceModelAssociationIdentifier)
-
-	CollaborationConfiguredAudienceModelAssociationSummary_name = CollaborationConfiguredAudienceModelAssociationSummary.AddMember("name", _ConfiguredAudienceModelAssociationName)
-
-	CollaborationConfiguredAudienceModelAssociationSummary_updateTime = CollaborationConfiguredAudienceModelAssociationSummary.AddMember("updateTime", smithyprelude.Timestamp)
-
-	CollaborationConfiguredAudienceModelAssociationSummary_collaborationArn = CollaborationConfiguredAudienceModelAssociationSummary.AddMember("collaborationArn", _CollaborationArn)
-
-	CollaborationConfiguredAudienceModelAssociationSummary_collaborationId = CollaborationConfiguredAudienceModelAssociationSummary.AddMember("collaborationId", _UUID)
-
-	CollaborationConfiguredAudienceModelAssociationSummary_creatorAccountId = CollaborationConfiguredAudienceModelAssociationSummary.AddMember("creatorAccountId", _AccountId)
-
-	CollaborationConfiguredAudienceModelAssociationSummary_description = CollaborationConfiguredAudienceModelAssociationSummary.AddMember("description", _ResourceDescription)
-
-	_CollaborationConfiguredAudienceModelAssociationSummaryList_member = _CollaborationConfiguredAudienceModelAssociationSummaryList.AddMember("member", CollaborationConfiguredAudienceModelAssociationSummary)
-
-	IdNamespaceAssociationInputReferenceConfig_inputReferenceArn = IdNamespaceAssociationInputReferenceConfig.AddMember("inputReferenceArn", _IdNamespaceAssociationInputReferenceArn)
-
-	IdNamespaceAssociationInputReferenceConfig_manageResourcePolicies = IdNamespaceAssociationInputReferenceConfig.AddMember("manageResourcePolicies", smithyprelude.Boolean)
-
-	IdNamespaceType_SOURCE = IdNamespaceType.AddMember("SOURCE", smithyprelude.Unit)
-
-	IdNamespaceType_TARGET = IdNamespaceType.AddMember("TARGET", smithyprelude.Unit)
-
-	_IdMappingWorkflowsSupported_member = _IdMappingWorkflowsSupported.AddMember("member", smithyprelude.Document)
-
-	IdNamespaceAssociationInputReferenceProperties_idNamespaceType = IdNamespaceAssociationInputReferenceProperties.AddMember("idNamespaceType", IdNamespaceType)
-
-	IdNamespaceAssociationInputReferenceProperties_idMappingWorkflowsSupported = IdNamespaceAssociationInputReferenceProperties.AddMember("idMappingWorkflowsSupported", _IdMappingWorkflowsSupported)
-
-	IdMappingConfig_allowUseAsDimensionColumn = IdMappingConfig.AddMember("allowUseAsDimensionColumn", smithyprelude.Boolean)
-
-	CollaborationIdNamespaceAssociation_id = CollaborationIdNamespaceAssociation.AddMember("id", _IdNamespaceAssociationIdentifier)
-
-	CollaborationIdNamespaceAssociation_arn = CollaborationIdNamespaceAssociation.AddMember("arn", _IdNamespaceAssociationArn)
-
-	CollaborationIdNamespaceAssociation_collaborationId = CollaborationIdNamespaceAssociation.AddMember("collaborationId", _UUID)
-
-	CollaborationIdNamespaceAssociation_collaborationArn = CollaborationIdNamespaceAssociation.AddMember("collaborationArn", _CollaborationArn)
-
-	CollaborationIdNamespaceAssociation_name = CollaborationIdNamespaceAssociation.AddMember("name", _GenericResourceName)
-
-	CollaborationIdNamespaceAssociation_description = CollaborationIdNamespaceAssociation.AddMember("description", _ResourceDescription)
-
-	CollaborationIdNamespaceAssociation_creatorAccountId = CollaborationIdNamespaceAssociation.AddMember("creatorAccountId", _AccountId)
-
-	CollaborationIdNamespaceAssociation_createTime = CollaborationIdNamespaceAssociation.AddMember("createTime", smithyprelude.Timestamp)
-
-	CollaborationIdNamespaceAssociation_updateTime = CollaborationIdNamespaceAssociation.AddMember("updateTime", smithyprelude.Timestamp)
-
-	CollaborationIdNamespaceAssociation_inputReferenceConfig = CollaborationIdNamespaceAssociation.AddMember("inputReferenceConfig", IdNamespaceAssociationInputReferenceConfig)
-
-	CollaborationIdNamespaceAssociation_inputReferenceProperties = CollaborationIdNamespaceAssociation.AddMember("inputReferenceProperties", IdNamespaceAssociationInputReferenceProperties)
-
-	CollaborationIdNamespaceAssociation_idMappingConfig = CollaborationIdNamespaceAssociation.AddMember("idMappingConfig", IdMappingConfig)
-
-	IdNamespaceAssociationInputReferencePropertiesSummary_idNamespaceType = IdNamespaceAssociationInputReferencePropertiesSummary.AddMember("idNamespaceType", IdNamespaceType)
-
-	CollaborationIdNamespaceAssociationSummary_arn = CollaborationIdNamespaceAssociationSummary.AddMember("arn", _IdNamespaceAssociationArn)
-
-	CollaborationIdNamespaceAssociationSummary_createTime = CollaborationIdNamespaceAssociationSummary.AddMember("createTime", smithyprelude.Timestamp)
-
-	CollaborationIdNamespaceAssociationSummary_id = CollaborationIdNamespaceAssociationSummary.AddMember("id", _IdNamespaceAssociationIdentifier)
-
-	CollaborationIdNamespaceAssociationSummary_updateTime = CollaborationIdNamespaceAssociationSummary.AddMember("updateTime", smithyprelude.Timestamp)
-
-	CollaborationIdNamespaceAssociationSummary_collaborationArn = CollaborationIdNamespaceAssociationSummary.AddMember("collaborationArn", _CollaborationArn)
-
-	CollaborationIdNamespaceAssociationSummary_collaborationId = CollaborationIdNamespaceAssociationSummary.AddMember("collaborationId", _UUID)
-
-	CollaborationIdNamespaceAssociationSummary_creatorAccountId = CollaborationIdNamespaceAssociationSummary.AddMember("creatorAccountId", _AccountId)
-
-	CollaborationIdNamespaceAssociationSummary_inputReferenceConfig = CollaborationIdNamespaceAssociationSummary.AddMember("inputReferenceConfig", IdNamespaceAssociationInputReferenceConfig)
-
-	CollaborationIdNamespaceAssociationSummary_name = CollaborationIdNamespaceAssociationSummary.AddMember("name", _GenericResourceName)
-
-	CollaborationIdNamespaceAssociationSummary_description = CollaborationIdNamespaceAssociationSummary.AddMember("description", _ResourceDescription)
-
-	CollaborationIdNamespaceAssociationSummary_inputReferenceProperties = CollaborationIdNamespaceAssociationSummary.AddMember("inputReferenceProperties", IdNamespaceAssociationInputReferencePropertiesSummary)
-
-	_CollaborationIdNamespaceAssociationSummaryList_member = _CollaborationIdNamespaceAssociationSummaryList.AddMember("member", CollaborationIdNamespaceAssociationSummary)
-
-	PrivacyBudgetType_DIFFERENTIAL_PRIVACY = PrivacyBudgetType.AddMember("DIFFERENTIAL_PRIVACY", smithyprelude.Unit)
-
-	PrivacyBudgetType_ACCESS_BUDGET = PrivacyBudgetType.AddMember("ACCESS_BUDGET", smithyprelude.Unit)
-
-	DifferentialPrivacyAggregationType_AVG = DifferentialPrivacyAggregationType.AddMember("AVG", smithyprelude.Unit)
-
-	DifferentialPrivacyAggregationType_COUNT = DifferentialPrivacyAggregationType.AddMember("COUNT", smithyprelude.Unit)
-
-	DifferentialPrivacyAggregationType_COUNT_DISTINCT = DifferentialPrivacyAggregationType.AddMember("COUNT_DISTINCT", smithyprelude.Unit)
-
-	DifferentialPrivacyAggregationType_SUM = DifferentialPrivacyAggregationType.AddMember("SUM", smithyprelude.Unit)
-
-	DifferentialPrivacyAggregationType_STDDEV = DifferentialPrivacyAggregationType.AddMember("STDDEV", smithyprelude.Unit)
-
-	DifferentialPrivacyPrivacyBudgetAggregation_type = DifferentialPrivacyPrivacyBudgetAggregation.AddMember("type", DifferentialPrivacyAggregationType)
-
-	DifferentialPrivacyPrivacyBudgetAggregation_maxCount = DifferentialPrivacyPrivacyBudgetAggregation.AddMember("maxCount", smithyprelude.Integer)
-
-	DifferentialPrivacyPrivacyBudgetAggregation_remainingCount = DifferentialPrivacyPrivacyBudgetAggregation.AddMember("remainingCount", smithyprelude.Integer)
-
-	_DifferentialPrivacyPrivacyBudgetAggregationList_member = _DifferentialPrivacyPrivacyBudgetAggregationList.AddMember("member", DifferentialPrivacyPrivacyBudgetAggregation)
-
-	DifferentialPrivacyPrivacyBudget_aggregations = DifferentialPrivacyPrivacyBudget.AddMember("aggregations", _DifferentialPrivacyPrivacyBudgetAggregationList)
-
-	DifferentialPrivacyPrivacyBudget_epsilon = DifferentialPrivacyPrivacyBudget.AddMember("epsilon", _Epsilon)
-
-	PrivacyBudget_differentialPrivacy = PrivacyBudget.AddMember("differentialPrivacy", DifferentialPrivacyPrivacyBudget)
-
-	PrivacyBudget_accessBudget = PrivacyBudget.AddMember("accessBudget", AccessBudget)
-
-	CollaborationPrivacyBudgetSummary_id = CollaborationPrivacyBudgetSummary.AddMember("id", _UUID)
-
-	CollaborationPrivacyBudgetSummary_privacyBudgetTemplateId = CollaborationPrivacyBudgetSummary.AddMember("privacyBudgetTemplateId", _PrivacyBudgetTemplateIdentifier)
-
-	CollaborationPrivacyBudgetSummary_privacyBudgetTemplateArn = CollaborationPrivacyBudgetSummary.AddMember("privacyBudgetTemplateArn", _PrivacyBudgetTemplateArn)
-
-	CollaborationPrivacyBudgetSummary_collaborationId = CollaborationPrivacyBudgetSummary.AddMember("collaborationId", _UUID)
-
-	CollaborationPrivacyBudgetSummary_collaborationArn = CollaborationPrivacyBudgetSummary.AddMember("collaborationArn", _CollaborationArn)
-
-	CollaborationPrivacyBudgetSummary_creatorAccountId = CollaborationPrivacyBudgetSummary.AddMember("creatorAccountId", _AccountId)
-
-	CollaborationPrivacyBudgetSummary_type = CollaborationPrivacyBudgetSummary.AddMember("type", PrivacyBudgetType)
-
-	CollaborationPrivacyBudgetSummary_createTime = CollaborationPrivacyBudgetSummary.AddMember("createTime", smithyprelude.Timestamp)
-
-	CollaborationPrivacyBudgetSummary_updateTime = CollaborationPrivacyBudgetSummary.AddMember("updateTime", smithyprelude.Timestamp)
-
-	CollaborationPrivacyBudgetSummary_budget = CollaborationPrivacyBudgetSummary.AddMember("budget", PrivacyBudget)
-
-	_CollaborationPrivacyBudgetSummaryList_member = _CollaborationPrivacyBudgetSummaryList.AddMember("member", CollaborationPrivacyBudgetSummary)
-
-	PrivacyBudgetTemplateAutoRefresh_CALENDAR_MONTH = PrivacyBudgetTemplateAutoRefresh.AddMember("CALENDAR_MONTH", smithyprelude.Unit)
-
-	PrivacyBudgetTemplateAutoRefresh_NONE = PrivacyBudgetTemplateAutoRefresh.AddMember("NONE", smithyprelude.Unit)
-
-	DifferentialPrivacyTemplateParametersOutput_epsilon = DifferentialPrivacyTemplateParametersOutput.AddMember("epsilon", _Epsilon)
-
-	DifferentialPrivacyTemplateParametersOutput_usersNoisePerQuery = DifferentialPrivacyTemplateParametersOutput.AddMember("usersNoisePerQuery", _UsersNoisePerQuery)
-
-	PrivacyBudgetTemplateParametersOutput_differentialPrivacy = PrivacyBudgetTemplateParametersOutput.AddMember("differentialPrivacy", DifferentialPrivacyTemplateParametersOutput)
-
-	PrivacyBudgetTemplateParametersOutput_accessBudget = PrivacyBudgetTemplateParametersOutput.AddMember("accessBudget", AccessBudgetsPrivacyTemplateParametersOutput)
-
-	CollaborationPrivacyBudgetTemplate_id = CollaborationPrivacyBudgetTemplate.AddMember("id", _PrivacyBudgetTemplateIdentifier)
-
-	CollaborationPrivacyBudgetTemplate_arn = CollaborationPrivacyBudgetTemplate.AddMember("arn", _PrivacyBudgetTemplateArn)
-
-	CollaborationPrivacyBudgetTemplate_collaborationId = CollaborationPrivacyBudgetTemplate.AddMember("collaborationId", _UUID)
-
-	CollaborationPrivacyBudgetTemplate_collaborationArn = CollaborationPrivacyBudgetTemplate.AddMember("collaborationArn", _CollaborationArn)
-
-	CollaborationPrivacyBudgetTemplate_creatorAccountId = CollaborationPrivacyBudgetTemplate.AddMember("creatorAccountId", _AccountId)
-
-	CollaborationPrivacyBudgetTemplate_createTime = CollaborationPrivacyBudgetTemplate.AddMember("createTime", smithyprelude.Timestamp)
-
-	CollaborationPrivacyBudgetTemplate_updateTime = CollaborationPrivacyBudgetTemplate.AddMember("updateTime", smithyprelude.Timestamp)
-
-	CollaborationPrivacyBudgetTemplate_privacyBudgetType = CollaborationPrivacyBudgetTemplate.AddMember("privacyBudgetType", PrivacyBudgetType)
-
-	CollaborationPrivacyBudgetTemplate_autoRefresh = CollaborationPrivacyBudgetTemplate.AddMember("autoRefresh", PrivacyBudgetTemplateAutoRefresh)
-
-	CollaborationPrivacyBudgetTemplate_parameters = CollaborationPrivacyBudgetTemplate.AddMember("parameters", PrivacyBudgetTemplateParametersOutput)
-
-	CollaborationPrivacyBudgetTemplateSummary_id = CollaborationPrivacyBudgetTemplateSummary.AddMember("id", _PrivacyBudgetTemplateIdentifier)
-
-	CollaborationPrivacyBudgetTemplateSummary_arn = CollaborationPrivacyBudgetTemplateSummary.AddMember("arn", _PrivacyBudgetTemplateArn)
-
-	CollaborationPrivacyBudgetTemplateSummary_collaborationId = CollaborationPrivacyBudgetTemplateSummary.AddMember("collaborationId", _UUID)
-
-	CollaborationPrivacyBudgetTemplateSummary_collaborationArn = CollaborationPrivacyBudgetTemplateSummary.AddMember("collaborationArn", _CollaborationArn)
-
-	CollaborationPrivacyBudgetTemplateSummary_creatorAccountId = CollaborationPrivacyBudgetTemplateSummary.AddMember("creatorAccountId", _AccountId)
-
-	CollaborationPrivacyBudgetTemplateSummary_privacyBudgetType = CollaborationPrivacyBudgetTemplateSummary.AddMember("privacyBudgetType", PrivacyBudgetType)
-
-	CollaborationPrivacyBudgetTemplateSummary_createTime = CollaborationPrivacyBudgetTemplateSummary.AddMember("createTime", smithyprelude.Timestamp)
-
-	CollaborationPrivacyBudgetTemplateSummary_updateTime = CollaborationPrivacyBudgetTemplateSummary.AddMember("updateTime", smithyprelude.Timestamp)
-
-	_CollaborationPrivacyBudgetTemplateSummaryList_member = _CollaborationPrivacyBudgetTemplateSummaryList.AddMember("member", CollaborationPrivacyBudgetTemplateSummary)
-
-	CollaborationSummary_id = CollaborationSummary.AddMember("id", _UUID)
-
-	CollaborationSummary_arn = CollaborationSummary.AddMember("arn", _CollaborationArn)
-
-	CollaborationSummary_name = CollaborationSummary.AddMember("name", _CollaborationName)
-
-	CollaborationSummary_creatorAccountId = CollaborationSummary.AddMember("creatorAccountId", _AccountId)
-
-	CollaborationSummary_creatorDisplayName = CollaborationSummary.AddMember("creatorDisplayName", _DisplayName)
-
-	CollaborationSummary_createTime = CollaborationSummary.AddMember("createTime", smithyprelude.Timestamp)
-
-	CollaborationSummary_updateTime = CollaborationSummary.AddMember("updateTime", smithyprelude.Timestamp)
-
-	CollaborationSummary_memberStatus = CollaborationSummary.AddMember("memberStatus", _MemberStatus)
-
-	CollaborationSummary_membershipId = CollaborationSummary.AddMember("membershipId", _UUID)
-
-	CollaborationSummary_membershipArn = CollaborationSummary.AddMember("membershipArn", _MembershipArn)
-
-	CollaborationSummary_analyticsEngine = CollaborationSummary.AddMember("analyticsEngine", AnalyticsEngine)
-
-	_CollaborationSummaryList_member = _CollaborationSummaryList.AddMember("member", CollaborationSummary)
-
-	Column_name = Column.AddMember("name", _ColumnName)
-
-	Column_type = Column.AddMember("type", _ColumnTypeString)
-
-	ColumnLineageEntry_column = ColumnLineageEntry.AddMember("column", _AnalysisRuleColumnName)
-
-	ColumnLineageEntry_sourceColumn = ColumnLineageEntry.AddMember("sourceColumn", _AnalysisRuleColumnName)
-
-	ColumnLineageEntry_sourceName = ColumnLineageEntry.AddMember("sourceName", _DisplayName)
-
-	ColumnLineageEntry_sourceId = ColumnLineageEntry.AddMember("sourceId", _UUID)
-
-	ColumnLineageEntry_sourceType = ColumnLineageEntry.AddMember("sourceType", BaseTableDependencyType)
-
-	ColumnLineageEntry_sourceAccountId = ColumnLineageEntry.AddMember("sourceAccountId", _AccountId)
-
-	_ColumnLineageList_member = _ColumnLineageList.AddMember("member", ColumnLineageEntry)
-
-	_ColumnList_member = _ColumnList.AddMember("member", Column)
-
-	WorkerComputeType_CR1X = WorkerComputeType.AddMember("CR1X", smithyprelude.Unit)
-
-	WorkerComputeType_CR4X = WorkerComputeType.AddMember("CR4X", smithyprelude.Unit)
-
-	WorkerComputeType_CR8X = WorkerComputeType.AddMember("CR8X", smithyprelude.Unit)
-
-	_SparkProperties_key = _SparkProperties.AddMember("key", _SparkPropertyKey)
-
-	_SparkProperties_value = _SparkProperties.AddMember("value", _SparkPropertyValue)
-
-	WorkerComputeConfigurationProperties_spark = WorkerComputeConfigurationProperties.AddMember("spark", _SparkProperties)
-
-	WorkerComputeConfiguration_type = WorkerComputeConfiguration.AddMember("type", WorkerComputeType)
-
-	WorkerComputeConfiguration_number = WorkerComputeConfiguration.AddMember("number", smithyprelude.Integer)
-
-	WorkerComputeConfiguration_properties = WorkerComputeConfiguration.AddMember("properties", WorkerComputeConfigurationProperties)
-
-	ComputeConfiguration_worker = ComputeConfiguration.AddMember("worker", WorkerComputeConfiguration)
-
-	_ReceiverAccountIds_member = _ReceiverAccountIds.AddMember("member", _AccountId)
-
-	DirectAnalysisConfigurationDetails_receiverAccountIds = DirectAnalysisConfigurationDetails.AddMember("receiverAccountIds", _ReceiverAccountIds)
-
-	ConfigurationDetails_directAnalysisConfigurationDetails = ConfigurationDetails.AddMember("directAnalysisConfigurationDetails", DirectAnalysisConfigurationDetails)
-
-	ConfiguredAudienceModelAssociation_id = ConfiguredAudienceModelAssociation.AddMember("id", _ConfiguredAudienceModelAssociationIdentifier)
-
-	ConfiguredAudienceModelAssociation_arn = ConfiguredAudienceModelAssociation.AddMember("arn", _ConfiguredAudienceModelAssociationArn)
-
-	ConfiguredAudienceModelAssociation_configuredAudienceModelArn = ConfiguredAudienceModelAssociation.AddMember("configuredAudienceModelArn", _ConfiguredAudienceModelArn)
-
-	ConfiguredAudienceModelAssociation_membershipId = ConfiguredAudienceModelAssociation.AddMember("membershipId", _UUID)
-
-	ConfiguredAudienceModelAssociation_membershipArn = ConfiguredAudienceModelAssociation.AddMember("membershipArn", _MembershipArn)
-
-	ConfiguredAudienceModelAssociation_collaborationId = ConfiguredAudienceModelAssociation.AddMember("collaborationId", _UUID)
-
-	ConfiguredAudienceModelAssociation_collaborationArn = ConfiguredAudienceModelAssociation.AddMember("collaborationArn", _CollaborationArn)
-
-	ConfiguredAudienceModelAssociation_name = ConfiguredAudienceModelAssociation.AddMember("name", _ConfiguredAudienceModelAssociationName)
-
-	ConfiguredAudienceModelAssociation_manageResourcePolicies = ConfiguredAudienceModelAssociation.AddMember("manageResourcePolicies", smithyprelude.Boolean)
-
-	ConfiguredAudienceModelAssociation_description = ConfiguredAudienceModelAssociation.AddMember("description", _ResourceDescription)
-
-	ConfiguredAudienceModelAssociation_createTime = ConfiguredAudienceModelAssociation.AddMember("createTime", smithyprelude.Timestamp)
-
-	ConfiguredAudienceModelAssociation_updateTime = ConfiguredAudienceModelAssociation.AddMember("updateTime", smithyprelude.Timestamp)
-
-	ConfiguredAudienceModelAssociationSummary_membershipId = ConfiguredAudienceModelAssociationSummary.AddMember("membershipId", _MembershipIdentifier)
-
-	ConfiguredAudienceModelAssociationSummary_membershipArn = ConfiguredAudienceModelAssociationSummary.AddMember("membershipArn", _MembershipArn)
-
-	ConfiguredAudienceModelAssociationSummary_collaborationArn = ConfiguredAudienceModelAssociationSummary.AddMember("collaborationArn", _CollaborationArn)
-
-	ConfiguredAudienceModelAssociationSummary_collaborationId = ConfiguredAudienceModelAssociationSummary.AddMember("collaborationId", _UUID)
-
-	ConfiguredAudienceModelAssociationSummary_createTime = ConfiguredAudienceModelAssociationSummary.AddMember("createTime", smithyprelude.Timestamp)
-
-	ConfiguredAudienceModelAssociationSummary_updateTime = ConfiguredAudienceModelAssociationSummary.AddMember("updateTime", smithyprelude.Timestamp)
-
-	ConfiguredAudienceModelAssociationSummary_id = ConfiguredAudienceModelAssociationSummary.AddMember("id", _UUID)
-
-	ConfiguredAudienceModelAssociationSummary_arn = ConfiguredAudienceModelAssociationSummary.AddMember("arn", _ConfiguredAudienceModelAssociationArn)
-
-	ConfiguredAudienceModelAssociationSummary_name = ConfiguredAudienceModelAssociationSummary.AddMember("name", _ConfiguredAudienceModelAssociationName)
-
-	ConfiguredAudienceModelAssociationSummary_configuredAudienceModelArn = ConfiguredAudienceModelAssociationSummary.AddMember("configuredAudienceModelArn", _ConfiguredAudienceModelArn)
-
-	ConfiguredAudienceModelAssociationSummary_description = ConfiguredAudienceModelAssociationSummary.AddMember("description", _ResourceDescription)
-
-	_ConfiguredAudienceModelAssociationSummaryList_member = _ConfiguredAudienceModelAssociationSummaryList.AddMember("member", ConfiguredAudienceModelAssociationSummary)
-
-	GlueTableReference_region = GlueTableReference.AddMember("region", CommercialRegion)
-
-	GlueTableReference_tableName = GlueTableReference.AddMember("tableName", _GlueTableName)
-
-	GlueTableReference_databaseName = GlueTableReference.AddMember("databaseName", _GlueDatabaseName)
-
-	SnowflakeTableSchemaV1_columnName = SnowflakeTableSchemaV1.AddMember("columnName", _ColumnName)
-
-	SnowflakeTableSchemaV1_columnType = SnowflakeTableSchemaV1.AddMember("columnType", _ColumnTypeString)
-
-	_SnowflakeTableSchemaList_member = _SnowflakeTableSchemaList.AddMember("member", SnowflakeTableSchemaV1)
-
-	SnowflakeTableSchema_v1 = SnowflakeTableSchema.AddMember("v1", _SnowflakeTableSchemaList)
-
-	SnowflakeTableReference_secretArn = SnowflakeTableReference.AddMember("secretArn", _SecretsManagerArn)
-
-	SnowflakeTableReference_accountIdentifier = SnowflakeTableReference.AddMember("accountIdentifier", _SnowflakeAccountIdentifier)
-
-	SnowflakeTableReference_databaseName = SnowflakeTableReference.AddMember("databaseName", _SnowflakeDatabaseName)
-
-	SnowflakeTableReference_tableName = SnowflakeTableReference.AddMember("tableName", _SnowflakeTableName)
-
-	SnowflakeTableReference_schemaName = SnowflakeTableReference.AddMember("schemaName", _SnowflakeSchemaName)
-
-	SnowflakeTableReference_tableSchema = SnowflakeTableReference.AddMember("tableSchema", SnowflakeTableSchema)
-
-	TableReference_glue = TableReference.AddMember("glue", GlueTableReference)
-
-	TableReference_snowflake = TableReference.AddMember("snowflake", SnowflakeTableReference)
-
-	TableReference_athena = TableReference.AddMember("athena", AthenaTableReference)
-
-	ConfiguredTableAnalysisRuleType_AGGREGATION = ConfiguredTableAnalysisRuleType.AddMember("AGGREGATION", smithyprelude.Unit)
-
-	ConfiguredTableAnalysisRuleType_LIST = ConfiguredTableAnalysisRuleType.AddMember("LIST", smithyprelude.Unit)
-
-	ConfiguredTableAnalysisRuleType_CUSTOM = ConfiguredTableAnalysisRuleType.AddMember("CUSTOM", smithyprelude.Unit)
-
-	_ConfiguredTableAnalysisRuleTypeList_member = _ConfiguredTableAnalysisRuleTypeList.AddMember("member", ConfiguredTableAnalysisRuleType)
-
-	SelectedAnalysisMethod_DIRECT_QUERY = SelectedAnalysisMethod.AddMember("DIRECT_QUERY", smithyprelude.Unit)
-
-	SelectedAnalysisMethod_DIRECT_JOB = SelectedAnalysisMethod.AddMember("DIRECT_JOB", smithyprelude.Unit)
-
-	_SelectedAnalysisMethods_member = _SelectedAnalysisMethods.AddMember("member", SelectedAnalysisMethod)
-
-	ConfiguredTable_id = ConfiguredTable.AddMember("id", _UUID)
-
-	ConfiguredTable_arn = ConfiguredTable.AddMember("arn", _ConfiguredTableArn)
-
-	ConfiguredTable_name = ConfiguredTable.AddMember("name", _DisplayName)
-
-	ConfiguredTable_description = ConfiguredTable.AddMember("description", _TableDescription)
-
-	ConfiguredTable_tableReference = ConfiguredTable.AddMember("tableReference", TableReference)
-
-	ConfiguredTable_createTime = ConfiguredTable.AddMember("createTime", smithyprelude.Timestamp)
-
-	ConfiguredTable_updateTime = ConfiguredTable.AddMember("updateTime", smithyprelude.Timestamp)
-
-	ConfiguredTable_analysisRuleTypes = ConfiguredTable.AddMember("analysisRuleTypes", _ConfiguredTableAnalysisRuleTypeList)
-
-	ConfiguredTable_analysisMethod = ConfiguredTable.AddMember("analysisMethod", AnalysisMethod)
-
-	ConfiguredTable_allowedColumns = ConfiguredTable.AddMember("allowedColumns", _AllowedColumnList)
-
-	ConfiguredTable_selectedAnalysisMethods = ConfiguredTable.AddMember("selectedAnalysisMethods", _SelectedAnalysisMethods)
-
-	ConfiguredTableAnalysisRulePolicyV1_list = ConfiguredTableAnalysisRulePolicyV1.AddMember("list", AnalysisRuleList)
-
-	ConfiguredTableAnalysisRulePolicyV1_aggregation = ConfiguredTableAnalysisRulePolicyV1.AddMember("aggregation", AnalysisRuleAggregation)
-
-	ConfiguredTableAnalysisRulePolicyV1_custom = ConfiguredTableAnalysisRulePolicyV1.AddMember("custom", AnalysisRuleCustom)
-
-	ConfiguredTableAnalysisRulePolicy_v1 = ConfiguredTableAnalysisRulePolicy.AddMember("v1", ConfiguredTableAnalysisRulePolicyV1)
-
-	ConfiguredTableAnalysisRule_configuredTableId = ConfiguredTableAnalysisRule.AddMember("configuredTableId", _UUID)
-
-	ConfiguredTableAnalysisRule_configuredTableArn = ConfiguredTableAnalysisRule.AddMember("configuredTableArn", _ConfiguredTableArn)
-
-	ConfiguredTableAnalysisRule_policy = ConfiguredTableAnalysisRule.AddMember("policy", ConfiguredTableAnalysisRulePolicy)
-
-	ConfiguredTableAnalysisRule_type = ConfiguredTableAnalysisRule.AddMember("type", ConfiguredTableAnalysisRuleType)
-
-	ConfiguredTableAnalysisRule_createTime = ConfiguredTableAnalysisRule.AddMember("createTime", smithyprelude.Timestamp)
-
-	ConfiguredTableAnalysisRule_updateTime = ConfiguredTableAnalysisRule.AddMember("updateTime", smithyprelude.Timestamp)
-
-	ConfiguredTableAssociationAnalysisRuleType_AGGREGATION = ConfiguredTableAssociationAnalysisRuleType.AddMember("AGGREGATION", smithyprelude.Unit)
-
-	ConfiguredTableAssociationAnalysisRuleType_LIST = ConfiguredTableAssociationAnalysisRuleType.AddMember("LIST", smithyprelude.Unit)
-
-	ConfiguredTableAssociationAnalysisRuleType_CUSTOM = ConfiguredTableAssociationAnalysisRuleType.AddMember("CUSTOM", smithyprelude.Unit)
-
-	_ConfiguredTableAssociationAnalysisRuleTypeList_member = _ConfiguredTableAssociationAnalysisRuleTypeList.AddMember("member", ConfiguredTableAssociationAnalysisRuleType)
-
-	ConfiguredTableAssociation_arn = ConfiguredTableAssociation.AddMember("arn", _ConfiguredTableAssociationArn)
-
-	ConfiguredTableAssociation_id = ConfiguredTableAssociation.AddMember("id", _UUID)
-
-	ConfiguredTableAssociation_configuredTableId = ConfiguredTableAssociation.AddMember("configuredTableId", _UUID)
-
-	ConfiguredTableAssociation_configuredTableArn = ConfiguredTableAssociation.AddMember("configuredTableArn", _ConfiguredTableArn)
-
-	ConfiguredTableAssociation_membershipId = ConfiguredTableAssociation.AddMember("membershipId", _UUID)
-
-	ConfiguredTableAssociation_membershipArn = ConfiguredTableAssociation.AddMember("membershipArn", _MembershipArn)
-
-	ConfiguredTableAssociation_roleArn = ConfiguredTableAssociation.AddMember("roleArn", _RoleArn)
-
-	ConfiguredTableAssociation_name = ConfiguredTableAssociation.AddMember("name", _TableAlias)
-
-	ConfiguredTableAssociation_description = ConfiguredTableAssociation.AddMember("description", _TableDescription)
-
-	ConfiguredTableAssociation_analysisRuleTypes = ConfiguredTableAssociation.AddMember("analysisRuleTypes", _ConfiguredTableAssociationAnalysisRuleTypeList)
-
-	ConfiguredTableAssociation_createTime = ConfiguredTableAssociation.AddMember("createTime", smithyprelude.Timestamp)
-
-	ConfiguredTableAssociation_updateTime = ConfiguredTableAssociation.AddMember("updateTime", smithyprelude.Timestamp)
-
-	ConfiguredTableAssociation_childResources = ConfiguredTableAssociation.AddMember("childResources", _ChildResourceList)
-
-	ConfiguredTableAssociationAnalysisRule_membershipIdentifier = ConfiguredTableAssociationAnalysisRule.AddMember("membershipIdentifier", _MembershipIdentifier)
-
-	ConfiguredTableAssociationAnalysisRule_configuredTableAssociationId = ConfiguredTableAssociationAnalysisRule.AddMember("configuredTableAssociationId", _ConfiguredTableAssociationIdentifier)
-
-	ConfiguredTableAssociationAnalysisRule_configuredTableAssociationArn = ConfiguredTableAssociationAnalysisRule.AddMember("configuredTableAssociationArn", _ConfiguredTableAssociationArn)
-
-	ConfiguredTableAssociationAnalysisRule_policy = ConfiguredTableAssociationAnalysisRule.AddMember("policy", ConfiguredTableAssociationAnalysisRulePolicy)
-
-	ConfiguredTableAssociationAnalysisRule_type = ConfiguredTableAssociationAnalysisRule.AddMember("type", ConfiguredTableAssociationAnalysisRuleType)
-
-	ConfiguredTableAssociationAnalysisRule_createTime = ConfiguredTableAssociationAnalysisRule.AddMember("createTime", smithyprelude.Timestamp)
-
-	ConfiguredTableAssociationAnalysisRule_updateTime = ConfiguredTableAssociationAnalysisRule.AddMember("updateTime", smithyprelude.Timestamp)
-
-	ConfiguredTableAssociationSchemaTypeProperties_configuredTableAssociationId = ConfiguredTableAssociationSchemaTypeProperties.AddMember("configuredTableAssociationId", _UUID)
-
-	ConfiguredTableAssociationSummary_configuredTableId = ConfiguredTableAssociationSummary.AddMember("configuredTableId", _UUID)
-
-	ConfiguredTableAssociationSummary_membershipId = ConfiguredTableAssociationSummary.AddMember("membershipId", _MembershipIdentifier)
-
-	ConfiguredTableAssociationSummary_membershipArn = ConfiguredTableAssociationSummary.AddMember("membershipArn", _MembershipArn)
-
-	ConfiguredTableAssociationSummary_name = ConfiguredTableAssociationSummary.AddMember("name", _TableAlias)
-
-	ConfiguredTableAssociationSummary_createTime = ConfiguredTableAssociationSummary.AddMember("createTime", smithyprelude.Timestamp)
-
-	ConfiguredTableAssociationSummary_updateTime = ConfiguredTableAssociationSummary.AddMember("updateTime", smithyprelude.Timestamp)
-
-	ConfiguredTableAssociationSummary_id = ConfiguredTableAssociationSummary.AddMember("id", _UUID)
-
-	ConfiguredTableAssociationSummary_arn = ConfiguredTableAssociationSummary.AddMember("arn", _ConfiguredTableAssociationArn)
-
-	ConfiguredTableAssociationSummary_analysisRuleTypes = ConfiguredTableAssociationSummary.AddMember("analysisRuleTypes", _ConfiguredTableAssociationAnalysisRuleTypeList)
-
-	_ConfiguredTableAssociationSummaryList_member = _ConfiguredTableAssociationSummaryList.AddMember("member", ConfiguredTableAssociationSummary)
-
-	ConfiguredTableSummary_id = ConfiguredTableSummary.AddMember("id", _ConfiguredTableIdentifier)
-
-	ConfiguredTableSummary_arn = ConfiguredTableSummary.AddMember("arn", _ConfiguredTableArn)
-
-	ConfiguredTableSummary_name = ConfiguredTableSummary.AddMember("name", _DisplayName)
-
-	ConfiguredTableSummary_createTime = ConfiguredTableSummary.AddMember("createTime", smithyprelude.Timestamp)
-
-	ConfiguredTableSummary_updateTime = ConfiguredTableSummary.AddMember("updateTime", smithyprelude.Timestamp)
-
-	ConfiguredTableSummary_analysisRuleTypes = ConfiguredTableSummary.AddMember("analysisRuleTypes", _ConfiguredTableAnalysisRuleTypeList)
-
-	ConfiguredTableSummary_analysisMethod = ConfiguredTableSummary.AddMember("analysisMethod", AnalysisMethod)
-
-	ConfiguredTableSummary_selectedAnalysisMethods = ConfiguredTableSummary.AddMember("selectedAnalysisMethods", _SelectedAnalysisMethods)
-
-	_ConfiguredTableSummaryList_member = _ConfiguredTableSummaryList.AddMember("member", ConfiguredTableSummary)
-
-	ConflictException_message = ConflictException.AddMember("message", smithyprelude.String)
-
-	ConflictException_resourceId = ConflictException.AddMember("resourceId", smithyprelude.String)
-
-	ConflictException_resourceType = ConflictException.AddMember("resourceType", _ResourceType)
-
-	ConflictException_reason = ConflictException.AddMember("reason", _ConflictExceptionReason)
-
-	IntermediateTableDependency_id = IntermediateTableDependency.AddMember("id", _UUID)
-
-	IntermediateTableDependency_name = IntermediateTableDependency.AddMember("name", _DisplayName)
-
-	IntermediateTableDependency_type = IntermediateTableDependency.AddMember("type", BaseTableDependencyType)
-
-	IntermediateTableDependency_parentType = IntermediateTableDependency.AddMember("parentType", BaseTableParentType)
-
-	IntermediateTableDependency_creatorAccountId = IntermediateTableDependency.AddMember("creatorAccountId", _AccountId)
-
-	_DependencyList_member = _DependencyList.AddMember("member", IntermediateTableDependency)
-
-	DifferentialPrivacySensitivityParameters_aggregationType = DifferentialPrivacySensitivityParameters.AddMember("aggregationType", DifferentialPrivacyAggregationType)
-
-	DifferentialPrivacySensitivityParameters_aggregationExpression = DifferentialPrivacySensitivityParameters.AddMember("aggregationExpression", _DifferentialPrivacyAggregationExpression)
-
-	DifferentialPrivacySensitivityParameters_userContributionLimit = DifferentialPrivacySensitivityParameters.AddMember("userContributionLimit", smithyprelude.Integer)
-
-	DifferentialPrivacySensitivityParameters_minColumnValue = DifferentialPrivacySensitivityParameters.AddMember("minColumnValue", smithyprelude.Float)
-
-	DifferentialPrivacySensitivityParameters_maxColumnValue = DifferentialPrivacySensitivityParameters.AddMember("maxColumnValue", smithyprelude.Float)
-
-	_DifferentialPrivacySensitivityParametersList_member = _DifferentialPrivacySensitivityParametersList.AddMember("member", DifferentialPrivacySensitivityParameters)
-
-	DifferentialPrivacyParameters_sensitivityParameters = DifferentialPrivacyParameters.AddMember("sensitivityParameters", _DifferentialPrivacySensitivityParametersList)
-
-	DifferentialPrivacyPreviewAggregation_type = DifferentialPrivacyPreviewAggregation.AddMember("type", DifferentialPrivacyAggregationType)
-
-	DifferentialPrivacyPreviewAggregation_maxCount = DifferentialPrivacyPreviewAggregation.AddMember("maxCount", smithyprelude.Integer)
-
-	_DifferentialPrivacyPreviewAggregationList_member = _DifferentialPrivacyPreviewAggregationList.AddMember("member", DifferentialPrivacyPreviewAggregation)
-
-	DifferentialPrivacyPreviewParametersInput_epsilon = DifferentialPrivacyPreviewParametersInput.AddMember("epsilon", _Epsilon)
-
-	DifferentialPrivacyPreviewParametersInput_usersNoisePerQuery = DifferentialPrivacyPreviewParametersInput.AddMember("usersNoisePerQuery", _UsersNoisePerQuery)
-
-	DifferentialPrivacyPrivacyImpact_aggregations = DifferentialPrivacyPrivacyImpact.AddMember("aggregations", _DifferentialPrivacyPreviewAggregationList)
-
-	DifferentialPrivacyTemplateParametersInput_epsilon = DifferentialPrivacyTemplateParametersInput.AddMember("epsilon", _Epsilon)
-
-	DifferentialPrivacyTemplateParametersInput_usersNoisePerQuery = DifferentialPrivacyTemplateParametersInput.AddMember("usersNoisePerQuery", _UsersNoisePerQuery)
-
-	DifferentialPrivacyTemplateUpdateParameters_epsilon = DifferentialPrivacyTemplateUpdateParameters.AddMember("epsilon", _Epsilon)
-
-	DifferentialPrivacyTemplateUpdateParameters_usersNoisePerQuery = DifferentialPrivacyTemplateUpdateParameters.AddMember("usersNoisePerQuery", _UsersNoisePerQuery)
-
-	IdMappingTableInputReferenceConfig_inputReferenceArn = IdMappingTableInputReferenceConfig.AddMember("inputReferenceArn", _IdMappingTableInputReferenceArn)
-
-	IdMappingTableInputReferenceConfig_manageResourcePolicies = IdMappingTableInputReferenceConfig.AddMember("manageResourcePolicies", smithyprelude.Boolean)
-
-	IdMappingTableInputSource_idNamespaceAssociationId = IdMappingTableInputSource.AddMember("idNamespaceAssociationId", smithyprelude.String)
-
-	IdMappingTableInputSource_type = IdMappingTableInputSource.AddMember("type", IdNamespaceType)
-
-	_IdMappingTableInputSourceList_member = _IdMappingTableInputSourceList.AddMember("member", IdMappingTableInputSource)
-
-	IdMappingTableInputReferenceProperties_idMappingTableInputSource = IdMappingTableInputReferenceProperties.AddMember("idMappingTableInputSource", _IdMappingTableInputSourceList)
-
-	IdMappingTable_id = IdMappingTable.AddMember("id", _UUID)
-
-	IdMappingTable_arn = IdMappingTable.AddMember("arn", _IdMappingTableArn)
-
-	IdMappingTable_inputReferenceConfig = IdMappingTable.AddMember("inputReferenceConfig", IdMappingTableInputReferenceConfig)
-
-	IdMappingTable_membershipId = IdMappingTable.AddMember("membershipId", _UUID)
-
-	IdMappingTable_membershipArn = IdMappingTable.AddMember("membershipArn", _MembershipArn)
-
-	IdMappingTable_collaborationId = IdMappingTable.AddMember("collaborationId", _UUID)
-
-	IdMappingTable_collaborationArn = IdMappingTable.AddMember("collaborationArn", _CollaborationArn)
-
-	IdMappingTable_description = IdMappingTable.AddMember("description", _ResourceDescription)
-
-	IdMappingTable_name = IdMappingTable.AddMember("name", _ResourceAlias)
-
-	IdMappingTable_createTime = IdMappingTable.AddMember("createTime", smithyprelude.Timestamp)
-
-	IdMappingTable_updateTime = IdMappingTable.AddMember("updateTime", smithyprelude.Timestamp)
-
-	IdMappingTable_inputReferenceProperties = IdMappingTable.AddMember("inputReferenceProperties", IdMappingTableInputReferenceProperties)
-
-	IdMappingTable_kmsKeyArn = IdMappingTable.AddMember("kmsKeyArn", _KMSKeyArn)
-
-	IdMappingTable_childResources = IdMappingTable.AddMember("childResources", _ChildResourceList)
-
-	IdMappingTableSchemaTypeProperties_idMappingTableInputSource = IdMappingTableSchemaTypeProperties.AddMember("idMappingTableInputSource", _IdMappingTableInputSourceList)
-
-	IdMappingTableSchemaTypeProperties_idMappingTableId = IdMappingTableSchemaTypeProperties.AddMember("idMappingTableId", _UUID)
-
-	IdMappingTableSummary_collaborationArn = IdMappingTableSummary.AddMember("collaborationArn", _CollaborationArn)
-
-	IdMappingTableSummary_collaborationId = IdMappingTableSummary.AddMember("collaborationId", _UUID)
-
-	IdMappingTableSummary_membershipId = IdMappingTableSummary.AddMember("membershipId", _MembershipIdentifier)
-
-	IdMappingTableSummary_membershipArn = IdMappingTableSummary.AddMember("membershipArn", _MembershipArn)
-
-	IdMappingTableSummary_createTime = IdMappingTableSummary.AddMember("createTime", smithyprelude.Timestamp)
-
-	IdMappingTableSummary_updateTime = IdMappingTableSummary.AddMember("updateTime", smithyprelude.Timestamp)
-
-	IdMappingTableSummary_id = IdMappingTableSummary.AddMember("id", _UUID)
-
-	IdMappingTableSummary_arn = IdMappingTableSummary.AddMember("arn", _IdMappingTableArn)
-
-	IdMappingTableSummary_description = IdMappingTableSummary.AddMember("description", _ResourceDescription)
-
-	IdMappingTableSummary_inputReferenceConfig = IdMappingTableSummary.AddMember("inputReferenceConfig", IdMappingTableInputReferenceConfig)
-
-	IdMappingTableSummary_name = IdMappingTableSummary.AddMember("name", _ResourceAlias)
-
-	_IdMappingTableSummaryList_member = _IdMappingTableSummaryList.AddMember("member", IdMappingTableSummary)
-
-	IdNamespaceAssociation_id = IdNamespaceAssociation.AddMember("id", _IdNamespaceAssociationIdentifier)
-
-	IdNamespaceAssociation_arn = IdNamespaceAssociation.AddMember("arn", _IdNamespaceAssociationArn)
-
-	IdNamespaceAssociation_membershipId = IdNamespaceAssociation.AddMember("membershipId", _UUID)
-
-	IdNamespaceAssociation_membershipArn = IdNamespaceAssociation.AddMember("membershipArn", _MembershipArn)
-
-	IdNamespaceAssociation_collaborationId = IdNamespaceAssociation.AddMember("collaborationId", _UUID)
-
-	IdNamespaceAssociation_collaborationArn = IdNamespaceAssociation.AddMember("collaborationArn", _CollaborationArn)
-
-	IdNamespaceAssociation_name = IdNamespaceAssociation.AddMember("name", _GenericResourceName)
-
-	IdNamespaceAssociation_description = IdNamespaceAssociation.AddMember("description", _ResourceDescription)
-
-	IdNamespaceAssociation_createTime = IdNamespaceAssociation.AddMember("createTime", smithyprelude.Timestamp)
-
-	IdNamespaceAssociation_updateTime = IdNamespaceAssociation.AddMember("updateTime", smithyprelude.Timestamp)
-
-	IdNamespaceAssociation_inputReferenceConfig = IdNamespaceAssociation.AddMember("inputReferenceConfig", IdNamespaceAssociationInputReferenceConfig)
-
-	IdNamespaceAssociation_inputReferenceProperties = IdNamespaceAssociation.AddMember("inputReferenceProperties", IdNamespaceAssociationInputReferenceProperties)
-
-	IdNamespaceAssociation_idMappingConfig = IdNamespaceAssociation.AddMember("idMappingConfig", IdMappingConfig)
-
-	IdNamespaceAssociationSummary_membershipId = IdNamespaceAssociationSummary.AddMember("membershipId", _MembershipIdentifier)
-
-	IdNamespaceAssociationSummary_membershipArn = IdNamespaceAssociationSummary.AddMember("membershipArn", _MembershipArn)
-
-	IdNamespaceAssociationSummary_collaborationArn = IdNamespaceAssociationSummary.AddMember("collaborationArn", _CollaborationArn)
-
-	IdNamespaceAssociationSummary_collaborationId = IdNamespaceAssociationSummary.AddMember("collaborationId", _UUID)
-
-	IdNamespaceAssociationSummary_createTime = IdNamespaceAssociationSummary.AddMember("createTime", smithyprelude.Timestamp)
-
-	IdNamespaceAssociationSummary_updateTime = IdNamespaceAssociationSummary.AddMember("updateTime", smithyprelude.Timestamp)
-
-	IdNamespaceAssociationSummary_id = IdNamespaceAssociationSummary.AddMember("id", _UUID)
-
-	IdNamespaceAssociationSummary_arn = IdNamespaceAssociationSummary.AddMember("arn", _IdNamespaceAssociationArn)
-
-	IdNamespaceAssociationSummary_inputReferenceConfig = IdNamespaceAssociationSummary.AddMember("inputReferenceConfig", IdNamespaceAssociationInputReferenceConfig)
-
-	IdNamespaceAssociationSummary_name = IdNamespaceAssociationSummary.AddMember("name", _GenericResourceName)
-
-	IdNamespaceAssociationSummary_description = IdNamespaceAssociationSummary.AddMember("description", _ResourceDescription)
-
-	IdNamespaceAssociationSummary_inputReferenceProperties = IdNamespaceAssociationSummary.AddMember("inputReferenceProperties", IdNamespaceAssociationInputReferencePropertiesSummary)
-
-	_IdNamespaceAssociationSummaryList_member = _IdNamespaceAssociationSummaryList.AddMember("member", IdNamespaceAssociationSummary)
-
-	InheritedAdditionalAnalysesSource_name = InheritedAdditionalAnalysesSource.AddMember("name", _DisplayName)
-
-	InheritedAdditionalAnalysesSource_id = InheritedAdditionalAnalysesSource.AddMember("id", _UUID)
-
-	InheritedAdditionalAnalysesSource_type = InheritedAdditionalAnalysesSource.AddMember("type", BaseTableDependencyType)
-
-	InheritedAdditionalAnalysesSource_value = InheritedAdditionalAnalysesSource.AddMember("value", AdditionalAnalyses)
-
-	InheritedAdditionalAnalysesSource_sourceAccountId = InheritedAdditionalAnalysesSource.AddMember("sourceAccountId", _AccountId)
-
-	_InheritedAdditionalAnalysesSourceList_member = _InheritedAdditionalAnalysesSourceList.AddMember("member", InheritedAdditionalAnalysesSource)
-
-	InheritedAdditionalAnalyses_value = InheritedAdditionalAnalyses.AddMember("value", AdditionalAnalyses)
-
-	InheritedAdditionalAnalyses_sources = InheritedAdditionalAnalyses.AddMember("sources", _InheritedAdditionalAnalysesSourceList)
-
-	InheritedAllowedAdditionalAnalysesSource_name = InheritedAllowedAdditionalAnalysesSource.AddMember("name", _DisplayName)
-
-	InheritedAllowedAdditionalAnalysesSource_id = InheritedAllowedAdditionalAnalysesSource.AddMember("id", _UUID)
-
-	InheritedAllowedAdditionalAnalysesSource_type = InheritedAllowedAdditionalAnalysesSource.AddMember("type", BaseTableDependencyType)
-
-	InheritedAllowedAdditionalAnalysesSource_value = InheritedAllowedAdditionalAnalysesSource.AddMember("value", _AllowedAdditionalAnalyses)
-
-	InheritedAllowedAdditionalAnalysesSource_sourceAccountId = InheritedAllowedAdditionalAnalysesSource.AddMember("sourceAccountId", _AccountId)
-
-	_InheritedAllowedAdditionalAnalysesSourceList_member = _InheritedAllowedAdditionalAnalysesSourceList.AddMember("member", InheritedAllowedAdditionalAnalysesSource)
-
-	InheritedAllowedAdditionalAnalyses_value = InheritedAllowedAdditionalAnalyses.AddMember("value", _AllowedAdditionalAnalyses)
-
-	InheritedAllowedAdditionalAnalyses_sources = InheritedAllowedAdditionalAnalyses.AddMember("sources", _InheritedAllowedAdditionalAnalysesSourceList)
-
-	InheritedAllowedResultReceiversSource_name = InheritedAllowedResultReceiversSource.AddMember("name", _DisplayName)
-
-	InheritedAllowedResultReceiversSource_id = InheritedAllowedResultReceiversSource.AddMember("id", _UUID)
-
-	InheritedAllowedResultReceiversSource_type = InheritedAllowedResultReceiversSource.AddMember("type", BaseTableDependencyType)
-
-	InheritedAllowedResultReceiversSource_value = InheritedAllowedResultReceiversSource.AddMember("value", _AccountIdList)
-
-	InheritedAllowedResultReceiversSource_sourceAccountId = InheritedAllowedResultReceiversSource.AddMember("sourceAccountId", _AccountId)
-
-	_InheritedAllowedResultReceiversSourceList_member = _InheritedAllowedResultReceiversSourceList.AddMember("member", InheritedAllowedResultReceiversSource)
-
-	InheritedAllowedResultReceivers_value = InheritedAllowedResultReceivers.AddMember("value", _AccountIdList)
-
-	InheritedAllowedResultReceivers_sources = InheritedAllowedResultReceivers.AddMember("sources", _InheritedAllowedResultReceiversSourceList)
-
-	InheritedDisallowedOutputColumns_value = InheritedDisallowedOutputColumns.AddMember("value", _AnalysisRuleColumnNameList)
-
-	InheritedDisallowedOutputColumns_columnLineage = InheritedDisallowedOutputColumns.AddMember("columnLineage", _ColumnLineageList)
-
-	IntermediateTableStatus_CREATED = IntermediateTableStatus.AddMember("CREATED", smithyprelude.Unit)
-
-	IntermediateTableStatus_POPULATE_STARTED = IntermediateTableStatus.AddMember("POPULATE_STARTED", smithyprelude.Unit)
-
-	IntermediateTableStatus_POPULATE_SUCCESS = IntermediateTableStatus.AddMember("POPULATE_SUCCESS", smithyprelude.Unit)
-
-	IntermediateTableStatus_POPULATE_FAILED = IntermediateTableStatus.AddMember("POPULATE_FAILED", smithyprelude.Unit)
-
-	IntermediateTableStatus_DISALLOWED_BY_DATA_PROVIDER = IntermediateTableStatus.AddMember("DISALLOWED_BY_DATA_PROVIDER", smithyprelude.Unit)
-
-	IntermediateTableStatus_BASE_TABLE_REMOVED = IntermediateTableStatus.AddMember("BASE_TABLE_REMOVED", smithyprelude.Unit)
-
-	IntermediateTableStatus_RETENTION_PERIOD_EXPIRED = IntermediateTableStatus.AddMember("RETENTION_PERIOD_EXPIRED", smithyprelude.Unit)
-
-	PopulationAnalysisSqlParameters_queryString = PopulationAnalysisSqlParameters.AddMember("queryString", smithyprelude.String)
-
-	PopulationAnalysisSqlParameters_analysisTemplateArn = PopulationAnalysisSqlParameters.AddMember("analysisTemplateArn", _AnalysisTemplateArn)
-
-	PopulationAnalysisConfiguration_sqlParameters = PopulationAnalysisConfiguration.AddMember("sqlParameters", PopulationAnalysisSqlParameters)
-
-	PopulateIntermediateTableAnalysisType_QUERY = PopulateIntermediateTableAnalysisType.AddMember("QUERY", smithyprelude.Unit)
-
-	_ParameterMap_key = _ParameterMap.AddMember("key", _ParameterName)
-
-	_ParameterMap_value = _ParameterMap.AddMember("value", _ParameterValue)
-
-	IntermediateTableInheritedConstraints_additionalAnalyses = IntermediateTableInheritedConstraints.AddMember("additionalAnalyses", InheritedAdditionalAnalyses)
-
-	IntermediateTableInheritedConstraints_allowedAdditionalAnalyses = IntermediateTableInheritedConstraints.AddMember("allowedAdditionalAnalyses", InheritedAllowedAdditionalAnalyses)
-
-	IntermediateTableInheritedConstraints_allowedResultReceivers = IntermediateTableInheritedConstraints.AddMember("allowedResultReceivers", InheritedAllowedResultReceivers)
-
-	IntermediateTableInheritedConstraints_disallowedOutputColumns = IntermediateTableInheritedConstraints.AddMember("disallowedOutputColumns", InheritedDisallowedOutputColumns)
-
-	IntermediateTableActiveVersion_versionId = IntermediateTableActiveVersion.AddMember("versionId", _UUID)
-
-	IntermediateTableActiveVersion_analysisId = IntermediateTableActiveVersion.AddMember("analysisId", _AnalysisIdentifier)
-
-	IntermediateTableActiveVersion_analysisType = IntermediateTableActiveVersion.AddMember("analysisType", PopulateIntermediateTableAnalysisType)
-
-	IntermediateTableActiveVersion_kmsKeyArn = IntermediateTableActiveVersion.AddMember("kmsKeyArn", _KMSKeyArn)
-
-	IntermediateTableActiveVersion_parameters = IntermediateTableActiveVersion.AddMember("parameters", _ParameterMap)
-
-	IntermediateTableActiveVersion_inheritedConstraints = IntermediateTableActiveVersion.AddMember("inheritedConstraints", IntermediateTableInheritedConstraints)
-
-	IntermediateTableActiveVersion_expirationTime = IntermediateTableActiveVersion.AddMember("expirationTime", smithyprelude.Timestamp)
-
-	IntermediateTableAnalysisRuleType_CUSTOM = IntermediateTableAnalysisRuleType.AddMember("CUSTOM", smithyprelude.Unit)
-
-	_IntermediateTableAnalysisRuleTypeList_member = _IntermediateTableAnalysisRuleTypeList.AddMember("member", IntermediateTableAnalysisRuleType)
-
-	IntermediateTableSchema_columns = IntermediateTableSchema.AddMember("columns", _ColumnList)
-
-	IntermediateTable_id = IntermediateTable.AddMember("id", _UUID)
-
-	IntermediateTable_arn = IntermediateTable.AddMember("arn", _IntermediateTableArn)
-
-	IntermediateTable_name = IntermediateTable.AddMember("name", _DisplayName)
-
-	IntermediateTable_description = IntermediateTable.AddMember("description", _ResourceDescription)
-
-	IntermediateTable_membershipArn = IntermediateTable.AddMember("membershipArn", _MembershipArn)
-
-	IntermediateTable_membershipId = IntermediateTable.AddMember("membershipId", _UUID)
-
-	IntermediateTable_collaborationArn = IntermediateTable.AddMember("collaborationArn", _CollaborationArn)
-
-	IntermediateTable_collaborationId = IntermediateTable.AddMember("collaborationId", _UUID)
-
-	IntermediateTable_childResources = IntermediateTable.AddMember("childResources", _ChildResourceList)
-
-	IntermediateTable_createTime = IntermediateTable.AddMember("createTime", smithyprelude.Timestamp)
-
-	IntermediateTable_updateTime = IntermediateTable.AddMember("updateTime", smithyprelude.Timestamp)
-
-	IntermediateTable_status = IntermediateTable.AddMember("status", IntermediateTableStatus)
-
-	IntermediateTable_statusReason = IntermediateTable.AddMember("statusReason", smithyprelude.String)
-
-	IntermediateTable_kmsKeyArn = IntermediateTable.AddMember("kmsKeyArn", _KMSKeyArn)
-
-	IntermediateTable_populationAnalysisConfiguration = IntermediateTable.AddMember("populationAnalysisConfiguration", PopulationAnalysisConfiguration)
-
-	IntermediateTable_retentionInDays = IntermediateTable.AddMember("retentionInDays", smithyprelude.Integer)
-
-	IntermediateTable_tableDependencies = IntermediateTable.AddMember("tableDependencies", _DependencyList)
-
-	IntermediateTable_intermediateTableVersion = IntermediateTable.AddMember("intermediateTableVersion", IntermediateTableActiveVersion)
-
-	IntermediateTable_analysisRuleTypes = IntermediateTable.AddMember("analysisRuleTypes", _IntermediateTableAnalysisRuleTypeList)
-
-	IntermediateTable_schema = IntermediateTable.AddMember("schema", IntermediateTableSchema)
-
-	IntermediateTableAnalysisRuleCustom_allowedAnalyses = IntermediateTableAnalysisRuleCustom.AddMember("allowedAnalyses", _AllowedAnalysesList)
-
-	IntermediateTableAnalysisRuleCustom_additionalAnalyses = IntermediateTableAnalysisRuleCustom.AddMember("additionalAnalyses", AdditionalAnalyses)
-
-	IntermediateTableAnalysisRuleCustom_allowedAdditionalAnalyses = IntermediateTableAnalysisRuleCustom.AddMember("allowedAdditionalAnalyses", _AllowedAdditionalAnalyses)
-
-	IntermediateTableAnalysisRuleCustom_allowedAnalysisProviders = IntermediateTableAnalysisRuleCustom.AddMember("allowedAnalysisProviders", _AllowedAnalysisProviderList)
-
-	IntermediateTableAnalysisRuleCustom_allowedResultReceivers = IntermediateTableAnalysisRuleCustom.AddMember("allowedResultReceivers", _AllowedResultReceivers)
-
-	IntermediateTableAnalysisRuleCustom_differentialPrivacy = IntermediateTableAnalysisRuleCustom.AddMember("differentialPrivacy", DifferentialPrivacyConfiguration)
-
-	IntermediateTableAnalysisRuleCustom_disallowedOutputColumns = IntermediateTableAnalysisRuleCustom.AddMember("disallowedOutputColumns", _AnalysisRuleColumnList)
-
-	IntermediateTableAnalysisRuleCustom_aggregationThresholds = IntermediateTableAnalysisRuleCustom.AddMember("aggregationThresholds", _AggregationThresholdList)
-
-	IntermediateTableAnalysisRuleCustom_comparisonControls = IntermediateTableAnalysisRuleCustom.AddMember("comparisonControls", ComparisonControls)
-
-	IntermediateTableAnalysisRulePolicyV1_custom = IntermediateTableAnalysisRulePolicyV1.AddMember("custom", IntermediateTableAnalysisRuleCustom)
-
-	IntermediateTableAnalysisRulePolicy_v1 = IntermediateTableAnalysisRulePolicy.AddMember("v1", IntermediateTableAnalysisRulePolicyV1)
-
-	IntermediateTableAnalysisRule_intermediateTableIdentifier = IntermediateTableAnalysisRule.AddMember("intermediateTableIdentifier", _UUID)
-
-	IntermediateTableAnalysisRule_intermediateTableArn = IntermediateTableAnalysisRule.AddMember("intermediateTableArn", _IntermediateTableArn)
-
-	IntermediateTableAnalysisRule_analysisRulePolicy = IntermediateTableAnalysisRule.AddMember("analysisRulePolicy", IntermediateTableAnalysisRulePolicy)
-
-	IntermediateTableAnalysisRule_analysisRuleType = IntermediateTableAnalysisRule.AddMember("analysisRuleType", IntermediateTableAnalysisRuleType)
-
-	IntermediateTableAnalysisRule_createTime = IntermediateTableAnalysisRule.AddMember("createTime", smithyprelude.Timestamp)
-
-	IntermediateTableAnalysisRule_updateTime = IntermediateTableAnalysisRule.AddMember("updateTime", smithyprelude.Timestamp)
-
-	IntermediateTableColumn_name = IntermediateTableColumn.AddMember("name", _ColumnName)
-
-	IntermediateTableColumn_type = IntermediateTableColumn.AddMember("type", _IntermediateTableColumnTypeString)
-
-	_IntermediateTableColumnList_member = _IntermediateTableColumnList.AddMember("member", IntermediateTableColumn)
-
-	IntermediateTableComputeConfiguration_queryComputeConfiguration = IntermediateTableComputeConfiguration.AddMember("queryComputeConfiguration", WorkerComputeConfiguration)
-
-	IntermediateTableOutputConfiguration_id = IntermediateTableOutputConfiguration.AddMember("id", _UUID)
-
-	IntermediateTableOutputConfiguration_arn = IntermediateTableOutputConfiguration.AddMember("arn", _IntermediateTableArn)
-
-	IntermediateTableOutputConfiguration_name = IntermediateTableOutputConfiguration.AddMember("name", _DisplayName)
-
-	IntermediateTableSchemaTypeProperties_intermediateTableId = IntermediateTableSchemaTypeProperties.AddMember("intermediateTableId", _UUID)
-
-	IntermediateTableSummary_id = IntermediateTableSummary.AddMember("id", _UUID)
-
-	IntermediateTableSummary_arn = IntermediateTableSummary.AddMember("arn", _IntermediateTableArn)
-
-	IntermediateTableSummary_name = IntermediateTableSummary.AddMember("name", _DisplayName)
-
-	IntermediateTableSummary_description = IntermediateTableSummary.AddMember("description", _ResourceDescription)
-
-	IntermediateTableSummary_membershipArn = IntermediateTableSummary.AddMember("membershipArn", _MembershipArn)
-
-	IntermediateTableSummary_membershipId = IntermediateTableSummary.AddMember("membershipId", _UUID)
-
-	IntermediateTableSummary_collaborationArn = IntermediateTableSummary.AddMember("collaborationArn", _CollaborationArn)
-
-	IntermediateTableSummary_collaborationId = IntermediateTableSummary.AddMember("collaborationId", _UUID)
-
-	IntermediateTableSummary_createTime = IntermediateTableSummary.AddMember("createTime", smithyprelude.Timestamp)
-
-	IntermediateTableSummary_updateTime = IntermediateTableSummary.AddMember("updateTime", smithyprelude.Timestamp)
-
-	IntermediateTableSummary_status = IntermediateTableSummary.AddMember("status", IntermediateTableStatus)
-
-	IntermediateTableSummary_retentionInDays = IntermediateTableSummary.AddMember("retentionInDays", smithyprelude.Integer)
-
-	IntermediateTableSummary_analysisRuleTypes = IntermediateTableSummary.AddMember("analysisRuleTypes", _IntermediateTableAnalysisRuleTypeList)
-
-	_IntermediateTableSummaryList_member = _IntermediateTableSummaryList.AddMember("member", IntermediateTableSummary)
-
-	IntermediateTableVersionStatus_POPULATE_STARTED = IntermediateTableVersionStatus.AddMember("POPULATE_STARTED", smithyprelude.Unit)
-
-	IntermediateTableVersionStatus_POPULATE_SUCCESS = IntermediateTableVersionStatus.AddMember("POPULATE_SUCCESS", smithyprelude.Unit)
-
-	IntermediateTableVersionStatus_POPULATE_FAILED = IntermediateTableVersionStatus.AddMember("POPULATE_FAILED", smithyprelude.Unit)
-
-	IntermediateTableVersionStatus_RETENTION_PERIOD_EXPIRED = IntermediateTableVersionStatus.AddMember("RETENTION_PERIOD_EXPIRED", smithyprelude.Unit)
-
-	IntermediateTableVersionSummary_versionId = IntermediateTableVersionSummary.AddMember("versionId", _UUID)
-
-	IntermediateTableVersionSummary_tableId = IntermediateTableVersionSummary.AddMember("tableId", _IntermediateTableIdentifier)
-
-	IntermediateTableVersionSummary_createTime = IntermediateTableVersionSummary.AddMember("createTime", smithyprelude.Timestamp)
-
-	IntermediateTableVersionSummary_analysisId = IntermediateTableVersionSummary.AddMember("analysisId", _AnalysisIdentifier)
-
-	IntermediateTableVersionSummary_status = IntermediateTableVersionSummary.AddMember("status", IntermediateTableVersionStatus)
-
-	IntermediateTableVersionSummary_analysisType = IntermediateTableVersionSummary.AddMember("analysisType", PopulateIntermediateTableAnalysisType)
-
-	IntermediateTableVersionSummary_kmsKeyArn = IntermediateTableVersionSummary.AddMember("kmsKeyArn", _KMSKeyArn)
-
-	IntermediateTableVersionSummary_expirationTime = IntermediateTableVersionSummary.AddMember("expirationTime", smithyprelude.Timestamp)
-
-	_IntermediateTableVersionSummaryList_member = _IntermediateTableVersionSummaryList.AddMember("member", IntermediateTableVersionSummary)
-
-	InternalServerException_message = InternalServerException.AddMember("message", smithyprelude.String)
-
-	_JobParameterMap_key = _JobParameterMap.AddMember("key", _JobParameterName)
-
-	_JobParameterMap_value = _JobParameterMap.AddMember("value", _JobParameterValue)
-
-	JobType_BATCH = JobType.AddMember("BATCH", smithyprelude.Unit)
-
-	JobType_INCREMENTAL = JobType.AddMember("INCREMENTAL", smithyprelude.Unit)
-
-	JobType_DELETE_ONLY = JobType.AddMember("DELETE_ONLY", smithyprelude.Unit)
-
-	MemberSpecification_accountId = MemberSpecification.AddMember("accountId", _AccountId)
-
-	MemberSpecification_memberAbilities = MemberSpecification.AddMember("memberAbilities", _MemberAbilities)
-
-	MemberSpecification_mlMemberAbilities = MemberSpecification.AddMember("mlMemberAbilities", MLMemberAbilities)
-
-	MemberSpecification_displayName = MemberSpecification.AddMember("displayName", _DisplayName)
-
-	MemberSpecification_paymentConfiguration = MemberSpecification.AddMember("paymentConfiguration", PaymentConfiguration)
-
-	_MemberList_member = _MemberList.AddMember("member", MemberSpecification)
-
-	MembershipQueryLogStatus_ENABLED = MembershipQueryLogStatus.AddMember("ENABLED", smithyprelude.Unit)
-
-	MembershipQueryLogStatus_DISABLED = MembershipQueryLogStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	MembershipJobLogStatus_ENABLED = MembershipJobLogStatus.AddMember("ENABLED", smithyprelude.Unit)
-
-	MembershipJobLogStatus_DISABLED = MembershipJobLogStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	ResultFormat_CSV = ResultFormat.AddMember("CSV", smithyprelude.Unit)
-
-	ResultFormat_PARQUET = ResultFormat.AddMember("PARQUET", smithyprelude.Unit)
-
-	ProtectedQueryS3OutputConfiguration_resultFormat = ProtectedQueryS3OutputConfiguration.AddMember("resultFormat", ResultFormat)
-
-	ProtectedQueryS3OutputConfiguration_bucket = ProtectedQueryS3OutputConfiguration.AddMember("bucket", smithyprelude.String)
-
-	ProtectedQueryS3OutputConfiguration_keyPrefix = ProtectedQueryS3OutputConfiguration.AddMember("keyPrefix", _KeyPrefix)
-
-	ProtectedQueryS3OutputConfiguration_singleFileOutput = ProtectedQueryS3OutputConfiguration.AddMember("singleFileOutput", smithyprelude.Boolean)
-
-	MembershipProtectedQueryOutputConfiguration_s3 = MembershipProtectedQueryOutputConfiguration.AddMember("s3", ProtectedQueryS3OutputConfiguration)
-
-	MembershipProtectedQueryResultConfiguration_outputConfiguration = MembershipProtectedQueryResultConfiguration.AddMember("outputConfiguration", MembershipProtectedQueryOutputConfiguration)
-
-	MembershipProtectedQueryResultConfiguration_roleArn = MembershipProtectedQueryResultConfiguration.AddMember("roleArn", _RoleArn)
-
-	ProtectedJobS3OutputConfigurationInput_bucket = ProtectedJobS3OutputConfigurationInput.AddMember("bucket", smithyprelude.String)
-
-	ProtectedJobS3OutputConfigurationInput_keyPrefix = ProtectedJobS3OutputConfigurationInput.AddMember("keyPrefix", _KeyPrefix)
-
-	MembershipProtectedJobOutputConfiguration_s3 = MembershipProtectedJobOutputConfiguration.AddMember("s3", ProtectedJobS3OutputConfigurationInput)
-
-	MembershipProtectedJobResultConfiguration_outputConfiguration = MembershipProtectedJobResultConfiguration.AddMember("outputConfiguration", MembershipProtectedJobOutputConfiguration)
-
-	MembershipProtectedJobResultConfiguration_roleArn = MembershipProtectedJobResultConfiguration.AddMember("roleArn", _RoleArn)
-
-	MembershipQueryComputePaymentConfig_isResponsible = MembershipQueryComputePaymentConfig.AddMember("isResponsible", smithyprelude.Boolean)
-
-	MembershipModelTrainingPaymentConfig_isResponsible = MembershipModelTrainingPaymentConfig.AddMember("isResponsible", smithyprelude.Boolean)
-
-	MembershipModelInferencePaymentConfig_isResponsible = MembershipModelInferencePaymentConfig.AddMember("isResponsible", smithyprelude.Boolean)
-
-	MembershipSyntheticDataGenerationPaymentConfig_isResponsible = MembershipSyntheticDataGenerationPaymentConfig.AddMember("isResponsible", smithyprelude.Boolean)
-
-	MembershipMLPaymentConfig_modelTraining = MembershipMLPaymentConfig.AddMember("modelTraining", MembershipModelTrainingPaymentConfig)
-
-	MembershipMLPaymentConfig_modelInference = MembershipMLPaymentConfig.AddMember("modelInference", MembershipModelInferencePaymentConfig)
-
-	MembershipMLPaymentConfig_syntheticDataGeneration = MembershipMLPaymentConfig.AddMember("syntheticDataGeneration", MembershipSyntheticDataGenerationPaymentConfig)
-
-	MembershipJobComputePaymentConfig_isResponsible = MembershipJobComputePaymentConfig.AddMember("isResponsible", smithyprelude.Boolean)
-
-	MembershipPaymentConfiguration_queryCompute = MembershipPaymentConfiguration.AddMember("queryCompute", MembershipQueryComputePaymentConfig)
-
-	MembershipPaymentConfiguration_machineLearning = MembershipPaymentConfiguration.AddMember("machineLearning", MembershipMLPaymentConfig)
-
-	MembershipPaymentConfiguration_jobCompute = MembershipPaymentConfiguration.AddMember("jobCompute", MembershipJobComputePaymentConfig)
-
-	Membership_id = Membership.AddMember("id", _UUID)
-
-	Membership_arn = Membership.AddMember("arn", _MembershipArn)
-
-	Membership_collaborationArn = Membership.AddMember("collaborationArn", _CollaborationArn)
-
-	Membership_collaborationId = Membership.AddMember("collaborationId", _UUID)
-
-	Membership_collaborationCreatorAccountId = Membership.AddMember("collaborationCreatorAccountId", _AccountId)
-
-	Membership_collaborationCreatorDisplayName = Membership.AddMember("collaborationCreatorDisplayName", _DisplayName)
-
-	Membership_collaborationName = Membership.AddMember("collaborationName", _CollaborationName)
-
-	Membership_createTime = Membership.AddMember("createTime", smithyprelude.Timestamp)
-
-	Membership_updateTime = Membership.AddMember("updateTime", smithyprelude.Timestamp)
-
-	Membership_status = Membership.AddMember("status", _MembershipStatus)
-
-	Membership_memberAbilities = Membership.AddMember("memberAbilities", _MemberAbilities)
-
-	Membership_mlMemberAbilities = Membership.AddMember("mlMemberAbilities", MLMemberAbilities)
-
-	Membership_queryLogStatus = Membership.AddMember("queryLogStatus", MembershipQueryLogStatus)
-
-	Membership_jobLogStatus = Membership.AddMember("jobLogStatus", MembershipJobLogStatus)
-
-	Membership_defaultResultConfiguration = Membership.AddMember("defaultResultConfiguration", MembershipProtectedQueryResultConfiguration)
-
-	Membership_defaultJobResultConfiguration = Membership.AddMember("defaultJobResultConfiguration", MembershipProtectedJobResultConfiguration)
-
-	Membership_paymentConfiguration = Membership.AddMember("paymentConfiguration", MembershipPaymentConfiguration)
-
-	Membership_isMetricsEnabled = Membership.AddMember("isMetricsEnabled", smithyprelude.Boolean)
-
-	MembershipSummary_id = MembershipSummary.AddMember("id", _UUID)
-
-	MembershipSummary_arn = MembershipSummary.AddMember("arn", _MembershipArn)
-
-	MembershipSummary_collaborationArn = MembershipSummary.AddMember("collaborationArn", _CollaborationArn)
-
-	MembershipSummary_collaborationId = MembershipSummary.AddMember("collaborationId", _CollaborationIdentifier)
-
-	MembershipSummary_collaborationCreatorAccountId = MembershipSummary.AddMember("collaborationCreatorAccountId", _AccountId)
-
-	MembershipSummary_collaborationCreatorDisplayName = MembershipSummary.AddMember("collaborationCreatorDisplayName", _DisplayName)
-
-	MembershipSummary_collaborationName = MembershipSummary.AddMember("collaborationName", _CollaborationName)
-
-	MembershipSummary_createTime = MembershipSummary.AddMember("createTime", smithyprelude.Timestamp)
-
-	MembershipSummary_updateTime = MembershipSummary.AddMember("updateTime", smithyprelude.Timestamp)
-
-	MembershipSummary_status = MembershipSummary.AddMember("status", _MembershipStatus)
-
-	MembershipSummary_memberAbilities = MembershipSummary.AddMember("memberAbilities", _MemberAbilities)
-
-	MembershipSummary_mlMemberAbilities = MembershipSummary.AddMember("mlMemberAbilities", MLMemberAbilities)
-
-	MembershipSummary_paymentConfiguration = MembershipSummary.AddMember("paymentConfiguration", MembershipPaymentConfiguration)
-
-	_MembershipSummaryList_member = _MembershipSummaryList.AddMember("member", MembershipSummary)
-
-	MemberSummary_accountId = MemberSummary.AddMember("accountId", _AccountId)
-
-	MemberSummary_status = MemberSummary.AddMember("status", _MemberStatus)
-
-	MemberSummary_displayName = MemberSummary.AddMember("displayName", _DisplayName)
-
-	MemberSummary_abilities = MemberSummary.AddMember("abilities", _MemberAbilities)
-
-	MemberSummary_mlAbilities = MemberSummary.AddMember("mlAbilities", MLMemberAbilities)
-
-	MemberSummary_createTime = MemberSummary.AddMember("createTime", smithyprelude.Timestamp)
-
-	MemberSummary_updateTime = MemberSummary.AddMember("updateTime", smithyprelude.Timestamp)
-
-	MemberSummary_membershipId = MemberSummary.AddMember("membershipId", _UUID)
-
-	MemberSummary_membershipArn = MemberSummary.AddMember("membershipArn", _MembershipArn)
-
-	MemberSummary_paymentConfiguration = MemberSummary.AddMember("paymentConfiguration", PaymentConfiguration)
-
-	_MemberSummaryList_member = _MemberSummaryList.AddMember("member", MemberSummary)
-
-	PreviewPrivacyImpactParametersInput_differentialPrivacy = PreviewPrivacyImpactParametersInput.AddMember("differentialPrivacy", DifferentialPrivacyPreviewParametersInput)
-
-	PrivacyBudgetSummary_id = PrivacyBudgetSummary.AddMember("id", _UUID)
-
-	PrivacyBudgetSummary_privacyBudgetTemplateId = PrivacyBudgetSummary.AddMember("privacyBudgetTemplateId", _PrivacyBudgetTemplateIdentifier)
-
-	PrivacyBudgetSummary_privacyBudgetTemplateArn = PrivacyBudgetSummary.AddMember("privacyBudgetTemplateArn", _PrivacyBudgetTemplateArn)
-
-	PrivacyBudgetSummary_membershipId = PrivacyBudgetSummary.AddMember("membershipId", _MembershipIdentifier)
-
-	PrivacyBudgetSummary_membershipArn = PrivacyBudgetSummary.AddMember("membershipArn", _MembershipArn)
-
-	PrivacyBudgetSummary_collaborationId = PrivacyBudgetSummary.AddMember("collaborationId", _UUID)
-
-	PrivacyBudgetSummary_collaborationArn = PrivacyBudgetSummary.AddMember("collaborationArn", _CollaborationArn)
-
-	PrivacyBudgetSummary_type = PrivacyBudgetSummary.AddMember("type", PrivacyBudgetType)
-
-	PrivacyBudgetSummary_createTime = PrivacyBudgetSummary.AddMember("createTime", smithyprelude.Timestamp)
-
-	PrivacyBudgetSummary_updateTime = PrivacyBudgetSummary.AddMember("updateTime", smithyprelude.Timestamp)
-
-	PrivacyBudgetSummary_budget = PrivacyBudgetSummary.AddMember("budget", PrivacyBudget)
-
-	_PrivacyBudgetSummaryList_member = _PrivacyBudgetSummaryList.AddMember("member", PrivacyBudgetSummary)
-
-	PrivacyBudgetTemplate_id = PrivacyBudgetTemplate.AddMember("id", _PrivacyBudgetTemplateIdentifier)
-
-	PrivacyBudgetTemplate_arn = PrivacyBudgetTemplate.AddMember("arn", _PrivacyBudgetTemplateArn)
-
-	PrivacyBudgetTemplate_membershipId = PrivacyBudgetTemplate.AddMember("membershipId", _UUID)
-
-	PrivacyBudgetTemplate_membershipArn = PrivacyBudgetTemplate.AddMember("membershipArn", _MembershipArn)
-
-	PrivacyBudgetTemplate_collaborationId = PrivacyBudgetTemplate.AddMember("collaborationId", _UUID)
-
-	PrivacyBudgetTemplate_collaborationArn = PrivacyBudgetTemplate.AddMember("collaborationArn", _CollaborationArn)
-
-	PrivacyBudgetTemplate_createTime = PrivacyBudgetTemplate.AddMember("createTime", smithyprelude.Timestamp)
-
-	PrivacyBudgetTemplate_updateTime = PrivacyBudgetTemplate.AddMember("updateTime", smithyprelude.Timestamp)
-
-	PrivacyBudgetTemplate_privacyBudgetType = PrivacyBudgetTemplate.AddMember("privacyBudgetType", PrivacyBudgetType)
-
-	PrivacyBudgetTemplate_autoRefresh = PrivacyBudgetTemplate.AddMember("autoRefresh", PrivacyBudgetTemplateAutoRefresh)
-
-	PrivacyBudgetTemplate_parameters = PrivacyBudgetTemplate.AddMember("parameters", PrivacyBudgetTemplateParametersOutput)
-
-	PrivacyBudgetTemplateParametersInput_differentialPrivacy = PrivacyBudgetTemplateParametersInput.AddMember("differentialPrivacy", DifferentialPrivacyTemplateParametersInput)
-
-	PrivacyBudgetTemplateParametersInput_accessBudget = PrivacyBudgetTemplateParametersInput.AddMember("accessBudget", AccessBudgetsPrivacyTemplateParametersInput)
-
-	PrivacyBudgetTemplateSummary_id = PrivacyBudgetTemplateSummary.AddMember("id", _PrivacyBudgetTemplateIdentifier)
-
-	PrivacyBudgetTemplateSummary_arn = PrivacyBudgetTemplateSummary.AddMember("arn", _PrivacyBudgetTemplateArn)
-
-	PrivacyBudgetTemplateSummary_membershipId = PrivacyBudgetTemplateSummary.AddMember("membershipId", _UUID)
-
-	PrivacyBudgetTemplateSummary_membershipArn = PrivacyBudgetTemplateSummary.AddMember("membershipArn", _MembershipArn)
-
-	PrivacyBudgetTemplateSummary_collaborationId = PrivacyBudgetTemplateSummary.AddMember("collaborationId", _UUID)
-
-	PrivacyBudgetTemplateSummary_collaborationArn = PrivacyBudgetTemplateSummary.AddMember("collaborationArn", _CollaborationArn)
-
-	PrivacyBudgetTemplateSummary_privacyBudgetType = PrivacyBudgetTemplateSummary.AddMember("privacyBudgetType", PrivacyBudgetType)
-
-	PrivacyBudgetTemplateSummary_createTime = PrivacyBudgetTemplateSummary.AddMember("createTime", smithyprelude.Timestamp)
-
-	PrivacyBudgetTemplateSummary_updateTime = PrivacyBudgetTemplateSummary.AddMember("updateTime", smithyprelude.Timestamp)
-
-	_PrivacyBudgetTemplateSummaryList_member = _PrivacyBudgetTemplateSummaryList.AddMember("member", PrivacyBudgetTemplateSummary)
-
-	PrivacyBudgetTemplateUpdateParameters_differentialPrivacy = PrivacyBudgetTemplateUpdateParameters.AddMember("differentialPrivacy", DifferentialPrivacyTemplateUpdateParameters)
-
-	PrivacyBudgetTemplateUpdateParameters_accessBudget = PrivacyBudgetTemplateUpdateParameters.AddMember("accessBudget", AccessBudgetsPrivacyTemplateUpdateParameters)
-
-	PrivacyImpact_differentialPrivacy = PrivacyImpact.AddMember("differentialPrivacy", DifferentialPrivacyPrivacyImpact)
-
-	ProtectedJobParameters_analysisTemplateArn = ProtectedJobParameters.AddMember("analysisTemplateArn", _AnalysisTemplateArn)
-
-	ProtectedJobParameters_parameters = ProtectedJobParameters.AddMember("parameters", _JobParameterMap)
-
-	ProtectedJobStatus_SUBMITTED = ProtectedJobStatus.AddMember("SUBMITTED", smithyprelude.Unit)
-
-	ProtectedJobStatus_STARTED = ProtectedJobStatus.AddMember("STARTED", smithyprelude.Unit)
-
-	ProtectedJobStatus_CANCELLED = ProtectedJobStatus.AddMember("CANCELLED", smithyprelude.Unit)
-
-	ProtectedJobStatus_CANCELLING = ProtectedJobStatus.AddMember("CANCELLING", smithyprelude.Unit)
-
-	ProtectedJobStatus_FAILED = ProtectedJobStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	ProtectedJobStatus_SUCCESS = ProtectedJobStatus.AddMember("SUCCESS", smithyprelude.Unit)
-
-	ProtectedJobS3OutputConfigurationOutput_bucket = ProtectedJobS3OutputConfigurationOutput.AddMember("bucket", smithyprelude.String)
-
-	ProtectedJobS3OutputConfigurationOutput_keyPrefix = ProtectedJobS3OutputConfigurationOutput.AddMember("keyPrefix", _KeyPrefix)
-
-	ProtectedJobMemberOutputConfigurationOutput_accountId = ProtectedJobMemberOutputConfigurationOutput.AddMember("accountId", _AccountId)
-
-	ProtectedJobOutputConfigurationOutput_s3 = ProtectedJobOutputConfigurationOutput.AddMember("s3", ProtectedJobS3OutputConfigurationOutput)
-
-	ProtectedJobOutputConfigurationOutput_member = ProtectedJobOutputConfigurationOutput.AddMember("member", ProtectedJobMemberOutputConfigurationOutput)
-
-	ProtectedJobResultConfigurationOutput_outputConfiguration = ProtectedJobResultConfigurationOutput.AddMember("outputConfiguration", ProtectedJobOutputConfigurationOutput)
-
-	ProtectedJobStatistics_totalDurationInMillis = ProtectedJobStatistics.AddMember("totalDurationInMillis", smithyprelude.Long)
-
-	ProtectedJobStatistics_billedResourceUtilization = ProtectedJobStatistics.AddMember("billedResourceUtilization", BilledJobResourceUtilization)
-
-	ProtectedJobS3Output_location = ProtectedJobS3Output.AddMember("location", smithyprelude.String)
-
-	ProtectedJobSingleMemberOutput_accountId = ProtectedJobSingleMemberOutput.AddMember("accountId", _AccountId)
-
-	_ProtectedJobMemberOutputList_member = _ProtectedJobMemberOutputList.AddMember("member", ProtectedJobSingleMemberOutput)
-
-	ProtectedJobOutput_s3 = ProtectedJobOutput.AddMember("s3", ProtectedJobS3Output)
-
-	ProtectedJobOutput_memberList = ProtectedJobOutput.AddMember("memberList", _ProtectedJobMemberOutputList)
-
-	ProtectedJobResult_output = ProtectedJobResult.AddMember("output", ProtectedJobOutput)
-
-	ProtectedJobError_message = ProtectedJobError.AddMember("message", smithyprelude.String)
-
-	ProtectedJobError_code = ProtectedJobError.AddMember("code", smithyprelude.String)
-
-	ProtectedJobWorkerComputeType_CR1X = ProtectedJobWorkerComputeType.AddMember("CR1X", smithyprelude.Unit)
-
-	ProtectedJobWorkerComputeType_CR4X = ProtectedJobWorkerComputeType.AddMember("CR4X", smithyprelude.Unit)
-
-	ProtectedJobWorkerComputeConfiguration_type = ProtectedJobWorkerComputeConfiguration.AddMember("type", ProtectedJobWorkerComputeType)
-
-	ProtectedJobWorkerComputeConfiguration_number = ProtectedJobWorkerComputeConfiguration.AddMember("number", smithyprelude.Integer)
-
-	ProtectedJobWorkerComputeConfiguration_properties = ProtectedJobWorkerComputeConfiguration.AddMember("properties", WorkerComputeConfigurationProperties)
-
-	ProtectedJobComputeConfiguration_worker = ProtectedJobComputeConfiguration.AddMember("worker", ProtectedJobWorkerComputeConfiguration)
-
-	ProtectedJob_id = ProtectedJob.AddMember("id", _ProtectedJobIdentifier)
-
-	ProtectedJob_membershipId = ProtectedJob.AddMember("membershipId", _MembershipIdentifier)
-
-	ProtectedJob_membershipArn = ProtectedJob.AddMember("membershipArn", _MembershipArn)
-
-	ProtectedJob_createTime = ProtectedJob.AddMember("createTime", smithyprelude.Timestamp)
-
-	ProtectedJob_jobParameters = ProtectedJob.AddMember("jobParameters", ProtectedJobParameters)
-
-	ProtectedJob_status = ProtectedJob.AddMember("status", ProtectedJobStatus)
-
-	ProtectedJob_resultConfiguration = ProtectedJob.AddMember("resultConfiguration", ProtectedJobResultConfigurationOutput)
-
-	ProtectedJob_statistics = ProtectedJob.AddMember("statistics", ProtectedJobStatistics)
-
-	ProtectedJob_result = ProtectedJob.AddMember("result", ProtectedJobResult)
-
-	ProtectedJob_error = ProtectedJob.AddMember("error", ProtectedJobError)
-
-	ProtectedJob_computeConfiguration = ProtectedJob.AddMember("computeConfiguration", ProtectedJobComputeConfiguration)
-
-	ProtectedJob_jobComputePayerAccountId = ProtectedJob.AddMember("jobComputePayerAccountId", _AccountId)
-
-	ProtectedJobAnalysisType_DIRECT_ANALYSIS = ProtectedJobAnalysisType.AddMember("DIRECT_ANALYSIS", smithyprelude.Unit)
-
-	_ProtectedJobReceiverAccountIds_member = _ProtectedJobReceiverAccountIds.AddMember("member", _AccountId)
-
-	ProtectedJobDirectAnalysisConfigurationDetails_receiverAccountIds = ProtectedJobDirectAnalysisConfigurationDetails.AddMember("receiverAccountIds", _ProtectedJobReceiverAccountIds)
-
-	ProtectedJobConfigurationDetails_directAnalysisConfigurationDetails = ProtectedJobConfigurationDetails.AddMember("directAnalysisConfigurationDetails", ProtectedJobDirectAnalysisConfigurationDetails)
-
-	ProtectedJobMemberOutputConfigurationInput_accountId = ProtectedJobMemberOutputConfigurationInput.AddMember("accountId", _AccountId)
-
-	ProtectedJobOutputConfigurationInput_member = ProtectedJobOutputConfigurationInput.AddMember("member", ProtectedJobMemberOutputConfigurationInput)
-
-	ProtectedJobReceiverConfiguration_analysisType = ProtectedJobReceiverConfiguration.AddMember("analysisType", ProtectedJobAnalysisType)
-
-	ProtectedJobReceiverConfiguration_configurationDetails = ProtectedJobReceiverConfiguration.AddMember("configurationDetails", ProtectedJobConfigurationDetails)
-
-	_ProtectedJobReceiverConfigurations_member = _ProtectedJobReceiverConfigurations.AddMember("member", ProtectedJobReceiverConfiguration)
-
-	ProtectedJobResultConfigurationInput_outputConfiguration = ProtectedJobResultConfigurationInput.AddMember("outputConfiguration", ProtectedJobOutputConfigurationInput)
-
-	ProtectedJobSummary_id = ProtectedJobSummary.AddMember("id", _UUID)
-
-	ProtectedJobSummary_membershipId = ProtectedJobSummary.AddMember("membershipId", _MembershipIdentifier)
-
-	ProtectedJobSummary_membershipArn = ProtectedJobSummary.AddMember("membershipArn", _MembershipArn)
-
-	ProtectedJobSummary_createTime = ProtectedJobSummary.AddMember("createTime", smithyprelude.Timestamp)
-
-	ProtectedJobSummary_status = ProtectedJobSummary.AddMember("status", ProtectedJobStatus)
-
-	ProtectedJobSummary_receiverConfigurations = ProtectedJobSummary.AddMember("receiverConfigurations", _ProtectedJobReceiverConfigurations)
-
-	ProtectedJobSummary_jobComputePayerAccountId = ProtectedJobSummary.AddMember("jobComputePayerAccountId", _AccountId)
-
-	_ProtectedJobSummaryList_member = _ProtectedJobSummaryList.AddMember("member", ProtectedJobSummary)
-
-	ProtectedJobType_PYSPARK = ProtectedJobType.AddMember("PYSPARK", smithyprelude.Unit)
-
-	ProtectedQuerySQLParameters_queryString = ProtectedQuerySQLParameters.AddMember("queryString", smithyprelude.String)
-
-	ProtectedQuerySQLParameters_analysisTemplateArn = ProtectedQuerySQLParameters.AddMember("analysisTemplateArn", _AnalysisTemplateArn)
-
-	ProtectedQuerySQLParameters_parameters = ProtectedQuerySQLParameters.AddMember("parameters", _ParameterMap)
-
-	ProtectedQueryMemberOutputConfiguration_accountId = ProtectedQueryMemberOutputConfiguration.AddMember("accountId", _AccountId)
-
-	ProtectedQueryDistributeOutputConfigurationLocation_s3 = ProtectedQueryDistributeOutputConfigurationLocation.AddMember("s3", ProtectedQueryS3OutputConfiguration)
-
-	ProtectedQueryDistributeOutputConfigurationLocation_member = ProtectedQueryDistributeOutputConfigurationLocation.AddMember("member", ProtectedQueryMemberOutputConfiguration)
-
-	_ProtectedQueryDistributeOutputConfigurationLocations_member = _ProtectedQueryDistributeOutputConfigurationLocations.AddMember("member", ProtectedQueryDistributeOutputConfigurationLocation)
-
-	ProtectedQueryDistributeOutputConfiguration_locations = ProtectedQueryDistributeOutputConfiguration.AddMember("locations", _ProtectedQueryDistributeOutputConfigurationLocations)
-
-	ProtectedQueryOutputConfiguration_s3 = ProtectedQueryOutputConfiguration.AddMember("s3", ProtectedQueryS3OutputConfiguration)
-
-	ProtectedQueryOutputConfiguration_member = ProtectedQueryOutputConfiguration.AddMember("member", ProtectedQueryMemberOutputConfiguration)
-
-	ProtectedQueryOutputConfiguration_distribute = ProtectedQueryOutputConfiguration.AddMember("distribute", ProtectedQueryDistributeOutputConfiguration)
-
-	ProtectedQueryOutputConfiguration_intermediateTable = ProtectedQueryOutputConfiguration.AddMember("intermediateTable", IntermediateTableOutputConfiguration)
-
-	ProtectedQueryResultConfiguration_outputConfiguration = ProtectedQueryResultConfiguration.AddMember("outputConfiguration", ProtectedQueryOutputConfiguration)
-
-	ProtectedQueryStatistics_totalDurationInMillis = ProtectedQueryStatistics.AddMember("totalDurationInMillis", smithyprelude.Long)
-
-	ProtectedQueryStatistics_billedResourceUtilization = ProtectedQueryStatistics.AddMember("billedResourceUtilization", BilledResourceUtilization)
-
-	ProtectedQueryS3Output_location = ProtectedQueryS3Output.AddMember("location", smithyprelude.String)
-
-	ProtectedQuerySingleMemberOutput_accountId = ProtectedQuerySingleMemberOutput.AddMember("accountId", _AccountId)
-
-	_ProtectedQueryMemberOutputList_member = _ProtectedQueryMemberOutputList.AddMember("member", ProtectedQuerySingleMemberOutput)
-
-	ProtectedQueryDistributeOutput_s3 = ProtectedQueryDistributeOutput.AddMember("s3", ProtectedQueryS3Output)
-
-	ProtectedQueryDistributeOutput_memberList = ProtectedQueryDistributeOutput.AddMember("memberList", _ProtectedQueryMemberOutputList)
-
-	ProtectedQueryOutput_s3 = ProtectedQueryOutput.AddMember("s3", ProtectedQueryS3Output)
-
-	ProtectedQueryOutput_memberList = ProtectedQueryOutput.AddMember("memberList", _ProtectedQueryMemberOutputList)
-
-	ProtectedQueryOutput_distribute = ProtectedQueryOutput.AddMember("distribute", ProtectedQueryDistributeOutput)
-
-	ProtectedQueryResult_output = ProtectedQueryResult.AddMember("output", ProtectedQueryOutput)
-
-	ProtectedQueryError_message = ProtectedQueryError.AddMember("message", smithyprelude.String)
-
-	ProtectedQueryError_code = ProtectedQueryError.AddMember("code", smithyprelude.String)
-
-	ProtectedQuery_id = ProtectedQuery.AddMember("id", _UUID)
-
-	ProtectedQuery_membershipId = ProtectedQuery.AddMember("membershipId", _UUID)
-
-	ProtectedQuery_membershipArn = ProtectedQuery.AddMember("membershipArn", _MembershipArn)
-
-	ProtectedQuery_createTime = ProtectedQuery.AddMember("createTime", smithyprelude.Timestamp)
-
-	ProtectedQuery_sqlParameters = ProtectedQuery.AddMember("sqlParameters", ProtectedQuerySQLParameters)
-
-	ProtectedQuery_status = ProtectedQuery.AddMember("status", _ProtectedQueryStatus)
-
-	ProtectedQuery_resultConfiguration = ProtectedQuery.AddMember("resultConfiguration", ProtectedQueryResultConfiguration)
-
-	ProtectedQuery_statistics = ProtectedQuery.AddMember("statistics", ProtectedQueryStatistics)
-
-	ProtectedQuery_result = ProtectedQuery.AddMember("result", ProtectedQueryResult)
-
-	ProtectedQuery_error = ProtectedQuery.AddMember("error", ProtectedQueryError)
-
-	ProtectedQuery_differentialPrivacy = ProtectedQuery.AddMember("differentialPrivacy", DifferentialPrivacyParameters)
-
-	ProtectedQuery_computeConfiguration = ProtectedQuery.AddMember("computeConfiguration", ComputeConfiguration)
-
-	ProtectedQuery_queryComputePayerAccountId = ProtectedQuery.AddMember("queryComputePayerAccountId", _AccountId)
-
-	ReceiverConfiguration_analysisType = ReceiverConfiguration.AddMember("analysisType", AnalysisType)
-
-	ReceiverConfiguration_configurationDetails = ReceiverConfiguration.AddMember("configurationDetails", ConfigurationDetails)
-
-	_ReceiverConfigurationsList_member = _ReceiverConfigurationsList.AddMember("member", ReceiverConfiguration)
-
-	ProtectedQuerySummary_id = ProtectedQuerySummary.AddMember("id", _UUID)
-
-	ProtectedQuerySummary_membershipId = ProtectedQuerySummary.AddMember("membershipId", _UUID)
-
-	ProtectedQuerySummary_membershipArn = ProtectedQuerySummary.AddMember("membershipArn", _MembershipArn)
-
-	ProtectedQuerySummary_createTime = ProtectedQuerySummary.AddMember("createTime", smithyprelude.Timestamp)
-
-	ProtectedQuerySummary_status = ProtectedQuerySummary.AddMember("status", _ProtectedQueryStatus)
-
-	ProtectedQuerySummary_receiverConfigurations = ProtectedQuerySummary.AddMember("receiverConfigurations", _ReceiverConfigurationsList)
-
-	ProtectedQuerySummary_queryComputePayerAccountId = ProtectedQuerySummary.AddMember("queryComputePayerAccountId", _AccountId)
-
-	ProtectedQuerySummary_intermediateTableConfiguration = ProtectedQuerySummary.AddMember("intermediateTableConfiguration", IntermediateTableOutputConfiguration)
-
-	_ProtectedQuerySummaryList_member = _ProtectedQuerySummaryList.AddMember("member", ProtectedQuerySummary)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", smithyprelude.String)
-
-	ResourceNotFoundException_resourceId = ResourceNotFoundException.AddMember("resourceId", smithyprelude.String)
-
-	ResourceNotFoundException_resourceType = ResourceNotFoundException.AddMember("resourceType", _ResourceType)
-
-	SchemaType_TABLE = SchemaType.AddMember("TABLE", smithyprelude.Unit)
-
-	SchemaType_ID_MAPPING_TABLE = SchemaType.AddMember("ID_MAPPING_TABLE", smithyprelude.Unit)
-
-	SchemaType_INTERMEDIATE_TABLE = SchemaType.AddMember("INTERMEDIATE_TABLE", smithyprelude.Unit)
-
-	SchemaStatus_READY = SchemaStatus.AddMember("READY", smithyprelude.Unit)
-
-	SchemaStatus_NOT_READY = SchemaStatus.AddMember("NOT_READY", smithyprelude.Unit)
-
-	SchemaStatusReasonCode_ANALYSIS_RULE_MISSING = SchemaStatusReasonCode.AddMember("ANALYSIS_RULE_MISSING", smithyprelude.Unit)
-
-	SchemaStatusReasonCode_ANALYSIS_TEMPLATES_NOT_CONFIGURED = SchemaStatusReasonCode.AddMember("ANALYSIS_TEMPLATES_NOT_CONFIGURED", smithyprelude.Unit)
-
-	SchemaStatusReasonCode_ANALYSIS_PROVIDERS_NOT_CONFIGURED = SchemaStatusReasonCode.AddMember("ANALYSIS_PROVIDERS_NOT_CONFIGURED", smithyprelude.Unit)
-
-	SchemaStatusReasonCode_DIFFERENTIAL_PRIVACY_POLICY_NOT_CONFIGURED = SchemaStatusReasonCode.AddMember("DIFFERENTIAL_PRIVACY_POLICY_NOT_CONFIGURED", smithyprelude.Unit)
-
-	SchemaStatusReasonCode_ID_MAPPING_TABLE_NOT_POPULATED = SchemaStatusReasonCode.AddMember("ID_MAPPING_TABLE_NOT_POPULATED", smithyprelude.Unit)
-
-	SchemaStatusReasonCode_COLLABORATION_ANALYSIS_RULE_NOT_CONFIGURED = SchemaStatusReasonCode.AddMember("COLLABORATION_ANALYSIS_RULE_NOT_CONFIGURED", smithyprelude.Unit)
-
-	SchemaStatusReasonCode_ADDITIONAL_ANALYSES_NOT_CONFIGURED = SchemaStatusReasonCode.AddMember("ADDITIONAL_ANALYSES_NOT_CONFIGURED", smithyprelude.Unit)
-
-	SchemaStatusReasonCode_RESULT_RECEIVERS_NOT_CONFIGURED = SchemaStatusReasonCode.AddMember("RESULT_RECEIVERS_NOT_CONFIGURED", smithyprelude.Unit)
-
-	SchemaStatusReasonCode_ADDITIONAL_ANALYSES_NOT_ALLOWED = SchemaStatusReasonCode.AddMember("ADDITIONAL_ANALYSES_NOT_ALLOWED", smithyprelude.Unit)
-
-	SchemaStatusReasonCode_RESULT_RECEIVERS_NOT_ALLOWED = SchemaStatusReasonCode.AddMember("RESULT_RECEIVERS_NOT_ALLOWED", smithyprelude.Unit)
-
-	SchemaStatusReasonCode_ANALYSIS_RULE_TYPES_NOT_COMPATIBLE = SchemaStatusReasonCode.AddMember("ANALYSIS_RULE_TYPES_NOT_COMPATIBLE", smithyprelude.Unit)
-
-	SchemaStatusReasonCode_INTERMEDIATE_TABLE_NOT_POPULATED = SchemaStatusReasonCode.AddMember("INTERMEDIATE_TABLE_NOT_POPULATED", smithyprelude.Unit)
-
-	SchemaStatusReasonCode_INTERMEDIATE_TABLE_ANALYSIS_RULE_MISSING = SchemaStatusReasonCode.AddMember("INTERMEDIATE_TABLE_ANALYSIS_RULE_MISSING", smithyprelude.Unit)
-
-	SchemaStatusReasonCode_INTERMEDIATE_TABLE_BASE_TABLE_REMOVED = SchemaStatusReasonCode.AddMember("INTERMEDIATE_TABLE_BASE_TABLE_REMOVED", smithyprelude.Unit)
-
-	SchemaStatusReasonCode_INTERMEDIATE_TABLE_INHERITED_CONSTRAINTS_VIOLATED = SchemaStatusReasonCode.AddMember("INTERMEDIATE_TABLE_INHERITED_CONSTRAINTS_VIOLATED", smithyprelude.Unit)
-
-	SchemaStatusReasonCode_INTERMEDIATE_TABLE_DISALLOWED_BY_DATA_PROVIDER = SchemaStatusReasonCode.AddMember("INTERMEDIATE_TABLE_DISALLOWED_BY_DATA_PROVIDER", smithyprelude.Unit)
-
-	SchemaStatusReasonCode_INTERMEDIATE_TABLE_RETENTION_PERIOD_EXPIRED = SchemaStatusReasonCode.AddMember("INTERMEDIATE_TABLE_RETENTION_PERIOD_EXPIRED", smithyprelude.Unit)
-
-	SchemaStatusReason_code = SchemaStatusReason.AddMember("code", SchemaStatusReasonCode)
-
-	SchemaStatusReason_message = SchemaStatusReason.AddMember("message", smithyprelude.String)
-
-	_SchemaStatusReasonList_member = _SchemaStatusReasonList.AddMember("member", SchemaStatusReason)
-
-	SchemaConfiguration_DIFFERENTIAL_PRIVACY = SchemaConfiguration.AddMember("DIFFERENTIAL_PRIVACY", smithyprelude.Unit)
-
-	_SchemaConfigurationList_member = _SchemaConfigurationList.AddMember("member", SchemaConfiguration)
-
-	SchemaStatusDetail_status = SchemaStatusDetail.AddMember("status", SchemaStatus)
-
-	SchemaStatusDetail_reasons = SchemaStatusDetail.AddMember("reasons", _SchemaStatusReasonList)
-
-	SchemaStatusDetail_analysisRuleType = SchemaStatusDetail.AddMember("analysisRuleType", AnalysisRuleType)
-
-	SchemaStatusDetail_configurations = SchemaStatusDetail.AddMember("configurations", _SchemaConfigurationList)
-
-	SchemaStatusDetail_analysisType = SchemaStatusDetail.AddMember("analysisType", AnalysisType)
-
-	_SchemaStatusDetailList_member = _SchemaStatusDetailList.AddMember("member", SchemaStatusDetail)
-
-	SchemaTypeProperties_idMappingTable = SchemaTypeProperties.AddMember("idMappingTable", IdMappingTableSchemaTypeProperties)
-
-	SchemaTypeProperties_intermediateTable = SchemaTypeProperties.AddMember("intermediateTable", IntermediateTableSchemaTypeProperties)
-
-	SchemaTypeProperties_configuredTableAssociation = SchemaTypeProperties.AddMember("configuredTableAssociation", ConfiguredTableAssociationSchemaTypeProperties)
-
-	Schema_columns = Schema.AddMember("columns", _ColumnList)
-
-	Schema_partitionKeys = Schema.AddMember("partitionKeys", _ColumnList)
-
-	Schema_analysisRuleTypes = Schema.AddMember("analysisRuleTypes", _AnalysisRuleTypeList)
-
-	Schema_analysisMethod = Schema.AddMember("analysisMethod", AnalysisMethod)
-
-	Schema_selectedAnalysisMethods = Schema.AddMember("selectedAnalysisMethods", _SelectedAnalysisMethods)
-
-	Schema_creatorAccountId = Schema.AddMember("creatorAccountId", _AccountId)
-
-	Schema_name = Schema.AddMember("name", _TableAlias)
-
-	Schema_collaborationId = Schema.AddMember("collaborationId", _UUID)
-
-	Schema_collaborationArn = Schema.AddMember("collaborationArn", _CollaborationArn)
-
-	Schema_description = Schema.AddMember("description", _TableDescription)
-
-	Schema_createTime = Schema.AddMember("createTime", smithyprelude.Timestamp)
-
-	Schema_updateTime = Schema.AddMember("updateTime", smithyprelude.Timestamp)
-
-	Schema_type = Schema.AddMember("type", SchemaType)
-
-	Schema_schemaStatusDetails = Schema.AddMember("schemaStatusDetails", _SchemaStatusDetailList)
-
-	Schema_resourceArn = Schema.AddMember("resourceArn", _SchemaResourceArn)
-
-	Schema_schemaTypeProperties = Schema.AddMember("schemaTypeProperties", SchemaTypeProperties)
-
-	_SchemaAnalysisRuleList_member = _SchemaAnalysisRuleList.AddMember("member", AnalysisRule)
-
-	SchemaAnalysisRuleRequest_name = SchemaAnalysisRuleRequest.AddMember("name", _TableAlias)
-
-	SchemaAnalysisRuleRequest_type = SchemaAnalysisRuleRequest.AddMember("type", AnalysisRuleType)
-
-	_SchemaAnalysisRuleRequestList_member = _SchemaAnalysisRuleRequestList.AddMember("member", SchemaAnalysisRuleRequest)
-
-	_SchemaList_member = _SchemaList.AddMember("member", Schema)
-
-	SchemaSummary_name = SchemaSummary.AddMember("name", _TableAlias)
-
-	SchemaSummary_type = SchemaSummary.AddMember("type", SchemaType)
-
-	SchemaSummary_creatorAccountId = SchemaSummary.AddMember("creatorAccountId", _AccountId)
-
-	SchemaSummary_createTime = SchemaSummary.AddMember("createTime", smithyprelude.Timestamp)
-
-	SchemaSummary_updateTime = SchemaSummary.AddMember("updateTime", smithyprelude.Timestamp)
-
-	SchemaSummary_collaborationId = SchemaSummary.AddMember("collaborationId", _UUID)
-
-	SchemaSummary_collaborationArn = SchemaSummary.AddMember("collaborationArn", _CollaborationArn)
-
-	SchemaSummary_analysisRuleTypes = SchemaSummary.AddMember("analysisRuleTypes", _AnalysisRuleTypeList)
-
-	SchemaSummary_analysisMethod = SchemaSummary.AddMember("analysisMethod", AnalysisMethod)
-
-	SchemaSummary_resourceArn = SchemaSummary.AddMember("resourceArn", _SchemaResourceArn)
-
-	SchemaSummary_selectedAnalysisMethods = SchemaSummary.AddMember("selectedAnalysisMethods", _SelectedAnalysisMethods)
-
-	_SchemaSummaryList_member = _SchemaSummaryList.AddMember("member", SchemaSummary)
-
-	ServiceQuotaExceededException_message = ServiceQuotaExceededException.AddMember("message", smithyprelude.String)
-
-	ServiceQuotaExceededException_quotaName = ServiceQuotaExceededException.AddMember("quotaName", smithyprelude.String)
-
-	ServiceQuotaExceededException_quotaValue = ServiceQuotaExceededException.AddMember("quotaValue", smithyprelude.Double)
-
-	_TableAliasList_member = _TableAliasList.AddMember("member", _TableAlias)
-
-	_TagKeys_member = _TagKeys.AddMember("member", _TagKey)
-
-	_TagMap_key = _TagMap.AddMember("key", _TagKey)
-
-	_TagMap_value = _TagMap.AddMember("value", _TagValue)
-
-	TargetProtectedJobStatus_CANCELLED = TargetProtectedJobStatus.AddMember("CANCELLED", smithyprelude.Unit)
-
-	ThrottlingException_message = ThrottlingException.AddMember("message", smithyprelude.String)
-
-	UpdateMembershipPaymentConfiguration_queryCompute = UpdateMembershipPaymentConfiguration.AddMember("queryCompute", MembershipQueryComputePaymentConfig)
-
-	UpdateMembershipPaymentConfiguration_machineLearning = UpdateMembershipPaymentConfiguration.AddMember("machineLearning", MembershipMLPaymentConfig)
-
-	UpdateMembershipPaymentConfiguration_jobCompute = UpdateMembershipPaymentConfiguration.AddMember("jobCompute", MembershipJobComputePaymentConfig)
-
-	ValidationExceptionField_name = ValidationExceptionField.AddMember("name", smithyprelude.String)
-
-	ValidationExceptionField_message = ValidationExceptionField.AddMember("message", smithyprelude.String)
-
-	_ValidationExceptionFieldList_member = _ValidationExceptionFieldList.AddMember("member", ValidationExceptionField)
-
-	ValidationException_message = ValidationException.AddMember("message", smithyprelude.String)
-
-	ValidationException_reason = ValidationException.AddMember("reason", _ValidationExceptionReason)
-
-	ValidationException_fieldList = ValidationException.AddMember("fieldList", _ValidationExceptionFieldList)
-
-	BatchGetCollaborationAnalysisTemplateInput_collaborationIdentifier = BatchGetCollaborationAnalysisTemplateInput.AddMember("collaborationIdentifier", _CollaborationIdentifier, &smithytraits.HTTPLabel{})
-
-	BatchGetCollaborationAnalysisTemplateInput_analysisTemplateArns = BatchGetCollaborationAnalysisTemplateInput.AddMember("analysisTemplateArns", _AnalysisTemplateArnList)
-
-	BatchGetCollaborationAnalysisTemplateOutput_collaborationAnalysisTemplates = BatchGetCollaborationAnalysisTemplateOutput.AddMember("collaborationAnalysisTemplates", _CollaborationAnalysisTemplateList)
-
-	BatchGetCollaborationAnalysisTemplateOutput_errors = BatchGetCollaborationAnalysisTemplateOutput.AddMember("errors", _BatchGetCollaborationAnalysisTemplateErrorList)
-
-	BatchGetSchemaAnalysisRuleInput_collaborationIdentifier = BatchGetSchemaAnalysisRuleInput.AddMember("collaborationIdentifier", _CollaborationIdentifier, &smithytraits.HTTPLabel{})
-
-	BatchGetSchemaAnalysisRuleInput_schemaAnalysisRuleRequests = BatchGetSchemaAnalysisRuleInput.AddMember("schemaAnalysisRuleRequests", _SchemaAnalysisRuleRequestList)
-
-	BatchGetSchemaAnalysisRuleOutput_analysisRules = BatchGetSchemaAnalysisRuleOutput.AddMember("analysisRules", _SchemaAnalysisRuleList)
-
-	BatchGetSchemaAnalysisRuleOutput_errors = BatchGetSchemaAnalysisRuleOutput.AddMember("errors", _BatchGetSchemaAnalysisRuleErrorList)
-
-	BatchGetSchemaInput_collaborationIdentifier = BatchGetSchemaInput.AddMember("collaborationIdentifier", _CollaborationIdentifier, &smithytraits.HTTPLabel{})
-
-	BatchGetSchemaInput_names = BatchGetSchemaInput.AddMember("names", _TableAliasList)
-
-	BatchGetSchemaOutput_schemas = BatchGetSchemaOutput.AddMember("schemas", _SchemaList)
-
-	BatchGetSchemaOutput_errors = BatchGetSchemaOutput.AddMember("errors", _BatchGetSchemaErrorList)
-
-	CreateAnalysisTemplateInput_description = CreateAnalysisTemplateInput.AddMember("description", _ResourceDescription)
-
-	CreateAnalysisTemplateInput_membershipIdentifier = CreateAnalysisTemplateInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	CreateAnalysisTemplateInput_name = CreateAnalysisTemplateInput.AddMember("name", _TableAlias)
-
-	CreateAnalysisTemplateInput_format = CreateAnalysisTemplateInput.AddMember("format", AnalysisFormat)
-
-	CreateAnalysisTemplateInput_source = CreateAnalysisTemplateInput.AddMember("source", AnalysisSource)
-
-	CreateAnalysisTemplateInput_tags = CreateAnalysisTemplateInput.AddMember("tags", _TagMap)
-
-	CreateAnalysisTemplateInput_analysisParameters = CreateAnalysisTemplateInput.AddMember("analysisParameters", _AnalysisParameterList)
-
-	CreateAnalysisTemplateInput_schema = CreateAnalysisTemplateInput.AddMember("schema", AnalysisSchema)
-
-	CreateAnalysisTemplateInput_errorMessageConfiguration = CreateAnalysisTemplateInput.AddMember("errorMessageConfiguration", ErrorMessageConfiguration)
-
-	CreateAnalysisTemplateInput_syntheticDataParameters = CreateAnalysisTemplateInput.AddMember("syntheticDataParameters", SyntheticDataParameters)
-
-	CreateAnalysisTemplateOutput_analysisTemplate = CreateAnalysisTemplateOutput.AddMember("analysisTemplate", AnalysisTemplate)
-
-	CreateCollaborationChangeRequestInput_collaborationIdentifier = CreateCollaborationChangeRequestInput.AddMember("collaborationIdentifier", _CollaborationIdentifier, &smithytraits.HTTPLabel{})
-
-	CreateCollaborationChangeRequestInput_changes = CreateCollaborationChangeRequestInput.AddMember("changes", _ChangeInputList)
-
-	CreateCollaborationChangeRequestOutput_collaborationChangeRequest = CreateCollaborationChangeRequestOutput.AddMember("collaborationChangeRequest", CollaborationChangeRequest)
-
-	CreateCollaborationInput_members = CreateCollaborationInput.AddMember("members", _MemberList)
-
-	CreateCollaborationInput_name = CreateCollaborationInput.AddMember("name", _CollaborationName)
-
-	CreateCollaborationInput_description = CreateCollaborationInput.AddMember("description", _CollaborationDescription)
-
-	CreateCollaborationInput_creatorMemberAbilities = CreateCollaborationInput.AddMember("creatorMemberAbilities", _MemberAbilities)
-
-	CreateCollaborationInput_creatorMLMemberAbilities = CreateCollaborationInput.AddMember("creatorMLMemberAbilities", MLMemberAbilities)
-
-	CreateCollaborationInput_creatorDisplayName = CreateCollaborationInput.AddMember("creatorDisplayName", _DisplayName)
-
-	CreateCollaborationInput_dataEncryptionMetadata = CreateCollaborationInput.AddMember("dataEncryptionMetadata", DataEncryptionMetadata)
-
-	CreateCollaborationInput_queryLogStatus = CreateCollaborationInput.AddMember("queryLogStatus", CollaborationQueryLogStatus)
-
-	CreateCollaborationInput_jobLogStatus = CreateCollaborationInput.AddMember("jobLogStatus", CollaborationJobLogStatus)
-
-	CreateCollaborationInput_tags = CreateCollaborationInput.AddMember("tags", _TagMap)
-
-	CreateCollaborationInput_creatorPaymentConfiguration = CreateCollaborationInput.AddMember("creatorPaymentConfiguration", PaymentConfiguration)
-
-	CreateCollaborationInput_analyticsEngine = CreateCollaborationInput.AddMember("analyticsEngine", AnalyticsEngine)
-
-	CreateCollaborationInput_autoApprovedChangeRequestTypes = CreateCollaborationInput.AddMember("autoApprovedChangeRequestTypes", _AutoApprovedChangeTypeList)
-
-	CreateCollaborationInput_allowedResultRegions = CreateCollaborationInput.AddMember("allowedResultRegions", _AllowedResultRegions)
-
-	CreateCollaborationInput_isMetricsEnabled = CreateCollaborationInput.AddMember("isMetricsEnabled", smithyprelude.Boolean)
-
-	CreateCollaborationOutput_collaboration = CreateCollaborationOutput.AddMember("collaboration", Collaboration)
-
-	CreateConfiguredAudienceModelAssociationInput_membershipIdentifier = CreateConfiguredAudienceModelAssociationInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	CreateConfiguredAudienceModelAssociationInput_configuredAudienceModelArn = CreateConfiguredAudienceModelAssociationInput.AddMember("configuredAudienceModelArn", _ConfiguredAudienceModelArn)
-
-	CreateConfiguredAudienceModelAssociationInput_configuredAudienceModelAssociationName = CreateConfiguredAudienceModelAssociationInput.AddMember("configuredAudienceModelAssociationName", _ConfiguredAudienceModelAssociationName)
-
-	CreateConfiguredAudienceModelAssociationInput_manageResourcePolicies = CreateConfiguredAudienceModelAssociationInput.AddMember("manageResourcePolicies", smithyprelude.Boolean)
-
-	CreateConfiguredAudienceModelAssociationInput_tags = CreateConfiguredAudienceModelAssociationInput.AddMember("tags", _TagMap)
-
-	CreateConfiguredAudienceModelAssociationInput_description = CreateConfiguredAudienceModelAssociationInput.AddMember("description", _ResourceDescription)
-
-	CreateConfiguredAudienceModelAssociationOutput_configuredAudienceModelAssociation = CreateConfiguredAudienceModelAssociationOutput.AddMember("configuredAudienceModelAssociation", ConfiguredAudienceModelAssociation)
-
-	CreateConfiguredTableAnalysisRuleInput_configuredTableIdentifier = CreateConfiguredTableAnalysisRuleInput.AddMember("configuredTableIdentifier", _ConfiguredTableIdentifier, &smithytraits.HTTPLabel{})
-
-	CreateConfiguredTableAnalysisRuleInput_analysisRuleType = CreateConfiguredTableAnalysisRuleInput.AddMember("analysisRuleType", ConfiguredTableAnalysisRuleType)
-
-	CreateConfiguredTableAnalysisRuleInput_analysisRulePolicy = CreateConfiguredTableAnalysisRuleInput.AddMember("analysisRulePolicy", ConfiguredTableAnalysisRulePolicy)
-
-	CreateConfiguredTableAnalysisRuleOutput_analysisRule = CreateConfiguredTableAnalysisRuleOutput.AddMember("analysisRule", ConfiguredTableAnalysisRule)
-
-	CreateConfiguredTableAssociationAnalysisRuleInput_membershipIdentifier = CreateConfiguredTableAssociationAnalysisRuleInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	CreateConfiguredTableAssociationAnalysisRuleInput_configuredTableAssociationIdentifier = CreateConfiguredTableAssociationAnalysisRuleInput.AddMember("configuredTableAssociationIdentifier", _ConfiguredTableAssociationIdentifier, &smithytraits.HTTPLabel{})
-
-	CreateConfiguredTableAssociationAnalysisRuleInput_analysisRuleType = CreateConfiguredTableAssociationAnalysisRuleInput.AddMember("analysisRuleType", ConfiguredTableAssociationAnalysisRuleType)
-
-	CreateConfiguredTableAssociationAnalysisRuleInput_analysisRulePolicy = CreateConfiguredTableAssociationAnalysisRuleInput.AddMember("analysisRulePolicy", ConfiguredTableAssociationAnalysisRulePolicy)
-
-	CreateConfiguredTableAssociationAnalysisRuleOutput_analysisRule = CreateConfiguredTableAssociationAnalysisRuleOutput.AddMember("analysisRule", ConfiguredTableAssociationAnalysisRule)
-
-	CreateConfiguredTableAssociationInput_name = CreateConfiguredTableAssociationInput.AddMember("name", _TableAlias)
-
-	CreateConfiguredTableAssociationInput_description = CreateConfiguredTableAssociationInput.AddMember("description", _TableDescription)
-
-	CreateConfiguredTableAssociationInput_membershipIdentifier = CreateConfiguredTableAssociationInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	CreateConfiguredTableAssociationInput_configuredTableIdentifier = CreateConfiguredTableAssociationInput.AddMember("configuredTableIdentifier", _ConfiguredTableIdentifier)
-
-	CreateConfiguredTableAssociationInput_roleArn = CreateConfiguredTableAssociationInput.AddMember("roleArn", _RoleArn)
-
-	CreateConfiguredTableAssociationInput_tags = CreateConfiguredTableAssociationInput.AddMember("tags", _TagMap)
-
-	CreateConfiguredTableAssociationOutput_configuredTableAssociation = CreateConfiguredTableAssociationOutput.AddMember("configuredTableAssociation", ConfiguredTableAssociation)
-
-	CreateConfiguredTableInput_name = CreateConfiguredTableInput.AddMember("name", _DisplayName)
-
-	CreateConfiguredTableInput_description = CreateConfiguredTableInput.AddMember("description", _TableDescription)
-
-	CreateConfiguredTableInput_tableReference = CreateConfiguredTableInput.AddMember("tableReference", TableReference)
-
-	CreateConfiguredTableInput_allowedColumns = CreateConfiguredTableInput.AddMember("allowedColumns", _AllowedColumnList)
-
-	CreateConfiguredTableInput_analysisMethod = CreateConfiguredTableInput.AddMember("analysisMethod", AnalysisMethod)
-
-	CreateConfiguredTableInput_selectedAnalysisMethods = CreateConfiguredTableInput.AddMember("selectedAnalysisMethods", _SelectedAnalysisMethods)
-
-	CreateConfiguredTableInput_tags = CreateConfiguredTableInput.AddMember("tags", _TagMap)
-
-	CreateConfiguredTableOutput_configuredTable = CreateConfiguredTableOutput.AddMember("configuredTable", ConfiguredTable)
-
-	CreateIdMappingTableInput_membershipIdentifier = CreateIdMappingTableInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	CreateIdMappingTableInput_name = CreateIdMappingTableInput.AddMember("name", _ResourceAlias)
-
-	CreateIdMappingTableInput_description = CreateIdMappingTableInput.AddMember("description", _ResourceDescription)
-
-	CreateIdMappingTableInput_inputReferenceConfig = CreateIdMappingTableInput.AddMember("inputReferenceConfig", IdMappingTableInputReferenceConfig)
-
-	CreateIdMappingTableInput_tags = CreateIdMappingTableInput.AddMember("tags", _TagMap)
-
-	CreateIdMappingTableInput_kmsKeyArn = CreateIdMappingTableInput.AddMember("kmsKeyArn", _KMSKeyArn)
-
-	CreateIdMappingTableOutput_idMappingTable = CreateIdMappingTableOutput.AddMember("idMappingTable", IdMappingTable)
-
-	CreateIdNamespaceAssociationInput_membershipIdentifier = CreateIdNamespaceAssociationInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	CreateIdNamespaceAssociationInput_inputReferenceConfig = CreateIdNamespaceAssociationInput.AddMember("inputReferenceConfig", IdNamespaceAssociationInputReferenceConfig)
-
-	CreateIdNamespaceAssociationInput_tags = CreateIdNamespaceAssociationInput.AddMember("tags", _TagMap)
-
-	CreateIdNamespaceAssociationInput_name = CreateIdNamespaceAssociationInput.AddMember("name", _GenericResourceName)
-
-	CreateIdNamespaceAssociationInput_description = CreateIdNamespaceAssociationInput.AddMember("description", _ResourceDescription)
-
-	CreateIdNamespaceAssociationInput_idMappingConfig = CreateIdNamespaceAssociationInput.AddMember("idMappingConfig", IdMappingConfig)
-
-	CreateIdNamespaceAssociationOutput_idNamespaceAssociation = CreateIdNamespaceAssociationOutput.AddMember("idNamespaceAssociation", IdNamespaceAssociation)
-
-	CreateIntermediateTableAnalysisRuleInput_membershipIdentifier = CreateIntermediateTableAnalysisRuleInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	CreateIntermediateTableAnalysisRuleInput_intermediateTableIdentifier = CreateIntermediateTableAnalysisRuleInput.AddMember("intermediateTableIdentifier", _IntermediateTableIdentifier, &smithytraits.HTTPLabel{})
-
-	CreateIntermediateTableAnalysisRuleInput_analysisRuleType = CreateIntermediateTableAnalysisRuleInput.AddMember("analysisRuleType", IntermediateTableAnalysisRuleType)
-
-	CreateIntermediateTableAnalysisRuleInput_analysisRulePolicy = CreateIntermediateTableAnalysisRuleInput.AddMember("analysisRulePolicy", IntermediateTableAnalysisRulePolicy)
-
-	CreateIntermediateTableAnalysisRuleOutput_analysisRule = CreateIntermediateTableAnalysisRuleOutput.AddMember("analysisRule", IntermediateTableAnalysisRule)
-
-	CreateIntermediateTableInput_membershipIdentifier = CreateIntermediateTableInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	CreateIntermediateTableInput_name = CreateIntermediateTableInput.AddMember("name", _DisplayName)
-
-	CreateIntermediateTableInput_description = CreateIntermediateTableInput.AddMember("description", _ResourceDescription)
-
-	CreateIntermediateTableInput_populationAnalysisConfiguration = CreateIntermediateTableInput.AddMember("populationAnalysisConfiguration", PopulationAnalysisConfiguration)
-
-	CreateIntermediateTableInput_kmsKeyArn = CreateIntermediateTableInput.AddMember("kmsKeyArn", _KMSKeyArn)
-
-	CreateIntermediateTableInput_retentionInDays = CreateIntermediateTableInput.AddMember("retentionInDays", smithyprelude.Integer)
-
-	CreateIntermediateTableInput_tags = CreateIntermediateTableInput.AddMember("tags", _TagMap)
-
-	CreateIntermediateTableOutput_intermediateTable = CreateIntermediateTableOutput.AddMember("intermediateTable", IntermediateTable)
-
-	CreateMembershipInput_collaborationIdentifier = CreateMembershipInput.AddMember("collaborationIdentifier", _CollaborationIdentifier)
-
-	CreateMembershipInput_queryLogStatus = CreateMembershipInput.AddMember("queryLogStatus", MembershipQueryLogStatus)
-
-	CreateMembershipInput_jobLogStatus = CreateMembershipInput.AddMember("jobLogStatus", MembershipJobLogStatus)
-
-	CreateMembershipInput_tags = CreateMembershipInput.AddMember("tags", _TagMap)
-
-	CreateMembershipInput_defaultResultConfiguration = CreateMembershipInput.AddMember("defaultResultConfiguration", MembershipProtectedQueryResultConfiguration)
-
-	CreateMembershipInput_defaultJobResultConfiguration = CreateMembershipInput.AddMember("defaultJobResultConfiguration", MembershipProtectedJobResultConfiguration)
-
-	CreateMembershipInput_paymentConfiguration = CreateMembershipInput.AddMember("paymentConfiguration", MembershipPaymentConfiguration)
-
-	CreateMembershipInput_isMetricsEnabled = CreateMembershipInput.AddMember("isMetricsEnabled", smithyprelude.Boolean)
-
-	CreateMembershipOutput_membership = CreateMembershipOutput.AddMember("membership", Membership)
-
-	CreatePrivacyBudgetTemplateInput_membershipIdentifier = CreatePrivacyBudgetTemplateInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	CreatePrivacyBudgetTemplateInput_autoRefresh = CreatePrivacyBudgetTemplateInput.AddMember("autoRefresh", PrivacyBudgetTemplateAutoRefresh)
-
-	CreatePrivacyBudgetTemplateInput_privacyBudgetType = CreatePrivacyBudgetTemplateInput.AddMember("privacyBudgetType", PrivacyBudgetType)
-
-	CreatePrivacyBudgetTemplateInput_parameters = CreatePrivacyBudgetTemplateInput.AddMember("parameters", PrivacyBudgetTemplateParametersInput)
-
-	CreatePrivacyBudgetTemplateInput_tags = CreatePrivacyBudgetTemplateInput.AddMember("tags", _TagMap)
-
-	CreatePrivacyBudgetTemplateOutput_privacyBudgetTemplate = CreatePrivacyBudgetTemplateOutput.AddMember("privacyBudgetTemplate", PrivacyBudgetTemplate)
-
-	DeleteAnalysisTemplateInput_membershipIdentifier = DeleteAnalysisTemplateInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	DeleteAnalysisTemplateInput_analysisTemplateIdentifier = DeleteAnalysisTemplateInput.AddMember("analysisTemplateIdentifier", _AnalysisTemplateIdentifier, &smithytraits.HTTPLabel{})
-
-	DeleteCollaborationInput_collaborationIdentifier = DeleteCollaborationInput.AddMember("collaborationIdentifier", _CollaborationIdentifier, &smithytraits.HTTPLabel{})
-
-	DeleteConfiguredAudienceModelAssociationInput_configuredAudienceModelAssociationIdentifier = DeleteConfiguredAudienceModelAssociationInput.AddMember("configuredAudienceModelAssociationIdentifier", _ConfiguredAudienceModelAssociationIdentifier, &smithytraits.HTTPLabel{})
-
-	DeleteConfiguredAudienceModelAssociationInput_membershipIdentifier = DeleteConfiguredAudienceModelAssociationInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	DeleteConfiguredTableAnalysisRuleInput_configuredTableIdentifier = DeleteConfiguredTableAnalysisRuleInput.AddMember("configuredTableIdentifier", _ConfiguredTableIdentifier, &smithytraits.HTTPLabel{})
-
-	DeleteConfiguredTableAnalysisRuleInput_analysisRuleType = DeleteConfiguredTableAnalysisRuleInput.AddMember("analysisRuleType", ConfiguredTableAnalysisRuleType, &smithytraits.HTTPLabel{})
-
-	DeleteConfiguredTableAssociationAnalysisRuleInput_membershipIdentifier = DeleteConfiguredTableAssociationAnalysisRuleInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	DeleteConfiguredTableAssociationAnalysisRuleInput_configuredTableAssociationIdentifier = DeleteConfiguredTableAssociationAnalysisRuleInput.AddMember("configuredTableAssociationIdentifier", _ConfiguredTableAssociationIdentifier, &smithytraits.HTTPLabel{})
-
-	DeleteConfiguredTableAssociationAnalysisRuleInput_analysisRuleType = DeleteConfiguredTableAssociationAnalysisRuleInput.AddMember("analysisRuleType", ConfiguredTableAssociationAnalysisRuleType, &smithytraits.HTTPLabel{})
-
-	DeleteConfiguredTableAssociationInput_configuredTableAssociationIdentifier = DeleteConfiguredTableAssociationInput.AddMember("configuredTableAssociationIdentifier", _ConfiguredTableAssociationIdentifier, &smithytraits.HTTPLabel{})
-
-	DeleteConfiguredTableAssociationInput_membershipIdentifier = DeleteConfiguredTableAssociationInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	DeleteConfiguredTableInput_configuredTableIdentifier = DeleteConfiguredTableInput.AddMember("configuredTableIdentifier", _ConfiguredTableIdentifier, &smithytraits.HTTPLabel{})
-
-	DeleteIdMappingTableInput_idMappingTableIdentifier = DeleteIdMappingTableInput.AddMember("idMappingTableIdentifier", _UUID, &smithytraits.HTTPLabel{})
-
-	DeleteIdMappingTableInput_membershipIdentifier = DeleteIdMappingTableInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	DeleteIdNamespaceAssociationInput_idNamespaceAssociationIdentifier = DeleteIdNamespaceAssociationInput.AddMember("idNamespaceAssociationIdentifier", _IdNamespaceAssociationIdentifier, &smithytraits.HTTPLabel{})
-
-	DeleteIdNamespaceAssociationInput_membershipIdentifier = DeleteIdNamespaceAssociationInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	DeleteIntermediateTableAnalysisRuleInput_membershipIdentifier = DeleteIntermediateTableAnalysisRuleInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	DeleteIntermediateTableAnalysisRuleInput_intermediateTableIdentifier = DeleteIntermediateTableAnalysisRuleInput.AddMember("intermediateTableIdentifier", _IntermediateTableIdentifier, &smithytraits.HTTPLabel{})
-
-	DeleteIntermediateTableAnalysisRuleInput_analysisRuleType = DeleteIntermediateTableAnalysisRuleInput.AddMember("analysisRuleType", IntermediateTableAnalysisRuleType, &smithytraits.HTTPLabel{})
-
-	DeleteIntermediateTableInput_membershipIdentifier = DeleteIntermediateTableInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	DeleteIntermediateTableInput_intermediateTableIdentifier = DeleteIntermediateTableInput.AddMember("intermediateTableIdentifier", _IntermediateTableIdentifier, &smithytraits.HTTPLabel{})
-
-	DeleteMemberInput_collaborationIdentifier = DeleteMemberInput.AddMember("collaborationIdentifier", _CollaborationIdentifier, &smithytraits.HTTPLabel{})
-
-	DeleteMemberInput_accountId = DeleteMemberInput.AddMember("accountId", _AccountId, &smithytraits.HTTPLabel{})
-
-	DeleteMembershipInput_membershipIdentifier = DeleteMembershipInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	DeletePrivacyBudgetTemplateInput_membershipIdentifier = DeletePrivacyBudgetTemplateInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	DeletePrivacyBudgetTemplateInput_privacyBudgetTemplateIdentifier = DeletePrivacyBudgetTemplateInput.AddMember("privacyBudgetTemplateIdentifier", _PrivacyBudgetTemplateIdentifier, &smithytraits.HTTPLabel{})
-
-	DisallowIntermediateTableInput_membershipIdentifier = DisallowIntermediateTableInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	DisallowIntermediateTableInput_intermediateTableName = DisallowIntermediateTableInput.AddMember("intermediateTableName", _DisplayName)
-
-	DisallowIntermediateTableInput_includeDescendants = DisallowIntermediateTableInput.AddMember("includeDescendants", smithyprelude.Boolean)
-
-	GetAnalysisLogExportInput_membershipIdentifier = GetAnalysisLogExportInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	GetAnalysisLogExportInput_analysisLogExportIdentifier = GetAnalysisLogExportInput.AddMember("analysisLogExportIdentifier", _AnalysisLogExportIdentifier, &smithytraits.HTTPLabel{})
-
-	GetAnalysisLogExportOutput_analysisLogExport = GetAnalysisLogExportOutput.AddMember("analysisLogExport", AnalysisLogExport)
-
-	GetAnalysisTemplateInput_membershipIdentifier = GetAnalysisTemplateInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	GetAnalysisTemplateInput_analysisTemplateIdentifier = GetAnalysisTemplateInput.AddMember("analysisTemplateIdentifier", _AnalysisTemplateIdentifier, &smithytraits.HTTPLabel{})
-
-	GetAnalysisTemplateOutput_analysisTemplate = GetAnalysisTemplateOutput.AddMember("analysisTemplate", AnalysisTemplate)
-
-	GetCollaborationAnalysisTemplateInput_collaborationIdentifier = GetCollaborationAnalysisTemplateInput.AddMember("collaborationIdentifier", _CollaborationIdentifier, &smithytraits.HTTPLabel{})
-
-	GetCollaborationAnalysisTemplateInput_analysisTemplateArn = GetCollaborationAnalysisTemplateInput.AddMember("analysisTemplateArn", _AnalysisTemplateArn, &smithytraits.HTTPLabel{})
-
-	GetCollaborationAnalysisTemplateOutput_collaborationAnalysisTemplate = GetCollaborationAnalysisTemplateOutput.AddMember("collaborationAnalysisTemplate", CollaborationAnalysisTemplate)
-
-	GetCollaborationChangeRequestInput_collaborationIdentifier = GetCollaborationChangeRequestInput.AddMember("collaborationIdentifier", _CollaborationIdentifier, &smithytraits.HTTPLabel{})
-
-	GetCollaborationChangeRequestInput_changeRequestIdentifier = GetCollaborationChangeRequestInput.AddMember("changeRequestIdentifier", _CollaborationChangeRequestIdentifier, &smithytraits.HTTPLabel{})
-
-	GetCollaborationChangeRequestOutput_collaborationChangeRequest = GetCollaborationChangeRequestOutput.AddMember("collaborationChangeRequest", CollaborationChangeRequest)
-
-	GetCollaborationConfiguredAudienceModelAssociationInput_collaborationIdentifier = GetCollaborationConfiguredAudienceModelAssociationInput.AddMember("collaborationIdentifier", _CollaborationIdentifier, &smithytraits.HTTPLabel{})
-
-	GetCollaborationConfiguredAudienceModelAssociationInput_configuredAudienceModelAssociationIdentifier = GetCollaborationConfiguredAudienceModelAssociationInput.AddMember("configuredAudienceModelAssociationIdentifier", _ConfiguredAudienceModelAssociationIdentifier, &smithytraits.HTTPLabel{})
-
-	GetCollaborationConfiguredAudienceModelAssociationOutput_collaborationConfiguredAudienceModelAssociation = GetCollaborationConfiguredAudienceModelAssociationOutput.AddMember("collaborationConfiguredAudienceModelAssociation", CollaborationConfiguredAudienceModelAssociation)
-
-	GetCollaborationIdNamespaceAssociationInput_collaborationIdentifier = GetCollaborationIdNamespaceAssociationInput.AddMember("collaborationIdentifier", _CollaborationIdentifier, &smithytraits.HTTPLabel{})
-
-	GetCollaborationIdNamespaceAssociationInput_idNamespaceAssociationIdentifier = GetCollaborationIdNamespaceAssociationInput.AddMember("idNamespaceAssociationIdentifier", _IdNamespaceAssociationIdentifier, &smithytraits.HTTPLabel{})
-
-	GetCollaborationIdNamespaceAssociationOutput_collaborationIdNamespaceAssociation = GetCollaborationIdNamespaceAssociationOutput.AddMember("collaborationIdNamespaceAssociation", CollaborationIdNamespaceAssociation)
-
-	GetCollaborationInput_collaborationIdentifier = GetCollaborationInput.AddMember("collaborationIdentifier", _CollaborationIdentifier, &smithytraits.HTTPLabel{})
-
-	GetCollaborationOutput_collaboration = GetCollaborationOutput.AddMember("collaboration", Collaboration)
-
-	GetCollaborationPrivacyBudgetTemplateInput_collaborationIdentifier = GetCollaborationPrivacyBudgetTemplateInput.AddMember("collaborationIdentifier", _CollaborationIdentifier, &smithytraits.HTTPLabel{})
-
-	GetCollaborationPrivacyBudgetTemplateInput_privacyBudgetTemplateIdentifier = GetCollaborationPrivacyBudgetTemplateInput.AddMember("privacyBudgetTemplateIdentifier", _PrivacyBudgetTemplateIdentifier, &smithytraits.HTTPLabel{})
-
-	GetCollaborationPrivacyBudgetTemplateOutput_collaborationPrivacyBudgetTemplate = GetCollaborationPrivacyBudgetTemplateOutput.AddMember("collaborationPrivacyBudgetTemplate", CollaborationPrivacyBudgetTemplate)
-
-	GetConfiguredAudienceModelAssociationInput_configuredAudienceModelAssociationIdentifier = GetConfiguredAudienceModelAssociationInput.AddMember("configuredAudienceModelAssociationIdentifier", _ConfiguredAudienceModelAssociationIdentifier, &smithytraits.HTTPLabel{})
-
-	GetConfiguredAudienceModelAssociationInput_membershipIdentifier = GetConfiguredAudienceModelAssociationInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	GetConfiguredAudienceModelAssociationOutput_configuredAudienceModelAssociation = GetConfiguredAudienceModelAssociationOutput.AddMember("configuredAudienceModelAssociation", ConfiguredAudienceModelAssociation)
-
-	GetConfiguredTableAnalysisRuleInput_configuredTableIdentifier = GetConfiguredTableAnalysisRuleInput.AddMember("configuredTableIdentifier", _ConfiguredTableIdentifier, &smithytraits.HTTPLabel{})
-
-	GetConfiguredTableAnalysisRuleInput_analysisRuleType = GetConfiguredTableAnalysisRuleInput.AddMember("analysisRuleType", ConfiguredTableAnalysisRuleType, &smithytraits.HTTPLabel{})
-
-	GetConfiguredTableAnalysisRuleOutput_analysisRule = GetConfiguredTableAnalysisRuleOutput.AddMember("analysisRule", ConfiguredTableAnalysisRule)
-
-	GetConfiguredTableAssociationAnalysisRuleInput_membershipIdentifier = GetConfiguredTableAssociationAnalysisRuleInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	GetConfiguredTableAssociationAnalysisRuleInput_configuredTableAssociationIdentifier = GetConfiguredTableAssociationAnalysisRuleInput.AddMember("configuredTableAssociationIdentifier", _ConfiguredTableAssociationIdentifier, &smithytraits.HTTPLabel{})
-
-	GetConfiguredTableAssociationAnalysisRuleInput_analysisRuleType = GetConfiguredTableAssociationAnalysisRuleInput.AddMember("analysisRuleType", ConfiguredTableAssociationAnalysisRuleType, &smithytraits.HTTPLabel{})
-
-	GetConfiguredTableAssociationAnalysisRuleOutput_analysisRule = GetConfiguredTableAssociationAnalysisRuleOutput.AddMember("analysisRule", ConfiguredTableAssociationAnalysisRule)
-
-	GetConfiguredTableAssociationInput_configuredTableAssociationIdentifier = GetConfiguredTableAssociationInput.AddMember("configuredTableAssociationIdentifier", _ConfiguredTableAssociationIdentifier, &smithytraits.HTTPLabel{})
-
-	GetConfiguredTableAssociationInput_membershipIdentifier = GetConfiguredTableAssociationInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	GetConfiguredTableAssociationOutput_configuredTableAssociation = GetConfiguredTableAssociationOutput.AddMember("configuredTableAssociation", ConfiguredTableAssociation)
-
-	GetConfiguredTableInput_configuredTableIdentifier = GetConfiguredTableInput.AddMember("configuredTableIdentifier", _ConfiguredTableIdentifier, &smithytraits.HTTPLabel{})
-
-	GetConfiguredTableOutput_configuredTable = GetConfiguredTableOutput.AddMember("configuredTable", ConfiguredTable)
-
-	GetIdMappingTableInput_idMappingTableIdentifier = GetIdMappingTableInput.AddMember("idMappingTableIdentifier", _UUID, &smithytraits.HTTPLabel{})
-
-	GetIdMappingTableInput_membershipIdentifier = GetIdMappingTableInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	GetIdMappingTableOutput_idMappingTable = GetIdMappingTableOutput.AddMember("idMappingTable", IdMappingTable)
-
-	GetIdNamespaceAssociationInput_idNamespaceAssociationIdentifier = GetIdNamespaceAssociationInput.AddMember("idNamespaceAssociationIdentifier", _IdNamespaceAssociationIdentifier, &smithytraits.HTTPLabel{})
-
-	GetIdNamespaceAssociationInput_membershipIdentifier = GetIdNamespaceAssociationInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	GetIdNamespaceAssociationOutput_idNamespaceAssociation = GetIdNamespaceAssociationOutput.AddMember("idNamespaceAssociation", IdNamespaceAssociation)
-
-	GetIntermediateTableAnalysisRuleInput_membershipIdentifier = GetIntermediateTableAnalysisRuleInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	GetIntermediateTableAnalysisRuleInput_intermediateTableIdentifier = GetIntermediateTableAnalysisRuleInput.AddMember("intermediateTableIdentifier", _IntermediateTableIdentifier, &smithytraits.HTTPLabel{})
-
-	GetIntermediateTableAnalysisRuleInput_analysisRuleType = GetIntermediateTableAnalysisRuleInput.AddMember("analysisRuleType", IntermediateTableAnalysisRuleType, &smithytraits.HTTPLabel{})
-
-	GetIntermediateTableAnalysisRuleOutput_analysisRule = GetIntermediateTableAnalysisRuleOutput.AddMember("analysisRule", IntermediateTableAnalysisRule)
-
-	GetIntermediateTableInput_intermediateTableIdentifier = GetIntermediateTableInput.AddMember("intermediateTableIdentifier", _IntermediateTableIdentifier, &smithytraits.HTTPLabel{})
-
-	GetIntermediateTableInput_membershipIdentifier = GetIntermediateTableInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	GetIntermediateTableOutput_intermediateTable = GetIntermediateTableOutput.AddMember("intermediateTable", IntermediateTable)
-
-	GetMembershipInput_membershipIdentifier = GetMembershipInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	GetMembershipOutput_membership = GetMembershipOutput.AddMember("membership", Membership)
-
-	GetPrivacyBudgetTemplateInput_membershipIdentifier = GetPrivacyBudgetTemplateInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	GetPrivacyBudgetTemplateInput_privacyBudgetTemplateIdentifier = GetPrivacyBudgetTemplateInput.AddMember("privacyBudgetTemplateIdentifier", _PrivacyBudgetTemplateIdentifier, &smithytraits.HTTPLabel{})
-
-	GetPrivacyBudgetTemplateOutput_privacyBudgetTemplate = GetPrivacyBudgetTemplateOutput.AddMember("privacyBudgetTemplate", PrivacyBudgetTemplate)
-
-	GetProtectedJobInput_membershipIdentifier = GetProtectedJobInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	GetProtectedJobInput_protectedJobIdentifier = GetProtectedJobInput.AddMember("protectedJobIdentifier", _ProtectedJobIdentifier, &smithytraits.HTTPLabel{})
-
-	GetProtectedJobOutput_protectedJob = GetProtectedJobOutput.AddMember("protectedJob", ProtectedJob)
-
-	GetProtectedQueryInput_membershipIdentifier = GetProtectedQueryInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	GetProtectedQueryInput_protectedQueryIdentifier = GetProtectedQueryInput.AddMember("protectedQueryIdentifier", _ProtectedQueryIdentifier, &smithytraits.HTTPLabel{})
-
-	GetProtectedQueryOutput_protectedQuery = GetProtectedQueryOutput.AddMember("protectedQuery", ProtectedQuery)
-
-	GetSchemaAnalysisRuleInput_collaborationIdentifier = GetSchemaAnalysisRuleInput.AddMember("collaborationIdentifier", _CollaborationIdentifier, &smithytraits.HTTPLabel{})
-
-	GetSchemaAnalysisRuleInput_name = GetSchemaAnalysisRuleInput.AddMember("name", _TableAlias, &smithytraits.HTTPLabel{})
-
-	GetSchemaAnalysisRuleInput_type = GetSchemaAnalysisRuleInput.AddMember("type", AnalysisRuleType, &smithytraits.HTTPLabel{})
-
-	GetSchemaAnalysisRuleOutput_analysisRule = GetSchemaAnalysisRuleOutput.AddMember("analysisRule", AnalysisRule)
-
-	GetSchemaInput_collaborationIdentifier = GetSchemaInput.AddMember("collaborationIdentifier", _CollaborationIdentifier, &smithytraits.HTTPLabel{})
-
-	GetSchemaInput_name = GetSchemaInput.AddMember("name", _TableAlias, &smithytraits.HTTPLabel{})
-
-	GetSchemaOutput_schema = GetSchemaOutput.AddMember("schema", Schema)
-
-	ListAnalysisLogExportsInput_membershipIdentifier = ListAnalysisLogExportsInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	ListAnalysisLogExportsInput_analysisIdentifier = ListAnalysisLogExportsInput.AddMember("analysisIdentifier", _UUID, &smithytraits.HTTPQuery{Name: "analysisIdentifier"})
-
-	ListAnalysisLogExportsInput_status = ListAnalysisLogExportsInput.AddMember("status", AnalysisLogExportStatus, &smithytraits.HTTPQuery{Name: "status"})
-
-	ListAnalysisLogExportsInput_nextToken = ListAnalysisLogExportsInput.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListAnalysisLogExportsInput_maxResults = ListAnalysisLogExportsInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListAnalysisLogExportsOutput_nextToken = ListAnalysisLogExportsOutput.AddMember("nextToken", _PaginationToken)
-
-	ListAnalysisLogExportsOutput_analysisLogExports = ListAnalysisLogExportsOutput.AddMember("analysisLogExports", _AnalysisLogExportSummaryList)
-
-	ListAnalysisTemplatesInput_membershipIdentifier = ListAnalysisTemplatesInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	ListAnalysisTemplatesInput_nextToken = ListAnalysisTemplatesInput.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListAnalysisTemplatesInput_maxResults = ListAnalysisTemplatesInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListAnalysisTemplatesOutput_nextToken = ListAnalysisTemplatesOutput.AddMember("nextToken", _PaginationToken)
-
-	ListAnalysisTemplatesOutput_analysisTemplateSummaries = ListAnalysisTemplatesOutput.AddMember("analysisTemplateSummaries", _AnalysisTemplateSummaryList)
-
-	ListCollaborationAnalysisTemplatesInput_collaborationIdentifier = ListCollaborationAnalysisTemplatesInput.AddMember("collaborationIdentifier", _CollaborationIdentifier, &smithytraits.HTTPLabel{})
-
-	ListCollaborationAnalysisTemplatesInput_nextToken = ListCollaborationAnalysisTemplatesInput.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListCollaborationAnalysisTemplatesInput_maxResults = ListCollaborationAnalysisTemplatesInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListCollaborationAnalysisTemplatesOutput_nextToken = ListCollaborationAnalysisTemplatesOutput.AddMember("nextToken", _PaginationToken)
-
-	ListCollaborationAnalysisTemplatesOutput_collaborationAnalysisTemplateSummaries = ListCollaborationAnalysisTemplatesOutput.AddMember("collaborationAnalysisTemplateSummaries", _CollaborationAnalysisTemplateSummaryList)
-
-	ListCollaborationChangeRequestsInput_collaborationIdentifier = ListCollaborationChangeRequestsInput.AddMember("collaborationIdentifier", _CollaborationIdentifier, &smithytraits.HTTPLabel{})
-
-	ListCollaborationChangeRequestsInput_status = ListCollaborationChangeRequestsInput.AddMember("status", ChangeRequestStatus, &smithytraits.HTTPQuery{Name: "status"})
-
-	ListCollaborationChangeRequestsInput_nextToken = ListCollaborationChangeRequestsInput.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListCollaborationChangeRequestsInput_maxResults = ListCollaborationChangeRequestsInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListCollaborationChangeRequestsOutput_collaborationChangeRequestSummaries = ListCollaborationChangeRequestsOutput.AddMember("collaborationChangeRequestSummaries", _CollaborationChangeRequestSummaryList)
-
-	ListCollaborationChangeRequestsOutput_nextToken = ListCollaborationChangeRequestsOutput.AddMember("nextToken", _PaginationToken)
-
-	ListCollaborationConfiguredAudienceModelAssociationsInput_collaborationIdentifier = ListCollaborationConfiguredAudienceModelAssociationsInput.AddMember("collaborationIdentifier", _CollaborationIdentifier, &smithytraits.HTTPLabel{})
-
-	ListCollaborationConfiguredAudienceModelAssociationsInput_nextToken = ListCollaborationConfiguredAudienceModelAssociationsInput.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListCollaborationConfiguredAudienceModelAssociationsInput_maxResults = ListCollaborationConfiguredAudienceModelAssociationsInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListCollaborationConfiguredAudienceModelAssociationsOutput_collaborationConfiguredAudienceModelAssociationSummaries = ListCollaborationConfiguredAudienceModelAssociationsOutput.AddMember("collaborationConfiguredAudienceModelAssociationSummaries", _CollaborationConfiguredAudienceModelAssociationSummaryList)
-
-	ListCollaborationConfiguredAudienceModelAssociationsOutput_nextToken = ListCollaborationConfiguredAudienceModelAssociationsOutput.AddMember("nextToken", _PaginationToken)
-
-	ListCollaborationIdNamespaceAssociationsInput_collaborationIdentifier = ListCollaborationIdNamespaceAssociationsInput.AddMember("collaborationIdentifier", _CollaborationIdentifier, &smithytraits.HTTPLabel{})
-
-	ListCollaborationIdNamespaceAssociationsInput_nextToken = ListCollaborationIdNamespaceAssociationsInput.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListCollaborationIdNamespaceAssociationsInput_maxResults = ListCollaborationIdNamespaceAssociationsInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListCollaborationIdNamespaceAssociationsOutput_nextToken = ListCollaborationIdNamespaceAssociationsOutput.AddMember("nextToken", _PaginationToken)
-
-	ListCollaborationIdNamespaceAssociationsOutput_collaborationIdNamespaceAssociationSummaries = ListCollaborationIdNamespaceAssociationsOutput.AddMember("collaborationIdNamespaceAssociationSummaries", _CollaborationIdNamespaceAssociationSummaryList)
-
-	ListCollaborationPrivacyBudgetsInput_collaborationIdentifier = ListCollaborationPrivacyBudgetsInput.AddMember("collaborationIdentifier", _CollaborationIdentifier, &smithytraits.HTTPLabel{})
-
-	ListCollaborationPrivacyBudgetsInput_privacyBudgetType = ListCollaborationPrivacyBudgetsInput.AddMember("privacyBudgetType", PrivacyBudgetType, &smithytraits.HTTPQuery{Name: "privacyBudgetType"})
-
-	ListCollaborationPrivacyBudgetsInput_maxResults = ListCollaborationPrivacyBudgetsInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListCollaborationPrivacyBudgetsInput_nextToken = ListCollaborationPrivacyBudgetsInput.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListCollaborationPrivacyBudgetsInput_accessBudgetResourceArn = ListCollaborationPrivacyBudgetsInput.AddMember("accessBudgetResourceArn", _BudgetedResourceArn, &smithytraits.HTTPQuery{Name: "accessBudgetResourceArn"})
-
-	ListCollaborationPrivacyBudgetsOutput_collaborationPrivacyBudgetSummaries = ListCollaborationPrivacyBudgetsOutput.AddMember("collaborationPrivacyBudgetSummaries", _CollaborationPrivacyBudgetSummaryList)
-
-	ListCollaborationPrivacyBudgetsOutput_nextToken = ListCollaborationPrivacyBudgetsOutput.AddMember("nextToken", _PaginationToken)
-
-	ListCollaborationPrivacyBudgetTemplatesInput_collaborationIdentifier = ListCollaborationPrivacyBudgetTemplatesInput.AddMember("collaborationIdentifier", _CollaborationIdentifier, &smithytraits.HTTPLabel{})
-
-	ListCollaborationPrivacyBudgetTemplatesInput_nextToken = ListCollaborationPrivacyBudgetTemplatesInput.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListCollaborationPrivacyBudgetTemplatesInput_maxResults = ListCollaborationPrivacyBudgetTemplatesInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListCollaborationPrivacyBudgetTemplatesOutput_nextToken = ListCollaborationPrivacyBudgetTemplatesOutput.AddMember("nextToken", _PaginationToken)
-
-	ListCollaborationPrivacyBudgetTemplatesOutput_collaborationPrivacyBudgetTemplateSummaries = ListCollaborationPrivacyBudgetTemplatesOutput.AddMember("collaborationPrivacyBudgetTemplateSummaries", _CollaborationPrivacyBudgetTemplateSummaryList)
-
-	ListCollaborationsInput_nextToken = ListCollaborationsInput.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListCollaborationsInput_maxResults = ListCollaborationsInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListCollaborationsInput_memberStatus = ListCollaborationsInput.AddMember("memberStatus", _FilterableMemberStatus, &smithytraits.HTTPQuery{Name: "memberStatus"})
-
-	ListCollaborationsOutput_nextToken = ListCollaborationsOutput.AddMember("nextToken", _PaginationToken)
-
-	ListCollaborationsOutput_collaborationList = ListCollaborationsOutput.AddMember("collaborationList", _CollaborationSummaryList)
-
-	ListConfiguredAudienceModelAssociationsInput_membershipIdentifier = ListConfiguredAudienceModelAssociationsInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	ListConfiguredAudienceModelAssociationsInput_nextToken = ListConfiguredAudienceModelAssociationsInput.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListConfiguredAudienceModelAssociationsInput_maxResults = ListConfiguredAudienceModelAssociationsInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListConfiguredAudienceModelAssociationsOutput_configuredAudienceModelAssociationSummaries = ListConfiguredAudienceModelAssociationsOutput.AddMember("configuredAudienceModelAssociationSummaries", _ConfiguredAudienceModelAssociationSummaryList)
-
-	ListConfiguredAudienceModelAssociationsOutput_nextToken = ListConfiguredAudienceModelAssociationsOutput.AddMember("nextToken", _PaginationToken)
-
-	ListConfiguredTableAssociationsInput_membershipIdentifier = ListConfiguredTableAssociationsInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	ListConfiguredTableAssociationsInput_nextToken = ListConfiguredTableAssociationsInput.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListConfiguredTableAssociationsInput_maxResults = ListConfiguredTableAssociationsInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListConfiguredTableAssociationsOutput_configuredTableAssociationSummaries = ListConfiguredTableAssociationsOutput.AddMember("configuredTableAssociationSummaries", _ConfiguredTableAssociationSummaryList)
-
-	ListConfiguredTableAssociationsOutput_nextToken = ListConfiguredTableAssociationsOutput.AddMember("nextToken", _PaginationToken)
-
-	ListConfiguredTablesInput_nextToken = ListConfiguredTablesInput.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListConfiguredTablesInput_maxResults = ListConfiguredTablesInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListConfiguredTablesOutput_configuredTableSummaries = ListConfiguredTablesOutput.AddMember("configuredTableSummaries", _ConfiguredTableSummaryList)
-
-	ListConfiguredTablesOutput_nextToken = ListConfiguredTablesOutput.AddMember("nextToken", _PaginationToken)
-
-	ListIdMappingTablesInput_membershipIdentifier = ListIdMappingTablesInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	ListIdMappingTablesInput_nextToken = ListIdMappingTablesInput.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListIdMappingTablesInput_maxResults = ListIdMappingTablesInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListIdMappingTablesOutput_idMappingTableSummaries = ListIdMappingTablesOutput.AddMember("idMappingTableSummaries", _IdMappingTableSummaryList)
-
-	ListIdMappingTablesOutput_nextToken = ListIdMappingTablesOutput.AddMember("nextToken", _PaginationToken)
-
-	ListIdNamespaceAssociationsInput_membershipIdentifier = ListIdNamespaceAssociationsInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	ListIdNamespaceAssociationsInput_nextToken = ListIdNamespaceAssociationsInput.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListIdNamespaceAssociationsInput_maxResults = ListIdNamespaceAssociationsInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListIdNamespaceAssociationsOutput_nextToken = ListIdNamespaceAssociationsOutput.AddMember("nextToken", _PaginationToken)
-
-	ListIdNamespaceAssociationsOutput_idNamespaceAssociationSummaries = ListIdNamespaceAssociationsOutput.AddMember("idNamespaceAssociationSummaries", _IdNamespaceAssociationSummaryList)
-
-	ListIntermediateTablesInput_membershipIdentifier = ListIntermediateTablesInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	ListIntermediateTablesInput_nextToken = ListIntermediateTablesInput.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListIntermediateTablesInput_maxResults = ListIntermediateTablesInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListIntermediateTablesOutput_intermediateTableSummaries = ListIntermediateTablesOutput.AddMember("intermediateTableSummaries", _IntermediateTableSummaryList)
-
-	ListIntermediateTablesOutput_nextToken = ListIntermediateTablesOutput.AddMember("nextToken", _PaginationToken)
-
-	ListIntermediateTableVersionsInput_membershipIdentifier = ListIntermediateTableVersionsInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	ListIntermediateTableVersionsInput_intermediateTableIdentifier = ListIntermediateTableVersionsInput.AddMember("intermediateTableIdentifier", _IntermediateTableIdentifier, &smithytraits.HTTPLabel{})
-
-	ListIntermediateTableVersionsInput_nextToken = ListIntermediateTableVersionsInput.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListIntermediateTableVersionsInput_maxResults = ListIntermediateTableVersionsInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListIntermediateTableVersionsOutput_intermediateTableVersionSummaries = ListIntermediateTableVersionsOutput.AddMember("intermediateTableVersionSummaries", _IntermediateTableVersionSummaryList)
-
-	ListIntermediateTableVersionsOutput_nextToken = ListIntermediateTableVersionsOutput.AddMember("nextToken", _PaginationToken)
-
-	ListMembershipsInput_nextToken = ListMembershipsInput.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListMembershipsInput_maxResults = ListMembershipsInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListMembershipsInput_status = ListMembershipsInput.AddMember("status", _MembershipStatus, &smithytraits.HTTPQuery{Name: "status"})
-
-	ListMembershipsOutput_nextToken = ListMembershipsOutput.AddMember("nextToken", _PaginationToken)
-
-	ListMembershipsOutput_membershipSummaries = ListMembershipsOutput.AddMember("membershipSummaries", _MembershipSummaryList)
-
-	ListMembersInput_collaborationIdentifier = ListMembersInput.AddMember("collaborationIdentifier", _CollaborationIdentifier, &smithytraits.HTTPLabel{})
-
-	ListMembersInput_nextToken = ListMembersInput.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListMembersInput_maxResults = ListMembersInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListMembersOutput_nextToken = ListMembersOutput.AddMember("nextToken", _PaginationToken)
-
-	ListMembersOutput_memberSummaries = ListMembersOutput.AddMember("memberSummaries", _MemberSummaryList)
-
-	ListPrivacyBudgetsInput_membershipIdentifier = ListPrivacyBudgetsInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	ListPrivacyBudgetsInput_privacyBudgetType = ListPrivacyBudgetsInput.AddMember("privacyBudgetType", PrivacyBudgetType, &smithytraits.HTTPQuery{Name: "privacyBudgetType"})
-
-	ListPrivacyBudgetsInput_nextToken = ListPrivacyBudgetsInput.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListPrivacyBudgetsInput_maxResults = ListPrivacyBudgetsInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListPrivacyBudgetsInput_accessBudgetResourceArn = ListPrivacyBudgetsInput.AddMember("accessBudgetResourceArn", _BudgetedResourceArn, &smithytraits.HTTPQuery{Name: "accessBudgetResourceArn"})
-
-	ListPrivacyBudgetsOutput_privacyBudgetSummaries = ListPrivacyBudgetsOutput.AddMember("privacyBudgetSummaries", _PrivacyBudgetSummaryList)
-
-	ListPrivacyBudgetsOutput_nextToken = ListPrivacyBudgetsOutput.AddMember("nextToken", _PaginationToken)
-
-	ListPrivacyBudgetTemplatesInput_membershipIdentifier = ListPrivacyBudgetTemplatesInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	ListPrivacyBudgetTemplatesInput_nextToken = ListPrivacyBudgetTemplatesInput.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListPrivacyBudgetTemplatesInput_maxResults = ListPrivacyBudgetTemplatesInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListPrivacyBudgetTemplatesOutput_nextToken = ListPrivacyBudgetTemplatesOutput.AddMember("nextToken", _PaginationToken)
-
-	ListPrivacyBudgetTemplatesOutput_privacyBudgetTemplateSummaries = ListPrivacyBudgetTemplatesOutput.AddMember("privacyBudgetTemplateSummaries", _PrivacyBudgetTemplateSummaryList)
-
-	ListProtectedJobsInput_membershipIdentifier = ListProtectedJobsInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	ListProtectedJobsInput_status = ListProtectedJobsInput.AddMember("status", ProtectedJobStatus, &smithytraits.HTTPQuery{Name: "status"})
-
-	ListProtectedJobsInput_nextToken = ListProtectedJobsInput.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListProtectedJobsInput_maxResults = ListProtectedJobsInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListProtectedJobsOutput_nextToken = ListProtectedJobsOutput.AddMember("nextToken", _PaginationToken)
-
-	ListProtectedJobsOutput_protectedJobs = ListProtectedJobsOutput.AddMember("protectedJobs", _ProtectedJobSummaryList)
-
-	ListProtectedQueriesInput_membershipIdentifier = ListProtectedQueriesInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	ListProtectedQueriesInput_status = ListProtectedQueriesInput.AddMember("status", _ProtectedQueryStatus, &smithytraits.HTTPQuery{Name: "status"})
-
-	ListProtectedQueriesInput_nextToken = ListProtectedQueriesInput.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListProtectedQueriesInput_maxResults = ListProtectedQueriesInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListProtectedQueriesOutput_nextToken = ListProtectedQueriesOutput.AddMember("nextToken", _PaginationToken)
-
-	ListProtectedQueriesOutput_protectedQueries = ListProtectedQueriesOutput.AddMember("protectedQueries", _ProtectedQuerySummaryList)
-
-	ListSchemasInput_collaborationIdentifier = ListSchemasInput.AddMember("collaborationIdentifier", _CollaborationIdentifier, &smithytraits.HTTPLabel{})
-
-	ListSchemasInput_schemaType = ListSchemasInput.AddMember("schemaType", SchemaType, &smithytraits.HTTPQuery{Name: "schemaType"})
-
-	ListSchemasInput_nextToken = ListSchemasInput.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListSchemasInput_maxResults = ListSchemasInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListSchemasOutput_schemaSummaries = ListSchemasOutput.AddMember("schemaSummaries", _SchemaSummaryList)
-
-	ListSchemasOutput_nextToken = ListSchemasOutput.AddMember("nextToken", _PaginationToken)
-
-	ListTagsForResourceInput_resourceArn = ListTagsForResourceInput.AddMember("resourceArn", _CleanroomsArn, &smithytraits.HTTPLabel{})
-
-	ListTagsForResourceOutput_tags = ListTagsForResourceOutput.AddMember("tags", _TagMap)
-
-	PopulateIdMappingTableInput_idMappingTableIdentifier = PopulateIdMappingTableInput.AddMember("idMappingTableIdentifier", _UUID, &smithytraits.HTTPLabel{})
-
-	PopulateIdMappingTableInput_membershipIdentifier = PopulateIdMappingTableInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	PopulateIdMappingTableInput_jobType = PopulateIdMappingTableInput.AddMember("jobType", JobType)
-
-	PopulateIdMappingTableOutput_idMappingJobId = PopulateIdMappingTableOutput.AddMember("idMappingJobId", _UUID)
-
-	PopulateIntermediateTableInput_intermediateTableIdentifier = PopulateIntermediateTableInput.AddMember("intermediateTableIdentifier", _IntermediateTableIdentifier, &smithytraits.HTTPLabel{})
-
-	PopulateIntermediateTableInput_membershipIdentifier = PopulateIntermediateTableInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	PopulateIntermediateTableInput_parameters = PopulateIntermediateTableInput.AddMember("parameters", _ParameterMap)
-
-	PopulateIntermediateTableInput_computeConfiguration = PopulateIntermediateTableInput.AddMember("computeConfiguration", IntermediateTableComputeConfiguration)
-
-	PopulateIntermediateTableInput_analysisPayerAccountId = PopulateIntermediateTableInput.AddMember("analysisPayerAccountId", _AccountId)
-
-	PopulateIntermediateTableOutput_analysisId = PopulateIntermediateTableOutput.AddMember("analysisId", _AnalysisIdentifier)
-
-	PopulateIntermediateTableOutput_analysisType = PopulateIntermediateTableOutput.AddMember("analysisType", PopulateIntermediateTableAnalysisType)
-
-	PopulateIntermediateTableOutput_versionId = PopulateIntermediateTableOutput.AddMember("versionId", _UUID)
-
-	PreviewPrivacyImpactInput_membershipIdentifier = PreviewPrivacyImpactInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	PreviewPrivacyImpactInput_parameters = PreviewPrivacyImpactInput.AddMember("parameters", PreviewPrivacyImpactParametersInput)
-
-	PreviewPrivacyImpactOutput_privacyImpact = PreviewPrivacyImpactOutput.AddMember("privacyImpact", PrivacyImpact)
-
-	StartAnalysisLogExportInput_membershipIdentifier = StartAnalysisLogExportInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	StartAnalysisLogExportInput_analysisId = StartAnalysisLogExportInput.AddMember("analysisId", _UUID)
-
-	StartAnalysisLogExportInput_analysisType = StartAnalysisLogExportInput.AddMember("analysisType", LogExportAnalysisType)
-
-	StartAnalysisLogExportInput_resultConfiguration = StartAnalysisLogExportInput.AddMember("resultConfiguration", AnalysisLogExportResultConfiguration)
-
-	StartAnalysisLogExportOutput_analysisLogExport = StartAnalysisLogExportOutput.AddMember("analysisLogExport", AnalysisLogExport)
-
-	StartProtectedJobInput_type = StartProtectedJobInput.AddMember("type", ProtectedJobType)
-
-	StartProtectedJobInput_membershipIdentifier = StartProtectedJobInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	StartProtectedJobInput_jobParameters = StartProtectedJobInput.AddMember("jobParameters", ProtectedJobParameters)
-
-	StartProtectedJobInput_resultConfiguration = StartProtectedJobInput.AddMember("resultConfiguration", ProtectedJobResultConfigurationInput)
-
-	StartProtectedJobInput_computeConfiguration = StartProtectedJobInput.AddMember("computeConfiguration", ProtectedJobComputeConfiguration)
-
-	StartProtectedJobInput_jobComputePayerAccountId = StartProtectedJobInput.AddMember("jobComputePayerAccountId", _AccountId)
-
-	StartProtectedJobOutput_protectedJob = StartProtectedJobOutput.AddMember("protectedJob", ProtectedJob)
-
-	StartProtectedQueryInput_type = StartProtectedQueryInput.AddMember("type", _ProtectedQueryType)
-
-	StartProtectedQueryInput_membershipIdentifier = StartProtectedQueryInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	StartProtectedQueryInput_sqlParameters = StartProtectedQueryInput.AddMember("sqlParameters", ProtectedQuerySQLParameters)
-
-	StartProtectedQueryInput_resultConfiguration = StartProtectedQueryInput.AddMember("resultConfiguration", ProtectedQueryResultConfiguration)
-
-	StartProtectedQueryInput_computeConfiguration = StartProtectedQueryInput.AddMember("computeConfiguration", ComputeConfiguration)
-
-	StartProtectedQueryInput_queryComputePayerAccountId = StartProtectedQueryInput.AddMember("queryComputePayerAccountId", _AccountId)
-
-	StartProtectedQueryOutput_protectedQuery = StartProtectedQueryOutput.AddMember("protectedQuery", ProtectedQuery)
-
-	TagResourceInput_resourceArn = TagResourceInput.AddMember("resourceArn", _CleanroomsArn, &smithytraits.HTTPLabel{})
-
-	TagResourceInput_tags = TagResourceInput.AddMember("tags", _TagMap)
-
-	UntagResourceInput_resourceArn = UntagResourceInput.AddMember("resourceArn", _CleanroomsArn, &smithytraits.HTTPLabel{})
-
-	UntagResourceInput_tagKeys = UntagResourceInput.AddMember("tagKeys", _TagKeys, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdateAnalysisTemplateInput_membershipIdentifier = UpdateAnalysisTemplateInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateAnalysisTemplateInput_analysisTemplateIdentifier = UpdateAnalysisTemplateInput.AddMember("analysisTemplateIdentifier", _AnalysisTemplateIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateAnalysisTemplateInput_description = UpdateAnalysisTemplateInput.AddMember("description", _ResourceDescription)
-
-	UpdateAnalysisTemplateOutput_analysisTemplate = UpdateAnalysisTemplateOutput.AddMember("analysisTemplate", AnalysisTemplate)
-
-	UpdateCollaborationChangeRequestInput_collaborationIdentifier = UpdateCollaborationChangeRequestInput.AddMember("collaborationIdentifier", _CollaborationIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateCollaborationChangeRequestInput_changeRequestIdentifier = UpdateCollaborationChangeRequestInput.AddMember("changeRequestIdentifier", _CollaborationChangeRequestIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateCollaborationChangeRequestInput_action = UpdateCollaborationChangeRequestInput.AddMember("action", ChangeRequestAction)
-
-	UpdateCollaborationChangeRequestOutput_collaborationChangeRequest = UpdateCollaborationChangeRequestOutput.AddMember("collaborationChangeRequest", CollaborationChangeRequest)
-
-	UpdateCollaborationInput_collaborationIdentifier = UpdateCollaborationInput.AddMember("collaborationIdentifier", _CollaborationIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateCollaborationInput_name = UpdateCollaborationInput.AddMember("name", _CollaborationName)
-
-	UpdateCollaborationInput_description = UpdateCollaborationInput.AddMember("description", _CollaborationDescription)
-
-	UpdateCollaborationInput_analyticsEngine = UpdateCollaborationInput.AddMember("analyticsEngine", AnalyticsEngine)
-
-	UpdateCollaborationOutput_collaboration = UpdateCollaborationOutput.AddMember("collaboration", Collaboration)
-
-	UpdateConfiguredAudienceModelAssociationInput_configuredAudienceModelAssociationIdentifier = UpdateConfiguredAudienceModelAssociationInput.AddMember("configuredAudienceModelAssociationIdentifier", _ConfiguredAudienceModelAssociationIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateConfiguredAudienceModelAssociationInput_membershipIdentifier = UpdateConfiguredAudienceModelAssociationInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateConfiguredAudienceModelAssociationInput_description = UpdateConfiguredAudienceModelAssociationInput.AddMember("description", _ResourceDescription)
-
-	UpdateConfiguredAudienceModelAssociationInput_name = UpdateConfiguredAudienceModelAssociationInput.AddMember("name", _ConfiguredAudienceModelAssociationName)
-
-	UpdateConfiguredAudienceModelAssociationOutput_configuredAudienceModelAssociation = UpdateConfiguredAudienceModelAssociationOutput.AddMember("configuredAudienceModelAssociation", ConfiguredAudienceModelAssociation)
-
-	UpdateConfiguredTableAnalysisRuleInput_configuredTableIdentifier = UpdateConfiguredTableAnalysisRuleInput.AddMember("configuredTableIdentifier", _ConfiguredTableIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateConfiguredTableAnalysisRuleInput_analysisRuleType = UpdateConfiguredTableAnalysisRuleInput.AddMember("analysisRuleType", ConfiguredTableAnalysisRuleType, &smithytraits.HTTPLabel{})
-
-	UpdateConfiguredTableAnalysisRuleInput_analysisRulePolicy = UpdateConfiguredTableAnalysisRuleInput.AddMember("analysisRulePolicy", ConfiguredTableAnalysisRulePolicy)
-
-	UpdateConfiguredTableAnalysisRuleOutput_analysisRule = UpdateConfiguredTableAnalysisRuleOutput.AddMember("analysisRule", ConfiguredTableAnalysisRule)
-
-	UpdateConfiguredTableAssociationAnalysisRuleInput_membershipIdentifier = UpdateConfiguredTableAssociationAnalysisRuleInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateConfiguredTableAssociationAnalysisRuleInput_configuredTableAssociationIdentifier = UpdateConfiguredTableAssociationAnalysisRuleInput.AddMember("configuredTableAssociationIdentifier", _ConfiguredTableAssociationIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateConfiguredTableAssociationAnalysisRuleInput_analysisRuleType = UpdateConfiguredTableAssociationAnalysisRuleInput.AddMember("analysisRuleType", ConfiguredTableAssociationAnalysisRuleType, &smithytraits.HTTPLabel{})
-
-	UpdateConfiguredTableAssociationAnalysisRuleInput_analysisRulePolicy = UpdateConfiguredTableAssociationAnalysisRuleInput.AddMember("analysisRulePolicy", ConfiguredTableAssociationAnalysisRulePolicy)
-
-	UpdateConfiguredTableAssociationAnalysisRuleOutput_analysisRule = UpdateConfiguredTableAssociationAnalysisRuleOutput.AddMember("analysisRule", ConfiguredTableAssociationAnalysisRule)
-
-	UpdateConfiguredTableAssociationInput_configuredTableAssociationIdentifier = UpdateConfiguredTableAssociationInput.AddMember("configuredTableAssociationIdentifier", _ConfiguredTableAssociationIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateConfiguredTableAssociationInput_membershipIdentifier = UpdateConfiguredTableAssociationInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateConfiguredTableAssociationInput_description = UpdateConfiguredTableAssociationInput.AddMember("description", _TableDescription)
-
-	UpdateConfiguredTableAssociationInput_roleArn = UpdateConfiguredTableAssociationInput.AddMember("roleArn", _RoleArn)
-
-	UpdateConfiguredTableAssociationOutput_configuredTableAssociation = UpdateConfiguredTableAssociationOutput.AddMember("configuredTableAssociation", ConfiguredTableAssociation)
-
-	UpdateConfiguredTableInput_configuredTableIdentifier = UpdateConfiguredTableInput.AddMember("configuredTableIdentifier", _ConfiguredTableIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateConfiguredTableInput_name = UpdateConfiguredTableInput.AddMember("name", _DisplayName)
-
-	UpdateConfiguredTableInput_description = UpdateConfiguredTableInput.AddMember("description", _TableDescription)
-
-	UpdateConfiguredTableInput_tableReference = UpdateConfiguredTableInput.AddMember("tableReference", TableReference)
-
-	UpdateConfiguredTableInput_allowedColumns = UpdateConfiguredTableInput.AddMember("allowedColumns", _AllowedColumnList)
-
-	UpdateConfiguredTableInput_analysisMethod = UpdateConfiguredTableInput.AddMember("analysisMethod", AnalysisMethod)
-
-	UpdateConfiguredTableInput_selectedAnalysisMethods = UpdateConfiguredTableInput.AddMember("selectedAnalysisMethods", _SelectedAnalysisMethods)
-
-	UpdateConfiguredTableOutput_configuredTable = UpdateConfiguredTableOutput.AddMember("configuredTable", ConfiguredTable)
-
-	UpdateIdMappingTableInput_idMappingTableIdentifier = UpdateIdMappingTableInput.AddMember("idMappingTableIdentifier", _UUID, &smithytraits.HTTPLabel{})
-
-	UpdateIdMappingTableInput_membershipIdentifier = UpdateIdMappingTableInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateIdMappingTableInput_description = UpdateIdMappingTableInput.AddMember("description", _ResourceDescription)
-
-	UpdateIdMappingTableInput_kmsKeyArn = UpdateIdMappingTableInput.AddMember("kmsKeyArn", _KMSKeyArn)
-
-	UpdateIdMappingTableOutput_idMappingTable = UpdateIdMappingTableOutput.AddMember("idMappingTable", IdMappingTable)
-
-	UpdateIdNamespaceAssociationInput_idNamespaceAssociationIdentifier = UpdateIdNamespaceAssociationInput.AddMember("idNamespaceAssociationIdentifier", _IdNamespaceAssociationIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateIdNamespaceAssociationInput_membershipIdentifier = UpdateIdNamespaceAssociationInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateIdNamespaceAssociationInput_name = UpdateIdNamespaceAssociationInput.AddMember("name", _GenericResourceName)
-
-	UpdateIdNamespaceAssociationInput_description = UpdateIdNamespaceAssociationInput.AddMember("description", _ResourceDescription)
-
-	UpdateIdNamespaceAssociationInput_idMappingConfig = UpdateIdNamespaceAssociationInput.AddMember("idMappingConfig", IdMappingConfig)
-
-	UpdateIdNamespaceAssociationOutput_idNamespaceAssociation = UpdateIdNamespaceAssociationOutput.AddMember("idNamespaceAssociation", IdNamespaceAssociation)
-
-	UpdateIntermediateTableAnalysisRuleInput_membershipIdentifier = UpdateIntermediateTableAnalysisRuleInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateIntermediateTableAnalysisRuleInput_intermediateTableIdentifier = UpdateIntermediateTableAnalysisRuleInput.AddMember("intermediateTableIdentifier", _IntermediateTableIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateIntermediateTableAnalysisRuleInput_analysisRuleType = UpdateIntermediateTableAnalysisRuleInput.AddMember("analysisRuleType", IntermediateTableAnalysisRuleType, &smithytraits.HTTPLabel{})
-
-	UpdateIntermediateTableAnalysisRuleInput_analysisRulePolicy = UpdateIntermediateTableAnalysisRuleInput.AddMember("analysisRulePolicy", IntermediateTableAnalysisRulePolicy)
-
-	UpdateIntermediateTableAnalysisRuleOutput_analysisRule = UpdateIntermediateTableAnalysisRuleOutput.AddMember("analysisRule", IntermediateTableAnalysisRule)
-
-	UpdateIntermediateTableInput_intermediateTableIdentifier = UpdateIntermediateTableInput.AddMember("intermediateTableIdentifier", _IntermediateTableIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateIntermediateTableInput_membershipIdentifier = UpdateIntermediateTableInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateIntermediateTableInput_description = UpdateIntermediateTableInput.AddMember("description", _ResourceDescription)
-
-	UpdateIntermediateTableInput_kmsKeyArn = UpdateIntermediateTableInput.AddMember("kmsKeyArn", _KMSKeyArn)
-
-	UpdateIntermediateTableInput_columns = UpdateIntermediateTableInput.AddMember("columns", _IntermediateTableColumnList)
-
-	UpdateIntermediateTableOutput_intermediateTable = UpdateIntermediateTableOutput.AddMember("intermediateTable", IntermediateTable)
-
-	UpdateMembershipInput_membershipIdentifier = UpdateMembershipInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateMembershipInput_queryLogStatus = UpdateMembershipInput.AddMember("queryLogStatus", MembershipQueryLogStatus)
-
-	UpdateMembershipInput_jobLogStatus = UpdateMembershipInput.AddMember("jobLogStatus", MembershipJobLogStatus)
-
-	UpdateMembershipInput_defaultResultConfiguration = UpdateMembershipInput.AddMember("defaultResultConfiguration", MembershipProtectedQueryResultConfiguration)
-
-	UpdateMembershipInput_defaultJobResultConfiguration = UpdateMembershipInput.AddMember("defaultJobResultConfiguration", MembershipProtectedJobResultConfiguration)
-
-	UpdateMembershipInput_membershipPaymentConfiguration = UpdateMembershipInput.AddMember("membershipPaymentConfiguration", UpdateMembershipPaymentConfiguration)
-
-	UpdateMembershipOutput_membership = UpdateMembershipOutput.AddMember("membership", Membership)
-
-	UpdatePrivacyBudgetTemplateInput_membershipIdentifier = UpdatePrivacyBudgetTemplateInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdatePrivacyBudgetTemplateInput_privacyBudgetTemplateIdentifier = UpdatePrivacyBudgetTemplateInput.AddMember("privacyBudgetTemplateIdentifier", _PrivacyBudgetTemplateIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdatePrivacyBudgetTemplateInput_privacyBudgetType = UpdatePrivacyBudgetTemplateInput.AddMember("privacyBudgetType", PrivacyBudgetType)
-
-	UpdatePrivacyBudgetTemplateInput_parameters = UpdatePrivacyBudgetTemplateInput.AddMember("parameters", PrivacyBudgetTemplateUpdateParameters)
-
-	UpdatePrivacyBudgetTemplateOutput_privacyBudgetTemplate = UpdatePrivacyBudgetTemplateOutput.AddMember("privacyBudgetTemplate", PrivacyBudgetTemplate)
-
-	UpdateProtectedJobInput_membershipIdentifier = UpdateProtectedJobInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateProtectedJobInput_protectedJobIdentifier = UpdateProtectedJobInput.AddMember("protectedJobIdentifier", _ProtectedJobIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateProtectedJobInput_targetStatus = UpdateProtectedJobInput.AddMember("targetStatus", TargetProtectedJobStatus)
-
-	UpdateProtectedJobOutput_protectedJob = UpdateProtectedJobOutput.AddMember("protectedJob", ProtectedJob)
-
-	UpdateProtectedQueryInput_membershipIdentifier = UpdateProtectedQueryInput.AddMember("membershipIdentifier", _MembershipIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateProtectedQueryInput_protectedQueryIdentifier = UpdateProtectedQueryInput.AddMember("protectedQueryIdentifier", _ProtectedQueryIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateProtectedQueryInput_targetStatus = UpdateProtectedQueryInput.AddMember("targetStatus", _TargetProtectedQueryStatus)
-
-	UpdateProtectedQueryOutput_protectedQuery = UpdateProtectedQueryOutput.AddMember("protectedQuery", ProtectedQuery)
-
+const ns = "com.amazonaws.cleanrooms"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kd = smithy.ShapeTypeDocument
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eYcdq,
+	epCq1,
+	egQZt,
+	en9Mm,
+	e0S9K,
+	eBrsX,
+	ezqGy,
+	eKeuU,
+	eIlYa,
+	ePhav,
+	eh5KN,
+	eujR0,
+	eoogy,
+	epVeZ,
+	eYxwM,
+	ePDok,
+	ef544,
+	e3Wjt,
+	ekwzL,
+	eMWMQ,
+	eWbbZ,
+	ejHC6,
+	eDVPG,
+	eJREx,
+	etBav,
+	eJ3de,
+	e7oX8,
+	eQiqw,
+	eNQki,
+	etstE,
+	eVwNV,
+	eCCBX,
+	ej7c7,
+	emojG,
+	espDq,
+	efCX9,
+	ePw3G,
+	ew5iF,
+	eq3OH,
+	eFmwZ,
+	eaVUH,
+	epRp4,
+	etzsg,
+	eLHLx,
+	evNYW,
+	erEdY,
+	edTZm,
+	ezrvH,
+	eam5l,
+	esEJH,
+	eXVfH,
+	ewnKj,
+	eIcIV,
+	eWDaU,
+	eSf8L,
+	ePtyH,
+	e9kPZ,
+	eBYwz,
+	eznw6,
+	eCcKF,
+	ezpHk,
+	eu37o,
+	ePtz2,
+	epiKV,
+	elsOK,
+	e4w3p,
+	eqU9z,
+	exAFd,
+	e1h8z,
+	e4SfJ,
+	evjoa,
+	e9les,
+	e2c38,
+	eJ6Mz,
+	ehYNB,
+	ey7hm,
+	eWnqJ,
+	e2H7g,
+	eM9Sf,
+	epabP,
+	eFrWV,
+	eN9If,
+	eVZhJ,
+	eUJVp,
+	eljgJ,
+	eTF9d,
+	edZFM,
+	eydot,
+	eSo7c,
+	erp1W,
+	epJTP,
+	ebLbv,
+	ebwPk,
+	eZVcs,
+	ecUdM,
+	eJ4F9,
+	eFcsJ,
+	eqjTA,
+	eerkY,
+	eM14e,
+	eAFGP,
+	e0u86,
+	ee8FP,
+	etKFS,
+	eqFH8, eQZwW, eIoSX, eNBxI,
+	eujwl, eznHu, eF20c, e5qMG, eM65a, eyRf9, er4Yv,
+	ePidI, eCN3J,
+	e8Qxt, eaFEi, e1GUd,
+	e3xut, eB73c, ePe6U,
+	e1qbR, eL7s0,
+	emOWA, e2cN6, eOSsT, eHz5b, esRA9,
+	erhKV, eeVOu, eJlvb,
+	eBzHt,
+	eB6R6,
+	ee5n1, e9Uku,
+	eO7KN, eFrpb, ePQ6V, e2Dkw,
+	eP2PG,
+	eCNud, eF8Uu, eqWIb,
+	emQZI, evgxv,
+	ei5sr,
+	eb2lJ, emB29, eeN1m, eCtY1,
+	ekjN4, eg82O,
+	eDAVT, e48Zz, e5I40, ekLW0, eAcdy, eHmct,
+	e0WPb, eabJd,
+	eDQ5H, ejinr,
+	eKtej,
+	eXHDY, eWEll,
+	eiFM9, e8QnY, eNkRQ,
+	e1D0C, eUQod,
+	e5Wh5, ex0PB,
+	eMkJ9, egNcV,
+	eUOLr, eoBv6,
+	evKMR, eLMsd,
+	eHt4V, eYlFU, eavfn, eVD6d,
+	e4IxV,
+	e9Aa0, edJah, eEamL, eoSBa, evRWQ, eXf2b, ekBRu, eDLE9, e9MIu, eW7DY,
+	eDMYT, eZyTs, eOUV9,
+	ewhR6,
+	esk53, egFU2,
+	ebq10, eYApD,
+	eGZ6F, exhZH, eWv6B,
+	ezYy3, ehVKE, ekpaT, eAOsR,
+	eazYb, eY0rc, eGaMm, eITWy, ejIsl, ehxDk,
+	eSDQy, eSfRy,
+	eUO63, ez9xC, eVM2n, ebqjL,
+	eg3RD, e2XEY, e3iIG, ekZIP,
+	euV4x, eKAWi,
+	eI2JG, ewCTT, eYFZ5, e7cUm, eO7S6, eg02M, eukow, eSCaq, e3lEB,
+	eCeoF, ePLYV, eWz6i, edR4o, en4HX, eIbPs, eWRxt, eI9aW, ejDty,
+	eTZfH, eqZtV,
+	euWCh,
+	eQL0P, ebTSA,
+	eimma, epK9m, eOKfT, eYwzk, eSyQx, evuc9, edgoV, eGwQm, emJEe, eIilu,
+	eoKE7, esVad, ehU2L, eleLT,
+	eRmCJ, ePdXS, eEb35, epfoe, eUh2b,
+	eirwZ, eEdlR,
+	eJv4n, eVxcH, ebcBo, eeXe4, eZVQO,
+	ef9Eq, e5ieA, eRRNV, eNnTA, eSGSS,
+	ep53X, efbej,
+	eLHmG, eT36o,
+	eQOvb, ewOol, eagx0,
+	e5BSv, eZGv6,
+	eIrtx, eJqiJ, ej6sk, evzHw, eaRfV, et8Hl, eEkib, eF2c0, eoPi4, eZh0w, e19GH, ez9ZS, emzUQ, e3hQI, egthB, e6mv8, ekIH9, ejo6s, eMVWZ,
+	e6ErK,
+	eyI3Y, eKB25,
+	emxUY,
+	eeER3, ehhbQ,
+	eiTJ6, ejv2H,
+	espJs, et25h, etbnl,
+	e34OC, eDrni, eFAV9, evKgZ,
+	exKFr,
+	eT3fX, ettYU, ejzQX, eACPt, e5Fnk, eUndW, eZ5ec, ebPDR, eAXOL, eYVdU, ei9AK, elSob,
+	eUQmF, evHQB,
+	ex3hB,
+	eCIDz, e8WlW, e5FRi, eBS3I,
+	evRVm, elt46, exSDi, e3o5F,
+	eL12q, e3Nwv,
+	esu7W, eZtJk,
+	eDjQA, exIXl,
+	elVT7, ehuzJ,
+	eFhLE, eaFSz, eiOjw,
+	eBGP7, eWKhZ, egbQ4,
+	e08kB, egv9M, eYFcx, eaO4O,
+	eqsdM, eSIXh,
+	eWlXx, eEq6s, eqZCO,
+	eT8RI,
+	ehlCH,
+	efAqU,
+	e36ZF,
+	ePen6, er36e, e112B, eO55M, eok7w, e37rh, eFobE,
+	eE3z2,
+	eaD6M, eGBNN, eNg8y, e6FwA, eMc3P, eBHRy,
+	eYE1s, eRIWW,
+	eoxob, eTgX6, ey9hW,
+	eysk3, ejcES, ePrIe, eJsjd,
+	eLXUA, eBdka, eXX0m,
+	ehE0X, e8pgM, eQGNf, eLcDS,
+	eMJX9, eElM7,
+	ejwWO, eqkOw, eb0Ai, eQwLc, ef7Ni,
+	eRg0O, eOPoW,
+	ebCy9, eRS2x, eHfT8, eH1ax,
+	ebZoh, epS09,
+	ezmSB, eqO03,
+	eoAl0, ew5uV,
+	e11CL,
+	egsgF,
+	emMBr, e4Nsm, erVzK, eaN48,
+	esrzt, ewnJL,
+	eHeiC, e4ojm, et5dE, eyWpK,
+	eZuuA, eaHOu, e5QVh,
+	ey2yd, e13B1,
+	ex3gY, eYLxj,
+	e0PdY, e8GIo, e8hFU, eNxZC, ey7SD,
+	er4Pe, eRn9w, eD9dD, eswot, eFwfS, eGFBL,
+	eFPGv, eUGx4, eKOcx,
+	ehhHo, ePPnT, ewksk,
+	eZe3p, emYyB, egAzd, eMXp2, eml29, eKFuk, e0iiP, eAojN, egSif, eQAqs, e202f, ekreZ, etIJI,
+	e7WzH, es78Q,
+	ecX3m, ebDsE, ebB8N, e6sp4, eo32h, ekltB,
+	eF9Ke, eJeSW,
+	ee14J, eDtqW,
+	elD7K,
+	eT55K, ep8tZ, eIphf, eyPGP, eS1eV, ewNCm, eVYD6, eEVdm, en2gK, eBzIw, eNc63, eP2bj, epMtE, eIfyu, eSa7Z, eHkSA, exi1e, e4IpY, er4eO,
+	e0YSi, eYRbG, eYh3L, edI0M, e66HZ, eT2Hu, eyWQR, e49Hq, eCpZd, eSTUk, e7YNs, eiob9, eVdx6, eWdnl, einli, eGj2A, ehxrL, eXduE,
+	ejLzM, eRTTh,
+	eLk3Y, eL2wD, eKcKO, e8BuG, etOzw, eaNgz, eE4fO, e3Ybw, eUwG1, eXxKC, enMu9,
+	e8nAB, e7STJ,
+	epbbo,
+	eMr22, eMu74, eE8zr, eX17z, eak4r, e4xtU, enuoO, ecxno, eVSiD,
+	ehrsv,
+	eXfNX, eoi0X, eA1Jb, eN8GM, e8Bp7, eFU8W, eQukD, eJqoj, ePNHH,
+	eai4I, etaCs,
+	ecba3, eT8eu,
+	eR6F1, ewm3Y, evRbD, eW3ji, e1FtK, eHrIu, evIcf, ezMq2, ewva9, eoyXD, eNwug,
+	eU2CQ, eQlrF, ePgki, eLhZ9, eaxcv, ex8pB, eSDO0, e3qJn, eSHyO, e2tml,
+	ef7bf, eXV6z,
+	e7RIV,
+	elRtc,
+	eI8Pg, etwMS, eDbMu, ejuBM, eApcH, eFp4e, e26s5, ehrKI, ezaLF, eneU0, eIyLi, eQfzQ, ebyUu,
+	eyBRs, eJirU, ehluk, ehoF0, ePXrb, e78Ng, e6wSQ, etOAu, eEk22, eVjVi, e4I9l, eEpl0,
+	eKvdu, ea4aL,
+	eFMrj, eBU6W, eNVft,
+	eyrfh,
+	eHJI3, epNgV, eOCBT, enurE, erC4P, eIZNi, elrtG, eX16V, eX6ll, euBWc, eKqCV,
+	ebRAU, ebXZH,
+	eEuBH, eVNPo, emVNs, eYcUn, eZY6B, elCEm, eNLv9, e4ihu, e6GJX, e8iPM, eZlLZ,
+	eEJf9, epv1J, e4oqc, eVk7f, ePlN3, esIJS, eAkYK, epNYJ, eL9si,
+	eDj32, euOZ2,
+	ewfsA, eMgqT, evFGt,
+	ebHux, ewvsg, eUzfZ, e98wX, e1MMC, eNss8, eAggC, eFSjs, eOzsQ, emIG3, es7Zu, eZsXh,
+	e37Xn, eFFHX,
+	ej9eC, efksc, ej9Po,
+	edumc, eqQT8,
+	e7t40, e7KB8, exUNs, edxeP, eDiIZ, eY2QJ, ez0hZ,
+	eqvjO, epztV,
+	edqvG, e1OC7,
+	ebaIk, eeU5q,
+	eNqph,
+	ekcj9,
+	ewVid, e0IOF, eEQfc, eL1kW, efNT8, ecK1B, eNRBs, ea0Ld, eqgdz, eTUGZ, eunHF, ei47m, eNM7Z, eGMSS, etZLH, eGBTv, ePbFr, ekATe, evFYx, eiYGX, ex7ZH, eKHkt, ec1DI, e7JiM, embKz, e36Wd, edS6D, ed8s4, e0cOh, edAZn, eg3va, eBB6X, e9eId, e1mSv,
+	eucTt, eZQOl, eg4zd,
+	eD2jZ, ezTlL,
+	eyZDK, e4JS7,
+	eXDgj,
+	eCoym, eZ2cI, eiZiM, eMA1W, eL0sz, evkKw, e1W6m, egNkO, ez22e, eHFMj, e2z0q, eVBP4, eV4l4,
+	e8ned,
+	ekkD8,
+	eyWQ8,
+	envFg, e8bGs, eooAV, e9j0q, elhQ4, eQddV, e05pw, e5TyO, elvGM, e8ZiU, epBcR, e76ok,
+	ekC51, e23LE,
+	e9sJJ, eihRa, eY7nB, e6QOY, eYhki, eKvl8, eeIc1, epdSB, eJYoS, exKE5, es1Ci, emIdi, eEmub,
+	e7G0n, eQydk, ebyGM, eCZlx, ejIOE, e9GN5, e8bbe,
+	eGZxn, eAkFi,
+	erBjJ, eKpnS, eLlbX, eiCCh,
+	eZuZW, eaFa6, euXDE, ecF9w,
+	e5avQ, e2WjC,
+	eaXjp,
+	eXxjo, elFHA, e8Tdo, ezhTm, ed0iE, eXEzo, edlh2, eZmZc, eLNEv, eBm8n, eRTM9, exFgB, eWV5S, e7AWi,
+	eKguQ, ePzqD, eD7El, edao1, eToQE, ecQHO, eD7Ni, e8rVp,
+	eH51Y, eRFd1, eHtbp,
+	epQ69, eTKkk, eQiiM,
+	eLjUW, ewWXQ, e1GNL,
+	eFLoO, efQWh,
+	e2SnN, erEbV, e8VGU, eI83o,
+	eHjwi, eUC0N, eure8, eRyJ1,
+	e3zyp, emb0j,
+	e7TR7,
+	etXxi,
+	eHLl4, e0z0J,
+	ejKqa, e9Ani, eAfHf, eMD8K, eK2Ky, eeahl, e0f7T, ezfQd, eJwo8, eCXSr,
+	eyKYs, emfvK,
+	eqFaf,
+	eBVEC, e02A5, efAgB, euQUf, eRgmJ, eWvtv, eSdRz, e23z1, eKhAh, emPmZ,
+	eGb4M, eMXdo,
+	erXRE, eXdI4, euFRI, erLQn, ejEja,
+	ec6YZ,
+	eczD5, eldSk,
+	eRuT3, eI5ah, eDgvf, elKRA, ed9Ng, e08Vi, ezFj3, eirZr, e5G78, ePBsx, e9tP7,
+	eJcRT, eKeIf, eUb57, eumXF, ea0Mq, e2TGu, ep3RQ, eTtRT, ediLq, epXLM,
+	eXrrU, ezdNF, edFlO, e2KtP, eiPBe, ezCSg, e1bD1,
+	e6jTV, e7q5z, eab5o, eFxQS,
+	eqZj4, eWT5g,
+	eJJuM, eOG90, eq41g,
+	e12iO, ec8kf,
+	esMHM, eevrg, evNVO,
+	esm3e,
+	eJODy,
+	ecIWl, efApT, erPUQ, e5Fe6, ePCDX,
+	ex5WV,
+	em1u4, evF4c, e4j6p, ecMkz, eTCGF,
+	eCWpp, eIFg8,
+	emKWm,
+	e6SCy, ehEV0, eAjm7, epgqy, eJ0ON, exuHq,
+	eAdh0, eBwHv,
+	efKYf, eA0NV,
+	evmXR, eazMR,
+	elV5q, e2m2E,
+	eFJrg, eoX7W, eN4Df,
+	eYjQW, e7Py1,
+	eOfLR, eqYxT, eyXxu,
+	e8AdF, eGurK, egFzJ,
+	evwKp, eNf3W, eDUPB, erI3d,
+	eOcwK, eDDzg,
+	eFfcY, eRPMT,
+	eRCJL, eNriD, ej1EL, esyrn, enujG, eh2Wq,
+	eTVbf, eSpbn,
+	eP6Ay, eV9Te, eBhC3,
+	eoMxq, eAFcA, emqhT,
+	esgOX, eODSH, eIdT9,
+	eQwCt, eW7Uw,
+	eKtJd,
+	eS2Zc,
+	e37VH, elIp6,
+	eMpgo, eDJKa,
+	e7LWJ,
+	eVdFm,
+	eRCdg,
+	eycPT,
+	eV944, emqEP, eMw7O, eKceu,
+	eyZXm, e99a6,
+	et9gk, eF1IY,
+	eEd5g, ey0lX,
+	esmLR, eVLML, eQr12, eMuK1, e1hmG, eZsml, eAqeQ, epR0a, ewQ8p, e61jt, eDIAK, egrXA, eus4O, exiz5, en2fS,
+	eZ7k1,
+	epF0X,
+	eK0ue, eIbKm, ePYGB,
+	eIhfc, eDju9,
+	etoR9, eM2Ct, eJREX,
+	eme0Z, eHpBU,
+	e78ku, eMCtw, eckKK,
+	ehHOL, e1am1, e3JOy, eZMkd, e9T9n, e2Qkp, eQo6f, em067, ewDLE, eqlvy, eowgj, egGjq,
+	eZsAf, eOk25,
+	e9iv0, efiUn,
+	egrpB, e64AK, eCdjR, esjpG, eWXC6, egsGD, e30JZ, eTf8K, eVOgg, e0Em2, e1DZ3, eltBt, elzAq, eSc45,
+	eVe7r,
+	eYiYf,
+	eLAZk,
+	ecQrr, ekNvk, eqAdt,
+	eZ120, eBv8M, eTNBk,
+	ef8b5, eAd2Y,
+	eue6p, ePU8j, edzXX, e5STI, ekxWu, eN0Cj, edbc4, eeYw1, eadvf, emJFz, eJGQl, efwre, eI9hO,
+	e7dSG, eSMBe,
+	eR4OP, exrLr, e9Crq,
+	eY4Gz, eVgIn, e1KyS,
+	erNHM, eaLQp, e7osw, eXiOl, ev5Ml, epOKp,
+	eK3lk, eYtt7,
+	egVSA, eNh7v, eEPc7,
+	el5hF, epOBE, emCbv, eDChf, e3dzy, eNvp9,
+	eTEeo, eXxHH,
+	ejdTI, ec4xZ, eGUXu,
+	esHap, e8rfZ, eyviw, ee7RB, esUCH, ejgsS,
+	emlwu, eT54p,
+	eogJh, e7u5U, eE5yf,
+	ehILu, eoEKt, eUt3Y, efkS5, eOJok, eXrNO, efCon, eaYI4, e9v0x, e3wKR, eAOZl, eCT7V, egPkC, eVSHH, esvwQ, epzWU, eyQgg, e6m4j, e69Bm, eJpAW, ey0wb,
+	eyt70, eyOvz, eLram, eaXZz, eav1A, eowYW, ecTBS, eiJ1K,
+	eKRv6, eLqJQ, ecuzZ, e2Tp8, enlTc, eLeGq, eMv93,
+	eGDbJ, ern37, ed4z6, ekGFb, eN4oV, eayCo, eClPQ, eeXGa, e8Vlj, eNFvE,
+	e12Fp, eX6vx,
+	egRzX, emDwQ,
+	eizfV, es1LJ,
+	eeJzU, eId4d,
+	eYn6z,
+	eltdo, emFWD, eOPCF,
+	eZDAZ, eEs1j,
+	ee5tt,
+	eEoob, ejkPr, exjGK,
+	eVVSK, egipu, ea1dV, eytTI, eRL2X, e3pIj,
+	eOj9Q,
+	eVHSl, ej7KG, egFej, eBhha, eXzcP,
+	err5s, ebY3w, eBKRy, ePmOR,
+	ek1ml, efno9,
+	etg2y, eQyPx,
+	eUh4u, ebE7T, eIiNy, eBZLh, e3J6Y, eZHrb, et8wG, ePVIb,
+	eN5u7, e5Rv4, e1kur, eZxvm, e8k93, eJDfb, eKBhi, ez9WS, eJ5Mq, e7pTS, eNE6U, egpMY, eoEk3, e7tKZ,
+	eIwp7, eRwCd,
+	enq0a, eqQkP, edw49, eSCvk, edLDW,
+	eovpc, e7Bjw, eR4kX, eKTAi, ehXUj, ezWEw, eiJJl, e2SQ4, ef3cK,
+	eG1pR, ehfZS,
+	ew1MU, eFXmQ,
+	ez15N, e57qb,
+	epbwe, ekKqb, enzcQ,
+	enpHI,
+	eogSm,
+	e1YPv, eGRbT, eID9S, eRXLU,
+	eMWgK,
+	eoOp4, eAwbo,
+	ez4ze,
+	eDvaK,
+	ecgMA,
+	exnn3, evqt8,
+	elDpT,
+	eXYwW,
+	e7MgN, eUP8l,
+	ei6kv, eSgOB, eiCHZ, eKPuA, eAFFe,
+	ekfzf, ecmha, eSy0K, ewq0t, eJNiE, e0nua,
+	eZTCq, erij9,
+	eEUhQ, eSBuM, eHXqJ, evwY2, e2FG0, ebghF, emOSk, ewM7M, eUYxJ, euKQ4, eTqIi, eZTXV, e1BKE, exsfJ, ez9md, eIccD, egocP, e2UF9, equ9b,
+	eC2eF,
+	ehPr9,
+	ek7fS, e61bR,
+	e6D7N, e1s1X, ew5pP,
+	ekFXS, erNvd, eY6tR, eIwCn,
+	eLZRD, eUY7j,
+	es0EY, ekxxZ,
+	elilG, eVJvC, ezl62, etRp7,
+	eZebX, ec3Ij,
+	eXFTW, ee5er, ezrdM,
+	etI2R, eRrmg,
+	ez5vR, ehpz2, eeXZn,
+	eAG0r, eiFqm,
+	e21nD, eo6Nn, eDYLN,
+	eQP7J,
+	eceI7, eO6gj, epvUc, e2t1j, eqUIf, e1nsS, epwF9, eBjNf, e1yks, ecPy2, evuP9, esni4, eZFF7, eq4xG,
+	e00yP, e0ngL,
+	e4IOe, eIFUJ,
+	ebZJT, eHu1d, evxBr, ej4C8, eBMh0, eSrSK,
+	eddzv,
+	eIuvq, ed9FW, e8R30, ehve9, esarf, e0rxT, eph47, eQNpl, eBxpY, eXjlj, e02Bl,
+	eD6Nb, eD2ao,
+	ekBmu, erK6Y,
+	efote, eMBIh, esN0K, eWGLn,
+	e4vZ8, eN865, eWkIt, erBb5,
+	efBdy, ef1E2,
+	era9S, e93uL,
+	eHIaM, eTOQA, elKMz,
+	eVPSG, ePlDN,
+	eMfLZ,
+	eiH6J, eiTjx, eCj7J,
+	e7vPC,
+	eHSYt, ep1B4, ef9tV, e26rg, e7V3S, eXbTl, eM2zL, eOcot, eGJ4R, eSXRd, ebD7z, eQwjh, eKqke, eBeF5, ezdFZ, eF1rQ, eDLcJ, eqXSg, eS1sD, e6Ppi, ehaSp, eVQRZ, eijI2, eRJX8, ekBrW, ebsGZ, eZbqj, eyATX, eORdL,
+	eKiVK,
+	e5a0o, e1ON4, eiiHy, etdHG,
+	eWqM6, e96s9, estEZ,
+	eJJZk, eIMwl, eqO2l,
+	eS31V, elgFZ,
+	etwGP, eZAuB, e1cym,
+	eRb5M, ewIps,
+	eUV2B, er0Pa, e3Pnu,
+	ew7R5, eMnkx, e0kyu, e2hkG, eW7hQ, euhdC, eoKLt, eTOtL, e50l8, eqZSr, ehWAv, eTncm,
+	eVqta, egwww,
+	eMGeF, elFfG, evj3f, edFQM, eAjPh, evPue, ecETd, e71a6, edkKm, efXb8, eEJlX, eua7p,
+	eJhhr,
+	eU1S0, e7SiB, ej9Rb,
+	ezSsp,
+	exC0H, ezsO7, eSbf4,
+	e0yMU, eNBjl, eLGge,
+	ew8XZ, e1u0Q, ejwfs, ezthg, e9IQ2, exAww, ewwuK, eStY5, e2Oju, erTh9,
+	eMvkQ, ekvre,
+	ehvYQ, eV6LU, eJBos,
+	eB8Qq, eyEex, eO3ag,
+	eLMeh, eumtd,
+	evLPn, eTrqx, e56fK, e4XGZ, eWOfx, ePjab, e2vn6, erq4O, eNFmt, eaBgL, e2OKo, e8VQo, ewEuI,
+	eTwCS, evKw7,
+	emrqG, e4xED,
+	ep1GL, eLzzl,
+	eVWiX, eYvou,
+	e5GTZ, ereY6, eq7RN, e7Ub0,
+	eIstg,
+	eB9Jh, e1f1e,
+	ev2ky, e9V2n,
+	eC72U, ebtVL,
+	emlyf, eqnli, enBVg,
+	eBOdk, eKwE6,
+	eUfu3, eFJyb, ecGcx, elK8D,
+	eB5AZ, ejFD1, exyXM,
+	ez8R8, eIUD6,
+	ebgJh, enIDm, eWUYI,
+	eDx2J, eHnkW,
+	el948, ehU6P,
+	eRDxL, eLUrn,
+	eozwz, ep89b,
+	eqsvL, ev7ol,
+	ei1XU, eYBLb, ebhJs, eDdbl,
+	eJL6d, eVziX, eQKDV,
+	eAFte, eYp99,
+	eomWv, evJkH, ePuGL,
+	euQH5, ekr08, eH2Oh, e1seE, efQdI, e1V0a, egcSm,
+	eVZsb, eLRhQ, eKrIT, eb2er, eR4Ji, eKYRN, e8B1q, eTvnw, e7Mu3,
+	ebBhb, evyQQ,
+	ehgfa, eXdxV,
+	eyhrC, edRQA, e1IZE, eBMii,
+	e5W45, eNJOK, ejGuz, exctE,
+	eU3aW, eDFR6, emKz8, evSFe, ecqFE, e2Hsg, euorx, eJDHk, ePsb7, ePZAZ, e9S6y, efDp8, efx6w, ex5yO,
+	eYj1J, ezrHo, exfmV,
+	erGFZ, eovzk,
+	e172b, epRoN, ejj8Z,
+	eMqyc, eDCiQ,
+	equqc, eOWmi, e8OsH, ewVU0,
+	epqir,
+	eWlmr, ejDVK,
+	eWtSd, ewAgY,
+	eZBiR, e1B9B, eWY4L, ebkqc,
+	e32wM, e6s1t, ekkdY, eR8x2, edSnE,
+	eU0cP, eCDpj,
+	ehztA, eFRwM,
+	eiU9C, eUTSh,
+	ekIqK, eYsaS, eWszl, eJKYa, efXn8,
+	e1lKp, eC6ll,
+	eyhS6, epSmK, eZVkG, e9ssu,
+	eHBl7, ea7iF, ezNif,
+	eKAhX,
+	euLSf, eBKkA, eep8i, e5OLf, eziQw, eVkGB, emkRD, eFTjG, enR6y,
+	eHYYu, e4pDS,
+	etszz,
+	eCW1t, euxCc,
+	eim3g, eEdg1,
+	eVHyL, egoF5,
+	eshpx, eVNBp,
+	e28cF, eH6ds,
+	exJU6, em5i3,
+	ekF3j, enSud, eR6Ct,
+	evK9Y, eF75X,
+	eeLfA,
+	eQAIv,
+	etFqn,
+	evunP, ezfzD, eZmpz, eG52Y,
+	eG4rh, evFJD, eahfu, eqwdm, eAjJr, eDoMV, el4Gb, efYgU,
+	egfo9,
+	ey3cF, eYNbQ, eWZ6K,
+	ellRD, eY5Wh,
+	eRsV6,
+	eKK2D, ekNQf, ejvSC,
+	eKhch,
+	eEJNb, egBxx,
+	eSd7q, eaLtY, e4323, eA7GW, eCJ8T, e8QnD, eQHfu, espNG, eLSmk, eWdJJ, es18X, e2Epy, ew02W, eVDQj, eyZt9, eVSxQ, e7ghn,
+	eY7Kj, ez4ZV,
+	e1032, e6gys, evs0p,
+	eYIev, ev5YM,
+	eItDL, eLZDw,
+	eu8aE, e2FBd,
+	evQmH, e2ZsO,
+	eIffO,
+	eThqJ, epwGb, e36hd,
+	e77s5, eDB5W, emOj7, enqco, eFkYY, emuSf,
+	ei5xI, ehgyj,
+	ejrjI, edTc2, e65M9,
+	eys4I, eMaPD, ed1D3, eugnN, edQlg, eVsoh, eoZ91, eGObE, ezXNy, eNN5I, eKOeg, ersk7, eB1xT, eEHxy, efzDQ, eGanJ, eLAqU, eyiQR,
+	e8TRU, ewUB7,
+	eQ4mV, eQeBJ, erkhu, evgFk, ezDdp, eaO5H, ejWXz, egrlw, eYlzy, eUDI2, eJuuR, ebmVN,
+	e4eav, ebzru,
+	eItQY, eFbDw, e9epZ, eOp4F,
+	eyMlE, eOnrt, eu2yJ, eQ1iS,
+	eAW6P,
+	eXYQ8, etNw1, e0no2,
+	ecHwc, ezRNr,
+	e0a0b, eqpX5, eh7N8, eTzcX,
+	eAGox,
+	eg0WW,
+	eriBu,
+	eOklX,
+	e290N, ecLpk, eCeuD, e3sZp, ee0dB, eEGLi, eWKcq,
+	ewt0y, eQ3xi,
+	eWNTj, eCgBA,
+	eRDos, ePuI2, evWno,
+	eV8Wk, ewgyH, eSnGr,
+	eBXYk,
+	eRXGG,
+	eNcZl, egbhg, ezxGG, evr0G, eswcx, ecS1w, eDTdP, e6j3P, eqwyx, emLT2, eiTIg, e0zlF, ech97, eytl3, eDUjV, eazW1, esnTX, e63Kv, erh9R, emWuq, eL8h2, eJyHA, eGNDT, emHkz, eoqFS, eNlVF, eZc0H, eOLn2, erkve, eX4Ia, eI2Nj, epGFd, eC069, eC6ei,
+	eJzo6,
+	ehkme, eoDRF, e2yAH, ezQxQ,
+	eFL4z, eXRBV, eGhs8,
+	eVOXU, egXlU,
+	eBzwY, ernOg,
+	eQ3pb,
+	euELi, elzhJ,
+	eqltP,
+	eYg6c, esBQu, ePIlO, e3vIG, eANfO,
+	e3iYJ, evK6d, en29D, e0tYb, eMjNH,
+	enU9A,
+	eZ7sN, eliN7,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	ehWeZ, egXwX,
+	eRkTa,
+	eOkKV, eJb8b,
+	eh8mH, ePvA3, eeKFX, eYY5y,
+	eunL2,
+	eInXU,
+	eOfYK, eCVAt, epjkU, egzqr,
+	eaupK, eAgyP, efV2R,
+	ein10, efRly,
+	eKUWJ, eY0BF, exjw3, ejjYZ, e9NBG,
+	eT8Fv, eAi0n, eDZPX, ex93m,
+	e0CMw, e0bpb,
+	eOfYz, eiq4X, ejEgF, egZU6,
+	emPFY, e5TlF, eEtRv,
+	eFPFD, ejWvy, epOPU,
+	egznC, eZ7kb, eOzCf,
+	eDoEq, eNvot, eMXag,
+	e8Q3g, enI58, eaW2X,
+	er2CE, eDfgJ, e8rQO,
+	eze8P, eoAgA, eSzJ8, e4ZDx, ea6Jw, efXs7, e1pLi, euncW, ee6al, ezU9e, eUWac,
+	ehRhr, eNzEx,
+	eVhBN, emTA1, eqpIA,
+	ez2yI, eRX5i,
+	egpSx, eSYjT, ezlBN, e32Ag, ep8WF, e0M9b, etbLc, etN5b, esakl, e7fR7, eEeDL, e7bCV, efGoo, eWIM4, eSTJr, eae09,
+	eNboP, e1bjs,
+	e7CMl, ebpNK, eyvem, e48kh, exGWn, ewq9Y, euQIm,
+	em4Ut, ehbV0,
+	e7pqS, eKYVs, ebXay, e2R9U,
+	eMmv8, eoHU5,
+	eimkG, e3HFA, ekG2y, e2FVa, e7S6K,
+	eytqm, eXOpL,
+	eiC4I, eR6RB, e8Fcg, eV9W3, eSM2J, ewXUw, epw4j,
+	e9H4M, efP23,
+	ehB3G, ewqRN, eVsdg, e6E1y, empSo, e6fRC, eoJuy, eGph4,
+	eUFKC, esm5Y,
+	eQvfC, ePm5N, eijOO, ex60T, eO4fm, eX4fx, ervKI,
+	eHoJZ, ek3XV,
+	eIQEC, eE6Lz, eM7Fv, efegX, eRBOL, ebCco, edMkk,
+	eDPXo, eBwR4,
+	edl2S, epVYz, egCqX, eM8XZ, esjtr,
+	efqBZ, eWDas,
+	evDeD, eFUBC, e8QqY, eviTA, efMqO, ecIix, edviZ, eKjv7,
+	e9830, eU2yn,
+	eISAf, eqyK0, eRN1F, eWetn, esXI9, eaUj1, eQO6V, eHMcX, eoBW3,
+	ekpOS, eLeUr,
+	eikBi, esU49, eu6lk, ed3lS, e18ET, e0dKo,
+	e3tdF, eYcKu,
+	efYdA, epX64, eUg02,
+	el6qf,
+	eB5QB, e4CIa,
+	eLUj0,
+	eJACq, ePr0Y, ebF9O,
+	etFHT,
+	e8aS0, eOQjE, eXWYl,
+	emk0p,
+	eRDhn, exkPJ, euJl5, eFlWr,
+	eDF35,
+	e3r0w, eL4sG, eBCbz,
+	el58O,
+	eePuv, eCj4Z,
+	eE6gM,
+	ejsFn, ePNsj, eptXW,
+	eHxJJ,
+	ewjMH, ertI0, eQhob,
+	e7i1O,
+	eGmFf, eG9HJ, eV0cn, e2XQk,
+	enW89,
+	eM5bW, ekIEQ, exBk8,
+	ewAir,
+	eDAsz, e9rrg, eq9sq,
+	euQrj,
+	exTog, ehhIV,
+	ey0mH,
+	eosAs, e8CTZ, e0A8y,
+	eqMeX,
+	e3fXc, epPIp, e1EEF, euGuJ,
+	equKj,
+	eOfQA, esEbL, ebOeb,
+	eZwZZ, ejQTi,
+	e8ON8, e5gFb, e0FUk,
+	eW0au, eutD8,
+	eqwsO, ejxqx, esycI,
+	eh7Em, eF5nO,
+	ejf4C, eXnH7, e4Fy9,
+	eiUOn, e4RwI,
+	e9ZnL, ecpbR, eVZTk,
+	eRp7S, eK5pt,
+	edlro, eoTOL, eMEBM,
+	enesG, e0LVP,
+	efNmK, eqXL9,
+	eEGSe, eyqGf,
+	ei7JX, eEkHu, eOQwC,
+	eTWQY, eIgVi,
+	eqgtI, evhwv, eO166,
+	eHzq4, eQoRb,
+	ebwnm, epKWJ, eZLhH,
+	edJ4T, e49gI,
+	eXUaQ, edk7b, er4bf, etdk3,
+	ejseO, ey2Jh,
+	e4Vm5, eqVw1, ebMTx,
+	eBb0y, ei6qE,
+	e45Mt, e6H7R,
+	eBI3n, eyqOj,
+	eTSpK, ehOYk, euLFf,
+	empUs, eDEtW,
+	esRq7, eLIei, etE7Q,
+	exhQM, es8Mf,
+	eaebB, eLRDm, edyZz, e2yIx,
+	e2OlU, e1pV3,
+	emS9d, ehP36, eb90y,
+	eFSr5, exIgR,
+	e6yJK, eP0t1,
+	eYWDa, eF33c,
+	eGi60, ef0Jd, e1Lyq,
+	eGGT6, eiPZc,
+	e5Si5, efB26, ez2ys,
+	e6MUh, eXyCw,
+	eCMd4, eAR0y, etlbv,
+	eitgT, eioQP,
+	emL4M, eWaW7, eKZKF, e4Oju,
+	ekam5, e2Jfh,
+	erpPI, er3BF, exnmB,
+	ewPPY, erS0g,
+	eBPyo, eWcYZ, eEdKQ, eecgJ, eraxM, eo5Av,
+	etvZA, eaiv5, e8mOI,
+	eVhTI, eRmJI, eummz, evt2e,
+	eOEIO, egyfh, ezkWZ,
+	eMBid, eoT9T, ewjAR, e6YvR,
+	e3Gph, evArk, e55HU,
+	eMQCQ, eDO0S, eLcar, ejaxy, eQ6Rg,
+	e1q6y, eYDO1, epYyf,
+	eLViF, eQzDB, eip6b, e8sId,
+	eTeQM, ezigK, elWQf,
+	eSrxM, ecMGF, esYl1, eRP40,
+	etmNb, eYQOu, e71LL,
+	efW3D, eBQ8M, eAJcQ, egcEi, e6Csk, eQ9bd,
+	e6VHK, eRdoY, ePAUL,
+	ePqz3, ezt71, eTBek, ep5Va,
+	ehRmm, e5Jj4, e8tJy,
+	eX6g4, ekzOa, e4HZ7, e7Blx,
+	eRDAR, eLnHV, ekRPb,
+	evail, eCa0Q, esHFK, exacy,
+	eq0wZ, ebXnJ, exOlY,
+	eQXTr, eJwZb, edtX5, emNBc,
+	eKWLy, eoWTX, eMNS2,
+	eRZt7, eLI6J, eHy8e,
+	eGcYC, e7in4, ejXMS,
+	ev7DF, e0LQc, eR8xm, eRFG7,
+	e45w9, e0gZ3, eluxo,
+	eK1ab, eUFHZ, ehB2Z, eLVJf,
+	eiedC, ejisc, eJEEL,
+	eUeVE, e8EIZ, eLp4o, ezqCF,
+	enk23, eFqQO, eRYvO,
+	esrRe, ec4v3, eG19C, eaTtC, e4tAC,
+	ebtHf, efC4H, e3yEd,
+	eFX94, eNfj2, eblua, eoHoD,
+	ejMwj, eDYLD, eZp1G,
+	eGEuW, eLZvT, epfAj, e8o2I,
+	e0EDD, ePjIY, eHGrs,
+	eJetV, e64iR, eCFP0, eCbvi, ebKX8, erVjl,
+	eSLJb, eoYS9, edkG4,
+	eF5lV, epxyS, eb0ai, enaM8,
+	eDmxI, eiNe3, epoUQ,
+	eH143, e535s, e3f4e, eHvfU, eqoom,
+	epE7I, evQ7m, ejeAx,
+	eHvP4, esLSR, eUZ6J, eCUZG, eK4G8,
+	eAQl6, e6Kq6, eY76Q,
+	eGChY, exJ11, eEbgB, epWFy, eZKSI,
+	eYeSw, eYwS0, eH813,
+	eICp0, ebcjk,
+	e1Zyj, e1hHY,
+	et1zA, eDcQ5, et8Dq, eb9fR,
+	eyd89, e5cqz,
+	eDErz, eCMa6, enasE, eJVmN, eLXgI, eg56y,
+	e41gk, e7XYc, eB5gD, el0zo,
+	eAQgp, em13l, eE0fU,
+	eG3zC, evNs9,
+	eJq24, eQobr, eX51B, e7jkC, eyg3j,
+	eFODK, erGLy,
+	eTnrv, eYE70, e0Plc, eJWWW, ebJ04, eBlbV, ezNvb,
+	euP3k, eAe8f,
+	ee2mE, evMrC, eHvva, erkLo, eEgdf, ekbJ1, eobHL,
+	ede1p, e2rJQ,
+	eC116, esAPj, eYvO8,
+	eSplO,
+	esgWv, era5Z, etH3x,
+	eXYR6,
+	eYUOi, eLaDe, eIPBV, ePw0H,
+	et3mQ, e86KH,
+	eAeG5, eLRVl, ebwpR, eqkSF,
+	e25oC, emLiA,
+	e3rym, eTf4G, ejZLF, eVZFP, eKXxL,
+	eY4nE, eJkxD,
+	eMzbc, eMSTo, eeOxC, e5wC5, eTbhu,
+	e1lRh, e7uwC,
+	ePeSn, eHPUN, e9WYK, eBFjU,
+	eUjfg, e3gmf,
+	eZIGM, eAv0O, esND8, eEcyg, eeLFt,
+	e3WeX, elSMy,
+	euzFa, ecd2K, eS0Fk, ebEZ0, emSYA,
+	e1EUL, e50nq,
+	eaJsG, eZbGM, eoY6Q, evOTq, ecW3D, e6U35, eY6Vd, ezHY1,
+	eNdaQ, eaSRT,
+	enkyd, eFaRc, ekWMa, eXe8d, eSA28,
+	etCfU, ecfBA,
+	eWd5I, e3Fxl, eLqua, e7cAS, elnsV, e8uqf,
+	ee9O7, ebY3E,
+	ebDo1, eCsC8, eWZMW, epbhQ, eCKQ6,
+	enIb5, eMBQ2,
+	epOgV, eaNJd, ePH0I, e5kMz, eqITP, ezVkR,
+	eimJs, eMccX,
+	eiXC7, eopUa, ei4q3, eEqWb, ep6Ai, eLu29, eD7ww,
+	eVJGQ, eCaqr,
+	eGRCG, em2Nm, eCiH8, evvKr, erOQE,
+	efPS7, eJn4x,
+	eqjxy, eDcRj, eon0g, e8iVt,
+	eprU4, erNn3,
+	eZcP6, eRCdD, eFo3q, e5ONe,
+	eKdSP, erj1e smithy.SchemaExtensions
+
+var iYcdq = n("BatchGetCollaborationAnalysisTemplate")
+var ipCq1 = n("BatchGetSchema")
+var igQZt = n("BatchGetSchemaAnalysisRule")
+var in9Mm = n("CreateAnalysisTemplate")
+var i0S9K = n("CreateCollaboration")
+var iBrsX = n("CreateCollaborationChangeRequest")
+var izqGy = n("CreateConfiguredAudienceModelAssociation")
+var iKeuU = n("CreateConfiguredTable")
+var iIlYa = n("CreateConfiguredTableAnalysisRule")
+var iPhav = n("CreateConfiguredTableAssociation")
+var ih5KN = n("CreateConfiguredTableAssociationAnalysisRule")
+var iujR0 = n("CreateIdMappingTable")
+var ioogy = n("CreateIdNamespaceAssociation")
+var ipVeZ = n("CreateIntermediateTable")
+var iYxwM = n("CreateIntermediateTableAnalysisRule")
+var iPDok = n("CreateMembership")
+var if544 = n("CreatePrivacyBudgetTemplate")
+var i3Wjt = n("DeleteAnalysisTemplate")
+var ikwzL = n("DeleteCollaboration")
+var iMWMQ = n("DeleteConfiguredAudienceModelAssociation")
+var iWbbZ = n("DeleteConfiguredTable")
+var ijHC6 = n("DeleteConfiguredTableAnalysisRule")
+var iDVPG = n("DeleteConfiguredTableAssociation")
+var iJREx = n("DeleteConfiguredTableAssociationAnalysisRule")
+var itBav = n("DeleteIdMappingTable")
+var iJ3de = n("DeleteIdNamespaceAssociation")
+var i7oX8 = n("DeleteIntermediateTable")
+var iQiqw = n("DeleteIntermediateTableAnalysisRule")
+var iNQki = n("DeleteMember")
+var itstE = n("DeleteMembership")
+var iVwNV = n("DeletePrivacyBudgetTemplate")
+var iCCBX = n("DisallowIntermediateTable")
+var ij7c7 = n("GetAnalysisLogExport")
+var imojG = n("GetAnalysisTemplate")
+var ispDq = n("GetCollaboration")
+var ifCX9 = n("GetCollaborationAnalysisTemplate")
+var iPw3G = n("GetCollaborationChangeRequest")
+var iw5iF = n("GetCollaborationConfiguredAudienceModelAssociation")
+var iq3OH = n("GetCollaborationIdNamespaceAssociation")
+var iFmwZ = n("GetCollaborationPrivacyBudgetTemplate")
+var iaVUH = n("GetConfiguredAudienceModelAssociation")
+var ipRp4 = n("GetConfiguredTable")
+var itzsg = n("GetConfiguredTableAnalysisRule")
+var iLHLx = n("GetConfiguredTableAssociation")
+var ivNYW = n("GetConfiguredTableAssociationAnalysisRule")
+var irEdY = n("GetIdMappingTable")
+var idTZm = n("GetIdNamespaceAssociation")
+var izrvH = n("GetIntermediateTable")
+var iam5l = n("GetIntermediateTableAnalysisRule")
+var isEJH = n("GetMembership")
+var iXVfH = n("GetPrivacyBudgetTemplate")
+var iwnKj = n("GetProtectedJob")
+var iIcIV = n("GetProtectedQuery")
+var iWDaU = n("GetSchema")
+var iSf8L = n("GetSchemaAnalysisRule")
+var iPtyH = n("ListAnalysisLogExports")
+var i9kPZ = n("ListAnalysisTemplates")
+var iBYwz = n("ListCollaborationAnalysisTemplates")
+var iznw6 = n("ListCollaborationChangeRequests")
+var iCcKF = n("ListCollaborationConfiguredAudienceModelAssociations")
+var izpHk = n("ListCollaborationIdNamespaceAssociations")
+var iu37o = n("ListCollaborationPrivacyBudgets")
+var iPtz2 = n("ListCollaborationPrivacyBudgetTemplates")
+var ipiKV = n("ListCollaborations")
+var ilsOK = n("ListConfiguredAudienceModelAssociations")
+var i4w3p = n("ListConfiguredTableAssociations")
+var iqU9z = n("ListConfiguredTables")
+var ixAFd = n("ListIdMappingTables")
+var i1h8z = n("ListIdNamespaceAssociations")
+var i4SfJ = n("ListIntermediateTables")
+var ivjoa = n("ListIntermediateTableVersions")
+var i9les = n("ListMembers")
+var i2c38 = n("ListMemberships")
+var iJ6Mz = n("ListPrivacyBudgets")
+var ihYNB = n("ListPrivacyBudgetTemplates")
+var iy7hm = n("ListProtectedJobs")
+var iWnqJ = n("ListProtectedQueries")
+var i2H7g = n("ListSchemas")
+var iM9Sf = n("ListTagsForResource")
+var ipabP = n("PopulateIdMappingTable")
+var iFrWV = n("PopulateIntermediateTable")
+var iN9If = n("PreviewPrivacyImpact")
+var iVZhJ = n("StartAnalysisLogExport")
+var iUJVp = n("StartProtectedJob")
+var iljgJ = n("StartProtectedQuery")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iydot = n("UpdateAnalysisTemplate")
+var iSo7c = n("UpdateCollaboration")
+var irp1W = n("UpdateCollaborationChangeRequest")
+var ipJTP = n("UpdateConfiguredAudienceModelAssociation")
+var ibLbv = n("UpdateConfiguredTable")
+var ibwPk = n("UpdateConfiguredTableAnalysisRule")
+var iZVcs = n("UpdateConfiguredTableAssociation")
+var icUdM = n("UpdateConfiguredTableAssociationAnalysisRule")
+var iJ4F9 = n("UpdateIdMappingTable")
+var iFcsJ = n("UpdateIdNamespaceAssociation")
+var iqjTA = n("UpdateIntermediateTable")
+var ierkY = n("UpdateIntermediateTableAnalysisRule")
+var iM14e = n("UpdateMembership")
+var iAFGP = n("UpdatePrivacyBudgetTemplate")
+var i0u86 = n("UpdateProtectedJob")
+var ie8FP = n("UpdateProtectedQuery")
+var itKFS = n("AWSBastionControlPlaneServiceLambda")
+var iqFH8 = n("AccessBudget")
+var iujwl = n("AccessBudgetDetails")
+var iPidI = n("AccessBudgetDetailsList")
+var i8Qxt = n("AccessBudgetsPrivacyTemplateParametersInput")
+var i3xut = n("AccessBudgetsPrivacyTemplateParametersOutput")
+var i1qbR = n("AccessBudgetsPrivacyTemplateUpdateParameters")
+var imOWA = n("AccessBudgetType")
+var irhKV = n("AccessDeniedException")
+var iBzHt = n("AccessDeniedExceptionReason")
+var iB6R6 = n("AccountId")
+var ie5n1 = n("AccountIdList")
+var iO7KN = n("AdditionalAnalyses")
+var iP2PG = n("AdditionalAnalysesResourceArn")
+var iCNud = n("AggregateColumn")
+var imQZI = n("AggregateColumnList")
+var ii5sr = n("AggregateFunctionName")
+var ib2lJ = n("AggregationConstraint")
+var ikjN4 = n("AggregationConstraints")
+var iDAVT = n("AggregationThreshold")
+var i0WPb = n("AggregationThresholdList")
+var iDQ5H = n("AggregationThresholdType")
+var iKtej = n("AggregationType")
+var iXHDY = n("AllowedAdditionalAnalyses")
+var iiFM9 = n("AllowedAggregateExpressionType")
+var i1D0C = n("AllowedAnalysesList")
+var i5Wh5 = n("AllowedAnalysisProviderList")
+var iMkJ9 = n("AllowedColumnList")
+var iUOLr = n("AllowedResultReceivers")
+var ivKMR = n("AllowedResultRegions")
+var iHt4V = n("AnalysisFormat")
+var i4IxV = n("AnalysisIdentifier")
+var i9Aa0 = n("AnalysisLogExport")
+var iDMYT = n("AnalysisLogExportError")
+var iwhR6 = n("AnalysisLogExportIdentifier")
+var isk53 = n("AnalysisLogExportOutputConfiguration")
+var ibq10 = n("AnalysisLogExportResultConfiguration")
+var iGZ6F = n("AnalysisLogExportS3OutputConfiguration")
+var izYy3 = n("AnalysisLogExportStatus")
+var iazYb = n("AnalysisLogExportSummary")
+var iSDQy = n("AnalysisLogExportSummaryList")
+var iUO63 = n("AnalysisMethod")
+var ig3RD = n("AnalysisParameter")
+var iuV4x = n("AnalysisParameterList")
+var iI2JG = n("AnalysisRule")
+var iCeoF = n("AnalysisRuleAggregation")
+var iTZfH = n("AnalysisRuleColumnList")
+var iuWCh = n("AnalysisRuleColumnName")
+var iQL0P = n("AnalysisRuleColumnNameList")
+var iimma = n("AnalysisRuleCustom")
+var ioKE7 = n("AnalysisRuleIdMappingTable")
+var iRmCJ = n("AnalysisRuleList")
+var iirwZ = n("AnalysisRulePolicy")
+var iJv4n = n("AnalysisRulePolicyV1")
+var if9Eq = n("AnalysisRuleType")
+var ip53X = n("AnalysisRuleTypeList")
+var iLHmG = n("AnalysisSchema")
+var iQOvb = n("AnalysisSource")
+var i5BSv = n("AnalysisSourceMetadata")
+var iIrtx = n("AnalysisTemplate")
+var i6ErK = n("AnalysisTemplateArn")
+var iyI3Y = n("AnalysisTemplateArnList")
+var imxUY = n("AnalysisTemplateArnOrQueryWildcard")
+var ieER3 = n("AnalysisTemplateArtifact")
+var iiTJ6 = n("AnalysisTemplateArtifactList")
+var ispJs = n("AnalysisTemplateArtifactMetadata")
+var i34OC = n("AnalysisTemplateArtifacts")
+var ixKFr = n("AnalysisTemplateIdentifier")
+var iT3fX = n("AnalysisTemplateSummary")
+var iUQmF = n("AnalysisTemplateSummaryList")
+var ix3hB = n("AnalysisTemplateText")
+var iCIDz = n("AnalysisTemplateValidationStatus")
+var ivRVm = n("AnalysisTemplateValidationStatusDetail")
+var iL12q = n("AnalysisTemplateValidationStatusDetailList")
+var isu7W = n("AnalysisTemplateValidationStatusReason")
+var iDjQA = n("AnalysisTemplateValidationStatusReasonList")
+var ilVT7 = n("AnalysisTemplateValidationType")
+var iFhLE = n("AnalysisType")
+var iBGP7 = n("AnalyticsEngine")
+var i08kB = n("ApprovalStatus")
+var iqsdM = n("ApprovalStatusDetails")
+var iWlXx = n("ApprovalStatuses")
+var iT8RI = n("AthenaCatalogName")
+var ihlCH = n("AthenaDatabaseName")
+var ifAqU = n("AthenaOutputLocation")
+var i36ZF = n("AthenaTableName")
+var iPen6 = n("AthenaTableReference")
+var iE3z2 = n("AthenaWorkGroup")
+var iaD6M = n("AutoApprovedChangeType")
+var iYE1s = n("AutoApprovedChangeTypeList")
+var ioxob = n("AutoRefreshMode")
+var iysk3 = n("BaseTableDependencyType")
+var iLXUA = n("BaseTableParentType")
+var ihE0X = n("BatchGetCollaborationAnalysisTemplateError")
+var iMJX9 = n("BatchGetCollaborationAnalysisTemplateErrorList")
+var ijwWO = n("BatchGetSchemaAnalysisRuleError")
+var iRg0O = n("BatchGetSchemaAnalysisRuleErrorList")
+var ibCy9 = n("BatchGetSchemaError")
+var ibZoh = n("BatchGetSchemaErrorList")
+var izmSB = n("BilledJobResourceUtilization")
+var ioAl0 = n("BilledResourceUtilization")
+var i11CL = n("Budget")
+var igsgF = n("BudgetedResourceArn")
+var imMBr = n("BudgetParameter")
+var isrzt = n("BudgetParameters")
+var iHeiC = n("Change")
+var iZuuA = n("ChangeInput")
+var iy2yd = n("ChangeInputList")
+var ix3gY = n("ChangeList")
+var i0PdY = n("ChangeRequestAction")
+var ir4Pe = n("ChangeRequestStatus")
+var iFPGv = n("ChangeSpecification")
+var ihhHo = n("ChangeSpecificationType")
+var iZe3p = n("ChangeType")
+var i7WzH = n("ChangeTypeList")
+var icX3m = n("ChildResource")
+var iF9Ke = n("ChildResourceList")
+var ie14J = n("ChildResourceType")
+var ilD7K = n("CleanroomsArn")
+var iT55K = n("Collaboration")
+var i0YSi = n("CollaborationAnalysisTemplate")
+var ijLzM = n("CollaborationAnalysisTemplateList")
+var iLk3Y = n("CollaborationAnalysisTemplateSummary")
+var i8nAB = n("CollaborationAnalysisTemplateSummaryList")
+var ipbbo = n("CollaborationArn")
+var iMr22 = n("CollaborationChangeRequest")
+var ihrsv = n("CollaborationChangeRequestIdentifier")
+var iXfNX = n("CollaborationChangeRequestSummary")
+var iai4I = n("CollaborationChangeRequestSummaryList")
+var icba3 = n("CollaborationChangeSpecification")
+var iR6F1 = n("CollaborationConfiguredAudienceModelAssociation")
+var iU2CQ = n("CollaborationConfiguredAudienceModelAssociationSummary")
+var if7bf = n("CollaborationConfiguredAudienceModelAssociationSummaryList")
+var i7RIV = n("CollaborationDescription")
+var ilRtc = n("CollaborationIdentifier")
+var iI8Pg = n("CollaborationIdNamespaceAssociation")
+var iyBRs = n("CollaborationIdNamespaceAssociationSummary")
+var iKvdu = n("CollaborationIdNamespaceAssociationSummaryList")
+var iFMrj = n("CollaborationJobLogStatus")
+var iyrfh = n("CollaborationName")
+var iHJI3 = n("CollaborationPrivacyBudgetSummary")
+var ibRAU = n("CollaborationPrivacyBudgetSummaryList")
+var iEuBH = n("CollaborationPrivacyBudgetTemplate")
+var iEJf9 = n("CollaborationPrivacyBudgetTemplateSummary")
+var iDj32 = n("CollaborationPrivacyBudgetTemplateSummaryList")
+var iwfsA = n("CollaborationQueryLogStatus")
+var ibHux = n("CollaborationSummary")
+var i37Xn = n("CollaborationSummaryList")
+var ij9eC = n("Column")
+var idumc = n("ColumnClassificationDetails")
+var i7t40 = n("ColumnLineageEntry")
+var iqvjO = n("ColumnLineageList")
+var idqvG = n("ColumnList")
+var ibaIk = n("ColumnMappingList")
+var iNqph = n("ColumnName")
+var ikcj9 = n("ColumnTypeString")
+var iwVid = n("CommercialRegion")
+var iucTt = n("ComparisonControls")
+var iD2jZ = n("ComputeConfiguration")
+var iyZDK = n("ConfigurationDetails")
+var iXDgj = n("ConfiguredAudienceModelArn")
+var iCoym = n("ConfiguredAudienceModelAssociation")
+var i8ned = n("ConfiguredAudienceModelAssociationArn")
+var ikkD8 = n("ConfiguredAudienceModelAssociationIdentifier")
+var iyWQ8 = n("ConfiguredAudienceModelAssociationName")
+var invFg = n("ConfiguredAudienceModelAssociationSummary")
+var ikC51 = n("ConfiguredAudienceModelAssociationSummaryList")
+var i9sJJ = n("ConfiguredTable")
+var i7G0n = n("ConfiguredTableAnalysisRule")
+var iGZxn = n("ConfiguredTableAnalysisRulePolicy")
+var irBjJ = n("ConfiguredTableAnalysisRulePolicyV1")
+var iZuZW = n("ConfiguredTableAnalysisRuleType")
+var i5avQ = n("ConfiguredTableAnalysisRuleTypeList")
+var iaXjp = n("ConfiguredTableArn")
+var iXxjo = n("ConfiguredTableAssociation")
+var iKguQ = n("ConfiguredTableAssociationAnalysisRule")
+var iH51Y = n("ConfiguredTableAssociationAnalysisRuleAggregation")
+var ipQ69 = n("ConfiguredTableAssociationAnalysisRuleCustom")
+var iLjUW = n("ConfiguredTableAssociationAnalysisRuleList")
+var iFLoO = n("ConfiguredTableAssociationAnalysisRulePolicy")
+var i2SnN = n("ConfiguredTableAssociationAnalysisRulePolicyV1")
+var iHjwi = n("ConfiguredTableAssociationAnalysisRuleType")
+var i3zyp = n("ConfiguredTableAssociationAnalysisRuleTypeList")
+var i7TR7 = n("ConfiguredTableAssociationArn")
+var itXxi = n("ConfiguredTableAssociationIdentifier")
+var iHLl4 = n("ConfiguredTableAssociationSchemaTypeProperties")
+var ijKqa = n("ConfiguredTableAssociationSummary")
+var iyKYs = n("ConfiguredTableAssociationSummaryList")
+var iqFaf = n("ConfiguredTableIdentifier")
+var iBVEC = n("ConfiguredTableSummary")
+var iGb4M = n("ConfiguredTableSummaryList")
+var irXRE = n("ConflictException")
+var ic6YZ = n("ConflictExceptionReason")
+var iczD5 = n("ConsolidatedPolicy")
+var iRuT3 = n("ConsolidatedPolicyAggregation")
+var iJcRT = n("ConsolidatedPolicyCustom")
+var iXrrU = n("ConsolidatedPolicyList")
+var i6jTV = n("ConsolidatedPolicyV1")
+var iqZj4 = n("CustomMLMemberAbilities")
+var iJJuM = n("CustomMLMemberAbility")
+var i12iO = n("DatabricksConnectionType")
+var isMHM = n("DatabricksDeltaSharingConnection")
+var ism3e = n("DatabricksEndpointUrl")
+var iJODy = n("DatabricksObject")
+var icIWl = n("DatabricksTableReference")
+var ix5WV = n("DatabricksWorkspaceUrl")
+var im1u4 = n("DataEncryptionMetadata")
+var iCWpp = n("DependencyList")
+var imKWm = n("DifferentialPrivacyAggregationExpression")
+var i6SCy = n("DifferentialPrivacyAggregationType")
+var iAdh0 = n("DifferentialPrivacyColumn")
+var ifKYf = n("DifferentialPrivacyColumnList")
+var ivmXR = n("DifferentialPrivacyConfiguration")
+var ilV5q = n("DifferentialPrivacyParameters")
+var iFJrg = n("DifferentialPrivacyPreviewAggregation")
+var iYjQW = n("DifferentialPrivacyPreviewAggregationList")
+var iOfLR = n("DifferentialPrivacyPreviewParametersInput")
+var i8AdF = n("DifferentialPrivacyPrivacyBudget")
+var ivwKp = n("DifferentialPrivacyPrivacyBudgetAggregation")
+var iOcwK = n("DifferentialPrivacyPrivacyBudgetAggregationList")
+var iFfcY = n("DifferentialPrivacyPrivacyImpact")
+var iRCJL = n("DifferentialPrivacySensitivityParameters")
+var iTVbf = n("DifferentialPrivacySensitivityParametersList")
+var iP6Ay = n("DifferentialPrivacyTemplateParametersInput")
+var ioMxq = n("DifferentialPrivacyTemplateParametersOutput")
+var isgOX = n("DifferentialPrivacyTemplateUpdateParameters")
+var iQwCt = n("DirectAnalysisConfigurationDetails")
+var iKtJd = n("DisplayName")
+var iS2Zc = n("Epsilon")
+var i37VH = n("ErrorMessageConfiguration")
+var iMpgo = n("ErrorMessageType")
+var i7LWJ = n("FilterableMemberStatus")
+var iVdFm = n("GenericResourceName")
+var iRCdg = n("GlueDatabaseName")
+var iycPT = n("GlueTableName")
+var iV944 = n("GlueTableReference")
+var iyZXm = n("Hash")
+var it9gk = n("HashList")
+var iEd5g = n("IdMappingConfig")
+var ismLR = n("IdMappingTable")
+var iZ7k1 = n("IdMappingTableArn")
+var ipF0X = n("IdMappingTableInputReferenceArn")
+var iK0ue = n("IdMappingTableInputReferenceConfig")
+var iIhfc = n("IdMappingTableInputReferenceProperties")
+var itoR9 = n("IdMappingTableInputSource")
+var ime0Z = n("IdMappingTableInputSourceList")
+var i78ku = n("IdMappingTableSchemaTypeProperties")
+var ihHOL = n("IdMappingTableSummary")
+var iZsAf = n("IdMappingTableSummaryList")
+var i9iv0 = n("IdMappingWorkflowsSupported")
+var igrpB = n("IdNamespaceAssociation")
+var iVe7r = n("IdNamespaceAssociationArn")
+var iYiYf = n("IdNamespaceAssociationIdentifier")
+var iLAZk = n("IdNamespaceAssociationInputReferenceArn")
+var icQrr = n("IdNamespaceAssociationInputReferenceConfig")
+var iZ120 = n("IdNamespaceAssociationInputReferenceProperties")
+var if8b5 = n("IdNamespaceAssociationInputReferencePropertiesSummary")
+var iue6p = n("IdNamespaceAssociationSummary")
+var i7dSG = n("IdNamespaceAssociationSummaryList")
+var iR4OP = n("IdNamespaceType")
+var iY4Gz = n("InheritedAdditionalAnalyses")
+var irNHM = n("InheritedAdditionalAnalysesSource")
+var iK3lk = n("InheritedAdditionalAnalysesSourceList")
+var igVSA = n("InheritedAllowedAdditionalAnalyses")
+var il5hF = n("InheritedAllowedAdditionalAnalysesSource")
+var iTEeo = n("InheritedAllowedAdditionalAnalysesSourceList")
+var ijdTI = n("InheritedAllowedResultReceivers")
+var isHap = n("InheritedAllowedResultReceiversSource")
+var imlwu = n("InheritedAllowedResultReceiversSourceList")
+var iogJh = n("InheritedDisallowedOutputColumns")
+var ihILu = n("IntermediateTable")
+var iyt70 = n("IntermediateTableActiveVersion")
+var iKRv6 = n("IntermediateTableAnalysisRule")
+var iGDbJ = n("IntermediateTableAnalysisRuleCustom")
+var i12Fp = n("IntermediateTableAnalysisRulePolicy")
+var igRzX = n("IntermediateTableAnalysisRulePolicyV1")
+var iizfV = n("IntermediateTableAnalysisRuleType")
+var ieJzU = n("IntermediateTableAnalysisRuleTypeList")
+var iYn6z = n("IntermediateTableArn")
+var iltdo = n("IntermediateTableColumn")
+var iZDAZ = n("IntermediateTableColumnList")
+var ie5tt = n("IntermediateTableColumnTypeString")
+var iEoob = n("IntermediateTableComputeConfiguration")
+var iVVSK = n("IntermediateTableDependency")
+var iOj9Q = n("IntermediateTableIdentifier")
+var iVHSl = n("IntermediateTableInheritedConstraints")
+var irr5s = n("IntermediateTableOutputConfiguration")
+var ik1ml = n("IntermediateTableSchema")
+var itg2y = n("IntermediateTableSchemaTypeProperties")
+var iUh4u = n("IntermediateTableStatus")
+var iN5u7 = n("IntermediateTableSummary")
+var iIwp7 = n("IntermediateTableSummaryList")
+var inq0a = n("IntermediateTableVersionStatus")
+var iovpc = n("IntermediateTableVersionSummary")
+var iG1pR = n("IntermediateTableVersionSummaryList")
+var iw1MU = n("InternalServerException")
+var iz15N = n("JobComputePaymentConfig")
+var ipbwe = n("JobParameterMap")
+var inpHI = n("JobParameterName")
+var iogSm = n("JobParameterValue")
+var i1YPv = n("JobType")
+var iMWgK = n("JoinOperator")
+var ioOp4 = n("JoinOperatorsList")
+var iz4ze = n("JoinRequiredOption")
+var iDvaK = n("KeyPrefix")
+var icgMA = n("KMSKeyArn")
+var ixnn3 = n("LogExportAnalysisType")
+var ilDpT = n("MaxMembershipInferenceAttackScore")
+var iXYwW = n("MaxResults")
+var i7MgN = n("MemberAbilities")
+var ii6kv = n("MemberAbility")
+var ikfzf = n("MemberChangeSpecification")
+var iZTCq = n("MemberList")
+var iEUhQ = n("Membership")
+var iC2eF = n("MembershipArn")
+var ihPr9 = n("MembershipIdentifier")
+var ik7fS = n("MembershipJobComputePaymentConfig")
+var i6D7N = n("MembershipJobLogStatus")
+var ikFXS = n("MembershipMLPaymentConfig")
+var iLZRD = n("MembershipModelInferencePaymentConfig")
+var is0EY = n("MembershipModelTrainingPaymentConfig")
+var ililG = n("MembershipPaymentConfiguration")
+var iZebX = n("MembershipProtectedJobOutputConfiguration")
+var iXFTW = n("MembershipProtectedJobResultConfiguration")
+var itI2R = n("MembershipProtectedQueryOutputConfiguration")
+var iz5vR = n("MembershipProtectedQueryResultConfiguration")
+var iAG0r = n("MembershipQueryComputePaymentConfig")
+var i21nD = n("MembershipQueryLogStatus")
+var iQP7J = n("MembershipStatus")
+var iceI7 = n("MembershipSummary")
+var i00yP = n("MembershipSummaryList")
+var i4IOe = n("MembershipSyntheticDataGenerationPaymentConfig")
+var ibZJT = n("MemberSpecification")
+var iddzv = n("MemberStatus")
+var iIuvq = n("MemberSummary")
+var iD6Nb = n("MemberSummaryList")
+var ikBmu = n("MLMemberAbilities")
+var ifote = n("MLPaymentConfig")
+var i4vZ8 = n("MLSyntheticDataParameters")
+var ifBdy = n("ModelInferencePaymentConfig")
+var ira9S = n("ModelTrainingPaymentConfig")
+var iHIaM = n("OutputColumnThreshold")
+var iVPSG = n("OutputColumnThresholdList")
+var iMfLZ = n("PaginationToken")
+var iiH6J = n("ParameterMap")
+var i7vPC = n("ParameterName")
+var iHSYt = n("ParameterType")
+var iKiVK = n("ParameterValue")
+var i5a0o = n("PaymentConfiguration")
+var iWqM6 = n("PopulateIntermediateTableAnalysisType")
+var iJJZk = n("PopulationAnalysisConfiguration")
+var iS31V = n("PopulationAnalysisJobParameters")
+var itwGP = n("PopulationAnalysisSqlParameters")
+var iRb5M = n("PreviewPrivacyImpactParametersInput")
+var iUV2B = n("PrivacyBudget")
+var iw7R5 = n("PrivacyBudgetSummary")
+var iVqta = n("PrivacyBudgetSummaryList")
+var iMGeF = n("PrivacyBudgetTemplate")
+var iJhhr = n("PrivacyBudgetTemplateArn")
+var iU1S0 = n("PrivacyBudgetTemplateAutoRefresh")
+var izSsp = n("PrivacyBudgetTemplateIdentifier")
+var ixC0H = n("PrivacyBudgetTemplateParametersInput")
+var i0yMU = n("PrivacyBudgetTemplateParametersOutput")
+var iw8XZ = n("PrivacyBudgetTemplateSummary")
+var iMvkQ = n("PrivacyBudgetTemplateSummaryList")
+var ihvYQ = n("PrivacyBudgetTemplateUpdateParameters")
+var iB8Qq = n("PrivacyBudgetType")
+var iLMeh = n("PrivacyImpact")
+var ivLPn = n("ProtectedJob")
+var iTwCS = n("ProtectedJobAnalysisType")
+var imrqG = n("ProtectedJobComputeConfiguration")
+var ip1GL = n("ProtectedJobConfigurationDetails")
+var iVWiX = n("ProtectedJobDirectAnalysisConfigurationDetails")
+var i5GTZ = n("ProtectedJobError")
+var iIstg = n("ProtectedJobIdentifier")
+var iB9Jh = n("ProtectedJobMemberOutputConfigurationInput")
+var iv2ky = n("ProtectedJobMemberOutputConfigurationOutput")
+var iC72U = n("ProtectedJobMemberOutputList")
+var imlyf = n("ProtectedJobOutput")
+var iBOdk = n("ProtectedJobOutputConfigurationInput")
+var iUfu3 = n("ProtectedJobOutputConfigurationOutput")
+var iB5AZ = n("ProtectedJobParameters")
+var iz8R8 = n("ProtectedJobReceiverAccountIds")
+var ibgJh = n("ProtectedJobReceiverConfiguration")
+var iDx2J = n("ProtectedJobReceiverConfigurations")
+var il948 = n("ProtectedJobResult")
+var iRDxL = n("ProtectedJobResultConfigurationInput")
+var iozwz = n("ProtectedJobResultConfigurationOutput")
+var iqsvL = n("ProtectedJobS3Output")
+var ii1XU = n("ProtectedJobS3OutputConfigurationInput")
+var iJL6d = n("ProtectedJobS3OutputConfigurationOutput")
+var iAFte = n("ProtectedJobSingleMemberOutput")
+var iomWv = n("ProtectedJobStatistics")
+var iuQH5 = n("ProtectedJobStatus")
+var iVZsb = n("ProtectedJobSummary")
+var ibBhb = n("ProtectedJobSummaryList")
+var ihgfa = n("ProtectedJobType")
+var iyhrC = n("ProtectedJobWorkerComputeConfiguration")
+var i5W45 = n("ProtectedJobWorkerComputeType")
+var iU3aW = n("ProtectedQuery")
+var iYj1J = n("ProtectedQueryDistributeOutput")
+var irGFZ = n("ProtectedQueryDistributeOutputConfiguration")
+var i172b = n("ProtectedQueryDistributeOutputConfigurationLocation")
+var iMqyc = n("ProtectedQueryDistributeOutputConfigurationLocations")
+var iquqc = n("ProtectedQueryError")
+var ipqir = n("ProtectedQueryIdentifier")
+var iWlmr = n("ProtectedQueryMemberOutputConfiguration")
+var iWtSd = n("ProtectedQueryMemberOutputList")
+var iZBiR = n("ProtectedQueryOutput")
+var i32wM = n("ProtectedQueryOutputConfiguration")
+var iU0cP = n("ProtectedQueryResult")
+var ihztA = n("ProtectedQueryResultConfiguration")
+var iiU9C = n("ProtectedQueryS3Output")
+var ikIqK = n("ProtectedQueryS3OutputConfiguration")
+var i1lKp = n("ProtectedQuerySingleMemberOutput")
+var iyhS6 = n("ProtectedQuerySQLParameters")
+var iHBl7 = n("ProtectedQueryStatistics")
+var iKAhX = n("ProtectedQueryStatus")
+var iuLSf = n("ProtectedQuerySummary")
+var iHYYu = n("ProtectedQuerySummaryList")
+var itszz = n("ProtectedQueryType")
+var iCW1t = n("QueryComputePaymentConfig")
+var iim3g = n("QueryConstraint")
+var iVHyL = n("QueryConstraintList")
+var ishpx = n("QueryConstraintRequireOverlap")
+var i28cF = n("QueryTables")
+var ixJU6 = n("ReceiverAccountIds")
+var ikF3j = n("ReceiverConfiguration")
+var ivK9Y = n("ReceiverConfigurationsList")
+var ieLfA = n("RemainingBudget")
+var iQAIv = n("ResourceAlias")
+var itFqn = n("ResourceDescription")
+var ivunP = n("ResourceNotFoundException")
+var iG4rh = n("ResourceStatus")
+var igfo9 = n("ResourceType")
+var iy3cF = n("ResultFormat")
+var illRD = n("RetryInfo")
+var iRsV6 = n("RoleArn")
+var iKK2D = n("S3Location")
+var iKhch = n("ScalarFunctions")
+var iEJNb = n("ScalarFunctionsList")
+var iSd7q = n("Schema")
+var iY7Kj = n("SchemaAnalysisRuleList")
+var i1032 = n("SchemaAnalysisRuleRequest")
+var iYIev = n("SchemaAnalysisRuleRequestList")
+var iItDL = n("SchemaConfiguration")
+var iu8aE = n("SchemaConfigurationList")
+var ivQmH = n("SchemaList")
+var iIffO = n("SchemaResourceArn")
+var iThqJ = n("SchemaStatus")
+var i77s5 = n("SchemaStatusDetail")
+var ii5xI = n("SchemaStatusDetailList")
+var ijrjI = n("SchemaStatusReason")
+var iys4I = n("SchemaStatusReasonCode")
+var i8TRU = n("SchemaStatusReasonList")
+var iQ4mV = n("SchemaSummary")
+var i4eav = n("SchemaSummaryList")
+var iItQY = n("SchemaType")
+var iyMlE = n("SchemaTypeProperties")
+var iAW6P = n("SecretsManagerArn")
+var iXYQ8 = n("SelectedAnalysisMethod")
+var icHwc = n("SelectedAnalysisMethods")
+var i0a0b = n("ServiceQuotaExceededException")
+var iAGox = n("SnowflakeAccountIdentifier")
+var ig0WW = n("SnowflakeDatabaseName")
+var iriBu = n("SnowflakeSchemaName")
+var iOklX = n("SnowflakeTableName")
+var i290N = n("SnowflakeTableReference")
+var iwt0y = n("SnowflakeTableSchema")
+var iWNTj = n("SnowflakeTableSchemaList")
+var iRDos = n("SnowflakeTableSchemaV1")
+var iV8Wk = n("SparkProperties")
+var iBXYk = n("SparkPropertyKey")
+var iRXGG = n("SparkPropertyValue")
+var iNcZl = n("SupportedS3Region")
+var iJzo6 = n("SyntheticDataColumnName")
+var ihkme = n("SyntheticDataColumnProperties")
+var iFL4z = n("SyntheticDataColumnType")
+var iVOXU = n("SyntheticDataGenerationPaymentConfig")
+var iBzwY = n("SyntheticDataParameters")
+var iQ3pb = n("TableAlias")
+var iuELi = n("TableAliasList")
+var iqltP = n("TableDescription")
+var iYg6c = n("TableReference")
+var i3iYJ = n("TableReferenceType")
+var inU9A = n("TagKey")
+var iZ7sN = n("TagKeys")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var ihWeZ = n("TargetProtectedJobStatus")
+var iRkTa = n("TargetProtectedQueryStatus")
+var iOkKV = n("ThrottlingException")
+var ih8mH = n("UpdateMembershipPaymentConfiguration")
+var iunL2 = n("UsersNoisePerQuery")
+var iInXU = n("UUID")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iKUWJ = n("ValidationExceptionReason")
+var iT8Fv = n("WorkerComputeConfiguration")
+var i0CMw = n("WorkerComputeConfigurationProperties")
+var iOfYz = n("WorkerComputeType")
+var imPFY = n("BatchGetCollaborationAnalysisTemplateInput")
+var iFPFD = n("BatchGetCollaborationAnalysisTemplateOutput")
+var igznC = n("BatchGetSchemaAnalysisRuleInput")
+var iDoEq = n("BatchGetSchemaAnalysisRuleOutput")
+var i8Q3g = n("BatchGetSchemaInput")
+var ir2CE = n("BatchGetSchemaOutput")
+var ize8P = n("CreateAnalysisTemplateInput")
+var ihRhr = n("CreateAnalysisTemplateOutput")
+var iVhBN = n("CreateCollaborationChangeRequestInput")
+var iz2yI = n("CreateCollaborationChangeRequestOutput")
+var igpSx = n("CreateCollaborationInput")
+var iNboP = n("CreateCollaborationOutput")
+var i7CMl = n("CreateConfiguredAudienceModelAssociationInput")
+var im4Ut = n("CreateConfiguredAudienceModelAssociationOutput")
+var i7pqS = n("CreateConfiguredTableAnalysisRuleInput")
+var iMmv8 = n("CreateConfiguredTableAnalysisRuleOutput")
+var iimkG = n("CreateConfiguredTableAssociationAnalysisRuleInput")
+var iytqm = n("CreateConfiguredTableAssociationAnalysisRuleOutput")
+var iiC4I = n("CreateConfiguredTableAssociationInput")
+var i9H4M = n("CreateConfiguredTableAssociationOutput")
+var ihB3G = n("CreateConfiguredTableInput")
+var iUFKC = n("CreateConfiguredTableOutput")
+var iQvfC = n("CreateIdMappingTableInput")
+var iHoJZ = n("CreateIdMappingTableOutput")
+var iIQEC = n("CreateIdNamespaceAssociationInput")
+var iDPXo = n("CreateIdNamespaceAssociationOutput")
+var idl2S = n("CreateIntermediateTableAnalysisRuleInput")
+var ifqBZ = n("CreateIntermediateTableAnalysisRuleOutput")
+var ivDeD = n("CreateIntermediateTableInput")
+var i9830 = n("CreateIntermediateTableOutput")
+var iISAf = n("CreateMembershipInput")
+var ikpOS = n("CreateMembershipOutput")
+var iikBi = n("CreatePrivacyBudgetTemplateInput")
+var i3tdF = n("CreatePrivacyBudgetTemplateOutput")
+var ifYdA = n("DeleteAnalysisTemplateInput")
+var il6qf = n("DeleteAnalysisTemplateOutput")
+var iB5QB = n("DeleteCollaborationInput")
+var iLUj0 = n("DeleteCollaborationOutput")
+var iJACq = n("DeleteConfiguredAudienceModelAssociationInput")
+var itFHT = n("DeleteConfiguredAudienceModelAssociationOutput")
+var i8aS0 = n("DeleteConfiguredTableAnalysisRuleInput")
+var imk0p = n("DeleteConfiguredTableAnalysisRuleOutput")
+var iRDhn = n("DeleteConfiguredTableAssociationAnalysisRuleInput")
+var iDF35 = n("DeleteConfiguredTableAssociationAnalysisRuleOutput")
+var i3r0w = n("DeleteConfiguredTableAssociationInput")
+var il58O = n("DeleteConfiguredTableAssociationOutput")
+var iePuv = n("DeleteConfiguredTableInput")
+var iE6gM = n("DeleteConfiguredTableOutput")
+var ijsFn = n("DeleteIdMappingTableInput")
+var iHxJJ = n("DeleteIdMappingTableOutput")
+var iwjMH = n("DeleteIdNamespaceAssociationInput")
+var i7i1O = n("DeleteIdNamespaceAssociationOutput")
+var iGmFf = n("DeleteIntermediateTableAnalysisRuleInput")
+var inW89 = n("DeleteIntermediateTableAnalysisRuleOutput")
+var iM5bW = n("DeleteIntermediateTableInput")
+var iwAir = n("DeleteIntermediateTableOutput")
+var iDAsz = n("DeleteMemberInput")
+var iuQrj = n("DeleteMemberOutput")
+var ixTog = n("DeleteMembershipInput")
+var iy0mH = n("DeleteMembershipOutput")
+var iosAs = n("DeletePrivacyBudgetTemplateInput")
+var iqMeX = n("DeletePrivacyBudgetTemplateOutput")
+var i3fXc = n("DisallowIntermediateTableInput")
+var iquKj = n("DisallowIntermediateTableOutput")
+var iOfQA = n("GetAnalysisLogExportInput")
+var iZwZZ = n("GetAnalysisLogExportOutput")
+var i8ON8 = n("GetAnalysisTemplateInput")
+var iW0au = n("GetAnalysisTemplateOutput")
+var iqwsO = n("GetCollaborationAnalysisTemplateInput")
+var ih7Em = n("GetCollaborationAnalysisTemplateOutput")
+var ijf4C = n("GetCollaborationChangeRequestInput")
+var iiUOn = n("GetCollaborationChangeRequestOutput")
+var i9ZnL = n("GetCollaborationConfiguredAudienceModelAssociationInput")
+var iRp7S = n("GetCollaborationConfiguredAudienceModelAssociationOutput")
+var idlro = n("GetCollaborationIdNamespaceAssociationInput")
+var inesG = n("GetCollaborationIdNamespaceAssociationOutput")
+var ifNmK = n("GetCollaborationInput")
+var iEGSe = n("GetCollaborationOutput")
+var ii7JX = n("GetCollaborationPrivacyBudgetTemplateInput")
+var iTWQY = n("GetCollaborationPrivacyBudgetTemplateOutput")
+var iqgtI = n("GetConfiguredAudienceModelAssociationInput")
+var iHzq4 = n("GetConfiguredAudienceModelAssociationOutput")
+var ibwnm = n("GetConfiguredTableAnalysisRuleInput")
+var idJ4T = n("GetConfiguredTableAnalysisRuleOutput")
+var iXUaQ = n("GetConfiguredTableAssociationAnalysisRuleInput")
+var ijseO = n("GetConfiguredTableAssociationAnalysisRuleOutput")
+var i4Vm5 = n("GetConfiguredTableAssociationInput")
+var iBb0y = n("GetConfiguredTableAssociationOutput")
+var i45Mt = n("GetConfiguredTableInput")
+var iBI3n = n("GetConfiguredTableOutput")
+var iTSpK = n("GetIdMappingTableInput")
+var impUs = n("GetIdMappingTableOutput")
+var isRq7 = n("GetIdNamespaceAssociationInput")
+var ixhQM = n("GetIdNamespaceAssociationOutput")
+var iaebB = n("GetIntermediateTableAnalysisRuleInput")
+var i2OlU = n("GetIntermediateTableAnalysisRuleOutput")
+var imS9d = n("GetIntermediateTableInput")
+var iFSr5 = n("GetIntermediateTableOutput")
+var i6yJK = n("GetMembershipInput")
+var iYWDa = n("GetMembershipOutput")
+var iGi60 = n("GetPrivacyBudgetTemplateInput")
+var iGGT6 = n("GetPrivacyBudgetTemplateOutput")
+var i5Si5 = n("GetProtectedJobInput")
+var i6MUh = n("GetProtectedJobOutput")
+var iCMd4 = n("GetProtectedQueryInput")
+var iitgT = n("GetProtectedQueryOutput")
+var imL4M = n("GetSchemaAnalysisRuleInput")
+var ikam5 = n("GetSchemaAnalysisRuleOutput")
+var irpPI = n("GetSchemaInput")
+var iwPPY = n("GetSchemaOutput")
+var iBPyo = n("ListAnalysisLogExportsInput")
+var itvZA = n("ListAnalysisLogExportsOutput")
+var iVhTI = n("ListAnalysisTemplatesInput")
+var iOEIO = n("ListAnalysisTemplatesOutput")
+var iMBid = n("ListCollaborationAnalysisTemplatesInput")
+var i3Gph = n("ListCollaborationAnalysisTemplatesOutput")
+var iMQCQ = n("ListCollaborationChangeRequestsInput")
+var i1q6y = n("ListCollaborationChangeRequestsOutput")
+var iLViF = n("ListCollaborationConfiguredAudienceModelAssociationsInput")
+var iTeQM = n("ListCollaborationConfiguredAudienceModelAssociationsOutput")
+var iSrxM = n("ListCollaborationIdNamespaceAssociationsInput")
+var itmNb = n("ListCollaborationIdNamespaceAssociationsOutput")
+var ifW3D = n("ListCollaborationPrivacyBudgetsInput")
+var i6VHK = n("ListCollaborationPrivacyBudgetsOutput")
+var iPqz3 = n("ListCollaborationPrivacyBudgetTemplatesInput")
+var ihRmm = n("ListCollaborationPrivacyBudgetTemplatesOutput")
+var iX6g4 = n("ListCollaborationsInput")
+var iRDAR = n("ListCollaborationsOutput")
+var ivail = n("ListConfiguredAudienceModelAssociationsInput")
+var iq0wZ = n("ListConfiguredAudienceModelAssociationsOutput")
+var iQXTr = n("ListConfiguredTableAssociationsInput")
+var iKWLy = n("ListConfiguredTableAssociationsOutput")
+var iRZt7 = n("ListConfiguredTablesInput")
+var iGcYC = n("ListConfiguredTablesOutput")
+var iv7DF = n("ListIdMappingTablesInput")
+var i45w9 = n("ListIdMappingTablesOutput")
+var iK1ab = n("ListIdNamespaceAssociationsInput")
+var iiedC = n("ListIdNamespaceAssociationsOutput")
+var iUeVE = n("ListIntermediateTablesInput")
+var ink23 = n("ListIntermediateTablesOutput")
+var isrRe = n("ListIntermediateTableVersionsInput")
+var ibtHf = n("ListIntermediateTableVersionsOutput")
+var iFX94 = n("ListMembershipsInput")
+var ijMwj = n("ListMembershipsOutput")
+var iGEuW = n("ListMembersInput")
+var i0EDD = n("ListMembersOutput")
+var iJetV = n("ListPrivacyBudgetsInput")
+var iSLJb = n("ListPrivacyBudgetsOutput")
+var iF5lV = n("ListPrivacyBudgetTemplatesInput")
+var iDmxI = n("ListPrivacyBudgetTemplatesOutput")
+var iH143 = n("ListProtectedJobsInput")
+var ipE7I = n("ListProtectedJobsOutput")
+var iHvP4 = n("ListProtectedQueriesInput")
+var iAQl6 = n("ListProtectedQueriesOutput")
+var iGChY = n("ListSchemasInput")
+var iYeSw = n("ListSchemasOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var it1zA = n("PopulateIdMappingTableInput")
+var iyd89 = n("PopulateIdMappingTableOutput")
+var iDErz = n("PopulateIntermediateTableInput")
+var i41gk = n("PopulateIntermediateTableOutput")
+var iAQgp = n("PreviewPrivacyImpactInput")
+var iG3zC = n("PreviewPrivacyImpactOutput")
+var iJq24 = n("StartAnalysisLogExportInput")
+var iFODK = n("StartAnalysisLogExportOutput")
+var iTnrv = n("StartProtectedJobInput")
+var iuP3k = n("StartProtectedJobOutput")
+var ie2mE = n("StartProtectedQueryInput")
+var ide1p = n("StartProtectedQueryOutput")
+var iC116 = n("TagResourceInput")
+var iSplO = n("TagResourceOutput")
+var isgWv = n("UntagResourceInput")
+var iXYR6 = n("UntagResourceOutput")
+var iYUOi = n("UpdateAnalysisTemplateInput")
+var it3mQ = n("UpdateAnalysisTemplateOutput")
+var iAeG5 = n("UpdateCollaborationChangeRequestInput")
+var i25oC = n("UpdateCollaborationChangeRequestOutput")
+var i3rym = n("UpdateCollaborationInput")
+var iY4nE = n("UpdateCollaborationOutput")
+var iMzbc = n("UpdateConfiguredAudienceModelAssociationInput")
+var i1lRh = n("UpdateConfiguredAudienceModelAssociationOutput")
+var iPeSn = n("UpdateConfiguredTableAnalysisRuleInput")
+var iUjfg = n("UpdateConfiguredTableAnalysisRuleOutput")
+var iZIGM = n("UpdateConfiguredTableAssociationAnalysisRuleInput")
+var i3WeX = n("UpdateConfiguredTableAssociationAnalysisRuleOutput")
+var iuzFa = n("UpdateConfiguredTableAssociationInput")
+var i1EUL = n("UpdateConfiguredTableAssociationOutput")
+var iaJsG = n("UpdateConfiguredTableInput")
+var iNdaQ = n("UpdateConfiguredTableOutput")
+var inkyd = n("UpdateIdMappingTableInput")
+var itCfU = n("UpdateIdMappingTableOutput")
+var iWd5I = n("UpdateIdNamespaceAssociationInput")
+var ie9O7 = n("UpdateIdNamespaceAssociationOutput")
+var ibDo1 = n("UpdateIntermediateTableAnalysisRuleInput")
+var inIb5 = n("UpdateIntermediateTableAnalysisRuleOutput")
+var ipOgV = n("UpdateIntermediateTableInput")
+var iimJs = n("UpdateIntermediateTableOutput")
+var iiXC7 = n("UpdateMembershipInput")
+var iVJGQ = n("UpdateMembershipOutput")
+var iGRCG = n("UpdatePrivacyBudgetTemplateInput")
+var ifPS7 = n("UpdatePrivacyBudgetTemplateOutput")
+var iqjxy = n("UpdateProtectedJobInput")
+var iprU4 = n("UpdateProtectedJobOutput")
+var iZcP6 = n("UpdateProtectedQueryInput")
+var iKdSP = n("UpdateProtectedQueryOutput")
+var pTimestamp = p("Timestamp")
+var pUnit = p("Unit")
+var pString = p("String")
+var pInteger = p("Integer")
+var pBoolean = p("Boolean")
+var pDouble = p("Double")
+var pFloat = p("Float")
+var pDocument = p("Document")
+var pLong = p("Long")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/collaborations/{collaborationIdentifier}/batch-analysistemplates",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/collaborations/{collaborationIdentifier}/batch-schema",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/collaborations/{collaborationIdentifier}/batch-schema-analysis-rule",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/memberships/{membershipIdentifier}/analysistemplates",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/collaborations",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/collaborations/{collaborationIdentifier}/changeRequests",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/memberships/{membershipIdentifier}/configuredaudiencemodelassociations",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/configuredTables",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/configuredTables/{configuredTableIdentifier}/analysisRule",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/memberships/{membershipIdentifier}/configuredTableAssociations",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/memberships/{membershipIdentifier}/configuredTableAssociations/{configuredTableAssociationIdentifier}/analysisRule",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/memberships/{membershipIdentifier}/idmappingtables",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/memberships/{membershipIdentifier}/idnamespaceassociations",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/memberships/{membershipIdentifier}/intermediateTables",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}/analysisRule",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/memberships",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/memberships/{membershipIdentifier}/privacybudgettemplates",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/memberships/{membershipIdentifier}/analysistemplates/{analysisTemplateIdentifier}",
+	Code: 204}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/collaborations/{collaborationIdentifier}",
+	Code: 204}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/memberships/{membershipIdentifier}/configuredaudiencemodelassociations/{configuredAudienceModelAssociationIdentifier}",
+	Code: 204}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/configuredTables/{configuredTableIdentifier}",
+	Code: 204}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/configuredTables/{configuredTableIdentifier}/analysisRule/{analysisRuleType}",
+	Code: 204}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/memberships/{membershipIdentifier}/configuredTableAssociations/{configuredTableAssociationIdentifier}",
+	Code: 204}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/memberships/{membershipIdentifier}/configuredTableAssociations/{configuredTableAssociationIdentifier}/analysisRule/{analysisRuleType}",
+	Code: 204}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/memberships/{membershipIdentifier}/idmappingtables/{idMappingTableIdentifier}",
+	Code: 204}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/memberships/{membershipIdentifier}/idnamespaceassociations/{idNamespaceAssociationIdentifier}",
+	Code: 204}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}",
+	Code: 204}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}/analysisRule/{analysisRuleType}",
+	Code: 204}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/collaborations/{collaborationIdentifier}/member/{accountId}",
+	Code: 204}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/memberships/{membershipIdentifier}",
+	Code: 204}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/memberships/{membershipIdentifier}/privacybudgettemplates/{privacyBudgetTemplateIdentifier}",
+	Code: 204}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/memberships/{membershipIdentifier}/disallowIntermediateTable",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/memberships/{membershipIdentifier}/analysislogexports/{analysisLogExportIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/memberships/{membershipIdentifier}/analysistemplates/{analysisTemplateIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/collaborations/{collaborationIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/collaborations/{collaborationIdentifier}/analysistemplates/{analysisTemplateArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/collaborations/{collaborationIdentifier}/changeRequests/{changeRequestIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/collaborations/{collaborationIdentifier}/configuredaudiencemodelassociations/{configuredAudienceModelAssociationIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/collaborations/{collaborationIdentifier}/idnamespaceassociations/{idNamespaceAssociationIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/collaborations/{collaborationIdentifier}/privacybudgettemplates/{privacyBudgetTemplateIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/memberships/{membershipIdentifier}/configuredaudiencemodelassociations/{configuredAudienceModelAssociationIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/configuredTables/{configuredTableIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/configuredTables/{configuredTableIdentifier}/analysisRule/{analysisRuleType}",
+	Code: 200}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/memberships/{membershipIdentifier}/configuredTableAssociations/{configuredTableAssociationIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/memberships/{membershipIdentifier}/configuredTableAssociations/{configuredTableAssociationIdentifier}/analysisRule/{analysisRuleType}",
+	Code: 200}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/memberships/{membershipIdentifier}/idmappingtables/{idMappingTableIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/memberships/{membershipIdentifier}/idnamespaceassociations/{idNamespaceAssociationIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}/analysisRule/{analysisRuleType}",
+	Code: 200}}, DirectMask: 0x2}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/memberships/{membershipIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/memberships/{membershipIdentifier}/privacybudgettemplates/{privacyBudgetTemplateIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/memberships/{membershipIdentifier}/protectedJobs/{protectedJobIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/memberships/{membershipIdentifier}/protectedQueries/{protectedQueryIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/collaborations/{collaborationIdentifier}/schemas/{name}",
+	Code: 200}}, DirectMask: 0x2}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/collaborations/{collaborationIdentifier}/schemas/{name}/analysisRule/{type}",
+	Code: 200}}, DirectMask: 0x2}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/memberships/{membershipIdentifier}/analysislogexports",
+	Code: 200}}, DirectMask: 0x2}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/memberships/{membershipIdentifier}/analysistemplates",
+	Code: 200}}, DirectMask: 0x2}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/collaborations/{collaborationIdentifier}/analysistemplates",
+	Code: 200}}, DirectMask: 0x2}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/collaborations/{collaborationIdentifier}/changeRequests",
+	Code: 200}}, DirectMask: 0x2}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/collaborations/{collaborationIdentifier}/configuredaudiencemodelassociations",
+	Code: 200}}, DirectMask: 0x2}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/collaborations/{collaborationIdentifier}/idnamespaceassociations",
+	Code: 200}}, DirectMask: 0x2}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/collaborations/{collaborationIdentifier}/privacybudgets",
+	Code: 200}}, DirectMask: 0x2}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/collaborations/{collaborationIdentifier}/privacybudgettemplates",
+	Code: 200}}, DirectMask: 0x2}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/collaborations",
+	Code: 200}}, DirectMask: 0x2}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/memberships/{membershipIdentifier}/configuredaudiencemodelassociations",
+	Code: 200}}, DirectMask: 0x2}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/memberships/{membershipIdentifier}/configuredTableAssociations",
+	Code: 200}}, DirectMask: 0x2}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/configuredTables",
+	Code: 200}}, DirectMask: 0x2}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/memberships/{membershipIdentifier}/idmappingtables",
+	Code: 200}}, DirectMask: 0x2}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/memberships/{membershipIdentifier}/idnamespaceassociations",
+	Code: 200}}, DirectMask: 0x2}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/memberships/{membershipIdentifier}/intermediateTables",
+	Code: 200}}, DirectMask: 0x2}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/collaborations/{collaborationIdentifier}/members",
+	Code: 200}}, DirectMask: 0x2}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/memberships",
+	Code: 200}}, DirectMask: 0x2}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/memberships/{membershipIdentifier}/privacybudgets",
+	Code: 200}}, DirectMask: 0x2}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/memberships/{membershipIdentifier}/privacybudgettemplates",
+	Code: 200}}, DirectMask: 0x2}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/memberships/{membershipIdentifier}/protectedJobs",
+	Code: 200}}, DirectMask: 0x2}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/memberships/{membershipIdentifier}/protectedQueries",
+	Code: 200}}, DirectMask: 0x2}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/collaborations/{collaborationIdentifier}/schemas",
+	Code: 200}}, DirectMask: 0x2}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/memberships/{membershipIdentifier}/idmappingtables/{idMappingTableIdentifier}/populate",
+	Code: 200}}, DirectMask: 0x2}
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}/populate",
+	Code: 200}}, DirectMask: 0x2}
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/memberships/{membershipIdentifier}/previewprivacyimpact",
+	Code: 200}}, DirectMask: 0x2}
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/memberships/{membershipIdentifier}/analysislogexports",
+	Code: 200}}, DirectMask: 0x2}
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/memberships/{membershipIdentifier}/protectedJobs",
+	Code: 200}}, DirectMask: 0x2}
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/memberships/{membershipIdentifier}/protectedQueries",
+	Code: 200}}, DirectMask: 0x2}
+var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/memberships/{membershipIdentifier}/analysistemplates/{analysisTemplateIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/collaborations/{collaborationIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t90 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/collaborations/{collaborationIdentifier}/changeRequests/{changeRequestIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t91 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/memberships/{membershipIdentifier}/configuredaudiencemodelassociations/{configuredAudienceModelAssociationIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t92 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/configuredTables/{configuredTableIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t93 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/configuredTables/{configuredTableIdentifier}/analysisRule/{analysisRuleType}",
+	Code: 200}}, DirectMask: 0x2}
+var t94 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/memberships/{membershipIdentifier}/configuredTableAssociations/{configuredTableAssociationIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t95 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/memberships/{membershipIdentifier}/configuredTableAssociations/{configuredTableAssociationIdentifier}/analysisRule/{analysisRuleType}",
+	Code: 200}}, DirectMask: 0x2}
+var t96 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/memberships/{membershipIdentifier}/idmappingtables/{idMappingTableIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t97 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/memberships/{membershipIdentifier}/idnamespaceassociations/{idNamespaceAssociationIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t98 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t99 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}/analysisRule/{analysisRuleType}",
+	Code: 200}}, DirectMask: 0x2}
+var t100 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/memberships/{membershipIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t101 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/memberships/{membershipIdentifier}/privacybudgettemplates/{privacyBudgetTemplateIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t102 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/memberships/{membershipIdentifier}/protectedJobs/{protectedJobIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t103 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/memberships/{membershipIdentifier}/protectedQueries/{protectedQueryIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t104 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t105 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t106 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t107 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t108 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t109 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t110 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t111 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t112 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t113 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t114 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "analysisIdentifier"}}, DirectMask: 0x10}
+var t115 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
+var t116 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t117 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t118 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "privacyBudgetType"}}, DirectMask: 0x10}
+var t119 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "accessBudgetResourceArn"}}, DirectMask: 0x10}
+var t120 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "memberStatus"}}, DirectMask: 0x10}
+var t121 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "schemaType"}}, DirectMask: 0x10}
+var t122 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var mqFH8 = l(&sQZwW, &sIoSX, &sNBxI)
+var mujwl = l(&sznHu, &sF20c, &s5qMG, &sM65a, &syRf9, &sr4Yv)
+var mPidI = l(&sCN3J)
+var m8Qxt = l(&saFEi, &s1GUd)
+var m3xut = l(&sB73c, &sPe6U)
+var m1qbR = l(&sL7s0)
+var mmOWA = l(&s2cN6, &sOSsT, &sHz5b, &ssRA9)
+var mrhKV = l(&seVOu, &sJlvb)
+var me5n1 = l(&s9Uku)
+var mO7KN = l(&sFrpb, &sPQ6V, &s2Dkw)
+var mCNud = l(&sF8Uu, &sqWIb)
+var mmQZI = l(&svgxv)
+var mb2lJ = l(&smB29, &seN1m, &sCtY1)
+var mkjN4 = l(&sg82O)
+var mDAVT = l(&s48Zz, &s5I40, &skLW0, &sAcdy, &sHmct)
+var m0WPb = l(&sabJd)
+var mDQ5H = l(&sjinr)
+var mXHDY = l(&sWEll)
+var miFM9 = l(&s8QnY, &sNkRQ)
+var m1D0C = l(&sUQod)
+var m5Wh5 = l(&sx0PB)
+var mMkJ9 = l(&sgNcV)
+var mUOLr = l(&soBv6)
+var mvKMR = l(&sLMsd)
+var mHt4V = l(&sYlFU, &savfn, &sVD6d)
+var m9Aa0 = lh(&h9Aa0, &sdJah, &sEamL, &soSBa, &svRWQ, &sXf2b, &skBRu, &sDLE9, &s9MIu, &sW7DY)
+var mDMYT = l(&sZyTs, &sOUV9)
+var msk53 = l(&sgFU2)
+var mbq10 = l(&sYApD)
+var mGZ6F = l(&sxhZH, &sWv6B)
+var mzYy3 = l(&shVKE, &skpaT, &sAOsR)
+var mazYb = l(&sY0rc, &sGaMm, &sITWy, &sjIsl, &shxDk)
+var mSDQy = l(&sSfRy)
+var mUO63 = l(&sz9xC, &sVM2n, &sbqjL)
+var mg3RD = l(&s2XEY, &s3iIG, &skZIP)
+var muV4x = l(&sKAWi)
+var mI2JG = l(&swCTT, &sYFZ5, &s7cUm, &sO7S6, &sg02M, &sukow, &sSCaq, &s3lEB)
+var mCeoF = l(&sPLYV, &sWz6i, &sdR4o, &sn4HX, &sIbPs, &sWRxt, &sI9aW, &sjDty)
+var mTZfH = l(&sqZtV)
+var mQL0P = l(&sbTSA)
+var mimma = lh(&himma, &spK9m, &sOKfT, &sYwzk, &sSyQx, &svuc9, &sdgoV, &sGwQm, &smJEe, &sIilu)
+var moKE7 = l(&ssVad, &shU2L, &sleLT)
+var mRmCJ = l(&sPdXS, &sEb35, &spfoe, &sUh2b)
+var mirwZ = l(&sEdlR)
+var mJv4n = l(&sVxcH, &sbcBo, &seXe4, &sZVQO)
+var mf9Eq = l(&s5ieA, &sRRNV, &sNnTA, &sSGSS)
+var mp53X = l(&sfbej)
+var mLHmG = l(&sT36o)
+var mQOvb = l(&swOol, &sagx0)
+var m5BSv = l(&sZGv6)
+var mIrtx = lh(&hIrtx, &sJqiJ, &sj6sk, &svzHw, &saRfV, &st8Hl, &sEkib, &sF2c0, &soPi4, &sZh0w, &s19GH, &sz9ZS, &smzUQ, &s3hQI, &sgthB, &s6mv8, &skIH9, &sjo6s, &sMVWZ)
+var myI3Y = l(&sKB25)
+var meER3 = l(&shhbQ)
+var miTJ6 = l(&sjv2H)
+var mspJs = l(&st25h, &stbnl)
+var m34OC = l(&sDrni, &sFAV9, &svKgZ)
+var mT3fX = lh(&hT3fX, &sttYU, &sjzQX, &sACPt, &s5Fnk, &sUndW, &sZ5ec, &sbPDR, &sAXOL, &sYVdU, &si9AK, &slSob)
+var mUQmF = l(&svHQB)
+var mCIDz = l(&s8WlW, &s5FRi, &sBS3I)
+var mvRVm = l(&slt46, &sxSDi, &s3o5F)
+var mL12q = l(&s3Nwv)
+var msu7W = l(&sZtJk)
+var mDjQA = l(&sxIXl)
+var mlVT7 = l(&shuzJ)
+var mFhLE = l(&saFSz, &siOjw)
+var mBGP7 = l(&sWKhZ, &sgbQ4)
+var m08kB = l(&sgv9M, &sYFcx, &saO4O)
+var mqsdM = l(&sSIXh)
+var mWlXx = l(&sEq6s, &sqZCO)
+var mPen6 = l(&sr36e, &s112B, &sO55M, &sok7w, &s37rh, &sFobE)
+var maD6M = l(&sGBNN, &sNg8y, &s6FwA, &sMc3P, &sBHRy)
+var mYE1s = l(&sRIWW)
+var moxob = l(&sTgX6, &sy9hW)
+var mysk3 = l(&sjcES, &sPrIe, &sJsjd)
+var mLXUA = l(&sBdka, &sXX0m)
+var mhE0X = l(&s8pgM, &sQGNf, &sLcDS)
+var mMJX9 = l(&sElM7)
+var mjwWO = l(&sqkOw, &sb0Ai, &sQwLc, &sf7Ni)
+var mRg0O = l(&sOPoW)
+var mbCy9 = l(&sRS2x, &sHfT8, &sH1ax)
+var mbZoh = l(&spS09)
+var mzmSB = l(&sqO03)
+var moAl0 = l(&sw5uV)
+var mmMBr = l(&s4Nsm, &srVzK, &saN48)
+var msrzt = l(&swnJL)
+var mHeiC = l(&s4ojm, &st5dE, &syWpK)
+var mZuuA = l(&saHOu, &s5QVh)
+var my2yd = l(&s13B1)
+var mx3gY = l(&sYLxj)
+var m0PdY = l(&s8GIo, &s8hFU, &sNxZC, &sy7SD)
+var mr4Pe = l(&sRn9w, &sD9dD, &sswot, &sFwfS, &sGFBL)
+var mFPGv = l(&sUGx4, &sKOcx)
+var mhhHo = l(&sPPnT, &swksk)
+var mZe3p = lh(&hZe3p, &smYyB, &sgAzd, &sMXp2, &sml29, &sKFuk, &s0iiP, &sAojN, &sgSif, &sQAqs, &s202f, &skreZ, &stIJI)
+var m7WzH = l(&ss78Q)
+var mcX3m = l(&sbDsE, &sbB8N, &s6sp4, &so32h, &skltB)
+var mF9Ke = l(&sJeSW)
+var me14J = l(&sDtqW)
+var mT55K = lh(&hT55K, &sp8tZ, &sIphf, &syPGP, &sS1eV, &swNCm, &sVYD6, &sEVdm, &sn2gK, &sBzIw, &sNc63, &sP2bj, &spMtE, &sIfyu, &sSa7Z, &sHkSA, &sxi1e, &s4IpY, &sr4eO)
+var m0YSi = lh(&h0YSi, &sYRbG, &sYh3L, &sdI0M, &s66HZ, &sT2Hu, &syWQR, &s49Hq, &sCpZd, &sSTUk, &s7YNs, &siob9, &sVdx6, &sWdnl, &sinli, &sGj2A, &shxrL, &sXduE)
+var mjLzM = l(&sRTTh)
+var mLk3Y = lh(&hLk3Y, &sL2wD, &sKcKO, &s8BuG, &stOzw, &saNgz, &sE4fO, &s3Ybw, &sUwG1, &sXxKC, &snMu9)
+var m8nAB = l(&s7STJ)
+var mMr22 = l(&sMu74, &sE8zr, &sX17z, &sak4r, &s4xtU, &snuoO, &scxno, &sVSiD)
+var mXfNX = l(&soi0X, &sA1Jb, &sN8GM, &s8Bp7, &sFU8W, &sQukD, &sJqoj, &sPNHH)
+var mai4I = l(&staCs)
+var mcba3 = l(&sT8eu)
+var mR6F1 = lh(&hR6F1, &swm3Y, &svRbD, &sW3ji, &s1FtK, &sHrIu, &svIcf, &szMq2, &swva9, &soyXD, &sNwug)
+var mU2CQ = lh(&hU2CQ, &sQlrF, &sPgki, &sLhZ9, &saxcv, &sx8pB, &sSDO0, &s3qJn, &sSHyO, &s2tml)
+var mf7bf = l(&sXV6z)
+var mI8Pg = lh(&hI8Pg, &stwMS, &sDbMu, &sjuBM, &sApcH, &sFp4e, &s26s5, &shrKI, &szaLF, &sneU0, &sIyLi, &sQfzQ, &sbyUu)
+var myBRs = lh(&hyBRs, &sJirU, &shluk, &shoF0, &sPXrb, &s78Ng, &s6wSQ, &stOAu, &sEk22, &sVjVi, &s4I9l, &sEpl0)
+var mKvdu = l(&sa4aL)
+var mFMrj = l(&sBU6W, &sNVft)
+var mHJI3 = lh(&hHJI3, &spNgV, &sOCBT, &snurE, &srC4P, &sIZNi, &slrtG, &sX16V, &sX6ll, &suBWc, &sKqCV)
+var mbRAU = l(&sbXZH)
+var mEuBH = lh(&hEuBH, &sVNPo, &smVNs, &sYcUn, &sZY6B, &slCEm, &sNLv9, &s4ihu, &s6GJX, &s8iPM, &sZlLZ)
+var mEJf9 = l(&spv1J, &s4oqc, &sVk7f, &sPlN3, &ssIJS, &sAkYK, &spNYJ, &sL9si)
+var mDj32 = l(&suOZ2)
+var mwfsA = l(&sMgqT, &svFGt)
+var mbHux = lh(&hbHux, &swvsg, &sUzfZ, &s98wX, &s1MMC, &sNss8, &sAggC, &sFSjs, &sOzsQ, &smIG3, &ss7Zu, &sZsXh)
+var m37Xn = l(&sFFHX)
+var mj9eC = l(&sfksc, &sj9Po)
+var mdumc = l(&sqQT8)
+var m7t40 = l(&s7KB8, &sxUNs, &sdxeP, &sDiIZ, &sY2QJ, &sz0hZ)
+var mqvjO = l(&spztV)
+var mdqvG = l(&s1OC7)
+var mbaIk = l(&seU5q)
+var mwVid = lh(&hwVid, &s0IOF, &sEQfc, &sL1kW, &sfNT8, &scK1B, &sNRBs, &sa0Ld, &sqgdz, &sTUGZ, &sunHF, &si47m, &sNM7Z, &sGMSS, &stZLH, &sGBTv, &sPbFr, &skATe, &svFYx, &siYGX, &sx7ZH, &sKHkt, &sc1DI, &s7JiM, &smbKz, &s36Wd, &sdS6D, &sd8s4, &s0cOh, &sdAZn, &sg3va, &sBB6X, &s9eId, &s1mSv)
+var mucTt = l(&sZQOl, &sg4zd)
+var mD2jZ = l(&szTlL)
+var myZDK = l(&s4JS7)
+var mCoym = lh(&hCoym, &sZ2cI, &siZiM, &sMA1W, &sL0sz, &svkKw, &s1W6m, &sgNkO, &sz22e, &sHFMj, &s2z0q, &sVBP4, &sV4l4)
+var mnvFg = lh(&hnvFg, &s8bGs, &sooAV, &s9j0q, &slhQ4, &sQddV, &s05pw, &s5TyO, &slvGM, &s8ZiU, &spBcR, &s76ok)
+var mkC51 = l(&s23LE)
+var m9sJJ = lh(&h9sJJ, &sihRa, &sY7nB, &s6QOY, &sYhki, &sKvl8, &seIc1, &spdSB, &sJYoS, &sxKE5, &ss1Ci, &smIdi, &sEmub)
+var m7G0n = l(&sQydk, &sbyGM, &sCZlx, &sjIOE, &s9GN5, &s8bbe)
+var mGZxn = l(&sAkFi)
+var mrBjJ = l(&sKpnS, &sLlbX, &siCCh)
+var mZuZW = l(&saFa6, &suXDE, &scF9w)
+var m5avQ = l(&s2WjC)
+var mXxjo = lh(&hXxjo, &slFHA, &s8Tdo, &szhTm, &sd0iE, &sXEzo, &sdlh2, &sZmZc, &sLNEv, &sBm8n, &sRTM9, &sxFgB, &sWV5S, &s7AWi)
+var mKguQ = l(&sPzqD, &sD7El, &sdao1, &sToQE, &scQHO, &sD7Ni, &s8rVp)
+var mH51Y = l(&sRFd1, &sHtbp)
+var mpQ69 = l(&sTKkk, &sQiiM)
+var mLjUW = l(&swWXQ, &s1GNL)
+var mFLoO = l(&sfQWh)
+var m2SnN = l(&srEbV, &s8VGU, &sI83o)
+var mHjwi = l(&sUC0N, &sure8, &sRyJ1)
+var m3zyp = l(&smb0j)
+var mHLl4 = l(&s0z0J)
+var mjKqa = lh(&hjKqa, &s9Ani, &sAfHf, &sMD8K, &sK2Ky, &seahl, &s0f7T, &szfQd, &sJwo8, &sCXSr)
+var myKYs = l(&smfvK)
+var mBVEC = lh(&hBVEC, &s02A5, &sfAgB, &suQUf, &sRgmJ, &sWvtv, &sSdRz, &s23z1, &sKhAh, &smPmZ)
+var mGb4M = l(&sMXdo)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn, &sjEja)
+var mczD5 = l(&sldSk)
+var mRuT3 = lh(&hRuT3, &sI5ah, &sDgvf, &slKRA, &sd9Ng, &s08Vi, &szFj3, &sirZr, &s5G78, &sPBsx, &s9tP7)
+var mJcRT = lh(&hJcRT, &sKeIf, &sUb57, &sumXF, &sa0Mq, &s2TGu, &sp3RQ, &sTtRT, &sdiLq, &spXLM)
+var mXrrU = l(&szdNF, &sdFlO, &s2KtP, &siPBe, &szCSg, &s1bD1)
+var m6jTV = l(&s7q5z, &sab5o, &sFxQS)
+var mqZj4 = l(&sWT5g)
+var mJJuM = l(&sOG90, &sq41g)
+var m12iO = l(&sc8kf)
+var msMHM = l(&sevrg, &svNVO)
+var mcIWl = l(&sfApT, &srPUQ, &s5Fe6, &sPCDX)
+var mm1u4 = l(&svF4c, &s4j6p, &scMkz, &sTCGF)
+var mCWpp = l(&sIFg8)
+var m6SCy = l(&shEV0, &sAjm7, &spgqy, &sJ0ON, &sxuHq)
+var mAdh0 = l(&sBwHv)
+var mfKYf = l(&sA0NV)
+var mvmXR = l(&sazMR)
+var mlV5q = l(&s2m2E)
+var mFJrg = l(&soX7W, &sN4Df)
+var mYjQW = l(&s7Py1)
+var mOfLR = l(&sqYxT, &syXxu)
+var m8AdF = l(&sGurK, &sgFzJ)
+var mvwKp = l(&sNf3W, &sDUPB, &srI3d)
+var mOcwK = l(&sDDzg)
+var mFfcY = l(&sRPMT)
+var mRCJL = l(&sNriD, &sj1EL, &ssyrn, &snujG, &sh2Wq)
+var mTVbf = l(&sSpbn)
+var mP6Ay = l(&sV9Te, &sBhC3)
+var moMxq = l(&sAFcA, &smqhT)
+var msgOX = l(&sODSH, &sIdT9)
+var mQwCt = l(&sW7Uw)
+var m37VH = l(&slIp6)
+var mMpgo = l(&sDJKa)
+var mV944 = l(&smqEP, &sMw7O, &sKceu)
+var myZXm = l(&s99a6)
+var mt9gk = l(&sF1IY)
+var mEd5g = l(&sy0lX)
+var msmLR = lh(&hsmLR, &sVLML, &sQr12, &sMuK1, &s1hmG, &sZsml, &sAqeQ, &spR0a, &swQ8p, &s61jt, &sDIAK, &sgrXA, &sus4O, &sxiz5, &sn2fS)
+var mK0ue = l(&sIbKm, &sPYGB)
+var mIhfc = l(&sDju9)
+var mtoR9 = l(&sM2Ct, &sJREX)
+var mme0Z = l(&sHpBU)
+var m78ku = l(&sMCtw, &sckKK)
+var mhHOL = lh(&hhHOL, &s1am1, &s3JOy, &sZMkd, &s9T9n, &s2Qkp, &sQo6f, &sm067, &swDLE, &sqlvy, &sowgj, &sgGjq)
+var mZsAf = l(&sOk25)
+var m9iv0 = l(&sfiUn)
+var mgrpB = lh(&hgrpB, &s64AK, &sCdjR, &ssjpG, &sWXC6, &sgsGD, &s30JZ, &sTf8K, &sVOgg, &s0Em2, &s1DZ3, &sltBt, &slzAq, &sSc45)
+var mcQrr = l(&skNvk, &sqAdt)
+var mZ120 = l(&sBv8M, &sTNBk)
+var mf8b5 = l(&sAd2Y)
+var mue6p = lh(&hue6p, &sPU8j, &sdzXX, &s5STI, &skxWu, &sN0Cj, &sdbc4, &seYw1, &sadvf, &smJFz, &sJGQl, &sfwre, &sI9hO)
+var m7dSG = l(&sSMBe)
+var mR4OP = l(&sxrLr, &s9Crq)
+var mY4Gz = l(&sVgIn, &s1KyS)
+var mrNHM = l(&saLQp, &s7osw, &sXiOl, &sv5Ml, &spOKp)
+var mK3lk = l(&sYtt7)
+var mgVSA = l(&sNh7v, &sEPc7)
+var ml5hF = l(&spOBE, &smCbv, &sDChf, &s3dzy, &sNvp9)
+var mTEeo = l(&sXxHH)
+var mjdTI = l(&sc4xZ, &sGUXu)
+var msHap = l(&s8rfZ, &syviw, &se7RB, &ssUCH, &sjgsS)
+var mmlwu = l(&sT54p)
+var mogJh = l(&s7u5U, &sE5yf)
+var mhILu = lh(&hhILu, &soEKt, &sUt3Y, &sfkS5, &sOJok, &sXrNO, &sfCon, &saYI4, &s9v0x, &s3wKR, &sAOZl, &sCT7V, &sgPkC, &sVSHH, &ssvwQ, &spzWU, &syQgg, &s6m4j, &s69Bm, &sJpAW, &sy0wb)
+var myt70 = l(&syOvz, &sLram, &saXZz, &sav1A, &sowYW, &scTBS, &siJ1K)
+var mKRv6 = l(&sLqJQ, &scuzZ, &s2Tp8, &snlTc, &sLeGq, &sMv93)
+var mGDbJ = lh(&hGDbJ, &srn37, &sd4z6, &skGFb, &sN4oV, &sayCo, &sClPQ, &seXGa, &s8Vlj, &sNFvE)
+var m12Fp = l(&sX6vx)
+var mgRzX = l(&smDwQ)
+var mizfV = l(&ss1LJ)
+var meJzU = l(&sId4d)
+var mltdo = l(&smFWD, &sOPCF)
+var mZDAZ = l(&sEs1j)
+var mEoob = l(&sjkPr, &sxjGK)
+var mVVSK = l(&sgipu, &sa1dV, &sytTI, &sRL2X, &s3pIj)
+var mVHSl = l(&sj7KG, &sgFej, &sBhha, &sXzcP)
+var mrr5s = l(&sbY3w, &sBKRy, &sPmOR)
+var mk1ml = l(&sfno9)
+var mtg2y = l(&sQyPx)
+var mUh4u = l(&sbE7T, &sIiNy, &sBZLh, &s3J6Y, &sZHrb, &st8wG, &sPVIb)
+var mN5u7 = lh(&hN5u7, &s5Rv4, &s1kur, &sZxvm, &s8k93, &sJDfb, &sKBhi, &sz9WS, &sJ5Mq, &s7pTS, &sNE6U, &sgpMY, &soEk3, &s7tKZ)
+var mIwp7 = l(&sRwCd)
+var mnq0a = l(&sqQkP, &sdw49, &sSCvk, &sdLDW)
+var movpc = l(&s7Bjw, &sR4kX, &sKTAi, &shXUj, &szWEw, &siJJl, &s2SQ4, &sf3cK)
+var mG1pR = l(&shfZS)
+var mw1MU = l(&sFXmQ)
+var mz15N = l(&s57qb)
+var mpbwe = l(&skKqb, &snzcQ)
+var m1YPv = l(&sGRbT, &sID9S, &sRXLU)
+var moOp4 = l(&sAwbo)
+var mxnn3 = l(&svqt8)
+var m7MgN = l(&sUP8l)
+var mi6kv = l(&sSgOB, &siCHZ, &sKPuA, &sAFFe)
+var mkfzf = l(&scmha, &sSy0K, &swq0t, &sJNiE, &s0nua)
+var mZTCq = l(&srij9)
+var mEUhQ = lh(&hEUhQ, &sSBuM, &sHXqJ, &svwY2, &s2FG0, &sbghF, &smOSk, &swM7M, &sUYxJ, &suKQ4, &sTqIi, &sZTXV, &s1BKE, &sxsfJ, &sz9md, &sIccD, &sgocP, &s2UF9, &squ9b)
+var mk7fS = l(&s61bR)
+var m6D7N = l(&s1s1X, &sw5pP)
+var mkFXS = l(&srNvd, &sY6tR, &sIwCn)
+var mLZRD = l(&sUY7j)
+var ms0EY = l(&skxxZ)
+var mlilG = l(&sVJvC, &szl62, &stRp7)
+var mZebX = l(&sc3Ij)
+var mXFTW = l(&se5er, &szrdM)
+var mtI2R = l(&sRrmg)
+var mz5vR = l(&shpz2, &seXZn)
+var mAG0r = l(&siFqm)
+var m21nD = l(&so6Nn, &sDYLN)
+var mceI7 = lh(&hceI7, &sO6gj, &spvUc, &s2t1j, &sqUIf, &s1nsS, &spwF9, &sBjNf, &s1yks, &scPy2, &svuP9, &ssni4, &sZFF7, &sq4xG)
+var m00yP = l(&s0ngL)
+var m4IOe = l(&sIFUJ)
+var mbZJT = l(&sHu1d, &svxBr, &sj4C8, &sBMh0, &sSrSK)
+var mIuvq = lh(&hIuvq, &sd9FW, &s8R30, &shve9, &ssarf, &s0rxT, &sph47, &sQNpl, &sBxpY, &sXjlj, &s02Bl)
+var mD6Nb = l(&sD2ao)
+var mkBmu = l(&srK6Y)
+var mfote = l(&sMBIh, &ssN0K, &sWGLn)
+var m4vZ8 = l(&sN865, &sWkIt, &srBb5)
+var mfBdy = l(&sf1E2)
+var mra9S = l(&s93uL)
+var mHIaM = l(&sTOQA, &slKMz)
+var mVPSG = l(&sPlDN)
+var miH6J = l(&siTjx, &sCj7J)
+var mHSYt = lh(&hHSYt, &sp1B4, &sf9tV, &s26rg, &s7V3S, &sXbTl, &sM2zL, &sOcot, &sGJ4R, &sSXRd, &sbD7z, &sQwjh, &sKqke, &sBeF5, &szdFZ, &sF1rQ, &sDLcJ, &sqXSg, &sS1sD, &s6Ppi, &shaSp, &sVQRZ, &sijI2, &sRJX8, &skBrW, &sbsGZ, &sZbqj, &syATX, &sORdL)
+var m5a0o = l(&s1ON4, &siiHy, &stdHG)
+var mWqM6 = l(&s96s9, &sstEZ)
+var mJJZk = l(&sIMwl, &sqO2l)
+var mS31V = l(&slgFZ)
+var mtwGP = l(&sZAuB, &s1cym)
+var mRb5M = l(&swIps)
+var mUV2B = l(&sr0Pa, &s3Pnu)
+var mw7R5 = lh(&hw7R5, &sMnkx, &s0kyu, &s2hkG, &sW7hQ, &suhdC, &soKLt, &sTOtL, &s50l8, &sqZSr, &shWAv, &sTncm)
+var mVqta = l(&sgwww)
+var mMGeF = lh(&hMGeF, &slFfG, &svj3f, &sdFQM, &sAjPh, &svPue, &scETd, &s71a6, &sdkKm, &sfXb8, &sEJlX, &sua7p)
+var mU1S0 = l(&s7SiB, &sj9Rb)
+var mxC0H = l(&szsO7, &sSbf4)
+var m0yMU = l(&sNBjl, &sLGge)
+var mw8XZ = lh(&hw8XZ, &s1u0Q, &sjwfs, &szthg, &s9IQ2, &sxAww, &swwuK, &sStY5, &s2Oju, &srTh9)
+var mMvkQ = l(&skvre)
+var mhvYQ = l(&sV6LU, &sJBos)
+var mB8Qq = l(&syEex, &sO3ag)
+var mLMeh = l(&sumtd)
+var mvLPn = lh(&hvLPn, &sTrqx, &s56fK, &s4XGZ, &sWOfx, &sPjab, &s2vn6, &srq4O, &sNFmt, &saBgL, &s2OKo, &s8VQo, &swEuI)
+var mTwCS = l(&svKw7)
+var mmrqG = l(&s4xED)
+var mp1GL = l(&sLzzl)
+var mVWiX = l(&sYvou)
+var m5GTZ = l(&sreY6, &sq7RN, &s7Ub0)
+var mB9Jh = l(&s1f1e)
+var mv2ky = l(&s9V2n)
+var mC72U = l(&sbtVL)
+var mmlyf = l(&sqnli, &snBVg)
+var mBOdk = l(&sKwE6)
+var mUfu3 = l(&sFJyb, &scGcx, &slK8D)
+var mB5AZ = l(&sjFD1, &sxyXM)
+var mz8R8 = l(&sIUD6)
+var mbgJh = l(&snIDm, &sWUYI)
+var mDx2J = l(&sHnkW)
+var ml948 = l(&shU6P)
+var mRDxL = l(&sLUrn)
+var mozwz = l(&sp89b)
+var mqsvL = l(&sv7ol)
+var mi1XU = l(&sYBLb, &sbhJs, &sDdbl)
+var mJL6d = l(&sVziX, &sQKDV)
+var mAFte = l(&sYp99)
+var momWv = l(&svJkH, &sPuGL)
+var muQH5 = l(&skr08, &sH2Oh, &s1seE, &sfQdI, &s1V0a, &sgcSm)
+var mVZsb = l(&sLRhQ, &sKrIT, &sb2er, &sR4Ji, &sKYRN, &s8B1q, &sTvnw, &s7Mu3)
+var mbBhb = l(&svyQQ)
+var mhgfa = l(&sXdxV)
+var myhrC = l(&sdRQA, &s1IZE, &sBMii)
+var m5W45 = l(&sNJOK, &sjGuz, &sxctE)
+var mU3aW = lh(&hU3aW, &sDFR6, &smKz8, &svSFe, &scqFE, &s2Hsg, &suorx, &sJDHk, &sPsb7, &sPZAZ, &s9S6y, &sfDp8, &sfx6w, &sx5yO)
+var mYj1J = l(&szrHo, &sxfmV)
+var mrGFZ = l(&sovzk)
+var m172b = l(&spRoN, &sjj8Z)
+var mMqyc = l(&sDCiQ)
+var mquqc = l(&sOWmi, &s8OsH, &swVU0)
+var mWlmr = l(&sjDVK)
+var mWtSd = l(&swAgY)
+var mZBiR = l(&s1B9B, &sWY4L, &sbkqc)
+var m32wM = l(&s6s1t, &skkdY, &sR8x2, &sdSnE)
+var mU0cP = l(&sCDpj)
+var mhztA = l(&sFRwM)
+var miU9C = l(&sUTSh)
+var mkIqK = l(&sYsaS, &sWszl, &sJKYa, &sfXn8)
+var m1lKp = l(&sC6ll)
+var myhS6 = l(&spSmK, &sZVkG, &s9ssu)
+var mHBl7 = l(&sa7iF, &szNif)
+var muLSf = l(&sBKkA, &sep8i, &s5OLf, &sziQw, &sVkGB, &smkRD, &sFTjG, &snR6y)
+var mHYYu = l(&s4pDS)
+var mCW1t = l(&suxCc)
+var mim3g = l(&sEdg1)
+var mVHyL = l(&sgoF5)
+var mshpx = l(&sVNBp)
+var m28cF = l(&sH6ds)
+var mxJU6 = l(&sm5i3)
+var mkF3j = l(&snSud, &sR6Ct)
+var mvK9Y = l(&sF75X)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var mG4rh = l(&svFJD, &sahfu, &sqwdm, &sAjJr, &sDoMV, &sl4Gb, &sfYgU)
+var my3cF = l(&sYNbQ, &sWZ6K)
+var mllRD = l(&sY5Wh)
+var mKK2D = l(&skNQf, &sjvSC)
+var mEJNb = l(&sgBxx)
+var mSd7q = lh(&hSd7q, &saLtY, &s4323, &sA7GW, &sCJ8T, &s8QnD, &sQHfu, &sspNG, &sLSmk, &sWdJJ, &ss18X, &s2Epy, &sw02W, &sVDQj, &syZt9, &sVSxQ, &s7ghn)
+var mY7Kj = l(&sz4ZV)
+var m1032 = l(&s6gys, &svs0p)
+var mYIev = l(&sv5YM)
+var mItDL = l(&sLZDw)
+var mu8aE = l(&s2FBd)
+var mvQmH = l(&s2ZsO)
+var mThqJ = l(&spwGb, &s36hd)
+var m77s5 = l(&sDB5W, &smOj7, &snqco, &sFkYY, &smuSf)
+var mi5xI = l(&shgyj)
+var mjrjI = l(&sdTc2, &s65M9)
+var mys4I = lh(&hys4I, &sMaPD, &sd1D3, &sugnN, &sdQlg, &sVsoh, &soZ91, &sGObE, &szXNy, &sNN5I, &sKOeg, &srsk7, &sB1xT, &sEHxy, &sfzDQ, &sGanJ, &sLAqU, &syiQR)
+var m8TRU = l(&swUB7)
+var mQ4mV = lh(&hQ4mV, &sQeBJ, &srkhu, &svgFk, &szDdp, &saO5H, &sjWXz, &sgrlw, &sYlzy, &sUDI2, &sJuuR, &sbmVN)
+var m4eav = l(&sbzru)
+var mItQY = l(&sFbDw, &s9epZ, &sOp4F)
+var myMlE = l(&sOnrt, &su2yJ, &sQ1iS)
+var mXYQ8 = l(&stNw1, &s0no2)
+var mcHwc = l(&szRNr)
+var m0a0b = l(&sqpX5, &sh7N8, &sTzcX)
+var m290N = l(&scLpk, &sCeuD, &s3sZp, &se0dB, &sEGLi, &sWKcq)
+var mwt0y = l(&sQ3xi)
+var mWNTj = l(&sCgBA)
+var mRDos = l(&sPuI2, &svWno)
+var mV8Wk = l(&swgyH, &sSnGr)
+var mNcZl = lh(&hNcZl, &sgbhg, &szxGG, &svr0G, &sswcx, &scS1w, &sDTdP, &s6j3P, &sqwyx, &smLT2, &siTIg, &s0zlF, &sch97, &sytl3, &sDUjV, &sazW1, &ssnTX, &s63Kv, &srh9R, &smWuq, &sL8h2, &sJyHA, &sGNDT, &smHkz, &soqFS, &sNlVF, &sZc0H, &sOLn2, &srkve, &sX4Ia, &sI2Nj, &spGFd, &sC069, &sC6ei)
+var mhkme = l(&soDRF, &s2yAH, &szQxQ)
+var mFL4z = l(&sXRBV, &sGhs8)
+var mVOXU = l(&sgXlU)
+var mBzwY = l(&srnOg)
+var muELi = l(&slzhJ)
+var mYg6c = l(&ssBQu, &sPIlO, &s3vIG, &sANfO)
+var m3iYJ = l(&svK6d, &sn29D, &s0tYb, &sMjNH)
+var mZ7sN = l(&sliN7)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mhWeZ = l(&sgXwX)
+var mOkKV = l(&sJb8b)
+var mh8mH = l(&sPvA3, &seKFX, &sYY5y)
+var mOfYK = l(&sCVAt, &spjkU, &sgzqr)
+var maupK = l(&sAgyP, &sfV2R)
+var min10 = l(&sfRly)
+var mKUWJ = l(&sY0BF, &sxjw3, &sjjYZ, &s9NBG)
+var mT8Fv = l(&sAi0n, &sDZPX, &sx93m)
+var m0CMw = l(&s0bpb)
+var mOfYz = l(&siq4X, &sjEgF, &sgZU6)
+var mmPFY = l(&s5TlF, &sEtRv)
+var mFPFD = l(&sjWvy, &spOPU)
+var mgznC = l(&sZ7kb, &sOzCf)
+var mDoEq = l(&sNvot, &sMXag)
+var m8Q3g = l(&snI58, &saW2X)
+var mr2CE = l(&sDfgJ, &s8rQO)
+var mze8P = lh(&hze8P, &soAgA, &sSzJ8, &s4ZDx, &sa6Jw, &sfXs7, &s1pLi, &suncW, &se6al, &szU9e, &sUWac)
+var mhRhr = l(&sNzEx)
+var mVhBN = l(&smTA1, &sqpIA)
+var mz2yI = l(&sRX5i)
+var mgpSx = lh(&hgpSx, &sSYjT, &szlBN, &s32Ag, &sp8WF, &s0M9b, &stbLc, &stN5b, &ssakl, &s7fR7, &sEeDL, &s7bCV, &sfGoo, &sWIM4, &sSTJr, &sae09)
+var mNboP = l(&s1bjs)
+var m7CMl = l(&sbpNK, &syvem, &s48kh, &sxGWn, &swq9Y, &suQIm)
+var mm4Ut = l(&shbV0)
+var m7pqS = l(&sKYVs, &sbXay, &s2R9U)
+var mMmv8 = l(&soHU5)
+var mimkG = l(&s3HFA, &skG2y, &s2FVa, &s7S6K)
+var mytqm = l(&sXOpL)
+var miC4I = l(&sR6RB, &s8Fcg, &sV9W3, &sSM2J, &swXUw, &spw4j)
+var m9H4M = l(&sfP23)
+var mhB3G = l(&swqRN, &sVsdg, &s6E1y, &smpSo, &s6fRC, &soJuy, &sGph4)
+var mUFKC = l(&ssm5Y)
+var mQvfC = l(&sPm5N, &sijOO, &sx60T, &sO4fm, &sX4fx, &srvKI)
+var mHoJZ = l(&sk3XV)
+var mIQEC = l(&sE6Lz, &sM7Fv, &sfegX, &sRBOL, &sbCco, &sdMkk)
+var mDPXo = l(&sBwR4)
+var mdl2S = l(&spVYz, &sgCqX, &sM8XZ, &ssjtr)
+var mfqBZ = l(&sWDas)
+var mvDeD = l(&sFUBC, &s8QqY, &sviTA, &sfMqO, &scIix, &sdviZ, &sKjv7)
+var m9830 = l(&sU2yn)
+var mISAf = l(&sqyK0, &sRN1F, &sWetn, &ssXI9, &saUj1, &sQO6V, &sHMcX, &soBW3)
+var mkpOS = l(&sLeUr)
+var mikBi = l(&ssU49, &su6lk, &sd3lS, &s18ET, &s0dKo)
+var m3tdF = l(&sYcKu)
+var mfYdA = l(&spX64, &sUg02)
+var mB5QB = l(&s4CIa)
+var mJACq = l(&sPr0Y, &sbF9O)
+var m8aS0 = l(&sOQjE, &sXWYl)
+var mRDhn = l(&sxkPJ, &suJl5, &sFlWr)
+var m3r0w = l(&sL4sG, &sBCbz)
+var mePuv = l(&sCj4Z)
+var mjsFn = l(&sPNsj, &sptXW)
+var mwjMH = l(&srtI0, &sQhob)
+var mGmFf = l(&sG9HJ, &sV0cn, &s2XQk)
+var mM5bW = l(&skIEQ, &sxBk8)
+var mDAsz = l(&s9rrg, &sq9sq)
+var mxTog = l(&shhIV)
+var mosAs = l(&s8CTZ, &s0A8y)
+var m3fXc = l(&spPIp, &s1EEF, &suGuJ)
+var mOfQA = l(&ssEbL, &sbOeb)
+var mZwZZ = l(&sjQTi)
+var m8ON8 = l(&s5gFb, &s0FUk)
+var mW0au = l(&sutD8)
+var mqwsO = l(&sjxqx, &ssycI)
+var mh7Em = l(&sF5nO)
+var mjf4C = l(&sXnH7, &s4Fy9)
+var miUOn = l(&s4RwI)
+var m9ZnL = l(&scpbR, &sVZTk)
+var mRp7S = l(&sK5pt)
+var mdlro = l(&soTOL, &sMEBM)
+var mnesG = l(&s0LVP)
+var mfNmK = l(&sqXL9)
+var mEGSe = l(&syqGf)
+var mi7JX = l(&sEkHu, &sOQwC)
+var mTWQY = l(&sIgVi)
+var mqgtI = l(&svhwv, &sO166)
+var mHzq4 = l(&sQoRb)
+var mbwnm = l(&spKWJ, &sZLhH)
+var mdJ4T = l(&s49gI)
+var mXUaQ = l(&sdk7b, &sr4bf, &stdk3)
+var mjseO = l(&sy2Jh)
+var m4Vm5 = l(&sqVw1, &sbMTx)
+var mBb0y = l(&si6qE)
+var m45Mt = l(&s6H7R)
+var mBI3n = l(&syqOj)
+var mTSpK = l(&shOYk, &suLFf)
+var mmpUs = l(&sDEtW)
+var msRq7 = l(&sLIei, &stE7Q)
+var mxhQM = l(&ss8Mf)
+var maebB = l(&sLRDm, &sdyZz, &s2yIx)
+var m2OlU = l(&s1pV3)
+var mmS9d = l(&shP36, &sb90y)
+var mFSr5 = l(&sxIgR)
+var m6yJK = l(&sP0t1)
+var mYWDa = l(&sF33c)
+var mGi60 = l(&sf0Jd, &s1Lyq)
+var mGGT6 = l(&siPZc)
+var m5Si5 = l(&sfB26, &sz2ys)
+var m6MUh = l(&sXyCw)
+var mCMd4 = l(&sAR0y, &stlbv)
+var mitgT = l(&sioQP)
+var mmL4M = l(&sWaW7, &sKZKF, &s4Oju)
+var mkam5 = l(&s2Jfh)
+var mrpPI = l(&sr3BF, &sxnmB)
+var mwPPY = l(&srS0g)
+var mBPyo = l(&sWcYZ, &sEdKQ, &secgJ, &sraxM, &so5Av)
+var mtvZA = l(&saiv5, &s8mOI)
+var mVhTI = l(&sRmJI, &summz, &svt2e)
+var mOEIO = l(&sgyfh, &szkWZ)
+var mMBid = l(&soT9T, &swjAR, &s6YvR)
+var m3Gph = l(&svArk, &s55HU)
+var mMQCQ = l(&sDO0S, &sLcar, &sjaxy, &sQ6Rg)
+var m1q6y = l(&sYDO1, &spYyf)
+var mLViF = l(&sQzDB, &sip6b, &s8sId)
+var mTeQM = l(&szigK, &slWQf)
+var mSrxM = l(&scMGF, &ssYl1, &sRP40)
+var mtmNb = l(&sYQOu, &s71LL)
+var mfW3D = l(&sBQ8M, &sAJcQ, &sgcEi, &s6Csk, &sQ9bd)
+var m6VHK = l(&sRdoY, &sPAUL)
+var mPqz3 = l(&szt71, &sTBek, &sp5Va)
+var mhRmm = l(&s5Jj4, &s8tJy)
+var mX6g4 = l(&skzOa, &s4HZ7, &s7Blx)
+var mRDAR = l(&sLnHV, &skRPb)
+var mvail = l(&sCa0Q, &ssHFK, &sxacy)
+var mq0wZ = l(&sbXnJ, &sxOlY)
+var mQXTr = l(&sJwZb, &sdtX5, &smNBc)
+var mKWLy = l(&soWTX, &sMNS2)
+var mRZt7 = l(&sLI6J, &sHy8e)
+var mGcYC = l(&s7in4, &sjXMS)
+var mv7DF = l(&s0LQc, &sR8xm, &sRFG7)
+var m45w9 = l(&s0gZ3, &sluxo)
+var mK1ab = l(&sUFHZ, &shB2Z, &sLVJf)
+var miedC = l(&sjisc, &sJEEL)
+var mUeVE = l(&s8EIZ, &sLp4o, &szqCF)
+var mnk23 = l(&sFqQO, &sRYvO)
+var msrRe = l(&sc4v3, &sG19C, &saTtC, &s4tAC)
+var mbtHf = l(&sfC4H, &s3yEd)
+var mFX94 = l(&sNfj2, &sblua, &soHoD)
+var mjMwj = l(&sDYLD, &sZp1G)
+var mGEuW = l(&sLZvT, &spfAj, &s8o2I)
+var m0EDD = l(&sPjIY, &sHGrs)
+var mJetV = l(&s64iR, &sCFP0, &sCbvi, &sbKX8, &srVjl)
+var mSLJb = l(&soYS9, &sdkG4)
+var mF5lV = l(&spxyS, &sb0ai, &snaM8)
+var mDmxI = l(&siNe3, &spoUQ)
+var mH143 = l(&s535s, &s3f4e, &sHvfU, &sqoom)
+var mpE7I = l(&svQ7m, &sjeAx)
+var mHvP4 = l(&ssLSR, &sUZ6J, &sCUZG, &sK4G8)
+var mAQl6 = l(&s6Kq6, &sY76Q)
+var mGChY = l(&sxJ11, &sEbgB, &spWFy, &sZKSI)
+var mYeSw = l(&sYwS0, &sH813)
+var mICp0 = l(&sbcjk)
+var m1Zyj = l(&s1hHY)
+var mt1zA = l(&sDcQ5, &st8Dq, &sb9fR)
+var myd89 = l(&s5cqz)
+var mDErz = l(&sCMa6, &snasE, &sJVmN, &sLXgI, &sg56y)
+var m41gk = l(&s7XYc, &sB5gD, &sl0zo)
+var mAQgp = l(&sm13l, &sE0fU)
+var mG3zC = l(&svNs9)
+var mJq24 = l(&sQobr, &sX51B, &s7jkC, &syg3j)
+var mFODK = l(&srGLy)
+var mTnrv = l(&sYE70, &s0Plc, &sJWWW, &sbJ04, &sBlbV, &szNvb)
+var muP3k = l(&sAe8f)
+var me2mE = l(&svMrC, &sHvva, &srkLo, &sEgdf, &skbJ1, &sobHL)
+var mde1p = l(&s2rJQ)
+var mC116 = l(&ssAPj, &sYvO8)
+var msgWv = l(&sra5Z, &stH3x)
+var mYUOi = l(&sLaDe, &sIPBV, &sPw0H)
+var mt3mQ = l(&s86KH)
+var mAeG5 = l(&sLRVl, &sbwpR, &sqkSF)
+var m25oC = l(&smLiA)
+var m3rym = l(&sTf4G, &sjZLF, &sVZFP, &sKXxL)
+var mY4nE = l(&sJkxD)
+var mMzbc = l(&sMSTo, &seOxC, &s5wC5, &sTbhu)
+var m1lRh = l(&s7uwC)
+var mPeSn = l(&sHPUN, &s9WYK, &sBFjU)
+var mUjfg = l(&s3gmf)
+var mZIGM = l(&sAv0O, &ssND8, &sEcyg, &seLFt)
+var m3WeX = l(&slSMy)
+var muzFa = l(&scd2K, &sS0Fk, &sbEZ0, &smSYA)
+var m1EUL = l(&s50nq)
+var maJsG = l(&sZbGM, &soY6Q, &svOTq, &scW3D, &s6U35, &sY6Vd, &szHY1)
+var mNdaQ = l(&saSRT)
+var mnkyd = l(&sFaRc, &skWMa, &sXe8d, &sSA28)
+var mtCfU = l(&scfBA)
+var mWd5I = l(&s3Fxl, &sLqua, &s7cAS, &slnsV, &s8uqf)
+var me9O7 = l(&sbY3E)
+var mbDo1 = l(&sCsC8, &sWZMW, &spbhQ, &sCKQ6)
+var mnIb5 = l(&sMBQ2)
+var mpOgV = l(&saNJd, &sPH0I, &s5kMz, &sqITP, &szVkR)
+var mimJs = l(&sMccX)
+var miXC7 = l(&sopUa, &si4q3, &sEqWb, &sp6Ai, &sLu29, &sD7ww)
+var mVJGQ = l(&sCaqr)
+var mGRCG = l(&sm2Nm, &sCiH8, &svvKr, &srOQE)
+var mfPS7 = l(&sJn4x)
+var mqjxy = l(&sDcRj, &son0g, &s8iVt)
+var mprU4 = l(&srNn3)
+var mZcP6 = l(&sRCdD, &sFo3q, &s5ONe)
+var mKdSP = l(&srj1e)
+
+var h9Aa0 = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 0, 0, 6, 4, 0, 0, 0, 0, 0, 0, 5, 0, 1, 2, 7, 0, 9, 0, 8, 0, 0,
+	0, 0, 3, 0, 0, 0, 0, 0,
+}}
+var himma = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 0, 0, 0, 6, 1, 0, 0, 0, 0, 0, 8, 3, 7, 0, 0, 2, 0, 0, 0, 4, 0, 5, 9,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hIrtx = smithy.MemberHash{Seed: 10, Slots: []uint16{
+	0, 0, 0, 0, 10, 0, 8, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 17, 0, 0, 0, 16, 0, 0,
+	0, 0, 6, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 14, 5, 0, 7, 12, 11, 0,
+	0, 1, 0, 0, 9, 15, 18, 0, 0, 0, 0, 0, 13, 0, 0, 0,
+}}
+var hT3fX = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	10, 1, 0, 0, 0, 0, 0, 2, 0, 0, 6, 7, 8, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0,
+	0, 0, 11, 5, 0, 0, 3, 4,
+}}
+var hZe3p = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	4, 0, 12, 8, 0, 0, 11, 10, 0, 0, 2, 9, 0, 7, 1, 0, 0, 0, 0, 0, 6, 0, 0, 0,
+	0, 3, 0, 0, 0, 0, 5, 0,
+}}
+var hT55K = smithy.MemberHash{Seed: 17, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 12, 0, 9, 0, 0, 0, 0, 5, 0, 0, 0, 10, 0, 0, 0, 0,
+	3, 0, 2, 4, 0, 0, 7, 0, 0, 0, 0, 15, 0, 0, 0, 18, 0, 0, 16, 1, 0, 13, 0, 6,
+	0, 0, 0, 0, 11, 0, 14, 0, 0, 0, 8, 0, 0, 17, 0, 0,
+}}
+var h0YSi = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 2, 4, 0, 12, 7, 0, 0, 0, 0, 0, 0, 17, 0, 16, 14, 0, 8, 0, 0, 1, 0, 0, 0,
+	0, 0, 13, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 9, 10, 0, 3, 0, 0, 0, 15, 5, 0, 0,
+}}
+var hLk3Y = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 1, 6, 8, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 3, 5, 0, 10,
+	7, 0, 0, 0, 0, 9, 0, 0,
+}}
+var hR6F1 = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	0, 0, 0, 0, 0, 1, 0, 0, 0, 8, 6, 0, 4, 0, 2, 0, 7, 0, 10, 0, 3, 5, 0, 0,
+	0, 0, 0, 0, 0, 9, 0, 0,
+}}
+var hU2CQ = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	1, 3, 0, 0, 0, 0, 4, 0, 0, 0, 2, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	9, 6, 0, 0, 0, 8, 7, 0,
+}}
+var hI8Pg = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	12, 2, 4, 7, 0, 5, 0, 0, 0, 10, 0, 0, 0, 0, 0, 11, 0, 8, 0, 0, 1, 9, 0, 0,
+	3, 0, 0, 0, 0, 6, 0, 0,
+}}
+var hyBRs = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	1, 3, 0, 0, 0, 0, 9, 0, 0, 0, 2, 0, 11, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	10, 5, 0, 8, 0, 7, 6, 0,
+}}
+var hHJI3 = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 5, 6, 0, 0, 3, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 8, 0, 7, 1, 9, 0, 0,
+	4, 0, 0, 10, 0, 0, 0, 0,
+}}
+var hEuBH = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	2, 1, 0, 0, 0, 8, 0, 0, 0, 0, 6, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 9, 10,
+	0, 4, 0, 0, 0, 5, 3, 0,
+}}
+var hbHux = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	4, 2, 0, 0, 0, 0, 0, 6, 0, 0, 10, 9, 0, 0, 0, 5, 0, 0, 8, 0, 0, 0, 0, 0,
+	0, 0, 11, 7, 0, 0, 1, 3,
+}}
+var hwVid = smithy.MemberHash{Seed: 36, Slots: []uint16{
+	2, 26, 30, 0, 20, 0, 0, 0, 0, 0, 0, 6, 10, 0, 0, 0, 22, 0, 29, 0, 8, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 32, 0, 0, 0,
+	27, 23, 0, 0, 28, 0, 19, 12, 0, 5, 0, 0, 0, 0, 0, 1, 0, 0, 0, 14, 0, 24, 18, 0,
+	0, 16, 0, 25, 0, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 7, 3,
+	0, 0, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 21, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 11, 0, 17, 33, 0,
+}}
+var hCoym = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	0, 0, 0, 0, 0, 1, 9, 0, 4, 0, 8, 0, 7, 0, 2, 0, 10, 0, 12, 0, 6, 3, 0, 0,
+	0, 0, 0, 0, 5, 11, 0, 0,
+}}
+var hnvFg = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	11, 8, 0, 0, 0, 0, 0, 5, 0, 0, 2, 1, 3, 10, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 6, 0, 0, 7, 9,
+}}
+var h9sJJ = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	6, 0, 2, 3, 0, 0, 0, 0, 9, 0, 0, 11, 4, 0, 8, 5, 0, 10, 0, 0, 12, 1, 0, 0,
+	0, 0, 0, 0, 0, 0, 7, 0,
+}}
+var hXxjo = smithy.MemberHash{Seed: 32, Slots: []uint16{
+	0, 0, 12, 0, 9, 4, 0, 3, 0, 0, 2, 0, 0, 6, 0, 13, 10, 0, 7, 8, 0, 1, 0, 0,
+	5, 0, 0, 0, 0, 0, 11, 0,
+}}
+var hjKqa = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 8, 0, 0, 1, 0, 0, 5, 0, 9, 3, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 6, 0, 0, 7, 4,
+}}
+var hBVEC = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	4, 0, 2, 3, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 6, 0, 0, 8, 0, 0, 9, 1, 0, 0,
+	0, 0, 0, 0, 0, 0, 5, 0,
+}}
+var hRuT3 = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	2, 0, 0, 0, 0, 0, 0, 0, 6, 0, 8, 0, 4, 0, 0, 1, 0, 0, 10, 0, 0, 0, 5, 0,
+	0, 0, 9, 3, 7, 0, 0, 0,
+}}
+var hJcRT = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 0, 0, 0, 6, 1, 0, 0, 0, 0, 0, 8, 3, 7, 0, 0, 2, 0, 0, 0, 4, 0, 5, 9,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hsmLR = smithy.MemberHash{Seed: 39, Slots: []uint16{
+	0, 11, 0, 12, 5, 10, 8, 0, 0, 0, 1, 7, 0, 0, 0, 0, 3, 0, 4, 0, 0, 6, 0, 9,
+	0, 0, 13, 0, 14, 0, 2, 0,
+}}
+var hhHOL = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	9, 8, 0, 0, 0, 0, 10, 5, 0, 0, 4, 3, 1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 6, 0, 0, 7, 11,
+}}
+var hgrpB = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	0, 0, 10, 0, 2, 3, 0, 0, 0, 0, 0, 5, 7, 0, 0, 0, 4, 8, 6, 0, 0, 0, 13, 11,
+	0, 0, 0, 1, 0, 0, 9, 12,
+}}
+var hue6p = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	11, 8, 0, 12, 0, 0, 9, 5, 0, 0, 2, 1, 3, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 6, 0, 0, 7, 10,
+}}
+var hhILu = smithy.MemberHash{Seed: 31, Slots: []uint16{
+	0, 0, 8, 0, 0, 0, 15, 0, 0, 0, 3, 2, 12, 0, 6, 20, 0, 0, 0, 0, 0, 9, 0, 0,
+	1, 14, 19, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 18, 0, 11, 4, 0, 13, 0, 0, 0, 0, 5,
+	0, 17, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 7,
+}}
+var hGDbJ = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 0, 0, 0, 8, 1, 0, 0, 0, 0, 0, 5, 2, 9, 0, 0, 4, 0, 0, 0, 7, 0, 6, 3,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hN5u7 = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	0, 0, 10, 0, 2, 6, 0, 0, 0, 0, 0, 8, 3, 0, 0, 11, 5, 4, 7, 0, 0, 0, 13, 0,
+	12, 0, 0, 1, 0, 0, 9, 0,
+}}
+var hEUhQ = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	0, 6, 0, 12, 2, 14, 0, 0, 0, 0, 0, 4, 0, 0, 0, 16, 15, 0, 0, 0, 11, 0, 13, 17,
+	0, 0, 0, 0, 18, 0, 8, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 5, 0, 7, 0, 0, 0, 10,
+	0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0,
+}}
+var hceI7 = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	2, 1, 0, 0, 0, 0, 0, 0, 0, 5, 8, 0, 0, 13, 9, 11, 0, 0, 6, 0, 0, 0, 10, 0,
+	12, 3, 0, 0, 0, 7, 4, 0,
+}}
+var hIuvq = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 9, 0, 3, 0, 0, 8, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 6, 4, 5, 0, 7, 0, 0,
+	0, 0, 10, 0, 0, 1, 0, 0,
+}}
+var hHSYt = smithy.MemberHash{Seed: 709, Slots: []uint16{
+	0, 0, 28, 0, 2, 0, 1, 0, 13, 0, 0, 21, 0, 0, 26, 11, 0, 0, 27, 25, 4, 14, 9, 0,
+	0, 10, 0, 0, 15, 0, 0, 0, 20, 5, 19, 0, 0, 0, 0, 23, 0, 0, 0, 0, 12, 0, 0, 0,
+	16, 22, 8, 3, 0, 6, 18, 0, 17, 0, 0, 0, 24, 0, 7, 0,
+}}
+var hw7R5 = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 0, 0, 8, 0, 0, 3, 9, 0, 0, 5, 4, 7, 0, 0, 0, 0, 6, 11, 0, 0, 0, 0, 0,
+	0, 2, 0, 10, 0, 0, 1, 0,
+}}
+var hMGeF = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 2, 0, 0, 0, 0, 0, 7, 0, 9, 4, 3, 6, 0, 0, 0, 11, 5, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 8, 0, 10, 1, 0,
+}}
+var hw8XZ = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 2, 0, 0, 0, 0, 0, 8, 0, 7, 4, 3, 6, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 9, 0, 0, 1, 0,
+}}
+var hvLPn = smithy.MemberHash{Seed: 11, Slots: []uint16{
+	8, 0, 7, 12, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 9, 2, 0, 0, 0, 0, 0, 0, 0, 4,
+	3, 1, 5, 0, 0, 0, 10, 11,
+}}
+var hU3aW = smithy.MemberHash{Seed: 120, Slots: []uint16{
+	0, 0, 4, 0, 0, 0, 12, 9, 6, 0, 11, 2, 10, 0, 0, 0, 0, 0, 5, 7, 0, 0, 0, 1,
+	13, 0, 3, 8, 0, 0, 0, 0,
+}}
+var hSd7q = smithy.MemberHash{Seed: 46, Slots: []uint16{
+	11, 0, 0, 10, 0, 5, 0, 0, 0, 0, 16, 0, 8, 3, 6, 13, 12, 7, 0, 2, 0, 0, 15, 1,
+	4, 14, 0, 0, 0, 0, 0, 9,
+}}
+var hys4I = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	6, 0, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 0, 9, 0, 7, 0, 0,
+	0, 0, 0, 10, 0, 12, 0, 0, 14, 0, 0, 0, 0, 4, 13, 0, 0, 3, 0, 0, 0, 2, 5, 0,
+	8, 0, 0, 0, 1, 0, 0, 11, 17, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hQ4mV = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	11, 0, 9, 0, 10, 0, 1, 0, 0, 0, 4, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 8, 0,
+	0, 7, 2, 0, 0, 3, 6, 0,
+}}
+var hNcZl = smithy.MemberHash{Seed: 36, Slots: []uint16{
+	2, 27, 31, 0, 21, 0, 0, 0, 0, 0, 0, 6, 11, 0, 0, 0, 23, 0, 30, 0, 9, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 33, 0, 0, 0,
+	28, 24, 0, 0, 29, 0, 20, 13, 0, 5, 0, 0, 0, 0, 0, 1, 0, 0, 0, 15, 0, 25, 19, 0,
+	0, 17, 0, 26, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 8, 3,
+	0, 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 12, 0, 18, 7, 0,
+}}
+var hze8P = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	6, 0, 3, 0, 0, 0, 7, 4, 0, 0, 9, 5, 0, 0, 2, 0, 0, 0, 0, 0, 10, 0, 0, 8,
+	0, 0, 1, 0, 0, 0, 0, 0,
+}}
+var hgpSx = smithy.MemberHash{Seed: 22, Slots: []uint16{
+	0, 8, 0, 0, 0, 12, 9, 7, 0, 5, 0, 0, 14, 0, 13, 0, 15, 4, 0, 11, 0, 1, 0, 0,
+	2, 6, 0, 0, 0, 0, 10, 3,
+}}
+
+var sYcdq = s(&iYcdq, nil, &t1, kO, &eYcdq)
+var spCq1 = s(&ipCq1, nil, &t2, kO, &epCq1)
+var sgQZt = s(&igQZt, nil, &t3, kO, &egQZt)
+var sn9Mm = s(&in9Mm, nil, &t4, kO, &en9Mm)
+var s0S9K = s(&i0S9K, nil, &t5, kO, &e0S9K)
+var sBrsX = s(&iBrsX, nil, &t6, kO, &eBrsX)
+var szqGy = s(&izqGy, nil, &t7, kO, &ezqGy)
+var sKeuU = s(&iKeuU, nil, &t8, kO, &eKeuU)
+var sIlYa = s(&iIlYa, nil, &t9, kO, &eIlYa)
+var sPhav = s(&iPhav, nil, &t10, kO, &ePhav)
+var sh5KN = s(&ih5KN, nil, &t11, kO, &eh5KN)
+var sujR0 = s(&iujR0, nil, &t12, kO, &eujR0)
+var soogy = s(&ioogy, nil, &t13, kO, &eoogy)
+var spVeZ = s(&ipVeZ, nil, &t14, kO, &epVeZ)
+var sYxwM = s(&iYxwM, nil, &t15, kO, &eYxwM)
+var sPDok = s(&iPDok, nil, &t16, kO, &ePDok)
+var sf544 = s(&if544, nil, &t17, kO, &ef544)
+var s3Wjt = s(&i3Wjt, nil, &t18, kO, &e3Wjt)
+var skwzL = s(&ikwzL, nil, &t19, kO, &ekwzL)
+var sMWMQ = s(&iMWMQ, nil, &t20, kO, &eMWMQ)
+var sWbbZ = s(&iWbbZ, nil, &t21, kO, &eWbbZ)
+var sjHC6 = s(&ijHC6, nil, &t22, kO, &ejHC6)
+var sDVPG = s(&iDVPG, nil, &t23, kO, &eDVPG)
+var sJREx = s(&iJREx, nil, &t24, kO, &eJREx)
+var stBav = s(&itBav, nil, &t25, kO, &etBav)
+var sJ3de = s(&iJ3de, nil, &t26, kO, &eJ3de)
+var s7oX8 = s(&i7oX8, nil, &t27, kO, &e7oX8)
+var sQiqw = s(&iQiqw, nil, &t28, kO, &eQiqw)
+var sNQki = s(&iNQki, nil, &t29, kO, &eNQki)
+var ststE = s(&itstE, nil, &t30, kO, &etstE)
+var sVwNV = s(&iVwNV, nil, &t31, kO, &eVwNV)
+var sCCBX = s(&iCCBX, nil, &t32, kO, &eCCBX)
+var sj7c7 = s(&ij7c7, nil, &t33, kO, &ej7c7)
+var smojG = s(&imojG, nil, &t34, kO, &emojG)
+var sspDq = s(&ispDq, nil, &t35, kO, &espDq)
+var sfCX9 = s(&ifCX9, nil, &t36, kO, &efCX9)
+var sPw3G = s(&iPw3G, nil, &t37, kO, &ePw3G)
+var sw5iF = s(&iw5iF, nil, &t38, kO, &ew5iF)
+var sq3OH = s(&iq3OH, nil, &t39, kO, &eq3OH)
+var sFmwZ = s(&iFmwZ, nil, &t40, kO, &eFmwZ)
+var saVUH = s(&iaVUH, nil, &t41, kO, &eaVUH)
+var spRp4 = s(&ipRp4, nil, &t42, kO, &epRp4)
+var stzsg = s(&itzsg, nil, &t43, kO, &etzsg)
+var sLHLx = s(&iLHLx, nil, &t44, kO, &eLHLx)
+var svNYW = s(&ivNYW, nil, &t45, kO, &evNYW)
+var srEdY = s(&irEdY, nil, &t46, kO, &erEdY)
+var sdTZm = s(&idTZm, nil, &t47, kO, &edTZm)
+var szrvH = s(&izrvH, nil, &t48, kO, &ezrvH)
+var sam5l = s(&iam5l, nil, &t49, kO, &eam5l)
+var ssEJH = s(&isEJH, nil, &t50, kO, &esEJH)
+var sXVfH = s(&iXVfH, nil, &t51, kO, &eXVfH)
+var swnKj = s(&iwnKj, nil, &t52, kO, &ewnKj)
+var sIcIV = s(&iIcIV, nil, &t53, kO, &eIcIV)
+var sWDaU = s(&iWDaU, nil, &t54, kO, &eWDaU)
+var sSf8L = s(&iSf8L, nil, &t55, kO, &eSf8L)
+var sPtyH = s(&iPtyH, nil, &t56, kO, &ePtyH)
+var s9kPZ = s(&i9kPZ, nil, &t57, kO, &e9kPZ)
+var sBYwz = s(&iBYwz, nil, &t58, kO, &eBYwz)
+var sznw6 = s(&iznw6, nil, &t59, kO, &eznw6)
+var sCcKF = s(&iCcKF, nil, &t60, kO, &eCcKF)
+var szpHk = s(&izpHk, nil, &t61, kO, &ezpHk)
+var su37o = s(&iu37o, nil, &t62, kO, &eu37o)
+var sPtz2 = s(&iPtz2, nil, &t63, kO, &ePtz2)
+var spiKV = s(&ipiKV, nil, &t64, kO, &epiKV)
+var slsOK = s(&ilsOK, nil, &t65, kO, &elsOK)
+var s4w3p = s(&i4w3p, nil, &t66, kO, &e4w3p)
+var sqU9z = s(&iqU9z, nil, &t67, kO, &eqU9z)
+var sxAFd = s(&ixAFd, nil, &t68, kO, &exAFd)
+var s1h8z = s(&i1h8z, nil, &t69, kO, &e1h8z)
+var s4SfJ = s(&i4SfJ, nil, &t70, kO, &e4SfJ)
+var svjoa = s(&ivjoa, nil, &t71, kO, &evjoa)
+var s9les = s(&i9les, nil, &t72, kO, &e9les)
+var s2c38 = s(&i2c38, nil, &t73, kO, &e2c38)
+var sJ6Mz = s(&iJ6Mz, nil, &t74, kO, &eJ6Mz)
+var shYNB = s(&ihYNB, nil, &t75, kO, &ehYNB)
+var sy7hm = s(&iy7hm, nil, &t76, kO, &ey7hm)
+var sWnqJ = s(&iWnqJ, nil, &t77, kO, &eWnqJ)
+var s2H7g = s(&i2H7g, nil, &t78, kO, &e2H7g)
+var sM9Sf = s(&iM9Sf, nil, &t79, kO, &eM9Sf)
+var spabP = s(&ipabP, nil, &t80, kO, &epabP)
+var sFrWV = s(&iFrWV, nil, &t81, kO, &eFrWV)
+var sN9If = s(&iN9If, nil, &t82, kO, &eN9If)
+var sVZhJ = s(&iVZhJ, nil, &t83, kO, &eVZhJ)
+var sUJVp = s(&iUJVp, nil, &t84, kO, &eUJVp)
+var sljgJ = s(&iljgJ, nil, &t85, kO, &eljgJ)
+var sTF9d = s(&iTF9d, nil, &t86, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t87, kO, &edZFM)
+var sydot = s(&iydot, nil, &t88, kO, &eydot)
+var sSo7c = s(&iSo7c, nil, &t89, kO, &eSo7c)
+var srp1W = s(&irp1W, nil, &t90, kO, &erp1W)
+var spJTP = s(&ipJTP, nil, &t91, kO, &epJTP)
+var sbLbv = s(&ibLbv, nil, &t92, kO, &ebLbv)
+var sbwPk = s(&ibwPk, nil, &t93, kO, &ebwPk)
+var sZVcs = s(&iZVcs, nil, &t94, kO, &eZVcs)
+var scUdM = s(&icUdM, nil, &t95, kO, &ecUdM)
+var sJ4F9 = s(&iJ4F9, nil, &t96, kO, &eJ4F9)
+var sFcsJ = s(&iFcsJ, nil, &t97, kO, &eFcsJ)
+var sqjTA = s(&iqjTA, nil, &t98, kO, &eqjTA)
+var serkY = s(&ierkY, nil, &t99, kO, &eerkY)
+var sM14e = s(&iM14e, nil, &t100, kO, &eM14e)
+var sAFGP = s(&iAFGP, nil, &t101, kO, &eAFGP)
+var s0u86 = s(&i0u86, nil, &t102, kO, &e0u86)
+var se8FP = s(&ie8FP, nil, &t103, kO, &ee8FP)
+var stKFS = s(&itKFS, nil, nil, kV, &etKFS)
+var sqFH8 = s(&iqFH8, &mqFH8, nil, kT, &eqFH8)
+var sQZwW = f("resourceArn", &igsgF, nil, nil, ks, &eQZwW)
+var sIoSX = f("details", &iPidI, &mPidI, nil, kL, &eIoSX)
+var sNBxI = f("aggregateRemainingBudget", &ieLfA, nil, nil, ki, &eNBxI)
+var sujwl = s(&iujwl, &mujwl, nil, kT, &eujwl)
+var sznHu = f("startTime", &pTimestamp, nil, nil, kt, &eznHu)
+var sF20c = f("endTime", &pTimestamp, nil, nil, kt, &eF20c)
+var s5qMG = f("remainingBudget", &ieLfA, nil, nil, ki, &e5qMG)
+var sM65a = f("budget", &i11CL, nil, nil, ki, &eM65a)
+var syRf9 = f("budgetType", &imOWA, &mmOWA, nil, ke, &eyRf9)
+var sr4Yv = f("autoRefresh", &ioxob, &moxob, nil, ke, &er4Yv)
+var sPidI = s(&iPidI, &mPidI, nil, kL, &ePidI)
+var sCN3J = f("member", &iujwl, &mujwl, nil, kT, &eCN3J)
+var s8Qxt = s(&i8Qxt, &m8Qxt, nil, kT, &e8Qxt)
+var saFEi = f("budgetParameters", &isrzt, &msrzt, nil, kL, &eaFEi)
+var s1GUd = f("resourceArn", &igsgF, nil, nil, ks, &e1GUd)
+var s3xut = s(&i3xut, &m3xut, nil, kT, &e3xut)
+var sB73c = f("budgetParameters", &isrzt, &msrzt, nil, kL, &eB73c)
+var sPe6U = f("resourceArn", &igsgF, nil, nil, ks, &ePe6U)
+var s1qbR = s(&i1qbR, &m1qbR, nil, kT, &e1qbR)
+var sL7s0 = f("budgetParameters", &isrzt, &msrzt, nil, kL, &eL7s0)
+var smOWA = s(&imOWA, &mmOWA, nil, ke, &emOWA)
+var s2cN6 = f("CALENDAR_DAY", &pUnit, nil, nil, kT, &e2cN6)
+var sOSsT = f("CALENDAR_MONTH", &pUnit, nil, nil, kT, &eOSsT)
+var sHz5b = f("CALENDAR_WEEK", &pUnit, nil, nil, kT, &eHz5b)
+var ssRA9 = f("LIFETIME", &pUnit, nil, nil, kT, &esRA9)
+var srhKV = s(&irhKV, &mrhKV, &t104, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sJlvb = f("reason", &iBzHt, nil, nil, ks, &eJlvb)
+var sBzHt = s(&iBzHt, nil, nil, ks, &eBzHt)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var se5n1 = s(&ie5n1, &me5n1, nil, kL, &ee5n1)
+var s9Uku = f("member", &iB6R6, nil, nil, ks, &e9Uku)
+var sO7KN = s(&iO7KN, &mO7KN, nil, ke, &eO7KN)
+var sFrpb = f("ALLOWED", &pUnit, nil, nil, kT, &eFrpb)
+var sPQ6V = f("REQUIRED", &pUnit, nil, nil, kT, &ePQ6V)
+var s2Dkw = f("NOT_ALLOWED", &pUnit, nil, nil, kT, &e2Dkw)
+var sP2PG = s(&iP2PG, nil, nil, ks, &eP2PG)
+var sCNud = s(&iCNud, &mCNud, nil, kT, &eCNud)
+var sF8Uu = f("columnNames", &iQL0P, &mQL0P, nil, kL, &eF8Uu)
+var sqWIb = f("function", &ii5sr, nil, nil, ks, &eqWIb)
+var smQZI = s(&imQZI, &mmQZI, nil, kL, &emQZI)
+var svgxv = f("member", &iCNud, &mCNud, nil, kT, &evgxv)
+var si5sr = s(&ii5sr, nil, nil, ks, &ei5sr)
+var sb2lJ = s(&ib2lJ, &mb2lJ, nil, kT, &eb2lJ)
+var smB29 = f("columnName", &iuWCh, nil, nil, ks, &emB29)
+var seN1m = f("minimum", &pInteger, nil, nil, ki, &eeN1m)
+var sCtY1 = f("type", &iKtej, nil, nil, ks, &eCtY1)
+var skjN4 = s(&ikjN4, &mkjN4, nil, kL, &ekjN4)
+var sg82O = f("member", &ib2lJ, &mb2lJ, nil, kT, &eg82O)
+var sDAVT = s(&iDAVT, &mDAVT, nil, kT, &eDAVT)
+var s48Zz = f("identityColumns", &iTZfH, &mTZfH, nil, kL, &e48Zz)
+var s5I40 = f("minimumIdentityCount", &pInteger, nil, nil, ki, &e5I40)
+var skLW0 = f("type", &iDQ5H, &mDQ5H, nil, ke, &ekLW0)
+var sAcdy = f("outputColumnThresholds", &iVPSG, &mVPSG, nil, kL, &eAcdy)
+var sHmct = f("allowedAggregateExpressionType", &iiFM9, &miFM9, nil, ke, &eHmct)
+var s0WPb = s(&i0WPb, &m0WPb, nil, kL, &e0WPb)
+var sabJd = f("member", &iDAVT, &mDAVT, nil, kT, &eabJd)
+var sDQ5H = s(&iDQ5H, &mDQ5H, nil, ke, &eDQ5H)
+var sjinr = f("COUNT_DISTINCT", &pUnit, nil, nil, kT, &ejinr)
+var sKtej = s(&iKtej, nil, nil, ks, &eKtej)
+var sXHDY = s(&iXHDY, &mXHDY, nil, kL, &eXHDY)
+var sWEll = f("member", &iP2PG, nil, nil, ks, &eWEll)
+var siFM9 = s(&iiFM9, &miFM9, nil, ke, &eiFM9)
+var s8QnY = f("COLUMNS_ONLY", &pUnit, nil, nil, kT, &e8QnY)
+var sNkRQ = f("ANY_EXPRESSION", &pUnit, nil, nil, kT, &eNkRQ)
+var s1D0C = s(&i1D0C, &m1D0C, nil, kL, &e1D0C)
+var sUQod = f("member", &imxUY, nil, nil, ks, &eUQod)
+var s5Wh5 = s(&i5Wh5, &m5Wh5, nil, kL, &e5Wh5)
+var sx0PB = f("member", &iB6R6, nil, nil, ks, &ex0PB)
+var sMkJ9 = s(&iMkJ9, &mMkJ9, nil, kL, &eMkJ9)
+var sgNcV = f("member", &iNqph, nil, nil, ks, &egNcV)
+var sUOLr = s(&iUOLr, &mUOLr, nil, kL, &eUOLr)
+var soBv6 = f("member", &iB6R6, nil, nil, ks, &eoBv6)
+var svKMR = s(&ivKMR, &mvKMR, nil, kL, &evKMR)
+var sLMsd = f("member", &iNcZl, &mNcZl, nil, ke, &eLMsd)
+var sHt4V = s(&iHt4V, &mHt4V, nil, ke, &eHt4V)
+var sYlFU = f("SQL", &pUnit, nil, nil, kT, &eYlFU)
+var savfn = f("PYSPARK_1_0", &pUnit, nil, nil, kT, &eavfn)
+var sVD6d = f("PYSPARK_2_0", &pUnit, nil, nil, kT, &eVD6d)
+var s4IxV = s(&i4IxV, nil, nil, ks, &e4IxV)
+var s9Aa0 = s(&i9Aa0, &m9Aa0, nil, kT, &e9Aa0)
+var sdJah = f("analysisLogExportId", &iwhR6, nil, nil, ks, &edJah)
+var sEamL = f("analysisId", &iInXU, nil, nil, ks, &eEamL)
+var soSBa = f("analysisType", &ixnn3, &mxnn3, nil, ke, &eoSBa)
+var svRWQ = f("membershipId", &iInXU, nil, nil, ks, &evRWQ)
+var sXf2b = f("status", &izYy3, &mzYy3, nil, ke, &eXf2b)
+var skBRu = f("resultConfiguration", &ibq10, &mbq10, nil, kT, &ekBRu)
+var sDLE9 = f("createTime", &pTimestamp, nil, nil, kt, &eDLE9)
+var s9MIu = f("updateTime", &pTimestamp, nil, nil, kt, &e9MIu)
+var sW7DY = f("error", &iDMYT, &mDMYT, nil, kT, &eW7DY)
+var sDMYT = s(&iDMYT, &mDMYT, nil, kT, &eDMYT)
+var sZyTs = f("code", &pString, nil, nil, ks, &eZyTs)
+var sOUV9 = f("message", &pString, nil, nil, ks, &eOUV9)
+var swhR6 = s(&iwhR6, nil, nil, ks, &ewhR6)
+var ssk53 = s(&isk53, &msk53, nil, kT, &esk53)
+var sgFU2 = f("s3", &iGZ6F, &mGZ6F, nil, kT, &egFU2)
+var sbq10 = s(&ibq10, &mbq10, nil, kT, &ebq10)
+var sYApD = f("outputConfiguration", &isk53, &msk53, nil, kT, &eYApD)
+var sGZ6F = s(&iGZ6F, &mGZ6F, nil, kT, &eGZ6F)
+var sxhZH = f("bucket", &pString, nil, nil, ks, &exhZH)
+var sWv6B = f("keyPrefix", &iDvaK, nil, nil, ks, &eWv6B)
+var szYy3 = s(&izYy3, &mzYy3, nil, ke, &ezYy3)
+var shVKE = f("IN_PROGRESS", &pUnit, nil, nil, kT, &ehVKE)
+var skpaT = f("SUCCESS", &pUnit, nil, nil, kT, &ekpaT)
+var sAOsR = f("FAILED", &pUnit, nil, nil, kT, &eAOsR)
+var sazYb = s(&iazYb, &mazYb, nil, kT, &eazYb)
+var sY0rc = f("analysisLogExportId", &iwhR6, nil, nil, ks, &eY0rc)
+var sGaMm = f("analysisId", &iInXU, nil, nil, ks, &eGaMm)
+var sITWy = f("analysisType", &ixnn3, &mxnn3, nil, ke, &eITWy)
+var sjIsl = f("status", &izYy3, &mzYy3, nil, ke, &ejIsl)
+var shxDk = f("createTime", &pTimestamp, nil, nil, kt, &ehxDk)
+var sSDQy = s(&iSDQy, &mSDQy, nil, kL, &eSDQy)
+var sSfRy = f("member", &iazYb, &mazYb, nil, kT, &eSfRy)
+var sUO63 = s(&iUO63, &mUO63, nil, ke, &eUO63)
+var sz9xC = f("DIRECT_QUERY", &pUnit, nil, nil, kT, &ez9xC)
+var sVM2n = f("DIRECT_JOB", &pUnit, nil, nil, kT, &eVM2n)
+var sbqjL = f("MULTIPLE", &pUnit, nil, nil, kT, &ebqjL)
+var sg3RD = s(&ig3RD, &mg3RD, &t105, kT, &eg3RD)
+var s2XEY = f("name", &i7vPC, nil, nil, ks, &e2XEY)
+var s3iIG = f("type", &iHSYt, &mHSYt, nil, ke, &e3iIG)
+var skZIP = f("defaultValue", &iKiVK, nil, nil, ks, &ekZIP)
+var suV4x = s(&iuV4x, &muV4x, nil, kL, &euV4x)
+var sKAWi = f("member", &ig3RD, &mg3RD, &t106, kT, &eKAWi)
+var sI2JG = s(&iI2JG, &mI2JG, nil, kT, &eI2JG)
+var swCTT = f("collaborationId", &ilRtc, nil, nil, ks, &ewCTT)
+var sYFZ5 = f("type", &if9Eq, &mf9Eq, nil, ke, &eYFZ5)
+var s7cUm = f("name", &iQ3pb, nil, nil, ks, &e7cUm)
+var sO7S6 = f("createTime", &pTimestamp, nil, nil, kt, &eO7S6)
+var sg02M = f("updateTime", &pTimestamp, nil, nil, kt, &eg02M)
+var sukow = f("policy", &iirwZ, &mirwZ, nil, kU, &eukow)
+var sSCaq = f("collaborationPolicy", &iFLoO, &mFLoO, nil, kU, &eSCaq)
+var s3lEB = f("consolidatedPolicy", &iczD5, &mczD5, nil, kU, &e3lEB)
+var sCeoF = s(&iCeoF, &mCeoF, nil, kT, &eCeoF)
+var sPLYV = f("aggregateColumns", &imQZI, &mmQZI, nil, kL, &ePLYV)
+var sWz6i = f("joinColumns", &iTZfH, &mTZfH, nil, kL, &eWz6i)
+var sdR4o = f("joinRequired", &iz4ze, nil, nil, ks, &edR4o)
+var sn4HX = f("allowedJoinOperators", &ioOp4, &moOp4, nil, kL, &en4HX)
+var sIbPs = f("dimensionColumns", &iTZfH, &mTZfH, nil, kL, &eIbPs)
+var sWRxt = f("scalarFunctions", &iEJNb, &mEJNb, nil, kL, &eWRxt)
+var sI9aW = f("outputConstraints", &ikjN4, &mkjN4, nil, kL, &eI9aW)
+var sjDty = f("additionalAnalyses", &iO7KN, &mO7KN, nil, ke, &ejDty)
+var sTZfH = s(&iTZfH, &mTZfH, nil, kL, &eTZfH)
+var sqZtV = f("member", &iuWCh, nil, nil, ks, &eqZtV)
+var suWCh = s(&iuWCh, nil, nil, ks, &euWCh)
+var sQL0P = s(&iQL0P, &mQL0P, nil, kL, &eQL0P)
+var sbTSA = f("member", &iuWCh, nil, nil, ks, &ebTSA)
+var simma = s(&iimma, &mimma, nil, kT, &eimma)
+var spK9m = f("allowedAnalyses", &i1D0C, &m1D0C, nil, kL, &epK9m)
+var sOKfT = f("allowedAnalysisProviders", &i5Wh5, &m5Wh5, nil, kL, &eOKfT)
+var sYwzk = f("additionalAnalyses", &iO7KN, &mO7KN, nil, ke, &eYwzk)
+var sSyQx = f("disallowedOutputColumns", &iTZfH, &mTZfH, nil, kL, &eSyQx)
+var svuc9 = f("differentialPrivacy", &ivmXR, &mvmXR, nil, kT, &evuc9)
+var sdgoV = f("aggregationThresholds", &i0WPb, &m0WPb, nil, kL, &edgoV)
+var sGwQm = f("comparisonControls", &iucTt, &mucTt, nil, kT, &eGwQm)
+var smJEe = f("allowedResultReceivers", &iUOLr, &mUOLr, nil, kL, &emJEe)
+var sIilu = f("allowedAdditionalAnalyses", &iXHDY, &mXHDY, nil, kL, &eIilu)
+var soKE7 = s(&ioKE7, &moKE7, nil, kT, &eoKE7)
+var ssVad = f("joinColumns", &iTZfH, &mTZfH, nil, kL, &esVad)
+var shU2L = f("queryConstraints", &iVHyL, &mVHyL, nil, kL, &ehU2L)
+var sleLT = f("dimensionColumns", &iTZfH, &mTZfH, nil, kL, &eleLT)
+var sRmCJ = s(&iRmCJ, &mRmCJ, nil, kT, &eRmCJ)
+var sPdXS = f("joinColumns", &iTZfH, &mTZfH, nil, kL, &ePdXS)
+var sEb35 = f("allowedJoinOperators", &ioOp4, &moOp4, nil, kL, &eEb35)
+var spfoe = f("listColumns", &iTZfH, &mTZfH, nil, kL, &epfoe)
+var sUh2b = f("additionalAnalyses", &iO7KN, &mO7KN, nil, ke, &eUh2b)
+var sirwZ = s(&iirwZ, &mirwZ, nil, kU, &eirwZ)
+var sEdlR = f("v1", &iJv4n, &mJv4n, nil, kU, &eEdlR)
+var sJv4n = s(&iJv4n, &mJv4n, nil, kU, &eJv4n)
+var sVxcH = f("list", &iRmCJ, &mRmCJ, nil, kT, &eVxcH)
+var sbcBo = f("aggregation", &iCeoF, &mCeoF, nil, kT, &ebcBo)
+var seXe4 = f("custom", &iimma, &mimma, nil, kT, &eeXe4)
+var sZVQO = f("idMappingTable", &ioKE7, &moKE7, nil, kT, &eZVQO)
+var sf9Eq = s(&if9Eq, &mf9Eq, nil, ke, &ef9Eq)
+var s5ieA = f("AGGREGATION", &pUnit, nil, nil, kT, &e5ieA)
+var sRRNV = f("LIST", &pUnit, nil, nil, kT, &eRRNV)
+var sNnTA = f("CUSTOM", &pUnit, nil, nil, kT, &eNnTA)
+var sSGSS = f("ID_MAPPING_TABLE", &pUnit, nil, nil, kT, &eSGSS)
+var sp53X = s(&ip53X, &mp53X, nil, kL, &ep53X)
+var sfbej = f("member", &if9Eq, &mf9Eq, nil, ke, &efbej)
+var sLHmG = s(&iLHmG, &mLHmG, nil, kT, &eLHmG)
+var sT36o = f("referencedTables", &i28cF, &m28cF, nil, kL, &eT36o)
+var sQOvb = s(&iQOvb, &mQOvb, nil, kU, &eQOvb)
+var swOol = f("text", &ix3hB, nil, &t106, ks, &ewOol)
+var sagx0 = f("artifacts", &i34OC, &m34OC, nil, kT, &eagx0)
+var s5BSv = s(&i5BSv, &m5BSv, nil, kU, &e5BSv)
+var sZGv6 = f("artifacts", &ispJs, &mspJs, nil, kT, &eZGv6)
+var sIrtx = s(&iIrtx, &mIrtx, nil, kT, &eIrtx)
+var sJqiJ = f("id", &ixKFr, nil, nil, ks, &eJqiJ)
+var sj6sk = f("arn", &i6ErK, nil, nil, ks, &ej6sk)
+var svzHw = f("collaborationId", &iInXU, nil, nil, ks, &evzHw)
+var saRfV = f("collaborationArn", &ipbbo, nil, nil, ks, &eaRfV)
+var st8Hl = f("membershipId", &iInXU, nil, nil, ks, &et8Hl)
+var sEkib = f("membershipArn", &iC2eF, nil, nil, ks, &eEkib)
+var sF2c0 = f("description", &itFqn, nil, nil, ks, &eF2c0)
+var soPi4 = f("name", &iQAIv, nil, nil, ks, &eoPi4)
+var sZh0w = f("createTime", &pTimestamp, nil, nil, kt, &eZh0w)
+var s19GH = f("updateTime", &pTimestamp, nil, nil, kt, &e19GH)
+var sz9ZS = f("schema", &iLHmG, &mLHmG, nil, kT, &ez9ZS)
+var smzUQ = f("format", &iHt4V, &mHt4V, nil, ke, &emzUQ)
+var s3hQI = f("source", &iQOvb, &mQOvb, nil, kU, &e3hQI)
+var sgthB = f("sourceMetadata", &i5BSv, &m5BSv, nil, kU, &egthB)
+var s6mv8 = f("analysisParameters", &iuV4x, &muV4x, nil, kL, &e6mv8)
+var skIH9 = f("validations", &iL12q, &mL12q, nil, kL, &ekIH9)
+var sjo6s = f("errorMessageConfiguration", &i37VH, &m37VH, nil, kT, &ejo6s)
+var sMVWZ = f("syntheticDataParameters", &iBzwY, &mBzwY, nil, kU, &eMVWZ)
+var s6ErK = s(&i6ErK, nil, nil, ks, &e6ErK)
+var syI3Y = s(&iyI3Y, &myI3Y, nil, kL, &eyI3Y)
+var sKB25 = f("member", &i6ErK, nil, nil, ks, &eKB25)
+var smxUY = s(&imxUY, nil, nil, ks, &emxUY)
+var seER3 = s(&ieER3, &meER3, nil, kT, &eeER3)
+var shhbQ = f("location", &iKK2D, &mKK2D, nil, kT, &ehhbQ)
+var siTJ6 = s(&iiTJ6, &miTJ6, nil, kL, &eiTJ6)
+var sjv2H = f("member", &ieER3, &meER3, nil, kT, &ejv2H)
+var sspJs = s(&ispJs, &mspJs, nil, kT, &espJs)
+var st25h = f("entryPointHash", &iyZXm, &myZXm, nil, kT, &et25h)
+var stbnl = f("additionalArtifactHashes", &it9gk, &mt9gk, nil, kL, &etbnl)
+var s34OC = s(&i34OC, &m34OC, nil, kT, &e34OC)
+var sDrni = f("entryPoint", &ieER3, &meER3, nil, kT, &eDrni)
+var sFAV9 = f("additionalArtifacts", &iiTJ6, &miTJ6, nil, kL, &eFAV9)
+var svKgZ = f("roleArn", &iRsV6, nil, nil, ks, &evKgZ)
+var sxKFr = s(&ixKFr, nil, nil, ks, &exKFr)
+var sT3fX = s(&iT3fX, &mT3fX, nil, kT, &eT3fX)
+var sttYU = f("arn", &i6ErK, nil, nil, ks, &ettYU)
+var sjzQX = f("createTime", &pTimestamp, nil, nil, kt, &ejzQX)
+var sACPt = f("id", &ixKFr, nil, nil, ks, &eACPt)
+var s5Fnk = f("name", &iQAIv, nil, nil, ks, &e5Fnk)
+var sUndW = f("updateTime", &pTimestamp, nil, nil, kt, &eUndW)
+var sZ5ec = f("membershipArn", &iC2eF, nil, nil, ks, &eZ5ec)
+var sbPDR = f("membershipId", &iInXU, nil, nil, ks, &ebPDR)
+var sAXOL = f("collaborationArn", &ipbbo, nil, nil, ks, &eAXOL)
+var sYVdU = f("collaborationId", &iInXU, nil, nil, ks, &eYVdU)
+var si9AK = f("description", &itFqn, nil, nil, ks, &ei9AK)
+var slSob = f("isSyntheticData", &pBoolean, nil, nil, kz, &elSob)
+var sUQmF = s(&iUQmF, &mUQmF, nil, kL, &eUQmF)
+var svHQB = f("member", &iT3fX, &mT3fX, nil, kT, &evHQB)
+var sx3hB = s(&ix3hB, nil, &t105, ks, &ex3hB)
+var sCIDz = s(&iCIDz, &mCIDz, nil, ke, &eCIDz)
+var s8WlW = f("VALID", &pUnit, nil, nil, kT, &e8WlW)
+var s5FRi = f("INVALID", &pUnit, nil, nil, kT, &e5FRi)
+var sBS3I = f("UNABLE_TO_VALIDATE", &pUnit, nil, nil, kT, &eBS3I)
+var svRVm = s(&ivRVm, &mvRVm, nil, kT, &evRVm)
+var slt46 = f("type", &ilVT7, &mlVT7, nil, ke, &elt46)
+var sxSDi = f("status", &iCIDz, &mCIDz, nil, ke, &exSDi)
+var s3o5F = f("reasons", &iDjQA, &mDjQA, nil, kL, &e3o5F)
+var sL12q = s(&iL12q, &mL12q, nil, kL, &eL12q)
+var s3Nwv = f("member", &ivRVm, &mvRVm, nil, kT, &e3Nwv)
+var ssu7W = s(&isu7W, &msu7W, nil, kT, &esu7W)
+var sZtJk = f("message", &pString, nil, nil, ks, &eZtJk)
+var sDjQA = s(&iDjQA, &mDjQA, nil, kL, &eDjQA)
+var sxIXl = f("member", &isu7W, &msu7W, nil, kT, &exIXl)
+var slVT7 = s(&ilVT7, &mlVT7, nil, ke, &elVT7)
+var shuzJ = f("DIFFERENTIAL_PRIVACY", &pUnit, nil, nil, kT, &ehuzJ)
+var sFhLE = s(&iFhLE, &mFhLE, nil, ke, &eFhLE)
+var saFSz = f("DIRECT_ANALYSIS", &pUnit, nil, nil, kT, &eaFSz)
+var siOjw = f("ADDITIONAL_ANALYSIS", &pUnit, nil, nil, kT, &eiOjw)
+var sBGP7 = s(&iBGP7, &mBGP7, nil, ke, &eBGP7)
+var sWKhZ = f("SPARK", &pUnit, nil, nil, kT, &eWKhZ)
+var sgbQ4 = f("CLEAN_ROOMS_SQL", &pUnit, nil, nil, kT, &egbQ4)
+var s08kB = s(&i08kB, &m08kB, nil, ke, &e08kB)
+var sgv9M = f("APPROVED", &pUnit, nil, nil, kT, &egv9M)
+var sYFcx = f("DENIED", &pUnit, nil, nil, kT, &eYFcx)
+var saO4O = f("PENDING", &pUnit, nil, nil, kT, &eaO4O)
+var sqsdM = s(&iqsdM, &mqsdM, nil, kT, &eqsdM)
+var sSIXh = f("status", &i08kB, &m08kB, nil, ke, &eSIXh)
+var sWlXx = s(&iWlXx, &mWlXx, nil, kM, &eWlXx)
+var sEq6s = f("key", &iB6R6, nil, nil, ks, &eEq6s)
+var sqZCO = f("value", &iqsdM, &mqsdM, nil, kT, &eqZCO)
+var sT8RI = s(&iT8RI, nil, nil, ks, &eT8RI)
+var shlCH = s(&ihlCH, nil, nil, ks, &ehlCH)
+var sfAqU = s(&ifAqU, nil, nil, ks, &efAqU)
+var s36ZF = s(&i36ZF, nil, nil, ks, &e36ZF)
+var sPen6 = s(&iPen6, &mPen6, nil, kT, &ePen6)
+var sr36e = f("region", &iwVid, &mwVid, nil, ke, &er36e)
+var s112B = f("workGroup", &iE3z2, nil, nil, ks, &e112B)
+var sO55M = f("outputLocation", &ifAqU, nil, nil, ks, &eO55M)
+var sok7w = f("databaseName", &ihlCH, nil, nil, ks, &eok7w)
+var s37rh = f("tableName", &i36ZF, nil, nil, ks, &e37rh)
+var sFobE = f("catalogName", &iT8RI, nil, nil, ks, &eFobE)
+var sE3z2 = s(&iE3z2, nil, nil, ks, &eE3z2)
+var saD6M = s(&iaD6M, &maD6M, nil, ke, &eaD6M)
+var sGBNN = f("ADD_MEMBER", &pUnit, nil, nil, kT, &eGBNN)
+var sNg8y = f("GRANT_RECEIVE_RESULTS_ABILITY", &pUnit, nil, nil, kT, &eNg8y)
+var s6FwA = f("REVOKE_RECEIVE_RESULTS_ABILITY", &pUnit, nil, nil, kT, &e6FwA)
+var sMc3P = f("GRANT_EXPORT_QUERY_ANALYSIS_LOG_ABILITY", &pUnit, nil, nil, kT, &eMc3P)
+var sBHRy = f("REVOKE_EXPORT_QUERY_ANALYSIS_LOG_ABILITY", &pUnit, nil, nil, kT, &eBHRy)
+var sYE1s = s(&iYE1s, &mYE1s, nil, kL, &eYE1s)
+var sRIWW = f("member", &iaD6M, &maD6M, nil, ke, &eRIWW)
+var soxob = s(&ioxob, &moxob, nil, ke, &eoxob)
+var sTgX6 = f("ENABLED", &pUnit, nil, nil, kT, &eTgX6)
+var sy9hW = f("DISABLED", &pUnit, nil, nil, kT, &ey9hW)
+var sysk3 = s(&iysk3, &mysk3, nil, ke, &eysk3)
+var sjcES = f("TABLE", &pUnit, nil, nil, kT, &ejcES)
+var sPrIe = f("INTERMEDIATE_TABLE", &pUnit, nil, nil, kT, &ePrIe)
+var sJsjd = f("ID_MAPPING_TABLE", &pUnit, nil, nil, kT, &eJsjd)
+var sLXUA = s(&iLXUA, &mLXUA, nil, ke, &eLXUA)
+var sBdka = f("DIRECT", &pUnit, nil, nil, kT, &eBdka)
+var sXX0m = f("INDIRECT", &pUnit, nil, nil, kT, &eXX0m)
+var shE0X = s(&ihE0X, &mhE0X, nil, kT, &ehE0X)
+var s8pgM = f("arn", &i6ErK, nil, nil, ks, &e8pgM)
+var sQGNf = f("code", &pString, nil, nil, ks, &eQGNf)
+var sLcDS = f("message", &pString, nil, nil, ks, &eLcDS)
+var sMJX9 = s(&iMJX9, &mMJX9, nil, kL, &eMJX9)
+var sElM7 = f("member", &ihE0X, &mhE0X, nil, kT, &eElM7)
+var sjwWO = s(&ijwWO, &mjwWO, nil, kT, &ejwWO)
+var sqkOw = f("name", &iQ3pb, nil, nil, ks, &eqkOw)
+var sb0Ai = f("type", &if9Eq, &mf9Eq, nil, ke, &eb0Ai)
+var sQwLc = f("code", &pString, nil, nil, ks, &eQwLc)
+var sf7Ni = f("message", &pString, nil, nil, ks, &ef7Ni)
+var sRg0O = s(&iRg0O, &mRg0O, nil, kL, &eRg0O)
+var sOPoW = f("member", &ijwWO, &mjwWO, nil, kT, &eOPoW)
+var sbCy9 = s(&ibCy9, &mbCy9, nil, kT, &ebCy9)
+var sRS2x = f("name", &iQ3pb, nil, nil, ks, &eRS2x)
+var sHfT8 = f("code", &pString, nil, nil, ks, &eHfT8)
+var sH1ax = f("message", &pString, nil, nil, ks, &eH1ax)
+var sbZoh = s(&ibZoh, &mbZoh, nil, kL, &ebZoh)
+var spS09 = f("member", &ibCy9, &mbCy9, nil, kT, &epS09)
+var szmSB = s(&izmSB, &mzmSB, nil, kT, &ezmSB)
+var sqO03 = f("units", &pDouble, nil, nil, kx, &eqO03)
+var soAl0 = s(&ioAl0, &moAl0, nil, kT, &eoAl0)
+var sw5uV = f("units", &pDouble, nil, nil, kx, &ew5uV)
+var s11CL = s(&i11CL, nil, nil, ki, &e11CL)
+var sgsgF = s(&igsgF, nil, nil, ks, &egsgF)
+var smMBr = s(&imMBr, &mmMBr, nil, kT, &emMBr)
+var s4Nsm = f("type", &imOWA, &mmOWA, nil, ke, &e4Nsm)
+var srVzK = f("budget", &i11CL, nil, nil, ki, &erVzK)
+var saN48 = f("autoRefresh", &ioxob, &moxob, nil, ke, &eaN48)
+var ssrzt = s(&isrzt, &msrzt, nil, kL, &esrzt)
+var swnJL = f("member", &imMBr, &mmMBr, nil, kT, &ewnJL)
+var sHeiC = s(&iHeiC, &mHeiC, nil, kT, &eHeiC)
+var s4ojm = f("specificationType", &ihhHo, &mhhHo, nil, ke, &e4ojm)
+var st5dE = f("specification", &iFPGv, &mFPGv, nil, kU, &et5dE)
+var syWpK = f("types", &i7WzH, &m7WzH, nil, kL, &eyWpK)
+var sZuuA = s(&iZuuA, &mZuuA, nil, kT, &eZuuA)
+var saHOu = f("specificationType", &ihhHo, &mhhHo, nil, ke, &eaHOu)
+var s5QVh = f("specification", &iFPGv, &mFPGv, nil, kU, &e5QVh)
+var sy2yd = s(&iy2yd, &my2yd, nil, kL, &ey2yd)
+var s13B1 = f("member", &iZuuA, &mZuuA, nil, kT, &e13B1)
+var sx3gY = s(&ix3gY, &mx3gY, nil, kL, &ex3gY)
+var sYLxj = f("member", &iHeiC, &mHeiC, nil, kT, &eYLxj)
+var s0PdY = s(&i0PdY, &m0PdY, nil, ke, &e0PdY)
+var s8GIo = f("APPROVE", &pUnit, nil, nil, kT, &e8GIo)
+var s8hFU = f("DENY", &pUnit, nil, nil, kT, &e8hFU)
+var sNxZC = f("CANCEL", &pUnit, nil, nil, kT, &eNxZC)
+var sy7SD = f("COMMIT", &pUnit, nil, nil, kT, &ey7SD)
+var sr4Pe = s(&ir4Pe, &mr4Pe, nil, ke, &er4Pe)
+var sRn9w = f("PENDING", &pUnit, nil, nil, kT, &eRn9w)
+var sD9dD = f("APPROVED", &pUnit, nil, nil, kT, &eD9dD)
+var sswot = f("CANCELLED", &pUnit, nil, nil, kT, &eswot)
+var sFwfS = f("DENIED", &pUnit, nil, nil, kT, &eFwfS)
+var sGFBL = f("COMMITTED", &pUnit, nil, nil, kT, &eGFBL)
+var sFPGv = s(&iFPGv, &mFPGv, nil, kU, &eFPGv)
+var sUGx4 = f("member", &ikfzf, &mkfzf, nil, kT, &eUGx4)
+var sKOcx = f("collaboration", &icba3, &mcba3, nil, kT, &eKOcx)
+var shhHo = s(&ihhHo, &mhhHo, nil, ke, &ehhHo)
+var sPPnT = f("MEMBER", &pUnit, nil, nil, kT, &ePPnT)
+var swksk = f("COLLABORATION", &pUnit, nil, nil, kT, &ewksk)
+var sZe3p = s(&iZe3p, &mZe3p, nil, ke, &eZe3p)
+var smYyB = f("ADD_MEMBER", &pUnit, nil, nil, kT, &emYyB)
+var sgAzd = f("GRANT_RECEIVE_RESULTS_ABILITY", &pUnit, nil, nil, kT, &egAzd)
+var sMXp2 = f("REVOKE_RECEIVE_RESULTS_ABILITY", &pUnit, nil, nil, kT, &eMXp2)
+var sml29 = f("EDIT_AUTO_APPROVED_CHANGE_TYPES", &pUnit, nil, nil, kT, &eml29)
+var sKFuk = f("ADD_PAYER_CANDIDATE", &pUnit, nil, nil, kT, &eKFuk)
+var s0iiP = f("REMOVE_PAYER_CANDIDATE", &pUnit, nil, nil, kT, &e0iiP)
+var sAojN = f("GRANT_CAN_RECEIVE_MODEL_OUTPUT", &pUnit, nil, nil, kT, &eAojN)
+var sgSif = f("GRANT_CAN_RECEIVE_INFERENCE_OUTPUT", &pUnit, nil, nil, kT, &egSif)
+var sQAqs = f("REVOKE_CAN_RECEIVE_MODEL_OUTPUT", &pUnit, nil, nil, kT, &eQAqs)
+var s202f = f("REVOKE_CAN_RECEIVE_INFERENCE_OUTPUT", &pUnit, nil, nil, kT, &e202f)
+var skreZ = f("GRANT_EXPORT_QUERY_ANALYSIS_LOG_ABILITY", &pUnit, nil, nil, kT, &ekreZ)
+var stIJI = f("REVOKE_EXPORT_QUERY_ANALYSIS_LOG_ABILITY", &pUnit, nil, nil, kT, &etIJI)
+var s7WzH = s(&i7WzH, &m7WzH, nil, kL, &e7WzH)
+var ss78Q = f("member", &iZe3p, &mZe3p, nil, ke, &es78Q)
+var scX3m = s(&icX3m, &mcX3m, nil, kT, &ecX3m)
+var sbDsE = f("resourceId", &iInXU, nil, nil, ks, &ebDsE)
+var sbB8N = f("resourceType", &ie14J, &me14J, nil, ke, &ebB8N)
+var s6sp4 = f("resourceName", &iKtJd, nil, nil, ks, &e6sp4)
+var so32h = f("ownerAccountId", &iB6R6, nil, nil, ks, &eo32h)
+var skltB = f("resourceStatus", &iG4rh, &mG4rh, nil, ke, &ekltB)
+var sF9Ke = s(&iF9Ke, &mF9Ke, nil, kL, &eF9Ke)
+var sJeSW = f("member", &icX3m, &mcX3m, nil, kT, &eJeSW)
+var se14J = s(&ie14J, &me14J, nil, ke, &ee14J)
+var sDtqW = f("INTERMEDIATE_TABLE", &pUnit, nil, nil, kT, &eDtqW)
+var slD7K = s(&ilD7K, nil, nil, ks, &elD7K)
+var sT55K = s(&iT55K, &mT55K, nil, kT, &eT55K)
+var sp8tZ = f("id", &iInXU, nil, nil, ks, &ep8tZ)
+var sIphf = f("arn", &ipbbo, nil, nil, ks, &eIphf)
+var syPGP = f("name", &iyrfh, nil, nil, ks, &eyPGP)
+var sS1eV = f("description", &i7RIV, nil, nil, ks, &eS1eV)
+var swNCm = f("creatorAccountId", &iB6R6, nil, nil, ks, &ewNCm)
+var sVYD6 = f("creatorDisplayName", &iKtJd, nil, nil, ks, &eVYD6)
+var sEVdm = f("createTime", &pTimestamp, nil, nil, kt, &eEVdm)
+var sn2gK = f("updateTime", &pTimestamp, nil, nil, kt, &en2gK)
+var sBzIw = f("memberStatus", &iddzv, nil, nil, ks, &eBzIw)
+var sNc63 = f("membershipId", &iInXU, nil, nil, ks, &eNc63)
+var sP2bj = f("membershipArn", &iC2eF, nil, nil, ks, &eP2bj)
+var spMtE = f("dataEncryptionMetadata", &im1u4, &mm1u4, nil, kT, &epMtE)
+var sIfyu = f("queryLogStatus", &iwfsA, &mwfsA, nil, ke, &eIfyu)
+var sSa7Z = f("jobLogStatus", &iFMrj, &mFMrj, nil, ke, &eSa7Z)
+var sHkSA = f("analyticsEngine", &iBGP7, &mBGP7, nil, ke, &eHkSA)
+var sxi1e = f("autoApprovedChangeTypes", &iYE1s, &mYE1s, nil, kL, &exi1e)
+var s4IpY = f("allowedResultRegions", &ivKMR, &mvKMR, nil, kL, &e4IpY)
+var sr4eO = f("isMetricsEnabled", &pBoolean, nil, nil, kz, &er4eO)
+var s0YSi = s(&i0YSi, &m0YSi, nil, kT, &e0YSi)
+var sYRbG = f("id", &ixKFr, nil, nil, ks, &eYRbG)
+var sYh3L = f("arn", &i6ErK, nil, nil, ks, &eYh3L)
+var sdI0M = f("collaborationId", &iInXU, nil, nil, ks, &edI0M)
+var s66HZ = f("collaborationArn", &ipbbo, nil, nil, ks, &e66HZ)
+var sT2Hu = f("description", &itFqn, nil, nil, ks, &eT2Hu)
+var syWQR = f("creatorAccountId", &iB6R6, nil, nil, ks, &eyWQR)
+var s49Hq = f("name", &iQAIv, nil, nil, ks, &e49Hq)
+var sCpZd = f("createTime", &pTimestamp, nil, nil, kt, &eCpZd)
+var sSTUk = f("updateTime", &pTimestamp, nil, nil, kt, &eSTUk)
+var s7YNs = f("schema", &iLHmG, &mLHmG, nil, kT, &e7YNs)
+var siob9 = f("format", &iHt4V, &mHt4V, nil, ke, &eiob9)
+var sVdx6 = f("source", &iQOvb, &mQOvb, nil, kU, &eVdx6)
+var sWdnl = f("sourceMetadata", &i5BSv, &m5BSv, nil, kU, &eWdnl)
+var sinli = f("analysisParameters", &iuV4x, &muV4x, nil, kL, &einli)
+var sGj2A = f("validations", &iL12q, &mL12q, nil, kL, &eGj2A)
+var shxrL = f("errorMessageConfiguration", &i37VH, &m37VH, nil, kT, &ehxrL)
+var sXduE = f("syntheticDataParameters", &iBzwY, &mBzwY, nil, kU, &eXduE)
+var sjLzM = s(&ijLzM, &mjLzM, nil, kL, &ejLzM)
+var sRTTh = f("member", &i0YSi, &m0YSi, nil, kT, &eRTTh)
+var sLk3Y = s(&iLk3Y, &mLk3Y, nil, kT, &eLk3Y)
+var sL2wD = f("arn", &i6ErK, nil, nil, ks, &eL2wD)
+var sKcKO = f("createTime", &pTimestamp, nil, nil, kt, &eKcKO)
+var s8BuG = f("id", &ixKFr, nil, nil, ks, &e8BuG)
+var stOzw = f("name", &iQAIv, nil, nil, ks, &etOzw)
+var saNgz = f("updateTime", &pTimestamp, nil, nil, kt, &eaNgz)
+var sE4fO = f("collaborationArn", &ipbbo, nil, nil, ks, &eE4fO)
+var s3Ybw = f("collaborationId", &iInXU, nil, nil, ks, &e3Ybw)
+var sUwG1 = f("creatorAccountId", &iB6R6, nil, nil, ks, &eUwG1)
+var sXxKC = f("description", &itFqn, nil, nil, ks, &eXxKC)
+var snMu9 = f("isSyntheticData", &pBoolean, nil, nil, kz, &enMu9)
+var s8nAB = s(&i8nAB, &m8nAB, nil, kL, &e8nAB)
+var s7STJ = f("member", &iLk3Y, &mLk3Y, nil, kT, &e7STJ)
+var spbbo = s(&ipbbo, nil, nil, ks, &epbbo)
+var sMr22 = s(&iMr22, &mMr22, nil, kT, &eMr22)
+var sMu74 = f("id", &iInXU, nil, nil, ks, &eMu74)
+var sE8zr = f("collaborationId", &iInXU, nil, nil, ks, &eE8zr)
+var sX17z = f("createTime", &pTimestamp, nil, nil, kt, &eX17z)
+var sak4r = f("updateTime", &pTimestamp, nil, nil, kt, &eak4r)
+var s4xtU = f("status", &ir4Pe, &mr4Pe, nil, ke, &e4xtU)
+var snuoO = f("isAutoApproved", &pBoolean, nil, nil, kz, &enuoO)
+var scxno = f("changes", &ix3gY, &mx3gY, nil, kL, &ecxno)
+var sVSiD = f("approvals", &iWlXx, &mWlXx, nil, kM, &eVSiD)
+var shrsv = s(&ihrsv, nil, nil, ks, &ehrsv)
+var sXfNX = s(&iXfNX, &mXfNX, nil, kT, &eXfNX)
+var soi0X = f("id", &iInXU, nil, nil, ks, &eoi0X)
+var sA1Jb = f("collaborationId", &iInXU, nil, nil, ks, &eA1Jb)
+var sN8GM = f("createTime", &pTimestamp, nil, nil, kt, &eN8GM)
+var s8Bp7 = f("updateTime", &pTimestamp, nil, nil, kt, &e8Bp7)
+var sFU8W = f("status", &ir4Pe, &mr4Pe, nil, ke, &eFU8W)
+var sQukD = f("isAutoApproved", &pBoolean, nil, nil, kz, &eQukD)
+var sJqoj = f("changes", &ix3gY, &mx3gY, nil, kL, &eJqoj)
+var sPNHH = f("approvals", &iWlXx, &mWlXx, nil, kM, &ePNHH)
+var sai4I = s(&iai4I, &mai4I, nil, kL, &eai4I)
+var staCs = f("member", &iXfNX, &mXfNX, nil, kT, &etaCs)
+var scba3 = s(&icba3, &mcba3, nil, kT, &ecba3)
+var sT8eu = f("autoApprovedChangeTypes", &iYE1s, &mYE1s, nil, kL, &eT8eu)
+var sR6F1 = s(&iR6F1, &mR6F1, nil, kT, &eR6F1)
+var swm3Y = f("id", &ikkD8, nil, nil, ks, &ewm3Y)
+var svRbD = f("arn", &i8ned, nil, nil, ks, &evRbD)
+var sW3ji = f("collaborationId", &iInXU, nil, nil, ks, &eW3ji)
+var s1FtK = f("collaborationArn", &ipbbo, nil, nil, ks, &e1FtK)
+var sHrIu = f("configuredAudienceModelArn", &iXDgj, nil, nil, ks, &eHrIu)
+var svIcf = f("name", &iyWQ8, nil, nil, ks, &evIcf)
+var szMq2 = f("description", &itFqn, nil, nil, ks, &ezMq2)
+var swva9 = f("creatorAccountId", &iB6R6, nil, nil, ks, &ewva9)
+var soyXD = f("createTime", &pTimestamp, nil, nil, kt, &eoyXD)
+var sNwug = f("updateTime", &pTimestamp, nil, nil, kt, &eNwug)
+var sU2CQ = s(&iU2CQ, &mU2CQ, nil, kT, &eU2CQ)
+var sQlrF = f("arn", &i8ned, nil, nil, ks, &eQlrF)
+var sPgki = f("createTime", &pTimestamp, nil, nil, kt, &ePgki)
+var sLhZ9 = f("id", &ikkD8, nil, nil, ks, &eLhZ9)
+var saxcv = f("name", &iyWQ8, nil, nil, ks, &eaxcv)
+var sx8pB = f("updateTime", &pTimestamp, nil, nil, kt, &ex8pB)
+var sSDO0 = f("collaborationArn", &ipbbo, nil, nil, ks, &eSDO0)
+var s3qJn = f("collaborationId", &iInXU, nil, nil, ks, &e3qJn)
+var sSHyO = f("creatorAccountId", &iB6R6, nil, nil, ks, &eSHyO)
+var s2tml = f("description", &itFqn, nil, nil, ks, &e2tml)
+var sf7bf = s(&if7bf, &mf7bf, nil, kL, &ef7bf)
+var sXV6z = f("member", &iU2CQ, &mU2CQ, nil, kT, &eXV6z)
+var s7RIV = s(&i7RIV, nil, nil, ks, &e7RIV)
+var slRtc = s(&ilRtc, nil, nil, ks, &elRtc)
+var sI8Pg = s(&iI8Pg, &mI8Pg, nil, kT, &eI8Pg)
+var stwMS = f("id", &iYiYf, nil, nil, ks, &etwMS)
+var sDbMu = f("arn", &iVe7r, nil, nil, ks, &eDbMu)
+var sjuBM = f("collaborationId", &iInXU, nil, nil, ks, &ejuBM)
+var sApcH = f("collaborationArn", &ipbbo, nil, nil, ks, &eApcH)
+var sFp4e = f("name", &iVdFm, nil, nil, ks, &eFp4e)
+var s26s5 = f("description", &itFqn, nil, nil, ks, &e26s5)
+var shrKI = f("creatorAccountId", &iB6R6, nil, nil, ks, &ehrKI)
+var szaLF = f("createTime", &pTimestamp, nil, nil, kt, &ezaLF)
+var sneU0 = f("updateTime", &pTimestamp, nil, nil, kt, &eneU0)
+var sIyLi = f("inputReferenceConfig", &icQrr, &mcQrr, nil, kT, &eIyLi)
+var sQfzQ = f("inputReferenceProperties", &iZ120, &mZ120, nil, kT, &eQfzQ)
+var sbyUu = f("idMappingConfig", &iEd5g, &mEd5g, nil, kT, &ebyUu)
+var syBRs = s(&iyBRs, &myBRs, nil, kT, &eyBRs)
+var sJirU = f("arn", &iVe7r, nil, nil, ks, &eJirU)
+var shluk = f("createTime", &pTimestamp, nil, nil, kt, &ehluk)
+var shoF0 = f("id", &iYiYf, nil, nil, ks, &ehoF0)
+var sPXrb = f("updateTime", &pTimestamp, nil, nil, kt, &ePXrb)
+var s78Ng = f("collaborationArn", &ipbbo, nil, nil, ks, &e78Ng)
+var s6wSQ = f("collaborationId", &iInXU, nil, nil, ks, &e6wSQ)
+var stOAu = f("creatorAccountId", &iB6R6, nil, nil, ks, &etOAu)
+var sEk22 = f("inputReferenceConfig", &icQrr, &mcQrr, nil, kT, &eEk22)
+var sVjVi = f("name", &iVdFm, nil, nil, ks, &eVjVi)
+var s4I9l = f("description", &itFqn, nil, nil, ks, &e4I9l)
+var sEpl0 = f("inputReferenceProperties", &if8b5, &mf8b5, nil, kT, &eEpl0)
+var sKvdu = s(&iKvdu, &mKvdu, nil, kL, &eKvdu)
+var sa4aL = f("member", &iyBRs, &myBRs, nil, kT, &ea4aL)
+var sFMrj = s(&iFMrj, &mFMrj, nil, ke, &eFMrj)
+var sBU6W = f("ENABLED", &pUnit, nil, nil, kT, &eBU6W)
+var sNVft = f("DISABLED", &pUnit, nil, nil, kT, &eNVft)
+var syrfh = s(&iyrfh, nil, nil, ks, &eyrfh)
+var sHJI3 = s(&iHJI3, &mHJI3, nil, kT, &eHJI3)
+var spNgV = f("id", &iInXU, nil, nil, ks, &epNgV)
+var sOCBT = f("privacyBudgetTemplateId", &izSsp, nil, nil, ks, &eOCBT)
+var snurE = f("privacyBudgetTemplateArn", &iJhhr, nil, nil, ks, &enurE)
+var srC4P = f("collaborationId", &iInXU, nil, nil, ks, &erC4P)
+var sIZNi = f("collaborationArn", &ipbbo, nil, nil, ks, &eIZNi)
+var slrtG = f("creatorAccountId", &iB6R6, nil, nil, ks, &elrtG)
+var sX16V = f("type", &iB8Qq, &mB8Qq, nil, ke, &eX16V)
+var sX6ll = f("createTime", &pTimestamp, nil, nil, kt, &eX6ll)
+var suBWc = f("updateTime", &pTimestamp, nil, nil, kt, &euBWc)
+var sKqCV = f("budget", &iUV2B, &mUV2B, nil, kU, &eKqCV)
+var sbRAU = s(&ibRAU, &mbRAU, nil, kL, &ebRAU)
+var sbXZH = f("member", &iHJI3, &mHJI3, nil, kT, &ebXZH)
+var sEuBH = s(&iEuBH, &mEuBH, nil, kT, &eEuBH)
+var sVNPo = f("id", &izSsp, nil, nil, ks, &eVNPo)
+var smVNs = f("arn", &iJhhr, nil, nil, ks, &emVNs)
+var sYcUn = f("collaborationId", &iInXU, nil, nil, ks, &eYcUn)
+var sZY6B = f("collaborationArn", &ipbbo, nil, nil, ks, &eZY6B)
+var slCEm = f("creatorAccountId", &iB6R6, nil, nil, ks, &elCEm)
+var sNLv9 = f("createTime", &pTimestamp, nil, nil, kt, &eNLv9)
+var s4ihu = f("updateTime", &pTimestamp, nil, nil, kt, &e4ihu)
+var s6GJX = f("privacyBudgetType", &iB8Qq, &mB8Qq, nil, ke, &e6GJX)
+var s8iPM = f("autoRefresh", &iU1S0, &mU1S0, nil, ke, &e8iPM)
+var sZlLZ = f("parameters", &i0yMU, &m0yMU, nil, kU, &eZlLZ)
+var sEJf9 = s(&iEJf9, &mEJf9, nil, kT, &eEJf9)
+var spv1J = f("id", &izSsp, nil, nil, ks, &epv1J)
+var s4oqc = f("arn", &iJhhr, nil, nil, ks, &e4oqc)
+var sVk7f = f("collaborationId", &iInXU, nil, nil, ks, &eVk7f)
+var sPlN3 = f("collaborationArn", &ipbbo, nil, nil, ks, &ePlN3)
+var ssIJS = f("creatorAccountId", &iB6R6, nil, nil, ks, &esIJS)
+var sAkYK = f("privacyBudgetType", &iB8Qq, &mB8Qq, nil, ke, &eAkYK)
+var spNYJ = f("createTime", &pTimestamp, nil, nil, kt, &epNYJ)
+var sL9si = f("updateTime", &pTimestamp, nil, nil, kt, &eL9si)
+var sDj32 = s(&iDj32, &mDj32, nil, kL, &eDj32)
+var suOZ2 = f("member", &iEJf9, &mEJf9, nil, kT, &euOZ2)
+var swfsA = s(&iwfsA, &mwfsA, nil, ke, &ewfsA)
+var sMgqT = f("ENABLED", &pUnit, nil, nil, kT, &eMgqT)
+var svFGt = f("DISABLED", &pUnit, nil, nil, kT, &evFGt)
+var sbHux = s(&ibHux, &mbHux, nil, kT, &ebHux)
+var swvsg = f("id", &iInXU, nil, nil, ks, &ewvsg)
+var sUzfZ = f("arn", &ipbbo, nil, nil, ks, &eUzfZ)
+var s98wX = f("name", &iyrfh, nil, nil, ks, &e98wX)
+var s1MMC = f("creatorAccountId", &iB6R6, nil, nil, ks, &e1MMC)
+var sNss8 = f("creatorDisplayName", &iKtJd, nil, nil, ks, &eNss8)
+var sAggC = f("createTime", &pTimestamp, nil, nil, kt, &eAggC)
+var sFSjs = f("updateTime", &pTimestamp, nil, nil, kt, &eFSjs)
+var sOzsQ = f("memberStatus", &iddzv, nil, nil, ks, &eOzsQ)
+var smIG3 = f("membershipId", &iInXU, nil, nil, ks, &emIG3)
+var ss7Zu = f("membershipArn", &iC2eF, nil, nil, ks, &es7Zu)
+var sZsXh = f("analyticsEngine", &iBGP7, &mBGP7, nil, ke, &eZsXh)
+var s37Xn = s(&i37Xn, &m37Xn, nil, kL, &e37Xn)
+var sFFHX = f("member", &ibHux, &mbHux, nil, kT, &eFFHX)
+var sj9eC = s(&ij9eC, &mj9eC, nil, kT, &ej9eC)
+var sfksc = f("name", &iNqph, nil, nil, ks, &efksc)
+var sj9Po = f("type", &ikcj9, nil, nil, ks, &ej9Po)
+var sdumc = s(&idumc, &mdumc, nil, kT, &edumc)
+var sqQT8 = f("columnMapping", &ibaIk, &mbaIk, nil, kL, &eqQT8)
+var s7t40 = s(&i7t40, &m7t40, nil, kT, &e7t40)
+var s7KB8 = f("column", &iuWCh, nil, nil, ks, &e7KB8)
+var sxUNs = f("sourceColumn", &iuWCh, nil, nil, ks, &exUNs)
+var sdxeP = f("sourceName", &iKtJd, nil, nil, ks, &edxeP)
+var sDiIZ = f("sourceId", &iInXU, nil, nil, ks, &eDiIZ)
+var sY2QJ = f("sourceType", &iysk3, &mysk3, nil, ke, &eY2QJ)
+var sz0hZ = f("sourceAccountId", &iB6R6, nil, nil, ks, &ez0hZ)
+var sqvjO = s(&iqvjO, &mqvjO, nil, kL, &eqvjO)
+var spztV = f("member", &i7t40, &m7t40, nil, kT, &epztV)
+var sdqvG = s(&idqvG, &mdqvG, nil, kL, &edqvG)
+var s1OC7 = f("member", &ij9eC, &mj9eC, nil, kT, &e1OC7)
+var sbaIk = s(&ibaIk, &mbaIk, nil, kL, &ebaIk)
+var seU5q = f("member", &ihkme, &mhkme, nil, kT, &eeU5q)
+var sNqph = s(&iNqph, nil, nil, ks, &eNqph)
+var skcj9 = s(&ikcj9, nil, nil, ks, &ekcj9)
+var swVid = s(&iwVid, &mwVid, nil, ke, &ewVid)
+var s0IOF = f("US_WEST_1", &pUnit, nil, nil, kT, &e0IOF)
+var sEQfc = f("US_WEST_2", &pUnit, nil, nil, kT, &eEQfc)
+var sL1kW = f("US_EAST_1", &pUnit, nil, nil, kT, &eL1kW)
+var sfNT8 = f("US_EAST_2", &pUnit, nil, nil, kT, &efNT8)
+var scK1B = f("AF_SOUTH_1", &pUnit, nil, nil, kT, &ecK1B)
+var sNRBs = f("AP_EAST_1", &pUnit, nil, nil, kT, &eNRBs)
+var sa0Ld = f("AP_SOUTH_2", &pUnit, nil, nil, kT, &ea0Ld)
+var sqgdz = f("AP_SOUTHEAST_1", &pUnit, nil, nil, kT, &eqgdz)
+var sTUGZ = f("AP_SOUTHEAST_2", &pUnit, nil, nil, kT, &eTUGZ)
+var sunHF = f("AP_SOUTHEAST_3", &pUnit, nil, nil, kT, &eunHF)
+var si47m = f("AP_SOUTHEAST_5", &pUnit, nil, nil, kT, &ei47m)
+var sNM7Z = f("AP_SOUTHEAST_4", &pUnit, nil, nil, kT, &eNM7Z)
+var sGMSS = f("AP_SOUTHEAST_7", &pUnit, nil, nil, kT, &eGMSS)
+var stZLH = f("AP_SOUTH_1", &pUnit, nil, nil, kT, &etZLH)
+var sGBTv = f("AP_NORTHEAST_3", &pUnit, nil, nil, kT, &eGBTv)
+var sPbFr = f("AP_NORTHEAST_1", &pUnit, nil, nil, kT, &ePbFr)
+var skATe = f("AP_NORTHEAST_2", &pUnit, nil, nil, kT, &ekATe)
+var svFYx = f("CA_CENTRAL_1", &pUnit, nil, nil, kT, &evFYx)
+var siYGX = f("CA_WEST_1", &pUnit, nil, nil, kT, &eiYGX)
+var sx7ZH = f("EU_SOUTH_1", &pUnit, nil, nil, kT, &ex7ZH)
+var sKHkt = f("EU_WEST_3", &pUnit, nil, nil, kT, &eKHkt)
+var sc1DI = f("EU_SOUTH_2", &pUnit, nil, nil, kT, &ec1DI)
+var s7JiM = f("EU_CENTRAL_2", &pUnit, nil, nil, kT, &e7JiM)
+var smbKz = f("EU_CENTRAL_1", &pUnit, nil, nil, kT, &embKz)
+var s36Wd = f("EU_NORTH_1", &pUnit, nil, nil, kT, &e36Wd)
+var sdS6D = f("EU_WEST_1", &pUnit, nil, nil, kT, &edS6D)
+var sd8s4 = f("EU_WEST_2", &pUnit, nil, nil, kT, &ed8s4)
+var s0cOh = f("ME_SOUTH_1", &pUnit, nil, nil, kT, &e0cOh)
+var sdAZn = f("ME_CENTRAL_1", &pUnit, nil, nil, kT, &edAZn)
+var sg3va = f("IL_CENTRAL_1", &pUnit, nil, nil, kT, &eg3va)
+var sBB6X = f("SA_EAST_1", &pUnit, nil, nil, kT, &eBB6X)
+var s9eId = f("MX_CENTRAL_1", &pUnit, nil, nil, kT, &e9eId)
+var s1mSv = f("AP_EAST_2", &pUnit, nil, nil, kT, &e1mSv)
+var sucTt = s(&iucTt, &mucTt, nil, kT, &eucTt)
+var sZQOl = f("allowedLiteralComparisonColumns", &iTZfH, &mTZfH, nil, kL, &eZQOl)
+var sg4zd = f("allowedColumnComparisonColumns", &iTZfH, &mTZfH, nil, kL, &eg4zd)
+var sD2jZ = s(&iD2jZ, &mD2jZ, nil, kU, &eD2jZ)
+var szTlL = f("worker", &iT8Fv, &mT8Fv, nil, kT, &ezTlL)
+var syZDK = s(&iyZDK, &myZDK, nil, kU, &eyZDK)
+var s4JS7 = f("directAnalysisConfigurationDetails", &iQwCt, &mQwCt, nil, kT, &e4JS7)
+var sXDgj = s(&iXDgj, nil, nil, ks, &eXDgj)
+var sCoym = s(&iCoym, &mCoym, nil, kT, &eCoym)
+var sZ2cI = f("id", &ikkD8, nil, nil, ks, &eZ2cI)
+var siZiM = f("arn", &i8ned, nil, nil, ks, &eiZiM)
+var sMA1W = f("configuredAudienceModelArn", &iXDgj, nil, nil, ks, &eMA1W)
+var sL0sz = f("membershipId", &iInXU, nil, nil, ks, &eL0sz)
+var svkKw = f("membershipArn", &iC2eF, nil, nil, ks, &evkKw)
+var s1W6m = f("collaborationId", &iInXU, nil, nil, ks, &e1W6m)
+var sgNkO = f("collaborationArn", &ipbbo, nil, nil, ks, &egNkO)
+var sz22e = f("name", &iyWQ8, nil, nil, ks, &ez22e)
+var sHFMj = f("manageResourcePolicies", &pBoolean, nil, nil, kz, &eHFMj)
+var s2z0q = f("description", &itFqn, nil, nil, ks, &e2z0q)
+var sVBP4 = f("createTime", &pTimestamp, nil, nil, kt, &eVBP4)
+var sV4l4 = f("updateTime", &pTimestamp, nil, nil, kt, &eV4l4)
+var s8ned = s(&i8ned, nil, nil, ks, &e8ned)
+var skkD8 = s(&ikkD8, nil, nil, ks, &ekkD8)
+var syWQ8 = s(&iyWQ8, nil, nil, ks, &eyWQ8)
+var snvFg = s(&invFg, &mnvFg, nil, kT, &envFg)
+var s8bGs = f("membershipId", &ihPr9, nil, nil, ks, &e8bGs)
+var sooAV = f("membershipArn", &iC2eF, nil, nil, ks, &eooAV)
+var s9j0q = f("collaborationArn", &ipbbo, nil, nil, ks, &e9j0q)
+var slhQ4 = f("collaborationId", &iInXU, nil, nil, ks, &elhQ4)
+var sQddV = f("createTime", &pTimestamp, nil, nil, kt, &eQddV)
+var s05pw = f("updateTime", &pTimestamp, nil, nil, kt, &e05pw)
+var s5TyO = f("id", &iInXU, nil, nil, ks, &e5TyO)
+var slvGM = f("arn", &i8ned, nil, nil, ks, &elvGM)
+var s8ZiU = f("name", &iyWQ8, nil, nil, ks, &e8ZiU)
+var spBcR = f("configuredAudienceModelArn", &iXDgj, nil, nil, ks, &epBcR)
+var s76ok = f("description", &itFqn, nil, nil, ks, &e76ok)
+var skC51 = s(&ikC51, &mkC51, nil, kL, &ekC51)
+var s23LE = f("member", &invFg, &mnvFg, nil, kT, &e23LE)
+var s9sJJ = s(&i9sJJ, &m9sJJ, nil, kT, &e9sJJ)
+var sihRa = f("id", &iInXU, nil, nil, ks, &eihRa)
+var sY7nB = f("arn", &iaXjp, nil, nil, ks, &eY7nB)
+var s6QOY = f("name", &iKtJd, nil, nil, ks, &e6QOY)
+var sYhki = f("description", &iqltP, nil, nil, ks, &eYhki)
+var sKvl8 = f("tableReference", &iYg6c, &mYg6c, nil, kU, &eKvl8)
+var seIc1 = f("tableType", &i3iYJ, &m3iYJ, nil, ke, &eeIc1)
+var spdSB = f("createTime", &pTimestamp, nil, nil, kt, &epdSB)
+var sJYoS = f("updateTime", &pTimestamp, nil, nil, kt, &eJYoS)
+var sxKE5 = f("analysisRuleTypes", &i5avQ, &m5avQ, nil, kL, &exKE5)
+var ss1Ci = f("analysisMethod", &iUO63, &mUO63, nil, ke, &es1Ci)
+var smIdi = f("allowedColumns", &iMkJ9, &mMkJ9, nil, kL, &emIdi)
+var sEmub = f("selectedAnalysisMethods", &icHwc, &mcHwc, nil, kL, &eEmub)
+var s7G0n = s(&i7G0n, &m7G0n, nil, kT, &e7G0n)
+var sQydk = f("configuredTableId", &iInXU, nil, nil, ks, &eQydk)
+var sbyGM = f("configuredTableArn", &iaXjp, nil, nil, ks, &ebyGM)
+var sCZlx = f("policy", &iGZxn, &mGZxn, nil, kU, &eCZlx)
+var sjIOE = f("type", &iZuZW, &mZuZW, nil, ke, &ejIOE)
+var s9GN5 = f("createTime", &pTimestamp, nil, nil, kt, &e9GN5)
+var s8bbe = f("updateTime", &pTimestamp, nil, nil, kt, &e8bbe)
+var sGZxn = s(&iGZxn, &mGZxn, nil, kU, &eGZxn)
+var sAkFi = f("v1", &irBjJ, &mrBjJ, nil, kU, &eAkFi)
+var srBjJ = s(&irBjJ, &mrBjJ, nil, kU, &erBjJ)
+var sKpnS = f("list", &iRmCJ, &mRmCJ, nil, kT, &eKpnS)
+var sLlbX = f("aggregation", &iCeoF, &mCeoF, nil, kT, &eLlbX)
+var siCCh = f("custom", &iimma, &mimma, nil, kT, &eiCCh)
+var sZuZW = s(&iZuZW, &mZuZW, nil, ke, &eZuZW)
+var saFa6 = f("AGGREGATION", &pUnit, nil, nil, kT, &eaFa6)
+var suXDE = f("LIST", &pUnit, nil, nil, kT, &euXDE)
+var scF9w = f("CUSTOM", &pUnit, nil, nil, kT, &ecF9w)
+var s5avQ = s(&i5avQ, &m5avQ, nil, kL, &e5avQ)
+var s2WjC = f("member", &iZuZW, &mZuZW, nil, ke, &e2WjC)
+var saXjp = s(&iaXjp, nil, nil, ks, &eaXjp)
+var sXxjo = s(&iXxjo, &mXxjo, nil, kT, &eXxjo)
+var slFHA = f("arn", &i7TR7, nil, nil, ks, &elFHA)
+var s8Tdo = f("id", &iInXU, nil, nil, ks, &e8Tdo)
+var szhTm = f("configuredTableId", &iInXU, nil, nil, ks, &ezhTm)
+var sd0iE = f("configuredTableArn", &iaXjp, nil, nil, ks, &ed0iE)
+var sXEzo = f("membershipId", &iInXU, nil, nil, ks, &eXEzo)
+var sdlh2 = f("membershipArn", &iC2eF, nil, nil, ks, &edlh2)
+var sZmZc = f("roleArn", &iRsV6, nil, nil, ks, &eZmZc)
+var sLNEv = f("name", &iQ3pb, nil, nil, ks, &eLNEv)
+var sBm8n = f("description", &iqltP, nil, nil, ks, &eBm8n)
+var sRTM9 = f("analysisRuleTypes", &i3zyp, &m3zyp, nil, kL, &eRTM9)
+var sxFgB = f("createTime", &pTimestamp, nil, nil, kt, &exFgB)
+var sWV5S = f("updateTime", &pTimestamp, nil, nil, kt, &eWV5S)
+var s7AWi = f("childResources", &iF9Ke, &mF9Ke, nil, kL, &e7AWi)
+var sKguQ = s(&iKguQ, &mKguQ, nil, kT, &eKguQ)
+var sPzqD = f("membershipIdentifier", &ihPr9, nil, nil, ks, &ePzqD)
+var sD7El = f("configuredTableAssociationId", &itXxi, nil, nil, ks, &eD7El)
+var sdao1 = f("configuredTableAssociationArn", &i7TR7, nil, nil, ks, &edao1)
+var sToQE = f("policy", &iFLoO, &mFLoO, nil, kU, &eToQE)
+var scQHO = f("type", &iHjwi, &mHjwi, nil, ke, &ecQHO)
+var sD7Ni = f("createTime", &pTimestamp, nil, nil, kt, &eD7Ni)
+var s8rVp = f("updateTime", &pTimestamp, nil, nil, kt, &e8rVp)
+var sH51Y = s(&iH51Y, &mH51Y, nil, kT, &eH51Y)
+var sRFd1 = f("allowedResultReceivers", &iUOLr, &mUOLr, nil, kL, &eRFd1)
+var sHtbp = f("allowedAdditionalAnalyses", &iXHDY, &mXHDY, nil, kL, &eHtbp)
+var spQ69 = s(&ipQ69, &mpQ69, nil, kT, &epQ69)
+var sTKkk = f("allowedResultReceivers", &iUOLr, &mUOLr, nil, kL, &eTKkk)
+var sQiiM = f("allowedAdditionalAnalyses", &iXHDY, &mXHDY, nil, kL, &eQiiM)
+var sLjUW = s(&iLjUW, &mLjUW, nil, kT, &eLjUW)
+var swWXQ = f("allowedResultReceivers", &iUOLr, &mUOLr, nil, kL, &ewWXQ)
+var s1GNL = f("allowedAdditionalAnalyses", &iXHDY, &mXHDY, nil, kL, &e1GNL)
+var sFLoO = s(&iFLoO, &mFLoO, nil, kU, &eFLoO)
+var sfQWh = f("v1", &i2SnN, &m2SnN, nil, kU, &efQWh)
+var s2SnN = s(&i2SnN, &m2SnN, nil, kU, &e2SnN)
+var srEbV = f("list", &iLjUW, &mLjUW, nil, kT, &erEbV)
+var s8VGU = f("aggregation", &iH51Y, &mH51Y, nil, kT, &e8VGU)
+var sI83o = f("custom", &ipQ69, &mpQ69, nil, kT, &eI83o)
+var sHjwi = s(&iHjwi, &mHjwi, nil, ke, &eHjwi)
+var sUC0N = f("AGGREGATION", &pUnit, nil, nil, kT, &eUC0N)
+var sure8 = f("LIST", &pUnit, nil, nil, kT, &eure8)
+var sRyJ1 = f("CUSTOM", &pUnit, nil, nil, kT, &eRyJ1)
+var s3zyp = s(&i3zyp, &m3zyp, nil, kL, &e3zyp)
+var smb0j = f("member", &iHjwi, &mHjwi, nil, ke, &emb0j)
+var s7TR7 = s(&i7TR7, nil, nil, ks, &e7TR7)
+var stXxi = s(&itXxi, nil, nil, ks, &etXxi)
+var sHLl4 = s(&iHLl4, &mHLl4, nil, kT, &eHLl4)
+var s0z0J = f("configuredTableAssociationId", &iInXU, nil, nil, ks, &e0z0J)
+var sjKqa = s(&ijKqa, &mjKqa, nil, kT, &ejKqa)
+var s9Ani = f("configuredTableId", &iInXU, nil, nil, ks, &e9Ani)
+var sAfHf = f("membershipId", &ihPr9, nil, nil, ks, &eAfHf)
+var sMD8K = f("membershipArn", &iC2eF, nil, nil, ks, &eMD8K)
+var sK2Ky = f("name", &iQ3pb, nil, nil, ks, &eK2Ky)
+var seahl = f("createTime", &pTimestamp, nil, nil, kt, &eeahl)
+var s0f7T = f("updateTime", &pTimestamp, nil, nil, kt, &e0f7T)
+var szfQd = f("id", &iInXU, nil, nil, ks, &ezfQd)
+var sJwo8 = f("arn", &i7TR7, nil, nil, ks, &eJwo8)
+var sCXSr = f("analysisRuleTypes", &i3zyp, &m3zyp, nil, kL, &eCXSr)
+var syKYs = s(&iyKYs, &myKYs, nil, kL, &eyKYs)
+var smfvK = f("member", &ijKqa, &mjKqa, nil, kT, &emfvK)
+var sqFaf = s(&iqFaf, nil, nil, ks, &eqFaf)
+var sBVEC = s(&iBVEC, &mBVEC, nil, kT, &eBVEC)
+var s02A5 = f("id", &iqFaf, nil, nil, ks, &e02A5)
+var sfAgB = f("arn", &iaXjp, nil, nil, ks, &efAgB)
+var suQUf = f("name", &iKtJd, nil, nil, ks, &euQUf)
+var sRgmJ = f("tableType", &i3iYJ, &m3iYJ, nil, ke, &eRgmJ)
+var sWvtv = f("createTime", &pTimestamp, nil, nil, kt, &eWvtv)
+var sSdRz = f("updateTime", &pTimestamp, nil, nil, kt, &eSdRz)
+var s23z1 = f("analysisRuleTypes", &i5avQ, &m5avQ, nil, kL, &e23z1)
+var sKhAh = f("analysisMethod", &iUO63, &mUO63, nil, ke, &eKhAh)
+var smPmZ = f("selectedAnalysisMethods", &icHwc, &mcHwc, nil, kL, &emPmZ)
+var sGb4M = s(&iGb4M, &mGb4M, nil, kL, &eGb4M)
+var sMXdo = f("member", &iBVEC, &mBVEC, nil, kT, &eMXdo)
+var srXRE = s(&irXRE, &mrXRE, &t107, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &pString, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &igfo9, nil, nil, ks, &erLQn)
+var sjEja = f("reason", &ic6YZ, nil, nil, ks, &ejEja)
+var sc6YZ = s(&ic6YZ, nil, nil, ks, &ec6YZ)
+var sczD5 = s(&iczD5, &mczD5, nil, kU, &eczD5)
+var sldSk = f("v1", &i6jTV, &m6jTV, nil, kU, &eldSk)
+var sRuT3 = s(&iRuT3, &mRuT3, nil, kT, &eRuT3)
+var sI5ah = f("aggregateColumns", &imQZI, &mmQZI, nil, kL, &eI5ah)
+var sDgvf = f("joinColumns", &iTZfH, &mTZfH, nil, kL, &eDgvf)
+var slKRA = f("joinRequired", &iz4ze, nil, nil, ks, &elKRA)
+var sd9Ng = f("allowedJoinOperators", &ioOp4, &moOp4, nil, kL, &ed9Ng)
+var s08Vi = f("dimensionColumns", &iTZfH, &mTZfH, nil, kL, &e08Vi)
+var szFj3 = f("scalarFunctions", &iEJNb, &mEJNb, nil, kL, &ezFj3)
+var sirZr = f("outputConstraints", &ikjN4, &mkjN4, nil, kL, &eirZr)
+var s5G78 = f("additionalAnalyses", &iO7KN, &mO7KN, nil, ke, &e5G78)
+var sPBsx = f("allowedResultReceivers", &iUOLr, &mUOLr, nil, kL, &ePBsx)
+var s9tP7 = f("allowedAdditionalAnalyses", &iXHDY, &mXHDY, nil, kL, &e9tP7)
+var sJcRT = s(&iJcRT, &mJcRT, nil, kT, &eJcRT)
+var sKeIf = f("allowedAnalyses", &i1D0C, &m1D0C, nil, kL, &eKeIf)
+var sUb57 = f("allowedAnalysisProviders", &i5Wh5, &m5Wh5, nil, kL, &eUb57)
+var sumXF = f("additionalAnalyses", &iO7KN, &mO7KN, nil, ke, &eumXF)
+var sa0Mq = f("disallowedOutputColumns", &iTZfH, &mTZfH, nil, kL, &ea0Mq)
+var s2TGu = f("differentialPrivacy", &ivmXR, &mvmXR, nil, kT, &e2TGu)
+var sp3RQ = f("aggregationThresholds", &i0WPb, &m0WPb, nil, kL, &ep3RQ)
+var sTtRT = f("comparisonControls", &iucTt, &mucTt, nil, kT, &eTtRT)
+var sdiLq = f("allowedResultReceivers", &iUOLr, &mUOLr, nil, kL, &ediLq)
+var spXLM = f("allowedAdditionalAnalyses", &iXHDY, &mXHDY, nil, kL, &epXLM)
+var sXrrU = s(&iXrrU, &mXrrU, nil, kT, &eXrrU)
+var szdNF = f("joinColumns", &iTZfH, &mTZfH, nil, kL, &ezdNF)
+var sdFlO = f("allowedJoinOperators", &ioOp4, &moOp4, nil, kL, &edFlO)
+var s2KtP = f("listColumns", &iTZfH, &mTZfH, nil, kL, &e2KtP)
+var siPBe = f("additionalAnalyses", &iO7KN, &mO7KN, nil, ke, &eiPBe)
+var szCSg = f("allowedResultReceivers", &iUOLr, &mUOLr, nil, kL, &ezCSg)
+var s1bD1 = f("allowedAdditionalAnalyses", &iXHDY, &mXHDY, nil, kL, &e1bD1)
+var s6jTV = s(&i6jTV, &m6jTV, nil, kU, &e6jTV)
+var s7q5z = f("list", &iXrrU, &mXrrU, nil, kT, &e7q5z)
+var sab5o = f("aggregation", &iRuT3, &mRuT3, nil, kT, &eab5o)
+var sFxQS = f("custom", &iJcRT, &mJcRT, nil, kT, &eFxQS)
+var sqZj4 = s(&iqZj4, &mqZj4, nil, kL, &eqZj4)
+var sWT5g = f("member", &iJJuM, &mJJuM, nil, ke, &eWT5g)
+var sJJuM = s(&iJJuM, &mJJuM, nil, ke, &eJJuM)
+var sOG90 = f("CAN_RECEIVE_MODEL_OUTPUT", &pUnit, nil, nil, kT, &eOG90)
+var sq41g = f("CAN_RECEIVE_INFERENCE_OUTPUT", &pUnit, nil, nil, kT, &eq41g)
+var s12iO = s(&i12iO, &m12iO, nil, kU, &e12iO)
+var sc8kf = f("deltaSharing", &isMHM, &msMHM, nil, kT, &ec8kf)
+var ssMHM = s(&isMHM, &msMHM, nil, kT, &esMHM)
+var sevrg = f("deltaShareEndpoint", &ism3e, nil, nil, ks, &eevrg)
+var svNVO = f("shareName", &iJODy, nil, nil, ks, &evNVO)
+var ssm3e = s(&ism3e, nil, nil, ks, &esm3e)
+var sJODy = s(&iJODy, nil, nil, ks, &eJODy)
+var scIWl = s(&icIWl, &mcIWl, nil, kT, &ecIWl)
+var sfApT = f("schemaName", &iJODy, nil, nil, ks, &efApT)
+var srPUQ = f("tableName", &iJODy, nil, nil, ks, &erPUQ)
+var s5Fe6 = f("workspaceUrl", &ix5WV, nil, nil, ks, &e5Fe6)
+var sPCDX = f("connectionType", &i12iO, &m12iO, nil, kU, &ePCDX)
+var sx5WV = s(&ix5WV, nil, nil, ks, &ex5WV)
+var sm1u4 = s(&im1u4, &mm1u4, nil, kT, &em1u4)
+var svF4c = f("allowCleartext", &pBoolean, nil, nil, kz, &evF4c)
+var s4j6p = f("allowDuplicates", &pBoolean, nil, nil, kz, &e4j6p)
+var scMkz = f("allowJoinsOnColumnsWithDifferentNames", &pBoolean, nil, nil, kz, &ecMkz)
+var sTCGF = f("preserveNulls", &pBoolean, nil, nil, kz, &eTCGF)
+var sCWpp = s(&iCWpp, &mCWpp, nil, kL, &eCWpp)
+var sIFg8 = f("member", &iVVSK, &mVVSK, nil, kT, &eIFg8)
+var smKWm = s(&imKWm, nil, nil, ks, &emKWm)
+var s6SCy = s(&i6SCy, &m6SCy, nil, ke, &e6SCy)
+var shEV0 = f("AVG", &pUnit, nil, nil, kT, &ehEV0)
+var sAjm7 = f("COUNT", &pUnit, nil, nil, kT, &eAjm7)
+var spgqy = f("COUNT_DISTINCT", &pUnit, nil, nil, kT, &epgqy)
+var sJ0ON = f("SUM", &pUnit, nil, nil, kT, &eJ0ON)
+var sxuHq = f("STDDEV", &pUnit, nil, nil, kT, &exuHq)
+var sAdh0 = s(&iAdh0, &mAdh0, nil, kT, &eAdh0)
+var sBwHv = f("name", &iNqph, nil, nil, ks, &eBwHv)
+var sfKYf = s(&ifKYf, &mfKYf, nil, kL, &efKYf)
+var sA0NV = f("member", &iAdh0, &mAdh0, nil, kT, &eA0NV)
+var svmXR = s(&ivmXR, &mvmXR, nil, kT, &evmXR)
+var sazMR = f("columns", &ifKYf, &mfKYf, nil, kL, &eazMR)
+var slV5q = s(&ilV5q, &mlV5q, nil, kT, &elV5q)
+var s2m2E = f("sensitivityParameters", &iTVbf, &mTVbf, nil, kL, &e2m2E)
+var sFJrg = s(&iFJrg, &mFJrg, nil, kT, &eFJrg)
+var soX7W = f("type", &i6SCy, &m6SCy, nil, ke, &eoX7W)
+var sN4Df = f("maxCount", &pInteger, nil, nil, ki, &eN4Df)
+var sYjQW = s(&iYjQW, &mYjQW, nil, kL, &eYjQW)
+var s7Py1 = f("member", &iFJrg, &mFJrg, nil, kT, &e7Py1)
+var sOfLR = s(&iOfLR, &mOfLR, nil, kT, &eOfLR)
+var sqYxT = f("epsilon", &iS2Zc, nil, nil, ki, &eqYxT)
+var syXxu = f("usersNoisePerQuery", &iunL2, nil, nil, ki, &eyXxu)
+var s8AdF = s(&i8AdF, &m8AdF, nil, kT, &e8AdF)
+var sGurK = f("aggregations", &iOcwK, &mOcwK, nil, kL, &eGurK)
+var sgFzJ = f("epsilon", &iS2Zc, nil, nil, ki, &egFzJ)
+var svwKp = s(&ivwKp, &mvwKp, nil, kT, &evwKp)
+var sNf3W = f("type", &i6SCy, &m6SCy, nil, ke, &eNf3W)
+var sDUPB = f("maxCount", &pInteger, nil, nil, ki, &eDUPB)
+var srI3d = f("remainingCount", &pInteger, nil, nil, ki, &erI3d)
+var sOcwK = s(&iOcwK, &mOcwK, nil, kL, &eOcwK)
+var sDDzg = f("member", &ivwKp, &mvwKp, nil, kT, &eDDzg)
+var sFfcY = s(&iFfcY, &mFfcY, nil, kT, &eFfcY)
+var sRPMT = f("aggregations", &iYjQW, &mYjQW, nil, kL, &eRPMT)
+var sRCJL = s(&iRCJL, &mRCJL, nil, kT, &eRCJL)
+var sNriD = f("aggregationType", &i6SCy, &m6SCy, nil, ke, &eNriD)
+var sj1EL = f("aggregationExpression", &imKWm, nil, nil, ks, &ej1EL)
+var ssyrn = f("userContributionLimit", &pInteger, nil, nil, ki, &esyrn)
+var snujG = f("minColumnValue", &pFloat, nil, nil, kf, &enujG)
+var sh2Wq = f("maxColumnValue", &pFloat, nil, nil, kf, &eh2Wq)
+var sTVbf = s(&iTVbf, &mTVbf, nil, kL, &eTVbf)
+var sSpbn = f("member", &iRCJL, &mRCJL, nil, kT, &eSpbn)
+var sP6Ay = s(&iP6Ay, &mP6Ay, nil, kT, &eP6Ay)
+var sV9Te = f("epsilon", &iS2Zc, nil, nil, ki, &eV9Te)
+var sBhC3 = f("usersNoisePerQuery", &iunL2, nil, nil, ki, &eBhC3)
+var soMxq = s(&ioMxq, &moMxq, nil, kT, &eoMxq)
+var sAFcA = f("epsilon", &iS2Zc, nil, nil, ki, &eAFcA)
+var smqhT = f("usersNoisePerQuery", &iunL2, nil, nil, ki, &emqhT)
+var ssgOX = s(&isgOX, &msgOX, nil, kT, &esgOX)
+var sODSH = f("epsilon", &iS2Zc, nil, nil, ki, &eODSH)
+var sIdT9 = f("usersNoisePerQuery", &iunL2, nil, nil, ki, &eIdT9)
+var sQwCt = s(&iQwCt, &mQwCt, nil, kT, &eQwCt)
+var sW7Uw = f("receiverAccountIds", &ixJU6, &mxJU6, nil, kL, &eW7Uw)
+var sKtJd = s(&iKtJd, nil, nil, ks, &eKtJd)
+var sS2Zc = s(&iS2Zc, nil, nil, ki, &eS2Zc)
+var s37VH = s(&i37VH, &m37VH, nil, kT, &e37VH)
+var slIp6 = f("type", &iMpgo, &mMpgo, nil, ke, &elIp6)
+var sMpgo = s(&iMpgo, &mMpgo, nil, ke, &eMpgo)
+var sDJKa = f("DETAILED", &pUnit, nil, nil, kT, &eDJKa)
+var s7LWJ = s(&i7LWJ, nil, nil, ks, &e7LWJ)
+var sVdFm = s(&iVdFm, nil, nil, ks, &eVdFm)
+var sRCdg = s(&iRCdg, nil, nil, ks, &eRCdg)
+var sycPT = s(&iycPT, nil, nil, ks, &eycPT)
+var sV944 = s(&iV944, &mV944, nil, kT, &eV944)
+var smqEP = f("region", &iwVid, &mwVid, nil, ke, &emqEP)
+var sMw7O = f("tableName", &iycPT, nil, nil, ks, &eMw7O)
+var sKceu = f("databaseName", &iRCdg, nil, nil, ks, &eKceu)
+var syZXm = s(&iyZXm, &myZXm, nil, kT, &eyZXm)
+var s99a6 = f("sha256", &pString, nil, nil, ks, &e99a6)
+var st9gk = s(&it9gk, &mt9gk, nil, kL, &et9gk)
+var sF1IY = f("member", &iyZXm, &myZXm, nil, kT, &eF1IY)
+var sEd5g = s(&iEd5g, &mEd5g, nil, kT, &eEd5g)
+var sy0lX = f("allowUseAsDimensionColumn", &pBoolean, nil, nil, kz, &ey0lX)
+var ssmLR = s(&ismLR, &msmLR, nil, kT, &esmLR)
+var sVLML = f("id", &iInXU, nil, nil, ks, &eVLML)
+var sQr12 = f("arn", &iZ7k1, nil, nil, ks, &eQr12)
+var sMuK1 = f("inputReferenceConfig", &iK0ue, &mK0ue, nil, kT, &eMuK1)
+var s1hmG = f("membershipId", &iInXU, nil, nil, ks, &e1hmG)
+var sZsml = f("membershipArn", &iC2eF, nil, nil, ks, &eZsml)
+var sAqeQ = f("collaborationId", &iInXU, nil, nil, ks, &eAqeQ)
+var spR0a = f("collaborationArn", &ipbbo, nil, nil, ks, &epR0a)
+var swQ8p = f("description", &itFqn, nil, nil, ks, &ewQ8p)
+var s61jt = f("name", &iQAIv, nil, nil, ks, &e61jt)
+var sDIAK = f("createTime", &pTimestamp, nil, nil, kt, &eDIAK)
+var sgrXA = f("updateTime", &pTimestamp, nil, nil, kt, &egrXA)
+var sus4O = f("inputReferenceProperties", &iIhfc, &mIhfc, nil, kT, &eus4O)
+var sxiz5 = f("kmsKeyArn", &icgMA, nil, nil, ks, &exiz5)
+var sn2fS = f("childResources", &iF9Ke, &mF9Ke, nil, kL, &en2fS)
+var sZ7k1 = s(&iZ7k1, nil, nil, ks, &eZ7k1)
+var spF0X = s(&ipF0X, nil, nil, ks, &epF0X)
+var sK0ue = s(&iK0ue, &mK0ue, nil, kT, &eK0ue)
+var sIbKm = f("inputReferenceArn", &ipF0X, nil, nil, ks, &eIbKm)
+var sPYGB = f("manageResourcePolicies", &pBoolean, nil, nil, kz, &ePYGB)
+var sIhfc = s(&iIhfc, &mIhfc, nil, kT, &eIhfc)
+var sDju9 = f("idMappingTableInputSource", &ime0Z, &mme0Z, nil, kL, &eDju9)
+var stoR9 = s(&itoR9, &mtoR9, nil, kT, &etoR9)
+var sM2Ct = f("idNamespaceAssociationId", &pString, nil, nil, ks, &eM2Ct)
+var sJREX = f("type", &iR4OP, &mR4OP, nil, ke, &eJREX)
+var sme0Z = s(&ime0Z, &mme0Z, nil, kL, &eme0Z)
+var sHpBU = f("member", &itoR9, &mtoR9, nil, kT, &eHpBU)
+var s78ku = s(&i78ku, &m78ku, nil, kT, &e78ku)
+var sMCtw = f("idMappingTableInputSource", &ime0Z, &mme0Z, nil, kL, &eMCtw)
+var sckKK = f("idMappingTableId", &iInXU, nil, nil, ks, &eckKK)
+var shHOL = s(&ihHOL, &mhHOL, nil, kT, &ehHOL)
+var s1am1 = f("collaborationArn", &ipbbo, nil, nil, ks, &e1am1)
+var s3JOy = f("collaborationId", &iInXU, nil, nil, ks, &e3JOy)
+var sZMkd = f("membershipId", &ihPr9, nil, nil, ks, &eZMkd)
+var s9T9n = f("membershipArn", &iC2eF, nil, nil, ks, &e9T9n)
+var s2Qkp = f("createTime", &pTimestamp, nil, nil, kt, &e2Qkp)
+var sQo6f = f("updateTime", &pTimestamp, nil, nil, kt, &eQo6f)
+var sm067 = f("id", &iInXU, nil, nil, ks, &em067)
+var swDLE = f("arn", &iZ7k1, nil, nil, ks, &ewDLE)
+var sqlvy = f("description", &itFqn, nil, nil, ks, &eqlvy)
+var sowgj = f("inputReferenceConfig", &iK0ue, &mK0ue, nil, kT, &eowgj)
+var sgGjq = f("name", &iQAIv, nil, nil, ks, &egGjq)
+var sZsAf = s(&iZsAf, &mZsAf, nil, kL, &eZsAf)
+var sOk25 = f("member", &ihHOL, &mhHOL, nil, kT, &eOk25)
+var s9iv0 = s(&i9iv0, &m9iv0, nil, kL, &e9iv0)
+var sfiUn = f("member", &pDocument, nil, nil, kd, &efiUn)
+var sgrpB = s(&igrpB, &mgrpB, nil, kT, &egrpB)
+var s64AK = f("id", &iYiYf, nil, nil, ks, &e64AK)
+var sCdjR = f("arn", &iVe7r, nil, nil, ks, &eCdjR)
+var ssjpG = f("membershipId", &iInXU, nil, nil, ks, &esjpG)
+var sWXC6 = f("membershipArn", &iC2eF, nil, nil, ks, &eWXC6)
+var sgsGD = f("collaborationId", &iInXU, nil, nil, ks, &egsGD)
+var s30JZ = f("collaborationArn", &ipbbo, nil, nil, ks, &e30JZ)
+var sTf8K = f("name", &iVdFm, nil, nil, ks, &eTf8K)
+var sVOgg = f("description", &itFqn, nil, nil, ks, &eVOgg)
+var s0Em2 = f("createTime", &pTimestamp, nil, nil, kt, &e0Em2)
+var s1DZ3 = f("updateTime", &pTimestamp, nil, nil, kt, &e1DZ3)
+var sltBt = f("inputReferenceConfig", &icQrr, &mcQrr, nil, kT, &eltBt)
+var slzAq = f("inputReferenceProperties", &iZ120, &mZ120, nil, kT, &elzAq)
+var sSc45 = f("idMappingConfig", &iEd5g, &mEd5g, nil, kT, &eSc45)
+var sVe7r = s(&iVe7r, nil, nil, ks, &eVe7r)
+var sYiYf = s(&iYiYf, nil, nil, ks, &eYiYf)
+var sLAZk = s(&iLAZk, nil, nil, ks, &eLAZk)
+var scQrr = s(&icQrr, &mcQrr, nil, kT, &ecQrr)
+var skNvk = f("inputReferenceArn", &iLAZk, nil, nil, ks, &ekNvk)
+var sqAdt = f("manageResourcePolicies", &pBoolean, nil, nil, kz, &eqAdt)
+var sZ120 = s(&iZ120, &mZ120, nil, kT, &eZ120)
+var sBv8M = f("idNamespaceType", &iR4OP, &mR4OP, nil, ke, &eBv8M)
+var sTNBk = f("idMappingWorkflowsSupported", &i9iv0, &m9iv0, nil, kL, &eTNBk)
+var sf8b5 = s(&if8b5, &mf8b5, nil, kT, &ef8b5)
+var sAd2Y = f("idNamespaceType", &iR4OP, &mR4OP, nil, ke, &eAd2Y)
+var sue6p = s(&iue6p, &mue6p, nil, kT, &eue6p)
+var sPU8j = f("membershipId", &ihPr9, nil, nil, ks, &ePU8j)
+var sdzXX = f("membershipArn", &iC2eF, nil, nil, ks, &edzXX)
+var s5STI = f("collaborationArn", &ipbbo, nil, nil, ks, &e5STI)
+var skxWu = f("collaborationId", &iInXU, nil, nil, ks, &ekxWu)
+var sN0Cj = f("createTime", &pTimestamp, nil, nil, kt, &eN0Cj)
+var sdbc4 = f("updateTime", &pTimestamp, nil, nil, kt, &edbc4)
+var seYw1 = f("id", &iInXU, nil, nil, ks, &eeYw1)
+var sadvf = f("arn", &iVe7r, nil, nil, ks, &eadvf)
+var smJFz = f("inputReferenceConfig", &icQrr, &mcQrr, nil, kT, &emJFz)
+var sJGQl = f("name", &iVdFm, nil, nil, ks, &eJGQl)
+var sfwre = f("description", &itFqn, nil, nil, ks, &efwre)
+var sI9hO = f("inputReferenceProperties", &if8b5, &mf8b5, nil, kT, &eI9hO)
+var s7dSG = s(&i7dSG, &m7dSG, nil, kL, &e7dSG)
+var sSMBe = f("member", &iue6p, &mue6p, nil, kT, &eSMBe)
+var sR4OP = s(&iR4OP, &mR4OP, nil, ke, &eR4OP)
+var sxrLr = f("SOURCE", &pUnit, nil, nil, kT, &exrLr)
+var s9Crq = f("TARGET", &pUnit, nil, nil, kT, &e9Crq)
+var sY4Gz = s(&iY4Gz, &mY4Gz, nil, kT, &eY4Gz)
+var sVgIn = f("value", &iO7KN, &mO7KN, nil, ke, &eVgIn)
+var s1KyS = f("sources", &iK3lk, &mK3lk, nil, kL, &e1KyS)
+var srNHM = s(&irNHM, &mrNHM, nil, kT, &erNHM)
+var saLQp = f("name", &iKtJd, nil, nil, ks, &eaLQp)
+var s7osw = f("id", &iInXU, nil, nil, ks, &e7osw)
+var sXiOl = f("type", &iysk3, &mysk3, nil, ke, &eXiOl)
+var sv5Ml = f("value", &iO7KN, &mO7KN, nil, ke, &ev5Ml)
+var spOKp = f("sourceAccountId", &iB6R6, nil, nil, ks, &epOKp)
+var sK3lk = s(&iK3lk, &mK3lk, nil, kL, &eK3lk)
+var sYtt7 = f("member", &irNHM, &mrNHM, nil, kT, &eYtt7)
+var sgVSA = s(&igVSA, &mgVSA, nil, kT, &egVSA)
+var sNh7v = f("value", &iXHDY, &mXHDY, nil, kL, &eNh7v)
+var sEPc7 = f("sources", &iTEeo, &mTEeo, nil, kL, &eEPc7)
+var sl5hF = s(&il5hF, &ml5hF, nil, kT, &el5hF)
+var spOBE = f("name", &iKtJd, nil, nil, ks, &epOBE)
+var smCbv = f("id", &iInXU, nil, nil, ks, &emCbv)
+var sDChf = f("type", &iysk3, &mysk3, nil, ke, &eDChf)
+var s3dzy = f("value", &iXHDY, &mXHDY, nil, kL, &e3dzy)
+var sNvp9 = f("sourceAccountId", &iB6R6, nil, nil, ks, &eNvp9)
+var sTEeo = s(&iTEeo, &mTEeo, nil, kL, &eTEeo)
+var sXxHH = f("member", &il5hF, &ml5hF, nil, kT, &eXxHH)
+var sjdTI = s(&ijdTI, &mjdTI, nil, kT, &ejdTI)
+var sc4xZ = f("value", &ie5n1, &me5n1, nil, kL, &ec4xZ)
+var sGUXu = f("sources", &imlwu, &mmlwu, nil, kL, &eGUXu)
+var ssHap = s(&isHap, &msHap, nil, kT, &esHap)
+var s8rfZ = f("name", &iKtJd, nil, nil, ks, &e8rfZ)
+var syviw = f("id", &iInXU, nil, nil, ks, &eyviw)
+var se7RB = f("type", &iysk3, &mysk3, nil, ke, &ee7RB)
+var ssUCH = f("value", &ie5n1, &me5n1, nil, kL, &esUCH)
+var sjgsS = f("sourceAccountId", &iB6R6, nil, nil, ks, &ejgsS)
+var smlwu = s(&imlwu, &mmlwu, nil, kL, &emlwu)
+var sT54p = f("member", &isHap, &msHap, nil, kT, &eT54p)
+var sogJh = s(&iogJh, &mogJh, nil, kT, &eogJh)
+var s7u5U = f("value", &iQL0P, &mQL0P, nil, kL, &e7u5U)
+var sE5yf = f("columnLineage", &iqvjO, &mqvjO, nil, kL, &eE5yf)
+var shILu = s(&ihILu, &mhILu, nil, kT, &ehILu)
+var soEKt = f("id", &iInXU, nil, nil, ks, &eoEKt)
+var sUt3Y = f("arn", &iYn6z, nil, nil, ks, &eUt3Y)
+var sfkS5 = f("name", &iKtJd, nil, nil, ks, &efkS5)
+var sOJok = f("description", &itFqn, nil, nil, ks, &eOJok)
+var sXrNO = f("membershipArn", &iC2eF, nil, nil, ks, &eXrNO)
+var sfCon = f("membershipId", &iInXU, nil, nil, ks, &efCon)
+var saYI4 = f("collaborationArn", &ipbbo, nil, nil, ks, &eaYI4)
+var s9v0x = f("collaborationId", &iInXU, nil, nil, ks, &e9v0x)
+var s3wKR = f("childResources", &iF9Ke, &mF9Ke, nil, kL, &e3wKR)
+var sAOZl = f("createTime", &pTimestamp, nil, nil, kt, &eAOZl)
+var sCT7V = f("updateTime", &pTimestamp, nil, nil, kt, &eCT7V)
+var sgPkC = f("status", &iUh4u, &mUh4u, nil, ke, &egPkC)
+var sVSHH = f("statusReason", &pString, nil, nil, ks, &eVSHH)
+var ssvwQ = f("kmsKeyArn", &icgMA, nil, nil, ks, &esvwQ)
+var spzWU = f("populationAnalysisConfiguration", &iJJZk, &mJJZk, nil, kU, &epzWU)
+var syQgg = f("retentionInDays", &pInteger, nil, nil, ki, &eyQgg)
+var s6m4j = f("tableDependencies", &iCWpp, &mCWpp, nil, kL, &e6m4j)
+var s69Bm = f("intermediateTableVersion", &iyt70, &myt70, nil, kT, &e69Bm)
+var sJpAW = f("analysisRuleTypes", &ieJzU, &meJzU, nil, kL, &eJpAW)
+var sy0wb = f("schema", &ik1ml, &mk1ml, nil, kT, &ey0wb)
+var syt70 = s(&iyt70, &myt70, nil, kT, &eyt70)
+var syOvz = f("versionId", &iInXU, nil, nil, ks, &eyOvz)
+var sLram = f("analysisId", &i4IxV, nil, nil, ks, &eLram)
+var saXZz = f("analysisType", &iWqM6, &mWqM6, nil, ke, &eaXZz)
+var sav1A = f("kmsKeyArn", &icgMA, nil, nil, ks, &eav1A)
+var sowYW = f("parameters", &iiH6J, &miH6J, &t106, kM, &eowYW)
+var scTBS = f("inheritedConstraints", &iVHSl, &mVHSl, nil, kT, &ecTBS)
+var siJ1K = f("expirationTime", &pTimestamp, nil, nil, kt, &eiJ1K)
+var sKRv6 = s(&iKRv6, &mKRv6, nil, kT, &eKRv6)
+var sLqJQ = f("intermediateTableIdentifier", &iInXU, nil, nil, ks, &eLqJQ)
+var scuzZ = f("intermediateTableArn", &iYn6z, nil, nil, ks, &ecuzZ)
+var s2Tp8 = f("analysisRulePolicy", &i12Fp, &m12Fp, nil, kU, &e2Tp8)
+var snlTc = f("analysisRuleType", &iizfV, &mizfV, nil, ke, &enlTc)
+var sLeGq = f("createTime", &pTimestamp, nil, nil, kt, &eLeGq)
+var sMv93 = f("updateTime", &pTimestamp, nil, nil, kt, &eMv93)
+var sGDbJ = s(&iGDbJ, &mGDbJ, nil, kT, &eGDbJ)
+var srn37 = f("allowedAnalyses", &i1D0C, &m1D0C, nil, kL, &ern37)
+var sd4z6 = f("additionalAnalyses", &iO7KN, &mO7KN, nil, ke, &ed4z6)
+var skGFb = f("allowedAdditionalAnalyses", &iXHDY, &mXHDY, nil, kL, &ekGFb)
+var sN4oV = f("allowedAnalysisProviders", &i5Wh5, &m5Wh5, nil, kL, &eN4oV)
+var sayCo = f("allowedResultReceivers", &iUOLr, &mUOLr, nil, kL, &eayCo)
+var sClPQ = f("differentialPrivacy", &ivmXR, &mvmXR, nil, kT, &eClPQ)
+var seXGa = f("disallowedOutputColumns", &iTZfH, &mTZfH, nil, kL, &eeXGa)
+var s8Vlj = f("aggregationThresholds", &i0WPb, &m0WPb, nil, kL, &e8Vlj)
+var sNFvE = f("comparisonControls", &iucTt, &mucTt, nil, kT, &eNFvE)
+var s12Fp = s(&i12Fp, &m12Fp, nil, kU, &e12Fp)
+var sX6vx = f("v1", &igRzX, &mgRzX, nil, kU, &eX6vx)
+var sgRzX = s(&igRzX, &mgRzX, nil, kU, &egRzX)
+var smDwQ = f("custom", &iGDbJ, &mGDbJ, nil, kT, &emDwQ)
+var sizfV = s(&iizfV, &mizfV, nil, ke, &eizfV)
+var ss1LJ = f("CUSTOM", &pUnit, nil, nil, kT, &es1LJ)
+var seJzU = s(&ieJzU, &meJzU, nil, kL, &eeJzU)
+var sId4d = f("member", &iizfV, &mizfV, nil, ke, &eId4d)
+var sYn6z = s(&iYn6z, nil, nil, ks, &eYn6z)
+var sltdo = s(&iltdo, &mltdo, nil, kT, &eltdo)
+var smFWD = f("name", &iNqph, nil, nil, ks, &emFWD)
+var sOPCF = f("type", &ie5tt, nil, nil, ks, &eOPCF)
+var sZDAZ = s(&iZDAZ, &mZDAZ, nil, kL, &eZDAZ)
+var sEs1j = f("member", &iltdo, &mltdo, nil, kT, &eEs1j)
+var se5tt = s(&ie5tt, nil, nil, ks, &ee5tt)
+var sEoob = s(&iEoob, &mEoob, nil, kU, &eEoob)
+var sjkPr = f("queryComputeConfiguration", &iT8Fv, &mT8Fv, nil, kT, &ejkPr)
+var sxjGK = f("jobComputeConfiguration", &imrqG, &mmrqG, nil, kU, &exjGK)
+var sVVSK = s(&iVVSK, &mVVSK, nil, kT, &eVVSK)
+var sgipu = f("id", &iInXU, nil, nil, ks, &egipu)
+var sa1dV = f("name", &iKtJd, nil, nil, ks, &ea1dV)
+var sytTI = f("type", &iysk3, &mysk3, nil, ke, &eytTI)
+var sRL2X = f("parentType", &iLXUA, &mLXUA, nil, ke, &eRL2X)
+var s3pIj = f("creatorAccountId", &iB6R6, nil, nil, ks, &e3pIj)
+var sOj9Q = s(&iOj9Q, nil, nil, ks, &eOj9Q)
+var sVHSl = s(&iVHSl, &mVHSl, nil, kT, &eVHSl)
+var sj7KG = f("additionalAnalyses", &iY4Gz, &mY4Gz, nil, kT, &ej7KG)
+var sgFej = f("allowedAdditionalAnalyses", &igVSA, &mgVSA, nil, kT, &egFej)
+var sBhha = f("allowedResultReceivers", &ijdTI, &mjdTI, nil, kT, &eBhha)
+var sXzcP = f("disallowedOutputColumns", &iogJh, &mogJh, nil, kT, &eXzcP)
+var srr5s = s(&irr5s, &mrr5s, nil, kT, &err5s)
+var sbY3w = f("id", &iInXU, nil, nil, ks, &ebY3w)
+var sBKRy = f("arn", &iYn6z, nil, nil, ks, &eBKRy)
+var sPmOR = f("name", &iKtJd, nil, nil, ks, &ePmOR)
+var sk1ml = s(&ik1ml, &mk1ml, nil, kT, &ek1ml)
+var sfno9 = f("columns", &idqvG, &mdqvG, nil, kL, &efno9)
+var stg2y = s(&itg2y, &mtg2y, nil, kT, &etg2y)
+var sQyPx = f("intermediateTableId", &iInXU, nil, nil, ks, &eQyPx)
+var sUh4u = s(&iUh4u, &mUh4u, nil, ke, &eUh4u)
+var sbE7T = f("CREATED", &pUnit, nil, nil, kT, &ebE7T)
+var sIiNy = f("POPULATE_STARTED", &pUnit, nil, nil, kT, &eIiNy)
+var sBZLh = f("POPULATE_SUCCESS", &pUnit, nil, nil, kT, &eBZLh)
+var s3J6Y = f("POPULATE_FAILED", &pUnit, nil, nil, kT, &e3J6Y)
+var sZHrb = f("DISALLOWED_BY_DATA_PROVIDER", &pUnit, nil, nil, kT, &eZHrb)
+var st8wG = f("BASE_TABLE_REMOVED", &pUnit, nil, nil, kT, &et8wG)
+var sPVIb = f("RETENTION_PERIOD_EXPIRED", &pUnit, nil, nil, kT, &ePVIb)
+var sN5u7 = s(&iN5u7, &mN5u7, nil, kT, &eN5u7)
+var s5Rv4 = f("id", &iInXU, nil, nil, ks, &e5Rv4)
+var s1kur = f("arn", &iYn6z, nil, nil, ks, &e1kur)
+var sZxvm = f("name", &iKtJd, nil, nil, ks, &eZxvm)
+var s8k93 = f("description", &itFqn, nil, nil, ks, &e8k93)
+var sJDfb = f("membershipArn", &iC2eF, nil, nil, ks, &eJDfb)
+var sKBhi = f("membershipId", &iInXU, nil, nil, ks, &eKBhi)
+var sz9WS = f("collaborationArn", &ipbbo, nil, nil, ks, &ez9WS)
+var sJ5Mq = f("collaborationId", &iInXU, nil, nil, ks, &eJ5Mq)
+var s7pTS = f("createTime", &pTimestamp, nil, nil, kt, &e7pTS)
+var sNE6U = f("updateTime", &pTimestamp, nil, nil, kt, &eNE6U)
+var sgpMY = f("status", &iUh4u, &mUh4u, nil, ke, &egpMY)
+var soEk3 = f("retentionInDays", &pInteger, nil, nil, ki, &eoEk3)
+var s7tKZ = f("analysisRuleTypes", &ieJzU, &meJzU, nil, kL, &e7tKZ)
+var sIwp7 = s(&iIwp7, &mIwp7, nil, kL, &eIwp7)
+var sRwCd = f("member", &iN5u7, &mN5u7, nil, kT, &eRwCd)
+var snq0a = s(&inq0a, &mnq0a, nil, ke, &enq0a)
+var sqQkP = f("POPULATE_STARTED", &pUnit, nil, nil, kT, &eqQkP)
+var sdw49 = f("POPULATE_SUCCESS", &pUnit, nil, nil, kT, &edw49)
+var sSCvk = f("POPULATE_FAILED", &pUnit, nil, nil, kT, &eSCvk)
+var sdLDW = f("RETENTION_PERIOD_EXPIRED", &pUnit, nil, nil, kT, &edLDW)
+var sovpc = s(&iovpc, &movpc, nil, kT, &eovpc)
+var s7Bjw = f("versionId", &iInXU, nil, nil, ks, &e7Bjw)
+var sR4kX = f("tableId", &iOj9Q, nil, nil, ks, &eR4kX)
+var sKTAi = f("createTime", &pTimestamp, nil, nil, kt, &eKTAi)
+var shXUj = f("analysisId", &i4IxV, nil, nil, ks, &ehXUj)
+var szWEw = f("status", &inq0a, &mnq0a, nil, ke, &ezWEw)
+var siJJl = f("analysisType", &iWqM6, &mWqM6, nil, ke, &eiJJl)
+var s2SQ4 = f("kmsKeyArn", &icgMA, nil, nil, ks, &e2SQ4)
+var sf3cK = f("expirationTime", &pTimestamp, nil, nil, kt, &ef3cK)
+var sG1pR = s(&iG1pR, &mG1pR, nil, kL, &eG1pR)
+var shfZS = f("member", &iovpc, &movpc, nil, kT, &ehfZS)
+var sw1MU = s(&iw1MU, &mw1MU, &t108, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sz15N = s(&iz15N, &mz15N, nil, kT, &ez15N)
+var s57qb = f("isResponsible", &pBoolean, nil, nil, kz, &e57qb)
+var spbwe = s(&ipbwe, &mpbwe, &t105, kM, &epbwe)
+var skKqb = f("key", &inpHI, nil, nil, ks, &ekKqb)
+var snzcQ = f("value", &iogSm, nil, nil, ks, &enzcQ)
+var snpHI = s(&inpHI, nil, nil, ks, &enpHI)
+var sogSm = s(&iogSm, nil, nil, ks, &eogSm)
+var s1YPv = s(&i1YPv, &m1YPv, nil, ke, &e1YPv)
+var sGRbT = f("BATCH", &pUnit, nil, nil, kT, &eGRbT)
+var sID9S = f("INCREMENTAL", &pUnit, nil, nil, kT, &eID9S)
+var sRXLU = f("DELETE_ONLY", &pUnit, nil, nil, kT, &eRXLU)
+var sMWgK = s(&iMWgK, nil, nil, ks, &eMWgK)
+var soOp4 = s(&ioOp4, &moOp4, nil, kL, &eoOp4)
+var sAwbo = f("member", &iMWgK, nil, nil, ks, &eAwbo)
+var sz4ze = s(&iz4ze, nil, nil, ks, &ez4ze)
+var sDvaK = s(&iDvaK, nil, nil, ks, &eDvaK)
+var scgMA = s(&icgMA, nil, nil, ks, &ecgMA)
+var sxnn3 = s(&ixnn3, &mxnn3, nil, ke, &exnn3)
+var svqt8 = f("PROTECTED_QUERY", &pUnit, nil, nil, kT, &evqt8)
+var slDpT = s(&ilDpT, nil, nil, kx, &elDpT)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var s7MgN = s(&i7MgN, &m7MgN, nil, kL, &e7MgN)
+var sUP8l = f("member", &ii6kv, &mi6kv, nil, ke, &eUP8l)
+var si6kv = s(&ii6kv, &mi6kv, nil, ke, &ei6kv)
+var sSgOB = f("CAN_QUERY", &pUnit, nil, nil, kT, &eSgOB)
+var siCHZ = f("CAN_RECEIVE_RESULTS", &pUnit, nil, nil, kT, &eiCHZ)
+var sKPuA = f("CAN_RUN_JOB", &pUnit, nil, nil, kT, &eKPuA)
+var sAFFe = f("CAN_EXPORT_QUERY_ANALYSIS_LOG", &pUnit, nil, nil, kT, &eAFFe)
+var skfzf = s(&ikfzf, &mkfzf, nil, kT, &ekfzf)
+var scmha = f("accountId", &iB6R6, nil, nil, ks, &ecmha)
+var sSy0K = f("memberAbilities", &i7MgN, &m7MgN, nil, kL, &eSy0K)
+var swq0t = f("mlMemberAbilities", &ikBmu, &mkBmu, nil, kT, &ewq0t)
+var sJNiE = f("paymentConfiguration", &i5a0o, &m5a0o, nil, kT, &eJNiE)
+var s0nua = f("displayName", &iKtJd, nil, nil, ks, &e0nua)
+var sZTCq = s(&iZTCq, &mZTCq, nil, kL, &eZTCq)
+var srij9 = f("member", &ibZJT, &mbZJT, nil, kT, &erij9)
+var sEUhQ = s(&iEUhQ, &mEUhQ, nil, kT, &eEUhQ)
+var sSBuM = f("id", &iInXU, nil, nil, ks, &eSBuM)
+var sHXqJ = f("arn", &iC2eF, nil, nil, ks, &eHXqJ)
+var svwY2 = f("collaborationArn", &ipbbo, nil, nil, ks, &evwY2)
+var s2FG0 = f("collaborationId", &iInXU, nil, nil, ks, &e2FG0)
+var sbghF = f("collaborationCreatorAccountId", &iB6R6, nil, nil, ks, &ebghF)
+var smOSk = f("collaborationCreatorDisplayName", &iKtJd, nil, nil, ks, &emOSk)
+var swM7M = f("collaborationName", &iyrfh, nil, nil, ks, &ewM7M)
+var sUYxJ = f("createTime", &pTimestamp, nil, nil, kt, &eUYxJ)
+var suKQ4 = f("updateTime", &pTimestamp, nil, nil, kt, &euKQ4)
+var sTqIi = f("status", &iQP7J, nil, nil, ks, &eTqIi)
+var sZTXV = f("memberAbilities", &i7MgN, &m7MgN, nil, kL, &eZTXV)
+var s1BKE = f("mlMemberAbilities", &ikBmu, &mkBmu, nil, kT, &e1BKE)
+var sxsfJ = f("queryLogStatus", &i21nD, &m21nD, nil, ke, &exsfJ)
+var sz9md = f("jobLogStatus", &i6D7N, &m6D7N, nil, ke, &ez9md)
+var sIccD = f("defaultResultConfiguration", &iz5vR, &mz5vR, nil, kT, &eIccD)
+var sgocP = f("defaultJobResultConfiguration", &iXFTW, &mXFTW, nil, kT, &egocP)
+var s2UF9 = f("paymentConfiguration", &ililG, &mlilG, nil, kT, &e2UF9)
+var squ9b = f("isMetricsEnabled", &pBoolean, nil, nil, kz, &equ9b)
+var sC2eF = s(&iC2eF, nil, nil, ks, &eC2eF)
+var shPr9 = s(&ihPr9, nil, nil, ks, &ehPr9)
+var sk7fS = s(&ik7fS, &mk7fS, nil, kT, &ek7fS)
+var s61bR = f("isResponsible", &pBoolean, nil, nil, kz, &e61bR)
+var s6D7N = s(&i6D7N, &m6D7N, nil, ke, &e6D7N)
+var s1s1X = f("ENABLED", &pUnit, nil, nil, kT, &e1s1X)
+var sw5pP = f("DISABLED", &pUnit, nil, nil, kT, &ew5pP)
+var skFXS = s(&ikFXS, &mkFXS, nil, kT, &ekFXS)
+var srNvd = f("modelTraining", &is0EY, &ms0EY, nil, kT, &erNvd)
+var sY6tR = f("modelInference", &iLZRD, &mLZRD, nil, kT, &eY6tR)
+var sIwCn = f("syntheticDataGeneration", &i4IOe, &m4IOe, nil, kT, &eIwCn)
+var sLZRD = s(&iLZRD, &mLZRD, nil, kT, &eLZRD)
+var sUY7j = f("isResponsible", &pBoolean, nil, nil, kz, &eUY7j)
+var ss0EY = s(&is0EY, &ms0EY, nil, kT, &es0EY)
+var skxxZ = f("isResponsible", &pBoolean, nil, nil, kz, &ekxxZ)
+var slilG = s(&ililG, &mlilG, nil, kT, &elilG)
+var sVJvC = f("queryCompute", &iAG0r, &mAG0r, nil, kT, &eVJvC)
+var szl62 = f("machineLearning", &ikFXS, &mkFXS, nil, kT, &ezl62)
+var stRp7 = f("jobCompute", &ik7fS, &mk7fS, nil, kT, &etRp7)
+var sZebX = s(&iZebX, &mZebX, nil, kU, &eZebX)
+var sc3Ij = f("s3", &ii1XU, &mi1XU, nil, kT, &ec3Ij)
+var sXFTW = s(&iXFTW, &mXFTW, nil, kT, &eXFTW)
+var se5er = f("outputConfiguration", &iZebX, &mZebX, nil, kU, &ee5er)
+var szrdM = f("roleArn", &iRsV6, nil, nil, ks, &ezrdM)
+var stI2R = s(&itI2R, &mtI2R, nil, kU, &etI2R)
+var sRrmg = f("s3", &ikIqK, &mkIqK, nil, kT, &eRrmg)
+var sz5vR = s(&iz5vR, &mz5vR, nil, kT, &ez5vR)
+var shpz2 = f("outputConfiguration", &itI2R, &mtI2R, nil, kU, &ehpz2)
+var seXZn = f("roleArn", &iRsV6, nil, nil, ks, &eeXZn)
+var sAG0r = s(&iAG0r, &mAG0r, nil, kT, &eAG0r)
+var siFqm = f("isResponsible", &pBoolean, nil, nil, kz, &eiFqm)
+var s21nD = s(&i21nD, &m21nD, nil, ke, &e21nD)
+var so6Nn = f("ENABLED", &pUnit, nil, nil, kT, &eo6Nn)
+var sDYLN = f("DISABLED", &pUnit, nil, nil, kT, &eDYLN)
+var sQP7J = s(&iQP7J, nil, nil, ks, &eQP7J)
+var sceI7 = s(&iceI7, &mceI7, nil, kT, &eceI7)
+var sO6gj = f("id", &iInXU, nil, nil, ks, &eO6gj)
+var spvUc = f("arn", &iC2eF, nil, nil, ks, &epvUc)
+var s2t1j = f("collaborationArn", &ipbbo, nil, nil, ks, &e2t1j)
+var sqUIf = f("collaborationId", &ilRtc, nil, nil, ks, &eqUIf)
+var s1nsS = f("collaborationCreatorAccountId", &iB6R6, nil, nil, ks, &e1nsS)
+var spwF9 = f("collaborationCreatorDisplayName", &iKtJd, nil, nil, ks, &epwF9)
+var sBjNf = f("collaborationName", &iyrfh, nil, nil, ks, &eBjNf)
+var s1yks = f("createTime", &pTimestamp, nil, nil, kt, &e1yks)
+var scPy2 = f("updateTime", &pTimestamp, nil, nil, kt, &ecPy2)
+var svuP9 = f("status", &iQP7J, nil, nil, ks, &evuP9)
+var ssni4 = f("memberAbilities", &i7MgN, &m7MgN, nil, kL, &esni4)
+var sZFF7 = f("mlMemberAbilities", &ikBmu, &mkBmu, nil, kT, &eZFF7)
+var sq4xG = f("paymentConfiguration", &ililG, &mlilG, nil, kT, &eq4xG)
+var s00yP = s(&i00yP, &m00yP, nil, kL, &e00yP)
+var s0ngL = f("member", &iceI7, &mceI7, nil, kT, &e0ngL)
+var s4IOe = s(&i4IOe, &m4IOe, nil, kT, &e4IOe)
+var sIFUJ = f("isResponsible", &pBoolean, nil, nil, kz, &eIFUJ)
+var sbZJT = s(&ibZJT, &mbZJT, nil, kT, &ebZJT)
+var sHu1d = f("accountId", &iB6R6, nil, nil, ks, &eHu1d)
+var svxBr = f("memberAbilities", &i7MgN, &m7MgN, nil, kL, &evxBr)
+var sj4C8 = f("mlMemberAbilities", &ikBmu, &mkBmu, nil, kT, &ej4C8)
+var sBMh0 = f("displayName", &iKtJd, nil, nil, ks, &eBMh0)
+var sSrSK = f("paymentConfiguration", &i5a0o, &m5a0o, nil, kT, &eSrSK)
+var sddzv = s(&iddzv, nil, nil, ks, &eddzv)
+var sIuvq = s(&iIuvq, &mIuvq, nil, kT, &eIuvq)
+var sd9FW = f("accountId", &iB6R6, nil, nil, ks, &ed9FW)
+var s8R30 = f("status", &iddzv, nil, nil, ks, &e8R30)
+var shve9 = f("displayName", &iKtJd, nil, nil, ks, &ehve9)
+var ssarf = f("abilities", &i7MgN, &m7MgN, nil, kL, &esarf)
+var s0rxT = f("mlAbilities", &ikBmu, &mkBmu, nil, kT, &e0rxT)
+var sph47 = f("createTime", &pTimestamp, nil, nil, kt, &eph47)
+var sQNpl = f("updateTime", &pTimestamp, nil, nil, kt, &eQNpl)
+var sBxpY = f("membershipId", &iInXU, nil, nil, ks, &eBxpY)
+var sXjlj = f("membershipArn", &iC2eF, nil, nil, ks, &eXjlj)
+var s02Bl = f("paymentConfiguration", &i5a0o, &m5a0o, nil, kT, &e02Bl)
+var sD6Nb = s(&iD6Nb, &mD6Nb, nil, kL, &eD6Nb)
+var sD2ao = f("member", &iIuvq, &mIuvq, nil, kT, &eD2ao)
+var skBmu = s(&ikBmu, &mkBmu, nil, kT, &ekBmu)
+var srK6Y = f("customMLMemberAbilities", &iqZj4, &mqZj4, nil, kL, &erK6Y)
+var sfote = s(&ifote, &mfote, nil, kT, &efote)
+var sMBIh = f("modelTraining", &ira9S, &mra9S, nil, kT, &eMBIh)
+var ssN0K = f("modelInference", &ifBdy, &mfBdy, nil, kT, &esN0K)
+var sWGLn = f("syntheticDataGeneration", &iVOXU, &mVOXU, nil, kT, &eWGLn)
+var s4vZ8 = s(&i4vZ8, &m4vZ8, nil, kT, &e4vZ8)
+var sN865 = f("epsilon", &pDouble, nil, nil, kx, &eN865)
+var sWkIt = f("maxMembershipInferenceAttackScore", &ilDpT, nil, nil, kx, &eWkIt)
+var srBb5 = f("columnClassification", &idumc, &mdumc, nil, kT, &erBb5)
+var sfBdy = s(&ifBdy, &mfBdy, nil, kT, &efBdy)
+var sf1E2 = f("isResponsible", &pBoolean, nil, nil, kz, &ef1E2)
+var sra9S = s(&ira9S, &mra9S, nil, kT, &era9S)
+var s93uL = f("isResponsible", &pBoolean, nil, nil, kz, &e93uL)
+var sHIaM = s(&iHIaM, &mHIaM, nil, kT, &eHIaM)
+var sTOQA = f("outputColumnName", &iuWCh, nil, nil, ks, &eTOQA)
+var slKMz = f("minimumIdentityCount", &pInteger, nil, nil, ki, &elKMz)
+var sVPSG = s(&iVPSG, &mVPSG, nil, kL, &eVPSG)
+var sPlDN = f("member", &iHIaM, &mHIaM, nil, kT, &ePlDN)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var siH6J = s(&iiH6J, &miH6J, &t105, kM, &eiH6J)
+var siTjx = f("key", &i7vPC, nil, nil, ks, &eiTjx)
+var sCj7J = f("value", &iKiVK, nil, nil, ks, &eCj7J)
+var s7vPC = s(&i7vPC, nil, nil, ks, &e7vPC)
+var sHSYt = s(&iHSYt, &mHSYt, nil, ke, &eHSYt)
+var sp1B4 = f("SMALLINT", &pUnit, nil, nil, kT, &ep1B4)
+var sf9tV = f("INTEGER", &pUnit, nil, nil, kT, &ef9tV)
+var s26rg = f("BIGINT", &pUnit, nil, nil, kT, &e26rg)
+var s7V3S = f("DECIMAL", &pUnit, nil, nil, kT, &e7V3S)
+var sXbTl = f("REAL", &pUnit, nil, nil, kT, &eXbTl)
+var sM2zL = f("DOUBLE_PRECISION", &pUnit, nil, nil, kT, &eM2zL)
+var sOcot = f("BOOLEAN", &pUnit, nil, nil, kT, &eOcot)
+var sGJ4R = f("CHAR", &pUnit, nil, nil, kT, &eGJ4R)
+var sSXRd = f("VARCHAR", &pUnit, nil, nil, kT, &eSXRd)
+var sbD7z = f("DATE", &pUnit, nil, nil, kT, &ebD7z)
+var sQwjh = f("TIMESTAMP", &pUnit, nil, nil, kT, &eQwjh)
+var sKqke = f("TIMESTAMPTZ", &pUnit, nil, nil, kT, &eKqke)
+var sBeF5 = f("TIME", &pUnit, nil, nil, kT, &eBeF5)
+var szdFZ = f("TIMETZ", &pUnit, nil, nil, kT, &ezdFZ)
+var sF1rQ = f("VARBYTE", &pUnit, nil, nil, kT, &eF1rQ)
+var sDLcJ = f("BINARY", &pUnit, nil, nil, kT, &eDLcJ)
+var sqXSg = f("BYTE", &pUnit, nil, nil, kT, &eqXSg)
+var sS1sD = f("CHARACTER", &pUnit, nil, nil, kT, &eS1sD)
+var s6Ppi = f("DOUBLE", &pUnit, nil, nil, kT, &e6Ppi)
+var shaSp = f("FLOAT", &pUnit, nil, nil, kT, &ehaSp)
+var sVQRZ = f("INT", &pUnit, nil, nil, kT, &eVQRZ)
+var sijI2 = f("LONG", &pUnit, nil, nil, kT, &eijI2)
+var sRJX8 = f("NUMERIC", &pUnit, nil, nil, kT, &eRJX8)
+var skBrW = f("SHORT", &pUnit, nil, nil, kT, &ekBrW)
+var sbsGZ = f("STRING", &pUnit, nil, nil, kT, &ebsGZ)
+var sZbqj = f("TIMESTAMP_LTZ", &pUnit, nil, nil, kT, &eZbqj)
+var syATX = f("TIMESTAMP_NTZ", &pUnit, nil, nil, kT, &eyATX)
+var sORdL = f("TINYINT", &pUnit, nil, nil, kT, &eORdL)
+var sKiVK = s(&iKiVK, nil, nil, ks, &eKiVK)
+var s5a0o = s(&i5a0o, &m5a0o, nil, kT, &e5a0o)
+var s1ON4 = f("queryCompute", &iCW1t, &mCW1t, nil, kT, &e1ON4)
+var siiHy = f("machineLearning", &ifote, &mfote, nil, kT, &eiiHy)
+var stdHG = f("jobCompute", &iz15N, &mz15N, nil, kT, &etdHG)
+var sWqM6 = s(&iWqM6, &mWqM6, nil, ke, &eWqM6)
+var s96s9 = f("QUERY", &pUnit, nil, nil, kT, &e96s9)
+var sstEZ = f("JOB", &pUnit, nil, nil, kT, &estEZ)
+var sJJZk = s(&iJJZk, &mJJZk, nil, kU, &eJJZk)
+var sIMwl = f("sqlParameters", &itwGP, &mtwGP, &t106, kT, &eIMwl)
+var sqO2l = f("jobParameters", &iS31V, &mS31V, nil, kT, &eqO2l)
+var sS31V = s(&iS31V, &mS31V, nil, kT, &eS31V)
+var slgFZ = f("analysisTemplateArn", &i6ErK, nil, nil, ks, &elgFZ)
+var stwGP = s(&itwGP, &mtwGP, &t105, kT, &etwGP)
+var sZAuB = f("queryString", &pString, nil, nil, ks, &eZAuB)
+var s1cym = f("analysisTemplateArn", &i6ErK, nil, nil, ks, &e1cym)
+var sRb5M = s(&iRb5M, &mRb5M, nil, kU, &eRb5M)
+var swIps = f("differentialPrivacy", &iOfLR, &mOfLR, nil, kT, &ewIps)
+var sUV2B = s(&iUV2B, &mUV2B, nil, kU, &eUV2B)
+var sr0Pa = f("differentialPrivacy", &i8AdF, &m8AdF, nil, kT, &er0Pa)
+var s3Pnu = f("accessBudget", &iqFH8, &mqFH8, nil, kT, &e3Pnu)
+var sw7R5 = s(&iw7R5, &mw7R5, nil, kT, &ew7R5)
+var sMnkx = f("id", &iInXU, nil, nil, ks, &eMnkx)
+var s0kyu = f("privacyBudgetTemplateId", &izSsp, nil, nil, ks, &e0kyu)
+var s2hkG = f("privacyBudgetTemplateArn", &iJhhr, nil, nil, ks, &e2hkG)
+var sW7hQ = f("membershipId", &ihPr9, nil, nil, ks, &eW7hQ)
+var suhdC = f("membershipArn", &iC2eF, nil, nil, ks, &euhdC)
+var soKLt = f("collaborationId", &iInXU, nil, nil, ks, &eoKLt)
+var sTOtL = f("collaborationArn", &ipbbo, nil, nil, ks, &eTOtL)
+var s50l8 = f("type", &iB8Qq, &mB8Qq, nil, ke, &e50l8)
+var sqZSr = f("createTime", &pTimestamp, nil, nil, kt, &eqZSr)
+var shWAv = f("updateTime", &pTimestamp, nil, nil, kt, &ehWAv)
+var sTncm = f("budget", &iUV2B, &mUV2B, nil, kU, &eTncm)
+var sVqta = s(&iVqta, &mVqta, nil, kL, &eVqta)
+var sgwww = f("member", &iw7R5, &mw7R5, nil, kT, &egwww)
+var sMGeF = s(&iMGeF, &mMGeF, nil, kT, &eMGeF)
+var slFfG = f("id", &izSsp, nil, nil, ks, &elFfG)
+var svj3f = f("arn", &iJhhr, nil, nil, ks, &evj3f)
+var sdFQM = f("membershipId", &iInXU, nil, nil, ks, &edFQM)
+var sAjPh = f("membershipArn", &iC2eF, nil, nil, ks, &eAjPh)
+var svPue = f("collaborationId", &iInXU, nil, nil, ks, &evPue)
+var scETd = f("collaborationArn", &ipbbo, nil, nil, ks, &ecETd)
+var s71a6 = f("createTime", &pTimestamp, nil, nil, kt, &e71a6)
+var sdkKm = f("updateTime", &pTimestamp, nil, nil, kt, &edkKm)
+var sfXb8 = f("privacyBudgetType", &iB8Qq, &mB8Qq, nil, ke, &efXb8)
+var sEJlX = f("autoRefresh", &iU1S0, &mU1S0, nil, ke, &eEJlX)
+var sua7p = f("parameters", &i0yMU, &m0yMU, nil, kU, &eua7p)
+var sJhhr = s(&iJhhr, nil, nil, ks, &eJhhr)
+var sU1S0 = s(&iU1S0, &mU1S0, nil, ke, &eU1S0)
+var s7SiB = f("CALENDAR_MONTH", &pUnit, nil, nil, kT, &e7SiB)
+var sj9Rb = f("NONE", &pUnit, nil, nil, kT, &ej9Rb)
+var szSsp = s(&izSsp, nil, nil, ks, &ezSsp)
+var sxC0H = s(&ixC0H, &mxC0H, nil, kU, &exC0H)
+var szsO7 = f("differentialPrivacy", &iP6Ay, &mP6Ay, nil, kT, &ezsO7)
+var sSbf4 = f("accessBudget", &i8Qxt, &m8Qxt, nil, kT, &eSbf4)
+var s0yMU = s(&i0yMU, &m0yMU, nil, kU, &e0yMU)
+var sNBjl = f("differentialPrivacy", &ioMxq, &moMxq, nil, kT, &eNBjl)
+var sLGge = f("accessBudget", &i3xut, &m3xut, nil, kT, &eLGge)
+var sw8XZ = s(&iw8XZ, &mw8XZ, nil, kT, &ew8XZ)
+var s1u0Q = f("id", &izSsp, nil, nil, ks, &e1u0Q)
+var sjwfs = f("arn", &iJhhr, nil, nil, ks, &ejwfs)
+var szthg = f("membershipId", &iInXU, nil, nil, ks, &ezthg)
+var s9IQ2 = f("membershipArn", &iC2eF, nil, nil, ks, &e9IQ2)
+var sxAww = f("collaborationId", &iInXU, nil, nil, ks, &exAww)
+var swwuK = f("collaborationArn", &ipbbo, nil, nil, ks, &ewwuK)
+var sStY5 = f("privacyBudgetType", &iB8Qq, &mB8Qq, nil, ke, &eStY5)
+var s2Oju = f("createTime", &pTimestamp, nil, nil, kt, &e2Oju)
+var srTh9 = f("updateTime", &pTimestamp, nil, nil, kt, &erTh9)
+var sMvkQ = s(&iMvkQ, &mMvkQ, nil, kL, &eMvkQ)
+var skvre = f("member", &iw8XZ, &mw8XZ, nil, kT, &ekvre)
+var shvYQ = s(&ihvYQ, &mhvYQ, nil, kU, &ehvYQ)
+var sV6LU = f("differentialPrivacy", &isgOX, &msgOX, nil, kT, &eV6LU)
+var sJBos = f("accessBudget", &i1qbR, &m1qbR, nil, kT, &eJBos)
+var sB8Qq = s(&iB8Qq, &mB8Qq, nil, ke, &eB8Qq)
+var syEex = f("DIFFERENTIAL_PRIVACY", &pUnit, nil, nil, kT, &eyEex)
+var sO3ag = f("ACCESS_BUDGET", &pUnit, nil, nil, kT, &eO3ag)
+var sLMeh = s(&iLMeh, &mLMeh, nil, kU, &eLMeh)
+var sumtd = f("differentialPrivacy", &iFfcY, &mFfcY, nil, kT, &eumtd)
+var svLPn = s(&ivLPn, &mvLPn, nil, kT, &evLPn)
+var sTrqx = f("id", &iIstg, nil, nil, ks, &eTrqx)
+var s56fK = f("membershipId", &ihPr9, nil, nil, ks, &e56fK)
+var s4XGZ = f("membershipArn", &iC2eF, nil, nil, ks, &e4XGZ)
+var sWOfx = f("createTime", &pTimestamp, nil, nil, kt, &eWOfx)
+var sPjab = f("jobParameters", &iB5AZ, &mB5AZ, nil, kT, &ePjab)
+var s2vn6 = f("status", &iuQH5, &muQH5, nil, ke, &e2vn6)
+var srq4O = f("resultConfiguration", &iozwz, &mozwz, nil, kT, &erq4O)
+var sNFmt = f("statistics", &iomWv, &momWv, nil, kT, &eNFmt)
+var saBgL = f("result", &il948, &ml948, nil, kT, &eaBgL)
+var s2OKo = f("error", &i5GTZ, &m5GTZ, nil, kT, &e2OKo)
+var s8VQo = f("computeConfiguration", &imrqG, &mmrqG, nil, kU, &e8VQo)
+var swEuI = f("jobComputePayerAccountId", &iB6R6, nil, nil, ks, &ewEuI)
+var sTwCS = s(&iTwCS, &mTwCS, nil, ke, &eTwCS)
+var svKw7 = f("DIRECT_ANALYSIS", &pUnit, nil, nil, kT, &evKw7)
+var smrqG = s(&imrqG, &mmrqG, nil, kU, &emrqG)
+var s4xED = f("worker", &iyhrC, &myhrC, nil, kT, &e4xED)
+var sp1GL = s(&ip1GL, &mp1GL, nil, kU, &ep1GL)
+var sLzzl = f("directAnalysisConfigurationDetails", &iVWiX, &mVWiX, nil, kT, &eLzzl)
+var sVWiX = s(&iVWiX, &mVWiX, nil, kT, &eVWiX)
+var sYvou = f("receiverAccountIds", &iz8R8, &mz8R8, nil, kL, &eYvou)
+var s5GTZ = s(&i5GTZ, &m5GTZ, nil, kT, &e5GTZ)
+var sreY6 = f("message", &pString, nil, nil, ks, &ereY6)
+var sq7RN = f("code", &pString, nil, nil, ks, &eq7RN)
+var s7Ub0 = f("retry", &illRD, &mllRD, nil, kT, &e7Ub0)
+var sIstg = s(&iIstg, nil, nil, ks, &eIstg)
+var sB9Jh = s(&iB9Jh, &mB9Jh, nil, kT, &eB9Jh)
+var s1f1e = f("accountId", &iB6R6, nil, nil, ks, &e1f1e)
+var sv2ky = s(&iv2ky, &mv2ky, nil, kT, &ev2ky)
+var s9V2n = f("accountId", &iB6R6, nil, nil, ks, &e9V2n)
+var sC72U = s(&iC72U, &mC72U, nil, kL, &eC72U)
+var sbtVL = f("member", &iAFte, &mAFte, nil, kT, &ebtVL)
+var smlyf = s(&imlyf, &mmlyf, nil, kU, &emlyf)
+var sqnli = f("s3", &iqsvL, &mqsvL, nil, kT, &eqnli)
+var snBVg = f("memberList", &iC72U, &mC72U, nil, kL, &enBVg)
+var sBOdk = s(&iBOdk, &mBOdk, nil, kU, &eBOdk)
+var sKwE6 = f("member", &iB9Jh, &mB9Jh, nil, kT, &eKwE6)
+var sUfu3 = s(&iUfu3, &mUfu3, nil, kU, &eUfu3)
+var sFJyb = f("s3", &iJL6d, &mJL6d, nil, kT, &eFJyb)
+var scGcx = f("member", &iv2ky, &mv2ky, nil, kT, &ecGcx)
+var slK8D = f("intermediateTable", &irr5s, &mrr5s, nil, kT, &elK8D)
+var sB5AZ = s(&iB5AZ, &mB5AZ, nil, kT, &eB5AZ)
+var sjFD1 = f("analysisTemplateArn", &i6ErK, nil, nil, ks, &ejFD1)
+var sxyXM = f("parameters", &ipbwe, &mpbwe, &t106, kM, &exyXM)
+var sz8R8 = s(&iz8R8, &mz8R8, nil, kL, &ez8R8)
+var sIUD6 = f("member", &iB6R6, nil, nil, ks, &eIUD6)
+var sbgJh = s(&ibgJh, &mbgJh, nil, kT, &ebgJh)
+var snIDm = f("analysisType", &iTwCS, &mTwCS, nil, ke, &enIDm)
+var sWUYI = f("configurationDetails", &ip1GL, &mp1GL, nil, kU, &eWUYI)
+var sDx2J = s(&iDx2J, &mDx2J, nil, kL, &eDx2J)
+var sHnkW = f("member", &ibgJh, &mbgJh, nil, kT, &eHnkW)
+var sl948 = s(&il948, &ml948, nil, kT, &el948)
+var shU6P = f("output", &imlyf, &mmlyf, nil, kU, &ehU6P)
+var sRDxL = s(&iRDxL, &mRDxL, nil, kT, &eRDxL)
+var sLUrn = f("outputConfiguration", &iBOdk, &mBOdk, nil, kU, &eLUrn)
+var sozwz = s(&iozwz, &mozwz, nil, kT, &eozwz)
+var sp89b = f("outputConfiguration", &iUfu3, &mUfu3, nil, kU, &ep89b)
+var sqsvL = s(&iqsvL, &mqsvL, nil, kT, &eqsvL)
+var sv7ol = f("location", &pString, nil, nil, ks, &ev7ol)
+var si1XU = s(&ii1XU, &mi1XU, nil, kT, &ei1XU)
+var sYBLb = f("resultFormat", &iy3cF, &my3cF, nil, ke, &eYBLb)
+var sbhJs = f("bucket", &pString, nil, nil, ks, &ebhJs)
+var sDdbl = f("keyPrefix", &iDvaK, nil, nil, ks, &eDdbl)
+var sJL6d = s(&iJL6d, &mJL6d, nil, kT, &eJL6d)
+var sVziX = f("bucket", &pString, nil, nil, ks, &eVziX)
+var sQKDV = f("keyPrefix", &iDvaK, nil, nil, ks, &eQKDV)
+var sAFte = s(&iAFte, &mAFte, nil, kT, &eAFte)
+var sYp99 = f("accountId", &iB6R6, nil, nil, ks, &eYp99)
+var somWv = s(&iomWv, &momWv, nil, kT, &eomWv)
+var svJkH = f("totalDurationInMillis", &pLong, nil, nil, kl, &evJkH)
+var sPuGL = f("billedResourceUtilization", &izmSB, &mzmSB, nil, kT, &ePuGL)
+var suQH5 = s(&iuQH5, &muQH5, nil, ke, &euQH5)
+var skr08 = f("SUBMITTED", &pUnit, nil, nil, kT, &ekr08)
+var sH2Oh = f("STARTED", &pUnit, nil, nil, kT, &eH2Oh)
+var s1seE = f("CANCELLED", &pUnit, nil, nil, kT, &e1seE)
+var sfQdI = f("CANCELLING", &pUnit, nil, nil, kT, &efQdI)
+var s1V0a = f("FAILED", &pUnit, nil, nil, kT, &e1V0a)
+var sgcSm = f("SUCCESS", &pUnit, nil, nil, kT, &egcSm)
+var sVZsb = s(&iVZsb, &mVZsb, nil, kT, &eVZsb)
+var sLRhQ = f("id", &iInXU, nil, nil, ks, &eLRhQ)
+var sKrIT = f("membershipId", &ihPr9, nil, nil, ks, &eKrIT)
+var sb2er = f("membershipArn", &iC2eF, nil, nil, ks, &eb2er)
+var sR4Ji = f("createTime", &pTimestamp, nil, nil, kt, &eR4Ji)
+var sKYRN = f("status", &iuQH5, &muQH5, nil, ke, &eKYRN)
+var s8B1q = f("receiverConfigurations", &iDx2J, &mDx2J, nil, kL, &e8B1q)
+var sTvnw = f("jobComputePayerAccountId", &iB6R6, nil, nil, ks, &eTvnw)
+var s7Mu3 = f("intermediateTableConfiguration", &irr5s, &mrr5s, nil, kT, &e7Mu3)
+var sbBhb = s(&ibBhb, &mbBhb, nil, kL, &ebBhb)
+var svyQQ = f("member", &iVZsb, &mVZsb, nil, kT, &evyQQ)
+var shgfa = s(&ihgfa, &mhgfa, nil, ke, &ehgfa)
+var sXdxV = f("PYSPARK", &pUnit, nil, nil, kT, &eXdxV)
+var syhrC = s(&iyhrC, &myhrC, nil, kT, &eyhrC)
+var sdRQA = f("type", &i5W45, &m5W45, nil, ke, &edRQA)
+var s1IZE = f("number", &pInteger, nil, nil, ki, &e1IZE)
+var sBMii = f("properties", &i0CMw, &m0CMw, nil, kU, &eBMii)
+var s5W45 = s(&i5W45, &m5W45, nil, ke, &e5W45)
+var sNJOK = f("CR1X", &pUnit, nil, nil, kT, &eNJOK)
+var sjGuz = f("CR4X", &pUnit, nil, nil, kT, &ejGuz)
+var sxctE = f("CR8X", &pUnit, nil, nil, kT, &exctE)
+var sU3aW = s(&iU3aW, &mU3aW, nil, kT, &eU3aW)
+var sDFR6 = f("id", &iInXU, nil, nil, ks, &eDFR6)
+var smKz8 = f("membershipId", &iInXU, nil, nil, ks, &emKz8)
+var svSFe = f("membershipArn", &iC2eF, nil, nil, ks, &evSFe)
+var scqFE = f("createTime", &pTimestamp, nil, nil, kt, &ecqFE)
+var s2Hsg = f("sqlParameters", &iyhS6, &myhS6, &t106, kT, &e2Hsg)
+var suorx = f("status", &iKAhX, nil, nil, ks, &euorx)
+var sJDHk = f("resultConfiguration", &ihztA, &mhztA, nil, kT, &eJDHk)
+var sPsb7 = f("statistics", &iHBl7, &mHBl7, nil, kT, &ePsb7)
+var sPZAZ = f("result", &iU0cP, &mU0cP, nil, kT, &ePZAZ)
+var s9S6y = f("error", &iquqc, &mquqc, nil, kT, &e9S6y)
+var sfDp8 = f("differentialPrivacy", &ilV5q, &mlV5q, nil, kT, &efDp8)
+var sfx6w = f("computeConfiguration", &iD2jZ, &mD2jZ, nil, kU, &efx6w)
+var sx5yO = f("queryComputePayerAccountId", &iB6R6, nil, nil, ks, &ex5yO)
+var sYj1J = s(&iYj1J, &mYj1J, nil, kT, &eYj1J)
+var szrHo = f("s3", &iiU9C, &miU9C, nil, kT, &ezrHo)
+var sxfmV = f("memberList", &iWtSd, &mWtSd, nil, kL, &exfmV)
+var srGFZ = s(&irGFZ, &mrGFZ, nil, kT, &erGFZ)
+var sovzk = f("locations", &iMqyc, &mMqyc, nil, kL, &eovzk)
+var s172b = s(&i172b, &m172b, nil, kU, &e172b)
+var spRoN = f("s3", &ikIqK, &mkIqK, nil, kT, &epRoN)
+var sjj8Z = f("member", &iWlmr, &mWlmr, nil, kT, &ejj8Z)
+var sMqyc = s(&iMqyc, &mMqyc, nil, kL, &eMqyc)
+var sDCiQ = f("member", &i172b, &m172b, nil, kU, &eDCiQ)
+var squqc = s(&iquqc, &mquqc, nil, kT, &equqc)
+var sOWmi = f("message", &pString, nil, nil, ks, &eOWmi)
+var s8OsH = f("code", &pString, nil, nil, ks, &e8OsH)
+var swVU0 = f("retry", &illRD, &mllRD, nil, kT, &ewVU0)
+var spqir = s(&ipqir, nil, nil, ks, &epqir)
+var sWlmr = s(&iWlmr, &mWlmr, nil, kT, &eWlmr)
+var sjDVK = f("accountId", &iB6R6, nil, nil, ks, &ejDVK)
+var sWtSd = s(&iWtSd, &mWtSd, nil, kL, &eWtSd)
+var swAgY = f("member", &i1lKp, &m1lKp, nil, kT, &ewAgY)
+var sZBiR = s(&iZBiR, &mZBiR, nil, kU, &eZBiR)
+var s1B9B = f("s3", &iiU9C, &miU9C, nil, kT, &e1B9B)
+var sWY4L = f("memberList", &iWtSd, &mWtSd, nil, kL, &eWY4L)
+var sbkqc = f("distribute", &iYj1J, &mYj1J, nil, kT, &ebkqc)
+var s32wM = s(&i32wM, &m32wM, nil, kU, &e32wM)
+var s6s1t = f("s3", &ikIqK, &mkIqK, nil, kT, &e6s1t)
+var skkdY = f("member", &iWlmr, &mWlmr, nil, kT, &ekkdY)
+var sR8x2 = f("distribute", &irGFZ, &mrGFZ, nil, kT, &eR8x2)
+var sdSnE = f("intermediateTable", &irr5s, &mrr5s, nil, kT, &edSnE)
+var sU0cP = s(&iU0cP, &mU0cP, nil, kT, &eU0cP)
+var sCDpj = f("output", &iZBiR, &mZBiR, nil, kU, &eCDpj)
+var shztA = s(&ihztA, &mhztA, nil, kT, &ehztA)
+var sFRwM = f("outputConfiguration", &i32wM, &m32wM, nil, kU, &eFRwM)
+var siU9C = s(&iiU9C, &miU9C, nil, kT, &eiU9C)
+var sUTSh = f("location", &pString, nil, nil, ks, &eUTSh)
+var skIqK = s(&ikIqK, &mkIqK, nil, kT, &ekIqK)
+var sYsaS = f("resultFormat", &iy3cF, &my3cF, nil, ke, &eYsaS)
+var sWszl = f("bucket", &pString, nil, nil, ks, &eWszl)
+var sJKYa = f("keyPrefix", &iDvaK, nil, nil, ks, &eJKYa)
+var sfXn8 = f("singleFileOutput", &pBoolean, nil, nil, kz, &efXn8)
+var s1lKp = s(&i1lKp, &m1lKp, nil, kT, &e1lKp)
+var sC6ll = f("accountId", &iB6R6, nil, nil, ks, &eC6ll)
+var syhS6 = s(&iyhS6, &myhS6, &t105, kT, &eyhS6)
+var spSmK = f("queryString", &pString, nil, nil, ks, &epSmK)
+var sZVkG = f("analysisTemplateArn", &i6ErK, nil, nil, ks, &eZVkG)
+var s9ssu = f("parameters", &iiH6J, &miH6J, &t106, kM, &e9ssu)
+var sHBl7 = s(&iHBl7, &mHBl7, nil, kT, &eHBl7)
+var sa7iF = f("totalDurationInMillis", &pLong, nil, nil, kl, &ea7iF)
+var szNif = f("billedResourceUtilization", &ioAl0, &moAl0, nil, kT, &ezNif)
+var sKAhX = s(&iKAhX, nil, nil, ks, &eKAhX)
+var suLSf = s(&iuLSf, &muLSf, nil, kT, &euLSf)
+var sBKkA = f("id", &iInXU, nil, nil, ks, &eBKkA)
+var sep8i = f("membershipId", &iInXU, nil, nil, ks, &eep8i)
+var s5OLf = f("membershipArn", &iC2eF, nil, nil, ks, &e5OLf)
+var sziQw = f("createTime", &pTimestamp, nil, nil, kt, &eziQw)
+var sVkGB = f("status", &iKAhX, nil, nil, ks, &eVkGB)
+var smkRD = f("receiverConfigurations", &ivK9Y, &mvK9Y, nil, kL, &emkRD)
+var sFTjG = f("queryComputePayerAccountId", &iB6R6, nil, nil, ks, &eFTjG)
+var snR6y = f("intermediateTableConfiguration", &irr5s, &mrr5s, nil, kT, &enR6y)
+var sHYYu = s(&iHYYu, &mHYYu, nil, kL, &eHYYu)
+var s4pDS = f("member", &iuLSf, &muLSf, nil, kT, &e4pDS)
+var stszz = s(&itszz, nil, nil, ks, &etszz)
+var sCW1t = s(&iCW1t, &mCW1t, nil, kT, &eCW1t)
+var suxCc = f("isResponsible", &pBoolean, nil, nil, kz, &euxCc)
+var sim3g = s(&iim3g, &mim3g, nil, kU, &eim3g)
+var sEdg1 = f("requireOverlap", &ishpx, &mshpx, nil, kT, &eEdg1)
+var sVHyL = s(&iVHyL, &mVHyL, nil, kL, &eVHyL)
+var sgoF5 = f("member", &iim3g, &mim3g, nil, kU, &egoF5)
+var sshpx = s(&ishpx, &mshpx, nil, kT, &eshpx)
+var sVNBp = f("columns", &iTZfH, &mTZfH, nil, kL, &eVNBp)
+var s28cF = s(&i28cF, &m28cF, nil, kL, &e28cF)
+var sH6ds = f("member", &iQ3pb, nil, nil, ks, &eH6ds)
+var sxJU6 = s(&ixJU6, &mxJU6, nil, kL, &exJU6)
+var sm5i3 = f("member", &iB6R6, nil, nil, ks, &em5i3)
+var skF3j = s(&ikF3j, &mkF3j, nil, kT, &ekF3j)
+var snSud = f("analysisType", &iFhLE, &mFhLE, nil, ke, &enSud)
+var sR6Ct = f("configurationDetails", &iyZDK, &myZDK, nil, kU, &eR6Ct)
+var svK9Y = s(&ivK9Y, &mvK9Y, nil, kL, &evK9Y)
+var sF75X = f("member", &ikF3j, &mkF3j, nil, kT, &eF75X)
+var seLfA = s(&ieLfA, nil, nil, ki, &eeLfA)
+var sQAIv = s(&iQAIv, nil, nil, ks, &eQAIv)
+var stFqn = s(&itFqn, nil, nil, ks, &etFqn)
+var svunP = s(&ivunP, &mvunP, &t109, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &pString, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &igfo9, nil, nil, ks, &eG52Y)
+var sG4rh = s(&iG4rh, &mG4rh, nil, ke, &eG4rh)
+var svFJD = f("CREATED", &pUnit, nil, nil, kT, &evFJD)
+var sahfu = f("POPULATE_STARTED", &pUnit, nil, nil, kT, &eahfu)
+var sqwdm = f("POPULATE_SUCCESS", &pUnit, nil, nil, kT, &eqwdm)
+var sAjJr = f("POPULATE_FAILED", &pUnit, nil, nil, kT, &eAjJr)
+var sDoMV = f("DISALLOWED_BY_DATA_PROVIDER", &pUnit, nil, nil, kT, &eDoMV)
+var sl4Gb = f("BASE_TABLE_REMOVED", &pUnit, nil, nil, kT, &el4Gb)
+var sfYgU = f("RETENTION_PERIOD_EXPIRED", &pUnit, nil, nil, kT, &efYgU)
+var sgfo9 = s(&igfo9, nil, nil, ks, &egfo9)
+var sy3cF = s(&iy3cF, &my3cF, nil, ke, &ey3cF)
+var sYNbQ = f("CSV", &pUnit, nil, nil, kT, &eYNbQ)
+var sWZ6K = f("PARQUET", &pUnit, nil, nil, kT, &eWZ6K)
+var sllRD = s(&illRD, &mllRD, nil, kT, &ellRD)
+var sY5Wh = f("retryable", &pBoolean, nil, nil, kz, &eY5Wh)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var sKK2D = s(&iKK2D, &mKK2D, nil, kT, &eKK2D)
+var skNQf = f("bucket", &pString, nil, nil, ks, &ekNQf)
+var sjvSC = f("key", &pString, nil, nil, ks, &ejvSC)
+var sKhch = s(&iKhch, nil, nil, ks, &eKhch)
+var sEJNb = s(&iEJNb, &mEJNb, nil, kL, &eEJNb)
+var sgBxx = f("member", &iKhch, nil, nil, ks, &egBxx)
+var sSd7q = s(&iSd7q, &mSd7q, nil, kT, &eSd7q)
+var saLtY = f("columns", &idqvG, &mdqvG, nil, kL, &eaLtY)
+var s4323 = f("partitionKeys", &idqvG, &mdqvG, nil, kL, &e4323)
+var sA7GW = f("analysisRuleTypes", &ip53X, &mp53X, nil, kL, &eA7GW)
+var sCJ8T = f("analysisMethod", &iUO63, &mUO63, nil, ke, &eCJ8T)
+var s8QnD = f("selectedAnalysisMethods", &icHwc, &mcHwc, nil, kL, &e8QnD)
+var sQHfu = f("creatorAccountId", &iB6R6, nil, nil, ks, &eQHfu)
+var sspNG = f("name", &iQ3pb, nil, nil, ks, &espNG)
+var sLSmk = f("collaborationId", &iInXU, nil, nil, ks, &eLSmk)
+var sWdJJ = f("collaborationArn", &ipbbo, nil, nil, ks, &eWdJJ)
+var ss18X = f("description", &iqltP, nil, nil, ks, &es18X)
+var s2Epy = f("createTime", &pTimestamp, nil, nil, kt, &e2Epy)
+var sw02W = f("updateTime", &pTimestamp, nil, nil, kt, &ew02W)
+var sVDQj = f("type", &iItQY, &mItQY, nil, ke, &eVDQj)
+var syZt9 = f("schemaStatusDetails", &ii5xI, &mi5xI, nil, kL, &eyZt9)
+var sVSxQ = f("resourceArn", &iIffO, nil, nil, ks, &eVSxQ)
+var s7ghn = f("schemaTypeProperties", &iyMlE, &myMlE, nil, kU, &e7ghn)
+var sY7Kj = s(&iY7Kj, &mY7Kj, nil, kL, &eY7Kj)
+var sz4ZV = f("member", &iI2JG, &mI2JG, nil, kT, &ez4ZV)
+var s1032 = s(&i1032, &m1032, nil, kT, &e1032)
+var s6gys = f("name", &iQ3pb, nil, nil, ks, &e6gys)
+var svs0p = f("type", &if9Eq, &mf9Eq, nil, ke, &evs0p)
+var sYIev = s(&iYIev, &mYIev, nil, kL, &eYIev)
+var sv5YM = f("member", &i1032, &m1032, nil, kT, &ev5YM)
+var sItDL = s(&iItDL, &mItDL, nil, ke, &eItDL)
+var sLZDw = f("DIFFERENTIAL_PRIVACY", &pUnit, nil, nil, kT, &eLZDw)
+var su8aE = s(&iu8aE, &mu8aE, nil, kL, &eu8aE)
+var s2FBd = f("member", &iItDL, &mItDL, nil, ke, &e2FBd)
+var svQmH = s(&ivQmH, &mvQmH, nil, kL, &evQmH)
+var s2ZsO = f("member", &iSd7q, &mSd7q, nil, kT, &e2ZsO)
+var sIffO = s(&iIffO, nil, nil, ks, &eIffO)
+var sThqJ = s(&iThqJ, &mThqJ, nil, ke, &eThqJ)
+var spwGb = f("READY", &pUnit, nil, nil, kT, &epwGb)
+var s36hd = f("NOT_READY", &pUnit, nil, nil, kT, &e36hd)
+var s77s5 = s(&i77s5, &m77s5, nil, kT, &e77s5)
+var sDB5W = f("status", &iThqJ, &mThqJ, nil, ke, &eDB5W)
+var smOj7 = f("reasons", &i8TRU, &m8TRU, nil, kL, &emOj7)
+var snqco = f("analysisRuleType", &if9Eq, &mf9Eq, nil, ke, &enqco)
+var sFkYY = f("configurations", &iu8aE, &mu8aE, nil, kL, &eFkYY)
+var smuSf = f("analysisType", &iFhLE, &mFhLE, nil, ke, &emuSf)
+var si5xI = s(&ii5xI, &mi5xI, nil, kL, &ei5xI)
+var shgyj = f("member", &i77s5, &m77s5, nil, kT, &ehgyj)
+var sjrjI = s(&ijrjI, &mjrjI, nil, kT, &ejrjI)
+var sdTc2 = f("code", &iys4I, &mys4I, nil, ke, &edTc2)
+var s65M9 = f("message", &pString, nil, nil, ks, &e65M9)
+var sys4I = s(&iys4I, &mys4I, nil, ke, &eys4I)
+var sMaPD = f("ANALYSIS_RULE_MISSING", &pUnit, nil, nil, kT, &eMaPD)
+var sd1D3 = f("ANALYSIS_TEMPLATES_NOT_CONFIGURED", &pUnit, nil, nil, kT, &ed1D3)
+var sugnN = f("ANALYSIS_PROVIDERS_NOT_CONFIGURED", &pUnit, nil, nil, kT, &eugnN)
+var sdQlg = f("DIFFERENTIAL_PRIVACY_POLICY_NOT_CONFIGURED", &pUnit, nil, nil, kT, &edQlg)
+var sVsoh = f("ID_MAPPING_TABLE_NOT_POPULATED", &pUnit, nil, nil, kT, &eVsoh)
+var soZ91 = f("COLLABORATION_ANALYSIS_RULE_NOT_CONFIGURED", &pUnit, nil, nil, kT, &eoZ91)
+var sGObE = f("ADDITIONAL_ANALYSES_NOT_CONFIGURED", &pUnit, nil, nil, kT, &eGObE)
+var szXNy = f("RESULT_RECEIVERS_NOT_CONFIGURED", &pUnit, nil, nil, kT, &ezXNy)
+var sNN5I = f("ADDITIONAL_ANALYSES_NOT_ALLOWED", &pUnit, nil, nil, kT, &eNN5I)
+var sKOeg = f("RESULT_RECEIVERS_NOT_ALLOWED", &pUnit, nil, nil, kT, &eKOeg)
+var srsk7 = f("ANALYSIS_RULE_TYPES_NOT_COMPATIBLE", &pUnit, nil, nil, kT, &ersk7)
+var sB1xT = f("INTERMEDIATE_TABLE_NOT_POPULATED", &pUnit, nil, nil, kT, &eB1xT)
+var sEHxy = f("INTERMEDIATE_TABLE_ANALYSIS_RULE_MISSING", &pUnit, nil, nil, kT, &eEHxy)
+var sfzDQ = f("INTERMEDIATE_TABLE_BASE_TABLE_REMOVED", &pUnit, nil, nil, kT, &efzDQ)
+var sGanJ = f("INTERMEDIATE_TABLE_INHERITED_CONSTRAINTS_VIOLATED", &pUnit, nil, nil, kT, &eGanJ)
+var sLAqU = f("INTERMEDIATE_TABLE_DISALLOWED_BY_DATA_PROVIDER", &pUnit, nil, nil, kT, &eLAqU)
+var syiQR = f("INTERMEDIATE_TABLE_RETENTION_PERIOD_EXPIRED", &pUnit, nil, nil, kT, &eyiQR)
+var s8TRU = s(&i8TRU, &m8TRU, nil, kL, &e8TRU)
+var swUB7 = f("member", &ijrjI, &mjrjI, nil, kT, &ewUB7)
+var sQ4mV = s(&iQ4mV, &mQ4mV, nil, kT, &eQ4mV)
+var sQeBJ = f("name", &iQ3pb, nil, nil, ks, &eQeBJ)
+var srkhu = f("type", &iItQY, &mItQY, nil, ke, &erkhu)
+var svgFk = f("creatorAccountId", &iB6R6, nil, nil, ks, &evgFk)
+var szDdp = f("createTime", &pTimestamp, nil, nil, kt, &ezDdp)
+var saO5H = f("updateTime", &pTimestamp, nil, nil, kt, &eaO5H)
+var sjWXz = f("collaborationId", &iInXU, nil, nil, ks, &ejWXz)
+var sgrlw = f("collaborationArn", &ipbbo, nil, nil, ks, &egrlw)
+var sYlzy = f("analysisRuleTypes", &ip53X, &mp53X, nil, kL, &eYlzy)
+var sUDI2 = f("analysisMethod", &iUO63, &mUO63, nil, ke, &eUDI2)
+var sJuuR = f("resourceArn", &iIffO, nil, nil, ks, &eJuuR)
+var sbmVN = f("selectedAnalysisMethods", &icHwc, &mcHwc, nil, kL, &ebmVN)
+var s4eav = s(&i4eav, &m4eav, nil, kL, &e4eav)
+var sbzru = f("member", &iQ4mV, &mQ4mV, nil, kT, &ebzru)
+var sItQY = s(&iItQY, &mItQY, nil, ke, &eItQY)
+var sFbDw = f("TABLE", &pUnit, nil, nil, kT, &eFbDw)
+var s9epZ = f("ID_MAPPING_TABLE", &pUnit, nil, nil, kT, &e9epZ)
+var sOp4F = f("INTERMEDIATE_TABLE", &pUnit, nil, nil, kT, &eOp4F)
+var syMlE = s(&iyMlE, &myMlE, nil, kU, &eyMlE)
+var sOnrt = f("idMappingTable", &i78ku, &m78ku, nil, kT, &eOnrt)
+var su2yJ = f("intermediateTable", &itg2y, &mtg2y, nil, kT, &eu2yJ)
+var sQ1iS = f("configuredTableAssociation", &iHLl4, &mHLl4, nil, kT, &eQ1iS)
+var sAW6P = s(&iAW6P, nil, nil, ks, &eAW6P)
+var sXYQ8 = s(&iXYQ8, &mXYQ8, nil, ke, &eXYQ8)
+var stNw1 = f("DIRECT_QUERY", &pUnit, nil, nil, kT, &etNw1)
+var s0no2 = f("DIRECT_JOB", &pUnit, nil, nil, kT, &e0no2)
+var scHwc = s(&icHwc, &mcHwc, nil, kL, &ecHwc)
+var szRNr = f("member", &iXYQ8, &mXYQ8, nil, ke, &ezRNr)
+var s0a0b = s(&i0a0b, &m0a0b, &t110, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var sh7N8 = f("quotaName", &pString, nil, nil, ks, &eh7N8)
+var sTzcX = f("quotaValue", &pDouble, nil, nil, kx, &eTzcX)
+var sAGox = s(&iAGox, nil, nil, ks, &eAGox)
+var sg0WW = s(&ig0WW, nil, nil, ks, &eg0WW)
+var sriBu = s(&iriBu, nil, nil, ks, &eriBu)
+var sOklX = s(&iOklX, nil, nil, ks, &eOklX)
+var s290N = s(&i290N, &m290N, nil, kT, &e290N)
+var scLpk = f("secretArn", &iAW6P, nil, nil, ks, &ecLpk)
+var sCeuD = f("accountIdentifier", &iAGox, nil, nil, ks, &eCeuD)
+var s3sZp = f("databaseName", &ig0WW, nil, nil, ks, &e3sZp)
+var se0dB = f("tableName", &iOklX, nil, nil, ks, &ee0dB)
+var sEGLi = f("schemaName", &iriBu, nil, nil, ks, &eEGLi)
+var sWKcq = f("tableSchema", &iwt0y, &mwt0y, nil, kU, &eWKcq)
+var swt0y = s(&iwt0y, &mwt0y, nil, kU, &ewt0y)
+var sQ3xi = f("v1", &iWNTj, &mWNTj, nil, kL, &eQ3xi)
+var sWNTj = s(&iWNTj, &mWNTj, nil, kL, &eWNTj)
+var sCgBA = f("member", &iRDos, &mRDos, nil, kT, &eCgBA)
+var sRDos = s(&iRDos, &mRDos, nil, kT, &eRDos)
+var sPuI2 = f("columnName", &iNqph, nil, nil, ks, &ePuI2)
+var svWno = f("columnType", &ikcj9, nil, nil, ks, &evWno)
+var sV8Wk = s(&iV8Wk, &mV8Wk, nil, kM, &eV8Wk)
+var swgyH = f("key", &iBXYk, nil, nil, ks, &ewgyH)
+var sSnGr = f("value", &iRXGG, nil, nil, ks, &eSnGr)
+var sBXYk = s(&iBXYk, nil, nil, ks, &eBXYk)
+var sRXGG = s(&iRXGG, nil, nil, ks, &eRXGG)
+var sNcZl = s(&iNcZl, &mNcZl, nil, ke, &eNcZl)
+var sgbhg = f("US_WEST_1", &pUnit, nil, nil, kT, &egbhg)
+var szxGG = f("US_WEST_2", &pUnit, nil, nil, kT, &ezxGG)
+var svr0G = f("US_EAST_1", &pUnit, nil, nil, kT, &evr0G)
+var sswcx = f("US_EAST_2", &pUnit, nil, nil, kT, &eswcx)
+var scS1w = f("AF_SOUTH_1", &pUnit, nil, nil, kT, &ecS1w)
+var sDTdP = f("AP_EAST_1", &pUnit, nil, nil, kT, &eDTdP)
+var s6j3P = f("AP_EAST_2", &pUnit, nil, nil, kT, &e6j3P)
+var sqwyx = f("AP_SOUTH_2", &pUnit, nil, nil, kT, &eqwyx)
+var smLT2 = f("AP_SOUTHEAST_1", &pUnit, nil, nil, kT, &emLT2)
+var siTIg = f("AP_SOUTHEAST_2", &pUnit, nil, nil, kT, &eiTIg)
+var s0zlF = f("AP_SOUTHEAST_3", &pUnit, nil, nil, kT, &e0zlF)
+var sch97 = f("AP_SOUTHEAST_5", &pUnit, nil, nil, kT, &ech97)
+var sytl3 = f("AP_SOUTHEAST_4", &pUnit, nil, nil, kT, &eytl3)
+var sDUjV = f("AP_SOUTHEAST_7", &pUnit, nil, nil, kT, &eDUjV)
+var sazW1 = f("AP_SOUTH_1", &pUnit, nil, nil, kT, &eazW1)
+var ssnTX = f("AP_NORTHEAST_3", &pUnit, nil, nil, kT, &esnTX)
+var s63Kv = f("AP_NORTHEAST_1", &pUnit, nil, nil, kT, &e63Kv)
+var srh9R = f("AP_NORTHEAST_2", &pUnit, nil, nil, kT, &erh9R)
+var smWuq = f("CA_CENTRAL_1", &pUnit, nil, nil, kT, &emWuq)
+var sL8h2 = f("CA_WEST_1", &pUnit, nil, nil, kT, &eL8h2)
+var sJyHA = f("EU_SOUTH_1", &pUnit, nil, nil, kT, &eJyHA)
+var sGNDT = f("EU_WEST_3", &pUnit, nil, nil, kT, &eGNDT)
+var smHkz = f("EU_SOUTH_2", &pUnit, nil, nil, kT, &emHkz)
+var soqFS = f("EU_CENTRAL_2", &pUnit, nil, nil, kT, &eoqFS)
+var sNlVF = f("EU_CENTRAL_1", &pUnit, nil, nil, kT, &eNlVF)
+var sZc0H = f("EU_NORTH_1", &pUnit, nil, nil, kT, &eZc0H)
+var sOLn2 = f("EU_WEST_1", &pUnit, nil, nil, kT, &eOLn2)
+var srkve = f("EU_WEST_2", &pUnit, nil, nil, kT, &erkve)
+var sX4Ia = f("ME_SOUTH_1", &pUnit, nil, nil, kT, &eX4Ia)
+var sI2Nj = f("ME_CENTRAL_1", &pUnit, nil, nil, kT, &eI2Nj)
+var spGFd = f("IL_CENTRAL_1", &pUnit, nil, nil, kT, &epGFd)
+var sC069 = f("SA_EAST_1", &pUnit, nil, nil, kT, &eC069)
+var sC6ei = f("MX_CENTRAL_1", &pUnit, nil, nil, kT, &eC6ei)
+var sJzo6 = s(&iJzo6, nil, nil, ks, &eJzo6)
+var shkme = s(&ihkme, &mhkme, nil, kT, &ehkme)
+var soDRF = f("columnName", &iJzo6, nil, nil, ks, &eoDRF)
+var s2yAH = f("columnType", &iFL4z, &mFL4z, nil, ke, &e2yAH)
+var szQxQ = f("isPredictiveValue", &pBoolean, nil, nil, kz, &ezQxQ)
+var sFL4z = s(&iFL4z, &mFL4z, nil, ke, &eFL4z)
+var sXRBV = f("CATEGORICAL", &pUnit, nil, nil, kT, &eXRBV)
+var sGhs8 = f("NUMERICAL", &pUnit, nil, nil, kT, &eGhs8)
+var sVOXU = s(&iVOXU, &mVOXU, nil, kT, &eVOXU)
+var sgXlU = f("isResponsible", &pBoolean, nil, nil, kz, &egXlU)
+var sBzwY = s(&iBzwY, &mBzwY, nil, kU, &eBzwY)
+var srnOg = f("mlSyntheticDataParameters", &i4vZ8, &m4vZ8, nil, kT, &ernOg)
+var sQ3pb = s(&iQ3pb, nil, nil, ks, &eQ3pb)
+var suELi = s(&iuELi, &muELi, nil, kL, &euELi)
+var slzhJ = f("member", &iQ3pb, nil, nil, ks, &elzhJ)
+var sqltP = s(&iqltP, nil, nil, ks, &eqltP)
+var sYg6c = s(&iYg6c, &mYg6c, nil, kU, &eYg6c)
+var ssBQu = f("glue", &iV944, &mV944, nil, kT, &esBQu)
+var sPIlO = f("snowflake", &i290N, &m290N, nil, kT, &ePIlO)
+var s3vIG = f("athena", &iPen6, &mPen6, nil, kT, &e3vIG)
+var sANfO = f("databricks", &icIWl, &mcIWl, nil, kT, &eANfO)
+var s3iYJ = s(&i3iYJ, &m3iYJ, nil, ke, &e3iYJ)
+var svK6d = f("GLUE", &pUnit, nil, nil, kT, &evK6d)
+var sn29D = f("SNOWFLAKE", &pUnit, nil, nil, kT, &en29D)
+var s0tYb = f("ATHENA", &pUnit, nil, nil, kT, &e0tYb)
+var sMjNH = f("DATABRICKS", &pUnit, nil, nil, kT, &eMjNH)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &inU9A, nil, nil, ks, &eliN7)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var shWeZ = s(&ihWeZ, &mhWeZ, nil, ke, &ehWeZ)
+var sgXwX = f("CANCELLED", &pUnit, nil, nil, kT, &egXwX)
+var sRkTa = s(&iRkTa, nil, nil, ks, &eRkTa)
+var sOkKV = s(&iOkKV, &mOkKV, &t111, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var sh8mH = s(&ih8mH, &mh8mH, nil, kT, &eh8mH)
+var sPvA3 = f("queryCompute", &iAG0r, &mAG0r, nil, kT, &ePvA3)
+var seKFX = f("machineLearning", &ikFXS, &mkFXS, nil, kT, &eeKFX)
+var sYY5y = f("jobCompute", &ik7fS, &mk7fS, nil, kT, &eYY5y)
+var sunL2 = s(&iunL2, nil, nil, ki, &eunL2)
+var sInXU = s(&iInXU, nil, nil, ks, &eInXU)
+var sOfYK = s(&iOfYK, &mOfYK, &t112, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iKUWJ, &mKUWJ, nil, ke, &epjkU)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &pString, nil, nil, ks, &eAgyP)
+var sfV2R = f("message", &pString, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var sxjw3 = f("INVALID_CONFIGURATION", &pUnit, nil, nil, kT, &exjw3)
+var sjjYZ = f("INVALID_QUERY", &pUnit, nil, nil, kT, &ejjYZ)
+var s9NBG = f("IAM_SYNCHRONIZATION_DELAY", &pUnit, nil, nil, kT, &e9NBG)
+var sT8Fv = s(&iT8Fv, &mT8Fv, nil, kT, &eT8Fv)
+var sAi0n = f("type", &iOfYz, &mOfYz, nil, ke, &eAi0n)
+var sDZPX = f("number", &pInteger, nil, nil, ki, &eDZPX)
+var sx93m = f("properties", &i0CMw, &m0CMw, nil, kU, &ex93m)
+var s0CMw = s(&i0CMw, &m0CMw, nil, kU, &e0CMw)
+var s0bpb = f("spark", &iV8Wk, &mV8Wk, nil, kM, &e0bpb)
+var sOfYz = s(&iOfYz, &mOfYz, nil, ke, &eOfYz)
+var siq4X = f("CR1X", &pUnit, nil, nil, kT, &eiq4X)
+var sjEgF = f("CR4X", &pUnit, nil, nil, kT, &ejEgF)
+var sgZU6 = f("CR8X", &pUnit, nil, nil, kT, &egZU6)
+var smPFY = s(&imPFY, &mmPFY, nil, kT, &emPFY)
+var s5TlF = f("collaborationIdentifier", &ilRtc, nil, &t113, ks, &e5TlF)
+var sEtRv = f("analysisTemplateArns", &iyI3Y, &myI3Y, nil, kL, &eEtRv)
+var sFPFD = s(&iFPFD, &mFPFD, nil, kT, &eFPFD)
+var sjWvy = f("collaborationAnalysisTemplates", &ijLzM, &mjLzM, nil, kL, &ejWvy)
+var spOPU = f("errors", &iMJX9, &mMJX9, nil, kL, &epOPU)
+var sgznC = s(&igznC, &mgznC, nil, kT, &egznC)
+var sZ7kb = f("collaborationIdentifier", &ilRtc, nil, &t113, ks, &eZ7kb)
+var sOzCf = f("schemaAnalysisRuleRequests", &iYIev, &mYIev, nil, kL, &eOzCf)
+var sDoEq = s(&iDoEq, &mDoEq, nil, kT, &eDoEq)
+var sNvot = f("analysisRules", &iY7Kj, &mY7Kj, nil, kL, &eNvot)
+var sMXag = f("errors", &iRg0O, &mRg0O, nil, kL, &eMXag)
+var s8Q3g = s(&i8Q3g, &m8Q3g, nil, kT, &e8Q3g)
+var snI58 = f("collaborationIdentifier", &ilRtc, nil, &t113, ks, &enI58)
+var saW2X = f("names", &iuELi, &muELi, nil, kL, &eaW2X)
+var sr2CE = s(&ir2CE, &mr2CE, nil, kT, &er2CE)
+var sDfgJ = f("schemas", &ivQmH, &mvQmH, nil, kL, &eDfgJ)
+var s8rQO = f("errors", &ibZoh, &mbZoh, nil, kL, &e8rQO)
+var sze8P = s(&ize8P, &mze8P, nil, kT, &eze8P)
+var soAgA = f("description", &itFqn, nil, nil, ks, &eoAgA)
+var sSzJ8 = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &eSzJ8)
+var s4ZDx = f("name", &iQ3pb, nil, nil, ks, &e4ZDx)
+var sa6Jw = f("format", &iHt4V, &mHt4V, nil, ke, &ea6Jw)
+var sfXs7 = f("source", &iQOvb, &mQOvb, nil, kU, &efXs7)
+var s1pLi = f("tags", &i3suJ, &m3suJ, nil, kM, &e1pLi)
+var suncW = f("analysisParameters", &iuV4x, &muV4x, nil, kL, &euncW)
+var se6al = f("schema", &iLHmG, &mLHmG, nil, kT, &ee6al)
+var szU9e = f("errorMessageConfiguration", &i37VH, &m37VH, nil, kT, &ezU9e)
+var sUWac = f("syntheticDataParameters", &iBzwY, &mBzwY, nil, kU, &eUWac)
+var shRhr = s(&ihRhr, &mhRhr, nil, kT, &ehRhr)
+var sNzEx = f("analysisTemplate", &iIrtx, &mIrtx, nil, kT, &eNzEx)
+var sVhBN = s(&iVhBN, &mVhBN, nil, kT, &eVhBN)
+var smTA1 = f("collaborationIdentifier", &ilRtc, nil, &t113, ks, &emTA1)
+var sqpIA = f("changes", &iy2yd, &my2yd, nil, kL, &eqpIA)
+var sz2yI = s(&iz2yI, &mz2yI, nil, kT, &ez2yI)
+var sRX5i = f("collaborationChangeRequest", &iMr22, &mMr22, nil, kT, &eRX5i)
+var sgpSx = s(&igpSx, &mgpSx, nil, kT, &egpSx)
+var sSYjT = f("members", &iZTCq, &mZTCq, nil, kL, &eSYjT)
+var szlBN = f("name", &iyrfh, nil, nil, ks, &ezlBN)
+var s32Ag = f("description", &i7RIV, nil, nil, ks, &e32Ag)
+var sp8WF = f("creatorMemberAbilities", &i7MgN, &m7MgN, nil, kL, &ep8WF)
+var s0M9b = f("creatorMLMemberAbilities", &ikBmu, &mkBmu, nil, kT, &e0M9b)
+var stbLc = f("creatorDisplayName", &iKtJd, nil, nil, ks, &etbLc)
+var stN5b = f("dataEncryptionMetadata", &im1u4, &mm1u4, nil, kT, &etN5b)
+var ssakl = f("queryLogStatus", &iwfsA, &mwfsA, nil, ke, &esakl)
+var s7fR7 = f("jobLogStatus", &iFMrj, &mFMrj, nil, ke, &e7fR7)
+var sEeDL = f("tags", &i3suJ, &m3suJ, nil, kM, &eEeDL)
+var s7bCV = f("creatorPaymentConfiguration", &i5a0o, &m5a0o, nil, kT, &e7bCV)
+var sfGoo = f("analyticsEngine", &iBGP7, &mBGP7, nil, ke, &efGoo)
+var sWIM4 = f("autoApprovedChangeRequestTypes", &iYE1s, &mYE1s, nil, kL, &eWIM4)
+var sSTJr = f("allowedResultRegions", &ivKMR, &mvKMR, nil, kL, &eSTJr)
+var sae09 = f("isMetricsEnabled", &pBoolean, nil, nil, kz, &eae09)
+var sNboP = s(&iNboP, &mNboP, nil, kT, &eNboP)
+var s1bjs = f("collaboration", &iT55K, &mT55K, nil, kT, &e1bjs)
+var s7CMl = s(&i7CMl, &m7CMl, nil, kT, &e7CMl)
+var sbpNK = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &ebpNK)
+var syvem = f("configuredAudienceModelArn", &iXDgj, nil, nil, ks, &eyvem)
+var s48kh = f("configuredAudienceModelAssociationName", &iyWQ8, nil, nil, ks, &e48kh)
+var sxGWn = f("manageResourcePolicies", &pBoolean, nil, nil, kz, &exGWn)
+var swq9Y = f("tags", &i3suJ, &m3suJ, nil, kM, &ewq9Y)
+var suQIm = f("description", &itFqn, nil, nil, ks, &euQIm)
+var sm4Ut = s(&im4Ut, &mm4Ut, nil, kT, &em4Ut)
+var shbV0 = f("configuredAudienceModelAssociation", &iCoym, &mCoym, nil, kT, &ehbV0)
+var s7pqS = s(&i7pqS, &m7pqS, nil, kT, &e7pqS)
+var sKYVs = f("configuredTableIdentifier", &iqFaf, nil, &t113, ks, &eKYVs)
+var sbXay = f("analysisRuleType", &iZuZW, &mZuZW, nil, ke, &ebXay)
+var s2R9U = f("analysisRulePolicy", &iGZxn, &mGZxn, nil, kU, &e2R9U)
+var sMmv8 = s(&iMmv8, &mMmv8, nil, kT, &eMmv8)
+var soHU5 = f("analysisRule", &i7G0n, &m7G0n, nil, kT, &eoHU5)
+var simkG = s(&iimkG, &mimkG, nil, kT, &eimkG)
+var s3HFA = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &e3HFA)
+var skG2y = f("configuredTableAssociationIdentifier", &itXxi, nil, &t113, ks, &ekG2y)
+var s2FVa = f("analysisRuleType", &iHjwi, &mHjwi, nil, ke, &e2FVa)
+var s7S6K = f("analysisRulePolicy", &iFLoO, &mFLoO, nil, kU, &e7S6K)
+var sytqm = s(&iytqm, &mytqm, nil, kT, &eytqm)
+var sXOpL = f("analysisRule", &iKguQ, &mKguQ, nil, kT, &eXOpL)
+var siC4I = s(&iiC4I, &miC4I, nil, kT, &eiC4I)
+var sR6RB = f("name", &iQ3pb, nil, nil, ks, &eR6RB)
+var s8Fcg = f("description", &iqltP, nil, nil, ks, &e8Fcg)
+var sV9W3 = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &eV9W3)
+var sSM2J = f("configuredTableIdentifier", &iqFaf, nil, nil, ks, &eSM2J)
+var swXUw = f("roleArn", &iRsV6, nil, nil, ks, &ewXUw)
+var spw4j = f("tags", &i3suJ, &m3suJ, nil, kM, &epw4j)
+var s9H4M = s(&i9H4M, &m9H4M, nil, kT, &e9H4M)
+var sfP23 = f("configuredTableAssociation", &iXxjo, &mXxjo, nil, kT, &efP23)
+var shB3G = s(&ihB3G, &mhB3G, nil, kT, &ehB3G)
+var swqRN = f("name", &iKtJd, nil, nil, ks, &ewqRN)
+var sVsdg = f("description", &iqltP, nil, nil, ks, &eVsdg)
+var s6E1y = f("tableReference", &iYg6c, &mYg6c, nil, kU, &e6E1y)
+var smpSo = f("allowedColumns", &iMkJ9, &mMkJ9, nil, kL, &empSo)
+var s6fRC = f("analysisMethod", &iUO63, &mUO63, nil, ke, &e6fRC)
+var soJuy = f("selectedAnalysisMethods", &icHwc, &mcHwc, nil, kL, &eoJuy)
+var sGph4 = f("tags", &i3suJ, &m3suJ, nil, kM, &eGph4)
+var sUFKC = s(&iUFKC, &mUFKC, nil, kT, &eUFKC)
+var ssm5Y = f("configuredTable", &i9sJJ, &m9sJJ, nil, kT, &esm5Y)
+var sQvfC = s(&iQvfC, &mQvfC, nil, kT, &eQvfC)
+var sPm5N = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &ePm5N)
+var sijOO = f("name", &iQAIv, nil, nil, ks, &eijOO)
+var sx60T = f("description", &itFqn, nil, nil, ks, &ex60T)
+var sO4fm = f("inputReferenceConfig", &iK0ue, &mK0ue, nil, kT, &eO4fm)
+var sX4fx = f("tags", &i3suJ, &m3suJ, nil, kM, &eX4fx)
+var srvKI = f("kmsKeyArn", &icgMA, nil, nil, ks, &ervKI)
+var sHoJZ = s(&iHoJZ, &mHoJZ, nil, kT, &eHoJZ)
+var sk3XV = f("idMappingTable", &ismLR, &msmLR, nil, kT, &ek3XV)
+var sIQEC = s(&iIQEC, &mIQEC, nil, kT, &eIQEC)
+var sE6Lz = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &eE6Lz)
+var sM7Fv = f("inputReferenceConfig", &icQrr, &mcQrr, nil, kT, &eM7Fv)
+var sfegX = f("tags", &i3suJ, &m3suJ, nil, kM, &efegX)
+var sRBOL = f("name", &iVdFm, nil, nil, ks, &eRBOL)
+var sbCco = f("description", &itFqn, nil, nil, ks, &ebCco)
+var sdMkk = f("idMappingConfig", &iEd5g, &mEd5g, nil, kT, &edMkk)
+var sDPXo = s(&iDPXo, &mDPXo, nil, kT, &eDPXo)
+var sBwR4 = f("idNamespaceAssociation", &igrpB, &mgrpB, nil, kT, &eBwR4)
+var sdl2S = s(&idl2S, &mdl2S, nil, kT, &edl2S)
+var spVYz = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &epVYz)
+var sgCqX = f("intermediateTableIdentifier", &iOj9Q, nil, &t113, ks, &egCqX)
+var sM8XZ = f("analysisRuleType", &iizfV, &mizfV, nil, ke, &eM8XZ)
+var ssjtr = f("analysisRulePolicy", &i12Fp, &m12Fp, nil, kU, &esjtr)
+var sfqBZ = s(&ifqBZ, &mfqBZ, nil, kT, &efqBZ)
+var sWDas = f("analysisRule", &iKRv6, &mKRv6, nil, kT, &eWDas)
+var svDeD = s(&ivDeD, &mvDeD, nil, kT, &evDeD)
+var sFUBC = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &eFUBC)
+var s8QqY = f("name", &iKtJd, nil, nil, ks, &e8QqY)
+var sviTA = f("description", &itFqn, nil, nil, ks, &eviTA)
+var sfMqO = f("populationAnalysisConfiguration", &iJJZk, &mJJZk, nil, kU, &efMqO)
+var scIix = f("kmsKeyArn", &icgMA, nil, nil, ks, &ecIix)
+var sdviZ = f("retentionInDays", &pInteger, nil, nil, ki, &edviZ)
+var sKjv7 = f("tags", &i3suJ, &m3suJ, nil, kM, &eKjv7)
+var s9830 = s(&i9830, &m9830, nil, kT, &e9830)
+var sU2yn = f("intermediateTable", &ihILu, &mhILu, nil, kT, &eU2yn)
+var sISAf = s(&iISAf, &mISAf, nil, kT, &eISAf)
+var sqyK0 = f("collaborationIdentifier", &ilRtc, nil, nil, ks, &eqyK0)
+var sRN1F = f("queryLogStatus", &i21nD, &m21nD, nil, ke, &eRN1F)
+var sWetn = f("jobLogStatus", &i6D7N, &m6D7N, nil, ke, &eWetn)
+var ssXI9 = f("tags", &i3suJ, &m3suJ, nil, kM, &esXI9)
+var saUj1 = f("defaultResultConfiguration", &iz5vR, &mz5vR, nil, kT, &eaUj1)
+var sQO6V = f("defaultJobResultConfiguration", &iXFTW, &mXFTW, nil, kT, &eQO6V)
+var sHMcX = f("paymentConfiguration", &ililG, &mlilG, nil, kT, &eHMcX)
+var soBW3 = f("isMetricsEnabled", &pBoolean, nil, nil, kz, &eoBW3)
+var skpOS = s(&ikpOS, &mkpOS, nil, kT, &ekpOS)
+var sLeUr = f("membership", &iEUhQ, &mEUhQ, nil, kT, &eLeUr)
+var sikBi = s(&iikBi, &mikBi, nil, kT, &eikBi)
+var ssU49 = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &esU49)
+var su6lk = f("autoRefresh", &iU1S0, &mU1S0, nil, ke, &eu6lk)
+var sd3lS = f("privacyBudgetType", &iB8Qq, &mB8Qq, nil, ke, &ed3lS)
+var s18ET = f("parameters", &ixC0H, &mxC0H, nil, kU, &e18ET)
+var s0dKo = f("tags", &i3suJ, &m3suJ, nil, kM, &e0dKo)
+var s3tdF = s(&i3tdF, &m3tdF, nil, kT, &e3tdF)
+var sYcKu = f("privacyBudgetTemplate", &iMGeF, &mMGeF, nil, kT, &eYcKu)
+var sfYdA = s(&ifYdA, &mfYdA, nil, kT, &efYdA)
+var spX64 = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &epX64)
+var sUg02 = f("analysisTemplateIdentifier", &ixKFr, nil, &t113, ks, &eUg02)
+var sl6qf = s(&il6qf, nil, nil, kT, &el6qf)
+var sB5QB = s(&iB5QB, &mB5QB, nil, kT, &eB5QB)
+var s4CIa = f("collaborationIdentifier", &ilRtc, nil, &t113, ks, &e4CIa)
+var sLUj0 = s(&iLUj0, nil, nil, kT, &eLUj0)
+var sJACq = s(&iJACq, &mJACq, nil, kT, &eJACq)
+var sPr0Y = f("configuredAudienceModelAssociationIdentifier", &ikkD8, nil, &t113, ks, &ePr0Y)
+var sbF9O = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &ebF9O)
+var stFHT = s(&itFHT, nil, nil, kT, &etFHT)
+var s8aS0 = s(&i8aS0, &m8aS0, nil, kT, &e8aS0)
+var sOQjE = f("configuredTableIdentifier", &iqFaf, nil, &t113, ks, &eOQjE)
+var sXWYl = f("analysisRuleType", &iZuZW, &mZuZW, &t113, ke, &eXWYl)
+var smk0p = s(&imk0p, nil, nil, kT, &emk0p)
+var sRDhn = s(&iRDhn, &mRDhn, nil, kT, &eRDhn)
+var sxkPJ = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &exkPJ)
+var suJl5 = f("configuredTableAssociationIdentifier", &itXxi, nil, &t113, ks, &euJl5)
+var sFlWr = f("analysisRuleType", &iHjwi, &mHjwi, &t113, ke, &eFlWr)
+var sDF35 = s(&iDF35, nil, nil, kT, &eDF35)
+var s3r0w = s(&i3r0w, &m3r0w, nil, kT, &e3r0w)
+var sL4sG = f("configuredTableAssociationIdentifier", &itXxi, nil, &t113, ks, &eL4sG)
+var sBCbz = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &eBCbz)
+var sl58O = s(&il58O, nil, nil, kT, &el58O)
+var sePuv = s(&iePuv, &mePuv, nil, kT, &eePuv)
+var sCj4Z = f("configuredTableIdentifier", &iqFaf, nil, &t113, ks, &eCj4Z)
+var sE6gM = s(&iE6gM, nil, nil, kT, &eE6gM)
+var sjsFn = s(&ijsFn, &mjsFn, nil, kT, &ejsFn)
+var sPNsj = f("idMappingTableIdentifier", &iInXU, nil, &t113, ks, &ePNsj)
+var sptXW = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &eptXW)
+var sHxJJ = s(&iHxJJ, nil, nil, kT, &eHxJJ)
+var swjMH = s(&iwjMH, &mwjMH, nil, kT, &ewjMH)
+var srtI0 = f("idNamespaceAssociationIdentifier", &iYiYf, nil, &t113, ks, &ertI0)
+var sQhob = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &eQhob)
+var s7i1O = s(&i7i1O, nil, nil, kT, &e7i1O)
+var sGmFf = s(&iGmFf, &mGmFf, nil, kT, &eGmFf)
+var sG9HJ = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &eG9HJ)
+var sV0cn = f("intermediateTableIdentifier", &iOj9Q, nil, &t113, ks, &eV0cn)
+var s2XQk = f("analysisRuleType", &iizfV, &mizfV, &t113, ke, &e2XQk)
+var snW89 = s(&inW89, nil, nil, kT, &enW89)
+var sM5bW = s(&iM5bW, &mM5bW, nil, kT, &eM5bW)
+var skIEQ = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &ekIEQ)
+var sxBk8 = f("intermediateTableIdentifier", &iOj9Q, nil, &t113, ks, &exBk8)
+var swAir = s(&iwAir, nil, nil, kT, &ewAir)
+var sDAsz = s(&iDAsz, &mDAsz, nil, kT, &eDAsz)
+var s9rrg = f("collaborationIdentifier", &ilRtc, nil, &t113, ks, &e9rrg)
+var sq9sq = f("accountId", &iB6R6, nil, &t113, ks, &eq9sq)
+var suQrj = s(&iuQrj, nil, nil, kT, &euQrj)
+var sxTog = s(&ixTog, &mxTog, nil, kT, &exTog)
+var shhIV = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &ehhIV)
+var sy0mH = s(&iy0mH, nil, nil, kT, &ey0mH)
+var sosAs = s(&iosAs, &mosAs, nil, kT, &eosAs)
+var s8CTZ = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &e8CTZ)
+var s0A8y = f("privacyBudgetTemplateIdentifier", &izSsp, nil, &t113, ks, &e0A8y)
+var sqMeX = s(&iqMeX, nil, nil, kT, &eqMeX)
+var s3fXc = s(&i3fXc, &m3fXc, nil, kT, &e3fXc)
+var spPIp = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &epPIp)
+var s1EEF = f("intermediateTableName", &iKtJd, nil, nil, ks, &e1EEF)
+var suGuJ = f("includeDescendants", &pBoolean, nil, nil, kz, &euGuJ)
+var squKj = s(&iquKj, nil, nil, kT, &equKj)
+var sOfQA = s(&iOfQA, &mOfQA, nil, kT, &eOfQA)
+var ssEbL = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &esEbL)
+var sbOeb = f("analysisLogExportIdentifier", &iwhR6, nil, &t113, ks, &ebOeb)
+var sZwZZ = s(&iZwZZ, &mZwZZ, nil, kT, &eZwZZ)
+var sjQTi = f("analysisLogExport", &i9Aa0, &m9Aa0, nil, kT, &ejQTi)
+var s8ON8 = s(&i8ON8, &m8ON8, nil, kT, &e8ON8)
+var s5gFb = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &e5gFb)
+var s0FUk = f("analysisTemplateIdentifier", &ixKFr, nil, &t113, ks, &e0FUk)
+var sW0au = s(&iW0au, &mW0au, nil, kT, &eW0au)
+var sutD8 = f("analysisTemplate", &iIrtx, &mIrtx, nil, kT, &eutD8)
+var sqwsO = s(&iqwsO, &mqwsO, nil, kT, &eqwsO)
+var sjxqx = f("collaborationIdentifier", &ilRtc, nil, &t113, ks, &ejxqx)
+var ssycI = f("analysisTemplateArn", &i6ErK, nil, &t113, ks, &esycI)
+var sh7Em = s(&ih7Em, &mh7Em, nil, kT, &eh7Em)
+var sF5nO = f("collaborationAnalysisTemplate", &i0YSi, &m0YSi, nil, kT, &eF5nO)
+var sjf4C = s(&ijf4C, &mjf4C, nil, kT, &ejf4C)
+var sXnH7 = f("collaborationIdentifier", &ilRtc, nil, &t113, ks, &eXnH7)
+var s4Fy9 = f("changeRequestIdentifier", &ihrsv, nil, &t113, ks, &e4Fy9)
+var siUOn = s(&iiUOn, &miUOn, nil, kT, &eiUOn)
+var s4RwI = f("collaborationChangeRequest", &iMr22, &mMr22, nil, kT, &e4RwI)
+var s9ZnL = s(&i9ZnL, &m9ZnL, nil, kT, &e9ZnL)
+var scpbR = f("collaborationIdentifier", &ilRtc, nil, &t113, ks, &ecpbR)
+var sVZTk = f("configuredAudienceModelAssociationIdentifier", &ikkD8, nil, &t113, ks, &eVZTk)
+var sRp7S = s(&iRp7S, &mRp7S, nil, kT, &eRp7S)
+var sK5pt = f("collaborationConfiguredAudienceModelAssociation", &iR6F1, &mR6F1, nil, kT, &eK5pt)
+var sdlro = s(&idlro, &mdlro, nil, kT, &edlro)
+var soTOL = f("collaborationIdentifier", &ilRtc, nil, &t113, ks, &eoTOL)
+var sMEBM = f("idNamespaceAssociationIdentifier", &iYiYf, nil, &t113, ks, &eMEBM)
+var snesG = s(&inesG, &mnesG, nil, kT, &enesG)
+var s0LVP = f("collaborationIdNamespaceAssociation", &iI8Pg, &mI8Pg, nil, kT, &e0LVP)
+var sfNmK = s(&ifNmK, &mfNmK, nil, kT, &efNmK)
+var sqXL9 = f("collaborationIdentifier", &ilRtc, nil, &t113, ks, &eqXL9)
+var sEGSe = s(&iEGSe, &mEGSe, nil, kT, &eEGSe)
+var syqGf = f("collaboration", &iT55K, &mT55K, nil, kT, &eyqGf)
+var si7JX = s(&ii7JX, &mi7JX, nil, kT, &ei7JX)
+var sEkHu = f("collaborationIdentifier", &ilRtc, nil, &t113, ks, &eEkHu)
+var sOQwC = f("privacyBudgetTemplateIdentifier", &izSsp, nil, &t113, ks, &eOQwC)
+var sTWQY = s(&iTWQY, &mTWQY, nil, kT, &eTWQY)
+var sIgVi = f("collaborationPrivacyBudgetTemplate", &iEuBH, &mEuBH, nil, kT, &eIgVi)
+var sqgtI = s(&iqgtI, &mqgtI, nil, kT, &eqgtI)
+var svhwv = f("configuredAudienceModelAssociationIdentifier", &ikkD8, nil, &t113, ks, &evhwv)
+var sO166 = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &eO166)
+var sHzq4 = s(&iHzq4, &mHzq4, nil, kT, &eHzq4)
+var sQoRb = f("configuredAudienceModelAssociation", &iCoym, &mCoym, nil, kT, &eQoRb)
+var sbwnm = s(&ibwnm, &mbwnm, nil, kT, &ebwnm)
+var spKWJ = f("configuredTableIdentifier", &iqFaf, nil, &t113, ks, &epKWJ)
+var sZLhH = f("analysisRuleType", &iZuZW, &mZuZW, &t113, ke, &eZLhH)
+var sdJ4T = s(&idJ4T, &mdJ4T, nil, kT, &edJ4T)
+var s49gI = f("analysisRule", &i7G0n, &m7G0n, nil, kT, &e49gI)
+var sXUaQ = s(&iXUaQ, &mXUaQ, nil, kT, &eXUaQ)
+var sdk7b = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &edk7b)
+var sr4bf = f("configuredTableAssociationIdentifier", &itXxi, nil, &t113, ks, &er4bf)
+var stdk3 = f("analysisRuleType", &iHjwi, &mHjwi, &t113, ke, &etdk3)
+var sjseO = s(&ijseO, &mjseO, nil, kT, &ejseO)
+var sy2Jh = f("analysisRule", &iKguQ, &mKguQ, nil, kT, &ey2Jh)
+var s4Vm5 = s(&i4Vm5, &m4Vm5, nil, kT, &e4Vm5)
+var sqVw1 = f("configuredTableAssociationIdentifier", &itXxi, nil, &t113, ks, &eqVw1)
+var sbMTx = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &ebMTx)
+var sBb0y = s(&iBb0y, &mBb0y, nil, kT, &eBb0y)
+var si6qE = f("configuredTableAssociation", &iXxjo, &mXxjo, nil, kT, &ei6qE)
+var s45Mt = s(&i45Mt, &m45Mt, nil, kT, &e45Mt)
+var s6H7R = f("configuredTableIdentifier", &iqFaf, nil, &t113, ks, &e6H7R)
+var sBI3n = s(&iBI3n, &mBI3n, nil, kT, &eBI3n)
+var syqOj = f("configuredTable", &i9sJJ, &m9sJJ, nil, kT, &eyqOj)
+var sTSpK = s(&iTSpK, &mTSpK, nil, kT, &eTSpK)
+var shOYk = f("idMappingTableIdentifier", &iInXU, nil, &t113, ks, &ehOYk)
+var suLFf = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &euLFf)
+var smpUs = s(&impUs, &mmpUs, nil, kT, &empUs)
+var sDEtW = f("idMappingTable", &ismLR, &msmLR, nil, kT, &eDEtW)
+var ssRq7 = s(&isRq7, &msRq7, nil, kT, &esRq7)
+var sLIei = f("idNamespaceAssociationIdentifier", &iYiYf, nil, &t113, ks, &eLIei)
+var stE7Q = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &etE7Q)
+var sxhQM = s(&ixhQM, &mxhQM, nil, kT, &exhQM)
+var ss8Mf = f("idNamespaceAssociation", &igrpB, &mgrpB, nil, kT, &es8Mf)
+var saebB = s(&iaebB, &maebB, nil, kT, &eaebB)
+var sLRDm = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &eLRDm)
+var sdyZz = f("intermediateTableIdentifier", &iOj9Q, nil, &t113, ks, &edyZz)
+var s2yIx = f("analysisRuleType", &iizfV, &mizfV, &t113, ke, &e2yIx)
+var s2OlU = s(&i2OlU, &m2OlU, nil, kT, &e2OlU)
+var s1pV3 = f("analysisRule", &iKRv6, &mKRv6, nil, kT, &e1pV3)
+var smS9d = s(&imS9d, &mmS9d, nil, kT, &emS9d)
+var shP36 = f("intermediateTableIdentifier", &iOj9Q, nil, &t113, ks, &ehP36)
+var sb90y = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &eb90y)
+var sFSr5 = s(&iFSr5, &mFSr5, nil, kT, &eFSr5)
+var sxIgR = f("intermediateTable", &ihILu, &mhILu, nil, kT, &exIgR)
+var s6yJK = s(&i6yJK, &m6yJK, nil, kT, &e6yJK)
+var sP0t1 = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &eP0t1)
+var sYWDa = s(&iYWDa, &mYWDa, nil, kT, &eYWDa)
+var sF33c = f("membership", &iEUhQ, &mEUhQ, nil, kT, &eF33c)
+var sGi60 = s(&iGi60, &mGi60, nil, kT, &eGi60)
+var sf0Jd = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &ef0Jd)
+var s1Lyq = f("privacyBudgetTemplateIdentifier", &izSsp, nil, &t113, ks, &e1Lyq)
+var sGGT6 = s(&iGGT6, &mGGT6, nil, kT, &eGGT6)
+var siPZc = f("privacyBudgetTemplate", &iMGeF, &mMGeF, nil, kT, &eiPZc)
+var s5Si5 = s(&i5Si5, &m5Si5, nil, kT, &e5Si5)
+var sfB26 = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &efB26)
+var sz2ys = f("protectedJobIdentifier", &iIstg, nil, &t113, ks, &ez2ys)
+var s6MUh = s(&i6MUh, &m6MUh, nil, kT, &e6MUh)
+var sXyCw = f("protectedJob", &ivLPn, &mvLPn, nil, kT, &eXyCw)
+var sCMd4 = s(&iCMd4, &mCMd4, nil, kT, &eCMd4)
+var sAR0y = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &eAR0y)
+var stlbv = f("protectedQueryIdentifier", &ipqir, nil, &t113, ks, &etlbv)
+var sitgT = s(&iitgT, &mitgT, nil, kT, &eitgT)
+var sioQP = f("protectedQuery", &iU3aW, &mU3aW, nil, kT, &eioQP)
+var smL4M = s(&imL4M, &mmL4M, nil, kT, &emL4M)
+var sWaW7 = f("collaborationIdentifier", &ilRtc, nil, &t113, ks, &eWaW7)
+var sKZKF = f("name", &iQ3pb, nil, &t113, ks, &eKZKF)
+var s4Oju = f("type", &if9Eq, &mf9Eq, &t113, ke, &e4Oju)
+var skam5 = s(&ikam5, &mkam5, nil, kT, &ekam5)
+var s2Jfh = f("analysisRule", &iI2JG, &mI2JG, nil, kT, &e2Jfh)
+var srpPI = s(&irpPI, &mrpPI, nil, kT, &erpPI)
+var sr3BF = f("collaborationIdentifier", &ilRtc, nil, &t113, ks, &er3BF)
+var sxnmB = f("name", &iQ3pb, nil, &t113, ks, &exnmB)
+var swPPY = s(&iwPPY, &mwPPY, nil, kT, &ewPPY)
+var srS0g = f("schema", &iSd7q, &mSd7q, nil, kT, &erS0g)
+var sBPyo = s(&iBPyo, &mBPyo, nil, kT, &eBPyo)
+var sWcYZ = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &eWcYZ)
+var sEdKQ = f("analysisIdentifier", &iInXU, nil, &t114, ks, &eEdKQ)
+var secgJ = f("status", &izYy3, &mzYy3, &t115, ke, &eecgJ)
+var sraxM = f("nextToken", &iMfLZ, nil, &t116, ks, &eraxM)
+var so5Av = f("maxResults", &iXYwW, nil, &t117, ki, &eo5Av)
+var stvZA = s(&itvZA, &mtvZA, nil, kT, &etvZA)
+var saiv5 = f("nextToken", &iMfLZ, nil, nil, ks, &eaiv5)
+var s8mOI = f("analysisLogExports", &iSDQy, &mSDQy, nil, kL, &e8mOI)
+var sVhTI = s(&iVhTI, &mVhTI, nil, kT, &eVhTI)
+var sRmJI = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &eRmJI)
+var summz = f("nextToken", &iMfLZ, nil, &t116, ks, &eummz)
+var svt2e = f("maxResults", &iXYwW, nil, &t117, ki, &evt2e)
+var sOEIO = s(&iOEIO, &mOEIO, nil, kT, &eOEIO)
+var sgyfh = f("nextToken", &iMfLZ, nil, nil, ks, &egyfh)
+var szkWZ = f("analysisTemplateSummaries", &iUQmF, &mUQmF, nil, kL, &ezkWZ)
+var sMBid = s(&iMBid, &mMBid, nil, kT, &eMBid)
+var soT9T = f("collaborationIdentifier", &ilRtc, nil, &t113, ks, &eoT9T)
+var swjAR = f("nextToken", &iMfLZ, nil, &t116, ks, &ewjAR)
+var s6YvR = f("maxResults", &iXYwW, nil, &t117, ki, &e6YvR)
+var s3Gph = s(&i3Gph, &m3Gph, nil, kT, &e3Gph)
+var svArk = f("nextToken", &iMfLZ, nil, nil, ks, &evArk)
+var s55HU = f("collaborationAnalysisTemplateSummaries", &i8nAB, &m8nAB, nil, kL, &e55HU)
+var sMQCQ = s(&iMQCQ, &mMQCQ, nil, kT, &eMQCQ)
+var sDO0S = f("collaborationIdentifier", &ilRtc, nil, &t113, ks, &eDO0S)
+var sLcar = f("status", &ir4Pe, &mr4Pe, &t115, ke, &eLcar)
+var sjaxy = f("nextToken", &iMfLZ, nil, &t116, ks, &ejaxy)
+var sQ6Rg = f("maxResults", &iXYwW, nil, &t117, ki, &eQ6Rg)
+var s1q6y = s(&i1q6y, &m1q6y, nil, kT, &e1q6y)
+var sYDO1 = f("collaborationChangeRequestSummaries", &iai4I, &mai4I, nil, kL, &eYDO1)
+var spYyf = f("nextToken", &iMfLZ, nil, nil, ks, &epYyf)
+var sLViF = s(&iLViF, &mLViF, nil, kT, &eLViF)
+var sQzDB = f("collaborationIdentifier", &ilRtc, nil, &t113, ks, &eQzDB)
+var sip6b = f("nextToken", &iMfLZ, nil, &t116, ks, &eip6b)
+var s8sId = f("maxResults", &iXYwW, nil, &t117, ki, &e8sId)
+var sTeQM = s(&iTeQM, &mTeQM, nil, kT, &eTeQM)
+var szigK = f("collaborationConfiguredAudienceModelAssociationSummaries", &if7bf, &mf7bf, nil, kL, &ezigK)
+var slWQf = f("nextToken", &iMfLZ, nil, nil, ks, &elWQf)
+var sSrxM = s(&iSrxM, &mSrxM, nil, kT, &eSrxM)
+var scMGF = f("collaborationIdentifier", &ilRtc, nil, &t113, ks, &ecMGF)
+var ssYl1 = f("nextToken", &iMfLZ, nil, &t116, ks, &esYl1)
+var sRP40 = f("maxResults", &iXYwW, nil, &t117, ki, &eRP40)
+var stmNb = s(&itmNb, &mtmNb, nil, kT, &etmNb)
+var sYQOu = f("nextToken", &iMfLZ, nil, nil, ks, &eYQOu)
+var s71LL = f("collaborationIdNamespaceAssociationSummaries", &iKvdu, &mKvdu, nil, kL, &e71LL)
+var sfW3D = s(&ifW3D, &mfW3D, nil, kT, &efW3D)
+var sBQ8M = f("collaborationIdentifier", &ilRtc, nil, &t113, ks, &eBQ8M)
+var sAJcQ = f("privacyBudgetType", &iB8Qq, &mB8Qq, &t118, ke, &eAJcQ)
+var sgcEi = f("maxResults", &iXYwW, nil, &t117, ki, &egcEi)
+var s6Csk = f("nextToken", &iMfLZ, nil, &t116, ks, &e6Csk)
+var sQ9bd = f("accessBudgetResourceArn", &igsgF, nil, &t119, ks, &eQ9bd)
+var s6VHK = s(&i6VHK, &m6VHK, nil, kT, &e6VHK)
+var sRdoY = f("collaborationPrivacyBudgetSummaries", &ibRAU, &mbRAU, nil, kL, &eRdoY)
+var sPAUL = f("nextToken", &iMfLZ, nil, nil, ks, &ePAUL)
+var sPqz3 = s(&iPqz3, &mPqz3, nil, kT, &ePqz3)
+var szt71 = f("collaborationIdentifier", &ilRtc, nil, &t113, ks, &ezt71)
+var sTBek = f("nextToken", &iMfLZ, nil, &t116, ks, &eTBek)
+var sp5Va = f("maxResults", &iXYwW, nil, &t117, ki, &ep5Va)
+var shRmm = s(&ihRmm, &mhRmm, nil, kT, &ehRmm)
+var s5Jj4 = f("nextToken", &iMfLZ, nil, nil, ks, &e5Jj4)
+var s8tJy = f("collaborationPrivacyBudgetTemplateSummaries", &iDj32, &mDj32, nil, kL, &e8tJy)
+var sX6g4 = s(&iX6g4, &mX6g4, nil, kT, &eX6g4)
+var skzOa = f("nextToken", &iMfLZ, nil, &t116, ks, &ekzOa)
+var s4HZ7 = f("maxResults", &iXYwW, nil, &t117, ki, &e4HZ7)
+var s7Blx = f("memberStatus", &i7LWJ, nil, &t120, ks, &e7Blx)
+var sRDAR = s(&iRDAR, &mRDAR, nil, kT, &eRDAR)
+var sLnHV = f("nextToken", &iMfLZ, nil, nil, ks, &eLnHV)
+var skRPb = f("collaborationList", &i37Xn, &m37Xn, nil, kL, &ekRPb)
+var svail = s(&ivail, &mvail, nil, kT, &evail)
+var sCa0Q = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &eCa0Q)
+var ssHFK = f("nextToken", &iMfLZ, nil, &t116, ks, &esHFK)
+var sxacy = f("maxResults", &iXYwW, nil, &t117, ki, &exacy)
+var sq0wZ = s(&iq0wZ, &mq0wZ, nil, kT, &eq0wZ)
+var sbXnJ = f("configuredAudienceModelAssociationSummaries", &ikC51, &mkC51, nil, kL, &ebXnJ)
+var sxOlY = f("nextToken", &iMfLZ, nil, nil, ks, &exOlY)
+var sQXTr = s(&iQXTr, &mQXTr, nil, kT, &eQXTr)
+var sJwZb = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &eJwZb)
+var sdtX5 = f("nextToken", &iMfLZ, nil, &t116, ks, &edtX5)
+var smNBc = f("maxResults", &iXYwW, nil, &t117, ki, &emNBc)
+var sKWLy = s(&iKWLy, &mKWLy, nil, kT, &eKWLy)
+var soWTX = f("configuredTableAssociationSummaries", &iyKYs, &myKYs, nil, kL, &eoWTX)
+var sMNS2 = f("nextToken", &iMfLZ, nil, nil, ks, &eMNS2)
+var sRZt7 = s(&iRZt7, &mRZt7, nil, kT, &eRZt7)
+var sLI6J = f("nextToken", &iMfLZ, nil, &t116, ks, &eLI6J)
+var sHy8e = f("maxResults", &iXYwW, nil, &t117, ki, &eHy8e)
+var sGcYC = s(&iGcYC, &mGcYC, nil, kT, &eGcYC)
+var s7in4 = f("configuredTableSummaries", &iGb4M, &mGb4M, nil, kL, &e7in4)
+var sjXMS = f("nextToken", &iMfLZ, nil, nil, ks, &ejXMS)
+var sv7DF = s(&iv7DF, &mv7DF, nil, kT, &ev7DF)
+var s0LQc = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &e0LQc)
+var sR8xm = f("nextToken", &iMfLZ, nil, &t116, ks, &eR8xm)
+var sRFG7 = f("maxResults", &iXYwW, nil, &t117, ki, &eRFG7)
+var s45w9 = s(&i45w9, &m45w9, nil, kT, &e45w9)
+var s0gZ3 = f("idMappingTableSummaries", &iZsAf, &mZsAf, nil, kL, &e0gZ3)
+var sluxo = f("nextToken", &iMfLZ, nil, nil, ks, &eluxo)
+var sK1ab = s(&iK1ab, &mK1ab, nil, kT, &eK1ab)
+var sUFHZ = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &eUFHZ)
+var shB2Z = f("nextToken", &iMfLZ, nil, &t116, ks, &ehB2Z)
+var sLVJf = f("maxResults", &iXYwW, nil, &t117, ki, &eLVJf)
+var siedC = s(&iiedC, &miedC, nil, kT, &eiedC)
+var sjisc = f("nextToken", &iMfLZ, nil, nil, ks, &ejisc)
+var sJEEL = f("idNamespaceAssociationSummaries", &i7dSG, &m7dSG, nil, kL, &eJEEL)
+var sUeVE = s(&iUeVE, &mUeVE, nil, kT, &eUeVE)
+var s8EIZ = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &e8EIZ)
+var sLp4o = f("nextToken", &iMfLZ, nil, &t116, ks, &eLp4o)
+var szqCF = f("maxResults", &iXYwW, nil, &t117, ki, &ezqCF)
+var snk23 = s(&ink23, &mnk23, nil, kT, &enk23)
+var sFqQO = f("intermediateTableSummaries", &iIwp7, &mIwp7, nil, kL, &eFqQO)
+var sRYvO = f("nextToken", &iMfLZ, nil, nil, ks, &eRYvO)
+var ssrRe = s(&isrRe, &msrRe, nil, kT, &esrRe)
+var sc4v3 = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &ec4v3)
+var sG19C = f("intermediateTableIdentifier", &iOj9Q, nil, &t113, ks, &eG19C)
+var saTtC = f("nextToken", &iMfLZ, nil, &t116, ks, &eaTtC)
+var s4tAC = f("maxResults", &iXYwW, nil, &t117, ki, &e4tAC)
+var sbtHf = s(&ibtHf, &mbtHf, nil, kT, &ebtHf)
+var sfC4H = f("intermediateTableVersionSummaries", &iG1pR, &mG1pR, nil, kL, &efC4H)
+var s3yEd = f("nextToken", &iMfLZ, nil, nil, ks, &e3yEd)
+var sFX94 = s(&iFX94, &mFX94, nil, kT, &eFX94)
+var sNfj2 = f("nextToken", &iMfLZ, nil, &t116, ks, &eNfj2)
+var sblua = f("maxResults", &iXYwW, nil, &t117, ki, &eblua)
+var soHoD = f("status", &iQP7J, nil, &t115, ks, &eoHoD)
+var sjMwj = s(&ijMwj, &mjMwj, nil, kT, &ejMwj)
+var sDYLD = f("nextToken", &iMfLZ, nil, nil, ks, &eDYLD)
+var sZp1G = f("membershipSummaries", &i00yP, &m00yP, nil, kL, &eZp1G)
+var sGEuW = s(&iGEuW, &mGEuW, nil, kT, &eGEuW)
+var sLZvT = f("collaborationIdentifier", &ilRtc, nil, &t113, ks, &eLZvT)
+var spfAj = f("nextToken", &iMfLZ, nil, &t116, ks, &epfAj)
+var s8o2I = f("maxResults", &iXYwW, nil, &t117, ki, &e8o2I)
+var s0EDD = s(&i0EDD, &m0EDD, nil, kT, &e0EDD)
+var sPjIY = f("nextToken", &iMfLZ, nil, nil, ks, &ePjIY)
+var sHGrs = f("memberSummaries", &iD6Nb, &mD6Nb, nil, kL, &eHGrs)
+var sJetV = s(&iJetV, &mJetV, nil, kT, &eJetV)
+var s64iR = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &e64iR)
+var sCFP0 = f("privacyBudgetType", &iB8Qq, &mB8Qq, &t118, ke, &eCFP0)
+var sCbvi = f("nextToken", &iMfLZ, nil, &t116, ks, &eCbvi)
+var sbKX8 = f("maxResults", &iXYwW, nil, &t117, ki, &ebKX8)
+var srVjl = f("accessBudgetResourceArn", &igsgF, nil, &t119, ks, &erVjl)
+var sSLJb = s(&iSLJb, &mSLJb, nil, kT, &eSLJb)
+var soYS9 = f("privacyBudgetSummaries", &iVqta, &mVqta, nil, kL, &eoYS9)
+var sdkG4 = f("nextToken", &iMfLZ, nil, nil, ks, &edkG4)
+var sF5lV = s(&iF5lV, &mF5lV, nil, kT, &eF5lV)
+var spxyS = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &epxyS)
+var sb0ai = f("nextToken", &iMfLZ, nil, &t116, ks, &eb0ai)
+var snaM8 = f("maxResults", &iXYwW, nil, &t117, ki, &enaM8)
+var sDmxI = s(&iDmxI, &mDmxI, nil, kT, &eDmxI)
+var siNe3 = f("nextToken", &iMfLZ, nil, nil, ks, &eiNe3)
+var spoUQ = f("privacyBudgetTemplateSummaries", &iMvkQ, &mMvkQ, nil, kL, &epoUQ)
+var sH143 = s(&iH143, &mH143, nil, kT, &eH143)
+var s535s = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &e535s)
+var s3f4e = f("status", &iuQH5, &muQH5, &t115, ke, &e3f4e)
+var sHvfU = f("nextToken", &iMfLZ, nil, &t116, ks, &eHvfU)
+var sqoom = f("maxResults", &iXYwW, nil, &t117, ki, &eqoom)
+var spE7I = s(&ipE7I, &mpE7I, nil, kT, &epE7I)
+var svQ7m = f("nextToken", &iMfLZ, nil, nil, ks, &evQ7m)
+var sjeAx = f("protectedJobs", &ibBhb, &mbBhb, nil, kL, &ejeAx)
+var sHvP4 = s(&iHvP4, &mHvP4, nil, kT, &eHvP4)
+var ssLSR = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &esLSR)
+var sUZ6J = f("status", &iKAhX, nil, &t115, ks, &eUZ6J)
+var sCUZG = f("nextToken", &iMfLZ, nil, &t116, ks, &eCUZG)
+var sK4G8 = f("maxResults", &iXYwW, nil, &t117, ki, &eK4G8)
+var sAQl6 = s(&iAQl6, &mAQl6, nil, kT, &eAQl6)
+var s6Kq6 = f("nextToken", &iMfLZ, nil, nil, ks, &e6Kq6)
+var sY76Q = f("protectedQueries", &iHYYu, &mHYYu, nil, kL, &eY76Q)
+var sGChY = s(&iGChY, &mGChY, nil, kT, &eGChY)
+var sxJ11 = f("collaborationIdentifier", &ilRtc, nil, &t113, ks, &exJ11)
+var sEbgB = f("schemaType", &iItQY, &mItQY, &t121, ke, &eEbgB)
+var spWFy = f("nextToken", &iMfLZ, nil, &t116, ks, &epWFy)
+var sZKSI = f("maxResults", &iXYwW, nil, &t117, ki, &eZKSI)
+var sYeSw = s(&iYeSw, &mYeSw, nil, kT, &eYeSw)
+var sYwS0 = f("schemaSummaries", &i4eav, &m4eav, nil, kL, &eYwS0)
+var sH813 = f("nextToken", &iMfLZ, nil, nil, ks, &eH813)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var sbcjk = f("resourceArn", &ilD7K, nil, &t113, ks, &ebcjk)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var s1hHY = f("tags", &i3suJ, &m3suJ, nil, kM, &e1hHY)
+var st1zA = s(&it1zA, &mt1zA, nil, kT, &et1zA)
+var sDcQ5 = f("idMappingTableIdentifier", &iInXU, nil, &t113, ks, &eDcQ5)
+var st8Dq = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &et8Dq)
+var sb9fR = f("jobType", &i1YPv, &m1YPv, nil, ke, &eb9fR)
+var syd89 = s(&iyd89, &myd89, nil, kT, &eyd89)
+var s5cqz = f("idMappingJobId", &iInXU, nil, nil, ks, &e5cqz)
+var sDErz = s(&iDErz, &mDErz, nil, kT, &eDErz)
+var sCMa6 = f("intermediateTableIdentifier", &iOj9Q, nil, &t113, ks, &eCMa6)
+var snasE = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &enasE)
+var sJVmN = f("parameters", &iiH6J, &miH6J, &t106, kM, &eJVmN)
+var sLXgI = f("computeConfiguration", &iEoob, &mEoob, nil, kU, &eLXgI)
+var sg56y = f("analysisPayerAccountId", &iB6R6, nil, nil, ks, &eg56y)
+var s41gk = s(&i41gk, &m41gk, nil, kT, &e41gk)
+var s7XYc = f("analysisId", &i4IxV, nil, nil, ks, &e7XYc)
+var sB5gD = f("analysisType", &iWqM6, &mWqM6, nil, ke, &eB5gD)
+var sl0zo = f("versionId", &iInXU, nil, nil, ks, &el0zo)
+var sAQgp = s(&iAQgp, &mAQgp, nil, kT, &eAQgp)
+var sm13l = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &em13l)
+var sE0fU = f("parameters", &iRb5M, &mRb5M, nil, kU, &eE0fU)
+var sG3zC = s(&iG3zC, &mG3zC, nil, kT, &eG3zC)
+var svNs9 = f("privacyImpact", &iLMeh, &mLMeh, nil, kU, &evNs9)
+var sJq24 = s(&iJq24, &mJq24, nil, kT, &eJq24)
+var sQobr = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &eQobr)
+var sX51B = f("analysisId", &iInXU, nil, nil, ks, &eX51B)
+var s7jkC = f("analysisType", &ixnn3, &mxnn3, nil, ke, &e7jkC)
+var syg3j = f("resultConfiguration", &ibq10, &mbq10, nil, kT, &eyg3j)
+var sFODK = s(&iFODK, &mFODK, nil, kT, &eFODK)
+var srGLy = f("analysisLogExport", &i9Aa0, &m9Aa0, nil, kT, &erGLy)
+var sTnrv = s(&iTnrv, &mTnrv, nil, kT, &eTnrv)
+var sYE70 = f("type", &ihgfa, &mhgfa, nil, ke, &eYE70)
+var s0Plc = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &e0Plc)
+var sJWWW = f("jobParameters", &iB5AZ, &mB5AZ, nil, kT, &eJWWW)
+var sbJ04 = f("resultConfiguration", &iRDxL, &mRDxL, nil, kT, &ebJ04)
+var sBlbV = f("computeConfiguration", &imrqG, &mmrqG, nil, kU, &eBlbV)
+var szNvb = f("jobComputePayerAccountId", &iB6R6, nil, nil, ks, &ezNvb)
+var suP3k = s(&iuP3k, &muP3k, nil, kT, &euP3k)
+var sAe8f = f("protectedJob", &ivLPn, &mvLPn, nil, kT, &eAe8f)
+var se2mE = s(&ie2mE, &me2mE, nil, kT, &ee2mE)
+var svMrC = f("type", &itszz, nil, nil, ks, &evMrC)
+var sHvva = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &eHvva)
+var srkLo = f("sqlParameters", &iyhS6, &myhS6, &t106, kT, &erkLo)
+var sEgdf = f("resultConfiguration", &ihztA, &mhztA, nil, kT, &eEgdf)
+var skbJ1 = f("computeConfiguration", &iD2jZ, &mD2jZ, nil, kU, &ekbJ1)
+var sobHL = f("queryComputePayerAccountId", &iB6R6, nil, nil, ks, &eobHL)
+var sde1p = s(&ide1p, &mde1p, nil, kT, &ede1p)
+var s2rJQ = f("protectedQuery", &iU3aW, &mU3aW, nil, kT, &e2rJQ)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var ssAPj = f("resourceArn", &ilD7K, nil, &t113, ks, &esAPj)
+var sYvO8 = f("tags", &i3suJ, &m3suJ, nil, kM, &eYvO8)
+var sSplO = s(&iSplO, nil, nil, kT, &eSplO)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var sra5Z = f("resourceArn", &ilD7K, nil, &t113, ks, &era5Z)
+var stH3x = f("tagKeys", &iZ7sN, &mZ7sN, &t122, kL, &etH3x)
+var sXYR6 = s(&iXYR6, nil, nil, kT, &eXYR6)
+var sYUOi = s(&iYUOi, &mYUOi, nil, kT, &eYUOi)
+var sLaDe = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &eLaDe)
+var sIPBV = f("analysisTemplateIdentifier", &ixKFr, nil, &t113, ks, &eIPBV)
+var sPw0H = f("description", &itFqn, nil, nil, ks, &ePw0H)
+var st3mQ = s(&it3mQ, &mt3mQ, nil, kT, &et3mQ)
+var s86KH = f("analysisTemplate", &iIrtx, &mIrtx, nil, kT, &e86KH)
+var sAeG5 = s(&iAeG5, &mAeG5, nil, kT, &eAeG5)
+var sLRVl = f("collaborationIdentifier", &ilRtc, nil, &t113, ks, &eLRVl)
+var sbwpR = f("changeRequestIdentifier", &ihrsv, nil, &t113, ks, &ebwpR)
+var sqkSF = f("action", &i0PdY, &m0PdY, nil, ke, &eqkSF)
+var s25oC = s(&i25oC, &m25oC, nil, kT, &e25oC)
+var smLiA = f("collaborationChangeRequest", &iMr22, &mMr22, nil, kT, &emLiA)
+var s3rym = s(&i3rym, &m3rym, nil, kT, &e3rym)
+var sTf4G = f("collaborationIdentifier", &ilRtc, nil, &t113, ks, &eTf4G)
+var sjZLF = f("name", &iyrfh, nil, nil, ks, &ejZLF)
+var sVZFP = f("description", &i7RIV, nil, nil, ks, &eVZFP)
+var sKXxL = f("analyticsEngine", &iBGP7, &mBGP7, nil, ke, &eKXxL)
+var sY4nE = s(&iY4nE, &mY4nE, nil, kT, &eY4nE)
+var sJkxD = f("collaboration", &iT55K, &mT55K, nil, kT, &eJkxD)
+var sMzbc = s(&iMzbc, &mMzbc, nil, kT, &eMzbc)
+var sMSTo = f("configuredAudienceModelAssociationIdentifier", &ikkD8, nil, &t113, ks, &eMSTo)
+var seOxC = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &eeOxC)
+var s5wC5 = f("description", &itFqn, nil, nil, ks, &e5wC5)
+var sTbhu = f("name", &iyWQ8, nil, nil, ks, &eTbhu)
+var s1lRh = s(&i1lRh, &m1lRh, nil, kT, &e1lRh)
+var s7uwC = f("configuredAudienceModelAssociation", &iCoym, &mCoym, nil, kT, &e7uwC)
+var sPeSn = s(&iPeSn, &mPeSn, nil, kT, &ePeSn)
+var sHPUN = f("configuredTableIdentifier", &iqFaf, nil, &t113, ks, &eHPUN)
+var s9WYK = f("analysisRuleType", &iZuZW, &mZuZW, &t113, ke, &e9WYK)
+var sBFjU = f("analysisRulePolicy", &iGZxn, &mGZxn, nil, kU, &eBFjU)
+var sUjfg = s(&iUjfg, &mUjfg, nil, kT, &eUjfg)
+var s3gmf = f("analysisRule", &i7G0n, &m7G0n, nil, kT, &e3gmf)
+var sZIGM = s(&iZIGM, &mZIGM, nil, kT, &eZIGM)
+var sAv0O = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &eAv0O)
+var ssND8 = f("configuredTableAssociationIdentifier", &itXxi, nil, &t113, ks, &esND8)
+var sEcyg = f("analysisRuleType", &iHjwi, &mHjwi, &t113, ke, &eEcyg)
+var seLFt = f("analysisRulePolicy", &iFLoO, &mFLoO, nil, kU, &eeLFt)
+var s3WeX = s(&i3WeX, &m3WeX, nil, kT, &e3WeX)
+var slSMy = f("analysisRule", &iKguQ, &mKguQ, nil, kT, &elSMy)
+var suzFa = s(&iuzFa, &muzFa, nil, kT, &euzFa)
+var scd2K = f("configuredTableAssociationIdentifier", &itXxi, nil, &t113, ks, &ecd2K)
+var sS0Fk = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &eS0Fk)
+var sbEZ0 = f("description", &iqltP, nil, nil, ks, &ebEZ0)
+var smSYA = f("roleArn", &iRsV6, nil, nil, ks, &emSYA)
+var s1EUL = s(&i1EUL, &m1EUL, nil, kT, &e1EUL)
+var s50nq = f("configuredTableAssociation", &iXxjo, &mXxjo, nil, kT, &e50nq)
+var saJsG = s(&iaJsG, &maJsG, nil, kT, &eaJsG)
+var sZbGM = f("configuredTableIdentifier", &iqFaf, nil, &t113, ks, &eZbGM)
+var soY6Q = f("name", &iKtJd, nil, nil, ks, &eoY6Q)
+var svOTq = f("description", &iqltP, nil, nil, ks, &evOTq)
+var scW3D = f("tableReference", &iYg6c, &mYg6c, nil, kU, &ecW3D)
+var s6U35 = f("allowedColumns", &iMkJ9, &mMkJ9, nil, kL, &e6U35)
+var sY6Vd = f("analysisMethod", &iUO63, &mUO63, nil, ke, &eY6Vd)
+var szHY1 = f("selectedAnalysisMethods", &icHwc, &mcHwc, nil, kL, &ezHY1)
+var sNdaQ = s(&iNdaQ, &mNdaQ, nil, kT, &eNdaQ)
+var saSRT = f("configuredTable", &i9sJJ, &m9sJJ, nil, kT, &eaSRT)
+var snkyd = s(&inkyd, &mnkyd, nil, kT, &enkyd)
+var sFaRc = f("idMappingTableIdentifier", &iInXU, nil, &t113, ks, &eFaRc)
+var skWMa = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &ekWMa)
+var sXe8d = f("description", &itFqn, nil, nil, ks, &eXe8d)
+var sSA28 = f("kmsKeyArn", &icgMA, nil, nil, ks, &eSA28)
+var stCfU = s(&itCfU, &mtCfU, nil, kT, &etCfU)
+var scfBA = f("idMappingTable", &ismLR, &msmLR, nil, kT, &ecfBA)
+var sWd5I = s(&iWd5I, &mWd5I, nil, kT, &eWd5I)
+var s3Fxl = f("idNamespaceAssociationIdentifier", &iYiYf, nil, &t113, ks, &e3Fxl)
+var sLqua = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &eLqua)
+var s7cAS = f("name", &iVdFm, nil, nil, ks, &e7cAS)
+var slnsV = f("description", &itFqn, nil, nil, ks, &elnsV)
+var s8uqf = f("idMappingConfig", &iEd5g, &mEd5g, nil, kT, &e8uqf)
+var se9O7 = s(&ie9O7, &me9O7, nil, kT, &ee9O7)
+var sbY3E = f("idNamespaceAssociation", &igrpB, &mgrpB, nil, kT, &ebY3E)
+var sbDo1 = s(&ibDo1, &mbDo1, nil, kT, &ebDo1)
+var sCsC8 = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &eCsC8)
+var sWZMW = f("intermediateTableIdentifier", &iOj9Q, nil, &t113, ks, &eWZMW)
+var spbhQ = f("analysisRuleType", &iizfV, &mizfV, &t113, ke, &epbhQ)
+var sCKQ6 = f("analysisRulePolicy", &i12Fp, &m12Fp, nil, kU, &eCKQ6)
+var snIb5 = s(&inIb5, &mnIb5, nil, kT, &enIb5)
+var sMBQ2 = f("analysisRule", &iKRv6, &mKRv6, nil, kT, &eMBQ2)
+var spOgV = s(&ipOgV, &mpOgV, nil, kT, &epOgV)
+var saNJd = f("intermediateTableIdentifier", &iOj9Q, nil, &t113, ks, &eaNJd)
+var sPH0I = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &ePH0I)
+var s5kMz = f("description", &itFqn, nil, nil, ks, &e5kMz)
+var sqITP = f("kmsKeyArn", &icgMA, nil, nil, ks, &eqITP)
+var szVkR = f("columns", &iZDAZ, &mZDAZ, nil, kL, &ezVkR)
+var simJs = s(&iimJs, &mimJs, nil, kT, &eimJs)
+var sMccX = f("intermediateTable", &ihILu, &mhILu, nil, kT, &eMccX)
+var siXC7 = s(&iiXC7, &miXC7, nil, kT, &eiXC7)
+var sopUa = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &eopUa)
+var si4q3 = f("queryLogStatus", &i21nD, &m21nD, nil, ke, &ei4q3)
+var sEqWb = f("jobLogStatus", &i6D7N, &m6D7N, nil, ke, &eEqWb)
+var sp6Ai = f("defaultResultConfiguration", &iz5vR, &mz5vR, nil, kT, &ep6Ai)
+var sLu29 = f("defaultJobResultConfiguration", &iXFTW, &mXFTW, nil, kT, &eLu29)
+var sD7ww = f("membershipPaymentConfiguration", &ih8mH, &mh8mH, nil, kT, &eD7ww)
+var sVJGQ = s(&iVJGQ, &mVJGQ, nil, kT, &eVJGQ)
+var sCaqr = f("membership", &iEUhQ, &mEUhQ, nil, kT, &eCaqr)
+var sGRCG = s(&iGRCG, &mGRCG, nil, kT, &eGRCG)
+var sm2Nm = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &em2Nm)
+var sCiH8 = f("privacyBudgetTemplateIdentifier", &izSsp, nil, &t113, ks, &eCiH8)
+var svvKr = f("privacyBudgetType", &iB8Qq, &mB8Qq, nil, ke, &evvKr)
+var srOQE = f("parameters", &ihvYQ, &mhvYQ, nil, kU, &erOQE)
+var sfPS7 = s(&ifPS7, &mfPS7, nil, kT, &efPS7)
+var sJn4x = f("privacyBudgetTemplate", &iMGeF, &mMGeF, nil, kT, &eJn4x)
+var sqjxy = s(&iqjxy, &mqjxy, nil, kT, &eqjxy)
+var sDcRj = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &eDcRj)
+var son0g = f("protectedJobIdentifier", &iIstg, nil, &t113, ks, &eon0g)
+var s8iVt = f("targetStatus", &ihWeZ, &mhWeZ, nil, ke, &e8iVt)
+var sprU4 = s(&iprU4, &mprU4, nil, kT, &eprU4)
+var srNn3 = f("protectedJob", &ivLPn, &mvLPn, nil, kT, &erNn3)
+var sZcP6 = s(&iZcP6, &mZcP6, nil, kT, &eZcP6)
+var sRCdD = f("membershipIdentifier", &ihPr9, nil, &t113, ks, &eRCdD)
+var sFo3q = f("protectedQueryIdentifier", &ipqir, nil, &t113, ks, &eFo3q)
+var s5ONe = f("targetStatus", &iRkTa, nil, nil, ks, &e5ONe)
+var sKdSP = s(&iKdSP, &mKdSP, nil, kT, &eKdSP)
+var srj1e = f("protectedQuery", &iU3aW, &mU3aW, nil, kT, &erj1e)
+
+var BatchGetCollaborationAnalysisTemplate = &sYcdq
+
+var BatchGetSchema = &spCq1
+
+var BatchGetSchemaAnalysisRule = &sgQZt
+
+var CreateAnalysisTemplate = &sn9Mm
+
+var CreateCollaboration = &s0S9K
+
+var CreateCollaborationChangeRequest = &sBrsX
+
+var CreateConfiguredAudienceModelAssociation = &szqGy
+
+var CreateConfiguredTable = &sKeuU
+
+var CreateConfiguredTableAnalysisRule = &sIlYa
+
+var CreateConfiguredTableAssociation = &sPhav
+
+var CreateConfiguredTableAssociationAnalysisRule = &sh5KN
+
+var CreateIdMappingTable = &sujR0
+
+var CreateIdNamespaceAssociation = &soogy
+
+var CreateIntermediateTable = &spVeZ
+
+var CreateIntermediateTableAnalysisRule = &sYxwM
+
+var CreateMembership = &sPDok
+
+var CreatePrivacyBudgetTemplate = &sf544
+
+var DeleteAnalysisTemplate = &s3Wjt
+
+var DeleteCollaboration = &skwzL
+
+var DeleteConfiguredAudienceModelAssociation = &sMWMQ
+
+var DeleteConfiguredTable = &sWbbZ
+
+var DeleteConfiguredTableAnalysisRule = &sjHC6
+
+var DeleteConfiguredTableAssociation = &sDVPG
+
+var DeleteConfiguredTableAssociationAnalysisRule = &sJREx
+
+var DeleteIdMappingTable = &stBav
+
+var DeleteIdNamespaceAssociation = &sJ3de
+
+var DeleteIntermediateTable = &s7oX8
+
+var DeleteIntermediateTableAnalysisRule = &sQiqw
+
+var DeleteMember = &sNQki
+
+var DeleteMembership = &ststE
+
+var DeletePrivacyBudgetTemplate = &sVwNV
+
+var DisallowIntermediateTable = &sCCBX
+
+var GetAnalysisLogExport = &sj7c7
+
+var GetAnalysisTemplate = &smojG
+
+var GetCollaboration = &sspDq
+
+var GetCollaborationAnalysisTemplate = &sfCX9
+
+var GetCollaborationChangeRequest = &sPw3G
+
+var GetCollaborationConfiguredAudienceModelAssociation = &sw5iF
+
+var GetCollaborationIdNamespaceAssociation = &sq3OH
+
+var GetCollaborationPrivacyBudgetTemplate = &sFmwZ
+
+var GetConfiguredAudienceModelAssociation = &saVUH
+
+var GetConfiguredTable = &spRp4
+
+var GetConfiguredTableAnalysisRule = &stzsg
+
+var GetConfiguredTableAssociation = &sLHLx
+
+var GetConfiguredTableAssociationAnalysisRule = &svNYW
+
+var GetIdMappingTable = &srEdY
+
+var GetIdNamespaceAssociation = &sdTZm
+
+var GetIntermediateTable = &szrvH
+
+var GetIntermediateTableAnalysisRule = &sam5l
+
+var GetMembership = &ssEJH
+
+var GetPrivacyBudgetTemplate = &sXVfH
+
+var GetProtectedJob = &swnKj
+
+var GetProtectedQuery = &sIcIV
+
+var GetSchema = &sWDaU
+
+var GetSchemaAnalysisRule = &sSf8L
+
+var ListAnalysisLogExports = &sPtyH
+
+var ListAnalysisTemplates = &s9kPZ
+
+var ListCollaborationAnalysisTemplates = &sBYwz
+
+var ListCollaborationChangeRequests = &sznw6
+
+var ListCollaborationConfiguredAudienceModelAssociations = &sCcKF
+
+var ListCollaborationIdNamespaceAssociations = &szpHk
+
+var ListCollaborationPrivacyBudgets = &su37o
+
+var ListCollaborationPrivacyBudgetTemplates = &sPtz2
+
+var ListCollaborations = &spiKV
+
+var ListConfiguredAudienceModelAssociations = &slsOK
+
+var ListConfiguredTableAssociations = &s4w3p
+
+var ListConfiguredTables = &sqU9z
+
+var ListIdMappingTables = &sxAFd
+
+var ListIdNamespaceAssociations = &s1h8z
+
+var ListIntermediateTables = &s4SfJ
+
+var ListIntermediateTableVersions = &svjoa
+
+var ListMembers = &s9les
+
+var ListMemberships = &s2c38
+
+var ListPrivacyBudgets = &sJ6Mz
+
+var ListPrivacyBudgetTemplates = &shYNB
+
+var ListProtectedJobs = &sy7hm
+
+var ListProtectedQueries = &sWnqJ
+
+var ListSchemas = &s2H7g
+
+var ListTagsForResource = &sM9Sf
+
+var PopulateIdMappingTable = &spabP
+
+var PopulateIntermediateTable = &sFrWV
+
+var PreviewPrivacyImpact = &sN9If
+
+var StartAnalysisLogExport = &sVZhJ
+
+var StartProtectedJob = &sUJVp
+
+var StartProtectedQuery = &sljgJ
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateAnalysisTemplate = &sydot
+
+var UpdateCollaboration = &sSo7c
+
+var UpdateCollaborationChangeRequest = &srp1W
+
+var UpdateConfiguredAudienceModelAssociation = &spJTP
+
+var UpdateConfiguredTable = &sbLbv
+
+var UpdateConfiguredTableAnalysisRule = &sbwPk
+
+var UpdateConfiguredTableAssociation = &sZVcs
+
+var UpdateConfiguredTableAssociationAnalysisRule = &scUdM
+
+var UpdateIdMappingTable = &sJ4F9
+
+var UpdateIdNamespaceAssociation = &sFcsJ
+
+var UpdateIntermediateTable = &sqjTA
+
+var UpdateIntermediateTableAnalysisRule = &serkY
+
+var UpdateMembership = &sM14e
+
+var UpdatePrivacyBudgetTemplate = &sAFGP
+
+var UpdateProtectedJob = &s0u86
+
+var UpdateProtectedQuery = &se8FP
+
+var _AWSBastionControlPlaneServiceLambda = &stKFS
+
+var AccessBudget = &sqFH8
+var AccessBudget_resourceArn = &sQZwW
+var AccessBudget_details = &sIoSX
+var AccessBudget_aggregateRemainingBudget = &sNBxI
+
+var AccessBudgetDetails = &sujwl
+var AccessBudgetDetails_startTime = &sznHu
+var AccessBudgetDetails_endTime = &sF20c
+var AccessBudgetDetails_remainingBudget = &s5qMG
+var AccessBudgetDetails_budget = &sM65a
+var AccessBudgetDetails_budgetType = &syRf9
+var AccessBudgetDetails_autoRefresh = &sr4Yv
+
+var _AccessBudgetDetailsList = &sPidI
+var _AccessBudgetDetailsList_member = &sCN3J
+
+var AccessBudgetsPrivacyTemplateParametersInput = &s8Qxt
+var AccessBudgetsPrivacyTemplateParametersInput_budgetParameters = &saFEi
+var AccessBudgetsPrivacyTemplateParametersInput_resourceArn = &s1GUd
+
+var AccessBudgetsPrivacyTemplateParametersOutput = &s3xut
+var AccessBudgetsPrivacyTemplateParametersOutput_budgetParameters = &sB73c
+var AccessBudgetsPrivacyTemplateParametersOutput_resourceArn = &sPe6U
+
+var AccessBudgetsPrivacyTemplateUpdateParameters = &s1qbR
+var AccessBudgetsPrivacyTemplateUpdateParameters_budgetParameters = &sL7s0
+
+var AccessBudgetType = &smOWA
+var AccessBudgetType_CALENDAR_DAY = &s2cN6
+var AccessBudgetType_CALENDAR_MONTH = &sOSsT
+var AccessBudgetType_CALENDAR_WEEK = &sHz5b
+var AccessBudgetType_LIFETIME = &ssRA9
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+var AccessDeniedException_reason = &sJlvb
+
+var _AccessDeniedExceptionReason = &sBzHt
+
+var _AccountId = &sB6R6
+
+var _AccountIdList = &se5n1
+var _AccountIdList_member = &s9Uku
+
+var AdditionalAnalyses = &sO7KN
+var AdditionalAnalyses_ALLOWED = &sFrpb
+var AdditionalAnalyses_REQUIRED = &sPQ6V
+var AdditionalAnalyses_NOT_ALLOWED = &s2Dkw
+
+var _AdditionalAnalysesResourceArn = &sP2PG
+
+var AggregateColumn = &sCNud
+var AggregateColumn_columnNames = &sF8Uu
+var AggregateColumn_function = &sqWIb
+
+var _AggregateColumnList = &smQZI
+var _AggregateColumnList_member = &svgxv
+
+var _AggregateFunctionName = &si5sr
+
+var AggregationConstraint = &sb2lJ
+var AggregationConstraint_columnName = &smB29
+var AggregationConstraint_minimum = &seN1m
+var AggregationConstraint_type = &sCtY1
+
+var _AggregationConstraints = &skjN4
+var _AggregationConstraints_member = &sg82O
+
+var AggregationThreshold = &sDAVT
+var AggregationThreshold_identityColumns = &s48Zz
+var AggregationThreshold_minimumIdentityCount = &s5I40
+var AggregationThreshold_type = &skLW0
+var AggregationThreshold_outputColumnThresholds = &sAcdy
+var AggregationThreshold_allowedAggregateExpressionType = &sHmct
+
+var _AggregationThresholdList = &s0WPb
+var _AggregationThresholdList_member = &sabJd
+
+var AggregationThresholdType = &sDQ5H
+var AggregationThresholdType_COUNT_DISTINCT = &sjinr
+
+var _AggregationType = &sKtej
+
+var _AllowedAdditionalAnalyses = &sXHDY
+var _AllowedAdditionalAnalyses_member = &sWEll
+
+var AllowedAggregateExpressionType = &siFM9
+var AllowedAggregateExpressionType_COLUMNS_ONLY = &s8QnY
+var AllowedAggregateExpressionType_ANY_EXPRESSION = &sNkRQ
+
+var _AllowedAnalysesList = &s1D0C
+var _AllowedAnalysesList_member = &sUQod
+
+var _AllowedAnalysisProviderList = &s5Wh5
+var _AllowedAnalysisProviderList_member = &sx0PB
+
+var _AllowedColumnList = &sMkJ9
+var _AllowedColumnList_member = &sgNcV
+
+var _AllowedResultReceivers = &sUOLr
+var _AllowedResultReceivers_member = &soBv6
+
+var _AllowedResultRegions = &svKMR
+var _AllowedResultRegions_member = &sLMsd
+
+var AnalysisFormat = &sHt4V
+var AnalysisFormat_SQL = &sYlFU
+var AnalysisFormat_PYSPARK_1_0 = &savfn
+var AnalysisFormat_PYSPARK_2_0 = &sVD6d
+
+var _AnalysisIdentifier = &s4IxV
+
+var AnalysisLogExport = &s9Aa0
+var AnalysisLogExport_analysisLogExportId = &sdJah
+var AnalysisLogExport_analysisId = &sEamL
+var AnalysisLogExport_analysisType = &soSBa
+var AnalysisLogExport_membershipId = &svRWQ
+var AnalysisLogExport_status = &sXf2b
+var AnalysisLogExport_resultConfiguration = &skBRu
+var AnalysisLogExport_createTime = &sDLE9
+var AnalysisLogExport_updateTime = &s9MIu
+var AnalysisLogExport_error = &sW7DY
+
+var AnalysisLogExportError = &sDMYT
+var AnalysisLogExportError_code = &sZyTs
+var AnalysisLogExportError_message = &sOUV9
+
+var _AnalysisLogExportIdentifier = &swhR6
+
+var AnalysisLogExportOutputConfiguration = &ssk53
+var AnalysisLogExportOutputConfiguration_s3 = &sgFU2
+
+var AnalysisLogExportResultConfiguration = &sbq10
+var AnalysisLogExportResultConfiguration_outputConfiguration = &sYApD
+
+var AnalysisLogExportS3OutputConfiguration = &sGZ6F
+var AnalysisLogExportS3OutputConfiguration_bucket = &sxhZH
+var AnalysisLogExportS3OutputConfiguration_keyPrefix = &sWv6B
+
+var AnalysisLogExportStatus = &szYy3
+var AnalysisLogExportStatus_IN_PROGRESS = &shVKE
+var AnalysisLogExportStatus_SUCCESS = &skpaT
+var AnalysisLogExportStatus_FAILED = &sAOsR
+
+var AnalysisLogExportSummary = &sazYb
+var AnalysisLogExportSummary_analysisLogExportId = &sY0rc
+var AnalysisLogExportSummary_analysisId = &sGaMm
+var AnalysisLogExportSummary_analysisType = &sITWy
+var AnalysisLogExportSummary_status = &sjIsl
+var AnalysisLogExportSummary_createTime = &shxDk
+
+var _AnalysisLogExportSummaryList = &sSDQy
+var _AnalysisLogExportSummaryList_member = &sSfRy
+
+var AnalysisMethod = &sUO63
+var AnalysisMethod_DIRECT_QUERY = &sz9xC
+var AnalysisMethod_DIRECT_JOB = &sVM2n
+var AnalysisMethod_MULTIPLE = &sbqjL
+
+var AnalysisParameter = &sg3RD
+var AnalysisParameter_name = &s2XEY
+var AnalysisParameter_type = &s3iIG
+var AnalysisParameter_defaultValue = &skZIP
+
+var _AnalysisParameterList = &suV4x
+var _AnalysisParameterList_member = &sKAWi
+
+var AnalysisRule = &sI2JG
+var AnalysisRule_collaborationId = &swCTT
+var AnalysisRule_type = &sYFZ5
+var AnalysisRule_name = &s7cUm
+var AnalysisRule_createTime = &sO7S6
+var AnalysisRule_updateTime = &sg02M
+var AnalysisRule_policy = &sukow
+var AnalysisRule_collaborationPolicy = &sSCaq
+var AnalysisRule_consolidatedPolicy = &s3lEB
+
+var AnalysisRuleAggregation = &sCeoF
+var AnalysisRuleAggregation_aggregateColumns = &sPLYV
+var AnalysisRuleAggregation_joinColumns = &sWz6i
+var AnalysisRuleAggregation_joinRequired = &sdR4o
+var AnalysisRuleAggregation_allowedJoinOperators = &sn4HX
+var AnalysisRuleAggregation_dimensionColumns = &sIbPs
+var AnalysisRuleAggregation_scalarFunctions = &sWRxt
+var AnalysisRuleAggregation_outputConstraints = &sI9aW
+var AnalysisRuleAggregation_additionalAnalyses = &sjDty
+
+var _AnalysisRuleColumnList = &sTZfH
+var _AnalysisRuleColumnList_member = &sqZtV
+
+var _AnalysisRuleColumnName = &suWCh
+
+var _AnalysisRuleColumnNameList = &sQL0P
+var _AnalysisRuleColumnNameList_member = &sbTSA
+
+var AnalysisRuleCustom = &simma
+var AnalysisRuleCustom_allowedAnalyses = &spK9m
+var AnalysisRuleCustom_allowedAnalysisProviders = &sOKfT
+var AnalysisRuleCustom_additionalAnalyses = &sYwzk
+var AnalysisRuleCustom_disallowedOutputColumns = &sSyQx
+var AnalysisRuleCustom_differentialPrivacy = &svuc9
+var AnalysisRuleCustom_aggregationThresholds = &sdgoV
+var AnalysisRuleCustom_comparisonControls = &sGwQm
+var AnalysisRuleCustom_allowedResultReceivers = &smJEe
+var AnalysisRuleCustom_allowedAdditionalAnalyses = &sIilu
+
+var AnalysisRuleIdMappingTable = &soKE7
+var AnalysisRuleIdMappingTable_joinColumns = &ssVad
+var AnalysisRuleIdMappingTable_queryConstraints = &shU2L
+var AnalysisRuleIdMappingTable_dimensionColumns = &sleLT
+
+var AnalysisRuleList = &sRmCJ
+var AnalysisRuleList_joinColumns = &sPdXS
+var AnalysisRuleList_allowedJoinOperators = &sEb35
+var AnalysisRuleList_listColumns = &spfoe
+var AnalysisRuleList_additionalAnalyses = &sUh2b
+
+var AnalysisRulePolicy = &sirwZ
+var AnalysisRulePolicy_v1 = &sEdlR
+
+var AnalysisRulePolicyV1 = &sJv4n
+var AnalysisRulePolicyV1_list = &sVxcH
+var AnalysisRulePolicyV1_aggregation = &sbcBo
+var AnalysisRulePolicyV1_custom = &seXe4
+var AnalysisRulePolicyV1_idMappingTable = &sZVQO
+
+var AnalysisRuleType = &sf9Eq
+var AnalysisRuleType_AGGREGATION = &s5ieA
+var AnalysisRuleType_LIST = &sRRNV
+var AnalysisRuleType_CUSTOM = &sNnTA
+var AnalysisRuleType_ID_MAPPING_TABLE = &sSGSS
+
+var _AnalysisRuleTypeList = &sp53X
+var _AnalysisRuleTypeList_member = &sfbej
+
+var AnalysisSchema = &sLHmG
+var AnalysisSchema_referencedTables = &sT36o
+
+var AnalysisSource = &sQOvb
+var AnalysisSource_text = &swOol
+var AnalysisSource_artifacts = &sagx0
+
+var AnalysisSourceMetadata = &s5BSv
+var AnalysisSourceMetadata_artifacts = &sZGv6
+
+var AnalysisTemplate = &sIrtx
+var AnalysisTemplate_id = &sJqiJ
+var AnalysisTemplate_arn = &sj6sk
+var AnalysisTemplate_collaborationId = &svzHw
+var AnalysisTemplate_collaborationArn = &saRfV
+var AnalysisTemplate_membershipId = &st8Hl
+var AnalysisTemplate_membershipArn = &sEkib
+var AnalysisTemplate_description = &sF2c0
+var AnalysisTemplate_name = &soPi4
+var AnalysisTemplate_createTime = &sZh0w
+var AnalysisTemplate_updateTime = &s19GH
+var AnalysisTemplate_schema = &sz9ZS
+var AnalysisTemplate_format = &smzUQ
+var AnalysisTemplate_source = &s3hQI
+var AnalysisTemplate_sourceMetadata = &sgthB
+var AnalysisTemplate_analysisParameters = &s6mv8
+var AnalysisTemplate_validations = &skIH9
+var AnalysisTemplate_errorMessageConfiguration = &sjo6s
+var AnalysisTemplate_syntheticDataParameters = &sMVWZ
+
+var _AnalysisTemplateArn = &s6ErK
+
+var _AnalysisTemplateArnList = &syI3Y
+var _AnalysisTemplateArnList_member = &sKB25
+
+var _AnalysisTemplateArnOrQueryWildcard = &smxUY
+
+var AnalysisTemplateArtifact = &seER3
+var AnalysisTemplateArtifact_location = &shhbQ
+
+var _AnalysisTemplateArtifactList = &siTJ6
+var _AnalysisTemplateArtifactList_member = &sjv2H
+
+var AnalysisTemplateArtifactMetadata = &sspJs
+var AnalysisTemplateArtifactMetadata_entryPointHash = &st25h
+var AnalysisTemplateArtifactMetadata_additionalArtifactHashes = &stbnl
+
+var AnalysisTemplateArtifacts = &s34OC
+var AnalysisTemplateArtifacts_entryPoint = &sDrni
+var AnalysisTemplateArtifacts_additionalArtifacts = &sFAV9
+var AnalysisTemplateArtifacts_roleArn = &svKgZ
+
+var _AnalysisTemplateIdentifier = &sxKFr
+
+var AnalysisTemplateSummary = &sT3fX
+var AnalysisTemplateSummary_arn = &sttYU
+var AnalysisTemplateSummary_createTime = &sjzQX
+var AnalysisTemplateSummary_id = &sACPt
+var AnalysisTemplateSummary_name = &s5Fnk
+var AnalysisTemplateSummary_updateTime = &sUndW
+var AnalysisTemplateSummary_membershipArn = &sZ5ec
+var AnalysisTemplateSummary_membershipId = &sbPDR
+var AnalysisTemplateSummary_collaborationArn = &sAXOL
+var AnalysisTemplateSummary_collaborationId = &sYVdU
+var AnalysisTemplateSummary_description = &si9AK
+var AnalysisTemplateSummary_isSyntheticData = &slSob
+
+var _AnalysisTemplateSummaryList = &sUQmF
+var _AnalysisTemplateSummaryList_member = &svHQB
+
+var _AnalysisTemplateText = &sx3hB
+
+var AnalysisTemplateValidationStatus = &sCIDz
+var AnalysisTemplateValidationStatus_VALID = &s8WlW
+var AnalysisTemplateValidationStatus_INVALID = &s5FRi
+var AnalysisTemplateValidationStatus_UNABLE_TO_VALIDATE = &sBS3I
+
+var AnalysisTemplateValidationStatusDetail = &svRVm
+var AnalysisTemplateValidationStatusDetail_type = &slt46
+var AnalysisTemplateValidationStatusDetail_status = &sxSDi
+var AnalysisTemplateValidationStatusDetail_reasons = &s3o5F
+
+var _AnalysisTemplateValidationStatusDetailList = &sL12q
+var _AnalysisTemplateValidationStatusDetailList_member = &s3Nwv
+
+var AnalysisTemplateValidationStatusReason = &ssu7W
+var AnalysisTemplateValidationStatusReason_message = &sZtJk
+
+var _AnalysisTemplateValidationStatusReasonList = &sDjQA
+var _AnalysisTemplateValidationStatusReasonList_member = &sxIXl
+
+var AnalysisTemplateValidationType = &slVT7
+var AnalysisTemplateValidationType_DIFFERENTIAL_PRIVACY = &shuzJ
+
+var AnalysisType = &sFhLE
+var AnalysisType_DIRECT_ANALYSIS = &saFSz
+var AnalysisType_ADDITIONAL_ANALYSIS = &siOjw
+
+var AnalyticsEngine = &sBGP7
+var AnalyticsEngine_SPARK = &sWKhZ
+var AnalyticsEngine_CLEAN_ROOMS_SQL = &sgbQ4
+
+var ApprovalStatus = &s08kB
+var ApprovalStatus_APPROVED = &sgv9M
+var ApprovalStatus_DENIED = &sYFcx
+var ApprovalStatus_PENDING = &saO4O
+
+var ApprovalStatusDetails = &sqsdM
+var ApprovalStatusDetails_status = &sSIXh
+
+var _ApprovalStatuses = &sWlXx
+var _ApprovalStatuses_key = &sEq6s
+var _ApprovalStatuses_value = &sqZCO
+
+var _AthenaCatalogName = &sT8RI
+
+var _AthenaDatabaseName = &shlCH
+
+var _AthenaOutputLocation = &sfAqU
+
+var _AthenaTableName = &s36ZF
+
+var AthenaTableReference = &sPen6
+var AthenaTableReference_region = &sr36e
+var AthenaTableReference_workGroup = &s112B
+var AthenaTableReference_outputLocation = &sO55M
+var AthenaTableReference_databaseName = &sok7w
+var AthenaTableReference_tableName = &s37rh
+var AthenaTableReference_catalogName = &sFobE
+
+var _AthenaWorkGroup = &sE3z2
+
+var AutoApprovedChangeType = &saD6M
+var AutoApprovedChangeType_ADD_MEMBER = &sGBNN
+var AutoApprovedChangeType_GRANT_RECEIVE_RESULTS_ABILITY = &sNg8y
+var AutoApprovedChangeType_REVOKE_RECEIVE_RESULTS_ABILITY = &s6FwA
+var AutoApprovedChangeType_GRANT_EXPORT_QUERY_ANALYSIS_LOG_ABILITY = &sMc3P
+var AutoApprovedChangeType_REVOKE_EXPORT_QUERY_ANALYSIS_LOG_ABILITY = &sBHRy
+
+var _AutoApprovedChangeTypeList = &sYE1s
+var _AutoApprovedChangeTypeList_member = &sRIWW
+
+var AutoRefreshMode = &soxob
+var AutoRefreshMode_ENABLED = &sTgX6
+var AutoRefreshMode_DISABLED = &sy9hW
+
+var BaseTableDependencyType = &sysk3
+var BaseTableDependencyType_TABLE = &sjcES
+var BaseTableDependencyType_INTERMEDIATE_TABLE = &sPrIe
+var BaseTableDependencyType_ID_MAPPING_TABLE = &sJsjd
+
+var BaseTableParentType = &sLXUA
+var BaseTableParentType_DIRECT = &sBdka
+var BaseTableParentType_INDIRECT = &sXX0m
+
+var BatchGetCollaborationAnalysisTemplateError = &shE0X
+var BatchGetCollaborationAnalysisTemplateError_arn = &s8pgM
+var BatchGetCollaborationAnalysisTemplateError_code = &sQGNf
+var BatchGetCollaborationAnalysisTemplateError_message = &sLcDS
+
+var _BatchGetCollaborationAnalysisTemplateErrorList = &sMJX9
+var _BatchGetCollaborationAnalysisTemplateErrorList_member = &sElM7
+
+var BatchGetSchemaAnalysisRuleError = &sjwWO
+var BatchGetSchemaAnalysisRuleError_name = &sqkOw
+var BatchGetSchemaAnalysisRuleError_type = &sb0Ai
+var BatchGetSchemaAnalysisRuleError_code = &sQwLc
+var BatchGetSchemaAnalysisRuleError_message = &sf7Ni
+
+var _BatchGetSchemaAnalysisRuleErrorList = &sRg0O
+var _BatchGetSchemaAnalysisRuleErrorList_member = &sOPoW
+
+var BatchGetSchemaError = &sbCy9
+var BatchGetSchemaError_name = &sRS2x
+var BatchGetSchemaError_code = &sHfT8
+var BatchGetSchemaError_message = &sH1ax
+
+var _BatchGetSchemaErrorList = &sbZoh
+var _BatchGetSchemaErrorList_member = &spS09
+
+var BilledJobResourceUtilization = &szmSB
+var BilledJobResourceUtilization_units = &sqO03
+
+var BilledResourceUtilization = &soAl0
+var BilledResourceUtilization_units = &sw5uV
+
+var _Budget = &s11CL
+
+var _BudgetedResourceArn = &sgsgF
+
+var BudgetParameter = &smMBr
+var BudgetParameter_type = &s4Nsm
+var BudgetParameter_budget = &srVzK
+var BudgetParameter_autoRefresh = &saN48
+
+var _BudgetParameters = &ssrzt
+var _BudgetParameters_member = &swnJL
+
+var Change = &sHeiC
+var Change_specificationType = &s4ojm
+var Change_specification = &st5dE
+var Change_types = &syWpK
+
+var ChangeInput = &sZuuA
+var ChangeInput_specificationType = &saHOu
+var ChangeInput_specification = &s5QVh
+
+var _ChangeInputList = &sy2yd
+var _ChangeInputList_member = &s13B1
+
+var _ChangeList = &sx3gY
+var _ChangeList_member = &sYLxj
+
+var ChangeRequestAction = &s0PdY
+var ChangeRequestAction_APPROVE = &s8GIo
+var ChangeRequestAction_DENY = &s8hFU
+var ChangeRequestAction_CANCEL = &sNxZC
+var ChangeRequestAction_COMMIT = &sy7SD
+
+var ChangeRequestStatus = &sr4Pe
+var ChangeRequestStatus_PENDING = &sRn9w
+var ChangeRequestStatus_APPROVED = &sD9dD
+var ChangeRequestStatus_CANCELLED = &sswot
+var ChangeRequestStatus_DENIED = &sFwfS
+var ChangeRequestStatus_COMMITTED = &sGFBL
+
+var ChangeSpecification = &sFPGv
+var ChangeSpecification_member = &sUGx4
+var ChangeSpecification_collaboration = &sKOcx
+
+var ChangeSpecificationType = &shhHo
+var ChangeSpecificationType_MEMBER = &sPPnT
+var ChangeSpecificationType_COLLABORATION = &swksk
+
+var ChangeType = &sZe3p
+var ChangeType_ADD_MEMBER = &smYyB
+var ChangeType_GRANT_RECEIVE_RESULTS_ABILITY = &sgAzd
+var ChangeType_REVOKE_RECEIVE_RESULTS_ABILITY = &sMXp2
+var ChangeType_EDIT_AUTO_APPROVED_CHANGE_TYPES = &sml29
+var ChangeType_ADD_PAYER_CANDIDATE = &sKFuk
+var ChangeType_REMOVE_PAYER_CANDIDATE = &s0iiP
+var ChangeType_GRANT_CAN_RECEIVE_MODEL_OUTPUT = &sAojN
+var ChangeType_GRANT_CAN_RECEIVE_INFERENCE_OUTPUT = &sgSif
+var ChangeType_REVOKE_CAN_RECEIVE_MODEL_OUTPUT = &sQAqs
+var ChangeType_REVOKE_CAN_RECEIVE_INFERENCE_OUTPUT = &s202f
+var ChangeType_GRANT_EXPORT_QUERY_ANALYSIS_LOG_ABILITY = &skreZ
+var ChangeType_REVOKE_EXPORT_QUERY_ANALYSIS_LOG_ABILITY = &stIJI
+
+var _ChangeTypeList = &s7WzH
+var _ChangeTypeList_member = &ss78Q
+
+var ChildResource = &scX3m
+var ChildResource_resourceId = &sbDsE
+var ChildResource_resourceType = &sbB8N
+var ChildResource_resourceName = &s6sp4
+var ChildResource_ownerAccountId = &so32h
+var ChildResource_resourceStatus = &skltB
+
+var _ChildResourceList = &sF9Ke
+var _ChildResourceList_member = &sJeSW
+
+var ChildResourceType = &se14J
+var ChildResourceType_INTERMEDIATE_TABLE = &sDtqW
+
+var _CleanroomsArn = &slD7K
+
+var Collaboration = &sT55K
+var Collaboration_id = &sp8tZ
+var Collaboration_arn = &sIphf
+var Collaboration_name = &syPGP
+var Collaboration_description = &sS1eV
+var Collaboration_creatorAccountId = &swNCm
+var Collaboration_creatorDisplayName = &sVYD6
+var Collaboration_createTime = &sEVdm
+var Collaboration_updateTime = &sn2gK
+var Collaboration_memberStatus = &sBzIw
+var Collaboration_membershipId = &sNc63
+var Collaboration_membershipArn = &sP2bj
+var Collaboration_dataEncryptionMetadata = &spMtE
+var Collaboration_queryLogStatus = &sIfyu
+var Collaboration_jobLogStatus = &sSa7Z
+var Collaboration_analyticsEngine = &sHkSA
+var Collaboration_autoApprovedChangeTypes = &sxi1e
+var Collaboration_allowedResultRegions = &s4IpY
+var Collaboration_isMetricsEnabled = &sr4eO
+
+var CollaborationAnalysisTemplate = &s0YSi
+var CollaborationAnalysisTemplate_id = &sYRbG
+var CollaborationAnalysisTemplate_arn = &sYh3L
+var CollaborationAnalysisTemplate_collaborationId = &sdI0M
+var CollaborationAnalysisTemplate_collaborationArn = &s66HZ
+var CollaborationAnalysisTemplate_description = &sT2Hu
+var CollaborationAnalysisTemplate_creatorAccountId = &syWQR
+var CollaborationAnalysisTemplate_name = &s49Hq
+var CollaborationAnalysisTemplate_createTime = &sCpZd
+var CollaborationAnalysisTemplate_updateTime = &sSTUk
+var CollaborationAnalysisTemplate_schema = &s7YNs
+var CollaborationAnalysisTemplate_format = &siob9
+var CollaborationAnalysisTemplate_source = &sVdx6
+var CollaborationAnalysisTemplate_sourceMetadata = &sWdnl
+var CollaborationAnalysisTemplate_analysisParameters = &sinli
+var CollaborationAnalysisTemplate_validations = &sGj2A
+var CollaborationAnalysisTemplate_errorMessageConfiguration = &shxrL
+var CollaborationAnalysisTemplate_syntheticDataParameters = &sXduE
+
+var _CollaborationAnalysisTemplateList = &sjLzM
+var _CollaborationAnalysisTemplateList_member = &sRTTh
+
+var CollaborationAnalysisTemplateSummary = &sLk3Y
+var CollaborationAnalysisTemplateSummary_arn = &sL2wD
+var CollaborationAnalysisTemplateSummary_createTime = &sKcKO
+var CollaborationAnalysisTemplateSummary_id = &s8BuG
+var CollaborationAnalysisTemplateSummary_name = &stOzw
+var CollaborationAnalysisTemplateSummary_updateTime = &saNgz
+var CollaborationAnalysisTemplateSummary_collaborationArn = &sE4fO
+var CollaborationAnalysisTemplateSummary_collaborationId = &s3Ybw
+var CollaborationAnalysisTemplateSummary_creatorAccountId = &sUwG1
+var CollaborationAnalysisTemplateSummary_description = &sXxKC
+var CollaborationAnalysisTemplateSummary_isSyntheticData = &snMu9
+
+var _CollaborationAnalysisTemplateSummaryList = &s8nAB
+var _CollaborationAnalysisTemplateSummaryList_member = &s7STJ
+
+var _CollaborationArn = &spbbo
+
+var CollaborationChangeRequest = &sMr22
+var CollaborationChangeRequest_id = &sMu74
+var CollaborationChangeRequest_collaborationId = &sE8zr
+var CollaborationChangeRequest_createTime = &sX17z
+var CollaborationChangeRequest_updateTime = &sak4r
+var CollaborationChangeRequest_status = &s4xtU
+var CollaborationChangeRequest_isAutoApproved = &snuoO
+var CollaborationChangeRequest_changes = &scxno
+var CollaborationChangeRequest_approvals = &sVSiD
+
+var _CollaborationChangeRequestIdentifier = &shrsv
+
+var CollaborationChangeRequestSummary = &sXfNX
+var CollaborationChangeRequestSummary_id = &soi0X
+var CollaborationChangeRequestSummary_collaborationId = &sA1Jb
+var CollaborationChangeRequestSummary_createTime = &sN8GM
+var CollaborationChangeRequestSummary_updateTime = &s8Bp7
+var CollaborationChangeRequestSummary_status = &sFU8W
+var CollaborationChangeRequestSummary_isAutoApproved = &sQukD
+var CollaborationChangeRequestSummary_changes = &sJqoj
+var CollaborationChangeRequestSummary_approvals = &sPNHH
+
+var _CollaborationChangeRequestSummaryList = &sai4I
+var _CollaborationChangeRequestSummaryList_member = &staCs
+
+var CollaborationChangeSpecification = &scba3
+var CollaborationChangeSpecification_autoApprovedChangeTypes = &sT8eu
+
+var CollaborationConfiguredAudienceModelAssociation = &sR6F1
+var CollaborationConfiguredAudienceModelAssociation_id = &swm3Y
+var CollaborationConfiguredAudienceModelAssociation_arn = &svRbD
+var CollaborationConfiguredAudienceModelAssociation_collaborationId = &sW3ji
+var CollaborationConfiguredAudienceModelAssociation_collaborationArn = &s1FtK
+var CollaborationConfiguredAudienceModelAssociation_configuredAudienceModelArn = &sHrIu
+var CollaborationConfiguredAudienceModelAssociation_name = &svIcf
+var CollaborationConfiguredAudienceModelAssociation_description = &szMq2
+var CollaborationConfiguredAudienceModelAssociation_creatorAccountId = &swva9
+var CollaborationConfiguredAudienceModelAssociation_createTime = &soyXD
+var CollaborationConfiguredAudienceModelAssociation_updateTime = &sNwug
+
+var CollaborationConfiguredAudienceModelAssociationSummary = &sU2CQ
+var CollaborationConfiguredAudienceModelAssociationSummary_arn = &sQlrF
+var CollaborationConfiguredAudienceModelAssociationSummary_createTime = &sPgki
+var CollaborationConfiguredAudienceModelAssociationSummary_id = &sLhZ9
+var CollaborationConfiguredAudienceModelAssociationSummary_name = &saxcv
+var CollaborationConfiguredAudienceModelAssociationSummary_updateTime = &sx8pB
+var CollaborationConfiguredAudienceModelAssociationSummary_collaborationArn = &sSDO0
+var CollaborationConfiguredAudienceModelAssociationSummary_collaborationId = &s3qJn
+var CollaborationConfiguredAudienceModelAssociationSummary_creatorAccountId = &sSHyO
+var CollaborationConfiguredAudienceModelAssociationSummary_description = &s2tml
+
+var _CollaborationConfiguredAudienceModelAssociationSummaryList = &sf7bf
+var _CollaborationConfiguredAudienceModelAssociationSummaryList_member = &sXV6z
+
+var _CollaborationDescription = &s7RIV
+
+var _CollaborationIdentifier = &slRtc
+
+var CollaborationIdNamespaceAssociation = &sI8Pg
+var CollaborationIdNamespaceAssociation_id = &stwMS
+var CollaborationIdNamespaceAssociation_arn = &sDbMu
+var CollaborationIdNamespaceAssociation_collaborationId = &sjuBM
+var CollaborationIdNamespaceAssociation_collaborationArn = &sApcH
+var CollaborationIdNamespaceAssociation_name = &sFp4e
+var CollaborationIdNamespaceAssociation_description = &s26s5
+var CollaborationIdNamespaceAssociation_creatorAccountId = &shrKI
+var CollaborationIdNamespaceAssociation_createTime = &szaLF
+var CollaborationIdNamespaceAssociation_updateTime = &sneU0
+var CollaborationIdNamespaceAssociation_inputReferenceConfig = &sIyLi
+var CollaborationIdNamespaceAssociation_inputReferenceProperties = &sQfzQ
+var CollaborationIdNamespaceAssociation_idMappingConfig = &sbyUu
+
+var CollaborationIdNamespaceAssociationSummary = &syBRs
+var CollaborationIdNamespaceAssociationSummary_arn = &sJirU
+var CollaborationIdNamespaceAssociationSummary_createTime = &shluk
+var CollaborationIdNamespaceAssociationSummary_id = &shoF0
+var CollaborationIdNamespaceAssociationSummary_updateTime = &sPXrb
+var CollaborationIdNamespaceAssociationSummary_collaborationArn = &s78Ng
+var CollaborationIdNamespaceAssociationSummary_collaborationId = &s6wSQ
+var CollaborationIdNamespaceAssociationSummary_creatorAccountId = &stOAu
+var CollaborationIdNamespaceAssociationSummary_inputReferenceConfig = &sEk22
+var CollaborationIdNamespaceAssociationSummary_name = &sVjVi
+var CollaborationIdNamespaceAssociationSummary_description = &s4I9l
+var CollaborationIdNamespaceAssociationSummary_inputReferenceProperties = &sEpl0
+
+var _CollaborationIdNamespaceAssociationSummaryList = &sKvdu
+var _CollaborationIdNamespaceAssociationSummaryList_member = &sa4aL
+
+var CollaborationJobLogStatus = &sFMrj
+var CollaborationJobLogStatus_ENABLED = &sBU6W
+var CollaborationJobLogStatus_DISABLED = &sNVft
+
+var _CollaborationName = &syrfh
+
+var CollaborationPrivacyBudgetSummary = &sHJI3
+var CollaborationPrivacyBudgetSummary_id = &spNgV
+var CollaborationPrivacyBudgetSummary_privacyBudgetTemplateId = &sOCBT
+var CollaborationPrivacyBudgetSummary_privacyBudgetTemplateArn = &snurE
+var CollaborationPrivacyBudgetSummary_collaborationId = &srC4P
+var CollaborationPrivacyBudgetSummary_collaborationArn = &sIZNi
+var CollaborationPrivacyBudgetSummary_creatorAccountId = &slrtG
+var CollaborationPrivacyBudgetSummary_type = &sX16V
+var CollaborationPrivacyBudgetSummary_createTime = &sX6ll
+var CollaborationPrivacyBudgetSummary_updateTime = &suBWc
+var CollaborationPrivacyBudgetSummary_budget = &sKqCV
+
+var _CollaborationPrivacyBudgetSummaryList = &sbRAU
+var _CollaborationPrivacyBudgetSummaryList_member = &sbXZH
+
+var CollaborationPrivacyBudgetTemplate = &sEuBH
+var CollaborationPrivacyBudgetTemplate_id = &sVNPo
+var CollaborationPrivacyBudgetTemplate_arn = &smVNs
+var CollaborationPrivacyBudgetTemplate_collaborationId = &sYcUn
+var CollaborationPrivacyBudgetTemplate_collaborationArn = &sZY6B
+var CollaborationPrivacyBudgetTemplate_creatorAccountId = &slCEm
+var CollaborationPrivacyBudgetTemplate_createTime = &sNLv9
+var CollaborationPrivacyBudgetTemplate_updateTime = &s4ihu
+var CollaborationPrivacyBudgetTemplate_privacyBudgetType = &s6GJX
+var CollaborationPrivacyBudgetTemplate_autoRefresh = &s8iPM
+var CollaborationPrivacyBudgetTemplate_parameters = &sZlLZ
+
+var CollaborationPrivacyBudgetTemplateSummary = &sEJf9
+var CollaborationPrivacyBudgetTemplateSummary_id = &spv1J
+var CollaborationPrivacyBudgetTemplateSummary_arn = &s4oqc
+var CollaborationPrivacyBudgetTemplateSummary_collaborationId = &sVk7f
+var CollaborationPrivacyBudgetTemplateSummary_collaborationArn = &sPlN3
+var CollaborationPrivacyBudgetTemplateSummary_creatorAccountId = &ssIJS
+var CollaborationPrivacyBudgetTemplateSummary_privacyBudgetType = &sAkYK
+var CollaborationPrivacyBudgetTemplateSummary_createTime = &spNYJ
+var CollaborationPrivacyBudgetTemplateSummary_updateTime = &sL9si
+
+var _CollaborationPrivacyBudgetTemplateSummaryList = &sDj32
+var _CollaborationPrivacyBudgetTemplateSummaryList_member = &suOZ2
+
+var CollaborationQueryLogStatus = &swfsA
+var CollaborationQueryLogStatus_ENABLED = &sMgqT
+var CollaborationQueryLogStatus_DISABLED = &svFGt
+
+var CollaborationSummary = &sbHux
+var CollaborationSummary_id = &swvsg
+var CollaborationSummary_arn = &sUzfZ
+var CollaborationSummary_name = &s98wX
+var CollaborationSummary_creatorAccountId = &s1MMC
+var CollaborationSummary_creatorDisplayName = &sNss8
+var CollaborationSummary_createTime = &sAggC
+var CollaborationSummary_updateTime = &sFSjs
+var CollaborationSummary_memberStatus = &sOzsQ
+var CollaborationSummary_membershipId = &smIG3
+var CollaborationSummary_membershipArn = &ss7Zu
+var CollaborationSummary_analyticsEngine = &sZsXh
+
+var _CollaborationSummaryList = &s37Xn
+var _CollaborationSummaryList_member = &sFFHX
+
+var Column = &sj9eC
+var Column_name = &sfksc
+var Column_type = &sj9Po
+
+var ColumnClassificationDetails = &sdumc
+var ColumnClassificationDetails_columnMapping = &sqQT8
+
+var ColumnLineageEntry = &s7t40
+var ColumnLineageEntry_column = &s7KB8
+var ColumnLineageEntry_sourceColumn = &sxUNs
+var ColumnLineageEntry_sourceName = &sdxeP
+var ColumnLineageEntry_sourceId = &sDiIZ
+var ColumnLineageEntry_sourceType = &sY2QJ
+var ColumnLineageEntry_sourceAccountId = &sz0hZ
+
+var _ColumnLineageList = &sqvjO
+var _ColumnLineageList_member = &spztV
+
+var _ColumnList = &sdqvG
+var _ColumnList_member = &s1OC7
+
+var _ColumnMappingList = &sbaIk
+var _ColumnMappingList_member = &seU5q
+
+var _ColumnName = &sNqph
+
+var _ColumnTypeString = &skcj9
+
+var CommercialRegion = &swVid
+var CommercialRegion_US_WEST_1 = &s0IOF
+var CommercialRegion_US_WEST_2 = &sEQfc
+var CommercialRegion_US_EAST_1 = &sL1kW
+var CommercialRegion_US_EAST_2 = &sfNT8
+var CommercialRegion_AF_SOUTH_1 = &scK1B
+var CommercialRegion_AP_EAST_1 = &sNRBs
+var CommercialRegion_AP_SOUTH_2 = &sa0Ld
+var CommercialRegion_AP_SOUTHEAST_1 = &sqgdz
+var CommercialRegion_AP_SOUTHEAST_2 = &sTUGZ
+var CommercialRegion_AP_SOUTHEAST_3 = &sunHF
+var CommercialRegion_AP_SOUTHEAST_5 = &si47m
+var CommercialRegion_AP_SOUTHEAST_4 = &sNM7Z
+var CommercialRegion_AP_SOUTHEAST_7 = &sGMSS
+var CommercialRegion_AP_SOUTH_1 = &stZLH
+var CommercialRegion_AP_NORTHEAST_3 = &sGBTv
+var CommercialRegion_AP_NORTHEAST_1 = &sPbFr
+var CommercialRegion_AP_NORTHEAST_2 = &skATe
+var CommercialRegion_CA_CENTRAL_1 = &svFYx
+var CommercialRegion_CA_WEST_1 = &siYGX
+var CommercialRegion_EU_SOUTH_1 = &sx7ZH
+var CommercialRegion_EU_WEST_3 = &sKHkt
+var CommercialRegion_EU_SOUTH_2 = &sc1DI
+var CommercialRegion_EU_CENTRAL_2 = &s7JiM
+var CommercialRegion_EU_CENTRAL_1 = &smbKz
+var CommercialRegion_EU_NORTH_1 = &s36Wd
+var CommercialRegion_EU_WEST_1 = &sdS6D
+var CommercialRegion_EU_WEST_2 = &sd8s4
+var CommercialRegion_ME_SOUTH_1 = &s0cOh
+var CommercialRegion_ME_CENTRAL_1 = &sdAZn
+var CommercialRegion_IL_CENTRAL_1 = &sg3va
+var CommercialRegion_SA_EAST_1 = &sBB6X
+var CommercialRegion_MX_CENTRAL_1 = &s9eId
+var CommercialRegion_AP_EAST_2 = &s1mSv
+
+var ComparisonControls = &sucTt
+var ComparisonControls_allowedLiteralComparisonColumns = &sZQOl
+var ComparisonControls_allowedColumnComparisonColumns = &sg4zd
+
+var ComputeConfiguration = &sD2jZ
+var ComputeConfiguration_worker = &szTlL
+
+var ConfigurationDetails = &syZDK
+var ConfigurationDetails_directAnalysisConfigurationDetails = &s4JS7
+
+var _ConfiguredAudienceModelArn = &sXDgj
+
+var ConfiguredAudienceModelAssociation = &sCoym
+var ConfiguredAudienceModelAssociation_id = &sZ2cI
+var ConfiguredAudienceModelAssociation_arn = &siZiM
+var ConfiguredAudienceModelAssociation_configuredAudienceModelArn = &sMA1W
+var ConfiguredAudienceModelAssociation_membershipId = &sL0sz
+var ConfiguredAudienceModelAssociation_membershipArn = &svkKw
+var ConfiguredAudienceModelAssociation_collaborationId = &s1W6m
+var ConfiguredAudienceModelAssociation_collaborationArn = &sgNkO
+var ConfiguredAudienceModelAssociation_name = &sz22e
+var ConfiguredAudienceModelAssociation_manageResourcePolicies = &sHFMj
+var ConfiguredAudienceModelAssociation_description = &s2z0q
+var ConfiguredAudienceModelAssociation_createTime = &sVBP4
+var ConfiguredAudienceModelAssociation_updateTime = &sV4l4
+
+var _ConfiguredAudienceModelAssociationArn = &s8ned
+
+var _ConfiguredAudienceModelAssociationIdentifier = &skkD8
+
+var _ConfiguredAudienceModelAssociationName = &syWQ8
+
+var ConfiguredAudienceModelAssociationSummary = &snvFg
+var ConfiguredAudienceModelAssociationSummary_membershipId = &s8bGs
+var ConfiguredAudienceModelAssociationSummary_membershipArn = &sooAV
+var ConfiguredAudienceModelAssociationSummary_collaborationArn = &s9j0q
+var ConfiguredAudienceModelAssociationSummary_collaborationId = &slhQ4
+var ConfiguredAudienceModelAssociationSummary_createTime = &sQddV
+var ConfiguredAudienceModelAssociationSummary_updateTime = &s05pw
+var ConfiguredAudienceModelAssociationSummary_id = &s5TyO
+var ConfiguredAudienceModelAssociationSummary_arn = &slvGM
+var ConfiguredAudienceModelAssociationSummary_name = &s8ZiU
+var ConfiguredAudienceModelAssociationSummary_configuredAudienceModelArn = &spBcR
+var ConfiguredAudienceModelAssociationSummary_description = &s76ok
+
+var _ConfiguredAudienceModelAssociationSummaryList = &skC51
+var _ConfiguredAudienceModelAssociationSummaryList_member = &s23LE
+
+var ConfiguredTable = &s9sJJ
+var ConfiguredTable_id = &sihRa
+var ConfiguredTable_arn = &sY7nB
+var ConfiguredTable_name = &s6QOY
+var ConfiguredTable_description = &sYhki
+var ConfiguredTable_tableReference = &sKvl8
+var ConfiguredTable_tableType = &seIc1
+var ConfiguredTable_createTime = &spdSB
+var ConfiguredTable_updateTime = &sJYoS
+var ConfiguredTable_analysisRuleTypes = &sxKE5
+var ConfiguredTable_analysisMethod = &ss1Ci
+var ConfiguredTable_allowedColumns = &smIdi
+var ConfiguredTable_selectedAnalysisMethods = &sEmub
+
+var ConfiguredTableAnalysisRule = &s7G0n
+var ConfiguredTableAnalysisRule_configuredTableId = &sQydk
+var ConfiguredTableAnalysisRule_configuredTableArn = &sbyGM
+var ConfiguredTableAnalysisRule_policy = &sCZlx
+var ConfiguredTableAnalysisRule_type = &sjIOE
+var ConfiguredTableAnalysisRule_createTime = &s9GN5
+var ConfiguredTableAnalysisRule_updateTime = &s8bbe
+
+var ConfiguredTableAnalysisRulePolicy = &sGZxn
+var ConfiguredTableAnalysisRulePolicy_v1 = &sAkFi
+
+var ConfiguredTableAnalysisRulePolicyV1 = &srBjJ
+var ConfiguredTableAnalysisRulePolicyV1_list = &sKpnS
+var ConfiguredTableAnalysisRulePolicyV1_aggregation = &sLlbX
+var ConfiguredTableAnalysisRulePolicyV1_custom = &siCCh
+
+var ConfiguredTableAnalysisRuleType = &sZuZW
+var ConfiguredTableAnalysisRuleType_AGGREGATION = &saFa6
+var ConfiguredTableAnalysisRuleType_LIST = &suXDE
+var ConfiguredTableAnalysisRuleType_CUSTOM = &scF9w
+
+var _ConfiguredTableAnalysisRuleTypeList = &s5avQ
+var _ConfiguredTableAnalysisRuleTypeList_member = &s2WjC
+
+var _ConfiguredTableArn = &saXjp
+
+var ConfiguredTableAssociation = &sXxjo
+var ConfiguredTableAssociation_arn = &slFHA
+var ConfiguredTableAssociation_id = &s8Tdo
+var ConfiguredTableAssociation_configuredTableId = &szhTm
+var ConfiguredTableAssociation_configuredTableArn = &sd0iE
+var ConfiguredTableAssociation_membershipId = &sXEzo
+var ConfiguredTableAssociation_membershipArn = &sdlh2
+var ConfiguredTableAssociation_roleArn = &sZmZc
+var ConfiguredTableAssociation_name = &sLNEv
+var ConfiguredTableAssociation_description = &sBm8n
+var ConfiguredTableAssociation_analysisRuleTypes = &sRTM9
+var ConfiguredTableAssociation_createTime = &sxFgB
+var ConfiguredTableAssociation_updateTime = &sWV5S
+var ConfiguredTableAssociation_childResources = &s7AWi
+
+var ConfiguredTableAssociationAnalysisRule = &sKguQ
+var ConfiguredTableAssociationAnalysisRule_membershipIdentifier = &sPzqD
+var ConfiguredTableAssociationAnalysisRule_configuredTableAssociationId = &sD7El
+var ConfiguredTableAssociationAnalysisRule_configuredTableAssociationArn = &sdao1
+var ConfiguredTableAssociationAnalysisRule_policy = &sToQE
+var ConfiguredTableAssociationAnalysisRule_type = &scQHO
+var ConfiguredTableAssociationAnalysisRule_createTime = &sD7Ni
+var ConfiguredTableAssociationAnalysisRule_updateTime = &s8rVp
+
+var ConfiguredTableAssociationAnalysisRuleAggregation = &sH51Y
+var ConfiguredTableAssociationAnalysisRuleAggregation_allowedResultReceivers = &sRFd1
+var ConfiguredTableAssociationAnalysisRuleAggregation_allowedAdditionalAnalyses = &sHtbp
+
+var ConfiguredTableAssociationAnalysisRuleCustom = &spQ69
+var ConfiguredTableAssociationAnalysisRuleCustom_allowedResultReceivers = &sTKkk
+var ConfiguredTableAssociationAnalysisRuleCustom_allowedAdditionalAnalyses = &sQiiM
+
+var ConfiguredTableAssociationAnalysisRuleList = &sLjUW
+var ConfiguredTableAssociationAnalysisRuleList_allowedResultReceivers = &swWXQ
+var ConfiguredTableAssociationAnalysisRuleList_allowedAdditionalAnalyses = &s1GNL
+
+var ConfiguredTableAssociationAnalysisRulePolicy = &sFLoO
+var ConfiguredTableAssociationAnalysisRulePolicy_v1 = &sfQWh
+
+var ConfiguredTableAssociationAnalysisRulePolicyV1 = &s2SnN
+var ConfiguredTableAssociationAnalysisRulePolicyV1_list = &srEbV
+var ConfiguredTableAssociationAnalysisRulePolicyV1_aggregation = &s8VGU
+var ConfiguredTableAssociationAnalysisRulePolicyV1_custom = &sI83o
+
+var ConfiguredTableAssociationAnalysisRuleType = &sHjwi
+var ConfiguredTableAssociationAnalysisRuleType_AGGREGATION = &sUC0N
+var ConfiguredTableAssociationAnalysisRuleType_LIST = &sure8
+var ConfiguredTableAssociationAnalysisRuleType_CUSTOM = &sRyJ1
+
+var _ConfiguredTableAssociationAnalysisRuleTypeList = &s3zyp
+var _ConfiguredTableAssociationAnalysisRuleTypeList_member = &smb0j
+
+var _ConfiguredTableAssociationArn = &s7TR7
+
+var _ConfiguredTableAssociationIdentifier = &stXxi
+
+var ConfiguredTableAssociationSchemaTypeProperties = &sHLl4
+var ConfiguredTableAssociationSchemaTypeProperties_configuredTableAssociationId = &s0z0J
+
+var ConfiguredTableAssociationSummary = &sjKqa
+var ConfiguredTableAssociationSummary_configuredTableId = &s9Ani
+var ConfiguredTableAssociationSummary_membershipId = &sAfHf
+var ConfiguredTableAssociationSummary_membershipArn = &sMD8K
+var ConfiguredTableAssociationSummary_name = &sK2Ky
+var ConfiguredTableAssociationSummary_createTime = &seahl
+var ConfiguredTableAssociationSummary_updateTime = &s0f7T
+var ConfiguredTableAssociationSummary_id = &szfQd
+var ConfiguredTableAssociationSummary_arn = &sJwo8
+var ConfiguredTableAssociationSummary_analysisRuleTypes = &sCXSr
+
+var _ConfiguredTableAssociationSummaryList = &syKYs
+var _ConfiguredTableAssociationSummaryList_member = &smfvK
+
+var _ConfiguredTableIdentifier = &sqFaf
+
+var ConfiguredTableSummary = &sBVEC
+var ConfiguredTableSummary_id = &s02A5
+var ConfiguredTableSummary_arn = &sfAgB
+var ConfiguredTableSummary_name = &suQUf
+var ConfiguredTableSummary_tableType = &sRgmJ
+var ConfiguredTableSummary_createTime = &sWvtv
+var ConfiguredTableSummary_updateTime = &sSdRz
+var ConfiguredTableSummary_analysisRuleTypes = &s23z1
+var ConfiguredTableSummary_analysisMethod = &sKhAh
+var ConfiguredTableSummary_selectedAnalysisMethods = &smPmZ
+
+var _ConfiguredTableSummaryList = &sGb4M
+var _ConfiguredTableSummaryList_member = &sMXdo
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+var ConflictException_reason = &sjEja
+
+var _ConflictExceptionReason = &sc6YZ
+
+var ConsolidatedPolicy = &sczD5
+var ConsolidatedPolicy_v1 = &sldSk
+
+var ConsolidatedPolicyAggregation = &sRuT3
+var ConsolidatedPolicyAggregation_aggregateColumns = &sI5ah
+var ConsolidatedPolicyAggregation_joinColumns = &sDgvf
+var ConsolidatedPolicyAggregation_joinRequired = &slKRA
+var ConsolidatedPolicyAggregation_allowedJoinOperators = &sd9Ng
+var ConsolidatedPolicyAggregation_dimensionColumns = &s08Vi
+var ConsolidatedPolicyAggregation_scalarFunctions = &szFj3
+var ConsolidatedPolicyAggregation_outputConstraints = &sirZr
+var ConsolidatedPolicyAggregation_additionalAnalyses = &s5G78
+var ConsolidatedPolicyAggregation_allowedResultReceivers = &sPBsx
+var ConsolidatedPolicyAggregation_allowedAdditionalAnalyses = &s9tP7
+
+var ConsolidatedPolicyCustom = &sJcRT
+var ConsolidatedPolicyCustom_allowedAnalyses = &sKeIf
+var ConsolidatedPolicyCustom_allowedAnalysisProviders = &sUb57
+var ConsolidatedPolicyCustom_additionalAnalyses = &sumXF
+var ConsolidatedPolicyCustom_disallowedOutputColumns = &sa0Mq
+var ConsolidatedPolicyCustom_differentialPrivacy = &s2TGu
+var ConsolidatedPolicyCustom_aggregationThresholds = &sp3RQ
+var ConsolidatedPolicyCustom_comparisonControls = &sTtRT
+var ConsolidatedPolicyCustom_allowedResultReceivers = &sdiLq
+var ConsolidatedPolicyCustom_allowedAdditionalAnalyses = &spXLM
+
+var ConsolidatedPolicyList = &sXrrU
+var ConsolidatedPolicyList_joinColumns = &szdNF
+var ConsolidatedPolicyList_allowedJoinOperators = &sdFlO
+var ConsolidatedPolicyList_listColumns = &s2KtP
+var ConsolidatedPolicyList_additionalAnalyses = &siPBe
+var ConsolidatedPolicyList_allowedResultReceivers = &szCSg
+var ConsolidatedPolicyList_allowedAdditionalAnalyses = &s1bD1
+
+var ConsolidatedPolicyV1 = &s6jTV
+var ConsolidatedPolicyV1_list = &s7q5z
+var ConsolidatedPolicyV1_aggregation = &sab5o
+var ConsolidatedPolicyV1_custom = &sFxQS
+
+var _CustomMLMemberAbilities = &sqZj4
+var _CustomMLMemberAbilities_member = &sWT5g
+
+var CustomMLMemberAbility = &sJJuM
+var CustomMLMemberAbility_CAN_RECEIVE_MODEL_OUTPUT = &sOG90
+var CustomMLMemberAbility_CAN_RECEIVE_INFERENCE_OUTPUT = &sq41g
+
+var DatabricksConnectionType = &s12iO
+var DatabricksConnectionType_deltaSharing = &sc8kf
+
+var DatabricksDeltaSharingConnection = &ssMHM
+var DatabricksDeltaSharingConnection_deltaShareEndpoint = &sevrg
+var DatabricksDeltaSharingConnection_shareName = &svNVO
+
+var _DatabricksEndpointUrl = &ssm3e
+
+var _DatabricksObject = &sJODy
+
+var DatabricksTableReference = &scIWl
+var DatabricksTableReference_schemaName = &sfApT
+var DatabricksTableReference_tableName = &srPUQ
+var DatabricksTableReference_workspaceUrl = &s5Fe6
+var DatabricksTableReference_connectionType = &sPCDX
+
+var _DatabricksWorkspaceUrl = &sx5WV
+
+var DataEncryptionMetadata = &sm1u4
+var DataEncryptionMetadata_allowCleartext = &svF4c
+var DataEncryptionMetadata_allowDuplicates = &s4j6p
+var DataEncryptionMetadata_allowJoinsOnColumnsWithDifferentNames = &scMkz
+var DataEncryptionMetadata_preserveNulls = &sTCGF
+
+var _DependencyList = &sCWpp
+var _DependencyList_member = &sIFg8
+
+var _DifferentialPrivacyAggregationExpression = &smKWm
+
+var DifferentialPrivacyAggregationType = &s6SCy
+var DifferentialPrivacyAggregationType_AVG = &shEV0
+var DifferentialPrivacyAggregationType_COUNT = &sAjm7
+var DifferentialPrivacyAggregationType_COUNT_DISTINCT = &spgqy
+var DifferentialPrivacyAggregationType_SUM = &sJ0ON
+var DifferentialPrivacyAggregationType_STDDEV = &sxuHq
+
+var DifferentialPrivacyColumn = &sAdh0
+var DifferentialPrivacyColumn_name = &sBwHv
+
+var _DifferentialPrivacyColumnList = &sfKYf
+var _DifferentialPrivacyColumnList_member = &sA0NV
+
+var DifferentialPrivacyConfiguration = &svmXR
+var DifferentialPrivacyConfiguration_columns = &sazMR
+
+var DifferentialPrivacyParameters = &slV5q
+var DifferentialPrivacyParameters_sensitivityParameters = &s2m2E
+
+var DifferentialPrivacyPreviewAggregation = &sFJrg
+var DifferentialPrivacyPreviewAggregation_type = &soX7W
+var DifferentialPrivacyPreviewAggregation_maxCount = &sN4Df
+
+var _DifferentialPrivacyPreviewAggregationList = &sYjQW
+var _DifferentialPrivacyPreviewAggregationList_member = &s7Py1
+
+var DifferentialPrivacyPreviewParametersInput = &sOfLR
+var DifferentialPrivacyPreviewParametersInput_epsilon = &sqYxT
+var DifferentialPrivacyPreviewParametersInput_usersNoisePerQuery = &syXxu
+
+var DifferentialPrivacyPrivacyBudget = &s8AdF
+var DifferentialPrivacyPrivacyBudget_aggregations = &sGurK
+var DifferentialPrivacyPrivacyBudget_epsilon = &sgFzJ
+
+var DifferentialPrivacyPrivacyBudgetAggregation = &svwKp
+var DifferentialPrivacyPrivacyBudgetAggregation_type = &sNf3W
+var DifferentialPrivacyPrivacyBudgetAggregation_maxCount = &sDUPB
+var DifferentialPrivacyPrivacyBudgetAggregation_remainingCount = &srI3d
+
+var _DifferentialPrivacyPrivacyBudgetAggregationList = &sOcwK
+var _DifferentialPrivacyPrivacyBudgetAggregationList_member = &sDDzg
+
+var DifferentialPrivacyPrivacyImpact = &sFfcY
+var DifferentialPrivacyPrivacyImpact_aggregations = &sRPMT
+
+var DifferentialPrivacySensitivityParameters = &sRCJL
+var DifferentialPrivacySensitivityParameters_aggregationType = &sNriD
+var DifferentialPrivacySensitivityParameters_aggregationExpression = &sj1EL
+var DifferentialPrivacySensitivityParameters_userContributionLimit = &ssyrn
+var DifferentialPrivacySensitivityParameters_minColumnValue = &snujG
+var DifferentialPrivacySensitivityParameters_maxColumnValue = &sh2Wq
+
+var _DifferentialPrivacySensitivityParametersList = &sTVbf
+var _DifferentialPrivacySensitivityParametersList_member = &sSpbn
+
+var DifferentialPrivacyTemplateParametersInput = &sP6Ay
+var DifferentialPrivacyTemplateParametersInput_epsilon = &sV9Te
+var DifferentialPrivacyTemplateParametersInput_usersNoisePerQuery = &sBhC3
+
+var DifferentialPrivacyTemplateParametersOutput = &soMxq
+var DifferentialPrivacyTemplateParametersOutput_epsilon = &sAFcA
+var DifferentialPrivacyTemplateParametersOutput_usersNoisePerQuery = &smqhT
+
+var DifferentialPrivacyTemplateUpdateParameters = &ssgOX
+var DifferentialPrivacyTemplateUpdateParameters_epsilon = &sODSH
+var DifferentialPrivacyTemplateUpdateParameters_usersNoisePerQuery = &sIdT9
+
+var DirectAnalysisConfigurationDetails = &sQwCt
+var DirectAnalysisConfigurationDetails_receiverAccountIds = &sW7Uw
+
+var _DisplayName = &sKtJd
+
+var _Epsilon = &sS2Zc
+
+var ErrorMessageConfiguration = &s37VH
+var ErrorMessageConfiguration_type = &slIp6
+
+var ErrorMessageType = &sMpgo
+var ErrorMessageType_DETAILED = &sDJKa
+
+var _FilterableMemberStatus = &s7LWJ
+
+var _GenericResourceName = &sVdFm
+
+var _GlueDatabaseName = &sRCdg
+
+var _GlueTableName = &sycPT
+
+var GlueTableReference = &sV944
+var GlueTableReference_region = &smqEP
+var GlueTableReference_tableName = &sMw7O
+var GlueTableReference_databaseName = &sKceu
+
+var Hash = &syZXm
+var Hash_sha256 = &s99a6
+
+var _HashList = &st9gk
+var _HashList_member = &sF1IY
+
+var IdMappingConfig = &sEd5g
+var IdMappingConfig_allowUseAsDimensionColumn = &sy0lX
+
+var IdMappingTable = &ssmLR
+var IdMappingTable_id = &sVLML
+var IdMappingTable_arn = &sQr12
+var IdMappingTable_inputReferenceConfig = &sMuK1
+var IdMappingTable_membershipId = &s1hmG
+var IdMappingTable_membershipArn = &sZsml
+var IdMappingTable_collaborationId = &sAqeQ
+var IdMappingTable_collaborationArn = &spR0a
+var IdMappingTable_description = &swQ8p
+var IdMappingTable_name = &s61jt
+var IdMappingTable_createTime = &sDIAK
+var IdMappingTable_updateTime = &sgrXA
+var IdMappingTable_inputReferenceProperties = &sus4O
+var IdMappingTable_kmsKeyArn = &sxiz5
+var IdMappingTable_childResources = &sn2fS
+
+var _IdMappingTableArn = &sZ7k1
+
+var _IdMappingTableInputReferenceArn = &spF0X
+
+var IdMappingTableInputReferenceConfig = &sK0ue
+var IdMappingTableInputReferenceConfig_inputReferenceArn = &sIbKm
+var IdMappingTableInputReferenceConfig_manageResourcePolicies = &sPYGB
+
+var IdMappingTableInputReferenceProperties = &sIhfc
+var IdMappingTableInputReferenceProperties_idMappingTableInputSource = &sDju9
+
+var IdMappingTableInputSource = &stoR9
+var IdMappingTableInputSource_idNamespaceAssociationId = &sM2Ct
+var IdMappingTableInputSource_type = &sJREX
+
+var _IdMappingTableInputSourceList = &sme0Z
+var _IdMappingTableInputSourceList_member = &sHpBU
+
+var IdMappingTableSchemaTypeProperties = &s78ku
+var IdMappingTableSchemaTypeProperties_idMappingTableInputSource = &sMCtw
+var IdMappingTableSchemaTypeProperties_idMappingTableId = &sckKK
+
+var IdMappingTableSummary = &shHOL
+var IdMappingTableSummary_collaborationArn = &s1am1
+var IdMappingTableSummary_collaborationId = &s3JOy
+var IdMappingTableSummary_membershipId = &sZMkd
+var IdMappingTableSummary_membershipArn = &s9T9n
+var IdMappingTableSummary_createTime = &s2Qkp
+var IdMappingTableSummary_updateTime = &sQo6f
+var IdMappingTableSummary_id = &sm067
+var IdMappingTableSummary_arn = &swDLE
+var IdMappingTableSummary_description = &sqlvy
+var IdMappingTableSummary_inputReferenceConfig = &sowgj
+var IdMappingTableSummary_name = &sgGjq
+
+var _IdMappingTableSummaryList = &sZsAf
+var _IdMappingTableSummaryList_member = &sOk25
+
+var _IdMappingWorkflowsSupported = &s9iv0
+var _IdMappingWorkflowsSupported_member = &sfiUn
+
+var IdNamespaceAssociation = &sgrpB
+var IdNamespaceAssociation_id = &s64AK
+var IdNamespaceAssociation_arn = &sCdjR
+var IdNamespaceAssociation_membershipId = &ssjpG
+var IdNamespaceAssociation_membershipArn = &sWXC6
+var IdNamespaceAssociation_collaborationId = &sgsGD
+var IdNamespaceAssociation_collaborationArn = &s30JZ
+var IdNamespaceAssociation_name = &sTf8K
+var IdNamespaceAssociation_description = &sVOgg
+var IdNamespaceAssociation_createTime = &s0Em2
+var IdNamespaceAssociation_updateTime = &s1DZ3
+var IdNamespaceAssociation_inputReferenceConfig = &sltBt
+var IdNamespaceAssociation_inputReferenceProperties = &slzAq
+var IdNamespaceAssociation_idMappingConfig = &sSc45
+
+var _IdNamespaceAssociationArn = &sVe7r
+
+var _IdNamespaceAssociationIdentifier = &sYiYf
+
+var _IdNamespaceAssociationInputReferenceArn = &sLAZk
+
+var IdNamespaceAssociationInputReferenceConfig = &scQrr
+var IdNamespaceAssociationInputReferenceConfig_inputReferenceArn = &skNvk
+var IdNamespaceAssociationInputReferenceConfig_manageResourcePolicies = &sqAdt
+
+var IdNamespaceAssociationInputReferenceProperties = &sZ120
+var IdNamespaceAssociationInputReferenceProperties_idNamespaceType = &sBv8M
+var IdNamespaceAssociationInputReferenceProperties_idMappingWorkflowsSupported = &sTNBk
+
+var IdNamespaceAssociationInputReferencePropertiesSummary = &sf8b5
+var IdNamespaceAssociationInputReferencePropertiesSummary_idNamespaceType = &sAd2Y
+
+var IdNamespaceAssociationSummary = &sue6p
+var IdNamespaceAssociationSummary_membershipId = &sPU8j
+var IdNamespaceAssociationSummary_membershipArn = &sdzXX
+var IdNamespaceAssociationSummary_collaborationArn = &s5STI
+var IdNamespaceAssociationSummary_collaborationId = &skxWu
+var IdNamespaceAssociationSummary_createTime = &sN0Cj
+var IdNamespaceAssociationSummary_updateTime = &sdbc4
+var IdNamespaceAssociationSummary_id = &seYw1
+var IdNamespaceAssociationSummary_arn = &sadvf
+var IdNamespaceAssociationSummary_inputReferenceConfig = &smJFz
+var IdNamespaceAssociationSummary_name = &sJGQl
+var IdNamespaceAssociationSummary_description = &sfwre
+var IdNamespaceAssociationSummary_inputReferenceProperties = &sI9hO
+
+var _IdNamespaceAssociationSummaryList = &s7dSG
+var _IdNamespaceAssociationSummaryList_member = &sSMBe
+
+var IdNamespaceType = &sR4OP
+var IdNamespaceType_SOURCE = &sxrLr
+var IdNamespaceType_TARGET = &s9Crq
+
+var InheritedAdditionalAnalyses = &sY4Gz
+var InheritedAdditionalAnalyses_value = &sVgIn
+var InheritedAdditionalAnalyses_sources = &s1KyS
+
+var InheritedAdditionalAnalysesSource = &srNHM
+var InheritedAdditionalAnalysesSource_name = &saLQp
+var InheritedAdditionalAnalysesSource_id = &s7osw
+var InheritedAdditionalAnalysesSource_type = &sXiOl
+var InheritedAdditionalAnalysesSource_value = &sv5Ml
+var InheritedAdditionalAnalysesSource_sourceAccountId = &spOKp
+
+var _InheritedAdditionalAnalysesSourceList = &sK3lk
+var _InheritedAdditionalAnalysesSourceList_member = &sYtt7
+
+var InheritedAllowedAdditionalAnalyses = &sgVSA
+var InheritedAllowedAdditionalAnalyses_value = &sNh7v
+var InheritedAllowedAdditionalAnalyses_sources = &sEPc7
+
+var InheritedAllowedAdditionalAnalysesSource = &sl5hF
+var InheritedAllowedAdditionalAnalysesSource_name = &spOBE
+var InheritedAllowedAdditionalAnalysesSource_id = &smCbv
+var InheritedAllowedAdditionalAnalysesSource_type = &sDChf
+var InheritedAllowedAdditionalAnalysesSource_value = &s3dzy
+var InheritedAllowedAdditionalAnalysesSource_sourceAccountId = &sNvp9
+
+var _InheritedAllowedAdditionalAnalysesSourceList = &sTEeo
+var _InheritedAllowedAdditionalAnalysesSourceList_member = &sXxHH
+
+var InheritedAllowedResultReceivers = &sjdTI
+var InheritedAllowedResultReceivers_value = &sc4xZ
+var InheritedAllowedResultReceivers_sources = &sGUXu
+
+var InheritedAllowedResultReceiversSource = &ssHap
+var InheritedAllowedResultReceiversSource_name = &s8rfZ
+var InheritedAllowedResultReceiversSource_id = &syviw
+var InheritedAllowedResultReceiversSource_type = &se7RB
+var InheritedAllowedResultReceiversSource_value = &ssUCH
+var InheritedAllowedResultReceiversSource_sourceAccountId = &sjgsS
+
+var _InheritedAllowedResultReceiversSourceList = &smlwu
+var _InheritedAllowedResultReceiversSourceList_member = &sT54p
+
+var InheritedDisallowedOutputColumns = &sogJh
+var InheritedDisallowedOutputColumns_value = &s7u5U
+var InheritedDisallowedOutputColumns_columnLineage = &sE5yf
+
+var IntermediateTable = &shILu
+var IntermediateTable_id = &soEKt
+var IntermediateTable_arn = &sUt3Y
+var IntermediateTable_name = &sfkS5
+var IntermediateTable_description = &sOJok
+var IntermediateTable_membershipArn = &sXrNO
+var IntermediateTable_membershipId = &sfCon
+var IntermediateTable_collaborationArn = &saYI4
+var IntermediateTable_collaborationId = &s9v0x
+var IntermediateTable_childResources = &s3wKR
+var IntermediateTable_createTime = &sAOZl
+var IntermediateTable_updateTime = &sCT7V
+var IntermediateTable_status = &sgPkC
+var IntermediateTable_statusReason = &sVSHH
+var IntermediateTable_kmsKeyArn = &ssvwQ
+var IntermediateTable_populationAnalysisConfiguration = &spzWU
+var IntermediateTable_retentionInDays = &syQgg
+var IntermediateTable_tableDependencies = &s6m4j
+var IntermediateTable_intermediateTableVersion = &s69Bm
+var IntermediateTable_analysisRuleTypes = &sJpAW
+var IntermediateTable_schema = &sy0wb
+
+var IntermediateTableActiveVersion = &syt70
+var IntermediateTableActiveVersion_versionId = &syOvz
+var IntermediateTableActiveVersion_analysisId = &sLram
+var IntermediateTableActiveVersion_analysisType = &saXZz
+var IntermediateTableActiveVersion_kmsKeyArn = &sav1A
+var IntermediateTableActiveVersion_parameters = &sowYW
+var IntermediateTableActiveVersion_inheritedConstraints = &scTBS
+var IntermediateTableActiveVersion_expirationTime = &siJ1K
+
+var IntermediateTableAnalysisRule = &sKRv6
+var IntermediateTableAnalysisRule_intermediateTableIdentifier = &sLqJQ
+var IntermediateTableAnalysisRule_intermediateTableArn = &scuzZ
+var IntermediateTableAnalysisRule_analysisRulePolicy = &s2Tp8
+var IntermediateTableAnalysisRule_analysisRuleType = &snlTc
+var IntermediateTableAnalysisRule_createTime = &sLeGq
+var IntermediateTableAnalysisRule_updateTime = &sMv93
+
+var IntermediateTableAnalysisRuleCustom = &sGDbJ
+var IntermediateTableAnalysisRuleCustom_allowedAnalyses = &srn37
+var IntermediateTableAnalysisRuleCustom_additionalAnalyses = &sd4z6
+var IntermediateTableAnalysisRuleCustom_allowedAdditionalAnalyses = &skGFb
+var IntermediateTableAnalysisRuleCustom_allowedAnalysisProviders = &sN4oV
+var IntermediateTableAnalysisRuleCustom_allowedResultReceivers = &sayCo
+var IntermediateTableAnalysisRuleCustom_differentialPrivacy = &sClPQ
+var IntermediateTableAnalysisRuleCustom_disallowedOutputColumns = &seXGa
+var IntermediateTableAnalysisRuleCustom_aggregationThresholds = &s8Vlj
+var IntermediateTableAnalysisRuleCustom_comparisonControls = &sNFvE
+
+var IntermediateTableAnalysisRulePolicy = &s12Fp
+var IntermediateTableAnalysisRulePolicy_v1 = &sX6vx
+
+var IntermediateTableAnalysisRulePolicyV1 = &sgRzX
+var IntermediateTableAnalysisRulePolicyV1_custom = &smDwQ
+
+var IntermediateTableAnalysisRuleType = &sizfV
+var IntermediateTableAnalysisRuleType_CUSTOM = &ss1LJ
+
+var _IntermediateTableAnalysisRuleTypeList = &seJzU
+var _IntermediateTableAnalysisRuleTypeList_member = &sId4d
+
+var _IntermediateTableArn = &sYn6z
+
+var IntermediateTableColumn = &sltdo
+var IntermediateTableColumn_name = &smFWD
+var IntermediateTableColumn_type = &sOPCF
+
+var _IntermediateTableColumnList = &sZDAZ
+var _IntermediateTableColumnList_member = &sEs1j
+
+var _IntermediateTableColumnTypeString = &se5tt
+
+var IntermediateTableComputeConfiguration = &sEoob
+var IntermediateTableComputeConfiguration_queryComputeConfiguration = &sjkPr
+var IntermediateTableComputeConfiguration_jobComputeConfiguration = &sxjGK
+
+var IntermediateTableDependency = &sVVSK
+var IntermediateTableDependency_id = &sgipu
+var IntermediateTableDependency_name = &sa1dV
+var IntermediateTableDependency_type = &sytTI
+var IntermediateTableDependency_parentType = &sRL2X
+var IntermediateTableDependency_creatorAccountId = &s3pIj
+
+var _IntermediateTableIdentifier = &sOj9Q
+
+var IntermediateTableInheritedConstraints = &sVHSl
+var IntermediateTableInheritedConstraints_additionalAnalyses = &sj7KG
+var IntermediateTableInheritedConstraints_allowedAdditionalAnalyses = &sgFej
+var IntermediateTableInheritedConstraints_allowedResultReceivers = &sBhha
+var IntermediateTableInheritedConstraints_disallowedOutputColumns = &sXzcP
+
+var IntermediateTableOutputConfiguration = &srr5s
+var IntermediateTableOutputConfiguration_id = &sbY3w
+var IntermediateTableOutputConfiguration_arn = &sBKRy
+var IntermediateTableOutputConfiguration_name = &sPmOR
+
+var IntermediateTableSchema = &sk1ml
+var IntermediateTableSchema_columns = &sfno9
+
+var IntermediateTableSchemaTypeProperties = &stg2y
+var IntermediateTableSchemaTypeProperties_intermediateTableId = &sQyPx
+
+var IntermediateTableStatus = &sUh4u
+var IntermediateTableStatus_CREATED = &sbE7T
+var IntermediateTableStatus_POPULATE_STARTED = &sIiNy
+var IntermediateTableStatus_POPULATE_SUCCESS = &sBZLh
+var IntermediateTableStatus_POPULATE_FAILED = &s3J6Y
+var IntermediateTableStatus_DISALLOWED_BY_DATA_PROVIDER = &sZHrb
+var IntermediateTableStatus_BASE_TABLE_REMOVED = &st8wG
+var IntermediateTableStatus_RETENTION_PERIOD_EXPIRED = &sPVIb
+
+var IntermediateTableSummary = &sN5u7
+var IntermediateTableSummary_id = &s5Rv4
+var IntermediateTableSummary_arn = &s1kur
+var IntermediateTableSummary_name = &sZxvm
+var IntermediateTableSummary_description = &s8k93
+var IntermediateTableSummary_membershipArn = &sJDfb
+var IntermediateTableSummary_membershipId = &sKBhi
+var IntermediateTableSummary_collaborationArn = &sz9WS
+var IntermediateTableSummary_collaborationId = &sJ5Mq
+var IntermediateTableSummary_createTime = &s7pTS
+var IntermediateTableSummary_updateTime = &sNE6U
+var IntermediateTableSummary_status = &sgpMY
+var IntermediateTableSummary_retentionInDays = &soEk3
+var IntermediateTableSummary_analysisRuleTypes = &s7tKZ
+
+var _IntermediateTableSummaryList = &sIwp7
+var _IntermediateTableSummaryList_member = &sRwCd
+
+var IntermediateTableVersionStatus = &snq0a
+var IntermediateTableVersionStatus_POPULATE_STARTED = &sqQkP
+var IntermediateTableVersionStatus_POPULATE_SUCCESS = &sdw49
+var IntermediateTableVersionStatus_POPULATE_FAILED = &sSCvk
+var IntermediateTableVersionStatus_RETENTION_PERIOD_EXPIRED = &sdLDW
+
+var IntermediateTableVersionSummary = &sovpc
+var IntermediateTableVersionSummary_versionId = &s7Bjw
+var IntermediateTableVersionSummary_tableId = &sR4kX
+var IntermediateTableVersionSummary_createTime = &sKTAi
+var IntermediateTableVersionSummary_analysisId = &shXUj
+var IntermediateTableVersionSummary_status = &szWEw
+var IntermediateTableVersionSummary_analysisType = &siJJl
+var IntermediateTableVersionSummary_kmsKeyArn = &s2SQ4
+var IntermediateTableVersionSummary_expirationTime = &sf3cK
+
+var _IntermediateTableVersionSummaryList = &sG1pR
+var _IntermediateTableVersionSummaryList_member = &shfZS
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var JobComputePaymentConfig = &sz15N
+var JobComputePaymentConfig_isResponsible = &s57qb
+
+var _JobParameterMap = &spbwe
+var _JobParameterMap_key = &skKqb
+var _JobParameterMap_value = &snzcQ
+
+var _JobParameterName = &snpHI
+
+var _JobParameterValue = &sogSm
+
+var JobType = &s1YPv
+var JobType_BATCH = &sGRbT
+var JobType_INCREMENTAL = &sID9S
+var JobType_DELETE_ONLY = &sRXLU
+
+var _JoinOperator = &sMWgK
+
+var _JoinOperatorsList = &soOp4
+var _JoinOperatorsList_member = &sAwbo
+
+var _JoinRequiredOption = &sz4ze
+
+var _KeyPrefix = &sDvaK
+
+var _KMSKeyArn = &scgMA
+
+var LogExportAnalysisType = &sxnn3
+var LogExportAnalysisType_PROTECTED_QUERY = &svqt8
+
+var _MaxMembershipInferenceAttackScore = &slDpT
+
+var _MaxResults = &sXYwW
+
+var _MemberAbilities = &s7MgN
+var _MemberAbilities_member = &sUP8l
+
+var MemberAbility = &si6kv
+var MemberAbility_CAN_QUERY = &sSgOB
+var MemberAbility_CAN_RECEIVE_RESULTS = &siCHZ
+var MemberAbility_CAN_RUN_JOB = &sKPuA
+var MemberAbility_CAN_EXPORT_QUERY_ANALYSIS_LOG = &sAFFe
+
+var MemberChangeSpecification = &skfzf
+var MemberChangeSpecification_accountId = &scmha
+var MemberChangeSpecification_memberAbilities = &sSy0K
+var MemberChangeSpecification_mlMemberAbilities = &swq0t
+var MemberChangeSpecification_paymentConfiguration = &sJNiE
+var MemberChangeSpecification_displayName = &s0nua
+
+var _MemberList = &sZTCq
+var _MemberList_member = &srij9
+
+var Membership = &sEUhQ
+var Membership_id = &sSBuM
+var Membership_arn = &sHXqJ
+var Membership_collaborationArn = &svwY2
+var Membership_collaborationId = &s2FG0
+var Membership_collaborationCreatorAccountId = &sbghF
+var Membership_collaborationCreatorDisplayName = &smOSk
+var Membership_collaborationName = &swM7M
+var Membership_createTime = &sUYxJ
+var Membership_updateTime = &suKQ4
+var Membership_status = &sTqIi
+var Membership_memberAbilities = &sZTXV
+var Membership_mlMemberAbilities = &s1BKE
+var Membership_queryLogStatus = &sxsfJ
+var Membership_jobLogStatus = &sz9md
+var Membership_defaultResultConfiguration = &sIccD
+var Membership_defaultJobResultConfiguration = &sgocP
+var Membership_paymentConfiguration = &s2UF9
+var Membership_isMetricsEnabled = &squ9b
+
+var _MembershipArn = &sC2eF
+
+var _MembershipIdentifier = &shPr9
+
+var MembershipJobComputePaymentConfig = &sk7fS
+var MembershipJobComputePaymentConfig_isResponsible = &s61bR
+
+var MembershipJobLogStatus = &s6D7N
+var MembershipJobLogStatus_ENABLED = &s1s1X
+var MembershipJobLogStatus_DISABLED = &sw5pP
+
+var MembershipMLPaymentConfig = &skFXS
+var MembershipMLPaymentConfig_modelTraining = &srNvd
+var MembershipMLPaymentConfig_modelInference = &sY6tR
+var MembershipMLPaymentConfig_syntheticDataGeneration = &sIwCn
+
+var MembershipModelInferencePaymentConfig = &sLZRD
+var MembershipModelInferencePaymentConfig_isResponsible = &sUY7j
+
+var MembershipModelTrainingPaymentConfig = &ss0EY
+var MembershipModelTrainingPaymentConfig_isResponsible = &skxxZ
+
+var MembershipPaymentConfiguration = &slilG
+var MembershipPaymentConfiguration_queryCompute = &sVJvC
+var MembershipPaymentConfiguration_machineLearning = &szl62
+var MembershipPaymentConfiguration_jobCompute = &stRp7
+
+var MembershipProtectedJobOutputConfiguration = &sZebX
+var MembershipProtectedJobOutputConfiguration_s3 = &sc3Ij
+
+var MembershipProtectedJobResultConfiguration = &sXFTW
+var MembershipProtectedJobResultConfiguration_outputConfiguration = &se5er
+var MembershipProtectedJobResultConfiguration_roleArn = &szrdM
+
+var MembershipProtectedQueryOutputConfiguration = &stI2R
+var MembershipProtectedQueryOutputConfiguration_s3 = &sRrmg
+
+var MembershipProtectedQueryResultConfiguration = &sz5vR
+var MembershipProtectedQueryResultConfiguration_outputConfiguration = &shpz2
+var MembershipProtectedQueryResultConfiguration_roleArn = &seXZn
+
+var MembershipQueryComputePaymentConfig = &sAG0r
+var MembershipQueryComputePaymentConfig_isResponsible = &siFqm
+
+var MembershipQueryLogStatus = &s21nD
+var MembershipQueryLogStatus_ENABLED = &so6Nn
+var MembershipQueryLogStatus_DISABLED = &sDYLN
+
+var _MembershipStatus = &sQP7J
+
+var MembershipSummary = &sceI7
+var MembershipSummary_id = &sO6gj
+var MembershipSummary_arn = &spvUc
+var MembershipSummary_collaborationArn = &s2t1j
+var MembershipSummary_collaborationId = &sqUIf
+var MembershipSummary_collaborationCreatorAccountId = &s1nsS
+var MembershipSummary_collaborationCreatorDisplayName = &spwF9
+var MembershipSummary_collaborationName = &sBjNf
+var MembershipSummary_createTime = &s1yks
+var MembershipSummary_updateTime = &scPy2
+var MembershipSummary_status = &svuP9
+var MembershipSummary_memberAbilities = &ssni4
+var MembershipSummary_mlMemberAbilities = &sZFF7
+var MembershipSummary_paymentConfiguration = &sq4xG
+
+var _MembershipSummaryList = &s00yP
+var _MembershipSummaryList_member = &s0ngL
+
+var MembershipSyntheticDataGenerationPaymentConfig = &s4IOe
+var MembershipSyntheticDataGenerationPaymentConfig_isResponsible = &sIFUJ
+
+var MemberSpecification = &sbZJT
+var MemberSpecification_accountId = &sHu1d
+var MemberSpecification_memberAbilities = &svxBr
+var MemberSpecification_mlMemberAbilities = &sj4C8
+var MemberSpecification_displayName = &sBMh0
+var MemberSpecification_paymentConfiguration = &sSrSK
+
+var _MemberStatus = &sddzv
+
+var MemberSummary = &sIuvq
+var MemberSummary_accountId = &sd9FW
+var MemberSummary_status = &s8R30
+var MemberSummary_displayName = &shve9
+var MemberSummary_abilities = &ssarf
+var MemberSummary_mlAbilities = &s0rxT
+var MemberSummary_createTime = &sph47
+var MemberSummary_updateTime = &sQNpl
+var MemberSummary_membershipId = &sBxpY
+var MemberSummary_membershipArn = &sXjlj
+var MemberSummary_paymentConfiguration = &s02Bl
+
+var _MemberSummaryList = &sD6Nb
+var _MemberSummaryList_member = &sD2ao
+
+var MLMemberAbilities = &skBmu
+var MLMemberAbilities_customMLMemberAbilities = &srK6Y
+
+var MLPaymentConfig = &sfote
+var MLPaymentConfig_modelTraining = &sMBIh
+var MLPaymentConfig_modelInference = &ssN0K
+var MLPaymentConfig_syntheticDataGeneration = &sWGLn
+
+var MLSyntheticDataParameters = &s4vZ8
+var MLSyntheticDataParameters_epsilon = &sN865
+var MLSyntheticDataParameters_maxMembershipInferenceAttackScore = &sWkIt
+var MLSyntheticDataParameters_columnClassification = &srBb5
+
+var ModelInferencePaymentConfig = &sfBdy
+var ModelInferencePaymentConfig_isResponsible = &sf1E2
+
+var ModelTrainingPaymentConfig = &sra9S
+var ModelTrainingPaymentConfig_isResponsible = &s93uL
+
+var OutputColumnThreshold = &sHIaM
+var OutputColumnThreshold_outputColumnName = &sTOQA
+var OutputColumnThreshold_minimumIdentityCount = &slKMz
+
+var _OutputColumnThresholdList = &sVPSG
+var _OutputColumnThresholdList_member = &sPlDN
+
+var _PaginationToken = &sMfLZ
+
+var _ParameterMap = &siH6J
+var _ParameterMap_key = &siTjx
+var _ParameterMap_value = &sCj7J
+
+var _ParameterName = &s7vPC
+
+var ParameterType = &sHSYt
+var ParameterType_SMALLINT = &sp1B4
+var ParameterType_INTEGER = &sf9tV
+var ParameterType_BIGINT = &s26rg
+var ParameterType_DECIMAL = &s7V3S
+var ParameterType_REAL = &sXbTl
+var ParameterType_DOUBLE_PRECISION = &sM2zL
+var ParameterType_BOOLEAN = &sOcot
+var ParameterType_CHAR = &sGJ4R
+var ParameterType_VARCHAR = &sSXRd
+var ParameterType_DATE = &sbD7z
+var ParameterType_TIMESTAMP = &sQwjh
+var ParameterType_TIMESTAMPTZ = &sKqke
+var ParameterType_TIME = &sBeF5
+var ParameterType_TIMETZ = &szdFZ
+var ParameterType_VARBYTE = &sF1rQ
+var ParameterType_BINARY = &sDLcJ
+var ParameterType_BYTE = &sqXSg
+var ParameterType_CHARACTER = &sS1sD
+var ParameterType_DOUBLE = &s6Ppi
+var ParameterType_FLOAT = &shaSp
+var ParameterType_INT = &sVQRZ
+var ParameterType_LONG = &sijI2
+var ParameterType_NUMERIC = &sRJX8
+var ParameterType_SHORT = &skBrW
+var ParameterType_STRING = &sbsGZ
+var ParameterType_TIMESTAMP_LTZ = &sZbqj
+var ParameterType_TIMESTAMP_NTZ = &syATX
+var ParameterType_TINYINT = &sORdL
+
+var _ParameterValue = &sKiVK
+
+var PaymentConfiguration = &s5a0o
+var PaymentConfiguration_queryCompute = &s1ON4
+var PaymentConfiguration_machineLearning = &siiHy
+var PaymentConfiguration_jobCompute = &stdHG
+
+var PopulateIntermediateTableAnalysisType = &sWqM6
+var PopulateIntermediateTableAnalysisType_QUERY = &s96s9
+var PopulateIntermediateTableAnalysisType_JOB = &sstEZ
+
+var PopulationAnalysisConfiguration = &sJJZk
+var PopulationAnalysisConfiguration_sqlParameters = &sIMwl
+var PopulationAnalysisConfiguration_jobParameters = &sqO2l
+
+var PopulationAnalysisJobParameters = &sS31V
+var PopulationAnalysisJobParameters_analysisTemplateArn = &slgFZ
+
+var PopulationAnalysisSqlParameters = &stwGP
+var PopulationAnalysisSqlParameters_queryString = &sZAuB
+var PopulationAnalysisSqlParameters_analysisTemplateArn = &s1cym
+
+var PreviewPrivacyImpactParametersInput = &sRb5M
+var PreviewPrivacyImpactParametersInput_differentialPrivacy = &swIps
+
+var PrivacyBudget = &sUV2B
+var PrivacyBudget_differentialPrivacy = &sr0Pa
+var PrivacyBudget_accessBudget = &s3Pnu
+
+var PrivacyBudgetSummary = &sw7R5
+var PrivacyBudgetSummary_id = &sMnkx
+var PrivacyBudgetSummary_privacyBudgetTemplateId = &s0kyu
+var PrivacyBudgetSummary_privacyBudgetTemplateArn = &s2hkG
+var PrivacyBudgetSummary_membershipId = &sW7hQ
+var PrivacyBudgetSummary_membershipArn = &suhdC
+var PrivacyBudgetSummary_collaborationId = &soKLt
+var PrivacyBudgetSummary_collaborationArn = &sTOtL
+var PrivacyBudgetSummary_type = &s50l8
+var PrivacyBudgetSummary_createTime = &sqZSr
+var PrivacyBudgetSummary_updateTime = &shWAv
+var PrivacyBudgetSummary_budget = &sTncm
+
+var _PrivacyBudgetSummaryList = &sVqta
+var _PrivacyBudgetSummaryList_member = &sgwww
+
+var PrivacyBudgetTemplate = &sMGeF
+var PrivacyBudgetTemplate_id = &slFfG
+var PrivacyBudgetTemplate_arn = &svj3f
+var PrivacyBudgetTemplate_membershipId = &sdFQM
+var PrivacyBudgetTemplate_membershipArn = &sAjPh
+var PrivacyBudgetTemplate_collaborationId = &svPue
+var PrivacyBudgetTemplate_collaborationArn = &scETd
+var PrivacyBudgetTemplate_createTime = &s71a6
+var PrivacyBudgetTemplate_updateTime = &sdkKm
+var PrivacyBudgetTemplate_privacyBudgetType = &sfXb8
+var PrivacyBudgetTemplate_autoRefresh = &sEJlX
+var PrivacyBudgetTemplate_parameters = &sua7p
+
+var _PrivacyBudgetTemplateArn = &sJhhr
+
+var PrivacyBudgetTemplateAutoRefresh = &sU1S0
+var PrivacyBudgetTemplateAutoRefresh_CALENDAR_MONTH = &s7SiB
+var PrivacyBudgetTemplateAutoRefresh_NONE = &sj9Rb
+
+var _PrivacyBudgetTemplateIdentifier = &szSsp
+
+var PrivacyBudgetTemplateParametersInput = &sxC0H
+var PrivacyBudgetTemplateParametersInput_differentialPrivacy = &szsO7
+var PrivacyBudgetTemplateParametersInput_accessBudget = &sSbf4
+
+var PrivacyBudgetTemplateParametersOutput = &s0yMU
+var PrivacyBudgetTemplateParametersOutput_differentialPrivacy = &sNBjl
+var PrivacyBudgetTemplateParametersOutput_accessBudget = &sLGge
+
+var PrivacyBudgetTemplateSummary = &sw8XZ
+var PrivacyBudgetTemplateSummary_id = &s1u0Q
+var PrivacyBudgetTemplateSummary_arn = &sjwfs
+var PrivacyBudgetTemplateSummary_membershipId = &szthg
+var PrivacyBudgetTemplateSummary_membershipArn = &s9IQ2
+var PrivacyBudgetTemplateSummary_collaborationId = &sxAww
+var PrivacyBudgetTemplateSummary_collaborationArn = &swwuK
+var PrivacyBudgetTemplateSummary_privacyBudgetType = &sStY5
+var PrivacyBudgetTemplateSummary_createTime = &s2Oju
+var PrivacyBudgetTemplateSummary_updateTime = &srTh9
+
+var _PrivacyBudgetTemplateSummaryList = &sMvkQ
+var _PrivacyBudgetTemplateSummaryList_member = &skvre
+
+var PrivacyBudgetTemplateUpdateParameters = &shvYQ
+var PrivacyBudgetTemplateUpdateParameters_differentialPrivacy = &sV6LU
+var PrivacyBudgetTemplateUpdateParameters_accessBudget = &sJBos
+
+var PrivacyBudgetType = &sB8Qq
+var PrivacyBudgetType_DIFFERENTIAL_PRIVACY = &syEex
+var PrivacyBudgetType_ACCESS_BUDGET = &sO3ag
+
+var PrivacyImpact = &sLMeh
+var PrivacyImpact_differentialPrivacy = &sumtd
+
+var ProtectedJob = &svLPn
+var ProtectedJob_id = &sTrqx
+var ProtectedJob_membershipId = &s56fK
+var ProtectedJob_membershipArn = &s4XGZ
+var ProtectedJob_createTime = &sWOfx
+var ProtectedJob_jobParameters = &sPjab
+var ProtectedJob_status = &s2vn6
+var ProtectedJob_resultConfiguration = &srq4O
+var ProtectedJob_statistics = &sNFmt
+var ProtectedJob_result = &saBgL
+var ProtectedJob_error = &s2OKo
+var ProtectedJob_computeConfiguration = &s8VQo
+var ProtectedJob_jobComputePayerAccountId = &swEuI
+
+var ProtectedJobAnalysisType = &sTwCS
+var ProtectedJobAnalysisType_DIRECT_ANALYSIS = &svKw7
+
+var ProtectedJobComputeConfiguration = &smrqG
+var ProtectedJobComputeConfiguration_worker = &s4xED
+
+var ProtectedJobConfigurationDetails = &sp1GL
+var ProtectedJobConfigurationDetails_directAnalysisConfigurationDetails = &sLzzl
+
+var ProtectedJobDirectAnalysisConfigurationDetails = &sVWiX
+var ProtectedJobDirectAnalysisConfigurationDetails_receiverAccountIds = &sYvou
+
+var ProtectedJobError = &s5GTZ
+var ProtectedJobError_message = &sreY6
+var ProtectedJobError_code = &sq7RN
+var ProtectedJobError_retry = &s7Ub0
+
+var _ProtectedJobIdentifier = &sIstg
+
+var ProtectedJobMemberOutputConfigurationInput = &sB9Jh
+var ProtectedJobMemberOutputConfigurationInput_accountId = &s1f1e
+
+var ProtectedJobMemberOutputConfigurationOutput = &sv2ky
+var ProtectedJobMemberOutputConfigurationOutput_accountId = &s9V2n
+
+var _ProtectedJobMemberOutputList = &sC72U
+var _ProtectedJobMemberOutputList_member = &sbtVL
+
+var ProtectedJobOutput = &smlyf
+var ProtectedJobOutput_s3 = &sqnli
+var ProtectedJobOutput_memberList = &snBVg
+
+var ProtectedJobOutputConfigurationInput = &sBOdk
+var ProtectedJobOutputConfigurationInput_member = &sKwE6
+
+var ProtectedJobOutputConfigurationOutput = &sUfu3
+var ProtectedJobOutputConfigurationOutput_s3 = &sFJyb
+var ProtectedJobOutputConfigurationOutput_member = &scGcx
+var ProtectedJobOutputConfigurationOutput_intermediateTable = &slK8D
+
+var ProtectedJobParameters = &sB5AZ
+var ProtectedJobParameters_analysisTemplateArn = &sjFD1
+var ProtectedJobParameters_parameters = &sxyXM
+
+var _ProtectedJobReceiverAccountIds = &sz8R8
+var _ProtectedJobReceiverAccountIds_member = &sIUD6
+
+var ProtectedJobReceiverConfiguration = &sbgJh
+var ProtectedJobReceiverConfiguration_analysisType = &snIDm
+var ProtectedJobReceiverConfiguration_configurationDetails = &sWUYI
+
+var _ProtectedJobReceiverConfigurations = &sDx2J
+var _ProtectedJobReceiverConfigurations_member = &sHnkW
+
+var ProtectedJobResult = &sl948
+var ProtectedJobResult_output = &shU6P
+
+var ProtectedJobResultConfigurationInput = &sRDxL
+var ProtectedJobResultConfigurationInput_outputConfiguration = &sLUrn
+
+var ProtectedJobResultConfigurationOutput = &sozwz
+var ProtectedJobResultConfigurationOutput_outputConfiguration = &sp89b
+
+var ProtectedJobS3Output = &sqsvL
+var ProtectedJobS3Output_location = &sv7ol
+
+var ProtectedJobS3OutputConfigurationInput = &si1XU
+var ProtectedJobS3OutputConfigurationInput_resultFormat = &sYBLb
+var ProtectedJobS3OutputConfigurationInput_bucket = &sbhJs
+var ProtectedJobS3OutputConfigurationInput_keyPrefix = &sDdbl
+
+var ProtectedJobS3OutputConfigurationOutput = &sJL6d
+var ProtectedJobS3OutputConfigurationOutput_bucket = &sVziX
+var ProtectedJobS3OutputConfigurationOutput_keyPrefix = &sQKDV
+
+var ProtectedJobSingleMemberOutput = &sAFte
+var ProtectedJobSingleMemberOutput_accountId = &sYp99
+
+var ProtectedJobStatistics = &somWv
+var ProtectedJobStatistics_totalDurationInMillis = &svJkH
+var ProtectedJobStatistics_billedResourceUtilization = &sPuGL
+
+var ProtectedJobStatus = &suQH5
+var ProtectedJobStatus_SUBMITTED = &skr08
+var ProtectedJobStatus_STARTED = &sH2Oh
+var ProtectedJobStatus_CANCELLED = &s1seE
+var ProtectedJobStatus_CANCELLING = &sfQdI
+var ProtectedJobStatus_FAILED = &s1V0a
+var ProtectedJobStatus_SUCCESS = &sgcSm
+
+var ProtectedJobSummary = &sVZsb
+var ProtectedJobSummary_id = &sLRhQ
+var ProtectedJobSummary_membershipId = &sKrIT
+var ProtectedJobSummary_membershipArn = &sb2er
+var ProtectedJobSummary_createTime = &sR4Ji
+var ProtectedJobSummary_status = &sKYRN
+var ProtectedJobSummary_receiverConfigurations = &s8B1q
+var ProtectedJobSummary_jobComputePayerAccountId = &sTvnw
+var ProtectedJobSummary_intermediateTableConfiguration = &s7Mu3
+
+var _ProtectedJobSummaryList = &sbBhb
+var _ProtectedJobSummaryList_member = &svyQQ
+
+var ProtectedJobType = &shgfa
+var ProtectedJobType_PYSPARK = &sXdxV
+
+var ProtectedJobWorkerComputeConfiguration = &syhrC
+var ProtectedJobWorkerComputeConfiguration_type = &sdRQA
+var ProtectedJobWorkerComputeConfiguration_number = &s1IZE
+var ProtectedJobWorkerComputeConfiguration_properties = &sBMii
+
+var ProtectedJobWorkerComputeType = &s5W45
+var ProtectedJobWorkerComputeType_CR1X = &sNJOK
+var ProtectedJobWorkerComputeType_CR4X = &sjGuz
+var ProtectedJobWorkerComputeType_CR8X = &sxctE
+
+var ProtectedQuery = &sU3aW
+var ProtectedQuery_id = &sDFR6
+var ProtectedQuery_membershipId = &smKz8
+var ProtectedQuery_membershipArn = &svSFe
+var ProtectedQuery_createTime = &scqFE
+var ProtectedQuery_sqlParameters = &s2Hsg
+var ProtectedQuery_status = &suorx
+var ProtectedQuery_resultConfiguration = &sJDHk
+var ProtectedQuery_statistics = &sPsb7
+var ProtectedQuery_result = &sPZAZ
+var ProtectedQuery_error = &s9S6y
+var ProtectedQuery_differentialPrivacy = &sfDp8
+var ProtectedQuery_computeConfiguration = &sfx6w
+var ProtectedQuery_queryComputePayerAccountId = &sx5yO
+
+var ProtectedQueryDistributeOutput = &sYj1J
+var ProtectedQueryDistributeOutput_s3 = &szrHo
+var ProtectedQueryDistributeOutput_memberList = &sxfmV
+
+var ProtectedQueryDistributeOutputConfiguration = &srGFZ
+var ProtectedQueryDistributeOutputConfiguration_locations = &sovzk
+
+var ProtectedQueryDistributeOutputConfigurationLocation = &s172b
+var ProtectedQueryDistributeOutputConfigurationLocation_s3 = &spRoN
+var ProtectedQueryDistributeOutputConfigurationLocation_member = &sjj8Z
+
+var _ProtectedQueryDistributeOutputConfigurationLocations = &sMqyc
+var _ProtectedQueryDistributeOutputConfigurationLocations_member = &sDCiQ
+
+var ProtectedQueryError = &squqc
+var ProtectedQueryError_message = &sOWmi
+var ProtectedQueryError_code = &s8OsH
+var ProtectedQueryError_retry = &swVU0
+
+var _ProtectedQueryIdentifier = &spqir
+
+var ProtectedQueryMemberOutputConfiguration = &sWlmr
+var ProtectedQueryMemberOutputConfiguration_accountId = &sjDVK
+
+var _ProtectedQueryMemberOutputList = &sWtSd
+var _ProtectedQueryMemberOutputList_member = &swAgY
+
+var ProtectedQueryOutput = &sZBiR
+var ProtectedQueryOutput_s3 = &s1B9B
+var ProtectedQueryOutput_memberList = &sWY4L
+var ProtectedQueryOutput_distribute = &sbkqc
+
+var ProtectedQueryOutputConfiguration = &s32wM
+var ProtectedQueryOutputConfiguration_s3 = &s6s1t
+var ProtectedQueryOutputConfiguration_member = &skkdY
+var ProtectedQueryOutputConfiguration_distribute = &sR8x2
+var ProtectedQueryOutputConfiguration_intermediateTable = &sdSnE
+
+var ProtectedQueryResult = &sU0cP
+var ProtectedQueryResult_output = &sCDpj
+
+var ProtectedQueryResultConfiguration = &shztA
+var ProtectedQueryResultConfiguration_outputConfiguration = &sFRwM
+
+var ProtectedQueryS3Output = &siU9C
+var ProtectedQueryS3Output_location = &sUTSh
+
+var ProtectedQueryS3OutputConfiguration = &skIqK
+var ProtectedQueryS3OutputConfiguration_resultFormat = &sYsaS
+var ProtectedQueryS3OutputConfiguration_bucket = &sWszl
+var ProtectedQueryS3OutputConfiguration_keyPrefix = &sJKYa
+var ProtectedQueryS3OutputConfiguration_singleFileOutput = &sfXn8
+
+var ProtectedQuerySingleMemberOutput = &s1lKp
+var ProtectedQuerySingleMemberOutput_accountId = &sC6ll
+
+var ProtectedQuerySQLParameters = &syhS6
+var ProtectedQuerySQLParameters_queryString = &spSmK
+var ProtectedQuerySQLParameters_analysisTemplateArn = &sZVkG
+var ProtectedQuerySQLParameters_parameters = &s9ssu
+
+var ProtectedQueryStatistics = &sHBl7
+var ProtectedQueryStatistics_totalDurationInMillis = &sa7iF
+var ProtectedQueryStatistics_billedResourceUtilization = &szNif
+
+var _ProtectedQueryStatus = &sKAhX
+
+var ProtectedQuerySummary = &suLSf
+var ProtectedQuerySummary_id = &sBKkA
+var ProtectedQuerySummary_membershipId = &sep8i
+var ProtectedQuerySummary_membershipArn = &s5OLf
+var ProtectedQuerySummary_createTime = &sziQw
+var ProtectedQuerySummary_status = &sVkGB
+var ProtectedQuerySummary_receiverConfigurations = &smkRD
+var ProtectedQuerySummary_queryComputePayerAccountId = &sFTjG
+var ProtectedQuerySummary_intermediateTableConfiguration = &snR6y
+
+var _ProtectedQuerySummaryList = &sHYYu
+var _ProtectedQuerySummaryList_member = &s4pDS
+
+var _ProtectedQueryType = &stszz
+
+var QueryComputePaymentConfig = &sCW1t
+var QueryComputePaymentConfig_isResponsible = &suxCc
+
+var QueryConstraint = &sim3g
+var QueryConstraint_requireOverlap = &sEdg1
+
+var _QueryConstraintList = &sVHyL
+var _QueryConstraintList_member = &sgoF5
+
+var QueryConstraintRequireOverlap = &sshpx
+var QueryConstraintRequireOverlap_columns = &sVNBp
+
+var _QueryTables = &s28cF
+var _QueryTables_member = &sH6ds
+
+var _ReceiverAccountIds = &sxJU6
+var _ReceiverAccountIds_member = &sm5i3
+
+var ReceiverConfiguration = &skF3j
+var ReceiverConfiguration_analysisType = &snSud
+var ReceiverConfiguration_configurationDetails = &sR6Ct
+
+var _ReceiverConfigurationsList = &svK9Y
+var _ReceiverConfigurationsList_member = &sF75X
+
+var _RemainingBudget = &seLfA
+
+var _ResourceAlias = &sQAIv
+
+var _ResourceDescription = &stFqn
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var ResourceStatus = &sG4rh
+var ResourceStatus_CREATED = &svFJD
+var ResourceStatus_POPULATE_STARTED = &sahfu
+var ResourceStatus_POPULATE_SUCCESS = &sqwdm
+var ResourceStatus_POPULATE_FAILED = &sAjJr
+var ResourceStatus_DISALLOWED_BY_DATA_PROVIDER = &sDoMV
+var ResourceStatus_BASE_TABLE_REMOVED = &sl4Gb
+var ResourceStatus_RETENTION_PERIOD_EXPIRED = &sfYgU
+
+var _ResourceType = &sgfo9
+
+var ResultFormat = &sy3cF
+var ResultFormat_CSV = &sYNbQ
+var ResultFormat_PARQUET = &sWZ6K
+
+var RetryInfo = &sllRD
+var RetryInfo_retryable = &sY5Wh
+
+var _RoleArn = &sRsV6
+
+var S3Location = &sKK2D
+var S3Location_bucket = &skNQf
+var S3Location_key = &sjvSC
+
+var _ScalarFunctions = &sKhch
+
+var _ScalarFunctionsList = &sEJNb
+var _ScalarFunctionsList_member = &sgBxx
+
+var Schema = &sSd7q
+var Schema_columns = &saLtY
+var Schema_partitionKeys = &s4323
+var Schema_analysisRuleTypes = &sA7GW
+var Schema_analysisMethod = &sCJ8T
+var Schema_selectedAnalysisMethods = &s8QnD
+var Schema_creatorAccountId = &sQHfu
+var Schema_name = &sspNG
+var Schema_collaborationId = &sLSmk
+var Schema_collaborationArn = &sWdJJ
+var Schema_description = &ss18X
+var Schema_createTime = &s2Epy
+var Schema_updateTime = &sw02W
+var Schema_type = &sVDQj
+var Schema_schemaStatusDetails = &syZt9
+var Schema_resourceArn = &sVSxQ
+var Schema_schemaTypeProperties = &s7ghn
+
+var _SchemaAnalysisRuleList = &sY7Kj
+var _SchemaAnalysisRuleList_member = &sz4ZV
+
+var SchemaAnalysisRuleRequest = &s1032
+var SchemaAnalysisRuleRequest_name = &s6gys
+var SchemaAnalysisRuleRequest_type = &svs0p
+
+var _SchemaAnalysisRuleRequestList = &sYIev
+var _SchemaAnalysisRuleRequestList_member = &sv5YM
+
+var SchemaConfiguration = &sItDL
+var SchemaConfiguration_DIFFERENTIAL_PRIVACY = &sLZDw
+
+var _SchemaConfigurationList = &su8aE
+var _SchemaConfigurationList_member = &s2FBd
+
+var _SchemaList = &svQmH
+var _SchemaList_member = &s2ZsO
+
+var _SchemaResourceArn = &sIffO
+
+var SchemaStatus = &sThqJ
+var SchemaStatus_READY = &spwGb
+var SchemaStatus_NOT_READY = &s36hd
+
+var SchemaStatusDetail = &s77s5
+var SchemaStatusDetail_status = &sDB5W
+var SchemaStatusDetail_reasons = &smOj7
+var SchemaStatusDetail_analysisRuleType = &snqco
+var SchemaStatusDetail_configurations = &sFkYY
+var SchemaStatusDetail_analysisType = &smuSf
+
+var _SchemaStatusDetailList = &si5xI
+var _SchemaStatusDetailList_member = &shgyj
+
+var SchemaStatusReason = &sjrjI
+var SchemaStatusReason_code = &sdTc2
+var SchemaStatusReason_message = &s65M9
+
+var SchemaStatusReasonCode = &sys4I
+var SchemaStatusReasonCode_ANALYSIS_RULE_MISSING = &sMaPD
+var SchemaStatusReasonCode_ANALYSIS_TEMPLATES_NOT_CONFIGURED = &sd1D3
+var SchemaStatusReasonCode_ANALYSIS_PROVIDERS_NOT_CONFIGURED = &sugnN
+var SchemaStatusReasonCode_DIFFERENTIAL_PRIVACY_POLICY_NOT_CONFIGURED = &sdQlg
+var SchemaStatusReasonCode_ID_MAPPING_TABLE_NOT_POPULATED = &sVsoh
+var SchemaStatusReasonCode_COLLABORATION_ANALYSIS_RULE_NOT_CONFIGURED = &soZ91
+var SchemaStatusReasonCode_ADDITIONAL_ANALYSES_NOT_CONFIGURED = &sGObE
+var SchemaStatusReasonCode_RESULT_RECEIVERS_NOT_CONFIGURED = &szXNy
+var SchemaStatusReasonCode_ADDITIONAL_ANALYSES_NOT_ALLOWED = &sNN5I
+var SchemaStatusReasonCode_RESULT_RECEIVERS_NOT_ALLOWED = &sKOeg
+var SchemaStatusReasonCode_ANALYSIS_RULE_TYPES_NOT_COMPATIBLE = &srsk7
+var SchemaStatusReasonCode_INTERMEDIATE_TABLE_NOT_POPULATED = &sB1xT
+var SchemaStatusReasonCode_INTERMEDIATE_TABLE_ANALYSIS_RULE_MISSING = &sEHxy
+var SchemaStatusReasonCode_INTERMEDIATE_TABLE_BASE_TABLE_REMOVED = &sfzDQ
+var SchemaStatusReasonCode_INTERMEDIATE_TABLE_INHERITED_CONSTRAINTS_VIOLATED = &sGanJ
+var SchemaStatusReasonCode_INTERMEDIATE_TABLE_DISALLOWED_BY_DATA_PROVIDER = &sLAqU
+var SchemaStatusReasonCode_INTERMEDIATE_TABLE_RETENTION_PERIOD_EXPIRED = &syiQR
+
+var _SchemaStatusReasonList = &s8TRU
+var _SchemaStatusReasonList_member = &swUB7
+
+var SchemaSummary = &sQ4mV
+var SchemaSummary_name = &sQeBJ
+var SchemaSummary_type = &srkhu
+var SchemaSummary_creatorAccountId = &svgFk
+var SchemaSummary_createTime = &szDdp
+var SchemaSummary_updateTime = &saO5H
+var SchemaSummary_collaborationId = &sjWXz
+var SchemaSummary_collaborationArn = &sgrlw
+var SchemaSummary_analysisRuleTypes = &sYlzy
+var SchemaSummary_analysisMethod = &sUDI2
+var SchemaSummary_resourceArn = &sJuuR
+var SchemaSummary_selectedAnalysisMethods = &sbmVN
+
+var _SchemaSummaryList = &s4eav
+var _SchemaSummaryList_member = &sbzru
+
+var SchemaType = &sItQY
+var SchemaType_TABLE = &sFbDw
+var SchemaType_ID_MAPPING_TABLE = &s9epZ
+var SchemaType_INTERMEDIATE_TABLE = &sOp4F
+
+var SchemaTypeProperties = &syMlE
+var SchemaTypeProperties_idMappingTable = &sOnrt
+var SchemaTypeProperties_intermediateTable = &su2yJ
+var SchemaTypeProperties_configuredTableAssociation = &sQ1iS
+
+var _SecretsManagerArn = &sAW6P
+
+var SelectedAnalysisMethod = &sXYQ8
+var SelectedAnalysisMethod_DIRECT_QUERY = &stNw1
+var SelectedAnalysisMethod_DIRECT_JOB = &s0no2
+
+var _SelectedAnalysisMethods = &scHwc
+var _SelectedAnalysisMethods_member = &szRNr
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_quotaName = &sh7N8
+var ServiceQuotaExceededException_quotaValue = &sTzcX
+
+var _SnowflakeAccountIdentifier = &sAGox
+
+var _SnowflakeDatabaseName = &sg0WW
+
+var _SnowflakeSchemaName = &sriBu
+
+var _SnowflakeTableName = &sOklX
+
+var SnowflakeTableReference = &s290N
+var SnowflakeTableReference_secretArn = &scLpk
+var SnowflakeTableReference_accountIdentifier = &sCeuD
+var SnowflakeTableReference_databaseName = &s3sZp
+var SnowflakeTableReference_tableName = &se0dB
+var SnowflakeTableReference_schemaName = &sEGLi
+var SnowflakeTableReference_tableSchema = &sWKcq
+
+var SnowflakeTableSchema = &swt0y
+var SnowflakeTableSchema_v1 = &sQ3xi
+
+var _SnowflakeTableSchemaList = &sWNTj
+var _SnowflakeTableSchemaList_member = &sCgBA
+
+var SnowflakeTableSchemaV1 = &sRDos
+var SnowflakeTableSchemaV1_columnName = &sPuI2
+var SnowflakeTableSchemaV1_columnType = &svWno
+
+var _SparkProperties = &sV8Wk
+var _SparkProperties_key = &swgyH
+var _SparkProperties_value = &sSnGr
+
+var _SparkPropertyKey = &sBXYk
+
+var _SparkPropertyValue = &sRXGG
+
+var SupportedS3Region = &sNcZl
+var SupportedS3Region_US_WEST_1 = &sgbhg
+var SupportedS3Region_US_WEST_2 = &szxGG
+var SupportedS3Region_US_EAST_1 = &svr0G
+var SupportedS3Region_US_EAST_2 = &sswcx
+var SupportedS3Region_AF_SOUTH_1 = &scS1w
+var SupportedS3Region_AP_EAST_1 = &sDTdP
+var SupportedS3Region_AP_EAST_2 = &s6j3P
+var SupportedS3Region_AP_SOUTH_2 = &sqwyx
+var SupportedS3Region_AP_SOUTHEAST_1 = &smLT2
+var SupportedS3Region_AP_SOUTHEAST_2 = &siTIg
+var SupportedS3Region_AP_SOUTHEAST_3 = &s0zlF
+var SupportedS3Region_AP_SOUTHEAST_5 = &sch97
+var SupportedS3Region_AP_SOUTHEAST_4 = &sytl3
+var SupportedS3Region_AP_SOUTHEAST_7 = &sDUjV
+var SupportedS3Region_AP_SOUTH_1 = &sazW1
+var SupportedS3Region_AP_NORTHEAST_3 = &ssnTX
+var SupportedS3Region_AP_NORTHEAST_1 = &s63Kv
+var SupportedS3Region_AP_NORTHEAST_2 = &srh9R
+var SupportedS3Region_CA_CENTRAL_1 = &smWuq
+var SupportedS3Region_CA_WEST_1 = &sL8h2
+var SupportedS3Region_EU_SOUTH_1 = &sJyHA
+var SupportedS3Region_EU_WEST_3 = &sGNDT
+var SupportedS3Region_EU_SOUTH_2 = &smHkz
+var SupportedS3Region_EU_CENTRAL_2 = &soqFS
+var SupportedS3Region_EU_CENTRAL_1 = &sNlVF
+var SupportedS3Region_EU_NORTH_1 = &sZc0H
+var SupportedS3Region_EU_WEST_1 = &sOLn2
+var SupportedS3Region_EU_WEST_2 = &srkve
+var SupportedS3Region_ME_SOUTH_1 = &sX4Ia
+var SupportedS3Region_ME_CENTRAL_1 = &sI2Nj
+var SupportedS3Region_IL_CENTRAL_1 = &spGFd
+var SupportedS3Region_SA_EAST_1 = &sC069
+var SupportedS3Region_MX_CENTRAL_1 = &sC6ei
+
+var _SyntheticDataColumnName = &sJzo6
+
+var SyntheticDataColumnProperties = &shkme
+var SyntheticDataColumnProperties_columnName = &soDRF
+var SyntheticDataColumnProperties_columnType = &s2yAH
+var SyntheticDataColumnProperties_isPredictiveValue = &szQxQ
+
+var SyntheticDataColumnType = &sFL4z
+var SyntheticDataColumnType_CATEGORICAL = &sXRBV
+var SyntheticDataColumnType_NUMERICAL = &sGhs8
+
+var SyntheticDataGenerationPaymentConfig = &sVOXU
+var SyntheticDataGenerationPaymentConfig_isResponsible = &sgXlU
+
+var SyntheticDataParameters = &sBzwY
+var SyntheticDataParameters_mlSyntheticDataParameters = &srnOg
+
+var _TableAlias = &sQ3pb
+
+var _TableAliasList = &suELi
+var _TableAliasList_member = &slzhJ
+
+var _TableDescription = &sqltP
+
+var TableReference = &sYg6c
+var TableReference_glue = &ssBQu
+var TableReference_snowflake = &sPIlO
+var TableReference_athena = &s3vIG
+var TableReference_databricks = &sANfO
+
+var TableReferenceType = &s3iYJ
+var TableReferenceType_GLUE = &svK6d
+var TableReferenceType_SNOWFLAKE = &sn29D
+var TableReferenceType_ATHENA = &s0tYb
+var TableReferenceType_DATABRICKS = &sMjNH
+
+var _TagKey = &snU9A
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var TargetProtectedJobStatus = &shWeZ
+var TargetProtectedJobStatus_CANCELLED = &sgXwX
+
+var _TargetProtectedQueryStatus = &sRkTa
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var UpdateMembershipPaymentConfiguration = &sh8mH
+var UpdateMembershipPaymentConfiguration_queryCompute = &sPvA3
+var UpdateMembershipPaymentConfiguration_machineLearning = &seKFX
+var UpdateMembershipPaymentConfiguration_jobCompute = &sYY5y
+
+var _UsersNoisePerQuery = &sunL2
+
+var _UUID = &sInXU
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+var ValidationException_fieldList = &sgzqr
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_INVALID_CONFIGURATION = &sxjw3
+var ValidationExceptionReason_INVALID_QUERY = &sjjYZ
+var ValidationExceptionReason_IAM_SYNCHRONIZATION_DELAY = &s9NBG
+
+var WorkerComputeConfiguration = &sT8Fv
+var WorkerComputeConfiguration_type = &sAi0n
+var WorkerComputeConfiguration_number = &sDZPX
+var WorkerComputeConfiguration_properties = &sx93m
+
+var WorkerComputeConfigurationProperties = &s0CMw
+var WorkerComputeConfigurationProperties_spark = &s0bpb
+
+var WorkerComputeType = &sOfYz
+var WorkerComputeType_CR1X = &siq4X
+var WorkerComputeType_CR4X = &sjEgF
+var WorkerComputeType_CR8X = &sgZU6
+
+var BatchGetCollaborationAnalysisTemplateInput = &smPFY
+var BatchGetCollaborationAnalysisTemplateInput_collaborationIdentifier = &s5TlF
+var BatchGetCollaborationAnalysisTemplateInput_analysisTemplateArns = &sEtRv
+
+var BatchGetCollaborationAnalysisTemplateOutput = &sFPFD
+var BatchGetCollaborationAnalysisTemplateOutput_collaborationAnalysisTemplates = &sjWvy
+var BatchGetCollaborationAnalysisTemplateOutput_errors = &spOPU
+
+var BatchGetSchemaAnalysisRuleInput = &sgznC
+var BatchGetSchemaAnalysisRuleInput_collaborationIdentifier = &sZ7kb
+var BatchGetSchemaAnalysisRuleInput_schemaAnalysisRuleRequests = &sOzCf
+
+var BatchGetSchemaAnalysisRuleOutput = &sDoEq
+var BatchGetSchemaAnalysisRuleOutput_analysisRules = &sNvot
+var BatchGetSchemaAnalysisRuleOutput_errors = &sMXag
+
+var BatchGetSchemaInput = &s8Q3g
+var BatchGetSchemaInput_collaborationIdentifier = &snI58
+var BatchGetSchemaInput_names = &saW2X
+
+var BatchGetSchemaOutput = &sr2CE
+var BatchGetSchemaOutput_schemas = &sDfgJ
+var BatchGetSchemaOutput_errors = &s8rQO
+
+var CreateAnalysisTemplateInput = &sze8P
+var CreateAnalysisTemplateInput_description = &soAgA
+var CreateAnalysisTemplateInput_membershipIdentifier = &sSzJ8
+var CreateAnalysisTemplateInput_name = &s4ZDx
+var CreateAnalysisTemplateInput_format = &sa6Jw
+var CreateAnalysisTemplateInput_source = &sfXs7
+var CreateAnalysisTemplateInput_tags = &s1pLi
+var CreateAnalysisTemplateInput_analysisParameters = &suncW
+var CreateAnalysisTemplateInput_schema = &se6al
+var CreateAnalysisTemplateInput_errorMessageConfiguration = &szU9e
+var CreateAnalysisTemplateInput_syntheticDataParameters = &sUWac
+
+var CreateAnalysisTemplateOutput = &shRhr
+var CreateAnalysisTemplateOutput_analysisTemplate = &sNzEx
+
+var CreateCollaborationChangeRequestInput = &sVhBN
+var CreateCollaborationChangeRequestInput_collaborationIdentifier = &smTA1
+var CreateCollaborationChangeRequestInput_changes = &sqpIA
+
+var CreateCollaborationChangeRequestOutput = &sz2yI
+var CreateCollaborationChangeRequestOutput_collaborationChangeRequest = &sRX5i
+
+var CreateCollaborationInput = &sgpSx
+var CreateCollaborationInput_members = &sSYjT
+var CreateCollaborationInput_name = &szlBN
+var CreateCollaborationInput_description = &s32Ag
+var CreateCollaborationInput_creatorMemberAbilities = &sp8WF
+var CreateCollaborationInput_creatorMLMemberAbilities = &s0M9b
+var CreateCollaborationInput_creatorDisplayName = &stbLc
+var CreateCollaborationInput_dataEncryptionMetadata = &stN5b
+var CreateCollaborationInput_queryLogStatus = &ssakl
+var CreateCollaborationInput_jobLogStatus = &s7fR7
+var CreateCollaborationInput_tags = &sEeDL
+var CreateCollaborationInput_creatorPaymentConfiguration = &s7bCV
+var CreateCollaborationInput_analyticsEngine = &sfGoo
+var CreateCollaborationInput_autoApprovedChangeRequestTypes = &sWIM4
+var CreateCollaborationInput_allowedResultRegions = &sSTJr
+var CreateCollaborationInput_isMetricsEnabled = &sae09
+
+var CreateCollaborationOutput = &sNboP
+var CreateCollaborationOutput_collaboration = &s1bjs
+
+var CreateConfiguredAudienceModelAssociationInput = &s7CMl
+var CreateConfiguredAudienceModelAssociationInput_membershipIdentifier = &sbpNK
+var CreateConfiguredAudienceModelAssociationInput_configuredAudienceModelArn = &syvem
+var CreateConfiguredAudienceModelAssociationInput_configuredAudienceModelAssociationName = &s48kh
+var CreateConfiguredAudienceModelAssociationInput_manageResourcePolicies = &sxGWn
+var CreateConfiguredAudienceModelAssociationInput_tags = &swq9Y
+var CreateConfiguredAudienceModelAssociationInput_description = &suQIm
+
+var CreateConfiguredAudienceModelAssociationOutput = &sm4Ut
+var CreateConfiguredAudienceModelAssociationOutput_configuredAudienceModelAssociation = &shbV0
+
+var CreateConfiguredTableAnalysisRuleInput = &s7pqS
+var CreateConfiguredTableAnalysisRuleInput_configuredTableIdentifier = &sKYVs
+var CreateConfiguredTableAnalysisRuleInput_analysisRuleType = &sbXay
+var CreateConfiguredTableAnalysisRuleInput_analysisRulePolicy = &s2R9U
+
+var CreateConfiguredTableAnalysisRuleOutput = &sMmv8
+var CreateConfiguredTableAnalysisRuleOutput_analysisRule = &soHU5
+
+var CreateConfiguredTableAssociationAnalysisRuleInput = &simkG
+var CreateConfiguredTableAssociationAnalysisRuleInput_membershipIdentifier = &s3HFA
+var CreateConfiguredTableAssociationAnalysisRuleInput_configuredTableAssociationIdentifier = &skG2y
+var CreateConfiguredTableAssociationAnalysisRuleInput_analysisRuleType = &s2FVa
+var CreateConfiguredTableAssociationAnalysisRuleInput_analysisRulePolicy = &s7S6K
+
+var CreateConfiguredTableAssociationAnalysisRuleOutput = &sytqm
+var CreateConfiguredTableAssociationAnalysisRuleOutput_analysisRule = &sXOpL
+
+var CreateConfiguredTableAssociationInput = &siC4I
+var CreateConfiguredTableAssociationInput_name = &sR6RB
+var CreateConfiguredTableAssociationInput_description = &s8Fcg
+var CreateConfiguredTableAssociationInput_membershipIdentifier = &sV9W3
+var CreateConfiguredTableAssociationInput_configuredTableIdentifier = &sSM2J
+var CreateConfiguredTableAssociationInput_roleArn = &swXUw
+var CreateConfiguredTableAssociationInput_tags = &spw4j
+
+var CreateConfiguredTableAssociationOutput = &s9H4M
+var CreateConfiguredTableAssociationOutput_configuredTableAssociation = &sfP23
+
+var CreateConfiguredTableInput = &shB3G
+var CreateConfiguredTableInput_name = &swqRN
+var CreateConfiguredTableInput_description = &sVsdg
+var CreateConfiguredTableInput_tableReference = &s6E1y
+var CreateConfiguredTableInput_allowedColumns = &smpSo
+var CreateConfiguredTableInput_analysisMethod = &s6fRC
+var CreateConfiguredTableInput_selectedAnalysisMethods = &soJuy
+var CreateConfiguredTableInput_tags = &sGph4
+
+var CreateConfiguredTableOutput = &sUFKC
+var CreateConfiguredTableOutput_configuredTable = &ssm5Y
+
+var CreateIdMappingTableInput = &sQvfC
+var CreateIdMappingTableInput_membershipIdentifier = &sPm5N
+var CreateIdMappingTableInput_name = &sijOO
+var CreateIdMappingTableInput_description = &sx60T
+var CreateIdMappingTableInput_inputReferenceConfig = &sO4fm
+var CreateIdMappingTableInput_tags = &sX4fx
+var CreateIdMappingTableInput_kmsKeyArn = &srvKI
+
+var CreateIdMappingTableOutput = &sHoJZ
+var CreateIdMappingTableOutput_idMappingTable = &sk3XV
+
+var CreateIdNamespaceAssociationInput = &sIQEC
+var CreateIdNamespaceAssociationInput_membershipIdentifier = &sE6Lz
+var CreateIdNamespaceAssociationInput_inputReferenceConfig = &sM7Fv
+var CreateIdNamespaceAssociationInput_tags = &sfegX
+var CreateIdNamespaceAssociationInput_name = &sRBOL
+var CreateIdNamespaceAssociationInput_description = &sbCco
+var CreateIdNamespaceAssociationInput_idMappingConfig = &sdMkk
+
+var CreateIdNamespaceAssociationOutput = &sDPXo
+var CreateIdNamespaceAssociationOutput_idNamespaceAssociation = &sBwR4
+
+var CreateIntermediateTableAnalysisRuleInput = &sdl2S
+var CreateIntermediateTableAnalysisRuleInput_membershipIdentifier = &spVYz
+var CreateIntermediateTableAnalysisRuleInput_intermediateTableIdentifier = &sgCqX
+var CreateIntermediateTableAnalysisRuleInput_analysisRuleType = &sM8XZ
+var CreateIntermediateTableAnalysisRuleInput_analysisRulePolicy = &ssjtr
+
+var CreateIntermediateTableAnalysisRuleOutput = &sfqBZ
+var CreateIntermediateTableAnalysisRuleOutput_analysisRule = &sWDas
+
+var CreateIntermediateTableInput = &svDeD
+var CreateIntermediateTableInput_membershipIdentifier = &sFUBC
+var CreateIntermediateTableInput_name = &s8QqY
+var CreateIntermediateTableInput_description = &sviTA
+var CreateIntermediateTableInput_populationAnalysisConfiguration = &sfMqO
+var CreateIntermediateTableInput_kmsKeyArn = &scIix
+var CreateIntermediateTableInput_retentionInDays = &sdviZ
+var CreateIntermediateTableInput_tags = &sKjv7
+
+var CreateIntermediateTableOutput = &s9830
+var CreateIntermediateTableOutput_intermediateTable = &sU2yn
+
+var CreateMembershipInput = &sISAf
+var CreateMembershipInput_collaborationIdentifier = &sqyK0
+var CreateMembershipInput_queryLogStatus = &sRN1F
+var CreateMembershipInput_jobLogStatus = &sWetn
+var CreateMembershipInput_tags = &ssXI9
+var CreateMembershipInput_defaultResultConfiguration = &saUj1
+var CreateMembershipInput_defaultJobResultConfiguration = &sQO6V
+var CreateMembershipInput_paymentConfiguration = &sHMcX
+var CreateMembershipInput_isMetricsEnabled = &soBW3
+
+var CreateMembershipOutput = &skpOS
+var CreateMembershipOutput_membership = &sLeUr
+
+var CreatePrivacyBudgetTemplateInput = &sikBi
+var CreatePrivacyBudgetTemplateInput_membershipIdentifier = &ssU49
+var CreatePrivacyBudgetTemplateInput_autoRefresh = &su6lk
+var CreatePrivacyBudgetTemplateInput_privacyBudgetType = &sd3lS
+var CreatePrivacyBudgetTemplateInput_parameters = &s18ET
+var CreatePrivacyBudgetTemplateInput_tags = &s0dKo
+
+var CreatePrivacyBudgetTemplateOutput = &s3tdF
+var CreatePrivacyBudgetTemplateOutput_privacyBudgetTemplate = &sYcKu
+
+var DeleteAnalysisTemplateInput = &sfYdA
+var DeleteAnalysisTemplateInput_membershipIdentifier = &spX64
+var DeleteAnalysisTemplateInput_analysisTemplateIdentifier = &sUg02
+
+var DeleteAnalysisTemplateOutput = &sl6qf
+
+var DeleteCollaborationInput = &sB5QB
+var DeleteCollaborationInput_collaborationIdentifier = &s4CIa
+
+var DeleteCollaborationOutput = &sLUj0
+
+var DeleteConfiguredAudienceModelAssociationInput = &sJACq
+var DeleteConfiguredAudienceModelAssociationInput_configuredAudienceModelAssociationIdentifier = &sPr0Y
+var DeleteConfiguredAudienceModelAssociationInput_membershipIdentifier = &sbF9O
+
+var DeleteConfiguredAudienceModelAssociationOutput = &stFHT
+
+var DeleteConfiguredTableAnalysisRuleInput = &s8aS0
+var DeleteConfiguredTableAnalysisRuleInput_configuredTableIdentifier = &sOQjE
+var DeleteConfiguredTableAnalysisRuleInput_analysisRuleType = &sXWYl
+
+var DeleteConfiguredTableAnalysisRuleOutput = &smk0p
+
+var DeleteConfiguredTableAssociationAnalysisRuleInput = &sRDhn
+var DeleteConfiguredTableAssociationAnalysisRuleInput_membershipIdentifier = &sxkPJ
+var DeleteConfiguredTableAssociationAnalysisRuleInput_configuredTableAssociationIdentifier = &suJl5
+var DeleteConfiguredTableAssociationAnalysisRuleInput_analysisRuleType = &sFlWr
+
+var DeleteConfiguredTableAssociationAnalysisRuleOutput = &sDF35
+
+var DeleteConfiguredTableAssociationInput = &s3r0w
+var DeleteConfiguredTableAssociationInput_configuredTableAssociationIdentifier = &sL4sG
+var DeleteConfiguredTableAssociationInput_membershipIdentifier = &sBCbz
+
+var DeleteConfiguredTableAssociationOutput = &sl58O
+
+var DeleteConfiguredTableInput = &sePuv
+var DeleteConfiguredTableInput_configuredTableIdentifier = &sCj4Z
+
+var DeleteConfiguredTableOutput = &sE6gM
+
+var DeleteIdMappingTableInput = &sjsFn
+var DeleteIdMappingTableInput_idMappingTableIdentifier = &sPNsj
+var DeleteIdMappingTableInput_membershipIdentifier = &sptXW
+
+var DeleteIdMappingTableOutput = &sHxJJ
+
+var DeleteIdNamespaceAssociationInput = &swjMH
+var DeleteIdNamespaceAssociationInput_idNamespaceAssociationIdentifier = &srtI0
+var DeleteIdNamespaceAssociationInput_membershipIdentifier = &sQhob
+
+var DeleteIdNamespaceAssociationOutput = &s7i1O
+
+var DeleteIntermediateTableAnalysisRuleInput = &sGmFf
+var DeleteIntermediateTableAnalysisRuleInput_membershipIdentifier = &sG9HJ
+var DeleteIntermediateTableAnalysisRuleInput_intermediateTableIdentifier = &sV0cn
+var DeleteIntermediateTableAnalysisRuleInput_analysisRuleType = &s2XQk
+
+var DeleteIntermediateTableAnalysisRuleOutput = &snW89
+
+var DeleteIntermediateTableInput = &sM5bW
+var DeleteIntermediateTableInput_membershipIdentifier = &skIEQ
+var DeleteIntermediateTableInput_intermediateTableIdentifier = &sxBk8
+
+var DeleteIntermediateTableOutput = &swAir
+
+var DeleteMemberInput = &sDAsz
+var DeleteMemberInput_collaborationIdentifier = &s9rrg
+var DeleteMemberInput_accountId = &sq9sq
+
+var DeleteMemberOutput = &suQrj
+
+var DeleteMembershipInput = &sxTog
+var DeleteMembershipInput_membershipIdentifier = &shhIV
+
+var DeleteMembershipOutput = &sy0mH
+
+var DeletePrivacyBudgetTemplateInput = &sosAs
+var DeletePrivacyBudgetTemplateInput_membershipIdentifier = &s8CTZ
+var DeletePrivacyBudgetTemplateInput_privacyBudgetTemplateIdentifier = &s0A8y
+
+var DeletePrivacyBudgetTemplateOutput = &sqMeX
+
+var DisallowIntermediateTableInput = &s3fXc
+var DisallowIntermediateTableInput_membershipIdentifier = &spPIp
+var DisallowIntermediateTableInput_intermediateTableName = &s1EEF
+var DisallowIntermediateTableInput_includeDescendants = &suGuJ
+
+var DisallowIntermediateTableOutput = &squKj
+
+var GetAnalysisLogExportInput = &sOfQA
+var GetAnalysisLogExportInput_membershipIdentifier = &ssEbL
+var GetAnalysisLogExportInput_analysisLogExportIdentifier = &sbOeb
+
+var GetAnalysisLogExportOutput = &sZwZZ
+var GetAnalysisLogExportOutput_analysisLogExport = &sjQTi
+
+var GetAnalysisTemplateInput = &s8ON8
+var GetAnalysisTemplateInput_membershipIdentifier = &s5gFb
+var GetAnalysisTemplateInput_analysisTemplateIdentifier = &s0FUk
+
+var GetAnalysisTemplateOutput = &sW0au
+var GetAnalysisTemplateOutput_analysisTemplate = &sutD8
+
+var GetCollaborationAnalysisTemplateInput = &sqwsO
+var GetCollaborationAnalysisTemplateInput_collaborationIdentifier = &sjxqx
+var GetCollaborationAnalysisTemplateInput_analysisTemplateArn = &ssycI
+
+var GetCollaborationAnalysisTemplateOutput = &sh7Em
+var GetCollaborationAnalysisTemplateOutput_collaborationAnalysisTemplate = &sF5nO
+
+var GetCollaborationChangeRequestInput = &sjf4C
+var GetCollaborationChangeRequestInput_collaborationIdentifier = &sXnH7
+var GetCollaborationChangeRequestInput_changeRequestIdentifier = &s4Fy9
+
+var GetCollaborationChangeRequestOutput = &siUOn
+var GetCollaborationChangeRequestOutput_collaborationChangeRequest = &s4RwI
+
+var GetCollaborationConfiguredAudienceModelAssociationInput = &s9ZnL
+var GetCollaborationConfiguredAudienceModelAssociationInput_collaborationIdentifier = &scpbR
+var GetCollaborationConfiguredAudienceModelAssociationInput_configuredAudienceModelAssociationIdentifier = &sVZTk
+
+var GetCollaborationConfiguredAudienceModelAssociationOutput = &sRp7S
+var GetCollaborationConfiguredAudienceModelAssociationOutput_collaborationConfiguredAudienceModelAssociation = &sK5pt
+
+var GetCollaborationIdNamespaceAssociationInput = &sdlro
+var GetCollaborationIdNamespaceAssociationInput_collaborationIdentifier = &soTOL
+var GetCollaborationIdNamespaceAssociationInput_idNamespaceAssociationIdentifier = &sMEBM
+
+var GetCollaborationIdNamespaceAssociationOutput = &snesG
+var GetCollaborationIdNamespaceAssociationOutput_collaborationIdNamespaceAssociation = &s0LVP
+
+var GetCollaborationInput = &sfNmK
+var GetCollaborationInput_collaborationIdentifier = &sqXL9
+
+var GetCollaborationOutput = &sEGSe
+var GetCollaborationOutput_collaboration = &syqGf
+
+var GetCollaborationPrivacyBudgetTemplateInput = &si7JX
+var GetCollaborationPrivacyBudgetTemplateInput_collaborationIdentifier = &sEkHu
+var GetCollaborationPrivacyBudgetTemplateInput_privacyBudgetTemplateIdentifier = &sOQwC
+
+var GetCollaborationPrivacyBudgetTemplateOutput = &sTWQY
+var GetCollaborationPrivacyBudgetTemplateOutput_collaborationPrivacyBudgetTemplate = &sIgVi
+
+var GetConfiguredAudienceModelAssociationInput = &sqgtI
+var GetConfiguredAudienceModelAssociationInput_configuredAudienceModelAssociationIdentifier = &svhwv
+var GetConfiguredAudienceModelAssociationInput_membershipIdentifier = &sO166
+
+var GetConfiguredAudienceModelAssociationOutput = &sHzq4
+var GetConfiguredAudienceModelAssociationOutput_configuredAudienceModelAssociation = &sQoRb
+
+var GetConfiguredTableAnalysisRuleInput = &sbwnm
+var GetConfiguredTableAnalysisRuleInput_configuredTableIdentifier = &spKWJ
+var GetConfiguredTableAnalysisRuleInput_analysisRuleType = &sZLhH
+
+var GetConfiguredTableAnalysisRuleOutput = &sdJ4T
+var GetConfiguredTableAnalysisRuleOutput_analysisRule = &s49gI
+
+var GetConfiguredTableAssociationAnalysisRuleInput = &sXUaQ
+var GetConfiguredTableAssociationAnalysisRuleInput_membershipIdentifier = &sdk7b
+var GetConfiguredTableAssociationAnalysisRuleInput_configuredTableAssociationIdentifier = &sr4bf
+var GetConfiguredTableAssociationAnalysisRuleInput_analysisRuleType = &stdk3
+
+var GetConfiguredTableAssociationAnalysisRuleOutput = &sjseO
+var GetConfiguredTableAssociationAnalysisRuleOutput_analysisRule = &sy2Jh
+
+var GetConfiguredTableAssociationInput = &s4Vm5
+var GetConfiguredTableAssociationInput_configuredTableAssociationIdentifier = &sqVw1
+var GetConfiguredTableAssociationInput_membershipIdentifier = &sbMTx
+
+var GetConfiguredTableAssociationOutput = &sBb0y
+var GetConfiguredTableAssociationOutput_configuredTableAssociation = &si6qE
+
+var GetConfiguredTableInput = &s45Mt
+var GetConfiguredTableInput_configuredTableIdentifier = &s6H7R
+
+var GetConfiguredTableOutput = &sBI3n
+var GetConfiguredTableOutput_configuredTable = &syqOj
+
+var GetIdMappingTableInput = &sTSpK
+var GetIdMappingTableInput_idMappingTableIdentifier = &shOYk
+var GetIdMappingTableInput_membershipIdentifier = &suLFf
+
+var GetIdMappingTableOutput = &smpUs
+var GetIdMappingTableOutput_idMappingTable = &sDEtW
+
+var GetIdNamespaceAssociationInput = &ssRq7
+var GetIdNamespaceAssociationInput_idNamespaceAssociationIdentifier = &sLIei
+var GetIdNamespaceAssociationInput_membershipIdentifier = &stE7Q
+
+var GetIdNamespaceAssociationOutput = &sxhQM
+var GetIdNamespaceAssociationOutput_idNamespaceAssociation = &ss8Mf
+
+var GetIntermediateTableAnalysisRuleInput = &saebB
+var GetIntermediateTableAnalysisRuleInput_membershipIdentifier = &sLRDm
+var GetIntermediateTableAnalysisRuleInput_intermediateTableIdentifier = &sdyZz
+var GetIntermediateTableAnalysisRuleInput_analysisRuleType = &s2yIx
+
+var GetIntermediateTableAnalysisRuleOutput = &s2OlU
+var GetIntermediateTableAnalysisRuleOutput_analysisRule = &s1pV3
+
+var GetIntermediateTableInput = &smS9d
+var GetIntermediateTableInput_intermediateTableIdentifier = &shP36
+var GetIntermediateTableInput_membershipIdentifier = &sb90y
+
+var GetIntermediateTableOutput = &sFSr5
+var GetIntermediateTableOutput_intermediateTable = &sxIgR
+
+var GetMembershipInput = &s6yJK
+var GetMembershipInput_membershipIdentifier = &sP0t1
+
+var GetMembershipOutput = &sYWDa
+var GetMembershipOutput_membership = &sF33c
+
+var GetPrivacyBudgetTemplateInput = &sGi60
+var GetPrivacyBudgetTemplateInput_membershipIdentifier = &sf0Jd
+var GetPrivacyBudgetTemplateInput_privacyBudgetTemplateIdentifier = &s1Lyq
+
+var GetPrivacyBudgetTemplateOutput = &sGGT6
+var GetPrivacyBudgetTemplateOutput_privacyBudgetTemplate = &siPZc
+
+var GetProtectedJobInput = &s5Si5
+var GetProtectedJobInput_membershipIdentifier = &sfB26
+var GetProtectedJobInput_protectedJobIdentifier = &sz2ys
+
+var GetProtectedJobOutput = &s6MUh
+var GetProtectedJobOutput_protectedJob = &sXyCw
+
+var GetProtectedQueryInput = &sCMd4
+var GetProtectedQueryInput_membershipIdentifier = &sAR0y
+var GetProtectedQueryInput_protectedQueryIdentifier = &stlbv
+
+var GetProtectedQueryOutput = &sitgT
+var GetProtectedQueryOutput_protectedQuery = &sioQP
+
+var GetSchemaAnalysisRuleInput = &smL4M
+var GetSchemaAnalysisRuleInput_collaborationIdentifier = &sWaW7
+var GetSchemaAnalysisRuleInput_name = &sKZKF
+var GetSchemaAnalysisRuleInput_type = &s4Oju
+
+var GetSchemaAnalysisRuleOutput = &skam5
+var GetSchemaAnalysisRuleOutput_analysisRule = &s2Jfh
+
+var GetSchemaInput = &srpPI
+var GetSchemaInput_collaborationIdentifier = &sr3BF
+var GetSchemaInput_name = &sxnmB
+
+var GetSchemaOutput = &swPPY
+var GetSchemaOutput_schema = &srS0g
+
+var ListAnalysisLogExportsInput = &sBPyo
+var ListAnalysisLogExportsInput_membershipIdentifier = &sWcYZ
+var ListAnalysisLogExportsInput_analysisIdentifier = &sEdKQ
+var ListAnalysisLogExportsInput_status = &secgJ
+var ListAnalysisLogExportsInput_nextToken = &sraxM
+var ListAnalysisLogExportsInput_maxResults = &so5Av
+
+var ListAnalysisLogExportsOutput = &stvZA
+var ListAnalysisLogExportsOutput_nextToken = &saiv5
+var ListAnalysisLogExportsOutput_analysisLogExports = &s8mOI
+
+var ListAnalysisTemplatesInput = &sVhTI
+var ListAnalysisTemplatesInput_membershipIdentifier = &sRmJI
+var ListAnalysisTemplatesInput_nextToken = &summz
+var ListAnalysisTemplatesInput_maxResults = &svt2e
+
+var ListAnalysisTemplatesOutput = &sOEIO
+var ListAnalysisTemplatesOutput_nextToken = &sgyfh
+var ListAnalysisTemplatesOutput_analysisTemplateSummaries = &szkWZ
+
+var ListCollaborationAnalysisTemplatesInput = &sMBid
+var ListCollaborationAnalysisTemplatesInput_collaborationIdentifier = &soT9T
+var ListCollaborationAnalysisTemplatesInput_nextToken = &swjAR
+var ListCollaborationAnalysisTemplatesInput_maxResults = &s6YvR
+
+var ListCollaborationAnalysisTemplatesOutput = &s3Gph
+var ListCollaborationAnalysisTemplatesOutput_nextToken = &svArk
+var ListCollaborationAnalysisTemplatesOutput_collaborationAnalysisTemplateSummaries = &s55HU
+
+var ListCollaborationChangeRequestsInput = &sMQCQ
+var ListCollaborationChangeRequestsInput_collaborationIdentifier = &sDO0S
+var ListCollaborationChangeRequestsInput_status = &sLcar
+var ListCollaborationChangeRequestsInput_nextToken = &sjaxy
+var ListCollaborationChangeRequestsInput_maxResults = &sQ6Rg
+
+var ListCollaborationChangeRequestsOutput = &s1q6y
+var ListCollaborationChangeRequestsOutput_collaborationChangeRequestSummaries = &sYDO1
+var ListCollaborationChangeRequestsOutput_nextToken = &spYyf
+
+var ListCollaborationConfiguredAudienceModelAssociationsInput = &sLViF
+var ListCollaborationConfiguredAudienceModelAssociationsInput_collaborationIdentifier = &sQzDB
+var ListCollaborationConfiguredAudienceModelAssociationsInput_nextToken = &sip6b
+var ListCollaborationConfiguredAudienceModelAssociationsInput_maxResults = &s8sId
+
+var ListCollaborationConfiguredAudienceModelAssociationsOutput = &sTeQM
+var ListCollaborationConfiguredAudienceModelAssociationsOutput_collaborationConfiguredAudienceModelAssociationSummaries = &szigK
+var ListCollaborationConfiguredAudienceModelAssociationsOutput_nextToken = &slWQf
+
+var ListCollaborationIdNamespaceAssociationsInput = &sSrxM
+var ListCollaborationIdNamespaceAssociationsInput_collaborationIdentifier = &scMGF
+var ListCollaborationIdNamespaceAssociationsInput_nextToken = &ssYl1
+var ListCollaborationIdNamespaceAssociationsInput_maxResults = &sRP40
+
+var ListCollaborationIdNamespaceAssociationsOutput = &stmNb
+var ListCollaborationIdNamespaceAssociationsOutput_nextToken = &sYQOu
+var ListCollaborationIdNamespaceAssociationsOutput_collaborationIdNamespaceAssociationSummaries = &s71LL
+
+var ListCollaborationPrivacyBudgetsInput = &sfW3D
+var ListCollaborationPrivacyBudgetsInput_collaborationIdentifier = &sBQ8M
+var ListCollaborationPrivacyBudgetsInput_privacyBudgetType = &sAJcQ
+var ListCollaborationPrivacyBudgetsInput_maxResults = &sgcEi
+var ListCollaborationPrivacyBudgetsInput_nextToken = &s6Csk
+var ListCollaborationPrivacyBudgetsInput_accessBudgetResourceArn = &sQ9bd
+
+var ListCollaborationPrivacyBudgetsOutput = &s6VHK
+var ListCollaborationPrivacyBudgetsOutput_collaborationPrivacyBudgetSummaries = &sRdoY
+var ListCollaborationPrivacyBudgetsOutput_nextToken = &sPAUL
+
+var ListCollaborationPrivacyBudgetTemplatesInput = &sPqz3
+var ListCollaborationPrivacyBudgetTemplatesInput_collaborationIdentifier = &szt71
+var ListCollaborationPrivacyBudgetTemplatesInput_nextToken = &sTBek
+var ListCollaborationPrivacyBudgetTemplatesInput_maxResults = &sp5Va
+
+var ListCollaborationPrivacyBudgetTemplatesOutput = &shRmm
+var ListCollaborationPrivacyBudgetTemplatesOutput_nextToken = &s5Jj4
+var ListCollaborationPrivacyBudgetTemplatesOutput_collaborationPrivacyBudgetTemplateSummaries = &s8tJy
+
+var ListCollaborationsInput = &sX6g4
+var ListCollaborationsInput_nextToken = &skzOa
+var ListCollaborationsInput_maxResults = &s4HZ7
+var ListCollaborationsInput_memberStatus = &s7Blx
+
+var ListCollaborationsOutput = &sRDAR
+var ListCollaborationsOutput_nextToken = &sLnHV
+var ListCollaborationsOutput_collaborationList = &skRPb
+
+var ListConfiguredAudienceModelAssociationsInput = &svail
+var ListConfiguredAudienceModelAssociationsInput_membershipIdentifier = &sCa0Q
+var ListConfiguredAudienceModelAssociationsInput_nextToken = &ssHFK
+var ListConfiguredAudienceModelAssociationsInput_maxResults = &sxacy
+
+var ListConfiguredAudienceModelAssociationsOutput = &sq0wZ
+var ListConfiguredAudienceModelAssociationsOutput_configuredAudienceModelAssociationSummaries = &sbXnJ
+var ListConfiguredAudienceModelAssociationsOutput_nextToken = &sxOlY
+
+var ListConfiguredTableAssociationsInput = &sQXTr
+var ListConfiguredTableAssociationsInput_membershipIdentifier = &sJwZb
+var ListConfiguredTableAssociationsInput_nextToken = &sdtX5
+var ListConfiguredTableAssociationsInput_maxResults = &smNBc
+
+var ListConfiguredTableAssociationsOutput = &sKWLy
+var ListConfiguredTableAssociationsOutput_configuredTableAssociationSummaries = &soWTX
+var ListConfiguredTableAssociationsOutput_nextToken = &sMNS2
+
+var ListConfiguredTablesInput = &sRZt7
+var ListConfiguredTablesInput_nextToken = &sLI6J
+var ListConfiguredTablesInput_maxResults = &sHy8e
+
+var ListConfiguredTablesOutput = &sGcYC
+var ListConfiguredTablesOutput_configuredTableSummaries = &s7in4
+var ListConfiguredTablesOutput_nextToken = &sjXMS
+
+var ListIdMappingTablesInput = &sv7DF
+var ListIdMappingTablesInput_membershipIdentifier = &s0LQc
+var ListIdMappingTablesInput_nextToken = &sR8xm
+var ListIdMappingTablesInput_maxResults = &sRFG7
+
+var ListIdMappingTablesOutput = &s45w9
+var ListIdMappingTablesOutput_idMappingTableSummaries = &s0gZ3
+var ListIdMappingTablesOutput_nextToken = &sluxo
+
+var ListIdNamespaceAssociationsInput = &sK1ab
+var ListIdNamespaceAssociationsInput_membershipIdentifier = &sUFHZ
+var ListIdNamespaceAssociationsInput_nextToken = &shB2Z
+var ListIdNamespaceAssociationsInput_maxResults = &sLVJf
+
+var ListIdNamespaceAssociationsOutput = &siedC
+var ListIdNamespaceAssociationsOutput_nextToken = &sjisc
+var ListIdNamespaceAssociationsOutput_idNamespaceAssociationSummaries = &sJEEL
+
+var ListIntermediateTablesInput = &sUeVE
+var ListIntermediateTablesInput_membershipIdentifier = &s8EIZ
+var ListIntermediateTablesInput_nextToken = &sLp4o
+var ListIntermediateTablesInput_maxResults = &szqCF
+
+var ListIntermediateTablesOutput = &snk23
+var ListIntermediateTablesOutput_intermediateTableSummaries = &sFqQO
+var ListIntermediateTablesOutput_nextToken = &sRYvO
+
+var ListIntermediateTableVersionsInput = &ssrRe
+var ListIntermediateTableVersionsInput_membershipIdentifier = &sc4v3
+var ListIntermediateTableVersionsInput_intermediateTableIdentifier = &sG19C
+var ListIntermediateTableVersionsInput_nextToken = &saTtC
+var ListIntermediateTableVersionsInput_maxResults = &s4tAC
+
+var ListIntermediateTableVersionsOutput = &sbtHf
+var ListIntermediateTableVersionsOutput_intermediateTableVersionSummaries = &sfC4H
+var ListIntermediateTableVersionsOutput_nextToken = &s3yEd
+
+var ListMembershipsInput = &sFX94
+var ListMembershipsInput_nextToken = &sNfj2
+var ListMembershipsInput_maxResults = &sblua
+var ListMembershipsInput_status = &soHoD
+
+var ListMembershipsOutput = &sjMwj
+var ListMembershipsOutput_nextToken = &sDYLD
+var ListMembershipsOutput_membershipSummaries = &sZp1G
+
+var ListMembersInput = &sGEuW
+var ListMembersInput_collaborationIdentifier = &sLZvT
+var ListMembersInput_nextToken = &spfAj
+var ListMembersInput_maxResults = &s8o2I
+
+var ListMembersOutput = &s0EDD
+var ListMembersOutput_nextToken = &sPjIY
+var ListMembersOutput_memberSummaries = &sHGrs
+
+var ListPrivacyBudgetsInput = &sJetV
+var ListPrivacyBudgetsInput_membershipIdentifier = &s64iR
+var ListPrivacyBudgetsInput_privacyBudgetType = &sCFP0
+var ListPrivacyBudgetsInput_nextToken = &sCbvi
+var ListPrivacyBudgetsInput_maxResults = &sbKX8
+var ListPrivacyBudgetsInput_accessBudgetResourceArn = &srVjl
+
+var ListPrivacyBudgetsOutput = &sSLJb
+var ListPrivacyBudgetsOutput_privacyBudgetSummaries = &soYS9
+var ListPrivacyBudgetsOutput_nextToken = &sdkG4
+
+var ListPrivacyBudgetTemplatesInput = &sF5lV
+var ListPrivacyBudgetTemplatesInput_membershipIdentifier = &spxyS
+var ListPrivacyBudgetTemplatesInput_nextToken = &sb0ai
+var ListPrivacyBudgetTemplatesInput_maxResults = &snaM8
+
+var ListPrivacyBudgetTemplatesOutput = &sDmxI
+var ListPrivacyBudgetTemplatesOutput_nextToken = &siNe3
+var ListPrivacyBudgetTemplatesOutput_privacyBudgetTemplateSummaries = &spoUQ
+
+var ListProtectedJobsInput = &sH143
+var ListProtectedJobsInput_membershipIdentifier = &s535s
+var ListProtectedJobsInput_status = &s3f4e
+var ListProtectedJobsInput_nextToken = &sHvfU
+var ListProtectedJobsInput_maxResults = &sqoom
+
+var ListProtectedJobsOutput = &spE7I
+var ListProtectedJobsOutput_nextToken = &svQ7m
+var ListProtectedJobsOutput_protectedJobs = &sjeAx
+
+var ListProtectedQueriesInput = &sHvP4
+var ListProtectedQueriesInput_membershipIdentifier = &ssLSR
+var ListProtectedQueriesInput_status = &sUZ6J
+var ListProtectedQueriesInput_nextToken = &sCUZG
+var ListProtectedQueriesInput_maxResults = &sK4G8
+
+var ListProtectedQueriesOutput = &sAQl6
+var ListProtectedQueriesOutput_nextToken = &s6Kq6
+var ListProtectedQueriesOutput_protectedQueries = &sY76Q
+
+var ListSchemasInput = &sGChY
+var ListSchemasInput_collaborationIdentifier = &sxJ11
+var ListSchemasInput_schemaType = &sEbgB
+var ListSchemasInput_nextToken = &spWFy
+var ListSchemasInput_maxResults = &sZKSI
+
+var ListSchemasOutput = &sYeSw
+var ListSchemasOutput_schemaSummaries = &sYwS0
+var ListSchemasOutput_nextToken = &sH813
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_resourceArn = &sbcjk
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_tags = &s1hHY
+
+var PopulateIdMappingTableInput = &st1zA
+var PopulateIdMappingTableInput_idMappingTableIdentifier = &sDcQ5
+var PopulateIdMappingTableInput_membershipIdentifier = &st8Dq
+var PopulateIdMappingTableInput_jobType = &sb9fR
+
+var PopulateIdMappingTableOutput = &syd89
+var PopulateIdMappingTableOutput_idMappingJobId = &s5cqz
+
+var PopulateIntermediateTableInput = &sDErz
+var PopulateIntermediateTableInput_intermediateTableIdentifier = &sCMa6
+var PopulateIntermediateTableInput_membershipIdentifier = &snasE
+var PopulateIntermediateTableInput_parameters = &sJVmN
+var PopulateIntermediateTableInput_computeConfiguration = &sLXgI
+var PopulateIntermediateTableInput_analysisPayerAccountId = &sg56y
+
+var PopulateIntermediateTableOutput = &s41gk
+var PopulateIntermediateTableOutput_analysisId = &s7XYc
+var PopulateIntermediateTableOutput_analysisType = &sB5gD
+var PopulateIntermediateTableOutput_versionId = &sl0zo
+
+var PreviewPrivacyImpactInput = &sAQgp
+var PreviewPrivacyImpactInput_membershipIdentifier = &sm13l
+var PreviewPrivacyImpactInput_parameters = &sE0fU
+
+var PreviewPrivacyImpactOutput = &sG3zC
+var PreviewPrivacyImpactOutput_privacyImpact = &svNs9
+
+var StartAnalysisLogExportInput = &sJq24
+var StartAnalysisLogExportInput_membershipIdentifier = &sQobr
+var StartAnalysisLogExportInput_analysisId = &sX51B
+var StartAnalysisLogExportInput_analysisType = &s7jkC
+var StartAnalysisLogExportInput_resultConfiguration = &syg3j
+
+var StartAnalysisLogExportOutput = &sFODK
+var StartAnalysisLogExportOutput_analysisLogExport = &srGLy
+
+var StartProtectedJobInput = &sTnrv
+var StartProtectedJobInput_type = &sYE70
+var StartProtectedJobInput_membershipIdentifier = &s0Plc
+var StartProtectedJobInput_jobParameters = &sJWWW
+var StartProtectedJobInput_resultConfiguration = &sbJ04
+var StartProtectedJobInput_computeConfiguration = &sBlbV
+var StartProtectedJobInput_jobComputePayerAccountId = &szNvb
+
+var StartProtectedJobOutput = &suP3k
+var StartProtectedJobOutput_protectedJob = &sAe8f
+
+var StartProtectedQueryInput = &se2mE
+var StartProtectedQueryInput_type = &svMrC
+var StartProtectedQueryInput_membershipIdentifier = &sHvva
+var StartProtectedQueryInput_sqlParameters = &srkLo
+var StartProtectedQueryInput_resultConfiguration = &sEgdf
+var StartProtectedQueryInput_computeConfiguration = &skbJ1
+var StartProtectedQueryInput_queryComputePayerAccountId = &sobHL
+
+var StartProtectedQueryOutput = &sde1p
+var StartProtectedQueryOutput_protectedQuery = &s2rJQ
+
+var TagResourceInput = &sC116
+var TagResourceInput_resourceArn = &ssAPj
+var TagResourceInput_tags = &sYvO8
+
+var TagResourceOutput = &sSplO
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_resourceArn = &sra5Z
+var UntagResourceInput_tagKeys = &stH3x
+
+var UntagResourceOutput = &sXYR6
+
+var UpdateAnalysisTemplateInput = &sYUOi
+var UpdateAnalysisTemplateInput_membershipIdentifier = &sLaDe
+var UpdateAnalysisTemplateInput_analysisTemplateIdentifier = &sIPBV
+var UpdateAnalysisTemplateInput_description = &sPw0H
+
+var UpdateAnalysisTemplateOutput = &st3mQ
+var UpdateAnalysisTemplateOutput_analysisTemplate = &s86KH
+
+var UpdateCollaborationChangeRequestInput = &sAeG5
+var UpdateCollaborationChangeRequestInput_collaborationIdentifier = &sLRVl
+var UpdateCollaborationChangeRequestInput_changeRequestIdentifier = &sbwpR
+var UpdateCollaborationChangeRequestInput_action = &sqkSF
+
+var UpdateCollaborationChangeRequestOutput = &s25oC
+var UpdateCollaborationChangeRequestOutput_collaborationChangeRequest = &smLiA
+
+var UpdateCollaborationInput = &s3rym
+var UpdateCollaborationInput_collaborationIdentifier = &sTf4G
+var UpdateCollaborationInput_name = &sjZLF
+var UpdateCollaborationInput_description = &sVZFP
+var UpdateCollaborationInput_analyticsEngine = &sKXxL
+
+var UpdateCollaborationOutput = &sY4nE
+var UpdateCollaborationOutput_collaboration = &sJkxD
+
+var UpdateConfiguredAudienceModelAssociationInput = &sMzbc
+var UpdateConfiguredAudienceModelAssociationInput_configuredAudienceModelAssociationIdentifier = &sMSTo
+var UpdateConfiguredAudienceModelAssociationInput_membershipIdentifier = &seOxC
+var UpdateConfiguredAudienceModelAssociationInput_description = &s5wC5
+var UpdateConfiguredAudienceModelAssociationInput_name = &sTbhu
+
+var UpdateConfiguredAudienceModelAssociationOutput = &s1lRh
+var UpdateConfiguredAudienceModelAssociationOutput_configuredAudienceModelAssociation = &s7uwC
+
+var UpdateConfiguredTableAnalysisRuleInput = &sPeSn
+var UpdateConfiguredTableAnalysisRuleInput_configuredTableIdentifier = &sHPUN
+var UpdateConfiguredTableAnalysisRuleInput_analysisRuleType = &s9WYK
+var UpdateConfiguredTableAnalysisRuleInput_analysisRulePolicy = &sBFjU
+
+var UpdateConfiguredTableAnalysisRuleOutput = &sUjfg
+var UpdateConfiguredTableAnalysisRuleOutput_analysisRule = &s3gmf
+
+var UpdateConfiguredTableAssociationAnalysisRuleInput = &sZIGM
+var UpdateConfiguredTableAssociationAnalysisRuleInput_membershipIdentifier = &sAv0O
+var UpdateConfiguredTableAssociationAnalysisRuleInput_configuredTableAssociationIdentifier = &ssND8
+var UpdateConfiguredTableAssociationAnalysisRuleInput_analysisRuleType = &sEcyg
+var UpdateConfiguredTableAssociationAnalysisRuleInput_analysisRulePolicy = &seLFt
+
+var UpdateConfiguredTableAssociationAnalysisRuleOutput = &s3WeX
+var UpdateConfiguredTableAssociationAnalysisRuleOutput_analysisRule = &slSMy
+
+var UpdateConfiguredTableAssociationInput = &suzFa
+var UpdateConfiguredTableAssociationInput_configuredTableAssociationIdentifier = &scd2K
+var UpdateConfiguredTableAssociationInput_membershipIdentifier = &sS0Fk
+var UpdateConfiguredTableAssociationInput_description = &sbEZ0
+var UpdateConfiguredTableAssociationInput_roleArn = &smSYA
+
+var UpdateConfiguredTableAssociationOutput = &s1EUL
+var UpdateConfiguredTableAssociationOutput_configuredTableAssociation = &s50nq
+
+var UpdateConfiguredTableInput = &saJsG
+var UpdateConfiguredTableInput_configuredTableIdentifier = &sZbGM
+var UpdateConfiguredTableInput_name = &soY6Q
+var UpdateConfiguredTableInput_description = &svOTq
+var UpdateConfiguredTableInput_tableReference = &scW3D
+var UpdateConfiguredTableInput_allowedColumns = &s6U35
+var UpdateConfiguredTableInput_analysisMethod = &sY6Vd
+var UpdateConfiguredTableInput_selectedAnalysisMethods = &szHY1
+
+var UpdateConfiguredTableOutput = &sNdaQ
+var UpdateConfiguredTableOutput_configuredTable = &saSRT
+
+var UpdateIdMappingTableInput = &snkyd
+var UpdateIdMappingTableInput_idMappingTableIdentifier = &sFaRc
+var UpdateIdMappingTableInput_membershipIdentifier = &skWMa
+var UpdateIdMappingTableInput_description = &sXe8d
+var UpdateIdMappingTableInput_kmsKeyArn = &sSA28
+
+var UpdateIdMappingTableOutput = &stCfU
+var UpdateIdMappingTableOutput_idMappingTable = &scfBA
+
+var UpdateIdNamespaceAssociationInput = &sWd5I
+var UpdateIdNamespaceAssociationInput_idNamespaceAssociationIdentifier = &s3Fxl
+var UpdateIdNamespaceAssociationInput_membershipIdentifier = &sLqua
+var UpdateIdNamespaceAssociationInput_name = &s7cAS
+var UpdateIdNamespaceAssociationInput_description = &slnsV
+var UpdateIdNamespaceAssociationInput_idMappingConfig = &s8uqf
+
+var UpdateIdNamespaceAssociationOutput = &se9O7
+var UpdateIdNamespaceAssociationOutput_idNamespaceAssociation = &sbY3E
+
+var UpdateIntermediateTableAnalysisRuleInput = &sbDo1
+var UpdateIntermediateTableAnalysisRuleInput_membershipIdentifier = &sCsC8
+var UpdateIntermediateTableAnalysisRuleInput_intermediateTableIdentifier = &sWZMW
+var UpdateIntermediateTableAnalysisRuleInput_analysisRuleType = &spbhQ
+var UpdateIntermediateTableAnalysisRuleInput_analysisRulePolicy = &sCKQ6
+
+var UpdateIntermediateTableAnalysisRuleOutput = &snIb5
+var UpdateIntermediateTableAnalysisRuleOutput_analysisRule = &sMBQ2
+
+var UpdateIntermediateTableInput = &spOgV
+var UpdateIntermediateTableInput_intermediateTableIdentifier = &saNJd
+var UpdateIntermediateTableInput_membershipIdentifier = &sPH0I
+var UpdateIntermediateTableInput_description = &s5kMz
+var UpdateIntermediateTableInput_kmsKeyArn = &sqITP
+var UpdateIntermediateTableInput_columns = &szVkR
+
+var UpdateIntermediateTableOutput = &simJs
+var UpdateIntermediateTableOutput_intermediateTable = &sMccX
+
+var UpdateMembershipInput = &siXC7
+var UpdateMembershipInput_membershipIdentifier = &sopUa
+var UpdateMembershipInput_queryLogStatus = &si4q3
+var UpdateMembershipInput_jobLogStatus = &sEqWb
+var UpdateMembershipInput_defaultResultConfiguration = &sp6Ai
+var UpdateMembershipInput_defaultJobResultConfiguration = &sLu29
+var UpdateMembershipInput_membershipPaymentConfiguration = &sD7ww
+
+var UpdateMembershipOutput = &sVJGQ
+var UpdateMembershipOutput_membership = &sCaqr
+
+var UpdatePrivacyBudgetTemplateInput = &sGRCG
+var UpdatePrivacyBudgetTemplateInput_membershipIdentifier = &sm2Nm
+var UpdatePrivacyBudgetTemplateInput_privacyBudgetTemplateIdentifier = &sCiH8
+var UpdatePrivacyBudgetTemplateInput_privacyBudgetType = &svvKr
+var UpdatePrivacyBudgetTemplateInput_parameters = &srOQE
+
+var UpdatePrivacyBudgetTemplateOutput = &sfPS7
+var UpdatePrivacyBudgetTemplateOutput_privacyBudgetTemplate = &sJn4x
+
+var UpdateProtectedJobInput = &sqjxy
+var UpdateProtectedJobInput_membershipIdentifier = &sDcRj
+var UpdateProtectedJobInput_protectedJobIdentifier = &son0g
+var UpdateProtectedJobInput_targetStatus = &s8iVt
+
+var UpdateProtectedJobOutput = &sprU4
+var UpdateProtectedJobOutput_protectedJob = &srNn3
+
+var UpdateProtectedQueryInput = &sZcP6
+var UpdateProtectedQueryInput_membershipIdentifier = &sRCdD
+var UpdateProtectedQueryInput_protectedQueryIdentifier = &sFo3q
+var UpdateProtectedQueryInput_targetStatus = &s5ONe
+
+var UpdateProtectedQueryOutput = &sKdSP
+var UpdateProtectedQueryOutput_protectedQuery = &srj1e
+
+var AWSBastionControlPlaneServiceLambda = &smithy.ServiceSchema{Schema: &stKFS, Version: "2022-02-17"}

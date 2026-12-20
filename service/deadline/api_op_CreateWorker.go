@@ -13,7 +13,7 @@ import (
 )
 
 // Creates a worker. A worker tells your instance how much processing power
-// (vCPU), and memory (GiB) you’ll need to assemble the digital assets held within
+// (vCPU), and memory (GiB) you'll need to assemble the digital assets held within
 // a particular instance. You can specify certain instance types to use, or let the
 // worker know which instances types to exclude.
 //
@@ -85,11 +85,11 @@ func (v *CreateWorkerInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.HostProperties.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTags(s, schemas.CreateWorkerRequest_tags, v.Tags)
+	if v.Tags != nil {
+		serializeTags(s, schemas.CreateWorkerRequest_tags, v.Tags)
+	}
 }
 
-// Mixin that adds an optional ARN field to response structures. Apply to
-// SummaryMixins (flows into Get, Summary, and BatchGet) and Create outputs.
 type CreateWorkerOutput struct {
 
 	// The worker ID.

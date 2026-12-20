@@ -10,15 +10,23 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// If you provide a value for PerformedBy.UserArn you must also have [connect:DescribeUser] permission
-// on the User ARN resource that you provide
+// If you provide a value for PerformedBy.UserArn , you must also have the [connect:DescribeUser]
+// permission on the user ARN that you provide.
 //
 // Updates the values of fields on a case. Fields to be updated are received as an
-// array of id/value pairs identical to the CreateCase input .
+// array of id/value pairs identical to the CreateCase input.
+//
+// You can also update the title, status, and customer profile of the case through
+// the top-level title , status , and customerId parameters. Don't set the same
+// value both at the top level and in fields .
+//
+// If the case is the secondary case of a merge that is running, the request fails
+// with a ConflictException . For more information, see [StartMergeCases].
 //
 // If the action is successful, the service sends back an HTTP 200 response with
 // an empty HTTP body.
 //
+// [StartMergeCases]: https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_StartMergeCases.html
 // [connect:DescribeUser]: https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeUser.html
 func (c *Client) UpdateCase(ctx context.Context, params *UpdateCaseInput, optFns ...func(*Options)) (*UpdateCaseOutput, error) {
 	if params == nil {
@@ -47,14 +55,29 @@ type UpdateCaseInput struct {
 	// This member is required.
 	DomainId *string
 
+	// The ARN of the customer profile to associate with the case. You can set it here
+	// or as the customer_id field in fields , but not both.
+	CustomerId *string
+
 	// An array of objects with fieldId (matching ListFields/DescribeField) and value
-	// union data, structured identical to CreateCase .
-	//
-	// This member is required.
+	// union data, structured identical to CreateCase . You can omit this list when you
+	// update only the top-level title , status , or customerId parameters.
 	Fields []types.FieldValue
+
+	// Specifies how to read caseId . To identify the case by its reference ID, set
+	// this to NAME . The default is ID .
+	IdentifierType types.IdentifierType
 
 	// Represents the entity that performed the action.
 	PerformedBy types.UserUnion
+
+	// The new status of the case. You can set the status here or as the status field
+	// in fields , but not both.
+	Status *string
+
+	// The new title of the case. You can set the title here or as the title field in
+	// fields , but not both.
+	Title *string
 
 	noSmithyDocumentSerde
 }
@@ -69,11 +92,27 @@ func (v *UpdateCaseInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CaseId != nil {
 		s.WriteString(schemas.UpdateCaseRequest_caseId, *v.CaseId)
 	}
+	if v.CustomerId != nil {
+		s.WriteString(schemas.UpdateCaseRequest_customerId, *v.CustomerId)
+	}
 	if v.DomainId != nil {
 		s.WriteString(schemas.UpdateCaseRequest_domainId, *v.DomainId)
 	}
-	serializeFieldValueList(s, schemas.UpdateCaseRequest_fields, v.Fields)
-	serializeUserUnion(s, schemas.UpdateCaseRequest_performedBy, v.PerformedBy)
+	if v.Fields != nil {
+		serializeFieldValueList(s, schemas.UpdateCaseRequest_fields, v.Fields)
+	}
+	if v.IdentifierType != "" {
+		s.WriteString(schemas.UpdateCaseRequest_identifierType, string(v.IdentifierType))
+	}
+	if v.PerformedBy != nil {
+		serializeUserUnion(s, schemas.UpdateCaseRequest_performedBy, v.PerformedBy)
+	}
+	if v.Status != nil {
+		s.WriteString(schemas.UpdateCaseRequest_status, *v.Status)
+	}
+	if v.Title != nil {
+		s.WriteString(schemas.UpdateCaseRequest_title, *v.Title)
+	}
 }
 func (v *UpdateCaseInput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.UpdateCaseRequest, func(s *smithy.Schema) error {
@@ -81,13 +120,29 @@ func (v *UpdateCaseInput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.UpdateCaseRequest_caseId:
 			v.CaseId = new(string)
 			return d.ReadString(schemas.UpdateCaseRequest_caseId, v.CaseId)
+		case schemas.UpdateCaseRequest_customerId:
+			v.CustomerId = new(string)
+			return d.ReadString(schemas.UpdateCaseRequest_customerId, v.CustomerId)
 		case schemas.UpdateCaseRequest_domainId:
 			v.DomainId = new(string)
 			return d.ReadString(schemas.UpdateCaseRequest_domainId, v.DomainId)
 		case schemas.UpdateCaseRequest_fields:
 			return deserializeFieldValueList(d, schemas.UpdateCaseRequest_fields, &v.Fields)
+		case schemas.UpdateCaseRequest_identifierType:
+			var ev string
+			if err := d.ReadString(schemas.UpdateCaseRequest_identifierType, &ev); err != nil {
+				return err
+			}
+			v.IdentifierType = types.IdentifierType(ev)
+			return nil
 		case schemas.UpdateCaseRequest_performedBy:
 			return deserializeUserUnion(d, schemas.UpdateCaseRequest_performedBy, &v.PerformedBy)
+		case schemas.UpdateCaseRequest_status:
+			v.Status = new(string)
+			return d.ReadString(schemas.UpdateCaseRequest_status, v.Status)
+		case schemas.UpdateCaseRequest_title:
+			v.Title = new(string)
+			return d.ReadString(schemas.UpdateCaseRequest_title, v.Title)
 		}
 		return nil
 	})

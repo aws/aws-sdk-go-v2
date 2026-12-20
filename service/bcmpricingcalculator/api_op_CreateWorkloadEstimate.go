@@ -38,7 +38,9 @@ type CreateWorkloadEstimateInput struct {
 	//  A unique, case-sensitive identifier to ensure idempotency of the request.
 	ClientToken *string
 
-	//  The type of pricing rates to use for the estimate.
+	//  The type of pricing rates for the estimate. You can only use a rate type that
+	// your Pricing Calculator rate preferences allow. If you use billing transfer as a
+	// bill source account, you can only use BEFORE_DISCOUNTS.
 	RateType types.WorkloadEstimateRateType
 
 	//  The tags to apply to the workload estimate.
@@ -63,7 +65,9 @@ func (v *CreateWorkloadEstimateInput) SerializeMembers(s smithy.ShapeSerializer)
 	if v.RateType != "" {
 		s.WriteString(schemas.CreateWorkloadEstimateRequest_rateType, string(v.RateType))
 	}
-	serializeTags(s, schemas.CreateWorkloadEstimateRequest_tags, v.Tags)
+	if v.Tags != nil {
+		serializeTags(s, schemas.CreateWorkloadEstimateRequest_tags, v.Tags)
+	}
 }
 
 // Mixin for common fields returned by CRUD APIs

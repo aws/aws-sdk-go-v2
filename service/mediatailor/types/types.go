@@ -155,7 +155,9 @@ func (v *AdBreak) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AdBreak) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAdBreakMetadataList(s, schemas.AdBreak_AdBreakMetadata, v.AdBreakMetadata)
+	if v.AdBreakMetadata != nil {
+		serializeAdBreakMetadataList(s, schemas.AdBreak_AdBreakMetadata, v.AdBreakMetadata)
+	}
 	if v.MessageType != "" {
 		s.WriteString(schemas.AdBreak_MessageType, string(v.MessageType))
 	}
@@ -396,8 +398,12 @@ func (v *AdsInteractionLog) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AdsInteractionLog) SerializeMembers(s smithy.ShapeSerializer) {
-	serialize__adsInteractionExcludeEventTypesList(s, schemas.AdsInteractionLog_ExcludeEventTypes, v.ExcludeEventTypes)
-	serialize__adsInteractionPublishOptInEventTypesList(s, schemas.AdsInteractionLog_PublishOptInEventTypes, v.PublishOptInEventTypes)
+	if v.ExcludeEventTypes != nil {
+		serialize__adsInteractionExcludeEventTypesList(s, schemas.AdsInteractionLog_ExcludeEventTypes, v.ExcludeEventTypes)
+	}
+	if v.PublishOptInEventTypes != nil {
+		serialize__adsInteractionPublishOptInEventTypesList(s, schemas.AdsInteractionLog_PublishOptInEventTypes, v.PublishOptInEventTypes)
+	}
 }
 func (v *AdsInteractionLog) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AdsInteractionLog, func(s *smithy.Schema) error {
@@ -585,7 +591,9 @@ func (v *Alert) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LastModifiedTime != nil {
 		s.WriteTime(schemas.Alert_LastModifiedTime, *v.LastModifiedTime)
 	}
-	serialize__listOf__string(s, schemas.Alert_RelatedResourceArns, v.RelatedResourceArns)
+	if v.RelatedResourceArns != nil {
+		serialize__listOf__string(s, schemas.Alert_RelatedResourceArns, v.RelatedResourceArns)
+	}
 	if v.ResourceArn != nil {
 		s.WriteString(schemas.Alert_ResourceArn, *v.ResourceArn)
 	}
@@ -639,6 +647,10 @@ type AlternateMedia struct {
 	// milliseconds.
 	ScheduledStartTimeMillis *int64
 
+	// The SCTE-35 marker configuration for this alternate media item. Configured
+	// independently of the parent program's markers.
+	Scte35Markers *Scte35Markers
+
 	// The name of the source location for alternateMedia.
 	SourceLocationName *string
 
@@ -655,7 +667,9 @@ func (v *AlternateMedia) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AlternateMedia) SerializeMembers(s smithy.ShapeSerializer) {
-	serialize__listOfAdBreak(s, schemas.AlternateMedia_AdBreaks, v.AdBreaks)
+	if v.AdBreaks != nil {
+		serialize__listOfAdBreak(s, schemas.AlternateMedia_AdBreaks, v.AdBreaks)
+	}
 	if v.ClipRange != nil {
 		s.WriteStruct(schemas.AlternateMedia_ClipRange)
 		v.ClipRange.SerializeMembers(s)
@@ -669,6 +683,11 @@ func (v *AlternateMedia) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.ScheduledStartTimeMillis != nil {
 		s.WriteInt64(schemas.AlternateMedia_ScheduledStartTimeMillis, *v.ScheduledStartTimeMillis)
+	}
+	if v.Scte35Markers != nil {
+		s.WriteStruct(schemas.AlternateMedia_Scte35Markers)
+		v.Scte35Markers.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.SourceLocationName != nil {
 		s.WriteString(schemas.AlternateMedia_SourceLocationName, *v.SourceLocationName)
@@ -694,6 +713,9 @@ func (v *AlternateMedia) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.AlternateMedia_ScheduledStartTimeMillis:
 			v.ScheduledStartTimeMillis = new(int64)
 			return d.ReadInt64(schemas.AlternateMedia_ScheduledStartTimeMillis, v.ScheduledStartTimeMillis)
+		case schemas.AlternateMedia_Scte35Markers:
+			v.Scte35Markers = &Scte35Markers{}
+			return v.Scte35Markers.Deserialize(d)
 		case schemas.AlternateMedia_SourceLocationName:
 			v.SourceLocationName = new(string)
 			return d.ReadString(schemas.AlternateMedia_SourceLocationName, v.SourceLocationName)
@@ -724,7 +746,9 @@ func (v *AudienceMedia) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AudienceMedia) SerializeMembers(s smithy.ShapeSerializer) {
-	serialize__listOfAlternateMedia(s, schemas.AudienceMedia_AlternateMedia, v.AlternateMedia)
+	if v.AlternateMedia != nil {
+		serialize__listOfAlternateMedia(s, schemas.AudienceMedia_AlternateMedia, v.AlternateMedia)
+	}
 	if v.Audience != nil {
 		s.WriteString(schemas.AudienceMedia_Audience, *v.Audience)
 	}
@@ -945,6 +969,12 @@ type AwsServiceRequestConfiguration struct {
 	// maximum size after evaluation is 64 KB.
 	Body *string
 
+	// The optional response-caching configuration for the function. When present,
+	// MediaTailor caches the responses that the function receives from the AWS
+	// service, within the time-to-live (TTL) bounds that you specify. Omit this
+	// configuration to disable response caching.
+	Cache *HttpRequestCacheConfiguration
+
 	// A map of HTTP header names to expression values. MediaTailor evaluates each
 	// header value expression at runtime and includes the result in the outbound
 	// request to the AWS service. Use this to pass any headers required by the target
@@ -972,11 +1002,20 @@ func (v *AwsServiceRequestConfiguration) SerializeMembers(s smithy.ShapeSerializ
 	if v.Body != nil {
 		s.WriteString(schemas.AwsServiceRequestConfiguration_Body, *v.Body)
 	}
-	serialize__mapOf__string(s, schemas.AwsServiceRequestConfiguration_Headers, v.Headers)
+	if v.Cache != nil {
+		s.WriteStruct(schemas.AwsServiceRequestConfiguration_Cache)
+		v.Cache.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Headers != nil {
+		serialize__mapOf__string(s, schemas.AwsServiceRequestConfiguration_Headers, v.Headers)
+	}
 	if v.MethodType != "" {
 		s.WriteString(schemas.AwsServiceRequestConfiguration_MethodType, string(v.MethodType))
 	}
-	serialize__mapOf__string(s, schemas.AwsServiceRequestConfiguration_Output, v.Output)
+	if v.Output != nil {
+		serialize__mapOf__string(s, schemas.AwsServiceRequestConfiguration_Output, v.Output)
+	}
 	if v.RequestTimeoutMilliseconds != nil {
 		s.WriteInt32(schemas.AwsServiceRequestConfiguration_RequestTimeoutMilliseconds, *v.RequestTimeoutMilliseconds)
 	}
@@ -999,6 +1038,9 @@ func (v *AwsServiceRequestConfiguration) Deserialize(d smithy.ShapeDeserializer)
 		case schemas.AwsServiceRequestConfiguration_Body:
 			v.Body = new(string)
 			return d.ReadString(schemas.AwsServiceRequestConfiguration_Body, v.Body)
+		case schemas.AwsServiceRequestConfiguration_Cache:
+			v.Cache = &HttpRequestCacheConfiguration{}
+			return v.Cache.Deserialize(d)
 		case schemas.AwsServiceRequestConfiguration_Headers:
 			return deserialize__mapOf__string(d, schemas.AwsServiceRequestConfiguration_Headers, &v.Headers)
 		case schemas.AwsServiceRequestConfiguration_MethodType:
@@ -1029,6 +1071,42 @@ func (v *AwsServiceRequestConfiguration) Deserialize(d smithy.ShapeDeserializer)
 		case schemas.AwsServiceRequestConfiguration_Url:
 			v.Url = new(string)
 			return d.ReadString(schemas.AwsServiceRequestConfiguration_Url, v.Url)
+		}
+		return nil
+	})
+}
+
+// The beaconing configuration for a playback configuration. Beaconing controls
+// whether MediaTailor includes its own beacons in the ad tracking response, in
+// addition to the ad server beacons.
+type BeaconingConfiguration struct {
+
+	// The beaconing settings for client-side reporting sessions. If you omit this
+	// object, MediaTailor uses INSIGHTS reporting mode.
+	ClientSide *ClientSideBeaconingConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (v *BeaconingConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BeaconingConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BeaconingConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientSide != nil {
+		s.WriteStruct(schemas.BeaconingConfiguration_ClientSide)
+		v.ClientSide.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *BeaconingConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BeaconingConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BeaconingConfiguration_ClientSide:
+			v.ClientSide = &ClientSideBeaconingConfiguration{}
+			return v.ClientSide.Deserialize(d)
 		}
 		return nil
 	})
@@ -1209,7 +1287,9 @@ func (v *Channel) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Arn != nil {
 		s.WriteString(schemas.Channel_Arn, *v.Arn)
 	}
-	serializeAudiences(s, schemas.Channel_Audiences, v.Audiences)
+	if v.Audiences != nil {
+		serializeAudiences(s, schemas.Channel_Audiences, v.Audiences)
+	}
 	if v.ChannelName != nil {
 		s.WriteString(schemas.Channel_ChannelName, *v.ChannelName)
 	}
@@ -1232,11 +1312,15 @@ func (v *Channel) SerializeMembers(s smithy.ShapeSerializer) {
 		v.LogConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeResponseOutputs(s, schemas.Channel_Outputs, v.Outputs)
+	if v.Outputs != nil {
+		serializeResponseOutputs(s, schemas.Channel_Outputs, v.Outputs)
+	}
 	if v.PlaybackMode != nil {
 		s.WriteString(schemas.Channel_PlaybackMode, *v.PlaybackMode)
 	}
-	serialize__mapOf__string(s, schemas.Channel_Tags, v.Tags)
+	if v.Tags != nil {
+		serialize__mapOf__string(s, schemas.Channel_Tags, v.Tags)
+	}
 	if v.Tier != nil {
 		s.WriteString(schemas.Channel_Tier, *v.Tier)
 	}
@@ -1277,6 +1361,69 @@ func (v *Channel) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Channel_Tier:
 			v.Tier = new(string)
 			return d.ReadString(schemas.Channel_Tier, v.Tier)
+		}
+		return nil
+	})
+}
+
+// The beaconing settings that apply to client-side reporting sessions: whether
+// MediaTailor includes its beacons in the ad tracking response, and which player
+// operation events it reports on.
+type ClientSideBeaconingConfiguration struct {
+
+	// Specifies whether MediaTailor includes its beacons in the ad tracking response.
+	// Valid values, which are case-sensitive:
+	//
+	//   - INSIGHTS – MediaTailor includes its beacons in the ad tracking response.
+	//
+	//   - DISABLED – MediaTailor doesn't include its beacons in the ad tracking
+	//   response.
+	//
+	// If you send a ClientSide object, this setting is required. If you omit
+	// BeaconingConfiguration or ClientSide entirely, MediaTailor uses INSIGHTS .
+	//
+	// PutPlaybackConfiguration replaces the whole playback configuration. To keep
+	// beaconing off, include DISABLED in every subsequent write.
+	//
+	// This member is required.
+	ReportingMode ClientSideBeaconingMode
+
+	// The player operation events to report on, in addition to the ad progress events
+	// that MediaTailor always reports on. The default is an empty list. This parameter
+	// is valid only when ReportingMode is INSIGHTS . MediaTailor rejects the request
+	// if you specify a value while ReportingMode is DISABLED , or if you specify
+	// duplicate values.
+	AdditionalEventTypes []BeaconEventType
+
+	noSmithyDocumentSerde
+}
+
+func (v *ClientSideBeaconingConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ClientSideBeaconingConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ClientSideBeaconingConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AdditionalEventTypes != nil {
+		serializeBeaconEventTypeList(s, schemas.ClientSideBeaconingConfiguration_AdditionalEventTypes, v.AdditionalEventTypes)
+	}
+	if v.ReportingMode != "" {
+		s.WriteString(schemas.ClientSideBeaconingConfiguration_ReportingMode, string(v.ReportingMode))
+	}
+}
+func (v *ClientSideBeaconingConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ClientSideBeaconingConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ClientSideBeaconingConfiguration_AdditionalEventTypes:
+			return deserializeBeaconEventTypeList(d, schemas.ClientSideBeaconingConfiguration_AdditionalEventTypes, &v.AdditionalEventTypes)
+		case schemas.ClientSideBeaconingConfiguration_ReportingMode:
+			var ev string
+			if err := d.ReadString(schemas.ClientSideBeaconingConfiguration_ReportingMode, &ev); err != nil {
+				return err
+			}
+			v.ReportingMode = ClientSideBeaconingMode(ev)
+			return nil
 		}
 		return nil
 	})
@@ -1379,11 +1526,15 @@ func (v *ConcurrentExecutorConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ConcurrentExecutorConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serialize__listOfFunctionsRef(s, schemas.ConcurrentExecutorConfiguration_FunctionList, v.FunctionList)
+	if v.FunctionList != nil {
+		serialize__listOfFunctionsRef(s, schemas.ConcurrentExecutorConfiguration_FunctionList, v.FunctionList)
+	}
 	if v.MaxConcurrency != nil {
 		s.WriteInt32(schemas.ConcurrentExecutorConfiguration_MaxConcurrency, *v.MaxConcurrency)
 	}
-	serialize__mapOf__string(s, schemas.ConcurrentExecutorConfiguration_Output, v.Output)
+	if v.Output != nil {
+		serialize__mapOf__string(s, schemas.ConcurrentExecutorConfiguration_Output, v.Output)
+	}
 	if v.Runtime != "" {
 		s.WriteString(schemas.ConcurrentExecutorConfiguration_Runtime, string(v.Runtime))
 	}
@@ -1448,7 +1599,9 @@ func (v *CustomOutputConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CustomOutputConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serialize__mapOf__string(s, schemas.CustomOutputConfiguration_Output, v.Output)
+	if v.Output != nil {
+		serialize__mapOf__string(s, schemas.CustomOutputConfiguration_Output, v.Output)
+	}
 	if v.Runtime != "" {
 		s.WriteString(schemas.CustomOutputConfiguration_Runtime, string(v.Runtime))
 	}
@@ -1731,6 +1884,9 @@ type Function struct {
 	// A description of the function.
 	Description *string
 
+	// The configuration for an HLS_TAG_PROCESSOR function.
+	HlsTagProcessorConfiguration *HlsTagProcessorConfiguration
+
 	// The configuration for an HTTP_REQUEST function.
 	HttpRequestConfiguration *HttpRequestConfiguration
 
@@ -1784,6 +1940,11 @@ func (v *Function) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FunctionType != "" {
 		s.WriteString(schemas.Function_FunctionType, string(v.FunctionType))
 	}
+	if v.HlsTagProcessorConfiguration != nil {
+		s.WriteStruct(schemas.Function_HlsTagProcessorConfiguration)
+		v.HlsTagProcessorConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.HttpRequestConfiguration != nil {
 		s.WriteStruct(schemas.Function_HttpRequestConfiguration)
 		v.HttpRequestConfiguration.SerializeMembers(s)
@@ -1794,7 +1955,9 @@ func (v *Function) SerializeMembers(s smithy.ShapeSerializer) {
 		v.SequentialExecutorConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serialize__mapOf__string(s, schemas.Function_Tags, v.Tags)
+	if v.Tags != nil {
+		serialize__mapOf__string(s, schemas.Function_Tags, v.Tags)
+	}
 	if v.VastRequestConfiguration != nil {
 		s.WriteStruct(schemas.Function_VastRequestConfiguration)
 		v.VastRequestConfiguration.SerializeMembers(s)
@@ -1829,6 +1992,9 @@ func (v *Function) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.FunctionType = FunctionType(ev)
 			return nil
+		case schemas.Function_HlsTagProcessorConfiguration:
+			v.HlsTagProcessorConfiguration = &HlsTagProcessorConfiguration{}
+			return v.HlsTagProcessorConfiguration.Deserialize(d)
 		case schemas.Function_HttpRequestConfiguration:
 			v.HttpRequestConfiguration = &HttpRequestConfiguration{}
 			return v.HttpRequestConfiguration.Deserialize(d)
@@ -1963,7 +2129,9 @@ func (v *HlsPlaylistSettings) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *HlsPlaylistSettings) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeadMarkupTypes(s, schemas.HlsPlaylistSettings_AdMarkupType, v.AdMarkupType)
+	if v.AdMarkupType != nil {
+		serializeadMarkupTypes(s, schemas.HlsPlaylistSettings_AdMarkupType, v.AdMarkupType)
+	}
 	if v.ManifestWindowSeconds != nil {
 		s.WriteInt32(schemas.HlsPlaylistSettings_ManifestWindowSeconds, *v.ManifestWindowSeconds)
 	}
@@ -1976,6 +2144,86 @@ func (v *HlsPlaylistSettings) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.HlsPlaylistSettings_ManifestWindowSeconds:
 			v.ManifestWindowSeconds = new(int32)
 			return d.ReadInt32(schemas.HlsPlaylistSettings_ManifestWindowSeconds, v.ManifestWindowSeconds)
+		}
+		return nil
+	})
+}
+
+// The configuration for an HLS_TAG_PROCESSOR function. Specifies the HLS tags
+// that trigger evaluation, an optional run condition, and output expressions. Each
+// evaluation must update, remove, or pass through the matching tag and can also
+// write player session parameters or temporary values. For more information, see [HLS_TAG_PROCESSOR]
+// in the MediaTailor User Guide.
+//
+// [HLS_TAG_PROCESSOR]: https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions-types-hls-tag-processor.html
+type HlsTagProcessorConfiguration struct {
+
+	// The expression language used to evaluate expressions in the function
+	// configuration. The only supported value is JSONATA .
+	//
+	// This member is required.
+	Runtime RuntimeType
+
+	// A list of HLS tag names that trigger function evaluation. Specify
+	// ["EXT-X-DATERANGE"] .
+	//
+	// This member is required.
+	TagFilter []HlsTagName
+
+	// A map of output bindings that MediaTailor evaluates for each HLS tag that
+	// matches TagFilter and, when specified, passes RunCondition . The required tag
+	// binding must return exactly one tag action: $updateTag , $removeTag , or
+	// $passthroughTag . Optional player_params.<name> bindings write strings,
+	// numbers, or booleans that persist for the player session. Optional temp.<name>
+	// bindings hold any JSON value for the current invocation and are not persisted.
+	// For more information about expression syntax, see [JSONata expression reference]in the MediaTailor User Guide.
+	//
+	// [JSONata expression reference]: https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions-jsonata.html
+	Output map[string]string
+
+	// JSONata expression that must evaluate to true for the processor to run.
+	RunCondition *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *HlsTagProcessorConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HlsTagProcessorConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HlsTagProcessorConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Output != nil {
+		serialize__mapOf__string(s, schemas.HlsTagProcessorConfiguration_Output, v.Output)
+	}
+	if v.RunCondition != nil {
+		s.WriteString(schemas.HlsTagProcessorConfiguration_RunCondition, *v.RunCondition)
+	}
+	if v.Runtime != "" {
+		s.WriteString(schemas.HlsTagProcessorConfiguration_Runtime, string(v.Runtime))
+	}
+	if v.TagFilter != nil {
+		serializeTagFilterList(s, schemas.HlsTagProcessorConfiguration_TagFilter, v.TagFilter)
+	}
+}
+func (v *HlsTagProcessorConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HlsTagProcessorConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HlsTagProcessorConfiguration_Output:
+			return deserialize__mapOf__string(d, schemas.HlsTagProcessorConfiguration_Output, &v.Output)
+		case schemas.HlsTagProcessorConfiguration_RunCondition:
+			v.RunCondition = new(string)
+			return d.ReadString(schemas.HlsTagProcessorConfiguration_RunCondition, v.RunCondition)
+		case schemas.HlsTagProcessorConfiguration_Runtime:
+			var ev string
+			if err := d.ReadString(schemas.HlsTagProcessorConfiguration_Runtime, &ev); err != nil {
+				return err
+			}
+			v.Runtime = RuntimeType(ev)
+			return nil
+		case schemas.HlsTagProcessorConfiguration_TagFilter:
+			return deserializeTagFilterList(d, schemas.HlsTagProcessorConfiguration_TagFilter, &v.TagFilter)
 		}
 		return nil
 	})
@@ -2114,7 +2362,9 @@ func (v *HttpRequest) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CompressRequest != "" {
 		s.WriteString(schemas.HttpRequest_CompressRequest, string(v.CompressRequest))
 	}
-	serializeStringMap(s, schemas.HttpRequest_Headers, v.Headers)
+	if v.Headers != nil {
+		serializeStringMap(s, schemas.HttpRequest_Headers, v.Headers)
+	}
 	if v.Method != "" {
 		s.WriteString(schemas.HttpRequest_Method, string(v.Method))
 	}
@@ -2141,6 +2391,75 @@ func (v *HttpRequest) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.Method = Method(ev)
 			return nil
+		}
+		return nil
+	})
+}
+
+// The optional response-caching configuration shared by the HTTP-based function
+// types ( HTTP_REQUEST , AWS_SERVICE_REQUEST , and VAST_REQUEST ). When you
+// provide this configuration, MediaTailor caches the function's responses that
+// have one of the following HTTP status codes: 200 , 203 , 204 , 404 , 405 , 410 ,
+// 414 , and 501 . For a cacheable response, MediaTailor caches it for the number
+// of seconds given by the response's Cache-Control max-age directive, limited to
+// the range between TtlMinimumSeconds and TtlMaximumSeconds . If the response has
+// no Cache-Control max-age directive, MediaTailor caches it for TtlMinimumSeconds
+// seconds. Cached HTTP responses are scoped per playback configuration, not per
+// function.
+type HttpRequestCacheConfiguration struct {
+
+	// The upper bound, in seconds, on how long MediaTailor caches a response. This
+	// value must be greater than or equal to TtlMinimumSeconds .
+	//
+	// This member is required.
+	TtlMaximumSeconds *int32
+
+	// The lower bound, in seconds, on how long MediaTailor caches a response.
+	// MediaTailor also uses this value as the cache duration when a response has no
+	// Cache-Control max-age directive.
+	//
+	// This member is required.
+	TtlMinimumSeconds *int32
+
+	// A JSONata expression that MediaTailor evaluates to a custom cache key. By
+	// default, the cache key is a hash of the HTTP URL, the request body, and the HTTP
+	// method; request headers are not included. You can specify a custom cache key
+	// expression to vary caching by request headers and more. The evaluated key must
+	// be smaller than 1 KB; otherwise the HTTP function will fail.
+	Key *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *HttpRequestCacheConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HttpRequestCacheConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HttpRequestCacheConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.HttpRequestCacheConfiguration_Key, *v.Key)
+	}
+	if v.TtlMaximumSeconds != nil {
+		s.WriteInt32(schemas.HttpRequestCacheConfiguration_TtlMaximumSeconds, *v.TtlMaximumSeconds)
+	}
+	if v.TtlMinimumSeconds != nil {
+		s.WriteInt32(schemas.HttpRequestCacheConfiguration_TtlMinimumSeconds, *v.TtlMinimumSeconds)
+	}
+}
+func (v *HttpRequestCacheConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HttpRequestCacheConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HttpRequestCacheConfiguration_Key:
+			v.Key = new(string)
+			return d.ReadString(schemas.HttpRequestCacheConfiguration_Key, v.Key)
+		case schemas.HttpRequestCacheConfiguration_TtlMaximumSeconds:
+			v.TtlMaximumSeconds = new(int32)
+			return d.ReadInt32(schemas.HttpRequestCacheConfiguration_TtlMaximumSeconds, v.TtlMaximumSeconds)
+		case schemas.HttpRequestCacheConfiguration_TtlMinimumSeconds:
+			v.TtlMinimumSeconds = new(int32)
+			return d.ReadInt32(schemas.HttpRequestCacheConfiguration_TtlMinimumSeconds, v.TtlMinimumSeconds)
 		}
 		return nil
 	})
@@ -2182,6 +2501,12 @@ type HttpRequestConfiguration struct {
 	// maximum size after evaluation is 64 KB.
 	Body *string
 
+	// The optional response-caching configuration for the function. When present,
+	// MediaTailor caches the responses that the function receives from the HTTP
+	// endpoint, within the time-to-live (TTL) bounds that you specify. Omit this
+	// configuration to disable response caching.
+	Cache *HttpRequestCacheConfiguration
+
 	// A map of HTTP header names to expression values. MediaTailor evaluates each
 	// header value expression at runtime and includes the result in the outbound HTTP
 	// request. Maximum 50 headers.
@@ -2209,11 +2534,20 @@ func (v *HttpRequestConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Body != nil {
 		s.WriteString(schemas.HttpRequestConfiguration_Body, *v.Body)
 	}
-	serialize__mapOf__string(s, schemas.HttpRequestConfiguration_Headers, v.Headers)
+	if v.Cache != nil {
+		s.WriteStruct(schemas.HttpRequestConfiguration_Cache)
+		v.Cache.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Headers != nil {
+		serialize__mapOf__string(s, schemas.HttpRequestConfiguration_Headers, v.Headers)
+	}
 	if v.MethodType != "" {
 		s.WriteString(schemas.HttpRequestConfiguration_MethodType, string(v.MethodType))
 	}
-	serialize__mapOf__string(s, schemas.HttpRequestConfiguration_Output, v.Output)
+	if v.Output != nil {
+		serialize__mapOf__string(s, schemas.HttpRequestConfiguration_Output, v.Output)
+	}
 	if v.RequestTimeoutMilliseconds != nil {
 		s.WriteInt32(schemas.HttpRequestConfiguration_RequestTimeoutMilliseconds, *v.RequestTimeoutMilliseconds)
 	}
@@ -2230,6 +2564,9 @@ func (v *HttpRequestConfiguration) Deserialize(d smithy.ShapeDeserializer) error
 		case schemas.HttpRequestConfiguration_Body:
 			v.Body = new(string)
 			return d.ReadString(schemas.HttpRequestConfiguration_Body, v.Body)
+		case schemas.HttpRequestConfiguration_Cache:
+			v.Cache = &HttpRequestCacheConfiguration{}
+			return v.Cache.Deserialize(d)
 		case schemas.HttpRequestConfiguration_Headers:
 			return deserialize__mapOf__string(d, schemas.HttpRequestConfiguration_Headers, &v.Headers)
 		case schemas.HttpRequestConfiguration_MethodType:
@@ -2419,7 +2756,9 @@ func (v *LiveSource) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreationTime != nil {
 		s.WriteTime(schemas.LiveSource_CreationTime, *v.CreationTime)
 	}
-	serializeHttpPackageConfigurations(s, schemas.LiveSource_HttpPackageConfigurations, v.HttpPackageConfigurations)
+	if v.HttpPackageConfigurations != nil {
+		serializeHttpPackageConfigurations(s, schemas.LiveSource_HttpPackageConfigurations, v.HttpPackageConfigurations)
+	}
 	if v.LastModifiedTime != nil {
 		s.WriteTime(schemas.LiveSource_LastModifiedTime, *v.LastModifiedTime)
 	}
@@ -2429,7 +2768,9 @@ func (v *LiveSource) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SourceLocationName != nil {
 		s.WriteString(schemas.LiveSource_SourceLocationName, *v.SourceLocationName)
 	}
-	serialize__mapOf__string(s, schemas.LiveSource_Tags, v.Tags)
+	if v.Tags != nil {
+		serialize__mapOf__string(s, schemas.LiveSource_Tags, v.Tags)
+	}
 }
 func (v *LiveSource) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.LiveSource, func(s *smithy.Schema) error {
@@ -2509,7 +2850,9 @@ func (v *LogConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 		v.AdsInteractionLog.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serialize__listOfLoggingStrategies(s, schemas.LogConfiguration_EnabledLoggingStrategies, v.EnabledLoggingStrategies)
+	if v.EnabledLoggingStrategies != nil {
+		serialize__listOfLoggingStrategies(s, schemas.LogConfiguration_EnabledLoggingStrategies, v.EnabledLoggingStrategies)
+	}
 	if v.ManifestServiceInteractionLog != nil {
 		s.WriteStruct(schemas.LogConfiguration_ManifestServiceInteractionLog)
 		v.ManifestServiceInteractionLog.SerializeMembers(s)
@@ -2551,7 +2894,9 @@ func (v *LogConfigurationForChannel) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *LogConfigurationForChannel) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeLogTypes(s, schemas.LogConfigurationForChannel_LogTypes, v.LogTypes)
+	if v.LogTypes != nil {
+		serializeLogTypes(s, schemas.LogConfigurationForChannel_LogTypes, v.LogTypes)
+	}
 }
 func (v *LogConfigurationForChannel) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.LogConfigurationForChannel, func(s *smithy.Schema) error {
@@ -2631,8 +2976,12 @@ func (v *ManifestServiceInteractionLog) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ManifestServiceInteractionLog) SerializeMembers(s smithy.ShapeSerializer) {
-	serialize__manifestServiceExcludeEventTypesList(s, schemas.ManifestServiceInteractionLog_ExcludeEventTypes, v.ExcludeEventTypes)
-	serialize__manifestServicePublishOptInEventTypesList(s, schemas.ManifestServiceInteractionLog_PublishOptInEventTypes, v.PublishOptInEventTypes)
+	if v.ExcludeEventTypes != nil {
+		serialize__manifestServiceExcludeEventTypesList(s, schemas.ManifestServiceInteractionLog_ExcludeEventTypes, v.ExcludeEventTypes)
+	}
+	if v.PublishOptInEventTypes != nil {
+		serialize__manifestServicePublishOptInEventTypesList(s, schemas.ManifestServiceInteractionLog_PublishOptInEventTypes, v.PublishOptInEventTypes)
+	}
 }
 func (v *ManifestServiceInteractionLog) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ManifestServiceInteractionLog, func(s *smithy.Schema) error {
@@ -2685,6 +3034,10 @@ type PlaybackConfiguration struct {
 	// [Ad Suppression]: https://docs.aws.amazon.com/mediatailor/latest/ug/ad-behavior.html
 	AvailSuppression *AvailSuppression
 
+	// The beaconing configuration for this playback configuration, which controls
+	// whether MediaTailor includes beacons of its own in the ad tracking response.
+	BeaconingConfiguration *BeaconingConfiguration
+
 	// The configuration for bumpers. Bumpers are short audio or video clips that play
 	// at the start or before the end of an ad break. To learn more about bumpers, see [Bumpers]
 	// .
@@ -2715,9 +3068,10 @@ type PlaybackConfiguration struct {
 
 	// A map of lifecycle hook event names to function identifiers. The function
 	// mapping specifies which function MediaTailor executes at each lifecycle hook
-	// during ad insertion. Valid keys are PRE_SESSION_INITIALIZATION , PRE_ADS_REQUEST
-	// , POST_ADS_RESPONSE , and PRE_MANIFEST_INSERTION . For more information, see [Functions lifecycle hooks]
-	// in the MediaTailor User Guide.
+	// during ad insertion. Valid keys are PRE_SESSION_INITIALIZATION ,
+	// POST_ORIGIN_RESPONSE , PRE_ADS_REQUEST , POST_ADS_RESPONSE , and
+	// PRE_MANIFEST_INSERTION . For more information, see [Functions lifecycle hooks] in the MediaTailor User
+	// Guide.
 	//
 	// [Functions lifecycle hooks]: https://docs.aws.amazon.com/mediatailor/latest/ug/monetization-functions-hooks.html
 	FunctionMapping map[string]string
@@ -2835,6 +3189,11 @@ func (v *PlaybackConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 		v.AvailSuppression.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.BeaconingConfiguration != nil {
+		s.WriteStruct(schemas.PlaybackConfiguration_BeaconingConfiguration)
+		v.BeaconingConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.Bumper != nil {
 		s.WriteStruct(schemas.PlaybackConfiguration_Bumper)
 		v.Bumper.SerializeMembers(s)
@@ -2845,7 +3204,9 @@ func (v *PlaybackConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 		v.CdnConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeConfigurationAliasesResponse(s, schemas.PlaybackConfiguration_ConfigurationAliases, v.ConfigurationAliases)
+	if v.ConfigurationAliases != nil {
+		serializeConfigurationAliasesResponse(s, schemas.PlaybackConfiguration_ConfigurationAliases, v.ConfigurationAliases)
+	}
 	if v.DashConfiguration != nil {
 		s.WriteStruct(schemas.PlaybackConfiguration_DashConfiguration)
 		v.DashConfiguration.SerializeMembers(s)
@@ -2857,7 +3218,9 @@ func (v *PlaybackConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DualStackSessionInitializationEndpointPrefix != nil {
 		s.WriteString(schemas.PlaybackConfiguration_DualStackSessionInitializationEndpointPrefix, *v.DualStackSessionInitializationEndpointPrefix)
 	}
-	serializeFunctionMapping(s, schemas.PlaybackConfiguration_FunctionMapping, v.FunctionMapping)
+	if v.FunctionMapping != nil {
+		serializeFunctionMapping(s, schemas.PlaybackConfiguration_FunctionMapping, v.FunctionMapping)
+	}
 	if v.HlsConfiguration != nil {
 		s.WriteStruct(schemas.PlaybackConfiguration_HlsConfiguration)
 		v.HlsConfiguration.SerializeMembers(s)
@@ -2899,7 +3262,9 @@ func (v *PlaybackConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SlateAdUrl != nil {
 		s.WriteString(schemas.PlaybackConfiguration_SlateAdUrl, *v.SlateAdUrl)
 	}
-	serialize__mapOf__string(s, schemas.PlaybackConfiguration_Tags, v.Tags)
+	if v.Tags != nil {
+		serialize__mapOf__string(s, schemas.PlaybackConfiguration_Tags, v.Tags)
+	}
 	if v.TranscodeProfileName != nil {
 		s.WriteString(schemas.PlaybackConfiguration_TranscodeProfileName, *v.TranscodeProfileName)
 	}
@@ -2933,6 +3298,9 @@ func (v *PlaybackConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.PlaybackConfiguration_AvailSuppression:
 			v.AvailSuppression = &AvailSuppression{}
 			return v.AvailSuppression.Deserialize(d)
+		case schemas.PlaybackConfiguration_BeaconingConfiguration:
+			v.BeaconingConfiguration = &BeaconingConfiguration{}
+			return v.BeaconingConfiguration.Deserialize(d)
 		case schemas.PlaybackConfiguration_Bumper:
 			v.Bumper = &Bumper{}
 			return v.Bumper.Deserialize(d)
@@ -3037,7 +3405,9 @@ func (v *PrefetchConsumption) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *PrefetchConsumption) SerializeMembers(s smithy.ShapeSerializer) {
-	serialize__listOfAvailMatchingCriteria(s, schemas.PrefetchConsumption_AvailMatchingCriteria, v.AvailMatchingCriteria)
+	if v.AvailMatchingCriteria != nil {
+		serialize__listOfAvailMatchingCriteria(s, schemas.PrefetchConsumption_AvailMatchingCriteria, v.AvailMatchingCriteria)
+	}
 	if v.EndTime != nil {
 		s.WriteTime(schemas.PrefetchConsumption_EndTime, *v.EndTime)
 	}
@@ -3113,7 +3483,9 @@ func (v *PrefetchRetrieval) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *PrefetchRetrieval) SerializeMembers(s smithy.ShapeSerializer) {
-	serialize__mapOf__string(s, schemas.PrefetchRetrieval_DynamicVariables, v.DynamicVariables)
+	if v.DynamicVariables != nil {
+		serialize__mapOf__string(s, schemas.PrefetchRetrieval_DynamicVariables, v.DynamicVariables)
+	}
 	if v.EndTime != nil {
 		s.WriteTime(schemas.PrefetchRetrieval_EndTime, *v.EndTime)
 	}
@@ -3261,7 +3633,9 @@ func (v *PrefetchSchedule) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.StreamId != nil {
 		s.WriteString(schemas.PrefetchSchedule_StreamId, *v.StreamId)
 	}
-	serialize__mapOf__string(s, schemas.PrefetchSchedule_Tags, v.Tags)
+	if v.Tags != nil {
+		serialize__mapOf__string(s, schemas.PrefetchSchedule_Tags, v.Tags)
+	}
 }
 func (v *PrefetchSchedule) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.PrefetchSchedule, func(s *smithy.Schema) error {
@@ -3377,6 +3751,57 @@ func (v *PreRollVastResponse) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Configuration for SCTE-35 segmentation descriptors with a segmentation_type_id
+// of 0x10 (program start) and 0x11 (program end). Both SegmentationUpidType and
+// SegmentationUpid are required.
+type ProgramStartEndMarkers struct {
+
+	// The Unique Program Identifier (UPID) value in the SCTE-35 segmentation
+	// descriptor. The format depends on SegmentationUpidType . The value can be up to
+	// 255 bytes and can contain only printable ASCII characters. If
+	// SegmentationUpidType is 0, specify an empty string.
+	//
+	// This member is required.
+	SegmentationUpid *string
+
+	// An integer from 0 to 17 that identifies the format of the Unique Program
+	// Identifier (UPID), as defined in Table 20 of the SCTE-35 specification. If you
+	// specify 0 (not used), SegmentationUpid must be an empty string.
+	//
+	// This member is required.
+	SegmentationUpidType *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *ProgramStartEndMarkers) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProgramStartEndMarkers)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ProgramStartEndMarkers) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SegmentationUpid != nil {
+		s.WriteString(schemas.ProgramStartEndMarkers_SegmentationUpid, *v.SegmentationUpid)
+	}
+	if v.SegmentationUpidType != nil {
+		s.WriteInt32(schemas.ProgramStartEndMarkers_SegmentationUpidType, *v.SegmentationUpidType)
+	}
+}
+func (v *ProgramStartEndMarkers) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ProgramStartEndMarkers, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ProgramStartEndMarkers_SegmentationUpid:
+			v.SegmentationUpid = new(string)
+			return d.ReadString(schemas.ProgramStartEndMarkers_SegmentationUpid, v.SegmentationUpid)
+		case schemas.ProgramStartEndMarkers_SegmentationUpidType:
+			v.SegmentationUpidType = new(int32)
+			return d.ReadInt32(schemas.ProgramStartEndMarkers_SegmentationUpidType, v.SegmentationUpidType)
+		}
+		return nil
+	})
+}
+
 // The settings that determine how and when MediaTailor places prefetched ads into
 // upcoming ad breaks for recurring prefetch scedules.
 type RecurringConsumption struct {
@@ -3399,7 +3824,9 @@ func (v *RecurringConsumption) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *RecurringConsumption) SerializeMembers(s smithy.ShapeSerializer) {
-	serialize__listOfAvailMatchingCriteria(s, schemas.RecurringConsumption_AvailMatchingCriteria, v.AvailMatchingCriteria)
+	if v.AvailMatchingCriteria != nil {
+		serialize__listOfAvailMatchingCriteria(s, schemas.RecurringConsumption_AvailMatchingCriteria, v.AvailMatchingCriteria)
+	}
 	if v.RetrievedAdExpirationSeconds != nil {
 		s.WriteInt32(schemas.RecurringConsumption_RetrievedAdExpirationSeconds, *v.RetrievedAdExpirationSeconds)
 	}
@@ -3529,7 +3956,9 @@ func (v *RecurringRetrieval) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DelayAfterAvailEndSeconds != nil {
 		s.WriteInt32(schemas.RecurringRetrieval_DelayAfterAvailEndSeconds, *v.DelayAfterAvailEndSeconds)
 	}
-	serialize__mapOf__string(s, schemas.RecurringRetrieval_DynamicVariables, v.DynamicVariables)
+	if v.DynamicVariables != nil {
+		serialize__mapOf__string(s, schemas.RecurringRetrieval_DynamicVariables, v.DynamicVariables)
+	}
 	if v.TrafficShapingRetrievalWindow != nil {
 		s.WriteStruct(schemas.RecurringRetrieval_TrafficShapingRetrievalWindow)
 		v.TrafficShapingRetrievalWindow.SerializeMembers(s)
@@ -3871,6 +4300,10 @@ type ScheduleEntry struct {
 	// The type of schedule entry.
 	ScheduleEntryType ScheduleEntryType
 
+	// The SCTE-35 marker configuration for the program in this schedule entry, if
+	// configured.
+	Scte35Markers *Scte35Markers
+
 	// The name of the VOD source.
 	VodSourceName *string
 
@@ -3893,7 +4326,9 @@ func (v *ScheduleEntry) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Arn != nil {
 		s.WriteString(schemas.ScheduleEntry_Arn, *v.Arn)
 	}
-	serializeAudiences(s, schemas.ScheduleEntry_Audiences, v.Audiences)
+	if v.Audiences != nil {
+		serializeAudiences(s, schemas.ScheduleEntry_Audiences, v.Audiences)
+	}
 	if v.ChannelName != nil {
 		s.WriteString(schemas.ScheduleEntry_ChannelName, *v.ChannelName)
 	}
@@ -3903,9 +4338,16 @@ func (v *ScheduleEntry) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ProgramName != nil {
 		s.WriteString(schemas.ScheduleEntry_ProgramName, *v.ProgramName)
 	}
-	serialize__listOfScheduleAdBreak(s, schemas.ScheduleEntry_ScheduleAdBreaks, v.ScheduleAdBreaks)
+	if v.ScheduleAdBreaks != nil {
+		serialize__listOfScheduleAdBreak(s, schemas.ScheduleEntry_ScheduleAdBreaks, v.ScheduleAdBreaks)
+	}
 	if v.ScheduleEntryType != "" {
 		s.WriteString(schemas.ScheduleEntry_ScheduleEntryType, string(v.ScheduleEntryType))
+	}
+	if v.Scte35Markers != nil {
+		s.WriteStruct(schemas.ScheduleEntry_Scte35Markers)
+		v.Scte35Markers.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.SourceLocationName != nil {
 		s.WriteString(schemas.ScheduleEntry_SourceLocationName, *v.SourceLocationName)
@@ -3946,12 +4388,52 @@ func (v *ScheduleEntry) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ScheduleEntryType = ScheduleEntryType(ev)
 			return nil
+		case schemas.ScheduleEntry_Scte35Markers:
+			v.Scte35Markers = &Scte35Markers{}
+			return v.Scte35Markers.Deserialize(d)
 		case schemas.ScheduleEntry_SourceLocationName:
 			v.SourceLocationName = new(string)
 			return d.ReadString(schemas.ScheduleEntry_SourceLocationName, v.SourceLocationName)
 		case schemas.ScheduleEntry_VodSourceName:
 			v.VodSourceName = new(string)
 			return d.ReadString(schemas.ScheduleEntry_VodSourceName, v.VodSourceName)
+		}
+		return nil
+	})
+}
+
+// Container for SCTE-35 marker configuration on a program or alternate media
+// item. Markers are emitted only when ProgramStartEndMarkers is specified.
+type Scte35Markers struct {
+
+	// The configuration for program start and end boundary markers. When specified,
+	// Channel Assembly emits SCTE-35 segmentation descriptors with a
+	// segmentation_type_id of 0x10 (program start) and 0x11 (program end) at the
+	// content boundaries.
+	ProgramStartEndMarkers *ProgramStartEndMarkers
+
+	noSmithyDocumentSerde
+}
+
+func (v *Scte35Markers) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Scte35Markers)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Scte35Markers) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ProgramStartEndMarkers != nil {
+		s.WriteStruct(schemas.Scte35Markers_ProgramStartEndMarkers)
+		v.ProgramStartEndMarkers.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *Scte35Markers) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Scte35Markers, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Scte35Markers_ProgramStartEndMarkers:
+			v.ProgramStartEndMarkers = &ProgramStartEndMarkers{}
+			return v.ProgramStartEndMarkers.Deserialize(d)
 		}
 		return nil
 	})
@@ -4225,8 +4707,12 @@ func (v *SequentialExecutorConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SequentialExecutorConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serialize__listOfFunctionsRef(s, schemas.SequentialExecutorConfiguration_FunctionList, v.FunctionList)
-	serialize__mapOf__string(s, schemas.SequentialExecutorConfiguration_Output, v.Output)
+	if v.FunctionList != nil {
+		serialize__listOfFunctionsRef(s, schemas.SequentialExecutorConfiguration_FunctionList, v.FunctionList)
+	}
+	if v.Output != nil {
+		serialize__mapOf__string(s, schemas.SequentialExecutorConfiguration_Output, v.Output)
+	}
 	if v.Runtime != "" {
 		s.WriteString(schemas.SequentialExecutorConfiguration_Runtime, string(v.Runtime))
 	}
@@ -4374,11 +4860,15 @@ func (v *SourceLocation) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LastModifiedTime != nil {
 		s.WriteTime(schemas.SourceLocation_LastModifiedTime, *v.LastModifiedTime)
 	}
-	serialize__listOfSegmentDeliveryConfiguration(s, schemas.SourceLocation_SegmentDeliveryConfigurations, v.SegmentDeliveryConfigurations)
+	if v.SegmentDeliveryConfigurations != nil {
+		serialize__listOfSegmentDeliveryConfiguration(s, schemas.SourceLocation_SegmentDeliveryConfigurations, v.SegmentDeliveryConfigurations)
+	}
 	if v.SourceLocationName != nil {
 		s.WriteString(schemas.SourceLocation_SourceLocationName, *v.SourceLocationName)
 	}
-	serialize__mapOf__string(s, schemas.SourceLocation_Tags, v.Tags)
+	if v.Tags != nil {
+		serialize__mapOf__string(s, schemas.SourceLocation_Tags, v.Tags)
+	}
 }
 func (v *SourceLocation) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SourceLocation, func(s *smithy.Schema) error {
@@ -4540,7 +5030,9 @@ func (v *TimeSignalMessage) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TimeSignalMessage) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSegmentationDescriptorList(s, schemas.TimeSignalMessage_SegmentationDescriptors, v.SegmentationDescriptors)
+	if v.SegmentationDescriptors != nil {
+		serializeSegmentationDescriptorList(s, schemas.TimeSignalMessage_SegmentationDescriptors, v.SegmentationDescriptors)
+	}
 }
 func (v *TimeSignalMessage) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TimeSignalMessage, func(s *smithy.Schema) error {
@@ -4854,6 +5346,12 @@ type VastRequestConfiguration struct {
 	// body after evaluation can be up to 64 KB.
 	Body *string
 
+	// The optional response-caching configuration for the function. When present,
+	// MediaTailor caches the responses that the function receives from the HTTP
+	// endpoint, within the time-to-live (TTL) bounds that you specify. Omit this
+	// configuration to disable response caching.
+	Cache *HttpRequestCacheConfiguration
+
 	// A map of HTTP header names to expression values. MediaTailor evaluates each
 	// header value expression at runtime and includes the result in the outbound
 	// request. Headers beginning with X-Amz- are reserved by the service, and method
@@ -4884,11 +5382,20 @@ func (v *VastRequestConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Body != nil {
 		s.WriteString(schemas.VastRequestConfiguration_Body, *v.Body)
 	}
-	serialize__mapOf__string(s, schemas.VastRequestConfiguration_Headers, v.Headers)
+	if v.Cache != nil {
+		s.WriteStruct(schemas.VastRequestConfiguration_Cache)
+		v.Cache.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Headers != nil {
+		serialize__mapOf__string(s, schemas.VastRequestConfiguration_Headers, v.Headers)
+	}
 	if v.MethodType != "" {
 		s.WriteString(schemas.VastRequestConfiguration_MethodType, string(v.MethodType))
 	}
-	serialize__mapOf__string(s, schemas.VastRequestConfiguration_Output, v.Output)
+	if v.Output != nil {
+		serialize__mapOf__string(s, schemas.VastRequestConfiguration_Output, v.Output)
+	}
 	if v.RequestTimeoutMilliseconds != nil {
 		s.WriteInt32(schemas.VastRequestConfiguration_RequestTimeoutMilliseconds, *v.RequestTimeoutMilliseconds)
 	}
@@ -4905,6 +5412,9 @@ func (v *VastRequestConfiguration) Deserialize(d smithy.ShapeDeserializer) error
 		case schemas.VastRequestConfiguration_Body:
 			v.Body = new(string)
 			return d.ReadString(schemas.VastRequestConfiguration_Body, v.Body)
+		case schemas.VastRequestConfiguration_Cache:
+			v.Cache = &HttpRequestCacheConfiguration{}
+			return v.Cache.Deserialize(d)
 		case schemas.VastRequestConfiguration_Headers:
 			return deserialize__mapOf__string(d, schemas.VastRequestConfiguration_Headers, &v.Headers)
 		case schemas.VastRequestConfiguration_MethodType:
@@ -5029,14 +5539,18 @@ func (v *VodSource) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreationTime != nil {
 		s.WriteTime(schemas.VodSource_CreationTime, *v.CreationTime)
 	}
-	serializeHttpPackageConfigurations(s, schemas.VodSource_HttpPackageConfigurations, v.HttpPackageConfigurations)
+	if v.HttpPackageConfigurations != nil {
+		serializeHttpPackageConfigurations(s, schemas.VodSource_HttpPackageConfigurations, v.HttpPackageConfigurations)
+	}
 	if v.LastModifiedTime != nil {
 		s.WriteTime(schemas.VodSource_LastModifiedTime, *v.LastModifiedTime)
 	}
 	if v.SourceLocationName != nil {
 		s.WriteString(schemas.VodSource_SourceLocationName, *v.SourceLocationName)
 	}
-	serialize__mapOf__string(s, schemas.VodSource_Tags, v.Tags)
+	if v.Tags != nil {
+		serialize__mapOf__string(s, schemas.VodSource_Tags, v.Tags)
+	}
 	if v.VodSourceName != nil {
 		s.WriteString(schemas.VodSource_VodSourceName, *v.VodSourceName)
 	}

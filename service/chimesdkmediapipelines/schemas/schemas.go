@@ -4,3504 +4,2934 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreateMediaCapturePipeline = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "CreateMediaCapturePipeline",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/sdk-media-capture-pipelines",
-	Code: 201})
-
-var CreateMediaConcatenationPipeline = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "CreateMediaConcatenationPipeline",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/sdk-media-concatenation-pipelines",
-	Code: 201})
-
-var CreateMediaInsightsPipeline = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "CreateMediaInsightsPipeline",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/media-insights-pipelines",
-	Code: 201})
-
-var CreateMediaInsightsPipelineConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "CreateMediaInsightsPipelineConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/media-insights-pipeline-configurations",
-	Code: 201})
-
-var CreateMediaLiveConnectorPipeline = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "CreateMediaLiveConnectorPipeline",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/sdk-media-live-connector-pipelines",
-	Code: 201})
-
-var CreateMediaPipelineKinesisVideoStreamPool = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "CreateMediaPipelineKinesisVideoStreamPool",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/media-pipeline-kinesis-video-stream-pools",
-	Code: 201})
-
-var CreateMediaStreamPipeline = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "CreateMediaStreamPipeline",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/sdk-media-stream-pipelines",
-	Code: 201})
-
-var DeleteMediaCapturePipeline = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "DeleteMediaCapturePipeline",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/sdk-media-capture-pipelines/{MediaPipelineId}",
-	Code: 204})
-
-var DeleteMediaInsightsPipelineConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "DeleteMediaInsightsPipelineConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/media-insights-pipeline-configurations/{Identifier}",
-	Code: 204})
-
-var DeleteMediaPipeline = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "DeleteMediaPipeline",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/sdk-media-pipelines/{MediaPipelineId}",
-	Code: 204})
-
-var DeleteMediaPipelineKinesisVideoStreamPool = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "DeleteMediaPipelineKinesisVideoStreamPool",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/media-pipeline-kinesis-video-stream-pools/{Identifier}",
-	Code: 204})
-
-var GetMediaCapturePipeline = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "GetMediaCapturePipeline",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/sdk-media-capture-pipelines/{MediaPipelineId}",
-	Code: 200})
-
-var GetMediaInsightsPipelineConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "GetMediaInsightsPipelineConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/media-insights-pipeline-configurations/{Identifier}",
-	Code: 200})
-
-var GetMediaPipeline = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "GetMediaPipeline",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/sdk-media-pipelines/{MediaPipelineId}",
-	Code: 200})
-
-var GetMediaPipelineKinesisVideoStreamPool = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "GetMediaPipelineKinesisVideoStreamPool",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/media-pipeline-kinesis-video-stream-pools/{Identifier}",
-	Code: 200})
-
-var GetSpeakerSearchTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "GetSpeakerSearchTask",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/media-insights-pipelines/{Identifier}/speaker-search-tasks/{SpeakerSearchTaskId}",
-	Code: 200})
-
-var GetVoiceToneAnalysisTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "GetVoiceToneAnalysisTask",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/media-insights-pipelines/{Identifier}/voice-tone-analysis-tasks/{VoiceToneAnalysisTaskId}",
-	Code: 200})
-
-var ListMediaCapturePipelines = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ListMediaCapturePipelines",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/sdk-media-capture-pipelines",
-	Code: 200})
-
-var ListMediaInsightsPipelineConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ListMediaInsightsPipelineConfigurations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/media-insights-pipeline-configurations",
-	Code: 200})
-
-var ListMediaPipelineKinesisVideoStreamPools = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ListMediaPipelineKinesisVideoStreamPools",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/media-pipeline-kinesis-video-stream-pools",
-	Code: 200})
-
-var ListMediaPipelines = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ListMediaPipelines",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/sdk-media-pipelines",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags",
-	Code: 200})
-
-var StartSpeakerSearchTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "StartSpeakerSearchTask",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/media-insights-pipelines/{Identifier}/speaker-search-tasks?operation=start",
-	Code: 201})
-
-var StartVoiceToneAnalysisTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "StartVoiceToneAnalysisTask",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/media-insights-pipelines/{Identifier}/voice-tone-analysis-tasks?operation=start",
-	Code: 201})
-
-var StopSpeakerSearchTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "StopSpeakerSearchTask",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/media-insights-pipelines/{Identifier}/speaker-search-tasks/{SpeakerSearchTaskId}?operation=stop",
-	Code: 204})
-
-var StopVoiceToneAnalysisTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "StopVoiceToneAnalysisTask",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/media-insights-pipelines/{Identifier}/voice-tone-analysis-tasks/{VoiceToneAnalysisTaskId}?operation=stop",
-	Code: 204})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags?operation=tag-resource",
-	Code: 204})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags?operation=untag-resource",
-	Code: 204})
-
-var UpdateMediaInsightsPipelineConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "UpdateMediaInsightsPipelineConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/media-insights-pipeline-configurations/{Identifier}",
-	Code: 200})
-
-var UpdateMediaInsightsPipelineStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "UpdateMediaInsightsPipelineStatus",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/media-insights-pipeline-status/{Identifier}",
-	Code: 200})
-
-var UpdateMediaPipelineKinesisVideoStreamPool = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "UpdateMediaPipelineKinesisVideoStreamPool",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/media-pipeline-kinesis-video-stream-pools/{Identifier}",
-	Code: 200})
-
-var _ChimeSDKMediaPipelinesService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ChimeSDKMediaPipelinesService",
-}, smithy.ShapeTypeService, 0)
-
-var ChimeSDKMediaPipelinesService = smithy.NewServiceSchema(_ChimeSDKMediaPipelinesService, "2021-07-15")
-
-var ActiveSpeakerOnlyConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ActiveSpeakerOnlyConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var ActiveSpeakerOnlyConfiguration_ActiveSpeakerPosition *smithy.Schema
-
-var ActiveSpeakerPosition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ActiveSpeakerPosition",
-}, smithy.ShapeTypeEnum, 4)
-var ActiveSpeakerPosition_TopLeft *smithy.Schema
-
-var ActiveSpeakerPosition_TopRight *smithy.Schema
-
-var ActiveSpeakerPosition_BottomLeft *smithy.Schema
-
-var ActiveSpeakerPosition_BottomRight *smithy.Schema
-
-var _AmazonResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "AmazonResourceName",
-}, smithy.ShapeTypeString, 0)
-
-var AmazonTranscribeCallAnalyticsProcessorConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "AmazonTranscribeCallAnalyticsProcessorConfiguration",
-}, smithy.ShapeTypeStructure, 13)
-var AmazonTranscribeCallAnalyticsProcessorConfiguration_LanguageCode *smithy.Schema
-
-var AmazonTranscribeCallAnalyticsProcessorConfiguration_VocabularyName *smithy.Schema
-
-var AmazonTranscribeCallAnalyticsProcessorConfiguration_VocabularyFilterName *smithy.Schema
-
-var AmazonTranscribeCallAnalyticsProcessorConfiguration_VocabularyFilterMethod *smithy.Schema
-
-var AmazonTranscribeCallAnalyticsProcessorConfiguration_LanguageModelName *smithy.Schema
-
-var AmazonTranscribeCallAnalyticsProcessorConfiguration_EnablePartialResultsStabilization *smithy.Schema
-
-var AmazonTranscribeCallAnalyticsProcessorConfiguration_PartialResultsStability *smithy.Schema
-
-var AmazonTranscribeCallAnalyticsProcessorConfiguration_ContentIdentificationType *smithy.Schema
-
-var AmazonTranscribeCallAnalyticsProcessorConfiguration_ContentRedactionType *smithy.Schema
-
-var AmazonTranscribeCallAnalyticsProcessorConfiguration_PiiEntityTypes *smithy.Schema
-
-var AmazonTranscribeCallAnalyticsProcessorConfiguration_FilterPartialResults *smithy.Schema
-
-var AmazonTranscribeCallAnalyticsProcessorConfiguration_PostCallAnalyticsSettings *smithy.Schema
-
-var AmazonTranscribeCallAnalyticsProcessorConfiguration_CallAnalyticsStreamCategories *smithy.Schema
-
-var AmazonTranscribeProcessorConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "AmazonTranscribeProcessorConfiguration",
-}, smithy.ShapeTypeStructure, 18)
-var AmazonTranscribeProcessorConfiguration_LanguageCode *smithy.Schema
-
-var AmazonTranscribeProcessorConfiguration_VocabularyName *smithy.Schema
-
-var AmazonTranscribeProcessorConfiguration_VocabularyFilterName *smithy.Schema
-
-var AmazonTranscribeProcessorConfiguration_VocabularyFilterMethod *smithy.Schema
-
-var AmazonTranscribeProcessorConfiguration_ShowSpeakerLabel *smithy.Schema
-
-var AmazonTranscribeProcessorConfiguration_EnablePartialResultsStabilization *smithy.Schema
-
-var AmazonTranscribeProcessorConfiguration_PartialResultsStability *smithy.Schema
-
-var AmazonTranscribeProcessorConfiguration_ContentIdentificationType *smithy.Schema
-
-var AmazonTranscribeProcessorConfiguration_ContentRedactionType *smithy.Schema
-
-var AmazonTranscribeProcessorConfiguration_PiiEntityTypes *smithy.Schema
-
-var AmazonTranscribeProcessorConfiguration_LanguageModelName *smithy.Schema
-
-var AmazonTranscribeProcessorConfiguration_FilterPartialResults *smithy.Schema
-
-var AmazonTranscribeProcessorConfiguration_IdentifyLanguage *smithy.Schema
-
-var AmazonTranscribeProcessorConfiguration_IdentifyMultipleLanguages *smithy.Schema
-
-var AmazonTranscribeProcessorConfiguration_LanguageOptions *smithy.Schema
-
-var AmazonTranscribeProcessorConfiguration_PreferredLanguage *smithy.Schema
-
-var AmazonTranscribeProcessorConfiguration_VocabularyNames *smithy.Schema
-
-var AmazonTranscribeProcessorConfiguration_VocabularyFilterNames *smithy.Schema
-
-var _Arn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "Arn",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ArtifactsConcatenationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ArtifactsConcatenationConfiguration",
-}, smithy.ShapeTypeStructure, 7)
-var ArtifactsConcatenationConfiguration_Audio *smithy.Schema
-
-var ArtifactsConcatenationConfiguration_Video *smithy.Schema
-
-var ArtifactsConcatenationConfiguration_Content *smithy.Schema
-
-var ArtifactsConcatenationConfiguration_DataChannel *smithy.Schema
-
-var ArtifactsConcatenationConfiguration_TranscriptionMessages *smithy.Schema
-
-var ArtifactsConcatenationConfiguration_MeetingEvents *smithy.Schema
-
-var ArtifactsConcatenationConfiguration_CompositedVideo *smithy.Schema
-
-var ArtifactsConcatenationState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ArtifactsConcatenationState",
-}, smithy.ShapeTypeEnum, 2)
-var ArtifactsConcatenationState_Enabled *smithy.Schema
-
-var ArtifactsConcatenationState_Disabled *smithy.Schema
-
-var ArtifactsConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ArtifactsConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var ArtifactsConfiguration_Audio *smithy.Schema
-
-var ArtifactsConfiguration_Video *smithy.Schema
-
-var ArtifactsConfiguration_Content *smithy.Schema
-
-var ArtifactsConfiguration_CompositedVideo *smithy.Schema
-
-var ArtifactsState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ArtifactsState",
-}, smithy.ShapeTypeEnum, 2)
-var ArtifactsState_Enabled *smithy.Schema
-
-var ArtifactsState_Disabled *smithy.Schema
-
-var _AttendeeIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "AttendeeIdList",
-}, smithy.ShapeTypeList, 1)
-var _AttendeeIdList_member *smithy.Schema
-
-var AudioArtifactsConcatenationState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "AudioArtifactsConcatenationState",
-}, smithy.ShapeTypeEnum, 1)
-var AudioArtifactsConcatenationState_Enabled *smithy.Schema
-
-var AudioArtifactsConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "AudioArtifactsConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var AudioArtifactsConfiguration_MuxType *smithy.Schema
-
-var AudioChannelsOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "AudioChannelsOption",
-}, smithy.ShapeTypeEnum, 2)
-var AudioChannelsOption_Stereo *smithy.Schema
-
-var AudioChannelsOption_Mono *smithy.Schema
-
-var AudioConcatenationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "AudioConcatenationConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var AudioConcatenationConfiguration_State *smithy.Schema
-
-var AudioMuxType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "AudioMuxType",
-}, smithy.ShapeTypeEnum, 3)
-var AudioMuxType_AudioOnly *smithy.Schema
-
-var AudioMuxType_AudioWithActiveSpeakerVideo *smithy.Schema
-
-var AudioMuxType_AudioWithCompositedVideo *smithy.Schema
-
-var _AudioSampleRateOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "AudioSampleRateOption",
-}, smithy.ShapeTypeString, 0)
-
-var _AwsRegion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "AwsRegion",
-}, smithy.ShapeTypeString, 0)
-
-var BadRequestException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "BadRequestException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 400})
-var BadRequestException_Code *smithy.Schema
-
-var BadRequestException_Message *smithy.Schema
-
-var BadRequestException_RequestId *smithy.Schema
-
-var _Boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "Boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var BorderColor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "BorderColor",
-}, smithy.ShapeTypeEnum, 6)
-var BorderColor_Black *smithy.Schema
-
-var BorderColor_Blue *smithy.Schema
-
-var BorderColor_Red *smithy.Schema
-
-var BorderColor_Green *smithy.Schema
-
-var BorderColor_White *smithy.Schema
-
-var BorderColor_Yellow *smithy.Schema
-
-var _BorderThickness = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "BorderThickness",
-}, smithy.ShapeTypeInteger, 0)
-
-var CallAnalyticsLanguageCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "CallAnalyticsLanguageCode",
-}, smithy.ShapeTypeEnum, 9)
-var CallAnalyticsLanguageCode_EN_US *smithy.Schema
-
-var CallAnalyticsLanguageCode_EN_GB *smithy.Schema
-
-var CallAnalyticsLanguageCode_ES_US *smithy.Schema
-
-var CallAnalyticsLanguageCode_FR_CA *smithy.Schema
-
-var CallAnalyticsLanguageCode_FR_FR *smithy.Schema
-
-var CallAnalyticsLanguageCode_EN_AU *smithy.Schema
-
-var CallAnalyticsLanguageCode_IT_IT *smithy.Schema
-
-var CallAnalyticsLanguageCode_DE_DE *smithy.Schema
-
-var CallAnalyticsLanguageCode_PT_BR *smithy.Schema
-
-var CanvasOrientation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "CanvasOrientation",
-}, smithy.ShapeTypeEnum, 2)
-var CanvasOrientation_Landscape *smithy.Schema
-
-var CanvasOrientation_Portrait *smithy.Schema
-
-var _CategoryName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "CategoryName",
-}, smithy.ShapeTypeString, 0)
-
-var _CategoryNameList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "CategoryNameList",
-}, smithy.ShapeTypeList, 1)
-var _CategoryNameList_member *smithy.Schema
-
-var ChannelDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ChannelDefinition",
-}, smithy.ShapeTypeStructure, 2)
-var ChannelDefinition_ChannelId *smithy.Schema
-
-var ChannelDefinition_ParticipantRole *smithy.Schema
-
-var _ChannelDefinitions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ChannelDefinitions",
-}, smithy.ShapeTypeList, 1)
-var _ChannelDefinitions_member *smithy.Schema
-
-var _ChannelId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ChannelId",
-}, smithy.ShapeTypeInteger, 0)
-
-var ChimeSdkMeetingConcatenationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ChimeSdkMeetingConcatenationConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var ChimeSdkMeetingConcatenationConfiguration_ArtifactsConfiguration *smithy.Schema
-
-var ChimeSdkMeetingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ChimeSdkMeetingConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var ChimeSdkMeetingConfiguration_SourceConfiguration *smithy.Schema
-
-var ChimeSdkMeetingConfiguration_ArtifactsConfiguration *smithy.Schema
-
-var ChimeSdkMeetingLiveConnectorConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ChimeSdkMeetingLiveConnectorConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var ChimeSdkMeetingLiveConnectorConfiguration_Arn *smithy.Schema
-
-var ChimeSdkMeetingLiveConnectorConfiguration_MuxType *smithy.Schema
-
-var ChimeSdkMeetingLiveConnectorConfiguration_CompositedVideo *smithy.Schema
-
-var ChimeSdkMeetingLiveConnectorConfiguration_SourceConfiguration *smithy.Schema
-
-var _ClientRequestToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ClientRequestToken",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var CompositedVideoArtifactsConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "CompositedVideoArtifactsConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var CompositedVideoArtifactsConfiguration_Layout *smithy.Schema
-
-var CompositedVideoArtifactsConfiguration_Resolution *smithy.Schema
-
-var CompositedVideoArtifactsConfiguration_GridViewConfiguration *smithy.Schema
-
-var CompositedVideoConcatenationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "CompositedVideoConcatenationConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var CompositedVideoConcatenationConfiguration_State *smithy.Schema
-
-var ConcatenationSink = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ConcatenationSink",
-}, smithy.ShapeTypeStructure, 2)
-var ConcatenationSink_Type *smithy.Schema
-
-var ConcatenationSink_S3BucketSinkConfiguration *smithy.Schema
-
-var _ConcatenationSinkList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ConcatenationSinkList",
-}, smithy.ShapeTypeList, 1)
-var _ConcatenationSinkList_member *smithy.Schema
-
-var ConcatenationSinkType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ConcatenationSinkType",
-}, smithy.ShapeTypeEnum, 1)
-var ConcatenationSinkType_S3Bucket *smithy.Schema
-
-var ConcatenationSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ConcatenationSource",
-}, smithy.ShapeTypeStructure, 2)
-var ConcatenationSource_Type *smithy.Schema
-
-var ConcatenationSource_MediaCapturePipelineSourceConfiguration *smithy.Schema
-
-var _ConcatenationSourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ConcatenationSourceList",
-}, smithy.ShapeTypeList, 1)
-var _ConcatenationSourceList_member *smithy.Schema
-
-var ConcatenationSourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ConcatenationSourceType",
-}, smithy.ShapeTypeEnum, 1)
-var ConcatenationSourceType_MediaCapturePipeline *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 409})
-var ConflictException_Code *smithy.Schema
-
-var ConflictException_Message *smithy.Schema
-
-var ConflictException_RequestId *smithy.Schema
-
-var ContentArtifactsConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ContentArtifactsConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var ContentArtifactsConfiguration_State *smithy.Schema
-
-var ContentArtifactsConfiguration_MuxType *smithy.Schema
-
-var ContentConcatenationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ContentConcatenationConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var ContentConcatenationConfiguration_State *smithy.Schema
-
-var ContentMuxType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ContentMuxType",
-}, smithy.ShapeTypeEnum, 1)
-var ContentMuxType_ContentOnly *smithy.Schema
-
-var ContentRedactionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ContentRedactionOutput",
-}, smithy.ShapeTypeEnum, 2)
-var ContentRedactionOutput_REDACTED *smithy.Schema
-
-var ContentRedactionOutput_REDACTED_AND_UNREDACTED *smithy.Schema
-
-var ContentShareLayoutOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ContentShareLayoutOption",
-}, smithy.ShapeTypeEnum, 4)
-var ContentShareLayoutOption_PresenterOnly *smithy.Schema
-
-var ContentShareLayoutOption_Horizontal *smithy.Schema
-
-var ContentShareLayoutOption_Vertical *smithy.Schema
-
-var ContentShareLayoutOption_ActiveSpeakerOnly *smithy.Schema
-
-var ContentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ContentType",
-}, smithy.ShapeTypeEnum, 1)
-var ContentType_PII *smithy.Schema
-
-var _CornerRadius = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "CornerRadius",
-}, smithy.ShapeTypeInteger, 0)
-
-var DataChannelConcatenationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "DataChannelConcatenationConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var DataChannelConcatenationConfiguration_State *smithy.Schema
-
-var _DataRetentionChangeInHours = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "DataRetentionChangeInHours",
-}, smithy.ShapeTypeInteger, 0)
-
-var _DataRetentionInHours = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "DataRetentionInHours",
-}, smithy.ShapeTypeInteger, 0)
-
-var ErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ErrorCode",
-}, smithy.ShapeTypeEnum, 7)
-var ErrorCode_BadRequest *smithy.Schema
-
-var ErrorCode_Forbidden *smithy.Schema
-
-var ErrorCode_NotFound *smithy.Schema
-
-var ErrorCode_ResourceLimitExceeded *smithy.Schema
-
-var ErrorCode_ServiceFailure *smithy.Schema
-
-var ErrorCode_ServiceUnavailable *smithy.Schema
-
-var ErrorCode_Throttling *smithy.Schema
-
-var _ExternalUserIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ExternalUserIdList",
-}, smithy.ShapeTypeList, 1)
-var _ExternalUserIdList_member *smithy.Schema
-
-var _ExternalUserIdType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ExternalUserIdType",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ForbiddenException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ForbiddenException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 403})
-var ForbiddenException_Code *smithy.Schema
-
-var ForbiddenException_Message *smithy.Schema
-
-var ForbiddenException_RequestId *smithy.Schema
-
-var _FragmentNumberString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "FragmentNumberString",
-}, smithy.ShapeTypeString, 0)
-
-var FragmentSelector = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "FragmentSelector",
-}, smithy.ShapeTypeStructure, 2)
-var FragmentSelector_FragmentSelectorType *smithy.Schema
-
-var FragmentSelector_TimestampRange *smithy.Schema
-
-var FragmentSelectorType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "FragmentSelectorType",
-}, smithy.ShapeTypeEnum, 2)
-var FragmentSelectorType_ProducerTimestamp *smithy.Schema
-
-var FragmentSelectorType_ServerTimestamp *smithy.Schema
-
-var GridViewConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "GridViewConfiguration",
-}, smithy.ShapeTypeStructure, 7)
-var GridViewConfiguration_ContentShareLayout *smithy.Schema
-
-var GridViewConfiguration_PresenterOnlyConfiguration *smithy.Schema
-
-var GridViewConfiguration_ActiveSpeakerOnlyConfiguration *smithy.Schema
-
-var GridViewConfiguration_HorizontalLayoutConfiguration *smithy.Schema
-
-var GridViewConfiguration_VerticalLayoutConfiguration *smithy.Schema
-
-var GridViewConfiguration_VideoAttribute *smithy.Schema
-
-var GridViewConfiguration_CanvasOrientation *smithy.Schema
-
-var _GuidString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "GuidString",
-}, smithy.ShapeTypeString, 0)
-
-var HighlightColor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "HighlightColor",
-}, smithy.ShapeTypeEnum, 6)
-var HighlightColor_Black *smithy.Schema
-
-var HighlightColor_Blue *smithy.Schema
-
-var HighlightColor_Red *smithy.Schema
-
-var HighlightColor_Green *smithy.Schema
-
-var HighlightColor_White *smithy.Schema
-
-var HighlightColor_Yellow *smithy.Schema
-
-var HorizontalLayoutConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "HorizontalLayoutConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var HorizontalLayoutConfiguration_TileOrder *smithy.Schema
-
-var HorizontalLayoutConfiguration_TilePosition *smithy.Schema
-
-var HorizontalLayoutConfiguration_TileCount *smithy.Schema
-
-var HorizontalLayoutConfiguration_TileAspectRatio *smithy.Schema
-
-var HorizontalTilePosition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "HorizontalTilePosition",
-}, smithy.ShapeTypeEnum, 2)
-var HorizontalTilePosition_Top *smithy.Schema
-
-var HorizontalTilePosition_Bottom *smithy.Schema
-
-var _Iso8601Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "Iso8601Timestamp",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var IssueDetectionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "IssueDetectionConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var IssueDetectionConfiguration_RuleName *smithy.Schema
-
-var _Keyword = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "Keyword",
-}, smithy.ShapeTypeString, 0)
-
-var KeywordMatchConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "KeywordMatchConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var KeywordMatchConfiguration_RuleName *smithy.Schema
-
-var KeywordMatchConfiguration_Keywords *smithy.Schema
-
-var KeywordMatchConfiguration_Negate *smithy.Schema
-
-var _KeywordMatchWordList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "KeywordMatchWordList",
-}, smithy.ShapeTypeList, 1)
-var _KeywordMatchWordList_member *smithy.Schema
-
-var KinesisDataStreamSinkConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "KinesisDataStreamSinkConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var KinesisDataStreamSinkConfiguration_InsightsTarget *smithy.Schema
-
-var _KinesisVideoStreamArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "KinesisVideoStreamArn",
-}, smithy.ShapeTypeString, 0)
-
-var KinesisVideoStreamConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "KinesisVideoStreamConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var KinesisVideoStreamConfiguration_Region *smithy.Schema
-
-var KinesisVideoStreamConfiguration_DataRetentionInHours *smithy.Schema
-
-var KinesisVideoStreamConfigurationUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "KinesisVideoStreamConfigurationUpdate",
-}, smithy.ShapeTypeStructure, 1)
-var KinesisVideoStreamConfigurationUpdate_DataRetentionInHours *smithy.Schema
-
-var KinesisVideoStreamPoolConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "KinesisVideoStreamPoolConfiguration",
-}, smithy.ShapeTypeStructure, 8)
-var KinesisVideoStreamPoolConfiguration_PoolArn *smithy.Schema
-
-var KinesisVideoStreamPoolConfiguration_PoolName *smithy.Schema
-
-var KinesisVideoStreamPoolConfiguration_PoolId *smithy.Schema
-
-var KinesisVideoStreamPoolConfiguration_PoolStatus *smithy.Schema
-
-var KinesisVideoStreamPoolConfiguration_PoolSize *smithy.Schema
-
-var KinesisVideoStreamPoolConfiguration_StreamConfiguration *smithy.Schema
-
-var KinesisVideoStreamPoolConfiguration_CreatedTimestamp *smithy.Schema
-
-var KinesisVideoStreamPoolConfiguration_UpdatedTimestamp *smithy.Schema
-
-var _KinesisVideoStreamPoolId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "KinesisVideoStreamPoolId",
-}, smithy.ShapeTypeString, 0)
-
-var _KinesisVideoStreamPoolName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "KinesisVideoStreamPoolName",
-}, smithy.ShapeTypeString, 0)
-
-var _KinesisVideoStreamPoolSize = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "KinesisVideoStreamPoolSize",
-}, smithy.ShapeTypeInteger, 0)
-
-var KinesisVideoStreamPoolStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "KinesisVideoStreamPoolStatus",
-}, smithy.ShapeTypeEnum, 5)
-var KinesisVideoStreamPoolStatus_CREATING *smithy.Schema
-
-var KinesisVideoStreamPoolStatus_ACTIVE *smithy.Schema
-
-var KinesisVideoStreamPoolStatus_UPDATING *smithy.Schema
-
-var KinesisVideoStreamPoolStatus_DELETING *smithy.Schema
-
-var KinesisVideoStreamPoolStatus_FAILED *smithy.Schema
-
-var KinesisVideoStreamPoolSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "KinesisVideoStreamPoolSummary",
-}, smithy.ShapeTypeStructure, 3)
-var KinesisVideoStreamPoolSummary_PoolName *smithy.Schema
-
-var KinesisVideoStreamPoolSummary_PoolId *smithy.Schema
-
-var KinesisVideoStreamPoolSummary_PoolArn *smithy.Schema
-
-var _KinesisVideoStreamPoolSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "KinesisVideoStreamPoolSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _KinesisVideoStreamPoolSummaryList_member *smithy.Schema
-
-var KinesisVideoStreamRecordingSourceRuntimeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "KinesisVideoStreamRecordingSourceRuntimeConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var KinesisVideoStreamRecordingSourceRuntimeConfiguration_Streams *smithy.Schema
-
-var KinesisVideoStreamRecordingSourceRuntimeConfiguration_FragmentSelector *smithy.Schema
-
-var KinesisVideoStreamSourceRuntimeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "KinesisVideoStreamSourceRuntimeConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var KinesisVideoStreamSourceRuntimeConfiguration_Streams *smithy.Schema
-
-var KinesisVideoStreamSourceRuntimeConfiguration_MediaEncoding *smithy.Schema
-
-var KinesisVideoStreamSourceRuntimeConfiguration_MediaSampleRate *smithy.Schema
-
-var KinesisVideoStreamSourceTaskConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "KinesisVideoStreamSourceTaskConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var KinesisVideoStreamSourceTaskConfiguration_StreamArn *smithy.Schema
-
-var KinesisVideoStreamSourceTaskConfiguration_ChannelId *smithy.Schema
-
-var KinesisVideoStreamSourceTaskConfiguration_FragmentNumber *smithy.Schema
-
-var LambdaFunctionSinkConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "LambdaFunctionSinkConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var LambdaFunctionSinkConfiguration_InsightsTarget *smithy.Schema
-
-var _LanguageOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "LanguageOptions",
-}, smithy.ShapeTypeString, 0)
-
-var LayoutOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "LayoutOption",
-}, smithy.ShapeTypeEnum, 1)
-var LayoutOption_GridView *smithy.Schema
-
-var LiveConnectorMuxType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "LiveConnectorMuxType",
-}, smithy.ShapeTypeEnum, 2)
-var LiveConnectorMuxType_AudioWithCompositedVideo *smithy.Schema
-
-var LiveConnectorMuxType_AudioWithActiveSpeakerVideo *smithy.Schema
-
-var LiveConnectorRTMPConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "LiveConnectorRTMPConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var LiveConnectorRTMPConfiguration_Url *smithy.Schema
-
-var LiveConnectorRTMPConfiguration_AudioChannels *smithy.Schema
-
-var LiveConnectorRTMPConfiguration_AudioSampleRate *smithy.Schema
-
-var LiveConnectorSinkConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "LiveConnectorSinkConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var LiveConnectorSinkConfiguration_SinkType *smithy.Schema
-
-var LiveConnectorSinkConfiguration_RTMPConfiguration *smithy.Schema
-
-var _LiveConnectorSinkList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "LiveConnectorSinkList",
-}, smithy.ShapeTypeList, 1)
-var _LiveConnectorSinkList_member *smithy.Schema
-
-var LiveConnectorSinkType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "LiveConnectorSinkType",
-}, smithy.ShapeTypeEnum, 1)
-var LiveConnectorSinkType_RTMP *smithy.Schema
-
-var LiveConnectorSourceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "LiveConnectorSourceConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var LiveConnectorSourceConfiguration_SourceType *smithy.Schema
-
-var LiveConnectorSourceConfiguration_ChimeSdkMeetingLiveConnectorConfiguration *smithy.Schema
-
-var _LiveConnectorSourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "LiveConnectorSourceList",
-}, smithy.ShapeTypeList, 1)
-var _LiveConnectorSourceList_member *smithy.Schema
-
-var LiveConnectorSourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "LiveConnectorSourceType",
-}, smithy.ShapeTypeEnum, 1)
-var LiveConnectorSourceType_ChimeSdkMeeting *smithy.Schema
-
-var MediaCapturePipeline = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaCapturePipeline",
-}, smithy.ShapeTypeStructure, 12)
-var MediaCapturePipeline_MediaPipelineId *smithy.Schema
-
-var MediaCapturePipeline_MediaPipelineArn *smithy.Schema
-
-var MediaCapturePipeline_SourceType *smithy.Schema
-
-var MediaCapturePipeline_SourceArn *smithy.Schema
-
-var MediaCapturePipeline_Status *smithy.Schema
-
-var MediaCapturePipeline_SinkType *smithy.Schema
-
-var MediaCapturePipeline_SinkArn *smithy.Schema
-
-var MediaCapturePipeline_CreatedTimestamp *smithy.Schema
-
-var MediaCapturePipeline_UpdatedTimestamp *smithy.Schema
-
-var MediaCapturePipeline_ChimeSdkMeetingConfiguration *smithy.Schema
-
-var MediaCapturePipeline_SseAwsKeyManagementParams *smithy.Schema
-
-var MediaCapturePipeline_SinkIamRoleArn *smithy.Schema
-
-var MediaCapturePipelineSourceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaCapturePipelineSourceConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var MediaCapturePipelineSourceConfiguration_MediaPipelineArn *smithy.Schema
-
-var MediaCapturePipelineSourceConfiguration_ChimeSdkMeetingConfiguration *smithy.Schema
-
-var MediaCapturePipelineSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaCapturePipelineSummary",
-}, smithy.ShapeTypeStructure, 2)
-var MediaCapturePipelineSummary_MediaPipelineId *smithy.Schema
-
-var MediaCapturePipelineSummary_MediaPipelineArn *smithy.Schema
-
-var _MediaCapturePipelineSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaCapturePipelineSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _MediaCapturePipelineSummaryList_member *smithy.Schema
-
-var MediaConcatenationPipeline = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaConcatenationPipeline",
-}, smithy.ShapeTypeStructure, 7)
-var MediaConcatenationPipeline_MediaPipelineId *smithy.Schema
-
-var MediaConcatenationPipeline_MediaPipelineArn *smithy.Schema
-
-var MediaConcatenationPipeline_Sources *smithy.Schema
-
-var MediaConcatenationPipeline_Sinks *smithy.Schema
-
-var MediaConcatenationPipeline_Status *smithy.Schema
-
-var MediaConcatenationPipeline_CreatedTimestamp *smithy.Schema
-
-var MediaConcatenationPipeline_UpdatedTimestamp *smithy.Schema
-
-var MediaEncoding = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaEncoding",
-}, smithy.ShapeTypeEnum, 1)
-var MediaEncoding_PCM *smithy.Schema
-
-var MediaInsightsPipeline = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaInsightsPipeline",
-}, smithy.ShapeTypeStructure, 10)
-var MediaInsightsPipeline_MediaPipelineId *smithy.Schema
-
-var MediaInsightsPipeline_MediaPipelineArn *smithy.Schema
-
-var MediaInsightsPipeline_MediaInsightsPipelineConfigurationArn *smithy.Schema
-
-var MediaInsightsPipeline_Status *smithy.Schema
-
-var MediaInsightsPipeline_KinesisVideoStreamSourceRuntimeConfiguration *smithy.Schema
-
-var MediaInsightsPipeline_MediaInsightsRuntimeMetadata *smithy.Schema
-
-var MediaInsightsPipeline_KinesisVideoStreamRecordingSourceRuntimeConfiguration *smithy.Schema
-
-var MediaInsightsPipeline_S3RecordingSinkRuntimeConfiguration *smithy.Schema
-
-var MediaInsightsPipeline_CreatedTimestamp *smithy.Schema
-
-var MediaInsightsPipeline_ElementStatuses *smithy.Schema
-
-var MediaInsightsPipelineConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaInsightsPipelineConfiguration",
-}, smithy.ShapeTypeStructure, 8)
-var MediaInsightsPipelineConfiguration_MediaInsightsPipelineConfigurationName *smithy.Schema
-
-var MediaInsightsPipelineConfiguration_MediaInsightsPipelineConfigurationArn *smithy.Schema
-
-var MediaInsightsPipelineConfiguration_ResourceAccessRoleArn *smithy.Schema
-
-var MediaInsightsPipelineConfiguration_RealTimeAlertConfiguration *smithy.Schema
-
-var MediaInsightsPipelineConfiguration_Elements *smithy.Schema
-
-var MediaInsightsPipelineConfiguration_MediaInsightsPipelineConfigurationId *smithy.Schema
-
-var MediaInsightsPipelineConfiguration_CreatedTimestamp *smithy.Schema
-
-var MediaInsightsPipelineConfiguration_UpdatedTimestamp *smithy.Schema
-
-var MediaInsightsPipelineConfigurationElement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaInsightsPipelineConfigurationElement",
-}, smithy.ShapeTypeStructure, 10)
-var MediaInsightsPipelineConfigurationElement_Type *smithy.Schema
-
-var MediaInsightsPipelineConfigurationElement_AmazonTranscribeCallAnalyticsProcessorConfiguration *smithy.Schema
-
-var MediaInsightsPipelineConfigurationElement_AmazonTranscribeProcessorConfiguration *smithy.Schema
-
-var MediaInsightsPipelineConfigurationElement_KinesisDataStreamSinkConfiguration *smithy.Schema
-
-var MediaInsightsPipelineConfigurationElement_S3RecordingSinkConfiguration *smithy.Schema
-
-var MediaInsightsPipelineConfigurationElement_VoiceAnalyticsProcessorConfiguration *smithy.Schema
-
-var MediaInsightsPipelineConfigurationElement_LambdaFunctionSinkConfiguration *smithy.Schema
-
-var MediaInsightsPipelineConfigurationElement_SqsQueueSinkConfiguration *smithy.Schema
-
-var MediaInsightsPipelineConfigurationElement_SnsTopicSinkConfiguration *smithy.Schema
-
-var MediaInsightsPipelineConfigurationElement_VoiceEnhancementSinkConfiguration *smithy.Schema
-
-var _MediaInsightsPipelineConfigurationElements = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaInsightsPipelineConfigurationElements",
-}, smithy.ShapeTypeList, 1)
-var _MediaInsightsPipelineConfigurationElements_member *smithy.Schema
-
-var MediaInsightsPipelineConfigurationElementType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaInsightsPipelineConfigurationElementType",
-}, smithy.ShapeTypeEnum, 9)
-var MediaInsightsPipelineConfigurationElementType_AMAZON_TRANSCRIBE_CALL_ANALYTICS_PROCESSOR *smithy.Schema
-
-var MediaInsightsPipelineConfigurationElementType_VOICE_ANALYTICS_PROCESSOR *smithy.Schema
-
-var MediaInsightsPipelineConfigurationElementType_AMAZON_TRANSCRIBE_PROCESSOR *smithy.Schema
-
-var MediaInsightsPipelineConfigurationElementType_KINESIS_DATA_STREAM_SINK *smithy.Schema
-
-var MediaInsightsPipelineConfigurationElementType_LAMBDA_FUNCTION_SINK *smithy.Schema
-
-var MediaInsightsPipelineConfigurationElementType_SQS_QUEUE_SINK *smithy.Schema
-
-var MediaInsightsPipelineConfigurationElementType_SNS_TOPIC_SINK *smithy.Schema
-
-var MediaInsightsPipelineConfigurationElementType_S3_RECORDING_SINK *smithy.Schema
-
-var MediaInsightsPipelineConfigurationElementType_VOICE_ENHANCEMENT_SINK *smithy.Schema
-
-var _MediaInsightsPipelineConfigurationNameString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaInsightsPipelineConfigurationNameString",
-}, smithy.ShapeTypeString, 0)
-
-var MediaInsightsPipelineConfigurationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaInsightsPipelineConfigurationSummary",
-}, smithy.ShapeTypeStructure, 3)
-var MediaInsightsPipelineConfigurationSummary_MediaInsightsPipelineConfigurationName *smithy.Schema
-
-var MediaInsightsPipelineConfigurationSummary_MediaInsightsPipelineConfigurationId *smithy.Schema
-
-var MediaInsightsPipelineConfigurationSummary_MediaInsightsPipelineConfigurationArn *smithy.Schema
-
-var _MediaInsightsPipelineConfigurationSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaInsightsPipelineConfigurationSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _MediaInsightsPipelineConfigurationSummaryList_member *smithy.Schema
-
-var MediaInsightsPipelineElementStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaInsightsPipelineElementStatus",
-}, smithy.ShapeTypeStructure, 2)
-var MediaInsightsPipelineElementStatus_Type *smithy.Schema
-
-var MediaInsightsPipelineElementStatus_Status *smithy.Schema
-
-var _MediaInsightsPipelineElementStatuses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaInsightsPipelineElementStatuses",
-}, smithy.ShapeTypeList, 1)
-var _MediaInsightsPipelineElementStatuses_member *smithy.Schema
-
-var _MediaInsightsRuntimeMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaInsightsRuntimeMetadata",
-}, smithy.ShapeTypeMap, 2, &smithytraits.Sensitive{})
-var _MediaInsightsRuntimeMetadata_key *smithy.Schema
-
-var _MediaInsightsRuntimeMetadata_value *smithy.Schema
-
-var MediaLiveConnectorPipeline = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaLiveConnectorPipeline",
-}, smithy.ShapeTypeStructure, 7)
-var MediaLiveConnectorPipeline_Sources *smithy.Schema
-
-var MediaLiveConnectorPipeline_Sinks *smithy.Schema
-
-var MediaLiveConnectorPipeline_MediaPipelineId *smithy.Schema
-
-var MediaLiveConnectorPipeline_MediaPipelineArn *smithy.Schema
-
-var MediaLiveConnectorPipeline_Status *smithy.Schema
-
-var MediaLiveConnectorPipeline_CreatedTimestamp *smithy.Schema
-
-var MediaLiveConnectorPipeline_UpdatedTimestamp *smithy.Schema
-
-var MediaPipeline = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaPipeline",
-}, smithy.ShapeTypeStructure, 5)
-var MediaPipeline_MediaCapturePipeline *smithy.Schema
-
-var MediaPipeline_MediaLiveConnectorPipeline *smithy.Schema
-
-var MediaPipeline_MediaConcatenationPipeline *smithy.Schema
-
-var MediaPipeline_MediaInsightsPipeline *smithy.Schema
-
-var MediaPipeline_MediaStreamPipeline *smithy.Schema
-
-var MediaPipelineElementStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaPipelineElementStatus",
-}, smithy.ShapeTypeEnum, 8)
-var MediaPipelineElementStatus_NotStarted *smithy.Schema
-
-var MediaPipelineElementStatus_NotSupported *smithy.Schema
-
-var MediaPipelineElementStatus_Initializing *smithy.Schema
-
-var MediaPipelineElementStatus_InProgress *smithy.Schema
-
-var MediaPipelineElementStatus_Failed *smithy.Schema
-
-var MediaPipelineElementStatus_Stopping *smithy.Schema
-
-var MediaPipelineElementStatus_Stopped *smithy.Schema
-
-var MediaPipelineElementStatus_Paused *smithy.Schema
-
-var _MediaPipelineList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaPipelineList",
-}, smithy.ShapeTypeList, 1)
-var _MediaPipelineList_member *smithy.Schema
-
-var MediaPipelineSinkType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaPipelineSinkType",
-}, smithy.ShapeTypeEnum, 1)
-var MediaPipelineSinkType_S3Bucket *smithy.Schema
-
-var MediaPipelineSourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaPipelineSourceType",
-}, smithy.ShapeTypeEnum, 1)
-var MediaPipelineSourceType_ChimeSdkMeeting *smithy.Schema
-
-var MediaPipelineStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaPipelineStatus",
-}, smithy.ShapeTypeEnum, 7)
-var MediaPipelineStatus_Initializing *smithy.Schema
-
-var MediaPipelineStatus_InProgress *smithy.Schema
-
-var MediaPipelineStatus_Failed *smithy.Schema
-
-var MediaPipelineStatus_Stopping *smithy.Schema
-
-var MediaPipelineStatus_Stopped *smithy.Schema
-
-var MediaPipelineStatus_Paused *smithy.Schema
-
-var MediaPipelineStatus_NotStarted *smithy.Schema
-
-var MediaPipelineStatusUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaPipelineStatusUpdate",
-}, smithy.ShapeTypeEnum, 2)
-var MediaPipelineStatusUpdate_Pause *smithy.Schema
-
-var MediaPipelineStatusUpdate_Resume *smithy.Schema
-
-var MediaPipelineSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaPipelineSummary",
-}, smithy.ShapeTypeStructure, 2)
-var MediaPipelineSummary_MediaPipelineId *smithy.Schema
-
-var MediaPipelineSummary_MediaPipelineArn *smithy.Schema
-
-var MediaPipelineTaskStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaPipelineTaskStatus",
-}, smithy.ShapeTypeEnum, 6)
-var MediaPipelineTaskStatus_NotStarted *smithy.Schema
-
-var MediaPipelineTaskStatus_Initializing *smithy.Schema
-
-var MediaPipelineTaskStatus_InProgress *smithy.Schema
-
-var MediaPipelineTaskStatus_Failed *smithy.Schema
-
-var MediaPipelineTaskStatus_Stopping *smithy.Schema
-
-var MediaPipelineTaskStatus_Stopped *smithy.Schema
-
-var _MediaSampleRateHertz = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaSampleRateHertz",
-}, smithy.ShapeTypeInteger, 0)
-
-var MediaStreamPipeline = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaStreamPipeline",
-}, smithy.ShapeTypeStructure, 7)
-var MediaStreamPipeline_MediaPipelineId *smithy.Schema
-
-var MediaStreamPipeline_MediaPipelineArn *smithy.Schema
-
-var MediaStreamPipeline_CreatedTimestamp *smithy.Schema
-
-var MediaStreamPipeline_UpdatedTimestamp *smithy.Schema
-
-var MediaStreamPipeline_Status *smithy.Schema
-
-var MediaStreamPipeline_Sources *smithy.Schema
-
-var MediaStreamPipeline_Sinks *smithy.Schema
-
-var MediaStreamPipelineSinkType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaStreamPipelineSinkType",
-}, smithy.ShapeTypeEnum, 1)
-var MediaStreamPipelineSinkType_KinesisVideoStreamPool *smithy.Schema
-
-var MediaStreamSink = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaStreamSink",
-}, smithy.ShapeTypeStructure, 4)
-var MediaStreamSink_SinkArn *smithy.Schema
-
-var MediaStreamSink_SinkType *smithy.Schema
-
-var MediaStreamSink_ReservedStreamCapacity *smithy.Schema
-
-var MediaStreamSink_MediaStreamType *smithy.Schema
-
-var _MediaStreamSinkList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaStreamSinkList",
-}, smithy.ShapeTypeList, 1)
-var _MediaStreamSinkList_member *smithy.Schema
-
-var MediaStreamSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaStreamSource",
-}, smithy.ShapeTypeStructure, 2)
-var MediaStreamSource_SourceType *smithy.Schema
-
-var MediaStreamSource_SourceArn *smithy.Schema
-
-var _MediaStreamSourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaStreamSourceList",
-}, smithy.ShapeTypeList, 1)
-var _MediaStreamSourceList_member *smithy.Schema
-
-var MediaStreamType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MediaStreamType",
-}, smithy.ShapeTypeEnum, 2)
-var MediaStreamType_MixedAudio *smithy.Schema
-
-var MediaStreamType_IndividualAudio *smithy.Schema
-
-var MeetingEventsConcatenationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "MeetingEventsConcatenationConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var MeetingEventsConcatenationConfiguration_State *smithy.Schema
-
-var _ModelName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ModelName",
-}, smithy.ShapeTypeString, 0)
-
-var _NonEmptyString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "NonEmptyString",
-}, smithy.ShapeTypeString, 0)
-
-var NotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "NotFoundException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 404})
-var NotFoundException_Code *smithy.Schema
-
-var NotFoundException_Message *smithy.Schema
-
-var NotFoundException_RequestId *smithy.Schema
-
-var _NumberOfChannels = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "NumberOfChannels",
-}, smithy.ShapeTypeInteger, 0)
-
-var PartialResultsStability = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "PartialResultsStability",
-}, smithy.ShapeTypeEnum, 3)
-var PartialResultsStability_HIGH *smithy.Schema
-
-var PartialResultsStability_MEDIUM *smithy.Schema
-
-var PartialResultsStability_LOW *smithy.Schema
-
-var ParticipantRole = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ParticipantRole",
-}, smithy.ShapeTypeEnum, 2)
-var ParticipantRole_AGENT *smithy.Schema
-
-var ParticipantRole_CUSTOMER *smithy.Schema
-
-var _PiiEntityTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "PiiEntityTypes",
-}, smithy.ShapeTypeString, 0)
-
-var PostCallAnalyticsSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "PostCallAnalyticsSettings",
-}, smithy.ShapeTypeStructure, 4)
-var PostCallAnalyticsSettings_OutputLocation *smithy.Schema
-
-var PostCallAnalyticsSettings_DataAccessRoleArn *smithy.Schema
-
-var PostCallAnalyticsSettings_ContentRedactionOutput *smithy.Schema
-
-var PostCallAnalyticsSettings_OutputEncryptionKMSKeyId *smithy.Schema
-
-var PresenterOnlyConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "PresenterOnlyConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var PresenterOnlyConfiguration_PresenterPosition *smithy.Schema
-
-var PresenterPosition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "PresenterPosition",
-}, smithy.ShapeTypeEnum, 4)
-var PresenterPosition_TopLeft *smithy.Schema
-
-var PresenterPosition_TopRight *smithy.Schema
-
-var PresenterPosition_BottomLeft *smithy.Schema
-
-var PresenterPosition_BottomRight *smithy.Schema
-
-var RealTimeAlertConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "RealTimeAlertConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var RealTimeAlertConfiguration_Disabled *smithy.Schema
-
-var RealTimeAlertConfiguration_Rules *smithy.Schema
-
-var RealTimeAlertRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "RealTimeAlertRule",
-}, smithy.ShapeTypeStructure, 4)
-var RealTimeAlertRule_Type *smithy.Schema
-
-var RealTimeAlertRule_KeywordMatchConfiguration *smithy.Schema
-
-var RealTimeAlertRule_SentimentConfiguration *smithy.Schema
-
-var RealTimeAlertRule_IssueDetectionConfiguration *smithy.Schema
-
-var _RealTimeAlertRuleList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "RealTimeAlertRuleList",
-}, smithy.ShapeTypeList, 1)
-var _RealTimeAlertRuleList_member *smithy.Schema
-
-var RealTimeAlertRuleType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "RealTimeAlertRuleType",
-}, smithy.ShapeTypeEnum, 3)
-var RealTimeAlertRuleType_KeywordMatch *smithy.Schema
-
-var RealTimeAlertRuleType_Sentiment *smithy.Schema
-
-var RealTimeAlertRuleType_IssueDetection *smithy.Schema
-
-var RecordingFileFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "RecordingFileFormat",
-}, smithy.ShapeTypeEnum, 2)
-var RecordingFileFormat_Wav *smithy.Schema
-
-var RecordingFileFormat_Opus *smithy.Schema
-
-var RecordingStreamConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "RecordingStreamConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var RecordingStreamConfiguration_StreamArn *smithy.Schema
-
-var _RecordingStreamList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "RecordingStreamList",
-}, smithy.ShapeTypeList, 1)
-var _RecordingStreamList_member *smithy.Schema
-
-var _ReservedStreamCapacity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ReservedStreamCapacity",
-}, smithy.ShapeTypeInteger, 0)
-
-var ResolutionOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ResolutionOption",
-}, smithy.ShapeTypeEnum, 2)
-var ResolutionOption_HD *smithy.Schema
-
-var ResolutionOption_FHD *smithy.Schema
-
-var ResourceLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ResourceLimitExceededException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 400})
-var ResourceLimitExceededException_Code *smithy.Schema
-
-var ResourceLimitExceededException_Message *smithy.Schema
-
-var ResourceLimitExceededException_RequestId *smithy.Schema
-
-var _ResultMax = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ResultMax",
-}, smithy.ShapeTypeInteger, 0)
-
-var _RuleName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "RuleName",
-}, smithy.ShapeTypeString, 0)
-
-var S3BucketSinkConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "S3BucketSinkConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var S3BucketSinkConfiguration_Destination *smithy.Schema
-
-var S3RecordingSinkConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "S3RecordingSinkConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var S3RecordingSinkConfiguration_Destination *smithy.Schema
-
-var S3RecordingSinkConfiguration_RecordingFileFormat *smithy.Schema
-
-var S3RecordingSinkRuntimeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "S3RecordingSinkRuntimeConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var S3RecordingSinkRuntimeConfiguration_Destination *smithy.Schema
-
-var S3RecordingSinkRuntimeConfiguration_RecordingFileFormat *smithy.Schema
-
-var SelectedVideoStreams = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "SelectedVideoStreams",
-}, smithy.ShapeTypeStructure, 2)
-var SelectedVideoStreams_AttendeeIds *smithy.Schema
-
-var SelectedVideoStreams_ExternalUserIds *smithy.Schema
-
-var _SensitiveString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "SensitiveString",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var SentimentConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "SentimentConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var SentimentConfiguration_RuleName *smithy.Schema
-
-var SentimentConfiguration_SentimentType *smithy.Schema
-
-var SentimentConfiguration_TimePeriod *smithy.Schema
-
-var _SentimentTimePeriodInSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "SentimentTimePeriodInSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var SentimentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "SentimentType",
-}, smithy.ShapeTypeEnum, 1)
-var SentimentType_NEGATIVE *smithy.Schema
-
-var ServiceFailureException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ServiceFailureException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 500})
-var ServiceFailureException_Code *smithy.Schema
-
-var ServiceFailureException_Message *smithy.Schema
-
-var ServiceFailureException_RequestId *smithy.Schema
-
-var ServiceUnavailableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ServiceUnavailableException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 503})
-var ServiceUnavailableException_Code *smithy.Schema
-
-var ServiceUnavailableException_Message *smithy.Schema
-
-var ServiceUnavailableException_RequestId *smithy.Schema
-
-var SnsTopicSinkConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "SnsTopicSinkConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var SnsTopicSinkConfiguration_InsightsTarget *smithy.Schema
-
-var SourceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "SourceConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var SourceConfiguration_SelectedVideoStreams *smithy.Schema
-
-var SpeakerSearchTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "SpeakerSearchTask",
-}, smithy.ShapeTypeStructure, 4)
-var SpeakerSearchTask_SpeakerSearchTaskId *smithy.Schema
-
-var SpeakerSearchTask_SpeakerSearchTaskStatus *smithy.Schema
-
-var SpeakerSearchTask_CreatedTimestamp *smithy.Schema
-
-var SpeakerSearchTask_UpdatedTimestamp *smithy.Schema
-
-var SqsQueueSinkConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "SqsQueueSinkConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var SqsQueueSinkConfiguration_InsightsTarget *smithy.Schema
-
-var SseAwsKeyManagementParams = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "SseAwsKeyManagementParams",
-}, smithy.ShapeTypeStructure, 2)
-var SseAwsKeyManagementParams_AwsKmsKeyId *smithy.Schema
-
-var SseAwsKeyManagementParams_AwsKmsEncryptionContext *smithy.Schema
-
-var StreamChannelDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "StreamChannelDefinition",
-}, smithy.ShapeTypeStructure, 2)
-var StreamChannelDefinition_NumberOfChannels *smithy.Schema
-
-var StreamChannelDefinition_ChannelDefinitions *smithy.Schema
-
-var StreamConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "StreamConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var StreamConfiguration_StreamArn *smithy.Schema
-
-var StreamConfiguration_FragmentNumber *smithy.Schema
-
-var StreamConfiguration_StreamChannelDefinition *smithy.Schema
-
-var _Streams = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "Streams",
-}, smithy.ShapeTypeList, 1)
-var _Streams_member *smithy.Schema
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var ThrottledClientException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ThrottledClientException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 429})
-var ThrottledClientException_Code *smithy.Schema
-
-var ThrottledClientException_Message *smithy.Schema
-
-var ThrottledClientException_RequestId *smithy.Schema
-
-var _TileAspectRatio = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "TileAspectRatio",
-}, smithy.ShapeTypeString, 0)
-
-var _TileCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "TileCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var TileOrder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "TileOrder",
-}, smithy.ShapeTypeEnum, 2)
-var TileOrder_JoinSequence *smithy.Schema
-
-var TileOrder_SpeakerSequence *smithy.Schema
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var TimestampRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "TimestampRange",
-}, smithy.ShapeTypeStructure, 2)
-var TimestampRange_StartTimestamp *smithy.Schema
-
-var TimestampRange_EndTimestamp *smithy.Schema
-
-var TranscriptionMessagesConcatenationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "TranscriptionMessagesConcatenationConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var TranscriptionMessagesConcatenationConfiguration_State *smithy.Schema
-
-var UnauthorizedClientException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "UnauthorizedClientException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 401})
-var UnauthorizedClientException_Code *smithy.Schema
-
-var UnauthorizedClientException_Message *smithy.Schema
-
-var UnauthorizedClientException_RequestId *smithy.Schema
-
-var VerticalLayoutConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "VerticalLayoutConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var VerticalLayoutConfiguration_TileOrder *smithy.Schema
-
-var VerticalLayoutConfiguration_TilePosition *smithy.Schema
-
-var VerticalLayoutConfiguration_TileCount *smithy.Schema
-
-var VerticalLayoutConfiguration_TileAspectRatio *smithy.Schema
-
-var VerticalTilePosition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "VerticalTilePosition",
-}, smithy.ShapeTypeEnum, 2)
-var VerticalTilePosition_Left *smithy.Schema
-
-var VerticalTilePosition_Right *smithy.Schema
-
-var VideoArtifactsConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "VideoArtifactsConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var VideoArtifactsConfiguration_State *smithy.Schema
-
-var VideoArtifactsConfiguration_MuxType *smithy.Schema
-
-var VideoAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "VideoAttribute",
-}, smithy.ShapeTypeStructure, 4)
-var VideoAttribute_CornerRadius *smithy.Schema
-
-var VideoAttribute_BorderColor *smithy.Schema
-
-var VideoAttribute_HighlightColor *smithy.Schema
-
-var VideoAttribute_BorderThickness *smithy.Schema
-
-var VideoConcatenationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "VideoConcatenationConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var VideoConcatenationConfiguration_State *smithy.Schema
-
-var VideoMuxType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "VideoMuxType",
-}, smithy.ShapeTypeEnum, 1)
-var VideoMuxType_VideoOnly *smithy.Schema
-
-var VocabularyFilterMethod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "VocabularyFilterMethod",
-}, smithy.ShapeTypeEnum, 3)
-var VocabularyFilterMethod_REMOVE *smithy.Schema
-
-var VocabularyFilterMethod_MASK *smithy.Schema
-
-var VocabularyFilterMethod_TAG *smithy.Schema
-
-var _VocabularyFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "VocabularyFilterName",
-}, smithy.ShapeTypeString, 0)
-
-var _VocabularyFilterNames = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "VocabularyFilterNames",
-}, smithy.ShapeTypeString, 0)
-
-var _VocabularyName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "VocabularyName",
-}, smithy.ShapeTypeString, 0)
-
-var _VocabularyNames = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "VocabularyNames",
-}, smithy.ShapeTypeString, 0)
-
-var VoiceAnalyticsConfigurationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "VoiceAnalyticsConfigurationStatus",
-}, smithy.ShapeTypeEnum, 2)
-var VoiceAnalyticsConfigurationStatus_ENABLED *smithy.Schema
-
-var VoiceAnalyticsConfigurationStatus_DISABLED *smithy.Schema
-
-var VoiceAnalyticsLanguageCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "VoiceAnalyticsLanguageCode",
-}, smithy.ShapeTypeEnum, 1)
-var VoiceAnalyticsLanguageCode_EN_US *smithy.Schema
-
-var VoiceAnalyticsProcessorConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "VoiceAnalyticsProcessorConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var VoiceAnalyticsProcessorConfiguration_SpeakerSearchStatus *smithy.Schema
-
-var VoiceAnalyticsProcessorConfiguration_VoiceToneAnalysisStatus *smithy.Schema
-
-var VoiceEnhancementSinkConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "VoiceEnhancementSinkConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var VoiceEnhancementSinkConfiguration_Disabled *smithy.Schema
-
-var VoiceToneAnalysisTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "VoiceToneAnalysisTask",
-}, smithy.ShapeTypeStructure, 4)
-var VoiceToneAnalysisTask_VoiceToneAnalysisTaskId *smithy.Schema
-
-var VoiceToneAnalysisTask_VoiceToneAnalysisTaskStatus *smithy.Schema
-
-var VoiceToneAnalysisTask_CreatedTimestamp *smithy.Schema
-
-var VoiceToneAnalysisTask_UpdatedTimestamp *smithy.Schema
-
-var CreateMediaCapturePipelineRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "CreateMediaCapturePipelineRequest",
-}, smithy.ShapeTypeStructure, 9)
-var CreateMediaCapturePipelineRequest_SourceType *smithy.Schema
-
-var CreateMediaCapturePipelineRequest_SourceArn *smithy.Schema
-
-var CreateMediaCapturePipelineRequest_SinkType *smithy.Schema
-
-var CreateMediaCapturePipelineRequest_SinkArn *smithy.Schema
-
-var CreateMediaCapturePipelineRequest_ClientRequestToken *smithy.Schema
-
-var CreateMediaCapturePipelineRequest_ChimeSdkMeetingConfiguration *smithy.Schema
-
-var CreateMediaCapturePipelineRequest_SseAwsKeyManagementParams *smithy.Schema
-
-var CreateMediaCapturePipelineRequest_SinkIamRoleArn *smithy.Schema
-
-var CreateMediaCapturePipelineRequest_Tags *smithy.Schema
-
-var CreateMediaCapturePipelineResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "CreateMediaCapturePipelineResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateMediaCapturePipelineResponse_MediaCapturePipeline *smithy.Schema
-
-var CreateMediaConcatenationPipelineRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "CreateMediaConcatenationPipelineRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateMediaConcatenationPipelineRequest_Sources *smithy.Schema
-
-var CreateMediaConcatenationPipelineRequest_Sinks *smithy.Schema
-
-var CreateMediaConcatenationPipelineRequest_ClientRequestToken *smithy.Schema
-
-var CreateMediaConcatenationPipelineRequest_Tags *smithy.Schema
-
-var CreateMediaConcatenationPipelineResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "CreateMediaConcatenationPipelineResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateMediaConcatenationPipelineResponse_MediaConcatenationPipeline *smithy.Schema
-
-var CreateMediaInsightsPipelineConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "CreateMediaInsightsPipelineConfigurationRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateMediaInsightsPipelineConfigurationRequest_MediaInsightsPipelineConfigurationName *smithy.Schema
-
-var CreateMediaInsightsPipelineConfigurationRequest_ResourceAccessRoleArn *smithy.Schema
-
-var CreateMediaInsightsPipelineConfigurationRequest_RealTimeAlertConfiguration *smithy.Schema
-
-var CreateMediaInsightsPipelineConfigurationRequest_Elements *smithy.Schema
-
-var CreateMediaInsightsPipelineConfigurationRequest_Tags *smithy.Schema
-
-var CreateMediaInsightsPipelineConfigurationRequest_ClientRequestToken *smithy.Schema
-
-var CreateMediaInsightsPipelineConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "CreateMediaInsightsPipelineConfigurationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateMediaInsightsPipelineConfigurationResponse_MediaInsightsPipelineConfiguration *smithy.Schema
-
-var CreateMediaInsightsPipelineRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "CreateMediaInsightsPipelineRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateMediaInsightsPipelineRequest_MediaInsightsPipelineConfigurationArn *smithy.Schema
-
-var CreateMediaInsightsPipelineRequest_KinesisVideoStreamSourceRuntimeConfiguration *smithy.Schema
-
-var CreateMediaInsightsPipelineRequest_MediaInsightsRuntimeMetadata *smithy.Schema
-
-var CreateMediaInsightsPipelineRequest_KinesisVideoStreamRecordingSourceRuntimeConfiguration *smithy.Schema
-
-var CreateMediaInsightsPipelineRequest_S3RecordingSinkRuntimeConfiguration *smithy.Schema
-
-var CreateMediaInsightsPipelineRequest_Tags *smithy.Schema
-
-var CreateMediaInsightsPipelineRequest_ClientRequestToken *smithy.Schema
-
-var CreateMediaInsightsPipelineResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "CreateMediaInsightsPipelineResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateMediaInsightsPipelineResponse_MediaInsightsPipeline *smithy.Schema
-
-var CreateMediaLiveConnectorPipelineRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "CreateMediaLiveConnectorPipelineRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateMediaLiveConnectorPipelineRequest_Sources *smithy.Schema
-
-var CreateMediaLiveConnectorPipelineRequest_Sinks *smithy.Schema
-
-var CreateMediaLiveConnectorPipelineRequest_ClientRequestToken *smithy.Schema
-
-var CreateMediaLiveConnectorPipelineRequest_Tags *smithy.Schema
-
-var CreateMediaLiveConnectorPipelineResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "CreateMediaLiveConnectorPipelineResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateMediaLiveConnectorPipelineResponse_MediaLiveConnectorPipeline *smithy.Schema
-
-var CreateMediaPipelineKinesisVideoStreamPoolRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "CreateMediaPipelineKinesisVideoStreamPoolRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateMediaPipelineKinesisVideoStreamPoolRequest_StreamConfiguration *smithy.Schema
-
-var CreateMediaPipelineKinesisVideoStreamPoolRequest_PoolName *smithy.Schema
-
-var CreateMediaPipelineKinesisVideoStreamPoolRequest_ClientRequestToken *smithy.Schema
-
-var CreateMediaPipelineKinesisVideoStreamPoolRequest_Tags *smithy.Schema
-
-var CreateMediaPipelineKinesisVideoStreamPoolResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "CreateMediaPipelineKinesisVideoStreamPoolResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateMediaPipelineKinesisVideoStreamPoolResponse_KinesisVideoStreamPoolConfiguration *smithy.Schema
-
-var CreateMediaStreamPipelineRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "CreateMediaStreamPipelineRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateMediaStreamPipelineRequest_Sources *smithy.Schema
-
-var CreateMediaStreamPipelineRequest_Sinks *smithy.Schema
-
-var CreateMediaStreamPipelineRequest_ClientRequestToken *smithy.Schema
-
-var CreateMediaStreamPipelineRequest_Tags *smithy.Schema
-
-var CreateMediaStreamPipelineResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "CreateMediaStreamPipelineResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateMediaStreamPipelineResponse_MediaStreamPipeline *smithy.Schema
-
-var DeleteMediaCapturePipelineRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "DeleteMediaCapturePipelineRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteMediaCapturePipelineRequest_MediaPipelineId *smithy.Schema
-
-var DeleteMediaInsightsPipelineConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "DeleteMediaInsightsPipelineConfigurationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteMediaInsightsPipelineConfigurationRequest_Identifier *smithy.Schema
-
-var DeleteMediaPipelineRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "DeleteMediaPipelineRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteMediaPipelineRequest_MediaPipelineId *smithy.Schema
-
-var DeleteMediaPipelineKinesisVideoStreamPoolRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "DeleteMediaPipelineKinesisVideoStreamPoolRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteMediaPipelineKinesisVideoStreamPoolRequest_Identifier *smithy.Schema
-
-var GetMediaCapturePipelineRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "GetMediaCapturePipelineRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetMediaCapturePipelineRequest_MediaPipelineId *smithy.Schema
-
-var GetMediaCapturePipelineResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "GetMediaCapturePipelineResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetMediaCapturePipelineResponse_MediaCapturePipeline *smithy.Schema
-
-var GetMediaInsightsPipelineConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "GetMediaInsightsPipelineConfigurationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetMediaInsightsPipelineConfigurationRequest_Identifier *smithy.Schema
-
-var GetMediaInsightsPipelineConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "GetMediaInsightsPipelineConfigurationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetMediaInsightsPipelineConfigurationResponse_MediaInsightsPipelineConfiguration *smithy.Schema
-
-var GetMediaPipelineRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "GetMediaPipelineRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetMediaPipelineRequest_MediaPipelineId *smithy.Schema
-
-var GetMediaPipelineKinesisVideoStreamPoolRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "GetMediaPipelineKinesisVideoStreamPoolRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetMediaPipelineKinesisVideoStreamPoolRequest_Identifier *smithy.Schema
-
-var GetMediaPipelineKinesisVideoStreamPoolResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "GetMediaPipelineKinesisVideoStreamPoolResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetMediaPipelineKinesisVideoStreamPoolResponse_KinesisVideoStreamPoolConfiguration *smithy.Schema
-
-var GetMediaPipelineResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "GetMediaPipelineResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetMediaPipelineResponse_MediaPipeline *smithy.Schema
-
-var GetSpeakerSearchTaskRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "GetSpeakerSearchTaskRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetSpeakerSearchTaskRequest_Identifier *smithy.Schema
-
-var GetSpeakerSearchTaskRequest_SpeakerSearchTaskId *smithy.Schema
-
-var GetSpeakerSearchTaskResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "GetSpeakerSearchTaskResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetSpeakerSearchTaskResponse_SpeakerSearchTask *smithy.Schema
-
-var GetVoiceToneAnalysisTaskRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "GetVoiceToneAnalysisTaskRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetVoiceToneAnalysisTaskRequest_Identifier *smithy.Schema
-
-var GetVoiceToneAnalysisTaskRequest_VoiceToneAnalysisTaskId *smithy.Schema
-
-var GetVoiceToneAnalysisTaskResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "GetVoiceToneAnalysisTaskResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetVoiceToneAnalysisTaskResponse_VoiceToneAnalysisTask *smithy.Schema
-
-var ListMediaCapturePipelinesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ListMediaCapturePipelinesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListMediaCapturePipelinesRequest_NextToken *smithy.Schema
-
-var ListMediaCapturePipelinesRequest_MaxResults *smithy.Schema
-
-var ListMediaCapturePipelinesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ListMediaCapturePipelinesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListMediaCapturePipelinesResponse_MediaCapturePipelines *smithy.Schema
-
-var ListMediaCapturePipelinesResponse_NextToken *smithy.Schema
-
-var ListMediaInsightsPipelineConfigurationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ListMediaInsightsPipelineConfigurationsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListMediaInsightsPipelineConfigurationsRequest_NextToken *smithy.Schema
-
-var ListMediaInsightsPipelineConfigurationsRequest_MaxResults *smithy.Schema
-
-var ListMediaInsightsPipelineConfigurationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ListMediaInsightsPipelineConfigurationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListMediaInsightsPipelineConfigurationsResponse_MediaInsightsPipelineConfigurations *smithy.Schema
-
-var ListMediaInsightsPipelineConfigurationsResponse_NextToken *smithy.Schema
-
-var ListMediaPipelineKinesisVideoStreamPoolsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ListMediaPipelineKinesisVideoStreamPoolsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListMediaPipelineKinesisVideoStreamPoolsRequest_NextToken *smithy.Schema
-
-var ListMediaPipelineKinesisVideoStreamPoolsRequest_MaxResults *smithy.Schema
-
-var ListMediaPipelineKinesisVideoStreamPoolsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ListMediaPipelineKinesisVideoStreamPoolsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListMediaPipelineKinesisVideoStreamPoolsResponse_KinesisVideoStreamPools *smithy.Schema
-
-var ListMediaPipelineKinesisVideoStreamPoolsResponse_NextToken *smithy.Schema
-
-var ListMediaPipelinesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ListMediaPipelinesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListMediaPipelinesRequest_NextToken *smithy.Schema
-
-var ListMediaPipelinesRequest_MaxResults *smithy.Schema
-
-var ListMediaPipelinesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ListMediaPipelinesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListMediaPipelinesResponse_MediaPipelines *smithy.Schema
-
-var ListMediaPipelinesResponse_NextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceARN *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var StartSpeakerSearchTaskRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "StartSpeakerSearchTaskRequest",
-}, smithy.ShapeTypeStructure, 4)
-var StartSpeakerSearchTaskRequest_Identifier *smithy.Schema
-
-var StartSpeakerSearchTaskRequest_VoiceProfileDomainArn *smithy.Schema
-
-var StartSpeakerSearchTaskRequest_KinesisVideoStreamSourceTaskConfiguration *smithy.Schema
-
-var StartSpeakerSearchTaskRequest_ClientRequestToken *smithy.Schema
-
-var StartSpeakerSearchTaskResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "StartSpeakerSearchTaskResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartSpeakerSearchTaskResponse_SpeakerSearchTask *smithy.Schema
-
-var StartVoiceToneAnalysisTaskRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "StartVoiceToneAnalysisTaskRequest",
-}, smithy.ShapeTypeStructure, 4)
-var StartVoiceToneAnalysisTaskRequest_Identifier *smithy.Schema
-
-var StartVoiceToneAnalysisTaskRequest_LanguageCode *smithy.Schema
-
-var StartVoiceToneAnalysisTaskRequest_KinesisVideoStreamSourceTaskConfiguration *smithy.Schema
-
-var StartVoiceToneAnalysisTaskRequest_ClientRequestToken *smithy.Schema
-
-var StartVoiceToneAnalysisTaskResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "StartVoiceToneAnalysisTaskResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartVoiceToneAnalysisTaskResponse_VoiceToneAnalysisTask *smithy.Schema
-
-var StopSpeakerSearchTaskRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "StopSpeakerSearchTaskRequest",
-}, smithy.ShapeTypeStructure, 2)
-var StopSpeakerSearchTaskRequest_Identifier *smithy.Schema
-
-var StopSpeakerSearchTaskRequest_SpeakerSearchTaskId *smithy.Schema
-
-var StopVoiceToneAnalysisTaskRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "StopVoiceToneAnalysisTaskRequest",
-}, smithy.ShapeTypeStructure, 2)
-var StopVoiceToneAnalysisTaskRequest_Identifier *smithy.Schema
-
-var StopVoiceToneAnalysisTaskRequest_VoiceToneAnalysisTaskId *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceARN *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceARN *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateMediaInsightsPipelineConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "UpdateMediaInsightsPipelineConfigurationRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateMediaInsightsPipelineConfigurationRequest_Identifier *smithy.Schema
-
-var UpdateMediaInsightsPipelineConfigurationRequest_ResourceAccessRoleArn *smithy.Schema
-
-var UpdateMediaInsightsPipelineConfigurationRequest_RealTimeAlertConfiguration *smithy.Schema
-
-var UpdateMediaInsightsPipelineConfigurationRequest_Elements *smithy.Schema
-
-var UpdateMediaInsightsPipelineConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "UpdateMediaInsightsPipelineConfigurationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateMediaInsightsPipelineConfigurationResponse_MediaInsightsPipelineConfiguration *smithy.Schema
-
-var UpdateMediaInsightsPipelineStatusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "UpdateMediaInsightsPipelineStatusRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateMediaInsightsPipelineStatusRequest_Identifier *smithy.Schema
-
-var UpdateMediaInsightsPipelineStatusRequest_UpdateStatus *smithy.Schema
-
-var UpdateMediaPipelineKinesisVideoStreamPoolRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "UpdateMediaPipelineKinesisVideoStreamPoolRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateMediaPipelineKinesisVideoStreamPoolRequest_Identifier *smithy.Schema
-
-var UpdateMediaPipelineKinesisVideoStreamPoolRequest_StreamConfiguration *smithy.Schema
-
-var UpdateMediaPipelineKinesisVideoStreamPoolResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmediapipelines",
-	Name:      "UpdateMediaPipelineKinesisVideoStreamPoolResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateMediaPipelineKinesisVideoStreamPoolResponse_KinesisVideoStreamPoolConfiguration *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	ActiveSpeakerPosition_TopLeft = ActiveSpeakerPosition.AddMember("TopLeft", smithyprelude.Unit)
-
-	ActiveSpeakerPosition_TopRight = ActiveSpeakerPosition.AddMember("TopRight", smithyprelude.Unit)
-
-	ActiveSpeakerPosition_BottomLeft = ActiveSpeakerPosition.AddMember("BottomLeft", smithyprelude.Unit)
-
-	ActiveSpeakerPosition_BottomRight = ActiveSpeakerPosition.AddMember("BottomRight", smithyprelude.Unit)
-
-	ActiveSpeakerOnlyConfiguration_ActiveSpeakerPosition = ActiveSpeakerOnlyConfiguration.AddMember("ActiveSpeakerPosition", ActiveSpeakerPosition)
-
-	CallAnalyticsLanguageCode_EN_US = CallAnalyticsLanguageCode.AddMember("EN_US", smithyprelude.Unit)
-
-	CallAnalyticsLanguageCode_EN_GB = CallAnalyticsLanguageCode.AddMember("EN_GB", smithyprelude.Unit)
-
-	CallAnalyticsLanguageCode_ES_US = CallAnalyticsLanguageCode.AddMember("ES_US", smithyprelude.Unit)
-
-	CallAnalyticsLanguageCode_FR_CA = CallAnalyticsLanguageCode.AddMember("FR_CA", smithyprelude.Unit)
-
-	CallAnalyticsLanguageCode_FR_FR = CallAnalyticsLanguageCode.AddMember("FR_FR", smithyprelude.Unit)
-
-	CallAnalyticsLanguageCode_EN_AU = CallAnalyticsLanguageCode.AddMember("EN_AU", smithyprelude.Unit)
-
-	CallAnalyticsLanguageCode_IT_IT = CallAnalyticsLanguageCode.AddMember("IT_IT", smithyprelude.Unit)
-
-	CallAnalyticsLanguageCode_DE_DE = CallAnalyticsLanguageCode.AddMember("DE_DE", smithyprelude.Unit)
-
-	CallAnalyticsLanguageCode_PT_BR = CallAnalyticsLanguageCode.AddMember("PT_BR", smithyprelude.Unit)
-
-	VocabularyFilterMethod_REMOVE = VocabularyFilterMethod.AddMember("REMOVE", smithyprelude.Unit)
-
-	VocabularyFilterMethod_MASK = VocabularyFilterMethod.AddMember("MASK", smithyprelude.Unit)
-
-	VocabularyFilterMethod_TAG = VocabularyFilterMethod.AddMember("TAG", smithyprelude.Unit)
-
-	PartialResultsStability_HIGH = PartialResultsStability.AddMember("HIGH", smithyprelude.Unit)
-
-	PartialResultsStability_MEDIUM = PartialResultsStability.AddMember("MEDIUM", smithyprelude.Unit)
-
-	PartialResultsStability_LOW = PartialResultsStability.AddMember("LOW", smithyprelude.Unit)
-
-	ContentType_PII = ContentType.AddMember("PII", smithyprelude.Unit)
-
-	ContentRedactionOutput_REDACTED = ContentRedactionOutput.AddMember("REDACTED", smithyprelude.Unit)
-
-	ContentRedactionOutput_REDACTED_AND_UNREDACTED = ContentRedactionOutput.AddMember("REDACTED_AND_UNREDACTED", smithyprelude.Unit)
-
-	PostCallAnalyticsSettings_OutputLocation = PostCallAnalyticsSettings.AddMember("OutputLocation", _String)
-
-	PostCallAnalyticsSettings_DataAccessRoleArn = PostCallAnalyticsSettings.AddMember("DataAccessRoleArn", _String)
-
-	PostCallAnalyticsSettings_ContentRedactionOutput = PostCallAnalyticsSettings.AddMember("ContentRedactionOutput", ContentRedactionOutput)
-
-	PostCallAnalyticsSettings_OutputEncryptionKMSKeyId = PostCallAnalyticsSettings.AddMember("OutputEncryptionKMSKeyId", _String)
-
-	_CategoryNameList_member = _CategoryNameList.AddMember("member", _CategoryName)
-
-	AmazonTranscribeCallAnalyticsProcessorConfiguration_LanguageCode = AmazonTranscribeCallAnalyticsProcessorConfiguration.AddMember("LanguageCode", CallAnalyticsLanguageCode)
-
-	AmazonTranscribeCallAnalyticsProcessorConfiguration_VocabularyName = AmazonTranscribeCallAnalyticsProcessorConfiguration.AddMember("VocabularyName", _VocabularyName)
-
-	AmazonTranscribeCallAnalyticsProcessorConfiguration_VocabularyFilterName = AmazonTranscribeCallAnalyticsProcessorConfiguration.AddMember("VocabularyFilterName", _VocabularyFilterName)
-
-	AmazonTranscribeCallAnalyticsProcessorConfiguration_VocabularyFilterMethod = AmazonTranscribeCallAnalyticsProcessorConfiguration.AddMember("VocabularyFilterMethod", VocabularyFilterMethod)
-
-	AmazonTranscribeCallAnalyticsProcessorConfiguration_LanguageModelName = AmazonTranscribeCallAnalyticsProcessorConfiguration.AddMember("LanguageModelName", _ModelName)
-
-	AmazonTranscribeCallAnalyticsProcessorConfiguration_EnablePartialResultsStabilization = AmazonTranscribeCallAnalyticsProcessorConfiguration.AddMember("EnablePartialResultsStabilization", _Boolean)
-
-	AmazonTranscribeCallAnalyticsProcessorConfiguration_PartialResultsStability = AmazonTranscribeCallAnalyticsProcessorConfiguration.AddMember("PartialResultsStability", PartialResultsStability)
-
-	AmazonTranscribeCallAnalyticsProcessorConfiguration_ContentIdentificationType = AmazonTranscribeCallAnalyticsProcessorConfiguration.AddMember("ContentIdentificationType", ContentType)
-
-	AmazonTranscribeCallAnalyticsProcessorConfiguration_ContentRedactionType = AmazonTranscribeCallAnalyticsProcessorConfiguration.AddMember("ContentRedactionType", ContentType)
-
-	AmazonTranscribeCallAnalyticsProcessorConfiguration_PiiEntityTypes = AmazonTranscribeCallAnalyticsProcessorConfiguration.AddMember("PiiEntityTypes", _PiiEntityTypes)
-
-	AmazonTranscribeCallAnalyticsProcessorConfiguration_FilterPartialResults = AmazonTranscribeCallAnalyticsProcessorConfiguration.AddMember("FilterPartialResults", _Boolean)
-
-	AmazonTranscribeCallAnalyticsProcessorConfiguration_PostCallAnalyticsSettings = AmazonTranscribeCallAnalyticsProcessorConfiguration.AddMember("PostCallAnalyticsSettings", PostCallAnalyticsSettings)
-
-	AmazonTranscribeCallAnalyticsProcessorConfiguration_CallAnalyticsStreamCategories = AmazonTranscribeCallAnalyticsProcessorConfiguration.AddMember("CallAnalyticsStreamCategories", _CategoryNameList)
-
-	AmazonTranscribeProcessorConfiguration_LanguageCode = AmazonTranscribeProcessorConfiguration.AddMember("LanguageCode", CallAnalyticsLanguageCode)
-
-	AmazonTranscribeProcessorConfiguration_VocabularyName = AmazonTranscribeProcessorConfiguration.AddMember("VocabularyName", _VocabularyName)
-
-	AmazonTranscribeProcessorConfiguration_VocabularyFilterName = AmazonTranscribeProcessorConfiguration.AddMember("VocabularyFilterName", _VocabularyFilterName)
-
-	AmazonTranscribeProcessorConfiguration_VocabularyFilterMethod = AmazonTranscribeProcessorConfiguration.AddMember("VocabularyFilterMethod", VocabularyFilterMethod)
-
-	AmazonTranscribeProcessorConfiguration_ShowSpeakerLabel = AmazonTranscribeProcessorConfiguration.AddMember("ShowSpeakerLabel", _Boolean)
-
-	AmazonTranscribeProcessorConfiguration_EnablePartialResultsStabilization = AmazonTranscribeProcessorConfiguration.AddMember("EnablePartialResultsStabilization", _Boolean)
-
-	AmazonTranscribeProcessorConfiguration_PartialResultsStability = AmazonTranscribeProcessorConfiguration.AddMember("PartialResultsStability", PartialResultsStability)
-
-	AmazonTranscribeProcessorConfiguration_ContentIdentificationType = AmazonTranscribeProcessorConfiguration.AddMember("ContentIdentificationType", ContentType)
-
-	AmazonTranscribeProcessorConfiguration_ContentRedactionType = AmazonTranscribeProcessorConfiguration.AddMember("ContentRedactionType", ContentType)
-
-	AmazonTranscribeProcessorConfiguration_PiiEntityTypes = AmazonTranscribeProcessorConfiguration.AddMember("PiiEntityTypes", _PiiEntityTypes)
-
-	AmazonTranscribeProcessorConfiguration_LanguageModelName = AmazonTranscribeProcessorConfiguration.AddMember("LanguageModelName", _ModelName)
-
-	AmazonTranscribeProcessorConfiguration_FilterPartialResults = AmazonTranscribeProcessorConfiguration.AddMember("FilterPartialResults", _Boolean)
-
-	AmazonTranscribeProcessorConfiguration_IdentifyLanguage = AmazonTranscribeProcessorConfiguration.AddMember("IdentifyLanguage", _Boolean)
-
-	AmazonTranscribeProcessorConfiguration_IdentifyMultipleLanguages = AmazonTranscribeProcessorConfiguration.AddMember("IdentifyMultipleLanguages", _Boolean)
-
-	AmazonTranscribeProcessorConfiguration_LanguageOptions = AmazonTranscribeProcessorConfiguration.AddMember("LanguageOptions", _LanguageOptions)
-
-	AmazonTranscribeProcessorConfiguration_PreferredLanguage = AmazonTranscribeProcessorConfiguration.AddMember("PreferredLanguage", CallAnalyticsLanguageCode)
-
-	AmazonTranscribeProcessorConfiguration_VocabularyNames = AmazonTranscribeProcessorConfiguration.AddMember("VocabularyNames", _VocabularyNames)
-
-	AmazonTranscribeProcessorConfiguration_VocabularyFilterNames = AmazonTranscribeProcessorConfiguration.AddMember("VocabularyFilterNames", _VocabularyFilterNames)
-
-	AudioArtifactsConcatenationState_Enabled = AudioArtifactsConcatenationState.AddMember("Enabled", smithyprelude.Unit)
-
-	AudioConcatenationConfiguration_State = AudioConcatenationConfiguration.AddMember("State", AudioArtifactsConcatenationState)
-
-	ArtifactsConcatenationState_Enabled = ArtifactsConcatenationState.AddMember("Enabled", smithyprelude.Unit)
-
-	ArtifactsConcatenationState_Disabled = ArtifactsConcatenationState.AddMember("Disabled", smithyprelude.Unit)
-
-	VideoConcatenationConfiguration_State = VideoConcatenationConfiguration.AddMember("State", ArtifactsConcatenationState)
-
-	ContentConcatenationConfiguration_State = ContentConcatenationConfiguration.AddMember("State", ArtifactsConcatenationState)
-
-	DataChannelConcatenationConfiguration_State = DataChannelConcatenationConfiguration.AddMember("State", ArtifactsConcatenationState)
-
-	TranscriptionMessagesConcatenationConfiguration_State = TranscriptionMessagesConcatenationConfiguration.AddMember("State", ArtifactsConcatenationState)
-
-	MeetingEventsConcatenationConfiguration_State = MeetingEventsConcatenationConfiguration.AddMember("State", ArtifactsConcatenationState)
-
-	CompositedVideoConcatenationConfiguration_State = CompositedVideoConcatenationConfiguration.AddMember("State", ArtifactsConcatenationState)
-
-	ArtifactsConcatenationConfiguration_Audio = ArtifactsConcatenationConfiguration.AddMember("Audio", AudioConcatenationConfiguration)
-
-	ArtifactsConcatenationConfiguration_Video = ArtifactsConcatenationConfiguration.AddMember("Video", VideoConcatenationConfiguration)
-
-	ArtifactsConcatenationConfiguration_Content = ArtifactsConcatenationConfiguration.AddMember("Content", ContentConcatenationConfiguration)
-
-	ArtifactsConcatenationConfiguration_DataChannel = ArtifactsConcatenationConfiguration.AddMember("DataChannel", DataChannelConcatenationConfiguration)
-
-	ArtifactsConcatenationConfiguration_TranscriptionMessages = ArtifactsConcatenationConfiguration.AddMember("TranscriptionMessages", TranscriptionMessagesConcatenationConfiguration)
-
-	ArtifactsConcatenationConfiguration_MeetingEvents = ArtifactsConcatenationConfiguration.AddMember("MeetingEvents", MeetingEventsConcatenationConfiguration)
-
-	ArtifactsConcatenationConfiguration_CompositedVideo = ArtifactsConcatenationConfiguration.AddMember("CompositedVideo", CompositedVideoConcatenationConfiguration)
-
-	AudioMuxType_AudioOnly = AudioMuxType.AddMember("AudioOnly", smithyprelude.Unit)
-
-	AudioMuxType_AudioWithActiveSpeakerVideo = AudioMuxType.AddMember("AudioWithActiveSpeakerVideo", smithyprelude.Unit)
-
-	AudioMuxType_AudioWithCompositedVideo = AudioMuxType.AddMember("AudioWithCompositedVideo", smithyprelude.Unit)
-
-	AudioArtifactsConfiguration_MuxType = AudioArtifactsConfiguration.AddMember("MuxType", AudioMuxType)
-
-	ArtifactsState_Enabled = ArtifactsState.AddMember("Enabled", smithyprelude.Unit)
-
-	ArtifactsState_Disabled = ArtifactsState.AddMember("Disabled", smithyprelude.Unit)
-
-	VideoMuxType_VideoOnly = VideoMuxType.AddMember("VideoOnly", smithyprelude.Unit)
-
-	VideoArtifactsConfiguration_State = VideoArtifactsConfiguration.AddMember("State", ArtifactsState)
-
-	VideoArtifactsConfiguration_MuxType = VideoArtifactsConfiguration.AddMember("MuxType", VideoMuxType)
-
-	ContentMuxType_ContentOnly = ContentMuxType.AddMember("ContentOnly", smithyprelude.Unit)
-
-	ContentArtifactsConfiguration_State = ContentArtifactsConfiguration.AddMember("State", ArtifactsState)
-
-	ContentArtifactsConfiguration_MuxType = ContentArtifactsConfiguration.AddMember("MuxType", ContentMuxType)
-
-	LayoutOption_GridView = LayoutOption.AddMember("GridView", smithyprelude.Unit)
-
-	ResolutionOption_HD = ResolutionOption.AddMember("HD", smithyprelude.Unit)
-
-	ResolutionOption_FHD = ResolutionOption.AddMember("FHD", smithyprelude.Unit)
-
-	ContentShareLayoutOption_PresenterOnly = ContentShareLayoutOption.AddMember("PresenterOnly", smithyprelude.Unit)
-
-	ContentShareLayoutOption_Horizontal = ContentShareLayoutOption.AddMember("Horizontal", smithyprelude.Unit)
-
-	ContentShareLayoutOption_Vertical = ContentShareLayoutOption.AddMember("Vertical", smithyprelude.Unit)
-
-	ContentShareLayoutOption_ActiveSpeakerOnly = ContentShareLayoutOption.AddMember("ActiveSpeakerOnly", smithyprelude.Unit)
-
-	PresenterPosition_TopLeft = PresenterPosition.AddMember("TopLeft", smithyprelude.Unit)
-
-	PresenterPosition_TopRight = PresenterPosition.AddMember("TopRight", smithyprelude.Unit)
-
-	PresenterPosition_BottomLeft = PresenterPosition.AddMember("BottomLeft", smithyprelude.Unit)
-
-	PresenterPosition_BottomRight = PresenterPosition.AddMember("BottomRight", smithyprelude.Unit)
-
-	PresenterOnlyConfiguration_PresenterPosition = PresenterOnlyConfiguration.AddMember("PresenterPosition", PresenterPosition)
-
-	TileOrder_JoinSequence = TileOrder.AddMember("JoinSequence", smithyprelude.Unit)
-
-	TileOrder_SpeakerSequence = TileOrder.AddMember("SpeakerSequence", smithyprelude.Unit)
-
-	HorizontalTilePosition_Top = HorizontalTilePosition.AddMember("Top", smithyprelude.Unit)
-
-	HorizontalTilePosition_Bottom = HorizontalTilePosition.AddMember("Bottom", smithyprelude.Unit)
-
-	HorizontalLayoutConfiguration_TileOrder = HorizontalLayoutConfiguration.AddMember("TileOrder", TileOrder)
-
-	HorizontalLayoutConfiguration_TilePosition = HorizontalLayoutConfiguration.AddMember("TilePosition", HorizontalTilePosition)
-
-	HorizontalLayoutConfiguration_TileCount = HorizontalLayoutConfiguration.AddMember("TileCount", _TileCount)
-
-	HorizontalLayoutConfiguration_TileAspectRatio = HorizontalLayoutConfiguration.AddMember("TileAspectRatio", _TileAspectRatio)
-
-	VerticalTilePosition_Left = VerticalTilePosition.AddMember("Left", smithyprelude.Unit)
-
-	VerticalTilePosition_Right = VerticalTilePosition.AddMember("Right", smithyprelude.Unit)
-
-	VerticalLayoutConfiguration_TileOrder = VerticalLayoutConfiguration.AddMember("TileOrder", TileOrder)
-
-	VerticalLayoutConfiguration_TilePosition = VerticalLayoutConfiguration.AddMember("TilePosition", VerticalTilePosition)
-
-	VerticalLayoutConfiguration_TileCount = VerticalLayoutConfiguration.AddMember("TileCount", _TileCount)
-
-	VerticalLayoutConfiguration_TileAspectRatio = VerticalLayoutConfiguration.AddMember("TileAspectRatio", _TileAspectRatio)
-
-	BorderColor_Black = BorderColor.AddMember("Black", smithyprelude.Unit)
-
-	BorderColor_Blue = BorderColor.AddMember("Blue", smithyprelude.Unit)
-
-	BorderColor_Red = BorderColor.AddMember("Red", smithyprelude.Unit)
-
-	BorderColor_Green = BorderColor.AddMember("Green", smithyprelude.Unit)
-
-	BorderColor_White = BorderColor.AddMember("White", smithyprelude.Unit)
-
-	BorderColor_Yellow = BorderColor.AddMember("Yellow", smithyprelude.Unit)
-
-	HighlightColor_Black = HighlightColor.AddMember("Black", smithyprelude.Unit)
-
-	HighlightColor_Blue = HighlightColor.AddMember("Blue", smithyprelude.Unit)
-
-	HighlightColor_Red = HighlightColor.AddMember("Red", smithyprelude.Unit)
-
-	HighlightColor_Green = HighlightColor.AddMember("Green", smithyprelude.Unit)
-
-	HighlightColor_White = HighlightColor.AddMember("White", smithyprelude.Unit)
-
-	HighlightColor_Yellow = HighlightColor.AddMember("Yellow", smithyprelude.Unit)
-
-	VideoAttribute_CornerRadius = VideoAttribute.AddMember("CornerRadius", _CornerRadius)
-
-	VideoAttribute_BorderColor = VideoAttribute.AddMember("BorderColor", BorderColor)
-
-	VideoAttribute_HighlightColor = VideoAttribute.AddMember("HighlightColor", HighlightColor)
-
-	VideoAttribute_BorderThickness = VideoAttribute.AddMember("BorderThickness", _BorderThickness)
-
-	CanvasOrientation_Landscape = CanvasOrientation.AddMember("Landscape", smithyprelude.Unit)
-
-	CanvasOrientation_Portrait = CanvasOrientation.AddMember("Portrait", smithyprelude.Unit)
-
-	GridViewConfiguration_ContentShareLayout = GridViewConfiguration.AddMember("ContentShareLayout", ContentShareLayoutOption)
-
-	GridViewConfiguration_PresenterOnlyConfiguration = GridViewConfiguration.AddMember("PresenterOnlyConfiguration", PresenterOnlyConfiguration)
-
-	GridViewConfiguration_ActiveSpeakerOnlyConfiguration = GridViewConfiguration.AddMember("ActiveSpeakerOnlyConfiguration", ActiveSpeakerOnlyConfiguration)
-
-	GridViewConfiguration_HorizontalLayoutConfiguration = GridViewConfiguration.AddMember("HorizontalLayoutConfiguration", HorizontalLayoutConfiguration)
-
-	GridViewConfiguration_VerticalLayoutConfiguration = GridViewConfiguration.AddMember("VerticalLayoutConfiguration", VerticalLayoutConfiguration)
-
-	GridViewConfiguration_VideoAttribute = GridViewConfiguration.AddMember("VideoAttribute", VideoAttribute)
-
-	GridViewConfiguration_CanvasOrientation = GridViewConfiguration.AddMember("CanvasOrientation", CanvasOrientation)
-
-	CompositedVideoArtifactsConfiguration_Layout = CompositedVideoArtifactsConfiguration.AddMember("Layout", LayoutOption)
-
-	CompositedVideoArtifactsConfiguration_Resolution = CompositedVideoArtifactsConfiguration.AddMember("Resolution", ResolutionOption)
-
-	CompositedVideoArtifactsConfiguration_GridViewConfiguration = CompositedVideoArtifactsConfiguration.AddMember("GridViewConfiguration", GridViewConfiguration)
-
-	ArtifactsConfiguration_Audio = ArtifactsConfiguration.AddMember("Audio", AudioArtifactsConfiguration)
-
-	ArtifactsConfiguration_Video = ArtifactsConfiguration.AddMember("Video", VideoArtifactsConfiguration)
-
-	ArtifactsConfiguration_Content = ArtifactsConfiguration.AddMember("Content", ContentArtifactsConfiguration)
-
-	ArtifactsConfiguration_CompositedVideo = ArtifactsConfiguration.AddMember("CompositedVideo", CompositedVideoArtifactsConfiguration)
-
-	_AttendeeIdList_member = _AttendeeIdList.AddMember("member", _GuidString)
-
-	AudioChannelsOption_Stereo = AudioChannelsOption.AddMember("Stereo", smithyprelude.Unit)
-
-	AudioChannelsOption_Mono = AudioChannelsOption.AddMember("Mono", smithyprelude.Unit)
-
-	ErrorCode_BadRequest = ErrorCode.AddMember("BadRequest", smithyprelude.Unit)
-
-	ErrorCode_Forbidden = ErrorCode.AddMember("Forbidden", smithyprelude.Unit)
-
-	ErrorCode_NotFound = ErrorCode.AddMember("NotFound", smithyprelude.Unit)
-
-	ErrorCode_ResourceLimitExceeded = ErrorCode.AddMember("ResourceLimitExceeded", smithyprelude.Unit)
-
-	ErrorCode_ServiceFailure = ErrorCode.AddMember("ServiceFailure", smithyprelude.Unit)
-
-	ErrorCode_ServiceUnavailable = ErrorCode.AddMember("ServiceUnavailable", smithyprelude.Unit)
-
-	ErrorCode_Throttling = ErrorCode.AddMember("Throttling", smithyprelude.Unit)
-
-	BadRequestException_Code = BadRequestException.AddMember("Code", ErrorCode)
-
-	BadRequestException_Message = BadRequestException.AddMember("Message", _String)
-
-	BadRequestException_RequestId = BadRequestException.AddMember("RequestId", _String)
-
-	ParticipantRole_AGENT = ParticipantRole.AddMember("AGENT", smithyprelude.Unit)
-
-	ParticipantRole_CUSTOMER = ParticipantRole.AddMember("CUSTOMER", smithyprelude.Unit)
-
-	ChannelDefinition_ChannelId = ChannelDefinition.AddMember("ChannelId", _ChannelId)
-
-	ChannelDefinition_ParticipantRole = ChannelDefinition.AddMember("ParticipantRole", ParticipantRole)
-
-	_ChannelDefinitions_member = _ChannelDefinitions.AddMember("member", ChannelDefinition)
-
-	ChimeSdkMeetingConcatenationConfiguration_ArtifactsConfiguration = ChimeSdkMeetingConcatenationConfiguration.AddMember("ArtifactsConfiguration", ArtifactsConcatenationConfiguration)
-
-	_ExternalUserIdList_member = _ExternalUserIdList.AddMember("member", _ExternalUserIdType)
-
-	SelectedVideoStreams_AttendeeIds = SelectedVideoStreams.AddMember("AttendeeIds", _AttendeeIdList)
-
-	SelectedVideoStreams_ExternalUserIds = SelectedVideoStreams.AddMember("ExternalUserIds", _ExternalUserIdList)
-
-	SourceConfiguration_SelectedVideoStreams = SourceConfiguration.AddMember("SelectedVideoStreams", SelectedVideoStreams)
-
-	ChimeSdkMeetingConfiguration_SourceConfiguration = ChimeSdkMeetingConfiguration.AddMember("SourceConfiguration", SourceConfiguration)
-
-	ChimeSdkMeetingConfiguration_ArtifactsConfiguration = ChimeSdkMeetingConfiguration.AddMember("ArtifactsConfiguration", ArtifactsConfiguration)
-
-	LiveConnectorMuxType_AudioWithCompositedVideo = LiveConnectorMuxType.AddMember("AudioWithCompositedVideo", smithyprelude.Unit)
-
-	LiveConnectorMuxType_AudioWithActiveSpeakerVideo = LiveConnectorMuxType.AddMember("AudioWithActiveSpeakerVideo", smithyprelude.Unit)
-
-	ChimeSdkMeetingLiveConnectorConfiguration_Arn = ChimeSdkMeetingLiveConnectorConfiguration.AddMember("Arn", _Arn)
-
-	ChimeSdkMeetingLiveConnectorConfiguration_MuxType = ChimeSdkMeetingLiveConnectorConfiguration.AddMember("MuxType", LiveConnectorMuxType)
-
-	ChimeSdkMeetingLiveConnectorConfiguration_CompositedVideo = ChimeSdkMeetingLiveConnectorConfiguration.AddMember("CompositedVideo", CompositedVideoArtifactsConfiguration)
-
-	ChimeSdkMeetingLiveConnectorConfiguration_SourceConfiguration = ChimeSdkMeetingLiveConnectorConfiguration.AddMember("SourceConfiguration", SourceConfiguration)
-
-	ConcatenationSinkType_S3Bucket = ConcatenationSinkType.AddMember("S3Bucket", smithyprelude.Unit)
-
-	S3BucketSinkConfiguration_Destination = S3BucketSinkConfiguration.AddMember("Destination", _Arn)
-
-	ConcatenationSink_Type = ConcatenationSink.AddMember("Type", ConcatenationSinkType)
-
-	ConcatenationSink_S3BucketSinkConfiguration = ConcatenationSink.AddMember("S3BucketSinkConfiguration", S3BucketSinkConfiguration)
-
-	_ConcatenationSinkList_member = _ConcatenationSinkList.AddMember("member", ConcatenationSink)
-
-	ConcatenationSourceType_MediaCapturePipeline = ConcatenationSourceType.AddMember("MediaCapturePipeline", smithyprelude.Unit)
-
-	MediaCapturePipelineSourceConfiguration_MediaPipelineArn = MediaCapturePipelineSourceConfiguration.AddMember("MediaPipelineArn", _Arn)
-
-	MediaCapturePipelineSourceConfiguration_ChimeSdkMeetingConfiguration = MediaCapturePipelineSourceConfiguration.AddMember("ChimeSdkMeetingConfiguration", ChimeSdkMeetingConcatenationConfiguration)
-
-	ConcatenationSource_Type = ConcatenationSource.AddMember("Type", ConcatenationSourceType)
-
-	ConcatenationSource_MediaCapturePipelineSourceConfiguration = ConcatenationSource.AddMember("MediaCapturePipelineSourceConfiguration", MediaCapturePipelineSourceConfiguration)
-
-	_ConcatenationSourceList_member = _ConcatenationSourceList.AddMember("member", ConcatenationSource)
-
-	ConflictException_Code = ConflictException.AddMember("Code", ErrorCode)
-
-	ConflictException_Message = ConflictException.AddMember("Message", _String)
-
-	ConflictException_RequestId = ConflictException.AddMember("RequestId", _String)
-
-	ForbiddenException_Code = ForbiddenException.AddMember("Code", ErrorCode)
-
-	ForbiddenException_Message = ForbiddenException.AddMember("Message", _String)
-
-	ForbiddenException_RequestId = ForbiddenException.AddMember("RequestId", _String)
-
-	FragmentSelectorType_ProducerTimestamp = FragmentSelectorType.AddMember("ProducerTimestamp", smithyprelude.Unit)
-
-	FragmentSelectorType_ServerTimestamp = FragmentSelectorType.AddMember("ServerTimestamp", smithyprelude.Unit)
-
-	TimestampRange_StartTimestamp = TimestampRange.AddMember("StartTimestamp", _Timestamp)
-
-	TimestampRange_EndTimestamp = TimestampRange.AddMember("EndTimestamp", _Timestamp)
-
-	FragmentSelector_FragmentSelectorType = FragmentSelector.AddMember("FragmentSelectorType", FragmentSelectorType)
-
-	FragmentSelector_TimestampRange = FragmentSelector.AddMember("TimestampRange", TimestampRange)
-
-	IssueDetectionConfiguration_RuleName = IssueDetectionConfiguration.AddMember("RuleName", _RuleName)
-
-	_KeywordMatchWordList_member = _KeywordMatchWordList.AddMember("member", _Keyword)
-
-	KeywordMatchConfiguration_RuleName = KeywordMatchConfiguration.AddMember("RuleName", _RuleName)
-
-	KeywordMatchConfiguration_Keywords = KeywordMatchConfiguration.AddMember("Keywords", _KeywordMatchWordList)
-
-	KeywordMatchConfiguration_Negate = KeywordMatchConfiguration.AddMember("Negate", _Boolean)
-
-	KinesisDataStreamSinkConfiguration_InsightsTarget = KinesisDataStreamSinkConfiguration.AddMember("InsightsTarget", _Arn)
-
-	KinesisVideoStreamConfiguration_Region = KinesisVideoStreamConfiguration.AddMember("Region", _AwsRegion)
-
-	KinesisVideoStreamConfiguration_DataRetentionInHours = KinesisVideoStreamConfiguration.AddMember("DataRetentionInHours", _DataRetentionInHours)
-
-	KinesisVideoStreamConfigurationUpdate_DataRetentionInHours = KinesisVideoStreamConfigurationUpdate.AddMember("DataRetentionInHours", _DataRetentionChangeInHours)
-
-	KinesisVideoStreamPoolStatus_CREATING = KinesisVideoStreamPoolStatus.AddMember("CREATING", smithyprelude.Unit)
-
-	KinesisVideoStreamPoolStatus_ACTIVE = KinesisVideoStreamPoolStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	KinesisVideoStreamPoolStatus_UPDATING = KinesisVideoStreamPoolStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	KinesisVideoStreamPoolStatus_DELETING = KinesisVideoStreamPoolStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	KinesisVideoStreamPoolStatus_FAILED = KinesisVideoStreamPoolStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	KinesisVideoStreamPoolConfiguration_PoolArn = KinesisVideoStreamPoolConfiguration.AddMember("PoolArn", _Arn)
-
-	KinesisVideoStreamPoolConfiguration_PoolName = KinesisVideoStreamPoolConfiguration.AddMember("PoolName", _KinesisVideoStreamPoolName)
-
-	KinesisVideoStreamPoolConfiguration_PoolId = KinesisVideoStreamPoolConfiguration.AddMember("PoolId", _KinesisVideoStreamPoolId)
-
-	KinesisVideoStreamPoolConfiguration_PoolStatus = KinesisVideoStreamPoolConfiguration.AddMember("PoolStatus", KinesisVideoStreamPoolStatus)
-
-	KinesisVideoStreamPoolConfiguration_PoolSize = KinesisVideoStreamPoolConfiguration.AddMember("PoolSize", _KinesisVideoStreamPoolSize)
-
-	KinesisVideoStreamPoolConfiguration_StreamConfiguration = KinesisVideoStreamPoolConfiguration.AddMember("StreamConfiguration", KinesisVideoStreamConfiguration)
-
-	KinesisVideoStreamPoolConfiguration_CreatedTimestamp = KinesisVideoStreamPoolConfiguration.AddMember("CreatedTimestamp", _Iso8601Timestamp)
-
-	KinesisVideoStreamPoolConfiguration_UpdatedTimestamp = KinesisVideoStreamPoolConfiguration.AddMember("UpdatedTimestamp", _Iso8601Timestamp)
-
-	KinesisVideoStreamPoolSummary_PoolName = KinesisVideoStreamPoolSummary.AddMember("PoolName", _KinesisVideoStreamPoolName)
-
-	KinesisVideoStreamPoolSummary_PoolId = KinesisVideoStreamPoolSummary.AddMember("PoolId", _KinesisVideoStreamPoolId)
-
-	KinesisVideoStreamPoolSummary_PoolArn = KinesisVideoStreamPoolSummary.AddMember("PoolArn", _Arn)
-
-	_KinesisVideoStreamPoolSummaryList_member = _KinesisVideoStreamPoolSummaryList.AddMember("member", KinesisVideoStreamPoolSummary)
-
-	RecordingStreamConfiguration_StreamArn = RecordingStreamConfiguration.AddMember("StreamArn", _KinesisVideoStreamArn)
-
-	_RecordingStreamList_member = _RecordingStreamList.AddMember("member", RecordingStreamConfiguration)
-
-	KinesisVideoStreamRecordingSourceRuntimeConfiguration_Streams = KinesisVideoStreamRecordingSourceRuntimeConfiguration.AddMember("Streams", _RecordingStreamList)
-
-	KinesisVideoStreamRecordingSourceRuntimeConfiguration_FragmentSelector = KinesisVideoStreamRecordingSourceRuntimeConfiguration.AddMember("FragmentSelector", FragmentSelector)
-
-	StreamChannelDefinition_NumberOfChannels = StreamChannelDefinition.AddMember("NumberOfChannels", _NumberOfChannels)
-
-	StreamChannelDefinition_ChannelDefinitions = StreamChannelDefinition.AddMember("ChannelDefinitions", _ChannelDefinitions)
-
-	StreamConfiguration_StreamArn = StreamConfiguration.AddMember("StreamArn", _KinesisVideoStreamArn)
-
-	StreamConfiguration_FragmentNumber = StreamConfiguration.AddMember("FragmentNumber", _FragmentNumberString)
-
-	StreamConfiguration_StreamChannelDefinition = StreamConfiguration.AddMember("StreamChannelDefinition", StreamChannelDefinition)
-
-	_Streams_member = _Streams.AddMember("member", StreamConfiguration)
-
-	MediaEncoding_PCM = MediaEncoding.AddMember("PCM", smithyprelude.Unit)
-
-	KinesisVideoStreamSourceRuntimeConfiguration_Streams = KinesisVideoStreamSourceRuntimeConfiguration.AddMember("Streams", _Streams)
-
-	KinesisVideoStreamSourceRuntimeConfiguration_MediaEncoding = KinesisVideoStreamSourceRuntimeConfiguration.AddMember("MediaEncoding", MediaEncoding)
-
-	KinesisVideoStreamSourceRuntimeConfiguration_MediaSampleRate = KinesisVideoStreamSourceRuntimeConfiguration.AddMember("MediaSampleRate", _MediaSampleRateHertz)
-
-	KinesisVideoStreamSourceTaskConfiguration_StreamArn = KinesisVideoStreamSourceTaskConfiguration.AddMember("StreamArn", _KinesisVideoStreamArn)
-
-	KinesisVideoStreamSourceTaskConfiguration_ChannelId = KinesisVideoStreamSourceTaskConfiguration.AddMember("ChannelId", _ChannelId)
-
-	KinesisVideoStreamSourceTaskConfiguration_FragmentNumber = KinesisVideoStreamSourceTaskConfiguration.AddMember("FragmentNumber", _FragmentNumberString)
-
-	LambdaFunctionSinkConfiguration_InsightsTarget = LambdaFunctionSinkConfiguration.AddMember("InsightsTarget", _Arn)
-
-	LiveConnectorRTMPConfiguration_Url = LiveConnectorRTMPConfiguration.AddMember("Url", _SensitiveString)
-
-	LiveConnectorRTMPConfiguration_AudioChannels = LiveConnectorRTMPConfiguration.AddMember("AudioChannels", AudioChannelsOption)
-
-	LiveConnectorRTMPConfiguration_AudioSampleRate = LiveConnectorRTMPConfiguration.AddMember("AudioSampleRate", _AudioSampleRateOption)
-
-	LiveConnectorSinkType_RTMP = LiveConnectorSinkType.AddMember("RTMP", smithyprelude.Unit)
-
-	LiveConnectorSinkConfiguration_SinkType = LiveConnectorSinkConfiguration.AddMember("SinkType", LiveConnectorSinkType)
-
-	LiveConnectorSinkConfiguration_RTMPConfiguration = LiveConnectorSinkConfiguration.AddMember("RTMPConfiguration", LiveConnectorRTMPConfiguration)
-
-	_LiveConnectorSinkList_member = _LiveConnectorSinkList.AddMember("member", LiveConnectorSinkConfiguration)
-
-	LiveConnectorSourceType_ChimeSdkMeeting = LiveConnectorSourceType.AddMember("ChimeSdkMeeting", smithyprelude.Unit)
-
-	LiveConnectorSourceConfiguration_SourceType = LiveConnectorSourceConfiguration.AddMember("SourceType", LiveConnectorSourceType)
-
-	LiveConnectorSourceConfiguration_ChimeSdkMeetingLiveConnectorConfiguration = LiveConnectorSourceConfiguration.AddMember("ChimeSdkMeetingLiveConnectorConfiguration", ChimeSdkMeetingLiveConnectorConfiguration)
-
-	_LiveConnectorSourceList_member = _LiveConnectorSourceList.AddMember("member", LiveConnectorSourceConfiguration)
-
-	MediaPipelineSourceType_ChimeSdkMeeting = MediaPipelineSourceType.AddMember("ChimeSdkMeeting", smithyprelude.Unit)
-
-	MediaPipelineStatus_Initializing = MediaPipelineStatus.AddMember("Initializing", smithyprelude.Unit)
-
-	MediaPipelineStatus_InProgress = MediaPipelineStatus.AddMember("InProgress", smithyprelude.Unit)
-
-	MediaPipelineStatus_Failed = MediaPipelineStatus.AddMember("Failed", smithyprelude.Unit)
-
-	MediaPipelineStatus_Stopping = MediaPipelineStatus.AddMember("Stopping", smithyprelude.Unit)
-
-	MediaPipelineStatus_Stopped = MediaPipelineStatus.AddMember("Stopped", smithyprelude.Unit)
-
-	MediaPipelineStatus_Paused = MediaPipelineStatus.AddMember("Paused", smithyprelude.Unit)
-
-	MediaPipelineStatus_NotStarted = MediaPipelineStatus.AddMember("NotStarted", smithyprelude.Unit)
-
-	MediaPipelineSinkType_S3Bucket = MediaPipelineSinkType.AddMember("S3Bucket", smithyprelude.Unit)
-
-	SseAwsKeyManagementParams_AwsKmsKeyId = SseAwsKeyManagementParams.AddMember("AwsKmsKeyId", _String)
-
-	SseAwsKeyManagementParams_AwsKmsEncryptionContext = SseAwsKeyManagementParams.AddMember("AwsKmsEncryptionContext", _String)
-
-	MediaCapturePipeline_MediaPipelineId = MediaCapturePipeline.AddMember("MediaPipelineId", _GuidString)
-
-	MediaCapturePipeline_MediaPipelineArn = MediaCapturePipeline.AddMember("MediaPipelineArn", _AmazonResourceName)
-
-	MediaCapturePipeline_SourceType = MediaCapturePipeline.AddMember("SourceType", MediaPipelineSourceType)
-
-	MediaCapturePipeline_SourceArn = MediaCapturePipeline.AddMember("SourceArn", _Arn)
-
-	MediaCapturePipeline_Status = MediaCapturePipeline.AddMember("Status", MediaPipelineStatus)
-
-	MediaCapturePipeline_SinkType = MediaCapturePipeline.AddMember("SinkType", MediaPipelineSinkType)
-
-	MediaCapturePipeline_SinkArn = MediaCapturePipeline.AddMember("SinkArn", _Arn)
-
-	MediaCapturePipeline_CreatedTimestamp = MediaCapturePipeline.AddMember("CreatedTimestamp", _Iso8601Timestamp)
-
-	MediaCapturePipeline_UpdatedTimestamp = MediaCapturePipeline.AddMember("UpdatedTimestamp", _Iso8601Timestamp)
-
-	MediaCapturePipeline_ChimeSdkMeetingConfiguration = MediaCapturePipeline.AddMember("ChimeSdkMeetingConfiguration", ChimeSdkMeetingConfiguration)
-
-	MediaCapturePipeline_SseAwsKeyManagementParams = MediaCapturePipeline.AddMember("SseAwsKeyManagementParams", SseAwsKeyManagementParams)
-
-	MediaCapturePipeline_SinkIamRoleArn = MediaCapturePipeline.AddMember("SinkIamRoleArn", _Arn)
-
-	MediaCapturePipelineSummary_MediaPipelineId = MediaCapturePipelineSummary.AddMember("MediaPipelineId", _GuidString)
-
-	MediaCapturePipelineSummary_MediaPipelineArn = MediaCapturePipelineSummary.AddMember("MediaPipelineArn", _AmazonResourceName)
-
-	_MediaCapturePipelineSummaryList_member = _MediaCapturePipelineSummaryList.AddMember("member", MediaCapturePipelineSummary)
-
-	MediaConcatenationPipeline_MediaPipelineId = MediaConcatenationPipeline.AddMember("MediaPipelineId", _GuidString)
-
-	MediaConcatenationPipeline_MediaPipelineArn = MediaConcatenationPipeline.AddMember("MediaPipelineArn", _AmazonResourceName)
-
-	MediaConcatenationPipeline_Sources = MediaConcatenationPipeline.AddMember("Sources", _ConcatenationSourceList)
-
-	MediaConcatenationPipeline_Sinks = MediaConcatenationPipeline.AddMember("Sinks", _ConcatenationSinkList)
-
-	MediaConcatenationPipeline_Status = MediaConcatenationPipeline.AddMember("Status", MediaPipelineStatus)
-
-	MediaConcatenationPipeline_CreatedTimestamp = MediaConcatenationPipeline.AddMember("CreatedTimestamp", _Iso8601Timestamp)
-
-	MediaConcatenationPipeline_UpdatedTimestamp = MediaConcatenationPipeline.AddMember("UpdatedTimestamp", _Iso8601Timestamp)
-
-	_MediaInsightsRuntimeMetadata_key = _MediaInsightsRuntimeMetadata.AddMember("key", _NonEmptyString)
-
-	_MediaInsightsRuntimeMetadata_value = _MediaInsightsRuntimeMetadata.AddMember("value", _String)
-
-	RecordingFileFormat_Wav = RecordingFileFormat.AddMember("Wav", smithyprelude.Unit)
-
-	RecordingFileFormat_Opus = RecordingFileFormat.AddMember("Opus", smithyprelude.Unit)
-
-	S3RecordingSinkRuntimeConfiguration_Destination = S3RecordingSinkRuntimeConfiguration.AddMember("Destination", _Arn)
-
-	S3RecordingSinkRuntimeConfiguration_RecordingFileFormat = S3RecordingSinkRuntimeConfiguration.AddMember("RecordingFileFormat", RecordingFileFormat)
-
-	MediaInsightsPipelineConfigurationElementType_AMAZON_TRANSCRIBE_CALL_ANALYTICS_PROCESSOR = MediaInsightsPipelineConfigurationElementType.AddMember("AMAZON_TRANSCRIBE_CALL_ANALYTICS_PROCESSOR", smithyprelude.Unit)
-
-	MediaInsightsPipelineConfigurationElementType_VOICE_ANALYTICS_PROCESSOR = MediaInsightsPipelineConfigurationElementType.AddMember("VOICE_ANALYTICS_PROCESSOR", smithyprelude.Unit)
-
-	MediaInsightsPipelineConfigurationElementType_AMAZON_TRANSCRIBE_PROCESSOR = MediaInsightsPipelineConfigurationElementType.AddMember("AMAZON_TRANSCRIBE_PROCESSOR", smithyprelude.Unit)
-
-	MediaInsightsPipelineConfigurationElementType_KINESIS_DATA_STREAM_SINK = MediaInsightsPipelineConfigurationElementType.AddMember("KINESIS_DATA_STREAM_SINK", smithyprelude.Unit)
-
-	MediaInsightsPipelineConfigurationElementType_LAMBDA_FUNCTION_SINK = MediaInsightsPipelineConfigurationElementType.AddMember("LAMBDA_FUNCTION_SINK", smithyprelude.Unit)
-
-	MediaInsightsPipelineConfigurationElementType_SQS_QUEUE_SINK = MediaInsightsPipelineConfigurationElementType.AddMember("SQS_QUEUE_SINK", smithyprelude.Unit)
-
-	MediaInsightsPipelineConfigurationElementType_SNS_TOPIC_SINK = MediaInsightsPipelineConfigurationElementType.AddMember("SNS_TOPIC_SINK", smithyprelude.Unit)
-
-	MediaInsightsPipelineConfigurationElementType_S3_RECORDING_SINK = MediaInsightsPipelineConfigurationElementType.AddMember("S3_RECORDING_SINK", smithyprelude.Unit)
-
-	MediaInsightsPipelineConfigurationElementType_VOICE_ENHANCEMENT_SINK = MediaInsightsPipelineConfigurationElementType.AddMember("VOICE_ENHANCEMENT_SINK", smithyprelude.Unit)
-
-	MediaPipelineElementStatus_NotStarted = MediaPipelineElementStatus.AddMember("NotStarted", smithyprelude.Unit)
-
-	MediaPipelineElementStatus_NotSupported = MediaPipelineElementStatus.AddMember("NotSupported", smithyprelude.Unit)
-
-	MediaPipelineElementStatus_Initializing = MediaPipelineElementStatus.AddMember("Initializing", smithyprelude.Unit)
-
-	MediaPipelineElementStatus_InProgress = MediaPipelineElementStatus.AddMember("InProgress", smithyprelude.Unit)
-
-	MediaPipelineElementStatus_Failed = MediaPipelineElementStatus.AddMember("Failed", smithyprelude.Unit)
-
-	MediaPipelineElementStatus_Stopping = MediaPipelineElementStatus.AddMember("Stopping", smithyprelude.Unit)
-
-	MediaPipelineElementStatus_Stopped = MediaPipelineElementStatus.AddMember("Stopped", smithyprelude.Unit)
-
-	MediaPipelineElementStatus_Paused = MediaPipelineElementStatus.AddMember("Paused", smithyprelude.Unit)
-
-	MediaInsightsPipelineElementStatus_Type = MediaInsightsPipelineElementStatus.AddMember("Type", MediaInsightsPipelineConfigurationElementType)
-
-	MediaInsightsPipelineElementStatus_Status = MediaInsightsPipelineElementStatus.AddMember("Status", MediaPipelineElementStatus)
-
-	_MediaInsightsPipelineElementStatuses_member = _MediaInsightsPipelineElementStatuses.AddMember("member", MediaInsightsPipelineElementStatus)
-
-	MediaInsightsPipeline_MediaPipelineId = MediaInsightsPipeline.AddMember("MediaPipelineId", _GuidString)
-
-	MediaInsightsPipeline_MediaPipelineArn = MediaInsightsPipeline.AddMember("MediaPipelineArn", _Arn)
-
-	MediaInsightsPipeline_MediaInsightsPipelineConfigurationArn = MediaInsightsPipeline.AddMember("MediaInsightsPipelineConfigurationArn", _Arn)
-
-	MediaInsightsPipeline_Status = MediaInsightsPipeline.AddMember("Status", MediaPipelineStatus)
-
-	MediaInsightsPipeline_KinesisVideoStreamSourceRuntimeConfiguration = MediaInsightsPipeline.AddMember("KinesisVideoStreamSourceRuntimeConfiguration", KinesisVideoStreamSourceRuntimeConfiguration)
-
-	MediaInsightsPipeline_MediaInsightsRuntimeMetadata = MediaInsightsPipeline.AddMember("MediaInsightsRuntimeMetadata", _MediaInsightsRuntimeMetadata)
-
-	MediaInsightsPipeline_KinesisVideoStreamRecordingSourceRuntimeConfiguration = MediaInsightsPipeline.AddMember("KinesisVideoStreamRecordingSourceRuntimeConfiguration", KinesisVideoStreamRecordingSourceRuntimeConfiguration)
-
-	MediaInsightsPipeline_S3RecordingSinkRuntimeConfiguration = MediaInsightsPipeline.AddMember("S3RecordingSinkRuntimeConfiguration", S3RecordingSinkRuntimeConfiguration)
-
-	MediaInsightsPipeline_CreatedTimestamp = MediaInsightsPipeline.AddMember("CreatedTimestamp", _Iso8601Timestamp)
-
-	MediaInsightsPipeline_ElementStatuses = MediaInsightsPipeline.AddMember("ElementStatuses", _MediaInsightsPipelineElementStatuses)
-
-	RealTimeAlertRuleType_KeywordMatch = RealTimeAlertRuleType.AddMember("KeywordMatch", smithyprelude.Unit)
-
-	RealTimeAlertRuleType_Sentiment = RealTimeAlertRuleType.AddMember("Sentiment", smithyprelude.Unit)
-
-	RealTimeAlertRuleType_IssueDetection = RealTimeAlertRuleType.AddMember("IssueDetection", smithyprelude.Unit)
-
-	SentimentType_NEGATIVE = SentimentType.AddMember("NEGATIVE", smithyprelude.Unit)
-
-	SentimentConfiguration_RuleName = SentimentConfiguration.AddMember("RuleName", _RuleName)
-
-	SentimentConfiguration_SentimentType = SentimentConfiguration.AddMember("SentimentType", SentimentType)
-
-	SentimentConfiguration_TimePeriod = SentimentConfiguration.AddMember("TimePeriod", _SentimentTimePeriodInSeconds)
-
-	RealTimeAlertRule_Type = RealTimeAlertRule.AddMember("Type", RealTimeAlertRuleType)
-
-	RealTimeAlertRule_KeywordMatchConfiguration = RealTimeAlertRule.AddMember("KeywordMatchConfiguration", KeywordMatchConfiguration)
-
-	RealTimeAlertRule_SentimentConfiguration = RealTimeAlertRule.AddMember("SentimentConfiguration", SentimentConfiguration)
-
-	RealTimeAlertRule_IssueDetectionConfiguration = RealTimeAlertRule.AddMember("IssueDetectionConfiguration", IssueDetectionConfiguration)
-
-	_RealTimeAlertRuleList_member = _RealTimeAlertRuleList.AddMember("member", RealTimeAlertRule)
-
-	RealTimeAlertConfiguration_Disabled = RealTimeAlertConfiguration.AddMember("Disabled", _Boolean)
-
-	RealTimeAlertConfiguration_Rules = RealTimeAlertConfiguration.AddMember("Rules", _RealTimeAlertRuleList)
-
-	S3RecordingSinkConfiguration_Destination = S3RecordingSinkConfiguration.AddMember("Destination", _Arn)
-
-	S3RecordingSinkConfiguration_RecordingFileFormat = S3RecordingSinkConfiguration.AddMember("RecordingFileFormat", RecordingFileFormat)
-
-	VoiceAnalyticsConfigurationStatus_ENABLED = VoiceAnalyticsConfigurationStatus.AddMember("ENABLED", smithyprelude.Unit)
-
-	VoiceAnalyticsConfigurationStatus_DISABLED = VoiceAnalyticsConfigurationStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	VoiceAnalyticsProcessorConfiguration_SpeakerSearchStatus = VoiceAnalyticsProcessorConfiguration.AddMember("SpeakerSearchStatus", VoiceAnalyticsConfigurationStatus)
-
-	VoiceAnalyticsProcessorConfiguration_VoiceToneAnalysisStatus = VoiceAnalyticsProcessorConfiguration.AddMember("VoiceToneAnalysisStatus", VoiceAnalyticsConfigurationStatus)
-
-	SqsQueueSinkConfiguration_InsightsTarget = SqsQueueSinkConfiguration.AddMember("InsightsTarget", _Arn)
-
-	SnsTopicSinkConfiguration_InsightsTarget = SnsTopicSinkConfiguration.AddMember("InsightsTarget", _Arn)
-
-	VoiceEnhancementSinkConfiguration_Disabled = VoiceEnhancementSinkConfiguration.AddMember("Disabled", _Boolean)
-
-	MediaInsightsPipelineConfigurationElement_Type = MediaInsightsPipelineConfigurationElement.AddMember("Type", MediaInsightsPipelineConfigurationElementType)
-
-	MediaInsightsPipelineConfigurationElement_AmazonTranscribeCallAnalyticsProcessorConfiguration = MediaInsightsPipelineConfigurationElement.AddMember("AmazonTranscribeCallAnalyticsProcessorConfiguration", AmazonTranscribeCallAnalyticsProcessorConfiguration)
-
-	MediaInsightsPipelineConfigurationElement_AmazonTranscribeProcessorConfiguration = MediaInsightsPipelineConfigurationElement.AddMember("AmazonTranscribeProcessorConfiguration", AmazonTranscribeProcessorConfiguration)
-
-	MediaInsightsPipelineConfigurationElement_KinesisDataStreamSinkConfiguration = MediaInsightsPipelineConfigurationElement.AddMember("KinesisDataStreamSinkConfiguration", KinesisDataStreamSinkConfiguration)
-
-	MediaInsightsPipelineConfigurationElement_S3RecordingSinkConfiguration = MediaInsightsPipelineConfigurationElement.AddMember("S3RecordingSinkConfiguration", S3RecordingSinkConfiguration)
-
-	MediaInsightsPipelineConfigurationElement_VoiceAnalyticsProcessorConfiguration = MediaInsightsPipelineConfigurationElement.AddMember("VoiceAnalyticsProcessorConfiguration", VoiceAnalyticsProcessorConfiguration)
-
-	MediaInsightsPipelineConfigurationElement_LambdaFunctionSinkConfiguration = MediaInsightsPipelineConfigurationElement.AddMember("LambdaFunctionSinkConfiguration", LambdaFunctionSinkConfiguration)
-
-	MediaInsightsPipelineConfigurationElement_SqsQueueSinkConfiguration = MediaInsightsPipelineConfigurationElement.AddMember("SqsQueueSinkConfiguration", SqsQueueSinkConfiguration)
-
-	MediaInsightsPipelineConfigurationElement_SnsTopicSinkConfiguration = MediaInsightsPipelineConfigurationElement.AddMember("SnsTopicSinkConfiguration", SnsTopicSinkConfiguration)
-
-	MediaInsightsPipelineConfigurationElement_VoiceEnhancementSinkConfiguration = MediaInsightsPipelineConfigurationElement.AddMember("VoiceEnhancementSinkConfiguration", VoiceEnhancementSinkConfiguration)
-
-	_MediaInsightsPipelineConfigurationElements_member = _MediaInsightsPipelineConfigurationElements.AddMember("member", MediaInsightsPipelineConfigurationElement)
-
-	MediaInsightsPipelineConfiguration_MediaInsightsPipelineConfigurationName = MediaInsightsPipelineConfiguration.AddMember("MediaInsightsPipelineConfigurationName", _MediaInsightsPipelineConfigurationNameString)
-
-	MediaInsightsPipelineConfiguration_MediaInsightsPipelineConfigurationArn = MediaInsightsPipelineConfiguration.AddMember("MediaInsightsPipelineConfigurationArn", _Arn)
-
-	MediaInsightsPipelineConfiguration_ResourceAccessRoleArn = MediaInsightsPipelineConfiguration.AddMember("ResourceAccessRoleArn", _Arn)
-
-	MediaInsightsPipelineConfiguration_RealTimeAlertConfiguration = MediaInsightsPipelineConfiguration.AddMember("RealTimeAlertConfiguration", RealTimeAlertConfiguration)
-
-	MediaInsightsPipelineConfiguration_Elements = MediaInsightsPipelineConfiguration.AddMember("Elements", _MediaInsightsPipelineConfigurationElements)
-
-	MediaInsightsPipelineConfiguration_MediaInsightsPipelineConfigurationId = MediaInsightsPipelineConfiguration.AddMember("MediaInsightsPipelineConfigurationId", _GuidString)
-
-	MediaInsightsPipelineConfiguration_CreatedTimestamp = MediaInsightsPipelineConfiguration.AddMember("CreatedTimestamp", _Iso8601Timestamp)
-
-	MediaInsightsPipelineConfiguration_UpdatedTimestamp = MediaInsightsPipelineConfiguration.AddMember("UpdatedTimestamp", _Iso8601Timestamp)
-
-	MediaInsightsPipelineConfigurationSummary_MediaInsightsPipelineConfigurationName = MediaInsightsPipelineConfigurationSummary.AddMember("MediaInsightsPipelineConfigurationName", _MediaInsightsPipelineConfigurationNameString)
-
-	MediaInsightsPipelineConfigurationSummary_MediaInsightsPipelineConfigurationId = MediaInsightsPipelineConfigurationSummary.AddMember("MediaInsightsPipelineConfigurationId", _GuidString)
-
-	MediaInsightsPipelineConfigurationSummary_MediaInsightsPipelineConfigurationArn = MediaInsightsPipelineConfigurationSummary.AddMember("MediaInsightsPipelineConfigurationArn", _Arn)
-
-	_MediaInsightsPipelineConfigurationSummaryList_member = _MediaInsightsPipelineConfigurationSummaryList.AddMember("member", MediaInsightsPipelineConfigurationSummary)
-
-	MediaLiveConnectorPipeline_Sources = MediaLiveConnectorPipeline.AddMember("Sources", _LiveConnectorSourceList)
-
-	MediaLiveConnectorPipeline_Sinks = MediaLiveConnectorPipeline.AddMember("Sinks", _LiveConnectorSinkList)
-
-	MediaLiveConnectorPipeline_MediaPipelineId = MediaLiveConnectorPipeline.AddMember("MediaPipelineId", _GuidString)
-
-	MediaLiveConnectorPipeline_MediaPipelineArn = MediaLiveConnectorPipeline.AddMember("MediaPipelineArn", _AmazonResourceName)
-
-	MediaLiveConnectorPipeline_Status = MediaLiveConnectorPipeline.AddMember("Status", MediaPipelineStatus)
-
-	MediaLiveConnectorPipeline_CreatedTimestamp = MediaLiveConnectorPipeline.AddMember("CreatedTimestamp", _Iso8601Timestamp)
-
-	MediaLiveConnectorPipeline_UpdatedTimestamp = MediaLiveConnectorPipeline.AddMember("UpdatedTimestamp", _Iso8601Timestamp)
-
-	MediaStreamSource_SourceType = MediaStreamSource.AddMember("SourceType", MediaPipelineSourceType)
-
-	MediaStreamSource_SourceArn = MediaStreamSource.AddMember("SourceArn", _Arn)
-
-	_MediaStreamSourceList_member = _MediaStreamSourceList.AddMember("member", MediaStreamSource)
-
-	MediaStreamPipelineSinkType_KinesisVideoStreamPool = MediaStreamPipelineSinkType.AddMember("KinesisVideoStreamPool", smithyprelude.Unit)
-
-	MediaStreamType_MixedAudio = MediaStreamType.AddMember("MixedAudio", smithyprelude.Unit)
-
-	MediaStreamType_IndividualAudio = MediaStreamType.AddMember("IndividualAudio", smithyprelude.Unit)
-
-	MediaStreamSink_SinkArn = MediaStreamSink.AddMember("SinkArn", _Arn)
-
-	MediaStreamSink_SinkType = MediaStreamSink.AddMember("SinkType", MediaStreamPipelineSinkType)
-
-	MediaStreamSink_ReservedStreamCapacity = MediaStreamSink.AddMember("ReservedStreamCapacity", _ReservedStreamCapacity)
-
-	MediaStreamSink_MediaStreamType = MediaStreamSink.AddMember("MediaStreamType", MediaStreamType)
-
-	_MediaStreamSinkList_member = _MediaStreamSinkList.AddMember("member", MediaStreamSink)
-
-	MediaStreamPipeline_MediaPipelineId = MediaStreamPipeline.AddMember("MediaPipelineId", _GuidString)
-
-	MediaStreamPipeline_MediaPipelineArn = MediaStreamPipeline.AddMember("MediaPipelineArn", _AmazonResourceName)
-
-	MediaStreamPipeline_CreatedTimestamp = MediaStreamPipeline.AddMember("CreatedTimestamp", _Iso8601Timestamp)
-
-	MediaStreamPipeline_UpdatedTimestamp = MediaStreamPipeline.AddMember("UpdatedTimestamp", _Iso8601Timestamp)
-
-	MediaStreamPipeline_Status = MediaStreamPipeline.AddMember("Status", MediaPipelineStatus)
-
-	MediaStreamPipeline_Sources = MediaStreamPipeline.AddMember("Sources", _MediaStreamSourceList)
-
-	MediaStreamPipeline_Sinks = MediaStreamPipeline.AddMember("Sinks", _MediaStreamSinkList)
-
-	MediaPipeline_MediaCapturePipeline = MediaPipeline.AddMember("MediaCapturePipeline", MediaCapturePipeline)
-
-	MediaPipeline_MediaLiveConnectorPipeline = MediaPipeline.AddMember("MediaLiveConnectorPipeline", MediaLiveConnectorPipeline)
-
-	MediaPipeline_MediaConcatenationPipeline = MediaPipeline.AddMember("MediaConcatenationPipeline", MediaConcatenationPipeline)
-
-	MediaPipeline_MediaInsightsPipeline = MediaPipeline.AddMember("MediaInsightsPipeline", MediaInsightsPipeline)
-
-	MediaPipeline_MediaStreamPipeline = MediaPipeline.AddMember("MediaStreamPipeline", MediaStreamPipeline)
-
-	MediaPipelineSummary_MediaPipelineId = MediaPipelineSummary.AddMember("MediaPipelineId", _GuidString)
-
-	MediaPipelineSummary_MediaPipelineArn = MediaPipelineSummary.AddMember("MediaPipelineArn", _AmazonResourceName)
-
-	_MediaPipelineList_member = _MediaPipelineList.AddMember("member", MediaPipelineSummary)
-
-	MediaPipelineStatusUpdate_Pause = MediaPipelineStatusUpdate.AddMember("Pause", smithyprelude.Unit)
-
-	MediaPipelineStatusUpdate_Resume = MediaPipelineStatusUpdate.AddMember("Resume", smithyprelude.Unit)
-
-	MediaPipelineTaskStatus_NotStarted = MediaPipelineTaskStatus.AddMember("NotStarted", smithyprelude.Unit)
-
-	MediaPipelineTaskStatus_Initializing = MediaPipelineTaskStatus.AddMember("Initializing", smithyprelude.Unit)
-
-	MediaPipelineTaskStatus_InProgress = MediaPipelineTaskStatus.AddMember("InProgress", smithyprelude.Unit)
-
-	MediaPipelineTaskStatus_Failed = MediaPipelineTaskStatus.AddMember("Failed", smithyprelude.Unit)
-
-	MediaPipelineTaskStatus_Stopping = MediaPipelineTaskStatus.AddMember("Stopping", smithyprelude.Unit)
-
-	MediaPipelineTaskStatus_Stopped = MediaPipelineTaskStatus.AddMember("Stopped", smithyprelude.Unit)
-
-	NotFoundException_Code = NotFoundException.AddMember("Code", ErrorCode)
-
-	NotFoundException_Message = NotFoundException.AddMember("Message", _String)
-
-	NotFoundException_RequestId = NotFoundException.AddMember("RequestId", _String)
-
-	ResourceLimitExceededException_Code = ResourceLimitExceededException.AddMember("Code", ErrorCode)
-
-	ResourceLimitExceededException_Message = ResourceLimitExceededException.AddMember("Message", _String)
-
-	ResourceLimitExceededException_RequestId = ResourceLimitExceededException.AddMember("RequestId", _String)
-
-	ServiceFailureException_Code = ServiceFailureException.AddMember("Code", ErrorCode)
-
-	ServiceFailureException_Message = ServiceFailureException.AddMember("Message", _String)
-
-	ServiceFailureException_RequestId = ServiceFailureException.AddMember("RequestId", _String)
-
-	ServiceUnavailableException_Code = ServiceUnavailableException.AddMember("Code", ErrorCode)
-
-	ServiceUnavailableException_Message = ServiceUnavailableException.AddMember("Message", _String)
-
-	ServiceUnavailableException_RequestId = ServiceUnavailableException.AddMember("RequestId", _String)
-
-	SpeakerSearchTask_SpeakerSearchTaskId = SpeakerSearchTask.AddMember("SpeakerSearchTaskId", _GuidString)
-
-	SpeakerSearchTask_SpeakerSearchTaskStatus = SpeakerSearchTask.AddMember("SpeakerSearchTaskStatus", MediaPipelineTaskStatus)
-
-	SpeakerSearchTask_CreatedTimestamp = SpeakerSearchTask.AddMember("CreatedTimestamp", _Iso8601Timestamp)
-
-	SpeakerSearchTask_UpdatedTimestamp = SpeakerSearchTask.AddMember("UpdatedTimestamp", _Iso8601Timestamp)
-
-	Tag_Key = Tag.AddMember("Key", _TagKey)
-
-	Tag_Value = Tag.AddMember("Value", _TagValue)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
-	ThrottledClientException_Code = ThrottledClientException.AddMember("Code", ErrorCode)
-
-	ThrottledClientException_Message = ThrottledClientException.AddMember("Message", _String)
-
-	ThrottledClientException_RequestId = ThrottledClientException.AddMember("RequestId", _String)
-
-	UnauthorizedClientException_Code = UnauthorizedClientException.AddMember("Code", ErrorCode)
-
-	UnauthorizedClientException_Message = UnauthorizedClientException.AddMember("Message", _String)
-
-	UnauthorizedClientException_RequestId = UnauthorizedClientException.AddMember("RequestId", _String)
-
-	VoiceAnalyticsLanguageCode_EN_US = VoiceAnalyticsLanguageCode.AddMember("EN_US", smithyprelude.Unit)
-
-	VoiceToneAnalysisTask_VoiceToneAnalysisTaskId = VoiceToneAnalysisTask.AddMember("VoiceToneAnalysisTaskId", _GuidString)
-
-	VoiceToneAnalysisTask_VoiceToneAnalysisTaskStatus = VoiceToneAnalysisTask.AddMember("VoiceToneAnalysisTaskStatus", MediaPipelineTaskStatus)
-
-	VoiceToneAnalysisTask_CreatedTimestamp = VoiceToneAnalysisTask.AddMember("CreatedTimestamp", _Iso8601Timestamp)
-
-	VoiceToneAnalysisTask_UpdatedTimestamp = VoiceToneAnalysisTask.AddMember("UpdatedTimestamp", _Iso8601Timestamp)
-
-	CreateMediaCapturePipelineRequest_SourceType = CreateMediaCapturePipelineRequest.AddMember("SourceType", MediaPipelineSourceType)
-
-	CreateMediaCapturePipelineRequest_SourceArn = CreateMediaCapturePipelineRequest.AddMember("SourceArn", _Arn)
-
-	CreateMediaCapturePipelineRequest_SinkType = CreateMediaCapturePipelineRequest.AddMember("SinkType", MediaPipelineSinkType)
-
-	CreateMediaCapturePipelineRequest_SinkArn = CreateMediaCapturePipelineRequest.AddMember("SinkArn", _Arn)
-
-	CreateMediaCapturePipelineRequest_ClientRequestToken = CreateMediaCapturePipelineRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateMediaCapturePipelineRequest_ChimeSdkMeetingConfiguration = CreateMediaCapturePipelineRequest.AddMember("ChimeSdkMeetingConfiguration", ChimeSdkMeetingConfiguration)
-
-	CreateMediaCapturePipelineRequest_SseAwsKeyManagementParams = CreateMediaCapturePipelineRequest.AddMember("SseAwsKeyManagementParams", SseAwsKeyManagementParams)
-
-	CreateMediaCapturePipelineRequest_SinkIamRoleArn = CreateMediaCapturePipelineRequest.AddMember("SinkIamRoleArn", _Arn)
-
-	CreateMediaCapturePipelineRequest_Tags = CreateMediaCapturePipelineRequest.AddMember("Tags", _TagList)
-
-	CreateMediaCapturePipelineResponse_MediaCapturePipeline = CreateMediaCapturePipelineResponse.AddMember("MediaCapturePipeline", MediaCapturePipeline)
-
-	CreateMediaConcatenationPipelineRequest_Sources = CreateMediaConcatenationPipelineRequest.AddMember("Sources", _ConcatenationSourceList)
-
-	CreateMediaConcatenationPipelineRequest_Sinks = CreateMediaConcatenationPipelineRequest.AddMember("Sinks", _ConcatenationSinkList)
-
-	CreateMediaConcatenationPipelineRequest_ClientRequestToken = CreateMediaConcatenationPipelineRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateMediaConcatenationPipelineRequest_Tags = CreateMediaConcatenationPipelineRequest.AddMember("Tags", _TagList)
-
-	CreateMediaConcatenationPipelineResponse_MediaConcatenationPipeline = CreateMediaConcatenationPipelineResponse.AddMember("MediaConcatenationPipeline", MediaConcatenationPipeline)
-
-	CreateMediaInsightsPipelineConfigurationRequest_MediaInsightsPipelineConfigurationName = CreateMediaInsightsPipelineConfigurationRequest.AddMember("MediaInsightsPipelineConfigurationName", _MediaInsightsPipelineConfigurationNameString)
-
-	CreateMediaInsightsPipelineConfigurationRequest_ResourceAccessRoleArn = CreateMediaInsightsPipelineConfigurationRequest.AddMember("ResourceAccessRoleArn", _Arn)
-
-	CreateMediaInsightsPipelineConfigurationRequest_RealTimeAlertConfiguration = CreateMediaInsightsPipelineConfigurationRequest.AddMember("RealTimeAlertConfiguration", RealTimeAlertConfiguration)
-
-	CreateMediaInsightsPipelineConfigurationRequest_Elements = CreateMediaInsightsPipelineConfigurationRequest.AddMember("Elements", _MediaInsightsPipelineConfigurationElements)
-
-	CreateMediaInsightsPipelineConfigurationRequest_Tags = CreateMediaInsightsPipelineConfigurationRequest.AddMember("Tags", _TagList)
-
-	CreateMediaInsightsPipelineConfigurationRequest_ClientRequestToken = CreateMediaInsightsPipelineConfigurationRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateMediaInsightsPipelineConfigurationResponse_MediaInsightsPipelineConfiguration = CreateMediaInsightsPipelineConfigurationResponse.AddMember("MediaInsightsPipelineConfiguration", MediaInsightsPipelineConfiguration)
-
-	CreateMediaInsightsPipelineRequest_MediaInsightsPipelineConfigurationArn = CreateMediaInsightsPipelineRequest.AddMember("MediaInsightsPipelineConfigurationArn", _Arn)
-
-	CreateMediaInsightsPipelineRequest_KinesisVideoStreamSourceRuntimeConfiguration = CreateMediaInsightsPipelineRequest.AddMember("KinesisVideoStreamSourceRuntimeConfiguration", KinesisVideoStreamSourceRuntimeConfiguration)
-
-	CreateMediaInsightsPipelineRequest_MediaInsightsRuntimeMetadata = CreateMediaInsightsPipelineRequest.AddMember("MediaInsightsRuntimeMetadata", _MediaInsightsRuntimeMetadata)
-
-	CreateMediaInsightsPipelineRequest_KinesisVideoStreamRecordingSourceRuntimeConfiguration = CreateMediaInsightsPipelineRequest.AddMember("KinesisVideoStreamRecordingSourceRuntimeConfiguration", KinesisVideoStreamRecordingSourceRuntimeConfiguration)
-
-	CreateMediaInsightsPipelineRequest_S3RecordingSinkRuntimeConfiguration = CreateMediaInsightsPipelineRequest.AddMember("S3RecordingSinkRuntimeConfiguration", S3RecordingSinkRuntimeConfiguration)
-
-	CreateMediaInsightsPipelineRequest_Tags = CreateMediaInsightsPipelineRequest.AddMember("Tags", _TagList)
-
-	CreateMediaInsightsPipelineRequest_ClientRequestToken = CreateMediaInsightsPipelineRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateMediaInsightsPipelineResponse_MediaInsightsPipeline = CreateMediaInsightsPipelineResponse.AddMember("MediaInsightsPipeline", MediaInsightsPipeline)
-
-	CreateMediaLiveConnectorPipelineRequest_Sources = CreateMediaLiveConnectorPipelineRequest.AddMember("Sources", _LiveConnectorSourceList)
-
-	CreateMediaLiveConnectorPipelineRequest_Sinks = CreateMediaLiveConnectorPipelineRequest.AddMember("Sinks", _LiveConnectorSinkList)
-
-	CreateMediaLiveConnectorPipelineRequest_ClientRequestToken = CreateMediaLiveConnectorPipelineRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateMediaLiveConnectorPipelineRequest_Tags = CreateMediaLiveConnectorPipelineRequest.AddMember("Tags", _TagList)
-
-	CreateMediaLiveConnectorPipelineResponse_MediaLiveConnectorPipeline = CreateMediaLiveConnectorPipelineResponse.AddMember("MediaLiveConnectorPipeline", MediaLiveConnectorPipeline)
-
-	CreateMediaPipelineKinesisVideoStreamPoolRequest_StreamConfiguration = CreateMediaPipelineKinesisVideoStreamPoolRequest.AddMember("StreamConfiguration", KinesisVideoStreamConfiguration)
-
-	CreateMediaPipelineKinesisVideoStreamPoolRequest_PoolName = CreateMediaPipelineKinesisVideoStreamPoolRequest.AddMember("PoolName", _KinesisVideoStreamPoolName)
-
-	CreateMediaPipelineKinesisVideoStreamPoolRequest_ClientRequestToken = CreateMediaPipelineKinesisVideoStreamPoolRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateMediaPipelineKinesisVideoStreamPoolRequest_Tags = CreateMediaPipelineKinesisVideoStreamPoolRequest.AddMember("Tags", _TagList)
-
-	CreateMediaPipelineKinesisVideoStreamPoolResponse_KinesisVideoStreamPoolConfiguration = CreateMediaPipelineKinesisVideoStreamPoolResponse.AddMember("KinesisVideoStreamPoolConfiguration", KinesisVideoStreamPoolConfiguration)
-
-	CreateMediaStreamPipelineRequest_Sources = CreateMediaStreamPipelineRequest.AddMember("Sources", _MediaStreamSourceList)
-
-	CreateMediaStreamPipelineRequest_Sinks = CreateMediaStreamPipelineRequest.AddMember("Sinks", _MediaStreamSinkList)
-
-	CreateMediaStreamPipelineRequest_ClientRequestToken = CreateMediaStreamPipelineRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateMediaStreamPipelineRequest_Tags = CreateMediaStreamPipelineRequest.AddMember("Tags", _TagList)
-
-	CreateMediaStreamPipelineResponse_MediaStreamPipeline = CreateMediaStreamPipelineResponse.AddMember("MediaStreamPipeline", MediaStreamPipeline)
-
-	DeleteMediaCapturePipelineRequest_MediaPipelineId = DeleteMediaCapturePipelineRequest.AddMember("MediaPipelineId", _GuidString, &smithytraits.HTTPLabel{})
-
-	DeleteMediaInsightsPipelineConfigurationRequest_Identifier = DeleteMediaInsightsPipelineConfigurationRequest.AddMember("Identifier", _NonEmptyString, &smithytraits.HTTPLabel{})
-
-	DeleteMediaPipelineRequest_MediaPipelineId = DeleteMediaPipelineRequest.AddMember("MediaPipelineId", _GuidString, &smithytraits.HTTPLabel{})
-
-	DeleteMediaPipelineKinesisVideoStreamPoolRequest_Identifier = DeleteMediaPipelineKinesisVideoStreamPoolRequest.AddMember("Identifier", _NonEmptyString, &smithytraits.HTTPLabel{})
-
-	GetMediaCapturePipelineRequest_MediaPipelineId = GetMediaCapturePipelineRequest.AddMember("MediaPipelineId", _GuidString, &smithytraits.HTTPLabel{})
-
-	GetMediaCapturePipelineResponse_MediaCapturePipeline = GetMediaCapturePipelineResponse.AddMember("MediaCapturePipeline", MediaCapturePipeline)
-
-	GetMediaInsightsPipelineConfigurationRequest_Identifier = GetMediaInsightsPipelineConfigurationRequest.AddMember("Identifier", _NonEmptyString, &smithytraits.HTTPLabel{})
-
-	GetMediaInsightsPipelineConfigurationResponse_MediaInsightsPipelineConfiguration = GetMediaInsightsPipelineConfigurationResponse.AddMember("MediaInsightsPipelineConfiguration", MediaInsightsPipelineConfiguration)
-
-	GetMediaPipelineRequest_MediaPipelineId = GetMediaPipelineRequest.AddMember("MediaPipelineId", _GuidString, &smithytraits.HTTPLabel{})
-
-	GetMediaPipelineKinesisVideoStreamPoolRequest_Identifier = GetMediaPipelineKinesisVideoStreamPoolRequest.AddMember("Identifier", _NonEmptyString, &smithytraits.HTTPLabel{})
-
-	GetMediaPipelineKinesisVideoStreamPoolResponse_KinesisVideoStreamPoolConfiguration = GetMediaPipelineKinesisVideoStreamPoolResponse.AddMember("KinesisVideoStreamPoolConfiguration", KinesisVideoStreamPoolConfiguration)
-
-	GetMediaPipelineResponse_MediaPipeline = GetMediaPipelineResponse.AddMember("MediaPipeline", MediaPipeline)
-
-	GetSpeakerSearchTaskRequest_Identifier = GetSpeakerSearchTaskRequest.AddMember("Identifier", _NonEmptyString, &smithytraits.HTTPLabel{})
-
-	GetSpeakerSearchTaskRequest_SpeakerSearchTaskId = GetSpeakerSearchTaskRequest.AddMember("SpeakerSearchTaskId", _GuidString, &smithytraits.HTTPLabel{})
-
-	GetSpeakerSearchTaskResponse_SpeakerSearchTask = GetSpeakerSearchTaskResponse.AddMember("SpeakerSearchTask", SpeakerSearchTask)
-
-	GetVoiceToneAnalysisTaskRequest_Identifier = GetVoiceToneAnalysisTaskRequest.AddMember("Identifier", _NonEmptyString, &smithytraits.HTTPLabel{})
-
-	GetVoiceToneAnalysisTaskRequest_VoiceToneAnalysisTaskId = GetVoiceToneAnalysisTaskRequest.AddMember("VoiceToneAnalysisTaskId", _GuidString, &smithytraits.HTTPLabel{})
-
-	GetVoiceToneAnalysisTaskResponse_VoiceToneAnalysisTask = GetVoiceToneAnalysisTaskResponse.AddMember("VoiceToneAnalysisTask", VoiceToneAnalysisTask)
-
-	ListMediaCapturePipelinesRequest_NextToken = ListMediaCapturePipelinesRequest.AddMember("NextToken", _String, &smithytraits.HTTPQuery{Name: "next-token"})
-
-	ListMediaCapturePipelinesRequest_MaxResults = ListMediaCapturePipelinesRequest.AddMember("MaxResults", _ResultMax, &smithytraits.HTTPQuery{Name: "max-results"})
-
-	ListMediaCapturePipelinesResponse_MediaCapturePipelines = ListMediaCapturePipelinesResponse.AddMember("MediaCapturePipelines", _MediaCapturePipelineSummaryList)
-
-	ListMediaCapturePipelinesResponse_NextToken = ListMediaCapturePipelinesResponse.AddMember("NextToken", _String)
-
-	ListMediaInsightsPipelineConfigurationsRequest_NextToken = ListMediaInsightsPipelineConfigurationsRequest.AddMember("NextToken", _String, &smithytraits.HTTPQuery{Name: "next-token"})
-
-	ListMediaInsightsPipelineConfigurationsRequest_MaxResults = ListMediaInsightsPipelineConfigurationsRequest.AddMember("MaxResults", _ResultMax, &smithytraits.HTTPQuery{Name: "max-results"})
-
-	ListMediaInsightsPipelineConfigurationsResponse_MediaInsightsPipelineConfigurations = ListMediaInsightsPipelineConfigurationsResponse.AddMember("MediaInsightsPipelineConfigurations", _MediaInsightsPipelineConfigurationSummaryList)
-
-	ListMediaInsightsPipelineConfigurationsResponse_NextToken = ListMediaInsightsPipelineConfigurationsResponse.AddMember("NextToken", _String)
-
-	ListMediaPipelineKinesisVideoStreamPoolsRequest_NextToken = ListMediaPipelineKinesisVideoStreamPoolsRequest.AddMember("NextToken", _String, &smithytraits.HTTPQuery{Name: "next-token"})
-
-	ListMediaPipelineKinesisVideoStreamPoolsRequest_MaxResults = ListMediaPipelineKinesisVideoStreamPoolsRequest.AddMember("MaxResults", _ResultMax, &smithytraits.HTTPQuery{Name: "max-results"})
-
-	ListMediaPipelineKinesisVideoStreamPoolsResponse_KinesisVideoStreamPools = ListMediaPipelineKinesisVideoStreamPoolsResponse.AddMember("KinesisVideoStreamPools", _KinesisVideoStreamPoolSummaryList)
-
-	ListMediaPipelineKinesisVideoStreamPoolsResponse_NextToken = ListMediaPipelineKinesisVideoStreamPoolsResponse.AddMember("NextToken", _String)
-
-	ListMediaPipelinesRequest_NextToken = ListMediaPipelinesRequest.AddMember("NextToken", _String, &smithytraits.HTTPQuery{Name: "next-token"})
-
-	ListMediaPipelinesRequest_MaxResults = ListMediaPipelinesRequest.AddMember("MaxResults", _ResultMax, &smithytraits.HTTPQuery{Name: "max-results"})
-
-	ListMediaPipelinesResponse_MediaPipelines = ListMediaPipelinesResponse.AddMember("MediaPipelines", _MediaPipelineList)
-
-	ListMediaPipelinesResponse_NextToken = ListMediaPipelinesResponse.AddMember("NextToken", _String)
-
-	ListTagsForResourceRequest_ResourceARN = ListTagsForResourceRequest.AddMember("ResourceARN", _AmazonResourceName, &smithytraits.HTTPQuery{Name: "arn"})
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _TagList)
-
-	StartSpeakerSearchTaskRequest_Identifier = StartSpeakerSearchTaskRequest.AddMember("Identifier", _NonEmptyString, &smithytraits.HTTPLabel{})
-
-	StartSpeakerSearchTaskRequest_VoiceProfileDomainArn = StartSpeakerSearchTaskRequest.AddMember("VoiceProfileDomainArn", _Arn)
-
-	StartSpeakerSearchTaskRequest_KinesisVideoStreamSourceTaskConfiguration = StartSpeakerSearchTaskRequest.AddMember("KinesisVideoStreamSourceTaskConfiguration", KinesisVideoStreamSourceTaskConfiguration)
-
-	StartSpeakerSearchTaskRequest_ClientRequestToken = StartSpeakerSearchTaskRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	StartSpeakerSearchTaskResponse_SpeakerSearchTask = StartSpeakerSearchTaskResponse.AddMember("SpeakerSearchTask", SpeakerSearchTask)
-
-	StartVoiceToneAnalysisTaskRequest_Identifier = StartVoiceToneAnalysisTaskRequest.AddMember("Identifier", _NonEmptyString, &smithytraits.HTTPLabel{})
-
-	StartVoiceToneAnalysisTaskRequest_LanguageCode = StartVoiceToneAnalysisTaskRequest.AddMember("LanguageCode", VoiceAnalyticsLanguageCode)
-
-	StartVoiceToneAnalysisTaskRequest_KinesisVideoStreamSourceTaskConfiguration = StartVoiceToneAnalysisTaskRequest.AddMember("KinesisVideoStreamSourceTaskConfiguration", KinesisVideoStreamSourceTaskConfiguration)
-
-	StartVoiceToneAnalysisTaskRequest_ClientRequestToken = StartVoiceToneAnalysisTaskRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	StartVoiceToneAnalysisTaskResponse_VoiceToneAnalysisTask = StartVoiceToneAnalysisTaskResponse.AddMember("VoiceToneAnalysisTask", VoiceToneAnalysisTask)
-
-	StopSpeakerSearchTaskRequest_Identifier = StopSpeakerSearchTaskRequest.AddMember("Identifier", _NonEmptyString, &smithytraits.HTTPLabel{})
-
-	StopSpeakerSearchTaskRequest_SpeakerSearchTaskId = StopSpeakerSearchTaskRequest.AddMember("SpeakerSearchTaskId", _GuidString, &smithytraits.HTTPLabel{})
-
-	StopVoiceToneAnalysisTaskRequest_Identifier = StopVoiceToneAnalysisTaskRequest.AddMember("Identifier", _NonEmptyString, &smithytraits.HTTPLabel{})
-
-	StopVoiceToneAnalysisTaskRequest_VoiceToneAnalysisTaskId = StopVoiceToneAnalysisTaskRequest.AddMember("VoiceToneAnalysisTaskId", _GuidString, &smithytraits.HTTPLabel{})
-
-	TagResourceRequest_ResourceARN = TagResourceRequest.AddMember("ResourceARN", _AmazonResourceName)
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _TagList)
-
-	UntagResourceRequest_ResourceARN = UntagResourceRequest.AddMember("ResourceARN", _AmazonResourceName)
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyList)
-
-	UpdateMediaInsightsPipelineConfigurationRequest_Identifier = UpdateMediaInsightsPipelineConfigurationRequest.AddMember("Identifier", _NonEmptyString, &smithytraits.HTTPLabel{})
-
-	UpdateMediaInsightsPipelineConfigurationRequest_ResourceAccessRoleArn = UpdateMediaInsightsPipelineConfigurationRequest.AddMember("ResourceAccessRoleArn", _Arn)
-
-	UpdateMediaInsightsPipelineConfigurationRequest_RealTimeAlertConfiguration = UpdateMediaInsightsPipelineConfigurationRequest.AddMember("RealTimeAlertConfiguration", RealTimeAlertConfiguration)
-
-	UpdateMediaInsightsPipelineConfigurationRequest_Elements = UpdateMediaInsightsPipelineConfigurationRequest.AddMember("Elements", _MediaInsightsPipelineConfigurationElements)
-
-	UpdateMediaInsightsPipelineConfigurationResponse_MediaInsightsPipelineConfiguration = UpdateMediaInsightsPipelineConfigurationResponse.AddMember("MediaInsightsPipelineConfiguration", MediaInsightsPipelineConfiguration)
-
-	UpdateMediaInsightsPipelineStatusRequest_Identifier = UpdateMediaInsightsPipelineStatusRequest.AddMember("Identifier", _NonEmptyString, &smithytraits.HTTPLabel{})
-
-	UpdateMediaInsightsPipelineStatusRequest_UpdateStatus = UpdateMediaInsightsPipelineStatusRequest.AddMember("UpdateStatus", MediaPipelineStatusUpdate)
-
-	UpdateMediaPipelineKinesisVideoStreamPoolRequest_Identifier = UpdateMediaPipelineKinesisVideoStreamPoolRequest.AddMember("Identifier", _NonEmptyString, &smithytraits.HTTPLabel{})
-
-	UpdateMediaPipelineKinesisVideoStreamPoolRequest_StreamConfiguration = UpdateMediaPipelineKinesisVideoStreamPoolRequest.AddMember("StreamConfiguration", KinesisVideoStreamConfigurationUpdate)
-
-	UpdateMediaPipelineKinesisVideoStreamPoolResponse_KinesisVideoStreamPoolConfiguration = UpdateMediaPipelineKinesisVideoStreamPoolResponse.AddMember("KinesisVideoStreamPoolConfiguration", KinesisVideoStreamPoolConfiguration)
-
+const ns = "com.amazonaws.chimesdkmediapipelines"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eyK4z,
+	e4cAP,
+	ec7rs,
+	eGiBp,
+	eNrW0,
+	erwvd,
+	eGf1c,
+	e1frz,
+	eFg8W,
+	eVVoH,
+	eTet7,
+	ehQL0,
+	eYTkc,
+	eSd5u,
+	eh0fj,
+	eZvYl,
+	eB0BM,
+	eW8wt,
+	e1HSk,
+	ePqW7,
+	eMvgi,
+	eM9Sf,
+	ecyXV,
+	egM7c,
+	eYv5U,
+	eN38o,
+	eTF9d,
+	edZFM,
+	e2zHR,
+	eZGLe,
+	e31gI,
+	es5nL,
+	egcw8, eX6YM,
+	eFTKU, etaI9, eKoCe, e3Fc9, e1tW1,
+	e5dau,
+	ePJke, efqbo, ezvL4, evD2x, eL13J, e1emP, eDbTf, eDUBD, e71dI, e4Dfh, evv5c, erIMk, eJoB4, eUiWk,
+	eHYQE, enzHh, edOfN, eNQU9, eAKLD, edvIa, eUxyl, ePRVC, ef6xx, eOtSr, eHdjJ, er9a2, eSFxH, eMI7e, e61ZO, e1O6P, e0aHh, esYvq, eeVbd,
+	ec9eP,
+	eE59V, elULo, e1ksQ, e2tn3, e5Qja, eOHBT, eV7gc, eJDkX,
+	ezGr4, eydx8, elzYk,
+	e3Zvq, eCRvt, eL3YI, eWuCE, eavAC,
+	e3OKK, emI4O, eV5sA,
+	eGvfh, eoN4d,
+	eVfeA, eE4Wb,
+	eImgg, eRFLO,
+	eqnFB, ekxxE, epHiY,
+	eCxDH, eebIK,
+	eFVxq, ez3FH, el7Qo, eDHPU,
+	elUKs,
+	eWIKK,
+	efMKj, ej1zz, eAEtf, e3r0X,
+	eQ92R,
+	eMUpw, eIf5Q, eepKk, eAnJz, egQr2, e0dY1, ehE4b,
+	ewjPF,
+	e73tV, eHQob, eYGo5, eY3Ha, eDRFd, eq1Jh, eXBmX, eKXgj, ebJLi, ejO0m,
+	efW2j, egf8L, egAMY,
+	e4d8M,
+	eDYg9, eEbYb,
+	evvf7, ePBUP, eZIw5,
+	eD4qR, eCo2I,
+	elxnD,
+	eVn4s, eXUdP,
+	eNvQb, ePnk3, e6miE,
+	e3vSX, eJs1T, efzxZ, eop24, e3yDU,
+	edzfO,
+	eQSPi, eh92r, eOcb0, e2R3V,
+	eMGul, elMcE,
+	eE8tb, e38Bi, ev3Tx,
+	eOYIB, ewIvj,
+	eQIfG, eCCst,
+	etfxX, exVQ2, ePkIc,
+	ezKIo, e7kXN,
+	e05pU, eih6S,
+	erXRE, ec5iI, eNc7w, eKcq4,
+	e1V1H, eoQsr, eCwfG,
+	e64Rc, eTnRi,
+	ecKzq, e5uFa,
+	eaNBX, e9WVd, ef2UI,
+	ebua0, ejKtJ, eJdJn, efxGL, eLC5a,
+	eaCBn, eiZmV,
+	eZUI7,
+	einc1, exs8Z,
+	eYmqI,
+	eaj3O,
+	eqfQd, emEX4, eC1GH, eRC3z, egsN3, ekQwl, ezvx5, efbtG,
+	eChW0, em14U,
+	e816k,
+	ejwP3, eGhqy, eoMT2, eikre,
+	errJg,
+	eHMl8, ezVJl, eAbtM,
+	exo5Y, eRQOw, eSdIB,
+	eAqU2, eRTWD, ekgfa, edhUH, eRXN0, ez5pr, ePX1b, e1PQS,
+	eyMuy,
+	ezri5, ebAGA, etohF, eW5zf, eHLq2, ezyqE, eyvh2,
+	efkNg, ewQAW, e5UVm, eYhzq, eFE1c,
+	e9JSt, erINO, egRSX,
+	eerLV,
+	evmDg, e58Yi,
+	e9TWb,
+	eKK1Q, e3TXQ, exSKK, eHDrU,
+	ez1i8, eqjDO,
+	eLqtg, eJ26E,
+	eQGRA,
+	eOLkP, eLp2y, esUpq,
+	en0nO, eZKYx,
+	e8CxM, ehHv6, eZ9dX, eXZcc, eunfc, ewZW5, ejVFz, erHly, emmnH,
+	eWSiL,
+	eykAV,
+	et5uT,
+	etmjH, eFIRv, esJ1r, egqeA, esgId, ecQ8u,
+	eVmMj, eygLN, emh1N, evBmK,
+	etlyw, egXAh,
+	e91wa, e2TP5, eQece,
+	e9Pq4, eBhwz, eSCHx, eajID,
+	eSeqx, eldm9, eprJf, e0MIO,
+	ejTEV, esqKe,
+	erWrV,
+	eXasR, eeXdp,
+	emJiz, eG3Xa, e4DzI,
+	ecLIt, enDvb, eO5uu, eENZz,
+	eutBj, eJXbi, eL8pl,
+	enGE2, eXzg4,
+	ewXHf, emD83,
+	ewHAz, e3xML, eYVzt,
+	eXrPt, ewNyx,
+	eKIEZ, eknwK,
+	ewFLy, e4UMI, eRBhR, ejtTD, eUjkQ, eMdfn, eQy2d, ewptE, eXEn5, eYrYX, e09vm, epa00, exXqk,
+	ewbgJ, eBnos, ecqY5,
+	eDW0Z, eoqBI, eIctw,
+	eTEUr, ex5sc,
+	eIhaX, eJp5p, egZgm, eHbjc, eORNu, e8Aa7, ehnzg, envVh,
+	ekiUj, exfp7,
+	ezw8F, e7OUL, eUVZa, e04HV, equII, eRqeG, eyxb5, ebUIS, ezM3h, ews5F, egGtI,
+	eSFHL, e02hw, ewW71, emBgl, eEatS, eSv0D, e9XHd, elM1t, eg6Hp,
+	ebH23, ejGvi, eqERL, epFtf, emAyi, eo8Cl, eY2oJ, eNQzk, eLNcc, e6TAK, eSDvK,
+	eB8IU, eGLli,
+	eRmTv, ee2rF, eonGq, eg8au, eMpBA, e0BFe, ehYxl, ehHSy, ekdFL, e5d0o,
+	eP1TV,
+	exLa3, eSoxj, epWVJ, ezx7E,
+	erxwA, ePobj,
+	e5PRI, ef0ul, eSRsz,
+	erFo4, eXjMW,
+	eq8lh, em4nM, eGKky,
+	edByn, eupTc, ebigR, eASS1, eBhuj, e2pIW, evLJE, eGwpl,
+	eD6UN, eSqO9, eaD9U, eXTVR, ehVAu, eIkFs,
+	eJ70q, eFmjJ, ewNlA, ewGuS, eLRcA, ehGZA, epBpG, eWcSs, eYAE6,
+	eOGpD, eSZLW,
+	eguZo, eXZAg,
+	eUDKP, erzh4,
+	erMvF, ew0Bp, erhdl, ePuhC, eKC2d, eUFG4, eJ39J, eXZIY,
+	elgPg, eL2r9, eaQhc,
+	ercQw, eQMVr, eXnsu,
+	e9iOQ, e3w3O, edMgz, e69qz, e4IuN, etSkF, ezUZl,
+	e6HmB,
+	eyAy0, eG079, ehlMd, eCP4l, ejF9X, e2QSW, esn3q, eLlny,
+	edLXG, eCYmy,
+	eeXqz, e4WRq, eEg7S, eOAP0, e8HHW,
+	e9RWy, etVld,
+	evKpN, eAe23, eROXE,
+	eyPDj, enzDM,
+	etTfU, eL13C, ekLc2,
+	eQhEu, ezZR9,
+	esi64,
+	e5PaG,
+	eoXX2, eOIS2, eXmQ2, eJNp9,
+	efREz,
+	e5Hyb, eEA2n, esROQ, eHJkZ,
+	eFvza, eGg7Z, ee3Nh,
+	e1ikn,
+	eN9YA, eORa8, eXfGu, e92Rx, eWrLq,
+	eN2sT, ecGYf,
+	eeBZ8, ecKd4, eMEQc, eLQgy, ef5j6,
+	enbo0, eiAAq, eLHC0,
+	es5QT, ecjTn, eqb3s, eCowv, ew3V4,
+	eHyFa, e2rr9,
+	e042q, ehhYR, e7cAk, ewlCr,
+	eS8wz, enpZT, eMlxw,
+	eCpmx, elZAP,
+	eSJ19, eDlb7,
+	e2bNW,
+	ecrrq, ed3ob, eWbVK,
+	ervnm, ercDH, eEM4s, eyk5M,
+	eV0Re,
+	eTzsn,
+	ePKAC, eFWkn,
+	eHasC, eNGe0, eIqMY,
+	evPKg, eO5Wn, eZMIm,
+	eQFKL, eoFsV, eVG5p,
+	eoSOf,
+	eUwYE, eUI46, eh27p, e12Ew,
+	eMaHy,
+	eYVjv, eoMkY,
+	eIBXE, eipMz, eakln, eeOp2,
+	eywKk, eiIOT, edz7I, e2UcL,
+	e657i, epdyc,
+	eqn2n, eF2if,
+	eq32r, eny7o, e8qQY, ehya6, eYROY,
+	e2m6T, eDNZX,
+	exHr1, ezftB, e3bo2,
+	ez8g6, ep3v7, ejZep,
+	eALVt, e4gV5, eEe93, epwwb,
+	eXEfZ, eHNtf,
+	eLdlk,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	ea63L, eaAx9, eUpUB, exn8z,
+	emV9I,
+	eqyjv,
+	e3xjT, eaLdS, eed5R,
+	enIVj,
+	exS8F, eB3dZ, eZ8wT,
+	e3iFs, eRxdB,
+	eQAZw, e9xDa, eTxLh, eQ656,
+	e0JMR, e94BX, eGFFi, eXLaD, erx99,
+	e30Ty, earGr, eu2Yq,
+	eypT9, eQbJz, eIvSO,
+	eFy0Q, exkfW, eyeqA, eAPqt, eGdnT,
+	ewztU, e4yww,
+	ePZe8, eWCD3,
+	e1gjw, eAdDb, e4ooB, ej4kk,
+	eYlhr,
+	eJ6HJ,
+	e9VGC,
+	eNJWm,
+	ebDok, eFzTY, ez4O0,
+	eaQqW, e1xiz,
+	eKqUU, et0eN, ebEql,
+	enkWu, eqF27,
+	eAgEx, eDXnL, e0EOB, eJdF7, eoduV,
+	em4P4, eurMo, ewkOR, eYem5, e9RaT, edSqF, eKLeU, efWfe, ePBgZ, euVFu,
+	e6Ba6, eNh02,
+	edwUR, eIIwy, e0CXz, ekcid, eLJrJ,
+	evlkM, e3WNA,
+	efI8f, ewzvC, ekBTA, eCC8J, es8gP, e00cY, e1Eb1,
+	exn60, ewbZe,
+	exktp, euwrS, edClJ, eEH8d, e6S4o, e1qZF, eKI3z, epPAi,
+	eYKMf, eY1fm,
+	e8k8g, eHu7B, e1Rzj, edwiU, ePqVq,
+	ebgF6, et3tf,
+	eqtkZ, eL5zF, e5Pkr, eRgFz, eEMSJ,
+	eSvqr, e9u4y,
+	e51ni, eac92, eTNZP, eXP6p, ef5rr,
+	ehPi0, e3l52,
+	ebiUI, ew6uO,
+	eJpOm, eBTMM,
+	e6GWU, eYA9O,
+	e5ylv, eizWM,
+	eU7ma, ePGkC,
+	estZR, evLWk,
+	eGzmY, ePLS2,
+	eYTvF, eBb4Q,
+	e4TLS, eNhXl,
+	eiQks, eTZlj,
+	e4q1n, eBxd0,
+	ez6kv, eUgrF,
+	ezRbL, e1Uhk, eXw0m,
+	eiCXX, ePjma,
+	edkHU, e3lNc, eMhcu,
+	eO9mq, eMsVn,
+	enMLD, eKRJv, eN3PI,
+	etCMK, e9u7A, e2Vut,
+	ee5wc, eyloT, esaz6,
+	e3LS6, eapyT, ebJhF,
+	e7wBv, ekD6Q, eWS7p,
+	eR2WI, e7UFO, eUT7K,
+	e1p6v, eeEE4, e4Zms,
+	e9v0q, edN3j, exQ0o,
+	ehTxW, eDOAh,
+	eafXZ, eXaSM,
+	egipb, ey9OF, eQ60v, eexYo, exGZ9,
+	eJuae, ecEca,
+	eA1dG, eumCz, eJUJA, eNqND, eFiPO,
+	eYmsy, elBkE,
+	efcpA, e3x1s, eltQW,
+	eTkST, e559E, eILpG,
+	eHpCO, edysU, eeLaW,
+	euaLD,
+	eHL0K, eELzD, eK3Vp,
+	eR4oi,
+	elOLj, eCtVX, ew7KR, eKmEy, eGyE4,
+	eWiba, eTq2O,
+	e8SUD, eYYBS, ePBns,
+	exD4g, ezvOd, e1tsA,
+	eaPSl, emLQs smithy.SchemaExtensions
+
+var iyK4z = n("CreateMediaCapturePipeline")
+var i4cAP = n("CreateMediaConcatenationPipeline")
+var ic7rs = n("CreateMediaInsightsPipeline")
+var iGiBp = n("CreateMediaInsightsPipelineConfiguration")
+var iNrW0 = n("CreateMediaLiveConnectorPipeline")
+var irwvd = n("CreateMediaPipelineKinesisVideoStreamPool")
+var iGf1c = n("CreateMediaStreamPipeline")
+var i1frz = n("DeleteMediaCapturePipeline")
+var iFg8W = n("DeleteMediaInsightsPipelineConfiguration")
+var iVVoH = n("DeleteMediaPipeline")
+var iTet7 = n("DeleteMediaPipelineKinesisVideoStreamPool")
+var ihQL0 = n("GetMediaCapturePipeline")
+var iYTkc = n("GetMediaInsightsPipelineConfiguration")
+var iSd5u = n("GetMediaPipeline")
+var ih0fj = n("GetMediaPipelineKinesisVideoStreamPool")
+var iZvYl = n("GetSpeakerSearchTask")
+var iB0BM = n("GetVoiceToneAnalysisTask")
+var iW8wt = n("ListMediaCapturePipelines")
+var i1HSk = n("ListMediaInsightsPipelineConfigurations")
+var iPqW7 = n("ListMediaPipelineKinesisVideoStreamPools")
+var iMvgi = n("ListMediaPipelines")
+var iM9Sf = n("ListTagsForResource")
+var icyXV = n("StartSpeakerSearchTask")
+var igM7c = n("StartVoiceToneAnalysisTask")
+var iYv5U = n("StopSpeakerSearchTask")
+var iN38o = n("StopVoiceToneAnalysisTask")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i2zHR = n("UpdateMediaInsightsPipelineConfiguration")
+var iZGLe = n("UpdateMediaInsightsPipelineStatus")
+var i31gI = n("UpdateMediaPipelineKinesisVideoStreamPool")
+var is5nL = n("ChimeSDKMediaPipelinesService")
+var igcw8 = n("ActiveSpeakerOnlyConfiguration")
+var iFTKU = n("ActiveSpeakerPosition")
+var i5dau = n("AmazonResourceName")
+var iPJke = n("AmazonTranscribeCallAnalyticsProcessorConfiguration")
+var iHYQE = n("AmazonTranscribeProcessorConfiguration")
+var ic9eP = n("Arn")
+var iE59V = n("ArtifactsConcatenationConfiguration")
+var izGr4 = n("ArtifactsConcatenationState")
+var i3Zvq = n("ArtifactsConfiguration")
+var i3OKK = n("ArtifactsState")
+var iGvfh = n("AttendeeIdList")
+var iVfeA = n("AudioArtifactsConcatenationState")
+var iImgg = n("AudioArtifactsConfiguration")
+var iqnFB = n("AudioChannelsOption")
+var iCxDH = n("AudioConcatenationConfiguration")
+var iFVxq = n("AudioMuxType")
+var ilUKs = n("AudioSampleRateOption")
+var iWIKK = n("AwsRegion")
+var ifMKj = n("BadRequestException")
+var iQ92R = n("Boolean")
+var iMUpw = n("BorderColor")
+var iwjPF = n("BorderThickness")
+var i73tV = n("CallAnalyticsLanguageCode")
+var ifW2j = n("CanvasOrientation")
+var i4d8M = n("CategoryName")
+var iDYg9 = n("CategoryNameList")
+var ivvf7 = n("ChannelDefinition")
+var iD4qR = n("ChannelDefinitions")
+var ilxnD = n("ChannelId")
+var iVn4s = n("ChimeSdkMeetingConcatenationConfiguration")
+var iNvQb = n("ChimeSdkMeetingConfiguration")
+var i3vSX = n("ChimeSdkMeetingLiveConnectorConfiguration")
+var idzfO = n("ClientRequestToken")
+var iQSPi = n("CompositedVideoArtifactsConfiguration")
+var iMGul = n("CompositedVideoConcatenationConfiguration")
+var iE8tb = n("ConcatenationSink")
+var iOYIB = n("ConcatenationSinkList")
+var iQIfG = n("ConcatenationSinkType")
+var itfxX = n("ConcatenationSource")
+var izKIo = n("ConcatenationSourceList")
+var i05pU = n("ConcatenationSourceType")
+var irXRE = n("ConflictException")
+var i1V1H = n("ContentArtifactsConfiguration")
+var i64Rc = n("ContentConcatenationConfiguration")
+var icKzq = n("ContentMuxType")
+var iaNBX = n("ContentRedactionOutput")
+var ibua0 = n("ContentShareLayoutOption")
+var iaCBn = n("ContentType")
+var iZUI7 = n("CornerRadius")
+var iinc1 = n("DataChannelConcatenationConfiguration")
+var iYmqI = n("DataRetentionChangeInHours")
+var iaj3O = n("DataRetentionInHours")
+var iqfQd = n("ErrorCode")
+var iChW0 = n("ExternalUserIdList")
+var i816k = n("ExternalUserIdType")
+var ijwP3 = n("ForbiddenException")
+var irrJg = n("FragmentNumberString")
+var iHMl8 = n("FragmentSelector")
+var ixo5Y = n("FragmentSelectorType")
+var iAqU2 = n("GridViewConfiguration")
+var iyMuy = n("GuidString")
+var izri5 = n("HighlightColor")
+var ifkNg = n("HorizontalLayoutConfiguration")
+var i9JSt = n("HorizontalTilePosition")
+var ierLV = n("Iso8601Timestamp")
+var ivmDg = n("IssueDetectionConfiguration")
+var i9TWb = n("Keyword")
+var iKK1Q = n("KeywordMatchConfiguration")
+var iz1i8 = n("KeywordMatchWordList")
+var iLqtg = n("KinesisDataStreamSinkConfiguration")
+var iQGRA = n("KinesisVideoStreamArn")
+var iOLkP = n("KinesisVideoStreamConfiguration")
+var in0nO = n("KinesisVideoStreamConfigurationUpdate")
+var i8CxM = n("KinesisVideoStreamPoolConfiguration")
+var iWSiL = n("KinesisVideoStreamPoolId")
+var iykAV = n("KinesisVideoStreamPoolName")
+var it5uT = n("KinesisVideoStreamPoolSize")
+var itmjH = n("KinesisVideoStreamPoolStatus")
+var iVmMj = n("KinesisVideoStreamPoolSummary")
+var itlyw = n("KinesisVideoStreamPoolSummaryList")
+var i91wa = n("KinesisVideoStreamRecordingSourceRuntimeConfiguration")
+var i9Pq4 = n("KinesisVideoStreamSourceRuntimeConfiguration")
+var iSeqx = n("KinesisVideoStreamSourceTaskConfiguration")
+var ijTEV = n("LambdaFunctionSinkConfiguration")
+var irWrV = n("LanguageOptions")
+var iXasR = n("LayoutOption")
+var imJiz = n("LiveConnectorMuxType")
+var icLIt = n("LiveConnectorRTMPConfiguration")
+var iutBj = n("LiveConnectorSinkConfiguration")
+var inGE2 = n("LiveConnectorSinkList")
+var iwXHf = n("LiveConnectorSinkType")
+var iwHAz = n("LiveConnectorSourceConfiguration")
+var iXrPt = n("LiveConnectorSourceList")
+var iKIEZ = n("LiveConnectorSourceType")
+var iwFLy = n("MediaCapturePipeline")
+var iwbgJ = n("MediaCapturePipelineSourceConfiguration")
+var iDW0Z = n("MediaCapturePipelineSummary")
+var iTEUr = n("MediaCapturePipelineSummaryList")
+var iIhaX = n("MediaConcatenationPipeline")
+var ikiUj = n("MediaEncoding")
+var izw8F = n("MediaInsightsPipeline")
+var iSFHL = n("MediaInsightsPipelineConfiguration")
+var ibH23 = n("MediaInsightsPipelineConfigurationElement")
+var iB8IU = n("MediaInsightsPipelineConfigurationElements")
+var iRmTv = n("MediaInsightsPipelineConfigurationElementType")
+var iP1TV = n("MediaInsightsPipelineConfigurationNameString")
+var ixLa3 = n("MediaInsightsPipelineConfigurationSummary")
+var irxwA = n("MediaInsightsPipelineConfigurationSummaryList")
+var i5PRI = n("MediaInsightsPipelineElementStatus")
+var irFo4 = n("MediaInsightsPipelineElementStatuses")
+var iq8lh = n("MediaInsightsRuntimeMetadata")
+var idByn = n("MediaLiveConnectorPipeline")
+var iD6UN = n("MediaPipeline")
+var iJ70q = n("MediaPipelineElementStatus")
+var iOGpD = n("MediaPipelineList")
+var iguZo = n("MediaPipelineSinkType")
+var iUDKP = n("MediaPipelineSourceType")
+var irMvF = n("MediaPipelineStatus")
+var ilgPg = n("MediaPipelineStatusUpdate")
+var ircQw = n("MediaPipelineSummary")
+var i9iOQ = n("MediaPipelineTaskStatus")
+var i6HmB = n("MediaSampleRateHertz")
+var iyAy0 = n("MediaStreamPipeline")
+var idLXG = n("MediaStreamPipelineSinkType")
+var ieXqz = n("MediaStreamSink")
+var i9RWy = n("MediaStreamSinkList")
+var ivKpN = n("MediaStreamSource")
+var iyPDj = n("MediaStreamSourceList")
+var itTfU = n("MediaStreamType")
+var iQhEu = n("MeetingEventsConcatenationConfiguration")
+var isi64 = n("ModelName")
+var i5PaG = n("NonEmptyString")
+var ioXX2 = n("NotFoundException")
+var ifREz = n("NumberOfChannels")
+var i5Hyb = n("PartialResultsStability")
+var iFvza = n("ParticipantRole")
+var i1ikn = n("PiiEntityTypes")
+var iN9YA = n("PostCallAnalyticsSettings")
+var iN2sT = n("PresenterOnlyConfiguration")
+var ieBZ8 = n("PresenterPosition")
+var inbo0 = n("RealTimeAlertConfiguration")
+var is5QT = n("RealTimeAlertRule")
+var iHyFa = n("RealTimeAlertRuleList")
+var i042q = n("RealTimeAlertRuleType")
+var iS8wz = n("RecordingFileFormat")
+var iCpmx = n("RecordingStreamConfiguration")
+var iSJ19 = n("RecordingStreamList")
+var i2bNW = n("ReservedStreamCapacity")
+var icrrq = n("ResolutionOption")
+var irvnm = n("ResourceLimitExceededException")
+var iV0Re = n("ResultMax")
+var iTzsn = n("RuleName")
+var iPKAC = n("S3BucketSinkConfiguration")
+var iHasC = n("S3RecordingSinkConfiguration")
+var ivPKg = n("S3RecordingSinkRuntimeConfiguration")
+var iQFKL = n("SelectedVideoStreams")
+var ioSOf = n("SensitiveString")
+var iUwYE = n("SentimentConfiguration")
+var iMaHy = n("SentimentTimePeriodInSeconds")
+var iYVjv = n("SentimentType")
+var iIBXE = n("ServiceFailureException")
+var iywKk = n("ServiceUnavailableException")
+var i657i = n("SnsTopicSinkConfiguration")
+var iqn2n = n("SourceConfiguration")
+var iq32r = n("SpeakerSearchTask")
+var i2m6T = n("SqsQueueSinkConfiguration")
+var ixHr1 = n("SseAwsKeyManagementParams")
+var iz8g6 = n("StreamChannelDefinition")
+var iALVt = n("StreamConfiguration")
+var iXEfZ = n("Streams")
+var iLdlk = n("String")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var ia63L = n("ThrottledClientException")
+var imV9I = n("TileAspectRatio")
+var iqyjv = n("TileCount")
+var i3xjT = n("TileOrder")
+var inIVj = n("Timestamp")
+var ixS8F = n("TimestampRange")
+var i3iFs = n("TranscriptionMessagesConcatenationConfiguration")
+var iQAZw = n("UnauthorizedClientException")
+var i0JMR = n("VerticalLayoutConfiguration")
+var i30Ty = n("VerticalTilePosition")
+var iypT9 = n("VideoArtifactsConfiguration")
+var iFy0Q = n("VideoAttribute")
+var iwztU = n("VideoConcatenationConfiguration")
+var iPZe8 = n("VideoMuxType")
+var i1gjw = n("VocabularyFilterMethod")
+var iYlhr = n("VocabularyFilterName")
+var iJ6HJ = n("VocabularyFilterNames")
+var i9VGC = n("VocabularyName")
+var iNJWm = n("VocabularyNames")
+var ibDok = n("VoiceAnalyticsConfigurationStatus")
+var iaQqW = n("VoiceAnalyticsLanguageCode")
+var iKqUU = n("VoiceAnalyticsProcessorConfiguration")
+var inkWu = n("VoiceEnhancementSinkConfiguration")
+var iAgEx = n("VoiceToneAnalysisTask")
+var im4P4 = n("CreateMediaCapturePipelineRequest")
+var i6Ba6 = n("CreateMediaCapturePipelineResponse")
+var idwUR = n("CreateMediaConcatenationPipelineRequest")
+var ivlkM = n("CreateMediaConcatenationPipelineResponse")
+var ifI8f = n("CreateMediaInsightsPipelineConfigurationRequest")
+var ixn60 = n("CreateMediaInsightsPipelineConfigurationResponse")
+var ixktp = n("CreateMediaInsightsPipelineRequest")
+var iYKMf = n("CreateMediaInsightsPipelineResponse")
+var i8k8g = n("CreateMediaLiveConnectorPipelineRequest")
+var ibgF6 = n("CreateMediaLiveConnectorPipelineResponse")
+var iqtkZ = n("CreateMediaPipelineKinesisVideoStreamPoolRequest")
+var iSvqr = n("CreateMediaPipelineKinesisVideoStreamPoolResponse")
+var i51ni = n("CreateMediaStreamPipelineRequest")
+var ihPi0 = n("CreateMediaStreamPipelineResponse")
+var ibiUI = n("DeleteMediaCapturePipelineRequest")
+var iJpOm = n("DeleteMediaInsightsPipelineConfigurationRequest")
+var i6GWU = n("DeleteMediaPipelineRequest")
+var i5ylv = n("DeleteMediaPipelineKinesisVideoStreamPoolRequest")
+var iU7ma = n("GetMediaCapturePipelineRequest")
+var istZR = n("GetMediaCapturePipelineResponse")
+var iGzmY = n("GetMediaInsightsPipelineConfigurationRequest")
+var iYTvF = n("GetMediaInsightsPipelineConfigurationResponse")
+var i4TLS = n("GetMediaPipelineRequest")
+var iiQks = n("GetMediaPipelineKinesisVideoStreamPoolRequest")
+var i4q1n = n("GetMediaPipelineKinesisVideoStreamPoolResponse")
+var iz6kv = n("GetMediaPipelineResponse")
+var izRbL = n("GetSpeakerSearchTaskRequest")
+var iiCXX = n("GetSpeakerSearchTaskResponse")
+var idkHU = n("GetVoiceToneAnalysisTaskRequest")
+var iO9mq = n("GetVoiceToneAnalysisTaskResponse")
+var inMLD = n("ListMediaCapturePipelinesRequest")
+var itCMK = n("ListMediaCapturePipelinesResponse")
+var ie5wc = n("ListMediaInsightsPipelineConfigurationsRequest")
+var i3LS6 = n("ListMediaInsightsPipelineConfigurationsResponse")
+var i7wBv = n("ListMediaPipelineKinesisVideoStreamPoolsRequest")
+var iR2WI = n("ListMediaPipelineKinesisVideoStreamPoolsResponse")
+var i1p6v = n("ListMediaPipelinesRequest")
+var i9v0q = n("ListMediaPipelinesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var igipb = n("StartSpeakerSearchTaskRequest")
+var iJuae = n("StartSpeakerSearchTaskResponse")
+var iA1dG = n("StartVoiceToneAnalysisTaskRequest")
+var iYmsy = n("StartVoiceToneAnalysisTaskResponse")
+var ifcpA = n("StopSpeakerSearchTaskRequest")
+var iTkST = n("StopVoiceToneAnalysisTaskRequest")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var ilOLj = n("UpdateMediaInsightsPipelineConfigurationRequest")
+var iWiba = n("UpdateMediaInsightsPipelineConfigurationResponse")
+var i8SUD = n("UpdateMediaInsightsPipelineStatusRequest")
+var ixD4g = n("UpdateMediaPipelineKinesisVideoStreamPoolRequest")
+var iaPSl = n("UpdateMediaPipelineKinesisVideoStreamPoolResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/sdk-media-capture-pipelines",
+	Code: 201}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/sdk-media-concatenation-pipelines",
+	Code: 201}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/media-insights-pipelines",
+	Code: 201}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/media-insights-pipeline-configurations",
+	Code: 201}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/sdk-media-live-connector-pipelines",
+	Code: 201}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/media-pipeline-kinesis-video-stream-pools",
+	Code: 201}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/sdk-media-stream-pipelines",
+	Code: 201}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/sdk-media-capture-pipelines/{MediaPipelineId}",
+	Code: 204}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/media-insights-pipeline-configurations/{Identifier}",
+	Code: 204}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/sdk-media-pipelines/{MediaPipelineId}",
+	Code: 204}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/media-pipeline-kinesis-video-stream-pools/{Identifier}",
+	Code: 204}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sdk-media-capture-pipelines/{MediaPipelineId}",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/media-insights-pipeline-configurations/{Identifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sdk-media-pipelines/{MediaPipelineId}",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/media-pipeline-kinesis-video-stream-pools/{Identifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/media-insights-pipelines/{Identifier}/speaker-search-tasks/{SpeakerSearchTaskId}",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/media-insights-pipelines/{Identifier}/voice-tone-analysis-tasks/{VoiceToneAnalysisTaskId}",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sdk-media-capture-pipelines",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/media-insights-pipeline-configurations",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/media-pipeline-kinesis-video-stream-pools",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sdk-media-pipelines",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/media-insights-pipelines/{Identifier}/speaker-search-tasks?operation=start",
+	Code: 201}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/media-insights-pipelines/{Identifier}/voice-tone-analysis-tasks?operation=start",
+	Code: 201}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/media-insights-pipelines/{Identifier}/speaker-search-tasks/{SpeakerSearchTaskId}?operation=stop",
+	Code: 204}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/media-insights-pipelines/{Identifier}/voice-tone-analysis-tasks/{VoiceToneAnalysisTaskId}?operation=stop",
+	Code: 204}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags?operation=tag-resource",
+	Code: 204}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags?operation=untag-resource",
+	Code: 204}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/media-insights-pipeline-configurations/{Identifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/media-insights-pipeline-status/{Identifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/media-pipeline-kinesis-video-stream-pools/{Identifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "next-token"}}, DirectMask: 0x10}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "max-results"}}, DirectMask: 0x10}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "arn"}}, DirectMask: 0x10}
+
+var mgcw8 = l(&sX6YM)
+var mFTKU = l(&staI9, &sKoCe, &s3Fc9, &s1tW1)
+var mPJke = lh(&hPJke, &sfqbo, &szvL4, &svD2x, &sL13J, &s1emP, &sDbTf, &sDUBD, &s71dI, &s4Dfh, &svv5c, &srIMk, &sJoB4, &sUiWk)
+var mHYQE = lh(&hHYQE, &snzHh, &sdOfN, &sNQU9, &sAKLD, &sdvIa, &sUxyl, &sPRVC, &sf6xx, &sOtSr, &sHdjJ, &sr9a2, &sSFxH, &sMI7e, &s61ZO, &s1O6P, &s0aHh, &ssYvq, &seVbd)
+var mE59V = l(&slULo, &s1ksQ, &s2tn3, &s5Qja, &sOHBT, &sV7gc, &sJDkX)
+var mzGr4 = l(&sydx8, &slzYk)
+var m3Zvq = l(&sCRvt, &sL3YI, &sWuCE, &savAC)
+var m3OKK = l(&smI4O, &sV5sA)
+var mGvfh = l(&soN4d)
+var mVfeA = l(&sE4Wb)
+var mImgg = l(&sRFLO)
+var mqnFB = l(&skxxE, &spHiY)
+var mCxDH = l(&sebIK)
+var mFVxq = l(&sz3FH, &sl7Qo, &sDHPU)
+var mfMKj = l(&sj1zz, &sAEtf, &s3r0X)
+var mMUpw = l(&sIf5Q, &sepKk, &sAnJz, &sgQr2, &s0dY1, &shE4b)
+var m73tV = lh(&h73tV, &sHQob, &sYGo5, &sY3Ha, &sDRFd, &sq1Jh, &sXBmX, &sKXgj, &sbJLi, &sjO0m)
+var mfW2j = l(&sgf8L, &sgAMY)
+var mDYg9 = l(&sEbYb)
+var mvvf7 = l(&sPBUP, &sZIw5)
+var mD4qR = l(&sCo2I)
+var mVn4s = l(&sXUdP)
+var mNvQb = l(&sPnk3, &s6miE)
+var m3vSX = l(&sJs1T, &sfzxZ, &sop24, &s3yDU)
+var mQSPi = l(&sh92r, &sOcb0, &s2R3V)
+var mMGul = l(&slMcE)
+var mE8tb = l(&s38Bi, &sv3Tx)
+var mOYIB = l(&swIvj)
+var mQIfG = l(&sCCst)
+var mtfxX = l(&sxVQ2, &sPkIc)
+var mzKIo = l(&s7kXN)
+var m05pU = l(&sih6S)
+var mrXRE = l(&sc5iI, &sNc7w, &sKcq4)
+var m1V1H = l(&soQsr, &sCwfG)
+var m64Rc = l(&sTnRi)
+var mcKzq = l(&s5uFa)
+var maNBX = l(&s9WVd, &sf2UI)
+var mbua0 = l(&sjKtJ, &sJdJn, &sfxGL, &sLC5a)
+var maCBn = l(&siZmV)
+var minc1 = l(&sxs8Z)
+var mqfQd = l(&smEX4, &sC1GH, &sRC3z, &sgsN3, &skQwl, &szvx5, &sfbtG)
+var mChW0 = l(&sm14U)
+var mjwP3 = l(&sGhqy, &soMT2, &sikre)
+var mHMl8 = l(&szVJl, &sAbtM)
+var mxo5Y = l(&sRQOw, &sSdIB)
+var mAqU2 = l(&sRTWD, &skgfa, &sdhUH, &sRXN0, &sz5pr, &sPX1b, &s1PQS)
+var mzri5 = l(&sbAGA, &stohF, &sW5zf, &sHLq2, &szyqE, &syvh2)
+var mfkNg = l(&swQAW, &s5UVm, &sYhzq, &sFE1c)
+var m9JSt = l(&srINO, &sgRSX)
+var mvmDg = l(&s58Yi)
+var mKK1Q = l(&s3TXQ, &sxSKK, &sHDrU)
+var mz1i8 = l(&sqjDO)
+var mLqtg = l(&sJ26E)
+var mOLkP = l(&sLp2y, &ssUpq)
+var mn0nO = l(&sZKYx)
+var m8CxM = l(&shHv6, &sZ9dX, &sXZcc, &sunfc, &swZW5, &sjVFz, &srHly, &smmnH)
+var mtmjH = l(&sFIRv, &ssJ1r, &sgqeA, &ssgId, &scQ8u)
+var mVmMj = l(&sygLN, &smh1N, &svBmK)
+var mtlyw = l(&sgXAh)
+var m91wa = l(&s2TP5, &sQece)
+var m9Pq4 = l(&sBhwz, &sSCHx, &sajID)
+var mSeqx = l(&sldm9, &sprJf, &s0MIO)
+var mjTEV = l(&ssqKe)
+var mXasR = l(&seXdp)
+var mmJiz = l(&sG3Xa, &s4DzI)
+var mcLIt = l(&snDvb, &sO5uu, &sENZz)
+var mutBj = l(&sJXbi, &sL8pl)
+var mnGE2 = l(&sXzg4)
+var mwXHf = l(&smD83)
+var mwHAz = l(&s3xML, &sYVzt)
+var mXrPt = l(&swNyx)
+var mKIEZ = l(&sknwK)
+var mwFLy = lh(&hwFLy, &s4UMI, &sRBhR, &sjtTD, &sUjkQ, &sMdfn, &sQy2d, &swptE, &sXEn5, &sYrYX, &s09vm, &spa00, &sxXqk)
+var mwbgJ = l(&sBnos, &scqY5)
+var mDW0Z = l(&soqBI, &sIctw)
+var mTEUr = l(&sx5sc)
+var mIhaX = l(&sJp5p, &sgZgm, &sHbjc, &sORNu, &s8Aa7, &shnzg, &snvVh)
+var mkiUj = l(&sxfp7)
+var mzw8F = lh(&hzw8F, &s7OUL, &sUVZa, &s04HV, &squII, &sRqeG, &syxb5, &sbUIS, &szM3h, &sws5F, &sgGtI)
+var mSFHL = l(&s02hw, &swW71, &smBgl, &sEatS, &sSv0D, &s9XHd, &slM1t, &sg6Hp)
+var mbH23 = lh(&hbH23, &sjGvi, &sqERL, &spFtf, &smAyi, &so8Cl, &sY2oJ, &sNQzk, &sLNcc, &s6TAK, &sSDvK)
+var mB8IU = l(&sGLli)
+var mRmTv = lh(&hRmTv, &se2rF, &sonGq, &sg8au, &sMpBA, &s0BFe, &shYxl, &shHSy, &skdFL, &s5d0o)
+var mxLa3 = l(&sSoxj, &spWVJ, &szx7E)
+var mrxwA = l(&sPobj)
+var m5PRI = l(&sf0ul, &sSRsz)
+var mrFo4 = l(&sXjMW)
+var mq8lh = l(&sm4nM, &sGKky)
+var mdByn = l(&supTc, &sbigR, &sASS1, &sBhuj, &s2pIW, &svLJE, &sGwpl)
+var mD6UN = l(&sSqO9, &saD9U, &sXTVR, &shVAu, &sIkFs)
+var mJ70q = l(&sFmjJ, &swNlA, &swGuS, &sLRcA, &shGZA, &spBpG, &sWcSs, &sYAE6)
+var mOGpD = l(&sSZLW)
+var mguZo = l(&sXZAg)
+var mUDKP = l(&srzh4)
+var mrMvF = l(&sw0Bp, &srhdl, &sPuhC, &sKC2d, &sUFG4, &sJ39J, &sXZIY)
+var mlgPg = l(&sL2r9, &saQhc)
+var mrcQw = l(&sQMVr, &sXnsu)
+var m9iOQ = l(&s3w3O, &sdMgz, &s69qz, &s4IuN, &stSkF, &szUZl)
+var myAy0 = l(&sG079, &shlMd, &sCP4l, &sjF9X, &s2QSW, &ssn3q, &sLlny)
+var mdLXG = l(&sCYmy)
+var meXqz = l(&s4WRq, &sEg7S, &sOAP0, &s8HHW)
+var m9RWy = l(&stVld)
+var mvKpN = l(&sAe23, &sROXE)
+var myPDj = l(&snzDM)
+var mtTfU = l(&sL13C, &skLc2)
+var mQhEu = l(&szZR9)
+var moXX2 = l(&sOIS2, &sXmQ2, &sJNp9)
+var m5Hyb = l(&sEA2n, &ssROQ, &sHJkZ)
+var mFvza = l(&sGg7Z, &se3Nh)
+var mN9YA = l(&sORa8, &sXfGu, &s92Rx, &sWrLq)
+var mN2sT = l(&scGYf)
+var meBZ8 = l(&scKd4, &sMEQc, &sLQgy, &sf5j6)
+var mnbo0 = l(&siAAq, &sLHC0)
+var ms5QT = l(&scjTn, &sqb3s, &sCowv, &sw3V4)
+var mHyFa = l(&s2rr9)
+var m042q = l(&shhYR, &s7cAk, &swlCr)
+var mS8wz = l(&snpZT, &sMlxw)
+var mCpmx = l(&slZAP)
+var mSJ19 = l(&sDlb7)
+var mcrrq = l(&sd3ob, &sWbVK)
+var mrvnm = l(&srcDH, &sEM4s, &syk5M)
+var mPKAC = l(&sFWkn)
+var mHasC = l(&sNGe0, &sIqMY)
+var mvPKg = l(&sO5Wn, &sZMIm)
+var mQFKL = l(&soFsV, &sVG5p)
+var mUwYE = l(&sUI46, &sh27p, &s12Ew)
+var mYVjv = l(&soMkY)
+var mIBXE = l(&sipMz, &sakln, &seOp2)
+var mywKk = l(&siIOT, &sdz7I, &s2UcL)
+var m657i = l(&spdyc)
+var mqn2n = l(&sF2if)
+var mq32r = l(&sny7o, &s8qQY, &shya6, &sYROY)
+var m2m6T = l(&sDNZX)
+var mxHr1 = l(&szftB, &s3bo2)
+var mz8g6 = l(&sp3v7, &sjZep)
+var mALVt = l(&s4gV5, &sEe93, &spwwb)
+var mXEfZ = l(&sHNtf)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var ma63L = l(&saAx9, &sUpUB, &sxn8z)
+var m3xjT = l(&saLdS, &sed5R)
+var mxS8F = l(&sB3dZ, &sZ8wT)
+var m3iFs = l(&sRxdB)
+var mQAZw = l(&s9xDa, &sTxLh, &sQ656)
+var m0JMR = l(&s94BX, &sGFFi, &sXLaD, &srx99)
+var m30Ty = l(&sarGr, &su2Yq)
+var mypT9 = l(&sQbJz, &sIvSO)
+var mFy0Q = l(&sxkfW, &syeqA, &sAPqt, &sGdnT)
+var mwztU = l(&s4yww)
+var mPZe8 = l(&sWCD3)
+var m1gjw = l(&sAdDb, &s4ooB, &sj4kk)
+var mbDok = l(&sFzTY, &sz4O0)
+var maQqW = l(&s1xiz)
+var mKqUU = l(&st0eN, &sbEql)
+var mnkWu = l(&sqF27)
+var mAgEx = l(&sDXnL, &s0EOB, &sJdF7, &soduV)
+var mm4P4 = lh(&hm4P4, &surMo, &swkOR, &sYem5, &s9RaT, &sdSqF, &sKLeU, &sfWfe, &sPBgZ, &suVFu)
+var m6Ba6 = l(&sNh02)
+var mdwUR = l(&sIIwy, &s0CXz, &skcid, &sLJrJ)
+var mvlkM = l(&s3WNA)
+var mfI8f = l(&swzvC, &skBTA, &sCC8J, &ss8gP, &s00cY, &s1Eb1)
+var mxn60 = l(&swbZe)
+var mxktp = l(&suwrS, &sdClJ, &sEH8d, &s6S4o, &s1qZF, &sKI3z, &spPAi)
+var mYKMf = l(&sY1fm)
+var m8k8g = l(&sHu7B, &s1Rzj, &sdwiU, &sPqVq)
+var mbgF6 = l(&st3tf)
+var mqtkZ = l(&sL5zF, &s5Pkr, &sRgFz, &sEMSJ)
+var mSvqr = l(&s9u4y)
+var m51ni = l(&sac92, &sTNZP, &sXP6p, &sf5rr)
+var mhPi0 = l(&s3l52)
+var mbiUI = l(&sw6uO)
+var mJpOm = l(&sBTMM)
+var m6GWU = l(&sYA9O)
+var m5ylv = l(&sizWM)
+var mU7ma = l(&sPGkC)
+var mstZR = l(&svLWk)
+var mGzmY = l(&sPLS2)
+var mYTvF = l(&sBb4Q)
+var m4TLS = l(&sNhXl)
+var miQks = l(&sTZlj)
+var m4q1n = l(&sBxd0)
+var mz6kv = l(&sUgrF)
+var mzRbL = l(&s1Uhk, &sXw0m)
+var miCXX = l(&sPjma)
+var mdkHU = l(&s3lNc, &sMhcu)
+var mO9mq = l(&sMsVn)
+var mnMLD = l(&sKRJv, &sN3PI)
+var mtCMK = l(&s9u7A, &s2Vut)
+var me5wc = l(&syloT, &ssaz6)
+var m3LS6 = l(&sapyT, &sbJhF)
+var m7wBv = l(&skD6Q, &sWS7p)
+var mR2WI = l(&s7UFO, &sUT7K)
+var m1p6v = l(&seEE4, &s4Zms)
+var m9v0q = l(&sdN3j, &sxQ0o)
+var mhTxW = l(&sDOAh)
+var mafXZ = l(&sXaSM)
+var mgipb = l(&sy9OF, &sQ60v, &sexYo, &sxGZ9)
+var mJuae = l(&scEca)
+var mA1dG = l(&sumCz, &sJUJA, &sNqND, &sFiPO)
+var mYmsy = l(&slBkE)
+var mfcpA = l(&s3x1s, &sltQW)
+var mTkST = l(&s559E, &sILpG)
+var mHpCO = l(&sdysU, &seLaW)
+var mHL0K = l(&sELzD, &sK3Vp)
+var mlOLj = l(&sCtVX, &sw7KR, &sKmEy, &sGyE4)
+var mWiba = l(&sTq2O)
+var m8SUD = l(&sYYBS, &sPBns)
+var mxD4g = l(&szvOd, &s1tsA)
+var maPSl = l(&smLQs)
+
+var hPJke = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	1, 9, 0, 13, 0, 2, 0, 11, 0, 5, 0, 3, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 4, 0,
+	0, 0, 8, 6, 0, 10, 0, 12,
+}}
+var hHYQE = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	0, 5, 0, 0, 17, 0, 0, 14, 13, 9, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 1,
+	0, 0, 0, 8, 0, 0, 0, 18, 4, 0, 6, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 10, 0, 3, 16, 0, 12, 0, 0, 0, 0, 0, 2, 0, 0,
+}}
+var h73tV = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	3, 0, 0, 0, 0, 4, 0, 0, 7, 0, 1, 0, 0, 0, 0, 0, 0, 9, 0, 8, 0, 0, 0, 0,
+	2, 0, 0, 6, 0, 0, 0, 5,
+}}
+var hwFLy = smithy.MemberHash{Seed: 21, Slots: []uint16{
+	0, 2, 0, 0, 0, 0, 0, 7, 6, 0, 0, 0, 10, 11, 3, 0, 9, 5, 0, 0, 0, 4, 0, 0,
+	0, 0, 0, 0, 8, 0, 12, 1,
+}}
+var hzw8F = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	9, 0, 0, 0, 0, 0, 0, 4, 0, 1, 0, 3, 6, 2, 7, 0, 10, 8, 0, 0, 0, 0, 0, 0,
+	5, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hbH23 = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	9, 0, 0, 0, 3, 5, 7, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 10, 0, 0, 8, 0, 0,
+	1, 0, 0, 0, 0, 4, 2, 0,
+}}
+var hRmTv = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	1, 0, 0, 6, 0, 0, 0, 0, 0, 8, 0, 5, 0, 0, 9, 4, 0, 0, 2, 7, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 3, 0,
+}}
+var hm4P4 = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	4, 8, 0, 0, 5, 2, 0, 0, 3, 0, 0, 7, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 6, 1, 0, 0, 0, 0,
+}}
+
+var syK4z = s(&iyK4z, nil, &t1, kO, &eyK4z)
+var s4cAP = s(&i4cAP, nil, &t2, kO, &e4cAP)
+var sc7rs = s(&ic7rs, nil, &t3, kO, &ec7rs)
+var sGiBp = s(&iGiBp, nil, &t4, kO, &eGiBp)
+var sNrW0 = s(&iNrW0, nil, &t5, kO, &eNrW0)
+var srwvd = s(&irwvd, nil, &t6, kO, &erwvd)
+var sGf1c = s(&iGf1c, nil, &t7, kO, &eGf1c)
+var s1frz = s(&i1frz, nil, &t8, kO, &e1frz)
+var sFg8W = s(&iFg8W, nil, &t9, kO, &eFg8W)
+var sVVoH = s(&iVVoH, nil, &t10, kO, &eVVoH)
+var sTet7 = s(&iTet7, nil, &t11, kO, &eTet7)
+var shQL0 = s(&ihQL0, nil, &t12, kO, &ehQL0)
+var sYTkc = s(&iYTkc, nil, &t13, kO, &eYTkc)
+var sSd5u = s(&iSd5u, nil, &t14, kO, &eSd5u)
+var sh0fj = s(&ih0fj, nil, &t15, kO, &eh0fj)
+var sZvYl = s(&iZvYl, nil, &t16, kO, &eZvYl)
+var sB0BM = s(&iB0BM, nil, &t17, kO, &eB0BM)
+var sW8wt = s(&iW8wt, nil, &t18, kO, &eW8wt)
+var s1HSk = s(&i1HSk, nil, &t19, kO, &e1HSk)
+var sPqW7 = s(&iPqW7, nil, &t20, kO, &ePqW7)
+var sMvgi = s(&iMvgi, nil, &t21, kO, &eMvgi)
+var sM9Sf = s(&iM9Sf, nil, &t22, kO, &eM9Sf)
+var scyXV = s(&icyXV, nil, &t23, kO, &ecyXV)
+var sgM7c = s(&igM7c, nil, &t24, kO, &egM7c)
+var sYv5U = s(&iYv5U, nil, &t25, kO, &eYv5U)
+var sN38o = s(&iN38o, nil, &t26, kO, &eN38o)
+var sTF9d = s(&iTF9d, nil, &t27, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t28, kO, &edZFM)
+var s2zHR = s(&i2zHR, nil, &t29, kO, &e2zHR)
+var sZGLe = s(&iZGLe, nil, &t30, kO, &eZGLe)
+var s31gI = s(&i31gI, nil, &t31, kO, &e31gI)
+var ss5nL = s(&is5nL, nil, nil, kV, &es5nL)
+var sgcw8 = s(&igcw8, &mgcw8, nil, kT, &egcw8)
+var sX6YM = f("ActiveSpeakerPosition", &iFTKU, &mFTKU, nil, ke, &eX6YM)
+var sFTKU = s(&iFTKU, &mFTKU, nil, ke, &eFTKU)
+var staI9 = f("TopLeft", &pUnit, nil, nil, kT, &etaI9)
+var sKoCe = f("TopRight", &pUnit, nil, nil, kT, &eKoCe)
+var s3Fc9 = f("BottomLeft", &pUnit, nil, nil, kT, &e3Fc9)
+var s1tW1 = f("BottomRight", &pUnit, nil, nil, kT, &e1tW1)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var sPJke = s(&iPJke, &mPJke, nil, kT, &ePJke)
+var sfqbo = f("LanguageCode", &i73tV, &m73tV, nil, ke, &efqbo)
+var szvL4 = f("VocabularyName", &i9VGC, nil, nil, ks, &ezvL4)
+var svD2x = f("VocabularyFilterName", &iYlhr, nil, nil, ks, &evD2x)
+var sL13J = f("VocabularyFilterMethod", &i1gjw, &m1gjw, nil, ke, &eL13J)
+var s1emP = f("LanguageModelName", &isi64, nil, nil, ks, &e1emP)
+var sDbTf = f("EnablePartialResultsStabilization", &iQ92R, nil, nil, kz, &eDbTf)
+var sDUBD = f("PartialResultsStability", &i5Hyb, &m5Hyb, nil, ke, &eDUBD)
+var s71dI = f("ContentIdentificationType", &iaCBn, &maCBn, nil, ke, &e71dI)
+var s4Dfh = f("ContentRedactionType", &iaCBn, &maCBn, nil, ke, &e4Dfh)
+var svv5c = f("PiiEntityTypes", &i1ikn, nil, nil, ks, &evv5c)
+var srIMk = f("FilterPartialResults", &iQ92R, nil, nil, kz, &erIMk)
+var sJoB4 = f("PostCallAnalyticsSettings", &iN9YA, &mN9YA, nil, kT, &eJoB4)
+var sUiWk = f("CallAnalyticsStreamCategories", &iDYg9, &mDYg9, nil, kL, &eUiWk)
+var sHYQE = s(&iHYQE, &mHYQE, nil, kT, &eHYQE)
+var snzHh = f("LanguageCode", &i73tV, &m73tV, nil, ke, &enzHh)
+var sdOfN = f("VocabularyName", &i9VGC, nil, nil, ks, &edOfN)
+var sNQU9 = f("VocabularyFilterName", &iYlhr, nil, nil, ks, &eNQU9)
+var sAKLD = f("VocabularyFilterMethod", &i1gjw, &m1gjw, nil, ke, &eAKLD)
+var sdvIa = f("ShowSpeakerLabel", &iQ92R, nil, nil, kz, &edvIa)
+var sUxyl = f("EnablePartialResultsStabilization", &iQ92R, nil, nil, kz, &eUxyl)
+var sPRVC = f("PartialResultsStability", &i5Hyb, &m5Hyb, nil, ke, &ePRVC)
+var sf6xx = f("ContentIdentificationType", &iaCBn, &maCBn, nil, ke, &ef6xx)
+var sOtSr = f("ContentRedactionType", &iaCBn, &maCBn, nil, ke, &eOtSr)
+var sHdjJ = f("PiiEntityTypes", &i1ikn, nil, nil, ks, &eHdjJ)
+var sr9a2 = f("LanguageModelName", &isi64, nil, nil, ks, &er9a2)
+var sSFxH = f("FilterPartialResults", &iQ92R, nil, nil, kz, &eSFxH)
+var sMI7e = f("IdentifyLanguage", &iQ92R, nil, nil, kz, &eMI7e)
+var s61ZO = f("IdentifyMultipleLanguages", &iQ92R, nil, nil, kz, &e61ZO)
+var s1O6P = f("LanguageOptions", &irWrV, nil, nil, ks, &e1O6P)
+var s0aHh = f("PreferredLanguage", &i73tV, &m73tV, nil, ke, &e0aHh)
+var ssYvq = f("VocabularyNames", &iNJWm, nil, nil, ks, &esYvq)
+var seVbd = f("VocabularyFilterNames", &iJ6HJ, nil, nil, ks, &eeVbd)
+var sc9eP = s(&ic9eP, nil, &t32, ks, &ec9eP)
+var sE59V = s(&iE59V, &mE59V, nil, kT, &eE59V)
+var slULo = f("Audio", &iCxDH, &mCxDH, nil, kT, &elULo)
+var s1ksQ = f("Video", &iwztU, &mwztU, nil, kT, &e1ksQ)
+var s2tn3 = f("Content", &i64Rc, &m64Rc, nil, kT, &e2tn3)
+var s5Qja = f("DataChannel", &iinc1, &minc1, nil, kT, &e5Qja)
+var sOHBT = f("TranscriptionMessages", &i3iFs, &m3iFs, nil, kT, &eOHBT)
+var sV7gc = f("MeetingEvents", &iQhEu, &mQhEu, nil, kT, &eV7gc)
+var sJDkX = f("CompositedVideo", &iMGul, &mMGul, nil, kT, &eJDkX)
+var szGr4 = s(&izGr4, &mzGr4, nil, ke, &ezGr4)
+var sydx8 = f("Enabled", &pUnit, nil, nil, kT, &eydx8)
+var slzYk = f("Disabled", &pUnit, nil, nil, kT, &elzYk)
+var s3Zvq = s(&i3Zvq, &m3Zvq, nil, kT, &e3Zvq)
+var sCRvt = f("Audio", &iImgg, &mImgg, nil, kT, &eCRvt)
+var sL3YI = f("Video", &iypT9, &mypT9, nil, kT, &eL3YI)
+var sWuCE = f("Content", &i1V1H, &m1V1H, nil, kT, &eWuCE)
+var savAC = f("CompositedVideo", &iQSPi, &mQSPi, nil, kT, &eavAC)
+var s3OKK = s(&i3OKK, &m3OKK, nil, ke, &e3OKK)
+var smI4O = f("Enabled", &pUnit, nil, nil, kT, &emI4O)
+var sV5sA = f("Disabled", &pUnit, nil, nil, kT, &eV5sA)
+var sGvfh = s(&iGvfh, &mGvfh, nil, kL, &eGvfh)
+var soN4d = f("member", &iyMuy, nil, nil, ks, &eoN4d)
+var sVfeA = s(&iVfeA, &mVfeA, nil, ke, &eVfeA)
+var sE4Wb = f("Enabled", &pUnit, nil, nil, kT, &eE4Wb)
+var sImgg = s(&iImgg, &mImgg, nil, kT, &eImgg)
+var sRFLO = f("MuxType", &iFVxq, &mFVxq, nil, ke, &eRFLO)
+var sqnFB = s(&iqnFB, &mqnFB, nil, ke, &eqnFB)
+var skxxE = f("Stereo", &pUnit, nil, nil, kT, &ekxxE)
+var spHiY = f("Mono", &pUnit, nil, nil, kT, &epHiY)
+var sCxDH = s(&iCxDH, &mCxDH, nil, kT, &eCxDH)
+var sebIK = f("State", &iVfeA, &mVfeA, nil, ke, &eebIK)
+var sFVxq = s(&iFVxq, &mFVxq, nil, ke, &eFVxq)
+var sz3FH = f("AudioOnly", &pUnit, nil, nil, kT, &ez3FH)
+var sl7Qo = f("AudioWithActiveSpeakerVideo", &pUnit, nil, nil, kT, &el7Qo)
+var sDHPU = f("AudioWithCompositedVideo", &pUnit, nil, nil, kT, &eDHPU)
+var slUKs = s(&ilUKs, nil, nil, ks, &elUKs)
+var sWIKK = s(&iWIKK, nil, nil, ks, &eWIKK)
+var sfMKj = s(&ifMKj, &mfMKj, &t33, kT, &efMKj)
+var sj1zz = f("Code", &iqfQd, &mqfQd, nil, ke, &ej1zz)
+var sAEtf = f("Message", &iLdlk, nil, nil, ks, &eAEtf)
+var s3r0X = f("RequestId", &iLdlk, nil, nil, ks, &e3r0X)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sMUpw = s(&iMUpw, &mMUpw, nil, ke, &eMUpw)
+var sIf5Q = f("Black", &pUnit, nil, nil, kT, &eIf5Q)
+var sepKk = f("Blue", &pUnit, nil, nil, kT, &eepKk)
+var sAnJz = f("Red", &pUnit, nil, nil, kT, &eAnJz)
+var sgQr2 = f("Green", &pUnit, nil, nil, kT, &egQr2)
+var s0dY1 = f("White", &pUnit, nil, nil, kT, &e0dY1)
+var shE4b = f("Yellow", &pUnit, nil, nil, kT, &ehE4b)
+var swjPF = s(&iwjPF, nil, nil, ki, &ewjPF)
+var s73tV = s(&i73tV, &m73tV, nil, ke, &e73tV)
+var sHQob = f("EN_US", &pUnit, nil, nil, kT, &eHQob)
+var sYGo5 = f("EN_GB", &pUnit, nil, nil, kT, &eYGo5)
+var sY3Ha = f("ES_US", &pUnit, nil, nil, kT, &eY3Ha)
+var sDRFd = f("FR_CA", &pUnit, nil, nil, kT, &eDRFd)
+var sq1Jh = f("FR_FR", &pUnit, nil, nil, kT, &eq1Jh)
+var sXBmX = f("EN_AU", &pUnit, nil, nil, kT, &eXBmX)
+var sKXgj = f("IT_IT", &pUnit, nil, nil, kT, &eKXgj)
+var sbJLi = f("DE_DE", &pUnit, nil, nil, kT, &ebJLi)
+var sjO0m = f("PT_BR", &pUnit, nil, nil, kT, &ejO0m)
+var sfW2j = s(&ifW2j, &mfW2j, nil, ke, &efW2j)
+var sgf8L = f("Landscape", &pUnit, nil, nil, kT, &egf8L)
+var sgAMY = f("Portrait", &pUnit, nil, nil, kT, &egAMY)
+var s4d8M = s(&i4d8M, nil, nil, ks, &e4d8M)
+var sDYg9 = s(&iDYg9, &mDYg9, nil, kL, &eDYg9)
+var sEbYb = f("member", &i4d8M, nil, nil, ks, &eEbYb)
+var svvf7 = s(&ivvf7, &mvvf7, nil, kT, &evvf7)
+var sPBUP = f("ChannelId", &ilxnD, nil, nil, ki, &ePBUP)
+var sZIw5 = f("ParticipantRole", &iFvza, &mFvza, nil, ke, &eZIw5)
+var sD4qR = s(&iD4qR, &mD4qR, nil, kL, &eD4qR)
+var sCo2I = f("member", &ivvf7, &mvvf7, nil, kT, &eCo2I)
+var slxnD = s(&ilxnD, nil, nil, ki, &elxnD)
+var sVn4s = s(&iVn4s, &mVn4s, nil, kT, &eVn4s)
+var sXUdP = f("ArtifactsConfiguration", &iE59V, &mE59V, nil, kT, &eXUdP)
+var sNvQb = s(&iNvQb, &mNvQb, nil, kT, &eNvQb)
+var sPnk3 = f("SourceConfiguration", &iqn2n, &mqn2n, nil, kT, &ePnk3)
+var s6miE = f("ArtifactsConfiguration", &i3Zvq, &m3Zvq, nil, kT, &e6miE)
+var s3vSX = s(&i3vSX, &m3vSX, nil, kT, &e3vSX)
+var sJs1T = f("Arn", &ic9eP, nil, &t34, ks, &eJs1T)
+var sfzxZ = f("MuxType", &imJiz, &mmJiz, nil, ke, &efzxZ)
+var sop24 = f("CompositedVideo", &iQSPi, &mQSPi, nil, kT, &eop24)
+var s3yDU = f("SourceConfiguration", &iqn2n, &mqn2n, nil, kT, &e3yDU)
+var sdzfO = s(&idzfO, nil, &t32, ks, &edzfO)
+var sQSPi = s(&iQSPi, &mQSPi, nil, kT, &eQSPi)
+var sh92r = f("Layout", &iXasR, &mXasR, nil, ke, &eh92r)
+var sOcb0 = f("Resolution", &icrrq, &mcrrq, nil, ke, &eOcb0)
+var s2R3V = f("GridViewConfiguration", &iAqU2, &mAqU2, nil, kT, &e2R3V)
+var sMGul = s(&iMGul, &mMGul, nil, kT, &eMGul)
+var slMcE = f("State", &izGr4, &mzGr4, nil, ke, &elMcE)
+var sE8tb = s(&iE8tb, &mE8tb, nil, kT, &eE8tb)
+var s38Bi = f("Type", &iQIfG, &mQIfG, nil, ke, &e38Bi)
+var sv3Tx = f("S3BucketSinkConfiguration", &iPKAC, &mPKAC, nil, kT, &ev3Tx)
+var sOYIB = s(&iOYIB, &mOYIB, nil, kL, &eOYIB)
+var swIvj = f("member", &iE8tb, &mE8tb, nil, kT, &ewIvj)
+var sQIfG = s(&iQIfG, &mQIfG, nil, ke, &eQIfG)
+var sCCst = f("S3Bucket", &pUnit, nil, nil, kT, &eCCst)
+var stfxX = s(&itfxX, &mtfxX, nil, kT, &etfxX)
+var sxVQ2 = f("Type", &i05pU, &m05pU, nil, ke, &exVQ2)
+var sPkIc = f("MediaCapturePipelineSourceConfiguration", &iwbgJ, &mwbgJ, nil, kT, &ePkIc)
+var szKIo = s(&izKIo, &mzKIo, nil, kL, &ezKIo)
+var s7kXN = f("member", &itfxX, &mtfxX, nil, kT, &e7kXN)
+var s05pU = s(&i05pU, &m05pU, nil, ke, &e05pU)
+var sih6S = f("MediaCapturePipeline", &pUnit, nil, nil, kT, &eih6S)
+var srXRE = s(&irXRE, &mrXRE, &t35, kT, &erXRE)
+var sc5iI = f("Code", &iqfQd, &mqfQd, nil, ke, &ec5iI)
+var sNc7w = f("Message", &iLdlk, nil, nil, ks, &eNc7w)
+var sKcq4 = f("RequestId", &iLdlk, nil, nil, ks, &eKcq4)
+var s1V1H = s(&i1V1H, &m1V1H, nil, kT, &e1V1H)
+var soQsr = f("State", &i3OKK, &m3OKK, nil, ke, &eoQsr)
+var sCwfG = f("MuxType", &icKzq, &mcKzq, nil, ke, &eCwfG)
+var s64Rc = s(&i64Rc, &m64Rc, nil, kT, &e64Rc)
+var sTnRi = f("State", &izGr4, &mzGr4, nil, ke, &eTnRi)
+var scKzq = s(&icKzq, &mcKzq, nil, ke, &ecKzq)
+var s5uFa = f("ContentOnly", &pUnit, nil, nil, kT, &e5uFa)
+var saNBX = s(&iaNBX, &maNBX, nil, ke, &eaNBX)
+var s9WVd = f("REDACTED", &pUnit, nil, nil, kT, &e9WVd)
+var sf2UI = f("REDACTED_AND_UNREDACTED", &pUnit, nil, nil, kT, &ef2UI)
+var sbua0 = s(&ibua0, &mbua0, nil, ke, &ebua0)
+var sjKtJ = f("PresenterOnly", &pUnit, nil, nil, kT, &ejKtJ)
+var sJdJn = f("Horizontal", &pUnit, nil, nil, kT, &eJdJn)
+var sfxGL = f("Vertical", &pUnit, nil, nil, kT, &efxGL)
+var sLC5a = f("ActiveSpeakerOnly", &pUnit, nil, nil, kT, &eLC5a)
+var saCBn = s(&iaCBn, &maCBn, nil, ke, &eaCBn)
+var siZmV = f("PII", &pUnit, nil, nil, kT, &eiZmV)
+var sZUI7 = s(&iZUI7, nil, nil, ki, &eZUI7)
+var sinc1 = s(&iinc1, &minc1, nil, kT, &einc1)
+var sxs8Z = f("State", &izGr4, &mzGr4, nil, ke, &exs8Z)
+var sYmqI = s(&iYmqI, nil, nil, ki, &eYmqI)
+var saj3O = s(&iaj3O, nil, nil, ki, &eaj3O)
+var sqfQd = s(&iqfQd, &mqfQd, nil, ke, &eqfQd)
+var smEX4 = f("BadRequest", &pUnit, nil, nil, kT, &emEX4)
+var sC1GH = f("Forbidden", &pUnit, nil, nil, kT, &eC1GH)
+var sRC3z = f("NotFound", &pUnit, nil, nil, kT, &eRC3z)
+var sgsN3 = f("ResourceLimitExceeded", &pUnit, nil, nil, kT, &egsN3)
+var skQwl = f("ServiceFailure", &pUnit, nil, nil, kT, &ekQwl)
+var szvx5 = f("ServiceUnavailable", &pUnit, nil, nil, kT, &ezvx5)
+var sfbtG = f("Throttling", &pUnit, nil, nil, kT, &efbtG)
+var sChW0 = s(&iChW0, &mChW0, nil, kL, &eChW0)
+var sm14U = f("member", &i816k, nil, &t34, ks, &em14U)
+var s816k = s(&i816k, nil, &t32, ks, &e816k)
+var sjwP3 = s(&ijwP3, &mjwP3, &t36, kT, &ejwP3)
+var sGhqy = f("Code", &iqfQd, &mqfQd, nil, ke, &eGhqy)
+var soMT2 = f("Message", &iLdlk, nil, nil, ks, &eoMT2)
+var sikre = f("RequestId", &iLdlk, nil, nil, ks, &eikre)
+var srrJg = s(&irrJg, nil, nil, ks, &errJg)
+var sHMl8 = s(&iHMl8, &mHMl8, nil, kT, &eHMl8)
+var szVJl = f("FragmentSelectorType", &ixo5Y, &mxo5Y, nil, ke, &ezVJl)
+var sAbtM = f("TimestampRange", &ixS8F, &mxS8F, nil, kT, &eAbtM)
+var sxo5Y = s(&ixo5Y, &mxo5Y, nil, ke, &exo5Y)
+var sRQOw = f("ProducerTimestamp", &pUnit, nil, nil, kT, &eRQOw)
+var sSdIB = f("ServerTimestamp", &pUnit, nil, nil, kT, &eSdIB)
+var sAqU2 = s(&iAqU2, &mAqU2, nil, kT, &eAqU2)
+var sRTWD = f("ContentShareLayout", &ibua0, &mbua0, nil, ke, &eRTWD)
+var skgfa = f("PresenterOnlyConfiguration", &iN2sT, &mN2sT, nil, kT, &ekgfa)
+var sdhUH = f("ActiveSpeakerOnlyConfiguration", &igcw8, &mgcw8, nil, kT, &edhUH)
+var sRXN0 = f("HorizontalLayoutConfiguration", &ifkNg, &mfkNg, nil, kT, &eRXN0)
+var sz5pr = f("VerticalLayoutConfiguration", &i0JMR, &m0JMR, nil, kT, &ez5pr)
+var sPX1b = f("VideoAttribute", &iFy0Q, &mFy0Q, nil, kT, &ePX1b)
+var s1PQS = f("CanvasOrientation", &ifW2j, &mfW2j, nil, ke, &e1PQS)
+var syMuy = s(&iyMuy, nil, nil, ks, &eyMuy)
+var szri5 = s(&izri5, &mzri5, nil, ke, &ezri5)
+var sbAGA = f("Black", &pUnit, nil, nil, kT, &ebAGA)
+var stohF = f("Blue", &pUnit, nil, nil, kT, &etohF)
+var sW5zf = f("Red", &pUnit, nil, nil, kT, &eW5zf)
+var sHLq2 = f("Green", &pUnit, nil, nil, kT, &eHLq2)
+var szyqE = f("White", &pUnit, nil, nil, kT, &ezyqE)
+var syvh2 = f("Yellow", &pUnit, nil, nil, kT, &eyvh2)
+var sfkNg = s(&ifkNg, &mfkNg, nil, kT, &efkNg)
+var swQAW = f("TileOrder", &i3xjT, &m3xjT, nil, ke, &ewQAW)
+var s5UVm = f("TilePosition", &i9JSt, &m9JSt, nil, ke, &e5UVm)
+var sYhzq = f("TileCount", &iqyjv, nil, nil, ki, &eYhzq)
+var sFE1c = f("TileAspectRatio", &imV9I, nil, nil, ks, &eFE1c)
+var s9JSt = s(&i9JSt, &m9JSt, nil, ke, &e9JSt)
+var srINO = f("Top", &pUnit, nil, nil, kT, &erINO)
+var sgRSX = f("Bottom", &pUnit, nil, nil, kT, &egRSX)
+var serLV = s(&ierLV, nil, &t37, kt, &eerLV)
+var svmDg = s(&ivmDg, &mvmDg, nil, kT, &evmDg)
+var s58Yi = f("RuleName", &iTzsn, nil, nil, ks, &e58Yi)
+var s9TWb = s(&i9TWb, nil, nil, ks, &e9TWb)
+var sKK1Q = s(&iKK1Q, &mKK1Q, nil, kT, &eKK1Q)
+var s3TXQ = f("RuleName", &iTzsn, nil, nil, ks, &e3TXQ)
+var sxSKK = f("Keywords", &iz1i8, &mz1i8, nil, kL, &exSKK)
+var sHDrU = f("Negate", &iQ92R, nil, nil, kz, &eHDrU)
+var sz1i8 = s(&iz1i8, &mz1i8, nil, kL, &ez1i8)
+var sqjDO = f("member", &i9TWb, nil, nil, ks, &eqjDO)
+var sLqtg = s(&iLqtg, &mLqtg, nil, kT, &eLqtg)
+var sJ26E = f("InsightsTarget", &ic9eP, nil, &t34, ks, &eJ26E)
+var sQGRA = s(&iQGRA, nil, nil, ks, &eQGRA)
+var sOLkP = s(&iOLkP, &mOLkP, nil, kT, &eOLkP)
+var sLp2y = f("Region", &iWIKK, nil, nil, ks, &eLp2y)
+var ssUpq = f("DataRetentionInHours", &iaj3O, nil, nil, ki, &esUpq)
+var sn0nO = s(&in0nO, &mn0nO, nil, kT, &en0nO)
+var sZKYx = f("DataRetentionInHours", &iYmqI, nil, nil, ki, &eZKYx)
+var s8CxM = s(&i8CxM, &m8CxM, nil, kT, &e8CxM)
+var shHv6 = f("PoolArn", &ic9eP, nil, &t34, ks, &ehHv6)
+var sZ9dX = f("PoolName", &iykAV, nil, nil, ks, &eZ9dX)
+var sXZcc = f("PoolId", &iWSiL, nil, nil, ks, &eXZcc)
+var sunfc = f("PoolStatus", &itmjH, &mtmjH, nil, ke, &eunfc)
+var swZW5 = f("PoolSize", &it5uT, nil, nil, ki, &ewZW5)
+var sjVFz = f("StreamConfiguration", &iOLkP, &mOLkP, nil, kT, &ejVFz)
+var srHly = f("CreatedTimestamp", &ierLV, nil, &t38, kt, &erHly)
+var smmnH = f("UpdatedTimestamp", &ierLV, nil, &t38, kt, &emmnH)
+var sWSiL = s(&iWSiL, nil, nil, ks, &eWSiL)
+var sykAV = s(&iykAV, nil, nil, ks, &eykAV)
+var st5uT = s(&it5uT, nil, nil, ki, &et5uT)
+var stmjH = s(&itmjH, &mtmjH, nil, ke, &etmjH)
+var sFIRv = f("CREATING", &pUnit, nil, nil, kT, &eFIRv)
+var ssJ1r = f("ACTIVE", &pUnit, nil, nil, kT, &esJ1r)
+var sgqeA = f("UPDATING", &pUnit, nil, nil, kT, &egqeA)
+var ssgId = f("DELETING", &pUnit, nil, nil, kT, &esgId)
+var scQ8u = f("FAILED", &pUnit, nil, nil, kT, &ecQ8u)
+var sVmMj = s(&iVmMj, &mVmMj, nil, kT, &eVmMj)
+var sygLN = f("PoolName", &iykAV, nil, nil, ks, &eygLN)
+var smh1N = f("PoolId", &iWSiL, nil, nil, ks, &emh1N)
+var svBmK = f("PoolArn", &ic9eP, nil, &t34, ks, &evBmK)
+var stlyw = s(&itlyw, &mtlyw, nil, kL, &etlyw)
+var sgXAh = f("member", &iVmMj, &mVmMj, nil, kT, &egXAh)
+var s91wa = s(&i91wa, &m91wa, nil, kT, &e91wa)
+var s2TP5 = f("Streams", &iSJ19, &mSJ19, nil, kL, &e2TP5)
+var sQece = f("FragmentSelector", &iHMl8, &mHMl8, nil, kT, &eQece)
+var s9Pq4 = s(&i9Pq4, &m9Pq4, nil, kT, &e9Pq4)
+var sBhwz = f("Streams", &iXEfZ, &mXEfZ, nil, kL, &eBhwz)
+var sSCHx = f("MediaEncoding", &ikiUj, &mkiUj, nil, ke, &eSCHx)
+var sajID = f("MediaSampleRate", &i6HmB, nil, nil, ki, &eajID)
+var sSeqx = s(&iSeqx, &mSeqx, nil, kT, &eSeqx)
+var sldm9 = f("StreamArn", &iQGRA, nil, nil, ks, &eldm9)
+var sprJf = f("ChannelId", &ilxnD, nil, nil, ki, &eprJf)
+var s0MIO = f("FragmentNumber", &irrJg, nil, nil, ks, &e0MIO)
+var sjTEV = s(&ijTEV, &mjTEV, nil, kT, &ejTEV)
+var ssqKe = f("InsightsTarget", &ic9eP, nil, &t34, ks, &esqKe)
+var srWrV = s(&irWrV, nil, nil, ks, &erWrV)
+var sXasR = s(&iXasR, &mXasR, nil, ke, &eXasR)
+var seXdp = f("GridView", &pUnit, nil, nil, kT, &eeXdp)
+var smJiz = s(&imJiz, &mmJiz, nil, ke, &emJiz)
+var sG3Xa = f("AudioWithCompositedVideo", &pUnit, nil, nil, kT, &eG3Xa)
+var s4DzI = f("AudioWithActiveSpeakerVideo", &pUnit, nil, nil, kT, &e4DzI)
+var scLIt = s(&icLIt, &mcLIt, nil, kT, &ecLIt)
+var snDvb = f("Url", &ioSOf, nil, &t34, ks, &enDvb)
+var sO5uu = f("AudioChannels", &iqnFB, &mqnFB, nil, ke, &eO5uu)
+var sENZz = f("AudioSampleRate", &ilUKs, nil, nil, ks, &eENZz)
+var sutBj = s(&iutBj, &mutBj, nil, kT, &eutBj)
+var sJXbi = f("SinkType", &iwXHf, &mwXHf, nil, ke, &eJXbi)
+var sL8pl = f("RTMPConfiguration", &icLIt, &mcLIt, nil, kT, &eL8pl)
+var snGE2 = s(&inGE2, &mnGE2, nil, kL, &enGE2)
+var sXzg4 = f("member", &iutBj, &mutBj, nil, kT, &eXzg4)
+var swXHf = s(&iwXHf, &mwXHf, nil, ke, &ewXHf)
+var smD83 = f("RTMP", &pUnit, nil, nil, kT, &emD83)
+var swHAz = s(&iwHAz, &mwHAz, nil, kT, &ewHAz)
+var s3xML = f("SourceType", &iKIEZ, &mKIEZ, nil, ke, &e3xML)
+var sYVzt = f("ChimeSdkMeetingLiveConnectorConfiguration", &i3vSX, &m3vSX, nil, kT, &eYVzt)
+var sXrPt = s(&iXrPt, &mXrPt, nil, kL, &eXrPt)
+var swNyx = f("member", &iwHAz, &mwHAz, nil, kT, &ewNyx)
+var sKIEZ = s(&iKIEZ, &mKIEZ, nil, ke, &eKIEZ)
+var sknwK = f("ChimeSdkMeeting", &pUnit, nil, nil, kT, &eknwK)
+var swFLy = s(&iwFLy, &mwFLy, nil, kT, &ewFLy)
+var s4UMI = f("MediaPipelineId", &iyMuy, nil, nil, ks, &e4UMI)
+var sRBhR = f("MediaPipelineArn", &i5dau, nil, nil, ks, &eRBhR)
+var sjtTD = f("SourceType", &iUDKP, &mUDKP, nil, ke, &ejtTD)
+var sUjkQ = f("SourceArn", &ic9eP, nil, &t34, ks, &eUjkQ)
+var sMdfn = f("Status", &irMvF, &mrMvF, nil, ke, &eMdfn)
+var sQy2d = f("SinkType", &iguZo, &mguZo, nil, ke, &eQy2d)
+var swptE = f("SinkArn", &ic9eP, nil, &t34, ks, &ewptE)
+var sXEn5 = f("CreatedTimestamp", &ierLV, nil, &t38, kt, &eXEn5)
+var sYrYX = f("UpdatedTimestamp", &ierLV, nil, &t38, kt, &eYrYX)
+var s09vm = f("ChimeSdkMeetingConfiguration", &iNvQb, &mNvQb, nil, kT, &e09vm)
+var spa00 = f("SseAwsKeyManagementParams", &ixHr1, &mxHr1, nil, kT, &epa00)
+var sxXqk = f("SinkIamRoleArn", &ic9eP, nil, &t34, ks, &exXqk)
+var swbgJ = s(&iwbgJ, &mwbgJ, nil, kT, &ewbgJ)
+var sBnos = f("MediaPipelineArn", &ic9eP, nil, &t34, ks, &eBnos)
+var scqY5 = f("ChimeSdkMeetingConfiguration", &iVn4s, &mVn4s, nil, kT, &ecqY5)
+var sDW0Z = s(&iDW0Z, &mDW0Z, nil, kT, &eDW0Z)
+var soqBI = f("MediaPipelineId", &iyMuy, nil, nil, ks, &eoqBI)
+var sIctw = f("MediaPipelineArn", &i5dau, nil, nil, ks, &eIctw)
+var sTEUr = s(&iTEUr, &mTEUr, nil, kL, &eTEUr)
+var sx5sc = f("member", &iDW0Z, &mDW0Z, nil, kT, &ex5sc)
+var sIhaX = s(&iIhaX, &mIhaX, nil, kT, &eIhaX)
+var sJp5p = f("MediaPipelineId", &iyMuy, nil, nil, ks, &eJp5p)
+var sgZgm = f("MediaPipelineArn", &i5dau, nil, nil, ks, &egZgm)
+var sHbjc = f("Sources", &izKIo, &mzKIo, nil, kL, &eHbjc)
+var sORNu = f("Sinks", &iOYIB, &mOYIB, nil, kL, &eORNu)
+var s8Aa7 = f("Status", &irMvF, &mrMvF, nil, ke, &e8Aa7)
+var shnzg = f("CreatedTimestamp", &ierLV, nil, &t38, kt, &ehnzg)
+var snvVh = f("UpdatedTimestamp", &ierLV, nil, &t38, kt, &envVh)
+var skiUj = s(&ikiUj, &mkiUj, nil, ke, &ekiUj)
+var sxfp7 = f("PCM", &pUnit, nil, nil, kT, &exfp7)
+var szw8F = s(&izw8F, &mzw8F, nil, kT, &ezw8F)
+var s7OUL = f("MediaPipelineId", &iyMuy, nil, nil, ks, &e7OUL)
+var sUVZa = f("MediaPipelineArn", &ic9eP, nil, &t34, ks, &eUVZa)
+var s04HV = f("MediaInsightsPipelineConfigurationArn", &ic9eP, nil, &t34, ks, &e04HV)
+var squII = f("Status", &irMvF, &mrMvF, nil, ke, &equII)
+var sRqeG = f("KinesisVideoStreamSourceRuntimeConfiguration", &i9Pq4, &m9Pq4, nil, kT, &eRqeG)
+var syxb5 = f("MediaInsightsRuntimeMetadata", &iq8lh, &mq8lh, &t34, kM, &eyxb5)
+var sbUIS = f("KinesisVideoStreamRecordingSourceRuntimeConfiguration", &i91wa, &m91wa, nil, kT, &ebUIS)
+var szM3h = f("S3RecordingSinkRuntimeConfiguration", &ivPKg, &mvPKg, nil, kT, &ezM3h)
+var sws5F = f("CreatedTimestamp", &ierLV, nil, &t38, kt, &ews5F)
+var sgGtI = f("ElementStatuses", &irFo4, &mrFo4, nil, kL, &egGtI)
+var sSFHL = s(&iSFHL, &mSFHL, nil, kT, &eSFHL)
+var s02hw = f("MediaInsightsPipelineConfigurationName", &iP1TV, nil, nil, ks, &e02hw)
+var swW71 = f("MediaInsightsPipelineConfigurationArn", &ic9eP, nil, &t34, ks, &ewW71)
+var smBgl = f("ResourceAccessRoleArn", &ic9eP, nil, &t34, ks, &emBgl)
+var sEatS = f("RealTimeAlertConfiguration", &inbo0, &mnbo0, nil, kT, &eEatS)
+var sSv0D = f("Elements", &iB8IU, &mB8IU, nil, kL, &eSv0D)
+var s9XHd = f("MediaInsightsPipelineConfigurationId", &iyMuy, nil, nil, ks, &e9XHd)
+var slM1t = f("CreatedTimestamp", &ierLV, nil, &t38, kt, &elM1t)
+var sg6Hp = f("UpdatedTimestamp", &ierLV, nil, &t38, kt, &eg6Hp)
+var sbH23 = s(&ibH23, &mbH23, nil, kT, &ebH23)
+var sjGvi = f("Type", &iRmTv, &mRmTv, nil, ke, &ejGvi)
+var sqERL = f("AmazonTranscribeCallAnalyticsProcessorConfiguration", &iPJke, &mPJke, nil, kT, &eqERL)
+var spFtf = f("AmazonTranscribeProcessorConfiguration", &iHYQE, &mHYQE, nil, kT, &epFtf)
+var smAyi = f("KinesisDataStreamSinkConfiguration", &iLqtg, &mLqtg, nil, kT, &emAyi)
+var so8Cl = f("S3RecordingSinkConfiguration", &iHasC, &mHasC, nil, kT, &eo8Cl)
+var sY2oJ = f("VoiceAnalyticsProcessorConfiguration", &iKqUU, &mKqUU, nil, kT, &eY2oJ)
+var sNQzk = f("LambdaFunctionSinkConfiguration", &ijTEV, &mjTEV, nil, kT, &eNQzk)
+var sLNcc = f("SqsQueueSinkConfiguration", &i2m6T, &m2m6T, nil, kT, &eLNcc)
+var s6TAK = f("SnsTopicSinkConfiguration", &i657i, &m657i, nil, kT, &e6TAK)
+var sSDvK = f("VoiceEnhancementSinkConfiguration", &inkWu, &mnkWu, nil, kT, &eSDvK)
+var sB8IU = s(&iB8IU, &mB8IU, nil, kL, &eB8IU)
+var sGLli = f("member", &ibH23, &mbH23, nil, kT, &eGLli)
+var sRmTv = s(&iRmTv, &mRmTv, nil, ke, &eRmTv)
+var se2rF = f("AMAZON_TRANSCRIBE_CALL_ANALYTICS_PROCESSOR", &pUnit, nil, nil, kT, &ee2rF)
+var sonGq = f("VOICE_ANALYTICS_PROCESSOR", &pUnit, nil, nil, kT, &eonGq)
+var sg8au = f("AMAZON_TRANSCRIBE_PROCESSOR", &pUnit, nil, nil, kT, &eg8au)
+var sMpBA = f("KINESIS_DATA_STREAM_SINK", &pUnit, nil, nil, kT, &eMpBA)
+var s0BFe = f("LAMBDA_FUNCTION_SINK", &pUnit, nil, nil, kT, &e0BFe)
+var shYxl = f("SQS_QUEUE_SINK", &pUnit, nil, nil, kT, &ehYxl)
+var shHSy = f("SNS_TOPIC_SINK", &pUnit, nil, nil, kT, &ehHSy)
+var skdFL = f("S3_RECORDING_SINK", &pUnit, nil, nil, kT, &ekdFL)
+var s5d0o = f("VOICE_ENHANCEMENT_SINK", &pUnit, nil, nil, kT, &e5d0o)
+var sP1TV = s(&iP1TV, nil, nil, ks, &eP1TV)
+var sxLa3 = s(&ixLa3, &mxLa3, nil, kT, &exLa3)
+var sSoxj = f("MediaInsightsPipelineConfigurationName", &iP1TV, nil, nil, ks, &eSoxj)
+var spWVJ = f("MediaInsightsPipelineConfigurationId", &iyMuy, nil, nil, ks, &epWVJ)
+var szx7E = f("MediaInsightsPipelineConfigurationArn", &ic9eP, nil, &t34, ks, &ezx7E)
+var srxwA = s(&irxwA, &mrxwA, nil, kL, &erxwA)
+var sPobj = f("member", &ixLa3, &mxLa3, nil, kT, &ePobj)
+var s5PRI = s(&i5PRI, &m5PRI, nil, kT, &e5PRI)
+var sf0ul = f("Type", &iRmTv, &mRmTv, nil, ke, &ef0ul)
+var sSRsz = f("Status", &iJ70q, &mJ70q, nil, ke, &eSRsz)
+var srFo4 = s(&irFo4, &mrFo4, nil, kL, &erFo4)
+var sXjMW = f("member", &i5PRI, &m5PRI, nil, kT, &eXjMW)
+var sq8lh = s(&iq8lh, &mq8lh, &t32, kM, &eq8lh)
+var sm4nM = f("key", &i5PaG, nil, nil, ks, &em4nM)
+var sGKky = f("value", &iLdlk, nil, nil, ks, &eGKky)
+var sdByn = s(&idByn, &mdByn, nil, kT, &edByn)
+var supTc = f("Sources", &iXrPt, &mXrPt, nil, kL, &eupTc)
+var sbigR = f("Sinks", &inGE2, &mnGE2, nil, kL, &ebigR)
+var sASS1 = f("MediaPipelineId", &iyMuy, nil, nil, ks, &eASS1)
+var sBhuj = f("MediaPipelineArn", &i5dau, nil, nil, ks, &eBhuj)
+var s2pIW = f("Status", &irMvF, &mrMvF, nil, ke, &e2pIW)
+var svLJE = f("CreatedTimestamp", &ierLV, nil, &t38, kt, &evLJE)
+var sGwpl = f("UpdatedTimestamp", &ierLV, nil, &t38, kt, &eGwpl)
+var sD6UN = s(&iD6UN, &mD6UN, nil, kT, &eD6UN)
+var sSqO9 = f("MediaCapturePipeline", &iwFLy, &mwFLy, nil, kT, &eSqO9)
+var saD9U = f("MediaLiveConnectorPipeline", &idByn, &mdByn, nil, kT, &eaD9U)
+var sXTVR = f("MediaConcatenationPipeline", &iIhaX, &mIhaX, nil, kT, &eXTVR)
+var shVAu = f("MediaInsightsPipeline", &izw8F, &mzw8F, nil, kT, &ehVAu)
+var sIkFs = f("MediaStreamPipeline", &iyAy0, &myAy0, nil, kT, &eIkFs)
+var sJ70q = s(&iJ70q, &mJ70q, nil, ke, &eJ70q)
+var sFmjJ = f("NotStarted", &pUnit, nil, nil, kT, &eFmjJ)
+var swNlA = f("NotSupported", &pUnit, nil, nil, kT, &ewNlA)
+var swGuS = f("Initializing", &pUnit, nil, nil, kT, &ewGuS)
+var sLRcA = f("InProgress", &pUnit, nil, nil, kT, &eLRcA)
+var shGZA = f("Failed", &pUnit, nil, nil, kT, &ehGZA)
+var spBpG = f("Stopping", &pUnit, nil, nil, kT, &epBpG)
+var sWcSs = f("Stopped", &pUnit, nil, nil, kT, &eWcSs)
+var sYAE6 = f("Paused", &pUnit, nil, nil, kT, &eYAE6)
+var sOGpD = s(&iOGpD, &mOGpD, nil, kL, &eOGpD)
+var sSZLW = f("member", &ircQw, &mrcQw, nil, kT, &eSZLW)
+var sguZo = s(&iguZo, &mguZo, nil, ke, &eguZo)
+var sXZAg = f("S3Bucket", &pUnit, nil, nil, kT, &eXZAg)
+var sUDKP = s(&iUDKP, &mUDKP, nil, ke, &eUDKP)
+var srzh4 = f("ChimeSdkMeeting", &pUnit, nil, nil, kT, &erzh4)
+var srMvF = s(&irMvF, &mrMvF, nil, ke, &erMvF)
+var sw0Bp = f("Initializing", &pUnit, nil, nil, kT, &ew0Bp)
+var srhdl = f("InProgress", &pUnit, nil, nil, kT, &erhdl)
+var sPuhC = f("Failed", &pUnit, nil, nil, kT, &ePuhC)
+var sKC2d = f("Stopping", &pUnit, nil, nil, kT, &eKC2d)
+var sUFG4 = f("Stopped", &pUnit, nil, nil, kT, &eUFG4)
+var sJ39J = f("Paused", &pUnit, nil, nil, kT, &eJ39J)
+var sXZIY = f("NotStarted", &pUnit, nil, nil, kT, &eXZIY)
+var slgPg = s(&ilgPg, &mlgPg, nil, ke, &elgPg)
+var sL2r9 = f("Pause", &pUnit, nil, nil, kT, &eL2r9)
+var saQhc = f("Resume", &pUnit, nil, nil, kT, &eaQhc)
+var srcQw = s(&ircQw, &mrcQw, nil, kT, &ercQw)
+var sQMVr = f("MediaPipelineId", &iyMuy, nil, nil, ks, &eQMVr)
+var sXnsu = f("MediaPipelineArn", &i5dau, nil, nil, ks, &eXnsu)
+var s9iOQ = s(&i9iOQ, &m9iOQ, nil, ke, &e9iOQ)
+var s3w3O = f("NotStarted", &pUnit, nil, nil, kT, &e3w3O)
+var sdMgz = f("Initializing", &pUnit, nil, nil, kT, &edMgz)
+var s69qz = f("InProgress", &pUnit, nil, nil, kT, &e69qz)
+var s4IuN = f("Failed", &pUnit, nil, nil, kT, &e4IuN)
+var stSkF = f("Stopping", &pUnit, nil, nil, kT, &etSkF)
+var szUZl = f("Stopped", &pUnit, nil, nil, kT, &ezUZl)
+var s6HmB = s(&i6HmB, nil, nil, ki, &e6HmB)
+var syAy0 = s(&iyAy0, &myAy0, nil, kT, &eyAy0)
+var sG079 = f("MediaPipelineId", &iyMuy, nil, nil, ks, &eG079)
+var shlMd = f("MediaPipelineArn", &i5dau, nil, nil, ks, &ehlMd)
+var sCP4l = f("CreatedTimestamp", &ierLV, nil, &t38, kt, &eCP4l)
+var sjF9X = f("UpdatedTimestamp", &ierLV, nil, &t38, kt, &ejF9X)
+var s2QSW = f("Status", &irMvF, &mrMvF, nil, ke, &e2QSW)
+var ssn3q = f("Sources", &iyPDj, &myPDj, nil, kL, &esn3q)
+var sLlny = f("Sinks", &i9RWy, &m9RWy, nil, kL, &eLlny)
+var sdLXG = s(&idLXG, &mdLXG, nil, ke, &edLXG)
+var sCYmy = f("KinesisVideoStreamPool", &pUnit, nil, nil, kT, &eCYmy)
+var seXqz = s(&ieXqz, &meXqz, nil, kT, &eeXqz)
+var s4WRq = f("SinkArn", &ic9eP, nil, &t34, ks, &e4WRq)
+var sEg7S = f("SinkType", &idLXG, &mdLXG, nil, ke, &eEg7S)
+var sOAP0 = f("ReservedStreamCapacity", &i2bNW, nil, nil, ki, &eOAP0)
+var s8HHW = f("MediaStreamType", &itTfU, &mtTfU, nil, ke, &e8HHW)
+var s9RWy = s(&i9RWy, &m9RWy, nil, kL, &e9RWy)
+var stVld = f("member", &ieXqz, &meXqz, nil, kT, &etVld)
+var svKpN = s(&ivKpN, &mvKpN, nil, kT, &evKpN)
+var sAe23 = f("SourceType", &iUDKP, &mUDKP, nil, ke, &eAe23)
+var sROXE = f("SourceArn", &ic9eP, nil, &t34, ks, &eROXE)
+var syPDj = s(&iyPDj, &myPDj, nil, kL, &eyPDj)
+var snzDM = f("member", &ivKpN, &mvKpN, nil, kT, &enzDM)
+var stTfU = s(&itTfU, &mtTfU, nil, ke, &etTfU)
+var sL13C = f("MixedAudio", &pUnit, nil, nil, kT, &eL13C)
+var skLc2 = f("IndividualAudio", &pUnit, nil, nil, kT, &ekLc2)
+var sQhEu = s(&iQhEu, &mQhEu, nil, kT, &eQhEu)
+var szZR9 = f("State", &izGr4, &mzGr4, nil, ke, &ezZR9)
+var ssi64 = s(&isi64, nil, nil, ks, &esi64)
+var s5PaG = s(&i5PaG, nil, nil, ks, &e5PaG)
+var soXX2 = s(&ioXX2, &moXX2, &t39, kT, &eoXX2)
+var sOIS2 = f("Code", &iqfQd, &mqfQd, nil, ke, &eOIS2)
+var sXmQ2 = f("Message", &iLdlk, nil, nil, ks, &eXmQ2)
+var sJNp9 = f("RequestId", &iLdlk, nil, nil, ks, &eJNp9)
+var sfREz = s(&ifREz, nil, nil, ki, &efREz)
+var s5Hyb = s(&i5Hyb, &m5Hyb, nil, ke, &e5Hyb)
+var sEA2n = f("HIGH", &pUnit, nil, nil, kT, &eEA2n)
+var ssROQ = f("MEDIUM", &pUnit, nil, nil, kT, &esROQ)
+var sHJkZ = f("LOW", &pUnit, nil, nil, kT, &eHJkZ)
+var sFvza = s(&iFvza, &mFvza, nil, ke, &eFvza)
+var sGg7Z = f("AGENT", &pUnit, nil, nil, kT, &eGg7Z)
+var se3Nh = f("CUSTOMER", &pUnit, nil, nil, kT, &ee3Nh)
+var s1ikn = s(&i1ikn, nil, nil, ks, &e1ikn)
+var sN9YA = s(&iN9YA, &mN9YA, nil, kT, &eN9YA)
+var sORa8 = f("OutputLocation", &iLdlk, nil, nil, ks, &eORa8)
+var sXfGu = f("DataAccessRoleArn", &iLdlk, nil, nil, ks, &eXfGu)
+var s92Rx = f("ContentRedactionOutput", &iaNBX, &maNBX, nil, ke, &e92Rx)
+var sWrLq = f("OutputEncryptionKMSKeyId", &iLdlk, nil, nil, ks, &eWrLq)
+var sN2sT = s(&iN2sT, &mN2sT, nil, kT, &eN2sT)
+var scGYf = f("PresenterPosition", &ieBZ8, &meBZ8, nil, ke, &ecGYf)
+var seBZ8 = s(&ieBZ8, &meBZ8, nil, ke, &eeBZ8)
+var scKd4 = f("TopLeft", &pUnit, nil, nil, kT, &ecKd4)
+var sMEQc = f("TopRight", &pUnit, nil, nil, kT, &eMEQc)
+var sLQgy = f("BottomLeft", &pUnit, nil, nil, kT, &eLQgy)
+var sf5j6 = f("BottomRight", &pUnit, nil, nil, kT, &ef5j6)
+var snbo0 = s(&inbo0, &mnbo0, nil, kT, &enbo0)
+var siAAq = f("Disabled", &iQ92R, nil, nil, kz, &eiAAq)
+var sLHC0 = f("Rules", &iHyFa, &mHyFa, nil, kL, &eLHC0)
+var ss5QT = s(&is5QT, &ms5QT, nil, kT, &es5QT)
+var scjTn = f("Type", &i042q, &m042q, nil, ke, &ecjTn)
+var sqb3s = f("KeywordMatchConfiguration", &iKK1Q, &mKK1Q, nil, kT, &eqb3s)
+var sCowv = f("SentimentConfiguration", &iUwYE, &mUwYE, nil, kT, &eCowv)
+var sw3V4 = f("IssueDetectionConfiguration", &ivmDg, &mvmDg, nil, kT, &ew3V4)
+var sHyFa = s(&iHyFa, &mHyFa, nil, kL, &eHyFa)
+var s2rr9 = f("member", &is5QT, &ms5QT, nil, kT, &e2rr9)
+var s042q = s(&i042q, &m042q, nil, ke, &e042q)
+var shhYR = f("KeywordMatch", &pUnit, nil, nil, kT, &ehhYR)
+var s7cAk = f("Sentiment", &pUnit, nil, nil, kT, &e7cAk)
+var swlCr = f("IssueDetection", &pUnit, nil, nil, kT, &ewlCr)
+var sS8wz = s(&iS8wz, &mS8wz, nil, ke, &eS8wz)
+var snpZT = f("Wav", &pUnit, nil, nil, kT, &enpZT)
+var sMlxw = f("Opus", &pUnit, nil, nil, kT, &eMlxw)
+var sCpmx = s(&iCpmx, &mCpmx, nil, kT, &eCpmx)
+var slZAP = f("StreamArn", &iQGRA, nil, nil, ks, &elZAP)
+var sSJ19 = s(&iSJ19, &mSJ19, nil, kL, &eSJ19)
+var sDlb7 = f("member", &iCpmx, &mCpmx, nil, kT, &eDlb7)
+var s2bNW = s(&i2bNW, nil, nil, ki, &e2bNW)
+var scrrq = s(&icrrq, &mcrrq, nil, ke, &ecrrq)
+var sd3ob = f("HD", &pUnit, nil, nil, kT, &ed3ob)
+var sWbVK = f("FHD", &pUnit, nil, nil, kT, &eWbVK)
+var srvnm = s(&irvnm, &mrvnm, &t33, kT, &ervnm)
+var srcDH = f("Code", &iqfQd, &mqfQd, nil, ke, &ercDH)
+var sEM4s = f("Message", &iLdlk, nil, nil, ks, &eEM4s)
+var syk5M = f("RequestId", &iLdlk, nil, nil, ks, &eyk5M)
+var sV0Re = s(&iV0Re, nil, nil, ki, &eV0Re)
+var sTzsn = s(&iTzsn, nil, nil, ks, &eTzsn)
+var sPKAC = s(&iPKAC, &mPKAC, nil, kT, &ePKAC)
+var sFWkn = f("Destination", &ic9eP, nil, &t34, ks, &eFWkn)
+var sHasC = s(&iHasC, &mHasC, nil, kT, &eHasC)
+var sNGe0 = f("Destination", &ic9eP, nil, &t34, ks, &eNGe0)
+var sIqMY = f("RecordingFileFormat", &iS8wz, &mS8wz, nil, ke, &eIqMY)
+var svPKg = s(&ivPKg, &mvPKg, nil, kT, &evPKg)
+var sO5Wn = f("Destination", &ic9eP, nil, &t34, ks, &eO5Wn)
+var sZMIm = f("RecordingFileFormat", &iS8wz, &mS8wz, nil, ke, &eZMIm)
+var sQFKL = s(&iQFKL, &mQFKL, nil, kT, &eQFKL)
+var soFsV = f("AttendeeIds", &iGvfh, &mGvfh, nil, kL, &eoFsV)
+var sVG5p = f("ExternalUserIds", &iChW0, &mChW0, nil, kL, &eVG5p)
+var soSOf = s(&ioSOf, nil, &t32, ks, &eoSOf)
+var sUwYE = s(&iUwYE, &mUwYE, nil, kT, &eUwYE)
+var sUI46 = f("RuleName", &iTzsn, nil, nil, ks, &eUI46)
+var sh27p = f("SentimentType", &iYVjv, &mYVjv, nil, ke, &eh27p)
+var s12Ew = f("TimePeriod", &iMaHy, nil, nil, ki, &e12Ew)
+var sMaHy = s(&iMaHy, nil, nil, ki, &eMaHy)
+var sYVjv = s(&iYVjv, &mYVjv, nil, ke, &eYVjv)
+var soMkY = f("NEGATIVE", &pUnit, nil, nil, kT, &eoMkY)
+var sIBXE = s(&iIBXE, &mIBXE, &t40, kT, &eIBXE)
+var sipMz = f("Code", &iqfQd, &mqfQd, nil, ke, &eipMz)
+var sakln = f("Message", &iLdlk, nil, nil, ks, &eakln)
+var seOp2 = f("RequestId", &iLdlk, nil, nil, ks, &eeOp2)
+var sywKk = s(&iywKk, &mywKk, &t41, kT, &eywKk)
+var siIOT = f("Code", &iqfQd, &mqfQd, nil, ke, &eiIOT)
+var sdz7I = f("Message", &iLdlk, nil, nil, ks, &edz7I)
+var s2UcL = f("RequestId", &iLdlk, nil, nil, ks, &e2UcL)
+var s657i = s(&i657i, &m657i, nil, kT, &e657i)
+var spdyc = f("InsightsTarget", &ic9eP, nil, &t34, ks, &epdyc)
+var sqn2n = s(&iqn2n, &mqn2n, nil, kT, &eqn2n)
+var sF2if = f("SelectedVideoStreams", &iQFKL, &mQFKL, nil, kT, &eF2if)
+var sq32r = s(&iq32r, &mq32r, nil, kT, &eq32r)
+var sny7o = f("SpeakerSearchTaskId", &iyMuy, nil, nil, ks, &eny7o)
+var s8qQY = f("SpeakerSearchTaskStatus", &i9iOQ, &m9iOQ, nil, ke, &e8qQY)
+var shya6 = f("CreatedTimestamp", &ierLV, nil, &t38, kt, &ehya6)
+var sYROY = f("UpdatedTimestamp", &ierLV, nil, &t38, kt, &eYROY)
+var s2m6T = s(&i2m6T, &m2m6T, nil, kT, &e2m6T)
+var sDNZX = f("InsightsTarget", &ic9eP, nil, &t34, ks, &eDNZX)
+var sxHr1 = s(&ixHr1, &mxHr1, nil, kT, &exHr1)
+var szftB = f("AwsKmsKeyId", &iLdlk, nil, nil, ks, &ezftB)
+var s3bo2 = f("AwsKmsEncryptionContext", &iLdlk, nil, nil, ks, &e3bo2)
+var sz8g6 = s(&iz8g6, &mz8g6, nil, kT, &ez8g6)
+var sp3v7 = f("NumberOfChannels", &ifREz, nil, nil, ki, &ep3v7)
+var sjZep = f("ChannelDefinitions", &iD4qR, &mD4qR, nil, kL, &ejZep)
+var sALVt = s(&iALVt, &mALVt, nil, kT, &eALVt)
+var s4gV5 = f("StreamArn", &iQGRA, nil, nil, ks, &e4gV5)
+var sEe93 = f("FragmentNumber", &irrJg, nil, nil, ks, &eEe93)
+var spwwb = f("StreamChannelDefinition", &iz8g6, &mz8g6, nil, kT, &epwwb)
+var sXEfZ = s(&iXEfZ, &mXEfZ, nil, kL, &eXEfZ)
+var sHNtf = f("member", &iALVt, &mALVt, nil, kT, &eHNtf)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sa63L = s(&ia63L, &ma63L, &t42, kT, &ea63L)
+var saAx9 = f("Code", &iqfQd, &mqfQd, nil, ke, &eaAx9)
+var sUpUB = f("Message", &iLdlk, nil, nil, ks, &eUpUB)
+var sxn8z = f("RequestId", &iLdlk, nil, nil, ks, &exn8z)
+var smV9I = s(&imV9I, nil, nil, ks, &emV9I)
+var sqyjv = s(&iqyjv, nil, nil, ki, &eqyjv)
+var s3xjT = s(&i3xjT, &m3xjT, nil, ke, &e3xjT)
+var saLdS = f("JoinSequence", &pUnit, nil, nil, kT, &eaLdS)
+var sed5R = f("SpeakerSequence", &pUnit, nil, nil, kT, &eed5R)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sxS8F = s(&ixS8F, &mxS8F, nil, kT, &exS8F)
+var sB3dZ = f("StartTimestamp", &inIVj, nil, nil, kt, &eB3dZ)
+var sZ8wT = f("EndTimestamp", &inIVj, nil, nil, kt, &eZ8wT)
+var s3iFs = s(&i3iFs, &m3iFs, nil, kT, &e3iFs)
+var sRxdB = f("State", &izGr4, &mzGr4, nil, ke, &eRxdB)
+var sQAZw = s(&iQAZw, &mQAZw, &t43, kT, &eQAZw)
+var s9xDa = f("Code", &iqfQd, &mqfQd, nil, ke, &e9xDa)
+var sTxLh = f("Message", &iLdlk, nil, nil, ks, &eTxLh)
+var sQ656 = f("RequestId", &iLdlk, nil, nil, ks, &eQ656)
+var s0JMR = s(&i0JMR, &m0JMR, nil, kT, &e0JMR)
+var s94BX = f("TileOrder", &i3xjT, &m3xjT, nil, ke, &e94BX)
+var sGFFi = f("TilePosition", &i30Ty, &m30Ty, nil, ke, &eGFFi)
+var sXLaD = f("TileCount", &iqyjv, nil, nil, ki, &eXLaD)
+var srx99 = f("TileAspectRatio", &imV9I, nil, nil, ks, &erx99)
+var s30Ty = s(&i30Ty, &m30Ty, nil, ke, &e30Ty)
+var sarGr = f("Left", &pUnit, nil, nil, kT, &earGr)
+var su2Yq = f("Right", &pUnit, nil, nil, kT, &eu2Yq)
+var sypT9 = s(&iypT9, &mypT9, nil, kT, &eypT9)
+var sQbJz = f("State", &i3OKK, &m3OKK, nil, ke, &eQbJz)
+var sIvSO = f("MuxType", &iPZe8, &mPZe8, nil, ke, &eIvSO)
+var sFy0Q = s(&iFy0Q, &mFy0Q, nil, kT, &eFy0Q)
+var sxkfW = f("CornerRadius", &iZUI7, nil, nil, ki, &exkfW)
+var syeqA = f("BorderColor", &iMUpw, &mMUpw, nil, ke, &eyeqA)
+var sAPqt = f("HighlightColor", &izri5, &mzri5, nil, ke, &eAPqt)
+var sGdnT = f("BorderThickness", &iwjPF, nil, nil, ki, &eGdnT)
+var swztU = s(&iwztU, &mwztU, nil, kT, &ewztU)
+var s4yww = f("State", &izGr4, &mzGr4, nil, ke, &e4yww)
+var sPZe8 = s(&iPZe8, &mPZe8, nil, ke, &ePZe8)
+var sWCD3 = f("VideoOnly", &pUnit, nil, nil, kT, &eWCD3)
+var s1gjw = s(&i1gjw, &m1gjw, nil, ke, &e1gjw)
+var sAdDb = f("REMOVE", &pUnit, nil, nil, kT, &eAdDb)
+var s4ooB = f("MASK", &pUnit, nil, nil, kT, &e4ooB)
+var sj4kk = f("TAG", &pUnit, nil, nil, kT, &ej4kk)
+var sYlhr = s(&iYlhr, nil, nil, ks, &eYlhr)
+var sJ6HJ = s(&iJ6HJ, nil, nil, ks, &eJ6HJ)
+var s9VGC = s(&i9VGC, nil, nil, ks, &e9VGC)
+var sNJWm = s(&iNJWm, nil, nil, ks, &eNJWm)
+var sbDok = s(&ibDok, &mbDok, nil, ke, &ebDok)
+var sFzTY = f("ENABLED", &pUnit, nil, nil, kT, &eFzTY)
+var sz4O0 = f("DISABLED", &pUnit, nil, nil, kT, &ez4O0)
+var saQqW = s(&iaQqW, &maQqW, nil, ke, &eaQqW)
+var s1xiz = f("EN_US", &pUnit, nil, nil, kT, &e1xiz)
+var sKqUU = s(&iKqUU, &mKqUU, nil, kT, &eKqUU)
+var st0eN = f("SpeakerSearchStatus", &ibDok, &mbDok, nil, ke, &et0eN)
+var sbEql = f("VoiceToneAnalysisStatus", &ibDok, &mbDok, nil, ke, &ebEql)
+var snkWu = s(&inkWu, &mnkWu, nil, kT, &enkWu)
+var sqF27 = f("Disabled", &iQ92R, nil, nil, kz, &eqF27)
+var sAgEx = s(&iAgEx, &mAgEx, nil, kT, &eAgEx)
+var sDXnL = f("VoiceToneAnalysisTaskId", &iyMuy, nil, nil, ks, &eDXnL)
+var s0EOB = f("VoiceToneAnalysisTaskStatus", &i9iOQ, &m9iOQ, nil, ke, &e0EOB)
+var sJdF7 = f("CreatedTimestamp", &ierLV, nil, &t38, kt, &eJdF7)
+var soduV = f("UpdatedTimestamp", &ierLV, nil, &t38, kt, &eoduV)
+var sm4P4 = s(&im4P4, &mm4P4, nil, kT, &em4P4)
+var surMo = f("SourceType", &iUDKP, &mUDKP, nil, ke, &eurMo)
+var swkOR = f("SourceArn", &ic9eP, nil, &t34, ks, &ewkOR)
+var sYem5 = f("SinkType", &iguZo, &mguZo, nil, ke, &eYem5)
+var s9RaT = f("SinkArn", &ic9eP, nil, &t34, ks, &e9RaT)
+var sdSqF = f("ClientRequestToken", &idzfO, nil, &t34, ks, &edSqF)
+var sKLeU = f("ChimeSdkMeetingConfiguration", &iNvQb, &mNvQb, nil, kT, &eKLeU)
+var sfWfe = f("SseAwsKeyManagementParams", &ixHr1, &mxHr1, nil, kT, &efWfe)
+var sPBgZ = f("SinkIamRoleArn", &ic9eP, nil, &t34, ks, &ePBgZ)
+var suVFu = f("Tags", &ivT8A, &mvT8A, nil, kL, &euVFu)
+var s6Ba6 = s(&i6Ba6, &m6Ba6, nil, kT, &e6Ba6)
+var sNh02 = f("MediaCapturePipeline", &iwFLy, &mwFLy, nil, kT, &eNh02)
+var sdwUR = s(&idwUR, &mdwUR, nil, kT, &edwUR)
+var sIIwy = f("Sources", &izKIo, &mzKIo, nil, kL, &eIIwy)
+var s0CXz = f("Sinks", &iOYIB, &mOYIB, nil, kL, &e0CXz)
+var skcid = f("ClientRequestToken", &idzfO, nil, &t34, ks, &ekcid)
+var sLJrJ = f("Tags", &ivT8A, &mvT8A, nil, kL, &eLJrJ)
+var svlkM = s(&ivlkM, &mvlkM, nil, kT, &evlkM)
+var s3WNA = f("MediaConcatenationPipeline", &iIhaX, &mIhaX, nil, kT, &e3WNA)
+var sfI8f = s(&ifI8f, &mfI8f, nil, kT, &efI8f)
+var swzvC = f("MediaInsightsPipelineConfigurationName", &iP1TV, nil, nil, ks, &ewzvC)
+var skBTA = f("ResourceAccessRoleArn", &ic9eP, nil, &t34, ks, &ekBTA)
+var sCC8J = f("RealTimeAlertConfiguration", &inbo0, &mnbo0, nil, kT, &eCC8J)
+var ss8gP = f("Elements", &iB8IU, &mB8IU, nil, kL, &es8gP)
+var s00cY = f("Tags", &ivT8A, &mvT8A, nil, kL, &e00cY)
+var s1Eb1 = f("ClientRequestToken", &idzfO, nil, &t34, ks, &e1Eb1)
+var sxn60 = s(&ixn60, &mxn60, nil, kT, &exn60)
+var swbZe = f("MediaInsightsPipelineConfiguration", &iSFHL, &mSFHL, nil, kT, &ewbZe)
+var sxktp = s(&ixktp, &mxktp, nil, kT, &exktp)
+var suwrS = f("MediaInsightsPipelineConfigurationArn", &ic9eP, nil, &t34, ks, &euwrS)
+var sdClJ = f("KinesisVideoStreamSourceRuntimeConfiguration", &i9Pq4, &m9Pq4, nil, kT, &edClJ)
+var sEH8d = f("MediaInsightsRuntimeMetadata", &iq8lh, &mq8lh, &t34, kM, &eEH8d)
+var s6S4o = f("KinesisVideoStreamRecordingSourceRuntimeConfiguration", &i91wa, &m91wa, nil, kT, &e6S4o)
+var s1qZF = f("S3RecordingSinkRuntimeConfiguration", &ivPKg, &mvPKg, nil, kT, &e1qZF)
+var sKI3z = f("Tags", &ivT8A, &mvT8A, nil, kL, &eKI3z)
+var spPAi = f("ClientRequestToken", &idzfO, nil, &t34, ks, &epPAi)
+var sYKMf = s(&iYKMf, &mYKMf, nil, kT, &eYKMf)
+var sY1fm = f("MediaInsightsPipeline", &izw8F, &mzw8F, nil, kT, &eY1fm)
+var s8k8g = s(&i8k8g, &m8k8g, nil, kT, &e8k8g)
+var sHu7B = f("Sources", &iXrPt, &mXrPt, nil, kL, &eHu7B)
+var s1Rzj = f("Sinks", &inGE2, &mnGE2, nil, kL, &e1Rzj)
+var sdwiU = f("ClientRequestToken", &idzfO, nil, &t34, ks, &edwiU)
+var sPqVq = f("Tags", &ivT8A, &mvT8A, nil, kL, &ePqVq)
+var sbgF6 = s(&ibgF6, &mbgF6, nil, kT, &ebgF6)
+var st3tf = f("MediaLiveConnectorPipeline", &idByn, &mdByn, nil, kT, &et3tf)
+var sqtkZ = s(&iqtkZ, &mqtkZ, nil, kT, &eqtkZ)
+var sL5zF = f("StreamConfiguration", &iOLkP, &mOLkP, nil, kT, &eL5zF)
+var s5Pkr = f("PoolName", &iykAV, nil, nil, ks, &e5Pkr)
+var sRgFz = f("ClientRequestToken", &idzfO, nil, &t34, ks, &eRgFz)
+var sEMSJ = f("Tags", &ivT8A, &mvT8A, nil, kL, &eEMSJ)
+var sSvqr = s(&iSvqr, &mSvqr, nil, kT, &eSvqr)
+var s9u4y = f("KinesisVideoStreamPoolConfiguration", &i8CxM, &m8CxM, nil, kT, &e9u4y)
+var s51ni = s(&i51ni, &m51ni, nil, kT, &e51ni)
+var sac92 = f("Sources", &iyPDj, &myPDj, nil, kL, &eac92)
+var sTNZP = f("Sinks", &i9RWy, &m9RWy, nil, kL, &eTNZP)
+var sXP6p = f("ClientRequestToken", &idzfO, nil, &t34, ks, &eXP6p)
+var sf5rr = f("Tags", &ivT8A, &mvT8A, nil, kL, &ef5rr)
+var shPi0 = s(&ihPi0, &mhPi0, nil, kT, &ehPi0)
+var s3l52 = f("MediaStreamPipeline", &iyAy0, &myAy0, nil, kT, &e3l52)
+var sbiUI = s(&ibiUI, &mbiUI, nil, kT, &ebiUI)
+var sw6uO = f("MediaPipelineId", &iyMuy, nil, &t44, ks, &ew6uO)
+var sJpOm = s(&iJpOm, &mJpOm, nil, kT, &eJpOm)
+var sBTMM = f("Identifier", &i5PaG, nil, &t44, ks, &eBTMM)
+var s6GWU = s(&i6GWU, &m6GWU, nil, kT, &e6GWU)
+var sYA9O = f("MediaPipelineId", &iyMuy, nil, &t44, ks, &eYA9O)
+var s5ylv = s(&i5ylv, &m5ylv, nil, kT, &e5ylv)
+var sizWM = f("Identifier", &i5PaG, nil, &t44, ks, &eizWM)
+var sU7ma = s(&iU7ma, &mU7ma, nil, kT, &eU7ma)
+var sPGkC = f("MediaPipelineId", &iyMuy, nil, &t44, ks, &ePGkC)
+var sstZR = s(&istZR, &mstZR, nil, kT, &estZR)
+var svLWk = f("MediaCapturePipeline", &iwFLy, &mwFLy, nil, kT, &evLWk)
+var sGzmY = s(&iGzmY, &mGzmY, nil, kT, &eGzmY)
+var sPLS2 = f("Identifier", &i5PaG, nil, &t44, ks, &ePLS2)
+var sYTvF = s(&iYTvF, &mYTvF, nil, kT, &eYTvF)
+var sBb4Q = f("MediaInsightsPipelineConfiguration", &iSFHL, &mSFHL, nil, kT, &eBb4Q)
+var s4TLS = s(&i4TLS, &m4TLS, nil, kT, &e4TLS)
+var sNhXl = f("MediaPipelineId", &iyMuy, nil, &t44, ks, &eNhXl)
+var siQks = s(&iiQks, &miQks, nil, kT, &eiQks)
+var sTZlj = f("Identifier", &i5PaG, nil, &t44, ks, &eTZlj)
+var s4q1n = s(&i4q1n, &m4q1n, nil, kT, &e4q1n)
+var sBxd0 = f("KinesisVideoStreamPoolConfiguration", &i8CxM, &m8CxM, nil, kT, &eBxd0)
+var sz6kv = s(&iz6kv, &mz6kv, nil, kT, &ez6kv)
+var sUgrF = f("MediaPipeline", &iD6UN, &mD6UN, nil, kT, &eUgrF)
+var szRbL = s(&izRbL, &mzRbL, nil, kT, &ezRbL)
+var s1Uhk = f("Identifier", &i5PaG, nil, &t44, ks, &e1Uhk)
+var sXw0m = f("SpeakerSearchTaskId", &iyMuy, nil, &t44, ks, &eXw0m)
+var siCXX = s(&iiCXX, &miCXX, nil, kT, &eiCXX)
+var sPjma = f("SpeakerSearchTask", &iq32r, &mq32r, nil, kT, &ePjma)
+var sdkHU = s(&idkHU, &mdkHU, nil, kT, &edkHU)
+var s3lNc = f("Identifier", &i5PaG, nil, &t44, ks, &e3lNc)
+var sMhcu = f("VoiceToneAnalysisTaskId", &iyMuy, nil, &t44, ks, &eMhcu)
+var sO9mq = s(&iO9mq, &mO9mq, nil, kT, &eO9mq)
+var sMsVn = f("VoiceToneAnalysisTask", &iAgEx, &mAgEx, nil, kT, &eMsVn)
+var snMLD = s(&inMLD, &mnMLD, nil, kT, &enMLD)
+var sKRJv = f("NextToken", &iLdlk, nil, &t45, ks, &eKRJv)
+var sN3PI = f("MaxResults", &iV0Re, nil, &t46, ki, &eN3PI)
+var stCMK = s(&itCMK, &mtCMK, nil, kT, &etCMK)
+var s9u7A = f("MediaCapturePipelines", &iTEUr, &mTEUr, nil, kL, &e9u7A)
+var s2Vut = f("NextToken", &iLdlk, nil, nil, ks, &e2Vut)
+var se5wc = s(&ie5wc, &me5wc, nil, kT, &ee5wc)
+var syloT = f("NextToken", &iLdlk, nil, &t45, ks, &eyloT)
+var ssaz6 = f("MaxResults", &iV0Re, nil, &t46, ki, &esaz6)
+var s3LS6 = s(&i3LS6, &m3LS6, nil, kT, &e3LS6)
+var sapyT = f("MediaInsightsPipelineConfigurations", &irxwA, &mrxwA, nil, kL, &eapyT)
+var sbJhF = f("NextToken", &iLdlk, nil, nil, ks, &ebJhF)
+var s7wBv = s(&i7wBv, &m7wBv, nil, kT, &e7wBv)
+var skD6Q = f("NextToken", &iLdlk, nil, &t45, ks, &ekD6Q)
+var sWS7p = f("MaxResults", &iV0Re, nil, &t46, ki, &eWS7p)
+var sR2WI = s(&iR2WI, &mR2WI, nil, kT, &eR2WI)
+var s7UFO = f("KinesisVideoStreamPools", &itlyw, &mtlyw, nil, kL, &e7UFO)
+var sUT7K = f("NextToken", &iLdlk, nil, nil, ks, &eUT7K)
+var s1p6v = s(&i1p6v, &m1p6v, nil, kT, &e1p6v)
+var seEE4 = f("NextToken", &iLdlk, nil, &t45, ks, &eeEE4)
+var s4Zms = f("MaxResults", &iV0Re, nil, &t46, ki, &e4Zms)
+var s9v0q = s(&i9v0q, &m9v0q, nil, kT, &e9v0q)
+var sdN3j = f("MediaPipelines", &iOGpD, &mOGpD, nil, kL, &edN3j)
+var sxQ0o = f("NextToken", &iLdlk, nil, nil, ks, &exQ0o)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sDOAh = f("ResourceARN", &i5dau, nil, &t47, ks, &eDOAh)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var sgipb = s(&igipb, &mgipb, nil, kT, &egipb)
+var sy9OF = f("Identifier", &i5PaG, nil, &t44, ks, &ey9OF)
+var sQ60v = f("VoiceProfileDomainArn", &ic9eP, nil, &t34, ks, &eQ60v)
+var sexYo = f("KinesisVideoStreamSourceTaskConfiguration", &iSeqx, &mSeqx, nil, kT, &eexYo)
+var sxGZ9 = f("ClientRequestToken", &idzfO, nil, &t34, ks, &exGZ9)
+var sJuae = s(&iJuae, &mJuae, nil, kT, &eJuae)
+var scEca = f("SpeakerSearchTask", &iq32r, &mq32r, nil, kT, &ecEca)
+var sA1dG = s(&iA1dG, &mA1dG, nil, kT, &eA1dG)
+var sumCz = f("Identifier", &i5PaG, nil, &t44, ks, &eumCz)
+var sJUJA = f("LanguageCode", &iaQqW, &maQqW, nil, ke, &eJUJA)
+var sNqND = f("KinesisVideoStreamSourceTaskConfiguration", &iSeqx, &mSeqx, nil, kT, &eNqND)
+var sFiPO = f("ClientRequestToken", &idzfO, nil, &t34, ks, &eFiPO)
+var sYmsy = s(&iYmsy, &mYmsy, nil, kT, &eYmsy)
+var slBkE = f("VoiceToneAnalysisTask", &iAgEx, &mAgEx, nil, kT, &elBkE)
+var sfcpA = s(&ifcpA, &mfcpA, nil, kT, &efcpA)
+var s3x1s = f("Identifier", &i5PaG, nil, &t44, ks, &e3x1s)
+var sltQW = f("SpeakerSearchTaskId", &iyMuy, nil, &t44, ks, &eltQW)
+var sTkST = s(&iTkST, &mTkST, nil, kT, &eTkST)
+var s559E = f("Identifier", &i5PaG, nil, &t44, ks, &e559E)
+var sILpG = f("VoiceToneAnalysisTaskId", &iyMuy, nil, &t44, ks, &eILpG)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sdysU = f("ResourceARN", &i5dau, nil, nil, ks, &edysU)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sELzD = f("ResourceARN", &i5dau, nil, nil, ks, &eELzD)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var slOLj = s(&ilOLj, &mlOLj, nil, kT, &elOLj)
+var sCtVX = f("Identifier", &i5PaG, nil, &t44, ks, &eCtVX)
+var sw7KR = f("ResourceAccessRoleArn", &ic9eP, nil, &t34, ks, &ew7KR)
+var sKmEy = f("RealTimeAlertConfiguration", &inbo0, &mnbo0, nil, kT, &eKmEy)
+var sGyE4 = f("Elements", &iB8IU, &mB8IU, nil, kL, &eGyE4)
+var sWiba = s(&iWiba, &mWiba, nil, kT, &eWiba)
+var sTq2O = f("MediaInsightsPipelineConfiguration", &iSFHL, &mSFHL, nil, kT, &eTq2O)
+var s8SUD = s(&i8SUD, &m8SUD, nil, kT, &e8SUD)
+var sYYBS = f("Identifier", &i5PaG, nil, &t44, ks, &eYYBS)
+var sPBns = f("UpdateStatus", &ilgPg, &mlgPg, nil, ke, &ePBns)
+var sxD4g = s(&ixD4g, &mxD4g, nil, kT, &exD4g)
+var szvOd = f("Identifier", &i5PaG, nil, &t44, ks, &ezvOd)
+var s1tsA = f("StreamConfiguration", &in0nO, &mn0nO, nil, kT, &e1tsA)
+var saPSl = s(&iaPSl, &maPSl, nil, kT, &eaPSl)
+var smLQs = f("KinesisVideoStreamPoolConfiguration", &i8CxM, &m8CxM, nil, kT, &emLQs)
+
+var CreateMediaCapturePipeline = &syK4z
+
+var CreateMediaConcatenationPipeline = &s4cAP
+
+var CreateMediaInsightsPipeline = &sc7rs
+
+var CreateMediaInsightsPipelineConfiguration = &sGiBp
+
+var CreateMediaLiveConnectorPipeline = &sNrW0
+
+var CreateMediaPipelineKinesisVideoStreamPool = &srwvd
+
+var CreateMediaStreamPipeline = &sGf1c
+
+var DeleteMediaCapturePipeline = &s1frz
+
+var DeleteMediaInsightsPipelineConfiguration = &sFg8W
+
+var DeleteMediaPipeline = &sVVoH
+
+var DeleteMediaPipelineKinesisVideoStreamPool = &sTet7
+
+var GetMediaCapturePipeline = &shQL0
+
+var GetMediaInsightsPipelineConfiguration = &sYTkc
+
+var GetMediaPipeline = &sSd5u
+
+var GetMediaPipelineKinesisVideoStreamPool = &sh0fj
+
+var GetSpeakerSearchTask = &sZvYl
+
+var GetVoiceToneAnalysisTask = &sB0BM
+
+var ListMediaCapturePipelines = &sW8wt
+
+var ListMediaInsightsPipelineConfigurations = &s1HSk
+
+var ListMediaPipelineKinesisVideoStreamPools = &sPqW7
+
+var ListMediaPipelines = &sMvgi
+
+var ListTagsForResource = &sM9Sf
+
+var StartSpeakerSearchTask = &scyXV
+
+var StartVoiceToneAnalysisTask = &sgM7c
+
+var StopSpeakerSearchTask = &sYv5U
+
+var StopVoiceToneAnalysisTask = &sN38o
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateMediaInsightsPipelineConfiguration = &s2zHR
+
+var UpdateMediaInsightsPipelineStatus = &sZGLe
+
+var UpdateMediaPipelineKinesisVideoStreamPool = &s31gI
+
+var _ChimeSDKMediaPipelinesService = &ss5nL
+
+var ActiveSpeakerOnlyConfiguration = &sgcw8
+var ActiveSpeakerOnlyConfiguration_ActiveSpeakerPosition = &sX6YM
+
+var ActiveSpeakerPosition = &sFTKU
+var ActiveSpeakerPosition_TopLeft = &staI9
+var ActiveSpeakerPosition_TopRight = &sKoCe
+var ActiveSpeakerPosition_BottomLeft = &s3Fc9
+var ActiveSpeakerPosition_BottomRight = &s1tW1
+
+var _AmazonResourceName = &s5dau
+
+var AmazonTranscribeCallAnalyticsProcessorConfiguration = &sPJke
+var AmazonTranscribeCallAnalyticsProcessorConfiguration_LanguageCode = &sfqbo
+var AmazonTranscribeCallAnalyticsProcessorConfiguration_VocabularyName = &szvL4
+var AmazonTranscribeCallAnalyticsProcessorConfiguration_VocabularyFilterName = &svD2x
+var AmazonTranscribeCallAnalyticsProcessorConfiguration_VocabularyFilterMethod = &sL13J
+var AmazonTranscribeCallAnalyticsProcessorConfiguration_LanguageModelName = &s1emP
+var AmazonTranscribeCallAnalyticsProcessorConfiguration_EnablePartialResultsStabilization = &sDbTf
+var AmazonTranscribeCallAnalyticsProcessorConfiguration_PartialResultsStability = &sDUBD
+var AmazonTranscribeCallAnalyticsProcessorConfiguration_ContentIdentificationType = &s71dI
+var AmazonTranscribeCallAnalyticsProcessorConfiguration_ContentRedactionType = &s4Dfh
+var AmazonTranscribeCallAnalyticsProcessorConfiguration_PiiEntityTypes = &svv5c
+var AmazonTranscribeCallAnalyticsProcessorConfiguration_FilterPartialResults = &srIMk
+var AmazonTranscribeCallAnalyticsProcessorConfiguration_PostCallAnalyticsSettings = &sJoB4
+var AmazonTranscribeCallAnalyticsProcessorConfiguration_CallAnalyticsStreamCategories = &sUiWk
+
+var AmazonTranscribeProcessorConfiguration = &sHYQE
+var AmazonTranscribeProcessorConfiguration_LanguageCode = &snzHh
+var AmazonTranscribeProcessorConfiguration_VocabularyName = &sdOfN
+var AmazonTranscribeProcessorConfiguration_VocabularyFilterName = &sNQU9
+var AmazonTranscribeProcessorConfiguration_VocabularyFilterMethod = &sAKLD
+var AmazonTranscribeProcessorConfiguration_ShowSpeakerLabel = &sdvIa
+var AmazonTranscribeProcessorConfiguration_EnablePartialResultsStabilization = &sUxyl
+var AmazonTranscribeProcessorConfiguration_PartialResultsStability = &sPRVC
+var AmazonTranscribeProcessorConfiguration_ContentIdentificationType = &sf6xx
+var AmazonTranscribeProcessorConfiguration_ContentRedactionType = &sOtSr
+var AmazonTranscribeProcessorConfiguration_PiiEntityTypes = &sHdjJ
+var AmazonTranscribeProcessorConfiguration_LanguageModelName = &sr9a2
+var AmazonTranscribeProcessorConfiguration_FilterPartialResults = &sSFxH
+var AmazonTranscribeProcessorConfiguration_IdentifyLanguage = &sMI7e
+var AmazonTranscribeProcessorConfiguration_IdentifyMultipleLanguages = &s61ZO
+var AmazonTranscribeProcessorConfiguration_LanguageOptions = &s1O6P
+var AmazonTranscribeProcessorConfiguration_PreferredLanguage = &s0aHh
+var AmazonTranscribeProcessorConfiguration_VocabularyNames = &ssYvq
+var AmazonTranscribeProcessorConfiguration_VocabularyFilterNames = &seVbd
+
+var _Arn = &sc9eP
+
+var ArtifactsConcatenationConfiguration = &sE59V
+var ArtifactsConcatenationConfiguration_Audio = &slULo
+var ArtifactsConcatenationConfiguration_Video = &s1ksQ
+var ArtifactsConcatenationConfiguration_Content = &s2tn3
+var ArtifactsConcatenationConfiguration_DataChannel = &s5Qja
+var ArtifactsConcatenationConfiguration_TranscriptionMessages = &sOHBT
+var ArtifactsConcatenationConfiguration_MeetingEvents = &sV7gc
+var ArtifactsConcatenationConfiguration_CompositedVideo = &sJDkX
+
+var ArtifactsConcatenationState = &szGr4
+var ArtifactsConcatenationState_Enabled = &sydx8
+var ArtifactsConcatenationState_Disabled = &slzYk
+
+var ArtifactsConfiguration = &s3Zvq
+var ArtifactsConfiguration_Audio = &sCRvt
+var ArtifactsConfiguration_Video = &sL3YI
+var ArtifactsConfiguration_Content = &sWuCE
+var ArtifactsConfiguration_CompositedVideo = &savAC
+
+var ArtifactsState = &s3OKK
+var ArtifactsState_Enabled = &smI4O
+var ArtifactsState_Disabled = &sV5sA
+
+var _AttendeeIdList = &sGvfh
+var _AttendeeIdList_member = &soN4d
+
+var AudioArtifactsConcatenationState = &sVfeA
+var AudioArtifactsConcatenationState_Enabled = &sE4Wb
+
+var AudioArtifactsConfiguration = &sImgg
+var AudioArtifactsConfiguration_MuxType = &sRFLO
+
+var AudioChannelsOption = &sqnFB
+var AudioChannelsOption_Stereo = &skxxE
+var AudioChannelsOption_Mono = &spHiY
+
+var AudioConcatenationConfiguration = &sCxDH
+var AudioConcatenationConfiguration_State = &sebIK
+
+var AudioMuxType = &sFVxq
+var AudioMuxType_AudioOnly = &sz3FH
+var AudioMuxType_AudioWithActiveSpeakerVideo = &sl7Qo
+var AudioMuxType_AudioWithCompositedVideo = &sDHPU
+
+var _AudioSampleRateOption = &slUKs
+
+var _AwsRegion = &sWIKK
+
+var BadRequestException = &sfMKj
+var BadRequestException_Code = &sj1zz
+var BadRequestException_Message = &sAEtf
+var BadRequestException_RequestId = &s3r0X
+
+var _Boolean = &sQ92R
+
+var BorderColor = &sMUpw
+var BorderColor_Black = &sIf5Q
+var BorderColor_Blue = &sepKk
+var BorderColor_Red = &sAnJz
+var BorderColor_Green = &sgQr2
+var BorderColor_White = &s0dY1
+var BorderColor_Yellow = &shE4b
+
+var _BorderThickness = &swjPF
+
+var CallAnalyticsLanguageCode = &s73tV
+var CallAnalyticsLanguageCode_EN_US = &sHQob
+var CallAnalyticsLanguageCode_EN_GB = &sYGo5
+var CallAnalyticsLanguageCode_ES_US = &sY3Ha
+var CallAnalyticsLanguageCode_FR_CA = &sDRFd
+var CallAnalyticsLanguageCode_FR_FR = &sq1Jh
+var CallAnalyticsLanguageCode_EN_AU = &sXBmX
+var CallAnalyticsLanguageCode_IT_IT = &sKXgj
+var CallAnalyticsLanguageCode_DE_DE = &sbJLi
+var CallAnalyticsLanguageCode_PT_BR = &sjO0m
+
+var CanvasOrientation = &sfW2j
+var CanvasOrientation_Landscape = &sgf8L
+var CanvasOrientation_Portrait = &sgAMY
+
+var _CategoryName = &s4d8M
+
+var _CategoryNameList = &sDYg9
+var _CategoryNameList_member = &sEbYb
+
+var ChannelDefinition = &svvf7
+var ChannelDefinition_ChannelId = &sPBUP
+var ChannelDefinition_ParticipantRole = &sZIw5
+
+var _ChannelDefinitions = &sD4qR
+var _ChannelDefinitions_member = &sCo2I
+
+var _ChannelId = &slxnD
+
+var ChimeSdkMeetingConcatenationConfiguration = &sVn4s
+var ChimeSdkMeetingConcatenationConfiguration_ArtifactsConfiguration = &sXUdP
+
+var ChimeSdkMeetingConfiguration = &sNvQb
+var ChimeSdkMeetingConfiguration_SourceConfiguration = &sPnk3
+var ChimeSdkMeetingConfiguration_ArtifactsConfiguration = &s6miE
+
+var ChimeSdkMeetingLiveConnectorConfiguration = &s3vSX
+var ChimeSdkMeetingLiveConnectorConfiguration_Arn = &sJs1T
+var ChimeSdkMeetingLiveConnectorConfiguration_MuxType = &sfzxZ
+var ChimeSdkMeetingLiveConnectorConfiguration_CompositedVideo = &sop24
+var ChimeSdkMeetingLiveConnectorConfiguration_SourceConfiguration = &s3yDU
+
+var _ClientRequestToken = &sdzfO
+
+var CompositedVideoArtifactsConfiguration = &sQSPi
+var CompositedVideoArtifactsConfiguration_Layout = &sh92r
+var CompositedVideoArtifactsConfiguration_Resolution = &sOcb0
+var CompositedVideoArtifactsConfiguration_GridViewConfiguration = &s2R3V
+
+var CompositedVideoConcatenationConfiguration = &sMGul
+var CompositedVideoConcatenationConfiguration_State = &slMcE
+
+var ConcatenationSink = &sE8tb
+var ConcatenationSink_Type = &s38Bi
+var ConcatenationSink_S3BucketSinkConfiguration = &sv3Tx
+
+var _ConcatenationSinkList = &sOYIB
+var _ConcatenationSinkList_member = &swIvj
+
+var ConcatenationSinkType = &sQIfG
+var ConcatenationSinkType_S3Bucket = &sCCst
+
+var ConcatenationSource = &stfxX
+var ConcatenationSource_Type = &sxVQ2
+var ConcatenationSource_MediaCapturePipelineSourceConfiguration = &sPkIc
+
+var _ConcatenationSourceList = &szKIo
+var _ConcatenationSourceList_member = &s7kXN
+
+var ConcatenationSourceType = &s05pU
+var ConcatenationSourceType_MediaCapturePipeline = &sih6S
+
+var ConflictException = &srXRE
+var ConflictException_Code = &sc5iI
+var ConflictException_Message = &sNc7w
+var ConflictException_RequestId = &sKcq4
+
+var ContentArtifactsConfiguration = &s1V1H
+var ContentArtifactsConfiguration_State = &soQsr
+var ContentArtifactsConfiguration_MuxType = &sCwfG
+
+var ContentConcatenationConfiguration = &s64Rc
+var ContentConcatenationConfiguration_State = &sTnRi
+
+var ContentMuxType = &scKzq
+var ContentMuxType_ContentOnly = &s5uFa
+
+var ContentRedactionOutput = &saNBX
+var ContentRedactionOutput_REDACTED = &s9WVd
+var ContentRedactionOutput_REDACTED_AND_UNREDACTED = &sf2UI
+
+var ContentShareLayoutOption = &sbua0
+var ContentShareLayoutOption_PresenterOnly = &sjKtJ
+var ContentShareLayoutOption_Horizontal = &sJdJn
+var ContentShareLayoutOption_Vertical = &sfxGL
+var ContentShareLayoutOption_ActiveSpeakerOnly = &sLC5a
+
+var ContentType = &saCBn
+var ContentType_PII = &siZmV
+
+var _CornerRadius = &sZUI7
+
+var DataChannelConcatenationConfiguration = &sinc1
+var DataChannelConcatenationConfiguration_State = &sxs8Z
+
+var _DataRetentionChangeInHours = &sYmqI
+
+var _DataRetentionInHours = &saj3O
+
+var ErrorCode = &sqfQd
+var ErrorCode_BadRequest = &smEX4
+var ErrorCode_Forbidden = &sC1GH
+var ErrorCode_NotFound = &sRC3z
+var ErrorCode_ResourceLimitExceeded = &sgsN3
+var ErrorCode_ServiceFailure = &skQwl
+var ErrorCode_ServiceUnavailable = &szvx5
+var ErrorCode_Throttling = &sfbtG
+
+var _ExternalUserIdList = &sChW0
+var _ExternalUserIdList_member = &sm14U
+
+var _ExternalUserIdType = &s816k
+
+var ForbiddenException = &sjwP3
+var ForbiddenException_Code = &sGhqy
+var ForbiddenException_Message = &soMT2
+var ForbiddenException_RequestId = &sikre
+
+var _FragmentNumberString = &srrJg
+
+var FragmentSelector = &sHMl8
+var FragmentSelector_FragmentSelectorType = &szVJl
+var FragmentSelector_TimestampRange = &sAbtM
+
+var FragmentSelectorType = &sxo5Y
+var FragmentSelectorType_ProducerTimestamp = &sRQOw
+var FragmentSelectorType_ServerTimestamp = &sSdIB
+
+var GridViewConfiguration = &sAqU2
+var GridViewConfiguration_ContentShareLayout = &sRTWD
+var GridViewConfiguration_PresenterOnlyConfiguration = &skgfa
+var GridViewConfiguration_ActiveSpeakerOnlyConfiguration = &sdhUH
+var GridViewConfiguration_HorizontalLayoutConfiguration = &sRXN0
+var GridViewConfiguration_VerticalLayoutConfiguration = &sz5pr
+var GridViewConfiguration_VideoAttribute = &sPX1b
+var GridViewConfiguration_CanvasOrientation = &s1PQS
+
+var _GuidString = &syMuy
+
+var HighlightColor = &szri5
+var HighlightColor_Black = &sbAGA
+var HighlightColor_Blue = &stohF
+var HighlightColor_Red = &sW5zf
+var HighlightColor_Green = &sHLq2
+var HighlightColor_White = &szyqE
+var HighlightColor_Yellow = &syvh2
+
+var HorizontalLayoutConfiguration = &sfkNg
+var HorizontalLayoutConfiguration_TileOrder = &swQAW
+var HorizontalLayoutConfiguration_TilePosition = &s5UVm
+var HorizontalLayoutConfiguration_TileCount = &sYhzq
+var HorizontalLayoutConfiguration_TileAspectRatio = &sFE1c
+
+var HorizontalTilePosition = &s9JSt
+var HorizontalTilePosition_Top = &srINO
+var HorizontalTilePosition_Bottom = &sgRSX
+
+var _Iso8601Timestamp = &serLV
+
+var IssueDetectionConfiguration = &svmDg
+var IssueDetectionConfiguration_RuleName = &s58Yi
+
+var _Keyword = &s9TWb
+
+var KeywordMatchConfiguration = &sKK1Q
+var KeywordMatchConfiguration_RuleName = &s3TXQ
+var KeywordMatchConfiguration_Keywords = &sxSKK
+var KeywordMatchConfiguration_Negate = &sHDrU
+
+var _KeywordMatchWordList = &sz1i8
+var _KeywordMatchWordList_member = &sqjDO
+
+var KinesisDataStreamSinkConfiguration = &sLqtg
+var KinesisDataStreamSinkConfiguration_InsightsTarget = &sJ26E
+
+var _KinesisVideoStreamArn = &sQGRA
+
+var KinesisVideoStreamConfiguration = &sOLkP
+var KinesisVideoStreamConfiguration_Region = &sLp2y
+var KinesisVideoStreamConfiguration_DataRetentionInHours = &ssUpq
+
+var KinesisVideoStreamConfigurationUpdate = &sn0nO
+var KinesisVideoStreamConfigurationUpdate_DataRetentionInHours = &sZKYx
+
+var KinesisVideoStreamPoolConfiguration = &s8CxM
+var KinesisVideoStreamPoolConfiguration_PoolArn = &shHv6
+var KinesisVideoStreamPoolConfiguration_PoolName = &sZ9dX
+var KinesisVideoStreamPoolConfiguration_PoolId = &sXZcc
+var KinesisVideoStreamPoolConfiguration_PoolStatus = &sunfc
+var KinesisVideoStreamPoolConfiguration_PoolSize = &swZW5
+var KinesisVideoStreamPoolConfiguration_StreamConfiguration = &sjVFz
+var KinesisVideoStreamPoolConfiguration_CreatedTimestamp = &srHly
+var KinesisVideoStreamPoolConfiguration_UpdatedTimestamp = &smmnH
+
+var _KinesisVideoStreamPoolId = &sWSiL
+
+var _KinesisVideoStreamPoolName = &sykAV
+
+var _KinesisVideoStreamPoolSize = &st5uT
+
+var KinesisVideoStreamPoolStatus = &stmjH
+var KinesisVideoStreamPoolStatus_CREATING = &sFIRv
+var KinesisVideoStreamPoolStatus_ACTIVE = &ssJ1r
+var KinesisVideoStreamPoolStatus_UPDATING = &sgqeA
+var KinesisVideoStreamPoolStatus_DELETING = &ssgId
+var KinesisVideoStreamPoolStatus_FAILED = &scQ8u
+
+var KinesisVideoStreamPoolSummary = &sVmMj
+var KinesisVideoStreamPoolSummary_PoolName = &sygLN
+var KinesisVideoStreamPoolSummary_PoolId = &smh1N
+var KinesisVideoStreamPoolSummary_PoolArn = &svBmK
+
+var _KinesisVideoStreamPoolSummaryList = &stlyw
+var _KinesisVideoStreamPoolSummaryList_member = &sgXAh
+
+var KinesisVideoStreamRecordingSourceRuntimeConfiguration = &s91wa
+var KinesisVideoStreamRecordingSourceRuntimeConfiguration_Streams = &s2TP5
+var KinesisVideoStreamRecordingSourceRuntimeConfiguration_FragmentSelector = &sQece
+
+var KinesisVideoStreamSourceRuntimeConfiguration = &s9Pq4
+var KinesisVideoStreamSourceRuntimeConfiguration_Streams = &sBhwz
+var KinesisVideoStreamSourceRuntimeConfiguration_MediaEncoding = &sSCHx
+var KinesisVideoStreamSourceRuntimeConfiguration_MediaSampleRate = &sajID
+
+var KinesisVideoStreamSourceTaskConfiguration = &sSeqx
+var KinesisVideoStreamSourceTaskConfiguration_StreamArn = &sldm9
+var KinesisVideoStreamSourceTaskConfiguration_ChannelId = &sprJf
+var KinesisVideoStreamSourceTaskConfiguration_FragmentNumber = &s0MIO
+
+var LambdaFunctionSinkConfiguration = &sjTEV
+var LambdaFunctionSinkConfiguration_InsightsTarget = &ssqKe
+
+var _LanguageOptions = &srWrV
+
+var LayoutOption = &sXasR
+var LayoutOption_GridView = &seXdp
+
+var LiveConnectorMuxType = &smJiz
+var LiveConnectorMuxType_AudioWithCompositedVideo = &sG3Xa
+var LiveConnectorMuxType_AudioWithActiveSpeakerVideo = &s4DzI
+
+var LiveConnectorRTMPConfiguration = &scLIt
+var LiveConnectorRTMPConfiguration_Url = &snDvb
+var LiveConnectorRTMPConfiguration_AudioChannels = &sO5uu
+var LiveConnectorRTMPConfiguration_AudioSampleRate = &sENZz
+
+var LiveConnectorSinkConfiguration = &sutBj
+var LiveConnectorSinkConfiguration_SinkType = &sJXbi
+var LiveConnectorSinkConfiguration_RTMPConfiguration = &sL8pl
+
+var _LiveConnectorSinkList = &snGE2
+var _LiveConnectorSinkList_member = &sXzg4
+
+var LiveConnectorSinkType = &swXHf
+var LiveConnectorSinkType_RTMP = &smD83
+
+var LiveConnectorSourceConfiguration = &swHAz
+var LiveConnectorSourceConfiguration_SourceType = &s3xML
+var LiveConnectorSourceConfiguration_ChimeSdkMeetingLiveConnectorConfiguration = &sYVzt
+
+var _LiveConnectorSourceList = &sXrPt
+var _LiveConnectorSourceList_member = &swNyx
+
+var LiveConnectorSourceType = &sKIEZ
+var LiveConnectorSourceType_ChimeSdkMeeting = &sknwK
+
+var MediaCapturePipeline = &swFLy
+var MediaCapturePipeline_MediaPipelineId = &s4UMI
+var MediaCapturePipeline_MediaPipelineArn = &sRBhR
+var MediaCapturePipeline_SourceType = &sjtTD
+var MediaCapturePipeline_SourceArn = &sUjkQ
+var MediaCapturePipeline_Status = &sMdfn
+var MediaCapturePipeline_SinkType = &sQy2d
+var MediaCapturePipeline_SinkArn = &swptE
+var MediaCapturePipeline_CreatedTimestamp = &sXEn5
+var MediaCapturePipeline_UpdatedTimestamp = &sYrYX
+var MediaCapturePipeline_ChimeSdkMeetingConfiguration = &s09vm
+var MediaCapturePipeline_SseAwsKeyManagementParams = &spa00
+var MediaCapturePipeline_SinkIamRoleArn = &sxXqk
+
+var MediaCapturePipelineSourceConfiguration = &swbgJ
+var MediaCapturePipelineSourceConfiguration_MediaPipelineArn = &sBnos
+var MediaCapturePipelineSourceConfiguration_ChimeSdkMeetingConfiguration = &scqY5
+
+var MediaCapturePipelineSummary = &sDW0Z
+var MediaCapturePipelineSummary_MediaPipelineId = &soqBI
+var MediaCapturePipelineSummary_MediaPipelineArn = &sIctw
+
+var _MediaCapturePipelineSummaryList = &sTEUr
+var _MediaCapturePipelineSummaryList_member = &sx5sc
+
+var MediaConcatenationPipeline = &sIhaX
+var MediaConcatenationPipeline_MediaPipelineId = &sJp5p
+var MediaConcatenationPipeline_MediaPipelineArn = &sgZgm
+var MediaConcatenationPipeline_Sources = &sHbjc
+var MediaConcatenationPipeline_Sinks = &sORNu
+var MediaConcatenationPipeline_Status = &s8Aa7
+var MediaConcatenationPipeline_CreatedTimestamp = &shnzg
+var MediaConcatenationPipeline_UpdatedTimestamp = &snvVh
+
+var MediaEncoding = &skiUj
+var MediaEncoding_PCM = &sxfp7
+
+var MediaInsightsPipeline = &szw8F
+var MediaInsightsPipeline_MediaPipelineId = &s7OUL
+var MediaInsightsPipeline_MediaPipelineArn = &sUVZa
+var MediaInsightsPipeline_MediaInsightsPipelineConfigurationArn = &s04HV
+var MediaInsightsPipeline_Status = &squII
+var MediaInsightsPipeline_KinesisVideoStreamSourceRuntimeConfiguration = &sRqeG
+var MediaInsightsPipeline_MediaInsightsRuntimeMetadata = &syxb5
+var MediaInsightsPipeline_KinesisVideoStreamRecordingSourceRuntimeConfiguration = &sbUIS
+var MediaInsightsPipeline_S3RecordingSinkRuntimeConfiguration = &szM3h
+var MediaInsightsPipeline_CreatedTimestamp = &sws5F
+var MediaInsightsPipeline_ElementStatuses = &sgGtI
+
+var MediaInsightsPipelineConfiguration = &sSFHL
+var MediaInsightsPipelineConfiguration_MediaInsightsPipelineConfigurationName = &s02hw
+var MediaInsightsPipelineConfiguration_MediaInsightsPipelineConfigurationArn = &swW71
+var MediaInsightsPipelineConfiguration_ResourceAccessRoleArn = &smBgl
+var MediaInsightsPipelineConfiguration_RealTimeAlertConfiguration = &sEatS
+var MediaInsightsPipelineConfiguration_Elements = &sSv0D
+var MediaInsightsPipelineConfiguration_MediaInsightsPipelineConfigurationId = &s9XHd
+var MediaInsightsPipelineConfiguration_CreatedTimestamp = &slM1t
+var MediaInsightsPipelineConfiguration_UpdatedTimestamp = &sg6Hp
+
+var MediaInsightsPipelineConfigurationElement = &sbH23
+var MediaInsightsPipelineConfigurationElement_Type = &sjGvi
+var MediaInsightsPipelineConfigurationElement_AmazonTranscribeCallAnalyticsProcessorConfiguration = &sqERL
+var MediaInsightsPipelineConfigurationElement_AmazonTranscribeProcessorConfiguration = &spFtf
+var MediaInsightsPipelineConfigurationElement_KinesisDataStreamSinkConfiguration = &smAyi
+var MediaInsightsPipelineConfigurationElement_S3RecordingSinkConfiguration = &so8Cl
+var MediaInsightsPipelineConfigurationElement_VoiceAnalyticsProcessorConfiguration = &sY2oJ
+var MediaInsightsPipelineConfigurationElement_LambdaFunctionSinkConfiguration = &sNQzk
+var MediaInsightsPipelineConfigurationElement_SqsQueueSinkConfiguration = &sLNcc
+var MediaInsightsPipelineConfigurationElement_SnsTopicSinkConfiguration = &s6TAK
+var MediaInsightsPipelineConfigurationElement_VoiceEnhancementSinkConfiguration = &sSDvK
+
+var _MediaInsightsPipelineConfigurationElements = &sB8IU
+var _MediaInsightsPipelineConfigurationElements_member = &sGLli
+
+var MediaInsightsPipelineConfigurationElementType = &sRmTv
+var MediaInsightsPipelineConfigurationElementType_AMAZON_TRANSCRIBE_CALL_ANALYTICS_PROCESSOR = &se2rF
+var MediaInsightsPipelineConfigurationElementType_VOICE_ANALYTICS_PROCESSOR = &sonGq
+var MediaInsightsPipelineConfigurationElementType_AMAZON_TRANSCRIBE_PROCESSOR = &sg8au
+var MediaInsightsPipelineConfigurationElementType_KINESIS_DATA_STREAM_SINK = &sMpBA
+var MediaInsightsPipelineConfigurationElementType_LAMBDA_FUNCTION_SINK = &s0BFe
+var MediaInsightsPipelineConfigurationElementType_SQS_QUEUE_SINK = &shYxl
+var MediaInsightsPipelineConfigurationElementType_SNS_TOPIC_SINK = &shHSy
+var MediaInsightsPipelineConfigurationElementType_S3_RECORDING_SINK = &skdFL
+var MediaInsightsPipelineConfigurationElementType_VOICE_ENHANCEMENT_SINK = &s5d0o
+
+var _MediaInsightsPipelineConfigurationNameString = &sP1TV
+
+var MediaInsightsPipelineConfigurationSummary = &sxLa3
+var MediaInsightsPipelineConfigurationSummary_MediaInsightsPipelineConfigurationName = &sSoxj
+var MediaInsightsPipelineConfigurationSummary_MediaInsightsPipelineConfigurationId = &spWVJ
+var MediaInsightsPipelineConfigurationSummary_MediaInsightsPipelineConfigurationArn = &szx7E
+
+var _MediaInsightsPipelineConfigurationSummaryList = &srxwA
+var _MediaInsightsPipelineConfigurationSummaryList_member = &sPobj
+
+var MediaInsightsPipelineElementStatus = &s5PRI
+var MediaInsightsPipelineElementStatus_Type = &sf0ul
+var MediaInsightsPipelineElementStatus_Status = &sSRsz
+
+var _MediaInsightsPipelineElementStatuses = &srFo4
+var _MediaInsightsPipelineElementStatuses_member = &sXjMW
+
+var _MediaInsightsRuntimeMetadata = &sq8lh
+var _MediaInsightsRuntimeMetadata_key = &sm4nM
+var _MediaInsightsRuntimeMetadata_value = &sGKky
+
+var MediaLiveConnectorPipeline = &sdByn
+var MediaLiveConnectorPipeline_Sources = &supTc
+var MediaLiveConnectorPipeline_Sinks = &sbigR
+var MediaLiveConnectorPipeline_MediaPipelineId = &sASS1
+var MediaLiveConnectorPipeline_MediaPipelineArn = &sBhuj
+var MediaLiveConnectorPipeline_Status = &s2pIW
+var MediaLiveConnectorPipeline_CreatedTimestamp = &svLJE
+var MediaLiveConnectorPipeline_UpdatedTimestamp = &sGwpl
+
+var MediaPipeline = &sD6UN
+var MediaPipeline_MediaCapturePipeline = &sSqO9
+var MediaPipeline_MediaLiveConnectorPipeline = &saD9U
+var MediaPipeline_MediaConcatenationPipeline = &sXTVR
+var MediaPipeline_MediaInsightsPipeline = &shVAu
+var MediaPipeline_MediaStreamPipeline = &sIkFs
+
+var MediaPipelineElementStatus = &sJ70q
+var MediaPipelineElementStatus_NotStarted = &sFmjJ
+var MediaPipelineElementStatus_NotSupported = &swNlA
+var MediaPipelineElementStatus_Initializing = &swGuS
+var MediaPipelineElementStatus_InProgress = &sLRcA
+var MediaPipelineElementStatus_Failed = &shGZA
+var MediaPipelineElementStatus_Stopping = &spBpG
+var MediaPipelineElementStatus_Stopped = &sWcSs
+var MediaPipelineElementStatus_Paused = &sYAE6
+
+var _MediaPipelineList = &sOGpD
+var _MediaPipelineList_member = &sSZLW
+
+var MediaPipelineSinkType = &sguZo
+var MediaPipelineSinkType_S3Bucket = &sXZAg
+
+var MediaPipelineSourceType = &sUDKP
+var MediaPipelineSourceType_ChimeSdkMeeting = &srzh4
+
+var MediaPipelineStatus = &srMvF
+var MediaPipelineStatus_Initializing = &sw0Bp
+var MediaPipelineStatus_InProgress = &srhdl
+var MediaPipelineStatus_Failed = &sPuhC
+var MediaPipelineStatus_Stopping = &sKC2d
+var MediaPipelineStatus_Stopped = &sUFG4
+var MediaPipelineStatus_Paused = &sJ39J
+var MediaPipelineStatus_NotStarted = &sXZIY
+
+var MediaPipelineStatusUpdate = &slgPg
+var MediaPipelineStatusUpdate_Pause = &sL2r9
+var MediaPipelineStatusUpdate_Resume = &saQhc
+
+var MediaPipelineSummary = &srcQw
+var MediaPipelineSummary_MediaPipelineId = &sQMVr
+var MediaPipelineSummary_MediaPipelineArn = &sXnsu
+
+var MediaPipelineTaskStatus = &s9iOQ
+var MediaPipelineTaskStatus_NotStarted = &s3w3O
+var MediaPipelineTaskStatus_Initializing = &sdMgz
+var MediaPipelineTaskStatus_InProgress = &s69qz
+var MediaPipelineTaskStatus_Failed = &s4IuN
+var MediaPipelineTaskStatus_Stopping = &stSkF
+var MediaPipelineTaskStatus_Stopped = &szUZl
+
+var _MediaSampleRateHertz = &s6HmB
+
+var MediaStreamPipeline = &syAy0
+var MediaStreamPipeline_MediaPipelineId = &sG079
+var MediaStreamPipeline_MediaPipelineArn = &shlMd
+var MediaStreamPipeline_CreatedTimestamp = &sCP4l
+var MediaStreamPipeline_UpdatedTimestamp = &sjF9X
+var MediaStreamPipeline_Status = &s2QSW
+var MediaStreamPipeline_Sources = &ssn3q
+var MediaStreamPipeline_Sinks = &sLlny
+
+var MediaStreamPipelineSinkType = &sdLXG
+var MediaStreamPipelineSinkType_KinesisVideoStreamPool = &sCYmy
+
+var MediaStreamSink = &seXqz
+var MediaStreamSink_SinkArn = &s4WRq
+var MediaStreamSink_SinkType = &sEg7S
+var MediaStreamSink_ReservedStreamCapacity = &sOAP0
+var MediaStreamSink_MediaStreamType = &s8HHW
+
+var _MediaStreamSinkList = &s9RWy
+var _MediaStreamSinkList_member = &stVld
+
+var MediaStreamSource = &svKpN
+var MediaStreamSource_SourceType = &sAe23
+var MediaStreamSource_SourceArn = &sROXE
+
+var _MediaStreamSourceList = &syPDj
+var _MediaStreamSourceList_member = &snzDM
+
+var MediaStreamType = &stTfU
+var MediaStreamType_MixedAudio = &sL13C
+var MediaStreamType_IndividualAudio = &skLc2
+
+var MeetingEventsConcatenationConfiguration = &sQhEu
+var MeetingEventsConcatenationConfiguration_State = &szZR9
+
+var _ModelName = &ssi64
+
+var _NonEmptyString = &s5PaG
+
+var NotFoundException = &soXX2
+var NotFoundException_Code = &sOIS2
+var NotFoundException_Message = &sXmQ2
+var NotFoundException_RequestId = &sJNp9
+
+var _NumberOfChannels = &sfREz
+
+var PartialResultsStability = &s5Hyb
+var PartialResultsStability_HIGH = &sEA2n
+var PartialResultsStability_MEDIUM = &ssROQ
+var PartialResultsStability_LOW = &sHJkZ
+
+var ParticipantRole = &sFvza
+var ParticipantRole_AGENT = &sGg7Z
+var ParticipantRole_CUSTOMER = &se3Nh
+
+var _PiiEntityTypes = &s1ikn
+
+var PostCallAnalyticsSettings = &sN9YA
+var PostCallAnalyticsSettings_OutputLocation = &sORa8
+var PostCallAnalyticsSettings_DataAccessRoleArn = &sXfGu
+var PostCallAnalyticsSettings_ContentRedactionOutput = &s92Rx
+var PostCallAnalyticsSettings_OutputEncryptionKMSKeyId = &sWrLq
+
+var PresenterOnlyConfiguration = &sN2sT
+var PresenterOnlyConfiguration_PresenterPosition = &scGYf
+
+var PresenterPosition = &seBZ8
+var PresenterPosition_TopLeft = &scKd4
+var PresenterPosition_TopRight = &sMEQc
+var PresenterPosition_BottomLeft = &sLQgy
+var PresenterPosition_BottomRight = &sf5j6
+
+var RealTimeAlertConfiguration = &snbo0
+var RealTimeAlertConfiguration_Disabled = &siAAq
+var RealTimeAlertConfiguration_Rules = &sLHC0
+
+var RealTimeAlertRule = &ss5QT
+var RealTimeAlertRule_Type = &scjTn
+var RealTimeAlertRule_KeywordMatchConfiguration = &sqb3s
+var RealTimeAlertRule_SentimentConfiguration = &sCowv
+var RealTimeAlertRule_IssueDetectionConfiguration = &sw3V4
+
+var _RealTimeAlertRuleList = &sHyFa
+var _RealTimeAlertRuleList_member = &s2rr9
+
+var RealTimeAlertRuleType = &s042q
+var RealTimeAlertRuleType_KeywordMatch = &shhYR
+var RealTimeAlertRuleType_Sentiment = &s7cAk
+var RealTimeAlertRuleType_IssueDetection = &swlCr
+
+var RecordingFileFormat = &sS8wz
+var RecordingFileFormat_Wav = &snpZT
+var RecordingFileFormat_Opus = &sMlxw
+
+var RecordingStreamConfiguration = &sCpmx
+var RecordingStreamConfiguration_StreamArn = &slZAP
+
+var _RecordingStreamList = &sSJ19
+var _RecordingStreamList_member = &sDlb7
+
+var _ReservedStreamCapacity = &s2bNW
+
+var ResolutionOption = &scrrq
+var ResolutionOption_HD = &sd3ob
+var ResolutionOption_FHD = &sWbVK
+
+var ResourceLimitExceededException = &srvnm
+var ResourceLimitExceededException_Code = &srcDH
+var ResourceLimitExceededException_Message = &sEM4s
+var ResourceLimitExceededException_RequestId = &syk5M
+
+var _ResultMax = &sV0Re
+
+var _RuleName = &sTzsn
+
+var S3BucketSinkConfiguration = &sPKAC
+var S3BucketSinkConfiguration_Destination = &sFWkn
+
+var S3RecordingSinkConfiguration = &sHasC
+var S3RecordingSinkConfiguration_Destination = &sNGe0
+var S3RecordingSinkConfiguration_RecordingFileFormat = &sIqMY
+
+var S3RecordingSinkRuntimeConfiguration = &svPKg
+var S3RecordingSinkRuntimeConfiguration_Destination = &sO5Wn
+var S3RecordingSinkRuntimeConfiguration_RecordingFileFormat = &sZMIm
+
+var SelectedVideoStreams = &sQFKL
+var SelectedVideoStreams_AttendeeIds = &soFsV
+var SelectedVideoStreams_ExternalUserIds = &sVG5p
+
+var _SensitiveString = &soSOf
+
+var SentimentConfiguration = &sUwYE
+var SentimentConfiguration_RuleName = &sUI46
+var SentimentConfiguration_SentimentType = &sh27p
+var SentimentConfiguration_TimePeriod = &s12Ew
+
+var _SentimentTimePeriodInSeconds = &sMaHy
+
+var SentimentType = &sYVjv
+var SentimentType_NEGATIVE = &soMkY
+
+var ServiceFailureException = &sIBXE
+var ServiceFailureException_Code = &sipMz
+var ServiceFailureException_Message = &sakln
+var ServiceFailureException_RequestId = &seOp2
+
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_Code = &siIOT
+var ServiceUnavailableException_Message = &sdz7I
+var ServiceUnavailableException_RequestId = &s2UcL
+
+var SnsTopicSinkConfiguration = &s657i
+var SnsTopicSinkConfiguration_InsightsTarget = &spdyc
+
+var SourceConfiguration = &sqn2n
+var SourceConfiguration_SelectedVideoStreams = &sF2if
+
+var SpeakerSearchTask = &sq32r
+var SpeakerSearchTask_SpeakerSearchTaskId = &sny7o
+var SpeakerSearchTask_SpeakerSearchTaskStatus = &s8qQY
+var SpeakerSearchTask_CreatedTimestamp = &shya6
+var SpeakerSearchTask_UpdatedTimestamp = &sYROY
+
+var SqsQueueSinkConfiguration = &s2m6T
+var SqsQueueSinkConfiguration_InsightsTarget = &sDNZX
+
+var SseAwsKeyManagementParams = &sxHr1
+var SseAwsKeyManagementParams_AwsKmsKeyId = &szftB
+var SseAwsKeyManagementParams_AwsKmsEncryptionContext = &s3bo2
+
+var StreamChannelDefinition = &sz8g6
+var StreamChannelDefinition_NumberOfChannels = &sp3v7
+var StreamChannelDefinition_ChannelDefinitions = &sjZep
+
+var StreamConfiguration = &sALVt
+var StreamConfiguration_StreamArn = &s4gV5
+var StreamConfiguration_FragmentNumber = &sEe93
+var StreamConfiguration_StreamChannelDefinition = &spwwb
+
+var _Streams = &sXEfZ
+var _Streams_member = &sHNtf
+
+var _String = &sLdlk
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var ThrottledClientException = &sa63L
+var ThrottledClientException_Code = &saAx9
+var ThrottledClientException_Message = &sUpUB
+var ThrottledClientException_RequestId = &sxn8z
+
+var _TileAspectRatio = &smV9I
+
+var _TileCount = &sqyjv
+
+var TileOrder = &s3xjT
+var TileOrder_JoinSequence = &saLdS
+var TileOrder_SpeakerSequence = &sed5R
+
+var _Timestamp = &snIVj
+
+var TimestampRange = &sxS8F
+var TimestampRange_StartTimestamp = &sB3dZ
+var TimestampRange_EndTimestamp = &sZ8wT
+
+var TranscriptionMessagesConcatenationConfiguration = &s3iFs
+var TranscriptionMessagesConcatenationConfiguration_State = &sRxdB
+
+var UnauthorizedClientException = &sQAZw
+var UnauthorizedClientException_Code = &s9xDa
+var UnauthorizedClientException_Message = &sTxLh
+var UnauthorizedClientException_RequestId = &sQ656
+
+var VerticalLayoutConfiguration = &s0JMR
+var VerticalLayoutConfiguration_TileOrder = &s94BX
+var VerticalLayoutConfiguration_TilePosition = &sGFFi
+var VerticalLayoutConfiguration_TileCount = &sXLaD
+var VerticalLayoutConfiguration_TileAspectRatio = &srx99
+
+var VerticalTilePosition = &s30Ty
+var VerticalTilePosition_Left = &sarGr
+var VerticalTilePosition_Right = &su2Yq
+
+var VideoArtifactsConfiguration = &sypT9
+var VideoArtifactsConfiguration_State = &sQbJz
+var VideoArtifactsConfiguration_MuxType = &sIvSO
+
+var VideoAttribute = &sFy0Q
+var VideoAttribute_CornerRadius = &sxkfW
+var VideoAttribute_BorderColor = &syeqA
+var VideoAttribute_HighlightColor = &sAPqt
+var VideoAttribute_BorderThickness = &sGdnT
+
+var VideoConcatenationConfiguration = &swztU
+var VideoConcatenationConfiguration_State = &s4yww
+
+var VideoMuxType = &sPZe8
+var VideoMuxType_VideoOnly = &sWCD3
+
+var VocabularyFilterMethod = &s1gjw
+var VocabularyFilterMethod_REMOVE = &sAdDb
+var VocabularyFilterMethod_MASK = &s4ooB
+var VocabularyFilterMethod_TAG = &sj4kk
+
+var _VocabularyFilterName = &sYlhr
+
+var _VocabularyFilterNames = &sJ6HJ
+
+var _VocabularyName = &s9VGC
+
+var _VocabularyNames = &sNJWm
+
+var VoiceAnalyticsConfigurationStatus = &sbDok
+var VoiceAnalyticsConfigurationStatus_ENABLED = &sFzTY
+var VoiceAnalyticsConfigurationStatus_DISABLED = &sz4O0
+
+var VoiceAnalyticsLanguageCode = &saQqW
+var VoiceAnalyticsLanguageCode_EN_US = &s1xiz
+
+var VoiceAnalyticsProcessorConfiguration = &sKqUU
+var VoiceAnalyticsProcessorConfiguration_SpeakerSearchStatus = &st0eN
+var VoiceAnalyticsProcessorConfiguration_VoiceToneAnalysisStatus = &sbEql
+
+var VoiceEnhancementSinkConfiguration = &snkWu
+var VoiceEnhancementSinkConfiguration_Disabled = &sqF27
+
+var VoiceToneAnalysisTask = &sAgEx
+var VoiceToneAnalysisTask_VoiceToneAnalysisTaskId = &sDXnL
+var VoiceToneAnalysisTask_VoiceToneAnalysisTaskStatus = &s0EOB
+var VoiceToneAnalysisTask_CreatedTimestamp = &sJdF7
+var VoiceToneAnalysisTask_UpdatedTimestamp = &soduV
+
+var CreateMediaCapturePipelineRequest = &sm4P4
+var CreateMediaCapturePipelineRequest_SourceType = &surMo
+var CreateMediaCapturePipelineRequest_SourceArn = &swkOR
+var CreateMediaCapturePipelineRequest_SinkType = &sYem5
+var CreateMediaCapturePipelineRequest_SinkArn = &s9RaT
+var CreateMediaCapturePipelineRequest_ClientRequestToken = &sdSqF
+var CreateMediaCapturePipelineRequest_ChimeSdkMeetingConfiguration = &sKLeU
+var CreateMediaCapturePipelineRequest_SseAwsKeyManagementParams = &sfWfe
+var CreateMediaCapturePipelineRequest_SinkIamRoleArn = &sPBgZ
+var CreateMediaCapturePipelineRequest_Tags = &suVFu
+
+var CreateMediaCapturePipelineResponse = &s6Ba6
+var CreateMediaCapturePipelineResponse_MediaCapturePipeline = &sNh02
+
+var CreateMediaConcatenationPipelineRequest = &sdwUR
+var CreateMediaConcatenationPipelineRequest_Sources = &sIIwy
+var CreateMediaConcatenationPipelineRequest_Sinks = &s0CXz
+var CreateMediaConcatenationPipelineRequest_ClientRequestToken = &skcid
+var CreateMediaConcatenationPipelineRequest_Tags = &sLJrJ
+
+var CreateMediaConcatenationPipelineResponse = &svlkM
+var CreateMediaConcatenationPipelineResponse_MediaConcatenationPipeline = &s3WNA
+
+var CreateMediaInsightsPipelineConfigurationRequest = &sfI8f
+var CreateMediaInsightsPipelineConfigurationRequest_MediaInsightsPipelineConfigurationName = &swzvC
+var CreateMediaInsightsPipelineConfigurationRequest_ResourceAccessRoleArn = &skBTA
+var CreateMediaInsightsPipelineConfigurationRequest_RealTimeAlertConfiguration = &sCC8J
+var CreateMediaInsightsPipelineConfigurationRequest_Elements = &ss8gP
+var CreateMediaInsightsPipelineConfigurationRequest_Tags = &s00cY
+var CreateMediaInsightsPipelineConfigurationRequest_ClientRequestToken = &s1Eb1
+
+var CreateMediaInsightsPipelineConfigurationResponse = &sxn60
+var CreateMediaInsightsPipelineConfigurationResponse_MediaInsightsPipelineConfiguration = &swbZe
+
+var CreateMediaInsightsPipelineRequest = &sxktp
+var CreateMediaInsightsPipelineRequest_MediaInsightsPipelineConfigurationArn = &suwrS
+var CreateMediaInsightsPipelineRequest_KinesisVideoStreamSourceRuntimeConfiguration = &sdClJ
+var CreateMediaInsightsPipelineRequest_MediaInsightsRuntimeMetadata = &sEH8d
+var CreateMediaInsightsPipelineRequest_KinesisVideoStreamRecordingSourceRuntimeConfiguration = &s6S4o
+var CreateMediaInsightsPipelineRequest_S3RecordingSinkRuntimeConfiguration = &s1qZF
+var CreateMediaInsightsPipelineRequest_Tags = &sKI3z
+var CreateMediaInsightsPipelineRequest_ClientRequestToken = &spPAi
+
+var CreateMediaInsightsPipelineResponse = &sYKMf
+var CreateMediaInsightsPipelineResponse_MediaInsightsPipeline = &sY1fm
+
+var CreateMediaLiveConnectorPipelineRequest = &s8k8g
+var CreateMediaLiveConnectorPipelineRequest_Sources = &sHu7B
+var CreateMediaLiveConnectorPipelineRequest_Sinks = &s1Rzj
+var CreateMediaLiveConnectorPipelineRequest_ClientRequestToken = &sdwiU
+var CreateMediaLiveConnectorPipelineRequest_Tags = &sPqVq
+
+var CreateMediaLiveConnectorPipelineResponse = &sbgF6
+var CreateMediaLiveConnectorPipelineResponse_MediaLiveConnectorPipeline = &st3tf
+
+var CreateMediaPipelineKinesisVideoStreamPoolRequest = &sqtkZ
+var CreateMediaPipelineKinesisVideoStreamPoolRequest_StreamConfiguration = &sL5zF
+var CreateMediaPipelineKinesisVideoStreamPoolRequest_PoolName = &s5Pkr
+var CreateMediaPipelineKinesisVideoStreamPoolRequest_ClientRequestToken = &sRgFz
+var CreateMediaPipelineKinesisVideoStreamPoolRequest_Tags = &sEMSJ
+
+var CreateMediaPipelineKinesisVideoStreamPoolResponse = &sSvqr
+var CreateMediaPipelineKinesisVideoStreamPoolResponse_KinesisVideoStreamPoolConfiguration = &s9u4y
+
+var CreateMediaStreamPipelineRequest = &s51ni
+var CreateMediaStreamPipelineRequest_Sources = &sac92
+var CreateMediaStreamPipelineRequest_Sinks = &sTNZP
+var CreateMediaStreamPipelineRequest_ClientRequestToken = &sXP6p
+var CreateMediaStreamPipelineRequest_Tags = &sf5rr
+
+var CreateMediaStreamPipelineResponse = &shPi0
+var CreateMediaStreamPipelineResponse_MediaStreamPipeline = &s3l52
+
+var DeleteMediaCapturePipelineRequest = &sbiUI
+var DeleteMediaCapturePipelineRequest_MediaPipelineId = &sw6uO
+
+var DeleteMediaInsightsPipelineConfigurationRequest = &sJpOm
+var DeleteMediaInsightsPipelineConfigurationRequest_Identifier = &sBTMM
+
+var DeleteMediaPipelineRequest = &s6GWU
+var DeleteMediaPipelineRequest_MediaPipelineId = &sYA9O
+
+var DeleteMediaPipelineKinesisVideoStreamPoolRequest = &s5ylv
+var DeleteMediaPipelineKinesisVideoStreamPoolRequest_Identifier = &sizWM
+
+var GetMediaCapturePipelineRequest = &sU7ma
+var GetMediaCapturePipelineRequest_MediaPipelineId = &sPGkC
+
+var GetMediaCapturePipelineResponse = &sstZR
+var GetMediaCapturePipelineResponse_MediaCapturePipeline = &svLWk
+
+var GetMediaInsightsPipelineConfigurationRequest = &sGzmY
+var GetMediaInsightsPipelineConfigurationRequest_Identifier = &sPLS2
+
+var GetMediaInsightsPipelineConfigurationResponse = &sYTvF
+var GetMediaInsightsPipelineConfigurationResponse_MediaInsightsPipelineConfiguration = &sBb4Q
+
+var GetMediaPipelineRequest = &s4TLS
+var GetMediaPipelineRequest_MediaPipelineId = &sNhXl
+
+var GetMediaPipelineKinesisVideoStreamPoolRequest = &siQks
+var GetMediaPipelineKinesisVideoStreamPoolRequest_Identifier = &sTZlj
+
+var GetMediaPipelineKinesisVideoStreamPoolResponse = &s4q1n
+var GetMediaPipelineKinesisVideoStreamPoolResponse_KinesisVideoStreamPoolConfiguration = &sBxd0
+
+var GetMediaPipelineResponse = &sz6kv
+var GetMediaPipelineResponse_MediaPipeline = &sUgrF
+
+var GetSpeakerSearchTaskRequest = &szRbL
+var GetSpeakerSearchTaskRequest_Identifier = &s1Uhk
+var GetSpeakerSearchTaskRequest_SpeakerSearchTaskId = &sXw0m
+
+var GetSpeakerSearchTaskResponse = &siCXX
+var GetSpeakerSearchTaskResponse_SpeakerSearchTask = &sPjma
+
+var GetVoiceToneAnalysisTaskRequest = &sdkHU
+var GetVoiceToneAnalysisTaskRequest_Identifier = &s3lNc
+var GetVoiceToneAnalysisTaskRequest_VoiceToneAnalysisTaskId = &sMhcu
+
+var GetVoiceToneAnalysisTaskResponse = &sO9mq
+var GetVoiceToneAnalysisTaskResponse_VoiceToneAnalysisTask = &sMsVn
+
+var ListMediaCapturePipelinesRequest = &snMLD
+var ListMediaCapturePipelinesRequest_NextToken = &sKRJv
+var ListMediaCapturePipelinesRequest_MaxResults = &sN3PI
+
+var ListMediaCapturePipelinesResponse = &stCMK
+var ListMediaCapturePipelinesResponse_MediaCapturePipelines = &s9u7A
+var ListMediaCapturePipelinesResponse_NextToken = &s2Vut
+
+var ListMediaInsightsPipelineConfigurationsRequest = &se5wc
+var ListMediaInsightsPipelineConfigurationsRequest_NextToken = &syloT
+var ListMediaInsightsPipelineConfigurationsRequest_MaxResults = &ssaz6
+
+var ListMediaInsightsPipelineConfigurationsResponse = &s3LS6
+var ListMediaInsightsPipelineConfigurationsResponse_MediaInsightsPipelineConfigurations = &sapyT
+var ListMediaInsightsPipelineConfigurationsResponse_NextToken = &sbJhF
+
+var ListMediaPipelineKinesisVideoStreamPoolsRequest = &s7wBv
+var ListMediaPipelineKinesisVideoStreamPoolsRequest_NextToken = &skD6Q
+var ListMediaPipelineKinesisVideoStreamPoolsRequest_MaxResults = &sWS7p
+
+var ListMediaPipelineKinesisVideoStreamPoolsResponse = &sR2WI
+var ListMediaPipelineKinesisVideoStreamPoolsResponse_KinesisVideoStreamPools = &s7UFO
+var ListMediaPipelineKinesisVideoStreamPoolsResponse_NextToken = &sUT7K
+
+var ListMediaPipelinesRequest = &s1p6v
+var ListMediaPipelinesRequest_NextToken = &seEE4
+var ListMediaPipelinesRequest_MaxResults = &s4Zms
+
+var ListMediaPipelinesResponse = &s9v0q
+var ListMediaPipelinesResponse_MediaPipelines = &sdN3j
+var ListMediaPipelinesResponse_NextToken = &sxQ0o
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceARN = &sDOAh
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var StartSpeakerSearchTaskRequest = &sgipb
+var StartSpeakerSearchTaskRequest_Identifier = &sy9OF
+var StartSpeakerSearchTaskRequest_VoiceProfileDomainArn = &sQ60v
+var StartSpeakerSearchTaskRequest_KinesisVideoStreamSourceTaskConfiguration = &sexYo
+var StartSpeakerSearchTaskRequest_ClientRequestToken = &sxGZ9
+
+var StartSpeakerSearchTaskResponse = &sJuae
+var StartSpeakerSearchTaskResponse_SpeakerSearchTask = &scEca
+
+var StartVoiceToneAnalysisTaskRequest = &sA1dG
+var StartVoiceToneAnalysisTaskRequest_Identifier = &sumCz
+var StartVoiceToneAnalysisTaskRequest_LanguageCode = &sJUJA
+var StartVoiceToneAnalysisTaskRequest_KinesisVideoStreamSourceTaskConfiguration = &sNqND
+var StartVoiceToneAnalysisTaskRequest_ClientRequestToken = &sFiPO
+
+var StartVoiceToneAnalysisTaskResponse = &sYmsy
+var StartVoiceToneAnalysisTaskResponse_VoiceToneAnalysisTask = &slBkE
+
+var StopSpeakerSearchTaskRequest = &sfcpA
+var StopSpeakerSearchTaskRequest_Identifier = &s3x1s
+var StopSpeakerSearchTaskRequest_SpeakerSearchTaskId = &sltQW
+
+var StopVoiceToneAnalysisTaskRequest = &sTkST
+var StopVoiceToneAnalysisTaskRequest_Identifier = &s559E
+var StopVoiceToneAnalysisTaskRequest_VoiceToneAnalysisTaskId = &sILpG
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceARN = &sdysU
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceARN = &sELzD
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateMediaInsightsPipelineConfigurationRequest = &slOLj
+var UpdateMediaInsightsPipelineConfigurationRequest_Identifier = &sCtVX
+var UpdateMediaInsightsPipelineConfigurationRequest_ResourceAccessRoleArn = &sw7KR
+var UpdateMediaInsightsPipelineConfigurationRequest_RealTimeAlertConfiguration = &sKmEy
+var UpdateMediaInsightsPipelineConfigurationRequest_Elements = &sGyE4
+
+var UpdateMediaInsightsPipelineConfigurationResponse = &sWiba
+var UpdateMediaInsightsPipelineConfigurationResponse_MediaInsightsPipelineConfiguration = &sTq2O
+
+var UpdateMediaInsightsPipelineStatusRequest = &s8SUD
+var UpdateMediaInsightsPipelineStatusRequest_Identifier = &sYYBS
+var UpdateMediaInsightsPipelineStatusRequest_UpdateStatus = &sPBns
+
+var UpdateMediaPipelineKinesisVideoStreamPoolRequest = &sxD4g
+var UpdateMediaPipelineKinesisVideoStreamPoolRequest_Identifier = &szvOd
+var UpdateMediaPipelineKinesisVideoStreamPoolRequest_StreamConfiguration = &s1tsA
+
+var UpdateMediaPipelineKinesisVideoStreamPoolResponse = &saPSl
+var UpdateMediaPipelineKinesisVideoStreamPoolResponse_KinesisVideoStreamPoolConfiguration = &smLQs
+
+var ChimeSDKMediaPipelinesService = &smithy.ServiceSchema{Schema: &ss5nL, Version: "2021-07-15"}

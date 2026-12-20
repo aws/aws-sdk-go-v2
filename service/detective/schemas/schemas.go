@@ -4,1942 +4,1706 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AcceptInvitation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "AcceptInvitation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/invitation",
-	Code: 200})
-
-var BatchGetGraphMemberDatasources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "BatchGetGraphMemberDatasources",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/graph/datasources/get",
-	Code: 200})
-
-var BatchGetMembershipDatasources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "BatchGetMembershipDatasources",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/membership/datasources/get",
-	Code: 200})
-
-var CreateGraph = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "CreateGraph",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/graph",
-	Code: 200})
-
-var CreateMembers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "CreateMembers",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/graph/members",
-	Code: 200})
-
-var DeleteGraph = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "DeleteGraph",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/graph/removal",
-	Code: 200})
-
-var DeleteMembers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "DeleteMembers",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/graph/members/removal",
-	Code: 200})
-
-var DescribeOrganizationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "DescribeOrganizationConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/orgs/describeOrganizationConfiguration",
-	Code: 200})
-
-var DisableOrganizationAdminAccount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "DisableOrganizationAdminAccount",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/orgs/disableAdminAccount",
-	Code: 200})
-
-var DisassociateMembership = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "DisassociateMembership",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/membership/removal",
-	Code: 200})
-
-var EnableOrganizationAdminAccount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "EnableOrganizationAdminAccount",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/orgs/enableAdminAccount",
-	Code: 200})
-
-var GetInvestigation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "GetInvestigation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/investigations/getInvestigation",
-	Code: 200})
-
-var GetMembers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "GetMembers",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/graph/members/get",
-	Code: 200})
-
-var ListDatasourcePackages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ListDatasourcePackages",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/graph/datasources/list",
-	Code: 200})
-
-var ListGraphs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ListGraphs",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/graphs/list",
-	Code: 200})
-
-var ListIndicators = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ListIndicators",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/investigations/listIndicators",
-	Code: 200})
-
-var ListInvestigations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ListInvestigations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/investigations/listInvestigations",
-	Code: 200})
-
-var ListInvitations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ListInvitations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/invitations/list",
-	Code: 200})
-
-var ListMembers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ListMembers",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/graph/members/list",
-	Code: 200})
-
-var ListOrganizationAdminAccounts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ListOrganizationAdminAccounts",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/orgs/adminAccountslist",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200})
-
-var RejectInvitation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "RejectInvitation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/invitation/removal",
-	Code: 200})
-
-var StartInvestigation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "StartInvestigation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/investigations/startInvestigation",
-	Code: 200})
-
-var StartMonitoringMember = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "StartMonitoringMember",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/graph/member/monitoringstate",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{ResourceArn}",
-	Code: 204})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{ResourceArn}",
-	Code: 204})
-
-var UpdateDatasourcePackages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "UpdateDatasourcePackages",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/graph/datasources/update",
-	Code: 200})
-
-var UpdateInvestigationState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "UpdateInvestigationState",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/investigations/updateInvestigationState",
-	Code: 200})
-
-var UpdateOrganizationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "UpdateOrganizationConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/orgs/updateOrganizationConfiguration",
-	Code: 200})
-
-var _AmazonDetective = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "AmazonDetective",
-}, smithy.ShapeTypeService, 0)
-
-var AmazonDetective = smithy.NewServiceSchema(_AmazonDetective, "2018-10-26")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 5, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_Message *smithy.Schema
-
-var AccessDeniedException_ErrorCode *smithy.Schema
-
-var AccessDeniedException_ErrorCodeReason *smithy.Schema
-
-var AccessDeniedException_SubErrorCode *smithy.Schema
-
-var AccessDeniedException_SubErrorCodeReason *smithy.Schema
-
-var Account = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "Account",
-}, smithy.ShapeTypeStructure, 2)
-var Account_AccountId *smithy.Schema
-
-var Account_EmailAddress *smithy.Schema
-
-var _AccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "AccountId",
-}, smithy.ShapeTypeString, 0)
-
-var _AccountIdExtendedList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "AccountIdExtendedList",
-}, smithy.ShapeTypeList, 1)
-var _AccountIdExtendedList_member *smithy.Schema
-
-var _AccountIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "AccountIdList",
-}, smithy.ShapeTypeList, 1)
-var _AccountIdList_member *smithy.Schema
-
-var _AccountList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "AccountList",
-}, smithy.ShapeTypeList, 1)
-var _AccountList_member *smithy.Schema
-
-var Administrator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "Administrator",
-}, smithy.ShapeTypeStructure, 3)
-var Administrator_AccountId *smithy.Schema
-
-var Administrator_GraphArn *smithy.Schema
-
-var Administrator_DelegationTime *smithy.Schema
-
-var _AdministratorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "AdministratorList",
-}, smithy.ShapeTypeList, 1)
-var _AdministratorList_member *smithy.Schema
-
-var _AiPaginationToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "AiPaginationToken",
-}, smithy.ShapeTypeString, 0)
-
-var _APIFailureCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "APIFailureCount",
-}, smithy.ShapeTypeLong, 0)
-
-var _APIName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "APIName",
-}, smithy.ShapeTypeString, 0)
-
-var _APISuccessCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "APISuccessCount",
-}, smithy.ShapeTypeLong, 0)
-
-var _Aso = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "Aso",
-}, smithy.ShapeTypeString, 0)
-
-var _Boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "Boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _ByteValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ByteValue",
-}, smithy.ShapeTypeLong, 0)
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConflictException_Message *smithy.Schema
-
-var DatasourcePackage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "DatasourcePackage",
-}, smithy.ShapeTypeEnum, 3)
-var DatasourcePackage_DETECTIVE_CORE *smithy.Schema
-
-var DatasourcePackage_EKS_AUDIT *smithy.Schema
-
-var DatasourcePackage_ASFF_SECURITYHUB_FINDING *smithy.Schema
-
-var DatasourcePackageIngestDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "DatasourcePackageIngestDetail",
-}, smithy.ShapeTypeStructure, 2)
-var DatasourcePackageIngestDetail_DatasourcePackageIngestState *smithy.Schema
-
-var DatasourcePackageIngestDetail_LastIngestStateChange *smithy.Schema
-
-var _DatasourcePackageIngestDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "DatasourcePackageIngestDetails",
-}, smithy.ShapeTypeMap, 2)
-var _DatasourcePackageIngestDetails_key *smithy.Schema
-
-var _DatasourcePackageIngestDetails_value *smithy.Schema
-
-var _DatasourcePackageIngestHistory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "DatasourcePackageIngestHistory",
-}, smithy.ShapeTypeMap, 2)
-var _DatasourcePackageIngestHistory_key *smithy.Schema
-
-var _DatasourcePackageIngestHistory_value *smithy.Schema
-
-var DatasourcePackageIngestState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "DatasourcePackageIngestState",
-}, smithy.ShapeTypeEnum, 3)
-var DatasourcePackageIngestState_STARTED *smithy.Schema
-
-var DatasourcePackageIngestState_STOPPED *smithy.Schema
-
-var DatasourcePackageIngestState_DISABLED *smithy.Schema
-
-var _DatasourcePackageIngestStates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "DatasourcePackageIngestStates",
-}, smithy.ShapeTypeMap, 2)
-var _DatasourcePackageIngestStates_key *smithy.Schema
-
-var _DatasourcePackageIngestStates_value *smithy.Schema
-
-var _DatasourcePackageList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "DatasourcePackageList",
-}, smithy.ShapeTypeList, 1)
-var _DatasourcePackageList_member *smithy.Schema
-
-var DatasourcePackageUsageInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "DatasourcePackageUsageInfo",
-}, smithy.ShapeTypeStructure, 2)
-var DatasourcePackageUsageInfo_VolumeUsageInBytes *smithy.Schema
-
-var DatasourcePackageUsageInfo_VolumeUsageUpdateTime *smithy.Schema
-
-var DateFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "DateFilter",
-}, smithy.ShapeTypeStructure, 2)
-var DateFilter_StartInclusive *smithy.Schema
-
-var DateFilter_EndInclusive *smithy.Schema
-
-var _EmailAddress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "EmailAddress",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _EmailMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "EmailMessage",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _EntityArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "EntityArn",
-}, smithy.ShapeTypeString, 0)
-
-var EntityType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "EntityType",
-}, smithy.ShapeTypeEnum, 2)
-var EntityType_IAM_ROLE *smithy.Schema
-
-var EntityType_IAM_USER *smithy.Schema
-
-var ErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ErrorCode",
-}, smithy.ShapeTypeEnum, 3)
-var ErrorCode_InvalidGraphArn *smithy.Schema
-
-var ErrorCode_InvalidRequestBody *smithy.Schema
-
-var ErrorCode_InternalError *smithy.Schema
-
-var _ErrorCodeReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ErrorCodeReason",
-}, smithy.ShapeTypeString, 0)
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var Field = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "Field",
-}, smithy.ShapeTypeEnum, 3)
-var Field_SEVERITY *smithy.Schema
-
-var Field_STATUS *smithy.Schema
-
-var Field_CREATED_TIME *smithy.Schema
-
-var FilterCriteria = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "FilterCriteria",
-}, smithy.ShapeTypeStructure, 5)
-var FilterCriteria_Severity *smithy.Schema
-
-var FilterCriteria_Status *smithy.Schema
-
-var FilterCriteria_State *smithy.Schema
-
-var FilterCriteria_EntityArn *smithy.Schema
-
-var FilterCriteria_CreatedTime *smithy.Schema
-
-var FlaggedIpAddressDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "FlaggedIpAddressDetail",
-}, smithy.ShapeTypeStructure, 2)
-var FlaggedIpAddressDetail_IpAddress *smithy.Schema
-
-var FlaggedIpAddressDetail_Reason *smithy.Schema
-
-var Graph = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "Graph",
-}, smithy.ShapeTypeStructure, 2)
-var Graph_Arn *smithy.Schema
-
-var Graph_CreatedTime *smithy.Schema
-
-var _GraphArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "GraphArn",
-}, smithy.ShapeTypeString, 0)
-
-var _GraphArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "GraphArnList",
-}, smithy.ShapeTypeList, 1)
-var _GraphArnList_member *smithy.Schema
-
-var _GraphList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "GraphList",
-}, smithy.ShapeTypeList, 1)
-var _GraphList_member *smithy.Schema
-
-var _HourlyTimeDelta = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "HourlyTimeDelta",
-}, smithy.ShapeTypeInteger, 0)
-
-var _Id = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "Id",
-}, smithy.ShapeTypeString, 0)
-
-var ImpossibleTravelDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ImpossibleTravelDetail",
-}, smithy.ShapeTypeStructure, 5)
-var ImpossibleTravelDetail_StartingIpAddress *smithy.Schema
-
-var ImpossibleTravelDetail_EndingIpAddress *smithy.Schema
-
-var ImpossibleTravelDetail_StartingLocation *smithy.Schema
-
-var ImpossibleTravelDetail_EndingLocation *smithy.Schema
-
-var ImpossibleTravelDetail_HourlyTimeDelta *smithy.Schema
-
-var Indicator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "Indicator",
-}, smithy.ShapeTypeStructure, 2)
-var Indicator_IndicatorType *smithy.Schema
-
-var Indicator_IndicatorDetail *smithy.Schema
-
-var IndicatorDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "IndicatorDetail",
-}, smithy.ShapeTypeStructure, 8)
-var IndicatorDetail_TTPsObservedDetail *smithy.Schema
-
-var IndicatorDetail_ImpossibleTravelDetail *smithy.Schema
-
-var IndicatorDetail_FlaggedIpAddressDetail *smithy.Schema
-
-var IndicatorDetail_NewGeolocationDetail *smithy.Schema
-
-var IndicatorDetail_NewAsoDetail *smithy.Schema
-
-var IndicatorDetail_NewUserAgentDetail *smithy.Schema
-
-var IndicatorDetail_RelatedFindingDetail *smithy.Schema
-
-var IndicatorDetail_RelatedFindingGroupDetail *smithy.Schema
-
-var _Indicators = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "Indicators",
-}, smithy.ShapeTypeList, 1)
-var _Indicators_member *smithy.Schema
-
-var IndicatorType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "IndicatorType",
-}, smithy.ShapeTypeEnum, 8)
-var IndicatorType_TTP_OBSERVED *smithy.Schema
-
-var IndicatorType_IMPOSSIBLE_TRAVEL *smithy.Schema
-
-var IndicatorType_FLAGGED_IP_ADDRESS *smithy.Schema
-
-var IndicatorType_NEW_GEOLOCATION *smithy.Schema
-
-var IndicatorType_NEW_ASO *smithy.Schema
-
-var IndicatorType_NEW_USER_AGENT *smithy.Schema
-
-var IndicatorType_RELATED_FINDING *smithy.Schema
-
-var IndicatorType_RELATED_FINDING_GROUP *smithy.Schema
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_Message *smithy.Schema
-
-var InvestigationDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "InvestigationDetail",
-}, smithy.ShapeTypeStructure, 7)
-var InvestigationDetail_InvestigationId *smithy.Schema
-
-var InvestigationDetail_Severity *smithy.Schema
-
-var InvestigationDetail_Status *smithy.Schema
-
-var InvestigationDetail_State *smithy.Schema
-
-var InvestigationDetail_CreatedTime *smithy.Schema
-
-var InvestigationDetail_EntityArn *smithy.Schema
-
-var InvestigationDetail_EntityType *smithy.Schema
-
-var _InvestigationDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "InvestigationDetails",
-}, smithy.ShapeTypeList, 1)
-var _InvestigationDetails_member *smithy.Schema
-
-var _InvestigationId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "InvestigationId",
-}, smithy.ShapeTypeString, 0)
-
-var InvitationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "InvitationType",
-}, smithy.ShapeTypeEnum, 2)
-var InvitationType_INVITATION *smithy.Schema
-
-var InvitationType_ORGANIZATION *smithy.Schema
-
-var _IpAddress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "IpAddress",
-}, smithy.ShapeTypeString, 0)
-
-var _IsNewForEntireAccount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "IsNewForEntireAccount",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _LastIngestStateChangeDates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "LastIngestStateChangeDates",
-}, smithy.ShapeTypeMap, 2)
-var _LastIngestStateChangeDates_key *smithy.Schema
-
-var _LastIngestStateChangeDates_value *smithy.Schema
-
-var _Location = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "Location",
-}, smithy.ShapeTypeString, 0)
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var MemberDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "MemberDetail",
-}, smithy.ShapeTypeStructure, 16)
-var MemberDetail_AccountId *smithy.Schema
-
-var MemberDetail_EmailAddress *smithy.Schema
-
-var MemberDetail_GraphArn *smithy.Schema
-
-var MemberDetail_MasterId *smithy.Schema
-
-var MemberDetail_AdministratorId *smithy.Schema
-
-var MemberDetail_Status *smithy.Schema
-
-var MemberDetail_DisabledReason *smithy.Schema
-
-var MemberDetail_InvitedTime *smithy.Schema
-
-var MemberDetail_UpdatedTime *smithy.Schema
-
-var MemberDetail_VolumeUsageInBytes *smithy.Schema
-
-var MemberDetail_VolumeUsageUpdatedTime *smithy.Schema
-
-var MemberDetail_PercentOfGraphUtilization *smithy.Schema
-
-var MemberDetail_PercentOfGraphUtilizationUpdatedTime *smithy.Schema
-
-var MemberDetail_InvitationType *smithy.Schema
-
-var MemberDetail_VolumeUsageByDatasourcePackage *smithy.Schema
-
-var MemberDetail_DatasourcePackageIngestStates *smithy.Schema
-
-var _MemberDetailList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "MemberDetailList",
-}, smithy.ShapeTypeList, 1)
-var _MemberDetailList_member *smithy.Schema
-
-var MemberDisabledReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "MemberDisabledReason",
-}, smithy.ShapeTypeEnum, 2)
-var MemberDisabledReason_VOLUME_TOO_HIGH *smithy.Schema
-
-var MemberDisabledReason_VOLUME_UNKNOWN *smithy.Schema
-
-var _MemberResultsLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "MemberResultsLimit",
-}, smithy.ShapeTypeInteger, 0)
-
-var MembershipDatasources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "MembershipDatasources",
-}, smithy.ShapeTypeStructure, 3)
-var MembershipDatasources_AccountId *smithy.Schema
-
-var MembershipDatasources_GraphArn *smithy.Schema
-
-var MembershipDatasources_DatasourcePackageIngestHistory *smithy.Schema
-
-var _MembershipDatasourcesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "MembershipDatasourcesList",
-}, smithy.ShapeTypeList, 1)
-var _MembershipDatasourcesList_member *smithy.Schema
-
-var MemberStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "MemberStatus",
-}, smithy.ShapeTypeEnum, 5)
-var MemberStatus_INVITED *smithy.Schema
-
-var MemberStatus_VERIFICATION_IN_PROGRESS *smithy.Schema
-
-var MemberStatus_VERIFICATION_FAILED *smithy.Schema
-
-var MemberStatus_ENABLED *smithy.Schema
-
-var MemberStatus_ACCEPTED_BUT_DISABLED *smithy.Schema
-
-var NewAsoDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "NewAsoDetail",
-}, smithy.ShapeTypeStructure, 2)
-var NewAsoDetail_Aso *smithy.Schema
-
-var NewAsoDetail_IsNewForEntireAccount *smithy.Schema
-
-var NewGeolocationDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "NewGeolocationDetail",
-}, smithy.ShapeTypeStructure, 3)
-var NewGeolocationDetail_Location *smithy.Schema
-
-var NewGeolocationDetail_IpAddress *smithy.Schema
-
-var NewGeolocationDetail_IsNewForEntireAccount *smithy.Schema
-
-var NewUserAgentDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "NewUserAgentDetail",
-}, smithy.ShapeTypeStructure, 2)
-var NewUserAgentDetail_UserAgent *smithy.Schema
-
-var NewUserAgentDetail_IsNewForEntireAccount *smithy.Schema
-
-var _PaginationToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "PaginationToken",
-}, smithy.ShapeTypeString, 0)
-
-var _Percentage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "Percentage",
-}, smithy.ShapeTypeDouble, 0)
-
-var _Procedure = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "Procedure",
-}, smithy.ShapeTypeString, 0)
-
-var Reason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "Reason",
-}, smithy.ShapeTypeEnum, 1)
-var Reason_AWS_THREAT_INTELLIGENCE *smithy.Schema
-
-var RelatedFindingDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "RelatedFindingDetail",
-}, smithy.ShapeTypeStructure, 3)
-var RelatedFindingDetail_Arn *smithy.Schema
-
-var RelatedFindingDetail_Type *smithy.Schema
-
-var RelatedFindingDetail_IpAddress *smithy.Schema
-
-var RelatedFindingGroupDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "RelatedFindingGroupDetail",
-}, smithy.ShapeTypeStructure, 1)
-var RelatedFindingGroupDetail_Id *smithy.Schema
-
-var _Resource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "Resource",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ResourceList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceList_member *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_Message *smithy.Schema
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_Message *smithy.Schema
-
-var ServiceQuotaExceededException_Resources *smithy.Schema
-
-var Severity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "Severity",
-}, smithy.ShapeTypeEnum, 5)
-var Severity_INFORMATIONAL *smithy.Schema
-
-var Severity_LOW *smithy.Schema
-
-var Severity_MEDIUM *smithy.Schema
-
-var Severity_HIGH *smithy.Schema
-
-var Severity_CRITICAL *smithy.Schema
-
-var SortCriteria = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "SortCriteria",
-}, smithy.ShapeTypeStructure, 2)
-var SortCriteria_Field *smithy.Schema
-
-var SortCriteria_SortOrder *smithy.Schema
-
-var SortOrder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "SortOrder",
-}, smithy.ShapeTypeEnum, 2)
-var SortOrder_ASC *smithy.Schema
-
-var SortOrder_DESC *smithy.Schema
-
-var State = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "State",
-}, smithy.ShapeTypeEnum, 2)
-var State_ACTIVE *smithy.Schema
-
-var State_ARCHIVED *smithy.Schema
-
-var Status = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "Status",
-}, smithy.ShapeTypeEnum, 3)
-var Status_RUNNING *smithy.Schema
-
-var Status_FAILED *smithy.Schema
-
-var Status_SUCCESSFUL *smithy.Schema
-
-var StringFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "StringFilter",
-}, smithy.ShapeTypeStructure, 1)
-var StringFilter_Value *smithy.Schema
-
-var _Tactic = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "Tactic",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "TagMap",
-}, smithy.ShapeTypeMap, 2)
-var _TagMap_key *smithy.Schema
-
-var _TagMap_value *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var _Technique = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "Technique",
-}, smithy.ShapeTypeString, 0)
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var TimestampForCollection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "TimestampForCollection",
-}, smithy.ShapeTypeStructure, 1)
-var TimestampForCollection_Timestamp *smithy.Schema
-
-var TooManyRequestsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "TooManyRequestsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var TooManyRequestsException_Message *smithy.Schema
-
-var TTPsObservedDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "TTPsObservedDetail",
-}, smithy.ShapeTypeStructure, 7)
-var TTPsObservedDetail_Tactic *smithy.Schema
-
-var TTPsObservedDetail_Technique *smithy.Schema
-
-var TTPsObservedDetail_Procedure *smithy.Schema
-
-var TTPsObservedDetail_IpAddress *smithy.Schema
-
-var TTPsObservedDetail_APIName *smithy.Schema
-
-var TTPsObservedDetail_APISuccessCount *smithy.Schema
-
-var TTPsObservedDetail_APIFailureCount *smithy.Schema
-
-var _Type = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "Type",
-}, smithy.ShapeTypeString, 0)
-
-var UnprocessedAccount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "UnprocessedAccount",
-}, smithy.ShapeTypeStructure, 2)
-var UnprocessedAccount_AccountId *smithy.Schema
-
-var UnprocessedAccount_Reason *smithy.Schema
-
-var _UnprocessedAccountList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "UnprocessedAccountList",
-}, smithy.ShapeTypeList, 1)
-var _UnprocessedAccountList_member *smithy.Schema
-
-var UnprocessedGraph = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "UnprocessedGraph",
-}, smithy.ShapeTypeStructure, 2)
-var UnprocessedGraph_GraphArn *smithy.Schema
-
-var UnprocessedGraph_Reason *smithy.Schema
-
-var _UnprocessedGraphList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "UnprocessedGraphList",
-}, smithy.ShapeTypeList, 1)
-var _UnprocessedGraphList_member *smithy.Schema
-
-var _UnprocessedReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "UnprocessedReason",
-}, smithy.ShapeTypeString, 0)
-
-var _UserAgent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "UserAgent",
-}, smithy.ShapeTypeString, 0)
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 400})
-var ValidationException_Message *smithy.Schema
-
-var ValidationException_ErrorCode *smithy.Schema
-
-var ValidationException_ErrorCodeReason *smithy.Schema
-
-var _Value = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "Value",
-}, smithy.ShapeTypeString, 0)
-
-var _VolumeUsageByDatasourcePackage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "VolumeUsageByDatasourcePackage",
-}, smithy.ShapeTypeMap, 2)
-var _VolumeUsageByDatasourcePackage_key *smithy.Schema
-
-var _VolumeUsageByDatasourcePackage_value *smithy.Schema
-
-var AcceptInvitationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "AcceptInvitationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var AcceptInvitationRequest_GraphArn *smithy.Schema
-
-var BatchGetGraphMemberDatasourcesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "BatchGetGraphMemberDatasourcesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetGraphMemberDatasourcesRequest_GraphArn *smithy.Schema
-
-var BatchGetGraphMemberDatasourcesRequest_AccountIds *smithy.Schema
-
-var BatchGetGraphMemberDatasourcesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "BatchGetGraphMemberDatasourcesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetGraphMemberDatasourcesResponse_MemberDatasources *smithy.Schema
-
-var BatchGetGraphMemberDatasourcesResponse_UnprocessedAccounts *smithy.Schema
-
-var BatchGetMembershipDatasourcesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "BatchGetMembershipDatasourcesRequest",
-}, smithy.ShapeTypeStructure, 1)
-var BatchGetMembershipDatasourcesRequest_GraphArns *smithy.Schema
-
-var BatchGetMembershipDatasourcesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "BatchGetMembershipDatasourcesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetMembershipDatasourcesResponse_MembershipDatasources *smithy.Schema
-
-var BatchGetMembershipDatasourcesResponse_UnprocessedGraphs *smithy.Schema
-
-var CreateGraphRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "CreateGraphRequest",
-}, smithy.ShapeTypeStructure, 1)
-var CreateGraphRequest_Tags *smithy.Schema
-
-var CreateGraphResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "CreateGraphResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateGraphResponse_GraphArn *smithy.Schema
-
-var CreateMembersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "CreateMembersRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateMembersRequest_GraphArn *smithy.Schema
-
-var CreateMembersRequest_Message *smithy.Schema
-
-var CreateMembersRequest_DisableEmailNotification *smithy.Schema
-
-var CreateMembersRequest_Accounts *smithy.Schema
-
-var CreateMembersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "CreateMembersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateMembersResponse_Members *smithy.Schema
-
-var CreateMembersResponse_UnprocessedAccounts *smithy.Schema
-
-var DeleteGraphRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "DeleteGraphRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteGraphRequest_GraphArn *smithy.Schema
-
-var DeleteMembersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "DeleteMembersRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteMembersRequest_GraphArn *smithy.Schema
-
-var DeleteMembersRequest_AccountIds *smithy.Schema
-
-var DeleteMembersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "DeleteMembersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteMembersResponse_AccountIds *smithy.Schema
-
-var DeleteMembersResponse_UnprocessedAccounts *smithy.Schema
-
-var DescribeOrganizationConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "DescribeOrganizationConfigurationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeOrganizationConfigurationRequest_GraphArn *smithy.Schema
-
-var DescribeOrganizationConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "DescribeOrganizationConfigurationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeOrganizationConfigurationResponse_AutoEnable *smithy.Schema
-
-var DisassociateMembershipRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "DisassociateMembershipRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DisassociateMembershipRequest_GraphArn *smithy.Schema
-
-var EnableOrganizationAdminAccountRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "EnableOrganizationAdminAccountRequest",
-}, smithy.ShapeTypeStructure, 1)
-var EnableOrganizationAdminAccountRequest_AccountId *smithy.Schema
-
-var GetInvestigationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "GetInvestigationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetInvestigationRequest_GraphArn *smithy.Schema
-
-var GetInvestigationRequest_InvestigationId *smithy.Schema
-
-var GetInvestigationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "GetInvestigationResponse",
-}, smithy.ShapeTypeStructure, 10)
-var GetInvestigationResponse_GraphArn *smithy.Schema
-
-var GetInvestigationResponse_InvestigationId *smithy.Schema
-
-var GetInvestigationResponse_EntityArn *smithy.Schema
-
-var GetInvestigationResponse_EntityType *smithy.Schema
-
-var GetInvestigationResponse_CreatedTime *smithy.Schema
-
-var GetInvestigationResponse_ScopeStartTime *smithy.Schema
-
-var GetInvestigationResponse_ScopeEndTime *smithy.Schema
-
-var GetInvestigationResponse_Status *smithy.Schema
-
-var GetInvestigationResponse_Severity *smithy.Schema
-
-var GetInvestigationResponse_State *smithy.Schema
-
-var GetMembersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "GetMembersRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetMembersRequest_GraphArn *smithy.Schema
-
-var GetMembersRequest_AccountIds *smithy.Schema
-
-var GetMembersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "GetMembersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetMembersResponse_MemberDetails *smithy.Schema
-
-var GetMembersResponse_UnprocessedAccounts *smithy.Schema
-
-var ListDatasourcePackagesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ListDatasourcePackagesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListDatasourcePackagesRequest_GraphArn *smithy.Schema
-
-var ListDatasourcePackagesRequest_NextToken *smithy.Schema
-
-var ListDatasourcePackagesRequest_MaxResults *smithy.Schema
-
-var ListDatasourcePackagesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ListDatasourcePackagesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListDatasourcePackagesResponse_DatasourcePackages *smithy.Schema
-
-var ListDatasourcePackagesResponse_NextToken *smithy.Schema
-
-var ListGraphsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ListGraphsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListGraphsRequest_NextToken *smithy.Schema
-
-var ListGraphsRequest_MaxResults *smithy.Schema
-
-var ListGraphsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ListGraphsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListGraphsResponse_GraphList *smithy.Schema
-
-var ListGraphsResponse_NextToken *smithy.Schema
-
-var ListIndicatorsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ListIndicatorsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListIndicatorsRequest_GraphArn *smithy.Schema
-
-var ListIndicatorsRequest_InvestigationId *smithy.Schema
-
-var ListIndicatorsRequest_IndicatorType *smithy.Schema
-
-var ListIndicatorsRequest_NextToken *smithy.Schema
-
-var ListIndicatorsRequest_MaxResults *smithy.Schema
-
-var ListIndicatorsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ListIndicatorsResponse",
-}, smithy.ShapeTypeStructure, 4)
-var ListIndicatorsResponse_GraphArn *smithy.Schema
-
-var ListIndicatorsResponse_InvestigationId *smithy.Schema
-
-var ListIndicatorsResponse_NextToken *smithy.Schema
-
-var ListIndicatorsResponse_Indicators *smithy.Schema
-
-var ListInvestigationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ListInvestigationsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListInvestigationsRequest_GraphArn *smithy.Schema
-
-var ListInvestigationsRequest_NextToken *smithy.Schema
-
-var ListInvestigationsRequest_MaxResults *smithy.Schema
-
-var ListInvestigationsRequest_FilterCriteria *smithy.Schema
-
-var ListInvestigationsRequest_SortCriteria *smithy.Schema
-
-var ListInvestigationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ListInvestigationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListInvestigationsResponse_InvestigationDetails *smithy.Schema
-
-var ListInvestigationsResponse_NextToken *smithy.Schema
-
-var ListInvitationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ListInvitationsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListInvitationsRequest_NextToken *smithy.Schema
-
-var ListInvitationsRequest_MaxResults *smithy.Schema
-
-var ListInvitationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ListInvitationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListInvitationsResponse_Invitations *smithy.Schema
-
-var ListInvitationsResponse_NextToken *smithy.Schema
-
-var ListMembersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ListMembersRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListMembersRequest_GraphArn *smithy.Schema
-
-var ListMembersRequest_NextToken *smithy.Schema
-
-var ListMembersRequest_MaxResults *smithy.Schema
-
-var ListMembersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ListMembersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListMembersResponse_MemberDetails *smithy.Schema
-
-var ListMembersResponse_NextToken *smithy.Schema
-
-var ListOrganizationAdminAccountsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ListOrganizationAdminAccountsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListOrganizationAdminAccountsRequest_NextToken *smithy.Schema
-
-var ListOrganizationAdminAccountsRequest_MaxResults *smithy.Schema
-
-var ListOrganizationAdminAccountsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ListOrganizationAdminAccountsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListOrganizationAdminAccountsResponse_Administrators *smithy.Schema
-
-var ListOrganizationAdminAccountsResponse_NextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var RejectInvitationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "RejectInvitationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var RejectInvitationRequest_GraphArn *smithy.Schema
-
-var StartInvestigationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "StartInvestigationRequest",
-}, smithy.ShapeTypeStructure, 4)
-var StartInvestigationRequest_GraphArn *smithy.Schema
-
-var StartInvestigationRequest_EntityArn *smithy.Schema
-
-var StartInvestigationRequest_ScopeStartTime *smithy.Schema
-
-var StartInvestigationRequest_ScopeEndTime *smithy.Schema
-
-var StartInvestigationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "StartInvestigationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartInvestigationResponse_InvestigationId *smithy.Schema
-
-var StartMonitoringMemberRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "StartMonitoringMemberRequest",
-}, smithy.ShapeTypeStructure, 2)
-var StartMonitoringMemberRequest_GraphArn *smithy.Schema
-
-var StartMonitoringMemberRequest_AccountId *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceArn *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceArn *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateDatasourcePackagesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "UpdateDatasourcePackagesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateDatasourcePackagesRequest_GraphArn *smithy.Schema
-
-var UpdateDatasourcePackagesRequest_DatasourcePackages *smithy.Schema
-
-var UpdateInvestigationStateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "UpdateInvestigationStateRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateInvestigationStateRequest_GraphArn *smithy.Schema
-
-var UpdateInvestigationStateRequest_InvestigationId *smithy.Schema
-
-var UpdateInvestigationStateRequest_State *smithy.Schema
-
-var UpdateOrganizationConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.detective",
-	Name:      "UpdateOrganizationConfigurationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateOrganizationConfigurationRequest_GraphArn *smithy.Schema
-
-var UpdateOrganizationConfigurationRequest_AutoEnable *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	ErrorCode_InvalidGraphArn = ErrorCode.AddMember("InvalidGraphArn", smithyprelude.Unit)
-
-	ErrorCode_InvalidRequestBody = ErrorCode.AddMember("InvalidRequestBody", smithyprelude.Unit)
-
-	ErrorCode_InternalError = ErrorCode.AddMember("InternalError", smithyprelude.Unit)
-
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _ErrorMessage)
-
-	AccessDeniedException_ErrorCode = AccessDeniedException.AddMember("ErrorCode", ErrorCode)
-
-	AccessDeniedException_ErrorCodeReason = AccessDeniedException.AddMember("ErrorCodeReason", _ErrorCodeReason)
-
-	AccessDeniedException_SubErrorCode = AccessDeniedException.AddMember("SubErrorCode", ErrorCode)
-
-	AccessDeniedException_SubErrorCodeReason = AccessDeniedException.AddMember("SubErrorCodeReason", _ErrorCodeReason)
-
-	Account_AccountId = Account.AddMember("AccountId", _AccountId)
-
-	Account_EmailAddress = Account.AddMember("EmailAddress", _EmailAddress)
-
-	_AccountIdExtendedList_member = _AccountIdExtendedList.AddMember("member", _AccountId)
-
-	_AccountIdList_member = _AccountIdList.AddMember("member", _AccountId)
-
-	_AccountList_member = _AccountList.AddMember("member", Account)
-
-	Administrator_AccountId = Administrator.AddMember("AccountId", _AccountId)
-
-	Administrator_GraphArn = Administrator.AddMember("GraphArn", _GraphArn)
-
-	Administrator_DelegationTime = Administrator.AddMember("DelegationTime", _Timestamp)
-
-	_AdministratorList_member = _AdministratorList.AddMember("member", Administrator)
-
-	ConflictException_Message = ConflictException.AddMember("Message", _ErrorMessage)
-
-	DatasourcePackage_DETECTIVE_CORE = DatasourcePackage.AddMember("DETECTIVE_CORE", smithyprelude.Unit)
-
-	DatasourcePackage_EKS_AUDIT = DatasourcePackage.AddMember("EKS_AUDIT", smithyprelude.Unit)
-
-	DatasourcePackage_ASFF_SECURITYHUB_FINDING = DatasourcePackage.AddMember("ASFF_SECURITYHUB_FINDING", smithyprelude.Unit)
-
-	DatasourcePackageIngestState_STARTED = DatasourcePackageIngestState.AddMember("STARTED", smithyprelude.Unit)
-
-	DatasourcePackageIngestState_STOPPED = DatasourcePackageIngestState.AddMember("STOPPED", smithyprelude.Unit)
-
-	DatasourcePackageIngestState_DISABLED = DatasourcePackageIngestState.AddMember("DISABLED", smithyprelude.Unit)
-
-	TimestampForCollection_Timestamp = TimestampForCollection.AddMember("Timestamp", _Timestamp)
-
-	_LastIngestStateChangeDates_key = _LastIngestStateChangeDates.AddMember("key", DatasourcePackageIngestState)
-
-	_LastIngestStateChangeDates_value = _LastIngestStateChangeDates.AddMember("value", TimestampForCollection)
-
-	DatasourcePackageIngestDetail_DatasourcePackageIngestState = DatasourcePackageIngestDetail.AddMember("DatasourcePackageIngestState", DatasourcePackageIngestState)
-
-	DatasourcePackageIngestDetail_LastIngestStateChange = DatasourcePackageIngestDetail.AddMember("LastIngestStateChange", _LastIngestStateChangeDates)
-
-	_DatasourcePackageIngestDetails_key = _DatasourcePackageIngestDetails.AddMember("key", DatasourcePackage)
-
-	_DatasourcePackageIngestDetails_value = _DatasourcePackageIngestDetails.AddMember("value", DatasourcePackageIngestDetail)
-
-	_DatasourcePackageIngestHistory_key = _DatasourcePackageIngestHistory.AddMember("key", DatasourcePackage)
-
-	_DatasourcePackageIngestHistory_value = _DatasourcePackageIngestHistory.AddMember("value", _LastIngestStateChangeDates)
-
-	_DatasourcePackageIngestStates_key = _DatasourcePackageIngestStates.AddMember("key", DatasourcePackage)
-
-	_DatasourcePackageIngestStates_value = _DatasourcePackageIngestStates.AddMember("value", DatasourcePackageIngestState)
-
-	_DatasourcePackageList_member = _DatasourcePackageList.AddMember("member", DatasourcePackage)
-
-	DatasourcePackageUsageInfo_VolumeUsageInBytes = DatasourcePackageUsageInfo.AddMember("VolumeUsageInBytes", _ByteValue)
-
-	DatasourcePackageUsageInfo_VolumeUsageUpdateTime = DatasourcePackageUsageInfo.AddMember("VolumeUsageUpdateTime", _Timestamp)
-
-	DateFilter_StartInclusive = DateFilter.AddMember("StartInclusive", _Timestamp)
-
-	DateFilter_EndInclusive = DateFilter.AddMember("EndInclusive", _Timestamp)
-
-	EntityType_IAM_ROLE = EntityType.AddMember("IAM_ROLE", smithyprelude.Unit)
-
-	EntityType_IAM_USER = EntityType.AddMember("IAM_USER", smithyprelude.Unit)
-
-	Field_SEVERITY = Field.AddMember("SEVERITY", smithyprelude.Unit)
-
-	Field_STATUS = Field.AddMember("STATUS", smithyprelude.Unit)
-
-	Field_CREATED_TIME = Field.AddMember("CREATED_TIME", smithyprelude.Unit)
-
-	StringFilter_Value = StringFilter.AddMember("Value", _Value)
-
-	FilterCriteria_Severity = FilterCriteria.AddMember("Severity", StringFilter)
-
-	FilterCriteria_Status = FilterCriteria.AddMember("Status", StringFilter)
-
-	FilterCriteria_State = FilterCriteria.AddMember("State", StringFilter)
-
-	FilterCriteria_EntityArn = FilterCriteria.AddMember("EntityArn", StringFilter)
-
-	FilterCriteria_CreatedTime = FilterCriteria.AddMember("CreatedTime", DateFilter)
-
-	Reason_AWS_THREAT_INTELLIGENCE = Reason.AddMember("AWS_THREAT_INTELLIGENCE", smithyprelude.Unit)
-
-	FlaggedIpAddressDetail_IpAddress = FlaggedIpAddressDetail.AddMember("IpAddress", _IpAddress)
-
-	FlaggedIpAddressDetail_Reason = FlaggedIpAddressDetail.AddMember("Reason", Reason)
-
-	Graph_Arn = Graph.AddMember("Arn", _GraphArn)
-
-	Graph_CreatedTime = Graph.AddMember("CreatedTime", _Timestamp)
-
-	_GraphArnList_member = _GraphArnList.AddMember("member", _GraphArn)
-
-	_GraphList_member = _GraphList.AddMember("member", Graph)
-
-	ImpossibleTravelDetail_StartingIpAddress = ImpossibleTravelDetail.AddMember("StartingIpAddress", _IpAddress)
-
-	ImpossibleTravelDetail_EndingIpAddress = ImpossibleTravelDetail.AddMember("EndingIpAddress", _IpAddress)
-
-	ImpossibleTravelDetail_StartingLocation = ImpossibleTravelDetail.AddMember("StartingLocation", _Location)
-
-	ImpossibleTravelDetail_EndingLocation = ImpossibleTravelDetail.AddMember("EndingLocation", _Location)
-
-	ImpossibleTravelDetail_HourlyTimeDelta = ImpossibleTravelDetail.AddMember("HourlyTimeDelta", _HourlyTimeDelta)
-
-	IndicatorType_TTP_OBSERVED = IndicatorType.AddMember("TTP_OBSERVED", smithyprelude.Unit)
-
-	IndicatorType_IMPOSSIBLE_TRAVEL = IndicatorType.AddMember("IMPOSSIBLE_TRAVEL", smithyprelude.Unit)
-
-	IndicatorType_FLAGGED_IP_ADDRESS = IndicatorType.AddMember("FLAGGED_IP_ADDRESS", smithyprelude.Unit)
-
-	IndicatorType_NEW_GEOLOCATION = IndicatorType.AddMember("NEW_GEOLOCATION", smithyprelude.Unit)
-
-	IndicatorType_NEW_ASO = IndicatorType.AddMember("NEW_ASO", smithyprelude.Unit)
-
-	IndicatorType_NEW_USER_AGENT = IndicatorType.AddMember("NEW_USER_AGENT", smithyprelude.Unit)
-
-	IndicatorType_RELATED_FINDING = IndicatorType.AddMember("RELATED_FINDING", smithyprelude.Unit)
-
-	IndicatorType_RELATED_FINDING_GROUP = IndicatorType.AddMember("RELATED_FINDING_GROUP", smithyprelude.Unit)
-
-	TTPsObservedDetail_Tactic = TTPsObservedDetail.AddMember("Tactic", _Tactic)
-
-	TTPsObservedDetail_Technique = TTPsObservedDetail.AddMember("Technique", _Technique)
-
-	TTPsObservedDetail_Procedure = TTPsObservedDetail.AddMember("Procedure", _Procedure)
-
-	TTPsObservedDetail_IpAddress = TTPsObservedDetail.AddMember("IpAddress", _IpAddress)
-
-	TTPsObservedDetail_APIName = TTPsObservedDetail.AddMember("APIName", _APIName)
-
-	TTPsObservedDetail_APISuccessCount = TTPsObservedDetail.AddMember("APISuccessCount", _APISuccessCount)
-
-	TTPsObservedDetail_APIFailureCount = TTPsObservedDetail.AddMember("APIFailureCount", _APIFailureCount)
-
-	NewGeolocationDetail_Location = NewGeolocationDetail.AddMember("Location", _Location)
-
-	NewGeolocationDetail_IpAddress = NewGeolocationDetail.AddMember("IpAddress", _IpAddress)
-
-	NewGeolocationDetail_IsNewForEntireAccount = NewGeolocationDetail.AddMember("IsNewForEntireAccount", _IsNewForEntireAccount)
-
-	NewAsoDetail_Aso = NewAsoDetail.AddMember("Aso", _Aso)
-
-	NewAsoDetail_IsNewForEntireAccount = NewAsoDetail.AddMember("IsNewForEntireAccount", _IsNewForEntireAccount)
-
-	NewUserAgentDetail_UserAgent = NewUserAgentDetail.AddMember("UserAgent", _UserAgent)
-
-	NewUserAgentDetail_IsNewForEntireAccount = NewUserAgentDetail.AddMember("IsNewForEntireAccount", _IsNewForEntireAccount)
-
-	RelatedFindingDetail_Arn = RelatedFindingDetail.AddMember("Arn", _EntityArn)
-
-	RelatedFindingDetail_Type = RelatedFindingDetail.AddMember("Type", _Type)
-
-	RelatedFindingDetail_IpAddress = RelatedFindingDetail.AddMember("IpAddress", _IpAddress)
-
-	RelatedFindingGroupDetail_Id = RelatedFindingGroupDetail.AddMember("Id", _Id)
-
-	IndicatorDetail_TTPsObservedDetail = IndicatorDetail.AddMember("TTPsObservedDetail", TTPsObservedDetail)
-
-	IndicatorDetail_ImpossibleTravelDetail = IndicatorDetail.AddMember("ImpossibleTravelDetail", ImpossibleTravelDetail)
-
-	IndicatorDetail_FlaggedIpAddressDetail = IndicatorDetail.AddMember("FlaggedIpAddressDetail", FlaggedIpAddressDetail)
-
-	IndicatorDetail_NewGeolocationDetail = IndicatorDetail.AddMember("NewGeolocationDetail", NewGeolocationDetail)
-
-	IndicatorDetail_NewAsoDetail = IndicatorDetail.AddMember("NewAsoDetail", NewAsoDetail)
-
-	IndicatorDetail_NewUserAgentDetail = IndicatorDetail.AddMember("NewUserAgentDetail", NewUserAgentDetail)
-
-	IndicatorDetail_RelatedFindingDetail = IndicatorDetail.AddMember("RelatedFindingDetail", RelatedFindingDetail)
-
-	IndicatorDetail_RelatedFindingGroupDetail = IndicatorDetail.AddMember("RelatedFindingGroupDetail", RelatedFindingGroupDetail)
-
-	Indicator_IndicatorType = Indicator.AddMember("IndicatorType", IndicatorType)
-
-	Indicator_IndicatorDetail = Indicator.AddMember("IndicatorDetail", IndicatorDetail)
-
-	_Indicators_member = _Indicators.AddMember("member", Indicator)
-
-	InternalServerException_Message = InternalServerException.AddMember("Message", _ErrorMessage)
-
-	Severity_INFORMATIONAL = Severity.AddMember("INFORMATIONAL", smithyprelude.Unit)
-
-	Severity_LOW = Severity.AddMember("LOW", smithyprelude.Unit)
-
-	Severity_MEDIUM = Severity.AddMember("MEDIUM", smithyprelude.Unit)
-
-	Severity_HIGH = Severity.AddMember("HIGH", smithyprelude.Unit)
-
-	Severity_CRITICAL = Severity.AddMember("CRITICAL", smithyprelude.Unit)
-
-	Status_RUNNING = Status.AddMember("RUNNING", smithyprelude.Unit)
-
-	Status_FAILED = Status.AddMember("FAILED", smithyprelude.Unit)
-
-	Status_SUCCESSFUL = Status.AddMember("SUCCESSFUL", smithyprelude.Unit)
-
-	State_ACTIVE = State.AddMember("ACTIVE", smithyprelude.Unit)
-
-	State_ARCHIVED = State.AddMember("ARCHIVED", smithyprelude.Unit)
-
-	InvestigationDetail_InvestigationId = InvestigationDetail.AddMember("InvestigationId", _InvestigationId)
-
-	InvestigationDetail_Severity = InvestigationDetail.AddMember("Severity", Severity)
-
-	InvestigationDetail_Status = InvestigationDetail.AddMember("Status", Status)
-
-	InvestigationDetail_State = InvestigationDetail.AddMember("State", State)
-
-	InvestigationDetail_CreatedTime = InvestigationDetail.AddMember("CreatedTime", _Timestamp)
-
-	InvestigationDetail_EntityArn = InvestigationDetail.AddMember("EntityArn", _EntityArn)
-
-	InvestigationDetail_EntityType = InvestigationDetail.AddMember("EntityType", EntityType)
-
-	_InvestigationDetails_member = _InvestigationDetails.AddMember("member", InvestigationDetail)
-
-	InvitationType_INVITATION = InvitationType.AddMember("INVITATION", smithyprelude.Unit)
-
-	InvitationType_ORGANIZATION = InvitationType.AddMember("ORGANIZATION", smithyprelude.Unit)
-
-	MemberStatus_INVITED = MemberStatus.AddMember("INVITED", smithyprelude.Unit)
-
-	MemberStatus_VERIFICATION_IN_PROGRESS = MemberStatus.AddMember("VERIFICATION_IN_PROGRESS", smithyprelude.Unit)
-
-	MemberStatus_VERIFICATION_FAILED = MemberStatus.AddMember("VERIFICATION_FAILED", smithyprelude.Unit)
-
-	MemberStatus_ENABLED = MemberStatus.AddMember("ENABLED", smithyprelude.Unit)
-
-	MemberStatus_ACCEPTED_BUT_DISABLED = MemberStatus.AddMember("ACCEPTED_BUT_DISABLED", smithyprelude.Unit)
-
-	MemberDisabledReason_VOLUME_TOO_HIGH = MemberDisabledReason.AddMember("VOLUME_TOO_HIGH", smithyprelude.Unit)
-
-	MemberDisabledReason_VOLUME_UNKNOWN = MemberDisabledReason.AddMember("VOLUME_UNKNOWN", smithyprelude.Unit)
-
-	_VolumeUsageByDatasourcePackage_key = _VolumeUsageByDatasourcePackage.AddMember("key", DatasourcePackage)
-
-	_VolumeUsageByDatasourcePackage_value = _VolumeUsageByDatasourcePackage.AddMember("value", DatasourcePackageUsageInfo)
-
-	MemberDetail_AccountId = MemberDetail.AddMember("AccountId", _AccountId)
-
-	MemberDetail_EmailAddress = MemberDetail.AddMember("EmailAddress", _EmailAddress)
-
-	MemberDetail_GraphArn = MemberDetail.AddMember("GraphArn", _GraphArn)
-
-	MemberDetail_MasterId = MemberDetail.AddMember("MasterId", _AccountId)
-
-	MemberDetail_AdministratorId = MemberDetail.AddMember("AdministratorId", _AccountId)
-
-	MemberDetail_Status = MemberDetail.AddMember("Status", MemberStatus)
-
-	MemberDetail_DisabledReason = MemberDetail.AddMember("DisabledReason", MemberDisabledReason)
-
-	MemberDetail_InvitedTime = MemberDetail.AddMember("InvitedTime", _Timestamp)
-
-	MemberDetail_UpdatedTime = MemberDetail.AddMember("UpdatedTime", _Timestamp)
-
-	MemberDetail_VolumeUsageInBytes = MemberDetail.AddMember("VolumeUsageInBytes", _ByteValue)
-
-	MemberDetail_VolumeUsageUpdatedTime = MemberDetail.AddMember("VolumeUsageUpdatedTime", _Timestamp)
-
-	MemberDetail_PercentOfGraphUtilization = MemberDetail.AddMember("PercentOfGraphUtilization", _Percentage)
-
-	MemberDetail_PercentOfGraphUtilizationUpdatedTime = MemberDetail.AddMember("PercentOfGraphUtilizationUpdatedTime", _Timestamp)
-
-	MemberDetail_InvitationType = MemberDetail.AddMember("InvitationType", InvitationType)
-
-	MemberDetail_VolumeUsageByDatasourcePackage = MemberDetail.AddMember("VolumeUsageByDatasourcePackage", _VolumeUsageByDatasourcePackage)
-
-	MemberDetail_DatasourcePackageIngestStates = MemberDetail.AddMember("DatasourcePackageIngestStates", _DatasourcePackageIngestStates)
-
-	_MemberDetailList_member = _MemberDetailList.AddMember("member", MemberDetail)
-
-	MembershipDatasources_AccountId = MembershipDatasources.AddMember("AccountId", _AccountId)
-
-	MembershipDatasources_GraphArn = MembershipDatasources.AddMember("GraphArn", _GraphArn)
-
-	MembershipDatasources_DatasourcePackageIngestHistory = MembershipDatasources.AddMember("DatasourcePackageIngestHistory", _DatasourcePackageIngestHistory)
-
-	_MembershipDatasourcesList_member = _MembershipDatasourcesList.AddMember("member", MembershipDatasources)
-
-	_ResourceList_member = _ResourceList.AddMember("member", _Resource)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _ErrorMessage)
-
-	ServiceQuotaExceededException_Message = ServiceQuotaExceededException.AddMember("Message", _ErrorMessage)
-
-	ServiceQuotaExceededException_Resources = ServiceQuotaExceededException.AddMember("Resources", _ResourceList)
-
-	SortOrder_ASC = SortOrder.AddMember("ASC", smithyprelude.Unit)
-
-	SortOrder_DESC = SortOrder.AddMember("DESC", smithyprelude.Unit)
-
-	SortCriteria_Field = SortCriteria.AddMember("Field", Field)
-
-	SortCriteria_SortOrder = SortCriteria.AddMember("SortOrder", SortOrder)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagMap_key = _TagMap.AddMember("key", _TagKey)
-
-	_TagMap_value = _TagMap.AddMember("value", _TagValue)
-
-	TooManyRequestsException_Message = TooManyRequestsException.AddMember("Message", _ErrorMessage)
-
-	UnprocessedAccount_AccountId = UnprocessedAccount.AddMember("AccountId", _AccountId)
-
-	UnprocessedAccount_Reason = UnprocessedAccount.AddMember("Reason", _UnprocessedReason)
-
-	_UnprocessedAccountList_member = _UnprocessedAccountList.AddMember("member", UnprocessedAccount)
-
-	UnprocessedGraph_GraphArn = UnprocessedGraph.AddMember("GraphArn", _GraphArn)
-
-	UnprocessedGraph_Reason = UnprocessedGraph.AddMember("Reason", _UnprocessedReason)
-
-	_UnprocessedGraphList_member = _UnprocessedGraphList.AddMember("member", UnprocessedGraph)
-
-	ValidationException_Message = ValidationException.AddMember("Message", _ErrorMessage)
-
-	ValidationException_ErrorCode = ValidationException.AddMember("ErrorCode", ErrorCode)
-
-	ValidationException_ErrorCodeReason = ValidationException.AddMember("ErrorCodeReason", _ErrorCodeReason)
-
-	AcceptInvitationRequest_GraphArn = AcceptInvitationRequest.AddMember("GraphArn", _GraphArn)
-
-	BatchGetGraphMemberDatasourcesRequest_GraphArn = BatchGetGraphMemberDatasourcesRequest.AddMember("GraphArn", _GraphArn)
-
-	BatchGetGraphMemberDatasourcesRequest_AccountIds = BatchGetGraphMemberDatasourcesRequest.AddMember("AccountIds", _AccountIdExtendedList)
-
-	BatchGetGraphMemberDatasourcesResponse_MemberDatasources = BatchGetGraphMemberDatasourcesResponse.AddMember("MemberDatasources", _MembershipDatasourcesList)
-
-	BatchGetGraphMemberDatasourcesResponse_UnprocessedAccounts = BatchGetGraphMemberDatasourcesResponse.AddMember("UnprocessedAccounts", _UnprocessedAccountList)
-
-	BatchGetMembershipDatasourcesRequest_GraphArns = BatchGetMembershipDatasourcesRequest.AddMember("GraphArns", _GraphArnList)
-
-	BatchGetMembershipDatasourcesResponse_MembershipDatasources = BatchGetMembershipDatasourcesResponse.AddMember("MembershipDatasources", _MembershipDatasourcesList)
-
-	BatchGetMembershipDatasourcesResponse_UnprocessedGraphs = BatchGetMembershipDatasourcesResponse.AddMember("UnprocessedGraphs", _UnprocessedGraphList)
-
-	CreateGraphRequest_Tags = CreateGraphRequest.AddMember("Tags", _TagMap)
-
-	CreateGraphResponse_GraphArn = CreateGraphResponse.AddMember("GraphArn", _GraphArn)
-
-	CreateMembersRequest_GraphArn = CreateMembersRequest.AddMember("GraphArn", _GraphArn)
-
-	CreateMembersRequest_Message = CreateMembersRequest.AddMember("Message", _EmailMessage)
-
-	CreateMembersRequest_DisableEmailNotification = CreateMembersRequest.AddMember("DisableEmailNotification", _Boolean)
-
-	CreateMembersRequest_Accounts = CreateMembersRequest.AddMember("Accounts", _AccountList)
-
-	CreateMembersResponse_Members = CreateMembersResponse.AddMember("Members", _MemberDetailList)
-
-	CreateMembersResponse_UnprocessedAccounts = CreateMembersResponse.AddMember("UnprocessedAccounts", _UnprocessedAccountList)
-
-	DeleteGraphRequest_GraphArn = DeleteGraphRequest.AddMember("GraphArn", _GraphArn)
-
-	DeleteMembersRequest_GraphArn = DeleteMembersRequest.AddMember("GraphArn", _GraphArn)
-
-	DeleteMembersRequest_AccountIds = DeleteMembersRequest.AddMember("AccountIds", _AccountIdList)
-
-	DeleteMembersResponse_AccountIds = DeleteMembersResponse.AddMember("AccountIds", _AccountIdList)
-
-	DeleteMembersResponse_UnprocessedAccounts = DeleteMembersResponse.AddMember("UnprocessedAccounts", _UnprocessedAccountList)
-
-	DescribeOrganizationConfigurationRequest_GraphArn = DescribeOrganizationConfigurationRequest.AddMember("GraphArn", _GraphArn)
-
-	DescribeOrganizationConfigurationResponse_AutoEnable = DescribeOrganizationConfigurationResponse.AddMember("AutoEnable", _Boolean)
-
-	DisassociateMembershipRequest_GraphArn = DisassociateMembershipRequest.AddMember("GraphArn", _GraphArn)
-
-	EnableOrganizationAdminAccountRequest_AccountId = EnableOrganizationAdminAccountRequest.AddMember("AccountId", _AccountId)
-
-	GetInvestigationRequest_GraphArn = GetInvestigationRequest.AddMember("GraphArn", _GraphArn)
-
-	GetInvestigationRequest_InvestigationId = GetInvestigationRequest.AddMember("InvestigationId", _InvestigationId)
-
-	GetInvestigationResponse_GraphArn = GetInvestigationResponse.AddMember("GraphArn", _GraphArn)
-
-	GetInvestigationResponse_InvestigationId = GetInvestigationResponse.AddMember("InvestigationId", _InvestigationId)
-
-	GetInvestigationResponse_EntityArn = GetInvestigationResponse.AddMember("EntityArn", _EntityArn)
-
-	GetInvestigationResponse_EntityType = GetInvestigationResponse.AddMember("EntityType", EntityType)
-
-	GetInvestigationResponse_CreatedTime = GetInvestigationResponse.AddMember("CreatedTime", _Timestamp)
-
-	GetInvestigationResponse_ScopeStartTime = GetInvestigationResponse.AddMember("ScopeStartTime", _Timestamp)
-
-	GetInvestigationResponse_ScopeEndTime = GetInvestigationResponse.AddMember("ScopeEndTime", _Timestamp)
-
-	GetInvestigationResponse_Status = GetInvestigationResponse.AddMember("Status", Status)
-
-	GetInvestigationResponse_Severity = GetInvestigationResponse.AddMember("Severity", Severity)
-
-	GetInvestigationResponse_State = GetInvestigationResponse.AddMember("State", State)
-
-	GetMembersRequest_GraphArn = GetMembersRequest.AddMember("GraphArn", _GraphArn)
-
-	GetMembersRequest_AccountIds = GetMembersRequest.AddMember("AccountIds", _AccountIdList)
-
-	GetMembersResponse_MemberDetails = GetMembersResponse.AddMember("MemberDetails", _MemberDetailList)
-
-	GetMembersResponse_UnprocessedAccounts = GetMembersResponse.AddMember("UnprocessedAccounts", _UnprocessedAccountList)
-
-	ListDatasourcePackagesRequest_GraphArn = ListDatasourcePackagesRequest.AddMember("GraphArn", _GraphArn)
-
-	ListDatasourcePackagesRequest_NextToken = ListDatasourcePackagesRequest.AddMember("NextToken", _PaginationToken)
-
-	ListDatasourcePackagesRequest_MaxResults = ListDatasourcePackagesRequest.AddMember("MaxResults", _MemberResultsLimit)
-
-	ListDatasourcePackagesResponse_DatasourcePackages = ListDatasourcePackagesResponse.AddMember("DatasourcePackages", _DatasourcePackageIngestDetails)
-
-	ListDatasourcePackagesResponse_NextToken = ListDatasourcePackagesResponse.AddMember("NextToken", _PaginationToken)
-
-	ListGraphsRequest_NextToken = ListGraphsRequest.AddMember("NextToken", _PaginationToken)
-
-	ListGraphsRequest_MaxResults = ListGraphsRequest.AddMember("MaxResults", _MemberResultsLimit)
-
-	ListGraphsResponse_GraphList = ListGraphsResponse.AddMember("GraphList", _GraphList)
-
-	ListGraphsResponse_NextToken = ListGraphsResponse.AddMember("NextToken", _PaginationToken)
-
-	ListIndicatorsRequest_GraphArn = ListIndicatorsRequest.AddMember("GraphArn", _GraphArn)
-
-	ListIndicatorsRequest_InvestigationId = ListIndicatorsRequest.AddMember("InvestigationId", _InvestigationId)
-
-	ListIndicatorsRequest_IndicatorType = ListIndicatorsRequest.AddMember("IndicatorType", IndicatorType)
-
-	ListIndicatorsRequest_NextToken = ListIndicatorsRequest.AddMember("NextToken", _AiPaginationToken)
-
-	ListIndicatorsRequest_MaxResults = ListIndicatorsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListIndicatorsResponse_GraphArn = ListIndicatorsResponse.AddMember("GraphArn", _GraphArn)
-
-	ListIndicatorsResponse_InvestigationId = ListIndicatorsResponse.AddMember("InvestigationId", _InvestigationId)
-
-	ListIndicatorsResponse_NextToken = ListIndicatorsResponse.AddMember("NextToken", _AiPaginationToken)
-
-	ListIndicatorsResponse_Indicators = ListIndicatorsResponse.AddMember("Indicators", _Indicators)
-
-	ListInvestigationsRequest_GraphArn = ListInvestigationsRequest.AddMember("GraphArn", _GraphArn)
-
-	ListInvestigationsRequest_NextToken = ListInvestigationsRequest.AddMember("NextToken", _AiPaginationToken)
-
-	ListInvestigationsRequest_MaxResults = ListInvestigationsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListInvestigationsRequest_FilterCriteria = ListInvestigationsRequest.AddMember("FilterCriteria", FilterCriteria)
-
-	ListInvestigationsRequest_SortCriteria = ListInvestigationsRequest.AddMember("SortCriteria", SortCriteria)
-
-	ListInvestigationsResponse_InvestigationDetails = ListInvestigationsResponse.AddMember("InvestigationDetails", _InvestigationDetails)
-
-	ListInvestigationsResponse_NextToken = ListInvestigationsResponse.AddMember("NextToken", _AiPaginationToken)
-
-	ListInvitationsRequest_NextToken = ListInvitationsRequest.AddMember("NextToken", _PaginationToken)
-
-	ListInvitationsRequest_MaxResults = ListInvitationsRequest.AddMember("MaxResults", _MemberResultsLimit)
-
-	ListInvitationsResponse_Invitations = ListInvitationsResponse.AddMember("Invitations", _MemberDetailList)
-
-	ListInvitationsResponse_NextToken = ListInvitationsResponse.AddMember("NextToken", _PaginationToken)
-
-	ListMembersRequest_GraphArn = ListMembersRequest.AddMember("GraphArn", _GraphArn)
-
-	ListMembersRequest_NextToken = ListMembersRequest.AddMember("NextToken", _PaginationToken)
-
-	ListMembersRequest_MaxResults = ListMembersRequest.AddMember("MaxResults", _MemberResultsLimit)
-
-	ListMembersResponse_MemberDetails = ListMembersResponse.AddMember("MemberDetails", _MemberDetailList)
-
-	ListMembersResponse_NextToken = ListMembersResponse.AddMember("NextToken", _PaginationToken)
-
-	ListOrganizationAdminAccountsRequest_NextToken = ListOrganizationAdminAccountsRequest.AddMember("NextToken", _PaginationToken)
-
-	ListOrganizationAdminAccountsRequest_MaxResults = ListOrganizationAdminAccountsRequest.AddMember("MaxResults", _MemberResultsLimit)
-
-	ListOrganizationAdminAccountsResponse_Administrators = ListOrganizationAdminAccountsResponse.AddMember("Administrators", _AdministratorList)
-
-	ListOrganizationAdminAccountsResponse_NextToken = ListOrganizationAdminAccountsResponse.AddMember("NextToken", _PaginationToken)
-
-	ListTagsForResourceRequest_ResourceArn = ListTagsForResourceRequest.AddMember("ResourceArn", _GraphArn, &smithytraits.HTTPLabel{})
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _TagMap)
-
-	RejectInvitationRequest_GraphArn = RejectInvitationRequest.AddMember("GraphArn", _GraphArn)
-
-	StartInvestigationRequest_GraphArn = StartInvestigationRequest.AddMember("GraphArn", _GraphArn)
-
-	StartInvestigationRequest_EntityArn = StartInvestigationRequest.AddMember("EntityArn", _EntityArn)
-
-	StartInvestigationRequest_ScopeStartTime = StartInvestigationRequest.AddMember("ScopeStartTime", _Timestamp)
-
-	StartInvestigationRequest_ScopeEndTime = StartInvestigationRequest.AddMember("ScopeEndTime", _Timestamp)
-
-	StartInvestigationResponse_InvestigationId = StartInvestigationResponse.AddMember("InvestigationId", _InvestigationId)
-
-	StartMonitoringMemberRequest_GraphArn = StartMonitoringMemberRequest.AddMember("GraphArn", _GraphArn)
-
-	StartMonitoringMemberRequest_AccountId = StartMonitoringMemberRequest.AddMember("AccountId", _AccountId)
-
-	TagResourceRequest_ResourceArn = TagResourceRequest.AddMember("ResourceArn", _GraphArn, &smithytraits.HTTPLabel{})
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _TagMap)
-
-	UntagResourceRequest_ResourceArn = UntagResourceRequest.AddMember("ResourceArn", _GraphArn, &smithytraits.HTTPLabel{})
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyList, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdateDatasourcePackagesRequest_GraphArn = UpdateDatasourcePackagesRequest.AddMember("GraphArn", _GraphArn)
-
-	UpdateDatasourcePackagesRequest_DatasourcePackages = UpdateDatasourcePackagesRequest.AddMember("DatasourcePackages", _DatasourcePackageList)
-
-	UpdateInvestigationStateRequest_GraphArn = UpdateInvestigationStateRequest.AddMember("GraphArn", _GraphArn)
-
-	UpdateInvestigationStateRequest_InvestigationId = UpdateInvestigationStateRequest.AddMember("InvestigationId", _InvestigationId)
-
-	UpdateInvestigationStateRequest_State = UpdateInvestigationStateRequest.AddMember("State", State)
-
-	UpdateOrganizationConfigurationRequest_GraphArn = UpdateOrganizationConfigurationRequest.AddMember("GraphArn", _GraphArn)
-
-	UpdateOrganizationConfigurationRequest_AutoEnable = UpdateOrganizationConfigurationRequest.AddMember("AutoEnable", _Boolean)
-
+const ns = "com.amazonaws.detective"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eQkgM,
+	eASgO,
+	etAzf,
+	eHobP,
+	e3A3a,
+	ei9zV,
+	edTQ5,
+	eQC4w,
+	e33Fu,
+	exc4m,
+	exd6C,
+	e4wpx,
+	e9Rzw,
+	ewFqY,
+	epM8k,
+	elDjO,
+	eZEvo,
+	eJQzi,
+	e9les,
+	ey3qi,
+	eM9Sf,
+	eVjNq,
+	evqLO,
+	eBbMN,
+	eTF9d,
+	edZFM,
+	eIneW,
+	efzVc,
+	ev82t,
+	evUFI,
+	erhKV, exSnA, eKCdm, eYCeb, eMHij, eZgA6,
+	eQoNu, ef6nY, euCuW,
+	eB6R6,
+	eI4as, eT1rG,
+	ee5n1, e9Uku,
+	e7V3s, ecZuf,
+	eRWXM, eWjoz, ee7hW, eDPlS,
+	eGgLa, eX2oO,
+	eNbQP,
+	eI0zf,
+	eb9iA,
+	eO3fZ,
+	eBJ9y,
+	eQ92R,
+	e7aFI,
+	erXRE, eNc7w,
+	e17ON, eG5RF, eTFu4, eTDRm,
+	e7Ycr, ef3xJ, ekJE6,
+	ePMfN, e2ruy, ecz4D,
+	e1DA1, e3FEH, e14X4,
+	eKoZb, evqLV, eCn9E, eYy1g,
+	eMgiO, e2fdl, eTJsK,
+	eGJ4z, eoRjS,
+	ewJ0Q, eRFH7, ergon,
+	eaLaM, e2HA3, eaR3s,
+	ejfig,
+	ek8UI,
+	eA21X,
+	eKOhj, eTR1E, ePUVc,
+	eqfQd, e6bHj, eahYN, e3g77,
+	erUGC,
+	euPT3,
+	eJTOD, eXylt, e2h5M, exNlC,
+	eAieC, eTdDG, e95xe, e7uUv, e6Ez1, e89ja,
+	euJus, e88tT, eoCNU,
+	e9jVg, e24nc, eEHzT,
+	e0AHa,
+	ejdW8, eomFi,
+	exZoZ, eG65g,
+	eWPp1,
+	etlYD,
+	ebfAx, eTe6a, ehwQf, eIoYq, ezsPo, ehZBq,
+	ejjf4, elyDW, e8ABD,
+	en1hp, eKYCy, eiTGe, eahvb, eqiL3, eU4ss, eqAZ0, eff5L, esVmS,
+	e1vDy, epMHh,
+	e4SXY, e95NT, eQXCi, ep6h1, eLuVr, eN6bl, ePwun, e5fvD, eVnMo,
+	ew1MU, evx6u,
+	eKUK1, eCIOC, ekhnF, e1DTY, efwsT, ezcyH, e4kQs, eiZDC,
+	eBraV, erZdN,
+	eKyec,
+	eJyRP, eAwFn, elWC8,
+	eo9yo,
+	ewYli,
+	e3762, eRKVI, ePyUV,
+	eL9j0,
+	eXYwW,
+	e8FxI, eOfmn, ewy61, eTBwz, eR4tC, elyV0, eivol, eaOaV, emZ6L, erlTs, ehq0B, eJBBq, eGEyh, ezS3C, emsNJ, elwTI, ejiQk,
+	e8Mgy, epizk,
+	eoHf4, eg9He, eKgy9,
+	eJE3X,
+	enfAl, eApS3, eZSPh, eLxbT,
+	e2GhN, erqId,
+	ehjSS, euY6s, eJA70, eEcOL, e6Fil, e6sY2,
+	e0rXt, eBYEk, e2GMY,
+	eWpwo, e3A2M, eTGAL, eETJK,
+	e2Hiy, eSBsy, e6gt7,
+	eMfLZ,
+	ePEzu,
+	epBF1,
+	ebVip, eUqtR,
+	e2Lj0, e9nq2, evcex, e8mzT,
+	eU762, e5rcL,
+	eyLCJ,
+	enbaC, eDzJt,
+	evunP, eYgrR,
+	e0a0b, eCqnO, eEAoD,
+	e9OxQ, ex0EJ, ew7BW, eFUsB, erLK3, e9wpI,
+	epJbs, eOr1I, eFNyY,
+	eUAS0, eP1y3, eaJgr,
+	einni, euUG7, e1gsE,
+	ec8Ol, eS8tK, efTdt, eMvTP,
+	eLaJv, eHI4T,
+	eXUik,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eLTLU,
+	enIVj,
+	eRTVo, e5lSY,
+	erBxz, euCcj,
+	ekjHD, epLMT, ecrma, e9nOm, ezrGt, eUHX1, eatiE, eUHz9,
+	exmMB,
+	eq6Rs, enJMz, ethS6,
+	e41rl, ehzOJ,
+	e9XTG, evU3u, eJJl2,
+	ehk3l, eRg4W,
+	ea0g2,
+	eCHIb,
+	eOfYK, ed9Ix, ey5Ki, esjgk,
+	e6R8s,
+	ehn8i, ejPVl, eCQpQ,
+	eYGlq, eXDaD,
+	ef4Wg, eaeUu, eq4hL,
+	eGwz4, eucBq, eod1L,
+	eaIOD, e8BsK,
+	eC9Uq, exUfL, e52JU,
+	eDLsw, eo5Ik,
+	eRzdN, ezSHW,
+	eh3fx, efqTv, ey8vx, ePrC8, ewfvA,
+	eZV8M, eAnND, eaZIP,
+	eSL6b, e5V7V,
+	e4Nd1, eiGQn, eTY8y,
+	eFXz8, esTKE, eFVcw,
+	eCnoW, ekj7m,
+	eJbCq, eMXtq,
+	eMLtS, eBp4u,
+	eTNTm, ezJrP,
+	eowqo, eWQSP, e4eJq,
+	eVLTo, eBfRa, eZbK3, eRbeb, eRX98, e5bfr, ebpiR, ey3Ft, e2kqb, eWpIx, eTr8u,
+	em9Xf, eSnfz, eWiXP,
+	eYA0M, eCdSm, erui7,
+	eGsPo, erZRI, e1ez3, euDJU,
+	eTvnD, esxqW, eGAFl,
+	e4TcM, eQolr, eGjhR,
+	ekpGs, eW3Kx, eUSru,
+	e3le8, e38Zp, e2HAt, e0d8s, e9vvi, eyOTs,
+	e1OTL, eRyJt, eDCPz, e344I, e5hsg,
+	ekyLd, eTiPf, eHvmB, ek6Bc, e3J5Q, eEynQ,
+	eu1Km, eSTNb, eDjRT,
+	eqtiX, em8Cj, eqSRk,
+	espi1, e3mSL, eiBTF,
+	eOq50, eUvCU, eN4JE, eLulq,
+	ewTYP, e8hgi, eRf18,
+	elleY, eRMzZ, ehzrf,
+	ezFvf, ee72d, eriQG,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	e7xqF, eBDRg,
+	eMwpA, ebrVJ, euIKO, eV2PP, eTbfv,
+	ep16h, eARjD,
+	enWgW, exUQY, eCBO8,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	eLfKa, eYqYX, eQGnB,
+	eYM2h, ec5GC, eGgqy, ezleC,
+	egHle, ere98, eCgr6 smithy.SchemaExtensions
+
+var iQkgM = n("AcceptInvitation")
+var iASgO = n("BatchGetGraphMemberDatasources")
+var itAzf = n("BatchGetMembershipDatasources")
+var iHobP = n("CreateGraph")
+var i3A3a = n("CreateMembers")
+var ii9zV = n("DeleteGraph")
+var idTQ5 = n("DeleteMembers")
+var iQC4w = n("DescribeOrganizationConfiguration")
+var i33Fu = n("DisableOrganizationAdminAccount")
+var ixc4m = n("DisassociateMembership")
+var ixd6C = n("EnableOrganizationAdminAccount")
+var i4wpx = n("GetInvestigation")
+var i9Rzw = n("GetMembers")
+var iwFqY = n("ListDatasourcePackages")
+var ipM8k = n("ListGraphs")
+var ilDjO = n("ListIndicators")
+var iZEvo = n("ListInvestigations")
+var iJQzi = n("ListInvitations")
+var i9les = n("ListMembers")
+var iy3qi = n("ListOrganizationAdminAccounts")
+var iM9Sf = n("ListTagsForResource")
+var iVjNq = n("RejectInvitation")
+var ivqLO = n("StartInvestigation")
+var iBbMN = n("StartMonitoringMember")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iIneW = n("UpdateDatasourcePackages")
+var ifzVc = n("UpdateInvestigationState")
+var iv82t = n("UpdateOrganizationConfiguration")
+var ivUFI = n("AmazonDetective")
+var irhKV = n("AccessDeniedException")
+var iQoNu = n("Account")
+var iB6R6 = n("AccountId")
+var iI4as = n("AccountIdExtendedList")
+var ie5n1 = n("AccountIdList")
+var i7V3s = n("AccountList")
+var iRWXM = n("Administrator")
+var iGgLa = n("AdministratorList")
+var iNbQP = n("AiPaginationToken")
+var iI0zf = n("APIFailureCount")
+var ib9iA = n("APIName")
+var iO3fZ = n("APISuccessCount")
+var iBJ9y = n("Aso")
+var iQ92R = n("Boolean")
+var i7aFI = n("ByteValue")
+var irXRE = n("ConflictException")
+var i17ON = n("DatasourcePackage")
+var i7Ycr = n("DatasourcePackageIngestDetail")
+var iPMfN = n("DatasourcePackageIngestDetails")
+var i1DA1 = n("DatasourcePackageIngestHistory")
+var iKoZb = n("DatasourcePackageIngestState")
+var iMgiO = n("DatasourcePackageIngestStates")
+var iGJ4z = n("DatasourcePackageList")
+var iwJ0Q = n("DatasourcePackageUsageInfo")
+var iaLaM = n("DateFilter")
+var ijfig = n("EmailAddress")
+var ik8UI = n("EmailMessage")
+var iA21X = n("EntityArn")
+var iKOhj = n("EntityType")
+var iqfQd = n("ErrorCode")
+var irUGC = n("ErrorCodeReason")
+var iuPT3 = n("ErrorMessage")
+var iJTOD = n("Field")
+var iAieC = n("FilterCriteria")
+var iuJus = n("FlaggedIpAddressDetail")
+var i9jVg = n("Graph")
+var i0AHa = n("GraphArn")
+var ijdW8 = n("GraphArnList")
+var ixZoZ = n("GraphList")
+var iWPp1 = n("HourlyTimeDelta")
+var itlYD = n("Id")
+var ibfAx = n("ImpossibleTravelDetail")
+var ijjf4 = n("Indicator")
+var in1hp = n("IndicatorDetail")
+var i1vDy = n("Indicators")
+var i4SXY = n("IndicatorType")
+var iw1MU = n("InternalServerException")
+var iKUK1 = n("InvestigationDetail")
+var iBraV = n("InvestigationDetails")
+var iKyec = n("InvestigationId")
+var iJyRP = n("InvitationType")
+var io9yo = n("IpAddress")
+var iwYli = n("IsNewForEntireAccount")
+var i3762 = n("LastIngestStateChangeDates")
+var iL9j0 = n("Location")
+var iXYwW = n("MaxResults")
+var i8FxI = n("MemberDetail")
+var i8Mgy = n("MemberDetailList")
+var ioHf4 = n("MemberDisabledReason")
+var iJE3X = n("MemberResultsLimit")
+var infAl = n("MembershipDatasources")
+var i2GhN = n("MembershipDatasourcesList")
+var ihjSS = n("MemberStatus")
+var i0rXt = n("NewAsoDetail")
+var iWpwo = n("NewGeolocationDetail")
+var i2Hiy = n("NewUserAgentDetail")
+var iMfLZ = n("PaginationToken")
+var iPEzu = n("Percentage")
+var ipBF1 = n("Procedure")
+var ibVip = n("Reason")
+var i2Lj0 = n("RelatedFindingDetail")
+var iU762 = n("RelatedFindingGroupDetail")
+var iyLCJ = n("Resource")
+var inbaC = n("ResourceList")
+var ivunP = n("ResourceNotFoundException")
+var i0a0b = n("ServiceQuotaExceededException")
+var i9OxQ = n("Severity")
+var ipJbs = n("SortCriteria")
+var iUAS0 = n("SortOrder")
+var iinni = n("State")
+var ic8Ol = n("Status")
+var iLaJv = n("StringFilter")
+var iXUik = n("Tactic")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iLTLU = n("Technique")
+var inIVj = n("Timestamp")
+var iRTVo = n("TimestampForCollection")
+var irBxz = n("TooManyRequestsException")
+var ikjHD = n("TTPsObservedDetail")
+var ixmMB = n("Type")
+var iq6Rs = n("UnprocessedAccount")
+var i41rl = n("UnprocessedAccountList")
+var i9XTG = n("UnprocessedGraph")
+var ihk3l = n("UnprocessedGraphList")
+var ia0g2 = n("UnprocessedReason")
+var iCHIb = n("UserAgent")
+var iOfYK = n("ValidationException")
+var i6R8s = n("Value")
+var ihn8i = n("VolumeUsageByDatasourcePackage")
+var iYGlq = n("AcceptInvitationRequest")
+var if4Wg = n("BatchGetGraphMemberDatasourcesRequest")
+var iGwz4 = n("BatchGetGraphMemberDatasourcesResponse")
+var iaIOD = n("BatchGetMembershipDatasourcesRequest")
+var iC9Uq = n("BatchGetMembershipDatasourcesResponse")
+var iDLsw = n("CreateGraphRequest")
+var iRzdN = n("CreateGraphResponse")
+var ih3fx = n("CreateMembersRequest")
+var iZV8M = n("CreateMembersResponse")
+var iSL6b = n("DeleteGraphRequest")
+var i4Nd1 = n("DeleteMembersRequest")
+var iFXz8 = n("DeleteMembersResponse")
+var iCnoW = n("DescribeOrganizationConfigurationRequest")
+var iJbCq = n("DescribeOrganizationConfigurationResponse")
+var iMLtS = n("DisassociateMembershipRequest")
+var iTNTm = n("EnableOrganizationAdminAccountRequest")
+var iowqo = n("GetInvestigationRequest")
+var iVLTo = n("GetInvestigationResponse")
+var im9Xf = n("GetMembersRequest")
+var iYA0M = n("GetMembersResponse")
+var iGsPo = n("ListDatasourcePackagesRequest")
+var iTvnD = n("ListDatasourcePackagesResponse")
+var i4TcM = n("ListGraphsRequest")
+var ikpGs = n("ListGraphsResponse")
+var i3le8 = n("ListIndicatorsRequest")
+var i1OTL = n("ListIndicatorsResponse")
+var ikyLd = n("ListInvestigationsRequest")
+var iu1Km = n("ListInvestigationsResponse")
+var iqtiX = n("ListInvitationsRequest")
+var ispi1 = n("ListInvitationsResponse")
+var iOq50 = n("ListMembersRequest")
+var iwTYP = n("ListMembersResponse")
+var illeY = n("ListOrganizationAdminAccountsRequest")
+var izFvf = n("ListOrganizationAdminAccountsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var i7xqF = n("RejectInvitationRequest")
+var iMwpA = n("StartInvestigationRequest")
+var ip16h = n("StartInvestigationResponse")
+var inWgW = n("StartMonitoringMemberRequest")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iLfKa = n("UpdateDatasourcePackagesRequest")
+var iYM2h = n("UpdateInvestigationStateRequest")
+var igHle = n("UpdateOrganizationConfigurationRequest")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/invitation",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/graph/datasources/get",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/membership/datasources/get",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/graph",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/graph/members",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/graph/removal",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/graph/members/removal",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/orgs/describeOrganizationConfiguration",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/orgs/disableAdminAccount",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/membership/removal",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/orgs/enableAdminAccount",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/investigations/getInvestigation",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/graph/members/get",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/graph/datasources/list",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/graphs/list",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/investigations/listIndicators",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/investigations/listInvestigations",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/invitations/list",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/graph/members/list",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/orgs/adminAccountslist",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/invitation/removal",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/investigations/startInvestigation",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/graph/member/monitoringstate",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{ResourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{ResourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/graph/datasources/update",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/investigations/updateInvestigationState",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/orgs/updateOrganizationConfiguration",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var mrhKV = l(&sxSnA, &sKCdm, &sYCeb, &sMHij, &sZgA6)
+var mQoNu = l(&sf6nY, &suCuW)
+var mI4as = l(&sT1rG)
+var me5n1 = l(&s9Uku)
+var m7V3s = l(&scZuf)
+var mRWXM = l(&sWjoz, &se7hW, &sDPlS)
+var mGgLa = l(&sX2oO)
+var mrXRE = l(&sNc7w)
+var m17ON = l(&sG5RF, &sTFu4, &sTDRm)
+var m7Ycr = l(&sf3xJ, &skJE6)
+var mPMfN = l(&s2ruy, &scz4D)
+var m1DA1 = l(&s3FEH, &s14X4)
+var mKoZb = l(&svqLV, &sCn9E, &sYy1g)
+var mMgiO = l(&s2fdl, &sTJsK)
+var mGJ4z = l(&soRjS)
+var mwJ0Q = l(&sRFH7, &srgon)
+var maLaM = l(&s2HA3, &saR3s)
+var mKOhj = l(&sTR1E, &sPUVc)
+var mqfQd = l(&s6bHj, &sahYN, &s3g77)
+var mJTOD = l(&sXylt, &s2h5M, &sxNlC)
+var mAieC = l(&sTdDG, &s95xe, &s7uUv, &s6Ez1, &s89ja)
+var muJus = l(&s88tT, &soCNU)
+var m9jVg = l(&s24nc, &sEHzT)
+var mjdW8 = l(&somFi)
+var mxZoZ = l(&sG65g)
+var mbfAx = l(&sTe6a, &shwQf, &sIoYq, &szsPo, &shZBq)
+var mjjf4 = l(&slyDW, &s8ABD)
+var mn1hp = l(&sKYCy, &siTGe, &sahvb, &sqiL3, &sU4ss, &sqAZ0, &sff5L, &ssVmS)
+var m1vDy = l(&spMHh)
+var m4SXY = l(&s95NT, &sQXCi, &sp6h1, &sLuVr, &sN6bl, &sPwun, &s5fvD, &sVnMo)
+var mw1MU = l(&svx6u)
+var mKUK1 = l(&sCIOC, &skhnF, &s1DTY, &sfwsT, &szcyH, &s4kQs, &siZDC)
+var mBraV = l(&srZdN)
+var mJyRP = l(&sAwFn, &slWC8)
+var m3762 = l(&sRKVI, &sPyUV)
+var m8FxI = lh(&h8FxI, &sOfmn, &swy61, &sTBwz, &sR4tC, &slyV0, &sivol, &saOaV, &smZ6L, &srlTs, &shq0B, &sJBBq, &sGEyh, &szS3C, &smsNJ, &slwTI, &sjiQk)
+var m8Mgy = l(&spizk)
+var moHf4 = l(&sg9He, &sKgy9)
+var mnfAl = l(&sApS3, &sZSPh, &sLxbT)
+var m2GhN = l(&srqId)
+var mhjSS = l(&suY6s, &sJA70, &sEcOL, &s6Fil, &s6sY2)
+var m0rXt = l(&sBYEk, &s2GMY)
+var mWpwo = l(&s3A2M, &sTGAL, &sETJK)
+var m2Hiy = l(&sSBsy, &s6gt7)
+var mbVip = l(&sUqtR)
+var m2Lj0 = l(&s9nq2, &svcex, &s8mzT)
+var mU762 = l(&s5rcL)
+var mnbaC = l(&sDzJt)
+var mvunP = l(&sYgrR)
+var m0a0b = l(&sCqnO, &sEAoD)
+var m9OxQ = l(&sx0EJ, &sw7BW, &sFUsB, &srLK3, &s9wpI)
+var mpJbs = l(&sOr1I, &sFNyY)
+var mUAS0 = l(&sP1y3, &saJgr)
+var minni = l(&suUG7, &s1gsE)
+var mc8Ol = l(&sS8tK, &sfTdt, &sMvTP)
+var mLaJv = l(&sHI4T)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mRTVo = l(&s5lSY)
+var mrBxz = l(&suCcj)
+var mkjHD = l(&spLMT, &scrma, &s9nOm, &szrGt, &sUHX1, &satiE, &sUHz9)
+var mq6Rs = l(&snJMz, &sthS6)
+var m41rl = l(&shzOJ)
+var m9XTG = l(&svU3u, &sJJl2)
+var mhk3l = l(&sRg4W)
+var mOfYK = l(&sd9Ix, &sy5Ki, &ssjgk)
+var mhn8i = l(&sjPVl, &sCQpQ)
+var mYGlq = l(&sXDaD)
+var mf4Wg = l(&saeUu, &sq4hL)
+var mGwz4 = l(&sucBq, &sod1L)
+var maIOD = l(&s8BsK)
+var mC9Uq = l(&sxUfL, &s52JU)
+var mDLsw = l(&so5Ik)
+var mRzdN = l(&szSHW)
+var mh3fx = l(&sfqTv, &sy8vx, &sPrC8, &swfvA)
+var mZV8M = l(&sAnND, &saZIP)
+var mSL6b = l(&s5V7V)
+var m4Nd1 = l(&siGQn, &sTY8y)
+var mFXz8 = l(&ssTKE, &sFVcw)
+var mCnoW = l(&skj7m)
+var mJbCq = l(&sMXtq)
+var mMLtS = l(&sBp4u)
+var mTNTm = l(&szJrP)
+var mowqo = l(&sWQSP, &s4eJq)
+var mVLTo = lh(&hVLTo, &sBfRa, &sZbK3, &sRbeb, &sRX98, &s5bfr, &sbpiR, &sy3Ft, &s2kqb, &sWpIx, &sTr8u)
+var mm9Xf = l(&sSnfz, &sWiXP)
+var mYA0M = l(&sCdSm, &srui7)
+var mGsPo = l(&srZRI, &s1ez3, &suDJU)
+var mTvnD = l(&ssxqW, &sGAFl)
+var m4TcM = l(&sQolr, &sGjhR)
+var mkpGs = l(&sW3Kx, &sUSru)
+var m3le8 = l(&s38Zp, &s2HAt, &s0d8s, &s9vvi, &syOTs)
+var m1OTL = l(&sRyJt, &sDCPz, &s344I, &s5hsg)
+var mkyLd = l(&sTiPf, &sHvmB, &sk6Bc, &s3J5Q, &sEynQ)
+var mu1Km = l(&sSTNb, &sDjRT)
+var mqtiX = l(&sm8Cj, &sqSRk)
+var mspi1 = l(&s3mSL, &siBTF)
+var mOq50 = l(&sUvCU, &sN4JE, &sLulq)
+var mwTYP = l(&s8hgi, &sRf18)
+var mlleY = l(&sRMzZ, &shzrf)
+var mzFvf = l(&se72d, &sriQG)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var m7xqF = l(&sBDRg)
+var mMwpA = l(&sbrVJ, &suIKO, &sV2PP, &sTbfv)
+var mp16h = l(&sARjD)
+var mnWgW = l(&sxUQY, &sCBO8)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mLfKa = l(&sYqYX, &sQGnB)
+var mYM2h = l(&sc5GC, &sGgqy, &szleC)
+var mgHle = l(&sre98, &sCgr6)
+
+var h8FxI = smithy.MemberHash{Seed: 167, Slots: []uint16{
+	14, 0, 0, 0, 2, 8, 11, 0, 12, 0, 0, 3, 0, 0, 13, 0, 1, 0, 0, 5, 16, 0, 6, 7,
+	0, 15, 4, 10, 0, 9, 0, 0,
+}}
+var hVLTo = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 6, 2, 0, 0, 0, 1, 0, 0, 0, 0, 0, 7, 0, 5, 0, 0, 0, 10, 0, 0, 3, 0,
+	8, 0, 0, 9, 0, 0, 0, 4,
+}}
+
+var sQkgM = s(&iQkgM, nil, &t1, kO, &eQkgM)
+var sASgO = s(&iASgO, nil, &t2, kO, &eASgO)
+var stAzf = s(&itAzf, nil, &t3, kO, &etAzf)
+var sHobP = s(&iHobP, nil, &t4, kO, &eHobP)
+var s3A3a = s(&i3A3a, nil, &t5, kO, &e3A3a)
+var si9zV = s(&ii9zV, nil, &t6, kO, &ei9zV)
+var sdTQ5 = s(&idTQ5, nil, &t7, kO, &edTQ5)
+var sQC4w = s(&iQC4w, nil, &t8, kO, &eQC4w)
+var s33Fu = s(&i33Fu, nil, &t9, kO, &e33Fu)
+var sxc4m = s(&ixc4m, nil, &t10, kO, &exc4m)
+var sxd6C = s(&ixd6C, nil, &t11, kO, &exd6C)
+var s4wpx = s(&i4wpx, nil, &t12, kO, &e4wpx)
+var s9Rzw = s(&i9Rzw, nil, &t13, kO, &e9Rzw)
+var swFqY = s(&iwFqY, nil, &t14, kO, &ewFqY)
+var spM8k = s(&ipM8k, nil, &t15, kO, &epM8k)
+var slDjO = s(&ilDjO, nil, &t16, kO, &elDjO)
+var sZEvo = s(&iZEvo, nil, &t17, kO, &eZEvo)
+var sJQzi = s(&iJQzi, nil, &t18, kO, &eJQzi)
+var s9les = s(&i9les, nil, &t19, kO, &e9les)
+var sy3qi = s(&iy3qi, nil, &t20, kO, &ey3qi)
+var sM9Sf = s(&iM9Sf, nil, &t21, kO, &eM9Sf)
+var sVjNq = s(&iVjNq, nil, &t22, kO, &eVjNq)
+var svqLO = s(&ivqLO, nil, &t23, kO, &evqLO)
+var sBbMN = s(&iBbMN, nil, &t24, kO, &eBbMN)
+var sTF9d = s(&iTF9d, nil, &t25, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t26, kO, &edZFM)
+var sIneW = s(&iIneW, nil, &t27, kO, &eIneW)
+var sfzVc = s(&ifzVc, nil, &t28, kO, &efzVc)
+var sv82t = s(&iv82t, nil, &t29, kO, &ev82t)
+var svUFI = s(&ivUFI, nil, nil, kV, &evUFI)
+var srhKV = s(&irhKV, &mrhKV, &t30, kT, &erhKV)
+var sxSnA = f("Message", &iuPT3, nil, nil, ks, &exSnA)
+var sKCdm = f("ErrorCode", &iqfQd, &mqfQd, nil, ke, &eKCdm)
+var sYCeb = f("ErrorCodeReason", &irUGC, nil, nil, ks, &eYCeb)
+var sMHij = f("SubErrorCode", &iqfQd, &mqfQd, nil, ke, &eMHij)
+var sZgA6 = f("SubErrorCodeReason", &irUGC, nil, nil, ks, &eZgA6)
+var sQoNu = s(&iQoNu, &mQoNu, nil, kT, &eQoNu)
+var sf6nY = f("AccountId", &iB6R6, nil, nil, ks, &ef6nY)
+var suCuW = f("EmailAddress", &ijfig, nil, &t31, ks, &euCuW)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var sI4as = s(&iI4as, &mI4as, nil, kL, &eI4as)
+var sT1rG = f("member", &iB6R6, nil, nil, ks, &eT1rG)
+var se5n1 = s(&ie5n1, &me5n1, nil, kL, &ee5n1)
+var s9Uku = f("member", &iB6R6, nil, nil, ks, &e9Uku)
+var s7V3s = s(&i7V3s, &m7V3s, nil, kL, &e7V3s)
+var scZuf = f("member", &iQoNu, &mQoNu, nil, kT, &ecZuf)
+var sRWXM = s(&iRWXM, &mRWXM, nil, kT, &eRWXM)
+var sWjoz = f("AccountId", &iB6R6, nil, nil, ks, &eWjoz)
+var se7hW = f("GraphArn", &i0AHa, nil, nil, ks, &ee7hW)
+var sDPlS = f("DelegationTime", &inIVj, nil, &t32, kt, &eDPlS)
+var sGgLa = s(&iGgLa, &mGgLa, nil, kL, &eGgLa)
+var sX2oO = f("member", &iRWXM, &mRWXM, nil, kT, &eX2oO)
+var sNbQP = s(&iNbQP, nil, nil, ks, &eNbQP)
+var sI0zf = s(&iI0zf, nil, nil, kl, &eI0zf)
+var sb9iA = s(&ib9iA, nil, nil, ks, &eb9iA)
+var sO3fZ = s(&iO3fZ, nil, nil, kl, &eO3fZ)
+var sBJ9y = s(&iBJ9y, nil, nil, ks, &eBJ9y)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var s7aFI = s(&i7aFI, nil, nil, kl, &e7aFI)
+var srXRE = s(&irXRE, &mrXRE, &t33, kT, &erXRE)
+var sNc7w = f("Message", &iuPT3, nil, nil, ks, &eNc7w)
+var s17ON = s(&i17ON, &m17ON, nil, ke, &e17ON)
+var sG5RF = f("DETECTIVE_CORE", &pUnit, nil, nil, kT, &eG5RF)
+var sTFu4 = f("EKS_AUDIT", &pUnit, nil, nil, kT, &eTFu4)
+var sTDRm = f("ASFF_SECURITYHUB_FINDING", &pUnit, nil, nil, kT, &eTDRm)
+var s7Ycr = s(&i7Ycr, &m7Ycr, nil, kT, &e7Ycr)
+var sf3xJ = f("DatasourcePackageIngestState", &iKoZb, &mKoZb, nil, ke, &ef3xJ)
+var skJE6 = f("LastIngestStateChange", &i3762, &m3762, nil, kM, &ekJE6)
+var sPMfN = s(&iPMfN, &mPMfN, nil, kM, &ePMfN)
+var s2ruy = f("key", &i17ON, &m17ON, nil, ke, &e2ruy)
+var scz4D = f("value", &i7Ycr, &m7Ycr, nil, kT, &ecz4D)
+var s1DA1 = s(&i1DA1, &m1DA1, nil, kM, &e1DA1)
+var s3FEH = f("key", &i17ON, &m17ON, nil, ke, &e3FEH)
+var s14X4 = f("value", &i3762, &m3762, nil, kM, &e14X4)
+var sKoZb = s(&iKoZb, &mKoZb, nil, ke, &eKoZb)
+var svqLV = f("STARTED", &pUnit, nil, nil, kT, &evqLV)
+var sCn9E = f("STOPPED", &pUnit, nil, nil, kT, &eCn9E)
+var sYy1g = f("DISABLED", &pUnit, nil, nil, kT, &eYy1g)
+var sMgiO = s(&iMgiO, &mMgiO, nil, kM, &eMgiO)
+var s2fdl = f("key", &i17ON, &m17ON, nil, ke, &e2fdl)
+var sTJsK = f("value", &iKoZb, &mKoZb, nil, ke, &eTJsK)
+var sGJ4z = s(&iGJ4z, &mGJ4z, nil, kL, &eGJ4z)
+var soRjS = f("member", &i17ON, &m17ON, nil, ke, &eoRjS)
+var swJ0Q = s(&iwJ0Q, &mwJ0Q, nil, kT, &ewJ0Q)
+var sRFH7 = f("VolumeUsageInBytes", &i7aFI, nil, nil, kl, &eRFH7)
+var srgon = f("VolumeUsageUpdateTime", &inIVj, nil, &t32, kt, &ergon)
+var saLaM = s(&iaLaM, &maLaM, nil, kT, &eaLaM)
+var s2HA3 = f("StartInclusive", &inIVj, nil, &t32, kt, &e2HA3)
+var saR3s = f("EndInclusive", &inIVj, nil, &t32, kt, &eaR3s)
+var sjfig = s(&ijfig, nil, &t34, ks, &ejfig)
+var sk8UI = s(&ik8UI, nil, &t34, ks, &ek8UI)
+var sA21X = s(&iA21X, nil, nil, ks, &eA21X)
+var sKOhj = s(&iKOhj, &mKOhj, nil, ke, &eKOhj)
+var sTR1E = f("IAM_ROLE", &pUnit, nil, nil, kT, &eTR1E)
+var sPUVc = f("IAM_USER", &pUnit, nil, nil, kT, &ePUVc)
+var sqfQd = s(&iqfQd, &mqfQd, nil, ke, &eqfQd)
+var s6bHj = f("InvalidGraphArn", &pUnit, nil, nil, kT, &e6bHj)
+var sahYN = f("InvalidRequestBody", &pUnit, nil, nil, kT, &eahYN)
+var s3g77 = f("InternalError", &pUnit, nil, nil, kT, &e3g77)
+var srUGC = s(&irUGC, nil, nil, ks, &erUGC)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sJTOD = s(&iJTOD, &mJTOD, nil, ke, &eJTOD)
+var sXylt = f("SEVERITY", &pUnit, nil, nil, kT, &eXylt)
+var s2h5M = f("STATUS", &pUnit, nil, nil, kT, &e2h5M)
+var sxNlC = f("CREATED_TIME", &pUnit, nil, nil, kT, &exNlC)
+var sAieC = s(&iAieC, &mAieC, nil, kT, &eAieC)
+var sTdDG = f("Severity", &iLaJv, &mLaJv, nil, kT, &eTdDG)
+var s95xe = f("Status", &iLaJv, &mLaJv, nil, kT, &e95xe)
+var s7uUv = f("State", &iLaJv, &mLaJv, nil, kT, &e7uUv)
+var s6Ez1 = f("EntityArn", &iLaJv, &mLaJv, nil, kT, &e6Ez1)
+var s89ja = f("CreatedTime", &iaLaM, &maLaM, nil, kT, &e89ja)
+var suJus = s(&iuJus, &muJus, nil, kT, &euJus)
+var s88tT = f("IpAddress", &io9yo, nil, nil, ks, &e88tT)
+var soCNU = f("Reason", &ibVip, &mbVip, nil, ke, &eoCNU)
+var s9jVg = s(&i9jVg, &m9jVg, nil, kT, &e9jVg)
+var s24nc = f("Arn", &i0AHa, nil, nil, ks, &e24nc)
+var sEHzT = f("CreatedTime", &inIVj, nil, &t32, kt, &eEHzT)
+var s0AHa = s(&i0AHa, nil, nil, ks, &e0AHa)
+var sjdW8 = s(&ijdW8, &mjdW8, nil, kL, &ejdW8)
+var somFi = f("member", &i0AHa, nil, nil, ks, &eomFi)
+var sxZoZ = s(&ixZoZ, &mxZoZ, nil, kL, &exZoZ)
+var sG65g = f("member", &i9jVg, &m9jVg, nil, kT, &eG65g)
+var sWPp1 = s(&iWPp1, nil, nil, ki, &eWPp1)
+var stlYD = s(&itlYD, nil, nil, ks, &etlYD)
+var sbfAx = s(&ibfAx, &mbfAx, nil, kT, &ebfAx)
+var sTe6a = f("StartingIpAddress", &io9yo, nil, nil, ks, &eTe6a)
+var shwQf = f("EndingIpAddress", &io9yo, nil, nil, ks, &ehwQf)
+var sIoYq = f("StartingLocation", &iL9j0, nil, nil, ks, &eIoYq)
+var szsPo = f("EndingLocation", &iL9j0, nil, nil, ks, &ezsPo)
+var shZBq = f("HourlyTimeDelta", &iWPp1, nil, nil, ki, &ehZBq)
+var sjjf4 = s(&ijjf4, &mjjf4, nil, kT, &ejjf4)
+var slyDW = f("IndicatorType", &i4SXY, &m4SXY, nil, ke, &elyDW)
+var s8ABD = f("IndicatorDetail", &in1hp, &mn1hp, nil, kT, &e8ABD)
+var sn1hp = s(&in1hp, &mn1hp, nil, kT, &en1hp)
+var sKYCy = f("TTPsObservedDetail", &ikjHD, &mkjHD, nil, kT, &eKYCy)
+var siTGe = f("ImpossibleTravelDetail", &ibfAx, &mbfAx, nil, kT, &eiTGe)
+var sahvb = f("FlaggedIpAddressDetail", &iuJus, &muJus, nil, kT, &eahvb)
+var sqiL3 = f("NewGeolocationDetail", &iWpwo, &mWpwo, nil, kT, &eqiL3)
+var sU4ss = f("NewAsoDetail", &i0rXt, &m0rXt, nil, kT, &eU4ss)
+var sqAZ0 = f("NewUserAgentDetail", &i2Hiy, &m2Hiy, nil, kT, &eqAZ0)
+var sff5L = f("RelatedFindingDetail", &i2Lj0, &m2Lj0, nil, kT, &eff5L)
+var ssVmS = f("RelatedFindingGroupDetail", &iU762, &mU762, nil, kT, &esVmS)
+var s1vDy = s(&i1vDy, &m1vDy, nil, kL, &e1vDy)
+var spMHh = f("member", &ijjf4, &mjjf4, nil, kT, &epMHh)
+var s4SXY = s(&i4SXY, &m4SXY, nil, ke, &e4SXY)
+var s95NT = f("TTP_OBSERVED", &pUnit, nil, nil, kT, &e95NT)
+var sQXCi = f("IMPOSSIBLE_TRAVEL", &pUnit, nil, nil, kT, &eQXCi)
+var sp6h1 = f("FLAGGED_IP_ADDRESS", &pUnit, nil, nil, kT, &ep6h1)
+var sLuVr = f("NEW_GEOLOCATION", &pUnit, nil, nil, kT, &eLuVr)
+var sN6bl = f("NEW_ASO", &pUnit, nil, nil, kT, &eN6bl)
+var sPwun = f("NEW_USER_AGENT", &pUnit, nil, nil, kT, &ePwun)
+var s5fvD = f("RELATED_FINDING", &pUnit, nil, nil, kT, &e5fvD)
+var sVnMo = f("RELATED_FINDING_GROUP", &pUnit, nil, nil, kT, &eVnMo)
+var sw1MU = s(&iw1MU, &mw1MU, &t35, kT, &ew1MU)
+var svx6u = f("Message", &iuPT3, nil, nil, ks, &evx6u)
+var sKUK1 = s(&iKUK1, &mKUK1, nil, kT, &eKUK1)
+var sCIOC = f("InvestigationId", &iKyec, nil, nil, ks, &eCIOC)
+var skhnF = f("Severity", &i9OxQ, &m9OxQ, nil, ke, &ekhnF)
+var s1DTY = f("Status", &ic8Ol, &mc8Ol, nil, ke, &e1DTY)
+var sfwsT = f("State", &iinni, &minni, nil, ke, &efwsT)
+var szcyH = f("CreatedTime", &inIVj, nil, &t32, kt, &ezcyH)
+var s4kQs = f("EntityArn", &iA21X, nil, nil, ks, &e4kQs)
+var siZDC = f("EntityType", &iKOhj, &mKOhj, nil, ke, &eiZDC)
+var sBraV = s(&iBraV, &mBraV, nil, kL, &eBraV)
+var srZdN = f("member", &iKUK1, &mKUK1, nil, kT, &erZdN)
+var sKyec = s(&iKyec, nil, nil, ks, &eKyec)
+var sJyRP = s(&iJyRP, &mJyRP, nil, ke, &eJyRP)
+var sAwFn = f("INVITATION", &pUnit, nil, nil, kT, &eAwFn)
+var slWC8 = f("ORGANIZATION", &pUnit, nil, nil, kT, &elWC8)
+var so9yo = s(&io9yo, nil, nil, ks, &eo9yo)
+var swYli = s(&iwYli, nil, nil, kz, &ewYli)
+var s3762 = s(&i3762, &m3762, nil, kM, &e3762)
+var sRKVI = f("key", &iKoZb, &mKoZb, nil, ke, &eRKVI)
+var sPyUV = f("value", &iRTVo, &mRTVo, nil, kT, &ePyUV)
+var sL9j0 = s(&iL9j0, nil, nil, ks, &eL9j0)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var s8FxI = s(&i8FxI, &m8FxI, nil, kT, &e8FxI)
+var sOfmn = f("AccountId", &iB6R6, nil, nil, ks, &eOfmn)
+var swy61 = f("EmailAddress", &ijfig, nil, &t31, ks, &ewy61)
+var sTBwz = f("GraphArn", &i0AHa, nil, nil, ks, &eTBwz)
+var sR4tC = f("MasterId", &iB6R6, nil, nil, ks, &eR4tC)
+var slyV0 = f("AdministratorId", &iB6R6, nil, nil, ks, &elyV0)
+var sivol = f("Status", &ihjSS, &mhjSS, nil, ke, &eivol)
+var saOaV = f("DisabledReason", &ioHf4, &moHf4, nil, ke, &eaOaV)
+var smZ6L = f("InvitedTime", &inIVj, nil, &t32, kt, &emZ6L)
+var srlTs = f("UpdatedTime", &inIVj, nil, &t32, kt, &erlTs)
+var shq0B = f("VolumeUsageInBytes", &i7aFI, nil, nil, kl, &ehq0B)
+var sJBBq = f("VolumeUsageUpdatedTime", &inIVj, nil, &t32, kt, &eJBBq)
+var sGEyh = f("PercentOfGraphUtilization", &iPEzu, nil, nil, kx, &eGEyh)
+var szS3C = f("PercentOfGraphUtilizationUpdatedTime", &inIVj, nil, &t32, kt, &ezS3C)
+var smsNJ = f("InvitationType", &iJyRP, &mJyRP, nil, ke, &emsNJ)
+var slwTI = f("VolumeUsageByDatasourcePackage", &ihn8i, &mhn8i, nil, kM, &elwTI)
+var sjiQk = f("DatasourcePackageIngestStates", &iMgiO, &mMgiO, nil, kM, &ejiQk)
+var s8Mgy = s(&i8Mgy, &m8Mgy, nil, kL, &e8Mgy)
+var spizk = f("member", &i8FxI, &m8FxI, nil, kT, &epizk)
+var soHf4 = s(&ioHf4, &moHf4, nil, ke, &eoHf4)
+var sg9He = f("VOLUME_TOO_HIGH", &pUnit, nil, nil, kT, &eg9He)
+var sKgy9 = f("VOLUME_UNKNOWN", &pUnit, nil, nil, kT, &eKgy9)
+var sJE3X = s(&iJE3X, nil, nil, ki, &eJE3X)
+var snfAl = s(&infAl, &mnfAl, nil, kT, &enfAl)
+var sApS3 = f("AccountId", &iB6R6, nil, nil, ks, &eApS3)
+var sZSPh = f("GraphArn", &i0AHa, nil, nil, ks, &eZSPh)
+var sLxbT = f("DatasourcePackageIngestHistory", &i1DA1, &m1DA1, nil, kM, &eLxbT)
+var s2GhN = s(&i2GhN, &m2GhN, nil, kL, &e2GhN)
+var srqId = f("member", &infAl, &mnfAl, nil, kT, &erqId)
+var shjSS = s(&ihjSS, &mhjSS, nil, ke, &ehjSS)
+var suY6s = f("INVITED", &pUnit, nil, nil, kT, &euY6s)
+var sJA70 = f("VERIFICATION_IN_PROGRESS", &pUnit, nil, nil, kT, &eJA70)
+var sEcOL = f("VERIFICATION_FAILED", &pUnit, nil, nil, kT, &eEcOL)
+var s6Fil = f("ENABLED", &pUnit, nil, nil, kT, &e6Fil)
+var s6sY2 = f("ACCEPTED_BUT_DISABLED", &pUnit, nil, nil, kT, &e6sY2)
+var s0rXt = s(&i0rXt, &m0rXt, nil, kT, &e0rXt)
+var sBYEk = f("Aso", &iBJ9y, nil, nil, ks, &eBYEk)
+var s2GMY = f("IsNewForEntireAccount", &iwYli, nil, nil, kz, &e2GMY)
+var sWpwo = s(&iWpwo, &mWpwo, nil, kT, &eWpwo)
+var s3A2M = f("Location", &iL9j0, nil, nil, ks, &e3A2M)
+var sTGAL = f("IpAddress", &io9yo, nil, nil, ks, &eTGAL)
+var sETJK = f("IsNewForEntireAccount", &iwYli, nil, nil, kz, &eETJK)
+var s2Hiy = s(&i2Hiy, &m2Hiy, nil, kT, &e2Hiy)
+var sSBsy = f("UserAgent", &iCHIb, nil, nil, ks, &eSBsy)
+var s6gt7 = f("IsNewForEntireAccount", &iwYli, nil, nil, kz, &e6gt7)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var sPEzu = s(&iPEzu, nil, nil, kx, &ePEzu)
+var spBF1 = s(&ipBF1, nil, nil, ks, &epBF1)
+var sbVip = s(&ibVip, &mbVip, nil, ke, &ebVip)
+var sUqtR = f("AWS_THREAT_INTELLIGENCE", &pUnit, nil, nil, kT, &eUqtR)
+var s2Lj0 = s(&i2Lj0, &m2Lj0, nil, kT, &e2Lj0)
+var s9nq2 = f("Arn", &iA21X, nil, nil, ks, &e9nq2)
+var svcex = f("Type", &ixmMB, nil, nil, ks, &evcex)
+var s8mzT = f("IpAddress", &io9yo, nil, nil, ks, &e8mzT)
+var sU762 = s(&iU762, &mU762, nil, kT, &eU762)
+var s5rcL = f("Id", &itlYD, nil, nil, ks, &e5rcL)
+var syLCJ = s(&iyLCJ, nil, nil, ks, &eyLCJ)
+var snbaC = s(&inbaC, &mnbaC, nil, kL, &enbaC)
+var sDzJt = f("member", &iyLCJ, nil, nil, ks, &eDzJt)
+var svunP = s(&ivunP, &mvunP, &t36, kT, &evunP)
+var sYgrR = f("Message", &iuPT3, nil, nil, ks, &eYgrR)
+var s0a0b = s(&i0a0b, &m0a0b, &t37, kT, &e0a0b)
+var sCqnO = f("Message", &iuPT3, nil, nil, ks, &eCqnO)
+var sEAoD = f("Resources", &inbaC, &mnbaC, nil, kL, &eEAoD)
+var s9OxQ = s(&i9OxQ, &m9OxQ, nil, ke, &e9OxQ)
+var sx0EJ = f("INFORMATIONAL", &pUnit, nil, nil, kT, &ex0EJ)
+var sw7BW = f("LOW", &pUnit, nil, nil, kT, &ew7BW)
+var sFUsB = f("MEDIUM", &pUnit, nil, nil, kT, &eFUsB)
+var srLK3 = f("HIGH", &pUnit, nil, nil, kT, &erLK3)
+var s9wpI = f("CRITICAL", &pUnit, nil, nil, kT, &e9wpI)
+var spJbs = s(&ipJbs, &mpJbs, nil, kT, &epJbs)
+var sOr1I = f("Field", &iJTOD, &mJTOD, nil, ke, &eOr1I)
+var sFNyY = f("SortOrder", &iUAS0, &mUAS0, nil, ke, &eFNyY)
+var sUAS0 = s(&iUAS0, &mUAS0, nil, ke, &eUAS0)
+var sP1y3 = f("ASC", &pUnit, nil, nil, kT, &eP1y3)
+var saJgr = f("DESC", &pUnit, nil, nil, kT, &eaJgr)
+var sinni = s(&iinni, &minni, nil, ke, &einni)
+var suUG7 = f("ACTIVE", &pUnit, nil, nil, kT, &euUG7)
+var s1gsE = f("ARCHIVED", &pUnit, nil, nil, kT, &e1gsE)
+var sc8Ol = s(&ic8Ol, &mc8Ol, nil, ke, &ec8Ol)
+var sS8tK = f("RUNNING", &pUnit, nil, nil, kT, &eS8tK)
+var sfTdt = f("FAILED", &pUnit, nil, nil, kT, &efTdt)
+var sMvTP = f("SUCCESSFUL", &pUnit, nil, nil, kT, &eMvTP)
+var sLaJv = s(&iLaJv, &mLaJv, nil, kT, &eLaJv)
+var sHI4T = f("Value", &i6R8s, nil, nil, ks, &eHI4T)
+var sXUik = s(&iXUik, nil, nil, ks, &eXUik)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sLTLU = s(&iLTLU, nil, nil, ks, &eLTLU)
+var snIVj = s(&inIVj, nil, &t38, kt, &enIVj)
+var sRTVo = s(&iRTVo, &mRTVo, nil, kT, &eRTVo)
+var s5lSY = f("Timestamp", &inIVj, nil, &t32, kt, &e5lSY)
+var srBxz = s(&irBxz, &mrBxz, &t39, kT, &erBxz)
+var suCcj = f("Message", &iuPT3, nil, nil, ks, &euCcj)
+var skjHD = s(&ikjHD, &mkjHD, nil, kT, &ekjHD)
+var spLMT = f("Tactic", &iXUik, nil, nil, ks, &epLMT)
+var scrma = f("Technique", &iLTLU, nil, nil, ks, &ecrma)
+var s9nOm = f("Procedure", &ipBF1, nil, nil, ks, &e9nOm)
+var szrGt = f("IpAddress", &io9yo, nil, nil, ks, &ezrGt)
+var sUHX1 = f("APIName", &ib9iA, nil, nil, ks, &eUHX1)
+var satiE = f("APISuccessCount", &iO3fZ, nil, nil, kl, &eatiE)
+var sUHz9 = f("APIFailureCount", &iI0zf, nil, nil, kl, &eUHz9)
+var sxmMB = s(&ixmMB, nil, nil, ks, &exmMB)
+var sq6Rs = s(&iq6Rs, &mq6Rs, nil, kT, &eq6Rs)
+var snJMz = f("AccountId", &iB6R6, nil, nil, ks, &enJMz)
+var sthS6 = f("Reason", &ia0g2, nil, nil, ks, &ethS6)
+var s41rl = s(&i41rl, &m41rl, nil, kL, &e41rl)
+var shzOJ = f("member", &iq6Rs, &mq6Rs, nil, kT, &ehzOJ)
+var s9XTG = s(&i9XTG, &m9XTG, nil, kT, &e9XTG)
+var svU3u = f("GraphArn", &i0AHa, nil, nil, ks, &evU3u)
+var sJJl2 = f("Reason", &ia0g2, nil, nil, ks, &eJJl2)
+var shk3l = s(&ihk3l, &mhk3l, nil, kL, &ehk3l)
+var sRg4W = f("member", &i9XTG, &m9XTG, nil, kT, &eRg4W)
+var sa0g2 = s(&ia0g2, nil, nil, ks, &ea0g2)
+var sCHIb = s(&iCHIb, nil, nil, ks, &eCHIb)
+var sOfYK = s(&iOfYK, &mOfYK, &t40, kT, &eOfYK)
+var sd9Ix = f("Message", &iuPT3, nil, nil, ks, &ed9Ix)
+var sy5Ki = f("ErrorCode", &iqfQd, &mqfQd, nil, ke, &ey5Ki)
+var ssjgk = f("ErrorCodeReason", &irUGC, nil, nil, ks, &esjgk)
+var s6R8s = s(&i6R8s, nil, nil, ks, &e6R8s)
+var shn8i = s(&ihn8i, &mhn8i, nil, kM, &ehn8i)
+var sjPVl = f("key", &i17ON, &m17ON, nil, ke, &ejPVl)
+var sCQpQ = f("value", &iwJ0Q, &mwJ0Q, nil, kT, &eCQpQ)
+var sYGlq = s(&iYGlq, &mYGlq, nil, kT, &eYGlq)
+var sXDaD = f("GraphArn", &i0AHa, nil, nil, ks, &eXDaD)
+var sf4Wg = s(&if4Wg, &mf4Wg, nil, kT, &ef4Wg)
+var saeUu = f("GraphArn", &i0AHa, nil, nil, ks, &eaeUu)
+var sq4hL = f("AccountIds", &iI4as, &mI4as, nil, kL, &eq4hL)
+var sGwz4 = s(&iGwz4, &mGwz4, nil, kT, &eGwz4)
+var sucBq = f("MemberDatasources", &i2GhN, &m2GhN, nil, kL, &eucBq)
+var sod1L = f("UnprocessedAccounts", &i41rl, &m41rl, nil, kL, &eod1L)
+var saIOD = s(&iaIOD, &maIOD, nil, kT, &eaIOD)
+var s8BsK = f("GraphArns", &ijdW8, &mjdW8, nil, kL, &e8BsK)
+var sC9Uq = s(&iC9Uq, &mC9Uq, nil, kT, &eC9Uq)
+var sxUfL = f("MembershipDatasources", &i2GhN, &m2GhN, nil, kL, &exUfL)
+var s52JU = f("UnprocessedGraphs", &ihk3l, &mhk3l, nil, kL, &e52JU)
+var sDLsw = s(&iDLsw, &mDLsw, nil, kT, &eDLsw)
+var so5Ik = f("Tags", &i3suJ, &m3suJ, nil, kM, &eo5Ik)
+var sRzdN = s(&iRzdN, &mRzdN, nil, kT, &eRzdN)
+var szSHW = f("GraphArn", &i0AHa, nil, nil, ks, &ezSHW)
+var sh3fx = s(&ih3fx, &mh3fx, nil, kT, &eh3fx)
+var sfqTv = f("GraphArn", &i0AHa, nil, nil, ks, &efqTv)
+var sy8vx = f("Message", &ik8UI, nil, &t31, ks, &ey8vx)
+var sPrC8 = f("DisableEmailNotification", &iQ92R, nil, nil, kz, &ePrC8)
+var swfvA = f("Accounts", &i7V3s, &m7V3s, nil, kL, &ewfvA)
+var sZV8M = s(&iZV8M, &mZV8M, nil, kT, &eZV8M)
+var sAnND = f("Members", &i8Mgy, &m8Mgy, nil, kL, &eAnND)
+var saZIP = f("UnprocessedAccounts", &i41rl, &m41rl, nil, kL, &eaZIP)
+var sSL6b = s(&iSL6b, &mSL6b, nil, kT, &eSL6b)
+var s5V7V = f("GraphArn", &i0AHa, nil, nil, ks, &e5V7V)
+var s4Nd1 = s(&i4Nd1, &m4Nd1, nil, kT, &e4Nd1)
+var siGQn = f("GraphArn", &i0AHa, nil, nil, ks, &eiGQn)
+var sTY8y = f("AccountIds", &ie5n1, &me5n1, nil, kL, &eTY8y)
+var sFXz8 = s(&iFXz8, &mFXz8, nil, kT, &eFXz8)
+var ssTKE = f("AccountIds", &ie5n1, &me5n1, nil, kL, &esTKE)
+var sFVcw = f("UnprocessedAccounts", &i41rl, &m41rl, nil, kL, &eFVcw)
+var sCnoW = s(&iCnoW, &mCnoW, nil, kT, &eCnoW)
+var skj7m = f("GraphArn", &i0AHa, nil, nil, ks, &ekj7m)
+var sJbCq = s(&iJbCq, &mJbCq, nil, kT, &eJbCq)
+var sMXtq = f("AutoEnable", &iQ92R, nil, nil, kz, &eMXtq)
+var sMLtS = s(&iMLtS, &mMLtS, nil, kT, &eMLtS)
+var sBp4u = f("GraphArn", &i0AHa, nil, nil, ks, &eBp4u)
+var sTNTm = s(&iTNTm, &mTNTm, nil, kT, &eTNTm)
+var szJrP = f("AccountId", &iB6R6, nil, nil, ks, &ezJrP)
+var sowqo = s(&iowqo, &mowqo, nil, kT, &eowqo)
+var sWQSP = f("GraphArn", &i0AHa, nil, nil, ks, &eWQSP)
+var s4eJq = f("InvestigationId", &iKyec, nil, nil, ks, &e4eJq)
+var sVLTo = s(&iVLTo, &mVLTo, nil, kT, &eVLTo)
+var sBfRa = f("GraphArn", &i0AHa, nil, nil, ks, &eBfRa)
+var sZbK3 = f("InvestigationId", &iKyec, nil, nil, ks, &eZbK3)
+var sRbeb = f("EntityArn", &iA21X, nil, nil, ks, &eRbeb)
+var sRX98 = f("EntityType", &iKOhj, &mKOhj, nil, ke, &eRX98)
+var s5bfr = f("CreatedTime", &inIVj, nil, &t32, kt, &e5bfr)
+var sbpiR = f("ScopeStartTime", &inIVj, nil, &t32, kt, &ebpiR)
+var sy3Ft = f("ScopeEndTime", &inIVj, nil, &t32, kt, &ey3Ft)
+var s2kqb = f("Status", &ic8Ol, &mc8Ol, nil, ke, &e2kqb)
+var sWpIx = f("Severity", &i9OxQ, &m9OxQ, nil, ke, &eWpIx)
+var sTr8u = f("State", &iinni, &minni, nil, ke, &eTr8u)
+var sm9Xf = s(&im9Xf, &mm9Xf, nil, kT, &em9Xf)
+var sSnfz = f("GraphArn", &i0AHa, nil, nil, ks, &eSnfz)
+var sWiXP = f("AccountIds", &ie5n1, &me5n1, nil, kL, &eWiXP)
+var sYA0M = s(&iYA0M, &mYA0M, nil, kT, &eYA0M)
+var sCdSm = f("MemberDetails", &i8Mgy, &m8Mgy, nil, kL, &eCdSm)
+var srui7 = f("UnprocessedAccounts", &i41rl, &m41rl, nil, kL, &erui7)
+var sGsPo = s(&iGsPo, &mGsPo, nil, kT, &eGsPo)
+var srZRI = f("GraphArn", &i0AHa, nil, nil, ks, &erZRI)
+var s1ez3 = f("NextToken", &iMfLZ, nil, nil, ks, &e1ez3)
+var suDJU = f("MaxResults", &iJE3X, nil, nil, ki, &euDJU)
+var sTvnD = s(&iTvnD, &mTvnD, nil, kT, &eTvnD)
+var ssxqW = f("DatasourcePackages", &iPMfN, &mPMfN, nil, kM, &esxqW)
+var sGAFl = f("NextToken", &iMfLZ, nil, nil, ks, &eGAFl)
+var s4TcM = s(&i4TcM, &m4TcM, nil, kT, &e4TcM)
+var sQolr = f("NextToken", &iMfLZ, nil, nil, ks, &eQolr)
+var sGjhR = f("MaxResults", &iJE3X, nil, nil, ki, &eGjhR)
+var skpGs = s(&ikpGs, &mkpGs, nil, kT, &ekpGs)
+var sW3Kx = f("GraphList", &ixZoZ, &mxZoZ, nil, kL, &eW3Kx)
+var sUSru = f("NextToken", &iMfLZ, nil, nil, ks, &eUSru)
+var s3le8 = s(&i3le8, &m3le8, nil, kT, &e3le8)
+var s38Zp = f("GraphArn", &i0AHa, nil, nil, ks, &e38Zp)
+var s2HAt = f("InvestigationId", &iKyec, nil, nil, ks, &e2HAt)
+var s0d8s = f("IndicatorType", &i4SXY, &m4SXY, nil, ke, &e0d8s)
+var s9vvi = f("NextToken", &iNbQP, nil, nil, ks, &e9vvi)
+var syOTs = f("MaxResults", &iXYwW, nil, nil, ki, &eyOTs)
+var s1OTL = s(&i1OTL, &m1OTL, nil, kT, &e1OTL)
+var sRyJt = f("GraphArn", &i0AHa, nil, nil, ks, &eRyJt)
+var sDCPz = f("InvestigationId", &iKyec, nil, nil, ks, &eDCPz)
+var s344I = f("NextToken", &iNbQP, nil, nil, ks, &e344I)
+var s5hsg = f("Indicators", &i1vDy, &m1vDy, nil, kL, &e5hsg)
+var skyLd = s(&ikyLd, &mkyLd, nil, kT, &ekyLd)
+var sTiPf = f("GraphArn", &i0AHa, nil, nil, ks, &eTiPf)
+var sHvmB = f("NextToken", &iNbQP, nil, nil, ks, &eHvmB)
+var sk6Bc = f("MaxResults", &iXYwW, nil, nil, ki, &ek6Bc)
+var s3J5Q = f("FilterCriteria", &iAieC, &mAieC, nil, kT, &e3J5Q)
+var sEynQ = f("SortCriteria", &ipJbs, &mpJbs, nil, kT, &eEynQ)
+var su1Km = s(&iu1Km, &mu1Km, nil, kT, &eu1Km)
+var sSTNb = f("InvestigationDetails", &iBraV, &mBraV, nil, kL, &eSTNb)
+var sDjRT = f("NextToken", &iNbQP, nil, nil, ks, &eDjRT)
+var sqtiX = s(&iqtiX, &mqtiX, nil, kT, &eqtiX)
+var sm8Cj = f("NextToken", &iMfLZ, nil, nil, ks, &em8Cj)
+var sqSRk = f("MaxResults", &iJE3X, nil, nil, ki, &eqSRk)
+var sspi1 = s(&ispi1, &mspi1, nil, kT, &espi1)
+var s3mSL = f("Invitations", &i8Mgy, &m8Mgy, nil, kL, &e3mSL)
+var siBTF = f("NextToken", &iMfLZ, nil, nil, ks, &eiBTF)
+var sOq50 = s(&iOq50, &mOq50, nil, kT, &eOq50)
+var sUvCU = f("GraphArn", &i0AHa, nil, nil, ks, &eUvCU)
+var sN4JE = f("NextToken", &iMfLZ, nil, nil, ks, &eN4JE)
+var sLulq = f("MaxResults", &iJE3X, nil, nil, ki, &eLulq)
+var swTYP = s(&iwTYP, &mwTYP, nil, kT, &ewTYP)
+var s8hgi = f("MemberDetails", &i8Mgy, &m8Mgy, nil, kL, &e8hgi)
+var sRf18 = f("NextToken", &iMfLZ, nil, nil, ks, &eRf18)
+var slleY = s(&illeY, &mlleY, nil, kT, &elleY)
+var sRMzZ = f("NextToken", &iMfLZ, nil, nil, ks, &eRMzZ)
+var shzrf = f("MaxResults", &iJE3X, nil, nil, ki, &ehzrf)
+var szFvf = s(&izFvf, &mzFvf, nil, kT, &ezFvf)
+var se72d = f("Administrators", &iGgLa, &mGgLa, nil, kL, &ee72d)
+var sriQG = f("NextToken", &iMfLZ, nil, nil, ks, &eriQG)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &i0AHa, nil, &t41, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &i3suJ, &m3suJ, nil, kM, &eXaSM)
+var s7xqF = s(&i7xqF, &m7xqF, nil, kT, &e7xqF)
+var sBDRg = f("GraphArn", &i0AHa, nil, nil, ks, &eBDRg)
+var sMwpA = s(&iMwpA, &mMwpA, nil, kT, &eMwpA)
+var sbrVJ = f("GraphArn", &i0AHa, nil, nil, ks, &ebrVJ)
+var suIKO = f("EntityArn", &iA21X, nil, nil, ks, &euIKO)
+var sV2PP = f("ScopeStartTime", &inIVj, nil, &t32, kt, &eV2PP)
+var sTbfv = f("ScopeEndTime", &inIVj, nil, &t32, kt, &eTbfv)
+var sp16h = s(&ip16h, &mp16h, nil, kT, &ep16h)
+var sARjD = f("InvestigationId", &iKyec, nil, nil, ks, &eARjD)
+var snWgW = s(&inWgW, &mnWgW, nil, kT, &enWgW)
+var sxUQY = f("GraphArn", &i0AHa, nil, nil, ks, &exUQY)
+var sCBO8 = f("AccountId", &iB6R6, nil, nil, ks, &eCBO8)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &i0AHa, nil, &t41, ks, &eRXzc)
+var seLaW = f("Tags", &i3suJ, &m3suJ, nil, kM, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &i0AHa, nil, &t41, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, &t42, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sLfKa = s(&iLfKa, &mLfKa, nil, kT, &eLfKa)
+var sYqYX = f("GraphArn", &i0AHa, nil, nil, ks, &eYqYX)
+var sQGnB = f("DatasourcePackages", &iGJ4z, &mGJ4z, nil, kL, &eQGnB)
+var sYM2h = s(&iYM2h, &mYM2h, nil, kT, &eYM2h)
+var sc5GC = f("GraphArn", &i0AHa, nil, nil, ks, &ec5GC)
+var sGgqy = f("InvestigationId", &iKyec, nil, nil, ks, &eGgqy)
+var szleC = f("State", &iinni, &minni, nil, ke, &ezleC)
+var sgHle = s(&igHle, &mgHle, nil, kT, &egHle)
+var sre98 = f("GraphArn", &i0AHa, nil, nil, ks, &ere98)
+var sCgr6 = f("AutoEnable", &iQ92R, nil, nil, kz, &eCgr6)
+
+var AcceptInvitation = &sQkgM
+
+var BatchGetGraphMemberDatasources = &sASgO
+
+var BatchGetMembershipDatasources = &stAzf
+
+var CreateGraph = &sHobP
+
+var CreateMembers = &s3A3a
+
+var DeleteGraph = &si9zV
+
+var DeleteMembers = &sdTQ5
+
+var DescribeOrganizationConfiguration = &sQC4w
+
+var DisableOrganizationAdminAccount = &s33Fu
+
+var DisassociateMembership = &sxc4m
+
+var EnableOrganizationAdminAccount = &sxd6C
+
+var GetInvestigation = &s4wpx
+
+var GetMembers = &s9Rzw
+
+var ListDatasourcePackages = &swFqY
+
+var ListGraphs = &spM8k
+
+var ListIndicators = &slDjO
+
+var ListInvestigations = &sZEvo
+
+var ListInvitations = &sJQzi
+
+var ListMembers = &s9les
+
+var ListOrganizationAdminAccounts = &sy3qi
+
+var ListTagsForResource = &sM9Sf
+
+var RejectInvitation = &sVjNq
+
+var StartInvestigation = &svqLO
+
+var StartMonitoringMember = &sBbMN
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateDatasourcePackages = &sIneW
+
+var UpdateInvestigationState = &sfzVc
+
+var UpdateOrganizationConfiguration = &sv82t
+
+var _AmazonDetective = &svUFI
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+var AccessDeniedException_ErrorCode = &sKCdm
+var AccessDeniedException_ErrorCodeReason = &sYCeb
+var AccessDeniedException_SubErrorCode = &sMHij
+var AccessDeniedException_SubErrorCodeReason = &sZgA6
+
+var Account = &sQoNu
+var Account_AccountId = &sf6nY
+var Account_EmailAddress = &suCuW
+
+var _AccountId = &sB6R6
+
+var _AccountIdExtendedList = &sI4as
+var _AccountIdExtendedList_member = &sT1rG
+
+var _AccountIdList = &se5n1
+var _AccountIdList_member = &s9Uku
+
+var _AccountList = &s7V3s
+var _AccountList_member = &scZuf
+
+var Administrator = &sRWXM
+var Administrator_AccountId = &sWjoz
+var Administrator_GraphArn = &se7hW
+var Administrator_DelegationTime = &sDPlS
+
+var _AdministratorList = &sGgLa
+var _AdministratorList_member = &sX2oO
+
+var _AiPaginationToken = &sNbQP
+
+var _APIFailureCount = &sI0zf
+
+var _APIName = &sb9iA
+
+var _APISuccessCount = &sO3fZ
+
+var _Aso = &sBJ9y
+
+var _Boolean = &sQ92R
+
+var _ByteValue = &s7aFI
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var DatasourcePackage = &s17ON
+var DatasourcePackage_DETECTIVE_CORE = &sG5RF
+var DatasourcePackage_EKS_AUDIT = &sTFu4
+var DatasourcePackage_ASFF_SECURITYHUB_FINDING = &sTDRm
+
+var DatasourcePackageIngestDetail = &s7Ycr
+var DatasourcePackageIngestDetail_DatasourcePackageIngestState = &sf3xJ
+var DatasourcePackageIngestDetail_LastIngestStateChange = &skJE6
+
+var _DatasourcePackageIngestDetails = &sPMfN
+var _DatasourcePackageIngestDetails_key = &s2ruy
+var _DatasourcePackageIngestDetails_value = &scz4D
+
+var _DatasourcePackageIngestHistory = &s1DA1
+var _DatasourcePackageIngestHistory_key = &s3FEH
+var _DatasourcePackageIngestHistory_value = &s14X4
+
+var DatasourcePackageIngestState = &sKoZb
+var DatasourcePackageIngestState_STARTED = &svqLV
+var DatasourcePackageIngestState_STOPPED = &sCn9E
+var DatasourcePackageIngestState_DISABLED = &sYy1g
+
+var _DatasourcePackageIngestStates = &sMgiO
+var _DatasourcePackageIngestStates_key = &s2fdl
+var _DatasourcePackageIngestStates_value = &sTJsK
+
+var _DatasourcePackageList = &sGJ4z
+var _DatasourcePackageList_member = &soRjS
+
+var DatasourcePackageUsageInfo = &swJ0Q
+var DatasourcePackageUsageInfo_VolumeUsageInBytes = &sRFH7
+var DatasourcePackageUsageInfo_VolumeUsageUpdateTime = &srgon
+
+var DateFilter = &saLaM
+var DateFilter_StartInclusive = &s2HA3
+var DateFilter_EndInclusive = &saR3s
+
+var _EmailAddress = &sjfig
+
+var _EmailMessage = &sk8UI
+
+var _EntityArn = &sA21X
+
+var EntityType = &sKOhj
+var EntityType_IAM_ROLE = &sTR1E
+var EntityType_IAM_USER = &sPUVc
+
+var ErrorCode = &sqfQd
+var ErrorCode_InvalidGraphArn = &s6bHj
+var ErrorCode_InvalidRequestBody = &sahYN
+var ErrorCode_InternalError = &s3g77
+
+var _ErrorCodeReason = &srUGC
+
+var _ErrorMessage = &suPT3
+
+var Field = &sJTOD
+var Field_SEVERITY = &sXylt
+var Field_STATUS = &s2h5M
+var Field_CREATED_TIME = &sxNlC
+
+var FilterCriteria = &sAieC
+var FilterCriteria_Severity = &sTdDG
+var FilterCriteria_Status = &s95xe
+var FilterCriteria_State = &s7uUv
+var FilterCriteria_EntityArn = &s6Ez1
+var FilterCriteria_CreatedTime = &s89ja
+
+var FlaggedIpAddressDetail = &suJus
+var FlaggedIpAddressDetail_IpAddress = &s88tT
+var FlaggedIpAddressDetail_Reason = &soCNU
+
+var Graph = &s9jVg
+var Graph_Arn = &s24nc
+var Graph_CreatedTime = &sEHzT
+
+var _GraphArn = &s0AHa
+
+var _GraphArnList = &sjdW8
+var _GraphArnList_member = &somFi
+
+var _GraphList = &sxZoZ
+var _GraphList_member = &sG65g
+
+var _HourlyTimeDelta = &sWPp1
+
+var _Id = &stlYD
+
+var ImpossibleTravelDetail = &sbfAx
+var ImpossibleTravelDetail_StartingIpAddress = &sTe6a
+var ImpossibleTravelDetail_EndingIpAddress = &shwQf
+var ImpossibleTravelDetail_StartingLocation = &sIoYq
+var ImpossibleTravelDetail_EndingLocation = &szsPo
+var ImpossibleTravelDetail_HourlyTimeDelta = &shZBq
+
+var Indicator = &sjjf4
+var Indicator_IndicatorType = &slyDW
+var Indicator_IndicatorDetail = &s8ABD
+
+var IndicatorDetail = &sn1hp
+var IndicatorDetail_TTPsObservedDetail = &sKYCy
+var IndicatorDetail_ImpossibleTravelDetail = &siTGe
+var IndicatorDetail_FlaggedIpAddressDetail = &sahvb
+var IndicatorDetail_NewGeolocationDetail = &sqiL3
+var IndicatorDetail_NewAsoDetail = &sU4ss
+var IndicatorDetail_NewUserAgentDetail = &sqAZ0
+var IndicatorDetail_RelatedFindingDetail = &sff5L
+var IndicatorDetail_RelatedFindingGroupDetail = &ssVmS
+
+var _Indicators = &s1vDy
+var _Indicators_member = &spMHh
+
+var IndicatorType = &s4SXY
+var IndicatorType_TTP_OBSERVED = &s95NT
+var IndicatorType_IMPOSSIBLE_TRAVEL = &sQXCi
+var IndicatorType_FLAGGED_IP_ADDRESS = &sp6h1
+var IndicatorType_NEW_GEOLOCATION = &sLuVr
+var IndicatorType_NEW_ASO = &sN6bl
+var IndicatorType_NEW_USER_AGENT = &sPwun
+var IndicatorType_RELATED_FINDING = &s5fvD
+var IndicatorType_RELATED_FINDING_GROUP = &sVnMo
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var InvestigationDetail = &sKUK1
+var InvestigationDetail_InvestigationId = &sCIOC
+var InvestigationDetail_Severity = &skhnF
+var InvestigationDetail_Status = &s1DTY
+var InvestigationDetail_State = &sfwsT
+var InvestigationDetail_CreatedTime = &szcyH
+var InvestigationDetail_EntityArn = &s4kQs
+var InvestigationDetail_EntityType = &siZDC
+
+var _InvestigationDetails = &sBraV
+var _InvestigationDetails_member = &srZdN
+
+var _InvestigationId = &sKyec
+
+var InvitationType = &sJyRP
+var InvitationType_INVITATION = &sAwFn
+var InvitationType_ORGANIZATION = &slWC8
+
+var _IpAddress = &so9yo
+
+var _IsNewForEntireAccount = &swYli
+
+var _LastIngestStateChangeDates = &s3762
+var _LastIngestStateChangeDates_key = &sRKVI
+var _LastIngestStateChangeDates_value = &sPyUV
+
+var _Location = &sL9j0
+
+var _MaxResults = &sXYwW
+
+var MemberDetail = &s8FxI
+var MemberDetail_AccountId = &sOfmn
+var MemberDetail_EmailAddress = &swy61
+var MemberDetail_GraphArn = &sTBwz
+var MemberDetail_MasterId = &sR4tC
+var MemberDetail_AdministratorId = &slyV0
+var MemberDetail_Status = &sivol
+var MemberDetail_DisabledReason = &saOaV
+var MemberDetail_InvitedTime = &smZ6L
+var MemberDetail_UpdatedTime = &srlTs
+var MemberDetail_VolumeUsageInBytes = &shq0B
+var MemberDetail_VolumeUsageUpdatedTime = &sJBBq
+var MemberDetail_PercentOfGraphUtilization = &sGEyh
+var MemberDetail_PercentOfGraphUtilizationUpdatedTime = &szS3C
+var MemberDetail_InvitationType = &smsNJ
+var MemberDetail_VolumeUsageByDatasourcePackage = &slwTI
+var MemberDetail_DatasourcePackageIngestStates = &sjiQk
+
+var _MemberDetailList = &s8Mgy
+var _MemberDetailList_member = &spizk
+
+var MemberDisabledReason = &soHf4
+var MemberDisabledReason_VOLUME_TOO_HIGH = &sg9He
+var MemberDisabledReason_VOLUME_UNKNOWN = &sKgy9
+
+var _MemberResultsLimit = &sJE3X
+
+var MembershipDatasources = &snfAl
+var MembershipDatasources_AccountId = &sApS3
+var MembershipDatasources_GraphArn = &sZSPh
+var MembershipDatasources_DatasourcePackageIngestHistory = &sLxbT
+
+var _MembershipDatasourcesList = &s2GhN
+var _MembershipDatasourcesList_member = &srqId
+
+var MemberStatus = &shjSS
+var MemberStatus_INVITED = &suY6s
+var MemberStatus_VERIFICATION_IN_PROGRESS = &sJA70
+var MemberStatus_VERIFICATION_FAILED = &sEcOL
+var MemberStatus_ENABLED = &s6Fil
+var MemberStatus_ACCEPTED_BUT_DISABLED = &s6sY2
+
+var NewAsoDetail = &s0rXt
+var NewAsoDetail_Aso = &sBYEk
+var NewAsoDetail_IsNewForEntireAccount = &s2GMY
+
+var NewGeolocationDetail = &sWpwo
+var NewGeolocationDetail_Location = &s3A2M
+var NewGeolocationDetail_IpAddress = &sTGAL
+var NewGeolocationDetail_IsNewForEntireAccount = &sETJK
+
+var NewUserAgentDetail = &s2Hiy
+var NewUserAgentDetail_UserAgent = &sSBsy
+var NewUserAgentDetail_IsNewForEntireAccount = &s6gt7
+
+var _PaginationToken = &sMfLZ
+
+var _Percentage = &sPEzu
+
+var _Procedure = &spBF1
+
+var Reason = &sbVip
+var Reason_AWS_THREAT_INTELLIGENCE = &sUqtR
+
+var RelatedFindingDetail = &s2Lj0
+var RelatedFindingDetail_Arn = &s9nq2
+var RelatedFindingDetail_Type = &svcex
+var RelatedFindingDetail_IpAddress = &s8mzT
+
+var RelatedFindingGroupDetail = &sU762
+var RelatedFindingGroupDetail_Id = &s5rcL
+
+var _Resource = &syLCJ
+
+var _ResourceList = &snbaC
+var _ResourceList_member = &sDzJt
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+var ServiceQuotaExceededException_Resources = &sEAoD
+
+var Severity = &s9OxQ
+var Severity_INFORMATIONAL = &sx0EJ
+var Severity_LOW = &sw7BW
+var Severity_MEDIUM = &sFUsB
+var Severity_HIGH = &srLK3
+var Severity_CRITICAL = &s9wpI
+
+var SortCriteria = &spJbs
+var SortCriteria_Field = &sOr1I
+var SortCriteria_SortOrder = &sFNyY
+
+var SortOrder = &sUAS0
+var SortOrder_ASC = &sP1y3
+var SortOrder_DESC = &saJgr
+
+var State = &sinni
+var State_ACTIVE = &suUG7
+var State_ARCHIVED = &s1gsE
+
+var Status = &sc8Ol
+var Status_RUNNING = &sS8tK
+var Status_FAILED = &sfTdt
+var Status_SUCCESSFUL = &sMvTP
+
+var StringFilter = &sLaJv
+var StringFilter_Value = &sHI4T
+
+var _Tactic = &sXUik
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var _Technique = &sLTLU
+
+var _Timestamp = &snIVj
+
+var TimestampForCollection = &sRTVo
+var TimestampForCollection_Timestamp = &s5lSY
+
+var TooManyRequestsException = &srBxz
+var TooManyRequestsException_Message = &suCcj
+
+var TTPsObservedDetail = &skjHD
+var TTPsObservedDetail_Tactic = &spLMT
+var TTPsObservedDetail_Technique = &scrma
+var TTPsObservedDetail_Procedure = &s9nOm
+var TTPsObservedDetail_IpAddress = &szrGt
+var TTPsObservedDetail_APIName = &sUHX1
+var TTPsObservedDetail_APISuccessCount = &satiE
+var TTPsObservedDetail_APIFailureCount = &sUHz9
+
+var _Type = &sxmMB
+
+var UnprocessedAccount = &sq6Rs
+var UnprocessedAccount_AccountId = &snJMz
+var UnprocessedAccount_Reason = &sthS6
+
+var _UnprocessedAccountList = &s41rl
+var _UnprocessedAccountList_member = &shzOJ
+
+var UnprocessedGraph = &s9XTG
+var UnprocessedGraph_GraphArn = &svU3u
+var UnprocessedGraph_Reason = &sJJl2
+
+var _UnprocessedGraphList = &shk3l
+var _UnprocessedGraphList_member = &sRg4W
+
+var _UnprocessedReason = &sa0g2
+
+var _UserAgent = &sCHIb
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+var ValidationException_ErrorCode = &sy5Ki
+var ValidationException_ErrorCodeReason = &ssjgk
+
+var _Value = &s6R8s
+
+var _VolumeUsageByDatasourcePackage = &shn8i
+var _VolumeUsageByDatasourcePackage_key = &sjPVl
+var _VolumeUsageByDatasourcePackage_value = &sCQpQ
+
+var AcceptInvitationRequest = &sYGlq
+var AcceptInvitationRequest_GraphArn = &sXDaD
+
+var BatchGetGraphMemberDatasourcesRequest = &sf4Wg
+var BatchGetGraphMemberDatasourcesRequest_GraphArn = &saeUu
+var BatchGetGraphMemberDatasourcesRequest_AccountIds = &sq4hL
+
+var BatchGetGraphMemberDatasourcesResponse = &sGwz4
+var BatchGetGraphMemberDatasourcesResponse_MemberDatasources = &sucBq
+var BatchGetGraphMemberDatasourcesResponse_UnprocessedAccounts = &sod1L
+
+var BatchGetMembershipDatasourcesRequest = &saIOD
+var BatchGetMembershipDatasourcesRequest_GraphArns = &s8BsK
+
+var BatchGetMembershipDatasourcesResponse = &sC9Uq
+var BatchGetMembershipDatasourcesResponse_MembershipDatasources = &sxUfL
+var BatchGetMembershipDatasourcesResponse_UnprocessedGraphs = &s52JU
+
+var CreateGraphRequest = &sDLsw
+var CreateGraphRequest_Tags = &so5Ik
+
+var CreateGraphResponse = &sRzdN
+var CreateGraphResponse_GraphArn = &szSHW
+
+var CreateMembersRequest = &sh3fx
+var CreateMembersRequest_GraphArn = &sfqTv
+var CreateMembersRequest_Message = &sy8vx
+var CreateMembersRequest_DisableEmailNotification = &sPrC8
+var CreateMembersRequest_Accounts = &swfvA
+
+var CreateMembersResponse = &sZV8M
+var CreateMembersResponse_Members = &sAnND
+var CreateMembersResponse_UnprocessedAccounts = &saZIP
+
+var DeleteGraphRequest = &sSL6b
+var DeleteGraphRequest_GraphArn = &s5V7V
+
+var DeleteMembersRequest = &s4Nd1
+var DeleteMembersRequest_GraphArn = &siGQn
+var DeleteMembersRequest_AccountIds = &sTY8y
+
+var DeleteMembersResponse = &sFXz8
+var DeleteMembersResponse_AccountIds = &ssTKE
+var DeleteMembersResponse_UnprocessedAccounts = &sFVcw
+
+var DescribeOrganizationConfigurationRequest = &sCnoW
+var DescribeOrganizationConfigurationRequest_GraphArn = &skj7m
+
+var DescribeOrganizationConfigurationResponse = &sJbCq
+var DescribeOrganizationConfigurationResponse_AutoEnable = &sMXtq
+
+var DisassociateMembershipRequest = &sMLtS
+var DisassociateMembershipRequest_GraphArn = &sBp4u
+
+var EnableOrganizationAdminAccountRequest = &sTNTm
+var EnableOrganizationAdminAccountRequest_AccountId = &szJrP
+
+var GetInvestigationRequest = &sowqo
+var GetInvestigationRequest_GraphArn = &sWQSP
+var GetInvestigationRequest_InvestigationId = &s4eJq
+
+var GetInvestigationResponse = &sVLTo
+var GetInvestigationResponse_GraphArn = &sBfRa
+var GetInvestigationResponse_InvestigationId = &sZbK3
+var GetInvestigationResponse_EntityArn = &sRbeb
+var GetInvestigationResponse_EntityType = &sRX98
+var GetInvestigationResponse_CreatedTime = &s5bfr
+var GetInvestigationResponse_ScopeStartTime = &sbpiR
+var GetInvestigationResponse_ScopeEndTime = &sy3Ft
+var GetInvestigationResponse_Status = &s2kqb
+var GetInvestigationResponse_Severity = &sWpIx
+var GetInvestigationResponse_State = &sTr8u
+
+var GetMembersRequest = &sm9Xf
+var GetMembersRequest_GraphArn = &sSnfz
+var GetMembersRequest_AccountIds = &sWiXP
+
+var GetMembersResponse = &sYA0M
+var GetMembersResponse_MemberDetails = &sCdSm
+var GetMembersResponse_UnprocessedAccounts = &srui7
+
+var ListDatasourcePackagesRequest = &sGsPo
+var ListDatasourcePackagesRequest_GraphArn = &srZRI
+var ListDatasourcePackagesRequest_NextToken = &s1ez3
+var ListDatasourcePackagesRequest_MaxResults = &suDJU
+
+var ListDatasourcePackagesResponse = &sTvnD
+var ListDatasourcePackagesResponse_DatasourcePackages = &ssxqW
+var ListDatasourcePackagesResponse_NextToken = &sGAFl
+
+var ListGraphsRequest = &s4TcM
+var ListGraphsRequest_NextToken = &sQolr
+var ListGraphsRequest_MaxResults = &sGjhR
+
+var ListGraphsResponse = &skpGs
+var ListGraphsResponse_GraphList = &sW3Kx
+var ListGraphsResponse_NextToken = &sUSru
+
+var ListIndicatorsRequest = &s3le8
+var ListIndicatorsRequest_GraphArn = &s38Zp
+var ListIndicatorsRequest_InvestigationId = &s2HAt
+var ListIndicatorsRequest_IndicatorType = &s0d8s
+var ListIndicatorsRequest_NextToken = &s9vvi
+var ListIndicatorsRequest_MaxResults = &syOTs
+
+var ListIndicatorsResponse = &s1OTL
+var ListIndicatorsResponse_GraphArn = &sRyJt
+var ListIndicatorsResponse_InvestigationId = &sDCPz
+var ListIndicatorsResponse_NextToken = &s344I
+var ListIndicatorsResponse_Indicators = &s5hsg
+
+var ListInvestigationsRequest = &skyLd
+var ListInvestigationsRequest_GraphArn = &sTiPf
+var ListInvestigationsRequest_NextToken = &sHvmB
+var ListInvestigationsRequest_MaxResults = &sk6Bc
+var ListInvestigationsRequest_FilterCriteria = &s3J5Q
+var ListInvestigationsRequest_SortCriteria = &sEynQ
+
+var ListInvestigationsResponse = &su1Km
+var ListInvestigationsResponse_InvestigationDetails = &sSTNb
+var ListInvestigationsResponse_NextToken = &sDjRT
+
+var ListInvitationsRequest = &sqtiX
+var ListInvitationsRequest_NextToken = &sm8Cj
+var ListInvitationsRequest_MaxResults = &sqSRk
+
+var ListInvitationsResponse = &sspi1
+var ListInvitationsResponse_Invitations = &s3mSL
+var ListInvitationsResponse_NextToken = &siBTF
+
+var ListMembersRequest = &sOq50
+var ListMembersRequest_GraphArn = &sUvCU
+var ListMembersRequest_NextToken = &sN4JE
+var ListMembersRequest_MaxResults = &sLulq
+
+var ListMembersResponse = &swTYP
+var ListMembersResponse_MemberDetails = &s8hgi
+var ListMembersResponse_NextToken = &sRf18
+
+var ListOrganizationAdminAccountsRequest = &slleY
+var ListOrganizationAdminAccountsRequest_NextToken = &sRMzZ
+var ListOrganizationAdminAccountsRequest_MaxResults = &shzrf
+
+var ListOrganizationAdminAccountsResponse = &szFvf
+var ListOrganizationAdminAccountsResponse_Administrators = &se72d
+var ListOrganizationAdminAccountsResponse_NextToken = &sriQG
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var RejectInvitationRequest = &s7xqF
+var RejectInvitationRequest_GraphArn = &sBDRg
+
+var StartInvestigationRequest = &sMwpA
+var StartInvestigationRequest_GraphArn = &sbrVJ
+var StartInvestigationRequest_EntityArn = &suIKO
+var StartInvestigationRequest_ScopeStartTime = &sV2PP
+var StartInvestigationRequest_ScopeEndTime = &sTbfv
+
+var StartInvestigationResponse = &sp16h
+var StartInvestigationResponse_InvestigationId = &sARjD
+
+var StartMonitoringMemberRequest = &snWgW
+var StartMonitoringMemberRequest_GraphArn = &sxUQY
+var StartMonitoringMemberRequest_AccountId = &sCBO8
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateDatasourcePackagesRequest = &sLfKa
+var UpdateDatasourcePackagesRequest_GraphArn = &sYqYX
+var UpdateDatasourcePackagesRequest_DatasourcePackages = &sQGnB
+
+var UpdateInvestigationStateRequest = &sYM2h
+var UpdateInvestigationStateRequest_GraphArn = &sc5GC
+var UpdateInvestigationStateRequest_InvestigationId = &sGgqy
+var UpdateInvestigationStateRequest_State = &szleC
+
+var UpdateOrganizationConfigurationRequest = &sgHle
+var UpdateOrganizationConfigurationRequest_GraphArn = &sre98
+var UpdateOrganizationConfigurationRequest_AutoEnable = &sCgr6
+
+var AmazonDetective = &smithy.ServiceSchema{Schema: &svUFI, Version: "2018-10-26"}

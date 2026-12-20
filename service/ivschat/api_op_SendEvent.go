@@ -4,6 +4,8 @@ package ivschat
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/ivschat/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -39,10 +41,43 @@ type SendEventInput struct {
 	RoomIdentifier *string
 
 	// Application-defined metadata to attach to the event sent to clients. The
-	// maximum length of the metadata is 1 KB total.
+	// maximum length of the metadata is 4 KB total.
 	Attributes map[string]string
 
 	noSmithyDocumentSerde
+}
+
+func (v *SendEventInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SendEventRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SendEventInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Attributes != nil {
+		serializeEventAttributes(s, schemas.SendEventRequest_attributes, v.Attributes)
+	}
+	if v.EventName != nil {
+		s.WriteString(schemas.SendEventRequest_eventName, *v.EventName)
+	}
+	if v.RoomIdentifier != nil {
+		s.WriteString(schemas.SendEventRequest_roomIdentifier, *v.RoomIdentifier)
+	}
+}
+func (v *SendEventInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SendEventRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SendEventRequest_attributes:
+			return deserializeEventAttributes(d, schemas.SendEventRequest_attributes, &v.Attributes)
+		case schemas.SendEventRequest_eventName:
+			v.EventName = new(string)
+			return d.ReadString(schemas.SendEventRequest_eventName, v.EventName)
+		case schemas.SendEventRequest_roomIdentifier:
+			v.RoomIdentifier = new(string)
+			return d.ReadString(schemas.SendEventRequest_roomIdentifier, v.RoomIdentifier)
+		}
+		return nil
+	})
 }
 
 type SendEventOutput struct {
@@ -57,13 +92,32 @@ type SendEventOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *SendEventOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SendEventResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SendEventOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.SendEventResponse_id, *v.Id)
+	}
+}
+func (v *SendEventOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SendEventResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SendEventResponse_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.SendEventResponse_id, v.Id)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationSendEventMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpSendEvent{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.SendEvent, schemas.SendEventRequest, schemas.SendEventResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpSendEvent{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.SendEvent, schemas.SendEventRequest, schemas.SendEventResponse), output: &SendEventOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

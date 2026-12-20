@@ -322,6 +322,44 @@ func (ChallengeResponse) Values() []ChallengeResponse {
 	}
 }
 
+type CIMDCacheActionType string
+
+// Enum values for CIMDCacheActionType
+const (
+	CIMDCacheActionTypeRefresh    CIMDCacheActionType = "REFRESH"
+	CIMDCacheActionTypeInvalidate CIMDCacheActionType = "INVALIDATE"
+)
+
+// Values returns all known values for CIMDCacheActionType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CIMDCacheActionType) Values() []CIMDCacheActionType {
+	return []CIMDCacheActionType{
+		"REFRESH",
+		"INVALIDATE",
+	}
+}
+
+type ClientTypeType string
+
+// Enum values for ClientTypeType
+const (
+	ClientTypeTypeRegular ClientTypeType = "REGULAR"
+	ClientTypeTypeDcr     ClientTypeType = "DCR"
+)
+
+// Values returns all known values for ClientTypeType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ClientTypeType) Values() []ClientTypeType {
+	return []ClientTypeType{
+		"REGULAR",
+		"DCR",
+	}
+}
+
 type ColorSchemeModeType string
 
 // Enum values for ColorSchemeModeType
@@ -628,15 +666,17 @@ type ExplicitAuthFlowsType string
 
 // Enum values for ExplicitAuthFlowsType
 const (
-	ExplicitAuthFlowsTypeAdminNoSrpAuth             ExplicitAuthFlowsType = "ADMIN_NO_SRP_AUTH"
-	ExplicitAuthFlowsTypeCustomAuthFlowOnly         ExplicitAuthFlowsType = "CUSTOM_AUTH_FLOW_ONLY"
-	ExplicitAuthFlowsTypeUserPasswordAuth           ExplicitAuthFlowsType = "USER_PASSWORD_AUTH"
-	ExplicitAuthFlowsTypeAllowAdminUserPasswordAuth ExplicitAuthFlowsType = "ALLOW_ADMIN_USER_PASSWORD_AUTH"
-	ExplicitAuthFlowsTypeAllowCustomAuth            ExplicitAuthFlowsType = "ALLOW_CUSTOM_AUTH"
-	ExplicitAuthFlowsTypeAllowUserPasswordAuth      ExplicitAuthFlowsType = "ALLOW_USER_PASSWORD_AUTH"
-	ExplicitAuthFlowsTypeAllowUserSrpAuth           ExplicitAuthFlowsType = "ALLOW_USER_SRP_AUTH"
-	ExplicitAuthFlowsTypeAllowRefreshTokenAuth      ExplicitAuthFlowsType = "ALLOW_REFRESH_TOKEN_AUTH"
-	ExplicitAuthFlowsTypeAllowUserAuth              ExplicitAuthFlowsType = "ALLOW_USER_AUTH"
+	ExplicitAuthFlowsTypeAdminNoSrpAuth                  ExplicitAuthFlowsType = "ADMIN_NO_SRP_AUTH"
+	ExplicitAuthFlowsTypeCustomAuthFlowOnly              ExplicitAuthFlowsType = "CUSTOM_AUTH_FLOW_ONLY"
+	ExplicitAuthFlowsTypeUserPasswordAuth                ExplicitAuthFlowsType = "USER_PASSWORD_AUTH"
+	ExplicitAuthFlowsTypeAllowAdminUserPasswordAuth      ExplicitAuthFlowsType = "ALLOW_ADMIN_USER_PASSWORD_AUTH"
+	ExplicitAuthFlowsTypeAllowCustomAuth                 ExplicitAuthFlowsType = "ALLOW_CUSTOM_AUTH"
+	ExplicitAuthFlowsTypeAllowUserPasswordAuth           ExplicitAuthFlowsType = "ALLOW_USER_PASSWORD_AUTH"
+	ExplicitAuthFlowsTypeAllowUserSrpAuth                ExplicitAuthFlowsType = "ALLOW_USER_SRP_AUTH"
+	ExplicitAuthFlowsTypeAllowRefreshTokenAuth           ExplicitAuthFlowsType = "ALLOW_REFRESH_TOKEN_AUTH"
+	ExplicitAuthFlowsTypeAllowUserAuth                   ExplicitAuthFlowsType = "ALLOW_USER_AUTH"
+	ExplicitAuthFlowsTypeAllowTokenExchangeDelegation    ExplicitAuthFlowsType = "ALLOW_TOKEN_EXCHANGE_DELEGATION"
+	ExplicitAuthFlowsTypeAllowTokenExchangeImpersonation ExplicitAuthFlowsType = "ALLOW_TOKEN_EXCHANGE_IMPERSONATION"
 )
 
 // Values returns all known values for ExplicitAuthFlowsType. Note that this can
@@ -654,6 +694,8 @@ func (ExplicitAuthFlowsType) Values() []ExplicitAuthFlowsType {
 		"ALLOW_USER_SRP_AUTH",
 		"ALLOW_REFRESH_TOKEN_AUTH",
 		"ALLOW_USER_AUTH",
+		"ALLOW_TOKEN_EXCHANGE_DELEGATION",
+		"ALLOW_TOKEN_EXCHANGE_IMPERSONATION",
 	}
 }
 
@@ -737,6 +779,26 @@ const (
 func (InboundFederationLambdaVersionType) Values() []InboundFederationLambdaVersionType {
 	return []InboundFederationLambdaVersionType{
 		"V1_0",
+	}
+}
+
+type IssuedTokenTypeIdentifierType string
+
+// Enum values for IssuedTokenTypeIdentifierType
+const (
+	IssuedTokenTypeIdentifierTypeAccessToken IssuedTokenTypeIdentifierType = "ACCESS_TOKEN"
+	IssuedTokenTypeIdentifierTypeIdToken     IssuedTokenTypeIdentifierType = "ID_TOKEN"
+)
+
+// Values returns all known values for IssuedTokenTypeIdentifierType. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IssuedTokenTypeIdentifierType) Values() []IssuedTokenTypeIdentifierType {
+	return []IssuedTokenTypeIdentifierType{
+		"ACCESS_TOKEN",
+		"ID_TOKEN",
 	}
 }
 
@@ -832,6 +894,25 @@ func (OAuthFlowType) Values() []OAuthFlowType {
 		"code",
 		"implicit",
 		"client_credentials",
+	}
+}
+
+type OAuthTokenTypeType string
+
+// Enum values for OAuthTokenTypeType
+const (
+	OAuthTokenTypeTypeBearer        OAuthTokenTypeType = "Bearer"
+	OAuthTokenTypeTypeNotApplicable OAuthTokenTypeType = "N_A"
+)
+
+// Values returns all known values for OAuthTokenTypeType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (OAuthTokenTypeType) Values() []OAuthTokenTypeType {
+	return []OAuthTokenTypeType{
+		"Bearer",
+		"N_A",
 	}
 }
 
@@ -964,6 +1045,76 @@ func (ReplicaStatusType) Values() []ReplicaStatusType {
 	}
 }
 
+type ResourceServerManagedByType string
+
+// Enum values for ResourceServerManagedByType
+const (
+	ResourceServerManagedByTypeCognito ResourceServerManagedByType = "COGNITO"
+)
+
+// Values returns all known values for ResourceServerManagedByType. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ResourceServerManagedByType) Values() []ResourceServerManagedByType {
+	return []ResourceServerManagedByType{
+		"COGNITO",
+	}
+}
+
+type RestoreStatusType string
+
+// Enum values for RestoreStatusType
+const (
+	RestoreStatusTypePreviewGenerating                    RestoreStatusType = "PREVIEW_GENERATING"
+	RestoreStatusTypePreviewGenerated                     RestoreStatusType = "PREVIEW_GENERATED"
+	RestoreStatusTypePreviewCancelled                     RestoreStatusType = "PREVIEW_CANCELLED"
+	RestoreStatusTypePreviewGenerationFailed              RestoreStatusType = "PREVIEW_GENERATION_FAILED"
+	RestoreStatusTypePreviewExpired                       RestoreStatusType = "PREVIEW_EXPIRED"
+	RestoreStatusTypeRestoring                            RestoreStatusType = "RESTORING"
+	RestoreStatusTypeRestoreCompleted                     RestoreStatusType = "RESTORE_COMPLETED"
+	RestoreStatusTypeTemporaryInternalErrorSeeSupportCase RestoreStatusType = "TEMPORARY_INTERNAL_ERROR_SEE_SUPPORT_CASE"
+	RestoreStatusTypeAwsAborted                           RestoreStatusType = "AWS_ABORTED"
+)
+
+// Values returns all known values for RestoreStatusType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RestoreStatusType) Values() []RestoreStatusType {
+	return []RestoreStatusType{
+		"PREVIEW_GENERATING",
+		"PREVIEW_GENERATED",
+		"PREVIEW_CANCELLED",
+		"PREVIEW_GENERATION_FAILED",
+		"PREVIEW_EXPIRED",
+		"RESTORING",
+		"RESTORE_COMPLETED",
+		"TEMPORARY_INTERNAL_ERROR_SEE_SUPPORT_CASE",
+		"AWS_ABORTED",
+	}
+}
+
+type RevokeAssociatedSessionsType string
+
+// Enum values for RevokeAssociatedSessionsType
+const (
+	RevokeAssociatedSessionsTypeNone   RevokeAssociatedSessionsType = "NONE"
+	RevokeAssociatedSessionsTypeLinked RevokeAssociatedSessionsType = "LINKED"
+)
+
+// Values returns all known values for RevokeAssociatedSessionsType. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RevokeAssociatedSessionsType) Values() []RevokeAssociatedSessionsType {
+	return []RevokeAssociatedSessionsType{
+		"NONE",
+		"LINKED",
+	}
+}
+
 type RiskDecisionType string
 
 // Enum values for RiskDecisionType
@@ -1024,6 +1175,25 @@ func (SecurityPolicyType) Values() []SecurityPolicyType {
 		"TLS_V1",
 		"TLS_V1_2_2021",
 		"TLS_V1_3_2025",
+	}
+}
+
+type SessionTypeType string
+
+// Enum values for SessionTypeType
+const (
+	SessionTypeTypeToken SessionTypeType = "TOKEN"
+	SessionTypeTypeSso   SessionTypeType = "SSO"
+)
+
+// Values returns all known values for SessionTypeType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SessionTypeType) Values() []SessionTypeType {
+	return []SessionTypeType{
+		"TOKEN",
+		"SSO",
 	}
 }
 
@@ -1100,6 +1270,27 @@ func (TimeUnitsType) Values() []TimeUnitsType {
 		"minutes",
 		"hours",
 		"days",
+	}
+}
+
+type TokenTypeIdentifierType string
+
+// Enum values for TokenTypeIdentifierType
+const (
+	TokenTypeIdentifierTypeAccessToken TokenTypeIdentifierType = "ACCESS_TOKEN"
+	TokenTypeIdentifierTypeIdToken     TokenTypeIdentifierType = "ID_TOKEN"
+	TokenTypeIdentifierTypeSaml2       TokenTypeIdentifierType = "SAML2"
+)
+
+// Values returns all known values for TokenTypeIdentifierType. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TokenTypeIdentifierType) Values() []TokenTypeIdentifierType {
+	return []TokenTypeIdentifierType{
+		"ACCESS_TOKEN",
+		"ID_TOKEN",
+		"SAML2",
 	}
 }
 
@@ -1211,6 +1402,25 @@ func (UserPoolTierType) Values() []UserPoolTierType {
 		"LITE",
 		"ESSENTIALS",
 		"PLUS",
+	}
+}
+
+type UserSessionTrackingType string
+
+// Enum values for UserSessionTrackingType
+const (
+	UserSessionTrackingTypeEnabled  UserSessionTrackingType = "ENABLED"
+	UserSessionTrackingTypeDisabled UserSessionTrackingType = "DISABLED"
+)
+
+// Values returns all known values for UserSessionTrackingType. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (UserSessionTrackingType) Values() []UserSessionTrackingType {
+	return []UserSessionTrackingType{
+		"ENABLED",
+		"DISABLED",
 	}
 }
 

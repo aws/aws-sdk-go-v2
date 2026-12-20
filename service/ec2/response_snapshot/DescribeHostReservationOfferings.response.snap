@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeHostReservationOfferingsResponse><nextToken>__NextToken__</nextToken><offeringSet><item><currencyCode>USD</currencyCode><duration>1</duration><hourlyPrice>__HourlyPrice__</hourlyPrice><instanceFamily>__InstanceFamily__</instanceFamily><offeringId>__OfferingId__</offeringId><paymentOption>AllUpfront</paymentOption><upfrontPrice>__UpfrontPrice__</upfrontPrice></item><item><currencyCode>USD</currencyCode><duration>1</duration><hourlyPrice>__HourlyPrice__</hourlyPrice><instanceFamily>__InstanceFamily__</instanceFamily><offeringId>__OfferingId__</offeringId><paymentOption>AllUpfront</paymentOption><upfrontPrice>__UpfrontPrice__</upfrontPrice></item></offeringSet></DescribeHostReservationOfferingsResponse>

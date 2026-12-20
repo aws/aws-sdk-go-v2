@@ -16,9 +16,9 @@ import (
 // using either a containerRecipeArn or an imageRecipeArn . The recipe must be the
 // same type, image or container, as the pipeline's current recipe.
 //
-// UpdateImagePipeline does not support selective updates. The request replaces
-// the pipeline's entire configuration, so include every setting that you want to
-// keep. Any optional property that you omit is removed or reset to its default.
+// This operation doesn't support selective updates. The request replaces the
+// entire pipeline configuration, so include every setting that you want to keep.
+// Any optional property that you omit is removed or reset to its default.
 func (c *Client) UpdateImagePipeline(ctx context.Context, params *UpdateImagePipelineInput, optFns ...func(*Options)) (*UpdateImagePipelineOutput, error) {
 	if params == nil {
 		params = &UpdateImagePipelineInput{}
@@ -84,8 +84,8 @@ type UpdateImagePipelineInput struct {
 	// containerRecipeArn , but not both.
 	ImageRecipeArn *string
 
-	// Contains settings for vulnerability scans that Amazon Inspector runs against
-	// the test instance during image creation.
+	// The updated settings that determine whether and how Amazon Inspector scans the
+	// images that this pipeline creates.
 	ImageScanningConfiguration *types.ImageScanningConfiguration
 
 	// The tags that Image Builder applies to the Image Builder image resource that
@@ -116,7 +116,10 @@ type UpdateImagePipelineInput struct {
 	Status types.PipelineStatus
 
 	// The array of workflow configuration objects for builds that this pipeline
-	// starts. You must also specify executionRole when you provide workflows.
+	// starts. If you specify workflows, they replace the default workflows that Image
+	// Builder otherwise runs for the pipeline's builds. For example, if your list
+	// doesn't include a test workflow, the pipeline's builds don't run one. You must
+	// also specify executionRole when you provide workflows.
 	Workflows []types.WorkflowConfiguration
 
 	noSmithyDocumentSerde
@@ -158,7 +161,9 @@ func (v *UpdateImagePipelineInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.ImageScanningConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTagMap(s, schemas.UpdateImagePipelineRequest_imageTags, v.ImageTags)
+	if v.ImageTags != nil {
+		serializeTagMap(s, schemas.UpdateImagePipelineRequest_imageTags, v.ImageTags)
+	}
 	if v.ImageTestsConfiguration != nil {
 		s.WriteStruct(schemas.UpdateImagePipelineRequest_imageTestsConfiguration)
 		v.ImageTestsConfiguration.SerializeMembers(s)
@@ -180,7 +185,9 @@ func (v *UpdateImagePipelineInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Status != "" {
 		s.WriteString(schemas.UpdateImagePipelineRequest_status, string(v.Status))
 	}
-	serializeWorkflowConfigurationList(s, schemas.UpdateImagePipelineRequest_workflows, v.Workflows)
+	if v.Workflows != nil {
+		serializeWorkflowConfigurationList(s, schemas.UpdateImagePipelineRequest_workflows, v.Workflows)
+	}
 }
 
 type UpdateImagePipelineOutput struct {

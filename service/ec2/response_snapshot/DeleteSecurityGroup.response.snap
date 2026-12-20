@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DeleteSecurityGroupResponse><groupId>__GroupId__</groupId><return>true</return></DeleteSecurityGroupResponse>

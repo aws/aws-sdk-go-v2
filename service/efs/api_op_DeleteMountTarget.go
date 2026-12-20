@@ -4,6 +4,8 @@ package efs
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/efs/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -26,10 +28,13 @@ import (
 // deleting . You can check the mount target deletion by calling the DescribeMountTargets operation,
 // which returns a list of mount target descriptions for the given file system.
 //
-// The operation also requires permissions for the following Amazon EC2 action on
-// the mount target's network interface:
+// Unless you use the [Amazon EFS service-linked role], which performs this action on your behalf by default, this
+// operation also requires permissions for the following Amazon EC2 action on the
+// mount target's network interface:
 //
 //   - ec2:DeleteNetworkInterface
+//
+// [Amazon EFS service-linked role]: https://docs.aws.amazon.com/efs/latest/ug/using-service-linked-roles.html
 func (c *Client) DeleteMountTarget(ctx context.Context, params *DeleteMountTargetInput, optFns ...func(*Options)) (*DeleteMountTargetOutput, error) {
 	if params == nil {
 		params = &DeleteMountTargetInput{}
@@ -55,6 +60,18 @@ type DeleteMountTargetInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteMountTargetInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteMountTargetRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteMountTargetInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MountTargetId != nil {
+		s.WriteString(schemas.DeleteMountTargetRequest_MountTargetId, *v.MountTargetId)
+	}
+}
+
 type DeleteMountTargetOutput struct {
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -62,13 +79,26 @@ type DeleteMountTargetOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteMountTargetOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(nil)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteMountTargetOutput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *DeleteMountTargetOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, nil, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDeleteMountTargetMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpDeleteMountTarget{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteMountTarget, schemas.DeleteMountTargetRequest, nil)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpDeleteMountTarget{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteMountTarget, schemas.DeleteMountTargetRequest, nil), output: &DeleteMountTargetOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

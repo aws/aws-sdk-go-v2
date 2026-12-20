@@ -2,6 +2,134 @@
 
 package types
 
+type ChannelErrorCode string
+
+// Enum values for ChannelErrorCode
+const (
+	ChannelErrorCodeKmsKeyDisabled  ChannelErrorCode = "kms_key_disabled"
+	ChannelErrorCodeKmsAccessDenied ChannelErrorCode = "kms_access_denied"
+	ChannelErrorCodeKmsKeyNotFound  ChannelErrorCode = "kms_key_not_found"
+)
+
+// Values returns all known values for ChannelErrorCode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ChannelErrorCode) Values() []ChannelErrorCode {
+	return []ChannelErrorCode{
+		"kms_key_disabled",
+		"kms_access_denied",
+		"kms_key_not_found",
+	}
+}
+
+type ChannelState string
+
+// Enum values for ChannelState
+const (
+	ChannelStateActive  ChannelState = "active"
+	ChannelStateFailing ChannelState = "failing"
+)
+
+// Values returns all known values for ChannelState. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ChannelState) Values() []ChannelState {
+	return []ChannelState{
+		"active",
+		"failing",
+	}
+}
+
+type ChecksumAlgorithm string
+
+// Enum values for ChecksumAlgorithm
+const (
+	ChecksumAlgorithmCrc32     ChecksumAlgorithm = "CRC32"
+	ChecksumAlgorithmCrc32c    ChecksumAlgorithm = "CRC32C"
+	ChecksumAlgorithmCrc64nvme ChecksumAlgorithm = "CRC64NVME"
+	ChecksumAlgorithmSha1      ChecksumAlgorithm = "SHA1"
+	ChecksumAlgorithmSha256    ChecksumAlgorithm = "SHA256"
+)
+
+// Values returns all known values for ChecksumAlgorithm. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ChecksumAlgorithm) Values() []ChecksumAlgorithm {
+	return []ChecksumAlgorithm{
+		"CRC32",
+		"CRC32C",
+		"CRC64NVME",
+		"SHA1",
+		"SHA256",
+	}
+}
+
+type CompressionCodec string
+
+// Enum values for CompressionCodec
+const (
+	CompressionCodecZstd         CompressionCodec = "zstd"
+	CompressionCodecSnappy       CompressionCodec = "snappy"
+	CompressionCodecGzip         CompressionCodec = "gzip"
+	CompressionCodecUncompressed CompressionCodec = "uncompressed"
+)
+
+// Values returns all known values for CompressionCodec. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CompressionCodec) Values() []CompressionCodec {
+	return []CompressionCodec{
+		"zstd",
+		"snappy",
+		"gzip",
+		"uncompressed",
+	}
+}
+
+type DataFileFormat string
+
+// Enum values for DataFileFormat
+const (
+	DataFileFormatParquet DataFileFormat = "parquet"
+)
+
+// Values returns all known values for DataFileFormat. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DataFileFormat) Values() []DataFileFormat {
+	return []DataFileFormat{
+		"parquet",
+	}
+}
+
+type FindingCategory string
+
+// Enum values for FindingCategory
+const (
+	FindingCategoryAccess   FindingCategory = "access"
+	FindingCategoryMetadata FindingCategory = "metadata"
+	FindingCategoryData     FindingCategory = "data"
+	FindingCategoryInternal FindingCategory = "internal"
+)
+
+// Values returns all known values for FindingCategory. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FindingCategory) Values() []FindingCategory {
+	return []FindingCategory{
+		"access",
+		"metadata",
+		"data",
+		"internal",
+	}
+}
+
 type IcebergCompactionStrategy string
 
 // Enum values for IcebergCompactionStrategy
@@ -63,6 +191,25 @@ func (IcebergSortDirection) Values() []IcebergSortDirection {
 	}
 }
 
+type IncompatibleValuesPolicy string
+
+// Enum values for IncompatibleValuesPolicy
+const (
+	IncompatibleValuesPolicyFail    IncompatibleValuesPolicy = "fail"
+	IncompatibleValuesPolicySetNull IncompatibleValuesPolicy = "setNull"
+)
+
+// Values returns all known values for IncompatibleValuesPolicy. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IncompatibleValuesPolicy) Values() []IncompatibleValuesPolicy {
+	return []IncompatibleValuesPolicy{
+		"fail",
+		"setNull",
+	}
+}
+
 type JobStatus string
 
 // Enum values for JobStatus
@@ -105,6 +252,129 @@ func (MaintenanceStatus) Values() []MaintenanceStatus {
 	}
 }
 
+type MigrationFailureCode string
+
+// Enum values for MigrationFailureCode
+const (
+	MigrationFailureCodeRolePermissions           MigrationFailureCode = "rolePermissions"
+	MigrationFailureCodeSourcePermissions         MigrationFailureCode = "sourcePermissions"
+	MigrationFailureCodeDestinationPermissions    MigrationFailureCode = "destinationPermissions"
+	MigrationFailureCodeResourceNotFound          MigrationFailureCode = "resourceNotFound"
+	MigrationFailureCodeSourceNotSupported        MigrationFailureCode = "sourceNotSupported"
+	MigrationFailureCodeObjectMigrationReport     MigrationFailureCode = "objectMigrationReport"
+	MigrationFailureCodeObjectCompatibilityReport MigrationFailureCode = "objectCompatibilityReport"
+	MigrationFailureCodeTableCompatibilityReport  MigrationFailureCode = "tableCompatibilityReport"
+	MigrationFailureCodeInternalError             MigrationFailureCode = "internalError"
+	MigrationFailureCodeReportBucketNotSupported  MigrationFailureCode = "reportBucketNotSupported"
+)
+
+// Values returns all known values for MigrationFailureCode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (MigrationFailureCode) Values() []MigrationFailureCode {
+	return []MigrationFailureCode{
+		"rolePermissions",
+		"sourcePermissions",
+		"destinationPermissions",
+		"resourceNotFound",
+		"sourceNotSupported",
+		"objectMigrationReport",
+		"objectCompatibilityReport",
+		"tableCompatibilityReport",
+		"internalError",
+		"reportBucketNotSupported",
+	}
+}
+
+type MigrationRequestedState string
+
+// Enum values for MigrationRequestedState
+const (
+	MigrationRequestedStateQueued    MigrationRequestedState = "queued"
+	MigrationRequestedStateCancelled MigrationRequestedState = "cancelled"
+)
+
+// Values returns all known values for MigrationRequestedState. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (MigrationRequestedState) Values() []MigrationRequestedState {
+	return []MigrationRequestedState{
+		"queued",
+		"cancelled",
+	}
+}
+
+type MigrationSourceType string
+
+// Enum values for MigrationSourceType
+const (
+	MigrationSourceTypeGlueTable MigrationSourceType = "glueTable"
+)
+
+// Values returns all known values for MigrationSourceType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (MigrationSourceType) Values() []MigrationSourceType {
+	return []MigrationSourceType{
+		"glueTable",
+	}
+}
+
+type MigrationState string
+
+// Enum values for MigrationState
+const (
+	MigrationStateNew           MigrationState = "new"
+	MigrationStatePlanning      MigrationState = "planning"
+	MigrationStatePendingReview MigrationState = "pendingReview"
+	MigrationStateQueued        MigrationState = "queued"
+	MigrationStateMigrating     MigrationState = "migrating"
+	MigrationStateSucceeded     MigrationState = "succeeded"
+	MigrationStateFailed        MigrationState = "failed"
+	MigrationStateCancelling    MigrationState = "cancelling"
+	MigrationStateCancelled     MigrationState = "cancelled"
+)
+
+// Values returns all known values for MigrationState. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (MigrationState) Values() []MigrationState {
+	return []MigrationState{
+		"new",
+		"planning",
+		"pendingReview",
+		"queued",
+		"migrating",
+		"succeeded",
+		"failed",
+		"cancelling",
+		"cancelled",
+	}
+}
+
+type MigrationType string
+
+// Enum values for MigrationType
+const (
+	MigrationTypeStart MigrationType = "start"
+	MigrationTypeSync  MigrationType = "sync"
+)
+
+// Values returns all known values for MigrationType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (MigrationType) Values() []MigrationType {
+	return []MigrationType{
+		"start",
+		"sync",
+	}
+}
+
 type OpenTableFormat string
 
 // Enum values for OpenTableFormat
@@ -119,6 +389,63 @@ const (
 func (OpenTableFormat) Values() []OpenTableFormat {
 	return []OpenTableFormat{
 		"ICEBERG",
+	}
+}
+
+type PartitionDateSource string
+
+// Enum values for PartitionDateSource
+const (
+	PartitionDateSourceEventTime    PartitionDateSource = "EventTime"
+	PartitionDateSourceDeliveryTime PartitionDateSource = "DeliveryTime"
+)
+
+// Values returns all known values for PartitionDateSource. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PartitionDateSource) Values() []PartitionDateSource {
+	return []PartitionDateSource{
+		"EventTime",
+		"DeliveryTime",
+	}
+}
+
+type PayloadFormat string
+
+// Enum values for PayloadFormat
+const (
+	PayloadFormatJson PayloadFormat = "JSON"
+	PayloadFormatAvro PayloadFormat = "AVRO"
+)
+
+// Values returns all known values for PayloadFormat. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PayloadFormat) Values() []PayloadFormat {
+	return []PayloadFormat{
+		"JSON",
+		"AVRO",
+	}
+}
+
+type ReplicationMetricsStatus string
+
+// Enum values for ReplicationMetricsStatus
+const (
+	ReplicationMetricsStatusEnabled  ReplicationMetricsStatus = "enabled"
+	ReplicationMetricsStatusDisabled ReplicationMetricsStatus = "disabled"
+)
+
+// Values returns all known values for ReplicationMetricsStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ReplicationMetricsStatus) Values() []ReplicationMetricsStatus {
+	return []ReplicationMetricsStatus{
+		"enabled",
+		"disabled",
 	}
 }
 
@@ -195,6 +522,65 @@ func (StorageClass) Values() []StorageClass {
 	return []StorageClass{
 		"STANDARD",
 		"INTELLIGENT_TIERING",
+	}
+}
+
+type StorageLensMetricsCategoryType string
+
+// Enum values for StorageLensMetricsCategoryType
+const (
+	StorageLensMetricsCategoryTypeActivityMetrics    StorageLensMetricsCategoryType = "ActivityMetrics"
+	StorageLensMetricsCategoryTypeMaintenanceMetrics StorageLensMetricsCategoryType = "MaintenanceMetrics"
+	StorageLensMetricsCategoryTypeStorageMetrics     StorageLensMetricsCategoryType = "StorageMetrics"
+)
+
+// Values returns all known values for StorageLensMetricsCategoryType. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (StorageLensMetricsCategoryType) Values() []StorageLensMetricsCategoryType {
+	return []StorageLensMetricsCategoryType{
+		"ActivityMetrics",
+		"MaintenanceMetrics",
+		"StorageMetrics",
+	}
+}
+
+type StorageLensOutputFormat string
+
+// Enum values for StorageLensOutputFormat
+const (
+	StorageLensOutputFormatCsv     StorageLensOutputFormat = "CSV"
+	StorageLensOutputFormatParquet StorageLensOutputFormat = "Parquet"
+)
+
+// Values returns all known values for StorageLensOutputFormat. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (StorageLensOutputFormat) Values() []StorageLensOutputFormat {
+	return []StorageLensOutputFormat{
+		"CSV",
+		"Parquet",
+	}
+}
+
+type StorageLensOutputSchemaVersion string
+
+// Enum values for StorageLensOutputSchemaVersion
+const (
+	StorageLensOutputSchemaVersionV1 StorageLensOutputSchemaVersion = "V_1"
+)
+
+// Values returns all known values for StorageLensOutputSchemaVersion. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (StorageLensOutputSchemaVersion) Values() []StorageLensOutputSchemaVersion {
+	return []StorageLensOutputSchemaVersion{
+		"V_1",
 	}
 }
 
@@ -333,5 +719,24 @@ func (TableType) Values() []TableType {
 	return []TableType{
 		"customer",
 		"aws",
+	}
+}
+
+type UnmatchedSourceFieldsPolicy string
+
+// Enum values for UnmatchedSourceFieldsPolicy
+const (
+	UnmatchedSourceFieldsPolicyFail UnmatchedSourceFieldsPolicy = "fail"
+	UnmatchedSourceFieldsPolicyDrop UnmatchedSourceFieldsPolicy = "drop"
+)
+
+// Values returns all known values for UnmatchedSourceFieldsPolicy. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (UnmatchedSourceFieldsPolicy) Values() []UnmatchedSourceFieldsPolicy {
+	return []UnmatchedSourceFieldsPolicy{
+		"fail",
+		"drop",
 	}
 }

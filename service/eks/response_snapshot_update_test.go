@@ -598,6 +598,13 @@ func TestUpdateResponseSnapshot_CreateCapability(t *testing.T) {
 					ServerUrl:      ptr.String("__ServerUrl__"),
 					EndpointPrefix: ptr.String("__EndpointPrefix__"),
 				},
+				Ack: &types.AckConfigResponse{
+					EnableCrossNamespace: ptr.Bool(true),
+					DisabledServices: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
 			},
 			Tags: map[string]string{
 				"key0": "__Value__",
@@ -743,6 +750,11 @@ func TestUpdateResponseSnapshot_CreateCluster(t *testing.T) {
 				IpFamily:        types.IpFamily("ipv4"),
 				ElasticLoadBalancing: &types.ElasticLoadBalancing{
 					Enabled: ptr.Bool(true),
+					GatewayApi: &types.GatewayApiConfiguration{
+						Crds: &types.CrdManagementConfiguration{
+							Managed: ptr.Bool(true),
+						},
+					},
 				},
 			},
 			Logging: &types.Logging{
@@ -1245,6 +1257,11 @@ func TestUpdateResponseSnapshot_CreatePodIdentityAssociation(t *testing.T) {
 			TargetRoleArn:      ptr.String("__TargetRoleArn__"),
 			ExternalId:         ptr.String("__ExternalId__"),
 			Policy:             ptr.String("__Policy__"),
+			WorkloadIdentityConfig: &types.WorkloadIdentityConfigResponse{
+				Enabled:     ptr.Bool(true),
+				TemplateArn: ptr.String("__TemplateArn__"),
+				ProviderArn: ptr.String("__ProviderArn__"),
+			},
 		},
 	}
 	proto := restjson1.New(schemas.AWSWesleyFrontend)
@@ -1414,6 +1431,13 @@ func TestUpdateResponseSnapshot_DeleteCapability(t *testing.T) {
 					ServerUrl:      ptr.String("__ServerUrl__"),
 					EndpointPrefix: ptr.String("__EndpointPrefix__"),
 				},
+				Ack: &types.AckConfigResponse{
+					EnableCrossNamespace: ptr.Bool(true),
+					DisabledServices: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
 			},
 			Tags: map[string]string{
 				"key0": "__Value__",
@@ -1559,6 +1583,11 @@ func TestUpdateResponseSnapshot_DeleteCluster(t *testing.T) {
 				IpFamily:        types.IpFamily("ipv4"),
 				ElasticLoadBalancing: &types.ElasticLoadBalancing{
 					Enabled: ptr.Bool(true),
+					GatewayApi: &types.GatewayApiConfiguration{
+						Crds: &types.CrdManagementConfiguration{
+							Managed: ptr.Bool(true),
+						},
+					},
 				},
 			},
 			Logging: &types.Logging{
@@ -2061,6 +2090,11 @@ func TestUpdateResponseSnapshot_DeletePodIdentityAssociation(t *testing.T) {
 			TargetRoleArn:      ptr.String("__TargetRoleArn__"),
 			ExternalId:         ptr.String("__ExternalId__"),
 			Policy:             ptr.String("__Policy__"),
+			WorkloadIdentityConfig: &types.WorkloadIdentityConfigResponse{
+				Enabled:     ptr.Bool(true),
+				TemplateArn: ptr.String("__TemplateArn__"),
+				ProviderArn: ptr.String("__ProviderArn__"),
+			},
 		},
 	}
 	proto := restjson1.New(schemas.AWSWesleyFrontend)
@@ -2117,6 +2151,11 @@ func TestUpdateResponseSnapshot_DeregisterCluster(t *testing.T) {
 				IpFamily:        types.IpFamily("ipv4"),
 				ElasticLoadBalancing: &types.ElasticLoadBalancing{
 					Enabled: ptr.Bool(true),
+					GatewayApi: &types.GatewayApiConfiguration{
+						Crds: &types.CrdManagementConfiguration{
+							Managed: ptr.Bool(true),
+						},
+					},
 				},
 			},
 			Logging: &types.Logging{
@@ -2711,6 +2750,13 @@ func TestUpdateResponseSnapshot_DescribeCapability(t *testing.T) {
 					ServerUrl:      ptr.String("__ServerUrl__"),
 					EndpointPrefix: ptr.String("__EndpointPrefix__"),
 				},
+				Ack: &types.AckConfigResponse{
+					EnableCrossNamespace: ptr.Bool(true),
+					DisabledServices: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
 			},
 			Tags: map[string]string{
 				"key0": "__Value__",
@@ -2828,6 +2874,11 @@ func TestUpdateResponseSnapshot_DescribeCluster(t *testing.T) {
 				IpFamily:        types.IpFamily("ipv4"),
 				ElasticLoadBalancing: &types.ElasticLoadBalancing{
 					Enabled: ptr.Bool(true),
+					GatewayApi: &types.GatewayApiConfiguration{
+						Crds: &types.CrdManagementConfiguration{
+							Managed: ptr.Bool(true),
+						},
+					},
 				},
 			},
 			Logging: &types.Logging{
@@ -4108,6 +4159,11 @@ func TestUpdateResponseSnapshot_DescribePodIdentityAssociation(t *testing.T) {
 			TargetRoleArn:      ptr.String("__TargetRoleArn__"),
 			ExternalId:         ptr.String("__ExternalId__"),
 			Policy:             ptr.String("__Policy__"),
+			WorkloadIdentityConfig: &types.WorkloadIdentityConfigResponse{
+				Enabled:     ptr.Bool(true),
+				TemplateArn: ptr.String("__TemplateArn__"),
+				ProviderArn: ptr.String("__ProviderArn__"),
+			},
 		},
 	}
 	proto := restjson1.New(schemas.AWSWesleyFrontend)
@@ -4894,6 +4950,11 @@ func TestUpdateResponseSnapshot_RegisterCluster(t *testing.T) {
 				IpFamily:        types.IpFamily("ipv4"),
 				ElasticLoadBalancing: &types.ElasticLoadBalancing{
 					Enabled: ptr.Bool(true),
+					GatewayApi: &types.GatewayApiConfiguration{
+						Crds: &types.CrdManagementConfiguration{
+							Managed: ptr.Bool(true),
+						},
+					},
 				},
 			},
 			Logging: &types.Logging{
@@ -5654,6 +5715,11 @@ func TestUpdateResponseSnapshot_UpdatePodIdentityAssociation(t *testing.T) {
 			TargetRoleArn:      ptr.String("__TargetRoleArn__"),
 			ExternalId:         ptr.String("__ExternalId__"),
 			Policy:             ptr.String("__Policy__"),
+			WorkloadIdentityConfig: &types.WorkloadIdentityConfigResponse{
+				Enabled:     ptr.Bool(true),
+				TemplateArn: ptr.String("__TemplateArn__"),
+				ProviderArn: ptr.String("__ProviderArn__"),
+			},
 		},
 	}
 	proto := restjson1.New(schemas.AWSWesleyFrontend)

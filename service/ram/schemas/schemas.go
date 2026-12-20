@@ -4,2591 +4,2351 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AcceptResourceShareInvitation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "AcceptResourceShareInvitation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/acceptresourceshareinvitation",
-	Code: 200})
-
-var AssociateResourceShare = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "AssociateResourceShare",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/associateresourceshare",
-	Code: 200})
-
-var AssociateResourceSharePermission = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "AssociateResourceSharePermission",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/associateresourcesharepermission",
-	Code: 200})
-
-var CreatePermission = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "CreatePermission",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/createpermission",
-	Code: 200})
-
-var CreatePermissionVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "CreatePermissionVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/createpermissionversion",
-	Code: 200})
-
-var CreateResourceShare = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "CreateResourceShare",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/createresourceshare",
-	Code: 200})
-
-var DeletePermission = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "DeletePermission",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/deletepermission",
-	Code: 200})
-
-var DeletePermissionVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "DeletePermissionVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/deletepermissionversion",
-	Code: 200})
-
-var DeleteResourceShare = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "DeleteResourceShare",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/deleteresourceshare",
-	Code: 200})
-
-var DisassociateResourceShare = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "DisassociateResourceShare",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/disassociateresourceshare",
-	Code: 200})
-
-var DisassociateResourceSharePermission = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "DisassociateResourceSharePermission",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/disassociateresourcesharepermission",
-	Code: 200})
-
-var EnableSharingWithAwsOrganization = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "EnableSharingWithAwsOrganization",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/enablesharingwithawsorganization",
-	Code: 200})
-
-var GetPermission = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "GetPermission",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/getpermission",
-	Code: 200})
-
-var GetResourcePolicies = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "GetResourcePolicies",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/getresourcepolicies",
-	Code: 200})
-
-var GetResourceShareAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "GetResourceShareAssociations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/getresourceshareassociations",
-	Code: 200})
-
-var GetResourceShareInvitations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "GetResourceShareInvitations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/getresourceshareinvitations",
-	Code: 200})
-
-var GetResourceShares = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "GetResourceShares",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/getresourceshares",
-	Code: 200})
-
-var ListPendingInvitationResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ListPendingInvitationResources",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/listpendinginvitationresources",
-	Code: 200})
-
-var ListPermissionAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ListPermissionAssociations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/listpermissionassociations",
-	Code: 200})
-
-var ListPermissions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ListPermissions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/listpermissions",
-	Code: 200})
-
-var ListPermissionVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ListPermissionVersions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/listpermissionversions",
-	Code: 200})
-
-var ListPrincipals = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ListPrincipals",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/listprincipals",
-	Code: 200})
-
-var ListReplacePermissionAssociationsWork = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ListReplacePermissionAssociationsWork",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/listreplacepermissionassociationswork",
-	Code: 200})
-
-var ListResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ListResources",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/listresources",
-	Code: 200})
-
-var ListResourceSharePermissions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ListResourceSharePermissions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/listresourcesharepermissions",
-	Code: 200})
-
-var ListResourceTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ListResourceTypes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/listresourcetypes",
-	Code: 200})
-
-var ListSourceAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ListSourceAssociations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/listsourceassociations",
-	Code: 200})
-
-var PromotePermissionCreatedFromPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "PromotePermissionCreatedFromPolicy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/promotepermissioncreatedfrompolicy",
-	Code: 200})
-
-var PromoteResourceShareCreatedFromPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "PromoteResourceShareCreatedFromPolicy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/promoteresourcesharecreatedfrompolicy",
-	Code: 200})
-
-var RejectResourceShareInvitation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "RejectResourceShareInvitation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/rejectresourceshareinvitation",
-	Code: 200})
-
-var ReplacePermissionAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ReplacePermissionAssociations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/replacepermissionassociations",
-	Code: 200})
-
-var SetDefaultPermissionVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "SetDefaultPermissionVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/setdefaultpermissionversion",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tagresource",
-	Code: 200})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/untagresource",
-	Code: 200})
-
-var UpdateResourceShare = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "UpdateResourceShare",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/updateresourceshare",
-	Code: 200})
-
-var _AmazonResourceSharing = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "AmazonResourceSharing",
-}, smithy.ShapeTypeService, 0)
-
-var AmazonResourceSharing = smithy.NewServiceSchema(_AmazonResourceSharing, "2018-01-04")
-
-var AssociatedPermission = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "AssociatedPermission",
-}, smithy.ShapeTypeStructure, 8)
-var AssociatedPermission_arn *smithy.Schema
-
-var AssociatedPermission_permissionVersion *smithy.Schema
-
-var AssociatedPermission_defaultVersion *smithy.Schema
-
-var AssociatedPermission_resourceType *smithy.Schema
-
-var AssociatedPermission_status *smithy.Schema
-
-var AssociatedPermission_featureSet *smithy.Schema
-
-var AssociatedPermission_lastUpdatedTime *smithy.Schema
-
-var AssociatedPermission_resourceShareArn *smithy.Schema
-
-var _AssociatedPermissionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "AssociatedPermissionList",
-}, smithy.ShapeTypeList, 1)
-var _AssociatedPermissionList_member *smithy.Schema
-
-var AssociatedSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "AssociatedSource",
-}, smithy.ShapeTypeStructure, 7)
-var AssociatedSource_resourceShareArn *smithy.Schema
-
-var AssociatedSource_sourceId *smithy.Schema
-
-var AssociatedSource_sourceType *smithy.Schema
-
-var AssociatedSource_status *smithy.Schema
-
-var AssociatedSource_lastUpdatedTime *smithy.Schema
-
-var AssociatedSource_creationTime *smithy.Schema
-
-var AssociatedSource_statusMessage *smithy.Schema
-
-var _AssociatedSourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "AssociatedSourceList",
-}, smithy.ShapeTypeList, 1)
-var _AssociatedSourceList_member *smithy.Schema
-
-var _Boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "Boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _DateTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "DateTime",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var IdempotentParameterMismatchException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "IdempotentParameterMismatchException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "IdempotentParameterMismatch",
-		StatusCode: 400})
-var IdempotentParameterMismatchException_message *smithy.Schema
-
-var _Integer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "Integer",
-}, smithy.ShapeTypeInteger, 0)
-
-var InvalidClientTokenException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "InvalidClientTokenException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidClientToken",
-		StatusCode: 400})
-var InvalidClientTokenException_message *smithy.Schema
-
-var InvalidMaxResultsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "InvalidMaxResultsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidMaxResults",
-		StatusCode: 400})
-var InvalidMaxResultsException_message *smithy.Schema
-
-var InvalidNextTokenException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "InvalidNextTokenException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidNextToken",
-		StatusCode: 400})
-var InvalidNextTokenException_message *smithy.Schema
-
-var InvalidParameterException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "InvalidParameterException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidParameter",
-		StatusCode: 400})
-var InvalidParameterException_message *smithy.Schema
-
-var InvalidPolicyException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "InvalidPolicyException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidPolicy",
-		StatusCode: 400})
-var InvalidPolicyException_message *smithy.Schema
-
-var InvalidResourceTypeException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "InvalidResourceTypeException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidResourceType.Unknown",
-		StatusCode: 400})
-var InvalidResourceTypeException_message *smithy.Schema
-
-var InvalidStateTransitionException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "InvalidStateTransitionException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidStateTransitionException.Unknown",
-		StatusCode: 400})
-var InvalidStateTransitionException_message *smithy.Schema
-
-var MalformedArnException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "MalformedArnException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidArn.Malformed",
-		StatusCode: 400})
-var MalformedArnException_message *smithy.Schema
-
-var MalformedPolicyTemplateException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "MalformedPolicyTemplateException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "MalformedPolicyTemplateException",
-		StatusCode: 400})
-var MalformedPolicyTemplateException_message *smithy.Schema
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var MissingRequiredParameterException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "MissingRequiredParameterException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "MissingRequiredParameter",
-		StatusCode: 400})
-var MissingRequiredParameterException_message *smithy.Schema
-
-var OperationNotPermittedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "OperationNotPermittedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "OperationNotPermitted",
-		StatusCode: 400})
-var OperationNotPermittedException_message *smithy.Schema
-
-var PermissionAlreadyExistsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "PermissionAlreadyExistsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409},
-	&smithytraits.AWSQueryError{ErrorCode: "PermissionAlreadyExistsException",
-		StatusCode: 409})
-var PermissionAlreadyExistsException_message *smithy.Schema
-
-var _PermissionArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "PermissionArnList",
-}, smithy.ShapeTypeList, 1)
-var _PermissionArnList_member *smithy.Schema
-
-var PermissionFeatureSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "PermissionFeatureSet",
-}, smithy.ShapeTypeEnum, 3)
-var PermissionFeatureSet_CREATED_FROM_POLICY *smithy.Schema
-
-var PermissionFeatureSet_PROMOTING_TO_STANDARD *smithy.Schema
-
-var PermissionFeatureSet_STANDARD *smithy.Schema
-
-var PermissionLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "PermissionLimitExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "PermissionLimitExceededException",
-		StatusCode: 400})
-var PermissionLimitExceededException_message *smithy.Schema
-
-var _PermissionName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "PermissionName",
-}, smithy.ShapeTypeString, 0)
-
-var PermissionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "PermissionStatus",
-}, smithy.ShapeTypeEnum, 4)
-var PermissionStatus_ATTACHABLE *smithy.Schema
-
-var PermissionStatus_UNATTACHABLE *smithy.Schema
-
-var PermissionStatus_DELETING *smithy.Schema
-
-var PermissionStatus_DELETED *smithy.Schema
-
-var PermissionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "PermissionType",
-}, smithy.ShapeTypeEnum, 2)
-var PermissionType_CUSTOMER_MANAGED *smithy.Schema
-
-var PermissionType_AWS_MANAGED *smithy.Schema
-
-var PermissionTypeFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "PermissionTypeFilter",
-}, smithy.ShapeTypeEnum, 3)
-var PermissionTypeFilter_ALL *smithy.Schema
-
-var PermissionTypeFilter_AWS_MANAGED *smithy.Schema
-
-var PermissionTypeFilter_CUSTOMER_MANAGED *smithy.Schema
-
-var PermissionVersionsLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "PermissionVersionsLimitExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "PermissionVersionsLimitExceededException",
-		StatusCode: 400})
-var PermissionVersionsLimitExceededException_message *smithy.Schema
-
-var _Policy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "Policy",
-}, smithy.ShapeTypeString, 0)
-
-var _PolicyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "PolicyList",
-}, smithy.ShapeTypeList, 1)
-var _PolicyList_member *smithy.Schema
-
-var Principal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "Principal",
-}, smithy.ShapeTypeStructure, 5)
-var Principal_id *smithy.Schema
-
-var Principal_resourceShareArn *smithy.Schema
-
-var Principal_creationTime *smithy.Schema
-
-var Principal_lastUpdatedTime *smithy.Schema
-
-var Principal_external *smithy.Schema
-
-var _PrincipalArnOrIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "PrincipalArnOrIdList",
-}, smithy.ShapeTypeList, 1)
-var _PrincipalArnOrIdList_member *smithy.Schema
-
-var _PrincipalList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "PrincipalList",
-}, smithy.ShapeTypeList, 1)
-var _PrincipalList_member *smithy.Schema
-
-var ReplacePermissionAssociationsWork = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ReplacePermissionAssociationsWork",
-}, smithy.ShapeTypeStructure, 9)
-var ReplacePermissionAssociationsWork_id *smithy.Schema
-
-var ReplacePermissionAssociationsWork_fromPermissionArn *smithy.Schema
-
-var ReplacePermissionAssociationsWork_fromPermissionVersion *smithy.Schema
-
-var ReplacePermissionAssociationsWork_toPermissionArn *smithy.Schema
-
-var ReplacePermissionAssociationsWork_toPermissionVersion *smithy.Schema
-
-var ReplacePermissionAssociationsWork_status *smithy.Schema
-
-var ReplacePermissionAssociationsWork_statusMessage *smithy.Schema
-
-var ReplacePermissionAssociationsWork_creationTime *smithy.Schema
-
-var ReplacePermissionAssociationsWork_lastUpdatedTime *smithy.Schema
-
-var _ReplacePermissionAssociationsWorkIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ReplacePermissionAssociationsWorkIdList",
-}, smithy.ShapeTypeList, 1)
-var _ReplacePermissionAssociationsWorkIdList_member *smithy.Schema
-
-var _ReplacePermissionAssociationsWorkList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ReplacePermissionAssociationsWorkList",
-}, smithy.ShapeTypeList, 1)
-var _ReplacePermissionAssociationsWorkList_member *smithy.Schema
-
-var ReplacePermissionAssociationsWorkStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ReplacePermissionAssociationsWorkStatus",
-}, smithy.ShapeTypeEnum, 3)
-var ReplacePermissionAssociationsWorkStatus_IN_PROGRESS *smithy.Schema
-
-var ReplacePermissionAssociationsWorkStatus_COMPLETED *smithy.Schema
-
-var ReplacePermissionAssociationsWorkStatus_FAILED *smithy.Schema
-
-var Resource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "Resource",
-}, smithy.ShapeTypeStructure, 9)
-var Resource_arn *smithy.Schema
-
-var Resource_type *smithy.Schema
-
-var Resource_resourceShareArn *smithy.Schema
-
-var Resource_resourceGroupArn *smithy.Schema
-
-var Resource_status *smithy.Schema
-
-var Resource_statusMessage *smithy.Schema
-
-var Resource_creationTime *smithy.Schema
-
-var Resource_lastUpdatedTime *smithy.Schema
-
-var Resource_resourceRegionScope *smithy.Schema
-
-var _ResourceArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ResourceArnList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceArnList_member *smithy.Schema
-
-var ResourceArnNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ResourceArnNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidResourceArn.NotFound",
-		StatusCode: 400})
-var ResourceArnNotFoundException_message *smithy.Schema
-
-var _ResourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ResourceList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceList_member *smithy.Schema
-
-var ResourceOwner = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ResourceOwner",
-}, smithy.ShapeTypeEnum, 2)
-var ResourceOwner_SELF *smithy.Schema
-
-var ResourceOwner_OTHER_ACCOUNTS *smithy.Schema
-
-var ResourceRegionScope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ResourceRegionScope",
-}, smithy.ShapeTypeEnum, 2)
-var ResourceRegionScope_REGIONAL *smithy.Schema
-
-var ResourceRegionScope_GLOBAL *smithy.Schema
-
-var ResourceRegionScopeFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ResourceRegionScopeFilter",
-}, smithy.ShapeTypeEnum, 3)
-var ResourceRegionScopeFilter_ALL *smithy.Schema
-
-var ResourceRegionScopeFilter_REGIONAL *smithy.Schema
-
-var ResourceRegionScopeFilter_GLOBAL *smithy.Schema
-
-var ResourceShare = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ResourceShare",
-}, smithy.ShapeTypeStructure, 11)
-var ResourceShare_resourceShareArn *smithy.Schema
-
-var ResourceShare_name *smithy.Schema
-
-var ResourceShare_owningAccountId *smithy.Schema
-
-var ResourceShare_allowExternalPrincipals *smithy.Schema
-
-var ResourceShare_status *smithy.Schema
-
-var ResourceShare_statusMessage *smithy.Schema
-
-var ResourceShare_tags *smithy.Schema
-
-var ResourceShare_creationTime *smithy.Schema
-
-var ResourceShare_lastUpdatedTime *smithy.Schema
-
-var ResourceShare_featureSet *smithy.Schema
-
-var ResourceShare_resourceShareConfiguration *smithy.Schema
-
-var _ResourceShareArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ResourceShareArnList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceShareArnList_member *smithy.Schema
-
-var ResourceShareAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ResourceShareAssociation",
-}, smithy.ShapeTypeStructure, 9)
-var ResourceShareAssociation_resourceShareArn *smithy.Schema
-
-var ResourceShareAssociation_resourceShareName *smithy.Schema
-
-var ResourceShareAssociation_associatedEntity *smithy.Schema
-
-var ResourceShareAssociation_associationType *smithy.Schema
-
-var ResourceShareAssociation_status *smithy.Schema
-
-var ResourceShareAssociation_statusMessage *smithy.Schema
-
-var ResourceShareAssociation_creationTime *smithy.Schema
-
-var ResourceShareAssociation_lastUpdatedTime *smithy.Schema
-
-var ResourceShareAssociation_external *smithy.Schema
-
-var _ResourceShareAssociationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ResourceShareAssociationList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceShareAssociationList_member *smithy.Schema
-
-var ResourceShareAssociationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ResourceShareAssociationStatus",
-}, smithy.ShapeTypeEnum, 8)
-var ResourceShareAssociationStatus_ASSOCIATING *smithy.Schema
-
-var ResourceShareAssociationStatus_ASSOCIATED *smithy.Schema
-
-var ResourceShareAssociationStatus_FAILED *smithy.Schema
-
-var ResourceShareAssociationStatus_DISASSOCIATING *smithy.Schema
-
-var ResourceShareAssociationStatus_DISASSOCIATED *smithy.Schema
-
-var ResourceShareAssociationStatus_SUSPENDED *smithy.Schema
-
-var ResourceShareAssociationStatus_SUSPENDING *smithy.Schema
-
-var ResourceShareAssociationStatus_RESTORING *smithy.Schema
-
-var ResourceShareAssociationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ResourceShareAssociationType",
-}, smithy.ShapeTypeEnum, 3)
-var ResourceShareAssociationType_PRINCIPAL *smithy.Schema
-
-var ResourceShareAssociationType_RESOURCE *smithy.Schema
-
-var ResourceShareAssociationType_SOURCE *smithy.Schema
-
-var ResourceShareConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ResourceShareConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var ResourceShareConfiguration_retainSharingOnAccountLeaveOrganization *smithy.Schema
-
-var ResourceShareFeatureSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ResourceShareFeatureSet",
-}, smithy.ShapeTypeEnum, 3)
-var ResourceShareFeatureSet_CREATED_FROM_POLICY *smithy.Schema
-
-var ResourceShareFeatureSet_PROMOTING_TO_STANDARD *smithy.Schema
-
-var ResourceShareFeatureSet_STANDARD *smithy.Schema
-
-var ResourceShareInvitation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ResourceShareInvitation",
-}, smithy.ShapeTypeStructure, 9)
-var ResourceShareInvitation_resourceShareInvitationArn *smithy.Schema
-
-var ResourceShareInvitation_resourceShareName *smithy.Schema
-
-var ResourceShareInvitation_resourceShareArn *smithy.Schema
-
-var ResourceShareInvitation_senderAccountId *smithy.Schema
-
-var ResourceShareInvitation_receiverAccountId *smithy.Schema
-
-var ResourceShareInvitation_invitationTimestamp *smithy.Schema
-
-var ResourceShareInvitation_status *smithy.Schema
-
-var ResourceShareInvitation_resourceShareAssociations *smithy.Schema
-
-var ResourceShareInvitation_receiverArn *smithy.Schema
-
-var ResourceShareInvitationAlreadyAcceptedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ResourceShareInvitationAlreadyAcceptedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidResourceShareInvitationArn.AlreadyAccepted",
-		StatusCode: 400})
-var ResourceShareInvitationAlreadyAcceptedException_message *smithy.Schema
-
-var ResourceShareInvitationAlreadyRejectedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ResourceShareInvitationAlreadyRejectedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidResourceShareInvitationArn.AlreadyRejected",
-		StatusCode: 400})
-var ResourceShareInvitationAlreadyRejectedException_message *smithy.Schema
-
-var _ResourceShareInvitationArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ResourceShareInvitationArnList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceShareInvitationArnList_member *smithy.Schema
-
-var ResourceShareInvitationArnNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ResourceShareInvitationArnNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidResourceShareInvitationArn.NotFound",
-		StatusCode: 400})
-var ResourceShareInvitationArnNotFoundException_message *smithy.Schema
-
-var ResourceShareInvitationExpiredException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ResourceShareInvitationExpiredException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidResourceShareInvitationArn.Expired",
-		StatusCode: 400})
-var ResourceShareInvitationExpiredException_message *smithy.Schema
-
-var _ResourceShareInvitationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ResourceShareInvitationList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceShareInvitationList_member *smithy.Schema
-
-var ResourceShareInvitationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ResourceShareInvitationStatus",
-}, smithy.ShapeTypeEnum, 4)
-var ResourceShareInvitationStatus_PENDING *smithy.Schema
-
-var ResourceShareInvitationStatus_ACCEPTED *smithy.Schema
-
-var ResourceShareInvitationStatus_REJECTED *smithy.Schema
-
-var ResourceShareInvitationStatus_EXPIRED *smithy.Schema
-
-var ResourceShareLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ResourceShareLimitExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "ResourceShareLimitExceeded",
-		StatusCode: 400})
-var ResourceShareLimitExceededException_message *smithy.Schema
-
-var _ResourceShareList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ResourceShareList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceShareList_member *smithy.Schema
-
-var ResourceSharePermissionDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ResourceSharePermissionDetail",
-}, smithy.ShapeTypeStructure, 13)
-var ResourceSharePermissionDetail_arn *smithy.Schema
-
-var ResourceSharePermissionDetail_version *smithy.Schema
-
-var ResourceSharePermissionDetail_defaultVersion *smithy.Schema
-
-var ResourceSharePermissionDetail_name *smithy.Schema
-
-var ResourceSharePermissionDetail_resourceType *smithy.Schema
-
-var ResourceSharePermissionDetail_permission *smithy.Schema
-
-var ResourceSharePermissionDetail_creationTime *smithy.Schema
-
-var ResourceSharePermissionDetail_lastUpdatedTime *smithy.Schema
-
-var ResourceSharePermissionDetail_isResourceTypeDefault *smithy.Schema
-
-var ResourceSharePermissionDetail_permissionType *smithy.Schema
-
-var ResourceSharePermissionDetail_featureSet *smithy.Schema
-
-var ResourceSharePermissionDetail_status *smithy.Schema
-
-var ResourceSharePermissionDetail_tags *smithy.Schema
-
-var _ResourceSharePermissionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ResourceSharePermissionList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceSharePermissionList_member *smithy.Schema
-
-var ResourceSharePermissionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ResourceSharePermissionSummary",
-}, smithy.ShapeTypeStructure, 12)
-var ResourceSharePermissionSummary_arn *smithy.Schema
-
-var ResourceSharePermissionSummary_version *smithy.Schema
-
-var ResourceSharePermissionSummary_defaultVersion *smithy.Schema
-
-var ResourceSharePermissionSummary_name *smithy.Schema
-
-var ResourceSharePermissionSummary_resourceType *smithy.Schema
-
-var ResourceSharePermissionSummary_status *smithy.Schema
-
-var ResourceSharePermissionSummary_creationTime *smithy.Schema
-
-var ResourceSharePermissionSummary_lastUpdatedTime *smithy.Schema
-
-var ResourceSharePermissionSummary_isResourceTypeDefault *smithy.Schema
-
-var ResourceSharePermissionSummary_permissionType *smithy.Schema
-
-var ResourceSharePermissionSummary_featureSet *smithy.Schema
-
-var ResourceSharePermissionSummary_tags *smithy.Schema
-
-var ResourceShareStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ResourceShareStatus",
-}, smithy.ShapeTypeEnum, 5)
-var ResourceShareStatus_PENDING *smithy.Schema
-
-var ResourceShareStatus_ACTIVE *smithy.Schema
-
-var ResourceShareStatus_FAILED *smithy.Schema
-
-var ResourceShareStatus_DELETING *smithy.Schema
-
-var ResourceShareStatus_DELETED *smithy.Schema
-
-var ResourceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ResourceStatus",
-}, smithy.ShapeTypeEnum, 5)
-var ResourceStatus_AVAILABLE *smithy.Schema
-
-var ResourceStatus_ZONAL_RESOURCE_INACCESSIBLE *smithy.Schema
-
-var ResourceStatus_LIMIT_EXCEEDED *smithy.Schema
-
-var ResourceStatus_UNAVAILABLE *smithy.Schema
-
-var ResourceStatus_PENDING *smithy.Schema
-
-var ServerInternalException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ServerInternalException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500},
-	&smithytraits.AWSQueryError{ErrorCode: "InternalError",
-		StatusCode: 500})
-var ServerInternalException_message *smithy.Schema
-
-var ServiceNameAndResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ServiceNameAndResourceType",
-}, smithy.ShapeTypeStructure, 3)
-var ServiceNameAndResourceType_resourceType *smithy.Schema
-
-var ServiceNameAndResourceType_serviceName *smithy.Schema
-
-var ServiceNameAndResourceType_resourceRegionScope *smithy.Schema
-
-var _ServiceNameAndResourceTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ServiceNameAndResourceTypeList",
-}, smithy.ShapeTypeList, 1)
-var _ServiceNameAndResourceTypeList_member *smithy.Schema
-
-var ServiceUnavailableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ServiceUnavailableException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 503},
-	&smithytraits.AWSQueryError{ErrorCode: "Unavailable",
-		StatusCode: 503})
-var ServiceUnavailableException_message *smithy.Schema
-
-var _SourceArnOrAccountList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "SourceArnOrAccountList",
-}, smithy.ShapeTypeList, 1)
-var _SourceArnOrAccountList_member *smithy.Schema
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_key *smithy.Schema
-
-var Tag_value *smithy.Schema
-
-var TagFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "TagFilter",
-}, smithy.ShapeTypeStructure, 2)
-var TagFilter_tagKey *smithy.Schema
-
-var TagFilter_tagValues *smithy.Schema
-
-var _TagFilters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "TagFilters",
-}, smithy.ShapeTypeList, 1)
-var _TagFilters_member *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var TagLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "TagLimitExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "TagLimitExceeded",
-		StatusCode: 400})
-var TagLimitExceededException_message *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var TagPolicyViolationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "TagPolicyViolationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "TagPolicyViolation",
-		StatusCode: 400})
-var TagPolicyViolationException_message *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var _TagValueList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "TagValueList",
-}, smithy.ShapeTypeList, 1)
-var _TagValueList_member *smithy.Schema
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429},
-	&smithytraits.AWSQueryError{ErrorCode: "ThrottlingException",
-		StatusCode: 429})
-var ThrottlingException_message *smithy.Schema
-
-var UnknownResourceException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "UnknownResourceException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidResourceShareArn.NotFound",
-		StatusCode: 400})
-var UnknownResourceException_message *smithy.Schema
-
-var UnmatchedPolicyPermissionException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "UnmatchedPolicyPermissionException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "UnmatchedPolicyPermissionException",
-		StatusCode: 400})
-var UnmatchedPolicyPermissionException_message *smithy.Schema
-
-var AcceptResourceShareInvitationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "AcceptResourceShareInvitationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AcceptResourceShareInvitationRequest_resourceShareInvitationArn *smithy.Schema
-
-var AcceptResourceShareInvitationRequest_clientToken *smithy.Schema
-
-var AcceptResourceShareInvitationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "AcceptResourceShareInvitationResponse",
-}, smithy.ShapeTypeStructure, 2)
-var AcceptResourceShareInvitationResponse_resourceShareInvitation *smithy.Schema
-
-var AcceptResourceShareInvitationResponse_clientToken *smithy.Schema
-
-var AssociateResourceShareRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "AssociateResourceShareRequest",
-}, smithy.ShapeTypeStructure, 5)
-var AssociateResourceShareRequest_resourceShareArn *smithy.Schema
-
-var AssociateResourceShareRequest_resourceArns *smithy.Schema
-
-var AssociateResourceShareRequest_principals *smithy.Schema
-
-var AssociateResourceShareRequest_clientToken *smithy.Schema
-
-var AssociateResourceShareRequest_sources *smithy.Schema
-
-var AssociateResourceShareResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "AssociateResourceShareResponse",
-}, smithy.ShapeTypeStructure, 2)
-var AssociateResourceShareResponse_resourceShareAssociations *smithy.Schema
-
-var AssociateResourceShareResponse_clientToken *smithy.Schema
-
-var AssociateResourceSharePermissionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "AssociateResourceSharePermissionRequest",
-}, smithy.ShapeTypeStructure, 5)
-var AssociateResourceSharePermissionRequest_resourceShareArn *smithy.Schema
-
-var AssociateResourceSharePermissionRequest_permissionArn *smithy.Schema
-
-var AssociateResourceSharePermissionRequest_replace *smithy.Schema
-
-var AssociateResourceSharePermissionRequest_clientToken *smithy.Schema
-
-var AssociateResourceSharePermissionRequest_permissionVersion *smithy.Schema
-
-var AssociateResourceSharePermissionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "AssociateResourceSharePermissionResponse",
-}, smithy.ShapeTypeStructure, 2)
-var AssociateResourceSharePermissionResponse_returnValue *smithy.Schema
-
-var AssociateResourceSharePermissionResponse_clientToken *smithy.Schema
-
-var CreatePermissionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "CreatePermissionRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreatePermissionRequest_name *smithy.Schema
-
-var CreatePermissionRequest_resourceType *smithy.Schema
-
-var CreatePermissionRequest_policyTemplate *smithy.Schema
-
-var CreatePermissionRequest_clientToken *smithy.Schema
-
-var CreatePermissionRequest_tags *smithy.Schema
-
-var CreatePermissionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "CreatePermissionResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreatePermissionResponse_permission *smithy.Schema
-
-var CreatePermissionResponse_clientToken *smithy.Schema
-
-var CreatePermissionVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "CreatePermissionVersionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreatePermissionVersionRequest_permissionArn *smithy.Schema
-
-var CreatePermissionVersionRequest_policyTemplate *smithy.Schema
-
-var CreatePermissionVersionRequest_clientToken *smithy.Schema
-
-var CreatePermissionVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "CreatePermissionVersionResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreatePermissionVersionResponse_permission *smithy.Schema
-
-var CreatePermissionVersionResponse_clientToken *smithy.Schema
-
-var CreateResourceShareRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "CreateResourceShareRequest",
-}, smithy.ShapeTypeStructure, 9)
-var CreateResourceShareRequest_name *smithy.Schema
-
-var CreateResourceShareRequest_resourceArns *smithy.Schema
-
-var CreateResourceShareRequest_principals *smithy.Schema
-
-var CreateResourceShareRequest_tags *smithy.Schema
-
-var CreateResourceShareRequest_allowExternalPrincipals *smithy.Schema
-
-var CreateResourceShareRequest_clientToken *smithy.Schema
-
-var CreateResourceShareRequest_permissionArns *smithy.Schema
-
-var CreateResourceShareRequest_sources *smithy.Schema
-
-var CreateResourceShareRequest_resourceShareConfiguration *smithy.Schema
-
-var CreateResourceShareResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "CreateResourceShareResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateResourceShareResponse_resourceShare *smithy.Schema
-
-var CreateResourceShareResponse_clientToken *smithy.Schema
-
-var DeletePermissionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "DeletePermissionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeletePermissionRequest_permissionArn *smithy.Schema
-
-var DeletePermissionRequest_clientToken *smithy.Schema
-
-var DeletePermissionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "DeletePermissionResponse",
-}, smithy.ShapeTypeStructure, 3)
-var DeletePermissionResponse_returnValue *smithy.Schema
-
-var DeletePermissionResponse_clientToken *smithy.Schema
-
-var DeletePermissionResponse_permissionStatus *smithy.Schema
-
-var DeletePermissionVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "DeletePermissionVersionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeletePermissionVersionRequest_permissionArn *smithy.Schema
-
-var DeletePermissionVersionRequest_permissionVersion *smithy.Schema
-
-var DeletePermissionVersionRequest_clientToken *smithy.Schema
-
-var DeletePermissionVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "DeletePermissionVersionResponse",
-}, smithy.ShapeTypeStructure, 3)
-var DeletePermissionVersionResponse_returnValue *smithy.Schema
-
-var DeletePermissionVersionResponse_clientToken *smithy.Schema
-
-var DeletePermissionVersionResponse_permissionStatus *smithy.Schema
-
-var DeleteResourceShareRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "DeleteResourceShareRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteResourceShareRequest_resourceShareArn *smithy.Schema
-
-var DeleteResourceShareRequest_clientToken *smithy.Schema
-
-var DeleteResourceShareResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "DeleteResourceShareResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteResourceShareResponse_returnValue *smithy.Schema
-
-var DeleteResourceShareResponse_clientToken *smithy.Schema
-
-var DisassociateResourceShareRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "DisassociateResourceShareRequest",
-}, smithy.ShapeTypeStructure, 5)
-var DisassociateResourceShareRequest_resourceShareArn *smithy.Schema
-
-var DisassociateResourceShareRequest_resourceArns *smithy.Schema
-
-var DisassociateResourceShareRequest_principals *smithy.Schema
-
-var DisassociateResourceShareRequest_clientToken *smithy.Schema
-
-var DisassociateResourceShareRequest_sources *smithy.Schema
-
-var DisassociateResourceShareResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "DisassociateResourceShareResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DisassociateResourceShareResponse_resourceShareAssociations *smithy.Schema
-
-var DisassociateResourceShareResponse_clientToken *smithy.Schema
-
-var DisassociateResourceSharePermissionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "DisassociateResourceSharePermissionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DisassociateResourceSharePermissionRequest_resourceShareArn *smithy.Schema
-
-var DisassociateResourceSharePermissionRequest_permissionArn *smithy.Schema
-
-var DisassociateResourceSharePermissionRequest_clientToken *smithy.Schema
-
-var DisassociateResourceSharePermissionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "DisassociateResourceSharePermissionResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DisassociateResourceSharePermissionResponse_returnValue *smithy.Schema
-
-var DisassociateResourceSharePermissionResponse_clientToken *smithy.Schema
-
-var EnableSharingWithAwsOrganizationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "EnableSharingWithAwsOrganizationRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var EnableSharingWithAwsOrganizationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "EnableSharingWithAwsOrganizationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var EnableSharingWithAwsOrganizationResponse_returnValue *smithy.Schema
-
-var GetPermissionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "GetPermissionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetPermissionRequest_permissionArn *smithy.Schema
-
-var GetPermissionRequest_permissionVersion *smithy.Schema
-
-var GetPermissionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "GetPermissionResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetPermissionResponse_permission *smithy.Schema
-
-var GetResourcePoliciesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "GetResourcePoliciesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var GetResourcePoliciesRequest_resourceArns *smithy.Schema
-
-var GetResourcePoliciesRequest_principal *smithy.Schema
-
-var GetResourcePoliciesRequest_nextToken *smithy.Schema
-
-var GetResourcePoliciesRequest_maxResults *smithy.Schema
-
-var GetResourcePoliciesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "GetResourcePoliciesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetResourcePoliciesResponse_policies *smithy.Schema
-
-var GetResourcePoliciesResponse_nextToken *smithy.Schema
-
-var GetResourceShareAssociationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "GetResourceShareAssociationsRequest",
-}, smithy.ShapeTypeStructure, 7)
-var GetResourceShareAssociationsRequest_associationType *smithy.Schema
-
-var GetResourceShareAssociationsRequest_resourceShareArns *smithy.Schema
-
-var GetResourceShareAssociationsRequest_resourceArn *smithy.Schema
-
-var GetResourceShareAssociationsRequest_principal *smithy.Schema
-
-var GetResourceShareAssociationsRequest_associationStatus *smithy.Schema
-
-var GetResourceShareAssociationsRequest_nextToken *smithy.Schema
-
-var GetResourceShareAssociationsRequest_maxResults *smithy.Schema
-
-var GetResourceShareAssociationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "GetResourceShareAssociationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetResourceShareAssociationsResponse_resourceShareAssociations *smithy.Schema
-
-var GetResourceShareAssociationsResponse_nextToken *smithy.Schema
-
-var GetResourceShareInvitationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "GetResourceShareInvitationsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var GetResourceShareInvitationsRequest_resourceShareInvitationArns *smithy.Schema
-
-var GetResourceShareInvitationsRequest_resourceShareArns *smithy.Schema
-
-var GetResourceShareInvitationsRequest_nextToken *smithy.Schema
-
-var GetResourceShareInvitationsRequest_maxResults *smithy.Schema
-
-var GetResourceShareInvitationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "GetResourceShareInvitationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetResourceShareInvitationsResponse_resourceShareInvitations *smithy.Schema
-
-var GetResourceShareInvitationsResponse_nextToken *smithy.Schema
-
-var GetResourceSharesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "GetResourceSharesRequest",
-}, smithy.ShapeTypeStructure, 9)
-var GetResourceSharesRequest_resourceShareArns *smithy.Schema
-
-var GetResourceSharesRequest_resourceShareStatus *smithy.Schema
-
-var GetResourceSharesRequest_resourceOwner *smithy.Schema
-
-var GetResourceSharesRequest_name *smithy.Schema
-
-var GetResourceSharesRequest_tagFilters *smithy.Schema
-
-var GetResourceSharesRequest_nextToken *smithy.Schema
-
-var GetResourceSharesRequest_maxResults *smithy.Schema
-
-var GetResourceSharesRequest_permissionArn *smithy.Schema
-
-var GetResourceSharesRequest_permissionVersion *smithy.Schema
-
-var GetResourceSharesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "GetResourceSharesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetResourceSharesResponse_resourceShares *smithy.Schema
-
-var GetResourceSharesResponse_nextToken *smithy.Schema
-
-var ListPendingInvitationResourcesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ListPendingInvitationResourcesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListPendingInvitationResourcesRequest_resourceShareInvitationArn *smithy.Schema
-
-var ListPendingInvitationResourcesRequest_nextToken *smithy.Schema
-
-var ListPendingInvitationResourcesRequest_maxResults *smithy.Schema
-
-var ListPendingInvitationResourcesRequest_resourceRegionScope *smithy.Schema
-
-var ListPendingInvitationResourcesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ListPendingInvitationResourcesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListPendingInvitationResourcesResponse_resources *smithy.Schema
-
-var ListPendingInvitationResourcesResponse_nextToken *smithy.Schema
-
-var ListPermissionAssociationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ListPermissionAssociationsRequest",
-}, smithy.ShapeTypeStructure, 8)
-var ListPermissionAssociationsRequest_permissionArn *smithy.Schema
-
-var ListPermissionAssociationsRequest_permissionVersion *smithy.Schema
-
-var ListPermissionAssociationsRequest_associationStatus *smithy.Schema
-
-var ListPermissionAssociationsRequest_resourceType *smithy.Schema
-
-var ListPermissionAssociationsRequest_featureSet *smithy.Schema
-
-var ListPermissionAssociationsRequest_defaultVersion *smithy.Schema
-
-var ListPermissionAssociationsRequest_nextToken *smithy.Schema
-
-var ListPermissionAssociationsRequest_maxResults *smithy.Schema
-
-var ListPermissionAssociationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ListPermissionAssociationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListPermissionAssociationsResponse_permissions *smithy.Schema
-
-var ListPermissionAssociationsResponse_nextToken *smithy.Schema
-
-var ListPermissionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ListPermissionsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListPermissionsRequest_resourceType *smithy.Schema
-
-var ListPermissionsRequest_nextToken *smithy.Schema
-
-var ListPermissionsRequest_maxResults *smithy.Schema
-
-var ListPermissionsRequest_permissionType *smithy.Schema
-
-var ListPermissionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ListPermissionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListPermissionsResponse_permissions *smithy.Schema
-
-var ListPermissionsResponse_nextToken *smithy.Schema
-
-var ListPermissionVersionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ListPermissionVersionsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListPermissionVersionsRequest_permissionArn *smithy.Schema
-
-var ListPermissionVersionsRequest_nextToken *smithy.Schema
-
-var ListPermissionVersionsRequest_maxResults *smithy.Schema
-
-var ListPermissionVersionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ListPermissionVersionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListPermissionVersionsResponse_permissions *smithy.Schema
-
-var ListPermissionVersionsResponse_nextToken *smithy.Schema
-
-var ListPrincipalsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ListPrincipalsRequest",
-}, smithy.ShapeTypeStructure, 7)
-var ListPrincipalsRequest_resourceOwner *smithy.Schema
-
-var ListPrincipalsRequest_resourceArn *smithy.Schema
-
-var ListPrincipalsRequest_principals *smithy.Schema
-
-var ListPrincipalsRequest_resourceType *smithy.Schema
-
-var ListPrincipalsRequest_resourceShareArns *smithy.Schema
-
-var ListPrincipalsRequest_nextToken *smithy.Schema
-
-var ListPrincipalsRequest_maxResults *smithy.Schema
-
-var ListPrincipalsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ListPrincipalsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListPrincipalsResponse_principals *smithy.Schema
-
-var ListPrincipalsResponse_nextToken *smithy.Schema
-
-var ListReplacePermissionAssociationsWorkRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ListReplacePermissionAssociationsWorkRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListReplacePermissionAssociationsWorkRequest_workIds *smithy.Schema
-
-var ListReplacePermissionAssociationsWorkRequest_status *smithy.Schema
-
-var ListReplacePermissionAssociationsWorkRequest_nextToken *smithy.Schema
-
-var ListReplacePermissionAssociationsWorkRequest_maxResults *smithy.Schema
-
-var ListReplacePermissionAssociationsWorkResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ListReplacePermissionAssociationsWorkResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListReplacePermissionAssociationsWorkResponse_replacePermissionAssociationsWorks *smithy.Schema
-
-var ListReplacePermissionAssociationsWorkResponse_nextToken *smithy.Schema
-
-var ListResourceSharePermissionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ListResourceSharePermissionsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListResourceSharePermissionsRequest_resourceShareArn *smithy.Schema
-
-var ListResourceSharePermissionsRequest_nextToken *smithy.Schema
-
-var ListResourceSharePermissionsRequest_maxResults *smithy.Schema
-
-var ListResourceSharePermissionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ListResourceSharePermissionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListResourceSharePermissionsResponse_permissions *smithy.Schema
-
-var ListResourceSharePermissionsResponse_nextToken *smithy.Schema
-
-var ListResourcesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ListResourcesRequest",
-}, smithy.ShapeTypeStructure, 8)
-var ListResourcesRequest_resourceOwner *smithy.Schema
-
-var ListResourcesRequest_principal *smithy.Schema
-
-var ListResourcesRequest_resourceType *smithy.Schema
-
-var ListResourcesRequest_resourceArns *smithy.Schema
-
-var ListResourcesRequest_resourceShareArns *smithy.Schema
-
-var ListResourcesRequest_nextToken *smithy.Schema
-
-var ListResourcesRequest_maxResults *smithy.Schema
-
-var ListResourcesRequest_resourceRegionScope *smithy.Schema
-
-var ListResourcesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ListResourcesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListResourcesResponse_resources *smithy.Schema
-
-var ListResourcesResponse_nextToken *smithy.Schema
-
-var ListResourceTypesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ListResourceTypesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListResourceTypesRequest_nextToken *smithy.Schema
-
-var ListResourceTypesRequest_maxResults *smithy.Schema
-
-var ListResourceTypesRequest_resourceRegionScope *smithy.Schema
-
-var ListResourceTypesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ListResourceTypesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListResourceTypesResponse_resourceTypes *smithy.Schema
-
-var ListResourceTypesResponse_nextToken *smithy.Schema
-
-var ListSourceAssociationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ListSourceAssociationsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ListSourceAssociationsRequest_resourceShareArns *smithy.Schema
-
-var ListSourceAssociationsRequest_sourceId *smithy.Schema
-
-var ListSourceAssociationsRequest_sourceType *smithy.Schema
-
-var ListSourceAssociationsRequest_associationStatus *smithy.Schema
-
-var ListSourceAssociationsRequest_nextToken *smithy.Schema
-
-var ListSourceAssociationsRequest_maxResults *smithy.Schema
-
-var ListSourceAssociationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ListSourceAssociationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListSourceAssociationsResponse_sourceAssociations *smithy.Schema
-
-var ListSourceAssociationsResponse_nextToken *smithy.Schema
-
-var PromotePermissionCreatedFromPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "PromotePermissionCreatedFromPolicyRequest",
-}, smithy.ShapeTypeStructure, 3)
-var PromotePermissionCreatedFromPolicyRequest_permissionArn *smithy.Schema
-
-var PromotePermissionCreatedFromPolicyRequest_name *smithy.Schema
-
-var PromotePermissionCreatedFromPolicyRequest_clientToken *smithy.Schema
-
-var PromotePermissionCreatedFromPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "PromotePermissionCreatedFromPolicyResponse",
-}, smithy.ShapeTypeStructure, 2)
-var PromotePermissionCreatedFromPolicyResponse_permission *smithy.Schema
-
-var PromotePermissionCreatedFromPolicyResponse_clientToken *smithy.Schema
-
-var PromoteResourceShareCreatedFromPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "PromoteResourceShareCreatedFromPolicyRequest",
-}, smithy.ShapeTypeStructure, 1)
-var PromoteResourceShareCreatedFromPolicyRequest_resourceShareArn *smithy.Schema
-
-var PromoteResourceShareCreatedFromPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "PromoteResourceShareCreatedFromPolicyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var PromoteResourceShareCreatedFromPolicyResponse_returnValue *smithy.Schema
-
-var RejectResourceShareInvitationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "RejectResourceShareInvitationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var RejectResourceShareInvitationRequest_resourceShareInvitationArn *smithy.Schema
-
-var RejectResourceShareInvitationRequest_clientToken *smithy.Schema
-
-var RejectResourceShareInvitationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "RejectResourceShareInvitationResponse",
-}, smithy.ShapeTypeStructure, 2)
-var RejectResourceShareInvitationResponse_resourceShareInvitation *smithy.Schema
-
-var RejectResourceShareInvitationResponse_clientToken *smithy.Schema
-
-var ReplacePermissionAssociationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ReplacePermissionAssociationsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ReplacePermissionAssociationsRequest_fromPermissionArn *smithy.Schema
-
-var ReplacePermissionAssociationsRequest_fromPermissionVersion *smithy.Schema
-
-var ReplacePermissionAssociationsRequest_toPermissionArn *smithy.Schema
-
-var ReplacePermissionAssociationsRequest_clientToken *smithy.Schema
-
-var ReplacePermissionAssociationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "ReplacePermissionAssociationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ReplacePermissionAssociationsResponse_replacePermissionAssociationsWork *smithy.Schema
-
-var ReplacePermissionAssociationsResponse_clientToken *smithy.Schema
-
-var SetDefaultPermissionVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "SetDefaultPermissionVersionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var SetDefaultPermissionVersionRequest_permissionArn *smithy.Schema
-
-var SetDefaultPermissionVersionRequest_permissionVersion *smithy.Schema
-
-var SetDefaultPermissionVersionRequest_clientToken *smithy.Schema
-
-var SetDefaultPermissionVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "SetDefaultPermissionVersionResponse",
-}, smithy.ShapeTypeStructure, 2)
-var SetDefaultPermissionVersionResponse_returnValue *smithy.Schema
-
-var SetDefaultPermissionVersionResponse_clientToken *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 3)
-var TagResourceRequest_resourceShareArn *smithy.Schema
-
-var TagResourceRequest_tags *smithy.Schema
-
-var TagResourceRequest_resourceArn *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UntagResourceRequest_resourceShareArn *smithy.Schema
-
-var UntagResourceRequest_tagKeys *smithy.Schema
-
-var UntagResourceRequest_resourceArn *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateResourceShareRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "UpdateResourceShareRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateResourceShareRequest_resourceShareArn *smithy.Schema
-
-var UpdateResourceShareRequest_name *smithy.Schema
-
-var UpdateResourceShareRequest_allowExternalPrincipals *smithy.Schema
-
-var UpdateResourceShareRequest_clientToken *smithy.Schema
-
-var UpdateResourceShareResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ram",
-	Name:      "UpdateResourceShareResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateResourceShareResponse_resourceShare *smithy.Schema
-
-var UpdateResourceShareResponse_clientToken *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	PermissionFeatureSet_CREATED_FROM_POLICY = PermissionFeatureSet.AddMember("CREATED_FROM_POLICY", smithyprelude.Unit)
-
-	PermissionFeatureSet_PROMOTING_TO_STANDARD = PermissionFeatureSet.AddMember("PROMOTING_TO_STANDARD", smithyprelude.Unit)
-
-	PermissionFeatureSet_STANDARD = PermissionFeatureSet.AddMember("STANDARD", smithyprelude.Unit)
-
-	AssociatedPermission_arn = AssociatedPermission.AddMember("arn", _String)
-
-	AssociatedPermission_permissionVersion = AssociatedPermission.AddMember("permissionVersion", _String)
-
-	AssociatedPermission_defaultVersion = AssociatedPermission.AddMember("defaultVersion", _Boolean)
-
-	AssociatedPermission_resourceType = AssociatedPermission.AddMember("resourceType", _String)
-
-	AssociatedPermission_status = AssociatedPermission.AddMember("status", _String)
-
-	AssociatedPermission_featureSet = AssociatedPermission.AddMember("featureSet", PermissionFeatureSet)
-
-	AssociatedPermission_lastUpdatedTime = AssociatedPermission.AddMember("lastUpdatedTime", _DateTime)
-
-	AssociatedPermission_resourceShareArn = AssociatedPermission.AddMember("resourceShareArn", _String)
-
-	_AssociatedPermissionList_member = _AssociatedPermissionList.AddMember("member", AssociatedPermission, &smithytraits.XMLName{Name: "item"})
-
-	AssociatedSource_resourceShareArn = AssociatedSource.AddMember("resourceShareArn", _String)
-
-	AssociatedSource_sourceId = AssociatedSource.AddMember("sourceId", _String)
-
-	AssociatedSource_sourceType = AssociatedSource.AddMember("sourceType", _String)
-
-	AssociatedSource_status = AssociatedSource.AddMember("status", _String)
-
-	AssociatedSource_lastUpdatedTime = AssociatedSource.AddMember("lastUpdatedTime", _DateTime)
-
-	AssociatedSource_creationTime = AssociatedSource.AddMember("creationTime", _DateTime)
-
-	AssociatedSource_statusMessage = AssociatedSource.AddMember("statusMessage", _String)
-
-	_AssociatedSourceList_member = _AssociatedSourceList.AddMember("member", AssociatedSource, &smithytraits.XMLName{Name: "item"})
-
-	IdempotentParameterMismatchException_message = IdempotentParameterMismatchException.AddMember("message", _String)
-
-	InvalidClientTokenException_message = InvalidClientTokenException.AddMember("message", _String)
-
-	InvalidMaxResultsException_message = InvalidMaxResultsException.AddMember("message", _String)
-
-	InvalidNextTokenException_message = InvalidNextTokenException.AddMember("message", _String)
-
-	InvalidParameterException_message = InvalidParameterException.AddMember("message", _String)
-
-	InvalidPolicyException_message = InvalidPolicyException.AddMember("message", _String)
-
-	InvalidResourceTypeException_message = InvalidResourceTypeException.AddMember("message", _String)
-
-	InvalidStateTransitionException_message = InvalidStateTransitionException.AddMember("message", _String)
-
-	MalformedArnException_message = MalformedArnException.AddMember("message", _String)
-
-	MalformedPolicyTemplateException_message = MalformedPolicyTemplateException.AddMember("message", _String)
-
-	MissingRequiredParameterException_message = MissingRequiredParameterException.AddMember("message", _String)
-
-	OperationNotPermittedException_message = OperationNotPermittedException.AddMember("message", _String)
-
-	PermissionAlreadyExistsException_message = PermissionAlreadyExistsException.AddMember("message", _String)
-
-	_PermissionArnList_member = _PermissionArnList.AddMember("member", _String, &smithytraits.XMLName{Name: "item"})
-
-	PermissionLimitExceededException_message = PermissionLimitExceededException.AddMember("message", _String)
-
-	PermissionStatus_ATTACHABLE = PermissionStatus.AddMember("ATTACHABLE", smithyprelude.Unit)
-
-	PermissionStatus_UNATTACHABLE = PermissionStatus.AddMember("UNATTACHABLE", smithyprelude.Unit)
-
-	PermissionStatus_DELETING = PermissionStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	PermissionStatus_DELETED = PermissionStatus.AddMember("DELETED", smithyprelude.Unit)
-
-	PermissionType_CUSTOMER_MANAGED = PermissionType.AddMember("CUSTOMER_MANAGED", smithyprelude.Unit)
-
-	PermissionType_AWS_MANAGED = PermissionType.AddMember("AWS_MANAGED", smithyprelude.Unit)
-
-	PermissionTypeFilter_ALL = PermissionTypeFilter.AddMember("ALL", smithyprelude.Unit)
-
-	PermissionTypeFilter_AWS_MANAGED = PermissionTypeFilter.AddMember("AWS_MANAGED", smithyprelude.Unit)
-
-	PermissionTypeFilter_CUSTOMER_MANAGED = PermissionTypeFilter.AddMember("CUSTOMER_MANAGED", smithyprelude.Unit)
-
-	PermissionVersionsLimitExceededException_message = PermissionVersionsLimitExceededException.AddMember("message", _String)
-
-	_PolicyList_member = _PolicyList.AddMember("member", _Policy, &smithytraits.XMLName{Name: "item"})
-
-	Principal_id = Principal.AddMember("id", _String)
-
-	Principal_resourceShareArn = Principal.AddMember("resourceShareArn", _String)
-
-	Principal_creationTime = Principal.AddMember("creationTime", _DateTime)
-
-	Principal_lastUpdatedTime = Principal.AddMember("lastUpdatedTime", _DateTime)
-
-	Principal_external = Principal.AddMember("external", _Boolean)
-
-	_PrincipalArnOrIdList_member = _PrincipalArnOrIdList.AddMember("member", _String, &smithytraits.XMLName{Name: "item"})
-
-	_PrincipalList_member = _PrincipalList.AddMember("member", Principal, &smithytraits.XMLName{Name: "item"})
-
-	ReplacePermissionAssociationsWorkStatus_IN_PROGRESS = ReplacePermissionAssociationsWorkStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	ReplacePermissionAssociationsWorkStatus_COMPLETED = ReplacePermissionAssociationsWorkStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	ReplacePermissionAssociationsWorkStatus_FAILED = ReplacePermissionAssociationsWorkStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	ReplacePermissionAssociationsWork_id = ReplacePermissionAssociationsWork.AddMember("id", _String)
-
-	ReplacePermissionAssociationsWork_fromPermissionArn = ReplacePermissionAssociationsWork.AddMember("fromPermissionArn", _String)
-
-	ReplacePermissionAssociationsWork_fromPermissionVersion = ReplacePermissionAssociationsWork.AddMember("fromPermissionVersion", _String)
-
-	ReplacePermissionAssociationsWork_toPermissionArn = ReplacePermissionAssociationsWork.AddMember("toPermissionArn", _String)
-
-	ReplacePermissionAssociationsWork_toPermissionVersion = ReplacePermissionAssociationsWork.AddMember("toPermissionVersion", _String)
-
-	ReplacePermissionAssociationsWork_status = ReplacePermissionAssociationsWork.AddMember("status", ReplacePermissionAssociationsWorkStatus)
-
-	ReplacePermissionAssociationsWork_statusMessage = ReplacePermissionAssociationsWork.AddMember("statusMessage", _String)
-
-	ReplacePermissionAssociationsWork_creationTime = ReplacePermissionAssociationsWork.AddMember("creationTime", _DateTime)
-
-	ReplacePermissionAssociationsWork_lastUpdatedTime = ReplacePermissionAssociationsWork.AddMember("lastUpdatedTime", _DateTime)
-
-	_ReplacePermissionAssociationsWorkIdList_member = _ReplacePermissionAssociationsWorkIdList.AddMember("member", _String, &smithytraits.XMLName{Name: "item"})
-
-	_ReplacePermissionAssociationsWorkList_member = _ReplacePermissionAssociationsWorkList.AddMember("member", ReplacePermissionAssociationsWork, &smithytraits.XMLName{Name: "item"})
-
-	ResourceStatus_AVAILABLE = ResourceStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	ResourceStatus_ZONAL_RESOURCE_INACCESSIBLE = ResourceStatus.AddMember("ZONAL_RESOURCE_INACCESSIBLE", smithyprelude.Unit)
-
-	ResourceStatus_LIMIT_EXCEEDED = ResourceStatus.AddMember("LIMIT_EXCEEDED", smithyprelude.Unit)
-
-	ResourceStatus_UNAVAILABLE = ResourceStatus.AddMember("UNAVAILABLE", smithyprelude.Unit)
-
-	ResourceStatus_PENDING = ResourceStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	ResourceRegionScope_REGIONAL = ResourceRegionScope.AddMember("REGIONAL", smithyprelude.Unit)
-
-	ResourceRegionScope_GLOBAL = ResourceRegionScope.AddMember("GLOBAL", smithyprelude.Unit)
-
-	Resource_arn = Resource.AddMember("arn", _String)
-
-	Resource_type = Resource.AddMember("type", _String)
-
-	Resource_resourceShareArn = Resource.AddMember("resourceShareArn", _String)
-
-	Resource_resourceGroupArn = Resource.AddMember("resourceGroupArn", _String)
-
-	Resource_status = Resource.AddMember("status", ResourceStatus)
-
-	Resource_statusMessage = Resource.AddMember("statusMessage", _String)
-
-	Resource_creationTime = Resource.AddMember("creationTime", _DateTime)
-
-	Resource_lastUpdatedTime = Resource.AddMember("lastUpdatedTime", _DateTime)
-
-	Resource_resourceRegionScope = Resource.AddMember("resourceRegionScope", ResourceRegionScope)
-
-	_ResourceArnList_member = _ResourceArnList.AddMember("member", _String, &smithytraits.XMLName{Name: "item"})
-
-	ResourceArnNotFoundException_message = ResourceArnNotFoundException.AddMember("message", _String)
-
-	_ResourceList_member = _ResourceList.AddMember("member", Resource, &smithytraits.XMLName{Name: "item"})
-
-	ResourceOwner_SELF = ResourceOwner.AddMember("SELF", smithyprelude.Unit)
-
-	ResourceOwner_OTHER_ACCOUNTS = ResourceOwner.AddMember("OTHER_ACCOUNTS", smithyprelude.Unit)
-
-	ResourceRegionScopeFilter_ALL = ResourceRegionScopeFilter.AddMember("ALL", smithyprelude.Unit)
-
-	ResourceRegionScopeFilter_REGIONAL = ResourceRegionScopeFilter.AddMember("REGIONAL", smithyprelude.Unit)
-
-	ResourceRegionScopeFilter_GLOBAL = ResourceRegionScopeFilter.AddMember("GLOBAL", smithyprelude.Unit)
-
-	ResourceShareStatus_PENDING = ResourceShareStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	ResourceShareStatus_ACTIVE = ResourceShareStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	ResourceShareStatus_FAILED = ResourceShareStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	ResourceShareStatus_DELETING = ResourceShareStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	ResourceShareStatus_DELETED = ResourceShareStatus.AddMember("DELETED", smithyprelude.Unit)
-
-	Tag_key = Tag.AddMember("key", _TagKey)
-
-	Tag_value = Tag.AddMember("value", _TagValue)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
-	ResourceShareFeatureSet_CREATED_FROM_POLICY = ResourceShareFeatureSet.AddMember("CREATED_FROM_POLICY", smithyprelude.Unit)
-
-	ResourceShareFeatureSet_PROMOTING_TO_STANDARD = ResourceShareFeatureSet.AddMember("PROMOTING_TO_STANDARD", smithyprelude.Unit)
-
-	ResourceShareFeatureSet_STANDARD = ResourceShareFeatureSet.AddMember("STANDARD", smithyprelude.Unit)
-
-	ResourceShareConfiguration_retainSharingOnAccountLeaveOrganization = ResourceShareConfiguration.AddMember("retainSharingOnAccountLeaveOrganization", _Boolean)
-
-	ResourceShare_resourceShareArn = ResourceShare.AddMember("resourceShareArn", _String)
-
-	ResourceShare_name = ResourceShare.AddMember("name", _String)
-
-	ResourceShare_owningAccountId = ResourceShare.AddMember("owningAccountId", _String)
-
-	ResourceShare_allowExternalPrincipals = ResourceShare.AddMember("allowExternalPrincipals", _Boolean)
-
-	ResourceShare_status = ResourceShare.AddMember("status", ResourceShareStatus)
-
-	ResourceShare_statusMessage = ResourceShare.AddMember("statusMessage", _String)
-
-	ResourceShare_tags = ResourceShare.AddMember("tags", _TagList)
-
-	ResourceShare_creationTime = ResourceShare.AddMember("creationTime", _DateTime)
-
-	ResourceShare_lastUpdatedTime = ResourceShare.AddMember("lastUpdatedTime", _DateTime)
-
-	ResourceShare_featureSet = ResourceShare.AddMember("featureSet", ResourceShareFeatureSet)
-
-	ResourceShare_resourceShareConfiguration = ResourceShare.AddMember("resourceShareConfiguration", ResourceShareConfiguration)
-
-	_ResourceShareArnList_member = _ResourceShareArnList.AddMember("member", _String, &smithytraits.XMLName{Name: "item"})
-
-	ResourceShareAssociationType_PRINCIPAL = ResourceShareAssociationType.AddMember("PRINCIPAL", smithyprelude.Unit)
-
-	ResourceShareAssociationType_RESOURCE = ResourceShareAssociationType.AddMember("RESOURCE", smithyprelude.Unit)
-
-	ResourceShareAssociationType_SOURCE = ResourceShareAssociationType.AddMember("SOURCE", smithyprelude.Unit)
-
-	ResourceShareAssociationStatus_ASSOCIATING = ResourceShareAssociationStatus.AddMember("ASSOCIATING", smithyprelude.Unit)
-
-	ResourceShareAssociationStatus_ASSOCIATED = ResourceShareAssociationStatus.AddMember("ASSOCIATED", smithyprelude.Unit)
-
-	ResourceShareAssociationStatus_FAILED = ResourceShareAssociationStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	ResourceShareAssociationStatus_DISASSOCIATING = ResourceShareAssociationStatus.AddMember("DISASSOCIATING", smithyprelude.Unit)
-
-	ResourceShareAssociationStatus_DISASSOCIATED = ResourceShareAssociationStatus.AddMember("DISASSOCIATED", smithyprelude.Unit)
-
-	ResourceShareAssociationStatus_SUSPENDED = ResourceShareAssociationStatus.AddMember("SUSPENDED", smithyprelude.Unit)
-
-	ResourceShareAssociationStatus_SUSPENDING = ResourceShareAssociationStatus.AddMember("SUSPENDING", smithyprelude.Unit)
-
-	ResourceShareAssociationStatus_RESTORING = ResourceShareAssociationStatus.AddMember("RESTORING", smithyprelude.Unit)
-
-	ResourceShareAssociation_resourceShareArn = ResourceShareAssociation.AddMember("resourceShareArn", _String)
-
-	ResourceShareAssociation_resourceShareName = ResourceShareAssociation.AddMember("resourceShareName", _String)
-
-	ResourceShareAssociation_associatedEntity = ResourceShareAssociation.AddMember("associatedEntity", _String)
-
-	ResourceShareAssociation_associationType = ResourceShareAssociation.AddMember("associationType", ResourceShareAssociationType)
-
-	ResourceShareAssociation_status = ResourceShareAssociation.AddMember("status", ResourceShareAssociationStatus)
-
-	ResourceShareAssociation_statusMessage = ResourceShareAssociation.AddMember("statusMessage", _String)
-
-	ResourceShareAssociation_creationTime = ResourceShareAssociation.AddMember("creationTime", _DateTime)
-
-	ResourceShareAssociation_lastUpdatedTime = ResourceShareAssociation.AddMember("lastUpdatedTime", _DateTime)
-
-	ResourceShareAssociation_external = ResourceShareAssociation.AddMember("external", _Boolean)
-
-	_ResourceShareAssociationList_member = _ResourceShareAssociationList.AddMember("member", ResourceShareAssociation, &smithytraits.XMLName{Name: "item"})
-
-	ResourceShareInvitationStatus_PENDING = ResourceShareInvitationStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	ResourceShareInvitationStatus_ACCEPTED = ResourceShareInvitationStatus.AddMember("ACCEPTED", smithyprelude.Unit)
-
-	ResourceShareInvitationStatus_REJECTED = ResourceShareInvitationStatus.AddMember("REJECTED", smithyprelude.Unit)
-
-	ResourceShareInvitationStatus_EXPIRED = ResourceShareInvitationStatus.AddMember("EXPIRED", smithyprelude.Unit)
-
-	ResourceShareInvitation_resourceShareInvitationArn = ResourceShareInvitation.AddMember("resourceShareInvitationArn", _String)
-
-	ResourceShareInvitation_resourceShareName = ResourceShareInvitation.AddMember("resourceShareName", _String)
-
-	ResourceShareInvitation_resourceShareArn = ResourceShareInvitation.AddMember("resourceShareArn", _String)
-
-	ResourceShareInvitation_senderAccountId = ResourceShareInvitation.AddMember("senderAccountId", _String)
-
-	ResourceShareInvitation_receiverAccountId = ResourceShareInvitation.AddMember("receiverAccountId", _String)
-
-	ResourceShareInvitation_invitationTimestamp = ResourceShareInvitation.AddMember("invitationTimestamp", _DateTime)
-
-	ResourceShareInvitation_status = ResourceShareInvitation.AddMember("status", ResourceShareInvitationStatus)
-
-	ResourceShareInvitation_resourceShareAssociations = ResourceShareInvitation.AddMember("resourceShareAssociations", _ResourceShareAssociationList)
-
-	ResourceShareInvitation_receiverArn = ResourceShareInvitation.AddMember("receiverArn", _String)
-
-	ResourceShareInvitationAlreadyAcceptedException_message = ResourceShareInvitationAlreadyAcceptedException.AddMember("message", _String)
-
-	ResourceShareInvitationAlreadyRejectedException_message = ResourceShareInvitationAlreadyRejectedException.AddMember("message", _String)
-
-	_ResourceShareInvitationArnList_member = _ResourceShareInvitationArnList.AddMember("member", _String, &smithytraits.XMLName{Name: "item"})
-
-	ResourceShareInvitationArnNotFoundException_message = ResourceShareInvitationArnNotFoundException.AddMember("message", _String)
-
-	ResourceShareInvitationExpiredException_message = ResourceShareInvitationExpiredException.AddMember("message", _String)
-
-	_ResourceShareInvitationList_member = _ResourceShareInvitationList.AddMember("member", ResourceShareInvitation, &smithytraits.XMLName{Name: "item"})
-
-	ResourceShareLimitExceededException_message = ResourceShareLimitExceededException.AddMember("message", _String)
-
-	_ResourceShareList_member = _ResourceShareList.AddMember("member", ResourceShare, &smithytraits.XMLName{Name: "item"})
-
-	ResourceSharePermissionDetail_arn = ResourceSharePermissionDetail.AddMember("arn", _String)
-
-	ResourceSharePermissionDetail_version = ResourceSharePermissionDetail.AddMember("version", _String)
-
-	ResourceSharePermissionDetail_defaultVersion = ResourceSharePermissionDetail.AddMember("defaultVersion", _Boolean)
-
-	ResourceSharePermissionDetail_name = ResourceSharePermissionDetail.AddMember("name", _String)
-
-	ResourceSharePermissionDetail_resourceType = ResourceSharePermissionDetail.AddMember("resourceType", _String)
-
-	ResourceSharePermissionDetail_permission = ResourceSharePermissionDetail.AddMember("permission", _String)
-
-	ResourceSharePermissionDetail_creationTime = ResourceSharePermissionDetail.AddMember("creationTime", _DateTime)
-
-	ResourceSharePermissionDetail_lastUpdatedTime = ResourceSharePermissionDetail.AddMember("lastUpdatedTime", _DateTime)
-
-	ResourceSharePermissionDetail_isResourceTypeDefault = ResourceSharePermissionDetail.AddMember("isResourceTypeDefault", _Boolean)
-
-	ResourceSharePermissionDetail_permissionType = ResourceSharePermissionDetail.AddMember("permissionType", PermissionType)
-
-	ResourceSharePermissionDetail_featureSet = ResourceSharePermissionDetail.AddMember("featureSet", PermissionFeatureSet)
-
-	ResourceSharePermissionDetail_status = ResourceSharePermissionDetail.AddMember("status", PermissionStatus)
-
-	ResourceSharePermissionDetail_tags = ResourceSharePermissionDetail.AddMember("tags", _TagList)
-
-	ResourceSharePermissionSummary_arn = ResourceSharePermissionSummary.AddMember("arn", _String)
-
-	ResourceSharePermissionSummary_version = ResourceSharePermissionSummary.AddMember("version", _String)
-
-	ResourceSharePermissionSummary_defaultVersion = ResourceSharePermissionSummary.AddMember("defaultVersion", _Boolean)
-
-	ResourceSharePermissionSummary_name = ResourceSharePermissionSummary.AddMember("name", _String)
-
-	ResourceSharePermissionSummary_resourceType = ResourceSharePermissionSummary.AddMember("resourceType", _String)
-
-	ResourceSharePermissionSummary_status = ResourceSharePermissionSummary.AddMember("status", _String)
-
-	ResourceSharePermissionSummary_creationTime = ResourceSharePermissionSummary.AddMember("creationTime", _DateTime)
-
-	ResourceSharePermissionSummary_lastUpdatedTime = ResourceSharePermissionSummary.AddMember("lastUpdatedTime", _DateTime)
-
-	ResourceSharePermissionSummary_isResourceTypeDefault = ResourceSharePermissionSummary.AddMember("isResourceTypeDefault", _Boolean)
-
-	ResourceSharePermissionSummary_permissionType = ResourceSharePermissionSummary.AddMember("permissionType", PermissionType)
-
-	ResourceSharePermissionSummary_featureSet = ResourceSharePermissionSummary.AddMember("featureSet", PermissionFeatureSet)
-
-	ResourceSharePermissionSummary_tags = ResourceSharePermissionSummary.AddMember("tags", _TagList)
-
-	_ResourceSharePermissionList_member = _ResourceSharePermissionList.AddMember("member", ResourceSharePermissionSummary, &smithytraits.XMLName{Name: "item"})
-
-	ServerInternalException_message = ServerInternalException.AddMember("message", _String)
-
-	ServiceNameAndResourceType_resourceType = ServiceNameAndResourceType.AddMember("resourceType", _String)
-
-	ServiceNameAndResourceType_serviceName = ServiceNameAndResourceType.AddMember("serviceName", _String)
-
-	ServiceNameAndResourceType_resourceRegionScope = ServiceNameAndResourceType.AddMember("resourceRegionScope", ResourceRegionScope)
-
-	_ServiceNameAndResourceTypeList_member = _ServiceNameAndResourceTypeList.AddMember("member", ServiceNameAndResourceType, &smithytraits.XMLName{Name: "item"})
-
-	ServiceUnavailableException_message = ServiceUnavailableException.AddMember("message", _String)
-
-	_SourceArnOrAccountList_member = _SourceArnOrAccountList.AddMember("member", _String, &smithytraits.XMLName{Name: "item"})
-
-	_TagValueList_member = _TagValueList.AddMember("member", _TagValue)
-
-	TagFilter_tagKey = TagFilter.AddMember("tagKey", _TagKey)
-
-	TagFilter_tagValues = TagFilter.AddMember("tagValues", _TagValueList)
-
-	_TagFilters_member = _TagFilters.AddMember("member", TagFilter)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	TagLimitExceededException_message = TagLimitExceededException.AddMember("message", _String)
-
-	TagPolicyViolationException_message = TagPolicyViolationException.AddMember("message", _String)
-
-	ThrottlingException_message = ThrottlingException.AddMember("message", _String)
-
-	UnknownResourceException_message = UnknownResourceException.AddMember("message", _String)
-
-	UnmatchedPolicyPermissionException_message = UnmatchedPolicyPermissionException.AddMember("message", _String)
-
-	AcceptResourceShareInvitationRequest_resourceShareInvitationArn = AcceptResourceShareInvitationRequest.AddMember("resourceShareInvitationArn", _String)
-
-	AcceptResourceShareInvitationRequest_clientToken = AcceptResourceShareInvitationRequest.AddMember("clientToken", _String)
-
-	AcceptResourceShareInvitationResponse_resourceShareInvitation = AcceptResourceShareInvitationResponse.AddMember("resourceShareInvitation", ResourceShareInvitation)
-
-	AcceptResourceShareInvitationResponse_clientToken = AcceptResourceShareInvitationResponse.AddMember("clientToken", _String)
-
-	AssociateResourceShareRequest_resourceShareArn = AssociateResourceShareRequest.AddMember("resourceShareArn", _String)
-
-	AssociateResourceShareRequest_resourceArns = AssociateResourceShareRequest.AddMember("resourceArns", _ResourceArnList)
-
-	AssociateResourceShareRequest_principals = AssociateResourceShareRequest.AddMember("principals", _PrincipalArnOrIdList)
-
-	AssociateResourceShareRequest_clientToken = AssociateResourceShareRequest.AddMember("clientToken", _String)
-
-	AssociateResourceShareRequest_sources = AssociateResourceShareRequest.AddMember("sources", _SourceArnOrAccountList)
-
-	AssociateResourceShareResponse_resourceShareAssociations = AssociateResourceShareResponse.AddMember("resourceShareAssociations", _ResourceShareAssociationList)
-
-	AssociateResourceShareResponse_clientToken = AssociateResourceShareResponse.AddMember("clientToken", _String)
-
-	AssociateResourceSharePermissionRequest_resourceShareArn = AssociateResourceSharePermissionRequest.AddMember("resourceShareArn", _String)
-
-	AssociateResourceSharePermissionRequest_permissionArn = AssociateResourceSharePermissionRequest.AddMember("permissionArn", _String)
-
-	AssociateResourceSharePermissionRequest_replace = AssociateResourceSharePermissionRequest.AddMember("replace", _Boolean)
-
-	AssociateResourceSharePermissionRequest_clientToken = AssociateResourceSharePermissionRequest.AddMember("clientToken", _String)
-
-	AssociateResourceSharePermissionRequest_permissionVersion = AssociateResourceSharePermissionRequest.AddMember("permissionVersion", _Integer)
-
-	AssociateResourceSharePermissionResponse_returnValue = AssociateResourceSharePermissionResponse.AddMember("returnValue", _Boolean)
-
-	AssociateResourceSharePermissionResponse_clientToken = AssociateResourceSharePermissionResponse.AddMember("clientToken", _String)
-
-	CreatePermissionRequest_name = CreatePermissionRequest.AddMember("name", _PermissionName)
-
-	CreatePermissionRequest_resourceType = CreatePermissionRequest.AddMember("resourceType", _String)
-
-	CreatePermissionRequest_policyTemplate = CreatePermissionRequest.AddMember("policyTemplate", _Policy)
-
-	CreatePermissionRequest_clientToken = CreatePermissionRequest.AddMember("clientToken", _String)
-
-	CreatePermissionRequest_tags = CreatePermissionRequest.AddMember("tags", _TagList)
-
-	CreatePermissionResponse_permission = CreatePermissionResponse.AddMember("permission", ResourceSharePermissionSummary)
-
-	CreatePermissionResponse_clientToken = CreatePermissionResponse.AddMember("clientToken", _String)
-
-	CreatePermissionVersionRequest_permissionArn = CreatePermissionVersionRequest.AddMember("permissionArn", _String)
-
-	CreatePermissionVersionRequest_policyTemplate = CreatePermissionVersionRequest.AddMember("policyTemplate", _Policy)
-
-	CreatePermissionVersionRequest_clientToken = CreatePermissionVersionRequest.AddMember("clientToken", _String)
-
-	CreatePermissionVersionResponse_permission = CreatePermissionVersionResponse.AddMember("permission", ResourceSharePermissionDetail)
-
-	CreatePermissionVersionResponse_clientToken = CreatePermissionVersionResponse.AddMember("clientToken", _String)
-
-	CreateResourceShareRequest_name = CreateResourceShareRequest.AddMember("name", _String)
-
-	CreateResourceShareRequest_resourceArns = CreateResourceShareRequest.AddMember("resourceArns", _ResourceArnList)
-
-	CreateResourceShareRequest_principals = CreateResourceShareRequest.AddMember("principals", _PrincipalArnOrIdList)
-
-	CreateResourceShareRequest_tags = CreateResourceShareRequest.AddMember("tags", _TagList)
-
-	CreateResourceShareRequest_allowExternalPrincipals = CreateResourceShareRequest.AddMember("allowExternalPrincipals", _Boolean)
-
-	CreateResourceShareRequest_clientToken = CreateResourceShareRequest.AddMember("clientToken", _String)
-
-	CreateResourceShareRequest_permissionArns = CreateResourceShareRequest.AddMember("permissionArns", _PermissionArnList)
-
-	CreateResourceShareRequest_sources = CreateResourceShareRequest.AddMember("sources", _SourceArnOrAccountList)
-
-	CreateResourceShareRequest_resourceShareConfiguration = CreateResourceShareRequest.AddMember("resourceShareConfiguration", ResourceShareConfiguration)
-
-	CreateResourceShareResponse_resourceShare = CreateResourceShareResponse.AddMember("resourceShare", ResourceShare)
-
-	CreateResourceShareResponse_clientToken = CreateResourceShareResponse.AddMember("clientToken", _String)
-
-	DeletePermissionRequest_permissionArn = DeletePermissionRequest.AddMember("permissionArn", _String, &smithytraits.HTTPQuery{Name: "permissionArn"})
-
-	DeletePermissionRequest_clientToken = DeletePermissionRequest.AddMember("clientToken", _String, &smithytraits.HTTPQuery{Name: "clientToken"})
-
-	DeletePermissionResponse_returnValue = DeletePermissionResponse.AddMember("returnValue", _Boolean, &smithytraits.XMLName{Name: "return"})
-
-	DeletePermissionResponse_clientToken = DeletePermissionResponse.AddMember("clientToken", _String)
-
-	DeletePermissionResponse_permissionStatus = DeletePermissionResponse.AddMember("permissionStatus", PermissionStatus)
-
-	DeletePermissionVersionRequest_permissionArn = DeletePermissionVersionRequest.AddMember("permissionArn", _String, &smithytraits.HTTPQuery{Name: "permissionArn"})
-
-	DeletePermissionVersionRequest_permissionVersion = DeletePermissionVersionRequest.AddMember("permissionVersion", _Integer, &smithytraits.HTTPQuery{Name: "permissionVersion"})
-
-	DeletePermissionVersionRequest_clientToken = DeletePermissionVersionRequest.AddMember("clientToken", _String, &smithytraits.HTTPQuery{Name: "clientToken"})
-
-	DeletePermissionVersionResponse_returnValue = DeletePermissionVersionResponse.AddMember("returnValue", _Boolean, &smithytraits.XMLName{Name: "return"})
-
-	DeletePermissionVersionResponse_clientToken = DeletePermissionVersionResponse.AddMember("clientToken", _String)
-
-	DeletePermissionVersionResponse_permissionStatus = DeletePermissionVersionResponse.AddMember("permissionStatus", PermissionStatus)
-
-	DeleteResourceShareRequest_resourceShareArn = DeleteResourceShareRequest.AddMember("resourceShareArn", _String, &smithytraits.HTTPQuery{Name: "resourceShareArn"})
-
-	DeleteResourceShareRequest_clientToken = DeleteResourceShareRequest.AddMember("clientToken", _String, &smithytraits.HTTPQuery{Name: "clientToken"})
-
-	DeleteResourceShareResponse_returnValue = DeleteResourceShareResponse.AddMember("returnValue", _Boolean, &smithytraits.XMLName{Name: "return"})
-
-	DeleteResourceShareResponse_clientToken = DeleteResourceShareResponse.AddMember("clientToken", _String)
-
-	DisassociateResourceShareRequest_resourceShareArn = DisassociateResourceShareRequest.AddMember("resourceShareArn", _String)
-
-	DisassociateResourceShareRequest_resourceArns = DisassociateResourceShareRequest.AddMember("resourceArns", _ResourceArnList)
-
-	DisassociateResourceShareRequest_principals = DisassociateResourceShareRequest.AddMember("principals", _PrincipalArnOrIdList)
-
-	DisassociateResourceShareRequest_clientToken = DisassociateResourceShareRequest.AddMember("clientToken", _String)
-
-	DisassociateResourceShareRequest_sources = DisassociateResourceShareRequest.AddMember("sources", _SourceArnOrAccountList)
-
-	DisassociateResourceShareResponse_resourceShareAssociations = DisassociateResourceShareResponse.AddMember("resourceShareAssociations", _ResourceShareAssociationList)
-
-	DisassociateResourceShareResponse_clientToken = DisassociateResourceShareResponse.AddMember("clientToken", _String)
-
-	DisassociateResourceSharePermissionRequest_resourceShareArn = DisassociateResourceSharePermissionRequest.AddMember("resourceShareArn", _String)
-
-	DisassociateResourceSharePermissionRequest_permissionArn = DisassociateResourceSharePermissionRequest.AddMember("permissionArn", _String)
-
-	DisassociateResourceSharePermissionRequest_clientToken = DisassociateResourceSharePermissionRequest.AddMember("clientToken", _String)
-
-	DisassociateResourceSharePermissionResponse_returnValue = DisassociateResourceSharePermissionResponse.AddMember("returnValue", _Boolean)
-
-	DisassociateResourceSharePermissionResponse_clientToken = DisassociateResourceSharePermissionResponse.AddMember("clientToken", _String)
-
-	EnableSharingWithAwsOrganizationResponse_returnValue = EnableSharingWithAwsOrganizationResponse.AddMember("returnValue", _Boolean, &smithytraits.XMLName{Name: "return"})
-
-	GetPermissionRequest_permissionArn = GetPermissionRequest.AddMember("permissionArn", _String)
-
-	GetPermissionRequest_permissionVersion = GetPermissionRequest.AddMember("permissionVersion", _Integer)
-
-	GetPermissionResponse_permission = GetPermissionResponse.AddMember("permission", ResourceSharePermissionDetail)
-
-	GetResourcePoliciesRequest_resourceArns = GetResourcePoliciesRequest.AddMember("resourceArns", _ResourceArnList)
-
-	GetResourcePoliciesRequest_principal = GetResourcePoliciesRequest.AddMember("principal", _String)
-
-	GetResourcePoliciesRequest_nextToken = GetResourcePoliciesRequest.AddMember("nextToken", _String)
-
-	GetResourcePoliciesRequest_maxResults = GetResourcePoliciesRequest.AddMember("maxResults", _MaxResults)
-
-	GetResourcePoliciesResponse_policies = GetResourcePoliciesResponse.AddMember("policies", _PolicyList)
-
-	GetResourcePoliciesResponse_nextToken = GetResourcePoliciesResponse.AddMember("nextToken", _String)
-
-	GetResourceShareAssociationsRequest_associationType = GetResourceShareAssociationsRequest.AddMember("associationType", ResourceShareAssociationType)
-
-	GetResourceShareAssociationsRequest_resourceShareArns = GetResourceShareAssociationsRequest.AddMember("resourceShareArns", _ResourceShareArnList)
-
-	GetResourceShareAssociationsRequest_resourceArn = GetResourceShareAssociationsRequest.AddMember("resourceArn", _String)
-
-	GetResourceShareAssociationsRequest_principal = GetResourceShareAssociationsRequest.AddMember("principal", _String)
-
-	GetResourceShareAssociationsRequest_associationStatus = GetResourceShareAssociationsRequest.AddMember("associationStatus", ResourceShareAssociationStatus)
-
-	GetResourceShareAssociationsRequest_nextToken = GetResourceShareAssociationsRequest.AddMember("nextToken", _String)
-
-	GetResourceShareAssociationsRequest_maxResults = GetResourceShareAssociationsRequest.AddMember("maxResults", _MaxResults)
-
-	GetResourceShareAssociationsResponse_resourceShareAssociations = GetResourceShareAssociationsResponse.AddMember("resourceShareAssociations", _ResourceShareAssociationList)
-
-	GetResourceShareAssociationsResponse_nextToken = GetResourceShareAssociationsResponse.AddMember("nextToken", _String)
-
-	GetResourceShareInvitationsRequest_resourceShareInvitationArns = GetResourceShareInvitationsRequest.AddMember("resourceShareInvitationArns", _ResourceShareInvitationArnList)
-
-	GetResourceShareInvitationsRequest_resourceShareArns = GetResourceShareInvitationsRequest.AddMember("resourceShareArns", _ResourceShareArnList)
-
-	GetResourceShareInvitationsRequest_nextToken = GetResourceShareInvitationsRequest.AddMember("nextToken", _String)
-
-	GetResourceShareInvitationsRequest_maxResults = GetResourceShareInvitationsRequest.AddMember("maxResults", _MaxResults)
-
-	GetResourceShareInvitationsResponse_resourceShareInvitations = GetResourceShareInvitationsResponse.AddMember("resourceShareInvitations", _ResourceShareInvitationList)
-
-	GetResourceShareInvitationsResponse_nextToken = GetResourceShareInvitationsResponse.AddMember("nextToken", _String)
-
-	GetResourceSharesRequest_resourceShareArns = GetResourceSharesRequest.AddMember("resourceShareArns", _ResourceShareArnList)
-
-	GetResourceSharesRequest_resourceShareStatus = GetResourceSharesRequest.AddMember("resourceShareStatus", ResourceShareStatus)
-
-	GetResourceSharesRequest_resourceOwner = GetResourceSharesRequest.AddMember("resourceOwner", ResourceOwner)
-
-	GetResourceSharesRequest_name = GetResourceSharesRequest.AddMember("name", _String)
-
-	GetResourceSharesRequest_tagFilters = GetResourceSharesRequest.AddMember("tagFilters", _TagFilters)
-
-	GetResourceSharesRequest_nextToken = GetResourceSharesRequest.AddMember("nextToken", _String)
-
-	GetResourceSharesRequest_maxResults = GetResourceSharesRequest.AddMember("maxResults", _MaxResults)
-
-	GetResourceSharesRequest_permissionArn = GetResourceSharesRequest.AddMember("permissionArn", _String)
-
-	GetResourceSharesRequest_permissionVersion = GetResourceSharesRequest.AddMember("permissionVersion", _Integer)
-
-	GetResourceSharesResponse_resourceShares = GetResourceSharesResponse.AddMember("resourceShares", _ResourceShareList)
-
-	GetResourceSharesResponse_nextToken = GetResourceSharesResponse.AddMember("nextToken", _String)
-
-	ListPendingInvitationResourcesRequest_resourceShareInvitationArn = ListPendingInvitationResourcesRequest.AddMember("resourceShareInvitationArn", _String)
-
-	ListPendingInvitationResourcesRequest_nextToken = ListPendingInvitationResourcesRequest.AddMember("nextToken", _String)
-
-	ListPendingInvitationResourcesRequest_maxResults = ListPendingInvitationResourcesRequest.AddMember("maxResults", _MaxResults)
-
-	ListPendingInvitationResourcesRequest_resourceRegionScope = ListPendingInvitationResourcesRequest.AddMember("resourceRegionScope", ResourceRegionScopeFilter)
-
-	ListPendingInvitationResourcesResponse_resources = ListPendingInvitationResourcesResponse.AddMember("resources", _ResourceList)
-
-	ListPendingInvitationResourcesResponse_nextToken = ListPendingInvitationResourcesResponse.AddMember("nextToken", _String)
-
-	ListPermissionAssociationsRequest_permissionArn = ListPermissionAssociationsRequest.AddMember("permissionArn", _String)
-
-	ListPermissionAssociationsRequest_permissionVersion = ListPermissionAssociationsRequest.AddMember("permissionVersion", _Integer)
-
-	ListPermissionAssociationsRequest_associationStatus = ListPermissionAssociationsRequest.AddMember("associationStatus", ResourceShareAssociationStatus)
-
-	ListPermissionAssociationsRequest_resourceType = ListPermissionAssociationsRequest.AddMember("resourceType", _String)
-
-	ListPermissionAssociationsRequest_featureSet = ListPermissionAssociationsRequest.AddMember("featureSet", PermissionFeatureSet)
-
-	ListPermissionAssociationsRequest_defaultVersion = ListPermissionAssociationsRequest.AddMember("defaultVersion", _Boolean)
-
-	ListPermissionAssociationsRequest_nextToken = ListPermissionAssociationsRequest.AddMember("nextToken", _String)
-
-	ListPermissionAssociationsRequest_maxResults = ListPermissionAssociationsRequest.AddMember("maxResults", _MaxResults)
-
-	ListPermissionAssociationsResponse_permissions = ListPermissionAssociationsResponse.AddMember("permissions", _AssociatedPermissionList)
-
-	ListPermissionAssociationsResponse_nextToken = ListPermissionAssociationsResponse.AddMember("nextToken", _String)
-
-	ListPermissionsRequest_resourceType = ListPermissionsRequest.AddMember("resourceType", _String)
-
-	ListPermissionsRequest_nextToken = ListPermissionsRequest.AddMember("nextToken", _String)
-
-	ListPermissionsRequest_maxResults = ListPermissionsRequest.AddMember("maxResults", _MaxResults)
-
-	ListPermissionsRequest_permissionType = ListPermissionsRequest.AddMember("permissionType", PermissionTypeFilter)
-
-	ListPermissionsResponse_permissions = ListPermissionsResponse.AddMember("permissions", _ResourceSharePermissionList)
-
-	ListPermissionsResponse_nextToken = ListPermissionsResponse.AddMember("nextToken", _String)
-
-	ListPermissionVersionsRequest_permissionArn = ListPermissionVersionsRequest.AddMember("permissionArn", _String)
-
-	ListPermissionVersionsRequest_nextToken = ListPermissionVersionsRequest.AddMember("nextToken", _String)
-
-	ListPermissionVersionsRequest_maxResults = ListPermissionVersionsRequest.AddMember("maxResults", _MaxResults)
-
-	ListPermissionVersionsResponse_permissions = ListPermissionVersionsResponse.AddMember("permissions", _ResourceSharePermissionList)
-
-	ListPermissionVersionsResponse_nextToken = ListPermissionVersionsResponse.AddMember("nextToken", _String)
-
-	ListPrincipalsRequest_resourceOwner = ListPrincipalsRequest.AddMember("resourceOwner", ResourceOwner)
-
-	ListPrincipalsRequest_resourceArn = ListPrincipalsRequest.AddMember("resourceArn", _String)
-
-	ListPrincipalsRequest_principals = ListPrincipalsRequest.AddMember("principals", _PrincipalArnOrIdList)
-
-	ListPrincipalsRequest_resourceType = ListPrincipalsRequest.AddMember("resourceType", _String)
-
-	ListPrincipalsRequest_resourceShareArns = ListPrincipalsRequest.AddMember("resourceShareArns", _ResourceShareArnList)
-
-	ListPrincipalsRequest_nextToken = ListPrincipalsRequest.AddMember("nextToken", _String)
-
-	ListPrincipalsRequest_maxResults = ListPrincipalsRequest.AddMember("maxResults", _MaxResults)
-
-	ListPrincipalsResponse_principals = ListPrincipalsResponse.AddMember("principals", _PrincipalList)
-
-	ListPrincipalsResponse_nextToken = ListPrincipalsResponse.AddMember("nextToken", _String)
-
-	ListReplacePermissionAssociationsWorkRequest_workIds = ListReplacePermissionAssociationsWorkRequest.AddMember("workIds", _ReplacePermissionAssociationsWorkIdList)
-
-	ListReplacePermissionAssociationsWorkRequest_status = ListReplacePermissionAssociationsWorkRequest.AddMember("status", ReplacePermissionAssociationsWorkStatus)
-
-	ListReplacePermissionAssociationsWorkRequest_nextToken = ListReplacePermissionAssociationsWorkRequest.AddMember("nextToken", _String)
-
-	ListReplacePermissionAssociationsWorkRequest_maxResults = ListReplacePermissionAssociationsWorkRequest.AddMember("maxResults", _MaxResults)
-
-	ListReplacePermissionAssociationsWorkResponse_replacePermissionAssociationsWorks = ListReplacePermissionAssociationsWorkResponse.AddMember("replacePermissionAssociationsWorks", _ReplacePermissionAssociationsWorkList)
-
-	ListReplacePermissionAssociationsWorkResponse_nextToken = ListReplacePermissionAssociationsWorkResponse.AddMember("nextToken", _String)
-
-	ListResourceSharePermissionsRequest_resourceShareArn = ListResourceSharePermissionsRequest.AddMember("resourceShareArn", _String)
-
-	ListResourceSharePermissionsRequest_nextToken = ListResourceSharePermissionsRequest.AddMember("nextToken", _String)
-
-	ListResourceSharePermissionsRequest_maxResults = ListResourceSharePermissionsRequest.AddMember("maxResults", _MaxResults)
-
-	ListResourceSharePermissionsResponse_permissions = ListResourceSharePermissionsResponse.AddMember("permissions", _ResourceSharePermissionList)
-
-	ListResourceSharePermissionsResponse_nextToken = ListResourceSharePermissionsResponse.AddMember("nextToken", _String)
-
-	ListResourcesRequest_resourceOwner = ListResourcesRequest.AddMember("resourceOwner", ResourceOwner)
-
-	ListResourcesRequest_principal = ListResourcesRequest.AddMember("principal", _String)
-
-	ListResourcesRequest_resourceType = ListResourcesRequest.AddMember("resourceType", _String)
-
-	ListResourcesRequest_resourceArns = ListResourcesRequest.AddMember("resourceArns", _ResourceArnList)
-
-	ListResourcesRequest_resourceShareArns = ListResourcesRequest.AddMember("resourceShareArns", _ResourceShareArnList)
-
-	ListResourcesRequest_nextToken = ListResourcesRequest.AddMember("nextToken", _String)
-
-	ListResourcesRequest_maxResults = ListResourcesRequest.AddMember("maxResults", _MaxResults)
-
-	ListResourcesRequest_resourceRegionScope = ListResourcesRequest.AddMember("resourceRegionScope", ResourceRegionScopeFilter)
-
-	ListResourcesResponse_resources = ListResourcesResponse.AddMember("resources", _ResourceList)
-
-	ListResourcesResponse_nextToken = ListResourcesResponse.AddMember("nextToken", _String)
-
-	ListResourceTypesRequest_nextToken = ListResourceTypesRequest.AddMember("nextToken", _String)
-
-	ListResourceTypesRequest_maxResults = ListResourceTypesRequest.AddMember("maxResults", _MaxResults)
-
-	ListResourceTypesRequest_resourceRegionScope = ListResourceTypesRequest.AddMember("resourceRegionScope", ResourceRegionScopeFilter)
-
-	ListResourceTypesResponse_resourceTypes = ListResourceTypesResponse.AddMember("resourceTypes", _ServiceNameAndResourceTypeList)
-
-	ListResourceTypesResponse_nextToken = ListResourceTypesResponse.AddMember("nextToken", _String)
-
-	ListSourceAssociationsRequest_resourceShareArns = ListSourceAssociationsRequest.AddMember("resourceShareArns", _ResourceShareArnList)
-
-	ListSourceAssociationsRequest_sourceId = ListSourceAssociationsRequest.AddMember("sourceId", _String)
-
-	ListSourceAssociationsRequest_sourceType = ListSourceAssociationsRequest.AddMember("sourceType", _String)
-
-	ListSourceAssociationsRequest_associationStatus = ListSourceAssociationsRequest.AddMember("associationStatus", ResourceShareAssociationStatus)
-
-	ListSourceAssociationsRequest_nextToken = ListSourceAssociationsRequest.AddMember("nextToken", _String)
-
-	ListSourceAssociationsRequest_maxResults = ListSourceAssociationsRequest.AddMember("maxResults", _MaxResults)
-
-	ListSourceAssociationsResponse_sourceAssociations = ListSourceAssociationsResponse.AddMember("sourceAssociations", _AssociatedSourceList)
-
-	ListSourceAssociationsResponse_nextToken = ListSourceAssociationsResponse.AddMember("nextToken", _String)
-
-	PromotePermissionCreatedFromPolicyRequest_permissionArn = PromotePermissionCreatedFromPolicyRequest.AddMember("permissionArn", _String)
-
-	PromotePermissionCreatedFromPolicyRequest_name = PromotePermissionCreatedFromPolicyRequest.AddMember("name", _String)
-
-	PromotePermissionCreatedFromPolicyRequest_clientToken = PromotePermissionCreatedFromPolicyRequest.AddMember("clientToken", _String)
-
-	PromotePermissionCreatedFromPolicyResponse_permission = PromotePermissionCreatedFromPolicyResponse.AddMember("permission", ResourceSharePermissionSummary)
-
-	PromotePermissionCreatedFromPolicyResponse_clientToken = PromotePermissionCreatedFromPolicyResponse.AddMember("clientToken", _String)
-
-	PromoteResourceShareCreatedFromPolicyRequest_resourceShareArn = PromoteResourceShareCreatedFromPolicyRequest.AddMember("resourceShareArn", _String, &smithytraits.HTTPQuery{Name: "resourceShareArn"})
-
-	PromoteResourceShareCreatedFromPolicyResponse_returnValue = PromoteResourceShareCreatedFromPolicyResponse.AddMember("returnValue", _Boolean, &smithytraits.XMLName{Name: "return"})
-
-	RejectResourceShareInvitationRequest_resourceShareInvitationArn = RejectResourceShareInvitationRequest.AddMember("resourceShareInvitationArn", _String)
-
-	RejectResourceShareInvitationRequest_clientToken = RejectResourceShareInvitationRequest.AddMember("clientToken", _String)
-
-	RejectResourceShareInvitationResponse_resourceShareInvitation = RejectResourceShareInvitationResponse.AddMember("resourceShareInvitation", ResourceShareInvitation)
-
-	RejectResourceShareInvitationResponse_clientToken = RejectResourceShareInvitationResponse.AddMember("clientToken", _String)
-
-	ReplacePermissionAssociationsRequest_fromPermissionArn = ReplacePermissionAssociationsRequest.AddMember("fromPermissionArn", _String)
-
-	ReplacePermissionAssociationsRequest_fromPermissionVersion = ReplacePermissionAssociationsRequest.AddMember("fromPermissionVersion", _Integer)
-
-	ReplacePermissionAssociationsRequest_toPermissionArn = ReplacePermissionAssociationsRequest.AddMember("toPermissionArn", _String)
-
-	ReplacePermissionAssociationsRequest_clientToken = ReplacePermissionAssociationsRequest.AddMember("clientToken", _String)
-
-	ReplacePermissionAssociationsResponse_replacePermissionAssociationsWork = ReplacePermissionAssociationsResponse.AddMember("replacePermissionAssociationsWork", ReplacePermissionAssociationsWork)
-
-	ReplacePermissionAssociationsResponse_clientToken = ReplacePermissionAssociationsResponse.AddMember("clientToken", _String)
-
-	SetDefaultPermissionVersionRequest_permissionArn = SetDefaultPermissionVersionRequest.AddMember("permissionArn", _String)
-
-	SetDefaultPermissionVersionRequest_permissionVersion = SetDefaultPermissionVersionRequest.AddMember("permissionVersion", _Integer)
-
-	SetDefaultPermissionVersionRequest_clientToken = SetDefaultPermissionVersionRequest.AddMember("clientToken", _String)
-
-	SetDefaultPermissionVersionResponse_returnValue = SetDefaultPermissionVersionResponse.AddMember("returnValue", _Boolean, &smithytraits.XMLName{Name: "return"})
-
-	SetDefaultPermissionVersionResponse_clientToken = SetDefaultPermissionVersionResponse.AddMember("clientToken", _String)
-
-	TagResourceRequest_resourceShareArn = TagResourceRequest.AddMember("resourceShareArn", _String)
-
-	TagResourceRequest_tags = TagResourceRequest.AddMember("tags", _TagList)
-
-	TagResourceRequest_resourceArn = TagResourceRequest.AddMember("resourceArn", _String)
-
-	UntagResourceRequest_resourceShareArn = UntagResourceRequest.AddMember("resourceShareArn", _String)
-
-	UntagResourceRequest_tagKeys = UntagResourceRequest.AddMember("tagKeys", _TagKeyList)
-
-	UntagResourceRequest_resourceArn = UntagResourceRequest.AddMember("resourceArn", _String)
-
-	UpdateResourceShareRequest_resourceShareArn = UpdateResourceShareRequest.AddMember("resourceShareArn", _String)
-
-	UpdateResourceShareRequest_name = UpdateResourceShareRequest.AddMember("name", _String)
-
-	UpdateResourceShareRequest_allowExternalPrincipals = UpdateResourceShareRequest.AddMember("allowExternalPrincipals", _Boolean)
-
-	UpdateResourceShareRequest_clientToken = UpdateResourceShareRequest.AddMember("clientToken", _String)
-
-	UpdateResourceShareResponse_resourceShare = UpdateResourceShareResponse.AddMember("resourceShare", ResourceShare)
-
-	UpdateResourceShareResponse_clientToken = UpdateResourceShareResponse.AddMember("clientToken", _String)
-
+const ns = "com.amazonaws.ram"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var exGV3,
+	eG95h,
+	ewcl3,
+	eHgon,
+	emBoW,
+	emOLh,
+	eH0Vh,
+	eBJKJ,
+	eb2PS,
+	eyv1i,
+	eChEo,
+	eXWER,
+	etwdU,
+	ef1ZT,
+	ebVuF,
+	eGAU9,
+	eu2U2,
+	eUTUf,
+	eYJec,
+	eyBQ6,
+	efRYv,
+	eswEY,
+	eAlwE,
+	eCXbc,
+	eHQ94,
+	eUYbB,
+	e8WQK,
+	edYs5,
+	eSuDz,
+	e2qnT,
+	e0tJW,
+	eYhoR,
+	eTF9d,
+	edZFM,
+	eYoQt,
+	enZc5,
+	enUXg,
+	eXcgs, eVMQd, eTDOB, eCUNf, eqXa8, eicCW, ebasL, e9wI4, ewHUp, epSmO,
+	eNwqs, ejzRY,
+	e8Lkd, eVWzv, e9Hua, ezqV2, eX5XL, epbMe, etwi3, eHReB,
+	erlaT, etTn9,
+	eQ92R,
+	eQBxG,
+	e8CHn, eXQ8v,
+	eaffA,
+	erHg8, e7WEF,
+	eZoX7, eFAFH,
+	e5b4x, elbzb,
+	eYGNY, e0pch,
+	eN66N, edRSl,
+	et5Si, eRhH8,
+	eSDGU, egRIs,
+	eNbVX, e4gXX,
+	ey5mm, ev41q,
+	eXYwW,
+	e3UhQ, edCIn,
+	eKGPL, ekhB0,
+	eoZnr, exY7w,
+	eldLY, e0gco, egXDW,
+	eoFUI, eYQjZ,
+	eIutg, eNURq,
+	etT49, ebJAC, enGgT, ePpv6,
+	ezRk9, eCq06,
+	eksaK,
+	e1V8L, eFWDl, ei77v, ejqQy, e65AU, ePvTh,
+	euOSB, eweCi, eeEkm, eoe7f, eYOGr,
+	eBGN9, ezimD, eDqc5, eFUmx,
+	enGLt, e0w1R,
+	eg52I, elpLj, e1gpe,
+	e6lFG, e5BQz,
+	ecFah, eQp7S,
+	e98IB, eIGhL, e16rz,
+	e9wD3, eTSTL,
+	ePCz4, em4AW, e7YIL,
+	eOVTF, eFpDa, ekaFy, ejAaq,
+	e1bxQ, eXNhY,
+	eSqGL,
+	elqUU, eUKWL,
+	e4O57, eF01j, egSaV, e30nw, e0w75, eLC5c,
+	eVcYQ, e4ksM,
+	eMVkL, eHxHq,
+	ehVIp, e32mf, eQS3O, e1vir, eFjkO, eZ4Zv, eZsUs, eL6bp, eYBDp, ekuQ7, eBz60,
+	eAAW1, eO4vD,
+	encXX, eMPQU,
+	eLnB8, eVmb5, eFJnA, e2qat,
+	eUqyo, ewTuM, e9uun, eYJC7, e1DQt, exzQR, eAZcs, e1uGu, e3My5, eUFzv,
+	e2wrj, el0QT,
+	etVwx, eJdxn,
+	enbaC, eDzJt,
+	e91lu, egi1s, eHv6i,
+	eTSL0, ejsyZ, effzJ,
+	eXEML, evPf5, egEZ6, eIu4e,
+	e02IL, exwoK, eh0TH, eMgWo, eNZ5C, eJ7Yz, eBQOW, eEEPL, ecYHi, e8a2Z, ei5Xu, e1Gme,
+	efG4p, eoBas,
+	eKGSL, edCBN, ewJ49, ehC3U, edKyX, ee7jG, ep7Rq, exBb7, esbLB, elkg0,
+	eWD6k, eCwGO,
+	eu2S4, emSfT, eJ8Pl, es3ca, ezwN8, eEFRy, erXPK, eD0ho, eToPt,
+	eI1CO, eASpV, e31ff, ekDP4,
+	e7TDk, ebLOz,
+	ePlu2, eOgNt, eJQ33, eNxpJ,
+	evnDZ, eK8tk, eBVkN, ezVtv, e0We5, e50yU, eD6Vw, eB9DG, eEQhf, exHrd,
+	eKZHg, eCxAT,
+	eA0RQ, e4Xsi,
+	eHCOw, eHNLz,
+	elUli, e11TA,
+	elYgE, e5lLR,
+	eHDA8, eDho3,
+	ecgjK, eNU6g, eugLu, ejLK3, ekbtj,
+	eCgKw, evuZh,
+	e6yLt, eFT9C,
+	ewDLM, eg2j1, e9Z6V, ehzpl, e2v30, eX9GJ, e31BV, eiqph, eIRHX, eRQUJ, eTMBz, eT1QW, eslH0, ekKhJ, eUD2S, egbA7,
+	eW9LE, ebejH,
+	e73Qr, e2O1H, eNRWu, esdil, erGuq, ebNTZ, e5ZYd, exvik, eEw9Y, ex3TN, eRu0e, eJ217, ep5lu, ekWvE, eCWSR,
+	el3NN, edjcr, eEH5x, edTLY, en5Gu, e0AdN,
+	eG4rh, e0p2b, eXZpp, eITg7, eF0Hk, edxMH,
+	eCjZk, epjmM,
+	e0PsM, ej8hr, eRdJC, ebSFQ,
+	emijf, e9YaR,
+	eywKk, elNco,
+	evu79, eVfEv,
+	eLdlk,
+	e40B7, e0SLl, eLq6I,
+	eANKQ, evzZH, ejJs9,
+	eTEj8, eqfJS,
+	enU9A,
+	eB7IJ, euv5f,
+	eb1kt, ehE7b,
+	evT8A, euvtv,
+	eC7qp, eebA9,
+	eH8rv,
+	eW9jq, exSCJ,
+	eOkKV, eJb8b,
+	eM3xG, e5m3p,
+	eN8G0, egACY,
+	e0TB0, eH8lQ, e3ENF,
+	eTGXz, egvS6, efOdz,
+	eSPOq, ejYSW, eeluK,
+	eUxSn, eCcGb, elg6F, eLkvx, e1WdX, eZJ92,
+	eMZRy, eyL9k, ebmgp,
+	ePDJx, eK3c3, eRUS6, eevgW, eYMU8, eTcYY, eSF8x,
+	eFJLP, eE24C, e3CPU,
+	evogW, eSKtq, eUjiY, eHskw, e8cNV, ex6aN, eJVcQ,
+	ejOu8, eZyLY, eGUkN,
+	emDdv, eIUJU, eU8Aa, eZMnr, efeZE,
+	eC7Ky, eUaHC, eYiHL,
+	ekhoJ, e1rhm, e99ur, em3my, e4mhP, eB7Jh, eQ3Qa, e8buk, ekrRp, ee5gG, eM4Rx,
+	elDCz, e6JMM, ex3YK,
+	euYeP, eoV2u, eITc7,
+	erIZL, eOx8D, e57MT, eA0oV,
+	etOum, eM3YA, e1vvW, etPMD,
+	etDq5, ewtSX, edNuV, eJnX9,
+	euT0k, eDi5b, ewnDP,
+	eTZpI, e45iR, ezRIC,
+	e7gd5, eK5Bp, ef3w6, etsaL, ea9Zw, ePFsE,
+	exM3k, epBai, eVIkT,
+	e9VqK, ePlNx, ehFPc, e4101,
+	erCwF, ejQhU, elR2w,
+	eRl4v,
+	ep7Qq, eQYEH,
+	eniCS, eEp5C, eXFcI, eZxxO,
+	efGiq, eGntQ,
+	e6pc8, eYrFn, e9TSQ, e3e4p, eXsGV,
+	e2gK8, eb4E2, emNfM,
+	eFNB9, evgUG, e980a, eMUQv, ebCs0, e88eX, eXc2e, eY4nN,
+	ev34u, e54ix, eqSjS,
+	ecxG3, eWVu9, eIRzl, eThaw, e2BHD,
+	eLEr3, eY8xc, eGpov,
+	eJZYo, eVOe6, ew8V7, eqIoD, euOKB, eNXzw, eXCFW, eJrxF, eWNcr, e6l2C,
+	elfCQ, epLEc, eKQak,
+	eMF5A, eWwmy, eqxnj, eprIB, e7dit,
+	eq5v5, eHMri, eV7ec,
+	eVwX0, eXVvP, etINI, eSCx4, e1yw5, eMUHt, eiOKQ, eObRA, eTZQP, e655r, eTPTI,
+	eYTB3, eqV7u, eL3r6,
+	eIIOq, eUuOU, e8nk7, eHx0W, eb9HQ, e3vH6, eCVMh,
+	e0mUB, eLrCO, epo9d,
+	eFTKm, eoCpf, eOQrs, eiPKx,
+	eYGKs, eM8KL, etj2L,
+	expF5, e5vN7, e26Qy, epUsD, eVYmI, eIVuF, exbF2, e0Xrg,
+	etdFe, e0Koz, eVMJ9,
+	eVmPh, e9EP4, eble0, ezFaX, esuF3,
+	e8kkM, eoAp1, eQL47,
+	ea4dg, eOrMS, edVJP, eP99v,
+	eAV66, eOuR1, eNlYC,
+	e6LoQ, eFdUp, eETno, eTy8Z, eWBg6, ev80M, exzbH, eLfkL, eoId6,
+	eAxBx, efDiU, epKuq,
+	eA4yR, eZAwg, eVPJ8, eu26M,
+	eRSki, euPAb, epiAf,
+	ebIt7, eIATs, e56j2, egZlp, e71V3, eUIJd, ed7Tc,
+	eIJ4H, eNSlo, eciH5,
+	e5pK2, ewWpX, e0KSg, erBJE,
+	erVM8, eu3ro, edkaB,
+	eJ8HC, ervCd,
+	e0R2P, enS0r,
+	es5Jy, eehQi, eFxSr,
+	eaKPA, e1nIt, eTVAJ,
+	e5Gys, enHN3, emOpJ, ey3SN, eX6B3, eTFC1,
+	eVgbN, eOLvq, eRHwC,
+	e9sfw, eKeX3, eX7VO, eWfBj,
+	eJWZf, eCIcH, euKmT,
+	eHpCO, egtUF, eTwZT, eyYnI,
+	euaLD,
+	eHL0K, e5VKz, e38Ee, e0qZ7,
+	eR4oi,
+	eenUA, e8ycJ, eNzxp, eMTCa,
+	eDU87, esZko, eNOjO,
+	eQGdw, eVqvq, eFw5t, eEks8, ednQH,
+	ehbUc, eNIOK, eMClw smithy.SchemaExtensions
+
+var ixGV3 = n("AcceptResourceShareInvitation")
+var iG95h = n("AssociateResourceShare")
+var iwcl3 = n("AssociateResourceSharePermission")
+var iHgon = n("CreatePermission")
+var imBoW = n("CreatePermissionVersion")
+var imOLh = n("CreateResourceShare")
+var iH0Vh = n("DeletePermission")
+var iBJKJ = n("DeletePermissionVersion")
+var ib2PS = n("DeleteResourceShare")
+var iyv1i = n("DisassociateResourceShare")
+var iChEo = n("DisassociateResourceSharePermission")
+var iXWER = n("EnableSharingWithAwsOrganization")
+var itwdU = n("GetPermission")
+var if1ZT = n("GetResourcePolicies")
+var ibVuF = n("GetResourceShareAssociations")
+var iGAU9 = n("GetResourceShareInvitations")
+var iu2U2 = n("GetResourceShares")
+var iUTUf = n("ListPendingInvitationResources")
+var iYJec = n("ListPermissionAssociations")
+var iyBQ6 = n("ListPermissions")
+var ifRYv = n("ListPermissionVersions")
+var iswEY = n("ListPrincipals")
+var iAlwE = n("ListReplacePermissionAssociationsWork")
+var iCXbc = n("ListResources")
+var iHQ94 = n("ListResourceSharePermissions")
+var iUYbB = n("ListResourceTypes")
+var i8WQK = n("ListSourceAssociations")
+var idYs5 = n("PromotePermissionCreatedFromPolicy")
+var iSuDz = n("PromoteResourceShareCreatedFromPolicy")
+var i2qnT = n("RejectResourceShareInvitation")
+var i0tJW = n("ReplacePermissionAssociations")
+var iYhoR = n("SetDefaultPermissionVersion")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iYoQt = n("UpdatePermission")
+var inZc5 = n("UpdateResourceShare")
+var inUXg = n("AmazonResourceSharing")
+var iXcgs = n("AssociatedPermission")
+var iNwqs = n("AssociatedPermissionList")
+var i8Lkd = n("AssociatedSource")
+var irlaT = n("AssociatedSourceList")
+var iQ92R = n("Boolean")
+var iQBxG = n("DateTime")
+var i8CHn = n("IdempotentParameterMismatchException")
+var iaffA = n("Integer")
+var irHg8 = n("InvalidClientTokenException")
+var iZoX7 = n("InvalidMaxResultsException")
+var i5b4x = n("InvalidNextTokenException")
+var iYGNY = n("InvalidParameterException")
+var iN66N = n("InvalidPolicyException")
+var it5Si = n("InvalidResourceTypeException")
+var iSDGU = n("InvalidStateTransitionException")
+var iNbVX = n("MalformedArnException")
+var iy5mm = n("MalformedPolicyTemplateException")
+var iXYwW = n("MaxResults")
+var i3UhQ = n("MissingRequiredParameterException")
+var iKGPL = n("OperationNotPermittedException")
+var ioZnr = n("PermissionAlreadyExistsException")
+var ildLY = n("PermissionArnAndTemplateParameters")
+var ioFUI = n("PermissionArnAndTemplateParametersList")
+var iIutg = n("PermissionArnList")
+var itT49 = n("PermissionFeatureSet")
+var izRk9 = n("PermissionLimitExceededException")
+var iksaK = n("PermissionName")
+var i1V8L = n("PermissionStatus")
+var iuOSB = n("PermissionTemplateParameter")
+var iBGN9 = n("PermissionTemplateParameterDeclaration")
+var inGLt = n("PermissionTemplateParameterDeclarationList")
+var ig52I = n("PermissionTemplateParameterInput")
+var i6lFG = n("PermissionTemplateParameterInputList")
+var icFah = n("PermissionTemplateParameterList")
+var i98IB = n("PermissionTemplateParameterType")
+var i9wD3 = n("PermissionTemplateParameterValueList")
+var iPCz4 = n("PermissionType")
+var iOVTF = n("PermissionTypeFilter")
+var i1bxQ = n("PermissionVersionsLimitExceededException")
+var iSqGL = n("Policy")
+var ilqUU = n("PolicyList")
+var i4O57 = n("Principal")
+var iVcYQ = n("PrincipalArnOrIdList")
+var iMVkL = n("PrincipalList")
+var ihVIp = n("ReplacePermissionAssociationsWork")
+var iAAW1 = n("ReplacePermissionAssociationsWorkIdList")
+var incXX = n("ReplacePermissionAssociationsWorkList")
+var iLnB8 = n("ReplacePermissionAssociationsWorkStatus")
+var iUqyo = n("Resource")
+var i2wrj = n("ResourceArnList")
+var itVwx = n("ResourceArnNotFoundException")
+var inbaC = n("ResourceList")
+var i91lu = n("ResourceOwner")
+var iTSL0 = n("ResourceRegionScope")
+var iXEML = n("ResourceRegionScopeFilter")
+var i02IL = n("ResourceShare")
+var ifG4p = n("ResourceShareArnList")
+var iKGSL = n("ResourceShareAssociation")
+var iWD6k = n("ResourceShareAssociationList")
+var iu2S4 = n("ResourceShareAssociationStatus")
+var iI1CO = n("ResourceShareAssociationType")
+var i7TDk = n("ResourceShareConfiguration")
+var iPlu2 = n("ResourceShareFeatureSet")
+var ivnDZ = n("ResourceShareInvitation")
+var iKZHg = n("ResourceShareInvitationAlreadyAcceptedException")
+var iA0RQ = n("ResourceShareInvitationAlreadyRejectedException")
+var iHCOw = n("ResourceShareInvitationArnList")
+var ilUli = n("ResourceShareInvitationArnNotFoundException")
+var ilYgE = n("ResourceShareInvitationExpiredException")
+var iHDA8 = n("ResourceShareInvitationList")
+var icgjK = n("ResourceShareInvitationStatus")
+var iCgKw = n("ResourceShareLimitExceededException")
+var i6yLt = n("ResourceShareList")
+var iwDLM = n("ResourceSharePermissionDetail")
+var iW9LE = n("ResourceSharePermissionList")
+var i73Qr = n("ResourceSharePermissionSummary")
+var il3NN = n("ResourceShareStatus")
+var iG4rh = n("ResourceStatus")
+var iCjZk = n("ServerInternalException")
+var i0PsM = n("ServiceNameAndResourceType")
+var imijf = n("ServiceNameAndResourceTypeList")
+var iywKk = n("ServiceUnavailableException")
+var ivu79 = n("SourceArnOrAccountList")
+var iLdlk = n("String")
+var i40B7 = n("Tag")
+var iANKQ = n("TagFilter")
+var iTEj8 = n("TagFilters")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ib1kt = n("TagLimitExceededException")
+var ivT8A = n("TagList")
+var iC7qp = n("TagPolicyViolationException")
+var iH8rv = n("TagValue")
+var iW9jq = n("TagValueList")
+var iOkKV = n("ThrottlingException")
+var iM3xG = n("UnknownResourceException")
+var iN8G0 = n("UnmatchedPolicyPermissionException")
+var i0TB0 = n("UpdatePermissionStatus")
+var iTGXz = n("AcceptResourceShareInvitationRequest")
+var iSPOq = n("AcceptResourceShareInvitationResponse")
+var iUxSn = n("AssociateResourceShareRequest")
+var iMZRy = n("AssociateResourceShareResponse")
+var iPDJx = n("AssociateResourceSharePermissionRequest")
+var iFJLP = n("AssociateResourceSharePermissionResponse")
+var ivogW = n("CreatePermissionRequest")
+var ijOu8 = n("CreatePermissionResponse")
+var imDdv = n("CreatePermissionVersionRequest")
+var iC7Ky = n("CreatePermissionVersionResponse")
+var ikhoJ = n("CreateResourceShareRequest")
+var ilDCz = n("CreateResourceShareResponse")
+var iuYeP = n("DeletePermissionRequest")
+var irIZL = n("DeletePermissionResponse")
+var itOum = n("DeletePermissionVersionRequest")
+var itDq5 = n("DeletePermissionVersionResponse")
+var iuT0k = n("DeleteResourceShareRequest")
+var iTZpI = n("DeleteResourceShareResponse")
+var i7gd5 = n("DisassociateResourceShareRequest")
+var ixM3k = n("DisassociateResourceShareResponse")
+var i9VqK = n("DisassociateResourceSharePermissionRequest")
+var irCwF = n("DisassociateResourceSharePermissionResponse")
+var iRl4v = n("EnableSharingWithAwsOrganizationRequest")
+var ip7Qq = n("EnableSharingWithAwsOrganizationResponse")
+var iniCS = n("GetPermissionRequest")
+var ifGiq = n("GetPermissionResponse")
+var i6pc8 = n("GetResourcePoliciesRequest")
+var i2gK8 = n("GetResourcePoliciesResponse")
+var iFNB9 = n("GetResourceShareAssociationsRequest")
+var iv34u = n("GetResourceShareAssociationsResponse")
+var icxG3 = n("GetResourceShareInvitationsRequest")
+var iLEr3 = n("GetResourceShareInvitationsResponse")
+var iJZYo = n("GetResourceSharesRequest")
+var ilfCQ = n("GetResourceSharesResponse")
+var iMF5A = n("ListPendingInvitationResourcesRequest")
+var iq5v5 = n("ListPendingInvitationResourcesResponse")
+var iVwX0 = n("ListPermissionAssociationsRequest")
+var iYTB3 = n("ListPermissionAssociationsResponse")
+var iIIOq = n("ListPermissionsRequest")
+var i0mUB = n("ListPermissionsResponse")
+var iFTKm = n("ListPermissionVersionsRequest")
+var iYGKs = n("ListPermissionVersionsResponse")
+var ixpF5 = n("ListPrincipalsRequest")
+var itdFe = n("ListPrincipalsResponse")
+var iVmPh = n("ListReplacePermissionAssociationsWorkRequest")
+var i8kkM = n("ListReplacePermissionAssociationsWorkResponse")
+var ia4dg = n("ListResourceSharePermissionsRequest")
+var iAV66 = n("ListResourceSharePermissionsResponse")
+var i6LoQ = n("ListResourcesRequest")
+var iAxBx = n("ListResourcesResponse")
+var iA4yR = n("ListResourceTypesRequest")
+var iRSki = n("ListResourceTypesResponse")
+var ibIt7 = n("ListSourceAssociationsRequest")
+var iIJ4H = n("ListSourceAssociationsResponse")
+var i5pK2 = n("PromotePermissionCreatedFromPolicyRequest")
+var irVM8 = n("PromotePermissionCreatedFromPolicyResponse")
+var iJ8HC = n("PromoteResourceShareCreatedFromPolicyRequest")
+var i0R2P = n("PromoteResourceShareCreatedFromPolicyResponse")
+var is5Jy = n("RejectResourceShareInvitationRequest")
+var iaKPA = n("RejectResourceShareInvitationResponse")
+var i5Gys = n("ReplacePermissionAssociationsRequest")
+var iVgbN = n("ReplacePermissionAssociationsResponse")
+var i9sfw = n("SetDefaultPermissionVersionRequest")
+var iJWZf = n("SetDefaultPermissionVersionResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var ienUA = n("UpdatePermissionRequest")
+var iDU87 = n("UpdatePermissionResponse")
+var iQGdw = n("UpdateResourceShareRequest")
+var ihbUc = n("UpdateResourceShareResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/acceptresourceshareinvitation",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/associateresourceshare",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/associateresourcesharepermission",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/createpermission",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/createpermissionversion",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/createresourceshare",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/deletepermission",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/deletepermissionversion",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/deleteresourceshare",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/disassociateresourceshare",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/disassociateresourcesharepermission",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/enablesharingwithawsorganization",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/getpermission",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/getresourcepolicies",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/getresourceshareassociations",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/getresourceshareinvitations",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/getresourceshares",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/listpendinginvitationresources",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/listpermissionassociations",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/listpermissions",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/listpermissionversions",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/listprincipals",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/listreplacepermissionassociationswork",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/listresources",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/listresourcesharepermissions",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/listresourcetypes",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/listsourceassociations",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/promotepermissioncreatedfrompolicy",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/promoteresourcesharecreatedfrompolicy",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/rejectresourceshareinvitation",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/replacepermissionassociations",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/setdefaultpermissionversion",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tagresource",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/untagresource",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/updatepermission",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/updateresourceshare",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "item"}}, DirectMask: 0x8}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "IdempotentParameterMismatch",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidClientToken",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidMaxResults",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidNextToken",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidParameter",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidPolicy",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidResourceType.Unknown",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidStateTransitionException.Unknown",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidArn.Malformed",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "MalformedPolicyTemplateException",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "MissingRequiredParameter",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "OperationNotPermitted",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "PermissionAlreadyExistsException",
+	StatusCode: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "PermissionLimitExceededException",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "PermissionVersionsLimitExceededException",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidResourceArn.NotFound",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidResourceShareInvitationArn.AlreadyAccepted",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidResourceShareInvitationArn.AlreadyRejected",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidResourceShareInvitationArn.NotFound",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidResourceShareInvitationArn.Expired",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ResourceShareLimitExceeded",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InternalError",
+	StatusCode: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x240}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "Unavailable",
+	StatusCode: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x240}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TagLimitExceeded",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TagPolicyViolation",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ThrottlingException",
+	StatusCode: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidResourceShareArn.NotFound",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "UnmatchedPolicyPermissionException",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "permissionArn"}}, DirectMask: 0x10}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "clientToken"}}, DirectMask: 0x10}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "return"}}, DirectMask: 0x8}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "permissionVersion"}}, DirectMask: 0x10}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceShareArn"}}, DirectMask: 0x10}
+
+var mXcgs = lh(&hXcgs, &sVMQd, &sTDOB, &sCUNf, &sqXa8, &sicCW, &sbasL, &s9wI4, &swHUp, &spSmO)
+var mNwqs = l(&sjzRY)
+var m8Lkd = l(&sVWzv, &s9Hua, &szqV2, &sX5XL, &spbMe, &stwi3, &sHReB)
+var mrlaT = l(&stTn9)
+var m8CHn = l(&sXQ8v)
+var mrHg8 = l(&s7WEF)
+var mZoX7 = l(&sFAFH)
+var m5b4x = l(&slbzb)
+var mYGNY = l(&s0pch)
+var mN66N = l(&sdRSl)
+var mt5Si = l(&sRhH8)
+var mSDGU = l(&sgRIs)
+var mNbVX = l(&s4gXX)
+var my5mm = l(&sv41q)
+var m3UhQ = l(&sdCIn)
+var mKGPL = l(&skhB0)
+var moZnr = l(&sxY7w)
+var mldLY = l(&s0gco, &sgXDW)
+var moFUI = l(&sYQjZ)
+var mIutg = l(&sNURq)
+var mtT49 = l(&sbJAC, &snGgT, &sPpv6)
+var mzRk9 = l(&sCq06)
+var m1V8L = l(&sFWDl, &si77v, &sjqQy, &s65AU, &sPvTh)
+var muOSB = l(&sweCi, &seEkm, &soe7f, &sYOGr)
+var mBGN9 = l(&szimD, &sDqc5, &sFUmx)
+var mnGLt = l(&s0w1R)
+var mg52I = l(&slpLj, &s1gpe)
+var m6lFG = l(&s5BQz)
+var mcFah = l(&sQp7S)
+var m98IB = l(&sIGhL, &s16rz)
+var m9wD3 = l(&sTSTL)
+var mPCz4 = l(&sm4AW, &s7YIL)
+var mOVTF = l(&sFpDa, &skaFy, &sjAaq)
+var m1bxQ = l(&sXNhY)
+var mlqUU = l(&sUKWL)
+var m4O57 = l(&sF01j, &sgSaV, &s30nw, &s0w75, &sLC5c)
+var mVcYQ = l(&s4ksM)
+var mMVkL = l(&sHxHq)
+var mhVIp = lh(&hhVIp, &s32mf, &sQS3O, &s1vir, &sFjkO, &sZ4Zv, &sZsUs, &sL6bp, &sYBDp, &skuQ7, &sBz60)
+var mAAW1 = l(&sO4vD)
+var mncXX = l(&sMPQU)
+var mLnB8 = l(&sVmb5, &sFJnA, &s2qat)
+var mUqyo = lh(&hUqyo, &swTuM, &s9uun, &sYJC7, &s1DQt, &sxzQR, &sAZcs, &s1uGu, &s3My5, &sUFzv)
+var m2wrj = l(&sl0QT)
+var mtVwx = l(&sJdxn)
+var mnbaC = l(&sDzJt)
+var m91lu = l(&sgi1s, &sHv6i)
+var mTSL0 = l(&sjsyZ, &sffzJ)
+var mXEML = l(&svPf5, &sgEZ6, &sIu4e)
+var m02IL = lh(&h02IL, &sxwoK, &sh0TH, &sMgWo, &sNZ5C, &sJ7Yz, &sBQOW, &sEEPL, &scYHi, &s8a2Z, &si5Xu, &s1Gme)
+var mfG4p = l(&soBas)
+var mKGSL = lh(&hKGSL, &sdCBN, &swJ49, &shC3U, &sdKyX, &se7jG, &sp7Rq, &sxBb7, &ssbLB, &slkg0)
+var mWD6k = l(&sCwGO)
+var mu2S4 = l(&smSfT, &sJ8Pl, &ss3ca, &szwN8, &sEFRy, &srXPK, &sD0ho, &sToPt)
+var mI1CO = l(&sASpV, &s31ff, &skDP4)
+var m7TDk = l(&sbLOz)
+var mPlu2 = l(&sOgNt, &sJQ33, &sNxpJ)
+var mvnDZ = lh(&hvnDZ, &sK8tk, &sBVkN, &szVtv, &s0We5, &s50yU, &sD6Vw, &sB9DG, &sEQhf, &sxHrd)
+var mKZHg = l(&sCxAT)
+var mA0RQ = l(&s4Xsi)
+var mHCOw = l(&sHNLz)
+var mlUli = l(&s11TA)
+var mlYgE = l(&s5lLR)
+var mHDA8 = l(&sDho3)
+var mcgjK = l(&sNU6g, &sugLu, &sjLK3, &skbtj)
+var mCgKw = l(&svuZh)
+var m6yLt = l(&sFT9C)
+var mwDLM = lh(&hwDLM, &sg2j1, &s9Z6V, &shzpl, &s2v30, &sX9GJ, &s31BV, &siqph, &sIRHX, &sRQUJ, &sTMBz, &sT1QW, &sslH0, &skKhJ, &sUD2S, &sgbA7)
+var mW9LE = l(&sbejH)
+var m73Qr = lh(&h73Qr, &s2O1H, &sNRWu, &ssdil, &srGuq, &sbNTZ, &s5ZYd, &sxvik, &sEw9Y, &sx3TN, &sRu0e, &sJ217, &sp5lu, &skWvE, &sCWSR)
+var ml3NN = l(&sdjcr, &sEH5x, &sdTLY, &sn5Gu, &s0AdN)
+var mG4rh = l(&s0p2b, &sXZpp, &sITg7, &sF0Hk, &sdxMH)
+var mCjZk = l(&spjmM)
+var m0PsM = l(&sj8hr, &sRdJC, &sbSFQ)
+var mmijf = l(&s9YaR)
+var mywKk = l(&slNco)
+var mvu79 = l(&sVfEv)
+var m40B7 = l(&s0SLl, &sLq6I)
+var mANKQ = l(&svzZH, &sjJs9)
+var mTEj8 = l(&sqfJS)
+var mB7IJ = l(&suv5f)
+var mb1kt = l(&shE7b)
+var mvT8A = l(&suvtv)
+var mC7qp = l(&sebA9)
+var mW9jq = l(&sxSCJ)
+var mOkKV = l(&sJb8b)
+var mM3xG = l(&s5m3p)
+var mN8G0 = l(&sgACY)
+var m0TB0 = l(&sH8lQ, &s3ENF)
+var mTGXz = l(&sgvS6, &sfOdz)
+var mSPOq = l(&sjYSW, &seluK)
+var mUxSn = l(&sCcGb, &slg6F, &sLkvx, &s1WdX, &sZJ92)
+var mMZRy = l(&syL9k, &sbmgp)
+var mPDJx = l(&sK3c3, &sRUS6, &sevgW, &sYMU8, &sTcYY, &sSF8x)
+var mFJLP = l(&sE24C, &s3CPU)
+var mvogW = l(&sSKtq, &sUjiY, &sHskw, &s8cNV, &sx6aN, &sJVcQ)
+var mjOu8 = l(&sZyLY, &sGUkN)
+var mmDdv = l(&sIUJU, &sU8Aa, &sZMnr, &sfeZE)
+var mC7Ky = l(&sUaHC, &sYiHL)
+var mkhoJ = lh(&hkhoJ, &s1rhm, &s99ur, &sm3my, &s4mhP, &sB7Jh, &sQ3Qa, &s8buk, &skrRp, &se5gG, &sM4Rx)
+var mlDCz = l(&s6JMM, &sx3YK)
+var muYeP = l(&soV2u, &sITc7)
+var mrIZL = l(&sOx8D, &s57MT, &sA0oV)
+var mtOum = l(&sM3YA, &s1vvW, &stPMD)
+var mtDq5 = l(&swtSX, &sdNuV, &sJnX9)
+var muT0k = l(&sDi5b, &swnDP)
+var mTZpI = l(&s45iR, &szRIC)
+var m7gd5 = l(&sK5Bp, &sf3w6, &stsaL, &sa9Zw, &sPFsE)
+var mxM3k = l(&spBai, &sVIkT)
+var m9VqK = l(&sPlNx, &shFPc, &s4101)
+var mrCwF = l(&sjQhU, &slR2w)
+var mp7Qq = l(&sQYEH)
+var mniCS = l(&sEp5C, &sXFcI, &sZxxO)
+var mfGiq = l(&sGntQ)
+var m6pc8 = l(&sYrFn, &s9TSQ, &s3e4p, &sXsGV)
+var m2gK8 = l(&sb4E2, &smNfM)
+var mFNB9 = l(&svgUG, &s980a, &sMUQv, &sbCs0, &s88eX, &sXc2e, &sY4nN)
+var mv34u = l(&s54ix, &sqSjS)
+var mcxG3 = l(&sWVu9, &sIRzl, &sThaw, &s2BHD)
+var mLEr3 = l(&sY8xc, &sGpov)
+var mJZYo = lh(&hJZYo, &sVOe6, &sw8V7, &sqIoD, &suOKB, &sNXzw, &sXCFW, &sJrxF, &sWNcr, &s6l2C)
+var mlfCQ = l(&spLEc, &sKQak)
+var mMF5A = l(&sWwmy, &sqxnj, &sprIB, &s7dit)
+var mq5v5 = l(&sHMri, &sV7ec)
+var mVwX0 = lh(&hVwX0, &sXVvP, &stINI, &sSCx4, &s1yw5, &sMUHt, &siOKQ, &sObRA, &sTZQP, &s655r, &sTPTI)
+var mYTB3 = l(&sqV7u, &sL3r6)
+var mIIOq = l(&sUuOU, &s8nk7, &sHx0W, &sb9HQ, &s3vH6, &sCVMh)
+var m0mUB = l(&sLrCO, &spo9d)
+var mFTKm = l(&soCpf, &sOQrs, &siPKx)
+var mYGKs = l(&sM8KL, &stj2L)
+var mxpF5 = l(&s5vN7, &s26Qy, &spUsD, &sVYmI, &sIVuF, &sxbF2, &s0Xrg)
+var mtdFe = l(&s0Koz, &sVMJ9)
+var mVmPh = l(&s9EP4, &sble0, &szFaX, &ssuF3)
+var m8kkM = l(&soAp1, &sQL47)
+var ma4dg = l(&sOrMS, &sdVJP, &sP99v)
+var mAV66 = l(&sOuR1, &sNlYC)
+var m6LoQ = l(&sFdUp, &sETno, &sTy8Z, &sWBg6, &sv80M, &sxzbH, &sLfkL, &soId6)
+var mAxBx = l(&sfDiU, &spKuq)
+var mA4yR = l(&sZAwg, &sVPJ8, &su26M)
+var mRSki = l(&suPAb, &spiAf)
+var mbIt7 = l(&sIATs, &s56j2, &sgZlp, &s71V3, &sUIJd, &sd7Tc)
+var mIJ4H = l(&sNSlo, &sciH5)
+var m5pK2 = l(&swWpX, &s0KSg, &srBJE)
+var mrVM8 = l(&su3ro, &sdkaB)
+var mJ8HC = l(&srvCd)
+var m0R2P = l(&snS0r)
+var ms5Jy = l(&sehQi, &sFxSr)
+var maKPA = l(&s1nIt, &sTVAJ)
+var m5Gys = l(&snHN3, &smOpJ, &sy3SN, &sX6B3, &sTFC1)
+var mVgbN = l(&sOLvq, &sRHwC)
+var m9sfw = l(&sKeX3, &sX7VO, &sWfBj)
+var mJWZf = l(&sCIcH, &suKmT)
+var mHpCO = l(&sgtUF, &sTwZT, &syYnI)
+var mHL0K = l(&s5VKz, &s38Ee, &s0qZ7)
+var menUA = l(&s8ycJ, &sNzxp, &sMTCa)
+var mDU87 = l(&ssZko, &sNOjO)
+var mQGdw = l(&sVqvq, &sFw5t, &sEks8, &sdnQH)
+var mhbUc = l(&sNIOK, &sMClw)
+
+var hXcgs = smithy.MemberHash{Seed: 12, Slots: []uint16{
+	0, 0, 8, 0, 1, 7, 0, 0, 0, 0, 0, 2, 5, 0, 3, 0, 0, 0, 9, 0, 0, 0, 0, 4,
+	0, 0, 6, 0, 0, 0, 0, 0,
+}}
+var hhVIp = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	1, 0, 0, 0, 0, 0, 0, 0, 0, 7, 4, 0, 6, 0, 0, 3, 0, 0, 8, 9, 0, 0, 0, 10,
+	0, 0, 2, 5, 0, 0, 0, 0,
+}}
+var hUqyo = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	1, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 5, 0, 2, 6, 0, 0,
+	0, 7, 0, 3, 9, 0, 0, 0,
+}}
+var h02IL = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	7, 4, 2, 0, 0, 0, 0, 5, 6, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 11, 0, 0, 3, 0,
+	9, 10, 0, 1, 0, 0, 0, 0,
+}}
+var hKGSL = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 3, 2, 6, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 4, 0, 9, 0, 0, 5, 0,
+	0, 0, 8, 0, 0, 1, 0, 0,
+}}
+var hvnDZ = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	3, 8, 0, 0, 5, 0, 2, 0, 0, 7, 1, 0, 0, 0, 0, 9, 0, 4, 0, 0, 0, 0, 0, 6,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hwDLM = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	3, 1, 0, 12, 13, 14, 0, 0, 0, 0, 11, 0, 0, 7, 15, 0, 5, 0, 0, 9, 0, 10, 0, 0,
+	8, 6, 0, 0, 0, 0, 2, 4,
+}}
+var h73Qr = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	3, 1, 0, 11, 6, 13, 0, 0, 0, 0, 10, 0, 0, 12, 14, 0, 5, 0, 0, 8, 0, 9, 0, 0,
+	7, 0, 0, 0, 0, 0, 2, 4,
+}}
+var hkhoJ = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	6, 0, 0, 0, 4, 0, 1, 0, 0, 0, 0, 0, 0, 3, 0, 5, 7, 0, 10, 0, 0, 0, 8, 9,
+	2, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hJZYo = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	9, 3, 0, 4, 1, 0, 0, 0, 0, 0, 0, 0, 0, 7, 2, 0, 0, 0, 0, 0, 8, 0, 0, 0,
+	0, 6, 0, 5, 0, 0, 0, 0,
+}}
+var hVwX0 = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 2, 0, 6, 0, 0, 8, 0, 4, 3, 0, 1, 10, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0,
+	9, 0, 0, 0, 7, 0, 0, 0,
+}}
+
+var sxGV3 = s(&ixGV3, nil, &t1, kO, &exGV3)
+var sG95h = s(&iG95h, nil, &t2, kO, &eG95h)
+var swcl3 = s(&iwcl3, nil, &t3, kO, &ewcl3)
+var sHgon = s(&iHgon, nil, &t4, kO, &eHgon)
+var smBoW = s(&imBoW, nil, &t5, kO, &emBoW)
+var smOLh = s(&imOLh, nil, &t6, kO, &emOLh)
+var sH0Vh = s(&iH0Vh, nil, &t7, kO, &eH0Vh)
+var sBJKJ = s(&iBJKJ, nil, &t8, kO, &eBJKJ)
+var sb2PS = s(&ib2PS, nil, &t9, kO, &eb2PS)
+var syv1i = s(&iyv1i, nil, &t10, kO, &eyv1i)
+var sChEo = s(&iChEo, nil, &t11, kO, &eChEo)
+var sXWER = s(&iXWER, nil, &t12, kO, &eXWER)
+var stwdU = s(&itwdU, nil, &t13, kO, &etwdU)
+var sf1ZT = s(&if1ZT, nil, &t14, kO, &ef1ZT)
+var sbVuF = s(&ibVuF, nil, &t15, kO, &ebVuF)
+var sGAU9 = s(&iGAU9, nil, &t16, kO, &eGAU9)
+var su2U2 = s(&iu2U2, nil, &t17, kO, &eu2U2)
+var sUTUf = s(&iUTUf, nil, &t18, kO, &eUTUf)
+var sYJec = s(&iYJec, nil, &t19, kO, &eYJec)
+var syBQ6 = s(&iyBQ6, nil, &t20, kO, &eyBQ6)
+var sfRYv = s(&ifRYv, nil, &t21, kO, &efRYv)
+var sswEY = s(&iswEY, nil, &t22, kO, &eswEY)
+var sAlwE = s(&iAlwE, nil, &t23, kO, &eAlwE)
+var sCXbc = s(&iCXbc, nil, &t24, kO, &eCXbc)
+var sHQ94 = s(&iHQ94, nil, &t25, kO, &eHQ94)
+var sUYbB = s(&iUYbB, nil, &t26, kO, &eUYbB)
+var s8WQK = s(&i8WQK, nil, &t27, kO, &e8WQK)
+var sdYs5 = s(&idYs5, nil, &t28, kO, &edYs5)
+var sSuDz = s(&iSuDz, nil, &t29, kO, &eSuDz)
+var s2qnT = s(&i2qnT, nil, &t30, kO, &e2qnT)
+var s0tJW = s(&i0tJW, nil, &t31, kO, &e0tJW)
+var sYhoR = s(&iYhoR, nil, &t32, kO, &eYhoR)
+var sTF9d = s(&iTF9d, nil, &t33, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t34, kO, &edZFM)
+var sYoQt = s(&iYoQt, nil, &t35, kO, &eYoQt)
+var snZc5 = s(&inZc5, nil, &t36, kO, &enZc5)
+var snUXg = s(&inUXg, nil, nil, kV, &enUXg)
+var sXcgs = s(&iXcgs, &mXcgs, nil, kT, &eXcgs)
+var sVMQd = f("arn", &iLdlk, nil, nil, ks, &eVMQd)
+var sTDOB = f("permissionVersion", &iLdlk, nil, nil, ks, &eTDOB)
+var sCUNf = f("defaultVersion", &iQ92R, nil, nil, kz, &eCUNf)
+var sqXa8 = f("resourceType", &iLdlk, nil, nil, ks, &eqXa8)
+var sicCW = f("status", &iLdlk, nil, nil, ks, &eicCW)
+var sbasL = f("featureSet", &itT49, &mtT49, nil, ke, &ebasL)
+var s9wI4 = f("lastUpdatedTime", &iQBxG, nil, nil, kt, &e9wI4)
+var swHUp = f("resourceShareArn", &iLdlk, nil, nil, ks, &ewHUp)
+var spSmO = f("permissionTemplateParameters", &icFah, &mcFah, nil, kL, &epSmO)
+var sNwqs = s(&iNwqs, &mNwqs, nil, kL, &eNwqs)
+var sjzRY = f("member", &iXcgs, &mXcgs, &t37, kT, &ejzRY)
+var s8Lkd = s(&i8Lkd, &m8Lkd, nil, kT, &e8Lkd)
+var sVWzv = f("resourceShareArn", &iLdlk, nil, nil, ks, &eVWzv)
+var s9Hua = f("sourceId", &iLdlk, nil, nil, ks, &e9Hua)
+var szqV2 = f("sourceType", &iLdlk, nil, nil, ks, &ezqV2)
+var sX5XL = f("status", &iLdlk, nil, nil, ks, &eX5XL)
+var spbMe = f("lastUpdatedTime", &iQBxG, nil, nil, kt, &epbMe)
+var stwi3 = f("creationTime", &iQBxG, nil, nil, kt, &etwi3)
+var sHReB = f("statusMessage", &iLdlk, nil, nil, ks, &eHReB)
+var srlaT = s(&irlaT, &mrlaT, nil, kL, &erlaT)
+var stTn9 = f("member", &i8Lkd, &m8Lkd, &t37, kT, &etTn9)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sQBxG = s(&iQBxG, nil, nil, kt, &eQBxG)
+var s8CHn = s(&i8CHn, &m8CHn, &t38, kT, &e8CHn)
+var sXQ8v = f("message", &iLdlk, nil, nil, ks, &eXQ8v)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var srHg8 = s(&irHg8, &mrHg8, &t39, kT, &erHg8)
+var s7WEF = f("message", &iLdlk, nil, nil, ks, &e7WEF)
+var sZoX7 = s(&iZoX7, &mZoX7, &t40, kT, &eZoX7)
+var sFAFH = f("message", &iLdlk, nil, nil, ks, &eFAFH)
+var s5b4x = s(&i5b4x, &m5b4x, &t41, kT, &e5b4x)
+var slbzb = f("message", &iLdlk, nil, nil, ks, &elbzb)
+var sYGNY = s(&iYGNY, &mYGNY, &t42, kT, &eYGNY)
+var s0pch = f("message", &iLdlk, nil, nil, ks, &e0pch)
+var sN66N = s(&iN66N, &mN66N, &t43, kT, &eN66N)
+var sdRSl = f("message", &iLdlk, nil, nil, ks, &edRSl)
+var st5Si = s(&it5Si, &mt5Si, &t44, kT, &et5Si)
+var sRhH8 = f("message", &iLdlk, nil, nil, ks, &eRhH8)
+var sSDGU = s(&iSDGU, &mSDGU, &t45, kT, &eSDGU)
+var sgRIs = f("message", &iLdlk, nil, nil, ks, &egRIs)
+var sNbVX = s(&iNbVX, &mNbVX, &t46, kT, &eNbVX)
+var s4gXX = f("message", &iLdlk, nil, nil, ks, &e4gXX)
+var sy5mm = s(&iy5mm, &my5mm, &t47, kT, &ey5mm)
+var sv41q = f("message", &iLdlk, nil, nil, ks, &ev41q)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var s3UhQ = s(&i3UhQ, &m3UhQ, &t48, kT, &e3UhQ)
+var sdCIn = f("message", &iLdlk, nil, nil, ks, &edCIn)
+var sKGPL = s(&iKGPL, &mKGPL, &t49, kT, &eKGPL)
+var skhB0 = f("message", &iLdlk, nil, nil, ks, &ekhB0)
+var soZnr = s(&ioZnr, &moZnr, &t50, kT, &eoZnr)
+var sxY7w = f("message", &iLdlk, nil, nil, ks, &exY7w)
+var sldLY = s(&ildLY, &mldLY, nil, kT, &eldLY)
+var s0gco = f("permissionArn", &iLdlk, nil, nil, ks, &e0gco)
+var sgXDW = f("permissionTemplateParameters", &i6lFG, &m6lFG, nil, kL, &egXDW)
+var soFUI = s(&ioFUI, &moFUI, nil, kL, &eoFUI)
+var sYQjZ = f("member", &ildLY, &mldLY, &t37, kT, &eYQjZ)
+var sIutg = s(&iIutg, &mIutg, nil, kL, &eIutg)
+var sNURq = f("member", &iLdlk, nil, &t37, ks, &eNURq)
+var stT49 = s(&itT49, &mtT49, nil, ke, &etT49)
+var sbJAC = f("CREATED_FROM_POLICY", &pUnit, nil, nil, kT, &ebJAC)
+var snGgT = f("PROMOTING_TO_STANDARD", &pUnit, nil, nil, kT, &enGgT)
+var sPpv6 = f("STANDARD", &pUnit, nil, nil, kT, &ePpv6)
+var szRk9 = s(&izRk9, &mzRk9, &t51, kT, &ezRk9)
+var sCq06 = f("message", &iLdlk, nil, nil, ks, &eCq06)
+var sksaK = s(&iksaK, nil, nil, ks, &eksaK)
+var s1V8L = s(&i1V8L, &m1V8L, nil, ke, &e1V8L)
+var sFWDl = f("ATTACHABLE", &pUnit, nil, nil, kT, &eFWDl)
+var si77v = f("UNATTACHABLE", &pUnit, nil, nil, kT, &ei77v)
+var sjqQy = f("DELETING", &pUnit, nil, nil, kT, &ejqQy)
+var s65AU = f("DELETED", &pUnit, nil, nil, kT, &e65AU)
+var sPvTh = f("DEPRECATED", &pUnit, nil, nil, kT, &ePvTh)
+var suOSB = s(&iuOSB, &muOSB, nil, kT, &euOSB)
+var sweCi = f("name", &iLdlk, nil, nil, ks, &eweCi)
+var seEkm = f("type", &i98IB, &m98IB, nil, ke, &eeEkm)
+var soe7f = f("description", &iLdlk, nil, nil, ks, &eoe7f)
+var sYOGr = f("values", &i9wD3, &m9wD3, nil, kL, &eYOGr)
+var sBGN9 = s(&iBGN9, &mBGN9, nil, kT, &eBGN9)
+var szimD = f("name", &iLdlk, nil, nil, ks, &ezimD)
+var sDqc5 = f("type", &i98IB, &m98IB, nil, ke, &eDqc5)
+var sFUmx = f("description", &iLdlk, nil, nil, ks, &eFUmx)
+var snGLt = s(&inGLt, &mnGLt, nil, kL, &enGLt)
+var s0w1R = f("member", &iBGN9, &mBGN9, &t37, kT, &e0w1R)
+var sg52I = s(&ig52I, &mg52I, nil, kT, &eg52I)
+var slpLj = f("name", &iLdlk, nil, nil, ks, &elpLj)
+var s1gpe = f("values", &i9wD3, &m9wD3, nil, kL, &e1gpe)
+var s6lFG = s(&i6lFG, &m6lFG, nil, kL, &e6lFG)
+var s5BQz = f("member", &ig52I, &mg52I, &t37, kT, &e5BQz)
+var scFah = s(&icFah, &mcFah, nil, kL, &ecFah)
+var sQp7S = f("member", &iuOSB, &muOSB, &t37, kT, &eQp7S)
+var s98IB = s(&i98IB, &m98IB, nil, ke, &e98IB)
+var sIGhL = f("STRING", &pUnit, nil, nil, kT, &eIGhL)
+var s16rz = f("STRING_LIST", &pUnit, nil, nil, kT, &e16rz)
+var s9wD3 = s(&i9wD3, &m9wD3, nil, kL, &e9wD3)
+var sTSTL = f("member", &iLdlk, nil, &t37, ks, &eTSTL)
+var sPCz4 = s(&iPCz4, &mPCz4, nil, ke, &ePCz4)
+var sm4AW = f("CUSTOMER_MANAGED", &pUnit, nil, nil, kT, &em4AW)
+var s7YIL = f("AWS_MANAGED", &pUnit, nil, nil, kT, &e7YIL)
+var sOVTF = s(&iOVTF, &mOVTF, nil, ke, &eOVTF)
+var sFpDa = f("ALL", &pUnit, nil, nil, kT, &eFpDa)
+var skaFy = f("AWS_MANAGED", &pUnit, nil, nil, kT, &ekaFy)
+var sjAaq = f("CUSTOMER_MANAGED", &pUnit, nil, nil, kT, &ejAaq)
+var s1bxQ = s(&i1bxQ, &m1bxQ, &t52, kT, &e1bxQ)
+var sXNhY = f("message", &iLdlk, nil, nil, ks, &eXNhY)
+var sSqGL = s(&iSqGL, nil, nil, ks, &eSqGL)
+var slqUU = s(&ilqUU, &mlqUU, nil, kL, &elqUU)
+var sUKWL = f("member", &iSqGL, nil, &t37, ks, &eUKWL)
+var s4O57 = s(&i4O57, &m4O57, nil, kT, &e4O57)
+var sF01j = f("id", &iLdlk, nil, nil, ks, &eF01j)
+var sgSaV = f("resourceShareArn", &iLdlk, nil, nil, ks, &egSaV)
+var s30nw = f("creationTime", &iQBxG, nil, nil, kt, &e30nw)
+var s0w75 = f("lastUpdatedTime", &iQBxG, nil, nil, kt, &e0w75)
+var sLC5c = f("external", &iQ92R, nil, nil, kz, &eLC5c)
+var sVcYQ = s(&iVcYQ, &mVcYQ, nil, kL, &eVcYQ)
+var s4ksM = f("member", &iLdlk, nil, &t37, ks, &e4ksM)
+var sMVkL = s(&iMVkL, &mMVkL, nil, kL, &eMVkL)
+var sHxHq = f("member", &i4O57, &m4O57, &t37, kT, &eHxHq)
+var shVIp = s(&ihVIp, &mhVIp, nil, kT, &ehVIp)
+var s32mf = f("id", &iLdlk, nil, nil, ks, &e32mf)
+var sQS3O = f("fromPermissionArn", &iLdlk, nil, nil, ks, &eQS3O)
+var s1vir = f("fromPermissionVersion", &iLdlk, nil, nil, ks, &e1vir)
+var sFjkO = f("toPermissionArn", &iLdlk, nil, nil, ks, &eFjkO)
+var sZ4Zv = f("toPermissionVersion", &iLdlk, nil, nil, ks, &eZ4Zv)
+var sZsUs = f("permissionTemplateParameters", &icFah, &mcFah, nil, kL, &eZsUs)
+var sL6bp = f("status", &iLnB8, &mLnB8, nil, ke, &eL6bp)
+var sYBDp = f("statusMessage", &iLdlk, nil, nil, ks, &eYBDp)
+var skuQ7 = f("creationTime", &iQBxG, nil, nil, kt, &ekuQ7)
+var sBz60 = f("lastUpdatedTime", &iQBxG, nil, nil, kt, &eBz60)
+var sAAW1 = s(&iAAW1, &mAAW1, nil, kL, &eAAW1)
+var sO4vD = f("member", &iLdlk, nil, &t37, ks, &eO4vD)
+var sncXX = s(&incXX, &mncXX, nil, kL, &encXX)
+var sMPQU = f("member", &ihVIp, &mhVIp, &t37, kT, &eMPQU)
+var sLnB8 = s(&iLnB8, &mLnB8, nil, ke, &eLnB8)
+var sVmb5 = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eVmb5)
+var sFJnA = f("COMPLETED", &pUnit, nil, nil, kT, &eFJnA)
+var s2qat = f("FAILED", &pUnit, nil, nil, kT, &e2qat)
+var sUqyo = s(&iUqyo, &mUqyo, nil, kT, &eUqyo)
+var swTuM = f("arn", &iLdlk, nil, nil, ks, &ewTuM)
+var s9uun = f("type", &iLdlk, nil, nil, ks, &e9uun)
+var sYJC7 = f("resourceShareArn", &iLdlk, nil, nil, ks, &eYJC7)
+var s1DQt = f("resourceGroupArn", &iLdlk, nil, nil, ks, &e1DQt)
+var sxzQR = f("status", &iG4rh, &mG4rh, nil, ke, &exzQR)
+var sAZcs = f("statusMessage", &iLdlk, nil, nil, ks, &eAZcs)
+var s1uGu = f("creationTime", &iQBxG, nil, nil, kt, &e1uGu)
+var s3My5 = f("lastUpdatedTime", &iQBxG, nil, nil, kt, &e3My5)
+var sUFzv = f("resourceRegionScope", &iTSL0, &mTSL0, nil, ke, &eUFzv)
+var s2wrj = s(&i2wrj, &m2wrj, nil, kL, &e2wrj)
+var sl0QT = f("member", &iLdlk, nil, &t37, ks, &el0QT)
+var stVwx = s(&itVwx, &mtVwx, &t53, kT, &etVwx)
+var sJdxn = f("message", &iLdlk, nil, nil, ks, &eJdxn)
+var snbaC = s(&inbaC, &mnbaC, nil, kL, &enbaC)
+var sDzJt = f("member", &iUqyo, &mUqyo, &t37, kT, &eDzJt)
+var s91lu = s(&i91lu, &m91lu, nil, ke, &e91lu)
+var sgi1s = f("SELF", &pUnit, nil, nil, kT, &egi1s)
+var sHv6i = f("OTHER_ACCOUNTS", &pUnit, nil, nil, kT, &eHv6i)
+var sTSL0 = s(&iTSL0, &mTSL0, nil, ke, &eTSL0)
+var sjsyZ = f("REGIONAL", &pUnit, nil, nil, kT, &ejsyZ)
+var sffzJ = f("GLOBAL", &pUnit, nil, nil, kT, &effzJ)
+var sXEML = s(&iXEML, &mXEML, nil, ke, &eXEML)
+var svPf5 = f("ALL", &pUnit, nil, nil, kT, &evPf5)
+var sgEZ6 = f("REGIONAL", &pUnit, nil, nil, kT, &egEZ6)
+var sIu4e = f("GLOBAL", &pUnit, nil, nil, kT, &eIu4e)
+var s02IL = s(&i02IL, &m02IL, nil, kT, &e02IL)
+var sxwoK = f("resourceShareArn", &iLdlk, nil, nil, ks, &exwoK)
+var sh0TH = f("name", &iLdlk, nil, nil, ks, &eh0TH)
+var sMgWo = f("owningAccountId", &iLdlk, nil, nil, ks, &eMgWo)
+var sNZ5C = f("allowExternalPrincipals", &iQ92R, nil, nil, kz, &eNZ5C)
+var sJ7Yz = f("status", &il3NN, &ml3NN, nil, ke, &eJ7Yz)
+var sBQOW = f("statusMessage", &iLdlk, nil, nil, ks, &eBQOW)
+var sEEPL = f("tags", &ivT8A, &mvT8A, nil, kL, &eEEPL)
+var scYHi = f("creationTime", &iQBxG, nil, nil, kt, &ecYHi)
+var s8a2Z = f("lastUpdatedTime", &iQBxG, nil, nil, kt, &e8a2Z)
+var si5Xu = f("featureSet", &iPlu2, &mPlu2, nil, ke, &ei5Xu)
+var s1Gme = f("resourceShareConfiguration", &i7TDk, &m7TDk, nil, kT, &e1Gme)
+var sfG4p = s(&ifG4p, &mfG4p, nil, kL, &efG4p)
+var soBas = f("member", &iLdlk, nil, &t37, ks, &eoBas)
+var sKGSL = s(&iKGSL, &mKGSL, nil, kT, &eKGSL)
+var sdCBN = f("resourceShareArn", &iLdlk, nil, nil, ks, &edCBN)
+var swJ49 = f("resourceShareName", &iLdlk, nil, nil, ks, &ewJ49)
+var shC3U = f("associatedEntity", &iLdlk, nil, nil, ks, &ehC3U)
+var sdKyX = f("associationType", &iI1CO, &mI1CO, nil, ke, &edKyX)
+var se7jG = f("status", &iu2S4, &mu2S4, nil, ke, &ee7jG)
+var sp7Rq = f("statusMessage", &iLdlk, nil, nil, ks, &ep7Rq)
+var sxBb7 = f("creationTime", &iQBxG, nil, nil, kt, &exBb7)
+var ssbLB = f("lastUpdatedTime", &iQBxG, nil, nil, kt, &esbLB)
+var slkg0 = f("external", &iQ92R, nil, nil, kz, &elkg0)
+var sWD6k = s(&iWD6k, &mWD6k, nil, kL, &eWD6k)
+var sCwGO = f("member", &iKGSL, &mKGSL, &t37, kT, &eCwGO)
+var su2S4 = s(&iu2S4, &mu2S4, nil, ke, &eu2S4)
+var smSfT = f("ASSOCIATING", &pUnit, nil, nil, kT, &emSfT)
+var sJ8Pl = f("ASSOCIATED", &pUnit, nil, nil, kT, &eJ8Pl)
+var ss3ca = f("FAILED", &pUnit, nil, nil, kT, &es3ca)
+var szwN8 = f("DISASSOCIATING", &pUnit, nil, nil, kT, &ezwN8)
+var sEFRy = f("DISASSOCIATED", &pUnit, nil, nil, kT, &eEFRy)
+var srXPK = f("SUSPENDED", &pUnit, nil, nil, kT, &erXPK)
+var sD0ho = f("SUSPENDING", &pUnit, nil, nil, kT, &eD0ho)
+var sToPt = f("RESTORING", &pUnit, nil, nil, kT, &eToPt)
+var sI1CO = s(&iI1CO, &mI1CO, nil, ke, &eI1CO)
+var sASpV = f("PRINCIPAL", &pUnit, nil, nil, kT, &eASpV)
+var s31ff = f("RESOURCE", &pUnit, nil, nil, kT, &e31ff)
+var skDP4 = f("SOURCE", &pUnit, nil, nil, kT, &ekDP4)
+var s7TDk = s(&i7TDk, &m7TDk, nil, kT, &e7TDk)
+var sbLOz = f("retainSharingOnAccountLeaveOrganization", &iQ92R, nil, nil, kz, &ebLOz)
+var sPlu2 = s(&iPlu2, &mPlu2, nil, ke, &ePlu2)
+var sOgNt = f("CREATED_FROM_POLICY", &pUnit, nil, nil, kT, &eOgNt)
+var sJQ33 = f("PROMOTING_TO_STANDARD", &pUnit, nil, nil, kT, &eJQ33)
+var sNxpJ = f("STANDARD", &pUnit, nil, nil, kT, &eNxpJ)
+var svnDZ = s(&ivnDZ, &mvnDZ, nil, kT, &evnDZ)
+var sK8tk = f("resourceShareInvitationArn", &iLdlk, nil, nil, ks, &eK8tk)
+var sBVkN = f("resourceShareName", &iLdlk, nil, nil, ks, &eBVkN)
+var szVtv = f("resourceShareArn", &iLdlk, nil, nil, ks, &ezVtv)
+var s0We5 = f("senderAccountId", &iLdlk, nil, nil, ks, &e0We5)
+var s50yU = f("receiverAccountId", &iLdlk, nil, nil, ks, &e50yU)
+var sD6Vw = f("invitationTimestamp", &iQBxG, nil, nil, kt, &eD6Vw)
+var sB9DG = f("status", &icgjK, &mcgjK, nil, ke, &eB9DG)
+var sEQhf = f("resourceShareAssociations", &iWD6k, &mWD6k, nil, kL, &eEQhf)
+var sxHrd = f("receiverArn", &iLdlk, nil, nil, ks, &exHrd)
+var sKZHg = s(&iKZHg, &mKZHg, &t54, kT, &eKZHg)
+var sCxAT = f("message", &iLdlk, nil, nil, ks, &eCxAT)
+var sA0RQ = s(&iA0RQ, &mA0RQ, &t55, kT, &eA0RQ)
+var s4Xsi = f("message", &iLdlk, nil, nil, ks, &e4Xsi)
+var sHCOw = s(&iHCOw, &mHCOw, nil, kL, &eHCOw)
+var sHNLz = f("member", &iLdlk, nil, &t37, ks, &eHNLz)
+var slUli = s(&ilUli, &mlUli, &t56, kT, &elUli)
+var s11TA = f("message", &iLdlk, nil, nil, ks, &e11TA)
+var slYgE = s(&ilYgE, &mlYgE, &t57, kT, &elYgE)
+var s5lLR = f("message", &iLdlk, nil, nil, ks, &e5lLR)
+var sHDA8 = s(&iHDA8, &mHDA8, nil, kL, &eHDA8)
+var sDho3 = f("member", &ivnDZ, &mvnDZ, &t37, kT, &eDho3)
+var scgjK = s(&icgjK, &mcgjK, nil, ke, &ecgjK)
+var sNU6g = f("PENDING", &pUnit, nil, nil, kT, &eNU6g)
+var sugLu = f("ACCEPTED", &pUnit, nil, nil, kT, &eugLu)
+var sjLK3 = f("REJECTED", &pUnit, nil, nil, kT, &ejLK3)
+var skbtj = f("EXPIRED", &pUnit, nil, nil, kT, &ekbtj)
+var sCgKw = s(&iCgKw, &mCgKw, &t58, kT, &eCgKw)
+var svuZh = f("message", &iLdlk, nil, nil, ks, &evuZh)
+var s6yLt = s(&i6yLt, &m6yLt, nil, kL, &e6yLt)
+var sFT9C = f("member", &i02IL, &m02IL, &t37, kT, &eFT9C)
+var swDLM = s(&iwDLM, &mwDLM, nil, kT, &ewDLM)
+var sg2j1 = f("arn", &iLdlk, nil, nil, ks, &eg2j1)
+var s9Z6V = f("version", &iLdlk, nil, nil, ks, &e9Z6V)
+var shzpl = f("defaultVersion", &iQ92R, nil, nil, kz, &ehzpl)
+var s2v30 = f("name", &iLdlk, nil, nil, ks, &e2v30)
+var sX9GJ = f("resourceType", &iLdlk, nil, nil, ks, &eX9GJ)
+var s31BV = f("permission", &iLdlk, nil, nil, ks, &e31BV)
+var siqph = f("permissionTemplateParameters", &inGLt, &mnGLt, nil, kL, &eiqph)
+var sIRHX = f("creationTime", &iQBxG, nil, nil, kt, &eIRHX)
+var sRQUJ = f("lastUpdatedTime", &iQBxG, nil, nil, kt, &eRQUJ)
+var sTMBz = f("isResourceTypeDefault", &iQ92R, nil, nil, kz, &eTMBz)
+var sT1QW = f("permissionType", &iPCz4, &mPCz4, nil, ke, &eT1QW)
+var sslH0 = f("featureSet", &itT49, &mtT49, nil, ke, &eslH0)
+var skKhJ = f("status", &i1V8L, &m1V8L, nil, ke, &ekKhJ)
+var sUD2S = f("tags", &ivT8A, &mvT8A, nil, kL, &eUD2S)
+var sgbA7 = f("resourceOwner", &i91lu, &m91lu, nil, ke, &egbA7)
+var sW9LE = s(&iW9LE, &mW9LE, nil, kL, &eW9LE)
+var sbejH = f("member", &i73Qr, &m73Qr, &t37, kT, &ebejH)
+var s73Qr = s(&i73Qr, &m73Qr, nil, kT, &e73Qr)
+var s2O1H = f("arn", &iLdlk, nil, nil, ks, &e2O1H)
+var sNRWu = f("version", &iLdlk, nil, nil, ks, &eNRWu)
+var ssdil = f("defaultVersion", &iQ92R, nil, nil, kz, &esdil)
+var srGuq = f("name", &iLdlk, nil, nil, ks, &erGuq)
+var sbNTZ = f("resourceType", &iLdlk, nil, nil, ks, &ebNTZ)
+var s5ZYd = f("status", &iLdlk, nil, nil, ks, &e5ZYd)
+var sxvik = f("creationTime", &iQBxG, nil, nil, kt, &exvik)
+var sEw9Y = f("lastUpdatedTime", &iQBxG, nil, nil, kt, &eEw9Y)
+var sx3TN = f("isResourceTypeDefault", &iQ92R, nil, nil, kz, &ex3TN)
+var sRu0e = f("permissionType", &iPCz4, &mPCz4, nil, ke, &eRu0e)
+var sJ217 = f("featureSet", &itT49, &mtT49, nil, ke, &eJ217)
+var sp5lu = f("permissionTemplateParameters", &icFah, &mcFah, nil, kL, &ep5lu)
+var skWvE = f("tags", &ivT8A, &mvT8A, nil, kL, &ekWvE)
+var sCWSR = f("resourceOwner", &i91lu, &m91lu, nil, ke, &eCWSR)
+var sl3NN = s(&il3NN, &ml3NN, nil, ke, &el3NN)
+var sdjcr = f("PENDING", &pUnit, nil, nil, kT, &edjcr)
+var sEH5x = f("ACTIVE", &pUnit, nil, nil, kT, &eEH5x)
+var sdTLY = f("FAILED", &pUnit, nil, nil, kT, &edTLY)
+var sn5Gu = f("DELETING", &pUnit, nil, nil, kT, &en5Gu)
+var s0AdN = f("DELETED", &pUnit, nil, nil, kT, &e0AdN)
+var sG4rh = s(&iG4rh, &mG4rh, nil, ke, &eG4rh)
+var s0p2b = f("AVAILABLE", &pUnit, nil, nil, kT, &e0p2b)
+var sXZpp = f("ZONAL_RESOURCE_INACCESSIBLE", &pUnit, nil, nil, kT, &eXZpp)
+var sITg7 = f("LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &eITg7)
+var sF0Hk = f("UNAVAILABLE", &pUnit, nil, nil, kT, &eF0Hk)
+var sdxMH = f("PENDING", &pUnit, nil, nil, kT, &edxMH)
+var sCjZk = s(&iCjZk, &mCjZk, &t59, kT, &eCjZk)
+var spjmM = f("message", &iLdlk, nil, nil, ks, &epjmM)
+var s0PsM = s(&i0PsM, &m0PsM, nil, kT, &e0PsM)
+var sj8hr = f("resourceType", &iLdlk, nil, nil, ks, &ej8hr)
+var sRdJC = f("serviceName", &iLdlk, nil, nil, ks, &eRdJC)
+var sbSFQ = f("resourceRegionScope", &iTSL0, &mTSL0, nil, ke, &ebSFQ)
+var smijf = s(&imijf, &mmijf, nil, kL, &emijf)
+var s9YaR = f("member", &i0PsM, &m0PsM, &t37, kT, &e9YaR)
+var sywKk = s(&iywKk, &mywKk, &t60, kT, &eywKk)
+var slNco = f("message", &iLdlk, nil, nil, ks, &elNco)
+var svu79 = s(&ivu79, &mvu79, nil, kL, &evu79)
+var sVfEv = f("member", &iLdlk, nil, &t37, ks, &eVfEv)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var s0SLl = f("key", &inU9A, nil, nil, ks, &e0SLl)
+var sLq6I = f("value", &iH8rv, nil, nil, ks, &eLq6I)
+var sANKQ = s(&iANKQ, &mANKQ, nil, kT, &eANKQ)
+var svzZH = f("tagKey", &inU9A, nil, nil, ks, &evzZH)
+var sjJs9 = f("tagValues", &iW9jq, &mW9jq, nil, kL, &ejJs9)
+var sTEj8 = s(&iTEj8, &mTEj8, nil, kL, &eTEj8)
+var sqfJS = f("member", &iANKQ, &mANKQ, nil, kT, &eqfJS)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var sb1kt = s(&ib1kt, &mb1kt, &t61, kT, &eb1kt)
+var shE7b = f("message", &iLdlk, nil, nil, ks, &ehE7b)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sC7qp = s(&iC7qp, &mC7qp, &t62, kT, &eC7qp)
+var sebA9 = f("message", &iLdlk, nil, nil, ks, &eebA9)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sW9jq = s(&iW9jq, &mW9jq, nil, kL, &eW9jq)
+var sxSCJ = f("member", &iH8rv, nil, nil, ks, &exSCJ)
+var sOkKV = s(&iOkKV, &mOkKV, &t63, kT, &eOkKV)
+var sJb8b = f("message", &iLdlk, nil, nil, ks, &eJb8b)
+var sM3xG = s(&iM3xG, &mM3xG, &t64, kT, &eM3xG)
+var s5m3p = f("message", &iLdlk, nil, nil, ks, &e5m3p)
+var sN8G0 = s(&iN8G0, &mN8G0, &t65, kT, &eN8G0)
+var sgACY = f("message", &iLdlk, nil, nil, ks, &egACY)
+var s0TB0 = s(&i0TB0, &m0TB0, nil, ke, &e0TB0)
+var sH8lQ = f("ATTACHABLE", &pUnit, nil, nil, kT, &eH8lQ)
+var s3ENF = f("DEPRECATED", &pUnit, nil, nil, kT, &e3ENF)
+var sTGXz = s(&iTGXz, &mTGXz, nil, kT, &eTGXz)
+var sgvS6 = f("resourceShareInvitationArn", &iLdlk, nil, nil, ks, &egvS6)
+var sfOdz = f("clientToken", &iLdlk, nil, nil, ks, &efOdz)
+var sSPOq = s(&iSPOq, &mSPOq, nil, kT, &eSPOq)
+var sjYSW = f("resourceShareInvitation", &ivnDZ, &mvnDZ, nil, kT, &ejYSW)
+var seluK = f("clientToken", &iLdlk, nil, nil, ks, &eeluK)
+var sUxSn = s(&iUxSn, &mUxSn, nil, kT, &eUxSn)
+var sCcGb = f("resourceShareArn", &iLdlk, nil, nil, ks, &eCcGb)
+var slg6F = f("resourceArns", &i2wrj, &m2wrj, nil, kL, &elg6F)
+var sLkvx = f("principals", &iVcYQ, &mVcYQ, nil, kL, &eLkvx)
+var s1WdX = f("clientToken", &iLdlk, nil, nil, ks, &e1WdX)
+var sZJ92 = f("sources", &ivu79, &mvu79, nil, kL, &eZJ92)
+var sMZRy = s(&iMZRy, &mMZRy, nil, kT, &eMZRy)
+var syL9k = f("resourceShareAssociations", &iWD6k, &mWD6k, nil, kL, &eyL9k)
+var sbmgp = f("clientToken", &iLdlk, nil, nil, ks, &ebmgp)
+var sPDJx = s(&iPDJx, &mPDJx, nil, kT, &ePDJx)
+var sK3c3 = f("resourceShareArn", &iLdlk, nil, nil, ks, &eK3c3)
+var sRUS6 = f("permissionArn", &iLdlk, nil, nil, ks, &eRUS6)
+var sevgW = f("permissionTemplateParameters", &i6lFG, &m6lFG, nil, kL, &eevgW)
+var sYMU8 = f("replace", &iQ92R, nil, nil, kz, &eYMU8)
+var sTcYY = f("clientToken", &iLdlk, nil, nil, ks, &eTcYY)
+var sSF8x = f("permissionVersion", &iaffA, nil, nil, ki, &eSF8x)
+var sFJLP = s(&iFJLP, &mFJLP, nil, kT, &eFJLP)
+var sE24C = f("returnValue", &iQ92R, nil, nil, kz, &eE24C)
+var s3CPU = f("clientToken", &iLdlk, nil, nil, ks, &e3CPU)
+var svogW = s(&ivogW, &mvogW, nil, kT, &evogW)
+var sSKtq = f("name", &iksaK, nil, nil, ks, &eSKtq)
+var sUjiY = f("resourceType", &iLdlk, nil, nil, ks, &eUjiY)
+var sHskw = f("policyTemplate", &iSqGL, nil, nil, ks, &eHskw)
+var s8cNV = f("permissionTemplateParameters", &inGLt, &mnGLt, nil, kL, &e8cNV)
+var sx6aN = f("clientToken", &iLdlk, nil, nil, ks, &ex6aN)
+var sJVcQ = f("tags", &ivT8A, &mvT8A, nil, kL, &eJVcQ)
+var sjOu8 = s(&ijOu8, &mjOu8, nil, kT, &ejOu8)
+var sZyLY = f("permission", &i73Qr, &m73Qr, nil, kT, &eZyLY)
+var sGUkN = f("clientToken", &iLdlk, nil, nil, ks, &eGUkN)
+var smDdv = s(&imDdv, &mmDdv, nil, kT, &emDdv)
+var sIUJU = f("permissionArn", &iLdlk, nil, nil, ks, &eIUJU)
+var sU8Aa = f("policyTemplate", &iSqGL, nil, nil, ks, &eU8Aa)
+var sZMnr = f("permissionTemplateParameters", &inGLt, &mnGLt, nil, kL, &eZMnr)
+var sfeZE = f("clientToken", &iLdlk, nil, nil, ks, &efeZE)
+var sC7Ky = s(&iC7Ky, &mC7Ky, nil, kT, &eC7Ky)
+var sUaHC = f("permission", &iwDLM, &mwDLM, nil, kT, &eUaHC)
+var sYiHL = f("clientToken", &iLdlk, nil, nil, ks, &eYiHL)
+var skhoJ = s(&ikhoJ, &mkhoJ, nil, kT, &ekhoJ)
+var s1rhm = f("name", &iLdlk, nil, nil, ks, &e1rhm)
+var s99ur = f("resourceArns", &i2wrj, &m2wrj, nil, kL, &e99ur)
+var sm3my = f("principals", &iVcYQ, &mVcYQ, nil, kL, &em3my)
+var s4mhP = f("tags", &ivT8A, &mvT8A, nil, kL, &e4mhP)
+var sB7Jh = f("allowExternalPrincipals", &iQ92R, nil, nil, kz, &eB7Jh)
+var sQ3Qa = f("clientToken", &iLdlk, nil, nil, ks, &eQ3Qa)
+var s8buk = f("permissionArns", &iIutg, &mIutg, nil, kL, &e8buk)
+var skrRp = f("sources", &ivu79, &mvu79, nil, kL, &ekrRp)
+var se5gG = f("permissionTemplateParameters", &ioFUI, &moFUI, nil, kL, &ee5gG)
+var sM4Rx = f("resourceShareConfiguration", &i7TDk, &m7TDk, nil, kT, &eM4Rx)
+var slDCz = s(&ilDCz, &mlDCz, nil, kT, &elDCz)
+var s6JMM = f("resourceShare", &i02IL, &m02IL, nil, kT, &e6JMM)
+var sx3YK = f("clientToken", &iLdlk, nil, nil, ks, &ex3YK)
+var suYeP = s(&iuYeP, &muYeP, nil, kT, &euYeP)
+var soV2u = f("permissionArn", &iLdlk, nil, &t66, ks, &eoV2u)
+var sITc7 = f("clientToken", &iLdlk, nil, &t67, ks, &eITc7)
+var srIZL = s(&irIZL, &mrIZL, nil, kT, &erIZL)
+var sOx8D = f("returnValue", &iQ92R, nil, &t68, kz, &eOx8D)
+var s57MT = f("clientToken", &iLdlk, nil, nil, ks, &e57MT)
+var sA0oV = f("permissionStatus", &i1V8L, &m1V8L, nil, ke, &eA0oV)
+var stOum = s(&itOum, &mtOum, nil, kT, &etOum)
+var sM3YA = f("permissionArn", &iLdlk, nil, &t66, ks, &eM3YA)
+var s1vvW = f("permissionVersion", &iaffA, nil, &t69, ki, &e1vvW)
+var stPMD = f("clientToken", &iLdlk, nil, &t67, ks, &etPMD)
+var stDq5 = s(&itDq5, &mtDq5, nil, kT, &etDq5)
+var swtSX = f("returnValue", &iQ92R, nil, &t68, kz, &ewtSX)
+var sdNuV = f("clientToken", &iLdlk, nil, nil, ks, &edNuV)
+var sJnX9 = f("permissionStatus", &i1V8L, &m1V8L, nil, ke, &eJnX9)
+var suT0k = s(&iuT0k, &muT0k, nil, kT, &euT0k)
+var sDi5b = f("resourceShareArn", &iLdlk, nil, &t70, ks, &eDi5b)
+var swnDP = f("clientToken", &iLdlk, nil, &t67, ks, &ewnDP)
+var sTZpI = s(&iTZpI, &mTZpI, nil, kT, &eTZpI)
+var s45iR = f("returnValue", &iQ92R, nil, &t68, kz, &e45iR)
+var szRIC = f("clientToken", &iLdlk, nil, nil, ks, &ezRIC)
+var s7gd5 = s(&i7gd5, &m7gd5, nil, kT, &e7gd5)
+var sK5Bp = f("resourceShareArn", &iLdlk, nil, nil, ks, &eK5Bp)
+var sf3w6 = f("resourceArns", &i2wrj, &m2wrj, nil, kL, &ef3w6)
+var stsaL = f("principals", &iVcYQ, &mVcYQ, nil, kL, &etsaL)
+var sa9Zw = f("clientToken", &iLdlk, nil, nil, ks, &ea9Zw)
+var sPFsE = f("sources", &ivu79, &mvu79, nil, kL, &ePFsE)
+var sxM3k = s(&ixM3k, &mxM3k, nil, kT, &exM3k)
+var spBai = f("resourceShareAssociations", &iWD6k, &mWD6k, nil, kL, &epBai)
+var sVIkT = f("clientToken", &iLdlk, nil, nil, ks, &eVIkT)
+var s9VqK = s(&i9VqK, &m9VqK, nil, kT, &e9VqK)
+var sPlNx = f("resourceShareArn", &iLdlk, nil, nil, ks, &ePlNx)
+var shFPc = f("permissionArn", &iLdlk, nil, nil, ks, &ehFPc)
+var s4101 = f("clientToken", &iLdlk, nil, nil, ks, &e4101)
+var srCwF = s(&irCwF, &mrCwF, nil, kT, &erCwF)
+var sjQhU = f("returnValue", &iQ92R, nil, nil, kz, &ejQhU)
+var slR2w = f("clientToken", &iLdlk, nil, nil, ks, &elR2w)
+var sRl4v = s(&iRl4v, nil, nil, kT, &eRl4v)
+var sp7Qq = s(&ip7Qq, &mp7Qq, nil, kT, &ep7Qq)
+var sQYEH = f("returnValue", &iQ92R, nil, &t68, kz, &eQYEH)
+var sniCS = s(&iniCS, &mniCS, nil, kT, &eniCS)
+var sEp5C = f("permissionArn", &iLdlk, nil, nil, ks, &eEp5C)
+var sXFcI = f("permissionVersion", &iaffA, nil, nil, ki, &eXFcI)
+var sZxxO = f("permissionTemplateParameters", &i6lFG, &m6lFG, nil, kL, &eZxxO)
+var sfGiq = s(&ifGiq, &mfGiq, nil, kT, &efGiq)
+var sGntQ = f("permission", &iwDLM, &mwDLM, nil, kT, &eGntQ)
+var s6pc8 = s(&i6pc8, &m6pc8, nil, kT, &e6pc8)
+var sYrFn = f("resourceArns", &i2wrj, &m2wrj, nil, kL, &eYrFn)
+var s9TSQ = f("principal", &iLdlk, nil, nil, ks, &e9TSQ)
+var s3e4p = f("nextToken", &iLdlk, nil, nil, ks, &e3e4p)
+var sXsGV = f("maxResults", &iXYwW, nil, nil, ki, &eXsGV)
+var s2gK8 = s(&i2gK8, &m2gK8, nil, kT, &e2gK8)
+var sb4E2 = f("policies", &ilqUU, &mlqUU, nil, kL, &eb4E2)
+var smNfM = f("nextToken", &iLdlk, nil, nil, ks, &emNfM)
+var sFNB9 = s(&iFNB9, &mFNB9, nil, kT, &eFNB9)
+var svgUG = f("associationType", &iI1CO, &mI1CO, nil, ke, &evgUG)
+var s980a = f("resourceShareArns", &ifG4p, &mfG4p, nil, kL, &e980a)
+var sMUQv = f("resourceArn", &iLdlk, nil, nil, ks, &eMUQv)
+var sbCs0 = f("principal", &iLdlk, nil, nil, ks, &ebCs0)
+var s88eX = f("associationStatus", &iu2S4, &mu2S4, nil, ke, &e88eX)
+var sXc2e = f("nextToken", &iLdlk, nil, nil, ks, &eXc2e)
+var sY4nN = f("maxResults", &iXYwW, nil, nil, ki, &eY4nN)
+var sv34u = s(&iv34u, &mv34u, nil, kT, &ev34u)
+var s54ix = f("resourceShareAssociations", &iWD6k, &mWD6k, nil, kL, &e54ix)
+var sqSjS = f("nextToken", &iLdlk, nil, nil, ks, &eqSjS)
+var scxG3 = s(&icxG3, &mcxG3, nil, kT, &ecxG3)
+var sWVu9 = f("resourceShareInvitationArns", &iHCOw, &mHCOw, nil, kL, &eWVu9)
+var sIRzl = f("resourceShareArns", &ifG4p, &mfG4p, nil, kL, &eIRzl)
+var sThaw = f("nextToken", &iLdlk, nil, nil, ks, &eThaw)
+var s2BHD = f("maxResults", &iXYwW, nil, nil, ki, &e2BHD)
+var sLEr3 = s(&iLEr3, &mLEr3, nil, kT, &eLEr3)
+var sY8xc = f("resourceShareInvitations", &iHDA8, &mHDA8, nil, kL, &eY8xc)
+var sGpov = f("nextToken", &iLdlk, nil, nil, ks, &eGpov)
+var sJZYo = s(&iJZYo, &mJZYo, nil, kT, &eJZYo)
+var sVOe6 = f("resourceShareArns", &ifG4p, &mfG4p, nil, kL, &eVOe6)
+var sw8V7 = f("resourceShareStatus", &il3NN, &ml3NN, nil, ke, &ew8V7)
+var sqIoD = f("resourceOwner", &i91lu, &m91lu, nil, ke, &eqIoD)
+var suOKB = f("name", &iLdlk, nil, nil, ks, &euOKB)
+var sNXzw = f("tagFilters", &iTEj8, &mTEj8, nil, kL, &eNXzw)
+var sXCFW = f("nextToken", &iLdlk, nil, nil, ks, &eXCFW)
+var sJrxF = f("maxResults", &iXYwW, nil, nil, ki, &eJrxF)
+var sWNcr = f("permissionArn", &iLdlk, nil, nil, ks, &eWNcr)
+var s6l2C = f("permissionVersion", &iaffA, nil, nil, ki, &e6l2C)
+var slfCQ = s(&ilfCQ, &mlfCQ, nil, kT, &elfCQ)
+var spLEc = f("resourceShares", &i6yLt, &m6yLt, nil, kL, &epLEc)
+var sKQak = f("nextToken", &iLdlk, nil, nil, ks, &eKQak)
+var sMF5A = s(&iMF5A, &mMF5A, nil, kT, &eMF5A)
+var sWwmy = f("resourceShareInvitationArn", &iLdlk, nil, nil, ks, &eWwmy)
+var sqxnj = f("nextToken", &iLdlk, nil, nil, ks, &eqxnj)
+var sprIB = f("maxResults", &iXYwW, nil, nil, ki, &eprIB)
+var s7dit = f("resourceRegionScope", &iXEML, &mXEML, nil, ke, &e7dit)
+var sq5v5 = s(&iq5v5, &mq5v5, nil, kT, &eq5v5)
+var sHMri = f("resources", &inbaC, &mnbaC, nil, kL, &eHMri)
+var sV7ec = f("nextToken", &iLdlk, nil, nil, ks, &eV7ec)
+var sVwX0 = s(&iVwX0, &mVwX0, nil, kT, &eVwX0)
+var sXVvP = f("permissionArn", &iLdlk, nil, nil, ks, &eXVvP)
+var stINI = f("permissionVersion", &iaffA, nil, nil, ki, &etINI)
+var sSCx4 = f("associationStatus", &iu2S4, &mu2S4, nil, ke, &eSCx4)
+var s1yw5 = f("resourceType", &iLdlk, nil, nil, ks, &e1yw5)
+var sMUHt = f("featureSet", &itT49, &mtT49, nil, ke, &eMUHt)
+var siOKQ = f("defaultVersion", &iQ92R, nil, nil, kz, &eiOKQ)
+var sObRA = f("resourceOwner", &i91lu, &m91lu, nil, ke, &eObRA)
+var sTZQP = f("resourceShareArn", &iLdlk, nil, nil, ks, &eTZQP)
+var s655r = f("nextToken", &iLdlk, nil, nil, ks, &e655r)
+var sTPTI = f("maxResults", &iXYwW, nil, nil, ki, &eTPTI)
+var sYTB3 = s(&iYTB3, &mYTB3, nil, kT, &eYTB3)
+var sqV7u = f("permissions", &iNwqs, &mNwqs, nil, kL, &eqV7u)
+var sL3r6 = f("nextToken", &iLdlk, nil, nil, ks, &eL3r6)
+var sIIOq = s(&iIIOq, &mIIOq, nil, kT, &eIIOq)
+var sUuOU = f("resourceType", &iLdlk, nil, nil, ks, &eUuOU)
+var s8nk7 = f("resourceOwner", &i91lu, &m91lu, nil, ke, &e8nk7)
+var sHx0W = f("nextToken", &iLdlk, nil, nil, ks, &eHx0W)
+var sb9HQ = f("maxResults", &iXYwW, nil, nil, ki, &eb9HQ)
+var s3vH6 = f("permissionType", &iOVTF, &mOVTF, nil, ke, &e3vH6)
+var sCVMh = f("permissionStatus", &i1V8L, &m1V8L, nil, ke, &eCVMh)
+var s0mUB = s(&i0mUB, &m0mUB, nil, kT, &e0mUB)
+var sLrCO = f("permissions", &iW9LE, &mW9LE, nil, kL, &eLrCO)
+var spo9d = f("nextToken", &iLdlk, nil, nil, ks, &epo9d)
+var sFTKm = s(&iFTKm, &mFTKm, nil, kT, &eFTKm)
+var soCpf = f("permissionArn", &iLdlk, nil, nil, ks, &eoCpf)
+var sOQrs = f("nextToken", &iLdlk, nil, nil, ks, &eOQrs)
+var siPKx = f("maxResults", &iXYwW, nil, nil, ki, &eiPKx)
+var sYGKs = s(&iYGKs, &mYGKs, nil, kT, &eYGKs)
+var sM8KL = f("permissions", &iW9LE, &mW9LE, nil, kL, &eM8KL)
+var stj2L = f("nextToken", &iLdlk, nil, nil, ks, &etj2L)
+var sxpF5 = s(&ixpF5, &mxpF5, nil, kT, &expF5)
+var s5vN7 = f("resourceOwner", &i91lu, &m91lu, nil, ke, &e5vN7)
+var s26Qy = f("resourceArn", &iLdlk, nil, nil, ks, &e26Qy)
+var spUsD = f("principals", &iVcYQ, &mVcYQ, nil, kL, &epUsD)
+var sVYmI = f("resourceType", &iLdlk, nil, nil, ks, &eVYmI)
+var sIVuF = f("resourceShareArns", &ifG4p, &mfG4p, nil, kL, &eIVuF)
+var sxbF2 = f("nextToken", &iLdlk, nil, nil, ks, &exbF2)
+var s0Xrg = f("maxResults", &iXYwW, nil, nil, ki, &e0Xrg)
+var stdFe = s(&itdFe, &mtdFe, nil, kT, &etdFe)
+var s0Koz = f("principals", &iMVkL, &mMVkL, nil, kL, &e0Koz)
+var sVMJ9 = f("nextToken", &iLdlk, nil, nil, ks, &eVMJ9)
+var sVmPh = s(&iVmPh, &mVmPh, nil, kT, &eVmPh)
+var s9EP4 = f("workIds", &iAAW1, &mAAW1, nil, kL, &e9EP4)
+var sble0 = f("status", &iLnB8, &mLnB8, nil, ke, &eble0)
+var szFaX = f("nextToken", &iLdlk, nil, nil, ks, &ezFaX)
+var ssuF3 = f("maxResults", &iXYwW, nil, nil, ki, &esuF3)
+var s8kkM = s(&i8kkM, &m8kkM, nil, kT, &e8kkM)
+var soAp1 = f("replacePermissionAssociationsWorks", &incXX, &mncXX, nil, kL, &eoAp1)
+var sQL47 = f("nextToken", &iLdlk, nil, nil, ks, &eQL47)
+var sa4dg = s(&ia4dg, &ma4dg, nil, kT, &ea4dg)
+var sOrMS = f("resourceShareArn", &iLdlk, nil, nil, ks, &eOrMS)
+var sdVJP = f("nextToken", &iLdlk, nil, nil, ks, &edVJP)
+var sP99v = f("maxResults", &iXYwW, nil, nil, ki, &eP99v)
+var sAV66 = s(&iAV66, &mAV66, nil, kT, &eAV66)
+var sOuR1 = f("permissions", &iW9LE, &mW9LE, nil, kL, &eOuR1)
+var sNlYC = f("nextToken", &iLdlk, nil, nil, ks, &eNlYC)
+var s6LoQ = s(&i6LoQ, &m6LoQ, nil, kT, &e6LoQ)
+var sFdUp = f("resourceOwner", &i91lu, &m91lu, nil, ke, &eFdUp)
+var sETno = f("principal", &iLdlk, nil, nil, ks, &eETno)
+var sTy8Z = f("resourceType", &iLdlk, nil, nil, ks, &eTy8Z)
+var sWBg6 = f("resourceArns", &i2wrj, &m2wrj, nil, kL, &eWBg6)
+var sv80M = f("resourceShareArns", &ifG4p, &mfG4p, nil, kL, &ev80M)
+var sxzbH = f("nextToken", &iLdlk, nil, nil, ks, &exzbH)
+var sLfkL = f("maxResults", &iXYwW, nil, nil, ki, &eLfkL)
+var soId6 = f("resourceRegionScope", &iXEML, &mXEML, nil, ke, &eoId6)
+var sAxBx = s(&iAxBx, &mAxBx, nil, kT, &eAxBx)
+var sfDiU = f("resources", &inbaC, &mnbaC, nil, kL, &efDiU)
+var spKuq = f("nextToken", &iLdlk, nil, nil, ks, &epKuq)
+var sA4yR = s(&iA4yR, &mA4yR, nil, kT, &eA4yR)
+var sZAwg = f("nextToken", &iLdlk, nil, nil, ks, &eZAwg)
+var sVPJ8 = f("maxResults", &iXYwW, nil, nil, ki, &eVPJ8)
+var su26M = f("resourceRegionScope", &iXEML, &mXEML, nil, ke, &eu26M)
+var sRSki = s(&iRSki, &mRSki, nil, kT, &eRSki)
+var suPAb = f("resourceTypes", &imijf, &mmijf, nil, kL, &euPAb)
+var spiAf = f("nextToken", &iLdlk, nil, nil, ks, &epiAf)
+var sbIt7 = s(&ibIt7, &mbIt7, nil, kT, &ebIt7)
+var sIATs = f("resourceShareArns", &ifG4p, &mfG4p, nil, kL, &eIATs)
+var s56j2 = f("sourceId", &iLdlk, nil, nil, ks, &e56j2)
+var sgZlp = f("sourceType", &iLdlk, nil, nil, ks, &egZlp)
+var s71V3 = f("associationStatus", &iu2S4, &mu2S4, nil, ke, &e71V3)
+var sUIJd = f("nextToken", &iLdlk, nil, nil, ks, &eUIJd)
+var sd7Tc = f("maxResults", &iXYwW, nil, nil, ki, &ed7Tc)
+var sIJ4H = s(&iIJ4H, &mIJ4H, nil, kT, &eIJ4H)
+var sNSlo = f("sourceAssociations", &irlaT, &mrlaT, nil, kL, &eNSlo)
+var sciH5 = f("nextToken", &iLdlk, nil, nil, ks, &eciH5)
+var s5pK2 = s(&i5pK2, &m5pK2, nil, kT, &e5pK2)
+var swWpX = f("permissionArn", &iLdlk, nil, nil, ks, &ewWpX)
+var s0KSg = f("name", &iLdlk, nil, nil, ks, &e0KSg)
+var srBJE = f("clientToken", &iLdlk, nil, nil, ks, &erBJE)
+var srVM8 = s(&irVM8, &mrVM8, nil, kT, &erVM8)
+var su3ro = f("permission", &i73Qr, &m73Qr, nil, kT, &eu3ro)
+var sdkaB = f("clientToken", &iLdlk, nil, nil, ks, &edkaB)
+var sJ8HC = s(&iJ8HC, &mJ8HC, nil, kT, &eJ8HC)
+var srvCd = f("resourceShareArn", &iLdlk, nil, &t70, ks, &ervCd)
+var s0R2P = s(&i0R2P, &m0R2P, nil, kT, &e0R2P)
+var snS0r = f("returnValue", &iQ92R, nil, &t68, kz, &enS0r)
+var ss5Jy = s(&is5Jy, &ms5Jy, nil, kT, &es5Jy)
+var sehQi = f("resourceShareInvitationArn", &iLdlk, nil, nil, ks, &eehQi)
+var sFxSr = f("clientToken", &iLdlk, nil, nil, ks, &eFxSr)
+var saKPA = s(&iaKPA, &maKPA, nil, kT, &eaKPA)
+var s1nIt = f("resourceShareInvitation", &ivnDZ, &mvnDZ, nil, kT, &e1nIt)
+var sTVAJ = f("clientToken", &iLdlk, nil, nil, ks, &eTVAJ)
+var s5Gys = s(&i5Gys, &m5Gys, nil, kT, &e5Gys)
+var snHN3 = f("fromPermissionArn", &iLdlk, nil, nil, ks, &enHN3)
+var smOpJ = f("fromPermissionVersion", &iaffA, nil, nil, ki, &emOpJ)
+var sy3SN = f("toPermissionArn", &iLdlk, nil, nil, ks, &ey3SN)
+var sX6B3 = f("permissionTemplateParameters", &i6lFG, &m6lFG, nil, kL, &eX6B3)
+var sTFC1 = f("clientToken", &iLdlk, nil, nil, ks, &eTFC1)
+var sVgbN = s(&iVgbN, &mVgbN, nil, kT, &eVgbN)
+var sOLvq = f("replacePermissionAssociationsWork", &ihVIp, &mhVIp, nil, kT, &eOLvq)
+var sRHwC = f("clientToken", &iLdlk, nil, nil, ks, &eRHwC)
+var s9sfw = s(&i9sfw, &m9sfw, nil, kT, &e9sfw)
+var sKeX3 = f("permissionArn", &iLdlk, nil, nil, ks, &eKeX3)
+var sX7VO = f("permissionVersion", &iaffA, nil, nil, ki, &eX7VO)
+var sWfBj = f("clientToken", &iLdlk, nil, nil, ks, &eWfBj)
+var sJWZf = s(&iJWZf, &mJWZf, nil, kT, &eJWZf)
+var sCIcH = f("returnValue", &iQ92R, nil, &t68, kz, &eCIcH)
+var suKmT = f("clientToken", &iLdlk, nil, nil, ks, &euKmT)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sgtUF = f("resourceShareArn", &iLdlk, nil, nil, ks, &egtUF)
+var sTwZT = f("tags", &ivT8A, &mvT8A, nil, kL, &eTwZT)
+var syYnI = f("resourceArn", &iLdlk, nil, nil, ks, &eyYnI)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s5VKz = f("resourceShareArn", &iLdlk, nil, nil, ks, &e5VKz)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, nil, kL, &e38Ee)
+var s0qZ7 = f("resourceArn", &iLdlk, nil, nil, ks, &e0qZ7)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var senUA = s(&ienUA, &menUA, nil, kT, &eenUA)
+var s8ycJ = f("permissionArn", &iLdlk, nil, nil, ks, &e8ycJ)
+var sNzxp = f("status", &i0TB0, &m0TB0, nil, ke, &eNzxp)
+var sMTCa = f("clientToken", &iLdlk, nil, nil, ks, &eMTCa)
+var sDU87 = s(&iDU87, &mDU87, nil, kT, &eDU87)
+var ssZko = f("clientToken", &iLdlk, nil, nil, ks, &esZko)
+var sNOjO = f("permissionStatus", &i0TB0, &m0TB0, nil, ke, &eNOjO)
+var sQGdw = s(&iQGdw, &mQGdw, nil, kT, &eQGdw)
+var sVqvq = f("resourceShareArn", &iLdlk, nil, nil, ks, &eVqvq)
+var sFw5t = f("name", &iLdlk, nil, nil, ks, &eFw5t)
+var sEks8 = f("allowExternalPrincipals", &iQ92R, nil, nil, kz, &eEks8)
+var sdnQH = f("clientToken", &iLdlk, nil, nil, ks, &ednQH)
+var shbUc = s(&ihbUc, &mhbUc, nil, kT, &ehbUc)
+var sNIOK = f("resourceShare", &i02IL, &m02IL, nil, kT, &eNIOK)
+var sMClw = f("clientToken", &iLdlk, nil, nil, ks, &eMClw)
+
+var AcceptResourceShareInvitation = &sxGV3
+
+var AssociateResourceShare = &sG95h
+
+var AssociateResourceSharePermission = &swcl3
+
+var CreatePermission = &sHgon
+
+var CreatePermissionVersion = &smBoW
+
+var CreateResourceShare = &smOLh
+
+var DeletePermission = &sH0Vh
+
+var DeletePermissionVersion = &sBJKJ
+
+var DeleteResourceShare = &sb2PS
+
+var DisassociateResourceShare = &syv1i
+
+var DisassociateResourceSharePermission = &sChEo
+
+var EnableSharingWithAwsOrganization = &sXWER
+
+var GetPermission = &stwdU
+
+var GetResourcePolicies = &sf1ZT
+
+var GetResourceShareAssociations = &sbVuF
+
+var GetResourceShareInvitations = &sGAU9
+
+var GetResourceShares = &su2U2
+
+var ListPendingInvitationResources = &sUTUf
+
+var ListPermissionAssociations = &sYJec
+
+var ListPermissions = &syBQ6
+
+var ListPermissionVersions = &sfRYv
+
+var ListPrincipals = &sswEY
+
+var ListReplacePermissionAssociationsWork = &sAlwE
+
+var ListResources = &sCXbc
+
+var ListResourceSharePermissions = &sHQ94
+
+var ListResourceTypes = &sUYbB
+
+var ListSourceAssociations = &s8WQK
+
+var PromotePermissionCreatedFromPolicy = &sdYs5
+
+var PromoteResourceShareCreatedFromPolicy = &sSuDz
+
+var RejectResourceShareInvitation = &s2qnT
+
+var ReplacePermissionAssociations = &s0tJW
+
+var SetDefaultPermissionVersion = &sYhoR
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdatePermission = &sYoQt
+
+var UpdateResourceShare = &snZc5
+
+var _AmazonResourceSharing = &snUXg
+
+var AssociatedPermission = &sXcgs
+var AssociatedPermission_arn = &sVMQd
+var AssociatedPermission_permissionVersion = &sTDOB
+var AssociatedPermission_defaultVersion = &sCUNf
+var AssociatedPermission_resourceType = &sqXa8
+var AssociatedPermission_status = &sicCW
+var AssociatedPermission_featureSet = &sbasL
+var AssociatedPermission_lastUpdatedTime = &s9wI4
+var AssociatedPermission_resourceShareArn = &swHUp
+var AssociatedPermission_permissionTemplateParameters = &spSmO
+
+var _AssociatedPermissionList = &sNwqs
+var _AssociatedPermissionList_member = &sjzRY
+
+var AssociatedSource = &s8Lkd
+var AssociatedSource_resourceShareArn = &sVWzv
+var AssociatedSource_sourceId = &s9Hua
+var AssociatedSource_sourceType = &szqV2
+var AssociatedSource_status = &sX5XL
+var AssociatedSource_lastUpdatedTime = &spbMe
+var AssociatedSource_creationTime = &stwi3
+var AssociatedSource_statusMessage = &sHReB
+
+var _AssociatedSourceList = &srlaT
+var _AssociatedSourceList_member = &stTn9
+
+var _Boolean = &sQ92R
+
+var _DateTime = &sQBxG
+
+var IdempotentParameterMismatchException = &s8CHn
+var IdempotentParameterMismatchException_message = &sXQ8v
+
+var _Integer = &saffA
+
+var InvalidClientTokenException = &srHg8
+var InvalidClientTokenException_message = &s7WEF
+
+var InvalidMaxResultsException = &sZoX7
+var InvalidMaxResultsException_message = &sFAFH
+
+var InvalidNextTokenException = &s5b4x
+var InvalidNextTokenException_message = &slbzb
+
+var InvalidParameterException = &sYGNY
+var InvalidParameterException_message = &s0pch
+
+var InvalidPolicyException = &sN66N
+var InvalidPolicyException_message = &sdRSl
+
+var InvalidResourceTypeException = &st5Si
+var InvalidResourceTypeException_message = &sRhH8
+
+var InvalidStateTransitionException = &sSDGU
+var InvalidStateTransitionException_message = &sgRIs
+
+var MalformedArnException = &sNbVX
+var MalformedArnException_message = &s4gXX
+
+var MalformedPolicyTemplateException = &sy5mm
+var MalformedPolicyTemplateException_message = &sv41q
+
+var _MaxResults = &sXYwW
+
+var MissingRequiredParameterException = &s3UhQ
+var MissingRequiredParameterException_message = &sdCIn
+
+var OperationNotPermittedException = &sKGPL
+var OperationNotPermittedException_message = &skhB0
+
+var PermissionAlreadyExistsException = &soZnr
+var PermissionAlreadyExistsException_message = &sxY7w
+
+var PermissionArnAndTemplateParameters = &sldLY
+var PermissionArnAndTemplateParameters_permissionArn = &s0gco
+var PermissionArnAndTemplateParameters_permissionTemplateParameters = &sgXDW
+
+var _PermissionArnAndTemplateParametersList = &soFUI
+var _PermissionArnAndTemplateParametersList_member = &sYQjZ
+
+var _PermissionArnList = &sIutg
+var _PermissionArnList_member = &sNURq
+
+var PermissionFeatureSet = &stT49
+var PermissionFeatureSet_CREATED_FROM_POLICY = &sbJAC
+var PermissionFeatureSet_PROMOTING_TO_STANDARD = &snGgT
+var PermissionFeatureSet_STANDARD = &sPpv6
+
+var PermissionLimitExceededException = &szRk9
+var PermissionLimitExceededException_message = &sCq06
+
+var _PermissionName = &sksaK
+
+var PermissionStatus = &s1V8L
+var PermissionStatus_ATTACHABLE = &sFWDl
+var PermissionStatus_UNATTACHABLE = &si77v
+var PermissionStatus_DELETING = &sjqQy
+var PermissionStatus_DELETED = &s65AU
+var PermissionStatus_DEPRECATED = &sPvTh
+
+var PermissionTemplateParameter = &suOSB
+var PermissionTemplateParameter_name = &sweCi
+var PermissionTemplateParameter_type = &seEkm
+var PermissionTemplateParameter_description = &soe7f
+var PermissionTemplateParameter_values = &sYOGr
+
+var PermissionTemplateParameterDeclaration = &sBGN9
+var PermissionTemplateParameterDeclaration_name = &szimD
+var PermissionTemplateParameterDeclaration_type = &sDqc5
+var PermissionTemplateParameterDeclaration_description = &sFUmx
+
+var _PermissionTemplateParameterDeclarationList = &snGLt
+var _PermissionTemplateParameterDeclarationList_member = &s0w1R
+
+var PermissionTemplateParameterInput = &sg52I
+var PermissionTemplateParameterInput_name = &slpLj
+var PermissionTemplateParameterInput_values = &s1gpe
+
+var _PermissionTemplateParameterInputList = &s6lFG
+var _PermissionTemplateParameterInputList_member = &s5BQz
+
+var _PermissionTemplateParameterList = &scFah
+var _PermissionTemplateParameterList_member = &sQp7S
+
+var PermissionTemplateParameterType = &s98IB
+var PermissionTemplateParameterType_STRING = &sIGhL
+var PermissionTemplateParameterType_STRING_LIST = &s16rz
+
+var _PermissionTemplateParameterValueList = &s9wD3
+var _PermissionTemplateParameterValueList_member = &sTSTL
+
+var PermissionType = &sPCz4
+var PermissionType_CUSTOMER_MANAGED = &sm4AW
+var PermissionType_AWS_MANAGED = &s7YIL
+
+var PermissionTypeFilter = &sOVTF
+var PermissionTypeFilter_ALL = &sFpDa
+var PermissionTypeFilter_AWS_MANAGED = &skaFy
+var PermissionTypeFilter_CUSTOMER_MANAGED = &sjAaq
+
+var PermissionVersionsLimitExceededException = &s1bxQ
+var PermissionVersionsLimitExceededException_message = &sXNhY
+
+var _Policy = &sSqGL
+
+var _PolicyList = &slqUU
+var _PolicyList_member = &sUKWL
+
+var Principal = &s4O57
+var Principal_id = &sF01j
+var Principal_resourceShareArn = &sgSaV
+var Principal_creationTime = &s30nw
+var Principal_lastUpdatedTime = &s0w75
+var Principal_external = &sLC5c
+
+var _PrincipalArnOrIdList = &sVcYQ
+var _PrincipalArnOrIdList_member = &s4ksM
+
+var _PrincipalList = &sMVkL
+var _PrincipalList_member = &sHxHq
+
+var ReplacePermissionAssociationsWork = &shVIp
+var ReplacePermissionAssociationsWork_id = &s32mf
+var ReplacePermissionAssociationsWork_fromPermissionArn = &sQS3O
+var ReplacePermissionAssociationsWork_fromPermissionVersion = &s1vir
+var ReplacePermissionAssociationsWork_toPermissionArn = &sFjkO
+var ReplacePermissionAssociationsWork_toPermissionVersion = &sZ4Zv
+var ReplacePermissionAssociationsWork_permissionTemplateParameters = &sZsUs
+var ReplacePermissionAssociationsWork_status = &sL6bp
+var ReplacePermissionAssociationsWork_statusMessage = &sYBDp
+var ReplacePermissionAssociationsWork_creationTime = &skuQ7
+var ReplacePermissionAssociationsWork_lastUpdatedTime = &sBz60
+
+var _ReplacePermissionAssociationsWorkIdList = &sAAW1
+var _ReplacePermissionAssociationsWorkIdList_member = &sO4vD
+
+var _ReplacePermissionAssociationsWorkList = &sncXX
+var _ReplacePermissionAssociationsWorkList_member = &sMPQU
+
+var ReplacePermissionAssociationsWorkStatus = &sLnB8
+var ReplacePermissionAssociationsWorkStatus_IN_PROGRESS = &sVmb5
+var ReplacePermissionAssociationsWorkStatus_COMPLETED = &sFJnA
+var ReplacePermissionAssociationsWorkStatus_FAILED = &s2qat
+
+var Resource = &sUqyo
+var Resource_arn = &swTuM
+var Resource_type = &s9uun
+var Resource_resourceShareArn = &sYJC7
+var Resource_resourceGroupArn = &s1DQt
+var Resource_status = &sxzQR
+var Resource_statusMessage = &sAZcs
+var Resource_creationTime = &s1uGu
+var Resource_lastUpdatedTime = &s3My5
+var Resource_resourceRegionScope = &sUFzv
+
+var _ResourceArnList = &s2wrj
+var _ResourceArnList_member = &sl0QT
+
+var ResourceArnNotFoundException = &stVwx
+var ResourceArnNotFoundException_message = &sJdxn
+
+var _ResourceList = &snbaC
+var _ResourceList_member = &sDzJt
+
+var ResourceOwner = &s91lu
+var ResourceOwner_SELF = &sgi1s
+var ResourceOwner_OTHER_ACCOUNTS = &sHv6i
+
+var ResourceRegionScope = &sTSL0
+var ResourceRegionScope_REGIONAL = &sjsyZ
+var ResourceRegionScope_GLOBAL = &sffzJ
+
+var ResourceRegionScopeFilter = &sXEML
+var ResourceRegionScopeFilter_ALL = &svPf5
+var ResourceRegionScopeFilter_REGIONAL = &sgEZ6
+var ResourceRegionScopeFilter_GLOBAL = &sIu4e
+
+var ResourceShare = &s02IL
+var ResourceShare_resourceShareArn = &sxwoK
+var ResourceShare_name = &sh0TH
+var ResourceShare_owningAccountId = &sMgWo
+var ResourceShare_allowExternalPrincipals = &sNZ5C
+var ResourceShare_status = &sJ7Yz
+var ResourceShare_statusMessage = &sBQOW
+var ResourceShare_tags = &sEEPL
+var ResourceShare_creationTime = &scYHi
+var ResourceShare_lastUpdatedTime = &s8a2Z
+var ResourceShare_featureSet = &si5Xu
+var ResourceShare_resourceShareConfiguration = &s1Gme
+
+var _ResourceShareArnList = &sfG4p
+var _ResourceShareArnList_member = &soBas
+
+var ResourceShareAssociation = &sKGSL
+var ResourceShareAssociation_resourceShareArn = &sdCBN
+var ResourceShareAssociation_resourceShareName = &swJ49
+var ResourceShareAssociation_associatedEntity = &shC3U
+var ResourceShareAssociation_associationType = &sdKyX
+var ResourceShareAssociation_status = &se7jG
+var ResourceShareAssociation_statusMessage = &sp7Rq
+var ResourceShareAssociation_creationTime = &sxBb7
+var ResourceShareAssociation_lastUpdatedTime = &ssbLB
+var ResourceShareAssociation_external = &slkg0
+
+var _ResourceShareAssociationList = &sWD6k
+var _ResourceShareAssociationList_member = &sCwGO
+
+var ResourceShareAssociationStatus = &su2S4
+var ResourceShareAssociationStatus_ASSOCIATING = &smSfT
+var ResourceShareAssociationStatus_ASSOCIATED = &sJ8Pl
+var ResourceShareAssociationStatus_FAILED = &ss3ca
+var ResourceShareAssociationStatus_DISASSOCIATING = &szwN8
+var ResourceShareAssociationStatus_DISASSOCIATED = &sEFRy
+var ResourceShareAssociationStatus_SUSPENDED = &srXPK
+var ResourceShareAssociationStatus_SUSPENDING = &sD0ho
+var ResourceShareAssociationStatus_RESTORING = &sToPt
+
+var ResourceShareAssociationType = &sI1CO
+var ResourceShareAssociationType_PRINCIPAL = &sASpV
+var ResourceShareAssociationType_RESOURCE = &s31ff
+var ResourceShareAssociationType_SOURCE = &skDP4
+
+var ResourceShareConfiguration = &s7TDk
+var ResourceShareConfiguration_retainSharingOnAccountLeaveOrganization = &sbLOz
+
+var ResourceShareFeatureSet = &sPlu2
+var ResourceShareFeatureSet_CREATED_FROM_POLICY = &sOgNt
+var ResourceShareFeatureSet_PROMOTING_TO_STANDARD = &sJQ33
+var ResourceShareFeatureSet_STANDARD = &sNxpJ
+
+var ResourceShareInvitation = &svnDZ
+var ResourceShareInvitation_resourceShareInvitationArn = &sK8tk
+var ResourceShareInvitation_resourceShareName = &sBVkN
+var ResourceShareInvitation_resourceShareArn = &szVtv
+var ResourceShareInvitation_senderAccountId = &s0We5
+var ResourceShareInvitation_receiverAccountId = &s50yU
+var ResourceShareInvitation_invitationTimestamp = &sD6Vw
+var ResourceShareInvitation_status = &sB9DG
+var ResourceShareInvitation_resourceShareAssociations = &sEQhf
+var ResourceShareInvitation_receiverArn = &sxHrd
+
+var ResourceShareInvitationAlreadyAcceptedException = &sKZHg
+var ResourceShareInvitationAlreadyAcceptedException_message = &sCxAT
+
+var ResourceShareInvitationAlreadyRejectedException = &sA0RQ
+var ResourceShareInvitationAlreadyRejectedException_message = &s4Xsi
+
+var _ResourceShareInvitationArnList = &sHCOw
+var _ResourceShareInvitationArnList_member = &sHNLz
+
+var ResourceShareInvitationArnNotFoundException = &slUli
+var ResourceShareInvitationArnNotFoundException_message = &s11TA
+
+var ResourceShareInvitationExpiredException = &slYgE
+var ResourceShareInvitationExpiredException_message = &s5lLR
+
+var _ResourceShareInvitationList = &sHDA8
+var _ResourceShareInvitationList_member = &sDho3
+
+var ResourceShareInvitationStatus = &scgjK
+var ResourceShareInvitationStatus_PENDING = &sNU6g
+var ResourceShareInvitationStatus_ACCEPTED = &sugLu
+var ResourceShareInvitationStatus_REJECTED = &sjLK3
+var ResourceShareInvitationStatus_EXPIRED = &skbtj
+
+var ResourceShareLimitExceededException = &sCgKw
+var ResourceShareLimitExceededException_message = &svuZh
+
+var _ResourceShareList = &s6yLt
+var _ResourceShareList_member = &sFT9C
+
+var ResourceSharePermissionDetail = &swDLM
+var ResourceSharePermissionDetail_arn = &sg2j1
+var ResourceSharePermissionDetail_version = &s9Z6V
+var ResourceSharePermissionDetail_defaultVersion = &shzpl
+var ResourceSharePermissionDetail_name = &s2v30
+var ResourceSharePermissionDetail_resourceType = &sX9GJ
+var ResourceSharePermissionDetail_permission = &s31BV
+var ResourceSharePermissionDetail_permissionTemplateParameters = &siqph
+var ResourceSharePermissionDetail_creationTime = &sIRHX
+var ResourceSharePermissionDetail_lastUpdatedTime = &sRQUJ
+var ResourceSharePermissionDetail_isResourceTypeDefault = &sTMBz
+var ResourceSharePermissionDetail_permissionType = &sT1QW
+var ResourceSharePermissionDetail_featureSet = &sslH0
+var ResourceSharePermissionDetail_status = &skKhJ
+var ResourceSharePermissionDetail_tags = &sUD2S
+var ResourceSharePermissionDetail_resourceOwner = &sgbA7
+
+var _ResourceSharePermissionList = &sW9LE
+var _ResourceSharePermissionList_member = &sbejH
+
+var ResourceSharePermissionSummary = &s73Qr
+var ResourceSharePermissionSummary_arn = &s2O1H
+var ResourceSharePermissionSummary_version = &sNRWu
+var ResourceSharePermissionSummary_defaultVersion = &ssdil
+var ResourceSharePermissionSummary_name = &srGuq
+var ResourceSharePermissionSummary_resourceType = &sbNTZ
+var ResourceSharePermissionSummary_status = &s5ZYd
+var ResourceSharePermissionSummary_creationTime = &sxvik
+var ResourceSharePermissionSummary_lastUpdatedTime = &sEw9Y
+var ResourceSharePermissionSummary_isResourceTypeDefault = &sx3TN
+var ResourceSharePermissionSummary_permissionType = &sRu0e
+var ResourceSharePermissionSummary_featureSet = &sJ217
+var ResourceSharePermissionSummary_permissionTemplateParameters = &sp5lu
+var ResourceSharePermissionSummary_tags = &skWvE
+var ResourceSharePermissionSummary_resourceOwner = &sCWSR
+
+var ResourceShareStatus = &sl3NN
+var ResourceShareStatus_PENDING = &sdjcr
+var ResourceShareStatus_ACTIVE = &sEH5x
+var ResourceShareStatus_FAILED = &sdTLY
+var ResourceShareStatus_DELETING = &sn5Gu
+var ResourceShareStatus_DELETED = &s0AdN
+
+var ResourceStatus = &sG4rh
+var ResourceStatus_AVAILABLE = &s0p2b
+var ResourceStatus_ZONAL_RESOURCE_INACCESSIBLE = &sXZpp
+var ResourceStatus_LIMIT_EXCEEDED = &sITg7
+var ResourceStatus_UNAVAILABLE = &sF0Hk
+var ResourceStatus_PENDING = &sdxMH
+
+var ServerInternalException = &sCjZk
+var ServerInternalException_message = &spjmM
+
+var ServiceNameAndResourceType = &s0PsM
+var ServiceNameAndResourceType_resourceType = &sj8hr
+var ServiceNameAndResourceType_serviceName = &sRdJC
+var ServiceNameAndResourceType_resourceRegionScope = &sbSFQ
+
+var _ServiceNameAndResourceTypeList = &smijf
+var _ServiceNameAndResourceTypeList_member = &s9YaR
+
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_message = &slNco
+
+var _SourceArnOrAccountList = &svu79
+var _SourceArnOrAccountList_member = &sVfEv
+
+var _String = &sLdlk
+
+var Tag = &s40B7
+var Tag_key = &s0SLl
+var Tag_value = &sLq6I
+
+var TagFilter = &sANKQ
+var TagFilter_tagKey = &svzZH
+var TagFilter_tagValues = &sjJs9
+
+var _TagFilters = &sTEj8
+var _TagFilters_member = &sqfJS
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var TagLimitExceededException = &sb1kt
+var TagLimitExceededException_message = &shE7b
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var TagPolicyViolationException = &sC7qp
+var TagPolicyViolationException_message = &sebA9
+
+var _TagValue = &sH8rv
+
+var _TagValueList = &sW9jq
+var _TagValueList_member = &sxSCJ
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var UnknownResourceException = &sM3xG
+var UnknownResourceException_message = &s5m3p
+
+var UnmatchedPolicyPermissionException = &sN8G0
+var UnmatchedPolicyPermissionException_message = &sgACY
+
+var UpdatePermissionStatus = &s0TB0
+var UpdatePermissionStatus_ATTACHABLE = &sH8lQ
+var UpdatePermissionStatus_DEPRECATED = &s3ENF
+
+var AcceptResourceShareInvitationRequest = &sTGXz
+var AcceptResourceShareInvitationRequest_resourceShareInvitationArn = &sgvS6
+var AcceptResourceShareInvitationRequest_clientToken = &sfOdz
+
+var AcceptResourceShareInvitationResponse = &sSPOq
+var AcceptResourceShareInvitationResponse_resourceShareInvitation = &sjYSW
+var AcceptResourceShareInvitationResponse_clientToken = &seluK
+
+var AssociateResourceShareRequest = &sUxSn
+var AssociateResourceShareRequest_resourceShareArn = &sCcGb
+var AssociateResourceShareRequest_resourceArns = &slg6F
+var AssociateResourceShareRequest_principals = &sLkvx
+var AssociateResourceShareRequest_clientToken = &s1WdX
+var AssociateResourceShareRequest_sources = &sZJ92
+
+var AssociateResourceShareResponse = &sMZRy
+var AssociateResourceShareResponse_resourceShareAssociations = &syL9k
+var AssociateResourceShareResponse_clientToken = &sbmgp
+
+var AssociateResourceSharePermissionRequest = &sPDJx
+var AssociateResourceSharePermissionRequest_resourceShareArn = &sK3c3
+var AssociateResourceSharePermissionRequest_permissionArn = &sRUS6
+var AssociateResourceSharePermissionRequest_permissionTemplateParameters = &sevgW
+var AssociateResourceSharePermissionRequest_replace = &sYMU8
+var AssociateResourceSharePermissionRequest_clientToken = &sTcYY
+var AssociateResourceSharePermissionRequest_permissionVersion = &sSF8x
+
+var AssociateResourceSharePermissionResponse = &sFJLP
+var AssociateResourceSharePermissionResponse_returnValue = &sE24C
+var AssociateResourceSharePermissionResponse_clientToken = &s3CPU
+
+var CreatePermissionRequest = &svogW
+var CreatePermissionRequest_name = &sSKtq
+var CreatePermissionRequest_resourceType = &sUjiY
+var CreatePermissionRequest_policyTemplate = &sHskw
+var CreatePermissionRequest_permissionTemplateParameters = &s8cNV
+var CreatePermissionRequest_clientToken = &sx6aN
+var CreatePermissionRequest_tags = &sJVcQ
+
+var CreatePermissionResponse = &sjOu8
+var CreatePermissionResponse_permission = &sZyLY
+var CreatePermissionResponse_clientToken = &sGUkN
+
+var CreatePermissionVersionRequest = &smDdv
+var CreatePermissionVersionRequest_permissionArn = &sIUJU
+var CreatePermissionVersionRequest_policyTemplate = &sU8Aa
+var CreatePermissionVersionRequest_permissionTemplateParameters = &sZMnr
+var CreatePermissionVersionRequest_clientToken = &sfeZE
+
+var CreatePermissionVersionResponse = &sC7Ky
+var CreatePermissionVersionResponse_permission = &sUaHC
+var CreatePermissionVersionResponse_clientToken = &sYiHL
+
+var CreateResourceShareRequest = &skhoJ
+var CreateResourceShareRequest_name = &s1rhm
+var CreateResourceShareRequest_resourceArns = &s99ur
+var CreateResourceShareRequest_principals = &sm3my
+var CreateResourceShareRequest_tags = &s4mhP
+var CreateResourceShareRequest_allowExternalPrincipals = &sB7Jh
+var CreateResourceShareRequest_clientToken = &sQ3Qa
+var CreateResourceShareRequest_permissionArns = &s8buk
+var CreateResourceShareRequest_sources = &skrRp
+var CreateResourceShareRequest_permissionTemplateParameters = &se5gG
+var CreateResourceShareRequest_resourceShareConfiguration = &sM4Rx
+
+var CreateResourceShareResponse = &slDCz
+var CreateResourceShareResponse_resourceShare = &s6JMM
+var CreateResourceShareResponse_clientToken = &sx3YK
+
+var DeletePermissionRequest = &suYeP
+var DeletePermissionRequest_permissionArn = &soV2u
+var DeletePermissionRequest_clientToken = &sITc7
+
+var DeletePermissionResponse = &srIZL
+var DeletePermissionResponse_returnValue = &sOx8D
+var DeletePermissionResponse_clientToken = &s57MT
+var DeletePermissionResponse_permissionStatus = &sA0oV
+
+var DeletePermissionVersionRequest = &stOum
+var DeletePermissionVersionRequest_permissionArn = &sM3YA
+var DeletePermissionVersionRequest_permissionVersion = &s1vvW
+var DeletePermissionVersionRequest_clientToken = &stPMD
+
+var DeletePermissionVersionResponse = &stDq5
+var DeletePermissionVersionResponse_returnValue = &swtSX
+var DeletePermissionVersionResponse_clientToken = &sdNuV
+var DeletePermissionVersionResponse_permissionStatus = &sJnX9
+
+var DeleteResourceShareRequest = &suT0k
+var DeleteResourceShareRequest_resourceShareArn = &sDi5b
+var DeleteResourceShareRequest_clientToken = &swnDP
+
+var DeleteResourceShareResponse = &sTZpI
+var DeleteResourceShareResponse_returnValue = &s45iR
+var DeleteResourceShareResponse_clientToken = &szRIC
+
+var DisassociateResourceShareRequest = &s7gd5
+var DisassociateResourceShareRequest_resourceShareArn = &sK5Bp
+var DisassociateResourceShareRequest_resourceArns = &sf3w6
+var DisassociateResourceShareRequest_principals = &stsaL
+var DisassociateResourceShareRequest_clientToken = &sa9Zw
+var DisassociateResourceShareRequest_sources = &sPFsE
+
+var DisassociateResourceShareResponse = &sxM3k
+var DisassociateResourceShareResponse_resourceShareAssociations = &spBai
+var DisassociateResourceShareResponse_clientToken = &sVIkT
+
+var DisassociateResourceSharePermissionRequest = &s9VqK
+var DisassociateResourceSharePermissionRequest_resourceShareArn = &sPlNx
+var DisassociateResourceSharePermissionRequest_permissionArn = &shFPc
+var DisassociateResourceSharePermissionRequest_clientToken = &s4101
+
+var DisassociateResourceSharePermissionResponse = &srCwF
+var DisassociateResourceSharePermissionResponse_returnValue = &sjQhU
+var DisassociateResourceSharePermissionResponse_clientToken = &slR2w
+
+var EnableSharingWithAwsOrganizationRequest = &sRl4v
+
+var EnableSharingWithAwsOrganizationResponse = &sp7Qq
+var EnableSharingWithAwsOrganizationResponse_returnValue = &sQYEH
+
+var GetPermissionRequest = &sniCS
+var GetPermissionRequest_permissionArn = &sEp5C
+var GetPermissionRequest_permissionVersion = &sXFcI
+var GetPermissionRequest_permissionTemplateParameters = &sZxxO
+
+var GetPermissionResponse = &sfGiq
+var GetPermissionResponse_permission = &sGntQ
+
+var GetResourcePoliciesRequest = &s6pc8
+var GetResourcePoliciesRequest_resourceArns = &sYrFn
+var GetResourcePoliciesRequest_principal = &s9TSQ
+var GetResourcePoliciesRequest_nextToken = &s3e4p
+var GetResourcePoliciesRequest_maxResults = &sXsGV
+
+var GetResourcePoliciesResponse = &s2gK8
+var GetResourcePoliciesResponse_policies = &sb4E2
+var GetResourcePoliciesResponse_nextToken = &smNfM
+
+var GetResourceShareAssociationsRequest = &sFNB9
+var GetResourceShareAssociationsRequest_associationType = &svgUG
+var GetResourceShareAssociationsRequest_resourceShareArns = &s980a
+var GetResourceShareAssociationsRequest_resourceArn = &sMUQv
+var GetResourceShareAssociationsRequest_principal = &sbCs0
+var GetResourceShareAssociationsRequest_associationStatus = &s88eX
+var GetResourceShareAssociationsRequest_nextToken = &sXc2e
+var GetResourceShareAssociationsRequest_maxResults = &sY4nN
+
+var GetResourceShareAssociationsResponse = &sv34u
+var GetResourceShareAssociationsResponse_resourceShareAssociations = &s54ix
+var GetResourceShareAssociationsResponse_nextToken = &sqSjS
+
+var GetResourceShareInvitationsRequest = &scxG3
+var GetResourceShareInvitationsRequest_resourceShareInvitationArns = &sWVu9
+var GetResourceShareInvitationsRequest_resourceShareArns = &sIRzl
+var GetResourceShareInvitationsRequest_nextToken = &sThaw
+var GetResourceShareInvitationsRequest_maxResults = &s2BHD
+
+var GetResourceShareInvitationsResponse = &sLEr3
+var GetResourceShareInvitationsResponse_resourceShareInvitations = &sY8xc
+var GetResourceShareInvitationsResponse_nextToken = &sGpov
+
+var GetResourceSharesRequest = &sJZYo
+var GetResourceSharesRequest_resourceShareArns = &sVOe6
+var GetResourceSharesRequest_resourceShareStatus = &sw8V7
+var GetResourceSharesRequest_resourceOwner = &sqIoD
+var GetResourceSharesRequest_name = &suOKB
+var GetResourceSharesRequest_tagFilters = &sNXzw
+var GetResourceSharesRequest_nextToken = &sXCFW
+var GetResourceSharesRequest_maxResults = &sJrxF
+var GetResourceSharesRequest_permissionArn = &sWNcr
+var GetResourceSharesRequest_permissionVersion = &s6l2C
+
+var GetResourceSharesResponse = &slfCQ
+var GetResourceSharesResponse_resourceShares = &spLEc
+var GetResourceSharesResponse_nextToken = &sKQak
+
+var ListPendingInvitationResourcesRequest = &sMF5A
+var ListPendingInvitationResourcesRequest_resourceShareInvitationArn = &sWwmy
+var ListPendingInvitationResourcesRequest_nextToken = &sqxnj
+var ListPendingInvitationResourcesRequest_maxResults = &sprIB
+var ListPendingInvitationResourcesRequest_resourceRegionScope = &s7dit
+
+var ListPendingInvitationResourcesResponse = &sq5v5
+var ListPendingInvitationResourcesResponse_resources = &sHMri
+var ListPendingInvitationResourcesResponse_nextToken = &sV7ec
+
+var ListPermissionAssociationsRequest = &sVwX0
+var ListPermissionAssociationsRequest_permissionArn = &sXVvP
+var ListPermissionAssociationsRequest_permissionVersion = &stINI
+var ListPermissionAssociationsRequest_associationStatus = &sSCx4
+var ListPermissionAssociationsRequest_resourceType = &s1yw5
+var ListPermissionAssociationsRequest_featureSet = &sMUHt
+var ListPermissionAssociationsRequest_defaultVersion = &siOKQ
+var ListPermissionAssociationsRequest_resourceOwner = &sObRA
+var ListPermissionAssociationsRequest_resourceShareArn = &sTZQP
+var ListPermissionAssociationsRequest_nextToken = &s655r
+var ListPermissionAssociationsRequest_maxResults = &sTPTI
+
+var ListPermissionAssociationsResponse = &sYTB3
+var ListPermissionAssociationsResponse_permissions = &sqV7u
+var ListPermissionAssociationsResponse_nextToken = &sL3r6
+
+var ListPermissionsRequest = &sIIOq
+var ListPermissionsRequest_resourceType = &sUuOU
+var ListPermissionsRequest_resourceOwner = &s8nk7
+var ListPermissionsRequest_nextToken = &sHx0W
+var ListPermissionsRequest_maxResults = &sb9HQ
+var ListPermissionsRequest_permissionType = &s3vH6
+var ListPermissionsRequest_permissionStatus = &sCVMh
+
+var ListPermissionsResponse = &s0mUB
+var ListPermissionsResponse_permissions = &sLrCO
+var ListPermissionsResponse_nextToken = &spo9d
+
+var ListPermissionVersionsRequest = &sFTKm
+var ListPermissionVersionsRequest_permissionArn = &soCpf
+var ListPermissionVersionsRequest_nextToken = &sOQrs
+var ListPermissionVersionsRequest_maxResults = &siPKx
+
+var ListPermissionVersionsResponse = &sYGKs
+var ListPermissionVersionsResponse_permissions = &sM8KL
+var ListPermissionVersionsResponse_nextToken = &stj2L
+
+var ListPrincipalsRequest = &sxpF5
+var ListPrincipalsRequest_resourceOwner = &s5vN7
+var ListPrincipalsRequest_resourceArn = &s26Qy
+var ListPrincipalsRequest_principals = &spUsD
+var ListPrincipalsRequest_resourceType = &sVYmI
+var ListPrincipalsRequest_resourceShareArns = &sIVuF
+var ListPrincipalsRequest_nextToken = &sxbF2
+var ListPrincipalsRequest_maxResults = &s0Xrg
+
+var ListPrincipalsResponse = &stdFe
+var ListPrincipalsResponse_principals = &s0Koz
+var ListPrincipalsResponse_nextToken = &sVMJ9
+
+var ListReplacePermissionAssociationsWorkRequest = &sVmPh
+var ListReplacePermissionAssociationsWorkRequest_workIds = &s9EP4
+var ListReplacePermissionAssociationsWorkRequest_status = &sble0
+var ListReplacePermissionAssociationsWorkRequest_nextToken = &szFaX
+var ListReplacePermissionAssociationsWorkRequest_maxResults = &ssuF3
+
+var ListReplacePermissionAssociationsWorkResponse = &s8kkM
+var ListReplacePermissionAssociationsWorkResponse_replacePermissionAssociationsWorks = &soAp1
+var ListReplacePermissionAssociationsWorkResponse_nextToken = &sQL47
+
+var ListResourceSharePermissionsRequest = &sa4dg
+var ListResourceSharePermissionsRequest_resourceShareArn = &sOrMS
+var ListResourceSharePermissionsRequest_nextToken = &sdVJP
+var ListResourceSharePermissionsRequest_maxResults = &sP99v
+
+var ListResourceSharePermissionsResponse = &sAV66
+var ListResourceSharePermissionsResponse_permissions = &sOuR1
+var ListResourceSharePermissionsResponse_nextToken = &sNlYC
+
+var ListResourcesRequest = &s6LoQ
+var ListResourcesRequest_resourceOwner = &sFdUp
+var ListResourcesRequest_principal = &sETno
+var ListResourcesRequest_resourceType = &sTy8Z
+var ListResourcesRequest_resourceArns = &sWBg6
+var ListResourcesRequest_resourceShareArns = &sv80M
+var ListResourcesRequest_nextToken = &sxzbH
+var ListResourcesRequest_maxResults = &sLfkL
+var ListResourcesRequest_resourceRegionScope = &soId6
+
+var ListResourcesResponse = &sAxBx
+var ListResourcesResponse_resources = &sfDiU
+var ListResourcesResponse_nextToken = &spKuq
+
+var ListResourceTypesRequest = &sA4yR
+var ListResourceTypesRequest_nextToken = &sZAwg
+var ListResourceTypesRequest_maxResults = &sVPJ8
+var ListResourceTypesRequest_resourceRegionScope = &su26M
+
+var ListResourceTypesResponse = &sRSki
+var ListResourceTypesResponse_resourceTypes = &suPAb
+var ListResourceTypesResponse_nextToken = &spiAf
+
+var ListSourceAssociationsRequest = &sbIt7
+var ListSourceAssociationsRequest_resourceShareArns = &sIATs
+var ListSourceAssociationsRequest_sourceId = &s56j2
+var ListSourceAssociationsRequest_sourceType = &sgZlp
+var ListSourceAssociationsRequest_associationStatus = &s71V3
+var ListSourceAssociationsRequest_nextToken = &sUIJd
+var ListSourceAssociationsRequest_maxResults = &sd7Tc
+
+var ListSourceAssociationsResponse = &sIJ4H
+var ListSourceAssociationsResponse_sourceAssociations = &sNSlo
+var ListSourceAssociationsResponse_nextToken = &sciH5
+
+var PromotePermissionCreatedFromPolicyRequest = &s5pK2
+var PromotePermissionCreatedFromPolicyRequest_permissionArn = &swWpX
+var PromotePermissionCreatedFromPolicyRequest_name = &s0KSg
+var PromotePermissionCreatedFromPolicyRequest_clientToken = &srBJE
+
+var PromotePermissionCreatedFromPolicyResponse = &srVM8
+var PromotePermissionCreatedFromPolicyResponse_permission = &su3ro
+var PromotePermissionCreatedFromPolicyResponse_clientToken = &sdkaB
+
+var PromoteResourceShareCreatedFromPolicyRequest = &sJ8HC
+var PromoteResourceShareCreatedFromPolicyRequest_resourceShareArn = &srvCd
+
+var PromoteResourceShareCreatedFromPolicyResponse = &s0R2P
+var PromoteResourceShareCreatedFromPolicyResponse_returnValue = &snS0r
+
+var RejectResourceShareInvitationRequest = &ss5Jy
+var RejectResourceShareInvitationRequest_resourceShareInvitationArn = &sehQi
+var RejectResourceShareInvitationRequest_clientToken = &sFxSr
+
+var RejectResourceShareInvitationResponse = &saKPA
+var RejectResourceShareInvitationResponse_resourceShareInvitation = &s1nIt
+var RejectResourceShareInvitationResponse_clientToken = &sTVAJ
+
+var ReplacePermissionAssociationsRequest = &s5Gys
+var ReplacePermissionAssociationsRequest_fromPermissionArn = &snHN3
+var ReplacePermissionAssociationsRequest_fromPermissionVersion = &smOpJ
+var ReplacePermissionAssociationsRequest_toPermissionArn = &sy3SN
+var ReplacePermissionAssociationsRequest_permissionTemplateParameters = &sX6B3
+var ReplacePermissionAssociationsRequest_clientToken = &sTFC1
+
+var ReplacePermissionAssociationsResponse = &sVgbN
+var ReplacePermissionAssociationsResponse_replacePermissionAssociationsWork = &sOLvq
+var ReplacePermissionAssociationsResponse_clientToken = &sRHwC
+
+var SetDefaultPermissionVersionRequest = &s9sfw
+var SetDefaultPermissionVersionRequest_permissionArn = &sKeX3
+var SetDefaultPermissionVersionRequest_permissionVersion = &sX7VO
+var SetDefaultPermissionVersionRequest_clientToken = &sWfBj
+
+var SetDefaultPermissionVersionResponse = &sJWZf
+var SetDefaultPermissionVersionResponse_returnValue = &sCIcH
+var SetDefaultPermissionVersionResponse_clientToken = &suKmT
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceShareArn = &sgtUF
+var TagResourceRequest_tags = &sTwZT
+var TagResourceRequest_resourceArn = &syYnI
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceShareArn = &s5VKz
+var UntagResourceRequest_tagKeys = &s38Ee
+var UntagResourceRequest_resourceArn = &s0qZ7
+
+var UntagResourceResponse = &sR4oi
+
+var UpdatePermissionRequest = &senUA
+var UpdatePermissionRequest_permissionArn = &s8ycJ
+var UpdatePermissionRequest_status = &sNzxp
+var UpdatePermissionRequest_clientToken = &sMTCa
+
+var UpdatePermissionResponse = &sDU87
+var UpdatePermissionResponse_clientToken = &ssZko
+var UpdatePermissionResponse_permissionStatus = &sNOjO
+
+var UpdateResourceShareRequest = &sQGdw
+var UpdateResourceShareRequest_resourceShareArn = &sVqvq
+var UpdateResourceShareRequest_name = &sFw5t
+var UpdateResourceShareRequest_allowExternalPrincipals = &sEks8
+var UpdateResourceShareRequest_clientToken = &sdnQH
+
+var UpdateResourceShareResponse = &shbUc
+var UpdateResourceShareResponse_resourceShare = &sNIOK
+var UpdateResourceShareResponse_clientToken = &sMClw
+
+var AmazonResourceSharing = &smithy.ServiceSchema{Schema: &snUXg, Version: "2018-01-04"}

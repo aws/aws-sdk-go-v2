@@ -48,6 +48,19 @@ type DescribeSecurityHubV2Output struct {
 	// The ARN of the service resource.
 	HubV2Arn *string
 
+	// The Security Hub plan for the account in the current Amazon Web Services
+	// Region. Valid values are the following:
+	//
+	//   - SECURITYHUB - The standard Security Hub plan.
+	//
+	//   - SECURITYHUB_ESSENTIALS - The Security Hub Essentials plan, which includes
+	//   opt-in capabilities you can use, such as network scanning ( NETWORK_SCANNING
+	//   ), that aren't available with the SECURITYHUB plan.
+	//
+	// After a call to UpdateSecurityHubV2 , this value can take a short time to show
+	// the new plan.
+	SecurityHubPlan types.SecurityHubPlan
+
 	// The date and time when the service was enabled in the account.
 	SubscribedAt *string
 
@@ -64,9 +77,14 @@ func (v *DescribeSecurityHubV2Output) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DescribeSecurityHubV2Output) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeFeatures(s, schemas.DescribeSecurityHubV2Response_Features, v.Features)
+	if v.Features != nil {
+		serializeFeatures(s, schemas.DescribeSecurityHubV2Response_Features, v.Features)
+	}
 	if v.HubV2Arn != nil {
 		s.WriteString(schemas.DescribeSecurityHubV2Response_HubV2Arn, *v.HubV2Arn)
+	}
+	if v.SecurityHubPlan != "" {
+		s.WriteString(schemas.DescribeSecurityHubV2Response_SecurityHubPlan, string(v.SecurityHubPlan))
 	}
 	if v.SubscribedAt != nil {
 		s.WriteString(schemas.DescribeSecurityHubV2Response_SubscribedAt, *v.SubscribedAt)
@@ -80,6 +98,13 @@ func (v *DescribeSecurityHubV2Output) Deserialize(d smithy.ShapeDeserializer) er
 		case schemas.DescribeSecurityHubV2Response_HubV2Arn:
 			v.HubV2Arn = new(string)
 			return d.ReadString(schemas.DescribeSecurityHubV2Response_HubV2Arn, v.HubV2Arn)
+		case schemas.DescribeSecurityHubV2Response_SecurityHubPlan:
+			var ev string
+			if err := d.ReadString(schemas.DescribeSecurityHubV2Response_SecurityHubPlan, &ev); err != nil {
+				return err
+			}
+			v.SecurityHubPlan = types.SecurityHubPlan(ev)
+			return nil
 		case schemas.DescribeSecurityHubV2Response_SubscribedAt:
 			v.SubscribedAt = new(string)
 			return d.ReadString(schemas.DescribeSecurityHubV2Response_SubscribedAt, v.SubscribedAt)

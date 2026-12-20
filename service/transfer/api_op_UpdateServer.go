@@ -213,6 +213,9 @@ type UpdateServerInput struct {
 	//   CloudWatch Logs, so that you can determine when the client is making a SETSTAT
 	//   call.
 	//
+	//   - To specify which ports your Transfer Family server listens to, use the
+	//   SftpPorts parameter.
+	//
 	//   - To determine whether your Transfer Family server resumes recent, negotiated
 	//   sessions through a unique session ID, use the TlsSessionResumptionMode
 	//   parameter.
@@ -274,7 +277,7 @@ type UpdateServerInput struct {
 	// To specify a log group, you must provide the ARN for an existing log group. In
 	// this case, the format of the log group is as follows:
 	//
-	//     arn:aws:logs:region-name:amazon-account-id:log-group:log-group-name:*
+	//     arn:partition:logs:region-name:amazon-account-id:log-group:log-group-name:*
 	//
 	// For example, arn:aws:logs:us-east-1:111122223333:log-group:mytestgroup:*
 	//
@@ -349,7 +352,9 @@ func (v *UpdateServerInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.ProtocolDetails.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeProtocols(s, schemas.UpdateServerRequest_Protocols, v.Protocols)
+	if v.Protocols != nil {
+		serializeProtocols(s, schemas.UpdateServerRequest_Protocols, v.Protocols)
+	}
 	if v.S3StorageOptions != nil {
 		s.WriteStruct(schemas.UpdateServerRequest_S3StorageOptions)
 		v.S3StorageOptions.SerializeMembers(s)
@@ -361,7 +366,9 @@ func (v *UpdateServerInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ServerId != nil {
 		s.WriteString(schemas.UpdateServerRequest_ServerId, *v.ServerId)
 	}
-	serializeStructuredLogDestinations(s, schemas.UpdateServerRequest_StructuredLogDestinations, v.StructuredLogDestinations)
+	if v.StructuredLogDestinations != nil {
+		serializeStructuredLogDestinations(s, schemas.UpdateServerRequest_StructuredLogDestinations, v.StructuredLogDestinations)
+	}
 	if v.WorkflowDetails != nil {
 		s.WriteStruct(schemas.UpdateServerRequest_WorkflowDetails)
 		v.WorkflowDetails.SerializeMembers(s)

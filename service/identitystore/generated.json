@@ -16,6 +16,7 @@
         "api_op_DeleteUser.go",
         "api_op_DescribeGroup.go",
         "api_op_DescribeGroupMembership.go",
+        "api_op_DescribeIdentityStore.go",
         "api_op_DescribeUser.go",
         "api_op_GetGroupId.go",
         "api_op_GetGroupMembershipId.go",
@@ -24,8 +25,10 @@
         "api_op_ListGroupMemberships.go",
         "api_op_ListGroupMembershipsForMember.go",
         "api_op_ListGroups.go",
+        "api_op_ListIdentityStores.go",
         "api_op_ListUsers.go",
         "api_op_UpdateGroup.go",
+        "api_op_UpdateIdentityStore.go",
         "api_op_UpdateUser.go",
         "auth.go",
         "common_serde.go",
@@ -55,7 +58,7 @@
         "types/types_exported_test.go",
         "validators.go"
     ],
-    "go": "1.24",
+    "go": "1.25",
     "module": "github.com/aws/aws-sdk-go-v2/service/identitystore",
     "unstable": false
 }

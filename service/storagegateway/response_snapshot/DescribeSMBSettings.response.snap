@@ -2,4 +2,4 @@
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: StorageGateway_20130630.DescribeSMBSettings
 
-{"ActiveDirectoryStatus":"ACCESS_DENIED","DomainName":"__DomainName__","FileSharesVisible":true,"GatewayARN":"__GatewayARN__","SMBGuestPasswordSet":true,"SMBLocalGroups":{"GatewayAdmins":["__Member__","__Member__"]},"SMBSecurityStrategy":"ClientSpecified"}
+{"ActiveDirectoryStatus":"ACCESS_DENIED","DomainName":"__DomainName__","FileSharesVisible":true,"GatewayARN":"__GatewayARN__","SMBGuestPasswordSet":true,"SMBLdapsSettings":{"Certificates":[{"CommonName":"__CommonName__","ExpiresAt":946684800,"ImportedAt":946684800,"Issuer":"__Issuer__"},{"CommonName":"__CommonName__","ExpiresAt":946684800,"ImportedAt":946684800,"Issuer":"__Issuer__"}],"Transport":"LDAP"},"SMBLocalGroups":{"GatewayAdmins":["__Member__","__Member__"]},"SMBSecurityStrategy":"ClientSpecified"}

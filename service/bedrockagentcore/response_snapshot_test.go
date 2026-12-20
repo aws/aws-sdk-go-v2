@@ -108,6 +108,134 @@ func serdeRespClient(status int, header http.Header, body []byte) *Client {
 		},
 	})
 }
+func TestCheckResponseSnapshot_AuthorizePaymentIntent(t *testing.T) {
+	want := &AuthorizePaymentIntentOutput{
+		PaymentIntent: &types.PaymentIntent{
+			PaymentIntentId:     ptr.String("__PaymentIntentId__"),
+			PaymentManagerArn:   ptr.String("__PaymentManagerArn__"),
+			Version:             ptr.Int32(1),
+			BuyerApprovalStatus: types.BuyerApprovalStatus("BUYER_APPROVAL_REQUIRED"),
+			PaymentConnectorId:  ptr.String("__PaymentConnectorId__"),
+			CheckoutDetails: &types.PaymentIntentCheckoutDetails{
+				LineItems: []types.PaymentLineItem{
+					{
+						Sku:      ptr.String("__Sku__"),
+						Quantity: ptr.Int32(1),
+						Amount: &types.PaymentIntentAmount{
+							Value:    ptr.String("__Value__"),
+							Currency: types.PaymentIntentCurrency("USD"),
+						},
+					},
+					{
+						Sku:      ptr.String("__Sku__"),
+						Quantity: ptr.Int32(1),
+						Amount: &types.PaymentIntentAmount{
+							Value:    ptr.String("__Value__"),
+							Currency: types.PaymentIntentCurrency("USD"),
+						},
+					},
+				},
+				TotalAmount: &types.PaymentIntentAmount{
+					Value:    ptr.String("__Value__"),
+					Currency: types.PaymentIntentCurrency("USD"),
+				},
+				AmountBreakdown: &types.PaymentIntentAmountBreakdown{
+					Shipping: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Tax: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Discount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+				},
+				AmountMode:  types.AmountMode("EXACT"),
+				ReturnUrl:   ptr.String("__ReturnUrl__"),
+				ReferenceId: ptr.String("__ReferenceId__"),
+				Merchant: &types.Merchant{
+					Name:    ptr.String("__Name__"),
+					Website: ptr.String("__Website__"),
+				},
+			},
+			Status:          types.PaymentIntentStatus("CREATED"),
+			CaptureStrategy: types.CaptureStrategy("INSTANT"),
+			AuthorizedAmount: &types.PaymentIntentAmount{
+				Value:    ptr.String("__Value__"),
+				Currency: types.PaymentIntentCurrency("USD"),
+			},
+			CapturedAmount: &types.PaymentIntentAmount{
+				Value:    ptr.String("__Value__"),
+				Currency: types.PaymentIntentCurrency("USD"),
+			},
+			PartnerIntentReference:        ptr.String("__PartnerIntentReference__"),
+			PartnerAuthorizationReference: ptr.String("__PartnerAuthorizationReference__"),
+			Captures: []types.Capture{
+				{
+					CaptureId: ptr.String("__CaptureId__"),
+					CaptureAmount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Status:                  types.CaptureStatus("CAPTURE_PENDING"),
+					PartnerCaptureReference: ptr.String("__PartnerCaptureReference__"),
+					CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				{
+					CaptureId: ptr.String("__CaptureId__"),
+					CaptureAmount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Status:                  types.CaptureStatus("CAPTURE_PENDING"),
+					PartnerCaptureReference: ptr.String("__PartnerCaptureReference__"),
+					CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+		Capture: &types.Capture{
+			CaptureId: ptr.String("__CaptureId__"),
+			CaptureAmount: &types.PaymentIntentAmount{
+				Value:    ptr.String("__Value__"),
+				Currency: types.PaymentIntentCurrency("USD"),
+			},
+			Status:                  types.CaptureStatus("CAPTURE_PENDING"),
+			PartnerCaptureReference: ptr.String("__PartnerCaptureReference__"),
+			CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("AuthorizePaymentIntent.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.AuthorizePaymentIntent(context.Background(), &AuthorizePaymentIntentInput{
+		UserId:                ptr.String("__UserId__"),
+		AgentName:             ptr.String("__AgentName__"),
+		PaymentManagerArn:     ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:       ptr.String("__PaymentIntentId__"),
+		PartnerCallbackResult: ptr.String("__PartnerCallbackResult__"),
+		ClientToken:           ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "AuthorizePaymentIntent.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_BatchCreateMemoryRecords(t *testing.T) {
 	want := &BatchCreateMemoryRecordsOutput{
 		SuccessfulRecords: []types.MemoryRecordOutput{
@@ -190,6 +318,9 @@ func TestCheckResponseSnapshot_BatchCreateMemoryRecords(t *testing.T) {
 			},
 		},
 		ClientToken: ptr.String("__ClientToken__"),
+		RecordExpirySpecification: &types.RecordExpirySpecificationMemberRecordExpiryDurationDays{
+			Value: 1,
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -352,12 +483,262 @@ func TestCheckResponseSnapshot_BatchUpdateMemoryRecords(t *testing.T) {
 				},
 			},
 		},
+		RecordExpirySpecification: &types.RecordExpirySpecificationMemberRecordExpiryDurationDays{
+			Value: 1,
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "BatchUpdateMemoryRecords.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CancelPaymentIntent(t *testing.T) {
+	want := &CancelPaymentIntentOutput{
+		PaymentIntent: &types.PaymentIntent{
+			PaymentIntentId:     ptr.String("__PaymentIntentId__"),
+			PaymentManagerArn:   ptr.String("__PaymentManagerArn__"),
+			Version:             ptr.Int32(1),
+			BuyerApprovalStatus: types.BuyerApprovalStatus("BUYER_APPROVAL_REQUIRED"),
+			PaymentConnectorId:  ptr.String("__PaymentConnectorId__"),
+			CheckoutDetails: &types.PaymentIntentCheckoutDetails{
+				LineItems: []types.PaymentLineItem{
+					{
+						Sku:      ptr.String("__Sku__"),
+						Quantity: ptr.Int32(1),
+						Amount: &types.PaymentIntentAmount{
+							Value:    ptr.String("__Value__"),
+							Currency: types.PaymentIntentCurrency("USD"),
+						},
+					},
+					{
+						Sku:      ptr.String("__Sku__"),
+						Quantity: ptr.Int32(1),
+						Amount: &types.PaymentIntentAmount{
+							Value:    ptr.String("__Value__"),
+							Currency: types.PaymentIntentCurrency("USD"),
+						},
+					},
+				},
+				TotalAmount: &types.PaymentIntentAmount{
+					Value:    ptr.String("__Value__"),
+					Currency: types.PaymentIntentCurrency("USD"),
+				},
+				AmountBreakdown: &types.PaymentIntentAmountBreakdown{
+					Shipping: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Tax: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Discount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+				},
+				AmountMode:  types.AmountMode("EXACT"),
+				ReturnUrl:   ptr.String("__ReturnUrl__"),
+				ReferenceId: ptr.String("__ReferenceId__"),
+				Merchant: &types.Merchant{
+					Name:    ptr.String("__Name__"),
+					Website: ptr.String("__Website__"),
+				},
+			},
+			Status:          types.PaymentIntentStatus("CREATED"),
+			CaptureStrategy: types.CaptureStrategy("INSTANT"),
+			AuthorizedAmount: &types.PaymentIntentAmount{
+				Value:    ptr.String("__Value__"),
+				Currency: types.PaymentIntentCurrency("USD"),
+			},
+			CapturedAmount: &types.PaymentIntentAmount{
+				Value:    ptr.String("__Value__"),
+				Currency: types.PaymentIntentCurrency("USD"),
+			},
+			PartnerIntentReference:        ptr.String("__PartnerIntentReference__"),
+			PartnerAuthorizationReference: ptr.String("__PartnerAuthorizationReference__"),
+			Captures: []types.Capture{
+				{
+					CaptureId: ptr.String("__CaptureId__"),
+					CaptureAmount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Status:                  types.CaptureStatus("CAPTURE_PENDING"),
+					PartnerCaptureReference: ptr.String("__PartnerCaptureReference__"),
+					CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				{
+					CaptureId: ptr.String("__CaptureId__"),
+					CaptureAmount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Status:                  types.CaptureStatus("CAPTURE_PENDING"),
+					PartnerCaptureReference: ptr.String("__PartnerCaptureReference__"),
+					CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CancelPaymentIntent.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CancelPaymentIntent(context.Background(), &CancelPaymentIntentInput{
+		UserId:            ptr.String("__UserId__"),
+		AgentName:         ptr.String("__AgentName__"),
+		PaymentManagerArn: ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:   ptr.String("__PaymentIntentId__"),
+		ClientToken:       ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CancelPaymentIntent.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CapturePaymentIntent(t *testing.T) {
+	want := &CapturePaymentIntentOutput{
+		PaymentIntent: &types.PaymentIntent{
+			PaymentIntentId:     ptr.String("__PaymentIntentId__"),
+			PaymentManagerArn:   ptr.String("__PaymentManagerArn__"),
+			Version:             ptr.Int32(1),
+			BuyerApprovalStatus: types.BuyerApprovalStatus("BUYER_APPROVAL_REQUIRED"),
+			PaymentConnectorId:  ptr.String("__PaymentConnectorId__"),
+			CheckoutDetails: &types.PaymentIntentCheckoutDetails{
+				LineItems: []types.PaymentLineItem{
+					{
+						Sku:      ptr.String("__Sku__"),
+						Quantity: ptr.Int32(1),
+						Amount: &types.PaymentIntentAmount{
+							Value:    ptr.String("__Value__"),
+							Currency: types.PaymentIntentCurrency("USD"),
+						},
+					},
+					{
+						Sku:      ptr.String("__Sku__"),
+						Quantity: ptr.Int32(1),
+						Amount: &types.PaymentIntentAmount{
+							Value:    ptr.String("__Value__"),
+							Currency: types.PaymentIntentCurrency("USD"),
+						},
+					},
+				},
+				TotalAmount: &types.PaymentIntentAmount{
+					Value:    ptr.String("__Value__"),
+					Currency: types.PaymentIntentCurrency("USD"),
+				},
+				AmountBreakdown: &types.PaymentIntentAmountBreakdown{
+					Shipping: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Tax: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Discount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+				},
+				AmountMode:  types.AmountMode("EXACT"),
+				ReturnUrl:   ptr.String("__ReturnUrl__"),
+				ReferenceId: ptr.String("__ReferenceId__"),
+				Merchant: &types.Merchant{
+					Name:    ptr.String("__Name__"),
+					Website: ptr.String("__Website__"),
+				},
+			},
+			Status:          types.PaymentIntentStatus("CREATED"),
+			CaptureStrategy: types.CaptureStrategy("INSTANT"),
+			AuthorizedAmount: &types.PaymentIntentAmount{
+				Value:    ptr.String("__Value__"),
+				Currency: types.PaymentIntentCurrency("USD"),
+			},
+			CapturedAmount: &types.PaymentIntentAmount{
+				Value:    ptr.String("__Value__"),
+				Currency: types.PaymentIntentCurrency("USD"),
+			},
+			PartnerIntentReference:        ptr.String("__PartnerIntentReference__"),
+			PartnerAuthorizationReference: ptr.String("__PartnerAuthorizationReference__"),
+			Captures: []types.Capture{
+				{
+					CaptureId: ptr.String("__CaptureId__"),
+					CaptureAmount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Status:                  types.CaptureStatus("CAPTURE_PENDING"),
+					PartnerCaptureReference: ptr.String("__PartnerCaptureReference__"),
+					CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				{
+					CaptureId: ptr.String("__CaptureId__"),
+					CaptureAmount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Status:                  types.CaptureStatus("CAPTURE_PENDING"),
+					PartnerCaptureReference: ptr.String("__PartnerCaptureReference__"),
+					CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+		Capture: &types.Capture{
+			CaptureId: ptr.String("__CaptureId__"),
+			CaptureAmount: &types.PaymentIntentAmount{
+				Value:    ptr.String("__Value__"),
+				Currency: types.PaymentIntentCurrency("USD"),
+			},
+			Status:                  types.CaptureStatus("CAPTURE_PENDING"),
+			PartnerCaptureReference: ptr.String("__PartnerCaptureReference__"),
+			CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CapturePaymentIntent.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CapturePaymentIntent(context.Background(), &CapturePaymentIntentInput{
+		UserId:            ptr.String("__UserId__"),
+		AgentName:         ptr.String("__AgentName__"),
+		PaymentManagerArn: ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:   ptr.String("__PaymentIntentId__"),
+		CaptureAmount: &types.PaymentIntentAmount{
+			Value:    ptr.String("__Value__"),
+			Currency: types.PaymentIntentCurrency("USD"),
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CapturePaymentIntent.response", err)
 	}
 }
 
@@ -455,6 +836,37 @@ func TestCheckResponseSnapshot_CreateABTest(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "CreateABTest.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateBuyerApprovalUrl(t *testing.T) {
+	want := &CreateBuyerApprovalUrlOutput{
+		PaymentIntentId:      ptr.String("__PaymentIntentId__"),
+		PaymentIntentVersion: ptr.Int32(1),
+		BuyerApprovalUrl:     ptr.String("__BuyerApprovalUrl__"),
+		ExpiresAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateBuyerApprovalUrl.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateBuyerApprovalUrl(context.Background(), &CreateBuyerApprovalUrlInput{
+		UserId:            ptr.String("__UserId__"),
+		AgentName:         ptr.String("__AgentName__"),
+		PaymentManagerArn: ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:   ptr.String("__PaymentIntentId__"),
+		ParentOrigin:      ptr.String("__ParentOrigin__"),
+		ClientToken:       ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateBuyerApprovalUrl.response", err)
 	}
 }
 
@@ -626,6 +1038,168 @@ func TestCheckResponseSnapshot_CreatePaymentInstrument(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_CreatePaymentIntent(t *testing.T) {
+	want := &CreatePaymentIntentOutput{
+		PaymentIntent: &types.PaymentIntent{
+			PaymentIntentId:     ptr.String("__PaymentIntentId__"),
+			PaymentManagerArn:   ptr.String("__PaymentManagerArn__"),
+			Version:             ptr.Int32(1),
+			BuyerApprovalStatus: types.BuyerApprovalStatus("BUYER_APPROVAL_REQUIRED"),
+			PaymentConnectorId:  ptr.String("__PaymentConnectorId__"),
+			CheckoutDetails: &types.PaymentIntentCheckoutDetails{
+				LineItems: []types.PaymentLineItem{
+					{
+						Sku:      ptr.String("__Sku__"),
+						Quantity: ptr.Int32(1),
+						Amount: &types.PaymentIntentAmount{
+							Value:    ptr.String("__Value__"),
+							Currency: types.PaymentIntentCurrency("USD"),
+						},
+					},
+					{
+						Sku:      ptr.String("__Sku__"),
+						Quantity: ptr.Int32(1),
+						Amount: &types.PaymentIntentAmount{
+							Value:    ptr.String("__Value__"),
+							Currency: types.PaymentIntentCurrency("USD"),
+						},
+					},
+				},
+				TotalAmount: &types.PaymentIntentAmount{
+					Value:    ptr.String("__Value__"),
+					Currency: types.PaymentIntentCurrency("USD"),
+				},
+				AmountBreakdown: &types.PaymentIntentAmountBreakdown{
+					Shipping: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Tax: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Discount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+				},
+				AmountMode:  types.AmountMode("EXACT"),
+				ReturnUrl:   ptr.String("__ReturnUrl__"),
+				ReferenceId: ptr.String("__ReferenceId__"),
+				Merchant: &types.Merchant{
+					Name:    ptr.String("__Name__"),
+					Website: ptr.String("__Website__"),
+				},
+			},
+			Status:          types.PaymentIntentStatus("CREATED"),
+			CaptureStrategy: types.CaptureStrategy("INSTANT"),
+			AuthorizedAmount: &types.PaymentIntentAmount{
+				Value:    ptr.String("__Value__"),
+				Currency: types.PaymentIntentCurrency("USD"),
+			},
+			CapturedAmount: &types.PaymentIntentAmount{
+				Value:    ptr.String("__Value__"),
+				Currency: types.PaymentIntentCurrency("USD"),
+			},
+			PartnerIntentReference:        ptr.String("__PartnerIntentReference__"),
+			PartnerAuthorizationReference: ptr.String("__PartnerAuthorizationReference__"),
+			Captures: []types.Capture{
+				{
+					CaptureId: ptr.String("__CaptureId__"),
+					CaptureAmount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Status:                  types.CaptureStatus("CAPTURE_PENDING"),
+					PartnerCaptureReference: ptr.String("__PartnerCaptureReference__"),
+					CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				{
+					CaptureId: ptr.String("__CaptureId__"),
+					CaptureAmount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Status:                  types.CaptureStatus("CAPTURE_PENDING"),
+					PartnerCaptureReference: ptr.String("__PartnerCaptureReference__"),
+					CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreatePaymentIntent.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreatePaymentIntent(context.Background(), &CreatePaymentIntentInput{
+		UserId:             ptr.String("__UserId__"),
+		AgentName:          ptr.String("__AgentName__"),
+		PaymentManagerArn:  ptr.String("__PaymentManagerArn__"),
+		PaymentConnectorId: ptr.String("__PaymentConnectorId__"),
+		CheckoutDetails: &types.PaymentIntentCheckoutDetails{
+			LineItems: []types.PaymentLineItem{
+				{
+					Sku:      ptr.String("__Sku__"),
+					Quantity: ptr.Int32(1),
+					Amount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+				},
+				{
+					Sku:      ptr.String("__Sku__"),
+					Quantity: ptr.Int32(1),
+					Amount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+				},
+			},
+			TotalAmount: &types.PaymentIntentAmount{
+				Value:    ptr.String("__Value__"),
+				Currency: types.PaymentIntentCurrency("USD"),
+			},
+			AmountBreakdown: &types.PaymentIntentAmountBreakdown{
+				Shipping: &types.PaymentIntentAmount{
+					Value:    ptr.String("__Value__"),
+					Currency: types.PaymentIntentCurrency("USD"),
+				},
+				Tax: &types.PaymentIntentAmount{
+					Value:    ptr.String("__Value__"),
+					Currency: types.PaymentIntentCurrency("USD"),
+				},
+				Discount: &types.PaymentIntentAmount{
+					Value:    ptr.String("__Value__"),
+					Currency: types.PaymentIntentCurrency("USD"),
+				},
+			},
+			AmountMode:  types.AmountMode("EXACT"),
+			ReturnUrl:   ptr.String("__ReturnUrl__"),
+			ReferenceId: ptr.String("__ReferenceId__"),
+			Merchant: &types.Merchant{
+				Name:    ptr.String("__Name__"),
+				Website: ptr.String("__Website__"),
+			},
+		},
+		CaptureStrategy: types.CaptureStrategy("INSTANT"),
+		ClientToken:     ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreatePaymentIntent.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CreatePaymentSession(t *testing.T) {
 	want := &CreatePaymentSessionOutput{
 		PaymentSession: &types.PaymentSession{
@@ -752,6 +1326,31 @@ func TestCheckResponseSnapshot_DeleteCapacityProviderSession(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeleteCapacityProviderSession.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteDatasetGeneration(t *testing.T) {
+	want := &DeleteDatasetGenerationOutput{
+		GenerationId: ptr.String("__GenerationId__"),
+		Status:       types.DatasetGenerationStatus("IN_PROGRESS"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteDatasetGeneration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteDatasetGeneration(context.Background(), &DeleteDatasetGenerationInput{
+		DatasetId:    ptr.String("__DatasetId__"),
+		GenerationId: ptr.String("__GenerationId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteDatasetGeneration.response", err)
 	}
 }
 
@@ -885,10 +1484,11 @@ func TestCheckResponseSnapshot_Evaluate(t *testing.T) {
 	want := &EvaluateOutput{
 		EvaluationResults: []types.EvaluationResultContent{
 			{
-				EvaluatorArn:  ptr.String("__EvaluatorArn__"),
-				EvaluatorId:   ptr.String("__EvaluatorId__"),
-				EvaluatorName: ptr.String("__EvaluatorName__"),
-				Explanation:   ptr.String("__Explanation__"),
+				EvaluatorArn:            ptr.String("__EvaluatorArn__"),
+				EvaluatorId:             ptr.String("__EvaluatorId__"),
+				EvaluatorName:           ptr.String("__EvaluatorName__"),
+				EvaluationDimensionName: ptr.String("__EvaluationDimensionName__"),
+				Explanation:             ptr.String("__Explanation__"),
 				Context: &types.ContextMemberSpanContext{
 					Value: types.SpanContext{
 						SessionId: ptr.String("__SessionId__"),
@@ -911,10 +1511,11 @@ func TestCheckResponseSnapshot_Evaluate(t *testing.T) {
 				},
 			},
 			{
-				EvaluatorArn:  ptr.String("__EvaluatorArn__"),
-				EvaluatorId:   ptr.String("__EvaluatorId__"),
-				EvaluatorName: ptr.String("__EvaluatorName__"),
-				Explanation:   ptr.String("__Explanation__"),
+				EvaluatorArn:            ptr.String("__EvaluatorArn__"),
+				EvaluatorId:             ptr.String("__EvaluatorId__"),
+				EvaluatorName:           ptr.String("__EvaluatorName__"),
+				EvaluationDimensionName: ptr.String("__EvaluationDimensionName__"),
+				Explanation:             ptr.String("__Explanation__"),
 				Context: &types.ContextMemberSpanContext{
 					Value: types.SpanContext{
 						SessionId: ptr.String("__SessionId__"),
@@ -1204,6 +1805,181 @@ func TestCheckResponseSnapshot_GetAgentCard(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetAgentInsight(t *testing.T) {
+	want := &GetAgentInsightOutput{
+		Type:                 types.InsightType("FAILURE"),
+		Name:                 ptr.String("__Name__"),
+		Description:          ptr.String("__Description__"),
+		CreatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		AffectedSessionCount: ptr.Int32(1),
+		SampleSessions: []types.SampleSession{
+			{
+				SessionId:  ptr.String("__SessionId__"),
+				LastSeenAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Findings: []types.SessionFinding{
+					{
+						TargetId:    ptr.String("__TargetId__"),
+						TargetType:  types.FindingTargetType("SPAN_ID"),
+						Description: ptr.String("__Description__"),
+						Category:    ptr.String("__Category__"),
+						Confidence:  ptr.Float64(1.0),
+					},
+					{
+						TargetId:    ptr.String("__TargetId__"),
+						TargetType:  types.FindingTargetType("SPAN_ID"),
+						Description: ptr.String("__Description__"),
+						Category:    ptr.String("__Category__"),
+						Confidence:  ptr.Float64(1.0),
+					},
+				},
+			},
+			{
+				SessionId:  ptr.String("__SessionId__"),
+				LastSeenAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Findings: []types.SessionFinding{
+					{
+						TargetId:    ptr.String("__TargetId__"),
+						TargetType:  types.FindingTargetType("SPAN_ID"),
+						Description: ptr.String("__Description__"),
+						Category:    ptr.String("__Category__"),
+						Confidence:  ptr.Float64(1.0),
+					},
+					{
+						TargetId:    ptr.String("__TargetId__"),
+						TargetType:  types.FindingTargetType("SPAN_ID"),
+						Description: ptr.String("__Description__"),
+						Category:    ptr.String("__Category__"),
+						Confidence:  ptr.Float64(1.0),
+					},
+				},
+			},
+		},
+		RootCauses: []types.InsightRootCause{
+			{
+				Name:                 ptr.String("__Name__"),
+				Explanation:          ptr.String("__Explanation__"),
+				AffectedSessionCount: ptr.Int32(1),
+				SuggestedFix:         ptr.String("__SuggestedFix__"),
+				SampleSessions: []types.SampleSession{
+					{
+						SessionId:  ptr.String("__SessionId__"),
+						LastSeenAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						Findings: []types.SessionFinding{
+							{
+								TargetId:    ptr.String("__TargetId__"),
+								TargetType:  types.FindingTargetType("SPAN_ID"),
+								Description: ptr.String("__Description__"),
+								Category:    ptr.String("__Category__"),
+								Confidence:  ptr.Float64(1.0),
+							},
+							{
+								TargetId:    ptr.String("__TargetId__"),
+								TargetType:  types.FindingTargetType("SPAN_ID"),
+								Description: ptr.String("__Description__"),
+								Category:    ptr.String("__Category__"),
+								Confidence:  ptr.Float64(1.0),
+							},
+						},
+					},
+					{
+						SessionId:  ptr.String("__SessionId__"),
+						LastSeenAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						Findings: []types.SessionFinding{
+							{
+								TargetId:    ptr.String("__TargetId__"),
+								TargetType:  types.FindingTargetType("SPAN_ID"),
+								Description: ptr.String("__Description__"),
+								Category:    ptr.String("__Category__"),
+								Confidence:  ptr.Float64(1.0),
+							},
+							{
+								TargetId:    ptr.String("__TargetId__"),
+								TargetType:  types.FindingTargetType("SPAN_ID"),
+								Description: ptr.String("__Description__"),
+								Category:    ptr.String("__Category__"),
+								Confidence:  ptr.Float64(1.0),
+							},
+						},
+					},
+				},
+			},
+			{
+				Name:                 ptr.String("__Name__"),
+				Explanation:          ptr.String("__Explanation__"),
+				AffectedSessionCount: ptr.Int32(1),
+				SuggestedFix:         ptr.String("__SuggestedFix__"),
+				SampleSessions: []types.SampleSession{
+					{
+						SessionId:  ptr.String("__SessionId__"),
+						LastSeenAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						Findings: []types.SessionFinding{
+							{
+								TargetId:    ptr.String("__TargetId__"),
+								TargetType:  types.FindingTargetType("SPAN_ID"),
+								Description: ptr.String("__Description__"),
+								Category:    ptr.String("__Category__"),
+								Confidence:  ptr.Float64(1.0),
+							},
+							{
+								TargetId:    ptr.String("__TargetId__"),
+								TargetType:  types.FindingTargetType("SPAN_ID"),
+								Description: ptr.String("__Description__"),
+								Category:    ptr.String("__Category__"),
+								Confidence:  ptr.Float64(1.0),
+							},
+						},
+					},
+					{
+						SessionId:  ptr.String("__SessionId__"),
+						LastSeenAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						Findings: []types.SessionFinding{
+							{
+								TargetId:    ptr.String("__TargetId__"),
+								TargetType:  types.FindingTargetType("SPAN_ID"),
+								Description: ptr.String("__Description__"),
+								Category:    ptr.String("__Category__"),
+								Confidence:  ptr.Float64(1.0),
+							},
+							{
+								TargetId:    ptr.String("__TargetId__"),
+								TargetType:  types.FindingTargetType("SPAN_ID"),
+								Description: ptr.String("__Description__"),
+								Category:    ptr.String("__Category__"),
+								Confidence:  ptr.Float64(1.0),
+							},
+						},
+					},
+				},
+			},
+		},
+		AgentInsightId:         ptr.String("__AgentInsightId__"),
+		ApplicationName:        ptr.String("__ApplicationName__"),
+		BatchEvaluationId:      ptr.String("__BatchEvaluationId__"),
+		CustomerMetadataStatus: types.AgentInsightCustomerMetadataStatus("AVAILABLE"),
+		UpdatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ArchiveStatus:          types.AgentInsightArchiveStatus("ACTIVE"),
+		LastSeenAt:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetAgentInsight.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetAgentInsight(context.Background(), &GetAgentInsightInput{
+		ApplicationName: ptr.String("__ApplicationName__"),
+		AgentInsightId:  ptr.String("__AgentInsightId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetAgentInsight.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetBatchEvaluation(t *testing.T) {
 	want := &GetBatchEvaluationOutput{
 		BatchEvaluationId:   ptr.String("__BatchEvaluationId__"),
@@ -1285,7 +2061,8 @@ func TestCheckResponseSnapshot_GetBatchEvaluation(t *testing.T) {
 			NumberOfSessionsIgnored:    ptr.Int32(1),
 			EvaluatorSummaries: []types.EvaluatorSummary{
 				{
-					EvaluatorId: ptr.String("__EvaluatorId__"),
+					EvaluatorId:             ptr.String("__EvaluatorId__"),
+					EvaluationDimensionName: ptr.String("__EvaluationDimensionName__"),
 					Statistics: &types.EvaluatorStatistics{
 						AverageScore: ptr.Float64(1.0),
 					},
@@ -1293,12 +2070,309 @@ func TestCheckResponseSnapshot_GetBatchEvaluation(t *testing.T) {
 					TotalFailed:    ptr.Int32(1),
 				},
 				{
-					EvaluatorId: ptr.String("__EvaluatorId__"),
+					EvaluatorId:             ptr.String("__EvaluatorId__"),
+					EvaluationDimensionName: ptr.String("__EvaluationDimensionName__"),
 					Statistics: &types.EvaluatorStatistics{
 						AverageScore: ptr.Float64(1.0),
 					},
 					TotalEvaluated: ptr.Int32(1),
 					TotalFailed:    ptr.Int32(1),
+				},
+			},
+		},
+		InsightResults: []types.InsightResult{
+			{
+				Type:                 types.InsightType("FAILURE"),
+				Name:                 ptr.String("__Name__"),
+				Description:          ptr.String("__Description__"),
+				CreatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				AffectedSessionCount: ptr.Int32(1),
+				SampleSessions: []types.SampleSession{
+					{
+						SessionId:  ptr.String("__SessionId__"),
+						LastSeenAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						Findings: []types.SessionFinding{
+							{
+								TargetId:    ptr.String("__TargetId__"),
+								TargetType:  types.FindingTargetType("SPAN_ID"),
+								Description: ptr.String("__Description__"),
+								Category:    ptr.String("__Category__"),
+								Confidence:  ptr.Float64(1.0),
+							},
+							{
+								TargetId:    ptr.String("__TargetId__"),
+								TargetType:  types.FindingTargetType("SPAN_ID"),
+								Description: ptr.String("__Description__"),
+								Category:    ptr.String("__Category__"),
+								Confidence:  ptr.Float64(1.0),
+							},
+						},
+					},
+					{
+						SessionId:  ptr.String("__SessionId__"),
+						LastSeenAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						Findings: []types.SessionFinding{
+							{
+								TargetId:    ptr.String("__TargetId__"),
+								TargetType:  types.FindingTargetType("SPAN_ID"),
+								Description: ptr.String("__Description__"),
+								Category:    ptr.String("__Category__"),
+								Confidence:  ptr.Float64(1.0),
+							},
+							{
+								TargetId:    ptr.String("__TargetId__"),
+								TargetType:  types.FindingTargetType("SPAN_ID"),
+								Description: ptr.String("__Description__"),
+								Category:    ptr.String("__Category__"),
+								Confidence:  ptr.Float64(1.0),
+							},
+						},
+					},
+				},
+				RootCauses: []types.InsightRootCause{
+					{
+						Name:                 ptr.String("__Name__"),
+						Explanation:          ptr.String("__Explanation__"),
+						AffectedSessionCount: ptr.Int32(1),
+						SuggestedFix:         ptr.String("__SuggestedFix__"),
+						SampleSessions: []types.SampleSession{
+							{
+								SessionId:  ptr.String("__SessionId__"),
+								LastSeenAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+								Findings: []types.SessionFinding{
+									{
+										TargetId:    ptr.String("__TargetId__"),
+										TargetType:  types.FindingTargetType("SPAN_ID"),
+										Description: ptr.String("__Description__"),
+										Category:    ptr.String("__Category__"),
+										Confidence:  ptr.Float64(1.0),
+									},
+									{
+										TargetId:    ptr.String("__TargetId__"),
+										TargetType:  types.FindingTargetType("SPAN_ID"),
+										Description: ptr.String("__Description__"),
+										Category:    ptr.String("__Category__"),
+										Confidence:  ptr.Float64(1.0),
+									},
+								},
+							},
+							{
+								SessionId:  ptr.String("__SessionId__"),
+								LastSeenAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+								Findings: []types.SessionFinding{
+									{
+										TargetId:    ptr.String("__TargetId__"),
+										TargetType:  types.FindingTargetType("SPAN_ID"),
+										Description: ptr.String("__Description__"),
+										Category:    ptr.String("__Category__"),
+										Confidence:  ptr.Float64(1.0),
+									},
+									{
+										TargetId:    ptr.String("__TargetId__"),
+										TargetType:  types.FindingTargetType("SPAN_ID"),
+										Description: ptr.String("__Description__"),
+										Category:    ptr.String("__Category__"),
+										Confidence:  ptr.Float64(1.0),
+									},
+								},
+							},
+						},
+					},
+					{
+						Name:                 ptr.String("__Name__"),
+						Explanation:          ptr.String("__Explanation__"),
+						AffectedSessionCount: ptr.Int32(1),
+						SuggestedFix:         ptr.String("__SuggestedFix__"),
+						SampleSessions: []types.SampleSession{
+							{
+								SessionId:  ptr.String("__SessionId__"),
+								LastSeenAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+								Findings: []types.SessionFinding{
+									{
+										TargetId:    ptr.String("__TargetId__"),
+										TargetType:  types.FindingTargetType("SPAN_ID"),
+										Description: ptr.String("__Description__"),
+										Category:    ptr.String("__Category__"),
+										Confidence:  ptr.Float64(1.0),
+									},
+									{
+										TargetId:    ptr.String("__TargetId__"),
+										TargetType:  types.FindingTargetType("SPAN_ID"),
+										Description: ptr.String("__Description__"),
+										Category:    ptr.String("__Category__"),
+										Confidence:  ptr.Float64(1.0),
+									},
+								},
+							},
+							{
+								SessionId:  ptr.String("__SessionId__"),
+								LastSeenAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+								Findings: []types.SessionFinding{
+									{
+										TargetId:    ptr.String("__TargetId__"),
+										TargetType:  types.FindingTargetType("SPAN_ID"),
+										Description: ptr.String("__Description__"),
+										Category:    ptr.String("__Category__"),
+										Confidence:  ptr.Float64(1.0),
+									},
+									{
+										TargetId:    ptr.String("__TargetId__"),
+										TargetType:  types.FindingTargetType("SPAN_ID"),
+										Description: ptr.String("__Description__"),
+										Category:    ptr.String("__Category__"),
+										Confidence:  ptr.Float64(1.0),
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+			{
+				Type:                 types.InsightType("FAILURE"),
+				Name:                 ptr.String("__Name__"),
+				Description:          ptr.String("__Description__"),
+				CreatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				AffectedSessionCount: ptr.Int32(1),
+				SampleSessions: []types.SampleSession{
+					{
+						SessionId:  ptr.String("__SessionId__"),
+						LastSeenAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						Findings: []types.SessionFinding{
+							{
+								TargetId:    ptr.String("__TargetId__"),
+								TargetType:  types.FindingTargetType("SPAN_ID"),
+								Description: ptr.String("__Description__"),
+								Category:    ptr.String("__Category__"),
+								Confidence:  ptr.Float64(1.0),
+							},
+							{
+								TargetId:    ptr.String("__TargetId__"),
+								TargetType:  types.FindingTargetType("SPAN_ID"),
+								Description: ptr.String("__Description__"),
+								Category:    ptr.String("__Category__"),
+								Confidence:  ptr.Float64(1.0),
+							},
+						},
+					},
+					{
+						SessionId:  ptr.String("__SessionId__"),
+						LastSeenAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						Findings: []types.SessionFinding{
+							{
+								TargetId:    ptr.String("__TargetId__"),
+								TargetType:  types.FindingTargetType("SPAN_ID"),
+								Description: ptr.String("__Description__"),
+								Category:    ptr.String("__Category__"),
+								Confidence:  ptr.Float64(1.0),
+							},
+							{
+								TargetId:    ptr.String("__TargetId__"),
+								TargetType:  types.FindingTargetType("SPAN_ID"),
+								Description: ptr.String("__Description__"),
+								Category:    ptr.String("__Category__"),
+								Confidence:  ptr.Float64(1.0),
+							},
+						},
+					},
+				},
+				RootCauses: []types.InsightRootCause{
+					{
+						Name:                 ptr.String("__Name__"),
+						Explanation:          ptr.String("__Explanation__"),
+						AffectedSessionCount: ptr.Int32(1),
+						SuggestedFix:         ptr.String("__SuggestedFix__"),
+						SampleSessions: []types.SampleSession{
+							{
+								SessionId:  ptr.String("__SessionId__"),
+								LastSeenAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+								Findings: []types.SessionFinding{
+									{
+										TargetId:    ptr.String("__TargetId__"),
+										TargetType:  types.FindingTargetType("SPAN_ID"),
+										Description: ptr.String("__Description__"),
+										Category:    ptr.String("__Category__"),
+										Confidence:  ptr.Float64(1.0),
+									},
+									{
+										TargetId:    ptr.String("__TargetId__"),
+										TargetType:  types.FindingTargetType("SPAN_ID"),
+										Description: ptr.String("__Description__"),
+										Category:    ptr.String("__Category__"),
+										Confidence:  ptr.Float64(1.0),
+									},
+								},
+							},
+							{
+								SessionId:  ptr.String("__SessionId__"),
+								LastSeenAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+								Findings: []types.SessionFinding{
+									{
+										TargetId:    ptr.String("__TargetId__"),
+										TargetType:  types.FindingTargetType("SPAN_ID"),
+										Description: ptr.String("__Description__"),
+										Category:    ptr.String("__Category__"),
+										Confidence:  ptr.Float64(1.0),
+									},
+									{
+										TargetId:    ptr.String("__TargetId__"),
+										TargetType:  types.FindingTargetType("SPAN_ID"),
+										Description: ptr.String("__Description__"),
+										Category:    ptr.String("__Category__"),
+										Confidence:  ptr.Float64(1.0),
+									},
+								},
+							},
+						},
+					},
+					{
+						Name:                 ptr.String("__Name__"),
+						Explanation:          ptr.String("__Explanation__"),
+						AffectedSessionCount: ptr.Int32(1),
+						SuggestedFix:         ptr.String("__SuggestedFix__"),
+						SampleSessions: []types.SampleSession{
+							{
+								SessionId:  ptr.String("__SessionId__"),
+								LastSeenAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+								Findings: []types.SessionFinding{
+									{
+										TargetId:    ptr.String("__TargetId__"),
+										TargetType:  types.FindingTargetType("SPAN_ID"),
+										Description: ptr.String("__Description__"),
+										Category:    ptr.String("__Category__"),
+										Confidence:  ptr.Float64(1.0),
+									},
+									{
+										TargetId:    ptr.String("__TargetId__"),
+										TargetType:  types.FindingTargetType("SPAN_ID"),
+										Description: ptr.String("__Description__"),
+										Category:    ptr.String("__Category__"),
+										Confidence:  ptr.Float64(1.0),
+									},
+								},
+							},
+							{
+								SessionId:  ptr.String("__SessionId__"),
+								LastSeenAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+								Findings: []types.SessionFinding{
+									{
+										TargetId:    ptr.String("__TargetId__"),
+										TargetType:  types.FindingTargetType("SPAN_ID"),
+										Description: ptr.String("__Description__"),
+										Category:    ptr.String("__Category__"),
+										Confidence:  ptr.Float64(1.0),
+									},
+									{
+										TargetId:    ptr.String("__TargetId__"),
+										TargetType:  types.FindingTargetType("SPAN_ID"),
+										Description: ptr.String("__Description__"),
+										Category:    ptr.String("__Category__"),
+										Confidence:  ptr.Float64(1.0),
+									},
+								},
+							},
+						},
+					},
 				},
 			},
 		},
@@ -2161,6 +3235,19 @@ func TestCheckResponseSnapshot_GetBatchEvaluation(t *testing.T) {
 		Description: ptr.String("__Description__"),
 		UpdatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		KmsKeyArn:   ptr.String("__KmsKeyArn__"),
+		DatasetExecutionDetails: &types.DatasetExecutionDetails{
+			Dataset: &types.DatasetDetails{
+				DatasetId:      ptr.String("__DatasetId__"),
+				DatasetVersion: ptr.String("__DatasetVersion__"),
+			},
+			AgentInvocation: &types.AgentInvocationDetailsMemberAgentCoreRuntime{
+				Value: types.AgentCoreRuntimeInvocationDetails{
+					AgentRuntimeEndpointArn: ptr.String("__AgentRuntimeEndpointArn__"),
+					AgentRuntimeVersion:     ptr.String("__AgentRuntimeVersion__"),
+					RequestTemplate:         ptr.String("__RequestTemplate__"),
+				},
+			},
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetBatchEvaluation.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -2403,6 +3490,186 @@ func TestCheckResponseSnapshot_GetCodeInterpreterSession(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetDatasetGeneration(t *testing.T) {
+	want := &GetDatasetGenerationOutput{
+		GenerationId:  ptr.String("__GenerationId__"),
+		Name:          ptr.String("__Name__"),
+		Description:   ptr.String("__Description__"),
+		DatasetId:     ptr.String("__DatasetId__"),
+		ScenarioType:  types.ScenarioType("FIXED"),
+		Status:        types.DatasetGenerationStatus("IN_PROGRESS"),
+		FailureReason: ptr.String("__FailureReason__"),
+		CreatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CompletedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Source: &types.GenerationSourceRecordMemberTraceGeneration{
+			Value: types.TraceGenerationRecord{
+				SourceConfig: &types.TraceSourceConfigMemberCloudWatchLogs{
+					Value: types.CloudWatchLogsSourceConfig{
+						LogGroupNames: []string{
+							"__Member__",
+							"__Member__",
+						},
+						LogGroupNamePrefixes: []string{
+							"__Member__",
+							"__Member__",
+						},
+						ServiceNames: []string{
+							"__Member__",
+							"__Member__",
+						},
+						StartTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						EndTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					},
+				},
+				Selection: &types.GenerationSelectionRecordMemberFilters{
+					Value: types.GenerationFilters{
+						AttributeFilters: []types.GenerationAttributeFilter{
+							{
+								Key:      ptr.String("__Key__"),
+								Operator: types.GenerationFilterOperator("Equals"),
+								Value: &types.GenerationFilterValueMemberStringValue{
+									Value: "__GenerationFilterValueMemberStringValue__",
+								},
+							},
+							{
+								Key:      ptr.String("__Key__"),
+								Operator: types.GenerationFilterOperator("Equals"),
+								Value: &types.GenerationFilterValueMemberStringValue{
+									Value: "__GenerationFilterValueMemberStringValue__",
+								},
+							},
+						},
+						TurnCount: &types.TurnCountRange{
+							Min: ptr.Int32(1),
+							Max: ptr.Int32(1),
+						},
+						EvaluatorFilters: []types.EvaluatorFilter{
+							{
+								EvaluatorId:             ptr.String("__EvaluatorId__"),
+								EvaluationDimensionName: ptr.String("__EvaluationDimensionName__"),
+								Operator:                types.GenerationFilterOperator("Equals"),
+								Value: &types.GenerationFilterValueMemberStringValue{
+									Value: "__GenerationFilterValueMemberStringValue__",
+								},
+								Aggregation: types.ResultAggregation("Min"),
+							},
+							{
+								EvaluatorId:             ptr.String("__EvaluatorId__"),
+								EvaluationDimensionName: ptr.String("__EvaluationDimensionName__"),
+								Operator:                types.GenerationFilterOperator("Equals"),
+								Value: &types.GenerationFilterValueMemberStringValue{
+									Value: "__GenerationFilterValueMemberStringValue__",
+								},
+								Aggregation: types.ResultAggregation("Min"),
+							},
+						},
+					},
+				},
+				Sampling: &types.GenerationSamplingConfig{
+					MaxScenarios: ptr.Int32(1),
+				},
+				GroundTruth: &types.GroundTruthConfig{
+					Fields: []types.GroundTruthField{
+						types.GroundTruthField("expected_response"),
+						types.GroundTruthField("expected_response"),
+					},
+					QualityFilters: []types.EvaluatorFilter{
+						{
+							EvaluatorId:             ptr.String("__EvaluatorId__"),
+							EvaluationDimensionName: ptr.String("__EvaluationDimensionName__"),
+							Operator:                types.GenerationFilterOperator("Equals"),
+							Value: &types.GenerationFilterValueMemberStringValue{
+								Value: "__GenerationFilterValueMemberStringValue__",
+							},
+							Aggregation: types.ResultAggregation("Min"),
+						},
+						{
+							EvaluatorId:             ptr.String("__EvaluatorId__"),
+							EvaluationDimensionName: ptr.String("__EvaluationDimensionName__"),
+							Operator:                types.GenerationFilterOperator("Equals"),
+							Value: &types.GenerationFilterValueMemberStringValue{
+								Value: "__GenerationFilterValueMemberStringValue__",
+							},
+							Aggregation: types.ResultAggregation("Min"),
+						},
+					},
+				},
+				RedactionConfiguration: &types.RedactionConfiguration{
+					Identifiers: []types.RedactionIdentifier{
+						types.RedactionIdentifier("ADDRESS"),
+						types.RedactionIdentifier("ADDRESS"),
+					},
+					CustomDataIdentifiers: []types.CustomDataIdentifier{
+						{
+							Name:  ptr.String("__Name__"),
+							Regex: ptr.String("__Regex__"),
+						},
+						{
+							Name:  ptr.String("__Name__"),
+							Regex: ptr.String("__Regex__"),
+						},
+					},
+				},
+			},
+		},
+		GenerationResults: &types.GenerationResults{
+			SessionsMatched:         ptr.Int32(1),
+			SessionsSelected:        ptr.Int32(1),
+			SessionsUnscored:        ptr.Int32(1),
+			SessionsFailed:          ptr.Int32(1),
+			ScenariosGenerated:      ptr.Int32(1),
+			ScenariosDeduplicated:   ptr.Int32(1),
+			ExamplesWritten:         ptr.Int32(1),
+			ExamplesWithGroundTruth: ptr.Int32(1),
+		},
+		RedactionSummary: &types.RedactionSummary{
+			ScenariosScanned: ptr.Int32(1),
+			FindingCounts: map[string]int32{
+				"key0": 1,
+			},
+		},
+		ErrorDetails: []types.GenerationErrorDetail{
+			{
+				ErrorCode:    ptr.String("__ErrorCode__"),
+				ErrorMessage: ptr.String("__ErrorMessage__"),
+				Count:        ptr.Int32(1),
+				SessionIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				ErrorCode:    ptr.String("__ErrorCode__"),
+				ErrorMessage: ptr.String("__ErrorMessage__"),
+				Count:        ptr.Int32(1),
+				SessionIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetDatasetGeneration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetDatasetGeneration(context.Background(), &GetDatasetGenerationInput{
+		DatasetId:    ptr.String("__DatasetId__"),
+		GenerationId: ptr.String("__GenerationId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetDatasetGeneration.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetEvent(t *testing.T) {
 	want := &GetEventOutput{
 		Event: &types.Event{
@@ -2475,11 +3742,13 @@ func TestCheckResponseSnapshot_GetMemoryRecord(t *testing.T) {
 				"__Member__",
 			},
 			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Timestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			Metadata: map[string]types.MemoryRecordMetadataValue{
 				"key0": &types.MemoryRecordMetadataValueMemberStringValue{
 					Value: "__MemoryRecordMetadataValueMemberStringValue__",
 				},
 			},
+			ExpiresAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetMemoryRecord.response")
@@ -2591,6 +3860,121 @@ func TestCheckResponseSnapshot_GetPaymentInstrumentBalance(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetPaymentInstrumentBalance.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetPaymentIntent(t *testing.T) {
+	want := &GetPaymentIntentOutput{
+		PaymentIntent: &types.PaymentIntent{
+			PaymentIntentId:     ptr.String("__PaymentIntentId__"),
+			PaymentManagerArn:   ptr.String("__PaymentManagerArn__"),
+			Version:             ptr.Int32(1),
+			BuyerApprovalStatus: types.BuyerApprovalStatus("BUYER_APPROVAL_REQUIRED"),
+			PaymentConnectorId:  ptr.String("__PaymentConnectorId__"),
+			CheckoutDetails: &types.PaymentIntentCheckoutDetails{
+				LineItems: []types.PaymentLineItem{
+					{
+						Sku:      ptr.String("__Sku__"),
+						Quantity: ptr.Int32(1),
+						Amount: &types.PaymentIntentAmount{
+							Value:    ptr.String("__Value__"),
+							Currency: types.PaymentIntentCurrency("USD"),
+						},
+					},
+					{
+						Sku:      ptr.String("__Sku__"),
+						Quantity: ptr.Int32(1),
+						Amount: &types.PaymentIntentAmount{
+							Value:    ptr.String("__Value__"),
+							Currency: types.PaymentIntentCurrency("USD"),
+						},
+					},
+				},
+				TotalAmount: &types.PaymentIntentAmount{
+					Value:    ptr.String("__Value__"),
+					Currency: types.PaymentIntentCurrency("USD"),
+				},
+				AmountBreakdown: &types.PaymentIntentAmountBreakdown{
+					Shipping: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Tax: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Discount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+				},
+				AmountMode:  types.AmountMode("EXACT"),
+				ReturnUrl:   ptr.String("__ReturnUrl__"),
+				ReferenceId: ptr.String("__ReferenceId__"),
+				Merchant: &types.Merchant{
+					Name:    ptr.String("__Name__"),
+					Website: ptr.String("__Website__"),
+				},
+			},
+			Status:          types.PaymentIntentStatus("CREATED"),
+			CaptureStrategy: types.CaptureStrategy("INSTANT"),
+			AuthorizedAmount: &types.PaymentIntentAmount{
+				Value:    ptr.String("__Value__"),
+				Currency: types.PaymentIntentCurrency("USD"),
+			},
+			CapturedAmount: &types.PaymentIntentAmount{
+				Value:    ptr.String("__Value__"),
+				Currency: types.PaymentIntentCurrency("USD"),
+			},
+			PartnerIntentReference:        ptr.String("__PartnerIntentReference__"),
+			PartnerAuthorizationReference: ptr.String("__PartnerAuthorizationReference__"),
+			Captures: []types.Capture{
+				{
+					CaptureId: ptr.String("__CaptureId__"),
+					CaptureAmount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Status:                  types.CaptureStatus("CAPTURE_PENDING"),
+					PartnerCaptureReference: ptr.String("__PartnerCaptureReference__"),
+					CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				{
+					CaptureId: ptr.String("__CaptureId__"),
+					CaptureAmount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Status:                  types.CaptureStatus("CAPTURE_PENDING"),
+					PartnerCaptureReference: ptr.String("__PartnerCaptureReference__"),
+					CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetPaymentIntent.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetPaymentIntent(context.Background(), &GetPaymentIntentInput{
+		UserId:            ptr.String("__UserId__"),
+		AgentName:         ptr.String("__AgentName__"),
+		PaymentManagerArn: ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:   ptr.String("__PaymentIntentId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetPaymentIntent.response", err)
 	}
 }
 
@@ -2945,9 +4329,41 @@ func TestCheckResponseSnapshot_IngestData(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_InitiatePaymentIntent(t *testing.T) {
+	want := &InitiatePaymentIntentOutput{
+		PaymentManagerArn:      ptr.String("__PaymentManagerArn__"),
+		PaymentConnectorId:     ptr.String("__PaymentConnectorId__"),
+		PaymentIntentId:        ptr.String("__PaymentIntentId__"),
+		PartnerIntentReference: ptr.String("__PartnerIntentReference__"),
+		PartnerIntentData:      document.NewLazyDocument("__Document__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("InitiatePaymentIntent.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.InitiatePaymentIntent(context.Background(), &InitiatePaymentIntentInput{
+		UserId:            ptr.String("__UserId__"),
+		AgentName:         ptr.String("__AgentName__"),
+		PaymentManagerArn: ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:   ptr.String("__PaymentIntentId__"),
+		ClientToken:       ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "InitiatePaymentIntent.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_InvokeAgentRuntime(t *testing.T) {
 	want := &InvokeAgentRuntimeOutput{
 		RuntimeSessionId:   ptr.String("__RuntimeSessionId__"),
+		SessionEndpointUrl: ptr.String("__SessionEndpointUrl__"),
 		McpSessionId:       ptr.String("__McpSessionId__"),
 		McpProtocolVersion: ptr.String("__McpProtocolVersion__"),
 		TraceId:            ptr.String("__TraceId__"),
@@ -3042,6 +4458,63 @@ func TestCheckResponseSnapshot_InvokeHarness(t *testing.T) {
 	t.Skip("event stream operation")
 }
 
+func TestCheckResponseSnapshot_InvokeWebSearch(t *testing.T) {
+	want := &InvokeWebSearchOutput{
+		Results: []types.WebSearchResult{
+			{
+				Title:       ptr.String("__Title__"),
+				Url:         ptr.String("__Url__"),
+				Text:        ptr.String("__Text__"),
+				PublishedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				Title:       ptr.String("__Title__"),
+				Url:         ptr.String("__Url__"),
+				Text:        ptr.String("__Text__"),
+				PublishedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("InvokeWebSearch.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.InvokeWebSearch(context.Background(), &InvokeWebSearchInput{
+		WebSearchId: ptr.String("__WebSearchId__"),
+		SearchQuery: ptr.String("__SearchQuery__"),
+		MaxResults:  ptr.Int32(1),
+		Filters: &types.WebSearchFilters{
+			DomainFilter: &types.DomainFilter{
+				Include: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Exclude: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			PublishedDateFilter: &types.PublishedDateFilter{
+				PublishedAfter:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				PublishedBefore: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		UserLocation: &types.WebSearchUserLocation{
+			Country: ptr.String("__Country__"),
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "InvokeWebSearch.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListABTests(t *testing.T) {
 	want := &ListABTestsOutput{
 		AbTests: []types.ABTestSummary{
@@ -3123,6 +4596,63 @@ func TestCheckResponseSnapshot_ListActors(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListAgentInsights(t *testing.T) {
+	want := &ListAgentInsightsOutput{
+		AgentInsights: []types.AgentInsightSummary{
+			{
+				Type:                   types.InsightType("FAILURE"),
+				Name:                   ptr.String("__Name__"),
+				Description:            ptr.String("__Description__"),
+				CreatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				AffectedSessionCount:   ptr.Int32(1),
+				AgentInsightId:         ptr.String("__AgentInsightId__"),
+				ApplicationName:        ptr.String("__ApplicationName__"),
+				BatchEvaluationId:      ptr.String("__BatchEvaluationId__"),
+				CustomerMetadataStatus: types.AgentInsightCustomerMetadataStatus("AVAILABLE"),
+				UpdatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ArchiveStatus:          types.AgentInsightArchiveStatus("ACTIVE"),
+				LastSeenAt:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				Type:                   types.InsightType("FAILURE"),
+				Name:                   ptr.String("__Name__"),
+				Description:            ptr.String("__Description__"),
+				CreatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				AffectedSessionCount:   ptr.Int32(1),
+				AgentInsightId:         ptr.String("__AgentInsightId__"),
+				ApplicationName:        ptr.String("__ApplicationName__"),
+				BatchEvaluationId:      ptr.String("__BatchEvaluationId__"),
+				CustomerMetadataStatus: types.AgentInsightCustomerMetadataStatus("AVAILABLE"),
+				UpdatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ArchiveStatus:          types.AgentInsightArchiveStatus("ACTIVE"),
+				LastSeenAt:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListAgentInsights.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListAgentInsights(context.Background(), &ListAgentInsightsInput{
+		ApplicationName:   ptr.String("__ApplicationName__"),
+		BatchEvaluationId: ptr.String("__BatchEvaluationId__"),
+		ArchiveStatus:     types.AgentInsightArchiveStatus("ACTIVE"),
+		MaxResults:        ptr.Int32(1),
+		NextToken:         ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListAgentInsights.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListBatchEvaluations(t *testing.T) {
 	want := &ListBatchEvaluationsOutput{
 		BatchEvaluations: []types.BatchEvaluationSummary{
@@ -3157,7 +4687,8 @@ func TestCheckResponseSnapshot_ListBatchEvaluations(t *testing.T) {
 					NumberOfSessionsIgnored:    ptr.Int32(1),
 					EvaluatorSummaries: []types.EvaluatorSummary{
 						{
-							EvaluatorId: ptr.String("__EvaluatorId__"),
+							EvaluatorId:             ptr.String("__EvaluatorId__"),
+							EvaluationDimensionName: ptr.String("__EvaluationDimensionName__"),
 							Statistics: &types.EvaluatorStatistics{
 								AverageScore: ptr.Float64(1.0),
 							},
@@ -3165,7 +4696,8 @@ func TestCheckResponseSnapshot_ListBatchEvaluations(t *testing.T) {
 							TotalFailed:    ptr.Int32(1),
 						},
 						{
-							EvaluatorId: ptr.String("__EvaluatorId__"),
+							EvaluatorId:             ptr.String("__EvaluatorId__"),
+							EvaluationDimensionName: ptr.String("__EvaluationDimensionName__"),
 							Statistics: &types.EvaluatorStatistics{
 								AverageScore: ptr.Float64(1.0),
 							},
@@ -3212,7 +4744,8 @@ func TestCheckResponseSnapshot_ListBatchEvaluations(t *testing.T) {
 					NumberOfSessionsIgnored:    ptr.Int32(1),
 					EvaluatorSummaries: []types.EvaluatorSummary{
 						{
-							EvaluatorId: ptr.String("__EvaluatorId__"),
+							EvaluatorId:             ptr.String("__EvaluatorId__"),
+							EvaluationDimensionName: ptr.String("__EvaluationDimensionName__"),
 							Statistics: &types.EvaluatorStatistics{
 								AverageScore: ptr.Float64(1.0),
 							},
@@ -3220,7 +4753,8 @@ func TestCheckResponseSnapshot_ListBatchEvaluations(t *testing.T) {
 							TotalFailed:    ptr.Int32(1),
 						},
 						{
-							EvaluatorId: ptr.String("__EvaluatorId__"),
+							EvaluatorId:             ptr.String("__EvaluatorId__"),
+							EvaluationDimensionName: ptr.String("__EvaluationDimensionName__"),
 							Statistics: &types.EvaluatorStatistics{
 								AverageScore: ptr.Float64(1.0),
 							},
@@ -3344,6 +4878,53 @@ func TestCheckResponseSnapshot_ListCodeInterpreterSessions(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListCodeInterpreterSessions.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListDatasetGenerations(t *testing.T) {
+	want := &ListDatasetGenerationsOutput{
+		DatasetGenerations: []types.DatasetGenerationSummary{
+			{
+				GenerationId: ptr.String("__GenerationId__"),
+				DatasetId:    ptr.String("__DatasetId__"),
+				Name:         ptr.String("__Name__"),
+				Description:  ptr.String("__Description__"),
+				ScenarioType: types.ScenarioType("FIXED"),
+				Status:       types.DatasetGenerationStatus("IN_PROGRESS"),
+				CreatedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CompletedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				GenerationId: ptr.String("__GenerationId__"),
+				DatasetId:    ptr.String("__DatasetId__"),
+				Name:         ptr.String("__Name__"),
+				Description:  ptr.String("__Description__"),
+				ScenarioType: types.ScenarioType("FIXED"),
+				Status:       types.DatasetGenerationStatus("IN_PROGRESS"),
+				CreatedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CompletedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListDatasetGenerations.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListDatasetGenerations(context.Background(), &ListDatasetGenerationsInput{
+		DatasetId:  ptr.String("__DatasetId__"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListDatasetGenerations.response", err)
 	}
 }
 
@@ -3563,6 +5144,7 @@ func TestCheckResponseSnapshot_ListMemoryRecords(t *testing.T) {
 				},
 				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				Score:     ptr.Float64(1.0),
+				Timestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				Metadata: map[string]types.MemoryRecordMetadataValue{
 					"key0": &types.MemoryRecordMetadataValueMemberStringValue{
 						Value: "__MemoryRecordMetadataValueMemberStringValue__",
@@ -3581,6 +5163,7 @@ func TestCheckResponseSnapshot_ListMemoryRecords(t *testing.T) {
 				},
 				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				Score:     ptr.Float64(1.0),
+				Timestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				Metadata: map[string]types.MemoryRecordMetadataValue{
 					"key0": &types.MemoryRecordMetadataValueMemberStringValue{
 						Value: "__MemoryRecordMetadataValueMemberStringValue__",
@@ -3885,6 +5468,7 @@ func TestCheckResponseSnapshot_RetrieveMemoryRecords(t *testing.T) {
 				},
 				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				Score:     ptr.Float64(1.0),
+				Timestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				Metadata: map[string]types.MemoryRecordMetadataValue{
 					"key0": &types.MemoryRecordMetadataValueMemberStringValue{
 						Value: "__MemoryRecordMetadataValueMemberStringValue__",
@@ -3903,6 +5487,7 @@ func TestCheckResponseSnapshot_RetrieveMemoryRecords(t *testing.T) {
 				},
 				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				Score:     ptr.Float64(1.0),
+				Timestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				Metadata: map[string]types.MemoryRecordMetadataValue{
 					"key0": &types.MemoryRecordMetadataValueMemberStringValue{
 						Value: "__MemoryRecordMetadataValueMemberStringValue__",
@@ -4318,6 +5903,18 @@ func TestCheckResponseSnapshot_StartBatchEvaluation(t *testing.T) {
 				ResultDestination: types.ResultDestination("DEDICATED_LOG_GROUP"),
 			},
 		},
+		DatasetExecutionConfig: &types.DatasetExecutionConfig{
+			Dataset: &types.DatasetSource{
+				DatasetId:      ptr.String("__DatasetId__"),
+				DatasetVersion: ptr.String("__DatasetVersion__"),
+			},
+			AgentInvocation: &types.AgentInvocationConfigMemberAgentCoreRuntime{
+				Value: types.AgentCoreRuntimeInvocation{
+					AgentRuntimeEndpointArn: ptr.String("__AgentRuntimeEndpointArn__"),
+					RequestTemplate:         ptr.String("__RequestTemplate__"),
+				},
+			},
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -4546,6 +6143,148 @@ func TestCheckResponseSnapshot_StartCodeInterpreterSession(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "StartCodeInterpreterSession.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_StartDatasetGeneration(t *testing.T) {
+	want := &StartDatasetGenerationOutput{
+		GenerationId: ptr.String("__GenerationId__"),
+		Name:         ptr.String("__Name__"),
+		DatasetId:    ptr.String("__DatasetId__"),
+		Status:       types.DatasetGenerationStatus("IN_PROGRESS"),
+		CreatedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("StartDatasetGeneration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.StartDatasetGeneration(context.Background(), &StartDatasetGenerationInput{
+		DatasetId:    ptr.String("__DatasetId__"),
+		Name:         ptr.String("__Name__"),
+		Description:  ptr.String("__Description__"),
+		ScenarioType: types.ScenarioType("FIXED"),
+		Source: &types.GenerationSourceMemberTraceGeneration{
+			Value: types.TraceGenerationSource{
+				SourceConfig: &types.TraceSourceConfigMemberCloudWatchLogs{
+					Value: types.CloudWatchLogsSourceConfig{
+						LogGroupNames: []string{
+							"__Member__",
+							"__Member__",
+						},
+						LogGroupNamePrefixes: []string{
+							"__Member__",
+							"__Member__",
+						},
+						ServiceNames: []string{
+							"__Member__",
+							"__Member__",
+						},
+						StartTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						EndTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					},
+				},
+				Selection: &types.GenerationSelectionMemberFilters{
+					Value: types.GenerationFilters{
+						AttributeFilters: []types.GenerationAttributeFilter{
+							{
+								Key:      ptr.String("__Key__"),
+								Operator: types.GenerationFilterOperator("Equals"),
+								Value: &types.GenerationFilterValueMemberStringValue{
+									Value: "__GenerationFilterValueMemberStringValue__",
+								},
+							},
+							{
+								Key:      ptr.String("__Key__"),
+								Operator: types.GenerationFilterOperator("Equals"),
+								Value: &types.GenerationFilterValueMemberStringValue{
+									Value: "__GenerationFilterValueMemberStringValue__",
+								},
+							},
+						},
+						TurnCount: &types.TurnCountRange{
+							Min: ptr.Int32(1),
+							Max: ptr.Int32(1),
+						},
+						EvaluatorFilters: []types.EvaluatorFilter{
+							{
+								EvaluatorId:             ptr.String("__EvaluatorId__"),
+								EvaluationDimensionName: ptr.String("__EvaluationDimensionName__"),
+								Operator:                types.GenerationFilterOperator("Equals"),
+								Value: &types.GenerationFilterValueMemberStringValue{
+									Value: "__GenerationFilterValueMemberStringValue__",
+								},
+								Aggregation: types.ResultAggregation("Min"),
+							},
+							{
+								EvaluatorId:             ptr.String("__EvaluatorId__"),
+								EvaluationDimensionName: ptr.String("__EvaluationDimensionName__"),
+								Operator:                types.GenerationFilterOperator("Equals"),
+								Value: &types.GenerationFilterValueMemberStringValue{
+									Value: "__GenerationFilterValueMemberStringValue__",
+								},
+								Aggregation: types.ResultAggregation("Min"),
+							},
+						},
+					},
+				},
+				Sampling: &types.GenerationSamplingConfig{
+					MaxScenarios: ptr.Int32(1),
+				},
+				GroundTruth: &types.GroundTruthConfig{
+					Fields: []types.GroundTruthField{
+						types.GroundTruthField("expected_response"),
+						types.GroundTruthField("expected_response"),
+					},
+					QualityFilters: []types.EvaluatorFilter{
+						{
+							EvaluatorId:             ptr.String("__EvaluatorId__"),
+							EvaluationDimensionName: ptr.String("__EvaluationDimensionName__"),
+							Operator:                types.GenerationFilterOperator("Equals"),
+							Value: &types.GenerationFilterValueMemberStringValue{
+								Value: "__GenerationFilterValueMemberStringValue__",
+							},
+							Aggregation: types.ResultAggregation("Min"),
+						},
+						{
+							EvaluatorId:             ptr.String("__EvaluatorId__"),
+							EvaluationDimensionName: ptr.String("__EvaluationDimensionName__"),
+							Operator:                types.GenerationFilterOperator("Equals"),
+							Value: &types.GenerationFilterValueMemberStringValue{
+								Value: "__GenerationFilterValueMemberStringValue__",
+							},
+							Aggregation: types.ResultAggregation("Min"),
+						},
+					},
+				},
+				RedactionConfiguration: &types.RedactionConfiguration{
+					Identifiers: []types.RedactionIdentifier{
+						types.RedactionIdentifier("ADDRESS"),
+						types.RedactionIdentifier("ADDRESS"),
+					},
+					CustomDataIdentifiers: []types.CustomDataIdentifier{
+						{
+							Name:  ptr.String("__Name__"),
+							Regex: ptr.String("__Regex__"),
+						},
+						{
+							Name:  ptr.String("__Name__"),
+							Regex: ptr.String("__Regex__"),
+						},
+					},
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "StartDatasetGeneration.response", err)
 	}
 }
 
@@ -4839,6 +6578,33 @@ func TestCheckResponseSnapshot_UpdateABTest(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_UpdateAgentInsight(t *testing.T) {
+	want := &UpdateAgentInsightOutput{
+		AgentInsightId: ptr.String("__AgentInsightId__"),
+		ArchiveStatus:  types.AgentInsightArchiveStatus("ACTIVE"),
+		UpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateAgentInsight.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateAgentInsight(context.Background(), &UpdateAgentInsightInput{
+		ApplicationName: ptr.String("__ApplicationName__"),
+		AgentInsightId:  ptr.String("__AgentInsightId__"),
+		ArchiveStatus:   types.AgentInsightArchiveStatus("ACTIVE"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateAgentInsight.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_UpdateBrowserStream(t *testing.T) {
 	want := &UpdateBrowserStreamOutput{
 		BrowserIdentifier: ptr.String("__BrowserIdentifier__"),
@@ -4892,45 +6658,13 @@ func TestCheckResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.BatchCreateMemoryRecords(context.Background(), &BatchCreateMemoryRecordsInput{
-		MemoryId: ptr.String("__MemoryId__"),
-		Records: []types.MemoryRecordCreateInput{
-			{
-				RequestIdentifier: ptr.String("__RequestIdentifier__"),
-				Namespaces: []string{
-					"__Member__",
-					"__Member__",
-				},
-				Content: &types.MemoryContentMemberText{
-					Value: "__MemoryContentMemberText__",
-				},
-				Timestamp:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				MemoryStrategyId: ptr.String("__MemoryStrategyId__"),
-				Metadata: map[string]types.MemoryRecordMetadataValue{
-					"key0": &types.MemoryRecordMetadataValueMemberStringValue{
-						Value: "__MemoryRecordMetadataValueMemberStringValue__",
-					},
-				},
-			},
-			{
-				RequestIdentifier: ptr.String("__RequestIdentifier__"),
-				Namespaces: []string{
-					"__Member__",
-					"__Member__",
-				},
-				Content: &types.MemoryContentMemberText{
-					Value: "__MemoryContentMemberText__",
-				},
-				Timestamp:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				MemoryStrategyId: ptr.String("__MemoryStrategyId__"),
-				Metadata: map[string]types.MemoryRecordMetadataValue{
-					"key0": &types.MemoryRecordMetadataValueMemberStringValue{
-						Value: "__MemoryRecordMetadataValueMemberStringValue__",
-					},
-				},
-			},
-		},
-		ClientToken: ptr.String("__ClientToken__"),
+	_, opErr := svc.AuthorizePaymentIntent(context.Background(), &AuthorizePaymentIntentInput{
+		UserId:                ptr.String("__UserId__"),
+		AgentName:             ptr.String("__AgentName__"),
+		PaymentManagerArn:     ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:       ptr.String("__PaymentIntentId__"),
+		PartnerCallbackResult: ptr.String("__PartnerCallbackResult__"),
+		ClientToken:           ptr.String("__ClientToken__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -4956,53 +6690,13 @@ func TestCheckResponseSnapshot_Error_ConflictException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateABTest(context.Background(), &CreateABTestInput{
-		Name:        ptr.String("__Name__"),
-		Description: ptr.String("__Description__"),
-		GatewayArn:  ptr.String("__GatewayArn__"),
-		Variants: []types.Variant{
-			{
-				Name:   ptr.String("__Name__"),
-				Weight: ptr.Int32(1),
-				VariantConfiguration: &types.VariantConfiguration{
-					ConfigurationBundle: &types.ConfigurationBundleRef{
-						BundleArn:     ptr.String("__BundleArn__"),
-						BundleVersion: ptr.String("__BundleVersion__"),
-					},
-					Target: &types.TargetRef{
-						Name: ptr.String("__Name__"),
-					},
-				},
-			},
-			{
-				Name:   ptr.String("__Name__"),
-				Weight: ptr.Int32(1),
-				VariantConfiguration: &types.VariantConfiguration{
-					ConfigurationBundle: &types.ConfigurationBundleRef{
-						BundleArn:     ptr.String("__BundleArn__"),
-						BundleVersion: ptr.String("__BundleVersion__"),
-					},
-					Target: &types.TargetRef{
-						Name: ptr.String("__Name__"),
-					},
-				},
-			},
-		},
-		GatewayFilter: &types.GatewayFilter{
-			TargetPaths: []string{
-				"__Member__",
-				"__Member__",
-			},
-		},
-		EvaluationConfig: &types.ABTestEvaluationConfigMemberOnlineEvaluationConfigArn{
-			Value: "__ABTestEvaluationConfigMemberOnlineEvaluationConfigArn__",
-		},
-		RoleArn:        ptr.String("__RoleArn__"),
-		EnableOnCreate: ptr.Bool(true),
-		ClientToken:    ptr.String("__ClientToken__"),
-		Tags: map[string]string{
-			"key0": "__Value__",
-		},
+	_, opErr := svc.AuthorizePaymentIntent(context.Background(), &AuthorizePaymentIntentInput{
+		UserId:                ptr.String("__UserId__"),
+		AgentName:             ptr.String("__AgentName__"),
+		PaymentManagerArn:     ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:       ptr.String("__PaymentIntentId__"),
+		PartnerCallbackResult: ptr.String("__PartnerCallbackResult__"),
+		ClientToken:           ptr.String("__ClientToken__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -5121,11 +6815,13 @@ func TestCheckResponseSnapshot_Error_InternalServerException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CompleteResourceTokenAuth(context.Background(), &CompleteResourceTokenAuthInput{
-		UserIdentifier: &types.UserIdentifierMemberUserToken{
-			Value: "__UserIdentifierMemberUserToken__",
-		},
-		SessionUri: ptr.String("__SessionUri__"),
+	_, opErr := svc.AuthorizePaymentIntent(context.Background(), &AuthorizePaymentIntentInput{
+		UserId:                ptr.String("__UserId__"),
+		AgentName:             ptr.String("__AgentName__"),
+		PaymentManagerArn:     ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:       ptr.String("__PaymentIntentId__"),
+		PartnerCallbackResult: ptr.String("__PartnerCallbackResult__"),
+		ClientToken:           ptr.String("__ClientToken__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -5215,45 +6911,13 @@ func TestCheckResponseSnapshot_Error_ResourceNotFoundException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.BatchCreateMemoryRecords(context.Background(), &BatchCreateMemoryRecordsInput{
-		MemoryId: ptr.String("__MemoryId__"),
-		Records: []types.MemoryRecordCreateInput{
-			{
-				RequestIdentifier: ptr.String("__RequestIdentifier__"),
-				Namespaces: []string{
-					"__Member__",
-					"__Member__",
-				},
-				Content: &types.MemoryContentMemberText{
-					Value: "__MemoryContentMemberText__",
-				},
-				Timestamp:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				MemoryStrategyId: ptr.String("__MemoryStrategyId__"),
-				Metadata: map[string]types.MemoryRecordMetadataValue{
-					"key0": &types.MemoryRecordMetadataValueMemberStringValue{
-						Value: "__MemoryRecordMetadataValueMemberStringValue__",
-					},
-				},
-			},
-			{
-				RequestIdentifier: ptr.String("__RequestIdentifier__"),
-				Namespaces: []string{
-					"__Member__",
-					"__Member__",
-				},
-				Content: &types.MemoryContentMemberText{
-					Value: "__MemoryContentMemberText__",
-				},
-				Timestamp:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				MemoryStrategyId: ptr.String("__MemoryStrategyId__"),
-				Metadata: map[string]types.MemoryRecordMetadataValue{
-					"key0": &types.MemoryRecordMetadataValueMemberStringValue{
-						Value: "__MemoryRecordMetadataValueMemberStringValue__",
-					},
-				},
-			},
-		},
-		ClientToken: ptr.String("__ClientToken__"),
+	_, opErr := svc.AuthorizePaymentIntent(context.Background(), &AuthorizePaymentIntentInput{
+		UserId:                ptr.String("__UserId__"),
+		AgentName:             ptr.String("__AgentName__"),
+		PaymentManagerArn:     ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:       ptr.String("__PaymentIntentId__"),
+		PartnerCallbackResult: ptr.String("__PartnerCallbackResult__"),
+		ClientToken:           ptr.String("__ClientToken__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -5411,6 +7075,9 @@ func TestCheckResponseSnapshot_Error_ServiceException(t *testing.T) {
 			},
 		},
 		ClientToken: ptr.String("__ClientToken__"),
+		RecordExpirySpecification: &types.RecordExpirySpecificationMemberRecordExpiryDurationDays{
+			Value: 1,
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -5475,6 +7142,9 @@ func TestCheckResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T)
 			},
 		},
 		ClientToken: ptr.String("__ClientToken__"),
+		RecordExpirySpecification: &types.RecordExpirySpecificationMemberRecordExpiryDurationDays{
+			Value: 1,
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -5485,6 +7155,55 @@ func TestCheckResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T)
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("error response snapshot mismatch for %s: %v", "ServiceQuotaExceededException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_ServiceUnavailableException(t *testing.T) {
+	want := &types.ServiceUnavailableException{
+		Message:           ptr.String("__Message__"),
+		RetryAfterSeconds: ptr.Int32(1),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ServiceUnavailableException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.InvokeWebSearch(context.Background(), &InvokeWebSearchInput{
+		WebSearchId: ptr.String("__WebSearchId__"),
+		SearchQuery: ptr.String("__SearchQuery__"),
+		MaxResults:  ptr.Int32(1),
+		Filters: &types.WebSearchFilters{
+			DomainFilter: &types.DomainFilter{
+				Include: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Exclude: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			PublishedDateFilter: &types.PublishedDateFilter{
+				PublishedAfter:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				PublishedBefore: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		UserLocation: &types.WebSearchUserLocation{
+			Country: ptr.String("__Country__"),
+		},
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.ServiceUnavailableException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.ServiceUnavailableException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "ServiceUnavailableException.error", err)
 	}
 }
 
@@ -5592,6 +7311,9 @@ func TestCheckResponseSnapshot_Error_ThrottledException(t *testing.T) {
 			},
 		},
 		ClientToken: ptr.String("__ClientToken__"),
+		RecordExpirySpecification: &types.RecordExpirySpecificationMemberRecordExpiryDurationDays{
+			Value: 1,
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -5617,11 +7339,13 @@ func TestCheckResponseSnapshot_Error_ThrottlingException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CompleteResourceTokenAuth(context.Background(), &CompleteResourceTokenAuthInput{
-		UserIdentifier: &types.UserIdentifierMemberUserToken{
-			Value: "__UserIdentifierMemberUserToken__",
-		},
-		SessionUri: ptr.String("__SessionUri__"),
+	_, opErr := svc.AuthorizePaymentIntent(context.Background(), &AuthorizePaymentIntentInput{
+		UserId:                ptr.String("__UserId__"),
+		AgentName:             ptr.String("__AgentName__"),
+		PaymentManagerArn:     ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:       ptr.String("__PaymentIntentId__"),
+		PartnerCallbackResult: ptr.String("__PartnerCallbackResult__"),
+		ClientToken:           ptr.String("__ClientToken__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -5688,45 +7412,13 @@ func TestCheckResponseSnapshot_Error_ValidationException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.BatchCreateMemoryRecords(context.Background(), &BatchCreateMemoryRecordsInput{
-		MemoryId: ptr.String("__MemoryId__"),
-		Records: []types.MemoryRecordCreateInput{
-			{
-				RequestIdentifier: ptr.String("__RequestIdentifier__"),
-				Namespaces: []string{
-					"__Member__",
-					"__Member__",
-				},
-				Content: &types.MemoryContentMemberText{
-					Value: "__MemoryContentMemberText__",
-				},
-				Timestamp:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				MemoryStrategyId: ptr.String("__MemoryStrategyId__"),
-				Metadata: map[string]types.MemoryRecordMetadataValue{
-					"key0": &types.MemoryRecordMetadataValueMemberStringValue{
-						Value: "__MemoryRecordMetadataValueMemberStringValue__",
-					},
-				},
-			},
-			{
-				RequestIdentifier: ptr.String("__RequestIdentifier__"),
-				Namespaces: []string{
-					"__Member__",
-					"__Member__",
-				},
-				Content: &types.MemoryContentMemberText{
-					Value: "__MemoryContentMemberText__",
-				},
-				Timestamp:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				MemoryStrategyId: ptr.String("__MemoryStrategyId__"),
-				Metadata: map[string]types.MemoryRecordMetadataValue{
-					"key0": &types.MemoryRecordMetadataValueMemberStringValue{
-						Value: "__MemoryRecordMetadataValueMemberStringValue__",
-					},
-				},
-			},
-		},
-		ClientToken: ptr.String("__ClientToken__"),
+	_, opErr := svc.AuthorizePaymentIntent(context.Background(), &AuthorizePaymentIntentInput{
+		UserId:                ptr.String("__UserId__"),
+		AgentName:             ptr.String("__AgentName__"),
+		PaymentManagerArn:     ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:       ptr.String("__PaymentIntentId__"),
+		PartnerCallbackResult: ptr.String("__PartnerCallbackResult__"),
+		ClientToken:           ptr.String("__ClientToken__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")

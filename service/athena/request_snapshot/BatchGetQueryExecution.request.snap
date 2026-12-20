@@ -1,6 +1,5 @@
-POST /
+POST /batch-get-query-executions
 
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.BatchGetQueryExecution
+Content-Type: application/json
 
 {"QueryExecutionIds":["__Member__","__Member__"]}

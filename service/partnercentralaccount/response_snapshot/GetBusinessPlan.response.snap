@@ -1,0 +1,5 @@
+200
+Content-Type: application/x-amz-json-1.0
+X-Amz-Target: PartnerCentralAccount.GetBusinessPlan
+
+{"AnalysisDocument":"__AnalysisDocument__","Arn":"__Arn__","Catalog":"__Catalog__","CreatedAt":"2000-01-01T00:00:00Z","EndedAt":"2000-01-01T00:00:00Z","Id":"__Id__","Location":"GLOBAL","Name":"__Name__","Status":"DRAFT","UpdatedAt":"2000-01-01T00:00:00Z"}

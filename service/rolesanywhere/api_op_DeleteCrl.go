@@ -4,7 +4,9 @@ package rolesanywhere
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/rolesanywhere/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rolesanywhere/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -28,12 +30,43 @@ func (c *Client) DeleteCrl(ctx context.Context, params *DeleteCrlInput, optFns .
 
 type DeleteCrlInput struct {
 
-	// The unique identifier of the certificate revocation list (CRL).
+	// The certificate revocation list (CRL) to act on. You can specify one of the
+	// following:
+	//
+	//   - The CRL ID.
+	//
+	//   - The CRL ARN.
+	//
+	//   - The alias ARN of the CRL.
+	//
+	// An ARN must be for a CRL in your account and Region.
 	//
 	// This member is required.
 	CrlId *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *DeleteCrlInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScalarCrlRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteCrlInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CrlId != nil {
+		s.WriteString(schemas.ScalarCrlRequest_crlId, *v.CrlId)
+	}
+}
+func (v *DeleteCrlInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ScalarCrlRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ScalarCrlRequest_crlId:
+			v.CrlId = new(string)
+			return d.ReadString(schemas.ScalarCrlRequest_crlId, v.CrlId)
+		}
+		return nil
+	})
 }
 
 type DeleteCrlOutput struct {
@@ -50,13 +83,34 @@ type DeleteCrlOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteCrlOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CrlDetailResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteCrlOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Crl != nil {
+		s.WriteStruct(schemas.CrlDetailResponse_crl)
+		v.Crl.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DeleteCrlOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CrlDetailResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CrlDetailResponse_crl:
+			v.Crl = &types.CrlDetail{}
+			return v.Crl.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDeleteCrlMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpDeleteCrl{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteCrl, schemas.ScalarCrlRequest, schemas.CrlDetailResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpDeleteCrl{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteCrl, schemas.ScalarCrlRequest, schemas.CrlDetailResponse), output: &DeleteCrlOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

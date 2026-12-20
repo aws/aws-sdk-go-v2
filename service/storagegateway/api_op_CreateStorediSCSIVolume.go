@@ -100,9 +100,9 @@ type CreateStorediSCSIVolumeInput struct {
 	// Valid Values: true | false
 	KMSEncrypted *bool
 
-	// The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used
-	// for Amazon S3 server-side encryption. Storage Gateway does not support
-	// asymmetric CMKs. This value can only be set when KMSEncrypted is true . Optional.
+	// The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3
+	// server-side encryption. Storage Gateway does not support asymmetric KMS keys.
+	// This value can only be set when KMSEncrypted is true . Optional.
 	KMSKey *string
 
 	// The snapshot ID (e.g., "snap-1122aabb") of the snapshot to restore as the new
@@ -151,7 +151,9 @@ func (v *CreateStorediSCSIVolumeInput) SerializeMembers(s smithy.ShapeSerializer
 	if v.SnapshotId != nil {
 		s.WriteString(schemas.CreateStorediSCSIVolumeInput_SnapshotId, *v.SnapshotId)
 	}
-	serializeTags(s, schemas.CreateStorediSCSIVolumeInput_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTags(s, schemas.CreateStorediSCSIVolumeInput_Tags, v.Tags)
+	}
 	if v.TargetName != nil {
 		s.WriteString(schemas.CreateStorediSCSIVolumeInput_TargetName, *v.TargetName)
 	}

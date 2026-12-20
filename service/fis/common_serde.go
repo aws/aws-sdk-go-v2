@@ -8,9 +8,6 @@ import (
 )
 
 func serializeActionSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ActionSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -21,9 +18,6 @@ func serializeActionSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema,
 }
 
 func serializeCreateExperimentTemplateStopConditionInputList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.CreateExperimentTemplateStopConditionInput) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -34,9 +28,6 @@ func serializeCreateExperimentTemplateStopConditionInputList(s smithy.ShapeSeria
 }
 
 func serializeExperimentActionStartAfterList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -45,9 +36,6 @@ func serializeExperimentActionStartAfterList(s smithy.ShapeSerializer, schema *s
 }
 
 func serializeExperimentReportConfigurationCloudWatchDashboardList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ExperimentReportConfigurationCloudWatchDashboard) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -58,9 +46,6 @@ func serializeExperimentReportConfigurationCloudWatchDashboardList(s smithy.Shap
 }
 
 func serializeExperimentReportS3ReportList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ExperimentReportS3Report) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -71,9 +56,6 @@ func serializeExperimentReportS3ReportList(s smithy.ShapeSerializer, schema *smi
 }
 
 func serializeExperimentStopConditionList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ExperimentStopCondition) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -84,9 +66,6 @@ func serializeExperimentStopConditionList(s smithy.ShapeSerializer, schema *smit
 }
 
 func serializeExperimentSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ExperimentSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -97,9 +76,6 @@ func serializeExperimentSummaryList(s smithy.ShapeSerializer, schema *smithy.Sch
 }
 
 func serializeExperimentTargetAccountConfigurationList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ExperimentTargetAccountConfigurationSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -110,9 +86,6 @@ func serializeExperimentTargetAccountConfigurationList(s smithy.ShapeSerializer,
 }
 
 func serializeExperimentTargetFilterList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ExperimentTargetFilter) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -123,9 +96,6 @@ func serializeExperimentTargetFilterList(s smithy.ShapeSerializer, schema *smith
 }
 
 func serializeExperimentTargetFilterValues(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -134,9 +104,6 @@ func serializeExperimentTargetFilterValues(s smithy.ShapeSerializer, schema *smi
 }
 
 func serializeExperimentTemplateActionStartAfterList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -145,9 +112,6 @@ func serializeExperimentTemplateActionStartAfterList(s smithy.ShapeSerializer, s
 }
 
 func serializeExperimentTemplateReportConfigurationCloudWatchDashboardList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ExperimentTemplateReportConfigurationCloudWatchDashboard) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -158,9 +122,6 @@ func serializeExperimentTemplateReportConfigurationCloudWatchDashboardList(s smi
 }
 
 func serializeExperimentTemplateStopConditionList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ExperimentTemplateStopCondition) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -171,9 +132,6 @@ func serializeExperimentTemplateStopConditionList(s smithy.ShapeSerializer, sche
 }
 
 func serializeExperimentTemplateSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ExperimentTemplateSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -184,9 +142,6 @@ func serializeExperimentTemplateSummaryList(s smithy.ShapeSerializer, schema *sm
 }
 
 func serializeExperimentTemplateTargetFilterInputList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ExperimentTemplateTargetInputFilter) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -197,9 +152,6 @@ func serializeExperimentTemplateTargetFilterInputList(s smithy.ShapeSerializer, 
 }
 
 func serializeExperimentTemplateTargetFilterList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ExperimentTemplateTargetFilter) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -210,9 +162,6 @@ func serializeExperimentTemplateTargetFilterList(s smithy.ShapeSerializer, schem
 }
 
 func serializeExperimentTemplateTargetFilterValues(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -221,9 +170,6 @@ func serializeExperimentTemplateTargetFilterValues(s smithy.ShapeSerializer, sch
 }
 
 func serializeReportConfigurationCloudWatchDashboardInputList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ReportConfigurationCloudWatchDashboardInput) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -234,9 +180,6 @@ func serializeReportConfigurationCloudWatchDashboardInputList(s smithy.ShapeSeri
 }
 
 func serializeResolvedTargetList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ResolvedTarget) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -247,9 +190,6 @@ func serializeResolvedTargetList(s smithy.ShapeSerializer, schema *smithy.Schema
 }
 
 func serializeResourceArnList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -258,9 +198,6 @@ func serializeResourceArnList(s smithy.ShapeSerializer, schema *smithy.Schema, v
 }
 
 func serializeTagKeyList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -269,9 +206,6 @@ func serializeTagKeyList(s smithy.ShapeSerializer, schema *smithy.Schema, v []st
 }
 
 func serializeTargetAccountConfigurationList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.TargetAccountConfigurationSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -282,9 +216,6 @@ func serializeTargetAccountConfigurationList(s smithy.ShapeSerializer, schema *s
 }
 
 func serializeTargetResourceTypeSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.TargetResourceTypeSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -295,9 +226,6 @@ func serializeTargetResourceTypeSummaryList(s smithy.ShapeSerializer, schema *sm
 }
 
 func serializeUpdateExperimentTemplateStopConditionInputList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.UpdateExperimentTemplateStopConditionInput) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -311,6 +239,14 @@ func deserializeActionSummaryList(d smithy.ShapeDeserializer, s *smithy.Schema, 
 	*v = make([]types.ActionSummary, 0)
 	var vv types.ActionSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ActionSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.ActionSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -325,6 +261,14 @@ func deserializeCreateExperimentTemplateStopConditionInputList(d smithy.ShapeDes
 	*v = make([]types.CreateExperimentTemplateStopConditionInput, 0)
 	var vv types.CreateExperimentTemplateStopConditionInput
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.CreateExperimentTemplateStopConditionInput
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.CreateExperimentTemplateStopConditionInput{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -339,6 +283,13 @@ func deserializeExperimentActionStartAfterList(d smithy.ShapeDeserializer, s *sm
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -353,6 +304,14 @@ func deserializeExperimentReportConfigurationCloudWatchDashboardList(d smithy.Sh
 	*v = make([]types.ExperimentReportConfigurationCloudWatchDashboard, 0)
 	var vv types.ExperimentReportConfigurationCloudWatchDashboard
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ExperimentReportConfigurationCloudWatchDashboard
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.ExperimentReportConfigurationCloudWatchDashboard{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -367,6 +326,14 @@ func deserializeExperimentReportS3ReportList(d smithy.ShapeDeserializer, s *smit
 	*v = make([]types.ExperimentReportS3Report, 0)
 	var vv types.ExperimentReportS3Report
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ExperimentReportS3Report
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.ExperimentReportS3Report{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -381,6 +348,14 @@ func deserializeExperimentStopConditionList(d smithy.ShapeDeserializer, s *smith
 	*v = make([]types.ExperimentStopCondition, 0)
 	var vv types.ExperimentStopCondition
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ExperimentStopCondition
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.ExperimentStopCondition{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -395,6 +370,14 @@ func deserializeExperimentSummaryList(d smithy.ShapeDeserializer, s *smithy.Sche
 	*v = make([]types.ExperimentSummary, 0)
 	var vv types.ExperimentSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ExperimentSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.ExperimentSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -409,6 +392,14 @@ func deserializeExperimentTargetAccountConfigurationList(d smithy.ShapeDeseriali
 	*v = make([]types.ExperimentTargetAccountConfigurationSummary, 0)
 	var vv types.ExperimentTargetAccountConfigurationSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ExperimentTargetAccountConfigurationSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.ExperimentTargetAccountConfigurationSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -423,6 +414,14 @@ func deserializeExperimentTargetFilterList(d smithy.ShapeDeserializer, s *smithy
 	*v = make([]types.ExperimentTargetFilter, 0)
 	var vv types.ExperimentTargetFilter
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ExperimentTargetFilter
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.ExperimentTargetFilter{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -437,6 +436,13 @@ func deserializeExperimentTargetFilterValues(d smithy.ShapeDeserializer, s *smit
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -451,6 +457,13 @@ func deserializeExperimentTemplateActionStartAfterList(d smithy.ShapeDeserialize
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -465,6 +478,14 @@ func deserializeExperimentTemplateReportConfigurationCloudWatchDashboardList(d s
 	*v = make([]types.ExperimentTemplateReportConfigurationCloudWatchDashboard, 0)
 	var vv types.ExperimentTemplateReportConfigurationCloudWatchDashboard
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ExperimentTemplateReportConfigurationCloudWatchDashboard
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.ExperimentTemplateReportConfigurationCloudWatchDashboard{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -479,6 +500,14 @@ func deserializeExperimentTemplateStopConditionList(d smithy.ShapeDeserializer, 
 	*v = make([]types.ExperimentTemplateStopCondition, 0)
 	var vv types.ExperimentTemplateStopCondition
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ExperimentTemplateStopCondition
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.ExperimentTemplateStopCondition{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -493,6 +522,14 @@ func deserializeExperimentTemplateSummaryList(d smithy.ShapeDeserializer, s *smi
 	*v = make([]types.ExperimentTemplateSummary, 0)
 	var vv types.ExperimentTemplateSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ExperimentTemplateSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.ExperimentTemplateSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -507,6 +544,14 @@ func deserializeExperimentTemplateTargetFilterInputList(d smithy.ShapeDeserializ
 	*v = make([]types.ExperimentTemplateTargetInputFilter, 0)
 	var vv types.ExperimentTemplateTargetInputFilter
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ExperimentTemplateTargetInputFilter
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.ExperimentTemplateTargetInputFilter{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -521,6 +566,14 @@ func deserializeExperimentTemplateTargetFilterList(d smithy.ShapeDeserializer, s
 	*v = make([]types.ExperimentTemplateTargetFilter, 0)
 	var vv types.ExperimentTemplateTargetFilter
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ExperimentTemplateTargetFilter
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.ExperimentTemplateTargetFilter{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -535,6 +588,13 @@ func deserializeExperimentTemplateTargetFilterValues(d smithy.ShapeDeserializer,
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -549,6 +609,14 @@ func deserializeReportConfigurationCloudWatchDashboardInputList(d smithy.ShapeDe
 	*v = make([]types.ReportConfigurationCloudWatchDashboardInput, 0)
 	var vv types.ReportConfigurationCloudWatchDashboardInput
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ReportConfigurationCloudWatchDashboardInput
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.ReportConfigurationCloudWatchDashboardInput{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -563,6 +631,14 @@ func deserializeResolvedTargetList(d smithy.ShapeDeserializer, s *smithy.Schema,
 	*v = make([]types.ResolvedTarget, 0)
 	var vv types.ResolvedTarget
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ResolvedTarget
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.ResolvedTarget{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -577,6 +653,13 @@ func deserializeResourceArnList(d smithy.ShapeDeserializer, s *smithy.Schema, v 
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -591,6 +674,13 @@ func deserializeTagKeyList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]st
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -605,6 +695,14 @@ func deserializeTargetAccountConfigurationList(d smithy.ShapeDeserializer, s *sm
 	*v = make([]types.TargetAccountConfigurationSummary, 0)
 	var vv types.TargetAccountConfigurationSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.TargetAccountConfigurationSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.TargetAccountConfigurationSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -619,6 +717,14 @@ func deserializeTargetResourceTypeSummaryList(d smithy.ShapeDeserializer, s *smi
 	*v = make([]types.TargetResourceTypeSummary, 0)
 	var vv types.TargetResourceTypeSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.TargetResourceTypeSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.TargetResourceTypeSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -633,6 +739,14 @@ func deserializeUpdateExperimentTemplateStopConditionInputList(d smithy.ShapeDes
 	*v = make([]types.UpdateExperimentTemplateStopConditionInput, 0)
 	var vv types.UpdateExperimentTemplateStopConditionInput
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.UpdateExperimentTemplateStopConditionInput
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.UpdateExperimentTemplateStopConditionInput{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -644,9 +758,6 @@ func deserializeUpdateExperimentTemplateStopConditionInputList(d smithy.ShapeDes
 }
 
 func serializeActionParameterMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]types.ActionParameter) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -658,9 +769,6 @@ func serializeActionParameterMap(s smithy.ShapeSerializer, schema *smithy.Schema
 }
 
 func serializeActionTargetMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]types.ActionTarget) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -672,9 +780,6 @@ func serializeActionTargetMap(s smithy.ShapeSerializer, schema *smithy.Schema, v
 }
 
 func serializeCreateExperimentTemplateActionInputMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]types.CreateExperimentTemplateActionInput) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -686,9 +791,6 @@ func serializeCreateExperimentTemplateActionInputMap(s smithy.ShapeSerializer, s
 }
 
 func serializeCreateExperimentTemplateTargetInputMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]types.CreateExperimentTemplateTargetInput) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -700,9 +802,6 @@ func serializeCreateExperimentTemplateTargetInputMap(s smithy.ShapeSerializer, s
 }
 
 func serializeExperimentActionMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]types.ExperimentAction) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -714,9 +813,6 @@ func serializeExperimentActionMap(s smithy.ShapeSerializer, schema *smithy.Schem
 }
 
 func serializeExperimentActionParameterMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -726,9 +822,6 @@ func serializeExperimentActionParameterMap(s smithy.ShapeSerializer, schema *smi
 }
 
 func serializeExperimentActionTargetMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -738,9 +831,6 @@ func serializeExperimentActionTargetMap(s smithy.ShapeSerializer, schema *smithy
 }
 
 func serializeExperimentTargetMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]types.ExperimentTarget) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -752,9 +842,6 @@ func serializeExperimentTargetMap(s smithy.ShapeSerializer, schema *smithy.Schem
 }
 
 func serializeExperimentTargetParameterMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -764,9 +851,6 @@ func serializeExperimentTargetParameterMap(s smithy.ShapeSerializer, schema *smi
 }
 
 func serializeExperimentTemplateActionMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]types.ExperimentTemplateAction) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -778,9 +862,6 @@ func serializeExperimentTemplateActionMap(s smithy.ShapeSerializer, schema *smit
 }
 
 func serializeExperimentTemplateActionParameterMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -790,9 +871,6 @@ func serializeExperimentTemplateActionParameterMap(s smithy.ShapeSerializer, sch
 }
 
 func serializeExperimentTemplateActionTargetMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -802,9 +880,6 @@ func serializeExperimentTemplateActionTargetMap(s smithy.ShapeSerializer, schema
 }
 
 func serializeExperimentTemplateTargetMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]types.ExperimentTemplateTarget) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -816,9 +891,6 @@ func serializeExperimentTemplateTargetMap(s smithy.ShapeSerializer, schema *smit
 }
 
 func serializeExperimentTemplateTargetParameterMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -828,9 +900,6 @@ func serializeExperimentTemplateTargetParameterMap(s smithy.ShapeSerializer, sch
 }
 
 func serializeTagMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -840,9 +909,6 @@ func serializeTagMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[stri
 }
 
 func serializeTargetInformationMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -852,9 +918,6 @@ func serializeTargetInformationMap(s smithy.ShapeSerializer, schema *smithy.Sche
 }
 
 func serializeTargetResourceTypeParameterMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]types.TargetResourceTypeParameter) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -866,9 +929,6 @@ func serializeTargetResourceTypeParameterMap(s smithy.ShapeSerializer, schema *s
 }
 
 func serializeUpdateExperimentTemplateActionInputMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]types.UpdateExperimentTemplateActionInputItem) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -880,9 +940,6 @@ func serializeUpdateExperimentTemplateActionInputMap(s smithy.ShapeSerializer, s
 }
 
 func serializeUpdateExperimentTemplateTargetInputMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]types.UpdateExperimentTemplateTargetInput) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -897,6 +954,14 @@ func deserializeActionParameterMap(d smithy.ShapeDeserializer, s *smithy.Schema,
 	*v = make(map[string]types.ActionParameter)
 	var vv types.ActionParameter
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ActionParameter
+			(*v)[k] = zero
+			return nil
+		}
+
 		vv = types.ActionParameter{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -911,6 +976,14 @@ func deserializeActionTargetMap(d smithy.ShapeDeserializer, s *smithy.Schema, v 
 	*v = make(map[string]types.ActionTarget)
 	var vv types.ActionTarget
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ActionTarget
+			(*v)[k] = zero
+			return nil
+		}
+
 		vv = types.ActionTarget{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -925,6 +998,14 @@ func deserializeCreateExperimentTemplateActionInputMap(d smithy.ShapeDeserialize
 	*v = make(map[string]types.CreateExperimentTemplateActionInput)
 	var vv types.CreateExperimentTemplateActionInput
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.CreateExperimentTemplateActionInput
+			(*v)[k] = zero
+			return nil
+		}
+
 		vv = types.CreateExperimentTemplateActionInput{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -939,6 +1020,14 @@ func deserializeCreateExperimentTemplateTargetInputMap(d smithy.ShapeDeserialize
 	*v = make(map[string]types.CreateExperimentTemplateTargetInput)
 	var vv types.CreateExperimentTemplateTargetInput
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.CreateExperimentTemplateTargetInput
+			(*v)[k] = zero
+			return nil
+		}
+
 		vv = types.CreateExperimentTemplateTargetInput{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -953,6 +1042,14 @@ func deserializeExperimentActionMap(d smithy.ShapeDeserializer, s *smithy.Schema
 	*v = make(map[string]types.ExperimentAction)
 	var vv types.ExperimentAction
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ExperimentAction
+			(*v)[k] = zero
+			return nil
+		}
+
 		vv = types.ExperimentAction{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -967,6 +1064,13 @@ func deserializeExperimentActionParameterMap(d smithy.ShapeDeserializer, s *smit
 	*v = make(map[string]string)
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			(*v)[k] = zero
+			return nil
+		}
 
 		if err := d.ReadString(s.MapValue(), &vv); err != nil {
 			return err
@@ -981,6 +1085,13 @@ func deserializeExperimentActionTargetMap(d smithy.ShapeDeserializer, s *smithy.
 	*v = make(map[string]string)
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			(*v)[k] = zero
+			return nil
+		}
 
 		if err := d.ReadString(s.MapValue(), &vv); err != nil {
 			return err
@@ -995,6 +1106,14 @@ func deserializeExperimentTargetMap(d smithy.ShapeDeserializer, s *smithy.Schema
 	*v = make(map[string]types.ExperimentTarget)
 	var vv types.ExperimentTarget
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ExperimentTarget
+			(*v)[k] = zero
+			return nil
+		}
+
 		vv = types.ExperimentTarget{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -1009,6 +1128,13 @@ func deserializeExperimentTargetParameterMap(d smithy.ShapeDeserializer, s *smit
 	*v = make(map[string]string)
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			(*v)[k] = zero
+			return nil
+		}
 
 		if err := d.ReadString(s.MapValue(), &vv); err != nil {
 			return err
@@ -1023,6 +1149,14 @@ func deserializeExperimentTemplateActionMap(d smithy.ShapeDeserializer, s *smith
 	*v = make(map[string]types.ExperimentTemplateAction)
 	var vv types.ExperimentTemplateAction
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ExperimentTemplateAction
+			(*v)[k] = zero
+			return nil
+		}
+
 		vv = types.ExperimentTemplateAction{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -1037,6 +1171,13 @@ func deserializeExperimentTemplateActionParameterMap(d smithy.ShapeDeserializer,
 	*v = make(map[string]string)
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			(*v)[k] = zero
+			return nil
+		}
 
 		if err := d.ReadString(s.MapValue(), &vv); err != nil {
 			return err
@@ -1051,6 +1192,13 @@ func deserializeExperimentTemplateActionTargetMap(d smithy.ShapeDeserializer, s 
 	*v = make(map[string]string)
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			(*v)[k] = zero
+			return nil
+		}
 
 		if err := d.ReadString(s.MapValue(), &vv); err != nil {
 			return err
@@ -1065,6 +1213,14 @@ func deserializeExperimentTemplateTargetMap(d smithy.ShapeDeserializer, s *smith
 	*v = make(map[string]types.ExperimentTemplateTarget)
 	var vv types.ExperimentTemplateTarget
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ExperimentTemplateTarget
+			(*v)[k] = zero
+			return nil
+		}
+
 		vv = types.ExperimentTemplateTarget{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -1079,6 +1235,13 @@ func deserializeExperimentTemplateTargetParameterMap(d smithy.ShapeDeserializer,
 	*v = make(map[string]string)
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			(*v)[k] = zero
+			return nil
+		}
 
 		if err := d.ReadString(s.MapValue(), &vv); err != nil {
 			return err
@@ -1093,6 +1256,13 @@ func deserializeTagMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[stri
 	*v = make(map[string]string)
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			(*v)[k] = zero
+			return nil
+		}
 
 		if err := d.ReadString(s.MapValue(), &vv); err != nil {
 			return err
@@ -1107,6 +1277,13 @@ func deserializeTargetInformationMap(d smithy.ShapeDeserializer, s *smithy.Schem
 	*v = make(map[string]string)
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			(*v)[k] = zero
+			return nil
+		}
 
 		if err := d.ReadString(s.MapValue(), &vv); err != nil {
 			return err
@@ -1121,6 +1298,14 @@ func deserializeTargetResourceTypeParameterMap(d smithy.ShapeDeserializer, s *sm
 	*v = make(map[string]types.TargetResourceTypeParameter)
 	var vv types.TargetResourceTypeParameter
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.TargetResourceTypeParameter
+			(*v)[k] = zero
+			return nil
+		}
+
 		vv = types.TargetResourceTypeParameter{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -1135,6 +1320,14 @@ func deserializeUpdateExperimentTemplateActionInputMap(d smithy.ShapeDeserialize
 	*v = make(map[string]types.UpdateExperimentTemplateActionInputItem)
 	var vv types.UpdateExperimentTemplateActionInputItem
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.UpdateExperimentTemplateActionInputItem
+			(*v)[k] = zero
+			return nil
+		}
+
 		vv = types.UpdateExperimentTemplateActionInputItem{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -1149,6 +1342,14 @@ func deserializeUpdateExperimentTemplateTargetInputMap(d smithy.ShapeDeserialize
 	*v = make(map[string]types.UpdateExperimentTemplateTargetInput)
 	var vv types.UpdateExperimentTemplateTargetInput
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.UpdateExperimentTemplateTargetInput
+			(*v)[k] = zero
+			return nil
+		}
+
 		vv = types.UpdateExperimentTemplateTargetInput{}
 		if err := vv.Deserialize(d); err != nil {
 			return err

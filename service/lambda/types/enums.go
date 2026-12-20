@@ -2,6 +2,24 @@
 
 package types
 
+type AcceleratorMemoryGB = int32
+
+// Enum values for AcceleratorMemoryGB
+const (
+	// Allocates at least 3 GB of accelerator memory to each execution environment.
+	AcceleratorMemoryGBMemory3 AcceleratorMemoryGB = 3
+	// Allocates at least 6 GB of accelerator memory to each execution environment.
+	AcceleratorMemoryGBMemory6 AcceleratorMemoryGB = 6
+	// Allocates at least 12 GB of accelerator memory to each execution environment.
+	AcceleratorMemoryGBMemory12 AcceleratorMemoryGB = 12
+	// Allocates at least 16 GB of accelerator memory to each execution environment.
+	AcceleratorMemoryGBMemory16 AcceleratorMemoryGB = 16
+	// Allocates at least 24 GB of accelerator memory to each execution environment.
+	AcceleratorMemoryGBMemory24 AcceleratorMemoryGB = 24
+	// Allocates at least 48 GB of accelerator memory to each execution environment.
+	AcceleratorMemoryGBMemory48 AcceleratorMemoryGB = 48
+)
+
 type ApplicationLogLevel string
 
 // Enum values for ApplicationLogLevel
@@ -53,6 +71,7 @@ type CapacityProviderPredefinedMetricType string
 // Enum values for CapacityProviderPredefinedMetricType
 const (
 	CapacityProviderPredefinedMetricTypeLambdaCapacityProviderAverageCPUUtilization CapacityProviderPredefinedMetricType = "LambdaCapacityProviderAverageCPUUtilization"
+	CapacityProviderPredefinedMetricTypeLambdaCapacityProviderAverageGPUUtilization CapacityProviderPredefinedMetricType = "LambdaCapacityProviderAverageGPUUtilization"
 )
 
 // Values returns all known values for CapacityProviderPredefinedMetricType. Note
@@ -63,6 +82,7 @@ const (
 func (CapacityProviderPredefinedMetricType) Values() []CapacityProviderPredefinedMetricType {
 	return []CapacityProviderPredefinedMetricType{
 		"LambdaCapacityProviderAverageCPUUtilization",
+		"LambdaCapacityProviderAverageGPUUtilization",
 	}
 }
 
@@ -145,6 +165,50 @@ func (DirectS3Read) Values() []DirectS3Read {
 		"ENABLED",
 		"DISABLED",
 		"AUTO",
+	}
+}
+
+type DurableExecutionJobStatus string
+
+// Enum values for DurableExecutionJobStatus
+const (
+	DurableExecutionJobStatusInProgress DurableExecutionJobStatus = "IN_PROGRESS"
+	DurableExecutionJobStatusCancelling DurableExecutionJobStatus = "CANCELLING"
+	DurableExecutionJobStatusCancelled  DurableExecutionJobStatus = "CANCELLED"
+	DurableExecutionJobStatusCompleted  DurableExecutionJobStatus = "COMPLETED"
+	DurableExecutionJobStatusFailed     DurableExecutionJobStatus = "FAILED"
+	DurableExecutionJobStatusTimedOut   DurableExecutionJobStatus = "TIMED_OUT"
+)
+
+// Values returns all known values for DurableExecutionJobStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DurableExecutionJobStatus) Values() []DurableExecutionJobStatus {
+	return []DurableExecutionJobStatus{
+		"IN_PROGRESS",
+		"CANCELLING",
+		"CANCELLED",
+		"COMPLETED",
+		"FAILED",
+		"TIMED_OUT",
+	}
+}
+
+type DurableExecutionJobType string
+
+// Enum values for DurableExecutionJobType
+const (
+	DurableExecutionJobTypeStopDurableExecutionsByFunction DurableExecutionJobType = "StopDurableExecutionsByFunction"
+)
+
+// Values returns all known values for DurableExecutionJobType. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DurableExecutionJobType) Values() []DurableExecutionJobType {
+	return []DurableExecutionJobType{
+		"StopDurableExecutionsByFunction",
 	}
 }
 
@@ -257,6 +321,8 @@ const (
 	EventTypeCallbackFailed         EventType = "CallbackFailed"
 	EventTypeCallbackTimedOut       EventType = "CallbackTimedOut"
 	EventTypeInvocationCompleted    EventType = "InvocationCompleted"
+	EventTypeExecutionPaused        EventType = "ExecutionPaused"
+	EventTypeExecutionResumed       EventType = "ExecutionResumed"
 )
 
 // Values returns all known values for EventType. Note that this can be expanded
@@ -289,6 +355,8 @@ func (EventType) Values() []EventType {
 		"CallbackFailed",
 		"CallbackTimedOut",
 		"InvocationCompleted",
+		"ExecutionPaused",
+		"ExecutionResumed",
 	}
 }
 
@@ -301,6 +369,9 @@ const (
 	ExecutionStatusFailed    ExecutionStatus = "FAILED"
 	ExecutionStatusTimedOut  ExecutionStatus = "TIMED_OUT"
 	ExecutionStatusStopped   ExecutionStatus = "STOPPED"
+	ExecutionStatusDeleting  ExecutionStatus = "DELETING"
+	ExecutionStatusPausing   ExecutionStatus = "PAUSING"
+	ExecutionStatusPaused    ExecutionStatus = "PAUSED"
 )
 
 // Values returns all known values for ExecutionStatus. Note that this can be
@@ -314,6 +385,9 @@ func (ExecutionStatus) Values() []ExecutionStatus {
 		"FAILED",
 		"TIMED_OUT",
 		"STOPPED",
+		"DELETING",
+		"PAUSING",
+		"PAUSED",
 	}
 }
 
@@ -447,6 +521,26 @@ func (InvokeMode) Values() []InvokeMode {
 	}
 }
 
+type KafkaEventSourceMappingConsumptionMode string
+
+// Enum values for KafkaEventSourceMappingConsumptionMode
+const (
+	KafkaEventSourceMappingConsumptionModeStream KafkaEventSourceMappingConsumptionMode = "Stream"
+	KafkaEventSourceMappingConsumptionModeQueue  KafkaEventSourceMappingConsumptionMode = "Queue"
+)
+
+// Values returns all known values for KafkaEventSourceMappingConsumptionMode.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (KafkaEventSourceMappingConsumptionMode) Values() []KafkaEventSourceMappingConsumptionMode {
+	return []KafkaEventSourceMappingConsumptionMode{
+		"Stream",
+		"Queue",
+	}
+}
+
 type KafkaSchemaRegistryAuthType string
 
 // Enum values for KafkaSchemaRegistryAuthType
@@ -454,6 +548,7 @@ const (
 	KafkaSchemaRegistryAuthTypeBasicAuth                KafkaSchemaRegistryAuthType = "BASIC_AUTH"
 	KafkaSchemaRegistryAuthTypeClientCertificateTlsAuth KafkaSchemaRegistryAuthType = "CLIENT_CERTIFICATE_TLS_AUTH"
 	KafkaSchemaRegistryAuthTypeServerRootCaCertificate  KafkaSchemaRegistryAuthType = "SERVER_ROOT_CA_CERTIFICATE"
+	KafkaSchemaRegistryAuthTypeOauthbearerAuth          KafkaSchemaRegistryAuthType = "OAUTHBEARER_AUTH"
 )
 
 // Values returns all known values for KafkaSchemaRegistryAuthType. Note that this
@@ -465,6 +560,7 @@ func (KafkaSchemaRegistryAuthType) Values() []KafkaSchemaRegistryAuthType {
 		"BASIC_AUTH",
 		"CLIENT_CERTIFICATE_TLS_AUTH",
 		"SERVER_ROOT_CA_CERTIFICATE",
+		"OAUTHBEARER_AUTH",
 	}
 }
 
@@ -548,6 +644,7 @@ const (
 	LastUpdateStatusReasonCodeFunctionErrorTooManyExtensions       LastUpdateStatusReasonCode = "FunctionError.TooManyExtensions"
 	LastUpdateStatusReasonCodeFunctionErrorInitResourceExhausted   LastUpdateStatusReasonCode = "FunctionError.InitResourceExhausted"
 	LastUpdateStatusReasonCodeDisallowedByVpcEncryptionControl     LastUpdateStatusReasonCode = "DisallowedByVpcEncryptionControl"
+	LastUpdateStatusReasonCodeIncompatibleAcceleratorInstanceTypes LastUpdateStatusReasonCode = "IncompatibleAcceleratorInstanceTypes"
 	LastUpdateStatusReasonCodeDependencyError                      LastUpdateStatusReasonCode = "DependencyError"
 )
 
@@ -592,7 +689,91 @@ func (LastUpdateStatusReasonCode) Values() []LastUpdateStatusReasonCode {
 		"FunctionError.TooManyExtensions",
 		"FunctionError.InitResourceExhausted",
 		"DisallowedByVpcEncryptionControl",
+		"IncompatibleAcceleratorInstanceTypes",
 		"DependencyError",
+	}
+}
+
+type LayerLastUpdateStatusReasonCode string
+
+// Enum values for LayerLastUpdateStatusReasonCode
+const (
+	LayerLastUpdateStatusReasonCodeInternalError LayerLastUpdateStatusReasonCode = "InternalError"
+)
+
+// Values returns all known values for LayerLastUpdateStatusReasonCode. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (LayerLastUpdateStatusReasonCode) Values() []LayerLastUpdateStatusReasonCode {
+	return []LayerLastUpdateStatusReasonCode{
+		"InternalError",
+	}
+}
+
+type LayerState string
+
+// Enum values for LayerState
+const (
+	LayerStateActive   LayerState = "Active"
+	LayerStateDeleting LayerState = "Deleting"
+	LayerStateFailed   LayerState = "Failed"
+	LayerStatePending  LayerState = "Pending"
+)
+
+// Values returns all known values for LayerState. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (LayerState) Values() []LayerState {
+	return []LayerState{
+		"Active",
+		"Deleting",
+		"Failed",
+		"Pending",
+	}
+}
+
+type LayerStateFilter string
+
+// Enum values for LayerStateFilter
+const (
+	LayerStateFilterNone     LayerStateFilter = "None"
+	LayerStateFilterActive   LayerStateFilter = "Active"
+	LayerStateFilterDeleting LayerStateFilter = "Deleting"
+	LayerStateFilterFailed   LayerStateFilter = "Failed"
+	LayerStateFilterPending  LayerStateFilter = "Pending"
+)
+
+// Values returns all known values for LayerStateFilter. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (LayerStateFilter) Values() []LayerStateFilter {
+	return []LayerStateFilter{
+		"None",
+		"Active",
+		"Deleting",
+		"Failed",
+		"Pending",
+	}
+}
+
+type LayerStateReasonCode string
+
+// Enum values for LayerStateReasonCode
+const (
+	LayerStateReasonCodeInternalError LayerStateReasonCode = "InternalError"
+)
+
+// Values returns all known values for LayerStateReasonCode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (LayerStateReasonCode) Values() []LayerStateReasonCode {
+	return []LayerStateReasonCode{
+		"InternalError",
 	}
 }
 
@@ -873,6 +1054,7 @@ const (
 	RuntimeJava8al2023    Runtime = "java8.al2023"
 	RuntimeJava11al2023   Runtime = "java11.al2023"
 	RuntimeJava17al2023   Runtime = "java17.al2023"
+	RuntimeCustom         Runtime = "custom"
 )
 
 // Values returns all known values for Runtime. Note that this can be expanded in
@@ -932,6 +1114,7 @@ func (Runtime) Values() []Runtime {
 		"java8.al2023",
 		"java11.al2023",
 		"java17.al2023",
+		"custom",
 	}
 }
 
@@ -1019,14 +1202,21 @@ type SourceAccessType string
 
 // Enum values for SourceAccessType
 const (
-	SourceAccessTypeBasicAuth                SourceAccessType = "BASIC_AUTH"
-	SourceAccessTypeVpcSubnet                SourceAccessType = "VPC_SUBNET"
-	SourceAccessTypeVpcSecurityGroup         SourceAccessType = "VPC_SECURITY_GROUP"
-	SourceAccessTypeSaslScram512Auth         SourceAccessType = "SASL_SCRAM_512_AUTH"
-	SourceAccessTypeSaslScram256Auth         SourceAccessType = "SASL_SCRAM_256_AUTH"
-	SourceAccessTypeVirtualHost              SourceAccessType = "VIRTUAL_HOST"
-	SourceAccessTypeClientCertificateTlsAuth SourceAccessType = "CLIENT_CERTIFICATE_TLS_AUTH"
-	SourceAccessTypeServerRootCaCertificate  SourceAccessType = "SERVER_ROOT_CA_CERTIFICATE"
+	SourceAccessTypeBasicAuth                 SourceAccessType = "BASIC_AUTH"
+	SourceAccessTypeVpcSubnet                 SourceAccessType = "VPC_SUBNET"
+	SourceAccessTypeVpcSecurityGroup          SourceAccessType = "VPC_SECURITY_GROUP"
+	SourceAccessTypeSaslScram512Auth          SourceAccessType = "SASL_SCRAM_512_AUTH"
+	SourceAccessTypeSaslScram256Auth          SourceAccessType = "SASL_SCRAM_256_AUTH"
+	SourceAccessTypeVirtualHost               SourceAccessType = "VIRTUAL_HOST"
+	SourceAccessTypeClientCertificateTlsAuth  SourceAccessType = "CLIENT_CERTIFICATE_TLS_AUTH"
+	SourceAccessTypeServerRootCaCertificate   SourceAccessType = "SERVER_ROOT_CA_CERTIFICATE"
+	SourceAccessTypeOauthbearerAuth           SourceAccessType = "OAUTHBEARER_AUTH"
+	SourceAccessTypeOauthbearerScope          SourceAccessType = "OAUTHBEARER_SCOPE"
+	SourceAccessTypeOauthbearerAudience       SourceAccessType = "OAUTHBEARER_AUDIENCE"
+	SourceAccessTypeOauthbearerLogicalCluster SourceAccessType = "OAUTHBEARER_LOGICAL_CLUSTER"
+	SourceAccessTypeOauthbearerIdentityPool   SourceAccessType = "OAUTHBEARER_IDENTITY_POOL"
+	SourceAccessTypeIamAuth                   SourceAccessType = "IAM_AUTH"
+	SourceAccessTypeIamOauthbearerAuth        SourceAccessType = "IAM_OAUTHBEARER_AUTH"
 )
 
 // Values returns all known values for SourceAccessType. Note that this can be
@@ -1043,6 +1233,13 @@ func (SourceAccessType) Values() []SourceAccessType {
 		"VIRTUAL_HOST",
 		"CLIENT_CERTIFICATE_TLS_AUTH",
 		"SERVER_ROOT_CA_CERTIFICATE",
+		"OAUTHBEARER_AUTH",
+		"OAUTHBEARER_SCOPE",
+		"OAUTHBEARER_AUDIENCE",
+		"OAUTHBEARER_LOGICAL_CLUSTER",
+		"OAUTHBEARER_IDENTITY_POOL",
+		"IAM_AUTH",
+		"IAM_OAUTHBEARER_AUTH",
 	}
 }
 
@@ -1120,6 +1317,7 @@ const (
 	StateReasonCodeFunctionErrorInitResourceExhausted   StateReasonCode = "FunctionError.InitResourceExhausted"
 	StateReasonCodeDisallowedByVpcEncryptionControl     StateReasonCode = "DisallowedByVpcEncryptionControl"
 	StateReasonCodeDrainingDurableExecutions            StateReasonCode = "DrainingDurableExecutions"
+	StateReasonCodeIncompatibleAcceleratorInstanceTypes StateReasonCode = "IncompatibleAcceleratorInstanceTypes"
 	StateReasonCodeDependencyError                      StateReasonCode = "DependencyError"
 )
 
@@ -1168,7 +1366,28 @@ func (StateReasonCode) Values() []StateReasonCode {
 		"FunctionError.InitResourceExhausted",
 		"DisallowedByVpcEncryptionControl",
 		"DrainingDurableExecutions",
+		"IncompatibleAcceleratorInstanceTypes",
 		"DependencyError",
+	}
+}
+
+type StopDurableExecutionsByFunctionStatusFilter string
+
+// Enum values for StopDurableExecutionsByFunctionStatusFilter
+const (
+	StopDurableExecutionsByFunctionStatusFilterRunning StopDurableExecutionsByFunctionStatusFilter = "RUNNING"
+	StopDurableExecutionsByFunctionStatusFilterPaused  StopDurableExecutionsByFunctionStatusFilter = "PAUSED"
+)
+
+// Values returns all known values for
+// StopDurableExecutionsByFunctionStatusFilter. Note that this can be expanded in
+// the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (StopDurableExecutionsByFunctionStatusFilter) Values() []StopDurableExecutionsByFunctionStatusFilter {
+	return []StopDurableExecutionsByFunctionStatusFilter{
+		"RUNNING",
+		"PAUSED",
 	}
 }
 
@@ -1220,6 +1439,7 @@ const (
 	ThrottleReasonReservedFunctionInvocationRateLimitExceeded       ThrottleReason = "ReservedFunctionInvocationRateLimitExceeded"
 	ThrottleReasonCallerRateLimitExceeded                           ThrottleReason = "CallerRateLimitExceeded"
 	ThrottleReasonConcurrentSnapshotCreateLimitExceeded             ThrottleReason = "ConcurrentSnapshotCreateLimitExceeded"
+	ThrottleReasonConcurrentJobLimitExceeded                        ThrottleReason = "ConcurrentJobLimitExceeded"
 )
 
 // Values returns all known values for ThrottleReason. Note that this can be
@@ -1234,6 +1454,7 @@ func (ThrottleReason) Values() []ThrottleReason {
 		"ReservedFunctionInvocationRateLimitExceeded",
 		"CallerRateLimitExceeded",
 		"ConcurrentSnapshotCreateLimitExceeded",
+		"ConcurrentJobLimitExceeded",
 	}
 }
 

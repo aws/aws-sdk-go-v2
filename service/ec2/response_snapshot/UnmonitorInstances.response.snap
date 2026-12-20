@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<UnmonitorInstancesResponse><instancesSet><item><instanceId>__InstanceId__</instanceId><monitoring><metricCategoryIdSet><item>__Member__</item><item>__Member__</item></metricCategoryIdSet><state>disabled</state></monitoring></item><item><instanceId>__InstanceId__</instanceId><monitoring><metricCategoryIdSet><item>__Member__</item><item>__Member__</item></metricCategoryIdSet><state>disabled</state></monitoring></item></instancesSet></UnmonitorInstancesResponse>

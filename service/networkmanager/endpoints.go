@@ -236,6 +236,14 @@ var _ = rulesfn.StringSlice(nil)
 // EndpointParameters provides the parameters that influence how endpoints are
 // resolved.
 type EndpointParameters struct {
+	// The AWS region used to dispatch the request.
+	//
+	// Parameter is
+	// required.
+	//
+	// AWS::Region
+	Region *string
+
 	// When true, use the dual-stack endpoint. If the configured endpoint does not
 	// support dual-stack, dispatching the request MAY return an error.
 	//
@@ -263,13 +271,24 @@ type EndpointParameters struct {
 	// SDK::Endpoint
 	Endpoint *string
 
-	// The AWS region used to dispatch the request.
+	// Internal parameter marking an operation that a regional Network Agent
+	// (NetworkScope) front end serves. Unset for every other NetworkManager operation,
+	// which remains served from the partition endpoint.
 	//
-	// Parameter is
-	// required.
+	// Parameter is required.
+	NetworkAgentRegional *bool
+
+	// Internal parameter to distinguish Tagging APIs. For non tagging APIs, this is
+	// unset. For tagging API's, this value is TAGGING
 	//
-	// AWS::Region
-	Region *string
+	// Parameter is required.
+	OperationType *string
+
+	// The ARN of the resource a tag operation addresses. Bound from the request
+	// member; unset on every other operation.
+	//
+	// Parameter is required.
+	ResourceARN *string
 }
 
 // ValidateRequired validates required parameters are set.
@@ -300,11 +319,13 @@ func (p EndpointParameters) WithDefaults() EndpointParameters {
 
 const bddRoot int32 = 2
 
-var bddNodes = [57]int32{
-	-1, 1, -1, 0, 18, 3, 1, 4, 100000017, 2, 5, 100000017, 3, 10, 6, 4, 9, 7, 5, 8, 100000016, 7, 100000014, 100000015, 5, 100000005, 100000004, 4, 17, 11, 5, 14, 12, 6, 100000008, 13, 8, 100000012, 100000013, 6, 100000009, 15, 7, 16, 100000011, 8, 100000010, 100000011, 5, 100000007, 100000006, 3, 100000001, 19, 5, 100000002, 100000003}
+var bddNodes = [105]int32{
+	-1, 1, -1, 0, 34, 3, 1, 4, 100000021, 2, 5, 100000021, 3, 27, 6, 4, 7, 13, 5, 8, 13, 6, 9, 13, 7, 10, 13, 8, 11, 13, 9, 12, 13, 10, 27, 13, 12, 20, 14, 14, 17, 15, 16, 100000016, 16, 17, 100000020, 100000014, 15, 18, 100000005, 16, 100000015, 19, 17, 100000018, 100000013, 13, 21, 100000006, 14, 24, 22, 16, 100000016, 23, 17, 100000019, 100000012, 15, 25, 100000005, 16, 100000015, 26, 17, 100000017, 100000011, 11, 28, 100000010, 12, 31, 29, 14, 30, 100000009, 15, 100000008, 100000005, 13, 32, 100000006, 14, 33, 100000007, 15, 100000004, 100000005, 12, 100000001, 35, 14, 100000002, 100000003}
 
 type conditionContext struct {
 	PartitionResult *awsrulesfn.PartitionConfig
+	arn             *awsrulesfn.ARN
+	resourceType    *string
 }
 
 func evalCondition(idx int, params *EndpointParameters, c *conditionContext) bool {
@@ -320,17 +341,48 @@ func evalCondition(idx int, params *EndpointParameters, c *conditionContext) boo
 		}
 		return false
 	case 3:
-		return *params.UseFIPS == true
+		return func() bool {
+			if v := params.NetworkAgentRegional; v != nil {
+				return *v
+			}
+			return false
+		}() == true
 	case 4:
-		return c.PartitionResult.Name == "aws"
+		return params.OperationType != nil
 	case 5:
-		return *params.UseDualStack == true
+		return params.ResourceARN != nil
 	case 6:
-		return c.PartitionResult.Name == "aws-us-gov"
+		return *params.OperationType == "TAGGING"
 	case 7:
-		return c.PartitionResult.SupportsDualStack == true
+		if v := awsrulesfn.ParseARN(*params.ResourceARN); v != nil {
+			c.arn = v
+			return true
+		}
+		return false
 	case 8:
+		if v := c.arn.ResourceId.Get(0); v != nil {
+			c.resourceType = v
+			return true
+		}
+		return false
+	case 9:
+		return *c.resourceType == "network-scope"
+	case 10:
+		return c.arn.Service == "networkmanager"
+	case 11:
+		return rulesfn.IsValidHostLabel(*params.Region, false)
+	case 12:
+		return *params.UseFIPS == true
+	case 13:
 		return c.PartitionResult.SupportsFIPS == true
+	case 14:
+		return *params.UseDualStack == true
+	case 15:
+		return c.PartitionResult.SupportsDualStack == true
+	case 16:
+		return c.PartitionResult.Name == "aws-us-gov"
+	case 17:
+		return c.PartitionResult.Name == "aws"
 	}
 	return false
 }
@@ -354,7 +406,14 @@ func resolveResult(idx int32, params *EndpointParameters, c *conditionContext) (
 			Headers: http.Header{},
 		}, nil
 	case 4:
-		uriString := "https://networkmanager.us-west-2.amazonaws.com"
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://networkmanager-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
 		uri, err := url.Parse(uriString)
 		if err != nil {
 			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
@@ -369,7 +428,10 @@ func resolveResult(idx int32, params *EndpointParameters, c *conditionContext) (
 						SchemeID: "sigv4",
 						SignerProperties: func() smithy.Properties {
 							var sp smithy.Properties
-							smithyhttp.SetSigV4SigningRegion(&sp, "us-west-2")
+							smithyhttp.SetSigV4SigningName(&sp, "networkmanager")
+							smithyhttp.SetSigV4ASigningName(&sp, "networkmanager")
+
+							smithyhttp.SetSigV4SigningRegion(&sp, *params.Region)
 							return sp
 						}(),
 					},
@@ -378,55 +440,18 @@ func resolveResult(idx int32, params *EndpointParameters, c *conditionContext) (
 			}(),
 		}, nil
 	case 5:
-		uriString := "https://networkmanager.us-west-2.api.aws"
-		uri, err := url.Parse(uriString)
-		if err != nil {
-			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
-		}
-		return smithyendpoints.Endpoint{
-			URI:     *uri,
-			Headers: http.Header{},
-			Properties: func() smithy.Properties {
-				var out smithy.Properties
-				smithyauth.SetAuthOptions(&out, []*smithyauth.Option{
-					{
-						SchemeID: "sigv4",
-						SignerProperties: func() smithy.Properties {
-							var sp smithy.Properties
-							smithyhttp.SetSigV4SigningRegion(&sp, "us-west-2")
-							return sp
-						}(),
-					},
-				})
-				return out
-			}(),
-		}, nil
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "DualStack is enabled but this partition does not support DualStack")
 	case 6:
-		uriString := "https://networkmanager-fips.us-west-2.amazonaws.com"
-		uri, err := url.Parse(uriString)
-		if err != nil {
-			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
-		}
-		return smithyendpoints.Endpoint{
-			URI:     *uri,
-			Headers: http.Header{},
-			Properties: func() smithy.Properties {
-				var out smithy.Properties
-				smithyauth.SetAuthOptions(&out, []*smithyauth.Option{
-					{
-						SchemeID: "sigv4",
-						SignerProperties: func() smithy.Properties {
-							var sp smithy.Properties
-							smithyhttp.SetSigV4SigningRegion(&sp, "us-west-2")
-							return sp
-						}(),
-					},
-				})
-				return out
-			}(),
-		}, nil
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "FIPS is enabled but this partition does not support FIPS")
 	case 7:
-		uriString := "https://networkmanager-fips.us-west-2.api.aws"
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://networkmanager-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
 		uri, err := url.Parse(uriString)
 		if err != nil {
 			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
@@ -441,7 +466,10 @@ func resolveResult(idx int32, params *EndpointParameters, c *conditionContext) (
 						SchemeID: "sigv4",
 						SignerProperties: func() smithy.Properties {
 							var sp smithy.Properties
-							smithyhttp.SetSigV4SigningRegion(&sp, "us-west-2")
+							smithyhttp.SetSigV4SigningName(&sp, "networkmanager")
+							smithyhttp.SetSigV4ASigningName(&sp, "networkmanager")
+
+							smithyhttp.SetSigV4SigningRegion(&sp, *params.Region)
 							return sp
 						}(),
 					},
@@ -450,7 +478,14 @@ func resolveResult(idx int32, params *EndpointParameters, c *conditionContext) (
 			}(),
 		}, nil
 	case 8:
-		uriString := "https://networkmanager.us-gov-west-1.amazonaws.com"
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://networkmanager.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
 		uri, err := url.Parse(uriString)
 		if err != nil {
 			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
@@ -465,7 +500,10 @@ func resolveResult(idx int32, params *EndpointParameters, c *conditionContext) (
 						SchemeID: "sigv4",
 						SignerProperties: func() smithy.Properties {
 							var sp smithy.Properties
-							smithyhttp.SetSigV4SigningRegion(&sp, "us-gov-west-1")
+							smithyhttp.SetSigV4SigningName(&sp, "networkmanager")
+							smithyhttp.SetSigV4ASigningName(&sp, "networkmanager")
+
+							smithyhttp.SetSigV4SigningRegion(&sp, *params.Region)
 							return sp
 						}(),
 					},
@@ -474,7 +512,14 @@ func resolveResult(idx int32, params *EndpointParameters, c *conditionContext) (
 			}(),
 		}, nil
 	case 9:
-		uriString := "https://networkmanager.us-gov-west-1.api.aws"
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://networkmanager.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
 		uri, err := url.Parse(uriString)
 		if err != nil {
 			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
@@ -489,7 +534,10 @@ func resolveResult(idx int32, params *EndpointParameters, c *conditionContext) (
 						SchemeID: "sigv4",
 						SignerProperties: func() smithy.Properties {
 							var sp smithy.Properties
-							smithyhttp.SetSigV4SigningRegion(&sp, "us-gov-west-1")
+							smithyhttp.SetSigV4SigningName(&sp, "networkmanager")
+							smithyhttp.SetSigV4ASigningName(&sp, "networkmanager")
+
+							smithyhttp.SetSigV4SigningRegion(&sp, *params.Region)
 							return sp
 						}(),
 					},
@@ -498,6 +546,14 @@ func resolveResult(idx int32, params *EndpointParameters, c *conditionContext) (
 			}(),
 		}, nil
 	case 10:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", func() string {
+			var out strings.Builder
+			out.WriteString("Invalid Configuration: Region ")
+			out.WriteString(*params.Region)
+			out.WriteString(" is not a valid host label")
+			return out.String()
+		}())
+	case 11:
 		uriString := func() string {
 			var out strings.Builder
 			out.WriteString("https://networkmanager-fips.")
@@ -528,8 +584,6 @@ func resolveResult(idx int32, params *EndpointParameters, c *conditionContext) (
 				return out
 			}(),
 		}, nil
-	case 11:
-		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "FIPS and DualStack are enabled, but this partition does not support one or both")
 	case 12:
 		uriString := func() string {
 			var out strings.Builder
@@ -562,8 +616,6 @@ func resolveResult(idx int32, params *EndpointParameters, c *conditionContext) (
 			}(),
 		}, nil
 	case 13:
-		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "FIPS is enabled but this partition does not support FIPS")
-	case 14:
 		uriString := func() string {
 			var out strings.Builder
 			out.WriteString("https://networkmanager.")
@@ -594,9 +646,7 @@ func resolveResult(idx int32, params *EndpointParameters, c *conditionContext) (
 				return out
 			}(),
 		}, nil
-	case 15:
-		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "DualStack is enabled but this partition does not support DualStack")
-	case 16:
+	case 14:
 		uriString := func() string {
 			var out strings.Builder
 			out.WriteString("https://networkmanager.")
@@ -627,7 +677,199 @@ func resolveResult(idx int32, params *EndpointParameters, c *conditionContext) (
 				return out
 			}(),
 		}, nil
+	case 15:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://networkmanager.us-gov-west-1.")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+			Properties: func() smithy.Properties {
+				var out smithy.Properties
+				smithyauth.SetAuthOptions(&out, []*smithyauth.Option{
+					{
+						SchemeID: "sigv4",
+						SignerProperties: func() smithy.Properties {
+							var sp smithy.Properties
+							smithyhttp.SetSigV4SigningName(&sp, "networkmanager")
+							smithyhttp.SetSigV4ASigningName(&sp, "networkmanager")
+
+							smithyhttp.SetSigV4SigningRegion(&sp, "us-gov-west-1")
+							return sp
+						}(),
+					},
+				})
+				return out
+			}(),
+		}, nil
+	case 16:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://networkmanager.us-gov-west-1.")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+			Properties: func() smithy.Properties {
+				var out smithy.Properties
+				smithyauth.SetAuthOptions(&out, []*smithyauth.Option{
+					{
+						SchemeID: "sigv4",
+						SignerProperties: func() smithy.Properties {
+							var sp smithy.Properties
+							smithyhttp.SetSigV4SigningName(&sp, "networkmanager")
+							smithyhttp.SetSigV4ASigningName(&sp, "networkmanager")
+
+							smithyhttp.SetSigV4SigningRegion(&sp, "us-gov-west-1")
+							return sp
+						}(),
+					},
+				})
+				return out
+			}(),
+		}, nil
 	case 17:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://networkmanager-fips.us-west-2.")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+			Properties: func() smithy.Properties {
+				var out smithy.Properties
+				smithyauth.SetAuthOptions(&out, []*smithyauth.Option{
+					{
+						SchemeID: "sigv4",
+						SignerProperties: func() smithy.Properties {
+							var sp smithy.Properties
+							smithyhttp.SetSigV4SigningName(&sp, "networkmanager")
+							smithyhttp.SetSigV4ASigningName(&sp, "networkmanager")
+
+							smithyhttp.SetSigV4SigningRegion(&sp, "us-west-2")
+							return sp
+						}(),
+					},
+				})
+				return out
+			}(),
+		}, nil
+	case 18:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://networkmanager.us-west-2.")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+			Properties: func() smithy.Properties {
+				var out smithy.Properties
+				smithyauth.SetAuthOptions(&out, []*smithyauth.Option{
+					{
+						SchemeID: "sigv4",
+						SignerProperties: func() smithy.Properties {
+							var sp smithy.Properties
+							smithyhttp.SetSigV4SigningName(&sp, "networkmanager")
+							smithyhttp.SetSigV4ASigningName(&sp, "networkmanager")
+
+							smithyhttp.SetSigV4SigningRegion(&sp, "us-west-2")
+							return sp
+						}(),
+					},
+				})
+				return out
+			}(),
+		}, nil
+	case 19:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://networkmanager-fips.us-west-2.")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+			Properties: func() smithy.Properties {
+				var out smithy.Properties
+				smithyauth.SetAuthOptions(&out, []*smithyauth.Option{
+					{
+						SchemeID: "sigv4",
+						SignerProperties: func() smithy.Properties {
+							var sp smithy.Properties
+							smithyhttp.SetSigV4SigningName(&sp, "networkmanager")
+							smithyhttp.SetSigV4ASigningName(&sp, "networkmanager")
+
+							smithyhttp.SetSigV4SigningRegion(&sp, "us-west-2")
+							return sp
+						}(),
+					},
+				})
+				return out
+			}(),
+		}, nil
+	case 20:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://networkmanager.us-west-2.")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+			Properties: func() smithy.Properties {
+				var out smithy.Properties
+				smithyauth.SetAuthOptions(&out, []*smithyauth.Option{
+					{
+						SchemeID: "sigv4",
+						SignerProperties: func() smithy.Properties {
+							var sp smithy.Properties
+							smithyhttp.SetSigV4SigningName(&sp, "networkmanager")
+							smithyhttp.SetSigV4ASigningName(&sp, "networkmanager")
+
+							smithyhttp.SetSigV4SigningRegion(&sp, "us-west-2")
+							return sp
+						}(),
+					},
+				})
+				return out
+			}(),
+		}, nil
+	case 21:
 		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: Missing Region")
 	}
 	return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, invalid result index: %d", idx)
@@ -673,14 +915,15 @@ type endpointParamsBinder interface {
 func bindEndpointParams(ctx context.Context, input interface{}, options Options) (*EndpointParameters, error) {
 	params := &EndpointParameters{}
 
-	params.UseDualStack = aws.Bool(options.EndpointOptions.UseDualStackEndpoint == aws.DualStackEndpointStateEnabled)
-	params.UseFIPS = aws.Bool(options.EndpointOptions.UseFIPSEndpoint == aws.FIPSEndpointStateEnabled)
-	params.Endpoint = options.BaseEndpoint
 	region, err := bindRegion(options.Region)
 	if err != nil {
 		return nil, err
 	}
 	params.Region = region
+
+	params.UseDualStack = aws.Bool(options.EndpointOptions.UseDualStackEndpoint == aws.DualStackEndpointStateEnabled)
+	params.UseFIPS = aws.Bool(options.EndpointOptions.UseFIPSEndpoint == aws.FIPSEndpointStateEnabled)
+	params.Endpoint = options.BaseEndpoint
 
 	if b, ok := input.(endpointParamsBinder); ok {
 		b.bindEndpointParams(params)

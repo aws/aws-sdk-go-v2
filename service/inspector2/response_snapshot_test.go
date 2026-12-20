@@ -300,6 +300,11 @@ func TestCheckResponseSnapshot_BatchGetAccountStatus(t *testing.T) {
 						ErrorCode:    types.ErrorCode("ALREADY_ENABLED"),
 						ErrorMessage: ptr.String("__ErrorMessage__"),
 					},
+					Ami: &types.State{
+						Status:       types.Status("ENABLING"),
+						ErrorCode:    types.ErrorCode("ALREADY_ENABLED"),
+						ErrorMessage: ptr.String("__ErrorMessage__"),
+					},
 				},
 			},
 			{
@@ -335,6 +340,11 @@ func TestCheckResponseSnapshot_BatchGetAccountStatus(t *testing.T) {
 						ErrorCode:    types.ErrorCode("ALREADY_ENABLED"),
 						ErrorMessage: ptr.String("__ErrorMessage__"),
 					},
+					Ami: &types.State{
+						Status:       types.Status("ENABLING"),
+						ErrorCode:    types.ErrorCode("ALREADY_ENABLED"),
+						ErrorMessage: ptr.String("__ErrorMessage__"),
+					},
 				},
 			},
 		},
@@ -348,6 +358,7 @@ func TestCheckResponseSnapshot_BatchGetAccountStatus(t *testing.T) {
 					Lambda:         types.Status("ENABLING"),
 					LambdaCode:     types.Status("ENABLING"),
 					CodeRepository: types.Status("ENABLING"),
+					Ami:            types.Status("ENABLING"),
 				},
 				ErrorCode:    types.ErrorCode("ALREADY_ENABLED"),
 				ErrorMessage: ptr.String("__ErrorMessage__"),
@@ -361,6 +372,7 @@ func TestCheckResponseSnapshot_BatchGetAccountStatus(t *testing.T) {
 					Lambda:         types.Status("ENABLING"),
 					LambdaCode:     types.Status("ENABLING"),
 					CodeRepository: types.Status("ENABLING"),
+					Ami:            types.Status("ENABLING"),
 				},
 				ErrorCode:    types.ErrorCode("ALREADY_ENABLED"),
 				ErrorMessage: ptr.String("__ErrorMessage__"),
@@ -891,6 +903,20 @@ func TestCheckResponseSnapshot_CreateCodeSecurityIntegration(t *testing.T) {
 			Value: types.CreateGitLabSelfManagedIntegrationDetail{
 				InstanceUrl: ptr.String("__InstanceUrl__"),
 				AccessToken: ptr.String("__AccessToken__"),
+				VpcConfiguration: &types.CodeSecurityIntegrationVpcConfiguration{
+					VpcId:                  ptr.String("__VpcId__"),
+					VpcEndpointId:          ptr.String("__VpcEndpointId__"),
+					CodeConnectionsHostArn: ptr.String("__CodeConnectionsHostArn__"),
+					SubnetIds: []string{
+						"__Member__",
+						"__Member__",
+					},
+					SecurityGroups: []string{
+						"__Member__",
+						"__Member__",
+					},
+					TlsCertificate: ptr.String("__TlsCertificate__"),
+				},
 			},
 		},
 		Tags: map[string]string{
@@ -1375,6 +1401,19 @@ func TestCheckResponseSnapshot_CreateFilter(t *testing.T) {
 						Comparison: types.StringComparison("EQUALS"),
 						Value:      ptr.String("__Value__"),
 					},
+					RuntimeReachability: &types.RuntimeReachabilityFilter{
+						Comparison: types.RuntimeReachabilityComparison("EQUALS"),
+						Value:      types.RuntimeReachability("REACHABLE"),
+					},
+					RuntimeReachabilityReason: &types.RuntimeReachabilityReasonFilter{
+						Comparison: types.RuntimeReachabilityComparison("EQUALS"),
+						Value:      types.RuntimeReachabilityReason("PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH"),
+					},
+					PurlQualifier: &types.PurlQualifierFilter{
+						Comparison: types.MapComparison("EQUALS"),
+						Key:        types.PurlQualifierKey("arch"),
+						Value:      ptr.String("__Value__"),
+					},
 				},
 				{
 					Name: &types.StringFilter{
@@ -1407,6 +1446,19 @@ func TestCheckResponseSnapshot_CreateFilter(t *testing.T) {
 					},
 					FilePath: &types.StringFilter{
 						Comparison: types.StringComparison("EQUALS"),
+						Value:      ptr.String("__Value__"),
+					},
+					RuntimeReachability: &types.RuntimeReachabilityFilter{
+						Comparison: types.RuntimeReachabilityComparison("EQUALS"),
+						Value:      types.RuntimeReachability("REACHABLE"),
+					},
+					RuntimeReachabilityReason: &types.RuntimeReachabilityReasonFilter{
+						Comparison: types.RuntimeReachabilityComparison("EQUALS"),
+						Value:      types.RuntimeReachabilityReason("PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH"),
+					},
+					PurlQualifier: &types.PurlQualifierFilter{
+						Comparison: types.MapComparison("EQUALS"),
+						Key:        types.PurlQualifierKey("arch"),
 						Value:      ptr.String("__Value__"),
 					},
 				},
@@ -1542,6 +1594,46 @@ func TestCheckResponseSnapshot_CreateFilter(t *testing.T) {
 				},
 			},
 			CodeRepositoryProviderType: []types.StringFilter{
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+			},
+			MachineImageId: []types.StringFilter{
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+			},
+			MachineImageName: []types.StringFilter{
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+			},
+			MachineImageOwnerAccountId: []types.StringFilter{
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+			},
+			MachineImagePlatform: []types.StringFilter{
 				{
 					Comparison: types.StringComparison("EQUALS"),
 					Value:      ptr.String("__Value__"),
@@ -2116,6 +2208,19 @@ func TestCheckResponseSnapshot_CreateFindingsReport(t *testing.T) {
 						Comparison: types.StringComparison("EQUALS"),
 						Value:      ptr.String("__Value__"),
 					},
+					RuntimeReachability: &types.RuntimeReachabilityFilter{
+						Comparison: types.RuntimeReachabilityComparison("EQUALS"),
+						Value:      types.RuntimeReachability("REACHABLE"),
+					},
+					RuntimeReachabilityReason: &types.RuntimeReachabilityReasonFilter{
+						Comparison: types.RuntimeReachabilityComparison("EQUALS"),
+						Value:      types.RuntimeReachabilityReason("PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH"),
+					},
+					PurlQualifier: &types.PurlQualifierFilter{
+						Comparison: types.MapComparison("EQUALS"),
+						Key:        types.PurlQualifierKey("arch"),
+						Value:      ptr.String("__Value__"),
+					},
 				},
 				{
 					Name: &types.StringFilter{
@@ -2148,6 +2253,19 @@ func TestCheckResponseSnapshot_CreateFindingsReport(t *testing.T) {
 					},
 					FilePath: &types.StringFilter{
 						Comparison: types.StringComparison("EQUALS"),
+						Value:      ptr.String("__Value__"),
+					},
+					RuntimeReachability: &types.RuntimeReachabilityFilter{
+						Comparison: types.RuntimeReachabilityComparison("EQUALS"),
+						Value:      types.RuntimeReachability("REACHABLE"),
+					},
+					RuntimeReachabilityReason: &types.RuntimeReachabilityReasonFilter{
+						Comparison: types.RuntimeReachabilityComparison("EQUALS"),
+						Value:      types.RuntimeReachabilityReason("PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH"),
+					},
+					PurlQualifier: &types.PurlQualifierFilter{
+						Comparison: types.MapComparison("EQUALS"),
+						Key:        types.PurlQualifierKey("arch"),
 						Value:      ptr.String("__Value__"),
 					},
 				},
@@ -2283,6 +2401,46 @@ func TestCheckResponseSnapshot_CreateFindingsReport(t *testing.T) {
 				},
 			},
 			CodeRepositoryProviderType: []types.StringFilter{
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+			},
+			MachineImageId: []types.StringFilter{
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+			},
+			MachineImageName: []types.StringFilter{
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+			},
+			MachineImageOwnerAccountId: []types.StringFilter{
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+			},
+			MachineImagePlatform: []types.StringFilter{
 				{
 					Comparison: types.StringComparison("EQUALS"),
 					Value:      ptr.String("__Value__"),
@@ -2485,9 +2643,10 @@ func TestCheckResponseSnapshot_CreateFindingsReport(t *testing.T) {
 		},
 		ReportFormat: types.ReportFormat("CSV"),
 		S3Destination: &types.Destination{
-			BucketName: ptr.String("__BucketName__"),
-			KeyPrefix:  ptr.String("__KeyPrefix__"),
-			KmsKeyArn:  ptr.String("__KmsKeyArn__"),
+			BucketName:          ptr.String("__BucketName__"),
+			KeyPrefix:           ptr.String("__KeyPrefix__"),
+			KmsKeyArn:           ptr.String("__KmsKeyArn__"),
+			ExpectedBucketOwner: ptr.String("__ExpectedBucketOwner__"),
 		},
 	})
 	if err != nil {
@@ -2713,9 +2872,10 @@ func TestCheckResponseSnapshot_CreateSbomExport(t *testing.T) {
 		},
 		ReportFormat: types.SbomReportFormat("CYCLONEDX_1_4"),
 		S3Destination: &types.Destination{
-			BucketName: ptr.String("__BucketName__"),
-			KeyPrefix:  ptr.String("__KeyPrefix__"),
-			KmsKeyArn:  ptr.String("__KmsKeyArn__"),
+			BucketName:          ptr.String("__BucketName__"),
+			KeyPrefix:           ptr.String("__KeyPrefix__"),
+			KmsKeyArn:           ptr.String("__KmsKeyArn__"),
+			ExpectedBucketOwner: ptr.String("__ExpectedBucketOwner__"),
 		},
 	})
 	if err != nil {
@@ -2847,6 +3007,7 @@ func TestCheckResponseSnapshot_DescribeOrganizationConfiguration(t *testing.T) {
 			Lambda:         ptr.Bool(true),
 			LambdaCode:     ptr.Bool(true),
 			CodeRepository: ptr.Bool(true),
+			Ami:            ptr.Bool(true),
 		},
 		MaxAccountLimitReached: ptr.Bool(true),
 	}
@@ -2879,6 +3040,7 @@ func TestCheckResponseSnapshot_Disable(t *testing.T) {
 					Lambda:         types.Status("ENABLING"),
 					LambdaCode:     types.Status("ENABLING"),
 					CodeRepository: types.Status("ENABLING"),
+					Ami:            types.Status("ENABLING"),
 				},
 			},
 			{
@@ -2890,6 +3052,7 @@ func TestCheckResponseSnapshot_Disable(t *testing.T) {
 					Lambda:         types.Status("ENABLING"),
 					LambdaCode:     types.Status("ENABLING"),
 					CodeRepository: types.Status("ENABLING"),
+					Ami:            types.Status("ENABLING"),
 				},
 			},
 		},
@@ -2903,6 +3066,7 @@ func TestCheckResponseSnapshot_Disable(t *testing.T) {
 					Lambda:         types.Status("ENABLING"),
 					LambdaCode:     types.Status("ENABLING"),
 					CodeRepository: types.Status("ENABLING"),
+					Ami:            types.Status("ENABLING"),
 				},
 				ErrorCode:    types.ErrorCode("ALREADY_ENABLED"),
 				ErrorMessage: ptr.String("__ErrorMessage__"),
@@ -2916,6 +3080,7 @@ func TestCheckResponseSnapshot_Disable(t *testing.T) {
 					Lambda:         types.Status("ENABLING"),
 					LambdaCode:     types.Status("ENABLING"),
 					CodeRepository: types.Status("ENABLING"),
+					Ami:            types.Status("ENABLING"),
 				},
 				ErrorCode:    types.ErrorCode("ALREADY_ENABLED"),
 				ErrorMessage: ptr.String("__ErrorMessage__"),
@@ -3006,6 +3171,7 @@ func TestCheckResponseSnapshot_Enable(t *testing.T) {
 					Lambda:         types.Status("ENABLING"),
 					LambdaCode:     types.Status("ENABLING"),
 					CodeRepository: types.Status("ENABLING"),
+					Ami:            types.Status("ENABLING"),
 				},
 			},
 			{
@@ -3017,6 +3183,7 @@ func TestCheckResponseSnapshot_Enable(t *testing.T) {
 					Lambda:         types.Status("ENABLING"),
 					LambdaCode:     types.Status("ENABLING"),
 					CodeRepository: types.Status("ENABLING"),
+					Ami:            types.Status("ENABLING"),
 				},
 			},
 		},
@@ -3030,6 +3197,7 @@ func TestCheckResponseSnapshot_Enable(t *testing.T) {
 					Lambda:         types.Status("ENABLING"),
 					LambdaCode:     types.Status("ENABLING"),
 					CodeRepository: types.Status("ENABLING"),
+					Ami:            types.Status("ENABLING"),
 				},
 				ErrorCode:    types.ErrorCode("ALREADY_ENABLED"),
 				ErrorMessage: ptr.String("__ErrorMessage__"),
@@ -3043,6 +3211,7 @@ func TestCheckResponseSnapshot_Enable(t *testing.T) {
 					Lambda:         types.Status("ENABLING"),
 					LambdaCode:     types.Status("ENABLING"),
 					CodeRepository: types.Status("ENABLING"),
+					Ami:            types.Status("ENABLING"),
 				},
 				ErrorCode:    types.ErrorCode("ALREADY_ENABLED"),
 				ErrorMessage: ptr.String("__ErrorMessage__"),
@@ -3333,6 +3502,21 @@ func TestCheckResponseSnapshot_GetCodeSecurityIntegration(t *testing.T) {
 		CreatedOn:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		LastUpdateOn:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		AuthorizationUrl: ptr.String("__AuthorizationUrl__"),
+		VpcConfiguration: &types.CodeSecurityIntegrationVpcConfiguration{
+			VpcId:                  ptr.String("__VpcId__"),
+			VpcEndpointId:          ptr.String("__VpcEndpointId__"),
+			CodeConnectionsHostArn: ptr.String("__CodeConnectionsHostArn__"),
+			SubnetIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			SecurityGroups: []string{
+				"__Member__",
+				"__Member__",
+			},
+			TlsCertificate: ptr.String("__TlsCertificate__"),
+		},
+		InstanceUrl: ptr.String("__InstanceUrl__"),
 		Tags: map[string]string{
 			"key0": "__Value__",
 		},
@@ -3465,6 +3649,27 @@ func TestCheckResponseSnapshot_GetConfiguration(t *testing.T) {
 				Status:      types.VMScannerStatus("SUCCESS"),
 			},
 		},
+		AmiConfiguration: &types.AmiConfigurationState{
+			LastLaunchedWithin: types.AmiScanDuration("DAYS_180"),
+			CreatedWithin:      types.AmiScanDuration("DAYS_180"),
+			ScanModeConfiguration: &types.AmiScanModeConfiguration{
+				ScanMode: types.AmiScanMode("SCAN_ALL"),
+				Tags: []types.AmiTagFilter{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				ExcludeCopiedAmis:    ptr.Bool(true),
+				ExcludeBackupDlmAmis: ptr.Bool(true),
+			},
+			Status:    types.AmiConfigurationStatus("SUCCESS"),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetConfiguration.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -3570,9 +3775,10 @@ func TestCheckResponseSnapshot_GetFindingsReportStatus(t *testing.T) {
 		ErrorCode:    types.ReportingErrorCode("INTERNAL_ERROR"),
 		ErrorMessage: ptr.String("__ErrorMessage__"),
 		Destination: &types.Destination{
-			BucketName: ptr.String("__BucketName__"),
-			KeyPrefix:  ptr.String("__KeyPrefix__"),
-			KmsKeyArn:  ptr.String("__KmsKeyArn__"),
+			BucketName:          ptr.String("__BucketName__"),
+			KeyPrefix:           ptr.String("__KeyPrefix__"),
+			KmsKeyArn:           ptr.String("__KmsKeyArn__"),
+			ExpectedBucketOwner: ptr.String("__ExpectedBucketOwner__"),
 		},
 		FilterCriteria: &types.FilterCriteria{
 			FindingArn: []types.StringFilter{
@@ -3921,6 +4127,19 @@ func TestCheckResponseSnapshot_GetFindingsReportStatus(t *testing.T) {
 						Comparison: types.StringComparison("EQUALS"),
 						Value:      ptr.String("__Value__"),
 					},
+					RuntimeReachability: &types.RuntimeReachabilityFilter{
+						Comparison: types.RuntimeReachabilityComparison("EQUALS"),
+						Value:      types.RuntimeReachability("REACHABLE"),
+					},
+					RuntimeReachabilityReason: &types.RuntimeReachabilityReasonFilter{
+						Comparison: types.RuntimeReachabilityComparison("EQUALS"),
+						Value:      types.RuntimeReachabilityReason("PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH"),
+					},
+					PurlQualifier: &types.PurlQualifierFilter{
+						Comparison: types.MapComparison("EQUALS"),
+						Key:        types.PurlQualifierKey("arch"),
+						Value:      ptr.String("__Value__"),
+					},
 				},
 				{
 					Name: &types.StringFilter{
@@ -3953,6 +4172,19 @@ func TestCheckResponseSnapshot_GetFindingsReportStatus(t *testing.T) {
 					},
 					FilePath: &types.StringFilter{
 						Comparison: types.StringComparison("EQUALS"),
+						Value:      ptr.String("__Value__"),
+					},
+					RuntimeReachability: &types.RuntimeReachabilityFilter{
+						Comparison: types.RuntimeReachabilityComparison("EQUALS"),
+						Value:      types.RuntimeReachability("REACHABLE"),
+					},
+					RuntimeReachabilityReason: &types.RuntimeReachabilityReasonFilter{
+						Comparison: types.RuntimeReachabilityComparison("EQUALS"),
+						Value:      types.RuntimeReachabilityReason("PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH"),
+					},
+					PurlQualifier: &types.PurlQualifierFilter{
+						Comparison: types.MapComparison("EQUALS"),
+						Key:        types.PurlQualifierKey("arch"),
 						Value:      ptr.String("__Value__"),
 					},
 				},
@@ -4088,6 +4320,46 @@ func TestCheckResponseSnapshot_GetFindingsReportStatus(t *testing.T) {
 				},
 			},
 			CodeRepositoryProviderType: []types.StringFilter{
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+			},
+			MachineImageId: []types.StringFilter{
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+			},
+			MachineImageName: []types.StringFilter{
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+			},
+			MachineImageOwnerAccountId: []types.StringFilter{
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+			},
+			MachineImagePlatform: []types.StringFilter{
 				{
 					Comparison: types.StringComparison("EQUALS"),
 					Value:      ptr.String("__Value__"),
@@ -4336,6 +4608,37 @@ func TestCheckResponseSnapshot_GetMember(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetOnDemandScanStatus(t *testing.T) {
+	want := &GetOnDemandScanStatusOutput{
+		ScanId:           ptr.String("__ScanId__"),
+		ResourceId:       ptr.String("__ResourceId__"),
+		ResourceType:     types.OnDemandResourceType("AMI"),
+		ScanStatus:       types.OnDemandScanStatus("IN_PROGRESS"),
+		ScanStatusReason: types.OnDemandScanStatusReason("ACCESS_DENIED"),
+		StartedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CompletedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetOnDemandScanStatus.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetOnDemandScanStatus(context.Background(), &GetOnDemandScanStatusInput{
+		ResourceId:   ptr.String("__ResourceId__"),
+		ScanId:       ptr.String("__ScanId__"),
+		ResourceType: types.OnDemandResourceType("AMI"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetOnDemandScanStatus.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetSbomExport(t *testing.T) {
 	want := &GetSbomExportOutput{
 		ReportId:     ptr.String("__ReportId__"),
@@ -4344,9 +4647,10 @@ func TestCheckResponseSnapshot_GetSbomExport(t *testing.T) {
 		ErrorCode:    types.ReportingErrorCode("INTERNAL_ERROR"),
 		ErrorMessage: ptr.String("__ErrorMessage__"),
 		S3Destination: &types.Destination{
-			BucketName: ptr.String("__BucketName__"),
-			KeyPrefix:  ptr.String("__KeyPrefix__"),
-			KmsKeyArn:  ptr.String("__KmsKeyArn__"),
+			BucketName:          ptr.String("__BucketName__"),
+			KeyPrefix:           ptr.String("__KeyPrefix__"),
+			KmsKeyArn:           ptr.String("__KmsKeyArn__"),
+			ExpectedBucketOwner: ptr.String("__ExpectedBucketOwner__"),
 		},
 		FilterCriteria: &types.ResourceFilterCriteria{
 			AccountId: []types.ResourceStringFilter{
@@ -5426,6 +5730,39 @@ func TestCheckResponseSnapshot_ListConnectors(t *testing.T) {
 					"key0": "__Value__",
 				},
 				AutoInstallVMScanner: ptr.Bool(true),
+				GcpRegions: []string{
+					"__Member__",
+					"__Member__",
+				},
+				GcpScopeConfiguration: &types.GcpScopeConfiguration{
+					VmScanning: &types.GcpCapabilityScope{
+						ScopeType: types.ScopeType("TENANT"),
+						ScopeValues: []string{
+							"__Member__",
+							"__Member__",
+						},
+						State:       types.ScopeState("ACTIVE"),
+						StateReason: ptr.String("__StateReason__"),
+					},
+					ContainerImageScanning: &types.GcpCapabilityScope{
+						ScopeType: types.ScopeType("TENANT"),
+						ScopeValues: []string{
+							"__Member__",
+							"__Member__",
+						},
+						State:       types.ScopeState("ACTIVE"),
+						StateReason: ptr.String("__StateReason__"),
+					},
+					ServerlessScanning: &types.GcpCapabilityScope{
+						ScopeType: types.ScopeType("TENANT"),
+						ScopeValues: []string{
+							"__Member__",
+							"__Member__",
+						},
+						State:       types.ScopeState("ACTIVE"),
+						StateReason: ptr.String("__StateReason__"),
+					},
+				},
 			},
 			{
 				ConnectorArn:           ptr.String("__ConnectorArn__"),
@@ -5479,6 +5816,39 @@ func TestCheckResponseSnapshot_ListConnectors(t *testing.T) {
 					"key0": "__Value__",
 				},
 				AutoInstallVMScanner: ptr.Bool(true),
+				GcpRegions: []string{
+					"__Member__",
+					"__Member__",
+				},
+				GcpScopeConfiguration: &types.GcpScopeConfiguration{
+					VmScanning: &types.GcpCapabilityScope{
+						ScopeType: types.ScopeType("TENANT"),
+						ScopeValues: []string{
+							"__Member__",
+							"__Member__",
+						},
+						State:       types.ScopeState("ACTIVE"),
+						StateReason: ptr.String("__StateReason__"),
+					},
+					ContainerImageScanning: &types.GcpCapabilityScope{
+						ScopeType: types.ScopeType("TENANT"),
+						ScopeValues: []string{
+							"__Member__",
+							"__Member__",
+						},
+						State:       types.ScopeState("ACTIVE"),
+						StateReason: ptr.String("__StateReason__"),
+					},
+					ServerlessScanning: &types.GcpCapabilityScope{
+						ScopeType: types.ScopeType("TENANT"),
+						ScopeValues: []string{
+							"__Member__",
+							"__Member__",
+						},
+						State:       types.ScopeState("ACTIVE"),
+						StateReason: ptr.String("__StateReason__"),
+					},
+				},
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -5680,6 +6050,12 @@ func TestCheckResponseSnapshot_ListCoverage(t *testing.T) {
 							"key0": "__Value__",
 						},
 					},
+					MachineImage: &types.MachineImageMetadata{
+						Tags: map[string]string{
+							"key0": "__Value__",
+						},
+						Platform: types.MachineImagePlatform("WINDOWS"),
+					},
 				},
 				LastScannedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				ScanMode:          types.ScanMode("EC2_SSM_AGENT_BASED"),
@@ -5809,6 +6185,12 @@ func TestCheckResponseSnapshot_ListCoverage(t *testing.T) {
 						FunctionTags: map[string]string{
 							"key0": "__Value__",
 						},
+					},
+					MachineImage: &types.MachineImageMetadata{
+						Tags: map[string]string{
+							"key0": "__Value__",
+						},
+						Platform: types.MachineImagePlatform("WINDOWS"),
 					},
 				},
 				LastScannedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -5954,6 +6336,18 @@ func TestCheckResponseSnapshot_ListCoverage(t *testing.T) {
 				},
 				{
 					Comparison: types.CoverageStringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+			},
+			MachineImageTags: []types.CoverageMapFilter{
+				{
+					Comparison: types.CoverageMapComparison("EQUALS"),
+					Key:        ptr.String("__Key__"),
+					Value:      ptr.String("__Value__"),
+				},
+				{
+					Comparison: types.CoverageMapComparison("EQUALS"),
+					Key:        ptr.String("__Key__"),
 					Value:      ptr.String("__Value__"),
 				},
 			},
@@ -6317,6 +6711,18 @@ func TestCheckResponseSnapshot_ListCoverageStatistics(t *testing.T) {
 				},
 				{
 					Comparison: types.CoverageStringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+			},
+			MachineImageTags: []types.CoverageMapFilter{
+				{
+					Comparison: types.CoverageMapComparison("EQUALS"),
+					Key:        ptr.String("__Key__"),
+					Value:      ptr.String("__Value__"),
+				},
+				{
+					Comparison: types.CoverageMapComparison("EQUALS"),
+					Key:        ptr.String("__Key__"),
 					Value:      ptr.String("__Value__"),
 				},
 			},
@@ -6924,6 +7330,19 @@ func TestCheckResponseSnapshot_ListFilters(t *testing.T) {
 								Comparison: types.StringComparison("EQUALS"),
 								Value:      ptr.String("__Value__"),
 							},
+							RuntimeReachability: &types.RuntimeReachabilityFilter{
+								Comparison: types.RuntimeReachabilityComparison("EQUALS"),
+								Value:      types.RuntimeReachability("REACHABLE"),
+							},
+							RuntimeReachabilityReason: &types.RuntimeReachabilityReasonFilter{
+								Comparison: types.RuntimeReachabilityComparison("EQUALS"),
+								Value:      types.RuntimeReachabilityReason("PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH"),
+							},
+							PurlQualifier: &types.PurlQualifierFilter{
+								Comparison: types.MapComparison("EQUALS"),
+								Key:        types.PurlQualifierKey("arch"),
+								Value:      ptr.String("__Value__"),
+							},
 						},
 						{
 							Name: &types.StringFilter{
@@ -6956,6 +7375,19 @@ func TestCheckResponseSnapshot_ListFilters(t *testing.T) {
 							},
 							FilePath: &types.StringFilter{
 								Comparison: types.StringComparison("EQUALS"),
+								Value:      ptr.String("__Value__"),
+							},
+							RuntimeReachability: &types.RuntimeReachabilityFilter{
+								Comparison: types.RuntimeReachabilityComparison("EQUALS"),
+								Value:      types.RuntimeReachability("REACHABLE"),
+							},
+							RuntimeReachabilityReason: &types.RuntimeReachabilityReasonFilter{
+								Comparison: types.RuntimeReachabilityComparison("EQUALS"),
+								Value:      types.RuntimeReachabilityReason("PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH"),
+							},
+							PurlQualifier: &types.PurlQualifierFilter{
+								Comparison: types.MapComparison("EQUALS"),
+								Key:        types.PurlQualifierKey("arch"),
 								Value:      ptr.String("__Value__"),
 							},
 						},
@@ -7091,6 +7523,46 @@ func TestCheckResponseSnapshot_ListFilters(t *testing.T) {
 						},
 					},
 					CodeRepositoryProviderType: []types.StringFilter{
+						{
+							Comparison: types.StringComparison("EQUALS"),
+							Value:      ptr.String("__Value__"),
+						},
+						{
+							Comparison: types.StringComparison("EQUALS"),
+							Value:      ptr.String("__Value__"),
+						},
+					},
+					MachineImageId: []types.StringFilter{
+						{
+							Comparison: types.StringComparison("EQUALS"),
+							Value:      ptr.String("__Value__"),
+						},
+						{
+							Comparison: types.StringComparison("EQUALS"),
+							Value:      ptr.String("__Value__"),
+						},
+					},
+					MachineImageName: []types.StringFilter{
+						{
+							Comparison: types.StringComparison("EQUALS"),
+							Value:      ptr.String("__Value__"),
+						},
+						{
+							Comparison: types.StringComparison("EQUALS"),
+							Value:      ptr.String("__Value__"),
+						},
+					},
+					MachineImageOwnerAccountId: []types.StringFilter{
+						{
+							Comparison: types.StringComparison("EQUALS"),
+							Value:      ptr.String("__Value__"),
+						},
+						{
+							Comparison: types.StringComparison("EQUALS"),
+							Value:      ptr.String("__Value__"),
+						},
+					},
+					MachineImagePlatform: []types.StringFilter{
 						{
 							Comparison: types.StringComparison("EQUALS"),
 							Value:      ptr.String("__Value__"),
@@ -7651,6 +8123,19 @@ func TestCheckResponseSnapshot_ListFilters(t *testing.T) {
 								Comparison: types.StringComparison("EQUALS"),
 								Value:      ptr.String("__Value__"),
 							},
+							RuntimeReachability: &types.RuntimeReachabilityFilter{
+								Comparison: types.RuntimeReachabilityComparison("EQUALS"),
+								Value:      types.RuntimeReachability("REACHABLE"),
+							},
+							RuntimeReachabilityReason: &types.RuntimeReachabilityReasonFilter{
+								Comparison: types.RuntimeReachabilityComparison("EQUALS"),
+								Value:      types.RuntimeReachabilityReason("PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH"),
+							},
+							PurlQualifier: &types.PurlQualifierFilter{
+								Comparison: types.MapComparison("EQUALS"),
+								Key:        types.PurlQualifierKey("arch"),
+								Value:      ptr.String("__Value__"),
+							},
 						},
 						{
 							Name: &types.StringFilter{
@@ -7683,6 +8168,19 @@ func TestCheckResponseSnapshot_ListFilters(t *testing.T) {
 							},
 							FilePath: &types.StringFilter{
 								Comparison: types.StringComparison("EQUALS"),
+								Value:      ptr.String("__Value__"),
+							},
+							RuntimeReachability: &types.RuntimeReachabilityFilter{
+								Comparison: types.RuntimeReachabilityComparison("EQUALS"),
+								Value:      types.RuntimeReachability("REACHABLE"),
+							},
+							RuntimeReachabilityReason: &types.RuntimeReachabilityReasonFilter{
+								Comparison: types.RuntimeReachabilityComparison("EQUALS"),
+								Value:      types.RuntimeReachabilityReason("PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH"),
+							},
+							PurlQualifier: &types.PurlQualifierFilter{
+								Comparison: types.MapComparison("EQUALS"),
+								Key:        types.PurlQualifierKey("arch"),
 								Value:      ptr.String("__Value__"),
 							},
 						},
@@ -7818,6 +8316,46 @@ func TestCheckResponseSnapshot_ListFilters(t *testing.T) {
 						},
 					},
 					CodeRepositoryProviderType: []types.StringFilter{
+						{
+							Comparison: types.StringComparison("EQUALS"),
+							Value:      ptr.String("__Value__"),
+						},
+						{
+							Comparison: types.StringComparison("EQUALS"),
+							Value:      ptr.String("__Value__"),
+						},
+					},
+					MachineImageId: []types.StringFilter{
+						{
+							Comparison: types.StringComparison("EQUALS"),
+							Value:      ptr.String("__Value__"),
+						},
+						{
+							Comparison: types.StringComparison("EQUALS"),
+							Value:      ptr.String("__Value__"),
+						},
+					},
+					MachineImageName: []types.StringFilter{
+						{
+							Comparison: types.StringComparison("EQUALS"),
+							Value:      ptr.String("__Value__"),
+						},
+						{
+							Comparison: types.StringComparison("EQUALS"),
+							Value:      ptr.String("__Value__"),
+						},
+					},
+					MachineImageOwnerAccountId: []types.StringFilter{
+						{
+							Comparison: types.StringComparison("EQUALS"),
+							Value:      ptr.String("__Value__"),
+						},
+						{
+							Comparison: types.StringComparison("EQUALS"),
+							Value:      ptr.String("__Value__"),
+						},
+					},
+					MachineImagePlatform: []types.StringFilter{
 						{
 							Comparison: types.StringComparison("EQUALS"),
 							Value:      ptr.String("__Value__"),
@@ -8063,10 +8601,13 @@ func TestCheckResponseSnapshot_ListFindingAggregations(t *testing.T) {
 				Value: types.AccountAggregationResponse{
 					AccountId: ptr.String("__AccountId__"),
 					SeverityCounts: &types.SeverityCounts{
-						All:      ptr.Int64(1),
-						Medium:   ptr.Int64(1),
-						High:     ptr.Int64(1),
-						Critical: ptr.Int64(1),
+						All:           ptr.Int64(1),
+						Medium:        ptr.Int64(1),
+						High:          ptr.Int64(1),
+						Critical:      ptr.Int64(1),
+						Low:           ptr.Int64(1),
+						Informational: ptr.Int64(1),
+						Untriaged:     ptr.Int64(1),
 					},
 					ExploitAvailableCount: ptr.Int64(1),
 					FixAvailableCount:     ptr.Int64(1),
@@ -8076,10 +8617,13 @@ func TestCheckResponseSnapshot_ListFindingAggregations(t *testing.T) {
 				Value: types.AccountAggregationResponse{
 					AccountId: ptr.String("__AccountId__"),
 					SeverityCounts: &types.SeverityCounts{
-						All:      ptr.Int64(1),
-						Medium:   ptr.Int64(1),
-						High:     ptr.Int64(1),
-						Critical: ptr.Int64(1),
+						All:           ptr.Int64(1),
+						Medium:        ptr.Int64(1),
+						High:          ptr.Int64(1),
+						Critical:      ptr.Int64(1),
+						Low:           ptr.Int64(1),
+						Informational: ptr.Int64(1),
+						Untriaged:     ptr.Int64(1),
 					},
 					ExploitAvailableCount: ptr.Int64(1),
 					FixAvailableCount:     ptr.Int64(1),
@@ -8224,6 +8768,19 @@ func TestCheckResponseSnapshot_ListFindings(t *testing.T) {
 								IntegrationArn: ptr.String("__IntegrationArn__"),
 								ProviderType:   types.CodeRepositoryProviderType("GITHUB"),
 							},
+							MachineImage: &types.MachineImageDetails{
+								MachineImageId:     ptr.String("__MachineImageId__"),
+								Name:               ptr.String("__Name__"),
+								OwnerAccountId:     ptr.String("__OwnerAccountId__"),
+								Platform:           ptr.String("__Platform__"),
+								Architecture:       types.Architecture("X86_64"),
+								CreationDate:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+								State:              ptr.String("__State__"),
+								IsPublic:           ptr.Bool(true),
+								RootDeviceType:     ptr.String("__RootDeviceType__"),
+								VirtualizationType: ptr.String("__VirtualizationType__"),
+								SourceResourceId:   ptr.String("__SourceResourceId__"),
+							},
 							Vm: &types.Vm{
 								Type:             ptr.String("__Type__"),
 								VmName:           ptr.String("__VmName__"),
@@ -8371,6 +8928,19 @@ func TestCheckResponseSnapshot_ListFindings(t *testing.T) {
 								IntegrationArn: ptr.String("__IntegrationArn__"),
 								ProviderType:   types.CodeRepositoryProviderType("GITHUB"),
 							},
+							MachineImage: &types.MachineImageDetails{
+								MachineImageId:     ptr.String("__MachineImageId__"),
+								Name:               ptr.String("__Name__"),
+								OwnerAccountId:     ptr.String("__OwnerAccountId__"),
+								Platform:           ptr.String("__Platform__"),
+								Architecture:       types.Architecture("X86_64"),
+								CreationDate:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+								State:              ptr.String("__State__"),
+								IsPublic:           ptr.Bool(true),
+								RootDeviceType:     ptr.String("__RootDeviceType__"),
+								VirtualizationType: ptr.String("__VirtualizationType__"),
+								SourceResourceId:   ptr.String("__SourceResourceId__"),
+							},
 							Vm: &types.Vm{
 								Type:             ptr.String("__Type__"),
 								VmName:           ptr.String("__VmName__"),
@@ -8489,30 +9059,36 @@ func TestCheckResponseSnapshot_ListFindings(t *testing.T) {
 					VulnerabilityId: ptr.String("__VulnerabilityId__"),
 					VulnerablePackages: []types.VulnerablePackage{
 						{
-							Name:                 ptr.String("__Name__"),
-							Version:              ptr.String("__Version__"),
-							SourceLayerHash:      ptr.String("__SourceLayerHash__"),
-							Epoch:                1,
-							Release:              ptr.String("__Release__"),
-							Arch:                 ptr.String("__Arch__"),
-							PackageManager:       types.PackageManager("BUNDLER"),
-							FilePath:             ptr.String("__FilePath__"),
-							FixedInVersion:       ptr.String("__FixedInVersion__"),
-							Remediation:          ptr.String("__Remediation__"),
-							SourceLambdaLayerArn: ptr.String("__SourceLambdaLayerArn__"),
+							Name:                      ptr.String("__Name__"),
+							Version:                   ptr.String("__Version__"),
+							SourceLayerHash:           ptr.String("__SourceLayerHash__"),
+							Epoch:                     1,
+							Release:                   ptr.String("__Release__"),
+							Arch:                      ptr.String("__Arch__"),
+							PackageManager:            types.PackageManager("BUNDLER"),
+							FilePath:                  ptr.String("__FilePath__"),
+							FixedInVersion:            ptr.String("__FixedInVersion__"),
+							Remediation:               ptr.String("__Remediation__"),
+							SourceLambdaLayerArn:      ptr.String("__SourceLambdaLayerArn__"),
+							RuntimeReachability:       types.RuntimeReachability("REACHABLE"),
+							RuntimeReachabilityReason: types.RuntimeReachabilityReason("PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH"),
+							Purl:                      ptr.String("__Purl__"),
 						},
 						{
-							Name:                 ptr.String("__Name__"),
-							Version:              ptr.String("__Version__"),
-							SourceLayerHash:      ptr.String("__SourceLayerHash__"),
-							Epoch:                1,
-							Release:              ptr.String("__Release__"),
-							Arch:                 ptr.String("__Arch__"),
-							PackageManager:       types.PackageManager("BUNDLER"),
-							FilePath:             ptr.String("__FilePath__"),
-							FixedInVersion:       ptr.String("__FixedInVersion__"),
-							Remediation:          ptr.String("__Remediation__"),
-							SourceLambdaLayerArn: ptr.String("__SourceLambdaLayerArn__"),
+							Name:                      ptr.String("__Name__"),
+							Version:                   ptr.String("__Version__"),
+							SourceLayerHash:           ptr.String("__SourceLayerHash__"),
+							Epoch:                     1,
+							Release:                   ptr.String("__Release__"),
+							Arch:                      ptr.String("__Arch__"),
+							PackageManager:            types.PackageManager("BUNDLER"),
+							FilePath:                  ptr.String("__FilePath__"),
+							FixedInVersion:            ptr.String("__FixedInVersion__"),
+							Remediation:               ptr.String("__Remediation__"),
+							SourceLambdaLayerArn:      ptr.String("__SourceLambdaLayerArn__"),
+							RuntimeReachability:       types.RuntimeReachability("REACHABLE"),
+							RuntimeReachabilityReason: types.RuntimeReachabilityReason("PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH"),
+							Purl:                      ptr.String("__Purl__"),
 						},
 					},
 					Source: ptr.String("__Source__"),
@@ -8669,6 +9245,19 @@ func TestCheckResponseSnapshot_ListFindings(t *testing.T) {
 								IntegrationArn: ptr.String("__IntegrationArn__"),
 								ProviderType:   types.CodeRepositoryProviderType("GITHUB"),
 							},
+							MachineImage: &types.MachineImageDetails{
+								MachineImageId:     ptr.String("__MachineImageId__"),
+								Name:               ptr.String("__Name__"),
+								OwnerAccountId:     ptr.String("__OwnerAccountId__"),
+								Platform:           ptr.String("__Platform__"),
+								Architecture:       types.Architecture("X86_64"),
+								CreationDate:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+								State:              ptr.String("__State__"),
+								IsPublic:           ptr.Bool(true),
+								RootDeviceType:     ptr.String("__RootDeviceType__"),
+								VirtualizationType: ptr.String("__VirtualizationType__"),
+								SourceResourceId:   ptr.String("__SourceResourceId__"),
+							},
 							Vm: &types.Vm{
 								Type:             ptr.String("__Type__"),
 								VmName:           ptr.String("__VmName__"),
@@ -8816,6 +9405,19 @@ func TestCheckResponseSnapshot_ListFindings(t *testing.T) {
 								IntegrationArn: ptr.String("__IntegrationArn__"),
 								ProviderType:   types.CodeRepositoryProviderType("GITHUB"),
 							},
+							MachineImage: &types.MachineImageDetails{
+								MachineImageId:     ptr.String("__MachineImageId__"),
+								Name:               ptr.String("__Name__"),
+								OwnerAccountId:     ptr.String("__OwnerAccountId__"),
+								Platform:           ptr.String("__Platform__"),
+								Architecture:       types.Architecture("X86_64"),
+								CreationDate:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+								State:              ptr.String("__State__"),
+								IsPublic:           ptr.Bool(true),
+								RootDeviceType:     ptr.String("__RootDeviceType__"),
+								VirtualizationType: ptr.String("__VirtualizationType__"),
+								SourceResourceId:   ptr.String("__SourceResourceId__"),
+							},
 							Vm: &types.Vm{
 								Type:             ptr.String("__Type__"),
 								VmName:           ptr.String("__VmName__"),
@@ -8934,30 +9536,36 @@ func TestCheckResponseSnapshot_ListFindings(t *testing.T) {
 					VulnerabilityId: ptr.String("__VulnerabilityId__"),
 					VulnerablePackages: []types.VulnerablePackage{
 						{
-							Name:                 ptr.String("__Name__"),
-							Version:              ptr.String("__Version__"),
-							SourceLayerHash:      ptr.String("__SourceLayerHash__"),
-							Epoch:                1,
-							Release:              ptr.String("__Release__"),
-							Arch:                 ptr.String("__Arch__"),
-							PackageManager:       types.PackageManager("BUNDLER"),
-							FilePath:             ptr.String("__FilePath__"),
-							FixedInVersion:       ptr.String("__FixedInVersion__"),
-							Remediation:          ptr.String("__Remediation__"),
-							SourceLambdaLayerArn: ptr.String("__SourceLambdaLayerArn__"),
+							Name:                      ptr.String("__Name__"),
+							Version:                   ptr.String("__Version__"),
+							SourceLayerHash:           ptr.String("__SourceLayerHash__"),
+							Epoch:                     1,
+							Release:                   ptr.String("__Release__"),
+							Arch:                      ptr.String("__Arch__"),
+							PackageManager:            types.PackageManager("BUNDLER"),
+							FilePath:                  ptr.String("__FilePath__"),
+							FixedInVersion:            ptr.String("__FixedInVersion__"),
+							Remediation:               ptr.String("__Remediation__"),
+							SourceLambdaLayerArn:      ptr.String("__SourceLambdaLayerArn__"),
+							RuntimeReachability:       types.RuntimeReachability("REACHABLE"),
+							RuntimeReachabilityReason: types.RuntimeReachabilityReason("PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH"),
+							Purl:                      ptr.String("__Purl__"),
 						},
 						{
-							Name:                 ptr.String("__Name__"),
-							Version:              ptr.String("__Version__"),
-							SourceLayerHash:      ptr.String("__SourceLayerHash__"),
-							Epoch:                1,
-							Release:              ptr.String("__Release__"),
-							Arch:                 ptr.String("__Arch__"),
-							PackageManager:       types.PackageManager("BUNDLER"),
-							FilePath:             ptr.String("__FilePath__"),
-							FixedInVersion:       ptr.String("__FixedInVersion__"),
-							Remediation:          ptr.String("__Remediation__"),
-							SourceLambdaLayerArn: ptr.String("__SourceLambdaLayerArn__"),
+							Name:                      ptr.String("__Name__"),
+							Version:                   ptr.String("__Version__"),
+							SourceLayerHash:           ptr.String("__SourceLayerHash__"),
+							Epoch:                     1,
+							Release:                   ptr.String("__Release__"),
+							Arch:                      ptr.String("__Arch__"),
+							PackageManager:            types.PackageManager("BUNDLER"),
+							FilePath:                  ptr.String("__FilePath__"),
+							FixedInVersion:            ptr.String("__FixedInVersion__"),
+							Remediation:               ptr.String("__Remediation__"),
+							SourceLambdaLayerArn:      ptr.String("__SourceLambdaLayerArn__"),
+							RuntimeReachability:       types.RuntimeReachability("REACHABLE"),
+							RuntimeReachabilityReason: types.RuntimeReachabilityReason("PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH"),
+							Purl:                      ptr.String("__Purl__"),
 						},
 					},
 					Source: ptr.String("__Source__"),
@@ -9381,6 +9989,19 @@ func TestCheckResponseSnapshot_ListFindings(t *testing.T) {
 						Comparison: types.StringComparison("EQUALS"),
 						Value:      ptr.String("__Value__"),
 					},
+					RuntimeReachability: &types.RuntimeReachabilityFilter{
+						Comparison: types.RuntimeReachabilityComparison("EQUALS"),
+						Value:      types.RuntimeReachability("REACHABLE"),
+					},
+					RuntimeReachabilityReason: &types.RuntimeReachabilityReasonFilter{
+						Comparison: types.RuntimeReachabilityComparison("EQUALS"),
+						Value:      types.RuntimeReachabilityReason("PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH"),
+					},
+					PurlQualifier: &types.PurlQualifierFilter{
+						Comparison: types.MapComparison("EQUALS"),
+						Key:        types.PurlQualifierKey("arch"),
+						Value:      ptr.String("__Value__"),
+					},
 				},
 				{
 					Name: &types.StringFilter{
@@ -9413,6 +10034,19 @@ func TestCheckResponseSnapshot_ListFindings(t *testing.T) {
 					},
 					FilePath: &types.StringFilter{
 						Comparison: types.StringComparison("EQUALS"),
+						Value:      ptr.String("__Value__"),
+					},
+					RuntimeReachability: &types.RuntimeReachabilityFilter{
+						Comparison: types.RuntimeReachabilityComparison("EQUALS"),
+						Value:      types.RuntimeReachability("REACHABLE"),
+					},
+					RuntimeReachabilityReason: &types.RuntimeReachabilityReasonFilter{
+						Comparison: types.RuntimeReachabilityComparison("EQUALS"),
+						Value:      types.RuntimeReachabilityReason("PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH"),
+					},
+					PurlQualifier: &types.PurlQualifierFilter{
+						Comparison: types.MapComparison("EQUALS"),
+						Key:        types.PurlQualifierKey("arch"),
 						Value:      ptr.String("__Value__"),
 					},
 				},
@@ -9548,6 +10182,46 @@ func TestCheckResponseSnapshot_ListFindings(t *testing.T) {
 				},
 			},
 			CodeRepositoryProviderType: []types.StringFilter{
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+			},
+			MachineImageId: []types.StringFilter{
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+			},
+			MachineImageName: []types.StringFilter{
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+			},
+			MachineImageOwnerAccountId: []types.StringFilter{
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+			},
+			MachineImagePlatform: []types.StringFilter{
 				{
 					Comparison: types.StringComparison("EQUALS"),
 					Value:      ptr.String("__Value__"),
@@ -9797,6 +10471,52 @@ func TestCheckResponseSnapshot_ListMembers(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListMembers.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListOnDemandScans(t *testing.T) {
+	want := &ListOnDemandScansOutput{
+		Items: []types.OnDemandScan{
+			{
+				ScanId:           ptr.String("__ScanId__"),
+				ResourceId:       ptr.String("__ResourceId__"),
+				ResourceType:     types.OnDemandResourceType("AMI"),
+				ScanStatus:       types.OnDemandScanStatus("IN_PROGRESS"),
+				ScanStatusReason: types.OnDemandScanStatusReason("ACCESS_DENIED"),
+				StartedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CompletedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				ScanId:           ptr.String("__ScanId__"),
+				ResourceId:       ptr.String("__ResourceId__"),
+				ResourceType:     types.OnDemandResourceType("AMI"),
+				ScanStatus:       types.OnDemandScanStatus("IN_PROGRESS"),
+				ScanStatusReason: types.OnDemandScanStatusReason("ACCESS_DENIED"),
+				StartedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CompletedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListOnDemandScans.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListOnDemandScans(context.Background(), &ListOnDemandScansInput{
+		ResourceId:   ptr.String("__ResourceId__"),
+		ResourceType: types.OnDemandResourceType("AMI"),
+		MaxResults:   ptr.Int32(1),
+		NextToken:    ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListOnDemandScans.response", err)
 	}
 }
 
@@ -10175,6 +10895,31 @@ func TestCheckResponseSnapshot_StartCodeSecurityScan(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_StartOnDemandScan(t *testing.T) {
+	want := &StartOnDemandScanOutput{
+		ScanId: ptr.String("__ScanId__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("StartOnDemandScan.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.StartOnDemandScan(context.Background(), &StartOnDemandScanInput{
+		ResourceId:   ptr.String("__ResourceId__"),
+		ResourceType: types.OnDemandResourceType("AMI"),
+		ClientToken:  ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "StartOnDemandScan.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_StopCisSession(t *testing.T) {
 	want := &StopCisSessionOutput{}
 	status, header, body, err := serdeRespReadSnapshot("StopCisSession.response")
@@ -10324,7 +11069,8 @@ func TestCheckResponseSnapshot_UpdateCodeSecurityIntegration(t *testing.T) {
 		IntegrationArn: ptr.String("__IntegrationArn__"),
 		Details: &types.UpdateIntegrationDetailsMemberGitlabSelfManaged{
 			Value: types.UpdateGitLabSelfManagedIntegrationDetail{
-				AuthCode: ptr.String("__AuthCode__"),
+				AuthCode:   ptr.String("__AuthCode__"),
+				StateToken: ptr.String("__StateToken__"),
 			},
 		},
 	})
@@ -10396,9 +11142,29 @@ func TestCheckResponseSnapshot_UpdateConfiguration(t *testing.T) {
 			ScanMode:          types.Ec2ScanMode("EC2_SSM_AGENT_BASED"),
 			ActivateVMScanner: ptr.Bool(true),
 		},
+		AmiConfiguration: &types.AmiConfiguration{
+			LastLaunchedWithin: types.AmiScanDuration("DAYS_180"),
+			CreatedWithin:      types.AmiScanDuration("DAYS_180"),
+			ScanModeConfiguration: &types.AmiScanModeConfiguration{
+				ScanMode: types.AmiScanMode("SCAN_ALL"),
+				Tags: []types.AmiTagFilter{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				ExcludeCopiedAmis:    ptr.Bool(true),
+				ExcludeBackupDlmAmis: ptr.Bool(true),
+			},
+		},
 		UpdateConfigurationInheritance: &types.UpdateConfigurationInheritance{
 			Ec2Configuration: types.InheritanceMode("INHERIT_FROM_ADMIN"),
 			EcrConfiguration: types.InheritanceMode("INHERIT_FROM_ADMIN"),
+			AmiConfiguration: types.InheritanceMode("INHERIT_FROM_ADMIN"),
 		},
 	})
 	if err != nil {
@@ -10913,6 +11679,19 @@ func TestCheckResponseSnapshot_UpdateFilter(t *testing.T) {
 						Comparison: types.StringComparison("EQUALS"),
 						Value:      ptr.String("__Value__"),
 					},
+					RuntimeReachability: &types.RuntimeReachabilityFilter{
+						Comparison: types.RuntimeReachabilityComparison("EQUALS"),
+						Value:      types.RuntimeReachability("REACHABLE"),
+					},
+					RuntimeReachabilityReason: &types.RuntimeReachabilityReasonFilter{
+						Comparison: types.RuntimeReachabilityComparison("EQUALS"),
+						Value:      types.RuntimeReachabilityReason("PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH"),
+					},
+					PurlQualifier: &types.PurlQualifierFilter{
+						Comparison: types.MapComparison("EQUALS"),
+						Key:        types.PurlQualifierKey("arch"),
+						Value:      ptr.String("__Value__"),
+					},
 				},
 				{
 					Name: &types.StringFilter{
@@ -10945,6 +11724,19 @@ func TestCheckResponseSnapshot_UpdateFilter(t *testing.T) {
 					},
 					FilePath: &types.StringFilter{
 						Comparison: types.StringComparison("EQUALS"),
+						Value:      ptr.String("__Value__"),
+					},
+					RuntimeReachability: &types.RuntimeReachabilityFilter{
+						Comparison: types.RuntimeReachabilityComparison("EQUALS"),
+						Value:      types.RuntimeReachability("REACHABLE"),
+					},
+					RuntimeReachabilityReason: &types.RuntimeReachabilityReasonFilter{
+						Comparison: types.RuntimeReachabilityComparison("EQUALS"),
+						Value:      types.RuntimeReachabilityReason("PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH"),
+					},
+					PurlQualifier: &types.PurlQualifierFilter{
+						Comparison: types.MapComparison("EQUALS"),
+						Key:        types.PurlQualifierKey("arch"),
 						Value:      ptr.String("__Value__"),
 					},
 				},
@@ -11080,6 +11872,46 @@ func TestCheckResponseSnapshot_UpdateFilter(t *testing.T) {
 				},
 			},
 			CodeRepositoryProviderType: []types.StringFilter{
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+			},
+			MachineImageId: []types.StringFilter{
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+			},
+			MachineImageName: []types.StringFilter{
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+			},
+			MachineImageOwnerAccountId: []types.StringFilter{
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+			},
+			MachineImagePlatform: []types.StringFilter{
 				{
 					Comparison: types.StringComparison("EQUALS"),
 					Value:      ptr.String("__Value__"),
@@ -11324,6 +12156,7 @@ func TestCheckResponseSnapshot_UpdateOrganizationConfiguration(t *testing.T) {
 			Lambda:         ptr.Bool(true),
 			LambdaCode:     ptr.Bool(true),
 			CodeRepository: ptr.Bool(true),
+			Ami:            ptr.Bool(true),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdateOrganizationConfiguration.response")
@@ -11341,6 +12174,7 @@ func TestCheckResponseSnapshot_UpdateOrganizationConfiguration(t *testing.T) {
 			Lambda:         ptr.Bool(true),
 			LambdaCode:     ptr.Bool(true),
 			CodeRepository: ptr.Bool(true),
+			Ami:            ptr.Bool(true),
 		},
 	})
 	if err != nil {
@@ -11740,6 +12574,19 @@ func TestCheckResponseSnapshot_Error_BadRequestException(t *testing.T) {
 						Comparison: types.StringComparison("EQUALS"),
 						Value:      ptr.String("__Value__"),
 					},
+					RuntimeReachability: &types.RuntimeReachabilityFilter{
+						Comparison: types.RuntimeReachabilityComparison("EQUALS"),
+						Value:      types.RuntimeReachability("REACHABLE"),
+					},
+					RuntimeReachabilityReason: &types.RuntimeReachabilityReasonFilter{
+						Comparison: types.RuntimeReachabilityComparison("EQUALS"),
+						Value:      types.RuntimeReachabilityReason("PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH"),
+					},
+					PurlQualifier: &types.PurlQualifierFilter{
+						Comparison: types.MapComparison("EQUALS"),
+						Key:        types.PurlQualifierKey("arch"),
+						Value:      ptr.String("__Value__"),
+					},
 				},
 				{
 					Name: &types.StringFilter{
@@ -11772,6 +12619,19 @@ func TestCheckResponseSnapshot_Error_BadRequestException(t *testing.T) {
 					},
 					FilePath: &types.StringFilter{
 						Comparison: types.StringComparison("EQUALS"),
+						Value:      ptr.String("__Value__"),
+					},
+					RuntimeReachability: &types.RuntimeReachabilityFilter{
+						Comparison: types.RuntimeReachabilityComparison("EQUALS"),
+						Value:      types.RuntimeReachability("REACHABLE"),
+					},
+					RuntimeReachabilityReason: &types.RuntimeReachabilityReasonFilter{
+						Comparison: types.RuntimeReachabilityComparison("EQUALS"),
+						Value:      types.RuntimeReachabilityReason("PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH"),
+					},
+					PurlQualifier: &types.PurlQualifierFilter{
+						Comparison: types.MapComparison("EQUALS"),
+						Key:        types.PurlQualifierKey("arch"),
 						Value:      ptr.String("__Value__"),
 					},
 				},
@@ -11907,6 +12767,46 @@ func TestCheckResponseSnapshot_Error_BadRequestException(t *testing.T) {
 				},
 			},
 			CodeRepositoryProviderType: []types.StringFilter{
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+			},
+			MachineImageId: []types.StringFilter{
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+			},
+			MachineImageName: []types.StringFilter{
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+			},
+			MachineImageOwnerAccountId: []types.StringFilter{
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+				{
+					Comparison: types.StringComparison("EQUALS"),
+					Value:      ptr.String("__Value__"),
+				},
+			},
+			MachineImagePlatform: []types.StringFilter{
 				{
 					Comparison: types.StringComparison("EQUALS"),
 					Value:      ptr.String("__Value__"),

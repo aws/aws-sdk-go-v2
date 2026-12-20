@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	"github.com/aws/smithy-go/ptr"
@@ -44,6 +45,17 @@ type GetAccessGrantsInstanceResourcePolicyInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetAccessGrantsInstanceResourcePolicyInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetAccessGrantsInstanceResourcePolicyRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetAccessGrantsInstanceResourcePolicyInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.GetAccessGrantsInstanceResourcePolicyRequest_AccountId, *v.AccountId)
+	}
+}
 func (in *GetAccessGrantsInstanceResourcePolicyInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -68,13 +80,44 @@ type GetAccessGrantsInstanceResourcePolicyOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetAccessGrantsInstanceResourcePolicyOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetAccessGrantsInstanceResourcePolicyResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetAccessGrantsInstanceResourcePolicyOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.GetAccessGrantsInstanceResourcePolicyResult_CreatedAt, *v.CreatedAt)
+	}
+	if v.Organization != nil {
+		s.WriteString(schemas.GetAccessGrantsInstanceResourcePolicyResult_Organization, *v.Organization)
+	}
+	if v.Policy != nil {
+		s.WriteString(schemas.GetAccessGrantsInstanceResourcePolicyResult_Policy, *v.Policy)
+	}
+}
+func (v *GetAccessGrantsInstanceResourcePolicyOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetAccessGrantsInstanceResourcePolicyResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetAccessGrantsInstanceResourcePolicyResult_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetAccessGrantsInstanceResourcePolicyResult_CreatedAt, v.CreatedAt)
+		case schemas.GetAccessGrantsInstanceResourcePolicyResult_Organization:
+			v.Organization = new(string)
+			return d.ReadString(schemas.GetAccessGrantsInstanceResourcePolicyResult_Organization, v.Organization)
+		case schemas.GetAccessGrantsInstanceResourcePolicyResult_Policy:
+			v.Policy = new(string)
+			return d.ReadString(schemas.GetAccessGrantsInstanceResourcePolicyResult_Policy, v.Policy)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetAccessGrantsInstanceResourcePolicyMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetAccessGrantsInstanceResourcePolicy{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetAccessGrantsInstanceResourcePolicy, schemas.GetAccessGrantsInstanceResourcePolicyRequest, schemas.GetAccessGrantsInstanceResourcePolicyResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetAccessGrantsInstanceResourcePolicy{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetAccessGrantsInstanceResourcePolicy, schemas.GetAccessGrantsInstanceResourcePolicyRequest, schemas.GetAccessGrantsInstanceResourcePolicyResult), output: &GetAccessGrantsInstanceResourcePolicyOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

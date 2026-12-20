@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<EnableCapacityManagerResponse><capacityManagerStatus>enabled</capacityManagerStatus><organizationsAccess>true</organizationsAccess></EnableCapacityManagerResponse>

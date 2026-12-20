@@ -7,9 +7,6 @@ import (
 )
 
 func serializeAdditionalDatasets(s smithy.ShapeSerializer, schema *smithy.Schema, v []AdditionalDataset) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -20,9 +17,6 @@ func serializeAdditionalDatasets(s smithy.ShapeSerializer, schema *smithy.Schema
 }
 
 func serializeArnList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -31,9 +25,6 @@ func serializeArnList(s smithy.ShapeSerializer, schema *smithy.Schema, v []strin
 }
 
 func serializeAttributeConfigs(s smithy.ShapeSerializer, schema *smithy.Schema, v []AttributeConfig) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -44,9 +35,6 @@ func serializeAttributeConfigs(s smithy.ShapeSerializer, schema *smithy.Schema, 
 }
 
 func serializeBaselineMetrics(s smithy.ShapeSerializer, schema *smithy.Schema, v []BaselineMetric) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -57,9 +45,6 @@ func serializeBaselineMetrics(s smithy.ShapeSerializer, schema *smithy.Schema, v
 }
 
 func serializeCategoricalParameterRanges(s smithy.ShapeSerializer, schema *smithy.Schema, v []CategoricalParameterRange) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -70,9 +55,6 @@ func serializeCategoricalParameterRanges(s smithy.ShapeSerializer, schema *smith
 }
 
 func serializeContinuousParameterRanges(s smithy.ShapeSerializer, schema *smithy.Schema, v []ContinuousParameterRange) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -83,9 +65,6 @@ func serializeContinuousParameterRanges(s smithy.ShapeSerializer, schema *smithy
 }
 
 func serializeDatasetGroups(s smithy.ShapeSerializer, schema *smithy.Schema, v []DatasetGroupSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -96,9 +75,6 @@ func serializeDatasetGroups(s smithy.ShapeSerializer, schema *smithy.Schema, v [
 }
 
 func serializeDatasetImportJobs(s smithy.ShapeSerializer, schema *smithy.Schema, v []DatasetImportJobSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -109,9 +85,6 @@ func serializeDatasetImportJobs(s smithy.ShapeSerializer, schema *smithy.Schema,
 }
 
 func serializeDatasets(s smithy.ShapeSerializer, schema *smithy.Schema, v []DatasetSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -122,9 +95,6 @@ func serializeDatasets(s smithy.ShapeSerializer, schema *smithy.Schema, v []Data
 }
 
 func serializeErrorMetrics(s smithy.ShapeSerializer, schema *smithy.Schema, v []ErrorMetric) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -135,9 +105,6 @@ func serializeErrorMetrics(s smithy.ShapeSerializer, schema *smithy.Schema, v []
 }
 
 func serializeExplainabilities(s smithy.ShapeSerializer, schema *smithy.Schema, v []ExplainabilitySummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -148,9 +115,6 @@ func serializeExplainabilities(s smithy.ShapeSerializer, schema *smithy.Schema, 
 }
 
 func serializeExplainabilityExports(s smithy.ShapeSerializer, schema *smithy.Schema, v []ExplainabilityExportSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -161,9 +125,6 @@ func serializeExplainabilityExports(s smithy.ShapeSerializer, schema *smithy.Sch
 }
 
 func serializeFeaturizationPipeline(s smithy.ShapeSerializer, schema *smithy.Schema, v []FeaturizationMethod) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -174,9 +135,6 @@ func serializeFeaturizationPipeline(s smithy.ShapeSerializer, schema *smithy.Sch
 }
 
 func serializeFeaturizations(s smithy.ShapeSerializer, schema *smithy.Schema, v []Featurization) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -187,9 +145,6 @@ func serializeFeaturizations(s smithy.ShapeSerializer, schema *smithy.Schema, v 
 }
 
 func serializeFilters(s smithy.ShapeSerializer, schema *smithy.Schema, v []Filter) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -200,9 +155,6 @@ func serializeFilters(s smithy.ShapeSerializer, schema *smithy.Schema, v []Filte
 }
 
 func serializeForecastDimensions(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -211,9 +163,6 @@ func serializeForecastDimensions(s smithy.ShapeSerializer, schema *smithy.Schema
 }
 
 func serializeForecastExportJobs(s smithy.ShapeSerializer, schema *smithy.Schema, v []ForecastExportJobSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -224,9 +173,6 @@ func serializeForecastExportJobs(s smithy.ShapeSerializer, schema *smithy.Schema
 }
 
 func serializeForecasts(s smithy.ShapeSerializer, schema *smithy.Schema, v []ForecastSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -237,9 +183,6 @@ func serializeForecasts(s smithy.ShapeSerializer, schema *smithy.Schema, v []For
 }
 
 func serializeForecastTypes(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -248,9 +191,6 @@ func serializeForecastTypes(s smithy.ShapeSerializer, schema *smithy.Schema, v [
 }
 
 func serializeIntegerParameterRanges(s smithy.ShapeSerializer, schema *smithy.Schema, v []IntegerParameterRange) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -261,9 +201,6 @@ func serializeIntegerParameterRanges(s smithy.ShapeSerializer, schema *smithy.Sc
 }
 
 func serializeLongArnList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -272,9 +209,6 @@ func serializeLongArnList(s smithy.ShapeSerializer, schema *smithy.Schema, v []s
 }
 
 func serializeMetricResults(s smithy.ShapeSerializer, schema *smithy.Schema, v []MetricResult) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -285,9 +219,6 @@ func serializeMetricResults(s smithy.ShapeSerializer, schema *smithy.Schema, v [
 }
 
 func serializeMonitors(s smithy.ShapeSerializer, schema *smithy.Schema, v []MonitorSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -298,9 +229,6 @@ func serializeMonitors(s smithy.ShapeSerializer, schema *smithy.Schema, v []Moni
 }
 
 func serializePredictorBacktestExportJobs(s smithy.ShapeSerializer, schema *smithy.Schema, v []PredictorBacktestExportJobSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -311,9 +239,6 @@ func serializePredictorBacktestExportJobs(s smithy.ShapeSerializer, schema *smit
 }
 
 func serializePredictorEvaluationResults(s smithy.ShapeSerializer, schema *smithy.Schema, v []EvaluationResult) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -324,9 +249,6 @@ func serializePredictorEvaluationResults(s smithy.ShapeSerializer, schema *smith
 }
 
 func serializePredictorExecutions(s smithy.ShapeSerializer, schema *smithy.Schema, v []PredictorExecution) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -337,9 +259,6 @@ func serializePredictorExecutions(s smithy.ShapeSerializer, schema *smithy.Schem
 }
 
 func serializePredictorMonitorEvaluations(s smithy.ShapeSerializer, schema *smithy.Schema, v []PredictorMonitorEvaluation) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -350,9 +269,6 @@ func serializePredictorMonitorEvaluations(s smithy.ShapeSerializer, schema *smit
 }
 
 func serializePredictors(s smithy.ShapeSerializer, schema *smithy.Schema, v []PredictorSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -363,9 +279,6 @@ func serializePredictors(s smithy.ShapeSerializer, schema *smithy.Schema, v []Pr
 }
 
 func serializeSchemaAttributes(s smithy.ShapeSerializer, schema *smithy.Schema, v []SchemaAttribute) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -376,9 +289,6 @@ func serializeSchemaAttributes(s smithy.ShapeSerializer, schema *smithy.Schema, 
 }
 
 func serializeSupplementaryFeatures(s smithy.ShapeSerializer, schema *smithy.Schema, v []SupplementaryFeature) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -389,9 +299,6 @@ func serializeSupplementaryFeatures(s smithy.ShapeSerializer, schema *smithy.Sch
 }
 
 func serializeTagKeys(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -400,9 +307,6 @@ func serializeTagKeys(s smithy.ShapeSerializer, schema *smithy.Schema, v []strin
 }
 
 func serializeTags(s smithy.ShapeSerializer, schema *smithy.Schema, v []Tag) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -413,9 +317,6 @@ func serializeTags(s smithy.ShapeSerializer, schema *smithy.Schema, v []Tag) {
 }
 
 func serializeTestWindowDetails(s smithy.ShapeSerializer, schema *smithy.Schema, v []TestWindowSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -426,9 +327,6 @@ func serializeTestWindowDetails(s smithy.ShapeSerializer, schema *smithy.Schema,
 }
 
 func serializeTestWindows(s smithy.ShapeSerializer, schema *smithy.Schema, v []WindowSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -439,9 +337,6 @@ func serializeTestWindows(s smithy.ShapeSerializer, schema *smithy.Schema, v []W
 }
 
 func serializeTimeSeriesConditions(s smithy.ShapeSerializer, schema *smithy.Schema, v []TimeSeriesCondition) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -452,9 +347,6 @@ func serializeTimeSeriesConditions(s smithy.ShapeSerializer, schema *smithy.Sche
 }
 
 func serializeTimeSeriesTransformations(s smithy.ShapeSerializer, schema *smithy.Schema, v []TimeSeriesTransformation) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -465,9 +357,6 @@ func serializeTimeSeriesTransformations(s smithy.ShapeSerializer, schema *smithy
 }
 
 func serializeValues(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -476,9 +365,6 @@ func serializeValues(s smithy.ShapeSerializer, schema *smithy.Schema, v []string
 }
 
 func serializeWeightedQuantileLosses(s smithy.ShapeSerializer, schema *smithy.Schema, v []WeightedQuantileLoss) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -489,9 +375,6 @@ func serializeWeightedQuantileLosses(s smithy.ShapeSerializer, schema *smithy.Sc
 }
 
 func serializeWhatIfAnalyses(s smithy.ShapeSerializer, schema *smithy.Schema, v []WhatIfAnalysisSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -502,9 +385,6 @@ func serializeWhatIfAnalyses(s smithy.ShapeSerializer, schema *smithy.Schema, v 
 }
 
 func serializeWhatIfForecastArnListForExport(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -513,9 +393,6 @@ func serializeWhatIfForecastArnListForExport(s smithy.ShapeSerializer, schema *s
 }
 
 func serializeWhatIfForecastExports(s smithy.ShapeSerializer, schema *smithy.Schema, v []WhatIfForecastExportSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -526,9 +403,6 @@ func serializeWhatIfForecastExports(s smithy.ShapeSerializer, schema *smithy.Sch
 }
 
 func serializeWhatIfForecasts(s smithy.ShapeSerializer, schema *smithy.Schema, v []WhatIfForecastSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -542,6 +416,14 @@ func deserializeAdditionalDatasets(d smithy.ShapeDeserializer, s *smithy.Schema,
 	*v = make([]AdditionalDataset, 0)
 	var vv AdditionalDataset
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AdditionalDataset
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = AdditionalDataset{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -556,6 +438,13 @@ func deserializeArnList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]strin
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -570,6 +459,14 @@ func deserializeAttributeConfigs(d smithy.ShapeDeserializer, s *smithy.Schema, v
 	*v = make([]AttributeConfig, 0)
 	var vv AttributeConfig
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AttributeConfig
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = AttributeConfig{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -584,6 +481,14 @@ func deserializeBaselineMetrics(d smithy.ShapeDeserializer, s *smithy.Schema, v 
 	*v = make([]BaselineMetric, 0)
 	var vv BaselineMetric
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero BaselineMetric
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = BaselineMetric{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -598,6 +503,14 @@ func deserializeCategoricalParameterRanges(d smithy.ShapeDeserializer, s *smithy
 	*v = make([]CategoricalParameterRange, 0)
 	var vv CategoricalParameterRange
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero CategoricalParameterRange
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = CategoricalParameterRange{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -612,6 +525,14 @@ func deserializeContinuousParameterRanges(d smithy.ShapeDeserializer, s *smithy.
 	*v = make([]ContinuousParameterRange, 0)
 	var vv ContinuousParameterRange
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero ContinuousParameterRange
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = ContinuousParameterRange{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -626,6 +547,14 @@ func deserializeDatasetGroups(d smithy.ShapeDeserializer, s *smithy.Schema, v *[
 	*v = make([]DatasetGroupSummary, 0)
 	var vv DatasetGroupSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DatasetGroupSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = DatasetGroupSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -640,6 +569,14 @@ func deserializeDatasetImportJobs(d smithy.ShapeDeserializer, s *smithy.Schema, 
 	*v = make([]DatasetImportJobSummary, 0)
 	var vv DatasetImportJobSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DatasetImportJobSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = DatasetImportJobSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -654,6 +591,14 @@ func deserializeDatasets(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]Data
 	*v = make([]DatasetSummary, 0)
 	var vv DatasetSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DatasetSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = DatasetSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -668,6 +613,14 @@ func deserializeErrorMetrics(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]
 	*v = make([]ErrorMetric, 0)
 	var vv ErrorMetric
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero ErrorMetric
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = ErrorMetric{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -682,6 +635,14 @@ func deserializeExplainabilities(d smithy.ShapeDeserializer, s *smithy.Schema, v
 	*v = make([]ExplainabilitySummary, 0)
 	var vv ExplainabilitySummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero ExplainabilitySummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = ExplainabilitySummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -696,6 +657,14 @@ func deserializeExplainabilityExports(d smithy.ShapeDeserializer, s *smithy.Sche
 	*v = make([]ExplainabilityExportSummary, 0)
 	var vv ExplainabilityExportSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero ExplainabilityExportSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = ExplainabilityExportSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -710,6 +679,14 @@ func deserializeFeaturizationPipeline(d smithy.ShapeDeserializer, s *smithy.Sche
 	*v = make([]FeaturizationMethod, 0)
 	var vv FeaturizationMethod
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero FeaturizationMethod
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = FeaturizationMethod{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -724,6 +701,14 @@ func deserializeFeaturizations(d smithy.ShapeDeserializer, s *smithy.Schema, v *
 	*v = make([]Featurization, 0)
 	var vv Featurization
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Featurization
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = Featurization{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -738,6 +723,14 @@ func deserializeFilters(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]Filte
 	*v = make([]Filter, 0)
 	var vv Filter
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Filter
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = Filter{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -752,6 +745,13 @@ func deserializeForecastDimensions(d smithy.ShapeDeserializer, s *smithy.Schema,
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -766,6 +766,14 @@ func deserializeForecastExportJobs(d smithy.ShapeDeserializer, s *smithy.Schema,
 	*v = make([]ForecastExportJobSummary, 0)
 	var vv ForecastExportJobSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero ForecastExportJobSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = ForecastExportJobSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -780,6 +788,14 @@ func deserializeForecasts(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]For
 	*v = make([]ForecastSummary, 0)
 	var vv ForecastSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero ForecastSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = ForecastSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -794,6 +810,13 @@ func deserializeForecastTypes(d smithy.ShapeDeserializer, s *smithy.Schema, v *[
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -808,6 +831,14 @@ func deserializeIntegerParameterRanges(d smithy.ShapeDeserializer, s *smithy.Sch
 	*v = make([]IntegerParameterRange, 0)
 	var vv IntegerParameterRange
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero IntegerParameterRange
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = IntegerParameterRange{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -822,6 +853,13 @@ func deserializeLongArnList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]s
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -836,6 +874,14 @@ func deserializeMetricResults(d smithy.ShapeDeserializer, s *smithy.Schema, v *[
 	*v = make([]MetricResult, 0)
 	var vv MetricResult
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero MetricResult
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = MetricResult{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -850,6 +896,14 @@ func deserializeMonitors(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]Moni
 	*v = make([]MonitorSummary, 0)
 	var vv MonitorSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero MonitorSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = MonitorSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -864,6 +918,14 @@ func deserializePredictorBacktestExportJobs(d smithy.ShapeDeserializer, s *smith
 	*v = make([]PredictorBacktestExportJobSummary, 0)
 	var vv PredictorBacktestExportJobSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PredictorBacktestExportJobSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = PredictorBacktestExportJobSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -878,6 +940,14 @@ func deserializePredictorEvaluationResults(d smithy.ShapeDeserializer, s *smithy
 	*v = make([]EvaluationResult, 0)
 	var vv EvaluationResult
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero EvaluationResult
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = EvaluationResult{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -892,6 +962,14 @@ func deserializePredictorExecutions(d smithy.ShapeDeserializer, s *smithy.Schema
 	*v = make([]PredictorExecution, 0)
 	var vv PredictorExecution
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PredictorExecution
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = PredictorExecution{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -906,6 +984,14 @@ func deserializePredictorMonitorEvaluations(d smithy.ShapeDeserializer, s *smith
 	*v = make([]PredictorMonitorEvaluation, 0)
 	var vv PredictorMonitorEvaluation
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PredictorMonitorEvaluation
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = PredictorMonitorEvaluation{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -920,6 +1006,14 @@ func deserializePredictors(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]Pr
 	*v = make([]PredictorSummary, 0)
 	var vv PredictorSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PredictorSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = PredictorSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -934,6 +1028,14 @@ func deserializeSchemaAttributes(d smithy.ShapeDeserializer, s *smithy.Schema, v
 	*v = make([]SchemaAttribute, 0)
 	var vv SchemaAttribute
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero SchemaAttribute
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = SchemaAttribute{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -948,6 +1050,14 @@ func deserializeSupplementaryFeatures(d smithy.ShapeDeserializer, s *smithy.Sche
 	*v = make([]SupplementaryFeature, 0)
 	var vv SupplementaryFeature
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero SupplementaryFeature
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = SupplementaryFeature{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -962,6 +1072,13 @@ func deserializeTagKeys(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]strin
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -976,6 +1093,14 @@ func deserializeTags(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]Tag) err
 	*v = make([]Tag, 0)
 	var vv Tag
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Tag
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = Tag{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -990,6 +1115,14 @@ func deserializeTestWindowDetails(d smithy.ShapeDeserializer, s *smithy.Schema, 
 	*v = make([]TestWindowSummary, 0)
 	var vv TestWindowSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero TestWindowSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = TestWindowSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -1004,6 +1137,14 @@ func deserializeTestWindows(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]W
 	*v = make([]WindowSummary, 0)
 	var vv WindowSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero WindowSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = WindowSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -1018,6 +1159,14 @@ func deserializeTimeSeriesConditions(d smithy.ShapeDeserializer, s *smithy.Schem
 	*v = make([]TimeSeriesCondition, 0)
 	var vv TimeSeriesCondition
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero TimeSeriesCondition
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = TimeSeriesCondition{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -1032,6 +1181,14 @@ func deserializeTimeSeriesTransformations(d smithy.ShapeDeserializer, s *smithy.
 	*v = make([]TimeSeriesTransformation, 0)
 	var vv TimeSeriesTransformation
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero TimeSeriesTransformation
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = TimeSeriesTransformation{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -1046,6 +1203,13 @@ func deserializeValues(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -1060,6 +1224,14 @@ func deserializeWeightedQuantileLosses(d smithy.ShapeDeserializer, s *smithy.Sch
 	*v = make([]WeightedQuantileLoss, 0)
 	var vv WeightedQuantileLoss
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero WeightedQuantileLoss
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = WeightedQuantileLoss{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -1074,6 +1246,14 @@ func deserializeWhatIfAnalyses(d smithy.ShapeDeserializer, s *smithy.Schema, v *
 	*v = make([]WhatIfAnalysisSummary, 0)
 	var vv WhatIfAnalysisSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero WhatIfAnalysisSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = WhatIfAnalysisSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -1088,6 +1268,13 @@ func deserializeWhatIfForecastArnListForExport(d smithy.ShapeDeserializer, s *sm
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -1102,6 +1289,14 @@ func deserializeWhatIfForecastExports(d smithy.ShapeDeserializer, s *smithy.Sche
 	*v = make([]WhatIfForecastExportSummary, 0)
 	var vv WhatIfForecastExportSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero WhatIfForecastExportSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = WhatIfForecastExportSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -1116,6 +1311,14 @@ func deserializeWhatIfForecasts(d smithy.ShapeDeserializer, s *smithy.Schema, v 
 	*v = make([]WhatIfForecastSummary, 0)
 	var vv WhatIfForecastSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero WhatIfForecastSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = WhatIfForecastSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -1127,9 +1330,6 @@ func deserializeWhatIfForecasts(d smithy.ShapeDeserializer, s *smithy.Schema, v 
 }
 
 func serializeConfiguration(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string][]string) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -1139,9 +1339,6 @@ func serializeConfiguration(s smithy.ShapeSerializer, schema *smithy.Schema, v m
 }
 
 func serializeFeaturizationMethodParameters(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -1151,9 +1348,6 @@ func serializeFeaturizationMethodParameters(s smithy.ShapeSerializer, schema *sm
 }
 
 func serializeFieldStatistics(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]Statistics) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -1165,9 +1359,6 @@ func serializeFieldStatistics(s smithy.ShapeSerializer, schema *smithy.Schema, v
 }
 
 func serializeTrainingParameters(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -1177,9 +1368,6 @@ func serializeTrainingParameters(s smithy.ShapeSerializer, schema *smithy.Schema
 }
 
 func serializeTransformations(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -1192,6 +1380,14 @@ func deserializeConfiguration(d smithy.ShapeDeserializer, s *smithy.Schema, v *m
 	*v = make(map[string][]string)
 	var vv []string
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero []string
+			(*v)[k] = zero
+			return nil
+		}
+
 		vv = nil
 		if err := deserializeValues(d, s.MapValue(), &vv); err != nil {
 			return err
@@ -1206,6 +1402,13 @@ func deserializeFeaturizationMethodParameters(d smithy.ShapeDeserializer, s *smi
 	*v = make(map[string]string)
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			(*v)[k] = zero
+			return nil
+		}
 
 		if err := d.ReadString(s.MapValue(), &vv); err != nil {
 			return err
@@ -1220,6 +1423,14 @@ func deserializeFieldStatistics(d smithy.ShapeDeserializer, s *smithy.Schema, v 
 	*v = make(map[string]Statistics)
 	var vv Statistics
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero Statistics
+			(*v)[k] = zero
+			return nil
+		}
+
 		vv = Statistics{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -1234,6 +1445,13 @@ func deserializeTrainingParameters(d smithy.ShapeDeserializer, s *smithy.Schema,
 	*v = make(map[string]string)
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			(*v)[k] = zero
+			return nil
+		}
 
 		if err := d.ReadString(s.MapValue(), &vv); err != nil {
 			return err
@@ -1248,6 +1466,13 @@ func deserializeTransformations(d smithy.ShapeDeserializer, s *smithy.Schema, v 
 	*v = make(map[string]string)
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			(*v)[k] = zero
+			return nil
+		}
 
 		if err := d.ReadString(s.MapValue(), &vv); err != nil {
 			return err

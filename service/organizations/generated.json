@@ -65,6 +65,7 @@
         "api_op_PutResourcePolicy.go",
         "api_op_RegisterDelegatedAdministrator.go",
         "api_op_RemoveAccountFromOrganization.go",
+        "api_op_ResendOneTimePasscode.go",
         "api_op_TagResource.go",
         "api_op_TerminateResponsibilityTransfer.go",
         "api_op_UntagResource.go",
@@ -94,7 +95,7 @@
         "types/types.go",
         "validators.go"
     ],
-    "go": "1.24",
+    "go": "1.25",
     "module": "github.com/aws/aws-sdk-go-v2/service/organizations",
     "unstable": false
 }

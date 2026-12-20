@@ -375,6 +375,33 @@ func TestCheckRequestSnapshot_GetEnvironment(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetPartnerAvailabilitySearch(t *testing.T) {
+	input := &GetPartnerAvailabilitySearchInput{
+		SearchIdentifier: ptr.String("__SearchIdentifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetPartnerAvailabilitySearch(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetPartnerAvailabilitySearch"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ListAttachPoints(t *testing.T) {
 	input := &ListAttachPointsInput{
 		EnvironmentId: ptr.String("__EnvironmentId__"),
@@ -472,6 +499,34 @@ func TestCheckRequestSnapshot_ListEnvironments(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ListPartnerAvailabilitySearches(t *testing.T) {
+	input := &ListPartnerAvailabilitySearchesInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListPartnerAvailabilitySearches(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListPartnerAvailabilitySearches"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ListTagsForResource(t *testing.T) {
 	input := &ListTagsForResourceInput{
 		Arn: ptr.String("__Arn__"),
@@ -495,6 +550,42 @@ func TestCheckRequestSnapshot_ListTagsForResource(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListTagsForResource"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_StartPartnerAvailabilitySearch(t *testing.T) {
+	input := &StartPartnerAvailabilitySearchInput{
+		Address: &types.Address{
+			Street:        ptr.String("__Street__"),
+			AddressNumber: ptr.String("__AddressNumber__"),
+			Locality:      ptr.String("__Locality__"),
+			Region:        ptr.String("__Region__"),
+			PostalCode:    ptr.String("__PostalCode__"),
+			Country:       ptr.String("__Country__"),
+		},
+		Bandwidth:   ptr.String("__Bandwidth__"),
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.StartPartnerAvailabilitySearch(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StartPartnerAvailabilitySearch"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -772,6 +863,33 @@ func TestUpdateRequestSnapshot_GetEnvironment(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_GetPartnerAvailabilitySearch(t *testing.T) {
+	input := &GetPartnerAvailabilitySearchInput{
+		SearchIdentifier: ptr.String("__SearchIdentifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetPartnerAvailabilitySearch(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetPartnerAvailabilitySearch"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ListAttachPoints(t *testing.T) {
 	input := &ListAttachPointsInput{
 		EnvironmentId: ptr.String("__EnvironmentId__"),
@@ -869,6 +987,34 @@ func TestUpdateRequestSnapshot_ListEnvironments(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_ListPartnerAvailabilitySearches(t *testing.T) {
+	input := &ListPartnerAvailabilitySearchesInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListPartnerAvailabilitySearches(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListPartnerAvailabilitySearches"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ListTagsForResource(t *testing.T) {
 	input := &ListTagsForResourceInput{
 		Arn: ptr.String("__Arn__"),
@@ -892,6 +1038,42 @@ func TestUpdateRequestSnapshot_ListTagsForResource(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListTagsForResource"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_StartPartnerAvailabilitySearch(t *testing.T) {
+	input := &StartPartnerAvailabilitySearchInput{
+		Address: &types.Address{
+			Street:        ptr.String("__Street__"),
+			AddressNumber: ptr.String("__AddressNumber__"),
+			Locality:      ptr.String("__Locality__"),
+			Region:        ptr.String("__Region__"),
+			PostalCode:    ptr.String("__PostalCode__"),
+			Country:       ptr.String("__Country__"),
+		},
+		Bandwidth:   ptr.String("__Bandwidth__"),
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.StartPartnerAvailabilitySearch(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StartPartnerAvailabilitySearch"); err != nil {
 		t.Fatal(err)
 	}
 }

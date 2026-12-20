@@ -710,6 +710,26 @@ func (m *validateOpCreateAuthCode) HandleInitialize(ctx context.Context, in midd
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCreateContactFlowAlias struct {
+}
+
+func (*validateOpCreateContactFlowAlias) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateContactFlowAlias) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateContactFlowAliasInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateContactFlowAliasInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCreateContactFlow struct {
 }
 
@@ -1490,6 +1510,26 @@ func (m *validateOpDeactivateEvaluationForm) HandleInitialize(ctx context.Contex
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDeleteAllEntitySessions struct {
+}
+
+func (*validateOpDeleteAllEntitySessions) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteAllEntitySessions) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteAllEntitySessionsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteAllEntitySessionsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeleteAttachedFile struct {
 }
 
@@ -1545,6 +1585,26 @@ func (m *validateOpDeleteContactEvaluation) HandleInitialize(ctx context.Context
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDeleteContactEvaluationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteContactFlowAlias struct {
+}
+
+func (*validateOpDeleteContactFlowAlias) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteContactFlowAlias) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteContactFlowAliasInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteContactFlowAliasInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -2365,6 +2425,26 @@ func (m *validateOpDescribeContactEvaluation) HandleInitialize(ctx context.Conte
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDescribeContactEvaluationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDescribeContactFlowAlias struct {
+}
+
+func (*validateOpDescribeContactFlowAlias) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDescribeContactFlowAlias) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DescribeContactFlowAliasInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDescribeContactFlowAliasInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -3970,6 +4050,26 @@ func (m *validateOpListContactEvaluations) HandleInitialize(ctx context.Context,
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpListContactFlowAliases struct {
+}
+
+func (*validateOpListContactFlowAliases) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListContactFlowAliases) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListContactFlowAliasesInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListContactFlowAliasesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpListContactFlowModuleAliases struct {
 }
 
@@ -4645,6 +4745,26 @@ func (m *validateOpListRealtimeContactAnalysisSegmentsV2) HandleInitialize(ctx c
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpListRealtimeContactAnalysisSegmentsV2Input(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListReplicationFindings struct {
+}
+
+func (*validateOpListReplicationFindings) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListReplicationFindings) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListReplicationFindingsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListReplicationFindingsInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -6570,6 +6690,26 @@ func (m *validateOpUpdateContactEvaluation) HandleInitialize(ctx context.Context
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateContactFlowAlias struct {
+}
+
+func (*validateOpUpdateContactFlowAlias) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateContactFlowAlias) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateContactFlowAliasInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateContactFlowAliasInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateContactFlowContent struct {
 }
 
@@ -7045,6 +7185,26 @@ func (m *validateOpUpdateNotificationContent) HandleInitialize(ctx context.Conte
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpUpdateNotificationContentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUpdateOutboundEmailContactMessage struct {
+}
+
+func (*validateOpUpdateOutboundEmailContactMessage) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateOutboundEmailContactMessage) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateOutboundEmailContactMessageInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateOutboundEmailContactMessageInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -7990,6 +8150,10 @@ func addOpCreateAuthCodeValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateAuthCode{}, middleware.After)
 }
 
+func addOpCreateContactFlowAliasValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateContactFlowAlias{}, middleware.After)
+}
+
 func addOpCreateContactFlowValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateContactFlow{}, middleware.After)
 }
@@ -8146,6 +8310,10 @@ func addOpDeactivateEvaluationFormValidationMiddleware(stack *middleware.Stack) 
 	return stack.Initialize.Add(&validateOpDeactivateEvaluationForm{}, middleware.After)
 }
 
+func addOpDeleteAllEntitySessionsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteAllEntitySessions{}, middleware.After)
+}
+
 func addOpDeleteAttachedFileValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteAttachedFile{}, middleware.After)
 }
@@ -8156,6 +8324,10 @@ func addOpDeleteContactDataValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpDeleteContactEvaluationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteContactEvaluation{}, middleware.After)
+}
+
+func addOpDeleteContactFlowAliasValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteContactFlowAlias{}, middleware.After)
 }
 
 func addOpDeleteContactFlowValidationMiddleware(stack *middleware.Stack) error {
@@ -8320,6 +8492,10 @@ func addOpDescribeAuthenticationProfileValidationMiddleware(stack *middleware.St
 
 func addOpDescribeContactEvaluationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDescribeContactEvaluation{}, middleware.After)
+}
+
+func addOpDescribeContactFlowAliasValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDescribeContactFlowAlias{}, middleware.After)
 }
 
 func addOpDescribeContactFlowValidationMiddleware(stack *middleware.Stack) error {
@@ -8642,6 +8818,10 @@ func addOpListContactEvaluationsValidationMiddleware(stack *middleware.Stack) er
 	return stack.Initialize.Add(&validateOpListContactEvaluations{}, middleware.After)
 }
 
+func addOpListContactFlowAliasesValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListContactFlowAliases{}, middleware.After)
+}
+
 func addOpListContactFlowModuleAliasesValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListContactFlowModuleAliases{}, middleware.After)
 }
@@ -8776,6 +8956,10 @@ func addOpListQuickConnectsValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpListRealtimeContactAnalysisSegmentsV2ValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListRealtimeContactAnalysisSegmentsV2{}, middleware.After)
+}
+
+func addOpListReplicationFindingsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListReplicationFindings{}, middleware.After)
 }
 
 func addOpListRoutingProfileManualAssignmentQueuesValidationMiddleware(stack *middleware.Stack) error {
@@ -9162,6 +9346,10 @@ func addOpUpdateContactEvaluationValidationMiddleware(stack *middleware.Stack) e
 	return stack.Initialize.Add(&validateOpUpdateContactEvaluation{}, middleware.After)
 }
 
+func addOpUpdateContactFlowAliasValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateContactFlowAlias{}, middleware.After)
+}
+
 func addOpUpdateContactFlowContentValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateContactFlowContent{}, middleware.After)
 }
@@ -9256,6 +9444,10 @@ func addOpUpdateMetricMetadataValidationMiddleware(stack *middleware.Stack) erro
 
 func addOpUpdateNotificationContentValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateNotificationContent{}, middleware.After)
+}
+
+func addOpUpdateOutboundEmailContactMessageValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateOutboundEmailContactMessage{}, middleware.After)
 }
 
 func addOpUpdateParticipantAuthenticationValidationMiddleware(stack *middleware.Stack) error {
@@ -9669,6 +9861,24 @@ func validateAutoEvaluationConfiguration(v *types.AutoEvaluationConfiguration) e
 	}
 }
 
+func validateAutoEvaluationParticipantSelection(v *types.AutoEvaluationParticipantSelection) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AutoEvaluationParticipantSelection"}
+	if len(v.ParticipantType) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("ParticipantType"))
+	}
+	if len(v.SelectionMode) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("SelectionMode"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateCalculationComponent(v *types.CalculationComponent) error {
 	if v == nil {
 		return nil
@@ -9719,6 +9929,57 @@ func validateCaseSlaConfiguration(v *types.CaseSlaConfiguration) error {
 	}
 	if v.TargetSlaMinutes == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("TargetSlaMinutes"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateChannelsConfig(v *types.ChannelsConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ChannelsConfig"}
+	if v.Distributions == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Distributions"))
+	} else if v.Distributions != nil {
+		if err := validateChannelsDistributionList(v.Distributions); err != nil {
+			invalidParams.AddNested("Distributions", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateChannelsDistribution(v *types.ChannelsDistribution) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ChannelsDistribution"}
+	if v.Region == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Region"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateChannelsDistributionList(v []types.ChannelsDistribution) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ChannelsDistributionList"}
+	for i := range v {
+		if err := validateChannelsDistribution(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -10883,6 +11144,11 @@ func validateEvaluationFormSection(v *types.EvaluationFormSection) error {
 			invalidParams.AddNested("ScoreThresholds", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.Enablement != nil {
+		if err := validateEvaluationFormItemEnablementConfiguration(v.Enablement); err != nil {
+			invalidParams.AddNested("Enablement", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -10918,6 +11184,11 @@ func validateEvaluationFormSingleSelectQuestionAutomationOption(v types.Evaluati
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "EvaluationFormSingleSelectQuestionAutomationOption"}
 	switch uv := v.(type) {
+	case *types.EvaluationFormSingleSelectQuestionAutomationOptionMemberAutomationRule:
+		if err := validateSingleSelectQuestionAutomationRule(&uv.Value); err != nil {
+			invalidParams.AddNested("[AutomationRule]", err.(smithy.InvalidParamsError))
+		}
+
 	case *types.EvaluationFormSingleSelectQuestionAutomationOptionMemberRuleCategory:
 		if err := validateSingleSelectQuestionRuleCategoryAutomation(&uv.Value); err != nil {
 			invalidParams.AddNested("[RuleCategory]", err.(smithy.InvalidParamsError))
@@ -11799,6 +12070,23 @@ func validateNewSessionDetails(v *types.NewSessionDetails) error {
 	}
 }
 
+func validateNullableAdditionalRecipients(v *types.NullableAdditionalRecipients) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "NullableAdditionalRecipients"}
+	if v.CcEmailAddresses != nil {
+		if err := validateOptionalEmailAddressRecipientList(v.CcEmailAddresses); err != nil {
+			invalidParams.AddNested("CcEmailAddresses", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateNumericQuestionPropertyValueAutomation(v *types.NumericQuestionPropertyValueAutomation) error {
 	if v == nil {
 		return nil
@@ -11806,6 +12094,23 @@ func validateNumericQuestionPropertyValueAutomation(v *types.NumericQuestionProp
 	invalidParams := smithy.InvalidParamsError{Context: "NumericQuestionPropertyValueAutomation"}
 	if len(v.Label) == 0 {
 		invalidParams.Add(smithy.NewErrParamRequired("Label"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOptionalEmailAddressRecipientList(v []types.EmailAddressInfo) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "OptionalEmailAddressRecipientList"}
+	for i := range v {
+		if err := validateEmailAddressInfo(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -12552,6 +12857,11 @@ func validateRuleAction(v *types.RuleAction) error {
 			invalidParams.AddNested("ExtractInformationAction", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.SendInAppNotificationAction != nil {
+		if err := validateSendInAppNotificationActionDefinition(v.SendInAppNotificationAction); err != nil {
+			invalidParams.AddNested("SendInAppNotificationAction", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -12637,6 +12947,41 @@ func validateS3Config(v *types.S3Config) error {
 	if v.EncryptionConfig != nil {
 		if err := validateEncryptionConfig(v.EncryptionConfig); err != nil {
 			invalidParams.AddNested("EncryptionConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateScenarioKnownInput(v *types.ScenarioKnownInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ScenarioKnownInput"}
+	if v.InputName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InputName"))
+	}
+	if v.InputValue == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InputValue"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateScenarioKnownInputsList(v []types.ScenarioKnownInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ScenarioKnownInputsList"}
+	for i := range v {
+		if err := validateScenarioKnownInput(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -12891,6 +13236,24 @@ func validateSearchCriteria(v *types.SearchCriteria) error {
 	}
 }
 
+func validateSendInAppNotificationActionDefinition(v *types.SendInAppNotificationActionDefinition) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SendInAppNotificationActionDefinition"}
+	if v.Content == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Content"))
+	}
+	if v.Recipient == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Recipient"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateSendNotificationActionDefinition(v *types.SendNotificationActionDefinition) error {
 	if v == nil {
 		return nil
@@ -12981,6 +13344,28 @@ func validateSignInDistributionList(v []types.SignInDistribution) error {
 	}
 }
 
+func validateSingleSelectQuestionAutomationRule(v *types.SingleSelectQuestionAutomationRule) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SingleSelectQuestionAutomationRule"}
+	if v.Condition == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Condition"))
+	} else if v.Condition != nil {
+		if err := validateEvaluationFormItemEnablementCondition(v.Condition); err != nil {
+			invalidParams.AddNested("Condition", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.OptionRefId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("OptionRefId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateSingleSelectQuestionRuleCategoryAutomation(v *types.SingleSelectQuestionRuleCategoryAutomation) error {
 	if v == nil {
 		return nil
@@ -13028,6 +13413,11 @@ func validateSubmitAutoEvaluationActionDefinition(v *types.SubmitAutoEvaluationA
 	if v.EvaluationFormId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("EvaluationFormId"))
 	}
+	if v.ParticipantSelection != nil {
+		if err := validateAutoEvaluationParticipantSelection(v.ParticipantSelection); err != nil {
+			invalidParams.AddNested("ParticipantSelection", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -13042,6 +13432,43 @@ func validateSummaryConfiguration(v *types.SummaryConfiguration) error {
 	invalidParams := smithy.InvalidParamsError{Context: "SummaryConfiguration"}
 	if v.SummaryModes == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("SummaryModes"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSyntheticCustomerConfiguration(v *types.SyntheticCustomerConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SyntheticCustomerConfiguration"}
+	if v.Enabled == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Enabled"))
+	}
+	if v.Scenario != nil {
+		if err := validateSyntheticCustomerScenario(v.Scenario); err != nil {
+			invalidParams.AddNested("Scenario", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSyntheticCustomerScenario(v *types.SyntheticCustomerScenario) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SyntheticCustomerScenario"}
+	if v.KnownInputs != nil {
+		if err := validateScenarioKnownInputsList(v.KnownInputs); err != nil {
+			invalidParams.AddNested("KnownInputs", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -13248,6 +13675,46 @@ func validateUpdateCaseActionDefinition(v *types.UpdateCaseActionDefinition) err
 		if err := validateFieldValues(v.Fields); err != nil {
 			invalidParams.AddNested("Fields", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateUpdateOutboundEmailContent(v *types.UpdateOutboundEmailContent) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateOutboundEmailContent"}
+	if len(v.MessageSourceType) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("MessageSourceType"))
+	}
+	if v.RawMessage == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RawMessage"))
+	} else if v.RawMessage != nil {
+		if err := validateUpdateOutboundRawMessage(v.RawMessage); err != nil {
+			invalidParams.AddNested("RawMessage", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateUpdateOutboundRawMessage(v *types.UpdateOutboundRawMessage) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateOutboundRawMessage"}
+	if v.Body == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Body"))
+	}
+	if v.ContentType == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ContentType"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -14241,6 +14708,30 @@ func validateOpCreateAuthCodeInput(v *CreateAuthCodeInput) error {
 	}
 }
 
+func validateOpCreateContactFlowAliasInput(v *CreateContactFlowAliasInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateContactFlowAliasInput"}
+	if v.InstanceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InstanceId"))
+	}
+	if v.ContactFlowId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ContactFlowId"))
+	}
+	if v.ContactFlowVersion == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ContactFlowVersion"))
+	}
+	if v.AliasName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AliasName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpCreateContactFlowInput(v *CreateContactFlowInput) error {
 	if v == nil {
 		return nil
@@ -14976,6 +15467,11 @@ func validateOpCreateTestCaseInput(v *CreateTestCaseInput) error {
 	if v.Content == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Content"))
 	}
+	if v.SyntheticCustomerConfiguration != nil {
+		if err := validateSyntheticCustomerConfiguration(v.SyntheticCustomerConfiguration); err != nil {
+			invalidParams.AddNested("SyntheticCustomerConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -15215,6 +15711,27 @@ func validateOpDeactivateEvaluationFormInput(v *DeactivateEvaluationFormInput) e
 	}
 }
 
+func validateOpDeleteAllEntitySessionsInput(v *DeleteAllEntitySessionsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteAllEntitySessionsInput"}
+	if v.InstanceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InstanceId"))
+	}
+	if v.EntityId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EntityId"))
+	}
+	if len(v.EntityType) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("EntityType"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDeleteAttachedFileInput(v *DeleteAttachedFileInput) error {
 	if v == nil {
 		return nil
@@ -15267,6 +15784,27 @@ func validateOpDeleteContactEvaluationInput(v *DeleteContactEvaluationInput) err
 	}
 	if v.EvaluationId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("EvaluationId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteContactFlowAliasInput(v *DeleteContactFlowAliasInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteContactFlowAliasInput"}
+	if v.InstanceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InstanceId"))
+	}
+	if v.ContactFlowId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ContactFlowId"))
+	}
+	if v.AliasId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AliasId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -16029,6 +16567,27 @@ func validateOpDescribeContactEvaluationInput(v *DescribeContactEvaluationInput)
 	}
 	if v.EvaluationId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("EvaluationId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDescribeContactFlowAliasInput(v *DescribeContactFlowAliasInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DescribeContactFlowAliasInput"}
+	if v.InstanceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InstanceId"))
+	}
+	if v.ContactFlowId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ContactFlowId"))
+	}
+	if v.AliasId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AliasId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -17565,6 +18124,24 @@ func validateOpListContactEvaluationsInput(v *ListContactEvaluationsInput) error
 	}
 }
 
+func validateOpListContactFlowAliasesInput(v *ListContactFlowAliasesInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListContactFlowAliasesInput"}
+	if v.InstanceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InstanceId"))
+	}
+	if v.ContactFlowId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ContactFlowId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpListContactFlowModuleAliasesInput(v *ListContactFlowModuleAliasesInput) error {
 	if v == nil {
 		return nil
@@ -18134,6 +18711,24 @@ func validateOpListRealtimeContactAnalysisSegmentsV2Input(v *ListRealtimeContact
 	}
 	if v.SegmentTypes == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("SegmentTypes"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListReplicationFindingsInput(v *ListReplicationFindingsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListReplicationFindingsInput"}
+	if v.InstanceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InstanceId"))
+	}
+	if v.ResourceType == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ResourceType"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -20058,6 +20653,27 @@ func validateOpUpdateContactEvaluationInput(v *UpdateContactEvaluationInput) err
 	}
 }
 
+func validateOpUpdateContactFlowAliasInput(v *UpdateContactFlowAliasInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateContactFlowAliasInput"}
+	if v.InstanceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InstanceId"))
+	}
+	if v.ContactFlowId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ContactFlowId"))
+	}
+	if v.AliasId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AliasId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpUpdateContactFlowContentInput(v *UpdateContactFlowContentInput) error {
 	if v == nil {
 		return nil
@@ -20186,6 +20802,11 @@ func validateOpUpdateContactInput(v *UpdateContactInput) error {
 	if v.References != nil {
 		if err := validateContactReferences(v.References); err != nil {
 			invalidParams.AddNested("References", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.AdditionalRecipients != nil {
+		if err := validateNullableAdditionalRecipients(v.AdditionalRecipients); err != nil {
+			invalidParams.AddNested("AdditionalRecipients", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -20610,6 +21231,31 @@ func validateOpUpdateNotificationContentInput(v *UpdateNotificationContentInput)
 	}
 	if v.Content == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Content"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateOutboundEmailContactMessageInput(v *UpdateOutboundEmailContactMessageInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateOutboundEmailContactMessageInput"}
+	if v.InstanceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InstanceId"))
+	}
+	if v.ContactId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ContactId"))
+	}
+	if v.EmailMessage == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EmailMessage"))
+	} else if v.EmailMessage != nil {
+		if err := validateUpdateOutboundEmailContent(v.EmailMessage); err != nil {
+			invalidParams.AddNested("EmailMessage", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -21091,6 +21737,11 @@ func validateOpUpdateTestCaseInput(v *UpdateTestCaseInput) error {
 	if v.TestCaseId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("TestCaseId"))
 	}
+	if v.SyntheticCustomerConfiguration != nil {
+		if err := validateSyntheticCustomerConfiguration(v.SyntheticCustomerConfiguration); err != nil {
+			invalidParams.AddNested("SyntheticCustomerConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -21119,6 +21770,11 @@ func validateOpUpdateTrafficDistributionInput(v *UpdateTrafficDistributionInput)
 	if v.AgentConfig != nil {
 		if err := validateAgentConfig(v.AgentConfig); err != nil {
 			invalidParams.AddNested("AgentConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.ChannelsConfig != nil {
+		if err := validateChannelsConfig(v.ChannelsConfig); err != nil {
+			invalidParams.AddNested("ChannelsConfig", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {

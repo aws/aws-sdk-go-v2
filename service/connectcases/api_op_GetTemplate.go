@@ -52,6 +52,10 @@ type GetTemplateInput struct {
 	// This member is required.
 	TemplateId *string
 
+	// Specifies how to read templateId . To identify the template by its name, set
+	// this to NAME . The default is ID .
+	IdentifierType types.IdentifierType
+
 	noSmithyDocumentSerde
 }
 
@@ -65,6 +69,9 @@ func (v *GetTemplateInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DomainId != nil {
 		s.WriteString(schemas.GetTemplateRequest_domainId, *v.DomainId)
 	}
+	if v.IdentifierType != "" {
+		s.WriteString(schemas.GetTemplateRequest_identifierType, string(v.IdentifierType))
+	}
 	if v.TemplateId != nil {
 		s.WriteString(schemas.GetTemplateRequest_templateId, *v.TemplateId)
 	}
@@ -75,6 +82,13 @@ func (v *GetTemplateInput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GetTemplateRequest_domainId:
 			v.DomainId = new(string)
 			return d.ReadString(schemas.GetTemplateRequest_domainId, v.DomainId)
+		case schemas.GetTemplateRequest_identifierType:
+			var ev string
+			if err := d.ReadString(schemas.GetTemplateRequest_identifierType, &ev); err != nil {
+				return err
+			}
+			v.IdentifierType = types.IdentifierType(ev)
+			return nil
 		case schemas.GetTemplateRequest_templateId:
 			v.TemplateId = new(string)
 			return d.ReadString(schemas.GetTemplateRequest_templateId, v.TemplateId)
@@ -134,7 +148,7 @@ type GetTemplateOutput struct {
 	// the specified resource type.
 	TagPropagationConfigurations []types.TagPropagationConfiguration
 
-	// A map of of key-value pairs that represent tags on a resource. Tags are used to
+	// A map of key-value pairs that represent tags on a resource. Tags are used to
 	// organize, track, or control access for this resource.
 	Tags map[string]*string
 
@@ -171,13 +185,21 @@ func (v *GetTemplateOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.GetTemplateResponse_name, *v.Name)
 	}
-	serializeRequiredFieldList(s, schemas.GetTemplateResponse_requiredFields, v.RequiredFields)
-	serializeTemplateCaseRuleList(s, schemas.GetTemplateResponse_rules, v.Rules)
+	if v.RequiredFields != nil {
+		serializeRequiredFieldList(s, schemas.GetTemplateResponse_requiredFields, v.RequiredFields)
+	}
+	if v.Rules != nil {
+		serializeTemplateCaseRuleList(s, schemas.GetTemplateResponse_rules, v.Rules)
+	}
 	if v.Status != "" {
 		s.WriteString(schemas.GetTemplateResponse_status, string(v.Status))
 	}
-	serializeTagPropagationConfigurationList(s, schemas.GetTemplateResponse_tagPropagationConfigurations, v.TagPropagationConfigurations)
-	serializeTags(s, schemas.GetTemplateResponse_tags, v.Tags)
+	if v.TagPropagationConfigurations != nil {
+		serializeTagPropagationConfigurationList(s, schemas.GetTemplateResponse_tagPropagationConfigurations, v.TagPropagationConfigurations)
+	}
+	if v.Tags != nil {
+		serializeTags(s, schemas.GetTemplateResponse_tags, v.Tags)
+	}
 	if v.TemplateArn != nil {
 		s.WriteString(schemas.GetTemplateResponse_templateArn, *v.TemplateArn)
 	}

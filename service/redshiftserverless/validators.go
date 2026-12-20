@@ -110,6 +110,26 @@ func (m *validateOpCreateReservation) HandleInitialize(ctx context.Context, in m
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCreateRoleAssociation struct {
+}
+
+func (*validateOpCreateRoleAssociation) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateRoleAssociation) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateRoleAssociationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateRoleAssociationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCreateScheduledAction struct {
 }
 
@@ -285,6 +305,26 @@ func (m *validateOpDeleteResourcePolicy) HandleInitialize(ctx context.Context, i
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDeleteResourcePolicyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteRoleAssociation struct {
+}
+
+func (*validateOpDeleteRoleAssociation) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteRoleAssociation) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteRoleAssociationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteRoleAssociationInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -650,6 +690,26 @@ func (m *validateOpGetWorkgroup) HandleInitialize(ctx context.Context, in middle
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpListRoleAssociations struct {
+}
+
+func (*validateOpListRoleAssociations) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListRoleAssociations) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListRoleAssociationsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListRoleAssociationsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpListTagsForResource struct {
 }
 
@@ -1010,6 +1070,10 @@ func addOpCreateReservationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateReservation{}, middleware.After)
 }
 
+func addOpCreateRoleAssociationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateRoleAssociation{}, middleware.After)
+}
+
 func addOpCreateScheduledActionValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateScheduledAction{}, middleware.After)
 }
@@ -1044,6 +1108,10 @@ func addOpDeleteNamespaceValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpDeleteResourcePolicyValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteResourcePolicy{}, middleware.After)
+}
+
+func addOpDeleteRoleAssociationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteRoleAssociation{}, middleware.After)
 }
 
 func addOpDeleteScheduledActionValidationMiddleware(stack *middleware.Stack) error {
@@ -1116,6 +1184,10 @@ func addOpGetUsageLimitValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpGetWorkgroupValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetWorkgroup{}, middleware.After)
+}
+
+func addOpListRoleAssociationsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListRoleAssociations{}, middleware.After)
 }
 
 func addOpListTagsForResourceValidationMiddleware(stack *middleware.Stack) error {
@@ -1201,6 +1273,40 @@ func validateCreateSnapshotScheduleActionParameters(v *types.CreateSnapshotSched
 		if err := validateTagList(v.Tags); err != nil {
 			invalidParams.AddNested("Tags", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateIamPrincipalInput(v *types.IamPrincipalInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IamPrincipalInput"}
+	if v.Arn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Arn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePrincipalInput(v types.PrincipalInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PrincipalInput"}
+	switch uv := v.(type) {
+	case *types.PrincipalInputMemberIam:
+		if err := validateIamPrincipalInput(&uv.Value); err != nil {
+			invalidParams.AddNested("[iam]", err.(smithy.InvalidParamsError))
+		}
+
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1355,6 +1461,31 @@ func validateOpCreateReservationInput(v *CreateReservationInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "CreateReservationInput"}
 	if v.OfferingId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("OfferingId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateRoleAssociationInput(v *CreateRoleAssociationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateRoleAssociationInput"}
+	if v.TargetArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TargetArn"))
+	}
+	if v.RoleType == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RoleType"))
+	}
+	if v.Principal == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Principal"))
+	} else if v.Principal != nil {
+		if err := validatePrincipalInput(v.Principal); err != nil {
+			invalidParams.AddNested("Principal", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1534,6 +1665,31 @@ func validateOpDeleteResourcePolicyInput(v *DeleteResourcePolicyInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "DeleteResourcePolicyInput"}
 	if v.ResourceArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ResourceArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteRoleAssociationInput(v *DeleteRoleAssociationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteRoleAssociationInput"}
+	if v.TargetArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TargetArn"))
+	}
+	if v.RoleType == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RoleType"))
+	}
+	if v.Principal == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Principal"))
+	} else if v.Principal != nil {
+		if err := validatePrincipalInput(v.Principal); err != nil {
+			invalidParams.AddNested("Principal", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1807,6 +1963,21 @@ func validateOpGetWorkgroupInput(v *GetWorkgroupInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "GetWorkgroupInput"}
 	if v.WorkgroupName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("WorkgroupName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListRoleAssociationsInput(v *ListRoleAssociationsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListRoleAssociationsInput"}
+	if v.TargetArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TargetArn"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

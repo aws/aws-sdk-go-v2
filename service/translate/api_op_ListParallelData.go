@@ -79,7 +79,9 @@ func (v *ListParallelDataOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListParallelDataResponse_NextToken, *v.NextToken)
 	}
-	serializeParallelDataPropertiesList(s, schemas.ListParallelDataResponse_ParallelDataPropertiesList, v.ParallelDataPropertiesList)
+	if v.ParallelDataPropertiesList != nil {
+		serializeParallelDataPropertiesList(s, schemas.ListParallelDataResponse_ParallelDataPropertiesList, v.ParallelDataPropertiesList)
+	}
 }
 func (v *ListParallelDataOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ListParallelDataResponse, func(s *smithy.Schema) error {
@@ -108,6 +110,9 @@ func (c *Client) addOperationListParallelDataMiddlewares(stack *middleware.Stack
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

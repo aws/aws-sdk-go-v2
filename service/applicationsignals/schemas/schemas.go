@@ -4,3985 +4,3219 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var BatchDeleteInstrumentationConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "BatchDeleteInstrumentationConfigurations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/batch-delete-instrumentation-configurations",
-	Code: 200})
-
-var BatchGetServiceLevelObjectiveBudgetReport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "BatchGetServiceLevelObjectiveBudgetReport",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/budget-report",
-	Code: 200})
-
-var BatchUpdateExclusionWindows = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "BatchUpdateExclusionWindows",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/exclusion-windows",
-	Code: 200})
-
-var CreateInstrumentationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "CreateInstrumentationConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/create-instrumentation-configuration",
-	Code: 200})
-
-var CreateServiceLevelObjective = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "CreateServiceLevelObjective",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/slo",
-	Code: 200})
-
-var DeleteGroupingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "DeleteGroupingConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/grouping-configuration",
-	Code: 200})
-
-var DeleteInstrumentationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "DeleteInstrumentationConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/delete-instrumentation-configuration",
-	Code: 200})
-
-var DeleteServiceLevelObjective = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "DeleteServiceLevelObjective",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/slo/{Id}",
-	Code: 200})
-
-var GetInstrumentationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "GetInstrumentationConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/get-instrumentation-configuration",
-	Code: 200})
-
-var GetInstrumentationConfigurationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "GetInstrumentationConfigurationStatus",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/get-instrumentation-configuration-status",
-	Code: 200})
-
-var GetService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "GetService",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/service",
-	Code: 200})
-
-var GetServiceLevelObjective = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "GetServiceLevelObjective",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/slo/{Id}",
-	Code: 200})
-
-var ListAuditFindings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListAuditFindings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/auditFindings",
-	Code: 200})
-
-var ListEntityEvents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListEntityEvents",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/events",
-	Code: 200})
-
-var ListGroupingAttributeDefinitions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListGroupingAttributeDefinitions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/grouping-attribute-definitions",
-	Code: 200})
-
-var ListInstrumentationConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListInstrumentationConfigurations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-instrumentation-configurations",
-	Code: 200})
-
-var ListServiceDependencies = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListServiceDependencies",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/service-dependencies",
-	Code: 200})
-
-var ListServiceDependents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListServiceDependents",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/service-dependents",
-	Code: 200})
-
-var ListServiceLevelObjectiveExclusionWindows = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListServiceLevelObjectiveExclusionWindows",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/slo/{Id}/exclusion-windows",
-	Code: 200})
-
-var ListServiceLevelObjectives = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListServiceLevelObjectives",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/slos",
-	Code: 200})
-
-var ListServiceOperations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListServiceOperations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/service-operations",
-	Code: 200})
-
-var ListServices = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListServices",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/services",
-	Code: 200})
-
-var ListServiceStates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListServiceStates",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/service/states",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags",
-	Code: 200})
-
-var PutGroupingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "PutGroupingConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/grouping-configuration",
-	Code: 200})
-
-var ReportInstrumentationConfigurationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ReportInstrumentationConfigurationStatus",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/report-instrumentation-configuration-status",
-	Code: 200})
-
-var StartDiscovery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "StartDiscovery",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/start-discovery",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tag-resource",
-	Code: 200})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/untag-resource",
-	Code: 200})
-
-var UpdateServiceLevelObjective = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "UpdateServiceLevelObjective",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/slo/{Id}",
-	Code: 200})
-
-var _ApplicationSignals = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ApplicationSignals",
-}, smithy.ShapeTypeService, 0)
-
-var ApplicationSignals = smithy.NewServiceSchema(_ApplicationSignals, "2024-04-15")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403},
-	&smithytraits.AWSQueryError{ErrorCode: "AccessDenied",
-		StatusCode: 403})
-var AccessDeniedException_Message *smithy.Schema
-
-var _AccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "AccountId",
-}, smithy.ShapeTypeString, 0)
-
-var _AmazonResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "AmazonResourceName",
-}, smithy.ShapeTypeString, 0)
-
-var _Attainment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "Attainment",
-}, smithy.ShapeTypeDouble, 0)
-
-var _AttainmentGoal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "AttainmentGoal",
-}, smithy.ShapeTypeDouble, 0)
-
-var AttributeFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "AttributeFilter",
-}, smithy.ShapeTypeStructure, 2)
-var AttributeFilter_AttributeFilterName *smithy.Schema
-
-var AttributeFilter_AttributeFilterValues *smithy.Schema
-
-var _AttributeFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "AttributeFilterName",
-}, smithy.ShapeTypeString, 0)
-
-var _AttributeFilters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "AttributeFilters",
-}, smithy.ShapeTypeList, 1)
-var _AttributeFilters_member *smithy.Schema
-
-var _AttributeFilterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "AttributeFilterValue",
-}, smithy.ShapeTypeString, 0)
-
-var _AttributeFilterValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "AttributeFilterValues",
-}, smithy.ShapeTypeList, 1)
-var _AttributeFilterValues_member *smithy.Schema
-
-var _AttributeMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "AttributeMap",
-}, smithy.ShapeTypeMap, 2)
-var _AttributeMap_key *smithy.Schema
-
-var _AttributeMap_value *smithy.Schema
-
-var _AttributeMaps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "AttributeMaps",
-}, smithy.ShapeTypeList, 1)
-var _AttributeMaps_member *smithy.Schema
-
-var _Attributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "Attributes",
-}, smithy.ShapeTypeMap, 2)
-var _Attributes_key *smithy.Schema
-
-var _Attributes_value *smithy.Schema
-
-var AuditFinding = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "AuditFinding",
-}, smithy.ShapeTypeStructure, 6)
-var AuditFinding_KeyAttributes *smithy.Schema
-
-var AuditFinding_AuditorResults *smithy.Schema
-
-var AuditFinding_Operation *smithy.Schema
-
-var AuditFinding_MetricGraph *smithy.Schema
-
-var AuditFinding_DependencyGraph *smithy.Schema
-
-var AuditFinding_Type *smithy.Schema
-
-var _AuditFindings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "AuditFindings",
-}, smithy.ShapeTypeList, 1)
-var _AuditFindings_member *smithy.Schema
-
-var AuditorResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "AuditorResult",
-}, smithy.ShapeTypeStructure, 4)
-var AuditorResult_Auditor *smithy.Schema
-
-var AuditorResult_Description *smithy.Schema
-
-var AuditorResult_Data *smithy.Schema
-
-var AuditorResult_Severity *smithy.Schema
-
-var _AuditorResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "AuditorResults",
-}, smithy.ShapeTypeList, 1)
-var _AuditorResults_member *smithy.Schema
-
-var _Auditors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "Auditors",
-}, smithy.ShapeTypeList, 1)
-var _Auditors_member *smithy.Schema
-
-var AuditTarget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "AuditTarget",
-}, smithy.ShapeTypeStructure, 2)
-var AuditTarget_Type *smithy.Schema
-
-var AuditTarget_Data *smithy.Schema
-
-var AuditTargetEntity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "AuditTargetEntity",
-}, smithy.ShapeTypeUnion, 4)
-var AuditTargetEntity_Service *smithy.Schema
-
-var AuditTargetEntity_Slo *smithy.Schema
-
-var AuditTargetEntity_ServiceOperation *smithy.Schema
-
-var AuditTargetEntity_Canary *smithy.Schema
-
-var _AuditTargets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "AuditTargets",
-}, smithy.ShapeTypeList, 1)
-var _AuditTargets_member *smithy.Schema
-
-var _AwsAccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "AwsAccountId",
-}, smithy.ShapeTypeString, 0)
-
-var BatchDeleteByResourceArns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "BatchDeleteByResourceArns",
-}, smithy.ShapeTypeStructure, 2)
-var BatchDeleteByResourceArns_ResourceArns *smithy.Schema
-
-var BatchDeleteByResourceArns_InstrumentationType *smithy.Schema
-
-var BatchDeleteDeletionTarget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "BatchDeleteDeletionTarget",
-}, smithy.ShapeTypeUnion, 2)
-var BatchDeleteDeletionTarget_Scope *smithy.Schema
-
-var BatchDeleteDeletionTarget_ResourceArns *smithy.Schema
-
-var BatchDeleteError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "BatchDeleteError",
-}, smithy.ShapeTypeStructure, 3)
-var BatchDeleteError_ResourceArn *smithy.Schema
-
-var BatchDeleteError_Code *smithy.Schema
-
-var BatchDeleteError_Message *smithy.Schema
-
-var BatchDeleteErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "BatchDeleteErrorCode",
-}, smithy.ShapeTypeEnum, 3)
-var BatchDeleteErrorCode_RESOURCE_NOT_FOUND *smithy.Schema
-
-var BatchDeleteErrorCode_ACCESS_DENIED *smithy.Schema
-
-var BatchDeleteErrorCode_INTERNAL_SERVICE_ERROR *smithy.Schema
-
-var _BatchDeleteErrorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "BatchDeleteErrorList",
-}, smithy.ShapeTypeList, 1)
-var _BatchDeleteErrorList_member *smithy.Schema
-
-var _BatchDeleteResourceArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "BatchDeleteResourceArnList",
-}, smithy.ShapeTypeList, 1)
-var _BatchDeleteResourceArnList_member *smithy.Schema
-
-var BatchDeleteScope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "BatchDeleteScope",
-}, smithy.ShapeTypeStructure, 3)
-var BatchDeleteScope_Service *smithy.Schema
-
-var BatchDeleteScope_Environment *smithy.Schema
-
-var BatchDeleteScope_InstrumentationType *smithy.Schema
-
-var BatchDeleteSuccessfulDeletion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "BatchDeleteSuccessfulDeletion",
-}, smithy.ShapeTypeStructure, 3)
-var BatchDeleteSuccessfulDeletion_ResourceArn *smithy.Schema
-
-var BatchDeleteSuccessfulDeletion_SignalType *smithy.Schema
-
-var BatchDeleteSuccessfulDeletion_LocationHash *smithy.Schema
-
-var _BatchDeleteSuccessfulDeletionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "BatchDeleteSuccessfulDeletionList",
-}, smithy.ShapeTypeList, 1)
-var _BatchDeleteSuccessfulDeletionList_member *smithy.Schema
-
-var BatchUpdateExclusionWindowsError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "BatchUpdateExclusionWindowsError",
-}, smithy.ShapeTypeStructure, 3)
-var BatchUpdateExclusionWindowsError_SloId *smithy.Schema
-
-var BatchUpdateExclusionWindowsError_ErrorCode *smithy.Schema
-
-var BatchUpdateExclusionWindowsError_ErrorMessage *smithy.Schema
-
-var _BatchUpdateExclusionWindowsErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "BatchUpdateExclusionWindowsErrors",
-}, smithy.ShapeTypeList, 1)
-var _BatchUpdateExclusionWindowsErrors_member *smithy.Schema
-
-var _BudgetRequestsRemaining = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "BudgetRequestsRemaining",
-}, smithy.ShapeTypeInteger, 0)
-
-var _BudgetSecondsRemaining = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "BudgetSecondsRemaining",
-}, smithy.ShapeTypeInteger, 0)
-
-var BurnRateConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "BurnRateConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var BurnRateConfiguration_LookBackWindowMinutes *smithy.Schema
-
-var _BurnRateConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "BurnRateConfigurations",
-}, smithy.ShapeTypeList, 1)
-var _BurnRateConfigurations_member *smithy.Schema
-
-var _BurnRateLookBackWindowMinutes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "BurnRateLookBackWindowMinutes",
-}, smithy.ShapeTypeInteger, 0)
-
-var CalendarInterval = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "CalendarInterval",
-}, smithy.ShapeTypeStructure, 3)
-var CalendarInterval_StartTime *smithy.Schema
-
-var CalendarInterval_DurationUnit *smithy.Schema
-
-var CalendarInterval_Duration *smithy.Schema
-
-var _CalendarIntervalDuration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "CalendarIntervalDuration",
-}, smithy.ShapeTypeInteger, 0)
-
-var CanaryEntity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "CanaryEntity",
-}, smithy.ShapeTypeStructure, 1)
-var CanaryEntity_CanaryName *smithy.Schema
-
-var CaptureConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "CaptureConfiguration",
-}, smithy.ShapeTypeUnion, 1)
-var CaptureConfiguration_CodeCapture *smithy.Schema
-
-var CaptureLimitsConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "CaptureLimitsConfig",
-}, smithy.ShapeTypeStructure, 8)
-var CaptureLimitsConfig_MaxHits *smithy.Schema
-
-var CaptureLimitsConfig_MaxStringLength *smithy.Schema
-
-var CaptureLimitsConfig_MaxCollectionWidth *smithy.Schema
-
-var CaptureLimitsConfig_MaxCollectionDepth *smithy.Schema
-
-var CaptureLimitsConfig_MaxStackFrames *smithy.Schema
-
-var CaptureLimitsConfig_MaxStackTraceSize *smithy.Schema
-
-var CaptureLimitsConfig_MaxObjectDepth *smithy.Schema
-
-var CaptureLimitsConfig_MaxFieldsPerObject *smithy.Schema
-
-var ChangeEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ChangeEvent",
-}, smithy.ShapeTypeStructure, 8)
-var ChangeEvent_Timestamp *smithy.Schema
-
-var ChangeEvent_AccountId *smithy.Schema
-
-var ChangeEvent_Region *smithy.Schema
-
-var ChangeEvent_Entity *smithy.Schema
-
-var ChangeEvent_ChangeEventType *smithy.Schema
-
-var ChangeEvent_EventId *smithy.Schema
-
-var ChangeEvent_UserName *smithy.Schema
-
-var ChangeEvent_EventName *smithy.Schema
-
-var _ChangeEvents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ChangeEvents",
-}, smithy.ShapeTypeList, 1)
-var _ChangeEvents_member *smithy.Schema
-
-var ChangeEventType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ChangeEventType",
-}, smithy.ShapeTypeEnum, 2)
-var ChangeEventType_DEPLOYMENT *smithy.Schema
-
-var ChangeEventType_CONFIGURATION *smithy.Schema
-
-var CodeCaptureConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "CodeCaptureConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var CodeCaptureConfiguration_CaptureArguments *smithy.Schema
-
-var CodeCaptureConfiguration_CaptureReturn *smithy.Schema
-
-var CodeCaptureConfiguration_CaptureStackTrace *smithy.Schema
-
-var CodeCaptureConfiguration_CaptureLocals *smithy.Schema
-
-var CodeCaptureConfiguration_CaptureLimits *smithy.Schema
-
-var CodeLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "CodeLocation",
-}, smithy.ShapeTypeStructure, 6)
-var CodeLocation_Language *smithy.Schema
-
-var CodeLocation_CodeUnit *smithy.Schema
-
-var CodeLocation_ClassName *smithy.Schema
-
-var CodeLocation_MethodName *smithy.Schema
-
-var CodeLocation_FilePath *smithy.Schema
-
-var CodeLocation_LineNumber *smithy.Schema
-
-var CompositeSliComponent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "CompositeSliComponent",
-}, smithy.ShapeTypeUnion, 1)
-var CompositeSliComponent_OperationName *smithy.Schema
-
-var _CompositeSliComponents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "CompositeSliComponents",
-}, smithy.ShapeTypeList, 1)
-var _CompositeSliComponents_member *smithy.Schema
-
-var CompositeSliConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "CompositeSliConfig",
-}, smithy.ShapeTypeStructure, 2)
-var CompositeSliConfig_SelectionConfig *smithy.Schema
-
-var CompositeSliConfig_Components *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConflictException_Message *smithy.Schema
-
-var ConnectionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ConnectionType",
-}, smithy.ShapeTypeEnum, 2)
-var ConnectionType_INDIRECT *smithy.Schema
-
-var ConnectionType_DIRECT *smithy.Schema
-
-var _DataMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "DataMap",
-}, smithy.ShapeTypeMap, 2)
-var _DataMap_key *smithy.Schema
-
-var _DataMap_value *smithy.Schema
-
-var DependencyConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "DependencyConfig",
-}, smithy.ShapeTypeStructure, 2)
-var DependencyConfig_DependencyKeyAttributes *smithy.Schema
-
-var DependencyConfig_DependencyOperationName *smithy.Schema
-
-var DependencyGraph = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "DependencyGraph",
-}, smithy.ShapeTypeStructure, 2)
-var DependencyGraph_Nodes *smithy.Schema
-
-var DependencyGraph_Edges *smithy.Schema
-
-var DetailLevel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "DetailLevel",
-}, smithy.ShapeTypeEnum, 2)
-var DetailLevel_BRIEF *smithy.Schema
-
-var DetailLevel_DETAILED *smithy.Schema
-
-var Dimension = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "Dimension",
-}, smithy.ShapeTypeStructure, 2)
-var Dimension_Name *smithy.Schema
-
-var Dimension_Value *smithy.Schema
-
-var _DimensionName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "DimensionName",
-}, smithy.ShapeTypeString, 0)
-
-var _Dimensions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "Dimensions",
-}, smithy.ShapeTypeList, 1)
-var _Dimensions_member *smithy.Schema
-
-var _DimensionValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "DimensionValue",
-}, smithy.ShapeTypeString, 0)
-
-var DurationUnit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "DurationUnit",
-}, smithy.ShapeTypeEnum, 4)
-var DurationUnit_MINUTE *smithy.Schema
-
-var DurationUnit_HOUR *smithy.Schema
-
-var DurationUnit_DAY *smithy.Schema
-
-var DurationUnit_MONTH *smithy.Schema
-
-var _DynamicInstrumentationAttributeFilterGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "DynamicInstrumentationAttributeFilterGroup",
-}, smithy.ShapeTypeMap, 2)
-var _DynamicInstrumentationAttributeFilterGroup_key *smithy.Schema
-
-var _DynamicInstrumentationAttributeFilterGroup_value *smithy.Schema
-
-var _DynamicInstrumentationAttributeFilters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "DynamicInstrumentationAttributeFilters",
-}, smithy.ShapeTypeList, 1)
-var _DynamicInstrumentationAttributeFilters_member *smithy.Schema
-
-var DynamicInstrumentationDeletionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "DynamicInstrumentationDeletionStatus",
-}, smithy.ShapeTypeEnum, 1)
-var DynamicInstrumentationDeletionStatus_DELETED *smithy.Schema
-
-var DynamicInstrumentationSignalType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "DynamicInstrumentationSignalType",
-}, smithy.ShapeTypeEnum, 1)
-var DynamicInstrumentationSignalType_SNAPSHOT *smithy.Schema
-
-var Edge = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "Edge",
-}, smithy.ShapeTypeStructure, 4)
-var Edge_SourceNodeId *smithy.Schema
-
-var Edge_DestinationNodeId *smithy.Schema
-
-var Edge_Duration *smithy.Schema
-
-var Edge_ConnectionType *smithy.Schema
-
-var _Edges = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "Edges",
-}, smithy.ShapeTypeList, 1)
-var _Edges_member *smithy.Schema
-
-var EvaluationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "EvaluationType",
-}, smithy.ShapeTypeEnum, 2)
-var EvaluationType_PERIOD_BASED *smithy.Schema
-
-var EvaluationType_REQUEST_BASED *smithy.Schema
-
-var _ExclusionDuration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ExclusionDuration",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ExclusionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ExclusionReason",
-}, smithy.ShapeTypeString, 0)
-
-var ExclusionWindow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ExclusionWindow",
-}, smithy.ShapeTypeStructure, 4)
-var ExclusionWindow_Window *smithy.Schema
-
-var ExclusionWindow_StartTime *smithy.Schema
-
-var ExclusionWindow_RecurrenceRule *smithy.Schema
-
-var ExclusionWindow_Reason *smithy.Schema
-
-var _ExclusionWindowErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ExclusionWindowErrorCode",
-}, smithy.ShapeTypeString, 0)
-
-var _ExclusionWindowErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ExclusionWindowErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _ExclusionWindows = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ExclusionWindows",
-}, smithy.ShapeTypeList, 1)
-var _ExclusionWindows_member *smithy.Schema
-
-var _Expression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "Expression",
-}, smithy.ShapeTypeString, 0)
-
-var _FaultDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "FaultDescription",
-}, smithy.ShapeTypeString, 0)
-
-var Goal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "Goal",
-}, smithy.ShapeTypeStructure, 3)
-var Goal_Interval *smithy.Schema
-
-var Goal_AttainmentGoal *smithy.Schema
-
-var Goal_WarningThreshold *smithy.Schema
-
-var _GroupIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "GroupIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var GroupingAttributeDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "GroupingAttributeDefinition",
-}, smithy.ShapeTypeStructure, 3)
-var GroupingAttributeDefinition_GroupingName *smithy.Schema
-
-var GroupingAttributeDefinition_GroupingSourceKeys *smithy.Schema
-
-var GroupingAttributeDefinition_DefaultGroupingValue *smithy.Schema
-
-var _GroupingAttributeDefinitions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "GroupingAttributeDefinitions",
-}, smithy.ShapeTypeList, 1)
-var _GroupingAttributeDefinitions_member *smithy.Schema
-
-var GroupingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "GroupingConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var GroupingConfiguration_GroupingAttributeDefinitions *smithy.Schema
-
-var GroupingConfiguration_UpdatedAt *smithy.Schema
-
-var _GroupingSourceKeyStringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "GroupingSourceKeyStringList",
-}, smithy.ShapeTypeList, 1)
-var _GroupingSourceKeyStringList_member *smithy.Schema
-
-var _GroupingString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "GroupingString",
-}, smithy.ShapeTypeString, 0)
-
-var _GroupName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "GroupName",
-}, smithy.ShapeTypeString, 0)
-
-var _GroupSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "GroupSource",
-}, smithy.ShapeTypeString, 0)
-
-var _GroupValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "GroupValue",
-}, smithy.ShapeTypeString, 0)
-
-var InstrumentationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "InstrumentationConfiguration",
-}, smithy.ShapeTypeStructure, 12)
-var InstrumentationConfiguration_InstrumentationType *smithy.Schema
-
-var InstrumentationConfiguration_Service *smithy.Schema
-
-var InstrumentationConfiguration_Environment *smithy.Schema
-
-var InstrumentationConfiguration_SignalType *smithy.Schema
-
-var InstrumentationConfiguration_Location *smithy.Schema
-
-var InstrumentationConfiguration_LocationHash *smithy.Schema
-
-var InstrumentationConfiguration_Description *smithy.Schema
-
-var InstrumentationConfiguration_ExpiresAt *smithy.Schema
-
-var InstrumentationConfiguration_AttributeFilters *smithy.Schema
-
-var InstrumentationConfiguration_CaptureConfiguration *smithy.Schema
-
-var InstrumentationConfiguration_CreatedAt *smithy.Schema
-
-var InstrumentationConfiguration_ARN *smithy.Schema
-
-var _InstrumentationConfigurationArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "InstrumentationConfigurationArn",
-}, smithy.ShapeTypeString, 0)
-
-var InstrumentationConfigurationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "InstrumentationConfigurationStatus",
-}, smithy.ShapeTypeEnum, 4)
-var InstrumentationConfigurationStatus_READY *smithy.Schema
-
-var InstrumentationConfigurationStatus_ERROR *smithy.Schema
-
-var InstrumentationConfigurationStatus_ACTIVE *smithy.Schema
-
-var InstrumentationConfigurationStatus_DISABLED *smithy.Schema
-
-var _InstrumentationConfigurationStatusList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "InstrumentationConfigurationStatusList",
-}, smithy.ShapeTypeList, 1)
-var _InstrumentationConfigurationStatusList_member *smithy.Schema
-
-var InstrumentationConfigurationStatusReport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "InstrumentationConfigurationStatusReport",
-}, smithy.ShapeTypeStructure, 6)
-var InstrumentationConfigurationStatusReport_InstrumentationType *smithy.Schema
-
-var InstrumentationConfigurationStatusReport_SignalType *smithy.Schema
-
-var InstrumentationConfigurationStatusReport_LocationHash *smithy.Schema
-
-var InstrumentationConfigurationStatusReport_Status *smithy.Schema
-
-var InstrumentationConfigurationStatusReport_Time *smithy.Schema
-
-var InstrumentationConfigurationStatusReport_ErrorCause *smithy.Schema
-
-var _InstrumentationConfigurationsWithoutServiceEnv = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "InstrumentationConfigurationsWithoutServiceEnv",
-}, smithy.ShapeTypeList, 1)
-var _InstrumentationConfigurationsWithoutServiceEnv_member *smithy.Schema
-
-var InstrumentationConfigurationWithoutServiceEnv = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "InstrumentationConfigurationWithoutServiceEnv",
-}, smithy.ShapeTypeStructure, 10)
-var InstrumentationConfigurationWithoutServiceEnv_InstrumentationType *smithy.Schema
-
-var InstrumentationConfigurationWithoutServiceEnv_SignalType *smithy.Schema
-
-var InstrumentationConfigurationWithoutServiceEnv_Location *smithy.Schema
-
-var InstrumentationConfigurationWithoutServiceEnv_LocationHash *smithy.Schema
-
-var InstrumentationConfigurationWithoutServiceEnv_Description *smithy.Schema
-
-var InstrumentationConfigurationWithoutServiceEnv_ExpiresAt *smithy.Schema
-
-var InstrumentationConfigurationWithoutServiceEnv_AttributeFilters *smithy.Schema
-
-var InstrumentationConfigurationWithoutServiceEnv_CaptureConfiguration *smithy.Schema
-
-var InstrumentationConfigurationWithoutServiceEnv_CreatedAt *smithy.Schema
-
-var InstrumentationConfigurationWithoutServiceEnv_ARN *smithy.Schema
-
-var InstrumentationErrorCause = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "InstrumentationErrorCause",
-}, smithy.ShapeTypeEnum, 6)
-var InstrumentationErrorCause_FILE_NOT_FOUND *smithy.Schema
-
-var InstrumentationErrorCause_METHOD_NOT_FOUND *smithy.Schema
-
-var InstrumentationErrorCause_LINE_NOT_EXECUTABLE *smithy.Schema
-
-var InstrumentationErrorCause_OVERLOADED_METHODS *smithy.Schema
-
-var InstrumentationErrorCause_LANGUAGE_MISMATCH *smithy.Schema
-
-var InstrumentationErrorCause_RUNTIME_ERROR *smithy.Schema
-
-var InstrumentationStatusEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "InstrumentationStatusEvent",
-}, smithy.ShapeTypeStructure, 2)
-var InstrumentationStatusEvent_Time *smithy.Schema
-
-var InstrumentationStatusEvent_ErrorCause *smithy.Schema
-
-var _InstrumentationStatusEventList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "InstrumentationStatusEventList",
-}, smithy.ShapeTypeList, 1)
-var _InstrumentationStatusEventList_member *smithy.Schema
-
-var InstrumentationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "InstrumentationType",
-}, smithy.ShapeTypeEnum, 2)
-var InstrumentationType_BREAKPOINT *smithy.Schema
-
-var InstrumentationType_PROBE *smithy.Schema
-
-var Interval = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "Interval",
-}, smithy.ShapeTypeUnion, 2)
-var Interval_RollingInterval *smithy.Schema
-
-var Interval_CalendarInterval *smithy.Schema
-
-var _KeyAttributeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "KeyAttributeName",
-}, smithy.ShapeTypeString, 0)
-
-var _KeyAttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "KeyAttributeValue",
-}, smithy.ShapeTypeString, 0)
-
-var _LatestChangeEvents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "LatestChangeEvents",
-}, smithy.ShapeTypeList, 1)
-var _LatestChangeEvents_member *smithy.Schema
-
-var _ListAuditFindingMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListAuditFindingMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListEntityEventsMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListEntityEventsMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListServiceDependenciesMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListServiceDependenciesMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListServiceDependentsMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListServiceDependentsMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListServiceLevelObjectiveExclusionWindowsMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListServiceLevelObjectiveExclusionWindowsMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListServiceLevelObjectivesMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListServiceLevelObjectivesMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListServiceOperationMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListServiceOperationMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListServicesMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListServicesMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListServiceStatesMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListServiceStatesMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var Location = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "Location",
-}, smithy.ShapeTypeUnion, 1)
-var Location_CodeLocation *smithy.Schema
-
-var LocationIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "LocationIdentifier",
-}, smithy.ShapeTypeUnion, 2)
-var LocationIdentifier_CodeLocation *smithy.Schema
-
-var LocationIdentifier_LocationHash *smithy.Schema
-
-var _LogGroupReferences = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "LogGroupReferences",
-}, smithy.ShapeTypeList, 1)
-var _LogGroupReferences_member *smithy.Schema
-
-var Metric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "Metric",
-}, smithy.ShapeTypeStructure, 3)
-var Metric_Namespace *smithy.Schema
-
-var Metric_MetricName *smithy.Schema
-
-var Metric_Dimensions *smithy.Schema
-
-var _MetricDataQueries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "MetricDataQueries",
-}, smithy.ShapeTypeList, 1)
-var _MetricDataQueries_member *smithy.Schema
-
-var MetricDataQuery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "MetricDataQuery",
-}, smithy.ShapeTypeStructure, 7)
-var MetricDataQuery_Id *smithy.Schema
-
-var MetricDataQuery_MetricStat *smithy.Schema
-
-var MetricDataQuery_Expression *smithy.Schema
-
-var MetricDataQuery_Label *smithy.Schema
-
-var MetricDataQuery_ReturnData *smithy.Schema
-
-var MetricDataQuery_Period *smithy.Schema
-
-var MetricDataQuery_AccountId *smithy.Schema
-
-var _MetricExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "MetricExpression",
-}, smithy.ShapeTypeString, 0)
-
-var MetricGraph = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "MetricGraph",
-}, smithy.ShapeTypeStructure, 3)
-var MetricGraph_MetricDataQueries *smithy.Schema
-
-var MetricGraph_StartTime *smithy.Schema
-
-var MetricGraph_EndTime *smithy.Schema
-
-var _MetricId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "MetricId",
-}, smithy.ShapeTypeString, 0)
-
-var _MetricLabel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "MetricLabel",
-}, smithy.ShapeTypeString, 0)
-
-var _MetricName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "MetricName",
-}, smithy.ShapeTypeString, 0)
-
-var MetricReference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "MetricReference",
-}, smithy.ShapeTypeStructure, 5)
-var MetricReference_Namespace *smithy.Schema
-
-var MetricReference_MetricType *smithy.Schema
-
-var MetricReference_Dimensions *smithy.Schema
-
-var MetricReference_MetricName *smithy.Schema
-
-var MetricReference_AccountId *smithy.Schema
-
-var _MetricReferences = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "MetricReferences",
-}, smithy.ShapeTypeList, 1)
-var _MetricReferences_member *smithy.Schema
-
-var MetricSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "MetricSource",
-}, smithy.ShapeTypeStructure, 2)
-var MetricSource_MetricSourceKeyAttributes *smithy.Schema
-
-var MetricSource_MetricSourceAttributes *smithy.Schema
-
-var MetricSourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "MetricSourceType",
-}, smithy.ShapeTypeEnum, 6)
-var MetricSourceType_SERVICE_OPERATION *smithy.Schema
-
-var MetricSourceType_CLOUDWATCH_METRIC *smithy.Schema
-
-var MetricSourceType_SERVICE_DEPENDENCY *smithy.Schema
-
-var MetricSourceType_APPMONITOR *smithy.Schema
-
-var MetricSourceType_CANARY *smithy.Schema
-
-var MetricSourceType_SERVICE *smithy.Schema
-
-var _MetricSourceTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "MetricSourceTypes",
-}, smithy.ShapeTypeList, 1)
-var _MetricSourceTypes_member *smithy.Schema
-
-var MetricStat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "MetricStat",
-}, smithy.ShapeTypeStructure, 4)
-var MetricStat_Metric *smithy.Schema
-
-var MetricStat_Period *smithy.Schema
-
-var MetricStat_Stat *smithy.Schema
-
-var MetricStat_Unit *smithy.Schema
-
-var _MetricType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "MetricType",
-}, smithy.ShapeTypeString, 0)
-
-var MonitoredRequestCountMetricDataQueries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "MonitoredRequestCountMetricDataQueries",
-}, smithy.ShapeTypeUnion, 2)
-var MonitoredRequestCountMetricDataQueries_GoodCountMetric *smithy.Schema
-
-var MonitoredRequestCountMetricDataQueries_BadCountMetric *smithy.Schema
-
-var _Namespace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "Namespace",
-}, smithy.ShapeTypeString, 0)
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var Node = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "Node",
-}, smithy.ShapeTypeStructure, 7)
-var Node_KeyAttributes *smithy.Schema
-
-var Node_Name *smithy.Schema
-
-var Node_NodeId *smithy.Schema
-
-var Node_Operation *smithy.Schema
-
-var Node_Type *smithy.Schema
-
-var Node_Duration *smithy.Schema
-
-var Node_Status *smithy.Schema
-
-var _Nodes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "Nodes",
-}, smithy.ShapeTypeList, 1)
-var _Nodes_member *smithy.Schema
-
-var _OperationName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "OperationName",
-}, smithy.ShapeTypeString, 0)
-
-var _Period = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "Period",
-}, smithy.ShapeTypeInteger, 0)
-
-var ProgrammingLanguage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ProgrammingLanguage",
-}, smithy.ShapeTypeEnum, 3)
-var ProgrammingLanguage_JAVA *smithy.Schema
-
-var ProgrammingLanguage_PYTHON *smithy.Schema
-
-var ProgrammingLanguage_JAVASCRIPT *smithy.Schema
-
-var RecurrenceRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "RecurrenceRule",
-}, smithy.ShapeTypeStructure, 1)
-var RecurrenceRule_Expression *smithy.Schema
-
-var RequestBasedServiceLevelIndicator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "RequestBasedServiceLevelIndicator",
-}, smithy.ShapeTypeStructure, 3)
-var RequestBasedServiceLevelIndicator_RequestBasedSliMetric *smithy.Schema
-
-var RequestBasedServiceLevelIndicator_MetricThreshold *smithy.Schema
-
-var RequestBasedServiceLevelIndicator_ComparisonOperator *smithy.Schema
-
-var RequestBasedServiceLevelIndicatorConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "RequestBasedServiceLevelIndicatorConfig",
-}, smithy.ShapeTypeStructure, 3)
-var RequestBasedServiceLevelIndicatorConfig_RequestBasedSliMetricConfig *smithy.Schema
-
-var RequestBasedServiceLevelIndicatorConfig_MetricThreshold *smithy.Schema
-
-var RequestBasedServiceLevelIndicatorConfig_ComparisonOperator *smithy.Schema
-
-var RequestBasedServiceLevelIndicatorMetric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "RequestBasedServiceLevelIndicatorMetric",
-}, smithy.ShapeTypeStructure, 8)
-var RequestBasedServiceLevelIndicatorMetric_KeyAttributes *smithy.Schema
-
-var RequestBasedServiceLevelIndicatorMetric_OperationName *smithy.Schema
-
-var RequestBasedServiceLevelIndicatorMetric_MetricType *smithy.Schema
-
-var RequestBasedServiceLevelIndicatorMetric_TotalRequestCountMetric *smithy.Schema
-
-var RequestBasedServiceLevelIndicatorMetric_MonitoredRequestCountMetric *smithy.Schema
-
-var RequestBasedServiceLevelIndicatorMetric_DependencyConfig *smithy.Schema
-
-var RequestBasedServiceLevelIndicatorMetric_MetricSource *smithy.Schema
-
-var RequestBasedServiceLevelIndicatorMetric_CompositeSliConfig *smithy.Schema
-
-var RequestBasedServiceLevelIndicatorMetricConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "RequestBasedServiceLevelIndicatorMetricConfig",
-}, smithy.ShapeTypeStructure, 9)
-var RequestBasedServiceLevelIndicatorMetricConfig_KeyAttributes *smithy.Schema
-
-var RequestBasedServiceLevelIndicatorMetricConfig_OperationName *smithy.Schema
-
-var RequestBasedServiceLevelIndicatorMetricConfig_MetricType *smithy.Schema
-
-var RequestBasedServiceLevelIndicatorMetricConfig_TotalRequestCountMetric *smithy.Schema
-
-var RequestBasedServiceLevelIndicatorMetricConfig_MonitoredRequestCountMetric *smithy.Schema
-
-var RequestBasedServiceLevelIndicatorMetricConfig_DependencyConfig *smithy.Schema
-
-var RequestBasedServiceLevelIndicatorMetricConfig_MetricSource *smithy.Schema
-
-var RequestBasedServiceLevelIndicatorMetricConfig_MetricName *smithy.Schema
-
-var RequestBasedServiceLevelIndicatorMetricConfig_CompositeSliConfig *smithy.Schema
-
-var _ResourceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ResourceId",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_ResourceType *smithy.Schema
-
-var ResourceNotFoundException_ResourceId *smithy.Schema
-
-var ResourceNotFoundException_Message *smithy.Schema
-
-var _ResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ResourceType",
-}, smithy.ShapeTypeString, 0)
-
-var _ReturnData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ReturnData",
-}, smithy.ShapeTypeBoolean, 0)
-
-var RollingInterval = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "RollingInterval",
-}, smithy.ShapeTypeStructure, 2)
-var RollingInterval_DurationUnit *smithy.Schema
-
-var RollingInterval_Duration *smithy.Schema
-
-var _RollingIntervalDuration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "RollingIntervalDuration",
-}, smithy.ShapeTypeInteger, 0)
-
-var SelectionConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "SelectionConfig",
-}, smithy.ShapeTypeStructure, 2)
-var SelectionConfig_Type *smithy.Schema
-
-var SelectionConfig_Pattern *smithy.Schema
-
-var _SelectionPattern = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "SelectionPattern",
-}, smithy.ShapeTypeString, 0)
-
-var SelectionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "SelectionType",
-}, smithy.ShapeTypeEnum, 3)
-var SelectionType_EXPLICIT *smithy.Schema
-
-var SelectionType_PREFIX *smithy.Schema
-
-var SelectionType_REGEX *smithy.Schema
-
-var Service = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "Service",
-}, smithy.ShapeTypeStructure, 5)
-var Service_KeyAttributes *smithy.Schema
-
-var Service_AttributeMaps *smithy.Schema
-
-var Service_ServiceGroups *smithy.Schema
-
-var Service_MetricReferences *smithy.Schema
-
-var Service_LogGroupReferences *smithy.Schema
-
-var _ServiceDependencies = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceDependencies",
-}, smithy.ShapeTypeList, 1)
-var _ServiceDependencies_member *smithy.Schema
-
-var ServiceDependency = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceDependency",
-}, smithy.ShapeTypeStructure, 4)
-var ServiceDependency_OperationName *smithy.Schema
-
-var ServiceDependency_DependencyKeyAttributes *smithy.Schema
-
-var ServiceDependency_DependencyOperationName *smithy.Schema
-
-var ServiceDependency_MetricReferences *smithy.Schema
-
-var ServiceDependent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceDependent",
-}, smithy.ShapeTypeStructure, 4)
-var ServiceDependent_OperationName *smithy.Schema
-
-var ServiceDependent_DependentKeyAttributes *smithy.Schema
-
-var ServiceDependent_DependentOperationName *smithy.Schema
-
-var ServiceDependent_MetricReferences *smithy.Schema
-
-var _ServiceDependents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceDependents",
-}, smithy.ShapeTypeList, 1)
-var _ServiceDependents_member *smithy.Schema
-
-var ServiceEntity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceEntity",
-}, smithy.ShapeTypeStructure, 4)
-var ServiceEntity_Type *smithy.Schema
-
-var ServiceEntity_Name *smithy.Schema
-
-var ServiceEntity_Environment *smithy.Schema
-
-var ServiceEntity_AwsAccountId *smithy.Schema
-
-var _ServiceErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var ServiceGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceGroup",
-}, smithy.ShapeTypeStructure, 4)
-var ServiceGroup_GroupName *smithy.Schema
-
-var ServiceGroup_GroupValue *smithy.Schema
-
-var ServiceGroup_GroupSource *smithy.Schema
-
-var ServiceGroup_GroupIdentifier *smithy.Schema
-
-var _ServiceGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceGroups",
-}, smithy.ShapeTypeList, 1)
-var _ServiceGroups_member *smithy.Schema
-
-var ServiceLevelIndicator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceLevelIndicator",
-}, smithy.ShapeTypeStructure, 3)
-var ServiceLevelIndicator_SliMetric *smithy.Schema
-
-var ServiceLevelIndicator_MetricThreshold *smithy.Schema
-
-var ServiceLevelIndicator_ComparisonOperator *smithy.Schema
-
-var ServiceLevelIndicatorComparisonOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceLevelIndicatorComparisonOperator",
-}, smithy.ShapeTypeEnum, 4)
-var ServiceLevelIndicatorComparisonOperator_GREATER_THAN_OR_EQUAL_TO *smithy.Schema
-
-var ServiceLevelIndicatorComparisonOperator_GREATER_THAN *smithy.Schema
-
-var ServiceLevelIndicatorComparisonOperator_LESS_THAN *smithy.Schema
-
-var ServiceLevelIndicatorComparisonOperator_LESS_THAN_OR_EQUAL_TO *smithy.Schema
-
-var ServiceLevelIndicatorConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceLevelIndicatorConfig",
-}, smithy.ShapeTypeStructure, 3)
-var ServiceLevelIndicatorConfig_SliMetricConfig *smithy.Schema
-
-var ServiceLevelIndicatorConfig_MetricThreshold *smithy.Schema
-
-var ServiceLevelIndicatorConfig_ComparisonOperator *smithy.Schema
-
-var ServiceLevelIndicatorMetric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceLevelIndicatorMetric",
-}, smithy.ShapeTypeStructure, 7)
-var ServiceLevelIndicatorMetric_KeyAttributes *smithy.Schema
-
-var ServiceLevelIndicatorMetric_OperationName *smithy.Schema
-
-var ServiceLevelIndicatorMetric_MetricType *smithy.Schema
-
-var ServiceLevelIndicatorMetric_MetricDataQueries *smithy.Schema
-
-var ServiceLevelIndicatorMetric_DependencyConfig *smithy.Schema
-
-var ServiceLevelIndicatorMetric_MetricSource *smithy.Schema
-
-var ServiceLevelIndicatorMetric_CompositeSliConfig *smithy.Schema
-
-var ServiceLevelIndicatorMetricConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceLevelIndicatorMetricConfig",
-}, smithy.ShapeTypeStructure, 10)
-var ServiceLevelIndicatorMetricConfig_KeyAttributes *smithy.Schema
-
-var ServiceLevelIndicatorMetricConfig_OperationName *smithy.Schema
-
-var ServiceLevelIndicatorMetricConfig_MetricType *smithy.Schema
-
-var ServiceLevelIndicatorMetricConfig_MetricName *smithy.Schema
-
-var ServiceLevelIndicatorMetricConfig_Statistic *smithy.Schema
-
-var ServiceLevelIndicatorMetricConfig_PeriodSeconds *smithy.Schema
-
-var ServiceLevelIndicatorMetricConfig_MetricSource *smithy.Schema
-
-var ServiceLevelIndicatorMetricConfig_MetricDataQueries *smithy.Schema
-
-var ServiceLevelIndicatorMetricConfig_DependencyConfig *smithy.Schema
-
-var ServiceLevelIndicatorMetricConfig_CompositeSliConfig *smithy.Schema
-
-var _ServiceLevelIndicatorMetricThreshold = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceLevelIndicatorMetricThreshold",
-}, smithy.ShapeTypeDouble, 0)
-
-var ServiceLevelIndicatorMetricType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceLevelIndicatorMetricType",
-}, smithy.ShapeTypeEnum, 2)
-var ServiceLevelIndicatorMetricType_LATENCY *smithy.Schema
-
-var ServiceLevelIndicatorMetricType_AVAILABILITY *smithy.Schema
-
-var _ServiceLevelIndicatorStatistic = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceLevelIndicatorStatistic",
-}, smithy.ShapeTypeString, 0)
-
-var ServiceLevelObjective = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceLevelObjective",
-}, smithy.ShapeTypeStructure, 12)
-var ServiceLevelObjective_Arn *smithy.Schema
-
-var ServiceLevelObjective_Name *smithy.Schema
-
-var ServiceLevelObjective_Description *smithy.Schema
-
-var ServiceLevelObjective_CreatedTime *smithy.Schema
-
-var ServiceLevelObjective_LastUpdatedTime *smithy.Schema
-
-var ServiceLevelObjective_Sli *smithy.Schema
-
-var ServiceLevelObjective_RequestBasedSli *smithy.Schema
-
-var ServiceLevelObjective_EvaluationType *smithy.Schema
-
-var ServiceLevelObjective_Goal *smithy.Schema
-
-var ServiceLevelObjective_BurnRateConfigurations *smithy.Schema
-
-var ServiceLevelObjective_MetricSourceType *smithy.Schema
-
-var ServiceLevelObjective_AutoInvestigationEnabled *smithy.Schema
-
-var _ServiceLevelObjectiveArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceLevelObjectiveArn",
-}, smithy.ShapeTypeString, 0)
-
-var ServiceLevelObjectiveBudgetReport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceLevelObjectiveBudgetReport",
-}, smithy.ShapeTypeStructure, 12)
-var ServiceLevelObjectiveBudgetReport_Arn *smithy.Schema
-
-var ServiceLevelObjectiveBudgetReport_Name *smithy.Schema
-
-var ServiceLevelObjectiveBudgetReport_EvaluationType *smithy.Schema
-
-var ServiceLevelObjectiveBudgetReport_BudgetStatus *smithy.Schema
-
-var ServiceLevelObjectiveBudgetReport_Attainment *smithy.Schema
-
-var ServiceLevelObjectiveBudgetReport_TotalBudgetSeconds *smithy.Schema
-
-var ServiceLevelObjectiveBudgetReport_BudgetSecondsRemaining *smithy.Schema
-
-var ServiceLevelObjectiveBudgetReport_TotalBudgetRequests *smithy.Schema
-
-var ServiceLevelObjectiveBudgetReport_BudgetRequestsRemaining *smithy.Schema
-
-var ServiceLevelObjectiveBudgetReport_Sli *smithy.Schema
-
-var ServiceLevelObjectiveBudgetReport_RequestBasedSli *smithy.Schema
-
-var ServiceLevelObjectiveBudgetReport_Goal *smithy.Schema
-
-var ServiceLevelObjectiveBudgetReportError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceLevelObjectiveBudgetReportError",
-}, smithy.ShapeTypeStructure, 4)
-var ServiceLevelObjectiveBudgetReportError_Name *smithy.Schema
-
-var ServiceLevelObjectiveBudgetReportError_Arn *smithy.Schema
-
-var ServiceLevelObjectiveBudgetReportError_ErrorCode *smithy.Schema
-
-var ServiceLevelObjectiveBudgetReportError_ErrorMessage *smithy.Schema
-
-var _ServiceLevelObjectiveBudgetReportErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceLevelObjectiveBudgetReportErrorCode",
-}, smithy.ShapeTypeString, 0)
-
-var _ServiceLevelObjectiveBudgetReportErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceLevelObjectiveBudgetReportErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _ServiceLevelObjectiveBudgetReportErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceLevelObjectiveBudgetReportErrors",
-}, smithy.ShapeTypeList, 1)
-var _ServiceLevelObjectiveBudgetReportErrors_member *smithy.Schema
-
-var _ServiceLevelObjectiveBudgetReports = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceLevelObjectiveBudgetReports",
-}, smithy.ShapeTypeList, 1)
-var _ServiceLevelObjectiveBudgetReports_member *smithy.Schema
-
-var ServiceLevelObjectiveBudgetStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceLevelObjectiveBudgetStatus",
-}, smithy.ShapeTypeEnum, 4)
-var ServiceLevelObjectiveBudgetStatus_OK *smithy.Schema
-
-var ServiceLevelObjectiveBudgetStatus_WARNING *smithy.Schema
-
-var ServiceLevelObjectiveBudgetStatus_BREACHED *smithy.Schema
-
-var ServiceLevelObjectiveBudgetStatus_INSUFFICIENT_DATA *smithy.Schema
-
-var _ServiceLevelObjectiveDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceLevelObjectiveDescription",
-}, smithy.ShapeTypeString, 0)
-
-var ServiceLevelObjectiveEntity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceLevelObjectiveEntity",
-}, smithy.ShapeTypeStructure, 2)
-var ServiceLevelObjectiveEntity_SloName *smithy.Schema
-
-var ServiceLevelObjectiveEntity_SloArn *smithy.Schema
-
-var _ServiceLevelObjectiveId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceLevelObjectiveId",
-}, smithy.ShapeTypeString, 0)
-
-var _ServiceLevelObjectiveIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceLevelObjectiveIds",
-}, smithy.ShapeTypeList, 1)
-var _ServiceLevelObjectiveIds_member *smithy.Schema
-
-var _ServiceLevelObjectiveName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceLevelObjectiveName",
-}, smithy.ShapeTypeString, 0)
-
-var _ServiceLevelObjectiveSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceLevelObjectiveSummaries",
-}, smithy.ShapeTypeList, 1)
-var _ServiceLevelObjectiveSummaries_member *smithy.Schema
-
-var ServiceLevelObjectiveSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceLevelObjectiveSummary",
-}, smithy.ShapeTypeStructure, 10)
-var ServiceLevelObjectiveSummary_Arn *smithy.Schema
-
-var ServiceLevelObjectiveSummary_Name *smithy.Schema
-
-var ServiceLevelObjectiveSummary_KeyAttributes *smithy.Schema
-
-var ServiceLevelObjectiveSummary_OperationName *smithy.Schema
-
-var ServiceLevelObjectiveSummary_DependencyConfig *smithy.Schema
-
-var ServiceLevelObjectiveSummary_CreatedTime *smithy.Schema
-
-var ServiceLevelObjectiveSummary_EvaluationType *smithy.Schema
-
-var ServiceLevelObjectiveSummary_MetricSourceType *smithy.Schema
-
-var ServiceLevelObjectiveSummary_MetricSource *smithy.Schema
-
-var ServiceLevelObjectiveSummary_CompositeSliConfig *smithy.Schema
-
-var ServiceOperation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceOperation",
-}, smithy.ShapeTypeStructure, 2)
-var ServiceOperation_Name *smithy.Schema
-
-var ServiceOperation_MetricReferences *smithy.Schema
-
-var ServiceOperationEntity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceOperationEntity",
-}, smithy.ShapeTypeStructure, 3)
-var ServiceOperationEntity_Service *smithy.Schema
-
-var ServiceOperationEntity_Operation *smithy.Schema
-
-var ServiceOperationEntity_MetricType *smithy.Schema
-
-var _ServiceOperations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceOperations",
-}, smithy.ShapeTypeList, 1)
-var _ServiceOperations_member *smithy.Schema
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_Message *smithy.Schema
-
-var ServiceState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceState",
-}, smithy.ShapeTypeStructure, 3)
-var ServiceState_AttributeFilters *smithy.Schema
-
-var ServiceState_Service *smithy.Schema
-
-var ServiceState_LatestChangeEvents *smithy.Schema
-
-var _ServiceStates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceStates",
-}, smithy.ShapeTypeList, 1)
-var _ServiceStates_member *smithy.Schema
-
-var _ServiceSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceSummaries",
-}, smithy.ShapeTypeList, 1)
-var _ServiceSummaries_member *smithy.Schema
-
-var ServiceSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ServiceSummary",
-}, smithy.ShapeTypeStructure, 4)
-var ServiceSummary_KeyAttributes *smithy.Schema
-
-var ServiceSummary_AttributeMaps *smithy.Schema
-
-var ServiceSummary_MetricReferences *smithy.Schema
-
-var ServiceSummary_ServiceGroups *smithy.Schema
-
-var Severity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "Severity",
-}, smithy.ShapeTypeEnum, 5)
-var Severity_CRITICAL *smithy.Schema
-
-var Severity_HIGH *smithy.Schema
-
-var Severity_MEDIUM *smithy.Schema
-
-var Severity_LOW *smithy.Schema
-
-var Severity_NONE *smithy.Schema
-
-var _SLIPeriodSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "SLIPeriodSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var StandardUnit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "StandardUnit",
-}, smithy.ShapeTypeEnum, 27)
-var StandardUnit_MICROSECONDS *smithy.Schema
-
-var StandardUnit_MILLISECONDS *smithy.Schema
-
-var StandardUnit_SECONDS *smithy.Schema
-
-var StandardUnit_BYTES *smithy.Schema
-
-var StandardUnit_KILOBYTES *smithy.Schema
-
-var StandardUnit_MEGABYTES *smithy.Schema
-
-var StandardUnit_GIGABYTES *smithy.Schema
-
-var StandardUnit_TERABYTES *smithy.Schema
-
-var StandardUnit_BITS *smithy.Schema
-
-var StandardUnit_KILOBITS *smithy.Schema
-
-var StandardUnit_MEGABITS *smithy.Schema
-
-var StandardUnit_GIGABITS *smithy.Schema
-
-var StandardUnit_TERABITS *smithy.Schema
-
-var StandardUnit_PERCENT *smithy.Schema
-
-var StandardUnit_COUNT *smithy.Schema
-
-var StandardUnit_BYTES_SECOND *smithy.Schema
-
-var StandardUnit_KILOBYTES_SECOND *smithy.Schema
-
-var StandardUnit_MEGABYTES_SECOND *smithy.Schema
-
-var StandardUnit_GIGABYTES_SECOND *smithy.Schema
-
-var StandardUnit_TERABYTES_SECOND *smithy.Schema
-
-var StandardUnit_BITS_SECOND *smithy.Schema
-
-var StandardUnit_KILOBITS_SECOND *smithy.Schema
-
-var StandardUnit_MEGABITS_SECOND *smithy.Schema
-
-var StandardUnit_GIGABITS_SECOND *smithy.Schema
-
-var StandardUnit_TERABITS_SECOND *smithy.Schema
-
-var StandardUnit_COUNT_SECOND *smithy.Schema
-
-var StandardUnit_NONE *smithy.Schema
-
-var _Stat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "Stat",
-}, smithy.ShapeTypeString, 0)
-
-var _StringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "StringList",
-}, smithy.ShapeTypeList, 1)
-var _StringList_member *smithy.Schema
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_Message *smithy.Schema
-
-var _TotalBudgetRequests = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "TotalBudgetRequests",
-}, smithy.ShapeTypeInteger, 0)
-
-var _TotalBudgetSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "TotalBudgetSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var UnprocessedStatusEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "UnprocessedStatusEvent",
-}, smithy.ShapeTypeStructure, 6)
-var UnprocessedStatusEvent_InstrumentationType *smithy.Schema
-
-var UnprocessedStatusEvent_SignalType *smithy.Schema
-
-var UnprocessedStatusEvent_LocationHash *smithy.Schema
-
-var UnprocessedStatusEvent_Status *smithy.Schema
-
-var UnprocessedStatusEvent_Time *smithy.Schema
-
-var UnprocessedStatusEvent_FailedReason *smithy.Schema
-
-var UnprocessedStatusEventFailureReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "UnprocessedStatusEventFailureReason",
-}, smithy.ShapeTypeEnum, 3)
-var UnprocessedStatusEventFailureReason_THROTTLED *smithy.Schema
-
-var UnprocessedStatusEventFailureReason_INTERNAL_ERROR *smithy.Schema
-
-var UnprocessedStatusEventFailureReason_VALIDATION_ERROR *smithy.Schema
-
-var _UnprocessedStatusEventList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "UnprocessedStatusEventList",
-}, smithy.ShapeTypeList, 1)
-var _UnprocessedStatusEventList_member *smithy.Schema
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "ValidationError",
-		StatusCode: 400})
-var ValidationException_message *smithy.Schema
-
-var _ValidationExceptionMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ValidationExceptionMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _WarningThreshold = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "WarningThreshold",
-}, smithy.ShapeTypeDouble, 0)
-
-var Window = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "Window",
-}, smithy.ShapeTypeStructure, 2)
-var Window_DurationUnit *smithy.Schema
-
-var Window_Duration *smithy.Schema
-
-var BatchDeleteInstrumentationConfigurationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "BatchDeleteInstrumentationConfigurationsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var BatchDeleteInstrumentationConfigurationsRequest_DeletionTarget *smithy.Schema
-
-var BatchDeleteInstrumentationConfigurationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "BatchDeleteInstrumentationConfigurationsResponse",
-}, smithy.ShapeTypeStructure, 3)
-var BatchDeleteInstrumentationConfigurationsResponse_DeletedCount *smithy.Schema
-
-var BatchDeleteInstrumentationConfigurationsResponse_SuccessfulDeletions *smithy.Schema
-
-var BatchDeleteInstrumentationConfigurationsResponse_Errors *smithy.Schema
-
-var BatchGetServiceLevelObjectiveBudgetReportInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "BatchGetServiceLevelObjectiveBudgetReportInput",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetServiceLevelObjectiveBudgetReportInput_Timestamp *smithy.Schema
-
-var BatchGetServiceLevelObjectiveBudgetReportInput_SloIds *smithy.Schema
-
-var BatchGetServiceLevelObjectiveBudgetReportOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "BatchGetServiceLevelObjectiveBudgetReportOutput",
-}, smithy.ShapeTypeStructure, 3)
-var BatchGetServiceLevelObjectiveBudgetReportOutput_Timestamp *smithy.Schema
-
-var BatchGetServiceLevelObjectiveBudgetReportOutput_Reports *smithy.Schema
-
-var BatchGetServiceLevelObjectiveBudgetReportOutput_Errors *smithy.Schema
-
-var BatchUpdateExclusionWindowsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "BatchUpdateExclusionWindowsInput",
-}, smithy.ShapeTypeStructure, 3)
-var BatchUpdateExclusionWindowsInput_SloIds *smithy.Schema
-
-var BatchUpdateExclusionWindowsInput_AddExclusionWindows *smithy.Schema
-
-var BatchUpdateExclusionWindowsInput_RemoveExclusionWindows *smithy.Schema
-
-var BatchUpdateExclusionWindowsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "BatchUpdateExclusionWindowsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var BatchUpdateExclusionWindowsOutput_SloIds *smithy.Schema
-
-var BatchUpdateExclusionWindowsOutput_Errors *smithy.Schema
-
-var CreateInstrumentationConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "CreateInstrumentationConfigurationRequest",
-}, smithy.ShapeTypeStructure, 10)
-var CreateInstrumentationConfigurationRequest_InstrumentationType *smithy.Schema
-
-var CreateInstrumentationConfigurationRequest_Service *smithy.Schema
-
-var CreateInstrumentationConfigurationRequest_Environment *smithy.Schema
-
-var CreateInstrumentationConfigurationRequest_SignalType *smithy.Schema
-
-var CreateInstrumentationConfigurationRequest_Location *smithy.Schema
-
-var CreateInstrumentationConfigurationRequest_Description *smithy.Schema
-
-var CreateInstrumentationConfigurationRequest_ExpiresAt *smithy.Schema
-
-var CreateInstrumentationConfigurationRequest_AttributeFilters *smithy.Schema
-
-var CreateInstrumentationConfigurationRequest_CaptureConfiguration *smithy.Schema
-
-var CreateInstrumentationConfigurationRequest_Tags *smithy.Schema
-
-var CreateInstrumentationConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "CreateInstrumentationConfigurationResponse",
-}, smithy.ShapeTypeStructure, 12)
-var CreateInstrumentationConfigurationResponse_InstrumentationType *smithy.Schema
-
-var CreateInstrumentationConfigurationResponse_Service *smithy.Schema
-
-var CreateInstrumentationConfigurationResponse_Environment *smithy.Schema
-
-var CreateInstrumentationConfigurationResponse_SignalType *smithy.Schema
-
-var CreateInstrumentationConfigurationResponse_Location *smithy.Schema
-
-var CreateInstrumentationConfigurationResponse_LocationHash *smithy.Schema
-
-var CreateInstrumentationConfigurationResponse_Description *smithy.Schema
-
-var CreateInstrumentationConfigurationResponse_ExpiresAt *smithy.Schema
-
-var CreateInstrumentationConfigurationResponse_AttributeFilters *smithy.Schema
-
-var CreateInstrumentationConfigurationResponse_CaptureConfiguration *smithy.Schema
-
-var CreateInstrumentationConfigurationResponse_CreatedAt *smithy.Schema
-
-var CreateInstrumentationConfigurationResponse_ARN *smithy.Schema
-
-var CreateServiceLevelObjectiveInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "CreateServiceLevelObjectiveInput",
-}, smithy.ShapeTypeStructure, 9)
-var CreateServiceLevelObjectiveInput_Name *smithy.Schema
-
-var CreateServiceLevelObjectiveInput_Description *smithy.Schema
-
-var CreateServiceLevelObjectiveInput_SliConfig *smithy.Schema
-
-var CreateServiceLevelObjectiveInput_RequestBasedSliConfig *smithy.Schema
-
-var CreateServiceLevelObjectiveInput_Goal *smithy.Schema
-
-var CreateServiceLevelObjectiveInput_Tags *smithy.Schema
-
-var CreateServiceLevelObjectiveInput_BurnRateConfigurations *smithy.Schema
-
-var CreateServiceLevelObjectiveInput_CreateRecommendedSlo *smithy.Schema
-
-var CreateServiceLevelObjectiveInput_AutoInvestigationEnabled *smithy.Schema
-
-var CreateServiceLevelObjectiveOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "CreateServiceLevelObjectiveOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateServiceLevelObjectiveOutput_Slo *smithy.Schema
-
-var DeleteGroupingConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "DeleteGroupingConfigurationOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteInstrumentationConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "DeleteInstrumentationConfigurationRequest",
-}, smithy.ShapeTypeStructure, 5)
-var DeleteInstrumentationConfigurationRequest_InstrumentationType *smithy.Schema
-
-var DeleteInstrumentationConfigurationRequest_Service *smithy.Schema
-
-var DeleteInstrumentationConfigurationRequest_Environment *smithy.Schema
-
-var DeleteInstrumentationConfigurationRequest_SignalType *smithy.Schema
-
-var DeleteInstrumentationConfigurationRequest_LocationIdentifier *smithy.Schema
-
-var DeleteInstrumentationConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "DeleteInstrumentationConfigurationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteInstrumentationConfigurationResponse_DeletionStatus *smithy.Schema
-
-var DeleteServiceLevelObjectiveInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "DeleteServiceLevelObjectiveInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteServiceLevelObjectiveInput_Id *smithy.Schema
-
-var DeleteServiceLevelObjectiveOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "DeleteServiceLevelObjectiveOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetInstrumentationConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "GetInstrumentationConfigurationRequest",
-}, smithy.ShapeTypeStructure, 5)
-var GetInstrumentationConfigurationRequest_InstrumentationType *smithy.Schema
-
-var GetInstrumentationConfigurationRequest_Service *smithy.Schema
-
-var GetInstrumentationConfigurationRequest_Environment *smithy.Schema
-
-var GetInstrumentationConfigurationRequest_SignalType *smithy.Schema
-
-var GetInstrumentationConfigurationRequest_LocationIdentifier *smithy.Schema
-
-var GetInstrumentationConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "GetInstrumentationConfigurationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetInstrumentationConfigurationResponse_Configuration *smithy.Schema
-
-var GetInstrumentationConfigurationStatusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "GetInstrumentationConfigurationStatusRequest",
-}, smithy.ShapeTypeStructure, 10)
-var GetInstrumentationConfigurationStatusRequest_InstrumentationType *smithy.Schema
-
-var GetInstrumentationConfigurationStatusRequest_Service *smithy.Schema
-
-var GetInstrumentationConfigurationStatusRequest_Environment *smithy.Schema
-
-var GetInstrumentationConfigurationStatusRequest_SignalType *smithy.Schema
-
-var GetInstrumentationConfigurationStatusRequest_LocationIdentifier *smithy.Schema
-
-var GetInstrumentationConfigurationStatusRequest_Status *smithy.Schema
-
-var GetInstrumentationConfigurationStatusRequest_StartTime *smithy.Schema
-
-var GetInstrumentationConfigurationStatusRequest_EndTime *smithy.Schema
-
-var GetInstrumentationConfigurationStatusRequest_MaxResults *smithy.Schema
-
-var GetInstrumentationConfigurationStatusRequest_NextToken *smithy.Schema
-
-var GetInstrumentationConfigurationStatusResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "GetInstrumentationConfigurationStatusResponse",
-}, smithy.ShapeTypeStructure, 7)
-var GetInstrumentationConfigurationStatusResponse_Service *smithy.Schema
-
-var GetInstrumentationConfigurationStatusResponse_Environment *smithy.Schema
-
-var GetInstrumentationConfigurationStatusResponse_SignalType *smithy.Schema
-
-var GetInstrumentationConfigurationStatusResponse_Location *smithy.Schema
-
-var GetInstrumentationConfigurationStatusResponse_Status *smithy.Schema
-
-var GetInstrumentationConfigurationStatusResponse_Events *smithy.Schema
-
-var GetInstrumentationConfigurationStatusResponse_NextToken *smithy.Schema
-
-var GetServiceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "GetServiceInput",
-}, smithy.ShapeTypeStructure, 3)
-var GetServiceInput_StartTime *smithy.Schema
-
-var GetServiceInput_EndTime *smithy.Schema
-
-var GetServiceInput_KeyAttributes *smithy.Schema
-
-var GetServiceLevelObjectiveInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "GetServiceLevelObjectiveInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetServiceLevelObjectiveInput_Id *smithy.Schema
-
-var GetServiceLevelObjectiveOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "GetServiceLevelObjectiveOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetServiceLevelObjectiveOutput_Slo *smithy.Schema
-
-var GetServiceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "GetServiceOutput",
-}, smithy.ShapeTypeStructure, 4)
-var GetServiceOutput_Service *smithy.Schema
-
-var GetServiceOutput_StartTime *smithy.Schema
-
-var GetServiceOutput_EndTime *smithy.Schema
-
-var GetServiceOutput_LogGroupReferences *smithy.Schema
-
-var ListAuditFindingsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListAuditFindingsInput",
-}, smithy.ShapeTypeStructure, 7)
-var ListAuditFindingsInput_StartTime *smithy.Schema
-
-var ListAuditFindingsInput_EndTime *smithy.Schema
-
-var ListAuditFindingsInput_Auditors *smithy.Schema
-
-var ListAuditFindingsInput_AuditTargets *smithy.Schema
-
-var ListAuditFindingsInput_DetailLevel *smithy.Schema
-
-var ListAuditFindingsInput_NextToken *smithy.Schema
-
-var ListAuditFindingsInput_MaxResults *smithy.Schema
-
-var ListAuditFindingsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListAuditFindingsOutput",
-}, smithy.ShapeTypeStructure, 4)
-var ListAuditFindingsOutput_StartTime *smithy.Schema
-
-var ListAuditFindingsOutput_EndTime *smithy.Schema
-
-var ListAuditFindingsOutput_AuditFindings *smithy.Schema
-
-var ListAuditFindingsOutput_NextToken *smithy.Schema
-
-var ListEntityEventsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListEntityEventsInput",
-}, smithy.ShapeTypeStructure, 5)
-var ListEntityEventsInput_Entity *smithy.Schema
-
-var ListEntityEventsInput_StartTime *smithy.Schema
-
-var ListEntityEventsInput_EndTime *smithy.Schema
-
-var ListEntityEventsInput_MaxResults *smithy.Schema
-
-var ListEntityEventsInput_NextToken *smithy.Schema
-
-var ListEntityEventsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListEntityEventsOutput",
-}, smithy.ShapeTypeStructure, 4)
-var ListEntityEventsOutput_StartTime *smithy.Schema
-
-var ListEntityEventsOutput_EndTime *smithy.Schema
-
-var ListEntityEventsOutput_ChangeEvents *smithy.Schema
-
-var ListEntityEventsOutput_NextToken *smithy.Schema
-
-var ListGroupingAttributeDefinitionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListGroupingAttributeDefinitionsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListGroupingAttributeDefinitionsInput_NextToken *smithy.Schema
-
-var ListGroupingAttributeDefinitionsInput_AwsAccountId *smithy.Schema
-
-var ListGroupingAttributeDefinitionsInput_IncludeLinkedAccounts *smithy.Schema
-
-var ListGroupingAttributeDefinitionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListGroupingAttributeDefinitionsOutput",
-}, smithy.ShapeTypeStructure, 3)
-var ListGroupingAttributeDefinitionsOutput_GroupingAttributeDefinitions *smithy.Schema
-
-var ListGroupingAttributeDefinitionsOutput_UpdatedAt *smithy.Schema
-
-var ListGroupingAttributeDefinitionsOutput_NextToken *smithy.Schema
-
-var ListInstrumentationConfigurationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListInstrumentationConfigurationsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ListInstrumentationConfigurationsRequest_Service *smithy.Schema
-
-var ListInstrumentationConfigurationsRequest_Environment *smithy.Schema
-
-var ListInstrumentationConfigurationsRequest_InstrumentationType *smithy.Schema
-
-var ListInstrumentationConfigurationsRequest_SyncedAt *smithy.Schema
-
-var ListInstrumentationConfigurationsRequest_MaxResults *smithy.Schema
-
-var ListInstrumentationConfigurationsRequest_NextToken *smithy.Schema
-
-var InstrumentationConfigurationsPage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "InstrumentationConfigurationsPage",
-}, smithy.ShapeTypeStructure, 7)
-var InstrumentationConfigurationsPage_Service *smithy.Schema
-
-var InstrumentationConfigurationsPage_Environment *smithy.Schema
-
-var InstrumentationConfigurationsPage_Changed *smithy.Schema
-
-var InstrumentationConfigurationsPage_LatestConfigurations *smithy.Schema
-
-var InstrumentationConfigurationsPage_SyncedAt *smithy.Schema
-
-var InstrumentationConfigurationsPage_SyncInterval *smithy.Schema
-
-var InstrumentationConfigurationsPage_NextToken *smithy.Schema
-
-var ListServiceDependenciesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListServiceDependenciesInput",
-}, smithy.ShapeTypeStructure, 5)
-var ListServiceDependenciesInput_StartTime *smithy.Schema
-
-var ListServiceDependenciesInput_EndTime *smithy.Schema
-
-var ListServiceDependenciesInput_KeyAttributes *smithy.Schema
-
-var ListServiceDependenciesInput_MaxResults *smithy.Schema
-
-var ListServiceDependenciesInput_NextToken *smithy.Schema
-
-var ListServiceDependenciesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListServiceDependenciesOutput",
-}, smithy.ShapeTypeStructure, 4)
-var ListServiceDependenciesOutput_StartTime *smithy.Schema
-
-var ListServiceDependenciesOutput_EndTime *smithy.Schema
-
-var ListServiceDependenciesOutput_ServiceDependencies *smithy.Schema
-
-var ListServiceDependenciesOutput_NextToken *smithy.Schema
-
-var ListServiceDependentsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListServiceDependentsInput",
-}, smithy.ShapeTypeStructure, 5)
-var ListServiceDependentsInput_StartTime *smithy.Schema
-
-var ListServiceDependentsInput_EndTime *smithy.Schema
-
-var ListServiceDependentsInput_KeyAttributes *smithy.Schema
-
-var ListServiceDependentsInput_MaxResults *smithy.Schema
-
-var ListServiceDependentsInput_NextToken *smithy.Schema
-
-var ListServiceDependentsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListServiceDependentsOutput",
-}, smithy.ShapeTypeStructure, 4)
-var ListServiceDependentsOutput_StartTime *smithy.Schema
-
-var ListServiceDependentsOutput_EndTime *smithy.Schema
-
-var ListServiceDependentsOutput_ServiceDependents *smithy.Schema
-
-var ListServiceDependentsOutput_NextToken *smithy.Schema
-
-var ListServiceLevelObjectiveExclusionWindowsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListServiceLevelObjectiveExclusionWindowsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListServiceLevelObjectiveExclusionWindowsInput_Id *smithy.Schema
-
-var ListServiceLevelObjectiveExclusionWindowsInput_MaxResults *smithy.Schema
-
-var ListServiceLevelObjectiveExclusionWindowsInput_NextToken *smithy.Schema
-
-var ListServiceLevelObjectiveExclusionWindowsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListServiceLevelObjectiveExclusionWindowsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListServiceLevelObjectiveExclusionWindowsOutput_ExclusionWindows *smithy.Schema
-
-var ListServiceLevelObjectiveExclusionWindowsOutput_NextToken *smithy.Schema
-
-var ListServiceLevelObjectivesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListServiceLevelObjectivesInput",
-}, smithy.ShapeTypeStructure, 9)
-var ListServiceLevelObjectivesInput_KeyAttributes *smithy.Schema
-
-var ListServiceLevelObjectivesInput_OperationName *smithy.Schema
-
-var ListServiceLevelObjectivesInput_DependencyConfig *smithy.Schema
-
-var ListServiceLevelObjectivesInput_MaxResults *smithy.Schema
-
-var ListServiceLevelObjectivesInput_NextToken *smithy.Schema
-
-var ListServiceLevelObjectivesInput_MetricSourceTypes *smithy.Schema
-
-var ListServiceLevelObjectivesInput_IncludeLinkedAccounts *smithy.Schema
-
-var ListServiceLevelObjectivesInput_SloOwnerAwsAccountId *smithy.Schema
-
-var ListServiceLevelObjectivesInput_MetricSource *smithy.Schema
-
-var ListServiceLevelObjectivesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListServiceLevelObjectivesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListServiceLevelObjectivesOutput_SloSummaries *smithy.Schema
-
-var ListServiceLevelObjectivesOutput_NextToken *smithy.Schema
-
-var ListServiceOperationsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListServiceOperationsInput",
-}, smithy.ShapeTypeStructure, 5)
-var ListServiceOperationsInput_StartTime *smithy.Schema
-
-var ListServiceOperationsInput_EndTime *smithy.Schema
-
-var ListServiceOperationsInput_KeyAttributes *smithy.Schema
-
-var ListServiceOperationsInput_MaxResults *smithy.Schema
-
-var ListServiceOperationsInput_NextToken *smithy.Schema
-
-var ListServiceOperationsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListServiceOperationsOutput",
-}, smithy.ShapeTypeStructure, 4)
-var ListServiceOperationsOutput_StartTime *smithy.Schema
-
-var ListServiceOperationsOutput_EndTime *smithy.Schema
-
-var ListServiceOperationsOutput_ServiceOperations *smithy.Schema
-
-var ListServiceOperationsOutput_NextToken *smithy.Schema
-
-var ListServicesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListServicesInput",
-}, smithy.ShapeTypeStructure, 6)
-var ListServicesInput_StartTime *smithy.Schema
-
-var ListServicesInput_EndTime *smithy.Schema
-
-var ListServicesInput_MaxResults *smithy.Schema
-
-var ListServicesInput_NextToken *smithy.Schema
-
-var ListServicesInput_IncludeLinkedAccounts *smithy.Schema
-
-var ListServicesInput_AwsAccountId *smithy.Schema
-
-var ListServicesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListServicesOutput",
-}, smithy.ShapeTypeStructure, 4)
-var ListServicesOutput_StartTime *smithy.Schema
-
-var ListServicesOutput_EndTime *smithy.Schema
-
-var ListServicesOutput_ServiceSummaries *smithy.Schema
-
-var ListServicesOutput_NextToken *smithy.Schema
-
-var ListServiceStatesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListServiceStatesInput",
-}, smithy.ShapeTypeStructure, 7)
-var ListServiceStatesInput_StartTime *smithy.Schema
-
-var ListServiceStatesInput_EndTime *smithy.Schema
-
-var ListServiceStatesInput_MaxResults *smithy.Schema
-
-var ListServiceStatesInput_NextToken *smithy.Schema
-
-var ListServiceStatesInput_IncludeLinkedAccounts *smithy.Schema
-
-var ListServiceStatesInput_AwsAccountId *smithy.Schema
-
-var ListServiceStatesInput_AttributeFilters *smithy.Schema
-
-var ListServiceStatesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListServiceStatesOutput",
-}, smithy.ShapeTypeStructure, 4)
-var ListServiceStatesOutput_StartTime *smithy.Schema
-
-var ListServiceStatesOutput_EndTime *smithy.Schema
-
-var ListServiceStatesOutput_ServiceStates *smithy.Schema
-
-var ListServiceStatesOutput_NextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var PutGroupingConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "PutGroupingConfigurationInput",
-}, smithy.ShapeTypeStructure, 1)
-var PutGroupingConfigurationInput_GroupingAttributeDefinitions *smithy.Schema
-
-var PutGroupingConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "PutGroupingConfigurationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var PutGroupingConfigurationOutput_GroupingConfiguration *smithy.Schema
-
-var ReportInstrumentationConfigurationStatusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ReportInstrumentationConfigurationStatusRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ReportInstrumentationConfigurationStatusRequest_Service *smithy.Schema
-
-var ReportInstrumentationConfigurationStatusRequest_Environment *smithy.Schema
-
-var ReportInstrumentationConfigurationStatusRequest_Configurations *smithy.Schema
-
-var ReportInstrumentationConfigurationStatusResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "ReportInstrumentationConfigurationStatusResponse",
-}, smithy.ShapeTypeStructure, 3)
-var ReportInstrumentationConfigurationStatusResponse_Service *smithy.Schema
-
-var ReportInstrumentationConfigurationStatusResponse_Environment *smithy.Schema
-
-var ReportInstrumentationConfigurationStatusResponse_UnprocessedStatusEvents *smithy.Schema
-
-var StartDiscoveryInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "StartDiscoveryInput",
-}, smithy.ShapeTypeStructure, 0)
-
-var StartDiscoveryOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "StartDiscoveryOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceArn *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceArn *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateServiceLevelObjectiveInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "UpdateServiceLevelObjectiveInput",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateServiceLevelObjectiveInput_Id *smithy.Schema
-
-var UpdateServiceLevelObjectiveInput_Description *smithy.Schema
-
-var UpdateServiceLevelObjectiveInput_SliConfig *smithy.Schema
-
-var UpdateServiceLevelObjectiveInput_RequestBasedSliConfig *smithy.Schema
-
-var UpdateServiceLevelObjectiveInput_Goal *smithy.Schema
-
-var UpdateServiceLevelObjectiveInput_BurnRateConfigurations *smithy.Schema
-
-var UpdateServiceLevelObjectiveInput_AutoInvestigationEnabled *smithy.Schema
-
-var UpdateServiceLevelObjectiveOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.applicationsignals",
-	Name:      "UpdateServiceLevelObjectiveOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateServiceLevelObjectiveOutput_Slo *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _ServiceErrorMessage)
-
-	_AttributeFilterValues_member = _AttributeFilterValues.AddMember("member", _AttributeFilterValue)
-
-	AttributeFilter_AttributeFilterName = AttributeFilter.AddMember("AttributeFilterName", _AttributeFilterName)
-
-	AttributeFilter_AttributeFilterValues = AttributeFilter.AddMember("AttributeFilterValues", _AttributeFilterValues)
-
-	_AttributeFilters_member = _AttributeFilters.AddMember("member", AttributeFilter)
-
-	_AttributeMap_key = _AttributeMap.AddMember("key", smithyprelude.String)
-
-	_AttributeMap_value = _AttributeMap.AddMember("value", smithyprelude.String)
-
-	_AttributeMaps_member = _AttributeMaps.AddMember("member", _AttributeMap)
-
-	_Attributes_key = _Attributes.AddMember("key", _KeyAttributeName)
-
-	_Attributes_value = _Attributes.AddMember("value", _KeyAttributeValue)
-
-	_DataMap_key = _DataMap.AddMember("key", smithyprelude.String)
-
-	_DataMap_value = _DataMap.AddMember("value", smithyprelude.String)
-
-	Severity_CRITICAL = Severity.AddMember("CRITICAL", smithyprelude.Unit)
-
-	Severity_HIGH = Severity.AddMember("HIGH", smithyprelude.Unit)
-
-	Severity_MEDIUM = Severity.AddMember("MEDIUM", smithyprelude.Unit)
-
-	Severity_LOW = Severity.AddMember("LOW", smithyprelude.Unit)
-
-	Severity_NONE = Severity.AddMember("NONE", smithyprelude.Unit)
-
-	AuditorResult_Auditor = AuditorResult.AddMember("Auditor", smithyprelude.String)
-
-	AuditorResult_Description = AuditorResult.AddMember("Description", smithyprelude.String)
-
-	AuditorResult_Data = AuditorResult.AddMember("Data", _DataMap)
-
-	AuditorResult_Severity = AuditorResult.AddMember("Severity", Severity)
-
-	_AuditorResults_member = _AuditorResults.AddMember("member", AuditorResult)
-
-	Dimension_Name = Dimension.AddMember("Name", _DimensionName)
-
-	Dimension_Value = Dimension.AddMember("Value", _DimensionValue)
-
-	_Dimensions_member = _Dimensions.AddMember("member", Dimension)
-
-	Metric_Namespace = Metric.AddMember("Namespace", _Namespace)
-
-	Metric_MetricName = Metric.AddMember("MetricName", _MetricName)
-
-	Metric_Dimensions = Metric.AddMember("Dimensions", _Dimensions)
-
-	StandardUnit_MICROSECONDS = StandardUnit.AddMember("MICROSECONDS", smithyprelude.Unit)
-
-	StandardUnit_MILLISECONDS = StandardUnit.AddMember("MILLISECONDS", smithyprelude.Unit)
-
-	StandardUnit_SECONDS = StandardUnit.AddMember("SECONDS", smithyprelude.Unit)
-
-	StandardUnit_BYTES = StandardUnit.AddMember("BYTES", smithyprelude.Unit)
-
-	StandardUnit_KILOBYTES = StandardUnit.AddMember("KILOBYTES", smithyprelude.Unit)
-
-	StandardUnit_MEGABYTES = StandardUnit.AddMember("MEGABYTES", smithyprelude.Unit)
-
-	StandardUnit_GIGABYTES = StandardUnit.AddMember("GIGABYTES", smithyprelude.Unit)
-
-	StandardUnit_TERABYTES = StandardUnit.AddMember("TERABYTES", smithyprelude.Unit)
-
-	StandardUnit_BITS = StandardUnit.AddMember("BITS", smithyprelude.Unit)
-
-	StandardUnit_KILOBITS = StandardUnit.AddMember("KILOBITS", smithyprelude.Unit)
-
-	StandardUnit_MEGABITS = StandardUnit.AddMember("MEGABITS", smithyprelude.Unit)
-
-	StandardUnit_GIGABITS = StandardUnit.AddMember("GIGABITS", smithyprelude.Unit)
-
-	StandardUnit_TERABITS = StandardUnit.AddMember("TERABITS", smithyprelude.Unit)
-
-	StandardUnit_PERCENT = StandardUnit.AddMember("PERCENT", smithyprelude.Unit)
-
-	StandardUnit_COUNT = StandardUnit.AddMember("COUNT", smithyprelude.Unit)
-
-	StandardUnit_BYTES_SECOND = StandardUnit.AddMember("BYTES_SECOND", smithyprelude.Unit)
-
-	StandardUnit_KILOBYTES_SECOND = StandardUnit.AddMember("KILOBYTES_SECOND", smithyprelude.Unit)
-
-	StandardUnit_MEGABYTES_SECOND = StandardUnit.AddMember("MEGABYTES_SECOND", smithyprelude.Unit)
-
-	StandardUnit_GIGABYTES_SECOND = StandardUnit.AddMember("GIGABYTES_SECOND", smithyprelude.Unit)
-
-	StandardUnit_TERABYTES_SECOND = StandardUnit.AddMember("TERABYTES_SECOND", smithyprelude.Unit)
-
-	StandardUnit_BITS_SECOND = StandardUnit.AddMember("BITS_SECOND", smithyprelude.Unit)
-
-	StandardUnit_KILOBITS_SECOND = StandardUnit.AddMember("KILOBITS_SECOND", smithyprelude.Unit)
-
-	StandardUnit_MEGABITS_SECOND = StandardUnit.AddMember("MEGABITS_SECOND", smithyprelude.Unit)
-
-	StandardUnit_GIGABITS_SECOND = StandardUnit.AddMember("GIGABITS_SECOND", smithyprelude.Unit)
-
-	StandardUnit_TERABITS_SECOND = StandardUnit.AddMember("TERABITS_SECOND", smithyprelude.Unit)
-
-	StandardUnit_COUNT_SECOND = StandardUnit.AddMember("COUNT_SECOND", smithyprelude.Unit)
-
-	StandardUnit_NONE = StandardUnit.AddMember("NONE", smithyprelude.Unit)
-
-	MetricStat_Metric = MetricStat.AddMember("Metric", Metric)
-
-	MetricStat_Period = MetricStat.AddMember("Period", _Period)
-
-	MetricStat_Stat = MetricStat.AddMember("Stat", _Stat)
-
-	MetricStat_Unit = MetricStat.AddMember("Unit", StandardUnit)
-
-	MetricDataQuery_Id = MetricDataQuery.AddMember("Id", _MetricId)
-
-	MetricDataQuery_MetricStat = MetricDataQuery.AddMember("MetricStat", MetricStat)
-
-	MetricDataQuery_Expression = MetricDataQuery.AddMember("Expression", _MetricExpression)
-
-	MetricDataQuery_Label = MetricDataQuery.AddMember("Label", _MetricLabel)
-
-	MetricDataQuery_ReturnData = MetricDataQuery.AddMember("ReturnData", _ReturnData)
-
-	MetricDataQuery_Period = MetricDataQuery.AddMember("Period", _Period)
-
-	MetricDataQuery_AccountId = MetricDataQuery.AddMember("AccountId", _AccountId)
-
-	_MetricDataQueries_member = _MetricDataQueries.AddMember("member", MetricDataQuery)
-
-	MetricGraph_MetricDataQueries = MetricGraph.AddMember("MetricDataQueries", _MetricDataQueries)
-
-	MetricGraph_StartTime = MetricGraph.AddMember("StartTime", smithyprelude.Timestamp)
-
-	MetricGraph_EndTime = MetricGraph.AddMember("EndTime", smithyprelude.Timestamp)
-
-	Node_KeyAttributes = Node.AddMember("KeyAttributes", _Attributes)
-
-	Node_Name = Node.AddMember("Name", smithyprelude.String)
-
-	Node_NodeId = Node.AddMember("NodeId", smithyprelude.String)
-
-	Node_Operation = Node.AddMember("Operation", smithyprelude.String)
-
-	Node_Type = Node.AddMember("Type", smithyprelude.String)
-
-	Node_Duration = Node.AddMember("Duration", smithyprelude.Double)
-
-	Node_Status = Node.AddMember("Status", smithyprelude.String)
-
-	_Nodes_member = _Nodes.AddMember("member", Node)
-
-	ConnectionType_INDIRECT = ConnectionType.AddMember("INDIRECT", smithyprelude.Unit)
-
-	ConnectionType_DIRECT = ConnectionType.AddMember("DIRECT", smithyprelude.Unit)
-
-	Edge_SourceNodeId = Edge.AddMember("SourceNodeId", smithyprelude.String)
-
-	Edge_DestinationNodeId = Edge.AddMember("DestinationNodeId", smithyprelude.String)
-
-	Edge_Duration = Edge.AddMember("Duration", smithyprelude.Double)
-
-	Edge_ConnectionType = Edge.AddMember("ConnectionType", ConnectionType)
-
-	_Edges_member = _Edges.AddMember("member", Edge)
-
-	DependencyGraph_Nodes = DependencyGraph.AddMember("Nodes", _Nodes)
-
-	DependencyGraph_Edges = DependencyGraph.AddMember("Edges", _Edges)
-
-	AuditFinding_KeyAttributes = AuditFinding.AddMember("KeyAttributes", _Attributes)
-
-	AuditFinding_AuditorResults = AuditFinding.AddMember("AuditorResults", _AuditorResults)
-
-	AuditFinding_Operation = AuditFinding.AddMember("Operation", smithyprelude.String)
-
-	AuditFinding_MetricGraph = AuditFinding.AddMember("MetricGraph", MetricGraph)
-
-	AuditFinding_DependencyGraph = AuditFinding.AddMember("DependencyGraph", DependencyGraph)
-
-	AuditFinding_Type = AuditFinding.AddMember("Type", smithyprelude.String)
-
-	_AuditFindings_member = _AuditFindings.AddMember("member", AuditFinding)
-
-	_Auditors_member = _Auditors.AddMember("member", smithyprelude.String)
-
-	ServiceEntity_Type = ServiceEntity.AddMember("Type", smithyprelude.String)
-
-	ServiceEntity_Name = ServiceEntity.AddMember("Name", smithyprelude.String)
-
-	ServiceEntity_Environment = ServiceEntity.AddMember("Environment", smithyprelude.String)
-
-	ServiceEntity_AwsAccountId = ServiceEntity.AddMember("AwsAccountId", smithyprelude.String)
-
-	ServiceLevelObjectiveEntity_SloName = ServiceLevelObjectiveEntity.AddMember("SloName", smithyprelude.String)
-
-	ServiceLevelObjectiveEntity_SloArn = ServiceLevelObjectiveEntity.AddMember("SloArn", smithyprelude.String)
-
-	ServiceOperationEntity_Service = ServiceOperationEntity.AddMember("Service", ServiceEntity)
-
-	ServiceOperationEntity_Operation = ServiceOperationEntity.AddMember("Operation", smithyprelude.String)
-
-	ServiceOperationEntity_MetricType = ServiceOperationEntity.AddMember("MetricType", smithyprelude.String)
-
-	CanaryEntity_CanaryName = CanaryEntity.AddMember("CanaryName", smithyprelude.String)
-
-	AuditTargetEntity_Service = AuditTargetEntity.AddMember("Service", ServiceEntity)
-
-	AuditTargetEntity_Slo = AuditTargetEntity.AddMember("Slo", ServiceLevelObjectiveEntity)
-
-	AuditTargetEntity_ServiceOperation = AuditTargetEntity.AddMember("ServiceOperation", ServiceOperationEntity)
-
-	AuditTargetEntity_Canary = AuditTargetEntity.AddMember("Canary", CanaryEntity)
-
-	AuditTarget_Type = AuditTarget.AddMember("Type", smithyprelude.String)
-
-	AuditTarget_Data = AuditTarget.AddMember("Data", AuditTargetEntity)
-
-	_AuditTargets_member = _AuditTargets.AddMember("member", AuditTarget)
-
-	_BatchDeleteResourceArnList_member = _BatchDeleteResourceArnList.AddMember("member", smithyprelude.String)
-
-	InstrumentationType_BREAKPOINT = InstrumentationType.AddMember("BREAKPOINT", smithyprelude.Unit)
-
-	InstrumentationType_PROBE = InstrumentationType.AddMember("PROBE", smithyprelude.Unit)
-
-	BatchDeleteByResourceArns_ResourceArns = BatchDeleteByResourceArns.AddMember("ResourceArns", _BatchDeleteResourceArnList)
-
-	BatchDeleteByResourceArns_InstrumentationType = BatchDeleteByResourceArns.AddMember("InstrumentationType", InstrumentationType)
-
-	BatchDeleteScope_Service = BatchDeleteScope.AddMember("Service", smithyprelude.String)
-
-	BatchDeleteScope_Environment = BatchDeleteScope.AddMember("Environment", smithyprelude.String)
-
-	BatchDeleteScope_InstrumentationType = BatchDeleteScope.AddMember("InstrumentationType", InstrumentationType)
-
-	BatchDeleteDeletionTarget_Scope = BatchDeleteDeletionTarget.AddMember("Scope", BatchDeleteScope)
-
-	BatchDeleteDeletionTarget_ResourceArns = BatchDeleteDeletionTarget.AddMember("ResourceArns", BatchDeleteByResourceArns)
-
-	BatchDeleteErrorCode_RESOURCE_NOT_FOUND = BatchDeleteErrorCode.AddMember("RESOURCE_NOT_FOUND", smithyprelude.Unit)
-
-	BatchDeleteErrorCode_ACCESS_DENIED = BatchDeleteErrorCode.AddMember("ACCESS_DENIED", smithyprelude.Unit)
-
-	BatchDeleteErrorCode_INTERNAL_SERVICE_ERROR = BatchDeleteErrorCode.AddMember("INTERNAL_SERVICE_ERROR", smithyprelude.Unit)
-
-	BatchDeleteError_ResourceArn = BatchDeleteError.AddMember("ResourceArn", smithyprelude.String)
-
-	BatchDeleteError_Code = BatchDeleteError.AddMember("Code", BatchDeleteErrorCode)
-
-	BatchDeleteError_Message = BatchDeleteError.AddMember("Message", smithyprelude.String)
-
-	_BatchDeleteErrorList_member = _BatchDeleteErrorList.AddMember("member", BatchDeleteError)
-
-	BatchDeleteSuccessfulDeletion_ResourceArn = BatchDeleteSuccessfulDeletion.AddMember("ResourceArn", smithyprelude.String)
-
-	BatchDeleteSuccessfulDeletion_SignalType = BatchDeleteSuccessfulDeletion.AddMember("SignalType", smithyprelude.String)
-
-	BatchDeleteSuccessfulDeletion_LocationHash = BatchDeleteSuccessfulDeletion.AddMember("LocationHash", smithyprelude.String)
-
-	_BatchDeleteSuccessfulDeletionList_member = _BatchDeleteSuccessfulDeletionList.AddMember("member", BatchDeleteSuccessfulDeletion)
-
-	BatchUpdateExclusionWindowsError_SloId = BatchUpdateExclusionWindowsError.AddMember("SloId", _ServiceLevelObjectiveId)
-
-	BatchUpdateExclusionWindowsError_ErrorCode = BatchUpdateExclusionWindowsError.AddMember("ErrorCode", _ExclusionWindowErrorCode)
-
-	BatchUpdateExclusionWindowsError_ErrorMessage = BatchUpdateExclusionWindowsError.AddMember("ErrorMessage", _ExclusionWindowErrorMessage)
-
-	_BatchUpdateExclusionWindowsErrors_member = _BatchUpdateExclusionWindowsErrors.AddMember("member", BatchUpdateExclusionWindowsError)
-
-	BurnRateConfiguration_LookBackWindowMinutes = BurnRateConfiguration.AddMember("LookBackWindowMinutes", _BurnRateLookBackWindowMinutes)
-
-	_BurnRateConfigurations_member = _BurnRateConfigurations.AddMember("member", BurnRateConfiguration)
-
-	DurationUnit_MINUTE = DurationUnit.AddMember("MINUTE", smithyprelude.Unit)
-
-	DurationUnit_HOUR = DurationUnit.AddMember("HOUR", smithyprelude.Unit)
-
-	DurationUnit_DAY = DurationUnit.AddMember("DAY", smithyprelude.Unit)
-
-	DurationUnit_MONTH = DurationUnit.AddMember("MONTH", smithyprelude.Unit)
-
-	CalendarInterval_StartTime = CalendarInterval.AddMember("StartTime", smithyprelude.Timestamp)
-
-	CalendarInterval_DurationUnit = CalendarInterval.AddMember("DurationUnit", DurationUnit)
-
-	CalendarInterval_Duration = CalendarInterval.AddMember("Duration", _CalendarIntervalDuration)
-
-	_StringList_member = _StringList.AddMember("member", smithyprelude.String)
-
-	CaptureLimitsConfig_MaxHits = CaptureLimitsConfig.AddMember("MaxHits", smithyprelude.Integer)
-
-	CaptureLimitsConfig_MaxStringLength = CaptureLimitsConfig.AddMember("MaxStringLength", smithyprelude.Integer)
-
-	CaptureLimitsConfig_MaxCollectionWidth = CaptureLimitsConfig.AddMember("MaxCollectionWidth", smithyprelude.Integer)
-
-	CaptureLimitsConfig_MaxCollectionDepth = CaptureLimitsConfig.AddMember("MaxCollectionDepth", smithyprelude.Integer)
-
-	CaptureLimitsConfig_MaxStackFrames = CaptureLimitsConfig.AddMember("MaxStackFrames", smithyprelude.Integer)
-
-	CaptureLimitsConfig_MaxStackTraceSize = CaptureLimitsConfig.AddMember("MaxStackTraceSize", smithyprelude.Integer)
-
-	CaptureLimitsConfig_MaxObjectDepth = CaptureLimitsConfig.AddMember("MaxObjectDepth", smithyprelude.Integer)
-
-	CaptureLimitsConfig_MaxFieldsPerObject = CaptureLimitsConfig.AddMember("MaxFieldsPerObject", smithyprelude.Integer)
-
-	CodeCaptureConfiguration_CaptureArguments = CodeCaptureConfiguration.AddMember("CaptureArguments", _StringList)
-
-	CodeCaptureConfiguration_CaptureReturn = CodeCaptureConfiguration.AddMember("CaptureReturn", smithyprelude.Boolean)
-
-	CodeCaptureConfiguration_CaptureStackTrace = CodeCaptureConfiguration.AddMember("CaptureStackTrace", smithyprelude.Boolean)
-
-	CodeCaptureConfiguration_CaptureLocals = CodeCaptureConfiguration.AddMember("CaptureLocals", _StringList)
-
-	CodeCaptureConfiguration_CaptureLimits = CodeCaptureConfiguration.AddMember("CaptureLimits", CaptureLimitsConfig)
-
-	CaptureConfiguration_CodeCapture = CaptureConfiguration.AddMember("CodeCapture", CodeCaptureConfiguration)
-
-	ChangeEventType_DEPLOYMENT = ChangeEventType.AddMember("DEPLOYMENT", smithyprelude.Unit)
-
-	ChangeEventType_CONFIGURATION = ChangeEventType.AddMember("CONFIGURATION", smithyprelude.Unit)
-
-	ChangeEvent_Timestamp = ChangeEvent.AddMember("Timestamp", smithyprelude.Timestamp)
-
-	ChangeEvent_AccountId = ChangeEvent.AddMember("AccountId", _AwsAccountId)
-
-	ChangeEvent_Region = ChangeEvent.AddMember("Region", smithyprelude.String)
-
-	ChangeEvent_Entity = ChangeEvent.AddMember("Entity", _Attributes)
-
-	ChangeEvent_ChangeEventType = ChangeEvent.AddMember("ChangeEventType", ChangeEventType)
-
-	ChangeEvent_EventId = ChangeEvent.AddMember("EventId", smithyprelude.String)
-
-	ChangeEvent_UserName = ChangeEvent.AddMember("UserName", smithyprelude.String)
-
-	ChangeEvent_EventName = ChangeEvent.AddMember("EventName", smithyprelude.String)
-
-	_ChangeEvents_member = _ChangeEvents.AddMember("member", ChangeEvent)
-
-	ProgrammingLanguage_JAVA = ProgrammingLanguage.AddMember("JAVA", smithyprelude.Unit)
-
-	ProgrammingLanguage_PYTHON = ProgrammingLanguage.AddMember("PYTHON", smithyprelude.Unit)
-
-	ProgrammingLanguage_JAVASCRIPT = ProgrammingLanguage.AddMember("JAVASCRIPT", smithyprelude.Unit)
-
-	CodeLocation_Language = CodeLocation.AddMember("Language", ProgrammingLanguage)
-
-	CodeLocation_CodeUnit = CodeLocation.AddMember("CodeUnit", smithyprelude.String)
-
-	CodeLocation_ClassName = CodeLocation.AddMember("ClassName", smithyprelude.String)
-
-	CodeLocation_MethodName = CodeLocation.AddMember("MethodName", smithyprelude.String)
-
-	CodeLocation_FilePath = CodeLocation.AddMember("FilePath", smithyprelude.String)
-
-	CodeLocation_LineNumber = CodeLocation.AddMember("LineNumber", smithyprelude.Integer)
-
-	CompositeSliComponent_OperationName = CompositeSliComponent.AddMember("OperationName", _OperationName)
-
-	_CompositeSliComponents_member = _CompositeSliComponents.AddMember("member", CompositeSliComponent)
-
-	SelectionType_EXPLICIT = SelectionType.AddMember("EXPLICIT", smithyprelude.Unit)
-
-	SelectionType_PREFIX = SelectionType.AddMember("PREFIX", smithyprelude.Unit)
-
-	SelectionType_REGEX = SelectionType.AddMember("REGEX", smithyprelude.Unit)
-
-	SelectionConfig_Type = SelectionConfig.AddMember("Type", SelectionType)
-
-	SelectionConfig_Pattern = SelectionConfig.AddMember("Pattern", _SelectionPattern)
-
-	CompositeSliConfig_SelectionConfig = CompositeSliConfig.AddMember("SelectionConfig", SelectionConfig)
-
-	CompositeSliConfig_Components = CompositeSliConfig.AddMember("Components", _CompositeSliComponents)
-
-	ConflictException_Message = ConflictException.AddMember("Message", smithyprelude.String)
-
-	DependencyConfig_DependencyKeyAttributes = DependencyConfig.AddMember("DependencyKeyAttributes", _Attributes)
-
-	DependencyConfig_DependencyOperationName = DependencyConfig.AddMember("DependencyOperationName", _OperationName)
-
-	DetailLevel_BRIEF = DetailLevel.AddMember("BRIEF", smithyprelude.Unit)
-
-	DetailLevel_DETAILED = DetailLevel.AddMember("DETAILED", smithyprelude.Unit)
-
-	_DynamicInstrumentationAttributeFilterGroup_key = _DynamicInstrumentationAttributeFilterGroup.AddMember("key", smithyprelude.String)
-
-	_DynamicInstrumentationAttributeFilterGroup_value = _DynamicInstrumentationAttributeFilterGroup.AddMember("value", smithyprelude.String)
-
-	_DynamicInstrumentationAttributeFilters_member = _DynamicInstrumentationAttributeFilters.AddMember("member", _DynamicInstrumentationAttributeFilterGroup)
-
-	DynamicInstrumentationDeletionStatus_DELETED = DynamicInstrumentationDeletionStatus.AddMember("DELETED", smithyprelude.Unit)
-
-	DynamicInstrumentationSignalType_SNAPSHOT = DynamicInstrumentationSignalType.AddMember("SNAPSHOT", smithyprelude.Unit)
-
-	EvaluationType_PERIOD_BASED = EvaluationType.AddMember("PERIOD_BASED", smithyprelude.Unit)
-
-	EvaluationType_REQUEST_BASED = EvaluationType.AddMember("REQUEST_BASED", smithyprelude.Unit)
-
-	Window_DurationUnit = Window.AddMember("DurationUnit", DurationUnit)
-
-	Window_Duration = Window.AddMember("Duration", _ExclusionDuration)
-
-	RecurrenceRule_Expression = RecurrenceRule.AddMember("Expression", _Expression)
-
-	ExclusionWindow_Window = ExclusionWindow.AddMember("Window", Window)
-
-	ExclusionWindow_StartTime = ExclusionWindow.AddMember("StartTime", smithyprelude.Timestamp)
-
-	ExclusionWindow_RecurrenceRule = ExclusionWindow.AddMember("RecurrenceRule", RecurrenceRule)
-
-	ExclusionWindow_Reason = ExclusionWindow.AddMember("Reason", _ExclusionReason)
-
-	_ExclusionWindows_member = _ExclusionWindows.AddMember("member", ExclusionWindow)
-
-	RollingInterval_DurationUnit = RollingInterval.AddMember("DurationUnit", DurationUnit)
-
-	RollingInterval_Duration = RollingInterval.AddMember("Duration", _RollingIntervalDuration)
-
-	Interval_RollingInterval = Interval.AddMember("RollingInterval", RollingInterval)
-
-	Interval_CalendarInterval = Interval.AddMember("CalendarInterval", CalendarInterval)
-
-	Goal_Interval = Goal.AddMember("Interval", Interval)
-
-	Goal_AttainmentGoal = Goal.AddMember("AttainmentGoal", _AttainmentGoal)
-
-	Goal_WarningThreshold = Goal.AddMember("WarningThreshold", _WarningThreshold)
-
-	_GroupingSourceKeyStringList_member = _GroupingSourceKeyStringList.AddMember("member", _GroupingString)
-
-	GroupingAttributeDefinition_GroupingName = GroupingAttributeDefinition.AddMember("GroupingName", _GroupingString)
-
-	GroupingAttributeDefinition_GroupingSourceKeys = GroupingAttributeDefinition.AddMember("GroupingSourceKeys", _GroupingSourceKeyStringList)
-
-	GroupingAttributeDefinition_DefaultGroupingValue = GroupingAttributeDefinition.AddMember("DefaultGroupingValue", _GroupingString)
-
-	_GroupingAttributeDefinitions_member = _GroupingAttributeDefinitions.AddMember("member", GroupingAttributeDefinition)
-
-	GroupingConfiguration_GroupingAttributeDefinitions = GroupingConfiguration.AddMember("GroupingAttributeDefinitions", _GroupingAttributeDefinitions)
-
-	GroupingConfiguration_UpdatedAt = GroupingConfiguration.AddMember("UpdatedAt", smithyprelude.Timestamp)
-
-	Location_CodeLocation = Location.AddMember("CodeLocation", CodeLocation)
-
-	InstrumentationConfiguration_InstrumentationType = InstrumentationConfiguration.AddMember("InstrumentationType", InstrumentationType)
-
-	InstrumentationConfiguration_Service = InstrumentationConfiguration.AddMember("Service", smithyprelude.String)
-
-	InstrumentationConfiguration_Environment = InstrumentationConfiguration.AddMember("Environment", smithyprelude.String)
-
-	InstrumentationConfiguration_SignalType = InstrumentationConfiguration.AddMember("SignalType", DynamicInstrumentationSignalType)
-
-	InstrumentationConfiguration_Location = InstrumentationConfiguration.AddMember("Location", Location)
-
-	InstrumentationConfiguration_LocationHash = InstrumentationConfiguration.AddMember("LocationHash", smithyprelude.String)
-
-	InstrumentationConfiguration_Description = InstrumentationConfiguration.AddMember("Description", smithyprelude.String)
-
-	InstrumentationConfiguration_ExpiresAt = InstrumentationConfiguration.AddMember("ExpiresAt", smithyprelude.Timestamp)
-
-	InstrumentationConfiguration_AttributeFilters = InstrumentationConfiguration.AddMember("AttributeFilters", _DynamicInstrumentationAttributeFilters)
-
-	InstrumentationConfiguration_CaptureConfiguration = InstrumentationConfiguration.AddMember("CaptureConfiguration", CaptureConfiguration)
-
-	InstrumentationConfiguration_CreatedAt = InstrumentationConfiguration.AddMember("CreatedAt", smithyprelude.Timestamp)
-
-	InstrumentationConfiguration_ARN = InstrumentationConfiguration.AddMember("ARN", _InstrumentationConfigurationArn)
-
-	InstrumentationConfigurationStatus_READY = InstrumentationConfigurationStatus.AddMember("READY", smithyprelude.Unit)
-
-	InstrumentationConfigurationStatus_ERROR = InstrumentationConfigurationStatus.AddMember("ERROR", smithyprelude.Unit)
-
-	InstrumentationConfigurationStatus_ACTIVE = InstrumentationConfigurationStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	InstrumentationConfigurationStatus_DISABLED = InstrumentationConfigurationStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	InstrumentationErrorCause_FILE_NOT_FOUND = InstrumentationErrorCause.AddMember("FILE_NOT_FOUND", smithyprelude.Unit)
-
-	InstrumentationErrorCause_METHOD_NOT_FOUND = InstrumentationErrorCause.AddMember("METHOD_NOT_FOUND", smithyprelude.Unit)
-
-	InstrumentationErrorCause_LINE_NOT_EXECUTABLE = InstrumentationErrorCause.AddMember("LINE_NOT_EXECUTABLE", smithyprelude.Unit)
-
-	InstrumentationErrorCause_OVERLOADED_METHODS = InstrumentationErrorCause.AddMember("OVERLOADED_METHODS", smithyprelude.Unit)
-
-	InstrumentationErrorCause_LANGUAGE_MISMATCH = InstrumentationErrorCause.AddMember("LANGUAGE_MISMATCH", smithyprelude.Unit)
-
-	InstrumentationErrorCause_RUNTIME_ERROR = InstrumentationErrorCause.AddMember("RUNTIME_ERROR", smithyprelude.Unit)
-
-	InstrumentationConfigurationStatusReport_InstrumentationType = InstrumentationConfigurationStatusReport.AddMember("InstrumentationType", InstrumentationType)
-
-	InstrumentationConfigurationStatusReport_SignalType = InstrumentationConfigurationStatusReport.AddMember("SignalType", DynamicInstrumentationSignalType)
-
-	InstrumentationConfigurationStatusReport_LocationHash = InstrumentationConfigurationStatusReport.AddMember("LocationHash", smithyprelude.String)
-
-	InstrumentationConfigurationStatusReport_Status = InstrumentationConfigurationStatusReport.AddMember("Status", InstrumentationConfigurationStatus)
-
-	InstrumentationConfigurationStatusReport_Time = InstrumentationConfigurationStatusReport.AddMember("Time", smithyprelude.Timestamp)
-
-	InstrumentationConfigurationStatusReport_ErrorCause = InstrumentationConfigurationStatusReport.AddMember("ErrorCause", InstrumentationErrorCause)
-
-	_InstrumentationConfigurationStatusList_member = _InstrumentationConfigurationStatusList.AddMember("member", InstrumentationConfigurationStatusReport)
-
-	InstrumentationConfigurationWithoutServiceEnv_InstrumentationType = InstrumentationConfigurationWithoutServiceEnv.AddMember("InstrumentationType", InstrumentationType)
-
-	InstrumentationConfigurationWithoutServiceEnv_SignalType = InstrumentationConfigurationWithoutServiceEnv.AddMember("SignalType", DynamicInstrumentationSignalType)
-
-	InstrumentationConfigurationWithoutServiceEnv_Location = InstrumentationConfigurationWithoutServiceEnv.AddMember("Location", Location)
-
-	InstrumentationConfigurationWithoutServiceEnv_LocationHash = InstrumentationConfigurationWithoutServiceEnv.AddMember("LocationHash", smithyprelude.String)
-
-	InstrumentationConfigurationWithoutServiceEnv_Description = InstrumentationConfigurationWithoutServiceEnv.AddMember("Description", smithyprelude.String)
-
-	InstrumentationConfigurationWithoutServiceEnv_ExpiresAt = InstrumentationConfigurationWithoutServiceEnv.AddMember("ExpiresAt", smithyprelude.Timestamp)
-
-	InstrumentationConfigurationWithoutServiceEnv_AttributeFilters = InstrumentationConfigurationWithoutServiceEnv.AddMember("AttributeFilters", _DynamicInstrumentationAttributeFilters)
-
-	InstrumentationConfigurationWithoutServiceEnv_CaptureConfiguration = InstrumentationConfigurationWithoutServiceEnv.AddMember("CaptureConfiguration", CaptureConfiguration)
-
-	InstrumentationConfigurationWithoutServiceEnv_CreatedAt = InstrumentationConfigurationWithoutServiceEnv.AddMember("CreatedAt", smithyprelude.Timestamp)
-
-	InstrumentationConfigurationWithoutServiceEnv_ARN = InstrumentationConfigurationWithoutServiceEnv.AddMember("ARN", _InstrumentationConfigurationArn)
-
-	_InstrumentationConfigurationsWithoutServiceEnv_member = _InstrumentationConfigurationsWithoutServiceEnv.AddMember("member", InstrumentationConfigurationWithoutServiceEnv)
-
-	InstrumentationStatusEvent_Time = InstrumentationStatusEvent.AddMember("Time", smithyprelude.Timestamp)
-
-	InstrumentationStatusEvent_ErrorCause = InstrumentationStatusEvent.AddMember("ErrorCause", InstrumentationErrorCause)
-
-	_InstrumentationStatusEventList_member = _InstrumentationStatusEventList.AddMember("member", InstrumentationStatusEvent)
-
-	_LatestChangeEvents_member = _LatestChangeEvents.AddMember("member", ChangeEvent)
-
-	LocationIdentifier_CodeLocation = LocationIdentifier.AddMember("CodeLocation", CodeLocation)
-
-	LocationIdentifier_LocationHash = LocationIdentifier.AddMember("LocationHash", smithyprelude.String)
-
-	_LogGroupReferences_member = _LogGroupReferences.AddMember("member", _Attributes)
-
-	MetricReference_Namespace = MetricReference.AddMember("Namespace", _Namespace)
-
-	MetricReference_MetricType = MetricReference.AddMember("MetricType", _MetricType)
-
-	MetricReference_Dimensions = MetricReference.AddMember("Dimensions", _Dimensions)
-
-	MetricReference_MetricName = MetricReference.AddMember("MetricName", _MetricName)
-
-	MetricReference_AccountId = MetricReference.AddMember("AccountId", _AwsAccountId)
-
-	_MetricReferences_member = _MetricReferences.AddMember("member", MetricReference)
-
-	MetricSource_MetricSourceKeyAttributes = MetricSource.AddMember("MetricSourceKeyAttributes", _Attributes)
-
-	MetricSource_MetricSourceAttributes = MetricSource.AddMember("MetricSourceAttributes", _Attributes)
-
-	MetricSourceType_SERVICE_OPERATION = MetricSourceType.AddMember("SERVICE_OPERATION", smithyprelude.Unit)
-
-	MetricSourceType_CLOUDWATCH_METRIC = MetricSourceType.AddMember("CLOUDWATCH_METRIC", smithyprelude.Unit)
-
-	MetricSourceType_SERVICE_DEPENDENCY = MetricSourceType.AddMember("SERVICE_DEPENDENCY", smithyprelude.Unit)
-
-	MetricSourceType_APPMONITOR = MetricSourceType.AddMember("APPMONITOR", smithyprelude.Unit)
-
-	MetricSourceType_CANARY = MetricSourceType.AddMember("CANARY", smithyprelude.Unit)
-
-	MetricSourceType_SERVICE = MetricSourceType.AddMember("SERVICE", smithyprelude.Unit)
-
-	_MetricSourceTypes_member = _MetricSourceTypes.AddMember("member", MetricSourceType)
-
-	MonitoredRequestCountMetricDataQueries_GoodCountMetric = MonitoredRequestCountMetricDataQueries.AddMember("GoodCountMetric", _MetricDataQueries)
-
-	MonitoredRequestCountMetricDataQueries_BadCountMetric = MonitoredRequestCountMetricDataQueries.AddMember("BadCountMetric", _MetricDataQueries)
-
-	ServiceLevelIndicatorMetricType_LATENCY = ServiceLevelIndicatorMetricType.AddMember("LATENCY", smithyprelude.Unit)
-
-	ServiceLevelIndicatorMetricType_AVAILABILITY = ServiceLevelIndicatorMetricType.AddMember("AVAILABILITY", smithyprelude.Unit)
-
-	RequestBasedServiceLevelIndicatorMetric_KeyAttributes = RequestBasedServiceLevelIndicatorMetric.AddMember("KeyAttributes", _Attributes)
-
-	RequestBasedServiceLevelIndicatorMetric_OperationName = RequestBasedServiceLevelIndicatorMetric.AddMember("OperationName", _OperationName)
-
-	RequestBasedServiceLevelIndicatorMetric_MetricType = RequestBasedServiceLevelIndicatorMetric.AddMember("MetricType", ServiceLevelIndicatorMetricType)
-
-	RequestBasedServiceLevelIndicatorMetric_TotalRequestCountMetric = RequestBasedServiceLevelIndicatorMetric.AddMember("TotalRequestCountMetric", _MetricDataQueries)
-
-	RequestBasedServiceLevelIndicatorMetric_MonitoredRequestCountMetric = RequestBasedServiceLevelIndicatorMetric.AddMember("MonitoredRequestCountMetric", MonitoredRequestCountMetricDataQueries)
-
-	RequestBasedServiceLevelIndicatorMetric_DependencyConfig = RequestBasedServiceLevelIndicatorMetric.AddMember("DependencyConfig", DependencyConfig)
-
-	RequestBasedServiceLevelIndicatorMetric_MetricSource = RequestBasedServiceLevelIndicatorMetric.AddMember("MetricSource", MetricSource)
-
-	RequestBasedServiceLevelIndicatorMetric_CompositeSliConfig = RequestBasedServiceLevelIndicatorMetric.AddMember("CompositeSliConfig", CompositeSliConfig)
-
-	ServiceLevelIndicatorComparisonOperator_GREATER_THAN_OR_EQUAL_TO = ServiceLevelIndicatorComparisonOperator.AddMember("GREATER_THAN_OR_EQUAL_TO", smithyprelude.Unit)
-
-	ServiceLevelIndicatorComparisonOperator_GREATER_THAN = ServiceLevelIndicatorComparisonOperator.AddMember("GREATER_THAN", smithyprelude.Unit)
-
-	ServiceLevelIndicatorComparisonOperator_LESS_THAN = ServiceLevelIndicatorComparisonOperator.AddMember("LESS_THAN", smithyprelude.Unit)
-
-	ServiceLevelIndicatorComparisonOperator_LESS_THAN_OR_EQUAL_TO = ServiceLevelIndicatorComparisonOperator.AddMember("LESS_THAN_OR_EQUAL_TO", smithyprelude.Unit)
-
-	RequestBasedServiceLevelIndicator_RequestBasedSliMetric = RequestBasedServiceLevelIndicator.AddMember("RequestBasedSliMetric", RequestBasedServiceLevelIndicatorMetric)
-
-	RequestBasedServiceLevelIndicator_MetricThreshold = RequestBasedServiceLevelIndicator.AddMember("MetricThreshold", _ServiceLevelIndicatorMetricThreshold)
-
-	RequestBasedServiceLevelIndicator_ComparisonOperator = RequestBasedServiceLevelIndicator.AddMember("ComparisonOperator", ServiceLevelIndicatorComparisonOperator)
-
-	RequestBasedServiceLevelIndicatorMetricConfig_KeyAttributes = RequestBasedServiceLevelIndicatorMetricConfig.AddMember("KeyAttributes", _Attributes)
-
-	RequestBasedServiceLevelIndicatorMetricConfig_OperationName = RequestBasedServiceLevelIndicatorMetricConfig.AddMember("OperationName", _OperationName)
-
-	RequestBasedServiceLevelIndicatorMetricConfig_MetricType = RequestBasedServiceLevelIndicatorMetricConfig.AddMember("MetricType", ServiceLevelIndicatorMetricType)
-
-	RequestBasedServiceLevelIndicatorMetricConfig_TotalRequestCountMetric = RequestBasedServiceLevelIndicatorMetricConfig.AddMember("TotalRequestCountMetric", _MetricDataQueries)
-
-	RequestBasedServiceLevelIndicatorMetricConfig_MonitoredRequestCountMetric = RequestBasedServiceLevelIndicatorMetricConfig.AddMember("MonitoredRequestCountMetric", MonitoredRequestCountMetricDataQueries)
-
-	RequestBasedServiceLevelIndicatorMetricConfig_DependencyConfig = RequestBasedServiceLevelIndicatorMetricConfig.AddMember("DependencyConfig", DependencyConfig)
-
-	RequestBasedServiceLevelIndicatorMetricConfig_MetricSource = RequestBasedServiceLevelIndicatorMetricConfig.AddMember("MetricSource", MetricSource)
-
-	RequestBasedServiceLevelIndicatorMetricConfig_MetricName = RequestBasedServiceLevelIndicatorMetricConfig.AddMember("MetricName", _MetricName)
-
-	RequestBasedServiceLevelIndicatorMetricConfig_CompositeSliConfig = RequestBasedServiceLevelIndicatorMetricConfig.AddMember("CompositeSliConfig", CompositeSliConfig)
-
-	RequestBasedServiceLevelIndicatorConfig_RequestBasedSliMetricConfig = RequestBasedServiceLevelIndicatorConfig.AddMember("RequestBasedSliMetricConfig", RequestBasedServiceLevelIndicatorMetricConfig)
-
-	RequestBasedServiceLevelIndicatorConfig_MetricThreshold = RequestBasedServiceLevelIndicatorConfig.AddMember("MetricThreshold", _ServiceLevelIndicatorMetricThreshold)
-
-	RequestBasedServiceLevelIndicatorConfig_ComparisonOperator = RequestBasedServiceLevelIndicatorConfig.AddMember("ComparisonOperator", ServiceLevelIndicatorComparisonOperator)
-
-	ResourceNotFoundException_ResourceType = ResourceNotFoundException.AddMember("ResourceType", _ResourceType)
-
-	ResourceNotFoundException_ResourceId = ResourceNotFoundException.AddMember("ResourceId", _ResourceId)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _FaultDescription)
-
-	ServiceGroup_GroupName = ServiceGroup.AddMember("GroupName", _GroupName)
-
-	ServiceGroup_GroupValue = ServiceGroup.AddMember("GroupValue", _GroupValue)
-
-	ServiceGroup_GroupSource = ServiceGroup.AddMember("GroupSource", _GroupSource)
-
-	ServiceGroup_GroupIdentifier = ServiceGroup.AddMember("GroupIdentifier", _GroupIdentifier)
-
-	_ServiceGroups_member = _ServiceGroups.AddMember("member", ServiceGroup)
-
-	Service_KeyAttributes = Service.AddMember("KeyAttributes", _Attributes)
-
-	Service_AttributeMaps = Service.AddMember("AttributeMaps", _AttributeMaps)
-
-	Service_ServiceGroups = Service.AddMember("ServiceGroups", _ServiceGroups)
-
-	Service_MetricReferences = Service.AddMember("MetricReferences", _MetricReferences)
-
-	Service_LogGroupReferences = Service.AddMember("LogGroupReferences", _LogGroupReferences)
-
-	ServiceDependency_OperationName = ServiceDependency.AddMember("OperationName", _OperationName)
-
-	ServiceDependency_DependencyKeyAttributes = ServiceDependency.AddMember("DependencyKeyAttributes", _Attributes)
-
-	ServiceDependency_DependencyOperationName = ServiceDependency.AddMember("DependencyOperationName", _OperationName)
-
-	ServiceDependency_MetricReferences = ServiceDependency.AddMember("MetricReferences", _MetricReferences)
-
-	_ServiceDependencies_member = _ServiceDependencies.AddMember("member", ServiceDependency)
-
-	ServiceDependent_OperationName = ServiceDependent.AddMember("OperationName", _OperationName)
-
-	ServiceDependent_DependentKeyAttributes = ServiceDependent.AddMember("DependentKeyAttributes", _Attributes)
-
-	ServiceDependent_DependentOperationName = ServiceDependent.AddMember("DependentOperationName", _OperationName)
-
-	ServiceDependent_MetricReferences = ServiceDependent.AddMember("MetricReferences", _MetricReferences)
-
-	_ServiceDependents_member = _ServiceDependents.AddMember("member", ServiceDependent)
-
-	ServiceLevelIndicatorMetric_KeyAttributes = ServiceLevelIndicatorMetric.AddMember("KeyAttributes", _Attributes)
-
-	ServiceLevelIndicatorMetric_OperationName = ServiceLevelIndicatorMetric.AddMember("OperationName", _OperationName)
-
-	ServiceLevelIndicatorMetric_MetricType = ServiceLevelIndicatorMetric.AddMember("MetricType", ServiceLevelIndicatorMetricType)
-
-	ServiceLevelIndicatorMetric_MetricDataQueries = ServiceLevelIndicatorMetric.AddMember("MetricDataQueries", _MetricDataQueries)
-
-	ServiceLevelIndicatorMetric_DependencyConfig = ServiceLevelIndicatorMetric.AddMember("DependencyConfig", DependencyConfig)
-
-	ServiceLevelIndicatorMetric_MetricSource = ServiceLevelIndicatorMetric.AddMember("MetricSource", MetricSource)
-
-	ServiceLevelIndicatorMetric_CompositeSliConfig = ServiceLevelIndicatorMetric.AddMember("CompositeSliConfig", CompositeSliConfig)
-
-	ServiceLevelIndicator_SliMetric = ServiceLevelIndicator.AddMember("SliMetric", ServiceLevelIndicatorMetric)
-
-	ServiceLevelIndicator_MetricThreshold = ServiceLevelIndicator.AddMember("MetricThreshold", _ServiceLevelIndicatorMetricThreshold)
-
-	ServiceLevelIndicator_ComparisonOperator = ServiceLevelIndicator.AddMember("ComparisonOperator", ServiceLevelIndicatorComparisonOperator)
-
-	ServiceLevelIndicatorMetricConfig_KeyAttributes = ServiceLevelIndicatorMetricConfig.AddMember("KeyAttributes", _Attributes)
-
-	ServiceLevelIndicatorMetricConfig_OperationName = ServiceLevelIndicatorMetricConfig.AddMember("OperationName", _OperationName)
-
-	ServiceLevelIndicatorMetricConfig_MetricType = ServiceLevelIndicatorMetricConfig.AddMember("MetricType", ServiceLevelIndicatorMetricType)
-
-	ServiceLevelIndicatorMetricConfig_MetricName = ServiceLevelIndicatorMetricConfig.AddMember("MetricName", _MetricName)
-
-	ServiceLevelIndicatorMetricConfig_Statistic = ServiceLevelIndicatorMetricConfig.AddMember("Statistic", _ServiceLevelIndicatorStatistic)
-
-	ServiceLevelIndicatorMetricConfig_PeriodSeconds = ServiceLevelIndicatorMetricConfig.AddMember("PeriodSeconds", _SLIPeriodSeconds)
-
-	ServiceLevelIndicatorMetricConfig_MetricSource = ServiceLevelIndicatorMetricConfig.AddMember("MetricSource", MetricSource)
-
-	ServiceLevelIndicatorMetricConfig_MetricDataQueries = ServiceLevelIndicatorMetricConfig.AddMember("MetricDataQueries", _MetricDataQueries)
-
-	ServiceLevelIndicatorMetricConfig_DependencyConfig = ServiceLevelIndicatorMetricConfig.AddMember("DependencyConfig", DependencyConfig)
-
-	ServiceLevelIndicatorMetricConfig_CompositeSliConfig = ServiceLevelIndicatorMetricConfig.AddMember("CompositeSliConfig", CompositeSliConfig)
-
-	ServiceLevelIndicatorConfig_SliMetricConfig = ServiceLevelIndicatorConfig.AddMember("SliMetricConfig", ServiceLevelIndicatorMetricConfig)
-
-	ServiceLevelIndicatorConfig_MetricThreshold = ServiceLevelIndicatorConfig.AddMember("MetricThreshold", _ServiceLevelIndicatorMetricThreshold)
-
-	ServiceLevelIndicatorConfig_ComparisonOperator = ServiceLevelIndicatorConfig.AddMember("ComparisonOperator", ServiceLevelIndicatorComparisonOperator)
-
-	ServiceLevelObjective_Arn = ServiceLevelObjective.AddMember("Arn", _ServiceLevelObjectiveArn)
-
-	ServiceLevelObjective_Name = ServiceLevelObjective.AddMember("Name", _ServiceLevelObjectiveName)
-
-	ServiceLevelObjective_Description = ServiceLevelObjective.AddMember("Description", _ServiceLevelObjectiveDescription)
-
-	ServiceLevelObjective_CreatedTime = ServiceLevelObjective.AddMember("CreatedTime", smithyprelude.Timestamp)
-
-	ServiceLevelObjective_LastUpdatedTime = ServiceLevelObjective.AddMember("LastUpdatedTime", smithyprelude.Timestamp)
-
-	ServiceLevelObjective_Sli = ServiceLevelObjective.AddMember("Sli", ServiceLevelIndicator)
-
-	ServiceLevelObjective_RequestBasedSli = ServiceLevelObjective.AddMember("RequestBasedSli", RequestBasedServiceLevelIndicator)
-
-	ServiceLevelObjective_EvaluationType = ServiceLevelObjective.AddMember("EvaluationType", EvaluationType)
-
-	ServiceLevelObjective_Goal = ServiceLevelObjective.AddMember("Goal", Goal)
-
-	ServiceLevelObjective_BurnRateConfigurations = ServiceLevelObjective.AddMember("BurnRateConfigurations", _BurnRateConfigurations)
-
-	ServiceLevelObjective_MetricSourceType = ServiceLevelObjective.AddMember("MetricSourceType", MetricSourceType)
-
-	ServiceLevelObjective_AutoInvestigationEnabled = ServiceLevelObjective.AddMember("AutoInvestigationEnabled", smithyprelude.Boolean)
-
-	ServiceLevelObjectiveBudgetStatus_OK = ServiceLevelObjectiveBudgetStatus.AddMember("OK", smithyprelude.Unit)
-
-	ServiceLevelObjectiveBudgetStatus_WARNING = ServiceLevelObjectiveBudgetStatus.AddMember("WARNING", smithyprelude.Unit)
-
-	ServiceLevelObjectiveBudgetStatus_BREACHED = ServiceLevelObjectiveBudgetStatus.AddMember("BREACHED", smithyprelude.Unit)
-
-	ServiceLevelObjectiveBudgetStatus_INSUFFICIENT_DATA = ServiceLevelObjectiveBudgetStatus.AddMember("INSUFFICIENT_DATA", smithyprelude.Unit)
-
-	ServiceLevelObjectiveBudgetReport_Arn = ServiceLevelObjectiveBudgetReport.AddMember("Arn", _ServiceLevelObjectiveArn)
-
-	ServiceLevelObjectiveBudgetReport_Name = ServiceLevelObjectiveBudgetReport.AddMember("Name", _ServiceLevelObjectiveName)
-
-	ServiceLevelObjectiveBudgetReport_EvaluationType = ServiceLevelObjectiveBudgetReport.AddMember("EvaluationType", EvaluationType)
-
-	ServiceLevelObjectiveBudgetReport_BudgetStatus = ServiceLevelObjectiveBudgetReport.AddMember("BudgetStatus", ServiceLevelObjectiveBudgetStatus)
-
-	ServiceLevelObjectiveBudgetReport_Attainment = ServiceLevelObjectiveBudgetReport.AddMember("Attainment", _Attainment)
-
-	ServiceLevelObjectiveBudgetReport_TotalBudgetSeconds = ServiceLevelObjectiveBudgetReport.AddMember("TotalBudgetSeconds", _TotalBudgetSeconds)
-
-	ServiceLevelObjectiveBudgetReport_BudgetSecondsRemaining = ServiceLevelObjectiveBudgetReport.AddMember("BudgetSecondsRemaining", _BudgetSecondsRemaining)
-
-	ServiceLevelObjectiveBudgetReport_TotalBudgetRequests = ServiceLevelObjectiveBudgetReport.AddMember("TotalBudgetRequests", _TotalBudgetRequests)
-
-	ServiceLevelObjectiveBudgetReport_BudgetRequestsRemaining = ServiceLevelObjectiveBudgetReport.AddMember("BudgetRequestsRemaining", _BudgetRequestsRemaining)
-
-	ServiceLevelObjectiveBudgetReport_Sli = ServiceLevelObjectiveBudgetReport.AddMember("Sli", ServiceLevelIndicator)
-
-	ServiceLevelObjectiveBudgetReport_RequestBasedSli = ServiceLevelObjectiveBudgetReport.AddMember("RequestBasedSli", RequestBasedServiceLevelIndicator)
-
-	ServiceLevelObjectiveBudgetReport_Goal = ServiceLevelObjectiveBudgetReport.AddMember("Goal", Goal)
-
-	ServiceLevelObjectiveBudgetReportError_Name = ServiceLevelObjectiveBudgetReportError.AddMember("Name", _ServiceLevelObjectiveName)
-
-	ServiceLevelObjectiveBudgetReportError_Arn = ServiceLevelObjectiveBudgetReportError.AddMember("Arn", _ServiceLevelObjectiveArn)
-
-	ServiceLevelObjectiveBudgetReportError_ErrorCode = ServiceLevelObjectiveBudgetReportError.AddMember("ErrorCode", _ServiceLevelObjectiveBudgetReportErrorCode)
-
-	ServiceLevelObjectiveBudgetReportError_ErrorMessage = ServiceLevelObjectiveBudgetReportError.AddMember("ErrorMessage", _ServiceLevelObjectiveBudgetReportErrorMessage)
-
-	_ServiceLevelObjectiveBudgetReportErrors_member = _ServiceLevelObjectiveBudgetReportErrors.AddMember("member", ServiceLevelObjectiveBudgetReportError)
-
-	_ServiceLevelObjectiveBudgetReports_member = _ServiceLevelObjectiveBudgetReports.AddMember("member", ServiceLevelObjectiveBudgetReport)
-
-	_ServiceLevelObjectiveIds_member = _ServiceLevelObjectiveIds.AddMember("member", smithyprelude.String)
-
-	ServiceLevelObjectiveSummary_Arn = ServiceLevelObjectiveSummary.AddMember("Arn", _ServiceLevelObjectiveArn)
-
-	ServiceLevelObjectiveSummary_Name = ServiceLevelObjectiveSummary.AddMember("Name", _ServiceLevelObjectiveName)
-
-	ServiceLevelObjectiveSummary_KeyAttributes = ServiceLevelObjectiveSummary.AddMember("KeyAttributes", _Attributes)
-
-	ServiceLevelObjectiveSummary_OperationName = ServiceLevelObjectiveSummary.AddMember("OperationName", _OperationName)
-
-	ServiceLevelObjectiveSummary_DependencyConfig = ServiceLevelObjectiveSummary.AddMember("DependencyConfig", DependencyConfig)
-
-	ServiceLevelObjectiveSummary_CreatedTime = ServiceLevelObjectiveSummary.AddMember("CreatedTime", smithyprelude.Timestamp)
-
-	ServiceLevelObjectiveSummary_EvaluationType = ServiceLevelObjectiveSummary.AddMember("EvaluationType", EvaluationType)
-
-	ServiceLevelObjectiveSummary_MetricSourceType = ServiceLevelObjectiveSummary.AddMember("MetricSourceType", MetricSourceType)
-
-	ServiceLevelObjectiveSummary_MetricSource = ServiceLevelObjectiveSummary.AddMember("MetricSource", MetricSource)
-
-	ServiceLevelObjectiveSummary_CompositeSliConfig = ServiceLevelObjectiveSummary.AddMember("CompositeSliConfig", CompositeSliConfig)
-
-	_ServiceLevelObjectiveSummaries_member = _ServiceLevelObjectiveSummaries.AddMember("member", ServiceLevelObjectiveSummary)
-
-	ServiceOperation_Name = ServiceOperation.AddMember("Name", _OperationName)
-
-	ServiceOperation_MetricReferences = ServiceOperation.AddMember("MetricReferences", _MetricReferences)
-
-	_ServiceOperations_member = _ServiceOperations.AddMember("member", ServiceOperation)
-
-	ServiceQuotaExceededException_Message = ServiceQuotaExceededException.AddMember("Message", smithyprelude.String)
-
-	ServiceState_AttributeFilters = ServiceState.AddMember("AttributeFilters", _AttributeFilters)
-
-	ServiceState_Service = ServiceState.AddMember("Service", _Attributes)
-
-	ServiceState_LatestChangeEvents = ServiceState.AddMember("LatestChangeEvents", _LatestChangeEvents)
-
-	_ServiceStates_member = _ServiceStates.AddMember("member", ServiceState)
-
-	ServiceSummary_KeyAttributes = ServiceSummary.AddMember("KeyAttributes", _Attributes)
-
-	ServiceSummary_AttributeMaps = ServiceSummary.AddMember("AttributeMaps", _AttributeMaps)
-
-	ServiceSummary_MetricReferences = ServiceSummary.AddMember("MetricReferences", _MetricReferences)
-
-	ServiceSummary_ServiceGroups = ServiceSummary.AddMember("ServiceGroups", _ServiceGroups)
-
-	_ServiceSummaries_member = _ServiceSummaries.AddMember("member", ServiceSummary)
-
-	Tag_Key = Tag.AddMember("Key", _TagKey)
-
-	Tag_Value = Tag.AddMember("Value", _TagValue)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
-	ThrottlingException_Message = ThrottlingException.AddMember("Message", smithyprelude.String)
-
-	UnprocessedStatusEventFailureReason_THROTTLED = UnprocessedStatusEventFailureReason.AddMember("THROTTLED", smithyprelude.Unit)
-
-	UnprocessedStatusEventFailureReason_INTERNAL_ERROR = UnprocessedStatusEventFailureReason.AddMember("INTERNAL_ERROR", smithyprelude.Unit)
-
-	UnprocessedStatusEventFailureReason_VALIDATION_ERROR = UnprocessedStatusEventFailureReason.AddMember("VALIDATION_ERROR", smithyprelude.Unit)
-
-	UnprocessedStatusEvent_InstrumentationType = UnprocessedStatusEvent.AddMember("InstrumentationType", InstrumentationType)
-
-	UnprocessedStatusEvent_SignalType = UnprocessedStatusEvent.AddMember("SignalType", DynamicInstrumentationSignalType)
-
-	UnprocessedStatusEvent_LocationHash = UnprocessedStatusEvent.AddMember("LocationHash", smithyprelude.String)
-
-	UnprocessedStatusEvent_Status = UnprocessedStatusEvent.AddMember("Status", InstrumentationConfigurationStatus)
-
-	UnprocessedStatusEvent_Time = UnprocessedStatusEvent.AddMember("Time", smithyprelude.Timestamp)
-
-	UnprocessedStatusEvent_FailedReason = UnprocessedStatusEvent.AddMember("FailedReason", UnprocessedStatusEventFailureReason)
-
-	_UnprocessedStatusEventList_member = _UnprocessedStatusEventList.AddMember("member", UnprocessedStatusEvent)
-
-	ValidationException_message = ValidationException.AddMember("message", _ValidationExceptionMessage)
-
-	BatchDeleteInstrumentationConfigurationsRequest_DeletionTarget = BatchDeleteInstrumentationConfigurationsRequest.AddMember("DeletionTarget", BatchDeleteDeletionTarget)
-
-	BatchDeleteInstrumentationConfigurationsResponse_DeletedCount = BatchDeleteInstrumentationConfigurationsResponse.AddMember("DeletedCount", smithyprelude.Integer)
-
-	BatchDeleteInstrumentationConfigurationsResponse_SuccessfulDeletions = BatchDeleteInstrumentationConfigurationsResponse.AddMember("SuccessfulDeletions", _BatchDeleteSuccessfulDeletionList)
-
-	BatchDeleteInstrumentationConfigurationsResponse_Errors = BatchDeleteInstrumentationConfigurationsResponse.AddMember("Errors", _BatchDeleteErrorList)
-
-	BatchGetServiceLevelObjectiveBudgetReportInput_Timestamp = BatchGetServiceLevelObjectiveBudgetReportInput.AddMember("Timestamp", smithyprelude.Timestamp)
-
-	BatchGetServiceLevelObjectiveBudgetReportInput_SloIds = BatchGetServiceLevelObjectiveBudgetReportInput.AddMember("SloIds", _ServiceLevelObjectiveIds)
-
-	BatchGetServiceLevelObjectiveBudgetReportOutput_Timestamp = BatchGetServiceLevelObjectiveBudgetReportOutput.AddMember("Timestamp", smithyprelude.Timestamp)
-
-	BatchGetServiceLevelObjectiveBudgetReportOutput_Reports = BatchGetServiceLevelObjectiveBudgetReportOutput.AddMember("Reports", _ServiceLevelObjectiveBudgetReports)
-
-	BatchGetServiceLevelObjectiveBudgetReportOutput_Errors = BatchGetServiceLevelObjectiveBudgetReportOutput.AddMember("Errors", _ServiceLevelObjectiveBudgetReportErrors)
-
-	BatchUpdateExclusionWindowsInput_SloIds = BatchUpdateExclusionWindowsInput.AddMember("SloIds", _ServiceLevelObjectiveIds)
-
-	BatchUpdateExclusionWindowsInput_AddExclusionWindows = BatchUpdateExclusionWindowsInput.AddMember("AddExclusionWindows", _ExclusionWindows)
-
-	BatchUpdateExclusionWindowsInput_RemoveExclusionWindows = BatchUpdateExclusionWindowsInput.AddMember("RemoveExclusionWindows", _ExclusionWindows)
-
-	BatchUpdateExclusionWindowsOutput_SloIds = BatchUpdateExclusionWindowsOutput.AddMember("SloIds", _ServiceLevelObjectiveIds)
-
-	BatchUpdateExclusionWindowsOutput_Errors = BatchUpdateExclusionWindowsOutput.AddMember("Errors", _BatchUpdateExclusionWindowsErrors)
-
-	CreateInstrumentationConfigurationRequest_InstrumentationType = CreateInstrumentationConfigurationRequest.AddMember("InstrumentationType", InstrumentationType)
-
-	CreateInstrumentationConfigurationRequest_Service = CreateInstrumentationConfigurationRequest.AddMember("Service", smithyprelude.String)
-
-	CreateInstrumentationConfigurationRequest_Environment = CreateInstrumentationConfigurationRequest.AddMember("Environment", smithyprelude.String)
-
-	CreateInstrumentationConfigurationRequest_SignalType = CreateInstrumentationConfigurationRequest.AddMember("SignalType", DynamicInstrumentationSignalType)
-
-	CreateInstrumentationConfigurationRequest_Location = CreateInstrumentationConfigurationRequest.AddMember("Location", Location)
-
-	CreateInstrumentationConfigurationRequest_Description = CreateInstrumentationConfigurationRequest.AddMember("Description", smithyprelude.String)
-
-	CreateInstrumentationConfigurationRequest_ExpiresAt = CreateInstrumentationConfigurationRequest.AddMember("ExpiresAt", smithyprelude.Timestamp)
-
-	CreateInstrumentationConfigurationRequest_AttributeFilters = CreateInstrumentationConfigurationRequest.AddMember("AttributeFilters", _DynamicInstrumentationAttributeFilters)
-
-	CreateInstrumentationConfigurationRequest_CaptureConfiguration = CreateInstrumentationConfigurationRequest.AddMember("CaptureConfiguration", CaptureConfiguration)
-
-	CreateInstrumentationConfigurationRequest_Tags = CreateInstrumentationConfigurationRequest.AddMember("Tags", _TagList)
-
-	CreateInstrumentationConfigurationResponse_InstrumentationType = CreateInstrumentationConfigurationResponse.AddMember("InstrumentationType", InstrumentationType)
-
-	CreateInstrumentationConfigurationResponse_Service = CreateInstrumentationConfigurationResponse.AddMember("Service", smithyprelude.String)
-
-	CreateInstrumentationConfigurationResponse_Environment = CreateInstrumentationConfigurationResponse.AddMember("Environment", smithyprelude.String)
-
-	CreateInstrumentationConfigurationResponse_SignalType = CreateInstrumentationConfigurationResponse.AddMember("SignalType", DynamicInstrumentationSignalType)
-
-	CreateInstrumentationConfigurationResponse_Location = CreateInstrumentationConfigurationResponse.AddMember("Location", Location)
-
-	CreateInstrumentationConfigurationResponse_LocationHash = CreateInstrumentationConfigurationResponse.AddMember("LocationHash", smithyprelude.String)
-
-	CreateInstrumentationConfigurationResponse_Description = CreateInstrumentationConfigurationResponse.AddMember("Description", smithyprelude.String)
-
-	CreateInstrumentationConfigurationResponse_ExpiresAt = CreateInstrumentationConfigurationResponse.AddMember("ExpiresAt", smithyprelude.Timestamp)
-
-	CreateInstrumentationConfigurationResponse_AttributeFilters = CreateInstrumentationConfigurationResponse.AddMember("AttributeFilters", _DynamicInstrumentationAttributeFilters)
-
-	CreateInstrumentationConfigurationResponse_CaptureConfiguration = CreateInstrumentationConfigurationResponse.AddMember("CaptureConfiguration", CaptureConfiguration)
-
-	CreateInstrumentationConfigurationResponse_CreatedAt = CreateInstrumentationConfigurationResponse.AddMember("CreatedAt", smithyprelude.Timestamp)
-
-	CreateInstrumentationConfigurationResponse_ARN = CreateInstrumentationConfigurationResponse.AddMember("ARN", _InstrumentationConfigurationArn)
-
-	CreateServiceLevelObjectiveInput_Name = CreateServiceLevelObjectiveInput.AddMember("Name", _ServiceLevelObjectiveName)
-
-	CreateServiceLevelObjectiveInput_Description = CreateServiceLevelObjectiveInput.AddMember("Description", _ServiceLevelObjectiveDescription)
-
-	CreateServiceLevelObjectiveInput_SliConfig = CreateServiceLevelObjectiveInput.AddMember("SliConfig", ServiceLevelIndicatorConfig)
-
-	CreateServiceLevelObjectiveInput_RequestBasedSliConfig = CreateServiceLevelObjectiveInput.AddMember("RequestBasedSliConfig", RequestBasedServiceLevelIndicatorConfig)
-
-	CreateServiceLevelObjectiveInput_Goal = CreateServiceLevelObjectiveInput.AddMember("Goal", Goal)
-
-	CreateServiceLevelObjectiveInput_Tags = CreateServiceLevelObjectiveInput.AddMember("Tags", _TagList)
-
-	CreateServiceLevelObjectiveInput_BurnRateConfigurations = CreateServiceLevelObjectiveInput.AddMember("BurnRateConfigurations", _BurnRateConfigurations)
-
-	CreateServiceLevelObjectiveInput_CreateRecommendedSlo = CreateServiceLevelObjectiveInput.AddMember("CreateRecommendedSlo", smithyprelude.Boolean)
-
-	CreateServiceLevelObjectiveInput_AutoInvestigationEnabled = CreateServiceLevelObjectiveInput.AddMember("AutoInvestigationEnabled", smithyprelude.Boolean)
-
-	CreateServiceLevelObjectiveOutput_Slo = CreateServiceLevelObjectiveOutput.AddMember("Slo", ServiceLevelObjective)
-
-	DeleteInstrumentationConfigurationRequest_InstrumentationType = DeleteInstrumentationConfigurationRequest.AddMember("InstrumentationType", InstrumentationType)
-
-	DeleteInstrumentationConfigurationRequest_Service = DeleteInstrumentationConfigurationRequest.AddMember("Service", smithyprelude.String)
-
-	DeleteInstrumentationConfigurationRequest_Environment = DeleteInstrumentationConfigurationRequest.AddMember("Environment", smithyprelude.String)
-
-	DeleteInstrumentationConfigurationRequest_SignalType = DeleteInstrumentationConfigurationRequest.AddMember("SignalType", DynamicInstrumentationSignalType)
-
-	DeleteInstrumentationConfigurationRequest_LocationIdentifier = DeleteInstrumentationConfigurationRequest.AddMember("LocationIdentifier", LocationIdentifier)
-
-	DeleteInstrumentationConfigurationResponse_DeletionStatus = DeleteInstrumentationConfigurationResponse.AddMember("DeletionStatus", DynamicInstrumentationDeletionStatus)
-
-	DeleteServiceLevelObjectiveInput_Id = DeleteServiceLevelObjectiveInput.AddMember("Id", _ServiceLevelObjectiveId, &smithytraits.HTTPLabel{})
-
-	GetInstrumentationConfigurationRequest_InstrumentationType = GetInstrumentationConfigurationRequest.AddMember("InstrumentationType", InstrumentationType)
-
-	GetInstrumentationConfigurationRequest_Service = GetInstrumentationConfigurationRequest.AddMember("Service", smithyprelude.String)
-
-	GetInstrumentationConfigurationRequest_Environment = GetInstrumentationConfigurationRequest.AddMember("Environment", smithyprelude.String)
-
-	GetInstrumentationConfigurationRequest_SignalType = GetInstrumentationConfigurationRequest.AddMember("SignalType", DynamicInstrumentationSignalType)
-
-	GetInstrumentationConfigurationRequest_LocationIdentifier = GetInstrumentationConfigurationRequest.AddMember("LocationIdentifier", LocationIdentifier)
-
-	GetInstrumentationConfigurationResponse_Configuration = GetInstrumentationConfigurationResponse.AddMember("Configuration", InstrumentationConfiguration)
-
-	GetInstrumentationConfigurationStatusRequest_InstrumentationType = GetInstrumentationConfigurationStatusRequest.AddMember("InstrumentationType", InstrumentationType)
-
-	GetInstrumentationConfigurationStatusRequest_Service = GetInstrumentationConfigurationStatusRequest.AddMember("Service", smithyprelude.String)
-
-	GetInstrumentationConfigurationStatusRequest_Environment = GetInstrumentationConfigurationStatusRequest.AddMember("Environment", smithyprelude.String)
-
-	GetInstrumentationConfigurationStatusRequest_SignalType = GetInstrumentationConfigurationStatusRequest.AddMember("SignalType", DynamicInstrumentationSignalType)
-
-	GetInstrumentationConfigurationStatusRequest_LocationIdentifier = GetInstrumentationConfigurationStatusRequest.AddMember("LocationIdentifier", LocationIdentifier)
-
-	GetInstrumentationConfigurationStatusRequest_Status = GetInstrumentationConfigurationStatusRequest.AddMember("Status", InstrumentationConfigurationStatus)
-
-	GetInstrumentationConfigurationStatusRequest_StartTime = GetInstrumentationConfigurationStatusRequest.AddMember("StartTime", smithyprelude.Timestamp)
-
-	GetInstrumentationConfigurationStatusRequest_EndTime = GetInstrumentationConfigurationStatusRequest.AddMember("EndTime", smithyprelude.Timestamp)
-
-	GetInstrumentationConfigurationStatusRequest_MaxResults = GetInstrumentationConfigurationStatusRequest.AddMember("MaxResults", smithyprelude.Integer)
-
-	GetInstrumentationConfigurationStatusRequest_NextToken = GetInstrumentationConfigurationStatusRequest.AddMember("NextToken", _NextToken)
-
-	GetInstrumentationConfigurationStatusResponse_Service = GetInstrumentationConfigurationStatusResponse.AddMember("Service", smithyprelude.String)
-
-	GetInstrumentationConfigurationStatusResponse_Environment = GetInstrumentationConfigurationStatusResponse.AddMember("Environment", smithyprelude.String)
-
-	GetInstrumentationConfigurationStatusResponse_SignalType = GetInstrumentationConfigurationStatusResponse.AddMember("SignalType", DynamicInstrumentationSignalType)
-
-	GetInstrumentationConfigurationStatusResponse_Location = GetInstrumentationConfigurationStatusResponse.AddMember("Location", Location)
-
-	GetInstrumentationConfigurationStatusResponse_Status = GetInstrumentationConfigurationStatusResponse.AddMember("Status", InstrumentationConfigurationStatus)
-
-	GetInstrumentationConfigurationStatusResponse_Events = GetInstrumentationConfigurationStatusResponse.AddMember("Events", _InstrumentationStatusEventList)
-
-	GetInstrumentationConfigurationStatusResponse_NextToken = GetInstrumentationConfigurationStatusResponse.AddMember("NextToken", _NextToken)
-
-	GetServiceInput_StartTime = GetServiceInput.AddMember("StartTime", smithyprelude.Timestamp, &smithytraits.HTTPQuery{Name: "StartTime"})
-
-	GetServiceInput_EndTime = GetServiceInput.AddMember("EndTime", smithyprelude.Timestamp, &smithytraits.HTTPQuery{Name: "EndTime"})
-
-	GetServiceInput_KeyAttributes = GetServiceInput.AddMember("KeyAttributes", _Attributes)
-
-	GetServiceLevelObjectiveInput_Id = GetServiceLevelObjectiveInput.AddMember("Id", _ServiceLevelObjectiveId, &smithytraits.HTTPLabel{})
-
-	GetServiceLevelObjectiveOutput_Slo = GetServiceLevelObjectiveOutput.AddMember("Slo", ServiceLevelObjective)
-
-	GetServiceOutput_Service = GetServiceOutput.AddMember("Service", Service)
-
-	GetServiceOutput_StartTime = GetServiceOutput.AddMember("StartTime", smithyprelude.Timestamp)
-
-	GetServiceOutput_EndTime = GetServiceOutput.AddMember("EndTime", smithyprelude.Timestamp)
-
-	GetServiceOutput_LogGroupReferences = GetServiceOutput.AddMember("LogGroupReferences", _LogGroupReferences)
-
-	ListAuditFindingsInput_StartTime = ListAuditFindingsInput.AddMember("StartTime", smithyprelude.Timestamp, &smithytraits.HTTPQuery{Name: "StartTime"})
-
-	ListAuditFindingsInput_EndTime = ListAuditFindingsInput.AddMember("EndTime", smithyprelude.Timestamp, &smithytraits.HTTPQuery{Name: "EndTime"})
-
-	ListAuditFindingsInput_Auditors = ListAuditFindingsInput.AddMember("Auditors", _Auditors)
-
-	ListAuditFindingsInput_AuditTargets = ListAuditFindingsInput.AddMember("AuditTargets", _AuditTargets)
-
-	ListAuditFindingsInput_DetailLevel = ListAuditFindingsInput.AddMember("DetailLevel", DetailLevel)
-
-	ListAuditFindingsInput_NextToken = ListAuditFindingsInput.AddMember("NextToken", _NextToken)
-
-	ListAuditFindingsInput_MaxResults = ListAuditFindingsInput.AddMember("MaxResults", _ListAuditFindingMaxResults)
-
-	ListAuditFindingsOutput_StartTime = ListAuditFindingsOutput.AddMember("StartTime", smithyprelude.Timestamp)
-
-	ListAuditFindingsOutput_EndTime = ListAuditFindingsOutput.AddMember("EndTime", smithyprelude.Timestamp)
-
-	ListAuditFindingsOutput_AuditFindings = ListAuditFindingsOutput.AddMember("AuditFindings", _AuditFindings)
-
-	ListAuditFindingsOutput_NextToken = ListAuditFindingsOutput.AddMember("NextToken", _NextToken)
-
-	ListEntityEventsInput_Entity = ListEntityEventsInput.AddMember("Entity", _Attributes)
-
-	ListEntityEventsInput_StartTime = ListEntityEventsInput.AddMember("StartTime", smithyprelude.Timestamp)
-
-	ListEntityEventsInput_EndTime = ListEntityEventsInput.AddMember("EndTime", smithyprelude.Timestamp)
-
-	ListEntityEventsInput_MaxResults = ListEntityEventsInput.AddMember("MaxResults", _ListEntityEventsMaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListEntityEventsInput_NextToken = ListEntityEventsInput.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListEntityEventsOutput_StartTime = ListEntityEventsOutput.AddMember("StartTime", smithyprelude.Timestamp)
-
-	ListEntityEventsOutput_EndTime = ListEntityEventsOutput.AddMember("EndTime", smithyprelude.Timestamp)
-
-	ListEntityEventsOutput_ChangeEvents = ListEntityEventsOutput.AddMember("ChangeEvents", _ChangeEvents)
-
-	ListEntityEventsOutput_NextToken = ListEntityEventsOutput.AddMember("NextToken", _NextToken)
-
-	ListGroupingAttributeDefinitionsInput_NextToken = ListGroupingAttributeDefinitionsInput.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListGroupingAttributeDefinitionsInput_AwsAccountId = ListGroupingAttributeDefinitionsInput.AddMember("AwsAccountId", _AwsAccountId, &smithytraits.HTTPQuery{Name: "AwsAccountId"})
-
-	ListGroupingAttributeDefinitionsInput_IncludeLinkedAccounts = ListGroupingAttributeDefinitionsInput.AddMember("IncludeLinkedAccounts", smithyprelude.Boolean, &smithytraits.HTTPQuery{Name: "IncludeLinkedAccounts"})
-
-	ListGroupingAttributeDefinitionsOutput_GroupingAttributeDefinitions = ListGroupingAttributeDefinitionsOutput.AddMember("GroupingAttributeDefinitions", _GroupingAttributeDefinitions)
-
-	ListGroupingAttributeDefinitionsOutput_UpdatedAt = ListGroupingAttributeDefinitionsOutput.AddMember("UpdatedAt", smithyprelude.Timestamp)
-
-	ListGroupingAttributeDefinitionsOutput_NextToken = ListGroupingAttributeDefinitionsOutput.AddMember("NextToken", _NextToken)
-
-	ListInstrumentationConfigurationsRequest_Service = ListInstrumentationConfigurationsRequest.AddMember("Service", smithyprelude.String)
-
-	ListInstrumentationConfigurationsRequest_Environment = ListInstrumentationConfigurationsRequest.AddMember("Environment", smithyprelude.String)
-
-	ListInstrumentationConfigurationsRequest_InstrumentationType = ListInstrumentationConfigurationsRequest.AddMember("InstrumentationType", InstrumentationType)
-
-	ListInstrumentationConfigurationsRequest_SyncedAt = ListInstrumentationConfigurationsRequest.AddMember("SyncedAt", smithyprelude.Timestamp)
-
-	ListInstrumentationConfigurationsRequest_MaxResults = ListInstrumentationConfigurationsRequest.AddMember("MaxResults", smithyprelude.Integer)
-
-	ListInstrumentationConfigurationsRequest_NextToken = ListInstrumentationConfigurationsRequest.AddMember("NextToken", _NextToken)
-
-	InstrumentationConfigurationsPage_Service = InstrumentationConfigurationsPage.AddMember("Service", smithyprelude.String)
-
-	InstrumentationConfigurationsPage_Environment = InstrumentationConfigurationsPage.AddMember("Environment", smithyprelude.String)
-
-	InstrumentationConfigurationsPage_Changed = InstrumentationConfigurationsPage.AddMember("Changed", smithyprelude.Boolean)
-
-	InstrumentationConfigurationsPage_LatestConfigurations = InstrumentationConfigurationsPage.AddMember("LatestConfigurations", _InstrumentationConfigurationsWithoutServiceEnv)
-
-	InstrumentationConfigurationsPage_SyncedAt = InstrumentationConfigurationsPage.AddMember("SyncedAt", smithyprelude.Timestamp)
-
-	InstrumentationConfigurationsPage_SyncInterval = InstrumentationConfigurationsPage.AddMember("SyncInterval", smithyprelude.Integer)
-
-	InstrumentationConfigurationsPage_NextToken = InstrumentationConfigurationsPage.AddMember("NextToken", _NextToken)
-
-	ListServiceDependenciesInput_StartTime = ListServiceDependenciesInput.AddMember("StartTime", smithyprelude.Timestamp, &smithytraits.HTTPQuery{Name: "StartTime"})
-
-	ListServiceDependenciesInput_EndTime = ListServiceDependenciesInput.AddMember("EndTime", smithyprelude.Timestamp, &smithytraits.HTTPQuery{Name: "EndTime"})
-
-	ListServiceDependenciesInput_KeyAttributes = ListServiceDependenciesInput.AddMember("KeyAttributes", _Attributes)
-
-	ListServiceDependenciesInput_MaxResults = ListServiceDependenciesInput.AddMember("MaxResults", _ListServiceDependenciesMaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListServiceDependenciesInput_NextToken = ListServiceDependenciesInput.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListServiceDependenciesOutput_StartTime = ListServiceDependenciesOutput.AddMember("StartTime", smithyprelude.Timestamp)
-
-	ListServiceDependenciesOutput_EndTime = ListServiceDependenciesOutput.AddMember("EndTime", smithyprelude.Timestamp)
-
-	ListServiceDependenciesOutput_ServiceDependencies = ListServiceDependenciesOutput.AddMember("ServiceDependencies", _ServiceDependencies)
-
-	ListServiceDependenciesOutput_NextToken = ListServiceDependenciesOutput.AddMember("NextToken", _NextToken)
-
-	ListServiceDependentsInput_StartTime = ListServiceDependentsInput.AddMember("StartTime", smithyprelude.Timestamp, &smithytraits.HTTPQuery{Name: "StartTime"})
-
-	ListServiceDependentsInput_EndTime = ListServiceDependentsInput.AddMember("EndTime", smithyprelude.Timestamp, &smithytraits.HTTPQuery{Name: "EndTime"})
-
-	ListServiceDependentsInput_KeyAttributes = ListServiceDependentsInput.AddMember("KeyAttributes", _Attributes)
-
-	ListServiceDependentsInput_MaxResults = ListServiceDependentsInput.AddMember("MaxResults", _ListServiceDependentsMaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListServiceDependentsInput_NextToken = ListServiceDependentsInput.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListServiceDependentsOutput_StartTime = ListServiceDependentsOutput.AddMember("StartTime", smithyprelude.Timestamp)
-
-	ListServiceDependentsOutput_EndTime = ListServiceDependentsOutput.AddMember("EndTime", smithyprelude.Timestamp)
-
-	ListServiceDependentsOutput_ServiceDependents = ListServiceDependentsOutput.AddMember("ServiceDependents", _ServiceDependents)
-
-	ListServiceDependentsOutput_NextToken = ListServiceDependentsOutput.AddMember("NextToken", _NextToken)
-
-	ListServiceLevelObjectiveExclusionWindowsInput_Id = ListServiceLevelObjectiveExclusionWindowsInput.AddMember("Id", _ServiceLevelObjectiveId, &smithytraits.HTTPLabel{})
-
-	ListServiceLevelObjectiveExclusionWindowsInput_MaxResults = ListServiceLevelObjectiveExclusionWindowsInput.AddMember("MaxResults", _ListServiceLevelObjectiveExclusionWindowsMaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListServiceLevelObjectiveExclusionWindowsInput_NextToken = ListServiceLevelObjectiveExclusionWindowsInput.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListServiceLevelObjectiveExclusionWindowsOutput_ExclusionWindows = ListServiceLevelObjectiveExclusionWindowsOutput.AddMember("ExclusionWindows", _ExclusionWindows)
-
-	ListServiceLevelObjectiveExclusionWindowsOutput_NextToken = ListServiceLevelObjectiveExclusionWindowsOutput.AddMember("NextToken", _NextToken)
-
-	ListServiceLevelObjectivesInput_KeyAttributes = ListServiceLevelObjectivesInput.AddMember("KeyAttributes", _Attributes)
-
-	ListServiceLevelObjectivesInput_OperationName = ListServiceLevelObjectivesInput.AddMember("OperationName", _OperationName, &smithytraits.HTTPQuery{Name: "OperationName"})
-
-	ListServiceLevelObjectivesInput_DependencyConfig = ListServiceLevelObjectivesInput.AddMember("DependencyConfig", DependencyConfig)
-
-	ListServiceLevelObjectivesInput_MaxResults = ListServiceLevelObjectivesInput.AddMember("MaxResults", _ListServiceLevelObjectivesMaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListServiceLevelObjectivesInput_NextToken = ListServiceLevelObjectivesInput.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListServiceLevelObjectivesInput_MetricSourceTypes = ListServiceLevelObjectivesInput.AddMember("MetricSourceTypes", _MetricSourceTypes)
-
-	ListServiceLevelObjectivesInput_IncludeLinkedAccounts = ListServiceLevelObjectivesInput.AddMember("IncludeLinkedAccounts", smithyprelude.Boolean, &smithytraits.HTTPQuery{Name: "IncludeLinkedAccounts"})
-
-	ListServiceLevelObjectivesInput_SloOwnerAwsAccountId = ListServiceLevelObjectivesInput.AddMember("SloOwnerAwsAccountId", _AwsAccountId, &smithytraits.HTTPQuery{Name: "SloOwnerAwsAccountId"})
-
-	ListServiceLevelObjectivesInput_MetricSource = ListServiceLevelObjectivesInput.AddMember("MetricSource", MetricSource)
-
-	ListServiceLevelObjectivesOutput_SloSummaries = ListServiceLevelObjectivesOutput.AddMember("SloSummaries", _ServiceLevelObjectiveSummaries)
-
-	ListServiceLevelObjectivesOutput_NextToken = ListServiceLevelObjectivesOutput.AddMember("NextToken", _NextToken)
-
-	ListServiceOperationsInput_StartTime = ListServiceOperationsInput.AddMember("StartTime", smithyprelude.Timestamp, &smithytraits.HTTPQuery{Name: "StartTime"})
-
-	ListServiceOperationsInput_EndTime = ListServiceOperationsInput.AddMember("EndTime", smithyprelude.Timestamp, &smithytraits.HTTPQuery{Name: "EndTime"})
-
-	ListServiceOperationsInput_KeyAttributes = ListServiceOperationsInput.AddMember("KeyAttributes", _Attributes)
-
-	ListServiceOperationsInput_MaxResults = ListServiceOperationsInput.AddMember("MaxResults", _ListServiceOperationMaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListServiceOperationsInput_NextToken = ListServiceOperationsInput.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListServiceOperationsOutput_StartTime = ListServiceOperationsOutput.AddMember("StartTime", smithyprelude.Timestamp)
-
-	ListServiceOperationsOutput_EndTime = ListServiceOperationsOutput.AddMember("EndTime", smithyprelude.Timestamp)
-
-	ListServiceOperationsOutput_ServiceOperations = ListServiceOperationsOutput.AddMember("ServiceOperations", _ServiceOperations)
-
-	ListServiceOperationsOutput_NextToken = ListServiceOperationsOutput.AddMember("NextToken", _NextToken)
-
-	ListServicesInput_StartTime = ListServicesInput.AddMember("StartTime", smithyprelude.Timestamp, &smithytraits.HTTPQuery{Name: "StartTime"})
-
-	ListServicesInput_EndTime = ListServicesInput.AddMember("EndTime", smithyprelude.Timestamp, &smithytraits.HTTPQuery{Name: "EndTime"})
-
-	ListServicesInput_MaxResults = ListServicesInput.AddMember("MaxResults", _ListServicesMaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListServicesInput_NextToken = ListServicesInput.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListServicesInput_IncludeLinkedAccounts = ListServicesInput.AddMember("IncludeLinkedAccounts", smithyprelude.Boolean, &smithytraits.HTTPQuery{Name: "IncludeLinkedAccounts"})
-
-	ListServicesInput_AwsAccountId = ListServicesInput.AddMember("AwsAccountId", _AwsAccountId, &smithytraits.HTTPQuery{Name: "AwsAccountId"})
-
-	ListServicesOutput_StartTime = ListServicesOutput.AddMember("StartTime", smithyprelude.Timestamp)
-
-	ListServicesOutput_EndTime = ListServicesOutput.AddMember("EndTime", smithyprelude.Timestamp)
-
-	ListServicesOutput_ServiceSummaries = ListServicesOutput.AddMember("ServiceSummaries", _ServiceSummaries)
-
-	ListServicesOutput_NextToken = ListServicesOutput.AddMember("NextToken", _NextToken)
-
-	ListServiceStatesInput_StartTime = ListServiceStatesInput.AddMember("StartTime", smithyprelude.Timestamp)
-
-	ListServiceStatesInput_EndTime = ListServiceStatesInput.AddMember("EndTime", smithyprelude.Timestamp)
-
-	ListServiceStatesInput_MaxResults = ListServiceStatesInput.AddMember("MaxResults", _ListServiceStatesMaxResults)
-
-	ListServiceStatesInput_NextToken = ListServiceStatesInput.AddMember("NextToken", _NextToken)
-
-	ListServiceStatesInput_IncludeLinkedAccounts = ListServiceStatesInput.AddMember("IncludeLinkedAccounts", smithyprelude.Boolean)
-
-	ListServiceStatesInput_AwsAccountId = ListServiceStatesInput.AddMember("AwsAccountId", _AwsAccountId)
-
-	ListServiceStatesInput_AttributeFilters = ListServiceStatesInput.AddMember("AttributeFilters", _AttributeFilters)
-
-	ListServiceStatesOutput_StartTime = ListServiceStatesOutput.AddMember("StartTime", smithyprelude.Timestamp)
-
-	ListServiceStatesOutput_EndTime = ListServiceStatesOutput.AddMember("EndTime", smithyprelude.Timestamp)
-
-	ListServiceStatesOutput_ServiceStates = ListServiceStatesOutput.AddMember("ServiceStates", _ServiceStates)
-
-	ListServiceStatesOutput_NextToken = ListServiceStatesOutput.AddMember("NextToken", _NextToken)
-
-	ListTagsForResourceRequest_ResourceArn = ListTagsForResourceRequest.AddMember("ResourceArn", _AmazonResourceName, &smithytraits.HTTPQuery{Name: "ResourceArn"})
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _TagList)
-
-	PutGroupingConfigurationInput_GroupingAttributeDefinitions = PutGroupingConfigurationInput.AddMember("GroupingAttributeDefinitions", _GroupingAttributeDefinitions)
-
-	PutGroupingConfigurationOutput_GroupingConfiguration = PutGroupingConfigurationOutput.AddMember("GroupingConfiguration", GroupingConfiguration)
-
-	ReportInstrumentationConfigurationStatusRequest_Service = ReportInstrumentationConfigurationStatusRequest.AddMember("Service", smithyprelude.String)
-
-	ReportInstrumentationConfigurationStatusRequest_Environment = ReportInstrumentationConfigurationStatusRequest.AddMember("Environment", smithyprelude.String)
-
-	ReportInstrumentationConfigurationStatusRequest_Configurations = ReportInstrumentationConfigurationStatusRequest.AddMember("Configurations", _InstrumentationConfigurationStatusList)
-
-	ReportInstrumentationConfigurationStatusResponse_Service = ReportInstrumentationConfigurationStatusResponse.AddMember("Service", smithyprelude.String)
-
-	ReportInstrumentationConfigurationStatusResponse_Environment = ReportInstrumentationConfigurationStatusResponse.AddMember("Environment", smithyprelude.String)
-
-	ReportInstrumentationConfigurationStatusResponse_UnprocessedStatusEvents = ReportInstrumentationConfigurationStatusResponse.AddMember("UnprocessedStatusEvents", _UnprocessedStatusEventList)
-
-	TagResourceRequest_ResourceArn = TagResourceRequest.AddMember("ResourceArn", _AmazonResourceName)
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _TagList)
-
-	UntagResourceRequest_ResourceArn = UntagResourceRequest.AddMember("ResourceArn", _AmazonResourceName)
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyList)
-
-	UpdateServiceLevelObjectiveInput_Id = UpdateServiceLevelObjectiveInput.AddMember("Id", _ServiceLevelObjectiveId, &smithytraits.HTTPLabel{})
-
-	UpdateServiceLevelObjectiveInput_Description = UpdateServiceLevelObjectiveInput.AddMember("Description", _ServiceLevelObjectiveDescription)
-
-	UpdateServiceLevelObjectiveInput_SliConfig = UpdateServiceLevelObjectiveInput.AddMember("SliConfig", ServiceLevelIndicatorConfig)
-
-	UpdateServiceLevelObjectiveInput_RequestBasedSliConfig = UpdateServiceLevelObjectiveInput.AddMember("RequestBasedSliConfig", RequestBasedServiceLevelIndicatorConfig)
-
-	UpdateServiceLevelObjectiveInput_Goal = UpdateServiceLevelObjectiveInput.AddMember("Goal", Goal)
-
-	UpdateServiceLevelObjectiveInput_BurnRateConfigurations = UpdateServiceLevelObjectiveInput.AddMember("BurnRateConfigurations", _BurnRateConfigurations)
-
-	UpdateServiceLevelObjectiveInput_AutoInvestigationEnabled = UpdateServiceLevelObjectiveInput.AddMember("AutoInvestigationEnabled", smithyprelude.Boolean)
-
-	UpdateServiceLevelObjectiveOutput_Slo = UpdateServiceLevelObjectiveOutput.AddMember("Slo", ServiceLevelObjective)
-
+const ns = "com.amazonaws.applicationsignals"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var ergqk,
+	ecLUz,
+	efreo,
+	eh7Zc,
+	eI1yT,
+	efCF5,
+	eG2Ae,
+	eKmon,
+	ebfbD,
+	e2jDC,
+	eD06E,
+	eyEFu,
+	eTc9t,
+	ef9BR,
+	eU9kv,
+	eVSg7,
+	eANKp,
+	esZ20,
+	eWkcs,
+	efyW7,
+	ed3qd,
+	eJ36r,
+	e8SWu,
+	eM9Sf,
+	eMdEi,
+	e3lPs,
+	ebOxq,
+	eTF9d,
+	edZFM,
+	eVPGj,
+	e9zN5,
+	erhKV, exSnA,
+	eB6R6,
+	e5dau,
+	esbI7,
+	etoie,
+	eU7BU, evUfx, eomul,
+	eNOoH,
+	eZ3mx, eLr5S,
+	eYaOo,
+	eGWmS, eZB8A,
+	ehv3r, eAo2R, e3s5C,
+	eewB0, eMo65,
+	eOwgy, e33l8, eIOXc,
+	e5bPN, eQ6s8, eTGzv, enFYO, eLZGt, e7s70, eOA5F,
+	e5VSq, e1UaP,
+	eDFw4, eq4BH, eS8YV, ecmTh, eKtPD,
+	edc6L, evnV6,
+	esNDX, eoPuV,
+	eWE9P, e02Jg, eEdN7,
+	ezrhH, e0hkW, ePBfQ, eLH3f, eHddN,
+	eCoAQ, eA6of,
+	e4vtH,
+	e8MeG, exo97, eeYec,
+	eTDlU, ecqS9, eC7c0,
+	et8nA, eQZx7, e1BAA, ejy78,
+	eeeAR, e3e7y, eMgvx, es8xJ,
+	eef2T, e6w54,
+	eu4Mr, e7XEg,
+	ezpFn, eEa8B, eTGST, er2wi,
+	eTwcs, enC4N, eE7Ok, eKbMi,
+	eFE2P, e3ISj,
+	eS7MY, e0JUM, eZvrQ, eybNE,
+	e0sDJ, eYUJF,
+	eomB4,
+	eZviT,
+	eVK5h, eXWZz,
+	e2mhd, eyrvj,
+	ePdx8,
+	eOjgF, enHPB, evFxX, elWqy,
+	e5iKs,
+	eSwUi, exRf0,
+	el0Ri, enOd4,
+	e7iNL, ed9w5, e9yam, ejSH2, eGvXe, e7p6R, e7DXi, e5X03, ebNsC,
+	e1mLr, eFAnq, exDFl, ejLR9, egsYA, edeuY, eKvCF, euWvd, evy0f,
+	e2zEG, eEgPP,
+	eFbb3, ejlzo, ej2ZL,
+	e3Fd0, eI1ia, e6WIG, eT5Uw, eu4zN, eICZA,
+	emFs7, ekvYm, e6WXl, eHvUJ, eaitu, eUjta, eel2Y,
+	ehQWg, eYusR,
+	eIiCU, erVmF,
+	eUOTE, eXKBC, eupzE,
+	erXRE, eNc7w,
+	eaPAp, elk4a, eFVlO,
+	eTBXX, ePzjq, eOi91,
+	eEZuR, eO5SQ, etuD7,
+	eJNao, ejzLj, eYeJP,
+	ej0HF, eI7QH, eFhsC,
+	eDAGq, e8SUs, eUMkd,
+	ey29z,
+	e9lHz, eDVtb,
+	eFPtP,
+	ergsT, euWag, eCt22, eRhYA, eFFMl,
+	e1ZuZ, e9Dxb, eq7fV,
+	ePcOb, eZAwn,
+	eIghZ, eH7QP,
+	eSsXg, eED7d,
+	eMen0, e4wP3, eVcra, ewC5d, e0vIX,
+	eDRj8, eTFeU,
+	eMslO, eQ9Sq, eTHVn,
+	esI1E,
+	ez4rY,
+	eTyBx, e4mE7, eTCdF, eoxs5, eYZTc,
+	enQda,
+	eO4GZ,
+	eZdad, eYmIn,
+	eky6H,
+	eb8VO,
+	eXiQ5, erFDA, eemBF, eYkuN,
+	eRiZQ,
+	eIYs7, e6h99, e5TMX, ezIDa,
+	ehdES, eVCSM,
+	ex9pi, em4P9, eRTF9,
+	eXDUm, e30Ji,
+	eHrV8,
+	eqcZb,
+	eQScl,
+	ebnq3,
+	eavdY, ePFj7, eGsPW, eTcNi, eOHIQ, eaFNG, eRjQA, eB88t, exrbN, eL2HG, ePEAS, eYlEa, eU2Cb,
+	erVLy,
+	e13Xg, enaDd, ePYEY, eWh0D, evv0H,
+	e2P2x, eszCi,
+	eG5Pc, e8ZbK, eGoQj, eB0HF, eCo3D, eWoIw, e6eTj,
+	eUCNp, enqqo,
+	eUoch, efkXf, eG80s, enXK4, e3IMO, eUi6O, ebCB8, esGLf, eUIqr, eRCsd, eynBa,
+	e9Czs, eoKos, ebJr0, e7qeX, etNDU, eJ9Sl, e1JWA,
+	e1T7Y, eVI7P, e4fr5,
+	evpJ2, eZbCu,
+	epoSj, eelky, eEgCr,
+	eCFpS, eAxwn, e0l6x,
+	et0Yb,
+	eRqhy,
+	eOnkz, eNcZf,
+	eZMCs,
+	ex5gl,
+	erV1P,
+	eRwLI,
+	e9z0V,
+	ed7db,
+	eiioC,
+	eG3wV,
+	eLeH6,
+	esUYP, edp4g,
+	eXzK7, e6EDQ, entkd,
+	eKuVN, ewXTh,
+	e2AH4, e9agV, eOvrH, eMUKj,
+	eS1pJ, ezXdA,
+	e8chm, e1BWA, eROko, eqidf, edTUp, eGymP, epP1p, ev2eL,
+	ebXU7,
+	ewuBT, e9BZi, eydzx, e5nxo,
+	eD7wp,
+	eWLQW,
+	etfSC,
+	e3Wuw, eIdin, eFOBY, eQ66c, e4DnJ, eo79c,
+	eaXXf, e6926,
+	euG9n, eFMyj, ebFGn,
+	eNzvx, eVXWZ, eyAAG, eQUNL, estbp, e0JpS, ek68Y,
+	eYzvQ, e1n28,
+	ewhf3, eF6FJ, e5Mzt, eqjqk, emK7L,
+	ethuB,
+	eUfOn, eS7d9, e4onK,
+	ejLFR,
+	eEW8R,
+	ebhnx, ekWj9, eSwhb, eTDPA, eu00f, eiE5d, efCyV, ePrJH,
+	ekMb5, eomiJ,
+	erj76,
+	eDUjC,
+	e1J9Z, eXYkM, eQopg, ekaSk,
+	ewelC, egin6,
+	egoNO, eOf9Z, eB0z4, ewdwA,
+	eLdHh, ekBfO, eBa3U, eq6YP,
+	egde4, eg3eQ, eiKZS, e1UcB, eieyN, eWZXt, enQzy, eVevR, eZPwP,
+	eEFIb, erkuc, el6eP, ebxOO, e7wH5, eq1DI, ePuBi, eCC9w, eOPNz, egWX6,
+	eeUog,
+	evunP, ezgDS, ePVt0, eYgrR,
+	egfo9,
+	eWFjJ,
+	efXPL, eSFb1, edLAn,
+	eKfSZ,
+	e0Vjq, eS8Bd, eJjeY,
+	eTLwe,
+	etvVP, eA9cx, ehNUX, e2RZu,
+	eiqQT, eJhHZ, eiR8U, eqrcZ, eikSc, eBDBk,
+	eaQgt, eLD62,
+	e4ddZ, eWibA, eOd5q, eiBa5, eJJYb,
+	es8fH, eMUdk, eez0i, eb5MJ, eFAks,
+	elsv6, eGf5b,
+	efipE, eL752, eQ6Jz, e172F, eQniZ,
+	e5qlG,
+	eXWPK, eJqEn, eitHi, engHz, ezkDr,
+	enwJc, eOmHU,
+	euDa7, ewEl1, ex2z6, eQNfY,
+	eC55W, eLa2c, epH1n, erYz4, eD1Oz,
+	e5oT5, eXkFW, e9rDy, eH1ml,
+	e5y7I, erzID, ezVuz, eGpBH, eoSKD, eSVDC, ecLUC, eLNqR,
+	ep6OR, eu9hP, er3mn, ejojW, e9uMN, esnuC, eoNgT, ekLXs, e42vE, eIBRK, eokSR,
+	eiA5P,
+	eCgdf, exm9Q, eursY,
+	esKhk,
+	e0gqp, erfGD, eAuwx, eYocu, efLD8, eif3C, e4XNT, eJEj2, ev8bP, eZJPx, e9afL, eKwb9, eyqaa,
+	ewWYg,
+	exU2a, ecpE9, eUoiu, eBUC8, eNvk4, eSd6V, etrdH, eldQ8, embwx, eoGmK, eUCzK, ekL1o, eDwxL,
+	elKgV, eYKzS, eLPaT, et7q5, eh5Iq,
+	enHfG,
+	eKcXn,
+	eXvzq, ef2p5,
+	eokIc, eVerg,
+	emu16, eT0Si, eijVW, eRGdm, e9IU5,
+	ey38x,
+	evndT, eK65O, eWwon,
+	etFuK,
+	e42FB, eBZm8,
+	eOJYh,
+	eyvA2, e6nVi,
+	eo9Oq, ezXcU, eVpmy, ejRoo, e8IIh, eZG2j, ezUu8, ewXzJ, eIFzE, ehKGi, eQUsr,
+	e0TBb, ekJzu, eehLP,
+	eIok6, evOOX, eYSyq, eV3Ug,
+	eRPD5, eae4G,
+	e0a0b, eCqnO,
+	ef4oK, e6QMa, eKPzp, eTg1K,
+	eJxSV, euTfz,
+	eRvZv, ecoBi,
+	e2flm, eICWu, em6KK, exQd8, eyjsf,
+	e9OxQ, e9wpI, erLK3, eFUsB, ew7BW, evXss,
+	ef1d2,
+	ekBsB, e9V1d, ekp70, eLPU2, egMZ1, esEeP, egHtt, eEKzf, edMNY, exVoz, edkXP, ed7zY, eSS1h, ef4fi, eUBWx, e3hw6, ePLT4, exQ2U, egbfT, e4leo, enKN3, e9rox, eQsjb, eRpy7, efiUP, eb98I, eL8oh, e2yYg,
+	e8IwI,
+	e8AwC, eC1Gl,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eOkKV, emGb8,
+	eG7MU,
+	e1Vzt,
+	elF1w, eKy7N, eLF3E, ebYB4, ebCs9, ecFW3, ecIgJ,
+	eRAKS, es0O9, eSdR8, eOkNl,
+	eHlrg, e6Doa,
+	eOfYK, eCVAt,
+	eyiO0,
+	eovnE,
+	eVTcC, eo5KD, eAWkl,
+	eyiAL, eAd3X,
+	eOmR4, eACGe, eZjpv, egQUY,
+	el2Nt, epsxM, ezoni,
+	eQu64, eL8uc, evDrR, eVxoU,
+	e1nno, er5rt, eJ6tQ, enJRV,
+	eiQL0, eM2md, epxrE,
+	ecQEI, eYThs, eTUdl, eYMaX, eZJMB, e0xk7, eQ8LH, ehYOO, eRNiP, ewgqj, elUqn,
+	eCKpT, elPZP, eH2na, eXH04, emBCv, eZaa2, eaIGE, e1LXG, eH2ke, ehea1, ekFDP, eISqR, ekCV6,
+	eKt71, eHmVj, eTjrl, emtnl, e09eu, ezrIT, erdvF, eI2m5, eGMpy, edqzS,
+	eYdZP, eKjyS,
+	eREgk,
+	ePV4O, eoIcb, eftBI, eNqov, evkN0, erlEB,
+	eddve, eSvFi,
+	eupV9, euCGI,
+	ebSCM,
+	e44n7, eSDc0, ef5Z0, e3PMe, elV9p, ej0o2,
+	eFXC9, eZgYo,
+	eU9vo, efEP9, epRzi, eMSBf, erkmT, eL360, eQ2po, eLUvL, eACPf, eH6DV, eJI3l,
+	eHVpt, e8ETE, emjSJ, eyBCl, eGckB, errlL, eO8ob, ebB1t,
+	eVJmL, edJwR, et5Ck, etwOt,
+	eONvQ, e5fp7,
+	e3smZ, eUBAI,
+	e9pyt, esQCG, eFpaA, eltaq, eealW,
+	eBhdm, eg2C0, ejQQs, eILTo, eF4kx, eFnD6, esRVV, eSmPE,
+	exzpa, eQcE9, e3BiQ, efNpH, e7aOU,
+	ejxIN, eUTEL, eCbpq, eG4Zk, exySR, enaki,
+	eQuPY, eG7tB, eW5eh, evhCf, epDjA,
+	eZS4b, eUkNc, eh3Ik, emtlo,
+	e9z7g, eCyiQ, ek9n0, e5iW9,
+	es47M, efQdf, esB0s, eXXrt, eLuD3, eqll2, eEwVL,
+	eaLfy, eenFJ, eFMK1, e42WO, ecz3W, eaSB7, ety1C, eFzxQ,
+	eTOUr, evziE, eqTSl, eJP4T, eZRei, eZTB5,
+	eNWqp, eDRUt, ekwin, eQvzS, enBIE,
+	epkX8, eeRXG, ewBjc, eT9ZX, euBgQ, eCq4D,
+	e3xYW, eBE4j, eqcxA, eEPTI, eC980,
+	eoWZV, eUnja, eaM1Z, egE5n,
+	et9vC, eFBYJ, elM5r,
+	eDZxV, eHzLU, emL65, euBmw, e9Axx, eqXLo, evP5P, ehO56, eueMb, e2lkv,
+	eKxkv, elind, eaqcO,
+	eNzC4, ecNQI, eHAz5, eEEqK, eADAb, edmys,
+	e1zK2, eZptj, eSvkt, ekdHx, e64iL,
+	eHhrT, eWZKE, ebFm6, e5hLA, eFjl0, eqCmS, eHvLi,
+	e0nKC, eG4lX, ek7zK, eVWSz, exXzy,
+	e20XG, eaEX3, eqxSc, eXKeE, ehQ6S, eWtOR, e83CT, eGYV1,
+	ezYhO, ewJSq, eTlyH, e4iz0, elDpD,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	eua4i, elatB,
+	evOtF, e5rQZ,
+	e24hR, eoV2W, eiqcJ, eUXKx,
+	ej2bd, eDWA4, eqK4K, eIeVe,
+	exHFw,
+	ekINV,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	e8NeT, e8Y7f, eBUsa, eq5IG, eDTrA, e4N1F, e25Ei, eRnbd,
+	egNmn, ehUDu smithy.SchemaExtensions
+
+var irgqk = n("BatchDeleteInstrumentationConfigurations")
+var icLUz = n("BatchGetServiceLevelObjectiveBudgetReport")
+var ifreo = n("BatchUpdateExclusionWindows")
+var ih7Zc = n("CreateInstrumentationConfiguration")
+var iI1yT = n("CreateServiceLevelObjective")
+var ifCF5 = n("DeleteGroupingConfiguration")
+var iG2Ae = n("DeleteInstrumentationConfiguration")
+var iKmon = n("DeleteServiceLevelObjective")
+var ibfbD = n("GetInstrumentationConfiguration")
+var i2jDC = n("GetInstrumentationConfigurationStatus")
+var iD06E = n("GetService")
+var iyEFu = n("GetServiceLevelObjective")
+var iTc9t = n("ListAuditFindings")
+var if9BR = n("ListEntityEvents")
+var iU9kv = n("ListGroupingAttributeDefinitions")
+var iVSg7 = n("ListInstrumentationConfigurations")
+var iANKp = n("ListServiceDependencies")
+var isZ20 = n("ListServiceDependents")
+var iWkcs = n("ListServiceLevelObjectiveExclusionWindows")
+var ifyW7 = n("ListServiceLevelObjectives")
+var id3qd = n("ListServiceOperations")
+var iJ36r = n("ListServices")
+var i8SWu = n("ListServiceStates")
+var iM9Sf = n("ListTagsForResource")
+var iMdEi = n("PutGroupingConfiguration")
+var i3lPs = n("ReportInstrumentationConfigurationStatus")
+var ibOxq = n("StartDiscovery")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iVPGj = n("UpdateServiceLevelObjective")
+var i9zN5 = n("ApplicationSignals")
+var irhKV = n("AccessDeniedException")
+var iB6R6 = n("AccountId")
+var i5dau = n("AmazonResourceName")
+var isbI7 = n("Attainment")
+var itoie = n("AttainmentGoal")
+var iU7BU = n("AttributeFilter")
+var iNOoH = n("AttributeFilterName")
+var iZ3mx = n("AttributeFilters")
+var iYaOo = n("AttributeFilterValue")
+var iGWmS = n("AttributeFilterValues")
+var ihv3r = n("AttributeMap")
+var iewB0 = n("AttributeMaps")
+var iOwgy = n("Attributes")
+var i5bPN = n("AuditFinding")
+var i5VSq = n("AuditFindings")
+var iDFw4 = n("AuditorResult")
+var idc6L = n("AuditorResults")
+var isNDX = n("Auditors")
+var iWE9P = n("AuditTarget")
+var izrhH = n("AuditTargetEntity")
+var iCoAQ = n("AuditTargets")
+var i4vtH = n("AwsAccountId")
+var i8MeG = n("BatchDeleteByResourceArns")
+var iTDlU = n("BatchDeleteDeletionTarget")
+var it8nA = n("BatchDeleteError")
+var ieeAR = n("BatchDeleteErrorCode")
+var ief2T = n("BatchDeleteErrorList")
+var iu4Mr = n("BatchDeleteResourceArnList")
+var izpFn = n("BatchDeleteScope")
+var iTwcs = n("BatchDeleteSuccessfulDeletion")
+var iFE2P = n("BatchDeleteSuccessfulDeletionList")
+var iS7MY = n("BatchUpdateExclusionWindowsError")
+var i0sDJ = n("BatchUpdateExclusionWindowsErrors")
+var iomB4 = n("BudgetRequestsRemaining")
+var iZviT = n("BudgetSecondsRemaining")
+var iVK5h = n("BurnRateConfiguration")
+var i2mhd = n("BurnRateConfigurations")
+var iPdx8 = n("BurnRateLookBackWindowMinutes")
+var iOjgF = n("CalendarInterval")
+var i5iKs = n("CalendarIntervalDuration")
+var iSwUi = n("CanaryEntity")
+var il0Ri = n("CaptureConfiguration")
+var i7iNL = n("CaptureLimitsConfig")
+var i1mLr = n("ChangeEvent")
+var i2zEG = n("ChangeEvents")
+var iFbb3 = n("ChangeEventType")
+var i3Fd0 = n("CodeCaptureConfiguration")
+var imFs7 = n("CodeLocation")
+var ihQWg = n("CompositeSliComponent")
+var iIiCU = n("CompositeSliComponents")
+var iUOTE = n("CompositeSliConfig")
+var irXRE = n("ConflictException")
+var iaPAp = n("ConnectionType")
+var iTBXX = n("DataMap")
+var iEZuR = n("DependencyConfig")
+var iJNao = n("DependencyGraph")
+var ij0HF = n("DetailLevel")
+var iDAGq = n("Dimension")
+var iy29z = n("DimensionName")
+var i9lHz = n("Dimensions")
+var iFPtP = n("DimensionValue")
+var irgsT = n("DurationUnit")
+var i1ZuZ = n("DynamicInstrumentationAttributeFilterGroup")
+var iPcOb = n("DynamicInstrumentationAttributeFilters")
+var iIghZ = n("DynamicInstrumentationDeletionStatus")
+var iSsXg = n("DynamicInstrumentationSignalType")
+var iMen0 = n("Edge")
+var iDRj8 = n("Edges")
+var iMslO = n("EvaluationType")
+var isI1E = n("ExclusionDuration")
+var iz4rY = n("ExclusionReason")
+var iTyBx = n("ExclusionWindow")
+var inQda = n("ExclusionWindowErrorCode")
+var iO4GZ = n("ExclusionWindowErrorMessage")
+var iZdad = n("ExclusionWindows")
+var iky6H = n("Expression")
+var ib8VO = n("FaultDescription")
+var iXiQ5 = n("Goal")
+var iRiZQ = n("GroupIdentifier")
+var iIYs7 = n("GroupingAttributeDefinition")
+var ihdES = n("GroupingAttributeDefinitions")
+var ix9pi = n("GroupingConfiguration")
+var iXDUm = n("GroupingSourceKeyStringList")
+var iHrV8 = n("GroupingString")
+var iqcZb = n("GroupName")
+var iQScl = n("GroupSource")
+var ibnq3 = n("GroupValue")
+var iavdY = n("InstrumentationConfiguration")
+var irVLy = n("InstrumentationConfigurationArn")
+var i13Xg = n("InstrumentationConfigurationStatus")
+var i2P2x = n("InstrumentationConfigurationStatusList")
+var iG5Pc = n("InstrumentationConfigurationStatusReport")
+var iUCNp = n("InstrumentationConfigurationsWithoutServiceEnv")
+var iUoch = n("InstrumentationConfigurationWithoutServiceEnv")
+var i9Czs = n("InstrumentationErrorCause")
+var i1T7Y = n("InstrumentationStatusEvent")
+var ivpJ2 = n("InstrumentationStatusEventList")
+var ipoSj = n("InstrumentationType")
+var iCFpS = n("Interval")
+var it0Yb = n("KeyAttributeName")
+var iRqhy = n("KeyAttributeValue")
+var iOnkz = n("LatestChangeEvents")
+var iZMCs = n("ListAuditFindingMaxResults")
+var ix5gl = n("ListEntityEventsMaxResults")
+var irV1P = n("ListServiceDependenciesMaxResults")
+var iRwLI = n("ListServiceDependentsMaxResults")
+var i9z0V = n("ListServiceLevelObjectiveExclusionWindowsMaxResults")
+var id7db = n("ListServiceLevelObjectivesMaxResults")
+var iiioC = n("ListServiceOperationMaxResults")
+var iG3wV = n("ListServicesMaxResults")
+var iLeH6 = n("ListServiceStatesMaxResults")
+var isUYP = n("Location")
+var iXzK7 = n("LocationIdentifier")
+var iKuVN = n("LogGroupReferences")
+var i2AH4 = n("Metric")
+var iS1pJ = n("MetricDataQueries")
+var i8chm = n("MetricDataQuery")
+var ibXU7 = n("MetricExpression")
+var iwuBT = n("MetricGraph")
+var iD7wp = n("MetricId")
+var iWLQW = n("MetricLabel")
+var itfSC = n("MetricName")
+var i3Wuw = n("MetricReference")
+var iaXXf = n("MetricReferences")
+var iuG9n = n("MetricSource")
+var iNzvx = n("MetricSourceType")
+var iYzvQ = n("MetricSourceTypes")
+var iwhf3 = n("MetricStat")
+var ithuB = n("MetricType")
+var iUfOn = n("MonitoredRequestCountMetricDataQueries")
+var ijLFR = n("Namespace")
+var iEW8R = n("NextToken")
+var ibhnx = n("Node")
+var ikMb5 = n("Nodes")
+var irj76 = n("OperationName")
+var iDUjC = n("Period")
+var i1J9Z = n("ProgrammingLanguage")
+var iwelC = n("RecurrenceRule")
+var igoNO = n("RequestBasedServiceLevelIndicator")
+var iLdHh = n("RequestBasedServiceLevelIndicatorConfig")
+var igde4 = n("RequestBasedServiceLevelIndicatorMetric")
+var iEFIb = n("RequestBasedServiceLevelIndicatorMetricConfig")
+var ieUog = n("ResourceId")
+var ivunP = n("ResourceNotFoundException")
+var igfo9 = n("ResourceType")
+var iWFjJ = n("ReturnData")
+var ifXPL = n("RollingInterval")
+var iKfSZ = n("RollingIntervalDuration")
+var i0Vjq = n("SelectionConfig")
+var iTLwe = n("SelectionPattern")
+var itvVP = n("SelectionType")
+var iiqQT = n("Service")
+var iaQgt = n("ServiceDependencies")
+var i4ddZ = n("ServiceDependency")
+var is8fH = n("ServiceDependent")
+var ilsv6 = n("ServiceDependents")
+var ifipE = n("ServiceEntity")
+var i5qlG = n("ServiceErrorMessage")
+var iXWPK = n("ServiceGroup")
+var inwJc = n("ServiceGroups")
+var iuDa7 = n("ServiceLevelIndicator")
+var iC55W = n("ServiceLevelIndicatorComparisonOperator")
+var i5oT5 = n("ServiceLevelIndicatorConfig")
+var i5y7I = n("ServiceLevelIndicatorMetric")
+var ip6OR = n("ServiceLevelIndicatorMetricConfig")
+var iiA5P = n("ServiceLevelIndicatorMetricThreshold")
+var iCgdf = n("ServiceLevelIndicatorMetricType")
+var isKhk = n("ServiceLevelIndicatorStatistic")
+var i0gqp = n("ServiceLevelObjective")
+var iwWYg = n("ServiceLevelObjectiveArn")
+var ixU2a = n("ServiceLevelObjectiveBudgetReport")
+var ilKgV = n("ServiceLevelObjectiveBudgetReportError")
+var inHfG = n("ServiceLevelObjectiveBudgetReportErrorCode")
+var iKcXn = n("ServiceLevelObjectiveBudgetReportErrorMessage")
+var iXvzq = n("ServiceLevelObjectiveBudgetReportErrors")
+var iokIc = n("ServiceLevelObjectiveBudgetReports")
+var imu16 = n("ServiceLevelObjectiveBudgetStatus")
+var iy38x = n("ServiceLevelObjectiveDescription")
+var ivndT = n("ServiceLevelObjectiveEntity")
+var itFuK = n("ServiceLevelObjectiveId")
+var i42FB = n("ServiceLevelObjectiveIds")
+var iOJYh = n("ServiceLevelObjectiveName")
+var iyvA2 = n("ServiceLevelObjectiveSummaries")
+var io9Oq = n("ServiceLevelObjectiveSummary")
+var i0TBb = n("ServiceOperation")
+var iIok6 = n("ServiceOperationEntity")
+var iRPD5 = n("ServiceOperations")
+var i0a0b = n("ServiceQuotaExceededException")
+var if4oK = n("ServiceState")
+var iJxSV = n("ServiceStates")
+var iRvZv = n("ServiceSummaries")
+var i2flm = n("ServiceSummary")
+var i9OxQ = n("Severity")
+var if1d2 = n("SLIPeriodSeconds")
+var ikBsB = n("StandardUnit")
+var i8IwI = n("Stat")
+var i8AwC = n("StringList")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var iG7MU = n("TotalBudgetRequests")
+var i1Vzt = n("TotalBudgetSeconds")
+var ilF1w = n("UnprocessedStatusEvent")
+var iRAKS = n("UnprocessedStatusEventFailureReason")
+var iHlrg = n("UnprocessedStatusEventList")
+var iOfYK = n("ValidationException")
+var iyiO0 = n("ValidationExceptionMessage")
+var iovnE = n("WarningThreshold")
+var iVTcC = n("Window")
+var iyiAL = n("BatchDeleteInstrumentationConfigurationsRequest")
+var iOmR4 = n("BatchDeleteInstrumentationConfigurationsResponse")
+var il2Nt = n("BatchGetServiceLevelObjectiveBudgetReportInput")
+var iQu64 = n("BatchGetServiceLevelObjectiveBudgetReportOutput")
+var i1nno = n("BatchUpdateExclusionWindowsInput")
+var iiQL0 = n("BatchUpdateExclusionWindowsOutput")
+var icQEI = n("CreateInstrumentationConfigurationRequest")
+var iCKpT = n("CreateInstrumentationConfigurationResponse")
+var iKt71 = n("CreateServiceLevelObjectiveInput")
+var iYdZP = n("CreateServiceLevelObjectiveOutput")
+var iREgk = n("DeleteGroupingConfigurationOutput")
+var iPV4O = n("DeleteInstrumentationConfigurationRequest")
+var iddve = n("DeleteInstrumentationConfigurationResponse")
+var iupV9 = n("DeleteServiceLevelObjectiveInput")
+var ibSCM = n("DeleteServiceLevelObjectiveOutput")
+var i44n7 = n("GetInstrumentationConfigurationRequest")
+var iFXC9 = n("GetInstrumentationConfigurationResponse")
+var iU9vo = n("GetInstrumentationConfigurationStatusRequest")
+var iHVpt = n("GetInstrumentationConfigurationStatusResponse")
+var iVJmL = n("GetServiceInput")
+var iONvQ = n("GetServiceLevelObjectiveInput")
+var i3smZ = n("GetServiceLevelObjectiveOutput")
+var i9pyt = n("GetServiceOutput")
+var iBhdm = n("ListAuditFindingsInput")
+var ixzpa = n("ListAuditFindingsOutput")
+var ijxIN = n("ListEntityEventsInput")
+var iQuPY = n("ListEntityEventsOutput")
+var iZS4b = n("ListGroupingAttributeDefinitionsInput")
+var i9z7g = n("ListGroupingAttributeDefinitionsOutput")
+var is47M = n("ListInstrumentationConfigurationsRequest")
+var iaLfy = n("InstrumentationConfigurationsPage")
+var iTOUr = n("ListServiceDependenciesInput")
+var iNWqp = n("ListServiceDependenciesOutput")
+var ipkX8 = n("ListServiceDependentsInput")
+var i3xYW = n("ListServiceDependentsOutput")
+var ioWZV = n("ListServiceLevelObjectiveExclusionWindowsInput")
+var it9vC = n("ListServiceLevelObjectiveExclusionWindowsOutput")
+var iDZxV = n("ListServiceLevelObjectivesInput")
+var iKxkv = n("ListServiceLevelObjectivesOutput")
+var iNzC4 = n("ListServiceOperationsInput")
+var i1zK2 = n("ListServiceOperationsOutput")
+var iHhrT = n("ListServicesInput")
+var i0nKC = n("ListServicesOutput")
+var i20XG = n("ListServiceStatesInput")
+var izYhO = n("ListServiceStatesOutput")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iua4i = n("PutGroupingConfigurationInput")
+var ivOtF = n("PutGroupingConfigurationOutput")
+var i24hR = n("ReportInstrumentationConfigurationStatusRequest")
+var ij2bd = n("ReportInstrumentationConfigurationStatusResponse")
+var ixHFw = n("StartDiscoveryInput")
+var ikINV = n("StartDiscoveryOutput")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var i8NeT = n("UpdateServiceLevelObjectiveInput")
+var igNmn = n("UpdateServiceLevelObjectiveOutput")
+var pString = p("String")
+var pUnit = p("Unit")
+var pTimestamp = p("Timestamp")
+var pInteger = p("Integer")
+var pBoolean = p("Boolean")
+var pDouble = p("Double")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/batch-delete-instrumentation-configurations",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/budget-report",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/exclusion-windows",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/create-instrumentation-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/slo",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/grouping-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/delete-instrumentation-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/slo/{Id}",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/get-instrumentation-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/get-instrumentation-configuration-status",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/service",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/slo/{Id}",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/auditFindings",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/events",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/grouping-attribute-definitions",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/list-instrumentation-configurations",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/service-dependencies",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/service-dependents",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/slo/{Id}/exclusion-windows",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/slos",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/service-operations",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/services",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/service/states",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/grouping-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/report-instrumentation-configuration-status",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/start-discovery",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tag-resource",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/untag-resource",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/slo/{Id}",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AccessDenied",
+	StatusCode: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ValidationError",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "StartTime"}}, DirectMask: 0x10}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "EndTime"}}, DirectMask: 0x10}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "AwsAccountId"}}, DirectMask: 0x10}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "IncludeLinkedAccounts"}}, DirectMask: 0x10}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "OperationName"}}, DirectMask: 0x10}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "SloOwnerAwsAccountId"}}, DirectMask: 0x10}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ResourceArn"}}, DirectMask: 0x10}
+
+var mrhKV = l(&sxSnA)
+var mU7BU = l(&svUfx, &somul)
+var mZ3mx = l(&sLr5S)
+var mGWmS = l(&sZB8A)
+var mhv3r = l(&sAo2R, &s3s5C)
+var mewB0 = l(&sMo65)
+var mOwgy = l(&s33l8, &sIOXc)
+var m5bPN = l(&sQ6s8, &sTGzv, &snFYO, &sLZGt, &s7s70, &sOA5F)
+var m5VSq = l(&s1UaP)
+var mDFw4 = l(&sq4BH, &sS8YV, &scmTh, &sKtPD)
+var mdc6L = l(&svnV6)
+var msNDX = l(&soPuV)
+var mWE9P = l(&s02Jg, &sEdN7)
+var mzrhH = l(&s0hkW, &sPBfQ, &sLH3f, &sHddN)
+var mCoAQ = l(&sA6of)
+var m8MeG = l(&sxo97, &seYec)
+var mTDlU = l(&scqS9, &sC7c0)
+var mt8nA = l(&sQZx7, &s1BAA, &sjy78)
+var meeAR = l(&s3e7y, &sMgvx, &ss8xJ)
+var mef2T = l(&s6w54)
+var mu4Mr = l(&s7XEg)
+var mzpFn = l(&sEa8B, &sTGST, &sr2wi)
+var mTwcs = l(&snC4N, &sE7Ok, &sKbMi)
+var mFE2P = l(&s3ISj)
+var mS7MY = l(&s0JUM, &sZvrQ, &sybNE)
+var m0sDJ = l(&sYUJF)
+var mVK5h = l(&sXWZz)
+var m2mhd = l(&syrvj)
+var mOjgF = l(&snHPB, &svFxX, &slWqy)
+var mSwUi = l(&sxRf0)
+var ml0Ri = l(&snOd4)
+var m7iNL = l(&sd9w5, &s9yam, &sjSH2, &sGvXe, &s7p6R, &s7DXi, &s5X03, &sbNsC)
+var m1mLr = l(&sFAnq, &sxDFl, &sjLR9, &sgsYA, &sdeuY, &sKvCF, &suWvd, &svy0f)
+var m2zEG = l(&sEgPP)
+var mFbb3 = l(&sjlzo, &sj2ZL)
+var m3Fd0 = l(&sI1ia, &s6WIG, &sT5Uw, &su4zN, &sICZA)
+var mmFs7 = l(&skvYm, &s6WXl, &sHvUJ, &saitu, &sUjta, &sel2Y)
+var mhQWg = l(&sYusR)
+var mIiCU = l(&srVmF)
+var mUOTE = l(&sXKBC, &supzE)
+var mrXRE = l(&sNc7w)
+var maPAp = l(&slk4a, &sFVlO)
+var mTBXX = l(&sPzjq, &sOi91)
+var mEZuR = l(&sO5SQ, &stuD7)
+var mJNao = l(&sjzLj, &sYeJP)
+var mj0HF = l(&sI7QH, &sFhsC)
+var mDAGq = l(&s8SUs, &sUMkd)
+var m9lHz = l(&sDVtb)
+var mrgsT = l(&suWag, &sCt22, &sRhYA, &sFFMl)
+var m1ZuZ = l(&s9Dxb, &sq7fV)
+var mPcOb = l(&sZAwn)
+var mIghZ = l(&sH7QP)
+var mSsXg = l(&sED7d)
+var mMen0 = l(&s4wP3, &sVcra, &swC5d, &s0vIX)
+var mDRj8 = l(&sTFeU)
+var mMslO = l(&sQ9Sq, &sTHVn)
+var mTyBx = l(&s4mE7, &sTCdF, &soxs5, &sYZTc)
+var mZdad = l(&sYmIn)
+var mXiQ5 = l(&srFDA, &semBF, &sYkuN)
+var mIYs7 = l(&s6h99, &s5TMX, &szIDa)
+var mhdES = l(&sVCSM)
+var mx9pi = l(&sm4P9, &sRTF9)
+var mXDUm = l(&s30Ji)
+var mavdY = lh(&havdY, &sPFj7, &sGsPW, &sTcNi, &sOHIQ, &saFNG, &sRjQA, &sB88t, &sxrbN, &sL2HG, &sPEAS, &sYlEa, &sU2Cb)
+var m13Xg = l(&snaDd, &sPYEY, &sWh0D, &svv0H)
+var m2P2x = l(&sszCi)
+var mG5Pc = l(&s8ZbK, &sGoQj, &sB0HF, &sCo3D, &sWoIw, &s6eTj)
+var mUCNp = l(&snqqo)
+var mUoch = lh(&hUoch, &sfkXf, &sG80s, &snXK4, &s3IMO, &sUi6O, &sbCB8, &ssGLf, &sUIqr, &sRCsd, &synBa)
+var m9Czs = l(&soKos, &sbJr0, &s7qeX, &stNDU, &sJ9Sl, &s1JWA)
+var m1T7Y = l(&sVI7P, &s4fr5)
+var mvpJ2 = l(&sZbCu)
+var mpoSj = l(&selky, &sEgCr)
+var mCFpS = l(&sAxwn, &s0l6x)
+var mOnkz = l(&sNcZf)
+var msUYP = l(&sdp4g)
+var mXzK7 = l(&s6EDQ, &sntkd)
+var mKuVN = l(&swXTh)
+var m2AH4 = l(&s9agV, &sOvrH, &sMUKj)
+var mS1pJ = l(&szXdA)
+var m8chm = l(&s1BWA, &sROko, &sqidf, &sdTUp, &sGymP, &spP1p, &sv2eL)
+var mwuBT = l(&s9BZi, &sydzx, &s5nxo)
+var m3Wuw = l(&sIdin, &sFOBY, &sQ66c, &s4DnJ, &so79c)
+var maXXf = l(&s6926)
+var muG9n = l(&sFMyj, &sbFGn)
+var mNzvx = l(&sVXWZ, &syAAG, &sQUNL, &sstbp, &s0JpS, &sk68Y)
+var mYzvQ = l(&s1n28)
+var mwhf3 = l(&sF6FJ, &s5Mzt, &sqjqk, &smK7L)
+var mUfOn = l(&sS7d9, &s4onK)
+var mbhnx = l(&skWj9, &sSwhb, &sTDPA, &su00f, &siE5d, &sfCyV, &sPrJH)
+var mkMb5 = l(&somiJ)
+var m1J9Z = l(&sXYkM, &sQopg, &skaSk)
+var mwelC = l(&sgin6)
+var mgoNO = l(&sOf9Z, &sB0z4, &swdwA)
+var mLdHh = l(&skBfO, &sBa3U, &sq6YP)
+var mgde4 = l(&sg3eQ, &siKZS, &s1UcB, &sieyN, &sWZXt, &snQzy, &sVevR, &sZPwP)
+var mEFIb = lh(&hEFIb, &srkuc, &sl6eP, &sbxOO, &s7wH5, &sq1DI, &sPuBi, &sCC9w, &sOPNz, &sgWX6)
+var mvunP = l(&szgDS, &sPVt0, &sYgrR)
+var mfXPL = l(&sSFb1, &sdLAn)
+var m0Vjq = l(&sS8Bd, &sJjeY)
+var mtvVP = l(&sA9cx, &shNUX, &s2RZu)
+var miqQT = l(&sJhHZ, &siR8U, &sqrcZ, &sikSc, &sBDBk)
+var maQgt = l(&sLD62)
+var m4ddZ = l(&sWibA, &sOd5q, &siBa5, &sJJYb)
+var ms8fH = l(&sMUdk, &sez0i, &sb5MJ, &sFAks)
+var mlsv6 = l(&sGf5b)
+var mfipE = l(&sL752, &sQ6Jz, &s172F, &sQniZ)
+var mXWPK = l(&sJqEn, &sitHi, &sngHz, &szkDr)
+var mnwJc = l(&sOmHU)
+var muDa7 = l(&swEl1, &sx2z6, &sQNfY)
+var mC55W = l(&sLa2c, &spH1n, &srYz4, &sD1Oz)
+var m5oT5 = l(&sXkFW, &s9rDy, &sH1ml)
+var m5y7I = l(&srzID, &szVuz, &sGpBH, &soSKD, &sSVDC, &scLUC, &sLNqR)
+var mp6OR = lh(&hp6OR, &su9hP, &sr3mn, &sjojW, &s9uMN, &ssnuC, &soNgT, &skLXs, &s42vE, &sIBRK, &sokSR)
+var mCgdf = l(&sxm9Q, &sursY)
+var m0gqp = lh(&h0gqp, &srfGD, &sAuwx, &sYocu, &sfLD8, &sif3C, &s4XNT, &sJEj2, &sv8bP, &sZJPx, &s9afL, &sKwb9, &syqaa)
+var mxU2a = lh(&hxU2a, &scpE9, &sUoiu, &sBUC8, &sNvk4, &sSd6V, &strdH, &sldQ8, &smbwx, &soGmK, &sUCzK, &skL1o, &sDwxL)
+var mlKgV = l(&sYKzS, &sLPaT, &st7q5, &sh5Iq)
+var mXvzq = l(&sf2p5)
+var mokIc = l(&sVerg)
+var mmu16 = l(&sT0Si, &sijVW, &sRGdm, &s9IU5)
+var mvndT = l(&sK65O, &sWwon)
+var m42FB = l(&sBZm8)
+var myvA2 = l(&s6nVi)
+var mo9Oq = lh(&ho9Oq, &szXcU, &sVpmy, &sjRoo, &s8IIh, &sZG2j, &szUu8, &swXzJ, &sIFzE, &shKGi, &sQUsr)
+var m0TBb = l(&skJzu, &sehLP)
+var mIok6 = l(&svOOX, &sYSyq, &sV3Ug)
+var mRPD5 = l(&sae4G)
+var m0a0b = l(&sCqnO)
+var mf4oK = l(&s6QMa, &sKPzp, &sTg1K)
+var mJxSV = l(&suTfz)
+var mRvZv = l(&scoBi)
+var m2flm = l(&sICWu, &sm6KK, &sxQd8, &syjsf)
+var m9OxQ = l(&s9wpI, &srLK3, &sFUsB, &sw7BW, &svXss)
+var mkBsB = lh(&hkBsB, &s9V1d, &skp70, &sLPU2, &sgMZ1, &ssEeP, &sgHtt, &sEKzf, &sdMNY, &sxVoz, &sdkXP, &sd7zY, &sSS1h, &sf4fi, &sUBWx, &s3hw6, &sPLT4, &sxQ2U, &sgbfT, &s4leo, &snKN3, &s9rox, &sQsjb, &sRpy7, &sfiUP, &sb98I, &sL8oh, &s2yYg)
+var m8AwC = l(&sC1Gl)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mOkKV = l(&smGb8)
+var mlF1w = l(&sKy7N, &sLF3E, &sbYB4, &sbCs9, &scFW3, &scIgJ)
+var mRAKS = l(&ss0O9, &sSdR8, &sOkNl)
+var mHlrg = l(&s6Doa)
+var mOfYK = l(&sCVAt)
+var mVTcC = l(&so5KD, &sAWkl)
+var myiAL = l(&sAd3X)
+var mOmR4 = l(&sACGe, &sZjpv, &sgQUY)
+var ml2Nt = l(&spsxM, &szoni)
+var mQu64 = l(&sL8uc, &svDrR, &sVxoU)
+var m1nno = l(&sr5rt, &sJ6tQ, &snJRV)
+var miQL0 = l(&sM2md, &spxrE)
+var mcQEI = lh(&hcQEI, &sYThs, &sTUdl, &sYMaX, &sZJMB, &s0xk7, &sQ8LH, &shYOO, &sRNiP, &swgqj, &slUqn)
+var mCKpT = lh(&hCKpT, &slPZP, &sH2na, &sXH04, &smBCv, &sZaa2, &saIGE, &s1LXG, &sH2ke, &shea1, &skFDP, &sISqR, &skCV6)
+var mKt71 = lh(&hKt71, &sHmVj, &sTjrl, &smtnl, &s09eu, &szrIT, &srdvF, &sI2m5, &sGMpy, &sdqzS)
+var mYdZP = l(&sKjyS)
+var mPV4O = l(&soIcb, &sftBI, &sNqov, &svkN0, &srlEB)
+var mddve = l(&sSvFi)
+var mupV9 = l(&suCGI)
+var m44n7 = l(&sSDc0, &sf5Z0, &s3PMe, &slV9p, &sj0o2)
+var mFXC9 = l(&sZgYo)
+var mU9vo = lh(&hU9vo, &sfEP9, &spRzi, &sMSBf, &srkmT, &sL360, &sQ2po, &sLUvL, &sACPf, &sH6DV, &sJI3l)
+var mHVpt = l(&s8ETE, &smjSJ, &syBCl, &sGckB, &srrlL, &sO8ob, &sbB1t)
+var mVJmL = l(&sdJwR, &st5Ck, &stwOt)
+var mONvQ = l(&s5fp7)
+var m3smZ = l(&sUBAI)
+var m9pyt = l(&ssQCG, &sFpaA, &sltaq, &sealW)
+var mBhdm = l(&sg2C0, &sjQQs, &sILTo, &sF4kx, &sFnD6, &ssRVV, &sSmPE)
+var mxzpa = l(&sQcE9, &s3BiQ, &sfNpH, &s7aOU)
+var mjxIN = l(&sUTEL, &sCbpq, &sG4Zk, &sxySR, &snaki)
+var mQuPY = l(&sG7tB, &sW5eh, &svhCf, &spDjA)
+var mZS4b = l(&sUkNc, &sh3Ik, &smtlo)
+var m9z7g = l(&sCyiQ, &sk9n0, &s5iW9)
+var ms47M = l(&sfQdf, &ssB0s, &sXXrt, &sLuD3, &sqll2, &sEwVL)
+var maLfy = l(&senFJ, &sFMK1, &s42WO, &scz3W, &saSB7, &sty1C, &sFzxQ)
+var mTOUr = l(&svziE, &sqTSl, &sJP4T, &sZRei, &sZTB5)
+var mNWqp = l(&sDRUt, &skwin, &sQvzS, &snBIE)
+var mpkX8 = l(&seRXG, &swBjc, &sT9ZX, &suBgQ, &sCq4D)
+var m3xYW = l(&sBE4j, &sqcxA, &sEPTI, &sC980)
+var moWZV = l(&sUnja, &saM1Z, &sgE5n)
+var mt9vC = l(&sFBYJ, &slM5r)
+var mDZxV = lh(&hDZxV, &sHzLU, &smL65, &suBmw, &s9Axx, &sqXLo, &svP5P, &shO56, &sueMb, &s2lkv)
+var mKxkv = l(&slind, &saqcO)
+var mNzC4 = l(&scNQI, &sHAz5, &sEEqK, &sADAb, &sdmys)
+var m1zK2 = l(&sZptj, &sSvkt, &skdHx, &s64iL)
+var mHhrT = l(&sWZKE, &sbFm6, &s5hLA, &sFjl0, &sqCmS, &sHvLi)
+var m0nKC = l(&sG4lX, &sk7zK, &sVWSz, &sxXzy)
+var m20XG = l(&saEX3, &sqxSc, &sXKeE, &shQ6S, &sWtOR, &s83CT, &sGYV1)
+var mzYhO = l(&swJSq, &sTlyH, &s4iz0, &slDpD)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var mua4i = l(&slatB)
+var mvOtF = l(&s5rQZ)
+var m24hR = l(&soV2W, &siqcJ, &sUXKx)
+var mj2bd = l(&sDWA4, &sqK4K, &sIeVe)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var m8NeT = l(&s8Y7f, &sBUsa, &sq5IG, &sDTrA, &s4N1F, &s25Ei, &sRnbd)
+var mgNmn = l(&shUDu)
+
+var havdY = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 0, 2, 6, 12, 0, 7, 0, 4, 0, 0, 8, 3, 0, 0, 0, 0, 0, 0, 10, 1, 0,
+	0, 11, 5, 0, 0, 9, 0, 0,
+}}
+var hUoch = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 0, 0, 4, 10, 0, 5, 0, 2, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 8, 1, 0,
+	0, 9, 3, 0, 0, 7, 0, 0,
+}}
+var hEFIb = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 4, 1, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 6, 2, 0,
+	0, 0, 0, 0, 0, 5, 8, 7,
+}}
+var hp6OR = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 1, 6, 3, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 9, 2, 0,
+	0, 0, 0, 0, 0, 8, 4, 7,
+}}
+var h0gqp = smithy.MemberHash{Seed: 22, Slots: []uint16{
+	5, 11, 0, 2, 0, 6, 0, 7, 3, 0, 4, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 9, 0, 1,
+	0, 12, 0, 0, 0, 8, 0, 0,
+}}
+var hxU2a = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	0, 2, 3, 0, 0, 8, 0, 0, 0, 9, 0, 0, 5, 4, 0, 0, 1, 0, 6, 12, 0, 0, 10, 0,
+	7, 0, 0, 11, 0, 0, 0, 0,
+}}
+var ho9Oq = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 10, 0, 5, 3, 0, 0, 0, 2, 6, 0, 0, 0, 8, 0, 0, 1, 9,
+	4, 0, 0, 0, 0, 0, 7, 0,
+}}
+var hkBsB = smithy.MemberHash{Seed: 282, Slots: []uint16{
+	16, 7, 25, 18, 19, 0, 23, 11, 0, 5, 21, 12, 1, 6, 0, 0, 0, 0, 0, 27, 4, 10, 0, 0,
+	22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 8, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 15, 0, 17, 9, 0, 3, 2, 0, 13, 0, 0, 26, 0, 0, 24,
+}}
+var hcQEI = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	0, 0, 0, 7, 4, 6, 0, 0, 0, 0, 0, 5, 0, 0, 2, 0, 0, 1, 0, 0, 0, 0, 0, 0,
+	9, 0, 3, 8, 0, 10, 0, 0,
+}}
+var hCKpT = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 0, 2, 6, 12, 0, 7, 0, 4, 0, 0, 8, 3, 0, 0, 0, 0, 0, 0, 10, 1, 0,
+	0, 11, 5, 0, 0, 9, 0, 0,
+}}
+var hKt71 = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 6, 9, 1, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 2, 5, 0, 0,
+	0, 0, 0, 0, 0, 3, 0, 4,
+}}
+var hU9vo = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 4, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 7, 3, 0, 0, 9, 0, 0, 0, 2, 0, 1,
+	0, 0, 0, 0, 10, 5, 0, 8,
+}}
+var hDZxV = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 3, 2, 0,
+	0, 0, 0, 8, 0, 4, 6, 9,
+}}
+
+var srgqk = s(&irgqk, nil, &t1, kO, &ergqk)
+var scLUz = s(&icLUz, nil, &t2, kO, &ecLUz)
+var sfreo = s(&ifreo, nil, &t3, kO, &efreo)
+var sh7Zc = s(&ih7Zc, nil, &t4, kO, &eh7Zc)
+var sI1yT = s(&iI1yT, nil, &t5, kO, &eI1yT)
+var sfCF5 = s(&ifCF5, nil, &t6, kO, &efCF5)
+var sG2Ae = s(&iG2Ae, nil, &t7, kO, &eG2Ae)
+var sKmon = s(&iKmon, nil, &t8, kO, &eKmon)
+var sbfbD = s(&ibfbD, nil, &t9, kO, &ebfbD)
+var s2jDC = s(&i2jDC, nil, &t10, kO, &e2jDC)
+var sD06E = s(&iD06E, nil, &t11, kO, &eD06E)
+var syEFu = s(&iyEFu, nil, &t12, kO, &eyEFu)
+var sTc9t = s(&iTc9t, nil, &t13, kO, &eTc9t)
+var sf9BR = s(&if9BR, nil, &t14, kO, &ef9BR)
+var sU9kv = s(&iU9kv, nil, &t15, kO, &eU9kv)
+var sVSg7 = s(&iVSg7, nil, &t16, kO, &eVSg7)
+var sANKp = s(&iANKp, nil, &t17, kO, &eANKp)
+var ssZ20 = s(&isZ20, nil, &t18, kO, &esZ20)
+var sWkcs = s(&iWkcs, nil, &t19, kO, &eWkcs)
+var sfyW7 = s(&ifyW7, nil, &t20, kO, &efyW7)
+var sd3qd = s(&id3qd, nil, &t21, kO, &ed3qd)
+var sJ36r = s(&iJ36r, nil, &t22, kO, &eJ36r)
+var s8SWu = s(&i8SWu, nil, &t23, kO, &e8SWu)
+var sM9Sf = s(&iM9Sf, nil, &t24, kO, &eM9Sf)
+var sMdEi = s(&iMdEi, nil, &t25, kO, &eMdEi)
+var s3lPs = s(&i3lPs, nil, &t26, kO, &e3lPs)
+var sbOxq = s(&ibOxq, nil, &t27, kO, &ebOxq)
+var sTF9d = s(&iTF9d, nil, &t28, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t29, kO, &edZFM)
+var sVPGj = s(&iVPGj, nil, &t30, kO, &eVPGj)
+var s9zN5 = s(&i9zN5, nil, nil, kV, &e9zN5)
+var srhKV = s(&irhKV, &mrhKV, &t31, kT, &erhKV)
+var sxSnA = f("Message", &i5qlG, nil, nil, ks, &exSnA)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var ssbI7 = s(&isbI7, nil, nil, kx, &esbI7)
+var stoie = s(&itoie, nil, nil, kx, &etoie)
+var sU7BU = s(&iU7BU, &mU7BU, nil, kT, &eU7BU)
+var svUfx = f("AttributeFilterName", &iNOoH, nil, nil, ks, &evUfx)
+var somul = f("AttributeFilterValues", &iGWmS, &mGWmS, nil, kL, &eomul)
+var sNOoH = s(&iNOoH, nil, nil, ks, &eNOoH)
+var sZ3mx = s(&iZ3mx, &mZ3mx, nil, kL, &eZ3mx)
+var sLr5S = f("member", &iU7BU, &mU7BU, nil, kT, &eLr5S)
+var sYaOo = s(&iYaOo, nil, nil, ks, &eYaOo)
+var sGWmS = s(&iGWmS, &mGWmS, nil, kL, &eGWmS)
+var sZB8A = f("member", &iYaOo, nil, nil, ks, &eZB8A)
+var shv3r = s(&ihv3r, &mhv3r, nil, kM, &ehv3r)
+var sAo2R = f("key", &pString, nil, nil, ks, &eAo2R)
+var s3s5C = f("value", &pString, nil, nil, ks, &e3s5C)
+var sewB0 = s(&iewB0, &mewB0, nil, kL, &eewB0)
+var sMo65 = f("member", &ihv3r, &mhv3r, nil, kM, &eMo65)
+var sOwgy = s(&iOwgy, &mOwgy, nil, kM, &eOwgy)
+var s33l8 = f("key", &it0Yb, nil, nil, ks, &e33l8)
+var sIOXc = f("value", &iRqhy, nil, nil, ks, &eIOXc)
+var s5bPN = s(&i5bPN, &m5bPN, nil, kT, &e5bPN)
+var sQ6s8 = f("KeyAttributes", &iOwgy, &mOwgy, nil, kM, &eQ6s8)
+var sTGzv = f("AuditorResults", &idc6L, &mdc6L, nil, kL, &eTGzv)
+var snFYO = f("Operation", &pString, nil, nil, ks, &enFYO)
+var sLZGt = f("MetricGraph", &iwuBT, &mwuBT, nil, kT, &eLZGt)
+var s7s70 = f("DependencyGraph", &iJNao, &mJNao, nil, kT, &e7s70)
+var sOA5F = f("Type", &pString, nil, nil, ks, &eOA5F)
+var s5VSq = s(&i5VSq, &m5VSq, nil, kL, &e5VSq)
+var s1UaP = f("member", &i5bPN, &m5bPN, nil, kT, &e1UaP)
+var sDFw4 = s(&iDFw4, &mDFw4, nil, kT, &eDFw4)
+var sq4BH = f("Auditor", &pString, nil, nil, ks, &eq4BH)
+var sS8YV = f("Description", &pString, nil, nil, ks, &eS8YV)
+var scmTh = f("Data", &iTBXX, &mTBXX, nil, kM, &ecmTh)
+var sKtPD = f("Severity", &i9OxQ, &m9OxQ, nil, ke, &eKtPD)
+var sdc6L = s(&idc6L, &mdc6L, nil, kL, &edc6L)
+var svnV6 = f("member", &iDFw4, &mDFw4, nil, kT, &evnV6)
+var ssNDX = s(&isNDX, &msNDX, nil, kL, &esNDX)
+var soPuV = f("member", &pString, nil, nil, ks, &eoPuV)
+var sWE9P = s(&iWE9P, &mWE9P, nil, kT, &eWE9P)
+var s02Jg = f("Type", &pString, nil, nil, ks, &e02Jg)
+var sEdN7 = f("Data", &izrhH, &mzrhH, nil, kU, &eEdN7)
+var szrhH = s(&izrhH, &mzrhH, nil, kU, &ezrhH)
+var s0hkW = f("Service", &ifipE, &mfipE, nil, kT, &e0hkW)
+var sPBfQ = f("Slo", &ivndT, &mvndT, nil, kT, &ePBfQ)
+var sLH3f = f("ServiceOperation", &iIok6, &mIok6, nil, kT, &eLH3f)
+var sHddN = f("Canary", &iSwUi, &mSwUi, nil, kT, &eHddN)
+var sCoAQ = s(&iCoAQ, &mCoAQ, nil, kL, &eCoAQ)
+var sA6of = f("member", &iWE9P, &mWE9P, nil, kT, &eA6of)
+var s4vtH = s(&i4vtH, nil, nil, ks, &e4vtH)
+var s8MeG = s(&i8MeG, &m8MeG, nil, kT, &e8MeG)
+var sxo97 = f("ResourceArns", &iu4Mr, &mu4Mr, nil, kL, &exo97)
+var seYec = f("InstrumentationType", &ipoSj, &mpoSj, nil, ke, &eeYec)
+var sTDlU = s(&iTDlU, &mTDlU, nil, kU, &eTDlU)
+var scqS9 = f("Scope", &izpFn, &mzpFn, nil, kT, &ecqS9)
+var sC7c0 = f("ResourceArns", &i8MeG, &m8MeG, nil, kT, &eC7c0)
+var st8nA = s(&it8nA, &mt8nA, nil, kT, &et8nA)
+var sQZx7 = f("ResourceArn", &pString, nil, nil, ks, &eQZx7)
+var s1BAA = f("Code", &ieeAR, &meeAR, nil, ke, &e1BAA)
+var sjy78 = f("Message", &pString, nil, nil, ks, &ejy78)
+var seeAR = s(&ieeAR, &meeAR, nil, ke, &eeeAR)
+var s3e7y = f("RESOURCE_NOT_FOUND", &pUnit, nil, nil, kT, &e3e7y)
+var sMgvx = f("ACCESS_DENIED", &pUnit, nil, nil, kT, &eMgvx)
+var ss8xJ = f("INTERNAL_SERVICE_ERROR", &pUnit, nil, nil, kT, &es8xJ)
+var sef2T = s(&ief2T, &mef2T, nil, kL, &eef2T)
+var s6w54 = f("member", &it8nA, &mt8nA, nil, kT, &e6w54)
+var su4Mr = s(&iu4Mr, &mu4Mr, nil, kL, &eu4Mr)
+var s7XEg = f("member", &pString, nil, nil, ks, &e7XEg)
+var szpFn = s(&izpFn, &mzpFn, nil, kT, &ezpFn)
+var sEa8B = f("Service", &pString, nil, nil, ks, &eEa8B)
+var sTGST = f("Environment", &pString, nil, nil, ks, &eTGST)
+var sr2wi = f("InstrumentationType", &ipoSj, &mpoSj, nil, ke, &er2wi)
+var sTwcs = s(&iTwcs, &mTwcs, nil, kT, &eTwcs)
+var snC4N = f("ResourceArn", &pString, nil, nil, ks, &enC4N)
+var sE7Ok = f("SignalType", &pString, nil, nil, ks, &eE7Ok)
+var sKbMi = f("LocationHash", &pString, nil, nil, ks, &eKbMi)
+var sFE2P = s(&iFE2P, &mFE2P, nil, kL, &eFE2P)
+var s3ISj = f("member", &iTwcs, &mTwcs, nil, kT, &e3ISj)
+var sS7MY = s(&iS7MY, &mS7MY, nil, kT, &eS7MY)
+var s0JUM = f("SloId", &itFuK, nil, nil, ks, &e0JUM)
+var sZvrQ = f("ErrorCode", &inQda, nil, nil, ks, &eZvrQ)
+var sybNE = f("ErrorMessage", &iO4GZ, nil, nil, ks, &eybNE)
+var s0sDJ = s(&i0sDJ, &m0sDJ, nil, kL, &e0sDJ)
+var sYUJF = f("member", &iS7MY, &mS7MY, nil, kT, &eYUJF)
+var somB4 = s(&iomB4, nil, nil, ki, &eomB4)
+var sZviT = s(&iZviT, nil, nil, ki, &eZviT)
+var sVK5h = s(&iVK5h, &mVK5h, nil, kT, &eVK5h)
+var sXWZz = f("LookBackWindowMinutes", &iPdx8, nil, nil, ki, &eXWZz)
+var s2mhd = s(&i2mhd, &m2mhd, nil, kL, &e2mhd)
+var syrvj = f("member", &iVK5h, &mVK5h, nil, kT, &eyrvj)
+var sPdx8 = s(&iPdx8, nil, nil, ki, &ePdx8)
+var sOjgF = s(&iOjgF, &mOjgF, nil, kT, &eOjgF)
+var snHPB = f("StartTime", &pTimestamp, nil, nil, kt, &enHPB)
+var svFxX = f("DurationUnit", &irgsT, &mrgsT, nil, ke, &evFxX)
+var slWqy = f("Duration", &i5iKs, nil, nil, ki, &elWqy)
+var s5iKs = s(&i5iKs, nil, nil, ki, &e5iKs)
+var sSwUi = s(&iSwUi, &mSwUi, nil, kT, &eSwUi)
+var sxRf0 = f("CanaryName", &pString, nil, nil, ks, &exRf0)
+var sl0Ri = s(&il0Ri, &ml0Ri, nil, kU, &el0Ri)
+var snOd4 = f("CodeCapture", &i3Fd0, &m3Fd0, nil, kT, &enOd4)
+var s7iNL = s(&i7iNL, &m7iNL, nil, kT, &e7iNL)
+var sd9w5 = f("MaxHits", &pInteger, nil, nil, ki, &ed9w5)
+var s9yam = f("MaxStringLength", &pInteger, nil, nil, ki, &e9yam)
+var sjSH2 = f("MaxCollectionWidth", &pInteger, nil, nil, ki, &ejSH2)
+var sGvXe = f("MaxCollectionDepth", &pInteger, nil, nil, ki, &eGvXe)
+var s7p6R = f("MaxStackFrames", &pInteger, nil, nil, ki, &e7p6R)
+var s7DXi = f("MaxStackTraceSize", &pInteger, nil, nil, ki, &e7DXi)
+var s5X03 = f("MaxObjectDepth", &pInteger, nil, nil, ki, &e5X03)
+var sbNsC = f("MaxFieldsPerObject", &pInteger, nil, nil, ki, &ebNsC)
+var s1mLr = s(&i1mLr, &m1mLr, nil, kT, &e1mLr)
+var sFAnq = f("Timestamp", &pTimestamp, nil, nil, kt, &eFAnq)
+var sxDFl = f("AccountId", &i4vtH, nil, nil, ks, &exDFl)
+var sjLR9 = f("Region", &pString, nil, nil, ks, &ejLR9)
+var sgsYA = f("Entity", &iOwgy, &mOwgy, nil, kM, &egsYA)
+var sdeuY = f("ChangeEventType", &iFbb3, &mFbb3, nil, ke, &edeuY)
+var sKvCF = f("EventId", &pString, nil, nil, ks, &eKvCF)
+var suWvd = f("UserName", &pString, nil, nil, ks, &euWvd)
+var svy0f = f("EventName", &pString, nil, nil, ks, &evy0f)
+var s2zEG = s(&i2zEG, &m2zEG, nil, kL, &e2zEG)
+var sEgPP = f("member", &i1mLr, &m1mLr, nil, kT, &eEgPP)
+var sFbb3 = s(&iFbb3, &mFbb3, nil, ke, &eFbb3)
+var sjlzo = f("DEPLOYMENT", &pUnit, nil, nil, kT, &ejlzo)
+var sj2ZL = f("CONFIGURATION", &pUnit, nil, nil, kT, &ej2ZL)
+var s3Fd0 = s(&i3Fd0, &m3Fd0, nil, kT, &e3Fd0)
+var sI1ia = f("CaptureArguments", &i8AwC, &m8AwC, nil, kL, &eI1ia)
+var s6WIG = f("CaptureReturn", &pBoolean, nil, nil, kz, &e6WIG)
+var sT5Uw = f("CaptureStackTrace", &pBoolean, nil, nil, kz, &eT5Uw)
+var su4zN = f("CaptureLocals", &i8AwC, &m8AwC, nil, kL, &eu4zN)
+var sICZA = f("CaptureLimits", &i7iNL, &m7iNL, nil, kT, &eICZA)
+var smFs7 = s(&imFs7, &mmFs7, nil, kT, &emFs7)
+var skvYm = f("Language", &i1J9Z, &m1J9Z, nil, ke, &ekvYm)
+var s6WXl = f("CodeUnit", &pString, nil, nil, ks, &e6WXl)
+var sHvUJ = f("ClassName", &pString, nil, nil, ks, &eHvUJ)
+var saitu = f("MethodName", &pString, nil, nil, ks, &eaitu)
+var sUjta = f("FilePath", &pString, nil, nil, ks, &eUjta)
+var sel2Y = f("LineNumber", &pInteger, nil, nil, ki, &eel2Y)
+var shQWg = s(&ihQWg, &mhQWg, nil, kU, &ehQWg)
+var sYusR = f("OperationName", &irj76, nil, nil, ks, &eYusR)
+var sIiCU = s(&iIiCU, &mIiCU, nil, kL, &eIiCU)
+var srVmF = f("member", &ihQWg, &mhQWg, nil, kU, &erVmF)
+var sUOTE = s(&iUOTE, &mUOTE, nil, kT, &eUOTE)
+var sXKBC = f("SelectionConfig", &i0Vjq, &m0Vjq, nil, kT, &eXKBC)
+var supzE = f("Components", &iIiCU, &mIiCU, nil, kL, &eupzE)
+var srXRE = s(&irXRE, &mrXRE, &t32, kT, &erXRE)
+var sNc7w = f("Message", &pString, nil, nil, ks, &eNc7w)
+var saPAp = s(&iaPAp, &maPAp, nil, ke, &eaPAp)
+var slk4a = f("INDIRECT", &pUnit, nil, nil, kT, &elk4a)
+var sFVlO = f("DIRECT", &pUnit, nil, nil, kT, &eFVlO)
+var sTBXX = s(&iTBXX, &mTBXX, nil, kM, &eTBXX)
+var sPzjq = f("key", &pString, nil, nil, ks, &ePzjq)
+var sOi91 = f("value", &pString, nil, nil, ks, &eOi91)
+var sEZuR = s(&iEZuR, &mEZuR, nil, kT, &eEZuR)
+var sO5SQ = f("DependencyKeyAttributes", &iOwgy, &mOwgy, nil, kM, &eO5SQ)
+var stuD7 = f("DependencyOperationName", &irj76, nil, nil, ks, &etuD7)
+var sJNao = s(&iJNao, &mJNao, nil, kT, &eJNao)
+var sjzLj = f("Nodes", &ikMb5, &mkMb5, nil, kL, &ejzLj)
+var sYeJP = f("Edges", &iDRj8, &mDRj8, nil, kL, &eYeJP)
+var sj0HF = s(&ij0HF, &mj0HF, nil, ke, &ej0HF)
+var sI7QH = f("BRIEF", &pUnit, nil, nil, kT, &eI7QH)
+var sFhsC = f("DETAILED", &pUnit, nil, nil, kT, &eFhsC)
+var sDAGq = s(&iDAGq, &mDAGq, nil, kT, &eDAGq)
+var s8SUs = f("Name", &iy29z, nil, nil, ks, &e8SUs)
+var sUMkd = f("Value", &iFPtP, nil, nil, ks, &eUMkd)
+var sy29z = s(&iy29z, nil, nil, ks, &ey29z)
+var s9lHz = s(&i9lHz, &m9lHz, nil, kL, &e9lHz)
+var sDVtb = f("member", &iDAGq, &mDAGq, nil, kT, &eDVtb)
+var sFPtP = s(&iFPtP, nil, nil, ks, &eFPtP)
+var srgsT = s(&irgsT, &mrgsT, nil, ke, &ergsT)
+var suWag = f("MINUTE", &pUnit, nil, nil, kT, &euWag)
+var sCt22 = f("HOUR", &pUnit, nil, nil, kT, &eCt22)
+var sRhYA = f("DAY", &pUnit, nil, nil, kT, &eRhYA)
+var sFFMl = f("MONTH", &pUnit, nil, nil, kT, &eFFMl)
+var s1ZuZ = s(&i1ZuZ, &m1ZuZ, nil, kM, &e1ZuZ)
+var s9Dxb = f("key", &pString, nil, nil, ks, &e9Dxb)
+var sq7fV = f("value", &pString, nil, nil, ks, &eq7fV)
+var sPcOb = s(&iPcOb, &mPcOb, nil, kL, &ePcOb)
+var sZAwn = f("member", &i1ZuZ, &m1ZuZ, nil, kM, &eZAwn)
+var sIghZ = s(&iIghZ, &mIghZ, nil, ke, &eIghZ)
+var sH7QP = f("DELETED", &pUnit, nil, nil, kT, &eH7QP)
+var sSsXg = s(&iSsXg, &mSsXg, nil, ke, &eSsXg)
+var sED7d = f("SNAPSHOT", &pUnit, nil, nil, kT, &eED7d)
+var sMen0 = s(&iMen0, &mMen0, nil, kT, &eMen0)
+var s4wP3 = f("SourceNodeId", &pString, nil, nil, ks, &e4wP3)
+var sVcra = f("DestinationNodeId", &pString, nil, nil, ks, &eVcra)
+var swC5d = f("Duration", &pDouble, nil, nil, kx, &ewC5d)
+var s0vIX = f("ConnectionType", &iaPAp, &maPAp, nil, ke, &e0vIX)
+var sDRj8 = s(&iDRj8, &mDRj8, nil, kL, &eDRj8)
+var sTFeU = f("member", &iMen0, &mMen0, nil, kT, &eTFeU)
+var sMslO = s(&iMslO, &mMslO, nil, ke, &eMslO)
+var sQ9Sq = f("PERIOD_BASED", &pUnit, nil, nil, kT, &eQ9Sq)
+var sTHVn = f("REQUEST_BASED", &pUnit, nil, nil, kT, &eTHVn)
+var ssI1E = s(&isI1E, nil, nil, ki, &esI1E)
+var sz4rY = s(&iz4rY, nil, nil, ks, &ez4rY)
+var sTyBx = s(&iTyBx, &mTyBx, nil, kT, &eTyBx)
+var s4mE7 = f("Window", &iVTcC, &mVTcC, nil, kT, &e4mE7)
+var sTCdF = f("StartTime", &pTimestamp, nil, nil, kt, &eTCdF)
+var soxs5 = f("RecurrenceRule", &iwelC, &mwelC, nil, kT, &eoxs5)
+var sYZTc = f("Reason", &iz4rY, nil, nil, ks, &eYZTc)
+var snQda = s(&inQda, nil, nil, ks, &enQda)
+var sO4GZ = s(&iO4GZ, nil, nil, ks, &eO4GZ)
+var sZdad = s(&iZdad, &mZdad, nil, kL, &eZdad)
+var sYmIn = f("member", &iTyBx, &mTyBx, nil, kT, &eYmIn)
+var sky6H = s(&iky6H, nil, nil, ks, &eky6H)
+var sb8VO = s(&ib8VO, nil, nil, ks, &eb8VO)
+var sXiQ5 = s(&iXiQ5, &mXiQ5, nil, kT, &eXiQ5)
+var srFDA = f("Interval", &iCFpS, &mCFpS, nil, kU, &erFDA)
+var semBF = f("AttainmentGoal", &itoie, nil, nil, kx, &eemBF)
+var sYkuN = f("WarningThreshold", &iovnE, nil, nil, kx, &eYkuN)
+var sRiZQ = s(&iRiZQ, nil, nil, ks, &eRiZQ)
+var sIYs7 = s(&iIYs7, &mIYs7, nil, kT, &eIYs7)
+var s6h99 = f("GroupingName", &iHrV8, nil, nil, ks, &e6h99)
+var s5TMX = f("GroupingSourceKeys", &iXDUm, &mXDUm, nil, kL, &e5TMX)
+var szIDa = f("DefaultGroupingValue", &iHrV8, nil, nil, ks, &ezIDa)
+var shdES = s(&ihdES, &mhdES, nil, kL, &ehdES)
+var sVCSM = f("member", &iIYs7, &mIYs7, nil, kT, &eVCSM)
+var sx9pi = s(&ix9pi, &mx9pi, nil, kT, &ex9pi)
+var sm4P9 = f("GroupingAttributeDefinitions", &ihdES, &mhdES, nil, kL, &em4P9)
+var sRTF9 = f("UpdatedAt", &pTimestamp, nil, nil, kt, &eRTF9)
+var sXDUm = s(&iXDUm, &mXDUm, nil, kL, &eXDUm)
+var s30Ji = f("member", &iHrV8, nil, nil, ks, &e30Ji)
+var sHrV8 = s(&iHrV8, nil, nil, ks, &eHrV8)
+var sqcZb = s(&iqcZb, nil, nil, ks, &eqcZb)
+var sQScl = s(&iQScl, nil, nil, ks, &eQScl)
+var sbnq3 = s(&ibnq3, nil, nil, ks, &ebnq3)
+var savdY = s(&iavdY, &mavdY, nil, kT, &eavdY)
+var sPFj7 = f("InstrumentationType", &ipoSj, &mpoSj, nil, ke, &ePFj7)
+var sGsPW = f("Service", &pString, nil, nil, ks, &eGsPW)
+var sTcNi = f("Environment", &pString, nil, nil, ks, &eTcNi)
+var sOHIQ = f("SignalType", &iSsXg, &mSsXg, nil, ke, &eOHIQ)
+var saFNG = f("Location", &isUYP, &msUYP, nil, kU, &eaFNG)
+var sRjQA = f("LocationHash", &pString, nil, nil, ks, &eRjQA)
+var sB88t = f("Description", &pString, nil, nil, ks, &eB88t)
+var sxrbN = f("ExpiresAt", &pTimestamp, nil, nil, kt, &exrbN)
+var sL2HG = f("AttributeFilters", &iPcOb, &mPcOb, nil, kL, &eL2HG)
+var sPEAS = f("CaptureConfiguration", &il0Ri, &ml0Ri, nil, kU, &ePEAS)
+var sYlEa = f("CreatedAt", &pTimestamp, nil, nil, kt, &eYlEa)
+var sU2Cb = f("ARN", &irVLy, nil, nil, ks, &eU2Cb)
+var srVLy = s(&irVLy, nil, nil, ks, &erVLy)
+var s13Xg = s(&i13Xg, &m13Xg, nil, ke, &e13Xg)
+var snaDd = f("READY", &pUnit, nil, nil, kT, &enaDd)
+var sPYEY = f("ERROR", &pUnit, nil, nil, kT, &ePYEY)
+var sWh0D = f("ACTIVE", &pUnit, nil, nil, kT, &eWh0D)
+var svv0H = f("DISABLED", &pUnit, nil, nil, kT, &evv0H)
+var s2P2x = s(&i2P2x, &m2P2x, nil, kL, &e2P2x)
+var sszCi = f("member", &iG5Pc, &mG5Pc, nil, kT, &eszCi)
+var sG5Pc = s(&iG5Pc, &mG5Pc, nil, kT, &eG5Pc)
+var s8ZbK = f("InstrumentationType", &ipoSj, &mpoSj, nil, ke, &e8ZbK)
+var sGoQj = f("SignalType", &iSsXg, &mSsXg, nil, ke, &eGoQj)
+var sB0HF = f("LocationHash", &pString, nil, nil, ks, &eB0HF)
+var sCo3D = f("Status", &i13Xg, &m13Xg, nil, ke, &eCo3D)
+var sWoIw = f("Time", &pTimestamp, nil, nil, kt, &eWoIw)
+var s6eTj = f("ErrorCause", &i9Czs, &m9Czs, nil, ke, &e6eTj)
+var sUCNp = s(&iUCNp, &mUCNp, nil, kL, &eUCNp)
+var snqqo = f("member", &iUoch, &mUoch, nil, kT, &enqqo)
+var sUoch = s(&iUoch, &mUoch, nil, kT, &eUoch)
+var sfkXf = f("InstrumentationType", &ipoSj, &mpoSj, nil, ke, &efkXf)
+var sG80s = f("SignalType", &iSsXg, &mSsXg, nil, ke, &eG80s)
+var snXK4 = f("Location", &isUYP, &msUYP, nil, kU, &enXK4)
+var s3IMO = f("LocationHash", &pString, nil, nil, ks, &e3IMO)
+var sUi6O = f("Description", &pString, nil, nil, ks, &eUi6O)
+var sbCB8 = f("ExpiresAt", &pTimestamp, nil, nil, kt, &ebCB8)
+var ssGLf = f("AttributeFilters", &iPcOb, &mPcOb, nil, kL, &esGLf)
+var sUIqr = f("CaptureConfiguration", &il0Ri, &ml0Ri, nil, kU, &eUIqr)
+var sRCsd = f("CreatedAt", &pTimestamp, nil, nil, kt, &eRCsd)
+var synBa = f("ARN", &irVLy, nil, nil, ks, &eynBa)
+var s9Czs = s(&i9Czs, &m9Czs, nil, ke, &e9Czs)
+var soKos = f("FILE_NOT_FOUND", &pUnit, nil, nil, kT, &eoKos)
+var sbJr0 = f("METHOD_NOT_FOUND", &pUnit, nil, nil, kT, &ebJr0)
+var s7qeX = f("LINE_NOT_EXECUTABLE", &pUnit, nil, nil, kT, &e7qeX)
+var stNDU = f("OVERLOADED_METHODS", &pUnit, nil, nil, kT, &etNDU)
+var sJ9Sl = f("LANGUAGE_MISMATCH", &pUnit, nil, nil, kT, &eJ9Sl)
+var s1JWA = f("RUNTIME_ERROR", &pUnit, nil, nil, kT, &e1JWA)
+var s1T7Y = s(&i1T7Y, &m1T7Y, nil, kT, &e1T7Y)
+var sVI7P = f("Time", &pTimestamp, nil, nil, kt, &eVI7P)
+var s4fr5 = f("ErrorCause", &i9Czs, &m9Czs, nil, ke, &e4fr5)
+var svpJ2 = s(&ivpJ2, &mvpJ2, nil, kL, &evpJ2)
+var sZbCu = f("member", &i1T7Y, &m1T7Y, nil, kT, &eZbCu)
+var spoSj = s(&ipoSj, &mpoSj, nil, ke, &epoSj)
+var selky = f("BREAKPOINT", &pUnit, nil, nil, kT, &eelky)
+var sEgCr = f("PROBE", &pUnit, nil, nil, kT, &eEgCr)
+var sCFpS = s(&iCFpS, &mCFpS, nil, kU, &eCFpS)
+var sAxwn = f("RollingInterval", &ifXPL, &mfXPL, nil, kT, &eAxwn)
+var s0l6x = f("CalendarInterval", &iOjgF, &mOjgF, nil, kT, &e0l6x)
+var st0Yb = s(&it0Yb, nil, nil, ks, &et0Yb)
+var sRqhy = s(&iRqhy, nil, nil, ks, &eRqhy)
+var sOnkz = s(&iOnkz, &mOnkz, nil, kL, &eOnkz)
+var sNcZf = f("member", &i1mLr, &m1mLr, nil, kT, &eNcZf)
+var sZMCs = s(&iZMCs, nil, nil, ki, &eZMCs)
+var sx5gl = s(&ix5gl, nil, nil, ki, &ex5gl)
+var srV1P = s(&irV1P, nil, nil, ki, &erV1P)
+var sRwLI = s(&iRwLI, nil, nil, ki, &eRwLI)
+var s9z0V = s(&i9z0V, nil, nil, ki, &e9z0V)
+var sd7db = s(&id7db, nil, nil, ki, &ed7db)
+var siioC = s(&iiioC, nil, nil, ki, &eiioC)
+var sG3wV = s(&iG3wV, nil, nil, ki, &eG3wV)
+var sLeH6 = s(&iLeH6, nil, nil, ki, &eLeH6)
+var ssUYP = s(&isUYP, &msUYP, nil, kU, &esUYP)
+var sdp4g = f("CodeLocation", &imFs7, &mmFs7, nil, kT, &edp4g)
+var sXzK7 = s(&iXzK7, &mXzK7, nil, kU, &eXzK7)
+var s6EDQ = f("CodeLocation", &imFs7, &mmFs7, nil, kT, &e6EDQ)
+var sntkd = f("LocationHash", &pString, nil, nil, ks, &entkd)
+var sKuVN = s(&iKuVN, &mKuVN, nil, kL, &eKuVN)
+var swXTh = f("member", &iOwgy, &mOwgy, nil, kM, &ewXTh)
+var s2AH4 = s(&i2AH4, &m2AH4, nil, kT, &e2AH4)
+var s9agV = f("Namespace", &ijLFR, nil, nil, ks, &e9agV)
+var sOvrH = f("MetricName", &itfSC, nil, nil, ks, &eOvrH)
+var sMUKj = f("Dimensions", &i9lHz, &m9lHz, nil, kL, &eMUKj)
+var sS1pJ = s(&iS1pJ, &mS1pJ, nil, kL, &eS1pJ)
+var szXdA = f("member", &i8chm, &m8chm, nil, kT, &ezXdA)
+var s8chm = s(&i8chm, &m8chm, nil, kT, &e8chm)
+var s1BWA = f("Id", &iD7wp, nil, nil, ks, &e1BWA)
+var sROko = f("MetricStat", &iwhf3, &mwhf3, nil, kT, &eROko)
+var sqidf = f("Expression", &ibXU7, nil, nil, ks, &eqidf)
+var sdTUp = f("Label", &iWLQW, nil, nil, ks, &edTUp)
+var sGymP = f("ReturnData", &iWFjJ, nil, nil, kz, &eGymP)
+var spP1p = f("Period", &iDUjC, nil, nil, ki, &epP1p)
+var sv2eL = f("AccountId", &iB6R6, nil, nil, ks, &ev2eL)
+var sbXU7 = s(&ibXU7, nil, nil, ks, &ebXU7)
+var swuBT = s(&iwuBT, &mwuBT, nil, kT, &ewuBT)
+var s9BZi = f("MetricDataQueries", &iS1pJ, &mS1pJ, nil, kL, &e9BZi)
+var sydzx = f("StartTime", &pTimestamp, nil, nil, kt, &eydzx)
+var s5nxo = f("EndTime", &pTimestamp, nil, nil, kt, &e5nxo)
+var sD7wp = s(&iD7wp, nil, nil, ks, &eD7wp)
+var sWLQW = s(&iWLQW, nil, nil, ks, &eWLQW)
+var stfSC = s(&itfSC, nil, nil, ks, &etfSC)
+var s3Wuw = s(&i3Wuw, &m3Wuw, nil, kT, &e3Wuw)
+var sIdin = f("Namespace", &ijLFR, nil, nil, ks, &eIdin)
+var sFOBY = f("MetricType", &ithuB, nil, nil, ks, &eFOBY)
+var sQ66c = f("Dimensions", &i9lHz, &m9lHz, nil, kL, &eQ66c)
+var s4DnJ = f("MetricName", &itfSC, nil, nil, ks, &e4DnJ)
+var so79c = f("AccountId", &i4vtH, nil, nil, ks, &eo79c)
+var saXXf = s(&iaXXf, &maXXf, nil, kL, &eaXXf)
+var s6926 = f("member", &i3Wuw, &m3Wuw, nil, kT, &e6926)
+var suG9n = s(&iuG9n, &muG9n, nil, kT, &euG9n)
+var sFMyj = f("MetricSourceKeyAttributes", &iOwgy, &mOwgy, nil, kM, &eFMyj)
+var sbFGn = f("MetricSourceAttributes", &iOwgy, &mOwgy, nil, kM, &ebFGn)
+var sNzvx = s(&iNzvx, &mNzvx, nil, ke, &eNzvx)
+var sVXWZ = f("SERVICE_OPERATION", &pUnit, nil, nil, kT, &eVXWZ)
+var syAAG = f("CLOUDWATCH_METRIC", &pUnit, nil, nil, kT, &eyAAG)
+var sQUNL = f("SERVICE_DEPENDENCY", &pUnit, nil, nil, kT, &eQUNL)
+var sstbp = f("APPMONITOR", &pUnit, nil, nil, kT, &estbp)
+var s0JpS = f("CANARY", &pUnit, nil, nil, kT, &e0JpS)
+var sk68Y = f("SERVICE", &pUnit, nil, nil, kT, &ek68Y)
+var sYzvQ = s(&iYzvQ, &mYzvQ, nil, kL, &eYzvQ)
+var s1n28 = f("member", &iNzvx, &mNzvx, nil, ke, &e1n28)
+var swhf3 = s(&iwhf3, &mwhf3, nil, kT, &ewhf3)
+var sF6FJ = f("Metric", &i2AH4, &m2AH4, nil, kT, &eF6FJ)
+var s5Mzt = f("Period", &iDUjC, nil, nil, ki, &e5Mzt)
+var sqjqk = f("Stat", &i8IwI, nil, nil, ks, &eqjqk)
+var smK7L = f("Unit", &ikBsB, &mkBsB, nil, ke, &emK7L)
+var sthuB = s(&ithuB, nil, nil, ks, &ethuB)
+var sUfOn = s(&iUfOn, &mUfOn, nil, kU, &eUfOn)
+var sS7d9 = f("GoodCountMetric", &iS1pJ, &mS1pJ, nil, kL, &eS7d9)
+var s4onK = f("BadCountMetric", &iS1pJ, &mS1pJ, nil, kL, &e4onK)
+var sjLFR = s(&ijLFR, nil, nil, ks, &ejLFR)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sbhnx = s(&ibhnx, &mbhnx, nil, kT, &ebhnx)
+var skWj9 = f("KeyAttributes", &iOwgy, &mOwgy, nil, kM, &ekWj9)
+var sSwhb = f("Name", &pString, nil, nil, ks, &eSwhb)
+var sTDPA = f("NodeId", &pString, nil, nil, ks, &eTDPA)
+var su00f = f("Operation", &pString, nil, nil, ks, &eu00f)
+var siE5d = f("Type", &pString, nil, nil, ks, &eiE5d)
+var sfCyV = f("Duration", &pDouble, nil, nil, kx, &efCyV)
+var sPrJH = f("Status", &pString, nil, nil, ks, &ePrJH)
+var skMb5 = s(&ikMb5, &mkMb5, nil, kL, &ekMb5)
+var somiJ = f("member", &ibhnx, &mbhnx, nil, kT, &eomiJ)
+var srj76 = s(&irj76, nil, nil, ks, &erj76)
+var sDUjC = s(&iDUjC, nil, nil, ki, &eDUjC)
+var s1J9Z = s(&i1J9Z, &m1J9Z, nil, ke, &e1J9Z)
+var sXYkM = f("JAVA", &pUnit, nil, nil, kT, &eXYkM)
+var sQopg = f("PYTHON", &pUnit, nil, nil, kT, &eQopg)
+var skaSk = f("JAVASCRIPT", &pUnit, nil, nil, kT, &ekaSk)
+var swelC = s(&iwelC, &mwelC, nil, kT, &ewelC)
+var sgin6 = f("Expression", &iky6H, nil, nil, ks, &egin6)
+var sgoNO = s(&igoNO, &mgoNO, nil, kT, &egoNO)
+var sOf9Z = f("RequestBasedSliMetric", &igde4, &mgde4, nil, kT, &eOf9Z)
+var sB0z4 = f("MetricThreshold", &iiA5P, nil, nil, kx, &eB0z4)
+var swdwA = f("ComparisonOperator", &iC55W, &mC55W, nil, ke, &ewdwA)
+var sLdHh = s(&iLdHh, &mLdHh, nil, kT, &eLdHh)
+var skBfO = f("RequestBasedSliMetricConfig", &iEFIb, &mEFIb, nil, kT, &ekBfO)
+var sBa3U = f("MetricThreshold", &iiA5P, nil, nil, kx, &eBa3U)
+var sq6YP = f("ComparisonOperator", &iC55W, &mC55W, nil, ke, &eq6YP)
+var sgde4 = s(&igde4, &mgde4, nil, kT, &egde4)
+var sg3eQ = f("KeyAttributes", &iOwgy, &mOwgy, nil, kM, &eg3eQ)
+var siKZS = f("OperationName", &irj76, nil, nil, ks, &eiKZS)
+var s1UcB = f("MetricType", &iCgdf, &mCgdf, nil, ke, &e1UcB)
+var sieyN = f("TotalRequestCountMetric", &iS1pJ, &mS1pJ, nil, kL, &eieyN)
+var sWZXt = f("MonitoredRequestCountMetric", &iUfOn, &mUfOn, nil, kU, &eWZXt)
+var snQzy = f("DependencyConfig", &iEZuR, &mEZuR, nil, kT, &enQzy)
+var sVevR = f("MetricSource", &iuG9n, &muG9n, nil, kT, &eVevR)
+var sZPwP = f("CompositeSliConfig", &iUOTE, &mUOTE, nil, kT, &eZPwP)
+var sEFIb = s(&iEFIb, &mEFIb, nil, kT, &eEFIb)
+var srkuc = f("KeyAttributes", &iOwgy, &mOwgy, nil, kM, &erkuc)
+var sl6eP = f("OperationName", &irj76, nil, nil, ks, &el6eP)
+var sbxOO = f("MetricType", &iCgdf, &mCgdf, nil, ke, &ebxOO)
+var s7wH5 = f("TotalRequestCountMetric", &iS1pJ, &mS1pJ, nil, kL, &e7wH5)
+var sq1DI = f("MonitoredRequestCountMetric", &iUfOn, &mUfOn, nil, kU, &eq1DI)
+var sPuBi = f("DependencyConfig", &iEZuR, &mEZuR, nil, kT, &ePuBi)
+var sCC9w = f("MetricSource", &iuG9n, &muG9n, nil, kT, &eCC9w)
+var sOPNz = f("MetricName", &itfSC, nil, nil, ks, &eOPNz)
+var sgWX6 = f("CompositeSliConfig", &iUOTE, &mUOTE, nil, kT, &egWX6)
+var seUog = s(&ieUog, nil, nil, ks, &eeUog)
+var svunP = s(&ivunP, &mvunP, &t33, kT, &evunP)
+var szgDS = f("ResourceType", &igfo9, nil, nil, ks, &ezgDS)
+var sPVt0 = f("ResourceId", &ieUog, nil, nil, ks, &ePVt0)
+var sYgrR = f("Message", &ib8VO, nil, nil, ks, &eYgrR)
+var sgfo9 = s(&igfo9, nil, nil, ks, &egfo9)
+var sWFjJ = s(&iWFjJ, nil, nil, kz, &eWFjJ)
+var sfXPL = s(&ifXPL, &mfXPL, nil, kT, &efXPL)
+var sSFb1 = f("DurationUnit", &irgsT, &mrgsT, nil, ke, &eSFb1)
+var sdLAn = f("Duration", &iKfSZ, nil, nil, ki, &edLAn)
+var sKfSZ = s(&iKfSZ, nil, nil, ki, &eKfSZ)
+var s0Vjq = s(&i0Vjq, &m0Vjq, nil, kT, &e0Vjq)
+var sS8Bd = f("Type", &itvVP, &mtvVP, nil, ke, &eS8Bd)
+var sJjeY = f("Pattern", &iTLwe, nil, nil, ks, &eJjeY)
+var sTLwe = s(&iTLwe, nil, nil, ks, &eTLwe)
+var stvVP = s(&itvVP, &mtvVP, nil, ke, &etvVP)
+var sA9cx = f("EXPLICIT", &pUnit, nil, nil, kT, &eA9cx)
+var shNUX = f("PREFIX", &pUnit, nil, nil, kT, &ehNUX)
+var s2RZu = f("REGEX", &pUnit, nil, nil, kT, &e2RZu)
+var siqQT = s(&iiqQT, &miqQT, nil, kT, &eiqQT)
+var sJhHZ = f("KeyAttributes", &iOwgy, &mOwgy, nil, kM, &eJhHZ)
+var siR8U = f("AttributeMaps", &iewB0, &mewB0, nil, kL, &eiR8U)
+var sqrcZ = f("ServiceGroups", &inwJc, &mnwJc, nil, kL, &eqrcZ)
+var sikSc = f("MetricReferences", &iaXXf, &maXXf, nil, kL, &eikSc)
+var sBDBk = f("LogGroupReferences", &iKuVN, &mKuVN, nil, kL, &eBDBk)
+var saQgt = s(&iaQgt, &maQgt, nil, kL, &eaQgt)
+var sLD62 = f("member", &i4ddZ, &m4ddZ, nil, kT, &eLD62)
+var s4ddZ = s(&i4ddZ, &m4ddZ, nil, kT, &e4ddZ)
+var sWibA = f("OperationName", &irj76, nil, nil, ks, &eWibA)
+var sOd5q = f("DependencyKeyAttributes", &iOwgy, &mOwgy, nil, kM, &eOd5q)
+var siBa5 = f("DependencyOperationName", &irj76, nil, nil, ks, &eiBa5)
+var sJJYb = f("MetricReferences", &iaXXf, &maXXf, nil, kL, &eJJYb)
+var ss8fH = s(&is8fH, &ms8fH, nil, kT, &es8fH)
+var sMUdk = f("OperationName", &irj76, nil, nil, ks, &eMUdk)
+var sez0i = f("DependentKeyAttributes", &iOwgy, &mOwgy, nil, kM, &eez0i)
+var sb5MJ = f("DependentOperationName", &irj76, nil, nil, ks, &eb5MJ)
+var sFAks = f("MetricReferences", &iaXXf, &maXXf, nil, kL, &eFAks)
+var slsv6 = s(&ilsv6, &mlsv6, nil, kL, &elsv6)
+var sGf5b = f("member", &is8fH, &ms8fH, nil, kT, &eGf5b)
+var sfipE = s(&ifipE, &mfipE, nil, kT, &efipE)
+var sL752 = f("Type", &pString, nil, nil, ks, &eL752)
+var sQ6Jz = f("Name", &pString, nil, nil, ks, &eQ6Jz)
+var s172F = f("Environment", &pString, nil, nil, ks, &e172F)
+var sQniZ = f("AwsAccountId", &pString, nil, nil, ks, &eQniZ)
+var s5qlG = s(&i5qlG, nil, nil, ks, &e5qlG)
+var sXWPK = s(&iXWPK, &mXWPK, nil, kT, &eXWPK)
+var sJqEn = f("GroupName", &iqcZb, nil, nil, ks, &eJqEn)
+var sitHi = f("GroupValue", &ibnq3, nil, nil, ks, &eitHi)
+var sngHz = f("GroupSource", &iQScl, nil, nil, ks, &engHz)
+var szkDr = f("GroupIdentifier", &iRiZQ, nil, nil, ks, &ezkDr)
+var snwJc = s(&inwJc, &mnwJc, nil, kL, &enwJc)
+var sOmHU = f("member", &iXWPK, &mXWPK, nil, kT, &eOmHU)
+var suDa7 = s(&iuDa7, &muDa7, nil, kT, &euDa7)
+var swEl1 = f("SliMetric", &i5y7I, &m5y7I, nil, kT, &ewEl1)
+var sx2z6 = f("MetricThreshold", &iiA5P, nil, nil, kx, &ex2z6)
+var sQNfY = f("ComparisonOperator", &iC55W, &mC55W, nil, ke, &eQNfY)
+var sC55W = s(&iC55W, &mC55W, nil, ke, &eC55W)
+var sLa2c = f("GREATER_THAN_OR_EQUAL_TO", &pUnit, nil, nil, kT, &eLa2c)
+var spH1n = f("GREATER_THAN", &pUnit, nil, nil, kT, &epH1n)
+var srYz4 = f("LESS_THAN", &pUnit, nil, nil, kT, &erYz4)
+var sD1Oz = f("LESS_THAN_OR_EQUAL_TO", &pUnit, nil, nil, kT, &eD1Oz)
+var s5oT5 = s(&i5oT5, &m5oT5, nil, kT, &e5oT5)
+var sXkFW = f("SliMetricConfig", &ip6OR, &mp6OR, nil, kT, &eXkFW)
+var s9rDy = f("MetricThreshold", &iiA5P, nil, nil, kx, &e9rDy)
+var sH1ml = f("ComparisonOperator", &iC55W, &mC55W, nil, ke, &eH1ml)
+var s5y7I = s(&i5y7I, &m5y7I, nil, kT, &e5y7I)
+var srzID = f("KeyAttributes", &iOwgy, &mOwgy, nil, kM, &erzID)
+var szVuz = f("OperationName", &irj76, nil, nil, ks, &ezVuz)
+var sGpBH = f("MetricType", &iCgdf, &mCgdf, nil, ke, &eGpBH)
+var soSKD = f("MetricDataQueries", &iS1pJ, &mS1pJ, nil, kL, &eoSKD)
+var sSVDC = f("DependencyConfig", &iEZuR, &mEZuR, nil, kT, &eSVDC)
+var scLUC = f("MetricSource", &iuG9n, &muG9n, nil, kT, &ecLUC)
+var sLNqR = f("CompositeSliConfig", &iUOTE, &mUOTE, nil, kT, &eLNqR)
+var sp6OR = s(&ip6OR, &mp6OR, nil, kT, &ep6OR)
+var su9hP = f("KeyAttributes", &iOwgy, &mOwgy, nil, kM, &eu9hP)
+var sr3mn = f("OperationName", &irj76, nil, nil, ks, &er3mn)
+var sjojW = f("MetricType", &iCgdf, &mCgdf, nil, ke, &ejojW)
+var s9uMN = f("MetricName", &itfSC, nil, nil, ks, &e9uMN)
+var ssnuC = f("Statistic", &isKhk, nil, nil, ks, &esnuC)
+var soNgT = f("PeriodSeconds", &if1d2, nil, nil, ki, &eoNgT)
+var skLXs = f("MetricSource", &iuG9n, &muG9n, nil, kT, &ekLXs)
+var s42vE = f("MetricDataQueries", &iS1pJ, &mS1pJ, nil, kL, &e42vE)
+var sIBRK = f("DependencyConfig", &iEZuR, &mEZuR, nil, kT, &eIBRK)
+var sokSR = f("CompositeSliConfig", &iUOTE, &mUOTE, nil, kT, &eokSR)
+var siA5P = s(&iiA5P, nil, nil, kx, &eiA5P)
+var sCgdf = s(&iCgdf, &mCgdf, nil, ke, &eCgdf)
+var sxm9Q = f("LATENCY", &pUnit, nil, nil, kT, &exm9Q)
+var sursY = f("AVAILABILITY", &pUnit, nil, nil, kT, &eursY)
+var ssKhk = s(&isKhk, nil, nil, ks, &esKhk)
+var s0gqp = s(&i0gqp, &m0gqp, nil, kT, &e0gqp)
+var srfGD = f("Arn", &iwWYg, nil, nil, ks, &erfGD)
+var sAuwx = f("Name", &iOJYh, nil, nil, ks, &eAuwx)
+var sYocu = f("Description", &iy38x, nil, nil, ks, &eYocu)
+var sfLD8 = f("CreatedTime", &pTimestamp, nil, nil, kt, &efLD8)
+var sif3C = f("LastUpdatedTime", &pTimestamp, nil, nil, kt, &eif3C)
+var s4XNT = f("Sli", &iuDa7, &muDa7, nil, kT, &e4XNT)
+var sJEj2 = f("RequestBasedSli", &igoNO, &mgoNO, nil, kT, &eJEj2)
+var sv8bP = f("EvaluationType", &iMslO, &mMslO, nil, ke, &ev8bP)
+var sZJPx = f("Goal", &iXiQ5, &mXiQ5, nil, kT, &eZJPx)
+var s9afL = f("BurnRateConfigurations", &i2mhd, &m2mhd, nil, kL, &e9afL)
+var sKwb9 = f("MetricSourceType", &iNzvx, &mNzvx, nil, ke, &eKwb9)
+var syqaa = f("AutoInvestigationEnabled", &pBoolean, nil, nil, kz, &eyqaa)
+var swWYg = s(&iwWYg, nil, nil, ks, &ewWYg)
+var sxU2a = s(&ixU2a, &mxU2a, nil, kT, &exU2a)
+var scpE9 = f("Arn", &iwWYg, nil, nil, ks, &ecpE9)
+var sUoiu = f("Name", &iOJYh, nil, nil, ks, &eUoiu)
+var sBUC8 = f("EvaluationType", &iMslO, &mMslO, nil, ke, &eBUC8)
+var sNvk4 = f("BudgetStatus", &imu16, &mmu16, nil, ke, &eNvk4)
+var sSd6V = f("Attainment", &isbI7, nil, nil, kx, &eSd6V)
+var strdH = f("TotalBudgetSeconds", &i1Vzt, nil, nil, ki, &etrdH)
+var sldQ8 = f("BudgetSecondsRemaining", &iZviT, nil, nil, ki, &eldQ8)
+var smbwx = f("TotalBudgetRequests", &iG7MU, nil, nil, ki, &embwx)
+var soGmK = f("BudgetRequestsRemaining", &iomB4, nil, nil, ki, &eoGmK)
+var sUCzK = f("Sli", &iuDa7, &muDa7, nil, kT, &eUCzK)
+var skL1o = f("RequestBasedSli", &igoNO, &mgoNO, nil, kT, &ekL1o)
+var sDwxL = f("Goal", &iXiQ5, &mXiQ5, nil, kT, &eDwxL)
+var slKgV = s(&ilKgV, &mlKgV, nil, kT, &elKgV)
+var sYKzS = f("Name", &iOJYh, nil, nil, ks, &eYKzS)
+var sLPaT = f("Arn", &iwWYg, nil, nil, ks, &eLPaT)
+var st7q5 = f("ErrorCode", &inHfG, nil, nil, ks, &et7q5)
+var sh5Iq = f("ErrorMessage", &iKcXn, nil, nil, ks, &eh5Iq)
+var snHfG = s(&inHfG, nil, nil, ks, &enHfG)
+var sKcXn = s(&iKcXn, nil, nil, ks, &eKcXn)
+var sXvzq = s(&iXvzq, &mXvzq, nil, kL, &eXvzq)
+var sf2p5 = f("member", &ilKgV, &mlKgV, nil, kT, &ef2p5)
+var sokIc = s(&iokIc, &mokIc, nil, kL, &eokIc)
+var sVerg = f("member", &ixU2a, &mxU2a, nil, kT, &eVerg)
+var smu16 = s(&imu16, &mmu16, nil, ke, &emu16)
+var sT0Si = f("OK", &pUnit, nil, nil, kT, &eT0Si)
+var sijVW = f("WARNING", &pUnit, nil, nil, kT, &eijVW)
+var sRGdm = f("BREACHED", &pUnit, nil, nil, kT, &eRGdm)
+var s9IU5 = f("INSUFFICIENT_DATA", &pUnit, nil, nil, kT, &e9IU5)
+var sy38x = s(&iy38x, nil, nil, ks, &ey38x)
+var svndT = s(&ivndT, &mvndT, nil, kT, &evndT)
+var sK65O = f("SloName", &pString, nil, nil, ks, &eK65O)
+var sWwon = f("SloArn", &pString, nil, nil, ks, &eWwon)
+var stFuK = s(&itFuK, nil, nil, ks, &etFuK)
+var s42FB = s(&i42FB, &m42FB, nil, kL, &e42FB)
+var sBZm8 = f("member", &pString, nil, nil, ks, &eBZm8)
+var sOJYh = s(&iOJYh, nil, nil, ks, &eOJYh)
+var syvA2 = s(&iyvA2, &myvA2, nil, kL, &eyvA2)
+var s6nVi = f("member", &io9Oq, &mo9Oq, nil, kT, &e6nVi)
+var so9Oq = s(&io9Oq, &mo9Oq, nil, kT, &eo9Oq)
+var szXcU = f("Arn", &iwWYg, nil, nil, ks, &ezXcU)
+var sVpmy = f("Name", &iOJYh, nil, nil, ks, &eVpmy)
+var sjRoo = f("KeyAttributes", &iOwgy, &mOwgy, nil, kM, &ejRoo)
+var s8IIh = f("OperationName", &irj76, nil, nil, ks, &e8IIh)
+var sZG2j = f("DependencyConfig", &iEZuR, &mEZuR, nil, kT, &eZG2j)
+var szUu8 = f("CreatedTime", &pTimestamp, nil, nil, kt, &ezUu8)
+var swXzJ = f("EvaluationType", &iMslO, &mMslO, nil, ke, &ewXzJ)
+var sIFzE = f("MetricSourceType", &iNzvx, &mNzvx, nil, ke, &eIFzE)
+var shKGi = f("MetricSource", &iuG9n, &muG9n, nil, kT, &ehKGi)
+var sQUsr = f("CompositeSliConfig", &iUOTE, &mUOTE, nil, kT, &eQUsr)
+var s0TBb = s(&i0TBb, &m0TBb, nil, kT, &e0TBb)
+var skJzu = f("Name", &irj76, nil, nil, ks, &ekJzu)
+var sehLP = f("MetricReferences", &iaXXf, &maXXf, nil, kL, &eehLP)
+var sIok6 = s(&iIok6, &mIok6, nil, kT, &eIok6)
+var svOOX = f("Service", &ifipE, &mfipE, nil, kT, &evOOX)
+var sYSyq = f("Operation", &pString, nil, nil, ks, &eYSyq)
+var sV3Ug = f("MetricType", &pString, nil, nil, ks, &eV3Ug)
+var sRPD5 = s(&iRPD5, &mRPD5, nil, kL, &eRPD5)
+var sae4G = f("member", &i0TBb, &m0TBb, nil, kT, &eae4G)
+var s0a0b = s(&i0a0b, &m0a0b, &t34, kT, &e0a0b)
+var sCqnO = f("Message", &pString, nil, nil, ks, &eCqnO)
+var sf4oK = s(&if4oK, &mf4oK, nil, kT, &ef4oK)
+var s6QMa = f("AttributeFilters", &iZ3mx, &mZ3mx, nil, kL, &e6QMa)
+var sKPzp = f("Service", &iOwgy, &mOwgy, nil, kM, &eKPzp)
+var sTg1K = f("LatestChangeEvents", &iOnkz, &mOnkz, nil, kL, &eTg1K)
+var sJxSV = s(&iJxSV, &mJxSV, nil, kL, &eJxSV)
+var suTfz = f("member", &if4oK, &mf4oK, nil, kT, &euTfz)
+var sRvZv = s(&iRvZv, &mRvZv, nil, kL, &eRvZv)
+var scoBi = f("member", &i2flm, &m2flm, nil, kT, &ecoBi)
+var s2flm = s(&i2flm, &m2flm, nil, kT, &e2flm)
+var sICWu = f("KeyAttributes", &iOwgy, &mOwgy, nil, kM, &eICWu)
+var sm6KK = f("AttributeMaps", &iewB0, &mewB0, nil, kL, &em6KK)
+var sxQd8 = f("MetricReferences", &iaXXf, &maXXf, nil, kL, &exQd8)
+var syjsf = f("ServiceGroups", &inwJc, &mnwJc, nil, kL, &eyjsf)
+var s9OxQ = s(&i9OxQ, &m9OxQ, nil, ke, &e9OxQ)
+var s9wpI = f("CRITICAL", &pUnit, nil, nil, kT, &e9wpI)
+var srLK3 = f("HIGH", &pUnit, nil, nil, kT, &erLK3)
+var sFUsB = f("MEDIUM", &pUnit, nil, nil, kT, &eFUsB)
+var sw7BW = f("LOW", &pUnit, nil, nil, kT, &ew7BW)
+var svXss = f("NONE", &pUnit, nil, nil, kT, &evXss)
+var sf1d2 = s(&if1d2, nil, nil, ki, &ef1d2)
+var skBsB = s(&ikBsB, &mkBsB, nil, ke, &ekBsB)
+var s9V1d = f("MICROSECONDS", &pUnit, nil, nil, kT, &e9V1d)
+var skp70 = f("MILLISECONDS", &pUnit, nil, nil, kT, &ekp70)
+var sLPU2 = f("SECONDS", &pUnit, nil, nil, kT, &eLPU2)
+var sgMZ1 = f("BYTES", &pUnit, nil, nil, kT, &egMZ1)
+var ssEeP = f("KILOBYTES", &pUnit, nil, nil, kT, &esEeP)
+var sgHtt = f("MEGABYTES", &pUnit, nil, nil, kT, &egHtt)
+var sEKzf = f("GIGABYTES", &pUnit, nil, nil, kT, &eEKzf)
+var sdMNY = f("TERABYTES", &pUnit, nil, nil, kT, &edMNY)
+var sxVoz = f("BITS", &pUnit, nil, nil, kT, &exVoz)
+var sdkXP = f("KILOBITS", &pUnit, nil, nil, kT, &edkXP)
+var sd7zY = f("MEGABITS", &pUnit, nil, nil, kT, &ed7zY)
+var sSS1h = f("GIGABITS", &pUnit, nil, nil, kT, &eSS1h)
+var sf4fi = f("TERABITS", &pUnit, nil, nil, kT, &ef4fi)
+var sUBWx = f("PERCENT", &pUnit, nil, nil, kT, &eUBWx)
+var s3hw6 = f("COUNT", &pUnit, nil, nil, kT, &e3hw6)
+var sPLT4 = f("BYTES_SECOND", &pUnit, nil, nil, kT, &ePLT4)
+var sxQ2U = f("KILOBYTES_SECOND", &pUnit, nil, nil, kT, &exQ2U)
+var sgbfT = f("MEGABYTES_SECOND", &pUnit, nil, nil, kT, &egbfT)
+var s4leo = f("GIGABYTES_SECOND", &pUnit, nil, nil, kT, &e4leo)
+var snKN3 = f("TERABYTES_SECOND", &pUnit, nil, nil, kT, &enKN3)
+var s9rox = f("BITS_SECOND", &pUnit, nil, nil, kT, &e9rox)
+var sQsjb = f("KILOBITS_SECOND", &pUnit, nil, nil, kT, &eQsjb)
+var sRpy7 = f("MEGABITS_SECOND", &pUnit, nil, nil, kT, &eRpy7)
+var sfiUP = f("GIGABITS_SECOND", &pUnit, nil, nil, kT, &efiUP)
+var sb98I = f("TERABITS_SECOND", &pUnit, nil, nil, kT, &eb98I)
+var sL8oh = f("COUNT_SECOND", &pUnit, nil, nil, kT, &eL8oh)
+var s2yYg = f("NONE", &pUnit, nil, nil, kT, &e2yYg)
+var s8IwI = s(&i8IwI, nil, nil, ks, &e8IwI)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &pString, nil, nil, ks, &eC1Gl)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t35, kT, &eOkKV)
+var smGb8 = f("Message", &pString, nil, nil, ks, &emGb8)
+var sG7MU = s(&iG7MU, nil, nil, ki, &eG7MU)
+var s1Vzt = s(&i1Vzt, nil, nil, ki, &e1Vzt)
+var slF1w = s(&ilF1w, &mlF1w, nil, kT, &elF1w)
+var sKy7N = f("InstrumentationType", &ipoSj, &mpoSj, nil, ke, &eKy7N)
+var sLF3E = f("SignalType", &iSsXg, &mSsXg, nil, ke, &eLF3E)
+var sbYB4 = f("LocationHash", &pString, nil, nil, ks, &ebYB4)
+var sbCs9 = f("Status", &i13Xg, &m13Xg, nil, ke, &ebCs9)
+var scFW3 = f("Time", &pTimestamp, nil, nil, kt, &ecFW3)
+var scIgJ = f("FailedReason", &iRAKS, &mRAKS, nil, ke, &ecIgJ)
+var sRAKS = s(&iRAKS, &mRAKS, nil, ke, &eRAKS)
+var ss0O9 = f("THROTTLED", &pUnit, nil, nil, kT, &es0O9)
+var sSdR8 = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &eSdR8)
+var sOkNl = f("VALIDATION_ERROR", &pUnit, nil, nil, kT, &eOkNl)
+var sHlrg = s(&iHlrg, &mHlrg, nil, kL, &eHlrg)
+var s6Doa = f("member", &ilF1w, &mlF1w, nil, kT, &e6Doa)
+var sOfYK = s(&iOfYK, &mOfYK, &t36, kT, &eOfYK)
+var sCVAt = f("message", &iyiO0, nil, nil, ks, &eCVAt)
+var syiO0 = s(&iyiO0, nil, nil, ks, &eyiO0)
+var sovnE = s(&iovnE, nil, nil, kx, &eovnE)
+var sVTcC = s(&iVTcC, &mVTcC, nil, kT, &eVTcC)
+var so5KD = f("DurationUnit", &irgsT, &mrgsT, nil, ke, &eo5KD)
+var sAWkl = f("Duration", &isI1E, nil, nil, ki, &eAWkl)
+var syiAL = s(&iyiAL, &myiAL, nil, kT, &eyiAL)
+var sAd3X = f("DeletionTarget", &iTDlU, &mTDlU, nil, kU, &eAd3X)
+var sOmR4 = s(&iOmR4, &mOmR4, nil, kT, &eOmR4)
+var sACGe = f("DeletedCount", &pInteger, nil, nil, ki, &eACGe)
+var sZjpv = f("SuccessfulDeletions", &iFE2P, &mFE2P, nil, kL, &eZjpv)
+var sgQUY = f("Errors", &ief2T, &mef2T, nil, kL, &egQUY)
+var sl2Nt = s(&il2Nt, &ml2Nt, nil, kT, &el2Nt)
+var spsxM = f("Timestamp", &pTimestamp, nil, nil, kt, &epsxM)
+var szoni = f("SloIds", &i42FB, &m42FB, nil, kL, &ezoni)
+var sQu64 = s(&iQu64, &mQu64, nil, kT, &eQu64)
+var sL8uc = f("Timestamp", &pTimestamp, nil, nil, kt, &eL8uc)
+var svDrR = f("Reports", &iokIc, &mokIc, nil, kL, &evDrR)
+var sVxoU = f("Errors", &iXvzq, &mXvzq, nil, kL, &eVxoU)
+var s1nno = s(&i1nno, &m1nno, nil, kT, &e1nno)
+var sr5rt = f("SloIds", &i42FB, &m42FB, nil, kL, &er5rt)
+var sJ6tQ = f("AddExclusionWindows", &iZdad, &mZdad, nil, kL, &eJ6tQ)
+var snJRV = f("RemoveExclusionWindows", &iZdad, &mZdad, nil, kL, &enJRV)
+var siQL0 = s(&iiQL0, &miQL0, nil, kT, &eiQL0)
+var sM2md = f("SloIds", &i42FB, &m42FB, nil, kL, &eM2md)
+var spxrE = f("Errors", &i0sDJ, &m0sDJ, nil, kL, &epxrE)
+var scQEI = s(&icQEI, &mcQEI, nil, kT, &ecQEI)
+var sYThs = f("InstrumentationType", &ipoSj, &mpoSj, nil, ke, &eYThs)
+var sTUdl = f("Service", &pString, nil, nil, ks, &eTUdl)
+var sYMaX = f("Environment", &pString, nil, nil, ks, &eYMaX)
+var sZJMB = f("SignalType", &iSsXg, &mSsXg, nil, ke, &eZJMB)
+var s0xk7 = f("Location", &isUYP, &msUYP, nil, kU, &e0xk7)
+var sQ8LH = f("Description", &pString, nil, nil, ks, &eQ8LH)
+var shYOO = f("ExpiresAt", &pTimestamp, nil, nil, kt, &ehYOO)
+var sRNiP = f("AttributeFilters", &iPcOb, &mPcOb, nil, kL, &eRNiP)
+var swgqj = f("CaptureConfiguration", &il0Ri, &ml0Ri, nil, kU, &ewgqj)
+var slUqn = f("Tags", &ivT8A, &mvT8A, nil, kL, &elUqn)
+var sCKpT = s(&iCKpT, &mCKpT, nil, kT, &eCKpT)
+var slPZP = f("InstrumentationType", &ipoSj, &mpoSj, nil, ke, &elPZP)
+var sH2na = f("Service", &pString, nil, nil, ks, &eH2na)
+var sXH04 = f("Environment", &pString, nil, nil, ks, &eXH04)
+var smBCv = f("SignalType", &iSsXg, &mSsXg, nil, ke, &emBCv)
+var sZaa2 = f("Location", &isUYP, &msUYP, nil, kU, &eZaa2)
+var saIGE = f("LocationHash", &pString, nil, nil, ks, &eaIGE)
+var s1LXG = f("Description", &pString, nil, nil, ks, &e1LXG)
+var sH2ke = f("ExpiresAt", &pTimestamp, nil, nil, kt, &eH2ke)
+var shea1 = f("AttributeFilters", &iPcOb, &mPcOb, nil, kL, &ehea1)
+var skFDP = f("CaptureConfiguration", &il0Ri, &ml0Ri, nil, kU, &ekFDP)
+var sISqR = f("CreatedAt", &pTimestamp, nil, nil, kt, &eISqR)
+var skCV6 = f("ARN", &irVLy, nil, nil, ks, &ekCV6)
+var sKt71 = s(&iKt71, &mKt71, nil, kT, &eKt71)
+var sHmVj = f("Name", &iOJYh, nil, nil, ks, &eHmVj)
+var sTjrl = f("Description", &iy38x, nil, nil, ks, &eTjrl)
+var smtnl = f("SliConfig", &i5oT5, &m5oT5, nil, kT, &emtnl)
+var s09eu = f("RequestBasedSliConfig", &iLdHh, &mLdHh, nil, kT, &e09eu)
+var szrIT = f("Goal", &iXiQ5, &mXiQ5, nil, kT, &ezrIT)
+var srdvF = f("Tags", &ivT8A, &mvT8A, nil, kL, &erdvF)
+var sI2m5 = f("BurnRateConfigurations", &i2mhd, &m2mhd, nil, kL, &eI2m5)
+var sGMpy = f("CreateRecommendedSlo", &pBoolean, nil, nil, kz, &eGMpy)
+var sdqzS = f("AutoInvestigationEnabled", &pBoolean, nil, nil, kz, &edqzS)
+var sYdZP = s(&iYdZP, &mYdZP, nil, kT, &eYdZP)
+var sKjyS = f("Slo", &i0gqp, &m0gqp, nil, kT, &eKjyS)
+var sREgk = s(&iREgk, nil, nil, kT, &eREgk)
+var sPV4O = s(&iPV4O, &mPV4O, nil, kT, &ePV4O)
+var soIcb = f("InstrumentationType", &ipoSj, &mpoSj, nil, ke, &eoIcb)
+var sftBI = f("Service", &pString, nil, nil, ks, &eftBI)
+var sNqov = f("Environment", &pString, nil, nil, ks, &eNqov)
+var svkN0 = f("SignalType", &iSsXg, &mSsXg, nil, ke, &evkN0)
+var srlEB = f("LocationIdentifier", &iXzK7, &mXzK7, nil, kU, &erlEB)
+var sddve = s(&iddve, &mddve, nil, kT, &eddve)
+var sSvFi = f("DeletionStatus", &iIghZ, &mIghZ, nil, ke, &eSvFi)
+var supV9 = s(&iupV9, &mupV9, nil, kT, &eupV9)
+var suCGI = f("Id", &itFuK, nil, &t37, ks, &euCGI)
+var sbSCM = s(&ibSCM, nil, nil, kT, &ebSCM)
+var s44n7 = s(&i44n7, &m44n7, nil, kT, &e44n7)
+var sSDc0 = f("InstrumentationType", &ipoSj, &mpoSj, nil, ke, &eSDc0)
+var sf5Z0 = f("Service", &pString, nil, nil, ks, &ef5Z0)
+var s3PMe = f("Environment", &pString, nil, nil, ks, &e3PMe)
+var slV9p = f("SignalType", &iSsXg, &mSsXg, nil, ke, &elV9p)
+var sj0o2 = f("LocationIdentifier", &iXzK7, &mXzK7, nil, kU, &ej0o2)
+var sFXC9 = s(&iFXC9, &mFXC9, nil, kT, &eFXC9)
+var sZgYo = f("Configuration", &iavdY, &mavdY, nil, kT, &eZgYo)
+var sU9vo = s(&iU9vo, &mU9vo, nil, kT, &eU9vo)
+var sfEP9 = f("InstrumentationType", &ipoSj, &mpoSj, nil, ke, &efEP9)
+var spRzi = f("Service", &pString, nil, nil, ks, &epRzi)
+var sMSBf = f("Environment", &pString, nil, nil, ks, &eMSBf)
+var srkmT = f("SignalType", &iSsXg, &mSsXg, nil, ke, &erkmT)
+var sL360 = f("LocationIdentifier", &iXzK7, &mXzK7, nil, kU, &eL360)
+var sQ2po = f("Status", &i13Xg, &m13Xg, nil, ke, &eQ2po)
+var sLUvL = f("StartTime", &pTimestamp, nil, nil, kt, &eLUvL)
+var sACPf = f("EndTime", &pTimestamp, nil, nil, kt, &eACPf)
+var sH6DV = f("MaxResults", &pInteger, nil, nil, ki, &eH6DV)
+var sJI3l = f("NextToken", &iEW8R, nil, nil, ks, &eJI3l)
+var sHVpt = s(&iHVpt, &mHVpt, nil, kT, &eHVpt)
+var s8ETE = f("Service", &pString, nil, nil, ks, &e8ETE)
+var smjSJ = f("Environment", &pString, nil, nil, ks, &emjSJ)
+var syBCl = f("SignalType", &iSsXg, &mSsXg, nil, ke, &eyBCl)
+var sGckB = f("Location", &isUYP, &msUYP, nil, kU, &eGckB)
+var srrlL = f("Status", &i13Xg, &m13Xg, nil, ke, &errlL)
+var sO8ob = f("Events", &ivpJ2, &mvpJ2, nil, kL, &eO8ob)
+var sbB1t = f("NextToken", &iEW8R, nil, nil, ks, &ebB1t)
+var sVJmL = s(&iVJmL, &mVJmL, nil, kT, &eVJmL)
+var sdJwR = f("StartTime", &pTimestamp, nil, &t38, kt, &edJwR)
+var st5Ck = f("EndTime", &pTimestamp, nil, &t39, kt, &et5Ck)
+var stwOt = f("KeyAttributes", &iOwgy, &mOwgy, nil, kM, &etwOt)
+var sONvQ = s(&iONvQ, &mONvQ, nil, kT, &eONvQ)
+var s5fp7 = f("Id", &itFuK, nil, &t37, ks, &e5fp7)
+var s3smZ = s(&i3smZ, &m3smZ, nil, kT, &e3smZ)
+var sUBAI = f("Slo", &i0gqp, &m0gqp, nil, kT, &eUBAI)
+var s9pyt = s(&i9pyt, &m9pyt, nil, kT, &e9pyt)
+var ssQCG = f("Service", &iiqQT, &miqQT, nil, kT, &esQCG)
+var sFpaA = f("StartTime", &pTimestamp, nil, nil, kt, &eFpaA)
+var sltaq = f("EndTime", &pTimestamp, nil, nil, kt, &eltaq)
+var sealW = f("LogGroupReferences", &iKuVN, &mKuVN, nil, kL, &eealW)
+var sBhdm = s(&iBhdm, &mBhdm, nil, kT, &eBhdm)
+var sg2C0 = f("StartTime", &pTimestamp, nil, &t38, kt, &eg2C0)
+var sjQQs = f("EndTime", &pTimestamp, nil, &t39, kt, &ejQQs)
+var sILTo = f("Auditors", &isNDX, &msNDX, nil, kL, &eILTo)
+var sF4kx = f("AuditTargets", &iCoAQ, &mCoAQ, nil, kL, &eF4kx)
+var sFnD6 = f("DetailLevel", &ij0HF, &mj0HF, nil, ke, &eFnD6)
+var ssRVV = f("NextToken", &iEW8R, nil, nil, ks, &esRVV)
+var sSmPE = f("MaxResults", &iZMCs, nil, nil, ki, &eSmPE)
+var sxzpa = s(&ixzpa, &mxzpa, nil, kT, &exzpa)
+var sQcE9 = f("StartTime", &pTimestamp, nil, nil, kt, &eQcE9)
+var s3BiQ = f("EndTime", &pTimestamp, nil, nil, kt, &e3BiQ)
+var sfNpH = f("AuditFindings", &i5VSq, &m5VSq, nil, kL, &efNpH)
+var s7aOU = f("NextToken", &iEW8R, nil, nil, ks, &e7aOU)
+var sjxIN = s(&ijxIN, &mjxIN, nil, kT, &ejxIN)
+var sUTEL = f("Entity", &iOwgy, &mOwgy, nil, kM, &eUTEL)
+var sCbpq = f("StartTime", &pTimestamp, nil, nil, kt, &eCbpq)
+var sG4Zk = f("EndTime", &pTimestamp, nil, nil, kt, &eG4Zk)
+var sxySR = f("MaxResults", &ix5gl, nil, &t40, ki, &exySR)
+var snaki = f("NextToken", &iEW8R, nil, &t41, ks, &enaki)
+var sQuPY = s(&iQuPY, &mQuPY, nil, kT, &eQuPY)
+var sG7tB = f("StartTime", &pTimestamp, nil, nil, kt, &eG7tB)
+var sW5eh = f("EndTime", &pTimestamp, nil, nil, kt, &eW5eh)
+var svhCf = f("ChangeEvents", &i2zEG, &m2zEG, nil, kL, &evhCf)
+var spDjA = f("NextToken", &iEW8R, nil, nil, ks, &epDjA)
+var sZS4b = s(&iZS4b, &mZS4b, nil, kT, &eZS4b)
+var sUkNc = f("NextToken", &iEW8R, nil, &t41, ks, &eUkNc)
+var sh3Ik = f("AwsAccountId", &i4vtH, nil, &t42, ks, &eh3Ik)
+var smtlo = f("IncludeLinkedAccounts", &pBoolean, nil, &t43, kz, &emtlo)
+var s9z7g = s(&i9z7g, &m9z7g, nil, kT, &e9z7g)
+var sCyiQ = f("GroupingAttributeDefinitions", &ihdES, &mhdES, nil, kL, &eCyiQ)
+var sk9n0 = f("UpdatedAt", &pTimestamp, nil, nil, kt, &ek9n0)
+var s5iW9 = f("NextToken", &iEW8R, nil, nil, ks, &e5iW9)
+var ss47M = s(&is47M, &ms47M, nil, kT, &es47M)
+var sfQdf = f("Service", &pString, nil, nil, ks, &efQdf)
+var ssB0s = f("Environment", &pString, nil, nil, ks, &esB0s)
+var sXXrt = f("InstrumentationType", &ipoSj, &mpoSj, nil, ke, &eXXrt)
+var sLuD3 = f("SyncedAt", &pTimestamp, nil, nil, kt, &eLuD3)
+var sqll2 = f("MaxResults", &pInteger, nil, nil, ki, &eqll2)
+var sEwVL = f("NextToken", &iEW8R, nil, nil, ks, &eEwVL)
+var saLfy = s(&iaLfy, &maLfy, nil, kT, &eaLfy)
+var senFJ = f("Service", &pString, nil, nil, ks, &eenFJ)
+var sFMK1 = f("Environment", &pString, nil, nil, ks, &eFMK1)
+var s42WO = f("Changed", &pBoolean, nil, nil, kz, &e42WO)
+var scz3W = f("LatestConfigurations", &iUCNp, &mUCNp, nil, kL, &ecz3W)
+var saSB7 = f("SyncedAt", &pTimestamp, nil, nil, kt, &eaSB7)
+var sty1C = f("SyncInterval", &pInteger, nil, nil, ki, &ety1C)
+var sFzxQ = f("NextToken", &iEW8R, nil, nil, ks, &eFzxQ)
+var sTOUr = s(&iTOUr, &mTOUr, nil, kT, &eTOUr)
+var svziE = f("StartTime", &pTimestamp, nil, &t38, kt, &evziE)
+var sqTSl = f("EndTime", &pTimestamp, nil, &t39, kt, &eqTSl)
+var sJP4T = f("KeyAttributes", &iOwgy, &mOwgy, nil, kM, &eJP4T)
+var sZRei = f("MaxResults", &irV1P, nil, &t40, ki, &eZRei)
+var sZTB5 = f("NextToken", &iEW8R, nil, &t41, ks, &eZTB5)
+var sNWqp = s(&iNWqp, &mNWqp, nil, kT, &eNWqp)
+var sDRUt = f("StartTime", &pTimestamp, nil, nil, kt, &eDRUt)
+var skwin = f("EndTime", &pTimestamp, nil, nil, kt, &ekwin)
+var sQvzS = f("ServiceDependencies", &iaQgt, &maQgt, nil, kL, &eQvzS)
+var snBIE = f("NextToken", &iEW8R, nil, nil, ks, &enBIE)
+var spkX8 = s(&ipkX8, &mpkX8, nil, kT, &epkX8)
+var seRXG = f("StartTime", &pTimestamp, nil, &t38, kt, &eeRXG)
+var swBjc = f("EndTime", &pTimestamp, nil, &t39, kt, &ewBjc)
+var sT9ZX = f("KeyAttributes", &iOwgy, &mOwgy, nil, kM, &eT9ZX)
+var suBgQ = f("MaxResults", &iRwLI, nil, &t40, ki, &euBgQ)
+var sCq4D = f("NextToken", &iEW8R, nil, &t41, ks, &eCq4D)
+var s3xYW = s(&i3xYW, &m3xYW, nil, kT, &e3xYW)
+var sBE4j = f("StartTime", &pTimestamp, nil, nil, kt, &eBE4j)
+var sqcxA = f("EndTime", &pTimestamp, nil, nil, kt, &eqcxA)
+var sEPTI = f("ServiceDependents", &ilsv6, &mlsv6, nil, kL, &eEPTI)
+var sC980 = f("NextToken", &iEW8R, nil, nil, ks, &eC980)
+var soWZV = s(&ioWZV, &moWZV, nil, kT, &eoWZV)
+var sUnja = f("Id", &itFuK, nil, &t37, ks, &eUnja)
+var saM1Z = f("MaxResults", &i9z0V, nil, &t40, ki, &eaM1Z)
+var sgE5n = f("NextToken", &iEW8R, nil, &t41, ks, &egE5n)
+var st9vC = s(&it9vC, &mt9vC, nil, kT, &et9vC)
+var sFBYJ = f("ExclusionWindows", &iZdad, &mZdad, nil, kL, &eFBYJ)
+var slM5r = f("NextToken", &iEW8R, nil, nil, ks, &elM5r)
+var sDZxV = s(&iDZxV, &mDZxV, nil, kT, &eDZxV)
+var sHzLU = f("KeyAttributes", &iOwgy, &mOwgy, nil, kM, &eHzLU)
+var smL65 = f("OperationName", &irj76, nil, &t44, ks, &emL65)
+var suBmw = f("DependencyConfig", &iEZuR, &mEZuR, nil, kT, &euBmw)
+var s9Axx = f("MaxResults", &id7db, nil, &t40, ki, &e9Axx)
+var sqXLo = f("NextToken", &iEW8R, nil, &t41, ks, &eqXLo)
+var svP5P = f("MetricSourceTypes", &iYzvQ, &mYzvQ, nil, kL, &evP5P)
+var shO56 = f("IncludeLinkedAccounts", &pBoolean, nil, &t43, kz, &ehO56)
+var sueMb = f("SloOwnerAwsAccountId", &i4vtH, nil, &t45, ks, &eueMb)
+var s2lkv = f("MetricSource", &iuG9n, &muG9n, nil, kT, &e2lkv)
+var sKxkv = s(&iKxkv, &mKxkv, nil, kT, &eKxkv)
+var slind = f("SloSummaries", &iyvA2, &myvA2, nil, kL, &elind)
+var saqcO = f("NextToken", &iEW8R, nil, nil, ks, &eaqcO)
+var sNzC4 = s(&iNzC4, &mNzC4, nil, kT, &eNzC4)
+var scNQI = f("StartTime", &pTimestamp, nil, &t38, kt, &ecNQI)
+var sHAz5 = f("EndTime", &pTimestamp, nil, &t39, kt, &eHAz5)
+var sEEqK = f("KeyAttributes", &iOwgy, &mOwgy, nil, kM, &eEEqK)
+var sADAb = f("MaxResults", &iiioC, nil, &t40, ki, &eADAb)
+var sdmys = f("NextToken", &iEW8R, nil, &t41, ks, &edmys)
+var s1zK2 = s(&i1zK2, &m1zK2, nil, kT, &e1zK2)
+var sZptj = f("StartTime", &pTimestamp, nil, nil, kt, &eZptj)
+var sSvkt = f("EndTime", &pTimestamp, nil, nil, kt, &eSvkt)
+var skdHx = f("ServiceOperations", &iRPD5, &mRPD5, nil, kL, &ekdHx)
+var s64iL = f("NextToken", &iEW8R, nil, nil, ks, &e64iL)
+var sHhrT = s(&iHhrT, &mHhrT, nil, kT, &eHhrT)
+var sWZKE = f("StartTime", &pTimestamp, nil, &t38, kt, &eWZKE)
+var sbFm6 = f("EndTime", &pTimestamp, nil, &t39, kt, &ebFm6)
+var s5hLA = f("MaxResults", &iG3wV, nil, &t40, ki, &e5hLA)
+var sFjl0 = f("NextToken", &iEW8R, nil, &t41, ks, &eFjl0)
+var sqCmS = f("IncludeLinkedAccounts", &pBoolean, nil, &t43, kz, &eqCmS)
+var sHvLi = f("AwsAccountId", &i4vtH, nil, &t42, ks, &eHvLi)
+var s0nKC = s(&i0nKC, &m0nKC, nil, kT, &e0nKC)
+var sG4lX = f("StartTime", &pTimestamp, nil, nil, kt, &eG4lX)
+var sk7zK = f("EndTime", &pTimestamp, nil, nil, kt, &ek7zK)
+var sVWSz = f("ServiceSummaries", &iRvZv, &mRvZv, nil, kL, &eVWSz)
+var sxXzy = f("NextToken", &iEW8R, nil, nil, ks, &exXzy)
+var s20XG = s(&i20XG, &m20XG, nil, kT, &e20XG)
+var saEX3 = f("StartTime", &pTimestamp, nil, nil, kt, &eaEX3)
+var sqxSc = f("EndTime", &pTimestamp, nil, nil, kt, &eqxSc)
+var sXKeE = f("MaxResults", &iLeH6, nil, nil, ki, &eXKeE)
+var shQ6S = f("NextToken", &iEW8R, nil, nil, ks, &ehQ6S)
+var sWtOR = f("IncludeLinkedAccounts", &pBoolean, nil, nil, kz, &eWtOR)
+var s83CT = f("AwsAccountId", &i4vtH, nil, nil, ks, &e83CT)
+var sGYV1 = f("AttributeFilters", &iZ3mx, &mZ3mx, nil, kL, &eGYV1)
+var szYhO = s(&izYhO, &mzYhO, nil, kT, &ezYhO)
+var swJSq = f("StartTime", &pTimestamp, nil, nil, kt, &ewJSq)
+var sTlyH = f("EndTime", &pTimestamp, nil, nil, kt, &eTlyH)
+var s4iz0 = f("ServiceStates", &iJxSV, &mJxSV, nil, kL, &e4iz0)
+var slDpD = f("NextToken", &iEW8R, nil, nil, ks, &elDpD)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &i5dau, nil, &t46, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var sua4i = s(&iua4i, &mua4i, nil, kT, &eua4i)
+var slatB = f("GroupingAttributeDefinitions", &ihdES, &mhdES, nil, kL, &elatB)
+var svOtF = s(&ivOtF, &mvOtF, nil, kT, &evOtF)
+var s5rQZ = f("GroupingConfiguration", &ix9pi, &mx9pi, nil, kT, &e5rQZ)
+var s24hR = s(&i24hR, &m24hR, nil, kT, &e24hR)
+var soV2W = f("Service", &pString, nil, nil, ks, &eoV2W)
+var siqcJ = f("Environment", &pString, nil, nil, ks, &eiqcJ)
+var sUXKx = f("Configurations", &i2P2x, &m2P2x, nil, kL, &eUXKx)
+var sj2bd = s(&ij2bd, &mj2bd, nil, kT, &ej2bd)
+var sDWA4 = f("Service", &pString, nil, nil, ks, &eDWA4)
+var sqK4K = f("Environment", &pString, nil, nil, ks, &eqK4K)
+var sIeVe = f("UnprocessedStatusEvents", &iHlrg, &mHlrg, nil, kL, &eIeVe)
+var sxHFw = s(&ixHFw, nil, nil, kT, &exHFw)
+var skINV = s(&ikINV, nil, nil, kT, &ekINV)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &i5dau, nil, nil, ks, &eRXzc)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &i5dau, nil, nil, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var s8NeT = s(&i8NeT, &m8NeT, nil, kT, &e8NeT)
+var s8Y7f = f("Id", &itFuK, nil, &t37, ks, &e8Y7f)
+var sBUsa = f("Description", &iy38x, nil, nil, ks, &eBUsa)
+var sq5IG = f("SliConfig", &i5oT5, &m5oT5, nil, kT, &eq5IG)
+var sDTrA = f("RequestBasedSliConfig", &iLdHh, &mLdHh, nil, kT, &eDTrA)
+var s4N1F = f("Goal", &iXiQ5, &mXiQ5, nil, kT, &e4N1F)
+var s25Ei = f("BurnRateConfigurations", &i2mhd, &m2mhd, nil, kL, &e25Ei)
+var sRnbd = f("AutoInvestigationEnabled", &pBoolean, nil, nil, kz, &eRnbd)
+var sgNmn = s(&igNmn, &mgNmn, nil, kT, &egNmn)
+var shUDu = f("Slo", &i0gqp, &m0gqp, nil, kT, &ehUDu)
+
+var BatchDeleteInstrumentationConfigurations = &srgqk
+
+var BatchGetServiceLevelObjectiveBudgetReport = &scLUz
+
+var BatchUpdateExclusionWindows = &sfreo
+
+var CreateInstrumentationConfiguration = &sh7Zc
+
+var CreateServiceLevelObjective = &sI1yT
+
+var DeleteGroupingConfiguration = &sfCF5
+
+var DeleteInstrumentationConfiguration = &sG2Ae
+
+var DeleteServiceLevelObjective = &sKmon
+
+var GetInstrumentationConfiguration = &sbfbD
+
+var GetInstrumentationConfigurationStatus = &s2jDC
+
+var GetService = &sD06E
+
+var GetServiceLevelObjective = &syEFu
+
+var ListAuditFindings = &sTc9t
+
+var ListEntityEvents = &sf9BR
+
+var ListGroupingAttributeDefinitions = &sU9kv
+
+var ListInstrumentationConfigurations = &sVSg7
+
+var ListServiceDependencies = &sANKp
+
+var ListServiceDependents = &ssZ20
+
+var ListServiceLevelObjectiveExclusionWindows = &sWkcs
+
+var ListServiceLevelObjectives = &sfyW7
+
+var ListServiceOperations = &sd3qd
+
+var ListServices = &sJ36r
+
+var ListServiceStates = &s8SWu
+
+var ListTagsForResource = &sM9Sf
+
+var PutGroupingConfiguration = &sMdEi
+
+var ReportInstrumentationConfigurationStatus = &s3lPs
+
+var StartDiscovery = &sbOxq
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateServiceLevelObjective = &sVPGj
+
+var _ApplicationSignals = &s9zN5
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var _AccountId = &sB6R6
+
+var _AmazonResourceName = &s5dau
+
+var _Attainment = &ssbI7
+
+var _AttainmentGoal = &stoie
+
+var AttributeFilter = &sU7BU
+var AttributeFilter_AttributeFilterName = &svUfx
+var AttributeFilter_AttributeFilterValues = &somul
+
+var _AttributeFilterName = &sNOoH
+
+var _AttributeFilters = &sZ3mx
+var _AttributeFilters_member = &sLr5S
+
+var _AttributeFilterValue = &sYaOo
+
+var _AttributeFilterValues = &sGWmS
+var _AttributeFilterValues_member = &sZB8A
+
+var _AttributeMap = &shv3r
+var _AttributeMap_key = &sAo2R
+var _AttributeMap_value = &s3s5C
+
+var _AttributeMaps = &sewB0
+var _AttributeMaps_member = &sMo65
+
+var _Attributes = &sOwgy
+var _Attributes_key = &s33l8
+var _Attributes_value = &sIOXc
+
+var AuditFinding = &s5bPN
+var AuditFinding_KeyAttributes = &sQ6s8
+var AuditFinding_AuditorResults = &sTGzv
+var AuditFinding_Operation = &snFYO
+var AuditFinding_MetricGraph = &sLZGt
+var AuditFinding_DependencyGraph = &s7s70
+var AuditFinding_Type = &sOA5F
+
+var _AuditFindings = &s5VSq
+var _AuditFindings_member = &s1UaP
+
+var AuditorResult = &sDFw4
+var AuditorResult_Auditor = &sq4BH
+var AuditorResult_Description = &sS8YV
+var AuditorResult_Data = &scmTh
+var AuditorResult_Severity = &sKtPD
+
+var _AuditorResults = &sdc6L
+var _AuditorResults_member = &svnV6
+
+var _Auditors = &ssNDX
+var _Auditors_member = &soPuV
+
+var AuditTarget = &sWE9P
+var AuditTarget_Type = &s02Jg
+var AuditTarget_Data = &sEdN7
+
+var AuditTargetEntity = &szrhH
+var AuditTargetEntity_Service = &s0hkW
+var AuditTargetEntity_Slo = &sPBfQ
+var AuditTargetEntity_ServiceOperation = &sLH3f
+var AuditTargetEntity_Canary = &sHddN
+
+var _AuditTargets = &sCoAQ
+var _AuditTargets_member = &sA6of
+
+var _AwsAccountId = &s4vtH
+
+var BatchDeleteByResourceArns = &s8MeG
+var BatchDeleteByResourceArns_ResourceArns = &sxo97
+var BatchDeleteByResourceArns_InstrumentationType = &seYec
+
+var BatchDeleteDeletionTarget = &sTDlU
+var BatchDeleteDeletionTarget_Scope = &scqS9
+var BatchDeleteDeletionTarget_ResourceArns = &sC7c0
+
+var BatchDeleteError = &st8nA
+var BatchDeleteError_ResourceArn = &sQZx7
+var BatchDeleteError_Code = &s1BAA
+var BatchDeleteError_Message = &sjy78
+
+var BatchDeleteErrorCode = &seeAR
+var BatchDeleteErrorCode_RESOURCE_NOT_FOUND = &s3e7y
+var BatchDeleteErrorCode_ACCESS_DENIED = &sMgvx
+var BatchDeleteErrorCode_INTERNAL_SERVICE_ERROR = &ss8xJ
+
+var _BatchDeleteErrorList = &sef2T
+var _BatchDeleteErrorList_member = &s6w54
+
+var _BatchDeleteResourceArnList = &su4Mr
+var _BatchDeleteResourceArnList_member = &s7XEg
+
+var BatchDeleteScope = &szpFn
+var BatchDeleteScope_Service = &sEa8B
+var BatchDeleteScope_Environment = &sTGST
+var BatchDeleteScope_InstrumentationType = &sr2wi
+
+var BatchDeleteSuccessfulDeletion = &sTwcs
+var BatchDeleteSuccessfulDeletion_ResourceArn = &snC4N
+var BatchDeleteSuccessfulDeletion_SignalType = &sE7Ok
+var BatchDeleteSuccessfulDeletion_LocationHash = &sKbMi
+
+var _BatchDeleteSuccessfulDeletionList = &sFE2P
+var _BatchDeleteSuccessfulDeletionList_member = &s3ISj
+
+var BatchUpdateExclusionWindowsError = &sS7MY
+var BatchUpdateExclusionWindowsError_SloId = &s0JUM
+var BatchUpdateExclusionWindowsError_ErrorCode = &sZvrQ
+var BatchUpdateExclusionWindowsError_ErrorMessage = &sybNE
+
+var _BatchUpdateExclusionWindowsErrors = &s0sDJ
+var _BatchUpdateExclusionWindowsErrors_member = &sYUJF
+
+var _BudgetRequestsRemaining = &somB4
+
+var _BudgetSecondsRemaining = &sZviT
+
+var BurnRateConfiguration = &sVK5h
+var BurnRateConfiguration_LookBackWindowMinutes = &sXWZz
+
+var _BurnRateConfigurations = &s2mhd
+var _BurnRateConfigurations_member = &syrvj
+
+var _BurnRateLookBackWindowMinutes = &sPdx8
+
+var CalendarInterval = &sOjgF
+var CalendarInterval_StartTime = &snHPB
+var CalendarInterval_DurationUnit = &svFxX
+var CalendarInterval_Duration = &slWqy
+
+var _CalendarIntervalDuration = &s5iKs
+
+var CanaryEntity = &sSwUi
+var CanaryEntity_CanaryName = &sxRf0
+
+var CaptureConfiguration = &sl0Ri
+var CaptureConfiguration_CodeCapture = &snOd4
+
+var CaptureLimitsConfig = &s7iNL
+var CaptureLimitsConfig_MaxHits = &sd9w5
+var CaptureLimitsConfig_MaxStringLength = &s9yam
+var CaptureLimitsConfig_MaxCollectionWidth = &sjSH2
+var CaptureLimitsConfig_MaxCollectionDepth = &sGvXe
+var CaptureLimitsConfig_MaxStackFrames = &s7p6R
+var CaptureLimitsConfig_MaxStackTraceSize = &s7DXi
+var CaptureLimitsConfig_MaxObjectDepth = &s5X03
+var CaptureLimitsConfig_MaxFieldsPerObject = &sbNsC
+
+var ChangeEvent = &s1mLr
+var ChangeEvent_Timestamp = &sFAnq
+var ChangeEvent_AccountId = &sxDFl
+var ChangeEvent_Region = &sjLR9
+var ChangeEvent_Entity = &sgsYA
+var ChangeEvent_ChangeEventType = &sdeuY
+var ChangeEvent_EventId = &sKvCF
+var ChangeEvent_UserName = &suWvd
+var ChangeEvent_EventName = &svy0f
+
+var _ChangeEvents = &s2zEG
+var _ChangeEvents_member = &sEgPP
+
+var ChangeEventType = &sFbb3
+var ChangeEventType_DEPLOYMENT = &sjlzo
+var ChangeEventType_CONFIGURATION = &sj2ZL
+
+var CodeCaptureConfiguration = &s3Fd0
+var CodeCaptureConfiguration_CaptureArguments = &sI1ia
+var CodeCaptureConfiguration_CaptureReturn = &s6WIG
+var CodeCaptureConfiguration_CaptureStackTrace = &sT5Uw
+var CodeCaptureConfiguration_CaptureLocals = &su4zN
+var CodeCaptureConfiguration_CaptureLimits = &sICZA
+
+var CodeLocation = &smFs7
+var CodeLocation_Language = &skvYm
+var CodeLocation_CodeUnit = &s6WXl
+var CodeLocation_ClassName = &sHvUJ
+var CodeLocation_MethodName = &saitu
+var CodeLocation_FilePath = &sUjta
+var CodeLocation_LineNumber = &sel2Y
+
+var CompositeSliComponent = &shQWg
+var CompositeSliComponent_OperationName = &sYusR
+
+var _CompositeSliComponents = &sIiCU
+var _CompositeSliComponents_member = &srVmF
+
+var CompositeSliConfig = &sUOTE
+var CompositeSliConfig_SelectionConfig = &sXKBC
+var CompositeSliConfig_Components = &supzE
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var ConnectionType = &saPAp
+var ConnectionType_INDIRECT = &slk4a
+var ConnectionType_DIRECT = &sFVlO
+
+var _DataMap = &sTBXX
+var _DataMap_key = &sPzjq
+var _DataMap_value = &sOi91
+
+var DependencyConfig = &sEZuR
+var DependencyConfig_DependencyKeyAttributes = &sO5SQ
+var DependencyConfig_DependencyOperationName = &stuD7
+
+var DependencyGraph = &sJNao
+var DependencyGraph_Nodes = &sjzLj
+var DependencyGraph_Edges = &sYeJP
+
+var DetailLevel = &sj0HF
+var DetailLevel_BRIEF = &sI7QH
+var DetailLevel_DETAILED = &sFhsC
+
+var Dimension = &sDAGq
+var Dimension_Name = &s8SUs
+var Dimension_Value = &sUMkd
+
+var _DimensionName = &sy29z
+
+var _Dimensions = &s9lHz
+var _Dimensions_member = &sDVtb
+
+var _DimensionValue = &sFPtP
+
+var DurationUnit = &srgsT
+var DurationUnit_MINUTE = &suWag
+var DurationUnit_HOUR = &sCt22
+var DurationUnit_DAY = &sRhYA
+var DurationUnit_MONTH = &sFFMl
+
+var _DynamicInstrumentationAttributeFilterGroup = &s1ZuZ
+var _DynamicInstrumentationAttributeFilterGroup_key = &s9Dxb
+var _DynamicInstrumentationAttributeFilterGroup_value = &sq7fV
+
+var _DynamicInstrumentationAttributeFilters = &sPcOb
+var _DynamicInstrumentationAttributeFilters_member = &sZAwn
+
+var DynamicInstrumentationDeletionStatus = &sIghZ
+var DynamicInstrumentationDeletionStatus_DELETED = &sH7QP
+
+var DynamicInstrumentationSignalType = &sSsXg
+var DynamicInstrumentationSignalType_SNAPSHOT = &sED7d
+
+var Edge = &sMen0
+var Edge_SourceNodeId = &s4wP3
+var Edge_DestinationNodeId = &sVcra
+var Edge_Duration = &swC5d
+var Edge_ConnectionType = &s0vIX
+
+var _Edges = &sDRj8
+var _Edges_member = &sTFeU
+
+var EvaluationType = &sMslO
+var EvaluationType_PERIOD_BASED = &sQ9Sq
+var EvaluationType_REQUEST_BASED = &sTHVn
+
+var _ExclusionDuration = &ssI1E
+
+var _ExclusionReason = &sz4rY
+
+var ExclusionWindow = &sTyBx
+var ExclusionWindow_Window = &s4mE7
+var ExclusionWindow_StartTime = &sTCdF
+var ExclusionWindow_RecurrenceRule = &soxs5
+var ExclusionWindow_Reason = &sYZTc
+
+var _ExclusionWindowErrorCode = &snQda
+
+var _ExclusionWindowErrorMessage = &sO4GZ
+
+var _ExclusionWindows = &sZdad
+var _ExclusionWindows_member = &sYmIn
+
+var _Expression = &sky6H
+
+var _FaultDescription = &sb8VO
+
+var Goal = &sXiQ5
+var Goal_Interval = &srFDA
+var Goal_AttainmentGoal = &semBF
+var Goal_WarningThreshold = &sYkuN
+
+var _GroupIdentifier = &sRiZQ
+
+var GroupingAttributeDefinition = &sIYs7
+var GroupingAttributeDefinition_GroupingName = &s6h99
+var GroupingAttributeDefinition_GroupingSourceKeys = &s5TMX
+var GroupingAttributeDefinition_DefaultGroupingValue = &szIDa
+
+var _GroupingAttributeDefinitions = &shdES
+var _GroupingAttributeDefinitions_member = &sVCSM
+
+var GroupingConfiguration = &sx9pi
+var GroupingConfiguration_GroupingAttributeDefinitions = &sm4P9
+var GroupingConfiguration_UpdatedAt = &sRTF9
+
+var _GroupingSourceKeyStringList = &sXDUm
+var _GroupingSourceKeyStringList_member = &s30Ji
+
+var _GroupingString = &sHrV8
+
+var _GroupName = &sqcZb
+
+var _GroupSource = &sQScl
+
+var _GroupValue = &sbnq3
+
+var InstrumentationConfiguration = &savdY
+var InstrumentationConfiguration_InstrumentationType = &sPFj7
+var InstrumentationConfiguration_Service = &sGsPW
+var InstrumentationConfiguration_Environment = &sTcNi
+var InstrumentationConfiguration_SignalType = &sOHIQ
+var InstrumentationConfiguration_Location = &saFNG
+var InstrumentationConfiguration_LocationHash = &sRjQA
+var InstrumentationConfiguration_Description = &sB88t
+var InstrumentationConfiguration_ExpiresAt = &sxrbN
+var InstrumentationConfiguration_AttributeFilters = &sL2HG
+var InstrumentationConfiguration_CaptureConfiguration = &sPEAS
+var InstrumentationConfiguration_CreatedAt = &sYlEa
+var InstrumentationConfiguration_ARN = &sU2Cb
+
+var _InstrumentationConfigurationArn = &srVLy
+
+var InstrumentationConfigurationStatus = &s13Xg
+var InstrumentationConfigurationStatus_READY = &snaDd
+var InstrumentationConfigurationStatus_ERROR = &sPYEY
+var InstrumentationConfigurationStatus_ACTIVE = &sWh0D
+var InstrumentationConfigurationStatus_DISABLED = &svv0H
+
+var _InstrumentationConfigurationStatusList = &s2P2x
+var _InstrumentationConfigurationStatusList_member = &sszCi
+
+var InstrumentationConfigurationStatusReport = &sG5Pc
+var InstrumentationConfigurationStatusReport_InstrumentationType = &s8ZbK
+var InstrumentationConfigurationStatusReport_SignalType = &sGoQj
+var InstrumentationConfigurationStatusReport_LocationHash = &sB0HF
+var InstrumentationConfigurationStatusReport_Status = &sCo3D
+var InstrumentationConfigurationStatusReport_Time = &sWoIw
+var InstrumentationConfigurationStatusReport_ErrorCause = &s6eTj
+
+var _InstrumentationConfigurationsWithoutServiceEnv = &sUCNp
+var _InstrumentationConfigurationsWithoutServiceEnv_member = &snqqo
+
+var InstrumentationConfigurationWithoutServiceEnv = &sUoch
+var InstrumentationConfigurationWithoutServiceEnv_InstrumentationType = &sfkXf
+var InstrumentationConfigurationWithoutServiceEnv_SignalType = &sG80s
+var InstrumentationConfigurationWithoutServiceEnv_Location = &snXK4
+var InstrumentationConfigurationWithoutServiceEnv_LocationHash = &s3IMO
+var InstrumentationConfigurationWithoutServiceEnv_Description = &sUi6O
+var InstrumentationConfigurationWithoutServiceEnv_ExpiresAt = &sbCB8
+var InstrumentationConfigurationWithoutServiceEnv_AttributeFilters = &ssGLf
+var InstrumentationConfigurationWithoutServiceEnv_CaptureConfiguration = &sUIqr
+var InstrumentationConfigurationWithoutServiceEnv_CreatedAt = &sRCsd
+var InstrumentationConfigurationWithoutServiceEnv_ARN = &synBa
+
+var InstrumentationErrorCause = &s9Czs
+var InstrumentationErrorCause_FILE_NOT_FOUND = &soKos
+var InstrumentationErrorCause_METHOD_NOT_FOUND = &sbJr0
+var InstrumentationErrorCause_LINE_NOT_EXECUTABLE = &s7qeX
+var InstrumentationErrorCause_OVERLOADED_METHODS = &stNDU
+var InstrumentationErrorCause_LANGUAGE_MISMATCH = &sJ9Sl
+var InstrumentationErrorCause_RUNTIME_ERROR = &s1JWA
+
+var InstrumentationStatusEvent = &s1T7Y
+var InstrumentationStatusEvent_Time = &sVI7P
+var InstrumentationStatusEvent_ErrorCause = &s4fr5
+
+var _InstrumentationStatusEventList = &svpJ2
+var _InstrumentationStatusEventList_member = &sZbCu
+
+var InstrumentationType = &spoSj
+var InstrumentationType_BREAKPOINT = &selky
+var InstrumentationType_PROBE = &sEgCr
+
+var Interval = &sCFpS
+var Interval_RollingInterval = &sAxwn
+var Interval_CalendarInterval = &s0l6x
+
+var _KeyAttributeName = &st0Yb
+
+var _KeyAttributeValue = &sRqhy
+
+var _LatestChangeEvents = &sOnkz
+var _LatestChangeEvents_member = &sNcZf
+
+var _ListAuditFindingMaxResults = &sZMCs
+
+var _ListEntityEventsMaxResults = &sx5gl
+
+var _ListServiceDependenciesMaxResults = &srV1P
+
+var _ListServiceDependentsMaxResults = &sRwLI
+
+var _ListServiceLevelObjectiveExclusionWindowsMaxResults = &s9z0V
+
+var _ListServiceLevelObjectivesMaxResults = &sd7db
+
+var _ListServiceOperationMaxResults = &siioC
+
+var _ListServicesMaxResults = &sG3wV
+
+var _ListServiceStatesMaxResults = &sLeH6
+
+var Location = &ssUYP
+var Location_CodeLocation = &sdp4g
+
+var LocationIdentifier = &sXzK7
+var LocationIdentifier_CodeLocation = &s6EDQ
+var LocationIdentifier_LocationHash = &sntkd
+
+var _LogGroupReferences = &sKuVN
+var _LogGroupReferences_member = &swXTh
+
+var Metric = &s2AH4
+var Metric_Namespace = &s9agV
+var Metric_MetricName = &sOvrH
+var Metric_Dimensions = &sMUKj
+
+var _MetricDataQueries = &sS1pJ
+var _MetricDataQueries_member = &szXdA
+
+var MetricDataQuery = &s8chm
+var MetricDataQuery_Id = &s1BWA
+var MetricDataQuery_MetricStat = &sROko
+var MetricDataQuery_Expression = &sqidf
+var MetricDataQuery_Label = &sdTUp
+var MetricDataQuery_ReturnData = &sGymP
+var MetricDataQuery_Period = &spP1p
+var MetricDataQuery_AccountId = &sv2eL
+
+var _MetricExpression = &sbXU7
+
+var MetricGraph = &swuBT
+var MetricGraph_MetricDataQueries = &s9BZi
+var MetricGraph_StartTime = &sydzx
+var MetricGraph_EndTime = &s5nxo
+
+var _MetricId = &sD7wp
+
+var _MetricLabel = &sWLQW
+
+var _MetricName = &stfSC
+
+var MetricReference = &s3Wuw
+var MetricReference_Namespace = &sIdin
+var MetricReference_MetricType = &sFOBY
+var MetricReference_Dimensions = &sQ66c
+var MetricReference_MetricName = &s4DnJ
+var MetricReference_AccountId = &so79c
+
+var _MetricReferences = &saXXf
+var _MetricReferences_member = &s6926
+
+var MetricSource = &suG9n
+var MetricSource_MetricSourceKeyAttributes = &sFMyj
+var MetricSource_MetricSourceAttributes = &sbFGn
+
+var MetricSourceType = &sNzvx
+var MetricSourceType_SERVICE_OPERATION = &sVXWZ
+var MetricSourceType_CLOUDWATCH_METRIC = &syAAG
+var MetricSourceType_SERVICE_DEPENDENCY = &sQUNL
+var MetricSourceType_APPMONITOR = &sstbp
+var MetricSourceType_CANARY = &s0JpS
+var MetricSourceType_SERVICE = &sk68Y
+
+var _MetricSourceTypes = &sYzvQ
+var _MetricSourceTypes_member = &s1n28
+
+var MetricStat = &swhf3
+var MetricStat_Metric = &sF6FJ
+var MetricStat_Period = &s5Mzt
+var MetricStat_Stat = &sqjqk
+var MetricStat_Unit = &smK7L
+
+var _MetricType = &sthuB
+
+var MonitoredRequestCountMetricDataQueries = &sUfOn
+var MonitoredRequestCountMetricDataQueries_GoodCountMetric = &sS7d9
+var MonitoredRequestCountMetricDataQueries_BadCountMetric = &s4onK
+
+var _Namespace = &sjLFR
+
+var _NextToken = &sEW8R
+
+var Node = &sbhnx
+var Node_KeyAttributes = &skWj9
+var Node_Name = &sSwhb
+var Node_NodeId = &sTDPA
+var Node_Operation = &su00f
+var Node_Type = &siE5d
+var Node_Duration = &sfCyV
+var Node_Status = &sPrJH
+
+var _Nodes = &skMb5
+var _Nodes_member = &somiJ
+
+var _OperationName = &srj76
+
+var _Period = &sDUjC
+
+var ProgrammingLanguage = &s1J9Z
+var ProgrammingLanguage_JAVA = &sXYkM
+var ProgrammingLanguage_PYTHON = &sQopg
+var ProgrammingLanguage_JAVASCRIPT = &skaSk
+
+var RecurrenceRule = &swelC
+var RecurrenceRule_Expression = &sgin6
+
+var RequestBasedServiceLevelIndicator = &sgoNO
+var RequestBasedServiceLevelIndicator_RequestBasedSliMetric = &sOf9Z
+var RequestBasedServiceLevelIndicator_MetricThreshold = &sB0z4
+var RequestBasedServiceLevelIndicator_ComparisonOperator = &swdwA
+
+var RequestBasedServiceLevelIndicatorConfig = &sLdHh
+var RequestBasedServiceLevelIndicatorConfig_RequestBasedSliMetricConfig = &skBfO
+var RequestBasedServiceLevelIndicatorConfig_MetricThreshold = &sBa3U
+var RequestBasedServiceLevelIndicatorConfig_ComparisonOperator = &sq6YP
+
+var RequestBasedServiceLevelIndicatorMetric = &sgde4
+var RequestBasedServiceLevelIndicatorMetric_KeyAttributes = &sg3eQ
+var RequestBasedServiceLevelIndicatorMetric_OperationName = &siKZS
+var RequestBasedServiceLevelIndicatorMetric_MetricType = &s1UcB
+var RequestBasedServiceLevelIndicatorMetric_TotalRequestCountMetric = &sieyN
+var RequestBasedServiceLevelIndicatorMetric_MonitoredRequestCountMetric = &sWZXt
+var RequestBasedServiceLevelIndicatorMetric_DependencyConfig = &snQzy
+var RequestBasedServiceLevelIndicatorMetric_MetricSource = &sVevR
+var RequestBasedServiceLevelIndicatorMetric_CompositeSliConfig = &sZPwP
+
+var RequestBasedServiceLevelIndicatorMetricConfig = &sEFIb
+var RequestBasedServiceLevelIndicatorMetricConfig_KeyAttributes = &srkuc
+var RequestBasedServiceLevelIndicatorMetricConfig_OperationName = &sl6eP
+var RequestBasedServiceLevelIndicatorMetricConfig_MetricType = &sbxOO
+var RequestBasedServiceLevelIndicatorMetricConfig_TotalRequestCountMetric = &s7wH5
+var RequestBasedServiceLevelIndicatorMetricConfig_MonitoredRequestCountMetric = &sq1DI
+var RequestBasedServiceLevelIndicatorMetricConfig_DependencyConfig = &sPuBi
+var RequestBasedServiceLevelIndicatorMetricConfig_MetricSource = &sCC9w
+var RequestBasedServiceLevelIndicatorMetricConfig_MetricName = &sOPNz
+var RequestBasedServiceLevelIndicatorMetricConfig_CompositeSliConfig = &sgWX6
+
+var _ResourceId = &seUog
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_ResourceType = &szgDS
+var ResourceNotFoundException_ResourceId = &sPVt0
+var ResourceNotFoundException_Message = &sYgrR
+
+var _ResourceType = &sgfo9
+
+var _ReturnData = &sWFjJ
+
+var RollingInterval = &sfXPL
+var RollingInterval_DurationUnit = &sSFb1
+var RollingInterval_Duration = &sdLAn
+
+var _RollingIntervalDuration = &sKfSZ
+
+var SelectionConfig = &s0Vjq
+var SelectionConfig_Type = &sS8Bd
+var SelectionConfig_Pattern = &sJjeY
+
+var _SelectionPattern = &sTLwe
+
+var SelectionType = &stvVP
+var SelectionType_EXPLICIT = &sA9cx
+var SelectionType_PREFIX = &shNUX
+var SelectionType_REGEX = &s2RZu
+
+var Service = &siqQT
+var Service_KeyAttributes = &sJhHZ
+var Service_AttributeMaps = &siR8U
+var Service_ServiceGroups = &sqrcZ
+var Service_MetricReferences = &sikSc
+var Service_LogGroupReferences = &sBDBk
+
+var _ServiceDependencies = &saQgt
+var _ServiceDependencies_member = &sLD62
+
+var ServiceDependency = &s4ddZ
+var ServiceDependency_OperationName = &sWibA
+var ServiceDependency_DependencyKeyAttributes = &sOd5q
+var ServiceDependency_DependencyOperationName = &siBa5
+var ServiceDependency_MetricReferences = &sJJYb
+
+var ServiceDependent = &ss8fH
+var ServiceDependent_OperationName = &sMUdk
+var ServiceDependent_DependentKeyAttributes = &sez0i
+var ServiceDependent_DependentOperationName = &sb5MJ
+var ServiceDependent_MetricReferences = &sFAks
+
+var _ServiceDependents = &slsv6
+var _ServiceDependents_member = &sGf5b
+
+var ServiceEntity = &sfipE
+var ServiceEntity_Type = &sL752
+var ServiceEntity_Name = &sQ6Jz
+var ServiceEntity_Environment = &s172F
+var ServiceEntity_AwsAccountId = &sQniZ
+
+var _ServiceErrorMessage = &s5qlG
+
+var ServiceGroup = &sXWPK
+var ServiceGroup_GroupName = &sJqEn
+var ServiceGroup_GroupValue = &sitHi
+var ServiceGroup_GroupSource = &sngHz
+var ServiceGroup_GroupIdentifier = &szkDr
+
+var _ServiceGroups = &snwJc
+var _ServiceGroups_member = &sOmHU
+
+var ServiceLevelIndicator = &suDa7
+var ServiceLevelIndicator_SliMetric = &swEl1
+var ServiceLevelIndicator_MetricThreshold = &sx2z6
+var ServiceLevelIndicator_ComparisonOperator = &sQNfY
+
+var ServiceLevelIndicatorComparisonOperator = &sC55W
+var ServiceLevelIndicatorComparisonOperator_GREATER_THAN_OR_EQUAL_TO = &sLa2c
+var ServiceLevelIndicatorComparisonOperator_GREATER_THAN = &spH1n
+var ServiceLevelIndicatorComparisonOperator_LESS_THAN = &srYz4
+var ServiceLevelIndicatorComparisonOperator_LESS_THAN_OR_EQUAL_TO = &sD1Oz
+
+var ServiceLevelIndicatorConfig = &s5oT5
+var ServiceLevelIndicatorConfig_SliMetricConfig = &sXkFW
+var ServiceLevelIndicatorConfig_MetricThreshold = &s9rDy
+var ServiceLevelIndicatorConfig_ComparisonOperator = &sH1ml
+
+var ServiceLevelIndicatorMetric = &s5y7I
+var ServiceLevelIndicatorMetric_KeyAttributes = &srzID
+var ServiceLevelIndicatorMetric_OperationName = &szVuz
+var ServiceLevelIndicatorMetric_MetricType = &sGpBH
+var ServiceLevelIndicatorMetric_MetricDataQueries = &soSKD
+var ServiceLevelIndicatorMetric_DependencyConfig = &sSVDC
+var ServiceLevelIndicatorMetric_MetricSource = &scLUC
+var ServiceLevelIndicatorMetric_CompositeSliConfig = &sLNqR
+
+var ServiceLevelIndicatorMetricConfig = &sp6OR
+var ServiceLevelIndicatorMetricConfig_KeyAttributes = &su9hP
+var ServiceLevelIndicatorMetricConfig_OperationName = &sr3mn
+var ServiceLevelIndicatorMetricConfig_MetricType = &sjojW
+var ServiceLevelIndicatorMetricConfig_MetricName = &s9uMN
+var ServiceLevelIndicatorMetricConfig_Statistic = &ssnuC
+var ServiceLevelIndicatorMetricConfig_PeriodSeconds = &soNgT
+var ServiceLevelIndicatorMetricConfig_MetricSource = &skLXs
+var ServiceLevelIndicatorMetricConfig_MetricDataQueries = &s42vE
+var ServiceLevelIndicatorMetricConfig_DependencyConfig = &sIBRK
+var ServiceLevelIndicatorMetricConfig_CompositeSliConfig = &sokSR
+
+var _ServiceLevelIndicatorMetricThreshold = &siA5P
+
+var ServiceLevelIndicatorMetricType = &sCgdf
+var ServiceLevelIndicatorMetricType_LATENCY = &sxm9Q
+var ServiceLevelIndicatorMetricType_AVAILABILITY = &sursY
+
+var _ServiceLevelIndicatorStatistic = &ssKhk
+
+var ServiceLevelObjective = &s0gqp
+var ServiceLevelObjective_Arn = &srfGD
+var ServiceLevelObjective_Name = &sAuwx
+var ServiceLevelObjective_Description = &sYocu
+var ServiceLevelObjective_CreatedTime = &sfLD8
+var ServiceLevelObjective_LastUpdatedTime = &sif3C
+var ServiceLevelObjective_Sli = &s4XNT
+var ServiceLevelObjective_RequestBasedSli = &sJEj2
+var ServiceLevelObjective_EvaluationType = &sv8bP
+var ServiceLevelObjective_Goal = &sZJPx
+var ServiceLevelObjective_BurnRateConfigurations = &s9afL
+var ServiceLevelObjective_MetricSourceType = &sKwb9
+var ServiceLevelObjective_AutoInvestigationEnabled = &syqaa
+
+var _ServiceLevelObjectiveArn = &swWYg
+
+var ServiceLevelObjectiveBudgetReport = &sxU2a
+var ServiceLevelObjectiveBudgetReport_Arn = &scpE9
+var ServiceLevelObjectiveBudgetReport_Name = &sUoiu
+var ServiceLevelObjectiveBudgetReport_EvaluationType = &sBUC8
+var ServiceLevelObjectiveBudgetReport_BudgetStatus = &sNvk4
+var ServiceLevelObjectiveBudgetReport_Attainment = &sSd6V
+var ServiceLevelObjectiveBudgetReport_TotalBudgetSeconds = &strdH
+var ServiceLevelObjectiveBudgetReport_BudgetSecondsRemaining = &sldQ8
+var ServiceLevelObjectiveBudgetReport_TotalBudgetRequests = &smbwx
+var ServiceLevelObjectiveBudgetReport_BudgetRequestsRemaining = &soGmK
+var ServiceLevelObjectiveBudgetReport_Sli = &sUCzK
+var ServiceLevelObjectiveBudgetReport_RequestBasedSli = &skL1o
+var ServiceLevelObjectiveBudgetReport_Goal = &sDwxL
+
+var ServiceLevelObjectiveBudgetReportError = &slKgV
+var ServiceLevelObjectiveBudgetReportError_Name = &sYKzS
+var ServiceLevelObjectiveBudgetReportError_Arn = &sLPaT
+var ServiceLevelObjectiveBudgetReportError_ErrorCode = &st7q5
+var ServiceLevelObjectiveBudgetReportError_ErrorMessage = &sh5Iq
+
+var _ServiceLevelObjectiveBudgetReportErrorCode = &snHfG
+
+var _ServiceLevelObjectiveBudgetReportErrorMessage = &sKcXn
+
+var _ServiceLevelObjectiveBudgetReportErrors = &sXvzq
+var _ServiceLevelObjectiveBudgetReportErrors_member = &sf2p5
+
+var _ServiceLevelObjectiveBudgetReports = &sokIc
+var _ServiceLevelObjectiveBudgetReports_member = &sVerg
+
+var ServiceLevelObjectiveBudgetStatus = &smu16
+var ServiceLevelObjectiveBudgetStatus_OK = &sT0Si
+var ServiceLevelObjectiveBudgetStatus_WARNING = &sijVW
+var ServiceLevelObjectiveBudgetStatus_BREACHED = &sRGdm
+var ServiceLevelObjectiveBudgetStatus_INSUFFICIENT_DATA = &s9IU5
+
+var _ServiceLevelObjectiveDescription = &sy38x
+
+var ServiceLevelObjectiveEntity = &svndT
+var ServiceLevelObjectiveEntity_SloName = &sK65O
+var ServiceLevelObjectiveEntity_SloArn = &sWwon
+
+var _ServiceLevelObjectiveId = &stFuK
+
+var _ServiceLevelObjectiveIds = &s42FB
+var _ServiceLevelObjectiveIds_member = &sBZm8
+
+var _ServiceLevelObjectiveName = &sOJYh
+
+var _ServiceLevelObjectiveSummaries = &syvA2
+var _ServiceLevelObjectiveSummaries_member = &s6nVi
+
+var ServiceLevelObjectiveSummary = &so9Oq
+var ServiceLevelObjectiveSummary_Arn = &szXcU
+var ServiceLevelObjectiveSummary_Name = &sVpmy
+var ServiceLevelObjectiveSummary_KeyAttributes = &sjRoo
+var ServiceLevelObjectiveSummary_OperationName = &s8IIh
+var ServiceLevelObjectiveSummary_DependencyConfig = &sZG2j
+var ServiceLevelObjectiveSummary_CreatedTime = &szUu8
+var ServiceLevelObjectiveSummary_EvaluationType = &swXzJ
+var ServiceLevelObjectiveSummary_MetricSourceType = &sIFzE
+var ServiceLevelObjectiveSummary_MetricSource = &shKGi
+var ServiceLevelObjectiveSummary_CompositeSliConfig = &sQUsr
+
+var ServiceOperation = &s0TBb
+var ServiceOperation_Name = &skJzu
+var ServiceOperation_MetricReferences = &sehLP
+
+var ServiceOperationEntity = &sIok6
+var ServiceOperationEntity_Service = &svOOX
+var ServiceOperationEntity_Operation = &sYSyq
+var ServiceOperationEntity_MetricType = &sV3Ug
+
+var _ServiceOperations = &sRPD5
+var _ServiceOperations_member = &sae4G
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+
+var ServiceState = &sf4oK
+var ServiceState_AttributeFilters = &s6QMa
+var ServiceState_Service = &sKPzp
+var ServiceState_LatestChangeEvents = &sTg1K
+
+var _ServiceStates = &sJxSV
+var _ServiceStates_member = &suTfz
+
+var _ServiceSummaries = &sRvZv
+var _ServiceSummaries_member = &scoBi
+
+var ServiceSummary = &s2flm
+var ServiceSummary_KeyAttributes = &sICWu
+var ServiceSummary_AttributeMaps = &sm6KK
+var ServiceSummary_MetricReferences = &sxQd8
+var ServiceSummary_ServiceGroups = &syjsf
+
+var Severity = &s9OxQ
+var Severity_CRITICAL = &s9wpI
+var Severity_HIGH = &srLK3
+var Severity_MEDIUM = &sFUsB
+var Severity_LOW = &sw7BW
+var Severity_NONE = &svXss
+
+var _SLIPeriodSeconds = &sf1d2
+
+var StandardUnit = &skBsB
+var StandardUnit_MICROSECONDS = &s9V1d
+var StandardUnit_MILLISECONDS = &skp70
+var StandardUnit_SECONDS = &sLPU2
+var StandardUnit_BYTES = &sgMZ1
+var StandardUnit_KILOBYTES = &ssEeP
+var StandardUnit_MEGABYTES = &sgHtt
+var StandardUnit_GIGABYTES = &sEKzf
+var StandardUnit_TERABYTES = &sdMNY
+var StandardUnit_BITS = &sxVoz
+var StandardUnit_KILOBITS = &sdkXP
+var StandardUnit_MEGABITS = &sd7zY
+var StandardUnit_GIGABITS = &sSS1h
+var StandardUnit_TERABITS = &sf4fi
+var StandardUnit_PERCENT = &sUBWx
+var StandardUnit_COUNT = &s3hw6
+var StandardUnit_BYTES_SECOND = &sPLT4
+var StandardUnit_KILOBYTES_SECOND = &sxQ2U
+var StandardUnit_MEGABYTES_SECOND = &sgbfT
+var StandardUnit_GIGABYTES_SECOND = &s4leo
+var StandardUnit_TERABYTES_SECOND = &snKN3
+var StandardUnit_BITS_SECOND = &s9rox
+var StandardUnit_KILOBITS_SECOND = &sQsjb
+var StandardUnit_MEGABITS_SECOND = &sRpy7
+var StandardUnit_GIGABITS_SECOND = &sfiUP
+var StandardUnit_TERABITS_SECOND = &sb98I
+var StandardUnit_COUNT_SECOND = &sL8oh
+var StandardUnit_NONE = &s2yYg
+
+var _Stat = &s8IwI
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var _TotalBudgetRequests = &sG7MU
+
+var _TotalBudgetSeconds = &s1Vzt
+
+var UnprocessedStatusEvent = &slF1w
+var UnprocessedStatusEvent_InstrumentationType = &sKy7N
+var UnprocessedStatusEvent_SignalType = &sLF3E
+var UnprocessedStatusEvent_LocationHash = &sbYB4
+var UnprocessedStatusEvent_Status = &sbCs9
+var UnprocessedStatusEvent_Time = &scFW3
+var UnprocessedStatusEvent_FailedReason = &scIgJ
+
+var UnprocessedStatusEventFailureReason = &sRAKS
+var UnprocessedStatusEventFailureReason_THROTTLED = &ss0O9
+var UnprocessedStatusEventFailureReason_INTERNAL_ERROR = &sSdR8
+var UnprocessedStatusEventFailureReason_VALIDATION_ERROR = &sOkNl
+
+var _UnprocessedStatusEventList = &sHlrg
+var _UnprocessedStatusEventList_member = &s6Doa
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var _ValidationExceptionMessage = &syiO0
+
+var _WarningThreshold = &sovnE
+
+var Window = &sVTcC
+var Window_DurationUnit = &so5KD
+var Window_Duration = &sAWkl
+
+var BatchDeleteInstrumentationConfigurationsRequest = &syiAL
+var BatchDeleteInstrumentationConfigurationsRequest_DeletionTarget = &sAd3X
+
+var BatchDeleteInstrumentationConfigurationsResponse = &sOmR4
+var BatchDeleteInstrumentationConfigurationsResponse_DeletedCount = &sACGe
+var BatchDeleteInstrumentationConfigurationsResponse_SuccessfulDeletions = &sZjpv
+var BatchDeleteInstrumentationConfigurationsResponse_Errors = &sgQUY
+
+var BatchGetServiceLevelObjectiveBudgetReportInput = &sl2Nt
+var BatchGetServiceLevelObjectiveBudgetReportInput_Timestamp = &spsxM
+var BatchGetServiceLevelObjectiveBudgetReportInput_SloIds = &szoni
+
+var BatchGetServiceLevelObjectiveBudgetReportOutput = &sQu64
+var BatchGetServiceLevelObjectiveBudgetReportOutput_Timestamp = &sL8uc
+var BatchGetServiceLevelObjectiveBudgetReportOutput_Reports = &svDrR
+var BatchGetServiceLevelObjectiveBudgetReportOutput_Errors = &sVxoU
+
+var BatchUpdateExclusionWindowsInput = &s1nno
+var BatchUpdateExclusionWindowsInput_SloIds = &sr5rt
+var BatchUpdateExclusionWindowsInput_AddExclusionWindows = &sJ6tQ
+var BatchUpdateExclusionWindowsInput_RemoveExclusionWindows = &snJRV
+
+var BatchUpdateExclusionWindowsOutput = &siQL0
+var BatchUpdateExclusionWindowsOutput_SloIds = &sM2md
+var BatchUpdateExclusionWindowsOutput_Errors = &spxrE
+
+var CreateInstrumentationConfigurationRequest = &scQEI
+var CreateInstrumentationConfigurationRequest_InstrumentationType = &sYThs
+var CreateInstrumentationConfigurationRequest_Service = &sTUdl
+var CreateInstrumentationConfigurationRequest_Environment = &sYMaX
+var CreateInstrumentationConfigurationRequest_SignalType = &sZJMB
+var CreateInstrumentationConfigurationRequest_Location = &s0xk7
+var CreateInstrumentationConfigurationRequest_Description = &sQ8LH
+var CreateInstrumentationConfigurationRequest_ExpiresAt = &shYOO
+var CreateInstrumentationConfigurationRequest_AttributeFilters = &sRNiP
+var CreateInstrumentationConfigurationRequest_CaptureConfiguration = &swgqj
+var CreateInstrumentationConfigurationRequest_Tags = &slUqn
+
+var CreateInstrumentationConfigurationResponse = &sCKpT
+var CreateInstrumentationConfigurationResponse_InstrumentationType = &slPZP
+var CreateInstrumentationConfigurationResponse_Service = &sH2na
+var CreateInstrumentationConfigurationResponse_Environment = &sXH04
+var CreateInstrumentationConfigurationResponse_SignalType = &smBCv
+var CreateInstrumentationConfigurationResponse_Location = &sZaa2
+var CreateInstrumentationConfigurationResponse_LocationHash = &saIGE
+var CreateInstrumentationConfigurationResponse_Description = &s1LXG
+var CreateInstrumentationConfigurationResponse_ExpiresAt = &sH2ke
+var CreateInstrumentationConfigurationResponse_AttributeFilters = &shea1
+var CreateInstrumentationConfigurationResponse_CaptureConfiguration = &skFDP
+var CreateInstrumentationConfigurationResponse_CreatedAt = &sISqR
+var CreateInstrumentationConfigurationResponse_ARN = &skCV6
+
+var CreateServiceLevelObjectiveInput = &sKt71
+var CreateServiceLevelObjectiveInput_Name = &sHmVj
+var CreateServiceLevelObjectiveInput_Description = &sTjrl
+var CreateServiceLevelObjectiveInput_SliConfig = &smtnl
+var CreateServiceLevelObjectiveInput_RequestBasedSliConfig = &s09eu
+var CreateServiceLevelObjectiveInput_Goal = &szrIT
+var CreateServiceLevelObjectiveInput_Tags = &srdvF
+var CreateServiceLevelObjectiveInput_BurnRateConfigurations = &sI2m5
+var CreateServiceLevelObjectiveInput_CreateRecommendedSlo = &sGMpy
+var CreateServiceLevelObjectiveInput_AutoInvestigationEnabled = &sdqzS
+
+var CreateServiceLevelObjectiveOutput = &sYdZP
+var CreateServiceLevelObjectiveOutput_Slo = &sKjyS
+
+var DeleteGroupingConfigurationOutput = &sREgk
+
+var DeleteInstrumentationConfigurationRequest = &sPV4O
+var DeleteInstrumentationConfigurationRequest_InstrumentationType = &soIcb
+var DeleteInstrumentationConfigurationRequest_Service = &sftBI
+var DeleteInstrumentationConfigurationRequest_Environment = &sNqov
+var DeleteInstrumentationConfigurationRequest_SignalType = &svkN0
+var DeleteInstrumentationConfigurationRequest_LocationIdentifier = &srlEB
+
+var DeleteInstrumentationConfigurationResponse = &sddve
+var DeleteInstrumentationConfigurationResponse_DeletionStatus = &sSvFi
+
+var DeleteServiceLevelObjectiveInput = &supV9
+var DeleteServiceLevelObjectiveInput_Id = &suCGI
+
+var DeleteServiceLevelObjectiveOutput = &sbSCM
+
+var GetInstrumentationConfigurationRequest = &s44n7
+var GetInstrumentationConfigurationRequest_InstrumentationType = &sSDc0
+var GetInstrumentationConfigurationRequest_Service = &sf5Z0
+var GetInstrumentationConfigurationRequest_Environment = &s3PMe
+var GetInstrumentationConfigurationRequest_SignalType = &slV9p
+var GetInstrumentationConfigurationRequest_LocationIdentifier = &sj0o2
+
+var GetInstrumentationConfigurationResponse = &sFXC9
+var GetInstrumentationConfigurationResponse_Configuration = &sZgYo
+
+var GetInstrumentationConfigurationStatusRequest = &sU9vo
+var GetInstrumentationConfigurationStatusRequest_InstrumentationType = &sfEP9
+var GetInstrumentationConfigurationStatusRequest_Service = &spRzi
+var GetInstrumentationConfigurationStatusRequest_Environment = &sMSBf
+var GetInstrumentationConfigurationStatusRequest_SignalType = &srkmT
+var GetInstrumentationConfigurationStatusRequest_LocationIdentifier = &sL360
+var GetInstrumentationConfigurationStatusRequest_Status = &sQ2po
+var GetInstrumentationConfigurationStatusRequest_StartTime = &sLUvL
+var GetInstrumentationConfigurationStatusRequest_EndTime = &sACPf
+var GetInstrumentationConfigurationStatusRequest_MaxResults = &sH6DV
+var GetInstrumentationConfigurationStatusRequest_NextToken = &sJI3l
+
+var GetInstrumentationConfigurationStatusResponse = &sHVpt
+var GetInstrumentationConfigurationStatusResponse_Service = &s8ETE
+var GetInstrumentationConfigurationStatusResponse_Environment = &smjSJ
+var GetInstrumentationConfigurationStatusResponse_SignalType = &syBCl
+var GetInstrumentationConfigurationStatusResponse_Location = &sGckB
+var GetInstrumentationConfigurationStatusResponse_Status = &srrlL
+var GetInstrumentationConfigurationStatusResponse_Events = &sO8ob
+var GetInstrumentationConfigurationStatusResponse_NextToken = &sbB1t
+
+var GetServiceInput = &sVJmL
+var GetServiceInput_StartTime = &sdJwR
+var GetServiceInput_EndTime = &st5Ck
+var GetServiceInput_KeyAttributes = &stwOt
+
+var GetServiceLevelObjectiveInput = &sONvQ
+var GetServiceLevelObjectiveInput_Id = &s5fp7
+
+var GetServiceLevelObjectiveOutput = &s3smZ
+var GetServiceLevelObjectiveOutput_Slo = &sUBAI
+
+var GetServiceOutput = &s9pyt
+var GetServiceOutput_Service = &ssQCG
+var GetServiceOutput_StartTime = &sFpaA
+var GetServiceOutput_EndTime = &sltaq
+var GetServiceOutput_LogGroupReferences = &sealW
+
+var ListAuditFindingsInput = &sBhdm
+var ListAuditFindingsInput_StartTime = &sg2C0
+var ListAuditFindingsInput_EndTime = &sjQQs
+var ListAuditFindingsInput_Auditors = &sILTo
+var ListAuditFindingsInput_AuditTargets = &sF4kx
+var ListAuditFindingsInput_DetailLevel = &sFnD6
+var ListAuditFindingsInput_NextToken = &ssRVV
+var ListAuditFindingsInput_MaxResults = &sSmPE
+
+var ListAuditFindingsOutput = &sxzpa
+var ListAuditFindingsOutput_StartTime = &sQcE9
+var ListAuditFindingsOutput_EndTime = &s3BiQ
+var ListAuditFindingsOutput_AuditFindings = &sfNpH
+var ListAuditFindingsOutput_NextToken = &s7aOU
+
+var ListEntityEventsInput = &sjxIN
+var ListEntityEventsInput_Entity = &sUTEL
+var ListEntityEventsInput_StartTime = &sCbpq
+var ListEntityEventsInput_EndTime = &sG4Zk
+var ListEntityEventsInput_MaxResults = &sxySR
+var ListEntityEventsInput_NextToken = &snaki
+
+var ListEntityEventsOutput = &sQuPY
+var ListEntityEventsOutput_StartTime = &sG7tB
+var ListEntityEventsOutput_EndTime = &sW5eh
+var ListEntityEventsOutput_ChangeEvents = &svhCf
+var ListEntityEventsOutput_NextToken = &spDjA
+
+var ListGroupingAttributeDefinitionsInput = &sZS4b
+var ListGroupingAttributeDefinitionsInput_NextToken = &sUkNc
+var ListGroupingAttributeDefinitionsInput_AwsAccountId = &sh3Ik
+var ListGroupingAttributeDefinitionsInput_IncludeLinkedAccounts = &smtlo
+
+var ListGroupingAttributeDefinitionsOutput = &s9z7g
+var ListGroupingAttributeDefinitionsOutput_GroupingAttributeDefinitions = &sCyiQ
+var ListGroupingAttributeDefinitionsOutput_UpdatedAt = &sk9n0
+var ListGroupingAttributeDefinitionsOutput_NextToken = &s5iW9
+
+var ListInstrumentationConfigurationsRequest = &ss47M
+var ListInstrumentationConfigurationsRequest_Service = &sfQdf
+var ListInstrumentationConfigurationsRequest_Environment = &ssB0s
+var ListInstrumentationConfigurationsRequest_InstrumentationType = &sXXrt
+var ListInstrumentationConfigurationsRequest_SyncedAt = &sLuD3
+var ListInstrumentationConfigurationsRequest_MaxResults = &sqll2
+var ListInstrumentationConfigurationsRequest_NextToken = &sEwVL
+
+var InstrumentationConfigurationsPage = &saLfy
+var InstrumentationConfigurationsPage_Service = &senFJ
+var InstrumentationConfigurationsPage_Environment = &sFMK1
+var InstrumentationConfigurationsPage_Changed = &s42WO
+var InstrumentationConfigurationsPage_LatestConfigurations = &scz3W
+var InstrumentationConfigurationsPage_SyncedAt = &saSB7
+var InstrumentationConfigurationsPage_SyncInterval = &sty1C
+var InstrumentationConfigurationsPage_NextToken = &sFzxQ
+
+var ListServiceDependenciesInput = &sTOUr
+var ListServiceDependenciesInput_StartTime = &svziE
+var ListServiceDependenciesInput_EndTime = &sqTSl
+var ListServiceDependenciesInput_KeyAttributes = &sJP4T
+var ListServiceDependenciesInput_MaxResults = &sZRei
+var ListServiceDependenciesInput_NextToken = &sZTB5
+
+var ListServiceDependenciesOutput = &sNWqp
+var ListServiceDependenciesOutput_StartTime = &sDRUt
+var ListServiceDependenciesOutput_EndTime = &skwin
+var ListServiceDependenciesOutput_ServiceDependencies = &sQvzS
+var ListServiceDependenciesOutput_NextToken = &snBIE
+
+var ListServiceDependentsInput = &spkX8
+var ListServiceDependentsInput_StartTime = &seRXG
+var ListServiceDependentsInput_EndTime = &swBjc
+var ListServiceDependentsInput_KeyAttributes = &sT9ZX
+var ListServiceDependentsInput_MaxResults = &suBgQ
+var ListServiceDependentsInput_NextToken = &sCq4D
+
+var ListServiceDependentsOutput = &s3xYW
+var ListServiceDependentsOutput_StartTime = &sBE4j
+var ListServiceDependentsOutput_EndTime = &sqcxA
+var ListServiceDependentsOutput_ServiceDependents = &sEPTI
+var ListServiceDependentsOutput_NextToken = &sC980
+
+var ListServiceLevelObjectiveExclusionWindowsInput = &soWZV
+var ListServiceLevelObjectiveExclusionWindowsInput_Id = &sUnja
+var ListServiceLevelObjectiveExclusionWindowsInput_MaxResults = &saM1Z
+var ListServiceLevelObjectiveExclusionWindowsInput_NextToken = &sgE5n
+
+var ListServiceLevelObjectiveExclusionWindowsOutput = &st9vC
+var ListServiceLevelObjectiveExclusionWindowsOutput_ExclusionWindows = &sFBYJ
+var ListServiceLevelObjectiveExclusionWindowsOutput_NextToken = &slM5r
+
+var ListServiceLevelObjectivesInput = &sDZxV
+var ListServiceLevelObjectivesInput_KeyAttributes = &sHzLU
+var ListServiceLevelObjectivesInput_OperationName = &smL65
+var ListServiceLevelObjectivesInput_DependencyConfig = &suBmw
+var ListServiceLevelObjectivesInput_MaxResults = &s9Axx
+var ListServiceLevelObjectivesInput_NextToken = &sqXLo
+var ListServiceLevelObjectivesInput_MetricSourceTypes = &svP5P
+var ListServiceLevelObjectivesInput_IncludeLinkedAccounts = &shO56
+var ListServiceLevelObjectivesInput_SloOwnerAwsAccountId = &sueMb
+var ListServiceLevelObjectivesInput_MetricSource = &s2lkv
+
+var ListServiceLevelObjectivesOutput = &sKxkv
+var ListServiceLevelObjectivesOutput_SloSummaries = &slind
+var ListServiceLevelObjectivesOutput_NextToken = &saqcO
+
+var ListServiceOperationsInput = &sNzC4
+var ListServiceOperationsInput_StartTime = &scNQI
+var ListServiceOperationsInput_EndTime = &sHAz5
+var ListServiceOperationsInput_KeyAttributes = &sEEqK
+var ListServiceOperationsInput_MaxResults = &sADAb
+var ListServiceOperationsInput_NextToken = &sdmys
+
+var ListServiceOperationsOutput = &s1zK2
+var ListServiceOperationsOutput_StartTime = &sZptj
+var ListServiceOperationsOutput_EndTime = &sSvkt
+var ListServiceOperationsOutput_ServiceOperations = &skdHx
+var ListServiceOperationsOutput_NextToken = &s64iL
+
+var ListServicesInput = &sHhrT
+var ListServicesInput_StartTime = &sWZKE
+var ListServicesInput_EndTime = &sbFm6
+var ListServicesInput_MaxResults = &s5hLA
+var ListServicesInput_NextToken = &sFjl0
+var ListServicesInput_IncludeLinkedAccounts = &sqCmS
+var ListServicesInput_AwsAccountId = &sHvLi
+
+var ListServicesOutput = &s0nKC
+var ListServicesOutput_StartTime = &sG4lX
+var ListServicesOutput_EndTime = &sk7zK
+var ListServicesOutput_ServiceSummaries = &sVWSz
+var ListServicesOutput_NextToken = &sxXzy
+
+var ListServiceStatesInput = &s20XG
+var ListServiceStatesInput_StartTime = &saEX3
+var ListServiceStatesInput_EndTime = &sqxSc
+var ListServiceStatesInput_MaxResults = &sXKeE
+var ListServiceStatesInput_NextToken = &shQ6S
+var ListServiceStatesInput_IncludeLinkedAccounts = &sWtOR
+var ListServiceStatesInput_AwsAccountId = &s83CT
+var ListServiceStatesInput_AttributeFilters = &sGYV1
+
+var ListServiceStatesOutput = &szYhO
+var ListServiceStatesOutput_StartTime = &swJSq
+var ListServiceStatesOutput_EndTime = &sTlyH
+var ListServiceStatesOutput_ServiceStates = &s4iz0
+var ListServiceStatesOutput_NextToken = &slDpD
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var PutGroupingConfigurationInput = &sua4i
+var PutGroupingConfigurationInput_GroupingAttributeDefinitions = &slatB
+
+var PutGroupingConfigurationOutput = &svOtF
+var PutGroupingConfigurationOutput_GroupingConfiguration = &s5rQZ
+
+var ReportInstrumentationConfigurationStatusRequest = &s24hR
+var ReportInstrumentationConfigurationStatusRequest_Service = &soV2W
+var ReportInstrumentationConfigurationStatusRequest_Environment = &siqcJ
+var ReportInstrumentationConfigurationStatusRequest_Configurations = &sUXKx
+
+var ReportInstrumentationConfigurationStatusResponse = &sj2bd
+var ReportInstrumentationConfigurationStatusResponse_Service = &sDWA4
+var ReportInstrumentationConfigurationStatusResponse_Environment = &sqK4K
+var ReportInstrumentationConfigurationStatusResponse_UnprocessedStatusEvents = &sIeVe
+
+var StartDiscoveryInput = &sxHFw
+
+var StartDiscoveryOutput = &skINV
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateServiceLevelObjectiveInput = &s8NeT
+var UpdateServiceLevelObjectiveInput_Id = &s8Y7f
+var UpdateServiceLevelObjectiveInput_Description = &sBUsa
+var UpdateServiceLevelObjectiveInput_SliConfig = &sq5IG
+var UpdateServiceLevelObjectiveInput_RequestBasedSliConfig = &sDTrA
+var UpdateServiceLevelObjectiveInput_Goal = &s4N1F
+var UpdateServiceLevelObjectiveInput_BurnRateConfigurations = &s25Ei
+var UpdateServiceLevelObjectiveInput_AutoInvestigationEnabled = &sRnbd
+
+var UpdateServiceLevelObjectiveOutput = &sgNmn
+var UpdateServiceLevelObjectiveOutput_Slo = &shUDu
+
+var ApplicationSignals = &smithy.ServiceSchema{Schema: &s9zN5, Version: "2024-04-15"}

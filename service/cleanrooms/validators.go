@@ -3039,6 +3039,71 @@ func validateConfiguredTableAnalysisRulePolicyV1(v types.ConfiguredTableAnalysis
 	}
 }
 
+func validateDatabricksConnectionType(v types.DatabricksConnectionType) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DatabricksConnectionType"}
+	switch uv := v.(type) {
+	case *types.DatabricksConnectionTypeMemberDeltaSharing:
+		if err := validateDatabricksDeltaSharingConnection(&uv.Value); err != nil {
+			invalidParams.AddNested("[deltaSharing]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateDatabricksDeltaSharingConnection(v *types.DatabricksDeltaSharingConnection) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DatabricksDeltaSharingConnection"}
+	if v.DeltaShareEndpoint == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DeltaShareEndpoint"))
+	}
+	if v.ShareName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ShareName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateDatabricksTableReference(v *types.DatabricksTableReference) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DatabricksTableReference"}
+	if v.SchemaName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SchemaName"))
+	}
+	if v.TableName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TableName"))
+	}
+	if v.WorkspaceUrl == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("WorkspaceUrl"))
+	}
+	if v.ConnectionType == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ConnectionType"))
+	} else if v.ConnectionType != nil {
+		if err := validateDatabricksConnectionType(v.ConnectionType); err != nil {
+			invalidParams.AddNested("ConnectionType", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateDataEncryptionMetadata(v *types.DataEncryptionMetadata) error {
 	if v == nil {
 		return nil
@@ -3323,6 +3388,25 @@ func validateIntermediateTableColumnList(v []types.IntermediateTableColumn) erro
 		if err := validateIntermediateTableColumn(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateIntermediateTableComputeConfiguration(v types.IntermediateTableComputeConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IntermediateTableComputeConfiguration"}
+	switch uv := v.(type) {
+	case *types.IntermediateTableComputeConfigurationMemberJobComputeConfiguration:
+		if err := validateProtectedJobComputeConfiguration(uv.Value); err != nil {
+			invalidParams.AddNested("[jobComputeConfiguration]", err.(smithy.InvalidParamsError))
+		}
+
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -3806,6 +3890,40 @@ func validatePaymentConfiguration(v *types.PaymentConfiguration) error {
 		if err := validateJobComputePaymentConfig(v.JobCompute); err != nil {
 			invalidParams.AddNested("JobCompute", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePopulationAnalysisConfiguration(v types.PopulationAnalysisConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PopulationAnalysisConfiguration"}
+	switch uv := v.(type) {
+	case *types.PopulationAnalysisConfigurationMemberJobParameters:
+		if err := validatePopulationAnalysisJobParameters(&uv.Value); err != nil {
+			invalidParams.AddNested("[jobParameters]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePopulationAnalysisJobParameters(v *types.PopulationAnalysisJobParameters) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PopulationAnalysisJobParameters"}
+	if v.AnalysisTemplateArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AnalysisTemplateArn"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -4364,6 +4482,11 @@ func validateTableReference(v types.TableReference) error {
 			invalidParams.AddNested("[athena]", err.(smithy.InvalidParamsError))
 		}
 
+	case *types.TableReferenceMemberDatabricks:
+		if err := validateDatabricksTableReference(&uv.Value); err != nil {
+			invalidParams.AddNested("[databricks]", err.(smithy.InvalidParamsError))
+		}
+
 	case *types.TableReferenceMemberGlue:
 		if err := validateGlueTableReference(&uv.Value); err != nil {
 			invalidParams.AddNested("[glue]", err.(smithy.InvalidParamsError))
@@ -4799,6 +4922,10 @@ func validateOpCreateIntermediateTableInput(v *CreateIntermediateTableInput) err
 	}
 	if v.PopulationAnalysisConfiguration == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("PopulationAnalysisConfiguration"))
+	} else if v.PopulationAnalysisConfiguration != nil {
+		if err := validatePopulationAnalysisConfiguration(v.PopulationAnalysisConfiguration); err != nil {
+			invalidParams.AddNested("PopulationAnalysisConfiguration", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -5898,6 +6025,11 @@ func validateOpPopulateIntermediateTableInput(v *PopulateIntermediateTableInput)
 	}
 	if v.MembershipIdentifier == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("MembershipIdentifier"))
+	}
+	if v.ComputeConfiguration != nil {
+		if err := validateIntermediateTableComputeConfiguration(v.ComputeConfiguration); err != nil {
+			invalidParams.AddNested("ComputeConfiguration", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

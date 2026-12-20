@@ -1,0 +1,5 @@
+POST /oauth2/token
+
+Content-Type: application/json
+
+{"audiences":["__Member__","__Member__"],"credentialProviderArn":"__CredentialProviderArn__","customParameters":{"key0":"__Value__"},"forceAuthentication":true,"grantType":"CLIENT_CREDENTIALS","resources":["__Member__","__Member__"],"scopes":["__Member__","__Member__"],"sessionUri":"__SessionUri__"}

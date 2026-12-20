@@ -91,7 +91,9 @@ func (v *AccountFreeTrialStatus) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.EvaluatedAt != nil {
 		s.WriteTime(schemas.AccountFreeTrialStatus_EvaluatedAt, *v.EvaluatedAt)
 	}
-	serializeFreeTrialStatusList(s, schemas.AccountFreeTrialStatus_FreeTrialStatuses, v.FreeTrialStatuses)
+	if v.FreeTrialStatuses != nil {
+		serializeFreeTrialStatusList(s, schemas.AccountFreeTrialStatus_FreeTrialStatuses, v.FreeTrialStatuses)
+	}
 }
 func (v *AccountFreeTrialStatus) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AccountFreeTrialStatus, func(s *smithy.Schema) error {
@@ -982,7 +984,9 @@ func (v *AssociatedStandard) Deserialize(d smithy.ShapeDeserializer) error {
 type AssociationFilters struct {
 
 	//  The current status of the association between a target and a configuration
-	// policy.
+	// policy. Possible values are PENDING , SUCCESS , FAILED , and DISABLED . The
+	// value is DISABLED when central configuration is disabled because the
+	// organization is managed by Security Hub CSPM policies in Organizations.
 	AssociationStatus ConfigurationPolicyAssociationStatus
 
 	//  Indicates whether the association between a target and a configuration was
@@ -1258,6 +1262,10 @@ type AutomationRulesActionV2 struct {
 	// rule is triggered.
 	FindingFieldsUpdate *AutomationRulesFindingFieldsUpdateV2
 
+	// The changes to be applied to resource fields when an automation rule is
+	// triggered.
+	ResourceFieldsUpdate *AutomationRulesResourceFieldsUpdateV2
+
 	noSmithyDocumentSerde
 }
 
@@ -1278,6 +1286,11 @@ func (v *AutomationRulesActionV2) SerializeMembers(s smithy.ShapeSerializer) {
 		v.FindingFieldsUpdate.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.ResourceFieldsUpdate != nil {
+		s.WriteStruct(schemas.AutomationRulesActionV2_ResourceFieldsUpdate)
+		v.ResourceFieldsUpdate.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.Type != "" {
 		s.WriteString(schemas.AutomationRulesActionV2_Type, string(v.Type))
 	}
@@ -1291,6 +1304,9 @@ func (v *AutomationRulesActionV2) Deserialize(d smithy.ShapeDeserializer) error 
 		case schemas.AutomationRulesActionV2_FindingFieldsUpdate:
 			v.FindingFieldsUpdate = &AutomationRulesFindingFieldsUpdateV2{}
 			return v.FindingFieldsUpdate.Deserialize(d)
+		case schemas.AutomationRulesActionV2_ResourceFieldsUpdate:
+			v.ResourceFieldsUpdate = &AutomationRulesResourceFieldsUpdateV2{}
+			return v.ResourceFieldsUpdate.Deserialize(d)
 		case schemas.AutomationRulesActionV2_Type:
 			var ev string
 			if err := d.ReadString(schemas.AutomationRulesActionV2_Type, &ev); err != nil {
@@ -1374,7 +1390,9 @@ func (v *AutomationRulesConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AutomationRulesConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeActionList(s, schemas.AutomationRulesConfig_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeActionList(s, schemas.AutomationRulesConfig_Actions, v.Actions)
+	}
 	if v.CreatedAt != nil {
 		s.WriteTime(schemas.AutomationRulesConfig_CreatedAt, *v.CreatedAt)
 	}
@@ -1505,14 +1523,20 @@ func (v *AutomationRulesFindingFieldsUpdate) SerializeMembers(s smithy.ShapeSeri
 		v.Note.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeRelatedFindingList(s, schemas.AutomationRulesFindingFieldsUpdate_RelatedFindings, v.RelatedFindings)
+	if v.RelatedFindings != nil {
+		serializeRelatedFindingList(s, schemas.AutomationRulesFindingFieldsUpdate_RelatedFindings, v.RelatedFindings)
+	}
 	if v.Severity != nil {
 		s.WriteStruct(schemas.AutomationRulesFindingFieldsUpdate_Severity)
 		v.Severity.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTypeList(s, schemas.AutomationRulesFindingFieldsUpdate_Types, v.Types)
-	serializeFieldMap(s, schemas.AutomationRulesFindingFieldsUpdate_UserDefinedFields, v.UserDefinedFields)
+	if v.Types != nil {
+		serializeTypeList(s, schemas.AutomationRulesFindingFieldsUpdate_Types, v.Types)
+	}
+	if v.UserDefinedFields != nil {
+		serializeFieldMap(s, schemas.AutomationRulesFindingFieldsUpdate_UserDefinedFields, v.UserDefinedFields)
+	}
 	if v.VerificationState != "" {
 		s.WriteString(schemas.AutomationRulesFindingFieldsUpdate_VerificationState, string(v.VerificationState))
 	}
@@ -1890,47 +1914,129 @@ func (v *AutomationRulesFindingFilters) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AutomationRulesFindingFilters) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_AwsAccountId, v.AwsAccountId)
-	serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_AwsAccountName, v.AwsAccountName)
-	serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_CompanyName, v.CompanyName)
-	serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_ComplianceAssociatedStandardsId, v.ComplianceAssociatedStandardsId)
-	serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_ComplianceSecurityControlId, v.ComplianceSecurityControlId)
-	serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_ComplianceStatus, v.ComplianceStatus)
-	serializeNumberFilterList(s, schemas.AutomationRulesFindingFilters_Confidence, v.Confidence)
-	serializeDateFilterList(s, schemas.AutomationRulesFindingFilters_CreatedAt, v.CreatedAt)
-	serializeNumberFilterList(s, schemas.AutomationRulesFindingFilters_Criticality, v.Criticality)
-	serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_Description, v.Description)
-	serializeDateFilterList(s, schemas.AutomationRulesFindingFilters_FirstObservedAt, v.FirstObservedAt)
-	serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_GeneratorId, v.GeneratorId)
-	serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_Id, v.Id)
-	serializeDateFilterList(s, schemas.AutomationRulesFindingFilters_LastObservedAt, v.LastObservedAt)
-	serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_NoteText, v.NoteText)
-	serializeDateFilterList(s, schemas.AutomationRulesFindingFilters_NoteUpdatedAt, v.NoteUpdatedAt)
-	serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_NoteUpdatedBy, v.NoteUpdatedBy)
-	serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_ProductArn, v.ProductArn)
-	serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_ProductName, v.ProductName)
-	serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_RecordState, v.RecordState)
-	serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_RelatedFindingsId, v.RelatedFindingsId)
-	serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_RelatedFindingsProductArn, v.RelatedFindingsProductArn)
-	serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_ResourceApplicationArn, v.ResourceApplicationArn)
-	serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_ResourceApplicationName, v.ResourceApplicationName)
-	serializeMapFilterList(s, schemas.AutomationRulesFindingFilters_ResourceDetailsOther, v.ResourceDetailsOther)
-	serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_ResourceId, v.ResourceId)
-	serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_ResourceOwnerAccountId, v.ResourceOwnerAccountId)
-	serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_ResourceOwnerOrgId, v.ResourceOwnerOrgId)
-	serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_ResourcePartition, v.ResourcePartition)
-	serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_ResourceProvider, v.ResourceProvider)
-	serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_ResourceRegion, v.ResourceRegion)
-	serializeMapFilterList(s, schemas.AutomationRulesFindingFilters_ResourceTags, v.ResourceTags)
-	serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_ResourceType, v.ResourceType)
-	serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_SeverityLabel, v.SeverityLabel)
-	serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_SourceUrl, v.SourceUrl)
-	serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_Title, v.Title)
-	serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_Type, v.Type)
-	serializeDateFilterList(s, schemas.AutomationRulesFindingFilters_UpdatedAt, v.UpdatedAt)
-	serializeMapFilterList(s, schemas.AutomationRulesFindingFilters_UserDefinedFields, v.UserDefinedFields)
-	serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_VerificationState, v.VerificationState)
-	serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_WorkflowStatus, v.WorkflowStatus)
+	if v.AwsAccountId != nil {
+		serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_AwsAccountId, v.AwsAccountId)
+	}
+	if v.AwsAccountName != nil {
+		serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_AwsAccountName, v.AwsAccountName)
+	}
+	if v.CompanyName != nil {
+		serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_CompanyName, v.CompanyName)
+	}
+	if v.ComplianceAssociatedStandardsId != nil {
+		serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_ComplianceAssociatedStandardsId, v.ComplianceAssociatedStandardsId)
+	}
+	if v.ComplianceSecurityControlId != nil {
+		serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_ComplianceSecurityControlId, v.ComplianceSecurityControlId)
+	}
+	if v.ComplianceStatus != nil {
+		serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_ComplianceStatus, v.ComplianceStatus)
+	}
+	if v.Confidence != nil {
+		serializeNumberFilterList(s, schemas.AutomationRulesFindingFilters_Confidence, v.Confidence)
+	}
+	if v.CreatedAt != nil {
+		serializeDateFilterList(s, schemas.AutomationRulesFindingFilters_CreatedAt, v.CreatedAt)
+	}
+	if v.Criticality != nil {
+		serializeNumberFilterList(s, schemas.AutomationRulesFindingFilters_Criticality, v.Criticality)
+	}
+	if v.Description != nil {
+		serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_Description, v.Description)
+	}
+	if v.FirstObservedAt != nil {
+		serializeDateFilterList(s, schemas.AutomationRulesFindingFilters_FirstObservedAt, v.FirstObservedAt)
+	}
+	if v.GeneratorId != nil {
+		serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_GeneratorId, v.GeneratorId)
+	}
+	if v.Id != nil {
+		serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_Id, v.Id)
+	}
+	if v.LastObservedAt != nil {
+		serializeDateFilterList(s, schemas.AutomationRulesFindingFilters_LastObservedAt, v.LastObservedAt)
+	}
+	if v.NoteText != nil {
+		serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_NoteText, v.NoteText)
+	}
+	if v.NoteUpdatedAt != nil {
+		serializeDateFilterList(s, schemas.AutomationRulesFindingFilters_NoteUpdatedAt, v.NoteUpdatedAt)
+	}
+	if v.NoteUpdatedBy != nil {
+		serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_NoteUpdatedBy, v.NoteUpdatedBy)
+	}
+	if v.ProductArn != nil {
+		serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_ProductArn, v.ProductArn)
+	}
+	if v.ProductName != nil {
+		serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_ProductName, v.ProductName)
+	}
+	if v.RecordState != nil {
+		serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_RecordState, v.RecordState)
+	}
+	if v.RelatedFindingsId != nil {
+		serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_RelatedFindingsId, v.RelatedFindingsId)
+	}
+	if v.RelatedFindingsProductArn != nil {
+		serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_RelatedFindingsProductArn, v.RelatedFindingsProductArn)
+	}
+	if v.ResourceApplicationArn != nil {
+		serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_ResourceApplicationArn, v.ResourceApplicationArn)
+	}
+	if v.ResourceApplicationName != nil {
+		serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_ResourceApplicationName, v.ResourceApplicationName)
+	}
+	if v.ResourceDetailsOther != nil {
+		serializeMapFilterList(s, schemas.AutomationRulesFindingFilters_ResourceDetailsOther, v.ResourceDetailsOther)
+	}
+	if v.ResourceId != nil {
+		serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_ResourceId, v.ResourceId)
+	}
+	if v.ResourceOwnerAccountId != nil {
+		serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_ResourceOwnerAccountId, v.ResourceOwnerAccountId)
+	}
+	if v.ResourceOwnerOrgId != nil {
+		serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_ResourceOwnerOrgId, v.ResourceOwnerOrgId)
+	}
+	if v.ResourcePartition != nil {
+		serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_ResourcePartition, v.ResourcePartition)
+	}
+	if v.ResourceProvider != nil {
+		serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_ResourceProvider, v.ResourceProvider)
+	}
+	if v.ResourceRegion != nil {
+		serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_ResourceRegion, v.ResourceRegion)
+	}
+	if v.ResourceTags != nil {
+		serializeMapFilterList(s, schemas.AutomationRulesFindingFilters_ResourceTags, v.ResourceTags)
+	}
+	if v.ResourceType != nil {
+		serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_ResourceType, v.ResourceType)
+	}
+	if v.SeverityLabel != nil {
+		serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_SeverityLabel, v.SeverityLabel)
+	}
+	if v.SourceUrl != nil {
+		serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_SourceUrl, v.SourceUrl)
+	}
+	if v.Title != nil {
+		serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_Title, v.Title)
+	}
+	if v.Type != nil {
+		serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_Type, v.Type)
+	}
+	if v.UpdatedAt != nil {
+		serializeDateFilterList(s, schemas.AutomationRulesFindingFilters_UpdatedAt, v.UpdatedAt)
+	}
+	if v.UserDefinedFields != nil {
+		serializeMapFilterList(s, schemas.AutomationRulesFindingFilters_UserDefinedFields, v.UserDefinedFields)
+	}
+	if v.VerificationState != nil {
+		serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_VerificationState, v.VerificationState)
+	}
+	if v.WorkflowStatus != nil {
+		serializeStringFilterList(s, schemas.AutomationRulesFindingFilters_WorkflowStatus, v.WorkflowStatus)
+	}
 }
 func (v *AutomationRulesFindingFilters) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AutomationRulesFindingFilters, func(s *smithy.Schema) error {
@@ -2193,7 +2299,9 @@ func (v *AutomationRulesMetadataV2) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AutomationRulesMetadataV2) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAutomationRulesActionTypeListV2(s, schemas.AutomationRulesMetadataV2_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeAutomationRulesActionTypeListV2(s, schemas.AutomationRulesMetadataV2_Actions, v.Actions)
+	}
 	if v.CreatedAt != nil {
 		s.WriteTime(schemas.AutomationRulesMetadataV2_CreatedAt, *v.CreatedAt)
 	}
@@ -2252,6 +2360,44 @@ func (v *AutomationRulesMetadataV2) Deserialize(d smithy.ShapeDeserializer) erro
 		case schemas.AutomationRulesMetadataV2_UpdatedAt:
 			v.UpdatedAt = new(time.Time)
 			return d.ReadTime(schemas.AutomationRulesMetadataV2_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// Allows you to define the structure for modifying specific fields of resources.
+type AutomationRulesResourceFieldsUpdateV2 struct {
+
+	// The criticality level to be assigned to resources that match the automation
+	// rule criteria.
+	//
+	// This member is required.
+	Criticality ResourceCriticality
+
+	noSmithyDocumentSerde
+}
+
+func (v *AutomationRulesResourceFieldsUpdateV2) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AutomationRulesResourceFieldsUpdateV2)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AutomationRulesResourceFieldsUpdateV2) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Criticality != "" {
+		s.WriteString(schemas.AutomationRulesResourceFieldsUpdateV2_Criticality, string(v.Criticality))
+	}
+}
+func (v *AutomationRulesResourceFieldsUpdateV2) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AutomationRulesResourceFieldsUpdateV2, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AutomationRulesResourceFieldsUpdateV2_Criticality:
+			var ev string
+			if err := d.ReadString(schemas.AutomationRulesResourceFieldsUpdateV2_Criticality, &ev); err != nil {
+				return err
+			}
+			v.Criticality = ResourceCriticality(ev)
+			return nil
 		}
 		return nil
 	})
@@ -2426,12 +2572,18 @@ func (v *AwsAmazonMqBrokerDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.PubliclyAccessible != nil {
 		s.WriteBool(schemas.AwsAmazonMqBrokerDetails_PubliclyAccessible, *v.PubliclyAccessible)
 	}
-	serializeStringList(s, schemas.AwsAmazonMqBrokerDetails_SecurityGroups, v.SecurityGroups)
+	if v.SecurityGroups != nil {
+		serializeStringList(s, schemas.AwsAmazonMqBrokerDetails_SecurityGroups, v.SecurityGroups)
+	}
 	if v.StorageType != nil {
 		s.WriteString(schemas.AwsAmazonMqBrokerDetails_StorageType, *v.StorageType)
 	}
-	serializeStringList(s, schemas.AwsAmazonMqBrokerDetails_SubnetIds, v.SubnetIds)
-	serializeAwsAmazonMqBrokerUsersList(s, schemas.AwsAmazonMqBrokerDetails_Users, v.Users)
+	if v.SubnetIds != nil {
+		serializeStringList(s, schemas.AwsAmazonMqBrokerDetails_SubnetIds, v.SubnetIds)
+	}
+	if v.Users != nil {
+		serializeAwsAmazonMqBrokerUsersList(s, schemas.AwsAmazonMqBrokerDetails_Users, v.Users)
+	}
 }
 func (v *AwsAmazonMqBrokerDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsAmazonMqBrokerDetails, func(s *smithy.Schema) error {
@@ -2587,7 +2739,9 @@ func (v *AwsAmazonMqBrokerLdapServerMetadataDetails) Serialize(s smithy.ShapeSer
 }
 
 func (v *AwsAmazonMqBrokerLdapServerMetadataDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeStringList(s, schemas.AwsAmazonMqBrokerLdapServerMetadataDetails_Hosts, v.Hosts)
+	if v.Hosts != nil {
+		serializeStringList(s, schemas.AwsAmazonMqBrokerLdapServerMetadataDetails_Hosts, v.Hosts)
+	}
 	if v.RoleBase != nil {
 		s.WriteString(schemas.AwsAmazonMqBrokerLdapServerMetadataDetails_RoleBase, *v.RoleBase)
 	}
@@ -2914,7 +3068,9 @@ func (v *AwsApiCallAction) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AwsApiCallAction) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeFieldMap(s, schemas.AwsApiCallAction_AffectedResources, v.AffectedResources)
+	if v.AffectedResources != nil {
+		serializeFieldMap(s, schemas.AwsApiCallAction_AffectedResources, v.AffectedResources)
+	}
 	if v.Api != nil {
 		s.WriteString(schemas.AwsApiCallAction_Api, *v.Api)
 	}
@@ -3082,7 +3238,9 @@ func (v *AwsApiGatewayCanarySettings) SerializeMembers(s smithy.ShapeSerializer)
 	if v.PercentTraffic != nil {
 		s.WriteFloat64(schemas.AwsApiGatewayCanarySettings_PercentTraffic, *v.PercentTraffic)
 	}
-	serializeFieldMap(s, schemas.AwsApiGatewayCanarySettings_StageVariableOverrides, v.StageVariableOverrides)
+	if v.StageVariableOverrides != nil {
+		serializeFieldMap(s, schemas.AwsApiGatewayCanarySettings_StageVariableOverrides, v.StageVariableOverrides)
+	}
 	if v.UseStageCache != nil {
 		s.WriteBool(schemas.AwsApiGatewayCanarySettings_UseStageCache, *v.UseStageCache)
 	}
@@ -3125,7 +3283,9 @@ func (v *AwsApiGatewayEndpointConfiguration) Serialize(s smithy.ShapeSerializer)
 }
 
 func (v *AwsApiGatewayEndpointConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeNonEmptyStringList(s, schemas.AwsApiGatewayEndpointConfiguration_Types, v.Types)
+	if v.Types != nil {
+		serializeNonEmptyStringList(s, schemas.AwsApiGatewayEndpointConfiguration_Types, v.Types)
+	}
 }
 func (v *AwsApiGatewayEndpointConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsApiGatewayEndpointConfiguration, func(s *smithy.Schema) error {
@@ -3347,7 +3507,9 @@ func (v *AwsApiGatewayRestApiDetails) SerializeMembers(s smithy.ShapeSerializer)
 	if v.ApiKeySource != nil {
 		s.WriteString(schemas.AwsApiGatewayRestApiDetails_ApiKeySource, *v.ApiKeySource)
 	}
-	serializeNonEmptyStringList(s, schemas.AwsApiGatewayRestApiDetails_BinaryMediaTypes, v.BinaryMediaTypes)
+	if v.BinaryMediaTypes != nil {
+		serializeNonEmptyStringList(s, schemas.AwsApiGatewayRestApiDetails_BinaryMediaTypes, v.BinaryMediaTypes)
+	}
 	if v.CreatedDate != nil {
 		s.WriteString(schemas.AwsApiGatewayRestApiDetails_CreatedDate, *v.CreatedDate)
 	}
@@ -3524,14 +3686,18 @@ func (v *AwsApiGatewayStageDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LastUpdatedDate != nil {
 		s.WriteString(schemas.AwsApiGatewayStageDetails_LastUpdatedDate, *v.LastUpdatedDate)
 	}
-	serializeAwsApiGatewayMethodSettingsList(s, schemas.AwsApiGatewayStageDetails_MethodSettings, v.MethodSettings)
+	if v.MethodSettings != nil {
+		serializeAwsApiGatewayMethodSettingsList(s, schemas.AwsApiGatewayStageDetails_MethodSettings, v.MethodSettings)
+	}
 	if v.StageName != nil {
 		s.WriteString(schemas.AwsApiGatewayStageDetails_StageName, *v.StageName)
 	}
 	if v.TracingEnabled != nil {
 		s.WriteBool(schemas.AwsApiGatewayStageDetails_TracingEnabled, *v.TracingEnabled)
 	}
-	serializeFieldMap(s, schemas.AwsApiGatewayStageDetails_Variables, v.Variables)
+	if v.Variables != nil {
+		serializeFieldMap(s, schemas.AwsApiGatewayStageDetails_Variables, v.Variables)
+	}
 	if v.WebAclArn != nil {
 		s.WriteString(schemas.AwsApiGatewayStageDetails_WebAclArn, *v.WebAclArn)
 	}
@@ -3915,7 +4081,9 @@ func (v *AwsApiGatewayV2StageDetails) SerializeMembers(s smithy.ShapeSerializer)
 	if v.StageName != nil {
 		s.WriteString(schemas.AwsApiGatewayV2StageDetails_StageName, *v.StageName)
 	}
-	serializeFieldMap(s, schemas.AwsApiGatewayV2StageDetails_StageVariables, v.StageVariables)
+	if v.StageVariables != nil {
+		serializeFieldMap(s, schemas.AwsApiGatewayV2StageDetails_StageVariables, v.StageVariables)
+	}
 }
 func (v *AwsApiGatewayV2StageDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsApiGatewayV2StageDetails, func(s *smithy.Schema) error {
@@ -4084,7 +4252,9 @@ func (v *AwsAppSyncGraphQlApiDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AwsAppSyncGraphQlApiDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsAppSyncGraphQlApiAdditionalAuthenticationProvidersList(s, schemas.AwsAppSyncGraphQlApiDetails_AdditionalAuthenticationProviders, v.AdditionalAuthenticationProviders)
+	if v.AdditionalAuthenticationProviders != nil {
+		serializeAwsAppSyncGraphQlApiAdditionalAuthenticationProvidersList(s, schemas.AwsAppSyncGraphQlApiDetails_AdditionalAuthenticationProviders, v.AdditionalAuthenticationProviders)
+	}
 	if v.ApiId != nil {
 		s.WriteString(schemas.AwsAppSyncGraphQlApiDetails_ApiId, *v.ApiId)
 	}
@@ -4671,7 +4841,9 @@ func (v *AwsAutoScalingAutoScalingGroupDetails) Serialize(s smithy.ShapeSerializ
 }
 
 func (v *AwsAutoScalingAutoScalingGroupDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsAutoScalingAutoScalingGroupAvailabilityZonesList(s, schemas.AwsAutoScalingAutoScalingGroupDetails_AvailabilityZones, v.AvailabilityZones)
+	if v.AvailabilityZones != nil {
+		serializeAwsAutoScalingAutoScalingGroupAvailabilityZonesList(s, schemas.AwsAutoScalingAutoScalingGroupDetails_AvailabilityZones, v.AvailabilityZones)
+	}
 	if v.CapacityRebalance != nil {
 		s.WriteBool(schemas.AwsAutoScalingAutoScalingGroupDetails_CapacityRebalance, *v.CapacityRebalance)
 	}
@@ -4692,7 +4864,9 @@ func (v *AwsAutoScalingAutoScalingGroupDetails) SerializeMembers(s smithy.ShapeS
 		v.LaunchTemplate.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeStringList(s, schemas.AwsAutoScalingAutoScalingGroupDetails_LoadBalancerNames, v.LoadBalancerNames)
+	if v.LoadBalancerNames != nil {
+		serializeStringList(s, schemas.AwsAutoScalingAutoScalingGroupDetails_LoadBalancerNames, v.LoadBalancerNames)
+	}
 	if v.MixedInstancesPolicy != nil {
 		s.WriteStruct(schemas.AwsAutoScalingAutoScalingGroupDetails_MixedInstancesPolicy)
 		v.MixedInstancesPolicy.SerializeMembers(s)
@@ -4942,7 +5116,9 @@ func (v *AwsAutoScalingAutoScalingGroupMixedInstancesPolicyLaunchTemplateDetails
 		v.LaunchTemplateSpecification.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAwsAutoScalingAutoScalingGroupMixedInstancesPolicyLaunchTemplateOverridesList(s, schemas.AwsAutoScalingAutoScalingGroupMixedInstancesPolicyLaunchTemplateDetails_Overrides, v.Overrides)
+	if v.Overrides != nil {
+		serializeAwsAutoScalingAutoScalingGroupMixedInstancesPolicyLaunchTemplateOverridesList(s, schemas.AwsAutoScalingAutoScalingGroupMixedInstancesPolicyLaunchTemplateDetails_Overrides, v.Overrides)
+	}
 }
 func (v *AwsAutoScalingAutoScalingGroupMixedInstancesPolicyLaunchTemplateDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsAutoScalingAutoScalingGroupMixedInstancesPolicyLaunchTemplateDetails, func(s *smithy.Schema) error {
@@ -5312,11 +5488,15 @@ func (v *AwsAutoScalingLaunchConfigurationDetails) SerializeMembers(s smithy.Sha
 	if v.AssociatePublicIpAddress != nil {
 		s.WriteBool(schemas.AwsAutoScalingLaunchConfigurationDetails_AssociatePublicIpAddress, *v.AssociatePublicIpAddress)
 	}
-	serializeAwsAutoScalingLaunchConfigurationBlockDeviceMappingsList(s, schemas.AwsAutoScalingLaunchConfigurationDetails_BlockDeviceMappings, v.BlockDeviceMappings)
+	if v.BlockDeviceMappings != nil {
+		serializeAwsAutoScalingLaunchConfigurationBlockDeviceMappingsList(s, schemas.AwsAutoScalingLaunchConfigurationDetails_BlockDeviceMappings, v.BlockDeviceMappings)
+	}
 	if v.ClassicLinkVpcId != nil {
 		s.WriteString(schemas.AwsAutoScalingLaunchConfigurationDetails_ClassicLinkVpcId, *v.ClassicLinkVpcId)
 	}
-	serializeNonEmptyStringList(s, schemas.AwsAutoScalingLaunchConfigurationDetails_ClassicLinkVpcSecurityGroups, v.ClassicLinkVpcSecurityGroups)
+	if v.ClassicLinkVpcSecurityGroups != nil {
+		serializeNonEmptyStringList(s, schemas.AwsAutoScalingLaunchConfigurationDetails_ClassicLinkVpcSecurityGroups, v.ClassicLinkVpcSecurityGroups)
+	}
 	if v.CreatedTime != nil {
 		s.WriteString(schemas.AwsAutoScalingLaunchConfigurationDetails_CreatedTime, *v.CreatedTime)
 	}
@@ -5357,7 +5537,9 @@ func (v *AwsAutoScalingLaunchConfigurationDetails) SerializeMembers(s smithy.Sha
 	if v.RamdiskId != nil {
 		s.WriteString(schemas.AwsAutoScalingLaunchConfigurationDetails_RamdiskId, *v.RamdiskId)
 	}
-	serializeNonEmptyStringList(s, schemas.AwsAutoScalingLaunchConfigurationDetails_SecurityGroups, v.SecurityGroups)
+	if v.SecurityGroups != nil {
+		serializeNonEmptyStringList(s, schemas.AwsAutoScalingLaunchConfigurationDetails_SecurityGroups, v.SecurityGroups)
+	}
 	if v.SpotPrice != nil {
 		s.WriteString(schemas.AwsAutoScalingLaunchConfigurationDetails_SpotPrice, *v.SpotPrice)
 	}
@@ -5542,7 +5724,9 @@ func (v *AwsBackupBackupPlanAdvancedBackupSettingsDetails) Serialize(s smithy.Sh
 }
 
 func (v *AwsBackupBackupPlanAdvancedBackupSettingsDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeFieldMap(s, schemas.AwsBackupBackupPlanAdvancedBackupSettingsDetails_BackupOptions, v.BackupOptions)
+	if v.BackupOptions != nil {
+		serializeFieldMap(s, schemas.AwsBackupBackupPlanAdvancedBackupSettingsDetails_BackupOptions, v.BackupOptions)
+	}
 	if v.ResourceType != nil {
 		s.WriteString(schemas.AwsBackupBackupPlanAdvancedBackupSettingsDetails_ResourceType, *v.ResourceType)
 	}
@@ -5584,11 +5768,15 @@ func (v *AwsBackupBackupPlanBackupPlanDetails) Serialize(s smithy.ShapeSerialize
 }
 
 func (v *AwsBackupBackupPlanBackupPlanDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsBackupBackupPlanAdvancedBackupSettingsList(s, schemas.AwsBackupBackupPlanBackupPlanDetails_AdvancedBackupSettings, v.AdvancedBackupSettings)
+	if v.AdvancedBackupSettings != nil {
+		serializeAwsBackupBackupPlanAdvancedBackupSettingsList(s, schemas.AwsBackupBackupPlanBackupPlanDetails_AdvancedBackupSettings, v.AdvancedBackupSettings)
+	}
 	if v.BackupPlanName != nil {
 		s.WriteString(schemas.AwsBackupBackupPlanBackupPlanDetails_BackupPlanName, *v.BackupPlanName)
 	}
-	serializeAwsBackupBackupPlanRuleList(s, schemas.AwsBackupBackupPlanBackupPlanDetails_BackupPlanRule, v.BackupPlanRule)
+	if v.BackupPlanRule != nil {
+		serializeAwsBackupBackupPlanRuleList(s, schemas.AwsBackupBackupPlanBackupPlanDetails_BackupPlanRule, v.BackupPlanRule)
+	}
 }
 func (v *AwsBackupBackupPlanBackupPlanDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsBackupBackupPlanBackupPlanDetails, func(s *smithy.Schema) error {
@@ -5820,7 +6008,9 @@ func (v *AwsBackupBackupPlanRuleDetails) SerializeMembers(s smithy.ShapeSerializ
 	if v.CompletionWindowMinutes != nil {
 		s.WriteInt64(schemas.AwsBackupBackupPlanRuleDetails_CompletionWindowMinutes, *v.CompletionWindowMinutes)
 	}
-	serializeAwsBackupBackupPlanRuleCopyActionsList(s, schemas.AwsBackupBackupPlanRuleDetails_CopyActions, v.CopyActions)
+	if v.CopyActions != nil {
+		serializeAwsBackupBackupPlanRuleCopyActionsList(s, schemas.AwsBackupBackupPlanRuleDetails_CopyActions, v.CopyActions)
+	}
 	if v.EnableContinuousBackup != nil {
 		s.WriteBool(schemas.AwsBackupBackupPlanRuleDetails_EnableContinuousBackup, *v.EnableContinuousBackup)
 	}
@@ -5985,7 +6175,9 @@ func (v *AwsBackupBackupVaultNotificationsDetails) Serialize(s smithy.ShapeSeria
 }
 
 func (v *AwsBackupBackupVaultNotificationsDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeNonEmptyStringList(s, schemas.AwsBackupBackupVaultNotificationsDetails_BackupVaultEvents, v.BackupVaultEvents)
+	if v.BackupVaultEvents != nil {
+		serializeNonEmptyStringList(s, schemas.AwsBackupBackupVaultNotificationsDetails_BackupVaultEvents, v.BackupVaultEvents)
+	}
 	if v.SnsTopicArn != nil {
 		s.WriteString(schemas.AwsBackupBackupVaultNotificationsDetails_SnsTopicArn, *v.SnsTopicArn)
 	}
@@ -6540,15 +6732,21 @@ func (v *AwsCertificateManagerCertificateDetails) SerializeMembers(s smithy.Shap
 	if v.DomainName != nil {
 		s.WriteString(schemas.AwsCertificateManagerCertificateDetails_DomainName, *v.DomainName)
 	}
-	serializeAwsCertificateManagerCertificateDomainValidationOptions(s, schemas.AwsCertificateManagerCertificateDetails_DomainValidationOptions, v.DomainValidationOptions)
-	serializeAwsCertificateManagerCertificateExtendedKeyUsages(s, schemas.AwsCertificateManagerCertificateDetails_ExtendedKeyUsages, v.ExtendedKeyUsages)
+	if v.DomainValidationOptions != nil {
+		serializeAwsCertificateManagerCertificateDomainValidationOptions(s, schemas.AwsCertificateManagerCertificateDetails_DomainValidationOptions, v.DomainValidationOptions)
+	}
+	if v.ExtendedKeyUsages != nil {
+		serializeAwsCertificateManagerCertificateExtendedKeyUsages(s, schemas.AwsCertificateManagerCertificateDetails_ExtendedKeyUsages, v.ExtendedKeyUsages)
+	}
 	if v.FailureReason != nil {
 		s.WriteString(schemas.AwsCertificateManagerCertificateDetails_FailureReason, *v.FailureReason)
 	}
 	if v.ImportedAt != nil {
 		s.WriteString(schemas.AwsCertificateManagerCertificateDetails_ImportedAt, *v.ImportedAt)
 	}
-	serializeStringList(s, schemas.AwsCertificateManagerCertificateDetails_InUseBy, v.InUseBy)
+	if v.InUseBy != nil {
+		serializeStringList(s, schemas.AwsCertificateManagerCertificateDetails_InUseBy, v.InUseBy)
+	}
 	if v.IssuedAt != nil {
 		s.WriteString(schemas.AwsCertificateManagerCertificateDetails_IssuedAt, *v.IssuedAt)
 	}
@@ -6558,7 +6756,9 @@ func (v *AwsCertificateManagerCertificateDetails) SerializeMembers(s smithy.Shap
 	if v.KeyAlgorithm != nil {
 		s.WriteString(schemas.AwsCertificateManagerCertificateDetails_KeyAlgorithm, *v.KeyAlgorithm)
 	}
-	serializeAwsCertificateManagerCertificateKeyUsages(s, schemas.AwsCertificateManagerCertificateDetails_KeyUsages, v.KeyUsages)
+	if v.KeyUsages != nil {
+		serializeAwsCertificateManagerCertificateKeyUsages(s, schemas.AwsCertificateManagerCertificateDetails_KeyUsages, v.KeyUsages)
+	}
 	if v.NotAfter != nil {
 		s.WriteString(schemas.AwsCertificateManagerCertificateDetails_NotAfter, *v.NotAfter)
 	}
@@ -6590,7 +6790,9 @@ func (v *AwsCertificateManagerCertificateDetails) SerializeMembers(s smithy.Shap
 	if v.Subject != nil {
 		s.WriteString(schemas.AwsCertificateManagerCertificateDetails_Subject, *v.Subject)
 	}
-	serializeStringList(s, schemas.AwsCertificateManagerCertificateDetails_SubjectAlternativeNames, v.SubjectAlternativeNames)
+	if v.SubjectAlternativeNames != nil {
+		serializeStringList(s, schemas.AwsCertificateManagerCertificateDetails_SubjectAlternativeNames, v.SubjectAlternativeNames)
+	}
 	if v.Type != nil {
 		s.WriteString(schemas.AwsCertificateManagerCertificateDetails_Type, *v.Type)
 	}
@@ -6716,7 +6918,9 @@ func (v *AwsCertificateManagerCertificateDomainValidationOption) SerializeMember
 	if v.ValidationDomain != nil {
 		s.WriteString(schemas.AwsCertificateManagerCertificateDomainValidationOption_ValidationDomain, *v.ValidationDomain)
 	}
-	serializeStringList(s, schemas.AwsCertificateManagerCertificateDomainValidationOption_ValidationEmails, v.ValidationEmails)
+	if v.ValidationEmails != nil {
+		serializeStringList(s, schemas.AwsCertificateManagerCertificateDomainValidationOption_ValidationEmails, v.ValidationEmails)
+	}
 	if v.ValidationMethod != nil {
 		s.WriteString(schemas.AwsCertificateManagerCertificateDomainValidationOption_ValidationMethod, *v.ValidationMethod)
 	}
@@ -6899,7 +7103,9 @@ func (v *AwsCertificateManagerCertificateRenewalSummary) Serialize(s smithy.Shap
 }
 
 func (v *AwsCertificateManagerCertificateRenewalSummary) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsCertificateManagerCertificateDomainValidationOptions(s, schemas.AwsCertificateManagerCertificateRenewalSummary_DomainValidationOptions, v.DomainValidationOptions)
+	if v.DomainValidationOptions != nil {
+		serializeAwsCertificateManagerCertificateDomainValidationOptions(s, schemas.AwsCertificateManagerCertificateRenewalSummary_DomainValidationOptions, v.DomainValidationOptions)
+	}
 	if v.RenewalStatus != nil {
 		s.WriteString(schemas.AwsCertificateManagerCertificateRenewalSummary_RenewalStatus, *v.RenewalStatus)
 	}
@@ -7043,7 +7249,9 @@ func (v *AwsCloudFormationStackDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AwsCloudFormationStackDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeNonEmptyStringList(s, schemas.AwsCloudFormationStackDetails_Capabilities, v.Capabilities)
+	if v.Capabilities != nil {
+		serializeNonEmptyStringList(s, schemas.AwsCloudFormationStackDetails_Capabilities, v.Capabilities)
+	}
 	if v.CreationTime != nil {
 		s.WriteString(schemas.AwsCloudFormationStackDetails_CreationTime, *v.CreationTime)
 	}
@@ -7064,8 +7272,12 @@ func (v *AwsCloudFormationStackDetails) SerializeMembers(s smithy.ShapeSerialize
 	if v.LastUpdatedTime != nil {
 		s.WriteString(schemas.AwsCloudFormationStackDetails_LastUpdatedTime, *v.LastUpdatedTime)
 	}
-	serializeNonEmptyStringList(s, schemas.AwsCloudFormationStackDetails_NotificationArns, v.NotificationArns)
-	serializeAwsCloudFormationStackOutputsList(s, schemas.AwsCloudFormationStackDetails_Outputs, v.Outputs)
+	if v.NotificationArns != nil {
+		serializeNonEmptyStringList(s, schemas.AwsCloudFormationStackDetails_NotificationArns, v.NotificationArns)
+	}
+	if v.Outputs != nil {
+		serializeAwsCloudFormationStackOutputsList(s, schemas.AwsCloudFormationStackDetails_Outputs, v.Outputs)
+	}
 	if v.RoleArn != nil {
 		s.WriteString(schemas.AwsCloudFormationStackDetails_RoleArn, *v.RoleArn)
 	}
@@ -7274,7 +7486,9 @@ func (v *AwsCloudFrontDistributionCacheBehaviors) Serialize(s smithy.ShapeSerial
 }
 
 func (v *AwsCloudFrontDistributionCacheBehaviors) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsCloudFrontDistributionCacheBehaviorsItemList(s, schemas.AwsCloudFrontDistributionCacheBehaviors_Items, v.Items)
+	if v.Items != nil {
+		serializeAwsCloudFrontDistributionCacheBehaviorsItemList(s, schemas.AwsCloudFrontDistributionCacheBehaviors_Items, v.Items)
+	}
 }
 func (v *AwsCloudFrontDistributionCacheBehaviors) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsCloudFrontDistributionCacheBehaviors, func(s *smithy.Schema) error {
@@ -7711,7 +7925,9 @@ func (v *AwsCloudFrontDistributionOriginGroupFailoverStatusCodes) Serialize(s sm
 }
 
 func (v *AwsCloudFrontDistributionOriginGroupFailoverStatusCodes) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsCloudFrontDistributionOriginGroupFailoverStatusCodesItemList(s, schemas.AwsCloudFrontDistributionOriginGroupFailoverStatusCodes_Items, v.Items)
+	if v.Items != nil {
+		serializeAwsCloudFrontDistributionOriginGroupFailoverStatusCodesItemList(s, schemas.AwsCloudFrontDistributionOriginGroupFailoverStatusCodes_Items, v.Items)
+	}
 	if v.Quantity != nil {
 		s.WriteInt32(schemas.AwsCloudFrontDistributionOriginGroupFailoverStatusCodes_Quantity, *v.Quantity)
 	}
@@ -7746,7 +7962,9 @@ func (v *AwsCloudFrontDistributionOriginGroups) Serialize(s smithy.ShapeSerializ
 }
 
 func (v *AwsCloudFrontDistributionOriginGroups) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsCloudFrontDistributionOriginGroupsItemList(s, schemas.AwsCloudFrontDistributionOriginGroups_Items, v.Items)
+	if v.Items != nil {
+		serializeAwsCloudFrontDistributionOriginGroupsItemList(s, schemas.AwsCloudFrontDistributionOriginGroups_Items, v.Items)
+	}
 }
 func (v *AwsCloudFrontDistributionOriginGroups) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsCloudFrontDistributionOriginGroups, func(s *smithy.Schema) error {
@@ -7853,7 +8071,9 @@ func (v *AwsCloudFrontDistributionOrigins) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AwsCloudFrontDistributionOrigins) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsCloudFrontDistributionOriginItemList(s, schemas.AwsCloudFrontDistributionOrigins_Items, v.Items)
+	if v.Items != nil {
+		serializeAwsCloudFrontDistributionOriginItemList(s, schemas.AwsCloudFrontDistributionOrigins_Items, v.Items)
+	}
 }
 func (v *AwsCloudFrontDistributionOrigins) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsCloudFrontDistributionOrigins, func(s *smithy.Schema) error {
@@ -7918,7 +8138,9 @@ func (v *AwsCloudFrontDistributionOriginSslProtocols) Serialize(s smithy.ShapeSe
 }
 
 func (v *AwsCloudFrontDistributionOriginSslProtocols) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeNonEmptyStringList(s, schemas.AwsCloudFrontDistributionOriginSslProtocols_Items, v.Items)
+	if v.Items != nil {
+		serializeNonEmptyStringList(s, schemas.AwsCloudFrontDistributionOriginSslProtocols_Items, v.Items)
+	}
 	if v.Quantity != nil {
 		s.WriteInt32(schemas.AwsCloudFrontDistributionOriginSslProtocols_Quantity, *v.Quantity)
 	}
@@ -8298,7 +8520,9 @@ func (v *AwsCloudWatchAlarmDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ActionsEnabled != nil {
 		s.WriteBool(schemas.AwsCloudWatchAlarmDetails_ActionsEnabled, *v.ActionsEnabled)
 	}
-	serializeNonEmptyStringList(s, schemas.AwsCloudWatchAlarmDetails_AlarmActions, v.AlarmActions)
+	if v.AlarmActions != nil {
+		serializeNonEmptyStringList(s, schemas.AwsCloudWatchAlarmDetails_AlarmActions, v.AlarmActions)
+	}
 	if v.AlarmArn != nil {
 		s.WriteString(schemas.AwsCloudWatchAlarmDetails_AlarmArn, *v.AlarmArn)
 	}
@@ -8317,7 +8541,9 @@ func (v *AwsCloudWatchAlarmDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DatapointsToAlarm != nil {
 		s.WriteInt32(schemas.AwsCloudWatchAlarmDetails_DatapointsToAlarm, *v.DatapointsToAlarm)
 	}
-	serializeAwsCloudWatchAlarmDimensionsList(s, schemas.AwsCloudWatchAlarmDetails_Dimensions, v.Dimensions)
+	if v.Dimensions != nil {
+		serializeAwsCloudWatchAlarmDimensionsList(s, schemas.AwsCloudWatchAlarmDetails_Dimensions, v.Dimensions)
+	}
 	if v.EvaluateLowSampleCountPercentile != nil {
 		s.WriteString(schemas.AwsCloudWatchAlarmDetails_EvaluateLowSampleCountPercentile, *v.EvaluateLowSampleCountPercentile)
 	}
@@ -8327,14 +8553,18 @@ func (v *AwsCloudWatchAlarmDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ExtendedStatistic != nil {
 		s.WriteString(schemas.AwsCloudWatchAlarmDetails_ExtendedStatistic, *v.ExtendedStatistic)
 	}
-	serializeNonEmptyStringList(s, schemas.AwsCloudWatchAlarmDetails_InsufficientDataActions, v.InsufficientDataActions)
+	if v.InsufficientDataActions != nil {
+		serializeNonEmptyStringList(s, schemas.AwsCloudWatchAlarmDetails_InsufficientDataActions, v.InsufficientDataActions)
+	}
 	if v.MetricName != nil {
 		s.WriteString(schemas.AwsCloudWatchAlarmDetails_MetricName, *v.MetricName)
 	}
 	if v.Namespace != nil {
 		s.WriteString(schemas.AwsCloudWatchAlarmDetails_Namespace, *v.Namespace)
 	}
-	serializeNonEmptyStringList(s, schemas.AwsCloudWatchAlarmDetails_OkActions, v.OkActions)
+	if v.OkActions != nil {
+		serializeNonEmptyStringList(s, schemas.AwsCloudWatchAlarmDetails_OkActions, v.OkActions)
+	}
 	if v.Period != nil {
 		s.WriteInt32(schemas.AwsCloudWatchAlarmDetails_Period, *v.Period)
 	}
@@ -8616,7 +8846,9 @@ func (v *AwsCodeBuildProjectDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AwsCodeBuildProjectDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsCodeBuildProjectArtifactsList(s, schemas.AwsCodeBuildProjectDetails_Artifacts, v.Artifacts)
+	if v.Artifacts != nil {
+		serializeAwsCodeBuildProjectArtifactsList(s, schemas.AwsCodeBuildProjectDetails_Artifacts, v.Artifacts)
+	}
 	if v.EncryptionKey != nil {
 		s.WriteString(schemas.AwsCodeBuildProjectDetails_EncryptionKey, *v.EncryptionKey)
 	}
@@ -8633,7 +8865,9 @@ func (v *AwsCodeBuildProjectDetails) SerializeMembers(s smithy.ShapeSerializer) 
 	if v.Name != nil {
 		s.WriteString(schemas.AwsCodeBuildProjectDetails_Name, *v.Name)
 	}
-	serializeAwsCodeBuildProjectArtifactsList(s, schemas.AwsCodeBuildProjectDetails_SecondaryArtifacts, v.SecondaryArtifacts)
+	if v.SecondaryArtifacts != nil {
+		serializeAwsCodeBuildProjectArtifactsList(s, schemas.AwsCodeBuildProjectDetails_SecondaryArtifacts, v.SecondaryArtifacts)
+	}
 	if v.ServiceRole != nil {
 		s.WriteString(schemas.AwsCodeBuildProjectDetails_ServiceRole, *v.ServiceRole)
 	}
@@ -8748,7 +8982,9 @@ func (v *AwsCodeBuildProjectEnvironment) SerializeMembers(s smithy.ShapeSerializ
 	if v.Certificate != nil {
 		s.WriteString(schemas.AwsCodeBuildProjectEnvironment_Certificate, *v.Certificate)
 	}
-	serializeAwsCodeBuildProjectEnvironmentEnvironmentVariablesList(s, schemas.AwsCodeBuildProjectEnvironment_EnvironmentVariables, v.EnvironmentVariables)
+	if v.EnvironmentVariables != nil {
+		serializeAwsCodeBuildProjectEnvironmentEnvironmentVariablesList(s, schemas.AwsCodeBuildProjectEnvironment_EnvironmentVariables, v.EnvironmentVariables)
+	}
 	if v.ImagePullCredentialsType != nil {
 		s.WriteString(schemas.AwsCodeBuildProjectEnvironment_ImagePullCredentialsType, *v.ImagePullCredentialsType)
 	}
@@ -9147,8 +9383,12 @@ func (v *AwsCodeBuildProjectVpcConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AwsCodeBuildProjectVpcConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeNonEmptyStringList(s, schemas.AwsCodeBuildProjectVpcConfig_SecurityGroupIds, v.SecurityGroupIds)
-	serializeNonEmptyStringList(s, schemas.AwsCodeBuildProjectVpcConfig_Subnets, v.Subnets)
+	if v.SecurityGroupIds != nil {
+		serializeNonEmptyStringList(s, schemas.AwsCodeBuildProjectVpcConfig_SecurityGroupIds, v.SecurityGroupIds)
+	}
+	if v.Subnets != nil {
+		serializeNonEmptyStringList(s, schemas.AwsCodeBuildProjectVpcConfig_Subnets, v.Subnets)
+	}
 	if v.VpcId != nil {
 		s.WriteString(schemas.AwsCodeBuildProjectVpcConfig_VpcId, *v.VpcId)
 	}
@@ -9203,10 +9443,18 @@ func (v *AwsCorsConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AllowCredentials != nil {
 		s.WriteBool(schemas.AwsCorsConfiguration_AllowCredentials, *v.AllowCredentials)
 	}
-	serializeNonEmptyStringList(s, schemas.AwsCorsConfiguration_AllowHeaders, v.AllowHeaders)
-	serializeNonEmptyStringList(s, schemas.AwsCorsConfiguration_AllowMethods, v.AllowMethods)
-	serializeNonEmptyStringList(s, schemas.AwsCorsConfiguration_AllowOrigins, v.AllowOrigins)
-	serializeNonEmptyStringList(s, schemas.AwsCorsConfiguration_ExposeHeaders, v.ExposeHeaders)
+	if v.AllowHeaders != nil {
+		serializeNonEmptyStringList(s, schemas.AwsCorsConfiguration_AllowHeaders, v.AllowHeaders)
+	}
+	if v.AllowMethods != nil {
+		serializeNonEmptyStringList(s, schemas.AwsCorsConfiguration_AllowMethods, v.AllowMethods)
+	}
+	if v.AllowOrigins != nil {
+		serializeNonEmptyStringList(s, schemas.AwsCorsConfiguration_AllowOrigins, v.AllowOrigins)
+	}
+	if v.ExposeHeaders != nil {
+		serializeNonEmptyStringList(s, schemas.AwsCorsConfiguration_ExposeHeaders, v.ExposeHeaders)
+	}
 	if v.MaxAge != nil {
 		s.WriteInt32(schemas.AwsCorsConfiguration_MaxAge, *v.MaxAge)
 	}
@@ -9484,7 +9732,9 @@ func (v *AwsDmsReplicationInstanceDetails) SerializeMembers(s smithy.ShapeSerial
 		v.ReplicationSubnetGroup.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAwsDmsReplicationInstanceVpcSecurityGroupsList(s, schemas.AwsDmsReplicationInstanceDetails_VpcSecurityGroups, v.VpcSecurityGroups)
+	if v.VpcSecurityGroups != nil {
+		serializeAwsDmsReplicationInstanceVpcSecurityGroupsList(s, schemas.AwsDmsReplicationInstanceDetails_VpcSecurityGroups, v.VpcSecurityGroups)
+	}
 }
 func (v *AwsDmsReplicationInstanceDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsDmsReplicationInstanceDetails, func(s *smithy.Schema) error {
@@ -9923,7 +10173,9 @@ func (v *AwsDynamoDbTableDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AwsDynamoDbTableDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsDynamoDbTableAttributeDefinitionList(s, schemas.AwsDynamoDbTableDetails_AttributeDefinitions, v.AttributeDefinitions)
+	if v.AttributeDefinitions != nil {
+		serializeAwsDynamoDbTableAttributeDefinitionList(s, schemas.AwsDynamoDbTableDetails_AttributeDefinitions, v.AttributeDefinitions)
+	}
 	if v.BillingModeSummary != nil {
 		s.WriteStruct(schemas.AwsDynamoDbTableDetails_BillingModeSummary)
 		v.BillingModeSummary.SerializeMembers(s)
@@ -9935,27 +10187,35 @@ func (v *AwsDynamoDbTableDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DeletionProtectionEnabled != nil {
 		s.WriteBool(schemas.AwsDynamoDbTableDetails_DeletionProtectionEnabled, *v.DeletionProtectionEnabled)
 	}
-	serializeAwsDynamoDbTableGlobalSecondaryIndexList(s, schemas.AwsDynamoDbTableDetails_GlobalSecondaryIndexes, v.GlobalSecondaryIndexes)
+	if v.GlobalSecondaryIndexes != nil {
+		serializeAwsDynamoDbTableGlobalSecondaryIndexList(s, schemas.AwsDynamoDbTableDetails_GlobalSecondaryIndexes, v.GlobalSecondaryIndexes)
+	}
 	if v.GlobalTableVersion != nil {
 		s.WriteString(schemas.AwsDynamoDbTableDetails_GlobalTableVersion, *v.GlobalTableVersion)
 	}
 	if v.ItemCount != nil {
 		s.WriteInt32(schemas.AwsDynamoDbTableDetails_ItemCount, *v.ItemCount)
 	}
-	serializeAwsDynamoDbTableKeySchemaList(s, schemas.AwsDynamoDbTableDetails_KeySchema, v.KeySchema)
+	if v.KeySchema != nil {
+		serializeAwsDynamoDbTableKeySchemaList(s, schemas.AwsDynamoDbTableDetails_KeySchema, v.KeySchema)
+	}
 	if v.LatestStreamArn != nil {
 		s.WriteString(schemas.AwsDynamoDbTableDetails_LatestStreamArn, *v.LatestStreamArn)
 	}
 	if v.LatestStreamLabel != nil {
 		s.WriteString(schemas.AwsDynamoDbTableDetails_LatestStreamLabel, *v.LatestStreamLabel)
 	}
-	serializeAwsDynamoDbTableLocalSecondaryIndexList(s, schemas.AwsDynamoDbTableDetails_LocalSecondaryIndexes, v.LocalSecondaryIndexes)
+	if v.LocalSecondaryIndexes != nil {
+		serializeAwsDynamoDbTableLocalSecondaryIndexList(s, schemas.AwsDynamoDbTableDetails_LocalSecondaryIndexes, v.LocalSecondaryIndexes)
+	}
 	if v.ProvisionedThroughput != nil {
 		s.WriteStruct(schemas.AwsDynamoDbTableDetails_ProvisionedThroughput)
 		v.ProvisionedThroughput.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAwsDynamoDbTableReplicaList(s, schemas.AwsDynamoDbTableDetails_Replicas, v.Replicas)
+	if v.Replicas != nil {
+		serializeAwsDynamoDbTableReplicaList(s, schemas.AwsDynamoDbTableDetails_Replicas, v.Replicas)
+	}
 	if v.RestoreSummary != nil {
 		s.WriteStruct(schemas.AwsDynamoDbTableDetails_RestoreSummary)
 		v.RestoreSummary.SerializeMembers(s)
@@ -10113,7 +10373,9 @@ func (v *AwsDynamoDbTableGlobalSecondaryIndex) SerializeMembers(s smithy.ShapeSe
 	if v.ItemCount != nil {
 		s.WriteInt32(schemas.AwsDynamoDbTableGlobalSecondaryIndex_ItemCount, *v.ItemCount)
 	}
-	serializeAwsDynamoDbTableKeySchemaList(s, schemas.AwsDynamoDbTableGlobalSecondaryIndex_KeySchema, v.KeySchema)
+	if v.KeySchema != nil {
+		serializeAwsDynamoDbTableKeySchemaList(s, schemas.AwsDynamoDbTableGlobalSecondaryIndex_KeySchema, v.KeySchema)
+	}
 	if v.Projection != nil {
 		s.WriteStruct(schemas.AwsDynamoDbTableGlobalSecondaryIndex_Projection)
 		v.Projection.SerializeMembers(s)
@@ -10234,7 +10496,9 @@ func (v *AwsDynamoDbTableLocalSecondaryIndex) SerializeMembers(s smithy.ShapeSer
 	if v.IndexName != nil {
 		s.WriteString(schemas.AwsDynamoDbTableLocalSecondaryIndex_IndexName, *v.IndexName)
 	}
-	serializeAwsDynamoDbTableKeySchemaList(s, schemas.AwsDynamoDbTableLocalSecondaryIndex_KeySchema, v.KeySchema)
+	if v.KeySchema != nil {
+		serializeAwsDynamoDbTableKeySchemaList(s, schemas.AwsDynamoDbTableLocalSecondaryIndex_KeySchema, v.KeySchema)
+	}
 	if v.Projection != nil {
 		s.WriteStruct(schemas.AwsDynamoDbTableLocalSecondaryIndex_Projection)
 		v.Projection.SerializeMembers(s)
@@ -10288,7 +10552,9 @@ func (v *AwsDynamoDbTableProjection) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AwsDynamoDbTableProjection) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeStringList(s, schemas.AwsDynamoDbTableProjection_NonKeyAttributes, v.NonKeyAttributes)
+	if v.NonKeyAttributes != nil {
+		serializeStringList(s, schemas.AwsDynamoDbTableProjection_NonKeyAttributes, v.NonKeyAttributes)
+	}
 	if v.ProjectionType != nil {
 		s.WriteString(schemas.AwsDynamoDbTableProjection_ProjectionType, *v.ProjectionType)
 	}
@@ -10460,7 +10726,9 @@ func (v *AwsDynamoDbTableReplica) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AwsDynamoDbTableReplica) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsDynamoDbTableReplicaGlobalSecondaryIndexList(s, schemas.AwsDynamoDbTableReplica_GlobalSecondaryIndexes, v.GlobalSecondaryIndexes)
+	if v.GlobalSecondaryIndexes != nil {
+		serializeAwsDynamoDbTableReplicaGlobalSecondaryIndexList(s, schemas.AwsDynamoDbTableReplica_GlobalSecondaryIndexes, v.GlobalSecondaryIndexes)
+	}
 	if v.KmsMasterKeyId != nil {
 		s.WriteString(schemas.AwsDynamoDbTableReplica_KmsMasterKeyId, *v.KmsMasterKeyId)
 	}
@@ -11140,7 +11408,9 @@ func (v *AwsEc2ClientVpnEndpointDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AwsEc2ClientVpnEndpointDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsEc2ClientVpnEndpointAuthenticationOptionsList(s, schemas.AwsEc2ClientVpnEndpointDetails_AuthenticationOptions, v.AuthenticationOptions)
+	if v.AuthenticationOptions != nil {
+		serializeAwsEc2ClientVpnEndpointAuthenticationOptionsList(s, schemas.AwsEc2ClientVpnEndpointDetails_AuthenticationOptions, v.AuthenticationOptions)
+	}
 	if v.ClientCidrBlock != nil {
 		s.WriteString(schemas.AwsEc2ClientVpnEndpointDetails_ClientCidrBlock, *v.ClientCidrBlock)
 	}
@@ -11165,8 +11435,12 @@ func (v *AwsEc2ClientVpnEndpointDetails) SerializeMembers(s smithy.ShapeSerializ
 	if v.Description != nil {
 		s.WriteString(schemas.AwsEc2ClientVpnEndpointDetails_Description, *v.Description)
 	}
-	serializeStringList(s, schemas.AwsEc2ClientVpnEndpointDetails_DnsServer, v.DnsServer)
-	serializeStringList(s, schemas.AwsEc2ClientVpnEndpointDetails_SecurityGroupIdSet, v.SecurityGroupIdSet)
+	if v.DnsServer != nil {
+		serializeStringList(s, schemas.AwsEc2ClientVpnEndpointDetails_DnsServer, v.DnsServer)
+	}
+	if v.SecurityGroupIdSet != nil {
+		serializeStringList(s, schemas.AwsEc2ClientVpnEndpointDetails_SecurityGroupIdSet, v.SecurityGroupIdSet)
+	}
 	if v.SelfServicePortalUrl != nil {
 		s.WriteString(schemas.AwsEc2ClientVpnEndpointDetails_SelfServicePortalUrl, *v.SelfServicePortalUrl)
 	}
@@ -11426,8 +11700,12 @@ func (v *AwsEc2InstanceDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ImageId != nil {
 		s.WriteString(schemas.AwsEc2InstanceDetails_ImageId, *v.ImageId)
 	}
-	serializeStringList(s, schemas.AwsEc2InstanceDetails_IpV4Addresses, v.IpV4Addresses)
-	serializeStringList(s, schemas.AwsEc2InstanceDetails_IpV6Addresses, v.IpV6Addresses)
+	if v.IpV4Addresses != nil {
+		serializeStringList(s, schemas.AwsEc2InstanceDetails_IpV4Addresses, v.IpV4Addresses)
+	}
+	if v.IpV6Addresses != nil {
+		serializeStringList(s, schemas.AwsEc2InstanceDetails_IpV6Addresses, v.IpV6Addresses)
+	}
 	if v.KeyName != nil {
 		s.WriteString(schemas.AwsEc2InstanceDetails_KeyName, *v.KeyName)
 	}
@@ -11444,7 +11722,9 @@ func (v *AwsEc2InstanceDetails) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Monitoring.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAwsEc2InstanceNetworkInterfacesList(s, schemas.AwsEc2InstanceDetails_NetworkInterfaces, v.NetworkInterfaces)
+	if v.NetworkInterfaces != nil {
+		serializeAwsEc2InstanceNetworkInterfacesList(s, schemas.AwsEc2InstanceDetails_NetworkInterfaces, v.NetworkInterfaces)
+	}
 	if v.SubnetId != nil {
 		s.WriteString(schemas.AwsEc2InstanceDetails_SubnetId, *v.SubnetId)
 	}
@@ -12094,7 +12374,9 @@ func (v *AwsEc2LaunchTemplateDataDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AwsEc2LaunchTemplateDataDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsEc2LaunchTemplateDataBlockDeviceMappingSetList(s, schemas.AwsEc2LaunchTemplateDataDetails_BlockDeviceMappingSet, v.BlockDeviceMappingSet)
+	if v.BlockDeviceMappingSet != nil {
+		serializeAwsEc2LaunchTemplateDataBlockDeviceMappingSetList(s, schemas.AwsEc2LaunchTemplateDataDetails_BlockDeviceMappingSet, v.BlockDeviceMappingSet)
+	}
 	if v.CapacityReservationSpecification != nil {
 		s.WriteStruct(schemas.AwsEc2LaunchTemplateDataDetails_CapacityReservationSpecification)
 		v.CapacityReservationSpecification.SerializeMembers(s)
@@ -12119,8 +12401,12 @@ func (v *AwsEc2LaunchTemplateDataDetails) SerializeMembers(s smithy.ShapeSeriali
 	if v.EbsOptimized != nil {
 		s.WriteBool(schemas.AwsEc2LaunchTemplateDataDetails_EbsOptimized, *v.EbsOptimized)
 	}
-	serializeAwsEc2LaunchTemplateDataElasticGpuSpecificationSetList(s, schemas.AwsEc2LaunchTemplateDataDetails_ElasticGpuSpecificationSet, v.ElasticGpuSpecificationSet)
-	serializeAwsEc2LaunchTemplateDataElasticInferenceAcceleratorSetList(s, schemas.AwsEc2LaunchTemplateDataDetails_ElasticInferenceAcceleratorSet, v.ElasticInferenceAcceleratorSet)
+	if v.ElasticGpuSpecificationSet != nil {
+		serializeAwsEc2LaunchTemplateDataElasticGpuSpecificationSetList(s, schemas.AwsEc2LaunchTemplateDataDetails_ElasticGpuSpecificationSet, v.ElasticGpuSpecificationSet)
+	}
+	if v.ElasticInferenceAcceleratorSet != nil {
+		serializeAwsEc2LaunchTemplateDataElasticInferenceAcceleratorSetList(s, schemas.AwsEc2LaunchTemplateDataDetails_ElasticInferenceAcceleratorSet, v.ElasticInferenceAcceleratorSet)
+	}
 	if v.EnclaveOptions != nil {
 		s.WriteStruct(schemas.AwsEc2LaunchTemplateDataDetails_EnclaveOptions)
 		v.EnclaveOptions.SerializeMembers(s)
@@ -12161,7 +12447,9 @@ func (v *AwsEc2LaunchTemplateDataDetails) SerializeMembers(s smithy.ShapeSeriali
 	if v.KeyName != nil {
 		s.WriteString(schemas.AwsEc2LaunchTemplateDataDetails_KeyName, *v.KeyName)
 	}
-	serializeAwsEc2LaunchTemplateDataLicenseSetList(s, schemas.AwsEc2LaunchTemplateDataDetails_LicenseSet, v.LicenseSet)
+	if v.LicenseSet != nil {
+		serializeAwsEc2LaunchTemplateDataLicenseSetList(s, schemas.AwsEc2LaunchTemplateDataDetails_LicenseSet, v.LicenseSet)
+	}
 	if v.MaintenanceOptions != nil {
 		s.WriteStruct(schemas.AwsEc2LaunchTemplateDataDetails_MaintenanceOptions)
 		v.MaintenanceOptions.SerializeMembers(s)
@@ -12177,7 +12465,9 @@ func (v *AwsEc2LaunchTemplateDataDetails) SerializeMembers(s smithy.ShapeSeriali
 		v.Monitoring.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAwsEc2LaunchTemplateDataNetworkInterfaceSetList(s, schemas.AwsEc2LaunchTemplateDataDetails_NetworkInterfaceSet, v.NetworkInterfaceSet)
+	if v.NetworkInterfaceSet != nil {
+		serializeAwsEc2LaunchTemplateDataNetworkInterfaceSetList(s, schemas.AwsEc2LaunchTemplateDataDetails_NetworkInterfaceSet, v.NetworkInterfaceSet)
+	}
 	if v.Placement != nil {
 		s.WriteStruct(schemas.AwsEc2LaunchTemplateDataDetails_Placement)
 		v.Placement.SerializeMembers(s)
@@ -12191,8 +12481,12 @@ func (v *AwsEc2LaunchTemplateDataDetails) SerializeMembers(s smithy.ShapeSeriali
 	if v.RamDiskId != nil {
 		s.WriteString(schemas.AwsEc2LaunchTemplateDataDetails_RamDiskId, *v.RamDiskId)
 	}
-	serializeNonEmptyStringList(s, schemas.AwsEc2LaunchTemplateDataDetails_SecurityGroupIdSet, v.SecurityGroupIdSet)
-	serializeNonEmptyStringList(s, schemas.AwsEc2LaunchTemplateDataDetails_SecurityGroupSet, v.SecurityGroupSet)
+	if v.SecurityGroupIdSet != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEc2LaunchTemplateDataDetails_SecurityGroupIdSet, v.SecurityGroupIdSet)
+	}
+	if v.SecurityGroupSet != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEc2LaunchTemplateDataDetails_SecurityGroupSet, v.SecurityGroupSet)
+	}
 	if v.UserData != nil {
 		s.WriteString(schemas.AwsEc2LaunchTemplateDataDetails_UserData, *v.UserData)
 	}
@@ -12824,14 +13118,20 @@ func (v *AwsEc2LaunchTemplateDataInstanceRequirementsDetails) SerializeMembers(s
 		v.AcceleratorCount.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeNonEmptyStringList(s, schemas.AwsEc2LaunchTemplateDataInstanceRequirementsDetails_AcceleratorManufacturers, v.AcceleratorManufacturers)
-	serializeNonEmptyStringList(s, schemas.AwsEc2LaunchTemplateDataInstanceRequirementsDetails_AcceleratorNames, v.AcceleratorNames)
+	if v.AcceleratorManufacturers != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEc2LaunchTemplateDataInstanceRequirementsDetails_AcceleratorManufacturers, v.AcceleratorManufacturers)
+	}
+	if v.AcceleratorNames != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEc2LaunchTemplateDataInstanceRequirementsDetails_AcceleratorNames, v.AcceleratorNames)
+	}
 	if v.AcceleratorTotalMemoryMiB != nil {
 		s.WriteStruct(schemas.AwsEc2LaunchTemplateDataInstanceRequirementsDetails_AcceleratorTotalMemoryMiB)
 		v.AcceleratorTotalMemoryMiB.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeNonEmptyStringList(s, schemas.AwsEc2LaunchTemplateDataInstanceRequirementsDetails_AcceleratorTypes, v.AcceleratorTypes)
+	if v.AcceleratorTypes != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEc2LaunchTemplateDataInstanceRequirementsDetails_AcceleratorTypes, v.AcceleratorTypes)
+	}
 	if v.BareMetal != nil {
 		s.WriteString(schemas.AwsEc2LaunchTemplateDataInstanceRequirementsDetails_BareMetal, *v.BareMetal)
 	}
@@ -12843,13 +13143,21 @@ func (v *AwsEc2LaunchTemplateDataInstanceRequirementsDetails) SerializeMembers(s
 	if v.BurstablePerformance != nil {
 		s.WriteString(schemas.AwsEc2LaunchTemplateDataInstanceRequirementsDetails_BurstablePerformance, *v.BurstablePerformance)
 	}
-	serializeNonEmptyStringList(s, schemas.AwsEc2LaunchTemplateDataInstanceRequirementsDetails_CpuManufacturers, v.CpuManufacturers)
-	serializeNonEmptyStringList(s, schemas.AwsEc2LaunchTemplateDataInstanceRequirementsDetails_ExcludedInstanceTypes, v.ExcludedInstanceTypes)
-	serializeNonEmptyStringList(s, schemas.AwsEc2LaunchTemplateDataInstanceRequirementsDetails_InstanceGenerations, v.InstanceGenerations)
+	if v.CpuManufacturers != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEc2LaunchTemplateDataInstanceRequirementsDetails_CpuManufacturers, v.CpuManufacturers)
+	}
+	if v.ExcludedInstanceTypes != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEc2LaunchTemplateDataInstanceRequirementsDetails_ExcludedInstanceTypes, v.ExcludedInstanceTypes)
+	}
+	if v.InstanceGenerations != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEc2LaunchTemplateDataInstanceRequirementsDetails_InstanceGenerations, v.InstanceGenerations)
+	}
 	if v.LocalStorage != nil {
 		s.WriteString(schemas.AwsEc2LaunchTemplateDataInstanceRequirementsDetails_LocalStorage, *v.LocalStorage)
 	}
-	serializeNonEmptyStringList(s, schemas.AwsEc2LaunchTemplateDataInstanceRequirementsDetails_LocalStorageTypes, v.LocalStorageTypes)
+	if v.LocalStorageTypes != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEc2LaunchTemplateDataInstanceRequirementsDetails_LocalStorageTypes, v.LocalStorageTypes)
+	}
 	if v.MemoryGiBPerVCpu != nil {
 		s.WriteStruct(schemas.AwsEc2LaunchTemplateDataInstanceRequirementsDetails_MemoryGiBPerVCpu)
 		v.MemoryGiBPerVCpu.SerializeMembers(s)
@@ -13432,22 +13740,30 @@ func (v *AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails) SerializeMembers(s 
 	if v.DeviceIndex != nil {
 		s.WriteInt32(schemas.AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails_DeviceIndex, *v.DeviceIndex)
 	}
-	serializeNonEmptyStringList(s, schemas.AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails_Groups, v.Groups)
+	if v.Groups != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails_Groups, v.Groups)
+	}
 	if v.InterfaceType != nil {
 		s.WriteString(schemas.AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails_InterfaceType, *v.InterfaceType)
 	}
 	if v.Ipv4PrefixCount != nil {
 		s.WriteInt32(schemas.AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails_Ipv4PrefixCount, *v.Ipv4PrefixCount)
 	}
-	serializeAwsEc2LaunchTemplateDataNetworkInterfaceSetIpv4PrefixesList(s, schemas.AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails_Ipv4Prefixes, v.Ipv4Prefixes)
+	if v.Ipv4Prefixes != nil {
+		serializeAwsEc2LaunchTemplateDataNetworkInterfaceSetIpv4PrefixesList(s, schemas.AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails_Ipv4Prefixes, v.Ipv4Prefixes)
+	}
 	if v.Ipv6AddressCount != nil {
 		s.WriteInt32(schemas.AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails_Ipv6AddressCount, *v.Ipv6AddressCount)
 	}
-	serializeAwsEc2LaunchTemplateDataNetworkInterfaceSetIpv6AddressesList(s, schemas.AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails_Ipv6Addresses, v.Ipv6Addresses)
+	if v.Ipv6Addresses != nil {
+		serializeAwsEc2LaunchTemplateDataNetworkInterfaceSetIpv6AddressesList(s, schemas.AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails_Ipv6Addresses, v.Ipv6Addresses)
+	}
 	if v.Ipv6PrefixCount != nil {
 		s.WriteInt32(schemas.AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails_Ipv6PrefixCount, *v.Ipv6PrefixCount)
 	}
-	serializeAwsEc2LaunchTemplateDataNetworkInterfaceSetIpv6PrefixesList(s, schemas.AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails_Ipv6Prefixes, v.Ipv6Prefixes)
+	if v.Ipv6Prefixes != nil {
+		serializeAwsEc2LaunchTemplateDataNetworkInterfaceSetIpv6PrefixesList(s, schemas.AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails_Ipv6Prefixes, v.Ipv6Prefixes)
+	}
 	if v.NetworkCardIndex != nil {
 		s.WriteInt32(schemas.AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails_NetworkCardIndex, *v.NetworkCardIndex)
 	}
@@ -13457,7 +13773,9 @@ func (v *AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails) SerializeMembers(s 
 	if v.PrivateIpAddress != nil {
 		s.WriteString(schemas.AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails_PrivateIpAddress, *v.PrivateIpAddress)
 	}
-	serializeAwsEc2LaunchTemplateDataNetworkInterfaceSetPrivateIpAddressesList(s, schemas.AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails_PrivateIpAddresses, v.PrivateIpAddresses)
+	if v.PrivateIpAddresses != nil {
+		serializeAwsEc2LaunchTemplateDataNetworkInterfaceSetPrivateIpAddressesList(s, schemas.AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails_PrivateIpAddresses, v.PrivateIpAddresses)
+	}
 	if v.SecondaryPrivateIpAddressCount != nil {
 		s.WriteInt32(schemas.AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails_SecondaryPrivateIpAddressCount, *v.SecondaryPrivateIpAddressCount)
 	}
@@ -13963,8 +14281,12 @@ func (v *AwsEc2NetworkAclDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AwsEc2NetworkAclDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsEc2NetworkAclAssociationList(s, schemas.AwsEc2NetworkAclDetails_Associations, v.Associations)
-	serializeAwsEc2NetworkAclEntryList(s, schemas.AwsEc2NetworkAclDetails_Entries, v.Entries)
+	if v.Associations != nil {
+		serializeAwsEc2NetworkAclAssociationList(s, schemas.AwsEc2NetworkAclDetails_Associations, v.Associations)
+	}
+	if v.Entries != nil {
+		serializeAwsEc2NetworkAclEntryList(s, schemas.AwsEc2NetworkAclDetails_Entries, v.Entries)
+	}
 	if v.IsDefault != nil {
 		s.WriteBool(schemas.AwsEc2NetworkAclDetails_IsDefault, *v.IsDefault)
 	}
@@ -14239,18 +14561,24 @@ func (v *AwsEc2NetworkInterfaceDetails) SerializeMembers(s smithy.ShapeSerialize
 		v.Attachment.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAwsEc2NetworkInterfaceIpV6AddressList(s, schemas.AwsEc2NetworkInterfaceDetails_IpV6Addresses, v.IpV6Addresses)
+	if v.IpV6Addresses != nil {
+		serializeAwsEc2NetworkInterfaceIpV6AddressList(s, schemas.AwsEc2NetworkInterfaceDetails_IpV6Addresses, v.IpV6Addresses)
+	}
 	if v.NetworkInterfaceId != nil {
 		s.WriteString(schemas.AwsEc2NetworkInterfaceDetails_NetworkInterfaceId, *v.NetworkInterfaceId)
 	}
-	serializeAwsEc2NetworkInterfacePrivateIpAddressList(s, schemas.AwsEc2NetworkInterfaceDetails_PrivateIpAddresses, v.PrivateIpAddresses)
+	if v.PrivateIpAddresses != nil {
+		serializeAwsEc2NetworkInterfacePrivateIpAddressList(s, schemas.AwsEc2NetworkInterfaceDetails_PrivateIpAddresses, v.PrivateIpAddresses)
+	}
 	if v.PublicDnsName != nil {
 		s.WriteString(schemas.AwsEc2NetworkInterfaceDetails_PublicDnsName, *v.PublicDnsName)
 	}
 	if v.PublicIp != nil {
 		s.WriteString(schemas.AwsEc2NetworkInterfaceDetails_PublicIp, *v.PublicIp)
 	}
-	serializeAwsEc2NetworkInterfaceSecurityGroupList(s, schemas.AwsEc2NetworkInterfaceDetails_SecurityGroups, v.SecurityGroups)
+	if v.SecurityGroups != nil {
+		serializeAwsEc2NetworkInterfaceSecurityGroupList(s, schemas.AwsEc2NetworkInterfaceDetails_SecurityGroups, v.SecurityGroups)
+	}
 	if v.SourceDestCheck != nil {
 		s.WriteBool(schemas.AwsEc2NetworkInterfaceDetails_SourceDestCheck, *v.SourceDestCheck)
 	}
@@ -14428,12 +14756,18 @@ func (v *AwsEc2RouteTableDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AwsEc2RouteTableDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAssociationSetList(s, schemas.AwsEc2RouteTableDetails_AssociationSet, v.AssociationSet)
+	if v.AssociationSet != nil {
+		serializeAssociationSetList(s, schemas.AwsEc2RouteTableDetails_AssociationSet, v.AssociationSet)
+	}
 	if v.OwnerId != nil {
 		s.WriteString(schemas.AwsEc2RouteTableDetails_OwnerId, *v.OwnerId)
 	}
-	serializePropagatingVgwSetList(s, schemas.AwsEc2RouteTableDetails_PropagatingVgwSet, v.PropagatingVgwSet)
-	serializeRouteSetList(s, schemas.AwsEc2RouteTableDetails_RouteSet, v.RouteSet)
+	if v.PropagatingVgwSet != nil {
+		serializePropagatingVgwSetList(s, schemas.AwsEc2RouteTableDetails_PropagatingVgwSet, v.PropagatingVgwSet)
+	}
+	if v.RouteSet != nil {
+		serializeRouteSetList(s, schemas.AwsEc2RouteTableDetails_RouteSet, v.RouteSet)
+	}
 	if v.RouteTableId != nil {
 		s.WriteString(schemas.AwsEc2RouteTableDetails_RouteTableId, *v.RouteTableId)
 	}
@@ -14501,8 +14835,12 @@ func (v *AwsEc2SecurityGroupDetails) SerializeMembers(s smithy.ShapeSerializer) 
 	if v.GroupName != nil {
 		s.WriteString(schemas.AwsEc2SecurityGroupDetails_GroupName, *v.GroupName)
 	}
-	serializeAwsEc2SecurityGroupIpPermissionList(s, schemas.AwsEc2SecurityGroupDetails_IpPermissions, v.IpPermissions)
-	serializeAwsEc2SecurityGroupIpPermissionList(s, schemas.AwsEc2SecurityGroupDetails_IpPermissionsEgress, v.IpPermissionsEgress)
+	if v.IpPermissions != nil {
+		serializeAwsEc2SecurityGroupIpPermissionList(s, schemas.AwsEc2SecurityGroupDetails_IpPermissions, v.IpPermissions)
+	}
+	if v.IpPermissionsEgress != nil {
+		serializeAwsEc2SecurityGroupIpPermissionList(s, schemas.AwsEc2SecurityGroupDetails_IpPermissionsEgress, v.IpPermissionsEgress)
+	}
 	if v.OwnerId != nil {
 		s.WriteString(schemas.AwsEc2SecurityGroupDetails_OwnerId, *v.OwnerId)
 	}
@@ -14594,13 +14932,21 @@ func (v *AwsEc2SecurityGroupIpPermission) SerializeMembers(s smithy.ShapeSeriali
 	if v.IpProtocol != nil {
 		s.WriteString(schemas.AwsEc2SecurityGroupIpPermission_IpProtocol, *v.IpProtocol)
 	}
-	serializeAwsEc2SecurityGroupIpRangeList(s, schemas.AwsEc2SecurityGroupIpPermission_IpRanges, v.IpRanges)
-	serializeAwsEc2SecurityGroupIpv6RangeList(s, schemas.AwsEc2SecurityGroupIpPermission_Ipv6Ranges, v.Ipv6Ranges)
-	serializeAwsEc2SecurityGroupPrefixListIdList(s, schemas.AwsEc2SecurityGroupIpPermission_PrefixListIds, v.PrefixListIds)
+	if v.IpRanges != nil {
+		serializeAwsEc2SecurityGroupIpRangeList(s, schemas.AwsEc2SecurityGroupIpPermission_IpRanges, v.IpRanges)
+	}
+	if v.Ipv6Ranges != nil {
+		serializeAwsEc2SecurityGroupIpv6RangeList(s, schemas.AwsEc2SecurityGroupIpPermission_Ipv6Ranges, v.Ipv6Ranges)
+	}
+	if v.PrefixListIds != nil {
+		serializeAwsEc2SecurityGroupPrefixListIdList(s, schemas.AwsEc2SecurityGroupIpPermission_PrefixListIds, v.PrefixListIds)
+	}
 	if v.ToPort != nil {
 		s.WriteInt32(schemas.AwsEc2SecurityGroupIpPermission_ToPort, *v.ToPort)
 	}
-	serializeAwsEc2SecurityGroupUserIdGroupPairList(s, schemas.AwsEc2SecurityGroupIpPermission_UserIdGroupPairs, v.UserIdGroupPairs)
+	if v.UserIdGroupPairs != nil {
+		serializeAwsEc2SecurityGroupUserIdGroupPairList(s, schemas.AwsEc2SecurityGroupIpPermission_UserIdGroupPairs, v.UserIdGroupPairs)
+	}
 }
 func (v *AwsEc2SecurityGroupIpPermission) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsEc2SecurityGroupIpPermission, func(s *smithy.Schema) error {
@@ -14879,7 +15225,9 @@ func (v *AwsEc2SubnetDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DefaultForAz != nil {
 		s.WriteBool(schemas.AwsEc2SubnetDetails_DefaultForAz, *v.DefaultForAz)
 	}
-	serializeIpv6CidrBlockAssociationList(s, schemas.AwsEc2SubnetDetails_Ipv6CidrBlockAssociationSet, v.Ipv6CidrBlockAssociationSet)
+	if v.Ipv6CidrBlockAssociationSet != nil {
+		serializeIpv6CidrBlockAssociationList(s, schemas.AwsEc2SubnetDetails_Ipv6CidrBlockAssociationSet, v.Ipv6CidrBlockAssociationSet)
+	}
 	if v.MapPublicIpOnLaunch != nil {
 		s.WriteBool(schemas.AwsEc2SubnetDetails_MapPublicIpOnLaunch, *v.MapPublicIpOnLaunch)
 	}
@@ -15027,7 +15375,9 @@ func (v *AwsEc2TransitGatewayDetails) SerializeMembers(s smithy.ShapeSerializer)
 	if v.PropagationDefaultRouteTableId != nil {
 		s.WriteString(schemas.AwsEc2TransitGatewayDetails_PropagationDefaultRouteTableId, *v.PropagationDefaultRouteTableId)
 	}
-	serializeNonEmptyStringList(s, schemas.AwsEc2TransitGatewayDetails_TransitGatewayCidrBlocks, v.TransitGatewayCidrBlocks)
+	if v.TransitGatewayCidrBlocks != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEc2TransitGatewayDetails_TransitGatewayCidrBlocks, v.TransitGatewayCidrBlocks)
+	}
 	if v.VpnEcmpSupport != nil {
 		s.WriteString(schemas.AwsEc2TransitGatewayDetails_VpnEcmpSupport, *v.VpnEcmpSupport)
 	}
@@ -15207,7 +15557,9 @@ func (v *AwsEc2VolumeDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AwsEc2VolumeDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsEc2VolumeAttachmentList(s, schemas.AwsEc2VolumeDetails_Attachments, v.Attachments)
+	if v.Attachments != nil {
+		serializeAwsEc2VolumeAttachmentList(s, schemas.AwsEc2VolumeDetails_Attachments, v.Attachments)
+	}
 	if v.CreateTime != nil {
 		s.WriteString(schemas.AwsEc2VolumeDetails_CreateTime, *v.CreateTime)
 	}
@@ -15306,11 +15658,15 @@ func (v *AwsEc2VpcDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AwsEc2VpcDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCidrBlockAssociationList(s, schemas.AwsEc2VpcDetails_CidrBlockAssociationSet, v.CidrBlockAssociationSet)
+	if v.CidrBlockAssociationSet != nil {
+		serializeCidrBlockAssociationList(s, schemas.AwsEc2VpcDetails_CidrBlockAssociationSet, v.CidrBlockAssociationSet)
+	}
 	if v.DhcpOptionsId != nil {
 		s.WriteString(schemas.AwsEc2VpcDetails_DhcpOptionsId, *v.DhcpOptionsId)
 	}
-	serializeIpv6CidrBlockAssociationList(s, schemas.AwsEc2VpcDetails_Ipv6CidrBlockAssociationSet, v.Ipv6CidrBlockAssociationSet)
+	if v.Ipv6CidrBlockAssociationSet != nil {
+		serializeIpv6CidrBlockAssociationList(s, schemas.AwsEc2VpcDetails_Ipv6CidrBlockAssociationSet, v.Ipv6CidrBlockAssociationSet)
+	}
 	if v.State != nil {
 		s.WriteString(schemas.AwsEc2VpcDetails_State, *v.State)
 	}
@@ -15393,13 +15749,21 @@ func (v *AwsEc2VpcEndpointServiceDetails) SerializeMembers(s smithy.ShapeSeriali
 	if v.AcceptanceRequired != nil {
 		s.WriteBool(schemas.AwsEc2VpcEndpointServiceDetails_AcceptanceRequired, *v.AcceptanceRequired)
 	}
-	serializeNonEmptyStringList(s, schemas.AwsEc2VpcEndpointServiceDetails_AvailabilityZones, v.AvailabilityZones)
-	serializeNonEmptyStringList(s, schemas.AwsEc2VpcEndpointServiceDetails_BaseEndpointDnsNames, v.BaseEndpointDnsNames)
-	serializeNonEmptyStringList(s, schemas.AwsEc2VpcEndpointServiceDetails_GatewayLoadBalancerArns, v.GatewayLoadBalancerArns)
+	if v.AvailabilityZones != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEc2VpcEndpointServiceDetails_AvailabilityZones, v.AvailabilityZones)
+	}
+	if v.BaseEndpointDnsNames != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEc2VpcEndpointServiceDetails_BaseEndpointDnsNames, v.BaseEndpointDnsNames)
+	}
+	if v.GatewayLoadBalancerArns != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEc2VpcEndpointServiceDetails_GatewayLoadBalancerArns, v.GatewayLoadBalancerArns)
+	}
 	if v.ManagesVpcEndpoints != nil {
 		s.WriteBool(schemas.AwsEc2VpcEndpointServiceDetails_ManagesVpcEndpoints, *v.ManagesVpcEndpoints)
 	}
-	serializeNonEmptyStringList(s, schemas.AwsEc2VpcEndpointServiceDetails_NetworkLoadBalancerArns, v.NetworkLoadBalancerArns)
+	if v.NetworkLoadBalancerArns != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEc2VpcEndpointServiceDetails_NetworkLoadBalancerArns, v.NetworkLoadBalancerArns)
+	}
 	if v.PrivateDnsName != nil {
 		s.WriteString(schemas.AwsEc2VpcEndpointServiceDetails_PrivateDnsName, *v.PrivateDnsName)
 	}
@@ -15412,7 +15776,9 @@ func (v *AwsEc2VpcEndpointServiceDetails) SerializeMembers(s smithy.ShapeSeriali
 	if v.ServiceState != nil {
 		s.WriteString(schemas.AwsEc2VpcEndpointServiceDetails_ServiceState, *v.ServiceState)
 	}
-	serializeAwsEc2VpcEndpointServiceServiceTypeList(s, schemas.AwsEc2VpcEndpointServiceDetails_ServiceType, v.ServiceType)
+	if v.ServiceType != nil {
+		serializeAwsEc2VpcEndpointServiceServiceTypeList(s, schemas.AwsEc2VpcEndpointServiceDetails_ServiceType, v.ServiceType)
+	}
 }
 func (v *AwsEc2VpcEndpointServiceDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsEc2VpcEndpointServiceDetails, func(s *smithy.Schema) error {
@@ -15634,8 +16000,12 @@ func (v *AwsEc2VpcPeeringConnectionVpcInfoDetails) SerializeMembers(s smithy.Sha
 	if v.CidrBlock != nil {
 		s.WriteString(schemas.AwsEc2VpcPeeringConnectionVpcInfoDetails_CidrBlock, *v.CidrBlock)
 	}
-	serializeVpcInfoCidrBlockSetList(s, schemas.AwsEc2VpcPeeringConnectionVpcInfoDetails_CidrBlockSet, v.CidrBlockSet)
-	serializeVpcInfoIpv6CidrBlockSetList(s, schemas.AwsEc2VpcPeeringConnectionVpcInfoDetails_Ipv6CidrBlockSet, v.Ipv6CidrBlockSet)
+	if v.CidrBlockSet != nil {
+		serializeVpcInfoCidrBlockSetList(s, schemas.AwsEc2VpcPeeringConnectionVpcInfoDetails_CidrBlockSet, v.CidrBlockSet)
+	}
+	if v.Ipv6CidrBlockSet != nil {
+		serializeVpcInfoIpv6CidrBlockSetList(s, schemas.AwsEc2VpcPeeringConnectionVpcInfoDetails_Ipv6CidrBlockSet, v.Ipv6CidrBlockSet)
+	}
 	if v.OwnerId != nil {
 		s.WriteString(schemas.AwsEc2VpcPeeringConnectionVpcInfoDetails_OwnerId, *v.OwnerId)
 	}
@@ -15751,7 +16121,9 @@ func (v *AwsEc2VpnConnectionDetails) SerializeMembers(s smithy.ShapeSerializer) 
 		v.Options.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAwsEc2VpnConnectionRoutesList(s, schemas.AwsEc2VpnConnectionDetails_Routes, v.Routes)
+	if v.Routes != nil {
+		serializeAwsEc2VpnConnectionRoutesList(s, schemas.AwsEc2VpnConnectionDetails_Routes, v.Routes)
+	}
 	if v.State != nil {
 		s.WriteString(schemas.AwsEc2VpnConnectionDetails_State, *v.State)
 	}
@@ -15761,7 +16133,9 @@ func (v *AwsEc2VpnConnectionDetails) SerializeMembers(s smithy.ShapeSerializer) 
 	if v.Type != nil {
 		s.WriteString(schemas.AwsEc2VpnConnectionDetails_Type, *v.Type)
 	}
-	serializeAwsEc2VpnConnectionVgwTelemetryList(s, schemas.AwsEc2VpnConnectionDetails_VgwTelemetry, v.VgwTelemetry)
+	if v.VgwTelemetry != nil {
+		serializeAwsEc2VpnConnectionVgwTelemetryList(s, schemas.AwsEc2VpnConnectionDetails_VgwTelemetry, v.VgwTelemetry)
+	}
 	if v.VpnConnectionId != nil {
 		s.WriteString(schemas.AwsEc2VpnConnectionDetails_VpnConnectionId, *v.VpnConnectionId)
 	}
@@ -15830,7 +16204,9 @@ func (v *AwsEc2VpnConnectionOptionsDetails) SerializeMembers(s smithy.ShapeSeria
 	if v.StaticRoutesOnly != nil {
 		s.WriteBool(schemas.AwsEc2VpnConnectionOptionsDetails_StaticRoutesOnly, *v.StaticRoutesOnly)
 	}
-	serializeAwsEc2VpnConnectionOptionsTunnelOptionsList(s, schemas.AwsEc2VpnConnectionOptionsDetails_TunnelOptions, v.TunnelOptions)
+	if v.TunnelOptions != nil {
+		serializeAwsEc2VpnConnectionOptionsTunnelOptionsList(s, schemas.AwsEc2VpnConnectionOptionsDetails_TunnelOptions, v.TunnelOptions)
+	}
 }
 func (v *AwsEc2VpnConnectionOptionsDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsEc2VpnConnectionOptionsDetails, func(s *smithy.Schema) error {
@@ -15918,19 +16294,33 @@ func (v *AwsEc2VpnConnectionOptionsTunnelOptionsDetails) SerializeMembers(s smit
 	if v.DpdTimeoutSeconds != nil {
 		s.WriteInt32(schemas.AwsEc2VpnConnectionOptionsTunnelOptionsDetails_DpdTimeoutSeconds, *v.DpdTimeoutSeconds)
 	}
-	serializeNonEmptyStringList(s, schemas.AwsEc2VpnConnectionOptionsTunnelOptionsDetails_IkeVersions, v.IkeVersions)
+	if v.IkeVersions != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEc2VpnConnectionOptionsTunnelOptionsDetails_IkeVersions, v.IkeVersions)
+	}
 	if v.OutsideIpAddress != nil {
 		s.WriteString(schemas.AwsEc2VpnConnectionOptionsTunnelOptionsDetails_OutsideIpAddress, *v.OutsideIpAddress)
 	}
-	serializeIntegerList(s, schemas.AwsEc2VpnConnectionOptionsTunnelOptionsDetails_Phase1DhGroupNumbers, v.Phase1DhGroupNumbers)
-	serializeNonEmptyStringList(s, schemas.AwsEc2VpnConnectionOptionsTunnelOptionsDetails_Phase1EncryptionAlgorithms, v.Phase1EncryptionAlgorithms)
-	serializeNonEmptyStringList(s, schemas.AwsEc2VpnConnectionOptionsTunnelOptionsDetails_Phase1IntegrityAlgorithms, v.Phase1IntegrityAlgorithms)
+	if v.Phase1DhGroupNumbers != nil {
+		serializeIntegerList(s, schemas.AwsEc2VpnConnectionOptionsTunnelOptionsDetails_Phase1DhGroupNumbers, v.Phase1DhGroupNumbers)
+	}
+	if v.Phase1EncryptionAlgorithms != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEc2VpnConnectionOptionsTunnelOptionsDetails_Phase1EncryptionAlgorithms, v.Phase1EncryptionAlgorithms)
+	}
+	if v.Phase1IntegrityAlgorithms != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEc2VpnConnectionOptionsTunnelOptionsDetails_Phase1IntegrityAlgorithms, v.Phase1IntegrityAlgorithms)
+	}
 	if v.Phase1LifetimeSeconds != nil {
 		s.WriteInt32(schemas.AwsEc2VpnConnectionOptionsTunnelOptionsDetails_Phase1LifetimeSeconds, *v.Phase1LifetimeSeconds)
 	}
-	serializeIntegerList(s, schemas.AwsEc2VpnConnectionOptionsTunnelOptionsDetails_Phase2DhGroupNumbers, v.Phase2DhGroupNumbers)
-	serializeNonEmptyStringList(s, schemas.AwsEc2VpnConnectionOptionsTunnelOptionsDetails_Phase2EncryptionAlgorithms, v.Phase2EncryptionAlgorithms)
-	serializeNonEmptyStringList(s, schemas.AwsEc2VpnConnectionOptionsTunnelOptionsDetails_Phase2IntegrityAlgorithms, v.Phase2IntegrityAlgorithms)
+	if v.Phase2DhGroupNumbers != nil {
+		serializeIntegerList(s, schemas.AwsEc2VpnConnectionOptionsTunnelOptionsDetails_Phase2DhGroupNumbers, v.Phase2DhGroupNumbers)
+	}
+	if v.Phase2EncryptionAlgorithms != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEc2VpnConnectionOptionsTunnelOptionsDetails_Phase2EncryptionAlgorithms, v.Phase2EncryptionAlgorithms)
+	}
+	if v.Phase2IntegrityAlgorithms != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEc2VpnConnectionOptionsTunnelOptionsDetails_Phase2IntegrityAlgorithms, v.Phase2IntegrityAlgorithms)
+	}
 	if v.Phase2LifetimeSeconds != nil {
 		s.WriteInt32(schemas.AwsEc2VpnConnectionOptionsTunnelOptionsDetails_Phase2LifetimeSeconds, *v.Phase2LifetimeSeconds)
 	}
@@ -16173,7 +16563,9 @@ func (v *AwsEcrContainerImageDetails) SerializeMembers(s smithy.ShapeSerializer)
 	if v.ImagePublishedAt != nil {
 		s.WriteString(schemas.AwsEcrContainerImageDetails_ImagePublishedAt, *v.ImagePublishedAt)
 	}
-	serializeNonEmptyStringList(s, schemas.AwsEcrContainerImageDetails_ImageTags, v.ImageTags)
+	if v.ImageTags != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEcrContainerImageDetails_ImageTags, v.ImageTags)
+	}
 	if v.RegistryId != nil {
 		s.WriteString(schemas.AwsEcrContainerImageDetails_RegistryId, *v.RegistryId)
 	}
@@ -16657,20 +17049,26 @@ func (v *AwsEcsClusterDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ActiveServicesCount != nil {
 		s.WriteInt32(schemas.AwsEcsClusterDetails_ActiveServicesCount, *v.ActiveServicesCount)
 	}
-	serializeNonEmptyStringList(s, schemas.AwsEcsClusterDetails_CapacityProviders, v.CapacityProviders)
+	if v.CapacityProviders != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEcsClusterDetails_CapacityProviders, v.CapacityProviders)
+	}
 	if v.ClusterArn != nil {
 		s.WriteString(schemas.AwsEcsClusterDetails_ClusterArn, *v.ClusterArn)
 	}
 	if v.ClusterName != nil {
 		s.WriteString(schemas.AwsEcsClusterDetails_ClusterName, *v.ClusterName)
 	}
-	serializeAwsEcsClusterClusterSettingsList(s, schemas.AwsEcsClusterDetails_ClusterSettings, v.ClusterSettings)
+	if v.ClusterSettings != nil {
+		serializeAwsEcsClusterClusterSettingsList(s, schemas.AwsEcsClusterDetails_ClusterSettings, v.ClusterSettings)
+	}
 	if v.Configuration != nil {
 		s.WriteStruct(schemas.AwsEcsClusterDetails_Configuration)
 		v.Configuration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAwsEcsClusterDefaultCapacityProviderStrategyList(s, schemas.AwsEcsClusterDetails_DefaultCapacityProviderStrategy, v.DefaultCapacityProviderStrategy)
+	if v.DefaultCapacityProviderStrategy != nil {
+		serializeAwsEcsClusterDefaultCapacityProviderStrategyList(s, schemas.AwsEcsClusterDetails_DefaultCapacityProviderStrategy, v.DefaultCapacityProviderStrategy)
+	}
 	if v.RegisteredContainerInstancesCount != nil {
 		s.WriteInt32(schemas.AwsEcsClusterDetails_RegisteredContainerInstancesCount, *v.RegisteredContainerInstancesCount)
 	}
@@ -16745,7 +17143,9 @@ func (v *AwsEcsContainerDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Image != nil {
 		s.WriteString(schemas.AwsEcsContainerDetails_Image, *v.Image)
 	}
-	serializeAwsMountPointList(s, schemas.AwsEcsContainerDetails_MountPoints, v.MountPoints)
+	if v.MountPoints != nil {
+		serializeAwsMountPointList(s, schemas.AwsEcsContainerDetails_MountPoints, v.MountPoints)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.AwsEcsContainerDetails_Name, *v.Name)
 	}
@@ -17097,7 +17497,9 @@ func (v *AwsEcsServiceDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AwsEcsServiceDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsEcsServiceCapacityProviderStrategyList(s, schemas.AwsEcsServiceDetails_CapacityProviderStrategy, v.CapacityProviderStrategy)
+	if v.CapacityProviderStrategy != nil {
+		serializeAwsEcsServiceCapacityProviderStrategyList(s, schemas.AwsEcsServiceDetails_CapacityProviderStrategy, v.CapacityProviderStrategy)
+	}
 	if v.Cluster != nil {
 		s.WriteString(schemas.AwsEcsServiceDetails_Cluster, *v.Cluster)
 	}
@@ -17126,7 +17528,9 @@ func (v *AwsEcsServiceDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LaunchType != nil {
 		s.WriteString(schemas.AwsEcsServiceDetails_LaunchType, *v.LaunchType)
 	}
-	serializeAwsEcsServiceLoadBalancersList(s, schemas.AwsEcsServiceDetails_LoadBalancers, v.LoadBalancers)
+	if v.LoadBalancers != nil {
+		serializeAwsEcsServiceLoadBalancersList(s, schemas.AwsEcsServiceDetails_LoadBalancers, v.LoadBalancers)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.AwsEcsServiceDetails_Name, *v.Name)
 	}
@@ -17135,8 +17539,12 @@ func (v *AwsEcsServiceDetails) SerializeMembers(s smithy.ShapeSerializer) {
 		v.NetworkConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAwsEcsServicePlacementConstraintsList(s, schemas.AwsEcsServiceDetails_PlacementConstraints, v.PlacementConstraints)
-	serializeAwsEcsServicePlacementStrategiesList(s, schemas.AwsEcsServiceDetails_PlacementStrategies, v.PlacementStrategies)
+	if v.PlacementConstraints != nil {
+		serializeAwsEcsServicePlacementConstraintsList(s, schemas.AwsEcsServiceDetails_PlacementConstraints, v.PlacementConstraints)
+	}
+	if v.PlacementStrategies != nil {
+		serializeAwsEcsServicePlacementStrategiesList(s, schemas.AwsEcsServiceDetails_PlacementStrategies, v.PlacementStrategies)
+	}
 	if v.PlatformVersion != nil {
 		s.WriteString(schemas.AwsEcsServiceDetails_PlatformVersion, *v.PlatformVersion)
 	}
@@ -17155,7 +17563,9 @@ func (v *AwsEcsServiceDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ServiceName != nil {
 		s.WriteString(schemas.AwsEcsServiceDetails_ServiceName, *v.ServiceName)
 	}
-	serializeAwsEcsServiceServiceRegistriesList(s, schemas.AwsEcsServiceDetails_ServiceRegistries, v.ServiceRegistries)
+	if v.ServiceRegistries != nil {
+		serializeAwsEcsServiceServiceRegistriesList(s, schemas.AwsEcsServiceDetails_ServiceRegistries, v.ServiceRegistries)
+	}
 	if v.TaskDefinition != nil {
 		s.WriteString(schemas.AwsEcsServiceDetails_TaskDefinition, *v.TaskDefinition)
 	}
@@ -17331,8 +17741,12 @@ func (v *AwsEcsServiceNetworkConfigurationAwsVpcConfigurationDetails) SerializeM
 	if v.AssignPublicIp != nil {
 		s.WriteString(schemas.AwsEcsServiceNetworkConfigurationAwsVpcConfigurationDetails_AssignPublicIp, *v.AssignPublicIp)
 	}
-	serializeNonEmptyStringList(s, schemas.AwsEcsServiceNetworkConfigurationAwsVpcConfigurationDetails_SecurityGroups, v.SecurityGroups)
-	serializeNonEmptyStringList(s, schemas.AwsEcsServiceNetworkConfigurationAwsVpcConfigurationDetails_Subnets, v.Subnets)
+	if v.SecurityGroups != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEcsServiceNetworkConfigurationAwsVpcConfigurationDetails_SecurityGroups, v.SecurityGroups)
+	}
+	if v.Subnets != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEcsServiceNetworkConfigurationAwsVpcConfigurationDetails_Subnets, v.Subnets)
+	}
 }
 func (v *AwsEcsServiceNetworkConfigurationAwsVpcConfigurationDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsEcsServiceNetworkConfigurationAwsVpcConfigurationDetails, func(s *smithy.Schema) error {
@@ -17769,25 +18183,45 @@ func (v *AwsEcsTaskDefinitionContainerDefinitionsDetails) Serialize(s smithy.Sha
 }
 
 func (v *AwsEcsTaskDefinitionContainerDefinitionsDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeNonEmptyStringList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_Command, v.Command)
+	if v.Command != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_Command, v.Command)
+	}
 	if v.Cpu != nil {
 		s.WriteInt32(schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_Cpu, *v.Cpu)
 	}
-	serializeAwsEcsTaskDefinitionContainerDefinitionsDependsOnList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_DependsOn, v.DependsOn)
+	if v.DependsOn != nil {
+		serializeAwsEcsTaskDefinitionContainerDefinitionsDependsOnList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_DependsOn, v.DependsOn)
+	}
 	if v.DisableNetworking != nil {
 		s.WriteBool(schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_DisableNetworking, *v.DisableNetworking)
 	}
-	serializeNonEmptyStringList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_DnsSearchDomains, v.DnsSearchDomains)
-	serializeNonEmptyStringList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_DnsServers, v.DnsServers)
-	serializeFieldMap(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_DockerLabels, v.DockerLabels)
-	serializeNonEmptyStringList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_DockerSecurityOptions, v.DockerSecurityOptions)
-	serializeNonEmptyStringList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_EntryPoint, v.EntryPoint)
-	serializeAwsEcsTaskDefinitionContainerDefinitionsEnvironmentList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_Environment, v.Environment)
-	serializeAwsEcsTaskDefinitionContainerDefinitionsEnvironmentFilesList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_EnvironmentFiles, v.EnvironmentFiles)
+	if v.DnsSearchDomains != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_DnsSearchDomains, v.DnsSearchDomains)
+	}
+	if v.DnsServers != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_DnsServers, v.DnsServers)
+	}
+	if v.DockerLabels != nil {
+		serializeFieldMap(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_DockerLabels, v.DockerLabels)
+	}
+	if v.DockerSecurityOptions != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_DockerSecurityOptions, v.DockerSecurityOptions)
+	}
+	if v.EntryPoint != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_EntryPoint, v.EntryPoint)
+	}
+	if v.Environment != nil {
+		serializeAwsEcsTaskDefinitionContainerDefinitionsEnvironmentList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_Environment, v.Environment)
+	}
+	if v.EnvironmentFiles != nil {
+		serializeAwsEcsTaskDefinitionContainerDefinitionsEnvironmentFilesList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_EnvironmentFiles, v.EnvironmentFiles)
+	}
 	if v.Essential != nil {
 		s.WriteBool(schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_Essential, *v.Essential)
 	}
-	serializeAwsEcsTaskDefinitionContainerDefinitionsExtraHostsList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_ExtraHosts, v.ExtraHosts)
+	if v.ExtraHosts != nil {
+		serializeAwsEcsTaskDefinitionContainerDefinitionsExtraHostsList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_ExtraHosts, v.ExtraHosts)
+	}
 	if v.FirelensConfiguration != nil {
 		s.WriteStruct(schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_FirelensConfiguration)
 		v.FirelensConfiguration.SerializeMembers(s)
@@ -17807,7 +18241,9 @@ func (v *AwsEcsTaskDefinitionContainerDefinitionsDetails) SerializeMembers(s smi
 	if v.Interactive != nil {
 		s.WriteBool(schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_Interactive, *v.Interactive)
 	}
-	serializeNonEmptyStringList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_Links, v.Links)
+	if v.Links != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_Links, v.Links)
+	}
 	if v.LinuxParameters != nil {
 		s.WriteStruct(schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_LinuxParameters)
 		v.LinuxParameters.SerializeMembers(s)
@@ -17824,11 +18260,15 @@ func (v *AwsEcsTaskDefinitionContainerDefinitionsDetails) SerializeMembers(s smi
 	if v.MemoryReservation != nil {
 		s.WriteInt32(schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_MemoryReservation, *v.MemoryReservation)
 	}
-	serializeAwsEcsTaskDefinitionContainerDefinitionsMountPointsList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_MountPoints, v.MountPoints)
+	if v.MountPoints != nil {
+		serializeAwsEcsTaskDefinitionContainerDefinitionsMountPointsList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_MountPoints, v.MountPoints)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_Name, *v.Name)
 	}
-	serializeAwsEcsTaskDefinitionContainerDefinitionsPortMappingsList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_PortMappings, v.PortMappings)
+	if v.PortMappings != nil {
+		serializeAwsEcsTaskDefinitionContainerDefinitionsPortMappingsList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_PortMappings, v.PortMappings)
+	}
 	if v.Privileged != nil {
 		s.WriteBool(schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_Privileged, *v.Privileged)
 	}
@@ -17843,20 +18283,30 @@ func (v *AwsEcsTaskDefinitionContainerDefinitionsDetails) SerializeMembers(s smi
 		v.RepositoryCredentials.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAwsEcsTaskDefinitionContainerDefinitionsResourceRequirementsList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_ResourceRequirements, v.ResourceRequirements)
-	serializeAwsEcsTaskDefinitionContainerDefinitionsSecretsList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_Secrets, v.Secrets)
+	if v.ResourceRequirements != nil {
+		serializeAwsEcsTaskDefinitionContainerDefinitionsResourceRequirementsList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_ResourceRequirements, v.ResourceRequirements)
+	}
+	if v.Secrets != nil {
+		serializeAwsEcsTaskDefinitionContainerDefinitionsSecretsList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_Secrets, v.Secrets)
+	}
 	if v.StartTimeout != nil {
 		s.WriteInt32(schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_StartTimeout, *v.StartTimeout)
 	}
 	if v.StopTimeout != nil {
 		s.WriteInt32(schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_StopTimeout, *v.StopTimeout)
 	}
-	serializeAwsEcsTaskDefinitionContainerDefinitionsSystemControlsList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_SystemControls, v.SystemControls)
-	serializeAwsEcsTaskDefinitionContainerDefinitionsUlimitsList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_Ulimits, v.Ulimits)
+	if v.SystemControls != nil {
+		serializeAwsEcsTaskDefinitionContainerDefinitionsSystemControlsList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_SystemControls, v.SystemControls)
+	}
+	if v.Ulimits != nil {
+		serializeAwsEcsTaskDefinitionContainerDefinitionsUlimitsList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_Ulimits, v.Ulimits)
+	}
 	if v.User != nil {
 		s.WriteString(schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_User, *v.User)
 	}
-	serializeAwsEcsTaskDefinitionContainerDefinitionsVolumesFromList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_VolumesFrom, v.VolumesFrom)
+	if v.VolumesFrom != nil {
+		serializeAwsEcsTaskDefinitionContainerDefinitionsVolumesFromList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_VolumesFrom, v.VolumesFrom)
+	}
 	if v.WorkingDirectory != nil {
 		s.WriteString(schemas.AwsEcsTaskDefinitionContainerDefinitionsDetails_WorkingDirectory, *v.WorkingDirectory)
 	}
@@ -18117,7 +18567,9 @@ func (v *AwsEcsTaskDefinitionContainerDefinitionsFirelensConfigurationDetails) S
 }
 
 func (v *AwsEcsTaskDefinitionContainerDefinitionsFirelensConfigurationDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeFieldMap(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsFirelensConfigurationDetails_Options, v.Options)
+	if v.Options != nil {
+		serializeFieldMap(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsFirelensConfigurationDetails_Options, v.Options)
+	}
 	if v.Type != nil {
 		s.WriteString(schemas.AwsEcsTaskDefinitionContainerDefinitionsFirelensConfigurationDetails_Type, *v.Type)
 	}
@@ -18168,7 +18620,9 @@ func (v *AwsEcsTaskDefinitionContainerDefinitionsHealthCheckDetails) Serialize(s
 }
 
 func (v *AwsEcsTaskDefinitionContainerDefinitionsHealthCheckDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeNonEmptyStringList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsHealthCheckDetails_Command, v.Command)
+	if v.Command != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsHealthCheckDetails_Command, v.Command)
+	}
 	if v.Interval != nil {
 		s.WriteInt32(schemas.AwsEcsTaskDefinitionContainerDefinitionsHealthCheckDetails_Interval, *v.Interval)
 	}
@@ -18244,8 +18698,12 @@ func (v *AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersCapabilitiesDeta
 }
 
 func (v *AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersCapabilitiesDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeNonEmptyStringList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersCapabilitiesDetails_Add, v.Add)
-	serializeNonEmptyStringList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersCapabilitiesDetails_Drop, v.Drop)
+	if v.Add != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersCapabilitiesDetails_Add, v.Add)
+	}
+	if v.Drop != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersCapabilitiesDetails_Drop, v.Drop)
+	}
 }
 func (v *AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersCapabilitiesDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersCapabilitiesDetails, func(s *smithy.Schema) error {
@@ -18303,7 +18761,9 @@ func (v *AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDetails) Seriali
 		v.Capabilities.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDevicesList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDetails_Devices, v.Devices)
+	if v.Devices != nil {
+		serializeAwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDevicesList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDetails_Devices, v.Devices)
+	}
 	if v.InitProcessEnabled != nil {
 		s.WriteBool(schemas.AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDetails_InitProcessEnabled, *v.InitProcessEnabled)
 	}
@@ -18316,7 +18776,9 @@ func (v *AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDetails) Seriali
 	if v.Swappiness != nil {
 		s.WriteInt32(schemas.AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDetails_Swappiness, *v.Swappiness)
 	}
-	serializeAwsEcsTaskDefinitionContainerDefinitionsLinuxParametersTmpfsList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDetails_Tmpfs, v.Tmpfs)
+	if v.Tmpfs != nil {
+		serializeAwsEcsTaskDefinitionContainerDefinitionsLinuxParametersTmpfsList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDetails_Tmpfs, v.Tmpfs)
+	}
 }
 func (v *AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDetails, func(s *smithy.Schema) error {
@@ -18375,7 +18837,9 @@ func (v *AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDevicesDetails) 
 	if v.HostPath != nil {
 		s.WriteString(schemas.AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDevicesDetails_HostPath, *v.HostPath)
 	}
-	serializeNonEmptyStringList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDevicesDetails_Permissions, v.Permissions)
+	if v.Permissions != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDevicesDetails_Permissions, v.Permissions)
+	}
 }
 func (v *AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDevicesDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDevicesDetails, func(s *smithy.Schema) error {
@@ -18425,7 +18889,9 @@ func (v *AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersTmpfsDetails) Se
 	if v.ContainerPath != nil {
 		s.WriteString(schemas.AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersTmpfsDetails_ContainerPath, *v.ContainerPath)
 	}
-	serializeNonEmptyStringList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersTmpfsDetails_MountOptions, v.MountOptions)
+	if v.MountOptions != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersTmpfsDetails_MountOptions, v.MountOptions)
+	}
 	if v.Size != nil {
 		s.WriteInt32(schemas.AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersTmpfsDetails_Size, *v.Size)
 	}
@@ -18500,8 +18966,12 @@ func (v *AwsEcsTaskDefinitionContainerDefinitionsLogConfigurationDetails) Serial
 	if v.LogDriver != nil {
 		s.WriteString(schemas.AwsEcsTaskDefinitionContainerDefinitionsLogConfigurationDetails_LogDriver, *v.LogDriver)
 	}
-	serializeFieldMap(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsLogConfigurationDetails_Options, v.Options)
-	serializeAwsEcsTaskDefinitionContainerDefinitionsLogConfigurationSecretOptionsList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsLogConfigurationDetails_SecretOptions, v.SecretOptions)
+	if v.Options != nil {
+		serializeFieldMap(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsLogConfigurationDetails_Options, v.Options)
+	}
+	if v.SecretOptions != nil {
+		serializeAwsEcsTaskDefinitionContainerDefinitionsLogConfigurationSecretOptionsList(s, schemas.AwsEcsTaskDefinitionContainerDefinitionsLogConfigurationDetails_SecretOptions, v.SecretOptions)
+	}
 }
 func (v *AwsEcsTaskDefinitionContainerDefinitionsLogConfigurationDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsEcsTaskDefinitionContainerDefinitionsLogConfigurationDetails, func(s *smithy.Schema) error {
@@ -19037,7 +19507,9 @@ func (v *AwsEcsTaskDefinitionDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AwsEcsTaskDefinitionDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsEcsTaskDefinitionContainerDefinitionsList(s, schemas.AwsEcsTaskDefinitionDetails_ContainerDefinitions, v.ContainerDefinitions)
+	if v.ContainerDefinitions != nil {
+		serializeAwsEcsTaskDefinitionContainerDefinitionsList(s, schemas.AwsEcsTaskDefinitionDetails_ContainerDefinitions, v.ContainerDefinitions)
+	}
 	if v.Cpu != nil {
 		s.WriteString(schemas.AwsEcsTaskDefinitionDetails_Cpu, *v.Cpu)
 	}
@@ -19047,7 +19519,9 @@ func (v *AwsEcsTaskDefinitionDetails) SerializeMembers(s smithy.ShapeSerializer)
 	if v.Family != nil {
 		s.WriteString(schemas.AwsEcsTaskDefinitionDetails_Family, *v.Family)
 	}
-	serializeAwsEcsTaskDefinitionInferenceAcceleratorsList(s, schemas.AwsEcsTaskDefinitionDetails_InferenceAccelerators, v.InferenceAccelerators)
+	if v.InferenceAccelerators != nil {
+		serializeAwsEcsTaskDefinitionInferenceAcceleratorsList(s, schemas.AwsEcsTaskDefinitionDetails_InferenceAccelerators, v.InferenceAccelerators)
+	}
 	if v.IpcMode != nil {
 		s.WriteString(schemas.AwsEcsTaskDefinitionDetails_IpcMode, *v.IpcMode)
 	}
@@ -19060,20 +19534,26 @@ func (v *AwsEcsTaskDefinitionDetails) SerializeMembers(s smithy.ShapeSerializer)
 	if v.PidMode != nil {
 		s.WriteString(schemas.AwsEcsTaskDefinitionDetails_PidMode, *v.PidMode)
 	}
-	serializeAwsEcsTaskDefinitionPlacementConstraintsList(s, schemas.AwsEcsTaskDefinitionDetails_PlacementConstraints, v.PlacementConstraints)
+	if v.PlacementConstraints != nil {
+		serializeAwsEcsTaskDefinitionPlacementConstraintsList(s, schemas.AwsEcsTaskDefinitionDetails_PlacementConstraints, v.PlacementConstraints)
+	}
 	if v.ProxyConfiguration != nil {
 		s.WriteStruct(schemas.AwsEcsTaskDefinitionDetails_ProxyConfiguration)
 		v.ProxyConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeNonEmptyStringList(s, schemas.AwsEcsTaskDefinitionDetails_RequiresCompatibilities, v.RequiresCompatibilities)
+	if v.RequiresCompatibilities != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEcsTaskDefinitionDetails_RequiresCompatibilities, v.RequiresCompatibilities)
+	}
 	if v.Status != nil {
 		s.WriteString(schemas.AwsEcsTaskDefinitionDetails_Status, *v.Status)
 	}
 	if v.TaskRoleArn != nil {
 		s.WriteString(schemas.AwsEcsTaskDefinitionDetails_TaskRoleArn, *v.TaskRoleArn)
 	}
-	serializeAwsEcsTaskDefinitionVolumesList(s, schemas.AwsEcsTaskDefinitionDetails_Volumes, v.Volumes)
+	if v.Volumes != nil {
+		serializeAwsEcsTaskDefinitionVolumesList(s, schemas.AwsEcsTaskDefinitionDetails_Volumes, v.Volumes)
+	}
 }
 func (v *AwsEcsTaskDefinitionDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsEcsTaskDefinitionDetails, func(s *smithy.Schema) error {
@@ -19229,7 +19709,9 @@ func (v *AwsEcsTaskDefinitionProxyConfigurationDetails) SerializeMembers(s smith
 	if v.ContainerName != nil {
 		s.WriteString(schemas.AwsEcsTaskDefinitionProxyConfigurationDetails_ContainerName, *v.ContainerName)
 	}
-	serializeAwsEcsTaskDefinitionProxyConfigurationProxyConfigurationPropertiesList(s, schemas.AwsEcsTaskDefinitionProxyConfigurationDetails_ProxyConfigurationProperties, v.ProxyConfigurationProperties)
+	if v.ProxyConfigurationProperties != nil {
+		serializeAwsEcsTaskDefinitionProxyConfigurationProxyConfigurationPropertiesList(s, schemas.AwsEcsTaskDefinitionProxyConfigurationDetails_ProxyConfigurationProperties, v.ProxyConfigurationProperties)
+	}
 	if v.Type != nil {
 		s.WriteString(schemas.AwsEcsTaskDefinitionProxyConfigurationDetails_Type, *v.Type)
 	}
@@ -19393,8 +19875,12 @@ func (v *AwsEcsTaskDefinitionVolumesDockerVolumeConfigurationDetails) SerializeM
 	if v.Driver != nil {
 		s.WriteString(schemas.AwsEcsTaskDefinitionVolumesDockerVolumeConfigurationDetails_Driver, *v.Driver)
 	}
-	serializeFieldMap(s, schemas.AwsEcsTaskDefinitionVolumesDockerVolumeConfigurationDetails_DriverOpts, v.DriverOpts)
-	serializeFieldMap(s, schemas.AwsEcsTaskDefinitionVolumesDockerVolumeConfigurationDetails_Labels, v.Labels)
+	if v.DriverOpts != nil {
+		serializeFieldMap(s, schemas.AwsEcsTaskDefinitionVolumesDockerVolumeConfigurationDetails_DriverOpts, v.DriverOpts)
+	}
+	if v.Labels != nil {
+		serializeFieldMap(s, schemas.AwsEcsTaskDefinitionVolumesDockerVolumeConfigurationDetails_Labels, v.Labels)
+	}
 	if v.Scope != nil {
 		s.WriteString(schemas.AwsEcsTaskDefinitionVolumesDockerVolumeConfigurationDetails_Scope, *v.Scope)
 	}
@@ -19611,7 +20097,9 @@ func (v *AwsEcsTaskDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ClusterArn != nil {
 		s.WriteString(schemas.AwsEcsTaskDetails_ClusterArn, *v.ClusterArn)
 	}
-	serializeAwsEcsContainerDetailsList(s, schemas.AwsEcsTaskDetails_Containers, v.Containers)
+	if v.Containers != nil {
+		serializeAwsEcsContainerDetailsList(s, schemas.AwsEcsTaskDetails_Containers, v.Containers)
+	}
 	if v.CreatedAt != nil {
 		s.WriteString(schemas.AwsEcsTaskDetails_CreatedAt, *v.CreatedAt)
 	}
@@ -19630,7 +20118,9 @@ func (v *AwsEcsTaskDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Version != nil {
 		s.WriteString(schemas.AwsEcsTaskDetails_Version, *v.Version)
 	}
-	serializeAwsEcsTaskVolumeDetailsList(s, schemas.AwsEcsTaskDetails_Volumes, v.Volumes)
+	if v.Volumes != nil {
+		serializeAwsEcsTaskVolumeDetailsList(s, schemas.AwsEcsTaskDetails_Volumes, v.Volumes)
+	}
 }
 func (v *AwsEcsTaskDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsEcsTaskDetails, func(s *smithy.Schema) error {
@@ -19853,7 +20343,9 @@ func (v *AwsEfsAccessPointPosixUserDetails) SerializeMembers(s smithy.ShapeSeria
 	if v.Gid != nil {
 		s.WriteString(schemas.AwsEfsAccessPointPosixUserDetails_Gid, *v.Gid)
 	}
-	serializeNonEmptyStringList(s, schemas.AwsEfsAccessPointPosixUserDetails_SecondaryGids, v.SecondaryGids)
+	if v.SecondaryGids != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEfsAccessPointPosixUserDetails_SecondaryGids, v.SecondaryGids)
+	}
 	if v.Uid != nil {
 		s.WriteString(schemas.AwsEfsAccessPointPosixUserDetails_Uid, *v.Uid)
 	}
@@ -20125,7 +20617,9 @@ func (v *AwsEksClusterLoggingClusterLoggingDetails) SerializeMembers(s smithy.Sh
 	if v.Enabled != nil {
 		s.WriteBool(schemas.AwsEksClusterLoggingClusterLoggingDetails_Enabled, *v.Enabled)
 	}
-	serializeNonEmptyStringList(s, schemas.AwsEksClusterLoggingClusterLoggingDetails_Types, v.Types)
+	if v.Types != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEksClusterLoggingClusterLoggingDetails_Types, v.Types)
+	}
 }
 func (v *AwsEksClusterLoggingClusterLoggingDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsEksClusterLoggingClusterLoggingDetails, func(s *smithy.Schema) error {
@@ -20156,7 +20650,9 @@ func (v *AwsEksClusterLoggingDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AwsEksClusterLoggingDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsEksClusterLoggingClusterLoggingList(s, schemas.AwsEksClusterLoggingDetails_ClusterLogging, v.ClusterLogging)
+	if v.ClusterLogging != nil {
+		serializeAwsEksClusterLoggingClusterLoggingList(s, schemas.AwsEksClusterLoggingDetails_ClusterLogging, v.ClusterLogging)
+	}
 }
 func (v *AwsEksClusterLoggingDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsEksClusterLoggingDetails, func(s *smithy.Schema) error {
@@ -20198,8 +20694,12 @@ func (v *AwsEksClusterResourcesVpcConfigDetails) SerializeMembers(s smithy.Shape
 	if v.EndpointPublicAccess != nil {
 		s.WriteBool(schemas.AwsEksClusterResourcesVpcConfigDetails_EndpointPublicAccess, *v.EndpointPublicAccess)
 	}
-	serializeNonEmptyStringList(s, schemas.AwsEksClusterResourcesVpcConfigDetails_SecurityGroupIds, v.SecurityGroupIds)
-	serializeNonEmptyStringList(s, schemas.AwsEksClusterResourcesVpcConfigDetails_SubnetIds, v.SubnetIds)
+	if v.SecurityGroupIds != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEksClusterResourcesVpcConfigDetails_SecurityGroupIds, v.SecurityGroupIds)
+	}
+	if v.SubnetIds != nil {
+		serializeNonEmptyStringList(s, schemas.AwsEksClusterResourcesVpcConfigDetails_SubnetIds, v.SubnetIds)
+	}
 }
 func (v *AwsEksClusterResourcesVpcConfigDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsEksClusterResourcesVpcConfigDetails, func(s *smithy.Schema) error {
@@ -20318,11 +20818,15 @@ func (v *AwsElasticBeanstalkEnvironmentDetails) SerializeMembers(s smithy.ShapeS
 	if v.EnvironmentId != nil {
 		s.WriteString(schemas.AwsElasticBeanstalkEnvironmentDetails_EnvironmentId, *v.EnvironmentId)
 	}
-	serializeAwsElasticBeanstalkEnvironmentEnvironmentLinks(s, schemas.AwsElasticBeanstalkEnvironmentDetails_EnvironmentLinks, v.EnvironmentLinks)
+	if v.EnvironmentLinks != nil {
+		serializeAwsElasticBeanstalkEnvironmentEnvironmentLinks(s, schemas.AwsElasticBeanstalkEnvironmentDetails_EnvironmentLinks, v.EnvironmentLinks)
+	}
 	if v.EnvironmentName != nil {
 		s.WriteString(schemas.AwsElasticBeanstalkEnvironmentDetails_EnvironmentName, *v.EnvironmentName)
 	}
-	serializeAwsElasticBeanstalkEnvironmentOptionSettings(s, schemas.AwsElasticBeanstalkEnvironmentDetails_OptionSettings, v.OptionSettings)
+	if v.OptionSettings != nil {
+		serializeAwsElasticBeanstalkEnvironmentOptionSettings(s, schemas.AwsElasticBeanstalkEnvironmentDetails_OptionSettings, v.OptionSettings)
+	}
 	if v.PlatformArn != nil {
 		s.WriteString(schemas.AwsElasticBeanstalkEnvironmentDetails_PlatformArn, *v.PlatformArn)
 	}
@@ -20638,7 +21142,9 @@ func (v *AwsElasticsearchDomainDetails) SerializeMembers(s smithy.ShapeSerialize
 	if v.Endpoint != nil {
 		s.WriteString(schemas.AwsElasticsearchDomainDetails_Endpoint, *v.Endpoint)
 	}
-	serializeFieldMap(s, schemas.AwsElasticsearchDomainDetails_Endpoints, v.Endpoints)
+	if v.Endpoints != nil {
+		serializeFieldMap(s, schemas.AwsElasticsearchDomainDetails_Endpoints, v.Endpoints)
+	}
 	if v.LogPublishingOptions != nil {
 		s.WriteStruct(schemas.AwsElasticsearchDomainDetails_LogPublishingOptions)
 		v.LogPublishingOptions.SerializeMembers(s)
@@ -21180,9 +21686,15 @@ func (v *AwsElasticsearchDomainVPCOptions) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AwsElasticsearchDomainVPCOptions) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeNonEmptyStringList(s, schemas.AwsElasticsearchDomainVPCOptions_AvailabilityZones, v.AvailabilityZones)
-	serializeNonEmptyStringList(s, schemas.AwsElasticsearchDomainVPCOptions_SecurityGroupIds, v.SecurityGroupIds)
-	serializeNonEmptyStringList(s, schemas.AwsElasticsearchDomainVPCOptions_SubnetIds, v.SubnetIds)
+	if v.AvailabilityZones != nil {
+		serializeNonEmptyStringList(s, schemas.AwsElasticsearchDomainVPCOptions_AvailabilityZones, v.AvailabilityZones)
+	}
+	if v.SecurityGroupIds != nil {
+		serializeNonEmptyStringList(s, schemas.AwsElasticsearchDomainVPCOptions_SecurityGroupIds, v.SecurityGroupIds)
+	}
+	if v.SubnetIds != nil {
+		serializeNonEmptyStringList(s, schemas.AwsElasticsearchDomainVPCOptions_SubnetIds, v.SubnetIds)
+	}
 	if v.VPCId != nil {
 		s.WriteString(schemas.AwsElasticsearchDomainVPCOptions_VPCId, *v.VPCId)
 	}
@@ -21439,7 +21951,9 @@ func (v *AwsElbLoadBalancerAttributes) SerializeMembers(s smithy.ShapeSerializer
 		v.AccessLog.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAwsElbLoadBalancerAdditionalAttributeList(s, schemas.AwsElbLoadBalancerAttributes_AdditionalAttributes, v.AdditionalAttributes)
+	if v.AdditionalAttributes != nil {
+		serializeAwsElbLoadBalancerAdditionalAttributeList(s, schemas.AwsElbLoadBalancerAttributes_AdditionalAttributes, v.AdditionalAttributes)
+	}
 	if v.ConnectionDraining != nil {
 		s.WriteStruct(schemas.AwsElbLoadBalancerAttributes_ConnectionDraining)
 		v.ConnectionDraining.SerializeMembers(s)
@@ -21501,7 +22015,9 @@ func (v *AwsElbLoadBalancerBackendServerDescription) SerializeMembers(s smithy.S
 	if v.InstancePort != nil {
 		s.WriteInt32(schemas.AwsElbLoadBalancerBackendServerDescription_InstancePort, *v.InstancePort)
 	}
-	serializeStringList(s, schemas.AwsElbLoadBalancerBackendServerDescription_PolicyNames, v.PolicyNames)
+	if v.PolicyNames != nil {
+		serializeStringList(s, schemas.AwsElbLoadBalancerBackendServerDescription_PolicyNames, v.PolicyNames)
+	}
 }
 func (v *AwsElbLoadBalancerBackendServerDescription) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsElbLoadBalancerBackendServerDescription, func(s *smithy.Schema) error {
@@ -21698,8 +22214,12 @@ func (v *AwsElbLoadBalancerDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AwsElbLoadBalancerDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeStringList(s, schemas.AwsElbLoadBalancerDetails_AvailabilityZones, v.AvailabilityZones)
-	serializeAwsElbLoadBalancerBackendServerDescriptions(s, schemas.AwsElbLoadBalancerDetails_BackendServerDescriptions, v.BackendServerDescriptions)
+	if v.AvailabilityZones != nil {
+		serializeStringList(s, schemas.AwsElbLoadBalancerDetails_AvailabilityZones, v.AvailabilityZones)
+	}
+	if v.BackendServerDescriptions != nil {
+		serializeAwsElbLoadBalancerBackendServerDescriptions(s, schemas.AwsElbLoadBalancerDetails_BackendServerDescriptions, v.BackendServerDescriptions)
+	}
 	if v.CanonicalHostedZoneName != nil {
 		s.WriteString(schemas.AwsElbLoadBalancerDetails_CanonicalHostedZoneName, *v.CanonicalHostedZoneName)
 	}
@@ -21717,8 +22237,12 @@ func (v *AwsElbLoadBalancerDetails) SerializeMembers(s smithy.ShapeSerializer) {
 		v.HealthCheck.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAwsElbLoadBalancerInstances(s, schemas.AwsElbLoadBalancerDetails_Instances, v.Instances)
-	serializeAwsElbLoadBalancerListenerDescriptions(s, schemas.AwsElbLoadBalancerDetails_ListenerDescriptions, v.ListenerDescriptions)
+	if v.Instances != nil {
+		serializeAwsElbLoadBalancerInstances(s, schemas.AwsElbLoadBalancerDetails_Instances, v.Instances)
+	}
+	if v.ListenerDescriptions != nil {
+		serializeAwsElbLoadBalancerListenerDescriptions(s, schemas.AwsElbLoadBalancerDetails_ListenerDescriptions, v.ListenerDescriptions)
+	}
 	if v.LoadBalancerAttributes != nil {
 		s.WriteStruct(schemas.AwsElbLoadBalancerDetails_LoadBalancerAttributes)
 		v.LoadBalancerAttributes.SerializeMembers(s)
@@ -21735,13 +22259,17 @@ func (v *AwsElbLoadBalancerDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Scheme != nil {
 		s.WriteString(schemas.AwsElbLoadBalancerDetails_Scheme, *v.Scheme)
 	}
-	serializeStringList(s, schemas.AwsElbLoadBalancerDetails_SecurityGroups, v.SecurityGroups)
+	if v.SecurityGroups != nil {
+		serializeStringList(s, schemas.AwsElbLoadBalancerDetails_SecurityGroups, v.SecurityGroups)
+	}
 	if v.SourceSecurityGroup != nil {
 		s.WriteStruct(schemas.AwsElbLoadBalancerDetails_SourceSecurityGroup)
 		v.SourceSecurityGroup.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeStringList(s, schemas.AwsElbLoadBalancerDetails_Subnets, v.Subnets)
+	if v.Subnets != nil {
+		serializeStringList(s, schemas.AwsElbLoadBalancerDetails_Subnets, v.Subnets)
+	}
 	if v.VpcId != nil {
 		s.WriteString(schemas.AwsElbLoadBalancerDetails_VpcId, *v.VpcId)
 	}
@@ -22012,7 +22540,9 @@ func (v *AwsElbLoadBalancerListenerDescription) SerializeMembers(s smithy.ShapeS
 		v.Listener.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeStringList(s, schemas.AwsElbLoadBalancerListenerDescription_PolicyNames, v.PolicyNames)
+	if v.PolicyNames != nil {
+		serializeStringList(s, schemas.AwsElbLoadBalancerListenerDescription_PolicyNames, v.PolicyNames)
+	}
 }
 func (v *AwsElbLoadBalancerListenerDescription) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsElbLoadBalancerListenerDescription, func(s *smithy.Schema) error {
@@ -22049,9 +22579,15 @@ func (v *AwsElbLoadBalancerPolicies) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AwsElbLoadBalancerPolicies) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsElbAppCookieStickinessPolicies(s, schemas.AwsElbLoadBalancerPolicies_AppCookieStickinessPolicies, v.AppCookieStickinessPolicies)
-	serializeAwsElbLbCookieStickinessPolicies(s, schemas.AwsElbLoadBalancerPolicies_LbCookieStickinessPolicies, v.LbCookieStickinessPolicies)
-	serializeStringList(s, schemas.AwsElbLoadBalancerPolicies_OtherPolicies, v.OtherPolicies)
+	if v.AppCookieStickinessPolicies != nil {
+		serializeAwsElbAppCookieStickinessPolicies(s, schemas.AwsElbLoadBalancerPolicies_AppCookieStickinessPolicies, v.AppCookieStickinessPolicies)
+	}
+	if v.LbCookieStickinessPolicies != nil {
+		serializeAwsElbLbCookieStickinessPolicies(s, schemas.AwsElbLoadBalancerPolicies_LbCookieStickinessPolicies, v.LbCookieStickinessPolicies)
+	}
+	if v.OtherPolicies != nil {
+		serializeStringList(s, schemas.AwsElbLoadBalancerPolicies_OtherPolicies, v.OtherPolicies)
+	}
 }
 func (v *AwsElbLoadBalancerPolicies) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsElbLoadBalancerPolicies, func(s *smithy.Schema) error {
@@ -22200,7 +22736,9 @@ func (v *AwsElbv2LoadBalancerDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AwsElbv2LoadBalancerDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAvailabilityZones(s, schemas.AwsElbv2LoadBalancerDetails_AvailabilityZones, v.AvailabilityZones)
+	if v.AvailabilityZones != nil {
+		serializeAvailabilityZones(s, schemas.AwsElbv2LoadBalancerDetails_AvailabilityZones, v.AvailabilityZones)
+	}
 	if v.CanonicalHostedZoneId != nil {
 		s.WriteString(schemas.AwsElbv2LoadBalancerDetails_CanonicalHostedZoneId, *v.CanonicalHostedZoneId)
 	}
@@ -22213,11 +22751,15 @@ func (v *AwsElbv2LoadBalancerDetails) SerializeMembers(s smithy.ShapeSerializer)
 	if v.IpAddressType != nil {
 		s.WriteString(schemas.AwsElbv2LoadBalancerDetails_IpAddressType, *v.IpAddressType)
 	}
-	serializeAwsElbv2LoadBalancerAttributes(s, schemas.AwsElbv2LoadBalancerDetails_LoadBalancerAttributes, v.LoadBalancerAttributes)
+	if v.LoadBalancerAttributes != nil {
+		serializeAwsElbv2LoadBalancerAttributes(s, schemas.AwsElbv2LoadBalancerDetails_LoadBalancerAttributes, v.LoadBalancerAttributes)
+	}
 	if v.Scheme != nil {
 		s.WriteString(schemas.AwsElbv2LoadBalancerDetails_Scheme, *v.Scheme)
 	}
-	serializeSecurityGroups(s, schemas.AwsElbv2LoadBalancerDetails_SecurityGroups, v.SecurityGroups)
+	if v.SecurityGroups != nil {
+		serializeSecurityGroups(s, schemas.AwsElbv2LoadBalancerDetails_SecurityGroups, v.SecurityGroups)
+	}
 	if v.State != nil {
 		s.WriteStruct(schemas.AwsElbv2LoadBalancerDetails_State)
 		v.State.SerializeMembers(s)
@@ -22385,7 +22927,9 @@ func (v *AwsEventsEndpointDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.EndpointUrl != nil {
 		s.WriteString(schemas.AwsEventsEndpointDetails_EndpointUrl, *v.EndpointUrl)
 	}
-	serializeAwsEventsEndpointEventBusesList(s, schemas.AwsEventsEndpointDetails_EventBuses, v.EventBuses)
+	if v.EventBuses != nil {
+		serializeAwsEventsEndpointEventBusesList(s, schemas.AwsEventsEndpointDetails_EventBuses, v.EventBuses)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.AwsEventsEndpointDetails_Name, *v.Name)
 	}
@@ -23177,7 +23721,9 @@ func (v *AwsGuardDutyDetectorDetails) SerializeMembers(s smithy.ShapeSerializer)
 		v.DataSources.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAwsGuardDutyDetectorFeaturesList(s, schemas.AwsGuardDutyDetectorDetails_Features, v.Features)
+	if v.Features != nil {
+		serializeAwsGuardDutyDetectorFeaturesList(s, schemas.AwsGuardDutyDetectorDetails_Features, v.Features)
+	}
 	if v.FindingPublishingFrequency != nil {
 		s.WriteString(schemas.AwsGuardDutyDetectorDetails_FindingPublishingFrequency, *v.FindingPublishingFrequency)
 	}
@@ -23602,7 +24148,9 @@ func (v *AwsIamGroupDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AwsIamGroupDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsIamAttachedManagedPolicyList(s, schemas.AwsIamGroupDetails_AttachedManagedPolicies, v.AttachedManagedPolicies)
+	if v.AttachedManagedPolicies != nil {
+		serializeAwsIamAttachedManagedPolicyList(s, schemas.AwsIamGroupDetails_AttachedManagedPolicies, v.AttachedManagedPolicies)
+	}
 	if v.CreateDate != nil {
 		s.WriteString(schemas.AwsIamGroupDetails_CreateDate, *v.CreateDate)
 	}
@@ -23612,7 +24160,9 @@ func (v *AwsIamGroupDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.GroupName != nil {
 		s.WriteString(schemas.AwsIamGroupDetails_GroupName, *v.GroupName)
 	}
-	serializeAwsIamGroupPolicyList(s, schemas.AwsIamGroupDetails_GroupPolicyList, v.GroupPolicyList)
+	if v.GroupPolicyList != nil {
+		serializeAwsIamGroupPolicyList(s, schemas.AwsIamGroupDetails_GroupPolicyList, v.GroupPolicyList)
+	}
 	if v.Path != nil {
 		s.WriteString(schemas.AwsIamGroupDetails_Path, *v.Path)
 	}
@@ -23723,7 +24273,9 @@ func (v *AwsIamInstanceProfile) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Path != nil {
 		s.WriteString(schemas.AwsIamInstanceProfile_Path, *v.Path)
 	}
-	serializeAwsIamInstanceProfileRoles(s, schemas.AwsIamInstanceProfile_Roles, v.Roles)
+	if v.Roles != nil {
+		serializeAwsIamInstanceProfileRoles(s, schemas.AwsIamInstanceProfile_Roles, v.Roles)
+	}
 }
 func (v *AwsIamInstanceProfile) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsIamInstanceProfile, func(s *smithy.Schema) error {
@@ -23956,7 +24508,9 @@ func (v *AwsIamPolicyDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.PolicyName != nil {
 		s.WriteString(schemas.AwsIamPolicyDetails_PolicyName, *v.PolicyName)
 	}
-	serializeAwsIamPolicyVersionList(s, schemas.AwsIamPolicyDetails_PolicyVersionList, v.PolicyVersionList)
+	if v.PolicyVersionList != nil {
+		serializeAwsIamPolicyVersionList(s, schemas.AwsIamPolicyDetails_PolicyVersionList, v.PolicyVersionList)
+	}
 	if v.UpdateDate != nil {
 		s.WriteString(schemas.AwsIamPolicyDetails_UpdateDate, *v.UpdateDate)
 	}
@@ -24108,11 +24662,15 @@ func (v *AwsIamRoleDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AssumeRolePolicyDocument != nil {
 		s.WriteString(schemas.AwsIamRoleDetails_AssumeRolePolicyDocument, *v.AssumeRolePolicyDocument)
 	}
-	serializeAwsIamAttachedManagedPolicyList(s, schemas.AwsIamRoleDetails_AttachedManagedPolicies, v.AttachedManagedPolicies)
+	if v.AttachedManagedPolicies != nil {
+		serializeAwsIamAttachedManagedPolicyList(s, schemas.AwsIamRoleDetails_AttachedManagedPolicies, v.AttachedManagedPolicies)
+	}
 	if v.CreateDate != nil {
 		s.WriteString(schemas.AwsIamRoleDetails_CreateDate, *v.CreateDate)
 	}
-	serializeAwsIamInstanceProfileList(s, schemas.AwsIamRoleDetails_InstanceProfileList, v.InstanceProfileList)
+	if v.InstanceProfileList != nil {
+		serializeAwsIamInstanceProfileList(s, schemas.AwsIamRoleDetails_InstanceProfileList, v.InstanceProfileList)
+	}
 	if v.MaxSessionDuration != nil {
 		s.WriteInt32(schemas.AwsIamRoleDetails_MaxSessionDuration, *v.MaxSessionDuration)
 	}
@@ -24130,7 +24688,9 @@ func (v *AwsIamRoleDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.RoleName != nil {
 		s.WriteString(schemas.AwsIamRoleDetails_RoleName, *v.RoleName)
 	}
-	serializeAwsIamRolePolicyList(s, schemas.AwsIamRoleDetails_RolePolicyList, v.RolePolicyList)
+	if v.RolePolicyList != nil {
+		serializeAwsIamRolePolicyList(s, schemas.AwsIamRoleDetails_RolePolicyList, v.RolePolicyList)
+	}
 }
 func (v *AwsIamRoleDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsIamRoleDetails, func(s *smithy.Schema) error {
@@ -24240,11 +24800,15 @@ func (v *AwsIamUserDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AwsIamUserDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsIamAttachedManagedPolicyList(s, schemas.AwsIamUserDetails_AttachedManagedPolicies, v.AttachedManagedPolicies)
+	if v.AttachedManagedPolicies != nil {
+		serializeAwsIamAttachedManagedPolicyList(s, schemas.AwsIamUserDetails_AttachedManagedPolicies, v.AttachedManagedPolicies)
+	}
 	if v.CreateDate != nil {
 		s.WriteString(schemas.AwsIamUserDetails_CreateDate, *v.CreateDate)
 	}
-	serializeStringList(s, schemas.AwsIamUserDetails_GroupList, v.GroupList)
+	if v.GroupList != nil {
+		serializeStringList(s, schemas.AwsIamUserDetails_GroupList, v.GroupList)
+	}
 	if v.Path != nil {
 		s.WriteString(schemas.AwsIamUserDetails_Path, *v.Path)
 	}
@@ -24259,7 +24823,9 @@ func (v *AwsIamUserDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.UserName != nil {
 		s.WriteString(schemas.AwsIamUserDetails_UserName, *v.UserName)
 	}
-	serializeAwsIamUserPolicyList(s, schemas.AwsIamUserDetails_UserPolicyList, v.UserPolicyList)
+	if v.UserPolicyList != nil {
+		serializeAwsIamUserPolicyList(s, schemas.AwsIamUserDetails_UserPolicyList, v.UserPolicyList)
+	}
 }
 func (v *AwsIamUserDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsIamUserDetails, func(s *smithy.Schema) error {
@@ -24728,7 +25294,9 @@ func (v *AwsLambdaFunctionDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AwsLambdaFunctionDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeNonEmptyStringList(s, schemas.AwsLambdaFunctionDetails_Architectures, v.Architectures)
+	if v.Architectures != nil {
+		serializeNonEmptyStringList(s, schemas.AwsLambdaFunctionDetails_Architectures, v.Architectures)
+	}
 	if v.Code != nil {
 		s.WriteStruct(schemas.AwsLambdaFunctionDetails_Code)
 		v.Code.SerializeMembers(s)
@@ -24759,7 +25327,9 @@ func (v *AwsLambdaFunctionDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LastModified != nil {
 		s.WriteString(schemas.AwsLambdaFunctionDetails_LastModified, *v.LastModified)
 	}
-	serializeAwsLambdaFunctionLayerList(s, schemas.AwsLambdaFunctionDetails_Layers, v.Layers)
+	if v.Layers != nil {
+		serializeAwsLambdaFunctionLayerList(s, schemas.AwsLambdaFunctionDetails_Layers, v.Layers)
+	}
 	if v.MasterArn != nil {
 		s.WriteString(schemas.AwsLambdaFunctionDetails_MasterArn, *v.MasterArn)
 	}
@@ -24885,7 +25455,9 @@ func (v *AwsLambdaFunctionEnvironment) SerializeMembers(s smithy.ShapeSerializer
 		v.Error.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeFieldMap(s, schemas.AwsLambdaFunctionEnvironment_Variables, v.Variables)
+	if v.Variables != nil {
+		serializeFieldMap(s, schemas.AwsLambdaFunctionEnvironment_Variables, v.Variables)
+	}
 }
 func (v *AwsLambdaFunctionEnvironment) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsLambdaFunctionEnvironment, func(s *smithy.Schema) error {
@@ -25033,8 +25605,12 @@ func (v *AwsLambdaFunctionVpcConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AwsLambdaFunctionVpcConfig) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeNonEmptyStringList(s, schemas.AwsLambdaFunctionVpcConfig_SecurityGroupIds, v.SecurityGroupIds)
-	serializeNonEmptyStringList(s, schemas.AwsLambdaFunctionVpcConfig_SubnetIds, v.SubnetIds)
+	if v.SecurityGroupIds != nil {
+		serializeNonEmptyStringList(s, schemas.AwsLambdaFunctionVpcConfig_SecurityGroupIds, v.SecurityGroupIds)
+	}
+	if v.SubnetIds != nil {
+		serializeNonEmptyStringList(s, schemas.AwsLambdaFunctionVpcConfig_SubnetIds, v.SubnetIds)
+	}
 	if v.VpcId != nil {
 		s.WriteString(schemas.AwsLambdaFunctionVpcConfig_VpcId, *v.VpcId)
 	}
@@ -25096,7 +25672,9 @@ func (v *AwsLambdaLayerVersionDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AwsLambdaLayerVersionDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeNonEmptyStringList(s, schemas.AwsLambdaLayerVersionDetails_CompatibleRuntimes, v.CompatibleRuntimes)
+	if v.CompatibleRuntimes != nil {
+		serializeNonEmptyStringList(s, schemas.AwsLambdaLayerVersionDetails_CompatibleRuntimes, v.CompatibleRuntimes)
+	}
 	if v.CreatedDate != nil {
 		s.WriteString(schemas.AwsLambdaLayerVersionDetails_CreatedDate, *v.CreatedDate)
 	}
@@ -25344,7 +25922,9 @@ func (v *AwsMskClusterClusterInfoClientAuthenticationTlsDetails) Serialize(s smi
 }
 
 func (v *AwsMskClusterClusterInfoClientAuthenticationTlsDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeStringList(s, schemas.AwsMskClusterClusterInfoClientAuthenticationTlsDetails_CertificateAuthorityArnList, v.CertificateAuthorityArnList)
+	if v.CertificateAuthorityArnList != nil {
+		serializeStringList(s, schemas.AwsMskClusterClusterInfoClientAuthenticationTlsDetails_CertificateAuthorityArnList, v.CertificateAuthorityArnList)
+	}
 	if v.Enabled != nil {
 		s.WriteBool(schemas.AwsMskClusterClusterInfoClientAuthenticationTlsDetails_Enabled, *v.Enabled)
 	}
@@ -25708,7 +26288,9 @@ func (v *AwsNetworkFirewallFirewallDetails) SerializeMembers(s smithy.ShapeSeria
 	if v.SubnetChangeProtection != nil {
 		s.WriteBool(schemas.AwsNetworkFirewallFirewallDetails_SubnetChangeProtection, *v.SubnetChangeProtection)
 	}
-	serializeAwsNetworkFirewallFirewallSubnetMappingsList(s, schemas.AwsNetworkFirewallFirewallDetails_SubnetMappings, v.SubnetMappings)
+	if v.SubnetMappings != nil {
+		serializeAwsNetworkFirewallFirewallSubnetMappingsList(s, schemas.AwsNetworkFirewallFirewallDetails_SubnetMappings, v.SubnetMappings)
+	}
 	if v.VpcId != nil {
 		s.WriteString(schemas.AwsNetworkFirewallFirewallDetails_VpcId, *v.VpcId)
 	}
@@ -26240,7 +26822,9 @@ func (v *AwsOpenSearchServiceDomainDetails) SerializeMembers(s smithy.ShapeSeria
 		v.DomainEndpointOptions.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeFieldMap(s, schemas.AwsOpenSearchServiceDomainDetails_DomainEndpoints, v.DomainEndpoints)
+	if v.DomainEndpoints != nil {
+		serializeFieldMap(s, schemas.AwsOpenSearchServiceDomainDetails_DomainEndpoints, v.DomainEndpoints)
+	}
 	if v.DomainName != nil {
 		s.WriteString(schemas.AwsOpenSearchServiceDomainDetails_DomainName, *v.DomainName)
 	}
@@ -26738,8 +27322,12 @@ func (v *AwsOpenSearchServiceDomainVpcOptionsDetails) Serialize(s smithy.ShapeSe
 }
 
 func (v *AwsOpenSearchServiceDomainVpcOptionsDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeNonEmptyStringList(s, schemas.AwsOpenSearchServiceDomainVpcOptionsDetails_SecurityGroupIds, v.SecurityGroupIds)
-	serializeNonEmptyStringList(s, schemas.AwsOpenSearchServiceDomainVpcOptionsDetails_SubnetIds, v.SubnetIds)
+	if v.SecurityGroupIds != nil {
+		serializeNonEmptyStringList(s, schemas.AwsOpenSearchServiceDomainVpcOptionsDetails_SecurityGroupIds, v.SecurityGroupIds)
+	}
+	if v.SubnetIds != nil {
+		serializeNonEmptyStringList(s, schemas.AwsOpenSearchServiceDomainVpcOptionsDetails_SubnetIds, v.SubnetIds)
+	}
 }
 func (v *AwsOpenSearchServiceDomainVpcOptionsDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsOpenSearchServiceDomainVpcOptionsDetails, func(s *smithy.Schema) error {
@@ -27042,11 +27630,15 @@ func (v *AwsRdsDbClusterDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AllocatedStorage != nil {
 		s.WriteInt32(schemas.AwsRdsDbClusterDetails_AllocatedStorage, *v.AllocatedStorage)
 	}
-	serializeAwsRdsDbClusterAssociatedRoles(s, schemas.AwsRdsDbClusterDetails_AssociatedRoles, v.AssociatedRoles)
+	if v.AssociatedRoles != nil {
+		serializeAwsRdsDbClusterAssociatedRoles(s, schemas.AwsRdsDbClusterDetails_AssociatedRoles, v.AssociatedRoles)
+	}
 	if v.AutoMinorVersionUpgrade != nil {
 		s.WriteBool(schemas.AwsRdsDbClusterDetails_AutoMinorVersionUpgrade, *v.AutoMinorVersionUpgrade)
 	}
-	serializeStringList(s, schemas.AwsRdsDbClusterDetails_AvailabilityZones, v.AvailabilityZones)
+	if v.AvailabilityZones != nil {
+		serializeStringList(s, schemas.AwsRdsDbClusterDetails_AvailabilityZones, v.AvailabilityZones)
+	}
 	if v.BackupRetentionPeriod != nil {
 		s.WriteInt32(schemas.AwsRdsDbClusterDetails_BackupRetentionPeriod, *v.BackupRetentionPeriod)
 	}
@@ -27059,15 +27651,21 @@ func (v *AwsRdsDbClusterDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CrossAccountClone != nil {
 		s.WriteBool(schemas.AwsRdsDbClusterDetails_CrossAccountClone, *v.CrossAccountClone)
 	}
-	serializeStringList(s, schemas.AwsRdsDbClusterDetails_CustomEndpoints, v.CustomEndpoints)
+	if v.CustomEndpoints != nil {
+		serializeStringList(s, schemas.AwsRdsDbClusterDetails_CustomEndpoints, v.CustomEndpoints)
+	}
 	if v.DatabaseName != nil {
 		s.WriteString(schemas.AwsRdsDbClusterDetails_DatabaseName, *v.DatabaseName)
 	}
 	if v.DbClusterIdentifier != nil {
 		s.WriteString(schemas.AwsRdsDbClusterDetails_DbClusterIdentifier, *v.DbClusterIdentifier)
 	}
-	serializeAwsRdsDbClusterMembers(s, schemas.AwsRdsDbClusterDetails_DbClusterMembers, v.DbClusterMembers)
-	serializeAwsRdsDbClusterOptionGroupMemberships(s, schemas.AwsRdsDbClusterDetails_DbClusterOptionGroupMemberships, v.DbClusterOptionGroupMemberships)
+	if v.DbClusterMembers != nil {
+		serializeAwsRdsDbClusterMembers(s, schemas.AwsRdsDbClusterDetails_DbClusterMembers, v.DbClusterMembers)
+	}
+	if v.DbClusterOptionGroupMemberships != nil {
+		serializeAwsRdsDbClusterOptionGroupMemberships(s, schemas.AwsRdsDbClusterDetails_DbClusterOptionGroupMemberships, v.DbClusterOptionGroupMemberships)
+	}
 	if v.DbClusterParameterGroup != nil {
 		s.WriteString(schemas.AwsRdsDbClusterDetails_DbClusterParameterGroup, *v.DbClusterParameterGroup)
 	}
@@ -27080,8 +27678,12 @@ func (v *AwsRdsDbClusterDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DeletionProtection != nil {
 		s.WriteBool(schemas.AwsRdsDbClusterDetails_DeletionProtection, *v.DeletionProtection)
 	}
-	serializeAwsRdsDbDomainMemberships(s, schemas.AwsRdsDbClusterDetails_DomainMemberships, v.DomainMemberships)
-	serializeStringList(s, schemas.AwsRdsDbClusterDetails_EnabledCloudWatchLogsExports, v.EnabledCloudWatchLogsExports)
+	if v.DomainMemberships != nil {
+		serializeAwsRdsDbDomainMemberships(s, schemas.AwsRdsDbClusterDetails_DomainMemberships, v.DomainMemberships)
+	}
+	if v.EnabledCloudWatchLogsExports != nil {
+		serializeStringList(s, schemas.AwsRdsDbClusterDetails_EnabledCloudWatchLogsExports, v.EnabledCloudWatchLogsExports)
+	}
 	if v.Endpoint != nil {
 		s.WriteString(schemas.AwsRdsDbClusterDetails_Endpoint, *v.Endpoint)
 	}
@@ -27121,7 +27723,9 @@ func (v *AwsRdsDbClusterDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.PreferredMaintenanceWindow != nil {
 		s.WriteString(schemas.AwsRdsDbClusterDetails_PreferredMaintenanceWindow, *v.PreferredMaintenanceWindow)
 	}
-	serializeStringList(s, schemas.AwsRdsDbClusterDetails_ReadReplicaIdentifiers, v.ReadReplicaIdentifiers)
+	if v.ReadReplicaIdentifiers != nil {
+		serializeStringList(s, schemas.AwsRdsDbClusterDetails_ReadReplicaIdentifiers, v.ReadReplicaIdentifiers)
+	}
 	if v.ReaderEndpoint != nil {
 		s.WriteString(schemas.AwsRdsDbClusterDetails_ReaderEndpoint, *v.ReaderEndpoint)
 	}
@@ -27131,7 +27735,9 @@ func (v *AwsRdsDbClusterDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.StorageEncrypted != nil {
 		s.WriteBool(schemas.AwsRdsDbClusterDetails_StorageEncrypted, *v.StorageEncrypted)
 	}
-	serializeAwsRdsDbInstanceVpcSecurityGroups(s, schemas.AwsRdsDbClusterDetails_VpcSecurityGroups, v.VpcSecurityGroups)
+	if v.VpcSecurityGroups != nil {
+		serializeAwsRdsDbInstanceVpcSecurityGroups(s, schemas.AwsRdsDbClusterDetails_VpcSecurityGroups, v.VpcSecurityGroups)
+	}
 }
 func (v *AwsRdsDbClusterDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsRdsDbClusterDetails, func(s *smithy.Schema) error {
@@ -27376,7 +27982,9 @@ func (v *AwsRdsDbClusterSnapshotDbClusterSnapshotAttribute) SerializeMembers(s s
 	if v.AttributeName != nil {
 		s.WriteString(schemas.AwsRdsDbClusterSnapshotDbClusterSnapshotAttribute_AttributeName, *v.AttributeName)
 	}
-	serializeNonEmptyStringList(s, schemas.AwsRdsDbClusterSnapshotDbClusterSnapshotAttribute_AttributeValues, v.AttributeValues)
+	if v.AttributeValues != nil {
+		serializeNonEmptyStringList(s, schemas.AwsRdsDbClusterSnapshotDbClusterSnapshotAttribute_AttributeValues, v.AttributeValues)
+	}
 }
 func (v *AwsRdsDbClusterSnapshotDbClusterSnapshotAttribute) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsRdsDbClusterSnapshotDbClusterSnapshotAttribute, func(s *smithy.Schema) error {
@@ -27475,14 +28083,18 @@ func (v *AwsRdsDbClusterSnapshotDetails) SerializeMembers(s smithy.ShapeSerializ
 	if v.AllocatedStorage != nil {
 		s.WriteInt32(schemas.AwsRdsDbClusterSnapshotDetails_AllocatedStorage, *v.AllocatedStorage)
 	}
-	serializeStringList(s, schemas.AwsRdsDbClusterSnapshotDetails_AvailabilityZones, v.AvailabilityZones)
+	if v.AvailabilityZones != nil {
+		serializeStringList(s, schemas.AwsRdsDbClusterSnapshotDetails_AvailabilityZones, v.AvailabilityZones)
+	}
 	if v.ClusterCreateTime != nil {
 		s.WriteString(schemas.AwsRdsDbClusterSnapshotDetails_ClusterCreateTime, *v.ClusterCreateTime)
 	}
 	if v.DbClusterIdentifier != nil {
 		s.WriteString(schemas.AwsRdsDbClusterSnapshotDetails_DbClusterIdentifier, *v.DbClusterIdentifier)
 	}
-	serializeAwsRdsDbClusterSnapshotDbClusterSnapshotAttributes(s, schemas.AwsRdsDbClusterSnapshotDetails_DbClusterSnapshotAttributes, v.DbClusterSnapshotAttributes)
+	if v.DbClusterSnapshotAttributes != nil {
+		serializeAwsRdsDbClusterSnapshotDbClusterSnapshotAttributes(s, schemas.AwsRdsDbClusterSnapshotDetails_DbClusterSnapshotAttributes, v.DbClusterSnapshotAttributes)
+	}
 	if v.DbClusterSnapshotIdentifier != nil {
 		s.WriteString(schemas.AwsRdsDbClusterSnapshotDetails_DbClusterSnapshotIdentifier, *v.DbClusterSnapshotIdentifier)
 	}
@@ -27961,7 +28573,9 @@ func (v *AwsRdsDbInstanceDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AllocatedStorage != nil {
 		s.WriteInt32(schemas.AwsRdsDbInstanceDetails_AllocatedStorage, *v.AllocatedStorage)
 	}
-	serializeAwsRdsDbInstanceAssociatedRoles(s, schemas.AwsRdsDbInstanceDetails_AssociatedRoles, v.AssociatedRoles)
+	if v.AssociatedRoles != nil {
+		serializeAwsRdsDbInstanceAssociatedRoles(s, schemas.AwsRdsDbInstanceDetails_AssociatedRoles, v.AssociatedRoles)
+	}
 	if v.AutoMinorVersionUpgrade != nil {
 		s.WriteBool(schemas.AwsRdsDbInstanceDetails_AutoMinorVersionUpgrade, *v.AutoMinorVersionUpgrade)
 	}
@@ -27998,8 +28612,12 @@ func (v *AwsRdsDbInstanceDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DbInstanceStatus != nil {
 		s.WriteString(schemas.AwsRdsDbInstanceDetails_DbInstanceStatus, *v.DbInstanceStatus)
 	}
-	serializeAwsRdsDbParameterGroups(s, schemas.AwsRdsDbInstanceDetails_DbParameterGroups, v.DbParameterGroups)
-	serializeStringList(s, schemas.AwsRdsDbInstanceDetails_DbSecurityGroups, v.DbSecurityGroups)
+	if v.DbParameterGroups != nil {
+		serializeAwsRdsDbParameterGroups(s, schemas.AwsRdsDbInstanceDetails_DbParameterGroups, v.DbParameterGroups)
+	}
+	if v.DbSecurityGroups != nil {
+		serializeStringList(s, schemas.AwsRdsDbInstanceDetails_DbSecurityGroups, v.DbSecurityGroups)
+	}
 	if v.DbSubnetGroup != nil {
 		s.WriteStruct(schemas.AwsRdsDbInstanceDetails_DbSubnetGroup)
 		v.DbSubnetGroup.SerializeMembers(s)
@@ -28011,8 +28629,12 @@ func (v *AwsRdsDbInstanceDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DeletionProtection != nil {
 		s.WriteBool(schemas.AwsRdsDbInstanceDetails_DeletionProtection, *v.DeletionProtection)
 	}
-	serializeAwsRdsDbDomainMemberships(s, schemas.AwsRdsDbInstanceDetails_DomainMemberships, v.DomainMemberships)
-	serializeStringList(s, schemas.AwsRdsDbInstanceDetails_EnabledCloudWatchLogsExports, v.EnabledCloudWatchLogsExports)
+	if v.DomainMemberships != nil {
+		serializeAwsRdsDbDomainMemberships(s, schemas.AwsRdsDbInstanceDetails_DomainMemberships, v.DomainMemberships)
+	}
+	if v.EnabledCloudWatchLogsExports != nil {
+		serializeStringList(s, schemas.AwsRdsDbInstanceDetails_EnabledCloudWatchLogsExports, v.EnabledCloudWatchLogsExports)
+	}
 	if v.Endpoint != nil {
 		s.WriteStruct(schemas.AwsRdsDbInstanceDetails_Endpoint)
 		v.Endpoint.SerializeMembers(s)
@@ -28065,7 +28687,9 @@ func (v *AwsRdsDbInstanceDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.MultiAz != nil {
 		s.WriteBool(schemas.AwsRdsDbInstanceDetails_MultiAz, *v.MultiAz)
 	}
-	serializeAwsRdsDbOptionGroupMemberships(s, schemas.AwsRdsDbInstanceDetails_OptionGroupMemberships, v.OptionGroupMemberships)
+	if v.OptionGroupMemberships != nil {
+		serializeAwsRdsDbOptionGroupMemberships(s, schemas.AwsRdsDbInstanceDetails_OptionGroupMemberships, v.OptionGroupMemberships)
+	}
 	if v.PendingModifiedValues != nil {
 		s.WriteStruct(schemas.AwsRdsDbInstanceDetails_PendingModifiedValues)
 		v.PendingModifiedValues.SerializeMembers(s)
@@ -28086,22 +28710,30 @@ func (v *AwsRdsDbInstanceDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.PreferredMaintenanceWindow != nil {
 		s.WriteString(schemas.AwsRdsDbInstanceDetails_PreferredMaintenanceWindow, *v.PreferredMaintenanceWindow)
 	}
-	serializeAwsRdsDbProcessorFeatures(s, schemas.AwsRdsDbInstanceDetails_ProcessorFeatures, v.ProcessorFeatures)
+	if v.ProcessorFeatures != nil {
+		serializeAwsRdsDbProcessorFeatures(s, schemas.AwsRdsDbInstanceDetails_ProcessorFeatures, v.ProcessorFeatures)
+	}
 	if v.PromotionTier != nil {
 		s.WriteInt32(schemas.AwsRdsDbInstanceDetails_PromotionTier, *v.PromotionTier)
 	}
 	if v.PubliclyAccessible != nil {
 		s.WriteBool(schemas.AwsRdsDbInstanceDetails_PubliclyAccessible, *v.PubliclyAccessible)
 	}
-	serializeStringList(s, schemas.AwsRdsDbInstanceDetails_ReadReplicaDBClusterIdentifiers, v.ReadReplicaDBClusterIdentifiers)
-	serializeStringList(s, schemas.AwsRdsDbInstanceDetails_ReadReplicaDBInstanceIdentifiers, v.ReadReplicaDBInstanceIdentifiers)
+	if v.ReadReplicaDBClusterIdentifiers != nil {
+		serializeStringList(s, schemas.AwsRdsDbInstanceDetails_ReadReplicaDBClusterIdentifiers, v.ReadReplicaDBClusterIdentifiers)
+	}
+	if v.ReadReplicaDBInstanceIdentifiers != nil {
+		serializeStringList(s, schemas.AwsRdsDbInstanceDetails_ReadReplicaDBInstanceIdentifiers, v.ReadReplicaDBInstanceIdentifiers)
+	}
 	if v.ReadReplicaSourceDBInstanceIdentifier != nil {
 		s.WriteString(schemas.AwsRdsDbInstanceDetails_ReadReplicaSourceDBInstanceIdentifier, *v.ReadReplicaSourceDBInstanceIdentifier)
 	}
 	if v.SecondaryAvailabilityZone != nil {
 		s.WriteString(schemas.AwsRdsDbInstanceDetails_SecondaryAvailabilityZone, *v.SecondaryAvailabilityZone)
 	}
-	serializeAwsRdsDbStatusInfos(s, schemas.AwsRdsDbInstanceDetails_StatusInfos, v.StatusInfos)
+	if v.StatusInfos != nil {
+		serializeAwsRdsDbStatusInfos(s, schemas.AwsRdsDbInstanceDetails_StatusInfos, v.StatusInfos)
+	}
 	if v.StorageEncrypted != nil {
 		s.WriteBool(schemas.AwsRdsDbInstanceDetails_StorageEncrypted, *v.StorageEncrypted)
 	}
@@ -28114,7 +28746,9 @@ func (v *AwsRdsDbInstanceDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Timezone != nil {
 		s.WriteString(schemas.AwsRdsDbInstanceDetails_Timezone, *v.Timezone)
 	}
-	serializeAwsRdsDbInstanceVpcSecurityGroups(s, schemas.AwsRdsDbInstanceDetails_VpcSecurityGroups, v.VpcSecurityGroups)
+	if v.VpcSecurityGroups != nil {
+		serializeAwsRdsDbInstanceVpcSecurityGroups(s, schemas.AwsRdsDbInstanceDetails_VpcSecurityGroups, v.VpcSecurityGroups)
+	}
 }
 func (v *AwsRdsDbInstanceDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsRdsDbInstanceDetails, func(s *smithy.Schema) error {
@@ -28553,7 +29187,9 @@ func (v *AwsRdsDbPendingModifiedValues) SerializeMembers(s smithy.ShapeSerialize
 	if v.Port != nil {
 		s.WriteInt32(schemas.AwsRdsDbPendingModifiedValues_Port, *v.Port)
 	}
-	serializeAwsRdsDbProcessorFeatures(s, schemas.AwsRdsDbPendingModifiedValues_ProcessorFeatures, v.ProcessorFeatures)
+	if v.ProcessorFeatures != nil {
+		serializeAwsRdsDbProcessorFeatures(s, schemas.AwsRdsDbPendingModifiedValues_ProcessorFeatures, v.ProcessorFeatures)
+	}
 	if v.StorageType != nil {
 		s.WriteString(schemas.AwsRdsDbPendingModifiedValues_StorageType, *v.StorageType)
 	}
@@ -28694,8 +29330,12 @@ func (v *AwsRdsDbSecurityGroupDetails) SerializeMembers(s smithy.ShapeSerializer
 	if v.DbSecurityGroupName != nil {
 		s.WriteString(schemas.AwsRdsDbSecurityGroupDetails_DbSecurityGroupName, *v.DbSecurityGroupName)
 	}
-	serializeAwsRdsDbSecurityGroupEc2SecurityGroups(s, schemas.AwsRdsDbSecurityGroupDetails_Ec2SecurityGroups, v.Ec2SecurityGroups)
-	serializeAwsRdsDbSecurityGroupIpRanges(s, schemas.AwsRdsDbSecurityGroupDetails_IpRanges, v.IpRanges)
+	if v.Ec2SecurityGroups != nil {
+		serializeAwsRdsDbSecurityGroupEc2SecurityGroups(s, schemas.AwsRdsDbSecurityGroupDetails_Ec2SecurityGroups, v.Ec2SecurityGroups)
+	}
+	if v.IpRanges != nil {
+		serializeAwsRdsDbSecurityGroupIpRanges(s, schemas.AwsRdsDbSecurityGroupDetails_IpRanges, v.IpRanges)
+	}
 	if v.OwnerId != nil {
 		s.WriteString(schemas.AwsRdsDbSecurityGroupDetails_OwnerId, *v.OwnerId)
 	}
@@ -29015,7 +29655,9 @@ func (v *AwsRdsDbSnapshotDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Port != nil {
 		s.WriteInt32(schemas.AwsRdsDbSnapshotDetails_Port, *v.Port)
 	}
-	serializeAwsRdsDbProcessorFeatures(s, schemas.AwsRdsDbSnapshotDetails_ProcessorFeatures, v.ProcessorFeatures)
+	if v.ProcessorFeatures != nil {
+		serializeAwsRdsDbProcessorFeatures(s, schemas.AwsRdsDbSnapshotDetails_ProcessorFeatures, v.ProcessorFeatures)
+	}
 	if v.SnapshotCreateTime != nil {
 		s.WriteString(schemas.AwsRdsDbSnapshotDetails_SnapshotCreateTime, *v.SnapshotCreateTime)
 	}
@@ -29233,7 +29875,9 @@ func (v *AwsRdsDbSubnetGroup) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SubnetGroupStatus != nil {
 		s.WriteString(schemas.AwsRdsDbSubnetGroup_SubnetGroupStatus, *v.SubnetGroupStatus)
 	}
-	serializeAwsRdsDbSubnetGroupSubnets(s, schemas.AwsRdsDbSubnetGroup_Subnets, v.Subnets)
+	if v.Subnets != nil {
+		serializeAwsRdsDbSubnetGroupSubnets(s, schemas.AwsRdsDbSubnetGroup_Subnets, v.Subnets)
+	}
 	if v.VpcId != nil {
 		s.WriteString(schemas.AwsRdsDbSubnetGroup_VpcId, *v.VpcId)
 	}
@@ -29407,14 +30051,18 @@ func (v *AwsRdsEventSubscriptionDetails) SerializeMembers(s smithy.ShapeSerializ
 	if v.Enabled != nil {
 		s.WriteBool(schemas.AwsRdsEventSubscriptionDetails_Enabled, *v.Enabled)
 	}
-	serializeNonEmptyStringList(s, schemas.AwsRdsEventSubscriptionDetails_EventCategoriesList, v.EventCategoriesList)
+	if v.EventCategoriesList != nil {
+		serializeNonEmptyStringList(s, schemas.AwsRdsEventSubscriptionDetails_EventCategoriesList, v.EventCategoriesList)
+	}
 	if v.EventSubscriptionArn != nil {
 		s.WriteString(schemas.AwsRdsEventSubscriptionDetails_EventSubscriptionArn, *v.EventSubscriptionArn)
 	}
 	if v.SnsTopicArn != nil {
 		s.WriteString(schemas.AwsRdsEventSubscriptionDetails_SnsTopicArn, *v.SnsTopicArn)
 	}
-	serializeNonEmptyStringList(s, schemas.AwsRdsEventSubscriptionDetails_SourceIdsList, v.SourceIdsList)
+	if v.SourceIdsList != nil {
+		serializeNonEmptyStringList(s, schemas.AwsRdsEventSubscriptionDetails_SourceIdsList, v.SourceIdsList)
+	}
 	if v.SourceType != nil {
 		s.WriteString(schemas.AwsRdsEventSubscriptionDetails_SourceType, *v.SourceType)
 	}
@@ -29480,8 +30128,12 @@ func (v *AwsRdsPendingCloudWatchLogsExports) Serialize(s smithy.ShapeSerializer)
 }
 
 func (v *AwsRdsPendingCloudWatchLogsExports) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeStringList(s, schemas.AwsRdsPendingCloudWatchLogsExports_LogTypesToDisable, v.LogTypesToDisable)
-	serializeStringList(s, schemas.AwsRdsPendingCloudWatchLogsExports_LogTypesToEnable, v.LogTypesToEnable)
+	if v.LogTypesToDisable != nil {
+		serializeStringList(s, schemas.AwsRdsPendingCloudWatchLogsExports_LogTypesToDisable, v.LogTypesToDisable)
+	}
+	if v.LogTypesToEnable != nil {
+		serializeStringList(s, schemas.AwsRdsPendingCloudWatchLogsExports_LogTypesToEnable, v.LogTypesToEnable)
+	}
 }
 func (v *AwsRdsPendingCloudWatchLogsExports) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsRdsPendingCloudWatchLogsExports, func(s *smithy.Schema) error {
@@ -29566,7 +30218,9 @@ func (v *AwsRedshiftClusterClusterParameterGroup) Serialize(s smithy.ShapeSerial
 }
 
 func (v *AwsRedshiftClusterClusterParameterGroup) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsRedshiftClusterClusterParameterStatusList(s, schemas.AwsRedshiftClusterClusterParameterGroup_ClusterParameterStatusList, v.ClusterParameterStatusList)
+	if v.ClusterParameterStatusList != nil {
+		serializeAwsRedshiftClusterClusterParameterStatusList(s, schemas.AwsRedshiftClusterClusterParameterGroup_ClusterParameterStatusList, v.ClusterParameterStatusList)
+	}
 	if v.ParameterApplyStatus != nil {
 		s.WriteString(schemas.AwsRedshiftClusterClusterParameterGroup_ParameterApplyStatus, *v.ParameterApplyStatus)
 	}
@@ -30043,15 +30697,21 @@ func (v *AwsRedshiftClusterDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ClusterIdentifier != nil {
 		s.WriteString(schemas.AwsRedshiftClusterDetails_ClusterIdentifier, *v.ClusterIdentifier)
 	}
-	serializeAwsRedshiftClusterClusterNodes(s, schemas.AwsRedshiftClusterDetails_ClusterNodes, v.ClusterNodes)
-	serializeAwsRedshiftClusterClusterParameterGroups(s, schemas.AwsRedshiftClusterDetails_ClusterParameterGroups, v.ClusterParameterGroups)
+	if v.ClusterNodes != nil {
+		serializeAwsRedshiftClusterClusterNodes(s, schemas.AwsRedshiftClusterDetails_ClusterNodes, v.ClusterNodes)
+	}
+	if v.ClusterParameterGroups != nil {
+		serializeAwsRedshiftClusterClusterParameterGroups(s, schemas.AwsRedshiftClusterDetails_ClusterParameterGroups, v.ClusterParameterGroups)
+	}
 	if v.ClusterPublicKey != nil {
 		s.WriteString(schemas.AwsRedshiftClusterDetails_ClusterPublicKey, *v.ClusterPublicKey)
 	}
 	if v.ClusterRevisionNumber != nil {
 		s.WriteString(schemas.AwsRedshiftClusterDetails_ClusterRevisionNumber, *v.ClusterRevisionNumber)
 	}
-	serializeAwsRedshiftClusterClusterSecurityGroups(s, schemas.AwsRedshiftClusterDetails_ClusterSecurityGroups, v.ClusterSecurityGroups)
+	if v.ClusterSecurityGroups != nil {
+		serializeAwsRedshiftClusterClusterSecurityGroups(s, schemas.AwsRedshiftClusterDetails_ClusterSecurityGroups, v.ClusterSecurityGroups)
+	}
 	if v.ClusterSnapshotCopyStatus != nil {
 		s.WriteStruct(schemas.AwsRedshiftClusterDetails_ClusterSnapshotCopyStatus)
 		v.ClusterSnapshotCopyStatus.SerializeMembers(s)
@@ -30069,7 +30729,9 @@ func (v *AwsRedshiftClusterDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DBName != nil {
 		s.WriteString(schemas.AwsRedshiftClusterDetails_DBName, *v.DBName)
 	}
-	serializeAwsRedshiftClusterDeferredMaintenanceWindows(s, schemas.AwsRedshiftClusterDetails_DeferredMaintenanceWindows, v.DeferredMaintenanceWindows)
+	if v.DeferredMaintenanceWindows != nil {
+		serializeAwsRedshiftClusterDeferredMaintenanceWindows(s, schemas.AwsRedshiftClusterDetails_DeferredMaintenanceWindows, v.DeferredMaintenanceWindows)
+	}
 	if v.ElasticIpStatus != nil {
 		s.WriteStruct(schemas.AwsRedshiftClusterDetails_ElasticIpStatus)
 		v.ElasticIpStatus.SerializeMembers(s)
@@ -30100,7 +30762,9 @@ func (v *AwsRedshiftClusterDetails) SerializeMembers(s smithy.ShapeSerializer) {
 		v.HsmStatus.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAwsRedshiftClusterIamRoles(s, schemas.AwsRedshiftClusterDetails_IamRoles, v.IamRoles)
+	if v.IamRoles != nil {
+		serializeAwsRedshiftClusterIamRoles(s, schemas.AwsRedshiftClusterDetails_IamRoles, v.IamRoles)
+	}
 	if v.KmsKeyId != nil {
 		s.WriteString(schemas.AwsRedshiftClusterDetails_KmsKeyId, *v.KmsKeyId)
 	}
@@ -30127,7 +30791,9 @@ func (v *AwsRedshiftClusterDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.NumberOfNodes != nil {
 		s.WriteInt32(schemas.AwsRedshiftClusterDetails_NumberOfNodes, *v.NumberOfNodes)
 	}
-	serializeStringList(s, schemas.AwsRedshiftClusterDetails_PendingActions, v.PendingActions)
+	if v.PendingActions != nil {
+		serializeStringList(s, schemas.AwsRedshiftClusterDetails_PendingActions, v.PendingActions)
+	}
 	if v.PendingModifiedValues != nil {
 		s.WriteStruct(schemas.AwsRedshiftClusterDetails_PendingModifiedValues)
 		v.PendingModifiedValues.SerializeMembers(s)
@@ -30158,7 +30824,9 @@ func (v *AwsRedshiftClusterDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.VpcId != nil {
 		s.WriteString(schemas.AwsRedshiftClusterDetails_VpcId, *v.VpcId)
 	}
-	serializeAwsRedshiftClusterVpcSecurityGroups(s, schemas.AwsRedshiftClusterDetails_VpcSecurityGroups, v.VpcSecurityGroups)
+	if v.VpcSecurityGroups != nil {
+		serializeAwsRedshiftClusterVpcSecurityGroups(s, schemas.AwsRedshiftClusterDetails_VpcSecurityGroups, v.VpcSecurityGroups)
+	}
 }
 func (v *AwsRedshiftClusterDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsRedshiftClusterDetails, func(s *smithy.Schema) error {
@@ -30928,13 +31596,17 @@ func (v *AwsRoute53HostedZoneDetails) SerializeMembers(s smithy.ShapeSerializer)
 		v.HostedZone.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAwsRoute53HostedZoneNameServersList(s, schemas.AwsRoute53HostedZoneDetails_NameServers, v.NameServers)
+	if v.NameServers != nil {
+		serializeAwsRoute53HostedZoneNameServersList(s, schemas.AwsRoute53HostedZoneDetails_NameServers, v.NameServers)
+	}
 	if v.QueryLoggingConfig != nil {
 		s.WriteStruct(schemas.AwsRoute53HostedZoneDetails_QueryLoggingConfig)
 		v.QueryLoggingConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAwsRoute53HostedZoneVpcsList(s, schemas.AwsRoute53HostedZoneDetails_Vpcs, v.Vpcs)
+	if v.Vpcs != nil {
+		serializeAwsRoute53HostedZoneVpcsList(s, schemas.AwsRoute53HostedZoneDetails_Vpcs, v.Vpcs)
+	}
 }
 func (v *AwsRoute53HostedZoneDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsRoute53HostedZoneDetails, func(s *smithy.Schema) error {
@@ -31300,7 +31972,9 @@ func (v *AwsS3BucketBucketLifecycleConfigurationDetails) Serialize(s smithy.Shap
 }
 
 func (v *AwsS3BucketBucketLifecycleConfigurationDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsS3BucketBucketLifecycleConfigurationRulesList(s, schemas.AwsS3BucketBucketLifecycleConfigurationDetails_Rules, v.Rules)
+	if v.Rules != nil {
+		serializeAwsS3BucketBucketLifecycleConfigurationRulesList(s, schemas.AwsS3BucketBucketLifecycleConfigurationDetails_Rules, v.Rules)
+	}
 }
 func (v *AwsS3BucketBucketLifecycleConfigurationDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsS3BucketBucketLifecycleConfigurationDetails, func(s *smithy.Schema) error {
@@ -31429,14 +32103,18 @@ func (v *AwsS3BucketBucketLifecycleConfigurationRulesDetails) SerializeMembers(s
 	if v.NoncurrentVersionExpirationInDays != nil {
 		s.WriteInt32(schemas.AwsS3BucketBucketLifecycleConfigurationRulesDetails_NoncurrentVersionExpirationInDays, *v.NoncurrentVersionExpirationInDays)
 	}
-	serializeAwsS3BucketBucketLifecycleConfigurationRulesNoncurrentVersionTransitionsList(s, schemas.AwsS3BucketBucketLifecycleConfigurationRulesDetails_NoncurrentVersionTransitions, v.NoncurrentVersionTransitions)
+	if v.NoncurrentVersionTransitions != nil {
+		serializeAwsS3BucketBucketLifecycleConfigurationRulesNoncurrentVersionTransitionsList(s, schemas.AwsS3BucketBucketLifecycleConfigurationRulesDetails_NoncurrentVersionTransitions, v.NoncurrentVersionTransitions)
+	}
 	if v.Prefix != nil {
 		s.WriteString(schemas.AwsS3BucketBucketLifecycleConfigurationRulesDetails_Prefix, *v.Prefix)
 	}
 	if v.Status != nil {
 		s.WriteString(schemas.AwsS3BucketBucketLifecycleConfigurationRulesDetails_Status, *v.Status)
 	}
-	serializeAwsS3BucketBucketLifecycleConfigurationRulesTransitionsList(s, schemas.AwsS3BucketBucketLifecycleConfigurationRulesDetails_Transitions, v.Transitions)
+	if v.Transitions != nil {
+		serializeAwsS3BucketBucketLifecycleConfigurationRulesTransitionsList(s, schemas.AwsS3BucketBucketLifecycleConfigurationRulesDetails_Transitions, v.Transitions)
+	}
 }
 func (v *AwsS3BucketBucketLifecycleConfigurationRulesDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsS3BucketBucketLifecycleConfigurationRulesDetails, func(s *smithy.Schema) error {
@@ -31536,7 +32214,9 @@ func (v *AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateDetails) Ser
 }
 
 func (v *AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateOperandsList(s, schemas.AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateDetails_Operands, v.Operands)
+	if v.Operands != nil {
+		serializeAwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateOperandsList(s, schemas.AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateDetails_Operands, v.Operands)
+	}
 	if v.Prefix != nil {
 		s.WriteString(schemas.AwsS3BucketBucketLifecycleConfigurationRulesFilterPredicateDetails_Prefix, *v.Prefix)
 	}
@@ -32079,7 +32759,9 @@ func (v *AwsS3BucketNotificationConfiguration) Serialize(s smithy.ShapeSerialize
 }
 
 func (v *AwsS3BucketNotificationConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsS3BucketNotificationConfigurationDetails(s, schemas.AwsS3BucketNotificationConfiguration_Configurations, v.Configurations)
+	if v.Configurations != nil {
+		serializeAwsS3BucketNotificationConfigurationDetails(s, schemas.AwsS3BucketNotificationConfiguration_Configurations, v.Configurations)
+	}
 }
 func (v *AwsS3BucketNotificationConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsS3BucketNotificationConfiguration, func(s *smithy.Schema) error {
@@ -32128,7 +32810,9 @@ func (v *AwsS3BucketNotificationConfigurationDetail) SerializeMembers(s smithy.S
 	if v.Destination != nil {
 		s.WriteString(schemas.AwsS3BucketNotificationConfigurationDetail_Destination, *v.Destination)
 	}
-	serializeAwsS3BucketNotificationConfigurationEvents(s, schemas.AwsS3BucketNotificationConfigurationDetail_Events, v.Events)
+	if v.Events != nil {
+		serializeAwsS3BucketNotificationConfigurationEvents(s, schemas.AwsS3BucketNotificationConfigurationDetail_Events, v.Events)
+	}
 	if v.Filter != nil {
 		s.WriteStruct(schemas.AwsS3BucketNotificationConfigurationDetail_Filter)
 		v.Filter.SerializeMembers(s)
@@ -32207,7 +32891,9 @@ func (v *AwsS3BucketNotificationConfigurationS3KeyFilter) Serialize(s smithy.Sha
 }
 
 func (v *AwsS3BucketNotificationConfigurationS3KeyFilter) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsS3BucketNotificationConfigurationS3KeyFilterRules(s, schemas.AwsS3BucketNotificationConfigurationS3KeyFilter_FilterRules, v.FilterRules)
+	if v.FilterRules != nil {
+		serializeAwsS3BucketNotificationConfigurationS3KeyFilterRules(s, schemas.AwsS3BucketNotificationConfigurationS3KeyFilter_FilterRules, v.FilterRules)
+	}
 }
 func (v *AwsS3BucketNotificationConfigurationS3KeyFilter) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsS3BucketNotificationConfigurationS3KeyFilter, func(s *smithy.Schema) error {
@@ -32456,7 +33142,9 @@ func (v *AwsS3BucketServerSideEncryptionConfiguration) Serialize(s smithy.ShapeS
 }
 
 func (v *AwsS3BucketServerSideEncryptionConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsS3BucketServerSideEncryptionRules(s, schemas.AwsS3BucketServerSideEncryptionConfiguration_Rules, v.Rules)
+	if v.Rules != nil {
+		serializeAwsS3BucketServerSideEncryptionRules(s, schemas.AwsS3BucketServerSideEncryptionConfiguration_Rules, v.Rules)
+	}
 }
 func (v *AwsS3BucketServerSideEncryptionConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsS3BucketServerSideEncryptionConfiguration, func(s *smithy.Schema) error {
@@ -32539,7 +33227,9 @@ func (v *AwsS3BucketWebsiteConfiguration) SerializeMembers(s smithy.ShapeSeriali
 		v.RedirectAllRequestsTo.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAwsS3BucketWebsiteConfigurationRoutingRules(s, schemas.AwsS3BucketWebsiteConfiguration_RoutingRules, v.RoutingRules)
+	if v.RoutingRules != nil {
+		serializeAwsS3BucketWebsiteConfigurationRoutingRules(s, schemas.AwsS3BucketWebsiteConfiguration_RoutingRules, v.RoutingRules)
+	}
 }
 func (v *AwsS3BucketWebsiteConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsS3BucketWebsiteConfiguration, func(s *smithy.Schema) error {
@@ -32945,8 +33635,12 @@ func (v *AwsSageMakerNotebookInstanceDetails) Serialize(s smithy.ShapeSerializer
 }
 
 func (v *AwsSageMakerNotebookInstanceDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeNonEmptyStringList(s, schemas.AwsSageMakerNotebookInstanceDetails_AcceleratorTypes, v.AcceleratorTypes)
-	serializeNonEmptyStringList(s, schemas.AwsSageMakerNotebookInstanceDetails_AdditionalCodeRepositories, v.AdditionalCodeRepositories)
+	if v.AcceleratorTypes != nil {
+		serializeNonEmptyStringList(s, schemas.AwsSageMakerNotebookInstanceDetails_AcceleratorTypes, v.AcceleratorTypes)
+	}
+	if v.AdditionalCodeRepositories != nil {
+		serializeNonEmptyStringList(s, schemas.AwsSageMakerNotebookInstanceDetails_AdditionalCodeRepositories, v.AdditionalCodeRepositories)
+	}
 	if v.DefaultCodeRepository != nil {
 		s.WriteString(schemas.AwsSageMakerNotebookInstanceDetails_DefaultCodeRepository, *v.DefaultCodeRepository)
 	}
@@ -32991,7 +33685,9 @@ func (v *AwsSageMakerNotebookInstanceDetails) SerializeMembers(s smithy.ShapeSer
 	if v.RootAccess != nil {
 		s.WriteString(schemas.AwsSageMakerNotebookInstanceDetails_RootAccess, *v.RootAccess)
 	}
-	serializeNonEmptyStringList(s, schemas.AwsSageMakerNotebookInstanceDetails_SecurityGroups, v.SecurityGroups)
+	if v.SecurityGroups != nil {
+		serializeNonEmptyStringList(s, schemas.AwsSageMakerNotebookInstanceDetails_SecurityGroups, v.SecurityGroups)
+	}
 	if v.SubnetId != nil {
 		s.WriteString(schemas.AwsSageMakerNotebookInstanceDetails_SubnetId, *v.SubnetId)
 	}
@@ -33585,13 +34281,17 @@ func (v *AwsSecurityFinding) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LastObservedAt != nil {
 		s.WriteString(schemas.AwsSecurityFinding_LastObservedAt, *v.LastObservedAt)
 	}
-	serializeMalwareList(s, schemas.AwsSecurityFinding_Malware, v.Malware)
+	if v.Malware != nil {
+		serializeMalwareList(s, schemas.AwsSecurityFinding_Malware, v.Malware)
+	}
 	if v.Network != nil {
 		s.WriteStruct(schemas.AwsSecurityFinding_Network)
 		v.Network.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeNetworkPathList(s, schemas.AwsSecurityFinding_NetworkPath, v.NetworkPath)
+	if v.NetworkPath != nil {
+		serializeNetworkPathList(s, schemas.AwsSecurityFinding_NetworkPath, v.NetworkPath)
+	}
 	if v.Note != nil {
 		s.WriteStruct(schemas.AwsSecurityFinding_Note)
 		v.Note.SerializeMembers(s)
@@ -33613,7 +34313,9 @@ func (v *AwsSecurityFinding) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ProductArn != nil {
 		s.WriteString(schemas.AwsSecurityFinding_ProductArn, *v.ProductArn)
 	}
-	serializeFieldMap(s, schemas.AwsSecurityFinding_ProductFields, v.ProductFields)
+	if v.ProductFields != nil {
+		serializeFieldMap(s, schemas.AwsSecurityFinding_ProductFields, v.ProductFields)
+	}
 	if v.ProductName != nil {
 		s.WriteString(schemas.AwsSecurityFinding_ProductName, *v.ProductName)
 	}
@@ -33623,13 +34325,17 @@ func (v *AwsSecurityFinding) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Region != nil {
 		s.WriteString(schemas.AwsSecurityFinding_Region, *v.Region)
 	}
-	serializeRelatedFindingList(s, schemas.AwsSecurityFinding_RelatedFindings, v.RelatedFindings)
+	if v.RelatedFindings != nil {
+		serializeRelatedFindingList(s, schemas.AwsSecurityFinding_RelatedFindings, v.RelatedFindings)
+	}
 	if v.Remediation != nil {
 		s.WriteStruct(schemas.AwsSecurityFinding_Remediation)
 		v.Remediation.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeResourceList(s, schemas.AwsSecurityFinding_Resources, v.Resources)
+	if v.Resources != nil {
+		serializeResourceList(s, schemas.AwsSecurityFinding_Resources, v.Resources)
+	}
 	if v.Sample != nil {
 		s.WriteBool(schemas.AwsSecurityFinding_Sample, *v.Sample)
 	}
@@ -33644,20 +34350,30 @@ func (v *AwsSecurityFinding) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SourceUrl != nil {
 		s.WriteString(schemas.AwsSecurityFinding_SourceUrl, *v.SourceUrl)
 	}
-	serializeThreatIntelIndicatorList(s, schemas.AwsSecurityFinding_ThreatIntelIndicators, v.ThreatIntelIndicators)
-	serializeThreatList(s, schemas.AwsSecurityFinding_Threats, v.Threats)
+	if v.ThreatIntelIndicators != nil {
+		serializeThreatIntelIndicatorList(s, schemas.AwsSecurityFinding_ThreatIntelIndicators, v.ThreatIntelIndicators)
+	}
+	if v.Threats != nil {
+		serializeThreatList(s, schemas.AwsSecurityFinding_Threats, v.Threats)
+	}
 	if v.Title != nil {
 		s.WriteString(schemas.AwsSecurityFinding_Title, *v.Title)
 	}
-	serializeTypeList(s, schemas.AwsSecurityFinding_Types, v.Types)
+	if v.Types != nil {
+		serializeTypeList(s, schemas.AwsSecurityFinding_Types, v.Types)
+	}
 	if v.UpdatedAt != nil {
 		s.WriteString(schemas.AwsSecurityFinding_UpdatedAt, *v.UpdatedAt)
 	}
-	serializeFieldMap(s, schemas.AwsSecurityFinding_UserDefinedFields, v.UserDefinedFields)
+	if v.UserDefinedFields != nil {
+		serializeFieldMap(s, schemas.AwsSecurityFinding_UserDefinedFields, v.UserDefinedFields)
+	}
 	if v.VerificationState != "" {
 		s.WriteString(schemas.AwsSecurityFinding_VerificationState, string(v.VerificationState))
 	}
-	serializeVulnerabilityList(s, schemas.AwsSecurityFinding_Vulnerabilities, v.Vulnerabilities)
+	if v.Vulnerabilities != nil {
+		serializeVulnerabilityList(s, schemas.AwsSecurityFinding_Vulnerabilities, v.Vulnerabilities)
+	}
 	if v.Workflow != nil {
 		s.WriteStruct(schemas.AwsSecurityFinding_Workflow)
 		v.Workflow.SerializeMembers(s)
@@ -34305,113 +35021,327 @@ func (v *AwsSecurityFindingFilters) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AwsSecurityFindingFilters) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_AwsAccountId, v.AwsAccountId)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_AwsAccountName, v.AwsAccountName)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_CompanyName, v.CompanyName)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ComplianceAssociatedStandardsId, v.ComplianceAssociatedStandardsId)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ComplianceSecurityControlId, v.ComplianceSecurityControlId)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ComplianceSecurityControlParametersName, v.ComplianceSecurityControlParametersName)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ComplianceSecurityControlParametersValue, v.ComplianceSecurityControlParametersValue)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ComplianceStatus, v.ComplianceStatus)
-	serializeNumberFilterList(s, schemas.AwsSecurityFindingFilters_Confidence, v.Confidence)
-	serializeDateFilterList(s, schemas.AwsSecurityFindingFilters_CreatedAt, v.CreatedAt)
-	serializeNumberFilterList(s, schemas.AwsSecurityFindingFilters_Criticality, v.Criticality)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_Description, v.Description)
-	serializeNumberFilterList(s, schemas.AwsSecurityFindingFilters_FindingProviderFieldsConfidence, v.FindingProviderFieldsConfidence)
-	serializeNumberFilterList(s, schemas.AwsSecurityFindingFilters_FindingProviderFieldsCriticality, v.FindingProviderFieldsCriticality)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_FindingProviderFieldsRelatedFindingsId, v.FindingProviderFieldsRelatedFindingsId)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_FindingProviderFieldsRelatedFindingsProductArn, v.FindingProviderFieldsRelatedFindingsProductArn)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_FindingProviderFieldsSeverityLabel, v.FindingProviderFieldsSeverityLabel)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_FindingProviderFieldsSeverityOriginal, v.FindingProviderFieldsSeverityOriginal)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_FindingProviderFieldsTypes, v.FindingProviderFieldsTypes)
-	serializeDateFilterList(s, schemas.AwsSecurityFindingFilters_FirstObservedAt, v.FirstObservedAt)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_GeneratorId, v.GeneratorId)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_Id, v.Id)
-	serializeKeywordFilterList(s, schemas.AwsSecurityFindingFilters_Keyword, v.Keyword)
-	serializeDateFilterList(s, schemas.AwsSecurityFindingFilters_LastObservedAt, v.LastObservedAt)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_MalwareName, v.MalwareName)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_MalwarePath, v.MalwarePath)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_MalwareState, v.MalwareState)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_MalwareType, v.MalwareType)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_NetworkDestinationDomain, v.NetworkDestinationDomain)
-	serializeIpFilterList(s, schemas.AwsSecurityFindingFilters_NetworkDestinationIpV4, v.NetworkDestinationIpV4)
-	serializeIpFilterList(s, schemas.AwsSecurityFindingFilters_NetworkDestinationIpV6, v.NetworkDestinationIpV6)
-	serializeNumberFilterList(s, schemas.AwsSecurityFindingFilters_NetworkDestinationPort, v.NetworkDestinationPort)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_NetworkDirection, v.NetworkDirection)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_NetworkProtocol, v.NetworkProtocol)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_NetworkSourceDomain, v.NetworkSourceDomain)
-	serializeIpFilterList(s, schemas.AwsSecurityFindingFilters_NetworkSourceIpV4, v.NetworkSourceIpV4)
-	serializeIpFilterList(s, schemas.AwsSecurityFindingFilters_NetworkSourceIpV6, v.NetworkSourceIpV6)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_NetworkSourceMac, v.NetworkSourceMac)
-	serializeNumberFilterList(s, schemas.AwsSecurityFindingFilters_NetworkSourcePort, v.NetworkSourcePort)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_NoteText, v.NoteText)
-	serializeDateFilterList(s, schemas.AwsSecurityFindingFilters_NoteUpdatedAt, v.NoteUpdatedAt)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_NoteUpdatedBy, v.NoteUpdatedBy)
-	serializeDateFilterList(s, schemas.AwsSecurityFindingFilters_ProcessLaunchedAt, v.ProcessLaunchedAt)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ProcessName, v.ProcessName)
-	serializeNumberFilterList(s, schemas.AwsSecurityFindingFilters_ProcessParentPid, v.ProcessParentPid)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ProcessPath, v.ProcessPath)
-	serializeNumberFilterList(s, schemas.AwsSecurityFindingFilters_ProcessPid, v.ProcessPid)
-	serializeDateFilterList(s, schemas.AwsSecurityFindingFilters_ProcessTerminatedAt, v.ProcessTerminatedAt)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ProductArn, v.ProductArn)
-	serializeMapFilterList(s, schemas.AwsSecurityFindingFilters_ProductFields, v.ProductFields)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ProductName, v.ProductName)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_RecommendationText, v.RecommendationText)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_RecordState, v.RecordState)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_Region, v.Region)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_RelatedFindingsId, v.RelatedFindingsId)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_RelatedFindingsProductArn, v.RelatedFindingsProductArn)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceApplicationArn, v.ResourceApplicationArn)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceApplicationName, v.ResourceApplicationName)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceAwsEc2InstanceIamInstanceProfileArn, v.ResourceAwsEc2InstanceIamInstanceProfileArn)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceAwsEc2InstanceImageId, v.ResourceAwsEc2InstanceImageId)
-	serializeIpFilterList(s, schemas.AwsSecurityFindingFilters_ResourceAwsEc2InstanceIpV4Addresses, v.ResourceAwsEc2InstanceIpV4Addresses)
-	serializeIpFilterList(s, schemas.AwsSecurityFindingFilters_ResourceAwsEc2InstanceIpV6Addresses, v.ResourceAwsEc2InstanceIpV6Addresses)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceAwsEc2InstanceKeyName, v.ResourceAwsEc2InstanceKeyName)
-	serializeDateFilterList(s, schemas.AwsSecurityFindingFilters_ResourceAwsEc2InstanceLaunchedAt, v.ResourceAwsEc2InstanceLaunchedAt)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceAwsEc2InstanceSubnetId, v.ResourceAwsEc2InstanceSubnetId)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceAwsEc2InstanceType, v.ResourceAwsEc2InstanceType)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceAwsEc2InstanceVpcId, v.ResourceAwsEc2InstanceVpcId)
-	serializeDateFilterList(s, schemas.AwsSecurityFindingFilters_ResourceAwsIamAccessKeyCreatedAt, v.ResourceAwsIamAccessKeyCreatedAt)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceAwsIamAccessKeyPrincipalName, v.ResourceAwsIamAccessKeyPrincipalName)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceAwsIamAccessKeyStatus, v.ResourceAwsIamAccessKeyStatus)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceAwsIamAccessKeyUserName, v.ResourceAwsIamAccessKeyUserName)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceAwsIamUserUserName, v.ResourceAwsIamUserUserName)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceAwsS3BucketOwnerId, v.ResourceAwsS3BucketOwnerId)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceAwsS3BucketOwnerName, v.ResourceAwsS3BucketOwnerName)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceContainerImageId, v.ResourceContainerImageId)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceContainerImageName, v.ResourceContainerImageName)
-	serializeDateFilterList(s, schemas.AwsSecurityFindingFilters_ResourceContainerLaunchedAt, v.ResourceContainerLaunchedAt)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceContainerName, v.ResourceContainerName)
-	serializeMapFilterList(s, schemas.AwsSecurityFindingFilters_ResourceDetailsOther, v.ResourceDetailsOther)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceId, v.ResourceId)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceOwnerAccountId, v.ResourceOwnerAccountId)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceOwnerOrgId, v.ResourceOwnerOrgId)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourcePartition, v.ResourcePartition)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceProvider, v.ResourceProvider)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceRegion, v.ResourceRegion)
-	serializeMapFilterList(s, schemas.AwsSecurityFindingFilters_ResourceTags, v.ResourceTags)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceType, v.ResourceType)
-	serializeBooleanFilterList(s, schemas.AwsSecurityFindingFilters_Sample, v.Sample)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_SeverityLabel, v.SeverityLabel)
-	serializeNumberFilterList(s, schemas.AwsSecurityFindingFilters_SeverityNormalized, v.SeverityNormalized)
-	serializeNumberFilterList(s, schemas.AwsSecurityFindingFilters_SeverityProduct, v.SeverityProduct)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_SourceUrl, v.SourceUrl)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ThreatIntelIndicatorCategory, v.ThreatIntelIndicatorCategory)
-	serializeDateFilterList(s, schemas.AwsSecurityFindingFilters_ThreatIntelIndicatorLastObservedAt, v.ThreatIntelIndicatorLastObservedAt)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ThreatIntelIndicatorSource, v.ThreatIntelIndicatorSource)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ThreatIntelIndicatorSourceUrl, v.ThreatIntelIndicatorSourceUrl)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ThreatIntelIndicatorType, v.ThreatIntelIndicatorType)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ThreatIntelIndicatorValue, v.ThreatIntelIndicatorValue)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_Title, v.Title)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_Type, v.Type)
-	serializeDateFilterList(s, schemas.AwsSecurityFindingFilters_UpdatedAt, v.UpdatedAt)
-	serializeMapFilterList(s, schemas.AwsSecurityFindingFilters_UserDefinedFields, v.UserDefinedFields)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_VerificationState, v.VerificationState)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_VulnerabilitiesExploitAvailable, v.VulnerabilitiesExploitAvailable)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_VulnerabilitiesFixAvailable, v.VulnerabilitiesFixAvailable)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_WorkflowState, v.WorkflowState)
-	serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_WorkflowStatus, v.WorkflowStatus)
+	if v.AwsAccountId != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_AwsAccountId, v.AwsAccountId)
+	}
+	if v.AwsAccountName != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_AwsAccountName, v.AwsAccountName)
+	}
+	if v.CompanyName != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_CompanyName, v.CompanyName)
+	}
+	if v.ComplianceAssociatedStandardsId != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ComplianceAssociatedStandardsId, v.ComplianceAssociatedStandardsId)
+	}
+	if v.ComplianceSecurityControlId != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ComplianceSecurityControlId, v.ComplianceSecurityControlId)
+	}
+	if v.ComplianceSecurityControlParametersName != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ComplianceSecurityControlParametersName, v.ComplianceSecurityControlParametersName)
+	}
+	if v.ComplianceSecurityControlParametersValue != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ComplianceSecurityControlParametersValue, v.ComplianceSecurityControlParametersValue)
+	}
+	if v.ComplianceStatus != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ComplianceStatus, v.ComplianceStatus)
+	}
+	if v.Confidence != nil {
+		serializeNumberFilterList(s, schemas.AwsSecurityFindingFilters_Confidence, v.Confidence)
+	}
+	if v.CreatedAt != nil {
+		serializeDateFilterList(s, schemas.AwsSecurityFindingFilters_CreatedAt, v.CreatedAt)
+	}
+	if v.Criticality != nil {
+		serializeNumberFilterList(s, schemas.AwsSecurityFindingFilters_Criticality, v.Criticality)
+	}
+	if v.Description != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_Description, v.Description)
+	}
+	if v.FindingProviderFieldsConfidence != nil {
+		serializeNumberFilterList(s, schemas.AwsSecurityFindingFilters_FindingProviderFieldsConfidence, v.FindingProviderFieldsConfidence)
+	}
+	if v.FindingProviderFieldsCriticality != nil {
+		serializeNumberFilterList(s, schemas.AwsSecurityFindingFilters_FindingProviderFieldsCriticality, v.FindingProviderFieldsCriticality)
+	}
+	if v.FindingProviderFieldsRelatedFindingsId != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_FindingProviderFieldsRelatedFindingsId, v.FindingProviderFieldsRelatedFindingsId)
+	}
+	if v.FindingProviderFieldsRelatedFindingsProductArn != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_FindingProviderFieldsRelatedFindingsProductArn, v.FindingProviderFieldsRelatedFindingsProductArn)
+	}
+	if v.FindingProviderFieldsSeverityLabel != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_FindingProviderFieldsSeverityLabel, v.FindingProviderFieldsSeverityLabel)
+	}
+	if v.FindingProviderFieldsSeverityOriginal != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_FindingProviderFieldsSeverityOriginal, v.FindingProviderFieldsSeverityOriginal)
+	}
+	if v.FindingProviderFieldsTypes != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_FindingProviderFieldsTypes, v.FindingProviderFieldsTypes)
+	}
+	if v.FirstObservedAt != nil {
+		serializeDateFilterList(s, schemas.AwsSecurityFindingFilters_FirstObservedAt, v.FirstObservedAt)
+	}
+	if v.GeneratorId != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_GeneratorId, v.GeneratorId)
+	}
+	if v.Id != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_Id, v.Id)
+	}
+	if v.Keyword != nil {
+		serializeKeywordFilterList(s, schemas.AwsSecurityFindingFilters_Keyword, v.Keyword)
+	}
+	if v.LastObservedAt != nil {
+		serializeDateFilterList(s, schemas.AwsSecurityFindingFilters_LastObservedAt, v.LastObservedAt)
+	}
+	if v.MalwareName != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_MalwareName, v.MalwareName)
+	}
+	if v.MalwarePath != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_MalwarePath, v.MalwarePath)
+	}
+	if v.MalwareState != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_MalwareState, v.MalwareState)
+	}
+	if v.MalwareType != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_MalwareType, v.MalwareType)
+	}
+	if v.NetworkDestinationDomain != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_NetworkDestinationDomain, v.NetworkDestinationDomain)
+	}
+	if v.NetworkDestinationIpV4 != nil {
+		serializeIpFilterList(s, schemas.AwsSecurityFindingFilters_NetworkDestinationIpV4, v.NetworkDestinationIpV4)
+	}
+	if v.NetworkDestinationIpV6 != nil {
+		serializeIpFilterList(s, schemas.AwsSecurityFindingFilters_NetworkDestinationIpV6, v.NetworkDestinationIpV6)
+	}
+	if v.NetworkDestinationPort != nil {
+		serializeNumberFilterList(s, schemas.AwsSecurityFindingFilters_NetworkDestinationPort, v.NetworkDestinationPort)
+	}
+	if v.NetworkDirection != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_NetworkDirection, v.NetworkDirection)
+	}
+	if v.NetworkProtocol != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_NetworkProtocol, v.NetworkProtocol)
+	}
+	if v.NetworkSourceDomain != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_NetworkSourceDomain, v.NetworkSourceDomain)
+	}
+	if v.NetworkSourceIpV4 != nil {
+		serializeIpFilterList(s, schemas.AwsSecurityFindingFilters_NetworkSourceIpV4, v.NetworkSourceIpV4)
+	}
+	if v.NetworkSourceIpV6 != nil {
+		serializeIpFilterList(s, schemas.AwsSecurityFindingFilters_NetworkSourceIpV6, v.NetworkSourceIpV6)
+	}
+	if v.NetworkSourceMac != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_NetworkSourceMac, v.NetworkSourceMac)
+	}
+	if v.NetworkSourcePort != nil {
+		serializeNumberFilterList(s, schemas.AwsSecurityFindingFilters_NetworkSourcePort, v.NetworkSourcePort)
+	}
+	if v.NoteText != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_NoteText, v.NoteText)
+	}
+	if v.NoteUpdatedAt != nil {
+		serializeDateFilterList(s, schemas.AwsSecurityFindingFilters_NoteUpdatedAt, v.NoteUpdatedAt)
+	}
+	if v.NoteUpdatedBy != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_NoteUpdatedBy, v.NoteUpdatedBy)
+	}
+	if v.ProcessLaunchedAt != nil {
+		serializeDateFilterList(s, schemas.AwsSecurityFindingFilters_ProcessLaunchedAt, v.ProcessLaunchedAt)
+	}
+	if v.ProcessName != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ProcessName, v.ProcessName)
+	}
+	if v.ProcessParentPid != nil {
+		serializeNumberFilterList(s, schemas.AwsSecurityFindingFilters_ProcessParentPid, v.ProcessParentPid)
+	}
+	if v.ProcessPath != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ProcessPath, v.ProcessPath)
+	}
+	if v.ProcessPid != nil {
+		serializeNumberFilterList(s, schemas.AwsSecurityFindingFilters_ProcessPid, v.ProcessPid)
+	}
+	if v.ProcessTerminatedAt != nil {
+		serializeDateFilterList(s, schemas.AwsSecurityFindingFilters_ProcessTerminatedAt, v.ProcessTerminatedAt)
+	}
+	if v.ProductArn != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ProductArn, v.ProductArn)
+	}
+	if v.ProductFields != nil {
+		serializeMapFilterList(s, schemas.AwsSecurityFindingFilters_ProductFields, v.ProductFields)
+	}
+	if v.ProductName != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ProductName, v.ProductName)
+	}
+	if v.RecommendationText != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_RecommendationText, v.RecommendationText)
+	}
+	if v.RecordState != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_RecordState, v.RecordState)
+	}
+	if v.Region != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_Region, v.Region)
+	}
+	if v.RelatedFindingsId != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_RelatedFindingsId, v.RelatedFindingsId)
+	}
+	if v.RelatedFindingsProductArn != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_RelatedFindingsProductArn, v.RelatedFindingsProductArn)
+	}
+	if v.ResourceApplicationArn != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceApplicationArn, v.ResourceApplicationArn)
+	}
+	if v.ResourceApplicationName != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceApplicationName, v.ResourceApplicationName)
+	}
+	if v.ResourceAwsEc2InstanceIamInstanceProfileArn != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceAwsEc2InstanceIamInstanceProfileArn, v.ResourceAwsEc2InstanceIamInstanceProfileArn)
+	}
+	if v.ResourceAwsEc2InstanceImageId != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceAwsEc2InstanceImageId, v.ResourceAwsEc2InstanceImageId)
+	}
+	if v.ResourceAwsEc2InstanceIpV4Addresses != nil {
+		serializeIpFilterList(s, schemas.AwsSecurityFindingFilters_ResourceAwsEc2InstanceIpV4Addresses, v.ResourceAwsEc2InstanceIpV4Addresses)
+	}
+	if v.ResourceAwsEc2InstanceIpV6Addresses != nil {
+		serializeIpFilterList(s, schemas.AwsSecurityFindingFilters_ResourceAwsEc2InstanceIpV6Addresses, v.ResourceAwsEc2InstanceIpV6Addresses)
+	}
+	if v.ResourceAwsEc2InstanceKeyName != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceAwsEc2InstanceKeyName, v.ResourceAwsEc2InstanceKeyName)
+	}
+	if v.ResourceAwsEc2InstanceLaunchedAt != nil {
+		serializeDateFilterList(s, schemas.AwsSecurityFindingFilters_ResourceAwsEc2InstanceLaunchedAt, v.ResourceAwsEc2InstanceLaunchedAt)
+	}
+	if v.ResourceAwsEc2InstanceSubnetId != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceAwsEc2InstanceSubnetId, v.ResourceAwsEc2InstanceSubnetId)
+	}
+	if v.ResourceAwsEc2InstanceType != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceAwsEc2InstanceType, v.ResourceAwsEc2InstanceType)
+	}
+	if v.ResourceAwsEc2InstanceVpcId != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceAwsEc2InstanceVpcId, v.ResourceAwsEc2InstanceVpcId)
+	}
+	if v.ResourceAwsIamAccessKeyCreatedAt != nil {
+		serializeDateFilterList(s, schemas.AwsSecurityFindingFilters_ResourceAwsIamAccessKeyCreatedAt, v.ResourceAwsIamAccessKeyCreatedAt)
+	}
+	if v.ResourceAwsIamAccessKeyPrincipalName != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceAwsIamAccessKeyPrincipalName, v.ResourceAwsIamAccessKeyPrincipalName)
+	}
+	if v.ResourceAwsIamAccessKeyStatus != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceAwsIamAccessKeyStatus, v.ResourceAwsIamAccessKeyStatus)
+	}
+	if v.ResourceAwsIamAccessKeyUserName != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceAwsIamAccessKeyUserName, v.ResourceAwsIamAccessKeyUserName)
+	}
+	if v.ResourceAwsIamUserUserName != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceAwsIamUserUserName, v.ResourceAwsIamUserUserName)
+	}
+	if v.ResourceAwsS3BucketOwnerId != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceAwsS3BucketOwnerId, v.ResourceAwsS3BucketOwnerId)
+	}
+	if v.ResourceAwsS3BucketOwnerName != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceAwsS3BucketOwnerName, v.ResourceAwsS3BucketOwnerName)
+	}
+	if v.ResourceContainerImageId != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceContainerImageId, v.ResourceContainerImageId)
+	}
+	if v.ResourceContainerImageName != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceContainerImageName, v.ResourceContainerImageName)
+	}
+	if v.ResourceContainerLaunchedAt != nil {
+		serializeDateFilterList(s, schemas.AwsSecurityFindingFilters_ResourceContainerLaunchedAt, v.ResourceContainerLaunchedAt)
+	}
+	if v.ResourceContainerName != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceContainerName, v.ResourceContainerName)
+	}
+	if v.ResourceDetailsOther != nil {
+		serializeMapFilterList(s, schemas.AwsSecurityFindingFilters_ResourceDetailsOther, v.ResourceDetailsOther)
+	}
+	if v.ResourceId != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceId, v.ResourceId)
+	}
+	if v.ResourceOwnerAccountId != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceOwnerAccountId, v.ResourceOwnerAccountId)
+	}
+	if v.ResourceOwnerOrgId != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceOwnerOrgId, v.ResourceOwnerOrgId)
+	}
+	if v.ResourcePartition != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourcePartition, v.ResourcePartition)
+	}
+	if v.ResourceProvider != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceProvider, v.ResourceProvider)
+	}
+	if v.ResourceRegion != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceRegion, v.ResourceRegion)
+	}
+	if v.ResourceTags != nil {
+		serializeMapFilterList(s, schemas.AwsSecurityFindingFilters_ResourceTags, v.ResourceTags)
+	}
+	if v.ResourceType != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ResourceType, v.ResourceType)
+	}
+	if v.Sample != nil {
+		serializeBooleanFilterList(s, schemas.AwsSecurityFindingFilters_Sample, v.Sample)
+	}
+	if v.SeverityLabel != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_SeverityLabel, v.SeverityLabel)
+	}
+	if v.SeverityNormalized != nil {
+		serializeNumberFilterList(s, schemas.AwsSecurityFindingFilters_SeverityNormalized, v.SeverityNormalized)
+	}
+	if v.SeverityProduct != nil {
+		serializeNumberFilterList(s, schemas.AwsSecurityFindingFilters_SeverityProduct, v.SeverityProduct)
+	}
+	if v.SourceUrl != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_SourceUrl, v.SourceUrl)
+	}
+	if v.ThreatIntelIndicatorCategory != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ThreatIntelIndicatorCategory, v.ThreatIntelIndicatorCategory)
+	}
+	if v.ThreatIntelIndicatorLastObservedAt != nil {
+		serializeDateFilterList(s, schemas.AwsSecurityFindingFilters_ThreatIntelIndicatorLastObservedAt, v.ThreatIntelIndicatorLastObservedAt)
+	}
+	if v.ThreatIntelIndicatorSource != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ThreatIntelIndicatorSource, v.ThreatIntelIndicatorSource)
+	}
+	if v.ThreatIntelIndicatorSourceUrl != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ThreatIntelIndicatorSourceUrl, v.ThreatIntelIndicatorSourceUrl)
+	}
+	if v.ThreatIntelIndicatorType != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ThreatIntelIndicatorType, v.ThreatIntelIndicatorType)
+	}
+	if v.ThreatIntelIndicatorValue != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_ThreatIntelIndicatorValue, v.ThreatIntelIndicatorValue)
+	}
+	if v.Title != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_Title, v.Title)
+	}
+	if v.Type != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_Type, v.Type)
+	}
+	if v.UpdatedAt != nil {
+		serializeDateFilterList(s, schemas.AwsSecurityFindingFilters_UpdatedAt, v.UpdatedAt)
+	}
+	if v.UserDefinedFields != nil {
+		serializeMapFilterList(s, schemas.AwsSecurityFindingFilters_UserDefinedFields, v.UserDefinedFields)
+	}
+	if v.VerificationState != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_VerificationState, v.VerificationState)
+	}
+	if v.VulnerabilitiesExploitAvailable != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_VulnerabilitiesExploitAvailable, v.VulnerabilitiesExploitAvailable)
+	}
+	if v.VulnerabilitiesFixAvailable != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_VulnerabilitiesFixAvailable, v.VulnerabilitiesFixAvailable)
+	}
+	if v.WorkflowState != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_WorkflowState, v.WorkflowState)
+	}
+	if v.WorkflowStatus != nil {
+		serializeStringFilterList(s, schemas.AwsSecurityFindingFilters_WorkflowStatus, v.WorkflowStatus)
+	}
 }
 func (v *AwsSecurityFindingFilters) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsSecurityFindingFilters, func(s *smithy.Schema) error {
@@ -34764,7 +35694,9 @@ func (v *AwsSnsTopicDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SqsSuccessFeedbackRoleArn != nil {
 		s.WriteString(schemas.AwsSnsTopicDetails_SqsSuccessFeedbackRoleArn, *v.SqsSuccessFeedbackRoleArn)
 	}
-	serializeAwsSnsTopicSubscriptionList(s, schemas.AwsSnsTopicDetails_Subscription, v.Subscription)
+	if v.Subscription != nil {
+		serializeAwsSnsTopicSubscriptionList(s, schemas.AwsSnsTopicDetails_Subscription, v.Subscription)
+	}
 	if v.TopicName != nil {
 		s.WriteString(schemas.AwsSnsTopicDetails_TopicName, *v.TopicName)
 	}
@@ -35389,7 +36321,9 @@ func (v *AwsStepFunctionStateMachineLoggingConfigurationDetails) Serialize(s smi
 }
 
 func (v *AwsStepFunctionStateMachineLoggingConfigurationDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsStepFunctionStateMachineLoggingConfigurationDestinationsList(s, schemas.AwsStepFunctionStateMachineLoggingConfigurationDetails_Destinations, v.Destinations)
+	if v.Destinations != nil {
+		serializeAwsStepFunctionStateMachineLoggingConfigurationDestinationsList(s, schemas.AwsStepFunctionStateMachineLoggingConfigurationDetails_Destinations, v.Destinations)
+	}
 	if v.IncludeExecutionData != nil {
 		s.WriteBool(schemas.AwsStepFunctionStateMachineLoggingConfigurationDetails_IncludeExecutionData, *v.IncludeExecutionData)
 	}
@@ -35482,7 +36416,9 @@ func (v *AwsWafRateBasedRuleDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AwsWafRateBasedRuleDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsWafRateBasedRuleMatchPredicateList(s, schemas.AwsWafRateBasedRuleDetails_MatchPredicates, v.MatchPredicates)
+	if v.MatchPredicates != nil {
+		serializeAwsWafRateBasedRuleMatchPredicateList(s, schemas.AwsWafRateBasedRuleDetails_MatchPredicates, v.MatchPredicates)
+	}
 	if v.MetricName != nil {
 		s.WriteString(schemas.AwsWafRateBasedRuleDetails_MetricName, *v.MetricName)
 	}
@@ -35630,7 +36566,9 @@ func (v *AwsWafRegionalRateBasedRuleDetails) Serialize(s smithy.ShapeSerializer)
 }
 
 func (v *AwsWafRegionalRateBasedRuleDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsWafRegionalRateBasedRuleMatchPredicateList(s, schemas.AwsWafRegionalRateBasedRuleDetails_MatchPredicates, v.MatchPredicates)
+	if v.MatchPredicates != nil {
+		serializeAwsWafRegionalRateBasedRuleMatchPredicateList(s, schemas.AwsWafRegionalRateBasedRuleDetails_MatchPredicates, v.MatchPredicates)
+	}
 	if v.MetricName != nil {
 		s.WriteString(schemas.AwsWafRegionalRateBasedRuleDetails_MetricName, *v.MetricName)
 	}
@@ -35775,7 +36713,9 @@ func (v *AwsWafRegionalRuleDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.AwsWafRegionalRuleDetails_Name, *v.Name)
 	}
-	serializeAwsWafRegionalRulePredicateList(s, schemas.AwsWafRegionalRuleDetails_PredicateList, v.PredicateList)
+	if v.PredicateList != nil {
+		serializeAwsWafRegionalRulePredicateList(s, schemas.AwsWafRegionalRuleDetails_PredicateList, v.PredicateList)
+	}
 	if v.RuleId != nil {
 		s.WriteString(schemas.AwsWafRegionalRuleDetails_RuleId, *v.RuleId)
 	}
@@ -35835,7 +36775,9 @@ func (v *AwsWafRegionalRuleGroupDetails) SerializeMembers(s smithy.ShapeSerializ
 	if v.RuleGroupId != nil {
 		s.WriteString(schemas.AwsWafRegionalRuleGroupDetails_RuleGroupId, *v.RuleGroupId)
 	}
-	serializeAwsWafRegionalRuleGroupRulesList(s, schemas.AwsWafRegionalRuleGroupDetails_Rules, v.Rules)
+	if v.Rules != nil {
+		serializeAwsWafRegionalRuleGroupRulesList(s, schemas.AwsWafRegionalRuleGroupDetails_Rules, v.Rules)
+	}
 }
 func (v *AwsWafRegionalRuleGroupDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsWafRegionalRuleGroupDetails, func(s *smithy.Schema) error {
@@ -36048,7 +36990,9 @@ func (v *AwsWafRegionalWebAclDetails) SerializeMembers(s smithy.ShapeSerializer)
 	if v.Name != nil {
 		s.WriteString(schemas.AwsWafRegionalWebAclDetails_Name, *v.Name)
 	}
-	serializeAwsWafRegionalWebAclRulesList(s, schemas.AwsWafRegionalWebAclDetails_RulesList, v.RulesList)
+	if v.RulesList != nil {
+		serializeAwsWafRegionalWebAclRulesList(s, schemas.AwsWafRegionalWebAclDetails_RulesList, v.RulesList)
+	}
 	if v.WebAclId != nil {
 		s.WriteString(schemas.AwsWafRegionalWebAclDetails_WebAclId, *v.WebAclId)
 	}
@@ -36249,7 +37193,9 @@ func (v *AwsWafRuleDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.AwsWafRuleDetails_Name, *v.Name)
 	}
-	serializeAwsWafRulePredicateList(s, schemas.AwsWafRuleDetails_PredicateList, v.PredicateList)
+	if v.PredicateList != nil {
+		serializeAwsWafRulePredicateList(s, schemas.AwsWafRuleDetails_PredicateList, v.PredicateList)
+	}
 	if v.RuleId != nil {
 		s.WriteString(schemas.AwsWafRuleDetails_RuleId, *v.RuleId)
 	}
@@ -36309,7 +37255,9 @@ func (v *AwsWafRuleGroupDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.RuleGroupId != nil {
 		s.WriteString(schemas.AwsWafRuleGroupDetails_RuleGroupId, *v.RuleGroupId)
 	}
-	serializeAwsWafRuleGroupRulesList(s, schemas.AwsWafRuleGroupDetails_Rules, v.Rules)
+	if v.Rules != nil {
+		serializeAwsWafRuleGroupRulesList(s, schemas.AwsWafRuleGroupDetails_Rules, v.Rules)
+	}
 }
 func (v *AwsWafRuleGroupDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsWafRuleGroupDetails, func(s *smithy.Schema) error {
@@ -36616,7 +37564,9 @@ func (v *AwsWafv2CustomRequestHandlingDetails) Serialize(s smithy.ShapeSerialize
 }
 
 func (v *AwsWafv2CustomRequestHandlingDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsWafv2InsertHeadersList(s, schemas.AwsWafv2CustomRequestHandlingDetails_InsertHeaders, v.InsertHeaders)
+	if v.InsertHeaders != nil {
+		serializeAwsWafv2InsertHeadersList(s, schemas.AwsWafv2CustomRequestHandlingDetails_InsertHeaders, v.InsertHeaders)
+	}
 }
 func (v *AwsWafv2CustomRequestHandlingDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsWafv2CustomRequestHandlingDetails, func(s *smithy.Schema) error {
@@ -36663,7 +37613,9 @@ func (v *AwsWafv2CustomResponseDetails) SerializeMembers(s smithy.ShapeSerialize
 	if v.ResponseCode != nil {
 		s.WriteInt32(schemas.AwsWafv2CustomResponseDetails_ResponseCode, *v.ResponseCode)
 	}
-	serializeAwsWafv2InsertHeadersList(s, schemas.AwsWafv2CustomResponseDetails_ResponseHeaders, v.ResponseHeaders)
+	if v.ResponseHeaders != nil {
+		serializeAwsWafv2InsertHeadersList(s, schemas.AwsWafv2CustomResponseDetails_ResponseHeaders, v.ResponseHeaders)
+	}
 }
 func (v *AwsWafv2CustomResponseDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AwsWafv2CustomResponseDetails, func(s *smithy.Schema) error {
@@ -36740,7 +37692,9 @@ func (v *AwsWafv2RuleGroupDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.AwsWafv2RuleGroupDetails_Name, *v.Name)
 	}
-	serializeAwsWafv2RulesList(s, schemas.AwsWafv2RuleGroupDetails_Rules, v.Rules)
+	if v.Rules != nil {
+		serializeAwsWafv2RulesList(s, schemas.AwsWafv2RuleGroupDetails_Rules, v.Rules)
+	}
 	if v.Scope != nil {
 		s.WriteString(schemas.AwsWafv2RuleGroupDetails_Scope, *v.Scope)
 	}
@@ -37252,7 +38206,9 @@ func (v *AwsWafv2WebAclDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.AwsWafv2WebAclDetails_Name, *v.Name)
 	}
-	serializeAwsWafv2RulesList(s, schemas.AwsWafv2WebAclDetails_Rules, v.Rules)
+	if v.Rules != nil {
+		serializeAwsWafv2RulesList(s, schemas.AwsWafv2WebAclDetails_Rules, v.Rules)
+	}
 	if v.VisibilityConfig != nil {
 		s.WriteStruct(schemas.AwsWafv2WebAclDetails_VisibilityConfig)
 		v.VisibilityConfig.SerializeMembers(s)
@@ -37329,7 +38285,9 @@ func (v *AwsWafWebAclDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.AwsWafWebAclDetails_Name, *v.Name)
 	}
-	serializeAwsWafWebAclRuleList(s, schemas.AwsWafWebAclDetails_Rules, v.Rules)
+	if v.Rules != nil {
+		serializeAwsWafWebAclRuleList(s, schemas.AwsWafWebAclDetails_Rules, v.Rules)
+	}
 	if v.WebAclId != nil {
 		s.WriteString(schemas.AwsWafWebAclDetails_WebAclId, *v.WebAclId)
 	}
@@ -37411,7 +38369,9 @@ func (v *AwsWafWebAclRule) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Action.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeWafExcludedRuleList(s, schemas.AwsWafWebAclRule_ExcludedRules, v.ExcludedRules)
+	if v.ExcludedRules != nil {
+		serializeWafExcludedRuleList(s, schemas.AwsWafWebAclRule_ExcludedRules, v.ExcludedRules)
+	}
 	if v.OverrideAction != nil {
 		s.WriteStruct(schemas.AwsWafWebAclRule_OverrideAction)
 		v.OverrideAction.SerializeMembers(s)
@@ -37539,7 +38499,9 @@ func (v *AzureDetail) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AWSConfigConnectorArn != nil {
 		s.WriteString(schemas.AzureDetail_AWSConfigConnectorArn, *v.AWSConfigConnectorArn)
 	}
-	serializeAzureRegionList(s, schemas.AzureDetail_AzureRegions, v.AzureRegions)
+	if v.AzureRegions != nil {
+		serializeAzureRegionList(s, schemas.AzureDetail_AzureRegions, v.AzureRegions)
+	}
 	if v.ScopeConfiguration != nil {
 		s.WriteStruct(schemas.AzureDetail_ScopeConfiguration)
 		v.ScopeConfiguration.SerializeMembers(s)
@@ -37594,7 +38556,9 @@ func (v *AzureProviderConfiguration) SerializeMembers(s smithy.ShapeSerializer) 
 	if v.AWSConfigConnectorArn != nil {
 		s.WriteString(schemas.AzureProviderConfiguration_AWSConfigConnectorArn, *v.AWSConfigConnectorArn)
 	}
-	serializeAzureRegionList(s, schemas.AzureProviderConfiguration_AzureRegions, v.AzureRegions)
+	if v.AzureRegions != nil {
+		serializeAzureRegionList(s, schemas.AzureProviderConfiguration_AzureRegions, v.AzureRegions)
+	}
 	if v.ScopeConfiguration != nil {
 		s.WriteStruct(schemas.AzureProviderConfiguration_ScopeConfiguration)
 		v.ScopeConfiguration.SerializeMembers(s)
@@ -37643,7 +38607,9 @@ func (v *AzureScopeConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ScopeType != "" {
 		s.WriteString(schemas.AzureScopeConfiguration_ScopeType, string(v.ScopeType))
 	}
-	serializeScopeValueList(s, schemas.AzureScopeConfiguration_ScopeValues, v.ScopeValues)
+	if v.ScopeValues != nil {
+		serializeScopeValueList(s, schemas.AzureScopeConfiguration_ScopeValues, v.ScopeValues)
+	}
 }
 func (v *AzureScopeConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AzureScopeConfiguration, func(s *smithy.Schema) error {
@@ -37685,7 +38651,9 @@ func (v *AzureUpdateConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AzureUpdateConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAzureRegionList(s, schemas.AzureUpdateConfiguration_AzureRegions, v.AzureRegions)
+	if v.AzureRegions != nil {
+		serializeAzureRegionList(s, schemas.AzureUpdateConfiguration_AzureRegions, v.AzureRegions)
+	}
 	if v.ScopeConfiguration != nil {
 		s.WriteStruct(schemas.AzureUpdateConfiguration_ScopeConfiguration)
 		v.ScopeConfiguration.SerializeMembers(s)
@@ -38160,7 +39128,9 @@ func (v *ClassificationResult) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.MimeType != nil {
 		s.WriteString(schemas.ClassificationResult_MimeType, *v.MimeType)
 	}
-	serializeSensitiveDataResultList(s, schemas.ClassificationResult_SensitiveData, v.SensitiveData)
+	if v.SensitiveData != nil {
+		serializeSensitiveDataResultList(s, schemas.ClassificationResult_SensitiveData, v.SensitiveData)
+	}
 	if v.SizeClassified != nil {
 		s.WriteInt64(schemas.ClassificationResult_SizeClassified, *v.SizeClassified)
 	}
@@ -38456,16 +39426,24 @@ func (v *Compliance) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Compliance) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAssociatedStandardsList(s, schemas.Compliance_AssociatedStandards, v.AssociatedStandards)
-	serializeRelatedRequirementsList(s, schemas.Compliance_RelatedRequirements, v.RelatedRequirements)
+	if v.AssociatedStandards != nil {
+		serializeAssociatedStandardsList(s, schemas.Compliance_AssociatedStandards, v.AssociatedStandards)
+	}
+	if v.RelatedRequirements != nil {
+		serializeRelatedRequirementsList(s, schemas.Compliance_RelatedRequirements, v.RelatedRequirements)
+	}
 	if v.SecurityControlId != nil {
 		s.WriteString(schemas.Compliance_SecurityControlId, *v.SecurityControlId)
 	}
-	serializeSecurityControlParametersList(s, schemas.Compliance_SecurityControlParameters, v.SecurityControlParameters)
+	if v.SecurityControlParameters != nil {
+		serializeSecurityControlParametersList(s, schemas.Compliance_SecurityControlParameters, v.SecurityControlParameters)
+	}
 	if v.Status != "" {
 		s.WriteString(schemas.Compliance_Status, string(v.Status))
 	}
-	serializeStatusReasonsList(s, schemas.Compliance_StatusReasons, v.StatusReasons)
+	if v.StatusReasons != nil {
+		serializeStatusReasonsList(s, schemas.Compliance_StatusReasons, v.StatusReasons)
+	}
 }
 func (v *Compliance) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Compliance, func(s *smithy.Schema) error {
@@ -38535,16 +39513,30 @@ func (v *CompositeFilter) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CompositeFilter) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeOcsfBooleanFilterList(s, schemas.CompositeFilter_BooleanFilters, v.BooleanFilters)
-	serializeOcsfDateFilterList(s, schemas.CompositeFilter_DateFilters, v.DateFilters)
-	serializeOcsfIpFilterList(s, schemas.CompositeFilter_IpFilters, v.IpFilters)
-	serializeOcsfMapFilterList(s, schemas.CompositeFilter_MapFilters, v.MapFilters)
-	serializeCompositeFilterList(s, schemas.CompositeFilter_NestedCompositeFilters, v.NestedCompositeFilters)
-	serializeOcsfNumberFilterList(s, schemas.CompositeFilter_NumberFilters, v.NumberFilters)
+	if v.BooleanFilters != nil {
+		serializeOcsfBooleanFilterList(s, schemas.CompositeFilter_BooleanFilters, v.BooleanFilters)
+	}
+	if v.DateFilters != nil {
+		serializeOcsfDateFilterList(s, schemas.CompositeFilter_DateFilters, v.DateFilters)
+	}
+	if v.IpFilters != nil {
+		serializeOcsfIpFilterList(s, schemas.CompositeFilter_IpFilters, v.IpFilters)
+	}
+	if v.MapFilters != nil {
+		serializeOcsfMapFilterList(s, schemas.CompositeFilter_MapFilters, v.MapFilters)
+	}
+	if v.NestedCompositeFilters != nil {
+		serializeCompositeFilterList(s, schemas.CompositeFilter_NestedCompositeFilters, v.NestedCompositeFilters)
+	}
+	if v.NumberFilters != nil {
+		serializeOcsfNumberFilterList(s, schemas.CompositeFilter_NumberFilters, v.NumberFilters)
+	}
 	if v.Operator != "" {
 		s.WriteString(schemas.CompositeFilter_Operator, string(v.Operator))
 	}
-	serializeOcsfStringFilterList(s, schemas.CompositeFilter_StringFilters, v.StringFilters)
+	if v.StringFilters != nil {
+		serializeOcsfStringFilterList(s, schemas.CompositeFilter_StringFilters, v.StringFilters)
+	}
 }
 func (v *CompositeFilter) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CompositeFilter, func(s *smithy.Schema) error {
@@ -38757,7 +39749,9 @@ func (v *ConfigurationPolicyAssociation) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ConfigurationPolicyAssociation) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeTarget(s, schemas.ConfigurationPolicyAssociation_Target, v.Target)
+	if v.Target != nil {
+		serializeTarget(s, schemas.ConfigurationPolicyAssociation_Target, v.Target)
+	}
 }
 func (v *ConfigurationPolicyAssociation) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ConfigurationPolicyAssociation, func(s *smithy.Schema) error {
@@ -38775,7 +39769,16 @@ func (v *ConfigurationPolicyAssociation) Deserialize(d smithy.ShapeDeserializer)
 type ConfigurationPolicyAssociationSummary struct {
 
 	//  The current status of the association between the specified target and the
-	// configuration.
+	// configuration. Possible values are:
+	//
+	//   - PENDING - The association is in progress.
+	//
+	//   - SUCCESS - The association succeeded.
+	//
+	//   - FAILED - The association failed. For details, see AssociationStatusMessage .
+	//
+	//   - DISABLED - Central configuration is disabled because the organization is
+	//   managed by Security Hub CSPM policies in Organizations.
 	AssociationStatus ConfigurationPolicyAssociationStatus
 
 	//  The explanation for a FAILED value for AssociationStatus .
@@ -39123,7 +40126,9 @@ func (v *ContainerDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Privileged != nil {
 		s.WriteBool(schemas.ContainerDetails_Privileged, *v.Privileged)
 	}
-	serializeVolumeMountList(s, schemas.ContainerDetails_VolumeMounts, v.VolumeMounts)
+	if v.VolumeMounts != nil {
+		serializeVolumeMountList(s, schemas.ContainerDetails_VolumeMounts, v.VolumeMounts)
+	}
 }
 func (v *ContainerDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ContainerDetails, func(s *smithy.Schema) error {
@@ -39194,11 +40199,12 @@ func (v *Country) Deserialize(d smithy.ShapeDeserializer) error {
 }
 
 // Defines the parameters and conditions used to evaluate and filter security
-// findings.
+// findings or resources.
 //
 // The following types satisfy this interface:
 //
 //	CriteriaMemberOcsfFindingCriteria
+//	CriteriaMemberResourceCriteria
 type Criteria interface {
 	isCriteria()
 }
@@ -39218,6 +40224,71 @@ func (v *CriteriaMemberOcsfFindingCriteria) Serialize(s smithy.ShapeSerializer) 
 }
 func (v *CriteriaMemberOcsfFindingCriteria) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
+}
+
+// The filtering conditions for resources.
+type CriteriaMemberResourceCriteria struct {
+	Value ResourcesFilters
+
+	noSmithyDocumentSerde
+}
+
+func (*CriteriaMemberResourceCriteria) isCriteria() {}
+func (v *CriteriaMemberResourceCriteria) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Criteria_ResourceCriteria)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *CriteriaMemberResourceCriteria) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Details the source and reason of a criticality.
+type CriticalitySource struct {
+
+	// The reason the criticality was assigned.
+	//
+	// This member is required.
+	Reason *string
+
+	// The source of the criticality.
+	//
+	// This member is required.
+	Source CriticalitySourceType
+
+	noSmithyDocumentSerde
+}
+
+func (v *CriticalitySource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CriticalitySource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CriticalitySource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Reason != nil {
+		s.WriteString(schemas.CriticalitySource_Reason, *v.Reason)
+	}
+	if v.Source != "" {
+		s.WriteString(schemas.CriticalitySource_Source, string(v.Source))
+	}
+}
+func (v *CriticalitySource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CriticalitySource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CriticalitySource_Reason:
+			v.Reason = new(string)
+			return d.ReadString(schemas.CriticalitySource_Reason, v.Reason)
+		case schemas.CriticalitySource_Source:
+			var ev string
+			if err := d.ReadString(schemas.CriticalitySource_Source, &ev); err != nil {
+				return err
+			}
+			v.Source = CriticalitySourceType(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // A summary of a CSPM connector.
@@ -39352,7 +40423,9 @@ func (v *CspmHealthCheck) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ConnectorStatus != "" {
 		s.WriteString(schemas.CspmHealthCheck_ConnectorStatus, string(v.ConnectorStatus))
 	}
-	serializeHealthIssueList(s, schemas.CspmHealthCheck_Issues, v.Issues)
+	if v.Issues != nil {
+		serializeHealthIssueList(s, schemas.CspmHealthCheck_Issues, v.Issues)
+	}
 	if v.LastCheckedAt != nil {
 		s.WriteTime(schemas.CspmHealthCheck_LastCheckedAt, *v.LastCheckedAt)
 	}
@@ -39384,11 +40457,12 @@ func (v *CspmHealthCheck) Deserialize(d smithy.ShapeDeserializer) error {
 }
 
 // The cloud provider configuration for creating a connector. This is a union type
-// that currently supports Azure.
+// that currently supports Azure and GCP.
 //
 // The following types satisfy this interface:
 //
 //	CspmProviderConfigurationMemberAzure
+//	CspmProviderConfigurationMemberGCP
 type CspmProviderConfiguration interface {
 	isCspmProviderConfiguration()
 }
@@ -39410,12 +40484,30 @@ func (v *CspmProviderConfigurationMemberAzure) Deserialize(d smithy.ShapeDeseria
 	return v.Value.Deserialize(d)
 }
 
+// The GCP provider configuration.
+type CspmProviderConfigurationMemberGCP struct {
+	Value GcpProviderConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*CspmProviderConfigurationMemberGCP) isCspmProviderConfiguration() {}
+func (v *CspmProviderConfigurationMemberGCP) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CspmProviderConfiguration_GCP)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *CspmProviderConfigurationMemberGCP) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
 // The detailed cloud provider configuration for a connector. This is a union type
-// that currently supports Azure.
+// that currently supports Azure and GCP.
 //
 // The following types satisfy this interface:
 //
 //	CspmProviderDetailMemberAzure
+//	CspmProviderDetailMemberGCP
 type CspmProviderDetail interface {
 	isCspmProviderDetail()
 }
@@ -39434,6 +40526,23 @@ func (v *CspmProviderDetailMemberAzure) Serialize(s smithy.ShapeSerializer) {
 	s.CloseStruct()
 }
 func (v *CspmProviderDetailMemberAzure) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The GCP provider detail.
+type CspmProviderDetailMemberGCP struct {
+	Value GcpDetail
+
+	noSmithyDocumentSerde
+}
+
+func (*CspmProviderDetailMemberGCP) isCspmProviderDetail() {}
+func (v *CspmProviderDetailMemberGCP) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CspmProviderDetail_GCP)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *CspmProviderDetailMemberGCP) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
 }
 
@@ -39462,7 +40571,9 @@ func (v *CspmProviderSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ConnectorStatus != "" {
 		s.WriteString(schemas.CspmProviderSummary_ConnectorStatus, string(v.ConnectorStatus))
 	}
-	serializeCspmProviderDetail(s, schemas.CspmProviderSummary_ProviderConfiguration, v.ProviderConfiguration)
+	if v.ProviderConfiguration != nil {
+		serializeCspmProviderDetail(s, schemas.CspmProviderSummary_ProviderConfiguration, v.ProviderConfiguration)
+	}
 	if v.ProviderName != "" {
 		s.WriteString(schemas.CspmProviderSummary_ProviderName, string(v.ProviderName))
 	}
@@ -39492,11 +40603,12 @@ func (v *CspmProviderSummary) Deserialize(d smithy.ShapeDeserializer) error {
 }
 
 // The cloud provider configuration for updating a connector. This is a union type
-// that currently supports Azure.
+// that currently supports Azure and GCP.
 //
 // The following types satisfy this interface:
 //
 //	CspmProviderUpdateConfigurationMemberAzure
+//	CspmProviderUpdateConfigurationMemberGCP
 type CspmProviderUpdateConfiguration interface {
 	isCspmProviderUpdateConfiguration()
 }
@@ -39515,6 +40627,23 @@ func (v *CspmProviderUpdateConfigurationMemberAzure) Serialize(s smithy.ShapeSer
 	s.CloseStruct()
 }
 func (v *CspmProviderUpdateConfigurationMemberAzure) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The GCP update configuration.
+type CspmProviderUpdateConfigurationMemberGCP struct {
+	Value GcpUpdateConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*CspmProviderUpdateConfigurationMemberGCP) isCspmProviderUpdateConfiguration() {}
+func (v *CspmProviderUpdateConfigurationMemberGCP) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CspmProviderUpdateConfiguration_GCP)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *CspmProviderUpdateConfigurationMemberGCP) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
 }
 
@@ -39598,7 +40727,9 @@ func (v *CustomDataIdentifiersResult) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CustomDataIdentifiersResult) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCustomDataIdentifiersDetectionsList(s, schemas.CustomDataIdentifiersResult_Detections, v.Detections)
+	if v.Detections != nil {
+		serializeCustomDataIdentifiersDetectionsList(s, schemas.CustomDataIdentifiersResult_Detections, v.Detections)
+	}
 	if v.TotalCount != nil {
 		s.WriteInt64(schemas.CustomDataIdentifiersResult_TotalCount, *v.TotalCount)
 	}
@@ -39644,7 +40775,9 @@ func (v *Cvss) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Cvss) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAdjustmentList(s, schemas.Cvss_Adjustments, v.Adjustments)
+	if v.Adjustments != nil {
+		serializeAdjustmentList(s, schemas.Cvss_Adjustments, v.Adjustments)
+	}
 	if v.BaseScore != nil {
 		s.WriteFloat64(schemas.Cvss_BaseScore, *v.BaseScore)
 	}
@@ -40006,7 +41139,9 @@ func (v *EnumConfigurationOptions) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *EnumConfigurationOptions) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeStringList(s, schemas.EnumConfigurationOptions_AllowedValues, v.AllowedValues)
+	if v.AllowedValues != nil {
+		serializeStringList(s, schemas.EnumConfigurationOptions_AllowedValues, v.AllowedValues)
+	}
 	if v.DefaultValue != nil {
 		s.WriteString(schemas.EnumConfigurationOptions_DefaultValue, *v.DefaultValue)
 	}
@@ -40050,8 +41185,12 @@ func (v *EnumListConfigurationOptions) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *EnumListConfigurationOptions) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeStringList(s, schemas.EnumListConfigurationOptions_AllowedValues, v.AllowedValues)
-	serializeStringList(s, schemas.EnumListConfigurationOptions_DefaultValue, v.DefaultValue)
+	if v.AllowedValues != nil {
+		serializeStringList(s, schemas.EnumListConfigurationOptions_AllowedValues, v.AllowedValues)
+	}
+	if v.DefaultValue != nil {
+		serializeStringList(s, schemas.EnumListConfigurationOptions_DefaultValue, v.DefaultValue)
+	}
 	if v.MaxItems != nil {
 		s.WriteInt32(schemas.EnumListConfigurationOptions_MaxItems, *v.MaxItems)
 	}
@@ -40066,6 +41205,387 @@ func (v *EnumListConfigurationOptions) Deserialize(d smithy.ShapeDeserializer) e
 		case schemas.EnumListConfigurationOptions_MaxItems:
 			v.MaxItems = new(int32)
 			return d.ReadInt32(schemas.EnumListConfigurationOptions_MaxItems, v.MaxItems)
+		}
+		return nil
+	})
+}
+
+// Specifies where Security Hub writes the export output. This is a union: you
+// must specify exactly one member. Currently, the only supported member is S3 .
+//
+// The following types satisfy this interface:
+//
+//	ExportDestinationMemberS3
+type ExportDestination interface {
+	isExportDestination()
+}
+
+// The Amazon Simple Storage Service (Amazon S3) bucket and Amazon Web Services
+// Key Management Service (Amazon Web Services KMS) key that Security Hub uses to
+// write the export.
+type ExportDestinationMemberS3 struct {
+	Value S3ExportDestination
+
+	noSmithyDocumentSerde
+}
+
+func (*ExportDestinationMemberS3) isExportDestination() {}
+func (v *ExportDestinationMemberS3) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExportDestination_S3)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ExportDestinationMemberS3) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Specifies what data to export and how to format it. This is a union: you must
+// specify exactly one member. Currently, the only supported member is Findings .
+//
+// The following types satisfy this interface:
+//
+//	ExportOutputMemberFindings
+type ExportOutput interface {
+	isExportOutput()
+}
+
+// Configures an export of Security Hub findings, including the output format and
+// any filters or selected fields.
+type ExportOutputMemberFindings struct {
+	Value FindingsOutput
+
+	noSmithyDocumentSerde
+}
+
+func (*ExportOutputMemberFindings) isExportOutput() {}
+func (v *ExportOutputMemberFindings) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExportOutput_Findings)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ExportOutputMemberFindings) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A summary of the output configuration for an export job. The populated member
+// corresponds to the data type that was exported.
+//
+// The following types satisfy this interface:
+//
+//	ExportOutputSummaryMemberFindings
+type ExportOutputSummary interface {
+	isExportOutputSummary()
+}
+
+// The output configuration summary for a findings export.
+type ExportOutputSummaryMemberFindings struct {
+	Value FindingsOutputSummary
+
+	noSmithyDocumentSerde
+}
+
+func (*ExportOutputSummaryMemberFindings) isExportOutputSummary() {}
+func (v *ExportOutputSummaryMemberFindings) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExportOutputSummary_Findings)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ExportOutputSummaryMemberFindings) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Defines the data boundary for a findings export. Scopes determine which
+// organizational units or organizations to retrieve data from.
+//
+// Only a delegated administrator can use this structure. If a delegated
+// administrator omits it, the export covers the entire organization; any other
+// caller exports only findings from its own account.
+type ExportScopes struct {
+
+	// A list of Organizations scopes to include in the export. Each entry in the list
+	// specifies an organization or organizational unit to include for the delegated
+	// administrator's account. If the list specifies multiple entries, the entries are
+	// combined using OR logic.
+	AwsOrganizations []AwsOrganizationScope
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExportScopes) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExportScopes)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExportScopes) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AwsOrganizations != nil {
+		serializeAwsOrganizationScopeList(s, schemas.ExportScopes_AwsOrganizations, v.AwsOrganizations)
+	}
+}
+func (v *ExportScopes) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExportScopes, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExportScopes_AwsOrganizations:
+			return deserializeAwsOrganizationScopeList(d, schemas.ExportScopes_AwsOrganizations, &v.AwsOrganizations)
+		}
+		return nil
+	})
+}
+
+// A summary of an export job, as returned by ListExportJobsV2 .
+type ExportSummary struct {
+
+	// The category of data that the export job produces.
+	//
+	// This member is required.
+	DataType ExportDataType
+
+	// The destination that the export job writes to.
+	//
+	// This member is required.
+	Destination ExportDestination
+
+	// The unique identifier of the export job.
+	//
+	// This member is required.
+	ExportJobId *string
+
+	// The time when the export job was created.
+	//
+	// For more information about the validation and formatting of timestamp fields in
+	// Security Hub, see [Timestamps].
+	//
+	// [Timestamps]: https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps
+	//
+	// This member is required.
+	StartedAt *time.Time
+
+	// The current state of the export job.
+	//
+	// This member is required.
+	Status ExportStatus
+
+	// The time when the export job reached a terminal state. Absent while the job is
+	// RUNNING .
+	//
+	// For more information about the validation and formatting of timestamp fields in
+	// Security Hub, see [Timestamps].
+	//
+	// [Timestamps]: https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps
+	EndedAt *time.Time
+
+	// A code that classifies why the export job failed. Present only when Status is
+	// FAILED .
+	FailureCode ExportFailureCode
+
+	// A human-readable message about why the export job failed. Present only when
+	// Status is FAILED .
+	FailureMessage *string
+
+	// The user-provided name of the export job, if one was specified.
+	Name *string
+
+	// The output configuration of the export job. For findings exports, this reports
+	// the output format. Present only for findings exports; absent for other data
+	// types.
+	OutputConfiguration ExportOutputSummary
+
+	// The organization scopes that the export job was started with, echoed verbatim.
+	// Absent if the caller didn't supply Scopes .
+	Scopes *ExportScopes
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExportSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExportSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExportSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DataType != "" {
+		s.WriteString(schemas.ExportSummary_DataType, string(v.DataType))
+	}
+	if v.Destination != nil {
+		serializeExportDestination(s, schemas.ExportSummary_Destination, v.Destination)
+	}
+	if v.EndedAt != nil {
+		s.WriteTime(schemas.ExportSummary_EndedAt, *v.EndedAt)
+	}
+	if v.ExportJobId != nil {
+		s.WriteString(schemas.ExportSummary_ExportJobId, *v.ExportJobId)
+	}
+	if v.FailureCode != "" {
+		s.WriteString(schemas.ExportSummary_FailureCode, string(v.FailureCode))
+	}
+	if v.FailureMessage != nil {
+		s.WriteString(schemas.ExportSummary_FailureMessage, *v.FailureMessage)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ExportSummary_Name, *v.Name)
+	}
+	if v.OutputConfiguration != nil {
+		serializeExportOutputSummary(s, schemas.ExportSummary_OutputConfiguration, v.OutputConfiguration)
+	}
+	if v.Scopes != nil {
+		s.WriteStruct(schemas.ExportSummary_Scopes)
+		v.Scopes.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.StartedAt != nil {
+		s.WriteTime(schemas.ExportSummary_StartedAt, *v.StartedAt)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ExportSummary_Status, string(v.Status))
+	}
+}
+func (v *ExportSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExportSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExportSummary_DataType:
+			var ev string
+			if err := d.ReadString(schemas.ExportSummary_DataType, &ev); err != nil {
+				return err
+			}
+			v.DataType = ExportDataType(ev)
+			return nil
+		case schemas.ExportSummary_Destination:
+			return deserializeExportDestination(d, schemas.ExportSummary_Destination, &v.Destination)
+		case schemas.ExportSummary_EndedAt:
+			v.EndedAt = new(time.Time)
+			return d.ReadTime(schemas.ExportSummary_EndedAt, v.EndedAt)
+		case schemas.ExportSummary_ExportJobId:
+			v.ExportJobId = new(string)
+			return d.ReadString(schemas.ExportSummary_ExportJobId, v.ExportJobId)
+		case schemas.ExportSummary_FailureCode:
+			var ev string
+			if err := d.ReadString(schemas.ExportSummary_FailureCode, &ev); err != nil {
+				return err
+			}
+			v.FailureCode = ExportFailureCode(ev)
+			return nil
+		case schemas.ExportSummary_FailureMessage:
+			v.FailureMessage = new(string)
+			return d.ReadString(schemas.ExportSummary_FailureMessage, v.FailureMessage)
+		case schemas.ExportSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ExportSummary_Name, v.Name)
+		case schemas.ExportSummary_OutputConfiguration:
+			return deserializeExportOutputSummary(d, schemas.ExportSummary_OutputConfiguration, &v.OutputConfiguration)
+		case schemas.ExportSummary_Scopes:
+			v.Scopes = &ExportScopes{}
+			return v.Scopes.Deserialize(d)
+		case schemas.ExportSummary_StartedAt:
+			v.StartedAt = new(time.Time)
+			return d.ReadTime(schemas.ExportSummary_StartedAt, v.StartedAt)
+		case schemas.ExportSummary_Status:
+			var ev string
+			if err := d.ReadString(schemas.ExportSummary_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = ExportStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Provides details about an exposure finding and the effect the specific
+// remediation target has on it.
+type ExposureFinding struct {
+
+	// The impact resolving a remediation target has on the exposure finding.
+	//
+	//   - Reduces specifies that resolving the remediation target lowers the severity
+	//   of the exposure finding, but does not resolve it.
+	//
+	//   - Resolves specifies that resolving the remediation target resolves the
+	//   exposure finding.
+	//
+	//   - Unchanged specifies that resolving the remediation target does not change
+	//   the severity of the exposure finding.
+	//
+	// This member is required.
+	Impact ExposureImpact
+
+	// The unique identifier (ID) of the Security Hub exposure finding, found under
+	// the metadata.uid field of the finding.
+	//
+	// This member is required.
+	MetadataUid *string
+
+	// The severity of the exposure finding before the remediation target is resolved.
+	//
+	// This member is required.
+	PreviousSeverity ExposureSeverity
+
+	// The severity of the exposure finding after the remediation target is resolved.
+	//
+	// This member is required.
+	ProjectedSeverity ExposureSeverity
+
+	// The title of the exposure finding.
+	//
+	// This member is required.
+	Title *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExposureFinding) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExposureFinding)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExposureFinding) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Impact != "" {
+		s.WriteString(schemas.ExposureFinding_Impact, string(v.Impact))
+	}
+	if v.MetadataUid != nil {
+		s.WriteString(schemas.ExposureFinding_MetadataUid, *v.MetadataUid)
+	}
+	if v.PreviousSeverity != "" {
+		s.WriteString(schemas.ExposureFinding_PreviousSeverity, string(v.PreviousSeverity))
+	}
+	if v.ProjectedSeverity != "" {
+		s.WriteString(schemas.ExposureFinding_ProjectedSeverity, string(v.ProjectedSeverity))
+	}
+	if v.Title != nil {
+		s.WriteString(schemas.ExposureFinding_Title, *v.Title)
+	}
+}
+func (v *ExposureFinding) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExposureFinding, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExposureFinding_Impact:
+			var ev string
+			if err := d.ReadString(schemas.ExposureFinding_Impact, &ev); err != nil {
+				return err
+			}
+			v.Impact = ExposureImpact(ev)
+			return nil
+		case schemas.ExposureFinding_MetadataUid:
+			v.MetadataUid = new(string)
+			return d.ReadString(schemas.ExposureFinding_MetadataUid, v.MetadataUid)
+		case schemas.ExposureFinding_PreviousSeverity:
+			var ev string
+			if err := d.ReadString(schemas.ExposureFinding_PreviousSeverity, &ev); err != nil {
+				return err
+			}
+			v.PreviousSeverity = ExposureSeverity(ev)
+			return nil
+		case schemas.ExposureFinding_ProjectedSeverity:
+			var ev string
+			if err := d.ReadString(schemas.ExposureFinding_ProjectedSeverity, &ev); err != nil {
+				return err
+			}
+			v.ProjectedSeverity = ExposureSeverity(ev)
+			return nil
+		case schemas.ExposureFinding_Title:
+			v.Title = new(string)
+			return d.ReadString(schemas.ExposureFinding_Title, v.Title)
 		}
 		return nil
 	})
@@ -40321,7 +41841,9 @@ func (v *FindingHistoryRecord) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.UpdateTime != nil {
 		s.WriteTime(schemas.FindingHistoryRecord_UpdateTime, *v.UpdateTime)
 	}
-	serializeFindingHistoryUpdatesList(s, schemas.FindingHistoryRecord_Updates, v.Updates)
+	if v.Updates != nil {
+		serializeFindingHistoryUpdatesList(s, schemas.FindingHistoryRecord_Updates, v.Updates)
+	}
 }
 func (v *FindingHistoryRecord) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.FindingHistoryRecord, func(s *smithy.Schema) error {
@@ -40532,13 +42054,17 @@ func (v *FindingProviderFields) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Criticality != nil {
 		s.WriteInt32(schemas.FindingProviderFields_Criticality, *v.Criticality)
 	}
-	serializeRelatedFindingList(s, schemas.FindingProviderFields_RelatedFindings, v.RelatedFindings)
+	if v.RelatedFindings != nil {
+		serializeRelatedFindingList(s, schemas.FindingProviderFields_RelatedFindings, v.RelatedFindings)
+	}
 	if v.Severity != nil {
 		s.WriteStruct(schemas.FindingProviderFields_Severity)
 		v.Severity.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTypeList(s, schemas.FindingProviderFields_Types, v.Types)
+	if v.Types != nil {
+		serializeTypeList(s, schemas.FindingProviderFields_Types, v.Types)
+	}
 }
 func (v *FindingProviderFields) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.FindingProviderFields, func(s *smithy.Schema) error {
@@ -40655,13 +42181,132 @@ func (v *FindingScopes) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *FindingScopes) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsOrganizationScopeList(s, schemas.FindingScopes_AwsOrganizations, v.AwsOrganizations)
+	if v.AwsOrganizations != nil {
+		serializeAwsOrganizationScopeList(s, schemas.FindingScopes_AwsOrganizations, v.AwsOrganizations)
+	}
 }
 func (v *FindingScopes) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.FindingScopes, func(s *smithy.Schema) error {
 		switch s {
 		case schemas.FindingScopes_AwsOrganizations:
 			return deserializeAwsOrganizationScopeList(d, schemas.FindingScopes_AwsOrganizations, &v.AwsOrganizations)
+		}
+		return nil
+	})
+}
+
+// The configuration for a findings export: the output format, an optional set of
+// filters, and the fields to include.
+type FindingsOutput struct {
+
+	// The output format of the export. CSV produces comma-separated rows that are
+	// suitable for spreadsheets and analysis tools. OCSF_JSON produces
+	// newline-delimited JSON records in the Open Cybersecurity Schema Framework (OCSF)
+	// format used elsewhere in Security Hub.
+	//
+	// This member is required.
+	Format FindingsExportFormat
+
+	// An optional set of OCSF finding filters that restrict which findings are
+	// exported. The filter structure is the same as the one used by GetFindingsV2 . If
+	// you omit this member, Security Hub exports all findings available to the caller.
+	// When echoed by GetExportJobV2 , relative date ranges are returned unresolved.
+	Filters *OcsfFindingFilters
+
+	// The OCSF finding fields to include in the export, specified as OCSF field paths
+	// (for example, finding_info.title or severity ). You can specify from 1 to 50
+	// fields.
+	//
+	// Whether this parameter is required depends on the value of Format :
+	//
+	//   - CSV – Required. The field paths that you specify become the columns of the
+	//   output, in the order that you provide them. If you omit this parameter, the
+	//   request returns a ValidationException .
+	//
+	//   - OCSF_JSON – Not supported. This format includes each finding in full, so
+	//   field selection doesn't apply. If you specify this parameter, the request
+	//   returns a ValidationException .
+	SelectedFields []FindingsSelectableField
+
+	noSmithyDocumentSerde
+}
+
+func (v *FindingsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FindingsOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FindingsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Filters != nil {
+		s.WriteStruct(schemas.FindingsOutput_Filters)
+		v.Filters.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Format != "" {
+		s.WriteString(schemas.FindingsOutput_Format, string(v.Format))
+	}
+	if v.SelectedFields != nil {
+		serializeFindingsSelectedFieldList(s, schemas.FindingsOutput_SelectedFields, v.SelectedFields)
+	}
+}
+func (v *FindingsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FindingsOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FindingsOutput_Filters:
+			v.Filters = &OcsfFindingFilters{}
+			return v.Filters.Deserialize(d)
+		case schemas.FindingsOutput_Format:
+			var ev string
+			if err := d.ReadString(schemas.FindingsOutput_Format, &ev); err != nil {
+				return err
+			}
+			v.Format = FindingsExportFormat(ev)
+			return nil
+		case schemas.FindingsOutput_SelectedFields:
+			return deserializeFindingsSelectedFieldList(d, schemas.FindingsOutput_SelectedFields, &v.SelectedFields)
+		}
+		return nil
+	})
+}
+
+// A summary of the output configuration for a findings export, returned by
+// ListExportJobsV2 . Unlike the configuration returned by GetExportJobV2 , it
+// reports only the output format.
+type FindingsOutputSummary struct {
+
+	// The output format of the export. CSV produces comma-separated rows that are
+	// suitable for spreadsheets and analysis tools. OCSF_JSON produces
+	// newline-delimited JSON records in the Open Cybersecurity Schema Framework (OCSF)
+	// format used elsewhere in Security Hub.
+	//
+	// This member is required.
+	Format FindingsExportFormat
+
+	noSmithyDocumentSerde
+}
+
+func (v *FindingsOutputSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FindingsOutputSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FindingsOutputSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Format != "" {
+		s.WriteString(schemas.FindingsOutputSummary_Format, string(v.Format))
+	}
+}
+func (v *FindingsOutputSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FindingsOutputSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FindingsOutputSummary_Format:
+			var ev string
+			if err := d.ReadString(schemas.FindingsOutputSummary_Format, &ev); err != nil {
+				return err
+			}
+			v.Format = FindingsExportFormat(ev)
+			return nil
 		}
 		return nil
 	})
@@ -40692,11 +42337,15 @@ func (v *FindingsTrendsCompositeFilter) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *FindingsTrendsCompositeFilter) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeFindingsTrendsCompositeFilterList(s, schemas.FindingsTrendsCompositeFilter_NestedCompositeFilters, v.NestedCompositeFilters)
+	if v.NestedCompositeFilters != nil {
+		serializeFindingsTrendsCompositeFilterList(s, schemas.FindingsTrendsCompositeFilter_NestedCompositeFilters, v.NestedCompositeFilters)
+	}
 	if v.Operator != "" {
 		s.WriteString(schemas.FindingsTrendsCompositeFilter_Operator, string(v.Operator))
 	}
-	serializeFindingsTrendsStringFilterList(s, schemas.FindingsTrendsCompositeFilter_StringFilters, v.StringFilters)
+	if v.StringFilters != nil {
+		serializeFindingsTrendsStringFilterList(s, schemas.FindingsTrendsCompositeFilter_StringFilters, v.StringFilters)
+	}
 }
 func (v *FindingsTrendsCompositeFilter) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.FindingsTrendsCompositeFilter, func(s *smithy.Schema) error {
@@ -40736,7 +42385,9 @@ func (v *FindingsTrendsFilters) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *FindingsTrendsFilters) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeFindingsTrendsCompositeFilterList(s, schemas.FindingsTrendsFilters_CompositeFilters, v.CompositeFilters)
+	if v.CompositeFilters != nil {
+		serializeFindingsTrendsCompositeFilterList(s, schemas.FindingsTrendsFilters_CompositeFilters, v.CompositeFilters)
+	}
 	if v.CompositeOperator != "" {
 		s.WriteString(schemas.FindingsTrendsFilters_CompositeOperator, string(v.CompositeOperator))
 	}
@@ -40880,11 +42531,21 @@ func (v *FirewallPolicyDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *FirewallPolicyDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeFirewallPolicyStatefulRuleGroupReferencesList(s, schemas.FirewallPolicyDetails_StatefulRuleGroupReferences, v.StatefulRuleGroupReferences)
-	serializeFirewallPolicyStatelessCustomActionsList(s, schemas.FirewallPolicyDetails_StatelessCustomActions, v.StatelessCustomActions)
-	serializeNonEmptyStringList(s, schemas.FirewallPolicyDetails_StatelessDefaultActions, v.StatelessDefaultActions)
-	serializeNonEmptyStringList(s, schemas.FirewallPolicyDetails_StatelessFragmentDefaultActions, v.StatelessFragmentDefaultActions)
-	serializeFirewallPolicyStatelessRuleGroupReferencesList(s, schemas.FirewallPolicyDetails_StatelessRuleGroupReferences, v.StatelessRuleGroupReferences)
+	if v.StatefulRuleGroupReferences != nil {
+		serializeFirewallPolicyStatefulRuleGroupReferencesList(s, schemas.FirewallPolicyDetails_StatefulRuleGroupReferences, v.StatefulRuleGroupReferences)
+	}
+	if v.StatelessCustomActions != nil {
+		serializeFirewallPolicyStatelessCustomActionsList(s, schemas.FirewallPolicyDetails_StatelessCustomActions, v.StatelessCustomActions)
+	}
+	if v.StatelessDefaultActions != nil {
+		serializeNonEmptyStringList(s, schemas.FirewallPolicyDetails_StatelessDefaultActions, v.StatelessDefaultActions)
+	}
+	if v.StatelessFragmentDefaultActions != nil {
+		serializeNonEmptyStringList(s, schemas.FirewallPolicyDetails_StatelessFragmentDefaultActions, v.StatelessFragmentDefaultActions)
+	}
+	if v.StatelessRuleGroupReferences != nil {
+		serializeFirewallPolicyStatelessRuleGroupReferencesList(s, schemas.FirewallPolicyDetails_StatelessRuleGroupReferences, v.StatelessRuleGroupReferences)
+	}
 }
 func (v *FirewallPolicyDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.FirewallPolicyDetails, func(s *smithy.Schema) error {
@@ -41041,7 +42702,7 @@ type FreeTrialStatus struct {
 	// This member is required.
 	StartedAt *time.Time
 
-	// Whether the free trial period is currently active. Valid values:
+	// Specifies whether the free trial period is currently active. Valid values:
 	//
 	//   - ACTIVE specifies that the free trial period is ongoing.
 	//
@@ -41104,6 +42765,212 @@ func (v *FreeTrialStatus) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The detailed GCP configuration for a connector.
+type GcpDetail struct {
+
+	// The ARN of the multi-cloud configuration connector used to establish the
+	// connection to GCP.
+	//
+	// This member is required.
+	AWSConfigConnectorArn *string
+
+	// The list of GCP regions being monitored.
+	//
+	// This member is required.
+	GCPRegions []string
+
+	// The scope configuration that defines which GCP resources are monitored.
+	//
+	// This member is required.
+	ScopeConfiguration *GcpScopeConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (v *GcpDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GcpDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GcpDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AWSConfigConnectorArn != nil {
+		s.WriteString(schemas.GcpDetail_AWSConfigConnectorArn, *v.AWSConfigConnectorArn)
+	}
+	if v.GCPRegions != nil {
+		serializeGcpRegionList(s, schemas.GcpDetail_GCPRegions, v.GCPRegions)
+	}
+	if v.ScopeConfiguration != nil {
+		s.WriteStruct(schemas.GcpDetail_ScopeConfiguration)
+		v.ScopeConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GcpDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GcpDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GcpDetail_AWSConfigConnectorArn:
+			v.AWSConfigConnectorArn = new(string)
+			return d.ReadString(schemas.GcpDetail_AWSConfigConnectorArn, v.AWSConfigConnectorArn)
+		case schemas.GcpDetail_GCPRegions:
+			return deserializeGcpRegionList(d, schemas.GcpDetail_GCPRegions, &v.GCPRegions)
+		case schemas.GcpDetail_ScopeConfiguration:
+			v.ScopeConfiguration = &GcpScopeConfiguration{}
+			return v.ScopeConfiguration.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The configuration for connecting to a GCP environment.
+type GcpProviderConfiguration struct {
+
+	// The ARN of the multi-cloud configuration connector used to establish the
+	// connection to GCP.
+	//
+	// This member is required.
+	AWSConfigConnectorArn *string
+
+	// The list of GCP regions to monitor.
+	//
+	// This member is required.
+	GCPRegions []string
+
+	// The scope configuration that defines which GCP resources are monitored.
+	//
+	// This member is required.
+	ScopeConfiguration *GcpScopeConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (v *GcpProviderConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GcpProviderConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GcpProviderConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AWSConfigConnectorArn != nil {
+		s.WriteString(schemas.GcpProviderConfiguration_AWSConfigConnectorArn, *v.AWSConfigConnectorArn)
+	}
+	if v.GCPRegions != nil {
+		serializeGcpRegionList(s, schemas.GcpProviderConfiguration_GCPRegions, v.GCPRegions)
+	}
+	if v.ScopeConfiguration != nil {
+		s.WriteStruct(schemas.GcpProviderConfiguration_ScopeConfiguration)
+		v.ScopeConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GcpProviderConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GcpProviderConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GcpProviderConfiguration_AWSConfigConnectorArn:
+			v.AWSConfigConnectorArn = new(string)
+			return d.ReadString(schemas.GcpProviderConfiguration_AWSConfigConnectorArn, v.AWSConfigConnectorArn)
+		case schemas.GcpProviderConfiguration_GCPRegions:
+			return deserializeGcpRegionList(d, schemas.GcpProviderConfiguration_GCPRegions, &v.GCPRegions)
+		case schemas.GcpProviderConfiguration_ScopeConfiguration:
+			v.ScopeConfiguration = &GcpScopeConfiguration{}
+			return v.ScopeConfiguration.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The scope configuration for a GCP connector, defining the organization or
+// project scope.
+type GcpScopeConfiguration struct {
+
+	// The type of scope. Valid values are ORGANIZATION and PROJECT .
+	//
+	// This member is required.
+	ScopeType GcpScopeType
+
+	// The list of scope values. Use an organization ID when the scope type is
+	// ORGANIZATION , or project IDs when the scope type is PROJECT .
+	ScopeValues []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *GcpScopeConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GcpScopeConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GcpScopeConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ScopeType != "" {
+		s.WriteString(schemas.GcpScopeConfiguration_ScopeType, string(v.ScopeType))
+	}
+	if v.ScopeValues != nil {
+		serializeScopeValueList(s, schemas.GcpScopeConfiguration_ScopeValues, v.ScopeValues)
+	}
+}
+func (v *GcpScopeConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GcpScopeConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GcpScopeConfiguration_ScopeType:
+			var ev string
+			if err := d.ReadString(schemas.GcpScopeConfiguration_ScopeType, &ev); err != nil {
+				return err
+			}
+			v.ScopeType = GcpScopeType(ev)
+			return nil
+		case schemas.GcpScopeConfiguration_ScopeValues:
+			return deserializeScopeValueList(d, schemas.GcpScopeConfiguration_ScopeValues, &v.ScopeValues)
+		}
+		return nil
+	})
+}
+
+// The configuration for updating a GCP connector's scope and regions.
+type GcpUpdateConfiguration struct {
+
+	// The updated list of GCP regions to monitor.
+	//
+	// This member is required.
+	GCPRegions []string
+
+	// The updated scope configuration.
+	//
+	// This member is required.
+	ScopeConfiguration *GcpScopeConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (v *GcpUpdateConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GcpUpdateConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GcpUpdateConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.GCPRegions != nil {
+		serializeGcpRegionList(s, schemas.GcpUpdateConfiguration_GCPRegions, v.GCPRegions)
+	}
+	if v.ScopeConfiguration != nil {
+		s.WriteStruct(schemas.GcpUpdateConfiguration_ScopeConfiguration)
+		v.ScopeConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GcpUpdateConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GcpUpdateConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GcpUpdateConfiguration_GCPRegions:
+			return deserializeGcpRegionList(d, schemas.GcpUpdateConfiguration_GCPRegions, &v.GCPRegions)
+		case schemas.GcpUpdateConfiguration_ScopeConfiguration:
+			v.ScopeConfiguration = &GcpScopeConfiguration{}
+			return v.ScopeConfiguration.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 //	Provides metadata for the Amazon CodeGuru detector associated with a finding.
 //
 // This field pertains to findings that relate to Lambda functions. Amazon
@@ -41136,7 +43003,9 @@ func (v *GeneratorDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Description != nil {
 		s.WriteString(schemas.GeneratorDetails_Description, *v.Description)
 	}
-	serializeTypeList(s, schemas.GeneratorDetails_Labels, v.Labels)
+	if v.Labels != nil {
+		serializeTypeList(s, schemas.GeneratorDetails_Labels, v.Labels)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.GeneratorDetails_Name, *v.Name)
 	}
@@ -41219,7 +43088,9 @@ func (v *GroupByResult) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.GroupByField != nil {
 		s.WriteString(schemas.GroupByResult_GroupByField, *v.GroupByField)
 	}
-	serializeGroupByValues(s, schemas.GroupByResult_GroupByValues, v.GroupByValues)
+	if v.GroupByValues != nil {
+		serializeGroupByValues(s, schemas.GroupByResult_GroupByValues, v.GroupByValues)
+	}
 }
 func (v *GroupByResult) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GroupByResult, func(s *smithy.Schema) error {
@@ -41357,7 +43228,9 @@ func (v *HealthCheck) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ConnectorStatus != "" {
 		s.WriteString(schemas.HealthCheck_ConnectorStatus, string(v.ConnectorStatus))
 	}
-	serializeHealthIssueList(s, schemas.HealthCheck_Issues, v.Issues)
+	if v.Issues != nil {
+		serializeHealthIssueList(s, schemas.HealthCheck_Issues, v.Issues)
+	}
 	if v.LastCheckedAt != nil {
 		s.WriteTime(schemas.HealthCheck_LastCheckedAt, *v.LastCheckedAt)
 	}
@@ -41580,7 +43453,9 @@ func (v *Indicator) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Type != nil {
 		s.WriteString(schemas.Indicator_Type, *v.Type)
 	}
-	serializeNonEmptyStringList(s, schemas.Indicator_Values, v.Values)
+	if v.Values != nil {
+		serializeNonEmptyStringList(s, schemas.Indicator_Values, v.Values)
+	}
 }
 func (v *Indicator) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Indicator, func(s *smithy.Schema) error {
@@ -41711,7 +43586,9 @@ func (v *InsightResults) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.InsightArn != nil {
 		s.WriteString(schemas.InsightResults_InsightArn, *v.InsightArn)
 	}
-	serializeInsightResultValueList(s, schemas.InsightResults_ResultValues, v.ResultValues)
+	if v.ResultValues != nil {
+		serializeInsightResultValueList(s, schemas.InsightResults_ResultValues, v.ResultValues)
+	}
 }
 func (v *InsightResults) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.InsightResults, func(s *smithy.Schema) error {
@@ -41853,7 +43730,9 @@ func (v *IntegerListConfigurationOptions) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *IntegerListConfigurationOptions) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeIntegerList(s, schemas.IntegerListConfigurationOptions_DefaultValue, v.DefaultValue)
+	if v.DefaultValue != nil {
+		serializeIntegerList(s, schemas.IntegerListConfigurationOptions_DefaultValue, v.DefaultValue)
+	}
 	if v.Max != nil {
 		s.WriteInt32(schemas.IntegerListConfigurationOptions_Max, *v.Max)
 	}
@@ -42222,6 +44101,51 @@ func (v *JiraCloudUpdateConfiguration) Deserialize(d smithy.ShapeDeserializer) e
 		case schemas.JiraCloudUpdateConfiguration_ProjectKey:
 			v.ProjectKey = new(string)
 			return d.ReadString(schemas.JiraCloudUpdateConfiguration_ProjectKey, v.ProjectKey)
+		}
+		return nil
+	})
+}
+
+// A knowledge base article that provides additional guidance related to the
+// remediation target.
+type KbArticle struct {
+
+	// The title of the KbArticle .
+	//
+	// This member is required.
+	Title *string
+
+	// The URL of the KbArticle .
+	//
+	// This member is required.
+	Url *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *KbArticle) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.KbArticle)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *KbArticle) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Title != nil {
+		s.WriteString(schemas.KbArticle_Title, *v.Title)
+	}
+	if v.Url != nil {
+		s.WriteString(schemas.KbArticle_Url, *v.Url)
+	}
+}
+func (v *KbArticle) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.KbArticle, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.KbArticle_Title:
+			v.Title = new(string)
+			return d.ReadString(schemas.KbArticle_Title, v.Title)
+		case schemas.KbArticle_Url:
+			v.Url = new(string)
+			return d.ReadString(schemas.KbArticle_Url, v.Url)
 		}
 		return nil
 	})
@@ -43229,8 +45153,12 @@ func (v *NetworkPathComponentDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *NetworkPathComponentDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeStringList(s, schemas.NetworkPathComponentDetails_Address, v.Address)
-	serializePortRangeList(s, schemas.NetworkPathComponentDetails_PortRanges, v.PortRanges)
+	if v.Address != nil {
+		serializeStringList(s, schemas.NetworkPathComponentDetails_Address, v.Address)
+	}
+	if v.PortRanges != nil {
+		serializePortRangeList(s, schemas.NetworkPathComponentDetails_PortRanges, v.PortRanges)
+	}
 }
 func (v *NetworkPathComponentDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.NetworkPathComponentDetails, func(s *smithy.Schema) error {
@@ -43454,11 +45382,21 @@ func (v *Occurrences) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Occurrences) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCells(s, schemas.Occurrences_Cells, v.Cells)
-	serializeRanges(s, schemas.Occurrences_LineRanges, v.LineRanges)
-	serializeRanges(s, schemas.Occurrences_OffsetRanges, v.OffsetRanges)
-	serializePages(s, schemas.Occurrences_Pages, v.Pages)
-	serializeRecords(s, schemas.Occurrences_Records, v.Records)
+	if v.Cells != nil {
+		serializeCells(s, schemas.Occurrences_Cells, v.Cells)
+	}
+	if v.LineRanges != nil {
+		serializeRanges(s, schemas.Occurrences_LineRanges, v.LineRanges)
+	}
+	if v.OffsetRanges != nil {
+		serializeRanges(s, schemas.Occurrences_OffsetRanges, v.OffsetRanges)
+	}
+	if v.Pages != nil {
+		serializePages(s, schemas.Occurrences_Pages, v.Pages)
+	}
+	if v.Records != nil {
+		serializeRecords(s, schemas.Occurrences_Records, v.Records)
+	}
 }
 func (v *Occurrences) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Occurrences, func(s *smithy.Schema) error {
@@ -43592,7 +45530,9 @@ func (v *OcsfFindingFilters) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *OcsfFindingFilters) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCompositeFilterList(s, schemas.OcsfFindingFilters_CompositeFilters, v.CompositeFilters)
+	if v.CompositeFilters != nil {
+		serializeCompositeFilterList(s, schemas.OcsfFindingFilters_CompositeFilters, v.CompositeFilters)
+	}
 	if v.CompositeOperator != "" {
 		s.WriteString(schemas.OcsfFindingFilters_CompositeOperator, string(v.CompositeOperator))
 	}
@@ -43881,6 +45821,9 @@ type OrganizationConfiguration struct {
 	//  Describes whether central configuration could be enabled as the
 	// ConfigurationType for the organization. If your ConfigurationType is local
 	// configuration, then the value of Status is always ENABLED .
+	//
+	// If the value of Status is DISABLED , central configuration is disabled because
+	// the organization is managed by Security Hub CSPM policies in Organizations.
 	Status OrganizationConfigurationStatus
 
 	//  Provides an explanation if the value of Status is equal to FAILED when
@@ -44018,7 +45961,9 @@ func (v *ParameterConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ParameterConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeParameterValue(s, schemas.ParameterConfiguration_Value, v.Value)
+	if v.Value != nil {
+		serializeParameterValue(s, schemas.ParameterConfiguration_Value, v.Value)
+	}
 	if v.ValueType != "" {
 		s.WriteString(schemas.ParameterConfiguration_ValueType, string(v.ValueType))
 	}
@@ -44066,7 +46011,9 @@ func (v *ParameterDefinition) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ParameterDefinition) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeConfigurationOptions(s, schemas.ParameterDefinition_ConfigurationOptions, v.ConfigurationOptions)
+	if v.ConfigurationOptions != nil {
+		serializeConfigurationOptions(s, schemas.ParameterDefinition_ConfigurationOptions, v.ConfigurationOptions)
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.ParameterDefinition_Description, *v.Description)
 	}
@@ -44438,7 +46385,9 @@ func (v *PortProbeAction) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Blocked != nil {
 		s.WriteBool(schemas.PortProbeAction_Blocked, *v.Blocked)
 	}
-	serializePortProbeDetailList(s, schemas.PortProbeAction_PortProbeDetails, v.PortProbeDetails)
+	if v.PortProbeDetails != nil {
+		serializePortProbeDetailList(s, schemas.PortProbeAction_PortProbeDetails, v.PortProbeDetails)
+	}
 }
 func (v *PortProbeAction) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.PortProbeAction, func(s *smithy.Schema) error {
@@ -44742,14 +46691,18 @@ func (v *Product) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ActivationUrl != nil {
 		s.WriteString(schemas.Product_ActivationUrl, *v.ActivationUrl)
 	}
-	serializeCategoryList(s, schemas.Product_Categories, v.Categories)
+	if v.Categories != nil {
+		serializeCategoryList(s, schemas.Product_Categories, v.Categories)
+	}
 	if v.CompanyName != nil {
 		s.WriteString(schemas.Product_CompanyName, *v.CompanyName)
 	}
 	if v.Description != nil {
 		s.WriteString(schemas.Product_Description, *v.Description)
 	}
-	serializeIntegrationTypeList(s, schemas.Product_IntegrationTypes, v.IntegrationTypes)
+	if v.IntegrationTypes != nil {
+		serializeIntegrationTypeList(s, schemas.Product_IntegrationTypes, v.IntegrationTypes)
+	}
 	if v.MarketplaceUrl != nil {
 		s.WriteString(schemas.Product_MarketplaceUrl, *v.MarketplaceUrl)
 	}
@@ -44838,14 +46791,18 @@ func (v *ProductV2) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ActivationUrl != nil {
 		s.WriteString(schemas.ProductV2_ActivationUrl, *v.ActivationUrl)
 	}
-	serializeCategoryList(s, schemas.ProductV2_Categories, v.Categories)
+	if v.Categories != nil {
+		serializeCategoryList(s, schemas.ProductV2_Categories, v.Categories)
+	}
 	if v.CompanyName != nil {
 		s.WriteString(schemas.ProductV2_CompanyName, *v.CompanyName)
 	}
 	if v.Description != nil {
 		s.WriteString(schemas.ProductV2_Description, *v.Description)
 	}
-	serializeIntegrationV2TypeList(s, schemas.ProductV2_IntegrationV2Types, v.IntegrationV2Types)
+	if v.IntegrationV2Types != nil {
+		serializeIntegrationV2TypeList(s, schemas.ProductV2_IntegrationV2Types, v.IntegrationV2Types)
+	}
 	if v.MarketplaceProductId != nil {
 		s.WriteString(schemas.ProductV2_MarketplaceProductId, *v.MarketplaceProductId)
 	}
@@ -44923,6 +46880,7 @@ func (v *PropagatingVgwSetDetails) Deserialize(d smithy.ShapeDeserializer) error
 // The following types satisfy this interface:
 //
 //	ProviderConfigurationMemberAzure
+//	ProviderConfigurationMemberGCP
 //	ProviderConfigurationMemberJiraCloud
 //	ProviderConfigurationMemberServiceNow
 type ProviderConfiguration interface {
@@ -44944,6 +46902,24 @@ func (v *ProviderConfigurationMemberAzure) Serialize(s smithy.ShapeSerializer) {
 	s.CloseStruct()
 }
 func (v *ProviderConfigurationMemberAzure) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The configuration settings required to establish a CSPM integration with Google
+// Cloud Platform (GCP).
+type ProviderConfigurationMemberGCP struct {
+	Value GcpProviderConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*ProviderConfigurationMemberGCP) isProviderConfiguration() {}
+func (v *ProviderConfigurationMemberGCP) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProviderConfiguration_GCP)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ProviderConfigurationMemberGCP) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
 }
 
@@ -44987,6 +46963,7 @@ func (v *ProviderConfigurationMemberServiceNow) Deserialize(d smithy.ShapeDeseri
 // The following types satisfy this interface:
 //
 //	ProviderDetailMemberAzure
+//	ProviderDetailMemberGCP
 //	ProviderDetailMemberJiraCloud
 //	ProviderDetailMemberServiceNow
 type ProviderDetail interface {
@@ -45007,6 +46984,23 @@ func (v *ProviderDetailMemberAzure) Serialize(s smithy.ShapeSerializer) {
 	s.CloseStruct()
 }
 func (v *ProviderDetailMemberAzure) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Details about a Google Cloud Platform (GCP) CSPM integration.
+type ProviderDetailMemberGCP struct {
+	Value GcpDetail
+
+	noSmithyDocumentSerde
+}
+
+func (*ProviderDetailMemberGCP) isProviderDetail() {}
+func (v *ProviderDetailMemberGCP) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProviderDetail_GCP)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ProviderDetailMemberGCP) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
 }
 
@@ -45069,7 +47063,9 @@ func (v *ProviderSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ConnectorStatus != "" {
 		s.WriteString(schemas.ProviderSummary_ConnectorStatus, string(v.ConnectorStatus))
 	}
-	serializeProviderDetail(s, schemas.ProviderSummary_ProviderConfiguration, v.ProviderConfiguration)
+	if v.ProviderConfiguration != nil {
+		serializeProviderDetail(s, schemas.ProviderSummary_ProviderConfiguration, v.ProviderConfiguration)
+	}
 	if v.ProviderName != "" {
 		s.WriteString(schemas.ProviderSummary_ProviderName, string(v.ProviderName))
 	}
@@ -45103,6 +47099,7 @@ func (v *ProviderSummary) Deserialize(d smithy.ShapeDeserializer) error {
 // The following types satisfy this interface:
 //
 //	ProviderUpdateConfigurationMemberAzure
+//	ProviderUpdateConfigurationMemberGCP
 //	ProviderUpdateConfigurationMemberJiraCloud
 //	ProviderUpdateConfigurationMemberServiceNow
 type ProviderUpdateConfiguration interface {
@@ -45124,6 +47121,24 @@ func (v *ProviderUpdateConfigurationMemberAzure) Serialize(s smithy.ShapeSeriali
 	s.CloseStruct()
 }
 func (v *ProviderUpdateConfigurationMemberAzure) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The parameters required to update the configuration for a Google Cloud Platform
+// (GCP) CSPM integration.
+type ProviderUpdateConfigurationMemberGCP struct {
+	Value GcpUpdateConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*ProviderUpdateConfigurationMemberGCP) isProviderUpdateConfiguration() {}
+func (v *ProviderUpdateConfigurationMemberGCP) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProviderUpdateConfiguration_GCP)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ProviderUpdateConfigurationMemberGCP) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
 }
 
@@ -45448,6 +47463,1215 @@ func (v *Remediation) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Enables the creation of criteria for remediation targets.
+type RemediationCompositeFilter struct {
+
+	// Enables filtering based on string field values.
+	StringFilters []RemediationStringFilter
+
+	noSmithyDocumentSerde
+}
+
+func (v *RemediationCompositeFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RemediationCompositeFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RemediationCompositeFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.StringFilters != nil {
+		serializeRemediationStringFilterList(s, schemas.RemediationCompositeFilter_StringFilters, v.StringFilters)
+	}
+}
+func (v *RemediationCompositeFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RemediationCompositeFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RemediationCompositeFilter_StringFilters:
+			return deserializeRemediationStringFilterList(d, schemas.RemediationCompositeFilter_StringFilters, &v.StringFilters)
+		}
+		return nil
+	})
+}
+
+// Contains the criteria used to filter remediation targets, such as resource
+// type, priority, or status.
+type RemediationFilters struct {
+
+	// A collection of complex filtering conditions that can be applied to remediation
+	// target data.
+	CompositeFilters []RemediationCompositeFilter
+
+	noSmithyDocumentSerde
+}
+
+func (v *RemediationFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RemediationFilters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RemediationFilters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CompositeFilters != nil {
+		serializeRemediationCompositeFilterList(s, schemas.RemediationFilters_CompositeFilters, v.CompositeFilters)
+	}
+}
+func (v *RemediationFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RemediationFilters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RemediationFilters_CompositeFilters:
+			return deserializeRemediationCompositeFilterList(d, schemas.RemediationFilters_CompositeFilters, &v.CompositeFilters)
+		}
+		return nil
+	})
+}
+
+// A remediation guidebook outlining guidance in resolving the remediation target.
+type RemediationGuidance struct {
+
+	// The context behind the remediation target's existence and guidance.
+	//
+	// This member is required.
+	Context *RemediationGuidanceContext
+
+	// Provided remediation guidance examples in different formats that can be run for
+	// remediating the target.
+	//
+	// This member is required.
+	Examples *RemediationGuidanceExamples
+
+	// The metadata of the remediation guidance.
+	//
+	// This member is required.
+	Metadata *RemediationGuidanceMetadata
+
+	// The remediation pattern of the remediation target.
+	//
+	// This member is required.
+	Pattern *string
+
+	// The specification of the remediation target guidance. This outlines required
+	// resource parameters and permissions, remediation steps, and the end state.
+	//
+	// This member is required.
+	Specification *RemediationGuidanceSpecification
+
+	// The name of the remediation target type.
+	//
+	// This member is required.
+	TargetTypeName *string
+
+	// The guidance version.
+	//
+	// This member is required.
+	Version *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RemediationGuidance) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RemediationGuidance)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RemediationGuidance) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Context != nil {
+		s.WriteStruct(schemas.RemediationGuidance_Context)
+		v.Context.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Examples != nil {
+		s.WriteStruct(schemas.RemediationGuidance_Examples)
+		v.Examples.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Metadata != nil {
+		s.WriteStruct(schemas.RemediationGuidance_Metadata)
+		v.Metadata.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Pattern != nil {
+		s.WriteString(schemas.RemediationGuidance_Pattern, *v.Pattern)
+	}
+	if v.Specification != nil {
+		s.WriteStruct(schemas.RemediationGuidance_Specification)
+		v.Specification.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TargetTypeName != nil {
+		s.WriteString(schemas.RemediationGuidance_TargetTypeName, *v.TargetTypeName)
+	}
+	if v.Version != nil {
+		s.WriteString(schemas.RemediationGuidance_Version, *v.Version)
+	}
+}
+func (v *RemediationGuidance) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RemediationGuidance, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RemediationGuidance_Context:
+			v.Context = &RemediationGuidanceContext{}
+			return v.Context.Deserialize(d)
+		case schemas.RemediationGuidance_Examples:
+			v.Examples = &RemediationGuidanceExamples{}
+			return v.Examples.Deserialize(d)
+		case schemas.RemediationGuidance_Metadata:
+			v.Metadata = &RemediationGuidanceMetadata{}
+			return v.Metadata.Deserialize(d)
+		case schemas.RemediationGuidance_Pattern:
+			v.Pattern = new(string)
+			return d.ReadString(schemas.RemediationGuidance_Pattern, v.Pattern)
+		case schemas.RemediationGuidance_Specification:
+			v.Specification = &RemediationGuidanceSpecification{}
+			return v.Specification.Deserialize(d)
+		case schemas.RemediationGuidance_TargetTypeName:
+			v.TargetTypeName = new(string)
+			return d.ReadString(schemas.RemediationGuidance_TargetTypeName, v.TargetTypeName)
+		case schemas.RemediationGuidance_Version:
+			v.Version = new(string)
+			return d.ReadString(schemas.RemediationGuidance_Version, v.Version)
+		}
+		return nil
+	})
+}
+
+// The context behind the remediation target's existence and guidance.
+type RemediationGuidanceContext struct {
+
+	// The scope of the resources affected by the resolution of the remediation target.
+	AffectedScope *string
+
+	// An array of prerequisite steps in resolving the remediation target.
+	Prerequisites []string
+
+	// Explains the cause which directly created the remediation target.
+	ProblemStatement *string
+
+	// An assessment of the existing risk the remediation target creates.
+	RiskAssessment *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RemediationGuidanceContext) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RemediationGuidanceContext)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RemediationGuidanceContext) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AffectedScope != nil {
+		s.WriteString(schemas.RemediationGuidanceContext_AffectedScope, *v.AffectedScope)
+	}
+	if v.Prerequisites != nil {
+		serializeRemediationStringList(s, schemas.RemediationGuidanceContext_Prerequisites, v.Prerequisites)
+	}
+	if v.ProblemStatement != nil {
+		s.WriteString(schemas.RemediationGuidanceContext_ProblemStatement, *v.ProblemStatement)
+	}
+	if v.RiskAssessment != nil {
+		s.WriteString(schemas.RemediationGuidanceContext_RiskAssessment, *v.RiskAssessment)
+	}
+}
+func (v *RemediationGuidanceContext) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RemediationGuidanceContext, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RemediationGuidanceContext_AffectedScope:
+			v.AffectedScope = new(string)
+			return d.ReadString(schemas.RemediationGuidanceContext_AffectedScope, v.AffectedScope)
+		case schemas.RemediationGuidanceContext_Prerequisites:
+			return deserializeRemediationStringList(d, schemas.RemediationGuidanceContext_Prerequisites, &v.Prerequisites)
+		case schemas.RemediationGuidanceContext_ProblemStatement:
+			v.ProblemStatement = new(string)
+			return d.ReadString(schemas.RemediationGuidanceContext_ProblemStatement, v.ProblemStatement)
+		case schemas.RemediationGuidanceContext_RiskAssessment:
+			v.RiskAssessment = new(string)
+			return d.ReadString(schemas.RemediationGuidanceContext_RiskAssessment, v.RiskAssessment)
+		}
+		return nil
+	})
+}
+
+// Provided remediation guidance examples in different formats that can be run for
+// remediating the target.
+type RemediationGuidanceExamples struct {
+
+	// An CLI snippet version of the example.
+	AwsCli *string
+
+	// A CDK snippet version of the example.
+	Cdk *string
+
+	// A CLI snippet version of the example.
+	Cli *string
+
+	// A CloudFormation snippet version of the example.
+	CloudFormation *string
+
+	// An IaC snippet version of the example.
+	IaC *string
+
+	// A Python snippet version of the example.
+	Python *string
+
+	// A Template snippet version of the example.
+	Template *string
+
+	// A Terraform snippet version of the example.
+	Terraform *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RemediationGuidanceExamples) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RemediationGuidanceExamples)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RemediationGuidanceExamples) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AwsCli != nil {
+		s.WriteString(schemas.RemediationGuidanceExamples_AwsCli, *v.AwsCli)
+	}
+	if v.Cdk != nil {
+		s.WriteString(schemas.RemediationGuidanceExamples_Cdk, *v.Cdk)
+	}
+	if v.Cli != nil {
+		s.WriteString(schemas.RemediationGuidanceExamples_Cli, *v.Cli)
+	}
+	if v.CloudFormation != nil {
+		s.WriteString(schemas.RemediationGuidanceExamples_CloudFormation, *v.CloudFormation)
+	}
+	if v.IaC != nil {
+		s.WriteString(schemas.RemediationGuidanceExamples_IaC, *v.IaC)
+	}
+	if v.Python != nil {
+		s.WriteString(schemas.RemediationGuidanceExamples_Python, *v.Python)
+	}
+	if v.Template != nil {
+		s.WriteString(schemas.RemediationGuidanceExamples_Template, *v.Template)
+	}
+	if v.Terraform != nil {
+		s.WriteString(schemas.RemediationGuidanceExamples_Terraform, *v.Terraform)
+	}
+}
+func (v *RemediationGuidanceExamples) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RemediationGuidanceExamples, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RemediationGuidanceExamples_AwsCli:
+			v.AwsCli = new(string)
+			return d.ReadString(schemas.RemediationGuidanceExamples_AwsCli, v.AwsCli)
+		case schemas.RemediationGuidanceExamples_Cdk:
+			v.Cdk = new(string)
+			return d.ReadString(schemas.RemediationGuidanceExamples_Cdk, v.Cdk)
+		case schemas.RemediationGuidanceExamples_Cli:
+			v.Cli = new(string)
+			return d.ReadString(schemas.RemediationGuidanceExamples_Cli, v.Cli)
+		case schemas.RemediationGuidanceExamples_CloudFormation:
+			v.CloudFormation = new(string)
+			return d.ReadString(schemas.RemediationGuidanceExamples_CloudFormation, v.CloudFormation)
+		case schemas.RemediationGuidanceExamples_IaC:
+			v.IaC = new(string)
+			return d.ReadString(schemas.RemediationGuidanceExamples_IaC, v.IaC)
+		case schemas.RemediationGuidanceExamples_Python:
+			v.Python = new(string)
+			return d.ReadString(schemas.RemediationGuidanceExamples_Python, v.Python)
+		case schemas.RemediationGuidanceExamples_Template:
+			v.Template = new(string)
+			return d.ReadString(schemas.RemediationGuidanceExamples_Template, v.Template)
+		case schemas.RemediationGuidanceExamples_Terraform:
+			v.Terraform = new(string)
+			return d.ReadString(schemas.RemediationGuidanceExamples_Terraform, v.Terraform)
+		}
+		return nil
+	})
+}
+
+// The metadata of the remediation guidance.
+type RemediationGuidanceMetadata struct {
+
+	// The exposure type of the related exposure findings.
+	//
+	// This member is required.
+	ExposureType *string
+
+	// When the fix takes effect, for example Immediate or Deferred .
+	//
+	// This member is required.
+	FixEffect *string
+
+	// The resource type of the remediation target.
+	//
+	// This member is required.
+	ResourceType *string
+
+	// The extent to which changes made in accordance with the guidance can be
+	// reversed, for example Fully reversible .
+	//
+	// This member is required.
+	Reversibility *string
+
+	// The risk when implementing the guidance provided.
+	//
+	// This member is required.
+	RiskLevel *string
+
+	// The titles of traits this guidance applies to.
+	//
+	// This member is required.
+	TraitTitles []string
+
+	// The extent to which the guidance can be automated, for example Full .
+	AutomationLevel *string
+
+	// Timestamp of when the guidance was generated.
+	//
+	// For more information about the validation and formatting of timestamp fields in
+	// Security Hub CSPM, see [Timestamps].
+	//
+	// [Timestamps]: https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps
+	GeneratedAt *time.Time
+
+	// Specifies whether human review is required.
+	HumanReviewRequired *bool
+
+	// Verification status of the guidance.
+	VerificationStatus *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RemediationGuidanceMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RemediationGuidanceMetadata)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RemediationGuidanceMetadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AutomationLevel != nil {
+		s.WriteString(schemas.RemediationGuidanceMetadata_AutomationLevel, *v.AutomationLevel)
+	}
+	if v.ExposureType != nil {
+		s.WriteString(schemas.RemediationGuidanceMetadata_ExposureType, *v.ExposureType)
+	}
+	if v.FixEffect != nil {
+		s.WriteString(schemas.RemediationGuidanceMetadata_FixEffect, *v.FixEffect)
+	}
+	if v.GeneratedAt != nil {
+		s.WriteTime(schemas.RemediationGuidanceMetadata_GeneratedAt, *v.GeneratedAt)
+	}
+	if v.HumanReviewRequired != nil {
+		s.WriteBool(schemas.RemediationGuidanceMetadata_HumanReviewRequired, *v.HumanReviewRequired)
+	}
+	if v.ResourceType != nil {
+		s.WriteString(schemas.RemediationGuidanceMetadata_ResourceType, *v.ResourceType)
+	}
+	if v.Reversibility != nil {
+		s.WriteString(schemas.RemediationGuidanceMetadata_Reversibility, *v.Reversibility)
+	}
+	if v.RiskLevel != nil {
+		s.WriteString(schemas.RemediationGuidanceMetadata_RiskLevel, *v.RiskLevel)
+	}
+	if v.TraitTitles != nil {
+		serializeRemediationStringList(s, schemas.RemediationGuidanceMetadata_TraitTitles, v.TraitTitles)
+	}
+	if v.VerificationStatus != nil {
+		s.WriteString(schemas.RemediationGuidanceMetadata_VerificationStatus, *v.VerificationStatus)
+	}
+}
+func (v *RemediationGuidanceMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RemediationGuidanceMetadata, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RemediationGuidanceMetadata_AutomationLevel:
+			v.AutomationLevel = new(string)
+			return d.ReadString(schemas.RemediationGuidanceMetadata_AutomationLevel, v.AutomationLevel)
+		case schemas.RemediationGuidanceMetadata_ExposureType:
+			v.ExposureType = new(string)
+			return d.ReadString(schemas.RemediationGuidanceMetadata_ExposureType, v.ExposureType)
+		case schemas.RemediationGuidanceMetadata_FixEffect:
+			v.FixEffect = new(string)
+			return d.ReadString(schemas.RemediationGuidanceMetadata_FixEffect, v.FixEffect)
+		case schemas.RemediationGuidanceMetadata_GeneratedAt:
+			v.GeneratedAt = new(time.Time)
+			return d.ReadTime(schemas.RemediationGuidanceMetadata_GeneratedAt, v.GeneratedAt)
+		case schemas.RemediationGuidanceMetadata_HumanReviewRequired:
+			v.HumanReviewRequired = new(bool)
+			return d.ReadBool(schemas.RemediationGuidanceMetadata_HumanReviewRequired, v.HumanReviewRequired)
+		case schemas.RemediationGuidanceMetadata_ResourceType:
+			v.ResourceType = new(string)
+			return d.ReadString(schemas.RemediationGuidanceMetadata_ResourceType, v.ResourceType)
+		case schemas.RemediationGuidanceMetadata_Reversibility:
+			v.Reversibility = new(string)
+			return d.ReadString(schemas.RemediationGuidanceMetadata_Reversibility, v.Reversibility)
+		case schemas.RemediationGuidanceMetadata_RiskLevel:
+			v.RiskLevel = new(string)
+			return d.ReadString(schemas.RemediationGuidanceMetadata_RiskLevel, v.RiskLevel)
+		case schemas.RemediationGuidanceMetadata_TraitTitles:
+			return deserializeRemediationStringList(d, schemas.RemediationGuidanceMetadata_TraitTitles, &v.TraitTitles)
+		case schemas.RemediationGuidanceMetadata_VerificationStatus:
+			v.VerificationStatus = new(string)
+			return d.ReadString(schemas.RemediationGuidanceMetadata_VerificationStatus, v.VerificationStatus)
+		}
+		return nil
+	})
+}
+
+// The specification of the remediation target guidance. This outlines required
+// resource parameters and permissions, remediation steps, and the end state.
+type RemediationGuidanceSpecification struct {
+
+	// The expected end state of the associated resources after completion of the
+	// steps.
+	ExpectedEndState *string
+
+	// An array of the parameters used in running the steps provided.
+	Parameters []RemediationParameter
+
+	// An array of required permissions to run the steps.
+	RequiredPermissions []string
+
+	// An array of ordered steps for resolving the remediation targets.
+	Steps []RemediationStep
+
+	noSmithyDocumentSerde
+}
+
+func (v *RemediationGuidanceSpecification) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RemediationGuidanceSpecification)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RemediationGuidanceSpecification) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ExpectedEndState != nil {
+		s.WriteString(schemas.RemediationGuidanceSpecification_ExpectedEndState, *v.ExpectedEndState)
+	}
+	if v.Parameters != nil {
+		serializeRemediationParameterList(s, schemas.RemediationGuidanceSpecification_Parameters, v.Parameters)
+	}
+	if v.RequiredPermissions != nil {
+		serializeRemediationStringList(s, schemas.RemediationGuidanceSpecification_RequiredPermissions, v.RequiredPermissions)
+	}
+	if v.Steps != nil {
+		serializeRemediationStepList(s, schemas.RemediationGuidanceSpecification_Steps, v.Steps)
+	}
+}
+func (v *RemediationGuidanceSpecification) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RemediationGuidanceSpecification, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RemediationGuidanceSpecification_ExpectedEndState:
+			v.ExpectedEndState = new(string)
+			return d.ReadString(schemas.RemediationGuidanceSpecification_ExpectedEndState, v.ExpectedEndState)
+		case schemas.RemediationGuidanceSpecification_Parameters:
+			return deserializeRemediationParameterList(d, schemas.RemediationGuidanceSpecification_Parameters, &v.Parameters)
+		case schemas.RemediationGuidanceSpecification_RequiredPermissions:
+			return deserializeRemediationStringList(d, schemas.RemediationGuidanceSpecification_RequiredPermissions, &v.RequiredPermissions)
+		case schemas.RemediationGuidanceSpecification_Steps:
+			return deserializeRemediationStepList(d, schemas.RemediationGuidanceSpecification_Steps, &v.Steps)
+		}
+		return nil
+	})
+}
+
+// The outcome from resolving the remediation target.
+type RemediationOutcome struct {
+
+	// The number of associated exposure findings that are resolved by remediating the
+	// target.
+	//
+	// This member is required.
+	ResolvedFindingsCount *int32
+
+	// The number of associated exposure findings whose severity is reduced by
+	// remediating the target.
+	//
+	// This member is required.
+	SeverityReductionFindingsCount *int32
+
+	// The number of associated exposure findings whose severity is unchanged by
+	// remediating the target.
+	//
+	// This member is required.
+	SeverityUnchangedCount *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *RemediationOutcome) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RemediationOutcome)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RemediationOutcome) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ResolvedFindingsCount != nil {
+		s.WriteInt32(schemas.RemediationOutcome_ResolvedFindingsCount, *v.ResolvedFindingsCount)
+	}
+	if v.SeverityReductionFindingsCount != nil {
+		s.WriteInt32(schemas.RemediationOutcome_SeverityReductionFindingsCount, *v.SeverityReductionFindingsCount)
+	}
+	if v.SeverityUnchangedCount != nil {
+		s.WriteInt32(schemas.RemediationOutcome_SeverityUnchangedCount, *v.SeverityUnchangedCount)
+	}
+}
+func (v *RemediationOutcome) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RemediationOutcome, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RemediationOutcome_ResolvedFindingsCount:
+			v.ResolvedFindingsCount = new(int32)
+			return d.ReadInt32(schemas.RemediationOutcome_ResolvedFindingsCount, v.ResolvedFindingsCount)
+		case schemas.RemediationOutcome_SeverityReductionFindingsCount:
+			v.SeverityReductionFindingsCount = new(int32)
+			return d.ReadInt32(schemas.RemediationOutcome_SeverityReductionFindingsCount, v.SeverityReductionFindingsCount)
+		case schemas.RemediationOutcome_SeverityUnchangedCount:
+			v.SeverityUnchangedCount = new(int32)
+			return d.ReadInt32(schemas.RemediationOutcome_SeverityUnchangedCount, v.SeverityUnchangedCount)
+		}
+		return nil
+	})
+}
+
+// A parameter used in running the guidance steps.
+type RemediationParameter struct {
+
+	// A description of the parameter.
+	//
+	// This member is required.
+	Description *string
+
+	// The name of the parameter.
+	//
+	// This member is required.
+	Name *string
+
+	// The type of the parameter.
+	//
+	// This member is required.
+	Type *string
+
+	// Specifies whether the parameter is required for running the guidance steps.
+	Required *bool
+
+	noSmithyDocumentSerde
+}
+
+func (v *RemediationParameter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RemediationParameter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RemediationParameter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.RemediationParameter_Description, *v.Description)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.RemediationParameter_Name, *v.Name)
+	}
+	if v.Required != nil {
+		s.WriteBool(schemas.RemediationParameter_Required, *v.Required)
+	}
+	if v.Type != nil {
+		s.WriteString(schemas.RemediationParameter_Type, *v.Type)
+	}
+}
+func (v *RemediationParameter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RemediationParameter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RemediationParameter_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.RemediationParameter_Description, v.Description)
+		case schemas.RemediationParameter_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.RemediationParameter_Name, v.Name)
+		case schemas.RemediationParameter_Required:
+			v.Required = new(bool)
+			return d.ReadBool(schemas.RemediationParameter_Required, v.Required)
+		case schemas.RemediationParameter_Type:
+			v.Type = new(string)
+			return d.ReadString(schemas.RemediationParameter_Type, v.Type)
+		}
+		return nil
+	})
+}
+
+// Provides comprehensive details about a resource.
+type RemediationResource struct {
+
+	// The Amazon Web Services account that recorded the resource data in Security Hub.
+	//
+	// This member is required.
+	AccountId *string
+
+	// The cloud provider where the resource exists.
+	//
+	//   - AWS specifies that the resource exists in Amazon Web Services.
+	//
+	//   - Azure specifies that the resource exists in Microsoft Azure.
+	//
+	// This member is required.
+	CloudProvider CloudProviderName
+
+	// The unique identifier for a resource.
+	//
+	// This member is required.
+	Id *string
+
+	// The Amazon Web Services Region in which Security Hub recorded the resource data.
+	//
+	// This member is required.
+	Region *string
+
+	// The native cloud region where the resource is located. For Amazon Web Services,
+	// this is an Amazon Web Services Region (for example, us-east-1 ). For Azure
+	// resources, this is the Azure region (for example, westus2 ). This field is
+	// always included.
+	//
+	// This member is required.
+	ResourceRegion *string
+
+	// The type of the resource.
+	//
+	// This member is required.
+	Type *string
+
+	// The name of the resource.
+	Name *string
+
+	// The global identifier used to identify a resource.
+	ResourceGuid *string
+
+	// The identifier of the cloud account that owns the resource. For Amazon Web
+	// Services resources, this is the Amazon Web Services account ID. For Azure
+	// resources, this is the Azure subscription ID.
+	ResourceOwnerAccountId *string
+
+	// The identifier of the cloud organization that owns the resource. For Amazon Web
+	// Services resources, this is the Organizations ID. For Azure resources, this is
+	// the Azure tenant ID.
+	ResourceOwnerOrgId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RemediationResource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RemediationResource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RemediationResource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.RemediationResource_AccountId, *v.AccountId)
+	}
+	if v.CloudProvider != "" {
+		s.WriteString(schemas.RemediationResource_CloudProvider, string(v.CloudProvider))
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.RemediationResource_Id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.RemediationResource_Name, *v.Name)
+	}
+	if v.Region != nil {
+		s.WriteString(schemas.RemediationResource_Region, *v.Region)
+	}
+	if v.ResourceGuid != nil {
+		s.WriteString(schemas.RemediationResource_ResourceGuid, *v.ResourceGuid)
+	}
+	if v.ResourceOwnerAccountId != nil {
+		s.WriteString(schemas.RemediationResource_ResourceOwnerAccountId, *v.ResourceOwnerAccountId)
+	}
+	if v.ResourceOwnerOrgId != nil {
+		s.WriteString(schemas.RemediationResource_ResourceOwnerOrgId, *v.ResourceOwnerOrgId)
+	}
+	if v.ResourceRegion != nil {
+		s.WriteString(schemas.RemediationResource_ResourceRegion, *v.ResourceRegion)
+	}
+	if v.Type != nil {
+		s.WriteString(schemas.RemediationResource_Type, *v.Type)
+	}
+}
+func (v *RemediationResource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RemediationResource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RemediationResource_AccountId:
+			v.AccountId = new(string)
+			return d.ReadString(schemas.RemediationResource_AccountId, v.AccountId)
+		case schemas.RemediationResource_CloudProvider:
+			var ev string
+			if err := d.ReadString(schemas.RemediationResource_CloudProvider, &ev); err != nil {
+				return err
+			}
+			v.CloudProvider = CloudProviderName(ev)
+			return nil
+		case schemas.RemediationResource_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.RemediationResource_Id, v.Id)
+		case schemas.RemediationResource_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.RemediationResource_Name, v.Name)
+		case schemas.RemediationResource_Region:
+			v.Region = new(string)
+			return d.ReadString(schemas.RemediationResource_Region, v.Region)
+		case schemas.RemediationResource_ResourceGuid:
+			v.ResourceGuid = new(string)
+			return d.ReadString(schemas.RemediationResource_ResourceGuid, v.ResourceGuid)
+		case schemas.RemediationResource_ResourceOwnerAccountId:
+			v.ResourceOwnerAccountId = new(string)
+			return d.ReadString(schemas.RemediationResource_ResourceOwnerAccountId, v.ResourceOwnerAccountId)
+		case schemas.RemediationResource_ResourceOwnerOrgId:
+			v.ResourceOwnerOrgId = new(string)
+			return d.ReadString(schemas.RemediationResource_ResourceOwnerOrgId, v.ResourceOwnerOrgId)
+		case schemas.RemediationResource_ResourceRegion:
+			v.ResourceRegion = new(string)
+			return d.ReadString(schemas.RemediationResource_ResourceRegion, v.ResourceRegion)
+		case schemas.RemediationResource_Type:
+			v.Type = new(string)
+			return d.ReadString(schemas.RemediationResource_Type, v.Type)
+		}
+		return nil
+	})
+}
+
+// A step in the remediation guidance.
+type RemediationStep struct {
+
+	// The action to be taken for this step.
+	//
+	// This member is required.
+	Action *string
+
+	// A description of what the step does.
+	//
+	// This member is required.
+	Description *string
+
+	// The phase of the remediation plan that this step belongs to (for example, FIX ).
+	//
+	// This member is required.
+	Phase *string
+
+	// Which service this step is performed in.
+	//
+	// This member is required.
+	Service *string
+
+	// The inverse of the step, to be used if the step needs to be rolled back.
+	Inverse *string
+
+	// The logic behind the existence of this step.
+	Logic *string
+
+	// The action to take after the step to verify its success.
+	VerifyAfter *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RemediationStep) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RemediationStep)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RemediationStep) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != nil {
+		s.WriteString(schemas.RemediationStep_Action, *v.Action)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.RemediationStep_Description, *v.Description)
+	}
+	if v.Inverse != nil {
+		s.WriteString(schemas.RemediationStep_Inverse, *v.Inverse)
+	}
+	if v.Logic != nil {
+		s.WriteString(schemas.RemediationStep_Logic, *v.Logic)
+	}
+	if v.Phase != nil {
+		s.WriteString(schemas.RemediationStep_Phase, *v.Phase)
+	}
+	if v.Service != nil {
+		s.WriteString(schemas.RemediationStep_Service, *v.Service)
+	}
+	if v.VerifyAfter != nil {
+		s.WriteString(schemas.RemediationStep_VerifyAfter, *v.VerifyAfter)
+	}
+}
+func (v *RemediationStep) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RemediationStep, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RemediationStep_Action:
+			v.Action = new(string)
+			return d.ReadString(schemas.RemediationStep_Action, v.Action)
+		case schemas.RemediationStep_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.RemediationStep_Description, v.Description)
+		case schemas.RemediationStep_Inverse:
+			v.Inverse = new(string)
+			return d.ReadString(schemas.RemediationStep_Inverse, v.Inverse)
+		case schemas.RemediationStep_Logic:
+			v.Logic = new(string)
+			return d.ReadString(schemas.RemediationStep_Logic, v.Logic)
+		case schemas.RemediationStep_Phase:
+			v.Phase = new(string)
+			return d.ReadString(schemas.RemediationStep_Phase, v.Phase)
+		case schemas.RemediationStep_Service:
+			v.Service = new(string)
+			return d.ReadString(schemas.RemediationStep_Service, v.Service)
+		case schemas.RemediationStep_VerifyAfter:
+			v.VerifyAfter = new(string)
+			return d.ReadString(schemas.RemediationStep_VerifyAfter, v.VerifyAfter)
+		}
+		return nil
+	})
+}
+
+// A string filter for filtering remediation targets.
+type RemediationStringFilter struct {
+
+	// The name of the filter field. Valid values are Resource.Type , Priority , Status
+	// , Resource.Id , Resource.ResourceOwnerAccountId , and Resource.CloudProvider .
+	//
+	// This member is required.
+	FieldName RemediationStringField
+
+	// The string filter definition.
+	//
+	// This member is required.
+	Filter *RemediationStringFilterCondition
+
+	noSmithyDocumentSerde
+}
+
+func (v *RemediationStringFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RemediationStringFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RemediationStringFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FieldName != "" {
+		s.WriteString(schemas.RemediationStringFilter_FieldName, string(v.FieldName))
+	}
+	if v.Filter != nil {
+		s.WriteStruct(schemas.RemediationStringFilter_Filter)
+		v.Filter.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *RemediationStringFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RemediationStringFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RemediationStringFilter_FieldName:
+			var ev string
+			if err := d.ReadString(schemas.RemediationStringFilter_FieldName, &ev); err != nil {
+				return err
+			}
+			v.FieldName = RemediationStringField(ev)
+			return nil
+		case schemas.RemediationStringFilter_Filter:
+			v.Filter = &RemediationStringFilterCondition{}
+			return v.Filter.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The condition to apply to the string filter.
+type RemediationStringFilterCondition struct {
+
+	// The value the string filter is comparing against.
+	//
+	// This member is required.
+	Value *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RemediationStringFilterCondition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RemediationStringFilterCondition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RemediationStringFilterCondition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Value != nil {
+		s.WriteString(schemas.RemediationStringFilterCondition_Value, *v.Value)
+	}
+}
+func (v *RemediationStringFilterCondition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RemediationStringFilterCondition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RemediationStringFilterCondition_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.RemediationStringFilterCondition_Value, v.Value)
+		}
+		return nil
+	})
+}
+
+// A summary of the remediation target.
+type RemediationSummaryDetail struct {
+
+	// A summarized action to take for the remediation target.
+	//
+	// This member is required.
+	Action *string
+
+	// Specifies whether the effect of this target is immediate.
+	//
+	// This member is required.
+	IsImmediate *bool
+
+	// A description of the remediation target.
+	Description *string
+
+	// An array of KbArticle objects.
+	KbArticles []KbArticle
+
+	// An array of steps to be taken after remediation.
+	PostRemediationSteps []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RemediationSummaryDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RemediationSummaryDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RemediationSummaryDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Action != nil {
+		s.WriteString(schemas.RemediationSummaryDetail_Action, *v.Action)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.RemediationSummaryDetail_Description, *v.Description)
+	}
+	if v.IsImmediate != nil {
+		s.WriteBool(schemas.RemediationSummaryDetail_IsImmediate, *v.IsImmediate)
+	}
+	if v.KbArticles != nil {
+		serializeKbArticleList(s, schemas.RemediationSummaryDetail_KbArticles, v.KbArticles)
+	}
+	if v.PostRemediationSteps != nil {
+		serializeRemediationStringList(s, schemas.RemediationSummaryDetail_PostRemediationSteps, v.PostRemediationSteps)
+	}
+}
+func (v *RemediationSummaryDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RemediationSummaryDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RemediationSummaryDetail_Action:
+			v.Action = new(string)
+			return d.ReadString(schemas.RemediationSummaryDetail_Action, v.Action)
+		case schemas.RemediationSummaryDetail_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.RemediationSummaryDetail_Description, v.Description)
+		case schemas.RemediationSummaryDetail_IsImmediate:
+			v.IsImmediate = new(bool)
+			return d.ReadBool(schemas.RemediationSummaryDetail_IsImmediate, v.IsImmediate)
+		case schemas.RemediationSummaryDetail_KbArticles:
+			return deserializeKbArticleList(d, schemas.RemediationSummaryDetail_KbArticles, &v.KbArticles)
+		case schemas.RemediationSummaryDetail_PostRemediationSteps:
+			return deserializeRemediationStringList(d, schemas.RemediationSummaryDetail_PostRemediationSteps, &v.PostRemediationSteps)
+		}
+		return nil
+	})
+}
+
+// The trait associated with the remediation target.
+type RemediationTrait struct {
+
+	// The trait title.
+	//
+	// This member is required.
+	Title *string
+
+	// The trait type.
+	//
+	// This member is required.
+	Type *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RemediationTrait) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RemediationTrait)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RemediationTrait) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Title != nil {
+		s.WriteString(schemas.RemediationTrait_Title, *v.Title)
+	}
+	if v.Type != nil {
+		s.WriteString(schemas.RemediationTrait_Type, *v.Type)
+	}
+}
+func (v *RemediationTrait) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RemediationTrait, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RemediationTrait_Title:
+			v.Title = new(string)
+			return d.ReadString(schemas.RemediationTrait_Title, v.Title)
+		case schemas.RemediationTrait_Type:
+			v.Type = new(string)
+			return d.ReadString(schemas.RemediationTrait_Type, v.Type)
+		}
+		return nil
+	})
+}
+
+// A remediation target.
+type RemediationV2Item struct {
+
+	// The outcome of the remediation target's resolution.
+	//
+	// This member is required.
+	Outcome *RemediationOutcome
+
+	// The remediation target's priority. Valid values are Critical , High , Medium ,
+	// and Low .
+	//
+	// This member is required.
+	Priority RemediationPriority
+
+	// A summary of the remediation target.
+	//
+	// This member is required.
+	RemediationSummary *RemediationSummaryDetail
+
+	// The remediation target's associated resource.
+	//
+	// This member is required.
+	Resource *RemediationResource
+
+	// The current status of the remediation target.
+	//
+	//   - New specifies that the remediation target was newly identified.
+	//
+	//   - Updated specifies that the remediation target changed after it was
+	//   identified.
+	//
+	//   - Resolved specifies that the remediation target is no longer present.
+	//
+	// This member is required.
+	Status RemediationStatus
+
+	// The unique identifier (ID) of the remediation target.
+	//
+	// This member is required.
+	TargetUid *string
+
+	// The trait associated with the remediation target.
+	//
+	// This member is required.
+	Trait *RemediationTrait
+
+	// The remediation target's guidance. Returned only when ShowGuidance is true in
+	// the request.
+	Guidance *RemediationGuidance
+
+	// The remediation target's last updated timestamp.
+	//
+	// For more information about the validation and formatting of timestamp fields in
+	// Security Hub CSPM, see [Timestamps].
+	//
+	// [Timestamps]: https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *RemediationV2Item) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RemediationV2Item)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RemediationV2Item) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Guidance != nil {
+		s.WriteStruct(schemas.RemediationV2Item_Guidance)
+		v.Guidance.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Outcome != nil {
+		s.WriteStruct(schemas.RemediationV2Item_Outcome)
+		v.Outcome.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Priority != "" {
+		s.WriteString(schemas.RemediationV2Item_Priority, string(v.Priority))
+	}
+	if v.RemediationSummary != nil {
+		s.WriteStruct(schemas.RemediationV2Item_RemediationSummary)
+		v.RemediationSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Resource != nil {
+		s.WriteStruct(schemas.RemediationV2Item_Resource)
+		v.Resource.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.RemediationV2Item_Status, string(v.Status))
+	}
+	if v.TargetUid != nil {
+		s.WriteString(schemas.RemediationV2Item_TargetUid, *v.TargetUid)
+	}
+	if v.Trait != nil {
+		s.WriteStruct(schemas.RemediationV2Item_Trait)
+		v.Trait.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.RemediationV2Item_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *RemediationV2Item) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RemediationV2Item, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RemediationV2Item_Guidance:
+			v.Guidance = &RemediationGuidance{}
+			return v.Guidance.Deserialize(d)
+		case schemas.RemediationV2Item_Outcome:
+			v.Outcome = &RemediationOutcome{}
+			return v.Outcome.Deserialize(d)
+		case schemas.RemediationV2Item_Priority:
+			var ev string
+			if err := d.ReadString(schemas.RemediationV2Item_Priority, &ev); err != nil {
+				return err
+			}
+			v.Priority = RemediationPriority(ev)
+			return nil
+		case schemas.RemediationV2Item_RemediationSummary:
+			v.RemediationSummary = &RemediationSummaryDetail{}
+			return v.RemediationSummary.Deserialize(d)
+		case schemas.RemediationV2Item_Resource:
+			v.Resource = &RemediationResource{}
+			return v.Resource.Deserialize(d)
+		case schemas.RemediationV2Item_Status:
+			var ev string
+			if err := d.ReadString(schemas.RemediationV2Item_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = RemediationStatus(ev)
+			return nil
+		case schemas.RemediationV2Item_TargetUid:
+			v.TargetUid = new(string)
+			return d.ReadString(schemas.RemediationV2Item_TargetUid, v.TargetUid)
+		case schemas.RemediationV2Item_Trait:
+			v.Trait = &RemediationTrait{}
+			return v.Trait.Deserialize(d)
+		case schemas.RemediationV2Item_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.RemediationV2Item_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
 // A resource related to a finding.
 type Resource struct {
 
@@ -45552,7 +48776,9 @@ func (v *Resource) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ResourceRole != nil {
 		s.WriteString(schemas.Resource_ResourceRole, *v.ResourceRole)
 	}
-	serializeFieldMap(s, schemas.Resource_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeFieldMap(s, schemas.Resource_Tags, v.Tags)
+	}
 	if v.Type != nil {
 		s.WriteString(schemas.Resource_Type, *v.Type)
 	}
@@ -45961,6 +49187,9 @@ type ResourceDetails struct {
 
 	// Details about a container resource related to a finding.
 	Container *ContainerDetails
+
+	// Details about a GCP resource that is related to a finding.
+	GcpResource document.Interface
 
 	// Details about a resource that are not available in a type-specific details
 	// object. Use the Other object in the following cases.
@@ -46482,7 +49711,12 @@ func (v *ResourceDetails) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Container.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeFieldMap(s, schemas.ResourceDetails_Other, v.Other)
+	if v.GcpResource != nil {
+		s.WriteDocument(schemas.ResourceDetails_GcpResource, &smithydocument.Opaque{Value: v.GcpResource})
+	}
+	if v.Other != nil {
+		serializeFieldMap(s, schemas.ResourceDetails_Other, v.Other)
+	}
 }
 func (v *ResourceDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ResourceDetails, func(s *smithy.Schema) error {
@@ -46793,6 +50027,15 @@ func (v *ResourceDetails) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.ResourceDetails_Container:
 			v.Container = &ContainerDetails{}
 			return v.Container.Deserialize(d)
+		case schemas.ResourceDetails_GcpResource:
+			var dv smithydocument.Value
+			if err := d.ReadDocument(schemas.ResourceDetails_GcpResource, &dv); err != nil {
+				return err
+			}
+			if ov, ok := dv.(smithydocument.Opaque); ok {
+				v.GcpResource = internaldocument.NewDocumentUnmarshaler(ov.Value)
+			}
+			return nil
 		case schemas.ResourceDetails_Other:
 			return deserializeFieldMap(d, schemas.ResourceDetails_Other, &v.Other)
 		}
@@ -47099,6 +50342,9 @@ type ResourceResult struct {
 	// The name of the Amazon Web Services account that's associated with the resource.
 	AccountName *string
 
+	// The sources of criticalities determined from a resource.
+	CriticalitySources []CriticalitySource
+
 	// Specifies how the resource was discovered. If the value is Managed , the
 	// resource is natively provided by a cloud service provider. If the value is
 	// SelfHosted , the resource is hosted on customer-managed infrastructure, such as
@@ -47118,6 +50364,9 @@ type ResourceResult struct {
 
 	// The time when the resource was created.
 	ResourceCreationTimeDt *string
+
+	// The criticality assigned to a resource.
+	ResourceCriticality ResourceCriticality
 
 	// The global identifier used to identify a resource.
 	ResourceGuid *string
@@ -47172,10 +50421,15 @@ func (v *ResourceResult) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AccountName != nil {
 		s.WriteString(schemas.ResourceResult_AccountName, *v.AccountName)
 	}
+	if v.CriticalitySources != nil {
+		serializeCriticalitySourceList(s, schemas.ResourceResult_CriticalitySources, v.CriticalitySources)
+	}
 	if v.DiscoveryType != "" {
 		s.WriteString(schemas.ResourceResult_DiscoveryType, string(v.DiscoveryType))
 	}
-	serializeResourceFindingsSummaryList(s, schemas.ResourceResult_FindingsSummary, v.FindingsSummary)
+	if v.FindingsSummary != nil {
+		serializeResourceFindingsSummaryList(s, schemas.ResourceResult_FindingsSummary, v.FindingsSummary)
+	}
 	if v.Region != nil {
 		s.WriteString(schemas.ResourceResult_Region, *v.Region)
 	}
@@ -47190,6 +50444,9 @@ func (v *ResourceResult) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.ResourceCreationTimeDt != nil {
 		s.WriteString(schemas.ResourceResult_ResourceCreationTimeDt, *v.ResourceCreationTimeDt)
+	}
+	if v.ResourceCriticality != "" {
+		s.WriteString(schemas.ResourceResult_ResourceCriticality, string(v.ResourceCriticality))
 	}
 	if v.ResourceDetailCaptureTimeDt != nil {
 		s.WriteString(schemas.ResourceResult_ResourceDetailCaptureTimeDt, *v.ResourceDetailCaptureTimeDt)
@@ -47223,7 +50480,9 @@ func (v *ResourceResult) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ResourceSubCategory != "" {
 		s.WriteString(schemas.ResourceResult_ResourceSubCategory, string(v.ResourceSubCategory))
 	}
-	serializeResourceTagList(s, schemas.ResourceResult_ResourceTags, v.ResourceTags)
+	if v.ResourceTags != nil {
+		serializeResourceTagList(s, schemas.ResourceResult_ResourceTags, v.ResourceTags)
+	}
 	if v.ResourceType != nil {
 		s.WriteString(schemas.ResourceResult_ResourceType, *v.ResourceType)
 	}
@@ -47237,6 +50496,8 @@ func (v *ResourceResult) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.ResourceResult_AccountName:
 			v.AccountName = new(string)
 			return d.ReadString(schemas.ResourceResult_AccountName, v.AccountName)
+		case schemas.ResourceResult_CriticalitySources:
+			return deserializeCriticalitySourceList(d, schemas.ResourceResult_CriticalitySources, &v.CriticalitySources)
 		case schemas.ResourceResult_DiscoveryType:
 			var ev string
 			if err := d.ReadString(schemas.ResourceResult_DiscoveryType, &ev); err != nil {
@@ -47271,6 +50532,13 @@ func (v *ResourceResult) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.ResourceResult_ResourceCreationTimeDt:
 			v.ResourceCreationTimeDt = new(string)
 			return d.ReadString(schemas.ResourceResult_ResourceCreationTimeDt, v.ResourceCreationTimeDt)
+		case schemas.ResourceResult_ResourceCriticality:
+			var ev string
+			if err := d.ReadString(schemas.ResourceResult_ResourceCriticality, &ev); err != nil {
+				return err
+			}
+			v.ResourceCriticality = ResourceCriticality(ev)
+			return nil
 		case schemas.ResourceResult_ResourceDetailCaptureTimeDt:
 			v.ResourceDetailCaptureTimeDt = new(string)
 			return d.ReadString(schemas.ResourceResult_ResourceDetailCaptureTimeDt, v.ResourceDetailCaptureTimeDt)
@@ -47351,14 +50619,24 @@ func (v *ResourcesCompositeFilter) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ResourcesCompositeFilter) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeResourcesDateFilterList(s, schemas.ResourcesCompositeFilter_DateFilters, v.DateFilters)
-	serializeResourcesMapFilterList(s, schemas.ResourcesCompositeFilter_MapFilters, v.MapFilters)
-	serializeResourcesCompositeFilterList(s, schemas.ResourcesCompositeFilter_NestedCompositeFilters, v.NestedCompositeFilters)
-	serializeResourcesNumberFilterList(s, schemas.ResourcesCompositeFilter_NumberFilters, v.NumberFilters)
+	if v.DateFilters != nil {
+		serializeResourcesDateFilterList(s, schemas.ResourcesCompositeFilter_DateFilters, v.DateFilters)
+	}
+	if v.MapFilters != nil {
+		serializeResourcesMapFilterList(s, schemas.ResourcesCompositeFilter_MapFilters, v.MapFilters)
+	}
+	if v.NestedCompositeFilters != nil {
+		serializeResourcesCompositeFilterList(s, schemas.ResourcesCompositeFilter_NestedCompositeFilters, v.NestedCompositeFilters)
+	}
+	if v.NumberFilters != nil {
+		serializeResourcesNumberFilterList(s, schemas.ResourcesCompositeFilter_NumberFilters, v.NumberFilters)
+	}
 	if v.Operator != "" {
 		s.WriteString(schemas.ResourcesCompositeFilter_Operator, string(v.Operator))
 	}
-	serializeResourcesStringFilterList(s, schemas.ResourcesCompositeFilter_StringFilters, v.StringFilters)
+	if v.StringFilters != nil {
+		serializeResourcesStringFilterList(s, schemas.ResourcesCompositeFilter_StringFilters, v.StringFilters)
+	}
 }
 func (v *ResourcesCompositeFilter) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ResourcesCompositeFilter, func(s *smithy.Schema) error {
@@ -47405,7 +50683,9 @@ func (v *ResourceScopes) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ResourceScopes) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAwsOrganizationScopeList(s, schemas.ResourceScopes_AwsOrganizations, v.AwsOrganizations)
+	if v.AwsOrganizations != nil {
+		serializeAwsOrganizationScopeList(s, schemas.ResourceScopes_AwsOrganizations, v.AwsOrganizations)
+	}
 }
 func (v *ResourceScopes) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ResourceScopes, func(s *smithy.Schema) error {
@@ -47613,7 +50893,9 @@ func (v *ResourcesFilters) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ResourcesFilters) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeResourcesCompositeFilterList(s, schemas.ResourcesFilters_CompositeFilters, v.CompositeFilters)
+	if v.CompositeFilters != nil {
+		serializeResourcesCompositeFilterList(s, schemas.ResourcesFilters_CompositeFilters, v.CompositeFilters)
+	}
 	if v.CompositeOperator != "" {
 		s.WriteString(schemas.ResourcesFilters_CompositeOperator, string(v.CompositeOperator))
 	}
@@ -47800,11 +51082,15 @@ func (v *ResourcesTrendsCompositeFilter) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ResourcesTrendsCompositeFilter) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeResourcesTrendsCompositeFilterList(s, schemas.ResourcesTrendsCompositeFilter_NestedCompositeFilters, v.NestedCompositeFilters)
+	if v.NestedCompositeFilters != nil {
+		serializeResourcesTrendsCompositeFilterList(s, schemas.ResourcesTrendsCompositeFilter_NestedCompositeFilters, v.NestedCompositeFilters)
+	}
 	if v.Operator != "" {
 		s.WriteString(schemas.ResourcesTrendsCompositeFilter_Operator, string(v.Operator))
 	}
-	serializeResourcesTrendsStringFilterList(s, schemas.ResourcesTrendsCompositeFilter_StringFilters, v.StringFilters)
+	if v.StringFilters != nil {
+		serializeResourcesTrendsStringFilterList(s, schemas.ResourcesTrendsCompositeFilter_StringFilters, v.StringFilters)
+	}
 }
 func (v *ResourcesTrendsCompositeFilter) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ResourcesTrendsCompositeFilter, func(s *smithy.Schema) error {
@@ -47844,7 +51130,9 @@ func (v *ResourcesTrendsFilters) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ResourcesTrendsFilters) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeResourcesTrendsCompositeFilterList(s, schemas.ResourcesTrendsFilters_CompositeFilters, v.CompositeFilters)
+	if v.CompositeFilters != nil {
+		serializeResourcesTrendsCompositeFilterList(s, schemas.ResourcesTrendsFilters_CompositeFilters, v.CompositeFilters)
+	}
 	if v.CompositeOperator != "" {
 		s.WriteString(schemas.ResourcesTrendsFilters_CompositeOperator, string(v.CompositeOperator))
 	}
@@ -48355,7 +51643,9 @@ func (v *RuleGroupSource) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.RulesString != nil {
 		s.WriteString(schemas.RuleGroupSource_RulesString, *v.RulesString)
 	}
-	serializeRuleGroupSourceStatefulRulesList(s, schemas.RuleGroupSource_StatefulRules, v.StatefulRules)
+	if v.StatefulRules != nil {
+		serializeRuleGroupSourceStatefulRulesList(s, schemas.RuleGroupSource_StatefulRules, v.StatefulRules)
+	}
 	if v.StatelessRulesAndCustomActions != nil {
 		s.WriteStruct(schemas.RuleGroupSource_StatelessRulesAndCustomActions)
 		v.StatelessRulesAndCustomActions.SerializeMembers(s)
@@ -48452,8 +51742,12 @@ func (v *RuleGroupSourceListDetails) SerializeMembers(s smithy.ShapeSerializer) 
 	if v.GeneratedRulesType != nil {
 		s.WriteString(schemas.RuleGroupSourceListDetails_GeneratedRulesType, *v.GeneratedRulesType)
 	}
-	serializeNonEmptyStringList(s, schemas.RuleGroupSourceListDetails_TargetTypes, v.TargetTypes)
-	serializeNonEmptyStringList(s, schemas.RuleGroupSourceListDetails_Targets, v.Targets)
+	if v.TargetTypes != nil {
+		serializeNonEmptyStringList(s, schemas.RuleGroupSourceListDetails_TargetTypes, v.TargetTypes)
+	}
+	if v.Targets != nil {
+		serializeNonEmptyStringList(s, schemas.RuleGroupSourceListDetails_Targets, v.Targets)
+	}
 }
 func (v *RuleGroupSourceListDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.RuleGroupSourceListDetails, func(s *smithy.Schema) error {
@@ -48501,7 +51795,9 @@ func (v *RuleGroupSourceStatefulRulesDetails) SerializeMembers(s smithy.ShapeSer
 		v.Header.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeRuleGroupSourceStatefulRulesOptionsList(s, schemas.RuleGroupSourceStatefulRulesDetails_RuleOptions, v.RuleOptions)
+	if v.RuleOptions != nil {
+		serializeRuleGroupSourceStatefulRulesOptionsList(s, schemas.RuleGroupSourceStatefulRulesDetails_RuleOptions, v.RuleOptions)
+	}
 }
 func (v *RuleGroupSourceStatefulRulesDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.RuleGroupSourceStatefulRulesDetails, func(s *smithy.Schema) error {
@@ -48626,7 +51922,9 @@ func (v *RuleGroupSourceStatefulRulesOptionsDetails) SerializeMembers(s smithy.S
 	if v.Keyword != nil {
 		s.WriteString(schemas.RuleGroupSourceStatefulRulesOptionsDetails_Keyword, *v.Keyword)
 	}
-	serializeRuleGroupSourceStatefulRulesRuleOptionsSettingsList(s, schemas.RuleGroupSourceStatefulRulesOptionsDetails_Settings, v.Settings)
+	if v.Settings != nil {
+		serializeRuleGroupSourceStatefulRulesRuleOptionsSettingsList(s, schemas.RuleGroupSourceStatefulRulesOptionsDetails_Settings, v.Settings)
+	}
 }
 func (v *RuleGroupSourceStatefulRulesOptionsDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.RuleGroupSourceStatefulRulesOptionsDetails, func(s *smithy.Schema) error {
@@ -48663,7 +51961,9 @@ func (v *RuleGroupSourceStatelessRuleDefinition) Serialize(s smithy.ShapeSeriali
 }
 
 func (v *RuleGroupSourceStatelessRuleDefinition) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeNonEmptyStringList(s, schemas.RuleGroupSourceStatelessRuleDefinition_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeNonEmptyStringList(s, schemas.RuleGroupSourceStatelessRuleDefinition_Actions, v.Actions)
+	}
 	if v.MatchAttributes != nil {
 		s.WriteStruct(schemas.RuleGroupSourceStatelessRuleDefinition_MatchAttributes)
 		v.MatchAttributes.SerializeMembers(s)
@@ -48715,12 +52015,24 @@ func (v *RuleGroupSourceStatelessRuleMatchAttributes) Serialize(s smithy.ShapeSe
 }
 
 func (v *RuleGroupSourceStatelessRuleMatchAttributes) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeRuleGroupSourceStatelessRuleMatchAttributesDestinationPortsList(s, schemas.RuleGroupSourceStatelessRuleMatchAttributes_DestinationPorts, v.DestinationPorts)
-	serializeRuleGroupSourceStatelessRuleMatchAttributesDestinationsList(s, schemas.RuleGroupSourceStatelessRuleMatchAttributes_Destinations, v.Destinations)
-	serializeRuleGroupSourceStatelessRuleMatchAttributesProtocolsList(s, schemas.RuleGroupSourceStatelessRuleMatchAttributes_Protocols, v.Protocols)
-	serializeRuleGroupSourceStatelessRuleMatchAttributesSourcePortsList(s, schemas.RuleGroupSourceStatelessRuleMatchAttributes_SourcePorts, v.SourcePorts)
-	serializeRuleGroupSourceStatelessRuleMatchAttributesSourcesList(s, schemas.RuleGroupSourceStatelessRuleMatchAttributes_Sources, v.Sources)
-	serializeRuleGroupSourceStatelessRuleMatchAttributesTcpFlagsList(s, schemas.RuleGroupSourceStatelessRuleMatchAttributes_TcpFlags, v.TcpFlags)
+	if v.DestinationPorts != nil {
+		serializeRuleGroupSourceStatelessRuleMatchAttributesDestinationPortsList(s, schemas.RuleGroupSourceStatelessRuleMatchAttributes_DestinationPorts, v.DestinationPorts)
+	}
+	if v.Destinations != nil {
+		serializeRuleGroupSourceStatelessRuleMatchAttributesDestinationsList(s, schemas.RuleGroupSourceStatelessRuleMatchAttributes_Destinations, v.Destinations)
+	}
+	if v.Protocols != nil {
+		serializeRuleGroupSourceStatelessRuleMatchAttributesProtocolsList(s, schemas.RuleGroupSourceStatelessRuleMatchAttributes_Protocols, v.Protocols)
+	}
+	if v.SourcePorts != nil {
+		serializeRuleGroupSourceStatelessRuleMatchAttributesSourcePortsList(s, schemas.RuleGroupSourceStatelessRuleMatchAttributes_SourcePorts, v.SourcePorts)
+	}
+	if v.Sources != nil {
+		serializeRuleGroupSourceStatelessRuleMatchAttributesSourcesList(s, schemas.RuleGroupSourceStatelessRuleMatchAttributes_Sources, v.Sources)
+	}
+	if v.TcpFlags != nil {
+		serializeRuleGroupSourceStatelessRuleMatchAttributesTcpFlagsList(s, schemas.RuleGroupSourceStatelessRuleMatchAttributes_TcpFlags, v.TcpFlags)
+	}
 }
 func (v *RuleGroupSourceStatelessRuleMatchAttributes) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.RuleGroupSourceStatelessRuleMatchAttributes, func(s *smithy.Schema) error {
@@ -48906,8 +52218,12 @@ func (v *RuleGroupSourceStatelessRuleMatchAttributesTcpFlags) Serialize(s smithy
 }
 
 func (v *RuleGroupSourceStatelessRuleMatchAttributesTcpFlags) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeNonEmptyStringList(s, schemas.RuleGroupSourceStatelessRuleMatchAttributesTcpFlags_Flags, v.Flags)
-	serializeNonEmptyStringList(s, schemas.RuleGroupSourceStatelessRuleMatchAttributesTcpFlags_Masks, v.Masks)
+	if v.Flags != nil {
+		serializeNonEmptyStringList(s, schemas.RuleGroupSourceStatelessRuleMatchAttributesTcpFlags_Flags, v.Flags)
+	}
+	if v.Masks != nil {
+		serializeNonEmptyStringList(s, schemas.RuleGroupSourceStatelessRuleMatchAttributesTcpFlags_Masks, v.Masks)
+	}
 }
 func (v *RuleGroupSourceStatelessRuleMatchAttributesTcpFlags) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.RuleGroupSourceStatelessRuleMatchAttributesTcpFlags, func(s *smithy.Schema) error {
@@ -48940,8 +52256,12 @@ func (v *RuleGroupSourceStatelessRulesAndCustomActionsDetails) Serialize(s smith
 }
 
 func (v *RuleGroupSourceStatelessRulesAndCustomActionsDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeRuleGroupSourceCustomActionsList(s, schemas.RuleGroupSourceStatelessRulesAndCustomActionsDetails_CustomActions, v.CustomActions)
-	serializeRuleGroupSourceStatelessRulesList(s, schemas.RuleGroupSourceStatelessRulesAndCustomActionsDetails_StatelessRules, v.StatelessRules)
+	if v.CustomActions != nil {
+		serializeRuleGroupSourceCustomActionsList(s, schemas.RuleGroupSourceStatelessRulesAndCustomActionsDetails_CustomActions, v.CustomActions)
+	}
+	if v.StatelessRules != nil {
+		serializeRuleGroupSourceStatelessRulesList(s, schemas.RuleGroupSourceStatelessRulesAndCustomActionsDetails_StatelessRules, v.StatelessRules)
+	}
 }
 func (v *RuleGroupSourceStatelessRulesAndCustomActionsDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.RuleGroupSourceStatelessRulesAndCustomActionsDetails, func(s *smithy.Schema) error {
@@ -49058,7 +52378,9 @@ func (v *RuleGroupVariablesIpSetsDetails) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *RuleGroupVariablesIpSetsDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeNonEmptyStringList(s, schemas.RuleGroupVariablesIpSetsDetails_Definition, v.Definition)
+	if v.Definition != nil {
+		serializeNonEmptyStringList(s, schemas.RuleGroupVariablesIpSetsDetails_Definition, v.Definition)
+	}
 }
 func (v *RuleGroupVariablesIpSetsDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.RuleGroupVariablesIpSetsDetails, func(s *smithy.Schema) error {
@@ -49086,13 +52408,94 @@ func (v *RuleGroupVariablesPortSetsDetails) Serialize(s smithy.ShapeSerializer) 
 }
 
 func (v *RuleGroupVariablesPortSetsDetails) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeNonEmptyStringList(s, schemas.RuleGroupVariablesPortSetsDetails_Definition, v.Definition)
+	if v.Definition != nil {
+		serializeNonEmptyStringList(s, schemas.RuleGroupVariablesPortSetsDetails_Definition, v.Definition)
+	}
 }
 func (v *RuleGroupVariablesPortSetsDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.RuleGroupVariablesPortSetsDetails, func(s *smithy.Schema) error {
 		switch s {
 		case schemas.RuleGroupVariablesPortSetsDetails_Definition:
 			return deserializeNonEmptyStringList(d, schemas.RuleGroupVariablesPortSetsDetails_Definition, &v.Definition)
+		}
+		return nil
+	})
+}
+
+// The Amazon S3 destination for an export, including the bucket, the Amazon Web
+// Services KMS key used for encryption, and an optional object key prefix.
+type S3ExportDestination struct {
+
+	// The Amazon Resource Name (ARN) of the Amazon S3 bucket that Security Hub writes
+	// the export to. You must own the bucket, and its bucket policy must grant the
+	// Security Hub service principal ( exportv2.securityhub.amazonaws.com ) permission
+	// to write objects. For the required bucket policy, see the Examples section of
+	// StartExportJobV2 .
+	//
+	// This member is required.
+	BucketArn *string
+
+	// The ARN of the Amazon Web Services KMS key that Security Hub uses to encrypt
+	// the export objects with server-side encryption. The key policy must allow the
+	// Security Hub service principal ( exportv2.securityhub.amazonaws.com ) to use the
+	// key through Amazon S3. For the required key policy, see the Examples section of
+	// StartExportJobV2 .
+	//
+	// The key must meet all of the following requirements:
+	//
+	//   - It must be a symmetric key with a key usage of ENCRYPT_DECRYPT .
+	//
+	//   - It must be a single-Region key. Multi-Region keys, whose key IDs begin with
+	//   mrk- , are rejected.
+	//
+	//   - You must specify the full key ARN. Key IDs and aliases are rejected.
+	//
+	//   - The key must be in the same Amazon Web Services account as the export job.
+	//
+	//   - The key must be in the same Amazon Web Services Region as the export job.
+	//
+	//   - The key must be in the aws , aws-cn , or aws-us-gov partition.
+	//
+	// This member is required.
+	KmsKeyArn *string
+
+	// An optional key prefix that Security Hub prepends to the Amazon S3 object keys
+	// of the export output. Use a prefix to organize exports within the bucket. The
+	// value can be up to 512 characters.
+	ObjectPrefix *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *S3ExportDestination) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.S3ExportDestination)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *S3ExportDestination) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BucketArn != nil {
+		s.WriteString(schemas.S3ExportDestination_BucketArn, *v.BucketArn)
+	}
+	if v.KmsKeyArn != nil {
+		s.WriteString(schemas.S3ExportDestination_KmsKeyArn, *v.KmsKeyArn)
+	}
+	if v.ObjectPrefix != nil {
+		s.WriteString(schemas.S3ExportDestination_ObjectPrefix, *v.ObjectPrefix)
+	}
+}
+func (v *S3ExportDestination) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.S3ExportDestination, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.S3ExportDestination_BucketArn:
+			v.BucketArn = new(string)
+			return d.ReadString(schemas.S3ExportDestination_BucketArn, v.BucketArn)
+		case schemas.S3ExportDestination_KmsKeyArn:
+			v.KmsKeyArn = new(string)
+			return d.ReadString(schemas.S3ExportDestination_KmsKeyArn, v.KmsKeyArn)
+		case schemas.S3ExportDestination_ObjectPrefix:
+			v.ObjectPrefix = new(string)
+			return d.ReadString(schemas.S3ExportDestination_ObjectPrefix, v.ObjectPrefix)
 		}
 		return nil
 	})
@@ -49163,7 +52566,7 @@ type SecurityControl struct {
 	Parameters map[string]ParameterConfiguration
 
 	// The cloud provider whose resources the security control evaluates. For example,
-	// AWS or Azure .
+	// AWS , Azure , or GCP .
 	Provider SecurityControlsProvider
 
 	//  Identifies whether customizable properties of a security control are reflected
@@ -49189,7 +52592,9 @@ func (v *SecurityControl) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LastUpdateReason != nil {
 		s.WriteString(schemas.SecurityControl_LastUpdateReason, *v.LastUpdateReason)
 	}
-	serializeParameters(s, schemas.SecurityControl_Parameters, v.Parameters)
+	if v.Parameters != nil {
+		serializeParameters(s, schemas.SecurityControl_Parameters, v.Parameters)
+	}
 	if v.Provider != "" {
 		s.WriteString(schemas.SecurityControl_Provider, string(v.Provider))
 	}
@@ -49293,7 +52698,9 @@ func (v *SecurityControlCustomParameter) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SecurityControlCustomParameter) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeParameters(s, schemas.SecurityControlCustomParameter_Parameters, v.Parameters)
+	if v.Parameters != nil {
+		serializeParameters(s, schemas.SecurityControlCustomParameter_Parameters, v.Parameters)
+	}
 	if v.SecurityControlId != nil {
 		s.WriteString(schemas.SecurityControlCustomParameter_SecurityControlId, *v.SecurityControlId)
 	}
@@ -49371,7 +52778,7 @@ type SecurityControlDefinition struct {
 	ParameterDefinitions map[string]ParameterDefinition
 
 	// The cloud provider whose resources the security control evaluates. For example,
-	// AWS or Azure .
+	// AWS , Azure , or GCP .
 	Provider SecurityControlsProvider
 
 	noSmithyDocumentSerde
@@ -49387,11 +52794,15 @@ func (v *SecurityControlDefinition) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CurrentRegionAvailability != "" {
 		s.WriteString(schemas.SecurityControlDefinition_CurrentRegionAvailability, string(v.CurrentRegionAvailability))
 	}
-	serializeCustomizableProperties(s, schemas.SecurityControlDefinition_CustomizableProperties, v.CustomizableProperties)
+	if v.CustomizableProperties != nil {
+		serializeCustomizableProperties(s, schemas.SecurityControlDefinition_CustomizableProperties, v.CustomizableProperties)
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.SecurityControlDefinition_Description, *v.Description)
 	}
-	serializeParameterDefinitions(s, schemas.SecurityControlDefinition_ParameterDefinitions, v.ParameterDefinitions)
+	if v.ParameterDefinitions != nil {
+		serializeParameterDefinitions(s, schemas.SecurityControlDefinition_ParameterDefinitions, v.ParameterDefinitions)
+	}
 	if v.Provider != "" {
 		s.WriteString(schemas.SecurityControlDefinition_Provider, string(v.Provider))
 	}
@@ -49475,7 +52886,9 @@ func (v *SecurityControlParameter) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.SecurityControlParameter_Name, *v.Name)
 	}
-	serializeTypeList(s, schemas.SecurityControlParameter_Value, v.Value)
+	if v.Value != nil {
+		serializeTypeList(s, schemas.SecurityControlParameter_Value, v.Value)
+	}
 }
 func (v *SecurityControlParameter) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SecurityControlParameter, func(s *smithy.Schema) error {
@@ -49520,9 +52933,15 @@ func (v *SecurityControlsConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SecurityControlsConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDisabledSecurityControlIdentifierList(s, schemas.SecurityControlsConfiguration_DisabledSecurityControlIdentifiers, v.DisabledSecurityControlIdentifiers)
-	serializeEnabledSecurityControlIdentifierList(s, schemas.SecurityControlsConfiguration_EnabledSecurityControlIdentifiers, v.EnabledSecurityControlIdentifiers)
-	serializeSecurityControlCustomParametersList(s, schemas.SecurityControlsConfiguration_SecurityControlCustomParameters, v.SecurityControlCustomParameters)
+	if v.DisabledSecurityControlIdentifiers != nil {
+		serializeDisabledSecurityControlIdentifierList(s, schemas.SecurityControlsConfiguration_DisabledSecurityControlIdentifiers, v.DisabledSecurityControlIdentifiers)
+	}
+	if v.EnabledSecurityControlIdentifiers != nil {
+		serializeEnabledSecurityControlIdentifierList(s, schemas.SecurityControlsConfiguration_EnabledSecurityControlIdentifiers, v.EnabledSecurityControlIdentifiers)
+	}
+	if v.SecurityControlCustomParameters != nil {
+		serializeSecurityControlCustomParametersList(s, schemas.SecurityControlsConfiguration_SecurityControlCustomParameters, v.SecurityControlCustomParameters)
+	}
 }
 func (v *SecurityControlsConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SecurityControlsConfiguration, func(s *smithy.Schema) error {
@@ -49572,7 +52991,9 @@ func (v *SecurityHubPolicy) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SecurityHubPolicy) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeEnabledStandardIdentifierList(s, schemas.SecurityHubPolicy_EnabledStandardIdentifiers, v.EnabledStandardIdentifiers)
+	if v.EnabledStandardIdentifiers != nil {
+		serializeEnabledStandardIdentifierList(s, schemas.SecurityHubPolicy_EnabledStandardIdentifiers, v.EnabledStandardIdentifiers)
+	}
 	if v.SecurityControlsConfiguration != nil {
 		s.WriteStruct(schemas.SecurityHubPolicy_SecurityControlsConfiguration)
 		v.SecurityControlsConfiguration.SerializeMembers(s)
@@ -49678,7 +53099,9 @@ func (v *SensitiveDataResult) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Category != nil {
 		s.WriteString(schemas.SensitiveDataResult_Category, *v.Category)
 	}
-	serializeSensitiveDataDetectionsList(s, schemas.SensitiveDataResult_Detections, v.Detections)
+	if v.Detections != nil {
+		serializeSensitiveDataDetectionsList(s, schemas.SensitiveDataResult_Detections, v.Detections)
+	}
 	if v.TotalCount != nil {
 		s.WriteInt64(schemas.SensitiveDataResult_TotalCount, *v.TotalCount)
 	}
@@ -49739,10 +53162,18 @@ func (v *Sequence) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Sequence) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeActorsList(s, schemas.Sequence_Actors, v.Actors)
-	serializeNetworkEndpointsList(s, schemas.Sequence_Endpoints, v.Endpoints)
-	serializeIndicatorsList(s, schemas.Sequence_SequenceIndicators, v.SequenceIndicators)
-	serializeSignalsList(s, schemas.Sequence_Signals, v.Signals)
+	if v.Actors != nil {
+		serializeActorsList(s, schemas.Sequence_Actors, v.Actors)
+	}
+	if v.Endpoints != nil {
+		serializeNetworkEndpointsList(s, schemas.Sequence_Endpoints, v.Endpoints)
+	}
+	if v.SequenceIndicators != nil {
+		serializeIndicatorsList(s, schemas.Sequence_SequenceIndicators, v.SequenceIndicators)
+	}
+	if v.Signals != nil {
+		serializeSignalsList(s, schemas.Sequence_Signals, v.Signals)
+	}
 	if v.Uid != nil {
 		s.WriteString(schemas.Sequence_Uid, *v.Uid)
 	}
@@ -50311,14 +53742,18 @@ func (v *Signal) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Signal) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeNonEmptyStringList(s, schemas.Signal_ActorIds, v.ActorIds)
+	if v.ActorIds != nil {
+		serializeNonEmptyStringList(s, schemas.Signal_ActorIds, v.ActorIds)
+	}
 	if v.Count != nil {
 		s.WriteInt32(schemas.Signal_Count, *v.Count)
 	}
 	if v.CreatedAt != nil {
 		s.WriteInt64(schemas.Signal_CreatedAt, *v.CreatedAt)
 	}
-	serializeNonEmptyStringList(s, schemas.Signal_EndpointIds, v.EndpointIds)
+	if v.EndpointIds != nil {
+		serializeNonEmptyStringList(s, schemas.Signal_EndpointIds, v.EndpointIds)
+	}
 	if v.FirstSeenAt != nil {
 		s.WriteInt64(schemas.Signal_FirstSeenAt, *v.FirstSeenAt)
 	}
@@ -50334,11 +53769,15 @@ func (v *Signal) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ProductArn != nil {
 		s.WriteString(schemas.Signal_ProductArn, *v.ProductArn)
 	}
-	serializeNonEmptyStringList(s, schemas.Signal_ResourceIds, v.ResourceIds)
+	if v.ResourceIds != nil {
+		serializeNonEmptyStringList(s, schemas.Signal_ResourceIds, v.ResourceIds)
+	}
 	if v.Severity != nil {
 		s.WriteFloat64(schemas.Signal_Severity, *v.Severity)
 	}
-	serializeIndicatorsList(s, schemas.Signal_SignalIndicators, v.SignalIndicators)
+	if v.SignalIndicators != nil {
+		serializeIndicatorsList(s, schemas.Signal_SignalIndicators, v.SignalIndicators)
+	}
 	if v.Title != nil {
 		s.WriteString(schemas.Signal_Title, *v.Title)
 	}
@@ -50393,6 +53832,156 @@ func (v *Signal) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Signal_UpdatedAt:
 			v.UpdatedAt = new(int64)
 			return d.ReadInt64(schemas.Signal_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// Enables the creation of criteria for software packages in Security Hub.
+type SoftwareCompositeFilter struct {
+
+	// Provides an additional level of filtering, creating a three-layer nested
+	// structure. The first layer is a CompositeFilters array with a CompositeOperator
+	// ( AND / OR ). The second layer is a CompositeFilter object that contains direct
+	// filters and NestedCompositeFilters . The third layer is NestedCompositeFilters ,
+	// which contains additional filter conditions.
+	NestedCompositeFilters []SoftwareCompositeFilter
+
+	// The logical operator used to combine multiple filter conditions.
+	Operator AllowedOperators
+
+	// Enables filtering based on string field values.
+	StringFilters []SoftwareStringFilter
+
+	noSmithyDocumentSerde
+}
+
+func (v *SoftwareCompositeFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SoftwareCompositeFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SoftwareCompositeFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NestedCompositeFilters != nil {
+		serializeSoftwareCompositeFilterList(s, schemas.SoftwareCompositeFilter_NestedCompositeFilters, v.NestedCompositeFilters)
+	}
+	if v.Operator != "" {
+		s.WriteString(schemas.SoftwareCompositeFilter_Operator, string(v.Operator))
+	}
+	if v.StringFilters != nil {
+		serializeSoftwareStringFilterList(s, schemas.SoftwareCompositeFilter_StringFilters, v.StringFilters)
+	}
+}
+func (v *SoftwareCompositeFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SoftwareCompositeFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SoftwareCompositeFilter_NestedCompositeFilters:
+			return deserializeSoftwareCompositeFilterList(d, schemas.SoftwareCompositeFilter_NestedCompositeFilters, &v.NestedCompositeFilters)
+		case schemas.SoftwareCompositeFilter_Operator:
+			var ev string
+			if err := d.ReadString(schemas.SoftwareCompositeFilter_Operator, &ev); err != nil {
+				return err
+			}
+			v.Operator = AllowedOperators(ev)
+			return nil
+		case schemas.SoftwareCompositeFilter_StringFilters:
+			return deserializeSoftwareStringFilterList(d, schemas.SoftwareCompositeFilter_StringFilters, &v.StringFilters)
+		}
+		return nil
+	})
+}
+
+// Enables filtering of software packages and the resources that contain them.
+type SoftwareFilters struct {
+
+	// A collection of complex filtering conditions that can be applied to software
+	// packages.
+	CompositeFilters []SoftwareCompositeFilter
+
+	// The logical operator used to combine multiple filter conditions in the
+	// structure.
+	CompositeOperator AllowedOperators
+
+	noSmithyDocumentSerde
+}
+
+func (v *SoftwareFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SoftwareFilters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SoftwareFilters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CompositeFilters != nil {
+		serializeSoftwareCompositeFilterList(s, schemas.SoftwareFilters_CompositeFilters, v.CompositeFilters)
+	}
+	if v.CompositeOperator != "" {
+		s.WriteString(schemas.SoftwareFilters_CompositeOperator, string(v.CompositeOperator))
+	}
+}
+func (v *SoftwareFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SoftwareFilters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SoftwareFilters_CompositeFilters:
+			return deserializeSoftwareCompositeFilterList(d, schemas.SoftwareFilters_CompositeFilters, &v.CompositeFilters)
+		case schemas.SoftwareFilters_CompositeOperator:
+			var ev string
+			if err := d.ReadString(schemas.SoftwareFilters_CompositeOperator, &ev); err != nil {
+				return err
+			}
+			v.CompositeOperator = AllowedOperators(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Defines the configuration for organizing and categorizing software packages
+// installed on your resources.
+type SoftwareGroupByRule struct {
+
+	// Specifies the attribute that software statistics should be grouped by.
+	//
+	// This member is required.
+	GroupByField SoftwareGroupByField
+
+	// The criteria used to select the software packages included in the statistics.
+	// You can nest composite filters up to three levels deep.
+	Filters *SoftwareFilters
+
+	noSmithyDocumentSerde
+}
+
+func (v *SoftwareGroupByRule) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SoftwareGroupByRule)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SoftwareGroupByRule) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Filters != nil {
+		s.WriteStruct(schemas.SoftwareGroupByRule_Filters)
+		v.Filters.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.GroupByField != "" {
+		s.WriteString(schemas.SoftwareGroupByRule_GroupByField, string(v.GroupByField))
+	}
+}
+func (v *SoftwareGroupByRule) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SoftwareGroupByRule, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SoftwareGroupByRule_Filters:
+			v.Filters = &SoftwareFilters{}
+			return v.Filters.Deserialize(d)
+		case schemas.SoftwareGroupByRule_GroupByField:
+			var ev string
+			if err := d.ReadString(schemas.SoftwareGroupByRule_GroupByField, &ev); err != nil {
+				return err
+			}
+			v.GroupByField = SoftwareGroupByField(ev)
+			return nil
 		}
 		return nil
 	})
@@ -50521,6 +54110,273 @@ func (v *SoftwarePackage) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Provides information about a resource that contains a software package.
+type SoftwareResourceResult struct {
+
+	// The Amazon Web Services account that recorded the resource data in Security Hub.
+	//
+	// This member is required.
+	AccountId *string
+
+	// The Amazon Web Services Region that recorded the resource data in Security Hub.
+	//
+	// This member is required.
+	Region *string
+
+	// The unique identifier for a resource.
+	//
+	// This member is required.
+	ResourceId *string
+
+	// The type of resource, for example AWS::EC2::Instance or AWS::Lambda::Function .
+	//
+	// This member is required.
+	ResourceType *string
+
+	// The cloud partition where the resource exists. For Amazon Web Services, valid
+	// values include aws , aws-cn , and aws-us-gov . This field isn't returned for
+	// cloud providers that don't use partitions.
+	ResourceCloudPartition *string
+
+	// The identifier of the cloud account that owns the resource. For Amazon Web
+	// Services resources, this is the Amazon Web Services account ID. For Azure
+	// resources, this is the Azure subscription ID.
+	ResourceOwnerAccountId *string
+
+	// The identifier of the cloud organization that owns the resource. For Amazon Web
+	// Services resources, this is the Organizations ID. For Azure resources, this is
+	// the Azure tenant ID.
+	ResourceOwnerOrgId *string
+
+	// The cloud provider where the resource exists. Valid values are AWS and Azure .
+	ResourceProvider *string
+
+	// The native cloud region where the resource is located. For Amazon Web Services,
+	// this is an Amazon Web Services Region (for example, us-east-1 ). For Azure
+	// resources, this is the Azure region (for example, westus2 ).
+	ResourceRegion *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SoftwareResourceResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SoftwareResourceResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SoftwareResourceResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.SoftwareResourceResult_AccountId, *v.AccountId)
+	}
+	if v.Region != nil {
+		s.WriteString(schemas.SoftwareResourceResult_Region, *v.Region)
+	}
+	if v.ResourceCloudPartition != nil {
+		s.WriteString(schemas.SoftwareResourceResult_ResourceCloudPartition, *v.ResourceCloudPartition)
+	}
+	if v.ResourceId != nil {
+		s.WriteString(schemas.SoftwareResourceResult_ResourceId, *v.ResourceId)
+	}
+	if v.ResourceOwnerAccountId != nil {
+		s.WriteString(schemas.SoftwareResourceResult_ResourceOwnerAccountId, *v.ResourceOwnerAccountId)
+	}
+	if v.ResourceOwnerOrgId != nil {
+		s.WriteString(schemas.SoftwareResourceResult_ResourceOwnerOrgId, *v.ResourceOwnerOrgId)
+	}
+	if v.ResourceProvider != nil {
+		s.WriteString(schemas.SoftwareResourceResult_ResourceProvider, *v.ResourceProvider)
+	}
+	if v.ResourceRegion != nil {
+		s.WriteString(schemas.SoftwareResourceResult_ResourceRegion, *v.ResourceRegion)
+	}
+	if v.ResourceType != nil {
+		s.WriteString(schemas.SoftwareResourceResult_ResourceType, *v.ResourceType)
+	}
+}
+func (v *SoftwareResourceResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SoftwareResourceResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SoftwareResourceResult_AccountId:
+			v.AccountId = new(string)
+			return d.ReadString(schemas.SoftwareResourceResult_AccountId, v.AccountId)
+		case schemas.SoftwareResourceResult_Region:
+			v.Region = new(string)
+			return d.ReadString(schemas.SoftwareResourceResult_Region, v.Region)
+		case schemas.SoftwareResourceResult_ResourceCloudPartition:
+			v.ResourceCloudPartition = new(string)
+			return d.ReadString(schemas.SoftwareResourceResult_ResourceCloudPartition, v.ResourceCloudPartition)
+		case schemas.SoftwareResourceResult_ResourceId:
+			v.ResourceId = new(string)
+			return d.ReadString(schemas.SoftwareResourceResult_ResourceId, v.ResourceId)
+		case schemas.SoftwareResourceResult_ResourceOwnerAccountId:
+			v.ResourceOwnerAccountId = new(string)
+			return d.ReadString(schemas.SoftwareResourceResult_ResourceOwnerAccountId, v.ResourceOwnerAccountId)
+		case schemas.SoftwareResourceResult_ResourceOwnerOrgId:
+			v.ResourceOwnerOrgId = new(string)
+			return d.ReadString(schemas.SoftwareResourceResult_ResourceOwnerOrgId, v.ResourceOwnerOrgId)
+		case schemas.SoftwareResourceResult_ResourceProvider:
+			v.ResourceProvider = new(string)
+			return d.ReadString(schemas.SoftwareResourceResult_ResourceProvider, v.ResourceProvider)
+		case schemas.SoftwareResourceResult_ResourceRegion:
+			v.ResourceRegion = new(string)
+			return d.ReadString(schemas.SoftwareResourceResult_ResourceRegion, v.ResourceRegion)
+		case schemas.SoftwareResourceResult_ResourceType:
+			v.ResourceType = new(string)
+			return d.ReadString(schemas.SoftwareResourceResult_ResourceType, v.ResourceType)
+		}
+		return nil
+	})
+}
+
+// Provides information about a software package installed on one or more of your
+// resources.
+type SoftwareResult struct {
+
+	// The name of the software package.
+	//
+	// This member is required.
+	PackageName *string
+
+	// The type of the software package, for example operating-system , application ,
+	// or library .
+	//
+	// This member is required.
+	PackageType *string
+
+	// The number of resources that contain this software package. To list these
+	// resources, call GetSoftwareResourcesV2 .
+	//
+	// This member is required.
+	ResourceCount *int32
+
+	// The version of the software package.
+	PackageVersion *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SoftwareResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SoftwareResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SoftwareResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PackageName != nil {
+		s.WriteString(schemas.SoftwareResult_PackageName, *v.PackageName)
+	}
+	if v.PackageType != nil {
+		s.WriteString(schemas.SoftwareResult_PackageType, *v.PackageType)
+	}
+	if v.PackageVersion != nil {
+		s.WriteString(schemas.SoftwareResult_PackageVersion, *v.PackageVersion)
+	}
+	if v.ResourceCount != nil {
+		s.WriteInt32(schemas.SoftwareResult_ResourceCount, *v.ResourceCount)
+	}
+}
+func (v *SoftwareResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SoftwareResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SoftwareResult_PackageName:
+			v.PackageName = new(string)
+			return d.ReadString(schemas.SoftwareResult_PackageName, v.PackageName)
+		case schemas.SoftwareResult_PackageType:
+			v.PackageType = new(string)
+			return d.ReadString(schemas.SoftwareResult_PackageType, v.PackageType)
+		case schemas.SoftwareResult_PackageVersion:
+			v.PackageVersion = new(string)
+			return d.ReadString(schemas.SoftwareResult_PackageVersion, v.PackageVersion)
+		case schemas.SoftwareResult_ResourceCount:
+			v.ResourceCount = new(int32)
+			return d.ReadInt32(schemas.SoftwareResult_ResourceCount, v.ResourceCount)
+		}
+		return nil
+	})
+}
+
+// Defines the data boundary for a software query. Scopes determine which
+// organizational units or organizations to retrieve data from.
+type SoftwareScopes struct {
+
+	// A list of Organizations scopes to include in the query results. Each entry in
+	// the list specifies an organization or organizational unit to include for the
+	// delegated administrator's account. If the list specifies multiple entries, the
+	// entries are combined using OR logic.
+	AwsOrganizations []AwsOrganizationScope
+
+	noSmithyDocumentSerde
+}
+
+func (v *SoftwareScopes) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SoftwareScopes)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SoftwareScopes) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AwsOrganizations != nil {
+		serializeAwsOrganizationScopeList(s, schemas.SoftwareScopes_AwsOrganizations, v.AwsOrganizations)
+	}
+}
+func (v *SoftwareScopes) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SoftwareScopes, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SoftwareScopes_AwsOrganizations:
+			return deserializeAwsOrganizationScopeList(d, schemas.SoftwareScopes_AwsOrganizations, &v.AwsOrganizations)
+		}
+		return nil
+	})
+}
+
+// Enables filtering of software packages based on string field values.
+type SoftwareStringFilter struct {
+
+	// The name of the field.
+	FieldName SoftwareStringField
+
+	// The string value and comparison operator to filter on. Supported comparisons
+	// are EQUALS , NOT_EQUALS , PREFIX , and PREFIX_NOT_EQUALS .
+	Filter *StringFilter
+
+	noSmithyDocumentSerde
+}
+
+func (v *SoftwareStringFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SoftwareStringFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SoftwareStringFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FieldName != "" {
+		s.WriteString(schemas.SoftwareStringFilter_FieldName, string(v.FieldName))
+	}
+	if v.Filter != nil {
+		s.WriteStruct(schemas.SoftwareStringFilter_Filter)
+		v.Filter.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *SoftwareStringFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SoftwareStringFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SoftwareStringFilter_FieldName:
+			var ev string
+			if err := d.ReadString(schemas.SoftwareStringFilter_FieldName, &ev); err != nil {
+				return err
+			}
+			v.FieldName = SoftwareStringField(ev)
+			return nil
+		case schemas.SoftwareStringFilter_Filter:
+			v.Filter = &StringFilter{}
+			return v.Filter.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // A collection of finding attributes used to sort findings.
 type SortCriterion struct {
 
@@ -50583,8 +54439,8 @@ type Standard struct {
 	// The name of the standard.
 	Name *string
 
-	// The cloud provider whose resources the standard evaluates. For example, AWS or
-	// Azure .
+	// The cloud provider whose resources the standard evaluates. For example, AWS ,
+	// Azure , or GCP .
 	Provider StandardsProvider
 
 	// The ARN of the standard.
@@ -50720,7 +54576,9 @@ func (v *StandardsControl) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DisabledReason != nil {
 		s.WriteString(schemas.StandardsControl_DisabledReason, *v.DisabledReason)
 	}
-	serializeRelatedRequirementsList(s, schemas.StandardsControl_RelatedRequirements, v.RelatedRequirements)
+	if v.RelatedRequirements != nil {
+		serializeRelatedRequirementsList(s, schemas.StandardsControl_RelatedRequirements, v.RelatedRequirements)
+	}
 	if v.RemediationUrl != nil {
 		s.WriteString(schemas.StandardsControl_RemediationUrl, *v.RemediationUrl)
 	}
@@ -50845,7 +54703,9 @@ func (v *StandardsControlAssociationDetail) SerializeMembers(s smithy.ShapeSeria
 	if v.AssociationStatus != "" {
 		s.WriteString(schemas.StandardsControlAssociationDetail_AssociationStatus, string(v.AssociationStatus))
 	}
-	serializeRelatedRequirementsList(s, schemas.StandardsControlAssociationDetail_RelatedRequirements, v.RelatedRequirements)
+	if v.RelatedRequirements != nil {
+		serializeRelatedRequirementsList(s, schemas.StandardsControlAssociationDetail_RelatedRequirements, v.RelatedRequirements)
+	}
 	if v.SecurityControlArn != nil {
 		s.WriteString(schemas.StandardsControlAssociationDetail_SecurityControlArn, *v.SecurityControlArn)
 	}
@@ -50855,7 +54715,9 @@ func (v *StandardsControlAssociationDetail) SerializeMembers(s smithy.ShapeSeria
 	if v.StandardsArn != nil {
 		s.WriteString(schemas.StandardsControlAssociationDetail_StandardsArn, *v.StandardsArn)
 	}
-	serializeStandardsControlArnList(s, schemas.StandardsControlAssociationDetail_StandardsControlArns, v.StandardsControlArns)
+	if v.StandardsControlArns != nil {
+		serializeStandardsControlArnList(s, schemas.StandardsControlAssociationDetail_StandardsControlArns, v.StandardsControlArns)
+	}
 	if v.StandardsControlDescription != nil {
 		s.WriteString(schemas.StandardsControlAssociationDetail_StandardsControlDescription, *v.StandardsControlDescription)
 	}
@@ -51019,7 +54881,9 @@ func (v *StandardsControlAssociationSummary) SerializeMembers(s smithy.ShapeSeri
 	if v.AssociationStatus != "" {
 		s.WriteString(schemas.StandardsControlAssociationSummary_AssociationStatus, string(v.AssociationStatus))
 	}
-	serializeRelatedRequirementsList(s, schemas.StandardsControlAssociationSummary_RelatedRequirements, v.RelatedRequirements)
+	if v.RelatedRequirements != nil {
+		serializeRelatedRequirementsList(s, schemas.StandardsControlAssociationSummary_RelatedRequirements, v.RelatedRequirements)
+	}
 	if v.SecurityControlArn != nil {
 		s.WriteString(schemas.StandardsControlAssociationSummary_SecurityControlArn, *v.SecurityControlArn)
 	}
@@ -51272,8 +55136,8 @@ type StandardsSubscription struct {
 	// This member is required.
 	StandardsSubscriptionArn *string
 
-	// The cloud provider whose resources the standard evaluates. For example, AWS or
-	// Azure .
+	// The cloud provider whose resources the standard evaluates. For example, AWS ,
+	// Azure , or GCP .
 	Provider StandardsProvider
 
 	// Specifies whether you can retrieve information about and configure individual
@@ -51307,7 +55171,9 @@ func (v *StandardsSubscription) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.StandardsControlsUpdatable != "" {
 		s.WriteString(schemas.StandardsSubscription_StandardsControlsUpdatable, string(v.StandardsControlsUpdatable))
 	}
-	serializeStandardsInputParameterMap(s, schemas.StandardsSubscription_StandardsInput, v.StandardsInput)
+	if v.StandardsInput != nil {
+		serializeStandardsInputParameterMap(s, schemas.StandardsSubscription_StandardsInput, v.StandardsInput)
+	}
 	if v.StandardsStatus != "" {
 		s.WriteString(schemas.StandardsSubscription_StandardsStatus, string(v.StandardsStatus))
 	}
@@ -51385,7 +55251,9 @@ func (v *StandardsSubscriptionRequest) SerializeMembers(s smithy.ShapeSerializer
 	if v.StandardsArn != nil {
 		s.WriteString(schemas.StandardsSubscriptionRequest_StandardsArn, *v.StandardsArn)
 	}
-	serializeStandardsInputParameterMap(s, schemas.StandardsSubscriptionRequest_StandardsInput, v.StandardsInput)
+	if v.StandardsInput != nil {
+		serializeStandardsInputParameterMap(s, schemas.StandardsSubscriptionRequest_StandardsInput, v.StandardsInput)
+	}
 }
 func (v *StandardsSubscriptionRequest) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.StandardsSubscriptionRequest, func(s *smithy.Schema) error {
@@ -51450,7 +55318,9 @@ func (v *StatelessCustomPublishMetricAction) Serialize(s smithy.ShapeSerializer)
 }
 
 func (v *StatelessCustomPublishMetricAction) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeStatelessCustomPublishMetricActionDimensionsList(s, schemas.StatelessCustomPublishMetricAction_Dimensions, v.Dimensions)
+	if v.Dimensions != nil {
+		serializeStatelessCustomPublishMetricActionDimensionsList(s, schemas.StatelessCustomPublishMetricAction_Dimensions, v.Dimensions)
+	}
 }
 func (v *StatelessCustomPublishMetricAction) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.StatelessCustomPublishMetricAction, func(s *smithy.Schema) error {
@@ -51599,7 +55469,13 @@ type StringFilter struct {
 	//
 	//   - To search for values that include the filter value, use CONTAINS . For
 	//   example, the filter Title CONTAINS CloudFront matches findings that have a
-	//   Title that includes the string CloudFront.
+	//   Title that includes the string CloudFront .
+	//
+	//   - To search for values that contain a word matching the filter value,
+	//   regardless of case, use CONTAINS_WORD . For example, the filter Title
+	//   CONTAINS_WORD lambda matches a finding whose Title is GuardDuty Lambda
+	//   Protection , because the Title contains the word Lambda. Including special
+	//   characters in the filter value might produce unexpected search results.
 	//
 	//   - To search for values that exactly match the filter value, use EQUALS . For
 	//   example, the filter AwsAccountId EQUALS 123456789012 only matches findings
@@ -51739,7 +55615,9 @@ func (v *StringListConfigurationOptions) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *StringListConfigurationOptions) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeStringList(s, schemas.StringListConfigurationOptions_DefaultValue, v.DefaultValue)
+	if v.DefaultValue != nil {
+		serializeStringList(s, schemas.StringListConfigurationOptions_DefaultValue, v.DefaultValue)
+	}
 	if v.ExpressionDescription != nil {
 		s.WriteString(schemas.StringListConfigurationOptions_ExpressionDescription, *v.ExpressionDescription)
 	}
@@ -51860,7 +55738,9 @@ func (v *Threat) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Threat) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeFilePathList(s, schemas.Threat_FilePaths, v.FilePaths)
+	if v.FilePaths != nil {
+		serializeFilePathList(s, schemas.Threat_FilePaths, v.FilePaths)
+	}
 	if v.ItemCount != nil {
 		s.WriteInt32(schemas.Threat_ItemCount, *v.ItemCount)
 	}
@@ -52508,7 +56388,9 @@ func (v *UpdateAutomationRulesRequestItem) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *UpdateAutomationRulesRequestItem) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeActionList(s, schemas.UpdateAutomationRulesRequestItem_Actions, v.Actions)
+	if v.Actions != nil {
+		serializeActionList(s, schemas.UpdateAutomationRulesRequestItem_Actions, v.Actions)
+	}
 	if v.Criteria != nil {
 		s.WriteStruct(schemas.UpdateAutomationRulesRequestItem_Criteria)
 		v.Criteria.SerializeMembers(s)
@@ -52831,8 +56713,12 @@ func (v *Vulnerability) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Vulnerability) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeVulnerabilityCodeVulnerabilitiesList(s, schemas.Vulnerability_CodeVulnerabilities, v.CodeVulnerabilities)
-	serializeCvssList(s, schemas.Vulnerability_Cvss, v.Cvss)
+	if v.CodeVulnerabilities != nil {
+		serializeVulnerabilityCodeVulnerabilitiesList(s, schemas.Vulnerability_CodeVulnerabilities, v.CodeVulnerabilities)
+	}
+	if v.Cvss != nil {
+		serializeCvssList(s, schemas.Vulnerability_Cvss, v.Cvss)
+	}
 	if v.EpssScore != nil {
 		s.WriteFloat64(schemas.Vulnerability_EpssScore, *v.EpssScore)
 	}
@@ -52848,14 +56734,20 @@ func (v *Vulnerability) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LastKnownExploitAt != nil {
 		s.WriteString(schemas.Vulnerability_LastKnownExploitAt, *v.LastKnownExploitAt)
 	}
-	serializeStringList(s, schemas.Vulnerability_ReferenceUrls, v.ReferenceUrls)
-	serializeStringList(s, schemas.Vulnerability_RelatedVulnerabilities, v.RelatedVulnerabilities)
+	if v.ReferenceUrls != nil {
+		serializeStringList(s, schemas.Vulnerability_ReferenceUrls, v.ReferenceUrls)
+	}
+	if v.RelatedVulnerabilities != nil {
+		serializeStringList(s, schemas.Vulnerability_RelatedVulnerabilities, v.RelatedVulnerabilities)
+	}
 	if v.Vendor != nil {
 		s.WriteStruct(schemas.Vulnerability_Vendor)
 		v.Vendor.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeSoftwarePackageList(s, schemas.Vulnerability_VulnerablePackages, v.VulnerablePackages)
+	if v.VulnerablePackages != nil {
+		serializeSoftwarePackageList(s, schemas.Vulnerability_VulnerablePackages, v.VulnerablePackages)
+	}
 }
 func (v *Vulnerability) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Vulnerability, func(s *smithy.Schema) error {
@@ -52928,7 +56820,9 @@ func (v *VulnerabilityCodeVulnerabilities) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *VulnerabilityCodeVulnerabilities) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeTypeList(s, schemas.VulnerabilityCodeVulnerabilities_Cwes, v.Cwes)
+	if v.Cwes != nil {
+		serializeTypeList(s, schemas.VulnerabilityCodeVulnerabilities_Cwes, v.Cwes)
+	}
 	if v.FilePath != nil {
 		s.WriteStruct(schemas.VulnerabilityCodeVulnerabilities_FilePath)
 		v.FilePath.SerializeMembers(s)
@@ -53277,6 +57171,9 @@ func (*UnknownUnionMember) isCriteria()                        {}
 func (*UnknownUnionMember) isCspmProviderConfiguration()       {}
 func (*UnknownUnionMember) isCspmProviderDetail()              {}
 func (*UnknownUnionMember) isCspmProviderUpdateConfiguration() {}
+func (*UnknownUnionMember) isExportDestination()               {}
+func (*UnknownUnionMember) isExportOutput()                    {}
+func (*UnknownUnionMember) isExportOutputSummary()             {}
 func (*UnknownUnionMember) isParameterValue()                  {}
 func (*UnknownUnionMember) isPolicy()                          {}
 func (*UnknownUnionMember) isProviderConfiguration()           {}

@@ -1344,3 +1344,121 @@ func TestUnmarshalIndividualSetValues(t *testing.T) {
 		t.Errorf("expect value match\n%s", diff)
 	}
 }
+
+func TestDecodeDoublePointer(t *testing.T) {
+	type output struct {
+		Foo **int `dynamodbav:"Foo"`
+	}
+
+	number := 5
+	foo := &number
+
+	cases := []struct {
+		input       types.AttributeValue
+		expected    output
+		expectError bool
+	}{
+		{
+			input: &types.AttributeValueMemberM{
+				Value: nil,
+			},
+			expected: output{},
+		},
+		{
+			input: &types.AttributeValueMemberM{
+				Value: map[string]types.AttributeValue{},
+			},
+			expected: output{},
+		},
+		{
+			input: &types.AttributeValueMemberM{
+				Value: map[string]types.AttributeValue{
+					"Foo": nil,
+				},
+			},
+			expected: output{},
+		},
+		{
+			input: &types.AttributeValueMemberM{
+				Value: map[string]types.AttributeValue{
+					"Foo": &types.AttributeValueMemberNULL{
+						Value: true,
+					},
+				},
+			},
+			expected: output{},
+		},
+		{
+			input: &types.AttributeValueMemberM{
+				Value: map[string]types.AttributeValue{
+					"Foo": &types.AttributeValueMemberN{
+						Value: "5",
+					},
+				},
+			},
+			expected: output{
+				Foo: &foo,
+			},
+		},
+		{
+			input: &types.AttributeValueMemberM{
+				Value: map[string]types.AttributeValue{
+					"Foo": &types.AttributeValueMemberS{
+						Value: "5",
+					},
+				},
+			},
+			expectError: true,
+		},
+	}
+
+	for i, c := range cases {
+		t.Run(strconv.Itoa(i), func(t *testing.T) {
+			var actual output
+			err := Unmarshal(c.input, &actual)
+			if c.expectError && err == nil {
+				t.Error("expected error")
+				t.Fail()
+			}
+			if !c.expectError && err != nil {
+				t.Errorf("unexpected error: %v", err)
+				t.Fail()
+			}
+
+			if c.expectError && err != nil {
+				t.Logf("found expected error: %v", err)
+				return
+			}
+
+			if diff := cmpDiff(c.expected, actual); diff != "" {
+				t.Errorf("unexpected diff: %v", diff)
+			}
+		})
+	}
+}
+
+func TestUnmarshalBinaryIntoByteArray(t *testing.T) {
+	type myByte byte
+	cases := map[string]struct {
+		in       []byte
+		actual   interface{}
+		expected interface{}
+	}{
+		"same length":   {in: []byte{1, 2, 3}, actual: &[3]byte{}, expected: &[3]byte{1, 2, 3}},
+		"shorter value": {in: []byte{1, 2}, actual: &[3]byte{9, 9, 9}, expected: &[3]byte{1, 2, 0}},
+		"longer value":  {in: []byte{1, 2, 3, 4}, actual: &[3]byte{}, expected: &[3]byte{1, 2, 3}},
+		"named elem":    {in: []byte{1, 2}, actual: &[3]myByte{}, expected: &[3]myByte{1, 2, 0}},
+		"empty value":   {in: []byte{}, actual: &[2]byte{7, 7}, expected: &[2]byte{0, 0}},
+	}
+	for name, c := range cases {
+		t.Run(name, func(t *testing.T) {
+			err := Unmarshal(&types.AttributeValueMemberB{Value: c.in}, c.actual)
+			if err != nil {
+				t.Fatalf("expect no error, got %v", err)
+			}
+			if diff := cmpDiff(c.expected, c.actual); diff != "" {
+				t.Errorf("expect value match\n%s", diff)
+			}
+		})
+	}
+}

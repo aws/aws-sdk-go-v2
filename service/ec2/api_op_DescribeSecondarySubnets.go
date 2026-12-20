@@ -6,6 +6,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
@@ -38,29 +39,39 @@ type DescribeSecondarySubnetsInput struct {
 	// UnauthorizedOperation .
 	DryRun *bool
 
-	// The filters.
+	// The filters. The following are the possible values:
 	//
-	//   - ipv4-cidr-block-association.association-id - The association ID for an IPv4
+	//   - ipv4-cidr-block-association.association-id – The association ID for an IPv4
 	//   CIDR block associated with the secondary subnet.
 	//
-	//   - ipv4-cidr-block-association.cidr-block - An IPv4 CIDR block associated with
+	//   - ipv4-cidr-block-association.cidr-block – An IPv4 CIDR block associated with
 	//   the secondary subnet.
 	//
-	//   - ipv4-cidr-block-association.state - The state of an IPv4 CIDR block
+	//   - ipv4-cidr-block-association.state – The state of an IPv4 CIDR block
 	//   associated with the secondary subnet.
 	//
-	//   - owner-id - The ID of the Amazon Web Services account that owns the secondary
+	//   - ipv6-cidr-block-association.association-id – The association ID for an IPv6
+	//   CIDR block associated with the secondary subnet.
+	//
+	//   - ipv6-cidr-block-association.ipv6-cidr-block – An IPv6 CIDR block associated
+	//   with the secondary subnet.
+	//
+	//   - ipv6-cidr-block-association.state – The state of an IPv6 CIDR block
+	//   associated with the secondary subnet.
+	//
+	//   - owner-id – The ID of the Amazon Web Services account that owns the secondary
 	//   subnet.
 	//
-	//   - secondary-network-id - The ID of the secondary network.
+	//   - secondary-network-id – The ID of the secondary network.
 	//
-	//   - secondary-network-type - The type of the secondary network ( rdma ).
+	//   - secondary-network-type – The type of the secondary network ( rdma |
+	//   virtual-edge ).
 	//
-	//   - secondary-subnet-id - The ID of the secondary subnet.
+	//   - secondary-subnet-id – The ID of the secondary subnet.
 	//
-	//   - secondary-subnet-arn - The ARN of the secondary subnet.
+	//   - secondary-subnet-arn – The ARN of the secondary subnet.
 	//
-	//   - state - The state of the secondary subnet ( create-in-progress |
+	//   - state – The state of the secondary subnet ( create-in-progress |
 	//   create-complete | create-failed | delete-in-progress | delete-complete |
 	//   delete-failed ).
 	//
@@ -69,7 +80,7 @@ type DescribeSecondarySubnetsInput struct {
 	//   to find all resources that have a tag with the key Owner and the value TeamA ,
 	//   specify tag:Owner for the filter name and TeamA for the filter value.
 	//
-	//   - tag-key - The key of a tag assigned to the resource. Use this filter to find
+	//   - tag-key – The key of a tag assigned to the resource. Use this filter to find
 	//   all resources assigned a tag with a specific key, regardless of the tag value.
 	Filters []types.Filter
 
@@ -84,6 +95,30 @@ type DescribeSecondarySubnetsInput struct {
 	SecondarySubnetIds []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *DescribeSecondarySubnetsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeSecondarySubnetsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeSecondarySubnetsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.DescribeSecondarySubnetsRequest_DryRun, *v.DryRun)
+	}
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.DescribeSecondarySubnetsRequest_Filters, v.Filters)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.DescribeSecondarySubnetsRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeSecondarySubnetsRequest_NextToken, *v.NextToken)
+	}
+	if v.SecondarySubnetIds != nil {
+		serializeSecondarySubnetIdList(s, schemas.DescribeSecondarySubnetsRequest_SecondarySubnetIds, v.SecondarySubnetIds)
+	}
 }
 
 type DescribeSecondarySubnetsOutput struct {
@@ -101,13 +136,37 @@ type DescribeSecondarySubnetsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeSecondarySubnetsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeSecondarySubnetsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeSecondarySubnetsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeSecondarySubnetsResult_NextToken, *v.NextToken)
+	}
+	if v.SecondarySubnets != nil {
+		serializeSecondarySubnetList(s, schemas.DescribeSecondarySubnetsResult_SecondarySubnets, v.SecondarySubnets)
+	}
+}
+func (v *DescribeSecondarySubnetsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeSecondarySubnetsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeSecondarySubnetsResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeSecondarySubnetsResult_NextToken, v.NextToken)
+		case schemas.DescribeSecondarySubnetsResult_SecondarySubnets:
+			return deserializeSecondarySubnetList(d, schemas.DescribeSecondarySubnetsResult_SecondarySubnets, &v.SecondarySubnets)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeSecondarySubnetsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDescribeSecondarySubnets{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeSecondarySubnets, schemas.DescribeSecondarySubnetsRequest, schemas.DescribeSecondarySubnetsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDescribeSecondarySubnets{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeSecondarySubnets, schemas.DescribeSecondarySubnetsRequest, schemas.DescribeSecondarySubnetsResult), output: &DescribeSecondarySubnetsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 
@@ -323,6 +382,27 @@ func secondarySubnetCreateCompleteStateRetryable(ctx context.Context, input *Des
 
 		if match {
 			return false, nil
+		}
+	}
+
+	if err == nil {
+		v1 := output.SecondarySubnets
+		var v2 []types.SecondarySubnetState
+		for _, v := range v1 {
+			v3 := v.State
+			v2 = append(v2, v3)
+		}
+		expectedValue := "create-failed"
+		var match bool
+		for _, v := range v2 {
+			if string(v) == expectedValue {
+				match = true
+				break
+			}
+		}
+
+		if match {
+			return false, fmt.Errorf("waiter state transitioned to Failure")
 		}
 	}
 

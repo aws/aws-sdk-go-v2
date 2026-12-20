@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"SseConnectTransitGatewayAttachment":{"CreatedAt":946684800,"OwnerAccountId":"__OwnerAccountId__","SseConnectId":"__SseConnectId__","SseConnectTransitGatewayAttachmentArn":"__SseConnectTransitGatewayAttachmentArn__","SseConnectTransitGatewayAttachmentId":"__SseConnectTransitGatewayAttachmentId__","State":"CREATING","StateReason":{"Code":"TRANSIT_GATEWAY_OWNER_REJECTED","Message":"__Message__"},"Tags":[{"Key":"__Key__","Value":"__Value__"},{"Key":"__Key__","Value":"__Value__"}],"TransitGatewayArn":"__TransitGatewayArn__","TransitGatewayAttachmentId":"__TransitGatewayAttachmentId__","UpdatedAt":946684800}}

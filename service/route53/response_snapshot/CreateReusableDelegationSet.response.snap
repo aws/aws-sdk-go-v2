@@ -1,0 +1,5 @@
+200
+Content-Type: application/xml
+Location: __Location__
+
+<CreateReusableDelegationSetResponse xmlns="https://route53.amazonaws.com/doc/2013-04-01/"><DelegationSet><CallerReference>__CallerReference__</CallerReference><Id>__Id__</Id><NameServers><NameServer>__Member__</NameServer><NameServer>__Member__</NameServer></NameServers></DelegationSet></CreateReusableDelegationSetResponse>

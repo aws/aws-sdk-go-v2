@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<RestoreSnapshotTierResponse><isPermanentRestore>true</isPermanentRestore><restoreDuration>1</restoreDuration><restoreStartTime>2000-01-01T00:00:00Z</restoreStartTime><snapshotId>__SnapshotId__</snapshotId></RestoreSnapshotTierResponse>

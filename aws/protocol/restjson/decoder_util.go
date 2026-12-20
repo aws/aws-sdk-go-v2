@@ -12,6 +12,8 @@ import (
 // json body. These members are optionally available, and the function
 // returns the value of member if it is available. This function is useful to
 // identify the error code, msg in a REST JSON error response.
+//
+// Deprecated: Generated clients no longer use this.
 func GetErrorInfo(decoder *json.Decoder) (errorType string, message string, err error) {
 	var errInfo struct {
 		Code    string
@@ -52,6 +54,8 @@ func GetErrorInfo(decoder *json.Decoder) (errorType string, message string, err 
 // contents before the first : character in the value.
 // If a # character is present, then take only the contents after the
 // first # character in the value.
+//
+// Deprecated: Generated clients no longer use this.
 func SanitizeErrorCode(errorCode string) string {
 	if strings.ContainsAny(errorCode, ":") {
 		errorCode = strings.SplitN(errorCode, ":", 2)[0]
@@ -68,6 +72,8 @@ func SanitizeErrorCode(errorCode string) string {
 // Takes in json decoder, and error Code string as args. The function retrieves error message
 // and error code from the decoder body. If errorCode of length greater than 0 is passed in as
 // an argument, it is used instead.
+//
+// Deprecated: Generated clients no longer use this.
 func GetSmithyGenericAPIError(decoder *json.Decoder, errorCode string) (*smithy.GenericAPIError, error) {
 	errorType, message, err := GetErrorInfo(decoder)
 	if err != nil {

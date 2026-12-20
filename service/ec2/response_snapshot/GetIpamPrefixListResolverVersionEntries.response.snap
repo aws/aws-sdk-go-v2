@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetIpamPrefixListResolverVersionEntriesResponse><entrySet><item><cidr>__Cidr__</cidr></item><item><cidr>__Cidr__</cidr></item></entrySet><nextToken>__NextToken__</nextToken></GetIpamPrefixListResolverVersionEntriesResponse>

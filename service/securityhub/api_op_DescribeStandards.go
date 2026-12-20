@@ -43,7 +43,8 @@ type DescribeStandardsInput struct {
 	NextToken *string
 
 	// A list of cloud providers to filter the standards by. For example, specify Azure
-	// to return only standards that evaluate Azure resources.
+	// to return only standards that evaluate Azure resources, or GCP to return only
+	// standards that evaluate GCP resources.
 	Providers []types.StandardsProvider
 
 	noSmithyDocumentSerde
@@ -62,7 +63,9 @@ func (v *DescribeStandardsInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.NextToken != nil {
 		s.WriteString(schemas.DescribeStandardsRequest_NextToken, *v.NextToken)
 	}
-	serializeStandardsProviders(s, schemas.DescribeStandardsRequest_Providers, v.Providers)
+	if v.Providers != nil {
+		serializeStandardsProviders(s, schemas.DescribeStandardsRequest_Providers, v.Providers)
+	}
 }
 
 type DescribeStandardsOutput struct {
@@ -89,7 +92,9 @@ func (v *DescribeStandardsOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.NextToken != nil {
 		s.WriteString(schemas.DescribeStandardsResponse_NextToken, *v.NextToken)
 	}
-	serializeStandards(s, schemas.DescribeStandardsResponse_Standards, v.Standards)
+	if v.Standards != nil {
+		serializeStandards(s, schemas.DescribeStandardsResponse_Standards, v.Standards)
+	}
 }
 func (v *DescribeStandardsOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DescribeStandardsResponse, func(s *smithy.Schema) error {

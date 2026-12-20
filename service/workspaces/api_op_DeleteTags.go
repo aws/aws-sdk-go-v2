@@ -29,7 +29,9 @@ type DeleteTagsInput struct {
 
 	// The identifier of the WorkSpaces resource. The supported resource types are
 	// WorkSpaces, registered directories, images, custom bundles, IP access control
-	// groups, and connection aliases.
+	// groups, connection aliases, agentic persona configurations, agentic contexts
+	// (Markdown content files for agents), WorkSpace-enforced policies, and
+	// agent-enforced policies.
 	//
 	// This member is required.
 	ResourceId *string
@@ -52,7 +54,9 @@ func (v *DeleteTagsInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ResourceId != nil {
 		s.WriteString(schemas.DeleteTagsRequest_ResourceId, *v.ResourceId)
 	}
-	serializeTagKeyList(s, schemas.DeleteTagsRequest_TagKeys, v.TagKeys)
+	if v.TagKeys != nil {
+		serializeTagKeyList(s, schemas.DeleteTagsRequest_TagKeys, v.TagKeys)
+	}
 }
 
 type DeleteTagsOutput struct {
@@ -92,6 +96,9 @@ func (c *Client) addOperationDeleteTagsMiddlewares(stack *middleware.Stack, opti
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

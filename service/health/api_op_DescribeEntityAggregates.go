@@ -34,6 +34,9 @@ type DescribeEntityAggregatesInput struct {
 	// "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"
 	EventArns []string
 
+	// Values to narrow the results returned.
+	Filter *types.EntityAggregateFilter
+
 	noSmithyDocumentSerde
 }
 
@@ -44,7 +47,14 @@ func (v *DescribeEntityAggregatesInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DescribeEntityAggregatesInput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeEventArnsList(s, schemas.DescribeEntityAggregatesRequest_eventArns, v.EventArns)
+	if v.EventArns != nil {
+		serializeEventArnsList(s, schemas.DescribeEntityAggregatesRequest_eventArns, v.EventArns)
+	}
+	if v.Filter != nil {
+		s.WriteStruct(schemas.DescribeEntityAggregatesRequest_filter)
+		v.Filter.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 
 type DescribeEntityAggregatesOutput struct {
@@ -65,7 +75,9 @@ func (v *DescribeEntityAggregatesOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DescribeEntityAggregatesOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeEntityAggregateList(s, schemas.DescribeEntityAggregatesResponse_entityAggregates, v.EntityAggregates)
+	if v.EntityAggregates != nil {
+		serializeEntityAggregateList(s, schemas.DescribeEntityAggregatesResponse_entityAggregates, v.EntityAggregates)
+	}
 }
 func (v *DescribeEntityAggregatesOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DescribeEntityAggregatesResponse, func(s *smithy.Schema) error {
@@ -91,6 +103,9 @@ func (c *Client) addOperationDescribeEntityAggregatesMiddlewares(stack *middlewa
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

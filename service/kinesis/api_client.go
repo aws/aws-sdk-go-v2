@@ -16,6 +16,7 @@ import (
 	internalauth "github.com/aws/aws-sdk-go-v2/internal/auth"
 	internalauthsmithy "github.com/aws/aws-sdk-go-v2/internal/auth/smithy"
 	internalConfig "github.com/aws/aws-sdk-go-v2/internal/configsources"
+	internalcontext "github.com/aws/aws-sdk-go-v2/internal/context"
 	"github.com/aws/aws-sdk-go-v2/internal/timeouts"
 	"github.com/aws/aws-sdk-go-v2/service/kinesis/schemas"
 	smithy "github.com/aws/smithy-go"
@@ -223,6 +224,8 @@ func New(options Options, optFns ...func(*Options)) *Client {
 	finalizeRetryMaxAttempts(&options)
 
 	ignoreAnonymousAuth(&options)
+
+	wrapCredentialsCache(&options)
 
 	wrapWithAnonymousAuth(&options)
 
@@ -488,21 +491,33 @@ func (m *deserializeResponseMiddleware) HandleDeserialize(
 	middleware.DeserializeOutput, middleware.Metadata, error,
 ) {
 	out, md, err := next.HandleDeserialize(ctx, in)
-	if err != nil {
-		return out, md, err
-	}
 
 	resp, ok := out.RawResponse.(*smithyhttp.Response)
 	if !ok {
+		if err != nil {
+			// Transport-level failure with no HTTP response to close.
+			return out, md, err
+		}
 		return out, md, &smithy.DeserializationError{Err: fmt.Errorf("unknown transport type %T", out.RawResponse)}
 	}
 
-	// Event streams close their own body in the event stream deserializer.
+	// Close the response body on return. CloseResponseBody keeps the body
+	// open only for a successful caller-owned stream (a streaming payload
+	// with a nil error); on any error -- including one surfaced by an
+	// interceptor that runs after OperationDeserializer (after transmit or
+	// before deserialization) -- it closes the received body. Registering
+	// this before the error check below is what covers those interceptor
+	// aborts. Event streams close their own body in the event stream
+	// deserializer.
 	if !m.operationSchema.IsInputEventStream() && !m.operationSchema.IsOutputEventStream() {
 		_, isStreamingPayload := m.output.(smithy.StreamingOutput)
 		defer func() {
 			smithyhttp.CloseResponseBody(ctx, resp, isStreamingPayload, err)
 		}()
+	}
+
+	if err != nil {
+		return out, md, err
 	}
 
 	_, span := tracing.StartSpan(ctx, "OperationDeserializer")
@@ -815,6 +830,21 @@ func addRetry(stack *middleware.Stack, o Options, c *Client) error {
 		return err
 	}
 	return nil
+}
+
+func addSetLongPollingContext(stack *middleware.Stack, options Options) error {
+	return stack.Initialize.Add(&setLongPollingContextMiddleware{}, middleware.Before)
+}
+
+type setLongPollingContextMiddleware struct{}
+
+func (*setLongPollingContextMiddleware) ID() string { return "SetLongPollingContext" }
+
+func (*setLongPollingContextMiddleware) HandleInitialize(
+	ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler,
+) (middleware.InitializeOutput, middleware.Metadata, error) {
+	ctx = internalcontext.SetIsLongPolling(ctx, true)
+	return next.HandleInitialize(ctx, in)
 }
 
 // resolves dual-stack endpoint configuration

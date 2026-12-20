@@ -316,6 +316,35 @@ func TestCheckRequestSnapshot_AddDirectQueryDataSource(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_AddReplicationPeer(t *testing.T) {
+	input := &AddReplicationPeerInput{
+		DomainName:    ptr.String("__DomainName__"),
+		PeerDomainArn: ptr.String("__PeerDomainArn__"),
+		DryRun:        ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.AddReplicationPeer(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AddReplicationPeer"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_AddTags(t *testing.T) {
 	input := &AddTagsInput{
 		ARN: ptr.String("__ARN__"),
@@ -543,6 +572,34 @@ func TestCheckRequestSnapshot_CancelDomainConfigChange(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_CancelIngestionJob(t *testing.T) {
+	input := &CancelIngestionJobInput{
+		DomainName:     ptr.String("__DomainName__"),
+		IngestionJobId: ptr.String("__IngestionJobId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CancelIngestionJob(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CancelIngestionJob"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_CancelServiceSoftwareUpdate(t *testing.T) {
 	input := &CancelServiceSoftwareUpdateInput{
 		DomainName: ptr.String("__DomainName__"),
@@ -566,6 +623,38 @@ func TestCheckRequestSnapshot_CancelServiceSoftwareUpdate(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CancelServiceSoftwareUpdate"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CompareDomainConfiguration(t *testing.T) {
+	input := &CompareDomainConfigurationInput{
+		SourceDomainArn: ptr.String("__SourceDomainArn__"),
+		TargetDomainArn: ptr.String("__TargetDomainArn__"),
+		Categories: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CompareDomainConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CompareDomainConfiguration"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -706,8 +795,9 @@ func TestCheckRequestSnapshot_CreateDomain(t *testing.T) {
 			RoleArn:        ptr.String("__RoleArn__"),
 		},
 		EncryptionAtRestOptions: &types.EncryptionAtRestOptions{
-			Enabled:  ptr.Bool(true),
-			KmsKeyId: ptr.String("__KmsKeyId__"),
+			Enabled:        ptr.Bool(true),
+			KmsKeyId:       ptr.String("__KmsKeyId__"),
+			EncryptionMode: types.EncryptionMode("DISK"),
 		},
 		NodeToNodeEncryptionOptions: &types.NodeToNodeEncryptionOptions{
 			Enabled: ptr.Bool(true),
@@ -719,6 +809,17 @@ func TestCheckRequestSnapshot_CreateDomain(t *testing.T) {
 			"key0": {
 				CloudWatchLogsLogGroupArn: ptr.String("__CloudWatchLogsLogGroupArn__"),
 				Enabled:                   ptr.Bool(true),
+			},
+		},
+		CatalogOptions: &types.CatalogOptions{
+			Enabled: ptr.Bool(true),
+			Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+				Value: types.ServiceManagedS3TablesCatalog{
+					EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+						Enabled:   ptr.Bool(true),
+						KmsKeyArn: ptr.String("__KmsKeyArn__"),
+					},
+				},
 			},
 		},
 		DomainEndpointOptions: &types.DomainEndpointOptions{
@@ -884,6 +985,111 @@ func TestCheckRequestSnapshot_CreateIndex(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateIndex"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateIngestionJob(t *testing.T) {
+	input := &CreateIngestionJobInput{
+		DomainName:       ptr.String("__DomainName__"),
+		IngestionJobName: ptr.String("__IngestionJobName__"),
+		IndexName:        ptr.String("__IndexName__"),
+		FailureIndexName: ptr.String("__FailureIndexName__"),
+		Source: &types.IngestionJobSource{
+			S3: &types.IngestionJobS3Source{
+				Bucket:               ptr.String("__Bucket__"),
+				BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+				KeyPrefix:            ptr.String("__KeyPrefix__"),
+			},
+		},
+		TagList: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateIngestionJob(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateIngestionJob"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateIngestionStream(t *testing.T) {
+	input := &CreateIngestionStreamInput{
+		DomainName:          ptr.String("__DomainName__"),
+		IngestionStreamName: ptr.String("__IngestionStreamName__"),
+		IndexName:           ptr.String("__IndexName__"),
+		FailureIndexName:    ptr.String("__FailureIndexName__"),
+		Source: &types.IngestionStreamSource{
+			S3: &types.IngestionStreamS3Source{
+				SqsArn: ptr.String("__SqsArn__"),
+				Buckets: []types.IngestionStreamBucketConfig{
+					{
+						Bucket:               ptr.String("__Bucket__"),
+						BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						InitialScan:          types.IngestionInitialScan("ENABLED"),
+					},
+					{
+						Bucket:               ptr.String("__Bucket__"),
+						BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						InitialScan:          types.IngestionInitialScan("ENABLED"),
+					},
+				},
+			},
+		},
+		RoleArn: ptr.String("__RoleArn__"),
+		TagList: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateIngestionStream(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateIngestionStream"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1186,6 +1392,34 @@ func TestCheckRequestSnapshot_DeleteIndex(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DeleteIngestionStream(t *testing.T) {
+	input := &DeleteIngestionStreamInput{
+		DomainName:        ptr.String("__DomainName__"),
+		IngestionStreamId: ptr.String("__IngestionStreamId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteIngestionStream(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteIngestionStream"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DeleteOutboundConnection(t *testing.T) {
 	input := &DeleteOutboundConnectionInput{
 		ConnectionId: ptr.String("__ConnectionId__"),
@@ -1484,6 +1718,33 @@ func TestCheckRequestSnapshot_DescribeDomainNodes(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeDomainNodes"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeDomainReplication(t *testing.T) {
+	input := &DescribeDomainReplicationInput{
+		DomainName: ptr.String("__DomainName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeDomainReplication(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeDomainReplication"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1915,6 +2176,35 @@ func TestCheckRequestSnapshot_DissociatePackages(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_FailoverReplication(t *testing.T) {
+	input := &FailoverReplicationInput{
+		DomainName:    ptr.String("__DomainName__"),
+		PeerDomainArn: ptr.String("__PeerDomainArn__"),
+		AllowDataLoss: ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.FailoverReplication(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "FailoverReplication"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_GetApplication(t *testing.T) {
 	input := &GetApplicationInput{
 		Id: ptr.String("__Id__"),
@@ -2129,6 +2419,62 @@ func TestCheckRequestSnapshot_GetIndex(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetIndex"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetIngestionJob(t *testing.T) {
+	input := &GetIngestionJobInput{
+		DomainName:     ptr.String("__DomainName__"),
+		IngestionJobId: ptr.String("__IngestionJobId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetIngestionJob(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetIngestionJob"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetIngestionStream(t *testing.T) {
+	input := &GetIngestionStreamInput{
+		DomainName:        ptr.String("__DomainName__"),
+		IngestionStreamId: ptr.String("__IngestionStreamId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetIngestionStream(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetIngestionStream"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2476,6 +2822,64 @@ func TestCheckRequestSnapshot_ListDomainsForPackage(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListDomainsForPackage"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListIngestionJobs(t *testing.T) {
+	input := &ListIngestionJobsInput{
+		DomainName: ptr.String("__DomainName__"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListIngestionJobs(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListIngestionJobs"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListIngestionStreams(t *testing.T) {
+	input := &ListIngestionStreamsInput{
+		DomainName: ptr.String("__DomainName__"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListIngestionStreams(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListIngestionStreams"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2890,6 +3294,34 @@ func TestCheckRequestSnapshot_RejectInboundConnection(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_RemoveReplicationPeer(t *testing.T) {
+	input := &RemoveReplicationPeerInput{
+		DomainName:    ptr.String("__DomainName__"),
+		PeerDomainArn: ptr.String("__PeerDomainArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.RemoveReplicationPeer(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RemoveReplicationPeer"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_RemoveTags(t *testing.T) {
 	input := &RemoveTagsInput{
 		ARN: ptr.String("__ARN__"),
@@ -3098,6 +3530,34 @@ func TestCheckRequestSnapshot_StartServiceSoftwareUpdate(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_SwitchoverReplication(t *testing.T) {
+	input := &SwitchoverReplicationInput{
+		DomainName:    ptr.String("__DomainName__"),
+		PeerDomainArn: ptr.String("__PeerDomainArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.SwitchoverReplication(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "SwitchoverReplication"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_UpdateApplication(t *testing.T) {
 	input := &UpdateApplicationInput{
 		Id: ptr.String("__Id__"),
@@ -3148,6 +3608,43 @@ func TestCheckRequestSnapshot_UpdateApplication(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateApplication"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_UpdateClone(t *testing.T) {
+	input := &UpdateCloneInput{
+		DomainName: ptr.String("__DomainName__"),
+		TrafficSplitOptions: &types.TrafficSplitRequestOptions{
+			Strategy:                types.TrafficStrategy("ShiftReadTrafficPercent"),
+			CloneReadTrafficPercent: 1,
+		},
+		CutoverOptions: &types.CutoverRequestOptions{
+			Target: types.CutoverTarget("ClonedCluster"),
+		},
+		RetentionOptions: &types.RetentionOptionsMemberRetentionInHours{
+			Value: 1,
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateClone(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateClone"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3302,9 +3799,21 @@ func TestCheckRequestSnapshot_UpdateDomainConfig(t *testing.T) {
 				Enabled:                   ptr.Bool(true),
 			},
 		},
+		CatalogOptions: &types.CatalogOptions{
+			Enabled: ptr.Bool(true),
+			Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+				Value: types.ServiceManagedS3TablesCatalog{
+					EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+						Enabled:   ptr.Bool(true),
+						KmsKeyArn: ptr.String("__KmsKeyArn__"),
+					},
+				},
+			},
+		},
 		EncryptionAtRestOptions: &types.EncryptionAtRestOptions{
-			Enabled:  ptr.Bool(true),
-			KmsKeyId: ptr.String("__KmsKeyId__"),
+			Enabled:        ptr.Bool(true),
+			KmsKeyId:       ptr.String("__KmsKeyId__"),
+			EncryptionMode: types.EncryptionMode("DISK"),
 		},
 		DomainEndpointOptions: &types.DomainEndpointOptions{
 			EnforceHTTPS:                 ptr.Bool(true),
@@ -3416,6 +3925,10 @@ func TestCheckRequestSnapshot_UpdateDomainConfig(t *testing.T) {
 		},
 		UseCase:    types.DomainUseCase("SEARCH"),
 		EngineMode: types.EngineMode("GENERAL"),
+		AcceptedWarnings: []string{
+			"__Member__",
+			"__Member__",
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3621,6 +4134,14 @@ func TestCheckRequestSnapshot_UpgradeDomain(t *testing.T) {
 		AdvancedOptions: map[string]string{
 			"key0": "__Value__",
 		},
+		DeploymentStrategyOptions: &types.DeploymentStrategyOverrideOptions{
+			DeploymentStrategy: types.DeploymentStrategyOverride("ClonedBlueGreen"),
+			ClonedBlueGreenOptions: &types.ClonedBlueGreenOptions{
+				RetentionOptions: &types.RetentionOptionsMemberRetentionInHours{
+					Value: 1,
+				},
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3749,6 +4270,35 @@ func TestUpdateRequestSnapshot_AddDirectQueryDataSource(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AddDirectQueryDataSource"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_AddReplicationPeer(t *testing.T) {
+	input := &AddReplicationPeerInput{
+		DomainName:    ptr.String("__DomainName__"),
+		PeerDomainArn: ptr.String("__PeerDomainArn__"),
+		DryRun:        ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.AddReplicationPeer(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AddReplicationPeer"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3980,6 +4530,34 @@ func TestUpdateRequestSnapshot_CancelDomainConfigChange(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_CancelIngestionJob(t *testing.T) {
+	input := &CancelIngestionJobInput{
+		DomainName:     ptr.String("__DomainName__"),
+		IngestionJobId: ptr.String("__IngestionJobId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CancelIngestionJob(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CancelIngestionJob"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_CancelServiceSoftwareUpdate(t *testing.T) {
 	input := &CancelServiceSoftwareUpdateInput{
 		DomainName: ptr.String("__DomainName__"),
@@ -4003,6 +4581,38 @@ func TestUpdateRequestSnapshot_CancelServiceSoftwareUpdate(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CancelServiceSoftwareUpdate"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CompareDomainConfiguration(t *testing.T) {
+	input := &CompareDomainConfigurationInput{
+		SourceDomainArn: ptr.String("__SourceDomainArn__"),
+		TargetDomainArn: ptr.String("__TargetDomainArn__"),
+		Categories: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CompareDomainConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CompareDomainConfiguration"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -4143,8 +4753,9 @@ func TestUpdateRequestSnapshot_CreateDomain(t *testing.T) {
 			RoleArn:        ptr.String("__RoleArn__"),
 		},
 		EncryptionAtRestOptions: &types.EncryptionAtRestOptions{
-			Enabled:  ptr.Bool(true),
-			KmsKeyId: ptr.String("__KmsKeyId__"),
+			Enabled:        ptr.Bool(true),
+			KmsKeyId:       ptr.String("__KmsKeyId__"),
+			EncryptionMode: types.EncryptionMode("DISK"),
 		},
 		NodeToNodeEncryptionOptions: &types.NodeToNodeEncryptionOptions{
 			Enabled: ptr.Bool(true),
@@ -4156,6 +4767,17 @@ func TestUpdateRequestSnapshot_CreateDomain(t *testing.T) {
 			"key0": {
 				CloudWatchLogsLogGroupArn: ptr.String("__CloudWatchLogsLogGroupArn__"),
 				Enabled:                   ptr.Bool(true),
+			},
+		},
+		CatalogOptions: &types.CatalogOptions{
+			Enabled: ptr.Bool(true),
+			Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+				Value: types.ServiceManagedS3TablesCatalog{
+					EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+						Enabled:   ptr.Bool(true),
+						KmsKeyArn: ptr.String("__KmsKeyArn__"),
+					},
+				},
 			},
 		},
 		DomainEndpointOptions: &types.DomainEndpointOptions{
@@ -4321,6 +4943,111 @@ func TestUpdateRequestSnapshot_CreateIndex(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateIndex"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateIngestionJob(t *testing.T) {
+	input := &CreateIngestionJobInput{
+		DomainName:       ptr.String("__DomainName__"),
+		IngestionJobName: ptr.String("__IngestionJobName__"),
+		IndexName:        ptr.String("__IndexName__"),
+		FailureIndexName: ptr.String("__FailureIndexName__"),
+		Source: &types.IngestionJobSource{
+			S3: &types.IngestionJobS3Source{
+				Bucket:               ptr.String("__Bucket__"),
+				BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+				KeyPrefix:            ptr.String("__KeyPrefix__"),
+			},
+		},
+		TagList: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateIngestionJob(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateIngestionJob"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateIngestionStream(t *testing.T) {
+	input := &CreateIngestionStreamInput{
+		DomainName:          ptr.String("__DomainName__"),
+		IngestionStreamName: ptr.String("__IngestionStreamName__"),
+		IndexName:           ptr.String("__IndexName__"),
+		FailureIndexName:    ptr.String("__FailureIndexName__"),
+		Source: &types.IngestionStreamSource{
+			S3: &types.IngestionStreamS3Source{
+				SqsArn: ptr.String("__SqsArn__"),
+				Buckets: []types.IngestionStreamBucketConfig{
+					{
+						Bucket:               ptr.String("__Bucket__"),
+						BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						InitialScan:          types.IngestionInitialScan("ENABLED"),
+					},
+					{
+						Bucket:               ptr.String("__Bucket__"),
+						BucketOwnerAccountId: ptr.String("__BucketOwnerAccountId__"),
+						InitialScan:          types.IngestionInitialScan("ENABLED"),
+					},
+				},
+			},
+		},
+		RoleArn: ptr.String("__RoleArn__"),
+		TagList: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateIngestionStream(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateIngestionStream"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -4623,6 +5350,34 @@ func TestUpdateRequestSnapshot_DeleteIndex(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DeleteIngestionStream(t *testing.T) {
+	input := &DeleteIngestionStreamInput{
+		DomainName:        ptr.String("__DomainName__"),
+		IngestionStreamId: ptr.String("__IngestionStreamId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteIngestionStream(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteIngestionStream"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DeleteOutboundConnection(t *testing.T) {
 	input := &DeleteOutboundConnectionInput{
 		ConnectionId: ptr.String("__ConnectionId__"),
@@ -4921,6 +5676,33 @@ func TestUpdateRequestSnapshot_DescribeDomainNodes(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeDomainNodes"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeDomainReplication(t *testing.T) {
+	input := &DescribeDomainReplicationInput{
+		DomainName: ptr.String("__DomainName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeDomainReplication(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeDomainReplication"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -5352,6 +6134,35 @@ func TestUpdateRequestSnapshot_DissociatePackages(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_FailoverReplication(t *testing.T) {
+	input := &FailoverReplicationInput{
+		DomainName:    ptr.String("__DomainName__"),
+		PeerDomainArn: ptr.String("__PeerDomainArn__"),
+		AllowDataLoss: ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.FailoverReplication(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "FailoverReplication"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_GetApplication(t *testing.T) {
 	input := &GetApplicationInput{
 		Id: ptr.String("__Id__"),
@@ -5566,6 +6377,62 @@ func TestUpdateRequestSnapshot_GetIndex(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetIndex"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetIngestionJob(t *testing.T) {
+	input := &GetIngestionJobInput{
+		DomainName:     ptr.String("__DomainName__"),
+		IngestionJobId: ptr.String("__IngestionJobId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetIngestionJob(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetIngestionJob"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetIngestionStream(t *testing.T) {
+	input := &GetIngestionStreamInput{
+		DomainName:        ptr.String("__DomainName__"),
+		IngestionStreamId: ptr.String("__IngestionStreamId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetIngestionStream(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetIngestionStream"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -5913,6 +6780,64 @@ func TestUpdateRequestSnapshot_ListDomainsForPackage(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListDomainsForPackage"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListIngestionJobs(t *testing.T) {
+	input := &ListIngestionJobsInput{
+		DomainName: ptr.String("__DomainName__"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListIngestionJobs(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListIngestionJobs"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListIngestionStreams(t *testing.T) {
+	input := &ListIngestionStreamsInput{
+		DomainName: ptr.String("__DomainName__"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListIngestionStreams(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListIngestionStreams"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -6327,6 +7252,34 @@ func TestUpdateRequestSnapshot_RejectInboundConnection(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_RemoveReplicationPeer(t *testing.T) {
+	input := &RemoveReplicationPeerInput{
+		DomainName:    ptr.String("__DomainName__"),
+		PeerDomainArn: ptr.String("__PeerDomainArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.RemoveReplicationPeer(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RemoveReplicationPeer"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_RemoveTags(t *testing.T) {
 	input := &RemoveTagsInput{
 		ARN: ptr.String("__ARN__"),
@@ -6535,6 +7488,34 @@ func TestUpdateRequestSnapshot_StartServiceSoftwareUpdate(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_SwitchoverReplication(t *testing.T) {
+	input := &SwitchoverReplicationInput{
+		DomainName:    ptr.String("__DomainName__"),
+		PeerDomainArn: ptr.String("__PeerDomainArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.SwitchoverReplication(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "SwitchoverReplication"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_UpdateApplication(t *testing.T) {
 	input := &UpdateApplicationInput{
 		Id: ptr.String("__Id__"),
@@ -6585,6 +7566,43 @@ func TestUpdateRequestSnapshot_UpdateApplication(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateApplication"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateClone(t *testing.T) {
+	input := &UpdateCloneInput{
+		DomainName: ptr.String("__DomainName__"),
+		TrafficSplitOptions: &types.TrafficSplitRequestOptions{
+			Strategy:                types.TrafficStrategy("ShiftReadTrafficPercent"),
+			CloneReadTrafficPercent: 1,
+		},
+		CutoverOptions: &types.CutoverRequestOptions{
+			Target: types.CutoverTarget("ClonedCluster"),
+		},
+		RetentionOptions: &types.RetentionOptionsMemberRetentionInHours{
+			Value: 1,
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateClone(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateClone"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -6739,9 +7757,21 @@ func TestUpdateRequestSnapshot_UpdateDomainConfig(t *testing.T) {
 				Enabled:                   ptr.Bool(true),
 			},
 		},
+		CatalogOptions: &types.CatalogOptions{
+			Enabled: ptr.Bool(true),
+			Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+				Value: types.ServiceManagedS3TablesCatalog{
+					EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+						Enabled:   ptr.Bool(true),
+						KmsKeyArn: ptr.String("__KmsKeyArn__"),
+					},
+				},
+			},
+		},
 		EncryptionAtRestOptions: &types.EncryptionAtRestOptions{
-			Enabled:  ptr.Bool(true),
-			KmsKeyId: ptr.String("__KmsKeyId__"),
+			Enabled:        ptr.Bool(true),
+			KmsKeyId:       ptr.String("__KmsKeyId__"),
+			EncryptionMode: types.EncryptionMode("DISK"),
 		},
 		DomainEndpointOptions: &types.DomainEndpointOptions{
 			EnforceHTTPS:                 ptr.Bool(true),
@@ -6853,6 +7883,10 @@ func TestUpdateRequestSnapshot_UpdateDomainConfig(t *testing.T) {
 		},
 		UseCase:    types.DomainUseCase("SEARCH"),
 		EngineMode: types.EngineMode("GENERAL"),
+		AcceptedWarnings: []string{
+			"__Member__",
+			"__Member__",
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -7057,6 +8091,14 @@ func TestUpdateRequestSnapshot_UpgradeDomain(t *testing.T) {
 		PerformCheckOnly: ptr.Bool(true),
 		AdvancedOptions: map[string]string{
 			"key0": "__Value__",
+		},
+		DeploymentStrategyOptions: &types.DeploymentStrategyOverrideOptions{
+			DeploymentStrategy: types.DeploymentStrategyOverride("ClonedBlueGreen"),
+			ClonedBlueGreenOptions: &types.ClonedBlueGreenOptions{
+				RetentionOptions: &types.RetentionOptionsMemberRetentionInHours{
+					Value: 1,
+				},
+			},
 		},
 	}
 	body := &bytes.Buffer{}

@@ -110,9 +110,9 @@ func serdeRespClient(status int, header http.Header, body []byte) *Client {
 }
 func TestCheckResponseSnapshot_AssociateGlossaryTerms(t *testing.T) {
 	want := &AssociateGlossaryTermsOutput{
-		AssetIdentifier:  ptr.String("__AssetIdentifier__"),
+		AssetId:          ptr.String("__AssetId__"),
 		IterableFormName: ptr.String("__IterableFormName__"),
-		ItemIdentifier:   ptr.String("__ItemIdentifier__"),
+		ItemId:           ptr.String("__ItemId__"),
 		GlossaryTerms: []string{
 			"__Member__",
 			"__Member__",
@@ -796,6 +796,14 @@ func TestCheckResponseSnapshot_BatchGetCrawlers(t *testing.T) {
 							MaximumTraversalDepth: ptr.Int32(1),
 						},
 					},
+					LineageTargets: []types.LineageTarget{
+						{
+							ConnectionName: ptr.String("__ConnectionName__"),
+						},
+						{
+							ConnectionName: ptr.String("__ConnectionName__"),
+						},
+					},
 				},
 				DatabaseName: ptr.String("__DatabaseName__"),
 				Description:  ptr.String("__Description__"),
@@ -837,6 +845,7 @@ func TestCheckResponseSnapshot_BatchGetCrawlers(t *testing.T) {
 					UseLakeFormationCredentials: ptr.Bool(true),
 					AccountId:                   ptr.String("__AccountId__"),
 				},
+				CatalogId: ptr.String("__CatalogId__"),
 			},
 			{
 				Name: ptr.String("__Name__"),
@@ -1010,6 +1019,14 @@ func TestCheckResponseSnapshot_BatchGetCrawlers(t *testing.T) {
 							MaximumTraversalDepth: ptr.Int32(1),
 						},
 					},
+					LineageTargets: []types.LineageTarget{
+						{
+							ConnectionName: ptr.String("__ConnectionName__"),
+						},
+						{
+							ConnectionName: ptr.String("__ConnectionName__"),
+						},
+					},
 				},
 				DatabaseName: ptr.String("__DatabaseName__"),
 				Description:  ptr.String("__Description__"),
@@ -1051,6 +1068,7 @@ func TestCheckResponseSnapshot_BatchGetCrawlers(t *testing.T) {
 					UseLakeFormationCredentials: ptr.Bool(true),
 					AccountId:                   ptr.String("__AccountId__"),
 				},
+				CatalogId: ptr.String("__CatalogId__"),
 			},
 		},
 		CrawlersNotFound: []string{
@@ -1131,9 +1149,11 @@ func TestCheckResponseSnapshot_BatchGetDataQualityResult(t *testing.T) {
 	want := &BatchGetDataQualityResultOutput{
 		Results: []types.DataQualityResult{
 			{
-				ResultId:  ptr.String("__ResultId__"),
-				ProfileId: ptr.String("__ProfileId__"),
-				Score:     ptr.Float64(1.0),
+				ResultId:                    ptr.String("__ResultId__"),
+				EvaluationRunMode:           types.DataQualityEvaluationRunMode("ON_DEMAND"),
+				DataQualityEvaluationConfig: ptr.String("__DataQualityEvaluationConfig__"),
+				ProfileId:                   ptr.String("__ProfileId__"),
+				Score:                       ptr.Float64(1.0),
 				DataSource: &types.DataSource{
 					GlueTable: &types.GlueTable{
 						DatabaseName:   ptr.String("__DatabaseName__"),
@@ -1214,7 +1234,9 @@ func TestCheckResponseSnapshot_BatchGetDataQualityResult(t *testing.T) {
 									1,
 									1,
 								},
-								DataType: ptr.String("__DataType__"),
+								DataType:  ptr.String("__DataType__"),
+								NullCount: ptr.Int32(1),
+								TailCount: ptr.Int32(1),
 							},
 						},
 					},
@@ -1235,7 +1257,9 @@ func TestCheckResponseSnapshot_BatchGetDataQualityResult(t *testing.T) {
 									1,
 									1,
 								},
-								DataType: ptr.String("__DataType__"),
+								DataType:  ptr.String("__DataType__"),
+								NullCount: ptr.Int32(1),
+								TailCount: ptr.Int32(1),
 							},
 						},
 					},
@@ -1286,9 +1310,11 @@ func TestCheckResponseSnapshot_BatchGetDataQualityResult(t *testing.T) {
 				},
 			},
 			{
-				ResultId:  ptr.String("__ResultId__"),
-				ProfileId: ptr.String("__ProfileId__"),
-				Score:     ptr.Float64(1.0),
+				ResultId:                    ptr.String("__ResultId__"),
+				EvaluationRunMode:           types.DataQualityEvaluationRunMode("ON_DEMAND"),
+				DataQualityEvaluationConfig: ptr.String("__DataQualityEvaluationConfig__"),
+				ProfileId:                   ptr.String("__ProfileId__"),
+				Score:                       ptr.Float64(1.0),
 				DataSource: &types.DataSource{
 					GlueTable: &types.GlueTable{
 						DatabaseName:   ptr.String("__DatabaseName__"),
@@ -1369,7 +1395,9 @@ func TestCheckResponseSnapshot_BatchGetDataQualityResult(t *testing.T) {
 									1,
 									1,
 								},
-								DataType: ptr.String("__DataType__"),
+								DataType:  ptr.String("__DataType__"),
+								NullCount: ptr.Int32(1),
+								TailCount: ptr.Int32(1),
 							},
 						},
 					},
@@ -1390,7 +1418,9 @@ func TestCheckResponseSnapshot_BatchGetDataQualityResult(t *testing.T) {
 									1,
 									1,
 								},
-								DataType: ptr.String("__DataType__"),
+								DataType:  ptr.String("__DataType__"),
+								NullCount: ptr.Int32(1),
+								TailCount: ptr.Int32(1),
 							},
 						},
 					},
@@ -1465,6 +1495,371 @@ func TestCheckResponseSnapshot_BatchGetDataQualityResult(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "BatchGetDataQualityResult.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_BatchGetDataQualityResultV2(t *testing.T) {
+	want := &BatchGetDataQualityResultV2Output{
+		Results: []types.DataQualityResultV2Item{
+			{
+				ResultId:                    ptr.String("__ResultId__"),
+				EvaluationRunMode:           types.DataQualityEvaluationRunMode("ON_DEMAND"),
+				DataQualityEvaluationConfig: ptr.String("__DataQualityEvaluationConfig__"),
+				DataSource: &types.DataSource{
+					GlueTable: &types.GlueTable{
+						DatabaseName:   ptr.String("__DatabaseName__"),
+						TableName:      ptr.String("__TableName__"),
+						CatalogId:      ptr.String("__CatalogId__"),
+						ConnectionName: ptr.String("__ConnectionName__"),
+						AdditionalOptions: map[string]string{
+							"key0": "__Value__",
+						},
+					},
+					DataQualityGlueTable: &types.DataQualityGlueTable{
+						DatabaseName:   ptr.String("__DatabaseName__"),
+						TableName:      ptr.String("__TableName__"),
+						CatalogId:      ptr.String("__CatalogId__"),
+						ConnectionName: ptr.String("__ConnectionName__"),
+						AdditionalOptions: map[string]string{
+							"key0": "__Value__",
+						},
+						PreProcessingQuery: ptr.String("__PreProcessingQuery__"),
+					},
+				},
+				Dimensions: map[string]string{
+					"key0": "__Value__",
+				},
+				Tags: map[string]string{
+					"key0": "__Value__",
+				},
+				ExecutionStartedOn:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExecutionCompletedOn: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ResultPublishedOn:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Score:                ptr.Float64(1.0),
+				RuleResults: []types.DataQualityRuleResult{
+					{
+						Name:              ptr.String("__Name__"),
+						Description:       ptr.String("__Description__"),
+						EvaluationMessage: ptr.String("__EvaluationMessage__"),
+						Result:            types.DataQualityRuleResultStatus("PASS"),
+						EvaluatedMetrics: map[string]float64{
+							"key0": 1.0,
+						},
+						EvaluatedRule: ptr.String("__EvaluatedRule__"),
+						RuleMetrics: map[string]float64{
+							"key0": 1.0,
+						},
+						Labels: map[string]string{
+							"key0": "__Value__",
+						},
+					},
+					{
+						Name:              ptr.String("__Name__"),
+						Description:       ptr.String("__Description__"),
+						EvaluationMessage: ptr.String("__EvaluationMessage__"),
+						Result:            types.DataQualityRuleResultStatus("PASS"),
+						EvaluatedMetrics: map[string]float64{
+							"key0": 1.0,
+						},
+						EvaluatedRule: ptr.String("__EvaluatedRule__"),
+						RuleMetrics: map[string]float64{
+							"key0": 1.0,
+						},
+						Labels: map[string]string{
+							"key0": "__Value__",
+						},
+					},
+				},
+				AnalyzerResults: []types.DataQualityAnalyzerResult{
+					{
+						Name:              ptr.String("__Name__"),
+						Description:       ptr.String("__Description__"),
+						EvaluationMessage: ptr.String("__EvaluationMessage__"),
+						EvaluatedMetrics: map[string]float64{
+							"key0": 1.0,
+						},
+						EvaluatedDistributions: map[string]types.DistributionData{
+							"key0": {
+								BinEdges: []string{
+									"__Member__",
+									"__Member__",
+								},
+								Count: []int32{
+									1,
+									1,
+								},
+								DataType:  ptr.String("__DataType__"),
+								NullCount: ptr.Int32(1),
+								TailCount: ptr.Int32(1),
+							},
+						},
+					},
+					{
+						Name:              ptr.String("__Name__"),
+						Description:       ptr.String("__Description__"),
+						EvaluationMessage: ptr.String("__EvaluationMessage__"),
+						EvaluatedMetrics: map[string]float64{
+							"key0": 1.0,
+						},
+						EvaluatedDistributions: map[string]types.DistributionData{
+							"key0": {
+								BinEdges: []string{
+									"__Member__",
+									"__Member__",
+								},
+								Count: []int32{
+									1,
+									1,
+								},
+								DataType:  ptr.String("__DataType__"),
+								NullCount: ptr.Int32(1),
+								TailCount: ptr.Int32(1),
+							},
+						},
+					},
+				},
+				Observations: []types.DataQualityObservation{
+					{
+						Description: ptr.String("__Description__"),
+						MetricBasedObservation: &types.MetricBasedObservation{
+							MetricName:  ptr.String("__MetricName__"),
+							StatisticId: ptr.String("__StatisticId__"),
+							MetricValues: &types.DataQualityMetricValues{
+								ActualValue:   ptr.Float64(1.0),
+								ExpectedValue: ptr.Float64(1.0),
+								LowerLimit:    ptr.Float64(1.0),
+								UpperLimit:    ptr.Float64(1.0),
+							},
+							NewRules: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					{
+						Description: ptr.String("__Description__"),
+						MetricBasedObservation: &types.MetricBasedObservation{
+							MetricName:  ptr.String("__MetricName__"),
+							StatisticId: ptr.String("__StatisticId__"),
+							MetricValues: &types.DataQualityMetricValues{
+								ActualValue:   ptr.Float64(1.0),
+								ExpectedValue: ptr.Float64(1.0),
+								LowerLimit:    ptr.Float64(1.0),
+								UpperLimit:    ptr.Float64(1.0),
+							},
+							NewRules: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+				},
+				EvaluationContext: ptr.String("__EvaluationContext__"),
+				Descriptors: map[string]string{
+					"key0": "__Value__",
+				},
+				AggregatedMetrics: &types.DataQualityAggregatedMetrics{
+					TotalRowsProcessed:  ptr.Float64(1.0),
+					TotalRowsPassed:     ptr.Float64(1.0),
+					TotalRowsFailed:     ptr.Float64(1.0),
+					TotalRulesProcessed: ptr.Float64(1.0),
+					TotalRulesPassed:    ptr.Float64(1.0),
+					TotalRulesFailed:    ptr.Float64(1.0),
+				},
+				RulesetName: ptr.String("__RulesetName__"),
+			},
+			{
+				ResultId:                    ptr.String("__ResultId__"),
+				EvaluationRunMode:           types.DataQualityEvaluationRunMode("ON_DEMAND"),
+				DataQualityEvaluationConfig: ptr.String("__DataQualityEvaluationConfig__"),
+				DataSource: &types.DataSource{
+					GlueTable: &types.GlueTable{
+						DatabaseName:   ptr.String("__DatabaseName__"),
+						TableName:      ptr.String("__TableName__"),
+						CatalogId:      ptr.String("__CatalogId__"),
+						ConnectionName: ptr.String("__ConnectionName__"),
+						AdditionalOptions: map[string]string{
+							"key0": "__Value__",
+						},
+					},
+					DataQualityGlueTable: &types.DataQualityGlueTable{
+						DatabaseName:   ptr.String("__DatabaseName__"),
+						TableName:      ptr.String("__TableName__"),
+						CatalogId:      ptr.String("__CatalogId__"),
+						ConnectionName: ptr.String("__ConnectionName__"),
+						AdditionalOptions: map[string]string{
+							"key0": "__Value__",
+						},
+						PreProcessingQuery: ptr.String("__PreProcessingQuery__"),
+					},
+				},
+				Dimensions: map[string]string{
+					"key0": "__Value__",
+				},
+				Tags: map[string]string{
+					"key0": "__Value__",
+				},
+				ExecutionStartedOn:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ExecutionCompletedOn: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ResultPublishedOn:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Score:                ptr.Float64(1.0),
+				RuleResults: []types.DataQualityRuleResult{
+					{
+						Name:              ptr.String("__Name__"),
+						Description:       ptr.String("__Description__"),
+						EvaluationMessage: ptr.String("__EvaluationMessage__"),
+						Result:            types.DataQualityRuleResultStatus("PASS"),
+						EvaluatedMetrics: map[string]float64{
+							"key0": 1.0,
+						},
+						EvaluatedRule: ptr.String("__EvaluatedRule__"),
+						RuleMetrics: map[string]float64{
+							"key0": 1.0,
+						},
+						Labels: map[string]string{
+							"key0": "__Value__",
+						},
+					},
+					{
+						Name:              ptr.String("__Name__"),
+						Description:       ptr.String("__Description__"),
+						EvaluationMessage: ptr.String("__EvaluationMessage__"),
+						Result:            types.DataQualityRuleResultStatus("PASS"),
+						EvaluatedMetrics: map[string]float64{
+							"key0": 1.0,
+						},
+						EvaluatedRule: ptr.String("__EvaluatedRule__"),
+						RuleMetrics: map[string]float64{
+							"key0": 1.0,
+						},
+						Labels: map[string]string{
+							"key0": "__Value__",
+						},
+					},
+				},
+				AnalyzerResults: []types.DataQualityAnalyzerResult{
+					{
+						Name:              ptr.String("__Name__"),
+						Description:       ptr.String("__Description__"),
+						EvaluationMessage: ptr.String("__EvaluationMessage__"),
+						EvaluatedMetrics: map[string]float64{
+							"key0": 1.0,
+						},
+						EvaluatedDistributions: map[string]types.DistributionData{
+							"key0": {
+								BinEdges: []string{
+									"__Member__",
+									"__Member__",
+								},
+								Count: []int32{
+									1,
+									1,
+								},
+								DataType:  ptr.String("__DataType__"),
+								NullCount: ptr.Int32(1),
+								TailCount: ptr.Int32(1),
+							},
+						},
+					},
+					{
+						Name:              ptr.String("__Name__"),
+						Description:       ptr.String("__Description__"),
+						EvaluationMessage: ptr.String("__EvaluationMessage__"),
+						EvaluatedMetrics: map[string]float64{
+							"key0": 1.0,
+						},
+						EvaluatedDistributions: map[string]types.DistributionData{
+							"key0": {
+								BinEdges: []string{
+									"__Member__",
+									"__Member__",
+								},
+								Count: []int32{
+									1,
+									1,
+								},
+								DataType:  ptr.String("__DataType__"),
+								NullCount: ptr.Int32(1),
+								TailCount: ptr.Int32(1),
+							},
+						},
+					},
+				},
+				Observations: []types.DataQualityObservation{
+					{
+						Description: ptr.String("__Description__"),
+						MetricBasedObservation: &types.MetricBasedObservation{
+							MetricName:  ptr.String("__MetricName__"),
+							StatisticId: ptr.String("__StatisticId__"),
+							MetricValues: &types.DataQualityMetricValues{
+								ActualValue:   ptr.Float64(1.0),
+								ExpectedValue: ptr.Float64(1.0),
+								LowerLimit:    ptr.Float64(1.0),
+								UpperLimit:    ptr.Float64(1.0),
+							},
+							NewRules: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					{
+						Description: ptr.String("__Description__"),
+						MetricBasedObservation: &types.MetricBasedObservation{
+							MetricName:  ptr.String("__MetricName__"),
+							StatisticId: ptr.String("__StatisticId__"),
+							MetricValues: &types.DataQualityMetricValues{
+								ActualValue:   ptr.Float64(1.0),
+								ExpectedValue: ptr.Float64(1.0),
+								LowerLimit:    ptr.Float64(1.0),
+								UpperLimit:    ptr.Float64(1.0),
+							},
+							NewRules: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+				},
+				EvaluationContext: ptr.String("__EvaluationContext__"),
+				Descriptors: map[string]string{
+					"key0": "__Value__",
+				},
+				AggregatedMetrics: &types.DataQualityAggregatedMetrics{
+					TotalRowsProcessed:  ptr.Float64(1.0),
+					TotalRowsPassed:     ptr.Float64(1.0),
+					TotalRowsFailed:     ptr.Float64(1.0),
+					TotalRulesProcessed: ptr.Float64(1.0),
+					TotalRulesPassed:    ptr.Float64(1.0),
+					TotalRulesFailed:    ptr.Float64(1.0),
+				},
+				RulesetName: ptr.String("__RulesetName__"),
+			},
+		},
+		ResultsNotFound: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("BatchGetDataQualityResultV2.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.BatchGetDataQualityResultV2(context.Background(), &BatchGetDataQualityResultV2Input{
+		ResultIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "BatchGetDataQualityResultV2.response", err)
 	}
 }
 
@@ -4670,6 +5065,12 @@ func TestCheckResponseSnapshot_BatchGetJobs(t *testing.T) {
 				},
 				MaintenanceWindow: ptr.String("__MaintenanceWindow__"),
 				ProfileName:       ptr.String("__ProfileName__"),
+				AutoUpgradeMetadata: &types.AutoUpgradeMetadata{
+					TargetVersion: ptr.String("__TargetVersion__"),
+					SourceVersion: ptr.String("__SourceVersion__"),
+					Status:        types.AutoUpgradeStatus("OBSERVING"),
+					AnalysisId:    ptr.String("__AnalysisId__"),
+				},
 			},
 			{
 				Name:                 ptr.String("__Name__"),
@@ -7421,6 +7822,12 @@ func TestCheckResponseSnapshot_BatchGetJobs(t *testing.T) {
 				},
 				MaintenanceWindow: ptr.String("__MaintenanceWindow__"),
 				ProfileName:       ptr.String("__ProfileName__"),
+				AutoUpgradeMetadata: &types.AutoUpgradeMetadata{
+					TargetVersion: ptr.String("__TargetVersion__"),
+					SourceVersion: ptr.String("__SourceVersion__"),
+					Status:        types.AutoUpgradeStatus("OBSERVING"),
+					AnalysisId:    ptr.String("__AnalysisId__"),
+				},
 			},
 		},
 		JobsNotFound: []string{
@@ -10161,6 +10568,33 @@ func TestCheckResponseSnapshot_CreateCatalog(t *testing.T) {
 				Identifier:     ptr.String("__Identifier__"),
 				ConnectionName: ptr.String("__ConnectionName__"),
 				ConnectionType: ptr.String("__ConnectionType__"),
+				SyncConfiguration: &types.SyncConfiguration{
+					RoleArn: ptr.String("__RoleArn__"),
+					AssetsSyncConfiguration: &types.AssetsSyncConfiguration{
+						Status:                 types.SyncStatus("ENABLED"),
+						RefreshIntervalMinutes: ptr.Int32(1),
+						ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+							CrawlerArn: ptr.String("__CrawlerArn__"),
+							Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+							Error: &types.ErrorDetail{
+								ErrorCode:    ptr.String("__ErrorCode__"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+						},
+					},
+					LineageSyncConfiguration: &types.LineageSyncConfiguration{
+						Status:                 types.SyncStatus("ENABLED"),
+						RefreshIntervalMinutes: ptr.Int32(1),
+						ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+							CrawlerArn: ptr.String("__CrawlerArn__"),
+							Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+							Error: &types.ErrorDetail{
+								ErrorCode:    ptr.String("__ErrorCode__"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+						},
+					},
+				},
 			},
 			Parameters: map[string]string{
 				"key0": "__Value__",
@@ -10400,6 +10834,14 @@ func TestCheckResponseSnapshot_CreateConnection(t *testing.T) {
 				},
 				SecretArn: ptr.String("__SecretArn__"),
 				KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				CredentialBrokerProperties: &types.CredentialBrokerProperties{
+					CredentialProviderArn: ptr.String("__CredentialProviderArn__"),
+					OAuth2GrantType:       types.OAuth2GrantType("AUTHORIZATION_CODE"),
+					Scopes: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
 				BasicAuthenticationCredentials: &types.BasicAuthenticationCredentials{
 					Username: ptr.String("__Username__"),
 					Password: ptr.String("__Password__"),
@@ -10610,6 +11052,14 @@ func TestCheckResponseSnapshot_CreateCrawler(t *testing.T) {
 					MaximumTraversalDepth: ptr.Int32(1),
 				},
 			},
+			LineageTargets: []types.LineageTarget{
+				{
+					ConnectionName: ptr.String("__ConnectionName__"),
+				},
+				{
+					ConnectionName: ptr.String("__ConnectionName__"),
+				},
+			},
 		},
 		Schedule: ptr.String("__Schedule__"),
 		Classifiers: []string{
@@ -10636,6 +11086,7 @@ func TestCheckResponseSnapshot_CreateCrawler(t *testing.T) {
 		Tags: map[string]string{
 			"key0": "__Value__",
 		},
+		CatalogId: ptr.String("__CatalogId__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -10673,6 +11124,136 @@ func TestCheckResponseSnapshot_CreateCustomEntityType(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "CreateCustomEntityType.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateDataQualityEvaluationConfig(t *testing.T) {
+	want := &CreateDataQualityEvaluationConfigOutput{
+		Name:              ptr.String("__Name__"),
+		EvaluationRunMode: types.DataQualityEvaluationRunMode("ON_DEMAND"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateDataQualityEvaluationConfig.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateDataQualityEvaluationConfig(context.Background(), &CreateDataQualityEvaluationConfigInput{
+		Name:  ptr.String("__Name__"),
+		Level: types.DataQualityEvaluationConfigLevel("CATALOG"),
+		DataSource: &types.DataQualityEvaluationConfigDataSource{
+			GlueTables: &types.DataQualityEvaluationConfigGlueTables{
+				CatalogId:          ptr.String("__CatalogId__"),
+				DatabaseName:       ptr.String("__DatabaseName__"),
+				TableNamePattern:   ptr.String("__TableNamePattern__"),
+				PreProcessingQuery: ptr.String("__PreProcessingQuery__"),
+				ConnectionName:     ptr.String("__ConnectionName__"),
+				AdditionalOptions: map[string]string{
+					"key0": "__Value__",
+				},
+			},
+		},
+		RulesetName:        ptr.String("__RulesetName__"),
+		ManagedRulesetName: types.DataQualityEvaluationConfigManagedRuleset("SIMPLE"),
+		Triggers: []types.DataQualityEvaluationConfigTrigger{
+			types.DataQualityEvaluationConfigTrigger("ONCE"),
+			types.DataQualityEvaluationConfigTrigger("ONCE"),
+		},
+		ScheduleExpression: ptr.String("__ScheduleExpression__"),
+		StartAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		EndAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Role:               ptr.String("__Role__"),
+		NumberOfWorkers:    ptr.Int32(1),
+		Timeout:            ptr.Int32(1),
+		AdditionalRunOptions: &types.DataQualityEvaluationConfigAdditionalRunOptions{
+			CloudWatchMetricsEnabled:      ptr.Bool(true),
+			ResultsS3Prefix:               ptr.String("__ResultsS3Prefix__"),
+			CompositeRuleEvaluationMethod: types.DQCompositeRuleEvaluationMethod("COLUMN"),
+			RowLevelResults: &types.RowLevelResultsOptions{
+				MaxRowsToWrite: ptr.Int32(1),
+				ResultType:     types.ResultTypeEnum("ALL"),
+				CatalogTableConfig: &types.CatalogTableConfigOptions{
+					DatabaseName: ptr.String("__DatabaseName__"),
+					TableName:    ptr.String("__TableName__"),
+					S3Location:   ptr.String("__S3Location__"),
+					CatalogId:    ptr.String("__CatalogId__"),
+				},
+			},
+			ProfilingResults: &types.ProfilingResultsOptions{
+				WriteProfilingResultsEnabled: ptr.Bool(true),
+				CatalogTableConfig: &types.CatalogTableConfigOptions{
+					DatabaseName: ptr.String("__DatabaseName__"),
+					TableName:    ptr.String("__TableName__"),
+					S3Location:   ptr.String("__S3Location__"),
+					CatalogId:    ptr.String("__CatalogId__"),
+				},
+				DistributionResults: &types.DistributionResultsOptions{
+					WriteDistributionResultsEnabled: ptr.Bool(true),
+					CatalogTableConfig: &types.CatalogTableConfigOptions{
+						DatabaseName: ptr.String("__DatabaseName__"),
+						TableName:    ptr.String("__TableName__"),
+						S3Location:   ptr.String("__S3Location__"),
+						CatalogId:    ptr.String("__CatalogId__"),
+					},
+				},
+			},
+			ObservationScope: types.ObservationConfiguration("ALL"),
+			ObservationMode:  types.ObservationMode("SCHEDULED"),
+			DataQualityRuleResults: &types.DataQualityRuleResultsOptions{
+				WriteDataQualityRuleResultsEnabled: ptr.Bool(true),
+				CatalogTableConfig: &types.CatalogTableConfigOptions{
+					DatabaseName: ptr.String("__DatabaseName__"),
+					TableName:    ptr.String("__TableName__"),
+					S3Location:   ptr.String("__S3Location__"),
+					CatalogId:    ptr.String("__CatalogId__"),
+				},
+			},
+			ObservationResults: &types.ObservationResultsOptions{
+				WriteObservationResultsEnabled: ptr.Bool(true),
+				CatalogTableConfig: &types.CatalogTableConfigOptions{
+					DatabaseName: ptr.String("__DatabaseName__"),
+					TableName:    ptr.String("__TableName__"),
+					S3Location:   ptr.String("__S3Location__"),
+					CatalogId:    ptr.String("__CatalogId__"),
+				},
+			},
+			CustomLogGroupPrefix: ptr.String("__CustomLogGroupPrefix__"),
+		},
+		AdditionalDataSources: map[string]types.DataSource{
+			"key0": {
+				GlueTable: &types.GlueTable{
+					DatabaseName:   ptr.String("__DatabaseName__"),
+					TableName:      ptr.String("__TableName__"),
+					CatalogId:      ptr.String("__CatalogId__"),
+					ConnectionName: ptr.String("__ConnectionName__"),
+					AdditionalOptions: map[string]string{
+						"key0": "__Value__",
+					},
+				},
+				DataQualityGlueTable: &types.DataQualityGlueTable{
+					DatabaseName:   ptr.String("__DatabaseName__"),
+					TableName:      ptr.String("__TableName__"),
+					CatalogId:      ptr.String("__CatalogId__"),
+					ConnectionName: ptr.String("__ConnectionName__"),
+					AdditionalOptions: map[string]string{
+						"key0": "__Value__",
+					},
+					PreProcessingQuery: ptr.String("__PreProcessingQuery__"),
+				},
+			},
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateDataQualityEvaluationConfig.response", err)
 	}
 }
 
@@ -10968,7 +11549,8 @@ func TestCheckResponseSnapshot_CreateIntegration(t *testing.T) {
 			SourceProperties: map[string]string{
 				"key0": "__Value__",
 			},
-			ContinuousSync: ptr.Bool(true),
+			ContinuousSync:  ptr.Bool(true),
+			TargetNamespace: ptr.String("__TargetNamespace__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateIntegration.response")
@@ -11004,7 +11586,8 @@ func TestCheckResponseSnapshot_CreateIntegration(t *testing.T) {
 			SourceProperties: map[string]string{
 				"key0": "__Value__",
 			},
-			ContinuousSync: ptr.Bool(true),
+			ContinuousSync:  ptr.Bool(true),
+			TargetNamespace: ptr.String("__TargetNamespace__"),
 		},
 	})
 	if err != nil {
@@ -14517,6 +15100,7 @@ func TestCheckResponseSnapshot_CreateTable(t *testing.T) {
 			},
 			ViewDefinition: &types.ViewDefinitionInput{
 				IsProtected: ptr.Bool(true),
+				IsManaged:   ptr.Bool(true),
 				Definer:     ptr.String("__Definer__"),
 				Representations: []types.ViewRepresentationInput{
 					{
@@ -14874,12 +15458,16 @@ func TestCheckResponseSnapshot_CreateUserDefinedFunction(t *testing.T) {
 				{
 					ResourceType: types.ResourceType("JAR"),
 					Uri:          ptr.String("__Uri__"),
+					LastModified: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				},
 				{
 					ResourceType: types.ResourceType("JAR"),
 					Uri:          ptr.String("__Uri__"),
+					LastModified: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				},
 			},
+			ArtifactLocation: ptr.String("__ArtifactLocation__"),
+			GovernanceMode:   types.GovernanceMode("IAM_ONLY"),
 		},
 	})
 	if err != nil {
@@ -14942,32 +15530,12 @@ func TestCheckResponseSnapshot_DeleteAsset(t *testing.T) {
 	}
 }
 
-func TestCheckResponseSnapshot_DeleteAssetType(t *testing.T) {
-	want := &DeleteAssetTypeOutput{}
-	status, header, body, err := serdeRespReadSnapshot("DeleteAssetType.response")
-	if errors.Is(err, fs.ErrNotExist) {
-		t.Skip("no response snapshot fixture")
-	}
-	if err != nil {
-		t.Fatal(err)
-	}
-	svc := serdeRespClient(status, header, body)
-	got, err := svc.DeleteAssetType(context.Background(), &DeleteAssetTypeInput{
-		Identifier: ptr.String("__Identifier__"),
-	})
-	if err != nil {
-		t.Fatal(err)
-	}
-	if err := smithytesting.CompareValues(want, got); err != nil {
-		t.Errorf("response snapshot mismatch for %s: %v", "DeleteAssetType.response", err)
-	}
-}
-
 func TestCheckResponseSnapshot_DeleteAttachment(t *testing.T) {
 	want := &DeleteAttachmentOutput{
-		AssetIdentifier:  ptr.String("__AssetIdentifier__"),
+		AssetId:          ptr.String("__AssetId__"),
 		IterableFormName: ptr.String("__IterableFormName__"),
-		ItemIdentifier:   ptr.String("__ItemIdentifier__"),
+		ItemId:           ptr.String("__ItemId__"),
+		AttachmentName:   ptr.String("__AttachmentName__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("DeleteAttachment.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -15121,6 +15689,7 @@ func TestCheckResponseSnapshot_DeleteColumnStatisticsTaskSettings(t *testing.T) 
 	got, err := svc.DeleteColumnStatisticsTaskSettings(context.Background(), &DeleteColumnStatisticsTaskSettingsInput{
 		DatabaseName: ptr.String("__DatabaseName__"),
 		TableName:    ptr.String("__TableName__"),
+		CatalogID:    ptr.String("__CatalogID__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -15214,6 +15783,27 @@ func TestCheckResponseSnapshot_DeleteCustomEntityType(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeleteCustomEntityType.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteDataQualityEvaluationConfig(t *testing.T) {
+	want := &DeleteDataQualityEvaluationConfigOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteDataQualityEvaluationConfig.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteDataQualityEvaluationConfig(context.Background(), &DeleteDataQualityEvaluationConfigInput{
+		Name: ptr.String("__Name__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteDataQualityEvaluationConfig.response", err)
 	}
 }
 
@@ -16696,7 +17286,8 @@ func TestCheckResponseSnapshot_DescribeInboundIntegrations(t *testing.T) {
 					SourceProperties: map[string]string{
 						"key0": "__Value__",
 					},
-					ContinuousSync: ptr.Bool(true),
+					ContinuousSync:  ptr.Bool(true),
+					TargetNamespace: ptr.String("__TargetNamespace__"),
 				},
 				Errors: []types.IntegrationError{
 					{
@@ -16720,7 +17311,8 @@ func TestCheckResponseSnapshot_DescribeInboundIntegrations(t *testing.T) {
 					SourceProperties: map[string]string{
 						"key0": "__Value__",
 					},
-					ContinuousSync: ptr.Bool(true),
+					ContinuousSync:  ptr.Bool(true),
+					TargetNamespace: ptr.String("__TargetNamespace__"),
 				},
 				Errors: []types.IntegrationError{
 					{
@@ -16788,7 +17380,8 @@ func TestCheckResponseSnapshot_DescribeIntegrations(t *testing.T) {
 					SourceProperties: map[string]string{
 						"key0": "__Value__",
 					},
-					ContinuousSync: ptr.Bool(true),
+					ContinuousSync:  ptr.Bool(true),
+					TargetNamespace: ptr.String("__TargetNamespace__"),
 				},
 				Errors: []types.IntegrationError{
 					{
@@ -16829,7 +17422,8 @@ func TestCheckResponseSnapshot_DescribeIntegrations(t *testing.T) {
 					SourceProperties: map[string]string{
 						"key0": "__Value__",
 					},
-					ContinuousSync: ptr.Bool(true),
+					ContinuousSync:  ptr.Bool(true),
+					TargetNamespace: ptr.String("__TargetNamespace__"),
 				},
 				Errors: []types.IntegrationError{
 					{
@@ -16885,9 +17479,9 @@ func TestCheckResponseSnapshot_DescribeIntegrations(t *testing.T) {
 
 func TestCheckResponseSnapshot_DisassociateGlossaryTerms(t *testing.T) {
 	want := &DisassociateGlossaryTermsOutput{
-		AssetIdentifier:  ptr.String("__AssetIdentifier__"),
+		AssetId:          ptr.String("__AssetId__"),
 		IterableFormName: ptr.String("__IterableFormName__"),
-		ItemIdentifier:   ptr.String("__ItemIdentifier__"),
+		ItemId:           ptr.String("__ItemId__"),
 		GlossaryTerms: []string{
 			"__Member__",
 			"__Member__",
@@ -16972,9 +17566,9 @@ func TestCheckResponseSnapshot_GetAssetType(t *testing.T) {
 	want := &GetAssetTypeOutput{
 		Id:   ptr.String("__Id__"),
 		Name: ptr.String("__Name__"),
-		Forms: map[string]types.AssetTypeFormReference{
+		Forms: map[string]types.AssetTypeFormOutput{
 			"key0": {
-				FormTypeIdentifier: ptr.String("__FormTypeIdentifier__"),
+				FormTypeId: ptr.String("__FormTypeId__"),
 			},
 		},
 	}
@@ -17144,6 +17738,33 @@ func TestCheckResponseSnapshot_GetCatalog(t *testing.T) {
 				Identifier:     ptr.String("__Identifier__"),
 				ConnectionName: ptr.String("__ConnectionName__"),
 				ConnectionType: ptr.String("__ConnectionType__"),
+				SyncConfiguration: &types.SyncConfiguration{
+					RoleArn: ptr.String("__RoleArn__"),
+					AssetsSyncConfiguration: &types.AssetsSyncConfiguration{
+						Status:                 types.SyncStatus("ENABLED"),
+						RefreshIntervalMinutes: ptr.Int32(1),
+						ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+							CrawlerArn: ptr.String("__CrawlerArn__"),
+							Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+							Error: &types.ErrorDetail{
+								ErrorCode:    ptr.String("__ErrorCode__"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+						},
+					},
+					LineageSyncConfiguration: &types.LineageSyncConfiguration{
+						Status:                 types.SyncStatus("ENABLED"),
+						RefreshIntervalMinutes: ptr.Int32(1),
+						ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+							CrawlerArn: ptr.String("__CrawlerArn__"),
+							Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+							Error: &types.ErrorDetail{
+								ErrorCode:    ptr.String("__ErrorCode__"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+						},
+					},
+				},
 			},
 			CatalogProperties: &types.CatalogPropertiesOutput{
 				DataLakeAccessProperties: &types.DataLakeAccessPropertiesOutput{
@@ -17235,6 +17856,37 @@ func TestCheckResponseSnapshot_GetCatalog(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetCatalogDiscovery(t *testing.T) {
+	want := &GetCatalogDiscoveryOutput{
+		Mode: types.CatalogDiscoveryMode("OPTED_IN"),
+		Errors: []types.CatalogDiscoveryError{
+			{
+				ErrorCode:    ptr.String("__ErrorCode__"),
+				ErrorMessage: ptr.String("__ErrorMessage__"),
+			},
+			{
+				ErrorCode:    ptr.String("__ErrorCode__"),
+				ErrorMessage: ptr.String("__ErrorMessage__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetCatalogDiscovery.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetCatalogDiscovery(context.Background(), &GetCatalogDiscoveryInput{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetCatalogDiscovery.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetCatalogImportStatus(t *testing.T) {
 	want := &GetCatalogImportStatusOutput{
 		ImportStatus: &types.CatalogImportStatus{
@@ -17282,6 +17934,33 @@ func TestCheckResponseSnapshot_GetCatalogs(t *testing.T) {
 					Identifier:     ptr.String("__Identifier__"),
 					ConnectionName: ptr.String("__ConnectionName__"),
 					ConnectionType: ptr.String("__ConnectionType__"),
+					SyncConfiguration: &types.SyncConfiguration{
+						RoleArn: ptr.String("__RoleArn__"),
+						AssetsSyncConfiguration: &types.AssetsSyncConfiguration{
+							Status:                 types.SyncStatus("ENABLED"),
+							RefreshIntervalMinutes: ptr.Int32(1),
+							ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+								CrawlerArn: ptr.String("__CrawlerArn__"),
+								Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+								Error: &types.ErrorDetail{
+									ErrorCode:    ptr.String("__ErrorCode__"),
+									ErrorMessage: ptr.String("__ErrorMessage__"),
+								},
+							},
+						},
+						LineageSyncConfiguration: &types.LineageSyncConfiguration{
+							Status:                 types.SyncStatus("ENABLED"),
+							RefreshIntervalMinutes: ptr.Int32(1),
+							ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+								CrawlerArn: ptr.String("__CrawlerArn__"),
+								Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+								Error: &types.ErrorDetail{
+									ErrorCode:    ptr.String("__ErrorCode__"),
+									ErrorMessage: ptr.String("__ErrorMessage__"),
+								},
+							},
+						},
+					},
 				},
 				CatalogProperties: &types.CatalogPropertiesOutput{
 					DataLakeAccessProperties: &types.DataLakeAccessPropertiesOutput{
@@ -17370,6 +18049,33 @@ func TestCheckResponseSnapshot_GetCatalogs(t *testing.T) {
 					Identifier:     ptr.String("__Identifier__"),
 					ConnectionName: ptr.String("__ConnectionName__"),
 					ConnectionType: ptr.String("__ConnectionType__"),
+					SyncConfiguration: &types.SyncConfiguration{
+						RoleArn: ptr.String("__RoleArn__"),
+						AssetsSyncConfiguration: &types.AssetsSyncConfiguration{
+							Status:                 types.SyncStatus("ENABLED"),
+							RefreshIntervalMinutes: ptr.Int32(1),
+							ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+								CrawlerArn: ptr.String("__CrawlerArn__"),
+								Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+								Error: &types.ErrorDetail{
+									ErrorCode:    ptr.String("__ErrorCode__"),
+									ErrorMessage: ptr.String("__ErrorMessage__"),
+								},
+							},
+						},
+						LineageSyncConfiguration: &types.LineageSyncConfiguration{
+							Status:                 types.SyncStatus("ENABLED"),
+							RefreshIntervalMinutes: ptr.Int32(1),
+							ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+								CrawlerArn: ptr.String("__CrawlerArn__"),
+								Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+								Error: &types.ErrorDetail{
+									ErrorCode:    ptr.String("__ErrorCode__"),
+									ErrorMessage: ptr.String("__ErrorMessage__"),
+								},
+							},
+						},
+					},
 				},
 				CatalogProperties: &types.CatalogPropertiesOutput{
 					DataLakeAccessProperties: &types.DataLakeAccessPropertiesOutput{
@@ -18082,6 +18788,7 @@ func TestCheckResponseSnapshot_GetColumnStatisticsTaskRuns(t *testing.T) {
 		TableName:    ptr.String("__TableName__"),
 		MaxResults:   ptr.Int32(1),
 		NextToken:    ptr.String("__NextToken__"),
+		CatalogID:    ptr.String("__CatalogID__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -18129,6 +18836,7 @@ func TestCheckResponseSnapshot_GetColumnStatisticsTaskSettings(t *testing.T) {
 	got, err := svc.GetColumnStatisticsTaskSettings(context.Background(), &GetColumnStatisticsTaskSettingsInput{
 		DatabaseName: ptr.String("__DatabaseName__"),
 		TableName:    ptr.String("__TableName__"),
+		CatalogID:    ptr.String("__CatalogID__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -18178,6 +18886,14 @@ func TestCheckResponseSnapshot_GetConnection(t *testing.T) {
 				AuthenticationType: types.AuthenticationType("BASIC"),
 				SecretArn:          ptr.String("__SecretArn__"),
 				KmsKeyArn:          ptr.String("__KmsKeyArn__"),
+				CredentialBrokerProperties: &types.CredentialBrokerProperties{
+					CredentialProviderArn: ptr.String("__CredentialProviderArn__"),
+					OAuth2GrantType:       types.OAuth2GrantType("AUTHORIZATION_CODE"),
+					Scopes: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
 				OAuth2Properties: &types.OAuth2Properties{
 					OAuth2GrantType: types.OAuth2GrantType("AUTHORIZATION_CODE"),
 					OAuth2ClientApplication: &types.OAuth2ClientApplication{
@@ -18260,6 +18976,14 @@ func TestCheckResponseSnapshot_GetConnections(t *testing.T) {
 					AuthenticationType: types.AuthenticationType("BASIC"),
 					SecretArn:          ptr.String("__SecretArn__"),
 					KmsKeyArn:          ptr.String("__KmsKeyArn__"),
+					CredentialBrokerProperties: &types.CredentialBrokerProperties{
+						CredentialProviderArn: ptr.String("__CredentialProviderArn__"),
+						OAuth2GrantType:       types.OAuth2GrantType("AUTHORIZATION_CODE"),
+						Scopes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 					OAuth2Properties: &types.OAuth2Properties{
 						OAuth2GrantType: types.OAuth2GrantType("AUTHORIZATION_CODE"),
 						OAuth2ClientApplication: &types.OAuth2ClientApplication{
@@ -18316,6 +19040,14 @@ func TestCheckResponseSnapshot_GetConnections(t *testing.T) {
 					AuthenticationType: types.AuthenticationType("BASIC"),
 					SecretArn:          ptr.String("__SecretArn__"),
 					KmsKeyArn:          ptr.String("__KmsKeyArn__"),
+					CredentialBrokerProperties: &types.CredentialBrokerProperties{
+						CredentialProviderArn: ptr.String("__CredentialProviderArn__"),
+						OAuth2GrantType:       types.OAuth2GrantType("AUTHORIZATION_CODE"),
+						Scopes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 					OAuth2Properties: &types.OAuth2Properties{
 						OAuth2GrantType: types.OAuth2GrantType("AUTHORIZATION_CODE"),
 						OAuth2ClientApplication: &types.OAuth2ClientApplication{
@@ -18541,6 +19273,14 @@ func TestCheckResponseSnapshot_GetCrawler(t *testing.T) {
 						MaximumTraversalDepth: ptr.Int32(1),
 					},
 				},
+				LineageTargets: []types.LineageTarget{
+					{
+						ConnectionName: ptr.String("__ConnectionName__"),
+					},
+					{
+						ConnectionName: ptr.String("__ConnectionName__"),
+					},
+				},
 			},
 			DatabaseName: ptr.String("__DatabaseName__"),
 			Description:  ptr.String("__Description__"),
@@ -18582,6 +19322,7 @@ func TestCheckResponseSnapshot_GetCrawler(t *testing.T) {
 				UseLakeFormationCredentials: ptr.Bool(true),
 				AccountId:                   ptr.String("__AccountId__"),
 			},
+			CatalogId: ptr.String("__CatalogId__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetCrawler.response")
@@ -18615,6 +19356,9 @@ func TestCheckResponseSnapshot_GetCrawlerMetrics(t *testing.T) {
 				TablesCreated:        1,
 				TablesUpdated:        1,
 				TablesDeleted:        1,
+				AssetsCreated:        1,
+				AssetsUpdated:        1,
+				AssetsDeleted:        1,
 			},
 			{
 				CrawlerName:          ptr.String("__CrawlerName__"),
@@ -18625,6 +19369,9 @@ func TestCheckResponseSnapshot_GetCrawlerMetrics(t *testing.T) {
 				TablesCreated:        1,
 				TablesUpdated:        1,
 				TablesDeleted:        1,
+				AssetsCreated:        1,
+				AssetsUpdated:        1,
+				AssetsDeleted:        1,
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -18828,6 +19575,14 @@ func TestCheckResponseSnapshot_GetCrawlers(t *testing.T) {
 							MaximumTraversalDepth: ptr.Int32(1),
 						},
 					},
+					LineageTargets: []types.LineageTarget{
+						{
+							ConnectionName: ptr.String("__ConnectionName__"),
+						},
+						{
+							ConnectionName: ptr.String("__ConnectionName__"),
+						},
+					},
 				},
 				DatabaseName: ptr.String("__DatabaseName__"),
 				Description:  ptr.String("__Description__"),
@@ -18869,6 +19624,7 @@ func TestCheckResponseSnapshot_GetCrawlers(t *testing.T) {
 					UseLakeFormationCredentials: ptr.Bool(true),
 					AccountId:                   ptr.String("__AccountId__"),
 				},
+				CatalogId: ptr.String("__CatalogId__"),
 			},
 			{
 				Name: ptr.String("__Name__"),
@@ -19042,6 +19798,14 @@ func TestCheckResponseSnapshot_GetCrawlers(t *testing.T) {
 							MaximumTraversalDepth: ptr.Int32(1),
 						},
 					},
+					LineageTargets: []types.LineageTarget{
+						{
+							ConnectionName: ptr.String("__ConnectionName__"),
+						},
+						{
+							ConnectionName: ptr.String("__ConnectionName__"),
+						},
+					},
 				},
 				DatabaseName: ptr.String("__DatabaseName__"),
 				Description:  ptr.String("__Description__"),
@@ -19083,6 +19847,7 @@ func TestCheckResponseSnapshot_GetCrawlers(t *testing.T) {
 					UseLakeFormationCredentials: ptr.Bool(true),
 					AccountId:                   ptr.String("__AccountId__"),
 				},
+				CatalogId: ptr.String("__CatalogId__"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -19195,15 +19960,33 @@ func TestCheckResponseSnapshot_GetDataCatalogEncryptionSettings(t *testing.T) {
 
 func TestCheckResponseSnapshot_GetDataCatalogExportConfiguration(t *testing.T) {
 	want := &GetDataCatalogExportConfigurationOutput{
-		ExportSetting: types.ExportSetting("ENABLED"),
-		Status:        types.ExportStatus("ENABLING"),
-		EncryptionConfiguration: &types.ExportEncryptionConfiguration{
-			SseAlgorithm: ptr.String("__SseAlgorithm__"),
-			KmsKeyArn:    ptr.String("__KmsKeyArn__"),
+		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		S3TablesConfiguration: &types.S3TablesConfigurationResult{
+			TableBucketArn: ptr.String("__TableBucketArn__"),
+			EncryptionConfiguration: &types.ExportEncryptionConfiguration{
+				SseAlgorithm: ptr.String("__SseAlgorithm__"),
+				KmsKeyArn:    ptr.String("__KmsKeyArn__"),
+			},
 		},
-		S3TableBucketArn: ptr.String("__S3TableBucketArn__"),
-		CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Assets: &types.AssetsExportResult{
+			S3TablesExport: types.ExportSetting("ENABLED"),
+			S3TablesExportState: &types.S3TablesExportState{
+				Status: types.ExportStatus("ENABLING"),
+			},
+		},
+		Lineage: &types.LineageExportResult{
+			S3TablesExport: types.ExportSetting("ENABLED"),
+			S3TablesExportState: &types.S3TablesExportState{
+				Status: types.ExportStatus("ENABLING"),
+			},
+		},
+		DataQuality: &types.DataQualityExportResult{
+			S3TablesExport: types.ExportSetting("ENABLED"),
+			S3TablesExportState: &types.S3TablesExportState{
+				Status: types.ExportStatus("ENABLING"),
+			},
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetDataCatalogExportConfiguration.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -19219,6 +20002,135 @@ func TestCheckResponseSnapshot_GetDataCatalogExportConfiguration(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetDataCatalogExportConfiguration.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetDataQualityEvaluationConfig(t *testing.T) {
+	want := &GetDataQualityEvaluationConfigOutput{
+		Name:              ptr.String("__Name__"),
+		EvaluationRunMode: types.DataQualityEvaluationRunMode("ON_DEMAND"),
+		CreatedOn:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		LastModifiedOn:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Level:             types.DataQualityEvaluationConfigLevel("CATALOG"),
+		DataSource: &types.DataQualityEvaluationConfigDataSource{
+			GlueTables: &types.DataQualityEvaluationConfigGlueTables{
+				CatalogId:          ptr.String("__CatalogId__"),
+				DatabaseName:       ptr.String("__DatabaseName__"),
+				TableNamePattern:   ptr.String("__TableNamePattern__"),
+				PreProcessingQuery: ptr.String("__PreProcessingQuery__"),
+				ConnectionName:     ptr.String("__ConnectionName__"),
+				AdditionalOptions: map[string]string{
+					"key0": "__Value__",
+				},
+			},
+		},
+		RulesetName:        ptr.String("__RulesetName__"),
+		ManagedRulesetName: types.DataQualityEvaluationConfigManagedRuleset("SIMPLE"),
+		Triggers: []types.DataQualityEvaluationConfigTrigger{
+			types.DataQualityEvaluationConfigTrigger("ONCE"),
+			types.DataQualityEvaluationConfigTrigger("ONCE"),
+		},
+		ScheduleExpression: ptr.String("__ScheduleExpression__"),
+		StartAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		EndAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		PauseRuns:          ptr.Bool(true),
+		Role:               ptr.String("__Role__"),
+		NumberOfWorkers:    ptr.Int32(1),
+		Timeout:            ptr.Int32(1),
+		AdditionalRunOptions: &types.DataQualityEvaluationConfigAdditionalRunOptions{
+			CloudWatchMetricsEnabled:      ptr.Bool(true),
+			ResultsS3Prefix:               ptr.String("__ResultsS3Prefix__"),
+			CompositeRuleEvaluationMethod: types.DQCompositeRuleEvaluationMethod("COLUMN"),
+			RowLevelResults: &types.RowLevelResultsOptions{
+				MaxRowsToWrite: ptr.Int32(1),
+				ResultType:     types.ResultTypeEnum("ALL"),
+				CatalogTableConfig: &types.CatalogTableConfigOptions{
+					DatabaseName: ptr.String("__DatabaseName__"),
+					TableName:    ptr.String("__TableName__"),
+					S3Location:   ptr.String("__S3Location__"),
+					CatalogId:    ptr.String("__CatalogId__"),
+				},
+			},
+			ProfilingResults: &types.ProfilingResultsOptions{
+				WriteProfilingResultsEnabled: ptr.Bool(true),
+				CatalogTableConfig: &types.CatalogTableConfigOptions{
+					DatabaseName: ptr.String("__DatabaseName__"),
+					TableName:    ptr.String("__TableName__"),
+					S3Location:   ptr.String("__S3Location__"),
+					CatalogId:    ptr.String("__CatalogId__"),
+				},
+				DistributionResults: &types.DistributionResultsOptions{
+					WriteDistributionResultsEnabled: ptr.Bool(true),
+					CatalogTableConfig: &types.CatalogTableConfigOptions{
+						DatabaseName: ptr.String("__DatabaseName__"),
+						TableName:    ptr.String("__TableName__"),
+						S3Location:   ptr.String("__S3Location__"),
+						CatalogId:    ptr.String("__CatalogId__"),
+					},
+				},
+			},
+			ObservationScope: types.ObservationConfiguration("ALL"),
+			ObservationMode:  types.ObservationMode("SCHEDULED"),
+			DataQualityRuleResults: &types.DataQualityRuleResultsOptions{
+				WriteDataQualityRuleResultsEnabled: ptr.Bool(true),
+				CatalogTableConfig: &types.CatalogTableConfigOptions{
+					DatabaseName: ptr.String("__DatabaseName__"),
+					TableName:    ptr.String("__TableName__"),
+					S3Location:   ptr.String("__S3Location__"),
+					CatalogId:    ptr.String("__CatalogId__"),
+				},
+			},
+			ObservationResults: &types.ObservationResultsOptions{
+				WriteObservationResultsEnabled: ptr.Bool(true),
+				CatalogTableConfig: &types.CatalogTableConfigOptions{
+					DatabaseName: ptr.String("__DatabaseName__"),
+					TableName:    ptr.String("__TableName__"),
+					S3Location:   ptr.String("__S3Location__"),
+					CatalogId:    ptr.String("__CatalogId__"),
+				},
+			},
+			CustomLogGroupPrefix: ptr.String("__CustomLogGroupPrefix__"),
+		},
+		AdditionalDataSources: map[string]types.DataSource{
+			"key0": {
+				GlueTable: &types.GlueTable{
+					DatabaseName:   ptr.String("__DatabaseName__"),
+					TableName:      ptr.String("__TableName__"),
+					CatalogId:      ptr.String("__CatalogId__"),
+					ConnectionName: ptr.String("__ConnectionName__"),
+					AdditionalOptions: map[string]string{
+						"key0": "__Value__",
+					},
+				},
+				DataQualityGlueTable: &types.DataQualityGlueTable{
+					DatabaseName:   ptr.String("__DatabaseName__"),
+					TableName:      ptr.String("__TableName__"),
+					CatalogId:      ptr.String("__CatalogId__"),
+					ConnectionName: ptr.String("__ConnectionName__"),
+					AdditionalOptions: map[string]string{
+						"key0": "__Value__",
+					},
+					PreProcessingQuery: ptr.String("__PreProcessingQuery__"),
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetDataQualityEvaluationConfig.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetDataQualityEvaluationConfig(context.Background(), &GetDataQualityEvaluationConfigInput{
+		Name: ptr.String("__Name__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetDataQualityEvaluationConfig.response", err)
 	}
 }
 
@@ -19293,9 +20205,11 @@ func TestCheckResponseSnapshot_GetDataQualityModelResult(t *testing.T) {
 
 func TestCheckResponseSnapshot_GetDataQualityResult(t *testing.T) {
 	want := &GetDataQualityResultOutput{
-		ResultId:  ptr.String("__ResultId__"),
-		ProfileId: ptr.String("__ProfileId__"),
-		Score:     ptr.Float64(1.0),
+		ResultId:                    ptr.String("__ResultId__"),
+		EvaluationRunMode:           types.DataQualityEvaluationRunMode("ON_DEMAND"),
+		DataQualityEvaluationConfig: ptr.String("__DataQualityEvaluationConfig__"),
+		ProfileId:                   ptr.String("__ProfileId__"),
+		Score:                       ptr.Float64(1.0),
 		DataSource: &types.DataSource{
 			GlueTable: &types.GlueTable{
 				DatabaseName:   ptr.String("__DatabaseName__"),
@@ -19376,7 +20290,9 @@ func TestCheckResponseSnapshot_GetDataQualityResult(t *testing.T) {
 							1,
 							1,
 						},
-						DataType: ptr.String("__DataType__"),
+						DataType:  ptr.String("__DataType__"),
+						NullCount: ptr.Int32(1),
+						TailCount: ptr.Int32(1),
 					},
 				},
 			},
@@ -19397,7 +20313,9 @@ func TestCheckResponseSnapshot_GetDataQualityResult(t *testing.T) {
 							1,
 							1,
 						},
-						DataType: ptr.String("__DataType__"),
+						DataType:  ptr.String("__DataType__"),
+						NullCount: ptr.Int32(1),
+						TailCount: ptr.Int32(1),
 					},
 				},
 			},
@@ -19463,6 +20381,194 @@ func TestCheckResponseSnapshot_GetDataQualityResult(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetDataQualityResult.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetDataQualityResultV2(t *testing.T) {
+	want := &GetDataQualityResultV2Output{
+		ResultId:                    ptr.String("__ResultId__"),
+		EvaluationRunMode:           types.DataQualityEvaluationRunMode("ON_DEMAND"),
+		DataQualityEvaluationConfig: ptr.String("__DataQualityEvaluationConfig__"),
+		DataSource: &types.DataSource{
+			GlueTable: &types.GlueTable{
+				DatabaseName:   ptr.String("__DatabaseName__"),
+				TableName:      ptr.String("__TableName__"),
+				CatalogId:      ptr.String("__CatalogId__"),
+				ConnectionName: ptr.String("__ConnectionName__"),
+				AdditionalOptions: map[string]string{
+					"key0": "__Value__",
+				},
+			},
+			DataQualityGlueTable: &types.DataQualityGlueTable{
+				DatabaseName:   ptr.String("__DatabaseName__"),
+				TableName:      ptr.String("__TableName__"),
+				CatalogId:      ptr.String("__CatalogId__"),
+				ConnectionName: ptr.String("__ConnectionName__"),
+				AdditionalOptions: map[string]string{
+					"key0": "__Value__",
+				},
+				PreProcessingQuery: ptr.String("__PreProcessingQuery__"),
+			},
+		},
+		ProfileId: ptr.String("__ProfileId__"),
+		Dimensions: map[string]string{
+			"key0": "__Value__",
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		ExecutionStartedOn:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ExecutionCompletedOn: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ResultPublishedOn:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Score:                ptr.Float64(1.0),
+		RuleResults: []types.DataQualityRuleResult{
+			{
+				Name:              ptr.String("__Name__"),
+				Description:       ptr.String("__Description__"),
+				EvaluationMessage: ptr.String("__EvaluationMessage__"),
+				Result:            types.DataQualityRuleResultStatus("PASS"),
+				EvaluatedMetrics: map[string]float64{
+					"key0": 1.0,
+				},
+				EvaluatedRule: ptr.String("__EvaluatedRule__"),
+				RuleMetrics: map[string]float64{
+					"key0": 1.0,
+				},
+				Labels: map[string]string{
+					"key0": "__Value__",
+				},
+			},
+			{
+				Name:              ptr.String("__Name__"),
+				Description:       ptr.String("__Description__"),
+				EvaluationMessage: ptr.String("__EvaluationMessage__"),
+				Result:            types.DataQualityRuleResultStatus("PASS"),
+				EvaluatedMetrics: map[string]float64{
+					"key0": 1.0,
+				},
+				EvaluatedRule: ptr.String("__EvaluatedRule__"),
+				RuleMetrics: map[string]float64{
+					"key0": 1.0,
+				},
+				Labels: map[string]string{
+					"key0": "__Value__",
+				},
+			},
+		},
+		AnalyzerResults: []types.DataQualityAnalyzerResult{
+			{
+				Name:              ptr.String("__Name__"),
+				Description:       ptr.String("__Description__"),
+				EvaluationMessage: ptr.String("__EvaluationMessage__"),
+				EvaluatedMetrics: map[string]float64{
+					"key0": 1.0,
+				},
+				EvaluatedDistributions: map[string]types.DistributionData{
+					"key0": {
+						BinEdges: []string{
+							"__Member__",
+							"__Member__",
+						},
+						Count: []int32{
+							1,
+							1,
+						},
+						DataType:  ptr.String("__DataType__"),
+						NullCount: ptr.Int32(1),
+						TailCount: ptr.Int32(1),
+					},
+				},
+			},
+			{
+				Name:              ptr.String("__Name__"),
+				Description:       ptr.String("__Description__"),
+				EvaluationMessage: ptr.String("__EvaluationMessage__"),
+				EvaluatedMetrics: map[string]float64{
+					"key0": 1.0,
+				},
+				EvaluatedDistributions: map[string]types.DistributionData{
+					"key0": {
+						BinEdges: []string{
+							"__Member__",
+							"__Member__",
+						},
+						Count: []int32{
+							1,
+							1,
+						},
+						DataType:  ptr.String("__DataType__"),
+						NullCount: ptr.Int32(1),
+						TailCount: ptr.Int32(1),
+					},
+				},
+			},
+		},
+		Observations: []types.DataQualityObservation{
+			{
+				Description: ptr.String("__Description__"),
+				MetricBasedObservation: &types.MetricBasedObservation{
+					MetricName:  ptr.String("__MetricName__"),
+					StatisticId: ptr.String("__StatisticId__"),
+					MetricValues: &types.DataQualityMetricValues{
+						ActualValue:   ptr.Float64(1.0),
+						ExpectedValue: ptr.Float64(1.0),
+						LowerLimit:    ptr.Float64(1.0),
+						UpperLimit:    ptr.Float64(1.0),
+					},
+					NewRules: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+			{
+				Description: ptr.String("__Description__"),
+				MetricBasedObservation: &types.MetricBasedObservation{
+					MetricName:  ptr.String("__MetricName__"),
+					StatisticId: ptr.String("__StatisticId__"),
+					MetricValues: &types.DataQualityMetricValues{
+						ActualValue:   ptr.Float64(1.0),
+						ExpectedValue: ptr.Float64(1.0),
+						LowerLimit:    ptr.Float64(1.0),
+						UpperLimit:    ptr.Float64(1.0),
+					},
+					NewRules: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+		},
+		EvaluationContext: ptr.String("__EvaluationContext__"),
+		Descriptors: map[string]string{
+			"key0": "__Value__",
+		},
+		AggregatedMetrics: &types.DataQualityAggregatedMetrics{
+			TotalRowsProcessed:  ptr.Float64(1.0),
+			TotalRowsPassed:     ptr.Float64(1.0),
+			TotalRowsFailed:     ptr.Float64(1.0),
+			TotalRulesProcessed: ptr.Float64(1.0),
+			TotalRulesPassed:    ptr.Float64(1.0),
+			TotalRulesFailed:    ptr.Float64(1.0),
+		},
+		RulesetName: ptr.String("__RulesetName__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetDataQualityResultV2.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetDataQualityResultV2(context.Background(), &GetDataQualityResultV2Input{
+		ResultId: ptr.String("__ResultId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetDataQualityResultV2.response", err)
 	}
 }
 
@@ -20139,9 +21245,10 @@ func TestCheckResponseSnapshot_GetEntityRecords(t *testing.T) {
 
 func TestCheckResponseSnapshot_GetFormType(t *testing.T) {
 	want := &GetFormTypeOutput{
-		Id:     ptr.String("__Id__"),
-		Name:   ptr.String("__Name__"),
-		Schema: ptr.String("__Schema__"),
+		Id:        ptr.String("__Id__"),
+		Name:      ptr.String("__Name__"),
+		Schema:    ptr.String("__Schema__"),
+		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetFormType.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -20167,6 +21274,8 @@ func TestCheckResponseSnapshot_GetGlossary(t *testing.T) {
 		Id:          ptr.String("__Id__"),
 		Name:        ptr.String("__Name__"),
 		Description: ptr.String("__Description__"),
+		CreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetGlossary.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -20194,6 +21303,8 @@ func TestCheckResponseSnapshot_GetGlossaryTerm(t *testing.T) {
 		Name:             ptr.String("__Name__"),
 		ShortDescription: ptr.String("__ShortDescription__"),
 		LongDescription:  ptr.String("__LongDescription__"),
+		CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetGlossaryTerm.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -23080,6 +24191,12 @@ func TestCheckResponseSnapshot_GetJob(t *testing.T) {
 			},
 			MaintenanceWindow: ptr.String("__MaintenanceWindow__"),
 			ProfileName:       ptr.String("__ProfileName__"),
+			AutoUpgradeMetadata: &types.AutoUpgradeMetadata{
+				TargetVersion: ptr.String("__TargetVersion__"),
+				SourceVersion: ptr.String("__SourceVersion__"),
+				Status:        types.AutoUpgradeStatus("OBSERVING"),
+				AnalysisId:    ptr.String("__AnalysisId__"),
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetJob.response")
@@ -23316,6 +24433,38 @@ func TestCheckResponseSnapshot_GetJobRuns(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetJobRuns.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetJobUpgradeAnalysis(t *testing.T) {
+	want := &GetJobUpgradeAnalysisOutput{
+		JobName:                       ptr.String("__JobName__"),
+		AnalysisId:                    ptr.String("__AnalysisId__"),
+		Status:                        types.Status("OBSERVING"),
+		SourceVersion:                 ptr.String("__SourceVersion__"),
+		TargetVersion:                 ptr.String("__TargetVersion__"),
+		AnalysisType:                  types.AnalysisType("AUTO_UPGRADE"),
+		AutoUpgradeEvaluationSummary:  ptr.String("__AutoUpgradeEvaluationSummary__"),
+		ErrorMessage:                  ptr.String("__ErrorMessage__"),
+		AutoUpgradeEligibilitySummary: ptr.String("__AutoUpgradeEligibilitySummary__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetJobUpgradeAnalysis.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetJobUpgradeAnalysis(context.Background(), &GetJobUpgradeAnalysisInput{
+		AnalysisId: ptr.String("__AnalysisId__"),
+		JobName:    ptr.String("__JobName__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetJobUpgradeAnalysis.response", err)
 	}
 }
 
@@ -26072,6 +27221,12 @@ func TestCheckResponseSnapshot_GetJobs(t *testing.T) {
 				},
 				MaintenanceWindow: ptr.String("__MaintenanceWindow__"),
 				ProfileName:       ptr.String("__ProfileName__"),
+				AutoUpgradeMetadata: &types.AutoUpgradeMetadata{
+					TargetVersion: ptr.String("__TargetVersion__"),
+					SourceVersion: ptr.String("__SourceVersion__"),
+					Status:        types.AutoUpgradeStatus("OBSERVING"),
+					AnalysisId:    ptr.String("__AnalysisId__"),
+				},
 			},
 			{
 				Name:                 ptr.String("__Name__"),
@@ -28823,6 +29978,12 @@ func TestCheckResponseSnapshot_GetJobs(t *testing.T) {
 				},
 				MaintenanceWindow: ptr.String("__MaintenanceWindow__"),
 				ProfileName:       ptr.String("__ProfileName__"),
+				AutoUpgradeMetadata: &types.AutoUpgradeMetadata{
+					TargetVersion: ptr.String("__TargetVersion__"),
+					SourceVersion: ptr.String("__SourceVersion__"),
+					Status:        types.AutoUpgradeStatus("OBSERVING"),
+					AnalysisId:    ptr.String("__AnalysisId__"),
+				},
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -28844,6 +30005,60 @@ func TestCheckResponseSnapshot_GetJobs(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetJobs.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetLineageNode(t *testing.T) {
+	want := &GetLineageNodeOutput{
+		Id:               ptr.String("__Id__"),
+		TypeName:         ptr.String("__TypeName__"),
+		SourceIdentifier: ptr.String("__SourceIdentifier__"),
+		EventTimestamp:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Name:             ptr.String("__Name__"),
+		Description:      ptr.String("__Description__"),
+		UpstreamNodes: []types.LineageNodeReference{
+			{
+				Id: ptr.String("__Id__"),
+			},
+			{
+				Id: ptr.String("__Id__"),
+			},
+		},
+		DownstreamNodes: []types.LineageNodeReference{
+			{
+				Id: ptr.String("__Id__"),
+			},
+			{
+				Id: ptr.String("__Id__"),
+			},
+		},
+		FormsOutput: []types.LineageForm{
+			{
+				TypeName: ptr.String("__TypeName__"),
+				Content:  ptr.String("__Content__"),
+			},
+			{
+				TypeName: ptr.String("__TypeName__"),
+				Content:  ptr.String("__Content__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetLineageNode.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetLineageNode(context.Background(), &GetLineageNodeInput{
+		Identifier: ptr.String("__Identifier__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetLineageNode.response", err)
 	}
 }
 
@@ -30533,6 +31748,86 @@ func TestCheckResponseSnapshot_GetStatement(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetSystemLogsForJobRun(t *testing.T) {
+	want := &GetSystemLogsForJobRunOutput{
+		SystemLogsUrl: ptr.String("__SystemLogsUrl__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetSystemLogsForJobRun.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetSystemLogsForJobRun(context.Background(), &GetSystemLogsForJobRunInput{
+		JobName: ptr.String("__JobName__"),
+		RunId:   ptr.String("__RunId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetSystemLogsForJobRun.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetSystemLogsForSession(t *testing.T) {
+	want := &GetSystemLogsForSessionOutput{
+		SystemLogsUrl: ptr.String("__SystemLogsUrl__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetSystemLogsForSession.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetSystemLogsForSession(context.Background(), &GetSystemLogsForSessionInput{
+		Id: ptr.String("__Id__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetSystemLogsForSession.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetSystemTable(t *testing.T) {
+	want := &GetSystemTableOutput{
+		SystemTableType: ptr.String("__SystemTableType__"),
+		Status:          ptr.String("__Status__"),
+		TableArn:        ptr.String("__TableArn__"),
+		StatusDetails:   ptr.String("__StatusDetails__"),
+		EncryptionConfiguration: &types.SystemTableEncryptionConfiguration{
+			EncryptionType: ptr.String("__EncryptionType__"),
+			KmsKeyArn:      ptr.String("__KmsKeyArn__"),
+		},
+		AdditionalConfiguration: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetSystemTable.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetSystemTable(context.Background(), &GetSystemTableInput{
+		SystemTableType: ptr.String("__SystemTableType__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetSystemTable.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetTable(t *testing.T) {
 	want := &GetTableOutput{
 		Table: &types.Table{
@@ -30663,6 +31958,7 @@ func TestCheckResponseSnapshot_GetTable(t *testing.T) {
 			},
 			ViewDefinition: &types.ViewDefinition{
 				IsProtected:      ptr.Bool(true),
+				IsManaged:        ptr.Bool(true),
 				Definer:          ptr.String("__Definer__"),
 				ViewVersionId:    1,
 				ViewVersionToken: ptr.String("__ViewVersionToken__"),
@@ -30897,6 +32193,9 @@ func TestCheckResponseSnapshot_GetTable(t *testing.T) {
 						},
 					},
 				},
+			},
+			RLSProperties: &types.RLSProperties{
+				DefaultRLSPolicy: ptr.String("__DefaultRLSPolicy__"),
 			},
 		},
 	}
@@ -31168,6 +32467,7 @@ func TestCheckResponseSnapshot_GetTableVersion(t *testing.T) {
 				},
 				ViewDefinition: &types.ViewDefinition{
 					IsProtected:      ptr.Bool(true),
+					IsManaged:        ptr.Bool(true),
 					Definer:          ptr.String("__Definer__"),
 					ViewVersionId:    1,
 					ViewVersionToken: ptr.String("__ViewVersionToken__"),
@@ -31403,6 +32703,9 @@ func TestCheckResponseSnapshot_GetTableVersion(t *testing.T) {
 						},
 					},
 				},
+				RLSProperties: &types.RLSProperties{
+					DefaultRLSPolicy: ptr.String("__DefaultRLSPolicy__"),
+				},
 			},
 			VersionId: ptr.String("__VersionId__"),
 		},
@@ -31569,6 +32872,7 @@ func TestCheckResponseSnapshot_GetTableVersions(t *testing.T) {
 					},
 					ViewDefinition: &types.ViewDefinition{
 						IsProtected:      ptr.Bool(true),
+						IsManaged:        ptr.Bool(true),
 						Definer:          ptr.String("__Definer__"),
 						ViewVersionId:    1,
 						ViewVersionToken: ptr.String("__ViewVersionToken__"),
@@ -31803,6 +33107,9 @@ func TestCheckResponseSnapshot_GetTableVersions(t *testing.T) {
 								},
 							},
 						},
+					},
+					RLSProperties: &types.RLSProperties{
+						DefaultRLSPolicy: ptr.String("__DefaultRLSPolicy__"),
 					},
 				},
 				VersionId: ptr.String("__VersionId__"),
@@ -31936,6 +33243,7 @@ func TestCheckResponseSnapshot_GetTableVersions(t *testing.T) {
 					},
 					ViewDefinition: &types.ViewDefinition{
 						IsProtected:      ptr.Bool(true),
+						IsManaged:        ptr.Bool(true),
 						Definer:          ptr.String("__Definer__"),
 						ViewVersionId:    1,
 						ViewVersionToken: ptr.String("__ViewVersionToken__"),
@@ -32170,6 +33478,9 @@ func TestCheckResponseSnapshot_GetTableVersions(t *testing.T) {
 								},
 							},
 						},
+					},
+					RLSProperties: &types.RLSProperties{
+						DefaultRLSPolicy: ptr.String("__DefaultRLSPolicy__"),
 					},
 				},
 				VersionId: ptr.String("__VersionId__"),
@@ -32339,6 +33650,7 @@ func TestCheckResponseSnapshot_GetTables(t *testing.T) {
 				},
 				ViewDefinition: &types.ViewDefinition{
 					IsProtected:      ptr.Bool(true),
+					IsManaged:        ptr.Bool(true),
 					Definer:          ptr.String("__Definer__"),
 					ViewVersionId:    1,
 					ViewVersionToken: ptr.String("__ViewVersionToken__"),
@@ -32573,6 +33885,9 @@ func TestCheckResponseSnapshot_GetTables(t *testing.T) {
 							},
 						},
 					},
+				},
+				RLSProperties: &types.RLSProperties{
+					DefaultRLSPolicy: ptr.String("__DefaultRLSPolicy__"),
 				},
 			},
 			{
@@ -32703,6 +34018,7 @@ func TestCheckResponseSnapshot_GetTables(t *testing.T) {
 				},
 				ViewDefinition: &types.ViewDefinition{
 					IsProtected:      ptr.Bool(true),
+					IsManaged:        ptr.Bool(true),
 					Definer:          ptr.String("__Definer__"),
 					ViewVersionId:    1,
 					ViewVersionToken: ptr.String("__ViewVersionToken__"),
@@ -32937,6 +34253,9 @@ func TestCheckResponseSnapshot_GetTables(t *testing.T) {
 							},
 						},
 					},
+				},
+				RLSProperties: &types.RLSProperties{
+					DefaultRLSPolicy: ptr.String("__DefaultRLSPolicy__"),
 				},
 			},
 		},
@@ -33757,6 +35076,7 @@ func TestCheckResponseSnapshot_GetUnfilteredTableMetadata(t *testing.T) {
 			},
 			ViewDefinition: &types.ViewDefinition{
 				IsProtected:      ptr.Bool(true),
+				IsManaged:        ptr.Bool(true),
 				Definer:          ptr.String("__Definer__"),
 				ViewVersionId:    1,
 				ViewVersionToken: ptr.String("__ViewVersionToken__"),
@@ -33992,6 +35312,9 @@ func TestCheckResponseSnapshot_GetUnfilteredTableMetadata(t *testing.T) {
 					},
 				},
 			},
+			RLSProperties: &types.RLSProperties{
+				DefaultRLSPolicy: ptr.String("__DefaultRLSPolicy__"),
+			},
 		},
 		AuthorizedColumns: []string{
 			"__Member__",
@@ -34136,13 +35459,17 @@ func TestCheckResponseSnapshot_GetUserDefinedFunction(t *testing.T) {
 				{
 					ResourceType: types.ResourceType("JAR"),
 					Uri:          ptr.String("__Uri__"),
+					LastModified: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				},
 				{
 					ResourceType: types.ResourceType("JAR"),
 					Uri:          ptr.String("__Uri__"),
+					LastModified: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				},
 			},
-			CatalogId: ptr.String("__CatalogId__"),
+			ArtifactLocation: ptr.String("__ArtifactLocation__"),
+			GovernanceMode:   types.GovernanceMode("IAM_ONLY"),
+			CatalogId:        ptr.String("__CatalogId__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetUserDefinedFunction.response")
@@ -34181,13 +35508,17 @@ func TestCheckResponseSnapshot_GetUserDefinedFunctions(t *testing.T) {
 					{
 						ResourceType: types.ResourceType("JAR"),
 						Uri:          ptr.String("__Uri__"),
+						LastModified: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					},
 					{
 						ResourceType: types.ResourceType("JAR"),
 						Uri:          ptr.String("__Uri__"),
+						LastModified: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					},
 				},
-				CatalogId: ptr.String("__CatalogId__"),
+				ArtifactLocation: ptr.String("__ArtifactLocation__"),
+				GovernanceMode:   types.GovernanceMode("IAM_ONLY"),
+				CatalogId:        ptr.String("__CatalogId__"),
 			},
 			{
 				FunctionName: ptr.String("__FunctionName__"),
@@ -34201,13 +35532,17 @@ func TestCheckResponseSnapshot_GetUserDefinedFunctions(t *testing.T) {
 					{
 						ResourceType: types.ResourceType("JAR"),
 						Uri:          ptr.String("__Uri__"),
+						LastModified: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					},
 					{
 						ResourceType: types.ResourceType("JAR"),
 						Uri:          ptr.String("__Uri__"),
+						LastModified: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					},
 				},
-				CatalogId: ptr.String("__CatalogId__"),
+				ArtifactLocation: ptr.String("__ArtifactLocation__"),
+				GovernanceMode:   types.GovernanceMode("IAM_ONLY"),
+				CatalogId:        ptr.String("__CatalogId__"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -36672,11 +38007,74 @@ func TestCheckResponseSnapshot_ListCustomEntityTypes(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListDataQualityEvaluationConfigs(t *testing.T) {
+	want := &ListDataQualityEvaluationConfigsOutput{
+		DataQualityEvaluationConfigs: []types.DataQualityEvaluationConfigListDetails{
+			{
+				Name:              ptr.String("__Name__"),
+				EvaluationRunMode: types.DataQualityEvaluationRunMode("ON_DEMAND"),
+				CreatedOn:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastModifiedOn:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Level:             types.DataQualityEvaluationConfigLevel("CATALOG"),
+				DataSource: &types.DataQualityEvaluationConfigListDataSource{
+					GlueTables: &types.DataQualityEvaluationConfigListGlueTables{
+						CatalogId:        ptr.String("__CatalogId__"),
+						DatabaseName:     ptr.String("__DatabaseName__"),
+						TableNamePattern: ptr.String("__TableNamePattern__"),
+					},
+				},
+				RulesetName:        ptr.String("__RulesetName__"),
+				ManagedRulesetName: types.DataQualityEvaluationConfigManagedRuleset("SIMPLE"),
+				PauseRuns:          ptr.Bool(true),
+			},
+			{
+				Name:              ptr.String("__Name__"),
+				EvaluationRunMode: types.DataQualityEvaluationRunMode("ON_DEMAND"),
+				CreatedOn:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastModifiedOn:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Level:             types.DataQualityEvaluationConfigLevel("CATALOG"),
+				DataSource: &types.DataQualityEvaluationConfigListDataSource{
+					GlueTables: &types.DataQualityEvaluationConfigListGlueTables{
+						CatalogId:        ptr.String("__CatalogId__"),
+						DatabaseName:     ptr.String("__DatabaseName__"),
+						TableNamePattern: ptr.String("__TableNamePattern__"),
+					},
+				},
+				RulesetName:        ptr.String("__RulesetName__"),
+				ManagedRulesetName: types.DataQualityEvaluationConfigManagedRuleset("SIMPLE"),
+				PauseRuns:          ptr.Bool(true),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListDataQualityEvaluationConfigs.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListDataQualityEvaluationConfigs(context.Background(), &ListDataQualityEvaluationConfigsInput{
+		Level:      types.DataQualityEvaluationConfigLevel("CATALOG"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListDataQualityEvaluationConfigs.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListDataQualityResults(t *testing.T) {
 	want := &ListDataQualityResultsOutput{
 		Results: []types.DataQualityResultDescription{
 			{
-				ResultId: ptr.String("__ResultId__"),
+				ResultId:                    ptr.String("__ResultId__"),
+				EvaluationRunMode:           types.DataQualityEvaluationRunMode("ON_DEMAND"),
+				DataQualityEvaluationConfig: ptr.String("__DataQualityEvaluationConfig__"),
 				DataSource: &types.DataSource{
 					GlueTable: &types.GlueTable{
 						DatabaseName:   ptr.String("__DatabaseName__"),
@@ -36703,7 +38101,9 @@ func TestCheckResponseSnapshot_ListDataQualityResults(t *testing.T) {
 				StartedOn: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 			{
-				ResultId: ptr.String("__ResultId__"),
+				ResultId:                    ptr.String("__ResultId__"),
+				EvaluationRunMode:           types.DataQualityEvaluationRunMode("ON_DEMAND"),
+				DataQualityEvaluationConfig: ptr.String("__DataQualityEvaluationConfig__"),
 				DataSource: &types.DataSource{
 					GlueTable: &types.GlueTable{
 						DatabaseName:   ptr.String("__DatabaseName__"),
@@ -36763,10 +38163,12 @@ func TestCheckResponseSnapshot_ListDataQualityResults(t *testing.T) {
 					PreProcessingQuery: ptr.String("__PreProcessingQuery__"),
 				},
 			},
-			JobName:       ptr.String("__JobName__"),
-			JobRunId:      ptr.String("__JobRunId__"),
-			StartedAfter:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-			StartedBefore: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			JobName:                     ptr.String("__JobName__"),
+			JobRunId:                    ptr.String("__JobRunId__"),
+			StartedAfter:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			StartedBefore:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			EvaluationRunMode:           types.DataQualityEvaluationRunMode("ON_DEMAND"),
+			DataQualityEvaluationConfig: ptr.String("__DataQualityEvaluationConfig__"),
 		},
 		NextToken:  ptr.String("__NextToken__"),
 		MaxResults: ptr.Int32(1),
@@ -36776,6 +38178,131 @@ func TestCheckResponseSnapshot_ListDataQualityResults(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListDataQualityResults.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListDataQualityResultsV2(t *testing.T) {
+	want := &ListDataQualityResultsV2Output{
+		Results: []types.DataQualityResultsV2Description{
+			{
+				ResultId:                    ptr.String("__ResultId__"),
+				EvaluationRunMode:           types.DataQualityEvaluationRunMode("ON_DEMAND"),
+				DataQualityEvaluationConfig: ptr.String("__DataQualityEvaluationConfig__"),
+				DataSource: &types.DataSource{
+					GlueTable: &types.GlueTable{
+						DatabaseName:   ptr.String("__DatabaseName__"),
+						TableName:      ptr.String("__TableName__"),
+						CatalogId:      ptr.String("__CatalogId__"),
+						ConnectionName: ptr.String("__ConnectionName__"),
+						AdditionalOptions: map[string]string{
+							"key0": "__Value__",
+						},
+					},
+					DataQualityGlueTable: &types.DataQualityGlueTable{
+						DatabaseName:   ptr.String("__DatabaseName__"),
+						TableName:      ptr.String("__TableName__"),
+						CatalogId:      ptr.String("__CatalogId__"),
+						ConnectionName: ptr.String("__ConnectionName__"),
+						AdditionalOptions: map[string]string{
+							"key0": "__Value__",
+						},
+						PreProcessingQuery: ptr.String("__PreProcessingQuery__"),
+					},
+				},
+				ResultPublishedOn: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Dimensions: map[string]string{
+					"key0": "__Value__",
+				},
+				EvaluationContext: ptr.String("__EvaluationContext__"),
+				Descriptors: map[string]string{
+					"key0": "__Value__",
+				},
+			},
+			{
+				ResultId:                    ptr.String("__ResultId__"),
+				EvaluationRunMode:           types.DataQualityEvaluationRunMode("ON_DEMAND"),
+				DataQualityEvaluationConfig: ptr.String("__DataQualityEvaluationConfig__"),
+				DataSource: &types.DataSource{
+					GlueTable: &types.GlueTable{
+						DatabaseName:   ptr.String("__DatabaseName__"),
+						TableName:      ptr.String("__TableName__"),
+						CatalogId:      ptr.String("__CatalogId__"),
+						ConnectionName: ptr.String("__ConnectionName__"),
+						AdditionalOptions: map[string]string{
+							"key0": "__Value__",
+						},
+					},
+					DataQualityGlueTable: &types.DataQualityGlueTable{
+						DatabaseName:   ptr.String("__DatabaseName__"),
+						TableName:      ptr.String("__TableName__"),
+						CatalogId:      ptr.String("__CatalogId__"),
+						ConnectionName: ptr.String("__ConnectionName__"),
+						AdditionalOptions: map[string]string{
+							"key0": "__Value__",
+						},
+						PreProcessingQuery: ptr.String("__PreProcessingQuery__"),
+					},
+				},
+				ResultPublishedOn: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Dimensions: map[string]string{
+					"key0": "__Value__",
+				},
+				EvaluationContext: ptr.String("__EvaluationContext__"),
+				Descriptors: map[string]string{
+					"key0": "__Value__",
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListDataQualityResultsV2.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListDataQualityResultsV2(context.Background(), &ListDataQualityResultsV2Input{
+		Filter: &types.DataQualityResultsV2FilterCriteria{
+			DataSource: &types.DataSource{
+				GlueTable: &types.GlueTable{
+					DatabaseName:   ptr.String("__DatabaseName__"),
+					TableName:      ptr.String("__TableName__"),
+					CatalogId:      ptr.String("__CatalogId__"),
+					ConnectionName: ptr.String("__ConnectionName__"),
+					AdditionalOptions: map[string]string{
+						"key0": "__Value__",
+					},
+				},
+				DataQualityGlueTable: &types.DataQualityGlueTable{
+					DatabaseName:   ptr.String("__DatabaseName__"),
+					TableName:      ptr.String("__TableName__"),
+					CatalogId:      ptr.String("__CatalogId__"),
+					ConnectionName: ptr.String("__ConnectionName__"),
+					AdditionalOptions: map[string]string{
+						"key0": "__Value__",
+					},
+					PreProcessingQuery: ptr.String("__PreProcessingQuery__"),
+				},
+			},
+			PublishedAfter:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			PublishedBefore: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Dimensions: map[string]string{
+				"key0": "__Value__",
+			},
+			EvaluationContext:           ptr.String("__EvaluationContext__"),
+			EvaluationRunMode:           types.DataQualityEvaluationRunMode("ON_DEMAND"),
+			DataQualityEvaluationConfig: ptr.String("__DataQualityEvaluationConfig__"),
+		},
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListDataQualityResultsV2.response", err)
 	}
 }
 
@@ -37132,7 +38659,9 @@ func TestCheckResponseSnapshot_ListDataQualityStatistics(t *testing.T) {
 						1,
 						1,
 					},
-					DataType: ptr.String("__DataType__"),
+					DataType:  ptr.String("__DataType__"),
+					NullCount: ptr.Int32(1),
+					TailCount: ptr.Int32(1),
 				},
 				EvaluationLevel: types.StatisticEvaluationLevel("Dataset"),
 				ColumnsReferenced: []string{
@@ -37170,7 +38699,9 @@ func TestCheckResponseSnapshot_ListDataQualityStatistics(t *testing.T) {
 						1,
 						1,
 					},
-					DataType: ptr.String("__DataType__"),
+					DataType:  ptr.String("__DataType__"),
+					NullCount: ptr.Int32(1),
+					TailCount: ptr.Int32(1),
 				},
 				EvaluationLevel: types.StatisticEvaluationLevel("Dataset"),
 				ColumnsReferenced: []string{
@@ -37303,12 +38834,14 @@ func TestCheckResponseSnapshot_ListFormTypes(t *testing.T) {
 	want := &ListFormTypesOutput{
 		Items: []types.FormTypeItem{
 			{
-				Id:   ptr.String("__Id__"),
-				Name: ptr.String("__Name__"),
+				Id:        ptr.String("__Id__"),
+				Name:      ptr.String("__Name__"),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 			{
-				Id:   ptr.String("__Id__"),
-				Name: ptr.String("__Name__"),
+				Id:        ptr.String("__Id__"),
+				Name:      ptr.String("__Name__"),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -37340,11 +38873,15 @@ func TestCheckResponseSnapshot_ListGlossaries(t *testing.T) {
 				Id:          ptr.String("__Id__"),
 				Name:        ptr.String("__Name__"),
 				Description: ptr.String("__Description__"),
+				CreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 			{
 				Id:          ptr.String("__Id__"),
 				Name:        ptr.String("__Name__"),
 				Description: ptr.String("__Description__"),
+				CreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -37376,11 +38913,15 @@ func TestCheckResponseSnapshot_ListGlossaryTerms(t *testing.T) {
 				Id:               ptr.String("__Id__"),
 				Name:             ptr.String("__Name__"),
 				ShortDescription: ptr.String("__ShortDescription__"),
+				CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 			{
 				Id:               ptr.String("__Id__"),
 				Name:             ptr.String("__Name__"),
 				ShortDescription: ptr.String("__ShortDescription__"),
+				CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -38331,7 +39872,8 @@ func TestCheckResponseSnapshot_ModifyIntegration(t *testing.T) {
 			SourceProperties: map[string]string{
 				"key0": "__Value__",
 			},
-			ContinuousSync: ptr.Bool(true),
+			ContinuousSync:  ptr.Bool(true),
+			TargetNamespace: ptr.String("__TargetNamespace__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("ModifyIntegration.response")
@@ -38351,7 +39893,8 @@ func TestCheckResponseSnapshot_ModifyIntegration(t *testing.T) {
 			SourceProperties: map[string]string{
 				"key0": "__Value__",
 			},
-			ContinuousSync: ptr.Bool(true),
+			ContinuousSync:  ptr.Bool(true),
+			TargetNamespace: ptr.String("__TargetNamespace__"),
 		},
 		IntegrationName: ptr.String("__IntegrationName__"),
 	})
@@ -38363,11 +39906,293 @@ func TestCheckResponseSnapshot_ModifyIntegration(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_PostLineageEvent(t *testing.T) {
+	want := &PostLineageEventOutput{}
+	status, header, body, err := serdeRespReadSnapshot("PostLineageEvent.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.PostLineageEvent(context.Background(), &PostLineageEventInput{
+		Event: ptr.String("__Event__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "PostLineageEvent.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_PublishDataQualityResultV2(t *testing.T) {
+	want := &PublishDataQualityResultV2Output{
+		ResultId: ptr.String("__ResultId__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("PublishDataQualityResultV2.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.PublishDataQualityResultV2(context.Background(), &PublishDataQualityResultV2Input{
+		Dimensions: map[string]string{
+			"key0": "__Value__",
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		ExecutionStartedOn:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ExecutionCompletedOn: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Score:                ptr.Float64(1.0),
+		RuleResults: []types.DataQualityRuleResult{
+			{
+				Name:              ptr.String("__Name__"),
+				Description:       ptr.String("__Description__"),
+				EvaluationMessage: ptr.String("__EvaluationMessage__"),
+				Result:            types.DataQualityRuleResultStatus("PASS"),
+				EvaluatedMetrics: map[string]float64{
+					"key0": 1.0,
+				},
+				EvaluatedRule: ptr.String("__EvaluatedRule__"),
+				RuleMetrics: map[string]float64{
+					"key0": 1.0,
+				},
+				Labels: map[string]string{
+					"key0": "__Value__",
+				},
+			},
+			{
+				Name:              ptr.String("__Name__"),
+				Description:       ptr.String("__Description__"),
+				EvaluationMessage: ptr.String("__EvaluationMessage__"),
+				Result:            types.DataQualityRuleResultStatus("PASS"),
+				EvaluatedMetrics: map[string]float64{
+					"key0": 1.0,
+				},
+				EvaluatedRule: ptr.String("__EvaluatedRule__"),
+				RuleMetrics: map[string]float64{
+					"key0": 1.0,
+				},
+				Labels: map[string]string{
+					"key0": "__Value__",
+				},
+			},
+		},
+		AnalyzerResults: []types.DataQualityAnalyzerResult{
+			{
+				Name:              ptr.String("__Name__"),
+				Description:       ptr.String("__Description__"),
+				EvaluationMessage: ptr.String("__EvaluationMessage__"),
+				EvaluatedMetrics: map[string]float64{
+					"key0": 1.0,
+				},
+				EvaluatedDistributions: map[string]types.DistributionData{
+					"key0": {
+						BinEdges: []string{
+							"__Member__",
+							"__Member__",
+						},
+						Count: []int32{
+							1,
+							1,
+						},
+						DataType:  ptr.String("__DataType__"),
+						NullCount: ptr.Int32(1),
+						TailCount: ptr.Int32(1),
+					},
+				},
+			},
+			{
+				Name:              ptr.String("__Name__"),
+				Description:       ptr.String("__Description__"),
+				EvaluationMessage: ptr.String("__EvaluationMessage__"),
+				EvaluatedMetrics: map[string]float64{
+					"key0": 1.0,
+				},
+				EvaluatedDistributions: map[string]types.DistributionData{
+					"key0": {
+						BinEdges: []string{
+							"__Member__",
+							"__Member__",
+						},
+						Count: []int32{
+							1,
+							1,
+						},
+						DataType:  ptr.String("__DataType__"),
+						NullCount: ptr.Int32(1),
+						TailCount: ptr.Int32(1),
+					},
+				},
+			},
+		},
+		Observations: []types.DataQualityObservation{
+			{
+				Description: ptr.String("__Description__"),
+				MetricBasedObservation: &types.MetricBasedObservation{
+					MetricName:  ptr.String("__MetricName__"),
+					StatisticId: ptr.String("__StatisticId__"),
+					MetricValues: &types.DataQualityMetricValues{
+						ActualValue:   ptr.Float64(1.0),
+						ExpectedValue: ptr.Float64(1.0),
+						LowerLimit:    ptr.Float64(1.0),
+						UpperLimit:    ptr.Float64(1.0),
+					},
+					NewRules: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+			{
+				Description: ptr.String("__Description__"),
+				MetricBasedObservation: &types.MetricBasedObservation{
+					MetricName:  ptr.String("__MetricName__"),
+					StatisticId: ptr.String("__StatisticId__"),
+					MetricValues: &types.DataQualityMetricValues{
+						ActualValue:   ptr.Float64(1.0),
+						ExpectedValue: ptr.Float64(1.0),
+						LowerLimit:    ptr.Float64(1.0),
+						UpperLimit:    ptr.Float64(1.0),
+					},
+					NewRules: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+		},
+		AggregatedMetrics: &types.DataQualityAggregatedMetrics{
+			TotalRowsProcessed:  ptr.Float64(1.0),
+			TotalRowsPassed:     ptr.Float64(1.0),
+			TotalRowsFailed:     ptr.Float64(1.0),
+			TotalRulesProcessed: ptr.Float64(1.0),
+			TotalRulesPassed:    ptr.Float64(1.0),
+			TotalRulesFailed:    ptr.Float64(1.0),
+		},
+		Statistics: []types.StatisticSummary{
+			{
+				StatisticId: ptr.String("__StatisticId__"),
+				ProfileId:   ptr.String("__ProfileId__"),
+				RunIdentifier: &types.RunIdentifier{
+					RunId:    ptr.String("__RunId__"),
+					JobRunId: ptr.String("__JobRunId__"),
+				},
+				StatisticName: ptr.String("__StatisticName__"),
+				DoubleValue:   1.0,
+				DistributionValue: &types.DistributionData{
+					BinEdges: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Count: []int32{
+						1,
+						1,
+					},
+					DataType:  ptr.String("__DataType__"),
+					NullCount: ptr.Int32(1),
+					TailCount: ptr.Int32(1),
+				},
+				EvaluationLevel: types.StatisticEvaluationLevel("Dataset"),
+				ColumnsReferenced: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ReferencedDatasets: []string{
+					"__Member__",
+					"__Member__",
+				},
+				StatisticProperties: map[string]string{
+					"key0": "__Value__",
+				},
+				RecordedOn: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				InclusionAnnotation: &types.TimestampedInclusionAnnotation{
+					Value:          types.InclusionAnnotationValue("INCLUDE"),
+					LastModifiedOn: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+			{
+				StatisticId: ptr.String("__StatisticId__"),
+				ProfileId:   ptr.String("__ProfileId__"),
+				RunIdentifier: &types.RunIdentifier{
+					RunId:    ptr.String("__RunId__"),
+					JobRunId: ptr.String("__JobRunId__"),
+				},
+				StatisticName: ptr.String("__StatisticName__"),
+				DoubleValue:   1.0,
+				DistributionValue: &types.DistributionData{
+					BinEdges: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Count: []int32{
+						1,
+						1,
+					},
+					DataType:  ptr.String("__DataType__"),
+					NullCount: ptr.Int32(1),
+					TailCount: ptr.Int32(1),
+				},
+				EvaluationLevel: types.StatisticEvaluationLevel("Dataset"),
+				ColumnsReferenced: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ReferencedDatasets: []string{
+					"__Member__",
+					"__Member__",
+				},
+				StatisticProperties: map[string]string{
+					"key0": "__Value__",
+				},
+				RecordedOn: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				InclusionAnnotation: &types.TimestampedInclusionAnnotation{
+					Value:          types.InclusionAnnotationValue("INCLUDE"),
+					LastModifiedOn: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+		},
+		RunConfiguration: &types.DataQualityConfigurationV2{
+			ObservationsEnabled: types.ObservationConfiguration("ALL"),
+			ObservationMode:     types.ObservationMode("SCHEDULED"),
+		},
+		ClientToken:       ptr.String("__ClientToken__"),
+		EvaluationContext: ptr.String("__EvaluationContext__"),
+		Descriptors: map[string]string{
+			"key0": "__Value__",
+		},
+		RulesetName:                      ptr.String("__RulesetName__"),
+		DataQualitySecurityConfiguration: ptr.String("__DataQualitySecurityConfiguration__"),
+		Telemetry: &types.DataQualityTelemetry{
+			VcpuHours: ptr.Float64(1.0),
+			FlagsEnabled: map[string]string{
+				"key0": "__Value__",
+			},
+			LibraryVersion:     ptr.String("__LibraryVersion__"),
+			SparkVersion:       ptr.String("__SparkVersion__"),
+			HostRuntimeVersion: ptr.String("__HostRuntimeVersion__"),
+			Engine:             types.DataQualityEngine("SPARK"),
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "PublishDataQualityResultV2.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_PutAsset(t *testing.T) {
 	want := &PutAssetOutput{
 		Id:          ptr.String("__Id__"),
 		Name:        ptr.String("__Name__"),
 		Description: ptr.String("__Description__"),
+		AssetTypeId: ptr.String("__AssetTypeId__"),
 		CreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		Forms: map[string]types.AssetFormEntry{
 			"key0": {
@@ -38385,14 +40210,14 @@ func TestCheckResponseSnapshot_PutAsset(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.PutAsset(context.Background(), &PutAssetInput{
-		AssetTypeId: ptr.String("__AssetTypeId__"),
-		Identifier:  ptr.String("__Identifier__"),
-		Name:        ptr.String("__Name__"),
-		Description: ptr.String("__Description__"),
-		Forms: map[string]types.AssetFormEntry{
+		AssetTypeIdentifier: ptr.String("__AssetTypeIdentifier__"),
+		Identifier:          ptr.String("__Identifier__"),
+		Name:                ptr.String("__Name__"),
+		Description:         ptr.String("__Description__"),
+		Forms: map[string]types.AssetFormInput{
 			"key0": {
-				FormTypeId: ptr.String("__FormTypeId__"),
-				Content:    ptr.String("__Content__"),
+				FormTypeIdentifier: ptr.String("__FormTypeIdentifier__"),
+				Content:            ptr.String("__Content__"),
 			},
 		},
 		ClientToken: ptr.String("__ClientToken__"),
@@ -38405,47 +40230,13 @@ func TestCheckResponseSnapshot_PutAsset(t *testing.T) {
 	}
 }
 
-func TestCheckResponseSnapshot_PutAssetType(t *testing.T) {
-	want := &PutAssetTypeOutput{
-		Id:   ptr.String("__Id__"),
-		Name: ptr.String("__Name__"),
-		Forms: map[string]types.AssetTypeFormReference{
-			"key0": {
-				FormTypeIdentifier: ptr.String("__FormTypeIdentifier__"),
-			},
-		},
-	}
-	status, header, body, err := serdeRespReadSnapshot("PutAssetType.response")
-	if errors.Is(err, fs.ErrNotExist) {
-		t.Skip("no response snapshot fixture")
-	}
-	if err != nil {
-		t.Fatal(err)
-	}
-	svc := serdeRespClient(status, header, body)
-	got, err := svc.PutAssetType(context.Background(), &PutAssetTypeInput{
-		Name: ptr.String("__Name__"),
-		Forms: map[string]types.AssetTypeFormReference{
-			"key0": {
-				FormTypeIdentifier: ptr.String("__FormTypeIdentifier__"),
-			},
-		},
-		ClientToken: ptr.String("__ClientToken__"),
-	})
-	if err != nil {
-		t.Fatal(err)
-	}
-	if err := smithytesting.CompareValues(want, got); err != nil {
-		t.Errorf("response snapshot mismatch for %s: %v", "PutAssetType.response", err)
-	}
-}
-
 func TestCheckResponseSnapshot_PutAttachment(t *testing.T) {
 	want := &PutAttachmentOutput{
-		AssetIdentifier:  ptr.String("__AssetIdentifier__"),
+		AssetId:          ptr.String("__AssetId__"),
 		IterableFormName: ptr.String("__IterableFormName__"),
-		ItemIdentifier:   ptr.String("__ItemIdentifier__"),
+		ItemId:           ptr.String("__ItemId__"),
 		AttachmentName:   ptr.String("__AttachmentName__"),
+		Content:          ptr.String("__Content__"),
 		FormTypeId:       ptr.String("__FormTypeId__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("PutAttachment.response")
@@ -38457,19 +40248,52 @@ func TestCheckResponseSnapshot_PutAttachment(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.PutAttachment(context.Background(), &PutAttachmentInput{
-		AssetIdentifier:  ptr.String("__AssetIdentifier__"),
-		IterableFormName: ptr.String("__IterableFormName__"),
-		ItemIdentifier:   ptr.String("__ItemIdentifier__"),
-		AttachmentName:   ptr.String("__AttachmentName__"),
-		Content:          ptr.String("__Content__"),
-		FormTypeId:       ptr.String("__FormTypeId__"),
-		ClientToken:      ptr.String("__ClientToken__"),
+		AssetIdentifier:    ptr.String("__AssetIdentifier__"),
+		IterableFormName:   ptr.String("__IterableFormName__"),
+		ItemIdentifier:     ptr.String("__ItemIdentifier__"),
+		AttachmentName:     ptr.String("__AttachmentName__"),
+		Content:            ptr.String("__Content__"),
+		FormTypeIdentifier: ptr.String("__FormTypeIdentifier__"),
+		ClientToken:        ptr.String("__ClientToken__"),
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "PutAttachment.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_PutCatalogDiscovery(t *testing.T) {
+	want := &PutCatalogDiscoveryOutput{
+		Mode: types.CatalogDiscoveryMode("OPTED_IN"),
+		Errors: []types.CatalogDiscoveryError{
+			{
+				ErrorCode:    ptr.String("__ErrorCode__"),
+				ErrorMessage: ptr.String("__ErrorMessage__"),
+			},
+			{
+				ErrorCode:    ptr.String("__ErrorCode__"),
+				ErrorMessage: ptr.String("__ErrorMessage__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("PutCatalogDiscovery.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.PutCatalogDiscovery(context.Background(), &PutCatalogDiscoveryInput{
+		Mode: types.CatalogDiscoveryMode("OPTED_IN"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "PutCatalogDiscovery.response", err)
 	}
 }
 
@@ -38507,10 +40331,20 @@ func TestCheckResponseSnapshot_PutDataCatalogEncryptionSettings(t *testing.T) {
 
 func TestCheckResponseSnapshot_PutDataCatalogExportConfiguration(t *testing.T) {
 	want := &PutDataCatalogExportConfigurationOutput{
-		ExportSetting: types.ExportSetting("ENABLED"),
-		EncryptionConfiguration: &types.ExportEncryptionConfiguration{
-			SseAlgorithm: ptr.String("__SseAlgorithm__"),
-			KmsKeyArn:    ptr.String("__KmsKeyArn__"),
+		S3TablesConfiguration: &types.S3TablesConfiguration{
+			EncryptionConfiguration: &types.ExportEncryptionConfiguration{
+				SseAlgorithm: ptr.String("__SseAlgorithm__"),
+				KmsKeyArn:    ptr.String("__KmsKeyArn__"),
+			},
+		},
+		Assets: &types.AssetsExport{
+			S3TablesExport: types.ExportSetting("ENABLED"),
+		},
+		Lineage: &types.LineageExport{
+			S3TablesExport: types.ExportSetting("ENABLED"),
+		},
+		DataQuality: &types.DataQualityExport{
+			S3TablesExport: types.ExportSetting("ENABLED"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("PutDataCatalogExportConfiguration.response")
@@ -38522,12 +40356,22 @@ func TestCheckResponseSnapshot_PutDataCatalogExportConfiguration(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.PutDataCatalogExportConfiguration(context.Background(), &PutDataCatalogExportConfigurationInput{
-		ExportSetting: types.ExportSetting("ENABLED"),
-		EncryptionConfiguration: &types.ExportEncryptionConfiguration{
-			SseAlgorithm: ptr.String("__SseAlgorithm__"),
-			KmsKeyArn:    ptr.String("__KmsKeyArn__"),
-		},
 		ClientToken: ptr.String("__ClientToken__"),
+		S3TablesConfiguration: &types.S3TablesConfiguration{
+			EncryptionConfiguration: &types.ExportEncryptionConfiguration{
+				SseAlgorithm: ptr.String("__SseAlgorithm__"),
+				KmsKeyArn:    ptr.String("__KmsKeyArn__"),
+			},
+		},
+		Assets: &types.AssetsExport{
+			S3TablesExport: types.ExportSetting("ENABLED"),
+		},
+		Lineage: &types.LineageExport{
+			S3TablesExport: types.ExportSetting("ENABLED"),
+		},
+		DataQuality: &types.DataQualityExport{
+			S3TablesExport: types.ExportSetting("ENABLED"),
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -39641,18 +41485,20 @@ func TestCheckResponseSnapshot_SearchAssets(t *testing.T) {
 	want := &SearchAssetsOutput{
 		Items: []types.SearchResultItem{
 			{
-				Id:               ptr.String("__Id__"),
-				AssetName:        ptr.String("__AssetName__"),
-				AssetDescription: ptr.String("__AssetDescription__"),
-				UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				AssetTypeId:      ptr.String("__AssetTypeId__"),
+				Id:          ptr.String("__Id__"),
+				Name:        ptr.String("__Name__"),
+				Description: ptr.String("__Description__"),
+				CreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				AssetTypeId: ptr.String("__AssetTypeId__"),
 			},
 			{
-				Id:               ptr.String("__Id__"),
-				AssetName:        ptr.String("__AssetName__"),
-				AssetDescription: ptr.String("__AssetDescription__"),
-				UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				AssetTypeId:      ptr.String("__AssetTypeId__"),
+				Id:          ptr.String("__Id__"),
+				Name:        ptr.String("__Name__"),
+				Description: ptr.String("__Description__"),
+				CreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				AssetTypeId: ptr.String("__AssetTypeId__"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -39677,8 +41523,8 @@ func TestCheckResponseSnapshot_SearchAssets(t *testing.T) {
 			Value: []types.SearchFilterClause{
 				&types.SearchFilterClauseMemberAttributeFilter{
 					Value: types.SearchAttributeFilter{
-						Attribute: ptr.String("__Attribute__"),
-						Operator:  types.SearchFilterOperator("equals"),
+						Attribute:  ptr.String("__Attribute__"),
+						Comparator: types.SearchFilterComparator("EQUALS"),
 						Value: &types.SearchFilterValueMemberStringValue{
 							Value: "__SearchFilterValueMemberStringValue__",
 						},
@@ -39686,8 +41532,8 @@ func TestCheckResponseSnapshot_SearchAssets(t *testing.T) {
 				},
 				&types.SearchFilterClauseMemberAttributeFilter{
 					Value: types.SearchAttributeFilter{
-						Attribute: ptr.String("__Attribute__"),
-						Operator:  types.SearchFilterOperator("equals"),
+						Attribute:  ptr.String("__Attribute__"),
+						Comparator: types.SearchFilterComparator("EQUALS"),
 						Value: &types.SearchFilterValueMemberStringValue{
 							Value: "__SearchFilterValueMemberStringValue__",
 						},
@@ -39836,6 +41682,7 @@ func TestCheckResponseSnapshot_SearchTables(t *testing.T) {
 				},
 				ViewDefinition: &types.ViewDefinition{
 					IsProtected:      ptr.Bool(true),
+					IsManaged:        ptr.Bool(true),
 					Definer:          ptr.String("__Definer__"),
 					ViewVersionId:    1,
 					ViewVersionToken: ptr.String("__ViewVersionToken__"),
@@ -40070,6 +41917,9 @@ func TestCheckResponseSnapshot_SearchTables(t *testing.T) {
 							},
 						},
 					},
+				},
+				RLSProperties: &types.RLSProperties{
+					DefaultRLSPolicy: ptr.String("__DefaultRLSPolicy__"),
 				},
 			},
 			{
@@ -40200,6 +42050,7 @@ func TestCheckResponseSnapshot_SearchTables(t *testing.T) {
 				},
 				ViewDefinition: &types.ViewDefinition{
 					IsProtected:      ptr.Bool(true),
+					IsManaged:        ptr.Bool(true),
 					Definer:          ptr.String("__Definer__"),
 					ViewVersionId:    1,
 					ViewVersionToken: ptr.String("__ViewVersionToken__"),
@@ -40435,6 +42286,9 @@ func TestCheckResponseSnapshot_SearchTables(t *testing.T) {
 						},
 					},
 				},
+				RLSProperties: &types.RLSProperties{
+					DefaultRLSPolicy: ptr.String("__DefaultRLSPolicy__"),
+				},
 			},
 		},
 	}
@@ -40554,6 +42408,7 @@ func TestCheckResponseSnapshot_StartColumnStatisticsTaskRunSchedule(t *testing.T
 	got, err := svc.StartColumnStatisticsTaskRunSchedule(context.Background(), &StartColumnStatisticsTaskRunScheduleInput{
 		DatabaseName: ptr.String("__DatabaseName__"),
 		TableName:    ptr.String("__TableName__"),
+		CatalogID:    ptr.String("__CatalogID__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -40874,6 +42729,32 @@ func TestCheckResponseSnapshot_StartJobRun(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_StartJobUpgradeAnalysis(t *testing.T) {
+	want := &StartJobUpgradeAnalysisOutput{
+		AnalysisId: ptr.String("__AnalysisId__"),
+		JobName:    ptr.String("__JobName__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("StartJobUpgradeAnalysis.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.StartJobUpgradeAnalysis(context.Background(), &StartJobUpgradeAnalysisInput{
+		JobName:        ptr.String("__JobName__"),
+		AnalysisId:     ptr.String("__AnalysisId__"),
+		UpgradeConsent: types.UpgradeConsent("APPROVE"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "StartJobUpgradeAnalysis.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_StartMLEvaluationTaskRun(t *testing.T) {
 	want := &StartMLEvaluationTaskRunOutput{
 		TaskRunId: ptr.String("__TaskRunId__"),
@@ -41009,6 +42890,7 @@ func TestCheckResponseSnapshot_StopColumnStatisticsTaskRun(t *testing.T) {
 	got, err := svc.StopColumnStatisticsTaskRun(context.Background(), &StopColumnStatisticsTaskRunInput{
 		DatabaseName: ptr.String("__DatabaseName__"),
 		TableName:    ptr.String("__TableName__"),
+		CatalogID:    ptr.String("__CatalogID__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -41031,6 +42913,7 @@ func TestCheckResponseSnapshot_StopColumnStatisticsTaskRunSchedule(t *testing.T)
 	got, err := svc.StopColumnStatisticsTaskRunSchedule(context.Background(), &StopColumnStatisticsTaskRunScheduleInput{
 		DatabaseName: ptr.String("__DatabaseName__"),
 		TableName:    ptr.String("__TableName__"),
+		CatalogID:    ptr.String("__CatalogID__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -41079,6 +42962,28 @@ func TestCheckResponseSnapshot_StopCrawlerSchedule(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "StopCrawlerSchedule.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_StopJobUpgradeAnalysis(t *testing.T) {
+	want := &StopJobUpgradeAnalysisOutput{}
+	status, header, body, err := serdeRespReadSnapshot("StopJobUpgradeAnalysis.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.StopJobUpgradeAnalysis(context.Background(), &StopJobUpgradeAnalysisInput{
+		JobName:    ptr.String("__JobName__"),
+		AnalysisId: ptr.String("__AnalysisId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "StopJobUpgradeAnalysis.response", err)
 	}
 }
 
@@ -41241,6 +43146,14 @@ func TestCheckResponseSnapshot_TestConnection(t *testing.T) {
 				},
 				SecretArn: ptr.String("__SecretArn__"),
 				KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				CredentialBrokerProperties: &types.CredentialBrokerProperties{
+					CredentialProviderArn: ptr.String("__CredentialProviderArn__"),
+					OAuth2GrantType:       types.OAuth2GrantType("AUTHORIZATION_CODE"),
+					Scopes: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
 				BasicAuthenticationCredentials: &types.BasicAuthenticationCredentials{
 					Username: ptr.String("__Username__"),
 					Password: ptr.String("__Password__"),
@@ -41356,6 +43269,33 @@ func TestCheckResponseSnapshot_UpdateCatalog(t *testing.T) {
 				Identifier:     ptr.String("__Identifier__"),
 				ConnectionName: ptr.String("__ConnectionName__"),
 				ConnectionType: ptr.String("__ConnectionType__"),
+				SyncConfiguration: &types.SyncConfiguration{
+					RoleArn: ptr.String("__RoleArn__"),
+					AssetsSyncConfiguration: &types.AssetsSyncConfiguration{
+						Status:                 types.SyncStatus("ENABLED"),
+						RefreshIntervalMinutes: ptr.Int32(1),
+						ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+							CrawlerArn: ptr.String("__CrawlerArn__"),
+							Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+							Error: &types.ErrorDetail{
+								ErrorCode:    ptr.String("__ErrorCode__"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+						},
+					},
+					LineageSyncConfiguration: &types.LineageSyncConfiguration{
+						Status:                 types.SyncStatus("ENABLED"),
+						RefreshIntervalMinutes: ptr.Int32(1),
+						ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+							CrawlerArn: ptr.String("__CrawlerArn__"),
+							Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+							Error: &types.ErrorDetail{
+								ErrorCode:    ptr.String("__ErrorCode__"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+						},
+					},
+				},
 			},
 			Parameters: map[string]string{
 				"key0": "__Value__",
@@ -42104,6 +44044,14 @@ func TestCheckResponseSnapshot_UpdateConnection(t *testing.T) {
 				},
 				SecretArn: ptr.String("__SecretArn__"),
 				KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				CredentialBrokerProperties: &types.CredentialBrokerProperties{
+					CredentialProviderArn: ptr.String("__CredentialProviderArn__"),
+					OAuth2GrantType:       types.OAuth2GrantType("AUTHORIZATION_CODE"),
+					Scopes: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
 				BasicAuthenticationCredentials: &types.BasicAuthenticationCredentials{
 					Username: ptr.String("__Username__"),
 					Password: ptr.String("__Password__"),
@@ -42311,6 +44259,14 @@ func TestCheckResponseSnapshot_UpdateCrawler(t *testing.T) {
 					MaximumTraversalDepth: ptr.Int32(1),
 				},
 			},
+			LineageTargets: []types.LineageTarget{
+				{
+					ConnectionName: ptr.String("__ConnectionName__"),
+				},
+				{
+					ConnectionName: ptr.String("__ConnectionName__"),
+				},
+			},
 		},
 		Schedule: ptr.String("__Schedule__"),
 		Classifiers: []string{
@@ -42334,6 +44290,7 @@ func TestCheckResponseSnapshot_UpdateCrawler(t *testing.T) {
 		},
 		Configuration:                ptr.String("__Configuration__"),
 		CrawlerSecurityConfiguration: ptr.String("__CrawlerSecurityConfiguration__"),
+		CatalogId:                    ptr.String("__CatalogId__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -42362,6 +44319,237 @@ func TestCheckResponseSnapshot_UpdateCrawlerSchedule(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "UpdateCrawlerSchedule.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateDataQualityEvaluationConfig(t *testing.T) {
+	want := &UpdateDataQualityEvaluationConfigOutput{
+		Name:              ptr.String("__Name__"),
+		EvaluationRunMode: types.DataQualityEvaluationRunMode("ON_DEMAND"),
+		CreatedOn:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		LastModifiedOn:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Level:             types.DataQualityEvaluationConfigLevel("CATALOG"),
+		DataSource: &types.DataQualityEvaluationConfigDataSource{
+			GlueTables: &types.DataQualityEvaluationConfigGlueTables{
+				CatalogId:          ptr.String("__CatalogId__"),
+				DatabaseName:       ptr.String("__DatabaseName__"),
+				TableNamePattern:   ptr.String("__TableNamePattern__"),
+				PreProcessingQuery: ptr.String("__PreProcessingQuery__"),
+				ConnectionName:     ptr.String("__ConnectionName__"),
+				AdditionalOptions: map[string]string{
+					"key0": "__Value__",
+				},
+			},
+		},
+		RulesetName:        ptr.String("__RulesetName__"),
+		ManagedRulesetName: types.DataQualityEvaluationConfigManagedRuleset("SIMPLE"),
+		Triggers: []types.DataQualityEvaluationConfigTrigger{
+			types.DataQualityEvaluationConfigTrigger("ONCE"),
+			types.DataQualityEvaluationConfigTrigger("ONCE"),
+		},
+		ScheduleExpression: ptr.String("__ScheduleExpression__"),
+		StartAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		EndAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		PauseRuns:          ptr.Bool(true),
+		Role:               ptr.String("__Role__"),
+		NumberOfWorkers:    ptr.Int32(1),
+		Timeout:            ptr.Int32(1),
+		AdditionalRunOptions: &types.DataQualityEvaluationConfigAdditionalRunOptions{
+			CloudWatchMetricsEnabled:      ptr.Bool(true),
+			ResultsS3Prefix:               ptr.String("__ResultsS3Prefix__"),
+			CompositeRuleEvaluationMethod: types.DQCompositeRuleEvaluationMethod("COLUMN"),
+			RowLevelResults: &types.RowLevelResultsOptions{
+				MaxRowsToWrite: ptr.Int32(1),
+				ResultType:     types.ResultTypeEnum("ALL"),
+				CatalogTableConfig: &types.CatalogTableConfigOptions{
+					DatabaseName: ptr.String("__DatabaseName__"),
+					TableName:    ptr.String("__TableName__"),
+					S3Location:   ptr.String("__S3Location__"),
+					CatalogId:    ptr.String("__CatalogId__"),
+				},
+			},
+			ProfilingResults: &types.ProfilingResultsOptions{
+				WriteProfilingResultsEnabled: ptr.Bool(true),
+				CatalogTableConfig: &types.CatalogTableConfigOptions{
+					DatabaseName: ptr.String("__DatabaseName__"),
+					TableName:    ptr.String("__TableName__"),
+					S3Location:   ptr.String("__S3Location__"),
+					CatalogId:    ptr.String("__CatalogId__"),
+				},
+				DistributionResults: &types.DistributionResultsOptions{
+					WriteDistributionResultsEnabled: ptr.Bool(true),
+					CatalogTableConfig: &types.CatalogTableConfigOptions{
+						DatabaseName: ptr.String("__DatabaseName__"),
+						TableName:    ptr.String("__TableName__"),
+						S3Location:   ptr.String("__S3Location__"),
+						CatalogId:    ptr.String("__CatalogId__"),
+					},
+				},
+			},
+			ObservationScope: types.ObservationConfiguration("ALL"),
+			ObservationMode:  types.ObservationMode("SCHEDULED"),
+			DataQualityRuleResults: &types.DataQualityRuleResultsOptions{
+				WriteDataQualityRuleResultsEnabled: ptr.Bool(true),
+				CatalogTableConfig: &types.CatalogTableConfigOptions{
+					DatabaseName: ptr.String("__DatabaseName__"),
+					TableName:    ptr.String("__TableName__"),
+					S3Location:   ptr.String("__S3Location__"),
+					CatalogId:    ptr.String("__CatalogId__"),
+				},
+			},
+			ObservationResults: &types.ObservationResultsOptions{
+				WriteObservationResultsEnabled: ptr.Bool(true),
+				CatalogTableConfig: &types.CatalogTableConfigOptions{
+					DatabaseName: ptr.String("__DatabaseName__"),
+					TableName:    ptr.String("__TableName__"),
+					S3Location:   ptr.String("__S3Location__"),
+					CatalogId:    ptr.String("__CatalogId__"),
+				},
+			},
+			CustomLogGroupPrefix: ptr.String("__CustomLogGroupPrefix__"),
+		},
+		AdditionalDataSources: map[string]types.DataSource{
+			"key0": {
+				GlueTable: &types.GlueTable{
+					DatabaseName:   ptr.String("__DatabaseName__"),
+					TableName:      ptr.String("__TableName__"),
+					CatalogId:      ptr.String("__CatalogId__"),
+					ConnectionName: ptr.String("__ConnectionName__"),
+					AdditionalOptions: map[string]string{
+						"key0": "__Value__",
+					},
+				},
+				DataQualityGlueTable: &types.DataQualityGlueTable{
+					DatabaseName:   ptr.String("__DatabaseName__"),
+					TableName:      ptr.String("__TableName__"),
+					CatalogId:      ptr.String("__CatalogId__"),
+					ConnectionName: ptr.String("__ConnectionName__"),
+					AdditionalOptions: map[string]string{
+						"key0": "__Value__",
+					},
+					PreProcessingQuery: ptr.String("__PreProcessingQuery__"),
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateDataQualityEvaluationConfig.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateDataQualityEvaluationConfig(context.Background(), &UpdateDataQualityEvaluationConfigInput{
+		Name: ptr.String("__Name__"),
+		DataSource: &types.DataQualityEvaluationConfigDataSource{
+			GlueTables: &types.DataQualityEvaluationConfigGlueTables{
+				CatalogId:          ptr.String("__CatalogId__"),
+				DatabaseName:       ptr.String("__DatabaseName__"),
+				TableNamePattern:   ptr.String("__TableNamePattern__"),
+				PreProcessingQuery: ptr.String("__PreProcessingQuery__"),
+				ConnectionName:     ptr.String("__ConnectionName__"),
+				AdditionalOptions: map[string]string{
+					"key0": "__Value__",
+				},
+			},
+		},
+		RulesetName:        ptr.String("__RulesetName__"),
+		ManagedRulesetName: types.DataQualityEvaluationConfigManagedRuleset("SIMPLE"),
+		Triggers: []types.DataQualityEvaluationConfigTrigger{
+			types.DataQualityEvaluationConfigTrigger("ONCE"),
+			types.DataQualityEvaluationConfigTrigger("ONCE"),
+		},
+		ScheduleExpression: ptr.String("__ScheduleExpression__"),
+		StartAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		EndAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		PauseRuns:          ptr.Bool(true),
+		Role:               ptr.String("__Role__"),
+		NumberOfWorkers:    ptr.Int32(1),
+		Timeout:            ptr.Int32(1),
+		AdditionalRunOptions: &types.DataQualityEvaluationConfigAdditionalRunOptions{
+			CloudWatchMetricsEnabled:      ptr.Bool(true),
+			ResultsS3Prefix:               ptr.String("__ResultsS3Prefix__"),
+			CompositeRuleEvaluationMethod: types.DQCompositeRuleEvaluationMethod("COLUMN"),
+			RowLevelResults: &types.RowLevelResultsOptions{
+				MaxRowsToWrite: ptr.Int32(1),
+				ResultType:     types.ResultTypeEnum("ALL"),
+				CatalogTableConfig: &types.CatalogTableConfigOptions{
+					DatabaseName: ptr.String("__DatabaseName__"),
+					TableName:    ptr.String("__TableName__"),
+					S3Location:   ptr.String("__S3Location__"),
+					CatalogId:    ptr.String("__CatalogId__"),
+				},
+			},
+			ProfilingResults: &types.ProfilingResultsOptions{
+				WriteProfilingResultsEnabled: ptr.Bool(true),
+				CatalogTableConfig: &types.CatalogTableConfigOptions{
+					DatabaseName: ptr.String("__DatabaseName__"),
+					TableName:    ptr.String("__TableName__"),
+					S3Location:   ptr.String("__S3Location__"),
+					CatalogId:    ptr.String("__CatalogId__"),
+				},
+				DistributionResults: &types.DistributionResultsOptions{
+					WriteDistributionResultsEnabled: ptr.Bool(true),
+					CatalogTableConfig: &types.CatalogTableConfigOptions{
+						DatabaseName: ptr.String("__DatabaseName__"),
+						TableName:    ptr.String("__TableName__"),
+						S3Location:   ptr.String("__S3Location__"),
+						CatalogId:    ptr.String("__CatalogId__"),
+					},
+				},
+			},
+			ObservationScope: types.ObservationConfiguration("ALL"),
+			ObservationMode:  types.ObservationMode("SCHEDULED"),
+			DataQualityRuleResults: &types.DataQualityRuleResultsOptions{
+				WriteDataQualityRuleResultsEnabled: ptr.Bool(true),
+				CatalogTableConfig: &types.CatalogTableConfigOptions{
+					DatabaseName: ptr.String("__DatabaseName__"),
+					TableName:    ptr.String("__TableName__"),
+					S3Location:   ptr.String("__S3Location__"),
+					CatalogId:    ptr.String("__CatalogId__"),
+				},
+			},
+			ObservationResults: &types.ObservationResultsOptions{
+				WriteObservationResultsEnabled: ptr.Bool(true),
+				CatalogTableConfig: &types.CatalogTableConfigOptions{
+					DatabaseName: ptr.String("__DatabaseName__"),
+					TableName:    ptr.String("__TableName__"),
+					S3Location:   ptr.String("__S3Location__"),
+					CatalogId:    ptr.String("__CatalogId__"),
+				},
+			},
+			CustomLogGroupPrefix: ptr.String("__CustomLogGroupPrefix__"),
+		},
+		AdditionalDataSources: map[string]types.DataSource{
+			"key0": {
+				GlueTable: &types.GlueTable{
+					DatabaseName:   ptr.String("__DatabaseName__"),
+					TableName:      ptr.String("__TableName__"),
+					CatalogId:      ptr.String("__CatalogId__"),
+					ConnectionName: ptr.String("__ConnectionName__"),
+					AdditionalOptions: map[string]string{
+						"key0": "__Value__",
+					},
+				},
+				DataQualityGlueTable: &types.DataQualityGlueTable{
+					DatabaseName:   ptr.String("__DatabaseName__"),
+					TableName:      ptr.String("__TableName__"),
+					CatalogId:      ptr.String("__CatalogId__"),
+					ConnectionName: ptr.String("__ConnectionName__"),
+					AdditionalOptions: map[string]string{
+						"key0": "__Value__",
+					},
+					PreProcessingQuery: ptr.String("__PreProcessingQuery__"),
+				},
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateDataQualityEvaluationConfig.response", err)
 	}
 }
 
@@ -45721,6 +47909,35 @@ func TestCheckResponseSnapshot_UpdateSourceControlFromJob(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_UpdateSystemTable(t *testing.T) {
+	want := &UpdateSystemTableOutput{}
+	status, header, body, err := serdeRespReadSnapshot("UpdateSystemTable.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateSystemTable(context.Background(), &UpdateSystemTableInput{
+		SystemTableType: ptr.String("__SystemTableType__"),
+		Action:          ptr.String("__Action__"),
+		EncryptionConfiguration: &types.SystemTableEncryptionConfiguration{
+			EncryptionType: ptr.String("__EncryptionType__"),
+			KmsKeyArn:      ptr.String("__KmsKeyArn__"),
+		},
+		AdditionalConfiguration: map[string]string{
+			"key0": "__Value__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateSystemTable.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_UpdateTable(t *testing.T) {
 	want := &UpdateTableOutput{}
 	status, header, body, err := serdeRespReadSnapshot("UpdateTable.response")
@@ -45856,6 +48073,7 @@ func TestCheckResponseSnapshot_UpdateTable(t *testing.T) {
 			},
 			ViewDefinition: &types.ViewDefinitionInput{
 				IsProtected: ptr.Bool(true),
+				IsManaged:   ptr.Bool(true),
 				Definer:     ptr.String("__Definer__"),
 				Representations: []types.ViewRepresentationInput{
 					{
@@ -46343,12 +48561,16 @@ func TestCheckResponseSnapshot_UpdateUserDefinedFunction(t *testing.T) {
 				{
 					ResourceType: types.ResourceType("JAR"),
 					Uri:          ptr.String("__Uri__"),
+					LastModified: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				},
 				{
 					ResourceType: types.ResourceType("JAR"),
 					Uri:          ptr.String("__Uri__"),
+					LastModified: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				},
 			},
+			ArtifactLocation: ptr.String("__ArtifactLocation__"),
+			GovernanceMode:   types.GovernanceMode("IAM_ONLY"),
 		},
 	})
 	if err != nil {
@@ -46641,6 +48863,7 @@ func TestCheckResponseSnapshot_Error_ColumnStatisticsTaskNotRunningException(t *
 	_, opErr := svc.StopColumnStatisticsTaskRun(context.Background(), &StopColumnStatisticsTaskRunInput{
 		DatabaseName: ptr.String("__DatabaseName__"),
 		TableName:    ptr.String("__TableName__"),
+		CatalogID:    ptr.String("__CatalogID__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -46709,6 +48932,7 @@ func TestCheckResponseSnapshot_Error_ColumnStatisticsTaskStoppingException(t *te
 	_, opErr := svc.StopColumnStatisticsTaskRun(context.Background(), &StopColumnStatisticsTaskRunInput{
 		DatabaseName: ptr.String("__DatabaseName__"),
 		TableName:    ptr.String("__TableName__"),
+		CatalogID:    ptr.String("__CatalogID__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -46853,7 +49077,8 @@ func TestCheckResponseSnapshot_Error_ConflictException(t *testing.T) {
 			SourceProperties: map[string]string{
 				"key0": "__Value__",
 			},
-			ContinuousSync: ptr.Bool(true),
+			ContinuousSync:  ptr.Bool(true),
+			TargetNamespace: ptr.String("__TargetNamespace__"),
 		},
 	})
 	if opErr == nil {
@@ -47005,6 +49230,33 @@ func TestCheckResponseSnapshot_Error_FederatedResourceAlreadyExistsException(t *
 				Identifier:     ptr.String("__Identifier__"),
 				ConnectionName: ptr.String("__ConnectionName__"),
 				ConnectionType: ptr.String("__ConnectionType__"),
+				SyncConfiguration: &types.SyncConfiguration{
+					RoleArn: ptr.String("__RoleArn__"),
+					AssetsSyncConfiguration: &types.AssetsSyncConfiguration{
+						Status:                 types.SyncStatus("ENABLED"),
+						RefreshIntervalMinutes: ptr.Int32(1),
+						ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+							CrawlerArn: ptr.String("__CrawlerArn__"),
+							Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+							Error: &types.ErrorDetail{
+								ErrorCode:    ptr.String("__ErrorCode__"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+						},
+					},
+					LineageSyncConfiguration: &types.LineageSyncConfiguration{
+						Status:                 types.SyncStatus("ENABLED"),
+						RefreshIntervalMinutes: ptr.Int32(1),
+						ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+							CrawlerArn: ptr.String("__CrawlerArn__"),
+							Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+							Error: &types.ErrorDetail{
+								ErrorCode:    ptr.String("__ErrorCode__"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+						},
+					},
+				},
 			},
 			Parameters: map[string]string{
 				"key0": "__Value__",
@@ -47582,7 +49834,8 @@ func TestCheckResponseSnapshot_Error_IntegrationConflictOperationFault(t *testin
 			SourceProperties: map[string]string{
 				"key0": "__Value__",
 			},
-			ContinuousSync: ptr.Bool(true),
+			ContinuousSync:  ptr.Bool(true),
+			TargetNamespace: ptr.String("__TargetNamespace__"),
 		},
 	})
 	if opErr == nil {
@@ -47661,7 +49914,8 @@ func TestCheckResponseSnapshot_Error_IntegrationQuotaExceededFault(t *testing.T)
 			SourceProperties: map[string]string{
 				"key0": "__Value__",
 			},
-			ContinuousSync: ptr.Bool(true),
+			ContinuousSync:  ptr.Bool(true),
+			TargetNamespace: ptr.String("__TargetNamespace__"),
 		},
 	})
 	if opErr == nil {
@@ -47713,7 +49967,8 @@ func TestCheckResponseSnapshot_Error_InternalServerException(t *testing.T) {
 			SourceProperties: map[string]string{
 				"key0": "__Value__",
 			},
-			ContinuousSync: ptr.Bool(true),
+			ContinuousSync:  ptr.Bool(true),
+			TargetNamespace: ptr.String("__TargetNamespace__"),
 		},
 	})
 	if opErr == nil {
@@ -47921,7 +50176,8 @@ func TestCheckResponseSnapshot_Error_KMSKeyNotAccessibleFault(t *testing.T) {
 			SourceProperties: map[string]string{
 				"key0": "__Value__",
 			},
-			ContinuousSync: ptr.Bool(true),
+			ContinuousSync:  ptr.Bool(true),
+			TargetNamespace: ptr.String("__TargetNamespace__"),
 		},
 	})
 	if opErr == nil {
@@ -48429,7 +50685,8 @@ func TestCheckResponseSnapshot_Error_ResourceNotFoundException(t *testing.T) {
 			SourceProperties: map[string]string{
 				"key0": "__Value__",
 			},
-			ContinuousSync: ptr.Bool(true),
+			ContinuousSync:  ptr.Bool(true),
+			TargetNamespace: ptr.String("__TargetNamespace__"),
 		},
 	})
 	if opErr == nil {

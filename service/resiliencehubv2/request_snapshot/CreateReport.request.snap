@@ -2,4 +2,4 @@ POST /v2/create-report
 
 Content-Type: application/json
 
-{"clientToken":"__ClientToken__","reportType":"FAILURE_MODE","serviceArn":"__ServiceArn__"}
+{"clientToken":"__ClientToken__","reportType":"FAILURE_MODE","serviceArn":"__ServiceArn__","testRunId":"__TestRunId__"}

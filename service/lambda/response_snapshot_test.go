@@ -171,6 +171,32 @@ func TestCheckResponseSnapshot_AddPermission(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_CancelDurableExecutionJob(t *testing.T) {
+	want := &CancelDurableExecutionJobOutput{
+		JobId:     ptr.String("__JobId__"),
+		JobStatus: types.DurableExecutionJobStatus("IN_PROGRESS"),
+		JobType:   types.DurableExecutionJobType("StopDurableExecutionsByFunction"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CancelDurableExecutionJob.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CancelDurableExecutionJob(context.Background(), &CancelDurableExecutionJobInput{
+		FunctionName: ptr.String("__FunctionName__"),
+		JobId:        ptr.String("__JobId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CancelDurableExecutionJob.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CheckpointDurableExecution(t *testing.T) {
 	want := &CheckpointDurableExecutionOutput{
 		CheckpointToken: ptr.String("__CheckpointToken__"),
@@ -359,8 +385,10 @@ func TestCheckResponseSnapshot_CheckpointDurableExecution(t *testing.T) {
 					HeartbeatTimeoutSeconds: 1,
 				},
 				ChainedInvokeOptions: &types.ChainedInvokeOptions{
-					FunctionName: ptr.String("__FunctionName__"),
-					TenantId:     ptr.String("__TenantId__"),
+					FunctionName:  ptr.String("__FunctionName__"),
+					TenantId:      ptr.String("__TenantId__"),
+					ClientContext: ptr.String("__ClientContext__"),
+					XAmznTraceId:  ptr.String("__XAmznTraceId__"),
 				},
 			},
 			{
@@ -394,8 +422,10 @@ func TestCheckResponseSnapshot_CheckpointDurableExecution(t *testing.T) {
 					HeartbeatTimeoutSeconds: 1,
 				},
 				ChainedInvokeOptions: &types.ChainedInvokeOptions{
-					FunctionName: ptr.String("__FunctionName__"),
-					TenantId:     ptr.String("__TenantId__"),
+					FunctionName:  ptr.String("__FunctionName__"),
+					TenantId:      ptr.String("__TenantId__"),
+					ClientContext: ptr.String("__ClientContext__"),
+					XAmznTraceId:  ptr.String("__XAmznTraceId__"),
 				},
 			},
 		},
@@ -768,6 +798,7 @@ func TestCheckResponseSnapshot_CreateEventSourceMapping(t *testing.T) {
 					},
 				},
 			},
+			ConsumptionMode: types.KafkaEventSourceMappingConsumptionMode("Stream"),
 		},
 		DocumentDBEventSourceConfig: &types.DocumentDBEventSourceConfig{
 			DatabaseName:   ptr.String("__DatabaseName__"),
@@ -915,6 +946,7 @@ func TestCheckResponseSnapshot_CreateEventSourceMapping(t *testing.T) {
 					},
 				},
 			},
+			ConsumptionMode: types.KafkaEventSourceMappingConsumptionMode("Stream"),
 		},
 		DocumentDBEventSourceConfig: &types.DocumentDBEventSourceConfig{
 			DatabaseName:   ptr.String("__DatabaseName__"),
@@ -1075,6 +1107,13 @@ func TestCheckResponseSnapshot_CreateFunction(t *testing.T) {
 			RetentionPeriodInDays: ptr.Int32(1),
 			ExecutionTimeout:      ptr.Int32(1),
 		},
+		RuntimeConfig: &types.FunctionRuntimeConfig{
+			RuntimeArn:   ptr.String("__RuntimeArn__"),
+			RuntimeAlias: ptr.String("__RuntimeAlias__"),
+		},
+		AcceleratorConfig: &types.AcceleratorConfig{
+			AcceleratorMemorySize: types.AcceleratorMemoryGB(3),
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateFunction.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -1193,6 +1232,13 @@ func TestCheckResponseSnapshot_CreateFunction(t *testing.T) {
 			RetentionPeriodInDays: ptr.Int32(1),
 			ExecutionTimeout:      ptr.Int32(1),
 		},
+		RuntimeConfig: &types.FunctionRuntimeConfig{
+			RuntimeArn:   ptr.String("__RuntimeArn__"),
+			RuntimeAlias: ptr.String("__RuntimeAlias__"),
+		},
+		AcceleratorConfig: &types.AcceleratorConfig{
+			AcceleratorMemorySize: types.AcceleratorMemoryGB(3),
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -1269,6 +1315,42 @@ func TestCheckResponseSnapshot_CreateFunctionUrlConfig(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "CreateFunctionUrlConfig.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateLayer(t *testing.T) {
+	want := &CreateLayerOutput{
+		LayerName:                  ptr.String("__LayerName__"),
+		LayerArn:                   ptr.String("__LayerArn__"),
+		Description:                ptr.String("__Description__"),
+		State:                      types.LayerState("Active"),
+		LastModified:               ptr.String("__LastModified__"),
+		StateReason:                ptr.String("__StateReason__"),
+		StateReasonCode:            types.LayerStateReasonCode("InternalError"),
+		LastUpdateStatus:           types.LastUpdateStatus("Successful"),
+		LastUpdateStatusReason:     ptr.String("__LastUpdateStatusReason__"),
+		LastUpdateStatusReasonCode: types.LayerLastUpdateStatusReasonCode("InternalError"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateLayer.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateLayer(context.Background(), &CreateLayerInput{
+		LayerName:   ptr.String("__LayerName__"),
+		Description: ptr.String("__Description__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateLayer.response", err)
 	}
 }
 
@@ -1393,6 +1475,29 @@ func TestCheckResponseSnapshot_DeleteCodeSigningConfig(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeleteCodeSigningConfig.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteDurableExecution(t *testing.T) {
+	want := &DeleteDurableExecutionOutput{
+		DeletionRequestTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteDurableExecution.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteDurableExecution(context.Background(), &DeleteDurableExecutionInput{
+		DurableExecutionArn: ptr.String("__DurableExecutionArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteDurableExecution.response", err)
 	}
 }
 
@@ -1528,6 +1633,7 @@ func TestCheckResponseSnapshot_DeleteEventSourceMapping(t *testing.T) {
 					},
 				},
 			},
+			ConsumptionMode: types.KafkaEventSourceMappingConsumptionMode("Stream"),
 		},
 		DocumentDBEventSourceConfig: &types.DocumentDBEventSourceConfig{
 			DatabaseName:   ptr.String("__DatabaseName__"),
@@ -1667,6 +1773,33 @@ func TestCheckResponseSnapshot_DeleteFunctionUrlConfig(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeleteFunctionUrlConfig.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteLayer(t *testing.T) {
+	want := &DeleteLayerOutput{
+		LayerName:    ptr.String("__LayerName__"),
+		LayerArn:     ptr.String("__LayerArn__"),
+		Description:  ptr.String("__Description__"),
+		State:        types.LayerState("Active"),
+		LastModified: ptr.String("__LastModified__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteLayer.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteLayer(context.Background(), &DeleteLayerInput{
+		LayerName: ptr.String("__LayerName__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteLayer.response", err)
 	}
 }
 
@@ -1947,6 +2080,12 @@ func TestCheckResponseSnapshot_GetDurableExecution(t *testing.T) {
 			RetentionPeriodInDays: ptr.Int32(1),
 			ExecutionTimeout:      ptr.Int32(1),
 		},
+		PauseDetails: &types.PauseDetails{
+			PauseRequestTimestamp:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Reason:                 ptr.String("__Reason__"),
+			ExecutionTimeoutPaused: ptr.Bool(true),
+		},
+		ExpectedExecutionTimeoutTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetDurableExecution.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -2219,6 +2358,21 @@ func TestCheckResponseSnapshot_GetDurableExecutionHistory(t *testing.T) {
 						Truncated: ptr.Bool(true),
 					},
 				},
+				ExecutionPausedDetails: &types.ExecutionPausedDetails{
+					PauseRequestTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Reason: &types.EventPauseReason{
+						Payload:   ptr.String("__Payload__"),
+						Truncated: ptr.Bool(true),
+					},
+					ExecutionTimeoutPaused: ptr.Bool(true),
+				},
+				ExecutionResumedDetails: &types.ExecutionResumedDetails{
+					ResumeRequestTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Reason: &types.EventResumeReason{
+						Payload:   ptr.String("__Payload__"),
+						Truncated: ptr.Bool(true),
+					},
+				},
 			},
 			{
 				EventType:      types.EventType("ExecutionStarted"),
@@ -2468,6 +2622,21 @@ func TestCheckResponseSnapshot_GetDurableExecutionHistory(t *testing.T) {
 						Truncated: ptr.Bool(true),
 					},
 				},
+				ExecutionPausedDetails: &types.ExecutionPausedDetails{
+					PauseRequestTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Reason: &types.EventPauseReason{
+						Payload:   ptr.String("__Payload__"),
+						Truncated: ptr.Bool(true),
+					},
+					ExecutionTimeoutPaused: ptr.Bool(true),
+				},
+				ExecutionResumedDetails: &types.ExecutionResumedDetails{
+					ResumeRequestTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Reason: &types.EventResumeReason{
+						Payload:   ptr.String("__Payload__"),
+						Truncated: ptr.Bool(true),
+					},
+				},
 			},
 		},
 		NextMarker: ptr.String("__NextMarker__"),
@@ -2492,6 +2661,47 @@ func TestCheckResponseSnapshot_GetDurableExecutionHistory(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetDurableExecutionHistory.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetDurableExecutionJob(t *testing.T) {
+	want := &GetDurableExecutionJobOutput{
+		JobId:          ptr.String("__JobId__"),
+		JobStatus:      types.DurableExecutionJobStatus("IN_PROGRESS"),
+		JobType:        types.DurableExecutionJobType("StopDurableExecutionsByFunction"),
+		StartTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		EndTimestamp:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		FailureReason:  ptr.String("__FailureReason__"),
+		StopDurableExecutionsByFunctionDetails: &types.StopDurableExecutionsByFunctionDetails{
+			Qualifier: ptr.String("__Qualifier__"),
+			ExecutionStatuses: []types.StopDurableExecutionsByFunctionStatusFilter{
+				types.StopDurableExecutionsByFunctionStatusFilter("RUNNING"),
+				types.StopDurableExecutionsByFunctionStatusFilter("RUNNING"),
+			},
+			StartedBefore:                    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DryRun:                           true,
+			ApproximateExecutionsToStopCount: 1,
+			StoppedExecutionCount:            1,
+			StopReason:                       ptr.String("__StopReason__"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetDurableExecutionJob.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetDurableExecutionJob(context.Background(), &GetDurableExecutionJobInput{
+		FunctionName: ptr.String("__FunctionName__"),
+		JobId:        ptr.String("__JobId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetDurableExecutionJob.response", err)
 	}
 }
 
@@ -2791,6 +3001,7 @@ func TestCheckResponseSnapshot_GetEventSourceMapping(t *testing.T) {
 					},
 				},
 			},
+			ConsumptionMode: types.KafkaEventSourceMappingConsumptionMode("Stream"),
 		},
 		DocumentDBEventSourceConfig: &types.DocumentDBEventSourceConfig{
 			DatabaseName:   ptr.String("__DatabaseName__"),
@@ -2963,6 +3174,13 @@ func TestCheckResponseSnapshot_GetFunction(t *testing.T) {
 				KMSKeyArn:             ptr.String("__KMSKeyArn__"),
 				RetentionPeriodInDays: ptr.Int32(1),
 				ExecutionTimeout:      ptr.Int32(1),
+			},
+			RuntimeConfig: &types.FunctionRuntimeConfig{
+				RuntimeArn:   ptr.String("__RuntimeArn__"),
+				RuntimeAlias: ptr.String("__RuntimeAlias__"),
+			},
+			AcceleratorConfig: &types.AcceleratorConfig{
+				AcceleratorMemorySize: types.AcceleratorMemoryGB(3),
 			},
 		},
 		Code: &types.FunctionCodeLocation{
@@ -3199,6 +3417,13 @@ func TestCheckResponseSnapshot_GetFunctionConfiguration(t *testing.T) {
 			RetentionPeriodInDays: ptr.Int32(1),
 			ExecutionTimeout:      ptr.Int32(1),
 		},
+		RuntimeConfig: &types.FunctionRuntimeConfig{
+			RuntimeArn:   ptr.String("__RuntimeArn__"),
+			RuntimeAlias: ptr.String("__RuntimeAlias__"),
+		},
+		AcceleratorConfig: &types.AcceleratorConfig{
+			AcceleratorMemorySize: types.AcceleratorMemoryGB(3),
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetFunctionConfiguration.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -3356,6 +3581,38 @@ func TestCheckResponseSnapshot_GetFunctionUrlConfig(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetFunctionUrlConfig.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetLayer(t *testing.T) {
+	want := &GetLayerOutput{
+		LayerName:                  ptr.String("__LayerName__"),
+		LayerArn:                   ptr.String("__LayerArn__"),
+		Description:                ptr.String("__Description__"),
+		State:                      types.LayerState("Active"),
+		LastModified:               ptr.String("__LastModified__"),
+		StateReason:                ptr.String("__StateReason__"),
+		StateReasonCode:            types.LayerStateReasonCode("InternalError"),
+		LastUpdateStatus:           types.LastUpdateStatus("Successful"),
+		LastUpdateStatusReason:     ptr.String("__LastUpdateStatusReason__"),
+		LastUpdateStatusReasonCode: types.LayerLastUpdateStatusReasonCode("InternalError"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetLayer.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetLayer(context.Background(), &GetLayerInput{
+		LayerName: ptr.String("__LayerName__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetLayer.response", err)
 	}
 }
 
@@ -3901,6 +4158,58 @@ func TestCheckResponseSnapshot_ListCodeSigningConfigs(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListDurableExecutionJobs(t *testing.T) {
+	want := &ListDurableExecutionJobsOutput{
+		Jobs: []types.DurableExecutionJob{
+			{
+				JobId:          ptr.String("__JobId__"),
+				JobStatus:      types.DurableExecutionJobStatus("IN_PROGRESS"),
+				JobType:        types.DurableExecutionJobType("StopDurableExecutionsByFunction"),
+				StartTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndTimestamp:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Qualifier:      ptr.String("__Qualifier__"),
+				DryRun:         true,
+			},
+			{
+				JobId:          ptr.String("__JobId__"),
+				JobStatus:      types.DurableExecutionJobStatus("IN_PROGRESS"),
+				JobType:        types.DurableExecutionJobType("StopDurableExecutionsByFunction"),
+				StartTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndTimestamp:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Qualifier:      ptr.String("__Qualifier__"),
+				DryRun:         true,
+			},
+		},
+		NextMarker: ptr.String("__NextMarker__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListDurableExecutionJobs.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListDurableExecutionJobs(context.Background(), &ListDurableExecutionJobsInput{
+		FunctionName: ptr.String("__FunctionName__"),
+		Qualifier:    ptr.String("__Qualifier__"),
+		JobStatuses: []types.DurableExecutionJobStatus{
+			types.DurableExecutionJobStatus("IN_PROGRESS"),
+			types.DurableExecutionJobStatus("IN_PROGRESS"),
+		},
+		JobType:  types.DurableExecutionJobType("StopDurableExecutionsByFunction"),
+		DryRun:   ptr.Bool(true),
+		Marker:   ptr.String("__Marker__"),
+		MaxItems: ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListDurableExecutionJobs.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListDurableExecutionsByFunction(t *testing.T) {
 	want := &ListDurableExecutionsByFunctionOutput{
 		DurableExecutions: []types.Execution{
@@ -4090,6 +4399,7 @@ func TestCheckResponseSnapshot_ListEventSourceMappings(t *testing.T) {
 							},
 						},
 					},
+					ConsumptionMode: types.KafkaEventSourceMappingConsumptionMode("Stream"),
 				},
 				DocumentDBEventSourceConfig: &types.DocumentDBEventSourceConfig{
 					DatabaseName:   ptr.String("__DatabaseName__"),
@@ -4234,6 +4544,7 @@ func TestCheckResponseSnapshot_ListEventSourceMappings(t *testing.T) {
 							},
 						},
 					},
+					ConsumptionMode: types.KafkaEventSourceMappingConsumptionMode("Stream"),
 				},
 				DocumentDBEventSourceConfig: &types.DocumentDBEventSourceConfig{
 					DatabaseName:   ptr.String("__DatabaseName__"),
@@ -4588,6 +4899,13 @@ func TestCheckResponseSnapshot_ListFunctions(t *testing.T) {
 					RetentionPeriodInDays: ptr.Int32(1),
 					ExecutionTimeout:      ptr.Int32(1),
 				},
+				RuntimeConfig: &types.FunctionRuntimeConfig{
+					RuntimeArn:   ptr.String("__RuntimeArn__"),
+					RuntimeAlias: ptr.String("__RuntimeAlias__"),
+				},
+				AcceleratorConfig: &types.AcceleratorConfig{
+					AcceleratorMemorySize: types.AcceleratorMemoryGB(3),
+				},
 			},
 			{
 				FunctionName: ptr.String("__FunctionName__"),
@@ -4728,6 +5046,13 @@ func TestCheckResponseSnapshot_ListFunctions(t *testing.T) {
 					RetentionPeriodInDays: ptr.Int32(1),
 					ExecutionTimeout:      ptr.Int32(1),
 				},
+				RuntimeConfig: &types.FunctionRuntimeConfig{
+					RuntimeArn:   ptr.String("__RuntimeArn__"),
+					RuntimeAlias: ptr.String("__RuntimeAlias__"),
+				},
+				AcceleratorConfig: &types.AcceleratorConfig{
+					AcceleratorMemorySize: types.AcceleratorMemoryGB(3),
+				},
 			},
 		},
 	}
@@ -4846,8 +5171,10 @@ func TestCheckResponseSnapshot_ListLayers(t *testing.T) {
 		NextMarker: ptr.String("__NextMarker__"),
 		Layers: []types.LayersListItem{
 			{
-				LayerName: ptr.String("__LayerName__"),
-				LayerArn:  ptr.String("__LayerArn__"),
+				LayerName:   ptr.String("__LayerName__"),
+				LayerArn:    ptr.String("__LayerArn__"),
+				Description: ptr.String("__Description__"),
+				State:       types.LayerState("Active"),
 				LatestMatchingVersion: &types.LayerVersionsListItem{
 					LayerVersionArn: ptr.String("__LayerVersionArn__"),
 					Version:         1,
@@ -4865,8 +5192,10 @@ func TestCheckResponseSnapshot_ListLayers(t *testing.T) {
 				},
 			},
 			{
-				LayerName: ptr.String("__LayerName__"),
-				LayerArn:  ptr.String("__LayerArn__"),
+				LayerName:   ptr.String("__LayerName__"),
+				LayerArn:    ptr.String("__LayerArn__"),
+				Description: ptr.String("__Description__"),
+				State:       types.LayerState("Active"),
 				LatestMatchingVersion: &types.LayerVersionsListItem{
 					LayerVersionArn: ptr.String("__LayerVersionArn__"),
 					Version:         1,
@@ -4898,6 +5227,10 @@ func TestCheckResponseSnapshot_ListLayers(t *testing.T) {
 		CompatibleRuntime:      types.Runtime("nodejs"),
 		Marker:                 ptr.String("__Marker__"),
 		MaxItems:               ptr.Int32(1),
+		States: []types.LayerStateFilter{
+			types.LayerStateFilter("None"),
+			types.LayerStateFilter("None"),
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -5120,6 +5453,13 @@ func TestCheckResponseSnapshot_ListVersionsByFunction(t *testing.T) {
 					RetentionPeriodInDays: ptr.Int32(1),
 					ExecutionTimeout:      ptr.Int32(1),
 				},
+				RuntimeConfig: &types.FunctionRuntimeConfig{
+					RuntimeArn:   ptr.String("__RuntimeArn__"),
+					RuntimeAlias: ptr.String("__RuntimeAlias__"),
+				},
+				AcceleratorConfig: &types.AcceleratorConfig{
+					AcceleratorMemorySize: types.AcceleratorMemoryGB(3),
+				},
 			},
 			{
 				FunctionName: ptr.String("__FunctionName__"),
@@ -5260,6 +5600,13 @@ func TestCheckResponseSnapshot_ListVersionsByFunction(t *testing.T) {
 					RetentionPeriodInDays: ptr.Int32(1),
 					ExecutionTimeout:      ptr.Int32(1),
 				},
+				RuntimeConfig: &types.FunctionRuntimeConfig{
+					RuntimeArn:   ptr.String("__RuntimeArn__"),
+					RuntimeAlias: ptr.String("__RuntimeAlias__"),
+				},
+				AcceleratorConfig: &types.AcceleratorConfig{
+					AcceleratorMemorySize: types.AcceleratorMemoryGB(3),
+				},
 			},
 		},
 	}
@@ -5281,6 +5628,30 @@ func TestCheckResponseSnapshot_ListVersionsByFunction(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListVersionsByFunction.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_PauseDurableExecution(t *testing.T) {
+	want := &PauseDurableExecutionOutput{}
+	status, header, body, err := serdeRespReadSnapshot("PauseDurableExecution.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.PauseDurableExecution(context.Background(), &PauseDurableExecutionInput{
+		DurableExecutionArn:    ptr.String("__DurableExecutionArn__"),
+		ClientToken:            ptr.String("__ClientToken__"),
+		Reason:                 ptr.String("__Reason__"),
+		ExecutionTimeoutPaused: ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "PauseDurableExecution.response", err)
 	}
 }
 
@@ -5488,6 +5859,13 @@ func TestCheckResponseSnapshot_PublishVersion(t *testing.T) {
 			KMSKeyArn:             ptr.String("__KMSKeyArn__"),
 			RetentionPeriodInDays: ptr.Int32(1),
 			ExecutionTimeout:      ptr.Int32(1),
+		},
+		RuntimeConfig: &types.FunctionRuntimeConfig{
+			RuntimeArn:   ptr.String("__RuntimeArn__"),
+			RuntimeAlias: ptr.String("__RuntimeAlias__"),
+		},
+		AcceleratorConfig: &types.AcceleratorConfig{
+			AcceleratorMemorySize: types.AcceleratorMemoryGB(3),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("PublishVersion.response")
@@ -5791,6 +6169,29 @@ func TestCheckResponseSnapshot_RemovePermission(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ResumeDurableExecution(t *testing.T) {
+	want := &ResumeDurableExecutionOutput{}
+	status, header, body, err := serdeRespReadSnapshot("ResumeDurableExecution.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ResumeDurableExecution(context.Background(), &ResumeDurableExecutionInput{
+		DurableExecutionArn: ptr.String("__DurableExecutionArn__"),
+		ClientToken:         ptr.String("__ClientToken__"),
+		Reason:              ptr.String("__Reason__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ResumeDurableExecution.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_SendDurableExecutionCallbackFailure(t *testing.T) {
 	want := &SendDurableExecutionCallbackFailureOutput{}
 	status, header, body, err := serdeRespReadSnapshot("SendDurableExecutionCallbackFailure.response")
@@ -5893,6 +6294,40 @@ func TestCheckResponseSnapshot_StopDurableExecution(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "StopDurableExecution.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_StopDurableExecutionsByFunction(t *testing.T) {
+	want := &StopDurableExecutionsByFunctionOutput{
+		JobId:          ptr.String("__JobId__"),
+		JobStatus:      types.DurableExecutionJobStatus("IN_PROGRESS"),
+		JobType:        types.DurableExecutionJobType("StopDurableExecutionsByFunction"),
+		StartTimestamp: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("StopDurableExecutionsByFunction.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.StopDurableExecutionsByFunction(context.Background(), &StopDurableExecutionsByFunctionInput{
+		FunctionName: ptr.String("__FunctionName__"),
+		ExecutionStatuses: []types.StopDurableExecutionsByFunctionStatusFilter{
+			types.StopDurableExecutionsByFunctionStatusFilter("RUNNING"),
+			types.StopDurableExecutionsByFunctionStatusFilter("RUNNING"),
+		},
+		Qualifier:     ptr.String("__Qualifier__"),
+		StartedBefore: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		StopReason:    ptr.String("__StopReason__"),
+		DryRun:        true,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "StopDurableExecutionsByFunction.response", err)
 	}
 }
 
@@ -6272,6 +6707,7 @@ func TestCheckResponseSnapshot_UpdateEventSourceMapping(t *testing.T) {
 					},
 				},
 			},
+			ConsumptionMode: types.KafkaEventSourceMappingConsumptionMode("Stream"),
 		},
 		DocumentDBEventSourceConfig: &types.DocumentDBEventSourceConfig{
 			DatabaseName:   ptr.String("__DatabaseName__"),
@@ -6398,6 +6834,7 @@ func TestCheckResponseSnapshot_UpdateEventSourceMapping(t *testing.T) {
 					},
 				},
 			},
+			ConsumptionMode: types.KafkaEventSourceMappingConsumptionMode("Stream"),
 		},
 		DocumentDBEventSourceConfig: &types.DocumentDBEventSourceConfig{
 			DatabaseName:   ptr.String("__DatabaseName__"),
@@ -6557,6 +6994,13 @@ func TestCheckResponseSnapshot_UpdateFunctionCode(t *testing.T) {
 			KMSKeyArn:             ptr.String("__KMSKeyArn__"),
 			RetentionPeriodInDays: ptr.Int32(1),
 			ExecutionTimeout:      ptr.Int32(1),
+		},
+		RuntimeConfig: &types.FunctionRuntimeConfig{
+			RuntimeArn:   ptr.String("__RuntimeArn__"),
+			RuntimeAlias: ptr.String("__RuntimeAlias__"),
+		},
+		AcceleratorConfig: &types.AcceleratorConfig{
+			AcceleratorMemorySize: types.AcceleratorMemoryGB(3),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdateFunctionCode.response")
@@ -6733,6 +7177,13 @@ func TestCheckResponseSnapshot_UpdateFunctionConfiguration(t *testing.T) {
 			RetentionPeriodInDays: ptr.Int32(1),
 			ExecutionTimeout:      ptr.Int32(1),
 		},
+		RuntimeConfig: &types.FunctionRuntimeConfig{
+			RuntimeArn:   ptr.String("__RuntimeArn__"),
+			RuntimeAlias: ptr.String("__RuntimeAlias__"),
+		},
+		AcceleratorConfig: &types.AcceleratorConfig{
+			AcceleratorMemorySize: types.AcceleratorMemoryGB(3),
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdateFunctionConfiguration.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -6828,6 +7279,13 @@ func TestCheckResponseSnapshot_UpdateFunctionConfiguration(t *testing.T) {
 			KMSKeyArn:             ptr.String("__KMSKeyArn__"),
 			RetentionPeriodInDays: ptr.Int32(1),
 			ExecutionTimeout:      ptr.Int32(1),
+		},
+		RuntimeConfig: &types.FunctionRuntimeConfig{
+			RuntimeArn:   ptr.String("__RuntimeArn__"),
+			RuntimeAlias: ptr.String("__RuntimeAlias__"),
+		},
+		AcceleratorConfig: &types.AcceleratorConfig{
+			AcceleratorMemorySize: types.AcceleratorMemoryGB(3),
 		},
 	})
 	if err != nil {
@@ -6951,6 +7409,39 @@ func TestCheckResponseSnapshot_UpdateFunctionUrlConfig(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "UpdateFunctionUrlConfig.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateLayer(t *testing.T) {
+	want := &UpdateLayerOutput{
+		LayerName:                  ptr.String("__LayerName__"),
+		LayerArn:                   ptr.String("__LayerArn__"),
+		Description:                ptr.String("__Description__"),
+		State:                      types.LayerState("Active"),
+		LastModified:               ptr.String("__LastModified__"),
+		StateReason:                ptr.String("__StateReason__"),
+		StateReasonCode:            types.LayerStateReasonCode("InternalError"),
+		LastUpdateStatus:           types.LastUpdateStatus("Successful"),
+		LastUpdateStatusReason:     ptr.String("__LastUpdateStatusReason__"),
+		LastUpdateStatusReasonCode: types.LayerLastUpdateStatusReasonCode("InternalError"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateLayer.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateLayer(context.Background(), &UpdateLayerInput{
+		LayerName:   ptr.String("__LayerName__"),
+		Description: ptr.String("__Description__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateLayer.response", err)
 	}
 }
 
@@ -7339,6 +7830,13 @@ func TestCheckResponseSnapshot_Error_CodeSigningConfigNotFoundException(t *testi
 			RetentionPeriodInDays: ptr.Int32(1),
 			ExecutionTimeout:      ptr.Int32(1),
 		},
+		RuntimeConfig: &types.FunctionRuntimeConfig{
+			RuntimeArn:   ptr.String("__RuntimeArn__"),
+			RuntimeAlias: ptr.String("__RuntimeAlias__"),
+		},
+		AcceleratorConfig: &types.AcceleratorConfig{
+			AcceleratorMemorySize: types.AcceleratorMemoryGB(3),
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -7474,6 +7972,13 @@ func TestCheckResponseSnapshot_Error_CodeStorageExceededException(t *testing.T) 
 			RetentionPeriodInDays: ptr.Int32(1),
 			ExecutionTimeout:      ptr.Int32(1),
 		},
+		RuntimeConfig: &types.FunctionRuntimeConfig{
+			RuntimeArn:   ptr.String("__RuntimeArn__"),
+			RuntimeAlias: ptr.String("__RuntimeAlias__"),
+		},
+		AcceleratorConfig: &types.AcceleratorConfig{
+			AcceleratorMemorySize: types.AcceleratorMemoryGB(3),
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -7608,6 +8113,13 @@ func TestCheckResponseSnapshot_Error_CodeVerificationFailedException(t *testing.
 			KMSKeyArn:             ptr.String("__KMSKeyArn__"),
 			RetentionPeriodInDays: ptr.Int32(1),
 			ExecutionTimeout:      ptr.Int32(1),
+		},
+		RuntimeConfig: &types.FunctionRuntimeConfig{
+			RuntimeArn:   ptr.String("__RuntimeArn__"),
+			RuntimeAlias: ptr.String("__RuntimeAlias__"),
+		},
+		AcceleratorConfig: &types.AcceleratorConfig{
+			AcceleratorMemorySize: types.AcceleratorMemoryGB(3),
 		},
 	})
 	if opErr == nil {
@@ -8095,6 +8607,13 @@ func TestCheckResponseSnapshot_Error_FunctionVersionsPerCapacityProviderLimitExc
 			RetentionPeriodInDays: ptr.Int32(1),
 			ExecutionTimeout:      ptr.Int32(1),
 		},
+		RuntimeConfig: &types.FunctionRuntimeConfig{
+			RuntimeArn:   ptr.String("__RuntimeArn__"),
+			RuntimeAlias: ptr.String("__RuntimeAlias__"),
+		},
+		AcceleratorConfig: &types.AcceleratorConfig{
+			AcceleratorMemorySize: types.AcceleratorMemoryGB(3),
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -8229,6 +8748,13 @@ func TestCheckResponseSnapshot_Error_InvalidCodeSignatureException(t *testing.T)
 			KMSKeyArn:             ptr.String("__KMSKeyArn__"),
 			RetentionPeriodInDays: ptr.Int32(1),
 			ExecutionTimeout:      ptr.Int32(1),
+		},
+		RuntimeConfig: &types.FunctionRuntimeConfig{
+			RuntimeArn:   ptr.String("__RuntimeArn__"),
+			RuntimeAlias: ptr.String("__RuntimeAlias__"),
+		},
+		AcceleratorConfig: &types.AcceleratorConfig{
+			AcceleratorMemorySize: types.AcceleratorMemoryGB(3),
 		},
 	})
 	if opErr == nil {
@@ -8500,8 +9026,10 @@ func TestCheckResponseSnapshot_Error_KMSAccessDeniedException(t *testing.T) {
 					HeartbeatTimeoutSeconds: 1,
 				},
 				ChainedInvokeOptions: &types.ChainedInvokeOptions{
-					FunctionName: ptr.String("__FunctionName__"),
-					TenantId:     ptr.String("__TenantId__"),
+					FunctionName:  ptr.String("__FunctionName__"),
+					TenantId:      ptr.String("__TenantId__"),
+					ClientContext: ptr.String("__ClientContext__"),
+					XAmznTraceId:  ptr.String("__XAmznTraceId__"),
 				},
 			},
 			{
@@ -8535,8 +9063,10 @@ func TestCheckResponseSnapshot_Error_KMSAccessDeniedException(t *testing.T) {
 					HeartbeatTimeoutSeconds: 1,
 				},
 				ChainedInvokeOptions: &types.ChainedInvokeOptions{
-					FunctionName: ptr.String("__FunctionName__"),
-					TenantId:     ptr.String("__TenantId__"),
+					FunctionName:  ptr.String("__FunctionName__"),
+					TenantId:      ptr.String("__TenantId__"),
+					ClientContext: ptr.String("__ClientContext__"),
+					XAmznTraceId:  ptr.String("__XAmznTraceId__"),
 				},
 			},
 		},
@@ -8602,8 +9132,10 @@ func TestCheckResponseSnapshot_Error_KMSDisabledException(t *testing.T) {
 					HeartbeatTimeoutSeconds: 1,
 				},
 				ChainedInvokeOptions: &types.ChainedInvokeOptions{
-					FunctionName: ptr.String("__FunctionName__"),
-					TenantId:     ptr.String("__TenantId__"),
+					FunctionName:  ptr.String("__FunctionName__"),
+					TenantId:      ptr.String("__TenantId__"),
+					ClientContext: ptr.String("__ClientContext__"),
+					XAmznTraceId:  ptr.String("__XAmznTraceId__"),
 				},
 			},
 			{
@@ -8637,8 +9169,10 @@ func TestCheckResponseSnapshot_Error_KMSDisabledException(t *testing.T) {
 					HeartbeatTimeoutSeconds: 1,
 				},
 				ChainedInvokeOptions: &types.ChainedInvokeOptions{
-					FunctionName: ptr.String("__FunctionName__"),
-					TenantId:     ptr.String("__TenantId__"),
+					FunctionName:  ptr.String("__FunctionName__"),
+					TenantId:      ptr.String("__TenantId__"),
+					ClientContext: ptr.String("__ClientContext__"),
+					XAmznTraceId:  ptr.String("__XAmznTraceId__"),
 				},
 			},
 		},
@@ -8704,8 +9238,10 @@ func TestCheckResponseSnapshot_Error_KMSInvalidStateException(t *testing.T) {
 					HeartbeatTimeoutSeconds: 1,
 				},
 				ChainedInvokeOptions: &types.ChainedInvokeOptions{
-					FunctionName: ptr.String("__FunctionName__"),
-					TenantId:     ptr.String("__TenantId__"),
+					FunctionName:  ptr.String("__FunctionName__"),
+					TenantId:      ptr.String("__TenantId__"),
+					ClientContext: ptr.String("__ClientContext__"),
+					XAmznTraceId:  ptr.String("__XAmznTraceId__"),
 				},
 			},
 			{
@@ -8739,8 +9275,10 @@ func TestCheckResponseSnapshot_Error_KMSInvalidStateException(t *testing.T) {
 					HeartbeatTimeoutSeconds: 1,
 				},
 				ChainedInvokeOptions: &types.ChainedInvokeOptions{
-					FunctionName: ptr.String("__FunctionName__"),
-					TenantId:     ptr.String("__TenantId__"),
+					FunctionName:  ptr.String("__FunctionName__"),
+					TenantId:      ptr.String("__TenantId__"),
+					ClientContext: ptr.String("__ClientContext__"),
+					XAmznTraceId:  ptr.String("__XAmznTraceId__"),
 				},
 			},
 		},
@@ -8806,8 +9344,10 @@ func TestCheckResponseSnapshot_Error_KMSNotFoundException(t *testing.T) {
 					HeartbeatTimeoutSeconds: 1,
 				},
 				ChainedInvokeOptions: &types.ChainedInvokeOptions{
-					FunctionName: ptr.String("__FunctionName__"),
-					TenantId:     ptr.String("__TenantId__"),
+					FunctionName:  ptr.String("__FunctionName__"),
+					TenantId:      ptr.String("__TenantId__"),
+					ClientContext: ptr.String("__ClientContext__"),
+					XAmznTraceId:  ptr.String("__XAmznTraceId__"),
 				},
 			},
 			{
@@ -8841,8 +9381,10 @@ func TestCheckResponseSnapshot_Error_KMSNotFoundException(t *testing.T) {
 					HeartbeatTimeoutSeconds: 1,
 				},
 				ChainedInvokeOptions: &types.ChainedInvokeOptions{
-					FunctionName: ptr.String("__FunctionName__"),
-					TenantId:     ptr.String("__TenantId__"),
+					FunctionName:  ptr.String("__FunctionName__"),
+					TenantId:      ptr.String("__TenantId__"),
+					ClientContext: ptr.String("__ClientContext__"),
+					XAmznTraceId:  ptr.String("__XAmznTraceId__"),
 				},
 			},
 		},
@@ -9264,6 +9806,76 @@ func TestCheckResponseSnapshot_Error_ResourceNotReadyException(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("error response snapshot mismatch for %s: %v", "ResourceNotReadyException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_RuntimeAliasDeletedException(t *testing.T) {
+	want := &types.RuntimeAliasDeletedException{
+		Type:    ptr.String("__Type__"),
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("RuntimeAliasDeletedException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.Invoke(context.Background(), &InvokeInput{
+		FunctionName:         ptr.String("__FunctionName__"),
+		InvocationType:       types.InvocationType("Event"),
+		LogType:              types.LogType("None"),
+		ClientContext:        ptr.String("__ClientContext__"),
+		DurableExecutionName: ptr.String("__DurableExecutionName__"),
+		Payload:              []byte("blob"),
+		Qualifier:            ptr.String("__Qualifier__"),
+		TenantId:             ptr.String("__TenantId__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.RuntimeAliasDeletedException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.RuntimeAliasDeletedException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "RuntimeAliasDeletedException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_RuntimeVersionDeletedException(t *testing.T) {
+	want := &types.RuntimeVersionDeletedException{
+		Type:    ptr.String("__Type__"),
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("RuntimeVersionDeletedException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.Invoke(context.Background(), &InvokeInput{
+		FunctionName:         ptr.String("__FunctionName__"),
+		InvocationType:       types.InvocationType("Event"),
+		LogType:              types.LogType("None"),
+		ClientContext:        ptr.String("__ClientContext__"),
+		DurableExecutionName: ptr.String("__DurableExecutionName__"),
+		Payload:              []byte("blob"),
+		Qualifier:            ptr.String("__Qualifier__"),
+		TenantId:             ptr.String("__TenantId__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.RuntimeVersionDeletedException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.RuntimeVersionDeletedException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "RuntimeVersionDeletedException.error", err)
 	}
 }
 

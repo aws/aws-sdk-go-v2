@@ -10,6 +10,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/iamtoolbox/document"
+	"github.com/aws/aws-sdk-go-v2/service/iamtoolbox/types"
 	smithyendpoints "github.com/aws/smithy-go/endpoints"
 	"github.com/aws/smithy-go/middleware"
 	"github.com/aws/smithy-go/ptr"
@@ -231,6 +233,71 @@ func TestCheckRequestSnapshot_GetRequestAuthorizationDetails(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestCheckRequestSnapshot_GetRequestAuthorizationPolicy(t *testing.T) {
+	input := &GetRequestAuthorizationPolicyInput{
+		AuthorizationId: ptr.String("__AuthorizationId__"),
+		PolicyUri:       ptr.String("__PolicyUri__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetRequestAuthorizationPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetRequestAuthorizationPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_TestRequestAuthorizationPolicies(t *testing.T) {
+	input := &TestRequestAuthorizationPoliciesInput{
+		AuthorizationId: ptr.String("__AuthorizationId__"),
+		PolicyOverrides: []types.PolicyOverride{
+			{
+				PolicyUri:      ptr.String("__PolicyUri__"),
+				PolicyDocument: document.NewLazyDocument("__Document__"),
+			},
+			{
+				PolicyUri:      ptr.String("__PolicyUri__"),
+				PolicyDocument: document.NewLazyDocument("__Document__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.TestRequestAuthorizationPolicies(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "TestRequestAuthorizationPolicies"); err != nil {
+		t.Fatal(err)
+	}
+}
 func TestUpdateRequestSnapshot_GetRequestAuthorizationDetails(t *testing.T) {
 	input := &GetRequestAuthorizationDetailsInput{
 		AuthorizationId: ptr.String("__AuthorizationId__"),
@@ -255,6 +322,71 @@ func TestUpdateRequestSnapshot_GetRequestAuthorizationDetails(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetRequestAuthorizationDetails"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetRequestAuthorizationPolicy(t *testing.T) {
+	input := &GetRequestAuthorizationPolicyInput{
+		AuthorizationId: ptr.String("__AuthorizationId__"),
+		PolicyUri:       ptr.String("__PolicyUri__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetRequestAuthorizationPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetRequestAuthorizationPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_TestRequestAuthorizationPolicies(t *testing.T) {
+	input := &TestRequestAuthorizationPoliciesInput{
+		AuthorizationId: ptr.String("__AuthorizationId__"),
+		PolicyOverrides: []types.PolicyOverride{
+			{
+				PolicyUri:      ptr.String("__PolicyUri__"),
+				PolicyDocument: document.NewLazyDocument("__Document__"),
+			},
+			{
+				PolicyUri:      ptr.String("__PolicyUri__"),
+				PolicyDocument: document.NewLazyDocument("__Document__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.TestRequestAuthorizationPolicies(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "TestRequestAuthorizationPolicies"); err != nil {
 		t.Fatal(err)
 	}
 }

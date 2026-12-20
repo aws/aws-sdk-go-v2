@@ -2,4 +2,4 @@ PUT /v2/email/account/vdm
 
 Content-Type: application/json
 
-{"VdmAttributes":{"DashboardAttributes":{"EngagementMetrics":"ENABLED"},"GuardianAttributes":{"OptimizedSharedDelivery":"ENABLED"},"VdmEnabled":"ENABLED"}}
+{"VdmAttributes":{"DashboardAttributes":{"EngagementMetrics":"ENABLED"},"GuardianAttributes":{"ActionMode":"MANUAL","OptimizedSharedDelivery":"ENABLED"},"VdmEnabled":"ENABLED"}}

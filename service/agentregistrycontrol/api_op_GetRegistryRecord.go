@@ -17,7 +17,10 @@ import (
 	"time"
 )
 
-// Retrieves the details of a registry record
+// Retrieves the details of a registry record. The response describes the record's
+// latest revision, including a revision that isn't approved yet. For a skill
+// record, the operation also returns the skill package in artifact and the source
+// that the registry last synchronized the skill from in synchronizedSource .
 func (c *Client) GetRegistryRecord(ctx context.Context, params *GetRegistryRecordInput, optFns ...func(*Options)) (*GetRegistryRecordOutput, error) {
 	if params == nil {
 		params = &GetRegistryRecordInput{}
@@ -106,6 +109,16 @@ type GetRegistryRecordOutput struct {
 	// This member is required.
 	UpdatedAt *time.Time
 
+	// The skill package of the record's latest revision, including a revision in DRAFT
+	// or PENDING_APPROVAL status, as a download URL and a SHA-256 checksum. While an
+	// update of the record is in progress or after it fails, this is the last package
+	// that passed validation, unless the update switches between an uploaded package
+	// and a synchronized one: then it is absent until the update succeeds. Absent
+	// while the record is being created or after its creation fails, and when the
+	// record has no package, for example when its content is inline or it synchronizes
+	// only SKILL.md.
+	Artifact *types.RegistryRecordArtifactDownload
+
 	// The ID of the Amazon Web Services account that created the registry record.
 	CreatedBy *string
 
@@ -126,7 +139,9 @@ type GetRegistryRecordOutput struct {
 	// A description of the registry record.
 	Description *string
 
-	// The typed descriptors that define the content of the registry record.
+	// The typed descriptors that define the content of the registry record. For a
+	// skill record with a skill package or a synchronized source, skillMd.data
+	// contains the SKILL.md that the registry took from the package or the source.
 	Descriptors *types.Descriptors
 
 	// The human-readable display name of the registry record.
@@ -137,12 +152,38 @@ type GetRegistryRecordOutput struct {
 	// record was detected from.
 	Provenance []types.Provenance
 
+	// The association between the registry record and a publisher. Present only when
+	// the registry record is associated with a publisher.
+	PublisherAssociation *types.RegistryRecordPublisherAssociation
+
+	// The reason that the account in quarantinedBy gave for the quarantine.
+	QuarantineReason *string
+
+	// The quarantine status of the workload that the record describes. Absent when
+	// the workload is not quarantined.
+	QuarantineStatus types.QuarantineStatus
+
+	// The timestamp when the workload was quarantined.
+	QuarantinedAt *time.Time
+
+	// The Amazon Web Services account ID that quarantined the workload.
+	QuarantinedBy *string
+
 	// The version identifier of the registry record.
 	RecordVersion *string
 
 	// The reason for the current status. Typically populated when the status
 	// indicates a failure state.
 	StatusReason *string
+
+	// The source that the registry last synchronized the record's skill content from,
+	// including when the registry read the source and which version it read. Absent
+	// until the first successful synchronization, and after an update replaces the
+	// synchronized content, for example with an uploaded package. A failed
+	// synchronization leaves this member unchanged. After you change the source, this
+	// member shows the previous source until the registry successfully synchronizes
+	// from the new source.
+	SynchronizedSource types.RegistryRecordSynchronizedSource
 
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -157,6 +198,11 @@ func (v *GetRegistryRecordOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *GetRegistryRecordOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Artifact != nil {
+		s.WriteStruct(schemas.GetRegistryRecordResponse_artifact)
+		v.Artifact.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.CreatedAt != nil {
 		s.WriteTime(schemas.GetRegistryRecordResponse_createdAt, *v.CreatedAt)
 	}
@@ -186,7 +232,26 @@ func (v *GetRegistryRecordOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.GetRegistryRecordResponse_name, *v.Name)
 	}
-	serializeProvenanceList(s, schemas.GetRegistryRecordResponse_provenance, v.Provenance)
+	if v.Provenance != nil {
+		serializeProvenanceList(s, schemas.GetRegistryRecordResponse_provenance, v.Provenance)
+	}
+	if v.PublisherAssociation != nil {
+		s.WriteStruct(schemas.GetRegistryRecordResponse_publisherAssociation)
+		v.PublisherAssociation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.QuarantineReason != nil {
+		s.WriteString(schemas.GetRegistryRecordResponse_quarantineReason, *v.QuarantineReason)
+	}
+	if v.QuarantineStatus != "" {
+		s.WriteString(schemas.GetRegistryRecordResponse_quarantineStatus, string(v.QuarantineStatus))
+	}
+	if v.QuarantinedAt != nil {
+		s.WriteTime(schemas.GetRegistryRecordResponse_quarantinedAt, *v.QuarantinedAt)
+	}
+	if v.QuarantinedBy != nil {
+		s.WriteString(schemas.GetRegistryRecordResponse_quarantinedBy, *v.QuarantinedBy)
+	}
 	if v.RecordArn != nil {
 		s.WriteString(schemas.GetRegistryRecordResponse_recordArn, *v.RecordArn)
 	}
@@ -208,6 +273,9 @@ func (v *GetRegistryRecordOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.StatusReason != nil {
 		s.WriteString(schemas.GetRegistryRecordResponse_statusReason, *v.StatusReason)
 	}
+	if v.SynchronizedSource != nil {
+		serializeRegistryRecordSynchronizedSource(s, schemas.GetRegistryRecordResponse_synchronizedSource, v.SynchronizedSource)
+	}
 	if v.UpdatedAt != nil {
 		s.WriteTime(schemas.GetRegistryRecordResponse_updatedAt, *v.UpdatedAt)
 	}
@@ -215,6 +283,9 @@ func (v *GetRegistryRecordOutput) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *GetRegistryRecordOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GetRegistryRecordResponse, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.GetRegistryRecordResponse_artifact:
+			v.Artifact = &types.RegistryRecordArtifactDownload{}
+			return v.Artifact.Deserialize(d)
 		case schemas.GetRegistryRecordResponse_createdAt:
 			v.CreatedAt = new(time.Time)
 			return d.ReadTime(schemas.GetRegistryRecordResponse_createdAt, v.CreatedAt)
@@ -254,6 +325,25 @@ func (v *GetRegistryRecordOutput) Deserialize(d smithy.ShapeDeserializer) error 
 			return d.ReadString(schemas.GetRegistryRecordResponse_name, v.Name)
 		case schemas.GetRegistryRecordResponse_provenance:
 			return deserializeProvenanceList(d, schemas.GetRegistryRecordResponse_provenance, &v.Provenance)
+		case schemas.GetRegistryRecordResponse_publisherAssociation:
+			v.PublisherAssociation = &types.RegistryRecordPublisherAssociation{}
+			return v.PublisherAssociation.Deserialize(d)
+		case schemas.GetRegistryRecordResponse_quarantineReason:
+			v.QuarantineReason = new(string)
+			return d.ReadString(schemas.GetRegistryRecordResponse_quarantineReason, v.QuarantineReason)
+		case schemas.GetRegistryRecordResponse_quarantineStatus:
+			var ev string
+			if err := d.ReadString(schemas.GetRegistryRecordResponse_quarantineStatus, &ev); err != nil {
+				return err
+			}
+			v.QuarantineStatus = types.QuarantineStatus(ev)
+			return nil
+		case schemas.GetRegistryRecordResponse_quarantinedAt:
+			v.QuarantinedAt = new(time.Time)
+			return d.ReadTime(schemas.GetRegistryRecordResponse_quarantinedAt, v.QuarantinedAt)
+		case schemas.GetRegistryRecordResponse_quarantinedBy:
+			v.QuarantinedBy = new(string)
+			return d.ReadString(schemas.GetRegistryRecordResponse_quarantinedBy, v.QuarantinedBy)
 		case schemas.GetRegistryRecordResponse_recordArn:
 			v.RecordArn = new(string)
 			return d.ReadString(schemas.GetRegistryRecordResponse_recordArn, v.RecordArn)
@@ -283,6 +373,8 @@ func (v *GetRegistryRecordOutput) Deserialize(d smithy.ShapeDeserializer) error 
 		case schemas.GetRegistryRecordResponse_statusReason:
 			v.StatusReason = new(string)
 			return d.ReadString(schemas.GetRegistryRecordResponse_statusReason, v.StatusReason)
+		case schemas.GetRegistryRecordResponse_synchronizedSource:
+			return deserializeRegistryRecordSynchronizedSource(d, schemas.GetRegistryRecordResponse_synchronizedSource, &v.SynchronizedSource)
 		case schemas.GetRegistryRecordResponse_updatedAt:
 			v.UpdatedAt = new(time.Time)
 			return d.ReadTime(schemas.GetRegistryRecordResponse_updatedAt, v.UpdatedAt)

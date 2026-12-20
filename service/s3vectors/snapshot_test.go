@@ -158,6 +158,18 @@ func TestCheckSnapshot_GetVectorBucket(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetVectorBucketLogging(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetVectorBucketLogging(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetVectorBucketLogging")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetVectorBucketPolicy(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetVectorBucketPolicy(context.Background(), nil, func(o *Options) {
@@ -230,6 +242,30 @@ func TestCheckSnapshot_ListVectors(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_PutVectorBucketDefaultIndexMode(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutVectorBucketDefaultIndexMode(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutVectorBucketDefaultIndexMode")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_PutVectorBucketLogging(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutVectorBucketLogging(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutVectorBucketLogging")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_PutVectorBucketPolicy(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PutVectorBucketPolicy(context.Background(), nil, func(o *Options) {
@@ -283,6 +319,30 @@ func TestCheckSnapshot_UntagResource(t *testing.T) {
 	_, err := svc.UntagResource(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "UntagResource")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateIndexMode(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateIndexMode(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateIndexMode")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateMetadataConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateMetadataConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateMetadataConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -385,6 +445,18 @@ func TestUpdateSnapshot_GetVectorBucket(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetVectorBucketLogging(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetVectorBucketLogging(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetVectorBucketLogging")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetVectorBucketPolicy(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetVectorBucketPolicy(context.Background(), nil, func(o *Options) {
@@ -457,6 +529,30 @@ func TestUpdateSnapshot_ListVectors(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_PutVectorBucketDefaultIndexMode(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutVectorBucketDefaultIndexMode(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutVectorBucketDefaultIndexMode")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_PutVectorBucketLogging(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutVectorBucketLogging(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutVectorBucketLogging")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_PutVectorBucketPolicy(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PutVectorBucketPolicy(context.Background(), nil, func(o *Options) {
@@ -510,6 +606,30 @@ func TestUpdateSnapshot_UntagResource(t *testing.T) {
 	_, err := svc.UntagResource(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UntagResource")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateIndexMode(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateIndexMode(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateIndexMode")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateMetadataConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateMetadataConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateMetadataConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

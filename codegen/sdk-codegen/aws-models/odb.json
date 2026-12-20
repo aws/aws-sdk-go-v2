@@ -252,6 +252,94 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.odb#AssociateVirtualMachinesToCloudVmCluster": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.odb#AssociateVirtualMachinesToCloudVmClusterInput"
+            },
+            "output": {
+                "target": "com.amazonaws.odb#AssociateVirtualMachinesToCloudVmClusterOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.odb#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.odb#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.odb#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.odb#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.odb#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.odb#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Adds virtual machines to the specified VM cluster.</p>"
+            }
+        },
+        "com.amazonaws.odb#AssociateVirtualMachinesToCloudVmClusterInput": {
+            "type": "structure",
+            "members": {
+                "cloudVmClusterId": {
+                    "target": "com.amazonaws.odb#ResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the VM cluster to add virtual machines to.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "dbServers": {
+                    "target": "com.amazonaws.odb#StringList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The list of database server IDs for the virtual machines to add to the VM cluster.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.odb#AssociateVirtualMachinesToCloudVmClusterOutput": {
+            "type": "structure",
+            "members": {
+                "displayName": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The user-friendly name for the VM cluster.</p>"
+                    }
+                },
+                "status": {
+                    "target": "com.amazonaws.odb#ResourceStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current status of the VM cluster.</p>"
+                    }
+                },
+                "statusReason": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Additional information about the current status of the VM cluster, if applicable.</p>"
+                    }
+                },
+                "cloudVmClusterId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the VM cluster.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.odb#AssociateVirtualMachinesToExadbVmCluster": {
             "type": "operation",
             "input": {
@@ -1500,6 +1588,44 @@
                 "smithy.api#documentation": "<p>A summary of a peer database of an Autonomous Database.</p>"
             }
         },
+        "com.amazonaws.odb#AutonomousDatabaseRefreshableCloneList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.odb#AutonomousDatabaseRefreshableCloneSummary"
+            }
+        },
+        "com.amazonaws.odb#AutonomousDatabaseRefreshableCloneSummary": {
+            "type": "structure",
+            "members": {
+                "autonomousDatabaseId": {
+                    "target": "com.amazonaws.odb#ResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the refreshable clone Autonomous Database.</p>"
+                    }
+                },
+                "autonomousDatabaseArn": {
+                    "target": "com.amazonaws.odb#ResourceArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the refreshable clone Autonomous Database.</p>"
+                    }
+                },
+                "ocid": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Oracle Cloud Identifier (OCID) of the refreshable clone Autonomous Database.</p>"
+                    }
+                },
+                "region": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services Region where the refreshable clone Autonomous Database is located.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A summary of a refreshable clone of an Autonomous Database.</p>"
+            }
+        },
         "com.amazonaws.odb#AutonomousDatabaseResource": {
             "type": "resource",
             "identifiers": {
@@ -1539,6 +1665,9 @@
                     "target": "com.amazonaws.odb#ListAutonomousDatabasePeers"
                 },
                 {
+                    "target": "com.amazonaws.odb#ListAutonomousDatabaseRefreshableClones"
+                },
+                {
                     "target": "com.amazonaws.odb#RebootAutonomousDatabase"
                 },
                 {
@@ -1549,6 +1678,9 @@
                 },
                 {
                     "target": "com.amazonaws.odb#StartAutonomousDatabase"
+                },
+                {
+                    "target": "com.amazonaws.odb#StartAutonomousDatabaseRefresh"
                 },
                 {
                     "target": "com.amazonaws.odb#StopAutonomousDatabase"
@@ -2912,6 +3044,12 @@
                         "smithy.api#documentation": "<p>The number of Autonomous CDBs that can't be provisioned because of resource constraints.</p>"
                     }
                 },
+                "ocpusLowestScaledValue": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The minimum value to which you can scale down the number of CPU cores.</p>"
+                    }
+                },
                 "provisionableAutonomousContainerDatabases": {
                     "target": "smithy.api#Integer",
                     "traits": {
@@ -3022,6 +3160,9 @@
             },
             "read": {
                 "target": "com.amazonaws.odb#GetCloudAutonomousVmCluster"
+            },
+            "update": {
+                "target": "com.amazonaws.odb#UpdateCloudAutonomousVmCluster"
             },
             "delete": {
                 "target": "com.amazonaws.odb#DeleteCloudAutonomousVmCluster"
@@ -3299,6 +3440,12 @@
                     "target": "smithy.api#Integer",
                     "traits": {
                         "smithy.api#documentation": "<p>The number of Autonomous CDBs that can't be provisioned because of resource constraints.</p>"
+                    }
+                },
+                "ocpusLowestScaledValue": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The minimum value to which you can scale down the number of CPU cores.</p>"
                     }
                 },
                 "provisionableAutonomousContainerDatabases": {
@@ -3599,7 +3746,7 @@
                 "totalStorageSizeInGBs": {
                     "target": "smithy.api#Integer",
                     "traits": {
-                        "smithy.api#documentation": "<p>The total amount of storage, in gigabytes (GB), on the the Exadata infrastructure.</p>"
+                        "smithy.api#documentation": "<p>The total amount of storage, in gigabytes (GB), on the Exadata infrastructure.</p>"
                     }
                 },
                 "percentProgress": {
@@ -3624,6 +3771,12 @@
                     "target": "com.amazonaws.odb#ComputeModel",
                     "traits": {
                         "smithy.api#documentation": "<p>The OCI model compute model used when you create or clone an instance: ECPU or OCPU. An ECPU is an abstracted measure of compute resources. ECPUs are based on the number of cores elastically allocated from a pool of compute and storage servers. An OCPU is a legacy physical measure of compute resources. OCPUs are based on the physical core of a processor with hyper-threading enabled. </p>"
+                    }
+                },
+                "exascaleConfiguration": {
+                    "target": "com.amazonaws.odb#ExascaleConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Exascale storage configuration of the Exadata infrastructure. This value is present only when Exascale storage is configured on the infrastructure.</p>"
                     }
                 }
             },
@@ -3668,6 +3821,12 @@
                 },
                 {
                     "target": "com.amazonaws.odb#ListDbServers"
+                },
+                {
+                    "target": "com.amazonaws.odb#UpdateCloudExadataInfrastructureStorageCapacity"
+                },
+                {
+                    "target": "com.amazonaws.odb#UpdateExascaleCloudExadataInfrastructure"
                 }
             ],
             "traits": {
@@ -3885,7 +4044,7 @@
                 "totalStorageSizeInGBs": {
                     "target": "smithy.api#Integer",
                     "traits": {
-                        "smithy.api#documentation": "<p>The total amount of storage, in gigabytes (GB), on the the Exadata infrastructure.</p>"
+                        "smithy.api#documentation": "<p>The total amount of storage, in gigabytes (GB), on the Exadata infrastructure.</p>"
                     }
                 },
                 "percentProgress": {
@@ -3910,6 +4069,12 @@
                     "target": "com.amazonaws.odb#ComputeModel",
                     "traits": {
                         "smithy.api#documentation": "<p>The OCI model compute model used when you create or clone an instance: ECPU or OCPU. An ECPU is an abstracted measure of compute resources. ECPUs are based on the number of cores elastically allocated from a pool of compute and storage servers. An OCPU is a legacy physical measure of compute resources. OCPUs are based on the physical core of a processor with hyper-threading enabled. </p>"
+                    }
+                },
+                "exascaleConfiguration": {
+                    "target": "com.amazonaws.odb#ExascaleConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Exascale storage configuration of the Exadata infrastructure. This value is present only when Exascale storage is configured on the infrastructure.</p>"
                     }
                 }
             },
@@ -4011,6 +4176,42 @@
                     "target": "com.amazonaws.odb#ResourceArn",
                     "traits": {
                         "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the Exadata infrastructure that this VM cluster belongs to.</p>"
+                    }
+                },
+                "exascaleDbStorageVaultId": {
+                    "target": "com.amazonaws.odb#ResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the Exascale storage vault that the VM cluster uses. This value is present only for VM clusters that use an Exascale storage vault.</p>"
+                    }
+                },
+                "exascaleDbStorageVaultArn": {
+                    "target": "com.amazonaws.odb#ResourceArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the Exascale storage vault that the VM cluster uses. This value is present only for VM clusters that use an Exascale storage vault.</p>"
+                    }
+                },
+                "storageManagementType": {
+                    "target": "com.amazonaws.odb#StorageManagementType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of storage management for the VM cluster. A value of <code>ASM</code> indicates Oracle Automatic Storage Management, and <code>EXASCALE</code> indicates Exascale storage.</p>"
+                    }
+                },
+                "vmFileSystemStorageType": {
+                    "target": "com.amazonaws.odb#VmStorageType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of storage that the VM cluster uses for its VM file systems.</p>"
+                    }
+                },
+                "vmBackupStorageType": {
+                    "target": "com.amazonaws.odb#VmStorageType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of storage that the VM cluster uses for VM backups.</p>"
+                    }
+                },
+                "fileSystemConfigurationDetails": {
+                    "target": "com.amazonaws.odb#FileSystemConfigurationDetailsList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The list of file system configurations for the VM cluster.</p>"
                     }
                 },
                 "clusterName": {
@@ -4254,12 +4455,23 @@
             "read": {
                 "target": "com.amazonaws.odb#GetCloudVmCluster"
             },
+            "update": {
+                "target": "com.amazonaws.odb#UpdateCloudVmCluster"
+            },
             "delete": {
                 "target": "com.amazonaws.odb#DeleteCloudVmCluster"
             },
             "list": {
                 "target": "com.amazonaws.odb#ListCloudVmClusters"
             },
+            "operations": [
+                {
+                    "target": "com.amazonaws.odb#AssociateVirtualMachinesToCloudVmCluster"
+                },
+                {
+                    "target": "com.amazonaws.odb#DisassociateVirtualMachinesFromCloudVmCluster"
+                }
+            ],
             "traits": {
                 "aws.iam#conditionKeys": [
                     "aws:ResourceTag/${TagKey}"
@@ -4313,6 +4525,42 @@
                     "target": "com.amazonaws.odb#ResourceArn",
                     "traits": {
                         "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the Exadata infrastructure that this VM cluster belongs to.</p>"
+                    }
+                },
+                "exascaleDbStorageVaultId": {
+                    "target": "com.amazonaws.odb#ResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the Exascale storage vault that the VM cluster uses. This value is present only for VM clusters that use an Exascale storage vault.</p>"
+                    }
+                },
+                "exascaleDbStorageVaultArn": {
+                    "target": "com.amazonaws.odb#ResourceArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the Exascale storage vault that the VM cluster uses. This value is present only for VM clusters that use an Exascale storage vault.</p>"
+                    }
+                },
+                "storageManagementType": {
+                    "target": "com.amazonaws.odb#StorageManagementType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of storage management for the VM cluster. A value of <code>ASM</code> indicates Oracle Automatic Storage Management, and <code>EXASCALE</code> indicates Exascale storage.</p>"
+                    }
+                },
+                "vmFileSystemStorageType": {
+                    "target": "com.amazonaws.odb#VmStorageType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of storage that the VM cluster uses for its VM file systems.</p>"
+                    }
+                },
+                "vmBackupStorageType": {
+                    "target": "com.amazonaws.odb#VmStorageType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of storage that the VM cluster uses for VM backups.</p>"
+                    }
+                },
+                "fileSystemConfigurationDetails": {
+                    "target": "com.amazonaws.odb#FileSystemConfigurationDetailsList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The list of file system configurations for the VM cluster.</p>"
                     }
                 },
                 "clusterName": {
@@ -5650,6 +5898,30 @@
                         "smithy.api#required": {}
                     }
                 },
+                "exascaleDbStorageVaultId": {
+                    "target": "com.amazonaws.odb#ResourceIdOrArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier or Amazon Resource Name (ARN) of the Exascale storage vault to use for the VM cluster. Specify this value to create a VM cluster that uses Exascale storage on dedicated Exadata infrastructure.</p>"
+                    }
+                },
+                "vmFileSystemStorageType": {
+                    "target": "com.amazonaws.odb#VmStorageType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of storage to use for the VM file systems. Specify <code>EXASCALE</code> to store the VM file systems in Exascale storage on the storage servers, or <code>LOCAL</code> to store them on the database servers.</p>"
+                    }
+                },
+                "vmBackupStorageType": {
+                    "target": "com.amazonaws.odb#VmStorageType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of storage to use for VM backups. Specify <code>EXASCALE</code> to store VM backups in Exascale storage on the storage servers, or <code>LOCAL</code> to store them on the database servers.</p>"
+                    }
+                },
+                "fileSystemConfigurationDetails": {
+                    "target": "com.amazonaws.odb#FileSystemConfigurationDetailsList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The list of file system configurations for the VM cluster. Each entry specifies the mount point of a file system and its size, in gigabytes (GB).</p>"
+                    }
+                },
                 "cpuCoreCount": {
                     "target": "smithy.api#Integer",
                     "traits": {
@@ -5807,6 +6079,9 @@
                 "smithy.api#references": [
                     {
                         "resource": "com.amazonaws.odb#CloudExadataInfrastructureResource"
+                    },
+                    {
+                        "resource": "com.amazonaws.odb#ExascaleDbStorageVaultResource"
                     },
                     {
                         "resource": "com.amazonaws.odb#OdbNetworkResource"
@@ -6018,7 +6293,7 @@
                 "scanListenerPortTcpSsl": {
                     "target": "smithy.api#Integer",
                     "traits": {
-                        "smithy.api#documentation": "<p>The port number for TCP connections with SSL to the Single Client Access Name (SCAN) listener.</p>",
+                        "smithy.api#documentation": "<p>Reserved for future use.</p>",
                         "smithy.api#range": {
                             "min": 1024,
                             "max": 8999
@@ -6133,6 +6408,9 @@
                     "target": "com.amazonaws.odb#InternalServerException"
                 },
                 {
+                    "target": "com.amazonaws.odb#ResourceNotFoundException"
+                },
+                {
                     "target": "com.amazonaws.odb#ServiceQuotaExceededException"
                 },
                 {
@@ -6147,7 +6425,7 @@
                     "aws:RequestTag/${TagKey}",
                     "aws:TagKeys"
                 ],
-                "smithy.api#documentation": "<p>Creates an Exascale storage vault.</p>",
+                "smithy.api#documentation": "<p>Creates an Exascale storage vault.</p> <p>To create the Exascale storage vault on dedicated Exadata infrastructure, specify <code>cloudExadataInfrastructureId</code>.</p>",
                 "smithy.api#idempotent": {}
             }
         },
@@ -6187,6 +6465,12 @@
                         "smithy.api#range": {
                             "min": 0
                         }
+                    }
+                },
+                "cloudExadataInfrastructureId": {
+                    "target": "com.amazonaws.odb#ResourceIdOrArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier or Amazon Resource Name (ARN) of the Exadata infrastructure on which to create the Exascale storage vault. Specify this value to create the Exascale storage vault on dedicated Exadata infrastructure that has Exascale storage configured. If you specify <code>availabilityZone</code> or <code>availabilityZoneId</code>, the value must match the Availability Zone of the Exadata infrastructure. If you specify neither, the service uses the Availability Zone of the Exadata infrastructure.</p>"
                     }
                 },
                 "availabilityZoneId": {
@@ -6254,7 +6538,12 @@
                 }
             },
             "traits": {
-                "smithy.api#input": {}
+                "smithy.api#input": {},
+                "smithy.api#references": [
+                    {
+                        "resource": "com.amazonaws.odb#CloudExadataInfrastructureResource"
+                    }
+                ]
             }
         },
         "com.amazonaws.odb#CreateExascaleDbStorageVaultOutput": {
@@ -8810,6 +9099,94 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.odb#DisassociateVirtualMachinesFromCloudVmCluster": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.odb#DisassociateVirtualMachinesFromCloudVmClusterInput"
+            },
+            "output": {
+                "target": "com.amazonaws.odb#DisassociateVirtualMachinesFromCloudVmClusterOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.odb#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.odb#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.odb#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.odb#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.odb#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.odb#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Removes virtual machines from the specified VM cluster.</p>"
+            }
+        },
+        "com.amazonaws.odb#DisassociateVirtualMachinesFromCloudVmClusterInput": {
+            "type": "structure",
+            "members": {
+                "cloudVmClusterId": {
+                    "target": "com.amazonaws.odb#ResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the VM cluster to remove virtual machines from.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "dbServers": {
+                    "target": "com.amazonaws.odb#StringList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The list of database server IDs for the virtual machines to remove from the VM cluster.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.odb#DisassociateVirtualMachinesFromCloudVmClusterOutput": {
+            "type": "structure",
+            "members": {
+                "displayName": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The user-friendly name for the VM cluster.</p>"
+                    }
+                },
+                "status": {
+                    "target": "com.amazonaws.odb#ResourceStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current status of the VM cluster.</p>"
+                    }
+                },
+                "statusReason": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Additional information about the current status of the VM cluster, if applicable.</p>"
+                    }
+                },
+                "cloudVmClusterId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the VM cluster.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.odb#DisassociateVirtualMachinesFromExadbVmCluster": {
             "type": "operation",
             "input": {
@@ -9296,7 +9673,7 @@
                 "scanListenerPortTcpSsl": {
                     "target": "smithy.api#Integer",
                     "traits": {
-                        "smithy.api#documentation": "<p>The port number for TCP connections with SSL to the Single Client Access Name (SCAN) listener for the Exascale VM cluster.</p>"
+                        "smithy.api#documentation": "<p>Reserved for future use.</p>"
                     }
                 },
                 "shape": {
@@ -9629,7 +10006,7 @@
                 "scanListenerPortTcpSsl": {
                     "target": "smithy.api#Integer",
                     "traits": {
-                        "smithy.api#documentation": "<p>The port number for TCP connections with SSL to the Single Client Access Name (SCAN) listener for the Exascale VM cluster.</p>"
+                        "smithy.api#documentation": "<p>Reserved for future use.</p>"
                     }
                 },
                 "shape": {
@@ -9709,6 +10086,38 @@
                 "smithy.api#documentation": "<p>Summary information about an Exascale VM cluster.</p>"
             }
         },
+        "com.amazonaws.odb#ExascaleConfiguration": {
+            "type": "structure",
+            "members": {
+                "totalStorageSizeInGBs": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The total amount of Exascale storage, in gigabytes (GB), configured on the Exadata infrastructure.</p>"
+                    }
+                },
+                "availableStorageSizeInGBs": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The amount of Exascale storage, in gigabytes (GB), that's available on the Exadata infrastructure.</p>"
+                    }
+                },
+                "totalVmStorageSizeInGBs": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The total amount of Exascale VM storage, in gigabytes (GB), on the Exadata infrastructure. VM clusters use Exascale VM storage for their VM file systems and VM backups.</p>"
+                    }
+                },
+                "availableVmStorageSizeInGBs": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The amount of Exascale VM storage, in gigabytes (GB), that's available on the Exadata infrastructure.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The Exascale storage configuration of an Exadata infrastructure.</p>"
+            }
+        },
         "com.amazonaws.odb#ExascaleDbStorageDetails": {
             "type": "structure",
             "members": {
@@ -9767,6 +10176,18 @@
                     "target": "smithy.api#String",
                     "traits": {
                         "smithy.api#documentation": "<p>The Availability Zone ID for the Exascale storage vault.</p>"
+                    }
+                },
+                "cloudExadataInfrastructureArn": {
+                    "target": "com.amazonaws.odb#ResourceArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the Exadata infrastructure that hosts the Exascale storage vault. This value is present only for vaults on dedicated Exadata infrastructure.</p>"
+                    }
+                },
+                "cloudExadataInfrastructureId": {
+                    "target": "com.amazonaws.odb#ResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the Exadata infrastructure that hosts the Exascale storage vault. This value is present only for vaults on dedicated Exadata infrastructure.</p>"
                     }
                 },
                 "createdAt": {
@@ -9864,6 +10285,12 @@
                     "target": "smithy.api#String",
                     "traits": {
                         "smithy.api#documentation": "<p>The time zone of the Exascale storage vault.</p>"
+                    }
+                },
+                "vaultType": {
+                    "target": "com.amazonaws.odb#ExascaleDbStorageVaultType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of infrastructure that hosts the Exascale storage vault.</p>"
                     }
                 }
             },
@@ -9948,6 +10375,18 @@
                         "smithy.api#documentation": "<p>The Availability Zone ID for the Exascale storage vault.</p>"
                     }
                 },
+                "cloudExadataInfrastructureArn": {
+                    "target": "com.amazonaws.odb#ResourceArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the Exadata infrastructure that hosts the Exascale storage vault. This value is present only for vaults on dedicated Exadata infrastructure.</p>"
+                    }
+                },
+                "cloudExadataInfrastructureId": {
+                    "target": "com.amazonaws.odb#ResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the Exadata infrastructure that hosts the Exascale storage vault. This value is present only for vaults on dedicated Exadata infrastructure.</p>"
+                    }
+                },
                 "createdAt": {
                     "target": "smithy.api#Timestamp",
                     "traits": {
@@ -10044,10 +10483,35 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The time zone of the Exascale storage vault.</p>"
                     }
+                },
+                "vaultType": {
+                    "target": "com.amazonaws.odb#ExascaleDbStorageVaultType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of infrastructure that hosts the Exascale storage vault.</p>"
+                    }
                 }
             },
             "traits": {
                 "smithy.api#documentation": "<p>Summary information about an Exascale storage vault.</p>"
+            }
+        },
+        "com.amazonaws.odb#ExascaleDbStorageVaultType": {
+            "type": "enum",
+            "members": {
+                "EXASCALE_INFRASTRUCTURE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An Exascale storage vault for Exascale VM clusters.</p>",
+                        "smithy.api#enumValue": "EXASCALE_INFRASTRUCTURE"
+                    }
+                },
+                "DEDICATED_INFRASTRUCTURE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An Exascale storage vault on dedicated Exadata infrastructure for VM clusters.</p>",
+                        "smithy.api#enumValue": "DEDICATED_INFRASTRUCTURE"
+                    }
+                }
             }
         },
         "com.amazonaws.odb#ExternalIdType": {
@@ -10162,6 +10626,32 @@
             },
             "traits": {
                 "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.odb#FileSystemConfigurationDetails": {
+            "type": "structure",
+            "members": {
+                "mountPoint": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The mount point of the file system.</p>"
+                    }
+                },
+                "fileSystemSizeInGBs": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The size of the file system, in gigabytes (GB).</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The configuration of a file system on a VM cluster.</p>"
+            }
+        },
+        "com.amazonaws.odb#FileSystemConfigurationDetailsList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.odb#FileSystemConfigurationDetails"
             }
         },
         "com.amazonaws.odb#FlexComponentList": {
@@ -11918,6 +12408,101 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.odb#ListAutonomousDatabaseRefreshableClones": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.odb#ListAutonomousDatabaseRefreshableClonesInput"
+            },
+            "output": {
+                "target": "com.amazonaws.odb#ListAutonomousDatabaseRefreshableClonesOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.odb#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.odb#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.odb#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.odb#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.odb#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Lists the refreshable clones of the specified Autonomous Database.</p>",
+                "smithy.api#paginated": {
+                    "inputToken": "nextToken",
+                    "outputToken": "nextToken",
+                    "pageSize": "maxResults",
+                    "items": "autonomousDatabaseRefreshableClones"
+                },
+                "smithy.api#readonly": {}
+            }
+        },
+        "com.amazonaws.odb#ListAutonomousDatabaseRefreshableClonesInput": {
+            "type": "structure",
+            "members": {
+                "maxResults": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output.</p>",
+                        "smithy.api#httpQuery": "maxResults",
+                        "smithy.api#range": {
+                            "min": 1,
+                            "max": 1000
+                        }
+                    }
+                },
+                "nextToken": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>",
+                        "smithy.api#httpQuery": "nextToken",
+                        "smithy.api#length": {
+                            "min": 1,
+                            "max": 8192
+                        }
+                    }
+                },
+                "autonomousDatabaseId": {
+                    "target": "com.amazonaws.odb#ResourceIdOrArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the source Autonomous Database whose refreshable clones you want to list.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.odb#ListAutonomousDatabaseRefreshableClonesOutput": {
+            "type": "structure",
+            "members": {
+                "nextToken": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The token to include in another request to get the next page of items. This value is <code>null</code> when there are no more items to return.</p>"
+                    }
+                },
+                "autonomousDatabaseRefreshableClones": {
+                    "target": "com.amazonaws.odb#AutonomousDatabaseRefreshableCloneList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The list of refreshable clones for the Autonomous Database.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.odb#ListAutonomousDatabaseVersions": {
             "type": "operation",
             "input": {
@@ -12908,6 +13493,9 @@
                     "target": "com.amazonaws.odb#InternalServerException"
                 },
                 {
+                    "target": "com.amazonaws.odb#ResourceNotFoundException"
+                },
+                {
                     "target": "com.amazonaws.odb#ThrottlingException"
                 },
                 {
@@ -12949,10 +13537,27 @@
                             "max": 8192
                         }
                     }
+                },
+                "cloudExadataInfrastructureId": {
+                    "target": "com.amazonaws.odb#ResourceIdOrArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier or Amazon Resource Name (ARN) of an Exadata infrastructure. If you specify this value, the operation returns only the Exascale storage vaults on that infrastructure that you own or that are shared with you. The infrastructure can be one that's shared with you through Amazon Web Services Resource Access Manager (Amazon Web Services RAM). You can't combine this filter with a <code>vaultType</code> of <code>EXASCALE_INFRASTRUCTURE</code>.</p>"
+                    }
+                },
+                "vaultType": {
+                    "target": "com.amazonaws.odb#ExascaleDbStorageVaultType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of Exascale storage vaults to return. Specify <code>DEDICATED_INFRASTRUCTURE</code> to return Exascale storage vaults on dedicated Exadata infrastructure, or <code>EXASCALE_INFRASTRUCTURE</code> to return Exascale storage vaults for Exascale VM clusters. If you don't specify a value, the operation returns both types. You can't combine <code>EXASCALE_INFRASTRUCTURE</code> with the <code>cloudExadataInfrastructureId</code> filter.</p>"
+                    }
                 }
             },
             "traits": {
-                "smithy.api#input": {}
+                "smithy.api#input": {},
+                "smithy.api#references": [
+                    {
+                        "resource": "com.amazonaws.odb#CloudExadataInfrastructureResource"
+                    }
+                ]
             }
         },
         "com.amazonaws.odb#ListExascaleDbStorageVaultsOutput": {
@@ -15988,7 +16593,7 @@
                     "min": 1,
                     "max": 18
                 },
-                "smithy.api#pattern": "^(?:(?:\\d|[01]?\\d\\d|2[0-4]\\d|25[0-5])\\.){3}(?:25[0-5]|2[0-4]\\d|[01]?\\d\\d|\\d)\\/(?:[1-2][0-9]|3[0-2]|[1-9])$"
+                "smithy.api#pattern": "^(?:(?:\\d|[01]?\\d\\d|2[0-4]\\d|25[0-5])\\.){3}(?:25[0-5]|2[0-4]\\d|[01]?\\d\\d|\\d)\\/(?:[1-2][0-9]|3[0-2]|[0-9])$"
             }
         },
         "com.amazonaws.odb#PeeredCidrList": {
@@ -17142,6 +17747,104 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.odb#StartAutonomousDatabaseRefresh": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.odb#StartAutonomousDatabaseRefreshInput"
+            },
+            "output": {
+                "target": "com.amazonaws.odb#StartAutonomousDatabaseRefreshOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.odb#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.odb#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.odb#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.odb#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.odb#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.odb#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Starts a refresh of the specified refreshable clone Autonomous Database with data from its source database. The refresh runs asynchronously. To track its progress, check the <code>refreshableStatus</code> of the Autonomous Database.</p>"
+            }
+        },
+        "com.amazonaws.odb#StartAutonomousDatabaseRefreshInput": {
+            "type": "structure",
+            "members": {
+                "autonomousDatabaseId": {
+                    "target": "com.amazonaws.odb#ResourceIdOrArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the refreshable clone Autonomous Database to refresh.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "timeOfRefreshCutoff": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time up to which the refreshable clone Autonomous Database is refreshed from its source database. Data committed on the source database after this time isn't applied to the refreshable clone. The time must be at least 1 minute and at most 7 days in the past, and later than the clone's last refresh point.</p>",
+                        "smithy.api#timestampFormat": "date-time"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {},
+                "smithy.api#references": [
+                    {
+                        "resource": "com.amazonaws.odb#AutonomousDatabaseResource"
+                    }
+                ]
+            }
+        },
+        "com.amazonaws.odb#StartAutonomousDatabaseRefreshOutput": {
+            "type": "structure",
+            "members": {
+                "autonomousDatabaseId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the refreshable clone Autonomous Database that is being refreshed.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "displayName": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The user-friendly name of the Autonomous Database.</p>"
+                    }
+                },
+                "status": {
+                    "target": "com.amazonaws.odb#AutonomousDatabaseResourceStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current status of the Autonomous Database.</p>"
+                    }
+                },
+                "statusReason": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Additional information about the current status of the Autonomous Database.</p>"
+                    }
+                },
+                "refreshableStatus": {
+                    "target": "com.amazonaws.odb#RefreshableStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The refresh status of the refreshable clone Autonomous Database.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.odb#StartDbNode": {
             "type": "operation",
             "input": {
@@ -17409,6 +18112,25 @@
             },
             "traits": {
                 "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.odb#StorageManagementType": {
+            "type": "enum",
+            "members": {
+                "ASM": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Oracle Automatic Storage Management (ASM).</p>",
+                        "smithy.api#enumValue": "ASM"
+                    }
+                },
+                "EXASCALE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Exascale storage.</p>",
+                        "smithy.api#enumValue": "EXASCALE"
+                    }
+                }
             }
         },
         "com.amazonaws.odb#StringList": {
@@ -18420,6 +19142,143 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.odb#UpdateCloudAutonomousVmCluster": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.odb#UpdateCloudAutonomousVmClusterInput"
+            },
+            "output": {
+                "target": "com.amazonaws.odb#UpdateCloudAutonomousVmClusterOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.odb#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.odb#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.odb#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.odb#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.odb#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.odb#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Updates the properties of the specified Autonomous VM cluster.</p>",
+                "smithy.api#idempotent": {}
+            }
+        },
+        "com.amazonaws.odb#UpdateCloudAutonomousVmClusterInput": {
+            "type": "structure",
+            "members": {
+                "cloudAutonomousVmClusterId": {
+                    "target": "com.amazonaws.odb#ResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the Autonomous VM cluster to update.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "autonomousDataStorageSizeInTBs": {
+                    "target": "smithy.api#Double",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The data storage size to allocate for Autonomous Databases in the Autonomous VM cluster, in terabytes (TB).</p>",
+                        "smithy.api#range": {
+                            "min": 0
+                        }
+                    }
+                },
+                "cpuCoreCountPerNode": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of CPU cores to enable per node in the Autonomous VM cluster. If you don't specify a value, the existing number of CPU cores per node is retained.</p>",
+                        "smithy.api#range": {
+                            "min": 0
+                        }
+                    }
+                },
+                "description": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A user-provided description of the Autonomous VM cluster.</p>",
+                        "smithy.api#length": {
+                            "min": 1,
+                            "max": 400
+                        }
+                    }
+                },
+                "displayName": {
+                    "target": "com.amazonaws.odb#ResourceDisplayName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A new user-friendly name for the Autonomous VM cluster.</p>"
+                    }
+                },
+                "licenseModel": {
+                    "target": "com.amazonaws.odb#LicenseModel",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Oracle license model to apply to the Autonomous VM cluster.</p>"
+                    }
+                },
+                "maintenanceWindow": {
+                    "target": "com.amazonaws.odb#MaintenanceWindow",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The scheduling details for the maintenance window. Patching and system updates take place during the maintenance window.</p>"
+                    }
+                },
+                "totalContainerDatabases": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The total number of Autonomous Container Databases that can be created in the Autonomous VM cluster.</p>",
+                        "smithy.api#range": {
+                            "min": 0
+                        }
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.odb#UpdateCloudAutonomousVmClusterOutput": {
+            "type": "structure",
+            "members": {
+                "displayName": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The user-friendly name of the updated Autonomous VM cluster.</p>"
+                    }
+                },
+                "status": {
+                    "target": "com.amazonaws.odb#ResourceStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current status of the Autonomous VM cluster.</p>"
+                    }
+                },
+                "statusReason": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Additional information about the current status of the Autonomous VM cluster, if applicable.</p>"
+                    }
+                },
+                "cloudAutonomousVmClusterId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the updated Autonomous VM cluster.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.odb#UpdateCloudExadataInfrastructure": {
             "type": "operation",
             "input": {
@@ -18463,8 +19322,29 @@
                         "smithy.api#required": {}
                     }
                 },
+                "displayName": {
+                    "target": "com.amazonaws.odb#ResourceDisplayName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A new user-friendly name for the Exadata infrastructure.</p>"
+                    }
+                },
+                "computeCount": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of database servers for the Exadata infrastructure.</p>"
+                    }
+                },
                 "maintenanceWindow": {
-                    "target": "com.amazonaws.odb#MaintenanceWindow"
+                    "target": "com.amazonaws.odb#MaintenanceWindow",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maintenance window configuration for the Exadata Cloud infrastructure.</p> <p>This allows you to define when maintenance operations such as patching and updates can be performed on the infrastructure.</p>"
+                    }
+                },
+                "storageCount": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of storage servers to activate for the Exadata infrastructure.</p>"
+                    }
                 }
             },
             "traits": {
@@ -18496,6 +19376,237 @@
                     "target": "smithy.api#String",
                     "traits": {
                         "smithy.api#documentation": "<p>The unique identifier of the updated Exadata infrastructure.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.odb#UpdateCloudExadataInfrastructureStorageCapacity": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.odb#UpdateCloudExadataInfrastructureStorageCapacityInput"
+            },
+            "output": {
+                "target": "com.amazonaws.odb#UpdateCloudExadataInfrastructureStorageCapacityOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.odb#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.odb#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.odb#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.odb#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.odb#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.odb#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Adds storage capacity to the specified Exadata infrastructure.</p>"
+            }
+        },
+        "com.amazonaws.odb#UpdateCloudExadataInfrastructureStorageCapacityInput": {
+            "type": "structure",
+            "members": {
+                "cloudExadataInfrastructureId": {
+                    "target": "com.amazonaws.odb#ResourceIdOrArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier or Amazon Resource Name (ARN) of the Exadata infrastructure to update.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.odb#UpdateCloudExadataInfrastructureStorageCapacityOutput": {
+            "type": "structure",
+            "members": {
+                "displayName": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The user-friendly name of the updated Exadata infrastructure.</p>"
+                    }
+                },
+                "status": {
+                    "target": "com.amazonaws.odb#ResourceStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current status of the Exadata infrastructure.</p>"
+                    }
+                },
+                "statusReason": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Additional information about the current status of the Exadata infrastructure, if applicable.</p>"
+                    }
+                },
+                "cloudExadataInfrastructureId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the updated Exadata infrastructure.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.odb#UpdateCloudVmCluster": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.odb#UpdateCloudVmClusterInput"
+            },
+            "output": {
+                "target": "com.amazonaws.odb#UpdateCloudVmClusterOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.odb#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.odb#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.odb#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.odb#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.odb#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.odb#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Updates the properties of the specified VM cluster.</p>"
+            }
+        },
+        "com.amazonaws.odb#UpdateCloudVmClusterInput": {
+            "type": "structure",
+            "members": {
+                "cloudVmClusterId": {
+                    "target": "com.amazonaws.odb#ResourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the VM cluster to update.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "cpuCoreCount": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of CPU cores to enable on the VM cluster. If you don't specify a value, the existing number of CPU cores is retained.</p>",
+                        "smithy.api#range": {
+                            "min": 0
+                        }
+                    }
+                },
+                "dataCollectionOptions": {
+                    "target": "com.amazonaws.odb#DataCollectionOptions",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The set of preferences for the diagnostic collection options for the VM cluster.</p>"
+                    }
+                },
+                "dataStorageSizeInTBs": {
+                    "target": "smithy.api#Double",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The size of the data disk group, in terabytes (TB), to allocate for the VM cluster.</p>",
+                        "smithy.api#range": {
+                            "min": 0
+                        }
+                    }
+                },
+                "dbNodeStorageSizeInGBs": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The amount of local node storage, in gigabytes (GB), to allocate for the VM cluster.</p>",
+                        "smithy.api#range": {
+                            "min": 0
+                        }
+                    }
+                },
+                "displayName": {
+                    "target": "com.amazonaws.odb#ResourceDisplayName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A new user-friendly name for the VM cluster.</p>"
+                    }
+                },
+                "sshPublicKeys": {
+                    "target": "com.amazonaws.odb#StringList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The public key portion of one or more key pairs used for SSH access to the VM cluster.</p>"
+                    }
+                },
+                "licenseModel": {
+                    "target": "com.amazonaws.odb#LicenseModel",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Oracle license model to apply to the VM cluster.</p>"
+                    }
+                },
+                "memorySizeInGBs": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The amount of memory, in gigabytes (GB), to allocate for the VM cluster.</p>",
+                        "smithy.api#range": {
+                            "min": 0
+                        }
+                    }
+                },
+                "storageSizeInGBs": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The amount of local node storage, in gigabytes (GB), to allocate to the VM cluster.</p>",
+                        "smithy.api#range": {
+                            "min": 0
+                        }
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.odb#UpdateCloudVmClusterOutput": {
+            "type": "structure",
+            "members": {
+                "displayName": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The user-friendly name of the updated VM cluster.</p>"
+                    }
+                },
+                "status": {
+                    "target": "com.amazonaws.odb#ResourceStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current status of the VM cluster.</p>"
+                    }
+                },
+                "statusReason": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Additional information about the current status of the VM cluster, if applicable.</p>"
+                    }
+                },
+                "cloudVmClusterId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the updated VM cluster.</p>",
                         "smithy.api#required": {}
                     }
                 }
@@ -18653,6 +19764,100 @@
                     "target": "smithy.api#String",
                     "traits": {
                         "smithy.api#documentation": "<p>The unique identifier of the Exascale VM cluster.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.odb#UpdateExascaleCloudExadataInfrastructure": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.odb#UpdateExascaleCloudExadataInfrastructureInput"
+            },
+            "output": {
+                "target": "com.amazonaws.odb#UpdateExascaleCloudExadataInfrastructureOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.odb#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.odb#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.odb#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.odb#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.odb#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.odb#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Configures or updates the Exascale storage on an Exadata infrastructure. After you configure Exascale storage, you can create Exascale storage vaults on the infrastructure and VM clusters that use Exascale storage.</p>"
+            }
+        },
+        "com.amazonaws.odb#UpdateExascaleCloudExadataInfrastructureInput": {
+            "type": "structure",
+            "members": {
+                "cloudExadataInfrastructureId": {
+                    "target": "com.amazonaws.odb#ResourceIdOrArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier or Amazon Resource Name (ARN) of the Exadata infrastructure to update.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "totalStorageSizeInGBs": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The total amount of Exascale storage, in gigabytes (GB), to configure on the Exadata infrastructure.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "totalVmStorageSizeInGBs": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The total amount of Exascale storage, in gigabytes (GB), to allocate for VM storage on the Exadata infrastructure. VM clusters that store their VM file systems or VM backups in Exascale storage use this capacity.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.odb#UpdateExascaleCloudExadataInfrastructureOutput": {
+            "type": "structure",
+            "members": {
+                "displayName": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The user-friendly name of the updated Exadata infrastructure.</p>"
+                    }
+                },
+                "status": {
+                    "target": "com.amazonaws.odb#ResourceStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current status of the Exadata infrastructure after the update operation.</p>"
+                    }
+                },
+                "statusReason": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Additional information about the status of the Exadata infrastructure after the update operation.</p>"
+                    }
+                },
+                "cloudExadataInfrastructureId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the updated Exadata infrastructure.</p>",
                         "smithy.api#required": {}
                     }
                 }
@@ -19124,6 +20329,25 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "other"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.odb#VmStorageType": {
+            "type": "enum",
+            "members": {
+                "LOCAL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Local storage on the database servers.</p>",
+                        "smithy.api#enumValue": "LOCAL"
+                    }
+                },
+                "EXASCALE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Exascale storage on the storage servers.</p>",
+                        "smithy.api#enumValue": "EXASCALE"
                     }
                 }
             }

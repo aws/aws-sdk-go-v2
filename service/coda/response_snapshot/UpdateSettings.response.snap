@@ -1,0 +1,5 @@
+200
+Content-Type: application/x-amz-json-1.0
+X-Amz-Target: CODA_20261007.UpdateSettings
+
+{"Settings":{"CreatedAt":946684800,"SessionContextMapping":{"Operator":"__Operator__","OperatorDepartment":"__OperatorDepartment__","OperatorEntity":"__OperatorEntity__","OperatorTeam":"__OperatorTeam__"},"UpdatedAt":946684800}}

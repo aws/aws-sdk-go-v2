@@ -85,8 +85,8 @@ type CreateVocabularyInput struct {
 	DataAccessRoleArn *string
 
 	// Specifies the encryption configuration for your custom vocabulary. Your
-	// vocabulary artifacts are encrypted with the specified KMS key or with an
-	// AWS-owned key if a key is not supplied.
+	// vocabulary artifacts are encrypted with the specified KMS key or with an Amazon
+	// Web Services owned key if a key is not supplied.
 	EncryptionConfiguration *types.EncryptionConfiguration
 
 	// Use this parameter if you want to create your custom vocabulary by including
@@ -144,8 +144,12 @@ func (v *CreateVocabularyInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LanguageCode != "" {
 		s.WriteString(schemas.CreateVocabularyRequest_LanguageCode, string(v.LanguageCode))
 	}
-	serializePhrases(s, schemas.CreateVocabularyRequest_Phrases, v.Phrases)
-	serializeTagList(s, schemas.CreateVocabularyRequest_Tags, v.Tags)
+	if v.Phrases != nil {
+		serializePhrases(s, schemas.CreateVocabularyRequest_Phrases, v.Phrases)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateVocabularyRequest_Tags, v.Tags)
+	}
 	if v.VocabularyFileUri != nil {
 		s.WriteString(schemas.CreateVocabularyRequest_VocabularyFileUri, *v.VocabularyFileUri)
 	}
@@ -252,6 +256,9 @@ func (c *Client) addOperationCreateVocabularyMiddlewares(stack *middleware.Stack
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

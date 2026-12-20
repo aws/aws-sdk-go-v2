@@ -901,6 +901,8 @@ func TestCheckResponseSnapshot_DescribeVirtualCluster(t *testing.T) {
 				CurrentInQueueJobRuns:    1,
 				CurrentConcurrentJobRuns: 1,
 			},
+			StateDetails:  ptr.String("__StateDetails__"),
+			FailureReason: types.FailureReason("INTERNAL_ERROR"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DescribeVirtualCluster.response")
@@ -1676,6 +1678,8 @@ func TestCheckResponseSnapshot_ListVirtualClusters(t *testing.T) {
 					CurrentInQueueJobRuns:    1,
 					CurrentConcurrentJobRuns: 1,
 				},
+				StateDetails:  ptr.String("__StateDetails__"),
+				FailureReason: types.FailureReason("INTERNAL_ERROR"),
 			},
 			{
 				Id:    ptr.String("__Id__"),
@@ -1706,6 +1710,8 @@ func TestCheckResponseSnapshot_ListVirtualClusters(t *testing.T) {
 					CurrentInQueueJobRuns:    1,
 					CurrentConcurrentJobRuns: 1,
 				},
+				StateDetails:  ptr.String("__StateDetails__"),
+				FailureReason: types.FailureReason("INTERNAL_ERROR"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -1916,6 +1922,8 @@ func TestCheckResponseSnapshot_UpdateVirtualCluster(t *testing.T) {
 				CurrentInQueueJobRuns:    1,
 				CurrentConcurrentJobRuns: 1,
 			},
+			StateDetails:  ptr.String("__StateDetails__"),
+			FailureReason: types.FailureReason("INTERNAL_ERROR"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdateVirtualCluster.response")

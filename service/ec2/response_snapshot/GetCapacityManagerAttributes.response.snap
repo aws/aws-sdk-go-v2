@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetCapacityManagerAttributesResponse><capacityManagerStatus>enabled</capacityManagerStatus><dataExportCount>1</dataExportCount><earliestDatapointTimestamp>2000-01-01T00:00:00Z</earliestDatapointTimestamp><ingestionStatus>initial-ingestion-in-progress</ingestionStatus><ingestionStatusMessage>__IngestionStatusMessage__</ingestionStatusMessage><latestDatapointTimestamp>2000-01-01T00:00:00Z</latestDatapointTimestamp><organizationsAccess>true</organizationsAccess></GetCapacityManagerAttributesResponse>

@@ -2327,6 +2327,7 @@ func TestCheckRequestSnapshot_BatchImportFindings(t *testing.T) {
 							AwsEc2ClientVpnEndpoint:           nil,
 							CodeRepository:                    nil,
 							AzureResource:                     document.NewLazyDocument("__Document__"),
+							GcpResource:                       document.NewLazyDocument("__Document__"),
 						},
 						ApplicationName: ptr.String("__ApplicationName__"),
 						ApplicationArn:  ptr.String("__ApplicationArn__"),
@@ -3691,6 +3692,33 @@ func TestCheckRequestSnapshot_BatchUpdateStandardsControlAssociations(t *testing
 	}
 }
 
+func TestCheckRequestSnapshot_CancelExportJobV2(t *testing.T) {
+	input := &CancelExportJobV2Input{
+		ExportJobId: ptr.String("__ExportJobId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CancelExportJobV2(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CancelExportJobV2"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_CreateActionTarget(t *testing.T) {
 	input := &CreateActionTargetInput{
 		Name:        ptr.String("__Name__"),
@@ -4603,6 +4631,9 @@ func TestCheckRequestSnapshot_CreateAutomationRuleV2(t *testing.T) {
 				ExternalIntegrationConfiguration: &types.ExternalIntegrationConfiguration{
 					ConnectorArn: ptr.String("__ConnectorArn__"),
 				},
+				ResourceFieldsUpdate: &types.AutomationRulesResourceFieldsUpdateV2{
+					Criticality: types.ResourceCriticality("Very High"),
+				},
 			},
 			{
 				Type: types.AutomationRulesActionTypeV2("FINDING_FIELDS_UPDATE"),
@@ -4613,6 +4644,9 @@ func TestCheckRequestSnapshot_CreateAutomationRuleV2(t *testing.T) {
 				},
 				ExternalIntegrationConfiguration: &types.ExternalIntegrationConfiguration{
 					ConnectorArn: ptr.String("__ConnectorArn__"),
+				},
+				ResourceFieldsUpdate: &types.AutomationRulesResourceFieldsUpdateV2{
+					Criticality: types.ResourceCriticality("Very High"),
 				},
 			},
 		},
@@ -7026,6 +7060,7 @@ func TestCheckRequestSnapshot_EnableSecurityHubV2(t *testing.T) {
 		Tags: map[string]string{
 			"key0": "__Value__",
 		},
+		SecurityHubPlan: types.SecurityHubPlan("SECURITYHUB"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -7298,6 +7333,33 @@ func TestCheckRequestSnapshot_GetEnabledStandards(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetEnabledStandards"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetExportJobV2(t *testing.T) {
+	input := &GetExportJobV2Input{
+		ExportJobId: ptr.String("__ExportJobId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetExportJobV2(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetExportJobV2"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -9699,6 +9761,74 @@ func TestCheckRequestSnapshot_GetRecommendedPolicyV2(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetRemediationsV2(t *testing.T) {
+	input := &GetRemediationsV2Input{
+		TargetUid:   ptr.String("__TargetUid__"),
+		MetadataUid: ptr.String("__MetadataUid__"),
+		Filters: &types.RemediationFilters{
+			CompositeFilters: []types.RemediationCompositeFilter{
+				{
+					StringFilters: []types.RemediationStringFilter{
+						{
+							FieldName: types.RemediationStringField("Resource.Type"),
+							Filter: &types.RemediationStringFilterCondition{
+								Value: ptr.String("__Value__"),
+							},
+						},
+						{
+							FieldName: types.RemediationStringField("Resource.Type"),
+							Filter: &types.RemediationStringFilterCondition{
+								Value: ptr.String("__Value__"),
+							},
+						},
+					},
+				},
+				{
+					StringFilters: []types.RemediationStringFilter{
+						{
+							FieldName: types.RemediationStringField("Resource.Type"),
+							Filter: &types.RemediationStringFilterCondition{
+								Value: ptr.String("__Value__"),
+							},
+						},
+						{
+							FieldName: types.RemediationStringField("Resource.Type"),
+							Filter: &types.RemediationStringFilterCondition{
+								Value: ptr.String("__Value__"),
+							},
+						},
+					},
+				},
+			},
+		},
+		ShowGuidance:   ptr.Bool(true),
+		GuidanceFormat: types.GuidanceFormat("All"),
+		MaxResults:     ptr.Int32(1),
+		NextToken:      ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetRemediationsV2(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetRemediationsV2"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_GetResourcesStatisticsV2(t *testing.T) {
 	input := &GetResourcesStatisticsV2Input{
 		GroupByRules: []types.ResourceGroupByRule{
@@ -10454,6 +10584,361 @@ func TestCheckRequestSnapshot_GetSecurityControlDefinition(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetSoftwareResourcesV2(t *testing.T) {
+	input := &GetSoftwareResourcesV2Input{
+		PackageName:    ptr.String("__PackageName__"),
+		PackageType:    ptr.String("__PackageType__"),
+		PackageVersion: ptr.String("__PackageVersion__"),
+		Filters: &types.SoftwareFilters{
+			CompositeFilters: []types.SoftwareCompositeFilter{
+				{
+					StringFilters: []types.SoftwareStringFilter{
+						{
+							FieldName: types.SoftwareStringField("AccountId"),
+							Filter: &types.StringFilter{
+								Value:      ptr.String("__Value__"),
+								Comparison: types.StringFilterComparison("EQUALS"),
+							},
+						},
+						{
+							FieldName: types.SoftwareStringField("AccountId"),
+							Filter: &types.StringFilter{
+								Value:      ptr.String("__Value__"),
+								Comparison: types.StringFilterComparison("EQUALS"),
+							},
+						},
+					},
+					NestedCompositeFilters: []types.SoftwareCompositeFilter{
+						{},
+						{},
+					},
+					Operator: types.AllowedOperators("AND"),
+				},
+				{
+					StringFilters: []types.SoftwareStringFilter{
+						{
+							FieldName: types.SoftwareStringField("AccountId"),
+							Filter: &types.StringFilter{
+								Value:      ptr.String("__Value__"),
+								Comparison: types.StringFilterComparison("EQUALS"),
+							},
+						},
+						{
+							FieldName: types.SoftwareStringField("AccountId"),
+							Filter: &types.StringFilter{
+								Value:      ptr.String("__Value__"),
+								Comparison: types.StringFilterComparison("EQUALS"),
+							},
+						},
+					},
+					NestedCompositeFilters: []types.SoftwareCompositeFilter{
+						{},
+						{},
+					},
+					Operator: types.AllowedOperators("AND"),
+				},
+			},
+			CompositeOperator: types.AllowedOperators("AND"),
+		},
+		Scopes: &types.SoftwareScopes{
+			AwsOrganizations: []types.AwsOrganizationScope{
+				{
+					OrganizationId:       ptr.String("__OrganizationId__"),
+					OrganizationalUnitId: ptr.String("__OrganizationalUnitId__"),
+				},
+				{
+					OrganizationId:       ptr.String("__OrganizationId__"),
+					OrganizationalUnitId: ptr.String("__OrganizationalUnitId__"),
+				},
+			},
+		},
+		SortCriteria: []types.SortCriterion{
+			{
+				Field:     ptr.String("__Field__"),
+				SortOrder: types.SortOrder("asc"),
+			},
+			{
+				Field:     ptr.String("__Field__"),
+				SortOrder: types.SortOrder("asc"),
+			},
+		},
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetSoftwareResourcesV2(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetSoftwareResourcesV2"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetSoftwareStatisticsV2(t *testing.T) {
+	input := &GetSoftwareStatisticsV2Input{
+		GroupByRules: []types.SoftwareGroupByRule{
+			{
+				GroupByField: types.SoftwareGroupByField("AccountId"),
+				Filters: &types.SoftwareFilters{
+					CompositeFilters: []types.SoftwareCompositeFilter{
+						{
+							StringFilters: []types.SoftwareStringFilter{
+								{
+									FieldName: types.SoftwareStringField("AccountId"),
+									Filter: &types.StringFilter{
+										Value:      ptr.String("__Value__"),
+										Comparison: types.StringFilterComparison("EQUALS"),
+									},
+								},
+								{
+									FieldName: types.SoftwareStringField("AccountId"),
+									Filter: &types.StringFilter{
+										Value:      ptr.String("__Value__"),
+										Comparison: types.StringFilterComparison("EQUALS"),
+									},
+								},
+							},
+							NestedCompositeFilters: []types.SoftwareCompositeFilter{
+								{},
+								{},
+							},
+							Operator: types.AllowedOperators("AND"),
+						},
+						{
+							StringFilters: []types.SoftwareStringFilter{
+								{
+									FieldName: types.SoftwareStringField("AccountId"),
+									Filter: &types.StringFilter{
+										Value:      ptr.String("__Value__"),
+										Comparison: types.StringFilterComparison("EQUALS"),
+									},
+								},
+								{
+									FieldName: types.SoftwareStringField("AccountId"),
+									Filter: &types.StringFilter{
+										Value:      ptr.String("__Value__"),
+										Comparison: types.StringFilterComparison("EQUALS"),
+									},
+								},
+							},
+							NestedCompositeFilters: []types.SoftwareCompositeFilter{
+								{},
+								{},
+							},
+							Operator: types.AllowedOperators("AND"),
+						},
+					},
+					CompositeOperator: types.AllowedOperators("AND"),
+				},
+			},
+			{
+				GroupByField: types.SoftwareGroupByField("AccountId"),
+				Filters: &types.SoftwareFilters{
+					CompositeFilters: []types.SoftwareCompositeFilter{
+						{
+							StringFilters: []types.SoftwareStringFilter{
+								{
+									FieldName: types.SoftwareStringField("AccountId"),
+									Filter: &types.StringFilter{
+										Value:      ptr.String("__Value__"),
+										Comparison: types.StringFilterComparison("EQUALS"),
+									},
+								},
+								{
+									FieldName: types.SoftwareStringField("AccountId"),
+									Filter: &types.StringFilter{
+										Value:      ptr.String("__Value__"),
+										Comparison: types.StringFilterComparison("EQUALS"),
+									},
+								},
+							},
+							NestedCompositeFilters: []types.SoftwareCompositeFilter{
+								{},
+								{},
+							},
+							Operator: types.AllowedOperators("AND"),
+						},
+						{
+							StringFilters: []types.SoftwareStringFilter{
+								{
+									FieldName: types.SoftwareStringField("AccountId"),
+									Filter: &types.StringFilter{
+										Value:      ptr.String("__Value__"),
+										Comparison: types.StringFilterComparison("EQUALS"),
+									},
+								},
+								{
+									FieldName: types.SoftwareStringField("AccountId"),
+									Filter: &types.StringFilter{
+										Value:      ptr.String("__Value__"),
+										Comparison: types.StringFilterComparison("EQUALS"),
+									},
+								},
+							},
+							NestedCompositeFilters: []types.SoftwareCompositeFilter{
+								{},
+								{},
+							},
+							Operator: types.AllowedOperators("AND"),
+						},
+					},
+					CompositeOperator: types.AllowedOperators("AND"),
+				},
+			},
+		},
+		Scopes: &types.SoftwareScopes{
+			AwsOrganizations: []types.AwsOrganizationScope{
+				{
+					OrganizationId:       ptr.String("__OrganizationId__"),
+					OrganizationalUnitId: ptr.String("__OrganizationalUnitId__"),
+				},
+				{
+					OrganizationId:       ptr.String("__OrganizationId__"),
+					OrganizationalUnitId: ptr.String("__OrganizationalUnitId__"),
+				},
+			},
+		},
+		SortOrder:           types.SortOrder("asc"),
+		MaxStatisticResults: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetSoftwareStatisticsV2(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetSoftwareStatisticsV2"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetSoftwareV2(t *testing.T) {
+	input := &GetSoftwareV2Input{
+		Filters: &types.SoftwareFilters{
+			CompositeFilters: []types.SoftwareCompositeFilter{
+				{
+					StringFilters: []types.SoftwareStringFilter{
+						{
+							FieldName: types.SoftwareStringField("AccountId"),
+							Filter: &types.StringFilter{
+								Value:      ptr.String("__Value__"),
+								Comparison: types.StringFilterComparison("EQUALS"),
+							},
+						},
+						{
+							FieldName: types.SoftwareStringField("AccountId"),
+							Filter: &types.StringFilter{
+								Value:      ptr.String("__Value__"),
+								Comparison: types.StringFilterComparison("EQUALS"),
+							},
+						},
+					},
+					NestedCompositeFilters: []types.SoftwareCompositeFilter{
+						{},
+						{},
+					},
+					Operator: types.AllowedOperators("AND"),
+				},
+				{
+					StringFilters: []types.SoftwareStringFilter{
+						{
+							FieldName: types.SoftwareStringField("AccountId"),
+							Filter: &types.StringFilter{
+								Value:      ptr.String("__Value__"),
+								Comparison: types.StringFilterComparison("EQUALS"),
+							},
+						},
+						{
+							FieldName: types.SoftwareStringField("AccountId"),
+							Filter: &types.StringFilter{
+								Value:      ptr.String("__Value__"),
+								Comparison: types.StringFilterComparison("EQUALS"),
+							},
+						},
+					},
+					NestedCompositeFilters: []types.SoftwareCompositeFilter{
+						{},
+						{},
+					},
+					Operator: types.AllowedOperators("AND"),
+				},
+			},
+			CompositeOperator: types.AllowedOperators("AND"),
+		},
+		Scopes: &types.SoftwareScopes{
+			AwsOrganizations: []types.AwsOrganizationScope{
+				{
+					OrganizationId:       ptr.String("__OrganizationId__"),
+					OrganizationalUnitId: ptr.String("__OrganizationalUnitId__"),
+				},
+				{
+					OrganizationId:       ptr.String("__OrganizationId__"),
+					OrganizationalUnitId: ptr.String("__OrganizationalUnitId__"),
+				},
+			},
+		},
+		SortCriteria: []types.SortCriterion{
+			{
+				Field:     ptr.String("__Field__"),
+				SortOrder: types.SortOrder("asc"),
+			},
+			{
+				Field:     ptr.String("__Field__"),
+				SortOrder: types.SortOrder("asc"),
+			},
+		},
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetSoftwareV2(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetSoftwareV2"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_InviteMembers(t *testing.T) {
 	input := &InviteMembersInput{
 		AccountIds: []string{
@@ -10715,6 +11200,65 @@ func TestCheckRequestSnapshot_ListEnabledProductsForImport(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListEnabledProductsForImport"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListExportJobsV2(t *testing.T) {
+	input := &ListExportJobsV2Input{
+		Status:     types.ExportStatus("RUNNING"),
+		DataType:   types.ExportDataType("FINDINGS"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListExportJobsV2(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListExportJobsV2"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListExposuresByRemediationV2(t *testing.T) {
+	input := &ListExposuresByRemediationV2Input{
+		TargetUid:  ptr.String("__TargetUid__"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListExposuresByRemediationV2(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListExposuresByRemediationV2"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -11042,6 +11586,301 @@ func TestCheckRequestSnapshot_StartConfigurationPolicyDisassociation(t *testing.
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StartConfigurationPolicyDisassociation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_StartExportJobV2(t *testing.T) {
+	input := &StartExportJobV2Input{
+		Name: ptr.String("__Name__"),
+		Destination: &types.ExportDestinationMemberS3{
+			Value: types.S3ExportDestination{
+				BucketArn:    ptr.String("__BucketArn__"),
+				KmsKeyArn:    ptr.String("__KmsKeyArn__"),
+				ObjectPrefix: ptr.String("__ObjectPrefix__"),
+			},
+		},
+		OutputConfiguration: &types.ExportOutputMemberFindings{
+			Value: types.FindingsOutput{
+				Format: types.FindingsExportFormat("CSV"),
+				Filters: &types.OcsfFindingFilters{
+					CompositeFilters: []types.CompositeFilter{
+						{
+							StringFilters: []types.OcsfStringFilter{
+								{
+									FieldName: types.OcsfStringField("metadata.uid"),
+									Filter: &types.StringFilter{
+										Value:      ptr.String("__Value__"),
+										Comparison: types.StringFilterComparison("EQUALS"),
+									},
+								},
+								{
+									FieldName: types.OcsfStringField("metadata.uid"),
+									Filter: &types.StringFilter{
+										Value:      ptr.String("__Value__"),
+										Comparison: types.StringFilterComparison("EQUALS"),
+									},
+								},
+							},
+							DateFilters: []types.OcsfDateFilter{
+								{
+									FieldName: types.OcsfDateField("finding_info.created_time_dt"),
+									Filter: &types.DateFilter{
+										Start: ptr.String("__Start__"),
+										End:   ptr.String("__End__"),
+										DateRange: &types.DateRange{
+											Value:      ptr.Int32(1),
+											Unit:       types.DateRangeUnit("DAYS"),
+											Comparison: types.DateRangeComparison("WITHIN"),
+										},
+									},
+								},
+								{
+									FieldName: types.OcsfDateField("finding_info.created_time_dt"),
+									Filter: &types.DateFilter{
+										Start: ptr.String("__Start__"),
+										End:   ptr.String("__End__"),
+										DateRange: &types.DateRange{
+											Value:      ptr.Int32(1),
+											Unit:       types.DateRangeUnit("DAYS"),
+											Comparison: types.DateRangeComparison("WITHIN"),
+										},
+									},
+								},
+							},
+							BooleanFilters: []types.OcsfBooleanFilter{
+								{
+									FieldName: types.OcsfBooleanField("compliance.assessments.meets_criteria"),
+									Filter: &types.BooleanFilter{
+										Value: ptr.Bool(true),
+									},
+								},
+								{
+									FieldName: types.OcsfBooleanField("compliance.assessments.meets_criteria"),
+									Filter: &types.BooleanFilter{
+										Value: ptr.Bool(true),
+									},
+								},
+							},
+							NumberFilters: []types.OcsfNumberFilter{
+								{
+									FieldName: types.OcsfNumberField("activity_id"),
+									Filter: &types.NumberFilter{
+										Gte: ptr.Float64(1.0),
+										Lte: ptr.Float64(1.0),
+										Eq:  ptr.Float64(1.0),
+										Gt:  ptr.Float64(1.0),
+										Lt:  ptr.Float64(1.0),
+									},
+								},
+								{
+									FieldName: types.OcsfNumberField("activity_id"),
+									Filter: &types.NumberFilter{
+										Gte: ptr.Float64(1.0),
+										Lte: ptr.Float64(1.0),
+										Eq:  ptr.Float64(1.0),
+										Gt:  ptr.Float64(1.0),
+										Lt:  ptr.Float64(1.0),
+									},
+								},
+							},
+							MapFilters: []types.OcsfMapFilter{
+								{
+									FieldName: types.OcsfMapField("resources.tags"),
+									Filter: &types.MapFilter{
+										Key:        ptr.String("__Key__"),
+										Value:      ptr.String("__Value__"),
+										Comparison: types.MapFilterComparison("EQUALS"),
+									},
+								},
+								{
+									FieldName: types.OcsfMapField("resources.tags"),
+									Filter: &types.MapFilter{
+										Key:        ptr.String("__Key__"),
+										Value:      ptr.String("__Value__"),
+										Comparison: types.MapFilterComparison("EQUALS"),
+									},
+								},
+							},
+							IpFilters: []types.OcsfIpFilter{
+								{
+									FieldName: types.OcsfIpField("evidences.dst_endpoint.ip"),
+									Filter: &types.IpFilter{
+										Cidr: ptr.String("__Cidr__"),
+									},
+								},
+								{
+									FieldName: types.OcsfIpField("evidences.dst_endpoint.ip"),
+									Filter: &types.IpFilter{
+										Cidr: ptr.String("__Cidr__"),
+									},
+								},
+							},
+							NestedCompositeFilters: []types.CompositeFilter{
+								{},
+								{},
+							},
+							Operator: types.AllowedOperators("AND"),
+						},
+						{
+							StringFilters: []types.OcsfStringFilter{
+								{
+									FieldName: types.OcsfStringField("metadata.uid"),
+									Filter: &types.StringFilter{
+										Value:      ptr.String("__Value__"),
+										Comparison: types.StringFilterComparison("EQUALS"),
+									},
+								},
+								{
+									FieldName: types.OcsfStringField("metadata.uid"),
+									Filter: &types.StringFilter{
+										Value:      ptr.String("__Value__"),
+										Comparison: types.StringFilterComparison("EQUALS"),
+									},
+								},
+							},
+							DateFilters: []types.OcsfDateFilter{
+								{
+									FieldName: types.OcsfDateField("finding_info.created_time_dt"),
+									Filter: &types.DateFilter{
+										Start: ptr.String("__Start__"),
+										End:   ptr.String("__End__"),
+										DateRange: &types.DateRange{
+											Value:      ptr.Int32(1),
+											Unit:       types.DateRangeUnit("DAYS"),
+											Comparison: types.DateRangeComparison("WITHIN"),
+										},
+									},
+								},
+								{
+									FieldName: types.OcsfDateField("finding_info.created_time_dt"),
+									Filter: &types.DateFilter{
+										Start: ptr.String("__Start__"),
+										End:   ptr.String("__End__"),
+										DateRange: &types.DateRange{
+											Value:      ptr.Int32(1),
+											Unit:       types.DateRangeUnit("DAYS"),
+											Comparison: types.DateRangeComparison("WITHIN"),
+										},
+									},
+								},
+							},
+							BooleanFilters: []types.OcsfBooleanFilter{
+								{
+									FieldName: types.OcsfBooleanField("compliance.assessments.meets_criteria"),
+									Filter: &types.BooleanFilter{
+										Value: ptr.Bool(true),
+									},
+								},
+								{
+									FieldName: types.OcsfBooleanField("compliance.assessments.meets_criteria"),
+									Filter: &types.BooleanFilter{
+										Value: ptr.Bool(true),
+									},
+								},
+							},
+							NumberFilters: []types.OcsfNumberFilter{
+								{
+									FieldName: types.OcsfNumberField("activity_id"),
+									Filter: &types.NumberFilter{
+										Gte: ptr.Float64(1.0),
+										Lte: ptr.Float64(1.0),
+										Eq:  ptr.Float64(1.0),
+										Gt:  ptr.Float64(1.0),
+										Lt:  ptr.Float64(1.0),
+									},
+								},
+								{
+									FieldName: types.OcsfNumberField("activity_id"),
+									Filter: &types.NumberFilter{
+										Gte: ptr.Float64(1.0),
+										Lte: ptr.Float64(1.0),
+										Eq:  ptr.Float64(1.0),
+										Gt:  ptr.Float64(1.0),
+										Lt:  ptr.Float64(1.0),
+									},
+								},
+							},
+							MapFilters: []types.OcsfMapFilter{
+								{
+									FieldName: types.OcsfMapField("resources.tags"),
+									Filter: &types.MapFilter{
+										Key:        ptr.String("__Key__"),
+										Value:      ptr.String("__Value__"),
+										Comparison: types.MapFilterComparison("EQUALS"),
+									},
+								},
+								{
+									FieldName: types.OcsfMapField("resources.tags"),
+									Filter: &types.MapFilter{
+										Key:        ptr.String("__Key__"),
+										Value:      ptr.String("__Value__"),
+										Comparison: types.MapFilterComparison("EQUALS"),
+									},
+								},
+							},
+							IpFilters: []types.OcsfIpFilter{
+								{
+									FieldName: types.OcsfIpField("evidences.dst_endpoint.ip"),
+									Filter: &types.IpFilter{
+										Cidr: ptr.String("__Cidr__"),
+									},
+								},
+								{
+									FieldName: types.OcsfIpField("evidences.dst_endpoint.ip"),
+									Filter: &types.IpFilter{
+										Cidr: ptr.String("__Cidr__"),
+									},
+								},
+							},
+							NestedCompositeFilters: []types.CompositeFilter{
+								{},
+								{},
+							},
+							Operator: types.AllowedOperators("AND"),
+						},
+					},
+					CompositeOperator: types.AllowedOperators("AND"),
+				},
+				SelectedFields: []types.FindingsSelectableField{
+					types.FindingsSelectableField("metadata.uid"),
+					types.FindingsSelectableField("metadata.uid"),
+				},
+			},
+		},
+		Scopes: &types.ExportScopes{
+			AwsOrganizations: []types.AwsOrganizationScope{
+				{
+					OrganizationId:       ptr.String("__OrganizationId__"),
+					OrganizationalUnitId: ptr.String("__OrganizationalUnitId__"),
+				},
+				{
+					OrganizationId:       ptr.String("__OrganizationId__"),
+					OrganizationalUnitId: ptr.String("__OrganizationalUnitId__"),
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.StartExportJobV2(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StartExportJobV2"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -11427,6 +12266,9 @@ func TestCheckRequestSnapshot_UpdateAutomationRuleV2(t *testing.T) {
 				ExternalIntegrationConfiguration: &types.ExternalIntegrationConfiguration{
 					ConnectorArn: ptr.String("__ConnectorArn__"),
 				},
+				ResourceFieldsUpdate: &types.AutomationRulesResourceFieldsUpdateV2{
+					Criticality: types.ResourceCriticality("Very High"),
+				},
 			},
 			{
 				Type: types.AutomationRulesActionTypeV2("FINDING_FIELDS_UPDATE"),
@@ -11437,6 +12279,9 @@ func TestCheckRequestSnapshot_UpdateAutomationRuleV2(t *testing.T) {
 				},
 				ExternalIntegrationConfiguration: &types.ExternalIntegrationConfiguration{
 					ConnectorArn: ptr.String("__ConnectorArn__"),
+				},
+				ResourceFieldsUpdate: &types.AutomationRulesResourceFieldsUpdateV2{
+					Criticality: types.ResourceCriticality("Very High"),
 				},
 			},
 		},
@@ -14270,6 +15115,33 @@ func TestCheckRequestSnapshot_UpdateSecurityHubConfiguration(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_UpdateSecurityHubV2(t *testing.T) {
+	input := &UpdateSecurityHubV2Input{
+		SecurityHubPlan: types.SecurityHubPlan("SECURITYHUB"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateSecurityHubV2(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateSecurityHubV2"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_UpdateStandardsControl(t *testing.T) {
 	input := &UpdateStandardsControlInput{
 		StandardsControlArn: ptr.String("__StandardsControlArn__"),
@@ -16418,6 +17290,7 @@ func TestUpdateRequestSnapshot_BatchImportFindings(t *testing.T) {
 							AwsEc2ClientVpnEndpoint:           nil,
 							CodeRepository:                    nil,
 							AzureResource:                     document.NewLazyDocument("__Document__"),
+							GcpResource:                       document.NewLazyDocument("__Document__"),
 						},
 						ApplicationName: ptr.String("__ApplicationName__"),
 						ApplicationArn:  ptr.String("__ApplicationArn__"),
@@ -17782,6 +18655,33 @@ func TestUpdateRequestSnapshot_BatchUpdateStandardsControlAssociations(t *testin
 	}
 }
 
+func TestUpdateRequestSnapshot_CancelExportJobV2(t *testing.T) {
+	input := &CancelExportJobV2Input{
+		ExportJobId: ptr.String("__ExportJobId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CancelExportJobV2(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CancelExportJobV2"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_CreateActionTarget(t *testing.T) {
 	input := &CreateActionTargetInput{
 		Name:        ptr.String("__Name__"),
@@ -18694,6 +19594,9 @@ func TestUpdateRequestSnapshot_CreateAutomationRuleV2(t *testing.T) {
 				ExternalIntegrationConfiguration: &types.ExternalIntegrationConfiguration{
 					ConnectorArn: ptr.String("__ConnectorArn__"),
 				},
+				ResourceFieldsUpdate: &types.AutomationRulesResourceFieldsUpdateV2{
+					Criticality: types.ResourceCriticality("Very High"),
+				},
 			},
 			{
 				Type: types.AutomationRulesActionTypeV2("FINDING_FIELDS_UPDATE"),
@@ -18704,6 +19607,9 @@ func TestUpdateRequestSnapshot_CreateAutomationRuleV2(t *testing.T) {
 				},
 				ExternalIntegrationConfiguration: &types.ExternalIntegrationConfiguration{
 					ConnectorArn: ptr.String("__ConnectorArn__"),
+				},
+				ResourceFieldsUpdate: &types.AutomationRulesResourceFieldsUpdateV2{
+					Criticality: types.ResourceCriticality("Very High"),
 				},
 			},
 		},
@@ -21117,6 +22023,7 @@ func TestUpdateRequestSnapshot_EnableSecurityHubV2(t *testing.T) {
 		Tags: map[string]string{
 			"key0": "__Value__",
 		},
+		SecurityHubPlan: types.SecurityHubPlan("SECURITYHUB"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -21389,6 +22296,33 @@ func TestUpdateRequestSnapshot_GetEnabledStandards(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetEnabledStandards"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetExportJobV2(t *testing.T) {
+	input := &GetExportJobV2Input{
+		ExportJobId: ptr.String("__ExportJobId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetExportJobV2(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetExportJobV2"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -23790,6 +24724,74 @@ func TestUpdateRequestSnapshot_GetRecommendedPolicyV2(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_GetRemediationsV2(t *testing.T) {
+	input := &GetRemediationsV2Input{
+		TargetUid:   ptr.String("__TargetUid__"),
+		MetadataUid: ptr.String("__MetadataUid__"),
+		Filters: &types.RemediationFilters{
+			CompositeFilters: []types.RemediationCompositeFilter{
+				{
+					StringFilters: []types.RemediationStringFilter{
+						{
+							FieldName: types.RemediationStringField("Resource.Type"),
+							Filter: &types.RemediationStringFilterCondition{
+								Value: ptr.String("__Value__"),
+							},
+						},
+						{
+							FieldName: types.RemediationStringField("Resource.Type"),
+							Filter: &types.RemediationStringFilterCondition{
+								Value: ptr.String("__Value__"),
+							},
+						},
+					},
+				},
+				{
+					StringFilters: []types.RemediationStringFilter{
+						{
+							FieldName: types.RemediationStringField("Resource.Type"),
+							Filter: &types.RemediationStringFilterCondition{
+								Value: ptr.String("__Value__"),
+							},
+						},
+						{
+							FieldName: types.RemediationStringField("Resource.Type"),
+							Filter: &types.RemediationStringFilterCondition{
+								Value: ptr.String("__Value__"),
+							},
+						},
+					},
+				},
+			},
+		},
+		ShowGuidance:   ptr.Bool(true),
+		GuidanceFormat: types.GuidanceFormat("All"),
+		MaxResults:     ptr.Int32(1),
+		NextToken:      ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetRemediationsV2(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetRemediationsV2"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_GetResourcesStatisticsV2(t *testing.T) {
 	input := &GetResourcesStatisticsV2Input{
 		GroupByRules: []types.ResourceGroupByRule{
@@ -24545,6 +25547,361 @@ func TestUpdateRequestSnapshot_GetSecurityControlDefinition(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_GetSoftwareResourcesV2(t *testing.T) {
+	input := &GetSoftwareResourcesV2Input{
+		PackageName:    ptr.String("__PackageName__"),
+		PackageType:    ptr.String("__PackageType__"),
+		PackageVersion: ptr.String("__PackageVersion__"),
+		Filters: &types.SoftwareFilters{
+			CompositeFilters: []types.SoftwareCompositeFilter{
+				{
+					StringFilters: []types.SoftwareStringFilter{
+						{
+							FieldName: types.SoftwareStringField("AccountId"),
+							Filter: &types.StringFilter{
+								Value:      ptr.String("__Value__"),
+								Comparison: types.StringFilterComparison("EQUALS"),
+							},
+						},
+						{
+							FieldName: types.SoftwareStringField("AccountId"),
+							Filter: &types.StringFilter{
+								Value:      ptr.String("__Value__"),
+								Comparison: types.StringFilterComparison("EQUALS"),
+							},
+						},
+					},
+					NestedCompositeFilters: []types.SoftwareCompositeFilter{
+						{},
+						{},
+					},
+					Operator: types.AllowedOperators("AND"),
+				},
+				{
+					StringFilters: []types.SoftwareStringFilter{
+						{
+							FieldName: types.SoftwareStringField("AccountId"),
+							Filter: &types.StringFilter{
+								Value:      ptr.String("__Value__"),
+								Comparison: types.StringFilterComparison("EQUALS"),
+							},
+						},
+						{
+							FieldName: types.SoftwareStringField("AccountId"),
+							Filter: &types.StringFilter{
+								Value:      ptr.String("__Value__"),
+								Comparison: types.StringFilterComparison("EQUALS"),
+							},
+						},
+					},
+					NestedCompositeFilters: []types.SoftwareCompositeFilter{
+						{},
+						{},
+					},
+					Operator: types.AllowedOperators("AND"),
+				},
+			},
+			CompositeOperator: types.AllowedOperators("AND"),
+		},
+		Scopes: &types.SoftwareScopes{
+			AwsOrganizations: []types.AwsOrganizationScope{
+				{
+					OrganizationId:       ptr.String("__OrganizationId__"),
+					OrganizationalUnitId: ptr.String("__OrganizationalUnitId__"),
+				},
+				{
+					OrganizationId:       ptr.String("__OrganizationId__"),
+					OrganizationalUnitId: ptr.String("__OrganizationalUnitId__"),
+				},
+			},
+		},
+		SortCriteria: []types.SortCriterion{
+			{
+				Field:     ptr.String("__Field__"),
+				SortOrder: types.SortOrder("asc"),
+			},
+			{
+				Field:     ptr.String("__Field__"),
+				SortOrder: types.SortOrder("asc"),
+			},
+		},
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetSoftwareResourcesV2(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetSoftwareResourcesV2"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetSoftwareStatisticsV2(t *testing.T) {
+	input := &GetSoftwareStatisticsV2Input{
+		GroupByRules: []types.SoftwareGroupByRule{
+			{
+				GroupByField: types.SoftwareGroupByField("AccountId"),
+				Filters: &types.SoftwareFilters{
+					CompositeFilters: []types.SoftwareCompositeFilter{
+						{
+							StringFilters: []types.SoftwareStringFilter{
+								{
+									FieldName: types.SoftwareStringField("AccountId"),
+									Filter: &types.StringFilter{
+										Value:      ptr.String("__Value__"),
+										Comparison: types.StringFilterComparison("EQUALS"),
+									},
+								},
+								{
+									FieldName: types.SoftwareStringField("AccountId"),
+									Filter: &types.StringFilter{
+										Value:      ptr.String("__Value__"),
+										Comparison: types.StringFilterComparison("EQUALS"),
+									},
+								},
+							},
+							NestedCompositeFilters: []types.SoftwareCompositeFilter{
+								{},
+								{},
+							},
+							Operator: types.AllowedOperators("AND"),
+						},
+						{
+							StringFilters: []types.SoftwareStringFilter{
+								{
+									FieldName: types.SoftwareStringField("AccountId"),
+									Filter: &types.StringFilter{
+										Value:      ptr.String("__Value__"),
+										Comparison: types.StringFilterComparison("EQUALS"),
+									},
+								},
+								{
+									FieldName: types.SoftwareStringField("AccountId"),
+									Filter: &types.StringFilter{
+										Value:      ptr.String("__Value__"),
+										Comparison: types.StringFilterComparison("EQUALS"),
+									},
+								},
+							},
+							NestedCompositeFilters: []types.SoftwareCompositeFilter{
+								{},
+								{},
+							},
+							Operator: types.AllowedOperators("AND"),
+						},
+					},
+					CompositeOperator: types.AllowedOperators("AND"),
+				},
+			},
+			{
+				GroupByField: types.SoftwareGroupByField("AccountId"),
+				Filters: &types.SoftwareFilters{
+					CompositeFilters: []types.SoftwareCompositeFilter{
+						{
+							StringFilters: []types.SoftwareStringFilter{
+								{
+									FieldName: types.SoftwareStringField("AccountId"),
+									Filter: &types.StringFilter{
+										Value:      ptr.String("__Value__"),
+										Comparison: types.StringFilterComparison("EQUALS"),
+									},
+								},
+								{
+									FieldName: types.SoftwareStringField("AccountId"),
+									Filter: &types.StringFilter{
+										Value:      ptr.String("__Value__"),
+										Comparison: types.StringFilterComparison("EQUALS"),
+									},
+								},
+							},
+							NestedCompositeFilters: []types.SoftwareCompositeFilter{
+								{},
+								{},
+							},
+							Operator: types.AllowedOperators("AND"),
+						},
+						{
+							StringFilters: []types.SoftwareStringFilter{
+								{
+									FieldName: types.SoftwareStringField("AccountId"),
+									Filter: &types.StringFilter{
+										Value:      ptr.String("__Value__"),
+										Comparison: types.StringFilterComparison("EQUALS"),
+									},
+								},
+								{
+									FieldName: types.SoftwareStringField("AccountId"),
+									Filter: &types.StringFilter{
+										Value:      ptr.String("__Value__"),
+										Comparison: types.StringFilterComparison("EQUALS"),
+									},
+								},
+							},
+							NestedCompositeFilters: []types.SoftwareCompositeFilter{
+								{},
+								{},
+							},
+							Operator: types.AllowedOperators("AND"),
+						},
+					},
+					CompositeOperator: types.AllowedOperators("AND"),
+				},
+			},
+		},
+		Scopes: &types.SoftwareScopes{
+			AwsOrganizations: []types.AwsOrganizationScope{
+				{
+					OrganizationId:       ptr.String("__OrganizationId__"),
+					OrganizationalUnitId: ptr.String("__OrganizationalUnitId__"),
+				},
+				{
+					OrganizationId:       ptr.String("__OrganizationId__"),
+					OrganizationalUnitId: ptr.String("__OrganizationalUnitId__"),
+				},
+			},
+		},
+		SortOrder:           types.SortOrder("asc"),
+		MaxStatisticResults: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetSoftwareStatisticsV2(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetSoftwareStatisticsV2"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetSoftwareV2(t *testing.T) {
+	input := &GetSoftwareV2Input{
+		Filters: &types.SoftwareFilters{
+			CompositeFilters: []types.SoftwareCompositeFilter{
+				{
+					StringFilters: []types.SoftwareStringFilter{
+						{
+							FieldName: types.SoftwareStringField("AccountId"),
+							Filter: &types.StringFilter{
+								Value:      ptr.String("__Value__"),
+								Comparison: types.StringFilterComparison("EQUALS"),
+							},
+						},
+						{
+							FieldName: types.SoftwareStringField("AccountId"),
+							Filter: &types.StringFilter{
+								Value:      ptr.String("__Value__"),
+								Comparison: types.StringFilterComparison("EQUALS"),
+							},
+						},
+					},
+					NestedCompositeFilters: []types.SoftwareCompositeFilter{
+						{},
+						{},
+					},
+					Operator: types.AllowedOperators("AND"),
+				},
+				{
+					StringFilters: []types.SoftwareStringFilter{
+						{
+							FieldName: types.SoftwareStringField("AccountId"),
+							Filter: &types.StringFilter{
+								Value:      ptr.String("__Value__"),
+								Comparison: types.StringFilterComparison("EQUALS"),
+							},
+						},
+						{
+							FieldName: types.SoftwareStringField("AccountId"),
+							Filter: &types.StringFilter{
+								Value:      ptr.String("__Value__"),
+								Comparison: types.StringFilterComparison("EQUALS"),
+							},
+						},
+					},
+					NestedCompositeFilters: []types.SoftwareCompositeFilter{
+						{},
+						{},
+					},
+					Operator: types.AllowedOperators("AND"),
+				},
+			},
+			CompositeOperator: types.AllowedOperators("AND"),
+		},
+		Scopes: &types.SoftwareScopes{
+			AwsOrganizations: []types.AwsOrganizationScope{
+				{
+					OrganizationId:       ptr.String("__OrganizationId__"),
+					OrganizationalUnitId: ptr.String("__OrganizationalUnitId__"),
+				},
+				{
+					OrganizationId:       ptr.String("__OrganizationId__"),
+					OrganizationalUnitId: ptr.String("__OrganizationalUnitId__"),
+				},
+			},
+		},
+		SortCriteria: []types.SortCriterion{
+			{
+				Field:     ptr.String("__Field__"),
+				SortOrder: types.SortOrder("asc"),
+			},
+			{
+				Field:     ptr.String("__Field__"),
+				SortOrder: types.SortOrder("asc"),
+			},
+		},
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetSoftwareV2(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetSoftwareV2"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_InviteMembers(t *testing.T) {
 	input := &InviteMembersInput{
 		AccountIds: []string{
@@ -24806,6 +26163,65 @@ func TestUpdateRequestSnapshot_ListEnabledProductsForImport(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListEnabledProductsForImport"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListExportJobsV2(t *testing.T) {
+	input := &ListExportJobsV2Input{
+		Status:     types.ExportStatus("RUNNING"),
+		DataType:   types.ExportDataType("FINDINGS"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListExportJobsV2(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListExportJobsV2"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListExposuresByRemediationV2(t *testing.T) {
+	input := &ListExposuresByRemediationV2Input{
+		TargetUid:  ptr.String("__TargetUid__"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListExposuresByRemediationV2(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListExposuresByRemediationV2"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -25133,6 +26549,301 @@ func TestUpdateRequestSnapshot_StartConfigurationPolicyDisassociation(t *testing
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StartConfigurationPolicyDisassociation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_StartExportJobV2(t *testing.T) {
+	input := &StartExportJobV2Input{
+		Name: ptr.String("__Name__"),
+		Destination: &types.ExportDestinationMemberS3{
+			Value: types.S3ExportDestination{
+				BucketArn:    ptr.String("__BucketArn__"),
+				KmsKeyArn:    ptr.String("__KmsKeyArn__"),
+				ObjectPrefix: ptr.String("__ObjectPrefix__"),
+			},
+		},
+		OutputConfiguration: &types.ExportOutputMemberFindings{
+			Value: types.FindingsOutput{
+				Format: types.FindingsExportFormat("CSV"),
+				Filters: &types.OcsfFindingFilters{
+					CompositeFilters: []types.CompositeFilter{
+						{
+							StringFilters: []types.OcsfStringFilter{
+								{
+									FieldName: types.OcsfStringField("metadata.uid"),
+									Filter: &types.StringFilter{
+										Value:      ptr.String("__Value__"),
+										Comparison: types.StringFilterComparison("EQUALS"),
+									},
+								},
+								{
+									FieldName: types.OcsfStringField("metadata.uid"),
+									Filter: &types.StringFilter{
+										Value:      ptr.String("__Value__"),
+										Comparison: types.StringFilterComparison("EQUALS"),
+									},
+								},
+							},
+							DateFilters: []types.OcsfDateFilter{
+								{
+									FieldName: types.OcsfDateField("finding_info.created_time_dt"),
+									Filter: &types.DateFilter{
+										Start: ptr.String("__Start__"),
+										End:   ptr.String("__End__"),
+										DateRange: &types.DateRange{
+											Value:      ptr.Int32(1),
+											Unit:       types.DateRangeUnit("DAYS"),
+											Comparison: types.DateRangeComparison("WITHIN"),
+										},
+									},
+								},
+								{
+									FieldName: types.OcsfDateField("finding_info.created_time_dt"),
+									Filter: &types.DateFilter{
+										Start: ptr.String("__Start__"),
+										End:   ptr.String("__End__"),
+										DateRange: &types.DateRange{
+											Value:      ptr.Int32(1),
+											Unit:       types.DateRangeUnit("DAYS"),
+											Comparison: types.DateRangeComparison("WITHIN"),
+										},
+									},
+								},
+							},
+							BooleanFilters: []types.OcsfBooleanFilter{
+								{
+									FieldName: types.OcsfBooleanField("compliance.assessments.meets_criteria"),
+									Filter: &types.BooleanFilter{
+										Value: ptr.Bool(true),
+									},
+								},
+								{
+									FieldName: types.OcsfBooleanField("compliance.assessments.meets_criteria"),
+									Filter: &types.BooleanFilter{
+										Value: ptr.Bool(true),
+									},
+								},
+							},
+							NumberFilters: []types.OcsfNumberFilter{
+								{
+									FieldName: types.OcsfNumberField("activity_id"),
+									Filter: &types.NumberFilter{
+										Gte: ptr.Float64(1.0),
+										Lte: ptr.Float64(1.0),
+										Eq:  ptr.Float64(1.0),
+										Gt:  ptr.Float64(1.0),
+										Lt:  ptr.Float64(1.0),
+									},
+								},
+								{
+									FieldName: types.OcsfNumberField("activity_id"),
+									Filter: &types.NumberFilter{
+										Gte: ptr.Float64(1.0),
+										Lte: ptr.Float64(1.0),
+										Eq:  ptr.Float64(1.0),
+										Gt:  ptr.Float64(1.0),
+										Lt:  ptr.Float64(1.0),
+									},
+								},
+							},
+							MapFilters: []types.OcsfMapFilter{
+								{
+									FieldName: types.OcsfMapField("resources.tags"),
+									Filter: &types.MapFilter{
+										Key:        ptr.String("__Key__"),
+										Value:      ptr.String("__Value__"),
+										Comparison: types.MapFilterComparison("EQUALS"),
+									},
+								},
+								{
+									FieldName: types.OcsfMapField("resources.tags"),
+									Filter: &types.MapFilter{
+										Key:        ptr.String("__Key__"),
+										Value:      ptr.String("__Value__"),
+										Comparison: types.MapFilterComparison("EQUALS"),
+									},
+								},
+							},
+							IpFilters: []types.OcsfIpFilter{
+								{
+									FieldName: types.OcsfIpField("evidences.dst_endpoint.ip"),
+									Filter: &types.IpFilter{
+										Cidr: ptr.String("__Cidr__"),
+									},
+								},
+								{
+									FieldName: types.OcsfIpField("evidences.dst_endpoint.ip"),
+									Filter: &types.IpFilter{
+										Cidr: ptr.String("__Cidr__"),
+									},
+								},
+							},
+							NestedCompositeFilters: []types.CompositeFilter{
+								{},
+								{},
+							},
+							Operator: types.AllowedOperators("AND"),
+						},
+						{
+							StringFilters: []types.OcsfStringFilter{
+								{
+									FieldName: types.OcsfStringField("metadata.uid"),
+									Filter: &types.StringFilter{
+										Value:      ptr.String("__Value__"),
+										Comparison: types.StringFilterComparison("EQUALS"),
+									},
+								},
+								{
+									FieldName: types.OcsfStringField("metadata.uid"),
+									Filter: &types.StringFilter{
+										Value:      ptr.String("__Value__"),
+										Comparison: types.StringFilterComparison("EQUALS"),
+									},
+								},
+							},
+							DateFilters: []types.OcsfDateFilter{
+								{
+									FieldName: types.OcsfDateField("finding_info.created_time_dt"),
+									Filter: &types.DateFilter{
+										Start: ptr.String("__Start__"),
+										End:   ptr.String("__End__"),
+										DateRange: &types.DateRange{
+											Value:      ptr.Int32(1),
+											Unit:       types.DateRangeUnit("DAYS"),
+											Comparison: types.DateRangeComparison("WITHIN"),
+										},
+									},
+								},
+								{
+									FieldName: types.OcsfDateField("finding_info.created_time_dt"),
+									Filter: &types.DateFilter{
+										Start: ptr.String("__Start__"),
+										End:   ptr.String("__End__"),
+										DateRange: &types.DateRange{
+											Value:      ptr.Int32(1),
+											Unit:       types.DateRangeUnit("DAYS"),
+											Comparison: types.DateRangeComparison("WITHIN"),
+										},
+									},
+								},
+							},
+							BooleanFilters: []types.OcsfBooleanFilter{
+								{
+									FieldName: types.OcsfBooleanField("compliance.assessments.meets_criteria"),
+									Filter: &types.BooleanFilter{
+										Value: ptr.Bool(true),
+									},
+								},
+								{
+									FieldName: types.OcsfBooleanField("compliance.assessments.meets_criteria"),
+									Filter: &types.BooleanFilter{
+										Value: ptr.Bool(true),
+									},
+								},
+							},
+							NumberFilters: []types.OcsfNumberFilter{
+								{
+									FieldName: types.OcsfNumberField("activity_id"),
+									Filter: &types.NumberFilter{
+										Gte: ptr.Float64(1.0),
+										Lte: ptr.Float64(1.0),
+										Eq:  ptr.Float64(1.0),
+										Gt:  ptr.Float64(1.0),
+										Lt:  ptr.Float64(1.0),
+									},
+								},
+								{
+									FieldName: types.OcsfNumberField("activity_id"),
+									Filter: &types.NumberFilter{
+										Gte: ptr.Float64(1.0),
+										Lte: ptr.Float64(1.0),
+										Eq:  ptr.Float64(1.0),
+										Gt:  ptr.Float64(1.0),
+										Lt:  ptr.Float64(1.0),
+									},
+								},
+							},
+							MapFilters: []types.OcsfMapFilter{
+								{
+									FieldName: types.OcsfMapField("resources.tags"),
+									Filter: &types.MapFilter{
+										Key:        ptr.String("__Key__"),
+										Value:      ptr.String("__Value__"),
+										Comparison: types.MapFilterComparison("EQUALS"),
+									},
+								},
+								{
+									FieldName: types.OcsfMapField("resources.tags"),
+									Filter: &types.MapFilter{
+										Key:        ptr.String("__Key__"),
+										Value:      ptr.String("__Value__"),
+										Comparison: types.MapFilterComparison("EQUALS"),
+									},
+								},
+							},
+							IpFilters: []types.OcsfIpFilter{
+								{
+									FieldName: types.OcsfIpField("evidences.dst_endpoint.ip"),
+									Filter: &types.IpFilter{
+										Cidr: ptr.String("__Cidr__"),
+									},
+								},
+								{
+									FieldName: types.OcsfIpField("evidences.dst_endpoint.ip"),
+									Filter: &types.IpFilter{
+										Cidr: ptr.String("__Cidr__"),
+									},
+								},
+							},
+							NestedCompositeFilters: []types.CompositeFilter{
+								{},
+								{},
+							},
+							Operator: types.AllowedOperators("AND"),
+						},
+					},
+					CompositeOperator: types.AllowedOperators("AND"),
+				},
+				SelectedFields: []types.FindingsSelectableField{
+					types.FindingsSelectableField("metadata.uid"),
+					types.FindingsSelectableField("metadata.uid"),
+				},
+			},
+		},
+		Scopes: &types.ExportScopes{
+			AwsOrganizations: []types.AwsOrganizationScope{
+				{
+					OrganizationId:       ptr.String("__OrganizationId__"),
+					OrganizationalUnitId: ptr.String("__OrganizationalUnitId__"),
+				},
+				{
+					OrganizationId:       ptr.String("__OrganizationId__"),
+					OrganizationalUnitId: ptr.String("__OrganizationalUnitId__"),
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.StartExportJobV2(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StartExportJobV2"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -25518,6 +27229,9 @@ func TestUpdateRequestSnapshot_UpdateAutomationRuleV2(t *testing.T) {
 				ExternalIntegrationConfiguration: &types.ExternalIntegrationConfiguration{
 					ConnectorArn: ptr.String("__ConnectorArn__"),
 				},
+				ResourceFieldsUpdate: &types.AutomationRulesResourceFieldsUpdateV2{
+					Criticality: types.ResourceCriticality("Very High"),
+				},
 			},
 			{
 				Type: types.AutomationRulesActionTypeV2("FINDING_FIELDS_UPDATE"),
@@ -25528,6 +27242,9 @@ func TestUpdateRequestSnapshot_UpdateAutomationRuleV2(t *testing.T) {
 				},
 				ExternalIntegrationConfiguration: &types.ExternalIntegrationConfiguration{
 					ConnectorArn: ptr.String("__ConnectorArn__"),
+				},
+				ResourceFieldsUpdate: &types.AutomationRulesResourceFieldsUpdateV2{
+					Criticality: types.ResourceCriticality("Very High"),
 				},
 			},
 		},
@@ -28357,6 +30074,33 @@ func TestUpdateRequestSnapshot_UpdateSecurityHubConfiguration(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateSecurityHubConfiguration"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateSecurityHubV2(t *testing.T) {
+	input := &UpdateSecurityHubV2Input{
+		SecurityHubPlan: types.SecurityHubPlan("SECURITYHUB"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateSecurityHubV2(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateSecurityHubV2"); err != nil {
 		t.Fatal(err)
 	}
 }

@@ -51,15 +51,20 @@ type GetCostAndUsageWithResourcesInput struct {
 	// any combination of dimension filters. For more information, see [Expression].
 	//
 	// The GetCostAndUsageWithResources operation requires that you either group by or
-	// filter by a ResourceId . It requires the [Expression]"SERVICE = Amazon Elastic Compute
-	// Cloud - Compute" in the filter.
+	// filter by a ResourceId . Resource-level data is available for the services that
+	// you opt in to in Cost Management Console preferences.
 	//
 	// Valid values for MatchOptions for Dimensions are EQUALS and CASE_SENSITIVE .
 	//
-	// Valid values for MatchOptions for CostCategories and Tags are EQUALS , ABSENT ,
-	// and CASE_SENSITIVE . Default values are EQUALS and CASE_SENSITIVE .
+	// Valid values for MatchOptions for CostCategories , Tags , and ProductAttributes
+	// are EQUALS , ABSENT , and CASE_SENSITIVE . Default values are EQUALS and
+	// CASE_SENSITIVE .
+	//
+	// If you filter or group by product attributes, the SERVICE filter rules are the
+	// same as for [GetCostAndUsage].
 	//
 	// [Expression]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html
+	// [GetCostAndUsage]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetCostAndUsage.html
 	//
 	// This member is required.
 	Filter *types.Expression
@@ -89,14 +94,26 @@ type GetCostAndUsageWithResourcesInput struct {
 	BillingViewArn *string
 
 	// You can group Amazon Web Services costs using up to two different groups:
-	// DIMENSION , TAG , COST_CATEGORY .
+	// DIMENSION , TAG , COST_CATEGORY , and PRODUCT_ATTRIBUTE .
+	//
+	// PRODUCT_ATTRIBUTE groups work the same way as in [GetCostAndUsage]. A PRODUCT_ATTRIBUTE group or
+	// a ProductAttributes filter doesn't meet the requirement to group by or filter
+	// by a ResourceId .
+	//
+	// [GetCostAndUsage]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetCostAndUsage.html
 	GroupBy []types.GroupDefinition
 
 	// Which metrics are returned in the query. For more information about blended and
 	// unblended rates, see [Why does the "blended" annotation appear on some line items in my bill?].
 	//
 	// Valid values are AmortizedCost , BlendedCost , NetAmortizedCost ,
-	// NetUnblendedCost , NormalizedUsageAmount , UnblendedCost , and UsageQuantity .
+	// NetUnblendedCost , NormalizedUsageAmount , UnblendedCost , UsageQuantity ,
+	// BilledCost , ContractedCost , ListCost , PublicEquivalentBilledCost , and
+	// PublicOnDemandCost .
+	//
+	// BilledCost , ContractedCost , ListCost , PublicEquivalentBilledCost , and
+	// PublicOnDemandCost are cost analytics metrics. They use the same definitions as
+	// the cost analytics columns in Cost and Usage Report (CUR) 2.0.
 	//
 	// If you return the UsageQuantity metric, the service aggregates all usage
 	// numbers without taking the units into account. For example, if you aggregate
@@ -136,8 +153,12 @@ func (v *GetCostAndUsageWithResourcesInput) SerializeMembers(s smithy.ShapeSeria
 	if v.Granularity != "" {
 		s.WriteString(schemas.GetCostAndUsageWithResourcesRequest_Granularity, string(v.Granularity))
 	}
-	serializeGroupDefinitions(s, schemas.GetCostAndUsageWithResourcesRequest_GroupBy, v.GroupBy)
-	serializeMetricNames(s, schemas.GetCostAndUsageWithResourcesRequest_Metrics, v.Metrics)
+	if v.GroupBy != nil {
+		serializeGroupDefinitions(s, schemas.GetCostAndUsageWithResourcesRequest_GroupBy, v.GroupBy)
+	}
+	if v.Metrics != nil {
+		serializeMetricNames(s, schemas.GetCostAndUsageWithResourcesRequest_Metrics, v.Metrics)
+	}
 	if v.NextPageToken != nil {
 		s.WriteString(schemas.GetCostAndUsageWithResourcesRequest_NextPageToken, *v.NextPageToken)
 	}
@@ -179,12 +200,18 @@ func (v *GetCostAndUsageWithResourcesOutput) Serialize(s smithy.ShapeSerializer)
 }
 
 func (v *GetCostAndUsageWithResourcesOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDimensionValuesWithAttributesList(s, schemas.GetCostAndUsageWithResourcesResponse_DimensionValueAttributes, v.DimensionValueAttributes)
-	serializeGroupDefinitions(s, schemas.GetCostAndUsageWithResourcesResponse_GroupDefinitions, v.GroupDefinitions)
+	if v.DimensionValueAttributes != nil {
+		serializeDimensionValuesWithAttributesList(s, schemas.GetCostAndUsageWithResourcesResponse_DimensionValueAttributes, v.DimensionValueAttributes)
+	}
+	if v.GroupDefinitions != nil {
+		serializeGroupDefinitions(s, schemas.GetCostAndUsageWithResourcesResponse_GroupDefinitions, v.GroupDefinitions)
+	}
 	if v.NextPageToken != nil {
 		s.WriteString(schemas.GetCostAndUsageWithResourcesResponse_NextPageToken, *v.NextPageToken)
 	}
-	serializeResultsByTime(s, schemas.GetCostAndUsageWithResourcesResponse_ResultsByTime, v.ResultsByTime)
+	if v.ResultsByTime != nil {
+		serializeResultsByTime(s, schemas.GetCostAndUsageWithResourcesResponse_ResultsByTime, v.ResultsByTime)
+	}
 }
 func (v *GetCostAndUsageWithResourcesOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GetCostAndUsageWithResourcesResponse, func(s *smithy.Schema) error {

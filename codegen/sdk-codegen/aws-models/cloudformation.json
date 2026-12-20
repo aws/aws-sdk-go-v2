@@ -113,6 +113,15 @@
         "com.amazonaws.cloudformation#AccountGateStatusReason": {
             "type": "string"
         },
+        "com.amazonaws.cloudformation#AccountId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 12
+                }
+            }
+        },
         "com.amazonaws.cloudformation#AccountLimit": {
             "type": "structure",
             "members": {
@@ -306,6 +315,15 @@
                     "traits": {
                         "smithy.api#enumValue": "TEMPLATE"
                     }
+                }
+            }
+        },
+        "com.amazonaws.cloudformation#AliasName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 128
                 }
             }
         },
@@ -754,6 +772,14 @@
                 "smithy.api#input": {}
             }
         },
+        "com.amazonaws.cloudformation#CancelledStackInstancesCount": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 0
+                }
+            }
+        },
         "com.amazonaws.cloudformation#Capabilities": {
             "type": "list",
             "member": {
@@ -811,6 +837,12 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "AWS_TYPES"
+                    }
+                },
+                "AWS_MANAGED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AWS_MANAGED"
                     }
                 }
             }
@@ -1357,6 +1389,9 @@
                     "target": "com.amazonaws.cloudformation#DeleteStackSet"
                 },
                 {
+                    "target": "com.amazonaws.cloudformation#DeleteTypePolicy"
+                },
+                {
                     "target": "com.amazonaws.cloudformation#DeregisterType"
                 },
                 {
@@ -1453,6 +1488,9 @@
                     "target": "com.amazonaws.cloudformation#GetTemplateSummary"
                 },
                 {
+                    "target": "com.amazonaws.cloudformation#GetTypePolicy"
+                },
+                {
                     "target": "com.amazonaws.cloudformation#ImportStacksToStackSet"
                 },
                 {
@@ -1522,6 +1560,9 @@
                     "target": "com.amazonaws.cloudformation#PublishType"
                 },
                 {
+                    "target": "com.amazonaws.cloudformation#PutTypePolicy"
+                },
+                {
                     "target": "com.amazonaws.cloudformation#RecordHandlerProgress"
                 },
                 {
@@ -1531,7 +1572,13 @@
                     "target": "com.amazonaws.cloudformation#RegisterType"
                 },
                 {
+                    "target": "com.amazonaws.cloudformation#RemoveAlias"
+                },
+                {
                     "target": "com.amazonaws.cloudformation#RollbackStack"
+                },
+                {
+                    "target": "com.amazonaws.cloudformation#SetAlias"
                 },
                 {
                     "target": "com.amazonaws.cloudformation#SetStackPolicy"
@@ -2777,6 +2824,22 @@
                 }
             }
         },
+        "com.amazonaws.cloudformation#CompletedAccountsCount": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 0
+                }
+            }
+        },
+        "com.amazonaws.cloudformation#CompletedStackInstancesCount": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 0
+                }
+            }
+        },
         "com.amazonaws.cloudformation#ConcurrencyMode": {
             "type": "enum",
             "members": {
@@ -2845,7 +2908,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Continues rolling back a stack from <code>UPDATE_ROLLBACK_FAILED</code> to\n        <code>UPDATE_ROLLBACK_COMPLETE</code> state. Depending on the cause of the failure, you can\n      manually fix the error and continue the rollback. By continuing the rollback, you can return\n      your stack to a working state (the <code>UPDATE_ROLLBACK_COMPLETE</code> state) and then try\n      to update the stack again.</p>\n         <p>A stack enters the <code>UPDATE_ROLLBACK_FAILED</code> state when CloudFormation can't roll\n      back all changes after a failed stack update. For example, this might occur when a stack\n      attempts to roll back to an old database that was deleted outside of CloudFormation. Because\n      CloudFormation doesn't know the instance was deleted, it assumes the instance still exists and\n      attempts to roll back to it, causing the update rollback to fail.</p>\n         <p>For more information, see <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-continueupdaterollback.html\">Continue rolling back an update</a> in the <i>CloudFormation User Guide</i>. For\n      information for troubleshooting a failed update rollback, see <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html#troubleshooting-errors-update-rollback-failed\">Update rollback failed</a>.</p>"
+                "smithy.api#documentation": "<p>Continues rolling back a stack from <code>UPDATE_ROLLBACK_FAILED</code> to\n        <code>UPDATE_ROLLBACK_COMPLETE</code> state. Depending on the cause of the failure, you can\n      manually fix the error and continue the rollback. By continuing the rollback, you can return\n      your stack to a working state (the <code>UPDATE_ROLLBACK_COMPLETE</code> state) and then try\n      to update the stack again.</p>\n         <p>A stack enters the <code>UPDATE_ROLLBACK_FAILED</code> state when CloudFormation can't roll\n      back all changes after a failed stack update. For example, this might occur when a stack\n      attempts to roll back to an old database that was deleted outside of CloudFormation. Because\n      CloudFormation doesn't know the instance was deleted, it assumes the instance still exists and\n      attempts to roll back to it, causing the update rollback to fail.</p>\n         <p>For more information, see <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-continueupdaterollback.html\">Continue rolling back an update</a> in the <i>CloudFormation User Guide</i>. For\n      information for troubleshooting a failed update rollback, see <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html#troubleshooting-errors-update-rollback-failed\">Update rollback failed</a>.</p>\n         <p>\n            <code>ForceRollback</code> and <code>ResourcesToSkip</code> are mutually exclusive.\n      For details, see the <code>ForceRollback</code> parameter.</p>"
             }
         },
         "com.amazonaws.cloudformation#ContinueUpdateRollbackInput": {
@@ -2875,6 +2938,12 @@
                     "target": "com.amazonaws.cloudformation#ClientRequestToken",
                     "traits": {
                         "smithy.api#documentation": "<p>A unique identifier for this <code>ContinueUpdateRollback</code> request. Specify this\n      token if you plan to retry requests so that CloudFormation knows that you're not attempting to\n      continue the rollback to a stack with the same name. You might retry\n        <code>ContinueUpdateRollback</code> requests to ensure that CloudFormation successfully received\n      them.</p>"
+                    }
+                },
+                "ForceRollback": {
+                    "target": "com.amazonaws.cloudformation#ForceRollback",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether CloudFormation forces the rollback to continue by skipping resources\n      currently in the <code>UPDATE_FAILED</code> state. Use this instead of listing each resource\n      individually in <code>ResourcesToSkip</code>. Only resources that entered the\n        <code>UPDATE_FAILED</code> state because a rollback failed are skipped. If you don't specify\n      a value, the default is <code>false</code> and CloudFormation doesn't skip any resources.</p>\n         <p>\n            <code>ForceRollback</code> and <code>ResourcesToSkip</code> are mutually exclusive.\n      Specifying both in the same request returns a validation error.</p>\n         <important>\n            <p>We recommend that you <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html#troubleshooting-errors-update-rollback-failed\">troubleshoot</a> resources before skipping them. CloudFormation sets the status of the\n        skipped resources to <code>UPDATE_COMPLETE</code> and continues to roll back the stack,\n        including resources in nested stacks. After the rollback completes, the skipped resources no\n        longer match the resources in the stack template. Before performing another stack update,\n        you must update the stack or resources to be consistent with each other. If you don't,\n        subsequent stack updates might fail, and the stack will become unrecoverable.</p>\n            <p>Drift detection reports skipped resources as <code>NOT_CHECKED</code>. For guidance,\n        see <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-continueupdaterollback.html\">Continue rolling back an update</a> in the <i>CloudFormation User Guide</i>.</p>\n         </important>"
                     }
                 }
             },
@@ -3026,7 +3095,7 @@
                 "OnStackFailure": {
                     "target": "com.amazonaws.cloudformation#OnStackFailure",
                     "traits": {
-                        "smithy.api#documentation": "<p>Determines what action will be taken if stack creation fails. If this parameter is\n      specified, the <code>DisableRollback</code> parameter to the <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html\">ExecuteChangeSet</a> API operation must not be specified. This must be one of these\n      values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>DELETE</code> - Deletes the change set if the stack creation fails. This is only\n          valid when the <code>ChangeSetType</code> parameter is set to <code>CREATE</code>. If the\n          deletion of the stack fails, the status of the stack is <code>DELETE_FAILED</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>DO_NOTHING</code> - if the stack creation fails, do nothing. This is equivalent\n          to specifying <code>true</code> for the <code>DisableRollback</code> parameter to the\n            <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html\">ExecuteChangeSet</a> API operation.</p>\n            </li>\n            <li>\n               <p>\n                  <code>ROLLBACK</code> - if the stack creation fails, roll back the stack. This is\n          equivalent to specifying <code>false</code> for the <code>DisableRollback</code> parameter\n          to the <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html\">ExecuteChangeSet</a> API operation.</p>\n            </li>\n         </ul>\n         <p>For nested stacks, when the <code>OnStackFailure</code> parameter is set to\n        <code>DELETE</code> for the change set for the parent stack, any failure in a child stack\n      will cause the parent stack creation to fail and all stacks to be deleted.</p>"
+                        "smithy.api#documentation": "<p>Determines what action will be taken if stack creation fails. If this parameter is\n      specified, the <code>DisableRollback</code> parameter to the <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html\">ExecuteChangeSet</a> API operation must not be specified. This must be one of these\n      values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>DELETE</code> – Deletes the stack if the stack creation fails. This is only\n          valid when the <code>ChangeSetType</code> parameter is set to <code>CREATE</code>. If the\n          deletion of the stack fails, the status of the stack is <code>DELETE_FAILED</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>DO_NOTHING</code> – If the stack creation fails, do nothing. This is equivalent\n          to specifying <code>true</code> for the <code>DisableRollback</code> parameter to the\n            <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html\">ExecuteChangeSet</a> API operation.</p>\n            </li>\n            <li>\n               <p>\n                  <code>ROLLBACK</code> – If the stack creation fails, roll back the stack. This is\n          equivalent to specifying <code>false</code> for the <code>DisableRollback</code> parameter\n          to the <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html\">ExecuteChangeSet</a> API operation.</p>\n            </li>\n         </ul>\n         <p>For nested stacks, when the <code>OnStackFailure</code> parameter is set to\n        <code>DELETE</code> for the change set for the parent stack, any failure in a child stack\n      will cause the parent stack creation to fail and all stacks to be deleted.</p>"
                     }
                 },
                 "ImportExistingResources": {
@@ -3607,7 +3676,7 @@
                 "Capabilities": {
                     "target": "com.amazonaws.cloudformation#Capabilities",
                     "traits": {
-                        "smithy.api#documentation": "<p>In some cases, you must explicitly acknowledge that your StackSet template contains\n      certain capabilities in order for CloudFormation to create the StackSet and related stack\n      instances.</p>\n         <ul>\n            <li>\n               <p>\n                  <code>CAPABILITY_IAM</code> and <code>CAPABILITY_NAMED_IAM</code>\n               </p>\n               <p>Some stack templates might include resources that can affect permissions in your\n          Amazon Web Services account; for example, by creating new IAM users. For those StackSets, you must\n          explicitly acknowledge this by specifying one of these capabilities.</p>\n               <p>The following IAM resources require you to specify either the\n            <code>CAPABILITY_IAM</code> or <code>CAPABILITY_NAMED_IAM</code> capability.</p>\n               <ul>\n                  <li>\n                     <p>If you have IAM resources, you can specify either capability.</p>\n                  </li>\n                  <li>\n                     <p>If you have IAM resources with custom names, you <i>must</i>\n              specify <code>CAPABILITY_NAMED_IAM</code>.</p>\n                  </li>\n                  <li>\n                     <p>If you don't specify either of these capabilities, CloudFormation returns an\n                <code>InsufficientCapabilities</code> error.</p>\n                  </li>\n               </ul>\n               <p>If your stack template contains these resources, we recommend that you review all\n          permissions associated with them and edit their permissions if necessary.</p>\n               <ul>\n                  <li>\n                     <p>\n                        <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-accesskey.html\">AWS::IAM::AccessKey</a>\n                     </p>\n                  </li>\n                  <li>\n                     <p>\n                        <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-group.html\">AWS::IAM::Group</a>\n                     </p>\n                  </li>\n                  <li>\n                     <p>\n                        <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-instanceprofile.html\">AWS::IAM::InstanceProfile</a>\n                     </p>\n                  </li>\n                  <li>\n                     <p>\n                        <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-policy.html\">AWS::IAM::Policy</a>\n                     </p>\n                  </li>\n                  <li>\n                     <p>\n                        <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-role.html\">AWS::IAM::Role</a>\n                     </p>\n                  </li>\n                  <li>\n                     <p>\n                        <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-user.html\">AWS::IAM::User</a>\n                     </p>\n                  </li>\n                  <li>\n                     <p>\n                        <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-usertogroupaddition.html\">AWS::IAM::UserToGroupAddition</a>\n                     </p>\n                  </li>\n               </ul>\n               <p>For more information, see <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/control-access-with-iam.html#using-iam-capabilities\">Acknowledging IAM resources in CloudFormation templates</a>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>CAPABILITY_AUTO_EXPAND</code>\n               </p>\n               <p>Some templates reference macros. If your StackSet template references one or more\n          macros, you must create the StackSet directly from the processed template, without first\n          reviewing the resulting changes in a change set. To create the StackSet directly, you must\n          acknowledge this capability. For more information, see <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-macros.html\">Perform custom processing\n            on CloudFormation templates with template macros</a>.</p>\n               <important>\n                  <p>StackSets with service-managed permissions don't currently support the use of macros\n            in templates. (This includes the <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-include.html\">AWS::Include</a> and <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-serverless.html\">AWS::Serverless</a> transforms, which are macros hosted by CloudFormation.) Even if\n            you specify this capability for a StackSet with service-managed permissions, if you\n            reference a macro in your template the StackSet operation will fail.</p>\n               </important>\n            </li>\n         </ul>"
+                        "smithy.api#documentation": "<p>In some cases, you must explicitly acknowledge that your StackSet template contains\n      certain capabilities in order for CloudFormation to create the StackSet and related stack\n      instances.</p>\n         <ul>\n            <li>\n               <p>\n                  <code>CAPABILITY_IAM</code> and <code>CAPABILITY_NAMED_IAM</code>\n               </p>\n               <p>Some stack templates might include resources that can affect permissions in your\n          Amazon Web Services account; for example, by creating new IAM users. For those StackSets, you must\n          explicitly acknowledge this by specifying one of these capabilities.</p>\n               <p>The following IAM resources require you to specify either the\n            <code>CAPABILITY_IAM</code> or <code>CAPABILITY_NAMED_IAM</code> capability.</p>\n               <ul>\n                  <li>\n                     <p>If you have IAM resources, you can specify either capability.</p>\n                  </li>\n                  <li>\n                     <p>If you have IAM resources with custom names, you <i>must</i>\n              specify <code>CAPABILITY_NAMED_IAM</code>.</p>\n                  </li>\n                  <li>\n                     <p>If you don't specify either of these capabilities, CloudFormation returns an\n                <code>InsufficientCapabilities</code> error.</p>\n                  </li>\n               </ul>\n               <p>If your stack template contains these resources, we recommend that you review all\n          permissions associated with them and edit their permissions if necessary.</p>\n               <ul>\n                  <li>\n                     <p>\n                        <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-accesskey.html\">AWS::IAM::AccessKey</a>\n                     </p>\n                  </li>\n                  <li>\n                     <p>\n                        <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-group.html\">AWS::IAM::Group</a>\n                     </p>\n                  </li>\n                  <li>\n                     <p>\n                        <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-instanceprofile.html\">AWS::IAM::InstanceProfile</a>\n                     </p>\n                  </li>\n                  <li>\n                     <p>\n                        <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-policy.html\">AWS::IAM::Policy</a>\n                     </p>\n                  </li>\n                  <li>\n                     <p>\n                        <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-role.html\">AWS::IAM::Role</a>\n                     </p>\n                  </li>\n                  <li>\n                     <p>\n                        <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-user.html\">AWS::IAM::User</a>\n                     </p>\n                  </li>\n                  <li>\n                     <p>\n                        <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-usertogroupaddition.html\">AWS::IAM::UserToGroupAddition</a>\n                     </p>\n                  </li>\n               </ul>\n               <p>For more information, see <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/control-access-with-iam.html#using-iam-capabilities\">Acknowledging IAM resources in CloudFormation templates</a>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>CAPABILITY_AUTO_EXPAND</code>\n               </p>\n               <p>Some templates reference macros. If your StackSet template references one or more\n          macros, you must create the StackSet directly from the processed template, without first\n          reviewing the resulting changes in a change set. To create the StackSet directly, you must\n          acknowledge this capability. For more information, see <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-macros.html\">Perform custom processing\n            on CloudFormation templates with template macros</a>.</p>\n               <important>\n                  <p>With service-managed permissions, CloudFormation can process macros, nested stacks, and\n            transforms in your StackSet template only when you provide a custom execution role\n            template. (Macros include the <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-include.html\">AWS::Include</a> and <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-serverless.html\">AWS::Serverless</a> transforms, which are macros hosted by CloudFormation.) The\n            default service-managed execution role can't provision them: if you reference a macro\n            in your template, the StackSet operation fails even when you specify this\n            capability.</p>\n                  <p>To use macros, nested stacks, or transforms with service-managed permissions,\n            specify a custom execution role template in\n              <code>ExecutionRoleTemplateBody</code> or <code>ExecutionRoleTemplateUrl</code>, and\n            specify both <code>CAPABILITY_NAMED_IAM</code> and\n              <code>CAPABILITY_AUTO_EXPAND</code>.</p>\n               </important>\n            </li>\n         </ul>"
                     }
                 },
                 "Tags": {
@@ -3625,7 +3694,7 @@
                 "ExecutionRoleName": {
                     "target": "com.amazonaws.cloudformation#ExecutionRoleName",
                     "traits": {
-                        "smithy.api#documentation": "<p>The name of the IAM execution role to use to create the StackSet. If you do not specify\n      an execution role, CloudFormation uses the <code>AWSCloudFormationStackSetExecutionRole</code>\n      role for the StackSet operation.</p>\n         <p>Specify an IAM role only if you are using customized execution roles to control which\n      stack resources users and groups can include in their StackSets.</p>\n         <p>Valid only if the permissions model is <code>SELF_MANAGED</code>.</p>"
+                        "smithy.api#documentation": "<p>The name of the IAM execution role that CloudFormation uses for StackSet operations in your\n      target accounts.</p>\n         <p>[Self-managed permissions] If you do not specify an execution role, CloudFormation uses the\n        <code>AWSCloudFormationStackSetExecutionRole</code> role for the StackSet operation. Specify\n      an IAM role only if you are using customized execution roles to control which stack\n      resources users and groups can include in their StackSets.</p>\n         <p>[Service-managed permissions] Set this name when you use custom execution roles. The role\n      that your custom execution role template provisions in your target accounts must have this\n      same name, and the name must begin with\n      <code>stacksets-exec-custom-</code>.</p>"
                     }
                 },
                 "PermissionModel": {
@@ -3657,6 +3726,24 @@
                     "target": "com.amazonaws.cloudformation#ManagedExecution",
                     "traits": {
                         "smithy.api#documentation": "<p>Describes whether CloudFormation performs non-conflicting operations concurrently and queues\n      conflicting operations.</p>"
+                    }
+                },
+                "ExecutionRoleTemplateBody": {
+                    "target": "com.amazonaws.cloudformation#TemplateBody",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The body of the template that creates a custom execution role in target accounts. This parameter applies only when the permissions model is <code>SERVICE_MANAGED</code>.</p>\n         <p>Conditional: Specify either <code>ExecutionRoleTemplateBody</code> or\n      <code>ExecutionRoleTemplateUrl</code>, but not both. If you don't specify either, CloudFormation\n      uses the default service-managed execution role in target accounts.</p>"
+                    }
+                },
+                "ExecutionRoleTemplateUrl": {
+                    "target": "com.amazonaws.cloudformation#TemplateURL",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The URL of an Amazon S3 object that contains the template that creates a custom execution role in target accounts. This parameter applies only when the permissions model is <code>SERVICE_MANAGED</code>.</p>\n         <p>Conditional: Specify either <code>ExecutionRoleTemplateBody</code> or\n      <code>ExecutionRoleTemplateUrl</code>, but not both. If you don't specify either, CloudFormation\n      uses the default service-managed execution role in target accounts.</p>"
+                    }
+                },
+                "StackSetOutputBucket": {
+                    "target": "com.amazonaws.cloudformation#StackSetOutputBucket",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the Amazon S3 bucket that stores the execution role stack template body. CloudFormation uses this bucket only when you specify a custom execution role template.</p>"
                     }
                 }
             },
@@ -4092,6 +4179,58 @@
             }
         },
         "com.amazonaws.cloudformation#DeleteStackSetOutput": {
+            "type": "structure",
+            "members": {},
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.cloudformation#DeleteTypePolicy": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.cloudformation#DeleteTypePolicyInput"
+            },
+            "output": {
+                "target": "com.amazonaws.cloudformation#DeleteTypePolicyOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.cloudformation#CFNRegistryException"
+                },
+                {
+                    "target": "com.amazonaws.cloudformation#TypeNotFoundException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Deletes the type policy for a private resource type. The type must be in your current\n      account and Region. After you delete the policy, other accounts can't use the type. Only the\n      management account can call this action. The account must belong to an organization in Organizations.</p>\n         <p>Deleting a type policy doesn't deregister or change the type. The type stays registered in\n      your account. The type might have no type policy. In that case, the call still succeeds and\n      changes nothing.</p>\n         <p>Before you delete a type policy, check your member accounts. They might have stacks that\n      use this type. After you delete the policy, those accounts can't use the type. Stack\n      operations that rely on it might fail.</p>\n         <p>CloudFormation records <code>DeleteTypePolicy</code> calls as events in CloudTrail.\n      These events appear in the management account. We recommend that you watch them.</p>\n         <p>For more about sharing resource types, see <a>PutTypePolicy</a>.</p>",
+                "smithy.api#idempotent": {}
+            }
+        },
+        "com.amazonaws.cloudformation#DeleteTypePolicyInput": {
+            "type": "structure",
+            "members": {
+                "Type": {
+                    "target": "com.amazonaws.cloudformation#RegistryType",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The kind of extension. The only supported value is <code>RESOURCE</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TypeName": {
+                    "target": "com.amazonaws.cloudformation#TypeName",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The name of the private resource type whose type policy you want to delete, for example\n        <code>MyOrg::Storage::Bucket</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.cloudformation#DeleteTypePolicyOutput": {
             "type": "structure",
             "members": {},
             "traits": {
@@ -4649,7 +4788,7 @@
                 "OnStackFailure": {
                     "target": "com.amazonaws.cloudformation#OnStackFailure",
                     "traits": {
-                        "smithy.api#documentation": "<p>Determines what action will be taken if stack creation fails. When this parameter is\n      specified, the <code>DisableRollback</code> parameter to the <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html\">ExecuteChangeSet</a> API operation must not be specified. This must be one of these\n      values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>DELETE</code> - Deletes the change set if the stack creation fails. This is only\n          valid when the <code>ChangeSetType</code> parameter is set to <code>CREATE</code>. If the\n          deletion of the stack fails, the status of the stack is <code>DELETE_FAILED</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>DO_NOTHING</code> - if the stack creation fails, do nothing. This is equivalent\n          to specifying <code>true</code> for the <code>DisableRollback</code> parameter to the\n            <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html\">ExecuteChangeSet</a> API operation.</p>\n            </li>\n            <li>\n               <p>\n                  <code>ROLLBACK</code> - if the stack creation fails, roll back the stack. This is\n          equivalent to specifying <code>false</code> for the <code>DisableRollback</code> parameter\n          to the <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html\">ExecuteChangeSet</a> API operation.</p>\n            </li>\n         </ul>"
+                        "smithy.api#documentation": "<p>Determines what action will be taken if stack creation fails. When this parameter is\n      specified, the <code>DisableRollback</code> parameter to the <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html\">ExecuteChangeSet</a> API operation must not be specified. This must be one of these\n      values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>DELETE</code> – Deletes the stack if the stack creation fails. This is only\n          valid when the <code>ChangeSetType</code> parameter is set to <code>CREATE</code>. If the\n          deletion of the stack fails, the status of the stack is <code>DELETE_FAILED</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>DO_NOTHING</code> – If the stack creation fails, do nothing. This is equivalent\n          to specifying <code>true</code> for the <code>DisableRollback</code> parameter to the\n            <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html\">ExecuteChangeSet</a> API operation.</p>\n            </li>\n            <li>\n               <p>\n                  <code>ROLLBACK</code> – If the stack creation fails, roll back the stack. This is\n          equivalent to specifying <code>false</code> for the <code>DisableRollback</code> parameter\n          to the <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html\">ExecuteChangeSet</a> API operation.</p>\n            </li>\n         </ul>"
                     }
                 },
                 "ImportExistingResources": {
@@ -5687,7 +5826,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Returns the description of the specified StackSet operation.</p>\n         <note>\n            <p>This API provides <i>strongly consistent</i> reads meaning it will always\n        return the most up-to-date data.</p>\n         </note>"
+                "smithy.api#documentation": "<p>Returns the description of the specified StackSet operation.</p>\n         <p>Reports role provisioning and stack instances deployment progress in <code>StatusDetails.Stages</code>. A breakdown for each Amazon Web Services Region is available in <code>RegionalStatusDetails</code>.</p>\n         <note>\n            <p>This API provides <i>strongly consistent</i> reads meaning it will always\n        return the most up-to-date data.</p>\n         </note>"
             }
         },
         "com.amazonaws.cloudformation#DescribeStackSetOperationInput": {
@@ -7186,6 +7325,14 @@
                 "target": "com.amazonaws.cloudformation#Export"
             }
         },
+        "com.amazonaws.cloudformation#FailedAccountsCount": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 0
+                }
+            }
+        },
         "com.amazonaws.cloudformation#FailedEventsFilter": {
             "type": "boolean"
         },
@@ -7213,6 +7360,9 @@
                     "max": 100
                 }
             }
+        },
+        "com.amazonaws.cloudformation#ForceRollback": {
+            "type": "boolean"
         },
         "com.amazonaws.cloudformation#GeneratedTemplateDeletionPolicy": {
             "type": "enum",
@@ -7806,6 +7956,86 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.cloudformation#GetTypePolicy": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.cloudformation#GetTypePolicyInput"
+            },
+            "output": {
+                "target": "com.amazonaws.cloudformation#GetTypePolicyOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.cloudformation#CFNRegistryException"
+                },
+                {
+                    "target": "com.amazonaws.cloudformation#TypeNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.cloudformation#TypePolicyNotFoundException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns the type policy for a private resource type. The type must be in your current\n      account and Region. A type policy says which accounts can use the type. Those accounts are in\n      your organization. Only the management account can call this action. The account must belong\n      to an organization in Organizations.</p>\n         <p>The type might have no type policy yet. In that case, this action returns a\n        <code>TypePolicyNotFoundException</code> error.</p>\n         <p>For more about sharing resource types, see <a>PutTypePolicy</a>.</p>",
+                "smithy.api#idempotent": {}
+            }
+        },
+        "com.amazonaws.cloudformation#GetTypePolicyInput": {
+            "type": "structure",
+            "members": {
+                "Type": {
+                    "target": "com.amazonaws.cloudformation#RegistryType",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The kind of extension. The only supported value is <code>RESOURCE</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TypeName": {
+                    "target": "com.amazonaws.cloudformation#TypeName",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The name of the private resource type whose type policy you want to return, for example\n        <code>MyOrg::Storage::Bucket</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.cloudformation#GetTypePolicyOutput": {
+            "type": "structure",
+            "members": {
+                "PolicyDocument": {
+                    "target": "com.amazonaws.cloudformation#TypePolicyDocument",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type policy document, in JSON format. CloudFormation returns the policy in a normalized\n      form, so key order and whitespace might differ from the document that you specified in\n        <a>PutTypePolicy</a>.</p>"
+                    }
+                },
+                "OrganizationId": {
+                    "target": "com.amazonaws.cloudformation#OrganizationId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the organization in Organizations that the type policy applies\n      to.</p>"
+                    }
+                },
+                "OwnerAccountId": {
+                    "target": "com.amazonaws.cloudformation#AccountId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the Amazon Web Services account that owns the resource type and the type policy. This is\n      the management account of the organization.</p>"
+                    }
+                },
+                "UpdatedAt": {
+                    "target": "com.amazonaws.cloudformation#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time when the type policy was created or last updated.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.cloudformation#HandlerErrorCode": {
             "type": "enum",
             "members": {
@@ -7921,6 +8151,23 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "UnsupportedTarget"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.cloudformation#HookCategory": {
+            "type": "enum",
+            "members": {
+                "MANAGED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MANAGED"
+                    }
+                },
+                "CUSTOM": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CUSTOM"
                     }
                 }
             }
@@ -8084,6 +8331,12 @@
                     "target": "com.amazonaws.cloudformation#HookResultId",
                     "traits": {
                         "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the target stack or request token of the Cloud Control API\n   operation.</p>\n         <p>Only shown in responses when the request does not specify <code>TargetType</code> and\n    <code>TargetId</code> filters.</p>"
+                    }
+                },
+                "HookCategory": {
+                    "target": "com.amazonaws.cloudformation#HookCategory",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The category of the Hook, either <code>MANAGED</code> or <code>CUSTOM</code>.</p>"
                     }
                 }
             },
@@ -8756,7 +9009,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Returns summaries of invoked Hooks. For more information, see <a href=\"https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-view-invocations.html\">View invocation\n        summaries for CloudFormation Hooks</a> in the <i>CloudFormation Hooks User Guide</i>.</p>\n         <p>This operation supports the following parameter combinations:</p>\n         <ul>\n            <li>\n               <p>No parameters: Returns all Hook invocation summaries.</p>\n            </li>\n            <li>\n               <p>\n                  <code>TypeArn</code> only: Returns summaries for a specific Hook.</p>\n            </li>\n            <li>\n               <p>\n                  <code>TypeArn</code> and <code>Status</code>: Returns summaries for a specific Hook\n          filtered by status.</p>\n            </li>\n            <li>\n               <p>\n                  <code>TargetId</code> and <code>TargetType</code>: Returns summaries for a specific\n          Hook invocation target.</p>\n            </li>\n         </ul>"
+                "smithy.api#documentation": "<p>Returns summaries of invoked Hooks. For more information, see <a href=\"https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-view-invocations.html\">View invocation\n        summaries for CloudFormation Hooks</a> in the <i>CloudFormation Hooks User Guide</i>.</p>\n         <p>This operation supports the following parameter combinations:</p>\n         <ul>\n            <li>\n               <p>No parameters: Returns all Hook invocation summaries.</p>\n            </li>\n            <li>\n               <p>\n                  <code>TypeArn</code> only: Returns summaries for a specific Hook.</p>\n            </li>\n            <li>\n               <p>\n                  <code>TypeArn</code> and <code>Status</code>: Returns summaries for a specific Hook\n          filtered by status.</p>\n            </li>\n            <li>\n               <p>\n                  <code>TargetId</code> and <code>TargetType</code>: Returns summaries for a specific\n          Hook invocation target.</p>\n            </li>\n            <li>\n               <p>\n                  <code>HookCategory</code> only: Returns summaries for the specified category.</p>\n            </li>\n            <li>\n               <p>\n                  <code>HookCategory</code>, <code>TargetId</code>, and <code>TargetType</code> set to\n            <code>CHANGE_SET</code>: Returns summaries for the specified category and change\n          set.</p>\n            </li>\n         </ul>\n         <p>A response can contain no results and a <code>NextToken</code>. Continue calling with\n        <code>NextToken</code> until no token is returned.</p>"
             }
         },
         "com.amazonaws.cloudformation#ListHookResultsInput": {
@@ -8790,6 +9043,12 @@
                     "target": "com.amazonaws.cloudformation#NextToken",
                     "traits": {
                         "smithy.api#documentation": "<p>The token for the next set of items to return. (You received this token from a previous\n      call.)</p>"
+                    }
+                },
+                "HookCategory": {
+                    "target": "com.amazonaws.cloudformation#HookCategory",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Filters results by Hook category. Can be used alone or with a <code>CHANGE_SET</code>\n      target. Can't be used with <code>TypeArn</code> or <code>Status</code>. Valid values\n      are:</p>\n         <dl>\n            <dt>\n          \n            MANAGED\n          \n        </dt>\n            <dd>\n               <p>Results from Hooks managed by Amazon Web Services.</p>\n            </dd>\n            <dt>\n          \n            CUSTOM\n          \n        </dt>\n            <dd>\n               <p>Results from all other Hooks, including Amazon Web Services published Hooks that you\n            activate.</p>\n            </dd>\n         </dl>"
                     }
                 }
             },
@@ -9850,7 +10109,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Returns summary information about operations performed on a StackSet.</p>\n         <note>\n            <p>This API provides <i>eventually consistent</i> reads meaning it may take\n        some time but will eventually return the most up-to-date data.</p>\n         </note>",
+                "smithy.api#documentation": "<p>Returns summary information about operations performed on a StackSet.</p>\n         <p>Reports role provisioning and stack instances deployment progress in <code>StatusDetails.Stages</code>. The breakdown for each Amazon Web Services Region is available only from <a>DescribeStackSetOperation</a>.</p>\n         <note>\n            <p>This API provides <i>eventually consistent</i> reads meaning it may take\n        some time but will eventually return the most up-to-date data.</p>\n         </note>",
                 "smithy.api#paginated": {
                     "inputToken": "NextToken",
                     "outputToken": "NextToken",
@@ -10991,6 +11250,16 @@
                 }
             }
         },
+        "com.amazonaws.cloudformation#OrganizationId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 12,
+                    "max": 34
+                },
+                "smithy.api#pattern": "^o-[a-z0-9]{10,32}$"
+            }
+        },
         "com.amazonaws.cloudformation#OrganizationStatus": {
             "type": "enum",
             "members": {
@@ -11179,6 +11448,22 @@
             "type": "list",
             "member": {
                 "target": "com.amazonaws.cloudformation#Parameter"
+            }
+        },
+        "com.amazonaws.cloudformation#PendingAccountsCount": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 0
+                }
+            }
+        },
+        "com.amazonaws.cloudformation#PendingStackInstancesCount": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 0
+                }
             }
         },
         "com.amazonaws.cloudformation#PercentageCompleted": {
@@ -11501,6 +11786,69 @@
                 }
             }
         },
+        "com.amazonaws.cloudformation#PutTypePolicy": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.cloudformation#PutTypePolicyInput"
+            },
+            "output": {
+                "target": "com.amazonaws.cloudformation#PutTypePolicyOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.cloudformation#CFNRegistryException"
+                },
+                {
+                    "target": "com.amazonaws.cloudformation#TypeNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.cloudformation#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Creates or replaces the type policy for a private resource type. The type must be in your\n      current account and Region. A type policy shares the type with other accounts. Those accounts\n      are in your organization in Organizations. Allowed accounts can use the type in their\n      templates. They refer to it by its type name. They don't need to register or activate\n      it.</p>\n         <p>You must call this action as the organization's management account. That account must own\n      the type. To register the type, use <a>RegisterType</a>. You can share only private\n      resource types (<code>RESOURCE</code>). You can't share modules or Hooks. You can't share a\n      type with accounts outside the organization. A type policy works only in the Region where you\n      create it.</p>\n         <p>Each type has no more than one type policy. If a policy already exists,\n        <code>PutTypePolicy</code> replaces it.</p>\n         <p>A type policy uses the IAM JSON policy format. It can have 1 to 25 statements. The\n      document can be up to 8,192 characters. A type policy must meet the following requirements:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>Version</code> must be <code>2012-10-17</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>Effect</code> must be <code>Allow</code> or <code>Deny</code>. An explicit\n            <code>Deny</code> beats any <code>Allow</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>Action</code> must be exactly <code>cloudformation:DescribeType</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>Resource</code> must be the unversioned ARN of the type. Use the ARN in the\n          management account and current Region. For example:\n            <code>arn:aws:cloudformation:us-east-1:123456789012:type/resource/MyOrg-Storage-Bucket</code>.\n          Don't add a version ID. Don't add a trailing wildcard such as <code>/*</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>Principal</code> must be <code>\"*\"</code> or an <code>AWS</code> principal. An\n            <code>AWS</code> principal lists 1 to 50 account IDs or account root ARNs. A\n            <code>\"*\"</code> principal must also include a <code>Condition</code>. The condition must\n          use <code>aws:PrincipalOrgID</code> or <code>aws:PrincipalOrgPaths</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>Condition</code> supports only a few operators and keys. Use\n            <code>StringEquals</code> with <code>aws:PrincipalOrgID</code>. Or use\n            <code>ForAnyValue:StringEquals</code> or <code>ForAnyValue:StringLike</code> with\n            <code>aws:PrincipalOrgPaths</code>. Condition values must stay in your own organization.\n            <code>ForAnyValue:StringEquals</code> matches an account's full path. To cover an\n          organizational unit (OU), use <code>ForAnyValue:StringLike</code>. This also covers its\n          child OUs. Use a path that ends in <code>/*</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>NotAction</code>, <code>NotResource</code>, and <code>NotPrincipal</code> aren't\n          supported. <code>Sid</code> values must be alphanumeric.</p>\n            </li>\n         </ul>\n         <p>A shared type has these security notes:</p>\n         <ul>\n            <li>\n               <p>\n                  <b>Credentials in member accounts</b> – The type's\n          execution role isn't shared. The management account set that role. It did so when it\n          registered the type. In a member account, the type's handlers need Amazon Web Services credentials. They\n          get them from the stack operation's <code>RoleARN</code> parameter. The caller sets this\n          service role. Without a <code>RoleARN</code>, the handlers get no credentials. CloudFormation\n          doesn't pass the caller's credentials to them. The shared type might call Amazon Web Services services.\n          Then the member account must set a <code>RoleARN</code>. That role must grant the\n          permissions the type needs.</p>\n            </li>\n            <li>\n               <p>\n                  <b>Handler logs</b> – The management account can set a\n          logging configuration (<code>LoggingConfig</code>). It sets this when it registers the\n          type. If it does, CloudFormation sends handler logs to the management account's log group.\n          These logs come from stack operations in member accounts. They can include resource\n          property values. They can also include error messages.</p>\n            </li>\n            <li>\n               <p>\n                  <b>Name precedence</b> – Templates refer to types by name. A\n          member account might have its own private type with the same name. A public or Amazon Web Services type\n          might also share the name. In either case, CloudFormation uses that type instead of the shared\n          type. To prevent this, deny <code>cloudformation:RegisterType</code> for those accounts.\n          Use IAM policies or service control policies (SCPs).</p>\n            </li>\n            <li>\n               <p>\n                  <b>Monitoring</b> – CloudFormation records\n            <code>PutTypePolicy</code> and <code>DeleteTypePolicy</code> calls as events in CloudTrail. These events appear in the management account. Watch them. They track\n          which accounts can use your types.</p>\n            </li>\n         </ul>\n         <p>To view a type policy, use <a>GetTypePolicy</a>. To stop sharing a type, use\n        <a>DeleteTypePolicy</a>.</p>\n         <p>Type policies aren't supported in the Amazon Web Services GovCloud (US) Regions or the Amazon Web Services China Regions.</p>",
+                "smithy.api#idempotent": {}
+            }
+        },
+        "com.amazonaws.cloudformation#PutTypePolicyInput": {
+            "type": "structure",
+            "members": {
+                "Type": {
+                    "target": "com.amazonaws.cloudformation#RegistryType",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The kind of extension. The only supported value is <code>RESOURCE</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TypeName": {
+                    "target": "com.amazonaws.cloudformation#TypeName",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The name of the private resource type to share, for example\n        <code>MyOrg::Storage::Bucket</code>. The resource type must be registered in the\n      management account in the current Region and must not be deprecated.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "PolicyDocument": {
+                    "target": "com.amazonaws.cloudformation#TypePolicyDocument",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The type policy document, in JSON format, that specifies which accounts in your\n      organization can use the resource type. The document can be up to 8,192 characters.</p>\n         <p>Each statement's <code>Resource</code> must be exactly the unversioned ARN of the\n      resource type, for example\n        <code>arn:aws:cloudformation:us-east-1:123456789012:type/resource/MyOrg-Storage-Bucket</code>,\n      with no version ID and no trailing wildcard. For the full list of policy requirements, see\n        <a>PutTypePolicy</a>.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.cloudformation#PutTypePolicyOutput": {
+            "type": "structure",
+            "members": {},
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.cloudformation#Reason": {
             "type": "string"
         },
@@ -11616,6 +11964,113 @@
             "type": "list",
             "member": {
                 "target": "com.amazonaws.cloudformation#Region"
+            }
+        },
+        "com.amazonaws.cloudformation#RegionalStackInstancesDeployment": {
+            "type": "structure",
+            "members": {
+                "Status": {
+                    "target": "com.amazonaws.cloudformation#StageStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The status of the stack instances deployment stage can be one of the following values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>NOT_APPLICABLE</code>: The operation does not deploy stack instances, such as a drift detection operation.</p>\n            </li>\n            <li>\n               <p>\n                  <code>NOT_STARTED</code>: Stack instances deployment has not started. The operation is still provisioning roles, has not begun, or failed before this stage was reached.</p>\n            </li>\n            <li>\n               <p>\n                  <code>IN_PROGRESS</code>: At least one stack instance has started deploying.</p>\n            </li>\n            <li>\n               <p>\n                  <code>SUCCEEDED</code>: Deployment finished and succeeded for all stack instances that were not skipped.</p>\n            </li>\n            <li>\n               <p>\n                  <code>PARTIAL_SUCCESS</code>: Deployment finished with a mix of succeeded, failed, and canceled stack instances.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FAILED</code>: Deployment finished and every stack instance that was not skipped failed or was canceled.</p>\n            </li>\n         </ul>"
+                    }
+                },
+                "SucceededStackInstancesCount": {
+                    "target": "com.amazonaws.cloudformation#SucceededStackInstancesCount",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of stack instances that deployed successfully in this Region.</p>"
+                    }
+                },
+                "FailedStackInstancesCount": {
+                    "target": "com.amazonaws.cloudformation#StackInstancesDeploymentFailedStackInstancesCount",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of stack instances that failed to deploy in this Region.</p>"
+                    }
+                },
+                "CompletedStackInstancesCount": {
+                    "target": "com.amazonaws.cloudformation#CompletedStackInstancesCount",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of stack instances in this Region that have reached a final state. This count includes stack instances that succeeded, failed, were skipped, or were canceled.</p>"
+                    }
+                },
+                "PendingStackInstancesCount": {
+                    "target": "com.amazonaws.cloudformation#PendingStackInstancesCount",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of stack instances in this Region that have not reached a final state. This is the total number of stack instances in this Region minus the completed count.</p>"
+                    }
+                },
+                "CancelledStackInstancesCount": {
+                    "target": "com.amazonaws.cloudformation#CancelledStackInstancesCount",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of stack instances in this Region that were canceled because the operation exceeded its failure tolerance or was stopped.</p>"
+                    }
+                },
+                "SkippedStackInstancesCount": {
+                    "target": "com.amazonaws.cloudformation#SkippedStackInstancesCount",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of stack instances in this Region that were skipped because role provisioning failed for their target account.</p>"
+                    }
+                },
+                "TotalStackInstancesCount": {
+                    "target": "com.amazonaws.cloudformation#RegionalTotalStackInstancesCount",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The total number of stack instances targeted by this operation in this Region.</p>"
+                    }
+                },
+                "PercentageCompleted": {
+                    "target": "com.amazonaws.cloudformation#StagePercentageCompleted",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The percentage of stack instances in this Region that have reached a final state.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Provides visibility into the stack instances deployment stage for a single Region, including per-stack-instance progress counts and a completion percentage for that Region.</p>"
+            }
+        },
+        "com.amazonaws.cloudformation#RegionalStages": {
+            "type": "structure",
+            "members": {
+                "RegionalStackInstancesDeployment": {
+                    "target": "com.amazonaws.cloudformation#RegionalStackInstancesDeployment",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The progress detail for the stack instances deployment stage in this Region.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains the progress information for the individual stages of a StackSet operation in a single Region. Currently reports the stack instances deployment stage for the Region.</p>"
+            }
+        },
+        "com.amazonaws.cloudformation#RegionalStatusDetail": {
+            "type": "structure",
+            "members": {
+                "Stages": {
+                    "target": "com.amazonaws.cloudformation#RegionalStages",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The progress information for the individual stages of the operation in this Region.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains the progress detail for a single Region of a StackSet operation. This information is returned only by <a>DescribeStackSetOperation</a>.</p>"
+            }
+        },
+        "com.amazonaws.cloudformation#RegionalStatusDetails": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.cloudformation#Region"
+            },
+            "value": {
+                "target": "com.amazonaws.cloudformation#RegionalStatusDetail"
+            }
+        },
+        "com.amazonaws.cloudformation#RegionalTotalStackInstancesCount": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 0
+                }
             }
         },
         "com.amazonaws.cloudformation#RegisterPublisher": {
@@ -11834,6 +12289,44 @@
                     "min": 1,
                     "max": 16384
                 }
+            }
+        },
+        "com.amazonaws.cloudformation#RemoveAlias": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.cloudformation#RemoveAliasInput"
+            },
+            "output": {
+                "target": "smithy.api#Unit"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Removes an alias from a stack. After the alias is removed successfully, it can no longer be used to\n      reference the stack in API calls.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "Example – Remove an alias from a stack",
+                        "documentation": "The following example removes the alias MyAlias from your stack:",
+                        "input": {
+                            "AliasName": "MyAlias"
+                        }
+                    }
+                ]
+            }
+        },
+        "com.amazonaws.cloudformation#RemoveAliasInput": {
+            "type": "structure",
+            "members": {
+                "AliasName": {
+                    "target": "com.amazonaws.cloudformation#AliasName",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The alias name to remove.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The input for the <a>RemoveAlias</a> action.</p>",
+                "smithy.api#input": {}
             }
         },
         "com.amazonaws.cloudformation#Replacement": {
@@ -12974,6 +13467,50 @@
                 "smithy.api#pattern": "^arn:.+:iam::[0-9]{12}:role/.+$"
             }
         },
+        "com.amazonaws.cloudformation#RoleProvisioning": {
+            "type": "structure",
+            "members": {
+                "Status": {
+                    "target": "com.amazonaws.cloudformation#StageStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The status of the role provisioning stage can be one of the following values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>NOT_APPLICABLE</code>: The operation does not provision roles. This includes self-managed operations and service-managed operations whose configuration does not require role provisioning.</p>\n            </li>\n            <li>\n               <p>\n                  <code>NOT_STARTED</code>: Role provisioning has not started. The operation has not begun resolving target accounts, or it failed or stopped before the total number of target accounts was resolved.</p>\n            </li>\n            <li>\n               <p>\n                  <code>IN_PROGRESS</code>: Role provisioning is actively processing target accounts.</p>\n            </li>\n            <li>\n               <p>\n                  <code>SUCCEEDED</code>: Role provisioning finished and succeeded for all target accounts.</p>\n            </li>\n            <li>\n               <p>\n                  <code>PARTIAL_SUCCESS</code>: Role provisioning finished, but succeeded for only a subset of target accounts; one or more accounts failed.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FAILED</code>: Role provisioning finished and failed for all target accounts.</p>\n            </li>\n         </ul>"
+                    }
+                },
+                "SucceededAccountsCount": {
+                    "target": "com.amazonaws.cloudformation#SucceededAccountsCount",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of accounts for which role provisioning succeeded.</p>"
+                    }
+                },
+                "FailedAccountsCount": {
+                    "target": "com.amazonaws.cloudformation#FailedAccountsCount",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of accounts for which role provisioning failed.</p>"
+                    }
+                },
+                "CompletedAccountsCount": {
+                    "target": "com.amazonaws.cloudformation#CompletedAccountsCount",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of accounts that have finished role provisioning, including both succeeded and failed accounts.</p>"
+                    }
+                },
+                "PendingAccountsCount": {
+                    "target": "com.amazonaws.cloudformation#PendingAccountsCount",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of accounts that are still awaiting role provisioning.</p>"
+                    }
+                },
+                "PercentageCompleted": {
+                    "target": "com.amazonaws.cloudformation#StagePercentageCompleted",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The percentage of accounts that have completed role provisioning.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Provides visibility into the role provisioning stage of a StackSet operation, including per-account progress counts and a completion percentage. For operations that do not provision IAM roles in target accounts, the <code>Status</code> is <code>NOT_APPLICABLE</code> and the progress counts are omitted.</p>"
+            }
+        },
         "com.amazonaws.cloudformation#RollbackConfiguration": {
             "type": "structure",
             "members": {
@@ -13237,6 +13774,61 @@
                 "target": "com.amazonaws.cloudformation#ResourceAttribute"
             }
         },
+        "com.amazonaws.cloudformation#SetAlias": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.cloudformation#SetAliasInput"
+            },
+            "output": {
+                "target": "smithy.api#Unit"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.cloudformation#AlreadyExistsException"
+                },
+                {
+                    "target": "com.amazonaws.cloudformation#LimitExceededException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Assigns an alias to an existing stack. An alias is an alternative name for a stack that\n      can be used in place of the stack name in any CloudFormation API call that accepts the\n      <code>StackName</code> parameter. This enables you to effectively rename a stack without\n      recreating it.</p>\n         <p>After setting an alias, both the original stack name and the alias resolve to the same\n      stack. Setting an alias does not change the stack's ARN, physical resource IDs, or any\n      deployed resources.</p>\n         <note>\n            <p>Each stack can have at most one alias. To change a stack's alias, first remove the\n        existing alias using <a>RemoveAlias</a>, then set a new one.</p>\n         </note>",
+                "smithy.api#examples": [
+                    {
+                        "title": "Example – Set an alias for a stack",
+                        "documentation": "The following example assigns the alias MyAlias to the stack MyStack:",
+                        "input": {
+                            "StackName": "MyStack",
+                            "AliasName": "MyAlias"
+                        }
+                    }
+                ]
+            }
+        },
+        "com.amazonaws.cloudformation#SetAliasInput": {
+            "type": "structure",
+            "members": {
+                "StackName": {
+                    "target": "com.amazonaws.cloudformation#StackName",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The name or unique stack ID of the stack to assign an alias to.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "AliasName": {
+                    "target": "com.amazonaws.cloudformation#AliasName",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The alias to assign to the stack. The alias can then be used in place of the stack name in\n      any API call that accepts <code>StackName</code>.</p>\n         <p>The name must be unique within the same account and Region. It cannot match an\n      existing stack name or another active alias.</p>\n         <note>\n            <p>An alias name can contain only alphanumeric characters (case-sensitive) and hyphens. It\n      must start with an alphabetic character and can't be longer than 128 characters.</p>\n         </note>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The input for the <a>SetAlias</a> action.</p>",
+                "smithy.api#input": {}
+            }
+        },
         "com.amazonaws.cloudformation#SetStackPolicy": {
             "type": "operation",
             "input": {
@@ -13465,6 +14057,14 @@
                 "smithy.api#input": {}
             }
         },
+        "com.amazonaws.cloudformation#SkippedStackInstancesCount": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 0
+                }
+            }
+        },
         "com.amazonaws.cloudformation#Stack": {
             "type": "structure",
             "members": {
@@ -13634,6 +14234,12 @@
                     "target": "com.amazonaws.cloudformation#LastOperations",
                     "traits": {
                         "smithy.api#documentation": "<p>Information about the most recent operations performed on this stack.</p>"
+                    }
+                },
+                "AliasName": {
+                    "target": "com.amazonaws.cloudformation#AliasName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The alias assigned to the stack, if one has been set. An alias is an alternative name that\n   can be used in place of the stack name in any CloudFormation API call that accepts the\n   <code>StackName</code> parameter.</p>"
                     }
                 }
             },
@@ -14346,6 +14952,70 @@
                 "smithy.api#documentation": "<p>The structure that contains summary information about a stack instance.</p>"
             }
         },
+        "com.amazonaws.cloudformation#StackInstancesDeployment": {
+            "type": "structure",
+            "members": {
+                "Status": {
+                    "target": "com.amazonaws.cloudformation#StageStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The status of the stack instances deployment stage can be one of the following values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>NOT_APPLICABLE</code>: The operation does not deploy stack instances, such as a drift detection operation.</p>\n            </li>\n            <li>\n               <p>\n                  <code>NOT_STARTED</code>: Stack instances deployment has not started. The operation is still provisioning roles, has not begun, or failed before this stage was reached.</p>\n            </li>\n            <li>\n               <p>\n                  <code>IN_PROGRESS</code>: At least one stack instance has started deploying.</p>\n            </li>\n            <li>\n               <p>\n                  <code>SUCCEEDED</code>: Deployment finished and succeeded for all stack instances that were not skipped.</p>\n            </li>\n            <li>\n               <p>\n                  <code>PARTIAL_SUCCESS</code>: Deployment finished with a mix of succeeded, failed, and canceled stack instances.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FAILED</code>: Deployment finished and every stack instance that was not skipped failed or was canceled.</p>\n            </li>\n         </ul>"
+                    }
+                },
+                "SucceededStackInstancesCount": {
+                    "target": "com.amazonaws.cloudformation#SucceededStackInstancesCount",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of stack instances that deployed successfully.</p>"
+                    }
+                },
+                "FailedStackInstancesCount": {
+                    "target": "com.amazonaws.cloudformation#StackInstancesDeploymentFailedStackInstancesCount",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of stack instances that failed to deploy.</p>"
+                    }
+                },
+                "CompletedStackInstancesCount": {
+                    "target": "com.amazonaws.cloudformation#CompletedStackInstancesCount",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of stack instances that have reached a final state. This count includes stack instances that succeeded, failed, were skipped, or were canceled.</p>"
+                    }
+                },
+                "PendingStackInstancesCount": {
+                    "target": "com.amazonaws.cloudformation#PendingStackInstancesCount",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of stack instances that have not reached a final state. This is the total number of stack instances minus the completed count.</p>"
+                    }
+                },
+                "CancelledStackInstancesCount": {
+                    "target": "com.amazonaws.cloudformation#CancelledStackInstancesCount",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of stack instances that were canceled because the operation exceeded its failure tolerance or was stopped.</p>"
+                    }
+                },
+                "SkippedStackInstancesCount": {
+                    "target": "com.amazonaws.cloudformation#SkippedStackInstancesCount",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of stack instances that were skipped because role provisioning failed for their target account.</p>"
+                    }
+                },
+                "PercentageCompleted": {
+                    "target": "com.amazonaws.cloudformation#StagePercentageCompleted",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The percentage of stack instances that have reached a final state.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Provides visibility into the stack instances deployment stage of a StackSet operation, including per-stack-instance progress counts and a completion percentage. For service-managed operations that provision roles, this stage begins after role provisioning finishes.</p>"
+            }
+        },
+        "com.amazonaws.cloudformation#StackInstancesDeploymentFailedStackInstancesCount": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 0
+                }
+            }
+        },
         "com.amazonaws.cloudformation#StackName": {
             "type": "string"
         },
@@ -15019,7 +15689,7 @@
                     "target": "com.amazonaws.cloudformation#StackResourceDriftStatus",
                     "traits": {
                         "smithy.api#clientOptional": {},
-                        "smithy.api#documentation": "<p>Status of the resource's actual configuration compared to its expected configuration.</p>\n         <ul>\n            <li>\n               <p>\n                  <code>DELETED</code>: The resource differs from its expected configuration in that it has\n     been deleted.</p>\n            </li>\n            <li>\n               <p>\n                  <code>MODIFIED</code>: The resource differs from its expected configuration.</p>\n            </li>\n            <li>\n               <p>\n                  <code>NOT_CHECKED</code>: CloudFormation hasn't checked if the resource differs from its\n     expected configuration.</p>\n               <p>Any resources that don't currently support drift detection have a status of\n      <code>NOT_CHECKED</code>. For more information, see <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resource-import-supported-resources.html\">Resource\n      type support for imports and drift detection</a>. If you performed an <a>ContinueUpdateRollback</a> operation on a stack, any resources included in\n      <code>ResourcesToSkip</code> will also have a status of <code>NOT_CHECKED</code>. For more\n     information about skipping resources during rollback operations, see <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-continueupdaterollback.html\">Continue rolling back an update</a> in the <i>CloudFormation User Guide</i>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>IN_SYNC</code>: The resource's actual configuration matches its expected\n     configuration.</p>\n            </li>\n         </ul>",
+                        "smithy.api#documentation": "<p>Status of the resource's actual configuration compared to its expected configuration.</p>\n         <ul>\n            <li>\n               <p>\n                  <code>DELETED</code>: The resource differs from its expected configuration in that it has\n     been deleted.</p>\n            </li>\n            <li>\n               <p>\n                  <code>MODIFIED</code>: The resource differs from its expected configuration.</p>\n            </li>\n            <li>\n               <p>\n                  <code>NOT_CHECKED</code>: CloudFormation hasn't checked if the resource differs from its\n     expected configuration.</p>\n               <p>Any resources that don't currently support drift detection have a status of\n      <code>NOT_CHECKED</code>. For more information, see <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resource-import-supported-resources.html\">Resource\n      type support for imports and drift detection</a>. If you performed a <a>ContinueUpdateRollback</a> operation on a stack, resources skipped using\n      <code>ResourcesToSkip</code> or <code>ForceRollback</code> also have a status of\n      <code>NOT_CHECKED</code>. To detect whether a skipped resource actually differs from the\n      template, run <a>DetectStackResourceDrift</a>. For more information about\n      skipping resources during rollback operations, see <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-continueupdaterollback.html\">Continue rolling back an update</a> in the <i>CloudFormation User Guide</i>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>IN_SYNC</code>: The resource's actual configuration matches its expected\n     configuration.</p>\n            </li>\n         </ul>",
                         "smithy.api#required": {}
                     }
                 },
@@ -15275,6 +15945,12 @@
                     "target": "com.amazonaws.cloudformation#RegionList",
                     "traits": {
                         "smithy.api#documentation": "<p>Returns a list of all Amazon Web Services Regions the given StackSet has stack instances deployed in. The\n   Amazon Web Services Regions list output is in no particular order.</p>"
+                    }
+                },
+                "StackSetOutputBucketPath": {
+                    "target": "com.amazonaws.cloudformation#StackSetOutputBucketPath",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon S3 bucket path where CloudFormation stores the execution role stack template body. CloudFormation uses this bucket only when you specify a custom execution role template.</p>"
                     }
                 }
             },
@@ -15563,6 +16239,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Detailed information about the StackSet operation.</p>"
                     }
+                },
+                "RegionalStatusDetails": {
+                    "target": "com.amazonaws.cloudformation#RegionalStatusDetails",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The progress detail for each Region of the operation, keyed by Region. Each entry reports the stack instances deployment progress for that Region. This field is returned only by <a>DescribeStackSetOperation</a>. It is not included in the <a>ListStackSetOperations</a> summary.</p>"
+                    }
                 }
             },
             "traits": {
@@ -15777,6 +16459,24 @@
         "com.amazonaws.cloudformation#StackSetOperationStatusDetails": {
             "type": "structure",
             "members": {
+                "Stages": {
+                    "target": "com.amazonaws.cloudformation#Stages",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The detailed progress information for the individual stages of the StackSet operation: the role provisioning stage and the stack instances deployment stage.</p>"
+                    }
+                },
+                "TotalAccountsCount": {
+                    "target": "com.amazonaws.cloudformation#TotalAccountsCount",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The total number of accounts targeted by this StackSet operation. Self-managed operations and service-managed operations that do not provision roles also report this value when it is known. CloudFormation populates this value after it resolves the target accounts. Until then, this field is not present.</p>"
+                    }
+                },
+                "TotalStackInstancesCount": {
+                    "target": "com.amazonaws.cloudformation#StackSetOperationTotalStackInstancesCount",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The total number of stack instances targeted by this StackSet operation. CloudFormation populates this value after it resolves the target stack instances. Until then, this field is not present.</p>"
+                    }
+                },
                 "FailedStackInstancesCount": {
                     "target": "com.amazonaws.cloudformation#FailedStackInstancesCount",
                     "traits": {
@@ -15852,6 +16552,20 @@
             "traits": {
                 "smithy.api#documentation": "<p>The structures that contain summary information about the specified operation.</p>"
             }
+        },
+        "com.amazonaws.cloudformation#StackSetOperationTotalStackInstancesCount": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 0
+                }
+            }
+        },
+        "com.amazonaws.cloudformation#StackSetOutputBucket": {
+            "type": "string"
+        },
+        "com.amazonaws.cloudformation#StackSetOutputBucketPath": {
+            "type": "string"
         },
         "com.amazonaws.cloudformation#StackSetStatus": {
             "type": "enum",
@@ -16176,6 +16890,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Information about the most recent operations performed on this stack.</p>"
                     }
+                },
+                "AliasName": {
+                    "target": "com.amazonaws.cloudformation#AliasName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The alias that you assign to the stack, if any. You can use an alias in place of the\n   stack name in any CloudFormation API call that accepts the <code>StackName</code>\n   parameter.</p>"
+                    }
                 }
             },
             "traits": {
@@ -16192,6 +16912,82 @@
             "type": "list",
             "member": {
                 "target": "com.amazonaws.cloudformation#TemplateStage"
+            }
+        },
+        "com.amazonaws.cloudformation#StagePercentageCompleted": {
+            "type": "double",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 0,
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.cloudformation#StageStatus": {
+            "type": "enum",
+            "members": {
+                "PENDING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PENDING"
+                    }
+                },
+                "NOT_APPLICABLE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "NOT_APPLICABLE"
+                    }
+                },
+                "NOT_STARTED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "NOT_STARTED"
+                    }
+                },
+                "IN_PROGRESS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "IN_PROGRESS"
+                    }
+                },
+                "SUCCEEDED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SUCCEEDED"
+                    }
+                },
+                "PARTIAL_SUCCESS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PARTIAL_SUCCESS"
+                    }
+                },
+                "FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FAILED"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.cloudformation#Stages": {
+            "type": "structure",
+            "members": {
+                "RoleProvisioning": {
+                    "target": "com.amazonaws.cloudformation#RoleProvisioning",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The progress detail for the role provisioning stage. For operations that do not provision roles, this stage is present with a <code>Status</code> of <code>NOT_APPLICABLE</code>.</p>"
+                    }
+                },
+                "StackInstancesDeployment": {
+                    "target": "com.amazonaws.cloudformation#StackInstancesDeployment",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The progress detail for the stack instances deployment stage. This stage reports the deployment of stack instances to the target accounts and Amazon Web Services Regions, after any role provisioning has finished.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains detailed progress information for the individual stages of a StackSet operation: the role provisioning stage and the stack instances deployment stage.</p>"
             }
         },
         "com.amazonaws.cloudformation#StaleRequestException": {
@@ -16341,6 +17137,22 @@
             "members": {},
             "traits": {
                 "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.cloudformation#SucceededAccountsCount": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 0
+                }
+            }
+        },
+        "com.amazonaws.cloudformation#SucceededStackInstancesCount": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 0
+                }
             }
         },
         "com.amazonaws.cloudformation#SupportedMajorVersion": {
@@ -16769,6 +17581,14 @@
                 "smithy.api#httpError": 400
             }
         },
+        "com.amazonaws.cloudformation#TotalAccountsCount": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 0
+                }
+            }
+        },
         "com.amazonaws.cloudformation#TotalStackInstancesCount": {
             "type": "integer",
             "traits": {
@@ -16971,7 +17791,7 @@
                 "Category": {
                     "target": "com.amazonaws.cloudformation#Category",
                     "traits": {
-                        "smithy.api#documentation": "<p>The category of extensions to return.</p>\n         <ul>\n            <li>\n               <p>\n                  <code>REGISTERED</code>: Private extensions that have been registered for this account and\n     Region.</p>\n            </li>\n            <li>\n               <p>\n                  <code>ACTIVATED</code>: Public extensions that have been activated for this account and\n     Region.</p>\n            </li>\n            <li>\n               <p>\n                  <code>THIRD_PARTY</code>: Extensions available for use from publishers other than Amazon.\n     This includes:</p>\n               <ul>\n                  <li>\n                     <p>Private extensions registered in the account.</p>\n                  </li>\n                  <li>\n                     <p>Public extensions from publishers other than Amazon, whether activated or not.</p>\n                  </li>\n               </ul>\n            </li>\n            <li>\n               <p>\n                  <code>AWS_TYPES</code>: Extensions available for use from Amazon.</p>\n            </li>\n         </ul>"
+                        "smithy.api#documentation": "<p>The category of extensions to return.</p>\n         <dl>\n            <dt>\n     \n      REGISTERED\n     \n    </dt>\n            <dd>\n               <p>Private extensions that have been registered for this account and Region.</p>\n            </dd>\n            <dt>\n     \n      ACTIVATED\n     \n    </dt>\n            <dd>\n               <p>Public extensions that have been activated for this account and Region.</p>\n            </dd>\n            <dt>\n     \n      THIRD_PARTY\n     \n    </dt>\n            <dd>\n               <p>Extensions available for use from publishers other than Amazon. This includes:</p>\n               <ul>\n                  <li>\n                     <p>Private extensions registered in the account.</p>\n                  </li>\n                  <li>\n                     <p>Public extensions from publishers other than Amazon, whether activated or not.</p>\n                  </li>\n               </ul>\n            </dd>\n            <dt>\n     \n      AWS_TYPES\n     \n    </dt>\n            <dd>\n               <p>Extensions available for use from Amazon.</p>\n            </dd>\n            <dt>\n     \n      AWS_MANAGED\n     \n    </dt>\n            <dd>\n               <p>Hooks managed by Amazon. Use with <code>Type</code> set to <code>HOOK</code> and\n       <code>Visibility</code> set to <code>PUBLIC</code>.</p>\n            </dd>\n         </dl>"
                     }
                 },
                 "PublisherId": {
@@ -17030,6 +17850,35 @@
                     "httpResponseCode": 404
                 },
                 "smithy.api#documentation": "<p>The specified extension doesn't exist in the CloudFormation registry.</p>",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 404
+            }
+        },
+        "com.amazonaws.cloudformation#TypePolicyDocument": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 8192
+                }
+            }
+        },
+        "com.amazonaws.cloudformation#TypePolicyNotFoundException": {
+            "type": "structure",
+            "members": {
+                "Message": {
+                    "target": "com.amazonaws.cloudformation#ErrorMessage",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A message with details about the error that occurred.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "aws.protocols#awsQueryError": {
+                    "code": "TypePolicyNotFoundException",
+                    "httpResponseCode": 404
+                },
+                "smithy.api#documentation": "<p>The specified resource type doesn't have a type policy. To create one, use <a>PutTypePolicy</a>.</p>",
                 "smithy.api#error": "client",
                 "smithy.api#httpError": 404
             }
@@ -17741,7 +18590,7 @@
                 "Capabilities": {
                     "target": "com.amazonaws.cloudformation#Capabilities",
                     "traits": {
-                        "smithy.api#documentation": "<p>In some cases, you must explicitly acknowledge that your stack template contains certain\n      capabilities in order for CloudFormation to update the StackSet and its associated stack\n      instances.</p>\n         <ul>\n            <li>\n               <p>\n                  <code>CAPABILITY_IAM</code> and <code>CAPABILITY_NAMED_IAM</code>\n               </p>\n               <p>Some stack templates might include resources that can affect permissions in your\n          Amazon Web Services account, for example, by creating new IAM users. For those stacks sets, you must\n          explicitly acknowledge this by specifying one of these capabilities.</p>\n               <p>The following IAM resources require you to specify either the\n            <code>CAPABILITY_IAM</code> or <code>CAPABILITY_NAMED_IAM</code> capability.</p>\n               <ul>\n                  <li>\n                     <p>If you have IAM resources, you can specify either capability.</p>\n                  </li>\n                  <li>\n                     <p>If you have IAM resources with custom names, you <i>must</i>\n              specify <code>CAPABILITY_NAMED_IAM</code>.</p>\n                  </li>\n                  <li>\n                     <p>If you don't specify either of these capabilities, CloudFormation returns an\n                <code>InsufficientCapabilities</code> error.</p>\n                  </li>\n               </ul>\n               <p>If your stack template contains these resources, we recommend that you review all\n          permissions associated with them and edit their permissions if necessary.</p>\n               <ul>\n                  <li>\n                     <p>\n                        <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-accesskey.html\">AWS::IAM::AccessKey</a>\n                     </p>\n                  </li>\n                  <li>\n                     <p>\n                        <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-group.html\">AWS::IAM::Group</a>\n                     </p>\n                  </li>\n                  <li>\n                     <p>\n                        <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-instanceprofile.html\">AWS::IAM::InstanceProfile</a>\n                     </p>\n                  </li>\n                  <li>\n                     <p>\n                        <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-policy.html\">AWS::IAM::Policy</a>\n                     </p>\n                  </li>\n                  <li>\n                     <p>\n                        <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-role.html\">AWS::IAM::Role</a>\n                     </p>\n                  </li>\n                  <li>\n                     <p>\n                        <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-user.html\">AWS::IAM::User</a>\n                     </p>\n                  </li>\n                  <li>\n                     <p>\n                        <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-usertogroupaddition.html\">AWS::IAM::UserToGroupAddition</a>\n                     </p>\n                  </li>\n               </ul>\n               <p>For more information, see <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/control-access-with-iam.html#using-iam-capabilities\">Acknowledging IAM resources in CloudFormation templates</a>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>CAPABILITY_AUTO_EXPAND</code>\n               </p>\n               <p>Some templates reference macros. If your StackSet template references one or more\n          macros, you must update the StackSet directly from the processed template, without first\n          reviewing the resulting changes in a change set. To update the StackSet directly, you must\n          acknowledge this capability. For more information, see <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-macros.html\">Perform custom processing\n            on CloudFormation templates with template macros</a>.</p>\n               <important>\n                  <p>StackSets with service-managed permissions do not currently support the use of\n            macros in templates. (This includes the <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-include.html\">AWS::Include</a> and <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-serverless.html\">AWS::Serverless</a> transforms, which are macros hosted by CloudFormation.) Even if\n            you specify this capability for a StackSet with service-managed permissions, if you\n            reference a macro in your template the StackSet operation will fail.</p>\n               </important>\n            </li>\n         </ul>"
+                        "smithy.api#documentation": "<p>In some cases, you must explicitly acknowledge that your stack template contains certain\n      capabilities in order for CloudFormation to update the StackSet and its associated stack\n      instances.</p>\n         <ul>\n            <li>\n               <p>\n                  <code>CAPABILITY_IAM</code> and <code>CAPABILITY_NAMED_IAM</code>\n               </p>\n               <p>Some stack templates might include resources that can affect permissions in your\n          Amazon Web Services account, for example, by creating new IAM users. For those stacks sets, you must\n          explicitly acknowledge this by specifying one of these capabilities.</p>\n               <p>The following IAM resources require you to specify either the\n            <code>CAPABILITY_IAM</code> or <code>CAPABILITY_NAMED_IAM</code> capability.</p>\n               <ul>\n                  <li>\n                     <p>If you have IAM resources, you can specify either capability.</p>\n                  </li>\n                  <li>\n                     <p>If you have IAM resources with custom names, you <i>must</i>\n              specify <code>CAPABILITY_NAMED_IAM</code>.</p>\n                  </li>\n                  <li>\n                     <p>If you don't specify either of these capabilities, CloudFormation returns an\n                <code>InsufficientCapabilities</code> error.</p>\n                  </li>\n               </ul>\n               <p>If your stack template contains these resources, we recommend that you review all\n          permissions associated with them and edit their permissions if necessary.</p>\n               <ul>\n                  <li>\n                     <p>\n                        <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-accesskey.html\">AWS::IAM::AccessKey</a>\n                     </p>\n                  </li>\n                  <li>\n                     <p>\n                        <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-group.html\">AWS::IAM::Group</a>\n                     </p>\n                  </li>\n                  <li>\n                     <p>\n                        <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-instanceprofile.html\">AWS::IAM::InstanceProfile</a>\n                     </p>\n                  </li>\n                  <li>\n                     <p>\n                        <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-policy.html\">AWS::IAM::Policy</a>\n                     </p>\n                  </li>\n                  <li>\n                     <p>\n                        <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-role.html\">AWS::IAM::Role</a>\n                     </p>\n                  </li>\n                  <li>\n                     <p>\n                        <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-user.html\">AWS::IAM::User</a>\n                     </p>\n                  </li>\n                  <li>\n                     <p>\n                        <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-iam-usertogroupaddition.html\">AWS::IAM::UserToGroupAddition</a>\n                     </p>\n                  </li>\n               </ul>\n               <p>For more information, see <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/control-access-with-iam.html#using-iam-capabilities\">Acknowledging IAM resources in CloudFormation templates</a>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>CAPABILITY_AUTO_EXPAND</code>\n               </p>\n               <p>Some templates reference macros. If your StackSet template references one or more\n          macros, you must update the StackSet directly from the processed template, without first\n          reviewing the resulting changes in a change set. To update the StackSet directly, you must\n          acknowledge this capability. For more information, see <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-macros.html\">Perform custom processing\n            on CloudFormation templates with template macros</a>.</p>\n               <important>\n                  <p>With service-managed permissions, CloudFormation can process macros, nested stacks, and\n            transforms in your StackSet template only when you provide a custom execution role\n            template. (Macros include the <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-include.html\">AWS::Include</a> and <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-serverless.html\">AWS::Serverless</a> transforms, which are macros hosted by CloudFormation.) The\n            default service-managed execution role can't provision them: if you reference a macro\n            in your template, the StackSet operation fails even when you specify this\n            capability.</p>\n                  <p>To use macros, nested stacks, or transforms with service-managed permissions,\n            specify a custom execution role template in\n              <code>ExecutionRoleTemplateBody</code> or <code>ExecutionRoleTemplateUrl</code>, and\n            specify both <code>CAPABILITY_NAMED_IAM</code> and\n              <code>CAPABILITY_AUTO_EXPAND</code>.</p>\n               </important>\n            </li>\n         </ul>"
                     }
                 },
                 "Tags": {
@@ -17765,7 +18614,7 @@
                 "ExecutionRoleName": {
                     "target": "com.amazonaws.cloudformation#ExecutionRoleName",
                     "traits": {
-                        "smithy.api#documentation": "<p>[Self-managed permissions] The name of the IAM execution role to use to update the stack\n      set. If you do not specify an execution role, CloudFormation uses the\n        <code>AWSCloudFormationStackSetExecutionRole</code> role for the StackSet operation.</p>\n         <p>Specify an IAM role only if you are using customized execution roles to control which\n      stack resources users and groups can include in their StackSets.</p>\n         <p>If you specify a customized execution role, CloudFormation uses that role to update the stack.\n      If you do not specify a customized execution role, CloudFormation performs the update using the\n      role previously associated with the StackSet, so long as you have permissions to perform\n      operations on the StackSet.</p>"
+                        "smithy.api#documentation": "<p>The name of the IAM execution role that CloudFormation uses for StackSet operations in your\n      target accounts.</p>\n         <p>[Self-managed permissions] The name of the IAM execution role to use to update the stack\n      set. If you do not specify an execution role, CloudFormation uses the\n        <code>AWSCloudFormationStackSetExecutionRole</code> role for the StackSet operation. Specify\n      an IAM role only if you are using customized execution roles to control which stack\n      resources users and groups can include in their StackSets.</p>\n         <p>If you specify a customized execution role, CloudFormation uses that role to update the stack.\n      If you do not specify a customized execution role, CloudFormation performs the update using the\n      role previously associated with the StackSet, so long as you have permissions to perform\n      operations on the StackSet.</p>\n         <p>[Service-managed permissions] Set this name when you use custom execution roles. The role\n      that your custom execution role template provisions in your target accounts must have this\n      same name, and the name must begin with\n        <code>stacksets-exec-custom-</code>. You don't need to specify this parameter if an\n      execution role name is already configured for the StackSet and you aren't changing it.</p>"
                     }
                 },
                 "DeploymentTargets": {
@@ -17815,6 +18664,30 @@
                     "target": "com.amazonaws.cloudformation#ManagedExecution",
                     "traits": {
                         "smithy.api#documentation": "<p>Describes whether CloudFormation performs non-conflicting operations concurrently and queues\n      conflicting operations.</p>"
+                    }
+                },
+                "ExecutionRoleTemplateBody": {
+                    "target": "com.amazonaws.cloudformation#TemplateBody",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The body of the template that creates or updates a custom execution role in target accounts. This parameter applies only when the permissions model is <code>SERVICE_MANAGED</code>.</p>\n         <p>Conditional: Specify either <code>ExecutionRoleTemplateBody</code> or\n        <code>ExecutionRoleTemplateUrl</code>, but not both. If you don't specify either, CloudFormation\n      uses the default service-managed execution role in target accounts.</p>"
+                    }
+                },
+                "ExecutionRoleTemplateUrl": {
+                    "target": "com.amazonaws.cloudformation#TemplateURL",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The URL of an Amazon S3 object that contains the template that creates or updates a custom execution role in target accounts. This parameter applies only when the permissions model is <code>SERVICE_MANAGED</code>.</p>\n         <p>Conditional: Specify either <code>ExecutionRoleTemplateBody</code> or\n        <code>ExecutionRoleTemplateUrl</code>, but not both. If you don't specify either, CloudFormation\n      uses the default service-managed execution role in target accounts.</p>"
+                    }
+                },
+                "UseAdminExecutionRole": {
+                    "target": "com.amazonaws.cloudformation#UseAdminExecutionRoleNullable",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether CloudFormation uses the default service-managed execution role instead of a custom execution role in target accounts.\n      If you set this to <code>true</code>, CloudFormation ignores any custom execution role template specified in <code>ExecutionRoleTemplateBody</code> or <code>ExecutionRoleTemplateUrl</code>.</p>"
+                    }
+                },
+                "StackSetOutputBucket": {
+                    "target": "com.amazonaws.cloudformation#StackSetOutputBucket",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the Amazon S3 bucket that stores the execution role stack template body. CloudFormation uses this bucket only when you specify a custom execution role template.</p>"
                     }
                 }
             },
@@ -17888,6 +18761,9 @@
         },
         "com.amazonaws.cloudformation#Url": {
             "type": "string"
+        },
+        "com.amazonaws.cloudformation#UseAdminExecutionRoleNullable": {
+            "type": "boolean"
         },
         "com.amazonaws.cloudformation#UsePreviousTemplate": {
             "type": "boolean"
@@ -17967,6 +18843,23 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.cloudformation#ValidationException": {
+            "type": "structure",
+            "members": {
+                "Message": {
+                    "target": "com.amazonaws.cloudformation#ErrorMessage"
+                }
+            },
+            "traits": {
+                "aws.protocols#awsQueryError": {
+                    "code": "ValidationException",
+                    "httpResponseCode": 400
+                },
+                "smithy.api#documentation": "<p>The request isn't valid. For example, the type policy document doesn't meet the\n   requirements for <a>PutTypePolicy</a>.</p>",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 400
+            }
+        },
         "com.amazonaws.cloudformation#ValidationName": {
             "type": "string"
         },
@@ -18029,6 +18922,12 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "PRIVATE"
+                    }
+                },
+                "ORG": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ORG"
                     }
                 }
             }

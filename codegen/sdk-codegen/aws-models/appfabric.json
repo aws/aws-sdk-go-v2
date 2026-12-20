@@ -1203,7 +1203,7 @@
                 "firehoseStream": {
                     "target": "com.amazonaws.appfabric#FirehoseStream",
                     "traits": {
-                        "smithy.api#documentation": "<p>Contains information about an Amazon Kinesis Data Firehose delivery stream.</p>"
+                        "smithy.api#documentation": "<p>Contains information about an Amazon Data Firehose delivery stream.</p>"
                     }
                 }
             },
@@ -1327,7 +1327,7 @@
                     "name": "appfabric"
                 },
                 "aws.protocols#restJson1": {},
-                "smithy.api#documentation": "<p>Amazon Web Services AppFabric quickly connects software as a service (SaaS) applications across your\n         organization. This allows IT and security teams to easily manage and secure applications\n         using a standard schema, and employees can complete everyday tasks faster using generative\n         artificial intelligence (AI). You can use these APIs to complete AppFabric tasks, such as\n         setting up audit log ingestions or viewing user access. For more information about AppFabric,\n         including the required permissions to use the service, see the <a href=\"https://docs.aws.amazon.com/appfabric/latest/adminguide/\">Amazon Web Services AppFabric Administration Guide</a>. For more\n         information about using the Command Line Interface (CLI) to manage your\n         AppFabric resources, see the <a href=\"https://docs.aws.amazon.com/cli/latest/reference/appfabric/index.html\">AppFabric section of the CLI\n            Reference</a>.</p>",
+                "smithy.api#documentation": "<p>\n            Amazon Web Services AppFabric quickly connects software as a service (SaaS) applications across your\n         organization. This allows IT and security teams to easily manage and secure applications\n         using a standard schema, and employees can complete everyday tasks faster using generative\n         artificial intelligence (AI). You can use these APIs to complete AppFabric tasks, such as\n         setting up audit log ingestions or viewing user access. For more information about AppFabric,\n         including the required permissions to use the service, see the <a href=\"https://docs.aws.amazon.com/appfabric/latest/adminguide/\">\n               Amazon Web Services AppFabric Administration Guide</a>. For more\n         information about using the Command Line Interface (CLI) to manage your\n         AppFabric resources, see the <a href=\"https://docs.aws.amazon.com/cli/latest/reference/appfabric/index.html\">AppFabric section of the CLI\n            Reference</a>.</p>",
                 "smithy.api#title": "AppFabric",
                 "smithy.rules#endpointBdd": {
                     "version": "1.1",
@@ -2145,13 +2145,13 @@
                 "streamName": {
                     "target": "com.amazonaws.appfabric#String64",
                     "traits": {
-                        "smithy.api#documentation": "<p>The name of the Amazon Kinesis Data Firehose delivery stream.</p>",
+                        "smithy.api#documentation": "<p>The name of the Amazon Data Firehose delivery stream.</p>",
                         "smithy.api#required": {}
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>Contains information about an Amazon Kinesis Data Firehose delivery stream.</p>"
+                "smithy.api#documentation": "<p>Contains information about an Amazon Data Firehose delivery stream.</p>"
             }
         },
         "com.amazonaws.appfabric#Format": {

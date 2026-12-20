@@ -199,6 +199,7 @@ func TestUpdateResponseSnapshot_GetLifecyclePolicies(t *testing.T) {
 				},
 				PolicyType:    types.PolicyTypeValues("EBS_SNAPSHOT_MANAGEMENT"),
 				DefaultPolicy: ptr.Bool(true),
+				PolicyClass:   types.PolicyClassValues("MULTI_AVAILABILITY_ZONE_POLICY"),
 			},
 			{
 				PolicyId:    ptr.String("__PolicyId__"),
@@ -209,6 +210,7 @@ func TestUpdateResponseSnapshot_GetLifecyclePolicies(t *testing.T) {
 				},
 				PolicyType:    types.PolicyTypeValues("EBS_SNAPSHOT_MANAGEMENT"),
 				DefaultPolicy: ptr.Bool(true),
+				PolicyClass:   types.PolicyClassValues("MULTI_AVAILABILITY_ZONE_POLICY"),
 			},
 		},
 	}
@@ -638,6 +640,20 @@ func TestUpdateResponseSnapshot_GetLifecyclePolicy(t *testing.T) {
 						TargetRegion: ptr.String("__TargetRegion__"),
 					},
 				},
+				CrossRegionCopyConfiguration: &types.CrossRegionCopyConfiguration{
+					CopyInterval: &types.CopyInterval{
+						Interval:     ptr.Int32(1),
+						IntervalUnit: types.CopyIntervalUnitValues("HOURS"),
+					},
+					Destinations: []types.CrossRegionCopyTarget{
+						{
+							TargetRegion: ptr.String("__TargetRegion__"),
+						},
+						{
+							TargetRegion: ptr.String("__TargetRegion__"),
+						},
+					},
+				},
 				ExtendDeletion: ptr.Bool(true),
 				Exclusions: &types.Exclusions{
 					ExcludeBootVolumes: ptr.Bool(true),
@@ -662,6 +678,7 @@ func TestUpdateResponseSnapshot_GetLifecyclePolicy(t *testing.T) {
 			},
 			PolicyArn:     ptr.String("__PolicyArn__"),
 			DefaultPolicy: ptr.Bool(true),
+			PolicyClass:   types.PolicyClassValues("MULTI_AVAILABILITY_ZONE_POLICY"),
 		},
 	}
 	proto := restjson1.New(schemas.Dlm_20180112)

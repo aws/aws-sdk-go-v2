@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetConsoleScreenshotResponse><imageData>__ImageData__</imageData><instanceId>__InstanceId__</instanceId></GetConsoleScreenshotResponse>

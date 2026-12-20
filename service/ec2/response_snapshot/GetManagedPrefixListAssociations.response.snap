@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetManagedPrefixListAssociationsResponse><nextToken>__NextToken__</nextToken><prefixListAssociationSet><item><resourceId>__ResourceId__</resourceId><resourceOwner>__ResourceOwner__</resourceOwner></item><item><resourceId>__ResourceId__</resourceId><resourceOwner>__ResourceOwner__</resourceOwner></item></prefixListAssociationSet></GetManagedPrefixListAssociationsResponse>

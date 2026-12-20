@@ -4,7 +4,9 @@ package marketplacediscovery
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/marketplacediscovery/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/marketplacediscovery/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -32,13 +34,28 @@ type GetProductInput struct {
 	// This member is required.
 	ProductId *string
 
-	// A BCP 47 language tag or comma-separated priority list specifying the preferred
-	// locale for response content. See Locale for supported values, constraints,
-	// fallback behavior, and the default locale. If omitted, the service returns
-	// content in the default locale.
+	// The preferred locale for response content, as a Best Current Practice 47 (BCP
+	// 47) language tag or a comma-separated priority list of language tags. See Locale
+	// for supported values, constraints, fallback behavior, and the default locale. If
+	// you omit this field, the service returns content in the default locale.
 	Locale *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetProductInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetProductInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetProductInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Locale != nil {
+		s.WriteString(schemas.GetProductInput_locale, *v.Locale)
+	}
+	if v.ProductId != nil {
+		s.WriteString(schemas.GetProductInput_productId, *v.ProductId)
+	}
 }
 
 type GetProductOutput struct {
@@ -48,18 +65,19 @@ type GetProductOutput struct {
 	// This member is required.
 	Catalog *string
 
-	// The categories used to classify this product into logical groups.
+	// The categories that classify this product into logical groups.
 	//
 	// This member is required.
 	Categories []types.Category
 
-	// Indicates whether the product is deployed on AWS infrastructure.
+	// Specifies whether the product is deployed on AWS infrastructure.
 	//
 	// This member is required.
 	DeployedOnAws types.DeployedOnAwsStatus
 
 	// A summary of fulfillment options available for deploying or accessing the
-	// product, such as AMI, SaaS, or Container.
+	// product, such as Amazon Machine Image (AMI), Software as a Service (SaaS), or
+	// Container.
 	//
 	// This member is required.
 	FulfillmentOptionSummaries []types.FulfillmentOptionSummary
@@ -105,6 +123,13 @@ type GetProductOutput struct {
 	// This member is required.
 	PromotionalMedia []types.PromotionalMedia
 
+	// Indicators describing purchase characteristics of this product, such as whether
+	// you can subscribe to it or use it without a subscription. The list is empty when
+	// no special purchase conditions apply.
+	//
+	// This member is required.
+	PurchaseIndicators []types.PurchaseIndicator
+
 	// Resources that provide further information about using the product or
 	// requesting support, such as documentation links, support contacts, and usage
 	// instructions.
@@ -112,8 +137,8 @@ type GetProductOutput struct {
 	// This member is required.
 	Resources []types.Resource
 
-	// Engagement options available to potential buyers, such as requesting a private
-	// offer or requesting a demo.
+	// The engagement options available to you, such as buying now, requesting a
+	// private offer, or requesting a demo.
 	//
 	// This member is required.
 	SellerEngagements []types.SellerEngagement
@@ -123,9 +148,9 @@ type GetProductOutput struct {
 	// This member is required.
 	ShortDescription *string
 
-	// The locale of the returned content. Indicates whether the response contains
-	// content in the requested locale, or fell back to the default locale. See Locale
-	// for details.
+	// The locale of the returned content. This value indicates whether the response
+	// contains content in the requested locale or fell back to the default locale. See
+	// Locale for details.
 	Locale *string
 
 	// Metadata pertaining to the operation's result.
@@ -134,13 +159,127 @@ type GetProductOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetProductOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetProductOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetProductOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Catalog != nil {
+		s.WriteString(schemas.GetProductOutput_catalog, *v.Catalog)
+	}
+	if v.Categories != nil {
+		serializeCategoryList(s, schemas.GetProductOutput_categories, v.Categories)
+	}
+	if v.DeployedOnAws != "" {
+		s.WriteString(schemas.GetProductOutput_deployedOnAws, string(v.DeployedOnAws))
+	}
+	if v.FulfillmentOptionSummaries != nil {
+		serializeFulfillmentOptionSummaryList(s, schemas.GetProductOutput_fulfillmentOptionSummaries, v.FulfillmentOptionSummaries)
+	}
+	if v.Highlights != nil {
+		serializeHighlightList(s, schemas.GetProductOutput_highlights, v.Highlights)
+	}
+	if v.ListingId != nil {
+		s.WriteString(schemas.GetProductOutput_listingId, *v.ListingId)
+	}
+	if v.Locale != nil {
+		s.WriteString(schemas.GetProductOutput_locale, *v.Locale)
+	}
+	if v.LogoThumbnailUrl != nil {
+		s.WriteString(schemas.GetProductOutput_logoThumbnailUrl, *v.LogoThumbnailUrl)
+	}
+	if v.LongDescription != nil {
+		s.WriteString(schemas.GetProductOutput_longDescription, *v.LongDescription)
+	}
+	if v.Manufacturer != nil {
+		s.WriteStruct(schemas.GetProductOutput_manufacturer)
+		v.Manufacturer.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ProductId != nil {
+		s.WriteString(schemas.GetProductOutput_productId, *v.ProductId)
+	}
+	if v.ProductName != nil {
+		s.WriteString(schemas.GetProductOutput_productName, *v.ProductName)
+	}
+	if v.PromotionalMedia != nil {
+		serializePromotionalMediaList(s, schemas.GetProductOutput_promotionalMedia, v.PromotionalMedia)
+	}
+	if v.PurchaseIndicators != nil {
+		serializePurchaseIndicatorList(s, schemas.GetProductOutput_purchaseIndicators, v.PurchaseIndicators)
+	}
+	if v.Resources != nil {
+		serializeResourceList(s, schemas.GetProductOutput_resources, v.Resources)
+	}
+	if v.SellerEngagements != nil {
+		serializeSellerEngagementList(s, schemas.GetProductOutput_sellerEngagements, v.SellerEngagements)
+	}
+	if v.ShortDescription != nil {
+		s.WriteString(schemas.GetProductOutput_shortDescription, *v.ShortDescription)
+	}
+}
+func (v *GetProductOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetProductOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetProductOutput_catalog:
+			v.Catalog = new(string)
+			return d.ReadString(schemas.GetProductOutput_catalog, v.Catalog)
+		case schemas.GetProductOutput_categories:
+			return deserializeCategoryList(d, schemas.GetProductOutput_categories, &v.Categories)
+		case schemas.GetProductOutput_deployedOnAws:
+			var ev string
+			if err := d.ReadString(schemas.GetProductOutput_deployedOnAws, &ev); err != nil {
+				return err
+			}
+			v.DeployedOnAws = types.DeployedOnAwsStatus(ev)
+			return nil
+		case schemas.GetProductOutput_fulfillmentOptionSummaries:
+			return deserializeFulfillmentOptionSummaryList(d, schemas.GetProductOutput_fulfillmentOptionSummaries, &v.FulfillmentOptionSummaries)
+		case schemas.GetProductOutput_highlights:
+			return deserializeHighlightList(d, schemas.GetProductOutput_highlights, &v.Highlights)
+		case schemas.GetProductOutput_listingId:
+			v.ListingId = new(string)
+			return d.ReadString(schemas.GetProductOutput_listingId, v.ListingId)
+		case schemas.GetProductOutput_locale:
+			v.Locale = new(string)
+			return d.ReadString(schemas.GetProductOutput_locale, v.Locale)
+		case schemas.GetProductOutput_logoThumbnailUrl:
+			v.LogoThumbnailUrl = new(string)
+			return d.ReadString(schemas.GetProductOutput_logoThumbnailUrl, v.LogoThumbnailUrl)
+		case schemas.GetProductOutput_longDescription:
+			v.LongDescription = new(string)
+			return d.ReadString(schemas.GetProductOutput_longDescription, v.LongDescription)
+		case schemas.GetProductOutput_manufacturer:
+			v.Manufacturer = &types.SellerInformation{}
+			return v.Manufacturer.Deserialize(d)
+		case schemas.GetProductOutput_productId:
+			v.ProductId = new(string)
+			return d.ReadString(schemas.GetProductOutput_productId, v.ProductId)
+		case schemas.GetProductOutput_productName:
+			v.ProductName = new(string)
+			return d.ReadString(schemas.GetProductOutput_productName, v.ProductName)
+		case schemas.GetProductOutput_promotionalMedia:
+			return deserializePromotionalMediaList(d, schemas.GetProductOutput_promotionalMedia, &v.PromotionalMedia)
+		case schemas.GetProductOutput_purchaseIndicators:
+			return deserializePurchaseIndicatorList(d, schemas.GetProductOutput_purchaseIndicators, &v.PurchaseIndicators)
+		case schemas.GetProductOutput_resources:
+			return deserializeResourceList(d, schemas.GetProductOutput_resources, &v.Resources)
+		case schemas.GetProductOutput_sellerEngagements:
+			return deserializeSellerEngagementList(d, schemas.GetProductOutput_sellerEngagements, &v.SellerEngagements)
+		case schemas.GetProductOutput_shortDescription:
+			v.ShortDescription = new(string)
+			return d.ReadString(schemas.GetProductOutput_shortDescription, v.ShortDescription)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetProductMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetProduct{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetProduct, schemas.GetProductInput, schemas.GetProductOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetProduct{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetProduct, schemas.GetProductInput, schemas.GetProductOutput), output: &GetProductOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

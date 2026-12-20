@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	"github.com/aws/smithy-go/ptr"
@@ -47,6 +48,17 @@ type GetAccessGrantsInstanceInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetAccessGrantsInstanceInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetAccessGrantsInstanceRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetAccessGrantsInstanceInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.GetAccessGrantsInstanceRequest_AccountId, *v.AccountId)
+	}
+}
 func (in *GetAccessGrantsInstanceInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -97,13 +109,62 @@ type GetAccessGrantsInstanceOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetAccessGrantsInstanceOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetAccessGrantsInstanceResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetAccessGrantsInstanceOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessGrantsInstanceArn != nil {
+		s.WriteString(schemas.GetAccessGrantsInstanceResult_AccessGrantsInstanceArn, *v.AccessGrantsInstanceArn)
+	}
+	if v.AccessGrantsInstanceId != nil {
+		s.WriteString(schemas.GetAccessGrantsInstanceResult_AccessGrantsInstanceId, *v.AccessGrantsInstanceId)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.GetAccessGrantsInstanceResult_CreatedAt, *v.CreatedAt)
+	}
+	if v.IdentityCenterApplicationArn != nil {
+		s.WriteString(schemas.GetAccessGrantsInstanceResult_IdentityCenterApplicationArn, *v.IdentityCenterApplicationArn)
+	}
+	if v.IdentityCenterArn != nil {
+		s.WriteString(schemas.GetAccessGrantsInstanceResult_IdentityCenterArn, *v.IdentityCenterArn)
+	}
+	if v.IdentityCenterInstanceArn != nil {
+		s.WriteString(schemas.GetAccessGrantsInstanceResult_IdentityCenterInstanceArn, *v.IdentityCenterInstanceArn)
+	}
+}
+func (v *GetAccessGrantsInstanceOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetAccessGrantsInstanceResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetAccessGrantsInstanceResult_AccessGrantsInstanceArn:
+			v.AccessGrantsInstanceArn = new(string)
+			return d.ReadString(schemas.GetAccessGrantsInstanceResult_AccessGrantsInstanceArn, v.AccessGrantsInstanceArn)
+		case schemas.GetAccessGrantsInstanceResult_AccessGrantsInstanceId:
+			v.AccessGrantsInstanceId = new(string)
+			return d.ReadString(schemas.GetAccessGrantsInstanceResult_AccessGrantsInstanceId, v.AccessGrantsInstanceId)
+		case schemas.GetAccessGrantsInstanceResult_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetAccessGrantsInstanceResult_CreatedAt, v.CreatedAt)
+		case schemas.GetAccessGrantsInstanceResult_IdentityCenterApplicationArn:
+			v.IdentityCenterApplicationArn = new(string)
+			return d.ReadString(schemas.GetAccessGrantsInstanceResult_IdentityCenterApplicationArn, v.IdentityCenterApplicationArn)
+		case schemas.GetAccessGrantsInstanceResult_IdentityCenterArn:
+			v.IdentityCenterArn = new(string)
+			return d.ReadString(schemas.GetAccessGrantsInstanceResult_IdentityCenterArn, v.IdentityCenterArn)
+		case schemas.GetAccessGrantsInstanceResult_IdentityCenterInstanceArn:
+			v.IdentityCenterInstanceArn = new(string)
+			return d.ReadString(schemas.GetAccessGrantsInstanceResult_IdentityCenterInstanceArn, v.IdentityCenterInstanceArn)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetAccessGrantsInstanceMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetAccessGrantsInstance{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetAccessGrantsInstance, schemas.GetAccessGrantsInstanceRequest, schemas.GetAccessGrantsInstanceResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetAccessGrantsInstance{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetAccessGrantsInstance, schemas.GetAccessGrantsInstanceRequest, schemas.GetAccessGrantsInstanceResult), output: &GetAccessGrantsInstanceOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

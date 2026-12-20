@@ -43,7 +43,8 @@ type GetDecryptedAPIKeyInput struct {
 	APIKey *string
 
 	// Specifies whether this is for a global resource type, such as a Amazon
-	// CloudFront distribution. For an Amplify application, use CLOUDFRONT .
+	// CloudFront distribution. For an Amplify or Amazon Web Services Amplify Gen 3
+	// application, use CLOUDFRONT .
 	//
 	// To work with CloudFront, you must also specify the Region US East (N. Virginia)
 	// as follows:
@@ -98,7 +99,9 @@ func (v *GetDecryptedAPIKeyOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreationTimestamp != nil {
 		s.WriteTime(schemas.GetDecryptedAPIKeyResponse_CreationTimestamp, *v.CreationTimestamp)
 	}
-	serializeTokenDomains(s, schemas.GetDecryptedAPIKeyResponse_TokenDomains, v.TokenDomains)
+	if v.TokenDomains != nil {
+		serializeTokenDomains(s, schemas.GetDecryptedAPIKeyResponse_TokenDomains, v.TokenDomains)
+	}
 }
 func (v *GetDecryptedAPIKeyOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GetDecryptedAPIKeyResponse, func(s *smithy.Schema) error {

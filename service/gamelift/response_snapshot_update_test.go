@@ -434,6 +434,7 @@ func TestUpdateResponseSnapshot_CreateContainerGroupDefinition(t *testing.T) {
 						types.LinuxCapability("AUDIT_CONTROL"),
 					},
 				},
+				Vcpu: ptr.Float64(1.0),
 			},
 			SupportContainerDefinitions: []types.SupportContainerDefinition{
 				{
@@ -869,6 +870,18 @@ func TestUpdateResponseSnapshot_CreateGameSessionQueue(t *testing.T) {
 			},
 			CustomEventData:    ptr.String("__CustomEventData__"),
 			NotificationTarget: ptr.String("__NotificationTarget__"),
+			LogConfiguration: &types.GameSessionQueueLogConfiguration{
+				DeliveryDestinations: []types.LogDeliveryDestination{
+					{
+						LogDestination: types.LogDeliveryDestinationType("CLOUDWATCH"),
+						DestinationArn: ptr.String("__DestinationArn__"),
+					},
+					{
+						LogDestination: types.LogDeliveryDestinationType("CLOUDWATCH"),
+						DestinationArn: ptr.String("__DestinationArn__"),
+					},
+				},
+			},
 		},
 	}
 	proto := rpcv2.NewCBOR(schemas.GameLift)
@@ -1877,6 +1890,7 @@ func TestUpdateResponseSnapshot_DescribeContainerGroupDefinition(t *testing.T) {
 						types.LinuxCapability("AUDIT_CONTROL"),
 					},
 				},
+				Vcpu: ptr.Float64(1.0),
 			},
 			SupportContainerDefinitions: []types.SupportContainerDefinition{
 				{
@@ -2991,6 +3005,18 @@ func TestUpdateResponseSnapshot_DescribeGameSessionQueues(t *testing.T) {
 				},
 				CustomEventData:    ptr.String("__CustomEventData__"),
 				NotificationTarget: ptr.String("__NotificationTarget__"),
+				LogConfiguration: &types.GameSessionQueueLogConfiguration{
+					DeliveryDestinations: []types.LogDeliveryDestination{
+						{
+							LogDestination: types.LogDeliveryDestinationType("CLOUDWATCH"),
+							DestinationArn: ptr.String("__DestinationArn__"),
+						},
+						{
+							LogDestination: types.LogDeliveryDestinationType("CLOUDWATCH"),
+							DestinationArn: ptr.String("__DestinationArn__"),
+						},
+					},
+				},
 			},
 			{
 				Name:                ptr.String("__Name__"),
@@ -3032,6 +3058,18 @@ func TestUpdateResponseSnapshot_DescribeGameSessionQueues(t *testing.T) {
 				},
 				CustomEventData:    ptr.String("__CustomEventData__"),
 				NotificationTarget: ptr.String("__NotificationTarget__"),
+				LogConfiguration: &types.GameSessionQueueLogConfiguration{
+					DeliveryDestinations: []types.LogDeliveryDestination{
+						{
+							LogDestination: types.LogDeliveryDestinationType("CLOUDWATCH"),
+							DestinationArn: ptr.String("__DestinationArn__"),
+						},
+						{
+							LogDestination: types.LogDeliveryDestinationType("CLOUDWATCH"),
+							DestinationArn: ptr.String("__DestinationArn__"),
+						},
+					},
+				},
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -4355,6 +4393,7 @@ func TestUpdateResponseSnapshot_ListContainerGroupDefinitionVersions(t *testing.
 							types.LinuxCapability("AUDIT_CONTROL"),
 						},
 					},
+					Vcpu: ptr.Float64(1.0),
 				},
 				SupportContainerDefinitions: []types.SupportContainerDefinition{
 					{
@@ -4568,6 +4607,7 @@ func TestUpdateResponseSnapshot_ListContainerGroupDefinitionVersions(t *testing.
 							types.LinuxCapability("AUDIT_CONTROL"),
 						},
 					},
+					Vcpu: ptr.Float64(1.0),
 				},
 				SupportContainerDefinitions: []types.SupportContainerDefinition{
 					{
@@ -4807,6 +4847,7 @@ func TestUpdateResponseSnapshot_ListContainerGroupDefinitions(t *testing.T) {
 							types.LinuxCapability("AUDIT_CONTROL"),
 						},
 					},
+					Vcpu: ptr.Float64(1.0),
 				},
 				SupportContainerDefinitions: []types.SupportContainerDefinition{
 					{
@@ -5020,6 +5061,7 @@ func TestUpdateResponseSnapshot_ListContainerGroupDefinitions(t *testing.T) {
 							types.LinuxCapability("AUDIT_CONTROL"),
 						},
 					},
+					Vcpu: ptr.Float64(1.0),
 				},
 				SupportContainerDefinitions: []types.SupportContainerDefinition{
 					{
@@ -6638,6 +6680,7 @@ func TestUpdateResponseSnapshot_UpdateContainerGroupDefinition(t *testing.T) {
 						types.LinuxCapability("AUDIT_CONTROL"),
 					},
 				},
+				Vcpu: ptr.Float64(1.0),
 			},
 			SupportContainerDefinitions: []types.SupportContainerDefinition{
 				{
@@ -7069,6 +7112,18 @@ func TestUpdateResponseSnapshot_UpdateGameSessionQueue(t *testing.T) {
 			},
 			CustomEventData:    ptr.String("__CustomEventData__"),
 			NotificationTarget: ptr.String("__NotificationTarget__"),
+			LogConfiguration: &types.GameSessionQueueLogConfiguration{
+				DeliveryDestinations: []types.LogDeliveryDestination{
+					{
+						LogDestination: types.LogDeliveryDestinationType("CLOUDWATCH"),
+						DestinationArn: ptr.String("__DestinationArn__"),
+					},
+					{
+						LogDestination: types.LogDeliveryDestinationType("CLOUDWATCH"),
+						DestinationArn: ptr.String("__DestinationArn__"),
+					},
+				},
+			},
 		},
 	}
 	proto := rpcv2.NewCBOR(schemas.GameLift)

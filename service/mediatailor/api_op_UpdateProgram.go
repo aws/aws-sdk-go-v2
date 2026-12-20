@@ -50,6 +50,12 @@ type UpdateProgramInput struct {
 	// The list of AudienceMedia defined in program.
 	AudienceMedia []types.AudienceMedia
 
+	// The SCTE-35 marker configuration for the program. To emit program start and end
+	// boundary markers in the output manifests, specify ProgramStartEndMarkers .
+	// Omitting Scte35Markers removes any existing marker configuration from the
+	// program.
+	Scte35Markers *types.Scte35Markers
+
 	noSmithyDocumentSerde
 }
 
@@ -60,8 +66,12 @@ func (v *UpdateProgramInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *UpdateProgramInput) SerializeMembers(s smithy.ShapeSerializer) {
-	serialize__listOfAdBreak(s, schemas.UpdateProgramRequest_AdBreaks, v.AdBreaks)
-	serialize__listOfAudienceMedia(s, schemas.UpdateProgramRequest_AudienceMedia, v.AudienceMedia)
+	if v.AdBreaks != nil {
+		serialize__listOfAdBreak(s, schemas.UpdateProgramRequest_AdBreaks, v.AdBreaks)
+	}
+	if v.AudienceMedia != nil {
+		serialize__listOfAudienceMedia(s, schemas.UpdateProgramRequest_AudienceMedia, v.AudienceMedia)
+	}
 	if v.ChannelName != nil {
 		s.WriteString(schemas.UpdateProgramRequest_ChannelName, *v.ChannelName)
 	}
@@ -71,6 +81,11 @@ func (v *UpdateProgramInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ScheduleConfiguration != nil {
 		s.WriteStruct(schemas.UpdateProgramRequest_ScheduleConfiguration)
 		v.ScheduleConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Scte35Markers != nil {
+		s.WriteStruct(schemas.UpdateProgramRequest_Scte35Markers)
+		v.Scte35Markers.SerializeMembers(s)
 		s.CloseStruct()
 	}
 }
@@ -90,6 +105,9 @@ func (v *UpdateProgramInput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.UpdateProgramRequest_ScheduleConfiguration:
 			v.ScheduleConfiguration = &types.UpdateProgramScheduleConfiguration{}
 			return v.ScheduleConfiguration.Deserialize(d)
+		case schemas.UpdateProgramRequest_Scte35Markers:
+			v.Scte35Markers = &types.Scte35Markers{}
+			return v.Scte35Markers.Deserialize(d)
 		}
 		return nil
 	})
@@ -127,6 +145,9 @@ type UpdateProgramOutput struct {
 	// The scheduled start time for this Program.
 	ScheduledStartTime *time.Time
 
+	// The SCTE-35 marker configuration for the program, if configured.
+	Scte35Markers *types.Scte35Markers
+
 	// The name to assign to the source location for this program.
 	SourceLocationName *string
 
@@ -153,11 +174,15 @@ func (v *UpdateProgramOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *UpdateProgramOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serialize__listOfAdBreak(s, schemas.UpdateProgramResponse_AdBreaks, v.AdBreaks)
+	if v.AdBreaks != nil {
+		serialize__listOfAdBreak(s, schemas.UpdateProgramResponse_AdBreaks, v.AdBreaks)
+	}
 	if v.Arn != nil {
 		s.WriteString(schemas.UpdateProgramResponse_Arn, *v.Arn)
 	}
-	serialize__listOfAudienceMedia(s, schemas.UpdateProgramResponse_AudienceMedia, v.AudienceMedia)
+	if v.AudienceMedia != nil {
+		serialize__listOfAudienceMedia(s, schemas.UpdateProgramResponse_AudienceMedia, v.AudienceMedia)
+	}
 	if v.ChannelName != nil {
 		s.WriteString(schemas.UpdateProgramResponse_ChannelName, *v.ChannelName)
 	}
@@ -181,10 +206,17 @@ func (v *UpdateProgramOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ScheduledStartTime != nil {
 		s.WriteTime(schemas.UpdateProgramResponse_ScheduledStartTime, *v.ScheduledStartTime)
 	}
+	if v.Scte35Markers != nil {
+		s.WriteStruct(schemas.UpdateProgramResponse_Scte35Markers)
+		v.Scte35Markers.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.SourceLocationName != nil {
 		s.WriteString(schemas.UpdateProgramResponse_SourceLocationName, *v.SourceLocationName)
 	}
-	serialize__mapOf__string(s, schemas.UpdateProgramResponse_Tags, v.Tags)
+	if v.Tags != nil {
+		serialize__mapOf__string(s, schemas.UpdateProgramResponse_Tags, v.Tags)
+	}
 	if v.VodSourceName != nil {
 		s.WriteString(schemas.UpdateProgramResponse_VodSourceName, *v.VodSourceName)
 	}
@@ -220,6 +252,9 @@ func (v *UpdateProgramOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.UpdateProgramResponse_ScheduledStartTime:
 			v.ScheduledStartTime = new(time.Time)
 			return d.ReadTime(schemas.UpdateProgramResponse_ScheduledStartTime, v.ScheduledStartTime)
+		case schemas.UpdateProgramResponse_Scte35Markers:
+			v.Scte35Markers = &types.Scte35Markers{}
+			return v.Scte35Markers.Deserialize(d)
 		case schemas.UpdateProgramResponse_SourceLocationName:
 			v.SourceLocationName = new(string)
 			return d.ReadString(schemas.UpdateProgramResponse_SourceLocationName, v.SourceLocationName)

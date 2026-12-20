@@ -53,7 +53,8 @@ type GetSampledRequestsInput struct {
 	RuleMetricName *string
 
 	// Specifies whether this is for a global resource type, such as a Amazon
-	// CloudFront distribution. For an Amplify application, use CLOUDFRONT .
+	// CloudFront distribution. For an Amplify or Amazon Web Services Amplify Gen 3
+	// application, use CLOUDFRONT .
 	//
 	// To work with CloudFront, you must also specify the Region US East (N. Virginia)
 	// as follows:
@@ -146,7 +147,9 @@ func (v *GetSampledRequestsOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.PopulationSize != 0 {
 		s.WriteInt64(schemas.GetSampledRequestsResponse_PopulationSize, v.PopulationSize)
 	}
-	serializeSampledHTTPRequests(s, schemas.GetSampledRequestsResponse_SampledRequests, v.SampledRequests)
+	if v.SampledRequests != nil {
+		serializeSampledHTTPRequests(s, schemas.GetSampledRequestsResponse_SampledRequests, v.SampledRequests)
+	}
 	if v.TimeWindow != nil {
 		s.WriteStruct(schemas.GetSampledRequestsResponse_TimeWindow)
 		v.TimeWindow.SerializeMembers(s)

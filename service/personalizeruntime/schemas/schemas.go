@@ -7,429 +7,401 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var GetActionRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "GetActionRecommendations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/action-recommendations",
-	Code: 200})
-
-var GetPersonalizedRanking = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "GetPersonalizedRanking",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/personalize-ranking",
-	Code: 200})
-
-var GetRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "GetRecommendations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/recommendations",
-	Code: 200})
-
-var _AmazonPersonalizeRuntime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "AmazonPersonalizeRuntime",
-}, smithy.ShapeTypeService, 0)
-
-var AmazonPersonalizeRuntime = smithy.NewServiceSchema(_AmazonPersonalizeRuntime, "2018-05-22")
-
-var _ActionID = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "ActionID",
-}, smithy.ShapeTypeString, 0)
-
-var _ActionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "ActionList",
-}, smithy.ShapeTypeList, 1)
-var _ActionList_member *smithy.Schema
-
-var _Arn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "Arn",
-}, smithy.ShapeTypeString, 0)
-
-var _AttributeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "AttributeName",
-}, smithy.ShapeTypeString, 0)
-
-var _AttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "AttributeValue",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _ColumnName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "ColumnName",
-}, smithy.ShapeTypeString, 0)
-
-var _ColumnNamesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "ColumnNamesList",
-}, smithy.ShapeTypeList, 1)
-var _ColumnNamesList_member *smithy.Schema
-
-var _ColumnValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "ColumnValue",
-}, smithy.ShapeTypeString, 0)
-
-var _Context = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "Context",
-}, smithy.ShapeTypeMap, 2)
-var _Context_key *smithy.Schema
-
-var _Context_value *smithy.Schema
-
-var _DatasetType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "DatasetType",
-}, smithy.ShapeTypeString, 0)
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _FilterAttributeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "FilterAttributeName",
-}, smithy.ShapeTypeString, 0)
-
-var _FilterAttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "FilterAttributeValue",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _FilterValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "FilterValues",
-}, smithy.ShapeTypeMap, 2)
-var _FilterValues_key *smithy.Schema
-
-var _FilterValues_value *smithy.Schema
-
-var _InputList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "InputList",
-}, smithy.ShapeTypeList, 1)
-var _InputList_member *smithy.Schema
-
-var InvalidInputException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "InvalidInputException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidInputException_message *smithy.Schema
-
-var _ItemID = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "ItemID",
-}, smithy.ShapeTypeString, 0)
-
-var _ItemList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "ItemList",
-}, smithy.ShapeTypeList, 1)
-var _ItemList_member *smithy.Schema
-
-var _Metadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "Metadata",
-}, smithy.ShapeTypeMap, 2, &smithytraits.Sensitive{})
-var _Metadata_key *smithy.Schema
-
-var _Metadata_value *smithy.Schema
-
-var _MetadataColumns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "MetadataColumns",
-}, smithy.ShapeTypeMap, 2)
-var _MetadataColumns_key *smithy.Schema
-
-var _MetadataColumns_value *smithy.Schema
-
-var _Name = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "Name",
-}, smithy.ShapeTypeString, 0)
-
-var _NumResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "NumResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _PercentPromotedItems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "PercentPromotedItems",
-}, smithy.ShapeTypeInteger, 0)
-
-var PredictedAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "PredictedAction",
-}, smithy.ShapeTypeStructure, 2)
-var PredictedAction_actionId *smithy.Schema
-
-var PredictedAction_score *smithy.Schema
-
-var PredictedItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "PredictedItem",
-}, smithy.ShapeTypeStructure, 5)
-var PredictedItem_itemId *smithy.Schema
-
-var PredictedItem_score *smithy.Schema
-
-var PredictedItem_promotionName *smithy.Schema
-
-var PredictedItem_metadata *smithy.Schema
-
-var PredictedItem_reason *smithy.Schema
-
-var Promotion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "Promotion",
-}, smithy.ShapeTypeStructure, 4)
-var Promotion_name *smithy.Schema
-
-var Promotion_percentPromotedItems *smithy.Schema
-
-var Promotion_filterArn *smithy.Schema
-
-var Promotion_filterValues *smithy.Schema
-
-var _PromotionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "PromotionList",
-}, smithy.ShapeTypeList, 1)
-var _PromotionList_member *smithy.Schema
-
-var _Reason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "Reason",
-}, smithy.ShapeTypeString, 0)
-
-var _ReasonList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "ReasonList",
-}, smithy.ShapeTypeList, 1)
-var _ReasonList_member *smithy.Schema
-
-var _RecommendationID = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "RecommendationID",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var _Score = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "Score",
-}, smithy.ShapeTypeDouble, 0)
-
-var _UserID = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "UserID",
-}, smithy.ShapeTypeString, 0)
-
-var GetActionRecommendationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "GetActionRecommendationsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var GetActionRecommendationsRequest_campaignArn *smithy.Schema
-
-var GetActionRecommendationsRequest_userId *smithy.Schema
-
-var GetActionRecommendationsRequest_numResults *smithy.Schema
-
-var GetActionRecommendationsRequest_filterArn *smithy.Schema
-
-var GetActionRecommendationsRequest_filterValues *smithy.Schema
-
-var GetActionRecommendationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "GetActionRecommendationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetActionRecommendationsResponse_actionList *smithy.Schema
-
-var GetActionRecommendationsResponse_recommendationId *smithy.Schema
-
-var GetPersonalizedRankingRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "GetPersonalizedRankingRequest",
-}, smithy.ShapeTypeStructure, 7)
-var GetPersonalizedRankingRequest_campaignArn *smithy.Schema
-
-var GetPersonalizedRankingRequest_inputList *smithy.Schema
-
-var GetPersonalizedRankingRequest_userId *smithy.Schema
-
-var GetPersonalizedRankingRequest_context *smithy.Schema
-
-var GetPersonalizedRankingRequest_filterArn *smithy.Schema
-
-var GetPersonalizedRankingRequest_filterValues *smithy.Schema
-
-var GetPersonalizedRankingRequest_metadataColumns *smithy.Schema
-
-var GetPersonalizedRankingResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "GetPersonalizedRankingResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetPersonalizedRankingResponse_personalizedRanking *smithy.Schema
-
-var GetPersonalizedRankingResponse_recommendationId *smithy.Schema
-
-var GetRecommendationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "GetRecommendationsRequest",
-}, smithy.ShapeTypeStructure, 10)
-var GetRecommendationsRequest_campaignArn *smithy.Schema
-
-var GetRecommendationsRequest_itemId *smithy.Schema
-
-var GetRecommendationsRequest_userId *smithy.Schema
-
-var GetRecommendationsRequest_numResults *smithy.Schema
-
-var GetRecommendationsRequest_context *smithy.Schema
-
-var GetRecommendationsRequest_filterArn *smithy.Schema
-
-var GetRecommendationsRequest_filterValues *smithy.Schema
-
-var GetRecommendationsRequest_recommenderArn *smithy.Schema
-
-var GetRecommendationsRequest_promotions *smithy.Schema
-
-var GetRecommendationsRequest_metadataColumns *smithy.Schema
-
-var GetRecommendationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeruntime",
-	Name:      "GetRecommendationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetRecommendationsResponse_itemList *smithy.Schema
-
-var GetRecommendationsResponse_recommendationId *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	PredictedAction_actionId = PredictedAction.AddMember("actionId", _ActionID)
-
-	PredictedAction_score = PredictedAction.AddMember("score", _Score)
-
-	_ActionList_member = _ActionList.AddMember("member", PredictedAction)
-
-	_ColumnNamesList_member = _ColumnNamesList.AddMember("member", _ColumnName)
-
-	_Context_key = _Context.AddMember("key", _AttributeName)
-
-	_Context_value = _Context.AddMember("value", _AttributeValue)
-
-	_FilterValues_key = _FilterValues.AddMember("key", _FilterAttributeName)
-
-	_FilterValues_value = _FilterValues.AddMember("value", _FilterAttributeValue)
-
-	_InputList_member = _InputList.AddMember("member", _ItemID)
-
-	InvalidInputException_message = InvalidInputException.AddMember("message", _ErrorMessage)
-
-	_Metadata_key = _Metadata.AddMember("key", _ColumnName)
-
-	_Metadata_value = _Metadata.AddMember("value", _ColumnValue)
-
-	_ReasonList_member = _ReasonList.AddMember("member", _Reason)
-
-	PredictedItem_itemId = PredictedItem.AddMember("itemId", _ItemID)
-
-	PredictedItem_score = PredictedItem.AddMember("score", _Score)
-
-	PredictedItem_promotionName = PredictedItem.AddMember("promotionName", _Name)
-
-	PredictedItem_metadata = PredictedItem.AddMember("metadata", _Metadata)
-
-	PredictedItem_reason = PredictedItem.AddMember("reason", _ReasonList)
-
-	_ItemList_member = _ItemList.AddMember("member", PredictedItem)
-
-	_MetadataColumns_key = _MetadataColumns.AddMember("key", _DatasetType)
-
-	_MetadataColumns_value = _MetadataColumns.AddMember("value", _ColumnNamesList)
-
-	Promotion_name = Promotion.AddMember("name", _Name)
-
-	Promotion_percentPromotedItems = Promotion.AddMember("percentPromotedItems", _PercentPromotedItems)
-
-	Promotion_filterArn = Promotion.AddMember("filterArn", _Arn)
-
-	Promotion_filterValues = Promotion.AddMember("filterValues", _FilterValues)
-
-	_PromotionList_member = _PromotionList.AddMember("member", Promotion)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", _ErrorMessage)
-
-	GetActionRecommendationsRequest_campaignArn = GetActionRecommendationsRequest.AddMember("campaignArn", _Arn)
-
-	GetActionRecommendationsRequest_userId = GetActionRecommendationsRequest.AddMember("userId", _UserID)
-
-	GetActionRecommendationsRequest_numResults = GetActionRecommendationsRequest.AddMember("numResults", _NumResults)
-
-	GetActionRecommendationsRequest_filterArn = GetActionRecommendationsRequest.AddMember("filterArn", _Arn)
-
-	GetActionRecommendationsRequest_filterValues = GetActionRecommendationsRequest.AddMember("filterValues", _FilterValues)
-
-	GetActionRecommendationsResponse_actionList = GetActionRecommendationsResponse.AddMember("actionList", _ActionList)
-
-	GetActionRecommendationsResponse_recommendationId = GetActionRecommendationsResponse.AddMember("recommendationId", _RecommendationID)
-
-	GetPersonalizedRankingRequest_campaignArn = GetPersonalizedRankingRequest.AddMember("campaignArn", _Arn)
-
-	GetPersonalizedRankingRequest_inputList = GetPersonalizedRankingRequest.AddMember("inputList", _InputList)
-
-	GetPersonalizedRankingRequest_userId = GetPersonalizedRankingRequest.AddMember("userId", _UserID)
-
-	GetPersonalizedRankingRequest_context = GetPersonalizedRankingRequest.AddMember("context", _Context)
-
-	GetPersonalizedRankingRequest_filterArn = GetPersonalizedRankingRequest.AddMember("filterArn", _Arn)
-
-	GetPersonalizedRankingRequest_filterValues = GetPersonalizedRankingRequest.AddMember("filterValues", _FilterValues)
-
-	GetPersonalizedRankingRequest_metadataColumns = GetPersonalizedRankingRequest.AddMember("metadataColumns", _MetadataColumns)
-
-	GetPersonalizedRankingResponse_personalizedRanking = GetPersonalizedRankingResponse.AddMember("personalizedRanking", _ItemList)
-
-	GetPersonalizedRankingResponse_recommendationId = GetPersonalizedRankingResponse.AddMember("recommendationId", _RecommendationID)
-
-	GetRecommendationsRequest_campaignArn = GetRecommendationsRequest.AddMember("campaignArn", _Arn)
-
-	GetRecommendationsRequest_itemId = GetRecommendationsRequest.AddMember("itemId", _ItemID)
-
-	GetRecommendationsRequest_userId = GetRecommendationsRequest.AddMember("userId", _UserID)
-
-	GetRecommendationsRequest_numResults = GetRecommendationsRequest.AddMember("numResults", _NumResults)
-
-	GetRecommendationsRequest_context = GetRecommendationsRequest.AddMember("context", _Context)
-
-	GetRecommendationsRequest_filterArn = GetRecommendationsRequest.AddMember("filterArn", _Arn)
-
-	GetRecommendationsRequest_filterValues = GetRecommendationsRequest.AddMember("filterValues", _FilterValues)
-
-	GetRecommendationsRequest_recommenderArn = GetRecommendationsRequest.AddMember("recommenderArn", _Arn)
-
-	GetRecommendationsRequest_promotions = GetRecommendationsRequest.AddMember("promotions", _PromotionList)
-
-	GetRecommendationsRequest_metadataColumns = GetRecommendationsRequest.AddMember("metadataColumns", _MetadataColumns)
-
-	GetRecommendationsResponse_itemList = GetRecommendationsResponse.AddMember("itemList", _ItemList)
-
-	GetRecommendationsResponse_recommendationId = GetRecommendationsResponse.AddMember("recommendationId", _RecommendationID)
-
+const ns = "com.amazonaws.personalizeruntime"
+
+const (
+	kx = smithy.ShapeTypeDouble
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eq00P,
+	eW6rY,
+	e22OO,
+	e25sB,
+	eB3GH,
+	elTWH, e3IQv,
+	ec9eP,
+	eZPlI,
+	ee00n,
+	eNqph,
+	eRe98, e3SLA,
+	euouM,
+	eAs7N, eXwrw, e33mI,
+	ecUUN,
+	euPT3,
+	eoPtb,
+	ebIOU,
+	eCagl, eukSn, e9gAQ,
+	e0863, eQAIg,
+	eHciu, etWCw,
+	e7UB4,
+	ec2F1, e6ORq,
+	eAobr, erDg5, emqdo,
+	ez5P0, epTZf, eDgoW,
+	eLDAO,
+	eYvjd,
+	e5cbN,
+	eZ5z1, e4jzd, erqhx,
+	eEInZ, e3qRj, eKXTZ, eL6U9, ex89L, elkUq,
+	ecyJr, ez964, ed607, etgtR, ec7LC,
+	eEofk, exHL0,
+	eciLx,
+	eV66p, ei0pL,
+	e2J9K,
+	evunP, ezfzD,
+	egdSR,
+	ef6lb,
+	eftSU, eJ8hQ, eOplh, evfgB, eIPpr, e82Uc,
+	e1yVN, eZ0mP, eyYiz,
+	eByZl, eEFUw, e8eTi, ehRc2, eeXMz, e2t9r, etaW2, e7f8l,
+	eP7tm, eB03G, e8e1K,
+	eOqxF, e12IB, ed7YU, eBK5r, e3lFI, eaph1, e3I0B, eyDaz, eX7g0, efWSG, eZPrw,
+	eLGN7, efUWa, eL1gx smithy.SchemaExtensions
+
+var iq00P = n("GetActionRecommendations")
+var iW6rY = n("GetPersonalizedRanking")
+var i22OO = n("GetRecommendations")
+var i25sB = n("AmazonPersonalizeRuntime")
+var iB3GH = n("ActionID")
+var ilTWH = n("ActionList")
+var ic9eP = n("Arn")
+var iZPlI = n("AttributeName")
+var ie00n = n("AttributeValue")
+var iNqph = n("ColumnName")
+var iRe98 = n("ColumnNamesList")
+var iuouM = n("ColumnValue")
+var iAs7N = n("Context")
+var icUUN = n("DatasetType")
+var iuPT3 = n("ErrorMessage")
+var ioPtb = n("FilterAttributeName")
+var ibIOU = n("FilterAttributeValue")
+var iCagl = n("FilterValues")
+var i0863 = n("InputList")
+var iHciu = n("InvalidInputException")
+var i7UB4 = n("ItemID")
+var ic2F1 = n("ItemList")
+var iAobr = n("Metadata")
+var iz5P0 = n("MetadataColumns")
+var iLDAO = n("Name")
+var iYvjd = n("NumResults")
+var i5cbN = n("PercentPromotedItems")
+var iZ5z1 = n("PredictedAction")
+var iEInZ = n("PredictedItem")
+var icyJr = n("Promotion")
+var iEofk = n("PromotionList")
+var iciLx = n("Reason")
+var iV66p = n("ReasonList")
+var i2J9K = n("RecommendationID")
+var ivunP = n("ResourceNotFoundException")
+var igdSR = n("Score")
+var if6lb = n("UserID")
+var iftSU = n("GetActionRecommendationsRequest")
+var i1yVN = n("GetActionRecommendationsResponse")
+var iByZl = n("GetPersonalizedRankingRequest")
+var iP7tm = n("GetPersonalizedRankingResponse")
+var iOqxF = n("GetRecommendationsRequest")
+var iLGN7 = n("GetRecommendationsResponse")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/action-recommendations",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/personalize-ranking",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/recommendations",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mlTWH = l(&s3IQv)
+var mRe98 = l(&s3SLA)
+var mAs7N = l(&sXwrw, &s33mI)
+var mCagl = l(&sukSn, &s9gAQ)
+var m0863 = l(&sQAIg)
+var mHciu = l(&stWCw)
+var mc2F1 = l(&s6ORq)
+var mAobr = l(&srDg5, &smqdo)
+var mz5P0 = l(&spTZf, &sDgoW)
+var mZ5z1 = l(&s4jzd, &srqhx)
+var mEInZ = l(&s3qRj, &sKXTZ, &sL6U9, &sx89L, &slkUq)
+var mcyJr = l(&sz964, &sd607, &stgtR, &sc7LC)
+var mEofk = l(&sxHL0)
+var mV66p = l(&si0pL)
+var mvunP = l(&szfzD)
+var mftSU = l(&sJ8hQ, &sOplh, &svfgB, &sIPpr, &s82Uc)
+var m1yVN = l(&sZ0mP, &syYiz)
+var mByZl = l(&sEFUw, &s8eTi, &shRc2, &seXMz, &s2t9r, &staW2, &s7f8l)
+var mP7tm = l(&sB03G, &s8e1K)
+var mOqxF = lh(&hOqxF, &s12IB, &sd7YU, &sBK5r, &s3lFI, &saph1, &s3I0B, &syDaz, &sX7g0, &sfWSG, &sZPrw)
+var mLGN7 = l(&sfUWa, &sL1gx)
+
+var hOqxF = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 4, 0, 0, 0, 1, 0, 0, 0, 0, 10, 0, 0, 8, 0, 0, 0, 0, 0, 9, 0, 0, 0,
+	6, 5, 2, 0, 7, 3, 0, 0,
+}}
+
+var sq00P = s(&iq00P, nil, &t1, kO, &eq00P)
+var sW6rY = s(&iW6rY, nil, &t2, kO, &eW6rY)
+var s22OO = s(&i22OO, nil, &t3, kO, &e22OO)
+var s25sB = s(&i25sB, nil, nil, kV, &e25sB)
+var sB3GH = s(&iB3GH, nil, nil, ks, &eB3GH)
+var slTWH = s(&ilTWH, &mlTWH, nil, kL, &elTWH)
+var s3IQv = f("member", &iZ5z1, &mZ5z1, nil, kT, &e3IQv)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sZPlI = s(&iZPlI, nil, nil, ks, &eZPlI)
+var se00n = s(&ie00n, nil, &t4, ks, &ee00n)
+var sNqph = s(&iNqph, nil, nil, ks, &eNqph)
+var sRe98 = s(&iRe98, &mRe98, nil, kL, &eRe98)
+var s3SLA = f("member", &iNqph, nil, nil, ks, &e3SLA)
+var suouM = s(&iuouM, nil, nil, ks, &euouM)
+var sAs7N = s(&iAs7N, &mAs7N, nil, kM, &eAs7N)
+var sXwrw = f("key", &iZPlI, nil, nil, ks, &eXwrw)
+var s33mI = f("value", &ie00n, nil, &t5, ks, &e33mI)
+var scUUN = s(&icUUN, nil, nil, ks, &ecUUN)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var soPtb = s(&ioPtb, nil, nil, ks, &eoPtb)
+var sbIOU = s(&ibIOU, nil, &t4, ks, &ebIOU)
+var sCagl = s(&iCagl, &mCagl, nil, kM, &eCagl)
+var sukSn = f("key", &ioPtb, nil, nil, ks, &eukSn)
+var s9gAQ = f("value", &ibIOU, nil, &t5, ks, &e9gAQ)
+var s0863 = s(&i0863, &m0863, nil, kL, &e0863)
+var sQAIg = f("member", &i7UB4, nil, nil, ks, &eQAIg)
+var sHciu = s(&iHciu, &mHciu, &t6, kT, &eHciu)
+var stWCw = f("message", &iuPT3, nil, nil, ks, &etWCw)
+var s7UB4 = s(&i7UB4, nil, nil, ks, &e7UB4)
+var sc2F1 = s(&ic2F1, &mc2F1, nil, kL, &ec2F1)
+var s6ORq = f("member", &iEInZ, &mEInZ, nil, kT, &e6ORq)
+var sAobr = s(&iAobr, &mAobr, &t4, kM, &eAobr)
+var srDg5 = f("key", &iNqph, nil, nil, ks, &erDg5)
+var smqdo = f("value", &iuouM, nil, nil, ks, &emqdo)
+var sz5P0 = s(&iz5P0, &mz5P0, nil, kM, &ez5P0)
+var spTZf = f("key", &icUUN, nil, nil, ks, &epTZf)
+var sDgoW = f("value", &iRe98, &mRe98, nil, kL, &eDgoW)
+var sLDAO = s(&iLDAO, nil, nil, ks, &eLDAO)
+var sYvjd = s(&iYvjd, nil, nil, ki, &eYvjd)
+var s5cbN = s(&i5cbN, nil, nil, ki, &e5cbN)
+var sZ5z1 = s(&iZ5z1, &mZ5z1, nil, kT, &eZ5z1)
+var s4jzd = f("actionId", &iB3GH, nil, nil, ks, &e4jzd)
+var srqhx = f("score", &igdSR, nil, nil, kx, &erqhx)
+var sEInZ = s(&iEInZ, &mEInZ, nil, kT, &eEInZ)
+var s3qRj = f("itemId", &i7UB4, nil, nil, ks, &e3qRj)
+var sKXTZ = f("score", &igdSR, nil, nil, kx, &eKXTZ)
+var sL6U9 = f("promotionName", &iLDAO, nil, nil, ks, &eL6U9)
+var sx89L = f("metadata", &iAobr, &mAobr, &t5, kM, &ex89L)
+var slkUq = f("reason", &iV66p, &mV66p, nil, kL, &elkUq)
+var scyJr = s(&icyJr, &mcyJr, nil, kT, &ecyJr)
+var sz964 = f("name", &iLDAO, nil, nil, ks, &ez964)
+var sd607 = f("percentPromotedItems", &i5cbN, nil, nil, ki, &ed607)
+var stgtR = f("filterArn", &ic9eP, nil, nil, ks, &etgtR)
+var sc7LC = f("filterValues", &iCagl, &mCagl, nil, kM, &ec7LC)
+var sEofk = s(&iEofk, &mEofk, nil, kL, &eEofk)
+var sxHL0 = f("member", &icyJr, &mcyJr, nil, kT, &exHL0)
+var sciLx = s(&iciLx, nil, nil, ks, &eciLx)
+var sV66p = s(&iV66p, &mV66p, nil, kL, &eV66p)
+var si0pL = f("member", &iciLx, nil, nil, ks, &ei0pL)
+var s2J9K = s(&i2J9K, nil, nil, ks, &e2J9K)
+var svunP = s(&ivunP, &mvunP, &t7, kT, &evunP)
+var szfzD = f("message", &iuPT3, nil, nil, ks, &ezfzD)
+var sgdSR = s(&igdSR, nil, nil, kx, &egdSR)
+var sf6lb = s(&if6lb, nil, nil, ks, &ef6lb)
+var sftSU = s(&iftSU, &mftSU, nil, kT, &eftSU)
+var sJ8hQ = f("campaignArn", &ic9eP, nil, nil, ks, &eJ8hQ)
+var sOplh = f("userId", &if6lb, nil, nil, ks, &eOplh)
+var svfgB = f("numResults", &iYvjd, nil, nil, ki, &evfgB)
+var sIPpr = f("filterArn", &ic9eP, nil, nil, ks, &eIPpr)
+var s82Uc = f("filterValues", &iCagl, &mCagl, nil, kM, &e82Uc)
+var s1yVN = s(&i1yVN, &m1yVN, nil, kT, &e1yVN)
+var sZ0mP = f("actionList", &ilTWH, &mlTWH, nil, kL, &eZ0mP)
+var syYiz = f("recommendationId", &i2J9K, nil, nil, ks, &eyYiz)
+var sByZl = s(&iByZl, &mByZl, nil, kT, &eByZl)
+var sEFUw = f("campaignArn", &ic9eP, nil, nil, ks, &eEFUw)
+var s8eTi = f("inputList", &i0863, &m0863, nil, kL, &e8eTi)
+var shRc2 = f("userId", &if6lb, nil, nil, ks, &ehRc2)
+var seXMz = f("context", &iAs7N, &mAs7N, nil, kM, &eeXMz)
+var s2t9r = f("filterArn", &ic9eP, nil, nil, ks, &e2t9r)
+var staW2 = f("filterValues", &iCagl, &mCagl, nil, kM, &etaW2)
+var s7f8l = f("metadataColumns", &iz5P0, &mz5P0, nil, kM, &e7f8l)
+var sP7tm = s(&iP7tm, &mP7tm, nil, kT, &eP7tm)
+var sB03G = f("personalizedRanking", &ic2F1, &mc2F1, nil, kL, &eB03G)
+var s8e1K = f("recommendationId", &i2J9K, nil, nil, ks, &e8e1K)
+var sOqxF = s(&iOqxF, &mOqxF, nil, kT, &eOqxF)
+var s12IB = f("campaignArn", &ic9eP, nil, nil, ks, &e12IB)
+var sd7YU = f("itemId", &i7UB4, nil, nil, ks, &ed7YU)
+var sBK5r = f("userId", &if6lb, nil, nil, ks, &eBK5r)
+var s3lFI = f("numResults", &iYvjd, nil, nil, ki, &e3lFI)
+var saph1 = f("context", &iAs7N, &mAs7N, nil, kM, &eaph1)
+var s3I0B = f("filterArn", &ic9eP, nil, nil, ks, &e3I0B)
+var syDaz = f("filterValues", &iCagl, &mCagl, nil, kM, &eyDaz)
+var sX7g0 = f("recommenderArn", &ic9eP, nil, nil, ks, &eX7g0)
+var sfWSG = f("promotions", &iEofk, &mEofk, nil, kL, &efWSG)
+var sZPrw = f("metadataColumns", &iz5P0, &mz5P0, nil, kM, &eZPrw)
+var sLGN7 = s(&iLGN7, &mLGN7, nil, kT, &eLGN7)
+var sfUWa = f("itemList", &ic2F1, &mc2F1, nil, kL, &efUWa)
+var sL1gx = f("recommendationId", &i2J9K, nil, nil, ks, &eL1gx)
+
+var GetActionRecommendations = &sq00P
+
+var GetPersonalizedRanking = &sW6rY
+
+var GetRecommendations = &s22OO
+
+var _AmazonPersonalizeRuntime = &s25sB
+
+var _ActionID = &sB3GH
+
+var _ActionList = &slTWH
+var _ActionList_member = &s3IQv
+
+var _Arn = &sc9eP
+
+var _AttributeName = &sZPlI
+
+var _AttributeValue = &se00n
+
+var _ColumnName = &sNqph
+
+var _ColumnNamesList = &sRe98
+var _ColumnNamesList_member = &s3SLA
+
+var _ColumnValue = &suouM
+
+var _Context = &sAs7N
+var _Context_key = &sXwrw
+var _Context_value = &s33mI
+
+var _DatasetType = &scUUN
+
+var _ErrorMessage = &suPT3
+
+var _FilterAttributeName = &soPtb
+
+var _FilterAttributeValue = &sbIOU
+
+var _FilterValues = &sCagl
+var _FilterValues_key = &sukSn
+var _FilterValues_value = &s9gAQ
+
+var _InputList = &s0863
+var _InputList_member = &sQAIg
+
+var InvalidInputException = &sHciu
+var InvalidInputException_message = &stWCw
+
+var _ItemID = &s7UB4
+
+var _ItemList = &sc2F1
+var _ItemList_member = &s6ORq
+
+var _Metadata = &sAobr
+var _Metadata_key = &srDg5
+var _Metadata_value = &smqdo
+
+var _MetadataColumns = &sz5P0
+var _MetadataColumns_key = &spTZf
+var _MetadataColumns_value = &sDgoW
+
+var _Name = &sLDAO
+
+var _NumResults = &sYvjd
+
+var _PercentPromotedItems = &s5cbN
+
+var PredictedAction = &sZ5z1
+var PredictedAction_actionId = &s4jzd
+var PredictedAction_score = &srqhx
+
+var PredictedItem = &sEInZ
+var PredictedItem_itemId = &s3qRj
+var PredictedItem_score = &sKXTZ
+var PredictedItem_promotionName = &sL6U9
+var PredictedItem_metadata = &sx89L
+var PredictedItem_reason = &slkUq
+
+var Promotion = &scyJr
+var Promotion_name = &sz964
+var Promotion_percentPromotedItems = &sd607
+var Promotion_filterArn = &stgtR
+var Promotion_filterValues = &sc7LC
+
+var _PromotionList = &sEofk
+var _PromotionList_member = &sxHL0
+
+var _Reason = &sciLx
+
+var _ReasonList = &sV66p
+var _ReasonList_member = &si0pL
+
+var _RecommendationID = &s2J9K
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var _Score = &sgdSR
+
+var _UserID = &sf6lb
+
+var GetActionRecommendationsRequest = &sftSU
+var GetActionRecommendationsRequest_campaignArn = &sJ8hQ
+var GetActionRecommendationsRequest_userId = &sOplh
+var GetActionRecommendationsRequest_numResults = &svfgB
+var GetActionRecommendationsRequest_filterArn = &sIPpr
+var GetActionRecommendationsRequest_filterValues = &s82Uc
+
+var GetActionRecommendationsResponse = &s1yVN
+var GetActionRecommendationsResponse_actionList = &sZ0mP
+var GetActionRecommendationsResponse_recommendationId = &syYiz
+
+var GetPersonalizedRankingRequest = &sByZl
+var GetPersonalizedRankingRequest_campaignArn = &sEFUw
+var GetPersonalizedRankingRequest_inputList = &s8eTi
+var GetPersonalizedRankingRequest_userId = &shRc2
+var GetPersonalizedRankingRequest_context = &seXMz
+var GetPersonalizedRankingRequest_filterArn = &s2t9r
+var GetPersonalizedRankingRequest_filterValues = &staW2
+var GetPersonalizedRankingRequest_metadataColumns = &s7f8l
+
+var GetPersonalizedRankingResponse = &sP7tm
+var GetPersonalizedRankingResponse_personalizedRanking = &sB03G
+var GetPersonalizedRankingResponse_recommendationId = &s8e1K
+
+var GetRecommendationsRequest = &sOqxF
+var GetRecommendationsRequest_campaignArn = &s12IB
+var GetRecommendationsRequest_itemId = &sd7YU
+var GetRecommendationsRequest_userId = &sBK5r
+var GetRecommendationsRequest_numResults = &s3lFI
+var GetRecommendationsRequest_context = &saph1
+var GetRecommendationsRequest_filterArn = &s3I0B
+var GetRecommendationsRequest_filterValues = &syDaz
+var GetRecommendationsRequest_recommenderArn = &sX7g0
+var GetRecommendationsRequest_promotions = &sfWSG
+var GetRecommendationsRequest_metadataColumns = &sZPrw
+
+var GetRecommendationsResponse = &sLGN7
+var GetRecommendationsResponse_itemList = &sfUWa
+var GetRecommendationsResponse_recommendationId = &sL1gx
+
+var AmazonPersonalizeRuntime = &smithy.ServiceSchema{Schema: &s25sB, Version: "2018-05-22"}

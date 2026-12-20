@@ -29,6 +29,11 @@ import (
 // encountered errors are reported in the errors list. The response returns an
 // HTTP status code of 200 even when some jobs encountered errors, so check the
 // errors list. Jobs that can't be found are treated as successfully processed.
+//
+// This operation requires batch:CancelJob permission for each job in the request.
+// There is no separate batch:CancelJobs IAM action. If a caller's IAM policy
+// grants batch:CancelJob , they can use both the singular CancelJob and bulk CancelJobs
+// operations.
 func (c *Client) CancelJobs(ctx context.Context, params *CancelJobsInput, optFns ...func(*Options)) (*CancelJobsOutput, error) {
 	if params == nil {
 		params = &CancelJobsInput{}
@@ -71,7 +76,9 @@ func (v *CancelJobsInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CancelJobsInput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeStringList(s, schemas.CancelJobsRequest_jobs, v.Jobs)
+	if v.Jobs != nil {
+		serializeStringList(s, schemas.CancelJobsRequest_jobs, v.Jobs)
+	}
 	if v.Reason != nil {
 		s.WriteString(schemas.CancelJobsRequest_reason, *v.Reason)
 	}
@@ -106,8 +113,12 @@ func (v *CancelJobsOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CancelJobsOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCancelJobsErrorDetailList(s, schemas.CancelJobsResponse_errors, v.Errors)
-	serializeStringList(s, schemas.CancelJobsResponse_successful, v.Successful)
+	if v.Errors != nil {
+		serializeCancelJobsErrorDetailList(s, schemas.CancelJobsResponse_errors, v.Errors)
+	}
+	if v.Successful != nil {
+		serializeStringList(s, schemas.CancelJobsResponse_successful, v.Successful)
+	}
 }
 func (v *CancelJobsOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CancelJobsResponse, func(s *smithy.Schema) error {

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DeleteIpamPrefixListResolverResponse><ipamPrefixListResolver><addressFamily>ipv4</addressFamily><description>__Description__</description><ipamArn>__IpamArn__</ipamArn><ipamPrefixListResolverArn>__IpamPrefixListResolverArn__</ipamPrefixListResolverArn><ipamPrefixListResolverId>__IpamPrefixListResolverId__</ipamPrefixListResolverId><ipamRegion>__IpamRegion__</ipamRegion><lastVersionCreationStatus>pending</lastVersionCreationStatus><lastVersionCreationStatusMessage>__LastVersionCreationStatusMessage__</lastVersionCreationStatusMessage><ownerId>__OwnerId__</ownerId><state>create-in-progress</state><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></ipamPrefixListResolver></DeleteIpamPrefixListResolverResponse>

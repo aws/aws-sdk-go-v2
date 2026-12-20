@@ -4,5532 +4,4448 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AcceptResourceGroupingRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AcceptResourceGroupingRecommendations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/accept-resource-grouping-recommendations",
-	Code: 200})
-
-var AddDraftAppVersionResourceMappings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AddDraftAppVersionResourceMappings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/add-draft-app-version-resource-mappings",
-	Code: 200})
-
-var BatchUpdateRecommendationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "BatchUpdateRecommendationStatus",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/batch-update-recommendation-status",
-	Code: 200})
-
-var CreateApp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "CreateApp",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/create-app",
-	Code: 200})
-
-var CreateAppVersionAppComponent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "CreateAppVersionAppComponent",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/create-app-version-app-component",
-	Code: 200})
-
-var CreateAppVersionResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "CreateAppVersionResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/create-app-version-resource",
-	Code: 200})
-
-var CreateRecommendationTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "CreateRecommendationTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/create-recommendation-template",
-	Code: 200})
-
-var CreateResiliencyPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "CreateResiliencyPolicy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/create-resiliency-policy",
-	Code: 200})
-
-var DeleteApp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DeleteApp",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/delete-app",
-	Code: 200})
-
-var DeleteAppAssessment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DeleteAppAssessment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/delete-app-assessment",
-	Code: 200})
-
-var DeleteAppInputSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DeleteAppInputSource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/delete-app-input-source",
-	Code: 200})
-
-var DeleteAppVersionAppComponent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DeleteAppVersionAppComponent",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/delete-app-version-app-component",
-	Code: 200})
-
-var DeleteAppVersionResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DeleteAppVersionResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/delete-app-version-resource",
-	Code: 200})
-
-var DeleteRecommendationTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DeleteRecommendationTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/delete-recommendation-template",
-	Code: 200})
-
-var DeleteResiliencyPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DeleteResiliencyPolicy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/delete-resiliency-policy",
-	Code: 200})
-
-var DescribeApp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeApp",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/describe-app",
-	Code: 200})
-
-var DescribeAppAssessment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeAppAssessment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/describe-app-assessment",
-	Code: 200})
-
-var DescribeAppVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeAppVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/describe-app-version",
-	Code: 200})
-
-var DescribeAppVersionAppComponent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeAppVersionAppComponent",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/describe-app-version-app-component",
-	Code: 200})
-
-var DescribeAppVersionResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeAppVersionResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/describe-app-version-resource",
-	Code: 200})
-
-var DescribeAppVersionResourcesResolutionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeAppVersionResourcesResolutionStatus",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/describe-app-version-resources-resolution-status",
-	Code: 200})
-
-var DescribeAppVersionTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeAppVersionTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/describe-app-version-template",
-	Code: 200})
-
-var DescribeDraftAppVersionResourcesImportStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeDraftAppVersionResourcesImportStatus",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/describe-draft-app-version-resources-import-status",
-	Code: 200})
-
-var DescribeMetricsExport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeMetricsExport",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/describe-metrics-export",
-	Code: 200})
-
-var DescribeResiliencyPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeResiliencyPolicy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/describe-resiliency-policy",
-	Code: 200})
-
-var DescribeResourceGroupingRecommendationTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeResourceGroupingRecommendationTask",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/describe-resource-grouping-recommendation-task",
-	Code: 200})
-
-var ImportResourcesToDraftAppVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ImportResourcesToDraftAppVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/import-resources-to-draft-app-version",
-	Code: 200})
-
-var ListAlarmRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAlarmRecommendations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-alarm-recommendations",
-	Code: 200})
-
-var ListAppAssessmentComplianceDrifts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAppAssessmentComplianceDrifts",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-app-assessment-compliance-drifts",
-	Code: 200})
-
-var ListAppAssessmentResourceDrifts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAppAssessmentResourceDrifts",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-app-assessment-resource-drifts",
-	Code: 200})
-
-var ListAppAssessments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAppAssessments",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/list-app-assessments",
-	Code: 200})
-
-var ListAppComponentCompliances = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAppComponentCompliances",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-app-component-compliances",
-	Code: 200})
-
-var ListAppComponentRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAppComponentRecommendations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-app-component-recommendations",
-	Code: 200})
-
-var ListAppInputSources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAppInputSources",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-app-input-sources",
-	Code: 200})
-
-var ListApps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListApps",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/list-apps",
-	Code: 200})
-
-var ListAppVersionAppComponents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAppVersionAppComponents",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-app-version-app-components",
-	Code: 200})
-
-var ListAppVersionResourceMappings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAppVersionResourceMappings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-app-version-resource-mappings",
-	Code: 200})
-
-var ListAppVersionResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAppVersionResources",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-app-version-resources",
-	Code: 200})
-
-var ListAppVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAppVersions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-app-versions",
-	Code: 200})
-
-var ListMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListMetrics",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-metrics",
-	Code: 200})
-
-var ListRecommendationTemplates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListRecommendationTemplates",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/list-recommendation-templates",
-	Code: 200})
-
-var ListResiliencyPolicies = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListResiliencyPolicies",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/list-resiliency-policies",
-	Code: 200})
-
-var ListResourceGroupingRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListResourceGroupingRecommendations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/list-resource-grouping-recommendations",
-	Code: 200})
-
-var ListSopRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListSopRecommendations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-sop-recommendations",
-	Code: 200})
-
-var ListSuggestedResiliencyPolicies = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListSuggestedResiliencyPolicies",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/list-suggested-resiliency-policies",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var ListTestRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListTestRecommendations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-test-recommendations",
-	Code: 200})
-
-var ListUnsupportedAppVersionResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListUnsupportedAppVersionResources",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/list-unsupported-app-version-resources",
-	Code: 200})
-
-var PublishAppVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "PublishAppVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/publish-app-version",
-	Code: 200})
-
-var PutDraftAppVersionTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "PutDraftAppVersionTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/put-draft-app-version-template",
-	Code: 200})
-
-var RejectResourceGroupingRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "RejectResourceGroupingRecommendations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/reject-resource-grouping-recommendations",
-	Code: 200})
-
-var RemoveDraftAppVersionResourceMappings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "RemoveDraftAppVersionResourceMappings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/remove-draft-app-version-resource-mappings",
-	Code: 200})
-
-var ResolveAppVersionResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ResolveAppVersionResources",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/resolve-app-version-resources",
-	Code: 200})
-
-var StartAppAssessment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "StartAppAssessment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/start-app-assessment",
-	Code: 200})
-
-var StartMetricsExport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "StartMetricsExport",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/start-metrics-export",
-	Code: 200})
-
-var StartResourceGroupingRecommendationTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "StartResourceGroupingRecommendationTask",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/start-resource-grouping-recommendation-task",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var UpdateApp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "UpdateApp",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/update-app",
-	Code: 200})
-
-var UpdateAppVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "UpdateAppVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/update-app-version",
-	Code: 200})
-
-var UpdateAppVersionAppComponent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "UpdateAppVersionAppComponent",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/update-app-version-app-component",
-	Code: 200})
-
-var UpdateAppVersionResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "UpdateAppVersionResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/update-app-version-resource",
-	Code: 200})
-
-var UpdateResiliencyPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "UpdateResiliencyPolicy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/update-resiliency-policy",
-	Code: 200})
-
-var _AwsResilienceHub = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AwsResilienceHub",
-}, smithy.ShapeTypeService, 0)
-
-var AwsResilienceHub = smithy.NewServiceSchema(_AwsResilienceHub, "2020-04-30")
-
-var _AcceptGroupingRecommendationEntries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AcceptGroupingRecommendationEntries",
-}, smithy.ShapeTypeList, 1)
-var _AcceptGroupingRecommendationEntries_member *smithy.Schema
-
-var AcceptGroupingRecommendationEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AcceptGroupingRecommendationEntry",
-}, smithy.ShapeTypeStructure, 1)
-var AcceptGroupingRecommendationEntry_groupingRecommendationId *smithy.Schema
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_message *smithy.Schema
-
-var _AdditionalInfoMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AdditionalInfoMap",
-}, smithy.ShapeTypeMap, 2)
-var _AdditionalInfoMap_key *smithy.Schema
-
-var _AdditionalInfoMap_value *smithy.Schema
-
-var _AdditionalInfoValueList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AdditionalInfoValueList",
-}, smithy.ShapeTypeList, 1)
-var _AdditionalInfoValueList_member *smithy.Schema
-
-var Alarm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "Alarm",
-}, smithy.ShapeTypeStructure, 2)
-var Alarm_alarmArn *smithy.Schema
-
-var Alarm_source *smithy.Schema
-
-var AlarmRecommendation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AlarmRecommendation",
-}, smithy.ShapeTypeStructure, 10)
-var AlarmRecommendation_recommendationId *smithy.Schema
-
-var AlarmRecommendation_referenceId *smithy.Schema
-
-var AlarmRecommendation_name *smithy.Schema
-
-var AlarmRecommendation_description *smithy.Schema
-
-var AlarmRecommendation_type *smithy.Schema
-
-var AlarmRecommendation_appComponentName *smithy.Schema
-
-var AlarmRecommendation_items *smithy.Schema
-
-var AlarmRecommendation_prerequisite *smithy.Schema
-
-var AlarmRecommendation_appComponentNames *smithy.Schema
-
-var AlarmRecommendation_recommendationStatus *smithy.Schema
-
-var _AlarmRecommendationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AlarmRecommendationList",
-}, smithy.ShapeTypeList, 1)
-var _AlarmRecommendationList_member *smithy.Schema
-
-var _AlarmReferenceIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AlarmReferenceIdList",
-}, smithy.ShapeTypeList, 1)
-var _AlarmReferenceIdList_member *smithy.Schema
-
-var AlarmType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AlarmType",
-}, smithy.ShapeTypeEnum, 5)
-var AlarmType_METRIC *smithy.Schema
-
-var AlarmType_COMPOSITE *smithy.Schema
-
-var AlarmType_CANARY *smithy.Schema
-
-var AlarmType_LOGS *smithy.Schema
-
-var AlarmType_EVENT *smithy.Schema
-
-var App = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "App",
-}, smithy.ShapeTypeStructure, 19)
-var App_appArn *smithy.Schema
-
-var App_name *smithy.Schema
-
-var App_description *smithy.Schema
-
-var App_policyArn *smithy.Schema
-
-var App_creationTime *smithy.Schema
-
-var App_status *smithy.Schema
-
-var App_complianceStatus *smithy.Schema
-
-var App_lastAppComplianceEvaluationTime *smithy.Schema
-
-var App_resiliencyScore *smithy.Schema
-
-var App_lastResiliencyScoreEvaluationTime *smithy.Schema
-
-var App_tags *smithy.Schema
-
-var App_assessmentSchedule *smithy.Schema
-
-var App_permissionModel *smithy.Schema
-
-var App_eventSubscriptions *smithy.Schema
-
-var App_driftStatus *smithy.Schema
-
-var App_lastDriftEvaluationTime *smithy.Schema
-
-var App_rtoInSecs *smithy.Schema
-
-var App_rpoInSecs *smithy.Schema
-
-var App_awsApplicationArn *smithy.Schema
-
-var AppAssessment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AppAssessment",
-}, smithy.ShapeTypeStructure, 19)
-var AppAssessment_appArn *smithy.Schema
-
-var AppAssessment_appVersion *smithy.Schema
-
-var AppAssessment_invoker *smithy.Schema
-
-var AppAssessment_cost *smithy.Schema
-
-var AppAssessment_resiliencyScore *smithy.Schema
-
-var AppAssessment_compliance *smithy.Schema
-
-var AppAssessment_complianceStatus *smithy.Schema
-
-var AppAssessment_assessmentStatus *smithy.Schema
-
-var AppAssessment_startTime *smithy.Schema
-
-var AppAssessment_endTime *smithy.Schema
-
-var AppAssessment_message *smithy.Schema
-
-var AppAssessment_assessmentName *smithy.Schema
-
-var AppAssessment_assessmentArn *smithy.Schema
-
-var AppAssessment_policy *smithy.Schema
-
-var AppAssessment_tags *smithy.Schema
-
-var AppAssessment_resourceErrorsDetails *smithy.Schema
-
-var AppAssessment_versionName *smithy.Schema
-
-var AppAssessment_driftStatus *smithy.Schema
-
-var AppAssessment_summary *smithy.Schema
-
-var AppAssessmentScheduleType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AppAssessmentScheduleType",
-}, smithy.ShapeTypeEnum, 2)
-var AppAssessmentScheduleType_DISABLED *smithy.Schema
-
-var AppAssessmentScheduleType_DAILY *smithy.Schema
-
-var AppAssessmentSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AppAssessmentSummary",
-}, smithy.ShapeTypeStructure, 14)
-var AppAssessmentSummary_appArn *smithy.Schema
-
-var AppAssessmentSummary_appVersion *smithy.Schema
-
-var AppAssessmentSummary_assessmentStatus *smithy.Schema
-
-var AppAssessmentSummary_invoker *smithy.Schema
-
-var AppAssessmentSummary_startTime *smithy.Schema
-
-var AppAssessmentSummary_endTime *smithy.Schema
-
-var AppAssessmentSummary_message *smithy.Schema
-
-var AppAssessmentSummary_assessmentName *smithy.Schema
-
-var AppAssessmentSummary_assessmentArn *smithy.Schema
-
-var AppAssessmentSummary_complianceStatus *smithy.Schema
-
-var AppAssessmentSummary_cost *smithy.Schema
-
-var AppAssessmentSummary_resiliencyScore *smithy.Schema
-
-var AppAssessmentSummary_versionName *smithy.Schema
-
-var AppAssessmentSummary_driftStatus *smithy.Schema
-
-var _AppAssessmentSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AppAssessmentSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _AppAssessmentSummaryList_member *smithy.Schema
-
-var AppComplianceStatusType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AppComplianceStatusType",
-}, smithy.ShapeTypeEnum, 6)
-var AppComplianceStatusType_POLICY_BREACHED *smithy.Schema
-
-var AppComplianceStatusType_POLICY_MET *smithy.Schema
-
-var AppComplianceStatusType_NOT_ASSESSED *smithy.Schema
-
-var AppComplianceStatusType_CHANGES_DETECTED *smithy.Schema
-
-var AppComplianceStatusType_NOT_APPLICABLE *smithy.Schema
-
-var AppComplianceStatusType_MISSING_POLICY *smithy.Schema
-
-var AppComponent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AppComponent",
-}, smithy.ShapeTypeStructure, 4)
-var AppComponent_name *smithy.Schema
-
-var AppComponent_type *smithy.Schema
-
-var AppComponent_id *smithy.Schema
-
-var AppComponent_additionalInfo *smithy.Schema
-
-var AppComponentCompliance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AppComponentCompliance",
-}, smithy.ShapeTypeStructure, 6)
-var AppComponentCompliance_cost *smithy.Schema
-
-var AppComponentCompliance_appComponentName *smithy.Schema
-
-var AppComponentCompliance_compliance *smithy.Schema
-
-var AppComponentCompliance_message *smithy.Schema
-
-var AppComponentCompliance_status *smithy.Schema
-
-var AppComponentCompliance_resiliencyScore *smithy.Schema
-
-var _AppComponentList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AppComponentList",
-}, smithy.ShapeTypeList, 1)
-var _AppComponentList_member *smithy.Schema
-
-var _AppComponentNameList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AppComponentNameList",
-}, smithy.ShapeTypeList, 1)
-var _AppComponentNameList_member *smithy.Schema
-
-var AppDriftStatusType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AppDriftStatusType",
-}, smithy.ShapeTypeEnum, 3)
-var AppDriftStatusType_NOT_CHECKED *smithy.Schema
-
-var AppDriftStatusType_NOT_DETECTED *smithy.Schema
-
-var AppDriftStatusType_DETECTED *smithy.Schema
-
-var AppInputSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AppInputSource",
-}, smithy.ShapeTypeStructure, 6)
-var AppInputSource_sourceName *smithy.Schema
-
-var AppInputSource_importType *smithy.Schema
-
-var AppInputSource_sourceArn *smithy.Schema
-
-var AppInputSource_terraformSource *smithy.Schema
-
-var AppInputSource_resourceCount *smithy.Schema
-
-var AppInputSource_eksSourceClusterNamespace *smithy.Schema
-
-var _AppInputSourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AppInputSourceList",
-}, smithy.ShapeTypeList, 1)
-var _AppInputSourceList_member *smithy.Schema
-
-var AppStatusType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AppStatusType",
-}, smithy.ShapeTypeEnum, 2)
-var AppStatusType_ACTIVE *smithy.Schema
-
-var AppStatusType_DELETING *smithy.Schema
-
-var AppSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AppSummary",
-}, smithy.ShapeTypeStructure, 13)
-var AppSummary_appArn *smithy.Schema
-
-var AppSummary_name *smithy.Schema
-
-var AppSummary_description *smithy.Schema
-
-var AppSummary_creationTime *smithy.Schema
-
-var AppSummary_complianceStatus *smithy.Schema
-
-var AppSummary_resiliencyScore *smithy.Schema
-
-var AppSummary_assessmentSchedule *smithy.Schema
-
-var AppSummary_status *smithy.Schema
-
-var AppSummary_driftStatus *smithy.Schema
-
-var AppSummary_lastAppComplianceEvaluationTime *smithy.Schema
-
-var AppSummary_rtoInSecs *smithy.Schema
-
-var AppSummary_rpoInSecs *smithy.Schema
-
-var AppSummary_awsApplicationArn *smithy.Schema
-
-var _AppSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AppSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _AppSummaryList_member *smithy.Schema
-
-var _AppTemplateBody = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AppTemplateBody",
-}, smithy.ShapeTypeString, 0)
-
-var _AppVersionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AppVersionList",
-}, smithy.ShapeTypeList, 1)
-var _AppVersionList_member *smithy.Schema
-
-var AppVersionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AppVersionSummary",
-}, smithy.ShapeTypeStructure, 4)
-var AppVersionSummary_appVersion *smithy.Schema
-
-var AppVersionSummary_identifier *smithy.Schema
-
-var AppVersionSummary_creationTime *smithy.Schema
-
-var AppVersionSummary_versionName *smithy.Schema
-
-var _Arn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "Arn",
-}, smithy.ShapeTypeString, 0)
-
-var _ArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ArnList",
-}, smithy.ShapeTypeList, 1)
-var _ArnList_member *smithy.Schema
-
-var _AssessmentCompliance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AssessmentCompliance",
-}, smithy.ShapeTypeMap, 2)
-var _AssessmentCompliance_key *smithy.Schema
-
-var _AssessmentCompliance_value *smithy.Schema
-
-var AssessmentInvoker = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AssessmentInvoker",
-}, smithy.ShapeTypeEnum, 2)
-var AssessmentInvoker_USER *smithy.Schema
-
-var AssessmentInvoker_SYSTEM *smithy.Schema
-
-var AssessmentRiskRecommendation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AssessmentRiskRecommendation",
-}, smithy.ShapeTypeStructure, 3)
-var AssessmentRiskRecommendation_risk *smithy.Schema
-
-var AssessmentRiskRecommendation_recommendation *smithy.Schema
-
-var AssessmentRiskRecommendation_appComponents *smithy.Schema
-
-var _AssessmentRiskRecommendationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AssessmentRiskRecommendationList",
-}, smithy.ShapeTypeList, 1)
-var _AssessmentRiskRecommendationList_member *smithy.Schema
-
-var AssessmentStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AssessmentStatus",
-}, smithy.ShapeTypeEnum, 4)
-var AssessmentStatus_PENDING *smithy.Schema
-
-var AssessmentStatus_INPROGRESS *smithy.Schema
-
-var AssessmentStatus_FAILED *smithy.Schema
-
-var AssessmentStatus_SUCCESS *smithy.Schema
-
-var _AssessmentStatusList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AssessmentStatusList",
-}, smithy.ShapeTypeList, 1)
-var _AssessmentStatusList_member *smithy.Schema
-
-var AssessmentSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AssessmentSummary",
-}, smithy.ShapeTypeStructure, 2)
-var AssessmentSummary_summary *smithy.Schema
-
-var AssessmentSummary_riskRecommendations *smithy.Schema
-
-var _AwsRegion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AwsRegion",
-}, smithy.ShapeTypeString, 0)
-
-var _BatchUpdateRecommendationStatusFailedEntries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "BatchUpdateRecommendationStatusFailedEntries",
-}, smithy.ShapeTypeList, 1)
-var _BatchUpdateRecommendationStatusFailedEntries_member *smithy.Schema
-
-var BatchUpdateRecommendationStatusFailedEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "BatchUpdateRecommendationStatusFailedEntry",
-}, smithy.ShapeTypeStructure, 2)
-var BatchUpdateRecommendationStatusFailedEntry_entryId *smithy.Schema
-
-var BatchUpdateRecommendationStatusFailedEntry_errorMessage *smithy.Schema
-
-var _BatchUpdateRecommendationStatusSuccessfulEntries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "BatchUpdateRecommendationStatusSuccessfulEntries",
-}, smithy.ShapeTypeList, 1)
-var _BatchUpdateRecommendationStatusSuccessfulEntries_member *smithy.Schema
-
-var BatchUpdateRecommendationStatusSuccessfulEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "BatchUpdateRecommendationStatusSuccessfulEntry",
-}, smithy.ShapeTypeStructure, 6)
-var BatchUpdateRecommendationStatusSuccessfulEntry_entryId *smithy.Schema
-
-var BatchUpdateRecommendationStatusSuccessfulEntry_referenceId *smithy.Schema
-
-var BatchUpdateRecommendationStatusSuccessfulEntry_item *smithy.Schema
-
-var BatchUpdateRecommendationStatusSuccessfulEntry_excluded *smithy.Schema
-
-var BatchUpdateRecommendationStatusSuccessfulEntry_appComponentId *smithy.Schema
-
-var BatchUpdateRecommendationStatusSuccessfulEntry_excludeReason *smithy.Schema
-
-var _BooleanOptional = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "BooleanOptional",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _ClientToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ClientToken",
-}, smithy.ShapeTypeString, 0)
-
-var ComplianceDrift = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ComplianceDrift",
-}, smithy.ShapeTypeStructure, 10)
-var ComplianceDrift_entityId *smithy.Schema
-
-var ComplianceDrift_entityType *smithy.Schema
-
-var ComplianceDrift_driftType *smithy.Schema
-
-var ComplianceDrift_appId *smithy.Schema
-
-var ComplianceDrift_appVersion *smithy.Schema
-
-var ComplianceDrift_expectedReferenceId *smithy.Schema
-
-var ComplianceDrift_expectedValue *smithy.Schema
-
-var ComplianceDrift_actualReferenceId *smithy.Schema
-
-var ComplianceDrift_actualValue *smithy.Schema
-
-var ComplianceDrift_diffType *smithy.Schema
-
-var _ComplianceDriftList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ComplianceDriftList",
-}, smithy.ShapeTypeList, 1)
-var _ComplianceDriftList_member *smithy.Schema
-
-var ComplianceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ComplianceStatus",
-}, smithy.ShapeTypeEnum, 4)
-var ComplianceStatus_POLICY_BREACHED *smithy.Schema
-
-var ComplianceStatus_POLICY_MET *smithy.Schema
-
-var ComplianceStatus_NOT_APPLICABLE *smithy.Schema
-
-var ComplianceStatus_MISSING_POLICY *smithy.Schema
-
-var _ComponentCompliancesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ComponentCompliancesList",
-}, smithy.ShapeTypeList, 1)
-var _ComponentCompliancesList_member *smithy.Schema
-
-var ComponentRecommendation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ComponentRecommendation",
-}, smithy.ShapeTypeStructure, 3)
-var ComponentRecommendation_appComponentName *smithy.Schema
-
-var ComponentRecommendation_recommendationStatus *smithy.Schema
-
-var ComponentRecommendation_configRecommendations *smithy.Schema
-
-var _ComponentRecommendationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ComponentRecommendationList",
-}, smithy.ShapeTypeList, 1)
-var _ComponentRecommendationList_member *smithy.Schema
-
-var Condition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "Condition",
-}, smithy.ShapeTypeStructure, 3)
-var Condition_field *smithy.Schema
-
-var Condition_operator *smithy.Schema
-
-var Condition_value *smithy.Schema
-
-var _ConditionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ConditionList",
-}, smithy.ShapeTypeList, 1)
-var _ConditionList_member *smithy.Schema
-
-var ConditionOperatorType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ConditionOperatorType",
-}, smithy.ShapeTypeEnum, 6)
-var ConditionOperatorType_EQUALS *smithy.Schema
-
-var ConditionOperatorType_NOT_EQUALS *smithy.Schema
-
-var ConditionOperatorType_GREATER_THEN *smithy.Schema
-
-var ConditionOperatorType_GREATER_OR_EQUALS *smithy.Schema
-
-var ConditionOperatorType_LESS_THEN *smithy.Schema
-
-var ConditionOperatorType_LESS_OR_EQUALS *smithy.Schema
-
-var ConfigRecommendation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ConfigRecommendation",
-}, smithy.ShapeTypeStructure, 10)
-var ConfigRecommendation_cost *smithy.Schema
-
-var ConfigRecommendation_appComponentName *smithy.Schema
-
-var ConfigRecommendation_compliance *smithy.Schema
-
-var ConfigRecommendation_recommendationCompliance *smithy.Schema
-
-var ConfigRecommendation_optimizationType *smithy.Schema
-
-var ConfigRecommendation_name *smithy.Schema
-
-var ConfigRecommendation_description *smithy.Schema
-
-var ConfigRecommendation_suggestedChanges *smithy.Schema
-
-var ConfigRecommendation_haArchitecture *smithy.Schema
-
-var ConfigRecommendation_referenceId *smithy.Schema
-
-var _ConfigRecommendationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ConfigRecommendationList",
-}, smithy.ShapeTypeList, 1)
-var _ConfigRecommendationList_member *smithy.Schema
-
-var ConfigRecommendationOptimizationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ConfigRecommendationOptimizationType",
-}, smithy.ShapeTypeEnum, 6)
-var ConfigRecommendationOptimizationType_LEAST_COST *smithy.Schema
-
-var ConfigRecommendationOptimizationType_LEAST_CHANGE *smithy.Schema
-
-var ConfigRecommendationOptimizationType_BEST_AZ_RECOVERY *smithy.Schema
-
-var ConfigRecommendationOptimizationType_LEAST_ERRORS *smithy.Schema
-
-var ConfigRecommendationOptimizationType_BEST_ATTAINABLE *smithy.Schema
-
-var ConfigRecommendationOptimizationType_BEST_REGION_RECOVERY *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 409})
-var ConflictException_message *smithy.Schema
-
-var ConflictException_resourceId *smithy.Schema
-
-var ConflictException_resourceType *smithy.Schema
-
-var Cost = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "Cost",
-}, smithy.ShapeTypeStructure, 3)
-var Cost_amount *smithy.Schema
-
-var Cost_currency *smithy.Schema
-
-var Cost_frequency *smithy.Schema
-
-var CostFrequency = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "CostFrequency",
-}, smithy.ShapeTypeEnum, 4)
-var CostFrequency_HOURLY *smithy.Schema
-
-var CostFrequency_DAILY *smithy.Schema
-
-var CostFrequency_MONTHLY *smithy.Schema
-
-var CostFrequency_YEARLY *smithy.Schema
-
-var _CurrencyCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "CurrencyCode",
-}, smithy.ShapeTypeString, 0)
-
-var _CustomerId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "CustomerId",
-}, smithy.ShapeTypeString, 0)
-
-var DataLocationConstraint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DataLocationConstraint",
-}, smithy.ShapeTypeEnum, 3)
-var DataLocationConstraint_ANY_LOCATION *smithy.Schema
-
-var DataLocationConstraint_SAME_CONTINENT *smithy.Schema
-
-var DataLocationConstraint_SAME_COUNTRY *smithy.Schema
-
-var DifferenceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DifferenceType",
-}, smithy.ShapeTypeEnum, 3)
-var DifferenceType_NOT_EQUAL *smithy.Schema
-
-var DifferenceType_ADDED *smithy.Schema
-
-var DifferenceType_REMOVED *smithy.Schema
-
-var DisruptionCompliance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DisruptionCompliance",
-}, smithy.ShapeTypeStructure, 10)
-var DisruptionCompliance_achievableRtoInSecs *smithy.Schema
-
-var DisruptionCompliance_currentRtoInSecs *smithy.Schema
-
-var DisruptionCompliance_rtoReferenceId *smithy.Schema
-
-var DisruptionCompliance_rtoDescription *smithy.Schema
-
-var DisruptionCompliance_currentRpoInSecs *smithy.Schema
-
-var DisruptionCompliance_rpoReferenceId *smithy.Schema
-
-var DisruptionCompliance_rpoDescription *smithy.Schema
-
-var DisruptionCompliance_complianceStatus *smithy.Schema
-
-var DisruptionCompliance_achievableRpoInSecs *smithy.Schema
-
-var DisruptionCompliance_message *smithy.Schema
-
-var _DisruptionPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DisruptionPolicy",
-}, smithy.ShapeTypeMap, 2)
-var _DisruptionPolicy_key *smithy.Schema
-
-var _DisruptionPolicy_value *smithy.Schema
-
-var _DisruptionResiliencyScore = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DisruptionResiliencyScore",
-}, smithy.ShapeTypeMap, 2)
-var _DisruptionResiliencyScore_key *smithy.Schema
-
-var _DisruptionResiliencyScore_value *smithy.Schema
-
-var DisruptionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DisruptionType",
-}, smithy.ShapeTypeEnum, 4)
-var DisruptionType_SOFTWARE *smithy.Schema
-
-var DisruptionType_HARDWARE *smithy.Schema
-
-var DisruptionType_AZ *smithy.Schema
-
-var DisruptionType_REGION *smithy.Schema
-
-var _DocumentName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DocumentName",
-}, smithy.ShapeTypeString, 0)
-
-var _Double = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "Double",
-}, smithy.ShapeTypeDouble, 0)
-
-var DriftStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DriftStatus",
-}, smithy.ShapeTypeEnum, 3)
-var DriftStatus_NOT_CHECKED *smithy.Schema
-
-var DriftStatus_NOT_DETECTED *smithy.Schema
-
-var DriftStatus_DETECTED *smithy.Schema
-
-var DriftType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DriftType",
-}, smithy.ShapeTypeEnum, 2)
-var DriftType_APPLICATION_COMPLIANCE *smithy.Schema
-
-var DriftType_APP_COMPONENT_RESILIENCY_COMPLIANCE_STATUS *smithy.Schema
-
-var _EksNamespace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "EksNamespace",
-}, smithy.ShapeTypeString, 0)
-
-var _EksNamespaceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "EksNamespaceList",
-}, smithy.ShapeTypeList, 1)
-var _EksNamespaceList_member *smithy.Schema
-
-var EksSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "EksSource",
-}, smithy.ShapeTypeStructure, 2)
-var EksSource_eksClusterArn *smithy.Schema
-
-var EksSource_namespaces *smithy.Schema
-
-var EksSourceClusterNamespace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "EksSourceClusterNamespace",
-}, smithy.ShapeTypeStructure, 2)
-var EksSourceClusterNamespace_eksClusterArn *smithy.Schema
-
-var EksSourceClusterNamespace_namespace *smithy.Schema
-
-var _EksSourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "EksSourceList",
-}, smithy.ShapeTypeList, 1)
-var _EksSourceList_member *smithy.Schema
-
-var _EntityDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "EntityDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _EntityId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "EntityId",
-}, smithy.ShapeTypeString, 0)
-
-var _EntityName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "EntityName",
-}, smithy.ShapeTypeString, 0)
-
-var _EntityName255 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "EntityName255",
-}, smithy.ShapeTypeString, 0)
-
-var _EntityNameList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "EntityNameList",
-}, smithy.ShapeTypeList, 1)
-var _EntityNameList_member *smithy.Schema
-
-var _EntityVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "EntityVersion",
-}, smithy.ShapeTypeString, 0)
-
-var ErrorDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ErrorDetail",
-}, smithy.ShapeTypeStructure, 1)
-var ErrorDetail_errorMessage *smithy.Schema
-
-var _ErrorDetailList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ErrorDetailList",
-}, smithy.ShapeTypeList, 1)
-var _ErrorDetailList_member *smithy.Schema
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var EstimatedCostTier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "EstimatedCostTier",
-}, smithy.ShapeTypeEnum, 4)
-var EstimatedCostTier_L1 *smithy.Schema
-
-var EstimatedCostTier_L2 *smithy.Schema
-
-var EstimatedCostTier_L3 *smithy.Schema
-
-var EstimatedCostTier_L4 *smithy.Schema
-
-var EventSubscription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "EventSubscription",
-}, smithy.ShapeTypeStructure, 3)
-var EventSubscription_name *smithy.Schema
-
-var EventSubscription_eventType *smithy.Schema
-
-var EventSubscription_snsTopicArn *smithy.Schema
-
-var _EventSubscriptionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "EventSubscriptionList",
-}, smithy.ShapeTypeList, 1)
-var _EventSubscriptionList_member *smithy.Schema
-
-var EventType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "EventType",
-}, smithy.ShapeTypeEnum, 2)
-var EventType_SCHEDULED_ASSESSMENT_FAILURE *smithy.Schema
-
-var EventType_DRIFT_DETECTED *smithy.Schema
-
-var ExcludeRecommendationReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ExcludeRecommendationReason",
-}, smithy.ShapeTypeEnum, 3)
-var ExcludeRecommendationReason_ALREADY_IMPLEMENTED *smithy.Schema
-
-var ExcludeRecommendationReason_NOT_RELEVANT *smithy.Schema
-
-var ExcludeRecommendationReason_COMPLEXITY_OF_IMPLEMENTATION *smithy.Schema
-
-var Experiment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "Experiment",
-}, smithy.ShapeTypeStructure, 2)
-var Experiment_experimentArn *smithy.Schema
-
-var Experiment_experimentTemplateId *smithy.Schema
-
-var _FailedGroupingRecommendationEntries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "FailedGroupingRecommendationEntries",
-}, smithy.ShapeTypeList, 1)
-var _FailedGroupingRecommendationEntries_member *smithy.Schema
-
-var FailedGroupingRecommendationEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "FailedGroupingRecommendationEntry",
-}, smithy.ShapeTypeStructure, 2)
-var FailedGroupingRecommendationEntry_groupingRecommendationId *smithy.Schema
-
-var FailedGroupingRecommendationEntry_errorMessage *smithy.Schema
-
-var FailurePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "FailurePolicy",
-}, smithy.ShapeTypeStructure, 2)
-var FailurePolicy_rtoInSecs *smithy.Schema
-
-var FailurePolicy_rpoInSecs *smithy.Schema
-
-var Field = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "Field",
-}, smithy.ShapeTypeStructure, 2)
-var Field_name *smithy.Schema
-
-var Field_aggregation *smithy.Schema
-
-var FieldAggregationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "FieldAggregationType",
-}, smithy.ShapeTypeEnum, 5)
-var FieldAggregationType_MIN *smithy.Schema
-
-var FieldAggregationType_MAX *smithy.Schema
-
-var FieldAggregationType_SUM *smithy.Schema
-
-var FieldAggregationType_AVG *smithy.Schema
-
-var FieldAggregationType_COUNT *smithy.Schema
-
-var _FieldList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "FieldList",
-}, smithy.ShapeTypeList, 1)
-var _FieldList_member *smithy.Schema
-
-var GroupingAppComponent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "GroupingAppComponent",
-}, smithy.ShapeTypeStructure, 3)
-var GroupingAppComponent_appComponentId *smithy.Schema
-
-var GroupingAppComponent_appComponentType *smithy.Schema
-
-var GroupingAppComponent_appComponentName *smithy.Schema
-
-var GroupingRecommendation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "GroupingRecommendation",
-}, smithy.ShapeTypeStructure, 9)
-var GroupingRecommendation_groupingRecommendationId *smithy.Schema
-
-var GroupingRecommendation_groupingAppComponent *smithy.Schema
-
-var GroupingRecommendation_resources *smithy.Schema
-
-var GroupingRecommendation_score *smithy.Schema
-
-var GroupingRecommendation_recommendationReasons *smithy.Schema
-
-var GroupingRecommendation_status *smithy.Schema
-
-var GroupingRecommendation_confidenceLevel *smithy.Schema
-
-var GroupingRecommendation_creationTime *smithy.Schema
-
-var GroupingRecommendation_rejectionReason *smithy.Schema
-
-var GroupingRecommendationConfidenceLevel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "GroupingRecommendationConfidenceLevel",
-}, smithy.ShapeTypeEnum, 2)
-var GroupingRecommendationConfidenceLevel_HIGH *smithy.Schema
-
-var GroupingRecommendationConfidenceLevel_MEDIUM *smithy.Schema
-
-var _GroupingRecommendationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "GroupingRecommendationList",
-}, smithy.ShapeTypeList, 1)
-var _GroupingRecommendationList_member *smithy.Schema
-
-var GroupingRecommendationRejectionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "GroupingRecommendationRejectionReason",
-}, smithy.ShapeTypeEnum, 4)
-var GroupingRecommendationRejectionReason_DISTINCT_BUSINESS_PURPOSE *smithy.Schema
-
-var GroupingRecommendationRejectionReason_SEPARATE_DATA_CONCERN *smithy.Schema
-
-var GroupingRecommendationRejectionReason_DISTINCT_USER_GROUP_HANDLING *smithy.Schema
-
-var GroupingRecommendationRejectionReason_OTHER *smithy.Schema
-
-var GroupingRecommendationStatusType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "GroupingRecommendationStatusType",
-}, smithy.ShapeTypeEnum, 3)
-var GroupingRecommendationStatusType_ACCEPTED *smithy.Schema
-
-var GroupingRecommendationStatusType_REJECTED *smithy.Schema
-
-var GroupingRecommendationStatusType_PENDING_DECISION *smithy.Schema
-
-var GroupingResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "GroupingResource",
-}, smithy.ShapeTypeStructure, 5)
-var GroupingResource_resourceName *smithy.Schema
-
-var GroupingResource_resourceType *smithy.Schema
-
-var GroupingResource_physicalResourceId *smithy.Schema
-
-var GroupingResource_logicalResourceId *smithy.Schema
-
-var GroupingResource_sourceAppComponentIds *smithy.Schema
-
-var _GroupingResourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "GroupingResourceList",
-}, smithy.ShapeTypeList, 1)
-var _GroupingResourceList_member *smithy.Schema
-
-var HaArchitecture = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "HaArchitecture",
-}, smithy.ShapeTypeEnum, 5)
-var HaArchitecture_MULTI_SITE *smithy.Schema
-
-var HaArchitecture_WARM_STANDBY *smithy.Schema
-
-var HaArchitecture_PILOT_LIGHT *smithy.Schema
-
-var HaArchitecture_BACKUP_AND_RESTORE *smithy.Schema
-
-var HaArchitecture_NO_RECOVERY_PLAN *smithy.Schema
-
-var _IamRoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "IamRoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var _IamRoleArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "IamRoleArnList",
-}, smithy.ShapeTypeList, 1)
-var _IamRoleArnList_member *smithy.Schema
-
-var _IamRoleName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "IamRoleName",
-}, smithy.ShapeTypeString, 0)
-
-var _Integer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "Integer",
-}, smithy.ShapeTypeInteger, 0)
-
-var _IntegerOptional = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "IntegerOptional",
-}, smithy.ShapeTypeInteger, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_message *smithy.Schema
-
-var LogicalResourceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "LogicalResourceId",
-}, smithy.ShapeTypeStructure, 5)
-var LogicalResourceId_identifier *smithy.Schema
-
-var LogicalResourceId_logicalStackName *smithy.Schema
-
-var LogicalResourceId_resourceGroupName *smithy.Schema
-
-var LogicalResourceId_terraformSourceName *smithy.Schema
-
-var LogicalResourceId_eksSourceName *smithy.Schema
-
-var _Long = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "Long",
-}, smithy.ShapeTypeLong, 0)
-
-var _LongOptional = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "LongOptional",
-}, smithy.ShapeTypeLong, 0)
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var MetricsExportStatusType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "MetricsExportStatusType",
-}, smithy.ShapeTypeEnum, 4)
-var MetricsExportStatusType_PENDING *smithy.Schema
-
-var MetricsExportStatusType_IN_PROGRESS *smithy.Schema
-
-var MetricsExportStatusType_FAILED *smithy.Schema
-
-var MetricsExportStatusType_SUCCESS *smithy.Schema
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var PermissionModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "PermissionModel",
-}, smithy.ShapeTypeStructure, 3)
-var PermissionModel_type *smithy.Schema
-
-var PermissionModel_invokerRoleName *smithy.Schema
-
-var PermissionModel_crossAccountRoleArns *smithy.Schema
-
-var PermissionModelType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "PermissionModelType",
-}, smithy.ShapeTypeEnum, 2)
-var PermissionModelType_LEGACY_IAM_USER *smithy.Schema
-
-var PermissionModelType_ROLE_BASED *smithy.Schema
-
-var PhysicalIdentifierType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "PhysicalIdentifierType",
-}, smithy.ShapeTypeEnum, 2)
-var PhysicalIdentifierType_ARN *smithy.Schema
-
-var PhysicalIdentifierType_NATIVE *smithy.Schema
-
-var PhysicalResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "PhysicalResource",
-}, smithy.ShapeTypeStructure, 9)
-var PhysicalResource_resourceName *smithy.Schema
-
-var PhysicalResource_logicalResourceId *smithy.Schema
-
-var PhysicalResource_physicalResourceId *smithy.Schema
-
-var PhysicalResource_resourceType *smithy.Schema
-
-var PhysicalResource_appComponents *smithy.Schema
-
-var PhysicalResource_additionalInfo *smithy.Schema
-
-var PhysicalResource_excluded *smithy.Schema
-
-var PhysicalResource_sourceType *smithy.Schema
-
-var PhysicalResource_parentResourceName *smithy.Schema
-
-var PhysicalResourceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "PhysicalResourceId",
-}, smithy.ShapeTypeStructure, 4)
-var PhysicalResourceId_identifier *smithy.Schema
-
-var PhysicalResourceId_type *smithy.Schema
-
-var PhysicalResourceId_awsRegion *smithy.Schema
-
-var PhysicalResourceId_awsAccountId *smithy.Schema
-
-var _PhysicalResourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "PhysicalResourceList",
-}, smithy.ShapeTypeList, 1)
-var _PhysicalResourceList_member *smithy.Schema
-
-var _RecommendationCompliance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "RecommendationCompliance",
-}, smithy.ShapeTypeMap, 2)
-var _RecommendationCompliance_key *smithy.Schema
-
-var _RecommendationCompliance_value *smithy.Schema
-
-var RecommendationComplianceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "RecommendationComplianceStatus",
-}, smithy.ShapeTypeEnum, 4)
-var RecommendationComplianceStatus_BREACHED_UNATTAINABLE *smithy.Schema
-
-var RecommendationComplianceStatus_BREACHED_CAN_MEET *smithy.Schema
-
-var RecommendationComplianceStatus_MET_CAN_IMPROVE *smithy.Schema
-
-var RecommendationComplianceStatus_MISSING_POLICY *smithy.Schema
-
-var RecommendationDisruptionCompliance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "RecommendationDisruptionCompliance",
-}, smithy.ShapeTypeStructure, 5)
-var RecommendationDisruptionCompliance_expectedComplianceStatus *smithy.Schema
-
-var RecommendationDisruptionCompliance_expectedRtoInSecs *smithy.Schema
-
-var RecommendationDisruptionCompliance_expectedRtoDescription *smithy.Schema
-
-var RecommendationDisruptionCompliance_expectedRpoInSecs *smithy.Schema
-
-var RecommendationDisruptionCompliance_expectedRpoDescription *smithy.Schema
-
-var _RecommendationIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "RecommendationIdList",
-}, smithy.ShapeTypeList, 1)
-var _RecommendationIdList_member *smithy.Schema
-
-var RecommendationItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "RecommendationItem",
-}, smithy.ShapeTypeStructure, 8)
-var RecommendationItem_resourceId *smithy.Schema
-
-var RecommendationItem_targetAccountId *smithy.Schema
-
-var RecommendationItem_targetRegion *smithy.Schema
-
-var RecommendationItem_alreadyImplemented *smithy.Schema
-
-var RecommendationItem_excluded *smithy.Schema
-
-var RecommendationItem_excludeReason *smithy.Schema
-
-var RecommendationItem_latestDiscoveredExperiment *smithy.Schema
-
-var RecommendationItem_discoveredAlarm *smithy.Schema
-
-var _RecommendationItemList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "RecommendationItemList",
-}, smithy.ShapeTypeList, 1)
-var _RecommendationItemList_member *smithy.Schema
-
-var RecommendationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "RecommendationStatus",
-}, smithy.ShapeTypeEnum, 4)
-var RecommendationStatus_IMPLEMENTED *smithy.Schema
-
-var RecommendationStatus_INACTIVE *smithy.Schema
-
-var RecommendationStatus_NOT_IMPLEMENTED *smithy.Schema
-
-var RecommendationStatus_EXCLUDED *smithy.Schema
-
-var RecommendationTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "RecommendationTemplate",
-}, smithy.ShapeTypeStructure, 14)
-var RecommendationTemplate_templatesLocation *smithy.Schema
-
-var RecommendationTemplate_assessmentArn *smithy.Schema
-
-var RecommendationTemplate_appArn *smithy.Schema
-
-var RecommendationTemplate_recommendationIds *smithy.Schema
-
-var RecommendationTemplate_recommendationTypes *smithy.Schema
-
-var RecommendationTemplate_format *smithy.Schema
-
-var RecommendationTemplate_recommendationTemplateArn *smithy.Schema
-
-var RecommendationTemplate_message *smithy.Schema
-
-var RecommendationTemplate_status *smithy.Schema
-
-var RecommendationTemplate_name *smithy.Schema
-
-var RecommendationTemplate_startTime *smithy.Schema
-
-var RecommendationTemplate_endTime *smithy.Schema
-
-var RecommendationTemplate_tags *smithy.Schema
-
-var RecommendationTemplate_needsReplacements *smithy.Schema
-
-var _RecommendationTemplateList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "RecommendationTemplateList",
-}, smithy.ShapeTypeList, 1)
-var _RecommendationTemplateList_member *smithy.Schema
-
-var RecommendationTemplateStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "RecommendationTemplateStatus",
-}, smithy.ShapeTypeEnum, 4)
-var RecommendationTemplateStatus_PENDING *smithy.Schema
-
-var RecommendationTemplateStatus_IN_PROGRESS *smithy.Schema
-
-var RecommendationTemplateStatus_FAILED *smithy.Schema
-
-var RecommendationTemplateStatus_SUCCESS *smithy.Schema
-
-var _RecommendationTemplateStatusList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "RecommendationTemplateStatusList",
-}, smithy.ShapeTypeList, 1)
-var _RecommendationTemplateStatusList_member *smithy.Schema
-
-var _RejectGroupingRecommendationEntries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "RejectGroupingRecommendationEntries",
-}, smithy.ShapeTypeList, 1)
-var _RejectGroupingRecommendationEntries_member *smithy.Schema
-
-var RejectGroupingRecommendationEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "RejectGroupingRecommendationEntry",
-}, smithy.ShapeTypeStructure, 2)
-var RejectGroupingRecommendationEntry_groupingRecommendationId *smithy.Schema
-
-var RejectGroupingRecommendationEntry_rejectionReason *smithy.Schema
-
-var RenderRecommendationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "RenderRecommendationType",
-}, smithy.ShapeTypeEnum, 3)
-var RenderRecommendationType_ALARM *smithy.Schema
-
-var RenderRecommendationType_SOP *smithy.Schema
-
-var RenderRecommendationType_TEST *smithy.Schema
-
-var _RenderRecommendationTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "RenderRecommendationTypeList",
-}, smithy.ShapeTypeList, 1)
-var _RenderRecommendationTypeList_member *smithy.Schema
-
-var _ResiliencyPolicies = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ResiliencyPolicies",
-}, smithy.ShapeTypeList, 1)
-var _ResiliencyPolicies_member *smithy.Schema
-
-var ResiliencyPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ResiliencyPolicy",
-}, smithy.ShapeTypeStructure, 9)
-var ResiliencyPolicy_policyArn *smithy.Schema
-
-var ResiliencyPolicy_policyName *smithy.Schema
-
-var ResiliencyPolicy_policyDescription *smithy.Schema
-
-var ResiliencyPolicy_dataLocationConstraint *smithy.Schema
-
-var ResiliencyPolicy_tier *smithy.Schema
-
-var ResiliencyPolicy_estimatedCostTier *smithy.Schema
-
-var ResiliencyPolicy_policy *smithy.Schema
-
-var ResiliencyPolicy_creationTime *smithy.Schema
-
-var ResiliencyPolicy_tags *smithy.Schema
-
-var ResiliencyPolicyTier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ResiliencyPolicyTier",
-}, smithy.ShapeTypeEnum, 6)
-var ResiliencyPolicyTier_MISSION_CRITICAL *smithy.Schema
-
-var ResiliencyPolicyTier_CRITICAL *smithy.Schema
-
-var ResiliencyPolicyTier_IMPORTANT *smithy.Schema
-
-var ResiliencyPolicyTier_CORE_SERVICES *smithy.Schema
-
-var ResiliencyPolicyTier_NON_CRITICAL *smithy.Schema
-
-var ResiliencyPolicyTier_NOT_APPLICABLE *smithy.Schema
-
-var ResiliencyScore = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ResiliencyScore",
-}, smithy.ShapeTypeStructure, 3)
-var ResiliencyScore_score *smithy.Schema
-
-var ResiliencyScore_disruptionScore *smithy.Schema
-
-var ResiliencyScore_componentScore *smithy.Schema
-
-var ResiliencyScoreType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ResiliencyScoreType",
-}, smithy.ShapeTypeEnum, 4)
-var ResiliencyScoreType_COMPLIANCE *smithy.Schema
-
-var ResiliencyScoreType_TEST *smithy.Schema
-
-var ResiliencyScoreType_ALARM *smithy.Schema
-
-var ResiliencyScoreType_SOP *smithy.Schema
-
-var ResourceDrift = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ResourceDrift",
-}, smithy.ShapeTypeStructure, 5)
-var ResourceDrift_appArn *smithy.Schema
-
-var ResourceDrift_appVersion *smithy.Schema
-
-var ResourceDrift_referenceId *smithy.Schema
-
-var ResourceDrift_resourceIdentifier *smithy.Schema
-
-var ResourceDrift_diffType *smithy.Schema
-
-var _ResourceDriftList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ResourceDriftList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceDriftList_member *smithy.Schema
-
-var ResourceError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ResourceError",
-}, smithy.ShapeTypeStructure, 3)
-var ResourceError_logicalResourceId *smithy.Schema
-
-var ResourceError_physicalResourceId *smithy.Schema
-
-var ResourceError_reason *smithy.Schema
-
-var _ResourceErrorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ResourceErrorList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceErrorList_member *smithy.Schema
-
-var ResourceErrorsDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ResourceErrorsDetails",
-}, smithy.ShapeTypeStructure, 2)
-var ResourceErrorsDetails_resourceErrors *smithy.Schema
-
-var ResourceErrorsDetails_hasMoreErrors *smithy.Schema
-
-var _ResourceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ResourceId",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ResourceIdentifier",
-}, smithy.ShapeTypeStructure, 2)
-var ResourceIdentifier_logicalResourceId *smithy.Schema
-
-var ResourceIdentifier_resourceType *smithy.Schema
-
-var ResourceImportStatusType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ResourceImportStatusType",
-}, smithy.ShapeTypeEnum, 4)
-var ResourceImportStatusType_PENDING *smithy.Schema
-
-var ResourceImportStatusType_IN_PROGRESS *smithy.Schema
-
-var ResourceImportStatusType_FAILED *smithy.Schema
-
-var ResourceImportStatusType_SUCCESS *smithy.Schema
-
-var ResourceImportStrategyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ResourceImportStrategyType",
-}, smithy.ShapeTypeEnum, 2)
-var ResourceImportStrategyType_ADD_ONLY *smithy.Schema
-
-var ResourceImportStrategyType_REPLACE_ALL *smithy.Schema
-
-var ResourceMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ResourceMapping",
-}, smithy.ShapeTypeStructure, 8)
-var ResourceMapping_resourceName *smithy.Schema
-
-var ResourceMapping_logicalStackName *smithy.Schema
-
-var ResourceMapping_appRegistryAppName *smithy.Schema
-
-var ResourceMapping_resourceGroupName *smithy.Schema
-
-var ResourceMapping_mappingType *smithy.Schema
-
-var ResourceMapping_physicalResourceId *smithy.Schema
-
-var ResourceMapping_terraformSourceName *smithy.Schema
-
-var ResourceMapping_eksSourceName *smithy.Schema
-
-var _ResourceMappingList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ResourceMappingList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceMappingList_member *smithy.Schema
-
-var ResourceMappingType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ResourceMappingType",
-}, smithy.ShapeTypeEnum, 6)
-var ResourceMappingType_CFN_STACK *smithy.Schema
-
-var ResourceMappingType_RESOURCE *smithy.Schema
-
-var ResourceMappingType_APP_REGISTRY_APP *smithy.Schema
-
-var ResourceMappingType_RESOURCE_GROUP *smithy.Schema
-
-var ResourceMappingType_TERRAFORM *smithy.Schema
-
-var ResourceMappingType_EKS *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var ResourceNotFoundException_resourceId *smithy.Schema
-
-var ResourceNotFoundException_resourceType *smithy.Schema
-
-var ResourceResolutionStatusType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ResourceResolutionStatusType",
-}, smithy.ShapeTypeEnum, 4)
-var ResourceResolutionStatusType_PENDING *smithy.Schema
-
-var ResourceResolutionStatusType_IN_PROGRESS *smithy.Schema
-
-var ResourceResolutionStatusType_FAILED *smithy.Schema
-
-var ResourceResolutionStatusType_SUCCESS *smithy.Schema
-
-var ResourcesGroupingRecGenStatusType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ResourcesGroupingRecGenStatusType",
-}, smithy.ShapeTypeEnum, 4)
-var ResourcesGroupingRecGenStatusType_PENDING *smithy.Schema
-
-var ResourcesGroupingRecGenStatusType_IN_PROGRESS *smithy.Schema
-
-var ResourcesGroupingRecGenStatusType_FAILED *smithy.Schema
-
-var ResourcesGroupingRecGenStatusType_SUCCESS *smithy.Schema
-
-var ResourceSourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ResourceSourceType",
-}, smithy.ShapeTypeEnum, 2)
-var ResourceSourceType_APP_TEMPLATE *smithy.Schema
-
-var ResourceSourceType_DISCOVERED *smithy.Schema
-
-var _ResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ResourceType",
-}, smithy.ShapeTypeString, 0)
-
-var _RetryAfterSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "RetryAfterSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var _Row = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "Row",
-}, smithy.ShapeTypeList, 1)
-var _Row_member *smithy.Schema
-
-var _RowList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "RowList",
-}, smithy.ShapeTypeList, 1)
-var _RowList_member *smithy.Schema
-
-var S3Location = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "S3Location",
-}, smithy.ShapeTypeStructure, 2)
-var S3Location_bucket *smithy.Schema
-
-var S3Location_prefix *smithy.Schema
-
-var _S3Url = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "S3Url",
-}, smithy.ShapeTypeString, 0)
-
-var ScoringComponentResiliencyScore = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ScoringComponentResiliencyScore",
-}, smithy.ShapeTypeStructure, 4)
-var ScoringComponentResiliencyScore_score *smithy.Schema
-
-var ScoringComponentResiliencyScore_possibleScore *smithy.Schema
-
-var ScoringComponentResiliencyScore_outstandingCount *smithy.Schema
-
-var ScoringComponentResiliencyScore_excludedCount *smithy.Schema
-
-var _ScoringComponentResiliencyScores = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ScoringComponentResiliencyScores",
-}, smithy.ShapeTypeMap, 2)
-var _ScoringComponentResiliencyScores_key *smithy.Schema
-
-var _ScoringComponentResiliencyScores_value *smithy.Schema
-
-var _Seconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "Seconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_message *smithy.Schema
-
-var SopRecommendation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "SopRecommendation",
-}, smithy.ShapeTypeStructure, 9)
-var SopRecommendation_serviceType *smithy.Schema
-
-var SopRecommendation_appComponentName *smithy.Schema
-
-var SopRecommendation_description *smithy.Schema
-
-var SopRecommendation_recommendationId *smithy.Schema
-
-var SopRecommendation_name *smithy.Schema
-
-var SopRecommendation_items *smithy.Schema
-
-var SopRecommendation_referenceId *smithy.Schema
-
-var SopRecommendation_prerequisite *smithy.Schema
-
-var SopRecommendation_recommendationStatus *smithy.Schema
-
-var _SopRecommendationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "SopRecommendationList",
-}, smithy.ShapeTypeList, 1)
-var _SopRecommendationList_member *smithy.Schema
-
-var SopServiceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "SopServiceType",
-}, smithy.ShapeTypeEnum, 1)
-var SopServiceType_SSM *smithy.Schema
-
-var Sort = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "Sort",
-}, smithy.ShapeTypeStructure, 2)
-var Sort_field *smithy.Schema
-
-var Sort_ascending *smithy.Schema
-
-var _SortList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "SortList",
-}, smithy.ShapeTypeList, 1)
-var _SortList_member *smithy.Schema
-
-var _SpecReferenceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "SpecReferenceId",
-}, smithy.ShapeTypeString, 0)
-
-var _String1024 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "String1024",
-}, smithy.ShapeTypeString, 0)
-
-var _String128WithoutWhitespace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "String128WithoutWhitespace",
-}, smithy.ShapeTypeString, 0)
-
-var _String2048 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "String2048",
-}, smithy.ShapeTypeString, 0)
-
-var _String255 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "String255",
-}, smithy.ShapeTypeString, 0)
-
-var _String255List = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "String255List",
-}, smithy.ShapeTypeList, 1)
-var _String255List_member *smithy.Schema
-
-var _String500 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "String500",
-}, smithy.ShapeTypeString, 0)
-
-var _SuggestedChangesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "SuggestedChangesList",
-}, smithy.ShapeTypeList, 1)
-var _SuggestedChangesList_member *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
-var _TagKeyList_member *smithy.Schema
-
-var _TagMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "TagMap",
-}, smithy.ShapeTypeMap, 2, &smithytraits.Sensitive{})
-var _TagMap_key *smithy.Schema
-
-var _TagMap_value *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var TemplateFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "TemplateFormat",
-}, smithy.ShapeTypeEnum, 2)
-var TemplateFormat_CFN_YAML *smithy.Schema
-
-var TemplateFormat_CFN_JSON *smithy.Schema
-
-var TerraformSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "TerraformSource",
-}, smithy.ShapeTypeStructure, 1)
-var TerraformSource_s3StateFileUrl *smithy.Schema
-
-var _TerraformSourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "TerraformSourceList",
-}, smithy.ShapeTypeList, 1)
-var _TerraformSourceList_member *smithy.Schema
-
-var TestRecommendation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "TestRecommendation",
-}, smithy.ShapeTypeStructure, 13)
-var TestRecommendation_recommendationId *smithy.Schema
-
-var TestRecommendation_referenceId *smithy.Schema
-
-var TestRecommendation_appComponentId *smithy.Schema
-
-var TestRecommendation_appComponentName *smithy.Schema
-
-var TestRecommendation_name *smithy.Schema
-
-var TestRecommendation_intent *smithy.Schema
-
-var TestRecommendation_risk *smithy.Schema
-
-var TestRecommendation_type *smithy.Schema
-
-var TestRecommendation_description *smithy.Schema
-
-var TestRecommendation_items *smithy.Schema
-
-var TestRecommendation_prerequisite *smithy.Schema
-
-var TestRecommendation_dependsOnAlarms *smithy.Schema
-
-var TestRecommendation_recommendationStatus *smithy.Schema
-
-var _TestRecommendationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "TestRecommendationList",
-}, smithy.ShapeTypeList, 1)
-var _TestRecommendationList_member *smithy.Schema
-
-var TestRisk = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "TestRisk",
-}, smithy.ShapeTypeEnum, 3)
-var TestRisk_SMALL *smithy.Schema
-
-var TestRisk_MEDIUM *smithy.Schema
-
-var TestRisk_HIGH *smithy.Schema
-
-var TestType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "TestType",
-}, smithy.ShapeTypeEnum, 4)
-var TestType_SOFTWARE *smithy.Schema
-
-var TestType_HARDWARE *smithy.Schema
-
-var TestType_AZ *smithy.Schema
-
-var TestType_REGION *smithy.Schema
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_message *smithy.Schema
-
-var ThrottlingException_retryAfterSeconds *smithy.Schema
-
-var _TimeStamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "TimeStamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var UnsupportedResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "UnsupportedResource",
-}, smithy.ShapeTypeStructure, 4)
-var UnsupportedResource_logicalResourceId *smithy.Schema
-
-var UnsupportedResource_physicalResourceId *smithy.Schema
-
-var UnsupportedResource_resourceType *smithy.Schema
-
-var UnsupportedResource_unsupportedResourceStatus *smithy.Schema
-
-var _UnsupportedResourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "UnsupportedResourceList",
-}, smithy.ShapeTypeList, 1)
-var _UnsupportedResourceList_member *smithy.Schema
-
-var UpdateRecommendationStatusItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "UpdateRecommendationStatusItem",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateRecommendationStatusItem_resourceId *smithy.Schema
-
-var UpdateRecommendationStatusItem_targetAccountId *smithy.Schema
-
-var UpdateRecommendationStatusItem_targetRegion *smithy.Schema
-
-var _UpdateRecommendationStatusRequestEntries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "UpdateRecommendationStatusRequestEntries",
-}, smithy.ShapeTypeList, 1)
-var _UpdateRecommendationStatusRequestEntries_member *smithy.Schema
-
-var UpdateRecommendationStatusRequestEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "UpdateRecommendationStatusRequestEntry",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateRecommendationStatusRequestEntry_entryId *smithy.Schema
-
-var UpdateRecommendationStatusRequestEntry_referenceId *smithy.Schema
-
-var UpdateRecommendationStatusRequestEntry_item *smithy.Schema
-
-var UpdateRecommendationStatusRequestEntry_excluded *smithy.Schema
-
-var UpdateRecommendationStatusRequestEntry_appComponentId *smithy.Schema
-
-var UpdateRecommendationStatusRequestEntry_excludeReason *smithy.Schema
-
-var _Uuid = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "Uuid",
-}, smithy.ShapeTypeString, 0)
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ValidationException_message *smithy.Schema
-
-var AcceptResourceGroupingRecommendationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AcceptResourceGroupingRecommendationsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AcceptResourceGroupingRecommendationsRequest_appArn *smithy.Schema
-
-var AcceptResourceGroupingRecommendationsRequest_entries *smithy.Schema
-
-var AcceptResourceGroupingRecommendationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AcceptResourceGroupingRecommendationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var AcceptResourceGroupingRecommendationsResponse_appArn *smithy.Schema
-
-var AcceptResourceGroupingRecommendationsResponse_failedEntries *smithy.Schema
-
-var AddDraftAppVersionResourceMappingsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AddDraftAppVersionResourceMappingsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AddDraftAppVersionResourceMappingsRequest_appArn *smithy.Schema
-
-var AddDraftAppVersionResourceMappingsRequest_resourceMappings *smithy.Schema
-
-var AddDraftAppVersionResourceMappingsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "AddDraftAppVersionResourceMappingsResponse",
-}, smithy.ShapeTypeStructure, 3)
-var AddDraftAppVersionResourceMappingsResponse_appArn *smithy.Schema
-
-var AddDraftAppVersionResourceMappingsResponse_appVersion *smithy.Schema
-
-var AddDraftAppVersionResourceMappingsResponse_resourceMappings *smithy.Schema
-
-var BatchUpdateRecommendationStatusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "BatchUpdateRecommendationStatusRequest",
-}, smithy.ShapeTypeStructure, 2)
-var BatchUpdateRecommendationStatusRequest_appArn *smithy.Schema
-
-var BatchUpdateRecommendationStatusRequest_requestEntries *smithy.Schema
-
-var BatchUpdateRecommendationStatusResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "BatchUpdateRecommendationStatusResponse",
-}, smithy.ShapeTypeStructure, 3)
-var BatchUpdateRecommendationStatusResponse_appArn *smithy.Schema
-
-var BatchUpdateRecommendationStatusResponse_successfulEntries *smithy.Schema
-
-var BatchUpdateRecommendationStatusResponse_failedEntries *smithy.Schema
-
-var CreateAppRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "CreateAppRequest",
-}, smithy.ShapeTypeStructure, 9)
-var CreateAppRequest_name *smithy.Schema
-
-var CreateAppRequest_description *smithy.Schema
-
-var CreateAppRequest_policyArn *smithy.Schema
-
-var CreateAppRequest_tags *smithy.Schema
-
-var CreateAppRequest_clientToken *smithy.Schema
-
-var CreateAppRequest_assessmentSchedule *smithy.Schema
-
-var CreateAppRequest_permissionModel *smithy.Schema
-
-var CreateAppRequest_eventSubscriptions *smithy.Schema
-
-var CreateAppRequest_awsApplicationArn *smithy.Schema
-
-var CreateAppResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "CreateAppResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateAppResponse_app *smithy.Schema
-
-var CreateAppVersionAppComponentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "CreateAppVersionAppComponentRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateAppVersionAppComponentRequest_appArn *smithy.Schema
-
-var CreateAppVersionAppComponentRequest_id *smithy.Schema
-
-var CreateAppVersionAppComponentRequest_name *smithy.Schema
-
-var CreateAppVersionAppComponentRequest_type *smithy.Schema
-
-var CreateAppVersionAppComponentRequest_additionalInfo *smithy.Schema
-
-var CreateAppVersionAppComponentRequest_clientToken *smithy.Schema
-
-var CreateAppVersionAppComponentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "CreateAppVersionAppComponentResponse",
-}, smithy.ShapeTypeStructure, 3)
-var CreateAppVersionAppComponentResponse_appArn *smithy.Schema
-
-var CreateAppVersionAppComponentResponse_appVersion *smithy.Schema
-
-var CreateAppVersionAppComponentResponse_appComponent *smithy.Schema
-
-var CreateAppVersionResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "CreateAppVersionResourceRequest",
-}, smithy.ShapeTypeStructure, 10)
-var CreateAppVersionResourceRequest_appArn *smithy.Schema
-
-var CreateAppVersionResourceRequest_resourceName *smithy.Schema
-
-var CreateAppVersionResourceRequest_logicalResourceId *smithy.Schema
-
-var CreateAppVersionResourceRequest_physicalResourceId *smithy.Schema
-
-var CreateAppVersionResourceRequest_awsRegion *smithy.Schema
-
-var CreateAppVersionResourceRequest_awsAccountId *smithy.Schema
-
-var CreateAppVersionResourceRequest_resourceType *smithy.Schema
-
-var CreateAppVersionResourceRequest_appComponents *smithy.Schema
-
-var CreateAppVersionResourceRequest_additionalInfo *smithy.Schema
-
-var CreateAppVersionResourceRequest_clientToken *smithy.Schema
-
-var CreateAppVersionResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "CreateAppVersionResourceResponse",
-}, smithy.ShapeTypeStructure, 3)
-var CreateAppVersionResourceResponse_appArn *smithy.Schema
-
-var CreateAppVersionResourceResponse_appVersion *smithy.Schema
-
-var CreateAppVersionResourceResponse_physicalResource *smithy.Schema
-
-var CreateRecommendationTemplateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "CreateRecommendationTemplateRequest",
-}, smithy.ShapeTypeStructure, 8)
-var CreateRecommendationTemplateRequest_recommendationIds *smithy.Schema
-
-var CreateRecommendationTemplateRequest_format *smithy.Schema
-
-var CreateRecommendationTemplateRequest_recommendationTypes *smithy.Schema
-
-var CreateRecommendationTemplateRequest_assessmentArn *smithy.Schema
-
-var CreateRecommendationTemplateRequest_name *smithy.Schema
-
-var CreateRecommendationTemplateRequest_clientToken *smithy.Schema
-
-var CreateRecommendationTemplateRequest_tags *smithy.Schema
-
-var CreateRecommendationTemplateRequest_bucketName *smithy.Schema
-
-var CreateRecommendationTemplateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "CreateRecommendationTemplateResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateRecommendationTemplateResponse_recommendationTemplate *smithy.Schema
-
-var CreateResiliencyPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "CreateResiliencyPolicyRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateResiliencyPolicyRequest_policyName *smithy.Schema
-
-var CreateResiliencyPolicyRequest_policyDescription *smithy.Schema
-
-var CreateResiliencyPolicyRequest_dataLocationConstraint *smithy.Schema
-
-var CreateResiliencyPolicyRequest_tier *smithy.Schema
-
-var CreateResiliencyPolicyRequest_policy *smithy.Schema
-
-var CreateResiliencyPolicyRequest_clientToken *smithy.Schema
-
-var CreateResiliencyPolicyRequest_tags *smithy.Schema
-
-var CreateResiliencyPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "CreateResiliencyPolicyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateResiliencyPolicyResponse_policy *smithy.Schema
-
-var DeleteAppAssessmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DeleteAppAssessmentRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteAppAssessmentRequest_assessmentArn *smithy.Schema
-
-var DeleteAppAssessmentRequest_clientToken *smithy.Schema
-
-var DeleteAppAssessmentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DeleteAppAssessmentResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteAppAssessmentResponse_assessmentArn *smithy.Schema
-
-var DeleteAppAssessmentResponse_assessmentStatus *smithy.Schema
-
-var DeleteAppRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DeleteAppRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteAppRequest_appArn *smithy.Schema
-
-var DeleteAppRequest_forceDelete *smithy.Schema
-
-var DeleteAppRequest_clientToken *smithy.Schema
-
-var DeleteAppInputSourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DeleteAppInputSourceRequest",
-}, smithy.ShapeTypeStructure, 5)
-var DeleteAppInputSourceRequest_appArn *smithy.Schema
-
-var DeleteAppInputSourceRequest_sourceArn *smithy.Schema
-
-var DeleteAppInputSourceRequest_terraformSource *smithy.Schema
-
-var DeleteAppInputSourceRequest_clientToken *smithy.Schema
-
-var DeleteAppInputSourceRequest_eksSourceClusterNamespace *smithy.Schema
-
-var DeleteAppInputSourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DeleteAppInputSourceResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteAppInputSourceResponse_appArn *smithy.Schema
-
-var DeleteAppInputSourceResponse_appInputSource *smithy.Schema
-
-var DeleteAppResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DeleteAppResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteAppResponse_appArn *smithy.Schema
-
-var DeleteAppVersionAppComponentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DeleteAppVersionAppComponentRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteAppVersionAppComponentRequest_appArn *smithy.Schema
-
-var DeleteAppVersionAppComponentRequest_id *smithy.Schema
-
-var DeleteAppVersionAppComponentRequest_clientToken *smithy.Schema
-
-var DeleteAppVersionAppComponentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DeleteAppVersionAppComponentResponse",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteAppVersionAppComponentResponse_appArn *smithy.Schema
-
-var DeleteAppVersionAppComponentResponse_appVersion *smithy.Schema
-
-var DeleteAppVersionAppComponentResponse_appComponent *smithy.Schema
-
-var DeleteAppVersionResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DeleteAppVersionResourceRequest",
-}, smithy.ShapeTypeStructure, 7)
-var DeleteAppVersionResourceRequest_appArn *smithy.Schema
-
-var DeleteAppVersionResourceRequest_resourceName *smithy.Schema
-
-var DeleteAppVersionResourceRequest_logicalResourceId *smithy.Schema
-
-var DeleteAppVersionResourceRequest_physicalResourceId *smithy.Schema
-
-var DeleteAppVersionResourceRequest_awsRegion *smithy.Schema
-
-var DeleteAppVersionResourceRequest_awsAccountId *smithy.Schema
-
-var DeleteAppVersionResourceRequest_clientToken *smithy.Schema
-
-var DeleteAppVersionResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DeleteAppVersionResourceResponse",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteAppVersionResourceResponse_appArn *smithy.Schema
-
-var DeleteAppVersionResourceResponse_appVersion *smithy.Schema
-
-var DeleteAppVersionResourceResponse_physicalResource *smithy.Schema
-
-var DeleteRecommendationTemplateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DeleteRecommendationTemplateRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteRecommendationTemplateRequest_recommendationTemplateArn *smithy.Schema
-
-var DeleteRecommendationTemplateRequest_clientToken *smithy.Schema
-
-var DeleteRecommendationTemplateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DeleteRecommendationTemplateResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteRecommendationTemplateResponse_recommendationTemplateArn *smithy.Schema
-
-var DeleteRecommendationTemplateResponse_status *smithy.Schema
-
-var DeleteResiliencyPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DeleteResiliencyPolicyRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteResiliencyPolicyRequest_policyArn *smithy.Schema
-
-var DeleteResiliencyPolicyRequest_clientToken *smithy.Schema
-
-var DeleteResiliencyPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DeleteResiliencyPolicyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteResiliencyPolicyResponse_policyArn *smithy.Schema
-
-var DescribeAppAssessmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeAppAssessmentRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeAppAssessmentRequest_assessmentArn *smithy.Schema
-
-var DescribeAppAssessmentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeAppAssessmentResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeAppAssessmentResponse_assessment *smithy.Schema
-
-var DescribeAppRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeAppRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeAppRequest_appArn *smithy.Schema
-
-var DescribeAppResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeAppResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeAppResponse_app *smithy.Schema
-
-var DescribeAppVersionAppComponentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeAppVersionAppComponentRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeAppVersionAppComponentRequest_appArn *smithy.Schema
-
-var DescribeAppVersionAppComponentRequest_appVersion *smithy.Schema
-
-var DescribeAppVersionAppComponentRequest_id *smithy.Schema
-
-var DescribeAppVersionAppComponentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeAppVersionAppComponentResponse",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeAppVersionAppComponentResponse_appArn *smithy.Schema
-
-var DescribeAppVersionAppComponentResponse_appVersion *smithy.Schema
-
-var DescribeAppVersionAppComponentResponse_appComponent *smithy.Schema
-
-var DescribeAppVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeAppVersionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeAppVersionRequest_appArn *smithy.Schema
-
-var DescribeAppVersionRequest_appVersion *smithy.Schema
-
-var DescribeAppVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeAppVersionResponse",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeAppVersionResponse_appArn *smithy.Schema
-
-var DescribeAppVersionResponse_appVersion *smithy.Schema
-
-var DescribeAppVersionResponse_additionalInfo *smithy.Schema
-
-var DescribeAppVersionResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeAppVersionResourceRequest",
-}, smithy.ShapeTypeStructure, 7)
-var DescribeAppVersionResourceRequest_appArn *smithy.Schema
-
-var DescribeAppVersionResourceRequest_appVersion *smithy.Schema
-
-var DescribeAppVersionResourceRequest_resourceName *smithy.Schema
-
-var DescribeAppVersionResourceRequest_logicalResourceId *smithy.Schema
-
-var DescribeAppVersionResourceRequest_physicalResourceId *smithy.Schema
-
-var DescribeAppVersionResourceRequest_awsRegion *smithy.Schema
-
-var DescribeAppVersionResourceRequest_awsAccountId *smithy.Schema
-
-var DescribeAppVersionResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeAppVersionResourceResponse",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeAppVersionResourceResponse_appArn *smithy.Schema
-
-var DescribeAppVersionResourceResponse_appVersion *smithy.Schema
-
-var DescribeAppVersionResourceResponse_physicalResource *smithy.Schema
-
-var DescribeAppVersionResourcesResolutionStatusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeAppVersionResourcesResolutionStatusRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeAppVersionResourcesResolutionStatusRequest_appArn *smithy.Schema
-
-var DescribeAppVersionResourcesResolutionStatusRequest_appVersion *smithy.Schema
-
-var DescribeAppVersionResourcesResolutionStatusRequest_resolutionId *smithy.Schema
-
-var DescribeAppVersionResourcesResolutionStatusResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeAppVersionResourcesResolutionStatusResponse",
-}, smithy.ShapeTypeStructure, 5)
-var DescribeAppVersionResourcesResolutionStatusResponse_appArn *smithy.Schema
-
-var DescribeAppVersionResourcesResolutionStatusResponse_appVersion *smithy.Schema
-
-var DescribeAppVersionResourcesResolutionStatusResponse_resolutionId *smithy.Schema
-
-var DescribeAppVersionResourcesResolutionStatusResponse_status *smithy.Schema
-
-var DescribeAppVersionResourcesResolutionStatusResponse_errorMessage *smithy.Schema
-
-var DescribeAppVersionTemplateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeAppVersionTemplateRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeAppVersionTemplateRequest_appArn *smithy.Schema
-
-var DescribeAppVersionTemplateRequest_appVersion *smithy.Schema
-
-var DescribeAppVersionTemplateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeAppVersionTemplateResponse",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeAppVersionTemplateResponse_appArn *smithy.Schema
-
-var DescribeAppVersionTemplateResponse_appVersion *smithy.Schema
-
-var DescribeAppVersionTemplateResponse_appTemplateBody *smithy.Schema
-
-var DescribeDraftAppVersionResourcesImportStatusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeDraftAppVersionResourcesImportStatusRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeDraftAppVersionResourcesImportStatusRequest_appArn *smithy.Schema
-
-var DescribeDraftAppVersionResourcesImportStatusResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeDraftAppVersionResourcesImportStatusResponse",
-}, smithy.ShapeTypeStructure, 6)
-var DescribeDraftAppVersionResourcesImportStatusResponse_appArn *smithy.Schema
-
-var DescribeDraftAppVersionResourcesImportStatusResponse_appVersion *smithy.Schema
-
-var DescribeDraftAppVersionResourcesImportStatusResponse_status *smithy.Schema
-
-var DescribeDraftAppVersionResourcesImportStatusResponse_statusChangeTime *smithy.Schema
-
-var DescribeDraftAppVersionResourcesImportStatusResponse_errorMessage *smithy.Schema
-
-var DescribeDraftAppVersionResourcesImportStatusResponse_errorDetails *smithy.Schema
-
-var DescribeMetricsExportRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeMetricsExportRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeMetricsExportRequest_metricsExportId *smithy.Schema
-
-var DescribeMetricsExportResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeMetricsExportResponse",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeMetricsExportResponse_metricsExportId *smithy.Schema
-
-var DescribeMetricsExportResponse_status *smithy.Schema
-
-var DescribeMetricsExportResponse_exportLocation *smithy.Schema
-
-var DescribeMetricsExportResponse_errorMessage *smithy.Schema
-
-var DescribeResiliencyPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeResiliencyPolicyRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeResiliencyPolicyRequest_policyArn *smithy.Schema
-
-var DescribeResiliencyPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeResiliencyPolicyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeResiliencyPolicyResponse_policy *smithy.Schema
-
-var DescribeResourceGroupingRecommendationTaskRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeResourceGroupingRecommendationTaskRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeResourceGroupingRecommendationTaskRequest_appArn *smithy.Schema
-
-var DescribeResourceGroupingRecommendationTaskRequest_groupingId *smithy.Schema
-
-var DescribeResourceGroupingRecommendationTaskResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "DescribeResourceGroupingRecommendationTaskResponse",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeResourceGroupingRecommendationTaskResponse_groupingId *smithy.Schema
-
-var DescribeResourceGroupingRecommendationTaskResponse_status *smithy.Schema
-
-var DescribeResourceGroupingRecommendationTaskResponse_errorMessage *smithy.Schema
-
-var ImportResourcesToDraftAppVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ImportResourcesToDraftAppVersionRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ImportResourcesToDraftAppVersionRequest_appArn *smithy.Schema
-
-var ImportResourcesToDraftAppVersionRequest_sourceArns *smithy.Schema
-
-var ImportResourcesToDraftAppVersionRequest_terraformSources *smithy.Schema
-
-var ImportResourcesToDraftAppVersionRequest_importStrategy *smithy.Schema
-
-var ImportResourcesToDraftAppVersionRequest_eksSources *smithy.Schema
-
-var ImportResourcesToDraftAppVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ImportResourcesToDraftAppVersionResponse",
-}, smithy.ShapeTypeStructure, 6)
-var ImportResourcesToDraftAppVersionResponse_appArn *smithy.Schema
-
-var ImportResourcesToDraftAppVersionResponse_appVersion *smithy.Schema
-
-var ImportResourcesToDraftAppVersionResponse_sourceArns *smithy.Schema
-
-var ImportResourcesToDraftAppVersionResponse_status *smithy.Schema
-
-var ImportResourcesToDraftAppVersionResponse_terraformSources *smithy.Schema
-
-var ImportResourcesToDraftAppVersionResponse_eksSources *smithy.Schema
-
-var ListAlarmRecommendationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAlarmRecommendationsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListAlarmRecommendationsRequest_assessmentArn *smithy.Schema
-
-var ListAlarmRecommendationsRequest_nextToken *smithy.Schema
-
-var ListAlarmRecommendationsRequest_maxResults *smithy.Schema
-
-var ListAlarmRecommendationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAlarmRecommendationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAlarmRecommendationsResponse_alarmRecommendations *smithy.Schema
-
-var ListAlarmRecommendationsResponse_nextToken *smithy.Schema
-
-var ListAppAssessmentComplianceDriftsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAppAssessmentComplianceDriftsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListAppAssessmentComplianceDriftsRequest_assessmentArn *smithy.Schema
-
-var ListAppAssessmentComplianceDriftsRequest_nextToken *smithy.Schema
-
-var ListAppAssessmentComplianceDriftsRequest_maxResults *smithy.Schema
-
-var ListAppAssessmentComplianceDriftsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAppAssessmentComplianceDriftsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAppAssessmentComplianceDriftsResponse_complianceDrifts *smithy.Schema
-
-var ListAppAssessmentComplianceDriftsResponse_nextToken *smithy.Schema
-
-var ListAppAssessmentResourceDriftsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAppAssessmentResourceDriftsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListAppAssessmentResourceDriftsRequest_assessmentArn *smithy.Schema
-
-var ListAppAssessmentResourceDriftsRequest_nextToken *smithy.Schema
-
-var ListAppAssessmentResourceDriftsRequest_maxResults *smithy.Schema
-
-var ListAppAssessmentResourceDriftsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAppAssessmentResourceDriftsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAppAssessmentResourceDriftsResponse_resourceDrifts *smithy.Schema
-
-var ListAppAssessmentResourceDriftsResponse_nextToken *smithy.Schema
-
-var ListAppAssessmentsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAppAssessmentsRequest",
-}, smithy.ShapeTypeStructure, 8)
-var ListAppAssessmentsRequest_appArn *smithy.Schema
-
-var ListAppAssessmentsRequest_assessmentName *smithy.Schema
-
-var ListAppAssessmentsRequest_assessmentStatus *smithy.Schema
-
-var ListAppAssessmentsRequest_complianceStatus *smithy.Schema
-
-var ListAppAssessmentsRequest_invoker *smithy.Schema
-
-var ListAppAssessmentsRequest_reverseOrder *smithy.Schema
-
-var ListAppAssessmentsRequest_nextToken *smithy.Schema
-
-var ListAppAssessmentsRequest_maxResults *smithy.Schema
-
-var ListAppAssessmentsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAppAssessmentsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAppAssessmentsResponse_nextToken *smithy.Schema
-
-var ListAppAssessmentsResponse_assessmentSummaries *smithy.Schema
-
-var ListAppComponentCompliancesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAppComponentCompliancesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListAppComponentCompliancesRequest_nextToken *smithy.Schema
-
-var ListAppComponentCompliancesRequest_maxResults *smithy.Schema
-
-var ListAppComponentCompliancesRequest_assessmentArn *smithy.Schema
-
-var ListAppComponentCompliancesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAppComponentCompliancesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAppComponentCompliancesResponse_componentCompliances *smithy.Schema
-
-var ListAppComponentCompliancesResponse_nextToken *smithy.Schema
-
-var ListAppComponentRecommendationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAppComponentRecommendationsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListAppComponentRecommendationsRequest_assessmentArn *smithy.Schema
-
-var ListAppComponentRecommendationsRequest_nextToken *smithy.Schema
-
-var ListAppComponentRecommendationsRequest_maxResults *smithy.Schema
-
-var ListAppComponentRecommendationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAppComponentRecommendationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAppComponentRecommendationsResponse_componentRecommendations *smithy.Schema
-
-var ListAppComponentRecommendationsResponse_nextToken *smithy.Schema
-
-var ListAppInputSourcesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAppInputSourcesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListAppInputSourcesRequest_appArn *smithy.Schema
-
-var ListAppInputSourcesRequest_appVersion *smithy.Schema
-
-var ListAppInputSourcesRequest_nextToken *smithy.Schema
-
-var ListAppInputSourcesRequest_maxResults *smithy.Schema
-
-var ListAppInputSourcesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAppInputSourcesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAppInputSourcesResponse_appInputSources *smithy.Schema
-
-var ListAppInputSourcesResponse_nextToken *smithy.Schema
-
-var ListAppsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAppsRequest",
-}, smithy.ShapeTypeStructure, 8)
-var ListAppsRequest_nextToken *smithy.Schema
-
-var ListAppsRequest_maxResults *smithy.Schema
-
-var ListAppsRequest_name *smithy.Schema
-
-var ListAppsRequest_appArn *smithy.Schema
-
-var ListAppsRequest_fromLastAssessmentTime *smithy.Schema
-
-var ListAppsRequest_toLastAssessmentTime *smithy.Schema
-
-var ListAppsRequest_reverseOrder *smithy.Schema
-
-var ListAppsRequest_awsApplicationArn *smithy.Schema
-
-var ListAppsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAppsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAppsResponse_appSummaries *smithy.Schema
-
-var ListAppsResponse_nextToken *smithy.Schema
-
-var ListAppVersionAppComponentsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAppVersionAppComponentsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListAppVersionAppComponentsRequest_appArn *smithy.Schema
-
-var ListAppVersionAppComponentsRequest_appVersion *smithy.Schema
-
-var ListAppVersionAppComponentsRequest_nextToken *smithy.Schema
-
-var ListAppVersionAppComponentsRequest_maxResults *smithy.Schema
-
-var ListAppVersionAppComponentsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAppVersionAppComponentsResponse",
-}, smithy.ShapeTypeStructure, 4)
-var ListAppVersionAppComponentsResponse_appArn *smithy.Schema
-
-var ListAppVersionAppComponentsResponse_appVersion *smithy.Schema
-
-var ListAppVersionAppComponentsResponse_appComponents *smithy.Schema
-
-var ListAppVersionAppComponentsResponse_nextToken *smithy.Schema
-
-var ListAppVersionResourceMappingsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAppVersionResourceMappingsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListAppVersionResourceMappingsRequest_appArn *smithy.Schema
-
-var ListAppVersionResourceMappingsRequest_appVersion *smithy.Schema
-
-var ListAppVersionResourceMappingsRequest_nextToken *smithy.Schema
-
-var ListAppVersionResourceMappingsRequest_maxResults *smithy.Schema
-
-var ListAppVersionResourceMappingsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAppVersionResourceMappingsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAppVersionResourceMappingsResponse_resourceMappings *smithy.Schema
-
-var ListAppVersionResourceMappingsResponse_nextToken *smithy.Schema
-
-var ListAppVersionResourcesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAppVersionResourcesRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListAppVersionResourcesRequest_appArn *smithy.Schema
-
-var ListAppVersionResourcesRequest_appVersion *smithy.Schema
-
-var ListAppVersionResourcesRequest_resolutionId *smithy.Schema
-
-var ListAppVersionResourcesRequest_nextToken *smithy.Schema
-
-var ListAppVersionResourcesRequest_maxResults *smithy.Schema
-
-var ListAppVersionResourcesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAppVersionResourcesResponse",
-}, smithy.ShapeTypeStructure, 3)
-var ListAppVersionResourcesResponse_physicalResources *smithy.Schema
-
-var ListAppVersionResourcesResponse_resolutionId *smithy.Schema
-
-var ListAppVersionResourcesResponse_nextToken *smithy.Schema
-
-var ListAppVersionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAppVersionsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListAppVersionsRequest_appArn *smithy.Schema
-
-var ListAppVersionsRequest_nextToken *smithy.Schema
-
-var ListAppVersionsRequest_maxResults *smithy.Schema
-
-var ListAppVersionsRequest_startTime *smithy.Schema
-
-var ListAppVersionsRequest_endTime *smithy.Schema
-
-var ListAppVersionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListAppVersionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAppVersionsResponse_appVersions *smithy.Schema
-
-var ListAppVersionsResponse_nextToken *smithy.Schema
-
-var ListMetricsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListMetricsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ListMetricsRequest_nextToken *smithy.Schema
-
-var ListMetricsRequest_maxResults *smithy.Schema
-
-var ListMetricsRequest_fields *smithy.Schema
-
-var ListMetricsRequest_dataSource *smithy.Schema
-
-var ListMetricsRequest_conditions *smithy.Schema
-
-var ListMetricsRequest_sorts *smithy.Schema
-
-var ListMetricsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListMetricsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListMetricsResponse_rows *smithy.Schema
-
-var ListMetricsResponse_nextToken *smithy.Schema
-
-var ListRecommendationTemplatesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListRecommendationTemplatesRequest",
-}, smithy.ShapeTypeStructure, 7)
-var ListRecommendationTemplatesRequest_assessmentArn *smithy.Schema
-
-var ListRecommendationTemplatesRequest_reverseOrder *smithy.Schema
-
-var ListRecommendationTemplatesRequest_status *smithy.Schema
-
-var ListRecommendationTemplatesRequest_recommendationTemplateArn *smithy.Schema
-
-var ListRecommendationTemplatesRequest_name *smithy.Schema
-
-var ListRecommendationTemplatesRequest_nextToken *smithy.Schema
-
-var ListRecommendationTemplatesRequest_maxResults *smithy.Schema
-
-var ListRecommendationTemplatesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListRecommendationTemplatesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListRecommendationTemplatesResponse_nextToken *smithy.Schema
-
-var ListRecommendationTemplatesResponse_recommendationTemplates *smithy.Schema
-
-var ListResiliencyPoliciesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListResiliencyPoliciesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListResiliencyPoliciesRequest_policyName *smithy.Schema
-
-var ListResiliencyPoliciesRequest_nextToken *smithy.Schema
-
-var ListResiliencyPoliciesRequest_maxResults *smithy.Schema
-
-var ListResiliencyPoliciesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListResiliencyPoliciesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListResiliencyPoliciesResponse_resiliencyPolicies *smithy.Schema
-
-var ListResiliencyPoliciesResponse_nextToken *smithy.Schema
-
-var ListResourceGroupingRecommendationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListResourceGroupingRecommendationsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListResourceGroupingRecommendationsRequest_appArn *smithy.Schema
-
-var ListResourceGroupingRecommendationsRequest_nextToken *smithy.Schema
-
-var ListResourceGroupingRecommendationsRequest_maxResults *smithy.Schema
-
-var ListResourceGroupingRecommendationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListResourceGroupingRecommendationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListResourceGroupingRecommendationsResponse_groupingRecommendations *smithy.Schema
-
-var ListResourceGroupingRecommendationsResponse_nextToken *smithy.Schema
-
-var ListSopRecommendationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListSopRecommendationsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListSopRecommendationsRequest_nextToken *smithy.Schema
-
-var ListSopRecommendationsRequest_maxResults *smithy.Schema
-
-var ListSopRecommendationsRequest_assessmentArn *smithy.Schema
-
-var ListSopRecommendationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListSopRecommendationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListSopRecommendationsResponse_nextToken *smithy.Schema
-
-var ListSopRecommendationsResponse_sopRecommendations *smithy.Schema
-
-var ListSuggestedResiliencyPoliciesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListSuggestedResiliencyPoliciesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListSuggestedResiliencyPoliciesRequest_nextToken *smithy.Schema
-
-var ListSuggestedResiliencyPoliciesRequest_maxResults *smithy.Schema
-
-var ListSuggestedResiliencyPoliciesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListSuggestedResiliencyPoliciesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListSuggestedResiliencyPoliciesResponse_resiliencyPolicies *smithy.Schema
-
-var ListSuggestedResiliencyPoliciesResponse_nextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_resourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_tags *smithy.Schema
-
-var ListTestRecommendationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListTestRecommendationsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListTestRecommendationsRequest_nextToken *smithy.Schema
-
-var ListTestRecommendationsRequest_maxResults *smithy.Schema
-
-var ListTestRecommendationsRequest_assessmentArn *smithy.Schema
-
-var ListTestRecommendationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListTestRecommendationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListTestRecommendationsResponse_nextToken *smithy.Schema
-
-var ListTestRecommendationsResponse_testRecommendations *smithy.Schema
-
-var ListUnsupportedAppVersionResourcesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListUnsupportedAppVersionResourcesRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListUnsupportedAppVersionResourcesRequest_appArn *smithy.Schema
-
-var ListUnsupportedAppVersionResourcesRequest_appVersion *smithy.Schema
-
-var ListUnsupportedAppVersionResourcesRequest_resolutionId *smithy.Schema
-
-var ListUnsupportedAppVersionResourcesRequest_nextToken *smithy.Schema
-
-var ListUnsupportedAppVersionResourcesRequest_maxResults *smithy.Schema
-
-var ListUnsupportedAppVersionResourcesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ListUnsupportedAppVersionResourcesResponse",
-}, smithy.ShapeTypeStructure, 3)
-var ListUnsupportedAppVersionResourcesResponse_unsupportedResources *smithy.Schema
-
-var ListUnsupportedAppVersionResourcesResponse_resolutionId *smithy.Schema
-
-var ListUnsupportedAppVersionResourcesResponse_nextToken *smithy.Schema
-
-var PublishAppVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "PublishAppVersionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var PublishAppVersionRequest_appArn *smithy.Schema
-
-var PublishAppVersionRequest_versionName *smithy.Schema
-
-var PublishAppVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "PublishAppVersionResponse",
-}, smithy.ShapeTypeStructure, 4)
-var PublishAppVersionResponse_appArn *smithy.Schema
-
-var PublishAppVersionResponse_appVersion *smithy.Schema
-
-var PublishAppVersionResponse_identifier *smithy.Schema
-
-var PublishAppVersionResponse_versionName *smithy.Schema
-
-var PutDraftAppVersionTemplateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "PutDraftAppVersionTemplateRequest",
-}, smithy.ShapeTypeStructure, 2)
-var PutDraftAppVersionTemplateRequest_appArn *smithy.Schema
-
-var PutDraftAppVersionTemplateRequest_appTemplateBody *smithy.Schema
-
-var PutDraftAppVersionTemplateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "PutDraftAppVersionTemplateResponse",
-}, smithy.ShapeTypeStructure, 2)
-var PutDraftAppVersionTemplateResponse_appArn *smithy.Schema
-
-var PutDraftAppVersionTemplateResponse_appVersion *smithy.Schema
-
-var RejectResourceGroupingRecommendationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "RejectResourceGroupingRecommendationsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var RejectResourceGroupingRecommendationsRequest_appArn *smithy.Schema
-
-var RejectResourceGroupingRecommendationsRequest_entries *smithy.Schema
-
-var RejectResourceGroupingRecommendationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "RejectResourceGroupingRecommendationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var RejectResourceGroupingRecommendationsResponse_appArn *smithy.Schema
-
-var RejectResourceGroupingRecommendationsResponse_failedEntries *smithy.Schema
-
-var RemoveDraftAppVersionResourceMappingsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "RemoveDraftAppVersionResourceMappingsRequest",
-}, smithy.ShapeTypeStructure, 7)
-var RemoveDraftAppVersionResourceMappingsRequest_appArn *smithy.Schema
-
-var RemoveDraftAppVersionResourceMappingsRequest_resourceNames *smithy.Schema
-
-var RemoveDraftAppVersionResourceMappingsRequest_logicalStackNames *smithy.Schema
-
-var RemoveDraftAppVersionResourceMappingsRequest_appRegistryAppNames *smithy.Schema
-
-var RemoveDraftAppVersionResourceMappingsRequest_resourceGroupNames *smithy.Schema
-
-var RemoveDraftAppVersionResourceMappingsRequest_terraformSourceNames *smithy.Schema
-
-var RemoveDraftAppVersionResourceMappingsRequest_eksSourceNames *smithy.Schema
-
-var RemoveDraftAppVersionResourceMappingsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "RemoveDraftAppVersionResourceMappingsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var RemoveDraftAppVersionResourceMappingsResponse_appArn *smithy.Schema
-
-var RemoveDraftAppVersionResourceMappingsResponse_appVersion *smithy.Schema
-
-var ResolveAppVersionResourcesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ResolveAppVersionResourcesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ResolveAppVersionResourcesRequest_appArn *smithy.Schema
-
-var ResolveAppVersionResourcesRequest_appVersion *smithy.Schema
-
-var ResolveAppVersionResourcesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "ResolveAppVersionResourcesResponse",
-}, smithy.ShapeTypeStructure, 4)
-var ResolveAppVersionResourcesResponse_appArn *smithy.Schema
-
-var ResolveAppVersionResourcesResponse_appVersion *smithy.Schema
-
-var ResolveAppVersionResourcesResponse_resolutionId *smithy.Schema
-
-var ResolveAppVersionResourcesResponse_status *smithy.Schema
-
-var StartAppAssessmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "StartAppAssessmentRequest",
-}, smithy.ShapeTypeStructure, 5)
-var StartAppAssessmentRequest_appArn *smithy.Schema
-
-var StartAppAssessmentRequest_appVersion *smithy.Schema
-
-var StartAppAssessmentRequest_assessmentName *smithy.Schema
-
-var StartAppAssessmentRequest_clientToken *smithy.Schema
-
-var StartAppAssessmentRequest_tags *smithy.Schema
-
-var StartAppAssessmentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "StartAppAssessmentResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartAppAssessmentResponse_assessment *smithy.Schema
-
-var StartMetricsExportRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "StartMetricsExportRequest",
-}, smithy.ShapeTypeStructure, 2)
-var StartMetricsExportRequest_bucketName *smithy.Schema
-
-var StartMetricsExportRequest_clientToken *smithy.Schema
-
-var StartMetricsExportResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "StartMetricsExportResponse",
-}, smithy.ShapeTypeStructure, 2)
-var StartMetricsExportResponse_metricsExportId *smithy.Schema
-
-var StartMetricsExportResponse_status *smithy.Schema
-
-var StartResourceGroupingRecommendationTaskRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "StartResourceGroupingRecommendationTaskRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StartResourceGroupingRecommendationTaskRequest_appArn *smithy.Schema
-
-var StartResourceGroupingRecommendationTaskResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "StartResourceGroupingRecommendationTaskResponse",
-}, smithy.ShapeTypeStructure, 4)
-var StartResourceGroupingRecommendationTaskResponse_appArn *smithy.Schema
-
-var StartResourceGroupingRecommendationTaskResponse_groupingId *smithy.Schema
-
-var StartResourceGroupingRecommendationTaskResponse_status *smithy.Schema
-
-var StartResourceGroupingRecommendationTaskResponse_errorMessage *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_resourceArn *smithy.Schema
-
-var TagResourceRequest_tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_resourceArn *smithy.Schema
-
-var UntagResourceRequest_tagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateAppRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "UpdateAppRequest",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateAppRequest_appArn *smithy.Schema
-
-var UpdateAppRequest_description *smithy.Schema
-
-var UpdateAppRequest_policyArn *smithy.Schema
-
-var UpdateAppRequest_clearResiliencyPolicyArn *smithy.Schema
-
-var UpdateAppRequest_assessmentSchedule *smithy.Schema
-
-var UpdateAppRequest_permissionModel *smithy.Schema
-
-var UpdateAppRequest_eventSubscriptions *smithy.Schema
-
-var UpdateAppResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "UpdateAppResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateAppResponse_app *smithy.Schema
-
-var UpdateAppVersionAppComponentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "UpdateAppVersionAppComponentRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateAppVersionAppComponentRequest_appArn *smithy.Schema
-
-var UpdateAppVersionAppComponentRequest_id *smithy.Schema
-
-var UpdateAppVersionAppComponentRequest_name *smithy.Schema
-
-var UpdateAppVersionAppComponentRequest_type *smithy.Schema
-
-var UpdateAppVersionAppComponentRequest_additionalInfo *smithy.Schema
-
-var UpdateAppVersionAppComponentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "UpdateAppVersionAppComponentResponse",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateAppVersionAppComponentResponse_appArn *smithy.Schema
-
-var UpdateAppVersionAppComponentResponse_appVersion *smithy.Schema
-
-var UpdateAppVersionAppComponentResponse_appComponent *smithy.Schema
-
-var UpdateAppVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "UpdateAppVersionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateAppVersionRequest_appArn *smithy.Schema
-
-var UpdateAppVersionRequest_additionalInfo *smithy.Schema
-
-var UpdateAppVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "UpdateAppVersionResponse",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateAppVersionResponse_appArn *smithy.Schema
-
-var UpdateAppVersionResponse_appVersion *smithy.Schema
-
-var UpdateAppVersionResponse_additionalInfo *smithy.Schema
-
-var UpdateAppVersionResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "UpdateAppVersionResourceRequest",
-}, smithy.ShapeTypeStructure, 10)
-var UpdateAppVersionResourceRequest_appArn *smithy.Schema
-
-var UpdateAppVersionResourceRequest_resourceName *smithy.Schema
-
-var UpdateAppVersionResourceRequest_logicalResourceId *smithy.Schema
-
-var UpdateAppVersionResourceRequest_physicalResourceId *smithy.Schema
-
-var UpdateAppVersionResourceRequest_awsRegion *smithy.Schema
-
-var UpdateAppVersionResourceRequest_awsAccountId *smithy.Schema
-
-var UpdateAppVersionResourceRequest_resourceType *smithy.Schema
-
-var UpdateAppVersionResourceRequest_appComponents *smithy.Schema
-
-var UpdateAppVersionResourceRequest_additionalInfo *smithy.Schema
-
-var UpdateAppVersionResourceRequest_excluded *smithy.Schema
-
-var UpdateAppVersionResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "UpdateAppVersionResourceResponse",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateAppVersionResourceResponse_appArn *smithy.Schema
-
-var UpdateAppVersionResourceResponse_appVersion *smithy.Schema
-
-var UpdateAppVersionResourceResponse_physicalResource *smithy.Schema
-
-var UpdateResiliencyPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "UpdateResiliencyPolicyRequest",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateResiliencyPolicyRequest_policyArn *smithy.Schema
-
-var UpdateResiliencyPolicyRequest_policyName *smithy.Schema
-
-var UpdateResiliencyPolicyRequest_policyDescription *smithy.Schema
-
-var UpdateResiliencyPolicyRequest_dataLocationConstraint *smithy.Schema
-
-var UpdateResiliencyPolicyRequest_tier *smithy.Schema
-
-var UpdateResiliencyPolicyRequest_policy *smithy.Schema
-
-var UpdateResiliencyPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.resiliencehub",
-	Name:      "UpdateResiliencyPolicyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateResiliencyPolicyResponse_policy *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AcceptGroupingRecommendationEntry_groupingRecommendationId = AcceptGroupingRecommendationEntry.AddMember("groupingRecommendationId", _String255)
-
-	_AcceptGroupingRecommendationEntries_member = _AcceptGroupingRecommendationEntries.AddMember("member", AcceptGroupingRecommendationEntry)
-
-	AccessDeniedException_message = AccessDeniedException.AddMember("message", _String500)
-
-	_AdditionalInfoValueList_member = _AdditionalInfoValueList.AddMember("member", _String1024)
-
-	_AdditionalInfoMap_key = _AdditionalInfoMap.AddMember("key", _String128WithoutWhitespace)
-
-	_AdditionalInfoMap_value = _AdditionalInfoMap.AddMember("value", _AdditionalInfoValueList)
-
-	Alarm_alarmArn = Alarm.AddMember("alarmArn", _Arn)
-
-	Alarm_source = Alarm.AddMember("source", _String255)
-
-	AlarmType_METRIC = AlarmType.AddMember("METRIC", smithyprelude.Unit)
-
-	AlarmType_COMPOSITE = AlarmType.AddMember("COMPOSITE", smithyprelude.Unit)
-
-	AlarmType_CANARY = AlarmType.AddMember("CANARY", smithyprelude.Unit)
-
-	AlarmType_LOGS = AlarmType.AddMember("LOGS", smithyprelude.Unit)
-
-	AlarmType_EVENT = AlarmType.AddMember("EVENT", smithyprelude.Unit)
-
-	ExcludeRecommendationReason_ALREADY_IMPLEMENTED = ExcludeRecommendationReason.AddMember("ALREADY_IMPLEMENTED", smithyprelude.Unit)
-
-	ExcludeRecommendationReason_NOT_RELEVANT = ExcludeRecommendationReason.AddMember("NOT_RELEVANT", smithyprelude.Unit)
-
-	ExcludeRecommendationReason_COMPLEXITY_OF_IMPLEMENTATION = ExcludeRecommendationReason.AddMember("COMPLEXITY_OF_IMPLEMENTATION", smithyprelude.Unit)
-
-	Experiment_experimentArn = Experiment.AddMember("experimentArn", _String255)
-
-	Experiment_experimentTemplateId = Experiment.AddMember("experimentTemplateId", _String255)
-
-	RecommendationItem_resourceId = RecommendationItem.AddMember("resourceId", _String500)
-
-	RecommendationItem_targetAccountId = RecommendationItem.AddMember("targetAccountId", _CustomerId)
-
-	RecommendationItem_targetRegion = RecommendationItem.AddMember("targetRegion", _AwsRegion)
-
-	RecommendationItem_alreadyImplemented = RecommendationItem.AddMember("alreadyImplemented", _BooleanOptional)
-
-	RecommendationItem_excluded = RecommendationItem.AddMember("excluded", _BooleanOptional)
-
-	RecommendationItem_excludeReason = RecommendationItem.AddMember("excludeReason", ExcludeRecommendationReason)
-
-	RecommendationItem_latestDiscoveredExperiment = RecommendationItem.AddMember("latestDiscoveredExperiment", Experiment)
-
-	RecommendationItem_discoveredAlarm = RecommendationItem.AddMember("discoveredAlarm", Alarm)
-
-	_RecommendationItemList_member = _RecommendationItemList.AddMember("member", RecommendationItem)
-
-	_AppComponentNameList_member = _AppComponentNameList.AddMember("member", _String255)
-
-	RecommendationStatus_IMPLEMENTED = RecommendationStatus.AddMember("IMPLEMENTED", smithyprelude.Unit)
-
-	RecommendationStatus_INACTIVE = RecommendationStatus.AddMember("INACTIVE", smithyprelude.Unit)
-
-	RecommendationStatus_NOT_IMPLEMENTED = RecommendationStatus.AddMember("NOT_IMPLEMENTED", smithyprelude.Unit)
-
-	RecommendationStatus_EXCLUDED = RecommendationStatus.AddMember("EXCLUDED", smithyprelude.Unit)
-
-	AlarmRecommendation_recommendationId = AlarmRecommendation.AddMember("recommendationId", _Uuid)
-
-	AlarmRecommendation_referenceId = AlarmRecommendation.AddMember("referenceId", _SpecReferenceId)
-
-	AlarmRecommendation_name = AlarmRecommendation.AddMember("name", _String500)
-
-	AlarmRecommendation_description = AlarmRecommendation.AddMember("description", _EntityDescription)
-
-	AlarmRecommendation_type = AlarmRecommendation.AddMember("type", AlarmType)
-
-	AlarmRecommendation_appComponentName = AlarmRecommendation.AddMember("appComponentName", _EntityId)
-
-	AlarmRecommendation_items = AlarmRecommendation.AddMember("items", _RecommendationItemList)
-
-	AlarmRecommendation_prerequisite = AlarmRecommendation.AddMember("prerequisite", _String500)
-
-	AlarmRecommendation_appComponentNames = AlarmRecommendation.AddMember("appComponentNames", _AppComponentNameList)
-
-	AlarmRecommendation_recommendationStatus = AlarmRecommendation.AddMember("recommendationStatus", RecommendationStatus)
-
-	_AlarmRecommendationList_member = _AlarmRecommendationList.AddMember("member", AlarmRecommendation)
-
-	_AlarmReferenceIdList_member = _AlarmReferenceIdList.AddMember("member", _String500)
-
-	AppStatusType_ACTIVE = AppStatusType.AddMember("ACTIVE", smithyprelude.Unit)
-
-	AppStatusType_DELETING = AppStatusType.AddMember("DELETING", smithyprelude.Unit)
-
-	AppComplianceStatusType_POLICY_BREACHED = AppComplianceStatusType.AddMember("POLICY_BREACHED", smithyprelude.Unit)
-
-	AppComplianceStatusType_POLICY_MET = AppComplianceStatusType.AddMember("POLICY_MET", smithyprelude.Unit)
-
-	AppComplianceStatusType_NOT_ASSESSED = AppComplianceStatusType.AddMember("NOT_ASSESSED", smithyprelude.Unit)
-
-	AppComplianceStatusType_CHANGES_DETECTED = AppComplianceStatusType.AddMember("CHANGES_DETECTED", smithyprelude.Unit)
-
-	AppComplianceStatusType_NOT_APPLICABLE = AppComplianceStatusType.AddMember("NOT_APPLICABLE", smithyprelude.Unit)
-
-	AppComplianceStatusType_MISSING_POLICY = AppComplianceStatusType.AddMember("MISSING_POLICY", smithyprelude.Unit)
-
-	_TagMap_key = _TagMap.AddMember("key", _TagKey)
-
-	_TagMap_value = _TagMap.AddMember("value", _TagValue)
-
-	AppAssessmentScheduleType_DISABLED = AppAssessmentScheduleType.AddMember("DISABLED", smithyprelude.Unit)
-
-	AppAssessmentScheduleType_DAILY = AppAssessmentScheduleType.AddMember("DAILY", smithyprelude.Unit)
-
-	PermissionModelType_LEGACY_IAM_USER = PermissionModelType.AddMember("LEGACY_IAM_USER", smithyprelude.Unit)
-
-	PermissionModelType_ROLE_BASED = PermissionModelType.AddMember("ROLE_BASED", smithyprelude.Unit)
-
-	_IamRoleArnList_member = _IamRoleArnList.AddMember("member", _IamRoleArn)
-
-	PermissionModel_type = PermissionModel.AddMember("type", PermissionModelType)
-
-	PermissionModel_invokerRoleName = PermissionModel.AddMember("invokerRoleName", _IamRoleName)
-
-	PermissionModel_crossAccountRoleArns = PermissionModel.AddMember("crossAccountRoleArns", _IamRoleArnList)
-
-	EventType_SCHEDULED_ASSESSMENT_FAILURE = EventType.AddMember("SCHEDULED_ASSESSMENT_FAILURE", smithyprelude.Unit)
-
-	EventType_DRIFT_DETECTED = EventType.AddMember("DRIFT_DETECTED", smithyprelude.Unit)
-
-	EventSubscription_name = EventSubscription.AddMember("name", _String255)
-
-	EventSubscription_eventType = EventSubscription.AddMember("eventType", EventType)
-
-	EventSubscription_snsTopicArn = EventSubscription.AddMember("snsTopicArn", _Arn)
-
-	_EventSubscriptionList_member = _EventSubscriptionList.AddMember("member", EventSubscription)
-
-	AppDriftStatusType_NOT_CHECKED = AppDriftStatusType.AddMember("NOT_CHECKED", smithyprelude.Unit)
-
-	AppDriftStatusType_NOT_DETECTED = AppDriftStatusType.AddMember("NOT_DETECTED", smithyprelude.Unit)
-
-	AppDriftStatusType_DETECTED = AppDriftStatusType.AddMember("DETECTED", smithyprelude.Unit)
-
-	App_appArn = App.AddMember("appArn", _Arn)
-
-	App_name = App.AddMember("name", _EntityName)
-
-	App_description = App.AddMember("description", _EntityDescription)
-
-	App_policyArn = App.AddMember("policyArn", _Arn)
-
-	App_creationTime = App.AddMember("creationTime", _TimeStamp)
-
-	App_status = App.AddMember("status", AppStatusType)
-
-	App_complianceStatus = App.AddMember("complianceStatus", AppComplianceStatusType)
-
-	App_lastAppComplianceEvaluationTime = App.AddMember("lastAppComplianceEvaluationTime", _TimeStamp)
-
-	App_resiliencyScore = App.AddMember("resiliencyScore", _Double)
-
-	App_lastResiliencyScoreEvaluationTime = App.AddMember("lastResiliencyScoreEvaluationTime", _TimeStamp)
-
-	App_tags = App.AddMember("tags", _TagMap)
-
-	App_assessmentSchedule = App.AddMember("assessmentSchedule", AppAssessmentScheduleType)
-
-	App_permissionModel = App.AddMember("permissionModel", PermissionModel)
-
-	App_eventSubscriptions = App.AddMember("eventSubscriptions", _EventSubscriptionList)
-
-	App_driftStatus = App.AddMember("driftStatus", AppDriftStatusType)
-
-	App_lastDriftEvaluationTime = App.AddMember("lastDriftEvaluationTime", _TimeStamp)
-
-	App_rtoInSecs = App.AddMember("rtoInSecs", _IntegerOptional)
-
-	App_rpoInSecs = App.AddMember("rpoInSecs", _IntegerOptional)
-
-	App_awsApplicationArn = App.AddMember("awsApplicationArn", _Arn)
-
-	AssessmentInvoker_USER = AssessmentInvoker.AddMember("USER", smithyprelude.Unit)
-
-	AssessmentInvoker_SYSTEM = AssessmentInvoker.AddMember("SYSTEM", smithyprelude.Unit)
-
-	CostFrequency_HOURLY = CostFrequency.AddMember("HOURLY", smithyprelude.Unit)
-
-	CostFrequency_DAILY = CostFrequency.AddMember("DAILY", smithyprelude.Unit)
-
-	CostFrequency_MONTHLY = CostFrequency.AddMember("MONTHLY", smithyprelude.Unit)
-
-	CostFrequency_YEARLY = CostFrequency.AddMember("YEARLY", smithyprelude.Unit)
-
-	Cost_amount = Cost.AddMember("amount", _Double)
-
-	Cost_currency = Cost.AddMember("currency", _CurrencyCode)
-
-	Cost_frequency = Cost.AddMember("frequency", CostFrequency)
-
-	DisruptionType_SOFTWARE = DisruptionType.AddMember("SOFTWARE", smithyprelude.Unit)
-
-	DisruptionType_HARDWARE = DisruptionType.AddMember("HARDWARE", smithyprelude.Unit)
-
-	DisruptionType_AZ = DisruptionType.AddMember("AZ", smithyprelude.Unit)
-
-	DisruptionType_REGION = DisruptionType.AddMember("REGION", smithyprelude.Unit)
-
-	_DisruptionResiliencyScore_key = _DisruptionResiliencyScore.AddMember("key", DisruptionType)
-
-	_DisruptionResiliencyScore_value = _DisruptionResiliencyScore.AddMember("value", _Double)
-
-	ResiliencyScoreType_COMPLIANCE = ResiliencyScoreType.AddMember("COMPLIANCE", smithyprelude.Unit)
-
-	ResiliencyScoreType_TEST = ResiliencyScoreType.AddMember("TEST", smithyprelude.Unit)
-
-	ResiliencyScoreType_ALARM = ResiliencyScoreType.AddMember("ALARM", smithyprelude.Unit)
-
-	ResiliencyScoreType_SOP = ResiliencyScoreType.AddMember("SOP", smithyprelude.Unit)
-
-	ScoringComponentResiliencyScore_score = ScoringComponentResiliencyScore.AddMember("score", _Double)
-
-	ScoringComponentResiliencyScore_possibleScore = ScoringComponentResiliencyScore.AddMember("possibleScore", _Double)
-
-	ScoringComponentResiliencyScore_outstandingCount = ScoringComponentResiliencyScore.AddMember("outstandingCount", _Long)
-
-	ScoringComponentResiliencyScore_excludedCount = ScoringComponentResiliencyScore.AddMember("excludedCount", _Long)
-
-	_ScoringComponentResiliencyScores_key = _ScoringComponentResiliencyScores.AddMember("key", ResiliencyScoreType)
-
-	_ScoringComponentResiliencyScores_value = _ScoringComponentResiliencyScores.AddMember("value", ScoringComponentResiliencyScore)
-
-	ResiliencyScore_score = ResiliencyScore.AddMember("score", _Double)
-
-	ResiliencyScore_disruptionScore = ResiliencyScore.AddMember("disruptionScore", _DisruptionResiliencyScore)
-
-	ResiliencyScore_componentScore = ResiliencyScore.AddMember("componentScore", _ScoringComponentResiliencyScores)
-
-	ComplianceStatus_POLICY_BREACHED = ComplianceStatus.AddMember("POLICY_BREACHED", smithyprelude.Unit)
-
-	ComplianceStatus_POLICY_MET = ComplianceStatus.AddMember("POLICY_MET", smithyprelude.Unit)
-
-	ComplianceStatus_NOT_APPLICABLE = ComplianceStatus.AddMember("NOT_APPLICABLE", smithyprelude.Unit)
-
-	ComplianceStatus_MISSING_POLICY = ComplianceStatus.AddMember("MISSING_POLICY", smithyprelude.Unit)
-
-	DisruptionCompliance_achievableRtoInSecs = DisruptionCompliance.AddMember("achievableRtoInSecs", _Seconds)
-
-	DisruptionCompliance_currentRtoInSecs = DisruptionCompliance.AddMember("currentRtoInSecs", _Seconds)
-
-	DisruptionCompliance_rtoReferenceId = DisruptionCompliance.AddMember("rtoReferenceId", _String500)
-
-	DisruptionCompliance_rtoDescription = DisruptionCompliance.AddMember("rtoDescription", _String500)
-
-	DisruptionCompliance_currentRpoInSecs = DisruptionCompliance.AddMember("currentRpoInSecs", _Seconds)
-
-	DisruptionCompliance_rpoReferenceId = DisruptionCompliance.AddMember("rpoReferenceId", _String500)
-
-	DisruptionCompliance_rpoDescription = DisruptionCompliance.AddMember("rpoDescription", _String500)
-
-	DisruptionCompliance_complianceStatus = DisruptionCompliance.AddMember("complianceStatus", ComplianceStatus)
-
-	DisruptionCompliance_achievableRpoInSecs = DisruptionCompliance.AddMember("achievableRpoInSecs", _Seconds)
-
-	DisruptionCompliance_message = DisruptionCompliance.AddMember("message", _String500)
-
-	_AssessmentCompliance_key = _AssessmentCompliance.AddMember("key", DisruptionType)
-
-	_AssessmentCompliance_value = _AssessmentCompliance.AddMember("value", DisruptionCompliance)
-
-	AssessmentStatus_PENDING = AssessmentStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	AssessmentStatus_INPROGRESS = AssessmentStatus.AddMember("INPROGRESS", smithyprelude.Unit)
-
-	AssessmentStatus_FAILED = AssessmentStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	AssessmentStatus_SUCCESS = AssessmentStatus.AddMember("SUCCESS", smithyprelude.Unit)
-
-	DataLocationConstraint_ANY_LOCATION = DataLocationConstraint.AddMember("ANY_LOCATION", smithyprelude.Unit)
-
-	DataLocationConstraint_SAME_CONTINENT = DataLocationConstraint.AddMember("SAME_CONTINENT", smithyprelude.Unit)
-
-	DataLocationConstraint_SAME_COUNTRY = DataLocationConstraint.AddMember("SAME_COUNTRY", smithyprelude.Unit)
-
-	ResiliencyPolicyTier_MISSION_CRITICAL = ResiliencyPolicyTier.AddMember("MISSION_CRITICAL", smithyprelude.Unit)
-
-	ResiliencyPolicyTier_CRITICAL = ResiliencyPolicyTier.AddMember("CRITICAL", smithyprelude.Unit)
-
-	ResiliencyPolicyTier_IMPORTANT = ResiliencyPolicyTier.AddMember("IMPORTANT", smithyprelude.Unit)
-
-	ResiliencyPolicyTier_CORE_SERVICES = ResiliencyPolicyTier.AddMember("CORE_SERVICES", smithyprelude.Unit)
-
-	ResiliencyPolicyTier_NON_CRITICAL = ResiliencyPolicyTier.AddMember("NON_CRITICAL", smithyprelude.Unit)
-
-	ResiliencyPolicyTier_NOT_APPLICABLE = ResiliencyPolicyTier.AddMember("NOT_APPLICABLE", smithyprelude.Unit)
-
-	EstimatedCostTier_L1 = EstimatedCostTier.AddMember("L1", smithyprelude.Unit)
-
-	EstimatedCostTier_L2 = EstimatedCostTier.AddMember("L2", smithyprelude.Unit)
-
-	EstimatedCostTier_L3 = EstimatedCostTier.AddMember("L3", smithyprelude.Unit)
-
-	EstimatedCostTier_L4 = EstimatedCostTier.AddMember("L4", smithyprelude.Unit)
-
-	FailurePolicy_rtoInSecs = FailurePolicy.AddMember("rtoInSecs", _Seconds)
-
-	FailurePolicy_rpoInSecs = FailurePolicy.AddMember("rpoInSecs", _Seconds)
-
-	_DisruptionPolicy_key = _DisruptionPolicy.AddMember("key", DisruptionType)
-
-	_DisruptionPolicy_value = _DisruptionPolicy.AddMember("value", FailurePolicy)
-
-	ResiliencyPolicy_policyArn = ResiliencyPolicy.AddMember("policyArn", _Arn)
-
-	ResiliencyPolicy_policyName = ResiliencyPolicy.AddMember("policyName", _EntityName)
-
-	ResiliencyPolicy_policyDescription = ResiliencyPolicy.AddMember("policyDescription", _EntityDescription)
-
-	ResiliencyPolicy_dataLocationConstraint = ResiliencyPolicy.AddMember("dataLocationConstraint", DataLocationConstraint)
-
-	ResiliencyPolicy_tier = ResiliencyPolicy.AddMember("tier", ResiliencyPolicyTier)
-
-	ResiliencyPolicy_estimatedCostTier = ResiliencyPolicy.AddMember("estimatedCostTier", EstimatedCostTier)
-
-	ResiliencyPolicy_policy = ResiliencyPolicy.AddMember("policy", _DisruptionPolicy)
-
-	ResiliencyPolicy_creationTime = ResiliencyPolicy.AddMember("creationTime", _TimeStamp)
-
-	ResiliencyPolicy_tags = ResiliencyPolicy.AddMember("tags", _TagMap)
-
-	ResourceError_logicalResourceId = ResourceError.AddMember("logicalResourceId", _String255)
-
-	ResourceError_physicalResourceId = ResourceError.AddMember("physicalResourceId", _String255)
-
-	ResourceError_reason = ResourceError.AddMember("reason", _ErrorMessage)
-
-	_ResourceErrorList_member = _ResourceErrorList.AddMember("member", ResourceError)
-
-	ResourceErrorsDetails_resourceErrors = ResourceErrorsDetails.AddMember("resourceErrors", _ResourceErrorList)
-
-	ResourceErrorsDetails_hasMoreErrors = ResourceErrorsDetails.AddMember("hasMoreErrors", _BooleanOptional)
-
-	DriftStatus_NOT_CHECKED = DriftStatus.AddMember("NOT_CHECKED", smithyprelude.Unit)
-
-	DriftStatus_NOT_DETECTED = DriftStatus.AddMember("NOT_DETECTED", smithyprelude.Unit)
-
-	DriftStatus_DETECTED = DriftStatus.AddMember("DETECTED", smithyprelude.Unit)
-
-	AssessmentRiskRecommendation_risk = AssessmentRiskRecommendation.AddMember("risk", _String255)
-
-	AssessmentRiskRecommendation_recommendation = AssessmentRiskRecommendation.AddMember("recommendation", _String255)
-
-	AssessmentRiskRecommendation_appComponents = AssessmentRiskRecommendation.AddMember("appComponents", _AppComponentNameList)
-
-	_AssessmentRiskRecommendationList_member = _AssessmentRiskRecommendationList.AddMember("member", AssessmentRiskRecommendation)
-
-	AssessmentSummary_summary = AssessmentSummary.AddMember("summary", _String500)
-
-	AssessmentSummary_riskRecommendations = AssessmentSummary.AddMember("riskRecommendations", _AssessmentRiskRecommendationList)
-
-	AppAssessment_appArn = AppAssessment.AddMember("appArn", _Arn)
-
-	AppAssessment_appVersion = AppAssessment.AddMember("appVersion", _EntityVersion)
-
-	AppAssessment_invoker = AppAssessment.AddMember("invoker", AssessmentInvoker)
-
-	AppAssessment_cost = AppAssessment.AddMember("cost", Cost)
-
-	AppAssessment_resiliencyScore = AppAssessment.AddMember("resiliencyScore", ResiliencyScore)
-
-	AppAssessment_compliance = AppAssessment.AddMember("compliance", _AssessmentCompliance)
-
-	AppAssessment_complianceStatus = AppAssessment.AddMember("complianceStatus", ComplianceStatus)
-
-	AppAssessment_assessmentStatus = AppAssessment.AddMember("assessmentStatus", AssessmentStatus)
-
-	AppAssessment_startTime = AppAssessment.AddMember("startTime", _TimeStamp)
-
-	AppAssessment_endTime = AppAssessment.AddMember("endTime", _TimeStamp)
-
-	AppAssessment_message = AppAssessment.AddMember("message", _String500)
-
-	AppAssessment_assessmentName = AppAssessment.AddMember("assessmentName", _EntityName)
-
-	AppAssessment_assessmentArn = AppAssessment.AddMember("assessmentArn", _Arn)
-
-	AppAssessment_policy = AppAssessment.AddMember("policy", ResiliencyPolicy)
-
-	AppAssessment_tags = AppAssessment.AddMember("tags", _TagMap)
-
-	AppAssessment_resourceErrorsDetails = AppAssessment.AddMember("resourceErrorsDetails", ResourceErrorsDetails)
-
-	AppAssessment_versionName = AppAssessment.AddMember("versionName", _EntityVersion)
-
-	AppAssessment_driftStatus = AppAssessment.AddMember("driftStatus", DriftStatus)
-
-	AppAssessment_summary = AppAssessment.AddMember("summary", AssessmentSummary)
-
-	AppAssessmentSummary_appArn = AppAssessmentSummary.AddMember("appArn", _Arn)
-
-	AppAssessmentSummary_appVersion = AppAssessmentSummary.AddMember("appVersion", _EntityVersion)
-
-	AppAssessmentSummary_assessmentStatus = AppAssessmentSummary.AddMember("assessmentStatus", AssessmentStatus)
-
-	AppAssessmentSummary_invoker = AppAssessmentSummary.AddMember("invoker", AssessmentInvoker)
-
-	AppAssessmentSummary_startTime = AppAssessmentSummary.AddMember("startTime", _TimeStamp)
-
-	AppAssessmentSummary_endTime = AppAssessmentSummary.AddMember("endTime", _TimeStamp)
-
-	AppAssessmentSummary_message = AppAssessmentSummary.AddMember("message", _String500)
-
-	AppAssessmentSummary_assessmentName = AppAssessmentSummary.AddMember("assessmentName", _EntityName)
-
-	AppAssessmentSummary_assessmentArn = AppAssessmentSummary.AddMember("assessmentArn", _Arn)
-
-	AppAssessmentSummary_complianceStatus = AppAssessmentSummary.AddMember("complianceStatus", ComplianceStatus)
-
-	AppAssessmentSummary_cost = AppAssessmentSummary.AddMember("cost", Cost)
-
-	AppAssessmentSummary_resiliencyScore = AppAssessmentSummary.AddMember("resiliencyScore", _Double)
-
-	AppAssessmentSummary_versionName = AppAssessmentSummary.AddMember("versionName", _EntityVersion)
-
-	AppAssessmentSummary_driftStatus = AppAssessmentSummary.AddMember("driftStatus", DriftStatus)
-
-	_AppAssessmentSummaryList_member = _AppAssessmentSummaryList.AddMember("member", AppAssessmentSummary)
-
-	AppComponent_name = AppComponent.AddMember("name", _EntityName255)
-
-	AppComponent_type = AppComponent.AddMember("type", _String255)
-
-	AppComponent_id = AppComponent.AddMember("id", _EntityName255)
-
-	AppComponent_additionalInfo = AppComponent.AddMember("additionalInfo", _AdditionalInfoMap)
-
-	AppComponentCompliance_cost = AppComponentCompliance.AddMember("cost", Cost)
-
-	AppComponentCompliance_appComponentName = AppComponentCompliance.AddMember("appComponentName", _EntityId)
-
-	AppComponentCompliance_compliance = AppComponentCompliance.AddMember("compliance", _AssessmentCompliance)
-
-	AppComponentCompliance_message = AppComponentCompliance.AddMember("message", _String500)
-
-	AppComponentCompliance_status = AppComponentCompliance.AddMember("status", ComplianceStatus)
-
-	AppComponentCompliance_resiliencyScore = AppComponentCompliance.AddMember("resiliencyScore", ResiliencyScore)
-
-	_AppComponentList_member = _AppComponentList.AddMember("member", AppComponent)
-
-	ResourceMappingType_CFN_STACK = ResourceMappingType.AddMember("CFN_STACK", smithyprelude.Unit)
-
-	ResourceMappingType_RESOURCE = ResourceMappingType.AddMember("RESOURCE", smithyprelude.Unit)
-
-	ResourceMappingType_APP_REGISTRY_APP = ResourceMappingType.AddMember("APP_REGISTRY_APP", smithyprelude.Unit)
-
-	ResourceMappingType_RESOURCE_GROUP = ResourceMappingType.AddMember("RESOURCE_GROUP", smithyprelude.Unit)
-
-	ResourceMappingType_TERRAFORM = ResourceMappingType.AddMember("TERRAFORM", smithyprelude.Unit)
-
-	ResourceMappingType_EKS = ResourceMappingType.AddMember("EKS", smithyprelude.Unit)
-
-	TerraformSource_s3StateFileUrl = TerraformSource.AddMember("s3StateFileUrl", _S3Url)
-
-	EksSourceClusterNamespace_eksClusterArn = EksSourceClusterNamespace.AddMember("eksClusterArn", _Arn)
-
-	EksSourceClusterNamespace_namespace = EksSourceClusterNamespace.AddMember("namespace", _EksNamespace)
-
-	AppInputSource_sourceName = AppInputSource.AddMember("sourceName", _String255)
-
-	AppInputSource_importType = AppInputSource.AddMember("importType", ResourceMappingType)
-
-	AppInputSource_sourceArn = AppInputSource.AddMember("sourceArn", _Arn)
-
-	AppInputSource_terraformSource = AppInputSource.AddMember("terraformSource", TerraformSource)
-
-	AppInputSource_resourceCount = AppInputSource.AddMember("resourceCount", _Integer)
-
-	AppInputSource_eksSourceClusterNamespace = AppInputSource.AddMember("eksSourceClusterNamespace", EksSourceClusterNamespace)
-
-	_AppInputSourceList_member = _AppInputSourceList.AddMember("member", AppInputSource)
-
-	AppSummary_appArn = AppSummary.AddMember("appArn", _Arn)
-
-	AppSummary_name = AppSummary.AddMember("name", _EntityName)
-
-	AppSummary_description = AppSummary.AddMember("description", _EntityDescription)
-
-	AppSummary_creationTime = AppSummary.AddMember("creationTime", _TimeStamp)
-
-	AppSummary_complianceStatus = AppSummary.AddMember("complianceStatus", AppComplianceStatusType)
-
-	AppSummary_resiliencyScore = AppSummary.AddMember("resiliencyScore", _Double)
-
-	AppSummary_assessmentSchedule = AppSummary.AddMember("assessmentSchedule", AppAssessmentScheduleType)
-
-	AppSummary_status = AppSummary.AddMember("status", AppStatusType)
-
-	AppSummary_driftStatus = AppSummary.AddMember("driftStatus", AppDriftStatusType)
-
-	AppSummary_lastAppComplianceEvaluationTime = AppSummary.AddMember("lastAppComplianceEvaluationTime", _TimeStamp)
-
-	AppSummary_rtoInSecs = AppSummary.AddMember("rtoInSecs", _IntegerOptional)
-
-	AppSummary_rpoInSecs = AppSummary.AddMember("rpoInSecs", _IntegerOptional)
-
-	AppSummary_awsApplicationArn = AppSummary.AddMember("awsApplicationArn", _Arn)
-
-	_AppSummaryList_member = _AppSummaryList.AddMember("member", AppSummary)
-
-	AppVersionSummary_appVersion = AppVersionSummary.AddMember("appVersion", _EntityVersion)
-
-	AppVersionSummary_identifier = AppVersionSummary.AddMember("identifier", _LongOptional)
-
-	AppVersionSummary_creationTime = AppVersionSummary.AddMember("creationTime", _TimeStamp)
-
-	AppVersionSummary_versionName = AppVersionSummary.AddMember("versionName", _EntityVersion)
-
-	_AppVersionList_member = _AppVersionList.AddMember("member", AppVersionSummary)
-
-	_ArnList_member = _ArnList.AddMember("member", _Arn)
-
-	_AssessmentStatusList_member = _AssessmentStatusList.AddMember("member", AssessmentStatus)
-
-	BatchUpdateRecommendationStatusFailedEntry_entryId = BatchUpdateRecommendationStatusFailedEntry.AddMember("entryId", _String255)
-
-	BatchUpdateRecommendationStatusFailedEntry_errorMessage = BatchUpdateRecommendationStatusFailedEntry.AddMember("errorMessage", _ErrorMessage)
-
-	_BatchUpdateRecommendationStatusFailedEntries_member = _BatchUpdateRecommendationStatusFailedEntries.AddMember("member", BatchUpdateRecommendationStatusFailedEntry)
-
-	UpdateRecommendationStatusItem_resourceId = UpdateRecommendationStatusItem.AddMember("resourceId", _String500)
-
-	UpdateRecommendationStatusItem_targetAccountId = UpdateRecommendationStatusItem.AddMember("targetAccountId", _CustomerId)
-
-	UpdateRecommendationStatusItem_targetRegion = UpdateRecommendationStatusItem.AddMember("targetRegion", _AwsRegion)
-
-	BatchUpdateRecommendationStatusSuccessfulEntry_entryId = BatchUpdateRecommendationStatusSuccessfulEntry.AddMember("entryId", _String255)
-
-	BatchUpdateRecommendationStatusSuccessfulEntry_referenceId = BatchUpdateRecommendationStatusSuccessfulEntry.AddMember("referenceId", _SpecReferenceId)
-
-	BatchUpdateRecommendationStatusSuccessfulEntry_item = BatchUpdateRecommendationStatusSuccessfulEntry.AddMember("item", UpdateRecommendationStatusItem)
-
-	BatchUpdateRecommendationStatusSuccessfulEntry_excluded = BatchUpdateRecommendationStatusSuccessfulEntry.AddMember("excluded", _BooleanOptional)
-
-	BatchUpdateRecommendationStatusSuccessfulEntry_appComponentId = BatchUpdateRecommendationStatusSuccessfulEntry.AddMember("appComponentId", _EntityName255)
-
-	BatchUpdateRecommendationStatusSuccessfulEntry_excludeReason = BatchUpdateRecommendationStatusSuccessfulEntry.AddMember("excludeReason", ExcludeRecommendationReason)
-
-	_BatchUpdateRecommendationStatusSuccessfulEntries_member = _BatchUpdateRecommendationStatusSuccessfulEntries.AddMember("member", BatchUpdateRecommendationStatusSuccessfulEntry)
-
-	DriftType_APPLICATION_COMPLIANCE = DriftType.AddMember("APPLICATION_COMPLIANCE", smithyprelude.Unit)
-
-	DriftType_APP_COMPONENT_RESILIENCY_COMPLIANCE_STATUS = DriftType.AddMember("APP_COMPONENT_RESILIENCY_COMPLIANCE_STATUS", smithyprelude.Unit)
-
-	DifferenceType_NOT_EQUAL = DifferenceType.AddMember("NOT_EQUAL", smithyprelude.Unit)
-
-	DifferenceType_ADDED = DifferenceType.AddMember("ADDED", smithyprelude.Unit)
-
-	DifferenceType_REMOVED = DifferenceType.AddMember("REMOVED", smithyprelude.Unit)
-
-	ComplianceDrift_entityId = ComplianceDrift.AddMember("entityId", _String255)
-
-	ComplianceDrift_entityType = ComplianceDrift.AddMember("entityType", _String255)
-
-	ComplianceDrift_driftType = ComplianceDrift.AddMember("driftType", DriftType)
-
-	ComplianceDrift_appId = ComplianceDrift.AddMember("appId", _String255)
-
-	ComplianceDrift_appVersion = ComplianceDrift.AddMember("appVersion", _String255)
-
-	ComplianceDrift_expectedReferenceId = ComplianceDrift.AddMember("expectedReferenceId", _String255)
-
-	ComplianceDrift_expectedValue = ComplianceDrift.AddMember("expectedValue", _AssessmentCompliance)
-
-	ComplianceDrift_actualReferenceId = ComplianceDrift.AddMember("actualReferenceId", _String255)
-
-	ComplianceDrift_actualValue = ComplianceDrift.AddMember("actualValue", _AssessmentCompliance)
-
-	ComplianceDrift_diffType = ComplianceDrift.AddMember("diffType", DifferenceType)
-
-	_ComplianceDriftList_member = _ComplianceDriftList.AddMember("member", ComplianceDrift)
-
-	_ComponentCompliancesList_member = _ComponentCompliancesList.AddMember("member", AppComponentCompliance)
-
-	RecommendationComplianceStatus_BREACHED_UNATTAINABLE = RecommendationComplianceStatus.AddMember("BREACHED_UNATTAINABLE", smithyprelude.Unit)
-
-	RecommendationComplianceStatus_BREACHED_CAN_MEET = RecommendationComplianceStatus.AddMember("BREACHED_CAN_MEET", smithyprelude.Unit)
-
-	RecommendationComplianceStatus_MET_CAN_IMPROVE = RecommendationComplianceStatus.AddMember("MET_CAN_IMPROVE", smithyprelude.Unit)
-
-	RecommendationComplianceStatus_MISSING_POLICY = RecommendationComplianceStatus.AddMember("MISSING_POLICY", smithyprelude.Unit)
-
-	RecommendationDisruptionCompliance_expectedComplianceStatus = RecommendationDisruptionCompliance.AddMember("expectedComplianceStatus", ComplianceStatus)
-
-	RecommendationDisruptionCompliance_expectedRtoInSecs = RecommendationDisruptionCompliance.AddMember("expectedRtoInSecs", _Seconds)
-
-	RecommendationDisruptionCompliance_expectedRtoDescription = RecommendationDisruptionCompliance.AddMember("expectedRtoDescription", _String500)
-
-	RecommendationDisruptionCompliance_expectedRpoInSecs = RecommendationDisruptionCompliance.AddMember("expectedRpoInSecs", _Seconds)
-
-	RecommendationDisruptionCompliance_expectedRpoDescription = RecommendationDisruptionCompliance.AddMember("expectedRpoDescription", _String500)
-
-	_RecommendationCompliance_key = _RecommendationCompliance.AddMember("key", DisruptionType)
-
-	_RecommendationCompliance_value = _RecommendationCompliance.AddMember("value", RecommendationDisruptionCompliance)
-
-	ConfigRecommendationOptimizationType_LEAST_COST = ConfigRecommendationOptimizationType.AddMember("LEAST_COST", smithyprelude.Unit)
-
-	ConfigRecommendationOptimizationType_LEAST_CHANGE = ConfigRecommendationOptimizationType.AddMember("LEAST_CHANGE", smithyprelude.Unit)
-
-	ConfigRecommendationOptimizationType_BEST_AZ_RECOVERY = ConfigRecommendationOptimizationType.AddMember("BEST_AZ_RECOVERY", smithyprelude.Unit)
-
-	ConfigRecommendationOptimizationType_LEAST_ERRORS = ConfigRecommendationOptimizationType.AddMember("LEAST_ERRORS", smithyprelude.Unit)
-
-	ConfigRecommendationOptimizationType_BEST_ATTAINABLE = ConfigRecommendationOptimizationType.AddMember("BEST_ATTAINABLE", smithyprelude.Unit)
-
-	ConfigRecommendationOptimizationType_BEST_REGION_RECOVERY = ConfigRecommendationOptimizationType.AddMember("BEST_REGION_RECOVERY", smithyprelude.Unit)
-
-	_SuggestedChangesList_member = _SuggestedChangesList.AddMember("member", _EntityDescription)
-
-	HaArchitecture_MULTI_SITE = HaArchitecture.AddMember("MULTI_SITE", smithyprelude.Unit)
-
-	HaArchitecture_WARM_STANDBY = HaArchitecture.AddMember("WARM_STANDBY", smithyprelude.Unit)
-
-	HaArchitecture_PILOT_LIGHT = HaArchitecture.AddMember("PILOT_LIGHT", smithyprelude.Unit)
-
-	HaArchitecture_BACKUP_AND_RESTORE = HaArchitecture.AddMember("BACKUP_AND_RESTORE", smithyprelude.Unit)
-
-	HaArchitecture_NO_RECOVERY_PLAN = HaArchitecture.AddMember("NO_RECOVERY_PLAN", smithyprelude.Unit)
-
-	ConfigRecommendation_cost = ConfigRecommendation.AddMember("cost", Cost)
-
-	ConfigRecommendation_appComponentName = ConfigRecommendation.AddMember("appComponentName", _EntityId)
-
-	ConfigRecommendation_compliance = ConfigRecommendation.AddMember("compliance", _AssessmentCompliance)
-
-	ConfigRecommendation_recommendationCompliance = ConfigRecommendation.AddMember("recommendationCompliance", _RecommendationCompliance)
-
-	ConfigRecommendation_optimizationType = ConfigRecommendation.AddMember("optimizationType", ConfigRecommendationOptimizationType)
-
-	ConfigRecommendation_name = ConfigRecommendation.AddMember("name", _EntityName)
-
-	ConfigRecommendation_description = ConfigRecommendation.AddMember("description", _EntityDescription)
-
-	ConfigRecommendation_suggestedChanges = ConfigRecommendation.AddMember("suggestedChanges", _SuggestedChangesList)
-
-	ConfigRecommendation_haArchitecture = ConfigRecommendation.AddMember("haArchitecture", HaArchitecture)
-
-	ConfigRecommendation_referenceId = ConfigRecommendation.AddMember("referenceId", _SpecReferenceId)
-
-	_ConfigRecommendationList_member = _ConfigRecommendationList.AddMember("member", ConfigRecommendation)
-
-	ComponentRecommendation_appComponentName = ComponentRecommendation.AddMember("appComponentName", _EntityId)
-
-	ComponentRecommendation_recommendationStatus = ComponentRecommendation.AddMember("recommendationStatus", RecommendationComplianceStatus)
-
-	ComponentRecommendation_configRecommendations = ComponentRecommendation.AddMember("configRecommendations", _ConfigRecommendationList)
-
-	_ComponentRecommendationList_member = _ComponentRecommendationList.AddMember("member", ComponentRecommendation)
-
-	ConditionOperatorType_EQUALS = ConditionOperatorType.AddMember("EQUALS", smithyprelude.Unit)
-
-	ConditionOperatorType_NOT_EQUALS = ConditionOperatorType.AddMember("NOT_EQUALS", smithyprelude.Unit)
-
-	ConditionOperatorType_GREATER_THEN = ConditionOperatorType.AddMember("GREATER_THEN", smithyprelude.Unit)
-
-	ConditionOperatorType_GREATER_OR_EQUALS = ConditionOperatorType.AddMember("GREATER_OR_EQUALS", smithyprelude.Unit)
-
-	ConditionOperatorType_LESS_THEN = ConditionOperatorType.AddMember("LESS_THEN", smithyprelude.Unit)
-
-	ConditionOperatorType_LESS_OR_EQUALS = ConditionOperatorType.AddMember("LESS_OR_EQUALS", smithyprelude.Unit)
-
-	Condition_field = Condition.AddMember("field", _String255)
-
-	Condition_operator = Condition.AddMember("operator", ConditionOperatorType)
-
-	Condition_value = Condition.AddMember("value", _String255)
-
-	_ConditionList_member = _ConditionList.AddMember("member", Condition)
-
-	ConflictException_message = ConflictException.AddMember("message", _String500)
-
-	ConflictException_resourceId = ConflictException.AddMember("resourceId", _ResourceId)
-
-	ConflictException_resourceType = ConflictException.AddMember("resourceType", _ResourceType)
-
-	_EksNamespaceList_member = _EksNamespaceList.AddMember("member", _EksNamespace)
-
-	EksSource_eksClusterArn = EksSource.AddMember("eksClusterArn", _Arn)
-
-	EksSource_namespaces = EksSource.AddMember("namespaces", _EksNamespaceList)
-
-	_EksSourceList_member = _EksSourceList.AddMember("member", EksSource)
-
-	_EntityNameList_member = _EntityNameList.AddMember("member", _EntityName)
-
-	ErrorDetail_errorMessage = ErrorDetail.AddMember("errorMessage", _ErrorMessage)
-
-	_ErrorDetailList_member = _ErrorDetailList.AddMember("member", ErrorDetail)
-
-	FailedGroupingRecommendationEntry_groupingRecommendationId = FailedGroupingRecommendationEntry.AddMember("groupingRecommendationId", _String255)
-
-	FailedGroupingRecommendationEntry_errorMessage = FailedGroupingRecommendationEntry.AddMember("errorMessage", _ErrorMessage)
-
-	_FailedGroupingRecommendationEntries_member = _FailedGroupingRecommendationEntries.AddMember("member", FailedGroupingRecommendationEntry)
-
-	FieldAggregationType_MIN = FieldAggregationType.AddMember("MIN", smithyprelude.Unit)
-
-	FieldAggregationType_MAX = FieldAggregationType.AddMember("MAX", smithyprelude.Unit)
-
-	FieldAggregationType_SUM = FieldAggregationType.AddMember("SUM", smithyprelude.Unit)
-
-	FieldAggregationType_AVG = FieldAggregationType.AddMember("AVG", smithyprelude.Unit)
-
-	FieldAggregationType_COUNT = FieldAggregationType.AddMember("COUNT", smithyprelude.Unit)
-
-	Field_name = Field.AddMember("name", _String255)
-
-	Field_aggregation = Field.AddMember("aggregation", FieldAggregationType)
-
-	_FieldList_member = _FieldList.AddMember("member", Field)
-
-	GroupingAppComponent_appComponentId = GroupingAppComponent.AddMember("appComponentId", _EntityName255)
-
-	GroupingAppComponent_appComponentType = GroupingAppComponent.AddMember("appComponentType", _String255)
-
-	GroupingAppComponent_appComponentName = GroupingAppComponent.AddMember("appComponentName", _EntityName255)
-
-	PhysicalIdentifierType_ARN = PhysicalIdentifierType.AddMember("ARN", smithyprelude.Unit)
-
-	PhysicalIdentifierType_NATIVE = PhysicalIdentifierType.AddMember("NATIVE", smithyprelude.Unit)
-
-	PhysicalResourceId_identifier = PhysicalResourceId.AddMember("identifier", _String255)
-
-	PhysicalResourceId_type = PhysicalResourceId.AddMember("type", PhysicalIdentifierType)
-
-	PhysicalResourceId_awsRegion = PhysicalResourceId.AddMember("awsRegion", _AwsRegion)
-
-	PhysicalResourceId_awsAccountId = PhysicalResourceId.AddMember("awsAccountId", _CustomerId)
-
-	LogicalResourceId_identifier = LogicalResourceId.AddMember("identifier", _String255)
-
-	LogicalResourceId_logicalStackName = LogicalResourceId.AddMember("logicalStackName", _String255)
-
-	LogicalResourceId_resourceGroupName = LogicalResourceId.AddMember("resourceGroupName", _EntityName)
-
-	LogicalResourceId_terraformSourceName = LogicalResourceId.AddMember("terraformSourceName", _String255)
-
-	LogicalResourceId_eksSourceName = LogicalResourceId.AddMember("eksSourceName", _String255)
-
-	_String255List_member = _String255List.AddMember("member", _String255)
-
-	GroupingResource_resourceName = GroupingResource.AddMember("resourceName", _String255)
-
-	GroupingResource_resourceType = GroupingResource.AddMember("resourceType", _String255)
-
-	GroupingResource_physicalResourceId = GroupingResource.AddMember("physicalResourceId", PhysicalResourceId)
-
-	GroupingResource_logicalResourceId = GroupingResource.AddMember("logicalResourceId", LogicalResourceId)
-
-	GroupingResource_sourceAppComponentIds = GroupingResource.AddMember("sourceAppComponentIds", _String255List)
-
-	_GroupingResourceList_member = _GroupingResourceList.AddMember("member", GroupingResource)
-
-	GroupingRecommendationStatusType_ACCEPTED = GroupingRecommendationStatusType.AddMember("ACCEPTED", smithyprelude.Unit)
-
-	GroupingRecommendationStatusType_REJECTED = GroupingRecommendationStatusType.AddMember("REJECTED", smithyprelude.Unit)
-
-	GroupingRecommendationStatusType_PENDING_DECISION = GroupingRecommendationStatusType.AddMember("PENDING_DECISION", smithyprelude.Unit)
-
-	GroupingRecommendationConfidenceLevel_HIGH = GroupingRecommendationConfidenceLevel.AddMember("HIGH", smithyprelude.Unit)
-
-	GroupingRecommendationConfidenceLevel_MEDIUM = GroupingRecommendationConfidenceLevel.AddMember("MEDIUM", smithyprelude.Unit)
-
-	GroupingRecommendationRejectionReason_DISTINCT_BUSINESS_PURPOSE = GroupingRecommendationRejectionReason.AddMember("DISTINCT_BUSINESS_PURPOSE", smithyprelude.Unit)
-
-	GroupingRecommendationRejectionReason_SEPARATE_DATA_CONCERN = GroupingRecommendationRejectionReason.AddMember("SEPARATE_DATA_CONCERN", smithyprelude.Unit)
-
-	GroupingRecommendationRejectionReason_DISTINCT_USER_GROUP_HANDLING = GroupingRecommendationRejectionReason.AddMember("DISTINCT_USER_GROUP_HANDLING", smithyprelude.Unit)
-
-	GroupingRecommendationRejectionReason_OTHER = GroupingRecommendationRejectionReason.AddMember("OTHER", smithyprelude.Unit)
-
-	GroupingRecommendation_groupingRecommendationId = GroupingRecommendation.AddMember("groupingRecommendationId", _String255)
-
-	GroupingRecommendation_groupingAppComponent = GroupingRecommendation.AddMember("groupingAppComponent", GroupingAppComponent)
-
-	GroupingRecommendation_resources = GroupingRecommendation.AddMember("resources", _GroupingResourceList)
-
-	GroupingRecommendation_score = GroupingRecommendation.AddMember("score", _Double)
-
-	GroupingRecommendation_recommendationReasons = GroupingRecommendation.AddMember("recommendationReasons", _String255List)
-
-	GroupingRecommendation_status = GroupingRecommendation.AddMember("status", GroupingRecommendationStatusType)
-
-	GroupingRecommendation_confidenceLevel = GroupingRecommendation.AddMember("confidenceLevel", GroupingRecommendationConfidenceLevel)
-
-	GroupingRecommendation_creationTime = GroupingRecommendation.AddMember("creationTime", _TimeStamp)
-
-	GroupingRecommendation_rejectionReason = GroupingRecommendation.AddMember("rejectionReason", GroupingRecommendationRejectionReason)
-
-	_GroupingRecommendationList_member = _GroupingRecommendationList.AddMember("member", GroupingRecommendation)
-
-	InternalServerException_message = InternalServerException.AddMember("message", _String500)
-
-	MetricsExportStatusType_PENDING = MetricsExportStatusType.AddMember("PENDING", smithyprelude.Unit)
-
-	MetricsExportStatusType_IN_PROGRESS = MetricsExportStatusType.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	MetricsExportStatusType_FAILED = MetricsExportStatusType.AddMember("FAILED", smithyprelude.Unit)
-
-	MetricsExportStatusType_SUCCESS = MetricsExportStatusType.AddMember("SUCCESS", smithyprelude.Unit)
-
-	ResourceSourceType_APP_TEMPLATE = ResourceSourceType.AddMember("APP_TEMPLATE", smithyprelude.Unit)
-
-	ResourceSourceType_DISCOVERED = ResourceSourceType.AddMember("DISCOVERED", smithyprelude.Unit)
-
-	PhysicalResource_resourceName = PhysicalResource.AddMember("resourceName", _EntityName)
-
-	PhysicalResource_logicalResourceId = PhysicalResource.AddMember("logicalResourceId", LogicalResourceId)
-
-	PhysicalResource_physicalResourceId = PhysicalResource.AddMember("physicalResourceId", PhysicalResourceId)
-
-	PhysicalResource_resourceType = PhysicalResource.AddMember("resourceType", _String255)
-
-	PhysicalResource_appComponents = PhysicalResource.AddMember("appComponents", _AppComponentList)
-
-	PhysicalResource_additionalInfo = PhysicalResource.AddMember("additionalInfo", _AdditionalInfoMap)
-
-	PhysicalResource_excluded = PhysicalResource.AddMember("excluded", _BooleanOptional)
-
-	PhysicalResource_sourceType = PhysicalResource.AddMember("sourceType", ResourceSourceType)
-
-	PhysicalResource_parentResourceName = PhysicalResource.AddMember("parentResourceName", _EntityName)
-
-	_PhysicalResourceList_member = _PhysicalResourceList.AddMember("member", PhysicalResource)
-
-	_RecommendationIdList_member = _RecommendationIdList.AddMember("member", _Uuid)
-
-	S3Location_bucket = S3Location.AddMember("bucket", _String500)
-
-	S3Location_prefix = S3Location.AddMember("prefix", _String500)
-
-	RenderRecommendationType_ALARM = RenderRecommendationType.AddMember("ALARM", smithyprelude.Unit)
-
-	RenderRecommendationType_SOP = RenderRecommendationType.AddMember("SOP", smithyprelude.Unit)
-
-	RenderRecommendationType_TEST = RenderRecommendationType.AddMember("TEST", smithyprelude.Unit)
-
-	_RenderRecommendationTypeList_member = _RenderRecommendationTypeList.AddMember("member", RenderRecommendationType)
-
-	TemplateFormat_CFN_YAML = TemplateFormat.AddMember("CFN_YAML", smithyprelude.Unit)
-
-	TemplateFormat_CFN_JSON = TemplateFormat.AddMember("CFN_JSON", smithyprelude.Unit)
-
-	RecommendationTemplateStatus_PENDING = RecommendationTemplateStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	RecommendationTemplateStatus_IN_PROGRESS = RecommendationTemplateStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	RecommendationTemplateStatus_FAILED = RecommendationTemplateStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	RecommendationTemplateStatus_SUCCESS = RecommendationTemplateStatus.AddMember("SUCCESS", smithyprelude.Unit)
-
-	RecommendationTemplate_templatesLocation = RecommendationTemplate.AddMember("templatesLocation", S3Location)
-
-	RecommendationTemplate_assessmentArn = RecommendationTemplate.AddMember("assessmentArn", _Arn)
-
-	RecommendationTemplate_appArn = RecommendationTemplate.AddMember("appArn", _Arn)
-
-	RecommendationTemplate_recommendationIds = RecommendationTemplate.AddMember("recommendationIds", _RecommendationIdList)
-
-	RecommendationTemplate_recommendationTypes = RecommendationTemplate.AddMember("recommendationTypes", _RenderRecommendationTypeList)
-
-	RecommendationTemplate_format = RecommendationTemplate.AddMember("format", TemplateFormat)
-
-	RecommendationTemplate_recommendationTemplateArn = RecommendationTemplate.AddMember("recommendationTemplateArn", _Arn)
-
-	RecommendationTemplate_message = RecommendationTemplate.AddMember("message", _String500)
-
-	RecommendationTemplate_status = RecommendationTemplate.AddMember("status", RecommendationTemplateStatus)
-
-	RecommendationTemplate_name = RecommendationTemplate.AddMember("name", _EntityName)
-
-	RecommendationTemplate_startTime = RecommendationTemplate.AddMember("startTime", _TimeStamp)
-
-	RecommendationTemplate_endTime = RecommendationTemplate.AddMember("endTime", _TimeStamp)
-
-	RecommendationTemplate_tags = RecommendationTemplate.AddMember("tags", _TagMap)
-
-	RecommendationTemplate_needsReplacements = RecommendationTemplate.AddMember("needsReplacements", _BooleanOptional)
-
-	_RecommendationTemplateList_member = _RecommendationTemplateList.AddMember("member", RecommendationTemplate)
-
-	_RecommendationTemplateStatusList_member = _RecommendationTemplateStatusList.AddMember("member", RecommendationTemplateStatus)
-
-	RejectGroupingRecommendationEntry_groupingRecommendationId = RejectGroupingRecommendationEntry.AddMember("groupingRecommendationId", _String255)
-
-	RejectGroupingRecommendationEntry_rejectionReason = RejectGroupingRecommendationEntry.AddMember("rejectionReason", GroupingRecommendationRejectionReason)
-
-	_RejectGroupingRecommendationEntries_member = _RejectGroupingRecommendationEntries.AddMember("member", RejectGroupingRecommendationEntry)
-
-	_ResiliencyPolicies_member = _ResiliencyPolicies.AddMember("member", ResiliencyPolicy)
-
-	ResourceIdentifier_logicalResourceId = ResourceIdentifier.AddMember("logicalResourceId", LogicalResourceId)
-
-	ResourceIdentifier_resourceType = ResourceIdentifier.AddMember("resourceType", _String255)
-
-	ResourceDrift_appArn = ResourceDrift.AddMember("appArn", _Arn)
-
-	ResourceDrift_appVersion = ResourceDrift.AddMember("appVersion", _EntityVersion)
-
-	ResourceDrift_referenceId = ResourceDrift.AddMember("referenceId", _EntityId)
-
-	ResourceDrift_resourceIdentifier = ResourceDrift.AddMember("resourceIdentifier", ResourceIdentifier)
-
-	ResourceDrift_diffType = ResourceDrift.AddMember("diffType", DifferenceType)
-
-	_ResourceDriftList_member = _ResourceDriftList.AddMember("member", ResourceDrift)
-
-	ResourceImportStatusType_PENDING = ResourceImportStatusType.AddMember("PENDING", smithyprelude.Unit)
-
-	ResourceImportStatusType_IN_PROGRESS = ResourceImportStatusType.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	ResourceImportStatusType_FAILED = ResourceImportStatusType.AddMember("FAILED", smithyprelude.Unit)
-
-	ResourceImportStatusType_SUCCESS = ResourceImportStatusType.AddMember("SUCCESS", smithyprelude.Unit)
-
-	ResourceImportStrategyType_ADD_ONLY = ResourceImportStrategyType.AddMember("ADD_ONLY", smithyprelude.Unit)
-
-	ResourceImportStrategyType_REPLACE_ALL = ResourceImportStrategyType.AddMember("REPLACE_ALL", smithyprelude.Unit)
-
-	ResourceMapping_resourceName = ResourceMapping.AddMember("resourceName", _EntityName)
-
-	ResourceMapping_logicalStackName = ResourceMapping.AddMember("logicalStackName", _String255)
-
-	ResourceMapping_appRegistryAppName = ResourceMapping.AddMember("appRegistryAppName", _EntityName)
-
-	ResourceMapping_resourceGroupName = ResourceMapping.AddMember("resourceGroupName", _EntityName)
-
-	ResourceMapping_mappingType = ResourceMapping.AddMember("mappingType", ResourceMappingType)
-
-	ResourceMapping_physicalResourceId = ResourceMapping.AddMember("physicalResourceId", PhysicalResourceId)
-
-	ResourceMapping_terraformSourceName = ResourceMapping.AddMember("terraformSourceName", _String255)
-
-	ResourceMapping_eksSourceName = ResourceMapping.AddMember("eksSourceName", _String255)
-
-	_ResourceMappingList_member = _ResourceMappingList.AddMember("member", ResourceMapping)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", _String500)
-
-	ResourceNotFoundException_resourceId = ResourceNotFoundException.AddMember("resourceId", _ResourceId)
-
-	ResourceNotFoundException_resourceType = ResourceNotFoundException.AddMember("resourceType", _ResourceType)
-
-	ResourceResolutionStatusType_PENDING = ResourceResolutionStatusType.AddMember("PENDING", smithyprelude.Unit)
-
-	ResourceResolutionStatusType_IN_PROGRESS = ResourceResolutionStatusType.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	ResourceResolutionStatusType_FAILED = ResourceResolutionStatusType.AddMember("FAILED", smithyprelude.Unit)
-
-	ResourceResolutionStatusType_SUCCESS = ResourceResolutionStatusType.AddMember("SUCCESS", smithyprelude.Unit)
-
-	ResourcesGroupingRecGenStatusType_PENDING = ResourcesGroupingRecGenStatusType.AddMember("PENDING", smithyprelude.Unit)
-
-	ResourcesGroupingRecGenStatusType_IN_PROGRESS = ResourcesGroupingRecGenStatusType.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	ResourcesGroupingRecGenStatusType_FAILED = ResourcesGroupingRecGenStatusType.AddMember("FAILED", smithyprelude.Unit)
-
-	ResourcesGroupingRecGenStatusType_SUCCESS = ResourcesGroupingRecGenStatusType.AddMember("SUCCESS", smithyprelude.Unit)
-
-	_Row_member = _Row.AddMember("member", _String255)
-
-	_RowList_member = _RowList.AddMember("member", _Row)
-
-	ServiceQuotaExceededException_message = ServiceQuotaExceededException.AddMember("message", _String500)
-
-	SopServiceType_SSM = SopServiceType.AddMember("SSM", smithyprelude.Unit)
-
-	SopRecommendation_serviceType = SopRecommendation.AddMember("serviceType", SopServiceType)
-
-	SopRecommendation_appComponentName = SopRecommendation.AddMember("appComponentName", _EntityId)
-
-	SopRecommendation_description = SopRecommendation.AddMember("description", _String500)
-
-	SopRecommendation_recommendationId = SopRecommendation.AddMember("recommendationId", _Uuid)
-
-	SopRecommendation_name = SopRecommendation.AddMember("name", _DocumentName)
-
-	SopRecommendation_items = SopRecommendation.AddMember("items", _RecommendationItemList)
-
-	SopRecommendation_referenceId = SopRecommendation.AddMember("referenceId", _SpecReferenceId)
-
-	SopRecommendation_prerequisite = SopRecommendation.AddMember("prerequisite", _String500)
-
-	SopRecommendation_recommendationStatus = SopRecommendation.AddMember("recommendationStatus", RecommendationStatus)
-
-	_SopRecommendationList_member = _SopRecommendationList.AddMember("member", SopRecommendation)
-
-	Sort_field = Sort.AddMember("field", _String255)
-
-	Sort_ascending = Sort.AddMember("ascending", _BooleanOptional)
-
-	_SortList_member = _SortList.AddMember("member", Sort)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TerraformSourceList_member = _TerraformSourceList.AddMember("member", TerraformSource)
-
-	TestRisk_SMALL = TestRisk.AddMember("SMALL", smithyprelude.Unit)
-
-	TestRisk_MEDIUM = TestRisk.AddMember("MEDIUM", smithyprelude.Unit)
-
-	TestRisk_HIGH = TestRisk.AddMember("HIGH", smithyprelude.Unit)
-
-	TestType_SOFTWARE = TestType.AddMember("SOFTWARE", smithyprelude.Unit)
-
-	TestType_HARDWARE = TestType.AddMember("HARDWARE", smithyprelude.Unit)
-
-	TestType_AZ = TestType.AddMember("AZ", smithyprelude.Unit)
-
-	TestType_REGION = TestType.AddMember("REGION", smithyprelude.Unit)
-
-	TestRecommendation_recommendationId = TestRecommendation.AddMember("recommendationId", _Uuid)
-
-	TestRecommendation_referenceId = TestRecommendation.AddMember("referenceId", _SpecReferenceId)
-
-	TestRecommendation_appComponentId = TestRecommendation.AddMember("appComponentId", _EntityName255)
-
-	TestRecommendation_appComponentName = TestRecommendation.AddMember("appComponentName", _EntityId)
-
-	TestRecommendation_name = TestRecommendation.AddMember("name", _DocumentName)
-
-	TestRecommendation_intent = TestRecommendation.AddMember("intent", _EntityDescription)
-
-	TestRecommendation_risk = TestRecommendation.AddMember("risk", TestRisk)
-
-	TestRecommendation_type = TestRecommendation.AddMember("type", TestType)
-
-	TestRecommendation_description = TestRecommendation.AddMember("description", _String500)
-
-	TestRecommendation_items = TestRecommendation.AddMember("items", _RecommendationItemList)
-
-	TestRecommendation_prerequisite = TestRecommendation.AddMember("prerequisite", _String500)
-
-	TestRecommendation_dependsOnAlarms = TestRecommendation.AddMember("dependsOnAlarms", _AlarmReferenceIdList)
-
-	TestRecommendation_recommendationStatus = TestRecommendation.AddMember("recommendationStatus", RecommendationStatus)
-
-	_TestRecommendationList_member = _TestRecommendationList.AddMember("member", TestRecommendation)
-
-	ThrottlingException_message = ThrottlingException.AddMember("message", _String500)
-
-	ThrottlingException_retryAfterSeconds = ThrottlingException.AddMember("retryAfterSeconds", _RetryAfterSeconds)
-
-	UnsupportedResource_logicalResourceId = UnsupportedResource.AddMember("logicalResourceId", LogicalResourceId)
-
-	UnsupportedResource_physicalResourceId = UnsupportedResource.AddMember("physicalResourceId", PhysicalResourceId)
-
-	UnsupportedResource_resourceType = UnsupportedResource.AddMember("resourceType", _String255)
-
-	UnsupportedResource_unsupportedResourceStatus = UnsupportedResource.AddMember("unsupportedResourceStatus", _String255)
-
-	_UnsupportedResourceList_member = _UnsupportedResourceList.AddMember("member", UnsupportedResource)
-
-	UpdateRecommendationStatusRequestEntry_entryId = UpdateRecommendationStatusRequestEntry.AddMember("entryId", _String255)
-
-	UpdateRecommendationStatusRequestEntry_referenceId = UpdateRecommendationStatusRequestEntry.AddMember("referenceId", _SpecReferenceId)
-
-	UpdateRecommendationStatusRequestEntry_item = UpdateRecommendationStatusRequestEntry.AddMember("item", UpdateRecommendationStatusItem)
-
-	UpdateRecommendationStatusRequestEntry_excluded = UpdateRecommendationStatusRequestEntry.AddMember("excluded", _BooleanOptional)
-
-	UpdateRecommendationStatusRequestEntry_appComponentId = UpdateRecommendationStatusRequestEntry.AddMember("appComponentId", _EntityName255)
-
-	UpdateRecommendationStatusRequestEntry_excludeReason = UpdateRecommendationStatusRequestEntry.AddMember("excludeReason", ExcludeRecommendationReason)
-
-	_UpdateRecommendationStatusRequestEntries_member = _UpdateRecommendationStatusRequestEntries.AddMember("member", UpdateRecommendationStatusRequestEntry)
-
-	ValidationException_message = ValidationException.AddMember("message", _String500)
-
-	AcceptResourceGroupingRecommendationsRequest_appArn = AcceptResourceGroupingRecommendationsRequest.AddMember("appArn", _Arn)
-
-	AcceptResourceGroupingRecommendationsRequest_entries = AcceptResourceGroupingRecommendationsRequest.AddMember("entries", _AcceptGroupingRecommendationEntries)
-
-	AcceptResourceGroupingRecommendationsResponse_appArn = AcceptResourceGroupingRecommendationsResponse.AddMember("appArn", _Arn)
-
-	AcceptResourceGroupingRecommendationsResponse_failedEntries = AcceptResourceGroupingRecommendationsResponse.AddMember("failedEntries", _FailedGroupingRecommendationEntries)
-
-	AddDraftAppVersionResourceMappingsRequest_appArn = AddDraftAppVersionResourceMappingsRequest.AddMember("appArn", _Arn)
-
-	AddDraftAppVersionResourceMappingsRequest_resourceMappings = AddDraftAppVersionResourceMappingsRequest.AddMember("resourceMappings", _ResourceMappingList)
-
-	AddDraftAppVersionResourceMappingsResponse_appArn = AddDraftAppVersionResourceMappingsResponse.AddMember("appArn", _Arn)
-
-	AddDraftAppVersionResourceMappingsResponse_appVersion = AddDraftAppVersionResourceMappingsResponse.AddMember("appVersion", _EntityVersion)
-
-	AddDraftAppVersionResourceMappingsResponse_resourceMappings = AddDraftAppVersionResourceMappingsResponse.AddMember("resourceMappings", _ResourceMappingList)
-
-	BatchUpdateRecommendationStatusRequest_appArn = BatchUpdateRecommendationStatusRequest.AddMember("appArn", _Arn)
-
-	BatchUpdateRecommendationStatusRequest_requestEntries = BatchUpdateRecommendationStatusRequest.AddMember("requestEntries", _UpdateRecommendationStatusRequestEntries)
-
-	BatchUpdateRecommendationStatusResponse_appArn = BatchUpdateRecommendationStatusResponse.AddMember("appArn", _Arn)
-
-	BatchUpdateRecommendationStatusResponse_successfulEntries = BatchUpdateRecommendationStatusResponse.AddMember("successfulEntries", _BatchUpdateRecommendationStatusSuccessfulEntries)
-
-	BatchUpdateRecommendationStatusResponse_failedEntries = BatchUpdateRecommendationStatusResponse.AddMember("failedEntries", _BatchUpdateRecommendationStatusFailedEntries)
-
-	CreateAppRequest_name = CreateAppRequest.AddMember("name", _EntityName)
-
-	CreateAppRequest_description = CreateAppRequest.AddMember("description", _EntityDescription)
-
-	CreateAppRequest_policyArn = CreateAppRequest.AddMember("policyArn", _Arn)
-
-	CreateAppRequest_tags = CreateAppRequest.AddMember("tags", _TagMap)
-
-	CreateAppRequest_clientToken = CreateAppRequest.AddMember("clientToken", _ClientToken)
-
-	CreateAppRequest_assessmentSchedule = CreateAppRequest.AddMember("assessmentSchedule", AppAssessmentScheduleType)
-
-	CreateAppRequest_permissionModel = CreateAppRequest.AddMember("permissionModel", PermissionModel)
-
-	CreateAppRequest_eventSubscriptions = CreateAppRequest.AddMember("eventSubscriptions", _EventSubscriptionList)
-
-	CreateAppRequest_awsApplicationArn = CreateAppRequest.AddMember("awsApplicationArn", _Arn)
-
-	CreateAppResponse_app = CreateAppResponse.AddMember("app", App)
-
-	CreateAppVersionAppComponentRequest_appArn = CreateAppVersionAppComponentRequest.AddMember("appArn", _Arn)
-
-	CreateAppVersionAppComponentRequest_id = CreateAppVersionAppComponentRequest.AddMember("id", _String255)
-
-	CreateAppVersionAppComponentRequest_name = CreateAppVersionAppComponentRequest.AddMember("name", _String255)
-
-	CreateAppVersionAppComponentRequest_type = CreateAppVersionAppComponentRequest.AddMember("type", _String255)
-
-	CreateAppVersionAppComponentRequest_additionalInfo = CreateAppVersionAppComponentRequest.AddMember("additionalInfo", _AdditionalInfoMap)
-
-	CreateAppVersionAppComponentRequest_clientToken = CreateAppVersionAppComponentRequest.AddMember("clientToken", _ClientToken)
-
-	CreateAppVersionAppComponentResponse_appArn = CreateAppVersionAppComponentResponse.AddMember("appArn", _Arn)
-
-	CreateAppVersionAppComponentResponse_appVersion = CreateAppVersionAppComponentResponse.AddMember("appVersion", _EntityVersion)
-
-	CreateAppVersionAppComponentResponse_appComponent = CreateAppVersionAppComponentResponse.AddMember("appComponent", AppComponent)
-
-	CreateAppVersionResourceRequest_appArn = CreateAppVersionResourceRequest.AddMember("appArn", _Arn)
-
-	CreateAppVersionResourceRequest_resourceName = CreateAppVersionResourceRequest.AddMember("resourceName", _EntityName)
-
-	CreateAppVersionResourceRequest_logicalResourceId = CreateAppVersionResourceRequest.AddMember("logicalResourceId", LogicalResourceId)
-
-	CreateAppVersionResourceRequest_physicalResourceId = CreateAppVersionResourceRequest.AddMember("physicalResourceId", _String2048)
-
-	CreateAppVersionResourceRequest_awsRegion = CreateAppVersionResourceRequest.AddMember("awsRegion", _AwsRegion)
-
-	CreateAppVersionResourceRequest_awsAccountId = CreateAppVersionResourceRequest.AddMember("awsAccountId", _CustomerId)
-
-	CreateAppVersionResourceRequest_resourceType = CreateAppVersionResourceRequest.AddMember("resourceType", _String255)
-
-	CreateAppVersionResourceRequest_appComponents = CreateAppVersionResourceRequest.AddMember("appComponents", _AppComponentNameList)
-
-	CreateAppVersionResourceRequest_additionalInfo = CreateAppVersionResourceRequest.AddMember("additionalInfo", _AdditionalInfoMap)
-
-	CreateAppVersionResourceRequest_clientToken = CreateAppVersionResourceRequest.AddMember("clientToken", _ClientToken)
-
-	CreateAppVersionResourceResponse_appArn = CreateAppVersionResourceResponse.AddMember("appArn", _Arn)
-
-	CreateAppVersionResourceResponse_appVersion = CreateAppVersionResourceResponse.AddMember("appVersion", _EntityVersion)
-
-	CreateAppVersionResourceResponse_physicalResource = CreateAppVersionResourceResponse.AddMember("physicalResource", PhysicalResource)
-
-	CreateRecommendationTemplateRequest_recommendationIds = CreateRecommendationTemplateRequest.AddMember("recommendationIds", _RecommendationIdList)
-
-	CreateRecommendationTemplateRequest_format = CreateRecommendationTemplateRequest.AddMember("format", TemplateFormat)
-
-	CreateRecommendationTemplateRequest_recommendationTypes = CreateRecommendationTemplateRequest.AddMember("recommendationTypes", _RenderRecommendationTypeList)
-
-	CreateRecommendationTemplateRequest_assessmentArn = CreateRecommendationTemplateRequest.AddMember("assessmentArn", _Arn)
-
-	CreateRecommendationTemplateRequest_name = CreateRecommendationTemplateRequest.AddMember("name", _EntityName)
-
-	CreateRecommendationTemplateRequest_clientToken = CreateRecommendationTemplateRequest.AddMember("clientToken", _ClientToken)
-
-	CreateRecommendationTemplateRequest_tags = CreateRecommendationTemplateRequest.AddMember("tags", _TagMap)
-
-	CreateRecommendationTemplateRequest_bucketName = CreateRecommendationTemplateRequest.AddMember("bucketName", _EntityName)
-
-	CreateRecommendationTemplateResponse_recommendationTemplate = CreateRecommendationTemplateResponse.AddMember("recommendationTemplate", RecommendationTemplate)
-
-	CreateResiliencyPolicyRequest_policyName = CreateResiliencyPolicyRequest.AddMember("policyName", _EntityName)
-
-	CreateResiliencyPolicyRequest_policyDescription = CreateResiliencyPolicyRequest.AddMember("policyDescription", _EntityDescription)
-
-	CreateResiliencyPolicyRequest_dataLocationConstraint = CreateResiliencyPolicyRequest.AddMember("dataLocationConstraint", DataLocationConstraint)
-
-	CreateResiliencyPolicyRequest_tier = CreateResiliencyPolicyRequest.AddMember("tier", ResiliencyPolicyTier)
-
-	CreateResiliencyPolicyRequest_policy = CreateResiliencyPolicyRequest.AddMember("policy", _DisruptionPolicy)
-
-	CreateResiliencyPolicyRequest_clientToken = CreateResiliencyPolicyRequest.AddMember("clientToken", _ClientToken)
-
-	CreateResiliencyPolicyRequest_tags = CreateResiliencyPolicyRequest.AddMember("tags", _TagMap)
-
-	CreateResiliencyPolicyResponse_policy = CreateResiliencyPolicyResponse.AddMember("policy", ResiliencyPolicy)
-
-	DeleteAppAssessmentRequest_assessmentArn = DeleteAppAssessmentRequest.AddMember("assessmentArn", _Arn)
-
-	DeleteAppAssessmentRequest_clientToken = DeleteAppAssessmentRequest.AddMember("clientToken", _ClientToken)
-
-	DeleteAppAssessmentResponse_assessmentArn = DeleteAppAssessmentResponse.AddMember("assessmentArn", _Arn)
-
-	DeleteAppAssessmentResponse_assessmentStatus = DeleteAppAssessmentResponse.AddMember("assessmentStatus", AssessmentStatus)
-
-	DeleteAppRequest_appArn = DeleteAppRequest.AddMember("appArn", _Arn)
-
-	DeleteAppRequest_forceDelete = DeleteAppRequest.AddMember("forceDelete", _BooleanOptional)
-
-	DeleteAppRequest_clientToken = DeleteAppRequest.AddMember("clientToken", _ClientToken)
-
-	DeleteAppInputSourceRequest_appArn = DeleteAppInputSourceRequest.AddMember("appArn", _Arn)
-
-	DeleteAppInputSourceRequest_sourceArn = DeleteAppInputSourceRequest.AddMember("sourceArn", _Arn)
-
-	DeleteAppInputSourceRequest_terraformSource = DeleteAppInputSourceRequest.AddMember("terraformSource", TerraformSource)
-
-	DeleteAppInputSourceRequest_clientToken = DeleteAppInputSourceRequest.AddMember("clientToken", _ClientToken)
-
-	DeleteAppInputSourceRequest_eksSourceClusterNamespace = DeleteAppInputSourceRequest.AddMember("eksSourceClusterNamespace", EksSourceClusterNamespace)
-
-	DeleteAppInputSourceResponse_appArn = DeleteAppInputSourceResponse.AddMember("appArn", _Arn)
-
-	DeleteAppInputSourceResponse_appInputSource = DeleteAppInputSourceResponse.AddMember("appInputSource", AppInputSource)
-
-	DeleteAppResponse_appArn = DeleteAppResponse.AddMember("appArn", _Arn)
-
-	DeleteAppVersionAppComponentRequest_appArn = DeleteAppVersionAppComponentRequest.AddMember("appArn", _Arn)
-
-	DeleteAppVersionAppComponentRequest_id = DeleteAppVersionAppComponentRequest.AddMember("id", _String255)
-
-	DeleteAppVersionAppComponentRequest_clientToken = DeleteAppVersionAppComponentRequest.AddMember("clientToken", _ClientToken)
-
-	DeleteAppVersionAppComponentResponse_appArn = DeleteAppVersionAppComponentResponse.AddMember("appArn", _Arn)
-
-	DeleteAppVersionAppComponentResponse_appVersion = DeleteAppVersionAppComponentResponse.AddMember("appVersion", _EntityVersion)
-
-	DeleteAppVersionAppComponentResponse_appComponent = DeleteAppVersionAppComponentResponse.AddMember("appComponent", AppComponent)
-
-	DeleteAppVersionResourceRequest_appArn = DeleteAppVersionResourceRequest.AddMember("appArn", _Arn)
-
-	DeleteAppVersionResourceRequest_resourceName = DeleteAppVersionResourceRequest.AddMember("resourceName", _EntityName)
-
-	DeleteAppVersionResourceRequest_logicalResourceId = DeleteAppVersionResourceRequest.AddMember("logicalResourceId", LogicalResourceId)
-
-	DeleteAppVersionResourceRequest_physicalResourceId = DeleteAppVersionResourceRequest.AddMember("physicalResourceId", _String2048)
-
-	DeleteAppVersionResourceRequest_awsRegion = DeleteAppVersionResourceRequest.AddMember("awsRegion", _AwsRegion)
-
-	DeleteAppVersionResourceRequest_awsAccountId = DeleteAppVersionResourceRequest.AddMember("awsAccountId", _CustomerId)
-
-	DeleteAppVersionResourceRequest_clientToken = DeleteAppVersionResourceRequest.AddMember("clientToken", _ClientToken)
-
-	DeleteAppVersionResourceResponse_appArn = DeleteAppVersionResourceResponse.AddMember("appArn", _Arn)
-
-	DeleteAppVersionResourceResponse_appVersion = DeleteAppVersionResourceResponse.AddMember("appVersion", _EntityVersion)
-
-	DeleteAppVersionResourceResponse_physicalResource = DeleteAppVersionResourceResponse.AddMember("physicalResource", PhysicalResource)
-
-	DeleteRecommendationTemplateRequest_recommendationTemplateArn = DeleteRecommendationTemplateRequest.AddMember("recommendationTemplateArn", _Arn)
-
-	DeleteRecommendationTemplateRequest_clientToken = DeleteRecommendationTemplateRequest.AddMember("clientToken", _ClientToken)
-
-	DeleteRecommendationTemplateResponse_recommendationTemplateArn = DeleteRecommendationTemplateResponse.AddMember("recommendationTemplateArn", _Arn)
-
-	DeleteRecommendationTemplateResponse_status = DeleteRecommendationTemplateResponse.AddMember("status", RecommendationTemplateStatus)
-
-	DeleteResiliencyPolicyRequest_policyArn = DeleteResiliencyPolicyRequest.AddMember("policyArn", _Arn)
-
-	DeleteResiliencyPolicyRequest_clientToken = DeleteResiliencyPolicyRequest.AddMember("clientToken", _ClientToken)
-
-	DeleteResiliencyPolicyResponse_policyArn = DeleteResiliencyPolicyResponse.AddMember("policyArn", _Arn)
-
-	DescribeAppAssessmentRequest_assessmentArn = DescribeAppAssessmentRequest.AddMember("assessmentArn", _Arn)
-
-	DescribeAppAssessmentResponse_assessment = DescribeAppAssessmentResponse.AddMember("assessment", AppAssessment)
-
-	DescribeAppRequest_appArn = DescribeAppRequest.AddMember("appArn", _Arn)
-
-	DescribeAppResponse_app = DescribeAppResponse.AddMember("app", App)
-
-	DescribeAppVersionAppComponentRequest_appArn = DescribeAppVersionAppComponentRequest.AddMember("appArn", _Arn)
-
-	DescribeAppVersionAppComponentRequest_appVersion = DescribeAppVersionAppComponentRequest.AddMember("appVersion", _EntityVersion)
-
-	DescribeAppVersionAppComponentRequest_id = DescribeAppVersionAppComponentRequest.AddMember("id", _String255)
-
-	DescribeAppVersionAppComponentResponse_appArn = DescribeAppVersionAppComponentResponse.AddMember("appArn", _Arn)
-
-	DescribeAppVersionAppComponentResponse_appVersion = DescribeAppVersionAppComponentResponse.AddMember("appVersion", _EntityVersion)
-
-	DescribeAppVersionAppComponentResponse_appComponent = DescribeAppVersionAppComponentResponse.AddMember("appComponent", AppComponent)
-
-	DescribeAppVersionRequest_appArn = DescribeAppVersionRequest.AddMember("appArn", _Arn)
-
-	DescribeAppVersionRequest_appVersion = DescribeAppVersionRequest.AddMember("appVersion", _EntityVersion)
-
-	DescribeAppVersionResponse_appArn = DescribeAppVersionResponse.AddMember("appArn", _Arn)
-
-	DescribeAppVersionResponse_appVersion = DescribeAppVersionResponse.AddMember("appVersion", _EntityVersion)
-
-	DescribeAppVersionResponse_additionalInfo = DescribeAppVersionResponse.AddMember("additionalInfo", _AdditionalInfoMap)
-
-	DescribeAppVersionResourceRequest_appArn = DescribeAppVersionResourceRequest.AddMember("appArn", _Arn)
-
-	DescribeAppVersionResourceRequest_appVersion = DescribeAppVersionResourceRequest.AddMember("appVersion", _EntityVersion)
-
-	DescribeAppVersionResourceRequest_resourceName = DescribeAppVersionResourceRequest.AddMember("resourceName", _EntityName)
-
-	DescribeAppVersionResourceRequest_logicalResourceId = DescribeAppVersionResourceRequest.AddMember("logicalResourceId", LogicalResourceId)
-
-	DescribeAppVersionResourceRequest_physicalResourceId = DescribeAppVersionResourceRequest.AddMember("physicalResourceId", _String2048)
-
-	DescribeAppVersionResourceRequest_awsRegion = DescribeAppVersionResourceRequest.AddMember("awsRegion", _AwsRegion)
-
-	DescribeAppVersionResourceRequest_awsAccountId = DescribeAppVersionResourceRequest.AddMember("awsAccountId", _CustomerId)
-
-	DescribeAppVersionResourceResponse_appArn = DescribeAppVersionResourceResponse.AddMember("appArn", _Arn)
-
-	DescribeAppVersionResourceResponse_appVersion = DescribeAppVersionResourceResponse.AddMember("appVersion", _EntityVersion)
-
-	DescribeAppVersionResourceResponse_physicalResource = DescribeAppVersionResourceResponse.AddMember("physicalResource", PhysicalResource)
-
-	DescribeAppVersionResourcesResolutionStatusRequest_appArn = DescribeAppVersionResourcesResolutionStatusRequest.AddMember("appArn", _Arn)
-
-	DescribeAppVersionResourcesResolutionStatusRequest_appVersion = DescribeAppVersionResourcesResolutionStatusRequest.AddMember("appVersion", _EntityVersion)
-
-	DescribeAppVersionResourcesResolutionStatusRequest_resolutionId = DescribeAppVersionResourcesResolutionStatusRequest.AddMember("resolutionId", _String255)
-
-	DescribeAppVersionResourcesResolutionStatusResponse_appArn = DescribeAppVersionResourcesResolutionStatusResponse.AddMember("appArn", _Arn)
-
-	DescribeAppVersionResourcesResolutionStatusResponse_appVersion = DescribeAppVersionResourcesResolutionStatusResponse.AddMember("appVersion", _EntityVersion)
-
-	DescribeAppVersionResourcesResolutionStatusResponse_resolutionId = DescribeAppVersionResourcesResolutionStatusResponse.AddMember("resolutionId", _String255)
-
-	DescribeAppVersionResourcesResolutionStatusResponse_status = DescribeAppVersionResourcesResolutionStatusResponse.AddMember("status", ResourceResolutionStatusType)
-
-	DescribeAppVersionResourcesResolutionStatusResponse_errorMessage = DescribeAppVersionResourcesResolutionStatusResponse.AddMember("errorMessage", _String500)
-
-	DescribeAppVersionTemplateRequest_appArn = DescribeAppVersionTemplateRequest.AddMember("appArn", _Arn)
-
-	DescribeAppVersionTemplateRequest_appVersion = DescribeAppVersionTemplateRequest.AddMember("appVersion", _EntityVersion)
-
-	DescribeAppVersionTemplateResponse_appArn = DescribeAppVersionTemplateResponse.AddMember("appArn", _Arn)
-
-	DescribeAppVersionTemplateResponse_appVersion = DescribeAppVersionTemplateResponse.AddMember("appVersion", _EntityVersion)
-
-	DescribeAppVersionTemplateResponse_appTemplateBody = DescribeAppVersionTemplateResponse.AddMember("appTemplateBody", _AppTemplateBody)
-
-	DescribeDraftAppVersionResourcesImportStatusRequest_appArn = DescribeDraftAppVersionResourcesImportStatusRequest.AddMember("appArn", _Arn)
-
-	DescribeDraftAppVersionResourcesImportStatusResponse_appArn = DescribeDraftAppVersionResourcesImportStatusResponse.AddMember("appArn", _Arn)
-
-	DescribeDraftAppVersionResourcesImportStatusResponse_appVersion = DescribeDraftAppVersionResourcesImportStatusResponse.AddMember("appVersion", _EntityVersion)
-
-	DescribeDraftAppVersionResourcesImportStatusResponse_status = DescribeDraftAppVersionResourcesImportStatusResponse.AddMember("status", ResourceImportStatusType)
-
-	DescribeDraftAppVersionResourcesImportStatusResponse_statusChangeTime = DescribeDraftAppVersionResourcesImportStatusResponse.AddMember("statusChangeTime", _TimeStamp)
-
-	DescribeDraftAppVersionResourcesImportStatusResponse_errorMessage = DescribeDraftAppVersionResourcesImportStatusResponse.AddMember("errorMessage", _String500)
-
-	DescribeDraftAppVersionResourcesImportStatusResponse_errorDetails = DescribeDraftAppVersionResourcesImportStatusResponse.AddMember("errorDetails", _ErrorDetailList)
-
-	DescribeMetricsExportRequest_metricsExportId = DescribeMetricsExportRequest.AddMember("metricsExportId", _String255)
-
-	DescribeMetricsExportResponse_metricsExportId = DescribeMetricsExportResponse.AddMember("metricsExportId", _String255)
-
-	DescribeMetricsExportResponse_status = DescribeMetricsExportResponse.AddMember("status", MetricsExportStatusType)
-
-	DescribeMetricsExportResponse_exportLocation = DescribeMetricsExportResponse.AddMember("exportLocation", S3Location)
-
-	DescribeMetricsExportResponse_errorMessage = DescribeMetricsExportResponse.AddMember("errorMessage", _String500)
-
-	DescribeResiliencyPolicyRequest_policyArn = DescribeResiliencyPolicyRequest.AddMember("policyArn", _Arn)
-
-	DescribeResiliencyPolicyResponse_policy = DescribeResiliencyPolicyResponse.AddMember("policy", ResiliencyPolicy)
-
-	DescribeResourceGroupingRecommendationTaskRequest_appArn = DescribeResourceGroupingRecommendationTaskRequest.AddMember("appArn", _Arn)
-
-	DescribeResourceGroupingRecommendationTaskRequest_groupingId = DescribeResourceGroupingRecommendationTaskRequest.AddMember("groupingId", _String255)
-
-	DescribeResourceGroupingRecommendationTaskResponse_groupingId = DescribeResourceGroupingRecommendationTaskResponse.AddMember("groupingId", _String255)
-
-	DescribeResourceGroupingRecommendationTaskResponse_status = DescribeResourceGroupingRecommendationTaskResponse.AddMember("status", ResourcesGroupingRecGenStatusType)
-
-	DescribeResourceGroupingRecommendationTaskResponse_errorMessage = DescribeResourceGroupingRecommendationTaskResponse.AddMember("errorMessage", _String500)
-
-	ImportResourcesToDraftAppVersionRequest_appArn = ImportResourcesToDraftAppVersionRequest.AddMember("appArn", _Arn)
-
-	ImportResourcesToDraftAppVersionRequest_sourceArns = ImportResourcesToDraftAppVersionRequest.AddMember("sourceArns", _ArnList)
-
-	ImportResourcesToDraftAppVersionRequest_terraformSources = ImportResourcesToDraftAppVersionRequest.AddMember("terraformSources", _TerraformSourceList)
-
-	ImportResourcesToDraftAppVersionRequest_importStrategy = ImportResourcesToDraftAppVersionRequest.AddMember("importStrategy", ResourceImportStrategyType)
-
-	ImportResourcesToDraftAppVersionRequest_eksSources = ImportResourcesToDraftAppVersionRequest.AddMember("eksSources", _EksSourceList)
-
-	ImportResourcesToDraftAppVersionResponse_appArn = ImportResourcesToDraftAppVersionResponse.AddMember("appArn", _Arn)
-
-	ImportResourcesToDraftAppVersionResponse_appVersion = ImportResourcesToDraftAppVersionResponse.AddMember("appVersion", _EntityVersion)
-
-	ImportResourcesToDraftAppVersionResponse_sourceArns = ImportResourcesToDraftAppVersionResponse.AddMember("sourceArns", _ArnList)
-
-	ImportResourcesToDraftAppVersionResponse_status = ImportResourcesToDraftAppVersionResponse.AddMember("status", ResourceImportStatusType)
-
-	ImportResourcesToDraftAppVersionResponse_terraformSources = ImportResourcesToDraftAppVersionResponse.AddMember("terraformSources", _TerraformSourceList)
-
-	ImportResourcesToDraftAppVersionResponse_eksSources = ImportResourcesToDraftAppVersionResponse.AddMember("eksSources", _EksSourceList)
-
-	ListAlarmRecommendationsRequest_assessmentArn = ListAlarmRecommendationsRequest.AddMember("assessmentArn", _Arn)
-
-	ListAlarmRecommendationsRequest_nextToken = ListAlarmRecommendationsRequest.AddMember("nextToken", _NextToken)
-
-	ListAlarmRecommendationsRequest_maxResults = ListAlarmRecommendationsRequest.AddMember("maxResults", _MaxResults)
-
-	ListAlarmRecommendationsResponse_alarmRecommendations = ListAlarmRecommendationsResponse.AddMember("alarmRecommendations", _AlarmRecommendationList)
-
-	ListAlarmRecommendationsResponse_nextToken = ListAlarmRecommendationsResponse.AddMember("nextToken", _NextToken)
-
-	ListAppAssessmentComplianceDriftsRequest_assessmentArn = ListAppAssessmentComplianceDriftsRequest.AddMember("assessmentArn", _Arn)
-
-	ListAppAssessmentComplianceDriftsRequest_nextToken = ListAppAssessmentComplianceDriftsRequest.AddMember("nextToken", _NextToken)
-
-	ListAppAssessmentComplianceDriftsRequest_maxResults = ListAppAssessmentComplianceDriftsRequest.AddMember("maxResults", _MaxResults)
-
-	ListAppAssessmentComplianceDriftsResponse_complianceDrifts = ListAppAssessmentComplianceDriftsResponse.AddMember("complianceDrifts", _ComplianceDriftList)
-
-	ListAppAssessmentComplianceDriftsResponse_nextToken = ListAppAssessmentComplianceDriftsResponse.AddMember("nextToken", _NextToken)
-
-	ListAppAssessmentResourceDriftsRequest_assessmentArn = ListAppAssessmentResourceDriftsRequest.AddMember("assessmentArn", _Arn)
-
-	ListAppAssessmentResourceDriftsRequest_nextToken = ListAppAssessmentResourceDriftsRequest.AddMember("nextToken", _NextToken)
-
-	ListAppAssessmentResourceDriftsRequest_maxResults = ListAppAssessmentResourceDriftsRequest.AddMember("maxResults", _MaxResults)
-
-	ListAppAssessmentResourceDriftsResponse_resourceDrifts = ListAppAssessmentResourceDriftsResponse.AddMember("resourceDrifts", _ResourceDriftList)
-
-	ListAppAssessmentResourceDriftsResponse_nextToken = ListAppAssessmentResourceDriftsResponse.AddMember("nextToken", _NextToken)
-
-	ListAppAssessmentsRequest_appArn = ListAppAssessmentsRequest.AddMember("appArn", _Arn, &smithytraits.HTTPQuery{Name: "appArn"})
-
-	ListAppAssessmentsRequest_assessmentName = ListAppAssessmentsRequest.AddMember("assessmentName", _EntityName, &smithytraits.HTTPQuery{Name: "assessmentName"})
-
-	ListAppAssessmentsRequest_assessmentStatus = ListAppAssessmentsRequest.AddMember("assessmentStatus", _AssessmentStatusList, &smithytraits.HTTPQuery{Name: "assessmentStatus"})
-
-	ListAppAssessmentsRequest_complianceStatus = ListAppAssessmentsRequest.AddMember("complianceStatus", ComplianceStatus, &smithytraits.HTTPQuery{Name: "complianceStatus"})
-
-	ListAppAssessmentsRequest_invoker = ListAppAssessmentsRequest.AddMember("invoker", AssessmentInvoker, &smithytraits.HTTPQuery{Name: "invoker"})
-
-	ListAppAssessmentsRequest_reverseOrder = ListAppAssessmentsRequest.AddMember("reverseOrder", _BooleanOptional, &smithytraits.HTTPQuery{Name: "reverseOrder"})
-
-	ListAppAssessmentsRequest_nextToken = ListAppAssessmentsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListAppAssessmentsRequest_maxResults = ListAppAssessmentsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListAppAssessmentsResponse_nextToken = ListAppAssessmentsResponse.AddMember("nextToken", _NextToken)
-
-	ListAppAssessmentsResponse_assessmentSummaries = ListAppAssessmentsResponse.AddMember("assessmentSummaries", _AppAssessmentSummaryList)
-
-	ListAppComponentCompliancesRequest_nextToken = ListAppComponentCompliancesRequest.AddMember("nextToken", _NextToken)
-
-	ListAppComponentCompliancesRequest_maxResults = ListAppComponentCompliancesRequest.AddMember("maxResults", _MaxResults)
-
-	ListAppComponentCompliancesRequest_assessmentArn = ListAppComponentCompliancesRequest.AddMember("assessmentArn", _Arn)
-
-	ListAppComponentCompliancesResponse_componentCompliances = ListAppComponentCompliancesResponse.AddMember("componentCompliances", _ComponentCompliancesList)
-
-	ListAppComponentCompliancesResponse_nextToken = ListAppComponentCompliancesResponse.AddMember("nextToken", _NextToken)
-
-	ListAppComponentRecommendationsRequest_assessmentArn = ListAppComponentRecommendationsRequest.AddMember("assessmentArn", _Arn)
-
-	ListAppComponentRecommendationsRequest_nextToken = ListAppComponentRecommendationsRequest.AddMember("nextToken", _NextToken)
-
-	ListAppComponentRecommendationsRequest_maxResults = ListAppComponentRecommendationsRequest.AddMember("maxResults", _MaxResults)
-
-	ListAppComponentRecommendationsResponse_componentRecommendations = ListAppComponentRecommendationsResponse.AddMember("componentRecommendations", _ComponentRecommendationList)
-
-	ListAppComponentRecommendationsResponse_nextToken = ListAppComponentRecommendationsResponse.AddMember("nextToken", _NextToken)
-
-	ListAppInputSourcesRequest_appArn = ListAppInputSourcesRequest.AddMember("appArn", _Arn)
-
-	ListAppInputSourcesRequest_appVersion = ListAppInputSourcesRequest.AddMember("appVersion", _EntityVersion)
-
-	ListAppInputSourcesRequest_nextToken = ListAppInputSourcesRequest.AddMember("nextToken", _NextToken)
-
-	ListAppInputSourcesRequest_maxResults = ListAppInputSourcesRequest.AddMember("maxResults", _MaxResults)
-
-	ListAppInputSourcesResponse_appInputSources = ListAppInputSourcesResponse.AddMember("appInputSources", _AppInputSourceList)
-
-	ListAppInputSourcesResponse_nextToken = ListAppInputSourcesResponse.AddMember("nextToken", _NextToken)
-
-	ListAppsRequest_nextToken = ListAppsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListAppsRequest_maxResults = ListAppsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListAppsRequest_name = ListAppsRequest.AddMember("name", _EntityName, &smithytraits.HTTPQuery{Name: "name"})
-
-	ListAppsRequest_appArn = ListAppsRequest.AddMember("appArn", _Arn, &smithytraits.HTTPQuery{Name: "appArn"})
-
-	ListAppsRequest_fromLastAssessmentTime = ListAppsRequest.AddMember("fromLastAssessmentTime", _TimeStamp, &smithytraits.HTTPQuery{Name: "fromLastAssessmentTime"})
-
-	ListAppsRequest_toLastAssessmentTime = ListAppsRequest.AddMember("toLastAssessmentTime", _TimeStamp, &smithytraits.HTTPQuery{Name: "toLastAssessmentTime"})
-
-	ListAppsRequest_reverseOrder = ListAppsRequest.AddMember("reverseOrder", _BooleanOptional, &smithytraits.HTTPQuery{Name: "reverseOrder"})
-
-	ListAppsRequest_awsApplicationArn = ListAppsRequest.AddMember("awsApplicationArn", _Arn, &smithytraits.HTTPQuery{Name: "awsApplicationArn"})
-
-	ListAppsResponse_appSummaries = ListAppsResponse.AddMember("appSummaries", _AppSummaryList)
-
-	ListAppsResponse_nextToken = ListAppsResponse.AddMember("nextToken", _NextToken)
-
-	ListAppVersionAppComponentsRequest_appArn = ListAppVersionAppComponentsRequest.AddMember("appArn", _Arn)
-
-	ListAppVersionAppComponentsRequest_appVersion = ListAppVersionAppComponentsRequest.AddMember("appVersion", _EntityVersion)
-
-	ListAppVersionAppComponentsRequest_nextToken = ListAppVersionAppComponentsRequest.AddMember("nextToken", _NextToken)
-
-	ListAppVersionAppComponentsRequest_maxResults = ListAppVersionAppComponentsRequest.AddMember("maxResults", _MaxResults)
-
-	ListAppVersionAppComponentsResponse_appArn = ListAppVersionAppComponentsResponse.AddMember("appArn", _Arn)
-
-	ListAppVersionAppComponentsResponse_appVersion = ListAppVersionAppComponentsResponse.AddMember("appVersion", _EntityVersion)
-
-	ListAppVersionAppComponentsResponse_appComponents = ListAppVersionAppComponentsResponse.AddMember("appComponents", _AppComponentList)
-
-	ListAppVersionAppComponentsResponse_nextToken = ListAppVersionAppComponentsResponse.AddMember("nextToken", _NextToken)
-
-	ListAppVersionResourceMappingsRequest_appArn = ListAppVersionResourceMappingsRequest.AddMember("appArn", _Arn)
-
-	ListAppVersionResourceMappingsRequest_appVersion = ListAppVersionResourceMappingsRequest.AddMember("appVersion", _EntityVersion)
-
-	ListAppVersionResourceMappingsRequest_nextToken = ListAppVersionResourceMappingsRequest.AddMember("nextToken", _NextToken)
-
-	ListAppVersionResourceMappingsRequest_maxResults = ListAppVersionResourceMappingsRequest.AddMember("maxResults", _MaxResults)
-
-	ListAppVersionResourceMappingsResponse_resourceMappings = ListAppVersionResourceMappingsResponse.AddMember("resourceMappings", _ResourceMappingList)
-
-	ListAppVersionResourceMappingsResponse_nextToken = ListAppVersionResourceMappingsResponse.AddMember("nextToken", _NextToken)
-
-	ListAppVersionResourcesRequest_appArn = ListAppVersionResourcesRequest.AddMember("appArn", _Arn)
-
-	ListAppVersionResourcesRequest_appVersion = ListAppVersionResourcesRequest.AddMember("appVersion", _EntityVersion)
-
-	ListAppVersionResourcesRequest_resolutionId = ListAppVersionResourcesRequest.AddMember("resolutionId", _String255)
-
-	ListAppVersionResourcesRequest_nextToken = ListAppVersionResourcesRequest.AddMember("nextToken", _NextToken)
-
-	ListAppVersionResourcesRequest_maxResults = ListAppVersionResourcesRequest.AddMember("maxResults", _MaxResults)
-
-	ListAppVersionResourcesResponse_physicalResources = ListAppVersionResourcesResponse.AddMember("physicalResources", _PhysicalResourceList)
-
-	ListAppVersionResourcesResponse_resolutionId = ListAppVersionResourcesResponse.AddMember("resolutionId", _String255)
-
-	ListAppVersionResourcesResponse_nextToken = ListAppVersionResourcesResponse.AddMember("nextToken", _NextToken)
-
-	ListAppVersionsRequest_appArn = ListAppVersionsRequest.AddMember("appArn", _Arn)
-
-	ListAppVersionsRequest_nextToken = ListAppVersionsRequest.AddMember("nextToken", _NextToken)
-
-	ListAppVersionsRequest_maxResults = ListAppVersionsRequest.AddMember("maxResults", _MaxResults)
-
-	ListAppVersionsRequest_startTime = ListAppVersionsRequest.AddMember("startTime", _TimeStamp)
-
-	ListAppVersionsRequest_endTime = ListAppVersionsRequest.AddMember("endTime", _TimeStamp)
-
-	ListAppVersionsResponse_appVersions = ListAppVersionsResponse.AddMember("appVersions", _AppVersionList)
-
-	ListAppVersionsResponse_nextToken = ListAppVersionsResponse.AddMember("nextToken", _NextToken)
-
-	ListMetricsRequest_nextToken = ListMetricsRequest.AddMember("nextToken", _NextToken)
-
-	ListMetricsRequest_maxResults = ListMetricsRequest.AddMember("maxResults", _MaxResults)
-
-	ListMetricsRequest_fields = ListMetricsRequest.AddMember("fields", _FieldList)
-
-	ListMetricsRequest_dataSource = ListMetricsRequest.AddMember("dataSource", _String255)
-
-	ListMetricsRequest_conditions = ListMetricsRequest.AddMember("conditions", _ConditionList)
-
-	ListMetricsRequest_sorts = ListMetricsRequest.AddMember("sorts", _SortList)
-
-	ListMetricsResponse_rows = ListMetricsResponse.AddMember("rows", _RowList)
-
-	ListMetricsResponse_nextToken = ListMetricsResponse.AddMember("nextToken", _NextToken)
-
-	ListRecommendationTemplatesRequest_assessmentArn = ListRecommendationTemplatesRequest.AddMember("assessmentArn", _Arn, &smithytraits.HTTPQuery{Name: "assessmentArn"})
-
-	ListRecommendationTemplatesRequest_reverseOrder = ListRecommendationTemplatesRequest.AddMember("reverseOrder", _BooleanOptional, &smithytraits.HTTPQuery{Name: "reverseOrder"})
-
-	ListRecommendationTemplatesRequest_status = ListRecommendationTemplatesRequest.AddMember("status", _RecommendationTemplateStatusList, &smithytraits.HTTPQuery{Name: "status"})
-
-	ListRecommendationTemplatesRequest_recommendationTemplateArn = ListRecommendationTemplatesRequest.AddMember("recommendationTemplateArn", _Arn, &smithytraits.HTTPQuery{Name: "recommendationTemplateArn"})
-
-	ListRecommendationTemplatesRequest_name = ListRecommendationTemplatesRequest.AddMember("name", _EntityName, &smithytraits.HTTPQuery{Name: "name"})
-
-	ListRecommendationTemplatesRequest_nextToken = ListRecommendationTemplatesRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListRecommendationTemplatesRequest_maxResults = ListRecommendationTemplatesRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListRecommendationTemplatesResponse_nextToken = ListRecommendationTemplatesResponse.AddMember("nextToken", _NextToken)
-
-	ListRecommendationTemplatesResponse_recommendationTemplates = ListRecommendationTemplatesResponse.AddMember("recommendationTemplates", _RecommendationTemplateList)
-
-	ListResiliencyPoliciesRequest_policyName = ListResiliencyPoliciesRequest.AddMember("policyName", _EntityName, &smithytraits.HTTPQuery{Name: "policyName"})
-
-	ListResiliencyPoliciesRequest_nextToken = ListResiliencyPoliciesRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListResiliencyPoliciesRequest_maxResults = ListResiliencyPoliciesRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListResiliencyPoliciesResponse_resiliencyPolicies = ListResiliencyPoliciesResponse.AddMember("resiliencyPolicies", _ResiliencyPolicies)
-
-	ListResiliencyPoliciesResponse_nextToken = ListResiliencyPoliciesResponse.AddMember("nextToken", _NextToken)
-
-	ListResourceGroupingRecommendationsRequest_appArn = ListResourceGroupingRecommendationsRequest.AddMember("appArn", _Arn, &smithytraits.HTTPQuery{Name: "appArn"})
-
-	ListResourceGroupingRecommendationsRequest_nextToken = ListResourceGroupingRecommendationsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListResourceGroupingRecommendationsRequest_maxResults = ListResourceGroupingRecommendationsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListResourceGroupingRecommendationsResponse_groupingRecommendations = ListResourceGroupingRecommendationsResponse.AddMember("groupingRecommendations", _GroupingRecommendationList)
-
-	ListResourceGroupingRecommendationsResponse_nextToken = ListResourceGroupingRecommendationsResponse.AddMember("nextToken", _NextToken)
-
-	ListSopRecommendationsRequest_nextToken = ListSopRecommendationsRequest.AddMember("nextToken", _NextToken)
-
-	ListSopRecommendationsRequest_maxResults = ListSopRecommendationsRequest.AddMember("maxResults", _MaxResults)
-
-	ListSopRecommendationsRequest_assessmentArn = ListSopRecommendationsRequest.AddMember("assessmentArn", _Arn)
-
-	ListSopRecommendationsResponse_nextToken = ListSopRecommendationsResponse.AddMember("nextToken", _NextToken)
-
-	ListSopRecommendationsResponse_sopRecommendations = ListSopRecommendationsResponse.AddMember("sopRecommendations", _SopRecommendationList)
-
-	ListSuggestedResiliencyPoliciesRequest_nextToken = ListSuggestedResiliencyPoliciesRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListSuggestedResiliencyPoliciesRequest_maxResults = ListSuggestedResiliencyPoliciesRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListSuggestedResiliencyPoliciesResponse_resiliencyPolicies = ListSuggestedResiliencyPoliciesResponse.AddMember("resiliencyPolicies", _ResiliencyPolicies)
-
-	ListSuggestedResiliencyPoliciesResponse_nextToken = ListSuggestedResiliencyPoliciesResponse.AddMember("nextToken", _NextToken)
-
-	ListTagsForResourceRequest_resourceArn = ListTagsForResourceRequest.AddMember("resourceArn", _Arn, &smithytraits.HTTPLabel{})
-
-	ListTagsForResourceResponse_tags = ListTagsForResourceResponse.AddMember("tags", _TagMap)
-
-	ListTestRecommendationsRequest_nextToken = ListTestRecommendationsRequest.AddMember("nextToken", _NextToken)
-
-	ListTestRecommendationsRequest_maxResults = ListTestRecommendationsRequest.AddMember("maxResults", _MaxResults)
-
-	ListTestRecommendationsRequest_assessmentArn = ListTestRecommendationsRequest.AddMember("assessmentArn", _Arn)
-
-	ListTestRecommendationsResponse_nextToken = ListTestRecommendationsResponse.AddMember("nextToken", _NextToken)
-
-	ListTestRecommendationsResponse_testRecommendations = ListTestRecommendationsResponse.AddMember("testRecommendations", _TestRecommendationList)
-
-	ListUnsupportedAppVersionResourcesRequest_appArn = ListUnsupportedAppVersionResourcesRequest.AddMember("appArn", _Arn)
-
-	ListUnsupportedAppVersionResourcesRequest_appVersion = ListUnsupportedAppVersionResourcesRequest.AddMember("appVersion", _EntityVersion)
-
-	ListUnsupportedAppVersionResourcesRequest_resolutionId = ListUnsupportedAppVersionResourcesRequest.AddMember("resolutionId", _String255)
-
-	ListUnsupportedAppVersionResourcesRequest_nextToken = ListUnsupportedAppVersionResourcesRequest.AddMember("nextToken", _NextToken)
-
-	ListUnsupportedAppVersionResourcesRequest_maxResults = ListUnsupportedAppVersionResourcesRequest.AddMember("maxResults", _MaxResults)
-
-	ListUnsupportedAppVersionResourcesResponse_unsupportedResources = ListUnsupportedAppVersionResourcesResponse.AddMember("unsupportedResources", _UnsupportedResourceList)
-
-	ListUnsupportedAppVersionResourcesResponse_resolutionId = ListUnsupportedAppVersionResourcesResponse.AddMember("resolutionId", _String255)
-
-	ListUnsupportedAppVersionResourcesResponse_nextToken = ListUnsupportedAppVersionResourcesResponse.AddMember("nextToken", _NextToken)
-
-	PublishAppVersionRequest_appArn = PublishAppVersionRequest.AddMember("appArn", _Arn)
-
-	PublishAppVersionRequest_versionName = PublishAppVersionRequest.AddMember("versionName", _EntityVersion)
-
-	PublishAppVersionResponse_appArn = PublishAppVersionResponse.AddMember("appArn", _Arn)
-
-	PublishAppVersionResponse_appVersion = PublishAppVersionResponse.AddMember("appVersion", _EntityVersion)
-
-	PublishAppVersionResponse_identifier = PublishAppVersionResponse.AddMember("identifier", _LongOptional)
-
-	PublishAppVersionResponse_versionName = PublishAppVersionResponse.AddMember("versionName", _EntityVersion)
-
-	PutDraftAppVersionTemplateRequest_appArn = PutDraftAppVersionTemplateRequest.AddMember("appArn", _Arn)
-
-	PutDraftAppVersionTemplateRequest_appTemplateBody = PutDraftAppVersionTemplateRequest.AddMember("appTemplateBody", _AppTemplateBody)
-
-	PutDraftAppVersionTemplateResponse_appArn = PutDraftAppVersionTemplateResponse.AddMember("appArn", _Arn)
-
-	PutDraftAppVersionTemplateResponse_appVersion = PutDraftAppVersionTemplateResponse.AddMember("appVersion", _EntityVersion)
-
-	RejectResourceGroupingRecommendationsRequest_appArn = RejectResourceGroupingRecommendationsRequest.AddMember("appArn", _Arn)
-
-	RejectResourceGroupingRecommendationsRequest_entries = RejectResourceGroupingRecommendationsRequest.AddMember("entries", _RejectGroupingRecommendationEntries)
-
-	RejectResourceGroupingRecommendationsResponse_appArn = RejectResourceGroupingRecommendationsResponse.AddMember("appArn", _Arn)
-
-	RejectResourceGroupingRecommendationsResponse_failedEntries = RejectResourceGroupingRecommendationsResponse.AddMember("failedEntries", _FailedGroupingRecommendationEntries)
-
-	RemoveDraftAppVersionResourceMappingsRequest_appArn = RemoveDraftAppVersionResourceMappingsRequest.AddMember("appArn", _Arn)
-
-	RemoveDraftAppVersionResourceMappingsRequest_resourceNames = RemoveDraftAppVersionResourceMappingsRequest.AddMember("resourceNames", _EntityNameList)
-
-	RemoveDraftAppVersionResourceMappingsRequest_logicalStackNames = RemoveDraftAppVersionResourceMappingsRequest.AddMember("logicalStackNames", _String255List)
-
-	RemoveDraftAppVersionResourceMappingsRequest_appRegistryAppNames = RemoveDraftAppVersionResourceMappingsRequest.AddMember("appRegistryAppNames", _EntityNameList)
-
-	RemoveDraftAppVersionResourceMappingsRequest_resourceGroupNames = RemoveDraftAppVersionResourceMappingsRequest.AddMember("resourceGroupNames", _EntityNameList)
-
-	RemoveDraftAppVersionResourceMappingsRequest_terraformSourceNames = RemoveDraftAppVersionResourceMappingsRequest.AddMember("terraformSourceNames", _String255List)
-
-	RemoveDraftAppVersionResourceMappingsRequest_eksSourceNames = RemoveDraftAppVersionResourceMappingsRequest.AddMember("eksSourceNames", _String255List)
-
-	RemoveDraftAppVersionResourceMappingsResponse_appArn = RemoveDraftAppVersionResourceMappingsResponse.AddMember("appArn", _Arn)
-
-	RemoveDraftAppVersionResourceMappingsResponse_appVersion = RemoveDraftAppVersionResourceMappingsResponse.AddMember("appVersion", _EntityVersion)
-
-	ResolveAppVersionResourcesRequest_appArn = ResolveAppVersionResourcesRequest.AddMember("appArn", _Arn)
-
-	ResolveAppVersionResourcesRequest_appVersion = ResolveAppVersionResourcesRequest.AddMember("appVersion", _EntityVersion)
-
-	ResolveAppVersionResourcesResponse_appArn = ResolveAppVersionResourcesResponse.AddMember("appArn", _Arn)
-
-	ResolveAppVersionResourcesResponse_appVersion = ResolveAppVersionResourcesResponse.AddMember("appVersion", _EntityVersion)
-
-	ResolveAppVersionResourcesResponse_resolutionId = ResolveAppVersionResourcesResponse.AddMember("resolutionId", _String255)
-
-	ResolveAppVersionResourcesResponse_status = ResolveAppVersionResourcesResponse.AddMember("status", ResourceResolutionStatusType)
-
-	StartAppAssessmentRequest_appArn = StartAppAssessmentRequest.AddMember("appArn", _Arn)
-
-	StartAppAssessmentRequest_appVersion = StartAppAssessmentRequest.AddMember("appVersion", _EntityVersion)
-
-	StartAppAssessmentRequest_assessmentName = StartAppAssessmentRequest.AddMember("assessmentName", _EntityName)
-
-	StartAppAssessmentRequest_clientToken = StartAppAssessmentRequest.AddMember("clientToken", _ClientToken)
-
-	StartAppAssessmentRequest_tags = StartAppAssessmentRequest.AddMember("tags", _TagMap)
-
-	StartAppAssessmentResponse_assessment = StartAppAssessmentResponse.AddMember("assessment", AppAssessment)
-
-	StartMetricsExportRequest_bucketName = StartMetricsExportRequest.AddMember("bucketName", _EntityName)
-
-	StartMetricsExportRequest_clientToken = StartMetricsExportRequest.AddMember("clientToken", _ClientToken)
-
-	StartMetricsExportResponse_metricsExportId = StartMetricsExportResponse.AddMember("metricsExportId", _String255)
-
-	StartMetricsExportResponse_status = StartMetricsExportResponse.AddMember("status", MetricsExportStatusType)
-
-	StartResourceGroupingRecommendationTaskRequest_appArn = StartResourceGroupingRecommendationTaskRequest.AddMember("appArn", _Arn)
-
-	StartResourceGroupingRecommendationTaskResponse_appArn = StartResourceGroupingRecommendationTaskResponse.AddMember("appArn", _Arn)
-
-	StartResourceGroupingRecommendationTaskResponse_groupingId = StartResourceGroupingRecommendationTaskResponse.AddMember("groupingId", _String255)
-
-	StartResourceGroupingRecommendationTaskResponse_status = StartResourceGroupingRecommendationTaskResponse.AddMember("status", ResourcesGroupingRecGenStatusType)
-
-	StartResourceGroupingRecommendationTaskResponse_errorMessage = StartResourceGroupingRecommendationTaskResponse.AddMember("errorMessage", _String500)
-
-	TagResourceRequest_resourceArn = TagResourceRequest.AddMember("resourceArn", _Arn, &smithytraits.HTTPLabel{})
-
-	TagResourceRequest_tags = TagResourceRequest.AddMember("tags", _TagMap)
-
-	UntagResourceRequest_resourceArn = UntagResourceRequest.AddMember("resourceArn", _Arn, &smithytraits.HTTPLabel{})
-
-	UntagResourceRequest_tagKeys = UntagResourceRequest.AddMember("tagKeys", _TagKeyList, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdateAppRequest_appArn = UpdateAppRequest.AddMember("appArn", _Arn)
-
-	UpdateAppRequest_description = UpdateAppRequest.AddMember("description", _EntityDescription)
-
-	UpdateAppRequest_policyArn = UpdateAppRequest.AddMember("policyArn", _Arn)
-
-	UpdateAppRequest_clearResiliencyPolicyArn = UpdateAppRequest.AddMember("clearResiliencyPolicyArn", _BooleanOptional)
-
-	UpdateAppRequest_assessmentSchedule = UpdateAppRequest.AddMember("assessmentSchedule", AppAssessmentScheduleType)
-
-	UpdateAppRequest_permissionModel = UpdateAppRequest.AddMember("permissionModel", PermissionModel)
-
-	UpdateAppRequest_eventSubscriptions = UpdateAppRequest.AddMember("eventSubscriptions", _EventSubscriptionList)
-
-	UpdateAppResponse_app = UpdateAppResponse.AddMember("app", App)
-
-	UpdateAppVersionAppComponentRequest_appArn = UpdateAppVersionAppComponentRequest.AddMember("appArn", _Arn)
-
-	UpdateAppVersionAppComponentRequest_id = UpdateAppVersionAppComponentRequest.AddMember("id", _String255)
-
-	UpdateAppVersionAppComponentRequest_name = UpdateAppVersionAppComponentRequest.AddMember("name", _String255)
-
-	UpdateAppVersionAppComponentRequest_type = UpdateAppVersionAppComponentRequest.AddMember("type", _String255)
-
-	UpdateAppVersionAppComponentRequest_additionalInfo = UpdateAppVersionAppComponentRequest.AddMember("additionalInfo", _AdditionalInfoMap)
-
-	UpdateAppVersionAppComponentResponse_appArn = UpdateAppVersionAppComponentResponse.AddMember("appArn", _Arn)
-
-	UpdateAppVersionAppComponentResponse_appVersion = UpdateAppVersionAppComponentResponse.AddMember("appVersion", _EntityVersion)
-
-	UpdateAppVersionAppComponentResponse_appComponent = UpdateAppVersionAppComponentResponse.AddMember("appComponent", AppComponent)
-
-	UpdateAppVersionRequest_appArn = UpdateAppVersionRequest.AddMember("appArn", _Arn)
-
-	UpdateAppVersionRequest_additionalInfo = UpdateAppVersionRequest.AddMember("additionalInfo", _AdditionalInfoMap)
-
-	UpdateAppVersionResponse_appArn = UpdateAppVersionResponse.AddMember("appArn", _Arn)
-
-	UpdateAppVersionResponse_appVersion = UpdateAppVersionResponse.AddMember("appVersion", _EntityVersion)
-
-	UpdateAppVersionResponse_additionalInfo = UpdateAppVersionResponse.AddMember("additionalInfo", _AdditionalInfoMap)
-
-	UpdateAppVersionResourceRequest_appArn = UpdateAppVersionResourceRequest.AddMember("appArn", _Arn)
-
-	UpdateAppVersionResourceRequest_resourceName = UpdateAppVersionResourceRequest.AddMember("resourceName", _EntityName)
-
-	UpdateAppVersionResourceRequest_logicalResourceId = UpdateAppVersionResourceRequest.AddMember("logicalResourceId", LogicalResourceId)
-
-	UpdateAppVersionResourceRequest_physicalResourceId = UpdateAppVersionResourceRequest.AddMember("physicalResourceId", _String2048)
-
-	UpdateAppVersionResourceRequest_awsRegion = UpdateAppVersionResourceRequest.AddMember("awsRegion", _AwsRegion)
-
-	UpdateAppVersionResourceRequest_awsAccountId = UpdateAppVersionResourceRequest.AddMember("awsAccountId", _CustomerId)
-
-	UpdateAppVersionResourceRequest_resourceType = UpdateAppVersionResourceRequest.AddMember("resourceType", _String255)
-
-	UpdateAppVersionResourceRequest_appComponents = UpdateAppVersionResourceRequest.AddMember("appComponents", _AppComponentNameList)
-
-	UpdateAppVersionResourceRequest_additionalInfo = UpdateAppVersionResourceRequest.AddMember("additionalInfo", _AdditionalInfoMap)
-
-	UpdateAppVersionResourceRequest_excluded = UpdateAppVersionResourceRequest.AddMember("excluded", _BooleanOptional)
-
-	UpdateAppVersionResourceResponse_appArn = UpdateAppVersionResourceResponse.AddMember("appArn", _Arn)
-
-	UpdateAppVersionResourceResponse_appVersion = UpdateAppVersionResourceResponse.AddMember("appVersion", _EntityVersion)
-
-	UpdateAppVersionResourceResponse_physicalResource = UpdateAppVersionResourceResponse.AddMember("physicalResource", PhysicalResource)
-
-	UpdateResiliencyPolicyRequest_policyArn = UpdateResiliencyPolicyRequest.AddMember("policyArn", _Arn)
-
-	UpdateResiliencyPolicyRequest_policyName = UpdateResiliencyPolicyRequest.AddMember("policyName", _EntityName)
-
-	UpdateResiliencyPolicyRequest_policyDescription = UpdateResiliencyPolicyRequest.AddMember("policyDescription", _EntityDescription)
-
-	UpdateResiliencyPolicyRequest_dataLocationConstraint = UpdateResiliencyPolicyRequest.AddMember("dataLocationConstraint", DataLocationConstraint)
-
-	UpdateResiliencyPolicyRequest_tier = UpdateResiliencyPolicyRequest.AddMember("tier", ResiliencyPolicyTier)
-
-	UpdateResiliencyPolicyRequest_policy = UpdateResiliencyPolicyRequest.AddMember("policy", _DisruptionPolicy)
-
-	UpdateResiliencyPolicyResponse_policy = UpdateResiliencyPolicyResponse.AddMember("policy", ResiliencyPolicy)
-
+const ns = "com.amazonaws.resiliencehub"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eDiqc,
+	eGPcA,
+	eaH7L,
+	eVXRk,
+	eNQ0z,
+	eakR2,
+	eeCMA,
+	eQNa9,
+	edy5w,
+	eJdes,
+	ec1W8,
+	eV8Qd,
+	eEMfc,
+	e4EEn,
+	es6Sd,
+	ePJlf,
+	evFJR,
+	eChK1,
+	ewgcC,
+	eIxrF,
+	eJFCL,
+	euMV7,
+	e1JhD,
+	eIADp,
+	ew3zb,
+	eBMJI,
+	eFFcW,
+	eceA2,
+	ebBOf,
+	epg1x,
+	e2dko,
+	e831Z,
+	eosia,
+	e3NzR,
+	eoCHN,
+	eRKTt,
+	eoM3c,
+	eBTY1,
+	enNBp,
+	eV11s,
+	ecae1,
+	envOe,
+	eMYMz,
+	eAtOd,
+	eldOo,
+	eM9Sf,
+	ehIRV,
+	eQVfx,
+	esflQ,
+	edV9f,
+	eDlrI,
+	eX8Yd,
+	enYnn,
+	eiWhX,
+	elPxr,
+	eiYwZ,
+	eTF9d,
+	edZFM,
+	eeHux,
+	eFpdB,
+	e1jrX,
+	eRYPs,
+	eH4ja,
+	eHAJX,
+	eqkDe, e7XOl,
+	e7evv, ebwDt,
+	erhKV, eeVOu,
+	e0eN5, evXIG, eqRsu,
+	e0ihC, ebqXS,
+	eBmXJ, ebfIM, eKqU8,
+	enuMS, eZA1q, ewrL2, eL69W, eSd4N, eZyX3, eK07Q, e68HY, e2DBj, eYhqF, eh7XA,
+	ewiWj, eHUmL,
+	eZRHj, ePaoh,
+	eu1w9, eTmOE, eZgk8, egsnE, et31v, egZhd,
+	eFB7e, eguNL, eed75, et2Uv, eSlMG, eZWuh, eVI6O, e3sj7, ehown, eE04w, e8piC, eyrwB, eA2ts, ez3Pm, eEHPo, e4CZc, eDPVb, ezkO9, eeyiI, evJq8,
+	erCzA, eviKB, e7MkW, ejupq, eHqG8, eZS4v, eVdHh, eb9Ti, eWPgX, ePr3s, eaA9U, eUvuU, e9GfB, eH2o6, elF2j, ekGfk, et9YM, e4dgi, elxm3, eWr4Q,
+	e0z0J, e8XGJ, elIyo,
+	eicQG, ek0qD, ewEBB, e285D, eCx4L, eGkFK, egpvA, eTPZR, e68ji, eVK3Q, eyI5e, egTHt, eV7pI, eTrXX, eEOgp,
+	eEvPE, eU70D,
+	eDG6F, ehwvy, esaQu, e22N5, ehuIF, ewIHH, eRKwa,
+	eLW7d, eGuFF, eOhRK, eyOOT, egop8,
+	ebAsW, ezrMP, eQawa, eyrfk, eE4DI, eDkZ5, einRO,
+	eSh8P, eBKqf,
+	eeUdf, eKXbV,
+	epy7S, eyNVp, eAZGN, eH67a,
+	eGaQ6, eJSUB, ejbLS, eg6El, eSQB6, eI4dh, eukDb,
+	e4Ak6, ePoUU,
+	e8Gin, eX75R, ejgqs,
+	eea7O, enDwQ, e4n0T, edeBn, e0stI, epXks, eHjQ1, evFOH, euE6L, e8sPl, eQaXj, eecVu, eomvm, eVfqI,
+	e6Aks, eyp5o,
+	eVgYo,
+	eB8gK, eiABZ,
+	en99j, emnBo, ezp8Z, eB4E6, ekUtR,
+	ec9eP,
+	ez0F0, eJcM8,
+	eZiBi, eowQ2, ersgh,
+	eIL4A, eYNVP, eZCOM,
+	eh8sQ, eVpsg, eSVSv, e26bA,
+	eJgqN, eNTMI,
+	eTvkb, e7BLT, eptIt, ex21O, eFBq2,
+	eLJjA, eqO77,
+	eDAXC, efb8F, eKH5M,
+	eWIKK,
+	en3H1, ey8bN,
+	e7sn3, erN4H, ef9SZ,
+	etQaz, edoVd,
+	eUwIe, ep6Ct, eoQB9, eD8kp, eSNWN, eUjso, eYp8D,
+	enNXF,
+	eMQq9,
+	efQOJ, eYOyD, eN3Af, ek3ia, eqpqg, eLjKk, eUcL3, eQsUj, epAoa, ezY3b, em6C8,
+	eeRf2, esF4P,
+	eLcw6, eJ1L7, eFely, es1aY, eA5zT,
+	evJYL, eRQ5e,
+	ejHlk, eEuvV, eXsAV, ehKjA,
+	eOU0T, etQEJ,
+	erMfe, e9AaE, eEi86, enf0w,
+	eaj3h, elcwz,
+	ehSwb, e3136, es5uF, eLpc4, euedo, eoysg, eqjjT,
+	eNMVi, eiL5p, ege6T, eAyKH, exy5C, emmkA, ePioo, e9Fwo, eRaHe, e12AI, evMF4,
+	eIexX, eGXhv,
+	eGUwZ, eyAre, e2IlR, eCsHx, efOLb, eRtHu, eVUY0,
+	erXRE, eXdI4, euFRI, erLQn,
+	eWhf7, ehql2, evyuU, eCt0v,
+	ebR7A, eyDpC, errpO, eMavu, eEdH4,
+	equlV,
+	ejSm3,
+	eomJf, eTbS3, eNATz, enhZA,
+	eENKO, e0F03, ejR8i, evfLi,
+	ekJA4, eQegk, elqIe, e4Ntl, eVbb6, ezbVH, e6hWi, ebB3d, elXKj, e5ohB, ecAUY,
+	eOh7t, eIhmc, e8iBw,
+	eAjuB, ehSMI, eVX0o,
+	eSZPV, esJ51, eUjJR, eI7YL, eXlLe,
+	e2euI,
+	ey7ad,
+	euzUU, emHel, eaOL5, eQcI1,
+	eTOGi, eEmXM, eCT83,
+	ejIDT,
+	eP3oT, e64Tj,
+	eC3DN, ehu6f, e3u8m,
+	e3ERU, eIpb4, epltV,
+	evKR7, eUXnL,
+	eRNTb,
+	eD6Hj,
+	eZYsv,
+	e2pYk,
+	efDyK, euEGj,
+	etqDY,
+	eIqub, eiOzH,
+	eiseZ, e33cS,
+	euPT3,
+	evnHP, eAB4q, eYaoj, eWiu2, eL7ns,
+	ebgbR, e78XN, effml, eIspI,
+	elaqT, eYiGp,
+	eTc7z, eKNF7, eJ6yg,
+	eoPCz, exNhF, e0etS, egIlQ,
+	ecJ6d, eVTUC, eGddV,
+	e9HD4, ej8lX,
+	eweAg, eTML0, e9uJ0,
+	eb0jp, eXkyD, eemXP,
+	eJTOD, eTwsC, eP5qX,
+	eFfJw, egtrv, eYoI0, efD7W, ebP0c, epEiR,
+	e2bHu, eCK4G,
+	eqaC1, eNx98, eqmou, eDGKT,
+	eo9jV, eWPXD, e3sxn, e9ZLx, e8UeL, ezJje, eCbWN, eDBpy, eZc5q, evgWa,
+	eMgzd, e5NUh, eZHja,
+	ekySw, eZQ7o,
+	e8Foh, eVnsC, eUiA2, eRra6, enRFk,
+	ebL9q, ebq7A, e0zTG, eGXfP,
+	ez3er, eysGn, e8PgD, eOSET, edgHH, eS1wE,
+	ejLw7, e6krV,
+	eYG2h, eGM2j, ekMUI, e3Gi4, eglWs, eRYmK,
+	eXW48,
+	ePS3q, e0Fa5,
+	eyyg2,
+	eaffA,
+	eTNVW,
+	ew1MU, eFXmQ,
+	eS2a8, eEJ7p, eMWjF, eHpQ9, eRrgM, eI6QX,
+	ehAv0,
+	efSkn,
+	eXYwW,
+	e0bJc, en6cM, eVLOb, e0l3n, ew1c2,
+	eEW8R,
+	eB403, etO00, efWxD, eFp67,
+	eMdgQ, eGtwJ, ewmRO,
+	ekb2q, eLgkF, ebkyD,
+	eA73q, ePylr, eN7EU, eqD5B, eQHoY, eRXOQ, ejzOa, ecZJx, eoRPW, eUQeQ,
+	eoqaF, ekkGb, eBWMs, efvWn, etpmx,
+	eRHZo, ef10O,
+	eGUJ2, eJ0VE, eYiy5,
+	elHol, esye4, e79hW, ensTh, eXBVz,
+	eAjEH, e9DAn, e3DwF, epffe, elex7, eext1,
+	eH5wX, etP47,
+	eoi80, eWM9X, eVo6W, evwVF, eMDY7, eJJpo, eyv6L, extto, e8npm,
+	e2Nfq, eu3g1,
+	eAfzS, eVgmb, eINCK, eqI84, eHBtO,
+	ewEMa, eUhxJ, euyi7, eQRt5, epVOP, eL3kn, eByB3, euVXJ, eg4uO, eOyjG, eQoAn, efKUO, eURUr, eAqid, eq74H,
+	eZu2E, e7VJA,
+	eFuyE, ezFFW, er3v6, eP08N, euHRc,
+	e2vNA, ef8LF,
+	emeq5, eWp5U,
+	exw83, eiTeq, eIeR8,
+	e7d2Q, er2dM, eNzL6, el5R2,
+	eOspl, e4SvV,
+	eavCE, eqOQ3,
+	e0WLD, eBqmS, erRyz, eXYal, eyXFI, e8C7j, eHFYI, e91rY, erPeT, eXuBE,
+	e2pEM, e6uam, e2ULc, e5UcA, exDyI, eJH0C, eUifa,
+	e9t2i, e9WD4, e5ST9, eA1jH,
+	eFLWU, e5VP9, eB1ML, eARp1, e5ZMY,
+	ecsGj, e6bOq, eTANb, eV5aZ, erf7c, eJhhm,
+	e37Xj, epZ7Y,
+	ew4CX, esDPC, exZgC, eCkKd,
+	eDaNw, eub1F,
+	eBBR4, e7xDp, eUwyh,
+	eeUog,
+	ew4o3, eZh4Q, eCM3S,
+	eqhXT, ez3bH, eEPDd, eNiMP, eCtC8,
+	eoKiQ, eXpGC, eH3WV,
+	ermGW, eVDMF, e8wH6, ezz9r, eqOWK, eqqVG, eB0AG, eSWFG, eCHfV,
+	eHNyG, exGbn,
+	ebBev, ePpK9, eqFI0, e3yck, eHKhi, ed2tC, ezfME,
+	evunP, ezfzD, eZmpz, eG52Y,
+	eZOIa, eG8Ff, eHQ10, e20f3, eg7za,
+	eKEnd, eGQxe, eKmJb, eXg5O, eSGlQ,
+	emyff, ebGBa, e6h2p,
+	egfo9,
+	eidPf,
+	eRfEs, er3j6,
+	eAghb, eEZny,
+	eKK2D, ekNQf, e2HRU,
+	e3UjR,
+	e9Fjz, e86KB, eZoSh, eGaeK, eTTmf,
+	eL3h8, eVGzy, eN853,
+	e3ELw,
+	e0a0b, eqpX5,
+	e22uF, eZ3P6, eEHsN, eDvvA, egQHJ, e9NbZ, eZXNa, eM67a, evBxu, eOnc1,
+	er3xX, eZ0EQ,
+	e5REF, evMRo,
+	epXPs, eitX5, eytHb,
+	epp72, eXpGX,
+	ee9ia,
+	eddLh,
+	enk7e,
+	efC9p,
+	ep8XU,
+	e9I9W, eOS2K,
+	egI13,
+	e3Sm8, e6lDv,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	ek7ap, eZBks, eaxBn,
+	e4LJP, eOYbC,
+	eqndA, eOEGf,
+	eLZ6F, exI1I, e0ii3, e6AYl, ejkzG, eEr3p, e61uY, eN2VO, e5v9s, esqi2, eSMSE, ehc2V, eRR2H, eRSWv,
+	es3EC, eUlDC,
+	e9khm, eEq9y, eZXWS, ejRFT,
+	eySTc, ec0XG, eyi0a, eY35r, eWQMb,
+	eOkKV, eJb8b, ezMF9,
+	ePtMB,
+	e210A, ePzwU, ePsJn, e3koo, epnmm,
+	e97Nm, etHmT,
+	eS3Gp, e6028, eQWQZ, ecYMI,
+	eD44L, eZQz7,
+	e0E48, eD9t5, eKHr6, ejSz1, ewgSq, epMex, ebhgt,
+	eSyfD,
+	eOfYK, eCVAt,
+	evXgm, eDB7L, enOFp,
+	eo6QK, eYioc, eWTtR,
+	eH95j, ew5ea, ecClu,
+	erutp, eM7RF, efwzS, eNLco,
+	ewaxa, eyLen, eD9rx,
+	eApiq, eqZya, e0qQW, e1521,
+	e4FQL, ea5A5, ebdd7, erBeH, eNqHH, emtTM, ea2LB, emTal, erMSc, eTOdo,
+	eGnFN, e4mlL,
+	eeNxL, eipFx, eV0K3, eC1Rt, enkln, eltFU, efTQO,
+	eTlUk, etH0n, eYNVe, e2P3P,
+	eGByy, eDmYE, e3nXQ, ejYtd, evrAZ, eyvar, eWGDd, eYPyG, ej1yh, eflSH, evDNT,
+	eBrCl, egyI3, e4K32, eWOE1,
+	e3qCT, eTgKc, egGH4, eShcW, e0859, eK8cw, eA9yf, eWu7x, eFkwp,
+	efLxn, ea48y,
+	eN1Kq, evg63, eIVlc, egl3k, ecnko, eZi8V, e8soN, eq8Is,
+	exYzD, e9LZl,
+	ezhpE, eGKAn, elRaY,
+	ezpWd, eetYF, e23sp,
+	e0XPw, eEB9O, eTTsz, e4lvp,
+	egs8b, enGzA, evGB5, eiNWQ, e10Z1, edM0s,
+	encbD, e9cmp, eF0OE,
+	endf8, epUvs,
+	eiAbF, ePRWD, eSik3, eQc0T,
+	eAqCx, ehOwp, eFyg5, ebHwg,
+	eGTY0, eypyR, e5NYA, eeRjV, eEIYO, evarc, eWD5L, evjiU,
+	eQbVp, emWHM, esUkF, eEChT,
+	eOjiE, efJDS, eLVha,
+	eRykO, ePQwF, elp9H,
+	ekUX5, eLd2k, e7ahS,
+	ejMji, enoW5,
+	eTkf1, eXLXd,
+	ebytd, e1HT1,
+	eJ694, efgtG,
+	erqtF, eodQD,
+	emfPi, eYr5m, e9Xht, eCDlB,
+	eS0w9, eYmqG, e8KUf, e1WRl,
+	e5B28, er741, el2wH,
+	eShNR, eSq4A, ebXzi, ed66D,
+	e23Sr, ekV0i, e655Y, ebOlR, ez9jL, eMjpZ, evBob, eZK7T,
+	euSDQ, eUfxx, e8XoZ, eaHvg,
+	eER0M, eOXmn, emyF5, eKt7Z,
+	eN8PH, eSDJT, ek09O, eP1dP, egJ4I, edrGO,
+	eeHYB, epxHW, einmR,
+	ebrGR, elm6R, eL52V, eG7tL,
+	eWpYj, eW4U2,
+	esCMA, ekjcD, epI8j, efAvc, etNJ9, eP8BJ, eUKwP,
+	eXAaM, eHD6S,
+	e2Gwf, eI6OW, ePdeJ, eZntw, e5rrR,
+	en5pv, eaQT3,
+	eAwR2, ev8VG,
+	eJ3sd, eHcEw, eSua9,
+	ed7gD, eF1mQ, eqo2l, eWi5O,
+	etYkW, eFQ0p, eQvCW, egMji, ee3fz, enge3,
+	e0OQJ, eu7dV, eyUv6, enTya, e7VwC, eCdif, e6meN,
+	eXfBX, eR5r7, eoigx, e5S0S,
+	eFK70, eGOsZ, exq4e,
+	eUyp6, eWzDv, evCTv, ef8BL,
+	ekJaU, eq4uU, e2ZU7,
+	eL4Q7, epDfo, eqR3b, ePK6R,
+	ePC7l, erT1r, eRS5T,
+	e9r78, eWgDd, eMXPt, eurvz, eWYZu, eWfKl, eViqZ, eo1KJ, eZTRx,
+	euQum, eDuCl, e83c7,
+	esEt8, eOYrl, ejmPd, efFB0,
+	eMY8D, ew1HI, ewPCY,
+	eMCMB, eT9Sp, eRzqW, euXDs,
+	eMUXl, eN95u, e9Ndl,
+	e1gYi, e0Poa, eMK3h, ei4kd, eLu64,
+	ezTLR, eiXU8, eA7T6,
+	e9ldX, eHc8N, eeThd, eB3C4, eRN5Z, e5RYz, efQ7p, eC5tg, e59U1,
+	e0epT, eoh8Y, eczpz,
+	eDy1f, eUOEK, eE8sQ, eT5y2, epVvf,
+	ecrYv, eyyXX, ex8yQ, eihJn, esCN5,
+	eMXYC, etdNr, eswwX, e3SAv, eMA6Z,
+	eFPGx, eLnj5, eygyJ,
+	ehfsV, etL3y, e2Yb1, eaWgY, eQLHI, e7ZSW,
+	eBtOp, e7q5Y, erVcv, em4od,
+	evO2K, ekNlY, eKxv9, eGKxt, eq690, eQLGp,
+	etHj3, ebiWq, eGWpS,
+	emc4k, eT9L4, etmaQ, efCtY, egXAf, e2cna, effS0,
+	eWEiD, eVZpH, eZ18v,
+	ekSSH, e7xEM, eQi5v, enIuj, eoyuW, eqxAs, easDs, eQ1t1,
+	eBAmz, eUTTS, e6zPp,
+	eI8gQ, eDFkR, e9dA5, eJDNM,
+	eLfIT, eMzWa, ev7Ds,
+	e9x2b, eCsvB, e64k6, eGCdu,
+	eEQSO, ezhlg, eTPsm,
+	eYJaJ, eC86l, e5ioD, e2GI5,
+	eV4cx, e9DLd, eiIkv,
+	eE8gq, eZY14, eBv7U,
+	exvzh, eORc6, eIuPm,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	eR5ae, emoO0, eBErJ, e6grG,
+	edpoW, eCgtQ, ebhY8,
+	eYlWK, e1VaP, eq86J, ebMvk, eYJBj, e1zAJ,
+	eUbGv, e7jgq, egPZ9, eRp1u,
+	eJFGo, er3ug, ejr4l,
+	ehDwJ, emJ59, egvcX, eQfJT, eZ8iw,
+	eohaV, eLizL, eOs5n,
+	etnk7, eofF2, eWuO3,
+	enyzA, et1Mu, ertIg,
+	eG4RM, eobSj, eMNRv,
+	eySfz, eWh3D, e17EL, enoKy, eeltt, e98Va, e2Cgd, eksT3,
+	eRAy5, eDo8e, e45Wt,
+	eNzAE, e1wbm, ez3KG,
+	eFY5f, exT7z, eNNUJ, eqhCE, eEs1n,
+	eHErE, ep65b, emLuv, edPvt, en1NG, e6wLQ,
+	eDme4, eJceu,
+	e9atq, e53jx, e7WXT,
+	e8LC5, eYQfR, e6jP8,
+	eqFgf, eMPSA,
+	eNdBK, eWKnN, e6leH, e2ofy, egIbi,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	e2dtg, eJrgz, epcRG, eAiDx, eSjmi, eHhaW, eM4I1, exl33,
+	eBTBF, edEkT,
+	eHe9Z, eR3Tp, eQ6p6, emm5H, eFgar, eTa9q,
+	eS9JK, eYrye, et6b4, ePbqb,
+	erDzn, eTHzy, e8ED1,
+	eUjgz, e8CzU, exw8w, elVyj,
+	eRqcU, e7s1v, e4iru, e7ylU, eyqv9, e8jB7, eVuvG, eUC7b, eUPKu, eOxCq, ew1lD,
+	enYBY, eXozc, e32d2, eWQEO,
+	eg7ok, eBOnR, exGVN, e0LoJ, eYrHR, e0zmf, essul,
+	eQRu5, et7qV smithy.SchemaExtensions
+
+var iDiqc = n("AcceptResourceGroupingRecommendations")
+var iGPcA = n("AddDraftAppVersionResourceMappings")
+var iaH7L = n("BatchUpdateRecommendationStatus")
+var iVXRk = n("CreateApp")
+var iNQ0z = n("CreateAppVersionAppComponent")
+var iakR2 = n("CreateAppVersionResource")
+var ieCMA = n("CreateRecommendationTemplate")
+var iQNa9 = n("CreateResiliencyPolicy")
+var idy5w = n("DeleteApp")
+var iJdes = n("DeleteAppAssessment")
+var ic1W8 = n("DeleteAppInputSource")
+var iV8Qd = n("DeleteAppVersionAppComponent")
+var iEMfc = n("DeleteAppVersionResource")
+var i4EEn = n("DeleteRecommendationTemplate")
+var is6Sd = n("DeleteResiliencyPolicy")
+var iPJlf = n("DescribeApp")
+var ivFJR = n("DescribeAppAssessment")
+var iChK1 = n("DescribeAppVersion")
+var iwgcC = n("DescribeAppVersionAppComponent")
+var iIxrF = n("DescribeAppVersionResource")
+var iJFCL = n("DescribeAppVersionResourcesResolutionStatus")
+var iuMV7 = n("DescribeAppVersionTemplate")
+var i1JhD = n("DescribeDraftAppVersionResourcesImportStatus")
+var iIADp = n("DescribeMetricsExport")
+var iw3zb = n("DescribeResiliencyPolicy")
+var iBMJI = n("DescribeResourceGroupingRecommendationTask")
+var iFFcW = n("ImportResourcesToDraftAppVersion")
+var iceA2 = n("ListAlarmRecommendations")
+var ibBOf = n("ListAppAssessmentComplianceDrifts")
+var ipg1x = n("ListAppAssessmentResourceDrifts")
+var i2dko = n("ListAppAssessments")
+var i831Z = n("ListAppComponentCompliances")
+var iosia = n("ListAppComponentRecommendations")
+var i3NzR = n("ListAppInputSources")
+var ioCHN = n("ListApps")
+var iRKTt = n("ListAppVersionAppComponents")
+var ioM3c = n("ListAppVersionResourceMappings")
+var iBTY1 = n("ListAppVersionResources")
+var inNBp = n("ListAppVersions")
+var iV11s = n("ListMetrics")
+var icae1 = n("ListRecommendationTemplates")
+var invOe = n("ListResiliencyPolicies")
+var iMYMz = n("ListResourceGroupingRecommendations")
+var iAtOd = n("ListSopRecommendations")
+var ildOo = n("ListSuggestedResiliencyPolicies")
+var iM9Sf = n("ListTagsForResource")
+var ihIRV = n("ListTestRecommendations")
+var iQVfx = n("ListUnsupportedAppVersionResources")
+var isflQ = n("PublishAppVersion")
+var idV9f = n("PutDraftAppVersionTemplate")
+var iDlrI = n("RejectResourceGroupingRecommendations")
+var iX8Yd = n("RemoveDraftAppVersionResourceMappings")
+var inYnn = n("ResolveAppVersionResources")
+var iiWhX = n("StartAppAssessment")
+var ilPxr = n("StartMetricsExport")
+var iiYwZ = n("StartResourceGroupingRecommendationTask")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var ieHux = n("UpdateApp")
+var iFpdB = n("UpdateAppVersion")
+var i1jrX = n("UpdateAppVersionAppComponent")
+var iRYPs = n("UpdateAppVersionResource")
+var iH4ja = n("UpdateResiliencyPolicy")
+var iHAJX = n("AwsResilienceHub")
+var iqkDe = n("AcceptGroupingRecommendationEntries")
+var i7evv = n("AcceptGroupingRecommendationEntry")
+var irhKV = n("AccessDeniedException")
+var i0eN5 = n("AdditionalInfoMap")
+var i0ihC = n("AdditionalInfoValueList")
+var iBmXJ = n("Alarm")
+var inuMS = n("AlarmRecommendation")
+var iwiWj = n("AlarmRecommendationList")
+var iZRHj = n("AlarmReferenceIdList")
+var iu1w9 = n("AlarmType")
+var iFB7e = n("App")
+var irCzA = n("AppAssessment")
+var i0z0J = n("AppAssessmentScheduleType")
+var iicQG = n("AppAssessmentSummary")
+var iEvPE = n("AppAssessmentSummaryList")
+var iDG6F = n("AppComplianceStatusType")
+var iLW7d = n("AppComponent")
+var ibAsW = n("AppComponentCompliance")
+var iSh8P = n("AppComponentList")
+var ieUdf = n("AppComponentNameList")
+var ipy7S = n("AppDriftStatusType")
+var iGaQ6 = n("AppInputSource")
+var i4Ak6 = n("AppInputSourceList")
+var i8Gin = n("AppStatusType")
+var iea7O = n("AppSummary")
+var i6Aks = n("AppSummaryList")
+var iVgYo = n("AppTemplateBody")
+var iB8gK = n("AppVersionList")
+var in99j = n("AppVersionSummary")
+var ic9eP = n("Arn")
+var iz0F0 = n("ArnList")
+var iZiBi = n("AssessmentCompliance")
+var iIL4A = n("AssessmentInvoker")
+var ih8sQ = n("AssessmentRiskRecommendation")
+var iJgqN = n("AssessmentRiskRecommendationList")
+var iTvkb = n("AssessmentStatus")
+var iLJjA = n("AssessmentStatusList")
+var iDAXC = n("AssessmentSummary")
+var iWIKK = n("AwsRegion")
+var in3H1 = n("BatchUpdateRecommendationStatusFailedEntries")
+var i7sn3 = n("BatchUpdateRecommendationStatusFailedEntry")
+var itQaz = n("BatchUpdateRecommendationStatusSuccessfulEntries")
+var iUwIe = n("BatchUpdateRecommendationStatusSuccessfulEntry")
+var inNXF = n("BooleanOptional")
+var iMQq9 = n("ClientToken")
+var ifQOJ = n("ComplianceDrift")
+var ieRf2 = n("ComplianceDriftList")
+var iLcw6 = n("ComplianceStatus")
+var ivJYL = n("ComponentCompliancesList")
+var ijHlk = n("ComponentRecommendation")
+var iOU0T = n("ComponentRecommendationList")
+var irMfe = n("Condition")
+var iaj3h = n("ConditionList")
+var ihSwb = n("ConditionOperatorType")
+var iNMVi = n("ConfigRecommendation")
+var iIexX = n("ConfigRecommendationList")
+var iGUwZ = n("ConfigRecommendationOptimizationType")
+var irXRE = n("ConflictException")
+var iWhf7 = n("Cost")
+var ibR7A = n("CostFrequency")
+var iqulV = n("CurrencyCode")
+var ijSm3 = n("CustomerId")
+var iomJf = n("DataLocationConstraint")
+var iENKO = n("DifferenceType")
+var ikJA4 = n("DisruptionCompliance")
+var iOh7t = n("DisruptionPolicy")
+var iAjuB = n("DisruptionResiliencyScore")
+var iSZPV = n("DisruptionType")
+var i2euI = n("DocumentName")
+var iy7ad = n("Double")
+var iuzUU = n("DriftStatus")
+var iTOGi = n("DriftType")
+var ijIDT = n("EksNamespace")
+var iP3oT = n("EksNamespaceList")
+var iC3DN = n("EksSource")
+var i3ERU = n("EksSourceClusterNamespace")
+var ivKR7 = n("EksSourceList")
+var iRNTb = n("EntityDescription")
+var iD6Hj = n("EntityId")
+var iZYsv = n("EntityName")
+var i2pYk = n("EntityName255")
+var ifDyK = n("EntityNameList")
+var itqDY = n("EntityVersion")
+var iIqub = n("ErrorDetail")
+var iiseZ = n("ErrorDetailList")
+var iuPT3 = n("ErrorMessage")
+var ivnHP = n("EstimatedCostTier")
+var ibgbR = n("EventSubscription")
+var ilaqT = n("EventSubscriptionList")
+var iTc7z = n("EventType")
+var ioPCz = n("ExcludeRecommendationReason")
+var icJ6d = n("Experiment")
+var i9HD4 = n("FailedGroupingRecommendationEntries")
+var iweAg = n("FailedGroupingRecommendationEntry")
+var ib0jp = n("FailurePolicy")
+var iJTOD = n("Field")
+var iFfJw = n("FieldAggregationType")
+var i2bHu = n("FieldList")
+var iqaC1 = n("GroupingAppComponent")
+var io9jV = n("GroupingRecommendation")
+var iMgzd = n("GroupingRecommendationConfidenceLevel")
+var ikySw = n("GroupingRecommendationList")
+var i8Foh = n("GroupingRecommendationRejectionReason")
+var ibL9q = n("GroupingRecommendationStatusType")
+var iz3er = n("GroupingResource")
+var ijLw7 = n("GroupingResourceList")
+var iYG2h = n("HaArchitecture")
+var iXW48 = n("IamRoleArn")
+var iPS3q = n("IamRoleArnList")
+var iyyg2 = n("IamRoleName")
+var iaffA = n("Integer")
+var iTNVW = n("IntegerOptional")
+var iw1MU = n("InternalServerException")
+var iS2a8 = n("LogicalResourceId")
+var ihAv0 = n("Long")
+var ifSkn = n("LongOptional")
+var iXYwW = n("MaxResults")
+var i0bJc = n("MetricsExportStatusType")
+var iEW8R = n("NextToken")
+var iB403 = n("PermissionModel")
+var iMdgQ = n("PermissionModelType")
+var ikb2q = n("PhysicalIdentifierType")
+var iA73q = n("PhysicalResource")
+var ioqaF = n("PhysicalResourceId")
+var iRHZo = n("PhysicalResourceList")
+var iGUJ2 = n("RecommendationCompliance")
+var ilHol = n("RecommendationComplianceStatus")
+var iAjEH = n("RecommendationDisruptionCompliance")
+var iH5wX = n("RecommendationIdList")
+var ioi80 = n("RecommendationItem")
+var i2Nfq = n("RecommendationItemList")
+var iAfzS = n("RecommendationStatus")
+var iwEMa = n("RecommendationTemplate")
+var iZu2E = n("RecommendationTemplateList")
+var iFuyE = n("RecommendationTemplateStatus")
+var i2vNA = n("RecommendationTemplateStatusList")
+var imeq5 = n("RejectGroupingRecommendationEntries")
+var ixw83 = n("RejectGroupingRecommendationEntry")
+var i7d2Q = n("RenderRecommendationType")
+var iOspl = n("RenderRecommendationTypeList")
+var iavCE = n("ResiliencyPolicies")
+var i0WLD = n("ResiliencyPolicy")
+var i2pEM = n("ResiliencyPolicyTier")
+var i9t2i = n("ResiliencyScore")
+var iFLWU = n("ResiliencyScoreType")
+var icsGj = n("ResourceDrift")
+var i37Xj = n("ResourceDriftList")
+var iw4CX = n("ResourceError")
+var iDaNw = n("ResourceErrorList")
+var iBBR4 = n("ResourceErrorsDetails")
+var ieUog = n("ResourceId")
+var iw4o3 = n("ResourceIdentifier")
+var iqhXT = n("ResourceImportStatusType")
+var ioKiQ = n("ResourceImportStrategyType")
+var irmGW = n("ResourceMapping")
+var iHNyG = n("ResourceMappingList")
+var ibBev = n("ResourceMappingType")
+var ivunP = n("ResourceNotFoundException")
+var iZOIa = n("ResourceResolutionStatusType")
+var iKEnd = n("ResourcesGroupingRecGenStatusType")
+var imyff = n("ResourceSourceType")
+var igfo9 = n("ResourceType")
+var iidPf = n("RetryAfterSeconds")
+var iRfEs = n("Row")
+var iAghb = n("RowList")
+var iKK2D = n("S3Location")
+var i3UjR = n("S3Url")
+var i9Fjz = n("ScoringComponentResiliencyScore")
+var iL3h8 = n("ScoringComponentResiliencyScores")
+var i3ELw = n("Seconds")
+var i0a0b = n("ServiceQuotaExceededException")
+var i22uF = n("SopRecommendation")
+var ir3xX = n("SopRecommendationList")
+var i5REF = n("SopServiceType")
+var ipXPs = n("Sort")
+var ipp72 = n("SortList")
+var ie9ia = n("SpecReferenceId")
+var iddLh = n("String1024")
+var ink7e = n("String128WithoutWhitespace")
+var ifC9p = n("String2048")
+var ip8XU = n("String255")
+var i9I9W = n("String255List")
+var igI13 = n("String500")
+var i3Sm8 = n("SuggestedChangesList")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var ik7ap = n("TemplateFormat")
+var i4LJP = n("TerraformSource")
+var iqndA = n("TerraformSourceList")
+var iLZ6F = n("TestRecommendation")
+var is3EC = n("TestRecommendationList")
+var i9khm = n("TestRisk")
+var iySTc = n("TestType")
+var iOkKV = n("ThrottlingException")
+var iPtMB = n("TimeStamp")
+var i210A = n("UnsupportedResource")
+var i97Nm = n("UnsupportedResourceList")
+var iS3Gp = n("UpdateRecommendationStatusItem")
+var iD44L = n("UpdateRecommendationStatusRequestEntries")
+var i0E48 = n("UpdateRecommendationStatusRequestEntry")
+var iSyfD = n("Uuid")
+var iOfYK = n("ValidationException")
+var ivXgm = n("AcceptResourceGroupingRecommendationsRequest")
+var io6QK = n("AcceptResourceGroupingRecommendationsResponse")
+var iH95j = n("AddDraftAppVersionResourceMappingsRequest")
+var irutp = n("AddDraftAppVersionResourceMappingsResponse")
+var iwaxa = n("BatchUpdateRecommendationStatusRequest")
+var iApiq = n("BatchUpdateRecommendationStatusResponse")
+var i4FQL = n("CreateAppRequest")
+var iGnFN = n("CreateAppResponse")
+var ieNxL = n("CreateAppVersionAppComponentRequest")
+var iTlUk = n("CreateAppVersionAppComponentResponse")
+var iGByy = n("CreateAppVersionResourceRequest")
+var iBrCl = n("CreateAppVersionResourceResponse")
+var i3qCT = n("CreateRecommendationTemplateRequest")
+var ifLxn = n("CreateRecommendationTemplateResponse")
+var iN1Kq = n("CreateResiliencyPolicyRequest")
+var ixYzD = n("CreateResiliencyPolicyResponse")
+var izhpE = n("DeleteAppAssessmentRequest")
+var izpWd = n("DeleteAppAssessmentResponse")
+var i0XPw = n("DeleteAppRequest")
+var igs8b = n("DeleteAppInputSourceRequest")
+var incbD = n("DeleteAppInputSourceResponse")
+var indf8 = n("DeleteAppResponse")
+var iiAbF = n("DeleteAppVersionAppComponentRequest")
+var iAqCx = n("DeleteAppVersionAppComponentResponse")
+var iGTY0 = n("DeleteAppVersionResourceRequest")
+var iQbVp = n("DeleteAppVersionResourceResponse")
+var iOjiE = n("DeleteRecommendationTemplateRequest")
+var iRykO = n("DeleteRecommendationTemplateResponse")
+var ikUX5 = n("DeleteResiliencyPolicyRequest")
+var ijMji = n("DeleteResiliencyPolicyResponse")
+var iTkf1 = n("DescribeAppAssessmentRequest")
+var ibytd = n("DescribeAppAssessmentResponse")
+var iJ694 = n("DescribeAppRequest")
+var irqtF = n("DescribeAppResponse")
+var imfPi = n("DescribeAppVersionAppComponentRequest")
+var iS0w9 = n("DescribeAppVersionAppComponentResponse")
+var i5B28 = n("DescribeAppVersionRequest")
+var iShNR = n("DescribeAppVersionResponse")
+var i23Sr = n("DescribeAppVersionResourceRequest")
+var iuSDQ = n("DescribeAppVersionResourceResponse")
+var iER0M = n("DescribeAppVersionResourcesResolutionStatusRequest")
+var iN8PH = n("DescribeAppVersionResourcesResolutionStatusResponse")
+var ieHYB = n("DescribeAppVersionTemplateRequest")
+var ibrGR = n("DescribeAppVersionTemplateResponse")
+var iWpYj = n("DescribeDraftAppVersionResourcesImportStatusRequest")
+var isCMA = n("DescribeDraftAppVersionResourcesImportStatusResponse")
+var iXAaM = n("DescribeMetricsExportRequest")
+var i2Gwf = n("DescribeMetricsExportResponse")
+var in5pv = n("DescribeResiliencyPolicyRequest")
+var iAwR2 = n("DescribeResiliencyPolicyResponse")
+var iJ3sd = n("DescribeResourceGroupingRecommendationTaskRequest")
+var id7gD = n("DescribeResourceGroupingRecommendationTaskResponse")
+var itYkW = n("ImportResourcesToDraftAppVersionRequest")
+var i0OQJ = n("ImportResourcesToDraftAppVersionResponse")
+var iXfBX = n("ListAlarmRecommendationsRequest")
+var iFK70 = n("ListAlarmRecommendationsResponse")
+var iUyp6 = n("ListAppAssessmentComplianceDriftsRequest")
+var ikJaU = n("ListAppAssessmentComplianceDriftsResponse")
+var iL4Q7 = n("ListAppAssessmentResourceDriftsRequest")
+var iPC7l = n("ListAppAssessmentResourceDriftsResponse")
+var i9r78 = n("ListAppAssessmentsRequest")
+var iuQum = n("ListAppAssessmentsResponse")
+var isEt8 = n("ListAppComponentCompliancesRequest")
+var iMY8D = n("ListAppComponentCompliancesResponse")
+var iMCMB = n("ListAppComponentRecommendationsRequest")
+var iMUXl = n("ListAppComponentRecommendationsResponse")
+var i1gYi = n("ListAppInputSourcesRequest")
+var izTLR = n("ListAppInputSourcesResponse")
+var i9ldX = n("ListAppsRequest")
+var i0epT = n("ListAppsResponse")
+var iDy1f = n("ListAppVersionAppComponentsRequest")
+var icrYv = n("ListAppVersionAppComponentsResponse")
+var iMXYC = n("ListAppVersionResourceMappingsRequest")
+var iFPGx = n("ListAppVersionResourceMappingsResponse")
+var ihfsV = n("ListAppVersionResourcesRequest")
+var iBtOp = n("ListAppVersionResourcesResponse")
+var ivO2K = n("ListAppVersionsRequest")
+var itHj3 = n("ListAppVersionsResponse")
+var imc4k = n("ListMetricsRequest")
+var iWEiD = n("ListMetricsResponse")
+var ikSSH = n("ListRecommendationTemplatesRequest")
+var iBAmz = n("ListRecommendationTemplatesResponse")
+var iI8gQ = n("ListResiliencyPoliciesRequest")
+var iLfIT = n("ListResiliencyPoliciesResponse")
+var i9x2b = n("ListResourceGroupingRecommendationsRequest")
+var iEQSO = n("ListResourceGroupingRecommendationsResponse")
+var iYJaJ = n("ListSopRecommendationsRequest")
+var iV4cx = n("ListSopRecommendationsResponse")
+var iE8gq = n("ListSuggestedResiliencyPoliciesRequest")
+var ixvzh = n("ListSuggestedResiliencyPoliciesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iR5ae = n("ListTestRecommendationsRequest")
+var idpoW = n("ListTestRecommendationsResponse")
+var iYlWK = n("ListUnsupportedAppVersionResourcesRequest")
+var iUbGv = n("ListUnsupportedAppVersionResourcesResponse")
+var iJFGo = n("PublishAppVersionRequest")
+var ihDwJ = n("PublishAppVersionResponse")
+var iohaV = n("PutDraftAppVersionTemplateRequest")
+var itnk7 = n("PutDraftAppVersionTemplateResponse")
+var inyzA = n("RejectResourceGroupingRecommendationsRequest")
+var iG4RM = n("RejectResourceGroupingRecommendationsResponse")
+var iySfz = n("RemoveDraftAppVersionResourceMappingsRequest")
+var iRAy5 = n("RemoveDraftAppVersionResourceMappingsResponse")
+var iNzAE = n("ResolveAppVersionResourcesRequest")
+var iFY5f = n("ResolveAppVersionResourcesResponse")
+var iHErE = n("StartAppAssessmentRequest")
+var iDme4 = n("StartAppAssessmentResponse")
+var i9atq = n("StartMetricsExportRequest")
+var i8LC5 = n("StartMetricsExportResponse")
+var iqFgf = n("StartResourceGroupingRecommendationTaskRequest")
+var iNdBK = n("StartResourceGroupingRecommendationTaskResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var i2dtg = n("UpdateAppRequest")
+var iBTBF = n("UpdateAppResponse")
+var iHe9Z = n("UpdateAppVersionAppComponentRequest")
+var iS9JK = n("UpdateAppVersionAppComponentResponse")
+var irDzn = n("UpdateAppVersionRequest")
+var iUjgz = n("UpdateAppVersionResponse")
+var iRqcU = n("UpdateAppVersionResourceRequest")
+var inYBY = n("UpdateAppVersionResourceResponse")
+var ig7ok = n("UpdateResiliencyPolicyRequest")
+var iQRu5 = n("UpdateResiliencyPolicyResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/accept-resource-grouping-recommendations",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/add-draft-app-version-resource-mappings",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/batch-update-recommendation-status",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/create-app",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/create-app-version-app-component",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/create-app-version-resource",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/create-recommendation-template",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/create-resiliency-policy",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/delete-app",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/delete-app-assessment",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/delete-app-input-source",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/delete-app-version-app-component",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/delete-app-version-resource",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/delete-recommendation-template",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/delete-resiliency-policy",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/describe-app",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/describe-app-assessment",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/describe-app-version",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/describe-app-version-app-component",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/describe-app-version-resource",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/describe-app-version-resources-resolution-status",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/describe-app-version-template",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/describe-draft-app-version-resources-import-status",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/describe-metrics-export",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/describe-resiliency-policy",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/describe-resource-grouping-recommendation-task",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/import-resources-to-draft-app-version",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/list-alarm-recommendations",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/list-app-assessment-compliance-drifts",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/list-app-assessment-resource-drifts",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/list-app-assessments",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/list-app-component-compliances",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/list-app-component-recommendations",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/list-app-input-sources",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/list-apps",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/list-app-version-app-components",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/list-app-version-resource-mappings",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/list-app-version-resources",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/list-app-versions",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/list-metrics",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/list-recommendation-templates",
+	Code: 200}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/list-resiliency-policies",
+	Code: 200}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/list-resource-grouping-recommendations",
+	Code: 200}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/list-sop-recommendations",
+	Code: 200}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/list-suggested-resiliency-policies",
+	Code: 200}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/list-test-recommendations",
+	Code: 200}}, DirectMask: 0x2}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/list-unsupported-app-version-resources",
+	Code: 200}}, DirectMask: 0x2}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/publish-app-version",
+	Code: 200}}, DirectMask: 0x2}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/put-draft-app-version-template",
+	Code: 200}}, DirectMask: 0x2}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/reject-resource-grouping-recommendations",
+	Code: 200}}, DirectMask: 0x2}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/remove-draft-app-version-resource-mappings",
+	Code: 200}}, DirectMask: 0x2}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/resolve-app-version-resources",
+	Code: 200}}, DirectMask: 0x2}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/start-app-assessment",
+	Code: 200}}, DirectMask: 0x2}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/start-metrics-export",
+	Code: 200}}, DirectMask: 0x2}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/start-resource-grouping-recommendation-task",
+	Code: 200}}, DirectMask: 0x2}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/update-app",
+	Code: 200}}, DirectMask: 0x2}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/update-app-version",
+	Code: 200}}, DirectMask: 0x2}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/update-app-version-app-component",
+	Code: 200}}, DirectMask: 0x2}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/update-app-version-resource",
+	Code: 200}}, DirectMask: 0x2}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/update-resiliency-policy",
+	Code: 200}}, DirectMask: 0x2}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "appArn"}}, DirectMask: 0x10}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "assessmentName"}}, DirectMask: 0x10}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "assessmentStatus"}}, DirectMask: 0x10}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "complianceStatus"}}, DirectMask: 0x10}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "invoker"}}, DirectMask: 0x10}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "reverseOrder"}}, DirectMask: 0x10}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "name"}}, DirectMask: 0x10}
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "fromLastAssessmentTime"}}, DirectMask: 0x10}
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "toLastAssessmentTime"}}, DirectMask: 0x10}
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "awsApplicationArn"}}, DirectMask: 0x10}
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "assessmentArn"}}, DirectMask: 0x10}
+var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
+var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "recommendationTemplateArn"}}, DirectMask: 0x10}
+var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "policyName"}}, DirectMask: 0x10}
+var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t90 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+
+var mqkDe = l(&s7XOl)
+var m7evv = l(&sbwDt)
+var mrhKV = l(&seVOu)
+var m0eN5 = l(&svXIG, &sqRsu)
+var m0ihC = l(&sbqXS)
+var mBmXJ = l(&sbfIM, &sKqU8)
+var mnuMS = lh(&hnuMS, &sZA1q, &swrL2, &sL69W, &sSd4N, &sZyX3, &sK07Q, &s68HY, &s2DBj, &sYhqF, &sh7XA)
+var mwiWj = l(&sHUmL)
+var mZRHj = l(&sPaoh)
+var mu1w9 = l(&sTmOE, &sZgk8, &sgsnE, &st31v, &sgZhd)
+var mFB7e = lh(&hFB7e, &sguNL, &sed75, &st2Uv, &sSlMG, &sZWuh, &sVI6O, &s3sj7, &shown, &sE04w, &s8piC, &syrwB, &sA2ts, &sz3Pm, &sEHPo, &s4CZc, &sDPVb, &szkO9, &seyiI, &svJq8)
+var mrCzA = lh(&hrCzA, &sviKB, &s7MkW, &sjupq, &sHqG8, &sZS4v, &sVdHh, &sb9Ti, &sWPgX, &sPr3s, &saA9U, &sUvuU, &s9GfB, &sH2o6, &slF2j, &skGfk, &st9YM, &s4dgi, &slxm3, &sWr4Q)
+var m0z0J = l(&s8XGJ, &slIyo)
+var micQG = lh(&hicQG, &sk0qD, &swEBB, &s285D, &sCx4L, &sGkFK, &sgpvA, &sTPZR, &s68ji, &sVK3Q, &syI5e, &sgTHt, &sV7pI, &sTrXX, &sEOgp)
+var mEvPE = l(&sU70D)
+var mDG6F = l(&shwvy, &ssaQu, &s22N5, &shuIF, &swIHH, &sRKwa)
+var mLW7d = l(&sGuFF, &sOhRK, &syOOT, &sgop8)
+var mbAsW = l(&szrMP, &sQawa, &syrfk, &sE4DI, &sDkZ5, &sinRO)
+var mSh8P = l(&sBKqf)
+var meUdf = l(&sKXbV)
+var mpy7S = l(&syNVp, &sAZGN, &sH67a)
+var mGaQ6 = l(&sJSUB, &sjbLS, &sg6El, &sSQB6, &sI4dh, &sukDb)
+var m4Ak6 = l(&sPoUU)
+var m8Gin = l(&sX75R, &sjgqs)
+var mea7O = lh(&hea7O, &snDwQ, &s4n0T, &sdeBn, &s0stI, &spXks, &sHjQ1, &svFOH, &suE6L, &s8sPl, &sQaXj, &secVu, &somvm, &sVfqI)
+var m6Aks = l(&syp5o)
+var mB8gK = l(&siABZ)
+var mn99j = l(&smnBo, &szp8Z, &sB4E6, &skUtR)
+var mz0F0 = l(&sJcM8)
+var mZiBi = l(&sowQ2, &srsgh)
+var mIL4A = l(&sYNVP, &sZCOM)
+var mh8sQ = l(&sVpsg, &sSVSv, &s26bA)
+var mJgqN = l(&sNTMI)
+var mTvkb = l(&s7BLT, &sptIt, &sx21O, &sFBq2)
+var mLJjA = l(&sqO77)
+var mDAXC = l(&sfb8F, &sKH5M)
+var mn3H1 = l(&sy8bN)
+var m7sn3 = l(&srN4H, &sf9SZ)
+var mtQaz = l(&sdoVd)
+var mUwIe = l(&sp6Ct, &soQB9, &sD8kp, &sSNWN, &sUjso, &sYp8D)
+var mfQOJ = lh(&hfQOJ, &sYOyD, &sN3Af, &sk3ia, &sqpqg, &sLjKk, &sUcL3, &sQsUj, &spAoa, &szY3b, &sm6C8)
+var meRf2 = l(&ssF4P)
+var mLcw6 = l(&sJ1L7, &sFely, &ss1aY, &sA5zT)
+var mvJYL = l(&sRQ5e)
+var mjHlk = l(&sEuvV, &sXsAV, &shKjA)
+var mOU0T = l(&stQEJ)
+var mrMfe = l(&s9AaE, &sEi86, &snf0w)
+var maj3h = l(&slcwz)
+var mhSwb = l(&s3136, &ss5uF, &sLpc4, &suedo, &soysg, &sqjjT)
+var mNMVi = lh(&hNMVi, &siL5p, &sge6T, &sAyKH, &sxy5C, &smmkA, &sPioo, &s9Fwo, &sRaHe, &s12AI, &svMF4)
+var mIexX = l(&sGXhv)
+var mGUwZ = l(&syAre, &s2IlR, &sCsHx, &sfOLb, &sRtHu, &sVUY0)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn)
+var mWhf7 = l(&shql2, &svyuU, &sCt0v)
+var mbR7A = l(&syDpC, &srrpO, &sMavu, &sEdH4)
+var momJf = l(&sTbS3, &sNATz, &snhZA)
+var mENKO = l(&s0F03, &sjR8i, &svfLi)
+var mkJA4 = lh(&hkJA4, &sQegk, &slqIe, &s4Ntl, &sVbb6, &szbVH, &s6hWi, &sbB3d, &slXKj, &s5ohB, &scAUY)
+var mOh7t = l(&sIhmc, &s8iBw)
+var mAjuB = l(&shSMI, &sVX0o)
+var mSZPV = l(&ssJ51, &sUjJR, &sI7YL, &sXlLe)
+var muzUU = l(&smHel, &saOL5, &sQcI1)
+var mTOGi = l(&sEmXM, &sCT83)
+var mP3oT = l(&s64Tj)
+var mC3DN = l(&shu6f, &s3u8m)
+var m3ERU = l(&sIpb4, &spltV)
+var mvKR7 = l(&sUXnL)
+var mfDyK = l(&suEGj)
+var mIqub = l(&siOzH)
+var miseZ = l(&s33cS)
+var mvnHP = l(&sAB4q, &sYaoj, &sWiu2, &sL7ns)
+var mbgbR = l(&s78XN, &sffml, &sIspI)
+var mlaqT = l(&sYiGp)
+var mTc7z = l(&sKNF7, &sJ6yg)
+var moPCz = l(&sxNhF, &s0etS, &sgIlQ)
+var mcJ6d = l(&sVTUC, &sGddV)
+var m9HD4 = l(&sj8lX)
+var mweAg = l(&sTML0, &s9uJ0)
+var mb0jp = l(&sXkyD, &semXP)
+var mJTOD = l(&sTwsC, &sP5qX)
+var mFfJw = l(&sgtrv, &sYoI0, &sfD7W, &sbP0c, &spEiR)
+var m2bHu = l(&sCK4G)
+var mqaC1 = l(&sNx98, &sqmou, &sDGKT)
+var mo9jV = lh(&ho9jV, &sWPXD, &s3sxn, &s9ZLx, &s8UeL, &szJje, &sCbWN, &sDBpy, &sZc5q, &svgWa)
+var mMgzd = l(&s5NUh, &sZHja)
+var mkySw = l(&sZQ7o)
+var m8Foh = l(&sVnsC, &sUiA2, &sRra6, &snRFk)
+var mbL9q = l(&sbq7A, &s0zTG, &sGXfP)
+var mz3er = l(&sysGn, &s8PgD, &sOSET, &sdgHH, &sS1wE)
+var mjLw7 = l(&s6krV)
+var mYG2h = l(&sGM2j, &skMUI, &s3Gi4, &sglWs, &sRYmK)
+var mPS3q = l(&s0Fa5)
+var mw1MU = l(&sFXmQ)
+var mS2a8 = l(&sEJ7p, &sMWjF, &sHpQ9, &sRrgM, &sI6QX)
+var m0bJc = l(&sn6cM, &sVLOb, &s0l3n, &sw1c2)
+var mB403 = l(&stO00, &sfWxD, &sFp67)
+var mMdgQ = l(&sGtwJ, &swmRO)
+var mkb2q = l(&sLgkF, &sbkyD)
+var mA73q = lh(&hA73q, &sPylr, &sN7EU, &sqD5B, &sQHoY, &sRXOQ, &sjzOa, &scZJx, &soRPW, &sUQeQ)
+var moqaF = l(&skkGb, &sBWMs, &sfvWn, &stpmx)
+var mRHZo = l(&sf10O)
+var mGUJ2 = l(&sJ0VE, &sYiy5)
+var mlHol = l(&ssye4, &s79hW, &snsTh, &sXBVz)
+var mAjEH = l(&s9DAn, &s3DwF, &spffe, &slex7, &sext1)
+var mH5wX = l(&stP47)
+var moi80 = l(&sWM9X, &sVo6W, &svwVF, &sMDY7, &sJJpo, &syv6L, &sxtto, &s8npm)
+var m2Nfq = l(&su3g1)
+var mAfzS = l(&sVgmb, &sINCK, &sqI84, &sHBtO)
+var mwEMa = lh(&hwEMa, &sUhxJ, &suyi7, &sQRt5, &spVOP, &sL3kn, &sByB3, &suVXJ, &sg4uO, &sOyjG, &sQoAn, &sfKUO, &sURUr, &sAqid, &sq74H)
+var mZu2E = l(&s7VJA)
+var mFuyE = l(&szFFW, &sr3v6, &sP08N, &suHRc)
+var m2vNA = l(&sf8LF)
+var mmeq5 = l(&sWp5U)
+var mxw83 = l(&siTeq, &sIeR8)
+var m7d2Q = l(&sr2dM, &sNzL6, &sl5R2)
+var mOspl = l(&s4SvV)
+var mavCE = l(&sqOQ3)
+var m0WLD = lh(&h0WLD, &sBqmS, &srRyz, &sXYal, &syXFI, &s8C7j, &sHFYI, &s91rY, &srPeT, &sXuBE)
+var m2pEM = l(&s6uam, &s2ULc, &s5UcA, &sxDyI, &sJH0C, &sUifa)
+var m9t2i = l(&s9WD4, &s5ST9, &sA1jH)
+var mFLWU = l(&s5VP9, &sB1ML, &sARp1, &s5ZMY)
+var mcsGj = l(&s6bOq, &sTANb, &sV5aZ, &srf7c, &sJhhm)
+var m37Xj = l(&spZ7Y)
+var mw4CX = l(&ssDPC, &sxZgC, &sCkKd)
+var mDaNw = l(&sub1F)
+var mBBR4 = l(&s7xDp, &sUwyh)
+var mw4o3 = l(&sZh4Q, &sCM3S)
+var mqhXT = l(&sz3bH, &sEPDd, &sNiMP, &sCtC8)
+var moKiQ = l(&sXpGC, &sH3WV)
+var mrmGW = l(&sVDMF, &s8wH6, &szz9r, &sqOWK, &sqqVG, &sB0AG, &sSWFG, &sCHfV)
+var mHNyG = l(&sxGbn)
+var mbBev = l(&sPpK9, &sqFI0, &s3yck, &sHKhi, &sd2tC, &szfME)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var mZOIa = l(&sG8Ff, &sHQ10, &s20f3, &sg7za)
+var mKEnd = l(&sGQxe, &sKmJb, &sXg5O, &sSGlQ)
+var mmyff = l(&sbGBa, &s6h2p)
+var mRfEs = l(&sr3j6)
+var mAghb = l(&sEZny)
+var mKK2D = l(&skNQf, &s2HRU)
+var m9Fjz = l(&s86KB, &sZoSh, &sGaeK, &sTTmf)
+var mL3h8 = l(&sVGzy, &sN853)
+var m0a0b = l(&sqpX5)
+var m22uF = lh(&h22uF, &sZ3P6, &sEHsN, &sDvvA, &sgQHJ, &s9NbZ, &sZXNa, &sM67a, &svBxu, &sOnc1)
+var mr3xX = l(&sZ0EQ)
+var m5REF = l(&svMRo)
+var mpXPs = l(&sitX5, &sytHb)
+var mpp72 = l(&sXpGX)
+var m9I9W = l(&sOS2K)
+var m3Sm8 = l(&s6lDv)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mk7ap = l(&sZBks, &saxBn)
+var m4LJP = l(&sOYbC)
+var mqndA = l(&sOEGf)
+var mLZ6F = lh(&hLZ6F, &sxI1I, &s0ii3, &s6AYl, &sjkzG, &sEr3p, &s61uY, &sN2VO, &s5v9s, &ssqi2, &sSMSE, &shc2V, &sRR2H, &sRSWv)
+var ms3EC = l(&sUlDC)
+var m9khm = l(&sEq9y, &sZXWS, &sjRFT)
+var mySTc = l(&sc0XG, &syi0a, &sY35r, &sWQMb)
+var mOkKV = l(&sJb8b, &szMF9)
+var m210A = l(&sPzwU, &sPsJn, &s3koo, &spnmm)
+var m97Nm = l(&stHmT)
+var mS3Gp = l(&s6028, &sQWQZ, &scYMI)
+var mD44L = l(&sZQz7)
+var m0E48 = l(&sD9t5, &sKHr6, &sjSz1, &swgSq, &spMex, &sbhgt)
+var mOfYK = l(&sCVAt)
+var mvXgm = l(&sDB7L, &snOFp)
+var mo6QK = l(&sYioc, &sWTtR)
+var mH95j = l(&sw5ea, &scClu)
+var mrutp = l(&sM7RF, &sfwzS, &sNLco)
+var mwaxa = l(&syLen, &sD9rx)
+var mApiq = l(&sqZya, &s0qQW, &s1521)
+var m4FQL = lh(&h4FQL, &sa5A5, &sbdd7, &srBeH, &sNqHH, &smtTM, &sa2LB, &smTal, &srMSc, &sTOdo)
+var mGnFN = l(&s4mlL)
+var meNxL = l(&sipFx, &sV0K3, &sC1Rt, &snkln, &sltFU, &sfTQO)
+var mTlUk = l(&stH0n, &sYNVe, &s2P3P)
+var mGByy = lh(&hGByy, &sDmYE, &s3nXQ, &sjYtd, &svrAZ, &syvar, &sWGDd, &sYPyG, &sj1yh, &sflSH, &svDNT)
+var mBrCl = l(&sgyI3, &s4K32, &sWOE1)
+var m3qCT = l(&sTgKc, &sgGH4, &sShcW, &s0859, &sK8cw, &sA9yf, &sWu7x, &sFkwp)
+var mfLxn = l(&sa48y)
+var mN1Kq = l(&svg63, &sIVlc, &sgl3k, &scnko, &sZi8V, &s8soN, &sq8Is)
+var mxYzD = l(&s9LZl)
+var mzhpE = l(&sGKAn, &slRaY)
+var mzpWd = l(&setYF, &s23sp)
+var m0XPw = l(&sEB9O, &sTTsz, &s4lvp)
+var mgs8b = l(&snGzA, &svGB5, &siNWQ, &s10Z1, &sdM0s)
+var mncbD = l(&s9cmp, &sF0OE)
+var mndf8 = l(&spUvs)
+var miAbF = l(&sPRWD, &sSik3, &sQc0T)
+var mAqCx = l(&shOwp, &sFyg5, &sbHwg)
+var mGTY0 = l(&sypyR, &s5NYA, &seRjV, &sEIYO, &svarc, &sWD5L, &svjiU)
+var mQbVp = l(&smWHM, &ssUkF, &sEChT)
+var mOjiE = l(&sfJDS, &sLVha)
+var mRykO = l(&sPQwF, &slp9H)
+var mkUX5 = l(&sLd2k, &s7ahS)
+var mjMji = l(&snoW5)
+var mTkf1 = l(&sXLXd)
+var mbytd = l(&s1HT1)
+var mJ694 = l(&sfgtG)
+var mrqtF = l(&sodQD)
+var mmfPi = l(&sYr5m, &s9Xht, &sCDlB)
+var mS0w9 = l(&sYmqG, &s8KUf, &s1WRl)
+var m5B28 = l(&sr741, &sl2wH)
+var mShNR = l(&sSq4A, &sbXzi, &sd66D)
+var m23Sr = l(&skV0i, &s655Y, &sbOlR, &sz9jL, &sMjpZ, &svBob, &sZK7T)
+var muSDQ = l(&sUfxx, &s8XoZ, &saHvg)
+var mER0M = l(&sOXmn, &smyF5, &sKt7Z)
+var mN8PH = l(&sSDJT, &sk09O, &sP1dP, &sgJ4I, &sdrGO)
+var meHYB = l(&spxHW, &sinmR)
+var mbrGR = l(&slm6R, &sL52V, &sG7tL)
+var mWpYj = l(&sW4U2)
+var msCMA = l(&skjcD, &spI8j, &sfAvc, &stNJ9, &sP8BJ, &sUKwP)
+var mXAaM = l(&sHD6S)
+var m2Gwf = l(&sI6OW, &sPdeJ, &sZntw, &s5rrR)
+var mn5pv = l(&saQT3)
+var mAwR2 = l(&sv8VG)
+var mJ3sd = l(&sHcEw, &sSua9)
+var md7gD = l(&sF1mQ, &sqo2l, &sWi5O)
+var mtYkW = l(&sFQ0p, &sQvCW, &sgMji, &se3fz, &snge3)
+var m0OQJ = l(&su7dV, &syUv6, &snTya, &s7VwC, &sCdif, &s6meN)
+var mXfBX = l(&sR5r7, &soigx, &s5S0S)
+var mFK70 = l(&sGOsZ, &sxq4e)
+var mUyp6 = l(&sWzDv, &svCTv, &sf8BL)
+var mkJaU = l(&sq4uU, &s2ZU7)
+var mL4Q7 = l(&spDfo, &sqR3b, &sPK6R)
+var mPC7l = l(&srT1r, &sRS5T)
+var m9r78 = l(&sWgDd, &sMXPt, &survz, &sWYZu, &sWfKl, &sViqZ, &so1KJ, &sZTRx)
+var muQum = l(&sDuCl, &s83c7)
+var msEt8 = l(&sOYrl, &sjmPd, &sfFB0)
+var mMY8D = l(&sw1HI, &swPCY)
+var mMCMB = l(&sT9Sp, &sRzqW, &suXDs)
+var mMUXl = l(&sN95u, &s9Ndl)
+var m1gYi = l(&s0Poa, &sMK3h, &si4kd, &sLu64)
+var mzTLR = l(&siXU8, &sA7T6)
+var m9ldX = l(&sHc8N, &seThd, &sB3C4, &sRN5Z, &s5RYz, &sfQ7p, &sC5tg, &s59U1)
+var m0epT = l(&soh8Y, &sczpz)
+var mDy1f = l(&sUOEK, &sE8sQ, &sT5y2, &spVvf)
+var mcrYv = l(&syyXX, &sx8yQ, &sihJn, &ssCN5)
+var mMXYC = l(&stdNr, &sswwX, &s3SAv, &sMA6Z)
+var mFPGx = l(&sLnj5, &sygyJ)
+var mhfsV = l(&stL3y, &s2Yb1, &saWgY, &sQLHI, &s7ZSW)
+var mBtOp = l(&s7q5Y, &srVcv, &sm4od)
+var mvO2K = l(&skNlY, &sKxv9, &sGKxt, &sq690, &sQLGp)
+var mtHj3 = l(&sbiWq, &sGWpS)
+var mmc4k = l(&sT9L4, &stmaQ, &sfCtY, &sgXAf, &s2cna, &sffS0)
+var mWEiD = l(&sVZpH, &sZ18v)
+var mkSSH = l(&s7xEM, &sQi5v, &snIuj, &soyuW, &sqxAs, &sasDs, &sQ1t1)
+var mBAmz = l(&sUTTS, &s6zPp)
+var mI8gQ = l(&sDFkR, &s9dA5, &sJDNM)
+var mLfIT = l(&sMzWa, &sv7Ds)
+var m9x2b = l(&sCsvB, &s64k6, &sGCdu)
+var mEQSO = l(&szhlg, &sTPsm)
+var mYJaJ = l(&sC86l, &s5ioD, &s2GI5)
+var mV4cx = l(&s9DLd, &siIkv)
+var mE8gq = l(&sZY14, &sBv7U)
+var mxvzh = l(&sORc6, &sIuPm)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mR5ae = l(&smoO0, &sBErJ, &s6grG)
+var mdpoW = l(&sCgtQ, &sbhY8)
+var mYlWK = l(&s1VaP, &sq86J, &sbMvk, &sYJBj, &s1zAJ)
+var mUbGv = l(&s7jgq, &sgPZ9, &sRp1u)
+var mJFGo = l(&sr3ug, &sjr4l)
+var mhDwJ = l(&smJ59, &sgvcX, &sQfJT, &sZ8iw)
+var mohaV = l(&sLizL, &sOs5n)
+var mtnk7 = l(&sofF2, &sWuO3)
+var mnyzA = l(&st1Mu, &srtIg)
+var mG4RM = l(&sobSj, &sMNRv)
+var mySfz = l(&sWh3D, &s17EL, &snoKy, &seltt, &s98Va, &s2Cgd, &sksT3)
+var mRAy5 = l(&sDo8e, &s45Wt)
+var mNzAE = l(&s1wbm, &sz3KG)
+var mFY5f = l(&sxT7z, &sNNUJ, &sqhCE, &sEs1n)
+var mHErE = l(&sp65b, &smLuv, &sdPvt, &sn1NG, &s6wLQ)
+var mDme4 = l(&sJceu)
+var m9atq = l(&s53jx, &s7WXT)
+var m8LC5 = l(&sYQfR, &s6jP8)
+var mqFgf = l(&sMPSA)
+var mNdBK = l(&sWKnN, &s6leH, &s2ofy, &sgIbi)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var m2dtg = l(&sJrgz, &spcRG, &sAiDx, &sSjmi, &sHhaW, &sM4I1, &sxl33)
+var mBTBF = l(&sdEkT)
+var mHe9Z = l(&sR3Tp, &sQ6p6, &smm5H, &sFgar, &sTa9q)
+var mS9JK = l(&sYrye, &st6b4, &sPbqb)
+var mrDzn = l(&sTHzy, &s8ED1)
+var mUjgz = l(&s8CzU, &sxw8w, &slVyj)
+var mRqcU = lh(&hRqcU, &s7s1v, &s4iru, &s7ylU, &syqv9, &s8jB7, &sVuvG, &sUC7b, &sUPKu, &sOxCq, &sw1lD)
+var mnYBY = l(&sXozc, &s32d2, &sWQEO)
+var mg7ok = l(&sBOnR, &sxGVN, &s0LoJ, &sYrHR, &s0zmf, &sssul)
+var mQRu5 = l(&st7qV)
+
+var hnuMS = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	0, 0, 0, 7, 0, 0, 9, 0, 0, 0, 3, 8, 0, 2, 0, 0, 4, 0, 0, 10, 6, 0, 1, 0,
+	0, 0, 0, 0, 0, 5, 0, 0,
+}}
+var hFB7e = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 0, 0, 0, 18, 0, 0, 0, 0, 0, 6, 0,
+	3, 0, 0, 0, 0, 9, 0, 8, 0, 0, 12, 7, 11, 0, 0, 19, 0, 10, 4, 0, 5, 16, 0, 0,
+	0, 0, 0, 14, 0, 0, 0, 0, 0, 13, 0, 0, 0, 15, 0, 17,
+}}
+var hrCzA = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	18, 13, 0, 17, 2, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0,
+	0, 16, 0, 0, 0, 3, 0, 0, 11, 0, 0, 12, 8, 0, 1, 6, 19, 0, 0, 0, 0, 9, 0, 0,
+	0, 0, 0, 14, 4, 10, 0, 0, 0, 0, 0, 0, 0, 0, 15, 0,
+}}
+var hicQG = smithy.MemberHash{Seed: 36, Slots: []uint16{
+	1, 0, 0, 13, 0, 0, 11, 0, 0, 0, 0, 0, 0, 0, 14, 3, 7, 10, 5, 0, 8, 6, 0, 0,
+	0, 4, 0, 9, 12, 0, 2, 0,
+}}
+var hea7O = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	0, 4, 9, 12, 7, 6, 0, 11, 0, 0, 0, 0, 2, 5, 0, 8, 0, 3, 0, 0, 10, 13, 0, 0,
+	0, 0, 0, 0, 0, 0, 1, 0,
+}}
+var hfQOJ = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 7, 0, 0, 2, 0, 1, 3, 9, 4, 0, 6, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 10, 0, 5,
+}}
+var hNMVi = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 9, 3, 0, 6, 0, 0, 5, 0, 0, 0, 0, 0, 0, 1, 8, 0, 0, 0, 2, 0, 0,
+	7, 0, 0, 4, 0, 10, 0, 0,
+}}
+var hkJA4 = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 6, 8, 0, 0, 0, 0, 0, 10, 0, 0, 5, 0, 0, 0, 0, 3, 0, 0, 0, 9, 0, 0,
+	2, 0, 7, 0, 4, 0, 1, 0,
+}}
+var ho9jV = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 7, 0, 0, 0, 0, 0, 0, 0, 6, 4, 5, 0, 0, 0, 0, 0, 3, 0, 8, 9, 0, 0, 0,
+	0, 1, 2, 0, 0, 0, 0, 0,
+}}
+var hA73q = smithy.MemberHash{Seed: 10, Slots: []uint16{
+	0, 2, 0, 6, 7, 8, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 4, 0, 3, 0, 0, 0,
+	0, 9, 0, 0, 5, 0, 0, 0,
+}}
+var hwEMa = smithy.MemberHash{Seed: 70, Slots: []uint16{
+	0, 0, 0, 0, 1, 0, 0, 12, 0, 13, 8, 0, 0, 2, 0, 3, 0, 14, 0, 0, 0, 5, 11, 0,
+	4, 0, 10, 0, 6, 0, 7, 9,
+}}
+var h0WLD = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 6, 5, 9, 4, 0, 0, 0, 0, 1, 0, 8, 0, 0, 0, 0, 0, 3, 0, 0, 0, 2, 0,
+	0, 0, 7, 0, 0, 0, 0, 0,
+}}
+var h22uF = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	4, 5, 7, 1, 0, 0, 0, 0, 0, 6, 3, 0, 0, 0, 8, 2, 0, 0, 0, 0, 0, 9, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hLZ6F = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	2, 0, 1, 0, 0, 0, 0, 0, 6, 7, 11, 13, 5, 0, 0, 0, 0, 9, 0, 3, 0, 12, 8, 4,
+	0, 0, 10, 0, 0, 0, 0, 0,
+}}
+var h4FQL = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	5, 0, 6, 0, 4, 0, 1, 9, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0,
+	2, 7, 0, 0, 0, 0, 0, 0,
+}}
+var hGByy = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	3, 0, 0, 0, 0, 4, 0, 9, 0, 0, 6, 0, 0, 0, 0, 10, 0, 0, 0, 0, 1, 7, 0, 0,
+	2, 8, 5, 0, 0, 0, 0, 0,
+}}
+var hRqcU = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	4, 8, 7, 0, 0, 0, 0, 9, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 2,
+	6, 3, 0, 0, 5, 0, 0, 0,
+}}
+
+var sDiqc = s(&iDiqc, nil, &t1, kO, &eDiqc)
+var sGPcA = s(&iGPcA, nil, &t2, kO, &eGPcA)
+var saH7L = s(&iaH7L, nil, &t3, kO, &eaH7L)
+var sVXRk = s(&iVXRk, nil, &t4, kO, &eVXRk)
+var sNQ0z = s(&iNQ0z, nil, &t5, kO, &eNQ0z)
+var sakR2 = s(&iakR2, nil, &t6, kO, &eakR2)
+var seCMA = s(&ieCMA, nil, &t7, kO, &eeCMA)
+var sQNa9 = s(&iQNa9, nil, &t8, kO, &eQNa9)
+var sdy5w = s(&idy5w, nil, &t9, kO, &edy5w)
+var sJdes = s(&iJdes, nil, &t10, kO, &eJdes)
+var sc1W8 = s(&ic1W8, nil, &t11, kO, &ec1W8)
+var sV8Qd = s(&iV8Qd, nil, &t12, kO, &eV8Qd)
+var sEMfc = s(&iEMfc, nil, &t13, kO, &eEMfc)
+var s4EEn = s(&i4EEn, nil, &t14, kO, &e4EEn)
+var ss6Sd = s(&is6Sd, nil, &t15, kO, &es6Sd)
+var sPJlf = s(&iPJlf, nil, &t16, kO, &ePJlf)
+var svFJR = s(&ivFJR, nil, &t17, kO, &evFJR)
+var sChK1 = s(&iChK1, nil, &t18, kO, &eChK1)
+var swgcC = s(&iwgcC, nil, &t19, kO, &ewgcC)
+var sIxrF = s(&iIxrF, nil, &t20, kO, &eIxrF)
+var sJFCL = s(&iJFCL, nil, &t21, kO, &eJFCL)
+var suMV7 = s(&iuMV7, nil, &t22, kO, &euMV7)
+var s1JhD = s(&i1JhD, nil, &t23, kO, &e1JhD)
+var sIADp = s(&iIADp, nil, &t24, kO, &eIADp)
+var sw3zb = s(&iw3zb, nil, &t25, kO, &ew3zb)
+var sBMJI = s(&iBMJI, nil, &t26, kO, &eBMJI)
+var sFFcW = s(&iFFcW, nil, &t27, kO, &eFFcW)
+var sceA2 = s(&iceA2, nil, &t28, kO, &eceA2)
+var sbBOf = s(&ibBOf, nil, &t29, kO, &ebBOf)
+var spg1x = s(&ipg1x, nil, &t30, kO, &epg1x)
+var s2dko = s(&i2dko, nil, &t31, kO, &e2dko)
+var s831Z = s(&i831Z, nil, &t32, kO, &e831Z)
+var sosia = s(&iosia, nil, &t33, kO, &eosia)
+var s3NzR = s(&i3NzR, nil, &t34, kO, &e3NzR)
+var soCHN = s(&ioCHN, nil, &t35, kO, &eoCHN)
+var sRKTt = s(&iRKTt, nil, &t36, kO, &eRKTt)
+var soM3c = s(&ioM3c, nil, &t37, kO, &eoM3c)
+var sBTY1 = s(&iBTY1, nil, &t38, kO, &eBTY1)
+var snNBp = s(&inNBp, nil, &t39, kO, &enNBp)
+var sV11s = s(&iV11s, nil, &t40, kO, &eV11s)
+var scae1 = s(&icae1, nil, &t41, kO, &ecae1)
+var snvOe = s(&invOe, nil, &t42, kO, &envOe)
+var sMYMz = s(&iMYMz, nil, &t43, kO, &eMYMz)
+var sAtOd = s(&iAtOd, nil, &t44, kO, &eAtOd)
+var sldOo = s(&ildOo, nil, &t45, kO, &eldOo)
+var sM9Sf = s(&iM9Sf, nil, &t46, kO, &eM9Sf)
+var shIRV = s(&ihIRV, nil, &t47, kO, &ehIRV)
+var sQVfx = s(&iQVfx, nil, &t48, kO, &eQVfx)
+var ssflQ = s(&isflQ, nil, &t49, kO, &esflQ)
+var sdV9f = s(&idV9f, nil, &t50, kO, &edV9f)
+var sDlrI = s(&iDlrI, nil, &t51, kO, &eDlrI)
+var sX8Yd = s(&iX8Yd, nil, &t52, kO, &eX8Yd)
+var snYnn = s(&inYnn, nil, &t53, kO, &enYnn)
+var siWhX = s(&iiWhX, nil, &t54, kO, &eiWhX)
+var slPxr = s(&ilPxr, nil, &t55, kO, &elPxr)
+var siYwZ = s(&iiYwZ, nil, &t56, kO, &eiYwZ)
+var sTF9d = s(&iTF9d, nil, &t57, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t58, kO, &edZFM)
+var seHux = s(&ieHux, nil, &t59, kO, &eeHux)
+var sFpdB = s(&iFpdB, nil, &t60, kO, &eFpdB)
+var s1jrX = s(&i1jrX, nil, &t61, kO, &e1jrX)
+var sRYPs = s(&iRYPs, nil, &t62, kO, &eRYPs)
+var sH4ja = s(&iH4ja, nil, &t63, kO, &eH4ja)
+var sHAJX = s(&iHAJX, nil, nil, kV, &eHAJX)
+var sqkDe = s(&iqkDe, &mqkDe, nil, kL, &eqkDe)
+var s7XOl = f("member", &i7evv, &m7evv, nil, kT, &e7XOl)
+var s7evv = s(&i7evv, &m7evv, nil, kT, &e7evv)
+var sbwDt = f("groupingRecommendationId", &ip8XU, nil, nil, ks, &ebwDt)
+var srhKV = s(&irhKV, &mrhKV, &t64, kT, &erhKV)
+var seVOu = f("message", &igI13, nil, nil, ks, &eeVOu)
+var s0eN5 = s(&i0eN5, &m0eN5, nil, kM, &e0eN5)
+var svXIG = f("key", &ink7e, nil, nil, ks, &evXIG)
+var sqRsu = f("value", &i0ihC, &m0ihC, nil, kL, &eqRsu)
+var s0ihC = s(&i0ihC, &m0ihC, nil, kL, &e0ihC)
+var sbqXS = f("member", &iddLh, nil, nil, ks, &ebqXS)
+var sBmXJ = s(&iBmXJ, &mBmXJ, nil, kT, &eBmXJ)
+var sbfIM = f("alarmArn", &ic9eP, nil, nil, ks, &ebfIM)
+var sKqU8 = f("source", &ip8XU, nil, nil, ks, &eKqU8)
+var snuMS = s(&inuMS, &mnuMS, nil, kT, &enuMS)
+var sZA1q = f("recommendationId", &iSyfD, nil, nil, ks, &eZA1q)
+var swrL2 = f("referenceId", &ie9ia, nil, nil, ks, &ewrL2)
+var sL69W = f("name", &igI13, nil, nil, ks, &eL69W)
+var sSd4N = f("description", &iRNTb, nil, nil, ks, &eSd4N)
+var sZyX3 = f("type", &iu1w9, &mu1w9, nil, ke, &eZyX3)
+var sK07Q = f("appComponentName", &iD6Hj, nil, nil, ks, &eK07Q)
+var s68HY = f("items", &i2Nfq, &m2Nfq, nil, kL, &e68HY)
+var s2DBj = f("prerequisite", &igI13, nil, nil, ks, &e2DBj)
+var sYhqF = f("appComponentNames", &ieUdf, &meUdf, nil, kL, &eYhqF)
+var sh7XA = f("recommendationStatus", &iAfzS, &mAfzS, nil, ke, &eh7XA)
+var swiWj = s(&iwiWj, &mwiWj, nil, kL, &ewiWj)
+var sHUmL = f("member", &inuMS, &mnuMS, nil, kT, &eHUmL)
+var sZRHj = s(&iZRHj, &mZRHj, nil, kL, &eZRHj)
+var sPaoh = f("member", &igI13, nil, nil, ks, &ePaoh)
+var su1w9 = s(&iu1w9, &mu1w9, nil, ke, &eu1w9)
+var sTmOE = f("METRIC", &pUnit, nil, nil, kT, &eTmOE)
+var sZgk8 = f("COMPOSITE", &pUnit, nil, nil, kT, &eZgk8)
+var sgsnE = f("CANARY", &pUnit, nil, nil, kT, &egsnE)
+var st31v = f("LOGS", &pUnit, nil, nil, kT, &et31v)
+var sgZhd = f("EVENT", &pUnit, nil, nil, kT, &egZhd)
+var sFB7e = s(&iFB7e, &mFB7e, nil, kT, &eFB7e)
+var sguNL = f("appArn", &ic9eP, nil, nil, ks, &eguNL)
+var sed75 = f("name", &iZYsv, nil, nil, ks, &eed75)
+var st2Uv = f("description", &iRNTb, nil, nil, ks, &et2Uv)
+var sSlMG = f("policyArn", &ic9eP, nil, nil, ks, &eSlMG)
+var sZWuh = f("creationTime", &iPtMB, nil, nil, kt, &eZWuh)
+var sVI6O = f("status", &i8Gin, &m8Gin, nil, ke, &eVI6O)
+var s3sj7 = f("complianceStatus", &iDG6F, &mDG6F, nil, ke, &e3sj7)
+var shown = f("lastAppComplianceEvaluationTime", &iPtMB, nil, nil, kt, &ehown)
+var sE04w = f("resiliencyScore", &iy7ad, nil, nil, kx, &eE04w)
+var s8piC = f("lastResiliencyScoreEvaluationTime", &iPtMB, nil, nil, kt, &e8piC)
+var syrwB = f("tags", &i3suJ, &m3suJ, &t65, kM, &eyrwB)
+var sA2ts = f("assessmentSchedule", &i0z0J, &m0z0J, nil, ke, &eA2ts)
+var sz3Pm = f("permissionModel", &iB403, &mB403, nil, kT, &ez3Pm)
+var sEHPo = f("eventSubscriptions", &ilaqT, &mlaqT, nil, kL, &eEHPo)
+var s4CZc = f("driftStatus", &ipy7S, &mpy7S, nil, ke, &e4CZc)
+var sDPVb = f("lastDriftEvaluationTime", &iPtMB, nil, nil, kt, &eDPVb)
+var szkO9 = f("rtoInSecs", &iTNVW, nil, nil, ki, &ezkO9)
+var seyiI = f("rpoInSecs", &iTNVW, nil, nil, ki, &eeyiI)
+var svJq8 = f("awsApplicationArn", &ic9eP, nil, nil, ks, &evJq8)
+var srCzA = s(&irCzA, &mrCzA, nil, kT, &erCzA)
+var sviKB = f("appArn", &ic9eP, nil, nil, ks, &eviKB)
+var s7MkW = f("appVersion", &itqDY, nil, nil, ks, &e7MkW)
+var sjupq = f("invoker", &iIL4A, &mIL4A, nil, ke, &ejupq)
+var sHqG8 = f("cost", &iWhf7, &mWhf7, nil, kT, &eHqG8)
+var sZS4v = f("resiliencyScore", &i9t2i, &m9t2i, nil, kT, &eZS4v)
+var sVdHh = f("compliance", &iZiBi, &mZiBi, nil, kM, &eVdHh)
+var sb9Ti = f("complianceStatus", &iLcw6, &mLcw6, nil, ke, &eb9Ti)
+var sWPgX = f("assessmentStatus", &iTvkb, &mTvkb, nil, ke, &eWPgX)
+var sPr3s = f("startTime", &iPtMB, nil, nil, kt, &ePr3s)
+var saA9U = f("endTime", &iPtMB, nil, nil, kt, &eaA9U)
+var sUvuU = f("message", &igI13, nil, nil, ks, &eUvuU)
+var s9GfB = f("assessmentName", &iZYsv, nil, nil, ks, &e9GfB)
+var sH2o6 = f("assessmentArn", &ic9eP, nil, nil, ks, &eH2o6)
+var slF2j = f("policy", &i0WLD, &m0WLD, nil, kT, &elF2j)
+var skGfk = f("tags", &i3suJ, &m3suJ, &t65, kM, &ekGfk)
+var st9YM = f("resourceErrorsDetails", &iBBR4, &mBBR4, nil, kT, &et9YM)
+var s4dgi = f("versionName", &itqDY, nil, nil, ks, &e4dgi)
+var slxm3 = f("driftStatus", &iuzUU, &muzUU, nil, ke, &elxm3)
+var sWr4Q = f("summary", &iDAXC, &mDAXC, nil, kT, &eWr4Q)
+var s0z0J = s(&i0z0J, &m0z0J, nil, ke, &e0z0J)
+var s8XGJ = f("DISABLED", &pUnit, nil, nil, kT, &e8XGJ)
+var slIyo = f("DAILY", &pUnit, nil, nil, kT, &elIyo)
+var sicQG = s(&iicQG, &micQG, nil, kT, &eicQG)
+var sk0qD = f("appArn", &ic9eP, nil, nil, ks, &ek0qD)
+var swEBB = f("appVersion", &itqDY, nil, nil, ks, &ewEBB)
+var s285D = f("assessmentStatus", &iTvkb, &mTvkb, nil, ke, &e285D)
+var sCx4L = f("invoker", &iIL4A, &mIL4A, nil, ke, &eCx4L)
+var sGkFK = f("startTime", &iPtMB, nil, nil, kt, &eGkFK)
+var sgpvA = f("endTime", &iPtMB, nil, nil, kt, &egpvA)
+var sTPZR = f("message", &igI13, nil, nil, ks, &eTPZR)
+var s68ji = f("assessmentName", &iZYsv, nil, nil, ks, &e68ji)
+var sVK3Q = f("assessmentArn", &ic9eP, nil, nil, ks, &eVK3Q)
+var syI5e = f("complianceStatus", &iLcw6, &mLcw6, nil, ke, &eyI5e)
+var sgTHt = f("cost", &iWhf7, &mWhf7, nil, kT, &egTHt)
+var sV7pI = f("resiliencyScore", &iy7ad, nil, nil, kx, &eV7pI)
+var sTrXX = f("versionName", &itqDY, nil, nil, ks, &eTrXX)
+var sEOgp = f("driftStatus", &iuzUU, &muzUU, nil, ke, &eEOgp)
+var sEvPE = s(&iEvPE, &mEvPE, nil, kL, &eEvPE)
+var sU70D = f("member", &iicQG, &micQG, nil, kT, &eU70D)
+var sDG6F = s(&iDG6F, &mDG6F, nil, ke, &eDG6F)
+var shwvy = f("POLICY_BREACHED", &pUnit, nil, nil, kT, &ehwvy)
+var ssaQu = f("POLICY_MET", &pUnit, nil, nil, kT, &esaQu)
+var s22N5 = f("NOT_ASSESSED", &pUnit, nil, nil, kT, &e22N5)
+var shuIF = f("CHANGES_DETECTED", &pUnit, nil, nil, kT, &ehuIF)
+var swIHH = f("NOT_APPLICABLE", &pUnit, nil, nil, kT, &ewIHH)
+var sRKwa = f("MISSING_POLICY", &pUnit, nil, nil, kT, &eRKwa)
+var sLW7d = s(&iLW7d, &mLW7d, nil, kT, &eLW7d)
+var sGuFF = f("name", &i2pYk, nil, nil, ks, &eGuFF)
+var sOhRK = f("type", &ip8XU, nil, nil, ks, &eOhRK)
+var syOOT = f("id", &i2pYk, nil, nil, ks, &eyOOT)
+var sgop8 = f("additionalInfo", &i0eN5, &m0eN5, nil, kM, &egop8)
+var sbAsW = s(&ibAsW, &mbAsW, nil, kT, &ebAsW)
+var szrMP = f("cost", &iWhf7, &mWhf7, nil, kT, &ezrMP)
+var sQawa = f("appComponentName", &iD6Hj, nil, nil, ks, &eQawa)
+var syrfk = f("compliance", &iZiBi, &mZiBi, nil, kM, &eyrfk)
+var sE4DI = f("message", &igI13, nil, nil, ks, &eE4DI)
+var sDkZ5 = f("status", &iLcw6, &mLcw6, nil, ke, &eDkZ5)
+var sinRO = f("resiliencyScore", &i9t2i, &m9t2i, nil, kT, &einRO)
+var sSh8P = s(&iSh8P, &mSh8P, nil, kL, &eSh8P)
+var sBKqf = f("member", &iLW7d, &mLW7d, nil, kT, &eBKqf)
+var seUdf = s(&ieUdf, &meUdf, nil, kL, &eeUdf)
+var sKXbV = f("member", &ip8XU, nil, nil, ks, &eKXbV)
+var spy7S = s(&ipy7S, &mpy7S, nil, ke, &epy7S)
+var syNVp = f("NOT_CHECKED", &pUnit, nil, nil, kT, &eyNVp)
+var sAZGN = f("NOT_DETECTED", &pUnit, nil, nil, kT, &eAZGN)
+var sH67a = f("DETECTED", &pUnit, nil, nil, kT, &eH67a)
+var sGaQ6 = s(&iGaQ6, &mGaQ6, nil, kT, &eGaQ6)
+var sJSUB = f("sourceName", &ip8XU, nil, nil, ks, &eJSUB)
+var sjbLS = f("importType", &ibBev, &mbBev, nil, ke, &ejbLS)
+var sg6El = f("sourceArn", &ic9eP, nil, nil, ks, &eg6El)
+var sSQB6 = f("terraformSource", &i4LJP, &m4LJP, nil, kT, &eSQB6)
+var sI4dh = f("resourceCount", &iaffA, nil, nil, ki, &eI4dh)
+var sukDb = f("eksSourceClusterNamespace", &i3ERU, &m3ERU, nil, kT, &eukDb)
+var s4Ak6 = s(&i4Ak6, &m4Ak6, nil, kL, &e4Ak6)
+var sPoUU = f("member", &iGaQ6, &mGaQ6, nil, kT, &ePoUU)
+var s8Gin = s(&i8Gin, &m8Gin, nil, ke, &e8Gin)
+var sX75R = f("ACTIVE", &pUnit, nil, nil, kT, &eX75R)
+var sjgqs = f("DELETING", &pUnit, nil, nil, kT, &ejgqs)
+var sea7O = s(&iea7O, &mea7O, nil, kT, &eea7O)
+var snDwQ = f("appArn", &ic9eP, nil, nil, ks, &enDwQ)
+var s4n0T = f("name", &iZYsv, nil, nil, ks, &e4n0T)
+var sdeBn = f("description", &iRNTb, nil, nil, ks, &edeBn)
+var s0stI = f("creationTime", &iPtMB, nil, nil, kt, &e0stI)
+var spXks = f("complianceStatus", &iDG6F, &mDG6F, nil, ke, &epXks)
+var sHjQ1 = f("resiliencyScore", &iy7ad, nil, nil, kx, &eHjQ1)
+var svFOH = f("assessmentSchedule", &i0z0J, &m0z0J, nil, ke, &evFOH)
+var suE6L = f("status", &i8Gin, &m8Gin, nil, ke, &euE6L)
+var s8sPl = f("driftStatus", &ipy7S, &mpy7S, nil, ke, &e8sPl)
+var sQaXj = f("lastAppComplianceEvaluationTime", &iPtMB, nil, nil, kt, &eQaXj)
+var secVu = f("rtoInSecs", &iTNVW, nil, nil, ki, &eecVu)
+var somvm = f("rpoInSecs", &iTNVW, nil, nil, ki, &eomvm)
+var sVfqI = f("awsApplicationArn", &ic9eP, nil, nil, ks, &eVfqI)
+var s6Aks = s(&i6Aks, &m6Aks, nil, kL, &e6Aks)
+var syp5o = f("member", &iea7O, &mea7O, nil, kT, &eyp5o)
+var sVgYo = s(&iVgYo, nil, nil, ks, &eVgYo)
+var sB8gK = s(&iB8gK, &mB8gK, nil, kL, &eB8gK)
+var siABZ = f("member", &in99j, &mn99j, nil, kT, &eiABZ)
+var sn99j = s(&in99j, &mn99j, nil, kT, &en99j)
+var smnBo = f("appVersion", &itqDY, nil, nil, ks, &emnBo)
+var szp8Z = f("identifier", &ifSkn, nil, nil, kl, &ezp8Z)
+var sB4E6 = f("creationTime", &iPtMB, nil, nil, kt, &eB4E6)
+var skUtR = f("versionName", &itqDY, nil, nil, ks, &ekUtR)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sz0F0 = s(&iz0F0, &mz0F0, nil, kL, &ez0F0)
+var sJcM8 = f("member", &ic9eP, nil, nil, ks, &eJcM8)
+var sZiBi = s(&iZiBi, &mZiBi, nil, kM, &eZiBi)
+var sowQ2 = f("key", &iSZPV, &mSZPV, nil, ke, &eowQ2)
+var srsgh = f("value", &ikJA4, &mkJA4, nil, kT, &ersgh)
+var sIL4A = s(&iIL4A, &mIL4A, nil, ke, &eIL4A)
+var sYNVP = f("USER", &pUnit, nil, nil, kT, &eYNVP)
+var sZCOM = f("SYSTEM", &pUnit, nil, nil, kT, &eZCOM)
+var sh8sQ = s(&ih8sQ, &mh8sQ, nil, kT, &eh8sQ)
+var sVpsg = f("risk", &ip8XU, nil, nil, ks, &eVpsg)
+var sSVSv = f("recommendation", &ip8XU, nil, nil, ks, &eSVSv)
+var s26bA = f("appComponents", &ieUdf, &meUdf, nil, kL, &e26bA)
+var sJgqN = s(&iJgqN, &mJgqN, nil, kL, &eJgqN)
+var sNTMI = f("member", &ih8sQ, &mh8sQ, nil, kT, &eNTMI)
+var sTvkb = s(&iTvkb, &mTvkb, nil, ke, &eTvkb)
+var s7BLT = f("PENDING", &pUnit, nil, nil, kT, &e7BLT)
+var sptIt = f("INPROGRESS", &pUnit, nil, nil, kT, &eptIt)
+var sx21O = f("FAILED", &pUnit, nil, nil, kT, &ex21O)
+var sFBq2 = f("SUCCESS", &pUnit, nil, nil, kT, &eFBq2)
+var sLJjA = s(&iLJjA, &mLJjA, nil, kL, &eLJjA)
+var sqO77 = f("member", &iTvkb, &mTvkb, nil, ke, &eqO77)
+var sDAXC = s(&iDAXC, &mDAXC, nil, kT, &eDAXC)
+var sfb8F = f("summary", &igI13, nil, nil, ks, &efb8F)
+var sKH5M = f("riskRecommendations", &iJgqN, &mJgqN, nil, kL, &eKH5M)
+var sWIKK = s(&iWIKK, nil, nil, ks, &eWIKK)
+var sn3H1 = s(&in3H1, &mn3H1, nil, kL, &en3H1)
+var sy8bN = f("member", &i7sn3, &m7sn3, nil, kT, &ey8bN)
+var s7sn3 = s(&i7sn3, &m7sn3, nil, kT, &e7sn3)
+var srN4H = f("entryId", &ip8XU, nil, nil, ks, &erN4H)
+var sf9SZ = f("errorMessage", &iuPT3, nil, nil, ks, &ef9SZ)
+var stQaz = s(&itQaz, &mtQaz, nil, kL, &etQaz)
+var sdoVd = f("member", &iUwIe, &mUwIe, nil, kT, &edoVd)
+var sUwIe = s(&iUwIe, &mUwIe, nil, kT, &eUwIe)
+var sp6Ct = f("entryId", &ip8XU, nil, nil, ks, &ep6Ct)
+var soQB9 = f("referenceId", &ie9ia, nil, nil, ks, &eoQB9)
+var sD8kp = f("item", &iS3Gp, &mS3Gp, nil, kT, &eD8kp)
+var sSNWN = f("excluded", &inNXF, nil, nil, kz, &eSNWN)
+var sUjso = f("appComponentId", &i2pYk, nil, nil, ks, &eUjso)
+var sYp8D = f("excludeReason", &ioPCz, &moPCz, nil, ke, &eYp8D)
+var snNXF = s(&inNXF, nil, nil, kz, &enNXF)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var sfQOJ = s(&ifQOJ, &mfQOJ, nil, kT, &efQOJ)
+var sYOyD = f("entityId", &ip8XU, nil, nil, ks, &eYOyD)
+var sN3Af = f("entityType", &ip8XU, nil, nil, ks, &eN3Af)
+var sk3ia = f("driftType", &iTOGi, &mTOGi, nil, ke, &ek3ia)
+var sqpqg = f("appId", &ip8XU, nil, nil, ks, &eqpqg)
+var sLjKk = f("appVersion", &ip8XU, nil, nil, ks, &eLjKk)
+var sUcL3 = f("expectedReferenceId", &ip8XU, nil, nil, ks, &eUcL3)
+var sQsUj = f("expectedValue", &iZiBi, &mZiBi, nil, kM, &eQsUj)
+var spAoa = f("actualReferenceId", &ip8XU, nil, nil, ks, &epAoa)
+var szY3b = f("actualValue", &iZiBi, &mZiBi, nil, kM, &ezY3b)
+var sm6C8 = f("diffType", &iENKO, &mENKO, nil, ke, &em6C8)
+var seRf2 = s(&ieRf2, &meRf2, nil, kL, &eeRf2)
+var ssF4P = f("member", &ifQOJ, &mfQOJ, nil, kT, &esF4P)
+var sLcw6 = s(&iLcw6, &mLcw6, nil, ke, &eLcw6)
+var sJ1L7 = f("POLICY_BREACHED", &pUnit, nil, nil, kT, &eJ1L7)
+var sFely = f("POLICY_MET", &pUnit, nil, nil, kT, &eFely)
+var ss1aY = f("NOT_APPLICABLE", &pUnit, nil, nil, kT, &es1aY)
+var sA5zT = f("MISSING_POLICY", &pUnit, nil, nil, kT, &eA5zT)
+var svJYL = s(&ivJYL, &mvJYL, nil, kL, &evJYL)
+var sRQ5e = f("member", &ibAsW, &mbAsW, nil, kT, &eRQ5e)
+var sjHlk = s(&ijHlk, &mjHlk, nil, kT, &ejHlk)
+var sEuvV = f("appComponentName", &iD6Hj, nil, nil, ks, &eEuvV)
+var sXsAV = f("recommendationStatus", &ilHol, &mlHol, nil, ke, &eXsAV)
+var shKjA = f("configRecommendations", &iIexX, &mIexX, nil, kL, &ehKjA)
+var sOU0T = s(&iOU0T, &mOU0T, nil, kL, &eOU0T)
+var stQEJ = f("member", &ijHlk, &mjHlk, nil, kT, &etQEJ)
+var srMfe = s(&irMfe, &mrMfe, nil, kT, &erMfe)
+var s9AaE = f("field", &ip8XU, nil, nil, ks, &e9AaE)
+var sEi86 = f("operator", &ihSwb, &mhSwb, nil, ke, &eEi86)
+var snf0w = f("value", &ip8XU, nil, nil, ks, &enf0w)
+var saj3h = s(&iaj3h, &maj3h, nil, kL, &eaj3h)
+var slcwz = f("member", &irMfe, &mrMfe, nil, kT, &elcwz)
+var shSwb = s(&ihSwb, &mhSwb, nil, ke, &ehSwb)
+var s3136 = f("EQUALS", &pUnit, nil, nil, kT, &e3136)
+var ss5uF = f("NOT_EQUALS", &pUnit, nil, nil, kT, &es5uF)
+var sLpc4 = f("GREATER_THEN", &pUnit, nil, nil, kT, &eLpc4)
+var suedo = f("GREATER_OR_EQUALS", &pUnit, nil, nil, kT, &euedo)
+var soysg = f("LESS_THEN", &pUnit, nil, nil, kT, &eoysg)
+var sqjjT = f("LESS_OR_EQUALS", &pUnit, nil, nil, kT, &eqjjT)
+var sNMVi = s(&iNMVi, &mNMVi, nil, kT, &eNMVi)
+var siL5p = f("cost", &iWhf7, &mWhf7, nil, kT, &eiL5p)
+var sge6T = f("appComponentName", &iD6Hj, nil, nil, ks, &ege6T)
+var sAyKH = f("compliance", &iZiBi, &mZiBi, nil, kM, &eAyKH)
+var sxy5C = f("recommendationCompliance", &iGUJ2, &mGUJ2, nil, kM, &exy5C)
+var smmkA = f("optimizationType", &iGUwZ, &mGUwZ, nil, ke, &emmkA)
+var sPioo = f("name", &iZYsv, nil, nil, ks, &ePioo)
+var s9Fwo = f("description", &iRNTb, nil, nil, ks, &e9Fwo)
+var sRaHe = f("suggestedChanges", &i3Sm8, &m3Sm8, nil, kL, &eRaHe)
+var s12AI = f("haArchitecture", &iYG2h, &mYG2h, nil, ke, &e12AI)
+var svMF4 = f("referenceId", &ie9ia, nil, nil, ks, &evMF4)
+var sIexX = s(&iIexX, &mIexX, nil, kL, &eIexX)
+var sGXhv = f("member", &iNMVi, &mNMVi, nil, kT, &eGXhv)
+var sGUwZ = s(&iGUwZ, &mGUwZ, nil, ke, &eGUwZ)
+var syAre = f("LEAST_COST", &pUnit, nil, nil, kT, &eyAre)
+var s2IlR = f("LEAST_CHANGE", &pUnit, nil, nil, kT, &e2IlR)
+var sCsHx = f("BEST_AZ_RECOVERY", &pUnit, nil, nil, kT, &eCsHx)
+var sfOLb = f("LEAST_ERRORS", &pUnit, nil, nil, kT, &efOLb)
+var sRtHu = f("BEST_ATTAINABLE", &pUnit, nil, nil, kT, &eRtHu)
+var sVUY0 = f("BEST_REGION_RECOVERY", &pUnit, nil, nil, kT, &eVUY0)
+var srXRE = s(&irXRE, &mrXRE, &t66, kT, &erXRE)
+var sXdI4 = f("message", &igI13, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &ieUog, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &igfo9, nil, nil, ks, &erLQn)
+var sWhf7 = s(&iWhf7, &mWhf7, nil, kT, &eWhf7)
+var shql2 = f("amount", &iy7ad, nil, nil, kx, &ehql2)
+var svyuU = f("currency", &iqulV, nil, nil, ks, &evyuU)
+var sCt0v = f("frequency", &ibR7A, &mbR7A, nil, ke, &eCt0v)
+var sbR7A = s(&ibR7A, &mbR7A, nil, ke, &ebR7A)
+var syDpC = f("HOURLY", &pUnit, nil, nil, kT, &eyDpC)
+var srrpO = f("DAILY", &pUnit, nil, nil, kT, &errpO)
+var sMavu = f("MONTHLY", &pUnit, nil, nil, kT, &eMavu)
+var sEdH4 = f("YEARLY", &pUnit, nil, nil, kT, &eEdH4)
+var squlV = s(&iqulV, nil, nil, ks, &equlV)
+var sjSm3 = s(&ijSm3, nil, nil, ks, &ejSm3)
+var somJf = s(&iomJf, &momJf, nil, ke, &eomJf)
+var sTbS3 = f("ANY_LOCATION", &pUnit, nil, nil, kT, &eTbS3)
+var sNATz = f("SAME_CONTINENT", &pUnit, nil, nil, kT, &eNATz)
+var snhZA = f("SAME_COUNTRY", &pUnit, nil, nil, kT, &enhZA)
+var sENKO = s(&iENKO, &mENKO, nil, ke, &eENKO)
+var s0F03 = f("NOT_EQUAL", &pUnit, nil, nil, kT, &e0F03)
+var sjR8i = f("ADDED", &pUnit, nil, nil, kT, &ejR8i)
+var svfLi = f("REMOVED", &pUnit, nil, nil, kT, &evfLi)
+var skJA4 = s(&ikJA4, &mkJA4, nil, kT, &ekJA4)
+var sQegk = f("achievableRtoInSecs", &i3ELw, nil, nil, ki, &eQegk)
+var slqIe = f("currentRtoInSecs", &i3ELw, nil, nil, ki, &elqIe)
+var s4Ntl = f("rtoReferenceId", &igI13, nil, nil, ks, &e4Ntl)
+var sVbb6 = f("rtoDescription", &igI13, nil, nil, ks, &eVbb6)
+var szbVH = f("currentRpoInSecs", &i3ELw, nil, nil, ki, &ezbVH)
+var s6hWi = f("rpoReferenceId", &igI13, nil, nil, ks, &e6hWi)
+var sbB3d = f("rpoDescription", &igI13, nil, nil, ks, &ebB3d)
+var slXKj = f("complianceStatus", &iLcw6, &mLcw6, nil, ke, &elXKj)
+var s5ohB = f("achievableRpoInSecs", &i3ELw, nil, nil, ki, &e5ohB)
+var scAUY = f("message", &igI13, nil, nil, ks, &ecAUY)
+var sOh7t = s(&iOh7t, &mOh7t, nil, kM, &eOh7t)
+var sIhmc = f("key", &iSZPV, &mSZPV, nil, ke, &eIhmc)
+var s8iBw = f("value", &ib0jp, &mb0jp, nil, kT, &e8iBw)
+var sAjuB = s(&iAjuB, &mAjuB, nil, kM, &eAjuB)
+var shSMI = f("key", &iSZPV, &mSZPV, nil, ke, &ehSMI)
+var sVX0o = f("value", &iy7ad, nil, nil, kx, &eVX0o)
+var sSZPV = s(&iSZPV, &mSZPV, nil, ke, &eSZPV)
+var ssJ51 = f("SOFTWARE", &pUnit, nil, nil, kT, &esJ51)
+var sUjJR = f("HARDWARE", &pUnit, nil, nil, kT, &eUjJR)
+var sI7YL = f("AZ", &pUnit, nil, nil, kT, &eI7YL)
+var sXlLe = f("REGION", &pUnit, nil, nil, kT, &eXlLe)
+var s2euI = s(&i2euI, nil, nil, ks, &e2euI)
+var sy7ad = s(&iy7ad, nil, nil, kx, &ey7ad)
+var suzUU = s(&iuzUU, &muzUU, nil, ke, &euzUU)
+var smHel = f("NOT_CHECKED", &pUnit, nil, nil, kT, &emHel)
+var saOL5 = f("NOT_DETECTED", &pUnit, nil, nil, kT, &eaOL5)
+var sQcI1 = f("DETECTED", &pUnit, nil, nil, kT, &eQcI1)
+var sTOGi = s(&iTOGi, &mTOGi, nil, ke, &eTOGi)
+var sEmXM = f("APPLICATION_COMPLIANCE", &pUnit, nil, nil, kT, &eEmXM)
+var sCT83 = f("APP_COMPONENT_RESILIENCY_COMPLIANCE_STATUS", &pUnit, nil, nil, kT, &eCT83)
+var sjIDT = s(&ijIDT, nil, nil, ks, &ejIDT)
+var sP3oT = s(&iP3oT, &mP3oT, nil, kL, &eP3oT)
+var s64Tj = f("member", &ijIDT, nil, nil, ks, &e64Tj)
+var sC3DN = s(&iC3DN, &mC3DN, nil, kT, &eC3DN)
+var shu6f = f("eksClusterArn", &ic9eP, nil, nil, ks, &ehu6f)
+var s3u8m = f("namespaces", &iP3oT, &mP3oT, nil, kL, &e3u8m)
+var s3ERU = s(&i3ERU, &m3ERU, nil, kT, &e3ERU)
+var sIpb4 = f("eksClusterArn", &ic9eP, nil, nil, ks, &eIpb4)
+var spltV = f("namespace", &ijIDT, nil, nil, ks, &epltV)
+var svKR7 = s(&ivKR7, &mvKR7, nil, kL, &evKR7)
+var sUXnL = f("member", &iC3DN, &mC3DN, nil, kT, &eUXnL)
+var sRNTb = s(&iRNTb, nil, nil, ks, &eRNTb)
+var sD6Hj = s(&iD6Hj, nil, nil, ks, &eD6Hj)
+var sZYsv = s(&iZYsv, nil, nil, ks, &eZYsv)
+var s2pYk = s(&i2pYk, nil, nil, ks, &e2pYk)
+var sfDyK = s(&ifDyK, &mfDyK, nil, kL, &efDyK)
+var suEGj = f("member", &iZYsv, nil, nil, ks, &euEGj)
+var stqDY = s(&itqDY, nil, nil, ks, &etqDY)
+var sIqub = s(&iIqub, &mIqub, nil, kT, &eIqub)
+var siOzH = f("errorMessage", &iuPT3, nil, nil, ks, &eiOzH)
+var siseZ = s(&iiseZ, &miseZ, nil, kL, &eiseZ)
+var s33cS = f("member", &iIqub, &mIqub, nil, kT, &e33cS)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var svnHP = s(&ivnHP, &mvnHP, nil, ke, &evnHP)
+var sAB4q = f("L1", &pUnit, nil, nil, kT, &eAB4q)
+var sYaoj = f("L2", &pUnit, nil, nil, kT, &eYaoj)
+var sWiu2 = f("L3", &pUnit, nil, nil, kT, &eWiu2)
+var sL7ns = f("L4", &pUnit, nil, nil, kT, &eL7ns)
+var sbgbR = s(&ibgbR, &mbgbR, nil, kT, &ebgbR)
+var s78XN = f("name", &ip8XU, nil, nil, ks, &e78XN)
+var sffml = f("eventType", &iTc7z, &mTc7z, nil, ke, &effml)
+var sIspI = f("snsTopicArn", &ic9eP, nil, nil, ks, &eIspI)
+var slaqT = s(&ilaqT, &mlaqT, nil, kL, &elaqT)
+var sYiGp = f("member", &ibgbR, &mbgbR, nil, kT, &eYiGp)
+var sTc7z = s(&iTc7z, &mTc7z, nil, ke, &eTc7z)
+var sKNF7 = f("SCHEDULED_ASSESSMENT_FAILURE", &pUnit, nil, nil, kT, &eKNF7)
+var sJ6yg = f("DRIFT_DETECTED", &pUnit, nil, nil, kT, &eJ6yg)
+var soPCz = s(&ioPCz, &moPCz, nil, ke, &eoPCz)
+var sxNhF = f("ALREADY_IMPLEMENTED", &pUnit, nil, nil, kT, &exNhF)
+var s0etS = f("NOT_RELEVANT", &pUnit, nil, nil, kT, &e0etS)
+var sgIlQ = f("COMPLEXITY_OF_IMPLEMENTATION", &pUnit, nil, nil, kT, &egIlQ)
+var scJ6d = s(&icJ6d, &mcJ6d, nil, kT, &ecJ6d)
+var sVTUC = f("experimentArn", &ip8XU, nil, nil, ks, &eVTUC)
+var sGddV = f("experimentTemplateId", &ip8XU, nil, nil, ks, &eGddV)
+var s9HD4 = s(&i9HD4, &m9HD4, nil, kL, &e9HD4)
+var sj8lX = f("member", &iweAg, &mweAg, nil, kT, &ej8lX)
+var sweAg = s(&iweAg, &mweAg, nil, kT, &eweAg)
+var sTML0 = f("groupingRecommendationId", &ip8XU, nil, nil, ks, &eTML0)
+var s9uJ0 = f("errorMessage", &iuPT3, nil, nil, ks, &e9uJ0)
+var sb0jp = s(&ib0jp, &mb0jp, nil, kT, &eb0jp)
+var sXkyD = f("rtoInSecs", &i3ELw, nil, nil, ki, &eXkyD)
+var semXP = f("rpoInSecs", &i3ELw, nil, nil, ki, &eemXP)
+var sJTOD = s(&iJTOD, &mJTOD, nil, kT, &eJTOD)
+var sTwsC = f("name", &ip8XU, nil, nil, ks, &eTwsC)
+var sP5qX = f("aggregation", &iFfJw, &mFfJw, nil, ke, &eP5qX)
+var sFfJw = s(&iFfJw, &mFfJw, nil, ke, &eFfJw)
+var sgtrv = f("MIN", &pUnit, nil, nil, kT, &egtrv)
+var sYoI0 = f("MAX", &pUnit, nil, nil, kT, &eYoI0)
+var sfD7W = f("SUM", &pUnit, nil, nil, kT, &efD7W)
+var sbP0c = f("AVG", &pUnit, nil, nil, kT, &ebP0c)
+var spEiR = f("COUNT", &pUnit, nil, nil, kT, &epEiR)
+var s2bHu = s(&i2bHu, &m2bHu, nil, kL, &e2bHu)
+var sCK4G = f("member", &iJTOD, &mJTOD, nil, kT, &eCK4G)
+var sqaC1 = s(&iqaC1, &mqaC1, nil, kT, &eqaC1)
+var sNx98 = f("appComponentId", &i2pYk, nil, nil, ks, &eNx98)
+var sqmou = f("appComponentType", &ip8XU, nil, nil, ks, &eqmou)
+var sDGKT = f("appComponentName", &i2pYk, nil, nil, ks, &eDGKT)
+var so9jV = s(&io9jV, &mo9jV, nil, kT, &eo9jV)
+var sWPXD = f("groupingRecommendationId", &ip8XU, nil, nil, ks, &eWPXD)
+var s3sxn = f("groupingAppComponent", &iqaC1, &mqaC1, nil, kT, &e3sxn)
+var s9ZLx = f("resources", &ijLw7, &mjLw7, nil, kL, &e9ZLx)
+var s8UeL = f("score", &iy7ad, nil, nil, kx, &e8UeL)
+var szJje = f("recommendationReasons", &i9I9W, &m9I9W, nil, kL, &ezJje)
+var sCbWN = f("status", &ibL9q, &mbL9q, nil, ke, &eCbWN)
+var sDBpy = f("confidenceLevel", &iMgzd, &mMgzd, nil, ke, &eDBpy)
+var sZc5q = f("creationTime", &iPtMB, nil, nil, kt, &eZc5q)
+var svgWa = f("rejectionReason", &i8Foh, &m8Foh, nil, ke, &evgWa)
+var sMgzd = s(&iMgzd, &mMgzd, nil, ke, &eMgzd)
+var s5NUh = f("HIGH", &pUnit, nil, nil, kT, &e5NUh)
+var sZHja = f("MEDIUM", &pUnit, nil, nil, kT, &eZHja)
+var skySw = s(&ikySw, &mkySw, nil, kL, &ekySw)
+var sZQ7o = f("member", &io9jV, &mo9jV, nil, kT, &eZQ7o)
+var s8Foh = s(&i8Foh, &m8Foh, nil, ke, &e8Foh)
+var sVnsC = f("DISTINCT_BUSINESS_PURPOSE", &pUnit, nil, nil, kT, &eVnsC)
+var sUiA2 = f("SEPARATE_DATA_CONCERN", &pUnit, nil, nil, kT, &eUiA2)
+var sRra6 = f("DISTINCT_USER_GROUP_HANDLING", &pUnit, nil, nil, kT, &eRra6)
+var snRFk = f("OTHER", &pUnit, nil, nil, kT, &enRFk)
+var sbL9q = s(&ibL9q, &mbL9q, nil, ke, &ebL9q)
+var sbq7A = f("ACCEPTED", &pUnit, nil, nil, kT, &ebq7A)
+var s0zTG = f("REJECTED", &pUnit, nil, nil, kT, &e0zTG)
+var sGXfP = f("PENDING_DECISION", &pUnit, nil, nil, kT, &eGXfP)
+var sz3er = s(&iz3er, &mz3er, nil, kT, &ez3er)
+var sysGn = f("resourceName", &ip8XU, nil, nil, ks, &eysGn)
+var s8PgD = f("resourceType", &ip8XU, nil, nil, ks, &e8PgD)
+var sOSET = f("physicalResourceId", &ioqaF, &moqaF, nil, kT, &eOSET)
+var sdgHH = f("logicalResourceId", &iS2a8, &mS2a8, nil, kT, &edgHH)
+var sS1wE = f("sourceAppComponentIds", &i9I9W, &m9I9W, nil, kL, &eS1wE)
+var sjLw7 = s(&ijLw7, &mjLw7, nil, kL, &ejLw7)
+var s6krV = f("member", &iz3er, &mz3er, nil, kT, &e6krV)
+var sYG2h = s(&iYG2h, &mYG2h, nil, ke, &eYG2h)
+var sGM2j = f("MULTI_SITE", &pUnit, nil, nil, kT, &eGM2j)
+var skMUI = f("WARM_STANDBY", &pUnit, nil, nil, kT, &ekMUI)
+var s3Gi4 = f("PILOT_LIGHT", &pUnit, nil, nil, kT, &e3Gi4)
+var sglWs = f("BACKUP_AND_RESTORE", &pUnit, nil, nil, kT, &eglWs)
+var sRYmK = f("NO_RECOVERY_PLAN", &pUnit, nil, nil, kT, &eRYmK)
+var sXW48 = s(&iXW48, nil, nil, ks, &eXW48)
+var sPS3q = s(&iPS3q, &mPS3q, nil, kL, &ePS3q)
+var s0Fa5 = f("member", &iXW48, nil, nil, ks, &e0Fa5)
+var syyg2 = s(&iyyg2, nil, nil, ks, &eyyg2)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sTNVW = s(&iTNVW, nil, nil, ki, &eTNVW)
+var sw1MU = s(&iw1MU, &mw1MU, &t67, kT, &ew1MU)
+var sFXmQ = f("message", &igI13, nil, nil, ks, &eFXmQ)
+var sS2a8 = s(&iS2a8, &mS2a8, nil, kT, &eS2a8)
+var sEJ7p = f("identifier", &ip8XU, nil, nil, ks, &eEJ7p)
+var sMWjF = f("logicalStackName", &ip8XU, nil, nil, ks, &eMWjF)
+var sHpQ9 = f("resourceGroupName", &iZYsv, nil, nil, ks, &eHpQ9)
+var sRrgM = f("terraformSourceName", &ip8XU, nil, nil, ks, &eRrgM)
+var sI6QX = f("eksSourceName", &ip8XU, nil, nil, ks, &eI6QX)
+var shAv0 = s(&ihAv0, nil, nil, kl, &ehAv0)
+var sfSkn = s(&ifSkn, nil, nil, kl, &efSkn)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var s0bJc = s(&i0bJc, &m0bJc, nil, ke, &e0bJc)
+var sn6cM = f("PENDING", &pUnit, nil, nil, kT, &en6cM)
+var sVLOb = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eVLOb)
+var s0l3n = f("FAILED", &pUnit, nil, nil, kT, &e0l3n)
+var sw1c2 = f("SUCCESS", &pUnit, nil, nil, kT, &ew1c2)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sB403 = s(&iB403, &mB403, nil, kT, &eB403)
+var stO00 = f("type", &iMdgQ, &mMdgQ, nil, ke, &etO00)
+var sfWxD = f("invokerRoleName", &iyyg2, nil, nil, ks, &efWxD)
+var sFp67 = f("crossAccountRoleArns", &iPS3q, &mPS3q, nil, kL, &eFp67)
+var sMdgQ = s(&iMdgQ, &mMdgQ, nil, ke, &eMdgQ)
+var sGtwJ = f("LEGACY_IAM_USER", &pUnit, nil, nil, kT, &eGtwJ)
+var swmRO = f("ROLE_BASED", &pUnit, nil, nil, kT, &ewmRO)
+var skb2q = s(&ikb2q, &mkb2q, nil, ke, &ekb2q)
+var sLgkF = f("ARN", &pUnit, nil, nil, kT, &eLgkF)
+var sbkyD = f("NATIVE", &pUnit, nil, nil, kT, &ebkyD)
+var sA73q = s(&iA73q, &mA73q, nil, kT, &eA73q)
+var sPylr = f("resourceName", &iZYsv, nil, nil, ks, &ePylr)
+var sN7EU = f("logicalResourceId", &iS2a8, &mS2a8, nil, kT, &eN7EU)
+var sqD5B = f("physicalResourceId", &ioqaF, &moqaF, nil, kT, &eqD5B)
+var sQHoY = f("resourceType", &ip8XU, nil, nil, ks, &eQHoY)
+var sRXOQ = f("appComponents", &iSh8P, &mSh8P, nil, kL, &eRXOQ)
+var sjzOa = f("additionalInfo", &i0eN5, &m0eN5, nil, kM, &ejzOa)
+var scZJx = f("excluded", &inNXF, nil, nil, kz, &ecZJx)
+var soRPW = f("sourceType", &imyff, &mmyff, nil, ke, &eoRPW)
+var sUQeQ = f("parentResourceName", &iZYsv, nil, nil, ks, &eUQeQ)
+var soqaF = s(&ioqaF, &moqaF, nil, kT, &eoqaF)
+var skkGb = f("identifier", &ip8XU, nil, nil, ks, &ekkGb)
+var sBWMs = f("type", &ikb2q, &mkb2q, nil, ke, &eBWMs)
+var sfvWn = f("awsRegion", &iWIKK, nil, nil, ks, &efvWn)
+var stpmx = f("awsAccountId", &ijSm3, nil, nil, ks, &etpmx)
+var sRHZo = s(&iRHZo, &mRHZo, nil, kL, &eRHZo)
+var sf10O = f("member", &iA73q, &mA73q, nil, kT, &ef10O)
+var sGUJ2 = s(&iGUJ2, &mGUJ2, nil, kM, &eGUJ2)
+var sJ0VE = f("key", &iSZPV, &mSZPV, nil, ke, &eJ0VE)
+var sYiy5 = f("value", &iAjEH, &mAjEH, nil, kT, &eYiy5)
+var slHol = s(&ilHol, &mlHol, nil, ke, &elHol)
+var ssye4 = f("BREACHED_UNATTAINABLE", &pUnit, nil, nil, kT, &esye4)
+var s79hW = f("BREACHED_CAN_MEET", &pUnit, nil, nil, kT, &e79hW)
+var snsTh = f("MET_CAN_IMPROVE", &pUnit, nil, nil, kT, &ensTh)
+var sXBVz = f("MISSING_POLICY", &pUnit, nil, nil, kT, &eXBVz)
+var sAjEH = s(&iAjEH, &mAjEH, nil, kT, &eAjEH)
+var s9DAn = f("expectedComplianceStatus", &iLcw6, &mLcw6, nil, ke, &e9DAn)
+var s3DwF = f("expectedRtoInSecs", &i3ELw, nil, nil, ki, &e3DwF)
+var spffe = f("expectedRtoDescription", &igI13, nil, nil, ks, &epffe)
+var slex7 = f("expectedRpoInSecs", &i3ELw, nil, nil, ki, &elex7)
+var sext1 = f("expectedRpoDescription", &igI13, nil, nil, ks, &eext1)
+var sH5wX = s(&iH5wX, &mH5wX, nil, kL, &eH5wX)
+var stP47 = f("member", &iSyfD, nil, nil, ks, &etP47)
+var soi80 = s(&ioi80, &moi80, nil, kT, &eoi80)
+var sWM9X = f("resourceId", &igI13, nil, nil, ks, &eWM9X)
+var sVo6W = f("targetAccountId", &ijSm3, nil, nil, ks, &eVo6W)
+var svwVF = f("targetRegion", &iWIKK, nil, nil, ks, &evwVF)
+var sMDY7 = f("alreadyImplemented", &inNXF, nil, nil, kz, &eMDY7)
+var sJJpo = f("excluded", &inNXF, nil, nil, kz, &eJJpo)
+var syv6L = f("excludeReason", &ioPCz, &moPCz, nil, ke, &eyv6L)
+var sxtto = f("latestDiscoveredExperiment", &icJ6d, &mcJ6d, nil, kT, &extto)
+var s8npm = f("discoveredAlarm", &iBmXJ, &mBmXJ, nil, kT, &e8npm)
+var s2Nfq = s(&i2Nfq, &m2Nfq, nil, kL, &e2Nfq)
+var su3g1 = f("member", &ioi80, &moi80, nil, kT, &eu3g1)
+var sAfzS = s(&iAfzS, &mAfzS, nil, ke, &eAfzS)
+var sVgmb = f("IMPLEMENTED", &pUnit, nil, nil, kT, &eVgmb)
+var sINCK = f("INACTIVE", &pUnit, nil, nil, kT, &eINCK)
+var sqI84 = f("NOT_IMPLEMENTED", &pUnit, nil, nil, kT, &eqI84)
+var sHBtO = f("EXCLUDED", &pUnit, nil, nil, kT, &eHBtO)
+var swEMa = s(&iwEMa, &mwEMa, nil, kT, &ewEMa)
+var sUhxJ = f("templatesLocation", &iKK2D, &mKK2D, nil, kT, &eUhxJ)
+var suyi7 = f("assessmentArn", &ic9eP, nil, nil, ks, &euyi7)
+var sQRt5 = f("appArn", &ic9eP, nil, nil, ks, &eQRt5)
+var spVOP = f("recommendationIds", &iH5wX, &mH5wX, nil, kL, &epVOP)
+var sL3kn = f("recommendationTypes", &iOspl, &mOspl, nil, kL, &eL3kn)
+var sByB3 = f("format", &ik7ap, &mk7ap, nil, ke, &eByB3)
+var suVXJ = f("recommendationTemplateArn", &ic9eP, nil, nil, ks, &euVXJ)
+var sg4uO = f("message", &igI13, nil, nil, ks, &eg4uO)
+var sOyjG = f("status", &iFuyE, &mFuyE, nil, ke, &eOyjG)
+var sQoAn = f("name", &iZYsv, nil, nil, ks, &eQoAn)
+var sfKUO = f("startTime", &iPtMB, nil, nil, kt, &efKUO)
+var sURUr = f("endTime", &iPtMB, nil, nil, kt, &eURUr)
+var sAqid = f("tags", &i3suJ, &m3suJ, &t65, kM, &eAqid)
+var sq74H = f("needsReplacements", &inNXF, nil, nil, kz, &eq74H)
+var sZu2E = s(&iZu2E, &mZu2E, nil, kL, &eZu2E)
+var s7VJA = f("member", &iwEMa, &mwEMa, nil, kT, &e7VJA)
+var sFuyE = s(&iFuyE, &mFuyE, nil, ke, &eFuyE)
+var szFFW = f("PENDING", &pUnit, nil, nil, kT, &ezFFW)
+var sr3v6 = f("IN_PROGRESS", &pUnit, nil, nil, kT, &er3v6)
+var sP08N = f("FAILED", &pUnit, nil, nil, kT, &eP08N)
+var suHRc = f("SUCCESS", &pUnit, nil, nil, kT, &euHRc)
+var s2vNA = s(&i2vNA, &m2vNA, nil, kL, &e2vNA)
+var sf8LF = f("member", &iFuyE, &mFuyE, nil, ke, &ef8LF)
+var smeq5 = s(&imeq5, &mmeq5, nil, kL, &emeq5)
+var sWp5U = f("member", &ixw83, &mxw83, nil, kT, &eWp5U)
+var sxw83 = s(&ixw83, &mxw83, nil, kT, &exw83)
+var siTeq = f("groupingRecommendationId", &ip8XU, nil, nil, ks, &eiTeq)
+var sIeR8 = f("rejectionReason", &i8Foh, &m8Foh, nil, ke, &eIeR8)
+var s7d2Q = s(&i7d2Q, &m7d2Q, nil, ke, &e7d2Q)
+var sr2dM = f("ALARM", &pUnit, nil, nil, kT, &er2dM)
+var sNzL6 = f("SOP", &pUnit, nil, nil, kT, &eNzL6)
+var sl5R2 = f("TEST", &pUnit, nil, nil, kT, &el5R2)
+var sOspl = s(&iOspl, &mOspl, nil, kL, &eOspl)
+var s4SvV = f("member", &i7d2Q, &m7d2Q, nil, ke, &e4SvV)
+var savCE = s(&iavCE, &mavCE, nil, kL, &eavCE)
+var sqOQ3 = f("member", &i0WLD, &m0WLD, nil, kT, &eqOQ3)
+var s0WLD = s(&i0WLD, &m0WLD, nil, kT, &e0WLD)
+var sBqmS = f("policyArn", &ic9eP, nil, nil, ks, &eBqmS)
+var srRyz = f("policyName", &iZYsv, nil, nil, ks, &erRyz)
+var sXYal = f("policyDescription", &iRNTb, nil, nil, ks, &eXYal)
+var syXFI = f("dataLocationConstraint", &iomJf, &momJf, nil, ke, &eyXFI)
+var s8C7j = f("tier", &i2pEM, &m2pEM, nil, ke, &e8C7j)
+var sHFYI = f("estimatedCostTier", &ivnHP, &mvnHP, nil, ke, &eHFYI)
+var s91rY = f("policy", &iOh7t, &mOh7t, nil, kM, &e91rY)
+var srPeT = f("creationTime", &iPtMB, nil, nil, kt, &erPeT)
+var sXuBE = f("tags", &i3suJ, &m3suJ, &t65, kM, &eXuBE)
+var s2pEM = s(&i2pEM, &m2pEM, nil, ke, &e2pEM)
+var s6uam = f("MISSION_CRITICAL", &pUnit, nil, nil, kT, &e6uam)
+var s2ULc = f("CRITICAL", &pUnit, nil, nil, kT, &e2ULc)
+var s5UcA = f("IMPORTANT", &pUnit, nil, nil, kT, &e5UcA)
+var sxDyI = f("CORE_SERVICES", &pUnit, nil, nil, kT, &exDyI)
+var sJH0C = f("NON_CRITICAL", &pUnit, nil, nil, kT, &eJH0C)
+var sUifa = f("NOT_APPLICABLE", &pUnit, nil, nil, kT, &eUifa)
+var s9t2i = s(&i9t2i, &m9t2i, nil, kT, &e9t2i)
+var s9WD4 = f("score", &iy7ad, nil, nil, kx, &e9WD4)
+var s5ST9 = f("disruptionScore", &iAjuB, &mAjuB, nil, kM, &e5ST9)
+var sA1jH = f("componentScore", &iL3h8, &mL3h8, nil, kM, &eA1jH)
+var sFLWU = s(&iFLWU, &mFLWU, nil, ke, &eFLWU)
+var s5VP9 = f("COMPLIANCE", &pUnit, nil, nil, kT, &e5VP9)
+var sB1ML = f("TEST", &pUnit, nil, nil, kT, &eB1ML)
+var sARp1 = f("ALARM", &pUnit, nil, nil, kT, &eARp1)
+var s5ZMY = f("SOP", &pUnit, nil, nil, kT, &e5ZMY)
+var scsGj = s(&icsGj, &mcsGj, nil, kT, &ecsGj)
+var s6bOq = f("appArn", &ic9eP, nil, nil, ks, &e6bOq)
+var sTANb = f("appVersion", &itqDY, nil, nil, ks, &eTANb)
+var sV5aZ = f("referenceId", &iD6Hj, nil, nil, ks, &eV5aZ)
+var srf7c = f("resourceIdentifier", &iw4o3, &mw4o3, nil, kT, &erf7c)
+var sJhhm = f("diffType", &iENKO, &mENKO, nil, ke, &eJhhm)
+var s37Xj = s(&i37Xj, &m37Xj, nil, kL, &e37Xj)
+var spZ7Y = f("member", &icsGj, &mcsGj, nil, kT, &epZ7Y)
+var sw4CX = s(&iw4CX, &mw4CX, nil, kT, &ew4CX)
+var ssDPC = f("logicalResourceId", &ip8XU, nil, nil, ks, &esDPC)
+var sxZgC = f("physicalResourceId", &ip8XU, nil, nil, ks, &exZgC)
+var sCkKd = f("reason", &iuPT3, nil, nil, ks, &eCkKd)
+var sDaNw = s(&iDaNw, &mDaNw, nil, kL, &eDaNw)
+var sub1F = f("member", &iw4CX, &mw4CX, nil, kT, &eub1F)
+var sBBR4 = s(&iBBR4, &mBBR4, nil, kT, &eBBR4)
+var s7xDp = f("resourceErrors", &iDaNw, &mDaNw, nil, kL, &e7xDp)
+var sUwyh = f("hasMoreErrors", &inNXF, nil, nil, kz, &eUwyh)
+var seUog = s(&ieUog, nil, nil, ks, &eeUog)
+var sw4o3 = s(&iw4o3, &mw4o3, nil, kT, &ew4o3)
+var sZh4Q = f("logicalResourceId", &iS2a8, &mS2a8, nil, kT, &eZh4Q)
+var sCM3S = f("resourceType", &ip8XU, nil, nil, ks, &eCM3S)
+var sqhXT = s(&iqhXT, &mqhXT, nil, ke, &eqhXT)
+var sz3bH = f("PENDING", &pUnit, nil, nil, kT, &ez3bH)
+var sEPDd = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eEPDd)
+var sNiMP = f("FAILED", &pUnit, nil, nil, kT, &eNiMP)
+var sCtC8 = f("SUCCESS", &pUnit, nil, nil, kT, &eCtC8)
+var soKiQ = s(&ioKiQ, &moKiQ, nil, ke, &eoKiQ)
+var sXpGC = f("ADD_ONLY", &pUnit, nil, nil, kT, &eXpGC)
+var sH3WV = f("REPLACE_ALL", &pUnit, nil, nil, kT, &eH3WV)
+var srmGW = s(&irmGW, &mrmGW, nil, kT, &ermGW)
+var sVDMF = f("resourceName", &iZYsv, nil, nil, ks, &eVDMF)
+var s8wH6 = f("logicalStackName", &ip8XU, nil, nil, ks, &e8wH6)
+var szz9r = f("appRegistryAppName", &iZYsv, nil, nil, ks, &ezz9r)
+var sqOWK = f("resourceGroupName", &iZYsv, nil, nil, ks, &eqOWK)
+var sqqVG = f("mappingType", &ibBev, &mbBev, nil, ke, &eqqVG)
+var sB0AG = f("physicalResourceId", &ioqaF, &moqaF, nil, kT, &eB0AG)
+var sSWFG = f("terraformSourceName", &ip8XU, nil, nil, ks, &eSWFG)
+var sCHfV = f("eksSourceName", &ip8XU, nil, nil, ks, &eCHfV)
+var sHNyG = s(&iHNyG, &mHNyG, nil, kL, &eHNyG)
+var sxGbn = f("member", &irmGW, &mrmGW, nil, kT, &exGbn)
+var sbBev = s(&ibBev, &mbBev, nil, ke, &ebBev)
+var sPpK9 = f("CFN_STACK", &pUnit, nil, nil, kT, &ePpK9)
+var sqFI0 = f("RESOURCE", &pUnit, nil, nil, kT, &eqFI0)
+var s3yck = f("APP_REGISTRY_APP", &pUnit, nil, nil, kT, &e3yck)
+var sHKhi = f("RESOURCE_GROUP", &pUnit, nil, nil, kT, &eHKhi)
+var sd2tC = f("TERRAFORM", &pUnit, nil, nil, kT, &ed2tC)
+var szfME = f("EKS", &pUnit, nil, nil, kT, &ezfME)
+var svunP = s(&ivunP, &mvunP, &t68, kT, &evunP)
+var szfzD = f("message", &igI13, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &ieUog, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &igfo9, nil, nil, ks, &eG52Y)
+var sZOIa = s(&iZOIa, &mZOIa, nil, ke, &eZOIa)
+var sG8Ff = f("PENDING", &pUnit, nil, nil, kT, &eG8Ff)
+var sHQ10 = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eHQ10)
+var s20f3 = f("FAILED", &pUnit, nil, nil, kT, &e20f3)
+var sg7za = f("SUCCESS", &pUnit, nil, nil, kT, &eg7za)
+var sKEnd = s(&iKEnd, &mKEnd, nil, ke, &eKEnd)
+var sGQxe = f("PENDING", &pUnit, nil, nil, kT, &eGQxe)
+var sKmJb = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eKmJb)
+var sXg5O = f("FAILED", &pUnit, nil, nil, kT, &eXg5O)
+var sSGlQ = f("SUCCESS", &pUnit, nil, nil, kT, &eSGlQ)
+var smyff = s(&imyff, &mmyff, nil, ke, &emyff)
+var sbGBa = f("APP_TEMPLATE", &pUnit, nil, nil, kT, &ebGBa)
+var s6h2p = f("DISCOVERED", &pUnit, nil, nil, kT, &e6h2p)
+var sgfo9 = s(&igfo9, nil, nil, ks, &egfo9)
+var sidPf = s(&iidPf, nil, nil, ki, &eidPf)
+var sRfEs = s(&iRfEs, &mRfEs, nil, kL, &eRfEs)
+var sr3j6 = f("member", &ip8XU, nil, nil, ks, &er3j6)
+var sAghb = s(&iAghb, &mAghb, nil, kL, &eAghb)
+var sEZny = f("member", &iRfEs, &mRfEs, nil, kL, &eEZny)
+var sKK2D = s(&iKK2D, &mKK2D, nil, kT, &eKK2D)
+var skNQf = f("bucket", &igI13, nil, nil, ks, &ekNQf)
+var s2HRU = f("prefix", &igI13, nil, nil, ks, &e2HRU)
+var s3UjR = s(&i3UjR, nil, nil, ks, &e3UjR)
+var s9Fjz = s(&i9Fjz, &m9Fjz, nil, kT, &e9Fjz)
+var s86KB = f("score", &iy7ad, nil, nil, kx, &e86KB)
+var sZoSh = f("possibleScore", &iy7ad, nil, nil, kx, &eZoSh)
+var sGaeK = f("outstandingCount", &ihAv0, nil, nil, kl, &eGaeK)
+var sTTmf = f("excludedCount", &ihAv0, nil, nil, kl, &eTTmf)
+var sL3h8 = s(&iL3h8, &mL3h8, nil, kM, &eL3h8)
+var sVGzy = f("key", &iFLWU, &mFLWU, nil, ke, &eVGzy)
+var sN853 = f("value", &i9Fjz, &m9Fjz, nil, kT, &eN853)
+var s3ELw = s(&i3ELw, nil, nil, ki, &e3ELw)
+var s0a0b = s(&i0a0b, &m0a0b, &t69, kT, &e0a0b)
+var sqpX5 = f("message", &igI13, nil, nil, ks, &eqpX5)
+var s22uF = s(&i22uF, &m22uF, nil, kT, &e22uF)
+var sZ3P6 = f("serviceType", &i5REF, &m5REF, nil, ke, &eZ3P6)
+var sEHsN = f("appComponentName", &iD6Hj, nil, nil, ks, &eEHsN)
+var sDvvA = f("description", &igI13, nil, nil, ks, &eDvvA)
+var sgQHJ = f("recommendationId", &iSyfD, nil, nil, ks, &egQHJ)
+var s9NbZ = f("name", &i2euI, nil, nil, ks, &e9NbZ)
+var sZXNa = f("items", &i2Nfq, &m2Nfq, nil, kL, &eZXNa)
+var sM67a = f("referenceId", &ie9ia, nil, nil, ks, &eM67a)
+var svBxu = f("prerequisite", &igI13, nil, nil, ks, &evBxu)
+var sOnc1 = f("recommendationStatus", &iAfzS, &mAfzS, nil, ke, &eOnc1)
+var sr3xX = s(&ir3xX, &mr3xX, nil, kL, &er3xX)
+var sZ0EQ = f("member", &i22uF, &m22uF, nil, kT, &eZ0EQ)
+var s5REF = s(&i5REF, &m5REF, nil, ke, &e5REF)
+var svMRo = f("SSM", &pUnit, nil, nil, kT, &evMRo)
+var spXPs = s(&ipXPs, &mpXPs, nil, kT, &epXPs)
+var sitX5 = f("field", &ip8XU, nil, nil, ks, &eitX5)
+var sytHb = f("ascending", &inNXF, nil, nil, kz, &eytHb)
+var spp72 = s(&ipp72, &mpp72, nil, kL, &epp72)
+var sXpGX = f("member", &ipXPs, &mpXPs, nil, kT, &eXpGX)
+var se9ia = s(&ie9ia, nil, nil, ks, &ee9ia)
+var sddLh = s(&iddLh, nil, nil, ks, &eddLh)
+var snk7e = s(&ink7e, nil, nil, ks, &enk7e)
+var sfC9p = s(&ifC9p, nil, nil, ks, &efC9p)
+var sp8XU = s(&ip8XU, nil, nil, ks, &ep8XU)
+var s9I9W = s(&i9I9W, &m9I9W, nil, kL, &e9I9W)
+var sOS2K = f("member", &ip8XU, nil, nil, ks, &eOS2K)
+var sgI13 = s(&igI13, nil, nil, ks, &egI13)
+var s3Sm8 = s(&i3Sm8, &m3Sm8, nil, kL, &e3Sm8)
+var s6lDv = f("member", &iRNTb, nil, nil, ks, &e6lDv)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, &t70, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, &t70, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sk7ap = s(&ik7ap, &mk7ap, nil, ke, &ek7ap)
+var sZBks = f("CFN_YAML", &pUnit, nil, nil, kT, &eZBks)
+var saxBn = f("CFN_JSON", &pUnit, nil, nil, kT, &eaxBn)
+var s4LJP = s(&i4LJP, &m4LJP, nil, kT, &e4LJP)
+var sOYbC = f("s3StateFileUrl", &i3UjR, nil, nil, ks, &eOYbC)
+var sqndA = s(&iqndA, &mqndA, nil, kL, &eqndA)
+var sOEGf = f("member", &i4LJP, &m4LJP, nil, kT, &eOEGf)
+var sLZ6F = s(&iLZ6F, &mLZ6F, nil, kT, &eLZ6F)
+var sxI1I = f("recommendationId", &iSyfD, nil, nil, ks, &exI1I)
+var s0ii3 = f("referenceId", &ie9ia, nil, nil, ks, &e0ii3)
+var s6AYl = f("appComponentId", &i2pYk, nil, nil, ks, &e6AYl)
+var sjkzG = f("appComponentName", &iD6Hj, nil, nil, ks, &ejkzG)
+var sEr3p = f("name", &i2euI, nil, nil, ks, &eEr3p)
+var s61uY = f("intent", &iRNTb, nil, nil, ks, &e61uY)
+var sN2VO = f("risk", &i9khm, &m9khm, nil, ke, &eN2VO)
+var s5v9s = f("type", &iySTc, &mySTc, nil, ke, &e5v9s)
+var ssqi2 = f("description", &igI13, nil, nil, ks, &esqi2)
+var sSMSE = f("items", &i2Nfq, &m2Nfq, nil, kL, &eSMSE)
+var shc2V = f("prerequisite", &igI13, nil, nil, ks, &ehc2V)
+var sRR2H = f("dependsOnAlarms", &iZRHj, &mZRHj, nil, kL, &eRR2H)
+var sRSWv = f("recommendationStatus", &iAfzS, &mAfzS, nil, ke, &eRSWv)
+var ss3EC = s(&is3EC, &ms3EC, nil, kL, &es3EC)
+var sUlDC = f("member", &iLZ6F, &mLZ6F, nil, kT, &eUlDC)
+var s9khm = s(&i9khm, &m9khm, nil, ke, &e9khm)
+var sEq9y = f("SMALL", &pUnit, nil, nil, kT, &eEq9y)
+var sZXWS = f("MEDIUM", &pUnit, nil, nil, kT, &eZXWS)
+var sjRFT = f("HIGH", &pUnit, nil, nil, kT, &ejRFT)
+var sySTc = s(&iySTc, &mySTc, nil, ke, &eySTc)
+var sc0XG = f("SOFTWARE", &pUnit, nil, nil, kT, &ec0XG)
+var syi0a = f("HARDWARE", &pUnit, nil, nil, kT, &eyi0a)
+var sY35r = f("AZ", &pUnit, nil, nil, kT, &eY35r)
+var sWQMb = f("REGION", &pUnit, nil, nil, kT, &eWQMb)
+var sOkKV = s(&iOkKV, &mOkKV, &t71, kT, &eOkKV)
+var sJb8b = f("message", &igI13, nil, nil, ks, &eJb8b)
+var szMF9 = f("retryAfterSeconds", &iidPf, nil, nil, ki, &ezMF9)
+var sPtMB = s(&iPtMB, nil, nil, kt, &ePtMB)
+var s210A = s(&i210A, &m210A, nil, kT, &e210A)
+var sPzwU = f("logicalResourceId", &iS2a8, &mS2a8, nil, kT, &ePzwU)
+var sPsJn = f("physicalResourceId", &ioqaF, &moqaF, nil, kT, &ePsJn)
+var s3koo = f("resourceType", &ip8XU, nil, nil, ks, &e3koo)
+var spnmm = f("unsupportedResourceStatus", &ip8XU, nil, nil, ks, &epnmm)
+var s97Nm = s(&i97Nm, &m97Nm, nil, kL, &e97Nm)
+var stHmT = f("member", &i210A, &m210A, nil, kT, &etHmT)
+var sS3Gp = s(&iS3Gp, &mS3Gp, nil, kT, &eS3Gp)
+var s6028 = f("resourceId", &igI13, nil, nil, ks, &e6028)
+var sQWQZ = f("targetAccountId", &ijSm3, nil, nil, ks, &eQWQZ)
+var scYMI = f("targetRegion", &iWIKK, nil, nil, ks, &ecYMI)
+var sD44L = s(&iD44L, &mD44L, nil, kL, &eD44L)
+var sZQz7 = f("member", &i0E48, &m0E48, nil, kT, &eZQz7)
+var s0E48 = s(&i0E48, &m0E48, nil, kT, &e0E48)
+var sD9t5 = f("entryId", &ip8XU, nil, nil, ks, &eD9t5)
+var sKHr6 = f("referenceId", &ie9ia, nil, nil, ks, &eKHr6)
+var sjSz1 = f("item", &iS3Gp, &mS3Gp, nil, kT, &ejSz1)
+var swgSq = f("excluded", &inNXF, nil, nil, kz, &ewgSq)
+var spMex = f("appComponentId", &i2pYk, nil, nil, ks, &epMex)
+var sbhgt = f("excludeReason", &ioPCz, &moPCz, nil, ke, &ebhgt)
+var sSyfD = s(&iSyfD, nil, nil, ks, &eSyfD)
+var sOfYK = s(&iOfYK, &mOfYK, &t72, kT, &eOfYK)
+var sCVAt = f("message", &igI13, nil, nil, ks, &eCVAt)
+var svXgm = s(&ivXgm, &mvXgm, nil, kT, &evXgm)
+var sDB7L = f("appArn", &ic9eP, nil, nil, ks, &eDB7L)
+var snOFp = f("entries", &iqkDe, &mqkDe, nil, kL, &enOFp)
+var so6QK = s(&io6QK, &mo6QK, nil, kT, &eo6QK)
+var sYioc = f("appArn", &ic9eP, nil, nil, ks, &eYioc)
+var sWTtR = f("failedEntries", &i9HD4, &m9HD4, nil, kL, &eWTtR)
+var sH95j = s(&iH95j, &mH95j, nil, kT, &eH95j)
+var sw5ea = f("appArn", &ic9eP, nil, nil, ks, &ew5ea)
+var scClu = f("resourceMappings", &iHNyG, &mHNyG, nil, kL, &ecClu)
+var srutp = s(&irutp, &mrutp, nil, kT, &erutp)
+var sM7RF = f("appArn", &ic9eP, nil, nil, ks, &eM7RF)
+var sfwzS = f("appVersion", &itqDY, nil, nil, ks, &efwzS)
+var sNLco = f("resourceMappings", &iHNyG, &mHNyG, nil, kL, &eNLco)
+var swaxa = s(&iwaxa, &mwaxa, nil, kT, &ewaxa)
+var syLen = f("appArn", &ic9eP, nil, nil, ks, &eyLen)
+var sD9rx = f("requestEntries", &iD44L, &mD44L, nil, kL, &eD9rx)
+var sApiq = s(&iApiq, &mApiq, nil, kT, &eApiq)
+var sqZya = f("appArn", &ic9eP, nil, nil, ks, &eqZya)
+var s0qQW = f("successfulEntries", &itQaz, &mtQaz, nil, kL, &e0qQW)
+var s1521 = f("failedEntries", &in3H1, &mn3H1, nil, kL, &e1521)
+var s4FQL = s(&i4FQL, &m4FQL, nil, kT, &e4FQL)
+var sa5A5 = f("name", &iZYsv, nil, nil, ks, &ea5A5)
+var sbdd7 = f("description", &iRNTb, nil, nil, ks, &ebdd7)
+var srBeH = f("policyArn", &ic9eP, nil, nil, ks, &erBeH)
+var sNqHH = f("tags", &i3suJ, &m3suJ, &t65, kM, &eNqHH)
+var smtTM = f("clientToken", &iMQq9, nil, nil, ks, &emtTM)
+var sa2LB = f("assessmentSchedule", &i0z0J, &m0z0J, nil, ke, &ea2LB)
+var smTal = f("permissionModel", &iB403, &mB403, nil, kT, &emTal)
+var srMSc = f("eventSubscriptions", &ilaqT, &mlaqT, nil, kL, &erMSc)
+var sTOdo = f("awsApplicationArn", &ic9eP, nil, nil, ks, &eTOdo)
+var sGnFN = s(&iGnFN, &mGnFN, nil, kT, &eGnFN)
+var s4mlL = f("app", &iFB7e, &mFB7e, nil, kT, &e4mlL)
+var seNxL = s(&ieNxL, &meNxL, nil, kT, &eeNxL)
+var sipFx = f("appArn", &ic9eP, nil, nil, ks, &eipFx)
+var sV0K3 = f("id", &ip8XU, nil, nil, ks, &eV0K3)
+var sC1Rt = f("name", &ip8XU, nil, nil, ks, &eC1Rt)
+var snkln = f("type", &ip8XU, nil, nil, ks, &enkln)
+var sltFU = f("additionalInfo", &i0eN5, &m0eN5, nil, kM, &eltFU)
+var sfTQO = f("clientToken", &iMQq9, nil, nil, ks, &efTQO)
+var sTlUk = s(&iTlUk, &mTlUk, nil, kT, &eTlUk)
+var stH0n = f("appArn", &ic9eP, nil, nil, ks, &etH0n)
+var sYNVe = f("appVersion", &itqDY, nil, nil, ks, &eYNVe)
+var s2P3P = f("appComponent", &iLW7d, &mLW7d, nil, kT, &e2P3P)
+var sGByy = s(&iGByy, &mGByy, nil, kT, &eGByy)
+var sDmYE = f("appArn", &ic9eP, nil, nil, ks, &eDmYE)
+var s3nXQ = f("resourceName", &iZYsv, nil, nil, ks, &e3nXQ)
+var sjYtd = f("logicalResourceId", &iS2a8, &mS2a8, nil, kT, &ejYtd)
+var svrAZ = f("physicalResourceId", &ifC9p, nil, nil, ks, &evrAZ)
+var syvar = f("awsRegion", &iWIKK, nil, nil, ks, &eyvar)
+var sWGDd = f("awsAccountId", &ijSm3, nil, nil, ks, &eWGDd)
+var sYPyG = f("resourceType", &ip8XU, nil, nil, ks, &eYPyG)
+var sj1yh = f("appComponents", &ieUdf, &meUdf, nil, kL, &ej1yh)
+var sflSH = f("additionalInfo", &i0eN5, &m0eN5, nil, kM, &eflSH)
+var svDNT = f("clientToken", &iMQq9, nil, nil, ks, &evDNT)
+var sBrCl = s(&iBrCl, &mBrCl, nil, kT, &eBrCl)
+var sgyI3 = f("appArn", &ic9eP, nil, nil, ks, &egyI3)
+var s4K32 = f("appVersion", &itqDY, nil, nil, ks, &e4K32)
+var sWOE1 = f("physicalResource", &iA73q, &mA73q, nil, kT, &eWOE1)
+var s3qCT = s(&i3qCT, &m3qCT, nil, kT, &e3qCT)
+var sTgKc = f("recommendationIds", &iH5wX, &mH5wX, nil, kL, &eTgKc)
+var sgGH4 = f("format", &ik7ap, &mk7ap, nil, ke, &egGH4)
+var sShcW = f("recommendationTypes", &iOspl, &mOspl, nil, kL, &eShcW)
+var s0859 = f("assessmentArn", &ic9eP, nil, nil, ks, &e0859)
+var sK8cw = f("name", &iZYsv, nil, nil, ks, &eK8cw)
+var sA9yf = f("clientToken", &iMQq9, nil, nil, ks, &eA9yf)
+var sWu7x = f("tags", &i3suJ, &m3suJ, &t65, kM, &eWu7x)
+var sFkwp = f("bucketName", &iZYsv, nil, nil, ks, &eFkwp)
+var sfLxn = s(&ifLxn, &mfLxn, nil, kT, &efLxn)
+var sa48y = f("recommendationTemplate", &iwEMa, &mwEMa, nil, kT, &ea48y)
+var sN1Kq = s(&iN1Kq, &mN1Kq, nil, kT, &eN1Kq)
+var svg63 = f("policyName", &iZYsv, nil, nil, ks, &evg63)
+var sIVlc = f("policyDescription", &iRNTb, nil, nil, ks, &eIVlc)
+var sgl3k = f("dataLocationConstraint", &iomJf, &momJf, nil, ke, &egl3k)
+var scnko = f("tier", &i2pEM, &m2pEM, nil, ke, &ecnko)
+var sZi8V = f("policy", &iOh7t, &mOh7t, nil, kM, &eZi8V)
+var s8soN = f("clientToken", &iMQq9, nil, nil, ks, &e8soN)
+var sq8Is = f("tags", &i3suJ, &m3suJ, &t65, kM, &eq8Is)
+var sxYzD = s(&ixYzD, &mxYzD, nil, kT, &exYzD)
+var s9LZl = f("policy", &i0WLD, &m0WLD, nil, kT, &e9LZl)
+var szhpE = s(&izhpE, &mzhpE, nil, kT, &ezhpE)
+var sGKAn = f("assessmentArn", &ic9eP, nil, nil, ks, &eGKAn)
+var slRaY = f("clientToken", &iMQq9, nil, nil, ks, &elRaY)
+var szpWd = s(&izpWd, &mzpWd, nil, kT, &ezpWd)
+var setYF = f("assessmentArn", &ic9eP, nil, nil, ks, &eetYF)
+var s23sp = f("assessmentStatus", &iTvkb, &mTvkb, nil, ke, &e23sp)
+var s0XPw = s(&i0XPw, &m0XPw, nil, kT, &e0XPw)
+var sEB9O = f("appArn", &ic9eP, nil, nil, ks, &eEB9O)
+var sTTsz = f("forceDelete", &inNXF, nil, nil, kz, &eTTsz)
+var s4lvp = f("clientToken", &iMQq9, nil, nil, ks, &e4lvp)
+var sgs8b = s(&igs8b, &mgs8b, nil, kT, &egs8b)
+var snGzA = f("appArn", &ic9eP, nil, nil, ks, &enGzA)
+var svGB5 = f("sourceArn", &ic9eP, nil, nil, ks, &evGB5)
+var siNWQ = f("terraformSource", &i4LJP, &m4LJP, nil, kT, &eiNWQ)
+var s10Z1 = f("clientToken", &iMQq9, nil, nil, ks, &e10Z1)
+var sdM0s = f("eksSourceClusterNamespace", &i3ERU, &m3ERU, nil, kT, &edM0s)
+var sncbD = s(&incbD, &mncbD, nil, kT, &encbD)
+var s9cmp = f("appArn", &ic9eP, nil, nil, ks, &e9cmp)
+var sF0OE = f("appInputSource", &iGaQ6, &mGaQ6, nil, kT, &eF0OE)
+var sndf8 = s(&indf8, &mndf8, nil, kT, &endf8)
+var spUvs = f("appArn", &ic9eP, nil, nil, ks, &epUvs)
+var siAbF = s(&iiAbF, &miAbF, nil, kT, &eiAbF)
+var sPRWD = f("appArn", &ic9eP, nil, nil, ks, &ePRWD)
+var sSik3 = f("id", &ip8XU, nil, nil, ks, &eSik3)
+var sQc0T = f("clientToken", &iMQq9, nil, nil, ks, &eQc0T)
+var sAqCx = s(&iAqCx, &mAqCx, nil, kT, &eAqCx)
+var shOwp = f("appArn", &ic9eP, nil, nil, ks, &ehOwp)
+var sFyg5 = f("appVersion", &itqDY, nil, nil, ks, &eFyg5)
+var sbHwg = f("appComponent", &iLW7d, &mLW7d, nil, kT, &ebHwg)
+var sGTY0 = s(&iGTY0, &mGTY0, nil, kT, &eGTY0)
+var sypyR = f("appArn", &ic9eP, nil, nil, ks, &eypyR)
+var s5NYA = f("resourceName", &iZYsv, nil, nil, ks, &e5NYA)
+var seRjV = f("logicalResourceId", &iS2a8, &mS2a8, nil, kT, &eeRjV)
+var sEIYO = f("physicalResourceId", &ifC9p, nil, nil, ks, &eEIYO)
+var svarc = f("awsRegion", &iWIKK, nil, nil, ks, &evarc)
+var sWD5L = f("awsAccountId", &ijSm3, nil, nil, ks, &eWD5L)
+var svjiU = f("clientToken", &iMQq9, nil, nil, ks, &evjiU)
+var sQbVp = s(&iQbVp, &mQbVp, nil, kT, &eQbVp)
+var smWHM = f("appArn", &ic9eP, nil, nil, ks, &emWHM)
+var ssUkF = f("appVersion", &itqDY, nil, nil, ks, &esUkF)
+var sEChT = f("physicalResource", &iA73q, &mA73q, nil, kT, &eEChT)
+var sOjiE = s(&iOjiE, &mOjiE, nil, kT, &eOjiE)
+var sfJDS = f("recommendationTemplateArn", &ic9eP, nil, nil, ks, &efJDS)
+var sLVha = f("clientToken", &iMQq9, nil, nil, ks, &eLVha)
+var sRykO = s(&iRykO, &mRykO, nil, kT, &eRykO)
+var sPQwF = f("recommendationTemplateArn", &ic9eP, nil, nil, ks, &ePQwF)
+var slp9H = f("status", &iFuyE, &mFuyE, nil, ke, &elp9H)
+var skUX5 = s(&ikUX5, &mkUX5, nil, kT, &ekUX5)
+var sLd2k = f("policyArn", &ic9eP, nil, nil, ks, &eLd2k)
+var s7ahS = f("clientToken", &iMQq9, nil, nil, ks, &e7ahS)
+var sjMji = s(&ijMji, &mjMji, nil, kT, &ejMji)
+var snoW5 = f("policyArn", &ic9eP, nil, nil, ks, &enoW5)
+var sTkf1 = s(&iTkf1, &mTkf1, nil, kT, &eTkf1)
+var sXLXd = f("assessmentArn", &ic9eP, nil, nil, ks, &eXLXd)
+var sbytd = s(&ibytd, &mbytd, nil, kT, &ebytd)
+var s1HT1 = f("assessment", &irCzA, &mrCzA, nil, kT, &e1HT1)
+var sJ694 = s(&iJ694, &mJ694, nil, kT, &eJ694)
+var sfgtG = f("appArn", &ic9eP, nil, nil, ks, &efgtG)
+var srqtF = s(&irqtF, &mrqtF, nil, kT, &erqtF)
+var sodQD = f("app", &iFB7e, &mFB7e, nil, kT, &eodQD)
+var smfPi = s(&imfPi, &mmfPi, nil, kT, &emfPi)
+var sYr5m = f("appArn", &ic9eP, nil, nil, ks, &eYr5m)
+var s9Xht = f("appVersion", &itqDY, nil, nil, ks, &e9Xht)
+var sCDlB = f("id", &ip8XU, nil, nil, ks, &eCDlB)
+var sS0w9 = s(&iS0w9, &mS0w9, nil, kT, &eS0w9)
+var sYmqG = f("appArn", &ic9eP, nil, nil, ks, &eYmqG)
+var s8KUf = f("appVersion", &itqDY, nil, nil, ks, &e8KUf)
+var s1WRl = f("appComponent", &iLW7d, &mLW7d, nil, kT, &e1WRl)
+var s5B28 = s(&i5B28, &m5B28, nil, kT, &e5B28)
+var sr741 = f("appArn", &ic9eP, nil, nil, ks, &er741)
+var sl2wH = f("appVersion", &itqDY, nil, nil, ks, &el2wH)
+var sShNR = s(&iShNR, &mShNR, nil, kT, &eShNR)
+var sSq4A = f("appArn", &ic9eP, nil, nil, ks, &eSq4A)
+var sbXzi = f("appVersion", &itqDY, nil, nil, ks, &ebXzi)
+var sd66D = f("additionalInfo", &i0eN5, &m0eN5, nil, kM, &ed66D)
+var s23Sr = s(&i23Sr, &m23Sr, nil, kT, &e23Sr)
+var skV0i = f("appArn", &ic9eP, nil, nil, ks, &ekV0i)
+var s655Y = f("appVersion", &itqDY, nil, nil, ks, &e655Y)
+var sbOlR = f("resourceName", &iZYsv, nil, nil, ks, &ebOlR)
+var sz9jL = f("logicalResourceId", &iS2a8, &mS2a8, nil, kT, &ez9jL)
+var sMjpZ = f("physicalResourceId", &ifC9p, nil, nil, ks, &eMjpZ)
+var svBob = f("awsRegion", &iWIKK, nil, nil, ks, &evBob)
+var sZK7T = f("awsAccountId", &ijSm3, nil, nil, ks, &eZK7T)
+var suSDQ = s(&iuSDQ, &muSDQ, nil, kT, &euSDQ)
+var sUfxx = f("appArn", &ic9eP, nil, nil, ks, &eUfxx)
+var s8XoZ = f("appVersion", &itqDY, nil, nil, ks, &e8XoZ)
+var saHvg = f("physicalResource", &iA73q, &mA73q, nil, kT, &eaHvg)
+var sER0M = s(&iER0M, &mER0M, nil, kT, &eER0M)
+var sOXmn = f("appArn", &ic9eP, nil, nil, ks, &eOXmn)
+var smyF5 = f("appVersion", &itqDY, nil, nil, ks, &emyF5)
+var sKt7Z = f("resolutionId", &ip8XU, nil, nil, ks, &eKt7Z)
+var sN8PH = s(&iN8PH, &mN8PH, nil, kT, &eN8PH)
+var sSDJT = f("appArn", &ic9eP, nil, nil, ks, &eSDJT)
+var sk09O = f("appVersion", &itqDY, nil, nil, ks, &ek09O)
+var sP1dP = f("resolutionId", &ip8XU, nil, nil, ks, &eP1dP)
+var sgJ4I = f("status", &iZOIa, &mZOIa, nil, ke, &egJ4I)
+var sdrGO = f("errorMessage", &igI13, nil, nil, ks, &edrGO)
+var seHYB = s(&ieHYB, &meHYB, nil, kT, &eeHYB)
+var spxHW = f("appArn", &ic9eP, nil, nil, ks, &epxHW)
+var sinmR = f("appVersion", &itqDY, nil, nil, ks, &einmR)
+var sbrGR = s(&ibrGR, &mbrGR, nil, kT, &ebrGR)
+var slm6R = f("appArn", &ic9eP, nil, nil, ks, &elm6R)
+var sL52V = f("appVersion", &itqDY, nil, nil, ks, &eL52V)
+var sG7tL = f("appTemplateBody", &iVgYo, nil, nil, ks, &eG7tL)
+var sWpYj = s(&iWpYj, &mWpYj, nil, kT, &eWpYj)
+var sW4U2 = f("appArn", &ic9eP, nil, nil, ks, &eW4U2)
+var ssCMA = s(&isCMA, &msCMA, nil, kT, &esCMA)
+var skjcD = f("appArn", &ic9eP, nil, nil, ks, &ekjcD)
+var spI8j = f("appVersion", &itqDY, nil, nil, ks, &epI8j)
+var sfAvc = f("status", &iqhXT, &mqhXT, nil, ke, &efAvc)
+var stNJ9 = f("statusChangeTime", &iPtMB, nil, nil, kt, &etNJ9)
+var sP8BJ = f("errorMessage", &igI13, nil, nil, ks, &eP8BJ)
+var sUKwP = f("errorDetails", &iiseZ, &miseZ, nil, kL, &eUKwP)
+var sXAaM = s(&iXAaM, &mXAaM, nil, kT, &eXAaM)
+var sHD6S = f("metricsExportId", &ip8XU, nil, nil, ks, &eHD6S)
+var s2Gwf = s(&i2Gwf, &m2Gwf, nil, kT, &e2Gwf)
+var sI6OW = f("metricsExportId", &ip8XU, nil, nil, ks, &eI6OW)
+var sPdeJ = f("status", &i0bJc, &m0bJc, nil, ke, &ePdeJ)
+var sZntw = f("exportLocation", &iKK2D, &mKK2D, nil, kT, &eZntw)
+var s5rrR = f("errorMessage", &igI13, nil, nil, ks, &e5rrR)
+var sn5pv = s(&in5pv, &mn5pv, nil, kT, &en5pv)
+var saQT3 = f("policyArn", &ic9eP, nil, nil, ks, &eaQT3)
+var sAwR2 = s(&iAwR2, &mAwR2, nil, kT, &eAwR2)
+var sv8VG = f("policy", &i0WLD, &m0WLD, nil, kT, &ev8VG)
+var sJ3sd = s(&iJ3sd, &mJ3sd, nil, kT, &eJ3sd)
+var sHcEw = f("appArn", &ic9eP, nil, nil, ks, &eHcEw)
+var sSua9 = f("groupingId", &ip8XU, nil, nil, ks, &eSua9)
+var sd7gD = s(&id7gD, &md7gD, nil, kT, &ed7gD)
+var sF1mQ = f("groupingId", &ip8XU, nil, nil, ks, &eF1mQ)
+var sqo2l = f("status", &iKEnd, &mKEnd, nil, ke, &eqo2l)
+var sWi5O = f("errorMessage", &igI13, nil, nil, ks, &eWi5O)
+var stYkW = s(&itYkW, &mtYkW, nil, kT, &etYkW)
+var sFQ0p = f("appArn", &ic9eP, nil, nil, ks, &eFQ0p)
+var sQvCW = f("sourceArns", &iz0F0, &mz0F0, nil, kL, &eQvCW)
+var sgMji = f("terraformSources", &iqndA, &mqndA, nil, kL, &egMji)
+var se3fz = f("importStrategy", &ioKiQ, &moKiQ, nil, ke, &ee3fz)
+var snge3 = f("eksSources", &ivKR7, &mvKR7, nil, kL, &enge3)
+var s0OQJ = s(&i0OQJ, &m0OQJ, nil, kT, &e0OQJ)
+var su7dV = f("appArn", &ic9eP, nil, nil, ks, &eu7dV)
+var syUv6 = f("appVersion", &itqDY, nil, nil, ks, &eyUv6)
+var snTya = f("sourceArns", &iz0F0, &mz0F0, nil, kL, &enTya)
+var s7VwC = f("status", &iqhXT, &mqhXT, nil, ke, &e7VwC)
+var sCdif = f("terraformSources", &iqndA, &mqndA, nil, kL, &eCdif)
+var s6meN = f("eksSources", &ivKR7, &mvKR7, nil, kL, &e6meN)
+var sXfBX = s(&iXfBX, &mXfBX, nil, kT, &eXfBX)
+var sR5r7 = f("assessmentArn", &ic9eP, nil, nil, ks, &eR5r7)
+var soigx = f("nextToken", &iEW8R, nil, nil, ks, &eoigx)
+var s5S0S = f("maxResults", &iXYwW, nil, nil, ki, &e5S0S)
+var sFK70 = s(&iFK70, &mFK70, nil, kT, &eFK70)
+var sGOsZ = f("alarmRecommendations", &iwiWj, &mwiWj, nil, kL, &eGOsZ)
+var sxq4e = f("nextToken", &iEW8R, nil, nil, ks, &exq4e)
+var sUyp6 = s(&iUyp6, &mUyp6, nil, kT, &eUyp6)
+var sWzDv = f("assessmentArn", &ic9eP, nil, nil, ks, &eWzDv)
+var svCTv = f("nextToken", &iEW8R, nil, nil, ks, &evCTv)
+var sf8BL = f("maxResults", &iXYwW, nil, nil, ki, &ef8BL)
+var skJaU = s(&ikJaU, &mkJaU, nil, kT, &ekJaU)
+var sq4uU = f("complianceDrifts", &ieRf2, &meRf2, nil, kL, &eq4uU)
+var s2ZU7 = f("nextToken", &iEW8R, nil, nil, ks, &e2ZU7)
+var sL4Q7 = s(&iL4Q7, &mL4Q7, nil, kT, &eL4Q7)
+var spDfo = f("assessmentArn", &ic9eP, nil, nil, ks, &epDfo)
+var sqR3b = f("nextToken", &iEW8R, nil, nil, ks, &eqR3b)
+var sPK6R = f("maxResults", &iXYwW, nil, nil, ki, &ePK6R)
+var sPC7l = s(&iPC7l, &mPC7l, nil, kT, &ePC7l)
+var srT1r = f("resourceDrifts", &i37Xj, &m37Xj, nil, kL, &erT1r)
+var sRS5T = f("nextToken", &iEW8R, nil, nil, ks, &eRS5T)
+var s9r78 = s(&i9r78, &m9r78, nil, kT, &e9r78)
+var sWgDd = f("appArn", &ic9eP, nil, &t73, ks, &eWgDd)
+var sMXPt = f("assessmentName", &iZYsv, nil, &t74, ks, &eMXPt)
+var survz = f("assessmentStatus", &iLJjA, &mLJjA, &t75, kL, &eurvz)
+var sWYZu = f("complianceStatus", &iLcw6, &mLcw6, &t76, ke, &eWYZu)
+var sWfKl = f("invoker", &iIL4A, &mIL4A, &t77, ke, &eWfKl)
+var sViqZ = f("reverseOrder", &inNXF, nil, &t78, kz, &eViqZ)
+var so1KJ = f("nextToken", &iEW8R, nil, &t79, ks, &eo1KJ)
+var sZTRx = f("maxResults", &iXYwW, nil, &t80, ki, &eZTRx)
+var suQum = s(&iuQum, &muQum, nil, kT, &euQum)
+var sDuCl = f("nextToken", &iEW8R, nil, nil, ks, &eDuCl)
+var s83c7 = f("assessmentSummaries", &iEvPE, &mEvPE, nil, kL, &e83c7)
+var ssEt8 = s(&isEt8, &msEt8, nil, kT, &esEt8)
+var sOYrl = f("nextToken", &iEW8R, nil, nil, ks, &eOYrl)
+var sjmPd = f("maxResults", &iXYwW, nil, nil, ki, &ejmPd)
+var sfFB0 = f("assessmentArn", &ic9eP, nil, nil, ks, &efFB0)
+var sMY8D = s(&iMY8D, &mMY8D, nil, kT, &eMY8D)
+var sw1HI = f("componentCompliances", &ivJYL, &mvJYL, nil, kL, &ew1HI)
+var swPCY = f("nextToken", &iEW8R, nil, nil, ks, &ewPCY)
+var sMCMB = s(&iMCMB, &mMCMB, nil, kT, &eMCMB)
+var sT9Sp = f("assessmentArn", &ic9eP, nil, nil, ks, &eT9Sp)
+var sRzqW = f("nextToken", &iEW8R, nil, nil, ks, &eRzqW)
+var suXDs = f("maxResults", &iXYwW, nil, nil, ki, &euXDs)
+var sMUXl = s(&iMUXl, &mMUXl, nil, kT, &eMUXl)
+var sN95u = f("componentRecommendations", &iOU0T, &mOU0T, nil, kL, &eN95u)
+var s9Ndl = f("nextToken", &iEW8R, nil, nil, ks, &e9Ndl)
+var s1gYi = s(&i1gYi, &m1gYi, nil, kT, &e1gYi)
+var s0Poa = f("appArn", &ic9eP, nil, nil, ks, &e0Poa)
+var sMK3h = f("appVersion", &itqDY, nil, nil, ks, &eMK3h)
+var si4kd = f("nextToken", &iEW8R, nil, nil, ks, &ei4kd)
+var sLu64 = f("maxResults", &iXYwW, nil, nil, ki, &eLu64)
+var szTLR = s(&izTLR, &mzTLR, nil, kT, &ezTLR)
+var siXU8 = f("appInputSources", &i4Ak6, &m4Ak6, nil, kL, &eiXU8)
+var sA7T6 = f("nextToken", &iEW8R, nil, nil, ks, &eA7T6)
+var s9ldX = s(&i9ldX, &m9ldX, nil, kT, &e9ldX)
+var sHc8N = f("nextToken", &iEW8R, nil, &t79, ks, &eHc8N)
+var seThd = f("maxResults", &iXYwW, nil, &t80, ki, &eeThd)
+var sB3C4 = f("name", &iZYsv, nil, &t81, ks, &eB3C4)
+var sRN5Z = f("appArn", &ic9eP, nil, &t73, ks, &eRN5Z)
+var s5RYz = f("fromLastAssessmentTime", &iPtMB, nil, &t82, kt, &e5RYz)
+var sfQ7p = f("toLastAssessmentTime", &iPtMB, nil, &t83, kt, &efQ7p)
+var sC5tg = f("reverseOrder", &inNXF, nil, &t78, kz, &eC5tg)
+var s59U1 = f("awsApplicationArn", &ic9eP, nil, &t84, ks, &e59U1)
+var s0epT = s(&i0epT, &m0epT, nil, kT, &e0epT)
+var soh8Y = f("appSummaries", &i6Aks, &m6Aks, nil, kL, &eoh8Y)
+var sczpz = f("nextToken", &iEW8R, nil, nil, ks, &eczpz)
+var sDy1f = s(&iDy1f, &mDy1f, nil, kT, &eDy1f)
+var sUOEK = f("appArn", &ic9eP, nil, nil, ks, &eUOEK)
+var sE8sQ = f("appVersion", &itqDY, nil, nil, ks, &eE8sQ)
+var sT5y2 = f("nextToken", &iEW8R, nil, nil, ks, &eT5y2)
+var spVvf = f("maxResults", &iXYwW, nil, nil, ki, &epVvf)
+var scrYv = s(&icrYv, &mcrYv, nil, kT, &ecrYv)
+var syyXX = f("appArn", &ic9eP, nil, nil, ks, &eyyXX)
+var sx8yQ = f("appVersion", &itqDY, nil, nil, ks, &ex8yQ)
+var sihJn = f("appComponents", &iSh8P, &mSh8P, nil, kL, &eihJn)
+var ssCN5 = f("nextToken", &iEW8R, nil, nil, ks, &esCN5)
+var sMXYC = s(&iMXYC, &mMXYC, nil, kT, &eMXYC)
+var stdNr = f("appArn", &ic9eP, nil, nil, ks, &etdNr)
+var sswwX = f("appVersion", &itqDY, nil, nil, ks, &eswwX)
+var s3SAv = f("nextToken", &iEW8R, nil, nil, ks, &e3SAv)
+var sMA6Z = f("maxResults", &iXYwW, nil, nil, ki, &eMA6Z)
+var sFPGx = s(&iFPGx, &mFPGx, nil, kT, &eFPGx)
+var sLnj5 = f("resourceMappings", &iHNyG, &mHNyG, nil, kL, &eLnj5)
+var sygyJ = f("nextToken", &iEW8R, nil, nil, ks, &eygyJ)
+var shfsV = s(&ihfsV, &mhfsV, nil, kT, &ehfsV)
+var stL3y = f("appArn", &ic9eP, nil, nil, ks, &etL3y)
+var s2Yb1 = f("appVersion", &itqDY, nil, nil, ks, &e2Yb1)
+var saWgY = f("resolutionId", &ip8XU, nil, nil, ks, &eaWgY)
+var sQLHI = f("nextToken", &iEW8R, nil, nil, ks, &eQLHI)
+var s7ZSW = f("maxResults", &iXYwW, nil, nil, ki, &e7ZSW)
+var sBtOp = s(&iBtOp, &mBtOp, nil, kT, &eBtOp)
+var s7q5Y = f("physicalResources", &iRHZo, &mRHZo, nil, kL, &e7q5Y)
+var srVcv = f("resolutionId", &ip8XU, nil, nil, ks, &erVcv)
+var sm4od = f("nextToken", &iEW8R, nil, nil, ks, &em4od)
+var svO2K = s(&ivO2K, &mvO2K, nil, kT, &evO2K)
+var skNlY = f("appArn", &ic9eP, nil, nil, ks, &ekNlY)
+var sKxv9 = f("nextToken", &iEW8R, nil, nil, ks, &eKxv9)
+var sGKxt = f("maxResults", &iXYwW, nil, nil, ki, &eGKxt)
+var sq690 = f("startTime", &iPtMB, nil, nil, kt, &eq690)
+var sQLGp = f("endTime", &iPtMB, nil, nil, kt, &eQLGp)
+var stHj3 = s(&itHj3, &mtHj3, nil, kT, &etHj3)
+var sbiWq = f("appVersions", &iB8gK, &mB8gK, nil, kL, &ebiWq)
+var sGWpS = f("nextToken", &iEW8R, nil, nil, ks, &eGWpS)
+var smc4k = s(&imc4k, &mmc4k, nil, kT, &emc4k)
+var sT9L4 = f("nextToken", &iEW8R, nil, nil, ks, &eT9L4)
+var stmaQ = f("maxResults", &iXYwW, nil, nil, ki, &etmaQ)
+var sfCtY = f("fields", &i2bHu, &m2bHu, nil, kL, &efCtY)
+var sgXAf = f("dataSource", &ip8XU, nil, nil, ks, &egXAf)
+var s2cna = f("conditions", &iaj3h, &maj3h, nil, kL, &e2cna)
+var sffS0 = f("sorts", &ipp72, &mpp72, nil, kL, &effS0)
+var sWEiD = s(&iWEiD, &mWEiD, nil, kT, &eWEiD)
+var sVZpH = f("rows", &iAghb, &mAghb, nil, kL, &eVZpH)
+var sZ18v = f("nextToken", &iEW8R, nil, nil, ks, &eZ18v)
+var skSSH = s(&ikSSH, &mkSSH, nil, kT, &ekSSH)
+var s7xEM = f("assessmentArn", &ic9eP, nil, &t85, ks, &e7xEM)
+var sQi5v = f("reverseOrder", &inNXF, nil, &t78, kz, &eQi5v)
+var snIuj = f("status", &i2vNA, &m2vNA, &t86, kL, &enIuj)
+var soyuW = f("recommendationTemplateArn", &ic9eP, nil, &t87, ks, &eoyuW)
+var sqxAs = f("name", &iZYsv, nil, &t81, ks, &eqxAs)
+var sasDs = f("nextToken", &iEW8R, nil, &t79, ks, &easDs)
+var sQ1t1 = f("maxResults", &iXYwW, nil, &t80, ki, &eQ1t1)
+var sBAmz = s(&iBAmz, &mBAmz, nil, kT, &eBAmz)
+var sUTTS = f("nextToken", &iEW8R, nil, nil, ks, &eUTTS)
+var s6zPp = f("recommendationTemplates", &iZu2E, &mZu2E, nil, kL, &e6zPp)
+var sI8gQ = s(&iI8gQ, &mI8gQ, nil, kT, &eI8gQ)
+var sDFkR = f("policyName", &iZYsv, nil, &t88, ks, &eDFkR)
+var s9dA5 = f("nextToken", &iEW8R, nil, &t79, ks, &e9dA5)
+var sJDNM = f("maxResults", &iXYwW, nil, &t80, ki, &eJDNM)
+var sLfIT = s(&iLfIT, &mLfIT, nil, kT, &eLfIT)
+var sMzWa = f("resiliencyPolicies", &iavCE, &mavCE, nil, kL, &eMzWa)
+var sv7Ds = f("nextToken", &iEW8R, nil, nil, ks, &ev7Ds)
+var s9x2b = s(&i9x2b, &m9x2b, nil, kT, &e9x2b)
+var sCsvB = f("appArn", &ic9eP, nil, &t73, ks, &eCsvB)
+var s64k6 = f("nextToken", &iEW8R, nil, &t79, ks, &e64k6)
+var sGCdu = f("maxResults", &iXYwW, nil, &t80, ki, &eGCdu)
+var sEQSO = s(&iEQSO, &mEQSO, nil, kT, &eEQSO)
+var szhlg = f("groupingRecommendations", &ikySw, &mkySw, nil, kL, &ezhlg)
+var sTPsm = f("nextToken", &iEW8R, nil, nil, ks, &eTPsm)
+var sYJaJ = s(&iYJaJ, &mYJaJ, nil, kT, &eYJaJ)
+var sC86l = f("nextToken", &iEW8R, nil, nil, ks, &eC86l)
+var s5ioD = f("maxResults", &iXYwW, nil, nil, ki, &e5ioD)
+var s2GI5 = f("assessmentArn", &ic9eP, nil, nil, ks, &e2GI5)
+var sV4cx = s(&iV4cx, &mV4cx, nil, kT, &eV4cx)
+var s9DLd = f("nextToken", &iEW8R, nil, nil, ks, &e9DLd)
+var siIkv = f("sopRecommendations", &ir3xX, &mr3xX, nil, kL, &eiIkv)
+var sE8gq = s(&iE8gq, &mE8gq, nil, kT, &eE8gq)
+var sZY14 = f("nextToken", &iEW8R, nil, &t79, ks, &eZY14)
+var sBv7U = f("maxResults", &iXYwW, nil, &t80, ki, &eBv7U)
+var sxvzh = s(&ixvzh, &mxvzh, nil, kT, &exvzh)
+var sORc6 = f("resiliencyPolicies", &iavCE, &mavCE, nil, kL, &eORc6)
+var sIuPm = f("nextToken", &iEW8R, nil, nil, ks, &eIuPm)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &ic9eP, nil, &t89, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &i3suJ, &m3suJ, &t65, kM, &eHWdi)
+var sR5ae = s(&iR5ae, &mR5ae, nil, kT, &eR5ae)
+var smoO0 = f("nextToken", &iEW8R, nil, nil, ks, &emoO0)
+var sBErJ = f("maxResults", &iXYwW, nil, nil, ki, &eBErJ)
+var s6grG = f("assessmentArn", &ic9eP, nil, nil, ks, &e6grG)
+var sdpoW = s(&idpoW, &mdpoW, nil, kT, &edpoW)
+var sCgtQ = f("nextToken", &iEW8R, nil, nil, ks, &eCgtQ)
+var sbhY8 = f("testRecommendations", &is3EC, &ms3EC, nil, kL, &ebhY8)
+var sYlWK = s(&iYlWK, &mYlWK, nil, kT, &eYlWK)
+var s1VaP = f("appArn", &ic9eP, nil, nil, ks, &e1VaP)
+var sq86J = f("appVersion", &itqDY, nil, nil, ks, &eq86J)
+var sbMvk = f("resolutionId", &ip8XU, nil, nil, ks, &ebMvk)
+var sYJBj = f("nextToken", &iEW8R, nil, nil, ks, &eYJBj)
+var s1zAJ = f("maxResults", &iXYwW, nil, nil, ki, &e1zAJ)
+var sUbGv = s(&iUbGv, &mUbGv, nil, kT, &eUbGv)
+var s7jgq = f("unsupportedResources", &i97Nm, &m97Nm, nil, kL, &e7jgq)
+var sgPZ9 = f("resolutionId", &ip8XU, nil, nil, ks, &egPZ9)
+var sRp1u = f("nextToken", &iEW8R, nil, nil, ks, &eRp1u)
+var sJFGo = s(&iJFGo, &mJFGo, nil, kT, &eJFGo)
+var sr3ug = f("appArn", &ic9eP, nil, nil, ks, &er3ug)
+var sjr4l = f("versionName", &itqDY, nil, nil, ks, &ejr4l)
+var shDwJ = s(&ihDwJ, &mhDwJ, nil, kT, &ehDwJ)
+var smJ59 = f("appArn", &ic9eP, nil, nil, ks, &emJ59)
+var sgvcX = f("appVersion", &itqDY, nil, nil, ks, &egvcX)
+var sQfJT = f("identifier", &ifSkn, nil, nil, kl, &eQfJT)
+var sZ8iw = f("versionName", &itqDY, nil, nil, ks, &eZ8iw)
+var sohaV = s(&iohaV, &mohaV, nil, kT, &eohaV)
+var sLizL = f("appArn", &ic9eP, nil, nil, ks, &eLizL)
+var sOs5n = f("appTemplateBody", &iVgYo, nil, nil, ks, &eOs5n)
+var stnk7 = s(&itnk7, &mtnk7, nil, kT, &etnk7)
+var sofF2 = f("appArn", &ic9eP, nil, nil, ks, &eofF2)
+var sWuO3 = f("appVersion", &itqDY, nil, nil, ks, &eWuO3)
+var snyzA = s(&inyzA, &mnyzA, nil, kT, &enyzA)
+var st1Mu = f("appArn", &ic9eP, nil, nil, ks, &et1Mu)
+var srtIg = f("entries", &imeq5, &mmeq5, nil, kL, &ertIg)
+var sG4RM = s(&iG4RM, &mG4RM, nil, kT, &eG4RM)
+var sobSj = f("appArn", &ic9eP, nil, nil, ks, &eobSj)
+var sMNRv = f("failedEntries", &i9HD4, &m9HD4, nil, kL, &eMNRv)
+var sySfz = s(&iySfz, &mySfz, nil, kT, &eySfz)
+var sWh3D = f("appArn", &ic9eP, nil, nil, ks, &eWh3D)
+var s17EL = f("resourceNames", &ifDyK, &mfDyK, nil, kL, &e17EL)
+var snoKy = f("logicalStackNames", &i9I9W, &m9I9W, nil, kL, &enoKy)
+var seltt = f("appRegistryAppNames", &ifDyK, &mfDyK, nil, kL, &eeltt)
+var s98Va = f("resourceGroupNames", &ifDyK, &mfDyK, nil, kL, &e98Va)
+var s2Cgd = f("terraformSourceNames", &i9I9W, &m9I9W, nil, kL, &e2Cgd)
+var sksT3 = f("eksSourceNames", &i9I9W, &m9I9W, nil, kL, &eksT3)
+var sRAy5 = s(&iRAy5, &mRAy5, nil, kT, &eRAy5)
+var sDo8e = f("appArn", &ic9eP, nil, nil, ks, &eDo8e)
+var s45Wt = f("appVersion", &itqDY, nil, nil, ks, &e45Wt)
+var sNzAE = s(&iNzAE, &mNzAE, nil, kT, &eNzAE)
+var s1wbm = f("appArn", &ic9eP, nil, nil, ks, &e1wbm)
+var sz3KG = f("appVersion", &itqDY, nil, nil, ks, &ez3KG)
+var sFY5f = s(&iFY5f, &mFY5f, nil, kT, &eFY5f)
+var sxT7z = f("appArn", &ic9eP, nil, nil, ks, &exT7z)
+var sNNUJ = f("appVersion", &itqDY, nil, nil, ks, &eNNUJ)
+var sqhCE = f("resolutionId", &ip8XU, nil, nil, ks, &eqhCE)
+var sEs1n = f("status", &iZOIa, &mZOIa, nil, ke, &eEs1n)
+var sHErE = s(&iHErE, &mHErE, nil, kT, &eHErE)
+var sp65b = f("appArn", &ic9eP, nil, nil, ks, &ep65b)
+var smLuv = f("appVersion", &itqDY, nil, nil, ks, &emLuv)
+var sdPvt = f("assessmentName", &iZYsv, nil, nil, ks, &edPvt)
+var sn1NG = f("clientToken", &iMQq9, nil, nil, ks, &en1NG)
+var s6wLQ = f("tags", &i3suJ, &m3suJ, &t65, kM, &e6wLQ)
+var sDme4 = s(&iDme4, &mDme4, nil, kT, &eDme4)
+var sJceu = f("assessment", &irCzA, &mrCzA, nil, kT, &eJceu)
+var s9atq = s(&i9atq, &m9atq, nil, kT, &e9atq)
+var s53jx = f("bucketName", &iZYsv, nil, nil, ks, &e53jx)
+var s7WXT = f("clientToken", &iMQq9, nil, nil, ks, &e7WXT)
+var s8LC5 = s(&i8LC5, &m8LC5, nil, kT, &e8LC5)
+var sYQfR = f("metricsExportId", &ip8XU, nil, nil, ks, &eYQfR)
+var s6jP8 = f("status", &i0bJc, &m0bJc, nil, ke, &e6jP8)
+var sqFgf = s(&iqFgf, &mqFgf, nil, kT, &eqFgf)
+var sMPSA = f("appArn", &ic9eP, nil, nil, ks, &eMPSA)
+var sNdBK = s(&iNdBK, &mNdBK, nil, kT, &eNdBK)
+var sWKnN = f("appArn", &ic9eP, nil, nil, ks, &eWKnN)
+var s6leH = f("groupingId", &ip8XU, nil, nil, ks, &e6leH)
+var s2ofy = f("status", &iKEnd, &mKEnd, nil, ke, &e2ofy)
+var sgIbi = f("errorMessage", &igI13, nil, nil, ks, &egIbi)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &ic9eP, nil, &t89, ks, &eyYnI)
+var sTwZT = f("tags", &i3suJ, &m3suJ, &t65, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &ic9eP, nil, &t89, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t90, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var s2dtg = s(&i2dtg, &m2dtg, nil, kT, &e2dtg)
+var sJrgz = f("appArn", &ic9eP, nil, nil, ks, &eJrgz)
+var spcRG = f("description", &iRNTb, nil, nil, ks, &epcRG)
+var sAiDx = f("policyArn", &ic9eP, nil, nil, ks, &eAiDx)
+var sSjmi = f("clearResiliencyPolicyArn", &inNXF, nil, nil, kz, &eSjmi)
+var sHhaW = f("assessmentSchedule", &i0z0J, &m0z0J, nil, ke, &eHhaW)
+var sM4I1 = f("permissionModel", &iB403, &mB403, nil, kT, &eM4I1)
+var sxl33 = f("eventSubscriptions", &ilaqT, &mlaqT, nil, kL, &exl33)
+var sBTBF = s(&iBTBF, &mBTBF, nil, kT, &eBTBF)
+var sdEkT = f("app", &iFB7e, &mFB7e, nil, kT, &edEkT)
+var sHe9Z = s(&iHe9Z, &mHe9Z, nil, kT, &eHe9Z)
+var sR3Tp = f("appArn", &ic9eP, nil, nil, ks, &eR3Tp)
+var sQ6p6 = f("id", &ip8XU, nil, nil, ks, &eQ6p6)
+var smm5H = f("name", &ip8XU, nil, nil, ks, &emm5H)
+var sFgar = f("type", &ip8XU, nil, nil, ks, &eFgar)
+var sTa9q = f("additionalInfo", &i0eN5, &m0eN5, nil, kM, &eTa9q)
+var sS9JK = s(&iS9JK, &mS9JK, nil, kT, &eS9JK)
+var sYrye = f("appArn", &ic9eP, nil, nil, ks, &eYrye)
+var st6b4 = f("appVersion", &itqDY, nil, nil, ks, &et6b4)
+var sPbqb = f("appComponent", &iLW7d, &mLW7d, nil, kT, &ePbqb)
+var srDzn = s(&irDzn, &mrDzn, nil, kT, &erDzn)
+var sTHzy = f("appArn", &ic9eP, nil, nil, ks, &eTHzy)
+var s8ED1 = f("additionalInfo", &i0eN5, &m0eN5, nil, kM, &e8ED1)
+var sUjgz = s(&iUjgz, &mUjgz, nil, kT, &eUjgz)
+var s8CzU = f("appArn", &ic9eP, nil, nil, ks, &e8CzU)
+var sxw8w = f("appVersion", &itqDY, nil, nil, ks, &exw8w)
+var slVyj = f("additionalInfo", &i0eN5, &m0eN5, nil, kM, &elVyj)
+var sRqcU = s(&iRqcU, &mRqcU, nil, kT, &eRqcU)
+var s7s1v = f("appArn", &ic9eP, nil, nil, ks, &e7s1v)
+var s4iru = f("resourceName", &iZYsv, nil, nil, ks, &e4iru)
+var s7ylU = f("logicalResourceId", &iS2a8, &mS2a8, nil, kT, &e7ylU)
+var syqv9 = f("physicalResourceId", &ifC9p, nil, nil, ks, &eyqv9)
+var s8jB7 = f("awsRegion", &iWIKK, nil, nil, ks, &e8jB7)
+var sVuvG = f("awsAccountId", &ijSm3, nil, nil, ks, &eVuvG)
+var sUC7b = f("resourceType", &ip8XU, nil, nil, ks, &eUC7b)
+var sUPKu = f("appComponents", &ieUdf, &meUdf, nil, kL, &eUPKu)
+var sOxCq = f("additionalInfo", &i0eN5, &m0eN5, nil, kM, &eOxCq)
+var sw1lD = f("excluded", &inNXF, nil, nil, kz, &ew1lD)
+var snYBY = s(&inYBY, &mnYBY, nil, kT, &enYBY)
+var sXozc = f("appArn", &ic9eP, nil, nil, ks, &eXozc)
+var s32d2 = f("appVersion", &itqDY, nil, nil, ks, &e32d2)
+var sWQEO = f("physicalResource", &iA73q, &mA73q, nil, kT, &eWQEO)
+var sg7ok = s(&ig7ok, &mg7ok, nil, kT, &eg7ok)
+var sBOnR = f("policyArn", &ic9eP, nil, nil, ks, &eBOnR)
+var sxGVN = f("policyName", &iZYsv, nil, nil, ks, &exGVN)
+var s0LoJ = f("policyDescription", &iRNTb, nil, nil, ks, &e0LoJ)
+var sYrHR = f("dataLocationConstraint", &iomJf, &momJf, nil, ke, &eYrHR)
+var s0zmf = f("tier", &i2pEM, &m2pEM, nil, ke, &e0zmf)
+var sssul = f("policy", &iOh7t, &mOh7t, nil, kM, &essul)
+var sQRu5 = s(&iQRu5, &mQRu5, nil, kT, &eQRu5)
+var st7qV = f("policy", &i0WLD, &m0WLD, nil, kT, &et7qV)
+
+var AcceptResourceGroupingRecommendations = &sDiqc
+
+var AddDraftAppVersionResourceMappings = &sGPcA
+
+var BatchUpdateRecommendationStatus = &saH7L
+
+var CreateApp = &sVXRk
+
+var CreateAppVersionAppComponent = &sNQ0z
+
+var CreateAppVersionResource = &sakR2
+
+var CreateRecommendationTemplate = &seCMA
+
+var CreateResiliencyPolicy = &sQNa9
+
+var DeleteApp = &sdy5w
+
+var DeleteAppAssessment = &sJdes
+
+var DeleteAppInputSource = &sc1W8
+
+var DeleteAppVersionAppComponent = &sV8Qd
+
+var DeleteAppVersionResource = &sEMfc
+
+var DeleteRecommendationTemplate = &s4EEn
+
+var DeleteResiliencyPolicy = &ss6Sd
+
+var DescribeApp = &sPJlf
+
+var DescribeAppAssessment = &svFJR
+
+var DescribeAppVersion = &sChK1
+
+var DescribeAppVersionAppComponent = &swgcC
+
+var DescribeAppVersionResource = &sIxrF
+
+var DescribeAppVersionResourcesResolutionStatus = &sJFCL
+
+var DescribeAppVersionTemplate = &suMV7
+
+var DescribeDraftAppVersionResourcesImportStatus = &s1JhD
+
+var DescribeMetricsExport = &sIADp
+
+var DescribeResiliencyPolicy = &sw3zb
+
+var DescribeResourceGroupingRecommendationTask = &sBMJI
+
+var ImportResourcesToDraftAppVersion = &sFFcW
+
+var ListAlarmRecommendations = &sceA2
+
+var ListAppAssessmentComplianceDrifts = &sbBOf
+
+var ListAppAssessmentResourceDrifts = &spg1x
+
+var ListAppAssessments = &s2dko
+
+var ListAppComponentCompliances = &s831Z
+
+var ListAppComponentRecommendations = &sosia
+
+var ListAppInputSources = &s3NzR
+
+var ListApps = &soCHN
+
+var ListAppVersionAppComponents = &sRKTt
+
+var ListAppVersionResourceMappings = &soM3c
+
+var ListAppVersionResources = &sBTY1
+
+var ListAppVersions = &snNBp
+
+var ListMetrics = &sV11s
+
+var ListRecommendationTemplates = &scae1
+
+var ListResiliencyPolicies = &snvOe
+
+var ListResourceGroupingRecommendations = &sMYMz
+
+var ListSopRecommendations = &sAtOd
+
+var ListSuggestedResiliencyPolicies = &sldOo
+
+var ListTagsForResource = &sM9Sf
+
+var ListTestRecommendations = &shIRV
+
+var ListUnsupportedAppVersionResources = &sQVfx
+
+var PublishAppVersion = &ssflQ
+
+var PutDraftAppVersionTemplate = &sdV9f
+
+var RejectResourceGroupingRecommendations = &sDlrI
+
+var RemoveDraftAppVersionResourceMappings = &sX8Yd
+
+var ResolveAppVersionResources = &snYnn
+
+var StartAppAssessment = &siWhX
+
+var StartMetricsExport = &slPxr
+
+var StartResourceGroupingRecommendationTask = &siYwZ
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateApp = &seHux
+
+var UpdateAppVersion = &sFpdB
+
+var UpdateAppVersionAppComponent = &s1jrX
+
+var UpdateAppVersionResource = &sRYPs
+
+var UpdateResiliencyPolicy = &sH4ja
+
+var _AwsResilienceHub = &sHAJX
+
+var _AcceptGroupingRecommendationEntries = &sqkDe
+var _AcceptGroupingRecommendationEntries_member = &s7XOl
+
+var AcceptGroupingRecommendationEntry = &s7evv
+var AcceptGroupingRecommendationEntry_groupingRecommendationId = &sbwDt
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _AdditionalInfoMap = &s0eN5
+var _AdditionalInfoMap_key = &svXIG
+var _AdditionalInfoMap_value = &sqRsu
+
+var _AdditionalInfoValueList = &s0ihC
+var _AdditionalInfoValueList_member = &sbqXS
+
+var Alarm = &sBmXJ
+var Alarm_alarmArn = &sbfIM
+var Alarm_source = &sKqU8
+
+var AlarmRecommendation = &snuMS
+var AlarmRecommendation_recommendationId = &sZA1q
+var AlarmRecommendation_referenceId = &swrL2
+var AlarmRecommendation_name = &sL69W
+var AlarmRecommendation_description = &sSd4N
+var AlarmRecommendation_type = &sZyX3
+var AlarmRecommendation_appComponentName = &sK07Q
+var AlarmRecommendation_items = &s68HY
+var AlarmRecommendation_prerequisite = &s2DBj
+var AlarmRecommendation_appComponentNames = &sYhqF
+var AlarmRecommendation_recommendationStatus = &sh7XA
+
+var _AlarmRecommendationList = &swiWj
+var _AlarmRecommendationList_member = &sHUmL
+
+var _AlarmReferenceIdList = &sZRHj
+var _AlarmReferenceIdList_member = &sPaoh
+
+var AlarmType = &su1w9
+var AlarmType_METRIC = &sTmOE
+var AlarmType_COMPOSITE = &sZgk8
+var AlarmType_CANARY = &sgsnE
+var AlarmType_LOGS = &st31v
+var AlarmType_EVENT = &sgZhd
+
+var App = &sFB7e
+var App_appArn = &sguNL
+var App_name = &sed75
+var App_description = &st2Uv
+var App_policyArn = &sSlMG
+var App_creationTime = &sZWuh
+var App_status = &sVI6O
+var App_complianceStatus = &s3sj7
+var App_lastAppComplianceEvaluationTime = &shown
+var App_resiliencyScore = &sE04w
+var App_lastResiliencyScoreEvaluationTime = &s8piC
+var App_tags = &syrwB
+var App_assessmentSchedule = &sA2ts
+var App_permissionModel = &sz3Pm
+var App_eventSubscriptions = &sEHPo
+var App_driftStatus = &s4CZc
+var App_lastDriftEvaluationTime = &sDPVb
+var App_rtoInSecs = &szkO9
+var App_rpoInSecs = &seyiI
+var App_awsApplicationArn = &svJq8
+
+var AppAssessment = &srCzA
+var AppAssessment_appArn = &sviKB
+var AppAssessment_appVersion = &s7MkW
+var AppAssessment_invoker = &sjupq
+var AppAssessment_cost = &sHqG8
+var AppAssessment_resiliencyScore = &sZS4v
+var AppAssessment_compliance = &sVdHh
+var AppAssessment_complianceStatus = &sb9Ti
+var AppAssessment_assessmentStatus = &sWPgX
+var AppAssessment_startTime = &sPr3s
+var AppAssessment_endTime = &saA9U
+var AppAssessment_message = &sUvuU
+var AppAssessment_assessmentName = &s9GfB
+var AppAssessment_assessmentArn = &sH2o6
+var AppAssessment_policy = &slF2j
+var AppAssessment_tags = &skGfk
+var AppAssessment_resourceErrorsDetails = &st9YM
+var AppAssessment_versionName = &s4dgi
+var AppAssessment_driftStatus = &slxm3
+var AppAssessment_summary = &sWr4Q
+
+var AppAssessmentScheduleType = &s0z0J
+var AppAssessmentScheduleType_DISABLED = &s8XGJ
+var AppAssessmentScheduleType_DAILY = &slIyo
+
+var AppAssessmentSummary = &sicQG
+var AppAssessmentSummary_appArn = &sk0qD
+var AppAssessmentSummary_appVersion = &swEBB
+var AppAssessmentSummary_assessmentStatus = &s285D
+var AppAssessmentSummary_invoker = &sCx4L
+var AppAssessmentSummary_startTime = &sGkFK
+var AppAssessmentSummary_endTime = &sgpvA
+var AppAssessmentSummary_message = &sTPZR
+var AppAssessmentSummary_assessmentName = &s68ji
+var AppAssessmentSummary_assessmentArn = &sVK3Q
+var AppAssessmentSummary_complianceStatus = &syI5e
+var AppAssessmentSummary_cost = &sgTHt
+var AppAssessmentSummary_resiliencyScore = &sV7pI
+var AppAssessmentSummary_versionName = &sTrXX
+var AppAssessmentSummary_driftStatus = &sEOgp
+
+var _AppAssessmentSummaryList = &sEvPE
+var _AppAssessmentSummaryList_member = &sU70D
+
+var AppComplianceStatusType = &sDG6F
+var AppComplianceStatusType_POLICY_BREACHED = &shwvy
+var AppComplianceStatusType_POLICY_MET = &ssaQu
+var AppComplianceStatusType_NOT_ASSESSED = &s22N5
+var AppComplianceStatusType_CHANGES_DETECTED = &shuIF
+var AppComplianceStatusType_NOT_APPLICABLE = &swIHH
+var AppComplianceStatusType_MISSING_POLICY = &sRKwa
+
+var AppComponent = &sLW7d
+var AppComponent_name = &sGuFF
+var AppComponent_type = &sOhRK
+var AppComponent_id = &syOOT
+var AppComponent_additionalInfo = &sgop8
+
+var AppComponentCompliance = &sbAsW
+var AppComponentCompliance_cost = &szrMP
+var AppComponentCompliance_appComponentName = &sQawa
+var AppComponentCompliance_compliance = &syrfk
+var AppComponentCompliance_message = &sE4DI
+var AppComponentCompliance_status = &sDkZ5
+var AppComponentCompliance_resiliencyScore = &sinRO
+
+var _AppComponentList = &sSh8P
+var _AppComponentList_member = &sBKqf
+
+var _AppComponentNameList = &seUdf
+var _AppComponentNameList_member = &sKXbV
+
+var AppDriftStatusType = &spy7S
+var AppDriftStatusType_NOT_CHECKED = &syNVp
+var AppDriftStatusType_NOT_DETECTED = &sAZGN
+var AppDriftStatusType_DETECTED = &sH67a
+
+var AppInputSource = &sGaQ6
+var AppInputSource_sourceName = &sJSUB
+var AppInputSource_importType = &sjbLS
+var AppInputSource_sourceArn = &sg6El
+var AppInputSource_terraformSource = &sSQB6
+var AppInputSource_resourceCount = &sI4dh
+var AppInputSource_eksSourceClusterNamespace = &sukDb
+
+var _AppInputSourceList = &s4Ak6
+var _AppInputSourceList_member = &sPoUU
+
+var AppStatusType = &s8Gin
+var AppStatusType_ACTIVE = &sX75R
+var AppStatusType_DELETING = &sjgqs
+
+var AppSummary = &sea7O
+var AppSummary_appArn = &snDwQ
+var AppSummary_name = &s4n0T
+var AppSummary_description = &sdeBn
+var AppSummary_creationTime = &s0stI
+var AppSummary_complianceStatus = &spXks
+var AppSummary_resiliencyScore = &sHjQ1
+var AppSummary_assessmentSchedule = &svFOH
+var AppSummary_status = &suE6L
+var AppSummary_driftStatus = &s8sPl
+var AppSummary_lastAppComplianceEvaluationTime = &sQaXj
+var AppSummary_rtoInSecs = &secVu
+var AppSummary_rpoInSecs = &somvm
+var AppSummary_awsApplicationArn = &sVfqI
+
+var _AppSummaryList = &s6Aks
+var _AppSummaryList_member = &syp5o
+
+var _AppTemplateBody = &sVgYo
+
+var _AppVersionList = &sB8gK
+var _AppVersionList_member = &siABZ
+
+var AppVersionSummary = &sn99j
+var AppVersionSummary_appVersion = &smnBo
+var AppVersionSummary_identifier = &szp8Z
+var AppVersionSummary_creationTime = &sB4E6
+var AppVersionSummary_versionName = &skUtR
+
+var _Arn = &sc9eP
+
+var _ArnList = &sz0F0
+var _ArnList_member = &sJcM8
+
+var _AssessmentCompliance = &sZiBi
+var _AssessmentCompliance_key = &sowQ2
+var _AssessmentCompliance_value = &srsgh
+
+var AssessmentInvoker = &sIL4A
+var AssessmentInvoker_USER = &sYNVP
+var AssessmentInvoker_SYSTEM = &sZCOM
+
+var AssessmentRiskRecommendation = &sh8sQ
+var AssessmentRiskRecommendation_risk = &sVpsg
+var AssessmentRiskRecommendation_recommendation = &sSVSv
+var AssessmentRiskRecommendation_appComponents = &s26bA
+
+var _AssessmentRiskRecommendationList = &sJgqN
+var _AssessmentRiskRecommendationList_member = &sNTMI
+
+var AssessmentStatus = &sTvkb
+var AssessmentStatus_PENDING = &s7BLT
+var AssessmentStatus_INPROGRESS = &sptIt
+var AssessmentStatus_FAILED = &sx21O
+var AssessmentStatus_SUCCESS = &sFBq2
+
+var _AssessmentStatusList = &sLJjA
+var _AssessmentStatusList_member = &sqO77
+
+var AssessmentSummary = &sDAXC
+var AssessmentSummary_summary = &sfb8F
+var AssessmentSummary_riskRecommendations = &sKH5M
+
+var _AwsRegion = &sWIKK
+
+var _BatchUpdateRecommendationStatusFailedEntries = &sn3H1
+var _BatchUpdateRecommendationStatusFailedEntries_member = &sy8bN
+
+var BatchUpdateRecommendationStatusFailedEntry = &s7sn3
+var BatchUpdateRecommendationStatusFailedEntry_entryId = &srN4H
+var BatchUpdateRecommendationStatusFailedEntry_errorMessage = &sf9SZ
+
+var _BatchUpdateRecommendationStatusSuccessfulEntries = &stQaz
+var _BatchUpdateRecommendationStatusSuccessfulEntries_member = &sdoVd
+
+var BatchUpdateRecommendationStatusSuccessfulEntry = &sUwIe
+var BatchUpdateRecommendationStatusSuccessfulEntry_entryId = &sp6Ct
+var BatchUpdateRecommendationStatusSuccessfulEntry_referenceId = &soQB9
+var BatchUpdateRecommendationStatusSuccessfulEntry_item = &sD8kp
+var BatchUpdateRecommendationStatusSuccessfulEntry_excluded = &sSNWN
+var BatchUpdateRecommendationStatusSuccessfulEntry_appComponentId = &sUjso
+var BatchUpdateRecommendationStatusSuccessfulEntry_excludeReason = &sYp8D
+
+var _BooleanOptional = &snNXF
+
+var _ClientToken = &sMQq9
+
+var ComplianceDrift = &sfQOJ
+var ComplianceDrift_entityId = &sYOyD
+var ComplianceDrift_entityType = &sN3Af
+var ComplianceDrift_driftType = &sk3ia
+var ComplianceDrift_appId = &sqpqg
+var ComplianceDrift_appVersion = &sLjKk
+var ComplianceDrift_expectedReferenceId = &sUcL3
+var ComplianceDrift_expectedValue = &sQsUj
+var ComplianceDrift_actualReferenceId = &spAoa
+var ComplianceDrift_actualValue = &szY3b
+var ComplianceDrift_diffType = &sm6C8
+
+var _ComplianceDriftList = &seRf2
+var _ComplianceDriftList_member = &ssF4P
+
+var ComplianceStatus = &sLcw6
+var ComplianceStatus_POLICY_BREACHED = &sJ1L7
+var ComplianceStatus_POLICY_MET = &sFely
+var ComplianceStatus_NOT_APPLICABLE = &ss1aY
+var ComplianceStatus_MISSING_POLICY = &sA5zT
+
+var _ComponentCompliancesList = &svJYL
+var _ComponentCompliancesList_member = &sRQ5e
+
+var ComponentRecommendation = &sjHlk
+var ComponentRecommendation_appComponentName = &sEuvV
+var ComponentRecommendation_recommendationStatus = &sXsAV
+var ComponentRecommendation_configRecommendations = &shKjA
+
+var _ComponentRecommendationList = &sOU0T
+var _ComponentRecommendationList_member = &stQEJ
+
+var Condition = &srMfe
+var Condition_field = &s9AaE
+var Condition_operator = &sEi86
+var Condition_value = &snf0w
+
+var _ConditionList = &saj3h
+var _ConditionList_member = &slcwz
+
+var ConditionOperatorType = &shSwb
+var ConditionOperatorType_EQUALS = &s3136
+var ConditionOperatorType_NOT_EQUALS = &ss5uF
+var ConditionOperatorType_GREATER_THEN = &sLpc4
+var ConditionOperatorType_GREATER_OR_EQUALS = &suedo
+var ConditionOperatorType_LESS_THEN = &soysg
+var ConditionOperatorType_LESS_OR_EQUALS = &sqjjT
+
+var ConfigRecommendation = &sNMVi
+var ConfigRecommendation_cost = &siL5p
+var ConfigRecommendation_appComponentName = &sge6T
+var ConfigRecommendation_compliance = &sAyKH
+var ConfigRecommendation_recommendationCompliance = &sxy5C
+var ConfigRecommendation_optimizationType = &smmkA
+var ConfigRecommendation_name = &sPioo
+var ConfigRecommendation_description = &s9Fwo
+var ConfigRecommendation_suggestedChanges = &sRaHe
+var ConfigRecommendation_haArchitecture = &s12AI
+var ConfigRecommendation_referenceId = &svMF4
+
+var _ConfigRecommendationList = &sIexX
+var _ConfigRecommendationList_member = &sGXhv
+
+var ConfigRecommendationOptimizationType = &sGUwZ
+var ConfigRecommendationOptimizationType_LEAST_COST = &syAre
+var ConfigRecommendationOptimizationType_LEAST_CHANGE = &s2IlR
+var ConfigRecommendationOptimizationType_BEST_AZ_RECOVERY = &sCsHx
+var ConfigRecommendationOptimizationType_LEAST_ERRORS = &sfOLb
+var ConfigRecommendationOptimizationType_BEST_ATTAINABLE = &sRtHu
+var ConfigRecommendationOptimizationType_BEST_REGION_RECOVERY = &sVUY0
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+
+var Cost = &sWhf7
+var Cost_amount = &shql2
+var Cost_currency = &svyuU
+var Cost_frequency = &sCt0v
+
+var CostFrequency = &sbR7A
+var CostFrequency_HOURLY = &syDpC
+var CostFrequency_DAILY = &srrpO
+var CostFrequency_MONTHLY = &sMavu
+var CostFrequency_YEARLY = &sEdH4
+
+var _CurrencyCode = &squlV
+
+var _CustomerId = &sjSm3
+
+var DataLocationConstraint = &somJf
+var DataLocationConstraint_ANY_LOCATION = &sTbS3
+var DataLocationConstraint_SAME_CONTINENT = &sNATz
+var DataLocationConstraint_SAME_COUNTRY = &snhZA
+
+var DifferenceType = &sENKO
+var DifferenceType_NOT_EQUAL = &s0F03
+var DifferenceType_ADDED = &sjR8i
+var DifferenceType_REMOVED = &svfLi
+
+var DisruptionCompliance = &skJA4
+var DisruptionCompliance_achievableRtoInSecs = &sQegk
+var DisruptionCompliance_currentRtoInSecs = &slqIe
+var DisruptionCompliance_rtoReferenceId = &s4Ntl
+var DisruptionCompliance_rtoDescription = &sVbb6
+var DisruptionCompliance_currentRpoInSecs = &szbVH
+var DisruptionCompliance_rpoReferenceId = &s6hWi
+var DisruptionCompliance_rpoDescription = &sbB3d
+var DisruptionCompliance_complianceStatus = &slXKj
+var DisruptionCompliance_achievableRpoInSecs = &s5ohB
+var DisruptionCompliance_message = &scAUY
+
+var _DisruptionPolicy = &sOh7t
+var _DisruptionPolicy_key = &sIhmc
+var _DisruptionPolicy_value = &s8iBw
+
+var _DisruptionResiliencyScore = &sAjuB
+var _DisruptionResiliencyScore_key = &shSMI
+var _DisruptionResiliencyScore_value = &sVX0o
+
+var DisruptionType = &sSZPV
+var DisruptionType_SOFTWARE = &ssJ51
+var DisruptionType_HARDWARE = &sUjJR
+var DisruptionType_AZ = &sI7YL
+var DisruptionType_REGION = &sXlLe
+
+var _DocumentName = &s2euI
+
+var _Double = &sy7ad
+
+var DriftStatus = &suzUU
+var DriftStatus_NOT_CHECKED = &smHel
+var DriftStatus_NOT_DETECTED = &saOL5
+var DriftStatus_DETECTED = &sQcI1
+
+var DriftType = &sTOGi
+var DriftType_APPLICATION_COMPLIANCE = &sEmXM
+var DriftType_APP_COMPONENT_RESILIENCY_COMPLIANCE_STATUS = &sCT83
+
+var _EksNamespace = &sjIDT
+
+var _EksNamespaceList = &sP3oT
+var _EksNamespaceList_member = &s64Tj
+
+var EksSource = &sC3DN
+var EksSource_eksClusterArn = &shu6f
+var EksSource_namespaces = &s3u8m
+
+var EksSourceClusterNamespace = &s3ERU
+var EksSourceClusterNamespace_eksClusterArn = &sIpb4
+var EksSourceClusterNamespace_namespace = &spltV
+
+var _EksSourceList = &svKR7
+var _EksSourceList_member = &sUXnL
+
+var _EntityDescription = &sRNTb
+
+var _EntityId = &sD6Hj
+
+var _EntityName = &sZYsv
+
+var _EntityName255 = &s2pYk
+
+var _EntityNameList = &sfDyK
+var _EntityNameList_member = &suEGj
+
+var _EntityVersion = &stqDY
+
+var ErrorDetail = &sIqub
+var ErrorDetail_errorMessage = &siOzH
+
+var _ErrorDetailList = &siseZ
+var _ErrorDetailList_member = &s33cS
+
+var _ErrorMessage = &suPT3
+
+var EstimatedCostTier = &svnHP
+var EstimatedCostTier_L1 = &sAB4q
+var EstimatedCostTier_L2 = &sYaoj
+var EstimatedCostTier_L3 = &sWiu2
+var EstimatedCostTier_L4 = &sL7ns
+
+var EventSubscription = &sbgbR
+var EventSubscription_name = &s78XN
+var EventSubscription_eventType = &sffml
+var EventSubscription_snsTopicArn = &sIspI
+
+var _EventSubscriptionList = &slaqT
+var _EventSubscriptionList_member = &sYiGp
+
+var EventType = &sTc7z
+var EventType_SCHEDULED_ASSESSMENT_FAILURE = &sKNF7
+var EventType_DRIFT_DETECTED = &sJ6yg
+
+var ExcludeRecommendationReason = &soPCz
+var ExcludeRecommendationReason_ALREADY_IMPLEMENTED = &sxNhF
+var ExcludeRecommendationReason_NOT_RELEVANT = &s0etS
+var ExcludeRecommendationReason_COMPLEXITY_OF_IMPLEMENTATION = &sgIlQ
+
+var Experiment = &scJ6d
+var Experiment_experimentArn = &sVTUC
+var Experiment_experimentTemplateId = &sGddV
+
+var _FailedGroupingRecommendationEntries = &s9HD4
+var _FailedGroupingRecommendationEntries_member = &sj8lX
+
+var FailedGroupingRecommendationEntry = &sweAg
+var FailedGroupingRecommendationEntry_groupingRecommendationId = &sTML0
+var FailedGroupingRecommendationEntry_errorMessage = &s9uJ0
+
+var FailurePolicy = &sb0jp
+var FailurePolicy_rtoInSecs = &sXkyD
+var FailurePolicy_rpoInSecs = &semXP
+
+var Field = &sJTOD
+var Field_name = &sTwsC
+var Field_aggregation = &sP5qX
+
+var FieldAggregationType = &sFfJw
+var FieldAggregationType_MIN = &sgtrv
+var FieldAggregationType_MAX = &sYoI0
+var FieldAggregationType_SUM = &sfD7W
+var FieldAggregationType_AVG = &sbP0c
+var FieldAggregationType_COUNT = &spEiR
+
+var _FieldList = &s2bHu
+var _FieldList_member = &sCK4G
+
+var GroupingAppComponent = &sqaC1
+var GroupingAppComponent_appComponentId = &sNx98
+var GroupingAppComponent_appComponentType = &sqmou
+var GroupingAppComponent_appComponentName = &sDGKT
+
+var GroupingRecommendation = &so9jV
+var GroupingRecommendation_groupingRecommendationId = &sWPXD
+var GroupingRecommendation_groupingAppComponent = &s3sxn
+var GroupingRecommendation_resources = &s9ZLx
+var GroupingRecommendation_score = &s8UeL
+var GroupingRecommendation_recommendationReasons = &szJje
+var GroupingRecommendation_status = &sCbWN
+var GroupingRecommendation_confidenceLevel = &sDBpy
+var GroupingRecommendation_creationTime = &sZc5q
+var GroupingRecommendation_rejectionReason = &svgWa
+
+var GroupingRecommendationConfidenceLevel = &sMgzd
+var GroupingRecommendationConfidenceLevel_HIGH = &s5NUh
+var GroupingRecommendationConfidenceLevel_MEDIUM = &sZHja
+
+var _GroupingRecommendationList = &skySw
+var _GroupingRecommendationList_member = &sZQ7o
+
+var GroupingRecommendationRejectionReason = &s8Foh
+var GroupingRecommendationRejectionReason_DISTINCT_BUSINESS_PURPOSE = &sVnsC
+var GroupingRecommendationRejectionReason_SEPARATE_DATA_CONCERN = &sUiA2
+var GroupingRecommendationRejectionReason_DISTINCT_USER_GROUP_HANDLING = &sRra6
+var GroupingRecommendationRejectionReason_OTHER = &snRFk
+
+var GroupingRecommendationStatusType = &sbL9q
+var GroupingRecommendationStatusType_ACCEPTED = &sbq7A
+var GroupingRecommendationStatusType_REJECTED = &s0zTG
+var GroupingRecommendationStatusType_PENDING_DECISION = &sGXfP
+
+var GroupingResource = &sz3er
+var GroupingResource_resourceName = &sysGn
+var GroupingResource_resourceType = &s8PgD
+var GroupingResource_physicalResourceId = &sOSET
+var GroupingResource_logicalResourceId = &sdgHH
+var GroupingResource_sourceAppComponentIds = &sS1wE
+
+var _GroupingResourceList = &sjLw7
+var _GroupingResourceList_member = &s6krV
+
+var HaArchitecture = &sYG2h
+var HaArchitecture_MULTI_SITE = &sGM2j
+var HaArchitecture_WARM_STANDBY = &skMUI
+var HaArchitecture_PILOT_LIGHT = &s3Gi4
+var HaArchitecture_BACKUP_AND_RESTORE = &sglWs
+var HaArchitecture_NO_RECOVERY_PLAN = &sRYmK
+
+var _IamRoleArn = &sXW48
+
+var _IamRoleArnList = &sPS3q
+var _IamRoleArnList_member = &s0Fa5
+
+var _IamRoleName = &syyg2
+
+var _Integer = &saffA
+
+var _IntegerOptional = &sTNVW
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var LogicalResourceId = &sS2a8
+var LogicalResourceId_identifier = &sEJ7p
+var LogicalResourceId_logicalStackName = &sMWjF
+var LogicalResourceId_resourceGroupName = &sHpQ9
+var LogicalResourceId_terraformSourceName = &sRrgM
+var LogicalResourceId_eksSourceName = &sI6QX
+
+var _Long = &shAv0
+
+var _LongOptional = &sfSkn
+
+var _MaxResults = &sXYwW
+
+var MetricsExportStatusType = &s0bJc
+var MetricsExportStatusType_PENDING = &sn6cM
+var MetricsExportStatusType_IN_PROGRESS = &sVLOb
+var MetricsExportStatusType_FAILED = &s0l3n
+var MetricsExportStatusType_SUCCESS = &sw1c2
+
+var _NextToken = &sEW8R
+
+var PermissionModel = &sB403
+var PermissionModel_type = &stO00
+var PermissionModel_invokerRoleName = &sfWxD
+var PermissionModel_crossAccountRoleArns = &sFp67
+
+var PermissionModelType = &sMdgQ
+var PermissionModelType_LEGACY_IAM_USER = &sGtwJ
+var PermissionModelType_ROLE_BASED = &swmRO
+
+var PhysicalIdentifierType = &skb2q
+var PhysicalIdentifierType_ARN = &sLgkF
+var PhysicalIdentifierType_NATIVE = &sbkyD
+
+var PhysicalResource = &sA73q
+var PhysicalResource_resourceName = &sPylr
+var PhysicalResource_logicalResourceId = &sN7EU
+var PhysicalResource_physicalResourceId = &sqD5B
+var PhysicalResource_resourceType = &sQHoY
+var PhysicalResource_appComponents = &sRXOQ
+var PhysicalResource_additionalInfo = &sjzOa
+var PhysicalResource_excluded = &scZJx
+var PhysicalResource_sourceType = &soRPW
+var PhysicalResource_parentResourceName = &sUQeQ
+
+var PhysicalResourceId = &soqaF
+var PhysicalResourceId_identifier = &skkGb
+var PhysicalResourceId_type = &sBWMs
+var PhysicalResourceId_awsRegion = &sfvWn
+var PhysicalResourceId_awsAccountId = &stpmx
+
+var _PhysicalResourceList = &sRHZo
+var _PhysicalResourceList_member = &sf10O
+
+var _RecommendationCompliance = &sGUJ2
+var _RecommendationCompliance_key = &sJ0VE
+var _RecommendationCompliance_value = &sYiy5
+
+var RecommendationComplianceStatus = &slHol
+var RecommendationComplianceStatus_BREACHED_UNATTAINABLE = &ssye4
+var RecommendationComplianceStatus_BREACHED_CAN_MEET = &s79hW
+var RecommendationComplianceStatus_MET_CAN_IMPROVE = &snsTh
+var RecommendationComplianceStatus_MISSING_POLICY = &sXBVz
+
+var RecommendationDisruptionCompliance = &sAjEH
+var RecommendationDisruptionCompliance_expectedComplianceStatus = &s9DAn
+var RecommendationDisruptionCompliance_expectedRtoInSecs = &s3DwF
+var RecommendationDisruptionCompliance_expectedRtoDescription = &spffe
+var RecommendationDisruptionCompliance_expectedRpoInSecs = &slex7
+var RecommendationDisruptionCompliance_expectedRpoDescription = &sext1
+
+var _RecommendationIdList = &sH5wX
+var _RecommendationIdList_member = &stP47
+
+var RecommendationItem = &soi80
+var RecommendationItem_resourceId = &sWM9X
+var RecommendationItem_targetAccountId = &sVo6W
+var RecommendationItem_targetRegion = &svwVF
+var RecommendationItem_alreadyImplemented = &sMDY7
+var RecommendationItem_excluded = &sJJpo
+var RecommendationItem_excludeReason = &syv6L
+var RecommendationItem_latestDiscoveredExperiment = &sxtto
+var RecommendationItem_discoveredAlarm = &s8npm
+
+var _RecommendationItemList = &s2Nfq
+var _RecommendationItemList_member = &su3g1
+
+var RecommendationStatus = &sAfzS
+var RecommendationStatus_IMPLEMENTED = &sVgmb
+var RecommendationStatus_INACTIVE = &sINCK
+var RecommendationStatus_NOT_IMPLEMENTED = &sqI84
+var RecommendationStatus_EXCLUDED = &sHBtO
+
+var RecommendationTemplate = &swEMa
+var RecommendationTemplate_templatesLocation = &sUhxJ
+var RecommendationTemplate_assessmentArn = &suyi7
+var RecommendationTemplate_appArn = &sQRt5
+var RecommendationTemplate_recommendationIds = &spVOP
+var RecommendationTemplate_recommendationTypes = &sL3kn
+var RecommendationTemplate_format = &sByB3
+var RecommendationTemplate_recommendationTemplateArn = &suVXJ
+var RecommendationTemplate_message = &sg4uO
+var RecommendationTemplate_status = &sOyjG
+var RecommendationTemplate_name = &sQoAn
+var RecommendationTemplate_startTime = &sfKUO
+var RecommendationTemplate_endTime = &sURUr
+var RecommendationTemplate_tags = &sAqid
+var RecommendationTemplate_needsReplacements = &sq74H
+
+var _RecommendationTemplateList = &sZu2E
+var _RecommendationTemplateList_member = &s7VJA
+
+var RecommendationTemplateStatus = &sFuyE
+var RecommendationTemplateStatus_PENDING = &szFFW
+var RecommendationTemplateStatus_IN_PROGRESS = &sr3v6
+var RecommendationTemplateStatus_FAILED = &sP08N
+var RecommendationTemplateStatus_SUCCESS = &suHRc
+
+var _RecommendationTemplateStatusList = &s2vNA
+var _RecommendationTemplateStatusList_member = &sf8LF
+
+var _RejectGroupingRecommendationEntries = &smeq5
+var _RejectGroupingRecommendationEntries_member = &sWp5U
+
+var RejectGroupingRecommendationEntry = &sxw83
+var RejectGroupingRecommendationEntry_groupingRecommendationId = &siTeq
+var RejectGroupingRecommendationEntry_rejectionReason = &sIeR8
+
+var RenderRecommendationType = &s7d2Q
+var RenderRecommendationType_ALARM = &sr2dM
+var RenderRecommendationType_SOP = &sNzL6
+var RenderRecommendationType_TEST = &sl5R2
+
+var _RenderRecommendationTypeList = &sOspl
+var _RenderRecommendationTypeList_member = &s4SvV
+
+var _ResiliencyPolicies = &savCE
+var _ResiliencyPolicies_member = &sqOQ3
+
+var ResiliencyPolicy = &s0WLD
+var ResiliencyPolicy_policyArn = &sBqmS
+var ResiliencyPolicy_policyName = &srRyz
+var ResiliencyPolicy_policyDescription = &sXYal
+var ResiliencyPolicy_dataLocationConstraint = &syXFI
+var ResiliencyPolicy_tier = &s8C7j
+var ResiliencyPolicy_estimatedCostTier = &sHFYI
+var ResiliencyPolicy_policy = &s91rY
+var ResiliencyPolicy_creationTime = &srPeT
+var ResiliencyPolicy_tags = &sXuBE
+
+var ResiliencyPolicyTier = &s2pEM
+var ResiliencyPolicyTier_MISSION_CRITICAL = &s6uam
+var ResiliencyPolicyTier_CRITICAL = &s2ULc
+var ResiliencyPolicyTier_IMPORTANT = &s5UcA
+var ResiliencyPolicyTier_CORE_SERVICES = &sxDyI
+var ResiliencyPolicyTier_NON_CRITICAL = &sJH0C
+var ResiliencyPolicyTier_NOT_APPLICABLE = &sUifa
+
+var ResiliencyScore = &s9t2i
+var ResiliencyScore_score = &s9WD4
+var ResiliencyScore_disruptionScore = &s5ST9
+var ResiliencyScore_componentScore = &sA1jH
+
+var ResiliencyScoreType = &sFLWU
+var ResiliencyScoreType_COMPLIANCE = &s5VP9
+var ResiliencyScoreType_TEST = &sB1ML
+var ResiliencyScoreType_ALARM = &sARp1
+var ResiliencyScoreType_SOP = &s5ZMY
+
+var ResourceDrift = &scsGj
+var ResourceDrift_appArn = &s6bOq
+var ResourceDrift_appVersion = &sTANb
+var ResourceDrift_referenceId = &sV5aZ
+var ResourceDrift_resourceIdentifier = &srf7c
+var ResourceDrift_diffType = &sJhhm
+
+var _ResourceDriftList = &s37Xj
+var _ResourceDriftList_member = &spZ7Y
+
+var ResourceError = &sw4CX
+var ResourceError_logicalResourceId = &ssDPC
+var ResourceError_physicalResourceId = &sxZgC
+var ResourceError_reason = &sCkKd
+
+var _ResourceErrorList = &sDaNw
+var _ResourceErrorList_member = &sub1F
+
+var ResourceErrorsDetails = &sBBR4
+var ResourceErrorsDetails_resourceErrors = &s7xDp
+var ResourceErrorsDetails_hasMoreErrors = &sUwyh
+
+var _ResourceId = &seUog
+
+var ResourceIdentifier = &sw4o3
+var ResourceIdentifier_logicalResourceId = &sZh4Q
+var ResourceIdentifier_resourceType = &sCM3S
+
+var ResourceImportStatusType = &sqhXT
+var ResourceImportStatusType_PENDING = &sz3bH
+var ResourceImportStatusType_IN_PROGRESS = &sEPDd
+var ResourceImportStatusType_FAILED = &sNiMP
+var ResourceImportStatusType_SUCCESS = &sCtC8
+
+var ResourceImportStrategyType = &soKiQ
+var ResourceImportStrategyType_ADD_ONLY = &sXpGC
+var ResourceImportStrategyType_REPLACE_ALL = &sH3WV
+
+var ResourceMapping = &srmGW
+var ResourceMapping_resourceName = &sVDMF
+var ResourceMapping_logicalStackName = &s8wH6
+var ResourceMapping_appRegistryAppName = &szz9r
+var ResourceMapping_resourceGroupName = &sqOWK
+var ResourceMapping_mappingType = &sqqVG
+var ResourceMapping_physicalResourceId = &sB0AG
+var ResourceMapping_terraformSourceName = &sSWFG
+var ResourceMapping_eksSourceName = &sCHfV
+
+var _ResourceMappingList = &sHNyG
+var _ResourceMappingList_member = &sxGbn
+
+var ResourceMappingType = &sbBev
+var ResourceMappingType_CFN_STACK = &sPpK9
+var ResourceMappingType_RESOURCE = &sqFI0
+var ResourceMappingType_APP_REGISTRY_APP = &s3yck
+var ResourceMappingType_RESOURCE_GROUP = &sHKhi
+var ResourceMappingType_TERRAFORM = &sd2tC
+var ResourceMappingType_EKS = &szfME
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var ResourceResolutionStatusType = &sZOIa
+var ResourceResolutionStatusType_PENDING = &sG8Ff
+var ResourceResolutionStatusType_IN_PROGRESS = &sHQ10
+var ResourceResolutionStatusType_FAILED = &s20f3
+var ResourceResolutionStatusType_SUCCESS = &sg7za
+
+var ResourcesGroupingRecGenStatusType = &sKEnd
+var ResourcesGroupingRecGenStatusType_PENDING = &sGQxe
+var ResourcesGroupingRecGenStatusType_IN_PROGRESS = &sKmJb
+var ResourcesGroupingRecGenStatusType_FAILED = &sXg5O
+var ResourcesGroupingRecGenStatusType_SUCCESS = &sSGlQ
+
+var ResourceSourceType = &smyff
+var ResourceSourceType_APP_TEMPLATE = &sbGBa
+var ResourceSourceType_DISCOVERED = &s6h2p
+
+var _ResourceType = &sgfo9
+
+var _RetryAfterSeconds = &sidPf
+
+var _Row = &sRfEs
+var _Row_member = &sr3j6
+
+var _RowList = &sAghb
+var _RowList_member = &sEZny
+
+var S3Location = &sKK2D
+var S3Location_bucket = &skNQf
+var S3Location_prefix = &s2HRU
+
+var _S3Url = &s3UjR
+
+var ScoringComponentResiliencyScore = &s9Fjz
+var ScoringComponentResiliencyScore_score = &s86KB
+var ScoringComponentResiliencyScore_possibleScore = &sZoSh
+var ScoringComponentResiliencyScore_outstandingCount = &sGaeK
+var ScoringComponentResiliencyScore_excludedCount = &sTTmf
+
+var _ScoringComponentResiliencyScores = &sL3h8
+var _ScoringComponentResiliencyScores_key = &sVGzy
+var _ScoringComponentResiliencyScores_value = &sN853
+
+var _Seconds = &s3ELw
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var SopRecommendation = &s22uF
+var SopRecommendation_serviceType = &sZ3P6
+var SopRecommendation_appComponentName = &sEHsN
+var SopRecommendation_description = &sDvvA
+var SopRecommendation_recommendationId = &sgQHJ
+var SopRecommendation_name = &s9NbZ
+var SopRecommendation_items = &sZXNa
+var SopRecommendation_referenceId = &sM67a
+var SopRecommendation_prerequisite = &svBxu
+var SopRecommendation_recommendationStatus = &sOnc1
+
+var _SopRecommendationList = &sr3xX
+var _SopRecommendationList_member = &sZ0EQ
+
+var SopServiceType = &s5REF
+var SopServiceType_SSM = &svMRo
+
+var Sort = &spXPs
+var Sort_field = &sitX5
+var Sort_ascending = &sytHb
+
+var _SortList = &spp72
+var _SortList_member = &sXpGX
+
+var _SpecReferenceId = &se9ia
+
+var _String1024 = &sddLh
+
+var _String128WithoutWhitespace = &snk7e
+
+var _String2048 = &sfC9p
+
+var _String255 = &sp8XU
+
+var _String255List = &s9I9W
+var _String255List_member = &sOS2K
+
+var _String500 = &sgI13
+
+var _SuggestedChangesList = &s3Sm8
+var _SuggestedChangesList_member = &s6lDv
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var TemplateFormat = &sk7ap
+var TemplateFormat_CFN_YAML = &sZBks
+var TemplateFormat_CFN_JSON = &saxBn
+
+var TerraformSource = &s4LJP
+var TerraformSource_s3StateFileUrl = &sOYbC
+
+var _TerraformSourceList = &sqndA
+var _TerraformSourceList_member = &sOEGf
+
+var TestRecommendation = &sLZ6F
+var TestRecommendation_recommendationId = &sxI1I
+var TestRecommendation_referenceId = &s0ii3
+var TestRecommendation_appComponentId = &s6AYl
+var TestRecommendation_appComponentName = &sjkzG
+var TestRecommendation_name = &sEr3p
+var TestRecommendation_intent = &s61uY
+var TestRecommendation_risk = &sN2VO
+var TestRecommendation_type = &s5v9s
+var TestRecommendation_description = &ssqi2
+var TestRecommendation_items = &sSMSE
+var TestRecommendation_prerequisite = &shc2V
+var TestRecommendation_dependsOnAlarms = &sRR2H
+var TestRecommendation_recommendationStatus = &sRSWv
+
+var _TestRecommendationList = &ss3EC
+var _TestRecommendationList_member = &sUlDC
+
+var TestRisk = &s9khm
+var TestRisk_SMALL = &sEq9y
+var TestRisk_MEDIUM = &sZXWS
+var TestRisk_HIGH = &sjRFT
+
+var TestType = &sySTc
+var TestType_SOFTWARE = &sc0XG
+var TestType_HARDWARE = &syi0a
+var TestType_AZ = &sY35r
+var TestType_REGION = &sWQMb
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var _TimeStamp = &sPtMB
+
+var UnsupportedResource = &s210A
+var UnsupportedResource_logicalResourceId = &sPzwU
+var UnsupportedResource_physicalResourceId = &sPsJn
+var UnsupportedResource_resourceType = &s3koo
+var UnsupportedResource_unsupportedResourceStatus = &spnmm
+
+var _UnsupportedResourceList = &s97Nm
+var _UnsupportedResourceList_member = &stHmT
+
+var UpdateRecommendationStatusItem = &sS3Gp
+var UpdateRecommendationStatusItem_resourceId = &s6028
+var UpdateRecommendationStatusItem_targetAccountId = &sQWQZ
+var UpdateRecommendationStatusItem_targetRegion = &scYMI
+
+var _UpdateRecommendationStatusRequestEntries = &sD44L
+var _UpdateRecommendationStatusRequestEntries_member = &sZQz7
+
+var UpdateRecommendationStatusRequestEntry = &s0E48
+var UpdateRecommendationStatusRequestEntry_entryId = &sD9t5
+var UpdateRecommendationStatusRequestEntry_referenceId = &sKHr6
+var UpdateRecommendationStatusRequestEntry_item = &sjSz1
+var UpdateRecommendationStatusRequestEntry_excluded = &swgSq
+var UpdateRecommendationStatusRequestEntry_appComponentId = &spMex
+var UpdateRecommendationStatusRequestEntry_excludeReason = &sbhgt
+
+var _Uuid = &sSyfD
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var AcceptResourceGroupingRecommendationsRequest = &svXgm
+var AcceptResourceGroupingRecommendationsRequest_appArn = &sDB7L
+var AcceptResourceGroupingRecommendationsRequest_entries = &snOFp
+
+var AcceptResourceGroupingRecommendationsResponse = &so6QK
+var AcceptResourceGroupingRecommendationsResponse_appArn = &sYioc
+var AcceptResourceGroupingRecommendationsResponse_failedEntries = &sWTtR
+
+var AddDraftAppVersionResourceMappingsRequest = &sH95j
+var AddDraftAppVersionResourceMappingsRequest_appArn = &sw5ea
+var AddDraftAppVersionResourceMappingsRequest_resourceMappings = &scClu
+
+var AddDraftAppVersionResourceMappingsResponse = &srutp
+var AddDraftAppVersionResourceMappingsResponse_appArn = &sM7RF
+var AddDraftAppVersionResourceMappingsResponse_appVersion = &sfwzS
+var AddDraftAppVersionResourceMappingsResponse_resourceMappings = &sNLco
+
+var BatchUpdateRecommendationStatusRequest = &swaxa
+var BatchUpdateRecommendationStatusRequest_appArn = &syLen
+var BatchUpdateRecommendationStatusRequest_requestEntries = &sD9rx
+
+var BatchUpdateRecommendationStatusResponse = &sApiq
+var BatchUpdateRecommendationStatusResponse_appArn = &sqZya
+var BatchUpdateRecommendationStatusResponse_successfulEntries = &s0qQW
+var BatchUpdateRecommendationStatusResponse_failedEntries = &s1521
+
+var CreateAppRequest = &s4FQL
+var CreateAppRequest_name = &sa5A5
+var CreateAppRequest_description = &sbdd7
+var CreateAppRequest_policyArn = &srBeH
+var CreateAppRequest_tags = &sNqHH
+var CreateAppRequest_clientToken = &smtTM
+var CreateAppRequest_assessmentSchedule = &sa2LB
+var CreateAppRequest_permissionModel = &smTal
+var CreateAppRequest_eventSubscriptions = &srMSc
+var CreateAppRequest_awsApplicationArn = &sTOdo
+
+var CreateAppResponse = &sGnFN
+var CreateAppResponse_app = &s4mlL
+
+var CreateAppVersionAppComponentRequest = &seNxL
+var CreateAppVersionAppComponentRequest_appArn = &sipFx
+var CreateAppVersionAppComponentRequest_id = &sV0K3
+var CreateAppVersionAppComponentRequest_name = &sC1Rt
+var CreateAppVersionAppComponentRequest_type = &snkln
+var CreateAppVersionAppComponentRequest_additionalInfo = &sltFU
+var CreateAppVersionAppComponentRequest_clientToken = &sfTQO
+
+var CreateAppVersionAppComponentResponse = &sTlUk
+var CreateAppVersionAppComponentResponse_appArn = &stH0n
+var CreateAppVersionAppComponentResponse_appVersion = &sYNVe
+var CreateAppVersionAppComponentResponse_appComponent = &s2P3P
+
+var CreateAppVersionResourceRequest = &sGByy
+var CreateAppVersionResourceRequest_appArn = &sDmYE
+var CreateAppVersionResourceRequest_resourceName = &s3nXQ
+var CreateAppVersionResourceRequest_logicalResourceId = &sjYtd
+var CreateAppVersionResourceRequest_physicalResourceId = &svrAZ
+var CreateAppVersionResourceRequest_awsRegion = &syvar
+var CreateAppVersionResourceRequest_awsAccountId = &sWGDd
+var CreateAppVersionResourceRequest_resourceType = &sYPyG
+var CreateAppVersionResourceRequest_appComponents = &sj1yh
+var CreateAppVersionResourceRequest_additionalInfo = &sflSH
+var CreateAppVersionResourceRequest_clientToken = &svDNT
+
+var CreateAppVersionResourceResponse = &sBrCl
+var CreateAppVersionResourceResponse_appArn = &sgyI3
+var CreateAppVersionResourceResponse_appVersion = &s4K32
+var CreateAppVersionResourceResponse_physicalResource = &sWOE1
+
+var CreateRecommendationTemplateRequest = &s3qCT
+var CreateRecommendationTemplateRequest_recommendationIds = &sTgKc
+var CreateRecommendationTemplateRequest_format = &sgGH4
+var CreateRecommendationTemplateRequest_recommendationTypes = &sShcW
+var CreateRecommendationTemplateRequest_assessmentArn = &s0859
+var CreateRecommendationTemplateRequest_name = &sK8cw
+var CreateRecommendationTemplateRequest_clientToken = &sA9yf
+var CreateRecommendationTemplateRequest_tags = &sWu7x
+var CreateRecommendationTemplateRequest_bucketName = &sFkwp
+
+var CreateRecommendationTemplateResponse = &sfLxn
+var CreateRecommendationTemplateResponse_recommendationTemplate = &sa48y
+
+var CreateResiliencyPolicyRequest = &sN1Kq
+var CreateResiliencyPolicyRequest_policyName = &svg63
+var CreateResiliencyPolicyRequest_policyDescription = &sIVlc
+var CreateResiliencyPolicyRequest_dataLocationConstraint = &sgl3k
+var CreateResiliencyPolicyRequest_tier = &scnko
+var CreateResiliencyPolicyRequest_policy = &sZi8V
+var CreateResiliencyPolicyRequest_clientToken = &s8soN
+var CreateResiliencyPolicyRequest_tags = &sq8Is
+
+var CreateResiliencyPolicyResponse = &sxYzD
+var CreateResiliencyPolicyResponse_policy = &s9LZl
+
+var DeleteAppAssessmentRequest = &szhpE
+var DeleteAppAssessmentRequest_assessmentArn = &sGKAn
+var DeleteAppAssessmentRequest_clientToken = &slRaY
+
+var DeleteAppAssessmentResponse = &szpWd
+var DeleteAppAssessmentResponse_assessmentArn = &setYF
+var DeleteAppAssessmentResponse_assessmentStatus = &s23sp
+
+var DeleteAppRequest = &s0XPw
+var DeleteAppRequest_appArn = &sEB9O
+var DeleteAppRequest_forceDelete = &sTTsz
+var DeleteAppRequest_clientToken = &s4lvp
+
+var DeleteAppInputSourceRequest = &sgs8b
+var DeleteAppInputSourceRequest_appArn = &snGzA
+var DeleteAppInputSourceRequest_sourceArn = &svGB5
+var DeleteAppInputSourceRequest_terraformSource = &siNWQ
+var DeleteAppInputSourceRequest_clientToken = &s10Z1
+var DeleteAppInputSourceRequest_eksSourceClusterNamespace = &sdM0s
+
+var DeleteAppInputSourceResponse = &sncbD
+var DeleteAppInputSourceResponse_appArn = &s9cmp
+var DeleteAppInputSourceResponse_appInputSource = &sF0OE
+
+var DeleteAppResponse = &sndf8
+var DeleteAppResponse_appArn = &spUvs
+
+var DeleteAppVersionAppComponentRequest = &siAbF
+var DeleteAppVersionAppComponentRequest_appArn = &sPRWD
+var DeleteAppVersionAppComponentRequest_id = &sSik3
+var DeleteAppVersionAppComponentRequest_clientToken = &sQc0T
+
+var DeleteAppVersionAppComponentResponse = &sAqCx
+var DeleteAppVersionAppComponentResponse_appArn = &shOwp
+var DeleteAppVersionAppComponentResponse_appVersion = &sFyg5
+var DeleteAppVersionAppComponentResponse_appComponent = &sbHwg
+
+var DeleteAppVersionResourceRequest = &sGTY0
+var DeleteAppVersionResourceRequest_appArn = &sypyR
+var DeleteAppVersionResourceRequest_resourceName = &s5NYA
+var DeleteAppVersionResourceRequest_logicalResourceId = &seRjV
+var DeleteAppVersionResourceRequest_physicalResourceId = &sEIYO
+var DeleteAppVersionResourceRequest_awsRegion = &svarc
+var DeleteAppVersionResourceRequest_awsAccountId = &sWD5L
+var DeleteAppVersionResourceRequest_clientToken = &svjiU
+
+var DeleteAppVersionResourceResponse = &sQbVp
+var DeleteAppVersionResourceResponse_appArn = &smWHM
+var DeleteAppVersionResourceResponse_appVersion = &ssUkF
+var DeleteAppVersionResourceResponse_physicalResource = &sEChT
+
+var DeleteRecommendationTemplateRequest = &sOjiE
+var DeleteRecommendationTemplateRequest_recommendationTemplateArn = &sfJDS
+var DeleteRecommendationTemplateRequest_clientToken = &sLVha
+
+var DeleteRecommendationTemplateResponse = &sRykO
+var DeleteRecommendationTemplateResponse_recommendationTemplateArn = &sPQwF
+var DeleteRecommendationTemplateResponse_status = &slp9H
+
+var DeleteResiliencyPolicyRequest = &skUX5
+var DeleteResiliencyPolicyRequest_policyArn = &sLd2k
+var DeleteResiliencyPolicyRequest_clientToken = &s7ahS
+
+var DeleteResiliencyPolicyResponse = &sjMji
+var DeleteResiliencyPolicyResponse_policyArn = &snoW5
+
+var DescribeAppAssessmentRequest = &sTkf1
+var DescribeAppAssessmentRequest_assessmentArn = &sXLXd
+
+var DescribeAppAssessmentResponse = &sbytd
+var DescribeAppAssessmentResponse_assessment = &s1HT1
+
+var DescribeAppRequest = &sJ694
+var DescribeAppRequest_appArn = &sfgtG
+
+var DescribeAppResponse = &srqtF
+var DescribeAppResponse_app = &sodQD
+
+var DescribeAppVersionAppComponentRequest = &smfPi
+var DescribeAppVersionAppComponentRequest_appArn = &sYr5m
+var DescribeAppVersionAppComponentRequest_appVersion = &s9Xht
+var DescribeAppVersionAppComponentRequest_id = &sCDlB
+
+var DescribeAppVersionAppComponentResponse = &sS0w9
+var DescribeAppVersionAppComponentResponse_appArn = &sYmqG
+var DescribeAppVersionAppComponentResponse_appVersion = &s8KUf
+var DescribeAppVersionAppComponentResponse_appComponent = &s1WRl
+
+var DescribeAppVersionRequest = &s5B28
+var DescribeAppVersionRequest_appArn = &sr741
+var DescribeAppVersionRequest_appVersion = &sl2wH
+
+var DescribeAppVersionResponse = &sShNR
+var DescribeAppVersionResponse_appArn = &sSq4A
+var DescribeAppVersionResponse_appVersion = &sbXzi
+var DescribeAppVersionResponse_additionalInfo = &sd66D
+
+var DescribeAppVersionResourceRequest = &s23Sr
+var DescribeAppVersionResourceRequest_appArn = &skV0i
+var DescribeAppVersionResourceRequest_appVersion = &s655Y
+var DescribeAppVersionResourceRequest_resourceName = &sbOlR
+var DescribeAppVersionResourceRequest_logicalResourceId = &sz9jL
+var DescribeAppVersionResourceRequest_physicalResourceId = &sMjpZ
+var DescribeAppVersionResourceRequest_awsRegion = &svBob
+var DescribeAppVersionResourceRequest_awsAccountId = &sZK7T
+
+var DescribeAppVersionResourceResponse = &suSDQ
+var DescribeAppVersionResourceResponse_appArn = &sUfxx
+var DescribeAppVersionResourceResponse_appVersion = &s8XoZ
+var DescribeAppVersionResourceResponse_physicalResource = &saHvg
+
+var DescribeAppVersionResourcesResolutionStatusRequest = &sER0M
+var DescribeAppVersionResourcesResolutionStatusRequest_appArn = &sOXmn
+var DescribeAppVersionResourcesResolutionStatusRequest_appVersion = &smyF5
+var DescribeAppVersionResourcesResolutionStatusRequest_resolutionId = &sKt7Z
+
+var DescribeAppVersionResourcesResolutionStatusResponse = &sN8PH
+var DescribeAppVersionResourcesResolutionStatusResponse_appArn = &sSDJT
+var DescribeAppVersionResourcesResolutionStatusResponse_appVersion = &sk09O
+var DescribeAppVersionResourcesResolutionStatusResponse_resolutionId = &sP1dP
+var DescribeAppVersionResourcesResolutionStatusResponse_status = &sgJ4I
+var DescribeAppVersionResourcesResolutionStatusResponse_errorMessage = &sdrGO
+
+var DescribeAppVersionTemplateRequest = &seHYB
+var DescribeAppVersionTemplateRequest_appArn = &spxHW
+var DescribeAppVersionTemplateRequest_appVersion = &sinmR
+
+var DescribeAppVersionTemplateResponse = &sbrGR
+var DescribeAppVersionTemplateResponse_appArn = &slm6R
+var DescribeAppVersionTemplateResponse_appVersion = &sL52V
+var DescribeAppVersionTemplateResponse_appTemplateBody = &sG7tL
+
+var DescribeDraftAppVersionResourcesImportStatusRequest = &sWpYj
+var DescribeDraftAppVersionResourcesImportStatusRequest_appArn = &sW4U2
+
+var DescribeDraftAppVersionResourcesImportStatusResponse = &ssCMA
+var DescribeDraftAppVersionResourcesImportStatusResponse_appArn = &skjcD
+var DescribeDraftAppVersionResourcesImportStatusResponse_appVersion = &spI8j
+var DescribeDraftAppVersionResourcesImportStatusResponse_status = &sfAvc
+var DescribeDraftAppVersionResourcesImportStatusResponse_statusChangeTime = &stNJ9
+var DescribeDraftAppVersionResourcesImportStatusResponse_errorMessage = &sP8BJ
+var DescribeDraftAppVersionResourcesImportStatusResponse_errorDetails = &sUKwP
+
+var DescribeMetricsExportRequest = &sXAaM
+var DescribeMetricsExportRequest_metricsExportId = &sHD6S
+
+var DescribeMetricsExportResponse = &s2Gwf
+var DescribeMetricsExportResponse_metricsExportId = &sI6OW
+var DescribeMetricsExportResponse_status = &sPdeJ
+var DescribeMetricsExportResponse_exportLocation = &sZntw
+var DescribeMetricsExportResponse_errorMessage = &s5rrR
+
+var DescribeResiliencyPolicyRequest = &sn5pv
+var DescribeResiliencyPolicyRequest_policyArn = &saQT3
+
+var DescribeResiliencyPolicyResponse = &sAwR2
+var DescribeResiliencyPolicyResponse_policy = &sv8VG
+
+var DescribeResourceGroupingRecommendationTaskRequest = &sJ3sd
+var DescribeResourceGroupingRecommendationTaskRequest_appArn = &sHcEw
+var DescribeResourceGroupingRecommendationTaskRequest_groupingId = &sSua9
+
+var DescribeResourceGroupingRecommendationTaskResponse = &sd7gD
+var DescribeResourceGroupingRecommendationTaskResponse_groupingId = &sF1mQ
+var DescribeResourceGroupingRecommendationTaskResponse_status = &sqo2l
+var DescribeResourceGroupingRecommendationTaskResponse_errorMessage = &sWi5O
+
+var ImportResourcesToDraftAppVersionRequest = &stYkW
+var ImportResourcesToDraftAppVersionRequest_appArn = &sFQ0p
+var ImportResourcesToDraftAppVersionRequest_sourceArns = &sQvCW
+var ImportResourcesToDraftAppVersionRequest_terraformSources = &sgMji
+var ImportResourcesToDraftAppVersionRequest_importStrategy = &se3fz
+var ImportResourcesToDraftAppVersionRequest_eksSources = &snge3
+
+var ImportResourcesToDraftAppVersionResponse = &s0OQJ
+var ImportResourcesToDraftAppVersionResponse_appArn = &su7dV
+var ImportResourcesToDraftAppVersionResponse_appVersion = &syUv6
+var ImportResourcesToDraftAppVersionResponse_sourceArns = &snTya
+var ImportResourcesToDraftAppVersionResponse_status = &s7VwC
+var ImportResourcesToDraftAppVersionResponse_terraformSources = &sCdif
+var ImportResourcesToDraftAppVersionResponse_eksSources = &s6meN
+
+var ListAlarmRecommendationsRequest = &sXfBX
+var ListAlarmRecommendationsRequest_assessmentArn = &sR5r7
+var ListAlarmRecommendationsRequest_nextToken = &soigx
+var ListAlarmRecommendationsRequest_maxResults = &s5S0S
+
+var ListAlarmRecommendationsResponse = &sFK70
+var ListAlarmRecommendationsResponse_alarmRecommendations = &sGOsZ
+var ListAlarmRecommendationsResponse_nextToken = &sxq4e
+
+var ListAppAssessmentComplianceDriftsRequest = &sUyp6
+var ListAppAssessmentComplianceDriftsRequest_assessmentArn = &sWzDv
+var ListAppAssessmentComplianceDriftsRequest_nextToken = &svCTv
+var ListAppAssessmentComplianceDriftsRequest_maxResults = &sf8BL
+
+var ListAppAssessmentComplianceDriftsResponse = &skJaU
+var ListAppAssessmentComplianceDriftsResponse_complianceDrifts = &sq4uU
+var ListAppAssessmentComplianceDriftsResponse_nextToken = &s2ZU7
+
+var ListAppAssessmentResourceDriftsRequest = &sL4Q7
+var ListAppAssessmentResourceDriftsRequest_assessmentArn = &spDfo
+var ListAppAssessmentResourceDriftsRequest_nextToken = &sqR3b
+var ListAppAssessmentResourceDriftsRequest_maxResults = &sPK6R
+
+var ListAppAssessmentResourceDriftsResponse = &sPC7l
+var ListAppAssessmentResourceDriftsResponse_resourceDrifts = &srT1r
+var ListAppAssessmentResourceDriftsResponse_nextToken = &sRS5T
+
+var ListAppAssessmentsRequest = &s9r78
+var ListAppAssessmentsRequest_appArn = &sWgDd
+var ListAppAssessmentsRequest_assessmentName = &sMXPt
+var ListAppAssessmentsRequest_assessmentStatus = &survz
+var ListAppAssessmentsRequest_complianceStatus = &sWYZu
+var ListAppAssessmentsRequest_invoker = &sWfKl
+var ListAppAssessmentsRequest_reverseOrder = &sViqZ
+var ListAppAssessmentsRequest_nextToken = &so1KJ
+var ListAppAssessmentsRequest_maxResults = &sZTRx
+
+var ListAppAssessmentsResponse = &suQum
+var ListAppAssessmentsResponse_nextToken = &sDuCl
+var ListAppAssessmentsResponse_assessmentSummaries = &s83c7
+
+var ListAppComponentCompliancesRequest = &ssEt8
+var ListAppComponentCompliancesRequest_nextToken = &sOYrl
+var ListAppComponentCompliancesRequest_maxResults = &sjmPd
+var ListAppComponentCompliancesRequest_assessmentArn = &sfFB0
+
+var ListAppComponentCompliancesResponse = &sMY8D
+var ListAppComponentCompliancesResponse_componentCompliances = &sw1HI
+var ListAppComponentCompliancesResponse_nextToken = &swPCY
+
+var ListAppComponentRecommendationsRequest = &sMCMB
+var ListAppComponentRecommendationsRequest_assessmentArn = &sT9Sp
+var ListAppComponentRecommendationsRequest_nextToken = &sRzqW
+var ListAppComponentRecommendationsRequest_maxResults = &suXDs
+
+var ListAppComponentRecommendationsResponse = &sMUXl
+var ListAppComponentRecommendationsResponse_componentRecommendations = &sN95u
+var ListAppComponentRecommendationsResponse_nextToken = &s9Ndl
+
+var ListAppInputSourcesRequest = &s1gYi
+var ListAppInputSourcesRequest_appArn = &s0Poa
+var ListAppInputSourcesRequest_appVersion = &sMK3h
+var ListAppInputSourcesRequest_nextToken = &si4kd
+var ListAppInputSourcesRequest_maxResults = &sLu64
+
+var ListAppInputSourcesResponse = &szTLR
+var ListAppInputSourcesResponse_appInputSources = &siXU8
+var ListAppInputSourcesResponse_nextToken = &sA7T6
+
+var ListAppsRequest = &s9ldX
+var ListAppsRequest_nextToken = &sHc8N
+var ListAppsRequest_maxResults = &seThd
+var ListAppsRequest_name = &sB3C4
+var ListAppsRequest_appArn = &sRN5Z
+var ListAppsRequest_fromLastAssessmentTime = &s5RYz
+var ListAppsRequest_toLastAssessmentTime = &sfQ7p
+var ListAppsRequest_reverseOrder = &sC5tg
+var ListAppsRequest_awsApplicationArn = &s59U1
+
+var ListAppsResponse = &s0epT
+var ListAppsResponse_appSummaries = &soh8Y
+var ListAppsResponse_nextToken = &sczpz
+
+var ListAppVersionAppComponentsRequest = &sDy1f
+var ListAppVersionAppComponentsRequest_appArn = &sUOEK
+var ListAppVersionAppComponentsRequest_appVersion = &sE8sQ
+var ListAppVersionAppComponentsRequest_nextToken = &sT5y2
+var ListAppVersionAppComponentsRequest_maxResults = &spVvf
+
+var ListAppVersionAppComponentsResponse = &scrYv
+var ListAppVersionAppComponentsResponse_appArn = &syyXX
+var ListAppVersionAppComponentsResponse_appVersion = &sx8yQ
+var ListAppVersionAppComponentsResponse_appComponents = &sihJn
+var ListAppVersionAppComponentsResponse_nextToken = &ssCN5
+
+var ListAppVersionResourceMappingsRequest = &sMXYC
+var ListAppVersionResourceMappingsRequest_appArn = &stdNr
+var ListAppVersionResourceMappingsRequest_appVersion = &sswwX
+var ListAppVersionResourceMappingsRequest_nextToken = &s3SAv
+var ListAppVersionResourceMappingsRequest_maxResults = &sMA6Z
+
+var ListAppVersionResourceMappingsResponse = &sFPGx
+var ListAppVersionResourceMappingsResponse_resourceMappings = &sLnj5
+var ListAppVersionResourceMappingsResponse_nextToken = &sygyJ
+
+var ListAppVersionResourcesRequest = &shfsV
+var ListAppVersionResourcesRequest_appArn = &stL3y
+var ListAppVersionResourcesRequest_appVersion = &s2Yb1
+var ListAppVersionResourcesRequest_resolutionId = &saWgY
+var ListAppVersionResourcesRequest_nextToken = &sQLHI
+var ListAppVersionResourcesRequest_maxResults = &s7ZSW
+
+var ListAppVersionResourcesResponse = &sBtOp
+var ListAppVersionResourcesResponse_physicalResources = &s7q5Y
+var ListAppVersionResourcesResponse_resolutionId = &srVcv
+var ListAppVersionResourcesResponse_nextToken = &sm4od
+
+var ListAppVersionsRequest = &svO2K
+var ListAppVersionsRequest_appArn = &skNlY
+var ListAppVersionsRequest_nextToken = &sKxv9
+var ListAppVersionsRequest_maxResults = &sGKxt
+var ListAppVersionsRequest_startTime = &sq690
+var ListAppVersionsRequest_endTime = &sQLGp
+
+var ListAppVersionsResponse = &stHj3
+var ListAppVersionsResponse_appVersions = &sbiWq
+var ListAppVersionsResponse_nextToken = &sGWpS
+
+var ListMetricsRequest = &smc4k
+var ListMetricsRequest_nextToken = &sT9L4
+var ListMetricsRequest_maxResults = &stmaQ
+var ListMetricsRequest_fields = &sfCtY
+var ListMetricsRequest_dataSource = &sgXAf
+var ListMetricsRequest_conditions = &s2cna
+var ListMetricsRequest_sorts = &sffS0
+
+var ListMetricsResponse = &sWEiD
+var ListMetricsResponse_rows = &sVZpH
+var ListMetricsResponse_nextToken = &sZ18v
+
+var ListRecommendationTemplatesRequest = &skSSH
+var ListRecommendationTemplatesRequest_assessmentArn = &s7xEM
+var ListRecommendationTemplatesRequest_reverseOrder = &sQi5v
+var ListRecommendationTemplatesRequest_status = &snIuj
+var ListRecommendationTemplatesRequest_recommendationTemplateArn = &soyuW
+var ListRecommendationTemplatesRequest_name = &sqxAs
+var ListRecommendationTemplatesRequest_nextToken = &sasDs
+var ListRecommendationTemplatesRequest_maxResults = &sQ1t1
+
+var ListRecommendationTemplatesResponse = &sBAmz
+var ListRecommendationTemplatesResponse_nextToken = &sUTTS
+var ListRecommendationTemplatesResponse_recommendationTemplates = &s6zPp
+
+var ListResiliencyPoliciesRequest = &sI8gQ
+var ListResiliencyPoliciesRequest_policyName = &sDFkR
+var ListResiliencyPoliciesRequest_nextToken = &s9dA5
+var ListResiliencyPoliciesRequest_maxResults = &sJDNM
+
+var ListResiliencyPoliciesResponse = &sLfIT
+var ListResiliencyPoliciesResponse_resiliencyPolicies = &sMzWa
+var ListResiliencyPoliciesResponse_nextToken = &sv7Ds
+
+var ListResourceGroupingRecommendationsRequest = &s9x2b
+var ListResourceGroupingRecommendationsRequest_appArn = &sCsvB
+var ListResourceGroupingRecommendationsRequest_nextToken = &s64k6
+var ListResourceGroupingRecommendationsRequest_maxResults = &sGCdu
+
+var ListResourceGroupingRecommendationsResponse = &sEQSO
+var ListResourceGroupingRecommendationsResponse_groupingRecommendations = &szhlg
+var ListResourceGroupingRecommendationsResponse_nextToken = &sTPsm
+
+var ListSopRecommendationsRequest = &sYJaJ
+var ListSopRecommendationsRequest_nextToken = &sC86l
+var ListSopRecommendationsRequest_maxResults = &s5ioD
+var ListSopRecommendationsRequest_assessmentArn = &s2GI5
+
+var ListSopRecommendationsResponse = &sV4cx
+var ListSopRecommendationsResponse_nextToken = &s9DLd
+var ListSopRecommendationsResponse_sopRecommendations = &siIkv
+
+var ListSuggestedResiliencyPoliciesRequest = &sE8gq
+var ListSuggestedResiliencyPoliciesRequest_nextToken = &sZY14
+var ListSuggestedResiliencyPoliciesRequest_maxResults = &sBv7U
+
+var ListSuggestedResiliencyPoliciesResponse = &sxvzh
+var ListSuggestedResiliencyPoliciesResponse_resiliencyPolicies = &sORc6
+var ListSuggestedResiliencyPoliciesResponse_nextToken = &sIuPm
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var ListTestRecommendationsRequest = &sR5ae
+var ListTestRecommendationsRequest_nextToken = &smoO0
+var ListTestRecommendationsRequest_maxResults = &sBErJ
+var ListTestRecommendationsRequest_assessmentArn = &s6grG
+
+var ListTestRecommendationsResponse = &sdpoW
+var ListTestRecommendationsResponse_nextToken = &sCgtQ
+var ListTestRecommendationsResponse_testRecommendations = &sbhY8
+
+var ListUnsupportedAppVersionResourcesRequest = &sYlWK
+var ListUnsupportedAppVersionResourcesRequest_appArn = &s1VaP
+var ListUnsupportedAppVersionResourcesRequest_appVersion = &sq86J
+var ListUnsupportedAppVersionResourcesRequest_resolutionId = &sbMvk
+var ListUnsupportedAppVersionResourcesRequest_nextToken = &sYJBj
+var ListUnsupportedAppVersionResourcesRequest_maxResults = &s1zAJ
+
+var ListUnsupportedAppVersionResourcesResponse = &sUbGv
+var ListUnsupportedAppVersionResourcesResponse_unsupportedResources = &s7jgq
+var ListUnsupportedAppVersionResourcesResponse_resolutionId = &sgPZ9
+var ListUnsupportedAppVersionResourcesResponse_nextToken = &sRp1u
+
+var PublishAppVersionRequest = &sJFGo
+var PublishAppVersionRequest_appArn = &sr3ug
+var PublishAppVersionRequest_versionName = &sjr4l
+
+var PublishAppVersionResponse = &shDwJ
+var PublishAppVersionResponse_appArn = &smJ59
+var PublishAppVersionResponse_appVersion = &sgvcX
+var PublishAppVersionResponse_identifier = &sQfJT
+var PublishAppVersionResponse_versionName = &sZ8iw
+
+var PutDraftAppVersionTemplateRequest = &sohaV
+var PutDraftAppVersionTemplateRequest_appArn = &sLizL
+var PutDraftAppVersionTemplateRequest_appTemplateBody = &sOs5n
+
+var PutDraftAppVersionTemplateResponse = &stnk7
+var PutDraftAppVersionTemplateResponse_appArn = &sofF2
+var PutDraftAppVersionTemplateResponse_appVersion = &sWuO3
+
+var RejectResourceGroupingRecommendationsRequest = &snyzA
+var RejectResourceGroupingRecommendationsRequest_appArn = &st1Mu
+var RejectResourceGroupingRecommendationsRequest_entries = &srtIg
+
+var RejectResourceGroupingRecommendationsResponse = &sG4RM
+var RejectResourceGroupingRecommendationsResponse_appArn = &sobSj
+var RejectResourceGroupingRecommendationsResponse_failedEntries = &sMNRv
+
+var RemoveDraftAppVersionResourceMappingsRequest = &sySfz
+var RemoveDraftAppVersionResourceMappingsRequest_appArn = &sWh3D
+var RemoveDraftAppVersionResourceMappingsRequest_resourceNames = &s17EL
+var RemoveDraftAppVersionResourceMappingsRequest_logicalStackNames = &snoKy
+var RemoveDraftAppVersionResourceMappingsRequest_appRegistryAppNames = &seltt
+var RemoveDraftAppVersionResourceMappingsRequest_resourceGroupNames = &s98Va
+var RemoveDraftAppVersionResourceMappingsRequest_terraformSourceNames = &s2Cgd
+var RemoveDraftAppVersionResourceMappingsRequest_eksSourceNames = &sksT3
+
+var RemoveDraftAppVersionResourceMappingsResponse = &sRAy5
+var RemoveDraftAppVersionResourceMappingsResponse_appArn = &sDo8e
+var RemoveDraftAppVersionResourceMappingsResponse_appVersion = &s45Wt
+
+var ResolveAppVersionResourcesRequest = &sNzAE
+var ResolveAppVersionResourcesRequest_appArn = &s1wbm
+var ResolveAppVersionResourcesRequest_appVersion = &sz3KG
+
+var ResolveAppVersionResourcesResponse = &sFY5f
+var ResolveAppVersionResourcesResponse_appArn = &sxT7z
+var ResolveAppVersionResourcesResponse_appVersion = &sNNUJ
+var ResolveAppVersionResourcesResponse_resolutionId = &sqhCE
+var ResolveAppVersionResourcesResponse_status = &sEs1n
+
+var StartAppAssessmentRequest = &sHErE
+var StartAppAssessmentRequest_appArn = &sp65b
+var StartAppAssessmentRequest_appVersion = &smLuv
+var StartAppAssessmentRequest_assessmentName = &sdPvt
+var StartAppAssessmentRequest_clientToken = &sn1NG
+var StartAppAssessmentRequest_tags = &s6wLQ
+
+var StartAppAssessmentResponse = &sDme4
+var StartAppAssessmentResponse_assessment = &sJceu
+
+var StartMetricsExportRequest = &s9atq
+var StartMetricsExportRequest_bucketName = &s53jx
+var StartMetricsExportRequest_clientToken = &s7WXT
+
+var StartMetricsExportResponse = &s8LC5
+var StartMetricsExportResponse_metricsExportId = &sYQfR
+var StartMetricsExportResponse_status = &s6jP8
+
+var StartResourceGroupingRecommendationTaskRequest = &sqFgf
+var StartResourceGroupingRecommendationTaskRequest_appArn = &sMPSA
+
+var StartResourceGroupingRecommendationTaskResponse = &sNdBK
+var StartResourceGroupingRecommendationTaskResponse_appArn = &sWKnN
+var StartResourceGroupingRecommendationTaskResponse_groupingId = &s6leH
+var StartResourceGroupingRecommendationTaskResponse_status = &s2ofy
+var StartResourceGroupingRecommendationTaskResponse_errorMessage = &sgIbi
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateAppRequest = &s2dtg
+var UpdateAppRequest_appArn = &sJrgz
+var UpdateAppRequest_description = &spcRG
+var UpdateAppRequest_policyArn = &sAiDx
+var UpdateAppRequest_clearResiliencyPolicyArn = &sSjmi
+var UpdateAppRequest_assessmentSchedule = &sHhaW
+var UpdateAppRequest_permissionModel = &sM4I1
+var UpdateAppRequest_eventSubscriptions = &sxl33
+
+var UpdateAppResponse = &sBTBF
+var UpdateAppResponse_app = &sdEkT
+
+var UpdateAppVersionAppComponentRequest = &sHe9Z
+var UpdateAppVersionAppComponentRequest_appArn = &sR3Tp
+var UpdateAppVersionAppComponentRequest_id = &sQ6p6
+var UpdateAppVersionAppComponentRequest_name = &smm5H
+var UpdateAppVersionAppComponentRequest_type = &sFgar
+var UpdateAppVersionAppComponentRequest_additionalInfo = &sTa9q
+
+var UpdateAppVersionAppComponentResponse = &sS9JK
+var UpdateAppVersionAppComponentResponse_appArn = &sYrye
+var UpdateAppVersionAppComponentResponse_appVersion = &st6b4
+var UpdateAppVersionAppComponentResponse_appComponent = &sPbqb
+
+var UpdateAppVersionRequest = &srDzn
+var UpdateAppVersionRequest_appArn = &sTHzy
+var UpdateAppVersionRequest_additionalInfo = &s8ED1
+
+var UpdateAppVersionResponse = &sUjgz
+var UpdateAppVersionResponse_appArn = &s8CzU
+var UpdateAppVersionResponse_appVersion = &sxw8w
+var UpdateAppVersionResponse_additionalInfo = &slVyj
+
+var UpdateAppVersionResourceRequest = &sRqcU
+var UpdateAppVersionResourceRequest_appArn = &s7s1v
+var UpdateAppVersionResourceRequest_resourceName = &s4iru
+var UpdateAppVersionResourceRequest_logicalResourceId = &s7ylU
+var UpdateAppVersionResourceRequest_physicalResourceId = &syqv9
+var UpdateAppVersionResourceRequest_awsRegion = &s8jB7
+var UpdateAppVersionResourceRequest_awsAccountId = &sVuvG
+var UpdateAppVersionResourceRequest_resourceType = &sUC7b
+var UpdateAppVersionResourceRequest_appComponents = &sUPKu
+var UpdateAppVersionResourceRequest_additionalInfo = &sOxCq
+var UpdateAppVersionResourceRequest_excluded = &sw1lD
+
+var UpdateAppVersionResourceResponse = &snYBY
+var UpdateAppVersionResourceResponse_appArn = &sXozc
+var UpdateAppVersionResourceResponse_appVersion = &s32d2
+var UpdateAppVersionResourceResponse_physicalResource = &sWQEO
+
+var UpdateResiliencyPolicyRequest = &sg7ok
+var UpdateResiliencyPolicyRequest_policyArn = &sBOnR
+var UpdateResiliencyPolicyRequest_policyName = &sxGVN
+var UpdateResiliencyPolicyRequest_policyDescription = &s0LoJ
+var UpdateResiliencyPolicyRequest_dataLocationConstraint = &sYrHR
+var UpdateResiliencyPolicyRequest_tier = &s0zmf
+var UpdateResiliencyPolicyRequest_policy = &sssul
+
+var UpdateResiliencyPolicyResponse = &sQRu5
+var UpdateResiliencyPolicyResponse_policy = &st7qV
+
+var AwsResilienceHub = &smithy.ServiceSchema{Schema: &sHAJX, Version: "2020-04-30"}

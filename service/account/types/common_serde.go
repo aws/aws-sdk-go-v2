@@ -7,9 +7,6 @@ import (
 )
 
 func serializeRegionOptList(s smithy.ShapeSerializer, schema *smithy.Schema, v []Region) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -20,9 +17,6 @@ func serializeRegionOptList(s smithy.ShapeSerializer, schema *smithy.Schema, v [
 }
 
 func serializeRegionOptStatusList(s smithy.ShapeSerializer, schema *smithy.Schema, v []RegionOptStatus) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -31,9 +25,6 @@ func serializeRegionOptStatusList(s smithy.ShapeSerializer, schema *smithy.Schem
 }
 
 func serializeValidationExceptionFieldList(s smithy.ShapeSerializer, schema *smithy.Schema, v []ValidationExceptionField) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -47,6 +38,14 @@ func deserializeRegionOptList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[
 	*v = make([]Region, 0)
 	var vv Region
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Region
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = Region{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -61,6 +60,13 @@ func deserializeRegionOptStatusList(d smithy.ShapeDeserializer, s *smithy.Schema
 	*v = make([]RegionOptStatus, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero RegionOptStatus
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -75,6 +81,14 @@ func deserializeValidationExceptionFieldList(d smithy.ShapeDeserializer, s *smit
 	*v = make([]ValidationExceptionField, 0)
 	var vv ValidationExceptionField
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero ValidationExceptionField
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = ValidationExceptionField{}
 		if err := vv.Deserialize(d); err != nil {
 			return err

@@ -31,9 +31,14 @@ func deserializeNetworkConnectorConfiguration(d smithy.ShapeDeserializer, s *smi
 }
 
 func serializeAssociatedComputeResourceTypesList(s smithy.ShapeSerializer, schema *smithy.Schema, v []ComputeResourceType) {
-	if v == nil {
-		return
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
 	}
+	s.CloseList()
+}
+
+func serializeIntegrationModelList(s smithy.ShapeSerializer, schema *smithy.Schema, v []IntegrationModel) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -42,9 +47,6 @@ func serializeAssociatedComputeResourceTypesList(s smithy.ShapeSerializer, schem
 }
 
 func serializeNetworkConnectorSecurityGroupIds(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -53,9 +55,6 @@ func serializeNetworkConnectorSecurityGroupIds(s smithy.ShapeSerializer, schema 
 }
 
 func serializeNetworkConnectorsList(s smithy.ShapeSerializer, schema *smithy.Schema, v []NetworkConnectorSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -66,12 +65,67 @@ func serializeNetworkConnectorsList(s smithy.ShapeSerializer, schema *smithy.Sch
 }
 
 func serializeNetworkConnectorSubnetIds(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeNetworkConnectorVersionsList(s smithy.ShapeSerializer, schema *smithy.Schema, v []NetworkConnectorVersionSummary) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePlatformList(s smithy.ShapeSerializer, schema *smithy.Schema, v []Platform) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeRuntimeAliasList(s smithy.ShapeSerializer, schema *smithy.Schema, v []RuntimeAliasInfo) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeRuntimeArchitectureList(s smithy.ShapeSerializer, schema *smithy.Schema, v []RuntimeArchitecture) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeRuntimeList(s smithy.ShapeSerializer, schema *smithy.Schema, v []RuntimeInfo) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeRuntimeVersionList(s smithy.ShapeSerializer, schema *smithy.Schema, v []RuntimeVersionInfo) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	s.CloseList()
 }
@@ -80,6 +134,13 @@ func deserializeAssociatedComputeResourceTypesList(d smithy.ShapeDeserializer, s
 	*v = make([]ComputeResourceType, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero ComputeResourceType
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -90,10 +151,38 @@ func deserializeAssociatedComputeResourceTypesList(d smithy.ShapeDeserializer, s
 	})
 }
 
+func deserializeIntegrationModelList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]IntegrationModel) error {
+	*v = make([]IntegrationModel, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero IntegrationModel
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, IntegrationModel(vv))
+		return nil
+	})
+}
+
 func deserializeNetworkConnectorSecurityGroupIds(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -108,6 +197,14 @@ func deserializeNetworkConnectorsList(d smithy.ShapeDeserializer, s *smithy.Sche
 	*v = make([]NetworkConnectorSummary, 0)
 	var vv NetworkConnectorSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero NetworkConnectorSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = NetworkConnectorSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -122,6 +219,13 @@ func deserializeNetworkConnectorSubnetIds(d smithy.ShapeDeserializer, s *smithy.
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -132,10 +236,147 @@ func deserializeNetworkConnectorSubnetIds(d smithy.ShapeDeserializer, s *smithy.
 	})
 }
 
+func deserializeNetworkConnectorVersionsList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]NetworkConnectorVersionSummary) error {
+	*v = make([]NetworkConnectorVersionSummary, 0)
+	var vv NetworkConnectorVersionSummary
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero NetworkConnectorVersionSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = NetworkConnectorVersionSummary{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePlatformList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]Platform) error {
+	*v = make([]Platform, 0)
+	var vv Platform
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Platform
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = Platform{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeRuntimeAliasList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]RuntimeAliasInfo) error {
+	*v = make([]RuntimeAliasInfo, 0)
+	var vv RuntimeAliasInfo
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero RuntimeAliasInfo
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = RuntimeAliasInfo{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeRuntimeArchitectureList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]RuntimeArchitecture) error {
+	*v = make([]RuntimeArchitecture, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero RuntimeArchitecture
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, RuntimeArchitecture(vv))
+		return nil
+	})
+}
+
+func deserializeRuntimeList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]RuntimeInfo) error {
+	*v = make([]RuntimeInfo, 0)
+	var vv RuntimeInfo
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero RuntimeInfo
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = RuntimeInfo{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeRuntimeVersionList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]RuntimeVersionInfo) error {
+	*v = make([]RuntimeVersionInfo, 0)
+	var vv RuntimeVersionInfo
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero RuntimeVersionInfo
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = RuntimeVersionInfo{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func serializeNetworkConnectorTags(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
-	if v == nil {
-		return
+	s.WriteMap(schema)
+	for k, vv := range v {
+		s.WriteKey(schema.MapKey(), k)
+		s.WriteString(schema.MapValue(), string(vv))
 	}
+	s.CloseMap()
+}
+
+func serializeTagMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -148,6 +389,34 @@ func deserializeNetworkConnectorTags(d smithy.ShapeDeserializer, s *smithy.Schem
 	*v = make(map[string]string)
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			(*v)[k] = zero
+			return nil
+		}
+
+		if err := d.ReadString(s.MapValue(), &vv); err != nil {
+			return err
+		}
+
+		(*v)[k] = vv
+		return nil
+	})
+}
+
+func deserializeTagMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]string) error {
+	*v = make(map[string]string)
+	var vv string
+	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			(*v)[k] = zero
+			return nil
+		}
 
 		if err := d.ReadString(s.MapValue(), &vv); err != nil {
 			return err

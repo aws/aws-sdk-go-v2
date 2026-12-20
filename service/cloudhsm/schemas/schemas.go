@@ -4,976 +4,884 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AddTagsToResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "AddTagsToResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateHapg = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "CreateHapg",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateHsm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "CreateHsm",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateLunaClient = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "CreateLunaClient",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteHapg = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "DeleteHapg",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteHsm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "DeleteHsm",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteLunaClient = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "DeleteLunaClient",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeHapg = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "DescribeHapg",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeHsm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "DescribeHsm",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeLunaClient = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "DescribeLunaClient",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "GetConfig",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAvailableZones = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "ListAvailableZones",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListHapgs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "ListHapgs",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListHsms = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "ListHsms",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListLunaClients = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "ListLunaClients",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var ModifyHapg = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "ModifyHapg",
-}, smithy.ShapeTypeOperation, 0)
-
-var ModifyHsm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "ModifyHsm",
-}, smithy.ShapeTypeOperation, 0)
-
-var ModifyLunaClient = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "ModifyLunaClient",
-}, smithy.ShapeTypeOperation, 0)
-
-var RemoveTagsFromResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "RemoveTagsFromResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var _CloudHsmFrontendService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "CloudHsmFrontendService",
-}, smithy.ShapeTypeService, 0)
-
-var CloudHsmFrontendService = smithy.NewServiceSchema(_CloudHsmFrontendService, "2014-05-30")
-
-var _AZ = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "AZ",
-}, smithy.ShapeTypeString, 0)
-
-var _AZList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "AZList",
-}, smithy.ShapeTypeList, 1)
-var _AZList_member *smithy.Schema
-
-var _Boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "Boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _Certificate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "Certificate",
-}, smithy.ShapeTypeString, 0)
-
-var _CertificateFingerprint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "CertificateFingerprint",
-}, smithy.ShapeTypeString, 0)
-
-var _ClientArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "ClientArn",
-}, smithy.ShapeTypeString, 0)
-
-var _ClientLabel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "ClientLabel",
-}, smithy.ShapeTypeString, 0)
-
-var _ClientList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "ClientList",
-}, smithy.ShapeTypeList, 1)
-var _ClientList_member *smithy.Schema
-
-var _ClientToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "ClientToken",
-}, smithy.ShapeTypeString, 0)
-
-var ClientVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "ClientVersion",
-}, smithy.ShapeTypeEnum, 2)
-var ClientVersion_FIVE_ONE *smithy.Schema
-
-var ClientVersion_FIVE_THREE *smithy.Schema
-
-var CloudHsmInternalException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "CloudHsmInternalException",
-}, smithy.ShapeTypeStructure, 2)
-var CloudHsmInternalException_message *smithy.Schema
-
-var CloudHsmInternalException_retryable *smithy.Schema
-
-var CloudHsmObjectState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "CloudHsmObjectState",
-}, smithy.ShapeTypeEnum, 3)
-var CloudHsmObjectState_READY *smithy.Schema
-
-var CloudHsmObjectState_UPDATING *smithy.Schema
-
-var CloudHsmObjectState_DEGRADED *smithy.Schema
-
-var CloudHsmServiceException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "CloudHsmServiceException",
-}, smithy.ShapeTypeStructure, 2)
-var CloudHsmServiceException_message *smithy.Schema
-
-var CloudHsmServiceException_retryable *smithy.Schema
-
-var _EniId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "EniId",
-}, smithy.ShapeTypeString, 0)
-
-var _ExternalId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "ExternalId",
-}, smithy.ShapeTypeString, 0)
-
-var _HapgArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "HapgArn",
-}, smithy.ShapeTypeString, 0)
-
-var _HapgList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "HapgList",
-}, smithy.ShapeTypeList, 1)
-var _HapgList_member *smithy.Schema
-
-var _HsmArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "HsmArn",
-}, smithy.ShapeTypeString, 0)
-
-var _HsmList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "HsmList",
-}, smithy.ShapeTypeList, 1)
-var _HsmList_member *smithy.Schema
-
-var _HsmSerialNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "HsmSerialNumber",
-}, smithy.ShapeTypeString, 0)
-
-var HsmStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "HsmStatus",
-}, smithy.ShapeTypeEnum, 7)
-var HsmStatus_PENDING *smithy.Schema
-
-var HsmStatus_RUNNING *smithy.Schema
-
-var HsmStatus_UPDATING *smithy.Schema
-
-var HsmStatus_SUSPENDED *smithy.Schema
-
-var HsmStatus_TERMINATING *smithy.Schema
-
-var HsmStatus_TERMINATED *smithy.Schema
-
-var HsmStatus_DEGRADED *smithy.Schema
-
-var _IamRoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "IamRoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var InvalidRequestException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "InvalidRequestException",
-}, smithy.ShapeTypeStructure, 2)
-var InvalidRequestException_message *smithy.Schema
-
-var InvalidRequestException_retryable *smithy.Schema
-
-var _IpAddress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "IpAddress",
-}, smithy.ShapeTypeString, 0)
-
-var _Label = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "Label",
-}, smithy.ShapeTypeString, 0)
-
-var _PaginationToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "PaginationToken",
-}, smithy.ShapeTypeString, 0)
-
-var _PartitionArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "PartitionArn",
-}, smithy.ShapeTypeString, 0)
-
-var _PartitionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "PartitionList",
-}, smithy.ShapeTypeList, 1)
-var _PartitionList_member *smithy.Schema
-
-var _PartitionSerial = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "PartitionSerial",
-}, smithy.ShapeTypeString, 0)
-
-var _PartitionSerialList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "PartitionSerialList",
-}, smithy.ShapeTypeList, 1)
-var _PartitionSerialList_member *smithy.Schema
-
-var _SshKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "SshKey",
-}, smithy.ShapeTypeString, 0)
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var _SubnetId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "SubnetId",
-}, smithy.ShapeTypeString, 0)
-
-var SubscriptionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "SubscriptionType",
-}, smithy.ShapeTypeEnum, 1)
-var SubscriptionType_PRODUCTION *smithy.Schema
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeString, 0)
-
-var _VpcId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "VpcId",
-}, smithy.ShapeTypeString, 0)
-
-var AddTagsToResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "AddTagsToResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AddTagsToResourceRequest_ResourceArn *smithy.Schema
-
-var AddTagsToResourceRequest_TagList *smithy.Schema
-
-var AddTagsToResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "AddTagsToResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var AddTagsToResourceResponse_Status *smithy.Schema
-
-var CreateHapgRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "CreateHapgRequest",
-}, smithy.ShapeTypeStructure, 1)
-var CreateHapgRequest_Label *smithy.Schema
-
-var CreateHapgResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "CreateHapgResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateHapgResponse_HapgArn *smithy.Schema
-
-var CreateHsmRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "CreateHsmRequest",
-}, smithy.ShapeTypeStructure, 8, &smithytraits.XMLName{Name: "CreateHsmRequest"})
-var CreateHsmRequest_SubnetId *smithy.Schema
-
-var CreateHsmRequest_SshKey *smithy.Schema
-
-var CreateHsmRequest_EniIp *smithy.Schema
-
-var CreateHsmRequest_IamRoleArn *smithy.Schema
-
-var CreateHsmRequest_ExternalId *smithy.Schema
-
-var CreateHsmRequest_SubscriptionType *smithy.Schema
-
-var CreateHsmRequest_ClientToken *smithy.Schema
-
-var CreateHsmRequest_SyslogIp *smithy.Schema
-
-var CreateHsmResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "CreateHsmResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateHsmResponse_HsmArn *smithy.Schema
-
-var CreateLunaClientRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "CreateLunaClientRequest",
-}, smithy.ShapeTypeStructure, 2)
-var CreateLunaClientRequest_Label *smithy.Schema
-
-var CreateLunaClientRequest_Certificate *smithy.Schema
-
-var CreateLunaClientResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "CreateLunaClientResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateLunaClientResponse_ClientArn *smithy.Schema
-
-var DeleteHapgRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "DeleteHapgRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteHapgRequest_HapgArn *smithy.Schema
-
-var DeleteHapgResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "DeleteHapgResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteHapgResponse_Status *smithy.Schema
-
-var DeleteHsmRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "DeleteHsmRequest",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.XMLName{Name: "DeleteHsmRequest"})
-var DeleteHsmRequest_HsmArn *smithy.Schema
-
-var DeleteHsmResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "DeleteHsmResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteHsmResponse_Status *smithy.Schema
-
-var DeleteLunaClientRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "DeleteLunaClientRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteLunaClientRequest_ClientArn *smithy.Schema
-
-var DeleteLunaClientResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "DeleteLunaClientResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteLunaClientResponse_Status *smithy.Schema
-
-var DescribeHapgRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "DescribeHapgRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeHapgRequest_HapgArn *smithy.Schema
-
-var DescribeHapgResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "DescribeHapgResponse",
-}, smithy.ShapeTypeStructure, 9)
-var DescribeHapgResponse_HapgArn *smithy.Schema
-
-var DescribeHapgResponse_HapgSerial *smithy.Schema
-
-var DescribeHapgResponse_HsmsLastActionFailed *smithy.Schema
-
-var DescribeHapgResponse_HsmsPendingDeletion *smithy.Schema
-
-var DescribeHapgResponse_HsmsPendingRegistration *smithy.Schema
-
-var DescribeHapgResponse_Label *smithy.Schema
-
-var DescribeHapgResponse_LastModifiedTimestamp *smithy.Schema
-
-var DescribeHapgResponse_PartitionSerialList *smithy.Schema
-
-var DescribeHapgResponse_State *smithy.Schema
-
-var DescribeHsmRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "DescribeHsmRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeHsmRequest_HsmArn *smithy.Schema
-
-var DescribeHsmRequest_HsmSerialNumber *smithy.Schema
-
-var DescribeHsmResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "DescribeHsmResponse",
-}, smithy.ShapeTypeStructure, 21)
-var DescribeHsmResponse_HsmArn *smithy.Schema
-
-var DescribeHsmResponse_Status *smithy.Schema
-
-var DescribeHsmResponse_StatusDetails *smithy.Schema
-
-var DescribeHsmResponse_AvailabilityZone *smithy.Schema
-
-var DescribeHsmResponse_EniId *smithy.Schema
-
-var DescribeHsmResponse_EniIp *smithy.Schema
-
-var DescribeHsmResponse_SubscriptionType *smithy.Schema
-
-var DescribeHsmResponse_SubscriptionStartDate *smithy.Schema
-
-var DescribeHsmResponse_SubscriptionEndDate *smithy.Schema
-
-var DescribeHsmResponse_VpcId *smithy.Schema
-
-var DescribeHsmResponse_SubnetId *smithy.Schema
-
-var DescribeHsmResponse_IamRoleArn *smithy.Schema
-
-var DescribeHsmResponse_SerialNumber *smithy.Schema
-
-var DescribeHsmResponse_VendorName *smithy.Schema
-
-var DescribeHsmResponse_HsmType *smithy.Schema
-
-var DescribeHsmResponse_SoftwareVersion *smithy.Schema
-
-var DescribeHsmResponse_SshPublicKey *smithy.Schema
-
-var DescribeHsmResponse_SshKeyLastUpdated *smithy.Schema
-
-var DescribeHsmResponse_ServerCertUri *smithy.Schema
-
-var DescribeHsmResponse_ServerCertLastUpdated *smithy.Schema
-
-var DescribeHsmResponse_Partitions *smithy.Schema
-
-var DescribeLunaClientRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "DescribeLunaClientRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeLunaClientRequest_ClientArn *smithy.Schema
-
-var DescribeLunaClientRequest_CertificateFingerprint *smithy.Schema
-
-var DescribeLunaClientResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "DescribeLunaClientResponse",
-}, smithy.ShapeTypeStructure, 5)
-var DescribeLunaClientResponse_ClientArn *smithy.Schema
-
-var DescribeLunaClientResponse_Certificate *smithy.Schema
-
-var DescribeLunaClientResponse_CertificateFingerprint *smithy.Schema
-
-var DescribeLunaClientResponse_LastModifiedTimestamp *smithy.Schema
-
-var DescribeLunaClientResponse_Label *smithy.Schema
-
-var GetConfigRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "GetConfigRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetConfigRequest_ClientArn *smithy.Schema
-
-var GetConfigRequest_ClientVersion *smithy.Schema
-
-var GetConfigRequest_HapgList *smithy.Schema
-
-var GetConfigResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "GetConfigResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetConfigResponse_ConfigType *smithy.Schema
-
-var GetConfigResponse_ConfigFile *smithy.Schema
-
-var GetConfigResponse_ConfigCred *smithy.Schema
-
-var ListAvailableZonesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "ListAvailableZonesRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var ListAvailableZonesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "ListAvailableZonesResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListAvailableZonesResponse_AZList *smithy.Schema
-
-var ListHapgsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "ListHapgsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListHapgsRequest_NextToken *smithy.Schema
-
-var ListHapgsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "ListHapgsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListHapgsResponse_HapgList *smithy.Schema
-
-var ListHapgsResponse_NextToken *smithy.Schema
-
-var ListHsmsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "ListHsmsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListHsmsRequest_NextToken *smithy.Schema
-
-var ListHsmsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "ListHsmsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListHsmsResponse_HsmList *smithy.Schema
-
-var ListHsmsResponse_NextToken *smithy.Schema
-
-var ListLunaClientsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "ListLunaClientsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListLunaClientsRequest_NextToken *smithy.Schema
-
-var ListLunaClientsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "ListLunaClientsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListLunaClientsResponse_ClientList *smithy.Schema
-
-var ListLunaClientsResponse_NextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_TagList *smithy.Schema
-
-var ModifyHapgRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "ModifyHapgRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ModifyHapgRequest_HapgArn *smithy.Schema
-
-var ModifyHapgRequest_Label *smithy.Schema
-
-var ModifyHapgRequest_PartitionSerialList *smithy.Schema
-
-var ModifyHapgResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "ModifyHapgResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ModifyHapgResponse_HapgArn *smithy.Schema
-
-var ModifyHsmRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "ModifyHsmRequest",
-}, smithy.ShapeTypeStructure, 6, &smithytraits.XMLName{Name: "ModifyHsmRequest"})
-var ModifyHsmRequest_HsmArn *smithy.Schema
-
-var ModifyHsmRequest_SubnetId *smithy.Schema
-
-var ModifyHsmRequest_EniIp *smithy.Schema
-
-var ModifyHsmRequest_IamRoleArn *smithy.Schema
-
-var ModifyHsmRequest_ExternalId *smithy.Schema
-
-var ModifyHsmRequest_SyslogIp *smithy.Schema
-
-var ModifyHsmResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "ModifyHsmResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ModifyHsmResponse_HsmArn *smithy.Schema
-
-var ModifyLunaClientRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "ModifyLunaClientRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ModifyLunaClientRequest_ClientArn *smithy.Schema
-
-var ModifyLunaClientRequest_Certificate *smithy.Schema
-
-var ModifyLunaClientResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "ModifyLunaClientResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ModifyLunaClientResponse_ClientArn *smithy.Schema
-
-var RemoveTagsFromResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "RemoveTagsFromResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var RemoveTagsFromResourceRequest_ResourceArn *smithy.Schema
-
-var RemoveTagsFromResourceRequest_TagKeyList *smithy.Schema
-
-var RemoveTagsFromResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.cloudhsm",
-	Name:      "RemoveTagsFromResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var RemoveTagsFromResourceResponse_Status *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	_AZList_member = _AZList.AddMember("member", _AZ)
-
-	_ClientList_member = _ClientList.AddMember("member", _ClientArn)
-
-	ClientVersion_FIVE_ONE = ClientVersion.AddMember("FIVE_ONE", smithyprelude.Unit)
-
-	ClientVersion_FIVE_THREE = ClientVersion.AddMember("FIVE_THREE", smithyprelude.Unit)
-
-	CloudHsmInternalException_message = CloudHsmInternalException.AddMember("message", _String)
-
-	CloudHsmInternalException_retryable = CloudHsmInternalException.AddMember("retryable", _Boolean)
-
-	CloudHsmObjectState_READY = CloudHsmObjectState.AddMember("READY", smithyprelude.Unit)
-
-	CloudHsmObjectState_UPDATING = CloudHsmObjectState.AddMember("UPDATING", smithyprelude.Unit)
-
-	CloudHsmObjectState_DEGRADED = CloudHsmObjectState.AddMember("DEGRADED", smithyprelude.Unit)
-
-	CloudHsmServiceException_message = CloudHsmServiceException.AddMember("message", _String)
-
-	CloudHsmServiceException_retryable = CloudHsmServiceException.AddMember("retryable", _Boolean)
-
-	_HapgList_member = _HapgList.AddMember("member", _HapgArn)
-
-	_HsmList_member = _HsmList.AddMember("member", _HsmArn)
-
-	HsmStatus_PENDING = HsmStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	HsmStatus_RUNNING = HsmStatus.AddMember("RUNNING", smithyprelude.Unit)
-
-	HsmStatus_UPDATING = HsmStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	HsmStatus_SUSPENDED = HsmStatus.AddMember("SUSPENDED", smithyprelude.Unit)
-
-	HsmStatus_TERMINATING = HsmStatus.AddMember("TERMINATING", smithyprelude.Unit)
-
-	HsmStatus_TERMINATED = HsmStatus.AddMember("TERMINATED", smithyprelude.Unit)
-
-	HsmStatus_DEGRADED = HsmStatus.AddMember("DEGRADED", smithyprelude.Unit)
-
-	InvalidRequestException_message = InvalidRequestException.AddMember("message", _String)
-
-	InvalidRequestException_retryable = InvalidRequestException.AddMember("retryable", _Boolean)
-
-	_PartitionList_member = _PartitionList.AddMember("member", _PartitionArn)
-
-	_PartitionSerialList_member = _PartitionSerialList.AddMember("member", _PartitionSerial)
-
-	SubscriptionType_PRODUCTION = SubscriptionType.AddMember("PRODUCTION", smithyprelude.Unit)
-
-	Tag_Key = Tag.AddMember("Key", _TagKey)
-
-	Tag_Value = Tag.AddMember("Value", _TagValue)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
-	AddTagsToResourceRequest_ResourceArn = AddTagsToResourceRequest.AddMember("ResourceArn", _String)
-
-	AddTagsToResourceRequest_TagList = AddTagsToResourceRequest.AddMember("TagList", _TagList)
-
-	AddTagsToResourceResponse_Status = AddTagsToResourceResponse.AddMember("Status", _String)
-
-	CreateHapgRequest_Label = CreateHapgRequest.AddMember("Label", _Label)
-
-	CreateHapgResponse_HapgArn = CreateHapgResponse.AddMember("HapgArn", _HapgArn)
-
-	CreateHsmRequest_SubnetId = CreateHsmRequest.AddMember("SubnetId", _SubnetId, &smithytraits.XMLName{Name: "SubnetId"})
-
-	CreateHsmRequest_SshKey = CreateHsmRequest.AddMember("SshKey", _SshKey, &smithytraits.XMLName{Name: "SshKey"})
-
-	CreateHsmRequest_EniIp = CreateHsmRequest.AddMember("EniIp", _IpAddress, &smithytraits.XMLName{Name: "EniIp"})
-
-	CreateHsmRequest_IamRoleArn = CreateHsmRequest.AddMember("IamRoleArn", _IamRoleArn, &smithytraits.XMLName{Name: "IamRoleArn"})
-
-	CreateHsmRequest_ExternalId = CreateHsmRequest.AddMember("ExternalId", _ExternalId, &smithytraits.XMLName{Name: "ExternalId"})
-
-	CreateHsmRequest_SubscriptionType = CreateHsmRequest.AddMember("SubscriptionType", SubscriptionType, &smithytraits.XMLName{Name: "SubscriptionType"})
-
-	CreateHsmRequest_ClientToken = CreateHsmRequest.AddMember("ClientToken", _ClientToken, &smithytraits.XMLName{Name: "ClientToken"})
-
-	CreateHsmRequest_SyslogIp = CreateHsmRequest.AddMember("SyslogIp", _IpAddress, &smithytraits.XMLName{Name: "SyslogIp"})
-
-	CreateHsmResponse_HsmArn = CreateHsmResponse.AddMember("HsmArn", _HsmArn)
-
-	CreateLunaClientRequest_Label = CreateLunaClientRequest.AddMember("Label", _ClientLabel)
-
-	CreateLunaClientRequest_Certificate = CreateLunaClientRequest.AddMember("Certificate", _Certificate)
-
-	CreateLunaClientResponse_ClientArn = CreateLunaClientResponse.AddMember("ClientArn", _ClientArn)
-
-	DeleteHapgRequest_HapgArn = DeleteHapgRequest.AddMember("HapgArn", _HapgArn)
-
-	DeleteHapgResponse_Status = DeleteHapgResponse.AddMember("Status", _String)
-
-	DeleteHsmRequest_HsmArn = DeleteHsmRequest.AddMember("HsmArn", _HsmArn, &smithytraits.XMLName{Name: "HsmArn"})
-
-	DeleteHsmResponse_Status = DeleteHsmResponse.AddMember("Status", _String)
-
-	DeleteLunaClientRequest_ClientArn = DeleteLunaClientRequest.AddMember("ClientArn", _ClientArn)
-
-	DeleteLunaClientResponse_Status = DeleteLunaClientResponse.AddMember("Status", _String)
-
-	DescribeHapgRequest_HapgArn = DescribeHapgRequest.AddMember("HapgArn", _HapgArn)
-
-	DescribeHapgResponse_HapgArn = DescribeHapgResponse.AddMember("HapgArn", _HapgArn)
-
-	DescribeHapgResponse_HapgSerial = DescribeHapgResponse.AddMember("HapgSerial", _String)
-
-	DescribeHapgResponse_HsmsLastActionFailed = DescribeHapgResponse.AddMember("HsmsLastActionFailed", _HsmList)
-
-	DescribeHapgResponse_HsmsPendingDeletion = DescribeHapgResponse.AddMember("HsmsPendingDeletion", _HsmList)
-
-	DescribeHapgResponse_HsmsPendingRegistration = DescribeHapgResponse.AddMember("HsmsPendingRegistration", _HsmList)
-
-	DescribeHapgResponse_Label = DescribeHapgResponse.AddMember("Label", _Label)
-
-	DescribeHapgResponse_LastModifiedTimestamp = DescribeHapgResponse.AddMember("LastModifiedTimestamp", _Timestamp)
-
-	DescribeHapgResponse_PartitionSerialList = DescribeHapgResponse.AddMember("PartitionSerialList", _PartitionSerialList)
-
-	DescribeHapgResponse_State = DescribeHapgResponse.AddMember("State", CloudHsmObjectState)
-
-	DescribeHsmRequest_HsmArn = DescribeHsmRequest.AddMember("HsmArn", _HsmArn)
-
-	DescribeHsmRequest_HsmSerialNumber = DescribeHsmRequest.AddMember("HsmSerialNumber", _HsmSerialNumber)
-
-	DescribeHsmResponse_HsmArn = DescribeHsmResponse.AddMember("HsmArn", _HsmArn)
-
-	DescribeHsmResponse_Status = DescribeHsmResponse.AddMember("Status", HsmStatus)
-
-	DescribeHsmResponse_StatusDetails = DescribeHsmResponse.AddMember("StatusDetails", _String)
-
-	DescribeHsmResponse_AvailabilityZone = DescribeHsmResponse.AddMember("AvailabilityZone", _AZ)
-
-	DescribeHsmResponse_EniId = DescribeHsmResponse.AddMember("EniId", _EniId)
-
-	DescribeHsmResponse_EniIp = DescribeHsmResponse.AddMember("EniIp", _IpAddress)
-
-	DescribeHsmResponse_SubscriptionType = DescribeHsmResponse.AddMember("SubscriptionType", SubscriptionType)
-
-	DescribeHsmResponse_SubscriptionStartDate = DescribeHsmResponse.AddMember("SubscriptionStartDate", _Timestamp)
-
-	DescribeHsmResponse_SubscriptionEndDate = DescribeHsmResponse.AddMember("SubscriptionEndDate", _Timestamp)
-
-	DescribeHsmResponse_VpcId = DescribeHsmResponse.AddMember("VpcId", _VpcId)
-
-	DescribeHsmResponse_SubnetId = DescribeHsmResponse.AddMember("SubnetId", _SubnetId)
-
-	DescribeHsmResponse_IamRoleArn = DescribeHsmResponse.AddMember("IamRoleArn", _IamRoleArn)
-
-	DescribeHsmResponse_SerialNumber = DescribeHsmResponse.AddMember("SerialNumber", _HsmSerialNumber)
-
-	DescribeHsmResponse_VendorName = DescribeHsmResponse.AddMember("VendorName", _String)
-
-	DescribeHsmResponse_HsmType = DescribeHsmResponse.AddMember("HsmType", _String)
-
-	DescribeHsmResponse_SoftwareVersion = DescribeHsmResponse.AddMember("SoftwareVersion", _String)
-
-	DescribeHsmResponse_SshPublicKey = DescribeHsmResponse.AddMember("SshPublicKey", _SshKey)
-
-	DescribeHsmResponse_SshKeyLastUpdated = DescribeHsmResponse.AddMember("SshKeyLastUpdated", _Timestamp)
-
-	DescribeHsmResponse_ServerCertUri = DescribeHsmResponse.AddMember("ServerCertUri", _String)
-
-	DescribeHsmResponse_ServerCertLastUpdated = DescribeHsmResponse.AddMember("ServerCertLastUpdated", _Timestamp)
-
-	DescribeHsmResponse_Partitions = DescribeHsmResponse.AddMember("Partitions", _PartitionList)
-
-	DescribeLunaClientRequest_ClientArn = DescribeLunaClientRequest.AddMember("ClientArn", _ClientArn)
-
-	DescribeLunaClientRequest_CertificateFingerprint = DescribeLunaClientRequest.AddMember("CertificateFingerprint", _CertificateFingerprint)
-
-	DescribeLunaClientResponse_ClientArn = DescribeLunaClientResponse.AddMember("ClientArn", _ClientArn)
-
-	DescribeLunaClientResponse_Certificate = DescribeLunaClientResponse.AddMember("Certificate", _Certificate)
-
-	DescribeLunaClientResponse_CertificateFingerprint = DescribeLunaClientResponse.AddMember("CertificateFingerprint", _CertificateFingerprint)
-
-	DescribeLunaClientResponse_LastModifiedTimestamp = DescribeLunaClientResponse.AddMember("LastModifiedTimestamp", _Timestamp)
-
-	DescribeLunaClientResponse_Label = DescribeLunaClientResponse.AddMember("Label", _Label)
-
-	GetConfigRequest_ClientArn = GetConfigRequest.AddMember("ClientArn", _ClientArn)
-
-	GetConfigRequest_ClientVersion = GetConfigRequest.AddMember("ClientVersion", ClientVersion)
-
-	GetConfigRequest_HapgList = GetConfigRequest.AddMember("HapgList", _HapgList)
-
-	GetConfigResponse_ConfigType = GetConfigResponse.AddMember("ConfigType", _String)
-
-	GetConfigResponse_ConfigFile = GetConfigResponse.AddMember("ConfigFile", _String)
-
-	GetConfigResponse_ConfigCred = GetConfigResponse.AddMember("ConfigCred", _String)
-
-	ListAvailableZonesResponse_AZList = ListAvailableZonesResponse.AddMember("AZList", _AZList)
-
-	ListHapgsRequest_NextToken = ListHapgsRequest.AddMember("NextToken", _PaginationToken)
-
-	ListHapgsResponse_HapgList = ListHapgsResponse.AddMember("HapgList", _HapgList)
-
-	ListHapgsResponse_NextToken = ListHapgsResponse.AddMember("NextToken", _PaginationToken)
-
-	ListHsmsRequest_NextToken = ListHsmsRequest.AddMember("NextToken", _PaginationToken)
-
-	ListHsmsResponse_HsmList = ListHsmsResponse.AddMember("HsmList", _HsmList)
-
-	ListHsmsResponse_NextToken = ListHsmsResponse.AddMember("NextToken", _PaginationToken)
-
-	ListLunaClientsRequest_NextToken = ListLunaClientsRequest.AddMember("NextToken", _PaginationToken)
-
-	ListLunaClientsResponse_ClientList = ListLunaClientsResponse.AddMember("ClientList", _ClientList)
-
-	ListLunaClientsResponse_NextToken = ListLunaClientsResponse.AddMember("NextToken", _PaginationToken)
-
-	ListTagsForResourceRequest_ResourceArn = ListTagsForResourceRequest.AddMember("ResourceArn", _String)
-
-	ListTagsForResourceResponse_TagList = ListTagsForResourceResponse.AddMember("TagList", _TagList)
-
-	ModifyHapgRequest_HapgArn = ModifyHapgRequest.AddMember("HapgArn", _HapgArn)
-
-	ModifyHapgRequest_Label = ModifyHapgRequest.AddMember("Label", _Label)
-
-	ModifyHapgRequest_PartitionSerialList = ModifyHapgRequest.AddMember("PartitionSerialList", _PartitionSerialList)
-
-	ModifyHapgResponse_HapgArn = ModifyHapgResponse.AddMember("HapgArn", _HapgArn)
-
-	ModifyHsmRequest_HsmArn = ModifyHsmRequest.AddMember("HsmArn", _HsmArn, &smithytraits.XMLName{Name: "HsmArn"})
-
-	ModifyHsmRequest_SubnetId = ModifyHsmRequest.AddMember("SubnetId", _SubnetId, &smithytraits.XMLName{Name: "SubnetId"})
-
-	ModifyHsmRequest_EniIp = ModifyHsmRequest.AddMember("EniIp", _IpAddress, &smithytraits.XMLName{Name: "EniIp"})
-
-	ModifyHsmRequest_IamRoleArn = ModifyHsmRequest.AddMember("IamRoleArn", _IamRoleArn, &smithytraits.XMLName{Name: "IamRoleArn"})
-
-	ModifyHsmRequest_ExternalId = ModifyHsmRequest.AddMember("ExternalId", _ExternalId, &smithytraits.XMLName{Name: "ExternalId"})
-
-	ModifyHsmRequest_SyslogIp = ModifyHsmRequest.AddMember("SyslogIp", _IpAddress, &smithytraits.XMLName{Name: "SyslogIp"})
-
-	ModifyHsmResponse_HsmArn = ModifyHsmResponse.AddMember("HsmArn", _HsmArn)
-
-	ModifyLunaClientRequest_ClientArn = ModifyLunaClientRequest.AddMember("ClientArn", _ClientArn)
-
-	ModifyLunaClientRequest_Certificate = ModifyLunaClientRequest.AddMember("Certificate", _Certificate)
-
-	ModifyLunaClientResponse_ClientArn = ModifyLunaClientResponse.AddMember("ClientArn", _ClientArn)
-
-	RemoveTagsFromResourceRequest_ResourceArn = RemoveTagsFromResourceRequest.AddMember("ResourceArn", _String)
-
-	RemoveTagsFromResourceRequest_TagKeyList = RemoveTagsFromResourceRequest.AddMember("TagKeyList", _TagKeyList)
-
-	RemoveTagsFromResourceResponse_Status = RemoveTagsFromResourceResponse.AddMember("Status", _String)
-
+const ns = "com.amazonaws.cloudhsm"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eFgki,
+	e6pyU,
+	erDym,
+	eLBO4,
+	e5yjA,
+	ewQGR,
+	ewVfU,
+	eFQpG,
+	eM5n9,
+	eRgWL,
+	eQoXo,
+	eT25x,
+	ePIDT,
+	eCIhk,
+	eBoHs,
+	eM9Sf,
+	eygcw,
+	eziLZ,
+	eoE98,
+	e3MxE,
+	eeG4E,
+	eVYaC,
+	emGoT, eRNUp,
+	eQ92R,
+	ejoNk,
+	egTbD,
+	eXkuN,
+	eNi65,
+	eDgCy, ecDxI,
+	eMQq9,
+	eYF8c, eQVhH, eiCu4,
+	eFQLg, ey8x5, e4eCg,
+	egbI8, eASLt, eiFow, epSkB,
+	eTus0, ed0LU, ewDQZ,
+	efqyZ,
+	eAbOw,
+	eMo6y,
+	eaGAt, evX1F,
+	esd7k,
+	eZEqo, ePnBw,
+	elBUC,
+	eYaUi, eixv9, eeV0n, eVagV, eJlv1, ecoia, eMbZ2, eRe0L,
+	eXW48,
+	eZR0K, eqwdQ, eW5fU,
+	eo9yo,
+	eWKnc,
+	eMfLZ,
+	e6fQm,
+	ejW9J, eLFR7,
+	eMWS7,
+	e8HEV, eTx5h,
+	ecbFE,
+	eLdlk,
+	epeDF,
+	eYUkC, eqojr,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	enIVj,
+	ebhaQ,
+	e8qPv, efatw, eWbDX,
+	elmOK, eztO7,
+	eBdQc, eFXHJ,
+	e7UpX, e4Qo9,
+	eL5At, egdU6, ez7ZN, epuvk, ex4Yf, ekTcN, eFgIH, eFVee, eqQ0T,
+	ejqYW, eUfTe,
+	eqwdo, eOsiQ, ePpX5,
+	elB0r, egJh3,
+	ePdRM, ewOYA,
+	eynYt, e8cyQ,
+	eMobN, e1HHd,
+	eqCIz, e7lFg,
+	ejD0i, eiHm1,
+	euWOx, e4DCq,
+	e40ky, eQNAh,
+	etU90, ed2W4, eEjWC, edYOn, ehSoM, eccCO, ewEAR, euJ9G, eL8Y9, efCfe,
+	eavFP, eMo8T, e26p3,
+	evnVX, eTrlv, ebBuc, ewn3W, eC8hZ, elqpJ, ewmzU, e5mui, e2JVO, eyLyw, ePA0N, e6kqC, ee5wk, eHBne, es6XL, eGSc1, eg8QH, eND8u, ecJhh, em1vx, eHVQ7, eX6qt,
+	eIygG, eaZOs, eO2lF,
+	eNohK, emCmu, e20aB, e88CA, eGaiJ, eBTfU,
+	e5DL2, eNqct, ekKcZ, e76HI,
+	e2uQP, e33Bv, eyHDt, egLHF,
+	e7njM,
+	eSpM2, e6xG0,
+	e324S, eqTKd,
+	eKOAY, erTDw, eYiNa,
+	eMEqx, e8pTo,
+	efQMa, eNVt6, eaRzQ,
+	entQS, e6pwl,
+	et9JL, eaNbn, eFhTR,
+	ehTxW, ecWhG,
+	eafXZ, eWdUJ,
+	ek71c, eH4ml, eCWTe, eCv3T,
+	eH7q2, ez70G,
+	eQqfY, e6Qrg, ehUJ5, eweQc, elyx7, erAHs, eieIS,
+	esf2b, emasE,
+	egt3y, e3Anw, e1dqK,
+	epQa5, e0NHc,
+	eRRYp, eeEjG, e4TWq,
+	eW2Lk, e3OtB smithy.SchemaExtensions
+
+var iFgki = n("AddTagsToResource")
+var i6pyU = n("CreateHapg")
+var irDym = n("CreateHsm")
+var iLBO4 = n("CreateLunaClient")
+var i5yjA = n("DeleteHapg")
+var iwQGR = n("DeleteHsm")
+var iwVfU = n("DeleteLunaClient")
+var iFQpG = n("DescribeHapg")
+var iM5n9 = n("DescribeHsm")
+var iRgWL = n("DescribeLunaClient")
+var iQoXo = n("GetConfig")
+var iT25x = n("ListAvailableZones")
+var iPIDT = n("ListHapgs")
+var iCIhk = n("ListHsms")
+var iBoHs = n("ListLunaClients")
+var iM9Sf = n("ListTagsForResource")
+var iygcw = n("ModifyHapg")
+var iziLZ = n("ModifyHsm")
+var ioE98 = n("ModifyLunaClient")
+var i3MxE = n("RemoveTagsFromResource")
+var ieG4E = n("CloudHsmFrontendService")
+var iVYaC = n("AZ")
+var imGoT = n("AZList")
+var iQ92R = n("Boolean")
+var ijoNk = n("Certificate")
+var igTbD = n("CertificateFingerprint")
+var iXkuN = n("ClientArn")
+var iNi65 = n("ClientLabel")
+var iDgCy = n("ClientList")
+var iMQq9 = n("ClientToken")
+var iYF8c = n("ClientVersion")
+var iFQLg = n("CloudHsmInternalException")
+var igbI8 = n("CloudHsmObjectState")
+var iTus0 = n("CloudHsmServiceException")
+var ifqyZ = n("EniId")
+var iAbOw = n("ExternalId")
+var iMo6y = n("HapgArn")
+var iaGAt = n("HapgList")
+var isd7k = n("HsmArn")
+var iZEqo = n("HsmList")
+var ilBUC = n("HsmSerialNumber")
+var iYaUi = n("HsmStatus")
+var iXW48 = n("IamRoleArn")
+var iZR0K = n("InvalidRequestException")
+var io9yo = n("IpAddress")
+var iWKnc = n("Label")
+var iMfLZ = n("PaginationToken")
+var i6fQm = n("PartitionArn")
+var ijW9J = n("PartitionList")
+var iMWS7 = n("PartitionSerial")
+var i8HEV = n("PartitionSerialList")
+var icbFE = n("SshKey")
+var iLdlk = n("String")
+var ipeDF = n("SubnetId")
+var iYUkC = n("SubscriptionType")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var inIVj = n("Timestamp")
+var ibhaQ = n("VpcId")
+var i8qPv = n("AddTagsToResourceRequest")
+var ilmOK = n("AddTagsToResourceResponse")
+var iBdQc = n("CreateHapgRequest")
+var i7UpX = n("CreateHapgResponse")
+var iL5At = n("CreateHsmRequest")
+var ijqYW = n("CreateHsmResponse")
+var iqwdo = n("CreateLunaClientRequest")
+var ilB0r = n("CreateLunaClientResponse")
+var iPdRM = n("DeleteHapgRequest")
+var iynYt = n("DeleteHapgResponse")
+var iMobN = n("DeleteHsmRequest")
+var iqCIz = n("DeleteHsmResponse")
+var ijD0i = n("DeleteLunaClientRequest")
+var iuWOx = n("DeleteLunaClientResponse")
+var i40ky = n("DescribeHapgRequest")
+var itU90 = n("DescribeHapgResponse")
+var iavFP = n("DescribeHsmRequest")
+var ivnVX = n("DescribeHsmResponse")
+var iIygG = n("DescribeLunaClientRequest")
+var iNohK = n("DescribeLunaClientResponse")
+var i5DL2 = n("GetConfigRequest")
+var i2uQP = n("GetConfigResponse")
+var i7njM = n("ListAvailableZonesRequest")
+var iSpM2 = n("ListAvailableZonesResponse")
+var i324S = n("ListHapgsRequest")
+var iKOAY = n("ListHapgsResponse")
+var iMEqx = n("ListHsmsRequest")
+var ifQMa = n("ListHsmsResponse")
+var intQS = n("ListLunaClientsRequest")
+var it9JL = n("ListLunaClientsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var ik71c = n("ModifyHapgRequest")
+var iH7q2 = n("ModifyHapgResponse")
+var iQqfY = n("ModifyHsmRequest")
+var isf2b = n("ModifyHsmResponse")
+var igt3y = n("ModifyLunaClientRequest")
+var ipQa5 = n("ModifyLunaClientResponse")
+var iRRYp = n("RemoveTagsFromResourceRequest")
+var iW2Lk = n("RemoveTagsFromResourceResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "CreateHsmRequest"}}, DirectMask: 0x8}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "SubnetId"}}, DirectMask: 0x8}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "SshKey"}}, DirectMask: 0x8}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "EniIp"}}, DirectMask: 0x8}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "IamRoleArn"}}, DirectMask: 0x8}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "ExternalId"}}, DirectMask: 0x8}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "SubscriptionType"}}, DirectMask: 0x8}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "ClientToken"}}, DirectMask: 0x8}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "SyslogIp"}}, DirectMask: 0x8}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "DeleteHsmRequest"}}, DirectMask: 0x8}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "HsmArn"}}, DirectMask: 0x8}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "ModifyHsmRequest"}}, DirectMask: 0x8}
+
+var mmGoT = l(&sRNUp)
+var mDgCy = l(&scDxI)
+var mYF8c = l(&sQVhH, &siCu4)
+var mFQLg = l(&sy8x5, &s4eCg)
+var mgbI8 = l(&sASLt, &siFow, &spSkB)
+var mTus0 = l(&sd0LU, &swDQZ)
+var maGAt = l(&svX1F)
+var mZEqo = l(&sPnBw)
+var mYaUi = l(&sixv9, &seV0n, &sVagV, &sJlv1, &scoia, &sMbZ2, &sRe0L)
+var mZR0K = l(&sqwdQ, &sW5fU)
+var mjW9J = l(&sLFR7)
+var m8HEV = l(&sTx5h)
+var mYUkC = l(&sqojr)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var m8qPv = l(&sfatw, &sWbDX)
+var mlmOK = l(&sztO7)
+var mBdQc = l(&sFXHJ)
+var m7UpX = l(&s4Qo9)
+var mL5At = l(&sgdU6, &sz7ZN, &spuvk, &sx4Yf, &skTcN, &sFgIH, &sFVee, &sqQ0T)
+var mjqYW = l(&sUfTe)
+var mqwdo = l(&sOsiQ, &sPpX5)
+var mlB0r = l(&sgJh3)
+var mPdRM = l(&swOYA)
+var mynYt = l(&s8cyQ)
+var mMobN = l(&s1HHd)
+var mqCIz = l(&s7lFg)
+var mjD0i = l(&siHm1)
+var muWOx = l(&s4DCq)
+var m40ky = l(&sQNAh)
+var mtU90 = lh(&htU90, &sd2W4, &sEjWC, &sdYOn, &shSoM, &sccCO, &swEAR, &suJ9G, &sL8Y9, &sfCfe)
+var mavFP = l(&sMo8T, &s26p3)
+var mvnVX = lh(&hvnVX, &sTrlv, &sbBuc, &swn3W, &sC8hZ, &slqpJ, &swmzU, &s5mui, &s2JVO, &syLyw, &sPA0N, &s6kqC, &se5wk, &sHBne, &ss6XL, &sGSc1, &sg8QH, &sND8u, &scJhh, &sm1vx, &sHVQ7, &sX6qt)
+var mIygG = l(&saZOs, &sO2lF)
+var mNohK = l(&smCmu, &s20aB, &s88CA, &sGaiJ, &sBTfU)
+var m5DL2 = l(&sNqct, &skKcZ, &s76HI)
+var m2uQP = l(&s33Bv, &syHDt, &sgLHF)
+var mSpM2 = l(&s6xG0)
+var m324S = l(&sqTKd)
+var mKOAY = l(&srTDw, &sYiNa)
+var mMEqx = l(&s8pTo)
+var mfQMa = l(&sNVt6, &saRzQ)
+var mntQS = l(&s6pwl)
+var mt9JL = l(&saNbn, &sFhTR)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sWdUJ)
+var mk71c = l(&sH4ml, &sCWTe, &sCv3T)
+var mH7q2 = l(&sz70G)
+var mQqfY = l(&s6Qrg, &shUJ5, &sweQc, &slyx7, &srAHs, &sieIS)
+var msf2b = l(&smasE)
+var mgt3y = l(&s3Anw, &s1dqK)
+var mpQa5 = l(&s0NHc)
+var mRRYp = l(&seEjG, &s4TWq)
+var mW2Lk = l(&s3OtB)
+
+var htU90 = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 4, 0, 0, 0, 2, 0, 0, 0, 0, 0, 7, 0, 3, 0, 0, 0, 0, 9, 0, 5, 0, 0,
+	0, 0, 6, 8, 0, 0, 0, 1,
+}}
+var hvnVX = smithy.MemberHash{Seed: 96, Slots: []uint16{
+	20, 6, 14, 11, 0, 0, 0, 4, 0, 0, 0, 19, 15, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	16, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 17, 0, 0, 0, 0, 21, 9, 5, 0,
+	0, 0, 0, 18, 0, 12, 2, 1, 3, 0, 0, 0, 0, 0, 13, 0,
+}}
+
+var sFgki = s(&iFgki, nil, nil, kO, &eFgki)
+var s6pyU = s(&i6pyU, nil, nil, kO, &e6pyU)
+var srDym = s(&irDym, nil, nil, kO, &erDym)
+var sLBO4 = s(&iLBO4, nil, nil, kO, &eLBO4)
+var s5yjA = s(&i5yjA, nil, nil, kO, &e5yjA)
+var swQGR = s(&iwQGR, nil, nil, kO, &ewQGR)
+var swVfU = s(&iwVfU, nil, nil, kO, &ewVfU)
+var sFQpG = s(&iFQpG, nil, nil, kO, &eFQpG)
+var sM5n9 = s(&iM5n9, nil, nil, kO, &eM5n9)
+var sRgWL = s(&iRgWL, nil, nil, kO, &eRgWL)
+var sQoXo = s(&iQoXo, nil, nil, kO, &eQoXo)
+var sT25x = s(&iT25x, nil, nil, kO, &eT25x)
+var sPIDT = s(&iPIDT, nil, nil, kO, &ePIDT)
+var sCIhk = s(&iCIhk, nil, nil, kO, &eCIhk)
+var sBoHs = s(&iBoHs, nil, nil, kO, &eBoHs)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sygcw = s(&iygcw, nil, nil, kO, &eygcw)
+var sziLZ = s(&iziLZ, nil, nil, kO, &eziLZ)
+var soE98 = s(&ioE98, nil, nil, kO, &eoE98)
+var s3MxE = s(&i3MxE, nil, nil, kO, &e3MxE)
+var seG4E = s(&ieG4E, nil, nil, kV, &eeG4E)
+var sVYaC = s(&iVYaC, nil, nil, ks, &eVYaC)
+var smGoT = s(&imGoT, &mmGoT, nil, kL, &emGoT)
+var sRNUp = f("member", &iVYaC, nil, nil, ks, &eRNUp)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sjoNk = s(&ijoNk, nil, nil, ks, &ejoNk)
+var sgTbD = s(&igTbD, nil, nil, ks, &egTbD)
+var sXkuN = s(&iXkuN, nil, nil, ks, &eXkuN)
+var sNi65 = s(&iNi65, nil, nil, ks, &eNi65)
+var sDgCy = s(&iDgCy, &mDgCy, nil, kL, &eDgCy)
+var scDxI = f("member", &iXkuN, nil, nil, ks, &ecDxI)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var sYF8c = s(&iYF8c, &mYF8c, nil, ke, &eYF8c)
+var sQVhH = f("FIVE_ONE", &pUnit, nil, nil, kT, &eQVhH)
+var siCu4 = f("FIVE_THREE", &pUnit, nil, nil, kT, &eiCu4)
+var sFQLg = s(&iFQLg, &mFQLg, &t1, kT, &eFQLg)
+var sy8x5 = f("message", &iLdlk, nil, nil, ks, &ey8x5)
+var s4eCg = f("retryable", &iQ92R, nil, nil, kz, &e4eCg)
+var sgbI8 = s(&igbI8, &mgbI8, nil, ke, &egbI8)
+var sASLt = f("READY", &pUnit, nil, nil, kT, &eASLt)
+var siFow = f("UPDATING", &pUnit, nil, nil, kT, &eiFow)
+var spSkB = f("DEGRADED", &pUnit, nil, nil, kT, &epSkB)
+var sTus0 = s(&iTus0, &mTus0, &t2, kT, &eTus0)
+var sd0LU = f("message", &iLdlk, nil, nil, ks, &ed0LU)
+var swDQZ = f("retryable", &iQ92R, nil, nil, kz, &ewDQZ)
+var sfqyZ = s(&ifqyZ, nil, nil, ks, &efqyZ)
+var sAbOw = s(&iAbOw, nil, nil, ks, &eAbOw)
+var sMo6y = s(&iMo6y, nil, nil, ks, &eMo6y)
+var saGAt = s(&iaGAt, &maGAt, nil, kL, &eaGAt)
+var svX1F = f("member", &iMo6y, nil, nil, ks, &evX1F)
+var ssd7k = s(&isd7k, nil, nil, ks, &esd7k)
+var sZEqo = s(&iZEqo, &mZEqo, nil, kL, &eZEqo)
+var sPnBw = f("member", &isd7k, nil, nil, ks, &ePnBw)
+var slBUC = s(&ilBUC, nil, nil, ks, &elBUC)
+var sYaUi = s(&iYaUi, &mYaUi, nil, ke, &eYaUi)
+var sixv9 = f("PENDING", &pUnit, nil, nil, kT, &eixv9)
+var seV0n = f("RUNNING", &pUnit, nil, nil, kT, &eeV0n)
+var sVagV = f("UPDATING", &pUnit, nil, nil, kT, &eVagV)
+var sJlv1 = f("SUSPENDED", &pUnit, nil, nil, kT, &eJlv1)
+var scoia = f("TERMINATING", &pUnit, nil, nil, kT, &ecoia)
+var sMbZ2 = f("TERMINATED", &pUnit, nil, nil, kT, &eMbZ2)
+var sRe0L = f("DEGRADED", &pUnit, nil, nil, kT, &eRe0L)
+var sXW48 = s(&iXW48, nil, nil, ks, &eXW48)
+var sZR0K = s(&iZR0K, &mZR0K, &t2, kT, &eZR0K)
+var sqwdQ = f("message", &iLdlk, nil, nil, ks, &eqwdQ)
+var sW5fU = f("retryable", &iQ92R, nil, nil, kz, &eW5fU)
+var so9yo = s(&io9yo, nil, nil, ks, &eo9yo)
+var sWKnc = s(&iWKnc, nil, nil, ks, &eWKnc)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var s6fQm = s(&i6fQm, nil, nil, ks, &e6fQm)
+var sjW9J = s(&ijW9J, &mjW9J, nil, kL, &ejW9J)
+var sLFR7 = f("member", &i6fQm, nil, nil, ks, &eLFR7)
+var sMWS7 = s(&iMWS7, nil, nil, ks, &eMWS7)
+var s8HEV = s(&i8HEV, &m8HEV, nil, kL, &e8HEV)
+var sTx5h = f("member", &iMWS7, nil, nil, ks, &eTx5h)
+var scbFE = s(&icbFE, nil, nil, ks, &ecbFE)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var speDF = s(&ipeDF, nil, nil, ks, &epeDF)
+var sYUkC = s(&iYUkC, &mYUkC, nil, ke, &eYUkC)
+var sqojr = f("PRODUCTION", &pUnit, nil, nil, kT, &eqojr)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var snIVj = s(&inIVj, nil, nil, ks, &enIVj)
+var sbhaQ = s(&ibhaQ, nil, nil, ks, &ebhaQ)
+var s8qPv = s(&i8qPv, &m8qPv, nil, kT, &e8qPv)
+var sfatw = f("ResourceArn", &iLdlk, nil, nil, ks, &efatw)
+var sWbDX = f("TagList", &ivT8A, &mvT8A, nil, kL, &eWbDX)
+var slmOK = s(&ilmOK, &mlmOK, nil, kT, &elmOK)
+var sztO7 = f("Status", &iLdlk, nil, nil, ks, &eztO7)
+var sBdQc = s(&iBdQc, &mBdQc, nil, kT, &eBdQc)
+var sFXHJ = f("Label", &iWKnc, nil, nil, ks, &eFXHJ)
+var s7UpX = s(&i7UpX, &m7UpX, nil, kT, &e7UpX)
+var s4Qo9 = f("HapgArn", &iMo6y, nil, nil, ks, &e4Qo9)
+var sL5At = s(&iL5At, &mL5At, &t3, kT, &eL5At)
+var sgdU6 = f("SubnetId", &ipeDF, nil, &t4, ks, &egdU6)
+var sz7ZN = f("SshKey", &icbFE, nil, &t5, ks, &ez7ZN)
+var spuvk = f("EniIp", &io9yo, nil, &t6, ks, &epuvk)
+var sx4Yf = f("IamRoleArn", &iXW48, nil, &t7, ks, &ex4Yf)
+var skTcN = f("ExternalId", &iAbOw, nil, &t8, ks, &ekTcN)
+var sFgIH = f("SubscriptionType", &iYUkC, &mYUkC, &t9, ke, &eFgIH)
+var sFVee = f("ClientToken", &iMQq9, nil, &t10, ks, &eFVee)
+var sqQ0T = f("SyslogIp", &io9yo, nil, &t11, ks, &eqQ0T)
+var sjqYW = s(&ijqYW, &mjqYW, nil, kT, &ejqYW)
+var sUfTe = f("HsmArn", &isd7k, nil, nil, ks, &eUfTe)
+var sqwdo = s(&iqwdo, &mqwdo, nil, kT, &eqwdo)
+var sOsiQ = f("Label", &iNi65, nil, nil, ks, &eOsiQ)
+var sPpX5 = f("Certificate", &ijoNk, nil, nil, ks, &ePpX5)
+var slB0r = s(&ilB0r, &mlB0r, nil, kT, &elB0r)
+var sgJh3 = f("ClientArn", &iXkuN, nil, nil, ks, &egJh3)
+var sPdRM = s(&iPdRM, &mPdRM, nil, kT, &ePdRM)
+var swOYA = f("HapgArn", &iMo6y, nil, nil, ks, &ewOYA)
+var synYt = s(&iynYt, &mynYt, nil, kT, &eynYt)
+var s8cyQ = f("Status", &iLdlk, nil, nil, ks, &e8cyQ)
+var sMobN = s(&iMobN, &mMobN, &t12, kT, &eMobN)
+var s1HHd = f("HsmArn", &isd7k, nil, &t13, ks, &e1HHd)
+var sqCIz = s(&iqCIz, &mqCIz, nil, kT, &eqCIz)
+var s7lFg = f("Status", &iLdlk, nil, nil, ks, &e7lFg)
+var sjD0i = s(&ijD0i, &mjD0i, nil, kT, &ejD0i)
+var siHm1 = f("ClientArn", &iXkuN, nil, nil, ks, &eiHm1)
+var suWOx = s(&iuWOx, &muWOx, nil, kT, &euWOx)
+var s4DCq = f("Status", &iLdlk, nil, nil, ks, &e4DCq)
+var s40ky = s(&i40ky, &m40ky, nil, kT, &e40ky)
+var sQNAh = f("HapgArn", &iMo6y, nil, nil, ks, &eQNAh)
+var stU90 = s(&itU90, &mtU90, nil, kT, &etU90)
+var sd2W4 = f("HapgArn", &iMo6y, nil, nil, ks, &ed2W4)
+var sEjWC = f("HapgSerial", &iLdlk, nil, nil, ks, &eEjWC)
+var sdYOn = f("HsmsLastActionFailed", &iZEqo, &mZEqo, nil, kL, &edYOn)
+var shSoM = f("HsmsPendingDeletion", &iZEqo, &mZEqo, nil, kL, &ehSoM)
+var sccCO = f("HsmsPendingRegistration", &iZEqo, &mZEqo, nil, kL, &eccCO)
+var swEAR = f("Label", &iWKnc, nil, nil, ks, &ewEAR)
+var suJ9G = f("LastModifiedTimestamp", &inIVj, nil, nil, ks, &euJ9G)
+var sL8Y9 = f("PartitionSerialList", &i8HEV, &m8HEV, nil, kL, &eL8Y9)
+var sfCfe = f("State", &igbI8, &mgbI8, nil, ke, &efCfe)
+var savFP = s(&iavFP, &mavFP, nil, kT, &eavFP)
+var sMo8T = f("HsmArn", &isd7k, nil, nil, ks, &eMo8T)
+var s26p3 = f("HsmSerialNumber", &ilBUC, nil, nil, ks, &e26p3)
+var svnVX = s(&ivnVX, &mvnVX, nil, kT, &evnVX)
+var sTrlv = f("HsmArn", &isd7k, nil, nil, ks, &eTrlv)
+var sbBuc = f("Status", &iYaUi, &mYaUi, nil, ke, &ebBuc)
+var swn3W = f("StatusDetails", &iLdlk, nil, nil, ks, &ewn3W)
+var sC8hZ = f("AvailabilityZone", &iVYaC, nil, nil, ks, &eC8hZ)
+var slqpJ = f("EniId", &ifqyZ, nil, nil, ks, &elqpJ)
+var swmzU = f("EniIp", &io9yo, nil, nil, ks, &ewmzU)
+var s5mui = f("SubscriptionType", &iYUkC, &mYUkC, nil, ke, &e5mui)
+var s2JVO = f("SubscriptionStartDate", &inIVj, nil, nil, ks, &e2JVO)
+var syLyw = f("SubscriptionEndDate", &inIVj, nil, nil, ks, &eyLyw)
+var sPA0N = f("VpcId", &ibhaQ, nil, nil, ks, &ePA0N)
+var s6kqC = f("SubnetId", &ipeDF, nil, nil, ks, &e6kqC)
+var se5wk = f("IamRoleArn", &iXW48, nil, nil, ks, &ee5wk)
+var sHBne = f("SerialNumber", &ilBUC, nil, nil, ks, &eHBne)
+var ss6XL = f("VendorName", &iLdlk, nil, nil, ks, &es6XL)
+var sGSc1 = f("HsmType", &iLdlk, nil, nil, ks, &eGSc1)
+var sg8QH = f("SoftwareVersion", &iLdlk, nil, nil, ks, &eg8QH)
+var sND8u = f("SshPublicKey", &icbFE, nil, nil, ks, &eND8u)
+var scJhh = f("SshKeyLastUpdated", &inIVj, nil, nil, ks, &ecJhh)
+var sm1vx = f("ServerCertUri", &iLdlk, nil, nil, ks, &em1vx)
+var sHVQ7 = f("ServerCertLastUpdated", &inIVj, nil, nil, ks, &eHVQ7)
+var sX6qt = f("Partitions", &ijW9J, &mjW9J, nil, kL, &eX6qt)
+var sIygG = s(&iIygG, &mIygG, nil, kT, &eIygG)
+var saZOs = f("ClientArn", &iXkuN, nil, nil, ks, &eaZOs)
+var sO2lF = f("CertificateFingerprint", &igTbD, nil, nil, ks, &eO2lF)
+var sNohK = s(&iNohK, &mNohK, nil, kT, &eNohK)
+var smCmu = f("ClientArn", &iXkuN, nil, nil, ks, &emCmu)
+var s20aB = f("Certificate", &ijoNk, nil, nil, ks, &e20aB)
+var s88CA = f("CertificateFingerprint", &igTbD, nil, nil, ks, &e88CA)
+var sGaiJ = f("LastModifiedTimestamp", &inIVj, nil, nil, ks, &eGaiJ)
+var sBTfU = f("Label", &iWKnc, nil, nil, ks, &eBTfU)
+var s5DL2 = s(&i5DL2, &m5DL2, nil, kT, &e5DL2)
+var sNqct = f("ClientArn", &iXkuN, nil, nil, ks, &eNqct)
+var skKcZ = f("ClientVersion", &iYF8c, &mYF8c, nil, ke, &ekKcZ)
+var s76HI = f("HapgList", &iaGAt, &maGAt, nil, kL, &e76HI)
+var s2uQP = s(&i2uQP, &m2uQP, nil, kT, &e2uQP)
+var s33Bv = f("ConfigType", &iLdlk, nil, nil, ks, &e33Bv)
+var syHDt = f("ConfigFile", &iLdlk, nil, nil, ks, &eyHDt)
+var sgLHF = f("ConfigCred", &iLdlk, nil, nil, ks, &egLHF)
+var s7njM = s(&i7njM, nil, nil, kT, &e7njM)
+var sSpM2 = s(&iSpM2, &mSpM2, nil, kT, &eSpM2)
+var s6xG0 = f("AZList", &imGoT, &mmGoT, nil, kL, &e6xG0)
+var s324S = s(&i324S, &m324S, nil, kT, &e324S)
+var sqTKd = f("NextToken", &iMfLZ, nil, nil, ks, &eqTKd)
+var sKOAY = s(&iKOAY, &mKOAY, nil, kT, &eKOAY)
+var srTDw = f("HapgList", &iaGAt, &maGAt, nil, kL, &erTDw)
+var sYiNa = f("NextToken", &iMfLZ, nil, nil, ks, &eYiNa)
+var sMEqx = s(&iMEqx, &mMEqx, nil, kT, &eMEqx)
+var s8pTo = f("NextToken", &iMfLZ, nil, nil, ks, &e8pTo)
+var sfQMa = s(&ifQMa, &mfQMa, nil, kT, &efQMa)
+var sNVt6 = f("HsmList", &iZEqo, &mZEqo, nil, kL, &eNVt6)
+var saRzQ = f("NextToken", &iMfLZ, nil, nil, ks, &eaRzQ)
+var sntQS = s(&intQS, &mntQS, nil, kT, &entQS)
+var s6pwl = f("NextToken", &iMfLZ, nil, nil, ks, &e6pwl)
+var st9JL = s(&it9JL, &mt9JL, nil, kT, &et9JL)
+var saNbn = f("ClientList", &iDgCy, &mDgCy, nil, kL, &eaNbn)
+var sFhTR = f("NextToken", &iMfLZ, nil, nil, ks, &eFhTR)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &iLdlk, nil, nil, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sWdUJ = f("TagList", &ivT8A, &mvT8A, nil, kL, &eWdUJ)
+var sk71c = s(&ik71c, &mk71c, nil, kT, &ek71c)
+var sH4ml = f("HapgArn", &iMo6y, nil, nil, ks, &eH4ml)
+var sCWTe = f("Label", &iWKnc, nil, nil, ks, &eCWTe)
+var sCv3T = f("PartitionSerialList", &i8HEV, &m8HEV, nil, kL, &eCv3T)
+var sH7q2 = s(&iH7q2, &mH7q2, nil, kT, &eH7q2)
+var sz70G = f("HapgArn", &iMo6y, nil, nil, ks, &ez70G)
+var sQqfY = s(&iQqfY, &mQqfY, &t14, kT, &eQqfY)
+var s6Qrg = f("HsmArn", &isd7k, nil, &t13, ks, &e6Qrg)
+var shUJ5 = f("SubnetId", &ipeDF, nil, &t4, ks, &ehUJ5)
+var sweQc = f("EniIp", &io9yo, nil, &t6, ks, &eweQc)
+var slyx7 = f("IamRoleArn", &iXW48, nil, &t7, ks, &elyx7)
+var srAHs = f("ExternalId", &iAbOw, nil, &t8, ks, &erAHs)
+var sieIS = f("SyslogIp", &io9yo, nil, &t11, ks, &eieIS)
+var ssf2b = s(&isf2b, &msf2b, nil, kT, &esf2b)
+var smasE = f("HsmArn", &isd7k, nil, nil, ks, &emasE)
+var sgt3y = s(&igt3y, &mgt3y, nil, kT, &egt3y)
+var s3Anw = f("ClientArn", &iXkuN, nil, nil, ks, &e3Anw)
+var s1dqK = f("Certificate", &ijoNk, nil, nil, ks, &e1dqK)
+var spQa5 = s(&ipQa5, &mpQa5, nil, kT, &epQa5)
+var s0NHc = f("ClientArn", &iXkuN, nil, nil, ks, &e0NHc)
+var sRRYp = s(&iRRYp, &mRRYp, nil, kT, &eRRYp)
+var seEjG = f("ResourceArn", &iLdlk, nil, nil, ks, &eeEjG)
+var s4TWq = f("TagKeyList", &iB7IJ, &mB7IJ, nil, kL, &e4TWq)
+var sW2Lk = s(&iW2Lk, &mW2Lk, nil, kT, &eW2Lk)
+var s3OtB = f("Status", &iLdlk, nil, nil, ks, &e3OtB)
+
+var AddTagsToResource = &sFgki
+
+var CreateHapg = &s6pyU
+
+var CreateHsm = &srDym
+
+var CreateLunaClient = &sLBO4
+
+var DeleteHapg = &s5yjA
+
+var DeleteHsm = &swQGR
+
+var DeleteLunaClient = &swVfU
+
+var DescribeHapg = &sFQpG
+
+var DescribeHsm = &sM5n9
+
+var DescribeLunaClient = &sRgWL
+
+var GetConfig = &sQoXo
+
+var ListAvailableZones = &sT25x
+
+var ListHapgs = &sPIDT
+
+var ListHsms = &sCIhk
+
+var ListLunaClients = &sBoHs
+
+var ListTagsForResource = &sM9Sf
+
+var ModifyHapg = &sygcw
+
+var ModifyHsm = &sziLZ
+
+var ModifyLunaClient = &soE98
+
+var RemoveTagsFromResource = &s3MxE
+
+var _CloudHsmFrontendService = &seG4E
+
+var _AZ = &sVYaC
+
+var _AZList = &smGoT
+var _AZList_member = &sRNUp
+
+var _Boolean = &sQ92R
+
+var _Certificate = &sjoNk
+
+var _CertificateFingerprint = &sgTbD
+
+var _ClientArn = &sXkuN
+
+var _ClientLabel = &sNi65
+
+var _ClientList = &sDgCy
+var _ClientList_member = &scDxI
+
+var _ClientToken = &sMQq9
+
+var ClientVersion = &sYF8c
+var ClientVersion_FIVE_ONE = &sQVhH
+var ClientVersion_FIVE_THREE = &siCu4
+
+var CloudHsmInternalException = &sFQLg
+var CloudHsmInternalException_message = &sy8x5
+var CloudHsmInternalException_retryable = &s4eCg
+
+var CloudHsmObjectState = &sgbI8
+var CloudHsmObjectState_READY = &sASLt
+var CloudHsmObjectState_UPDATING = &siFow
+var CloudHsmObjectState_DEGRADED = &spSkB
+
+var CloudHsmServiceException = &sTus0
+var CloudHsmServiceException_message = &sd0LU
+var CloudHsmServiceException_retryable = &swDQZ
+
+var _EniId = &sfqyZ
+
+var _ExternalId = &sAbOw
+
+var _HapgArn = &sMo6y
+
+var _HapgList = &saGAt
+var _HapgList_member = &svX1F
+
+var _HsmArn = &ssd7k
+
+var _HsmList = &sZEqo
+var _HsmList_member = &sPnBw
+
+var _HsmSerialNumber = &slBUC
+
+var HsmStatus = &sYaUi
+var HsmStatus_PENDING = &sixv9
+var HsmStatus_RUNNING = &seV0n
+var HsmStatus_UPDATING = &sVagV
+var HsmStatus_SUSPENDED = &sJlv1
+var HsmStatus_TERMINATING = &scoia
+var HsmStatus_TERMINATED = &sMbZ2
+var HsmStatus_DEGRADED = &sRe0L
+
+var _IamRoleArn = &sXW48
+
+var InvalidRequestException = &sZR0K
+var InvalidRequestException_message = &sqwdQ
+var InvalidRequestException_retryable = &sW5fU
+
+var _IpAddress = &so9yo
+
+var _Label = &sWKnc
+
+var _PaginationToken = &sMfLZ
+
+var _PartitionArn = &s6fQm
+
+var _PartitionList = &sjW9J
+var _PartitionList_member = &sLFR7
+
+var _PartitionSerial = &sMWS7
+
+var _PartitionSerialList = &s8HEV
+var _PartitionSerialList_member = &sTx5h
+
+var _SshKey = &scbFE
+
+var _String = &sLdlk
+
+var _SubnetId = &speDF
+
+var SubscriptionType = &sYUkC
+var SubscriptionType_PRODUCTION = &sqojr
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var _Timestamp = &snIVj
+
+var _VpcId = &sbhaQ
+
+var AddTagsToResourceRequest = &s8qPv
+var AddTagsToResourceRequest_ResourceArn = &sfatw
+var AddTagsToResourceRequest_TagList = &sWbDX
+
+var AddTagsToResourceResponse = &slmOK
+var AddTagsToResourceResponse_Status = &sztO7
+
+var CreateHapgRequest = &sBdQc
+var CreateHapgRequest_Label = &sFXHJ
+
+var CreateHapgResponse = &s7UpX
+var CreateHapgResponse_HapgArn = &s4Qo9
+
+var CreateHsmRequest = &sL5At
+var CreateHsmRequest_SubnetId = &sgdU6
+var CreateHsmRequest_SshKey = &sz7ZN
+var CreateHsmRequest_EniIp = &spuvk
+var CreateHsmRequest_IamRoleArn = &sx4Yf
+var CreateHsmRequest_ExternalId = &skTcN
+var CreateHsmRequest_SubscriptionType = &sFgIH
+var CreateHsmRequest_ClientToken = &sFVee
+var CreateHsmRequest_SyslogIp = &sqQ0T
+
+var CreateHsmResponse = &sjqYW
+var CreateHsmResponse_HsmArn = &sUfTe
+
+var CreateLunaClientRequest = &sqwdo
+var CreateLunaClientRequest_Label = &sOsiQ
+var CreateLunaClientRequest_Certificate = &sPpX5
+
+var CreateLunaClientResponse = &slB0r
+var CreateLunaClientResponse_ClientArn = &sgJh3
+
+var DeleteHapgRequest = &sPdRM
+var DeleteHapgRequest_HapgArn = &swOYA
+
+var DeleteHapgResponse = &synYt
+var DeleteHapgResponse_Status = &s8cyQ
+
+var DeleteHsmRequest = &sMobN
+var DeleteHsmRequest_HsmArn = &s1HHd
+
+var DeleteHsmResponse = &sqCIz
+var DeleteHsmResponse_Status = &s7lFg
+
+var DeleteLunaClientRequest = &sjD0i
+var DeleteLunaClientRequest_ClientArn = &siHm1
+
+var DeleteLunaClientResponse = &suWOx
+var DeleteLunaClientResponse_Status = &s4DCq
+
+var DescribeHapgRequest = &s40ky
+var DescribeHapgRequest_HapgArn = &sQNAh
+
+var DescribeHapgResponse = &stU90
+var DescribeHapgResponse_HapgArn = &sd2W4
+var DescribeHapgResponse_HapgSerial = &sEjWC
+var DescribeHapgResponse_HsmsLastActionFailed = &sdYOn
+var DescribeHapgResponse_HsmsPendingDeletion = &shSoM
+var DescribeHapgResponse_HsmsPendingRegistration = &sccCO
+var DescribeHapgResponse_Label = &swEAR
+var DescribeHapgResponse_LastModifiedTimestamp = &suJ9G
+var DescribeHapgResponse_PartitionSerialList = &sL8Y9
+var DescribeHapgResponse_State = &sfCfe
+
+var DescribeHsmRequest = &savFP
+var DescribeHsmRequest_HsmArn = &sMo8T
+var DescribeHsmRequest_HsmSerialNumber = &s26p3
+
+var DescribeHsmResponse = &svnVX
+var DescribeHsmResponse_HsmArn = &sTrlv
+var DescribeHsmResponse_Status = &sbBuc
+var DescribeHsmResponse_StatusDetails = &swn3W
+var DescribeHsmResponse_AvailabilityZone = &sC8hZ
+var DescribeHsmResponse_EniId = &slqpJ
+var DescribeHsmResponse_EniIp = &swmzU
+var DescribeHsmResponse_SubscriptionType = &s5mui
+var DescribeHsmResponse_SubscriptionStartDate = &s2JVO
+var DescribeHsmResponse_SubscriptionEndDate = &syLyw
+var DescribeHsmResponse_VpcId = &sPA0N
+var DescribeHsmResponse_SubnetId = &s6kqC
+var DescribeHsmResponse_IamRoleArn = &se5wk
+var DescribeHsmResponse_SerialNumber = &sHBne
+var DescribeHsmResponse_VendorName = &ss6XL
+var DescribeHsmResponse_HsmType = &sGSc1
+var DescribeHsmResponse_SoftwareVersion = &sg8QH
+var DescribeHsmResponse_SshPublicKey = &sND8u
+var DescribeHsmResponse_SshKeyLastUpdated = &scJhh
+var DescribeHsmResponse_ServerCertUri = &sm1vx
+var DescribeHsmResponse_ServerCertLastUpdated = &sHVQ7
+var DescribeHsmResponse_Partitions = &sX6qt
+
+var DescribeLunaClientRequest = &sIygG
+var DescribeLunaClientRequest_ClientArn = &saZOs
+var DescribeLunaClientRequest_CertificateFingerprint = &sO2lF
+
+var DescribeLunaClientResponse = &sNohK
+var DescribeLunaClientResponse_ClientArn = &smCmu
+var DescribeLunaClientResponse_Certificate = &s20aB
+var DescribeLunaClientResponse_CertificateFingerprint = &s88CA
+var DescribeLunaClientResponse_LastModifiedTimestamp = &sGaiJ
+var DescribeLunaClientResponse_Label = &sBTfU
+
+var GetConfigRequest = &s5DL2
+var GetConfigRequest_ClientArn = &sNqct
+var GetConfigRequest_ClientVersion = &skKcZ
+var GetConfigRequest_HapgList = &s76HI
+
+var GetConfigResponse = &s2uQP
+var GetConfigResponse_ConfigType = &s33Bv
+var GetConfigResponse_ConfigFile = &syHDt
+var GetConfigResponse_ConfigCred = &sgLHF
+
+var ListAvailableZonesRequest = &s7njM
+
+var ListAvailableZonesResponse = &sSpM2
+var ListAvailableZonesResponse_AZList = &s6xG0
+
+var ListHapgsRequest = &s324S
+var ListHapgsRequest_NextToken = &sqTKd
+
+var ListHapgsResponse = &sKOAY
+var ListHapgsResponse_HapgList = &srTDw
+var ListHapgsResponse_NextToken = &sYiNa
+
+var ListHsmsRequest = &sMEqx
+var ListHsmsRequest_NextToken = &s8pTo
+
+var ListHsmsResponse = &sfQMa
+var ListHsmsResponse_HsmList = &sNVt6
+var ListHsmsResponse_NextToken = &saRzQ
+
+var ListLunaClientsRequest = &sntQS
+var ListLunaClientsRequest_NextToken = &s6pwl
+
+var ListLunaClientsResponse = &st9JL
+var ListLunaClientsResponse_ClientList = &saNbn
+var ListLunaClientsResponse_NextToken = &sFhTR
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_TagList = &sWdUJ
+
+var ModifyHapgRequest = &sk71c
+var ModifyHapgRequest_HapgArn = &sH4ml
+var ModifyHapgRequest_Label = &sCWTe
+var ModifyHapgRequest_PartitionSerialList = &sCv3T
+
+var ModifyHapgResponse = &sH7q2
+var ModifyHapgResponse_HapgArn = &sz70G
+
+var ModifyHsmRequest = &sQqfY
+var ModifyHsmRequest_HsmArn = &s6Qrg
+var ModifyHsmRequest_SubnetId = &shUJ5
+var ModifyHsmRequest_EniIp = &sweQc
+var ModifyHsmRequest_IamRoleArn = &slyx7
+var ModifyHsmRequest_ExternalId = &srAHs
+var ModifyHsmRequest_SyslogIp = &sieIS
+
+var ModifyHsmResponse = &ssf2b
+var ModifyHsmResponse_HsmArn = &smasE
+
+var ModifyLunaClientRequest = &sgt3y
+var ModifyLunaClientRequest_ClientArn = &s3Anw
+var ModifyLunaClientRequest_Certificate = &s1dqK
+
+var ModifyLunaClientResponse = &spQa5
+var ModifyLunaClientResponse_ClientArn = &s0NHc
+
+var RemoveTagsFromResourceRequest = &sRRYp
+var RemoveTagsFromResourceRequest_ResourceArn = &seEjG
+var RemoveTagsFromResourceRequest_TagKeyList = &s4TWq
+
+var RemoveTagsFromResourceResponse = &sW2Lk
+var RemoveTagsFromResourceResponse_Status = &s3OtB
+
+var CloudHsmFrontendService = &smithy.ServiceSchema{Schema: &seG4E, Version: "2014-05-30"}

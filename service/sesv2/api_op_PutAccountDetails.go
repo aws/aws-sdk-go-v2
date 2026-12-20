@@ -44,7 +44,8 @@ type PutAccountDetailsInput struct {
 	// SES matters.
 	AdditionalContactEmailAddresses []string
 
-	// The language you would prefer to be contacted with.
+	// The language you would prefer to be contacted with. The contact language can be
+	// one of EN or JA .
 	ContactLanguage types.ContactLanguage
 
 	// Indicates whether or not your account should have production access in the
@@ -74,7 +75,9 @@ func (v *PutAccountDetailsInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *PutAccountDetailsInput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAdditionalContactEmailAddresses(s, schemas.PutAccountDetailsRequest_AdditionalContactEmailAddresses, v.AdditionalContactEmailAddresses)
+	if v.AdditionalContactEmailAddresses != nil {
+		serializeAdditionalContactEmailAddresses(s, schemas.PutAccountDetailsRequest_AdditionalContactEmailAddresses, v.AdditionalContactEmailAddresses)
+	}
 	if v.ContactLanguage != "" {
 		s.WriteString(schemas.PutAccountDetailsRequest_ContactLanguage, string(v.ContactLanguage))
 	}

@@ -110,6 +110,7 @@ func serdeRespClient(status int, header http.Header, body []byte) *Client {
 func TestCheckResponseSnapshot_AbortMultipartUpload(t *testing.T) {
 	want := &AbortMultipartUploadOutput{
 		RequestCharged: types.RequestCharged("requester"),
+		VersionId:      ptr.String("__VersionId__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("AbortMultipartUpload.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -477,6 +478,7 @@ func TestCheckResponseSnapshot_CreateMultipartUpload(t *testing.T) {
 		RequestCharged:          types.RequestCharged("requester"),
 		ChecksumAlgorithm:       types.ChecksumAlgorithm("CRC32"),
 		ChecksumType:            types.ChecksumType("COMPOSITE"),
+		VersionId:               ptr.String("__VersionId__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateMultipartUpload.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -1299,6 +1301,32 @@ func TestCheckResponseSnapshot_GetBucketCors(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetBucketDefaultStorageClass(t *testing.T) {
+	want := &GetBucketDefaultStorageClassOutput{
+		DefaultStorageClassConfiguration: &types.DefaultStorageClassConfiguration{
+			DefaultStorageClass: types.BucketDefaultStorageClass("STANDARD"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetBucketDefaultStorageClass.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetBucketDefaultStorageClass(context.Background(), &GetBucketDefaultStorageClassInput{
+		Bucket:              ptr.String("__Bucket__"),
+		ExpectedBucketOwner: ptr.String("__ExpectedBucketOwner__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetBucketDefaultStorageClass.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetBucketEncryption(t *testing.T) {
 	want := &GetBucketEncryptionOutput{
 		ServerSideEncryptionConfiguration: &types.ServerSideEncryptionConfiguration{
@@ -2104,6 +2132,52 @@ func TestCheckResponseSnapshot_GetBucketReplication(t *testing.T) {
 									Value: ptr.String("__Value__"),
 								},
 							},
+							Not: &types.ReplicationRuleNotOperator{
+								Prefix: ptr.String("__Prefix__"),
+								Tag: &types.Tag{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								Or: &types.ReplicationRuleOrOperator{
+									Prefixes: []string{
+										"__Member__",
+										"__Member__",
+									},
+									Tags: []types.Tag{
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+									},
+								},
+							},
+						},
+						Not: &types.ReplicationRuleNotOperator{
+							Prefix: ptr.String("__Prefix__"),
+							Tag: &types.Tag{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+							Or: &types.ReplicationRuleOrOperator{
+								Prefixes: []string{
+									"__Member__",
+									"__Member__",
+								},
+								Tags: []types.Tag{
+									{
+										Key:   ptr.String("__Key__"),
+										Value: ptr.String("__Value__"),
+									},
+									{
+										Key:   ptr.String("__Key__"),
+										Value: ptr.String("__Value__"),
+									},
+								},
+							},
 						},
 					},
 					Status: types.ReplicationRuleStatus("Enabled"),
@@ -2127,6 +2201,9 @@ func TestCheckResponseSnapshot_GetBucketReplication(t *testing.T) {
 						},
 						EncryptionConfiguration: &types.EncryptionConfiguration{
 							ReplicaKmsKeyID: ptr.String("__ReplicaKmsKeyID__"),
+							UseSourceMultiRegionKey: &types.UseSourceMultiRegionKey{
+								Status: types.UseSourceMultiRegionKeyStatus("Enabled"),
+							},
 						},
 						ReplicationTime: &types.ReplicationTime{
 							Status: types.ReplicationTimeStatus("Enabled"),
@@ -2167,6 +2244,52 @@ func TestCheckResponseSnapshot_GetBucketReplication(t *testing.T) {
 									Value: ptr.String("__Value__"),
 								},
 							},
+							Not: &types.ReplicationRuleNotOperator{
+								Prefix: ptr.String("__Prefix__"),
+								Tag: &types.Tag{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								Or: &types.ReplicationRuleOrOperator{
+									Prefixes: []string{
+										"__Member__",
+										"__Member__",
+									},
+									Tags: []types.Tag{
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+									},
+								},
+							},
+						},
+						Not: &types.ReplicationRuleNotOperator{
+							Prefix: ptr.String("__Prefix__"),
+							Tag: &types.Tag{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+							Or: &types.ReplicationRuleOrOperator{
+								Prefixes: []string{
+									"__Member__",
+									"__Member__",
+								},
+								Tags: []types.Tag{
+									{
+										Key:   ptr.String("__Key__"),
+										Value: ptr.String("__Value__"),
+									},
+									{
+										Key:   ptr.String("__Key__"),
+										Value: ptr.String("__Value__"),
+									},
+								},
+							},
 						},
 					},
 					Status: types.ReplicationRuleStatus("Enabled"),
@@ -2190,6 +2313,9 @@ func TestCheckResponseSnapshot_GetBucketReplication(t *testing.T) {
 						},
 						EncryptionConfiguration: &types.EncryptionConfiguration{
 							ReplicaKmsKeyID: ptr.String("__ReplicaKmsKeyID__"),
+							UseSourceMultiRegionKey: &types.UseSourceMultiRegionKey{
+								Status: types.UseSourceMultiRegionKeyStatus("Enabled"),
+							},
 						},
 						ReplicationTime: &types.ReplicationTime{
 							Status: types.ReplicationTimeStatus("Enabled"),
@@ -2692,6 +2818,10 @@ func TestCheckResponseSnapshot_GetObjectTorrent(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetPart(t *testing.T) {
+	t.Skip("asymmetric")
+}
+
 func TestCheckResponseSnapshot_GetPublicAccessBlock(t *testing.T) {
 	want := &GetPublicAccessBlockOutput{
 		PublicAccessBlockConfiguration: &types.PublicAccessBlockConfiguration{
@@ -3155,6 +3285,7 @@ func TestCheckResponseSnapshot_ListMultipartUploads(t *testing.T) {
 				},
 				ChecksumAlgorithm: types.ChecksumAlgorithm("CRC32"),
 				ChecksumType:      types.ChecksumType("COMPOSITE"),
+				VersionId:         ptr.String("__VersionId__"),
 			},
 			{
 				UploadId:     ptr.String("__UploadId__"),
@@ -3171,6 +3302,7 @@ func TestCheckResponseSnapshot_ListMultipartUploads(t *testing.T) {
 				},
 				ChecksumAlgorithm: types.ChecksumAlgorithm("CRC32"),
 				ChecksumType:      types.ChecksumType("COMPOSITE"),
+				VersionId:         ptr.String("__VersionId__"),
 			},
 		},
 		CommonPrefixes: []types.CommonPrefix{
@@ -3639,6 +3771,7 @@ func TestCheckResponseSnapshot_ListParts(t *testing.T) {
 		RequestCharged:    types.RequestCharged("requester"),
 		ChecksumAlgorithm: types.ChecksumAlgorithm("CRC32"),
 		ChecksumType:      types.ChecksumType("COMPOSITE"),
+		VersionId:         ptr.String("__VersionId__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("ListParts.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -3886,6 +4019,33 @@ func TestCheckResponseSnapshot_PutBucketCors(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "PutBucketCors.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_PutBucketDefaultStorageClass(t *testing.T) {
+	want := &PutBucketDefaultStorageClassOutput{}
+	status, header, body, err := serdeRespReadSnapshot("PutBucketDefaultStorageClass.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.PutBucketDefaultStorageClass(context.Background(), &PutBucketDefaultStorageClassInput{
+		Bucket:              ptr.String("__Bucket__"),
+		ContentMD5:          ptr.String("__ContentMD5__"),
+		ChecksumAlgorithm:   types.ChecksumAlgorithm("CRC32"),
+		ExpectedBucketOwner: ptr.String("__ExpectedBucketOwner__"),
+		DefaultStorageClassConfiguration: &types.DefaultStorageClassConfiguration{
+			DefaultStorageClass: types.BucketDefaultStorageClass("STANDARD"),
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "PutBucketDefaultStorageClass.response", err)
 	}
 }
 
@@ -4562,6 +4722,52 @@ func TestCheckResponseSnapshot_PutBucketReplication(t *testing.T) {
 									Value: ptr.String("__Value__"),
 								},
 							},
+							Not: &types.ReplicationRuleNotOperator{
+								Prefix: ptr.String("__Prefix__"),
+								Tag: &types.Tag{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								Or: &types.ReplicationRuleOrOperator{
+									Prefixes: []string{
+										"__Member__",
+										"__Member__",
+									},
+									Tags: []types.Tag{
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+									},
+								},
+							},
+						},
+						Not: &types.ReplicationRuleNotOperator{
+							Prefix: ptr.String("__Prefix__"),
+							Tag: &types.Tag{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+							Or: &types.ReplicationRuleOrOperator{
+								Prefixes: []string{
+									"__Member__",
+									"__Member__",
+								},
+								Tags: []types.Tag{
+									{
+										Key:   ptr.String("__Key__"),
+										Value: ptr.String("__Value__"),
+									},
+									{
+										Key:   ptr.String("__Key__"),
+										Value: ptr.String("__Value__"),
+									},
+								},
+							},
 						},
 					},
 					Status: types.ReplicationRuleStatus("Enabled"),
@@ -4585,6 +4791,9 @@ func TestCheckResponseSnapshot_PutBucketReplication(t *testing.T) {
 						},
 						EncryptionConfiguration: &types.EncryptionConfiguration{
 							ReplicaKmsKeyID: ptr.String("__ReplicaKmsKeyID__"),
+							UseSourceMultiRegionKey: &types.UseSourceMultiRegionKey{
+								Status: types.UseSourceMultiRegionKeyStatus("Enabled"),
+							},
 						},
 						ReplicationTime: &types.ReplicationTime{
 							Status: types.ReplicationTimeStatus("Enabled"),
@@ -4625,6 +4834,52 @@ func TestCheckResponseSnapshot_PutBucketReplication(t *testing.T) {
 									Value: ptr.String("__Value__"),
 								},
 							},
+							Not: &types.ReplicationRuleNotOperator{
+								Prefix: ptr.String("__Prefix__"),
+								Tag: &types.Tag{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								Or: &types.ReplicationRuleOrOperator{
+									Prefixes: []string{
+										"__Member__",
+										"__Member__",
+									},
+									Tags: []types.Tag{
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+									},
+								},
+							},
+						},
+						Not: &types.ReplicationRuleNotOperator{
+							Prefix: ptr.String("__Prefix__"),
+							Tag: &types.Tag{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+							Or: &types.ReplicationRuleOrOperator{
+								Prefixes: []string{
+									"__Member__",
+									"__Member__",
+								},
+								Tags: []types.Tag{
+									{
+										Key:   ptr.String("__Key__"),
+										Value: ptr.String("__Value__"),
+									},
+									{
+										Key:   ptr.String("__Key__"),
+										Value: ptr.String("__Value__"),
+									},
+								},
+							},
 						},
 					},
 					Status: types.ReplicationRuleStatus("Enabled"),
@@ -4648,6 +4903,9 @@ func TestCheckResponseSnapshot_PutBucketReplication(t *testing.T) {
 						},
 						EncryptionConfiguration: &types.EncryptionConfiguration{
 							ReplicaKmsKeyID: ptr.String("__ReplicaKmsKeyID__"),
+							UseSourceMultiRegionKey: &types.UseSourceMultiRegionKey{
+								Status: types.UseSourceMultiRegionKeyStatus("Enabled"),
+							},
 						},
 						ReplicationTime: &types.ReplicationTime{
 							Status: types.ReplicationTimeStatus("Enabled"),
@@ -5544,6 +5802,7 @@ func TestCheckResponseSnapshot_UploadPart(t *testing.T) {
 		SSEKMSKeyId:          ptr.String("__SSEKMSKeyId__"),
 		BucketKeyEnabled:     ptr.Bool(true),
 		RequestCharged:       types.RequestCharged("requester"),
+		VersionId:            ptr.String("__VersionId__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("UploadPart.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -5609,6 +5868,7 @@ func TestCheckResponseSnapshot_UploadPartCopy(t *testing.T) {
 		SSEKMSKeyId:          ptr.String("__SSEKMSKeyId__"),
 		BucketKeyEnabled:     ptr.Bool(true),
 		RequestCharged:       types.RequestCharged("requester"),
+		VersionId:            ptr.String("__VersionId__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("UploadPartCopy.response")
 	if errors.Is(err, fs.ErrNotExist) {

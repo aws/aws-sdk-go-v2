@@ -11,13 +11,13 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Returns the description of specific Amazon FSx for OpenZFS snapshots, if a
-// SnapshotIds value is provided. Otherwise, this operation returns all snapshots
-// owned by your Amazon Web Services account in the Amazon Web Services Region of
-// the endpoint that you're calling.
+// Returns the description of specific Amazon FSx for OpenZFS and Amazon FSx for
+// NetApp ONTAP snapshots, if a SnapshotIds value is provided. Otherwise, this
+// operation returns all snapshots owned by your Amazon Web Services account in the
+// Amazon Web Services Region of the endpoint that you're calling.
 //
 // When retrieving all snapshots, you can optionally specify the MaxResults
-// parameter to limit the number of snapshots in a response. If more backups
+// parameter to limit the number of snapshots in a response. If more snapshots
 // remain, Amazon FSx returns a NextToken value in the response. In this case,
 // send a later request with the NextToken request parameter set to the value of
 // NextToken from the last response.
@@ -33,7 +33,7 @@ import (
 //     descriptions while still including a NextToken value.
 //
 //   - The order of snapshots returned in the response of one DescribeSnapshots
-//     call and the order of backups returned across the responses of a multi-call
+//     call and the order of snapshots returned across the responses of a multi-call
 //     iteration is unspecified.
 func (c *Client) DescribeSnapshots(ctx context.Context, params *DescribeSnapshotsInput, optFns ...func(*Options)) (*DescribeSnapshotsOutput, error) {
 	if params == nil {
@@ -69,8 +69,11 @@ type DescribeSnapshotsInput struct {
 	// request, where the previous NextToken value left off.
 	NextToken *string
 
-	// The IDs of the snapshots that you want to retrieve. This parameter value
-	// overrides any filters. If any IDs aren't found, a SnapshotNotFound error occurs.
+	// The IDs of the snapshots that you want to retrieve. You can include snapshots
+	// of Amazon FSx for OpenZFS and Amazon FSx for NetApp ONTAP volumes in the same
+	// request. If you also specify Filters , only snapshots that match both the IDs
+	// and the filters are returned. If any IDs aren't found, or if a filter excludes
+	// any of them, a SnapshotNotFound error occurs.
 	SnapshotIds []string
 
 	noSmithyDocumentSerde
@@ -83,7 +86,9 @@ func (v *DescribeSnapshotsInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DescribeSnapshotsInput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSnapshotFilters(s, schemas.DescribeSnapshotsRequest_Filters, v.Filters)
+	if v.Filters != nil {
+		serializeSnapshotFilters(s, schemas.DescribeSnapshotsRequest_Filters, v.Filters)
+	}
 	if v.IncludeShared != nil {
 		s.WriteBool(schemas.DescribeSnapshotsRequest_IncludeShared, *v.IncludeShared)
 	}
@@ -93,7 +98,9 @@ func (v *DescribeSnapshotsInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.NextToken != nil {
 		s.WriteString(schemas.DescribeSnapshotsRequest_NextToken, *v.NextToken)
 	}
-	serializeSnapshotIds(s, schemas.DescribeSnapshotsRequest_SnapshotIds, v.SnapshotIds)
+	if v.SnapshotIds != nil {
+		serializeSnapshotIds(s, schemas.DescribeSnapshotsRequest_SnapshotIds, v.SnapshotIds)
+	}
 }
 
 type DescribeSnapshotsOutput struct {
@@ -122,7 +129,9 @@ func (v *DescribeSnapshotsOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.NextToken != nil {
 		s.WriteString(schemas.DescribeSnapshotsResponse_NextToken, *v.NextToken)
 	}
-	serializeSnapshots(s, schemas.DescribeSnapshotsResponse_Snapshots, v.Snapshots)
+	if v.Snapshots != nil {
+		serializeSnapshots(s, schemas.DescribeSnapshotsResponse_Snapshots, v.Snapshots)
+	}
 }
 func (v *DescribeSnapshotsOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DescribeSnapshotsResponse, func(s *smithy.Schema) error {

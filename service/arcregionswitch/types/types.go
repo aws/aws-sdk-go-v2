@@ -270,7 +270,9 @@ func (v *AbbreviatedPlan) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.RecoveryTimeObjectiveMinutes != nil {
 		s.WriteInt32(schemas.AbbreviatedPlan_recoveryTimeObjectiveMinutes, *v.RecoveryTimeObjectiveMinutes)
 	}
-	serializeRegionList(s, schemas.AbbreviatedPlan_regions, v.Regions)
+	if v.Regions != nil {
+		serializeRegionList(s, schemas.AbbreviatedPlan_regions, v.Regions)
+	}
 	if v.UpdatedAt != nil {
 		s.WriteTime(schemas.AbbreviatedPlan_updatedAt, *v.UpdatedAt)
 	}
@@ -360,7 +362,9 @@ func (v *ArcRoutingControlConfiguration) SerializeMembers(s smithy.ShapeSerializ
 	if v.ExternalId != nil {
 		s.WriteString(schemas.ArcRoutingControlConfiguration_externalId, *v.ExternalId)
 	}
-	serializeRegionAndRoutingControls(s, schemas.ArcRoutingControlConfiguration_regionAndRoutingControls, v.RegionAndRoutingControls)
+	if v.RegionAndRoutingControls != nil {
+		serializeRegionAndRoutingControls(s, schemas.ArcRoutingControlConfiguration_regionAndRoutingControls, v.RegionAndRoutingControls)
+	}
 	if v.TimeoutMinutes != nil {
 		s.WriteInt32(schemas.ArcRoutingControlConfiguration_timeoutMinutes, *v.TimeoutMinutes)
 	}
@@ -598,8 +602,12 @@ func (v *AuroraProvisionedScalingConfiguration) SerializeMembers(s smithy.ShapeS
 	if v.GlobalClusterIdentifier != nil {
 		s.WriteString(schemas.AuroraProvisionedScalingConfiguration_globalClusterIdentifier, *v.GlobalClusterIdentifier)
 	}
-	serializeRegionAuroraInstanceArnMap(s, schemas.AuroraProvisionedScalingConfiguration_instanceArns, v.InstanceArns)
-	serializeRegionAuroraClusterMap(s, schemas.AuroraProvisionedScalingConfiguration_regionDatabaseClusterArns, v.RegionDatabaseClusterArns)
+	if v.InstanceArns != nil {
+		serializeRegionAuroraInstanceArnMap(s, schemas.AuroraProvisionedScalingConfiguration_instanceArns, v.InstanceArns)
+	}
+	if v.RegionDatabaseClusterArns != nil {
+		serializeRegionAuroraClusterMap(s, schemas.AuroraProvisionedScalingConfiguration_regionDatabaseClusterArns, v.RegionDatabaseClusterArns)
+	}
 	if v.TimeoutMinutes != nil {
 		s.WriteInt32(schemas.AuroraProvisionedScalingConfiguration_timeoutMinutes, *v.TimeoutMinutes)
 	}
@@ -673,7 +681,9 @@ func (v *AuroraServerlessScalingConfiguration) SerializeMembers(s smithy.ShapeSe
 	if v.GlobalClusterIdentifier != nil {
 		s.WriteString(schemas.AuroraServerlessScalingConfiguration_globalClusterIdentifier, *v.GlobalClusterIdentifier)
 	}
-	serializeRegionAuroraClusterMap(s, schemas.AuroraServerlessScalingConfiguration_regionDatabaseClusterArns, v.RegionDatabaseClusterArns)
+	if v.RegionDatabaseClusterArns != nil {
+		serializeRegionAuroraClusterMap(s, schemas.AuroraServerlessScalingConfiguration_regionDatabaseClusterArns, v.RegionDatabaseClusterArns)
+	}
 	if v.TargetPercent != nil {
 		s.WriteInt32(schemas.AuroraServerlessScalingConfiguration_targetPercent, *v.TargetPercent)
 	}
@@ -744,7 +754,9 @@ func (v *CustomActionLambdaConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CustomActionLambdaConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeLambdaList(s, schemas.CustomActionLambdaConfiguration_lambdas, v.Lambdas)
+	if v.Lambdas != nil {
+		serializeLambdaList(s, schemas.CustomActionLambdaConfiguration_lambdas, v.Lambdas)
+	}
 	if v.RegionToRun != "" {
 		s.WriteString(schemas.CustomActionLambdaConfiguration_regionToRun, string(v.RegionToRun))
 	}
@@ -835,7 +847,9 @@ func (v *DocumentDbConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CrossAccountRole != nil {
 		s.WriteString(schemas.DocumentDbConfiguration_crossAccountRole, *v.CrossAccountRole)
 	}
-	serializeDocumentDbClusterArns(s, schemas.DocumentDbConfiguration_databaseClusterArns, v.DatabaseClusterArns)
+	if v.DatabaseClusterArns != nil {
+		serializeDocumentDbClusterArns(s, schemas.DocumentDbConfiguration_databaseClusterArns, v.DatabaseClusterArns)
+	}
 	if v.ExternalId != nil {
 		s.WriteString(schemas.DocumentDbConfiguration_externalId, *v.ExternalId)
 	}
@@ -957,7 +971,9 @@ func (v *Ec2AsgCapacityIncreaseConfiguration) Serialize(s smithy.ShapeSerializer
 }
 
 func (v *Ec2AsgCapacityIncreaseConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAsgList(s, schemas.Ec2AsgCapacityIncreaseConfiguration_asgs, v.Asgs)
+	if v.Asgs != nil {
+		serializeAsgList(s, schemas.Ec2AsgCapacityIncreaseConfiguration_asgs, v.Asgs)
+	}
 	if v.CapacityMonitoringApproach != "" {
 		s.WriteString(schemas.Ec2AsgCapacityIncreaseConfiguration_capacityMonitoringApproach, string(v.CapacityMonitoringApproach))
 	}
@@ -1081,7 +1097,9 @@ func (v *EcsCapacityIncreaseConfiguration) SerializeMembers(s smithy.ShapeSerial
 	if v.CapacityMonitoringApproach != "" {
 		s.WriteString(schemas.EcsCapacityIncreaseConfiguration_capacityMonitoringApproach, string(v.CapacityMonitoringApproach))
 	}
-	serializeServiceList(s, schemas.EcsCapacityIncreaseConfiguration_services, v.Services)
+	if v.Services != nil {
+		serializeServiceList(s, schemas.EcsCapacityIncreaseConfiguration_services, v.Services)
+	}
 	if v.TargetPercent != nil {
 		s.WriteInt32(schemas.EcsCapacityIncreaseConfiguration_targetPercent, *v.TargetPercent)
 	}
@@ -1254,13 +1272,17 @@ func (v *EksResourceScalingConfiguration) SerializeMembers(s smithy.ShapeSeriali
 	if v.CapacityMonitoringApproach != "" {
 		s.WriteString(schemas.EksResourceScalingConfiguration_capacityMonitoringApproach, string(v.CapacityMonitoringApproach))
 	}
-	serializeEksClusters(s, schemas.EksResourceScalingConfiguration_eksClusters, v.EksClusters)
+	if v.EksClusters != nil {
+		serializeEksClusters(s, schemas.EksResourceScalingConfiguration_eksClusters, v.EksClusters)
+	}
 	if v.KubernetesResourceType != nil {
 		s.WriteStruct(schemas.EksResourceScalingConfiguration_kubernetesResourceType)
 		v.KubernetesResourceType.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeKubernetesScalingApps(s, schemas.EksResourceScalingConfiguration_scalingResources, v.ScalingResources)
+	if v.ScalingResources != nil {
+		serializeKubernetesScalingApps(s, schemas.EksResourceScalingConfiguration_scalingResources, v.ScalingResources)
+	}
 	if v.TargetPercent != nil {
 		s.WriteInt32(schemas.EksResourceScalingConfiguration_targetPercent, *v.TargetPercent)
 	}
@@ -1456,6 +1478,7 @@ func (v *ExecutionApprovalConfiguration) Deserialize(d smithy.ShapeDeserializer)
 //	ExecutionBlockConfigurationMemberRdsSwitchoverReadReplicaConfig
 //	ExecutionBlockConfigurationMemberRegionSwitchPlanConfig
 //	ExecutionBlockConfigurationMemberRoute53HealthCheckConfig
+//	ExecutionBlockConfigurationMemberSsmSendCommandConfig
 type ExecutionBlockConfiguration interface {
 	isExecutionBlockConfiguration()
 }
@@ -1775,6 +1798,23 @@ func (v *ExecutionBlockConfigurationMemberRoute53HealthCheckConfig) Deserialize(
 	return v.Value.Deserialize(d)
 }
 
+// Specifies an AWS Systems Manager SendCommand execution block.
+type ExecutionBlockConfigurationMemberSsmSendCommandConfig struct {
+	Value SsmSendCommandConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*ExecutionBlockConfigurationMemberSsmSendCommandConfig) isExecutionBlockConfiguration() {}
+func (v *ExecutionBlockConfigurationMemberSsmSendCommandConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExecutionBlockConfiguration_ssmSendCommandConfig)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ExecutionBlockConfigurationMemberSsmSendCommandConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
 // Represents an event that occurred during a plan execution. These events provide
 // a detailed timeline of the execution process.
 type ExecutionEvent struct {
@@ -1833,7 +1873,9 @@ func (v *ExecutionEvent) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.PreviousEventId != nil {
 		s.WriteString(schemas.ExecutionEvent_previousEventId, *v.PreviousEventId)
 	}
-	serializeResources(s, schemas.ExecutionEvent_resources, v.Resources)
+	if v.Resources != nil {
+		serializeResources(s, schemas.ExecutionEvent_resources, v.Resources)
+	}
 	if v.StepName != nil {
 		s.WriteString(schemas.ExecutionEvent_stepName, *v.StepName)
 	}
@@ -1952,7 +1994,9 @@ func (v *GeneratedReport) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ReportGenerationTime != nil {
 		s.WriteTime(schemas.GeneratedReport_reportGenerationTime, *v.ReportGenerationTime)
 	}
-	serializeReportOutput(s, schemas.GeneratedReport_reportOutput, v.ReportOutput)
+	if v.ReportOutput != nil {
+		serializeReportOutput(s, schemas.GeneratedReport_reportOutput, v.ReportOutput)
+	}
 }
 func (v *GeneratedReport) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GeneratedReport, func(s *smithy.Schema) error {
@@ -1970,8 +2014,14 @@ func (v *GeneratedReport) Deserialize(d smithy.ShapeDeserializer) error {
 // Configuration for Amazon Aurora global databases used in a Region switch plan.
 type GlobalAuroraConfiguration struct {
 
-	// The behavior for a global database, that is, only allow switchover or also
-	// allow failover.
+	// The default behavior for the Aurora global database execution block. Valid
+	// values:
+	//
+	//   - switchoverOnly - Calls SwitchoverGlobalCluster for a zero-data-loss
+	//   switchover during graceful execution.
+	//
+	//   - failover - Calls FailoverGlobalCluster with AllowDataLoss set to true . This
+	//   operation might cause data loss, including during graceful execution.
 	//
 	// This member is required.
 	Behavior GlobalAuroraDefaultBehavior
@@ -1995,7 +2045,8 @@ type GlobalAuroraConfiguration struct {
 	// The timeout value specified for the configuration.
 	TimeoutMinutes *int32
 
-	// The settings for ungraceful execution.
+	// The behavior to use when the plan runs in ungraceful mode. If you omit this
+	// value, Region switch uses the value of behavior .
 	Ungraceful *GlobalAuroraUngraceful
 
 	noSmithyDocumentSerde
@@ -2014,7 +2065,9 @@ func (v *GlobalAuroraConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CrossAccountRole != nil {
 		s.WriteString(schemas.GlobalAuroraConfiguration_crossAccountRole, *v.CrossAccountRole)
 	}
-	serializeAuroraClusterArns(s, schemas.GlobalAuroraConfiguration_databaseClusterArns, v.DatabaseClusterArns)
+	if v.DatabaseClusterArns != nil {
+		serializeAuroraClusterArns(s, schemas.GlobalAuroraConfiguration_databaseClusterArns, v.DatabaseClusterArns)
+	}
 	if v.ExternalId != nil {
 		s.WriteString(schemas.GlobalAuroraConfiguration_externalId, *v.ExternalId)
 	}
@@ -2062,11 +2115,11 @@ func (v *GlobalAuroraConfiguration) Deserialize(d smithy.ShapeDeserializer) erro
 	})
 }
 
-// Configuration for handling failures when performing operations on Aurora global
-// databases.
+// Configuration for an Aurora global database execution block in ungraceful mode.
 type GlobalAuroraUngraceful struct {
 
-	// The settings for ungraceful execution.
+	// The ungraceful behavior. The only valid value is failover , which calls
+	// FailoverGlobalCluster with AllowDataLoss set to true and might cause data loss.
 	Ungraceful GlobalAuroraUngracefulBehavior
 
 	noSmithyDocumentSerde
@@ -2229,7 +2282,9 @@ func (v *LambdaEventSourceMappingConfiguration) SerializeMembers(s smithy.ShapeS
 	if v.Action != "" {
 		s.WriteString(schemas.LambdaEventSourceMappingConfiguration_action, string(v.Action))
 	}
-	serializeRegionEventSourceMappingMap(s, schemas.LambdaEventSourceMappingConfiguration_regionEventSourceMappings, v.RegionEventSourceMappings)
+	if v.RegionEventSourceMappings != nil {
+		serializeRegionEventSourceMappingMap(s, schemas.LambdaEventSourceMappingConfiguration_regionEventSourceMappings, v.RegionEventSourceMappings)
+	}
 	if v.TimeoutMinutes != nil {
 		s.WriteInt32(schemas.LambdaEventSourceMappingConfiguration_timeoutMinutes, *v.TimeoutMinutes)
 	}
@@ -2312,6 +2367,18 @@ type Lambdas struct {
 	// The external ID (secret key) for the configuration.
 	ExternalId *string
 
+	// The JSON payload to send to the Lambda function invocation. If you don't
+	// specify a payload, Region switch invokes the function with only the execution
+	// metadata.
+	//
+	// If you provide a JSON object, Region switch merges execution metadata keys (
+	// InvokedBy , PlanArn , ExecutionId , StepName ) into the top level. If one of
+	// your keys has the same name as a metadata key, your key takes precedence.
+	//
+	// If you provide any other JSON type (string, number, boolean, or array), Region
+	// switch forwards it to the Lambda function unchanged, without adding metadata.
+	Payload *string
+
 	noSmithyDocumentSerde
 }
 
@@ -2331,6 +2398,9 @@ func (v *Lambdas) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ExternalId != nil {
 		s.WriteString(schemas.Lambdas_externalId, *v.ExternalId)
 	}
+	if v.Payload != nil {
+		s.WriteString(schemas.Lambdas_payload, *v.Payload)
+	}
 }
 func (v *Lambdas) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Lambdas, func(s *smithy.Schema) error {
@@ -2344,6 +2414,9 @@ func (v *Lambdas) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Lambdas_externalId:
 			v.ExternalId = new(string)
 			return d.ReadString(schemas.Lambdas_externalId, v.ExternalId)
+		case schemas.Lambdas_payload:
+			v.Payload = new(string)
+			return d.ReadString(schemas.Lambdas_payload, v.Payload)
 		}
 		return nil
 	})
@@ -2481,7 +2554,9 @@ func (v *NeptuneGlobalDatabaseConfiguration) SerializeMembers(s smithy.ShapeSeri
 	if v.GlobalClusterIdentifier != nil {
 		s.WriteString(schemas.NeptuneGlobalDatabaseConfiguration_globalClusterIdentifier, *v.GlobalClusterIdentifier)
 	}
-	serializeRegionNeptuneClusterArnMap(s, schemas.NeptuneGlobalDatabaseConfiguration_regionDatabaseClusterArns, v.RegionDatabaseClusterArns)
+	if v.RegionDatabaseClusterArns != nil {
+		serializeRegionNeptuneClusterArnMap(s, schemas.NeptuneGlobalDatabaseConfiguration_regionDatabaseClusterArns, v.RegionDatabaseClusterArns)
+	}
 	if v.TimeoutMinutes != nil {
 		s.WriteInt32(schemas.NeptuneGlobalDatabaseConfiguration_timeoutMinutes, *v.TimeoutMinutes)
 	}
@@ -2578,7 +2653,9 @@ func (v *ParallelExecutionBlockConfiguration) Serialize(s smithy.ShapeSerializer
 }
 
 func (v *ParallelExecutionBlockConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSteps(s, schemas.ParallelExecutionBlockConfiguration_steps, v.Steps)
+	if v.Steps != nil {
+		serializeSteps(s, schemas.ParallelExecutionBlockConfiguration_steps, v.Steps)
+	}
 }
 func (v *ParallelExecutionBlockConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ParallelExecutionBlockConfiguration, func(s *smithy.Schema) error {
@@ -2675,7 +2752,9 @@ func (v *Plan) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Arn != nil {
 		s.WriteString(schemas.Plan_arn, *v.Arn)
 	}
-	serializeAssociatedAlarmMap(s, schemas.Plan_associatedAlarms, v.AssociatedAlarms)
+	if v.AssociatedAlarms != nil {
+		serializeAssociatedAlarmMap(s, schemas.Plan_associatedAlarms, v.AssociatedAlarms)
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.Plan_description, *v.Description)
 	}
@@ -2697,7 +2776,9 @@ func (v *Plan) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.RecoveryTimeObjectiveMinutes != nil {
 		s.WriteInt32(schemas.Plan_recoveryTimeObjectiveMinutes, *v.RecoveryTimeObjectiveMinutes)
 	}
-	serializeRegionList(s, schemas.Plan_regions, v.Regions)
+	if v.Regions != nil {
+		serializeRegionList(s, schemas.Plan_regions, v.Regions)
+	}
 	if v.ReportConfiguration != nil {
 		s.WriteStruct(schemas.Plan_reportConfiguration)
 		v.ReportConfiguration.SerializeMembers(s)
@@ -2706,14 +2787,18 @@ func (v *Plan) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ServiceQuotaChecksEnabled != nil {
 		s.WriteBool(schemas.Plan_serviceQuotaChecksEnabled, *v.ServiceQuotaChecksEnabled)
 	}
-	serializeTriggerList(s, schemas.Plan_triggers, v.Triggers)
+	if v.Triggers != nil {
+		serializeTriggerList(s, schemas.Plan_triggers, v.Triggers)
+	}
 	if v.UpdatedAt != nil {
 		s.WriteTime(schemas.Plan_updatedAt, *v.UpdatedAt)
 	}
 	if v.Version != nil {
 		s.WriteString(schemas.Plan_version, *v.Version)
 	}
-	serializeWorkflowList(s, schemas.Plan_workflows, v.Workflows)
+	if v.Workflows != nil {
+		serializeWorkflowList(s, schemas.Plan_workflows, v.Workflows)
+	}
 }
 func (v *Plan) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Plan, func(s *smithy.Schema) error {
@@ -2802,7 +2887,9 @@ func (v *RdsCreateCrossRegionReplicaConfiguration) SerializeMembers(s smithy.Sha
 	if v.CrossAccountRole != nil {
 		s.WriteString(schemas.RdsCreateCrossRegionReplicaConfiguration_crossAccountRole, *v.CrossAccountRole)
 	}
-	serializeRdsDbInstanceArnMap(s, schemas.RdsCreateCrossRegionReplicaConfiguration_dbInstanceArnMap, v.DbInstanceArnMap)
+	if v.DbInstanceArnMap != nil {
+		serializeRdsDbInstanceArnMap(s, schemas.RdsCreateCrossRegionReplicaConfiguration_dbInstanceArnMap, v.DbInstanceArnMap)
+	}
 	if v.ExternalId != nil {
 		s.WriteString(schemas.RdsCreateCrossRegionReplicaConfiguration_externalId, *v.ExternalId)
 	}
@@ -2860,7 +2947,9 @@ func (v *RdsPromoteReadReplicaConfiguration) SerializeMembers(s smithy.ShapeSeri
 	if v.CrossAccountRole != nil {
 		s.WriteString(schemas.RdsPromoteReadReplicaConfiguration_crossAccountRole, *v.CrossAccountRole)
 	}
-	serializeRdsDbInstanceArnMap(s, schemas.RdsPromoteReadReplicaConfiguration_dbInstanceArnMap, v.DbInstanceArnMap)
+	if v.DbInstanceArnMap != nil {
+		serializeRdsDbInstanceArnMap(s, schemas.RdsPromoteReadReplicaConfiguration_dbInstanceArnMap, v.DbInstanceArnMap)
+	}
 	if v.ExternalId != nil {
 		s.WriteString(schemas.RdsPromoteReadReplicaConfiguration_externalId, *v.ExternalId)
 	}
@@ -2921,7 +3010,9 @@ func (v *RdsSwitchoverReadReplicaConfiguration) SerializeMembers(s smithy.ShapeS
 	if v.CrossAccountRole != nil {
 		s.WriteString(schemas.RdsSwitchoverReadReplicaConfiguration_crossAccountRole, *v.CrossAccountRole)
 	}
-	serializeRdsDbInstanceArnMap(s, schemas.RdsSwitchoverReadReplicaConfiguration_dbInstanceArnMap, v.DbInstanceArnMap)
+	if v.DbInstanceArnMap != nil {
+		serializeRdsDbInstanceArnMap(s, schemas.RdsSwitchoverReadReplicaConfiguration_dbInstanceArnMap, v.DbInstanceArnMap)
+	}
 	if v.ExternalId != nil {
 		s.WriteString(schemas.RdsSwitchoverReadReplicaConfiguration_externalId, *v.ExternalId)
 	}
@@ -3063,7 +3154,9 @@ func (v *ReportConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ReportConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeReportOutputList(s, schemas.ReportConfiguration_reportOutput, v.ReportOutput)
+	if v.ReportOutput != nil {
+		serializeReportOutputList(s, schemas.ReportConfiguration_reportOutput, v.ReportOutput)
+	}
 }
 func (v *ReportConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ReportConfiguration, func(s *smithy.Schema) error {
@@ -3368,7 +3461,9 @@ func (v *Route53HealthCheckConfiguration) SerializeMembers(s smithy.ShapeSeriali
 	if v.RecordName != nil {
 		s.WriteString(schemas.Route53HealthCheckConfiguration_recordName, *v.RecordName)
 	}
-	serializeRoute53ResourceRecordSetList(s, schemas.Route53HealthCheckConfiguration_recordSets, v.RecordSets)
+	if v.RecordSets != nil {
+		serializeRoute53ResourceRecordSetList(s, schemas.Route53HealthCheckConfiguration_recordSets, v.RecordSets)
+	}
 	if v.TimeoutMinutes != nil {
 		s.WriteInt32(schemas.Route53HealthCheckConfiguration_timeoutMinutes, *v.TimeoutMinutes)
 	}
@@ -3719,6 +3814,241 @@ func (v *ServiceQuotaWarningSummary) Deserialize(d smithy.ShapeDeserializer) err
 	})
 }
 
+// The Systems Manager document to run and the managed nodes to target for a
+// single Amazon Web Services Region.
+type SsmDocumentConfig struct {
+
+	// The Amazon Resource Name (ARN) of the Systems Manager document to run.
+	//
+	// This member is required.
+	DocumentArn *string
+
+	// The target filters that Systems Manager resolves to managed nodes when the
+	// command runs. To target specific managed nodes, use the InstanceIds key. You
+	// can specify up to five target filters.
+	//
+	// This member is required.
+	Targets []SsmTarget
+
+	// The cross-account role for the configuration.
+	CrossAccountRole *string
+
+	// The version of the Systems Manager document to run for this Region. When you
+	// omit it, Systems Manager runs the document's default version.
+	DocumentVersion *string
+
+	// The external ID (secret key) for the configuration.
+	ExternalId *string
+
+	// The parameters that are passed to this Region's Systems Manager document. You
+	// set parameters for each document, so each Region can run its document with its
+	// own parameters.
+	Parameters map[string][]string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SsmDocumentConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SsmDocumentConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SsmDocumentConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CrossAccountRole != nil {
+		s.WriteString(schemas.SsmDocumentConfig_crossAccountRole, *v.CrossAccountRole)
+	}
+	if v.DocumentArn != nil {
+		s.WriteString(schemas.SsmDocumentConfig_documentArn, *v.DocumentArn)
+	}
+	if v.DocumentVersion != nil {
+		s.WriteString(schemas.SsmDocumentConfig_documentVersion, *v.DocumentVersion)
+	}
+	if v.ExternalId != nil {
+		s.WriteString(schemas.SsmDocumentConfig_externalId, *v.ExternalId)
+	}
+	if v.Parameters != nil {
+		serializeSsmDocumentParameters(s, schemas.SsmDocumentConfig_parameters, v.Parameters)
+	}
+	if v.Targets != nil {
+		serializeSsmTargetList(s, schemas.SsmDocumentConfig_targets, v.Targets)
+	}
+}
+func (v *SsmDocumentConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SsmDocumentConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SsmDocumentConfig_crossAccountRole:
+			v.CrossAccountRole = new(string)
+			return d.ReadString(schemas.SsmDocumentConfig_crossAccountRole, v.CrossAccountRole)
+		case schemas.SsmDocumentConfig_documentArn:
+			v.DocumentArn = new(string)
+			return d.ReadString(schemas.SsmDocumentConfig_documentArn, v.DocumentArn)
+		case schemas.SsmDocumentConfig_documentVersion:
+			v.DocumentVersion = new(string)
+			return d.ReadString(schemas.SsmDocumentConfig_documentVersion, v.DocumentVersion)
+		case schemas.SsmDocumentConfig_externalId:
+			v.ExternalId = new(string)
+			return d.ReadString(schemas.SsmDocumentConfig_externalId, v.ExternalId)
+		case schemas.SsmDocumentConfig_parameters:
+			return deserializeSsmDocumentParameters(d, schemas.SsmDocumentConfig_parameters, &v.Parameters)
+		case schemas.SsmDocumentConfig_targets:
+			return deserializeSsmTargetList(d, schemas.SsmDocumentConfig_targets, &v.Targets)
+		}
+		return nil
+	})
+}
+
+// Configuration for an AWS Systems Manager SendCommand execution block in a
+// Region switch plan. This execution block runs a Systems Manager document on the
+// managed nodes that you target in each Amazon Web Services Region of the plan.
+type SsmSendCommandConfiguration struct {
+
+	// The Systems Manager document and target configuration for each Amazon Web
+	// Services Region in the plan. Provide an entry for each Amazon Web Services
+	// Region that you want the command to run in.
+	//
+	// This member is required.
+	RegionDocuments map[string]SsmDocumentConfig
+
+	// How often, in minutes, Region switch retries the command if it returns a
+	// failure.
+	//
+	// This member is required.
+	RetryIntervalMinutes *float32
+
+	// The timeout value specified for the configuration.
+	TimeoutMinutes *int32
+
+	// Specifies the settings that determine how the execution block behaves when the
+	// plan runs ungracefully, such as whether to skip the command.
+	Ungraceful *SsmSendCommandUngraceful
+
+	noSmithyDocumentSerde
+}
+
+func (v *SsmSendCommandConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SsmSendCommandConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SsmSendCommandConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RegionDocuments != nil {
+		serializeRegionSsmDocumentMap(s, schemas.SsmSendCommandConfiguration_regionDocuments, v.RegionDocuments)
+	}
+	if v.RetryIntervalMinutes != nil {
+		s.WriteFloat32(schemas.SsmSendCommandConfiguration_retryIntervalMinutes, *v.RetryIntervalMinutes)
+	}
+	if v.TimeoutMinutes != nil {
+		s.WriteInt32(schemas.SsmSendCommandConfiguration_timeoutMinutes, *v.TimeoutMinutes)
+	}
+	if v.Ungraceful != nil {
+		s.WriteStruct(schemas.SsmSendCommandConfiguration_ungraceful)
+		v.Ungraceful.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *SsmSendCommandConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SsmSendCommandConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SsmSendCommandConfiguration_regionDocuments:
+			return deserializeRegionSsmDocumentMap(d, schemas.SsmSendCommandConfiguration_regionDocuments, &v.RegionDocuments)
+		case schemas.SsmSendCommandConfiguration_retryIntervalMinutes:
+			v.RetryIntervalMinutes = new(float32)
+			return d.ReadFloat32(schemas.SsmSendCommandConfiguration_retryIntervalMinutes, v.RetryIntervalMinutes)
+		case schemas.SsmSendCommandConfiguration_timeoutMinutes:
+			v.TimeoutMinutes = new(int32)
+			return d.ReadInt32(schemas.SsmSendCommandConfiguration_timeoutMinutes, v.TimeoutMinutes)
+		case schemas.SsmSendCommandConfiguration_ungraceful:
+			v.Ungraceful = &SsmSendCommandUngraceful{}
+			return v.Ungraceful.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The ungraceful execution settings for an AWS Systems Manager SendCommand
+// execution block.
+type SsmSendCommandUngraceful struct {
+
+	// Specifies whether to skip running this command during an ungraceful execution.
+	// Set to skip to skip the command.
+	Behavior SsmSendCommandUngracefulBehavior
+
+	noSmithyDocumentSerde
+}
+
+func (v *SsmSendCommandUngraceful) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SsmSendCommandUngraceful)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SsmSendCommandUngraceful) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Behavior != "" {
+		s.WriteString(schemas.SsmSendCommandUngraceful_behavior, string(v.Behavior))
+	}
+}
+func (v *SsmSendCommandUngraceful) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SsmSendCommandUngraceful, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SsmSendCommandUngraceful_behavior:
+			var ev string
+			if err := d.ReadString(schemas.SsmSendCommandUngraceful_behavior, &ev); err != nil {
+				return err
+			}
+			v.Behavior = SsmSendCommandUngracefulBehavior(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A single SendCommand target filter, consisting of a target key and the values
+// matched by that key.
+type SsmTarget struct {
+
+	// The target key, such as tag:Environment or InstanceIds .
+	//
+	// This member is required.
+	Key *string
+
+	// The values matched by this target key. Multiple values combine with a logical
+	// OR.
+	//
+	// This member is required.
+	Values []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SsmTarget) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SsmTarget)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SsmTarget) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.SsmTarget_key, *v.Key)
+	}
+	if v.Values != nil {
+		serializeSsmTargetValueList(s, schemas.SsmTarget_values, v.Values)
+	}
+}
+func (v *SsmTarget) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SsmTarget, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SsmTarget_key:
+			v.Key = new(string)
+			return d.ReadString(schemas.SsmTarget_key, v.Key)
+		case schemas.SsmTarget_values:
+			return deserializeSsmTargetValueList(d, schemas.SsmTarget_values, &v.Values)
+		}
+		return nil
+	})
+}
+
 // Represents a step in a Region switch plan workflow. Each step performs a
 // specific action during the Region switch process.
 type Step struct {
@@ -3754,7 +4084,9 @@ func (v *Step) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Description != nil {
 		s.WriteString(schemas.Step_description, *v.Description)
 	}
-	serializeExecutionBlockConfiguration(s, schemas.Step_executionBlockConfiguration, v.ExecutionBlockConfiguration)
+	if v.ExecutionBlockConfiguration != nil {
+		serializeExecutionBlockConfiguration(s, schemas.Step_executionBlockConfiguration, v.ExecutionBlockConfiguration)
+	}
 	if v.ExecutionBlockType != "" {
 		s.WriteString(schemas.Step_executionBlockType, string(v.ExecutionBlockType))
 	}
@@ -3903,7 +4235,9 @@ func (v *Trigger) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Action != "" {
 		s.WriteString(schemas.Trigger_action, string(v.Action))
 	}
-	serializeTriggerConditionList(s, schemas.Trigger_conditions, v.Conditions)
+	if v.Conditions != nil {
+		serializeTriggerConditionList(s, schemas.Trigger_conditions, v.Conditions)
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.Trigger_description, *v.Description)
 	}
@@ -4017,7 +4351,9 @@ func (v *Workflow) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Workflow) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSteps(s, schemas.Workflow_steps, v.Steps)
+	if v.Steps != nil {
+		serializeSteps(s, schemas.Workflow_steps, v.Steps)
+	}
 	if v.WorkflowDescription != nil {
 		s.WriteString(schemas.Workflow_workflowDescription, *v.WorkflowDescription)
 	}

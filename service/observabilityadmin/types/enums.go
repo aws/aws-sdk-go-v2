@@ -29,6 +29,46 @@ func (Action) Values() []Action {
 	}
 }
 
+type AzureEventHubTier string
+
+// Enum values for AzureEventHubTier
+const (
+	AzureEventHubTierStandard AzureEventHubTier = "Standard"
+	AzureEventHubTierPremium  AzureEventHubTier = "Premium"
+)
+
+// Values returns all known values for AzureEventHubTier. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AzureEventHubTier) Values() []AzureEventHubTier {
+	return []AzureEventHubTier{
+		"Standard",
+		"Premium",
+	}
+}
+
+type AzureTelemetryType string
+
+// Enum values for AzureTelemetryType
+const (
+	AzureTelemetryTypeResourceLogs AzureTelemetryType = "ResourceLogs"
+	AzureTelemetryTypeMetrics      AzureTelemetryType = "Metrics"
+	AzureTelemetryTypeFlowLogs     AzureTelemetryType = "FlowLogs"
+)
+
+// Values returns all known values for AzureTelemetryType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AzureTelemetryType) Values() []AzureTelemetryType {
+	return []AzureTelemetryType{
+		"ResourceLogs",
+		"Metrics",
+		"FlowLogs",
+	}
+}
+
 type CentralizationFailureReason string
 
 // Enum values for CentralizationFailureReason
@@ -50,6 +90,43 @@ func (CentralizationFailureReason) Values() []CentralizationFailureReason {
 	}
 }
 
+type CentralizeWithDataProtection string
+
+// Enum values for CentralizeWithDataProtection
+const (
+	CentralizeWithDataProtectionEnabled  CentralizeWithDataProtection = "ENABLED"
+	CentralizeWithDataProtectionDisabled CentralizeWithDataProtection = "DISABLED"
+)
+
+// Values returns all known values for CentralizeWithDataProtection. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CentralizeWithDataProtection) Values() []CentralizeWithDataProtection {
+	return []CentralizeWithDataProtection{
+		"ENABLED",
+		"DISABLED",
+	}
+}
+
+type ConnectorProvider string
+
+// Enum values for ConnectorProvider
+const (
+	ConnectorProviderAzure ConnectorProvider = "AZURE"
+)
+
+// Values returns all known values for ConnectorProvider. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ConnectorProvider) Values() []ConnectorProvider {
+	return []ConnectorProvider{
+		"AZURE",
+	}
+}
+
 type ContextGraphStatus string
 
 // Enum values for ContextGraphStatus
@@ -68,6 +145,23 @@ func (ContextGraphStatus) Values() []ContextGraphStatus {
 		"Healthy",
 		"Unhealthy",
 		"Provisioning",
+	}
+}
+
+type DeletionProtection string
+
+// Enum values for DeletionProtection
+const (
+	DeletionProtectionEnabled DeletionProtection = "ENABLED"
+)
+
+// Values returns all known values for DeletionProtection. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DeletionProtection) Values() []DeletionProtection {
+	return []DeletionProtection{
+		"ENABLED",
 	}
 }
 
@@ -231,15 +325,19 @@ type LogType string
 
 // Enum values for LogType
 const (
-	LogTypeApplication     LogType = "APPLICATION_LOGS"
-	LogTypeUsage           LogType = "USAGE_LOGS"
-	LogTypeSecurityFinding LogType = "SECURITY_FINDING_LOGS"
-	LogTypeAccess          LogType = "ACCESS_LOGS"
-	LogTypeConnection      LogType = "CONNECTION_LOGS"
-	LogTypeS3ServerAccess  LogType = "S3_SERVER_ACCESS_LOGS"
-	LogTypeAlbAccess       LogType = "ALB_ACCESS_LOGS"
-	LogTypeAlbConnection   LogType = "ALB_CONNECTION_LOGS"
-	LogTypeAlbHealthCheck  LogType = "ALB_HEALTH_CHECK_LOGS"
+	LogTypeApplication                LogType = "APPLICATION_LOGS"
+	LogTypeUsage                      LogType = "USAGE_LOGS"
+	LogTypeSecurityFinding            LogType = "SECURITY_FINDING_LOGS"
+	LogTypeAccess                     LogType = "ACCESS_LOGS"
+	LogTypeConnection                 LogType = "CONNECTION_LOGS"
+	LogTypeS3ServerAccess             LogType = "S3_SERVER_ACCESS_LOGS"
+	LogTypeAlbAccess                  LogType = "ALB_ACCESS_LOGS"
+	LogTypeAlbConnection              LogType = "ALB_CONNECTION_LOGS"
+	LogTypeAlbHealthCheck             LogType = "ALB_HEALTH_CHECK_LOGS"
+	LogTypeFlow                       LogType = "FLOW_LOGS"
+	LogTypeAlert                      LogType = "ALERT_LOGS"
+	LogTypeTls                        LogType = "TLS_LOGS"
+	LogTypeAwsConfigConfigurationItem LogType = "AWS_CONFIG_CONFIGURATION_ITEM_LOGS"
 )
 
 // Values returns all known values for LogType. Note that this can be expanded in
@@ -257,6 +355,10 @@ func (LogType) Values() []LogType {
 		"ALB_ACCESS_LOGS",
 		"ALB_CONNECTION_LOGS",
 		"ALB_HEALTH_CHECK_LOGS",
+		"FLOW_LOGS",
+		"ALERT_LOGS",
+		"TLS_LOGS",
+		"AWS_CONFIG_CONFIGURATION_ITEM_LOGS",
 	}
 }
 
@@ -339,6 +441,7 @@ const (
 	ResourceTypeAwsBedrockAgentcoreGateway          ResourceType = "AWS::BedrockAgentCore::Gateway"
 	ResourceTypeAwsBedrockAgentcoreMemory           ResourceType = "AWS::BedrockAgentCore::Memory"
 	ResourceTypeAwsBedrockAgentcoreWorkloadIdentity ResourceType = "AWS::BedrockAgentCore::WorkloadIdentity"
+	ResourceTypeAwsBedrockAgentcorePaymentManager   ResourceType = "AWS::BedrockAgentCore::PaymentManager"
 	ResourceTypeAwsSecurityHub                      ResourceType = "AWS::SecurityHub::Hub"
 	ResourceTypeAwsCloudfrontDistribution           ResourceType = "AWS::CloudFront::Distribution"
 	ResourceTypeAwsSecurityHubHubv2                 ResourceType = "AWS::SecurityHub::HubV2"
@@ -346,6 +449,10 @@ const (
 	ResourceTypeAwsMskCluster                       ResourceType = "AWS::MSK::Cluster"
 	ResourceTypeAwsS3Bucket                         ResourceType = "AWS::S3::Bucket"
 	ResourceTypeAwsBedrockKnowledgebase             ResourceType = "AWS::Bedrock::KnowledgeBase"
+	ResourceTypeAwsXrayTransactionSearchConfig      ResourceType = "AWS::XRay::TransactionSearchConfig"
+	ResourceTypeAwsCloudwatchOmni                   ResourceType = "AWS::CloudWatchOmni"
+	ResourceTypeAwsNetworkFirewallFirewall          ResourceType = "AWS::NetworkFirewall::Firewall"
+	ResourceTypeAwsConfigConfigurationRecorder      ResourceType = "AWS::Config::ConfigurationRecorder"
 )
 
 // Values returns all known values for ResourceType. Note that this can be
@@ -368,6 +475,7 @@ func (ResourceType) Values() []ResourceType {
 		"AWS::BedrockAgentCore::Gateway",
 		"AWS::BedrockAgentCore::Memory",
 		"AWS::BedrockAgentCore::WorkloadIdentity",
+		"AWS::BedrockAgentCore::PaymentManager",
 		"AWS::SecurityHub::Hub",
 		"AWS::CloudFront::Distribution",
 		"AWS::SecurityHub::HubV2",
@@ -375,6 +483,10 @@ func (ResourceType) Values() []ResourceType {
 		"AWS::MSK::Cluster",
 		"AWS::S3::Bucket",
 		"AWS::Bedrock::KnowledgeBase",
+		"AWS::XRay::TransactionSearchConfig",
+		"AWS::CloudWatchOmni",
+		"AWS::NetworkFirewall::Firewall",
+		"AWS::Config::ConfigurationRecorder",
 	}
 }
 
@@ -396,6 +508,23 @@ func (RuleHealth) Values() []RuleHealth {
 		"Healthy",
 		"Unhealthy",
 		"Provisioning",
+	}
+}
+
+type SetupFormat string
+
+// Enum values for SetupFormat
+const (
+	SetupFormatBicep SetupFormat = "BICEP"
+)
+
+// Values returns all known values for SetupFormat. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SetupFormat) Values() []SetupFormat {
+	return []SetupFormat{
+		"BICEP",
 	}
 }
 
@@ -630,9 +759,10 @@ type TelemetryType string
 
 // Enum values for TelemetryType
 const (
-	TelemetryTypeLogs    TelemetryType = "Logs"
-	TelemetryTypeMetrics TelemetryType = "Metrics"
-	TelemetryTypeTraces  TelemetryType = "Traces"
+	TelemetryTypeLogs     TelemetryType = "Logs"
+	TelemetryTypeMetrics  TelemetryType = "Metrics"
+	TelemetryTypeTraces   TelemetryType = "Traces"
+	TelemetryTypeInsights TelemetryType = "Insights"
 )
 
 // Values returns all known values for TelemetryType. Note that this can be
@@ -644,6 +774,79 @@ func (TelemetryType) Values() []TelemetryType {
 		"Logs",
 		"Metrics",
 		"Traces",
+		"Insights",
+	}
+}
+
+type ThirdPartyTelemetryEnrichmentStatus string
+
+// Enum values for ThirdPartyTelemetryEnrichmentStatus
+const (
+	// CloudWatch is setting up the enrichment. Some telemetry can be enriched before
+	// setup completes.
+	ThirdPartyTelemetryEnrichmentStatusInitializing ThirdPartyTelemetryEnrichmentStatus = "Initializing"
+	// The enrichment is active. CloudWatch adds resource metadata from the telemetry
+	// source to your telemetry.
+	ThirdPartyTelemetryEnrichmentStatusRunning ThirdPartyTelemetryEnrichmentStatus = "Running"
+	// The enrichment is stopped. CloudWatch no longer adds resource metadata from the
+	// telemetry source to your telemetry.
+	ThirdPartyTelemetryEnrichmentStatusStopped ThirdPartyTelemetryEnrichmentStatus = "Stopped"
+	// The enrichment has a problem that prevents it from working as expected.
+	// StatusReason describes the problem.
+	ThirdPartyTelemetryEnrichmentStatusImpaired ThirdPartyTelemetryEnrichmentStatus = "Impaired"
+)
+
+// Values returns all known values for ThirdPartyTelemetryEnrichmentStatus. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ThirdPartyTelemetryEnrichmentStatus) Values() []ThirdPartyTelemetryEnrichmentStatus {
+	return []ThirdPartyTelemetryEnrichmentStatus{
+		"Initializing",
+		"Running",
+		"Stopped",
+		"Impaired",
+	}
+}
+
+type ThirdPartyTelemetrySource string
+
+// Enum values for ThirdPartyTelemetrySource
+const (
+	// AZURE - Microsoft Azure.
+	ThirdPartyTelemetrySourceAzure ThirdPartyTelemetrySource = "Azure"
+)
+
+// Values returns all known values for ThirdPartyTelemetrySource. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ThirdPartyTelemetrySource) Values() []ThirdPartyTelemetrySource {
+	return []ThirdPartyTelemetrySource{
+		"Azure",
+	}
+}
+
+type VPCFlowLogTagFieldResourceType string
+
+// Enum values for VPCFlowLogTagFieldResourceType
+const (
+	VPCFlowLogTagFieldResourceTypeNetworkInterface VPCFlowLogTagFieldResourceType = "network-interface"
+	VPCFlowLogTagFieldResourceTypeInstance         VPCFlowLogTagFieldResourceType = "instance"
+	VPCFlowLogTagFieldResourceTypeAutoScalingGroup VPCFlowLogTagFieldResourceType = "auto-scaling-group"
+)
+
+// Values returns all known values for VPCFlowLogTagFieldResourceType. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VPCFlowLogTagFieldResourceType) Values() []VPCFlowLogTagFieldResourceType {
+	return []VPCFlowLogTagFieldResourceType{
+		"network-interface",
+		"instance",
+		"auto-scaling-group",
 	}
 }
 

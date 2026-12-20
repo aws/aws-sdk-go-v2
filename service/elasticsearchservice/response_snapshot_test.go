@@ -393,6 +393,17 @@ func TestCheckResponseSnapshot_CreateElasticsearchDomain(t *testing.T) {
 					Enabled:                   ptr.Bool(true),
 				},
 			},
+			CatalogOptions: &types.CatalogOptions{
+				Enabled: ptr.Bool(true),
+				Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+					Value: types.ServiceManagedS3TablesCatalog{
+						EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+							Enabled:   ptr.Bool(true),
+							KmsKeyArn: ptr.String("__KmsKeyArn__"),
+						},
+					},
+				},
+			},
 			ServiceSoftwareOptions: &types.ServiceSoftwareOptions{
 				CurrentVersion:      ptr.String("__CurrentVersion__"),
 				NewVersion:          ptr.String("__NewVersion__"),
@@ -535,6 +546,17 @@ func TestCheckResponseSnapshot_CreateElasticsearchDomain(t *testing.T) {
 			"key0": {
 				CloudWatchLogsLogGroupArn: ptr.String("__CloudWatchLogsLogGroupArn__"),
 				Enabled:                   ptr.Bool(true),
+			},
+		},
+		CatalogOptions: &types.CatalogOptions{
+			Enabled: ptr.Bool(true),
+			Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+				Value: types.ServiceManagedS3TablesCatalog{
+					EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+						Enabled:   ptr.Bool(true),
+						KmsKeyArn: ptr.String("__KmsKeyArn__"),
+					},
+				},
 			},
 		},
 		DomainEndpointOptions: &types.DomainEndpointOptions{
@@ -839,6 +861,17 @@ func TestCheckResponseSnapshot_DeleteElasticsearchDomain(t *testing.T) {
 				"key0": {
 					CloudWatchLogsLogGroupArn: ptr.String("__CloudWatchLogsLogGroupArn__"),
 					Enabled:                   ptr.Bool(true),
+				},
+			},
+			CatalogOptions: &types.CatalogOptions{
+				Enabled: ptr.Bool(true),
+				Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+					Value: types.ServiceManagedS3TablesCatalog{
+						EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+							Enabled:   ptr.Bool(true),
+							KmsKeyArn: ptr.String("__KmsKeyArn__"),
+						},
+					},
 				},
 			},
 			ServiceSoftwareOptions: &types.ServiceSoftwareOptions{
@@ -1176,6 +1209,17 @@ func TestCheckResponseSnapshot_DescribeDomainChangeProgress(t *testing.T) {
 			ConfigChangeStatus: types.ConfigChangeStatus("Pending"),
 			LastUpdatedTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			InitiatedBy:        types.InitiatedBy("CUSTOMER"),
+			ClonedBlueGreenUpgradeDetails: &types.ClonedBlueGreenUpgradeDetails{
+				TrafficSplit: &types.TrafficPercents{
+					PrimaryReadTrafficPercent: 1,
+					CloneReadTrafficPercent:   1,
+				},
+				ScheduledAction: &types.ClonedBlueGreenScheduledAction{
+					Action:        types.ClonedBlueGreenScheduledActionType("AutomaticCutoverToPrimaryCluster"),
+					ScheduledTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				RetentionInHours: ptr.Int32(1),
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DescribeDomainChangeProgress.response")
@@ -1276,6 +1320,17 @@ func TestCheckResponseSnapshot_DescribeElasticsearchDomain(t *testing.T) {
 				"key0": {
 					CloudWatchLogsLogGroupArn: ptr.String("__CloudWatchLogsLogGroupArn__"),
 					Enabled:                   ptr.Bool(true),
+				},
+			},
+			CatalogOptions: &types.CatalogOptions{
+				Enabled: ptr.Bool(true),
+				Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+					Value: types.ServiceManagedS3TablesCatalog{
+						EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+							Enabled:   ptr.Bool(true),
+							KmsKeyArn: ptr.String("__KmsKeyArn__"),
+						},
+					},
 				},
 			},
 			ServiceSoftwareOptions: &types.ServiceSoftwareOptions{
@@ -1538,6 +1593,26 @@ func TestCheckResponseSnapshot_DescribeElasticsearchDomainConfig(t *testing.T) {
 					PendingDeletion: ptr.Bool(true),
 				},
 			},
+			CatalogOptions: &types.CatalogOptionsStatus{
+				Options: &types.CatalogOptions{
+					Enabled: ptr.Bool(true),
+					Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+						Value: types.ServiceManagedS3TablesCatalog{
+							EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+								Enabled:   ptr.Bool(true),
+								KmsKeyArn: ptr.String("__KmsKeyArn__"),
+							},
+						},
+					},
+				},
+				Status: &types.OptionStatus{
+					CreationDate:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdateDate:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdateVersion:   1,
+					State:           types.OptionState("RequiresIndexDocuments"),
+					PendingDeletion: ptr.Bool(true),
+				},
+			},
 			DomainEndpointOptions: &types.DomainEndpointOptionsStatus{
 				Options: &types.DomainEndpointOptions{
 					EnforceHTTPS:                 ptr.Bool(true),
@@ -1782,6 +1857,17 @@ func TestCheckResponseSnapshot_DescribeElasticsearchDomains(t *testing.T) {
 						Enabled:                   ptr.Bool(true),
 					},
 				},
+				CatalogOptions: &types.CatalogOptions{
+					Enabled: ptr.Bool(true),
+					Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+						Value: types.ServiceManagedS3TablesCatalog{
+							EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+								Enabled:   ptr.Bool(true),
+								KmsKeyArn: ptr.String("__KmsKeyArn__"),
+							},
+						},
+					},
+				},
 				ServiceSoftwareOptions: &types.ServiceSoftwareOptions{
 					CurrentVersion:      ptr.String("__CurrentVersion__"),
 					NewVersion:          ptr.String("__NewVersion__"),
@@ -1930,6 +2016,17 @@ func TestCheckResponseSnapshot_DescribeElasticsearchDomains(t *testing.T) {
 					"key0": {
 						CloudWatchLogsLogGroupArn: ptr.String("__CloudWatchLogsLogGroupArn__"),
 						Enabled:                   ptr.Bool(true),
+					},
+				},
+				CatalogOptions: &types.CatalogOptions{
+					Enabled: ptr.Bool(true),
+					Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+						Value: types.ServiceManagedS3TablesCatalog{
+							EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+								Enabled:   ptr.Bool(true),
+								KmsKeyArn: ptr.String("__KmsKeyArn__"),
+							},
+						},
 					},
 				},
 				ServiceSoftwareOptions: &types.ServiceSoftwareOptions{
@@ -3267,6 +3364,58 @@ func TestCheckResponseSnapshot_StartElasticsearchServiceSoftwareUpdate(t *testin
 	}
 }
 
+func TestCheckResponseSnapshot_UpdateClone(t *testing.T) {
+	want := &UpdateCloneOutput{
+		DomainName: ptr.String("__DomainName__"),
+		ChangeId:   ptr.String("__ChangeId__"),
+		CutoverOptions: &types.CutoverOptions{
+			Target: types.CutoverTarget("ClonedCluster"),
+			Status: types.CutoverStatus("InProgress"),
+		},
+		TrafficSplitOptions: &types.TrafficSplitOptions{
+			Current: &types.TrafficPercents{
+				PrimaryReadTrafficPercent: 1,
+				CloneReadTrafficPercent:   1,
+			},
+			Target: &types.TrafficPercents{
+				PrimaryReadTrafficPercent: 1,
+				CloneReadTrafficPercent:   1,
+			},
+			Status: types.TrafficSplitStatus("InProgress"),
+		},
+		RetentionOptions: &types.RetentionOptionsMemberRetentionInHours{
+			Value: 1,
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateClone.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateClone(context.Background(), &UpdateCloneInput{
+		DomainName: ptr.String("__DomainName__"),
+		TrafficSplitOptions: &types.TrafficSplitRequestOptions{
+			Strategy:                types.TrafficStrategy("ShiftReadTrafficPercent"),
+			CloneReadTrafficPercent: 1,
+		},
+		CutoverOptions: &types.CutoverRequestOptions{
+			Target: types.CutoverTarget("ClonedCluster"),
+		},
+		RetentionOptions: &types.RetentionOptionsMemberRetentionInHours{
+			Value: 1,
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateClone.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_UpdateElasticsearchDomainConfig(t *testing.T) {
 	want := &UpdateElasticsearchDomainConfigOutput{
 		DomainConfig: &types.ElasticsearchDomainConfig{
@@ -3425,6 +3574,26 @@ func TestCheckResponseSnapshot_UpdateElasticsearchDomainConfig(t *testing.T) {
 					"key0": {
 						CloudWatchLogsLogGroupArn: ptr.String("__CloudWatchLogsLogGroupArn__"),
 						Enabled:                   ptr.Bool(true),
+					},
+				},
+				Status: &types.OptionStatus{
+					CreationDate:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdateDate:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdateVersion:   1,
+					State:           types.OptionState("RequiresIndexDocuments"),
+					PendingDeletion: ptr.Bool(true),
+				},
+			},
+			CatalogOptions: &types.CatalogOptionsStatus{
+				Options: &types.CatalogOptions{
+					Enabled: ptr.Bool(true),
+					Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+						Value: types.ServiceManagedS3TablesCatalog{
+							EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+								Enabled:   ptr.Bool(true),
+								KmsKeyArn: ptr.String("__KmsKeyArn__"),
+							},
+						},
 					},
 				},
 				Status: &types.OptionStatus{
@@ -3646,6 +3815,17 @@ func TestCheckResponseSnapshot_UpdateElasticsearchDomainConfig(t *testing.T) {
 				Enabled:                   ptr.Bool(true),
 			},
 		},
+		CatalogOptions: &types.CatalogOptions{
+			Enabled: ptr.Bool(true),
+			Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+				Value: types.ServiceManagedS3TablesCatalog{
+					EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+						Enabled:   ptr.Bool(true),
+						KmsKeyArn: ptr.String("__KmsKeyArn__"),
+					},
+				},
+			},
+		},
 		DomainEndpointOptions: &types.DomainEndpointOptions{
 			EnforceHTTPS:                 ptr.Bool(true),
 			TLSSecurityPolicy:            types.TLSSecurityPolicy("Policy-Min-TLS-1-0-2019-07"),
@@ -3825,6 +4005,14 @@ func TestCheckResponseSnapshot_UpgradeElasticsearchDomain(t *testing.T) {
 		DomainName:       ptr.String("__DomainName__"),
 		TargetVersion:    ptr.String("__TargetVersion__"),
 		PerformCheckOnly: ptr.Bool(true),
+		DeploymentStrategyOptions: &types.DeploymentStrategyOverrideOptions{
+			DeploymentStrategy: types.DeploymentStrategyOverride("ClonedBlueGreen"),
+			ClonedBlueGreenOptions: &types.ClonedBlueGreenOptions{
+				RetentionOptions: &types.RetentionOptionsMemberRetentionInHours{
+					Value: 1,
+				},
+			},
+		},
 		ChangeProgressDetails: &types.ChangeProgressDetails{
 			ChangeId:           ptr.String("__ChangeId__"),
 			Message:            ptr.String("__Message__"),
@@ -3846,6 +4034,14 @@ func TestCheckResponseSnapshot_UpgradeElasticsearchDomain(t *testing.T) {
 		DomainName:       ptr.String("__DomainName__"),
 		TargetVersion:    ptr.String("__TargetVersion__"),
 		PerformCheckOnly: ptr.Bool(true),
+		DeploymentStrategyOptions: &types.DeploymentStrategyOverrideOptions{
+			DeploymentStrategy: types.DeploymentStrategyOverride("ClonedBlueGreen"),
+			ClonedBlueGreenOptions: &types.ClonedBlueGreenOptions{
+				RetentionOptions: &types.RetentionOptionsMemberRetentionInHours{
+					Value: 1,
+				},
+			},
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -4131,6 +4327,17 @@ func TestCheckResponseSnapshot_Error_InvalidTypeException(t *testing.T) {
 				Enabled:                   ptr.Bool(true),
 			},
 		},
+		CatalogOptions: &types.CatalogOptions{
+			Enabled: ptr.Bool(true),
+			Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+				Value: types.ServiceManagedS3TablesCatalog{
+					EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+						Enabled:   ptr.Bool(true),
+						KmsKeyArn: ptr.String("__KmsKeyArn__"),
+					},
+				},
+			},
+		},
 		DomainEndpointOptions: &types.DomainEndpointOptions{
 			EnforceHTTPS:                 ptr.Bool(true),
 			TLSSecurityPolicy:            types.TLSSecurityPolicy("Policy-Min-TLS-1-0-2019-07"),
@@ -4314,6 +4521,17 @@ func TestCheckResponseSnapshot_Error_ResourceAlreadyExistsException(t *testing.T
 			"key0": {
 				CloudWatchLogsLogGroupArn: ptr.String("__CloudWatchLogsLogGroupArn__"),
 				Enabled:                   ptr.Bool(true),
+			},
+		},
+		CatalogOptions: &types.CatalogOptions{
+			Enabled: ptr.Bool(true),
+			Catalog: &types.CatalogConfigurationMemberServiceManagedS3Tables{
+				Value: types.ServiceManagedS3TablesCatalog{
+					EncryptionConfiguration: &types.S3TablesEncryptionConfiguration{
+						Enabled:   ptr.Bool(true),
+						KmsKeyArn: ptr.String("__KmsKeyArn__"),
+					},
+				},
 			},
 		},
 		DomainEndpointOptions: &types.DomainEndpointOptions{

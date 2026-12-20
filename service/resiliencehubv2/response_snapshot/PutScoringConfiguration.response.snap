@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"scoringConfiguration":{"scope":"ACCOUNT","scoreThresholds":{"fair":1,"good":1},"signals":{"failureModeAssessment":{"failureModeAssessmentRecency":{"stalenessThresholdDays":1,"status":"ENABLED","weight":1},"failureModeFindingResolutionRate":{"resolutionTargetDays":1,"status":"ENABLED","weight":1},"failureModeFindingSeverity":{"status":"ENABLED","weight":1},"policyAchievability":{"status":"ENABLED","weight":1}},"resilienceTesting":{"testRunSuccessRate":{"status":"ENABLED","weight":1}}},"source":"SELF","status":"ENABLED","updatedAt":946684800}}

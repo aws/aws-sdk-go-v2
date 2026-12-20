@@ -61,7 +61,7 @@ func (v *GetUsagePlansInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 }
 
-// Represents a collection of usage plans for an AWS account.
+// Represents a collection of usage plans for an Amazon Web Services account.
 type GetUsagePlansOutput struct {
 
 	// The current page of elements from this collection.
@@ -83,7 +83,9 @@ func (v *GetUsagePlansOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *GetUsagePlansOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeListOfUsagePlan(s, schemas.UsagePlans_items, v.Items)
+	if v.Items != nil {
+		serializeListOfUsagePlan(s, schemas.UsagePlans_items, v.Items)
+	}
 	if v.Position != nil {
 		s.WriteString(schemas.UsagePlans_position, *v.Position)
 	}

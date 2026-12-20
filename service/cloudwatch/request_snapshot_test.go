@@ -493,6 +493,33 @@ func TestCheckRequestSnapshot_DeleteInsightRules(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DeleteMetricDataQueryDefinition(t *testing.T) {
+	input := &DeleteMetricDataQueryDefinitionInput{
+		Id: ptr.String("__Id__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteMetricDataQueryDefinition(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteMetricDataQueryDefinition"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DeleteMetricStream(t *testing.T) {
 	input := &DeleteMetricStreamInput{
 		Name: ptr.String("__Name__"),
@@ -1126,6 +1153,33 @@ func TestCheckRequestSnapshot_GetMetricData(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetMetricDataQueryDefinition(t *testing.T) {
+	input := &GetMetricDataQueryDefinitionInput{
+		Id: ptr.String("__Id__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetMetricDataQueryDefinition(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetMetricDataQueryDefinition"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_GetMetricStatistics(t *testing.T) {
 	input := &GetMetricStatisticsInput{
 		Namespace:  ptr.String("__Namespace__"),
@@ -1373,6 +1427,34 @@ func TestCheckRequestSnapshot_ListManagedInsightRules(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ListMetricDataQueryDefinitions(t *testing.T) {
+	input := &ListMetricDataQueryDefinitionsInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListMetricDataQueryDefinitions(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListMetricDataQueryDefinitions"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ListMetrics(t *testing.T) {
 	input := &ListMetricsInput{
 		Namespace:  ptr.String("__Namespace__"),
@@ -1549,7 +1631,9 @@ func TestCheckRequestSnapshot_PutAnomalyDetector(t *testing.T) {
 					EndTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				},
 			},
-			MetricTimezone: ptr.String("__MetricTimezone__"),
+			MetricTimezone:           ptr.String("__MetricTimezone__"),
+			AdaptationSpeed:          types.AnomalyDetectorAdaptationSpeed("FAST"),
+			OutlierFilteringStrength: types.AnomalyDetectorOutlierFilteringStrength("MINIMAL"),
 		},
 		MetricCharacteristics: &types.MetricCharacteristics{
 			PeriodicSpikes: ptr.Bool(true),
@@ -1683,6 +1767,19 @@ func TestCheckRequestSnapshot_PutCompositeAlarm(t *testing.T) {
 		ActionsSuppressor:                ptr.String("__ActionsSuppressor__"),
 		ActionsSuppressorWaitPeriod:      ptr.Int32(1),
 		ActionsSuppressorExtensionPeriod: ptr.Int32(1),
+		ActionConfiguration: &types.ActionConfiguration{
+			AlarmTagsPropagation: &types.AlarmTagsPropagation{
+				Enabled: ptr.Bool(true),
+				IncludedTagKeys: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTagKeys: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1847,6 +1944,19 @@ func TestCheckRequestSnapshot_PutLogAlarm(t *testing.T) {
 		WarmUpConfiguration: &types.WarmUpConfiguration{
 			WarmUpPeriodDurationInMinutes:            ptr.Int32(1),
 			OnlyStartEvaluatingAfterWarmUpPeriodEnds: ptr.Bool(true),
+		},
+		ActionConfiguration: &types.ActionConfiguration{
+			AlarmTagsPropagation: &types.AlarmTagsPropagation{
+				Enabled: ptr.Bool(true),
+				IncludedTagKeys: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTagKeys: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
 		},
 	}
 	body := &bytes.Buffer{}
@@ -2051,6 +2161,19 @@ func TestCheckRequestSnapshot_PutMetricAlarm(t *testing.T) {
 			},
 		},
 		EvaluationInterval: ptr.Int32(1),
+		ActionConfiguration: &types.ActionConfiguration{
+			AlarmTagsPropagation: &types.AlarmTagsPropagation{
+				Enabled: ptr.Bool(true),
+				IncludedTagKeys: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTagKeys: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2317,6 +2440,46 @@ func TestCheckRequestSnapshot_PutMetricData(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_PutMetricDataQueryDefinition(t *testing.T) {
+	input := &PutMetricDataQueryDefinitionInput{
+		Id:         ptr.String("__Id__"),
+		Path:       ptr.String("__Path__"),
+		Expression: ptr.String("__Expression__"),
+		Type:       types.QueryType("PROMQL"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutMetricDataQueryDefinition(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutMetricDataQueryDefinition"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_PutMetricStream(t *testing.T) {
 	input := &PutMetricStreamInput{
 		Name: ptr.String("__Name__"),
@@ -2518,6 +2681,7 @@ func TestCheckRequestSnapshot_StartOTelEnrichment(t *testing.T) {
 				},
 			},
 		},
+		EnableTagEnrichment: ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2699,6 +2863,7 @@ func TestCheckRequestSnapshot_UpdateOTelEnrichment(t *testing.T) {
 				},
 			},
 		},
+		EnableTagEnrichment: ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3059,6 +3224,33 @@ func TestUpdateRequestSnapshot_DeleteInsightRules(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteInsightRules"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteMetricDataQueryDefinition(t *testing.T) {
+	input := &DeleteMetricDataQueryDefinitionInput{
+		Id: ptr.String("__Id__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteMetricDataQueryDefinition(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteMetricDataQueryDefinition"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3696,6 +3888,33 @@ func TestUpdateRequestSnapshot_GetMetricData(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_GetMetricDataQueryDefinition(t *testing.T) {
+	input := &GetMetricDataQueryDefinitionInput{
+		Id: ptr.String("__Id__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetMetricDataQueryDefinition(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetMetricDataQueryDefinition"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_GetMetricStatistics(t *testing.T) {
 	input := &GetMetricStatisticsInput{
 		Namespace:  ptr.String("__Namespace__"),
@@ -3943,6 +4162,34 @@ func TestUpdateRequestSnapshot_ListManagedInsightRules(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_ListMetricDataQueryDefinitions(t *testing.T) {
+	input := &ListMetricDataQueryDefinitionsInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListMetricDataQueryDefinitions(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListMetricDataQueryDefinitions"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ListMetrics(t *testing.T) {
 	input := &ListMetricsInput{
 		Namespace:  ptr.String("__Namespace__"),
@@ -4119,7 +4366,9 @@ func TestUpdateRequestSnapshot_PutAnomalyDetector(t *testing.T) {
 					EndTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				},
 			},
-			MetricTimezone: ptr.String("__MetricTimezone__"),
+			MetricTimezone:           ptr.String("__MetricTimezone__"),
+			AdaptationSpeed:          types.AnomalyDetectorAdaptationSpeed("FAST"),
+			OutlierFilteringStrength: types.AnomalyDetectorOutlierFilteringStrength("MINIMAL"),
 		},
 		MetricCharacteristics: &types.MetricCharacteristics{
 			PeriodicSpikes: ptr.Bool(true),
@@ -4253,6 +4502,19 @@ func TestUpdateRequestSnapshot_PutCompositeAlarm(t *testing.T) {
 		ActionsSuppressor:                ptr.String("__ActionsSuppressor__"),
 		ActionsSuppressorWaitPeriod:      ptr.Int32(1),
 		ActionsSuppressorExtensionPeriod: ptr.Int32(1),
+		ActionConfiguration: &types.ActionConfiguration{
+			AlarmTagsPropagation: &types.AlarmTagsPropagation{
+				Enabled: ptr.Bool(true),
+				IncludedTagKeys: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTagKeys: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -4417,6 +4679,19 @@ func TestUpdateRequestSnapshot_PutLogAlarm(t *testing.T) {
 		WarmUpConfiguration: &types.WarmUpConfiguration{
 			WarmUpPeriodDurationInMinutes:            ptr.Int32(1),
 			OnlyStartEvaluatingAfterWarmUpPeriodEnds: ptr.Bool(true),
+		},
+		ActionConfiguration: &types.ActionConfiguration{
+			AlarmTagsPropagation: &types.AlarmTagsPropagation{
+				Enabled: ptr.Bool(true),
+				IncludedTagKeys: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTagKeys: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
 		},
 	}
 	body := &bytes.Buffer{}
@@ -4621,6 +4896,19 @@ func TestUpdateRequestSnapshot_PutMetricAlarm(t *testing.T) {
 			},
 		},
 		EvaluationInterval: ptr.Int32(1),
+		ActionConfiguration: &types.ActionConfiguration{
+			AlarmTagsPropagation: &types.AlarmTagsPropagation{
+				Enabled: ptr.Bool(true),
+				IncludedTagKeys: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ExcludedTagKeys: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -4887,6 +5175,46 @@ func TestUpdateRequestSnapshot_PutMetricData(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_PutMetricDataQueryDefinition(t *testing.T) {
+	input := &PutMetricDataQueryDefinitionInput{
+		Id:         ptr.String("__Id__"),
+		Path:       ptr.String("__Path__"),
+		Expression: ptr.String("__Expression__"),
+		Type:       types.QueryType("PROMQL"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutMetricDataQueryDefinition(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutMetricDataQueryDefinition"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_PutMetricStream(t *testing.T) {
 	input := &PutMetricStreamInput{
 		Name: ptr.String("__Name__"),
@@ -5088,6 +5416,7 @@ func TestUpdateRequestSnapshot_StartOTelEnrichment(t *testing.T) {
 				},
 			},
 		},
+		EnableTagEnrichment: ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -5269,6 +5598,7 @@ func TestUpdateRequestSnapshot_UpdateOTelEnrichment(t *testing.T) {
 				},
 			},
 		},
+		EnableTagEnrichment: ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""

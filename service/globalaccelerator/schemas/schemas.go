@@ -4,2834 +4,2484 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AddCustomRoutingEndpoints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "AddCustomRoutingEndpoints",
-}, smithy.ShapeTypeOperation, 0)
-
-var AddEndpoints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "AddEndpoints",
-}, smithy.ShapeTypeOperation, 0)
-
-var AdvertiseByoipCidr = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "AdvertiseByoipCidr",
-}, smithy.ShapeTypeOperation, 0)
-
-var AllowCustomRoutingTraffic = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "AllowCustomRoutingTraffic",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateAccelerator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CreateAccelerator",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateCrossAccountAttachment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CreateCrossAccountAttachment",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateCustomRoutingAccelerator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CreateCustomRoutingAccelerator",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateCustomRoutingEndpointGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CreateCustomRoutingEndpointGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateCustomRoutingListener = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CreateCustomRoutingListener",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateEndpointGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CreateEndpointGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateListener = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CreateListener",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteAccelerator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DeleteAccelerator",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteCrossAccountAttachment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DeleteCrossAccountAttachment",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteCustomRoutingAccelerator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DeleteCustomRoutingAccelerator",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteCustomRoutingEndpointGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DeleteCustomRoutingEndpointGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteCustomRoutingListener = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DeleteCustomRoutingListener",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteEndpointGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DeleteEndpointGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteListener = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DeleteListener",
-}, smithy.ShapeTypeOperation, 0)
-
-var DenyCustomRoutingTraffic = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DenyCustomRoutingTraffic",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeprovisionByoipCidr = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DeprovisionByoipCidr",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeAccelerator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DescribeAccelerator",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeAcceleratorAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DescribeAcceleratorAttributes",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeCrossAccountAttachment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DescribeCrossAccountAttachment",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeCustomRoutingAccelerator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DescribeCustomRoutingAccelerator",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeCustomRoutingAcceleratorAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DescribeCustomRoutingAcceleratorAttributes",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeCustomRoutingEndpointGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DescribeCustomRoutingEndpointGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeCustomRoutingListener = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DescribeCustomRoutingListener",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeEndpointGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DescribeEndpointGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeListener = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DescribeListener",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAccelerators = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListAccelerators",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListByoipCidrs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListByoipCidrs",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListCrossAccountAttachments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListCrossAccountAttachments",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListCrossAccountResourceAccounts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListCrossAccountResourceAccounts",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListCrossAccountResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListCrossAccountResources",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListCustomRoutingAccelerators = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListCustomRoutingAccelerators",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListCustomRoutingEndpointGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListCustomRoutingEndpointGroups",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListCustomRoutingListeners = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListCustomRoutingListeners",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListCustomRoutingPortMappings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListCustomRoutingPortMappings",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListCustomRoutingPortMappingsByDestination = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListCustomRoutingPortMappingsByDestination",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListEndpointGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListEndpointGroups",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListListeners = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListListeners",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var ProvisionByoipCidr = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ProvisionByoipCidr",
-}, smithy.ShapeTypeOperation, 0)
-
-var RemoveCustomRoutingEndpoints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "RemoveCustomRoutingEndpoints",
-}, smithy.ShapeTypeOperation, 0)
-
-var RemoveEndpoints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "RemoveEndpoints",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateAccelerator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "UpdateAccelerator",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateAcceleratorAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "UpdateAcceleratorAttributes",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateCrossAccountAttachment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "UpdateCrossAccountAttachment",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateCustomRoutingAccelerator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "UpdateCustomRoutingAccelerator",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateCustomRoutingAcceleratorAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "UpdateCustomRoutingAcceleratorAttributes",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateCustomRoutingListener = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "UpdateCustomRoutingListener",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateEndpointGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "UpdateEndpointGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateListener = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "UpdateListener",
-}, smithy.ShapeTypeOperation, 0)
-
-var WithdrawByoipCidr = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "WithdrawByoipCidr",
-}, smithy.ShapeTypeOperation, 0)
-
-var _GlobalAccelerator_V20180706 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "GlobalAccelerator_V20180706",
-}, smithy.ShapeTypeService, 0)
-
-var GlobalAccelerator_V20180706 = smithy.NewServiceSchema(_GlobalAccelerator_V20180706, "2018-08-08")
-
-var Accelerator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "Accelerator",
-}, smithy.ShapeTypeStructure, 11)
-var Accelerator_AcceleratorArn *smithy.Schema
-
-var Accelerator_Name *smithy.Schema
-
-var Accelerator_IpAddressType *smithy.Schema
-
-var Accelerator_Enabled *smithy.Schema
-
-var Accelerator_IpSets *smithy.Schema
-
-var Accelerator_DnsName *smithy.Schema
-
-var Accelerator_Status *smithy.Schema
-
-var Accelerator_CreatedTime *smithy.Schema
-
-var Accelerator_LastModifiedTime *smithy.Schema
-
-var Accelerator_DualStackDnsName *smithy.Schema
-
-var Accelerator_Events *smithy.Schema
-
-var AcceleratorAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "AcceleratorAttributes",
-}, smithy.ShapeTypeStructure, 3)
-var AcceleratorAttributes_FlowLogsEnabled *smithy.Schema
-
-var AcceleratorAttributes_FlowLogsS3Bucket *smithy.Schema
-
-var AcceleratorAttributes_FlowLogsS3Prefix *smithy.Schema
-
-var AcceleratorEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "AcceleratorEvent",
-}, smithy.ShapeTypeStructure, 2)
-var AcceleratorEvent_Message *smithy.Schema
-
-var AcceleratorEvent_Timestamp *smithy.Schema
-
-var _AcceleratorEvents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "AcceleratorEvents",
-}, smithy.ShapeTypeList, 1)
-var _AcceleratorEvents_member *smithy.Schema
-
-var AcceleratorNotDisabledException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "AcceleratorNotDisabledException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var AcceleratorNotDisabledException_Message *smithy.Schema
-
-var AcceleratorNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "AcceleratorNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var AcceleratorNotFoundException_Message *smithy.Schema
-
-var _Accelerators = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "Accelerators",
-}, smithy.ShapeTypeList, 1)
-var _Accelerators_member *smithy.Schema
-
-var AcceleratorStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "AcceleratorStatus",
-}, smithy.ShapeTypeEnum, 2)
-var AcceleratorStatus_DEPLOYED *smithy.Schema
-
-var AcceleratorStatus_IN_PROGRESS *smithy.Schema
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_Message *smithy.Schema
-
-var AssociatedEndpointGroupFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "AssociatedEndpointGroupFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var AssociatedEndpointGroupFoundException_Message *smithy.Schema
-
-var AssociatedListenerFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "AssociatedListenerFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var AssociatedListenerFoundException_Message *smithy.Schema
-
-var Attachment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "Attachment",
-}, smithy.ShapeTypeStructure, 6)
-var Attachment_AttachmentArn *smithy.Schema
-
-var Attachment_Name *smithy.Schema
-
-var Attachment_Principals *smithy.Schema
-
-var Attachment_Resources *smithy.Schema
-
-var Attachment_LastModifiedTime *smithy.Schema
-
-var Attachment_CreatedTime *smithy.Schema
-
-var _AttachmentName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "AttachmentName",
-}, smithy.ShapeTypeString, 0)
-
-var AttachmentNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "AttachmentNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var AttachmentNotFoundException_Message *smithy.Schema
-
-var _Attachments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "Attachments",
-}, smithy.ShapeTypeList, 1)
-var _Attachments_member *smithy.Schema
-
-var _AwsAccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "AwsAccountId",
-}, smithy.ShapeTypeString, 0)
-
-var _AwsAccountIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "AwsAccountIds",
-}, smithy.ShapeTypeList, 1)
-var _AwsAccountIds_member *smithy.Schema
-
-var ByoipCidr = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ByoipCidr",
-}, smithy.ShapeTypeStructure, 3)
-var ByoipCidr_Cidr *smithy.Schema
-
-var ByoipCidr_State *smithy.Schema
-
-var ByoipCidr_Events *smithy.Schema
-
-var ByoipCidrEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ByoipCidrEvent",
-}, smithy.ShapeTypeStructure, 2)
-var ByoipCidrEvent_Message *smithy.Schema
-
-var ByoipCidrEvent_Timestamp *smithy.Schema
-
-var _ByoipCidrEvents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ByoipCidrEvents",
-}, smithy.ShapeTypeList, 1)
-var _ByoipCidrEvents_member *smithy.Schema
-
-var ByoipCidrNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ByoipCidrNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ByoipCidrNotFoundException_Message *smithy.Schema
-
-var _ByoipCidrs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ByoipCidrs",
-}, smithy.ShapeTypeList, 1)
-var _ByoipCidrs_member *smithy.Schema
-
-var ByoipCidrState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ByoipCidrState",
-}, smithy.ShapeTypeEnum, 11)
-var ByoipCidrState_PENDING_PROVISIONING *smithy.Schema
-
-var ByoipCidrState_READY *smithy.Schema
-
-var ByoipCidrState_PENDING_ADVERTISING *smithy.Schema
-
-var ByoipCidrState_ADVERTISING *smithy.Schema
-
-var ByoipCidrState_PENDING_WITHDRAWING *smithy.Schema
-
-var ByoipCidrState_PENDING_DEPROVISIONING *smithy.Schema
-
-var ByoipCidrState_DEPROVISIONED *smithy.Schema
-
-var ByoipCidrState_FAILED_PROVISION *smithy.Schema
-
-var ByoipCidrState_FAILED_ADVERTISING *smithy.Schema
-
-var ByoipCidrState_FAILED_WITHDRAW *smithy.Schema
-
-var ByoipCidrState_FAILED_DEPROVISION *smithy.Schema
-
-var CidrAuthorizationContext = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CidrAuthorizationContext",
-}, smithy.ShapeTypeStructure, 2)
-var CidrAuthorizationContext_Message *smithy.Schema
-
-var CidrAuthorizationContext_Signature *smithy.Schema
-
-var ClientAffinity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ClientAffinity",
-}, smithy.ShapeTypeEnum, 2)
-var ClientAffinity_NONE *smithy.Schema
-
-var ClientAffinity_SOURCE_IP *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConflictException_Message *smithy.Schema
-
-var CrossAccountResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CrossAccountResource",
-}, smithy.ShapeTypeStructure, 3)
-var CrossAccountResource_EndpointId *smithy.Schema
-
-var CrossAccountResource_Cidr *smithy.Schema
-
-var CrossAccountResource_AttachmentArn *smithy.Schema
-
-var _CrossAccountResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CrossAccountResources",
-}, smithy.ShapeTypeList, 1)
-var _CrossAccountResources_member *smithy.Schema
-
-var CustomRoutingAccelerator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CustomRoutingAccelerator",
-}, smithy.ShapeTypeStructure, 9)
-var CustomRoutingAccelerator_AcceleratorArn *smithy.Schema
-
-var CustomRoutingAccelerator_Name *smithy.Schema
-
-var CustomRoutingAccelerator_IpAddressType *smithy.Schema
-
-var CustomRoutingAccelerator_Enabled *smithy.Schema
-
-var CustomRoutingAccelerator_IpSets *smithy.Schema
-
-var CustomRoutingAccelerator_DnsName *smithy.Schema
-
-var CustomRoutingAccelerator_Status *smithy.Schema
-
-var CustomRoutingAccelerator_CreatedTime *smithy.Schema
-
-var CustomRoutingAccelerator_LastModifiedTime *smithy.Schema
-
-var CustomRoutingAcceleratorAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CustomRoutingAcceleratorAttributes",
-}, smithy.ShapeTypeStructure, 3)
-var CustomRoutingAcceleratorAttributes_FlowLogsEnabled *smithy.Schema
-
-var CustomRoutingAcceleratorAttributes_FlowLogsS3Bucket *smithy.Schema
-
-var CustomRoutingAcceleratorAttributes_FlowLogsS3Prefix *smithy.Schema
-
-var _CustomRoutingAccelerators = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CustomRoutingAccelerators",
-}, smithy.ShapeTypeList, 1)
-var _CustomRoutingAccelerators_member *smithy.Schema
-
-var CustomRoutingAcceleratorStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CustomRoutingAcceleratorStatus",
-}, smithy.ShapeTypeEnum, 2)
-var CustomRoutingAcceleratorStatus_DEPLOYED *smithy.Schema
-
-var CustomRoutingAcceleratorStatus_IN_PROGRESS *smithy.Schema
-
-var CustomRoutingDestinationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CustomRoutingDestinationConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var CustomRoutingDestinationConfiguration_FromPort *smithy.Schema
-
-var CustomRoutingDestinationConfiguration_ToPort *smithy.Schema
-
-var CustomRoutingDestinationConfiguration_Protocols *smithy.Schema
-
-var _CustomRoutingDestinationConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CustomRoutingDestinationConfigurations",
-}, smithy.ShapeTypeList, 1)
-var _CustomRoutingDestinationConfigurations_member *smithy.Schema
-
-var CustomRoutingDestinationDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CustomRoutingDestinationDescription",
-}, smithy.ShapeTypeStructure, 3)
-var CustomRoutingDestinationDescription_FromPort *smithy.Schema
-
-var CustomRoutingDestinationDescription_ToPort *smithy.Schema
-
-var CustomRoutingDestinationDescription_Protocols *smithy.Schema
-
-var _CustomRoutingDestinationDescriptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CustomRoutingDestinationDescriptions",
-}, smithy.ShapeTypeList, 1)
-var _CustomRoutingDestinationDescriptions_member *smithy.Schema
-
-var CustomRoutingDestinationTrafficState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CustomRoutingDestinationTrafficState",
-}, smithy.ShapeTypeEnum, 2)
-var CustomRoutingDestinationTrafficState_ALLOW *smithy.Schema
-
-var CustomRoutingDestinationTrafficState_DENY *smithy.Schema
-
-var CustomRoutingEndpointConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CustomRoutingEndpointConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var CustomRoutingEndpointConfiguration_EndpointId *smithy.Schema
-
-var CustomRoutingEndpointConfiguration_AttachmentArn *smithy.Schema
-
-var _CustomRoutingEndpointConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CustomRoutingEndpointConfigurations",
-}, smithy.ShapeTypeList, 1)
-var _CustomRoutingEndpointConfigurations_member *smithy.Schema
-
-var CustomRoutingEndpointDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CustomRoutingEndpointDescription",
-}, smithy.ShapeTypeStructure, 1)
-var CustomRoutingEndpointDescription_EndpointId *smithy.Schema
-
-var _CustomRoutingEndpointDescriptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CustomRoutingEndpointDescriptions",
-}, smithy.ShapeTypeList, 1)
-var _CustomRoutingEndpointDescriptions_member *smithy.Schema
-
-var CustomRoutingEndpointGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CustomRoutingEndpointGroup",
-}, smithy.ShapeTypeStructure, 4)
-var CustomRoutingEndpointGroup_EndpointGroupArn *smithy.Schema
-
-var CustomRoutingEndpointGroup_EndpointGroupRegion *smithy.Schema
-
-var CustomRoutingEndpointGroup_DestinationDescriptions *smithy.Schema
-
-var CustomRoutingEndpointGroup_EndpointDescriptions *smithy.Schema
-
-var _CustomRoutingEndpointGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CustomRoutingEndpointGroups",
-}, smithy.ShapeTypeList, 1)
-var _CustomRoutingEndpointGroups_member *smithy.Schema
-
-var CustomRoutingListener = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CustomRoutingListener",
-}, smithy.ShapeTypeStructure, 2)
-var CustomRoutingListener_ListenerArn *smithy.Schema
-
-var CustomRoutingListener_PortRanges *smithy.Schema
-
-var _CustomRoutingListeners = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CustomRoutingListeners",
-}, smithy.ShapeTypeList, 1)
-var _CustomRoutingListeners_member *smithy.Schema
-
-var CustomRoutingProtocol = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CustomRoutingProtocol",
-}, smithy.ShapeTypeEnum, 2)
-var CustomRoutingProtocol_TCP *smithy.Schema
-
-var CustomRoutingProtocol_UDP *smithy.Schema
-
-var _CustomRoutingProtocols = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CustomRoutingProtocols",
-}, smithy.ShapeTypeList, 1)
-var _CustomRoutingProtocols_member *smithy.Schema
-
-var _DestinationAddresses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DestinationAddresses",
-}, smithy.ShapeTypeList, 1)
-var _DestinationAddresses_member *smithy.Schema
-
-var DestinationPortMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DestinationPortMapping",
-}, smithy.ShapeTypeStructure, 8)
-var DestinationPortMapping_AcceleratorArn *smithy.Schema
-
-var DestinationPortMapping_AcceleratorSocketAddresses *smithy.Schema
-
-var DestinationPortMapping_EndpointGroupArn *smithy.Schema
-
-var DestinationPortMapping_EndpointId *smithy.Schema
-
-var DestinationPortMapping_EndpointGroupRegion *smithy.Schema
-
-var DestinationPortMapping_DestinationSocketAddress *smithy.Schema
-
-var DestinationPortMapping_IpAddressType *smithy.Schema
-
-var DestinationPortMapping_DestinationTrafficState *smithy.Schema
-
-var _DestinationPortMappings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DestinationPortMappings",
-}, smithy.ShapeTypeList, 1)
-var _DestinationPortMappings_member *smithy.Schema
-
-var _DestinationPorts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DestinationPorts",
-}, smithy.ShapeTypeList, 1)
-var _DestinationPorts_member *smithy.Schema
-
-var EndpointAlreadyExistsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "EndpointAlreadyExistsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var EndpointAlreadyExistsException_Message *smithy.Schema
-
-var EndpointConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "EndpointConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var EndpointConfiguration_EndpointId *smithy.Schema
-
-var EndpointConfiguration_Weight *smithy.Schema
-
-var EndpointConfiguration_ClientIPPreservationEnabled *smithy.Schema
-
-var EndpointConfiguration_AttachmentArn *smithy.Schema
-
-var _EndpointConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "EndpointConfigurations",
-}, smithy.ShapeTypeList, 1)
-var _EndpointConfigurations_member *smithy.Schema
-
-var EndpointDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "EndpointDescription",
-}, smithy.ShapeTypeStructure, 5)
-var EndpointDescription_EndpointId *smithy.Schema
-
-var EndpointDescription_Weight *smithy.Schema
-
-var EndpointDescription_HealthState *smithy.Schema
-
-var EndpointDescription_HealthReason *smithy.Schema
-
-var EndpointDescription_ClientIPPreservationEnabled *smithy.Schema
-
-var _EndpointDescriptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "EndpointDescriptions",
-}, smithy.ShapeTypeList, 1)
-var _EndpointDescriptions_member *smithy.Schema
-
-var EndpointGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "EndpointGroup",
-}, smithy.ShapeTypeStructure, 10)
-var EndpointGroup_EndpointGroupArn *smithy.Schema
-
-var EndpointGroup_EndpointGroupRegion *smithy.Schema
-
-var EndpointGroup_EndpointDescriptions *smithy.Schema
-
-var EndpointGroup_TrafficDialPercentage *smithy.Schema
-
-var EndpointGroup_HealthCheckPort *smithy.Schema
-
-var EndpointGroup_HealthCheckProtocol *smithy.Schema
-
-var EndpointGroup_HealthCheckPath *smithy.Schema
-
-var EndpointGroup_HealthCheckIntervalSeconds *smithy.Schema
-
-var EndpointGroup_ThresholdCount *smithy.Schema
-
-var EndpointGroup_PortOverrides *smithy.Schema
-
-var EndpointGroupAlreadyExistsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "EndpointGroupAlreadyExistsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var EndpointGroupAlreadyExistsException_Message *smithy.Schema
-
-var EndpointGroupNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "EndpointGroupNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var EndpointGroupNotFoundException_Message *smithy.Schema
-
-var _EndpointGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "EndpointGroups",
-}, smithy.ShapeTypeList, 1)
-var _EndpointGroups_member *smithy.Schema
-
-var EndpointIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "EndpointIdentifier",
-}, smithy.ShapeTypeStructure, 2)
-var EndpointIdentifier_EndpointId *smithy.Schema
-
-var EndpointIdentifier_ClientIPPreservationEnabled *smithy.Schema
-
-var _EndpointIdentifiers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "EndpointIdentifiers",
-}, smithy.ShapeTypeList, 1)
-var _EndpointIdentifiers_member *smithy.Schema
-
-var _EndpointIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "EndpointIds",
-}, smithy.ShapeTypeList, 1)
-var _EndpointIds_member *smithy.Schema
-
-var EndpointNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "EndpointNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var EndpointNotFoundException_Message *smithy.Schema
-
-var _EndpointWeight = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "EndpointWeight",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _GenericBoolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "GenericBoolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _GenericString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "GenericString",
-}, smithy.ShapeTypeString, 0)
-
-var _HealthCheckIntervalSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "HealthCheckIntervalSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var _HealthCheckPath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "HealthCheckPath",
-}, smithy.ShapeTypeString, 0)
-
-var _HealthCheckPort = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "HealthCheckPort",
-}, smithy.ShapeTypeInteger, 0)
-
-var HealthCheckProtocol = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "HealthCheckProtocol",
-}, smithy.ShapeTypeEnum, 3)
-var HealthCheckProtocol_TCP *smithy.Schema
-
-var HealthCheckProtocol_HTTP *smithy.Schema
-
-var HealthCheckProtocol_HTTPS *smithy.Schema
-
-var HealthState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "HealthState",
-}, smithy.ShapeTypeEnum, 3)
-var HealthState_INITIAL *smithy.Schema
-
-var HealthState_HEALTHY *smithy.Schema
-
-var HealthState_UNHEALTHY *smithy.Schema
-
-var _IdempotencyToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "IdempotencyToken",
-}, smithy.ShapeTypeString, 0)
-
-var IncorrectCidrStateException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "IncorrectCidrStateException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var IncorrectCidrStateException_Message *smithy.Schema
-
-var InternalServiceErrorException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "InternalServiceErrorException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServiceErrorException_Message *smithy.Schema
-
-var InvalidArgumentException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "InvalidArgumentException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidArgumentException_Message *smithy.Schema
-
-var InvalidNextTokenException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "InvalidNextTokenException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidNextTokenException_Message *smithy.Schema
-
-var InvalidPortRangeException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "InvalidPortRangeException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidPortRangeException_Message *smithy.Schema
-
-var _IpAddress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "IpAddress",
-}, smithy.ShapeTypeString, 0)
-
-var _IpAddresses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "IpAddresses",
-}, smithy.ShapeTypeList, 1)
-var _IpAddresses_member *smithy.Schema
-
-var IpAddressFamily = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "IpAddressFamily",
-}, smithy.ShapeTypeEnum, 2)
-var IpAddressFamily_IPv4 *smithy.Schema
-
-var IpAddressFamily_IPv6 *smithy.Schema
-
-var IpAddressType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "IpAddressType",
-}, smithy.ShapeTypeEnum, 2)
-var IpAddressType_IPV4 *smithy.Schema
-
-var IpAddressType_DUAL_STACK *smithy.Schema
-
-var IpSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "IpSet",
-}, smithy.ShapeTypeStructure, 3)
-var IpSet_IpFamily *smithy.Schema
-
-var IpSet_IpAddresses *smithy.Schema
-
-var IpSet_IpAddressFamily *smithy.Schema
-
-var _IpSets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "IpSets",
-}, smithy.ShapeTypeList, 1)
-var _IpSets_member *smithy.Schema
-
-var LimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "LimitExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var LimitExceededException_Message *smithy.Schema
-
-var Listener = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "Listener",
-}, smithy.ShapeTypeStructure, 4)
-var Listener_ListenerArn *smithy.Schema
-
-var Listener_PortRanges *smithy.Schema
-
-var Listener_Protocol *smithy.Schema
-
-var Listener_ClientAffinity *smithy.Schema
-
-var ListenerNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListenerNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ListenerNotFoundException_Message *smithy.Schema
-
-var _Listeners = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "Listeners",
-}, smithy.ShapeTypeList, 1)
-var _Listeners_member *smithy.Schema
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var PortMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "PortMapping",
-}, smithy.ShapeTypeStructure, 6)
-var PortMapping_AcceleratorPort *smithy.Schema
-
-var PortMapping_EndpointGroupArn *smithy.Schema
-
-var PortMapping_EndpointId *smithy.Schema
-
-var PortMapping_DestinationSocketAddress *smithy.Schema
-
-var PortMapping_Protocols *smithy.Schema
-
-var PortMapping_DestinationTrafficState *smithy.Schema
-
-var _PortMappings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "PortMappings",
-}, smithy.ShapeTypeList, 1)
-var _PortMappings_member *smithy.Schema
-
-var _PortMappingsMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "PortMappingsMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _PortNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "PortNumber",
-}, smithy.ShapeTypeInteger, 0)
-
-var PortOverride = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "PortOverride",
-}, smithy.ShapeTypeStructure, 2)
-var PortOverride_ListenerPort *smithy.Schema
-
-var PortOverride_EndpointPort *smithy.Schema
-
-var _PortOverrides = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "PortOverrides",
-}, smithy.ShapeTypeList, 1)
-var _PortOverrides_member *smithy.Schema
-
-var PortRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "PortRange",
-}, smithy.ShapeTypeStructure, 2)
-var PortRange_FromPort *smithy.Schema
-
-var PortRange_ToPort *smithy.Schema
-
-var _PortRanges = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "PortRanges",
-}, smithy.ShapeTypeList, 1)
-var _PortRanges_member *smithy.Schema
-
-var _Principal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "Principal",
-}, smithy.ShapeTypeString, 0)
-
-var _Principals = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "Principals",
-}, smithy.ShapeTypeList, 1)
-var _Principals_member *smithy.Schema
-
-var Protocol = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "Protocol",
-}, smithy.ShapeTypeEnum, 2)
-var Protocol_TCP *smithy.Schema
-
-var Protocol_UDP *smithy.Schema
-
-var _Protocols = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "Protocols",
-}, smithy.ShapeTypeList, 1)
-var _Protocols_member *smithy.Schema
-
-var Resource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "Resource",
-}, smithy.ShapeTypeStructure, 3)
-var Resource_EndpointId *smithy.Schema
-
-var Resource_Cidr *smithy.Schema
-
-var Resource_Region *smithy.Schema
-
-var _ResourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ResourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var _Resources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "Resources",
-}, smithy.ShapeTypeList, 1)
-var _Resources_member *smithy.Schema
-
-var SocketAddress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "SocketAddress",
-}, smithy.ShapeTypeStructure, 2)
-var SocketAddress_IpAddress *smithy.Schema
-
-var SocketAddress_Port *smithy.Schema
-
-var _SocketAddresses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "SocketAddresses",
-}, smithy.ShapeTypeList, 1)
-var _SocketAddresses_member *smithy.Schema
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeys = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "TagKeys",
-}, smithy.ShapeTypeList, 1)
-var _TagKeys_member *smithy.Schema
-
-var _Tags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "Tags",
-}, smithy.ShapeTypeList, 1)
-var _Tags_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var _ThresholdCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ThresholdCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _TrafficDialPercentage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "TrafficDialPercentage",
-}, smithy.ShapeTypeFloat, 0)
-
-var TransactionInProgressException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "TransactionInProgressException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var TransactionInProgressException_Message *smithy.Schema
-
-var AddCustomRoutingEndpointsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "AddCustomRoutingEndpointsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AddCustomRoutingEndpointsRequest_EndpointConfigurations *smithy.Schema
-
-var AddCustomRoutingEndpointsRequest_EndpointGroupArn *smithy.Schema
-
-var AddCustomRoutingEndpointsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "AddCustomRoutingEndpointsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var AddCustomRoutingEndpointsResponse_EndpointDescriptions *smithy.Schema
-
-var AddCustomRoutingEndpointsResponse_EndpointGroupArn *smithy.Schema
-
-var AddEndpointsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "AddEndpointsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var AddEndpointsRequest_EndpointConfigurations *smithy.Schema
-
-var AddEndpointsRequest_EndpointGroupArn *smithy.Schema
-
-var AddEndpointsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "AddEndpointsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var AddEndpointsResponse_EndpointDescriptions *smithy.Schema
-
-var AddEndpointsResponse_EndpointGroupArn *smithy.Schema
-
-var AdvertiseByoipCidrRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "AdvertiseByoipCidrRequest",
-}, smithy.ShapeTypeStructure, 1)
-var AdvertiseByoipCidrRequest_Cidr *smithy.Schema
-
-var AdvertiseByoipCidrResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "AdvertiseByoipCidrResponse",
-}, smithy.ShapeTypeStructure, 1)
-var AdvertiseByoipCidrResponse_ByoipCidr *smithy.Schema
-
-var AllowCustomRoutingTrafficRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "AllowCustomRoutingTrafficRequest",
-}, smithy.ShapeTypeStructure, 5)
-var AllowCustomRoutingTrafficRequest_EndpointGroupArn *smithy.Schema
-
-var AllowCustomRoutingTrafficRequest_EndpointId *smithy.Schema
-
-var AllowCustomRoutingTrafficRequest_DestinationAddresses *smithy.Schema
-
-var AllowCustomRoutingTrafficRequest_DestinationPorts *smithy.Schema
-
-var AllowCustomRoutingTrafficRequest_AllowAllTrafficToEndpoint *smithy.Schema
-
-var CreateAcceleratorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CreateAcceleratorRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateAcceleratorRequest_Name *smithy.Schema
-
-var CreateAcceleratorRequest_IpAddressType *smithy.Schema
-
-var CreateAcceleratorRequest_IpAddresses *smithy.Schema
-
-var CreateAcceleratorRequest_Enabled *smithy.Schema
-
-var CreateAcceleratorRequest_IdempotencyToken *smithy.Schema
-
-var CreateAcceleratorRequest_Tags *smithy.Schema
-
-var CreateAcceleratorResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CreateAcceleratorResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateAcceleratorResponse_Accelerator *smithy.Schema
-
-var CreateCrossAccountAttachmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CreateCrossAccountAttachmentRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateCrossAccountAttachmentRequest_Name *smithy.Schema
-
-var CreateCrossAccountAttachmentRequest_Principals *smithy.Schema
-
-var CreateCrossAccountAttachmentRequest_Resources *smithy.Schema
-
-var CreateCrossAccountAttachmentRequest_IdempotencyToken *smithy.Schema
-
-var CreateCrossAccountAttachmentRequest_Tags *smithy.Schema
-
-var CreateCrossAccountAttachmentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CreateCrossAccountAttachmentResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateCrossAccountAttachmentResponse_CrossAccountAttachment *smithy.Schema
-
-var CreateCustomRoutingAcceleratorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CreateCustomRoutingAcceleratorRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateCustomRoutingAcceleratorRequest_Name *smithy.Schema
-
-var CreateCustomRoutingAcceleratorRequest_IpAddressType *smithy.Schema
-
-var CreateCustomRoutingAcceleratorRequest_IpAddresses *smithy.Schema
-
-var CreateCustomRoutingAcceleratorRequest_Enabled *smithy.Schema
-
-var CreateCustomRoutingAcceleratorRequest_IdempotencyToken *smithy.Schema
-
-var CreateCustomRoutingAcceleratorRequest_Tags *smithy.Schema
-
-var CreateCustomRoutingAcceleratorResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CreateCustomRoutingAcceleratorResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateCustomRoutingAcceleratorResponse_Accelerator *smithy.Schema
-
-var CreateCustomRoutingEndpointGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CreateCustomRoutingEndpointGroupRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateCustomRoutingEndpointGroupRequest_ListenerArn *smithy.Schema
-
-var CreateCustomRoutingEndpointGroupRequest_EndpointGroupRegion *smithy.Schema
-
-var CreateCustomRoutingEndpointGroupRequest_DestinationConfigurations *smithy.Schema
-
-var CreateCustomRoutingEndpointGroupRequest_IdempotencyToken *smithy.Schema
-
-var CreateCustomRoutingEndpointGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CreateCustomRoutingEndpointGroupResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateCustomRoutingEndpointGroupResponse_EndpointGroup *smithy.Schema
-
-var CreateCustomRoutingListenerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CreateCustomRoutingListenerRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateCustomRoutingListenerRequest_AcceleratorArn *smithy.Schema
-
-var CreateCustomRoutingListenerRequest_PortRanges *smithy.Schema
-
-var CreateCustomRoutingListenerRequest_IdempotencyToken *smithy.Schema
-
-var CreateCustomRoutingListenerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CreateCustomRoutingListenerResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateCustomRoutingListenerResponse_Listener *smithy.Schema
-
-var CreateEndpointGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CreateEndpointGroupRequest",
-}, smithy.ShapeTypeStructure, 11)
-var CreateEndpointGroupRequest_ListenerArn *smithy.Schema
-
-var CreateEndpointGroupRequest_EndpointGroupRegion *smithy.Schema
-
-var CreateEndpointGroupRequest_EndpointConfigurations *smithy.Schema
-
-var CreateEndpointGroupRequest_TrafficDialPercentage *smithy.Schema
-
-var CreateEndpointGroupRequest_HealthCheckPort *smithy.Schema
-
-var CreateEndpointGroupRequest_HealthCheckProtocol *smithy.Schema
-
-var CreateEndpointGroupRequest_HealthCheckPath *smithy.Schema
-
-var CreateEndpointGroupRequest_HealthCheckIntervalSeconds *smithy.Schema
-
-var CreateEndpointGroupRequest_ThresholdCount *smithy.Schema
-
-var CreateEndpointGroupRequest_IdempotencyToken *smithy.Schema
-
-var CreateEndpointGroupRequest_PortOverrides *smithy.Schema
-
-var CreateEndpointGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CreateEndpointGroupResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateEndpointGroupResponse_EndpointGroup *smithy.Schema
-
-var CreateListenerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CreateListenerRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateListenerRequest_AcceleratorArn *smithy.Schema
-
-var CreateListenerRequest_PortRanges *smithy.Schema
-
-var CreateListenerRequest_Protocol *smithy.Schema
-
-var CreateListenerRequest_ClientAffinity *smithy.Schema
-
-var CreateListenerRequest_IdempotencyToken *smithy.Schema
-
-var CreateListenerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "CreateListenerResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateListenerResponse_Listener *smithy.Schema
-
-var DeleteAcceleratorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DeleteAcceleratorRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteAcceleratorRequest_AcceleratorArn *smithy.Schema
-
-var DeleteCrossAccountAttachmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DeleteCrossAccountAttachmentRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteCrossAccountAttachmentRequest_AttachmentArn *smithy.Schema
-
-var DeleteCustomRoutingAcceleratorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DeleteCustomRoutingAcceleratorRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteCustomRoutingAcceleratorRequest_AcceleratorArn *smithy.Schema
-
-var DeleteCustomRoutingEndpointGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DeleteCustomRoutingEndpointGroupRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteCustomRoutingEndpointGroupRequest_EndpointGroupArn *smithy.Schema
-
-var DeleteCustomRoutingListenerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DeleteCustomRoutingListenerRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteCustomRoutingListenerRequest_ListenerArn *smithy.Schema
-
-var DeleteEndpointGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DeleteEndpointGroupRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteEndpointGroupRequest_EndpointGroupArn *smithy.Schema
-
-var DeleteListenerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DeleteListenerRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteListenerRequest_ListenerArn *smithy.Schema
-
-var DenyCustomRoutingTrafficRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DenyCustomRoutingTrafficRequest",
-}, smithy.ShapeTypeStructure, 5)
-var DenyCustomRoutingTrafficRequest_EndpointGroupArn *smithy.Schema
-
-var DenyCustomRoutingTrafficRequest_EndpointId *smithy.Schema
-
-var DenyCustomRoutingTrafficRequest_DestinationAddresses *smithy.Schema
-
-var DenyCustomRoutingTrafficRequest_DestinationPorts *smithy.Schema
-
-var DenyCustomRoutingTrafficRequest_DenyAllTrafficToEndpoint *smithy.Schema
-
-var DeprovisionByoipCidrRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DeprovisionByoipCidrRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeprovisionByoipCidrRequest_Cidr *smithy.Schema
-
-var DeprovisionByoipCidrResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DeprovisionByoipCidrResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeprovisionByoipCidrResponse_ByoipCidr *smithy.Schema
-
-var DescribeAcceleratorAttributesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DescribeAcceleratorAttributesRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeAcceleratorAttributesRequest_AcceleratorArn *smithy.Schema
-
-var DescribeAcceleratorAttributesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DescribeAcceleratorAttributesResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeAcceleratorAttributesResponse_AcceleratorAttributes *smithy.Schema
-
-var DescribeAcceleratorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DescribeAcceleratorRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeAcceleratorRequest_AcceleratorArn *smithy.Schema
-
-var DescribeAcceleratorResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DescribeAcceleratorResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeAcceleratorResponse_Accelerator *smithy.Schema
-
-var DescribeCrossAccountAttachmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DescribeCrossAccountAttachmentRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeCrossAccountAttachmentRequest_AttachmentArn *smithy.Schema
-
-var DescribeCrossAccountAttachmentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DescribeCrossAccountAttachmentResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeCrossAccountAttachmentResponse_CrossAccountAttachment *smithy.Schema
-
-var DescribeCustomRoutingAcceleratorAttributesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DescribeCustomRoutingAcceleratorAttributesRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeCustomRoutingAcceleratorAttributesRequest_AcceleratorArn *smithy.Schema
-
-var DescribeCustomRoutingAcceleratorAttributesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DescribeCustomRoutingAcceleratorAttributesResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeCustomRoutingAcceleratorAttributesResponse_AcceleratorAttributes *smithy.Schema
-
-var DescribeCustomRoutingAcceleratorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DescribeCustomRoutingAcceleratorRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeCustomRoutingAcceleratorRequest_AcceleratorArn *smithy.Schema
-
-var DescribeCustomRoutingAcceleratorResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DescribeCustomRoutingAcceleratorResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeCustomRoutingAcceleratorResponse_Accelerator *smithy.Schema
-
-var DescribeCustomRoutingEndpointGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DescribeCustomRoutingEndpointGroupRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeCustomRoutingEndpointGroupRequest_EndpointGroupArn *smithy.Schema
-
-var DescribeCustomRoutingEndpointGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DescribeCustomRoutingEndpointGroupResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeCustomRoutingEndpointGroupResponse_EndpointGroup *smithy.Schema
-
-var DescribeCustomRoutingListenerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DescribeCustomRoutingListenerRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeCustomRoutingListenerRequest_ListenerArn *smithy.Schema
-
-var DescribeCustomRoutingListenerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DescribeCustomRoutingListenerResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeCustomRoutingListenerResponse_Listener *smithy.Schema
-
-var DescribeEndpointGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DescribeEndpointGroupRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeEndpointGroupRequest_EndpointGroupArn *smithy.Schema
-
-var DescribeEndpointGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DescribeEndpointGroupResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeEndpointGroupResponse_EndpointGroup *smithy.Schema
-
-var DescribeListenerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DescribeListenerRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeListenerRequest_ListenerArn *smithy.Schema
-
-var DescribeListenerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "DescribeListenerResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeListenerResponse_Listener *smithy.Schema
-
-var ListAcceleratorsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListAcceleratorsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListAcceleratorsRequest_MaxResults *smithy.Schema
-
-var ListAcceleratorsRequest_NextToken *smithy.Schema
-
-var ListAcceleratorsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListAcceleratorsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAcceleratorsResponse_Accelerators *smithy.Schema
-
-var ListAcceleratorsResponse_NextToken *smithy.Schema
-
-var ListByoipCidrsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListByoipCidrsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListByoipCidrsRequest_MaxResults *smithy.Schema
-
-var ListByoipCidrsRequest_NextToken *smithy.Schema
-
-var ListByoipCidrsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListByoipCidrsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListByoipCidrsResponse_ByoipCidrs *smithy.Schema
-
-var ListByoipCidrsResponse_NextToken *smithy.Schema
-
-var ListCrossAccountAttachmentsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListCrossAccountAttachmentsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListCrossAccountAttachmentsRequest_MaxResults *smithy.Schema
-
-var ListCrossAccountAttachmentsRequest_NextToken *smithy.Schema
-
-var ListCrossAccountAttachmentsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListCrossAccountAttachmentsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListCrossAccountAttachmentsResponse_CrossAccountAttachments *smithy.Schema
-
-var ListCrossAccountAttachmentsResponse_NextToken *smithy.Schema
-
-var ListCrossAccountResourceAccountsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListCrossAccountResourceAccountsRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var ListCrossAccountResourceAccountsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListCrossAccountResourceAccountsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListCrossAccountResourceAccountsResponse_ResourceOwnerAwsAccountIds *smithy.Schema
-
-var ListCrossAccountResourcesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListCrossAccountResourcesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListCrossAccountResourcesRequest_AcceleratorArn *smithy.Schema
-
-var ListCrossAccountResourcesRequest_ResourceOwnerAwsAccountId *smithy.Schema
-
-var ListCrossAccountResourcesRequest_MaxResults *smithy.Schema
-
-var ListCrossAccountResourcesRequest_NextToken *smithy.Schema
-
-var ListCrossAccountResourcesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListCrossAccountResourcesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListCrossAccountResourcesResponse_CrossAccountResources *smithy.Schema
-
-var ListCrossAccountResourcesResponse_NextToken *smithy.Schema
-
-var ListCustomRoutingAcceleratorsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListCustomRoutingAcceleratorsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListCustomRoutingAcceleratorsRequest_MaxResults *smithy.Schema
-
-var ListCustomRoutingAcceleratorsRequest_NextToken *smithy.Schema
-
-var ListCustomRoutingAcceleratorsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListCustomRoutingAcceleratorsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListCustomRoutingAcceleratorsResponse_Accelerators *smithy.Schema
-
-var ListCustomRoutingAcceleratorsResponse_NextToken *smithy.Schema
-
-var ListCustomRoutingEndpointGroupsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListCustomRoutingEndpointGroupsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListCustomRoutingEndpointGroupsRequest_ListenerArn *smithy.Schema
-
-var ListCustomRoutingEndpointGroupsRequest_MaxResults *smithy.Schema
-
-var ListCustomRoutingEndpointGroupsRequest_NextToken *smithy.Schema
-
-var ListCustomRoutingEndpointGroupsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListCustomRoutingEndpointGroupsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListCustomRoutingEndpointGroupsResponse_EndpointGroups *smithy.Schema
-
-var ListCustomRoutingEndpointGroupsResponse_NextToken *smithy.Schema
-
-var ListCustomRoutingListenersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListCustomRoutingListenersRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListCustomRoutingListenersRequest_AcceleratorArn *smithy.Schema
-
-var ListCustomRoutingListenersRequest_MaxResults *smithy.Schema
-
-var ListCustomRoutingListenersRequest_NextToken *smithy.Schema
-
-var ListCustomRoutingListenersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListCustomRoutingListenersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListCustomRoutingListenersResponse_Listeners *smithy.Schema
-
-var ListCustomRoutingListenersResponse_NextToken *smithy.Schema
-
-var ListCustomRoutingPortMappingsByDestinationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListCustomRoutingPortMappingsByDestinationRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListCustomRoutingPortMappingsByDestinationRequest_EndpointId *smithy.Schema
-
-var ListCustomRoutingPortMappingsByDestinationRequest_DestinationAddress *smithy.Schema
-
-var ListCustomRoutingPortMappingsByDestinationRequest_MaxResults *smithy.Schema
-
-var ListCustomRoutingPortMappingsByDestinationRequest_NextToken *smithy.Schema
-
-var ListCustomRoutingPortMappingsByDestinationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListCustomRoutingPortMappingsByDestinationResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListCustomRoutingPortMappingsByDestinationResponse_DestinationPortMappings *smithy.Schema
-
-var ListCustomRoutingPortMappingsByDestinationResponse_NextToken *smithy.Schema
-
-var ListCustomRoutingPortMappingsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListCustomRoutingPortMappingsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListCustomRoutingPortMappingsRequest_AcceleratorArn *smithy.Schema
-
-var ListCustomRoutingPortMappingsRequest_EndpointGroupArn *smithy.Schema
-
-var ListCustomRoutingPortMappingsRequest_MaxResults *smithy.Schema
-
-var ListCustomRoutingPortMappingsRequest_NextToken *smithy.Schema
-
-var ListCustomRoutingPortMappingsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListCustomRoutingPortMappingsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListCustomRoutingPortMappingsResponse_PortMappings *smithy.Schema
-
-var ListCustomRoutingPortMappingsResponse_NextToken *smithy.Schema
-
-var ListEndpointGroupsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListEndpointGroupsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListEndpointGroupsRequest_ListenerArn *smithy.Schema
-
-var ListEndpointGroupsRequest_MaxResults *smithy.Schema
-
-var ListEndpointGroupsRequest_NextToken *smithy.Schema
-
-var ListEndpointGroupsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListEndpointGroupsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListEndpointGroupsResponse_EndpointGroups *smithy.Schema
-
-var ListEndpointGroupsResponse_NextToken *smithy.Schema
-
-var ListListenersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListListenersRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListListenersRequest_AcceleratorArn *smithy.Schema
-
-var ListListenersRequest_MaxResults *smithy.Schema
-
-var ListListenersRequest_NextToken *smithy.Schema
-
-var ListListenersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListListenersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListListenersResponse_Listeners *smithy.Schema
-
-var ListListenersResponse_NextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var ProvisionByoipCidrRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ProvisionByoipCidrRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ProvisionByoipCidrRequest_Cidr *smithy.Schema
-
-var ProvisionByoipCidrRequest_CidrAuthorizationContext *smithy.Schema
-
-var ProvisionByoipCidrResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "ProvisionByoipCidrResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ProvisionByoipCidrResponse_ByoipCidr *smithy.Schema
-
-var RemoveCustomRoutingEndpointsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "RemoveCustomRoutingEndpointsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var RemoveCustomRoutingEndpointsRequest_EndpointIds *smithy.Schema
-
-var RemoveCustomRoutingEndpointsRequest_EndpointGroupArn *smithy.Schema
-
-var RemoveEndpointsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "RemoveEndpointsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var RemoveEndpointsRequest_EndpointIdentifiers *smithy.Schema
-
-var RemoveEndpointsRequest_EndpointGroupArn *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceArn *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceArn *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateAcceleratorAttributesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "UpdateAcceleratorAttributesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateAcceleratorAttributesRequest_AcceleratorArn *smithy.Schema
-
-var UpdateAcceleratorAttributesRequest_FlowLogsEnabled *smithy.Schema
-
-var UpdateAcceleratorAttributesRequest_FlowLogsS3Bucket *smithy.Schema
-
-var UpdateAcceleratorAttributesRequest_FlowLogsS3Prefix *smithy.Schema
-
-var UpdateAcceleratorAttributesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "UpdateAcceleratorAttributesResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateAcceleratorAttributesResponse_AcceleratorAttributes *smithy.Schema
-
-var UpdateAcceleratorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "UpdateAcceleratorRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateAcceleratorRequest_AcceleratorArn *smithy.Schema
-
-var UpdateAcceleratorRequest_Name *smithy.Schema
-
-var UpdateAcceleratorRequest_IpAddressType *smithy.Schema
-
-var UpdateAcceleratorRequest_IpAddresses *smithy.Schema
-
-var UpdateAcceleratorRequest_Enabled *smithy.Schema
-
-var UpdateAcceleratorResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "UpdateAcceleratorResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateAcceleratorResponse_Accelerator *smithy.Schema
-
-var UpdateCrossAccountAttachmentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "UpdateCrossAccountAttachmentRequest",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateCrossAccountAttachmentRequest_AttachmentArn *smithy.Schema
-
-var UpdateCrossAccountAttachmentRequest_Name *smithy.Schema
-
-var UpdateCrossAccountAttachmentRequest_AddPrincipals *smithy.Schema
-
-var UpdateCrossAccountAttachmentRequest_RemovePrincipals *smithy.Schema
-
-var UpdateCrossAccountAttachmentRequest_AddResources *smithy.Schema
-
-var UpdateCrossAccountAttachmentRequest_RemoveResources *smithy.Schema
-
-var UpdateCrossAccountAttachmentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "UpdateCrossAccountAttachmentResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateCrossAccountAttachmentResponse_CrossAccountAttachment *smithy.Schema
-
-var UpdateCustomRoutingAcceleratorAttributesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "UpdateCustomRoutingAcceleratorAttributesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateCustomRoutingAcceleratorAttributesRequest_AcceleratorArn *smithy.Schema
-
-var UpdateCustomRoutingAcceleratorAttributesRequest_FlowLogsEnabled *smithy.Schema
-
-var UpdateCustomRoutingAcceleratorAttributesRequest_FlowLogsS3Bucket *smithy.Schema
-
-var UpdateCustomRoutingAcceleratorAttributesRequest_FlowLogsS3Prefix *smithy.Schema
-
-var UpdateCustomRoutingAcceleratorAttributesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "UpdateCustomRoutingAcceleratorAttributesResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateCustomRoutingAcceleratorAttributesResponse_AcceleratorAttributes *smithy.Schema
-
-var UpdateCustomRoutingAcceleratorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "UpdateCustomRoutingAcceleratorRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateCustomRoutingAcceleratorRequest_AcceleratorArn *smithy.Schema
-
-var UpdateCustomRoutingAcceleratorRequest_Name *smithy.Schema
-
-var UpdateCustomRoutingAcceleratorRequest_IpAddressType *smithy.Schema
-
-var UpdateCustomRoutingAcceleratorRequest_IpAddresses *smithy.Schema
-
-var UpdateCustomRoutingAcceleratorRequest_Enabled *smithy.Schema
-
-var UpdateCustomRoutingAcceleratorResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "UpdateCustomRoutingAcceleratorResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateCustomRoutingAcceleratorResponse_Accelerator *smithy.Schema
-
-var UpdateCustomRoutingListenerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "UpdateCustomRoutingListenerRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateCustomRoutingListenerRequest_ListenerArn *smithy.Schema
-
-var UpdateCustomRoutingListenerRequest_PortRanges *smithy.Schema
-
-var UpdateCustomRoutingListenerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "UpdateCustomRoutingListenerResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateCustomRoutingListenerResponse_Listener *smithy.Schema
-
-var UpdateEndpointGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "UpdateEndpointGroupRequest",
-}, smithy.ShapeTypeStructure, 9)
-var UpdateEndpointGroupRequest_EndpointGroupArn *smithy.Schema
-
-var UpdateEndpointGroupRequest_EndpointConfigurations *smithy.Schema
-
-var UpdateEndpointGroupRequest_TrafficDialPercentage *smithy.Schema
-
-var UpdateEndpointGroupRequest_HealthCheckPort *smithy.Schema
-
-var UpdateEndpointGroupRequest_HealthCheckProtocol *smithy.Schema
-
-var UpdateEndpointGroupRequest_HealthCheckPath *smithy.Schema
-
-var UpdateEndpointGroupRequest_HealthCheckIntervalSeconds *smithy.Schema
-
-var UpdateEndpointGroupRequest_ThresholdCount *smithy.Schema
-
-var UpdateEndpointGroupRequest_PortOverrides *smithy.Schema
-
-var UpdateEndpointGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "UpdateEndpointGroupResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateEndpointGroupResponse_EndpointGroup *smithy.Schema
-
-var UpdateListenerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "UpdateListenerRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateListenerRequest_ListenerArn *smithy.Schema
-
-var UpdateListenerRequest_PortRanges *smithy.Schema
-
-var UpdateListenerRequest_Protocol *smithy.Schema
-
-var UpdateListenerRequest_ClientAffinity *smithy.Schema
-
-var UpdateListenerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "UpdateListenerResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateListenerResponse_Listener *smithy.Schema
-
-var WithdrawByoipCidrRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "WithdrawByoipCidrRequest",
-}, smithy.ShapeTypeStructure, 1)
-var WithdrawByoipCidrRequest_Cidr *smithy.Schema
-
-var WithdrawByoipCidrResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.globalaccelerator",
-	Name:      "WithdrawByoipCidrResponse",
-}, smithy.ShapeTypeStructure, 1)
-var WithdrawByoipCidrResponse_ByoipCidr *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	IpAddressType_IPV4 = IpAddressType.AddMember("IPV4", smithyprelude.Unit)
-
-	IpAddressType_DUAL_STACK = IpAddressType.AddMember("DUAL_STACK", smithyprelude.Unit)
-
-	_IpAddresses_member = _IpAddresses.AddMember("member", _IpAddress)
-
-	IpAddressFamily_IPv4 = IpAddressFamily.AddMember("IPv4", smithyprelude.Unit)
-
-	IpAddressFamily_IPv6 = IpAddressFamily.AddMember("IPv6", smithyprelude.Unit)
-
-	IpSet_IpFamily = IpSet.AddMember("IpFamily", _GenericString)
-
-	IpSet_IpAddresses = IpSet.AddMember("IpAddresses", _IpAddresses)
-
-	IpSet_IpAddressFamily = IpSet.AddMember("IpAddressFamily", IpAddressFamily)
-
-	_IpSets_member = _IpSets.AddMember("member", IpSet)
-
-	AcceleratorStatus_DEPLOYED = AcceleratorStatus.AddMember("DEPLOYED", smithyprelude.Unit)
-
-	AcceleratorStatus_IN_PROGRESS = AcceleratorStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	AcceleratorEvent_Message = AcceleratorEvent.AddMember("Message", _GenericString)
-
-	AcceleratorEvent_Timestamp = AcceleratorEvent.AddMember("Timestamp", _Timestamp)
-
-	_AcceleratorEvents_member = _AcceleratorEvents.AddMember("member", AcceleratorEvent)
-
-	Accelerator_AcceleratorArn = Accelerator.AddMember("AcceleratorArn", _GenericString)
-
-	Accelerator_Name = Accelerator.AddMember("Name", _GenericString)
-
-	Accelerator_IpAddressType = Accelerator.AddMember("IpAddressType", IpAddressType)
-
-	Accelerator_Enabled = Accelerator.AddMember("Enabled", _GenericBoolean)
-
-	Accelerator_IpSets = Accelerator.AddMember("IpSets", _IpSets)
-
-	Accelerator_DnsName = Accelerator.AddMember("DnsName", _GenericString)
-
-	Accelerator_Status = Accelerator.AddMember("Status", AcceleratorStatus)
-
-	Accelerator_CreatedTime = Accelerator.AddMember("CreatedTime", _Timestamp)
-
-	Accelerator_LastModifiedTime = Accelerator.AddMember("LastModifiedTime", _Timestamp)
-
-	Accelerator_DualStackDnsName = Accelerator.AddMember("DualStackDnsName", _GenericString)
-
-	Accelerator_Events = Accelerator.AddMember("Events", _AcceleratorEvents)
-
-	AcceleratorAttributes_FlowLogsEnabled = AcceleratorAttributes.AddMember("FlowLogsEnabled", _GenericBoolean)
-
-	AcceleratorAttributes_FlowLogsS3Bucket = AcceleratorAttributes.AddMember("FlowLogsS3Bucket", _GenericString)
-
-	AcceleratorAttributes_FlowLogsS3Prefix = AcceleratorAttributes.AddMember("FlowLogsS3Prefix", _GenericString)
-
-	AcceleratorNotDisabledException_Message = AcceleratorNotDisabledException.AddMember("Message", _ErrorMessage)
-
-	AcceleratorNotFoundException_Message = AcceleratorNotFoundException.AddMember("Message", _ErrorMessage)
-
-	_Accelerators_member = _Accelerators.AddMember("member", Accelerator)
-
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _ErrorMessage)
-
-	AssociatedEndpointGroupFoundException_Message = AssociatedEndpointGroupFoundException.AddMember("Message", _ErrorMessage)
-
-	AssociatedListenerFoundException_Message = AssociatedListenerFoundException.AddMember("Message", _ErrorMessage)
-
-	_Principals_member = _Principals.AddMember("member", _Principal)
-
-	Resource_EndpointId = Resource.AddMember("EndpointId", _GenericString)
-
-	Resource_Cidr = Resource.AddMember("Cidr", _GenericString)
-
-	Resource_Region = Resource.AddMember("Region", _GenericString)
-
-	_Resources_member = _Resources.AddMember("member", Resource)
-
-	Attachment_AttachmentArn = Attachment.AddMember("AttachmentArn", _GenericString)
-
-	Attachment_Name = Attachment.AddMember("Name", _AttachmentName)
-
-	Attachment_Principals = Attachment.AddMember("Principals", _Principals)
-
-	Attachment_Resources = Attachment.AddMember("Resources", _Resources)
-
-	Attachment_LastModifiedTime = Attachment.AddMember("LastModifiedTime", _Timestamp)
-
-	Attachment_CreatedTime = Attachment.AddMember("CreatedTime", _Timestamp)
-
-	AttachmentNotFoundException_Message = AttachmentNotFoundException.AddMember("Message", _ErrorMessage)
-
-	_Attachments_member = _Attachments.AddMember("member", Attachment)
-
-	_AwsAccountIds_member = _AwsAccountIds.AddMember("member", _AwsAccountId)
-
-	ByoipCidrState_PENDING_PROVISIONING = ByoipCidrState.AddMember("PENDING_PROVISIONING", smithyprelude.Unit)
-
-	ByoipCidrState_READY = ByoipCidrState.AddMember("READY", smithyprelude.Unit)
-
-	ByoipCidrState_PENDING_ADVERTISING = ByoipCidrState.AddMember("PENDING_ADVERTISING", smithyprelude.Unit)
-
-	ByoipCidrState_ADVERTISING = ByoipCidrState.AddMember("ADVERTISING", smithyprelude.Unit)
-
-	ByoipCidrState_PENDING_WITHDRAWING = ByoipCidrState.AddMember("PENDING_WITHDRAWING", smithyprelude.Unit)
-
-	ByoipCidrState_PENDING_DEPROVISIONING = ByoipCidrState.AddMember("PENDING_DEPROVISIONING", smithyprelude.Unit)
-
-	ByoipCidrState_DEPROVISIONED = ByoipCidrState.AddMember("DEPROVISIONED", smithyprelude.Unit)
-
-	ByoipCidrState_FAILED_PROVISION = ByoipCidrState.AddMember("FAILED_PROVISION", smithyprelude.Unit)
-
-	ByoipCidrState_FAILED_ADVERTISING = ByoipCidrState.AddMember("FAILED_ADVERTISING", smithyprelude.Unit)
-
-	ByoipCidrState_FAILED_WITHDRAW = ByoipCidrState.AddMember("FAILED_WITHDRAW", smithyprelude.Unit)
-
-	ByoipCidrState_FAILED_DEPROVISION = ByoipCidrState.AddMember("FAILED_DEPROVISION", smithyprelude.Unit)
-
-	ByoipCidrEvent_Message = ByoipCidrEvent.AddMember("Message", _GenericString)
-
-	ByoipCidrEvent_Timestamp = ByoipCidrEvent.AddMember("Timestamp", _Timestamp)
-
-	_ByoipCidrEvents_member = _ByoipCidrEvents.AddMember("member", ByoipCidrEvent)
-
-	ByoipCidr_Cidr = ByoipCidr.AddMember("Cidr", _GenericString)
-
-	ByoipCidr_State = ByoipCidr.AddMember("State", ByoipCidrState)
-
-	ByoipCidr_Events = ByoipCidr.AddMember("Events", _ByoipCidrEvents)
-
-	ByoipCidrNotFoundException_Message = ByoipCidrNotFoundException.AddMember("Message", _ErrorMessage)
-
-	_ByoipCidrs_member = _ByoipCidrs.AddMember("member", ByoipCidr)
-
-	CidrAuthorizationContext_Message = CidrAuthorizationContext.AddMember("Message", _GenericString)
-
-	CidrAuthorizationContext_Signature = CidrAuthorizationContext.AddMember("Signature", _GenericString)
-
-	ClientAffinity_NONE = ClientAffinity.AddMember("NONE", smithyprelude.Unit)
-
-	ClientAffinity_SOURCE_IP = ClientAffinity.AddMember("SOURCE_IP", smithyprelude.Unit)
-
-	ConflictException_Message = ConflictException.AddMember("Message", _ErrorMessage)
-
-	CrossAccountResource_EndpointId = CrossAccountResource.AddMember("EndpointId", _GenericString)
-
-	CrossAccountResource_Cidr = CrossAccountResource.AddMember("Cidr", _GenericString)
-
-	CrossAccountResource_AttachmentArn = CrossAccountResource.AddMember("AttachmentArn", _GenericString)
-
-	_CrossAccountResources_member = _CrossAccountResources.AddMember("member", CrossAccountResource)
-
-	CustomRoutingAcceleratorStatus_DEPLOYED = CustomRoutingAcceleratorStatus.AddMember("DEPLOYED", smithyprelude.Unit)
-
-	CustomRoutingAcceleratorStatus_IN_PROGRESS = CustomRoutingAcceleratorStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	CustomRoutingAccelerator_AcceleratorArn = CustomRoutingAccelerator.AddMember("AcceleratorArn", _GenericString)
-
-	CustomRoutingAccelerator_Name = CustomRoutingAccelerator.AddMember("Name", _GenericString)
-
-	CustomRoutingAccelerator_IpAddressType = CustomRoutingAccelerator.AddMember("IpAddressType", IpAddressType)
-
-	CustomRoutingAccelerator_Enabled = CustomRoutingAccelerator.AddMember("Enabled", _GenericBoolean)
-
-	CustomRoutingAccelerator_IpSets = CustomRoutingAccelerator.AddMember("IpSets", _IpSets)
-
-	CustomRoutingAccelerator_DnsName = CustomRoutingAccelerator.AddMember("DnsName", _GenericString)
-
-	CustomRoutingAccelerator_Status = CustomRoutingAccelerator.AddMember("Status", CustomRoutingAcceleratorStatus)
-
-	CustomRoutingAccelerator_CreatedTime = CustomRoutingAccelerator.AddMember("CreatedTime", _Timestamp)
-
-	CustomRoutingAccelerator_LastModifiedTime = CustomRoutingAccelerator.AddMember("LastModifiedTime", _Timestamp)
-
-	CustomRoutingAcceleratorAttributes_FlowLogsEnabled = CustomRoutingAcceleratorAttributes.AddMember("FlowLogsEnabled", _GenericBoolean)
-
-	CustomRoutingAcceleratorAttributes_FlowLogsS3Bucket = CustomRoutingAcceleratorAttributes.AddMember("FlowLogsS3Bucket", _GenericString)
-
-	CustomRoutingAcceleratorAttributes_FlowLogsS3Prefix = CustomRoutingAcceleratorAttributes.AddMember("FlowLogsS3Prefix", _GenericString)
-
-	_CustomRoutingAccelerators_member = _CustomRoutingAccelerators.AddMember("member", CustomRoutingAccelerator)
-
-	CustomRoutingProtocol_TCP = CustomRoutingProtocol.AddMember("TCP", smithyprelude.Unit)
-
-	CustomRoutingProtocol_UDP = CustomRoutingProtocol.AddMember("UDP", smithyprelude.Unit)
-
-	_CustomRoutingProtocols_member = _CustomRoutingProtocols.AddMember("member", CustomRoutingProtocol)
-
-	CustomRoutingDestinationConfiguration_FromPort = CustomRoutingDestinationConfiguration.AddMember("FromPort", _PortNumber)
-
-	CustomRoutingDestinationConfiguration_ToPort = CustomRoutingDestinationConfiguration.AddMember("ToPort", _PortNumber)
-
-	CustomRoutingDestinationConfiguration_Protocols = CustomRoutingDestinationConfiguration.AddMember("Protocols", _CustomRoutingProtocols)
-
-	_CustomRoutingDestinationConfigurations_member = _CustomRoutingDestinationConfigurations.AddMember("member", CustomRoutingDestinationConfiguration)
-
-	Protocol_TCP = Protocol.AddMember("TCP", smithyprelude.Unit)
-
-	Protocol_UDP = Protocol.AddMember("UDP", smithyprelude.Unit)
-
-	_Protocols_member = _Protocols.AddMember("member", Protocol)
-
-	CustomRoutingDestinationDescription_FromPort = CustomRoutingDestinationDescription.AddMember("FromPort", _PortNumber)
-
-	CustomRoutingDestinationDescription_ToPort = CustomRoutingDestinationDescription.AddMember("ToPort", _PortNumber)
-
-	CustomRoutingDestinationDescription_Protocols = CustomRoutingDestinationDescription.AddMember("Protocols", _Protocols)
-
-	_CustomRoutingDestinationDescriptions_member = _CustomRoutingDestinationDescriptions.AddMember("member", CustomRoutingDestinationDescription)
-
-	CustomRoutingDestinationTrafficState_ALLOW = CustomRoutingDestinationTrafficState.AddMember("ALLOW", smithyprelude.Unit)
-
-	CustomRoutingDestinationTrafficState_DENY = CustomRoutingDestinationTrafficState.AddMember("DENY", smithyprelude.Unit)
-
-	CustomRoutingEndpointConfiguration_EndpointId = CustomRoutingEndpointConfiguration.AddMember("EndpointId", _GenericString)
-
-	CustomRoutingEndpointConfiguration_AttachmentArn = CustomRoutingEndpointConfiguration.AddMember("AttachmentArn", _GenericString)
-
-	_CustomRoutingEndpointConfigurations_member = _CustomRoutingEndpointConfigurations.AddMember("member", CustomRoutingEndpointConfiguration)
-
-	CustomRoutingEndpointDescription_EndpointId = CustomRoutingEndpointDescription.AddMember("EndpointId", _GenericString)
-
-	_CustomRoutingEndpointDescriptions_member = _CustomRoutingEndpointDescriptions.AddMember("member", CustomRoutingEndpointDescription)
-
-	CustomRoutingEndpointGroup_EndpointGroupArn = CustomRoutingEndpointGroup.AddMember("EndpointGroupArn", _GenericString)
-
-	CustomRoutingEndpointGroup_EndpointGroupRegion = CustomRoutingEndpointGroup.AddMember("EndpointGroupRegion", _GenericString)
-
-	CustomRoutingEndpointGroup_DestinationDescriptions = CustomRoutingEndpointGroup.AddMember("DestinationDescriptions", _CustomRoutingDestinationDescriptions)
-
-	CustomRoutingEndpointGroup_EndpointDescriptions = CustomRoutingEndpointGroup.AddMember("EndpointDescriptions", _CustomRoutingEndpointDescriptions)
-
-	_CustomRoutingEndpointGroups_member = _CustomRoutingEndpointGroups.AddMember("member", CustomRoutingEndpointGroup)
-
-	PortRange_FromPort = PortRange.AddMember("FromPort", _PortNumber)
-
-	PortRange_ToPort = PortRange.AddMember("ToPort", _PortNumber)
-
-	_PortRanges_member = _PortRanges.AddMember("member", PortRange)
-
-	CustomRoutingListener_ListenerArn = CustomRoutingListener.AddMember("ListenerArn", _GenericString)
-
-	CustomRoutingListener_PortRanges = CustomRoutingListener.AddMember("PortRanges", _PortRanges)
-
-	_CustomRoutingListeners_member = _CustomRoutingListeners.AddMember("member", CustomRoutingListener)
-
-	_DestinationAddresses_member = _DestinationAddresses.AddMember("member", _IpAddress)
-
-	SocketAddress_IpAddress = SocketAddress.AddMember("IpAddress", _GenericString)
-
-	SocketAddress_Port = SocketAddress.AddMember("Port", _PortNumber)
-
-	_SocketAddresses_member = _SocketAddresses.AddMember("member", SocketAddress)
-
-	DestinationPortMapping_AcceleratorArn = DestinationPortMapping.AddMember("AcceleratorArn", _GenericString)
-
-	DestinationPortMapping_AcceleratorSocketAddresses = DestinationPortMapping.AddMember("AcceleratorSocketAddresses", _SocketAddresses)
-
-	DestinationPortMapping_EndpointGroupArn = DestinationPortMapping.AddMember("EndpointGroupArn", _GenericString)
-
-	DestinationPortMapping_EndpointId = DestinationPortMapping.AddMember("EndpointId", _GenericString)
-
-	DestinationPortMapping_EndpointGroupRegion = DestinationPortMapping.AddMember("EndpointGroupRegion", _GenericString)
-
-	DestinationPortMapping_DestinationSocketAddress = DestinationPortMapping.AddMember("DestinationSocketAddress", SocketAddress)
-
-	DestinationPortMapping_IpAddressType = DestinationPortMapping.AddMember("IpAddressType", IpAddressType)
-
-	DestinationPortMapping_DestinationTrafficState = DestinationPortMapping.AddMember("DestinationTrafficState", CustomRoutingDestinationTrafficState)
-
-	_DestinationPortMappings_member = _DestinationPortMappings.AddMember("member", DestinationPortMapping)
-
-	_DestinationPorts_member = _DestinationPorts.AddMember("member", _PortNumber)
-
-	EndpointAlreadyExistsException_Message = EndpointAlreadyExistsException.AddMember("Message", _ErrorMessage)
-
-	EndpointConfiguration_EndpointId = EndpointConfiguration.AddMember("EndpointId", _GenericString)
-
-	EndpointConfiguration_Weight = EndpointConfiguration.AddMember("Weight", _EndpointWeight)
-
-	EndpointConfiguration_ClientIPPreservationEnabled = EndpointConfiguration.AddMember("ClientIPPreservationEnabled", _GenericBoolean)
-
-	EndpointConfiguration_AttachmentArn = EndpointConfiguration.AddMember("AttachmentArn", _GenericString)
-
-	_EndpointConfigurations_member = _EndpointConfigurations.AddMember("member", EndpointConfiguration)
-
-	HealthState_INITIAL = HealthState.AddMember("INITIAL", smithyprelude.Unit)
-
-	HealthState_HEALTHY = HealthState.AddMember("HEALTHY", smithyprelude.Unit)
-
-	HealthState_UNHEALTHY = HealthState.AddMember("UNHEALTHY", smithyprelude.Unit)
-
-	EndpointDescription_EndpointId = EndpointDescription.AddMember("EndpointId", _GenericString)
-
-	EndpointDescription_Weight = EndpointDescription.AddMember("Weight", _EndpointWeight)
-
-	EndpointDescription_HealthState = EndpointDescription.AddMember("HealthState", HealthState)
-
-	EndpointDescription_HealthReason = EndpointDescription.AddMember("HealthReason", _GenericString)
-
-	EndpointDescription_ClientIPPreservationEnabled = EndpointDescription.AddMember("ClientIPPreservationEnabled", _GenericBoolean)
-
-	_EndpointDescriptions_member = _EndpointDescriptions.AddMember("member", EndpointDescription)
-
-	HealthCheckProtocol_TCP = HealthCheckProtocol.AddMember("TCP", smithyprelude.Unit)
-
-	HealthCheckProtocol_HTTP = HealthCheckProtocol.AddMember("HTTP", smithyprelude.Unit)
-
-	HealthCheckProtocol_HTTPS = HealthCheckProtocol.AddMember("HTTPS", smithyprelude.Unit)
-
-	PortOverride_ListenerPort = PortOverride.AddMember("ListenerPort", _PortNumber)
-
-	PortOverride_EndpointPort = PortOverride.AddMember("EndpointPort", _PortNumber)
-
-	_PortOverrides_member = _PortOverrides.AddMember("member", PortOverride)
-
-	EndpointGroup_EndpointGroupArn = EndpointGroup.AddMember("EndpointGroupArn", _GenericString)
-
-	EndpointGroup_EndpointGroupRegion = EndpointGroup.AddMember("EndpointGroupRegion", _GenericString)
-
-	EndpointGroup_EndpointDescriptions = EndpointGroup.AddMember("EndpointDescriptions", _EndpointDescriptions)
-
-	EndpointGroup_TrafficDialPercentage = EndpointGroup.AddMember("TrafficDialPercentage", _TrafficDialPercentage)
-
-	EndpointGroup_HealthCheckPort = EndpointGroup.AddMember("HealthCheckPort", _HealthCheckPort)
-
-	EndpointGroup_HealthCheckProtocol = EndpointGroup.AddMember("HealthCheckProtocol", HealthCheckProtocol)
-
-	EndpointGroup_HealthCheckPath = EndpointGroup.AddMember("HealthCheckPath", _HealthCheckPath)
-
-	EndpointGroup_HealthCheckIntervalSeconds = EndpointGroup.AddMember("HealthCheckIntervalSeconds", _HealthCheckIntervalSeconds)
-
-	EndpointGroup_ThresholdCount = EndpointGroup.AddMember("ThresholdCount", _ThresholdCount)
-
-	EndpointGroup_PortOverrides = EndpointGroup.AddMember("PortOverrides", _PortOverrides)
-
-	EndpointGroupAlreadyExistsException_Message = EndpointGroupAlreadyExistsException.AddMember("Message", _ErrorMessage)
-
-	EndpointGroupNotFoundException_Message = EndpointGroupNotFoundException.AddMember("Message", _ErrorMessage)
-
-	_EndpointGroups_member = _EndpointGroups.AddMember("member", EndpointGroup)
-
-	EndpointIdentifier_EndpointId = EndpointIdentifier.AddMember("EndpointId", _GenericString)
-
-	EndpointIdentifier_ClientIPPreservationEnabled = EndpointIdentifier.AddMember("ClientIPPreservationEnabled", _GenericBoolean)
-
-	_EndpointIdentifiers_member = _EndpointIdentifiers.AddMember("member", EndpointIdentifier)
-
-	_EndpointIds_member = _EndpointIds.AddMember("member", _GenericString)
-
-	EndpointNotFoundException_Message = EndpointNotFoundException.AddMember("Message", _ErrorMessage)
-
-	IncorrectCidrStateException_Message = IncorrectCidrStateException.AddMember("Message", _ErrorMessage)
-
-	InternalServiceErrorException_Message = InternalServiceErrorException.AddMember("Message", _ErrorMessage)
-
-	InvalidArgumentException_Message = InvalidArgumentException.AddMember("Message", _ErrorMessage)
-
-	InvalidNextTokenException_Message = InvalidNextTokenException.AddMember("Message", _ErrorMessage)
-
-	InvalidPortRangeException_Message = InvalidPortRangeException.AddMember("Message", _ErrorMessage)
-
-	LimitExceededException_Message = LimitExceededException.AddMember("Message", _ErrorMessage)
-
-	Listener_ListenerArn = Listener.AddMember("ListenerArn", _GenericString)
-
-	Listener_PortRanges = Listener.AddMember("PortRanges", _PortRanges)
-
-	Listener_Protocol = Listener.AddMember("Protocol", Protocol)
-
-	Listener_ClientAffinity = Listener.AddMember("ClientAffinity", ClientAffinity)
-
-	ListenerNotFoundException_Message = ListenerNotFoundException.AddMember("Message", _ErrorMessage)
-
-	_Listeners_member = _Listeners.AddMember("member", Listener)
-
-	PortMapping_AcceleratorPort = PortMapping.AddMember("AcceleratorPort", _PortNumber)
-
-	PortMapping_EndpointGroupArn = PortMapping.AddMember("EndpointGroupArn", _GenericString)
-
-	PortMapping_EndpointId = PortMapping.AddMember("EndpointId", _GenericString)
-
-	PortMapping_DestinationSocketAddress = PortMapping.AddMember("DestinationSocketAddress", SocketAddress)
-
-	PortMapping_Protocols = PortMapping.AddMember("Protocols", _CustomRoutingProtocols)
-
-	PortMapping_DestinationTrafficState = PortMapping.AddMember("DestinationTrafficState", CustomRoutingDestinationTrafficState)
-
-	_PortMappings_member = _PortMappings.AddMember("member", PortMapping)
-
-	Tag_Key = Tag.AddMember("Key", _TagKey)
-
-	Tag_Value = Tag.AddMember("Value", _TagValue)
-
-	_TagKeys_member = _TagKeys.AddMember("member", _TagKey)
-
-	_Tags_member = _Tags.AddMember("member", Tag)
-
-	TransactionInProgressException_Message = TransactionInProgressException.AddMember("Message", _ErrorMessage)
-
-	AddCustomRoutingEndpointsRequest_EndpointConfigurations = AddCustomRoutingEndpointsRequest.AddMember("EndpointConfigurations", _CustomRoutingEndpointConfigurations)
-
-	AddCustomRoutingEndpointsRequest_EndpointGroupArn = AddCustomRoutingEndpointsRequest.AddMember("EndpointGroupArn", _GenericString)
-
-	AddCustomRoutingEndpointsResponse_EndpointDescriptions = AddCustomRoutingEndpointsResponse.AddMember("EndpointDescriptions", _CustomRoutingEndpointDescriptions)
-
-	AddCustomRoutingEndpointsResponse_EndpointGroupArn = AddCustomRoutingEndpointsResponse.AddMember("EndpointGroupArn", _GenericString)
-
-	AddEndpointsRequest_EndpointConfigurations = AddEndpointsRequest.AddMember("EndpointConfigurations", _EndpointConfigurations)
-
-	AddEndpointsRequest_EndpointGroupArn = AddEndpointsRequest.AddMember("EndpointGroupArn", _GenericString)
-
-	AddEndpointsResponse_EndpointDescriptions = AddEndpointsResponse.AddMember("EndpointDescriptions", _EndpointDescriptions)
-
-	AddEndpointsResponse_EndpointGroupArn = AddEndpointsResponse.AddMember("EndpointGroupArn", _GenericString)
-
-	AdvertiseByoipCidrRequest_Cidr = AdvertiseByoipCidrRequest.AddMember("Cidr", _GenericString)
-
-	AdvertiseByoipCidrResponse_ByoipCidr = AdvertiseByoipCidrResponse.AddMember("ByoipCidr", ByoipCidr)
-
-	AllowCustomRoutingTrafficRequest_EndpointGroupArn = AllowCustomRoutingTrafficRequest.AddMember("EndpointGroupArn", _GenericString)
-
-	AllowCustomRoutingTrafficRequest_EndpointId = AllowCustomRoutingTrafficRequest.AddMember("EndpointId", _GenericString)
-
-	AllowCustomRoutingTrafficRequest_DestinationAddresses = AllowCustomRoutingTrafficRequest.AddMember("DestinationAddresses", _DestinationAddresses)
-
-	AllowCustomRoutingTrafficRequest_DestinationPorts = AllowCustomRoutingTrafficRequest.AddMember("DestinationPorts", _DestinationPorts)
-
-	AllowCustomRoutingTrafficRequest_AllowAllTrafficToEndpoint = AllowCustomRoutingTrafficRequest.AddMember("AllowAllTrafficToEndpoint", _GenericBoolean)
-
-	CreateAcceleratorRequest_Name = CreateAcceleratorRequest.AddMember("Name", _GenericString)
-
-	CreateAcceleratorRequest_IpAddressType = CreateAcceleratorRequest.AddMember("IpAddressType", IpAddressType)
-
-	CreateAcceleratorRequest_IpAddresses = CreateAcceleratorRequest.AddMember("IpAddresses", _IpAddresses)
-
-	CreateAcceleratorRequest_Enabled = CreateAcceleratorRequest.AddMember("Enabled", _GenericBoolean)
-
-	CreateAcceleratorRequest_IdempotencyToken = CreateAcceleratorRequest.AddMember("IdempotencyToken", _IdempotencyToken)
-
-	CreateAcceleratorRequest_Tags = CreateAcceleratorRequest.AddMember("Tags", _Tags)
-
-	CreateAcceleratorResponse_Accelerator = CreateAcceleratorResponse.AddMember("Accelerator", Accelerator)
-
-	CreateCrossAccountAttachmentRequest_Name = CreateCrossAccountAttachmentRequest.AddMember("Name", _AttachmentName)
-
-	CreateCrossAccountAttachmentRequest_Principals = CreateCrossAccountAttachmentRequest.AddMember("Principals", _Principals)
-
-	CreateCrossAccountAttachmentRequest_Resources = CreateCrossAccountAttachmentRequest.AddMember("Resources", _Resources)
-
-	CreateCrossAccountAttachmentRequest_IdempotencyToken = CreateCrossAccountAttachmentRequest.AddMember("IdempotencyToken", _IdempotencyToken)
-
-	CreateCrossAccountAttachmentRequest_Tags = CreateCrossAccountAttachmentRequest.AddMember("Tags", _Tags)
-
-	CreateCrossAccountAttachmentResponse_CrossAccountAttachment = CreateCrossAccountAttachmentResponse.AddMember("CrossAccountAttachment", Attachment)
-
-	CreateCustomRoutingAcceleratorRequest_Name = CreateCustomRoutingAcceleratorRequest.AddMember("Name", _GenericString)
-
-	CreateCustomRoutingAcceleratorRequest_IpAddressType = CreateCustomRoutingAcceleratorRequest.AddMember("IpAddressType", IpAddressType)
-
-	CreateCustomRoutingAcceleratorRequest_IpAddresses = CreateCustomRoutingAcceleratorRequest.AddMember("IpAddresses", _IpAddresses)
-
-	CreateCustomRoutingAcceleratorRequest_Enabled = CreateCustomRoutingAcceleratorRequest.AddMember("Enabled", _GenericBoolean)
-
-	CreateCustomRoutingAcceleratorRequest_IdempotencyToken = CreateCustomRoutingAcceleratorRequest.AddMember("IdempotencyToken", _IdempotencyToken)
-
-	CreateCustomRoutingAcceleratorRequest_Tags = CreateCustomRoutingAcceleratorRequest.AddMember("Tags", _Tags)
-
-	CreateCustomRoutingAcceleratorResponse_Accelerator = CreateCustomRoutingAcceleratorResponse.AddMember("Accelerator", CustomRoutingAccelerator)
-
-	CreateCustomRoutingEndpointGroupRequest_ListenerArn = CreateCustomRoutingEndpointGroupRequest.AddMember("ListenerArn", _GenericString)
-
-	CreateCustomRoutingEndpointGroupRequest_EndpointGroupRegion = CreateCustomRoutingEndpointGroupRequest.AddMember("EndpointGroupRegion", _GenericString)
-
-	CreateCustomRoutingEndpointGroupRequest_DestinationConfigurations = CreateCustomRoutingEndpointGroupRequest.AddMember("DestinationConfigurations", _CustomRoutingDestinationConfigurations)
-
-	CreateCustomRoutingEndpointGroupRequest_IdempotencyToken = CreateCustomRoutingEndpointGroupRequest.AddMember("IdempotencyToken", _IdempotencyToken)
-
-	CreateCustomRoutingEndpointGroupResponse_EndpointGroup = CreateCustomRoutingEndpointGroupResponse.AddMember("EndpointGroup", CustomRoutingEndpointGroup)
-
-	CreateCustomRoutingListenerRequest_AcceleratorArn = CreateCustomRoutingListenerRequest.AddMember("AcceleratorArn", _GenericString)
-
-	CreateCustomRoutingListenerRequest_PortRanges = CreateCustomRoutingListenerRequest.AddMember("PortRanges", _PortRanges)
-
-	CreateCustomRoutingListenerRequest_IdempotencyToken = CreateCustomRoutingListenerRequest.AddMember("IdempotencyToken", _IdempotencyToken)
-
-	CreateCustomRoutingListenerResponse_Listener = CreateCustomRoutingListenerResponse.AddMember("Listener", CustomRoutingListener)
-
-	CreateEndpointGroupRequest_ListenerArn = CreateEndpointGroupRequest.AddMember("ListenerArn", _GenericString)
-
-	CreateEndpointGroupRequest_EndpointGroupRegion = CreateEndpointGroupRequest.AddMember("EndpointGroupRegion", _GenericString)
-
-	CreateEndpointGroupRequest_EndpointConfigurations = CreateEndpointGroupRequest.AddMember("EndpointConfigurations", _EndpointConfigurations)
-
-	CreateEndpointGroupRequest_TrafficDialPercentage = CreateEndpointGroupRequest.AddMember("TrafficDialPercentage", _TrafficDialPercentage)
-
-	CreateEndpointGroupRequest_HealthCheckPort = CreateEndpointGroupRequest.AddMember("HealthCheckPort", _HealthCheckPort)
-
-	CreateEndpointGroupRequest_HealthCheckProtocol = CreateEndpointGroupRequest.AddMember("HealthCheckProtocol", HealthCheckProtocol)
-
-	CreateEndpointGroupRequest_HealthCheckPath = CreateEndpointGroupRequest.AddMember("HealthCheckPath", _HealthCheckPath)
-
-	CreateEndpointGroupRequest_HealthCheckIntervalSeconds = CreateEndpointGroupRequest.AddMember("HealthCheckIntervalSeconds", _HealthCheckIntervalSeconds)
-
-	CreateEndpointGroupRequest_ThresholdCount = CreateEndpointGroupRequest.AddMember("ThresholdCount", _ThresholdCount)
-
-	CreateEndpointGroupRequest_IdempotencyToken = CreateEndpointGroupRequest.AddMember("IdempotencyToken", _IdempotencyToken)
-
-	CreateEndpointGroupRequest_PortOverrides = CreateEndpointGroupRequest.AddMember("PortOverrides", _PortOverrides)
-
-	CreateEndpointGroupResponse_EndpointGroup = CreateEndpointGroupResponse.AddMember("EndpointGroup", EndpointGroup)
-
-	CreateListenerRequest_AcceleratorArn = CreateListenerRequest.AddMember("AcceleratorArn", _GenericString)
-
-	CreateListenerRequest_PortRanges = CreateListenerRequest.AddMember("PortRanges", _PortRanges)
-
-	CreateListenerRequest_Protocol = CreateListenerRequest.AddMember("Protocol", Protocol)
-
-	CreateListenerRequest_ClientAffinity = CreateListenerRequest.AddMember("ClientAffinity", ClientAffinity)
-
-	CreateListenerRequest_IdempotencyToken = CreateListenerRequest.AddMember("IdempotencyToken", _IdempotencyToken)
-
-	CreateListenerResponse_Listener = CreateListenerResponse.AddMember("Listener", Listener)
-
-	DeleteAcceleratorRequest_AcceleratorArn = DeleteAcceleratorRequest.AddMember("AcceleratorArn", _GenericString)
-
-	DeleteCrossAccountAttachmentRequest_AttachmentArn = DeleteCrossAccountAttachmentRequest.AddMember("AttachmentArn", _GenericString)
-
-	DeleteCustomRoutingAcceleratorRequest_AcceleratorArn = DeleteCustomRoutingAcceleratorRequest.AddMember("AcceleratorArn", _GenericString)
-
-	DeleteCustomRoutingEndpointGroupRequest_EndpointGroupArn = DeleteCustomRoutingEndpointGroupRequest.AddMember("EndpointGroupArn", _GenericString)
-
-	DeleteCustomRoutingListenerRequest_ListenerArn = DeleteCustomRoutingListenerRequest.AddMember("ListenerArn", _GenericString)
-
-	DeleteEndpointGroupRequest_EndpointGroupArn = DeleteEndpointGroupRequest.AddMember("EndpointGroupArn", _GenericString)
-
-	DeleteListenerRequest_ListenerArn = DeleteListenerRequest.AddMember("ListenerArn", _GenericString)
-
-	DenyCustomRoutingTrafficRequest_EndpointGroupArn = DenyCustomRoutingTrafficRequest.AddMember("EndpointGroupArn", _GenericString)
-
-	DenyCustomRoutingTrafficRequest_EndpointId = DenyCustomRoutingTrafficRequest.AddMember("EndpointId", _GenericString)
-
-	DenyCustomRoutingTrafficRequest_DestinationAddresses = DenyCustomRoutingTrafficRequest.AddMember("DestinationAddresses", _DestinationAddresses)
-
-	DenyCustomRoutingTrafficRequest_DestinationPorts = DenyCustomRoutingTrafficRequest.AddMember("DestinationPorts", _DestinationPorts)
-
-	DenyCustomRoutingTrafficRequest_DenyAllTrafficToEndpoint = DenyCustomRoutingTrafficRequest.AddMember("DenyAllTrafficToEndpoint", _GenericBoolean)
-
-	DeprovisionByoipCidrRequest_Cidr = DeprovisionByoipCidrRequest.AddMember("Cidr", _GenericString)
-
-	DeprovisionByoipCidrResponse_ByoipCidr = DeprovisionByoipCidrResponse.AddMember("ByoipCidr", ByoipCidr)
-
-	DescribeAcceleratorAttributesRequest_AcceleratorArn = DescribeAcceleratorAttributesRequest.AddMember("AcceleratorArn", _GenericString)
-
-	DescribeAcceleratorAttributesResponse_AcceleratorAttributes = DescribeAcceleratorAttributesResponse.AddMember("AcceleratorAttributes", AcceleratorAttributes)
-
-	DescribeAcceleratorRequest_AcceleratorArn = DescribeAcceleratorRequest.AddMember("AcceleratorArn", _GenericString)
-
-	DescribeAcceleratorResponse_Accelerator = DescribeAcceleratorResponse.AddMember("Accelerator", Accelerator)
-
-	DescribeCrossAccountAttachmentRequest_AttachmentArn = DescribeCrossAccountAttachmentRequest.AddMember("AttachmentArn", _GenericString)
-
-	DescribeCrossAccountAttachmentResponse_CrossAccountAttachment = DescribeCrossAccountAttachmentResponse.AddMember("CrossAccountAttachment", Attachment)
-
-	DescribeCustomRoutingAcceleratorAttributesRequest_AcceleratorArn = DescribeCustomRoutingAcceleratorAttributesRequest.AddMember("AcceleratorArn", _GenericString)
-
-	DescribeCustomRoutingAcceleratorAttributesResponse_AcceleratorAttributes = DescribeCustomRoutingAcceleratorAttributesResponse.AddMember("AcceleratorAttributes", CustomRoutingAcceleratorAttributes)
-
-	DescribeCustomRoutingAcceleratorRequest_AcceleratorArn = DescribeCustomRoutingAcceleratorRequest.AddMember("AcceleratorArn", _GenericString)
-
-	DescribeCustomRoutingAcceleratorResponse_Accelerator = DescribeCustomRoutingAcceleratorResponse.AddMember("Accelerator", CustomRoutingAccelerator)
-
-	DescribeCustomRoutingEndpointGroupRequest_EndpointGroupArn = DescribeCustomRoutingEndpointGroupRequest.AddMember("EndpointGroupArn", _GenericString)
-
-	DescribeCustomRoutingEndpointGroupResponse_EndpointGroup = DescribeCustomRoutingEndpointGroupResponse.AddMember("EndpointGroup", CustomRoutingEndpointGroup)
-
-	DescribeCustomRoutingListenerRequest_ListenerArn = DescribeCustomRoutingListenerRequest.AddMember("ListenerArn", _GenericString)
-
-	DescribeCustomRoutingListenerResponse_Listener = DescribeCustomRoutingListenerResponse.AddMember("Listener", CustomRoutingListener)
-
-	DescribeEndpointGroupRequest_EndpointGroupArn = DescribeEndpointGroupRequest.AddMember("EndpointGroupArn", _GenericString)
-
-	DescribeEndpointGroupResponse_EndpointGroup = DescribeEndpointGroupResponse.AddMember("EndpointGroup", EndpointGroup)
-
-	DescribeListenerRequest_ListenerArn = DescribeListenerRequest.AddMember("ListenerArn", _GenericString)
-
-	DescribeListenerResponse_Listener = DescribeListenerResponse.AddMember("Listener", Listener)
-
-	ListAcceleratorsRequest_MaxResults = ListAcceleratorsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListAcceleratorsRequest_NextToken = ListAcceleratorsRequest.AddMember("NextToken", _GenericString)
-
-	ListAcceleratorsResponse_Accelerators = ListAcceleratorsResponse.AddMember("Accelerators", _Accelerators)
-
-	ListAcceleratorsResponse_NextToken = ListAcceleratorsResponse.AddMember("NextToken", _GenericString)
-
-	ListByoipCidrsRequest_MaxResults = ListByoipCidrsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListByoipCidrsRequest_NextToken = ListByoipCidrsRequest.AddMember("NextToken", _GenericString)
-
-	ListByoipCidrsResponse_ByoipCidrs = ListByoipCidrsResponse.AddMember("ByoipCidrs", _ByoipCidrs)
-
-	ListByoipCidrsResponse_NextToken = ListByoipCidrsResponse.AddMember("NextToken", _GenericString)
-
-	ListCrossAccountAttachmentsRequest_MaxResults = ListCrossAccountAttachmentsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListCrossAccountAttachmentsRequest_NextToken = ListCrossAccountAttachmentsRequest.AddMember("NextToken", _GenericString)
-
-	ListCrossAccountAttachmentsResponse_CrossAccountAttachments = ListCrossAccountAttachmentsResponse.AddMember("CrossAccountAttachments", _Attachments)
-
-	ListCrossAccountAttachmentsResponse_NextToken = ListCrossAccountAttachmentsResponse.AddMember("NextToken", _GenericString)
-
-	ListCrossAccountResourceAccountsResponse_ResourceOwnerAwsAccountIds = ListCrossAccountResourceAccountsResponse.AddMember("ResourceOwnerAwsAccountIds", _AwsAccountIds)
-
-	ListCrossAccountResourcesRequest_AcceleratorArn = ListCrossAccountResourcesRequest.AddMember("AcceleratorArn", _GenericString)
-
-	ListCrossAccountResourcesRequest_ResourceOwnerAwsAccountId = ListCrossAccountResourcesRequest.AddMember("ResourceOwnerAwsAccountId", _AwsAccountId)
-
-	ListCrossAccountResourcesRequest_MaxResults = ListCrossAccountResourcesRequest.AddMember("MaxResults", _MaxResults)
-
-	ListCrossAccountResourcesRequest_NextToken = ListCrossAccountResourcesRequest.AddMember("NextToken", _GenericString)
-
-	ListCrossAccountResourcesResponse_CrossAccountResources = ListCrossAccountResourcesResponse.AddMember("CrossAccountResources", _CrossAccountResources)
-
-	ListCrossAccountResourcesResponse_NextToken = ListCrossAccountResourcesResponse.AddMember("NextToken", _GenericString)
-
-	ListCustomRoutingAcceleratorsRequest_MaxResults = ListCustomRoutingAcceleratorsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListCustomRoutingAcceleratorsRequest_NextToken = ListCustomRoutingAcceleratorsRequest.AddMember("NextToken", _GenericString)
-
-	ListCustomRoutingAcceleratorsResponse_Accelerators = ListCustomRoutingAcceleratorsResponse.AddMember("Accelerators", _CustomRoutingAccelerators)
-
-	ListCustomRoutingAcceleratorsResponse_NextToken = ListCustomRoutingAcceleratorsResponse.AddMember("NextToken", _GenericString)
-
-	ListCustomRoutingEndpointGroupsRequest_ListenerArn = ListCustomRoutingEndpointGroupsRequest.AddMember("ListenerArn", _GenericString)
-
-	ListCustomRoutingEndpointGroupsRequest_MaxResults = ListCustomRoutingEndpointGroupsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListCustomRoutingEndpointGroupsRequest_NextToken = ListCustomRoutingEndpointGroupsRequest.AddMember("NextToken", _GenericString)
-
-	ListCustomRoutingEndpointGroupsResponse_EndpointGroups = ListCustomRoutingEndpointGroupsResponse.AddMember("EndpointGroups", _CustomRoutingEndpointGroups)
-
-	ListCustomRoutingEndpointGroupsResponse_NextToken = ListCustomRoutingEndpointGroupsResponse.AddMember("NextToken", _GenericString)
-
-	ListCustomRoutingListenersRequest_AcceleratorArn = ListCustomRoutingListenersRequest.AddMember("AcceleratorArn", _GenericString)
-
-	ListCustomRoutingListenersRequest_MaxResults = ListCustomRoutingListenersRequest.AddMember("MaxResults", _MaxResults)
-
-	ListCustomRoutingListenersRequest_NextToken = ListCustomRoutingListenersRequest.AddMember("NextToken", _GenericString)
-
-	ListCustomRoutingListenersResponse_Listeners = ListCustomRoutingListenersResponse.AddMember("Listeners", _CustomRoutingListeners)
-
-	ListCustomRoutingListenersResponse_NextToken = ListCustomRoutingListenersResponse.AddMember("NextToken", _GenericString)
-
-	ListCustomRoutingPortMappingsByDestinationRequest_EndpointId = ListCustomRoutingPortMappingsByDestinationRequest.AddMember("EndpointId", _GenericString)
-
-	ListCustomRoutingPortMappingsByDestinationRequest_DestinationAddress = ListCustomRoutingPortMappingsByDestinationRequest.AddMember("DestinationAddress", _GenericString)
-
-	ListCustomRoutingPortMappingsByDestinationRequest_MaxResults = ListCustomRoutingPortMappingsByDestinationRequest.AddMember("MaxResults", _PortMappingsMaxResults)
-
-	ListCustomRoutingPortMappingsByDestinationRequest_NextToken = ListCustomRoutingPortMappingsByDestinationRequest.AddMember("NextToken", _GenericString)
-
-	ListCustomRoutingPortMappingsByDestinationResponse_DestinationPortMappings = ListCustomRoutingPortMappingsByDestinationResponse.AddMember("DestinationPortMappings", _DestinationPortMappings)
-
-	ListCustomRoutingPortMappingsByDestinationResponse_NextToken = ListCustomRoutingPortMappingsByDestinationResponse.AddMember("NextToken", _GenericString)
-
-	ListCustomRoutingPortMappingsRequest_AcceleratorArn = ListCustomRoutingPortMappingsRequest.AddMember("AcceleratorArn", _GenericString)
-
-	ListCustomRoutingPortMappingsRequest_EndpointGroupArn = ListCustomRoutingPortMappingsRequest.AddMember("EndpointGroupArn", _GenericString)
-
-	ListCustomRoutingPortMappingsRequest_MaxResults = ListCustomRoutingPortMappingsRequest.AddMember("MaxResults", _PortMappingsMaxResults)
-
-	ListCustomRoutingPortMappingsRequest_NextToken = ListCustomRoutingPortMappingsRequest.AddMember("NextToken", _GenericString)
-
-	ListCustomRoutingPortMappingsResponse_PortMappings = ListCustomRoutingPortMappingsResponse.AddMember("PortMappings", _PortMappings)
-
-	ListCustomRoutingPortMappingsResponse_NextToken = ListCustomRoutingPortMappingsResponse.AddMember("NextToken", _GenericString)
-
-	ListEndpointGroupsRequest_ListenerArn = ListEndpointGroupsRequest.AddMember("ListenerArn", _GenericString)
-
-	ListEndpointGroupsRequest_MaxResults = ListEndpointGroupsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListEndpointGroupsRequest_NextToken = ListEndpointGroupsRequest.AddMember("NextToken", _GenericString)
-
-	ListEndpointGroupsResponse_EndpointGroups = ListEndpointGroupsResponse.AddMember("EndpointGroups", _EndpointGroups)
-
-	ListEndpointGroupsResponse_NextToken = ListEndpointGroupsResponse.AddMember("NextToken", _GenericString)
-
-	ListListenersRequest_AcceleratorArn = ListListenersRequest.AddMember("AcceleratorArn", _GenericString)
-
-	ListListenersRequest_MaxResults = ListListenersRequest.AddMember("MaxResults", _MaxResults)
-
-	ListListenersRequest_NextToken = ListListenersRequest.AddMember("NextToken", _GenericString)
-
-	ListListenersResponse_Listeners = ListListenersResponse.AddMember("Listeners", _Listeners)
-
-	ListListenersResponse_NextToken = ListListenersResponse.AddMember("NextToken", _GenericString)
-
-	ListTagsForResourceRequest_ResourceArn = ListTagsForResourceRequest.AddMember("ResourceArn", _ResourceArn)
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _Tags)
-
-	ProvisionByoipCidrRequest_Cidr = ProvisionByoipCidrRequest.AddMember("Cidr", _GenericString)
-
-	ProvisionByoipCidrRequest_CidrAuthorizationContext = ProvisionByoipCidrRequest.AddMember("CidrAuthorizationContext", CidrAuthorizationContext)
-
-	ProvisionByoipCidrResponse_ByoipCidr = ProvisionByoipCidrResponse.AddMember("ByoipCidr", ByoipCidr)
-
-	RemoveCustomRoutingEndpointsRequest_EndpointIds = RemoveCustomRoutingEndpointsRequest.AddMember("EndpointIds", _EndpointIds)
-
-	RemoveCustomRoutingEndpointsRequest_EndpointGroupArn = RemoveCustomRoutingEndpointsRequest.AddMember("EndpointGroupArn", _GenericString)
-
-	RemoveEndpointsRequest_EndpointIdentifiers = RemoveEndpointsRequest.AddMember("EndpointIdentifiers", _EndpointIdentifiers)
-
-	RemoveEndpointsRequest_EndpointGroupArn = RemoveEndpointsRequest.AddMember("EndpointGroupArn", _GenericString)
-
-	TagResourceRequest_ResourceArn = TagResourceRequest.AddMember("ResourceArn", _ResourceArn)
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _Tags)
-
-	UntagResourceRequest_ResourceArn = UntagResourceRequest.AddMember("ResourceArn", _ResourceArn)
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeys)
-
-	UpdateAcceleratorAttributesRequest_AcceleratorArn = UpdateAcceleratorAttributesRequest.AddMember("AcceleratorArn", _GenericString)
-
-	UpdateAcceleratorAttributesRequest_FlowLogsEnabled = UpdateAcceleratorAttributesRequest.AddMember("FlowLogsEnabled", _GenericBoolean)
-
-	UpdateAcceleratorAttributesRequest_FlowLogsS3Bucket = UpdateAcceleratorAttributesRequest.AddMember("FlowLogsS3Bucket", _GenericString)
-
-	UpdateAcceleratorAttributesRequest_FlowLogsS3Prefix = UpdateAcceleratorAttributesRequest.AddMember("FlowLogsS3Prefix", _GenericString)
-
-	UpdateAcceleratorAttributesResponse_AcceleratorAttributes = UpdateAcceleratorAttributesResponse.AddMember("AcceleratorAttributes", AcceleratorAttributes)
-
-	UpdateAcceleratorRequest_AcceleratorArn = UpdateAcceleratorRequest.AddMember("AcceleratorArn", _GenericString)
-
-	UpdateAcceleratorRequest_Name = UpdateAcceleratorRequest.AddMember("Name", _GenericString)
-
-	UpdateAcceleratorRequest_IpAddressType = UpdateAcceleratorRequest.AddMember("IpAddressType", IpAddressType)
-
-	UpdateAcceleratorRequest_IpAddresses = UpdateAcceleratorRequest.AddMember("IpAddresses", _IpAddresses)
-
-	UpdateAcceleratorRequest_Enabled = UpdateAcceleratorRequest.AddMember("Enabled", _GenericBoolean)
-
-	UpdateAcceleratorResponse_Accelerator = UpdateAcceleratorResponse.AddMember("Accelerator", Accelerator)
-
-	UpdateCrossAccountAttachmentRequest_AttachmentArn = UpdateCrossAccountAttachmentRequest.AddMember("AttachmentArn", _GenericString)
-
-	UpdateCrossAccountAttachmentRequest_Name = UpdateCrossAccountAttachmentRequest.AddMember("Name", _AttachmentName)
-
-	UpdateCrossAccountAttachmentRequest_AddPrincipals = UpdateCrossAccountAttachmentRequest.AddMember("AddPrincipals", _Principals)
-
-	UpdateCrossAccountAttachmentRequest_RemovePrincipals = UpdateCrossAccountAttachmentRequest.AddMember("RemovePrincipals", _Principals)
-
-	UpdateCrossAccountAttachmentRequest_AddResources = UpdateCrossAccountAttachmentRequest.AddMember("AddResources", _Resources)
-
-	UpdateCrossAccountAttachmentRequest_RemoveResources = UpdateCrossAccountAttachmentRequest.AddMember("RemoveResources", _Resources)
-
-	UpdateCrossAccountAttachmentResponse_CrossAccountAttachment = UpdateCrossAccountAttachmentResponse.AddMember("CrossAccountAttachment", Attachment)
-
-	UpdateCustomRoutingAcceleratorAttributesRequest_AcceleratorArn = UpdateCustomRoutingAcceleratorAttributesRequest.AddMember("AcceleratorArn", _GenericString)
-
-	UpdateCustomRoutingAcceleratorAttributesRequest_FlowLogsEnabled = UpdateCustomRoutingAcceleratorAttributesRequest.AddMember("FlowLogsEnabled", _GenericBoolean)
-
-	UpdateCustomRoutingAcceleratorAttributesRequest_FlowLogsS3Bucket = UpdateCustomRoutingAcceleratorAttributesRequest.AddMember("FlowLogsS3Bucket", _GenericString)
-
-	UpdateCustomRoutingAcceleratorAttributesRequest_FlowLogsS3Prefix = UpdateCustomRoutingAcceleratorAttributesRequest.AddMember("FlowLogsS3Prefix", _GenericString)
-
-	UpdateCustomRoutingAcceleratorAttributesResponse_AcceleratorAttributes = UpdateCustomRoutingAcceleratorAttributesResponse.AddMember("AcceleratorAttributes", CustomRoutingAcceleratorAttributes)
-
-	UpdateCustomRoutingAcceleratorRequest_AcceleratorArn = UpdateCustomRoutingAcceleratorRequest.AddMember("AcceleratorArn", _GenericString)
-
-	UpdateCustomRoutingAcceleratorRequest_Name = UpdateCustomRoutingAcceleratorRequest.AddMember("Name", _GenericString)
-
-	UpdateCustomRoutingAcceleratorRequest_IpAddressType = UpdateCustomRoutingAcceleratorRequest.AddMember("IpAddressType", IpAddressType)
-
-	UpdateCustomRoutingAcceleratorRequest_IpAddresses = UpdateCustomRoutingAcceleratorRequest.AddMember("IpAddresses", _IpAddresses)
-
-	UpdateCustomRoutingAcceleratorRequest_Enabled = UpdateCustomRoutingAcceleratorRequest.AddMember("Enabled", _GenericBoolean)
-
-	UpdateCustomRoutingAcceleratorResponse_Accelerator = UpdateCustomRoutingAcceleratorResponse.AddMember("Accelerator", CustomRoutingAccelerator)
-
-	UpdateCustomRoutingListenerRequest_ListenerArn = UpdateCustomRoutingListenerRequest.AddMember("ListenerArn", _GenericString)
-
-	UpdateCustomRoutingListenerRequest_PortRanges = UpdateCustomRoutingListenerRequest.AddMember("PortRanges", _PortRanges)
-
-	UpdateCustomRoutingListenerResponse_Listener = UpdateCustomRoutingListenerResponse.AddMember("Listener", CustomRoutingListener)
-
-	UpdateEndpointGroupRequest_EndpointGroupArn = UpdateEndpointGroupRequest.AddMember("EndpointGroupArn", _GenericString)
-
-	UpdateEndpointGroupRequest_EndpointConfigurations = UpdateEndpointGroupRequest.AddMember("EndpointConfigurations", _EndpointConfigurations)
-
-	UpdateEndpointGroupRequest_TrafficDialPercentage = UpdateEndpointGroupRequest.AddMember("TrafficDialPercentage", _TrafficDialPercentage)
-
-	UpdateEndpointGroupRequest_HealthCheckPort = UpdateEndpointGroupRequest.AddMember("HealthCheckPort", _HealthCheckPort)
-
-	UpdateEndpointGroupRequest_HealthCheckProtocol = UpdateEndpointGroupRequest.AddMember("HealthCheckProtocol", HealthCheckProtocol)
-
-	UpdateEndpointGroupRequest_HealthCheckPath = UpdateEndpointGroupRequest.AddMember("HealthCheckPath", _HealthCheckPath)
-
-	UpdateEndpointGroupRequest_HealthCheckIntervalSeconds = UpdateEndpointGroupRequest.AddMember("HealthCheckIntervalSeconds", _HealthCheckIntervalSeconds)
-
-	UpdateEndpointGroupRequest_ThresholdCount = UpdateEndpointGroupRequest.AddMember("ThresholdCount", _ThresholdCount)
-
-	UpdateEndpointGroupRequest_PortOverrides = UpdateEndpointGroupRequest.AddMember("PortOverrides", _PortOverrides)
-
-	UpdateEndpointGroupResponse_EndpointGroup = UpdateEndpointGroupResponse.AddMember("EndpointGroup", EndpointGroup)
-
-	UpdateListenerRequest_ListenerArn = UpdateListenerRequest.AddMember("ListenerArn", _GenericString)
-
-	UpdateListenerRequest_PortRanges = UpdateListenerRequest.AddMember("PortRanges", _PortRanges)
-
-	UpdateListenerRequest_Protocol = UpdateListenerRequest.AddMember("Protocol", Protocol)
-
-	UpdateListenerRequest_ClientAffinity = UpdateListenerRequest.AddMember("ClientAffinity", ClientAffinity)
-
-	UpdateListenerResponse_Listener = UpdateListenerResponse.AddMember("Listener", Listener)
-
-	WithdrawByoipCidrRequest_Cidr = WithdrawByoipCidrRequest.AddMember("Cidr", _GenericString)
-
-	WithdrawByoipCidrResponse_ByoipCidr = WithdrawByoipCidrResponse.AddMember("ByoipCidr", ByoipCidr)
-
+const ns = "com.amazonaws.globalaccelerator"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e2M8p,
+	ePfpS,
+	eUDXV,
+	epG0v,
+	e4R64,
+	eP8rI,
+	eEBvX,
+	ej5Cu,
+	ekRHk,
+	e199H,
+	eFJTQ,
+	elM6N,
+	eeeFP,
+	eo0U2,
+	e1qjz,
+	eZLCK,
+	ex4Kn,
+	edpYP,
+	e3qPr,
+	ehjfB,
+	e7GOb,
+	eKi05,
+	eUVR5,
+	eQCi1,
+	eZsyL,
+	erqLX,
+	e7e0G,
+	efpjR,
+	eKTxn,
+	e9Dn5,
+	eMuqX,
+	eqyZI,
+	ejc5Q,
+	eX2Ut,
+	e9U8H,
+	eR0Xk,
+	eDOGF,
+	eOqhz,
+	eggwT,
+	e2a5W,
+	eceym,
+	eM9Sf,
+	e6oeH,
+	eAoQw,
+	enleA,
+	eTF9d,
+	edZFM,
+	et4sD,
+	eQS4F,
+	e9ZeO,
+	e9lYW,
+	eXiFy,
+	e0qpx,
+	eAc40,
+	eKT3V,
+	ecs8d,
+	exaDv,
+	epSBg, evnxg, eGA0D, e1NJE, e1WT8, eeWI1, eYuLl, erB07, eNk0h, eWivc, eLMbq, eOO0D,
+	euJa2, ecZDU, e6ZFD, etQlr,
+	e4rRZ, eYvrc, eF4xo,
+	eCQoV, eNyw0,
+	eeNHR, eNEEv,
+	erhta, e66wW,
+	eTG9K, ef0ll,
+	e7yEr, eAwiR, ea9Zm,
+	erhKV, exSnA,
+	eaP7m, ehSDw,
+	eOk6V, efkMB,
+	eZZRW, ejJwV, eKkdC, eKsBJ, eF9Oj, eLmKp, euH85,
+	eE2xK,
+	eYmvy, e5SEl,
+	eUkqy, eKZOl,
+	e4vtH,
+	eh25d, eMdmI,
+	et2b0, eglN8, eza0c, eqxtk,
+	eYGLp, ea5PJ, eU0YN,
+	erEQZ, epgFD,
+	eE4hZ, eD0Lg,
+	eyG1l, e5PrX,
+	eT77O, e4Lt5, eZzlz, eH048, eD9cd, eumoL, eh9if, epEKP, exOrz, eoSXg, e0Yfn, eIKpF,
+	eQLKL, eotXB, eLoiy,
+	eQhtv, eC5sA, eftuR,
+	erXRE, eNc7w,
+	eWPyU, ejxwA, ecwzu, eI2rj,
+	eDg5F, eTdGr,
+	etXDF, eAvcp, e0AmO, eVwIH, ehzRg, e2mcg, e7hNM, eIU8q, eCMtb, esGCi,
+	e7wP6, eAded, eGeHX, eZsF7,
+	elMsG, eQ4kp,
+	eVS8H, exKqq, ekakK,
+	eUznB, esFC0, eJRCO, en6HT,
+	e09QM, eVC60,
+	eEr3o, eTRlh, eEULU, eiD1q,
+	egigV, eUKgd,
+	eRhoC, eztby, eTdlm,
+	eXJWL, es37y, ejsXQ,
+	ecKxt, euG7G,
+	eNlBM, eZcoI,
+	edBvZ, erUnP,
+	ehF0n, eCmqR, eFHO9, ef5x6, euIyh,
+	epBQy, e7k4s,
+	ezqFo, ewkMg, egLdA,
+	evUO1, e2Wso,
+	eB2h7, e67ni, eRsJj,
+	euxCX, e4Cxc,
+	eT9uW, eES6J,
+	e3QUm, ex6CW, eiIhG, e0SBH, eoKQo, eBJ5M, e4Pwb, eWctA, eqUxU,
+	eSocd, eDmAF,
+	ei0Jw, eZQLG,
+	eVFoh, ebx6a,
+	e12UY, emIJt, eaMKr, e1lqR, ebFDF,
+	eoMwg, eNdfP,
+	ergF3, eDKgX, e5WEf, ejGD6, eCcd2, e3qRy,
+	eZ4cL, e9Bp8,
+	eqtNr, eMyOE, elEKM, ekVV4, etA2P, e6LlN, eaMVr, eZr06, eNIt2, eWOQp, eyTea,
+	eplJ3, eMICs,
+	e93LL, enGe9,
+	eMaef, eHbgR,
+	erkb6, eF5ab, esYoE,
+	eRXaF, e8ky0,
+	ekghw, esLGT,
+	efai7, eXzQC,
+	eBh98,
+	euPT3,
+	e5M8p,
+	eLQh6,
+	esde6,
+	ePVHI,
+	eIAjD,
+	eRHem, ezAzu, e8WO1, eVPWh,
+	ekKTd, esZYh, erTEB, eByqI,
+	eeXvk,
+	eP7Li, e0ozN,
+	eoRfl, etzui,
+	eUyIE, eaPvg,
+	e5b4x, eWWNk,
+	ecf16, eldcR,
+	eo9yo,
+	eQSpa, e1RF3, eTF4R,
+	e3Mlf, eG0PJ,
+	erLwn, e81Dj,
+	eeRz9, eb2V9, egFms,
+	e13cx, el5bP, eioLC,
+	e80fg, e4BzJ, eGeGB, eDnPi, ePvoU,
+	eNODY, eFTMY,
+	eeC8n, eSrIW,
+	e4c1m, eQ7Mo, ecqgP, eSdMs, ehV0K,
+	eB0BR, eVfnd,
+	erk4k, eNF1J,
+	eXYwW,
+	eoutq,
+	e6RvS, eWFIX, etgic, ecdpB, eJmpg, eKV7R, e3MKX,
+	em9Hl, eCHAS,
+	eVCU9,
+	e6r39,
+	erZJy, eemWY, etHee,
+	etgAl, evhts,
+	e6b0Q, erQdd, e6iGQ,
+	eehCT, eLUWN,
+	eC9ZA,
+	eJbPr, eBTl3,
+	efxsP, eSlpk, ehKtf,
+	evSn0, eEZvk,
+	eUqyo, eX2al, edsHu, eFYN0,
+	eL3Ec,
+	esDox, enxlv,
+	ef2Kr, ees7N, ePzGD,
+	ehfAz, eufva,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eZ7sN, eliN7,
+	eoKcR, egBAt,
+	eH8rv,
+	eNQ2Z,
+	enIVj,
+	eVnaj,
+	eP3DZ, eAtKZ,
+	eI8Ya, efQDt, eV4G4,
+	ewwYt, eMsFM, egeZI,
+	eYapL, ee6XM, evh1H,
+	eFslG, e4R1I, emccg,
+	ekb9f, ebt2h,
+	eQr7G, enD67,
+	eD2UZ, eBFhp, eqGDC, edlA4, emA5v, eB38o,
+	eJD8i, eJxUx, eQZbp, eWexk, e86dU, eLzH5, ee8sg,
+	eYhzt, eoWDm,
+	eIkbV, eAD7s, eTAVI, eVxO8, e9UKY, edmt9,
+	eplrt, exXYM,
+	eDtpJ, eQ6g0, eqw0B, e2pRj, ehbmw, eHbjH, etZek,
+	ethEg, eNdRe,
+	eetuL, eWnfH, eHfT3, ewUFV, eWZgC,
+	ehhe3, egEQA,
+	eMtSB, e1BJy, eviyt, eLVZv,
+	e4O56, ekyGJ,
+	etQjO, ecmYV, eMND8, erKOs, eghW1, eH5ty, eyzY8, eoA9L, elHog, e5yXZ, e89MQ, eLnBa,
+	eSoar, eQbFV,
+	ea1Iv, e4d6u, euvRg, ep2b3, eFIe1, eHI1t,
+	eBQIC, ebx0b,
+	evELW, eSyLh,
+	eXXNV, ev952,
+	emn3l, ekl0f,
+	ejpRc, en6X9,
+	elMxU, exoJj,
+	eZAGb, eZg0f,
+	ev9To, eiXpt,
+	eC5r5, ezFW3, eM0Xf, eauiu, e9pmO, eADCV,
+	eaHlJ, eQIVf,
+	ewmpz, e5ziO,
+	eJXVW, edUIM,
+	ebz8o, ej4kQ,
+	eJeXg, eLM1W,
+	eMiiu, es0vD,
+	eAJj7, egKmT,
+	e9psC, eJWfy,
+	eEGvH, eY3hM,
+	eCwgm, eV8Gq,
+	eka5h, ebnAr,
+	eB6sJ, e2Q5c,
+	eGUFS, eGLBK,
+	eNc2n, elNa6,
+	e7rIK, epZwF,
+	eQIhD, eENO3,
+	ebs7j, e6ISu,
+	ehELB, e9mfk,
+	eLkwg, e0Cpu,
+	eSXgS, eZ5fo,
+	ehYXM, eqguI, eF9TH,
+	e4Q7e, eDiTU, eILCW,
+	eqhEF, eUeOk, eedmk,
+	eyWym, eS9qt, eAv57,
+	elMyZ, emVMh, e6q1A,
+	erAyY, emGHR, edYRb,
+	e6Juc,
+	eYZli, eaisu,
+	eNE3H, eTc5Z, efv7C, eZTBL, ePgf4,
+	ebzSv, ewo4C, eOOqS,
+	eejAq, e0uBK, eyF5B,
+	eo2vR, esWyL, e2jEL,
+	ehgdi, emZNF, eSx7V, eLNdx,
+	eOQS9, eIuBJ, eWZRt,
+	esvyc, enwVy, eNT7n, eLYnF,
+	eSgL4, ewSSs, e2fUx,
+	e3rqB, eoZgY, eQVzP, ei7CH, eU55S,
+	erK4i, euVue, ezGwV,
+	eAtsB, ev1zG, eUbYz, e5fsH, e6ivF,
+	esg4R, e64kD, eO9qz,
+	efr8i, eKdaJ, elFAN, eNBWb,
+	e4kHa, ezXmC, elZN7,
+	eV9DU, eP0Q7, eeatW, eJnDI,
+	er1Ww, esj2N, e4E4E,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	e2RdY, eyrNJ, eEaNl,
+	eZ79p, eh9Dt,
+	edupz, eSRbt, ehikn,
+	ePcjR, e3Nua, eRcDF,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	eQjGp, ebSjN, et9qY, er304, enB3K,
+	eReUO, eXU9n,
+	eKdnU, eAKu8, eMMoB, eFFwc, eSctn, eFG6D,
+	em2Nd, exm2j,
+	eBuI8, eToAc, ewdmb, eA3hk, eoWjz, e8BqO, eGA4E,
+	e4VYv, ebSZV,
+	eYTxe, e2OzM, eMCw0, ef41a, eKiQR,
+	eQSa9, eWxwN,
+	eSIGQ, efTwL, ekKR6, eBouI, eCwW9, eY1KV,
+	e2qIH, ezPr3,
+	eWM57, eV1AU, ecYLE,
+	eC0Us, eavPY,
+	e7oAY, ekdNp, eVuNU, eXtWT, eS9qX, ek4tF, ejRR8, eRse8, ewJqL, eDCZy,
+	e8nzZ, eAE9o,
+	eSgG8, eqUNL, eTQ2c, eGnb4, e7C6b,
+	eS0pI, enjLW,
+	e3D9M, e6L9W,
+	eAP3v, eOEdd smithy.SchemaExtensions
+
+var i2M8p = n("AddCustomRoutingEndpoints")
+var iPfpS = n("AddEndpoints")
+var iUDXV = n("AdvertiseByoipCidr")
+var ipG0v = n("AllowCustomRoutingTraffic")
+var i4R64 = n("CreateAccelerator")
+var iP8rI = n("CreateCrossAccountAttachment")
+var iEBvX = n("CreateCustomRoutingAccelerator")
+var ij5Cu = n("CreateCustomRoutingEndpointGroup")
+var ikRHk = n("CreateCustomRoutingListener")
+var i199H = n("CreateEndpointGroup")
+var iFJTQ = n("CreateListener")
+var ilM6N = n("DeleteAccelerator")
+var ieeFP = n("DeleteCrossAccountAttachment")
+var io0U2 = n("DeleteCustomRoutingAccelerator")
+var i1qjz = n("DeleteCustomRoutingEndpointGroup")
+var iZLCK = n("DeleteCustomRoutingListener")
+var ix4Kn = n("DeleteEndpointGroup")
+var idpYP = n("DeleteListener")
+var i3qPr = n("DenyCustomRoutingTraffic")
+var ihjfB = n("DeprovisionByoipCidr")
+var i7GOb = n("DescribeAccelerator")
+var iKi05 = n("DescribeAcceleratorAttributes")
+var iUVR5 = n("DescribeCrossAccountAttachment")
+var iQCi1 = n("DescribeCustomRoutingAccelerator")
+var iZsyL = n("DescribeCustomRoutingAcceleratorAttributes")
+var irqLX = n("DescribeCustomRoutingEndpointGroup")
+var i7e0G = n("DescribeCustomRoutingListener")
+var ifpjR = n("DescribeEndpointGroup")
+var iKTxn = n("DescribeListener")
+var i9Dn5 = n("ListAccelerators")
+var iMuqX = n("ListByoipCidrs")
+var iqyZI = n("ListCrossAccountAttachments")
+var ijc5Q = n("ListCrossAccountResourceAccounts")
+var iX2Ut = n("ListCrossAccountResources")
+var i9U8H = n("ListCustomRoutingAccelerators")
+var iR0Xk = n("ListCustomRoutingEndpointGroups")
+var iDOGF = n("ListCustomRoutingListeners")
+var iOqhz = n("ListCustomRoutingPortMappings")
+var iggwT = n("ListCustomRoutingPortMappingsByDestination")
+var i2a5W = n("ListEndpointGroups")
+var iceym = n("ListListeners")
+var iM9Sf = n("ListTagsForResource")
+var i6oeH = n("ProvisionByoipCidr")
+var iAoQw = n("RemoveCustomRoutingEndpoints")
+var inleA = n("RemoveEndpoints")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var it4sD = n("UpdateAccelerator")
+var iQS4F = n("UpdateAcceleratorAttributes")
+var i9ZeO = n("UpdateCrossAccountAttachment")
+var i9lYW = n("UpdateCustomRoutingAccelerator")
+var iXiFy = n("UpdateCustomRoutingAcceleratorAttributes")
+var i0qpx = n("UpdateCustomRoutingListener")
+var iAc40 = n("UpdateEndpointGroup")
+var iKT3V = n("UpdateListener")
+var ics8d = n("WithdrawByoipCidr")
+var ixaDv = n("GlobalAccelerator_V20180706")
+var ipSBg = n("Accelerator")
+var iuJa2 = n("AcceleratorAttributes")
+var i4rRZ = n("AcceleratorEvent")
+var iCQoV = n("AcceleratorEvents")
+var ieNHR = n("AcceleratorNotDisabledException")
+var irhta = n("AcceleratorNotFoundException")
+var iTG9K = n("Accelerators")
+var i7yEr = n("AcceleratorStatus")
+var irhKV = n("AccessDeniedException")
+var iaP7m = n("AssociatedEndpointGroupFoundException")
+var iOk6V = n("AssociatedListenerFoundException")
+var iZZRW = n("Attachment")
+var iE2xK = n("AttachmentName")
+var iYmvy = n("AttachmentNotFoundException")
+var iUkqy = n("Attachments")
+var i4vtH = n("AwsAccountId")
+var ih25d = n("AwsAccountIds")
+var it2b0 = n("ByoipCidr")
+var iYGLp = n("ByoipCidrEvent")
+var irEQZ = n("ByoipCidrEvents")
+var iE4hZ = n("ByoipCidrNotFoundException")
+var iyG1l = n("ByoipCidrs")
+var iT77O = n("ByoipCidrState")
+var iQLKL = n("CidrAuthorizationContext")
+var iQhtv = n("ClientAffinity")
+var irXRE = n("ConflictException")
+var iWPyU = n("CrossAccountResource")
+var iDg5F = n("CrossAccountResources")
+var itXDF = n("CustomRoutingAccelerator")
+var i7wP6 = n("CustomRoutingAcceleratorAttributes")
+var ilMsG = n("CustomRoutingAccelerators")
+var iVS8H = n("CustomRoutingAcceleratorStatus")
+var iUznB = n("CustomRoutingDestinationConfiguration")
+var i09QM = n("CustomRoutingDestinationConfigurations")
+var iEr3o = n("CustomRoutingDestinationDescription")
+var igigV = n("CustomRoutingDestinationDescriptions")
+var iRhoC = n("CustomRoutingDestinationTrafficState")
+var iXJWL = n("CustomRoutingEndpointConfiguration")
+var icKxt = n("CustomRoutingEndpointConfigurations")
+var iNlBM = n("CustomRoutingEndpointDescription")
+var idBvZ = n("CustomRoutingEndpointDescriptions")
+var ihF0n = n("CustomRoutingEndpointGroup")
+var ipBQy = n("CustomRoutingEndpointGroups")
+var izqFo = n("CustomRoutingListener")
+var ivUO1 = n("CustomRoutingListeners")
+var iB2h7 = n("CustomRoutingProtocol")
+var iuxCX = n("CustomRoutingProtocols")
+var iT9uW = n("DestinationAddresses")
+var i3QUm = n("DestinationPortMapping")
+var iSocd = n("DestinationPortMappings")
+var ii0Jw = n("DestinationPorts")
+var iVFoh = n("EndpointAlreadyExistsException")
+var i12UY = n("EndpointConfiguration")
+var ioMwg = n("EndpointConfigurations")
+var irgF3 = n("EndpointDescription")
+var iZ4cL = n("EndpointDescriptions")
+var iqtNr = n("EndpointGroup")
+var iplJ3 = n("EndpointGroupAlreadyExistsException")
+var i93LL = n("EndpointGroupNotFoundException")
+var iMaef = n("EndpointGroups")
+var irkb6 = n("EndpointIdentifier")
+var iRXaF = n("EndpointIdentifiers")
+var ikghw = n("EndpointIds")
+var ifai7 = n("EndpointNotFoundException")
+var iBh98 = n("EndpointWeight")
+var iuPT3 = n("ErrorMessage")
+var i5M8p = n("GenericBoolean")
+var iLQh6 = n("GenericString")
+var isde6 = n("HealthCheckIntervalSeconds")
+var iPVHI = n("HealthCheckPath")
+var iIAjD = n("HealthCheckPort")
+var iRHem = n("HealthCheckProtocol")
+var ikKTd = n("HealthState")
+var ieXvk = n("IdempotencyToken")
+var iP7Li = n("IncorrectCidrStateException")
+var ioRfl = n("InternalServiceErrorException")
+var iUyIE = n("InvalidArgumentException")
+var i5b4x = n("InvalidNextTokenException")
+var icf16 = n("InvalidPortRangeException")
+var io9yo = n("IpAddress")
+var iQSpa = n("IpAddressDetail")
+var i3Mlf = n("IpAddressDetails")
+var irLwn = n("IpAddresses")
+var ieRz9 = n("IpAddressFamily")
+var i13cx = n("IpAddressType")
+var i80fg = n("IpSet")
+var iNODY = n("IpSets")
+var ieC8n = n("LimitExceededException")
+var i4c1m = n("Listener")
+var iB0BR = n("ListenerNotFoundException")
+var irk4k = n("Listeners")
+var iXYwW = n("MaxResults")
+var ioutq = n("NetworkZone")
+var i6RvS = n("PortMapping")
+var im9Hl = n("PortMappings")
+var iVCU9 = n("PortMappingsMaxResults")
+var i6r39 = n("PortNumber")
+var irZJy = n("PortOverride")
+var itgAl = n("PortOverrides")
+var i6b0Q = n("PortRange")
+var iehCT = n("PortRanges")
+var iC9ZA = n("Principal")
+var iJbPr = n("Principals")
+var ifxsP = n("Protocol")
+var ivSn0 = n("Protocols")
+var iUqyo = n("Resource")
+var iL3Ec = n("ResourceArn")
+var isDox = n("Resources")
+var if2Kr = n("SocketAddress")
+var ihfAz = n("SocketAddresses")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iZ7sN = n("TagKeys")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var iNQ2Z = n("ThresholdCount")
+var inIVj = n("Timestamp")
+var iVnaj = n("TrafficDialPercentage")
+var iP3DZ = n("TransactionInProgressException")
+var iI8Ya = n("AddCustomRoutingEndpointsRequest")
+var iwwYt = n("AddCustomRoutingEndpointsResponse")
+var iYapL = n("AddEndpointsRequest")
+var iFslG = n("AddEndpointsResponse")
+var ikb9f = n("AdvertiseByoipCidrRequest")
+var iQr7G = n("AdvertiseByoipCidrResponse")
+var iD2UZ = n("AllowCustomRoutingTrafficRequest")
+var iJD8i = n("CreateAcceleratorRequest")
+var iYhzt = n("CreateAcceleratorResponse")
+var iIkbV = n("CreateCrossAccountAttachmentRequest")
+var iplrt = n("CreateCrossAccountAttachmentResponse")
+var iDtpJ = n("CreateCustomRoutingAcceleratorRequest")
+var ithEg = n("CreateCustomRoutingAcceleratorResponse")
+var ietuL = n("CreateCustomRoutingEndpointGroupRequest")
+var ihhe3 = n("CreateCustomRoutingEndpointGroupResponse")
+var iMtSB = n("CreateCustomRoutingListenerRequest")
+var i4O56 = n("CreateCustomRoutingListenerResponse")
+var itQjO = n("CreateEndpointGroupRequest")
+var iSoar = n("CreateEndpointGroupResponse")
+var ia1Iv = n("CreateListenerRequest")
+var iBQIC = n("CreateListenerResponse")
+var ivELW = n("DeleteAcceleratorRequest")
+var iXXNV = n("DeleteCrossAccountAttachmentRequest")
+var imn3l = n("DeleteCustomRoutingAcceleratorRequest")
+var ijpRc = n("DeleteCustomRoutingEndpointGroupRequest")
+var ilMxU = n("DeleteCustomRoutingListenerRequest")
+var iZAGb = n("DeleteEndpointGroupRequest")
+var iv9To = n("DeleteListenerRequest")
+var iC5r5 = n("DenyCustomRoutingTrafficRequest")
+var iaHlJ = n("DeprovisionByoipCidrRequest")
+var iwmpz = n("DeprovisionByoipCidrResponse")
+var iJXVW = n("DescribeAcceleratorAttributesRequest")
+var ibz8o = n("DescribeAcceleratorAttributesResponse")
+var iJeXg = n("DescribeAcceleratorRequest")
+var iMiiu = n("DescribeAcceleratorResponse")
+var iAJj7 = n("DescribeCrossAccountAttachmentRequest")
+var i9psC = n("DescribeCrossAccountAttachmentResponse")
+var iEGvH = n("DescribeCustomRoutingAcceleratorAttributesRequest")
+var iCwgm = n("DescribeCustomRoutingAcceleratorAttributesResponse")
+var ika5h = n("DescribeCustomRoutingAcceleratorRequest")
+var iB6sJ = n("DescribeCustomRoutingAcceleratorResponse")
+var iGUFS = n("DescribeCustomRoutingEndpointGroupRequest")
+var iNc2n = n("DescribeCustomRoutingEndpointGroupResponse")
+var i7rIK = n("DescribeCustomRoutingListenerRequest")
+var iQIhD = n("DescribeCustomRoutingListenerResponse")
+var ibs7j = n("DescribeEndpointGroupRequest")
+var ihELB = n("DescribeEndpointGroupResponse")
+var iLkwg = n("DescribeListenerRequest")
+var iSXgS = n("DescribeListenerResponse")
+var ihYXM = n("ListAcceleratorsRequest")
+var i4Q7e = n("ListAcceleratorsResponse")
+var iqhEF = n("ListByoipCidrsRequest")
+var iyWym = n("ListByoipCidrsResponse")
+var ilMyZ = n("ListCrossAccountAttachmentsRequest")
+var irAyY = n("ListCrossAccountAttachmentsResponse")
+var i6Juc = n("ListCrossAccountResourceAccountsRequest")
+var iYZli = n("ListCrossAccountResourceAccountsResponse")
+var iNE3H = n("ListCrossAccountResourcesRequest")
+var ibzSv = n("ListCrossAccountResourcesResponse")
+var iejAq = n("ListCustomRoutingAcceleratorsRequest")
+var io2vR = n("ListCustomRoutingAcceleratorsResponse")
+var ihgdi = n("ListCustomRoutingEndpointGroupsRequest")
+var iOQS9 = n("ListCustomRoutingEndpointGroupsResponse")
+var isvyc = n("ListCustomRoutingListenersRequest")
+var iSgL4 = n("ListCustomRoutingListenersResponse")
+var i3rqB = n("ListCustomRoutingPortMappingsByDestinationRequest")
+var irK4i = n("ListCustomRoutingPortMappingsByDestinationResponse")
+var iAtsB = n("ListCustomRoutingPortMappingsRequest")
+var isg4R = n("ListCustomRoutingPortMappingsResponse")
+var ifr8i = n("ListEndpointGroupsRequest")
+var i4kHa = n("ListEndpointGroupsResponse")
+var iV9DU = n("ListListenersRequest")
+var ir1Ww = n("ListListenersResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var i2RdY = n("ProvisionByoipCidrRequest")
+var iZ79p = n("ProvisionByoipCidrResponse")
+var idupz = n("RemoveCustomRoutingEndpointsRequest")
+var iPcjR = n("RemoveEndpointsRequest")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iQjGp = n("UpdateAcceleratorAttributesRequest")
+var iReUO = n("UpdateAcceleratorAttributesResponse")
+var iKdnU = n("UpdateAcceleratorRequest")
+var im2Nd = n("UpdateAcceleratorResponse")
+var iBuI8 = n("UpdateCrossAccountAttachmentRequest")
+var i4VYv = n("UpdateCrossAccountAttachmentResponse")
+var iYTxe = n("UpdateCustomRoutingAcceleratorAttributesRequest")
+var iQSa9 = n("UpdateCustomRoutingAcceleratorAttributesResponse")
+var iSIGQ = n("UpdateCustomRoutingAcceleratorRequest")
+var i2qIH = n("UpdateCustomRoutingAcceleratorResponse")
+var iWM57 = n("UpdateCustomRoutingListenerRequest")
+var iC0Us = n("UpdateCustomRoutingListenerResponse")
+var i7oAY = n("UpdateEndpointGroupRequest")
+var i8nzZ = n("UpdateEndpointGroupResponse")
+var iSgG8 = n("UpdateListenerRequest")
+var iS0pI = n("UpdateListenerResponse")
+var i3D9M = n("WithdrawByoipCidrRequest")
+var iAP3v = n("WithdrawByoipCidrResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+
+var mpSBg = lh(&hpSBg, &svnxg, &sGA0D, &s1NJE, &s1WT8, &seWI1, &sYuLl, &srB07, &sNk0h, &sWivc, &sLMbq, &sOO0D)
+var muJa2 = l(&scZDU, &s6ZFD, &stQlr)
+var m4rRZ = l(&sYvrc, &sF4xo)
+var mCQoV = l(&sNyw0)
+var meNHR = l(&sNEEv)
+var mrhta = l(&s66wW)
+var mTG9K = l(&sf0ll)
+var m7yEr = l(&sAwiR, &sa9Zm)
+var mrhKV = l(&sxSnA)
+var maP7m = l(&shSDw)
+var mOk6V = l(&sfkMB)
+var mZZRW = l(&sjJwV, &sKkdC, &sKsBJ, &sF9Oj, &sLmKp, &suH85)
+var mYmvy = l(&s5SEl)
+var mUkqy = l(&sKZOl)
+var mh25d = l(&sMdmI)
+var mt2b0 = l(&sglN8, &sza0c, &sqxtk)
+var mYGLp = l(&sa5PJ, &sU0YN)
+var mrEQZ = l(&spgFD)
+var mE4hZ = l(&sD0Lg)
+var myG1l = l(&s5PrX)
+var mT77O = lh(&hT77O, &s4Lt5, &sZzlz, &sH048, &sD9cd, &sumoL, &sh9if, &spEKP, &sxOrz, &soSXg, &s0Yfn, &sIKpF)
+var mQLKL = l(&sotXB, &sLoiy)
+var mQhtv = l(&sC5sA, &sftuR)
+var mrXRE = l(&sNc7w)
+var mWPyU = l(&sjxwA, &scwzu, &sI2rj)
+var mDg5F = l(&sTdGr)
+var mtXDF = lh(&htXDF, &sAvcp, &s0AmO, &sVwIH, &shzRg, &s2mcg, &s7hNM, &sIU8q, &sCMtb, &ssGCi)
+var m7wP6 = l(&sAded, &sGeHX, &sZsF7)
+var mlMsG = l(&sQ4kp)
+var mVS8H = l(&sxKqq, &skakK)
+var mUznB = l(&ssFC0, &sJRCO, &sn6HT)
+var m09QM = l(&sVC60)
+var mEr3o = l(&sTRlh, &sEULU, &siD1q)
+var mgigV = l(&sUKgd)
+var mRhoC = l(&sztby, &sTdlm)
+var mXJWL = l(&ss37y, &sjsXQ)
+var mcKxt = l(&suG7G)
+var mNlBM = l(&sZcoI)
+var mdBvZ = l(&srUnP)
+var mhF0n = l(&sCmqR, &sFHO9, &sf5x6, &suIyh)
+var mpBQy = l(&s7k4s)
+var mzqFo = l(&swkMg, &sgLdA)
+var mvUO1 = l(&s2Wso)
+var mB2h7 = l(&s67ni, &sRsJj)
+var muxCX = l(&s4Cxc)
+var mT9uW = l(&sES6J)
+var m3QUm = l(&sx6CW, &siIhG, &s0SBH, &soKQo, &sBJ5M, &s4Pwb, &sWctA, &sqUxU)
+var mSocd = l(&sDmAF)
+var mi0Jw = l(&sZQLG)
+var mVFoh = l(&sbx6a)
+var m12UY = l(&smIJt, &saMKr, &s1lqR, &sbFDF)
+var moMwg = l(&sNdfP)
+var mrgF3 = l(&sDKgX, &s5WEf, &sjGD6, &sCcd2, &s3qRy)
+var mZ4cL = l(&s9Bp8)
+var mqtNr = lh(&hqtNr, &sMyOE, &slEKM, &skVV4, &stA2P, &s6LlN, &saMVr, &sZr06, &sNIt2, &sWOQp, &syTea)
+var mplJ3 = l(&sMICs)
+var m93LL = l(&snGe9)
+var mMaef = l(&sHbgR)
+var mrkb6 = l(&sF5ab, &ssYoE)
+var mRXaF = l(&s8ky0)
+var mkghw = l(&ssLGT)
+var mfai7 = l(&sXzQC)
+var mRHem = l(&szAzu, &s8WO1, &sVPWh)
+var mkKTd = l(&ssZYh, &srTEB, &sByqI)
+var mP7Li = l(&s0ozN)
+var moRfl = l(&stzui)
+var mUyIE = l(&saPvg)
+var m5b4x = l(&sWWNk)
+var mcf16 = l(&sldcR)
+var mQSpa = l(&s1RF3, &sTF4R)
+var m3Mlf = l(&sG0PJ)
+var mrLwn = l(&s81Dj)
+var meRz9 = l(&sb2V9, &sgFms)
+var m13cx = l(&sl5bP, &sioLC)
+var m80fg = l(&s4BzJ, &sGeGB, &sDnPi, &sPvoU)
+var mNODY = l(&sFTMY)
+var meC8n = l(&sSrIW)
+var m4c1m = l(&sQ7Mo, &scqgP, &sSdMs, &shV0K)
+var mB0BR = l(&sVfnd)
+var mrk4k = l(&sNF1J)
+var m6RvS = l(&sWFIX, &stgic, &scdpB, &sJmpg, &sKV7R, &s3MKX)
+var mm9Hl = l(&sCHAS)
+var mrZJy = l(&semWY, &stHee)
+var mtgAl = l(&svhts)
+var m6b0Q = l(&srQdd, &s6iGQ)
+var mehCT = l(&sLUWN)
+var mJbPr = l(&sBTl3)
+var mfxsP = l(&sSlpk, &shKtf)
+var mvSn0 = l(&sEZvk)
+var mUqyo = l(&sX2al, &sdsHu, &sFYN0)
+var msDox = l(&snxlv)
+var mf2Kr = l(&ses7N, &sPzGD)
+var mhfAz = l(&sufva)
+var m40B7 = l(&stmIz, &sevSQ)
+var mZ7sN = l(&sliN7)
+var moKcR = l(&sgBAt)
+var mP3DZ = l(&sAtKZ)
+var mI8Ya = l(&sfQDt, &sV4G4)
+var mwwYt = l(&sMsFM, &sgeZI)
+var mYapL = l(&se6XM, &svh1H)
+var mFslG = l(&s4R1I, &smccg)
+var mkb9f = l(&sbt2h)
+var mQr7G = l(&snD67)
+var mD2UZ = l(&sBFhp, &sqGDC, &sdlA4, &smA5v, &sB38o)
+var mJD8i = l(&sJxUx, &sQZbp, &sWexk, &s86dU, &sLzH5, &se8sg)
+var mYhzt = l(&soWDm)
+var mIkbV = l(&sAD7s, &sTAVI, &sVxO8, &s9UKY, &sdmt9)
+var mplrt = l(&sxXYM)
+var mDtpJ = l(&sQ6g0, &sqw0B, &s2pRj, &shbmw, &sHbjH, &stZek)
+var mthEg = l(&sNdRe)
+var metuL = l(&sWnfH, &sHfT3, &swUFV, &sWZgC)
+var mhhe3 = l(&sgEQA)
+var mMtSB = l(&s1BJy, &sviyt, &sLVZv)
+var m4O56 = l(&skyGJ)
+var mtQjO = lh(&htQjO, &scmYV, &sMND8, &srKOs, &sghW1, &sH5ty, &syzY8, &soA9L, &slHog, &s5yXZ, &s89MQ, &sLnBa)
+var mSoar = l(&sQbFV)
+var ma1Iv = l(&s4d6u, &suvRg, &sp2b3, &sFIe1, &sHI1t)
+var mBQIC = l(&sbx0b)
+var mvELW = l(&sSyLh)
+var mXXNV = l(&sv952)
+var mmn3l = l(&skl0f)
+var mjpRc = l(&sn6X9)
+var mlMxU = l(&sxoJj)
+var mZAGb = l(&sZg0f)
+var mv9To = l(&siXpt)
+var mC5r5 = l(&szFW3, &sM0Xf, &sauiu, &s9pmO, &sADCV)
+var maHlJ = l(&sQIVf)
+var mwmpz = l(&s5ziO)
+var mJXVW = l(&sdUIM)
+var mbz8o = l(&sj4kQ)
+var mJeXg = l(&sLM1W)
+var mMiiu = l(&ss0vD)
+var mAJj7 = l(&sgKmT)
+var m9psC = l(&sJWfy)
+var mEGvH = l(&sY3hM)
+var mCwgm = l(&sV8Gq)
+var mka5h = l(&sbnAr)
+var mB6sJ = l(&s2Q5c)
+var mGUFS = l(&sGLBK)
+var mNc2n = l(&slNa6)
+var m7rIK = l(&spZwF)
+var mQIhD = l(&sENO3)
+var mbs7j = l(&s6ISu)
+var mhELB = l(&s9mfk)
+var mLkwg = l(&s0Cpu)
+var mSXgS = l(&sZ5fo)
+var mhYXM = l(&sqguI, &sF9TH)
+var m4Q7e = l(&sDiTU, &sILCW)
+var mqhEF = l(&sUeOk, &sedmk)
+var myWym = l(&sS9qt, &sAv57)
+var mlMyZ = l(&smVMh, &s6q1A)
+var mrAyY = l(&smGHR, &sdYRb)
+var mYZli = l(&saisu)
+var mNE3H = l(&sTc5Z, &sfv7C, &sZTBL, &sPgf4)
+var mbzSv = l(&swo4C, &sOOqS)
+var mejAq = l(&s0uBK, &syF5B)
+var mo2vR = l(&ssWyL, &s2jEL)
+var mhgdi = l(&smZNF, &sSx7V, &sLNdx)
+var mOQS9 = l(&sIuBJ, &sWZRt)
+var msvyc = l(&snwVy, &sNT7n, &sLYnF)
+var mSgL4 = l(&swSSs, &s2fUx)
+var m3rqB = l(&soZgY, &sQVzP, &si7CH, &sU55S)
+var mrK4i = l(&suVue, &szGwV)
+var mAtsB = l(&sv1zG, &sUbYz, &s5fsH, &s6ivF)
+var msg4R = l(&s64kD, &sO9qz)
+var mfr8i = l(&sKdaJ, &slFAN, &sNBWb)
+var m4kHa = l(&szXmC, &slZN7)
+var mV9DU = l(&sP0Q7, &seatW, &sJnDI)
+var mr1Ww = l(&ssj2N, &s4E4E)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var m2RdY = l(&syrNJ, &sEaNl)
+var mZ79p = l(&sh9Dt)
+var mdupz = l(&sSRbt, &shikn)
+var mPcjR = l(&s3Nua, &sRcDF)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mQjGp = l(&sbSjN, &st9qY, &sr304, &snB3K)
+var mReUO = l(&sXU9n)
+var mKdnU = l(&sAKu8, &sMMoB, &sFFwc, &sSctn, &sFG6D)
+var mm2Nd = l(&sxm2j)
+var mBuI8 = l(&sToAc, &swdmb, &sA3hk, &soWjz, &s8BqO, &sGA4E)
+var m4VYv = l(&sbSZV)
+var mYTxe = l(&s2OzM, &sMCw0, &sf41a, &sKiQR)
+var mQSa9 = l(&sWxwN)
+var mSIGQ = l(&sfTwL, &skKR6, &sBouI, &sCwW9, &sY1KV)
+var m2qIH = l(&szPr3)
+var mWM57 = l(&sV1AU, &scYLE)
+var mC0Us = l(&savPY)
+var m7oAY = lh(&h7oAY, &skdNp, &sVuNU, &sXtWT, &sS9qX, &sk4tF, &sjRR8, &sRse8, &swJqL, &sDCZy)
+var m8nzZ = l(&sAE9o)
+var mSgG8 = l(&sqUNL, &sTQ2c, &sGnb4, &s7C6b)
+var mS0pI = l(&snjLW)
+var m3D9M = l(&s6L9W)
+var mAP3v = l(&sOEdd)
+
+var hpSBg = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	8, 2, 0, 0, 0, 6, 0, 0, 0, 4, 1, 3, 0, 0, 9, 0, 0, 0, 0, 0, 0, 7, 10, 5,
+	0, 0, 0, 0, 0, 0, 11, 0,
+}}
+var hT77O = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 11, 0, 0, 3, 1, 0, 9, 6, 0, 2, 0, 0, 10, 0, 4, 5,
+	0, 7, 0, 0, 0, 0, 8, 0,
+}}
+var htXDF = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	3, 0, 6, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 9, 0, 0, 0, 0, 0,
+	0, 0, 4, 5, 8, 1, 0, 0,
+}}
+var hqtNr = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 1, 0, 5, 6, 0, 2, 0, 0, 0, 3, 0, 0, 10, 0, 0, 0, 7, 0, 0, 0, 8, 0, 0,
+	9, 4, 0, 0, 0, 0, 0, 0,
+}}
+var htQjO = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 5, 6, 1, 2, 0, 0, 0, 0, 0, 0, 11, 0, 0, 0, 7, 0, 10, 0, 8, 0, 3,
+	9, 4, 0, 0, 0, 0, 0, 0,
+}}
+var h7oAY = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 1, 0, 4, 5, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 6, 0, 0, 0, 7, 0, 2,
+	8, 3, 0, 0, 0, 0, 0, 0,
+}}
+
+var s2M8p = s(&i2M8p, nil, nil, kO, &e2M8p)
+var sPfpS = s(&iPfpS, nil, nil, kO, &ePfpS)
+var sUDXV = s(&iUDXV, nil, nil, kO, &eUDXV)
+var spG0v = s(&ipG0v, nil, nil, kO, &epG0v)
+var s4R64 = s(&i4R64, nil, nil, kO, &e4R64)
+var sP8rI = s(&iP8rI, nil, nil, kO, &eP8rI)
+var sEBvX = s(&iEBvX, nil, nil, kO, &eEBvX)
+var sj5Cu = s(&ij5Cu, nil, nil, kO, &ej5Cu)
+var skRHk = s(&ikRHk, nil, nil, kO, &ekRHk)
+var s199H = s(&i199H, nil, nil, kO, &e199H)
+var sFJTQ = s(&iFJTQ, nil, nil, kO, &eFJTQ)
+var slM6N = s(&ilM6N, nil, nil, kO, &elM6N)
+var seeFP = s(&ieeFP, nil, nil, kO, &eeeFP)
+var so0U2 = s(&io0U2, nil, nil, kO, &eo0U2)
+var s1qjz = s(&i1qjz, nil, nil, kO, &e1qjz)
+var sZLCK = s(&iZLCK, nil, nil, kO, &eZLCK)
+var sx4Kn = s(&ix4Kn, nil, nil, kO, &ex4Kn)
+var sdpYP = s(&idpYP, nil, nil, kO, &edpYP)
+var s3qPr = s(&i3qPr, nil, nil, kO, &e3qPr)
+var shjfB = s(&ihjfB, nil, nil, kO, &ehjfB)
+var s7GOb = s(&i7GOb, nil, nil, kO, &e7GOb)
+var sKi05 = s(&iKi05, nil, nil, kO, &eKi05)
+var sUVR5 = s(&iUVR5, nil, nil, kO, &eUVR5)
+var sQCi1 = s(&iQCi1, nil, nil, kO, &eQCi1)
+var sZsyL = s(&iZsyL, nil, nil, kO, &eZsyL)
+var srqLX = s(&irqLX, nil, nil, kO, &erqLX)
+var s7e0G = s(&i7e0G, nil, nil, kO, &e7e0G)
+var sfpjR = s(&ifpjR, nil, nil, kO, &efpjR)
+var sKTxn = s(&iKTxn, nil, nil, kO, &eKTxn)
+var s9Dn5 = s(&i9Dn5, nil, nil, kO, &e9Dn5)
+var sMuqX = s(&iMuqX, nil, nil, kO, &eMuqX)
+var sqyZI = s(&iqyZI, nil, nil, kO, &eqyZI)
+var sjc5Q = s(&ijc5Q, nil, nil, kO, &ejc5Q)
+var sX2Ut = s(&iX2Ut, nil, nil, kO, &eX2Ut)
+var s9U8H = s(&i9U8H, nil, nil, kO, &e9U8H)
+var sR0Xk = s(&iR0Xk, nil, nil, kO, &eR0Xk)
+var sDOGF = s(&iDOGF, nil, nil, kO, &eDOGF)
+var sOqhz = s(&iOqhz, nil, nil, kO, &eOqhz)
+var sggwT = s(&iggwT, nil, nil, kO, &eggwT)
+var s2a5W = s(&i2a5W, nil, nil, kO, &e2a5W)
+var sceym = s(&iceym, nil, nil, kO, &eceym)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var s6oeH = s(&i6oeH, nil, nil, kO, &e6oeH)
+var sAoQw = s(&iAoQw, nil, nil, kO, &eAoQw)
+var snleA = s(&inleA, nil, nil, kO, &enleA)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var st4sD = s(&it4sD, nil, nil, kO, &et4sD)
+var sQS4F = s(&iQS4F, nil, nil, kO, &eQS4F)
+var s9ZeO = s(&i9ZeO, nil, nil, kO, &e9ZeO)
+var s9lYW = s(&i9lYW, nil, nil, kO, &e9lYW)
+var sXiFy = s(&iXiFy, nil, nil, kO, &eXiFy)
+var s0qpx = s(&i0qpx, nil, nil, kO, &e0qpx)
+var sAc40 = s(&iAc40, nil, nil, kO, &eAc40)
+var sKT3V = s(&iKT3V, nil, nil, kO, &eKT3V)
+var scs8d = s(&ics8d, nil, nil, kO, &ecs8d)
+var sxaDv = s(&ixaDv, nil, nil, kV, &exaDv)
+var spSBg = s(&ipSBg, &mpSBg, nil, kT, &epSBg)
+var svnxg = f("AcceleratorArn", &iLQh6, nil, nil, ks, &evnxg)
+var sGA0D = f("Name", &iLQh6, nil, nil, ks, &eGA0D)
+var s1NJE = f("IpAddressType", &i13cx, &m13cx, nil, ke, &e1NJE)
+var s1WT8 = f("Enabled", &i5M8p, nil, nil, kz, &e1WT8)
+var seWI1 = f("IpSets", &iNODY, &mNODY, nil, kL, &eeWI1)
+var sYuLl = f("DnsName", &iLQh6, nil, nil, ks, &eYuLl)
+var srB07 = f("Status", &i7yEr, &m7yEr, nil, ke, &erB07)
+var sNk0h = f("CreatedTime", &inIVj, nil, nil, kt, &eNk0h)
+var sWivc = f("LastModifiedTime", &inIVj, nil, nil, kt, &eWivc)
+var sLMbq = f("DualStackDnsName", &iLQh6, nil, nil, ks, &eLMbq)
+var sOO0D = f("Events", &iCQoV, &mCQoV, nil, kL, &eOO0D)
+var suJa2 = s(&iuJa2, &muJa2, nil, kT, &euJa2)
+var scZDU = f("FlowLogsEnabled", &i5M8p, nil, nil, kz, &ecZDU)
+var s6ZFD = f("FlowLogsS3Bucket", &iLQh6, nil, nil, ks, &e6ZFD)
+var stQlr = f("FlowLogsS3Prefix", &iLQh6, nil, nil, ks, &etQlr)
+var s4rRZ = s(&i4rRZ, &m4rRZ, nil, kT, &e4rRZ)
+var sYvrc = f("Message", &iLQh6, nil, nil, ks, &eYvrc)
+var sF4xo = f("Timestamp", &inIVj, nil, nil, kt, &eF4xo)
+var sCQoV = s(&iCQoV, &mCQoV, nil, kL, &eCQoV)
+var sNyw0 = f("member", &i4rRZ, &m4rRZ, nil, kT, &eNyw0)
+var seNHR = s(&ieNHR, &meNHR, &t1, kT, &eeNHR)
+var sNEEv = f("Message", &iuPT3, nil, nil, ks, &eNEEv)
+var srhta = s(&irhta, &mrhta, &t2, kT, &erhta)
+var s66wW = f("Message", &iuPT3, nil, nil, ks, &e66wW)
+var sTG9K = s(&iTG9K, &mTG9K, nil, kL, &eTG9K)
+var sf0ll = f("member", &ipSBg, &mpSBg, nil, kT, &ef0ll)
+var s7yEr = s(&i7yEr, &m7yEr, nil, ke, &e7yEr)
+var sAwiR = f("DEPLOYED", &pUnit, nil, nil, kT, &eAwiR)
+var sa9Zm = f("IN_PROGRESS", &pUnit, nil, nil, kT, &ea9Zm)
+var srhKV = s(&irhKV, &mrhKV, &t3, kT, &erhKV)
+var sxSnA = f("Message", &iuPT3, nil, nil, ks, &exSnA)
+var saP7m = s(&iaP7m, &maP7m, &t1, kT, &eaP7m)
+var shSDw = f("Message", &iuPT3, nil, nil, ks, &ehSDw)
+var sOk6V = s(&iOk6V, &mOk6V, &t1, kT, &eOk6V)
+var sfkMB = f("Message", &iuPT3, nil, nil, ks, &efkMB)
+var sZZRW = s(&iZZRW, &mZZRW, nil, kT, &eZZRW)
+var sjJwV = f("AttachmentArn", &iLQh6, nil, nil, ks, &ejJwV)
+var sKkdC = f("Name", &iE2xK, nil, nil, ks, &eKkdC)
+var sKsBJ = f("Principals", &iJbPr, &mJbPr, nil, kL, &eKsBJ)
+var sF9Oj = f("Resources", &isDox, &msDox, nil, kL, &eF9Oj)
+var sLmKp = f("LastModifiedTime", &inIVj, nil, nil, kt, &eLmKp)
+var suH85 = f("CreatedTime", &inIVj, nil, nil, kt, &euH85)
+var sE2xK = s(&iE2xK, nil, nil, ks, &eE2xK)
+var sYmvy = s(&iYmvy, &mYmvy, &t2, kT, &eYmvy)
+var s5SEl = f("Message", &iuPT3, nil, nil, ks, &e5SEl)
+var sUkqy = s(&iUkqy, &mUkqy, nil, kL, &eUkqy)
+var sKZOl = f("member", &iZZRW, &mZZRW, nil, kT, &eKZOl)
+var s4vtH = s(&i4vtH, nil, nil, ks, &e4vtH)
+var sh25d = s(&ih25d, &mh25d, nil, kL, &eh25d)
+var sMdmI = f("member", &i4vtH, nil, nil, ks, &eMdmI)
+var st2b0 = s(&it2b0, &mt2b0, nil, kT, &et2b0)
+var sglN8 = f("Cidr", &iLQh6, nil, nil, ks, &eglN8)
+var sza0c = f("State", &iT77O, &mT77O, nil, ke, &eza0c)
+var sqxtk = f("Events", &irEQZ, &mrEQZ, nil, kL, &eqxtk)
+var sYGLp = s(&iYGLp, &mYGLp, nil, kT, &eYGLp)
+var sa5PJ = f("Message", &iLQh6, nil, nil, ks, &ea5PJ)
+var sU0YN = f("Timestamp", &inIVj, nil, nil, kt, &eU0YN)
+var srEQZ = s(&irEQZ, &mrEQZ, nil, kL, &erEQZ)
+var spgFD = f("member", &iYGLp, &mYGLp, nil, kT, &epgFD)
+var sE4hZ = s(&iE4hZ, &mE4hZ, &t2, kT, &eE4hZ)
+var sD0Lg = f("Message", &iuPT3, nil, nil, ks, &eD0Lg)
+var syG1l = s(&iyG1l, &myG1l, nil, kL, &eyG1l)
+var s5PrX = f("member", &it2b0, &mt2b0, nil, kT, &e5PrX)
+var sT77O = s(&iT77O, &mT77O, nil, ke, &eT77O)
+var s4Lt5 = f("PENDING_PROVISIONING", &pUnit, nil, nil, kT, &e4Lt5)
+var sZzlz = f("READY", &pUnit, nil, nil, kT, &eZzlz)
+var sH048 = f("PENDING_ADVERTISING", &pUnit, nil, nil, kT, &eH048)
+var sD9cd = f("ADVERTISING", &pUnit, nil, nil, kT, &eD9cd)
+var sumoL = f("PENDING_WITHDRAWING", &pUnit, nil, nil, kT, &eumoL)
+var sh9if = f("PENDING_DEPROVISIONING", &pUnit, nil, nil, kT, &eh9if)
+var spEKP = f("DEPROVISIONED", &pUnit, nil, nil, kT, &epEKP)
+var sxOrz = f("FAILED_PROVISION", &pUnit, nil, nil, kT, &exOrz)
+var soSXg = f("FAILED_ADVERTISING", &pUnit, nil, nil, kT, &eoSXg)
+var s0Yfn = f("FAILED_WITHDRAW", &pUnit, nil, nil, kT, &e0Yfn)
+var sIKpF = f("FAILED_DEPROVISION", &pUnit, nil, nil, kT, &eIKpF)
+var sQLKL = s(&iQLKL, &mQLKL, nil, kT, &eQLKL)
+var sotXB = f("Message", &iLQh6, nil, nil, ks, &eotXB)
+var sLoiy = f("Signature", &iLQh6, nil, nil, ks, &eLoiy)
+var sQhtv = s(&iQhtv, &mQhtv, nil, ke, &eQhtv)
+var sC5sA = f("NONE", &pUnit, nil, nil, kT, &eC5sA)
+var sftuR = f("SOURCE_IP", &pUnit, nil, nil, kT, &eftuR)
+var srXRE = s(&irXRE, &mrXRE, &t4, kT, &erXRE)
+var sNc7w = f("Message", &iuPT3, nil, nil, ks, &eNc7w)
+var sWPyU = s(&iWPyU, &mWPyU, nil, kT, &eWPyU)
+var sjxwA = f("EndpointId", &iLQh6, nil, nil, ks, &ejxwA)
+var scwzu = f("Cidr", &iLQh6, nil, nil, ks, &ecwzu)
+var sI2rj = f("AttachmentArn", &iLQh6, nil, nil, ks, &eI2rj)
+var sDg5F = s(&iDg5F, &mDg5F, nil, kL, &eDg5F)
+var sTdGr = f("member", &iWPyU, &mWPyU, nil, kT, &eTdGr)
+var stXDF = s(&itXDF, &mtXDF, nil, kT, &etXDF)
+var sAvcp = f("AcceleratorArn", &iLQh6, nil, nil, ks, &eAvcp)
+var s0AmO = f("Name", &iLQh6, nil, nil, ks, &e0AmO)
+var sVwIH = f("IpAddressType", &i13cx, &m13cx, nil, ke, &eVwIH)
+var shzRg = f("Enabled", &i5M8p, nil, nil, kz, &ehzRg)
+var s2mcg = f("IpSets", &iNODY, &mNODY, nil, kL, &e2mcg)
+var s7hNM = f("DnsName", &iLQh6, nil, nil, ks, &e7hNM)
+var sIU8q = f("Status", &iVS8H, &mVS8H, nil, ke, &eIU8q)
+var sCMtb = f("CreatedTime", &inIVj, nil, nil, kt, &eCMtb)
+var ssGCi = f("LastModifiedTime", &inIVj, nil, nil, kt, &esGCi)
+var s7wP6 = s(&i7wP6, &m7wP6, nil, kT, &e7wP6)
+var sAded = f("FlowLogsEnabled", &i5M8p, nil, nil, kz, &eAded)
+var sGeHX = f("FlowLogsS3Bucket", &iLQh6, nil, nil, ks, &eGeHX)
+var sZsF7 = f("FlowLogsS3Prefix", &iLQh6, nil, nil, ks, &eZsF7)
+var slMsG = s(&ilMsG, &mlMsG, nil, kL, &elMsG)
+var sQ4kp = f("member", &itXDF, &mtXDF, nil, kT, &eQ4kp)
+var sVS8H = s(&iVS8H, &mVS8H, nil, ke, &eVS8H)
+var sxKqq = f("DEPLOYED", &pUnit, nil, nil, kT, &exKqq)
+var skakK = f("IN_PROGRESS", &pUnit, nil, nil, kT, &ekakK)
+var sUznB = s(&iUznB, &mUznB, nil, kT, &eUznB)
+var ssFC0 = f("FromPort", &i6r39, nil, nil, ki, &esFC0)
+var sJRCO = f("ToPort", &i6r39, nil, nil, ki, &eJRCO)
+var sn6HT = f("Protocols", &iuxCX, &muxCX, nil, kL, &en6HT)
+var s09QM = s(&i09QM, &m09QM, nil, kL, &e09QM)
+var sVC60 = f("member", &iUznB, &mUznB, nil, kT, &eVC60)
+var sEr3o = s(&iEr3o, &mEr3o, nil, kT, &eEr3o)
+var sTRlh = f("FromPort", &i6r39, nil, nil, ki, &eTRlh)
+var sEULU = f("ToPort", &i6r39, nil, nil, ki, &eEULU)
+var siD1q = f("Protocols", &ivSn0, &mvSn0, nil, kL, &eiD1q)
+var sgigV = s(&igigV, &mgigV, nil, kL, &egigV)
+var sUKgd = f("member", &iEr3o, &mEr3o, nil, kT, &eUKgd)
+var sRhoC = s(&iRhoC, &mRhoC, nil, ke, &eRhoC)
+var sztby = f("ALLOW", &pUnit, nil, nil, kT, &eztby)
+var sTdlm = f("DENY", &pUnit, nil, nil, kT, &eTdlm)
+var sXJWL = s(&iXJWL, &mXJWL, nil, kT, &eXJWL)
+var ss37y = f("EndpointId", &iLQh6, nil, nil, ks, &es37y)
+var sjsXQ = f("AttachmentArn", &iLQh6, nil, nil, ks, &ejsXQ)
+var scKxt = s(&icKxt, &mcKxt, nil, kL, &ecKxt)
+var suG7G = f("member", &iXJWL, &mXJWL, nil, kT, &euG7G)
+var sNlBM = s(&iNlBM, &mNlBM, nil, kT, &eNlBM)
+var sZcoI = f("EndpointId", &iLQh6, nil, nil, ks, &eZcoI)
+var sdBvZ = s(&idBvZ, &mdBvZ, nil, kL, &edBvZ)
+var srUnP = f("member", &iNlBM, &mNlBM, nil, kT, &erUnP)
+var shF0n = s(&ihF0n, &mhF0n, nil, kT, &ehF0n)
+var sCmqR = f("EndpointGroupArn", &iLQh6, nil, nil, ks, &eCmqR)
+var sFHO9 = f("EndpointGroupRegion", &iLQh6, nil, nil, ks, &eFHO9)
+var sf5x6 = f("DestinationDescriptions", &igigV, &mgigV, nil, kL, &ef5x6)
+var suIyh = f("EndpointDescriptions", &idBvZ, &mdBvZ, nil, kL, &euIyh)
+var spBQy = s(&ipBQy, &mpBQy, nil, kL, &epBQy)
+var s7k4s = f("member", &ihF0n, &mhF0n, nil, kT, &e7k4s)
+var szqFo = s(&izqFo, &mzqFo, nil, kT, &ezqFo)
+var swkMg = f("ListenerArn", &iLQh6, nil, nil, ks, &ewkMg)
+var sgLdA = f("PortRanges", &iehCT, &mehCT, nil, kL, &egLdA)
+var svUO1 = s(&ivUO1, &mvUO1, nil, kL, &evUO1)
+var s2Wso = f("member", &izqFo, &mzqFo, nil, kT, &e2Wso)
+var sB2h7 = s(&iB2h7, &mB2h7, nil, ke, &eB2h7)
+var s67ni = f("TCP", &pUnit, nil, nil, kT, &e67ni)
+var sRsJj = f("UDP", &pUnit, nil, nil, kT, &eRsJj)
+var suxCX = s(&iuxCX, &muxCX, nil, kL, &euxCX)
+var s4Cxc = f("member", &iB2h7, &mB2h7, nil, ke, &e4Cxc)
+var sT9uW = s(&iT9uW, &mT9uW, nil, kL, &eT9uW)
+var sES6J = f("member", &io9yo, nil, nil, ks, &eES6J)
+var s3QUm = s(&i3QUm, &m3QUm, nil, kT, &e3QUm)
+var sx6CW = f("AcceleratorArn", &iLQh6, nil, nil, ks, &ex6CW)
+var siIhG = f("AcceleratorSocketAddresses", &ihfAz, &mhfAz, nil, kL, &eiIhG)
+var s0SBH = f("EndpointGroupArn", &iLQh6, nil, nil, ks, &e0SBH)
+var soKQo = f("EndpointId", &iLQh6, nil, nil, ks, &eoKQo)
+var sBJ5M = f("EndpointGroupRegion", &iLQh6, nil, nil, ks, &eBJ5M)
+var s4Pwb = f("DestinationSocketAddress", &if2Kr, &mf2Kr, nil, kT, &e4Pwb)
+var sWctA = f("IpAddressType", &i13cx, &m13cx, nil, ke, &eWctA)
+var sqUxU = f("DestinationTrafficState", &iRhoC, &mRhoC, nil, ke, &eqUxU)
+var sSocd = s(&iSocd, &mSocd, nil, kL, &eSocd)
+var sDmAF = f("member", &i3QUm, &m3QUm, nil, kT, &eDmAF)
+var si0Jw = s(&ii0Jw, &mi0Jw, nil, kL, &ei0Jw)
+var sZQLG = f("member", &i6r39, nil, nil, ki, &eZQLG)
+var sVFoh = s(&iVFoh, &mVFoh, &t1, kT, &eVFoh)
+var sbx6a = f("Message", &iuPT3, nil, nil, ks, &ebx6a)
+var s12UY = s(&i12UY, &m12UY, nil, kT, &e12UY)
+var smIJt = f("EndpointId", &iLQh6, nil, nil, ks, &emIJt)
+var saMKr = f("Weight", &iBh98, nil, nil, ki, &eaMKr)
+var s1lqR = f("ClientIPPreservationEnabled", &i5M8p, nil, nil, kz, &e1lqR)
+var sbFDF = f("AttachmentArn", &iLQh6, nil, nil, ks, &ebFDF)
+var soMwg = s(&ioMwg, &moMwg, nil, kL, &eoMwg)
+var sNdfP = f("member", &i12UY, &m12UY, nil, kT, &eNdfP)
+var srgF3 = s(&irgF3, &mrgF3, nil, kT, &ergF3)
+var sDKgX = f("EndpointId", &iLQh6, nil, nil, ks, &eDKgX)
+var s5WEf = f("Weight", &iBh98, nil, nil, ki, &e5WEf)
+var sjGD6 = f("HealthState", &ikKTd, &mkKTd, nil, ke, &ejGD6)
+var sCcd2 = f("HealthReason", &iLQh6, nil, nil, ks, &eCcd2)
+var s3qRy = f("ClientIPPreservationEnabled", &i5M8p, nil, nil, kz, &e3qRy)
+var sZ4cL = s(&iZ4cL, &mZ4cL, nil, kL, &eZ4cL)
+var s9Bp8 = f("member", &irgF3, &mrgF3, nil, kT, &e9Bp8)
+var sqtNr = s(&iqtNr, &mqtNr, nil, kT, &eqtNr)
+var sMyOE = f("EndpointGroupArn", &iLQh6, nil, nil, ks, &eMyOE)
+var slEKM = f("EndpointGroupRegion", &iLQh6, nil, nil, ks, &elEKM)
+var skVV4 = f("EndpointDescriptions", &iZ4cL, &mZ4cL, nil, kL, &ekVV4)
+var stA2P = f("TrafficDialPercentage", &iVnaj, nil, nil, kf, &etA2P)
+var s6LlN = f("HealthCheckPort", &iIAjD, nil, nil, ki, &e6LlN)
+var saMVr = f("HealthCheckProtocol", &iRHem, &mRHem, nil, ke, &eaMVr)
+var sZr06 = f("HealthCheckPath", &iPVHI, nil, nil, ks, &eZr06)
+var sNIt2 = f("HealthCheckIntervalSeconds", &isde6, nil, nil, ki, &eNIt2)
+var sWOQp = f("ThresholdCount", &iNQ2Z, nil, nil, ki, &eWOQp)
+var syTea = f("PortOverrides", &itgAl, &mtgAl, nil, kL, &eyTea)
+var splJ3 = s(&iplJ3, &mplJ3, &t1, kT, &eplJ3)
+var sMICs = f("Message", &iuPT3, nil, nil, ks, &eMICs)
+var s93LL = s(&i93LL, &m93LL, &t2, kT, &e93LL)
+var snGe9 = f("Message", &iuPT3, nil, nil, ks, &enGe9)
+var sMaef = s(&iMaef, &mMaef, nil, kL, &eMaef)
+var sHbgR = f("member", &iqtNr, &mqtNr, nil, kT, &eHbgR)
+var srkb6 = s(&irkb6, &mrkb6, nil, kT, &erkb6)
+var sF5ab = f("EndpointId", &iLQh6, nil, nil, ks, &eF5ab)
+var ssYoE = f("ClientIPPreservationEnabled", &i5M8p, nil, nil, kz, &esYoE)
+var sRXaF = s(&iRXaF, &mRXaF, nil, kL, &eRXaF)
+var s8ky0 = f("member", &irkb6, &mrkb6, nil, kT, &e8ky0)
+var skghw = s(&ikghw, &mkghw, nil, kL, &ekghw)
+var ssLGT = f("member", &iLQh6, nil, nil, ks, &esLGT)
+var sfai7 = s(&ifai7, &mfai7, &t2, kT, &efai7)
+var sXzQC = f("Message", &iuPT3, nil, nil, ks, &eXzQC)
+var sBh98 = s(&iBh98, nil, nil, ki, &eBh98)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var s5M8p = s(&i5M8p, nil, nil, kz, &e5M8p)
+var sLQh6 = s(&iLQh6, nil, nil, ks, &eLQh6)
+var ssde6 = s(&isde6, nil, nil, ki, &esde6)
+var sPVHI = s(&iPVHI, nil, nil, ks, &ePVHI)
+var sIAjD = s(&iIAjD, nil, nil, ki, &eIAjD)
+var sRHem = s(&iRHem, &mRHem, nil, ke, &eRHem)
+var szAzu = f("TCP", &pUnit, nil, nil, kT, &ezAzu)
+var s8WO1 = f("HTTP", &pUnit, nil, nil, kT, &e8WO1)
+var sVPWh = f("HTTPS", &pUnit, nil, nil, kT, &eVPWh)
+var skKTd = s(&ikKTd, &mkKTd, nil, ke, &ekKTd)
+var ssZYh = f("INITIAL", &pUnit, nil, nil, kT, &esZYh)
+var srTEB = f("HEALTHY", &pUnit, nil, nil, kT, &erTEB)
+var sByqI = f("UNHEALTHY", &pUnit, nil, nil, kT, &eByqI)
+var seXvk = s(&ieXvk, nil, nil, ks, &eeXvk)
+var sP7Li = s(&iP7Li, &mP7Li, &t2, kT, &eP7Li)
+var s0ozN = f("Message", &iuPT3, nil, nil, ks, &e0ozN)
+var soRfl = s(&ioRfl, &moRfl, &t5, kT, &eoRfl)
+var stzui = f("Message", &iuPT3, nil, nil, ks, &etzui)
+var sUyIE = s(&iUyIE, &mUyIE, &t1, kT, &eUyIE)
+var saPvg = f("Message", &iuPT3, nil, nil, ks, &eaPvg)
+var s5b4x = s(&i5b4x, &m5b4x, &t1, kT, &e5b4x)
+var sWWNk = f("Message", &iuPT3, nil, nil, ks, &eWWNk)
+var scf16 = s(&icf16, &mcf16, &t1, kT, &ecf16)
+var sldcR = f("Message", &iuPT3, nil, nil, ks, &eldcR)
+var so9yo = s(&io9yo, nil, nil, ks, &eo9yo)
+var sQSpa = s(&iQSpa, &mQSpa, nil, kT, &eQSpa)
+var s1RF3 = f("IpAddress", &io9yo, nil, nil, ks, &e1RF3)
+var sTF4R = f("NetworkZone", &ioutq, nil, nil, ks, &eTF4R)
+var s3Mlf = s(&i3Mlf, &m3Mlf, nil, kL, &e3Mlf)
+var sG0PJ = f("member", &iQSpa, &mQSpa, nil, kT, &eG0PJ)
+var srLwn = s(&irLwn, &mrLwn, nil, kL, &erLwn)
+var s81Dj = f("member", &io9yo, nil, nil, ks, &e81Dj)
+var seRz9 = s(&ieRz9, &meRz9, nil, ke, &eeRz9)
+var sb2V9 = f("IPv4", &pUnit, nil, nil, kT, &eb2V9)
+var sgFms = f("IPv6", &pUnit, nil, nil, kT, &egFms)
+var s13cx = s(&i13cx, &m13cx, nil, ke, &e13cx)
+var sl5bP = f("IPV4", &pUnit, nil, nil, kT, &el5bP)
+var sioLC = f("DUAL_STACK", &pUnit, nil, nil, kT, &eioLC)
+var s80fg = s(&i80fg, &m80fg, nil, kT, &e80fg)
+var s4BzJ = f("IpFamily", &iLQh6, nil, nil, ks, &e4BzJ)
+var sGeGB = f("IpAddresses", &irLwn, &mrLwn, nil, kL, &eGeGB)
+var sDnPi = f("IpAddressFamily", &ieRz9, &meRz9, nil, ke, &eDnPi)
+var sPvoU = f("IpAddressDetails", &i3Mlf, &m3Mlf, nil, kL, &ePvoU)
+var sNODY = s(&iNODY, &mNODY, nil, kL, &eNODY)
+var sFTMY = f("member", &i80fg, &m80fg, nil, kT, &eFTMY)
+var seC8n = s(&ieC8n, &meC8n, &t3, kT, &eeC8n)
+var sSrIW = f("Message", &iuPT3, nil, nil, ks, &eSrIW)
+var s4c1m = s(&i4c1m, &m4c1m, nil, kT, &e4c1m)
+var sQ7Mo = f("ListenerArn", &iLQh6, nil, nil, ks, &eQ7Mo)
+var scqgP = f("PortRanges", &iehCT, &mehCT, nil, kL, &ecqgP)
+var sSdMs = f("Protocol", &ifxsP, &mfxsP, nil, ke, &eSdMs)
+var shV0K = f("ClientAffinity", &iQhtv, &mQhtv, nil, ke, &ehV0K)
+var sB0BR = s(&iB0BR, &mB0BR, &t2, kT, &eB0BR)
+var sVfnd = f("Message", &iuPT3, nil, nil, ks, &eVfnd)
+var srk4k = s(&irk4k, &mrk4k, nil, kL, &erk4k)
+var sNF1J = f("member", &i4c1m, &m4c1m, nil, kT, &eNF1J)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var soutq = s(&ioutq, nil, nil, ks, &eoutq)
+var s6RvS = s(&i6RvS, &m6RvS, nil, kT, &e6RvS)
+var sWFIX = f("AcceleratorPort", &i6r39, nil, nil, ki, &eWFIX)
+var stgic = f("EndpointGroupArn", &iLQh6, nil, nil, ks, &etgic)
+var scdpB = f("EndpointId", &iLQh6, nil, nil, ks, &ecdpB)
+var sJmpg = f("DestinationSocketAddress", &if2Kr, &mf2Kr, nil, kT, &eJmpg)
+var sKV7R = f("Protocols", &iuxCX, &muxCX, nil, kL, &eKV7R)
+var s3MKX = f("DestinationTrafficState", &iRhoC, &mRhoC, nil, ke, &e3MKX)
+var sm9Hl = s(&im9Hl, &mm9Hl, nil, kL, &em9Hl)
+var sCHAS = f("member", &i6RvS, &m6RvS, nil, kT, &eCHAS)
+var sVCU9 = s(&iVCU9, nil, nil, ki, &eVCU9)
+var s6r39 = s(&i6r39, nil, nil, ki, &e6r39)
+var srZJy = s(&irZJy, &mrZJy, nil, kT, &erZJy)
+var semWY = f("ListenerPort", &i6r39, nil, nil, ki, &eemWY)
+var stHee = f("EndpointPort", &i6r39, nil, nil, ki, &etHee)
+var stgAl = s(&itgAl, &mtgAl, nil, kL, &etgAl)
+var svhts = f("member", &irZJy, &mrZJy, nil, kT, &evhts)
+var s6b0Q = s(&i6b0Q, &m6b0Q, nil, kT, &e6b0Q)
+var srQdd = f("FromPort", &i6r39, nil, nil, ki, &erQdd)
+var s6iGQ = f("ToPort", &i6r39, nil, nil, ki, &e6iGQ)
+var sehCT = s(&iehCT, &mehCT, nil, kL, &eehCT)
+var sLUWN = f("member", &i6b0Q, &m6b0Q, nil, kT, &eLUWN)
+var sC9ZA = s(&iC9ZA, nil, nil, ks, &eC9ZA)
+var sJbPr = s(&iJbPr, &mJbPr, nil, kL, &eJbPr)
+var sBTl3 = f("member", &iC9ZA, nil, nil, ks, &eBTl3)
+var sfxsP = s(&ifxsP, &mfxsP, nil, ke, &efxsP)
+var sSlpk = f("TCP", &pUnit, nil, nil, kT, &eSlpk)
+var shKtf = f("UDP", &pUnit, nil, nil, kT, &ehKtf)
+var svSn0 = s(&ivSn0, &mvSn0, nil, kL, &evSn0)
+var sEZvk = f("member", &ifxsP, &mfxsP, nil, ke, &eEZvk)
+var sUqyo = s(&iUqyo, &mUqyo, nil, kT, &eUqyo)
+var sX2al = f("EndpointId", &iLQh6, nil, nil, ks, &eX2al)
+var sdsHu = f("Cidr", &iLQh6, nil, nil, ks, &edsHu)
+var sFYN0 = f("Region", &iLQh6, nil, nil, ks, &eFYN0)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var ssDox = s(&isDox, &msDox, nil, kL, &esDox)
+var snxlv = f("member", &iUqyo, &mUqyo, nil, kT, &enxlv)
+var sf2Kr = s(&if2Kr, &mf2Kr, nil, kT, &ef2Kr)
+var ses7N = f("IpAddress", &iLQh6, nil, nil, ks, &ees7N)
+var sPzGD = f("Port", &i6r39, nil, nil, ki, &ePzGD)
+var shfAz = s(&ihfAz, &mhfAz, nil, kL, &ehfAz)
+var sufva = f("member", &if2Kr, &mf2Kr, nil, kT, &eufva)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &inU9A, nil, nil, ks, &eliN7)
+var soKcR = s(&ioKcR, &moKcR, nil, kL, &eoKcR)
+var sgBAt = f("member", &i40B7, &m40B7, nil, kT, &egBAt)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sNQ2Z = s(&iNQ2Z, nil, nil, ki, &eNQ2Z)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sVnaj = s(&iVnaj, nil, nil, kf, &eVnaj)
+var sP3DZ = s(&iP3DZ, &mP3DZ, &t4, kT, &eP3DZ)
+var sAtKZ = f("Message", &iuPT3, nil, nil, ks, &eAtKZ)
+var sI8Ya = s(&iI8Ya, &mI8Ya, nil, kT, &eI8Ya)
+var sfQDt = f("EndpointConfigurations", &icKxt, &mcKxt, nil, kL, &efQDt)
+var sV4G4 = f("EndpointGroupArn", &iLQh6, nil, nil, ks, &eV4G4)
+var swwYt = s(&iwwYt, &mwwYt, nil, kT, &ewwYt)
+var sMsFM = f("EndpointDescriptions", &idBvZ, &mdBvZ, nil, kL, &eMsFM)
+var sgeZI = f("EndpointGroupArn", &iLQh6, nil, nil, ks, &egeZI)
+var sYapL = s(&iYapL, &mYapL, nil, kT, &eYapL)
+var se6XM = f("EndpointConfigurations", &ioMwg, &moMwg, nil, kL, &ee6XM)
+var svh1H = f("EndpointGroupArn", &iLQh6, nil, nil, ks, &evh1H)
+var sFslG = s(&iFslG, &mFslG, nil, kT, &eFslG)
+var s4R1I = f("EndpointDescriptions", &iZ4cL, &mZ4cL, nil, kL, &e4R1I)
+var smccg = f("EndpointGroupArn", &iLQh6, nil, nil, ks, &emccg)
+var skb9f = s(&ikb9f, &mkb9f, nil, kT, &ekb9f)
+var sbt2h = f("Cidr", &iLQh6, nil, nil, ks, &ebt2h)
+var sQr7G = s(&iQr7G, &mQr7G, nil, kT, &eQr7G)
+var snD67 = f("ByoipCidr", &it2b0, &mt2b0, nil, kT, &enD67)
+var sD2UZ = s(&iD2UZ, &mD2UZ, nil, kT, &eD2UZ)
+var sBFhp = f("EndpointGroupArn", &iLQh6, nil, nil, ks, &eBFhp)
+var sqGDC = f("EndpointId", &iLQh6, nil, nil, ks, &eqGDC)
+var sdlA4 = f("DestinationAddresses", &iT9uW, &mT9uW, nil, kL, &edlA4)
+var smA5v = f("DestinationPorts", &ii0Jw, &mi0Jw, nil, kL, &emA5v)
+var sB38o = f("AllowAllTrafficToEndpoint", &i5M8p, nil, nil, kz, &eB38o)
+var sJD8i = s(&iJD8i, &mJD8i, nil, kT, &eJD8i)
+var sJxUx = f("Name", &iLQh6, nil, nil, ks, &eJxUx)
+var sQZbp = f("IpAddressType", &i13cx, &m13cx, nil, ke, &eQZbp)
+var sWexk = f("IpAddresses", &irLwn, &mrLwn, nil, kL, &eWexk)
+var s86dU = f("Enabled", &i5M8p, nil, nil, kz, &e86dU)
+var sLzH5 = f("IdempotencyToken", &ieXvk, nil, nil, ks, &eLzH5)
+var se8sg = f("Tags", &ioKcR, &moKcR, nil, kL, &ee8sg)
+var sYhzt = s(&iYhzt, &mYhzt, nil, kT, &eYhzt)
+var soWDm = f("Accelerator", &ipSBg, &mpSBg, nil, kT, &eoWDm)
+var sIkbV = s(&iIkbV, &mIkbV, nil, kT, &eIkbV)
+var sAD7s = f("Name", &iE2xK, nil, nil, ks, &eAD7s)
+var sTAVI = f("Principals", &iJbPr, &mJbPr, nil, kL, &eTAVI)
+var sVxO8 = f("Resources", &isDox, &msDox, nil, kL, &eVxO8)
+var s9UKY = f("IdempotencyToken", &ieXvk, nil, nil, ks, &e9UKY)
+var sdmt9 = f("Tags", &ioKcR, &moKcR, nil, kL, &edmt9)
+var splrt = s(&iplrt, &mplrt, nil, kT, &eplrt)
+var sxXYM = f("CrossAccountAttachment", &iZZRW, &mZZRW, nil, kT, &exXYM)
+var sDtpJ = s(&iDtpJ, &mDtpJ, nil, kT, &eDtpJ)
+var sQ6g0 = f("Name", &iLQh6, nil, nil, ks, &eQ6g0)
+var sqw0B = f("IpAddressType", &i13cx, &m13cx, nil, ke, &eqw0B)
+var s2pRj = f("IpAddresses", &irLwn, &mrLwn, nil, kL, &e2pRj)
+var shbmw = f("Enabled", &i5M8p, nil, nil, kz, &ehbmw)
+var sHbjH = f("IdempotencyToken", &ieXvk, nil, nil, ks, &eHbjH)
+var stZek = f("Tags", &ioKcR, &moKcR, nil, kL, &etZek)
+var sthEg = s(&ithEg, &mthEg, nil, kT, &ethEg)
+var sNdRe = f("Accelerator", &itXDF, &mtXDF, nil, kT, &eNdRe)
+var setuL = s(&ietuL, &metuL, nil, kT, &eetuL)
+var sWnfH = f("ListenerArn", &iLQh6, nil, nil, ks, &eWnfH)
+var sHfT3 = f("EndpointGroupRegion", &iLQh6, nil, nil, ks, &eHfT3)
+var swUFV = f("DestinationConfigurations", &i09QM, &m09QM, nil, kL, &ewUFV)
+var sWZgC = f("IdempotencyToken", &ieXvk, nil, nil, ks, &eWZgC)
+var shhe3 = s(&ihhe3, &mhhe3, nil, kT, &ehhe3)
+var sgEQA = f("EndpointGroup", &ihF0n, &mhF0n, nil, kT, &egEQA)
+var sMtSB = s(&iMtSB, &mMtSB, nil, kT, &eMtSB)
+var s1BJy = f("AcceleratorArn", &iLQh6, nil, nil, ks, &e1BJy)
+var sviyt = f("PortRanges", &iehCT, &mehCT, nil, kL, &eviyt)
+var sLVZv = f("IdempotencyToken", &ieXvk, nil, nil, ks, &eLVZv)
+var s4O56 = s(&i4O56, &m4O56, nil, kT, &e4O56)
+var skyGJ = f("Listener", &izqFo, &mzqFo, nil, kT, &ekyGJ)
+var stQjO = s(&itQjO, &mtQjO, nil, kT, &etQjO)
+var scmYV = f("ListenerArn", &iLQh6, nil, nil, ks, &ecmYV)
+var sMND8 = f("EndpointGroupRegion", &iLQh6, nil, nil, ks, &eMND8)
+var srKOs = f("EndpointConfigurations", &ioMwg, &moMwg, nil, kL, &erKOs)
+var sghW1 = f("TrafficDialPercentage", &iVnaj, nil, nil, kf, &eghW1)
+var sH5ty = f("HealthCheckPort", &iIAjD, nil, nil, ki, &eH5ty)
+var syzY8 = f("HealthCheckProtocol", &iRHem, &mRHem, nil, ke, &eyzY8)
+var soA9L = f("HealthCheckPath", &iPVHI, nil, nil, ks, &eoA9L)
+var slHog = f("HealthCheckIntervalSeconds", &isde6, nil, nil, ki, &elHog)
+var s5yXZ = f("ThresholdCount", &iNQ2Z, nil, nil, ki, &e5yXZ)
+var s89MQ = f("IdempotencyToken", &ieXvk, nil, nil, ks, &e89MQ)
+var sLnBa = f("PortOverrides", &itgAl, &mtgAl, nil, kL, &eLnBa)
+var sSoar = s(&iSoar, &mSoar, nil, kT, &eSoar)
+var sQbFV = f("EndpointGroup", &iqtNr, &mqtNr, nil, kT, &eQbFV)
+var sa1Iv = s(&ia1Iv, &ma1Iv, nil, kT, &ea1Iv)
+var s4d6u = f("AcceleratorArn", &iLQh6, nil, nil, ks, &e4d6u)
+var suvRg = f("PortRanges", &iehCT, &mehCT, nil, kL, &euvRg)
+var sp2b3 = f("Protocol", &ifxsP, &mfxsP, nil, ke, &ep2b3)
+var sFIe1 = f("ClientAffinity", &iQhtv, &mQhtv, nil, ke, &eFIe1)
+var sHI1t = f("IdempotencyToken", &ieXvk, nil, nil, ks, &eHI1t)
+var sBQIC = s(&iBQIC, &mBQIC, nil, kT, &eBQIC)
+var sbx0b = f("Listener", &i4c1m, &m4c1m, nil, kT, &ebx0b)
+var svELW = s(&ivELW, &mvELW, nil, kT, &evELW)
+var sSyLh = f("AcceleratorArn", &iLQh6, nil, nil, ks, &eSyLh)
+var sXXNV = s(&iXXNV, &mXXNV, nil, kT, &eXXNV)
+var sv952 = f("AttachmentArn", &iLQh6, nil, nil, ks, &ev952)
+var smn3l = s(&imn3l, &mmn3l, nil, kT, &emn3l)
+var skl0f = f("AcceleratorArn", &iLQh6, nil, nil, ks, &ekl0f)
+var sjpRc = s(&ijpRc, &mjpRc, nil, kT, &ejpRc)
+var sn6X9 = f("EndpointGroupArn", &iLQh6, nil, nil, ks, &en6X9)
+var slMxU = s(&ilMxU, &mlMxU, nil, kT, &elMxU)
+var sxoJj = f("ListenerArn", &iLQh6, nil, nil, ks, &exoJj)
+var sZAGb = s(&iZAGb, &mZAGb, nil, kT, &eZAGb)
+var sZg0f = f("EndpointGroupArn", &iLQh6, nil, nil, ks, &eZg0f)
+var sv9To = s(&iv9To, &mv9To, nil, kT, &ev9To)
+var siXpt = f("ListenerArn", &iLQh6, nil, nil, ks, &eiXpt)
+var sC5r5 = s(&iC5r5, &mC5r5, nil, kT, &eC5r5)
+var szFW3 = f("EndpointGroupArn", &iLQh6, nil, nil, ks, &ezFW3)
+var sM0Xf = f("EndpointId", &iLQh6, nil, nil, ks, &eM0Xf)
+var sauiu = f("DestinationAddresses", &iT9uW, &mT9uW, nil, kL, &eauiu)
+var s9pmO = f("DestinationPorts", &ii0Jw, &mi0Jw, nil, kL, &e9pmO)
+var sADCV = f("DenyAllTrafficToEndpoint", &i5M8p, nil, nil, kz, &eADCV)
+var saHlJ = s(&iaHlJ, &maHlJ, nil, kT, &eaHlJ)
+var sQIVf = f("Cidr", &iLQh6, nil, nil, ks, &eQIVf)
+var swmpz = s(&iwmpz, &mwmpz, nil, kT, &ewmpz)
+var s5ziO = f("ByoipCidr", &it2b0, &mt2b0, nil, kT, &e5ziO)
+var sJXVW = s(&iJXVW, &mJXVW, nil, kT, &eJXVW)
+var sdUIM = f("AcceleratorArn", &iLQh6, nil, nil, ks, &edUIM)
+var sbz8o = s(&ibz8o, &mbz8o, nil, kT, &ebz8o)
+var sj4kQ = f("AcceleratorAttributes", &iuJa2, &muJa2, nil, kT, &ej4kQ)
+var sJeXg = s(&iJeXg, &mJeXg, nil, kT, &eJeXg)
+var sLM1W = f("AcceleratorArn", &iLQh6, nil, nil, ks, &eLM1W)
+var sMiiu = s(&iMiiu, &mMiiu, nil, kT, &eMiiu)
+var ss0vD = f("Accelerator", &ipSBg, &mpSBg, nil, kT, &es0vD)
+var sAJj7 = s(&iAJj7, &mAJj7, nil, kT, &eAJj7)
+var sgKmT = f("AttachmentArn", &iLQh6, nil, nil, ks, &egKmT)
+var s9psC = s(&i9psC, &m9psC, nil, kT, &e9psC)
+var sJWfy = f("CrossAccountAttachment", &iZZRW, &mZZRW, nil, kT, &eJWfy)
+var sEGvH = s(&iEGvH, &mEGvH, nil, kT, &eEGvH)
+var sY3hM = f("AcceleratorArn", &iLQh6, nil, nil, ks, &eY3hM)
+var sCwgm = s(&iCwgm, &mCwgm, nil, kT, &eCwgm)
+var sV8Gq = f("AcceleratorAttributes", &i7wP6, &m7wP6, nil, kT, &eV8Gq)
+var ska5h = s(&ika5h, &mka5h, nil, kT, &eka5h)
+var sbnAr = f("AcceleratorArn", &iLQh6, nil, nil, ks, &ebnAr)
+var sB6sJ = s(&iB6sJ, &mB6sJ, nil, kT, &eB6sJ)
+var s2Q5c = f("Accelerator", &itXDF, &mtXDF, nil, kT, &e2Q5c)
+var sGUFS = s(&iGUFS, &mGUFS, nil, kT, &eGUFS)
+var sGLBK = f("EndpointGroupArn", &iLQh6, nil, nil, ks, &eGLBK)
+var sNc2n = s(&iNc2n, &mNc2n, nil, kT, &eNc2n)
+var slNa6 = f("EndpointGroup", &ihF0n, &mhF0n, nil, kT, &elNa6)
+var s7rIK = s(&i7rIK, &m7rIK, nil, kT, &e7rIK)
+var spZwF = f("ListenerArn", &iLQh6, nil, nil, ks, &epZwF)
+var sQIhD = s(&iQIhD, &mQIhD, nil, kT, &eQIhD)
+var sENO3 = f("Listener", &izqFo, &mzqFo, nil, kT, &eENO3)
+var sbs7j = s(&ibs7j, &mbs7j, nil, kT, &ebs7j)
+var s6ISu = f("EndpointGroupArn", &iLQh6, nil, nil, ks, &e6ISu)
+var shELB = s(&ihELB, &mhELB, nil, kT, &ehELB)
+var s9mfk = f("EndpointGroup", &iqtNr, &mqtNr, nil, kT, &e9mfk)
+var sLkwg = s(&iLkwg, &mLkwg, nil, kT, &eLkwg)
+var s0Cpu = f("ListenerArn", &iLQh6, nil, nil, ks, &e0Cpu)
+var sSXgS = s(&iSXgS, &mSXgS, nil, kT, &eSXgS)
+var sZ5fo = f("Listener", &i4c1m, &m4c1m, nil, kT, &eZ5fo)
+var shYXM = s(&ihYXM, &mhYXM, nil, kT, &ehYXM)
+var sqguI = f("MaxResults", &iXYwW, nil, nil, ki, &eqguI)
+var sF9TH = f("NextToken", &iLQh6, nil, nil, ks, &eF9TH)
+var s4Q7e = s(&i4Q7e, &m4Q7e, nil, kT, &e4Q7e)
+var sDiTU = f("Accelerators", &iTG9K, &mTG9K, nil, kL, &eDiTU)
+var sILCW = f("NextToken", &iLQh6, nil, nil, ks, &eILCW)
+var sqhEF = s(&iqhEF, &mqhEF, nil, kT, &eqhEF)
+var sUeOk = f("MaxResults", &iXYwW, nil, nil, ki, &eUeOk)
+var sedmk = f("NextToken", &iLQh6, nil, nil, ks, &eedmk)
+var syWym = s(&iyWym, &myWym, nil, kT, &eyWym)
+var sS9qt = f("ByoipCidrs", &iyG1l, &myG1l, nil, kL, &eS9qt)
+var sAv57 = f("NextToken", &iLQh6, nil, nil, ks, &eAv57)
+var slMyZ = s(&ilMyZ, &mlMyZ, nil, kT, &elMyZ)
+var smVMh = f("MaxResults", &iXYwW, nil, nil, ki, &emVMh)
+var s6q1A = f("NextToken", &iLQh6, nil, nil, ks, &e6q1A)
+var srAyY = s(&irAyY, &mrAyY, nil, kT, &erAyY)
+var smGHR = f("CrossAccountAttachments", &iUkqy, &mUkqy, nil, kL, &emGHR)
+var sdYRb = f("NextToken", &iLQh6, nil, nil, ks, &edYRb)
+var s6Juc = s(&i6Juc, nil, nil, kT, &e6Juc)
+var sYZli = s(&iYZli, &mYZli, nil, kT, &eYZli)
+var saisu = f("ResourceOwnerAwsAccountIds", &ih25d, &mh25d, nil, kL, &eaisu)
+var sNE3H = s(&iNE3H, &mNE3H, nil, kT, &eNE3H)
+var sTc5Z = f("AcceleratorArn", &iLQh6, nil, nil, ks, &eTc5Z)
+var sfv7C = f("ResourceOwnerAwsAccountId", &i4vtH, nil, nil, ks, &efv7C)
+var sZTBL = f("MaxResults", &iXYwW, nil, nil, ki, &eZTBL)
+var sPgf4 = f("NextToken", &iLQh6, nil, nil, ks, &ePgf4)
+var sbzSv = s(&ibzSv, &mbzSv, nil, kT, &ebzSv)
+var swo4C = f("CrossAccountResources", &iDg5F, &mDg5F, nil, kL, &ewo4C)
+var sOOqS = f("NextToken", &iLQh6, nil, nil, ks, &eOOqS)
+var sejAq = s(&iejAq, &mejAq, nil, kT, &eejAq)
+var s0uBK = f("MaxResults", &iXYwW, nil, nil, ki, &e0uBK)
+var syF5B = f("NextToken", &iLQh6, nil, nil, ks, &eyF5B)
+var so2vR = s(&io2vR, &mo2vR, nil, kT, &eo2vR)
+var ssWyL = f("Accelerators", &ilMsG, &mlMsG, nil, kL, &esWyL)
+var s2jEL = f("NextToken", &iLQh6, nil, nil, ks, &e2jEL)
+var shgdi = s(&ihgdi, &mhgdi, nil, kT, &ehgdi)
+var smZNF = f("ListenerArn", &iLQh6, nil, nil, ks, &emZNF)
+var sSx7V = f("MaxResults", &iXYwW, nil, nil, ki, &eSx7V)
+var sLNdx = f("NextToken", &iLQh6, nil, nil, ks, &eLNdx)
+var sOQS9 = s(&iOQS9, &mOQS9, nil, kT, &eOQS9)
+var sIuBJ = f("EndpointGroups", &ipBQy, &mpBQy, nil, kL, &eIuBJ)
+var sWZRt = f("NextToken", &iLQh6, nil, nil, ks, &eWZRt)
+var ssvyc = s(&isvyc, &msvyc, nil, kT, &esvyc)
+var snwVy = f("AcceleratorArn", &iLQh6, nil, nil, ks, &enwVy)
+var sNT7n = f("MaxResults", &iXYwW, nil, nil, ki, &eNT7n)
+var sLYnF = f("NextToken", &iLQh6, nil, nil, ks, &eLYnF)
+var sSgL4 = s(&iSgL4, &mSgL4, nil, kT, &eSgL4)
+var swSSs = f("Listeners", &ivUO1, &mvUO1, nil, kL, &ewSSs)
+var s2fUx = f("NextToken", &iLQh6, nil, nil, ks, &e2fUx)
+var s3rqB = s(&i3rqB, &m3rqB, nil, kT, &e3rqB)
+var soZgY = f("EndpointId", &iLQh6, nil, nil, ks, &eoZgY)
+var sQVzP = f("DestinationAddress", &iLQh6, nil, nil, ks, &eQVzP)
+var si7CH = f("MaxResults", &iVCU9, nil, nil, ki, &ei7CH)
+var sU55S = f("NextToken", &iLQh6, nil, nil, ks, &eU55S)
+var srK4i = s(&irK4i, &mrK4i, nil, kT, &erK4i)
+var suVue = f("DestinationPortMappings", &iSocd, &mSocd, nil, kL, &euVue)
+var szGwV = f("NextToken", &iLQh6, nil, nil, ks, &ezGwV)
+var sAtsB = s(&iAtsB, &mAtsB, nil, kT, &eAtsB)
+var sv1zG = f("AcceleratorArn", &iLQh6, nil, nil, ks, &ev1zG)
+var sUbYz = f("EndpointGroupArn", &iLQh6, nil, nil, ks, &eUbYz)
+var s5fsH = f("MaxResults", &iVCU9, nil, nil, ki, &e5fsH)
+var s6ivF = f("NextToken", &iLQh6, nil, nil, ks, &e6ivF)
+var ssg4R = s(&isg4R, &msg4R, nil, kT, &esg4R)
+var s64kD = f("PortMappings", &im9Hl, &mm9Hl, nil, kL, &e64kD)
+var sO9qz = f("NextToken", &iLQh6, nil, nil, ks, &eO9qz)
+var sfr8i = s(&ifr8i, &mfr8i, nil, kT, &efr8i)
+var sKdaJ = f("ListenerArn", &iLQh6, nil, nil, ks, &eKdaJ)
+var slFAN = f("MaxResults", &iXYwW, nil, nil, ki, &elFAN)
+var sNBWb = f("NextToken", &iLQh6, nil, nil, ks, &eNBWb)
+var s4kHa = s(&i4kHa, &m4kHa, nil, kT, &e4kHa)
+var szXmC = f("EndpointGroups", &iMaef, &mMaef, nil, kL, &ezXmC)
+var slZN7 = f("NextToken", &iLQh6, nil, nil, ks, &elZN7)
+var sV9DU = s(&iV9DU, &mV9DU, nil, kT, &eV9DU)
+var sP0Q7 = f("AcceleratorArn", &iLQh6, nil, nil, ks, &eP0Q7)
+var seatW = f("MaxResults", &iXYwW, nil, nil, ki, &eeatW)
+var sJnDI = f("NextToken", &iLQh6, nil, nil, ks, &eJnDI)
+var sr1Ww = s(&ir1Ww, &mr1Ww, nil, kT, &er1Ww)
+var ssj2N = f("Listeners", &irk4k, &mrk4k, nil, kL, &esj2N)
+var s4E4E = f("NextToken", &iLQh6, nil, nil, ks, &e4E4E)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &iL3Ec, nil, nil, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ioKcR, &moKcR, nil, kL, &eXaSM)
+var s2RdY = s(&i2RdY, &m2RdY, nil, kT, &e2RdY)
+var syrNJ = f("Cidr", &iLQh6, nil, nil, ks, &eyrNJ)
+var sEaNl = f("CidrAuthorizationContext", &iQLKL, &mQLKL, nil, kT, &eEaNl)
+var sZ79p = s(&iZ79p, &mZ79p, nil, kT, &eZ79p)
+var sh9Dt = f("ByoipCidr", &it2b0, &mt2b0, nil, kT, &eh9Dt)
+var sdupz = s(&idupz, &mdupz, nil, kT, &edupz)
+var sSRbt = f("EndpointIds", &ikghw, &mkghw, nil, kL, &eSRbt)
+var shikn = f("EndpointGroupArn", &iLQh6, nil, nil, ks, &ehikn)
+var sPcjR = s(&iPcjR, &mPcjR, nil, kT, &ePcjR)
+var s3Nua = f("EndpointIdentifiers", &iRXaF, &mRXaF, nil, kL, &e3Nua)
+var sRcDF = f("EndpointGroupArn", &iLQh6, nil, nil, ks, &eRcDF)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &iL3Ec, nil, nil, ks, &eRXzc)
+var seLaW = f("Tags", &ioKcR, &moKcR, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &iL3Ec, nil, nil, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iZ7sN, &mZ7sN, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sQjGp = s(&iQjGp, &mQjGp, nil, kT, &eQjGp)
+var sbSjN = f("AcceleratorArn", &iLQh6, nil, nil, ks, &ebSjN)
+var st9qY = f("FlowLogsEnabled", &i5M8p, nil, nil, kz, &et9qY)
+var sr304 = f("FlowLogsS3Bucket", &iLQh6, nil, nil, ks, &er304)
+var snB3K = f("FlowLogsS3Prefix", &iLQh6, nil, nil, ks, &enB3K)
+var sReUO = s(&iReUO, &mReUO, nil, kT, &eReUO)
+var sXU9n = f("AcceleratorAttributes", &iuJa2, &muJa2, nil, kT, &eXU9n)
+var sKdnU = s(&iKdnU, &mKdnU, nil, kT, &eKdnU)
+var sAKu8 = f("AcceleratorArn", &iLQh6, nil, nil, ks, &eAKu8)
+var sMMoB = f("Name", &iLQh6, nil, nil, ks, &eMMoB)
+var sFFwc = f("IpAddressType", &i13cx, &m13cx, nil, ke, &eFFwc)
+var sSctn = f("IpAddresses", &irLwn, &mrLwn, nil, kL, &eSctn)
+var sFG6D = f("Enabled", &i5M8p, nil, nil, kz, &eFG6D)
+var sm2Nd = s(&im2Nd, &mm2Nd, nil, kT, &em2Nd)
+var sxm2j = f("Accelerator", &ipSBg, &mpSBg, nil, kT, &exm2j)
+var sBuI8 = s(&iBuI8, &mBuI8, nil, kT, &eBuI8)
+var sToAc = f("AttachmentArn", &iLQh6, nil, nil, ks, &eToAc)
+var swdmb = f("Name", &iE2xK, nil, nil, ks, &ewdmb)
+var sA3hk = f("AddPrincipals", &iJbPr, &mJbPr, nil, kL, &eA3hk)
+var soWjz = f("RemovePrincipals", &iJbPr, &mJbPr, nil, kL, &eoWjz)
+var s8BqO = f("AddResources", &isDox, &msDox, nil, kL, &e8BqO)
+var sGA4E = f("RemoveResources", &isDox, &msDox, nil, kL, &eGA4E)
+var s4VYv = s(&i4VYv, &m4VYv, nil, kT, &e4VYv)
+var sbSZV = f("CrossAccountAttachment", &iZZRW, &mZZRW, nil, kT, &ebSZV)
+var sYTxe = s(&iYTxe, &mYTxe, nil, kT, &eYTxe)
+var s2OzM = f("AcceleratorArn", &iLQh6, nil, nil, ks, &e2OzM)
+var sMCw0 = f("FlowLogsEnabled", &i5M8p, nil, nil, kz, &eMCw0)
+var sf41a = f("FlowLogsS3Bucket", &iLQh6, nil, nil, ks, &ef41a)
+var sKiQR = f("FlowLogsS3Prefix", &iLQh6, nil, nil, ks, &eKiQR)
+var sQSa9 = s(&iQSa9, &mQSa9, nil, kT, &eQSa9)
+var sWxwN = f("AcceleratorAttributes", &i7wP6, &m7wP6, nil, kT, &eWxwN)
+var sSIGQ = s(&iSIGQ, &mSIGQ, nil, kT, &eSIGQ)
+var sfTwL = f("AcceleratorArn", &iLQh6, nil, nil, ks, &efTwL)
+var skKR6 = f("Name", &iLQh6, nil, nil, ks, &ekKR6)
+var sBouI = f("IpAddressType", &i13cx, &m13cx, nil, ke, &eBouI)
+var sCwW9 = f("IpAddresses", &irLwn, &mrLwn, nil, kL, &eCwW9)
+var sY1KV = f("Enabled", &i5M8p, nil, nil, kz, &eY1KV)
+var s2qIH = s(&i2qIH, &m2qIH, nil, kT, &e2qIH)
+var szPr3 = f("Accelerator", &itXDF, &mtXDF, nil, kT, &ezPr3)
+var sWM57 = s(&iWM57, &mWM57, nil, kT, &eWM57)
+var sV1AU = f("ListenerArn", &iLQh6, nil, nil, ks, &eV1AU)
+var scYLE = f("PortRanges", &iehCT, &mehCT, nil, kL, &ecYLE)
+var sC0Us = s(&iC0Us, &mC0Us, nil, kT, &eC0Us)
+var savPY = f("Listener", &izqFo, &mzqFo, nil, kT, &eavPY)
+var s7oAY = s(&i7oAY, &m7oAY, nil, kT, &e7oAY)
+var skdNp = f("EndpointGroupArn", &iLQh6, nil, nil, ks, &ekdNp)
+var sVuNU = f("EndpointConfigurations", &ioMwg, &moMwg, nil, kL, &eVuNU)
+var sXtWT = f("TrafficDialPercentage", &iVnaj, nil, nil, kf, &eXtWT)
+var sS9qX = f("HealthCheckPort", &iIAjD, nil, nil, ki, &eS9qX)
+var sk4tF = f("HealthCheckProtocol", &iRHem, &mRHem, nil, ke, &ek4tF)
+var sjRR8 = f("HealthCheckPath", &iPVHI, nil, nil, ks, &ejRR8)
+var sRse8 = f("HealthCheckIntervalSeconds", &isde6, nil, nil, ki, &eRse8)
+var swJqL = f("ThresholdCount", &iNQ2Z, nil, nil, ki, &ewJqL)
+var sDCZy = f("PortOverrides", &itgAl, &mtgAl, nil, kL, &eDCZy)
+var s8nzZ = s(&i8nzZ, &m8nzZ, nil, kT, &e8nzZ)
+var sAE9o = f("EndpointGroup", &iqtNr, &mqtNr, nil, kT, &eAE9o)
+var sSgG8 = s(&iSgG8, &mSgG8, nil, kT, &eSgG8)
+var sqUNL = f("ListenerArn", &iLQh6, nil, nil, ks, &eqUNL)
+var sTQ2c = f("PortRanges", &iehCT, &mehCT, nil, kL, &eTQ2c)
+var sGnb4 = f("Protocol", &ifxsP, &mfxsP, nil, ke, &eGnb4)
+var s7C6b = f("ClientAffinity", &iQhtv, &mQhtv, nil, ke, &e7C6b)
+var sS0pI = s(&iS0pI, &mS0pI, nil, kT, &eS0pI)
+var snjLW = f("Listener", &i4c1m, &m4c1m, nil, kT, &enjLW)
+var s3D9M = s(&i3D9M, &m3D9M, nil, kT, &e3D9M)
+var s6L9W = f("Cidr", &iLQh6, nil, nil, ks, &e6L9W)
+var sAP3v = s(&iAP3v, &mAP3v, nil, kT, &eAP3v)
+var sOEdd = f("ByoipCidr", &it2b0, &mt2b0, nil, kT, &eOEdd)
+
+var AddCustomRoutingEndpoints = &s2M8p
+
+var AddEndpoints = &sPfpS
+
+var AdvertiseByoipCidr = &sUDXV
+
+var AllowCustomRoutingTraffic = &spG0v
+
+var CreateAccelerator = &s4R64
+
+var CreateCrossAccountAttachment = &sP8rI
+
+var CreateCustomRoutingAccelerator = &sEBvX
+
+var CreateCustomRoutingEndpointGroup = &sj5Cu
+
+var CreateCustomRoutingListener = &skRHk
+
+var CreateEndpointGroup = &s199H
+
+var CreateListener = &sFJTQ
+
+var DeleteAccelerator = &slM6N
+
+var DeleteCrossAccountAttachment = &seeFP
+
+var DeleteCustomRoutingAccelerator = &so0U2
+
+var DeleteCustomRoutingEndpointGroup = &s1qjz
+
+var DeleteCustomRoutingListener = &sZLCK
+
+var DeleteEndpointGroup = &sx4Kn
+
+var DeleteListener = &sdpYP
+
+var DenyCustomRoutingTraffic = &s3qPr
+
+var DeprovisionByoipCidr = &shjfB
+
+var DescribeAccelerator = &s7GOb
+
+var DescribeAcceleratorAttributes = &sKi05
+
+var DescribeCrossAccountAttachment = &sUVR5
+
+var DescribeCustomRoutingAccelerator = &sQCi1
+
+var DescribeCustomRoutingAcceleratorAttributes = &sZsyL
+
+var DescribeCustomRoutingEndpointGroup = &srqLX
+
+var DescribeCustomRoutingListener = &s7e0G
+
+var DescribeEndpointGroup = &sfpjR
+
+var DescribeListener = &sKTxn
+
+var ListAccelerators = &s9Dn5
+
+var ListByoipCidrs = &sMuqX
+
+var ListCrossAccountAttachments = &sqyZI
+
+var ListCrossAccountResourceAccounts = &sjc5Q
+
+var ListCrossAccountResources = &sX2Ut
+
+var ListCustomRoutingAccelerators = &s9U8H
+
+var ListCustomRoutingEndpointGroups = &sR0Xk
+
+var ListCustomRoutingListeners = &sDOGF
+
+var ListCustomRoutingPortMappings = &sOqhz
+
+var ListCustomRoutingPortMappingsByDestination = &sggwT
+
+var ListEndpointGroups = &s2a5W
+
+var ListListeners = &sceym
+
+var ListTagsForResource = &sM9Sf
+
+var ProvisionByoipCidr = &s6oeH
+
+var RemoveCustomRoutingEndpoints = &sAoQw
+
+var RemoveEndpoints = &snleA
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateAccelerator = &st4sD
+
+var UpdateAcceleratorAttributes = &sQS4F
+
+var UpdateCrossAccountAttachment = &s9ZeO
+
+var UpdateCustomRoutingAccelerator = &s9lYW
+
+var UpdateCustomRoutingAcceleratorAttributes = &sXiFy
+
+var UpdateCustomRoutingListener = &s0qpx
+
+var UpdateEndpointGroup = &sAc40
+
+var UpdateListener = &sKT3V
+
+var WithdrawByoipCidr = &scs8d
+
+var _GlobalAccelerator_V20180706 = &sxaDv
+
+var Accelerator = &spSBg
+var Accelerator_AcceleratorArn = &svnxg
+var Accelerator_Name = &sGA0D
+var Accelerator_IpAddressType = &s1NJE
+var Accelerator_Enabled = &s1WT8
+var Accelerator_IpSets = &seWI1
+var Accelerator_DnsName = &sYuLl
+var Accelerator_Status = &srB07
+var Accelerator_CreatedTime = &sNk0h
+var Accelerator_LastModifiedTime = &sWivc
+var Accelerator_DualStackDnsName = &sLMbq
+var Accelerator_Events = &sOO0D
+
+var AcceleratorAttributes = &suJa2
+var AcceleratorAttributes_FlowLogsEnabled = &scZDU
+var AcceleratorAttributes_FlowLogsS3Bucket = &s6ZFD
+var AcceleratorAttributes_FlowLogsS3Prefix = &stQlr
+
+var AcceleratorEvent = &s4rRZ
+var AcceleratorEvent_Message = &sYvrc
+var AcceleratorEvent_Timestamp = &sF4xo
+
+var _AcceleratorEvents = &sCQoV
+var _AcceleratorEvents_member = &sNyw0
+
+var AcceleratorNotDisabledException = &seNHR
+var AcceleratorNotDisabledException_Message = &sNEEv
+
+var AcceleratorNotFoundException = &srhta
+var AcceleratorNotFoundException_Message = &s66wW
+
+var _Accelerators = &sTG9K
+var _Accelerators_member = &sf0ll
+
+var AcceleratorStatus = &s7yEr
+var AcceleratorStatus_DEPLOYED = &sAwiR
+var AcceleratorStatus_IN_PROGRESS = &sa9Zm
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var AssociatedEndpointGroupFoundException = &saP7m
+var AssociatedEndpointGroupFoundException_Message = &shSDw
+
+var AssociatedListenerFoundException = &sOk6V
+var AssociatedListenerFoundException_Message = &sfkMB
+
+var Attachment = &sZZRW
+var Attachment_AttachmentArn = &sjJwV
+var Attachment_Name = &sKkdC
+var Attachment_Principals = &sKsBJ
+var Attachment_Resources = &sF9Oj
+var Attachment_LastModifiedTime = &sLmKp
+var Attachment_CreatedTime = &suH85
+
+var _AttachmentName = &sE2xK
+
+var AttachmentNotFoundException = &sYmvy
+var AttachmentNotFoundException_Message = &s5SEl
+
+var _Attachments = &sUkqy
+var _Attachments_member = &sKZOl
+
+var _AwsAccountId = &s4vtH
+
+var _AwsAccountIds = &sh25d
+var _AwsAccountIds_member = &sMdmI
+
+var ByoipCidr = &st2b0
+var ByoipCidr_Cidr = &sglN8
+var ByoipCidr_State = &sza0c
+var ByoipCidr_Events = &sqxtk
+
+var ByoipCidrEvent = &sYGLp
+var ByoipCidrEvent_Message = &sa5PJ
+var ByoipCidrEvent_Timestamp = &sU0YN
+
+var _ByoipCidrEvents = &srEQZ
+var _ByoipCidrEvents_member = &spgFD
+
+var ByoipCidrNotFoundException = &sE4hZ
+var ByoipCidrNotFoundException_Message = &sD0Lg
+
+var _ByoipCidrs = &syG1l
+var _ByoipCidrs_member = &s5PrX
+
+var ByoipCidrState = &sT77O
+var ByoipCidrState_PENDING_PROVISIONING = &s4Lt5
+var ByoipCidrState_READY = &sZzlz
+var ByoipCidrState_PENDING_ADVERTISING = &sH048
+var ByoipCidrState_ADVERTISING = &sD9cd
+var ByoipCidrState_PENDING_WITHDRAWING = &sumoL
+var ByoipCidrState_PENDING_DEPROVISIONING = &sh9if
+var ByoipCidrState_DEPROVISIONED = &spEKP
+var ByoipCidrState_FAILED_PROVISION = &sxOrz
+var ByoipCidrState_FAILED_ADVERTISING = &soSXg
+var ByoipCidrState_FAILED_WITHDRAW = &s0Yfn
+var ByoipCidrState_FAILED_DEPROVISION = &sIKpF
+
+var CidrAuthorizationContext = &sQLKL
+var CidrAuthorizationContext_Message = &sotXB
+var CidrAuthorizationContext_Signature = &sLoiy
+
+var ClientAffinity = &sQhtv
+var ClientAffinity_NONE = &sC5sA
+var ClientAffinity_SOURCE_IP = &sftuR
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var CrossAccountResource = &sWPyU
+var CrossAccountResource_EndpointId = &sjxwA
+var CrossAccountResource_Cidr = &scwzu
+var CrossAccountResource_AttachmentArn = &sI2rj
+
+var _CrossAccountResources = &sDg5F
+var _CrossAccountResources_member = &sTdGr
+
+var CustomRoutingAccelerator = &stXDF
+var CustomRoutingAccelerator_AcceleratorArn = &sAvcp
+var CustomRoutingAccelerator_Name = &s0AmO
+var CustomRoutingAccelerator_IpAddressType = &sVwIH
+var CustomRoutingAccelerator_Enabled = &shzRg
+var CustomRoutingAccelerator_IpSets = &s2mcg
+var CustomRoutingAccelerator_DnsName = &s7hNM
+var CustomRoutingAccelerator_Status = &sIU8q
+var CustomRoutingAccelerator_CreatedTime = &sCMtb
+var CustomRoutingAccelerator_LastModifiedTime = &ssGCi
+
+var CustomRoutingAcceleratorAttributes = &s7wP6
+var CustomRoutingAcceleratorAttributes_FlowLogsEnabled = &sAded
+var CustomRoutingAcceleratorAttributes_FlowLogsS3Bucket = &sGeHX
+var CustomRoutingAcceleratorAttributes_FlowLogsS3Prefix = &sZsF7
+
+var _CustomRoutingAccelerators = &slMsG
+var _CustomRoutingAccelerators_member = &sQ4kp
+
+var CustomRoutingAcceleratorStatus = &sVS8H
+var CustomRoutingAcceleratorStatus_DEPLOYED = &sxKqq
+var CustomRoutingAcceleratorStatus_IN_PROGRESS = &skakK
+
+var CustomRoutingDestinationConfiguration = &sUznB
+var CustomRoutingDestinationConfiguration_FromPort = &ssFC0
+var CustomRoutingDestinationConfiguration_ToPort = &sJRCO
+var CustomRoutingDestinationConfiguration_Protocols = &sn6HT
+
+var _CustomRoutingDestinationConfigurations = &s09QM
+var _CustomRoutingDestinationConfigurations_member = &sVC60
+
+var CustomRoutingDestinationDescription = &sEr3o
+var CustomRoutingDestinationDescription_FromPort = &sTRlh
+var CustomRoutingDestinationDescription_ToPort = &sEULU
+var CustomRoutingDestinationDescription_Protocols = &siD1q
+
+var _CustomRoutingDestinationDescriptions = &sgigV
+var _CustomRoutingDestinationDescriptions_member = &sUKgd
+
+var CustomRoutingDestinationTrafficState = &sRhoC
+var CustomRoutingDestinationTrafficState_ALLOW = &sztby
+var CustomRoutingDestinationTrafficState_DENY = &sTdlm
+
+var CustomRoutingEndpointConfiguration = &sXJWL
+var CustomRoutingEndpointConfiguration_EndpointId = &ss37y
+var CustomRoutingEndpointConfiguration_AttachmentArn = &sjsXQ
+
+var _CustomRoutingEndpointConfigurations = &scKxt
+var _CustomRoutingEndpointConfigurations_member = &suG7G
+
+var CustomRoutingEndpointDescription = &sNlBM
+var CustomRoutingEndpointDescription_EndpointId = &sZcoI
+
+var _CustomRoutingEndpointDescriptions = &sdBvZ
+var _CustomRoutingEndpointDescriptions_member = &srUnP
+
+var CustomRoutingEndpointGroup = &shF0n
+var CustomRoutingEndpointGroup_EndpointGroupArn = &sCmqR
+var CustomRoutingEndpointGroup_EndpointGroupRegion = &sFHO9
+var CustomRoutingEndpointGroup_DestinationDescriptions = &sf5x6
+var CustomRoutingEndpointGroup_EndpointDescriptions = &suIyh
+
+var _CustomRoutingEndpointGroups = &spBQy
+var _CustomRoutingEndpointGroups_member = &s7k4s
+
+var CustomRoutingListener = &szqFo
+var CustomRoutingListener_ListenerArn = &swkMg
+var CustomRoutingListener_PortRanges = &sgLdA
+
+var _CustomRoutingListeners = &svUO1
+var _CustomRoutingListeners_member = &s2Wso
+
+var CustomRoutingProtocol = &sB2h7
+var CustomRoutingProtocol_TCP = &s67ni
+var CustomRoutingProtocol_UDP = &sRsJj
+
+var _CustomRoutingProtocols = &suxCX
+var _CustomRoutingProtocols_member = &s4Cxc
+
+var _DestinationAddresses = &sT9uW
+var _DestinationAddresses_member = &sES6J
+
+var DestinationPortMapping = &s3QUm
+var DestinationPortMapping_AcceleratorArn = &sx6CW
+var DestinationPortMapping_AcceleratorSocketAddresses = &siIhG
+var DestinationPortMapping_EndpointGroupArn = &s0SBH
+var DestinationPortMapping_EndpointId = &soKQo
+var DestinationPortMapping_EndpointGroupRegion = &sBJ5M
+var DestinationPortMapping_DestinationSocketAddress = &s4Pwb
+var DestinationPortMapping_IpAddressType = &sWctA
+var DestinationPortMapping_DestinationTrafficState = &sqUxU
+
+var _DestinationPortMappings = &sSocd
+var _DestinationPortMappings_member = &sDmAF
+
+var _DestinationPorts = &si0Jw
+var _DestinationPorts_member = &sZQLG
+
+var EndpointAlreadyExistsException = &sVFoh
+var EndpointAlreadyExistsException_Message = &sbx6a
+
+var EndpointConfiguration = &s12UY
+var EndpointConfiguration_EndpointId = &smIJt
+var EndpointConfiguration_Weight = &saMKr
+var EndpointConfiguration_ClientIPPreservationEnabled = &s1lqR
+var EndpointConfiguration_AttachmentArn = &sbFDF
+
+var _EndpointConfigurations = &soMwg
+var _EndpointConfigurations_member = &sNdfP
+
+var EndpointDescription = &srgF3
+var EndpointDescription_EndpointId = &sDKgX
+var EndpointDescription_Weight = &s5WEf
+var EndpointDescription_HealthState = &sjGD6
+var EndpointDescription_HealthReason = &sCcd2
+var EndpointDescription_ClientIPPreservationEnabled = &s3qRy
+
+var _EndpointDescriptions = &sZ4cL
+var _EndpointDescriptions_member = &s9Bp8
+
+var EndpointGroup = &sqtNr
+var EndpointGroup_EndpointGroupArn = &sMyOE
+var EndpointGroup_EndpointGroupRegion = &slEKM
+var EndpointGroup_EndpointDescriptions = &skVV4
+var EndpointGroup_TrafficDialPercentage = &stA2P
+var EndpointGroup_HealthCheckPort = &s6LlN
+var EndpointGroup_HealthCheckProtocol = &saMVr
+var EndpointGroup_HealthCheckPath = &sZr06
+var EndpointGroup_HealthCheckIntervalSeconds = &sNIt2
+var EndpointGroup_ThresholdCount = &sWOQp
+var EndpointGroup_PortOverrides = &syTea
+
+var EndpointGroupAlreadyExistsException = &splJ3
+var EndpointGroupAlreadyExistsException_Message = &sMICs
+
+var EndpointGroupNotFoundException = &s93LL
+var EndpointGroupNotFoundException_Message = &snGe9
+
+var _EndpointGroups = &sMaef
+var _EndpointGroups_member = &sHbgR
+
+var EndpointIdentifier = &srkb6
+var EndpointIdentifier_EndpointId = &sF5ab
+var EndpointIdentifier_ClientIPPreservationEnabled = &ssYoE
+
+var _EndpointIdentifiers = &sRXaF
+var _EndpointIdentifiers_member = &s8ky0
+
+var _EndpointIds = &skghw
+var _EndpointIds_member = &ssLGT
+
+var EndpointNotFoundException = &sfai7
+var EndpointNotFoundException_Message = &sXzQC
+
+var _EndpointWeight = &sBh98
+
+var _ErrorMessage = &suPT3
+
+var _GenericBoolean = &s5M8p
+
+var _GenericString = &sLQh6
+
+var _HealthCheckIntervalSeconds = &ssde6
+
+var _HealthCheckPath = &sPVHI
+
+var _HealthCheckPort = &sIAjD
+
+var HealthCheckProtocol = &sRHem
+var HealthCheckProtocol_TCP = &szAzu
+var HealthCheckProtocol_HTTP = &s8WO1
+var HealthCheckProtocol_HTTPS = &sVPWh
+
+var HealthState = &skKTd
+var HealthState_INITIAL = &ssZYh
+var HealthState_HEALTHY = &srTEB
+var HealthState_UNHEALTHY = &sByqI
+
+var _IdempotencyToken = &seXvk
+
+var IncorrectCidrStateException = &sP7Li
+var IncorrectCidrStateException_Message = &s0ozN
+
+var InternalServiceErrorException = &soRfl
+var InternalServiceErrorException_Message = &stzui
+
+var InvalidArgumentException = &sUyIE
+var InvalidArgumentException_Message = &saPvg
+
+var InvalidNextTokenException = &s5b4x
+var InvalidNextTokenException_Message = &sWWNk
+
+var InvalidPortRangeException = &scf16
+var InvalidPortRangeException_Message = &sldcR
+
+var _IpAddress = &so9yo
+
+var IpAddressDetail = &sQSpa
+var IpAddressDetail_IpAddress = &s1RF3
+var IpAddressDetail_NetworkZone = &sTF4R
+
+var _IpAddressDetails = &s3Mlf
+var _IpAddressDetails_member = &sG0PJ
+
+var _IpAddresses = &srLwn
+var _IpAddresses_member = &s81Dj
+
+var IpAddressFamily = &seRz9
+var IpAddressFamily_IPv4 = &sb2V9
+var IpAddressFamily_IPv6 = &sgFms
+
+var IpAddressType = &s13cx
+var IpAddressType_IPV4 = &sl5bP
+var IpAddressType_DUAL_STACK = &sioLC
+
+var IpSet = &s80fg
+var IpSet_IpFamily = &s4BzJ
+var IpSet_IpAddresses = &sGeGB
+var IpSet_IpAddressFamily = &sDnPi
+var IpSet_IpAddressDetails = &sPvoU
+
+var _IpSets = &sNODY
+var _IpSets_member = &sFTMY
+
+var LimitExceededException = &seC8n
+var LimitExceededException_Message = &sSrIW
+
+var Listener = &s4c1m
+var Listener_ListenerArn = &sQ7Mo
+var Listener_PortRanges = &scqgP
+var Listener_Protocol = &sSdMs
+var Listener_ClientAffinity = &shV0K
+
+var ListenerNotFoundException = &sB0BR
+var ListenerNotFoundException_Message = &sVfnd
+
+var _Listeners = &srk4k
+var _Listeners_member = &sNF1J
+
+var _MaxResults = &sXYwW
+
+var _NetworkZone = &soutq
+
+var PortMapping = &s6RvS
+var PortMapping_AcceleratorPort = &sWFIX
+var PortMapping_EndpointGroupArn = &stgic
+var PortMapping_EndpointId = &scdpB
+var PortMapping_DestinationSocketAddress = &sJmpg
+var PortMapping_Protocols = &sKV7R
+var PortMapping_DestinationTrafficState = &s3MKX
+
+var _PortMappings = &sm9Hl
+var _PortMappings_member = &sCHAS
+
+var _PortMappingsMaxResults = &sVCU9
+
+var _PortNumber = &s6r39
+
+var PortOverride = &srZJy
+var PortOverride_ListenerPort = &semWY
+var PortOverride_EndpointPort = &stHee
+
+var _PortOverrides = &stgAl
+var _PortOverrides_member = &svhts
+
+var PortRange = &s6b0Q
+var PortRange_FromPort = &srQdd
+var PortRange_ToPort = &s6iGQ
+
+var _PortRanges = &sehCT
+var _PortRanges_member = &sLUWN
+
+var _Principal = &sC9ZA
+
+var _Principals = &sJbPr
+var _Principals_member = &sBTl3
+
+var Protocol = &sfxsP
+var Protocol_TCP = &sSlpk
+var Protocol_UDP = &shKtf
+
+var _Protocols = &svSn0
+var _Protocols_member = &sEZvk
+
+var Resource = &sUqyo
+var Resource_EndpointId = &sX2al
+var Resource_Cidr = &sdsHu
+var Resource_Region = &sFYN0
+
+var _ResourceArn = &sL3Ec
+
+var _Resources = &ssDox
+var _Resources_member = &snxlv
+
+var SocketAddress = &sf2Kr
+var SocketAddress_IpAddress = &ses7N
+var SocketAddress_Port = &sPzGD
+
+var _SocketAddresses = &shfAz
+var _SocketAddresses_member = &sufva
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _Tags = &soKcR
+var _Tags_member = &sgBAt
+
+var _TagValue = &sH8rv
+
+var _ThresholdCount = &sNQ2Z
+
+var _Timestamp = &snIVj
+
+var _TrafficDialPercentage = &sVnaj
+
+var TransactionInProgressException = &sP3DZ
+var TransactionInProgressException_Message = &sAtKZ
+
+var AddCustomRoutingEndpointsRequest = &sI8Ya
+var AddCustomRoutingEndpointsRequest_EndpointConfigurations = &sfQDt
+var AddCustomRoutingEndpointsRequest_EndpointGroupArn = &sV4G4
+
+var AddCustomRoutingEndpointsResponse = &swwYt
+var AddCustomRoutingEndpointsResponse_EndpointDescriptions = &sMsFM
+var AddCustomRoutingEndpointsResponse_EndpointGroupArn = &sgeZI
+
+var AddEndpointsRequest = &sYapL
+var AddEndpointsRequest_EndpointConfigurations = &se6XM
+var AddEndpointsRequest_EndpointGroupArn = &svh1H
+
+var AddEndpointsResponse = &sFslG
+var AddEndpointsResponse_EndpointDescriptions = &s4R1I
+var AddEndpointsResponse_EndpointGroupArn = &smccg
+
+var AdvertiseByoipCidrRequest = &skb9f
+var AdvertiseByoipCidrRequest_Cidr = &sbt2h
+
+var AdvertiseByoipCidrResponse = &sQr7G
+var AdvertiseByoipCidrResponse_ByoipCidr = &snD67
+
+var AllowCustomRoutingTrafficRequest = &sD2UZ
+var AllowCustomRoutingTrafficRequest_EndpointGroupArn = &sBFhp
+var AllowCustomRoutingTrafficRequest_EndpointId = &sqGDC
+var AllowCustomRoutingTrafficRequest_DestinationAddresses = &sdlA4
+var AllowCustomRoutingTrafficRequest_DestinationPorts = &smA5v
+var AllowCustomRoutingTrafficRequest_AllowAllTrafficToEndpoint = &sB38o
+
+var CreateAcceleratorRequest = &sJD8i
+var CreateAcceleratorRequest_Name = &sJxUx
+var CreateAcceleratorRequest_IpAddressType = &sQZbp
+var CreateAcceleratorRequest_IpAddresses = &sWexk
+var CreateAcceleratorRequest_Enabled = &s86dU
+var CreateAcceleratorRequest_IdempotencyToken = &sLzH5
+var CreateAcceleratorRequest_Tags = &se8sg
+
+var CreateAcceleratorResponse = &sYhzt
+var CreateAcceleratorResponse_Accelerator = &soWDm
+
+var CreateCrossAccountAttachmentRequest = &sIkbV
+var CreateCrossAccountAttachmentRequest_Name = &sAD7s
+var CreateCrossAccountAttachmentRequest_Principals = &sTAVI
+var CreateCrossAccountAttachmentRequest_Resources = &sVxO8
+var CreateCrossAccountAttachmentRequest_IdempotencyToken = &s9UKY
+var CreateCrossAccountAttachmentRequest_Tags = &sdmt9
+
+var CreateCrossAccountAttachmentResponse = &splrt
+var CreateCrossAccountAttachmentResponse_CrossAccountAttachment = &sxXYM
+
+var CreateCustomRoutingAcceleratorRequest = &sDtpJ
+var CreateCustomRoutingAcceleratorRequest_Name = &sQ6g0
+var CreateCustomRoutingAcceleratorRequest_IpAddressType = &sqw0B
+var CreateCustomRoutingAcceleratorRequest_IpAddresses = &s2pRj
+var CreateCustomRoutingAcceleratorRequest_Enabled = &shbmw
+var CreateCustomRoutingAcceleratorRequest_IdempotencyToken = &sHbjH
+var CreateCustomRoutingAcceleratorRequest_Tags = &stZek
+
+var CreateCustomRoutingAcceleratorResponse = &sthEg
+var CreateCustomRoutingAcceleratorResponse_Accelerator = &sNdRe
+
+var CreateCustomRoutingEndpointGroupRequest = &setuL
+var CreateCustomRoutingEndpointGroupRequest_ListenerArn = &sWnfH
+var CreateCustomRoutingEndpointGroupRequest_EndpointGroupRegion = &sHfT3
+var CreateCustomRoutingEndpointGroupRequest_DestinationConfigurations = &swUFV
+var CreateCustomRoutingEndpointGroupRequest_IdempotencyToken = &sWZgC
+
+var CreateCustomRoutingEndpointGroupResponse = &shhe3
+var CreateCustomRoutingEndpointGroupResponse_EndpointGroup = &sgEQA
+
+var CreateCustomRoutingListenerRequest = &sMtSB
+var CreateCustomRoutingListenerRequest_AcceleratorArn = &s1BJy
+var CreateCustomRoutingListenerRequest_PortRanges = &sviyt
+var CreateCustomRoutingListenerRequest_IdempotencyToken = &sLVZv
+
+var CreateCustomRoutingListenerResponse = &s4O56
+var CreateCustomRoutingListenerResponse_Listener = &skyGJ
+
+var CreateEndpointGroupRequest = &stQjO
+var CreateEndpointGroupRequest_ListenerArn = &scmYV
+var CreateEndpointGroupRequest_EndpointGroupRegion = &sMND8
+var CreateEndpointGroupRequest_EndpointConfigurations = &srKOs
+var CreateEndpointGroupRequest_TrafficDialPercentage = &sghW1
+var CreateEndpointGroupRequest_HealthCheckPort = &sH5ty
+var CreateEndpointGroupRequest_HealthCheckProtocol = &syzY8
+var CreateEndpointGroupRequest_HealthCheckPath = &soA9L
+var CreateEndpointGroupRequest_HealthCheckIntervalSeconds = &slHog
+var CreateEndpointGroupRequest_ThresholdCount = &s5yXZ
+var CreateEndpointGroupRequest_IdempotencyToken = &s89MQ
+var CreateEndpointGroupRequest_PortOverrides = &sLnBa
+
+var CreateEndpointGroupResponse = &sSoar
+var CreateEndpointGroupResponse_EndpointGroup = &sQbFV
+
+var CreateListenerRequest = &sa1Iv
+var CreateListenerRequest_AcceleratorArn = &s4d6u
+var CreateListenerRequest_PortRanges = &suvRg
+var CreateListenerRequest_Protocol = &sp2b3
+var CreateListenerRequest_ClientAffinity = &sFIe1
+var CreateListenerRequest_IdempotencyToken = &sHI1t
+
+var CreateListenerResponse = &sBQIC
+var CreateListenerResponse_Listener = &sbx0b
+
+var DeleteAcceleratorRequest = &svELW
+var DeleteAcceleratorRequest_AcceleratorArn = &sSyLh
+
+var DeleteCrossAccountAttachmentRequest = &sXXNV
+var DeleteCrossAccountAttachmentRequest_AttachmentArn = &sv952
+
+var DeleteCustomRoutingAcceleratorRequest = &smn3l
+var DeleteCustomRoutingAcceleratorRequest_AcceleratorArn = &skl0f
+
+var DeleteCustomRoutingEndpointGroupRequest = &sjpRc
+var DeleteCustomRoutingEndpointGroupRequest_EndpointGroupArn = &sn6X9
+
+var DeleteCustomRoutingListenerRequest = &slMxU
+var DeleteCustomRoutingListenerRequest_ListenerArn = &sxoJj
+
+var DeleteEndpointGroupRequest = &sZAGb
+var DeleteEndpointGroupRequest_EndpointGroupArn = &sZg0f
+
+var DeleteListenerRequest = &sv9To
+var DeleteListenerRequest_ListenerArn = &siXpt
+
+var DenyCustomRoutingTrafficRequest = &sC5r5
+var DenyCustomRoutingTrafficRequest_EndpointGroupArn = &szFW3
+var DenyCustomRoutingTrafficRequest_EndpointId = &sM0Xf
+var DenyCustomRoutingTrafficRequest_DestinationAddresses = &sauiu
+var DenyCustomRoutingTrafficRequest_DestinationPorts = &s9pmO
+var DenyCustomRoutingTrafficRequest_DenyAllTrafficToEndpoint = &sADCV
+
+var DeprovisionByoipCidrRequest = &saHlJ
+var DeprovisionByoipCidrRequest_Cidr = &sQIVf
+
+var DeprovisionByoipCidrResponse = &swmpz
+var DeprovisionByoipCidrResponse_ByoipCidr = &s5ziO
+
+var DescribeAcceleratorAttributesRequest = &sJXVW
+var DescribeAcceleratorAttributesRequest_AcceleratorArn = &sdUIM
+
+var DescribeAcceleratorAttributesResponse = &sbz8o
+var DescribeAcceleratorAttributesResponse_AcceleratorAttributes = &sj4kQ
+
+var DescribeAcceleratorRequest = &sJeXg
+var DescribeAcceleratorRequest_AcceleratorArn = &sLM1W
+
+var DescribeAcceleratorResponse = &sMiiu
+var DescribeAcceleratorResponse_Accelerator = &ss0vD
+
+var DescribeCrossAccountAttachmentRequest = &sAJj7
+var DescribeCrossAccountAttachmentRequest_AttachmentArn = &sgKmT
+
+var DescribeCrossAccountAttachmentResponse = &s9psC
+var DescribeCrossAccountAttachmentResponse_CrossAccountAttachment = &sJWfy
+
+var DescribeCustomRoutingAcceleratorAttributesRequest = &sEGvH
+var DescribeCustomRoutingAcceleratorAttributesRequest_AcceleratorArn = &sY3hM
+
+var DescribeCustomRoutingAcceleratorAttributesResponse = &sCwgm
+var DescribeCustomRoutingAcceleratorAttributesResponse_AcceleratorAttributes = &sV8Gq
+
+var DescribeCustomRoutingAcceleratorRequest = &ska5h
+var DescribeCustomRoutingAcceleratorRequest_AcceleratorArn = &sbnAr
+
+var DescribeCustomRoutingAcceleratorResponse = &sB6sJ
+var DescribeCustomRoutingAcceleratorResponse_Accelerator = &s2Q5c
+
+var DescribeCustomRoutingEndpointGroupRequest = &sGUFS
+var DescribeCustomRoutingEndpointGroupRequest_EndpointGroupArn = &sGLBK
+
+var DescribeCustomRoutingEndpointGroupResponse = &sNc2n
+var DescribeCustomRoutingEndpointGroupResponse_EndpointGroup = &slNa6
+
+var DescribeCustomRoutingListenerRequest = &s7rIK
+var DescribeCustomRoutingListenerRequest_ListenerArn = &spZwF
+
+var DescribeCustomRoutingListenerResponse = &sQIhD
+var DescribeCustomRoutingListenerResponse_Listener = &sENO3
+
+var DescribeEndpointGroupRequest = &sbs7j
+var DescribeEndpointGroupRequest_EndpointGroupArn = &s6ISu
+
+var DescribeEndpointGroupResponse = &shELB
+var DescribeEndpointGroupResponse_EndpointGroup = &s9mfk
+
+var DescribeListenerRequest = &sLkwg
+var DescribeListenerRequest_ListenerArn = &s0Cpu
+
+var DescribeListenerResponse = &sSXgS
+var DescribeListenerResponse_Listener = &sZ5fo
+
+var ListAcceleratorsRequest = &shYXM
+var ListAcceleratorsRequest_MaxResults = &sqguI
+var ListAcceleratorsRequest_NextToken = &sF9TH
+
+var ListAcceleratorsResponse = &s4Q7e
+var ListAcceleratorsResponse_Accelerators = &sDiTU
+var ListAcceleratorsResponse_NextToken = &sILCW
+
+var ListByoipCidrsRequest = &sqhEF
+var ListByoipCidrsRequest_MaxResults = &sUeOk
+var ListByoipCidrsRequest_NextToken = &sedmk
+
+var ListByoipCidrsResponse = &syWym
+var ListByoipCidrsResponse_ByoipCidrs = &sS9qt
+var ListByoipCidrsResponse_NextToken = &sAv57
+
+var ListCrossAccountAttachmentsRequest = &slMyZ
+var ListCrossAccountAttachmentsRequest_MaxResults = &smVMh
+var ListCrossAccountAttachmentsRequest_NextToken = &s6q1A
+
+var ListCrossAccountAttachmentsResponse = &srAyY
+var ListCrossAccountAttachmentsResponse_CrossAccountAttachments = &smGHR
+var ListCrossAccountAttachmentsResponse_NextToken = &sdYRb
+
+var ListCrossAccountResourceAccountsRequest = &s6Juc
+
+var ListCrossAccountResourceAccountsResponse = &sYZli
+var ListCrossAccountResourceAccountsResponse_ResourceOwnerAwsAccountIds = &saisu
+
+var ListCrossAccountResourcesRequest = &sNE3H
+var ListCrossAccountResourcesRequest_AcceleratorArn = &sTc5Z
+var ListCrossAccountResourcesRequest_ResourceOwnerAwsAccountId = &sfv7C
+var ListCrossAccountResourcesRequest_MaxResults = &sZTBL
+var ListCrossAccountResourcesRequest_NextToken = &sPgf4
+
+var ListCrossAccountResourcesResponse = &sbzSv
+var ListCrossAccountResourcesResponse_CrossAccountResources = &swo4C
+var ListCrossAccountResourcesResponse_NextToken = &sOOqS
+
+var ListCustomRoutingAcceleratorsRequest = &sejAq
+var ListCustomRoutingAcceleratorsRequest_MaxResults = &s0uBK
+var ListCustomRoutingAcceleratorsRequest_NextToken = &syF5B
+
+var ListCustomRoutingAcceleratorsResponse = &so2vR
+var ListCustomRoutingAcceleratorsResponse_Accelerators = &ssWyL
+var ListCustomRoutingAcceleratorsResponse_NextToken = &s2jEL
+
+var ListCustomRoutingEndpointGroupsRequest = &shgdi
+var ListCustomRoutingEndpointGroupsRequest_ListenerArn = &smZNF
+var ListCustomRoutingEndpointGroupsRequest_MaxResults = &sSx7V
+var ListCustomRoutingEndpointGroupsRequest_NextToken = &sLNdx
+
+var ListCustomRoutingEndpointGroupsResponse = &sOQS9
+var ListCustomRoutingEndpointGroupsResponse_EndpointGroups = &sIuBJ
+var ListCustomRoutingEndpointGroupsResponse_NextToken = &sWZRt
+
+var ListCustomRoutingListenersRequest = &ssvyc
+var ListCustomRoutingListenersRequest_AcceleratorArn = &snwVy
+var ListCustomRoutingListenersRequest_MaxResults = &sNT7n
+var ListCustomRoutingListenersRequest_NextToken = &sLYnF
+
+var ListCustomRoutingListenersResponse = &sSgL4
+var ListCustomRoutingListenersResponse_Listeners = &swSSs
+var ListCustomRoutingListenersResponse_NextToken = &s2fUx
+
+var ListCustomRoutingPortMappingsByDestinationRequest = &s3rqB
+var ListCustomRoutingPortMappingsByDestinationRequest_EndpointId = &soZgY
+var ListCustomRoutingPortMappingsByDestinationRequest_DestinationAddress = &sQVzP
+var ListCustomRoutingPortMappingsByDestinationRequest_MaxResults = &si7CH
+var ListCustomRoutingPortMappingsByDestinationRequest_NextToken = &sU55S
+
+var ListCustomRoutingPortMappingsByDestinationResponse = &srK4i
+var ListCustomRoutingPortMappingsByDestinationResponse_DestinationPortMappings = &suVue
+var ListCustomRoutingPortMappingsByDestinationResponse_NextToken = &szGwV
+
+var ListCustomRoutingPortMappingsRequest = &sAtsB
+var ListCustomRoutingPortMappingsRequest_AcceleratorArn = &sv1zG
+var ListCustomRoutingPortMappingsRequest_EndpointGroupArn = &sUbYz
+var ListCustomRoutingPortMappingsRequest_MaxResults = &s5fsH
+var ListCustomRoutingPortMappingsRequest_NextToken = &s6ivF
+
+var ListCustomRoutingPortMappingsResponse = &ssg4R
+var ListCustomRoutingPortMappingsResponse_PortMappings = &s64kD
+var ListCustomRoutingPortMappingsResponse_NextToken = &sO9qz
+
+var ListEndpointGroupsRequest = &sfr8i
+var ListEndpointGroupsRequest_ListenerArn = &sKdaJ
+var ListEndpointGroupsRequest_MaxResults = &slFAN
+var ListEndpointGroupsRequest_NextToken = &sNBWb
+
+var ListEndpointGroupsResponse = &s4kHa
+var ListEndpointGroupsResponse_EndpointGroups = &szXmC
+var ListEndpointGroupsResponse_NextToken = &slZN7
+
+var ListListenersRequest = &sV9DU
+var ListListenersRequest_AcceleratorArn = &sP0Q7
+var ListListenersRequest_MaxResults = &seatW
+var ListListenersRequest_NextToken = &sJnDI
+
+var ListListenersResponse = &sr1Ww
+var ListListenersResponse_Listeners = &ssj2N
+var ListListenersResponse_NextToken = &s4E4E
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var ProvisionByoipCidrRequest = &s2RdY
+var ProvisionByoipCidrRequest_Cidr = &syrNJ
+var ProvisionByoipCidrRequest_CidrAuthorizationContext = &sEaNl
+
+var ProvisionByoipCidrResponse = &sZ79p
+var ProvisionByoipCidrResponse_ByoipCidr = &sh9Dt
+
+var RemoveCustomRoutingEndpointsRequest = &sdupz
+var RemoveCustomRoutingEndpointsRequest_EndpointIds = &sSRbt
+var RemoveCustomRoutingEndpointsRequest_EndpointGroupArn = &shikn
+
+var RemoveEndpointsRequest = &sPcjR
+var RemoveEndpointsRequest_EndpointIdentifiers = &s3Nua
+var RemoveEndpointsRequest_EndpointGroupArn = &sRcDF
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateAcceleratorAttributesRequest = &sQjGp
+var UpdateAcceleratorAttributesRequest_AcceleratorArn = &sbSjN
+var UpdateAcceleratorAttributesRequest_FlowLogsEnabled = &st9qY
+var UpdateAcceleratorAttributesRequest_FlowLogsS3Bucket = &sr304
+var UpdateAcceleratorAttributesRequest_FlowLogsS3Prefix = &snB3K
+
+var UpdateAcceleratorAttributesResponse = &sReUO
+var UpdateAcceleratorAttributesResponse_AcceleratorAttributes = &sXU9n
+
+var UpdateAcceleratorRequest = &sKdnU
+var UpdateAcceleratorRequest_AcceleratorArn = &sAKu8
+var UpdateAcceleratorRequest_Name = &sMMoB
+var UpdateAcceleratorRequest_IpAddressType = &sFFwc
+var UpdateAcceleratorRequest_IpAddresses = &sSctn
+var UpdateAcceleratorRequest_Enabled = &sFG6D
+
+var UpdateAcceleratorResponse = &sm2Nd
+var UpdateAcceleratorResponse_Accelerator = &sxm2j
+
+var UpdateCrossAccountAttachmentRequest = &sBuI8
+var UpdateCrossAccountAttachmentRequest_AttachmentArn = &sToAc
+var UpdateCrossAccountAttachmentRequest_Name = &swdmb
+var UpdateCrossAccountAttachmentRequest_AddPrincipals = &sA3hk
+var UpdateCrossAccountAttachmentRequest_RemovePrincipals = &soWjz
+var UpdateCrossAccountAttachmentRequest_AddResources = &s8BqO
+var UpdateCrossAccountAttachmentRequest_RemoveResources = &sGA4E
+
+var UpdateCrossAccountAttachmentResponse = &s4VYv
+var UpdateCrossAccountAttachmentResponse_CrossAccountAttachment = &sbSZV
+
+var UpdateCustomRoutingAcceleratorAttributesRequest = &sYTxe
+var UpdateCustomRoutingAcceleratorAttributesRequest_AcceleratorArn = &s2OzM
+var UpdateCustomRoutingAcceleratorAttributesRequest_FlowLogsEnabled = &sMCw0
+var UpdateCustomRoutingAcceleratorAttributesRequest_FlowLogsS3Bucket = &sf41a
+var UpdateCustomRoutingAcceleratorAttributesRequest_FlowLogsS3Prefix = &sKiQR
+
+var UpdateCustomRoutingAcceleratorAttributesResponse = &sQSa9
+var UpdateCustomRoutingAcceleratorAttributesResponse_AcceleratorAttributes = &sWxwN
+
+var UpdateCustomRoutingAcceleratorRequest = &sSIGQ
+var UpdateCustomRoutingAcceleratorRequest_AcceleratorArn = &sfTwL
+var UpdateCustomRoutingAcceleratorRequest_Name = &skKR6
+var UpdateCustomRoutingAcceleratorRequest_IpAddressType = &sBouI
+var UpdateCustomRoutingAcceleratorRequest_IpAddresses = &sCwW9
+var UpdateCustomRoutingAcceleratorRequest_Enabled = &sY1KV
+
+var UpdateCustomRoutingAcceleratorResponse = &s2qIH
+var UpdateCustomRoutingAcceleratorResponse_Accelerator = &szPr3
+
+var UpdateCustomRoutingListenerRequest = &sWM57
+var UpdateCustomRoutingListenerRequest_ListenerArn = &sV1AU
+var UpdateCustomRoutingListenerRequest_PortRanges = &scYLE
+
+var UpdateCustomRoutingListenerResponse = &sC0Us
+var UpdateCustomRoutingListenerResponse_Listener = &savPY
+
+var UpdateEndpointGroupRequest = &s7oAY
+var UpdateEndpointGroupRequest_EndpointGroupArn = &skdNp
+var UpdateEndpointGroupRequest_EndpointConfigurations = &sVuNU
+var UpdateEndpointGroupRequest_TrafficDialPercentage = &sXtWT
+var UpdateEndpointGroupRequest_HealthCheckPort = &sS9qX
+var UpdateEndpointGroupRequest_HealthCheckProtocol = &sk4tF
+var UpdateEndpointGroupRequest_HealthCheckPath = &sjRR8
+var UpdateEndpointGroupRequest_HealthCheckIntervalSeconds = &sRse8
+var UpdateEndpointGroupRequest_ThresholdCount = &swJqL
+var UpdateEndpointGroupRequest_PortOverrides = &sDCZy
+
+var UpdateEndpointGroupResponse = &s8nzZ
+var UpdateEndpointGroupResponse_EndpointGroup = &sAE9o
+
+var UpdateListenerRequest = &sSgG8
+var UpdateListenerRequest_ListenerArn = &sqUNL
+var UpdateListenerRequest_PortRanges = &sTQ2c
+var UpdateListenerRequest_Protocol = &sGnb4
+var UpdateListenerRequest_ClientAffinity = &s7C6b
+
+var UpdateListenerResponse = &sS0pI
+var UpdateListenerResponse_Listener = &snjLW
+
+var WithdrawByoipCidrRequest = &s3D9M
+var WithdrawByoipCidrRequest_Cidr = &s6L9W
+
+var WithdrawByoipCidrResponse = &sAP3v
+var WithdrawByoipCidrResponse_ByoipCidr = &sOEdd
+
+var GlobalAccelerator_V20180706 = &smithy.ServiceSchema{Schema: &sxaDv, Version: "2018-08-08"}

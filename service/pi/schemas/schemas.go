@@ -4,1442 +4,1224 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreatePerformanceAnalysisReport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "CreatePerformanceAnalysisReport",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeletePerformanceAnalysisReport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "DeletePerformanceAnalysisReport",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeDimensionKeys = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "DescribeDimensionKeys",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetDimensionKeyDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "GetDimensionKeyDetails",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetPerformanceAnalysisReport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "GetPerformanceAnalysisReport",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetResourceMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "GetResourceMetadata",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetResourceMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "GetResourceMetrics",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAvailableResourceDimensions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "ListAvailableResourceDimensions",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAvailableResourceMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "ListAvailableResourceMetrics",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListPerformanceAnalysisReportRecommendations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "ListPerformanceAnalysisReportRecommendations",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListPerformanceAnalysisReports = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "ListPerformanceAnalysisReports",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var _PerformanceInsightsv20180227 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "PerformanceInsightsv20180227",
-}, smithy.ShapeTypeService, 0, &smithytraits.XMLNamespace{URI: "http://pi.amazonaws.com/doc/2018-02-27/"})
-
-var PerformanceInsightsv20180227 = smithy.NewServiceSchema(_PerformanceInsightsv20180227, "2018-02-27")
-
-var AcceptLanguage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "AcceptLanguage",
-}, smithy.ShapeTypeEnum, 1)
-var AcceptLanguage_EN_US *smithy.Schema
-
-var _AdditionalMetricsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "AdditionalMetricsList",
-}, smithy.ShapeTypeList, 1)
-var _AdditionalMetricsList_member *smithy.Schema
-
-var _AdditionalMetricsMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "AdditionalMetricsMap",
-}, smithy.ShapeTypeMap, 2)
-var _AdditionalMetricsMap_key *smithy.Schema
-
-var _AdditionalMetricsMap_value *smithy.Schema
-
-var _AmazonResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "AmazonResourceName",
-}, smithy.ShapeTypeString, 0)
-
-var AnalysisReport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "AnalysisReport",
-}, smithy.ShapeTypeStructure, 8)
-var AnalysisReport_AnalysisReportId *smithy.Schema
-
-var AnalysisReport_Identifier *smithy.Schema
-
-var AnalysisReport_ServiceType *smithy.Schema
-
-var AnalysisReport_CreateTime *smithy.Schema
-
-var AnalysisReport_StartTime *smithy.Schema
-
-var AnalysisReport_EndTime *smithy.Schema
-
-var AnalysisReport_Status *smithy.Schema
-
-var AnalysisReport_Insights *smithy.Schema
-
-var _AnalysisReportId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "AnalysisReportId",
-}, smithy.ShapeTypeString, 0)
-
-var AnalysisReportSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "AnalysisReportSummary",
-}, smithy.ShapeTypeStructure, 6)
-var AnalysisReportSummary_AnalysisReportId *smithy.Schema
-
-var AnalysisReportSummary_CreateTime *smithy.Schema
-
-var AnalysisReportSummary_StartTime *smithy.Schema
-
-var AnalysisReportSummary_EndTime *smithy.Schema
-
-var AnalysisReportSummary_Status *smithy.Schema
-
-var AnalysisReportSummary_Tags *smithy.Schema
-
-var _AnalysisReportSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "AnalysisReportSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _AnalysisReportSummaryList_member *smithy.Schema
-
-var AnalysisStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "AnalysisStatus",
-}, smithy.ShapeTypeEnum, 3)
-var AnalysisStatus_RUNNING *smithy.Schema
-
-var AnalysisStatus_SUCCEEDED *smithy.Schema
-
-var AnalysisStatus_FAILED *smithy.Schema
-
-var _AuthorizedActionsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "AuthorizedActionsList",
-}, smithy.ShapeTypeList, 1)
-var _AuthorizedActionsList_member *smithy.Schema
-
-var _Boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "Boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var ContextType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "ContextType",
-}, smithy.ShapeTypeEnum, 2)
-var ContextType_CAUSAL *smithy.Schema
-
-var ContextType_CONTEXTUAL *smithy.Schema
-
-var Data = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "Data",
-}, smithy.ShapeTypeStructure, 1)
-var Data_PerformanceInsightsMetric *smithy.Schema
-
-var _DataList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "DataList",
-}, smithy.ShapeTypeList, 1)
-var _DataList_member *smithy.Schema
-
-var DataPoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "DataPoint",
-}, smithy.ShapeTypeStructure, 2)
-var DataPoint_Timestamp *smithy.Schema
-
-var DataPoint_Value *smithy.Schema
-
-var _DataPointsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "DataPointsList",
-}, smithy.ShapeTypeList, 1)
-var _DataPointsList_member *smithy.Schema
-
-var _Description = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "Description",
-}, smithy.ShapeTypeString, 0)
-
-var _DescriptiveMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "DescriptiveMap",
-}, smithy.ShapeTypeMap, 2)
-var _DescriptiveMap_key *smithy.Schema
-
-var _DescriptiveMap_value *smithy.Schema
-
-var _DescriptiveString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "DescriptiveString",
-}, smithy.ShapeTypeString, 0)
-
-var DetailStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "DetailStatus",
-}, smithy.ShapeTypeEnum, 3)
-var DetailStatus_AVAILABLE *smithy.Schema
-
-var DetailStatus_PROCESSING *smithy.Schema
-
-var DetailStatus_UNAVAILABLE *smithy.Schema
-
-var DimensionDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "DimensionDetail",
-}, smithy.ShapeTypeStructure, 1)
-var DimensionDetail_Identifier *smithy.Schema
-
-var _DimensionDetailList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "DimensionDetailList",
-}, smithy.ShapeTypeList, 1)
-var _DimensionDetailList_member *smithy.Schema
-
-var DimensionGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "DimensionGroup",
-}, smithy.ShapeTypeStructure, 3)
-var DimensionGroup_Group *smithy.Schema
-
-var DimensionGroup_Dimensions *smithy.Schema
-
-var DimensionGroup_Limit *smithy.Schema
-
-var DimensionGroupDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "DimensionGroupDetail",
-}, smithy.ShapeTypeStructure, 2)
-var DimensionGroupDetail_Group *smithy.Schema
-
-var DimensionGroupDetail_Dimensions *smithy.Schema
-
-var _DimensionGroupDetailList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "DimensionGroupDetailList",
-}, smithy.ShapeTypeList, 1)
-var _DimensionGroupDetailList_member *smithy.Schema
-
-var DimensionKeyDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "DimensionKeyDescription",
-}, smithy.ShapeTypeStructure, 4)
-var DimensionKeyDescription_Dimensions *smithy.Schema
-
-var DimensionKeyDescription_Total *smithy.Schema
-
-var DimensionKeyDescription_AdditionalMetrics *smithy.Schema
-
-var DimensionKeyDescription_Partitions *smithy.Schema
-
-var _DimensionKeyDescriptionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "DimensionKeyDescriptionList",
-}, smithy.ShapeTypeList, 1)
-var _DimensionKeyDescriptionList_member *smithy.Schema
-
-var DimensionKeyDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "DimensionKeyDetail",
-}, smithy.ShapeTypeStructure, 3)
-var DimensionKeyDetail_Value *smithy.Schema
-
-var DimensionKeyDetail_Dimension *smithy.Schema
-
-var DimensionKeyDetail_Status *smithy.Schema
-
-var _DimensionKeyDetailList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "DimensionKeyDetailList",
-}, smithy.ShapeTypeList, 1)
-var _DimensionKeyDetailList_member *smithy.Schema
-
-var _DimensionMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "DimensionMap",
-}, smithy.ShapeTypeMap, 2)
-var _DimensionMap_key *smithy.Schema
-
-var _DimensionMap_value *smithy.Schema
-
-var _DimensionsMetricList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "DimensionsMetricList",
-}, smithy.ShapeTypeList, 1)
-var _DimensionsMetricList_member *smithy.Schema
-
-var _Double = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "Double",
-}, smithy.ShapeTypeDouble, 0)
-
-var _ErrorString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "ErrorString",
-}, smithy.ShapeTypeString, 0)
-
-var FeatureMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "FeatureMetadata",
-}, smithy.ShapeTypeStructure, 1)
-var FeatureMetadata_Status *smithy.Schema
-
-var _FeatureMetadataMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "FeatureMetadataMap",
-}, smithy.ShapeTypeMap, 2)
-var _FeatureMetadataMap_key *smithy.Schema
-
-var _FeatureMetadataMap_value *smithy.Schema
-
-var FeatureStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "FeatureStatus",
-}, smithy.ShapeTypeEnum, 6)
-var FeatureStatus_ENABLED *smithy.Schema
-
-var FeatureStatus_DISABLED *smithy.Schema
-
-var FeatureStatus_UNSUPPORTED *smithy.Schema
-
-var FeatureStatus_ENABLED_PENDING_REBOOT *smithy.Schema
-
-var FeatureStatus_DISABLED_PENDING_REBOOT *smithy.Schema
-
-var FeatureStatus_UNKNOWN *smithy.Schema
-
-var FineGrainedAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "FineGrainedAction",
-}, smithy.ShapeTypeEnum, 3)
-var FineGrainedAction_DESCRIBE_DIMENSION_KEYS *smithy.Schema
-
-var FineGrainedAction_GET_DIMENSION_KEY_DETAILS *smithy.Schema
-
-var FineGrainedAction_GET_RESOURCE_METRICS *smithy.Schema
-
-var _IdentifierString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "IdentifierString",
-}, smithy.ShapeTypeString, 0)
-
-var Insight = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "Insight",
-}, smithy.ShapeTypeStructure, 11)
-var Insight_InsightId *smithy.Schema
-
-var Insight_InsightType *smithy.Schema
-
-var Insight_Context *smithy.Schema
-
-var Insight_StartTime *smithy.Schema
-
-var Insight_EndTime *smithy.Schema
-
-var Insight_Severity *smithy.Schema
-
-var Insight_SupportingInsights *smithy.Schema
-
-var Insight_Description *smithy.Schema
-
-var Insight_Recommendations *smithy.Schema
-
-var Insight_InsightData *smithy.Schema
-
-var Insight_BaselineData *smithy.Schema
-
-var _InsightList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "InsightList",
-}, smithy.ShapeTypeList, 1)
-var _InsightList_member *smithy.Schema
-
-var _Integer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "Integer",
-}, smithy.ShapeTypeInteger, 0)
-
-var InternalServiceError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "InternalServiceError",
-}, smithy.ShapeTypeStructure, 1)
-var InternalServiceError_Message *smithy.Schema
-
-var InvalidArgumentException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "InvalidArgumentException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidArgumentException_Message *smithy.Schema
-
-var _ISOTimestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "ISOTimestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _Limit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "Limit",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MarkdownString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "MarkdownString",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var MetricDimensionGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "MetricDimensionGroups",
-}, smithy.ShapeTypeStructure, 2)
-var MetricDimensionGroups_Metric *smithy.Schema
-
-var MetricDimensionGroups_Groups *smithy.Schema
-
-var _MetricDimensionsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "MetricDimensionsList",
-}, smithy.ShapeTypeList, 1)
-var _MetricDimensionsList_member *smithy.Schema
-
-var MetricKeyDataPoints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "MetricKeyDataPoints",
-}, smithy.ShapeTypeStructure, 2)
-var MetricKeyDataPoints_Key *smithy.Schema
-
-var MetricKeyDataPoints_DataPoints *smithy.Schema
-
-var _MetricKeyDataPointsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "MetricKeyDataPointsList",
-}, smithy.ShapeTypeList, 1)
-var _MetricKeyDataPointsList_member *smithy.Schema
-
-var MetricQuery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "MetricQuery",
-}, smithy.ShapeTypeStructure, 3)
-var MetricQuery_Metric *smithy.Schema
-
-var MetricQuery_GroupBy *smithy.Schema
-
-var MetricQuery_Filter *smithy.Schema
-
-var _MetricQueryFilterMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "MetricQueryFilterMap",
-}, smithy.ShapeTypeMap, 2)
-var _MetricQueryFilterMap_key *smithy.Schema
-
-var _MetricQueryFilterMap_value *smithy.Schema
-
-var _MetricQueryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "MetricQueryList",
-}, smithy.ShapeTypeList, 1)
-var _MetricQueryList_member *smithy.Schema
-
-var _MetricTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "MetricTypeList",
-}, smithy.ShapeTypeList, 1)
-var _MetricTypeList_member *smithy.Schema
-
-var _MetricValuesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "MetricValuesList",
-}, smithy.ShapeTypeList, 1)
-var _MetricValuesList_member *smithy.Schema
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var NotAuthorizedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "NotAuthorizedException",
-}, smithy.ShapeTypeStructure, 1)
-var NotAuthorizedException_Message *smithy.Schema
-
-var PerformanceInsightsMetric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "PerformanceInsightsMetric",
-}, smithy.ShapeTypeStructure, 5)
-var PerformanceInsightsMetric_Metric *smithy.Schema
-
-var PerformanceInsightsMetric_DisplayName *smithy.Schema
-
-var PerformanceInsightsMetric_Dimensions *smithy.Schema
-
-var PerformanceInsightsMetric_Filter *smithy.Schema
-
-var PerformanceInsightsMetric_Value *smithy.Schema
-
-var PeriodAlignment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "PeriodAlignment",
-}, smithy.ShapeTypeEnum, 2)
-var PeriodAlignment_END_TIME *smithy.Schema
-
-var PeriodAlignment_START_TIME *smithy.Schema
-
-var Recommendation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "Recommendation",
-}, smithy.ShapeTypeStructure, 3)
-var Recommendation_RecommendationId *smithy.Schema
-
-var Recommendation_RecommendationDescription *smithy.Schema
-
-var Recommendation_RecommendationDetails *smithy.Schema
-
-var _RecommendationIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "RecommendationIdList",
-}, smithy.ShapeTypeList, 1)
-var _RecommendationIdList_member *smithy.Schema
-
-var _RecommendationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "RecommendationList",
-}, smithy.ShapeTypeList, 1)
-var _RecommendationList_member *smithy.Schema
-
-var _RequestedDimensionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "RequestedDimensionList",
-}, smithy.ShapeTypeList, 1)
-var _RequestedDimensionList_member *smithy.Schema
-
-var _RequestString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "RequestString",
-}, smithy.ShapeTypeString, 0)
-
-var ResponsePartitionKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "ResponsePartitionKey",
-}, smithy.ShapeTypeStructure, 1)
-var ResponsePartitionKey_Dimensions *smithy.Schema
-
-var _ResponsePartitionKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "ResponsePartitionKeyList",
-}, smithy.ShapeTypeList, 1)
-var _ResponsePartitionKeyList_member *smithy.Schema
-
-var ResponseResourceMetric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "ResponseResourceMetric",
-}, smithy.ShapeTypeStructure, 3)
-var ResponseResourceMetric_Metric *smithy.Schema
-
-var ResponseResourceMetric_Description *smithy.Schema
-
-var ResponseResourceMetric_Unit *smithy.Schema
-
-var ResponseResourceMetricKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "ResponseResourceMetricKey",
-}, smithy.ShapeTypeStructure, 2)
-var ResponseResourceMetricKey_Metric *smithy.Schema
-
-var ResponseResourceMetricKey_Dimensions *smithy.Schema
-
-var _ResponseResourceMetricList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "ResponseResourceMetricList",
-}, smithy.ShapeTypeList, 1)
-var _ResponseResourceMetricList_member *smithy.Schema
-
-var _SanitizedString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "SanitizedString",
-}, smithy.ShapeTypeString, 0)
-
-var _SanitizedStringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "SanitizedStringList",
-}, smithy.ShapeTypeList, 1)
-var _SanitizedStringList_member *smithy.Schema
-
-var ServiceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "ServiceType",
-}, smithy.ShapeTypeEnum, 2)
-var ServiceType_RDS *smithy.Schema
-
-var ServiceType_DOCDB *smithy.Schema
-
-var Severity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "Severity",
-}, smithy.ShapeTypeEnum, 3)
-var Severity_LOW *smithy.Schema
-
-var Severity_MEDIUM *smithy.Schema
-
-var Severity_HIGH *smithy.Schema
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var TextFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "TextFormat",
-}, smithy.ShapeTypeEnum, 2)
-var TextFormat_PLAIN_TEXT *smithy.Schema
-
-var TextFormat_MARKDOWN *smithy.Schema
-
-var CreatePerformanceAnalysisReportRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "CreatePerformanceAnalysisReportRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreatePerformanceAnalysisReportRequest_ServiceType *smithy.Schema
-
-var CreatePerformanceAnalysisReportRequest_Identifier *smithy.Schema
-
-var CreatePerformanceAnalysisReportRequest_StartTime *smithy.Schema
-
-var CreatePerformanceAnalysisReportRequest_EndTime *smithy.Schema
-
-var CreatePerformanceAnalysisReportRequest_Tags *smithy.Schema
-
-var CreatePerformanceAnalysisReportResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "CreatePerformanceAnalysisReportResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreatePerformanceAnalysisReportResponse_AnalysisReportId *smithy.Schema
-
-var DeletePerformanceAnalysisReportRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "DeletePerformanceAnalysisReportRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeletePerformanceAnalysisReportRequest_ServiceType *smithy.Schema
-
-var DeletePerformanceAnalysisReportRequest_Identifier *smithy.Schema
-
-var DeletePerformanceAnalysisReportRequest_AnalysisReportId *smithy.Schema
-
-var DeletePerformanceAnalysisReportResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "DeletePerformanceAnalysisReportResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DescribeDimensionKeysRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "DescribeDimensionKeysRequest",
-}, smithy.ShapeTypeStructure, 12)
-var DescribeDimensionKeysRequest_ServiceType *smithy.Schema
-
-var DescribeDimensionKeysRequest_Identifier *smithy.Schema
-
-var DescribeDimensionKeysRequest_StartTime *smithy.Schema
-
-var DescribeDimensionKeysRequest_EndTime *smithy.Schema
-
-var DescribeDimensionKeysRequest_Metric *smithy.Schema
-
-var DescribeDimensionKeysRequest_PeriodInSeconds *smithy.Schema
-
-var DescribeDimensionKeysRequest_GroupBy *smithy.Schema
-
-var DescribeDimensionKeysRequest_AdditionalMetrics *smithy.Schema
-
-var DescribeDimensionKeysRequest_PartitionBy *smithy.Schema
-
-var DescribeDimensionKeysRequest_Filter *smithy.Schema
-
-var DescribeDimensionKeysRequest_MaxResults *smithy.Schema
-
-var DescribeDimensionKeysRequest_NextToken *smithy.Schema
-
-var DescribeDimensionKeysResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "DescribeDimensionKeysResponse",
-}, smithy.ShapeTypeStructure, 5)
-var DescribeDimensionKeysResponse_AlignedStartTime *smithy.Schema
-
-var DescribeDimensionKeysResponse_AlignedEndTime *smithy.Schema
-
-var DescribeDimensionKeysResponse_PartitionKeys *smithy.Schema
-
-var DescribeDimensionKeysResponse_Keys *smithy.Schema
-
-var DescribeDimensionKeysResponse_NextToken *smithy.Schema
-
-var GetDimensionKeyDetailsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "GetDimensionKeyDetailsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var GetDimensionKeyDetailsRequest_ServiceType *smithy.Schema
-
-var GetDimensionKeyDetailsRequest_Identifier *smithy.Schema
-
-var GetDimensionKeyDetailsRequest_Group *smithy.Schema
-
-var GetDimensionKeyDetailsRequest_GroupIdentifier *smithy.Schema
-
-var GetDimensionKeyDetailsRequest_RequestedDimensions *smithy.Schema
-
-var GetDimensionKeyDetailsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "GetDimensionKeyDetailsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetDimensionKeyDetailsResponse_Dimensions *smithy.Schema
-
-var GetPerformanceAnalysisReportRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "GetPerformanceAnalysisReportRequest",
-}, smithy.ShapeTypeStructure, 5)
-var GetPerformanceAnalysisReportRequest_ServiceType *smithy.Schema
-
-var GetPerformanceAnalysisReportRequest_Identifier *smithy.Schema
-
-var GetPerformanceAnalysisReportRequest_AnalysisReportId *smithy.Schema
-
-var GetPerformanceAnalysisReportRequest_TextFormat *smithy.Schema
-
-var GetPerformanceAnalysisReportRequest_AcceptLanguage *smithy.Schema
-
-var GetPerformanceAnalysisReportResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "GetPerformanceAnalysisReportResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetPerformanceAnalysisReportResponse_AnalysisReport *smithy.Schema
-
-var GetResourceMetadataRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "GetResourceMetadataRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetResourceMetadataRequest_ServiceType *smithy.Schema
-
-var GetResourceMetadataRequest_Identifier *smithy.Schema
-
-var GetResourceMetadataResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "GetResourceMetadataResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetResourceMetadataResponse_Identifier *smithy.Schema
-
-var GetResourceMetadataResponse_Features *smithy.Schema
-
-var GetResourceMetricsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "GetResourceMetricsRequest",
-}, smithy.ShapeTypeStructure, 9)
-var GetResourceMetricsRequest_ServiceType *smithy.Schema
-
-var GetResourceMetricsRequest_Identifier *smithy.Schema
-
-var GetResourceMetricsRequest_MetricQueries *smithy.Schema
-
-var GetResourceMetricsRequest_StartTime *smithy.Schema
-
-var GetResourceMetricsRequest_EndTime *smithy.Schema
-
-var GetResourceMetricsRequest_PeriodInSeconds *smithy.Schema
-
-var GetResourceMetricsRequest_MaxResults *smithy.Schema
-
-var GetResourceMetricsRequest_NextToken *smithy.Schema
-
-var GetResourceMetricsRequest_PeriodAlignment *smithy.Schema
-
-var GetResourceMetricsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "GetResourceMetricsResponse",
-}, smithy.ShapeTypeStructure, 5)
-var GetResourceMetricsResponse_AlignedStartTime *smithy.Schema
-
-var GetResourceMetricsResponse_AlignedEndTime *smithy.Schema
-
-var GetResourceMetricsResponse_Identifier *smithy.Schema
-
-var GetResourceMetricsResponse_MetricList *smithy.Schema
-
-var GetResourceMetricsResponse_NextToken *smithy.Schema
-
-var ListAvailableResourceDimensionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "ListAvailableResourceDimensionsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ListAvailableResourceDimensionsRequest_ServiceType *smithy.Schema
-
-var ListAvailableResourceDimensionsRequest_Identifier *smithy.Schema
-
-var ListAvailableResourceDimensionsRequest_Metrics *smithy.Schema
-
-var ListAvailableResourceDimensionsRequest_MaxResults *smithy.Schema
-
-var ListAvailableResourceDimensionsRequest_NextToken *smithy.Schema
-
-var ListAvailableResourceDimensionsRequest_AuthorizedActions *smithy.Schema
-
-var ListAvailableResourceDimensionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "ListAvailableResourceDimensionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAvailableResourceDimensionsResponse_MetricDimensions *smithy.Schema
-
-var ListAvailableResourceDimensionsResponse_NextToken *smithy.Schema
-
-var ListAvailableResourceMetricsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "ListAvailableResourceMetricsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListAvailableResourceMetricsRequest_ServiceType *smithy.Schema
-
-var ListAvailableResourceMetricsRequest_Identifier *smithy.Schema
-
-var ListAvailableResourceMetricsRequest_MetricTypes *smithy.Schema
-
-var ListAvailableResourceMetricsRequest_NextToken *smithy.Schema
-
-var ListAvailableResourceMetricsRequest_MaxResults *smithy.Schema
-
-var ListAvailableResourceMetricsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "ListAvailableResourceMetricsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAvailableResourceMetricsResponse_Metrics *smithy.Schema
-
-var ListAvailableResourceMetricsResponse_NextToken *smithy.Schema
-
-var ListPerformanceAnalysisReportRecommendationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "ListPerformanceAnalysisReportRecommendationsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ListPerformanceAnalysisReportRecommendationsRequest_ServiceType *smithy.Schema
-
-var ListPerformanceAnalysisReportRecommendationsRequest_Identifier *smithy.Schema
-
-var ListPerformanceAnalysisReportRecommendationsRequest_AnalysisReportId *smithy.Schema
-
-var ListPerformanceAnalysisReportRecommendationsRequest_RecommendationIds *smithy.Schema
-
-var ListPerformanceAnalysisReportRecommendationsRequest_MaxResults *smithy.Schema
-
-var ListPerformanceAnalysisReportRecommendationsRequest_NextToken *smithy.Schema
-
-var ListPerformanceAnalysisReportRecommendationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "ListPerformanceAnalysisReportRecommendationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListPerformanceAnalysisReportRecommendationsResponse_Recommendations *smithy.Schema
-
-var ListPerformanceAnalysisReportRecommendationsResponse_NextToken *smithy.Schema
-
-var ListPerformanceAnalysisReportsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "ListPerformanceAnalysisReportsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListPerformanceAnalysisReportsRequest_ServiceType *smithy.Schema
-
-var ListPerformanceAnalysisReportsRequest_Identifier *smithy.Schema
-
-var ListPerformanceAnalysisReportsRequest_NextToken *smithy.Schema
-
-var ListPerformanceAnalysisReportsRequest_MaxResults *smithy.Schema
-
-var ListPerformanceAnalysisReportsRequest_ListTags *smithy.Schema
-
-var ListPerformanceAnalysisReportsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "ListPerformanceAnalysisReportsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListPerformanceAnalysisReportsResponse_AnalysisReports *smithy.Schema
-
-var ListPerformanceAnalysisReportsResponse_NextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListTagsForResourceRequest_ServiceType *smithy.Schema
-
-var ListTagsForResourceRequest_ResourceARN *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 3)
-var TagResourceRequest_ServiceType *smithy.Schema
-
-var TagResourceRequest_ResourceARN *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UntagResourceRequest_ServiceType *smithy.Schema
-
-var UntagResourceRequest_ResourceARN *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pi",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AcceptLanguage_EN_US = AcceptLanguage.AddMember("EN_US", smithyprelude.Unit)
-
-	_AdditionalMetricsList_member = _AdditionalMetricsList.AddMember("member", _SanitizedString)
-
-	_AdditionalMetricsMap_key = _AdditionalMetricsMap.AddMember("key", _RequestString)
-
-	_AdditionalMetricsMap_value = _AdditionalMetricsMap.AddMember("value", _Double)
-
-	ServiceType_RDS = ServiceType.AddMember("RDS", smithyprelude.Unit)
-
-	ServiceType_DOCDB = ServiceType.AddMember("DOCDB", smithyprelude.Unit)
-
-	AnalysisStatus_RUNNING = AnalysisStatus.AddMember("RUNNING", smithyprelude.Unit)
-
-	AnalysisStatus_SUCCEEDED = AnalysisStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	AnalysisStatus_FAILED = AnalysisStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	ContextType_CAUSAL = ContextType.AddMember("CAUSAL", smithyprelude.Unit)
-
-	ContextType_CONTEXTUAL = ContextType.AddMember("CONTEXTUAL", smithyprelude.Unit)
-
-	Severity_LOW = Severity.AddMember("LOW", smithyprelude.Unit)
-
-	Severity_MEDIUM = Severity.AddMember("MEDIUM", smithyprelude.Unit)
-
-	Severity_HIGH = Severity.AddMember("HIGH", smithyprelude.Unit)
-
-	Recommendation_RecommendationId = Recommendation.AddMember("RecommendationId", _String)
-
-	Recommendation_RecommendationDescription = Recommendation.AddMember("RecommendationDescription", _MarkdownString)
-
-	Recommendation_RecommendationDetails = Recommendation.AddMember("RecommendationDetails", _MarkdownString)
-
-	_RecommendationList_member = _RecommendationList.AddMember("member", Recommendation)
-
-	_DescriptiveMap_key = _DescriptiveMap.AddMember("key", _DescriptiveString)
-
-	_DescriptiveMap_value = _DescriptiveMap.AddMember("value", _DescriptiveString)
-
-	PerformanceInsightsMetric_Metric = PerformanceInsightsMetric.AddMember("Metric", _DescriptiveString)
-
-	PerformanceInsightsMetric_DisplayName = PerformanceInsightsMetric.AddMember("DisplayName", _DescriptiveString)
-
-	PerformanceInsightsMetric_Dimensions = PerformanceInsightsMetric.AddMember("Dimensions", _DescriptiveMap)
-
-	PerformanceInsightsMetric_Filter = PerformanceInsightsMetric.AddMember("Filter", _DescriptiveMap)
-
-	PerformanceInsightsMetric_Value = PerformanceInsightsMetric.AddMember("Value", _Double)
-
-	Data_PerformanceInsightsMetric = Data.AddMember("PerformanceInsightsMetric", PerformanceInsightsMetric)
-
-	_DataList_member = _DataList.AddMember("member", Data)
-
-	Insight_InsightId = Insight.AddMember("InsightId", _String)
-
-	Insight_InsightType = Insight.AddMember("InsightType", _String)
-
-	Insight_Context = Insight.AddMember("Context", ContextType)
-
-	Insight_StartTime = Insight.AddMember("StartTime", _ISOTimestamp)
-
-	Insight_EndTime = Insight.AddMember("EndTime", _ISOTimestamp)
-
-	Insight_Severity = Insight.AddMember("Severity", Severity)
-
-	Insight_SupportingInsights = Insight.AddMember("SupportingInsights", _InsightList)
-
-	Insight_Description = Insight.AddMember("Description", _MarkdownString)
-
-	Insight_Recommendations = Insight.AddMember("Recommendations", _RecommendationList)
-
-	Insight_InsightData = Insight.AddMember("InsightData", _DataList)
-
-	Insight_BaselineData = Insight.AddMember("BaselineData", _DataList)
-
-	_InsightList_member = _InsightList.AddMember("member", Insight)
-
-	AnalysisReport_AnalysisReportId = AnalysisReport.AddMember("AnalysisReportId", _AnalysisReportId)
-
-	AnalysisReport_Identifier = AnalysisReport.AddMember("Identifier", _IdentifierString)
-
-	AnalysisReport_ServiceType = AnalysisReport.AddMember("ServiceType", ServiceType)
-
-	AnalysisReport_CreateTime = AnalysisReport.AddMember("CreateTime", _ISOTimestamp)
-
-	AnalysisReport_StartTime = AnalysisReport.AddMember("StartTime", _ISOTimestamp)
-
-	AnalysisReport_EndTime = AnalysisReport.AddMember("EndTime", _ISOTimestamp)
-
-	AnalysisReport_Status = AnalysisReport.AddMember("Status", AnalysisStatus)
-
-	AnalysisReport_Insights = AnalysisReport.AddMember("Insights", _InsightList)
-
-	Tag_Key = Tag.AddMember("Key", _TagKey)
-
-	Tag_Value = Tag.AddMember("Value", _TagValue)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
-	AnalysisReportSummary_AnalysisReportId = AnalysisReportSummary.AddMember("AnalysisReportId", _String)
-
-	AnalysisReportSummary_CreateTime = AnalysisReportSummary.AddMember("CreateTime", _ISOTimestamp)
-
-	AnalysisReportSummary_StartTime = AnalysisReportSummary.AddMember("StartTime", _ISOTimestamp)
-
-	AnalysisReportSummary_EndTime = AnalysisReportSummary.AddMember("EndTime", _ISOTimestamp)
-
-	AnalysisReportSummary_Status = AnalysisReportSummary.AddMember("Status", AnalysisStatus)
-
-	AnalysisReportSummary_Tags = AnalysisReportSummary.AddMember("Tags", _TagList)
-
-	_AnalysisReportSummaryList_member = _AnalysisReportSummaryList.AddMember("member", AnalysisReportSummary)
-
-	FineGrainedAction_DESCRIBE_DIMENSION_KEYS = FineGrainedAction.AddMember("DESCRIBE_DIMENSION_KEYS", smithyprelude.Unit)
-
-	FineGrainedAction_GET_DIMENSION_KEY_DETAILS = FineGrainedAction.AddMember("GET_DIMENSION_KEY_DETAILS", smithyprelude.Unit)
-
-	FineGrainedAction_GET_RESOURCE_METRICS = FineGrainedAction.AddMember("GET_RESOURCE_METRICS", smithyprelude.Unit)
-
-	_AuthorizedActionsList_member = _AuthorizedActionsList.AddMember("member", FineGrainedAction)
-
-	DataPoint_Timestamp = DataPoint.AddMember("Timestamp", _ISOTimestamp)
-
-	DataPoint_Value = DataPoint.AddMember("Value", _Double)
-
-	_DataPointsList_member = _DataPointsList.AddMember("member", DataPoint)
-
-	DetailStatus_AVAILABLE = DetailStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	DetailStatus_PROCESSING = DetailStatus.AddMember("PROCESSING", smithyprelude.Unit)
-
-	DetailStatus_UNAVAILABLE = DetailStatus.AddMember("UNAVAILABLE", smithyprelude.Unit)
-
-	DimensionDetail_Identifier = DimensionDetail.AddMember("Identifier", _String)
-
-	_DimensionDetailList_member = _DimensionDetailList.AddMember("member", DimensionDetail)
-
-	_SanitizedStringList_member = _SanitizedStringList.AddMember("member", _SanitizedString)
-
-	DimensionGroup_Group = DimensionGroup.AddMember("Group", _SanitizedString)
-
-	DimensionGroup_Dimensions = DimensionGroup.AddMember("Dimensions", _SanitizedStringList)
-
-	DimensionGroup_Limit = DimensionGroup.AddMember("Limit", _Limit)
-
-	DimensionGroupDetail_Group = DimensionGroupDetail.AddMember("Group", _String)
-
-	DimensionGroupDetail_Dimensions = DimensionGroupDetail.AddMember("Dimensions", _DimensionDetailList)
-
-	_DimensionGroupDetailList_member = _DimensionGroupDetailList.AddMember("member", DimensionGroupDetail)
-
-	_DimensionMap_key = _DimensionMap.AddMember("key", _RequestString)
-
-	_DimensionMap_value = _DimensionMap.AddMember("value", _RequestString)
-
-	_MetricValuesList_member = _MetricValuesList.AddMember("member", _Double)
-
-	DimensionKeyDescription_Dimensions = DimensionKeyDescription.AddMember("Dimensions", _DimensionMap)
-
-	DimensionKeyDescription_Total = DimensionKeyDescription.AddMember("Total", _Double)
-
-	DimensionKeyDescription_AdditionalMetrics = DimensionKeyDescription.AddMember("AdditionalMetrics", _AdditionalMetricsMap)
-
-	DimensionKeyDescription_Partitions = DimensionKeyDescription.AddMember("Partitions", _MetricValuesList)
-
-	_DimensionKeyDescriptionList_member = _DimensionKeyDescriptionList.AddMember("member", DimensionKeyDescription)
-
-	DimensionKeyDetail_Value = DimensionKeyDetail.AddMember("Value", _String)
-
-	DimensionKeyDetail_Dimension = DimensionKeyDetail.AddMember("Dimension", _String)
-
-	DimensionKeyDetail_Status = DimensionKeyDetail.AddMember("Status", DetailStatus)
-
-	_DimensionKeyDetailList_member = _DimensionKeyDetailList.AddMember("member", DimensionKeyDetail)
-
-	_DimensionsMetricList_member = _DimensionsMetricList.AddMember("member", _SanitizedString)
-
-	FeatureStatus_ENABLED = FeatureStatus.AddMember("ENABLED", smithyprelude.Unit)
-
-	FeatureStatus_DISABLED = FeatureStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	FeatureStatus_UNSUPPORTED = FeatureStatus.AddMember("UNSUPPORTED", smithyprelude.Unit)
-
-	FeatureStatus_ENABLED_PENDING_REBOOT = FeatureStatus.AddMember("ENABLED_PENDING_REBOOT", smithyprelude.Unit)
-
-	FeatureStatus_DISABLED_PENDING_REBOOT = FeatureStatus.AddMember("DISABLED_PENDING_REBOOT", smithyprelude.Unit)
-
-	FeatureStatus_UNKNOWN = FeatureStatus.AddMember("UNKNOWN", smithyprelude.Unit)
-
-	FeatureMetadata_Status = FeatureMetadata.AddMember("Status", FeatureStatus)
-
-	_FeatureMetadataMap_key = _FeatureMetadataMap.AddMember("key", _String)
-
-	_FeatureMetadataMap_value = _FeatureMetadataMap.AddMember("value", FeatureMetadata)
-
-	InternalServiceError_Message = InternalServiceError.AddMember("Message", _ErrorString)
-
-	InvalidArgumentException_Message = InvalidArgumentException.AddMember("Message", _ErrorString)
-
-	MetricDimensionGroups_Metric = MetricDimensionGroups.AddMember("Metric", _String)
-
-	MetricDimensionGroups_Groups = MetricDimensionGroups.AddMember("Groups", _DimensionGroupDetailList)
-
-	_MetricDimensionsList_member = _MetricDimensionsList.AddMember("member", MetricDimensionGroups)
-
-	ResponseResourceMetricKey_Metric = ResponseResourceMetricKey.AddMember("Metric", _String)
-
-	ResponseResourceMetricKey_Dimensions = ResponseResourceMetricKey.AddMember("Dimensions", _DimensionMap)
-
-	MetricKeyDataPoints_Key = MetricKeyDataPoints.AddMember("Key", ResponseResourceMetricKey)
-
-	MetricKeyDataPoints_DataPoints = MetricKeyDataPoints.AddMember("DataPoints", _DataPointsList)
-
-	_MetricKeyDataPointsList_member = _MetricKeyDataPointsList.AddMember("member", MetricKeyDataPoints)
-
-	_MetricQueryFilterMap_key = _MetricQueryFilterMap.AddMember("key", _SanitizedString)
-
-	_MetricQueryFilterMap_value = _MetricQueryFilterMap.AddMember("value", _RequestString)
-
-	MetricQuery_Metric = MetricQuery.AddMember("Metric", _SanitizedString)
-
-	MetricQuery_GroupBy = MetricQuery.AddMember("GroupBy", DimensionGroup)
-
-	MetricQuery_Filter = MetricQuery.AddMember("Filter", _MetricQueryFilterMap)
-
-	_MetricQueryList_member = _MetricQueryList.AddMember("member", MetricQuery)
-
-	_MetricTypeList_member = _MetricTypeList.AddMember("member", _SanitizedString)
-
-	NotAuthorizedException_Message = NotAuthorizedException.AddMember("Message", _ErrorString)
-
-	PeriodAlignment_END_TIME = PeriodAlignment.AddMember("END_TIME", smithyprelude.Unit)
-
-	PeriodAlignment_START_TIME = PeriodAlignment.AddMember("START_TIME", smithyprelude.Unit)
-
-	_RecommendationIdList_member = _RecommendationIdList.AddMember("member", _String)
-
-	_RequestedDimensionList_member = _RequestedDimensionList.AddMember("member", _SanitizedString)
-
-	ResponsePartitionKey_Dimensions = ResponsePartitionKey.AddMember("Dimensions", _DimensionMap)
-
-	_ResponsePartitionKeyList_member = _ResponsePartitionKeyList.AddMember("member", ResponsePartitionKey)
-
-	ResponseResourceMetric_Metric = ResponseResourceMetric.AddMember("Metric", _String)
-
-	ResponseResourceMetric_Description = ResponseResourceMetric.AddMember("Description", _Description)
-
-	ResponseResourceMetric_Unit = ResponseResourceMetric.AddMember("Unit", _String)
-
-	_ResponseResourceMetricList_member = _ResponseResourceMetricList.AddMember("member", ResponseResourceMetric)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	TextFormat_PLAIN_TEXT = TextFormat.AddMember("PLAIN_TEXT", smithyprelude.Unit)
-
-	TextFormat_MARKDOWN = TextFormat.AddMember("MARKDOWN", smithyprelude.Unit)
-
-	CreatePerformanceAnalysisReportRequest_ServiceType = CreatePerformanceAnalysisReportRequest.AddMember("ServiceType", ServiceType)
-
-	CreatePerformanceAnalysisReportRequest_Identifier = CreatePerformanceAnalysisReportRequest.AddMember("Identifier", _IdentifierString)
-
-	CreatePerformanceAnalysisReportRequest_StartTime = CreatePerformanceAnalysisReportRequest.AddMember("StartTime", _ISOTimestamp)
-
-	CreatePerformanceAnalysisReportRequest_EndTime = CreatePerformanceAnalysisReportRequest.AddMember("EndTime", _ISOTimestamp)
-
-	CreatePerformanceAnalysisReportRequest_Tags = CreatePerformanceAnalysisReportRequest.AddMember("Tags", _TagList)
-
-	CreatePerformanceAnalysisReportResponse_AnalysisReportId = CreatePerformanceAnalysisReportResponse.AddMember("AnalysisReportId", _AnalysisReportId)
-
-	DeletePerformanceAnalysisReportRequest_ServiceType = DeletePerformanceAnalysisReportRequest.AddMember("ServiceType", ServiceType)
-
-	DeletePerformanceAnalysisReportRequest_Identifier = DeletePerformanceAnalysisReportRequest.AddMember("Identifier", _IdentifierString)
-
-	DeletePerformanceAnalysisReportRequest_AnalysisReportId = DeletePerformanceAnalysisReportRequest.AddMember("AnalysisReportId", _AnalysisReportId)
-
-	DescribeDimensionKeysRequest_ServiceType = DescribeDimensionKeysRequest.AddMember("ServiceType", ServiceType)
-
-	DescribeDimensionKeysRequest_Identifier = DescribeDimensionKeysRequest.AddMember("Identifier", _IdentifierString)
-
-	DescribeDimensionKeysRequest_StartTime = DescribeDimensionKeysRequest.AddMember("StartTime", _ISOTimestamp)
-
-	DescribeDimensionKeysRequest_EndTime = DescribeDimensionKeysRequest.AddMember("EndTime", _ISOTimestamp)
-
-	DescribeDimensionKeysRequest_Metric = DescribeDimensionKeysRequest.AddMember("Metric", _RequestString)
-
-	DescribeDimensionKeysRequest_PeriodInSeconds = DescribeDimensionKeysRequest.AddMember("PeriodInSeconds", _Integer)
-
-	DescribeDimensionKeysRequest_GroupBy = DescribeDimensionKeysRequest.AddMember("GroupBy", DimensionGroup)
-
-	DescribeDimensionKeysRequest_AdditionalMetrics = DescribeDimensionKeysRequest.AddMember("AdditionalMetrics", _AdditionalMetricsList)
-
-	DescribeDimensionKeysRequest_PartitionBy = DescribeDimensionKeysRequest.AddMember("PartitionBy", DimensionGroup)
-
-	DescribeDimensionKeysRequest_Filter = DescribeDimensionKeysRequest.AddMember("Filter", _MetricQueryFilterMap)
-
-	DescribeDimensionKeysRequest_MaxResults = DescribeDimensionKeysRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeDimensionKeysRequest_NextToken = DescribeDimensionKeysRequest.AddMember("NextToken", _NextToken)
-
-	DescribeDimensionKeysResponse_AlignedStartTime = DescribeDimensionKeysResponse.AddMember("AlignedStartTime", _ISOTimestamp)
-
-	DescribeDimensionKeysResponse_AlignedEndTime = DescribeDimensionKeysResponse.AddMember("AlignedEndTime", _ISOTimestamp)
-
-	DescribeDimensionKeysResponse_PartitionKeys = DescribeDimensionKeysResponse.AddMember("PartitionKeys", _ResponsePartitionKeyList)
-
-	DescribeDimensionKeysResponse_Keys = DescribeDimensionKeysResponse.AddMember("Keys", _DimensionKeyDescriptionList)
-
-	DescribeDimensionKeysResponse_NextToken = DescribeDimensionKeysResponse.AddMember("NextToken", _NextToken)
-
-	GetDimensionKeyDetailsRequest_ServiceType = GetDimensionKeyDetailsRequest.AddMember("ServiceType", ServiceType)
-
-	GetDimensionKeyDetailsRequest_Identifier = GetDimensionKeyDetailsRequest.AddMember("Identifier", _IdentifierString)
-
-	GetDimensionKeyDetailsRequest_Group = GetDimensionKeyDetailsRequest.AddMember("Group", _RequestString)
-
-	GetDimensionKeyDetailsRequest_GroupIdentifier = GetDimensionKeyDetailsRequest.AddMember("GroupIdentifier", _RequestString)
-
-	GetDimensionKeyDetailsRequest_RequestedDimensions = GetDimensionKeyDetailsRequest.AddMember("RequestedDimensions", _RequestedDimensionList)
-
-	GetDimensionKeyDetailsResponse_Dimensions = GetDimensionKeyDetailsResponse.AddMember("Dimensions", _DimensionKeyDetailList)
-
-	GetPerformanceAnalysisReportRequest_ServiceType = GetPerformanceAnalysisReportRequest.AddMember("ServiceType", ServiceType)
-
-	GetPerformanceAnalysisReportRequest_Identifier = GetPerformanceAnalysisReportRequest.AddMember("Identifier", _IdentifierString)
-
-	GetPerformanceAnalysisReportRequest_AnalysisReportId = GetPerformanceAnalysisReportRequest.AddMember("AnalysisReportId", _AnalysisReportId)
-
-	GetPerformanceAnalysisReportRequest_TextFormat = GetPerformanceAnalysisReportRequest.AddMember("TextFormat", TextFormat)
-
-	GetPerformanceAnalysisReportRequest_AcceptLanguage = GetPerformanceAnalysisReportRequest.AddMember("AcceptLanguage", AcceptLanguage)
-
-	GetPerformanceAnalysisReportResponse_AnalysisReport = GetPerformanceAnalysisReportResponse.AddMember("AnalysisReport", AnalysisReport)
-
-	GetResourceMetadataRequest_ServiceType = GetResourceMetadataRequest.AddMember("ServiceType", ServiceType)
-
-	GetResourceMetadataRequest_Identifier = GetResourceMetadataRequest.AddMember("Identifier", _IdentifierString)
-
-	GetResourceMetadataResponse_Identifier = GetResourceMetadataResponse.AddMember("Identifier", _String)
-
-	GetResourceMetadataResponse_Features = GetResourceMetadataResponse.AddMember("Features", _FeatureMetadataMap)
-
-	GetResourceMetricsRequest_ServiceType = GetResourceMetricsRequest.AddMember("ServiceType", ServiceType)
-
-	GetResourceMetricsRequest_Identifier = GetResourceMetricsRequest.AddMember("Identifier", _IdentifierString)
-
-	GetResourceMetricsRequest_MetricQueries = GetResourceMetricsRequest.AddMember("MetricQueries", _MetricQueryList)
-
-	GetResourceMetricsRequest_StartTime = GetResourceMetricsRequest.AddMember("StartTime", _ISOTimestamp)
-
-	GetResourceMetricsRequest_EndTime = GetResourceMetricsRequest.AddMember("EndTime", _ISOTimestamp)
-
-	GetResourceMetricsRequest_PeriodInSeconds = GetResourceMetricsRequest.AddMember("PeriodInSeconds", _Integer)
-
-	GetResourceMetricsRequest_MaxResults = GetResourceMetricsRequest.AddMember("MaxResults", _MaxResults)
-
-	GetResourceMetricsRequest_NextToken = GetResourceMetricsRequest.AddMember("NextToken", _NextToken)
-
-	GetResourceMetricsRequest_PeriodAlignment = GetResourceMetricsRequest.AddMember("PeriodAlignment", PeriodAlignment)
-
-	GetResourceMetricsResponse_AlignedStartTime = GetResourceMetricsResponse.AddMember("AlignedStartTime", _ISOTimestamp)
-
-	GetResourceMetricsResponse_AlignedEndTime = GetResourceMetricsResponse.AddMember("AlignedEndTime", _ISOTimestamp)
-
-	GetResourceMetricsResponse_Identifier = GetResourceMetricsResponse.AddMember("Identifier", _String)
-
-	GetResourceMetricsResponse_MetricList = GetResourceMetricsResponse.AddMember("MetricList", _MetricKeyDataPointsList)
-
-	GetResourceMetricsResponse_NextToken = GetResourceMetricsResponse.AddMember("NextToken", _NextToken)
-
-	ListAvailableResourceDimensionsRequest_ServiceType = ListAvailableResourceDimensionsRequest.AddMember("ServiceType", ServiceType)
-
-	ListAvailableResourceDimensionsRequest_Identifier = ListAvailableResourceDimensionsRequest.AddMember("Identifier", _IdentifierString)
-
-	ListAvailableResourceDimensionsRequest_Metrics = ListAvailableResourceDimensionsRequest.AddMember("Metrics", _DimensionsMetricList)
-
-	ListAvailableResourceDimensionsRequest_MaxResults = ListAvailableResourceDimensionsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListAvailableResourceDimensionsRequest_NextToken = ListAvailableResourceDimensionsRequest.AddMember("NextToken", _NextToken)
-
-	ListAvailableResourceDimensionsRequest_AuthorizedActions = ListAvailableResourceDimensionsRequest.AddMember("AuthorizedActions", _AuthorizedActionsList)
-
-	ListAvailableResourceDimensionsResponse_MetricDimensions = ListAvailableResourceDimensionsResponse.AddMember("MetricDimensions", _MetricDimensionsList)
-
-	ListAvailableResourceDimensionsResponse_NextToken = ListAvailableResourceDimensionsResponse.AddMember("NextToken", _NextToken)
-
-	ListAvailableResourceMetricsRequest_ServiceType = ListAvailableResourceMetricsRequest.AddMember("ServiceType", ServiceType)
-
-	ListAvailableResourceMetricsRequest_Identifier = ListAvailableResourceMetricsRequest.AddMember("Identifier", _IdentifierString)
-
-	ListAvailableResourceMetricsRequest_MetricTypes = ListAvailableResourceMetricsRequest.AddMember("MetricTypes", _MetricTypeList)
-
-	ListAvailableResourceMetricsRequest_NextToken = ListAvailableResourceMetricsRequest.AddMember("NextToken", _NextToken)
-
-	ListAvailableResourceMetricsRequest_MaxResults = ListAvailableResourceMetricsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListAvailableResourceMetricsResponse_Metrics = ListAvailableResourceMetricsResponse.AddMember("Metrics", _ResponseResourceMetricList)
-
-	ListAvailableResourceMetricsResponse_NextToken = ListAvailableResourceMetricsResponse.AddMember("NextToken", _NextToken)
-
-	ListPerformanceAnalysisReportRecommendationsRequest_ServiceType = ListPerformanceAnalysisReportRecommendationsRequest.AddMember("ServiceType", ServiceType)
-
-	ListPerformanceAnalysisReportRecommendationsRequest_Identifier = ListPerformanceAnalysisReportRecommendationsRequest.AddMember("Identifier", _IdentifierString)
-
-	ListPerformanceAnalysisReportRecommendationsRequest_AnalysisReportId = ListPerformanceAnalysisReportRecommendationsRequest.AddMember("AnalysisReportId", _AnalysisReportId)
-
-	ListPerformanceAnalysisReportRecommendationsRequest_RecommendationIds = ListPerformanceAnalysisReportRecommendationsRequest.AddMember("RecommendationIds", _RecommendationIdList)
-
-	ListPerformanceAnalysisReportRecommendationsRequest_MaxResults = ListPerformanceAnalysisReportRecommendationsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListPerformanceAnalysisReportRecommendationsRequest_NextToken = ListPerformanceAnalysisReportRecommendationsRequest.AddMember("NextToken", _NextToken)
-
-	ListPerformanceAnalysisReportRecommendationsResponse_Recommendations = ListPerformanceAnalysisReportRecommendationsResponse.AddMember("Recommendations", _RecommendationList)
-
-	ListPerformanceAnalysisReportRecommendationsResponse_NextToken = ListPerformanceAnalysisReportRecommendationsResponse.AddMember("NextToken", _NextToken)
-
-	ListPerformanceAnalysisReportsRequest_ServiceType = ListPerformanceAnalysisReportsRequest.AddMember("ServiceType", ServiceType)
-
-	ListPerformanceAnalysisReportsRequest_Identifier = ListPerformanceAnalysisReportsRequest.AddMember("Identifier", _IdentifierString)
-
-	ListPerformanceAnalysisReportsRequest_NextToken = ListPerformanceAnalysisReportsRequest.AddMember("NextToken", _NextToken)
-
-	ListPerformanceAnalysisReportsRequest_MaxResults = ListPerformanceAnalysisReportsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListPerformanceAnalysisReportsRequest_ListTags = ListPerformanceAnalysisReportsRequest.AddMember("ListTags", _Boolean)
-
-	ListPerformanceAnalysisReportsResponse_AnalysisReports = ListPerformanceAnalysisReportsResponse.AddMember("AnalysisReports", _AnalysisReportSummaryList)
-
-	ListPerformanceAnalysisReportsResponse_NextToken = ListPerformanceAnalysisReportsResponse.AddMember("NextToken", _NextToken)
-
-	ListTagsForResourceRequest_ServiceType = ListTagsForResourceRequest.AddMember("ServiceType", ServiceType)
-
-	ListTagsForResourceRequest_ResourceARN = ListTagsForResourceRequest.AddMember("ResourceARN", _AmazonResourceName)
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _TagList)
-
-	TagResourceRequest_ServiceType = TagResourceRequest.AddMember("ServiceType", ServiceType)
-
-	TagResourceRequest_ResourceARN = TagResourceRequest.AddMember("ResourceARN", _AmazonResourceName)
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _TagList)
-
-	UntagResourceRequest_ServiceType = UntagResourceRequest.AddMember("ServiceType", ServiceType)
-
-	UntagResourceRequest_ResourceARN = UntagResourceRequest.AddMember("ResourceARN", _AmazonResourceName)
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyList)
-
+const ns = "com.amazonaws.pi"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e9SM3,
+	e7W11,
+	eF1f8,
+	eClMs,
+	eOOpg,
+	eAw24,
+	eu3cH,
+	ef9kt,
+	e4qSl,
+	eNrS2,
+	er8iE,
+	eM9Sf,
+	eTF9d,
+	edZFM,
+	egYnF,
+	evXHS, e8Nao,
+	eRdQM, eZwWx,
+	eRMCW, eKnwF, eHfHz,
+	e5dau,
+	e7p5B, eGCcI, ei3gw, eJ2kA, eRNA5, eYmGc, e7iXb, e1ixE, eZ2z3,
+	eIItS,
+	ecmAu, eR2Tl, eZwI4, eqv5C, eJftZ, ewUjA, efAk3,
+	eMVhH, enFjj,
+	eFaaK, ediVg, eYrDp, eNfiR,
+	ey8Kr, ecQVd,
+	eQ92R,
+	eFlbf, ekYdR, ekxI4,
+	e5Ju3, ekr95,
+	eYPkk, enmUZ,
+	en3VA, emPJX, epzK4,
+	ergak, er97T,
+	eaKgY,
+	eL9EI, e60Ec, eACzT,
+	eS3Vg,
+	eyE5N, eXag5, ehlLh, eP3k6,
+	eYAKI, eYLNp,
+	e34pA, ePhGV,
+	eDkA9, eLSO2, eRoK4, e86TX,
+	eeQON, ePHxc, erJ01,
+	eD34v, eZd1L,
+	e7PJS, e3CAk, eAbvc, eulzB, eFwOA,
+	ePgGN, e8VGA,
+	eGAk9, eGWUp, eG89L, eLVRZ,
+	edb9P, eyf5k,
+	eGBPT, eIUdY, eQIXf,
+	erFTX, esIeT,
+	ey7ad,
+	eeWRR,
+	eMMEp, eUglG,
+	eaiAY, eC0Ma, e7RXB,
+	eceOA, e6uvp, e8BE2, exJiz, eeTaN, e5YTY, ergUj,
+	e1w0l, e0nRZ, eeJQk, eJPUa,
+	eg2Xh,
+	eLUzf, ezEJa, exVey, eFnMx, e0xCa, eQCXM, eStpo, eXoup, eXvUQ, eDQW6, ecndt, en9t5,
+	eyog5, eO77e,
+	eaffA,
+	eZjCX, eQ7j7,
+	eUyIE, eaPvg,
+	eDruY,
+	eDCUW,
+	eK6kV,
+	eXYwW,
+	eh4cE, eTriQ, e163p,
+	eu1QT, eIFT8,
+	ekaiI, ePsn3, e54vK,
+	eXps1, ecyB5,
+	e1LKh, eJc3Y, e2LYG, eK9h9,
+	eYbd2, eUUr7, eni1i,
+	eY4NB, e1mXe,
+	e7f8p, e6zcG,
+	efftU, e8v9R,
+	eEW8R,
+	e6Yds, eCe6I,
+	eNDIt, e7Uer, esNU6, ee3sf, ekq3F, eEYkP,
+	eSQ2R, eE5zy, euHfw,
+	eQRQl, eL5Uq, e7NKo, eEuRe,
+	eH5wX, etP47,
+	eAnuw, eP4Wu,
+	edbKb, eNsaG,
+	elCjJ,
+	efgHa, eqT1s,
+	e2Jm1, eI8VM,
+	ewFBC, eqAhE, eQMY9, ejVbt,
+	ekM6a, eOB0a, e5NkV,
+	eXn8V, eivrF,
+	eLgrp,
+	ecst5, eReQh,
+	eOddX, emJG2, eI9z4,
+	e9OxQ, ew7BW, eFUsB, erLK3,
+	eLdlk,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	esCp7, eNKRR, eqdfN,
+	e5MZG, evi7D, epfnt, eD6Z2, em9Z6, eTntn,
+	edZhn, ecuTK,
+	eCjmn, epxlJ, ehK26, eqAOn,
+	eljSK,
+	eX8fg, es4ws, evJk3, eiEXw, eB4iz, eV50t, eaRk6, eiVfh, e465z, e9kyW, eMsdB, ezsxp, epXlo,
+	e9ns5, eLxZH, ekACa, eGfbf, exjnp, eG0RJ,
+	eBiK6, emYmc, eOwF8, ebUEl, eJYoo, eggcH,
+	elZrg, eGplw,
+	e7rZc, evLhB, ePwgK, ebzgK, e3OMJ, eN8uI,
+	erQ51, eB7hh,
+	eV8WY, eCEog, eBLeE,
+	egS3X, eVbdb, ek0H2,
+	eS9Wx, efiHy, e7QXU, eABaS, eSc1G, edRPm, enR4Y, eyKzH, eK02J, eUyQt,
+	eAmGC, eGy5v, e2Qwa, es3Ma, eXoyU, eybtr,
+	ewihV, eezFB, e7wzS, e9dcP, eTDej, ephWl, eKxJ7,
+	eeQV9, eLQMe, emmyp,
+	ejW1t, emsWg, eNNs1, eaRjS, eYw79, e0blI,
+	ezZE3, efL83, eylA6,
+	eA6xq, eNkN2, eZvXN, eoRIq, eajqy, exUGn, ehoGB,
+	e05rp, eh8ci, eodcl,
+	e9izf, eC268, eoh95, eGqeS, ex79m, e51DA,
+	egNR9, eFTPR, edKrX,
+	ehTxW, evVUx, eDOAh,
+	eafXZ, eXaSM,
+	eHpCO, ea59c, edysU, eeLaW,
+	euaLD,
+	eHL0K, ezYYO, eELzD, eK3Vp,
+	eR4oi smithy.SchemaExtensions
+
+var i9SM3 = n("CreatePerformanceAnalysisReport")
+var i7W11 = n("DeletePerformanceAnalysisReport")
+var iF1f8 = n("DescribeDimensionKeys")
+var iClMs = n("GetDimensionKeyDetails")
+var iOOpg = n("GetPerformanceAnalysisReport")
+var iAw24 = n("GetResourceMetadata")
+var iu3cH = n("GetResourceMetrics")
+var if9kt = n("ListAvailableResourceDimensions")
+var i4qSl = n("ListAvailableResourceMetrics")
+var iNrS2 = n("ListPerformanceAnalysisReportRecommendations")
+var ir8iE = n("ListPerformanceAnalysisReports")
+var iM9Sf = n("ListTagsForResource")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var igYnF = n("PerformanceInsightsv20180227")
+var ivXHS = n("AcceptLanguage")
+var iRdQM = n("AdditionalMetricsList")
+var iRMCW = n("AdditionalMetricsMap")
+var i5dau = n("AmazonResourceName")
+var i7p5B = n("AnalysisReport")
+var iIItS = n("AnalysisReportId")
+var icmAu = n("AnalysisReportSummary")
+var iMVhH = n("AnalysisReportSummaryList")
+var iFaaK = n("AnalysisStatus")
+var iy8Kr = n("AuthorizedActionsList")
+var iQ92R = n("Boolean")
+var iFlbf = n("ContextType")
+var i5Ju3 = n("Data")
+var iYPkk = n("DataList")
+var in3VA = n("DataPoint")
+var irgak = n("DataPointsList")
+var iaKgY = n("Description")
+var iL9EI = n("DescriptiveMap")
+var iS3Vg = n("DescriptiveString")
+var iyE5N = n("DetailStatus")
+var iYAKI = n("DimensionDetail")
+var i34pA = n("DimensionDetailList")
+var iDkA9 = n("DimensionGroup")
+var ieQON = n("DimensionGroupDetail")
+var iD34v = n("DimensionGroupDetailList")
+var i7PJS = n("DimensionKeyDescription")
+var iPgGN = n("DimensionKeyDescriptionList")
+var iGAk9 = n("DimensionKeyDetail")
+var idb9P = n("DimensionKeyDetailList")
+var iGBPT = n("DimensionMap")
+var irFTX = n("DimensionsMetricList")
+var iy7ad = n("Double")
+var ieWRR = n("ErrorString")
+var iMMEp = n("FeatureMetadata")
+var iaiAY = n("FeatureMetadataMap")
+var iceOA = n("FeatureStatus")
+var i1w0l = n("FineGrainedAction")
+var ig2Xh = n("IdentifierString")
+var iLUzf = n("Insight")
+var iyog5 = n("InsightList")
+var iaffA = n("Integer")
+var iZjCX = n("InternalServiceError")
+var iUyIE = n("InvalidArgumentException")
+var iDruY = n("ISOTimestamp")
+var iDCUW = n("Limit")
+var iK6kV = n("MarkdownString")
+var iXYwW = n("MaxResults")
+var ih4cE = n("MetricDimensionGroups")
+var iu1QT = n("MetricDimensionsList")
+var ikaiI = n("MetricKeyDataPoints")
+var iXps1 = n("MetricKeyDataPointsList")
+var i1LKh = n("MetricQuery")
+var iYbd2 = n("MetricQueryFilterMap")
+var iY4NB = n("MetricQueryList")
+var i7f8p = n("MetricTypeList")
+var ifftU = n("MetricValuesList")
+var iEW8R = n("NextToken")
+var i6Yds = n("NotAuthorizedException")
+var iNDIt = n("PerformanceInsightsMetric")
+var iSQ2R = n("PeriodAlignment")
+var iQRQl = n("Recommendation")
+var iH5wX = n("RecommendationIdList")
+var iAnuw = n("RecommendationList")
+var idbKb = n("RequestedDimensionList")
+var ilCjJ = n("RequestString")
+var ifgHa = n("ResponsePartitionKey")
+var i2Jm1 = n("ResponsePartitionKeyList")
+var iwFBC = n("ResponseResourceMetric")
+var ikM6a = n("ResponseResourceMetricKey")
+var iXn8V = n("ResponseResourceMetricList")
+var iLgrp = n("SanitizedString")
+var icst5 = n("SanitizedStringList")
+var iOddX = n("ServiceType")
+var i9OxQ = n("Severity")
+var iLdlk = n("String")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var isCp7 = n("TextFormat")
+var i5MZG = n("CreatePerformanceAnalysisReportRequest")
+var idZhn = n("CreatePerformanceAnalysisReportResponse")
+var iCjmn = n("DeletePerformanceAnalysisReportRequest")
+var iljSK = n("DeletePerformanceAnalysisReportResponse")
+var iX8fg = n("DescribeDimensionKeysRequest")
+var i9ns5 = n("DescribeDimensionKeysResponse")
+var iBiK6 = n("GetDimensionKeyDetailsRequest")
+var ilZrg = n("GetDimensionKeyDetailsResponse")
+var i7rZc = n("GetPerformanceAnalysisReportRequest")
+var irQ51 = n("GetPerformanceAnalysisReportResponse")
+var iV8WY = n("GetResourceMetadataRequest")
+var igS3X = n("GetResourceMetadataResponse")
+var iS9Wx = n("GetResourceMetricsRequest")
+var iAmGC = n("GetResourceMetricsResponse")
+var iwihV = n("ListAvailableResourceDimensionsRequest")
+var ieQV9 = n("ListAvailableResourceDimensionsResponse")
+var ijW1t = n("ListAvailableResourceMetricsRequest")
+var izZE3 = n("ListAvailableResourceMetricsResponse")
+var iA6xq = n("ListPerformanceAnalysisReportRecommendationsRequest")
+var i05rp = n("ListPerformanceAnalysisReportRecommendationsResponse")
+var i9izf = n("ListPerformanceAnalysisReportsRequest")
+var igNR9 = n("ListPerformanceAnalysisReportsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://pi.amazonaws.com/doc/2018-02-27/"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t3 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t4 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+
+var mvXHS = l(&s8Nao)
+var mRdQM = l(&sZwWx)
+var mRMCW = l(&sKnwF, &sHfHz)
+var m7p5B = l(&sGCcI, &si3gw, &sJ2kA, &sRNA5, &sYmGc, &s7iXb, &s1ixE, &sZ2z3)
+var mcmAu = l(&sR2Tl, &sZwI4, &sqv5C, &sJftZ, &swUjA, &sfAk3)
+var mMVhH = l(&snFjj)
+var mFaaK = l(&sdiVg, &sYrDp, &sNfiR)
+var my8Kr = l(&scQVd)
+var mFlbf = l(&skYdR, &skxI4)
+var m5Ju3 = l(&skr95)
+var mYPkk = l(&snmUZ)
+var mn3VA = l(&smPJX, &spzK4)
+var mrgak = l(&sr97T)
+var mL9EI = l(&s60Ec, &sACzT)
+var myE5N = l(&sXag5, &shlLh, &sP3k6)
+var mYAKI = l(&sYLNp)
+var m34pA = l(&sPhGV)
+var mDkA9 = l(&sLSO2, &sRoK4, &s86TX)
+var meQON = l(&sPHxc, &srJ01)
+var mD34v = l(&sZd1L)
+var m7PJS = l(&s3CAk, &sAbvc, &sulzB, &sFwOA)
+var mPgGN = l(&s8VGA)
+var mGAk9 = l(&sGWUp, &sG89L, &sLVRZ)
+var mdb9P = l(&syf5k)
+var mGBPT = l(&sIUdY, &sQIXf)
+var mrFTX = l(&ssIeT)
+var mMMEp = l(&sUglG)
+var maiAY = l(&sC0Ma, &s7RXB)
+var mceOA = l(&s6uvp, &s8BE2, &sxJiz, &seTaN, &s5YTY, &srgUj)
+var m1w0l = l(&s0nRZ, &seJQk, &sJPUa)
+var mLUzf = lh(&hLUzf, &szEJa, &sxVey, &sFnMx, &s0xCa, &sQCXM, &sStpo, &sXoup, &sXvUQ, &sDQW6, &scndt, &sn9t5)
+var myog5 = l(&sO77e)
+var mZjCX = l(&sQ7j7)
+var mUyIE = l(&saPvg)
+var mh4cE = l(&sTriQ, &s163p)
+var mu1QT = l(&sIFT8)
+var mkaiI = l(&sPsn3, &s54vK)
+var mXps1 = l(&scyB5)
+var m1LKh = l(&sJc3Y, &s2LYG, &sK9h9)
+var mYbd2 = l(&sUUr7, &sni1i)
+var mY4NB = l(&s1mXe)
+var m7f8p = l(&s6zcG)
+var mfftU = l(&s8v9R)
+var m6Yds = l(&sCe6I)
+var mNDIt = l(&s7Uer, &ssNU6, &se3sf, &skq3F, &sEYkP)
+var mSQ2R = l(&sE5zy, &suHfw)
+var mQRQl = l(&sL5Uq, &s7NKo, &sEuRe)
+var mH5wX = l(&stP47)
+var mAnuw = l(&sP4Wu)
+var mdbKb = l(&sNsaG)
+var mfgHa = l(&sqT1s)
+var m2Jm1 = l(&sI8VM)
+var mwFBC = l(&sqAhE, &sQMY9, &sjVbt)
+var mkM6a = l(&sOB0a, &s5NkV)
+var mXn8V = l(&sivrF)
+var mcst5 = l(&sReQh)
+var mOddX = l(&smJG2, &sI9z4)
+var m9OxQ = l(&sw7BW, &sFUsB, &srLK3)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var msCp7 = l(&sNKRR, &sqdfN)
+var m5MZG = l(&svi7D, &spfnt, &sD6Z2, &sm9Z6, &sTntn)
+var mdZhn = l(&scuTK)
+var mCjmn = l(&spxlJ, &shK26, &sqAOn)
+var mX8fg = lh(&hX8fg, &ss4ws, &svJk3, &siEXw, &sB4iz, &sV50t, &saRk6, &siVfh, &s465z, &s9kyW, &sMsdB, &szsxp, &spXlo)
+var m9ns5 = l(&sLxZH, &skACa, &sGfbf, &sxjnp, &sG0RJ)
+var mBiK6 = l(&smYmc, &sOwF8, &sbUEl, &sJYoo, &sggcH)
+var mlZrg = l(&sGplw)
+var m7rZc = l(&svLhB, &sPwgK, &sbzgK, &s3OMJ, &sN8uI)
+var mrQ51 = l(&sB7hh)
+var mV8WY = l(&sCEog, &sBLeE)
+var mgS3X = l(&sVbdb, &sk0H2)
+var mS9Wx = lh(&hS9Wx, &sfiHy, &s7QXU, &sABaS, &sSc1G, &sdRPm, &snR4Y, &syKzH, &sK02J, &sUyQt)
+var mAmGC = l(&sGy5v, &s2Qwa, &ss3Ma, &sXoyU, &sybtr)
+var mwihV = l(&sezFB, &s7wzS, &s9dcP, &sTDej, &sphWl, &sKxJ7)
+var meQV9 = l(&sLQMe, &smmyp)
+var mjW1t = l(&smsWg, &sNNs1, &saRjS, &sYw79, &s0blI)
+var mzZE3 = l(&sfL83, &sylA6)
+var mA6xq = l(&sNkN2, &sZvXN, &soRIq, &sajqy, &sxUGn, &shoGB)
+var m05rp = l(&sh8ci, &sodcl)
+var m9izf = l(&sC268, &soh95, &sGqeS, &sx79m, &s51DA)
+var mgNR9 = l(&sFTPR, &sdKrX)
+var mhTxW = l(&svVUx, &sDOAh)
+var mafXZ = l(&sXaSM)
+var mHpCO = l(&sa59c, &sdysU, &seLaW)
+var mHL0K = l(&szYYO, &sELzD, &sK3Vp)
+
+var hLUzf = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	7, 0, 10, 0, 0, 0, 0, 0, 9, 2, 0, 0, 0, 0, 0, 0, 6, 0, 1, 0, 8, 0, 0, 0,
+	3, 0, 0, 0, 0, 4, 11, 5,
+}}
+var hX8fg = smithy.MemberHash{Seed: 10, Slots: []uint16{
+	0, 0, 11, 6, 0, 4, 5, 0, 0, 0, 0, 12, 0, 3, 10, 0, 0, 0, 2, 0, 0, 0, 0, 9,
+	0, 0, 0, 7, 0, 8, 1, 0,
+}}
+var hS9Wx = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 0, 8, 0, 0, 2, 0, 0, 0, 0, 9, 0, 0, 5, 0, 0, 3, 4, 6, 1, 0,
+	0, 7, 0, 0, 0, 0, 0, 0,
+}}
+
+var s9SM3 = s(&i9SM3, nil, nil, kO, &e9SM3)
+var s7W11 = s(&i7W11, nil, nil, kO, &e7W11)
+var sF1f8 = s(&iF1f8, nil, nil, kO, &eF1f8)
+var sClMs = s(&iClMs, nil, nil, kO, &eClMs)
+var sOOpg = s(&iOOpg, nil, nil, kO, &eOOpg)
+var sAw24 = s(&iAw24, nil, nil, kO, &eAw24)
+var su3cH = s(&iu3cH, nil, nil, kO, &eu3cH)
+var sf9kt = s(&if9kt, nil, nil, kO, &ef9kt)
+var s4qSl = s(&i4qSl, nil, nil, kO, &e4qSl)
+var sNrS2 = s(&iNrS2, nil, nil, kO, &eNrS2)
+var sr8iE = s(&ir8iE, nil, nil, kO, &er8iE)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sgYnF = s(&igYnF, nil, &t1, kV, &egYnF)
+var svXHS = s(&ivXHS, &mvXHS, nil, ke, &evXHS)
+var s8Nao = f("EN_US", &pUnit, nil, nil, kT, &e8Nao)
+var sRdQM = s(&iRdQM, &mRdQM, nil, kL, &eRdQM)
+var sZwWx = f("member", &iLgrp, nil, nil, ks, &eZwWx)
+var sRMCW = s(&iRMCW, &mRMCW, nil, kM, &eRMCW)
+var sKnwF = f("key", &ilCjJ, nil, nil, ks, &eKnwF)
+var sHfHz = f("value", &iy7ad, nil, nil, kx, &eHfHz)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var s7p5B = s(&i7p5B, &m7p5B, nil, kT, &e7p5B)
+var sGCcI = f("AnalysisReportId", &iIItS, nil, nil, ks, &eGCcI)
+var si3gw = f("Identifier", &ig2Xh, nil, nil, ks, &ei3gw)
+var sJ2kA = f("ServiceType", &iOddX, &mOddX, nil, ke, &eJ2kA)
+var sRNA5 = f("CreateTime", &iDruY, nil, nil, kt, &eRNA5)
+var sYmGc = f("StartTime", &iDruY, nil, nil, kt, &eYmGc)
+var s7iXb = f("EndTime", &iDruY, nil, nil, kt, &e7iXb)
+var s1ixE = f("Status", &iFaaK, &mFaaK, nil, ke, &e1ixE)
+var sZ2z3 = f("Insights", &iyog5, &myog5, nil, kL, &eZ2z3)
+var sIItS = s(&iIItS, nil, nil, ks, &eIItS)
+var scmAu = s(&icmAu, &mcmAu, nil, kT, &ecmAu)
+var sR2Tl = f("AnalysisReportId", &iLdlk, nil, nil, ks, &eR2Tl)
+var sZwI4 = f("CreateTime", &iDruY, nil, nil, kt, &eZwI4)
+var sqv5C = f("StartTime", &iDruY, nil, nil, kt, &eqv5C)
+var sJftZ = f("EndTime", &iDruY, nil, nil, kt, &eJftZ)
+var swUjA = f("Status", &iFaaK, &mFaaK, nil, ke, &ewUjA)
+var sfAk3 = f("Tags", &ivT8A, &mvT8A, nil, kL, &efAk3)
+var sMVhH = s(&iMVhH, &mMVhH, nil, kL, &eMVhH)
+var snFjj = f("member", &icmAu, &mcmAu, nil, kT, &enFjj)
+var sFaaK = s(&iFaaK, &mFaaK, nil, ke, &eFaaK)
+var sdiVg = f("RUNNING", &pUnit, nil, nil, kT, &ediVg)
+var sYrDp = f("SUCCEEDED", &pUnit, nil, nil, kT, &eYrDp)
+var sNfiR = f("FAILED", &pUnit, nil, nil, kT, &eNfiR)
+var sy8Kr = s(&iy8Kr, &my8Kr, nil, kL, &ey8Kr)
+var scQVd = f("member", &i1w0l, &m1w0l, nil, ke, &ecQVd)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sFlbf = s(&iFlbf, &mFlbf, nil, ke, &eFlbf)
+var skYdR = f("CAUSAL", &pUnit, nil, nil, kT, &ekYdR)
+var skxI4 = f("CONTEXTUAL", &pUnit, nil, nil, kT, &ekxI4)
+var s5Ju3 = s(&i5Ju3, &m5Ju3, nil, kT, &e5Ju3)
+var skr95 = f("PerformanceInsightsMetric", &iNDIt, &mNDIt, nil, kT, &ekr95)
+var sYPkk = s(&iYPkk, &mYPkk, nil, kL, &eYPkk)
+var snmUZ = f("member", &i5Ju3, &m5Ju3, nil, kT, &enmUZ)
+var sn3VA = s(&in3VA, &mn3VA, nil, kT, &en3VA)
+var smPJX = f("Timestamp", &iDruY, nil, nil, kt, &emPJX)
+var spzK4 = f("Value", &iy7ad, nil, nil, kx, &epzK4)
+var srgak = s(&irgak, &mrgak, nil, kL, &ergak)
+var sr97T = f("member", &in3VA, &mn3VA, nil, kT, &er97T)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var sL9EI = s(&iL9EI, &mL9EI, nil, kM, &eL9EI)
+var s60Ec = f("key", &iS3Vg, nil, nil, ks, &e60Ec)
+var sACzT = f("value", &iS3Vg, nil, nil, ks, &eACzT)
+var sS3Vg = s(&iS3Vg, nil, nil, ks, &eS3Vg)
+var syE5N = s(&iyE5N, &myE5N, nil, ke, &eyE5N)
+var sXag5 = f("AVAILABLE", &pUnit, nil, nil, kT, &eXag5)
+var shlLh = f("PROCESSING", &pUnit, nil, nil, kT, &ehlLh)
+var sP3k6 = f("UNAVAILABLE", &pUnit, nil, nil, kT, &eP3k6)
+var sYAKI = s(&iYAKI, &mYAKI, nil, kT, &eYAKI)
+var sYLNp = f("Identifier", &iLdlk, nil, nil, ks, &eYLNp)
+var s34pA = s(&i34pA, &m34pA, nil, kL, &e34pA)
+var sPhGV = f("member", &iYAKI, &mYAKI, nil, kT, &ePhGV)
+var sDkA9 = s(&iDkA9, &mDkA9, nil, kT, &eDkA9)
+var sLSO2 = f("Group", &iLgrp, nil, nil, ks, &eLSO2)
+var sRoK4 = f("Dimensions", &icst5, &mcst5, nil, kL, &eRoK4)
+var s86TX = f("Limit", &iDCUW, nil, nil, ki, &e86TX)
+var seQON = s(&ieQON, &meQON, nil, kT, &eeQON)
+var sPHxc = f("Group", &iLdlk, nil, nil, ks, &ePHxc)
+var srJ01 = f("Dimensions", &i34pA, &m34pA, nil, kL, &erJ01)
+var sD34v = s(&iD34v, &mD34v, nil, kL, &eD34v)
+var sZd1L = f("member", &ieQON, &meQON, nil, kT, &eZd1L)
+var s7PJS = s(&i7PJS, &m7PJS, nil, kT, &e7PJS)
+var s3CAk = f("Dimensions", &iGBPT, &mGBPT, nil, kM, &e3CAk)
+var sAbvc = f("Total", &iy7ad, nil, nil, kx, &eAbvc)
+var sulzB = f("AdditionalMetrics", &iRMCW, &mRMCW, nil, kM, &eulzB)
+var sFwOA = f("Partitions", &ifftU, &mfftU, nil, kL, &eFwOA)
+var sPgGN = s(&iPgGN, &mPgGN, nil, kL, &ePgGN)
+var s8VGA = f("member", &i7PJS, &m7PJS, nil, kT, &e8VGA)
+var sGAk9 = s(&iGAk9, &mGAk9, nil, kT, &eGAk9)
+var sGWUp = f("Value", &iLdlk, nil, nil, ks, &eGWUp)
+var sG89L = f("Dimension", &iLdlk, nil, nil, ks, &eG89L)
+var sLVRZ = f("Status", &iyE5N, &myE5N, nil, ke, &eLVRZ)
+var sdb9P = s(&idb9P, &mdb9P, nil, kL, &edb9P)
+var syf5k = f("member", &iGAk9, &mGAk9, nil, kT, &eyf5k)
+var sGBPT = s(&iGBPT, &mGBPT, nil, kM, &eGBPT)
+var sIUdY = f("key", &ilCjJ, nil, nil, ks, &eIUdY)
+var sQIXf = f("value", &ilCjJ, nil, nil, ks, &eQIXf)
+var srFTX = s(&irFTX, &mrFTX, nil, kL, &erFTX)
+var ssIeT = f("member", &iLgrp, nil, nil, ks, &esIeT)
+var sy7ad = s(&iy7ad, nil, nil, kx, &ey7ad)
+var seWRR = s(&ieWRR, nil, nil, ks, &eeWRR)
+var sMMEp = s(&iMMEp, &mMMEp, nil, kT, &eMMEp)
+var sUglG = f("Status", &iceOA, &mceOA, nil, ke, &eUglG)
+var saiAY = s(&iaiAY, &maiAY, nil, kM, &eaiAY)
+var sC0Ma = f("key", &iLdlk, nil, nil, ks, &eC0Ma)
+var s7RXB = f("value", &iMMEp, &mMMEp, nil, kT, &e7RXB)
+var sceOA = s(&iceOA, &mceOA, nil, ke, &eceOA)
+var s6uvp = f("ENABLED", &pUnit, nil, nil, kT, &e6uvp)
+var s8BE2 = f("DISABLED", &pUnit, nil, nil, kT, &e8BE2)
+var sxJiz = f("UNSUPPORTED", &pUnit, nil, nil, kT, &exJiz)
+var seTaN = f("ENABLED_PENDING_REBOOT", &pUnit, nil, nil, kT, &eeTaN)
+var s5YTY = f("DISABLED_PENDING_REBOOT", &pUnit, nil, nil, kT, &e5YTY)
+var srgUj = f("UNKNOWN", &pUnit, nil, nil, kT, &ergUj)
+var s1w0l = s(&i1w0l, &m1w0l, nil, ke, &e1w0l)
+var s0nRZ = f("DESCRIBE_DIMENSION_KEYS", &pUnit, nil, nil, kT, &e0nRZ)
+var seJQk = f("GET_DIMENSION_KEY_DETAILS", &pUnit, nil, nil, kT, &eeJQk)
+var sJPUa = f("GET_RESOURCE_METRICS", &pUnit, nil, nil, kT, &eJPUa)
+var sg2Xh = s(&ig2Xh, nil, nil, ks, &eg2Xh)
+var sLUzf = s(&iLUzf, &mLUzf, nil, kT, &eLUzf)
+var szEJa = f("InsightId", &iLdlk, nil, nil, ks, &ezEJa)
+var sxVey = f("InsightType", &iLdlk, nil, nil, ks, &exVey)
+var sFnMx = f("Context", &iFlbf, &mFlbf, nil, ke, &eFnMx)
+var s0xCa = f("StartTime", &iDruY, nil, nil, kt, &e0xCa)
+var sQCXM = f("EndTime", &iDruY, nil, nil, kt, &eQCXM)
+var sStpo = f("Severity", &i9OxQ, &m9OxQ, nil, ke, &eStpo)
+var sXoup = f("SupportingInsights", &iyog5, nil, nil, kL, &eXoup)
+var sXvUQ = f("Description", &iK6kV, nil, &t2, ks, &eXvUQ)
+var sDQW6 = f("Recommendations", &iAnuw, &mAnuw, nil, kL, &eDQW6)
+var scndt = f("InsightData", &iYPkk, &mYPkk, nil, kL, &ecndt)
+var sn9t5 = f("BaselineData", &iYPkk, &mYPkk, nil, kL, &en9t5)
+var syog5 = s(&iyog5, &myog5, nil, kL, &eyog5)
+var sO77e = f("member", &iLUzf, &mLUzf, nil, kT, &eO77e)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sZjCX = s(&iZjCX, &mZjCX, &t3, kT, &eZjCX)
+var sQ7j7 = f("Message", &ieWRR, nil, nil, ks, &eQ7j7)
+var sUyIE = s(&iUyIE, &mUyIE, &t4, kT, &eUyIE)
+var saPvg = f("Message", &ieWRR, nil, nil, ks, &eaPvg)
+var sDruY = s(&iDruY, nil, nil, kt, &eDruY)
+var sDCUW = s(&iDCUW, nil, nil, ki, &eDCUW)
+var sK6kV = s(&iK6kV, nil, &t5, ks, &eK6kV)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sh4cE = s(&ih4cE, &mh4cE, nil, kT, &eh4cE)
+var sTriQ = f("Metric", &iLdlk, nil, nil, ks, &eTriQ)
+var s163p = f("Groups", &iD34v, &mD34v, nil, kL, &e163p)
+var su1QT = s(&iu1QT, &mu1QT, nil, kL, &eu1QT)
+var sIFT8 = f("member", &ih4cE, &mh4cE, nil, kT, &eIFT8)
+var skaiI = s(&ikaiI, &mkaiI, nil, kT, &ekaiI)
+var sPsn3 = f("Key", &ikM6a, &mkM6a, nil, kT, &ePsn3)
+var s54vK = f("DataPoints", &irgak, &mrgak, nil, kL, &e54vK)
+var sXps1 = s(&iXps1, &mXps1, nil, kL, &eXps1)
+var scyB5 = f("member", &ikaiI, &mkaiI, nil, kT, &ecyB5)
+var s1LKh = s(&i1LKh, &m1LKh, nil, kT, &e1LKh)
+var sJc3Y = f("Metric", &iLgrp, nil, nil, ks, &eJc3Y)
+var s2LYG = f("GroupBy", &iDkA9, &mDkA9, nil, kT, &e2LYG)
+var sK9h9 = f("Filter", &iYbd2, &mYbd2, nil, kM, &eK9h9)
+var sYbd2 = s(&iYbd2, &mYbd2, nil, kM, &eYbd2)
+var sUUr7 = f("key", &iLgrp, nil, nil, ks, &eUUr7)
+var sni1i = f("value", &ilCjJ, nil, nil, ks, &eni1i)
+var sY4NB = s(&iY4NB, &mY4NB, nil, kL, &eY4NB)
+var s1mXe = f("member", &i1LKh, &m1LKh, nil, kT, &e1mXe)
+var s7f8p = s(&i7f8p, &m7f8p, nil, kL, &e7f8p)
+var s6zcG = f("member", &iLgrp, nil, nil, ks, &e6zcG)
+var sfftU = s(&ifftU, &mfftU, nil, kL, &efftU)
+var s8v9R = f("member", &iy7ad, nil, nil, kx, &e8v9R)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var s6Yds = s(&i6Yds, &m6Yds, &t4, kT, &e6Yds)
+var sCe6I = f("Message", &ieWRR, nil, nil, ks, &eCe6I)
+var sNDIt = s(&iNDIt, &mNDIt, nil, kT, &eNDIt)
+var s7Uer = f("Metric", &iS3Vg, nil, nil, ks, &e7Uer)
+var ssNU6 = f("DisplayName", &iS3Vg, nil, nil, ks, &esNU6)
+var se3sf = f("Dimensions", &iL9EI, &mL9EI, nil, kM, &ee3sf)
+var skq3F = f("Filter", &iL9EI, &mL9EI, nil, kM, &ekq3F)
+var sEYkP = f("Value", &iy7ad, nil, nil, kx, &eEYkP)
+var sSQ2R = s(&iSQ2R, &mSQ2R, nil, ke, &eSQ2R)
+var sE5zy = f("END_TIME", &pUnit, nil, nil, kT, &eE5zy)
+var suHfw = f("START_TIME", &pUnit, nil, nil, kT, &euHfw)
+var sQRQl = s(&iQRQl, &mQRQl, nil, kT, &eQRQl)
+var sL5Uq = f("RecommendationId", &iLdlk, nil, nil, ks, &eL5Uq)
+var s7NKo = f("RecommendationDescription", &iK6kV, nil, &t2, ks, &e7NKo)
+var sEuRe = f("RecommendationDetails", &iK6kV, nil, &t2, ks, &eEuRe)
+var sH5wX = s(&iH5wX, &mH5wX, nil, kL, &eH5wX)
+var stP47 = f("member", &iLdlk, nil, nil, ks, &etP47)
+var sAnuw = s(&iAnuw, &mAnuw, nil, kL, &eAnuw)
+var sP4Wu = f("member", &iQRQl, &mQRQl, nil, kT, &eP4Wu)
+var sdbKb = s(&idbKb, &mdbKb, nil, kL, &edbKb)
+var sNsaG = f("member", &iLgrp, nil, nil, ks, &eNsaG)
+var slCjJ = s(&ilCjJ, nil, nil, ks, &elCjJ)
+var sfgHa = s(&ifgHa, &mfgHa, nil, kT, &efgHa)
+var sqT1s = f("Dimensions", &iGBPT, &mGBPT, nil, kM, &eqT1s)
+var s2Jm1 = s(&i2Jm1, &m2Jm1, nil, kL, &e2Jm1)
+var sI8VM = f("member", &ifgHa, &mfgHa, nil, kT, &eI8VM)
+var swFBC = s(&iwFBC, &mwFBC, nil, kT, &ewFBC)
+var sqAhE = f("Metric", &iLdlk, nil, nil, ks, &eqAhE)
+var sQMY9 = f("Description", &iaKgY, nil, nil, ks, &eQMY9)
+var sjVbt = f("Unit", &iLdlk, nil, nil, ks, &ejVbt)
+var skM6a = s(&ikM6a, &mkM6a, nil, kT, &ekM6a)
+var sOB0a = f("Metric", &iLdlk, nil, nil, ks, &eOB0a)
+var s5NkV = f("Dimensions", &iGBPT, &mGBPT, nil, kM, &e5NkV)
+var sXn8V = s(&iXn8V, &mXn8V, nil, kL, &eXn8V)
+var sivrF = f("member", &iwFBC, &mwFBC, nil, kT, &eivrF)
+var sLgrp = s(&iLgrp, nil, nil, ks, &eLgrp)
+var scst5 = s(&icst5, &mcst5, nil, kL, &ecst5)
+var sReQh = f("member", &iLgrp, nil, nil, ks, &eReQh)
+var sOddX = s(&iOddX, &mOddX, nil, ke, &eOddX)
+var smJG2 = f("RDS", &pUnit, nil, nil, kT, &emJG2)
+var sI9z4 = f("DOCDB", &pUnit, nil, nil, kT, &eI9z4)
+var s9OxQ = s(&i9OxQ, &m9OxQ, nil, ke, &e9OxQ)
+var sw7BW = f("LOW", &pUnit, nil, nil, kT, &ew7BW)
+var sFUsB = f("MEDIUM", &pUnit, nil, nil, kT, &eFUsB)
+var srLK3 = f("HIGH", &pUnit, nil, nil, kT, &erLK3)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var ssCp7 = s(&isCp7, &msCp7, nil, ke, &esCp7)
+var sNKRR = f("PLAIN_TEXT", &pUnit, nil, nil, kT, &eNKRR)
+var sqdfN = f("MARKDOWN", &pUnit, nil, nil, kT, &eqdfN)
+var s5MZG = s(&i5MZG, &m5MZG, nil, kT, &e5MZG)
+var svi7D = f("ServiceType", &iOddX, &mOddX, nil, ke, &evi7D)
+var spfnt = f("Identifier", &ig2Xh, nil, nil, ks, &epfnt)
+var sD6Z2 = f("StartTime", &iDruY, nil, nil, kt, &eD6Z2)
+var sm9Z6 = f("EndTime", &iDruY, nil, nil, kt, &em9Z6)
+var sTntn = f("Tags", &ivT8A, &mvT8A, nil, kL, &eTntn)
+var sdZhn = s(&idZhn, &mdZhn, nil, kT, &edZhn)
+var scuTK = f("AnalysisReportId", &iIItS, nil, nil, ks, &ecuTK)
+var sCjmn = s(&iCjmn, &mCjmn, nil, kT, &eCjmn)
+var spxlJ = f("ServiceType", &iOddX, &mOddX, nil, ke, &epxlJ)
+var shK26 = f("Identifier", &ig2Xh, nil, nil, ks, &ehK26)
+var sqAOn = f("AnalysisReportId", &iIItS, nil, nil, ks, &eqAOn)
+var sljSK = s(&iljSK, nil, nil, kT, &eljSK)
+var sX8fg = s(&iX8fg, &mX8fg, nil, kT, &eX8fg)
+var ss4ws = f("ServiceType", &iOddX, &mOddX, nil, ke, &es4ws)
+var svJk3 = f("Identifier", &ig2Xh, nil, nil, ks, &evJk3)
+var siEXw = f("StartTime", &iDruY, nil, nil, kt, &eiEXw)
+var sB4iz = f("EndTime", &iDruY, nil, nil, kt, &eB4iz)
+var sV50t = f("Metric", &ilCjJ, nil, nil, ks, &eV50t)
+var saRk6 = f("PeriodInSeconds", &iaffA, nil, nil, ki, &eaRk6)
+var siVfh = f("GroupBy", &iDkA9, &mDkA9, nil, kT, &eiVfh)
+var s465z = f("AdditionalMetrics", &iRdQM, &mRdQM, nil, kL, &e465z)
+var s9kyW = f("PartitionBy", &iDkA9, &mDkA9, nil, kT, &e9kyW)
+var sMsdB = f("Filter", &iYbd2, &mYbd2, nil, kM, &eMsdB)
+var szsxp = f("MaxResults", &iXYwW, nil, nil, ki, &ezsxp)
+var spXlo = f("NextToken", &iEW8R, nil, nil, ks, &epXlo)
+var s9ns5 = s(&i9ns5, &m9ns5, nil, kT, &e9ns5)
+var sLxZH = f("AlignedStartTime", &iDruY, nil, nil, kt, &eLxZH)
+var skACa = f("AlignedEndTime", &iDruY, nil, nil, kt, &ekACa)
+var sGfbf = f("PartitionKeys", &i2Jm1, &m2Jm1, nil, kL, &eGfbf)
+var sxjnp = f("Keys", &iPgGN, &mPgGN, nil, kL, &exjnp)
+var sG0RJ = f("NextToken", &iEW8R, nil, nil, ks, &eG0RJ)
+var sBiK6 = s(&iBiK6, &mBiK6, nil, kT, &eBiK6)
+var smYmc = f("ServiceType", &iOddX, &mOddX, nil, ke, &emYmc)
+var sOwF8 = f("Identifier", &ig2Xh, nil, nil, ks, &eOwF8)
+var sbUEl = f("Group", &ilCjJ, nil, nil, ks, &ebUEl)
+var sJYoo = f("GroupIdentifier", &ilCjJ, nil, nil, ks, &eJYoo)
+var sggcH = f("RequestedDimensions", &idbKb, &mdbKb, nil, kL, &eggcH)
+var slZrg = s(&ilZrg, &mlZrg, nil, kT, &elZrg)
+var sGplw = f("Dimensions", &idb9P, &mdb9P, nil, kL, &eGplw)
+var s7rZc = s(&i7rZc, &m7rZc, nil, kT, &e7rZc)
+var svLhB = f("ServiceType", &iOddX, &mOddX, nil, ke, &evLhB)
+var sPwgK = f("Identifier", &ig2Xh, nil, nil, ks, &ePwgK)
+var sbzgK = f("AnalysisReportId", &iIItS, nil, nil, ks, &ebzgK)
+var s3OMJ = f("TextFormat", &isCp7, &msCp7, nil, ke, &e3OMJ)
+var sN8uI = f("AcceptLanguage", &ivXHS, &mvXHS, nil, ke, &eN8uI)
+var srQ51 = s(&irQ51, &mrQ51, nil, kT, &erQ51)
+var sB7hh = f("AnalysisReport", &i7p5B, &m7p5B, nil, kT, &eB7hh)
+var sV8WY = s(&iV8WY, &mV8WY, nil, kT, &eV8WY)
+var sCEog = f("ServiceType", &iOddX, &mOddX, nil, ke, &eCEog)
+var sBLeE = f("Identifier", &ig2Xh, nil, nil, ks, &eBLeE)
+var sgS3X = s(&igS3X, &mgS3X, nil, kT, &egS3X)
+var sVbdb = f("Identifier", &iLdlk, nil, nil, ks, &eVbdb)
+var sk0H2 = f("Features", &iaiAY, &maiAY, nil, kM, &ek0H2)
+var sS9Wx = s(&iS9Wx, &mS9Wx, nil, kT, &eS9Wx)
+var sfiHy = f("ServiceType", &iOddX, &mOddX, nil, ke, &efiHy)
+var s7QXU = f("Identifier", &ig2Xh, nil, nil, ks, &e7QXU)
+var sABaS = f("MetricQueries", &iY4NB, &mY4NB, nil, kL, &eABaS)
+var sSc1G = f("StartTime", &iDruY, nil, nil, kt, &eSc1G)
+var sdRPm = f("EndTime", &iDruY, nil, nil, kt, &edRPm)
+var snR4Y = f("PeriodInSeconds", &iaffA, nil, nil, ki, &enR4Y)
+var syKzH = f("MaxResults", &iXYwW, nil, nil, ki, &eyKzH)
+var sK02J = f("NextToken", &iEW8R, nil, nil, ks, &eK02J)
+var sUyQt = f("PeriodAlignment", &iSQ2R, &mSQ2R, nil, ke, &eUyQt)
+var sAmGC = s(&iAmGC, &mAmGC, nil, kT, &eAmGC)
+var sGy5v = f("AlignedStartTime", &iDruY, nil, nil, kt, &eGy5v)
+var s2Qwa = f("AlignedEndTime", &iDruY, nil, nil, kt, &e2Qwa)
+var ss3Ma = f("Identifier", &iLdlk, nil, nil, ks, &es3Ma)
+var sXoyU = f("MetricList", &iXps1, &mXps1, nil, kL, &eXoyU)
+var sybtr = f("NextToken", &iEW8R, nil, nil, ks, &eybtr)
+var swihV = s(&iwihV, &mwihV, nil, kT, &ewihV)
+var sezFB = f("ServiceType", &iOddX, &mOddX, nil, ke, &eezFB)
+var s7wzS = f("Identifier", &ig2Xh, nil, nil, ks, &e7wzS)
+var s9dcP = f("Metrics", &irFTX, &mrFTX, nil, kL, &e9dcP)
+var sTDej = f("MaxResults", &iXYwW, nil, nil, ki, &eTDej)
+var sphWl = f("NextToken", &iEW8R, nil, nil, ks, &ephWl)
+var sKxJ7 = f("AuthorizedActions", &iy8Kr, &my8Kr, nil, kL, &eKxJ7)
+var seQV9 = s(&ieQV9, &meQV9, nil, kT, &eeQV9)
+var sLQMe = f("MetricDimensions", &iu1QT, &mu1QT, nil, kL, &eLQMe)
+var smmyp = f("NextToken", &iEW8R, nil, nil, ks, &emmyp)
+var sjW1t = s(&ijW1t, &mjW1t, nil, kT, &ejW1t)
+var smsWg = f("ServiceType", &iOddX, &mOddX, nil, ke, &emsWg)
+var sNNs1 = f("Identifier", &ig2Xh, nil, nil, ks, &eNNs1)
+var saRjS = f("MetricTypes", &i7f8p, &m7f8p, nil, kL, &eaRjS)
+var sYw79 = f("NextToken", &iEW8R, nil, nil, ks, &eYw79)
+var s0blI = f("MaxResults", &iXYwW, nil, nil, ki, &e0blI)
+var szZE3 = s(&izZE3, &mzZE3, nil, kT, &ezZE3)
+var sfL83 = f("Metrics", &iXn8V, &mXn8V, nil, kL, &efL83)
+var sylA6 = f("NextToken", &iEW8R, nil, nil, ks, &eylA6)
+var sA6xq = s(&iA6xq, &mA6xq, nil, kT, &eA6xq)
+var sNkN2 = f("ServiceType", &iOddX, &mOddX, nil, ke, &eNkN2)
+var sZvXN = f("Identifier", &ig2Xh, nil, nil, ks, &eZvXN)
+var soRIq = f("AnalysisReportId", &iIItS, nil, nil, ks, &eoRIq)
+var sajqy = f("RecommendationIds", &iH5wX, &mH5wX, nil, kL, &eajqy)
+var sxUGn = f("MaxResults", &iXYwW, nil, nil, ki, &exUGn)
+var shoGB = f("NextToken", &iEW8R, nil, nil, ks, &ehoGB)
+var s05rp = s(&i05rp, &m05rp, nil, kT, &e05rp)
+var sh8ci = f("Recommendations", &iAnuw, &mAnuw, nil, kL, &eh8ci)
+var sodcl = f("NextToken", &iEW8R, nil, nil, ks, &eodcl)
+var s9izf = s(&i9izf, &m9izf, nil, kT, &e9izf)
+var sC268 = f("ServiceType", &iOddX, &mOddX, nil, ke, &eC268)
+var soh95 = f("Identifier", &ig2Xh, nil, nil, ks, &eoh95)
+var sGqeS = f("NextToken", &iEW8R, nil, nil, ks, &eGqeS)
+var sx79m = f("MaxResults", &iXYwW, nil, nil, ki, &ex79m)
+var s51DA = f("ListTags", &iQ92R, nil, nil, kz, &e51DA)
+var sgNR9 = s(&igNR9, &mgNR9, nil, kT, &egNR9)
+var sFTPR = f("AnalysisReports", &iMVhH, &mMVhH, nil, kL, &eFTPR)
+var sdKrX = f("NextToken", &iEW8R, nil, nil, ks, &edKrX)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var svVUx = f("ServiceType", &iOddX, &mOddX, nil, ke, &evVUx)
+var sDOAh = f("ResourceARN", &i5dau, nil, nil, ks, &eDOAh)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sa59c = f("ServiceType", &iOddX, &mOddX, nil, ke, &ea59c)
+var sdysU = f("ResourceARN", &i5dau, nil, nil, ks, &edysU)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var szYYO = f("ServiceType", &iOddX, &mOddX, nil, ke, &ezYYO)
+var sELzD = f("ResourceARN", &i5dau, nil, nil, ks, &eELzD)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+
+// Members of recursive shapes would make the variables' initializers refer to
+// each other in a cycle, which Go rejects, so they are completed here.
+func init() {
+	sXoup = f("SupportingInsights", &iyog5, &myog5, nil, kL, &eXoup)
+}
+
+var CreatePerformanceAnalysisReport = &s9SM3
+
+var DeletePerformanceAnalysisReport = &s7W11
+
+var DescribeDimensionKeys = &sF1f8
+
+var GetDimensionKeyDetails = &sClMs
+
+var GetPerformanceAnalysisReport = &sOOpg
+
+var GetResourceMetadata = &sAw24
+
+var GetResourceMetrics = &su3cH
+
+var ListAvailableResourceDimensions = &sf9kt
+
+var ListAvailableResourceMetrics = &s4qSl
+
+var ListPerformanceAnalysisReportRecommendations = &sNrS2
+
+var ListPerformanceAnalysisReports = &sr8iE
+
+var ListTagsForResource = &sM9Sf
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var _PerformanceInsightsv20180227 = &sgYnF
+
+var AcceptLanguage = &svXHS
+var AcceptLanguage_EN_US = &s8Nao
+
+var _AdditionalMetricsList = &sRdQM
+var _AdditionalMetricsList_member = &sZwWx
+
+var _AdditionalMetricsMap = &sRMCW
+var _AdditionalMetricsMap_key = &sKnwF
+var _AdditionalMetricsMap_value = &sHfHz
+
+var _AmazonResourceName = &s5dau
+
+var AnalysisReport = &s7p5B
+var AnalysisReport_AnalysisReportId = &sGCcI
+var AnalysisReport_Identifier = &si3gw
+var AnalysisReport_ServiceType = &sJ2kA
+var AnalysisReport_CreateTime = &sRNA5
+var AnalysisReport_StartTime = &sYmGc
+var AnalysisReport_EndTime = &s7iXb
+var AnalysisReport_Status = &s1ixE
+var AnalysisReport_Insights = &sZ2z3
+
+var _AnalysisReportId = &sIItS
+
+var AnalysisReportSummary = &scmAu
+var AnalysisReportSummary_AnalysisReportId = &sR2Tl
+var AnalysisReportSummary_CreateTime = &sZwI4
+var AnalysisReportSummary_StartTime = &sqv5C
+var AnalysisReportSummary_EndTime = &sJftZ
+var AnalysisReportSummary_Status = &swUjA
+var AnalysisReportSummary_Tags = &sfAk3
+
+var _AnalysisReportSummaryList = &sMVhH
+var _AnalysisReportSummaryList_member = &snFjj
+
+var AnalysisStatus = &sFaaK
+var AnalysisStatus_RUNNING = &sdiVg
+var AnalysisStatus_SUCCEEDED = &sYrDp
+var AnalysisStatus_FAILED = &sNfiR
+
+var _AuthorizedActionsList = &sy8Kr
+var _AuthorizedActionsList_member = &scQVd
+
+var _Boolean = &sQ92R
+
+var ContextType = &sFlbf
+var ContextType_CAUSAL = &skYdR
+var ContextType_CONTEXTUAL = &skxI4
+
+var Data = &s5Ju3
+var Data_PerformanceInsightsMetric = &skr95
+
+var _DataList = &sYPkk
+var _DataList_member = &snmUZ
+
+var DataPoint = &sn3VA
+var DataPoint_Timestamp = &smPJX
+var DataPoint_Value = &spzK4
+
+var _DataPointsList = &srgak
+var _DataPointsList_member = &sr97T
+
+var _Description = &saKgY
+
+var _DescriptiveMap = &sL9EI
+var _DescriptiveMap_key = &s60Ec
+var _DescriptiveMap_value = &sACzT
+
+var _DescriptiveString = &sS3Vg
+
+var DetailStatus = &syE5N
+var DetailStatus_AVAILABLE = &sXag5
+var DetailStatus_PROCESSING = &shlLh
+var DetailStatus_UNAVAILABLE = &sP3k6
+
+var DimensionDetail = &sYAKI
+var DimensionDetail_Identifier = &sYLNp
+
+var _DimensionDetailList = &s34pA
+var _DimensionDetailList_member = &sPhGV
+
+var DimensionGroup = &sDkA9
+var DimensionGroup_Group = &sLSO2
+var DimensionGroup_Dimensions = &sRoK4
+var DimensionGroup_Limit = &s86TX
+
+var DimensionGroupDetail = &seQON
+var DimensionGroupDetail_Group = &sPHxc
+var DimensionGroupDetail_Dimensions = &srJ01
+
+var _DimensionGroupDetailList = &sD34v
+var _DimensionGroupDetailList_member = &sZd1L
+
+var DimensionKeyDescription = &s7PJS
+var DimensionKeyDescription_Dimensions = &s3CAk
+var DimensionKeyDescription_Total = &sAbvc
+var DimensionKeyDescription_AdditionalMetrics = &sulzB
+var DimensionKeyDescription_Partitions = &sFwOA
+
+var _DimensionKeyDescriptionList = &sPgGN
+var _DimensionKeyDescriptionList_member = &s8VGA
+
+var DimensionKeyDetail = &sGAk9
+var DimensionKeyDetail_Value = &sGWUp
+var DimensionKeyDetail_Dimension = &sG89L
+var DimensionKeyDetail_Status = &sLVRZ
+
+var _DimensionKeyDetailList = &sdb9P
+var _DimensionKeyDetailList_member = &syf5k
+
+var _DimensionMap = &sGBPT
+var _DimensionMap_key = &sIUdY
+var _DimensionMap_value = &sQIXf
+
+var _DimensionsMetricList = &srFTX
+var _DimensionsMetricList_member = &ssIeT
+
+var _Double = &sy7ad
+
+var _ErrorString = &seWRR
+
+var FeatureMetadata = &sMMEp
+var FeatureMetadata_Status = &sUglG
+
+var _FeatureMetadataMap = &saiAY
+var _FeatureMetadataMap_key = &sC0Ma
+var _FeatureMetadataMap_value = &s7RXB
+
+var FeatureStatus = &sceOA
+var FeatureStatus_ENABLED = &s6uvp
+var FeatureStatus_DISABLED = &s8BE2
+var FeatureStatus_UNSUPPORTED = &sxJiz
+var FeatureStatus_ENABLED_PENDING_REBOOT = &seTaN
+var FeatureStatus_DISABLED_PENDING_REBOOT = &s5YTY
+var FeatureStatus_UNKNOWN = &srgUj
+
+var FineGrainedAction = &s1w0l
+var FineGrainedAction_DESCRIBE_DIMENSION_KEYS = &s0nRZ
+var FineGrainedAction_GET_DIMENSION_KEY_DETAILS = &seJQk
+var FineGrainedAction_GET_RESOURCE_METRICS = &sJPUa
+
+var _IdentifierString = &sg2Xh
+
+var Insight = &sLUzf
+var Insight_InsightId = &szEJa
+var Insight_InsightType = &sxVey
+var Insight_Context = &sFnMx
+var Insight_StartTime = &s0xCa
+var Insight_EndTime = &sQCXM
+var Insight_Severity = &sStpo
+var Insight_SupportingInsights = &sXoup
+var Insight_Description = &sXvUQ
+var Insight_Recommendations = &sDQW6
+var Insight_InsightData = &scndt
+var Insight_BaselineData = &sn9t5
+
+var _InsightList = &syog5
+var _InsightList_member = &sO77e
+
+var _Integer = &saffA
+
+var InternalServiceError = &sZjCX
+var InternalServiceError_Message = &sQ7j7
+
+var InvalidArgumentException = &sUyIE
+var InvalidArgumentException_Message = &saPvg
+
+var _ISOTimestamp = &sDruY
+
+var _Limit = &sDCUW
+
+var _MarkdownString = &sK6kV
+
+var _MaxResults = &sXYwW
+
+var MetricDimensionGroups = &sh4cE
+var MetricDimensionGroups_Metric = &sTriQ
+var MetricDimensionGroups_Groups = &s163p
+
+var _MetricDimensionsList = &su1QT
+var _MetricDimensionsList_member = &sIFT8
+
+var MetricKeyDataPoints = &skaiI
+var MetricKeyDataPoints_Key = &sPsn3
+var MetricKeyDataPoints_DataPoints = &s54vK
+
+var _MetricKeyDataPointsList = &sXps1
+var _MetricKeyDataPointsList_member = &scyB5
+
+var MetricQuery = &s1LKh
+var MetricQuery_Metric = &sJc3Y
+var MetricQuery_GroupBy = &s2LYG
+var MetricQuery_Filter = &sK9h9
+
+var _MetricQueryFilterMap = &sYbd2
+var _MetricQueryFilterMap_key = &sUUr7
+var _MetricQueryFilterMap_value = &sni1i
+
+var _MetricQueryList = &sY4NB
+var _MetricQueryList_member = &s1mXe
+
+var _MetricTypeList = &s7f8p
+var _MetricTypeList_member = &s6zcG
+
+var _MetricValuesList = &sfftU
+var _MetricValuesList_member = &s8v9R
+
+var _NextToken = &sEW8R
+
+var NotAuthorizedException = &s6Yds
+var NotAuthorizedException_Message = &sCe6I
+
+var PerformanceInsightsMetric = &sNDIt
+var PerformanceInsightsMetric_Metric = &s7Uer
+var PerformanceInsightsMetric_DisplayName = &ssNU6
+var PerformanceInsightsMetric_Dimensions = &se3sf
+var PerformanceInsightsMetric_Filter = &skq3F
+var PerformanceInsightsMetric_Value = &sEYkP
+
+var PeriodAlignment = &sSQ2R
+var PeriodAlignment_END_TIME = &sE5zy
+var PeriodAlignment_START_TIME = &suHfw
+
+var Recommendation = &sQRQl
+var Recommendation_RecommendationId = &sL5Uq
+var Recommendation_RecommendationDescription = &s7NKo
+var Recommendation_RecommendationDetails = &sEuRe
+
+var _RecommendationIdList = &sH5wX
+var _RecommendationIdList_member = &stP47
+
+var _RecommendationList = &sAnuw
+var _RecommendationList_member = &sP4Wu
+
+var _RequestedDimensionList = &sdbKb
+var _RequestedDimensionList_member = &sNsaG
+
+var _RequestString = &slCjJ
+
+var ResponsePartitionKey = &sfgHa
+var ResponsePartitionKey_Dimensions = &sqT1s
+
+var _ResponsePartitionKeyList = &s2Jm1
+var _ResponsePartitionKeyList_member = &sI8VM
+
+var ResponseResourceMetric = &swFBC
+var ResponseResourceMetric_Metric = &sqAhE
+var ResponseResourceMetric_Description = &sQMY9
+var ResponseResourceMetric_Unit = &sjVbt
+
+var ResponseResourceMetricKey = &skM6a
+var ResponseResourceMetricKey_Metric = &sOB0a
+var ResponseResourceMetricKey_Dimensions = &s5NkV
+
+var _ResponseResourceMetricList = &sXn8V
+var _ResponseResourceMetricList_member = &sivrF
+
+var _SanitizedString = &sLgrp
+
+var _SanitizedStringList = &scst5
+var _SanitizedStringList_member = &sReQh
+
+var ServiceType = &sOddX
+var ServiceType_RDS = &smJG2
+var ServiceType_DOCDB = &sI9z4
+
+var Severity = &s9OxQ
+var Severity_LOW = &sw7BW
+var Severity_MEDIUM = &sFUsB
+var Severity_HIGH = &srLK3
+
+var _String = &sLdlk
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var TextFormat = &ssCp7
+var TextFormat_PLAIN_TEXT = &sNKRR
+var TextFormat_MARKDOWN = &sqdfN
+
+var CreatePerformanceAnalysisReportRequest = &s5MZG
+var CreatePerformanceAnalysisReportRequest_ServiceType = &svi7D
+var CreatePerformanceAnalysisReportRequest_Identifier = &spfnt
+var CreatePerformanceAnalysisReportRequest_StartTime = &sD6Z2
+var CreatePerformanceAnalysisReportRequest_EndTime = &sm9Z6
+var CreatePerformanceAnalysisReportRequest_Tags = &sTntn
+
+var CreatePerformanceAnalysisReportResponse = &sdZhn
+var CreatePerformanceAnalysisReportResponse_AnalysisReportId = &scuTK
+
+var DeletePerformanceAnalysisReportRequest = &sCjmn
+var DeletePerformanceAnalysisReportRequest_ServiceType = &spxlJ
+var DeletePerformanceAnalysisReportRequest_Identifier = &shK26
+var DeletePerformanceAnalysisReportRequest_AnalysisReportId = &sqAOn
+
+var DeletePerformanceAnalysisReportResponse = &sljSK
+
+var DescribeDimensionKeysRequest = &sX8fg
+var DescribeDimensionKeysRequest_ServiceType = &ss4ws
+var DescribeDimensionKeysRequest_Identifier = &svJk3
+var DescribeDimensionKeysRequest_StartTime = &siEXw
+var DescribeDimensionKeysRequest_EndTime = &sB4iz
+var DescribeDimensionKeysRequest_Metric = &sV50t
+var DescribeDimensionKeysRequest_PeriodInSeconds = &saRk6
+var DescribeDimensionKeysRequest_GroupBy = &siVfh
+var DescribeDimensionKeysRequest_AdditionalMetrics = &s465z
+var DescribeDimensionKeysRequest_PartitionBy = &s9kyW
+var DescribeDimensionKeysRequest_Filter = &sMsdB
+var DescribeDimensionKeysRequest_MaxResults = &szsxp
+var DescribeDimensionKeysRequest_NextToken = &spXlo
+
+var DescribeDimensionKeysResponse = &s9ns5
+var DescribeDimensionKeysResponse_AlignedStartTime = &sLxZH
+var DescribeDimensionKeysResponse_AlignedEndTime = &skACa
+var DescribeDimensionKeysResponse_PartitionKeys = &sGfbf
+var DescribeDimensionKeysResponse_Keys = &sxjnp
+var DescribeDimensionKeysResponse_NextToken = &sG0RJ
+
+var GetDimensionKeyDetailsRequest = &sBiK6
+var GetDimensionKeyDetailsRequest_ServiceType = &smYmc
+var GetDimensionKeyDetailsRequest_Identifier = &sOwF8
+var GetDimensionKeyDetailsRequest_Group = &sbUEl
+var GetDimensionKeyDetailsRequest_GroupIdentifier = &sJYoo
+var GetDimensionKeyDetailsRequest_RequestedDimensions = &sggcH
+
+var GetDimensionKeyDetailsResponse = &slZrg
+var GetDimensionKeyDetailsResponse_Dimensions = &sGplw
+
+var GetPerformanceAnalysisReportRequest = &s7rZc
+var GetPerformanceAnalysisReportRequest_ServiceType = &svLhB
+var GetPerformanceAnalysisReportRequest_Identifier = &sPwgK
+var GetPerformanceAnalysisReportRequest_AnalysisReportId = &sbzgK
+var GetPerformanceAnalysisReportRequest_TextFormat = &s3OMJ
+var GetPerformanceAnalysisReportRequest_AcceptLanguage = &sN8uI
+
+var GetPerformanceAnalysisReportResponse = &srQ51
+var GetPerformanceAnalysisReportResponse_AnalysisReport = &sB7hh
+
+var GetResourceMetadataRequest = &sV8WY
+var GetResourceMetadataRequest_ServiceType = &sCEog
+var GetResourceMetadataRequest_Identifier = &sBLeE
+
+var GetResourceMetadataResponse = &sgS3X
+var GetResourceMetadataResponse_Identifier = &sVbdb
+var GetResourceMetadataResponse_Features = &sk0H2
+
+var GetResourceMetricsRequest = &sS9Wx
+var GetResourceMetricsRequest_ServiceType = &sfiHy
+var GetResourceMetricsRequest_Identifier = &s7QXU
+var GetResourceMetricsRequest_MetricQueries = &sABaS
+var GetResourceMetricsRequest_StartTime = &sSc1G
+var GetResourceMetricsRequest_EndTime = &sdRPm
+var GetResourceMetricsRequest_PeriodInSeconds = &snR4Y
+var GetResourceMetricsRequest_MaxResults = &syKzH
+var GetResourceMetricsRequest_NextToken = &sK02J
+var GetResourceMetricsRequest_PeriodAlignment = &sUyQt
+
+var GetResourceMetricsResponse = &sAmGC
+var GetResourceMetricsResponse_AlignedStartTime = &sGy5v
+var GetResourceMetricsResponse_AlignedEndTime = &s2Qwa
+var GetResourceMetricsResponse_Identifier = &ss3Ma
+var GetResourceMetricsResponse_MetricList = &sXoyU
+var GetResourceMetricsResponse_NextToken = &sybtr
+
+var ListAvailableResourceDimensionsRequest = &swihV
+var ListAvailableResourceDimensionsRequest_ServiceType = &sezFB
+var ListAvailableResourceDimensionsRequest_Identifier = &s7wzS
+var ListAvailableResourceDimensionsRequest_Metrics = &s9dcP
+var ListAvailableResourceDimensionsRequest_MaxResults = &sTDej
+var ListAvailableResourceDimensionsRequest_NextToken = &sphWl
+var ListAvailableResourceDimensionsRequest_AuthorizedActions = &sKxJ7
+
+var ListAvailableResourceDimensionsResponse = &seQV9
+var ListAvailableResourceDimensionsResponse_MetricDimensions = &sLQMe
+var ListAvailableResourceDimensionsResponse_NextToken = &smmyp
+
+var ListAvailableResourceMetricsRequest = &sjW1t
+var ListAvailableResourceMetricsRequest_ServiceType = &smsWg
+var ListAvailableResourceMetricsRequest_Identifier = &sNNs1
+var ListAvailableResourceMetricsRequest_MetricTypes = &saRjS
+var ListAvailableResourceMetricsRequest_NextToken = &sYw79
+var ListAvailableResourceMetricsRequest_MaxResults = &s0blI
+
+var ListAvailableResourceMetricsResponse = &szZE3
+var ListAvailableResourceMetricsResponse_Metrics = &sfL83
+var ListAvailableResourceMetricsResponse_NextToken = &sylA6
+
+var ListPerformanceAnalysisReportRecommendationsRequest = &sA6xq
+var ListPerformanceAnalysisReportRecommendationsRequest_ServiceType = &sNkN2
+var ListPerformanceAnalysisReportRecommendationsRequest_Identifier = &sZvXN
+var ListPerformanceAnalysisReportRecommendationsRequest_AnalysisReportId = &soRIq
+var ListPerformanceAnalysisReportRecommendationsRequest_RecommendationIds = &sajqy
+var ListPerformanceAnalysisReportRecommendationsRequest_MaxResults = &sxUGn
+var ListPerformanceAnalysisReportRecommendationsRequest_NextToken = &shoGB
+
+var ListPerformanceAnalysisReportRecommendationsResponse = &s05rp
+var ListPerformanceAnalysisReportRecommendationsResponse_Recommendations = &sh8ci
+var ListPerformanceAnalysisReportRecommendationsResponse_NextToken = &sodcl
+
+var ListPerformanceAnalysisReportsRequest = &s9izf
+var ListPerformanceAnalysisReportsRequest_ServiceType = &sC268
+var ListPerformanceAnalysisReportsRequest_Identifier = &soh95
+var ListPerformanceAnalysisReportsRequest_NextToken = &sGqeS
+var ListPerformanceAnalysisReportsRequest_MaxResults = &sx79m
+var ListPerformanceAnalysisReportsRequest_ListTags = &s51DA
+
+var ListPerformanceAnalysisReportsResponse = &sgNR9
+var ListPerformanceAnalysisReportsResponse_AnalysisReports = &sFTPR
+var ListPerformanceAnalysisReportsResponse_NextToken = &sdKrX
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ServiceType = &svVUx
+var ListTagsForResourceRequest_ResourceARN = &sDOAh
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ServiceType = &sa59c
+var TagResourceRequest_ResourceARN = &sdysU
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ServiceType = &szYYO
+var UntagResourceRequest_ResourceARN = &sELzD
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var PerformanceInsightsv20180227 = &smithy.ServiceSchema{Schema: &sgYnF, Version: "2018-02-27"}

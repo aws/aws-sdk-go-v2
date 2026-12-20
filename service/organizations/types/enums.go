@@ -181,6 +181,13 @@ const (
 	ConstraintViolationExceptionReasonUnmetBillingPrerequisite                               ConstraintViolationExceptionReason = "UNMET_BILLING_PREREQUISITE"
 	ConstraintViolationExceptionReasonAccountNotActiveForTransferResponsibility              ConstraintViolationExceptionReason = "ACCOUNT_NOT_ACTIVE_FOR_TRANSFER_RESPONSIBILITY"
 	ConstraintViolationExceptionReasonTransferResponsibilityUpdateNotAllowed                 ConstraintViolationExceptionReason = "TRANSFER_RESPONSIBILITY_UPDATE_NOT_ALLOWED"
+	ConstraintViolationExceptionReasonOneTimePasscodeNotApplicable                           ConstraintViolationExceptionReason = "ONE_TIME_PASSCODE_NOT_APPLICABLE"
+	ConstraintViolationExceptionReasonOneTimePasscodeResendLimitExceeded                     ConstraintViolationExceptionReason = "ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED"
+	ConstraintViolationExceptionReasonInvalidResourceState                                   ConstraintViolationExceptionReason = "INVALID_RESOURCE_STATE"
+	ConstraintViolationExceptionReasonOneTimePasscodeRequired                                ConstraintViolationExceptionReason = "ONE_TIME_PASSCODE_REQUIRED"
+	ConstraintViolationExceptionReasonOneTimePasscodeInvalid                                 ConstraintViolationExceptionReason = "ONE_TIME_PASSCODE_INVALID"
+	ConstraintViolationExceptionReasonOneTimePasscodeExpired                                 ConstraintViolationExceptionReason = "ONE_TIME_PASSCODE_EXPIRED"
+	ConstraintViolationExceptionReasonOneTimePasscodeAttemptsExceeded                        ConstraintViolationExceptionReason = "ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED"
 )
 
 // Values returns all known values for ConstraintViolationExceptionReason. Note
@@ -238,6 +245,13 @@ func (ConstraintViolationExceptionReason) Values() []ConstraintViolationExceptio
 		"UNMET_BILLING_PREREQUISITE",
 		"ACCOUNT_NOT_ACTIVE_FOR_TRANSFER_RESPONSIBILITY",
 		"TRANSFER_RESPONSIBILITY_UPDATE_NOT_ALLOWED",
+		"ONE_TIME_PASSCODE_NOT_APPLICABLE",
+		"ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED",
+		"INVALID_RESOURCE_STATE",
+		"ONE_TIME_PASSCODE_REQUIRED",
+		"ONE_TIME_PASSCODE_INVALID",
+		"ONE_TIME_PASSCODE_EXPIRED",
+		"ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED",
 	}
 }
 
@@ -317,11 +331,13 @@ const (
 	EffectivePolicyTypeChatbotPolicy                 EffectivePolicyType = "CHATBOT_POLICY"
 	EffectivePolicyTypeDeclarativePolicyEc2          EffectivePolicyType = "DECLARATIVE_POLICY_EC2"
 	EffectivePolicyTypeSecurityhubPolicy             EffectivePolicyType = "SECURITYHUB_POLICY"
+	EffectivePolicyTypeSecurityhubCspmPolicy         EffectivePolicyType = "SECURITYHUB_CSPM_POLICY"
 	EffectivePolicyTypeInspectorPolicy               EffectivePolicyType = "INSPECTOR_POLICY"
 	EffectivePolicyTypeUpgradeRolloutPolicy          EffectivePolicyType = "UPGRADE_ROLLOUT_POLICY"
 	EffectivePolicyTypeBedrockPolicy                 EffectivePolicyType = "BEDROCK_POLICY"
 	EffectivePolicyTypeS3Policy                      EffectivePolicyType = "S3_POLICY"
 	EffectivePolicyTypeNetworkSecurityDirectorPolicy EffectivePolicyType = "NETWORK_SECURITY_DIRECTOR_POLICY"
+	EffectivePolicyTypeGuarddutyPolicy               EffectivePolicyType = "GUARDDUTY_POLICY"
 )
 
 // Values returns all known values for EffectivePolicyType. Note that this can be
@@ -336,11 +352,13 @@ func (EffectivePolicyType) Values() []EffectivePolicyType {
 		"CHATBOT_POLICY",
 		"DECLARATIVE_POLICY_EC2",
 		"SECURITYHUB_POLICY",
+		"SECURITYHUB_CSPM_POLICY",
 		"INSPECTOR_POLICY",
 		"UPGRADE_ROLLOUT_POLICY",
 		"BEDROCK_POLICY",
 		"S3_POLICY",
 		"NETWORK_SECURITY_DIRECTOR_POLICY",
+		"GUARDDUTY_POLICY",
 	}
 }
 
@@ -431,6 +449,7 @@ const (
 	HandshakeResourceTypeManagementAccount      HandshakeResourceType = "MANAGEMENT_ACCOUNT"
 	HandshakeResourceTypeManagementEmail        HandshakeResourceType = "MANAGEMENT_EMAIL"
 	HandshakeResourceTypeManagementName         HandshakeResourceType = "MANAGEMENT_NAME"
+	HandshakeResourceTypeVerificationMethod     HandshakeResourceType = "VERIFICATION_METHOD"
 )
 
 // Values returns all known values for HandshakeResourceType. Note that this can
@@ -453,6 +472,7 @@ func (HandshakeResourceType) Values() []HandshakeResourceType {
 		"MANAGEMENT_ACCOUNT",
 		"MANAGEMENT_EMAIL",
 		"MANAGEMENT_NAME",
+		"VERIFICATION_METHOD",
 	}
 }
 
@@ -649,11 +669,13 @@ const (
 	PolicyTypeChatbotPolicy                 PolicyType = "CHATBOT_POLICY"
 	PolicyTypeDeclarativePolicyEc2          PolicyType = "DECLARATIVE_POLICY_EC2"
 	PolicyTypeSecurityhubPolicy             PolicyType = "SECURITYHUB_POLICY"
+	PolicyTypeSecurityhubCspmPolicy         PolicyType = "SECURITYHUB_CSPM_POLICY"
 	PolicyTypeInspectorPolicy               PolicyType = "INSPECTOR_POLICY"
 	PolicyTypeUpgradeRolloutPolicy          PolicyType = "UPGRADE_ROLLOUT_POLICY"
 	PolicyTypeBedrockPolicy                 PolicyType = "BEDROCK_POLICY"
 	PolicyTypeS3Policy                      PolicyType = "S3_POLICY"
 	PolicyTypeNetworkSecurityDirectorPolicy PolicyType = "NETWORK_SECURITY_DIRECTOR_POLICY"
+	PolicyTypeGuarddutyPolicy               PolicyType = "GUARDDUTY_POLICY"
 )
 
 // Values returns all known values for PolicyType. Note that this can be expanded
@@ -670,11 +692,13 @@ func (PolicyType) Values() []PolicyType {
 		"CHATBOT_POLICY",
 		"DECLARATIVE_POLICY_EC2",
 		"SECURITYHUB_POLICY",
+		"SECURITYHUB_CSPM_POLICY",
 		"INSPECTOR_POLICY",
 		"UPGRADE_ROLLOUT_POLICY",
 		"BEDROCK_POLICY",
 		"S3_POLICY",
 		"NETWORK_SECURITY_DIRECTOR_POLICY",
+		"GUARDDUTY_POLICY",
 	}
 }
 

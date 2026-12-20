@@ -72,7 +72,14 @@ type GetAutomationRuleOutput struct {
 	// The name of the automation rule.
 	Name *string
 
-	// Configuration settings for organization-wide automation rules.
+	// Configuration settings that define the scope of an organization-wide automation
+	// rule. Each organizational unit (OU) list can contain up to 150 OUs or
+	// organization roots, and each account list can contain up to 50 accounts. Each
+	// included OU or organization root must have an effective organization rule mode
+	// of AnyAllowed . Exclusions take precedence over inclusions. An account that is
+	// in an included OU and is also excluded is excluded. The rule doesn't apply to
+	// the management account when the account is reached through an OU or the
+	// organization root.
 	OrganizationConfiguration *types.OrganizationConfiguration
 
 	// A string representation of a decimal number between 0 and 1 (having up to 30
@@ -145,7 +152,9 @@ func (v *GetAutomationRuleOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Priority != nil {
 		s.WriteString(schemas.GetAutomationRuleResponse_priority, *v.Priority)
 	}
-	serializeRecommendedActionTypeList(s, schemas.GetAutomationRuleResponse_recommendedActionTypes, v.RecommendedActionTypes)
+	if v.RecommendedActionTypes != nil {
+		serializeRecommendedActionTypeList(s, schemas.GetAutomationRuleResponse_recommendedActionTypes, v.RecommendedActionTypes)
+	}
 	if v.RuleArn != nil {
 		s.WriteString(schemas.GetAutomationRuleResponse_ruleArn, *v.RuleArn)
 	}
@@ -166,7 +175,9 @@ func (v *GetAutomationRuleOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Status != "" {
 		s.WriteString(schemas.GetAutomationRuleResponse_status, string(v.Status))
 	}
-	serializeTagList(s, schemas.GetAutomationRuleResponse_tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.GetAutomationRuleResponse_tags, v.Tags)
+	}
 }
 func (v *GetAutomationRuleOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GetAutomationRuleResponse, func(s *smithy.Schema) error {

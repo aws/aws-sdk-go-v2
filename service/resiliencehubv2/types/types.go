@@ -580,7 +580,9 @@ func (v *AssociatedSystem) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SystemName != nil {
 		s.WriteString(schemas.AssociatedSystem_systemName, *v.SystemName)
 	}
-	serializeUserJourneyIdList(s, schemas.AssociatedSystem_userJourneyIds, v.UserJourneyIds)
+	if v.UserJourneyIds != nil {
+		serializeUserJourneyIdList(s, schemas.AssociatedSystem_userJourneyIds, v.UserJourneyIds)
+	}
 }
 func (v *AssociatedSystem) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AssociatedSystem, func(s *smithy.Schema) error {
@@ -784,7 +786,7 @@ type DependencyInsight struct {
 	//   the service.
 	//
 	//   - AWS_SERVICE - The insight relates to a dependency on an Amazon Web Services
-	//   service.
+	//   service. Resilience Hub doesn't currently return this value.
 	//
 	// This member is required.
 	Category InsightsCategory
@@ -926,7 +928,9 @@ func (v *DependencySummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ServiceArn != nil {
 		s.WriteString(schemas.DependencySummary_serviceArn, *v.ServiceArn)
 	}
-	serializeRegionList(s, schemas.DependencySummary_sourceRegions, v.SourceRegions)
+	if v.SourceRegions != nil {
+		serializeRegionList(s, schemas.DependencySummary_sourceRegions, v.SourceRegions)
+	}
 }
 func (v *DependencySummary) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DependencySummary, func(s *smithy.Schema) error {
@@ -967,6 +971,249 @@ func (v *DependencySummary) Deserialize(d smithy.ShapeDeserializer) error {
 			return d.ReadString(schemas.DependencySummary_serviceArn, v.ServiceArn)
 		case schemas.DependencySummary_sourceRegions:
 			return deserializeRegionList(d, schemas.DependencySummary_sourceRegions, &v.SourceRegions)
+		}
+		return nil
+	})
+}
+
+// The Amazon Web Services DevOps Agent (DevOps Agent) integration configuration
+// that you supply when creating or updating a service. Connecting a service to an
+// Agent Space lets DevOps Agent investigate the service's resilience test runs and
+// attach its analysis to the results. Include this block with an Agent Space
+// Amazon Resource Name (ARN) to connect or reconnect the service to an Agent
+// Space. Include it without an Agent Space ARN to disconnect the service. Omit it
+// to leave the existing linkage unchanged.
+type DevOpsAgentConfiguration struct {
+
+	// The ARN of the DevOps Agent Agent Space to link to this service.
+	AgentSpaceArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DevOpsAgentConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DevOpsAgentConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DevOpsAgentConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgentSpaceArn != nil {
+		s.WriteString(schemas.DevOpsAgentConfiguration_agentSpaceArn, *v.AgentSpaceArn)
+	}
+}
+func (v *DevOpsAgentConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DevOpsAgentConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DevOpsAgentConfiguration_agentSpaceArn:
+			v.AgentSpaceArn = new(string)
+			return d.ReadString(schemas.DevOpsAgentConfiguration_agentSpaceArn, v.AgentSpaceArn)
+		}
+		return nil
+	})
+}
+
+// The current DevOps Agent integration state for a service. Read operations
+// return this state.
+type DevOpsAgentConfigurationView struct {
+
+	// The ARN of the linked DevOps Agent Agent Space.
+	AgentSpaceArn *string
+
+	// The identifier of the linked DevOps Agent Agent Space.
+	AgentSpaceId *string
+
+	// The timestamp when the service successfully connected to the DevOps Agent Agent
+	// Space.
+	ConnectedAt *time.Time
+
+	// The URL of the DevOps Agent Operator App for the linked Agent Space. This URL
+	// is present when the connection status is CONNECTED.
+	OperatorAppUrl *string
+
+	// The AWS Region of the linked DevOps Agent Agent Space.
+	Region *string
+
+	// The connection status of the DevOps Agent integration for this service. Valid
+	// values:
+	//
+	//   - CONNECTING - The service is being connected to the Agent Space.
+	//
+	//   - CONNECTED - The service is connected to the Agent Space.
+	//
+	//   - DISCONNECTED - The service is not connected to an Agent Space.
+	//
+	//   - FAILED - The connection attempt failed. See statusReason for details.
+	Status DevOpsAgentConnectionStatus
+
+	// A human-readable explanation of the current connection status. This field
+	// explains the status when the connection fails.
+	StatusReason *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DevOpsAgentConfigurationView) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DevOpsAgentConfigurationView)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DevOpsAgentConfigurationView) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgentSpaceArn != nil {
+		s.WriteString(schemas.DevOpsAgentConfigurationView_agentSpaceArn, *v.AgentSpaceArn)
+	}
+	if v.AgentSpaceId != nil {
+		s.WriteString(schemas.DevOpsAgentConfigurationView_agentSpaceId, *v.AgentSpaceId)
+	}
+	if v.ConnectedAt != nil {
+		s.WriteTime(schemas.DevOpsAgentConfigurationView_connectedAt, *v.ConnectedAt)
+	}
+	if v.OperatorAppUrl != nil {
+		s.WriteString(schemas.DevOpsAgentConfigurationView_operatorAppUrl, *v.OperatorAppUrl)
+	}
+	if v.Region != nil {
+		s.WriteString(schemas.DevOpsAgentConfigurationView_region, *v.Region)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.DevOpsAgentConfigurationView_status, string(v.Status))
+	}
+	if v.StatusReason != nil {
+		s.WriteString(schemas.DevOpsAgentConfigurationView_statusReason, *v.StatusReason)
+	}
+}
+func (v *DevOpsAgentConfigurationView) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DevOpsAgentConfigurationView, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DevOpsAgentConfigurationView_agentSpaceArn:
+			v.AgentSpaceArn = new(string)
+			return d.ReadString(schemas.DevOpsAgentConfigurationView_agentSpaceArn, v.AgentSpaceArn)
+		case schemas.DevOpsAgentConfigurationView_agentSpaceId:
+			v.AgentSpaceId = new(string)
+			return d.ReadString(schemas.DevOpsAgentConfigurationView_agentSpaceId, v.AgentSpaceId)
+		case schemas.DevOpsAgentConfigurationView_connectedAt:
+			v.ConnectedAt = new(time.Time)
+			return d.ReadTime(schemas.DevOpsAgentConfigurationView_connectedAt, v.ConnectedAt)
+		case schemas.DevOpsAgentConfigurationView_operatorAppUrl:
+			v.OperatorAppUrl = new(string)
+			return d.ReadString(schemas.DevOpsAgentConfigurationView_operatorAppUrl, v.OperatorAppUrl)
+		case schemas.DevOpsAgentConfigurationView_region:
+			v.Region = new(string)
+			return d.ReadString(schemas.DevOpsAgentConfigurationView_region, v.Region)
+		case schemas.DevOpsAgentConfigurationView_status:
+			var ev string
+			if err := d.ReadString(schemas.DevOpsAgentConfigurationView_status, &ev); err != nil {
+				return err
+			}
+			v.Status = DevOpsAgentConnectionStatus(ev)
+			return nil
+		case schemas.DevOpsAgentConfigurationView_statusReason:
+			v.StatusReason = new(string)
+			return d.ReadString(schemas.DevOpsAgentConfigurationView_statusReason, v.StatusReason)
+		}
+		return nil
+	})
+}
+
+// The result when DevOps Agent investigates a resilience test run. The verdict is
+// advisory and builds on the test run's own result, which remains authoritative.
+type DevOpsAgentInvestigation struct {
+
+	// The confidence level of the verdict. Valid values:
+	//
+	//   - HIGH - The verdict is highly reliable.
+	//
+	//   - MEDIUM - The verdict has moderate reliability.
+	//
+	//   - LOW - The verdict has low reliability.
+	Confidence DevOpsAgentConfidence
+
+	// A deep link to the interactive DevOps Agent investigation session.
+	DeepLink *string
+
+	// The lifecycle status of the investigation. Valid values:
+	//
+	//   - PENDING - The investigation has been created but has not started.
+	//
+	//   - IN_PROGRESS - The investigation is running.
+	//
+	//   - COMPLETED - The investigation finished successfully.
+	//
+	//   - FAILED - The investigation failed to complete.
+	//
+	//   - TIMED_OUT - The investigation did not complete within the allotted time.
+	//
+	//   - CANCELED - The investigation was canceled.
+	Status DevOpsAgentInvestigationStatus
+
+	// The DevOps Agent analysis summary for the investigation.
+	Summary *string
+
+	// The investigation verdict. Valid values:
+	//
+	//   - PASS - The resilience test run passed.
+	//
+	//   - FAIL - The resilience test run failed.
+	//
+	//   - INCONCLUSIVE - The investigation could not determine a clear outcome.
+	Verdict DevOpsAgentVerdict
+
+	noSmithyDocumentSerde
+}
+
+func (v *DevOpsAgentInvestigation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DevOpsAgentInvestigation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DevOpsAgentInvestigation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Confidence != "" {
+		s.WriteString(schemas.DevOpsAgentInvestigation_confidence, string(v.Confidence))
+	}
+	if v.DeepLink != nil {
+		s.WriteString(schemas.DevOpsAgentInvestigation_deepLink, *v.DeepLink)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.DevOpsAgentInvestigation_status, string(v.Status))
+	}
+	if v.Summary != nil {
+		s.WriteString(schemas.DevOpsAgentInvestigation_summary, *v.Summary)
+	}
+	if v.Verdict != "" {
+		s.WriteString(schemas.DevOpsAgentInvestigation_verdict, string(v.Verdict))
+	}
+}
+func (v *DevOpsAgentInvestigation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DevOpsAgentInvestigation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DevOpsAgentInvestigation_confidence:
+			var ev string
+			if err := d.ReadString(schemas.DevOpsAgentInvestigation_confidence, &ev); err != nil {
+				return err
+			}
+			v.Confidence = DevOpsAgentConfidence(ev)
+			return nil
+		case schemas.DevOpsAgentInvestigation_deepLink:
+			v.DeepLink = new(string)
+			return d.ReadString(schemas.DevOpsAgentInvestigation_deepLink, v.DeepLink)
+		case schemas.DevOpsAgentInvestigation_status:
+			var ev string
+			if err := d.ReadString(schemas.DevOpsAgentInvestigation_status, &ev); err != nil {
+				return err
+			}
+			v.Status = DevOpsAgentInvestigationStatus(ev)
+			return nil
+		case schemas.DevOpsAgentInvestigation_summary:
+			v.Summary = new(string)
+			return d.ReadString(schemas.DevOpsAgentInvestigation_summary, v.Summary)
+		case schemas.DevOpsAgentInvestigation_verdict:
+			var ev string
+			if err := d.ReadString(schemas.DevOpsAgentInvestigation_verdict, &ev); err != nil {
+				return err
+			}
+			v.Verdict = DevOpsAgentVerdict(ev)
+			return nil
 		}
 		return nil
 	})
@@ -1205,8 +1452,12 @@ func (v *EksLabelSelector) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *EksLabelSelector) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeEksLabelSelectorRequirementList(s, schemas.EksLabelSelector_matchExpressions, v.MatchExpressions)
-	serializeEksLabelMap(s, schemas.EksLabelSelector_matchLabels, v.MatchLabels)
+	if v.MatchExpressions != nil {
+		serializeEksLabelSelectorRequirementList(s, schemas.EksLabelSelector_matchExpressions, v.MatchExpressions)
+	}
+	if v.MatchLabels != nil {
+		serializeEksLabelMap(s, schemas.EksLabelSelector_matchLabels, v.MatchLabels)
+	}
 }
 func (v *EksLabelSelector) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.EksLabelSelector, func(s *smithy.Schema) error {
@@ -1254,7 +1505,9 @@ func (v *EksLabelSelectorRequirement) SerializeMembers(s smithy.ShapeSerializer)
 	if v.Operator != "" {
 		s.WriteString(schemas.EksLabelSelectorRequirement_operator, string(v.Operator))
 	}
-	serializeEksLabelValueList(s, schemas.EksLabelSelectorRequirement_values, v.Values)
+	if v.Values != nil {
+		serializeEksLabelValueList(s, schemas.EksLabelSelectorRequirement_values, v.Values)
+	}
 }
 func (v *EksLabelSelectorRequirement) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.EksLabelSelectorRequirement, func(s *smithy.Schema) error {
@@ -1312,7 +1565,9 @@ func (v *EksSource) SerializeMembers(s smithy.ShapeSerializer) {
 		v.LabelSelector.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeEksNamespaceList(s, schemas.EksSource_namespaces, v.Namespaces)
+	if v.Namespaces != nil {
+		serializeEksNamespaceList(s, schemas.EksSource_namespaces, v.Namespaces)
+	}
 }
 func (v *EksSource) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.EksSource, func(s *smithy.Schema) error {
@@ -1485,6 +1740,331 @@ func (v *FailedReportOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Defines the settings of the failure mode assessment recency signal.
+type FailureModeAssessmentRecencySignal struct {
+
+	// The number of days after which the latest assessment counts as stale, from 1 to
+	// 90.
+	StalenessThresholdDays *int32
+
+	// The enablement status of the signal.
+	Status EnablementStatus
+
+	// The weight of the signal in the resilience score.
+	Weight *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *FailureModeAssessmentRecencySignal) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FailureModeAssessmentRecencySignal)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FailureModeAssessmentRecencySignal) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.StalenessThresholdDays != nil {
+		s.WriteInt32(schemas.FailureModeAssessmentRecencySignal_stalenessThresholdDays, *v.StalenessThresholdDays)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.FailureModeAssessmentRecencySignal_status, string(v.Status))
+	}
+	if v.Weight != nil {
+		s.WriteInt32(schemas.FailureModeAssessmentRecencySignal_weight, *v.Weight)
+	}
+}
+func (v *FailureModeAssessmentRecencySignal) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FailureModeAssessmentRecencySignal, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FailureModeAssessmentRecencySignal_stalenessThresholdDays:
+			v.StalenessThresholdDays = new(int32)
+			return d.ReadInt32(schemas.FailureModeAssessmentRecencySignal_stalenessThresholdDays, v.StalenessThresholdDays)
+		case schemas.FailureModeAssessmentRecencySignal_status:
+			var ev string
+			if err := d.ReadString(schemas.FailureModeAssessmentRecencySignal_status, &ev); err != nil {
+				return err
+			}
+			v.Status = EnablementStatus(ev)
+			return nil
+		case schemas.FailureModeAssessmentRecencySignal_weight:
+			v.Weight = new(int32)
+			return d.ReadInt32(schemas.FailureModeAssessmentRecencySignal_weight, v.Weight)
+		}
+		return nil
+	})
+}
+
+// Contains the settings of the signals that use failure mode assessment results.
+type FailureModeAssessmentSignals struct {
+
+	// The settings of the failure mode assessment recency signal.
+	FailureModeAssessmentRecency *FailureModeAssessmentRecencySignal
+
+	// The settings of the failure mode finding resolution rate signal.
+	FailureModeFindingResolutionRate *FailureModeFindingResolutionRateSignal
+
+	// The settings of the failure mode finding severity signal.
+	FailureModeFindingSeverity *FailureModeFindingSeveritySignal
+
+	// The settings of the policy achievability signal.
+	PolicyAchievability *PolicyAchievabilitySignal
+
+	noSmithyDocumentSerde
+}
+
+func (v *FailureModeAssessmentSignals) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FailureModeAssessmentSignals)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FailureModeAssessmentSignals) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FailureModeAssessmentRecency != nil {
+		s.WriteStruct(schemas.FailureModeAssessmentSignals_failureModeAssessmentRecency)
+		v.FailureModeAssessmentRecency.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.FailureModeFindingResolutionRate != nil {
+		s.WriteStruct(schemas.FailureModeAssessmentSignals_failureModeFindingResolutionRate)
+		v.FailureModeFindingResolutionRate.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.FailureModeFindingSeverity != nil {
+		s.WriteStruct(schemas.FailureModeAssessmentSignals_failureModeFindingSeverity)
+		v.FailureModeFindingSeverity.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PolicyAchievability != nil {
+		s.WriteStruct(schemas.FailureModeAssessmentSignals_policyAchievability)
+		v.PolicyAchievability.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *FailureModeAssessmentSignals) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FailureModeAssessmentSignals, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FailureModeAssessmentSignals_failureModeAssessmentRecency:
+			v.FailureModeAssessmentRecency = &FailureModeAssessmentRecencySignal{}
+			return v.FailureModeAssessmentRecency.Deserialize(d)
+		case schemas.FailureModeAssessmentSignals_failureModeFindingResolutionRate:
+			v.FailureModeFindingResolutionRate = &FailureModeFindingResolutionRateSignal{}
+			return v.FailureModeFindingResolutionRate.Deserialize(d)
+		case schemas.FailureModeAssessmentSignals_failureModeFindingSeverity:
+			v.FailureModeFindingSeverity = &FailureModeFindingSeveritySignal{}
+			return v.FailureModeFindingSeverity.Deserialize(d)
+		case schemas.FailureModeAssessmentSignals_policyAchievability:
+			v.PolicyAchievability = &PolicyAchievabilitySignal{}
+			return v.PolicyAchievability.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Contains the data behind the failure mode finding resolution rate signal.
+type FailureModeFindingResolutionRateDetails struct {
+
+	// The number of open findings that the signal counted.
+	OpenFindingCount *int32
+
+	// The number of resolved findings that the signal counted.
+	ResolvedFindingCount *int32
+
+	// The total number of days that those findings have been open, counted when the
+	// score was calculated.
+	TotalOpenDays *int32
+
+	// The total number of days that your team took to resolve those findings.
+	TotalResolutionDays *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *FailureModeFindingResolutionRateDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FailureModeFindingResolutionRateDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FailureModeFindingResolutionRateDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.OpenFindingCount != nil {
+		s.WriteInt32(schemas.FailureModeFindingResolutionRateDetails_openFindingCount, *v.OpenFindingCount)
+	}
+	if v.ResolvedFindingCount != nil {
+		s.WriteInt32(schemas.FailureModeFindingResolutionRateDetails_resolvedFindingCount, *v.ResolvedFindingCount)
+	}
+	if v.TotalOpenDays != nil {
+		s.WriteInt32(schemas.FailureModeFindingResolutionRateDetails_totalOpenDays, *v.TotalOpenDays)
+	}
+	if v.TotalResolutionDays != nil {
+		s.WriteInt32(schemas.FailureModeFindingResolutionRateDetails_totalResolutionDays, *v.TotalResolutionDays)
+	}
+}
+func (v *FailureModeFindingResolutionRateDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FailureModeFindingResolutionRateDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FailureModeFindingResolutionRateDetails_openFindingCount:
+			v.OpenFindingCount = new(int32)
+			return d.ReadInt32(schemas.FailureModeFindingResolutionRateDetails_openFindingCount, v.OpenFindingCount)
+		case schemas.FailureModeFindingResolutionRateDetails_resolvedFindingCount:
+			v.ResolvedFindingCount = new(int32)
+			return d.ReadInt32(schemas.FailureModeFindingResolutionRateDetails_resolvedFindingCount, v.ResolvedFindingCount)
+		case schemas.FailureModeFindingResolutionRateDetails_totalOpenDays:
+			v.TotalOpenDays = new(int32)
+			return d.ReadInt32(schemas.FailureModeFindingResolutionRateDetails_totalOpenDays, v.TotalOpenDays)
+		case schemas.FailureModeFindingResolutionRateDetails_totalResolutionDays:
+			v.TotalResolutionDays = new(int32)
+			return d.ReadInt32(schemas.FailureModeFindingResolutionRateDetails_totalResolutionDays, v.TotalResolutionDays)
+		}
+		return nil
+	})
+}
+
+// Defines the settings of the failure mode finding resolution rate signal.
+type FailureModeFindingResolutionRateSignal struct {
+
+	// The target average number of days to resolve a finding, from 1 to 90.
+	ResolutionTargetDays *int32
+
+	// The enablement status of the signal.
+	Status EnablementStatus
+
+	// The weight of the signal in the resilience score.
+	Weight *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *FailureModeFindingResolutionRateSignal) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FailureModeFindingResolutionRateSignal)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FailureModeFindingResolutionRateSignal) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ResolutionTargetDays != nil {
+		s.WriteInt32(schemas.FailureModeFindingResolutionRateSignal_resolutionTargetDays, *v.ResolutionTargetDays)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.FailureModeFindingResolutionRateSignal_status, string(v.Status))
+	}
+	if v.Weight != nil {
+		s.WriteInt32(schemas.FailureModeFindingResolutionRateSignal_weight, *v.Weight)
+	}
+}
+func (v *FailureModeFindingResolutionRateSignal) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FailureModeFindingResolutionRateSignal, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FailureModeFindingResolutionRateSignal_resolutionTargetDays:
+			v.ResolutionTargetDays = new(int32)
+			return d.ReadInt32(schemas.FailureModeFindingResolutionRateSignal_resolutionTargetDays, v.ResolutionTargetDays)
+		case schemas.FailureModeFindingResolutionRateSignal_status:
+			var ev string
+			if err := d.ReadString(schemas.FailureModeFindingResolutionRateSignal_status, &ev); err != nil {
+				return err
+			}
+			v.Status = EnablementStatus(ev)
+			return nil
+		case schemas.FailureModeFindingResolutionRateSignal_weight:
+			v.Weight = new(int32)
+			return d.ReadInt32(schemas.FailureModeFindingResolutionRateSignal_weight, v.Weight)
+		}
+		return nil
+	})
+}
+
+// Contains the data behind the failure mode finding severity signal.
+type FailureModeFindingSeverityDetails struct {
+
+	// The number of open high severity findings.
+	OpenHighFindingCount *int32
+
+	// The number of open low severity findings.
+	OpenLowFindingCount *int32
+
+	// The number of open medium severity findings.
+	OpenMediumFindingCount *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *FailureModeFindingSeverityDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FailureModeFindingSeverityDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FailureModeFindingSeverityDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.OpenHighFindingCount != nil {
+		s.WriteInt32(schemas.FailureModeFindingSeverityDetails_openHighFindingCount, *v.OpenHighFindingCount)
+	}
+	if v.OpenLowFindingCount != nil {
+		s.WriteInt32(schemas.FailureModeFindingSeverityDetails_openLowFindingCount, *v.OpenLowFindingCount)
+	}
+	if v.OpenMediumFindingCount != nil {
+		s.WriteInt32(schemas.FailureModeFindingSeverityDetails_openMediumFindingCount, *v.OpenMediumFindingCount)
+	}
+}
+func (v *FailureModeFindingSeverityDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FailureModeFindingSeverityDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FailureModeFindingSeverityDetails_openHighFindingCount:
+			v.OpenHighFindingCount = new(int32)
+			return d.ReadInt32(schemas.FailureModeFindingSeverityDetails_openHighFindingCount, v.OpenHighFindingCount)
+		case schemas.FailureModeFindingSeverityDetails_openLowFindingCount:
+			v.OpenLowFindingCount = new(int32)
+			return d.ReadInt32(schemas.FailureModeFindingSeverityDetails_openLowFindingCount, v.OpenLowFindingCount)
+		case schemas.FailureModeFindingSeverityDetails_openMediumFindingCount:
+			v.OpenMediumFindingCount = new(int32)
+			return d.ReadInt32(schemas.FailureModeFindingSeverityDetails_openMediumFindingCount, v.OpenMediumFindingCount)
+		}
+		return nil
+	})
+}
+
+// Defines the settings of the failure mode finding severity signal.
+type FailureModeFindingSeveritySignal struct {
+
+	// The enablement status of the signal.
+	Status EnablementStatus
+
+	// The weight of the signal in the resilience score.
+	Weight *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *FailureModeFindingSeveritySignal) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FailureModeFindingSeveritySignal)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FailureModeFindingSeveritySignal) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Status != "" {
+		s.WriteString(schemas.FailureModeFindingSeveritySignal_status, string(v.Status))
+	}
+	if v.Weight != nil {
+		s.WriteInt32(schemas.FailureModeFindingSeveritySignal_weight, *v.Weight)
+	}
+}
+func (v *FailureModeFindingSeveritySignal) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FailureModeFindingSeveritySignal, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FailureModeFindingSeveritySignal_status:
+			var ev string
+			if err := d.ReadString(schemas.FailureModeFindingSeveritySignal_status, &ev); err != nil {
+				return err
+			}
+			v.Status = EnablementStatus(ev)
+			return nil
+		case schemas.FailureModeFindingSeveritySignal_weight:
+			v.Weight = new(int32)
+			return d.ReadInt32(schemas.FailureModeFindingSeveritySignal_weight, v.Weight)
+		}
+		return nil
+	})
+}
+
 // Represents a resilience finding from a failure mode assessment.
 type Finding struct {
 
@@ -1502,6 +2082,10 @@ type Finding struct {
 
 	// Infrastructure and code recommendations to address the finding.
 	InfrastructureAndCodeRecommendations []InfrastructureAndCodeRecommendation
+
+	// A deep link to an interactive DevOps Agent investigation seeded with this
+	// finding. This value is null until DevOps Agent creates an investigation.
+	InvestigationDeepLink *string
 
 	// The name of the finding.
 	Name *string
@@ -1552,25 +2136,36 @@ func (v *Finding) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FindingId != nil {
 		s.WriteString(schemas.Finding_findingId, *v.FindingId)
 	}
-	serializeInfrastructureAndCodeRecommendationsList(s, schemas.Finding_infrastructureAndCodeRecommendations, v.InfrastructureAndCodeRecommendations)
+	if v.InfrastructureAndCodeRecommendations != nil {
+		serializeInfrastructureAndCodeRecommendationsList(s, schemas.Finding_infrastructureAndCodeRecommendations, v.InfrastructureAndCodeRecommendations)
+	}
+	if v.InvestigationDeepLink != nil {
+		s.WriteString(schemas.Finding_investigationDeepLink, *v.InvestigationDeepLink)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.Finding_name, *v.Name)
 	}
-	serializeObservabilityRecommendationsList(s, schemas.Finding_observabilityRecommendations, v.ObservabilityRecommendations)
+	if v.ObservabilityRecommendations != nil {
+		serializeObservabilityRecommendationsList(s, schemas.Finding_observabilityRecommendations, v.ObservabilityRecommendations)
+	}
 	if v.PolicyComponent != "" {
 		s.WriteString(schemas.Finding_policyComponent, string(v.PolicyComponent))
 	}
 	if v.Reasoning != nil {
 		s.WriteString(schemas.Finding_reasoning, *v.Reasoning)
 	}
-	serializeFunctionsList(s, schemas.Finding_serviceFunctions, v.ServiceFunctions)
+	if v.ServiceFunctions != nil {
+		serializeFunctionsList(s, schemas.Finding_serviceFunctions, v.ServiceFunctions)
+	}
 	if v.Severity != "" {
 		s.WriteString(schemas.Finding_severity, string(v.Severity))
 	}
 	if v.Status != "" {
 		s.WriteString(schemas.Finding_status, string(v.Status))
 	}
-	serializeTestingRecommendationsList(s, schemas.Finding_testingRecommendations, v.TestingRecommendations)
+	if v.TestingRecommendations != nil {
+		serializeTestingRecommendationsList(s, schemas.Finding_testingRecommendations, v.TestingRecommendations)
+	}
 	if v.UpdatedAt != nil {
 		s.WriteTime(schemas.Finding_updatedAt, *v.UpdatedAt)
 	}
@@ -1596,6 +2191,9 @@ func (v *Finding) Deserialize(d smithy.ShapeDeserializer) error {
 			return d.ReadString(schemas.Finding_findingId, v.FindingId)
 		case schemas.Finding_infrastructureAndCodeRecommendations:
 			return deserializeInfrastructureAndCodeRecommendationsList(d, schemas.Finding_infrastructureAndCodeRecommendations, &v.InfrastructureAndCodeRecommendations)
+		case schemas.Finding_investigationDeepLink:
+			v.InvestigationDeepLink = new(string)
+			return d.ReadString(schemas.Finding_investigationDeepLink, v.InvestigationDeepLink)
 		case schemas.Finding_name:
 			v.Name = new(string)
 			return d.ReadString(schemas.Finding_name, v.Name)
@@ -1649,6 +2247,10 @@ type FindingSummary struct {
 	// The unique identifier of the finding.
 	FindingId *string
 
+	// A deep link to an interactive DevOps Agent investigation seeded with this
+	// finding. This value is null until DevOps Agent creates an investigation.
+	InvestigationDeepLink *string
+
 	// The name of the finding.
 	Name *string
 
@@ -1686,6 +2288,9 @@ func (v *FindingSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FindingId != nil {
 		s.WriteString(schemas.FindingSummary_findingId, *v.FindingId)
 	}
+	if v.InvestigationDeepLink != nil {
+		s.WriteString(schemas.FindingSummary_investigationDeepLink, *v.InvestigationDeepLink)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.FindingSummary_name, *v.Name)
 	}
@@ -1721,6 +2326,9 @@ func (v *FindingSummary) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.FindingSummary_findingId:
 			v.FindingId = new(string)
 			return d.ReadString(schemas.FindingSummary_findingId, v.FindingId)
+		case schemas.FindingSummary_investigationDeepLink:
+			v.InvestigationDeepLink = new(string)
+			return d.ReadString(schemas.FindingSummary_investigationDeepLink, v.InvestigationDeepLink)
 		case schemas.FindingSummary_name:
 			v.Name = new(string)
 			return d.ReadString(schemas.FindingSummary_name, v.Name)
@@ -1772,7 +2380,9 @@ func (v *InfrastructureAndCodeRecommendation) Serialize(s smithy.ShapeSerializer
 }
 
 func (v *InfrastructureAndCodeRecommendation) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSuggestedChangesList(s, schemas.InfrastructureAndCodeRecommendation_suggestedChanges, v.SuggestedChanges)
+	if v.SuggestedChanges != nil {
+		serializeSuggestedChangesList(s, schemas.InfrastructureAndCodeRecommendation_suggestedChanges, v.SuggestedChanges)
+	}
 }
 func (v *InfrastructureAndCodeRecommendation) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.InfrastructureAndCodeRecommendation, func(s *smithy.Schema) error {
@@ -1888,7 +2498,9 @@ func (v *InputSourceSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.InputSourceId != nil {
 		s.WriteString(schemas.InputSourceSummary_inputSourceId, *v.InputSourceId)
 	}
-	serializeResourceTagList(s, schemas.InputSourceSummary_resourceTags, v.ResourceTags)
+	if v.ResourceTags != nil {
+		serializeResourceTagList(s, schemas.InputSourceSummary_resourceTags, v.ResourceTags)
+	}
 	if v.TfStateFileUrl != nil {
 		s.WriteString(schemas.InputSourceSummary_tfStateFileUrl, *v.TfStateFileUrl)
 	}
@@ -2210,7 +2822,9 @@ func (v *ObservabilityRecommendation) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ObservabilityRecommendation) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSuggestedChangesList(s, schemas.ObservabilityRecommendation_suggestedChanges, v.SuggestedChanges)
+	if v.SuggestedChanges != nil {
+		serializeSuggestedChangesList(s, schemas.ObservabilityRecommendation_suggestedChanges, v.SuggestedChanges)
+	}
 }
 func (v *ObservabilityRecommendation) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ObservabilityRecommendation, func(s *smithy.Schema) error {
@@ -2243,7 +2857,9 @@ func (v *PermissionModel) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *PermissionModel) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCrossAccountRoleList(s, schemas.PermissionModel_crossAccountRoles, v.CrossAccountRoles)
+	if v.CrossAccountRoles != nil {
+		serializeCrossAccountRoleList(s, schemas.PermissionModel_crossAccountRoles, v.CrossAccountRoles)
+	}
 	if v.InvokerRoleName != nil {
 		s.WriteString(schemas.PermissionModel_invokerRoleName, *v.InvokerRoleName)
 	}
@@ -2365,7 +2981,9 @@ func (v *Policy) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SharingEnabled != nil {
 		s.WriteBool(schemas.Policy_sharingEnabled, *v.SharingEnabled)
 	}
-	serializeTagMap(s, schemas.Policy_tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.Policy_tags, v.Tags)
+	}
 	if v.UpdatedAt != nil {
 		s.WriteTime(schemas.Policy_updatedAt, *v.UpdatedAt)
 	}
@@ -2414,6 +3032,50 @@ func (v *Policy) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Policy_updatedAt:
 			v.UpdatedAt = new(time.Time)
 			return d.ReadTime(schemas.Policy_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// Defines the settings of the policy achievability signal.
+type PolicyAchievabilitySignal struct {
+
+	// The enablement status of the signal.
+	Status EnablementStatus
+
+	// The weight of the signal in the resilience score.
+	Weight *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *PolicyAchievabilitySignal) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PolicyAchievabilitySignal)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PolicyAchievabilitySignal) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Status != "" {
+		s.WriteString(schemas.PolicyAchievabilitySignal_status, string(v.Status))
+	}
+	if v.Weight != nil {
+		s.WriteInt32(schemas.PolicyAchievabilitySignal_weight, *v.Weight)
+	}
+}
+func (v *PolicyAchievabilitySignal) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PolicyAchievabilitySignal, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PolicyAchievabilitySignal_status:
+			var ev string
+			if err := d.ReadString(schemas.PolicyAchievabilitySignal_status, &ev); err != nil {
+				return err
+			}
+			v.Status = EnablementStatus(ev)
+			return nil
+		case schemas.PolicyAchievabilitySignal_weight:
+			v.Weight = new(int32)
+			return d.ReadInt32(schemas.PolicyAchievabilitySignal_weight, v.Weight)
 		}
 		return nil
 	})
@@ -2660,7 +3322,9 @@ func (v *PolicyEventDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Description != nil {
 		s.WriteString(schemas.PolicyEventDetails_description, *v.Description)
 	}
-	serializePolicyEventMetadata(s, schemas.PolicyEventDetails_eventMetadata, v.EventMetadata)
+	if v.EventMetadata != nil {
+		serializePolicyEventMetadata(s, schemas.PolicyEventDetails_eventMetadata, v.EventMetadata)
+	}
 	if v.Title != nil {
 		s.WriteString(schemas.PolicyEventDetails_title, *v.Title)
 	}
@@ -3016,7 +3680,9 @@ func (v *QueryRange) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *QueryRange) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeQueryDataPointList(s, schemas.QueryRange_dataPoints, v.DataPoints)
+	if v.DataPoints != nil {
+		serializeQueryDataPointList(s, schemas.QueryRange_dataPoints, v.DataPoints)
+	}
 	if v.EndTime != nil {
 		s.WriteTime(schemas.QueryRange_endTime, *v.EndTime)
 	}
@@ -3098,7 +3764,9 @@ func (v *ReportGenerationResult) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreatedAt != nil {
 		s.WriteTime(schemas.ReportGenerationResult_createdAt, *v.CreatedAt)
 	}
-	serializeReportOutput(s, schemas.ReportGenerationResult_reportOutput, v.ReportOutput)
+	if v.ReportOutput != nil {
+		serializeReportOutput(s, schemas.ReportGenerationResult_reportOutput, v.ReportOutput)
+	}
 	if v.ReportType != "" {
 		s.WriteString(schemas.ReportGenerationResult_reportType, string(v.ReportType))
 	}
@@ -3224,6 +3892,135 @@ func (v *ReportOutputConfigurationMemberS3) Deserialize(d smithy.ShapeDeserializ
 	return v.Value.Deserialize(d)
 }
 
+// Contains the resilience score of a service and the signals behind it.
+type ResilienceScore struct {
+
+	// The band that the resilience score falls into.
+	Band ScoreBand
+
+	// The resilience score of the service, from 0 to 100.
+	Score *float64
+
+	// The signals that make up the resilience score.
+	Signals []ScoreSignal
+
+	noSmithyDocumentSerde
+}
+
+func (v *ResilienceScore) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResilienceScore)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResilienceScore) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Band != "" {
+		s.WriteString(schemas.ResilienceScore_band, string(v.Band))
+	}
+	if v.Score != nil {
+		s.WriteFloat64(schemas.ResilienceScore_score, *v.Score)
+	}
+	if v.Signals != nil {
+		serializeScoreSignalList(s, schemas.ResilienceScore_signals, v.Signals)
+	}
+}
+func (v *ResilienceScore) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResilienceScore, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResilienceScore_band:
+			var ev string
+			if err := d.ReadString(schemas.ResilienceScore_band, &ev); err != nil {
+				return err
+			}
+			v.Band = ScoreBand(ev)
+			return nil
+		case schemas.ResilienceScore_score:
+			v.Score = new(float64)
+			return d.ReadFloat64(schemas.ResilienceScore_score, v.Score)
+		case schemas.ResilienceScore_signals:
+			return deserializeScoreSignalList(d, schemas.ResilienceScore_signals, &v.Signals)
+		}
+		return nil
+	})
+}
+
+// Contains the resilience score of a service, without its signals.
+type ResilienceScoreSummary struct {
+
+	// The band that the resilience score falls into.
+	Band ScoreBand
+
+	// The resilience score of the service, from 0 to 100.
+	Score *float64
+
+	noSmithyDocumentSerde
+}
+
+func (v *ResilienceScoreSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResilienceScoreSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResilienceScoreSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Band != "" {
+		s.WriteString(schemas.ResilienceScoreSummary_band, string(v.Band))
+	}
+	if v.Score != nil {
+		s.WriteFloat64(schemas.ResilienceScoreSummary_score, *v.Score)
+	}
+}
+func (v *ResilienceScoreSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResilienceScoreSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResilienceScoreSummary_band:
+			var ev string
+			if err := d.ReadString(schemas.ResilienceScoreSummary_band, &ev); err != nil {
+				return err
+			}
+			v.Band = ScoreBand(ev)
+			return nil
+		case schemas.ResilienceScoreSummary_score:
+			v.Score = new(float64)
+			return d.ReadFloat64(schemas.ResilienceScoreSummary_score, v.Score)
+		}
+		return nil
+	})
+}
+
+// Contains the settings of the signals that use resilience test results.
+type ResilienceTestingSignals struct {
+
+	// The settings of the test run success rate signal.
+	TestRunSuccessRate *TestRunSuccessRateSignal
+
+	noSmithyDocumentSerde
+}
+
+func (v *ResilienceTestingSignals) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResilienceTestingSignals)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResilienceTestingSignals) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TestRunSuccessRate != nil {
+		s.WriteStruct(schemas.ResilienceTestingSignals_testRunSuccessRate)
+		v.TestRunSuccessRate.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ResilienceTestingSignals) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResilienceTestingSignals, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResilienceTestingSignals_testRunSuccessRate:
+			v.TestRunSuccessRate = &TestRunSuccessRateSignal{}
+			return v.TestRunSuccessRate.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // A single AWS resource that AWS Fault Injection Service (AWS FIS) resolved as a
 // target during a test run.
 type ResolvedTargetResource struct {
@@ -3257,7 +4054,9 @@ func (v *ResolvedTargetResource) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ResourceType != nil {
 		s.WriteString(schemas.ResolvedTargetResource_resourceType, *v.ResourceType)
 	}
-	serializeResolvedTargetInformation(s, schemas.ResolvedTargetResource_targetInformation, v.TargetInformation)
+	if v.TargetInformation != nil {
+		serializeResolvedTargetInformation(s, schemas.ResolvedTargetResource_targetInformation, v.TargetInformation)
+	}
 	if v.TargetName != nil {
 		s.WriteString(schemas.ResolvedTargetResource_targetName, *v.TargetName)
 	}
@@ -3286,11 +4085,28 @@ type Resource struct {
 	// This member is required.
 	Identifier *string
 
+	// The Availability Zone ID of the Availability Zone that hosts the resource, such
+	// as use1-az1. The Availability Zone ID is consistent across Amazon Web Services
+	// (AWS) accounts, unlike the Availability Zone name.
+	AvailabilityZoneId *string
+
+	// The name of the Availability Zone that hosts the resource, such as us-west-2a.
+	AvailabilityZoneName *string
+
 	// The AWS account ID that owns the resource.
 	AwsAccountId *string
 
 	// The AWS Region where the resource is located.
 	AwsRegion *string
+
+	// The identifier of the single parent resource that contains this resource, used
+	// to represent containment relationships in the resource topology. A resource has
+	// at most one containment parent.
+	ContainmentParentId *string
+
+	// The identifier of the logical resource group that this resource belongs to.
+	// Resources that share this identifier are managed as a single unit.
+	LogicalResourceGroupId *string
 
 	// The type of the resource.
 	ResourceType *string
@@ -3305,14 +4121,26 @@ func (v *Resource) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Resource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailabilityZoneId != nil {
+		s.WriteString(schemas.Resource_availabilityZoneId, *v.AvailabilityZoneId)
+	}
+	if v.AvailabilityZoneName != nil {
+		s.WriteString(schemas.Resource_availabilityZoneName, *v.AvailabilityZoneName)
+	}
 	if v.AwsAccountId != nil {
 		s.WriteString(schemas.Resource_awsAccountId, *v.AwsAccountId)
 	}
 	if v.AwsRegion != nil {
 		s.WriteString(schemas.Resource_awsRegion, *v.AwsRegion)
 	}
+	if v.ContainmentParentId != nil {
+		s.WriteString(schemas.Resource_containmentParentId, *v.ContainmentParentId)
+	}
 	if v.Identifier != nil {
 		s.WriteString(schemas.Resource_identifier, *v.Identifier)
+	}
+	if v.LogicalResourceGroupId != nil {
+		s.WriteString(schemas.Resource_logicalResourceGroupId, *v.LogicalResourceGroupId)
 	}
 	if v.ResourceType != nil {
 		s.WriteString(schemas.Resource_resourceType, *v.ResourceType)
@@ -3321,15 +4149,27 @@ func (v *Resource) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *Resource) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Resource, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.Resource_availabilityZoneId:
+			v.AvailabilityZoneId = new(string)
+			return d.ReadString(schemas.Resource_availabilityZoneId, v.AvailabilityZoneId)
+		case schemas.Resource_availabilityZoneName:
+			v.AvailabilityZoneName = new(string)
+			return d.ReadString(schemas.Resource_availabilityZoneName, v.AvailabilityZoneName)
 		case schemas.Resource_awsAccountId:
 			v.AwsAccountId = new(string)
 			return d.ReadString(schemas.Resource_awsAccountId, v.AwsAccountId)
 		case schemas.Resource_awsRegion:
 			v.AwsRegion = new(string)
 			return d.ReadString(schemas.Resource_awsRegion, v.AwsRegion)
+		case schemas.Resource_containmentParentId:
+			v.ContainmentParentId = new(string)
+			return d.ReadString(schemas.Resource_containmentParentId, v.ContainmentParentId)
 		case schemas.Resource_identifier:
 			v.Identifier = new(string)
 			return d.ReadString(schemas.Resource_identifier, v.Identifier)
+		case schemas.Resource_logicalResourceGroupId:
+			v.LogicalResourceGroupId = new(string)
+			return d.ReadString(schemas.Resource_logicalResourceGroupId, v.LogicalResourceGroupId)
 		case schemas.Resource_resourceType:
 			v.ResourceType = new(string)
 			return d.ReadString(schemas.Resource_resourceType, v.ResourceType)
@@ -3520,7 +4360,9 @@ func (v *ResourceTag) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Key != nil {
 		s.WriteString(schemas.ResourceTag_key, *v.Key)
 	}
-	serializeTagValueList(s, schemas.ResourceTag_values, v.Values)
+	if v.Values != nil {
+		serializeTagValueList(s, schemas.ResourceTag_values, v.Values)
+	}
 }
 func (v *ResourceTag) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ResourceTag, func(s *smithy.Schema) error {
@@ -3612,6 +4454,326 @@ func (v *S3ReportOutputConfiguration) Deserialize(d smithy.ShapeDeserializer) er
 	})
 }
 
+// Contains one signal that contributes to the resilience score.
+type ScoreSignal struct {
+
+	// The name of the signal.
+	//
+	// This member is required.
+	Name ScoreSignalName
+
+	// The status of the signal.
+	//
+	// This member is required.
+	Status ScoreSignalStatus
+
+	// The weight of the signal in the resilience score.
+	//
+	// This member is required.
+	Weight *int32
+
+	// The data behind the sub-score of the signal.
+	Details ScoreSignalDetails
+
+	// The sub-score of the signal, from 0 to 100.
+	SubScore *float64
+
+	noSmithyDocumentSerde
+}
+
+func (v *ScoreSignal) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScoreSignal)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ScoreSignal) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Details != nil {
+		serializeScoreSignalDetails(s, schemas.ScoreSignal_details, v.Details)
+	}
+	if v.Name != "" {
+		s.WriteString(schemas.ScoreSignal_name, string(v.Name))
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ScoreSignal_status, string(v.Status))
+	}
+	if v.SubScore != nil {
+		s.WriteFloat64(schemas.ScoreSignal_subScore, *v.SubScore)
+	}
+	if v.Weight != nil {
+		s.WriteInt32(schemas.ScoreSignal_weight, *v.Weight)
+	}
+}
+func (v *ScoreSignal) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ScoreSignal, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ScoreSignal_details:
+			return deserializeScoreSignalDetails(d, schemas.ScoreSignal_details, &v.Details)
+		case schemas.ScoreSignal_name:
+			var ev string
+			if err := d.ReadString(schemas.ScoreSignal_name, &ev); err != nil {
+				return err
+			}
+			v.Name = ScoreSignalName(ev)
+			return nil
+		case schemas.ScoreSignal_status:
+			var ev string
+			if err := d.ReadString(schemas.ScoreSignal_status, &ev); err != nil {
+				return err
+			}
+			v.Status = ScoreSignalStatus(ev)
+			return nil
+		case schemas.ScoreSignal_subScore:
+			v.SubScore = new(float64)
+			return d.ReadFloat64(schemas.ScoreSignal_subScore, v.SubScore)
+		case schemas.ScoreSignal_weight:
+			v.Weight = new(int32)
+			return d.ReadInt32(schemas.ScoreSignal_weight, v.Weight)
+		}
+		return nil
+	})
+}
+
+// Contains the data behind the sub-score of a signal.
+//
+// The following types satisfy this interface:
+//
+//	ScoreSignalDetailsMemberFailureModeFindingResolutionRate
+//	ScoreSignalDetailsMemberFailureModeFindingSeverity
+//	ScoreSignalDetailsMemberTestRunSuccessRate
+type ScoreSignalDetails interface {
+	isScoreSignalDetails()
+}
+
+// The data behind the failure mode finding resolution rate signal.
+type ScoreSignalDetailsMemberFailureModeFindingResolutionRate struct {
+	Value FailureModeFindingResolutionRateDetails
+
+	noSmithyDocumentSerde
+}
+
+func (*ScoreSignalDetailsMemberFailureModeFindingResolutionRate) isScoreSignalDetails() {}
+func (v *ScoreSignalDetailsMemberFailureModeFindingResolutionRate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScoreSignalDetails_failureModeFindingResolutionRate)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ScoreSignalDetailsMemberFailureModeFindingResolutionRate) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The data behind the failure mode finding severity signal.
+type ScoreSignalDetailsMemberFailureModeFindingSeverity struct {
+	Value FailureModeFindingSeverityDetails
+
+	noSmithyDocumentSerde
+}
+
+func (*ScoreSignalDetailsMemberFailureModeFindingSeverity) isScoreSignalDetails() {}
+func (v *ScoreSignalDetailsMemberFailureModeFindingSeverity) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScoreSignalDetails_failureModeFindingSeverity)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ScoreSignalDetailsMemberFailureModeFindingSeverity) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The data behind the test run success rate signal.
+type ScoreSignalDetailsMemberTestRunSuccessRate struct {
+	Value TestRunSuccessRateDetails
+
+	noSmithyDocumentSerde
+}
+
+func (*ScoreSignalDetailsMemberTestRunSuccessRate) isScoreSignalDetails() {}
+func (v *ScoreSignalDetailsMemberTestRunSuccessRate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScoreSignalDetails_testRunSuccessRate)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ScoreSignalDetailsMemberTestRunSuccessRate) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Contains the score thresholds that map a resilience score to a band.
+type ScoreThresholds struct {
+
+	// The lowest score, from 0 to 100, in the FAIR band.
+	Fair *int32
+
+	// The lowest score, from 0 to 100, in the GOOD band.
+	Good *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *ScoreThresholds) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScoreThresholds)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ScoreThresholds) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Fair != nil {
+		s.WriteInt32(schemas.ScoreThresholds_fair, *v.Fair)
+	}
+	if v.Good != nil {
+		s.WriteInt32(schemas.ScoreThresholds_good, *v.Good)
+	}
+}
+func (v *ScoreThresholds) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ScoreThresholds, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ScoreThresholds_fair:
+			v.Fair = new(int32)
+			return d.ReadInt32(schemas.ScoreThresholds_fair, v.Fair)
+		case schemas.ScoreThresholds_good:
+			v.Good = new(int32)
+			return d.ReadInt32(schemas.ScoreThresholds_good, v.Good)
+		}
+		return nil
+	})
+}
+
+// Contains the resilience scoring configuration of an account.
+type ScoringConfiguration struct {
+
+	// The enablement status of scoring for the account.
+	//
+	// This member is required.
+	Status EnablementStatus
+
+	// The scope of the scoring configuration.
+	Scope ScoringConfigurationScope
+
+	// The score thresholds that define the score bands.
+	ScoreThresholds *ScoreThresholds
+
+	// The settings of the signals that contribute to the resilience score.
+	Signals *ScoringSignals
+
+	// The source of the active scoring configuration.
+	Source ScoringConfigurationSource
+
+	// The timestamp when the configuration was last updated.
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *ScoringConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScoringConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ScoringConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Scope != "" {
+		s.WriteString(schemas.ScoringConfiguration_scope, string(v.Scope))
+	}
+	if v.ScoreThresholds != nil {
+		s.WriteStruct(schemas.ScoringConfiguration_scoreThresholds)
+		v.ScoreThresholds.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Signals != nil {
+		s.WriteStruct(schemas.ScoringConfiguration_signals)
+		v.Signals.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Source != "" {
+		s.WriteString(schemas.ScoringConfiguration_source, string(v.Source))
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ScoringConfiguration_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.ScoringConfiguration_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *ScoringConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ScoringConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ScoringConfiguration_scope:
+			var ev string
+			if err := d.ReadString(schemas.ScoringConfiguration_scope, &ev); err != nil {
+				return err
+			}
+			v.Scope = ScoringConfigurationScope(ev)
+			return nil
+		case schemas.ScoringConfiguration_scoreThresholds:
+			v.ScoreThresholds = &ScoreThresholds{}
+			return v.ScoreThresholds.Deserialize(d)
+		case schemas.ScoringConfiguration_signals:
+			v.Signals = &ScoringSignals{}
+			return v.Signals.Deserialize(d)
+		case schemas.ScoringConfiguration_source:
+			var ev string
+			if err := d.ReadString(schemas.ScoringConfiguration_source, &ev); err != nil {
+				return err
+			}
+			v.Source = ScoringConfigurationSource(ev)
+			return nil
+		case schemas.ScoringConfiguration_status:
+			var ev string
+			if err := d.ReadString(schemas.ScoringConfiguration_status, &ev); err != nil {
+				return err
+			}
+			v.Status = EnablementStatus(ev)
+			return nil
+		case schemas.ScoringConfiguration_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.ScoringConfiguration_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// Contains the settings of the signals that contribute to the resilience score.
+type ScoringSignals struct {
+
+	// The settings of the signals that use failure mode assessment results.
+	FailureModeAssessment *FailureModeAssessmentSignals
+
+	// The settings of the signals that use resilience test results.
+	ResilienceTesting *ResilienceTestingSignals
+
+	noSmithyDocumentSerde
+}
+
+func (v *ScoringSignals) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScoringSignals)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ScoringSignals) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FailureModeAssessment != nil {
+		s.WriteStruct(schemas.ScoringSignals_failureModeAssessment)
+		v.FailureModeAssessment.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ResilienceTesting != nil {
+		s.WriteStruct(schemas.ScoringSignals_resilienceTesting)
+		v.ResilienceTesting.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ScoringSignals) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ScoringSignals, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ScoringSignals_failureModeAssessment:
+			v.FailureModeAssessment = &FailureModeAssessmentSignals{}
+			return v.FailureModeAssessment.Deserialize(d)
+		case schemas.ScoringSignals_resilienceTesting:
+			v.ResilienceTesting = &ResilienceTestingSignals{}
+			return v.ResilienceTesting.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Represents a service in Resilience Hub. A service is the primary unit of
 // resilience assessment.
 type Service struct {
@@ -3647,6 +4809,9 @@ type Service struct {
 	// Resource description for services and policies.
 	Description *string
 
+	// The current DevOps Agent integration state for the service.
+	DevOpsAgentConfiguration *DevOpsAgentConfigurationView
+
 	// The effective policy values for the service.
 	EffectivePolicyValues *EffectivePolicyValues
 
@@ -3679,6 +4844,9 @@ type Service struct {
 
 	// Indicates whether the assessment should be rerun.
 	RerunAssessment *bool
+
+	// The resilience score of the service.
+	ResilienceScore *ResilienceScore
 
 	// The number of resolved findings for the service.
 	ResolvedFindingsCount *int32
@@ -3713,7 +4881,9 @@ func (v *Service) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AssessmentStatus != "" {
 		s.WriteString(schemas.Service_assessmentStatus, string(v.AssessmentStatus))
 	}
-	serializeAssociatedSystemList(s, schemas.Service_associatedSystems, v.AssociatedSystems)
+	if v.AssociatedSystems != nil {
+		serializeAssociatedSystemList(s, schemas.Service_associatedSystems, v.AssociatedSystems)
+	}
 	if v.CreatedAt != nil {
 		s.WriteTime(schemas.Service_createdAt, *v.CreatedAt)
 	}
@@ -3724,6 +4894,11 @@ func (v *Service) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Description != nil {
 		s.WriteString(schemas.Service_description, *v.Description)
+	}
+	if v.DevOpsAgentConfiguration != nil {
+		s.WriteStruct(schemas.Service_devOpsAgentConfiguration)
+		v.DevOpsAgentConfiguration.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.EffectivePolicyValues != nil {
 		s.WriteStruct(schemas.Service_effectivePolicyValues)
@@ -3758,7 +4933,9 @@ func (v *Service) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.PolicyArn != nil {
 		s.WriteString(schemas.Service_policyArn, *v.PolicyArn)
 	}
-	serializeRegionList(s, schemas.Service_regions, v.Regions)
+	if v.Regions != nil {
+		serializeRegionList(s, schemas.Service_regions, v.Regions)
+	}
 	if v.ReportConfiguration != nil {
 		s.WriteStruct(schemas.Service_reportConfiguration)
 		v.ReportConfiguration.SerializeMembers(s)
@@ -3766,6 +4943,11 @@ func (v *Service) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.RerunAssessment != nil {
 		s.WriteBool(schemas.Service_rerunAssessment, *v.RerunAssessment)
+	}
+	if v.ResilienceScore != nil {
+		s.WriteStruct(schemas.Service_resilienceScore)
+		v.ResilienceScore.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.ResolvedFindingsCount != nil {
 		s.WriteInt32(schemas.Service_resolvedFindingsCount, *v.ResolvedFindingsCount)
@@ -3778,7 +4960,9 @@ func (v *Service) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ServiceArn != nil {
 		s.WriteString(schemas.Service_serviceArn, *v.ServiceArn)
 	}
-	serializeTagMap(s, schemas.Service_tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.Service_tags, v.Tags)
+	}
 	if v.UpdatedAt != nil {
 		s.WriteTime(schemas.Service_updatedAt, *v.UpdatedAt)
 	}
@@ -3810,6 +4994,9 @@ func (v *Service) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Service_description:
 			v.Description = new(string)
 			return d.ReadString(schemas.Service_description, v.Description)
+		case schemas.Service_devOpsAgentConfiguration:
+			v.DevOpsAgentConfiguration = &DevOpsAgentConfigurationView{}
+			return v.DevOpsAgentConfiguration.Deserialize(d)
 		case schemas.Service_effectivePolicyValues:
 			v.EffectivePolicyValues = &EffectivePolicyValues{}
 			return v.EffectivePolicyValues.Deserialize(d)
@@ -3845,6 +5032,9 @@ func (v *Service) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Service_rerunAssessment:
 			v.RerunAssessment = new(bool)
 			return d.ReadBool(schemas.Service_rerunAssessment, v.RerunAssessment)
+		case schemas.Service_resilienceScore:
+			v.ResilienceScore = &ResilienceScore{}
+			return v.ResilienceScore.Deserialize(d)
 		case schemas.Service_resolvedFindingsCount:
 			v.ResolvedFindingsCount = new(int32)
 			return d.ReadInt32(schemas.Service_resolvedFindingsCount, v.ResolvedFindingsCount)
@@ -3873,6 +5063,10 @@ type ServiceAchievabilityUpdatedMetadata struct {
 	// The updated achievability status of the availability SLO.
 	AvailabilitySlo *string
 
+	// Specifies the updated achievability status of the data recovery time between
+	// backups.
+	DataRecoveryTimeBetweenBackups *string
+
 	// The updated achievability status of the multi-AZ RTO and RPO targets.
 	MultiAzRtoRpo *string
 
@@ -3895,6 +5089,9 @@ func (v *ServiceAchievabilityUpdatedMetadata) SerializeMembers(s smithy.ShapeSer
 	if v.AvailabilitySlo != nil {
 		s.WriteString(schemas.ServiceAchievabilityUpdatedMetadata_availabilitySlo, *v.AvailabilitySlo)
 	}
+	if v.DataRecoveryTimeBetweenBackups != nil {
+		s.WriteString(schemas.ServiceAchievabilityUpdatedMetadata_dataRecoveryTimeBetweenBackups, *v.DataRecoveryTimeBetweenBackups)
+	}
 	if v.MultiAzRtoRpo != nil {
 		s.WriteString(schemas.ServiceAchievabilityUpdatedMetadata_multiAzRtoRpo, *v.MultiAzRtoRpo)
 	}
@@ -3911,6 +5108,9 @@ func (v *ServiceAchievabilityUpdatedMetadata) Deserialize(d smithy.ShapeDeserial
 		case schemas.ServiceAchievabilityUpdatedMetadata_availabilitySlo:
 			v.AvailabilitySlo = new(string)
 			return d.ReadString(schemas.ServiceAchievabilityUpdatedMetadata_availabilitySlo, v.AvailabilitySlo)
+		case schemas.ServiceAchievabilityUpdatedMetadata_dataRecoveryTimeBetweenBackups:
+			v.DataRecoveryTimeBetweenBackups = new(string)
+			return d.ReadString(schemas.ServiceAchievabilityUpdatedMetadata_dataRecoveryTimeBetweenBackups, v.DataRecoveryTimeBetweenBackups)
 		case schemas.ServiceAchievabilityUpdatedMetadata_multiAzRtoRpo:
 			v.MultiAzRtoRpo = new(string)
 			return d.ReadString(schemas.ServiceAchievabilityUpdatedMetadata_multiAzRtoRpo, v.MultiAzRtoRpo)
@@ -4089,7 +5289,9 @@ func (v *ServiceEventDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Description != nil {
 		s.WriteString(schemas.ServiceEventDetails_description, *v.Description)
 	}
-	serializeServiceEventMetadata(s, schemas.ServiceEventDetails_eventMetadata, v.EventMetadata)
+	if v.EventMetadata != nil {
+		serializeServiceEventMetadata(s, schemas.ServiceEventDetails_eventMetadata, v.EventMetadata)
+	}
 	if v.Title != nil {
 		s.WriteString(schemas.ServiceEventDetails_title, *v.Title)
 	}
@@ -4681,7 +5883,9 @@ func (v *ServiceFunctionResourcesAddedMetadata) Serialize(s smithy.ShapeSerializ
 }
 
 func (v *ServiceFunctionResourcesAddedMetadata) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeArnList(s, schemas.ServiceFunctionResourcesAddedMetadata_resourcesAdded, v.ResourcesAdded)
+	if v.ResourcesAdded != nil {
+		serializeArnList(s, schemas.ServiceFunctionResourcesAddedMetadata_resourcesAdded, v.ResourcesAdded)
+	}
 	if v.ServiceFunctionId != nil {
 		s.WriteString(schemas.ServiceFunctionResourcesAddedMetadata_serviceFunctionId, *v.ServiceFunctionId)
 	}
@@ -4727,7 +5931,9 @@ func (v *ServiceFunctionResourcesRemovedMetadata) Serialize(s smithy.ShapeSerial
 }
 
 func (v *ServiceFunctionResourcesRemovedMetadata) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeArnList(s, schemas.ServiceFunctionResourcesRemovedMetadata_resourcesRemoved, v.ResourcesRemoved)
+	if v.ResourcesRemoved != nil {
+		serializeArnList(s, schemas.ServiceFunctionResourcesRemovedMetadata_resourcesRemoved, v.ResourcesRemoved)
+	}
 	if v.ServiceFunctionId != nil {
 		s.WriteString(schemas.ServiceFunctionResourcesRemovedMetadata_serviceFunctionId, *v.ServiceFunctionId)
 	}
@@ -4776,8 +5982,12 @@ func (v *ServiceFunctionUpdatedMetadata) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ServiceFunctionUpdatedMetadata) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeArnList(s, schemas.ServiceFunctionUpdatedMetadata_resourcesAdded, v.ResourcesAdded)
-	serializeArnList(s, schemas.ServiceFunctionUpdatedMetadata_resourcesRemoved, v.ResourcesRemoved)
+	if v.ResourcesAdded != nil {
+		serializeArnList(s, schemas.ServiceFunctionUpdatedMetadata_resourcesAdded, v.ResourcesAdded)
+	}
+	if v.ResourcesRemoved != nil {
+		serializeArnList(s, schemas.ServiceFunctionUpdatedMetadata_resourcesRemoved, v.ResourcesRemoved)
+	}
 	if v.ServiceFunctionId != nil {
 		s.WriteString(schemas.ServiceFunctionUpdatedMetadata_serviceFunctionId, *v.ServiceFunctionId)
 	}
@@ -5030,8 +6240,12 @@ func (v *ServiceReferenceChanges) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ServiceReferenceChanges) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeServiceReferenceList(s, schemas.ServiceReferenceChanges_added, v.Added)
-	serializeServiceReferenceList(s, schemas.ServiceReferenceChanges_removed, v.Removed)
+	if v.Added != nil {
+		serializeServiceReferenceList(s, schemas.ServiceReferenceChanges_added, v.Added)
+	}
+	if v.Removed != nil {
+		serializeServiceReferenceList(s, schemas.ServiceReferenceChanges_removed, v.Removed)
+	}
 }
 func (v *ServiceReferenceChanges) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ServiceReferenceChanges, func(s *smithy.Schema) error {
@@ -5063,7 +6277,9 @@ func (v *ServiceReportConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ServiceReportConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeReportOutputConfigurationList(s, schemas.ServiceReportConfiguration_reportOutputs, v.ReportOutputs)
+	if v.ReportOutputs != nil {
+		serializeReportOutputConfigurationList(s, schemas.ServiceReportConfiguration_reportOutputs, v.ReportOutputs)
+	}
 }
 func (v *ServiceReportConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ServiceReportConfiguration, func(s *smithy.Schema) error {
@@ -5154,7 +6370,9 @@ func (v *ServiceResourcesAssociatedMetadata) SerializeMembers(s smithy.ShapeSeri
 	if v.ResourceCount != nil {
 		s.WriteInt32(schemas.ServiceResourcesAssociatedMetadata_resourceCount, *v.ResourceCount)
 	}
-	serializeResourceTypeList(s, schemas.ServiceResourcesAssociatedMetadata_resourceTypes, v.ResourceTypes)
+	if v.ResourceTypes != nil {
+		serializeResourceTypeList(s, schemas.ServiceResourcesAssociatedMetadata_resourceTypes, v.ResourceTypes)
+	}
 }
 func (v *ServiceResourcesAssociatedMetadata) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ServiceResourcesAssociatedMetadata, func(s *smithy.Schema) error {
@@ -5191,7 +6409,9 @@ func (v *ServiceResourcesDisassociatedMetadata) SerializeMembers(s smithy.ShapeS
 	if v.ResourceCount != nil {
 		s.WriteInt32(schemas.ServiceResourcesDisassociatedMetadata_resourceCount, *v.ResourceCount)
 	}
-	serializeResourceTypeList(s, schemas.ServiceResourcesDisassociatedMetadata_resourceTypes, v.ResourceTypes)
+	if v.ResourceTypes != nil {
+		serializeResourceTypeList(s, schemas.ServiceResourcesDisassociatedMetadata_resourceTypes, v.ResourceTypes)
+	}
 }
 func (v *ServiceResourcesDisassociatedMetadata) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ServiceResourcesDisassociatedMetadata, func(s *smithy.Schema) error {
@@ -5201,6 +6421,160 @@ func (v *ServiceResourcesDisassociatedMetadata) Deserialize(d smithy.ShapeDeseri
 			return d.ReadInt32(schemas.ServiceResourcesDisassociatedMetadata_resourceCount, v.ResourceCount)
 		case schemas.ServiceResourcesDisassociatedMetadata_resourceTypes:
 			return deserializeResourceTypeList(d, schemas.ServiceResourcesDisassociatedMetadata_resourceTypes, &v.ResourceTypes)
+		}
+		return nil
+	})
+}
+
+// Contains a change in the resilience score of a service and its cause.
+type ServiceScoreEvent struct {
+
+	// The unique identifier of the event.
+	//
+	// This member is required.
+	EventId *string
+
+	// The type of the event.
+	//
+	// This member is required.
+	EventType ServiceScoreEventType
+
+	// The ARN of the service the event belongs to.
+	//
+	// This member is required.
+	ServiceArn *string
+
+	// The timestamp of the event.
+	//
+	// This member is required.
+	Timestamp *time.Time
+
+	// The band of the score after the change.
+	Band ScoreBand
+
+	// The title and description of the event.
+	EventDetails *ServiceScoreEventDetails
+
+	// The score of the service after the change.
+	NewScore *float64
+
+	// The score of the service before the change.
+	OldScore *float64
+
+	noSmithyDocumentSerde
+}
+
+func (v *ServiceScoreEvent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ServiceScoreEvent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ServiceScoreEvent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Band != "" {
+		s.WriteString(schemas.ServiceScoreEvent_band, string(v.Band))
+	}
+	if v.EventDetails != nil {
+		s.WriteStruct(schemas.ServiceScoreEvent_eventDetails)
+		v.EventDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EventId != nil {
+		s.WriteString(schemas.ServiceScoreEvent_eventId, *v.EventId)
+	}
+	if v.EventType != "" {
+		s.WriteString(schemas.ServiceScoreEvent_eventType, string(v.EventType))
+	}
+	if v.NewScore != nil {
+		s.WriteFloat64(schemas.ServiceScoreEvent_newScore, *v.NewScore)
+	}
+	if v.OldScore != nil {
+		s.WriteFloat64(schemas.ServiceScoreEvent_oldScore, *v.OldScore)
+	}
+	if v.ServiceArn != nil {
+		s.WriteString(schemas.ServiceScoreEvent_serviceArn, *v.ServiceArn)
+	}
+	if v.Timestamp != nil {
+		s.WriteTime(schemas.ServiceScoreEvent_timestamp, *v.Timestamp)
+	}
+}
+func (v *ServiceScoreEvent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ServiceScoreEvent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ServiceScoreEvent_band:
+			var ev string
+			if err := d.ReadString(schemas.ServiceScoreEvent_band, &ev); err != nil {
+				return err
+			}
+			v.Band = ScoreBand(ev)
+			return nil
+		case schemas.ServiceScoreEvent_eventDetails:
+			v.EventDetails = &ServiceScoreEventDetails{}
+			return v.EventDetails.Deserialize(d)
+		case schemas.ServiceScoreEvent_eventId:
+			v.EventId = new(string)
+			return d.ReadString(schemas.ServiceScoreEvent_eventId, v.EventId)
+		case schemas.ServiceScoreEvent_eventType:
+			var ev string
+			if err := d.ReadString(schemas.ServiceScoreEvent_eventType, &ev); err != nil {
+				return err
+			}
+			v.EventType = ServiceScoreEventType(ev)
+			return nil
+		case schemas.ServiceScoreEvent_newScore:
+			v.NewScore = new(float64)
+			return d.ReadFloat64(schemas.ServiceScoreEvent_newScore, v.NewScore)
+		case schemas.ServiceScoreEvent_oldScore:
+			v.OldScore = new(float64)
+			return d.ReadFloat64(schemas.ServiceScoreEvent_oldScore, v.OldScore)
+		case schemas.ServiceScoreEvent_serviceArn:
+			v.ServiceArn = new(string)
+			return d.ReadString(schemas.ServiceScoreEvent_serviceArn, v.ServiceArn)
+		case schemas.ServiceScoreEvent_timestamp:
+			v.Timestamp = new(time.Time)
+			return d.ReadTime(schemas.ServiceScoreEvent_timestamp, v.Timestamp)
+		}
+		return nil
+	})
+}
+
+// Contains the title and description of a score event.
+type ServiceScoreEventDetails struct {
+
+	// The title of the event.
+	//
+	// This member is required.
+	Title *string
+
+	// The description of the event.
+	Description *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ServiceScoreEventDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ServiceScoreEventDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ServiceScoreEventDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.ServiceScoreEventDetails_description, *v.Description)
+	}
+	if v.Title != nil {
+		s.WriteString(schemas.ServiceScoreEventDetails_title, *v.Title)
+	}
+}
+func (v *ServiceScoreEventDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ServiceScoreEventDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ServiceScoreEventDetails_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.ServiceScoreEventDetails_description, v.Description)
+		case schemas.ServiceScoreEventDetails_title:
+			v.Title = new(string)
+			return d.ReadString(schemas.ServiceScoreEventDetails_title, v.Title)
 		}
 		return nil
 	})
@@ -5237,6 +6611,21 @@ type ServiceSummary struct {
 	// The dependency discovery configuration.
 	DependencyDiscovery *DependencyDiscoveryConfig
 
+	// The ARN of the DevOps Agent Agent Space linked to the service, when the service
+	// is linked to one.
+	DevOpsAgentSpaceArn *string
+
+	// The DevOps Agent connection status for the service. Valid values:
+	//
+	//   - CONNECTING - The service is being connected to the Agent Space.
+	//
+	//   - CONNECTED - The service is connected to the Agent Space.
+	//
+	//   - DISCONNECTED - The service is not connected to an Agent Space.
+	//
+	//   - FAILED - The connection attempt failed.
+	DevOpsAgentStatus DevOpsAgentConnectionStatus
+
 	// The number of open findings.
 	OpenFindingsCount *int32
 
@@ -5251,6 +6640,9 @@ type ServiceSummary struct {
 
 	// The Regions where the service operates.
 	Regions []string
+
+	// The resilience score of the service, without its signals.
+	ResilienceScore *ResilienceScoreSummary
 
 	// The number of resolved findings.
 	ResolvedFindingsCount *int32
@@ -5279,7 +6671,9 @@ func (v *ServiceSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AssessmentStatus != "" {
 		s.WriteString(schemas.ServiceSummary_assessmentStatus, string(v.AssessmentStatus))
 	}
-	serializeAssociatedSystemList(s, schemas.ServiceSummary_associatedSystems, v.AssociatedSystems)
+	if v.AssociatedSystems != nil {
+		serializeAssociatedSystemList(s, schemas.ServiceSummary_associatedSystems, v.AssociatedSystems)
+	}
 	if v.CreatedAt != nil {
 		s.WriteTime(schemas.ServiceSummary_createdAt, *v.CreatedAt)
 	}
@@ -5287,6 +6681,12 @@ func (v *ServiceSummary) SerializeMembers(s smithy.ShapeSerializer) {
 		s.WriteStruct(schemas.ServiceSummary_dependencyDiscovery)
 		v.DependencyDiscovery.SerializeMembers(s)
 		s.CloseStruct()
+	}
+	if v.DevOpsAgentSpaceArn != nil {
+		s.WriteString(schemas.ServiceSummary_devOpsAgentSpaceArn, *v.DevOpsAgentSpaceArn)
+	}
+	if v.DevOpsAgentStatus != "" {
+		s.WriteString(schemas.ServiceSummary_devOpsAgentStatus, string(v.DevOpsAgentStatus))
 	}
 	if v.Name != nil {
 		s.WriteString(schemas.ServiceSummary_name, *v.Name)
@@ -5303,7 +6703,14 @@ func (v *ServiceSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.PolicyArn != nil {
 		s.WriteString(schemas.ServiceSummary_policyArn, *v.PolicyArn)
 	}
-	serializeRegionList(s, schemas.ServiceSummary_regions, v.Regions)
+	if v.Regions != nil {
+		serializeRegionList(s, schemas.ServiceSummary_regions, v.Regions)
+	}
+	if v.ResilienceScore != nil {
+		s.WriteStruct(schemas.ServiceSummary_resilienceScore)
+		v.ResilienceScore.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.ResolvedFindingsCount != nil {
 		s.WriteInt32(schemas.ServiceSummary_resolvedFindingsCount, *v.ResolvedFindingsCount)
 	}
@@ -5338,6 +6745,16 @@ func (v *ServiceSummary) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.ServiceSummary_dependencyDiscovery:
 			v.DependencyDiscovery = &DependencyDiscoveryConfig{}
 			return v.DependencyDiscovery.Deserialize(d)
+		case schemas.ServiceSummary_devOpsAgentSpaceArn:
+			v.DevOpsAgentSpaceArn = new(string)
+			return d.ReadString(schemas.ServiceSummary_devOpsAgentSpaceArn, v.DevOpsAgentSpaceArn)
+		case schemas.ServiceSummary_devOpsAgentStatus:
+			var ev string
+			if err := d.ReadString(schemas.ServiceSummary_devOpsAgentStatus, &ev); err != nil {
+				return err
+			}
+			v.DevOpsAgentStatus = DevOpsAgentConnectionStatus(ev)
+			return nil
 		case schemas.ServiceSummary_name:
 			v.Name = new(string)
 			return d.ReadString(schemas.ServiceSummary_name, v.Name)
@@ -5355,6 +6772,9 @@ func (v *ServiceSummary) Deserialize(d smithy.ShapeDeserializer) error {
 			return d.ReadString(schemas.ServiceSummary_policyArn, v.PolicyArn)
 		case schemas.ServiceSummary_regions:
 			return deserializeRegionList(d, schemas.ServiceSummary_regions, &v.Regions)
+		case schemas.ServiceSummary_resilienceScore:
+			v.ResilienceScore = &ResilienceScoreSummary{}
+			return v.ResilienceScore.Deserialize(d)
 		case schemas.ServiceSummary_resolvedFindingsCount:
 			v.ResolvedFindingsCount = new(int32)
 			return d.ReadInt32(schemas.ServiceSummary_resolvedFindingsCount, v.ResolvedFindingsCount)
@@ -5505,7 +6925,9 @@ func (v *ServiceTopologyEdgeSummary) SerializeMembers(s smithy.ShapeSerializer) 
 	if v.DestinationResourceIdentifier != nil {
 		s.WriteString(schemas.ServiceTopologyEdgeSummary_destinationResourceIdentifier, *v.DestinationResourceIdentifier)
 	}
-	serializeEdgePropertyList(s, schemas.ServiceTopologyEdgeSummary_properties, v.Properties)
+	if v.Properties != nil {
+		serializeEdgePropertyList(s, schemas.ServiceTopologyEdgeSummary_properties, v.Properties)
+	}
 	if v.SourceAccount != nil {
 		s.WriteString(schemas.ServiceTopologyEdgeSummary_sourceAccount, *v.SourceAccount)
 	}
@@ -5915,7 +7337,9 @@ func (v *System) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SystemId != nil {
 		s.WriteString(schemas.System_systemId, *v.SystemId)
 	}
-	serializeTagMap(s, schemas.System_tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.System_tags, v.Tags)
+	}
 	if v.UpdatedAt != nil {
 		s.WriteTime(schemas.System_updatedAt, *v.UpdatedAt)
 	}
@@ -6127,7 +7551,9 @@ func (v *SystemEventDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Description != nil {
 		s.WriteString(schemas.SystemEventDetails_description, *v.Description)
 	}
-	serializeSystemEventMetadata(s, schemas.SystemEventDetails_eventMetadata, v.EventMetadata)
+	if v.EventMetadata != nil {
+		serializeSystemEventMetadata(s, schemas.SystemEventDetails_eventMetadata, v.EventMetadata)
+	}
 	if v.Title != nil {
 		s.WriteString(schemas.SystemEventDetails_title, *v.Title)
 	}
@@ -6426,7 +7852,9 @@ func (v *SystemServiceAssociatedMetadata) SerializeMembers(s smithy.ShapeSeriali
 	if v.ServiceName != nil {
 		s.WriteString(schemas.SystemServiceAssociatedMetadata_serviceName, *v.ServiceName)
 	}
-	serializeUserJourneyNameList(s, schemas.SystemServiceAssociatedMetadata_userJourneys, v.UserJourneys)
+	if v.UserJourneys != nil {
+		serializeUserJourneyNameList(s, schemas.SystemServiceAssociatedMetadata_userJourneys, v.UserJourneys)
+	}
 }
 func (v *SystemServiceAssociatedMetadata) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SystemServiceAssociatedMetadata, func(s *smithy.Schema) error {
@@ -6478,7 +7906,9 @@ func (v *SystemServiceDisassociatedMetadata) SerializeMembers(s smithy.ShapeSeri
 	if v.ServiceName != nil {
 		s.WriteString(schemas.SystemServiceDisassociatedMetadata_serviceName, *v.ServiceName)
 	}
-	serializeUserJourneyNameList(s, schemas.SystemServiceDisassociatedMetadata_userJourneysAffected, v.UserJourneysAffected)
+	if v.UserJourneysAffected != nil {
+		serializeUserJourneyNameList(s, schemas.SystemServiceDisassociatedMetadata_userJourneysAffected, v.UserJourneysAffected)
+	}
 }
 func (v *SystemServiceDisassociatedMetadata) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SystemServiceDisassociatedMetadata, func(s *smithy.Schema) error {
@@ -6625,7 +8055,9 @@ func (v *SystemUserJourneyCreatedMetadata) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SystemUserJourneyCreatedMetadata) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeServiceReferenceList(s, schemas.SystemUserJourneyCreatedMetadata_associatedServices, v.AssociatedServices)
+	if v.AssociatedServices != nil {
+		serializeServiceReferenceList(s, schemas.SystemUserJourneyCreatedMetadata_associatedServices, v.AssociatedServices)
+	}
 	if v.UserJourneyName != nil {
 		s.WriteString(schemas.SystemUserJourneyCreatedMetadata_userJourneyName, *v.UserJourneyName)
 	}
@@ -6662,7 +8094,9 @@ func (v *SystemUserJourneyDeletedMetadata) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SystemUserJourneyDeletedMetadata) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeServiceReferenceList(s, schemas.SystemUserJourneyDeletedMetadata_associatedServicesAtDeletion, v.AssociatedServicesAtDeletion)
+	if v.AssociatedServicesAtDeletion != nil {
+		serializeServiceReferenceList(s, schemas.SystemUserJourneyDeletedMetadata_associatedServicesAtDeletion, v.AssociatedServicesAtDeletion)
+	}
 	if v.UserJourneyName != nil {
 		s.WriteString(schemas.SystemUserJourneyDeletedMetadata_userJourneyName, *v.UserJourneyName)
 	}
@@ -6817,8 +8251,18 @@ type Test struct {
 	// The fault actions the test runs.
 	Actions []TestAction
 
+	// How AWS Resilience Hub evaluates the runs of the test, from the template
+	// version that the test is pinned to. Present for tests created from custom test
+	// templates only.
+	EvaluationCriteria TestEvaluationCriteria
+
 	// The logging configuration for the test.
 	LoggingConfiguration *LoggingConfiguration
+
+	// The maximum duration of a test run, in minutes, from the template version that
+	// the test is pinned to. Present for tests created from custom test templates
+	// only.
+	MaxDurationInMinutes *int32
 
 	// The parameter values configured for the test.
 	Parameters map[string][]string
@@ -6828,6 +8272,14 @@ type Test struct {
 
 	// The stop conditions for the test.
 	StopConditions []StopCondition
+
+	// The test boundary of the test template that the test was created from. Present
+	// for tests created from custom test templates only.
+	TestBoundary TestBoundary
+
+	// The version of the test template that the test is pinned to. This value is 1
+	// for recommended test templates.
+	TestTemplateVersion *string
 
 	noSmithyDocumentSerde
 }
@@ -6839,34 +8291,52 @@ func (v *Test) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Test) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeTestActionList(s, schemas.Test_actions, v.Actions)
+	if v.Actions != nil {
+		serializeTestActionList(s, schemas.Test_actions, v.Actions)
+	}
 	if v.CreationTime != nil {
 		s.WriteTime(schemas.Test_creationTime, *v.CreationTime)
+	}
+	if v.EvaluationCriteria != "" {
+		s.WriteString(schemas.Test_evaluationCriteria, string(v.EvaluationCriteria))
 	}
 	if v.LoggingConfiguration != nil {
 		s.WriteStruct(schemas.Test_loggingConfiguration)
 		v.LoggingConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.MaxDurationInMinutes != nil {
+		s.WriteInt32(schemas.Test_maxDurationInMinutes, *v.MaxDurationInMinutes)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.Test_name, *v.Name)
 	}
-	serializeTestParameters(s, schemas.Test_parameters, v.Parameters)
+	if v.Parameters != nil {
+		serializeTestParameters(s, schemas.Test_parameters, v.Parameters)
+	}
 	if v.RoleName != nil {
 		s.WriteString(schemas.Test_roleName, *v.RoleName)
 	}
 	if v.ServiceArn != nil {
 		s.WriteString(schemas.Test_serviceArn, *v.ServiceArn)
 	}
-	serializeStopConditionList(s, schemas.Test_stopConditions, v.StopConditions)
+	if v.StopConditions != nil {
+		serializeStopConditionList(s, schemas.Test_stopConditions, v.StopConditions)
+	}
 	if v.SuccessfulTestRuns != nil {
 		s.WriteInt32(schemas.Test_successfulTestRuns, *v.SuccessfulTestRuns)
+	}
+	if v.TestBoundary != "" {
+		s.WriteString(schemas.Test_testBoundary, string(v.TestBoundary))
 	}
 	if v.TestId != nil {
 		s.WriteString(schemas.Test_testId, *v.TestId)
 	}
 	if v.TestTemplateArn != nil {
 		s.WriteString(schemas.Test_testTemplateArn, *v.TestTemplateArn)
+	}
+	if v.TestTemplateVersion != nil {
+		s.WriteString(schemas.Test_testTemplateVersion, *v.TestTemplateVersion)
 	}
 	if v.TotalTestRuns != nil {
 		s.WriteInt32(schemas.Test_totalTestRuns, *v.TotalTestRuns)
@@ -6880,9 +8350,19 @@ func (v *Test) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Test_creationTime:
 			v.CreationTime = new(time.Time)
 			return d.ReadTime(schemas.Test_creationTime, v.CreationTime)
+		case schemas.Test_evaluationCriteria:
+			var ev string
+			if err := d.ReadString(schemas.Test_evaluationCriteria, &ev); err != nil {
+				return err
+			}
+			v.EvaluationCriteria = TestEvaluationCriteria(ev)
+			return nil
 		case schemas.Test_loggingConfiguration:
 			v.LoggingConfiguration = &LoggingConfiguration{}
 			return v.LoggingConfiguration.Deserialize(d)
+		case schemas.Test_maxDurationInMinutes:
+			v.MaxDurationInMinutes = new(int32)
+			return d.ReadInt32(schemas.Test_maxDurationInMinutes, v.MaxDurationInMinutes)
 		case schemas.Test_name:
 			v.Name = new(string)
 			return d.ReadString(schemas.Test_name, v.Name)
@@ -6899,12 +8379,22 @@ func (v *Test) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Test_successfulTestRuns:
 			v.SuccessfulTestRuns = new(int32)
 			return d.ReadInt32(schemas.Test_successfulTestRuns, v.SuccessfulTestRuns)
+		case schemas.Test_testBoundary:
+			var ev string
+			if err := d.ReadString(schemas.Test_testBoundary, &ev); err != nil {
+				return err
+			}
+			v.TestBoundary = TestBoundary(ev)
+			return nil
 		case schemas.Test_testId:
 			v.TestId = new(string)
 			return d.ReadString(schemas.Test_testId, v.TestId)
 		case schemas.Test_testTemplateArn:
 			v.TestTemplateArn = new(string)
 			return d.ReadString(schemas.Test_testTemplateArn, v.TestTemplateArn)
+		case schemas.Test_testTemplateVersion:
+			v.TestTemplateVersion = new(string)
+			return d.ReadString(schemas.Test_testTemplateVersion, v.TestTemplateVersion)
 		case schemas.Test_totalTestRuns:
 			v.TotalTestRuns = new(int32)
 			return d.ReadInt32(schemas.Test_totalTestRuns, v.TotalTestRuns)
@@ -6927,8 +8417,19 @@ type TestAction struct {
 	// This member is required.
 	ResourceType *string
 
+	// The name of the action within the test template. Present for custom test
+	// templates only.
+	ActionName *string
+
 	// A description of the fault action.
 	Description *string
+
+	// The parameters of the FIS action. Present for custom test templates only.
+	Parameters map[string]string
+
+	// The names of the actions in the same test template that must finish before this
+	// action starts.
+	StartAfter []string
 
 	noSmithyDocumentSerde
 }
@@ -6943,11 +8444,20 @@ func (v *TestAction) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ActionId != nil {
 		s.WriteString(schemas.TestAction_actionId, *v.ActionId)
 	}
+	if v.ActionName != nil {
+		s.WriteString(schemas.TestAction_actionName, *v.ActionName)
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.TestAction_description, *v.Description)
 	}
+	if v.Parameters != nil {
+		serializeTestTemplateActionParameters(s, schemas.TestAction_parameters, v.Parameters)
+	}
 	if v.ResourceType != nil {
 		s.WriteString(schemas.TestAction_resourceType, *v.ResourceType)
+	}
+	if v.StartAfter != nil {
+		serializeTestTemplateActionStartAfterList(s, schemas.TestAction_startAfter, v.StartAfter)
 	}
 }
 func (v *TestAction) Deserialize(d smithy.ShapeDeserializer) error {
@@ -6956,12 +8466,19 @@ func (v *TestAction) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.TestAction_actionId:
 			v.ActionId = new(string)
 			return d.ReadString(schemas.TestAction_actionId, v.ActionId)
+		case schemas.TestAction_actionName:
+			v.ActionName = new(string)
+			return d.ReadString(schemas.TestAction_actionName, v.ActionName)
 		case schemas.TestAction_description:
 			v.Description = new(string)
 			return d.ReadString(schemas.TestAction_description, v.Description)
+		case schemas.TestAction_parameters:
+			return deserializeTestTemplateActionParameters(d, schemas.TestAction_parameters, &v.Parameters)
 		case schemas.TestAction_resourceType:
 			v.ResourceType = new(string)
 			return d.ReadString(schemas.TestAction_resourceType, v.ResourceType)
+		case schemas.TestAction_startAfter:
+			return deserializeTestTemplateActionStartAfterList(d, schemas.TestAction_startAfter, &v.StartAfter)
 		}
 		return nil
 	})
@@ -6983,7 +8500,9 @@ func (v *TestingRecommendation) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TestingRecommendation) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSuggestedChangesList(s, schemas.TestingRecommendation_suggestedChanges, v.SuggestedChanges)
+	if v.SuggestedChanges != nil {
+		serializeSuggestedChangesList(s, schemas.TestingRecommendation_suggestedChanges, v.SuggestedChanges)
+	}
 }
 func (v *TestingRecommendation) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TestingRecommendation, func(s *smithy.Schema) error {
@@ -7028,6 +8547,14 @@ type TestRun struct {
 	// across multiple accounts.
 	AccountTargeting AccountTargeting
 
+	// The DevOps Agent investigation result for the test run, present when the
+	// integration is enabled for the service.
+	DevOpsAgentInvestigation *DevOpsAgentInvestigation
+
+	// The effective resilience policy values snapshotted from the service when the
+	// run was started. The test run is evaluated against these values.
+	EffectivePolicyValues *TestRunEffectivePolicyValues
+
 	// The timestamp when the test run ended.
 	EndedAt *time.Time
 
@@ -7046,6 +8573,10 @@ type TestRun struct {
 	// The logging configuration snapshotted from the test when the run was started.
 	LoggingConfiguration *LoggingConfiguration
 
+	// The maximum duration of the test run, in minutes, when the run started. Present
+	// for test runs of tests created from custom test templates only.
+	MaxDurationInMinutes *int32
+
 	// The parameter values used for the test run.
 	Parameters map[string][]string
 
@@ -7054,6 +8585,9 @@ type TestRun struct {
 
 	// The resilience policy snapshotted from the service when the run was started.
 	Policy *TestRunPolicySnapshot
+
+	// Reason code for a FAILED, FAILED_TO_COMPLETE, or ERROR run.
+	ReasonCode TestRunReasonCode
 
 	// The identifier of the ARC Region switch execution detected during the test run.
 	RegionSwitchExecutionId *string
@@ -7080,6 +8614,10 @@ type TestRun struct {
 	// The stop conditions snapshotted from the test when the run was started.
 	StopConditions []StopCondition
 
+	// The version of the test template that the test run used. This value is 1 for
+	// recommended test templates.
+	TestTemplateVersion *string
+
 	noSmithyDocumentSerde
 }
 
@@ -7093,6 +8631,16 @@ func (v *TestRun) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AccountTargeting != "" {
 		s.WriteString(schemas.TestRun_accountTargeting, string(v.AccountTargeting))
 	}
+	if v.DevOpsAgentInvestigation != nil {
+		s.WriteStruct(schemas.TestRun_devOpsAgentInvestigation)
+		v.DevOpsAgentInvestigation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EffectivePolicyValues != nil {
+		s.WriteStruct(schemas.TestRun_effectivePolicyValues)
+		v.EffectivePolicyValues.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.EndedAt != nil {
 		s.WriteTime(schemas.TestRun_endedAt, *v.EndedAt)
 	}
@@ -7102,13 +8650,20 @@ func (v *TestRun) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.EventCount != nil {
 		s.WriteInt32(schemas.TestRun_eventCount, *v.EventCount)
 	}
-	serializeExperimentDetailsList(s, schemas.TestRun_experiments, v.Experiments)
+	if v.Experiments != nil {
+		serializeExperimentDetailsList(s, schemas.TestRun_experiments, v.Experiments)
+	}
 	if v.LoggingConfiguration != nil {
 		s.WriteStruct(schemas.TestRun_loggingConfiguration)
 		v.LoggingConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTestParameters(s, schemas.TestRun_parameters, v.Parameters)
+	if v.MaxDurationInMinutes != nil {
+		s.WriteInt32(schemas.TestRun_maxDurationInMinutes, *v.MaxDurationInMinutes)
+	}
+	if v.Parameters != nil {
+		serializeTestParameters(s, schemas.TestRun_parameters, v.Parameters)
+	}
 	if v.PermissionModel != nil {
 		s.WriteStruct(schemas.TestRun_permissionModel)
 		v.PermissionModel.SerializeMembers(s)
@@ -7119,13 +8674,18 @@ func (v *TestRun) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Policy.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.ReasonCode != "" {
+		s.WriteString(schemas.TestRun_reasonCode, string(v.ReasonCode))
+	}
 	if v.RegionSwitchExecutionId != nil {
 		s.WriteString(schemas.TestRun_regionSwitchExecutionId, *v.RegionSwitchExecutionId)
 	}
 	if v.RegionSwitchPlanArn != nil {
 		s.WriteString(schemas.TestRun_regionSwitchPlanArn, *v.RegionSwitchPlanArn)
 	}
-	serializeRegionList(s, schemas.TestRun_regions, v.Regions)
+	if v.Regions != nil {
+		serializeRegionList(s, schemas.TestRun_regions, v.Regions)
+	}
 	if v.ReportConfiguration != nil {
 		s.WriteStruct(schemas.TestRun_reportConfiguration)
 		v.ReportConfiguration.SerializeMembers(s)
@@ -7148,7 +8708,9 @@ func (v *TestRun) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Status != "" {
 		s.WriteString(schemas.TestRun_status, string(v.Status))
 	}
-	serializeStopConditionList(s, schemas.TestRun_stopConditions, v.StopConditions)
+	if v.StopConditions != nil {
+		serializeStopConditionList(s, schemas.TestRun_stopConditions, v.StopConditions)
+	}
 	if v.TestId != nil {
 		s.WriteString(schemas.TestRun_testId, *v.TestId)
 	}
@@ -7157,6 +8719,9 @@ func (v *TestRun) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.TestTemplateArn != nil {
 		s.WriteString(schemas.TestRun_testTemplateArn, *v.TestTemplateArn)
+	}
+	if v.TestTemplateVersion != nil {
+		s.WriteString(schemas.TestRun_testTemplateVersion, *v.TestTemplateVersion)
 	}
 }
 func (v *TestRun) Deserialize(d smithy.ShapeDeserializer) error {
@@ -7169,6 +8734,12 @@ func (v *TestRun) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.AccountTargeting = AccountTargeting(ev)
 			return nil
+		case schemas.TestRun_devOpsAgentInvestigation:
+			v.DevOpsAgentInvestigation = &DevOpsAgentInvestigation{}
+			return v.DevOpsAgentInvestigation.Deserialize(d)
+		case schemas.TestRun_effectivePolicyValues:
+			v.EffectivePolicyValues = &TestRunEffectivePolicyValues{}
+			return v.EffectivePolicyValues.Deserialize(d)
 		case schemas.TestRun_endedAt:
 			v.EndedAt = new(time.Time)
 			return d.ReadTime(schemas.TestRun_endedAt, v.EndedAt)
@@ -7183,6 +8754,9 @@ func (v *TestRun) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.TestRun_loggingConfiguration:
 			v.LoggingConfiguration = &LoggingConfiguration{}
 			return v.LoggingConfiguration.Deserialize(d)
+		case schemas.TestRun_maxDurationInMinutes:
+			v.MaxDurationInMinutes = new(int32)
+			return d.ReadInt32(schemas.TestRun_maxDurationInMinutes, v.MaxDurationInMinutes)
 		case schemas.TestRun_parameters:
 			return deserializeTestParameters(d, schemas.TestRun_parameters, &v.Parameters)
 		case schemas.TestRun_permissionModel:
@@ -7191,6 +8765,13 @@ func (v *TestRun) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.TestRun_policy:
 			v.Policy = &TestRunPolicySnapshot{}
 			return v.Policy.Deserialize(d)
+		case schemas.TestRun_reasonCode:
+			var ev string
+			if err := d.ReadString(schemas.TestRun_reasonCode, &ev); err != nil {
+				return err
+			}
+			v.ReasonCode = TestRunReasonCode(ev)
+			return nil
 		case schemas.TestRun_regionSwitchExecutionId:
 			v.RegionSwitchExecutionId = new(string)
 			return d.ReadString(schemas.TestRun_regionSwitchExecutionId, v.RegionSwitchExecutionId)
@@ -7232,6 +8813,9 @@ func (v *TestRun) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.TestRun_testTemplateArn:
 			v.TestTemplateArn = new(string)
 			return d.ReadString(schemas.TestRun_testTemplateArn, v.TestTemplateArn)
+		case schemas.TestRun_testTemplateVersion:
+			v.TestTemplateVersion = new(string)
+			return d.ReadString(schemas.TestRun_testTemplateVersion, v.TestTemplateVersion)
 		}
 		return nil
 	})
@@ -7307,7 +8891,9 @@ func (v *TestRunDependencySummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Source != "" {
 		s.WriteString(schemas.TestRunDependencySummary_source, string(v.Source))
 	}
-	serializeRegionList(s, schemas.TestRunDependencySummary_sourceRegions, v.SourceRegions)
+	if v.SourceRegions != nil {
+		serializeRegionList(s, schemas.TestRunDependencySummary_sourceRegions, v.SourceRegions)
+	}
 }
 func (v *TestRunDependencySummary) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TestRunDependencySummary, func(s *smithy.Schema) error {
@@ -7343,6 +8929,118 @@ func (v *TestRunDependencySummary) Deserialize(d smithy.ShapeDeserializer) error
 			return nil
 		case schemas.TestRunDependencySummary_sourceRegions:
 			return deserializeRegionList(d, schemas.TestRunDependencySummary_sourceRegions, &v.SourceRegions)
+		}
+		return nil
+	})
+}
+
+// Contains the effective resilience policy values captured onto a test run from
+// the service when the run was started.
+type TestRunEffectivePolicyValues struct {
+
+	// The effective availability SLO value for the test run.
+	AvailabilitySlo *SloSource
+
+	// The effective data recovery time between backups value for the test run.
+	DataRecoveryTimeBetweenBackups *TargetSource
+
+	// The effective multi-Availability Zone (AZ) disaster recovery approach for the
+	// test run.
+	MultiAzDrApproach *DisasterRecoverySource
+
+	// The effective multi-AZ RPO value for the test run, in minutes.
+	MultiAzRpo *TargetSource
+
+	// The effective multi-AZ RTO value for the test run, in minutes.
+	MultiAzRto *TargetSource
+
+	// The effective multi-Region disaster recovery approach for the test run.
+	MultiRegionDrApproach *DisasterRecoverySource
+
+	// The effective multi-Region RPO value for the test run, in minutes.
+	MultiRegionRpo *TargetSource
+
+	// The effective multi-Region RTO value for the test run, in minutes.
+	MultiRegionRto *TargetSource
+
+	noSmithyDocumentSerde
+}
+
+func (v *TestRunEffectivePolicyValues) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TestRunEffectivePolicyValues)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TestRunEffectivePolicyValues) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailabilitySlo != nil {
+		s.WriteStruct(schemas.TestRunEffectivePolicyValues_availabilitySlo)
+		v.AvailabilitySlo.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DataRecoveryTimeBetweenBackups != nil {
+		s.WriteStruct(schemas.TestRunEffectivePolicyValues_dataRecoveryTimeBetweenBackups)
+		v.DataRecoveryTimeBetweenBackups.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MultiAzDrApproach != nil {
+		s.WriteStruct(schemas.TestRunEffectivePolicyValues_multiAzDrApproach)
+		v.MultiAzDrApproach.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MultiAzRpo != nil {
+		s.WriteStruct(schemas.TestRunEffectivePolicyValues_multiAzRpo)
+		v.MultiAzRpo.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MultiAzRto != nil {
+		s.WriteStruct(schemas.TestRunEffectivePolicyValues_multiAzRto)
+		v.MultiAzRto.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MultiRegionDrApproach != nil {
+		s.WriteStruct(schemas.TestRunEffectivePolicyValues_multiRegionDrApproach)
+		v.MultiRegionDrApproach.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MultiRegionRpo != nil {
+		s.WriteStruct(schemas.TestRunEffectivePolicyValues_multiRegionRpo)
+		v.MultiRegionRpo.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MultiRegionRto != nil {
+		s.WriteStruct(schemas.TestRunEffectivePolicyValues_multiRegionRto)
+		v.MultiRegionRto.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *TestRunEffectivePolicyValues) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TestRunEffectivePolicyValues, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TestRunEffectivePolicyValues_availabilitySlo:
+			v.AvailabilitySlo = &SloSource{}
+			return v.AvailabilitySlo.Deserialize(d)
+		case schemas.TestRunEffectivePolicyValues_dataRecoveryTimeBetweenBackups:
+			v.DataRecoveryTimeBetweenBackups = &TargetSource{}
+			return v.DataRecoveryTimeBetweenBackups.Deserialize(d)
+		case schemas.TestRunEffectivePolicyValues_multiAzDrApproach:
+			v.MultiAzDrApproach = &DisasterRecoverySource{}
+			return v.MultiAzDrApproach.Deserialize(d)
+		case schemas.TestRunEffectivePolicyValues_multiAzRpo:
+			v.MultiAzRpo = &TargetSource{}
+			return v.MultiAzRpo.Deserialize(d)
+		case schemas.TestRunEffectivePolicyValues_multiAzRto:
+			v.MultiAzRto = &TargetSource{}
+			return v.MultiAzRto.Deserialize(d)
+		case schemas.TestRunEffectivePolicyValues_multiRegionDrApproach:
+			v.MultiRegionDrApproach = &DisasterRecoverySource{}
+			return v.MultiRegionDrApproach.Deserialize(d)
+		case schemas.TestRunEffectivePolicyValues_multiRegionRpo:
+			v.MultiRegionRpo = &TargetSource{}
+			return v.MultiRegionRpo.Deserialize(d)
+		case schemas.TestRunEffectivePolicyValues_multiRegionRto:
+			v.MultiRegionRto = &TargetSource{}
+			return v.MultiRegionRto.Deserialize(d)
 		}
 		return nil
 	})
@@ -7385,7 +9083,9 @@ func (v *TestRunEvent) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TestRunEvent) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeTestRunEventAttributes(s, schemas.TestRunEvent_attributes, v.Attributes)
+	if v.Attributes != nil {
+		serializeTestRunEventAttributes(s, schemas.TestRunEvent_attributes, v.Attributes)
+	}
 	if v.EventId != nil {
 		s.WriteString(schemas.TestRunEvent_eventId, *v.EventId)
 	}
@@ -7592,7 +9292,9 @@ func (v *TestRunReportConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TestRunReportConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeReportOutputConfigurationList(s, schemas.TestRunReportConfiguration_reportOutput, v.ReportOutput)
+	if v.ReportOutput != nil {
+		serializeReportOutputConfigurationList(s, schemas.TestRunReportConfiguration_reportOutput, v.ReportOutput)
+	}
 }
 func (v *TestRunReportConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TestRunReportConfiguration, func(s *smithy.Schema) error {
@@ -7638,7 +9340,9 @@ func (v *TestRunSourceEvent) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TestRunSourceEvent) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeTestRunSourceEventDetail(s, schemas.TestRunSourceEvent_detail, v.Detail)
+	if v.Detail != nil {
+		serializeTestRunSourceEventDetail(s, schemas.TestRunSourceEvent_detail, v.Detail)
+	}
 	if v.EventType != "" {
 		s.WriteString(schemas.TestRunSourceEvent_eventType, string(v.EventType))
 	}
@@ -7899,6 +9603,90 @@ func (v *TestRunSuccessCriteriaAlarmSummary) Deserialize(d smithy.ShapeDeseriali
 	})
 }
 
+// Contains the data behind the test run success rate signal.
+type TestRunSuccessRateDetails struct {
+
+	// The number of recommended test templates whose latest run passed.
+	PassedTestRunCount *int32
+
+	// The number of recommended test templates whose latest run passed or failed.
+	TotalTestRunCount *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *TestRunSuccessRateDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TestRunSuccessRateDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TestRunSuccessRateDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PassedTestRunCount != nil {
+		s.WriteInt32(schemas.TestRunSuccessRateDetails_passedTestRunCount, *v.PassedTestRunCount)
+	}
+	if v.TotalTestRunCount != nil {
+		s.WriteInt32(schemas.TestRunSuccessRateDetails_totalTestRunCount, *v.TotalTestRunCount)
+	}
+}
+func (v *TestRunSuccessRateDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TestRunSuccessRateDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TestRunSuccessRateDetails_passedTestRunCount:
+			v.PassedTestRunCount = new(int32)
+			return d.ReadInt32(schemas.TestRunSuccessRateDetails_passedTestRunCount, v.PassedTestRunCount)
+		case schemas.TestRunSuccessRateDetails_totalTestRunCount:
+			v.TotalTestRunCount = new(int32)
+			return d.ReadInt32(schemas.TestRunSuccessRateDetails_totalTestRunCount, v.TotalTestRunCount)
+		}
+		return nil
+	})
+}
+
+// Defines the settings of the test run success rate signal.
+type TestRunSuccessRateSignal struct {
+
+	// The enablement status of the signal.
+	Status EnablementStatus
+
+	// The weight of the signal in the resilience score.
+	Weight *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *TestRunSuccessRateSignal) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TestRunSuccessRateSignal)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TestRunSuccessRateSignal) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Status != "" {
+		s.WriteString(schemas.TestRunSuccessRateSignal_status, string(v.Status))
+	}
+	if v.Weight != nil {
+		s.WriteInt32(schemas.TestRunSuccessRateSignal_weight, *v.Weight)
+	}
+}
+func (v *TestRunSuccessRateSignal) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TestRunSuccessRateSignal, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TestRunSuccessRateSignal_status:
+			var ev string
+			if err := d.ReadString(schemas.TestRunSuccessRateSignal_status, &ev); err != nil {
+				return err
+			}
+			v.Status = EnablementStatus(ev)
+			return nil
+		case schemas.TestRunSuccessRateSignal_weight:
+			v.Weight = new(int32)
+			return d.ReadInt32(schemas.TestRunSuccessRateSignal_weight, v.Weight)
+		}
+		return nil
+	})
+}
+
 // Contains summary information about a test run.
 type TestRunSummary struct {
 
@@ -7933,8 +9721,15 @@ type TestRunSummary struct {
 	// FAILED or ERROR.
 	ErrorMessage *string
 
+	// Reason code for a FAILED, FAILED_TO_COMPLETE, or ERROR run.
+	ReasonCode TestRunReasonCode
+
 	// The ARN of the service the test run belongs to.
 	ServiceArn *string
+
+	// The version of the test template that the test run used. This value is 1 for
+	// recommended test templates.
+	TestTemplateVersion *string
 
 	noSmithyDocumentSerde
 }
@@ -7955,6 +9750,9 @@ func (v *TestRunSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ErrorMessage != nil {
 		s.WriteString(schemas.TestRunSummary_errorMessage, *v.ErrorMessage)
 	}
+	if v.ReasonCode != "" {
+		s.WriteString(schemas.TestRunSummary_reasonCode, string(v.ReasonCode))
+	}
 	if v.ServiceArn != nil {
 		s.WriteString(schemas.TestRunSummary_serviceArn, *v.ServiceArn)
 	}
@@ -7969,6 +9767,9 @@ func (v *TestRunSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.TestTemplateArn != nil {
 		s.WriteString(schemas.TestRunSummary_testTemplateArn, *v.TestTemplateArn)
+	}
+	if v.TestTemplateVersion != nil {
+		s.WriteString(schemas.TestRunSummary_testTemplateVersion, *v.TestTemplateVersion)
 	}
 }
 func (v *TestRunSummary) Deserialize(d smithy.ShapeDeserializer) error {
@@ -7987,6 +9788,13 @@ func (v *TestRunSummary) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.TestRunSummary_errorMessage:
 			v.ErrorMessage = new(string)
 			return d.ReadString(schemas.TestRunSummary_errorMessage, v.ErrorMessage)
+		case schemas.TestRunSummary_reasonCode:
+			var ev string
+			if err := d.ReadString(schemas.TestRunSummary_reasonCode, &ev); err != nil {
+				return err
+			}
+			v.ReasonCode = TestRunReasonCode(ev)
+			return nil
 		case schemas.TestRunSummary_serviceArn:
 			v.ServiceArn = new(string)
 			return d.ReadString(schemas.TestRunSummary_serviceArn, v.ServiceArn)
@@ -8006,6 +9814,9 @@ func (v *TestRunSummary) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.TestRunSummary_testTemplateArn:
 			v.TestTemplateArn = new(string)
 			return d.ReadString(schemas.TestRunSummary_testTemplateArn, v.TestTemplateArn)
+		case schemas.TestRunSummary_testTemplateVersion:
+			v.TestTemplateVersion = new(string)
+			return d.ReadString(schemas.TestRunSummary_testTemplateVersion, v.TestTemplateVersion)
 		}
 		return nil
 	})
@@ -8134,6 +9945,10 @@ type TestSummary struct {
 	// This member is required.
 	TotalTestRuns *int32
 
+	// The version of the test template that the test is pinned to. This value is 1
+	// for recommended test templates.
+	TestTemplateVersion *string
+
 	noSmithyDocumentSerde
 }
 
@@ -8159,6 +9974,9 @@ func (v *TestSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.TestTemplateArn != nil {
 		s.WriteString(schemas.TestSummary_testTemplateArn, *v.TestTemplateArn)
 	}
+	if v.TestTemplateVersion != nil {
+		s.WriteString(schemas.TestSummary_testTemplateVersion, *v.TestTemplateVersion)
+	}
 	if v.TotalTestRuns != nil {
 		s.WriteInt32(schemas.TestSummary_totalTestRuns, *v.TotalTestRuns)
 	}
@@ -8181,6 +9999,9 @@ func (v *TestSummary) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.TestSummary_testTemplateArn:
 			v.TestTemplateArn = new(string)
 			return d.ReadString(schemas.TestSummary_testTemplateArn, v.TestTemplateArn)
+		case schemas.TestSummary_testTemplateVersion:
+			v.TestTemplateVersion = new(string)
+			return d.ReadString(schemas.TestSummary_testTemplateVersion, v.TestTemplateVersion)
 		case schemas.TestSummary_totalTestRuns:
 			v.TotalTestRuns = new(int32)
 			return d.ReadInt32(schemas.TestSummary_totalTestRuns, v.TotalTestRuns)
@@ -8206,11 +10027,52 @@ type TestTemplate struct {
 	// The fault actions the test template runs.
 	Actions []TestAction
 
+	// The date and time that the test template was created.
+	CreatedAt *time.Time
+
 	// A description of the test template.
 	Description *string
 
+	// How AWS Resilience Hub evaluates the runs of tests that you create from this
+	// test template.
+	EvaluationCriteria TestTemplateEvaluationCriteria
+
+	// The maximum duration of a test run, in minutes, calculated from the longest
+	// chain of actions in the test template. Present for custom test templates only.
+	MaxDurationInMinutes *int32
+
+	// The identifier of the organization that the test template is shared with.
+	// Present only while sharing is enabled.
+	OrganizationId *string
+
 	// The parameters the test template accepts.
 	Parameters []TestTemplateParameter
+
+	// Specifies whether the owner shares the test template with their organization.
+	// Returned only to the account that owns the template.
+	SharingEnabled *bool
+
+	// The tags on the test template. Recommended test templates don't have tags.
+	Tags map[string]string
+
+	// The scope of the disruption that the test template simulates.
+	TestBoundary TestTemplateTestBoundary
+
+	// The date and time that the description or organization sharing of the test
+	// template was last updated.
+	UpdatedAt *time.Time
+
+	// The version of the test template. Recommended test templates have a single
+	// version, 1.
+	Version *string
+
+	// The date and time that this version was created. Absent for version 1. For
+	// version 1, see createdAt .
+	VersionCreatedAt *time.Time
+
+	// The description of the changes in this version. Absent when the version has no
+	// description.
+	VersionDescription *string
 
 	noSmithyDocumentSerde
 }
@@ -8222,16 +10084,53 @@ func (v *TestTemplate) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TestTemplate) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeTestActionList(s, schemas.TestTemplate_actions, v.Actions)
+	if v.Actions != nil {
+		serializeTestActionList(s, schemas.TestTemplate_actions, v.Actions)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.TestTemplate_createdAt, *v.CreatedAt)
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.TestTemplate_description, *v.Description)
+	}
+	if v.EvaluationCriteria != "" {
+		s.WriteString(schemas.TestTemplate_evaluationCriteria, string(v.EvaluationCriteria))
+	}
+	if v.MaxDurationInMinutes != nil {
+		s.WriteInt32(schemas.TestTemplate_maxDurationInMinutes, *v.MaxDurationInMinutes)
 	}
 	if v.Name != nil {
 		s.WriteString(schemas.TestTemplate_name, *v.Name)
 	}
-	serializeTestTemplateParameterList(s, schemas.TestTemplate_parameters, v.Parameters)
+	if v.OrganizationId != nil {
+		s.WriteString(schemas.TestTemplate_organizationId, *v.OrganizationId)
+	}
+	if v.Parameters != nil {
+		serializeTestTemplateParameterList(s, schemas.TestTemplate_parameters, v.Parameters)
+	}
+	if v.SharingEnabled != nil {
+		s.WriteBool(schemas.TestTemplate_sharingEnabled, *v.SharingEnabled)
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.TestTemplate_tags, v.Tags)
+	}
+	if v.TestBoundary != "" {
+		s.WriteString(schemas.TestTemplate_testBoundary, string(v.TestBoundary))
+	}
 	if v.TestTemplateArn != nil {
 		s.WriteString(schemas.TestTemplate_testTemplateArn, *v.TestTemplateArn)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.TestTemplate_updatedAt, *v.UpdatedAt)
+	}
+	if v.Version != nil {
+		s.WriteString(schemas.TestTemplate_version, *v.Version)
+	}
+	if v.VersionCreatedAt != nil {
+		s.WriteTime(schemas.TestTemplate_versionCreatedAt, *v.VersionCreatedAt)
+	}
+	if v.VersionDescription != nil {
+		s.WriteString(schemas.TestTemplate_versionDescription, *v.VersionDescription)
 	}
 }
 func (v *TestTemplate) Deserialize(d smithy.ShapeDeserializer) error {
@@ -8239,17 +10138,123 @@ func (v *TestTemplate) Deserialize(d smithy.ShapeDeserializer) error {
 		switch s {
 		case schemas.TestTemplate_actions:
 			return deserializeTestActionList(d, schemas.TestTemplate_actions, &v.Actions)
+		case schemas.TestTemplate_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.TestTemplate_createdAt, v.CreatedAt)
 		case schemas.TestTemplate_description:
 			v.Description = new(string)
 			return d.ReadString(schemas.TestTemplate_description, v.Description)
+		case schemas.TestTemplate_evaluationCriteria:
+			var ev string
+			if err := d.ReadString(schemas.TestTemplate_evaluationCriteria, &ev); err != nil {
+				return err
+			}
+			v.EvaluationCriteria = TestTemplateEvaluationCriteria(ev)
+			return nil
+		case schemas.TestTemplate_maxDurationInMinutes:
+			v.MaxDurationInMinutes = new(int32)
+			return d.ReadInt32(schemas.TestTemplate_maxDurationInMinutes, v.MaxDurationInMinutes)
 		case schemas.TestTemplate_name:
 			v.Name = new(string)
 			return d.ReadString(schemas.TestTemplate_name, v.Name)
+		case schemas.TestTemplate_organizationId:
+			v.OrganizationId = new(string)
+			return d.ReadString(schemas.TestTemplate_organizationId, v.OrganizationId)
 		case schemas.TestTemplate_parameters:
 			return deserializeTestTemplateParameterList(d, schemas.TestTemplate_parameters, &v.Parameters)
+		case schemas.TestTemplate_sharingEnabled:
+			v.SharingEnabled = new(bool)
+			return d.ReadBool(schemas.TestTemplate_sharingEnabled, v.SharingEnabled)
+		case schemas.TestTemplate_tags:
+			return deserializeTagMap(d, schemas.TestTemplate_tags, &v.Tags)
+		case schemas.TestTemplate_testBoundary:
+			var ev string
+			if err := d.ReadString(schemas.TestTemplate_testBoundary, &ev); err != nil {
+				return err
+			}
+			v.TestBoundary = TestTemplateTestBoundary(ev)
+			return nil
 		case schemas.TestTemplate_testTemplateArn:
 			v.TestTemplateArn = new(string)
 			return d.ReadString(schemas.TestTemplate_testTemplateArn, v.TestTemplateArn)
+		case schemas.TestTemplate_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.TestTemplate_updatedAt, v.UpdatedAt)
+		case schemas.TestTemplate_version:
+			v.Version = new(string)
+			return d.ReadString(schemas.TestTemplate_version, v.Version)
+		case schemas.TestTemplate_versionCreatedAt:
+			v.VersionCreatedAt = new(time.Time)
+			return d.ReadTime(schemas.TestTemplate_versionCreatedAt, v.VersionCreatedAt)
+		case schemas.TestTemplate_versionDescription:
+			v.VersionDescription = new(string)
+			return d.ReadString(schemas.TestTemplate_versionDescription, v.VersionDescription)
+		}
+		return nil
+	})
+}
+
+// Defines a fault action in a custom test template.
+type TestTemplateActionInput struct {
+
+	// The identifier of the AWS Fault Injection Service (FIS) action to run, for
+	// example aws:ec2:stop-instances .
+	//
+	// This member is required.
+	ActionId *string
+
+	// A name for the action that is unique within the test template. The name can
+	// have up to 64 characters and can't contain whitespace. Other actions use this
+	// name in startAfter .
+	//
+	// This member is required.
+	ActionName *string
+
+	// The parameters of the FIS action, as key-value pairs.
+	Parameters map[string]string
+
+	// The names of the actions in the same test template that must finish before this
+	// action starts. You can specify up to 9 unique action names, and the actions
+	// can't form a loop. If you don't specify any, the action starts when the test run
+	// starts.
+	StartAfter []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *TestTemplateActionInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TestTemplateActionInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TestTemplateActionInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ActionId != nil {
+		s.WriteString(schemas.TestTemplateActionInput_actionId, *v.ActionId)
+	}
+	if v.ActionName != nil {
+		s.WriteString(schemas.TestTemplateActionInput_actionName, *v.ActionName)
+	}
+	if v.Parameters != nil {
+		serializeTestTemplateActionParameters(s, schemas.TestTemplateActionInput_parameters, v.Parameters)
+	}
+	if v.StartAfter != nil {
+		serializeTestTemplateActionStartAfterList(s, schemas.TestTemplateActionInput_startAfter, v.StartAfter)
+	}
+}
+func (v *TestTemplateActionInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TestTemplateActionInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TestTemplateActionInput_actionId:
+			v.ActionId = new(string)
+			return d.ReadString(schemas.TestTemplateActionInput_actionId, v.ActionId)
+		case schemas.TestTemplateActionInput_actionName:
+			v.ActionName = new(string)
+			return d.ReadString(schemas.TestTemplateActionInput_actionName, v.ActionName)
+		case schemas.TestTemplateActionInput_parameters:
+			return deserializeTestTemplateActionParameters(d, schemas.TestTemplateActionInput_parameters, &v.Parameters)
+		case schemas.TestTemplateActionInput_startAfter:
+			return deserializeTestTemplateActionStartAfterList(d, schemas.TestTemplateActionInput_startAfter, &v.StartAfter)
 		}
 		return nil
 	})
@@ -8359,6 +10364,26 @@ type TestTemplateSummary struct {
 	// This member is required.
 	TestTemplateArn *string
 
+	// The date and time that the test template was created.
+	CreatedAt *time.Time
+
+	// The latest version of the test template.
+	LatestVersion *string
+
+	// The identifier of the organization that the test template is shared with.
+	// Present only while sharing is enabled.
+	OrganizationId *string
+
+	// Specifies whether the owner shares the test template with their organization.
+	// Returned only to the account that owns the template.
+	SharingEnabled *bool
+
+	// Where the test template comes from, relative to you.
+	Source TestTemplateSource
+
+	// The scope of the disruption that the test template simulates.
+	TestBoundary TestTemplateTestBoundary
+
 	noSmithyDocumentSerde
 }
 
@@ -8369,11 +10394,29 @@ func (v *TestTemplateSummary) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TestTemplateSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.TestTemplateSummary_createdAt, *v.CreatedAt)
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.TestTemplateSummary_description, *v.Description)
 	}
+	if v.LatestVersion != nil {
+		s.WriteString(schemas.TestTemplateSummary_latestVersion, *v.LatestVersion)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.TestTemplateSummary_name, *v.Name)
+	}
+	if v.OrganizationId != nil {
+		s.WriteString(schemas.TestTemplateSummary_organizationId, *v.OrganizationId)
+	}
+	if v.SharingEnabled != nil {
+		s.WriteBool(schemas.TestTemplateSummary_sharingEnabled, *v.SharingEnabled)
+	}
+	if v.Source != "" {
+		s.WriteString(schemas.TestTemplateSummary_source, string(v.Source))
+	}
+	if v.TestBoundary != "" {
+		s.WriteString(schemas.TestTemplateSummary_testBoundary, string(v.TestBoundary))
 	}
 	if v.TestTemplateArn != nil {
 		s.WriteString(schemas.TestTemplateSummary_testTemplateArn, *v.TestTemplateArn)
@@ -8382,15 +10425,123 @@ func (v *TestTemplateSummary) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *TestTemplateSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TestTemplateSummary, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.TestTemplateSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.TestTemplateSummary_createdAt, v.CreatedAt)
 		case schemas.TestTemplateSummary_description:
 			v.Description = new(string)
 			return d.ReadString(schemas.TestTemplateSummary_description, v.Description)
+		case schemas.TestTemplateSummary_latestVersion:
+			v.LatestVersion = new(string)
+			return d.ReadString(schemas.TestTemplateSummary_latestVersion, v.LatestVersion)
 		case schemas.TestTemplateSummary_name:
 			v.Name = new(string)
 			return d.ReadString(schemas.TestTemplateSummary_name, v.Name)
+		case schemas.TestTemplateSummary_organizationId:
+			v.OrganizationId = new(string)
+			return d.ReadString(schemas.TestTemplateSummary_organizationId, v.OrganizationId)
+		case schemas.TestTemplateSummary_sharingEnabled:
+			v.SharingEnabled = new(bool)
+			return d.ReadBool(schemas.TestTemplateSummary_sharingEnabled, v.SharingEnabled)
+		case schemas.TestTemplateSummary_source:
+			var ev string
+			if err := d.ReadString(schemas.TestTemplateSummary_source, &ev); err != nil {
+				return err
+			}
+			v.Source = TestTemplateSource(ev)
+			return nil
+		case schemas.TestTemplateSummary_testBoundary:
+			var ev string
+			if err := d.ReadString(schemas.TestTemplateSummary_testBoundary, &ev); err != nil {
+				return err
+			}
+			v.TestBoundary = TestTemplateTestBoundary(ev)
+			return nil
 		case schemas.TestTemplateSummary_testTemplateArn:
 			v.TestTemplateArn = new(string)
 			return d.ReadString(schemas.TestTemplateSummary_testTemplateArn, v.TestTemplateArn)
+		}
+		return nil
+	})
+}
+
+// Contains summary information about a version of a test template.
+type TestTemplateVersionSummary struct {
+
+	// The name of the test template.
+	//
+	// This member is required.
+	Name *string
+
+	// The ARN of the test template.
+	//
+	// This member is required.
+	TestTemplateArn *string
+
+	// The description of the test template.
+	Description *string
+
+	// The version number.
+	Version *string
+
+	// The date and time that this version was created. Absent for version 1. For
+	// version 1, see the createdAt of the test template.
+	VersionCreatedAt *time.Time
+
+	// The description of the changes in this version. Absent when the version has no
+	// description.
+	VersionDescription *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *TestTemplateVersionSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TestTemplateVersionSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TestTemplateVersionSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.TestTemplateVersionSummary_description, *v.Description)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.TestTemplateVersionSummary_name, *v.Name)
+	}
+	if v.TestTemplateArn != nil {
+		s.WriteString(schemas.TestTemplateVersionSummary_testTemplateArn, *v.TestTemplateArn)
+	}
+	if v.Version != nil {
+		s.WriteString(schemas.TestTemplateVersionSummary_version, *v.Version)
+	}
+	if v.VersionCreatedAt != nil {
+		s.WriteTime(schemas.TestTemplateVersionSummary_versionCreatedAt, *v.VersionCreatedAt)
+	}
+	if v.VersionDescription != nil {
+		s.WriteString(schemas.TestTemplateVersionSummary_versionDescription, *v.VersionDescription)
+	}
+}
+func (v *TestTemplateVersionSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TestTemplateVersionSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TestTemplateVersionSummary_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.TestTemplateVersionSummary_description, v.Description)
+		case schemas.TestTemplateVersionSummary_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.TestTemplateVersionSummary_name, v.Name)
+		case schemas.TestTemplateVersionSummary_testTemplateArn:
+			v.TestTemplateArn = new(string)
+			return d.ReadString(schemas.TestTemplateVersionSummary_testTemplateArn, v.TestTemplateArn)
+		case schemas.TestTemplateVersionSummary_version:
+			v.Version = new(string)
+			return d.ReadString(schemas.TestTemplateVersionSummary_version, v.Version)
+		case schemas.TestTemplateVersionSummary_versionCreatedAt:
+			v.VersionCreatedAt = new(time.Time)
+			return d.ReadTime(schemas.TestTemplateVersionSummary_versionCreatedAt, v.VersionCreatedAt)
+		case schemas.TestTemplateVersionSummary_versionDescription:
+			v.VersionDescription = new(string)
+			return d.ReadString(schemas.TestTemplateVersionSummary_versionDescription, v.VersionDescription)
 		}
 		return nil
 	})
@@ -8641,6 +10792,7 @@ func (*UnknownUnionMember) isPolicyEventMetadata()       {}
 func (*UnknownUnionMember) isReportOutput()              {}
 func (*UnknownUnionMember) isReportOutputConfiguration() {}
 func (*UnknownUnionMember) isResourceConfiguration()     {}
+func (*UnknownUnionMember) isScoreSignalDetails()        {}
 func (*UnknownUnionMember) isServiceEventMetadata()      {}
 func (*UnknownUnionMember) isSystemEventMetadata()       {}
 func (*UnknownUnionMember) isTestRunSourceEventDetail()  {}

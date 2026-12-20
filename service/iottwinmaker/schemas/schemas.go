@@ -7,4147 +7,3439 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var BatchPutPropertyValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "BatchPutPropertyValues",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workspaces/{workspaceId}/entity-properties",
-	Code: 200})
-
-var CancelMetadataTransferJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "CancelMetadataTransferJob",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/metadata-transfer-jobs/{metadataTransferJobId}/cancel",
-	Code: 200})
-
-var CreateComponentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "CreateComponentType",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workspaces/{workspaceId}/component-types/{componentTypeId}",
-	Code: 200})
-
-var CreateEntity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "CreateEntity",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workspaces/{workspaceId}/entities",
-	Code: 200})
-
-var CreateMetadataTransferJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "CreateMetadataTransferJob",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/metadata-transfer-jobs",
-	Code: 200})
-
-var CreateScene = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "CreateScene",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workspaces/{workspaceId}/scenes",
-	Code: 200})
-
-var CreateSyncJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "CreateSyncJob",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workspaces/{workspaceId}/sync-jobs/{syncSource}",
-	Code: 200})
-
-var CreateWorkspace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "CreateWorkspace",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workspaces/{workspaceId}",
-	Code: 200})
-
-var DeleteComponentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "DeleteComponentType",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/workspaces/{workspaceId}/component-types/{componentTypeId}",
-	Code: 200})
-
-var DeleteEntity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "DeleteEntity",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/workspaces/{workspaceId}/entities/{entityId}",
-	Code: 200})
-
-var DeleteScene = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "DeleteScene",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/workspaces/{workspaceId}/scenes/{sceneId}",
-	Code: 200})
-
-var DeleteSyncJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "DeleteSyncJob",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/workspaces/{workspaceId}/sync-jobs/{syncSource}",
-	Code: 200})
-
-var DeleteWorkspace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "DeleteWorkspace",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/workspaces/{workspaceId}",
-	Code: 200})
-
-var ExecuteQuery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ExecuteQuery",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/queries/execution",
-	Code: 200})
-
-var GetComponentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "GetComponentType",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceId}/component-types/{componentTypeId}",
-	Code: 200})
-
-var GetEntity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "GetEntity",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceId}/entities/{entityId}",
-	Code: 200})
-
-var GetMetadataTransferJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "GetMetadataTransferJob",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/metadata-transfer-jobs/{metadataTransferJobId}",
-	Code: 200})
-
-var GetPricingPlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "GetPricingPlan",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/pricingplan",
-	Code: 200})
-
-var GetPropertyValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "GetPropertyValue",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workspaces/{workspaceId}/entity-properties/value",
-	Code: 200})
-
-var GetPropertyValueHistory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "GetPropertyValueHistory",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workspaces/{workspaceId}/entity-properties/history",
-	Code: 200})
-
-var GetScene = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "GetScene",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceId}/scenes/{sceneId}",
-	Code: 200})
-
-var GetSyncJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "GetSyncJob",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/sync-jobs/{syncSource}",
-	Code: 200})
-
-var GetWorkspace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "GetWorkspace",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/workspaces/{workspaceId}",
-	Code: 200})
-
-var ListComponents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListComponents",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workspaces/{workspaceId}/entities/{entityId}/components-list",
-	Code: 200})
-
-var ListComponentTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListComponentTypes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workspaces/{workspaceId}/component-types-list",
-	Code: 200})
-
-var ListEntities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListEntities",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workspaces/{workspaceId}/entities-list",
-	Code: 200})
-
-var ListMetadataTransferJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListMetadataTransferJobs",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/metadata-transfer-jobs-list",
-	Code: 200})
-
-var ListProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListProperties",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workspaces/{workspaceId}/properties-list",
-	Code: 200})
-
-var ListScenes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListScenes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workspaces/{workspaceId}/scenes-list",
-	Code: 200})
-
-var ListSyncJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListSyncJobs",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workspaces/{workspaceId}/sync-jobs-list",
-	Code: 200})
-
-var ListSyncResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListSyncResources",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workspaces/{workspaceId}/sync-jobs/{syncSource}/resources-list",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags-list",
-	Code: 200})
-
-var ListWorkspaces = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListWorkspaces",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/workspaces-list",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags",
-	Code: 200})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags",
-	Code: 200})
-
-var UpdateComponentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "UpdateComponentType",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/workspaces/{workspaceId}/component-types/{componentTypeId}",
-	Code: 200})
-
-var UpdateEntity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "UpdateEntity",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/workspaces/{workspaceId}/entities/{entityId}",
-	Code: 200})
-
-var UpdatePricingPlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "UpdatePricingPlan",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/pricingplan",
-	Code: 200})
-
-var UpdateScene = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "UpdateScene",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/workspaces/{workspaceId}/scenes/{sceneId}",
-	Code: 200})
-
-var UpdateWorkspace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "UpdateWorkspace",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/workspaces/{workspaceId}",
-	Code: 200})
-
-var _AWSIoTTwinMaker = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "AWSIoTTwinMaker",
-}, smithy.ShapeTypeService, 0)
-
-var AWSIoTTwinMaker = smithy.NewServiceSchema(_AWSIoTTwinMaker, "2021-11-29")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_message *smithy.Schema
-
-var BatchPutPropertyError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "BatchPutPropertyError",
-}, smithy.ShapeTypeStructure, 3)
-var BatchPutPropertyError_errorCode *smithy.Schema
-
-var BatchPutPropertyError_errorMessage *smithy.Schema
-
-var BatchPutPropertyError_entry *smithy.Schema
-
-var BatchPutPropertyErrorEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "BatchPutPropertyErrorEntry",
-}, smithy.ShapeTypeStructure, 1)
-var BatchPutPropertyErrorEntry_errors *smithy.Schema
-
-var _Boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "Boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var BundleInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "BundleInformation",
-}, smithy.ShapeTypeStructure, 2)
-var BundleInformation_bundleNames *smithy.Schema
-
-var BundleInformation_pricingTier *smithy.Schema
-
-var _BundleName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "BundleName",
-}, smithy.ShapeTypeString, 0)
-
-var ColumnDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ColumnDescription",
-}, smithy.ShapeTypeStructure, 2)
-var ColumnDescription_name *smithy.Schema
-
-var ColumnDescription_type *smithy.Schema
-
-var _ColumnDescriptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ColumnDescriptions",
-}, smithy.ShapeTypeList, 1)
-var _ColumnDescriptions_member *smithy.Schema
-
-var _ColumnName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ColumnName",
-}, smithy.ShapeTypeString, 0)
-
-var _ColumnType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ColumnType",
-}, smithy.ShapeTypeString, 0)
-
-var _ComponentPath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ComponentPath",
-}, smithy.ShapeTypeString, 0)
-
-var ComponentPropertyGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ComponentPropertyGroupRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ComponentPropertyGroupRequest_groupType *smithy.Schema
-
-var ComponentPropertyGroupRequest_propertyNames *smithy.Schema
-
-var ComponentPropertyGroupRequest_updateType *smithy.Schema
-
-var _ComponentPropertyGroupRequests = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ComponentPropertyGroupRequests",
-}, smithy.ShapeTypeMap, 2)
-var _ComponentPropertyGroupRequests_key *smithy.Schema
-
-var _ComponentPropertyGroupRequests_value *smithy.Schema
-
-var ComponentPropertyGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ComponentPropertyGroupResponse",
-}, smithy.ShapeTypeStructure, 3)
-var ComponentPropertyGroupResponse_groupType *smithy.Schema
-
-var ComponentPropertyGroupResponse_propertyNames *smithy.Schema
-
-var ComponentPropertyGroupResponse_isInherited *smithy.Schema
-
-var _ComponentPropertyGroupResponses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ComponentPropertyGroupResponses",
-}, smithy.ShapeTypeMap, 2)
-var _ComponentPropertyGroupResponses_key *smithy.Schema
-
-var _ComponentPropertyGroupResponses_value *smithy.Schema
-
-var ComponentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ComponentRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ComponentRequest_description *smithy.Schema
-
-var ComponentRequest_componentTypeId *smithy.Schema
-
-var ComponentRequest_properties *smithy.Schema
-
-var ComponentRequest_propertyGroups *smithy.Schema
-
-var ComponentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ComponentResponse",
-}, smithy.ShapeTypeStructure, 11)
-var ComponentResponse_componentName *smithy.Schema
-
-var ComponentResponse_description *smithy.Schema
-
-var ComponentResponse_componentTypeId *smithy.Schema
-
-var ComponentResponse_status *smithy.Schema
-
-var ComponentResponse_definedIn *smithy.Schema
-
-var ComponentResponse_properties *smithy.Schema
-
-var ComponentResponse_propertyGroups *smithy.Schema
-
-var ComponentResponse_syncSource *smithy.Schema
-
-var ComponentResponse_areAllPropertiesReturned *smithy.Schema
-
-var ComponentResponse_compositeComponents *smithy.Schema
-
-var ComponentResponse_areAllCompositeComponentsReturned *smithy.Schema
-
-var _ComponentsMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ComponentsMap",
-}, smithy.ShapeTypeMap, 2)
-var _ComponentsMap_key *smithy.Schema
-
-var _ComponentsMap_value *smithy.Schema
-
-var _ComponentsMapRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ComponentsMapRequest",
-}, smithy.ShapeTypeMap, 2)
-var _ComponentsMapRequest_key *smithy.Schema
-
-var _ComponentsMapRequest_value *smithy.Schema
-
-var _ComponentSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ComponentSummaries",
-}, smithy.ShapeTypeList, 1)
-var _ComponentSummaries_member *smithy.Schema
-
-var ComponentSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ComponentSummary",
-}, smithy.ShapeTypeStructure, 8)
-var ComponentSummary_componentName *smithy.Schema
-
-var ComponentSummary_componentTypeId *smithy.Schema
-
-var ComponentSummary_definedIn *smithy.Schema
-
-var ComponentSummary_description *smithy.Schema
-
-var ComponentSummary_propertyGroups *smithy.Schema
-
-var ComponentSummary_status *smithy.Schema
-
-var ComponentSummary_syncSource *smithy.Schema
-
-var ComponentSummary_componentPath *smithy.Schema
-
-var _ComponentTypeId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ComponentTypeId",
-}, smithy.ShapeTypeString, 0)
-
-var _ComponentTypeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ComponentTypeName",
-}, smithy.ShapeTypeString, 0)
-
-var _ComponentTypeSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ComponentTypeSummaries",
-}, smithy.ShapeTypeList, 1)
-var _ComponentTypeSummaries_member *smithy.Schema
-
-var ComponentTypeSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ComponentTypeSummary",
-}, smithy.ShapeTypeStructure, 7)
-var ComponentTypeSummary_arn *smithy.Schema
-
-var ComponentTypeSummary_componentTypeId *smithy.Schema
-
-var ComponentTypeSummary_creationDateTime *smithy.Schema
-
-var ComponentTypeSummary_updateDateTime *smithy.Schema
-
-var ComponentTypeSummary_description *smithy.Schema
-
-var ComponentTypeSummary_status *smithy.Schema
-
-var ComponentTypeSummary_componentTypeName *smithy.Schema
-
-var ComponentUpdateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ComponentUpdateRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ComponentUpdateRequest_updateType *smithy.Schema
-
-var ComponentUpdateRequest_description *smithy.Schema
-
-var ComponentUpdateRequest_componentTypeId *smithy.Schema
-
-var ComponentUpdateRequest_propertyUpdates *smithy.Schema
-
-var ComponentUpdateRequest_propertyGroupUpdates *smithy.Schema
-
-var _ComponentUpdatesMapRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ComponentUpdatesMapRequest",
-}, smithy.ShapeTypeMap, 2)
-var _ComponentUpdatesMapRequest_key *smithy.Schema
-
-var _ComponentUpdatesMapRequest_value *smithy.Schema
-
-var _ComponentUpdateType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ComponentUpdateType",
-}, smithy.ShapeTypeString, 0)
-
-var CompositeComponentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "CompositeComponentRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CompositeComponentRequest_description *smithy.Schema
-
-var CompositeComponentRequest_properties *smithy.Schema
-
-var CompositeComponentRequest_propertyGroups *smithy.Schema
-
-var _CompositeComponentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "CompositeComponentResponse",
-}, smithy.ShapeTypeMap, 2)
-var _CompositeComponentResponse_key *smithy.Schema
-
-var _CompositeComponentResponse_value *smithy.Schema
-
-var _CompositeComponentsMapRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "CompositeComponentsMapRequest",
-}, smithy.ShapeTypeMap, 2)
-var _CompositeComponentsMapRequest_key *smithy.Schema
-
-var _CompositeComponentsMapRequest_value *smithy.Schema
-
-var CompositeComponentTypeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "CompositeComponentTypeRequest",
-}, smithy.ShapeTypeStructure, 1)
-var CompositeComponentTypeRequest_componentTypeId *smithy.Schema
-
-var CompositeComponentTypeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "CompositeComponentTypeResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CompositeComponentTypeResponse_componentTypeId *smithy.Schema
-
-var CompositeComponentTypeResponse_isInherited *smithy.Schema
-
-var _CompositeComponentTypesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "CompositeComponentTypesRequest",
-}, smithy.ShapeTypeMap, 2)
-var _CompositeComponentTypesRequest_key *smithy.Schema
-
-var _CompositeComponentTypesRequest_value *smithy.Schema
-
-var _CompositeComponentTypesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "CompositeComponentTypesResponse",
-}, smithy.ShapeTypeMap, 2)
-var _CompositeComponentTypesResponse_key *smithy.Schema
-
-var _CompositeComponentTypesResponse_value *smithy.Schema
-
-var CompositeComponentUpdateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "CompositeComponentUpdateRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CompositeComponentUpdateRequest_updateType *smithy.Schema
-
-var CompositeComponentUpdateRequest_description *smithy.Schema
-
-var CompositeComponentUpdateRequest_propertyUpdates *smithy.Schema
-
-var CompositeComponentUpdateRequest_propertyGroupUpdates *smithy.Schema
-
-var _CompositeComponentUpdatesMapRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "CompositeComponentUpdatesMapRequest",
-}, smithy.ShapeTypeMap, 2)
-var _CompositeComponentUpdatesMapRequest_key *smithy.Schema
-
-var _CompositeComponentUpdatesMapRequest_value *smithy.Schema
-
-var _Configuration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "Configuration",
-}, smithy.ShapeTypeMap, 2)
-var _Configuration_key *smithy.Schema
-
-var _Configuration_value *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConflictException_message *smithy.Schema
-
-var ConnectorFailureException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ConnectorFailureException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 424})
-var ConnectorFailureException_message *smithy.Schema
-
-var ConnectorTimeoutException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ConnectorTimeoutException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 424})
-var ConnectorTimeoutException_message *smithy.Schema
-
-var DataConnector = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "DataConnector",
-}, smithy.ShapeTypeStructure, 2)
-var DataConnector_lambda *smithy.Schema
-
-var DataConnector_isNative *smithy.Schema
-
-var DataType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "DataType",
-}, smithy.ShapeTypeStructure, 5)
-var DataType_type *smithy.Schema
-
-var DataType_nestedType *smithy.Schema
-
-var DataType_allowedValues *smithy.Schema
-
-var DataType_unitOfMeasure *smithy.Schema
-
-var DataType_relationship *smithy.Schema
-
-var DataValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "DataValue",
-}, smithy.ShapeTypeStructure, 9)
-var DataValue_booleanValue *smithy.Schema
-
-var DataValue_doubleValue *smithy.Schema
-
-var DataValue_integerValue *smithy.Schema
-
-var DataValue_longValue *smithy.Schema
-
-var DataValue_stringValue *smithy.Schema
-
-var DataValue_listValue *smithy.Schema
-
-var DataValue_mapValue *smithy.Schema
-
-var DataValue_relationshipValue *smithy.Schema
-
-var DataValue_expression *smithy.Schema
-
-var _DataValueList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "DataValueList",
-}, smithy.ShapeTypeList, 1)
-var _DataValueList_member *smithy.Schema
-
-var _DataValueMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "DataValueMap",
-}, smithy.ShapeTypeMap, 2)
-var _DataValueMap_key *smithy.Schema
-
-var _DataValueMap_value *smithy.Schema
-
-var _Description = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "Description",
-}, smithy.ShapeTypeString, 0)
-
-var DestinationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "DestinationConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var DestinationConfiguration_type *smithy.Schema
-
-var DestinationConfiguration_s3Configuration *smithy.Schema
-
-var DestinationConfiguration_iotTwinMakerConfiguration *smithy.Schema
-
-var _DestinationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "DestinationType",
-}, smithy.ShapeTypeString, 0)
-
-var _Double = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "Double",
-}, smithy.ShapeTypeDouble, 0)
-
-var _EntityId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "EntityId",
-}, smithy.ShapeTypeString, 0)
-
-var _EntityName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "EntityName",
-}, smithy.ShapeTypeString, 0)
-
-var EntityPropertyReference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "EntityPropertyReference",
-}, smithy.ShapeTypeStructure, 5)
-var EntityPropertyReference_componentName *smithy.Schema
-
-var EntityPropertyReference_componentPath *smithy.Schema
-
-var EntityPropertyReference_externalIdProperty *smithy.Schema
-
-var EntityPropertyReference_entityId *smithy.Schema
-
-var EntityPropertyReference_propertyName *smithy.Schema
-
-var _EntitySummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "EntitySummaries",
-}, smithy.ShapeTypeList, 1)
-var _EntitySummaries_member *smithy.Schema
-
-var EntitySummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "EntitySummary",
-}, smithy.ShapeTypeStructure, 9)
-var EntitySummary_entityId *smithy.Schema
-
-var EntitySummary_entityName *smithy.Schema
-
-var EntitySummary_arn *smithy.Schema
-
-var EntitySummary_parentEntityId *smithy.Schema
-
-var EntitySummary_status *smithy.Schema
-
-var EntitySummary_description *smithy.Schema
-
-var EntitySummary_hasChildEntities *smithy.Schema
-
-var EntitySummary_creationDateTime *smithy.Schema
-
-var EntitySummary_updateDateTime *smithy.Schema
-
-var _Entries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "Entries",
-}, smithy.ShapeTypeList, 1)
-var _Entries_member *smithy.Schema
-
-var _ErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ErrorCode",
-}, smithy.ShapeTypeString, 0)
-
-var ErrorDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ErrorDetails",
-}, smithy.ShapeTypeStructure, 2)
-var ErrorDetails_code *smithy.Schema
-
-var ErrorDetails_message *smithy.Schema
-
-var _ErrorEntries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ErrorEntries",
-}, smithy.ShapeTypeList, 1)
-var _ErrorEntries_member *smithy.Schema
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _Errors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "Errors",
-}, smithy.ShapeTypeList, 1)
-var _Errors_member *smithy.Schema
-
-var _ExceptionMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ExceptionMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _Expression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "Expression",
-}, smithy.ShapeTypeString, 0)
-
-var _ExtendsFrom = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ExtendsFrom",
-}, smithy.ShapeTypeList, 1)
-var _ExtendsFrom_member *smithy.Schema
-
-var _ExternalIdProperty = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ExternalIdProperty",
-}, smithy.ShapeTypeMap, 2)
-var _ExternalIdProperty_key *smithy.Schema
-
-var _ExternalIdProperty_value *smithy.Schema
-
-var FilterByAsset = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "FilterByAsset",
-}, smithy.ShapeTypeStructure, 4)
-var FilterByAsset_assetId *smithy.Schema
-
-var FilterByAsset_assetExternalId *smithy.Schema
-
-var FilterByAsset_includeOffspring *smithy.Schema
-
-var FilterByAsset_includeAssetModel *smithy.Schema
-
-var FilterByAssetModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "FilterByAssetModel",
-}, smithy.ShapeTypeStructure, 4)
-var FilterByAssetModel_assetModelId *smithy.Schema
-
-var FilterByAssetModel_assetModelExternalId *smithy.Schema
-
-var FilterByAssetModel_includeOffspring *smithy.Schema
-
-var FilterByAssetModel_includeAssets *smithy.Schema
-
-var FilterByComponentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "FilterByComponentType",
-}, smithy.ShapeTypeStructure, 1)
-var FilterByComponentType_componentTypeId *smithy.Schema
-
-var FilterByEntity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "FilterByEntity",
-}, smithy.ShapeTypeStructure, 1)
-var FilterByEntity_entityId *smithy.Schema
-
-var FunctionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "FunctionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var FunctionRequest_requiredProperties *smithy.Schema
-
-var FunctionRequest_scope *smithy.Schema
-
-var FunctionRequest_implementedBy *smithy.Schema
-
-var FunctionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "FunctionResponse",
-}, smithy.ShapeTypeStructure, 4)
-var FunctionResponse_requiredProperties *smithy.Schema
-
-var FunctionResponse_scope *smithy.Schema
-
-var FunctionResponse_implementedBy *smithy.Schema
-
-var FunctionResponse_isInherited *smithy.Schema
-
-var _FunctionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "FunctionsRequest",
-}, smithy.ShapeTypeMap, 2)
-var _FunctionsRequest_key *smithy.Schema
-
-var _FunctionsRequest_value *smithy.Schema
-
-var _FunctionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "FunctionsResponse",
-}, smithy.ShapeTypeMap, 2)
-var _FunctionsResponse_key *smithy.Schema
-
-var _FunctionsResponse_value *smithy.Schema
-
-var _GeneratedSceneMetadataMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "GeneratedSceneMetadataMap",
-}, smithy.ShapeTypeMap, 2)
-var _GeneratedSceneMetadataMap_key *smithy.Schema
-
-var _GeneratedSceneMetadataMap_value *smithy.Schema
-
-var _GroupType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "GroupType",
-}, smithy.ShapeTypeString, 0)
-
-var _Id = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "Id",
-}, smithy.ShapeTypeString, 0)
-
-var _IdOrArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "IdOrArn",
-}, smithy.ShapeTypeString, 0)
-
-var _Integer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "Integer",
-}, smithy.ShapeTypeInteger, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_message *smithy.Schema
-
-var InterpolationParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "InterpolationParameters",
-}, smithy.ShapeTypeStructure, 2)
-var InterpolationParameters_interpolationType *smithy.Schema
-
-var InterpolationParameters_intervalInSeconds *smithy.Schema
-
-var _InterpolationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "InterpolationType",
-}, smithy.ShapeTypeString, 0)
-
-var _IntervalInSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "IntervalInSeconds",
-}, smithy.ShapeTypeLong, 0)
-
-var IotSiteWiseSourceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "IotSiteWiseSourceConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var IotSiteWiseSourceConfiguration_filters *smithy.Schema
-
-var IotSiteWiseSourceConfigurationFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "IotSiteWiseSourceConfigurationFilter",
-}, smithy.ShapeTypeUnion, 2)
-var IotSiteWiseSourceConfigurationFilter_filterByAssetModel *smithy.Schema
-
-var IotSiteWiseSourceConfigurationFilter_filterByAsset *smithy.Schema
-
-var _IotSiteWiseSourceConfigurationFilters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "IotSiteWiseSourceConfigurationFilters",
-}, smithy.ShapeTypeList, 1)
-var _IotSiteWiseSourceConfigurationFilters_member *smithy.Schema
-
-var IotTwinMakerDestinationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "IotTwinMakerDestinationConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var IotTwinMakerDestinationConfiguration_workspace *smithy.Schema
-
-var IotTwinMakerSourceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "IotTwinMakerSourceConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var IotTwinMakerSourceConfiguration_workspace *smithy.Schema
-
-var IotTwinMakerSourceConfiguration_filters *smithy.Schema
-
-var IotTwinMakerSourceConfigurationFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "IotTwinMakerSourceConfigurationFilter",
-}, smithy.ShapeTypeUnion, 2)
-var IotTwinMakerSourceConfigurationFilter_filterByComponentType *smithy.Schema
-
-var IotTwinMakerSourceConfigurationFilter_filterByEntity *smithy.Schema
-
-var _IotTwinMakerSourceConfigurationFilters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "IotTwinMakerSourceConfigurationFilters",
-}, smithy.ShapeTypeList, 1)
-var _IotTwinMakerSourceConfigurationFilters_member *smithy.Schema
-
-var _LambdaArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "LambdaArn",
-}, smithy.ShapeTypeString, 0)
-
-var LambdaFunction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "LambdaFunction",
-}, smithy.ShapeTypeStructure, 1)
-var LambdaFunction_arn *smithy.Schema
-
-var _LinkedService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "LinkedService",
-}, smithy.ShapeTypeString, 0)
-
-var _LinkedServices = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "LinkedServices",
-}, smithy.ShapeTypeList, 1)
-var _LinkedServices_member *smithy.Schema
-
-var ListComponentTypesFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListComponentTypesFilter",
-}, smithy.ShapeTypeUnion, 3)
-var ListComponentTypesFilter_extendsFrom *smithy.Schema
-
-var ListComponentTypesFilter_namespace *smithy.Schema
-
-var ListComponentTypesFilter_isAbstract *smithy.Schema
-
-var _ListComponentTypesFilters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListComponentTypesFilters",
-}, smithy.ShapeTypeList, 1)
-var _ListComponentTypesFilters_member *smithy.Schema
-
-var ListEntitiesFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListEntitiesFilter",
-}, smithy.ShapeTypeUnion, 3)
-var ListEntitiesFilter_parentEntityId *smithy.Schema
-
-var ListEntitiesFilter_componentTypeId *smithy.Schema
-
-var ListEntitiesFilter_externalId *smithy.Schema
-
-var _ListEntitiesFilters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListEntitiesFilters",
-}, smithy.ShapeTypeList, 1)
-var _ListEntitiesFilters_member *smithy.Schema
-
-var ListMetadataTransferJobsFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListMetadataTransferJobsFilter",
-}, smithy.ShapeTypeUnion, 2)
-var ListMetadataTransferJobsFilter_workspaceId *smithy.Schema
-
-var ListMetadataTransferJobsFilter_state *smithy.Schema
-
-var _ListMetadataTransferJobsFilters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListMetadataTransferJobsFilters",
-}, smithy.ShapeTypeList, 1)
-var _ListMetadataTransferJobsFilters_member *smithy.Schema
-
-var _Long = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "Long",
-}, smithy.ShapeTypeLong, 0)
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var MetadataTransferJobProgress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "MetadataTransferJobProgress",
-}, smithy.ShapeTypeStructure, 4)
-var MetadataTransferJobProgress_totalCount *smithy.Schema
-
-var MetadataTransferJobProgress_succeededCount *smithy.Schema
-
-var MetadataTransferJobProgress_skippedCount *smithy.Schema
-
-var MetadataTransferJobProgress_failedCount *smithy.Schema
-
-var _MetadataTransferJobState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "MetadataTransferJobState",
-}, smithy.ShapeTypeString, 0)
-
-var MetadataTransferJobStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "MetadataTransferJobStatus",
-}, smithy.ShapeTypeStructure, 3)
-var MetadataTransferJobStatus_state *smithy.Schema
-
-var MetadataTransferJobStatus_error *smithy.Schema
-
-var MetadataTransferJobStatus_queuedPosition *smithy.Schema
-
-var _MetadataTransferJobSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "MetadataTransferJobSummaries",
-}, smithy.ShapeTypeList, 1)
-var _MetadataTransferJobSummaries_member *smithy.Schema
-
-var MetadataTransferJobSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "MetadataTransferJobSummary",
-}, smithy.ShapeTypeStructure, 6)
-var MetadataTransferJobSummary_metadataTransferJobId *smithy.Schema
-
-var MetadataTransferJobSummary_arn *smithy.Schema
-
-var MetadataTransferJobSummary_creationDateTime *smithy.Schema
-
-var MetadataTransferJobSummary_updateDateTime *smithy.Schema
-
-var MetadataTransferJobSummary_status *smithy.Schema
-
-var MetadataTransferJobSummary_progress *smithy.Schema
-
-var _Name = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "Name",
-}, smithy.ShapeTypeString, 0)
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var _Order = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "Order",
-}, smithy.ShapeTypeString, 0)
-
-var OrderBy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "OrderBy",
-}, smithy.ShapeTypeStructure, 2)
-var OrderBy_order *smithy.Schema
-
-var OrderBy_propertyName *smithy.Schema
-
-var _OrderByList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "OrderByList",
-}, smithy.ShapeTypeList, 1)
-var _OrderByList_member *smithy.Schema
-
-var _OrderByTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "OrderByTime",
-}, smithy.ShapeTypeString, 0)
-
-var _ParentEntityId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ParentEntityId",
-}, smithy.ShapeTypeString, 0)
-
-var ParentEntityUpdateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ParentEntityUpdateRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ParentEntityUpdateRequest_updateType *smithy.Schema
-
-var ParentEntityUpdateRequest_parentEntityId *smithy.Schema
-
-var _ParentEntityUpdateType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ParentEntityUpdateType",
-}, smithy.ShapeTypeString, 0)
-
-var _PricingBundles = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "PricingBundles",
-}, smithy.ShapeTypeList, 1)
-var _PricingBundles_member *smithy.Schema
-
-var _PricingMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "PricingMode",
-}, smithy.ShapeTypeString, 0)
-
-var PricingPlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "PricingPlan",
-}, smithy.ShapeTypeStructure, 6)
-var PricingPlan_billableEntityCount *smithy.Schema
-
-var PricingPlan_bundleInformation *smithy.Schema
-
-var PricingPlan_effectiveDateTime *smithy.Schema
-
-var PricingPlan_pricingMode *smithy.Schema
-
-var PricingPlan_updateDateTime *smithy.Schema
-
-var PricingPlan_updateReason *smithy.Schema
-
-var _PricingTier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "PricingTier",
-}, smithy.ShapeTypeString, 0)
-
-var PropertyDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "PropertyDefinitionRequest",
-}, smithy.ShapeTypeStructure, 8)
-var PropertyDefinitionRequest_dataType *smithy.Schema
-
-var PropertyDefinitionRequest_isRequiredInEntity *smithy.Schema
-
-var PropertyDefinitionRequest_isExternalId *smithy.Schema
-
-var PropertyDefinitionRequest_isStoredExternally *smithy.Schema
-
-var PropertyDefinitionRequest_isTimeSeries *smithy.Schema
-
-var PropertyDefinitionRequest_defaultValue *smithy.Schema
-
-var PropertyDefinitionRequest_configuration *smithy.Schema
-
-var PropertyDefinitionRequest_displayName *smithy.Schema
-
-var PropertyDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "PropertyDefinitionResponse",
-}, smithy.ShapeTypeStructure, 11)
-var PropertyDefinitionResponse_dataType *smithy.Schema
-
-var PropertyDefinitionResponse_isTimeSeries *smithy.Schema
-
-var PropertyDefinitionResponse_isRequiredInEntity *smithy.Schema
-
-var PropertyDefinitionResponse_isExternalId *smithy.Schema
-
-var PropertyDefinitionResponse_isStoredExternally *smithy.Schema
-
-var PropertyDefinitionResponse_isImported *smithy.Schema
-
-var PropertyDefinitionResponse_isFinal *smithy.Schema
-
-var PropertyDefinitionResponse_isInherited *smithy.Schema
-
-var PropertyDefinitionResponse_defaultValue *smithy.Schema
-
-var PropertyDefinitionResponse_configuration *smithy.Schema
-
-var PropertyDefinitionResponse_displayName *smithy.Schema
-
-var _PropertyDefinitionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "PropertyDefinitionsRequest",
-}, smithy.ShapeTypeMap, 2)
-var _PropertyDefinitionsRequest_key *smithy.Schema
-
-var _PropertyDefinitionsRequest_value *smithy.Schema
-
-var _PropertyDefinitionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "PropertyDefinitionsResponse",
-}, smithy.ShapeTypeMap, 2)
-var _PropertyDefinitionsResponse_key *smithy.Schema
-
-var _PropertyDefinitionsResponse_value *smithy.Schema
-
-var _PropertyDisplayName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "PropertyDisplayName",
-}, smithy.ShapeTypeString, 0)
-
-var PropertyFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "PropertyFilter",
-}, smithy.ShapeTypeStructure, 3)
-var PropertyFilter_propertyName *smithy.Schema
-
-var PropertyFilter_operator *smithy.Schema
-
-var PropertyFilter_value *smithy.Schema
-
-var _PropertyFilters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "PropertyFilters",
-}, smithy.ShapeTypeList, 1)
-var _PropertyFilters_member *smithy.Schema
-
-var PropertyGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "PropertyGroupRequest",
-}, smithy.ShapeTypeStructure, 2)
-var PropertyGroupRequest_groupType *smithy.Schema
-
-var PropertyGroupRequest_propertyNames *smithy.Schema
-
-var PropertyGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "PropertyGroupResponse",
-}, smithy.ShapeTypeStructure, 3)
-var PropertyGroupResponse_groupType *smithy.Schema
-
-var PropertyGroupResponse_propertyNames *smithy.Schema
-
-var PropertyGroupResponse_isInherited *smithy.Schema
-
-var _PropertyGroupsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "PropertyGroupsRequest",
-}, smithy.ShapeTypeMap, 2)
-var _PropertyGroupsRequest_key *smithy.Schema
-
-var _PropertyGroupsRequest_value *smithy.Schema
-
-var _PropertyGroupsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "PropertyGroupsResponse",
-}, smithy.ShapeTypeMap, 2)
-var _PropertyGroupsResponse_key *smithy.Schema
-
-var _PropertyGroupsResponse_value *smithy.Schema
-
-var _PropertyGroupUpdateType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "PropertyGroupUpdateType",
-}, smithy.ShapeTypeString, 0)
-
-var PropertyLatestValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "PropertyLatestValue",
-}, smithy.ShapeTypeStructure, 2)
-var PropertyLatestValue_propertyReference *smithy.Schema
-
-var PropertyLatestValue_propertyValue *smithy.Schema
-
-var _PropertyLatestValueMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "PropertyLatestValueMap",
-}, smithy.ShapeTypeMap, 2)
-var _PropertyLatestValueMap_key *smithy.Schema
-
-var _PropertyLatestValueMap_value *smithy.Schema
-
-var _PropertyNames = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "PropertyNames",
-}, smithy.ShapeTypeList, 1)
-var _PropertyNames_member *smithy.Schema
-
-var PropertyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "PropertyRequest",
-}, smithy.ShapeTypeStructure, 3)
-var PropertyRequest_definition *smithy.Schema
-
-var PropertyRequest_value *smithy.Schema
-
-var PropertyRequest_updateType *smithy.Schema
-
-var _PropertyRequests = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "PropertyRequests",
-}, smithy.ShapeTypeMap, 2)
-var _PropertyRequests_key *smithy.Schema
-
-var _PropertyRequests_value *smithy.Schema
-
-var PropertyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "PropertyResponse",
-}, smithy.ShapeTypeStructure, 3)
-var PropertyResponse_definition *smithy.Schema
-
-var PropertyResponse_value *smithy.Schema
-
-var PropertyResponse_areAllPropertyValuesReturned *smithy.Schema
-
-var _PropertyResponses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "PropertyResponses",
-}, smithy.ShapeTypeMap, 2)
-var _PropertyResponses_key *smithy.Schema
-
-var _PropertyResponses_value *smithy.Schema
-
-var _PropertySummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "PropertySummaries",
-}, smithy.ShapeTypeList, 1)
-var _PropertySummaries_member *smithy.Schema
-
-var PropertySummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "PropertySummary",
-}, smithy.ShapeTypeStructure, 4)
-var PropertySummary_definition *smithy.Schema
-
-var PropertySummary_propertyName *smithy.Schema
-
-var PropertySummary_value *smithy.Schema
-
-var PropertySummary_areAllPropertyValuesReturned *smithy.Schema
-
-var _PropertyTableValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "PropertyTableValue",
-}, smithy.ShapeTypeMap, 2)
-var _PropertyTableValue_key *smithy.Schema
-
-var _PropertyTableValue_value *smithy.Schema
-
-var _PropertyUpdateType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "PropertyUpdateType",
-}, smithy.ShapeTypeString, 0)
-
-var PropertyValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "PropertyValue",
-}, smithy.ShapeTypeStructure, 3)
-var PropertyValue_timestamp *smithy.Schema
-
-var PropertyValue_value *smithy.Schema
-
-var PropertyValue_time *smithy.Schema
-
-var PropertyValueEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "PropertyValueEntry",
-}, smithy.ShapeTypeStructure, 2)
-var PropertyValueEntry_entityPropertyReference *smithy.Schema
-
-var PropertyValueEntry_propertyValues *smithy.Schema
-
-var PropertyValueHistory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "PropertyValueHistory",
-}, smithy.ShapeTypeStructure, 2)
-var PropertyValueHistory_entityPropertyReference *smithy.Schema
-
-var PropertyValueHistory_values *smithy.Schema
-
-var _PropertyValueList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "PropertyValueList",
-}, smithy.ShapeTypeList, 1)
-var _PropertyValueList_member *smithy.Schema
-
-var _PropertyValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "PropertyValues",
-}, smithy.ShapeTypeList, 1)
-var _PropertyValues_member *smithy.Schema
-
-var _QueryResultValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "QueryResultValue",
-}, smithy.ShapeTypeDocument, 0)
-
-var _QueryServiceMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "QueryServiceMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _QueryStatement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "QueryStatement",
-}, smithy.ShapeTypeString, 0)
-
-var QueryTimeoutException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "QueryTimeoutException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var QueryTimeoutException_message *smithy.Schema
-
-var Relationship = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "Relationship",
-}, smithy.ShapeTypeStructure, 2)
-var Relationship_targetComponentTypeId *smithy.Schema
-
-var Relationship_relationshipType *smithy.Schema
-
-var RelationshipValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "RelationshipValue",
-}, smithy.ShapeTypeStructure, 2)
-var RelationshipValue_targetEntityId *smithy.Schema
-
-var RelationshipValue_targetComponentName *smithy.Schema
-
-var _RequiredProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "RequiredProperties",
-}, smithy.ShapeTypeList, 1)
-var _RequiredProperties_member *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var _RoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "RoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var Row = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "Row",
-}, smithy.ShapeTypeStructure, 1)
-var Row_rowData *smithy.Schema
-
-var _RowData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "RowData",
-}, smithy.ShapeTypeList, 1)
-var _RowData_member *smithy.Schema
-
-var _Rows = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "Rows",
-}, smithy.ShapeTypeList, 1)
-var _Rows_member *smithy.Schema
-
-var S3DestinationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "S3DestinationConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var S3DestinationConfiguration_location *smithy.Schema
-
-var _S3DestinationLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "S3DestinationLocation",
-}, smithy.ShapeTypeString, 0)
-
-var _S3Location = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "S3Location",
-}, smithy.ShapeTypeString, 0)
-
-var S3SourceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "S3SourceConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var S3SourceConfiguration_location *smithy.Schema
-
-var _S3SourceLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "S3SourceLocation",
-}, smithy.ShapeTypeString, 0)
-
-var _S3Url = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "S3Url",
-}, smithy.ShapeTypeString, 0)
-
-var _SceneCapabilities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "SceneCapabilities",
-}, smithy.ShapeTypeList, 1)
-var _SceneCapabilities_member *smithy.Schema
-
-var _SceneCapability = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "SceneCapability",
-}, smithy.ShapeTypeString, 0)
-
-var SceneError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "SceneError",
-}, smithy.ShapeTypeStructure, 2)
-var SceneError_code *smithy.Schema
-
-var SceneError_message *smithy.Schema
-
-var _SceneErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "SceneErrorCode",
-}, smithy.ShapeTypeString, 0)
-
-var _SceneMetadataMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "SceneMetadataMap",
-}, smithy.ShapeTypeMap, 2)
-var _SceneMetadataMap_key *smithy.Schema
-
-var _SceneMetadataMap_value *smithy.Schema
-
-var _SceneMetadataValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "SceneMetadataValue",
-}, smithy.ShapeTypeString, 0)
-
-var _SceneSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "SceneSummaries",
-}, smithy.ShapeTypeList, 1)
-var _SceneSummaries_member *smithy.Schema
-
-var SceneSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "SceneSummary",
-}, smithy.ShapeTypeStructure, 6)
-var SceneSummary_sceneId *smithy.Schema
-
-var SceneSummary_contentLocation *smithy.Schema
-
-var SceneSummary_arn *smithy.Schema
-
-var SceneSummary_creationDateTime *smithy.Schema
-
-var SceneSummary_updateDateTime *smithy.Schema
-
-var SceneSummary_description *smithy.Schema
-
-var _Scope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "Scope",
-}, smithy.ShapeTypeString, 0)
-
-var _SelectedPropertyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "SelectedPropertyList",
-}, smithy.ShapeTypeList, 1)
-var _SelectedPropertyList_member *smithy.Schema
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_message *smithy.Schema
-
-var _SiteWiseExternalId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "SiteWiseExternalId",
-}, smithy.ShapeTypeString, 0)
-
-var SourceConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "SourceConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var SourceConfiguration_type *smithy.Schema
-
-var SourceConfiguration_s3Configuration *smithy.Schema
-
-var SourceConfiguration_iotSiteWiseConfiguration *smithy.Schema
-
-var SourceConfiguration_iotTwinMakerConfiguration *smithy.Schema
-
-var _SourceConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "SourceConfigurations",
-}, smithy.ShapeTypeList, 1)
-var _SourceConfigurations_member *smithy.Schema
-
-var _SourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "SourceType",
-}, smithy.ShapeTypeString, 0)
-
-var _State = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "State",
-}, smithy.ShapeTypeString, 0)
-
-var Status = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "Status",
-}, smithy.ShapeTypeStructure, 2)
-var Status_state *smithy.Schema
-
-var Status_error *smithy.Schema
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var _SyncJobState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "SyncJobState",
-}, smithy.ShapeTypeString, 0)
-
-var SyncJobStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "SyncJobStatus",
-}, smithy.ShapeTypeStructure, 2)
-var SyncJobStatus_state *smithy.Schema
-
-var SyncJobStatus_error *smithy.Schema
-
-var _SyncJobSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "SyncJobSummaries",
-}, smithy.ShapeTypeList, 1)
-var _SyncJobSummaries_member *smithy.Schema
-
-var SyncJobSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "SyncJobSummary",
-}, smithy.ShapeTypeStructure, 6)
-var SyncJobSummary_arn *smithy.Schema
-
-var SyncJobSummary_workspaceId *smithy.Schema
-
-var SyncJobSummary_syncSource *smithy.Schema
-
-var SyncJobSummary_status *smithy.Schema
-
-var SyncJobSummary_creationDateTime *smithy.Schema
-
-var SyncJobSummary_updateDateTime *smithy.Schema
-
-var SyncResourceFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "SyncResourceFilter",
-}, smithy.ShapeTypeUnion, 4)
-var SyncResourceFilter_state *smithy.Schema
-
-var SyncResourceFilter_resourceType *smithy.Schema
-
-var SyncResourceFilter_resourceId *smithy.Schema
-
-var SyncResourceFilter_externalId *smithy.Schema
-
-var _SyncResourceFilters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "SyncResourceFilters",
-}, smithy.ShapeTypeList, 1)
-var _SyncResourceFilters_member *smithy.Schema
-
-var _SyncResourceState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "SyncResourceState",
-}, smithy.ShapeTypeString, 0)
-
-var SyncResourceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "SyncResourceStatus",
-}, smithy.ShapeTypeStructure, 2)
-var SyncResourceStatus_state *smithy.Schema
-
-var SyncResourceStatus_error *smithy.Schema
-
-var _SyncResourceSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "SyncResourceSummaries",
-}, smithy.ShapeTypeList, 1)
-var _SyncResourceSummaries_member *smithy.Schema
-
-var SyncResourceSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "SyncResourceSummary",
-}, smithy.ShapeTypeStructure, 5)
-var SyncResourceSummary_resourceType *smithy.Schema
-
-var SyncResourceSummary_externalId *smithy.Schema
-
-var SyncResourceSummary_resourceId *smithy.Schema
-
-var SyncResourceSummary_status *smithy.Schema
-
-var SyncResourceSummary_updateDateTime *smithy.Schema
-
-var _SyncResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "SyncResourceType",
-}, smithy.ShapeTypeString, 0)
-
-var _SyncSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "SyncSource",
-}, smithy.ShapeTypeString, 0)
-
-var TabularConditions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "TabularConditions",
-}, smithy.ShapeTypeStructure, 2)
-var TabularConditions_orderBy *smithy.Schema
-
-var TabularConditions_propertyFilters *smithy.Schema
-
-var _TabularPropertyValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "TabularPropertyValue",
-}, smithy.ShapeTypeList, 1)
-var _TabularPropertyValue_member *smithy.Schema
-
-var _TabularPropertyValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "TabularPropertyValues",
-}, smithy.ShapeTypeList, 1)
-var _TabularPropertyValues_member *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "TagMap",
-}, smithy.ShapeTypeMap, 2)
-var _TagMap_key *smithy.Schema
-
-var _TagMap_value *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_message *smithy.Schema
-
-var _Time = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "Time",
-}, smithy.ShapeTypeString, 0)
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var TooManyTagsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "TooManyTagsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var TooManyTagsException_message *smithy.Schema
-
-var _TwinMakerArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "TwinMakerArn",
-}, smithy.ShapeTypeString, 0)
-
-var _Type = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "Type",
-}, smithy.ShapeTypeString, 0)
-
-var _UpdateReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "UpdateReason",
-}, smithy.ShapeTypeString, 0)
-
-var _Uuid = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "Uuid",
-}, smithy.ShapeTypeString, 0)
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ValidationException_message *smithy.Schema
-
-var _Value = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "Value",
-}, smithy.ShapeTypeString, 0)
-
-var _Values = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "Values",
-}, smithy.ShapeTypeList, 1)
-var _Values_member *smithy.Schema
-
-var _WorkspaceDeleteMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "WorkspaceDeleteMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _WorkspaceSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "WorkspaceSummaries",
-}, smithy.ShapeTypeList, 1)
-var _WorkspaceSummaries_member *smithy.Schema
-
-var WorkspaceSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "WorkspaceSummary",
-}, smithy.ShapeTypeStructure, 6)
-var WorkspaceSummary_workspaceId *smithy.Schema
-
-var WorkspaceSummary_arn *smithy.Schema
-
-var WorkspaceSummary_description *smithy.Schema
-
-var WorkspaceSummary_linkedServices *smithy.Schema
-
-var WorkspaceSummary_creationDateTime *smithy.Schema
-
-var WorkspaceSummary_updateDateTime *smithy.Schema
-
-var BatchPutPropertyValuesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "BatchPutPropertyValuesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var BatchPutPropertyValuesRequest_workspaceId *smithy.Schema
-
-var BatchPutPropertyValuesRequest_entries *smithy.Schema
-
-var BatchPutPropertyValuesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "BatchPutPropertyValuesResponse",
-}, smithy.ShapeTypeStructure, 1)
-var BatchPutPropertyValuesResponse_errorEntries *smithy.Schema
-
-var CancelMetadataTransferJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "CancelMetadataTransferJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var CancelMetadataTransferJobRequest_metadataTransferJobId *smithy.Schema
-
-var CancelMetadataTransferJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "CancelMetadataTransferJobResponse",
-}, smithy.ShapeTypeStructure, 5)
-var CancelMetadataTransferJobResponse_metadataTransferJobId *smithy.Schema
-
-var CancelMetadataTransferJobResponse_arn *smithy.Schema
-
-var CancelMetadataTransferJobResponse_updateDateTime *smithy.Schema
-
-var CancelMetadataTransferJobResponse_status *smithy.Schema
-
-var CancelMetadataTransferJobResponse_progress *smithy.Schema
-
-var CreateComponentTypeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "CreateComponentTypeRequest",
-}, smithy.ShapeTypeStructure, 11)
-var CreateComponentTypeRequest_workspaceId *smithy.Schema
-
-var CreateComponentTypeRequest_isSingleton *smithy.Schema
-
-var CreateComponentTypeRequest_componentTypeId *smithy.Schema
-
-var CreateComponentTypeRequest_description *smithy.Schema
-
-var CreateComponentTypeRequest_propertyDefinitions *smithy.Schema
-
-var CreateComponentTypeRequest_extendsFrom *smithy.Schema
-
-var CreateComponentTypeRequest_functions *smithy.Schema
-
-var CreateComponentTypeRequest_tags *smithy.Schema
-
-var CreateComponentTypeRequest_propertyGroups *smithy.Schema
-
-var CreateComponentTypeRequest_componentTypeName *smithy.Schema
-
-var CreateComponentTypeRequest_compositeComponentTypes *smithy.Schema
-
-var CreateComponentTypeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "CreateComponentTypeResponse",
-}, smithy.ShapeTypeStructure, 3)
-var CreateComponentTypeResponse_arn *smithy.Schema
-
-var CreateComponentTypeResponse_creationDateTime *smithy.Schema
-
-var CreateComponentTypeResponse_state *smithy.Schema
-
-var CreateEntityRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "CreateEntityRequest",
-}, smithy.ShapeTypeStructure, 8)
-var CreateEntityRequest_workspaceId *smithy.Schema
-
-var CreateEntityRequest_entityId *smithy.Schema
-
-var CreateEntityRequest_entityName *smithy.Schema
-
-var CreateEntityRequest_description *smithy.Schema
-
-var CreateEntityRequest_components *smithy.Schema
-
-var CreateEntityRequest_compositeComponents *smithy.Schema
-
-var CreateEntityRequest_parentEntityId *smithy.Schema
-
-var CreateEntityRequest_tags *smithy.Schema
-
-var CreateEntityResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "CreateEntityResponse",
-}, smithy.ShapeTypeStructure, 4)
-var CreateEntityResponse_entityId *smithy.Schema
-
-var CreateEntityResponse_arn *smithy.Schema
-
-var CreateEntityResponse_creationDateTime *smithy.Schema
-
-var CreateEntityResponse_state *smithy.Schema
-
-var CreateMetadataTransferJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "CreateMetadataTransferJobRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateMetadataTransferJobRequest_metadataTransferJobId *smithy.Schema
-
-var CreateMetadataTransferJobRequest_description *smithy.Schema
-
-var CreateMetadataTransferJobRequest_sources *smithy.Schema
-
-var CreateMetadataTransferJobRequest_destination *smithy.Schema
-
-var CreateMetadataTransferJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "CreateMetadataTransferJobResponse",
-}, smithy.ShapeTypeStructure, 4)
-var CreateMetadataTransferJobResponse_metadataTransferJobId *smithy.Schema
-
-var CreateMetadataTransferJobResponse_arn *smithy.Schema
-
-var CreateMetadataTransferJobResponse_creationDateTime *smithy.Schema
-
-var CreateMetadataTransferJobResponse_status *smithy.Schema
-
-var CreateSceneRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "CreateSceneRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateSceneRequest_workspaceId *smithy.Schema
-
-var CreateSceneRequest_sceneId *smithy.Schema
-
-var CreateSceneRequest_contentLocation *smithy.Schema
-
-var CreateSceneRequest_description *smithy.Schema
-
-var CreateSceneRequest_capabilities *smithy.Schema
-
-var CreateSceneRequest_tags *smithy.Schema
-
-var CreateSceneRequest_sceneMetadata *smithy.Schema
-
-var CreateSceneResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "CreateSceneResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateSceneResponse_arn *smithy.Schema
-
-var CreateSceneResponse_creationDateTime *smithy.Schema
-
-var CreateSyncJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "CreateSyncJobRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateSyncJobRequest_workspaceId *smithy.Schema
-
-var CreateSyncJobRequest_syncSource *smithy.Schema
-
-var CreateSyncJobRequest_syncRole *smithy.Schema
-
-var CreateSyncJobRequest_tags *smithy.Schema
-
-var CreateSyncJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "CreateSyncJobResponse",
-}, smithy.ShapeTypeStructure, 3)
-var CreateSyncJobResponse_arn *smithy.Schema
-
-var CreateSyncJobResponse_creationDateTime *smithy.Schema
-
-var CreateSyncJobResponse_state *smithy.Schema
-
-var CreateWorkspaceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "CreateWorkspaceRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateWorkspaceRequest_workspaceId *smithy.Schema
-
-var CreateWorkspaceRequest_description *smithy.Schema
-
-var CreateWorkspaceRequest_s3Location *smithy.Schema
-
-var CreateWorkspaceRequest_role *smithy.Schema
-
-var CreateWorkspaceRequest_tags *smithy.Schema
-
-var CreateWorkspaceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "CreateWorkspaceResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateWorkspaceResponse_arn *smithy.Schema
-
-var CreateWorkspaceResponse_creationDateTime *smithy.Schema
-
-var DeleteComponentTypeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "DeleteComponentTypeRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteComponentTypeRequest_workspaceId *smithy.Schema
-
-var DeleteComponentTypeRequest_componentTypeId *smithy.Schema
-
-var DeleteComponentTypeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "DeleteComponentTypeResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteComponentTypeResponse_state *smithy.Schema
-
-var DeleteEntityRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "DeleteEntityRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteEntityRequest_workspaceId *smithy.Schema
-
-var DeleteEntityRequest_entityId *smithy.Schema
-
-var DeleteEntityRequest_isRecursive *smithy.Schema
-
-var DeleteEntityResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "DeleteEntityResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteEntityResponse_state *smithy.Schema
-
-var DeleteSceneRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "DeleteSceneRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteSceneRequest_workspaceId *smithy.Schema
-
-var DeleteSceneRequest_sceneId *smithy.Schema
-
-var DeleteSceneResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "DeleteSceneResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteSyncJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "DeleteSyncJobRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteSyncJobRequest_workspaceId *smithy.Schema
-
-var DeleteSyncJobRequest_syncSource *smithy.Schema
-
-var DeleteSyncJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "DeleteSyncJobResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteSyncJobResponse_state *smithy.Schema
-
-var DeleteWorkspaceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "DeleteWorkspaceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteWorkspaceRequest_workspaceId *smithy.Schema
-
-var DeleteWorkspaceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "DeleteWorkspaceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteWorkspaceResponse_message *smithy.Schema
-
-var ExecuteQueryRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ExecuteQueryRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ExecuteQueryRequest_workspaceId *smithy.Schema
-
-var ExecuteQueryRequest_queryStatement *smithy.Schema
-
-var ExecuteQueryRequest_maxResults *smithy.Schema
-
-var ExecuteQueryRequest_nextToken *smithy.Schema
-
-var ExecuteQueryResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ExecuteQueryResponse",
-}, smithy.ShapeTypeStructure, 3)
-var ExecuteQueryResponse_columnDescriptions *smithy.Schema
-
-var ExecuteQueryResponse_rows *smithy.Schema
-
-var ExecuteQueryResponse_nextToken *smithy.Schema
-
-var GetComponentTypeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "GetComponentTypeRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetComponentTypeRequest_workspaceId *smithy.Schema
-
-var GetComponentTypeRequest_componentTypeId *smithy.Schema
-
-var GetComponentTypeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "GetComponentTypeResponse",
-}, smithy.ShapeTypeStructure, 17)
-var GetComponentTypeResponse_workspaceId *smithy.Schema
-
-var GetComponentTypeResponse_isSingleton *smithy.Schema
-
-var GetComponentTypeResponse_componentTypeId *smithy.Schema
-
-var GetComponentTypeResponse_description *smithy.Schema
-
-var GetComponentTypeResponse_propertyDefinitions *smithy.Schema
-
-var GetComponentTypeResponse_extendsFrom *smithy.Schema
-
-var GetComponentTypeResponse_functions *smithy.Schema
-
-var GetComponentTypeResponse_creationDateTime *smithy.Schema
-
-var GetComponentTypeResponse_updateDateTime *smithy.Schema
-
-var GetComponentTypeResponse_arn *smithy.Schema
-
-var GetComponentTypeResponse_isAbstract *smithy.Schema
-
-var GetComponentTypeResponse_isSchemaInitialized *smithy.Schema
-
-var GetComponentTypeResponse_status *smithy.Schema
-
-var GetComponentTypeResponse_propertyGroups *smithy.Schema
-
-var GetComponentTypeResponse_syncSource *smithy.Schema
-
-var GetComponentTypeResponse_componentTypeName *smithy.Schema
-
-var GetComponentTypeResponse_compositeComponentTypes *smithy.Schema
-
-var GetEntityRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "GetEntityRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetEntityRequest_workspaceId *smithy.Schema
-
-var GetEntityRequest_entityId *smithy.Schema
-
-var GetEntityResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "GetEntityResponse",
-}, smithy.ShapeTypeStructure, 13)
-var GetEntityResponse_entityId *smithy.Schema
-
-var GetEntityResponse_entityName *smithy.Schema
-
-var GetEntityResponse_arn *smithy.Schema
-
-var GetEntityResponse_status *smithy.Schema
-
-var GetEntityResponse_workspaceId *smithy.Schema
-
-var GetEntityResponse_description *smithy.Schema
-
-var GetEntityResponse_components *smithy.Schema
-
-var GetEntityResponse_parentEntityId *smithy.Schema
-
-var GetEntityResponse_hasChildEntities *smithy.Schema
-
-var GetEntityResponse_creationDateTime *smithy.Schema
-
-var GetEntityResponse_updateDateTime *smithy.Schema
-
-var GetEntityResponse_syncSource *smithy.Schema
-
-var GetEntityResponse_areAllComponentsReturned *smithy.Schema
-
-var GetMetadataTransferJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "GetMetadataTransferJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetMetadataTransferJobRequest_metadataTransferJobId *smithy.Schema
-
-var GetMetadataTransferJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "GetMetadataTransferJobResponse",
-}, smithy.ShapeTypeStructure, 11)
-var GetMetadataTransferJobResponse_metadataTransferJobId *smithy.Schema
-
-var GetMetadataTransferJobResponse_arn *smithy.Schema
-
-var GetMetadataTransferJobResponse_description *smithy.Schema
-
-var GetMetadataTransferJobResponse_sources *smithy.Schema
-
-var GetMetadataTransferJobResponse_destination *smithy.Schema
-
-var GetMetadataTransferJobResponse_metadataTransferJobRole *smithy.Schema
-
-var GetMetadataTransferJobResponse_reportUrl *smithy.Schema
-
-var GetMetadataTransferJobResponse_creationDateTime *smithy.Schema
-
-var GetMetadataTransferJobResponse_updateDateTime *smithy.Schema
-
-var GetMetadataTransferJobResponse_status *smithy.Schema
-
-var GetMetadataTransferJobResponse_progress *smithy.Schema
-
-var GetPricingPlanRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "GetPricingPlanRequest",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetPricingPlanResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "GetPricingPlanResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetPricingPlanResponse_currentPricingPlan *smithy.Schema
-
-var GetPricingPlanResponse_pendingPricingPlan *smithy.Schema
-
-var GetPropertyValueHistoryRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "GetPropertyValueHistoryRequest",
-}, smithy.ShapeTypeStructure, 15)
-var GetPropertyValueHistoryRequest_workspaceId *smithy.Schema
-
-var GetPropertyValueHistoryRequest_entityId *smithy.Schema
-
-var GetPropertyValueHistoryRequest_componentName *smithy.Schema
-
-var GetPropertyValueHistoryRequest_componentPath *smithy.Schema
-
-var GetPropertyValueHistoryRequest_componentTypeId *smithy.Schema
-
-var GetPropertyValueHistoryRequest_selectedProperties *smithy.Schema
-
-var GetPropertyValueHistoryRequest_propertyFilters *smithy.Schema
-
-var GetPropertyValueHistoryRequest_startDateTime *smithy.Schema
-
-var GetPropertyValueHistoryRequest_endDateTime *smithy.Schema
-
-var GetPropertyValueHistoryRequest_interpolation *smithy.Schema
-
-var GetPropertyValueHistoryRequest_nextToken *smithy.Schema
-
-var GetPropertyValueHistoryRequest_maxResults *smithy.Schema
-
-var GetPropertyValueHistoryRequest_orderByTime *smithy.Schema
-
-var GetPropertyValueHistoryRequest_startTime *smithy.Schema
-
-var GetPropertyValueHistoryRequest_endTime *smithy.Schema
-
-var GetPropertyValueHistoryResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "GetPropertyValueHistoryResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetPropertyValueHistoryResponse_propertyValues *smithy.Schema
-
-var GetPropertyValueHistoryResponse_nextToken *smithy.Schema
-
-var GetPropertyValueRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "GetPropertyValueRequest",
-}, smithy.ShapeTypeStructure, 10)
-var GetPropertyValueRequest_componentName *smithy.Schema
-
-var GetPropertyValueRequest_componentPath *smithy.Schema
-
-var GetPropertyValueRequest_componentTypeId *smithy.Schema
-
-var GetPropertyValueRequest_entityId *smithy.Schema
-
-var GetPropertyValueRequest_selectedProperties *smithy.Schema
-
-var GetPropertyValueRequest_workspaceId *smithy.Schema
-
-var GetPropertyValueRequest_maxResults *smithy.Schema
-
-var GetPropertyValueRequest_nextToken *smithy.Schema
-
-var GetPropertyValueRequest_propertyGroupName *smithy.Schema
-
-var GetPropertyValueRequest_tabularConditions *smithy.Schema
-
-var GetPropertyValueResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "GetPropertyValueResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetPropertyValueResponse_propertyValues *smithy.Schema
-
-var GetPropertyValueResponse_nextToken *smithy.Schema
-
-var GetPropertyValueResponse_tabularPropertyValues *smithy.Schema
-
-var GetSceneRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "GetSceneRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetSceneRequest_workspaceId *smithy.Schema
-
-var GetSceneRequest_sceneId *smithy.Schema
-
-var GetSceneResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "GetSceneResponse",
-}, smithy.ShapeTypeStructure, 11)
-var GetSceneResponse_workspaceId *smithy.Schema
-
-var GetSceneResponse_sceneId *smithy.Schema
-
-var GetSceneResponse_contentLocation *smithy.Schema
-
-var GetSceneResponse_arn *smithy.Schema
-
-var GetSceneResponse_creationDateTime *smithy.Schema
-
-var GetSceneResponse_updateDateTime *smithy.Schema
-
-var GetSceneResponse_description *smithy.Schema
-
-var GetSceneResponse_capabilities *smithy.Schema
-
-var GetSceneResponse_sceneMetadata *smithy.Schema
-
-var GetSceneResponse_generatedSceneMetadata *smithy.Schema
-
-var GetSceneResponse_error *smithy.Schema
-
-var GetSyncJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "GetSyncJobRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetSyncJobRequest_syncSource *smithy.Schema
-
-var GetSyncJobRequest_workspaceId *smithy.Schema
-
-var GetSyncJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "GetSyncJobResponse",
-}, smithy.ShapeTypeStructure, 7)
-var GetSyncJobResponse_arn *smithy.Schema
-
-var GetSyncJobResponse_workspaceId *smithy.Schema
-
-var GetSyncJobResponse_syncSource *smithy.Schema
-
-var GetSyncJobResponse_syncRole *smithy.Schema
-
-var GetSyncJobResponse_status *smithy.Schema
-
-var GetSyncJobResponse_creationDateTime *smithy.Schema
-
-var GetSyncJobResponse_updateDateTime *smithy.Schema
-
-var GetWorkspaceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "GetWorkspaceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetWorkspaceRequest_workspaceId *smithy.Schema
-
-var GetWorkspaceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "GetWorkspaceResponse",
-}, smithy.ShapeTypeStructure, 8)
-var GetWorkspaceResponse_workspaceId *smithy.Schema
-
-var GetWorkspaceResponse_arn *smithy.Schema
-
-var GetWorkspaceResponse_description *smithy.Schema
-
-var GetWorkspaceResponse_linkedServices *smithy.Schema
-
-var GetWorkspaceResponse_s3Location *smithy.Schema
-
-var GetWorkspaceResponse_role *smithy.Schema
-
-var GetWorkspaceResponse_creationDateTime *smithy.Schema
-
-var GetWorkspaceResponse_updateDateTime *smithy.Schema
-
-var ListComponentsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListComponentsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListComponentsRequest_workspaceId *smithy.Schema
-
-var ListComponentsRequest_entityId *smithy.Schema
-
-var ListComponentsRequest_componentPath *smithy.Schema
-
-var ListComponentsRequest_maxResults *smithy.Schema
-
-var ListComponentsRequest_nextToken *smithy.Schema
-
-var ListComponentsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListComponentsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListComponentsResponse_componentSummaries *smithy.Schema
-
-var ListComponentsResponse_nextToken *smithy.Schema
-
-var ListComponentTypesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListComponentTypesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListComponentTypesRequest_workspaceId *smithy.Schema
-
-var ListComponentTypesRequest_filters *smithy.Schema
-
-var ListComponentTypesRequest_nextToken *smithy.Schema
-
-var ListComponentTypesRequest_maxResults *smithy.Schema
-
-var ListComponentTypesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListComponentTypesResponse",
-}, smithy.ShapeTypeStructure, 4)
-var ListComponentTypesResponse_workspaceId *smithy.Schema
-
-var ListComponentTypesResponse_componentTypeSummaries *smithy.Schema
-
-var ListComponentTypesResponse_nextToken *smithy.Schema
-
-var ListComponentTypesResponse_maxResults *smithy.Schema
-
-var ListEntitiesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListEntitiesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListEntitiesRequest_workspaceId *smithy.Schema
-
-var ListEntitiesRequest_filters *smithy.Schema
-
-var ListEntitiesRequest_maxResults *smithy.Schema
-
-var ListEntitiesRequest_nextToken *smithy.Schema
-
-var ListEntitiesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListEntitiesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListEntitiesResponse_entitySummaries *smithy.Schema
-
-var ListEntitiesResponse_nextToken *smithy.Schema
-
-var ListMetadataTransferJobsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListMetadataTransferJobsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListMetadataTransferJobsRequest_sourceType *smithy.Schema
-
-var ListMetadataTransferJobsRequest_destinationType *smithy.Schema
-
-var ListMetadataTransferJobsRequest_filters *smithy.Schema
-
-var ListMetadataTransferJobsRequest_nextToken *smithy.Schema
-
-var ListMetadataTransferJobsRequest_maxResults *smithy.Schema
-
-var ListMetadataTransferJobsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListMetadataTransferJobsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListMetadataTransferJobsResponse_metadataTransferJobSummaries *smithy.Schema
-
-var ListMetadataTransferJobsResponse_nextToken *smithy.Schema
-
-var ListPropertiesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListPropertiesRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ListPropertiesRequest_workspaceId *smithy.Schema
-
-var ListPropertiesRequest_componentName *smithy.Schema
-
-var ListPropertiesRequest_componentPath *smithy.Schema
-
-var ListPropertiesRequest_entityId *smithy.Schema
-
-var ListPropertiesRequest_maxResults *smithy.Schema
-
-var ListPropertiesRequest_nextToken *smithy.Schema
-
-var ListPropertiesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListPropertiesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListPropertiesResponse_propertySummaries *smithy.Schema
-
-var ListPropertiesResponse_nextToken *smithy.Schema
-
-var ListScenesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListScenesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListScenesRequest_workspaceId *smithy.Schema
-
-var ListScenesRequest_maxResults *smithy.Schema
-
-var ListScenesRequest_nextToken *smithy.Schema
-
-var ListScenesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListScenesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListScenesResponse_sceneSummaries *smithy.Schema
-
-var ListScenesResponse_nextToken *smithy.Schema
-
-var ListSyncJobsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListSyncJobsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListSyncJobsRequest_workspaceId *smithy.Schema
-
-var ListSyncJobsRequest_maxResults *smithy.Schema
-
-var ListSyncJobsRequest_nextToken *smithy.Schema
-
-var ListSyncJobsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListSyncJobsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListSyncJobsResponse_syncJobSummaries *smithy.Schema
-
-var ListSyncJobsResponse_nextToken *smithy.Schema
-
-var ListSyncResourcesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListSyncResourcesRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListSyncResourcesRequest_workspaceId *smithy.Schema
-
-var ListSyncResourcesRequest_syncSource *smithy.Schema
-
-var ListSyncResourcesRequest_filters *smithy.Schema
-
-var ListSyncResourcesRequest_maxResults *smithy.Schema
-
-var ListSyncResourcesRequest_nextToken *smithy.Schema
-
-var ListSyncResourcesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListSyncResourcesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListSyncResourcesResponse_syncResources *smithy.Schema
-
-var ListSyncResourcesResponse_nextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListTagsForResourceRequest_resourceARN *smithy.Schema
-
-var ListTagsForResourceRequest_maxResults *smithy.Schema
-
-var ListTagsForResourceRequest_nextToken *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListTagsForResourceResponse_tags *smithy.Schema
-
-var ListTagsForResourceResponse_nextToken *smithy.Schema
-
-var ListWorkspacesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListWorkspacesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListWorkspacesRequest_maxResults *smithy.Schema
-
-var ListWorkspacesRequest_nextToken *smithy.Schema
-
-var ListWorkspacesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "ListWorkspacesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListWorkspacesResponse_workspaceSummaries *smithy.Schema
-
-var ListWorkspacesResponse_nextToken *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_resourceARN *smithy.Schema
-
-var TagResourceRequest_tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_resourceARN *smithy.Schema
-
-var UntagResourceRequest_tagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateComponentTypeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "UpdateComponentTypeRequest",
-}, smithy.ShapeTypeStructure, 10)
-var UpdateComponentTypeRequest_workspaceId *smithy.Schema
-
-var UpdateComponentTypeRequest_isSingleton *smithy.Schema
-
-var UpdateComponentTypeRequest_componentTypeId *smithy.Schema
-
-var UpdateComponentTypeRequest_description *smithy.Schema
-
-var UpdateComponentTypeRequest_propertyDefinitions *smithy.Schema
-
-var UpdateComponentTypeRequest_extendsFrom *smithy.Schema
-
-var UpdateComponentTypeRequest_functions *smithy.Schema
-
-var UpdateComponentTypeRequest_propertyGroups *smithy.Schema
-
-var UpdateComponentTypeRequest_componentTypeName *smithy.Schema
-
-var UpdateComponentTypeRequest_compositeComponentTypes *smithy.Schema
-
-var UpdateComponentTypeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "UpdateComponentTypeResponse",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateComponentTypeResponse_workspaceId *smithy.Schema
-
-var UpdateComponentTypeResponse_arn *smithy.Schema
-
-var UpdateComponentTypeResponse_componentTypeId *smithy.Schema
-
-var UpdateComponentTypeResponse_state *smithy.Schema
-
-var UpdateEntityRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "UpdateEntityRequest",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateEntityRequest_workspaceId *smithy.Schema
-
-var UpdateEntityRequest_entityId *smithy.Schema
-
-var UpdateEntityRequest_entityName *smithy.Schema
-
-var UpdateEntityRequest_description *smithy.Schema
-
-var UpdateEntityRequest_componentUpdates *smithy.Schema
-
-var UpdateEntityRequest_compositeComponentUpdates *smithy.Schema
-
-var UpdateEntityRequest_parentEntityUpdate *smithy.Schema
-
-var UpdateEntityResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "UpdateEntityResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateEntityResponse_updateDateTime *smithy.Schema
-
-var UpdateEntityResponse_state *smithy.Schema
-
-var UpdatePricingPlanRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "UpdatePricingPlanRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdatePricingPlanRequest_pricingMode *smithy.Schema
-
-var UpdatePricingPlanRequest_bundleNames *smithy.Schema
-
-var UpdatePricingPlanResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "UpdatePricingPlanResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdatePricingPlanResponse_currentPricingPlan *smithy.Schema
-
-var UpdatePricingPlanResponse_pendingPricingPlan *smithy.Schema
-
-var UpdateSceneRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "UpdateSceneRequest",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateSceneRequest_workspaceId *smithy.Schema
-
-var UpdateSceneRequest_sceneId *smithy.Schema
-
-var UpdateSceneRequest_contentLocation *smithy.Schema
-
-var UpdateSceneRequest_description *smithy.Schema
-
-var UpdateSceneRequest_capabilities *smithy.Schema
-
-var UpdateSceneRequest_sceneMetadata *smithy.Schema
-
-var UpdateSceneResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "UpdateSceneResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateSceneResponse_updateDateTime *smithy.Schema
-
-var UpdateWorkspaceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "UpdateWorkspaceRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateWorkspaceRequest_workspaceId *smithy.Schema
-
-var UpdateWorkspaceRequest_description *smithy.Schema
-
-var UpdateWorkspaceRequest_role *smithy.Schema
-
-var UpdateWorkspaceRequest_s3Location *smithy.Schema
-
-var UpdateWorkspaceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iottwinmaker",
-	Name:      "UpdateWorkspaceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateWorkspaceResponse_updateDateTime *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_message = AccessDeniedException.AddMember("message", _ErrorMessage)
-
-	_ExternalIdProperty_key = _ExternalIdProperty.AddMember("key", _String)
-
-	_ExternalIdProperty_value = _ExternalIdProperty.AddMember("value", _String)
-
-	EntityPropertyReference_componentName = EntityPropertyReference.AddMember("componentName", _Name)
-
-	EntityPropertyReference_componentPath = EntityPropertyReference.AddMember("componentPath", _ComponentPath)
-
-	EntityPropertyReference_externalIdProperty = EntityPropertyReference.AddMember("externalIdProperty", _ExternalIdProperty)
-
-	EntityPropertyReference_entityId = EntityPropertyReference.AddMember("entityId", _EntityId)
-
-	EntityPropertyReference_propertyName = EntityPropertyReference.AddMember("propertyName", _Name)
-
-	_DataValueList_member = _DataValueList.AddMember("member", DataValue)
-
-	_DataValueMap_key = _DataValueMap.AddMember("key", _String)
-
-	_DataValueMap_value = _DataValueMap.AddMember("value", DataValue)
-
-	RelationshipValue_targetEntityId = RelationshipValue.AddMember("targetEntityId", _EntityId)
-
-	RelationshipValue_targetComponentName = RelationshipValue.AddMember("targetComponentName", _Name)
-
-	DataValue_booleanValue = DataValue.AddMember("booleanValue", _Boolean)
-
-	DataValue_doubleValue = DataValue.AddMember("doubleValue", _Double)
-
-	DataValue_integerValue = DataValue.AddMember("integerValue", _Integer)
-
-	DataValue_longValue = DataValue.AddMember("longValue", _Long)
-
-	DataValue_stringValue = DataValue.AddMember("stringValue", _String)
-
-	DataValue_listValue = DataValue.AddMember("listValue", _DataValueList)
-
-	DataValue_mapValue = DataValue.AddMember("mapValue", _DataValueMap)
-
-	DataValue_relationshipValue = DataValue.AddMember("relationshipValue", RelationshipValue)
-
-	DataValue_expression = DataValue.AddMember("expression", _Expression)
-
-	PropertyValue_timestamp = PropertyValue.AddMember("timestamp", _Timestamp)
-
-	PropertyValue_value = PropertyValue.AddMember("value", DataValue)
-
-	PropertyValue_time = PropertyValue.AddMember("time", _Time)
-
-	_PropertyValues_member = _PropertyValues.AddMember("member", PropertyValue)
-
-	PropertyValueEntry_entityPropertyReference = PropertyValueEntry.AddMember("entityPropertyReference", EntityPropertyReference)
-
-	PropertyValueEntry_propertyValues = PropertyValueEntry.AddMember("propertyValues", _PropertyValues)
-
-	BatchPutPropertyError_errorCode = BatchPutPropertyError.AddMember("errorCode", _String)
-
-	BatchPutPropertyError_errorMessage = BatchPutPropertyError.AddMember("errorMessage", _String)
-
-	BatchPutPropertyError_entry = BatchPutPropertyError.AddMember("entry", PropertyValueEntry)
-
-	_Errors_member = _Errors.AddMember("member", BatchPutPropertyError)
-
-	BatchPutPropertyErrorEntry_errors = BatchPutPropertyErrorEntry.AddMember("errors", _Errors)
-
-	_PricingBundles_member = _PricingBundles.AddMember("member", _BundleName)
-
-	BundleInformation_bundleNames = BundleInformation.AddMember("bundleNames", _PricingBundles)
-
-	BundleInformation_pricingTier = BundleInformation.AddMember("pricingTier", _PricingTier)
-
-	ColumnDescription_name = ColumnDescription.AddMember("name", _ColumnName)
-
-	ColumnDescription_type = ColumnDescription.AddMember("type", _ColumnType)
-
-	_ColumnDescriptions_member = _ColumnDescriptions.AddMember("member", ColumnDescription)
-
-	_PropertyNames_member = _PropertyNames.AddMember("member", _Name)
-
-	ComponentPropertyGroupRequest_groupType = ComponentPropertyGroupRequest.AddMember("groupType", _GroupType)
-
-	ComponentPropertyGroupRequest_propertyNames = ComponentPropertyGroupRequest.AddMember("propertyNames", _PropertyNames)
-
-	ComponentPropertyGroupRequest_updateType = ComponentPropertyGroupRequest.AddMember("updateType", _PropertyGroupUpdateType)
-
-	_ComponentPropertyGroupRequests_key = _ComponentPropertyGroupRequests.AddMember("key", _Name)
-
-	_ComponentPropertyGroupRequests_value = _ComponentPropertyGroupRequests.AddMember("value", ComponentPropertyGroupRequest)
-
-	ComponentPropertyGroupResponse_groupType = ComponentPropertyGroupResponse.AddMember("groupType", _GroupType)
-
-	ComponentPropertyGroupResponse_propertyNames = ComponentPropertyGroupResponse.AddMember("propertyNames", _PropertyNames)
-
-	ComponentPropertyGroupResponse_isInherited = ComponentPropertyGroupResponse.AddMember("isInherited", _Boolean)
-
-	_ComponentPropertyGroupResponses_key = _ComponentPropertyGroupResponses.AddMember("key", _Name)
-
-	_ComponentPropertyGroupResponses_value = _ComponentPropertyGroupResponses.AddMember("value", ComponentPropertyGroupResponse)
-
-	Relationship_targetComponentTypeId = Relationship.AddMember("targetComponentTypeId", _ComponentTypeId)
-
-	Relationship_relationshipType = Relationship.AddMember("relationshipType", _String)
-
-	DataType_type = DataType.AddMember("type", _Type)
-
-	DataType_nestedType = DataType.AddMember("nestedType", DataType)
-
-	DataType_allowedValues = DataType.AddMember("allowedValues", _DataValueList)
-
-	DataType_unitOfMeasure = DataType.AddMember("unitOfMeasure", _String)
-
-	DataType_relationship = DataType.AddMember("relationship", Relationship)
-
-	_Configuration_key = _Configuration.AddMember("key", _Name)
-
-	_Configuration_value = _Configuration.AddMember("value", _Value)
-
-	PropertyDefinitionRequest_dataType = PropertyDefinitionRequest.AddMember("dataType", DataType)
-
-	PropertyDefinitionRequest_isRequiredInEntity = PropertyDefinitionRequest.AddMember("isRequiredInEntity", _Boolean)
-
-	PropertyDefinitionRequest_isExternalId = PropertyDefinitionRequest.AddMember("isExternalId", _Boolean)
-
-	PropertyDefinitionRequest_isStoredExternally = PropertyDefinitionRequest.AddMember("isStoredExternally", _Boolean)
-
-	PropertyDefinitionRequest_isTimeSeries = PropertyDefinitionRequest.AddMember("isTimeSeries", _Boolean)
-
-	PropertyDefinitionRequest_defaultValue = PropertyDefinitionRequest.AddMember("defaultValue", DataValue)
-
-	PropertyDefinitionRequest_configuration = PropertyDefinitionRequest.AddMember("configuration", _Configuration)
-
-	PropertyDefinitionRequest_displayName = PropertyDefinitionRequest.AddMember("displayName", _PropertyDisplayName)
-
-	PropertyRequest_definition = PropertyRequest.AddMember("definition", PropertyDefinitionRequest)
-
-	PropertyRequest_value = PropertyRequest.AddMember("value", DataValue)
-
-	PropertyRequest_updateType = PropertyRequest.AddMember("updateType", _PropertyUpdateType)
-
-	_PropertyRequests_key = _PropertyRequests.AddMember("key", _Name)
-
-	_PropertyRequests_value = _PropertyRequests.AddMember("value", PropertyRequest)
-
-	ComponentRequest_description = ComponentRequest.AddMember("description", _Description)
-
-	ComponentRequest_componentTypeId = ComponentRequest.AddMember("componentTypeId", _ComponentTypeId)
-
-	ComponentRequest_properties = ComponentRequest.AddMember("properties", _PropertyRequests)
-
-	ComponentRequest_propertyGroups = ComponentRequest.AddMember("propertyGroups", _ComponentPropertyGroupRequests)
-
-	ErrorDetails_code = ErrorDetails.AddMember("code", _ErrorCode)
-
-	ErrorDetails_message = ErrorDetails.AddMember("message", _ErrorMessage)
-
-	Status_state = Status.AddMember("state", _State)
-
-	Status_error = Status.AddMember("error", ErrorDetails)
-
-	PropertyDefinitionResponse_dataType = PropertyDefinitionResponse.AddMember("dataType", DataType)
-
-	PropertyDefinitionResponse_isTimeSeries = PropertyDefinitionResponse.AddMember("isTimeSeries", _Boolean)
-
-	PropertyDefinitionResponse_isRequiredInEntity = PropertyDefinitionResponse.AddMember("isRequiredInEntity", _Boolean)
-
-	PropertyDefinitionResponse_isExternalId = PropertyDefinitionResponse.AddMember("isExternalId", _Boolean)
-
-	PropertyDefinitionResponse_isStoredExternally = PropertyDefinitionResponse.AddMember("isStoredExternally", _Boolean)
-
-	PropertyDefinitionResponse_isImported = PropertyDefinitionResponse.AddMember("isImported", _Boolean)
-
-	PropertyDefinitionResponse_isFinal = PropertyDefinitionResponse.AddMember("isFinal", _Boolean)
-
-	PropertyDefinitionResponse_isInherited = PropertyDefinitionResponse.AddMember("isInherited", _Boolean)
-
-	PropertyDefinitionResponse_defaultValue = PropertyDefinitionResponse.AddMember("defaultValue", DataValue)
-
-	PropertyDefinitionResponse_configuration = PropertyDefinitionResponse.AddMember("configuration", _Configuration)
-
-	PropertyDefinitionResponse_displayName = PropertyDefinitionResponse.AddMember("displayName", _PropertyDisplayName)
-
-	PropertyResponse_definition = PropertyResponse.AddMember("definition", PropertyDefinitionResponse)
-
-	PropertyResponse_value = PropertyResponse.AddMember("value", DataValue)
-
-	PropertyResponse_areAllPropertyValuesReturned = PropertyResponse.AddMember("areAllPropertyValuesReturned", _Boolean)
-
-	_PropertyResponses_key = _PropertyResponses.AddMember("key", _Name)
-
-	_PropertyResponses_value = _PropertyResponses.AddMember("value", PropertyResponse)
-
-	ComponentSummary_componentName = ComponentSummary.AddMember("componentName", _Name)
-
-	ComponentSummary_componentTypeId = ComponentSummary.AddMember("componentTypeId", _ComponentTypeId)
-
-	ComponentSummary_definedIn = ComponentSummary.AddMember("definedIn", _String)
-
-	ComponentSummary_description = ComponentSummary.AddMember("description", _Description)
-
-	ComponentSummary_propertyGroups = ComponentSummary.AddMember("propertyGroups", _ComponentPropertyGroupResponses)
-
-	ComponentSummary_status = ComponentSummary.AddMember("status", Status)
-
-	ComponentSummary_syncSource = ComponentSummary.AddMember("syncSource", _SyncSource)
-
-	ComponentSummary_componentPath = ComponentSummary.AddMember("componentPath", _ComponentPath)
-
-	_CompositeComponentResponse_key = _CompositeComponentResponse.AddMember("key", _Name)
-
-	_CompositeComponentResponse_value = _CompositeComponentResponse.AddMember("value", ComponentSummary)
-
-	ComponentResponse_componentName = ComponentResponse.AddMember("componentName", _Name)
-
-	ComponentResponse_description = ComponentResponse.AddMember("description", _Description)
-
-	ComponentResponse_componentTypeId = ComponentResponse.AddMember("componentTypeId", _ComponentTypeId)
-
-	ComponentResponse_status = ComponentResponse.AddMember("status", Status)
-
-	ComponentResponse_definedIn = ComponentResponse.AddMember("definedIn", _String)
-
-	ComponentResponse_properties = ComponentResponse.AddMember("properties", _PropertyResponses)
-
-	ComponentResponse_propertyGroups = ComponentResponse.AddMember("propertyGroups", _ComponentPropertyGroupResponses)
-
-	ComponentResponse_syncSource = ComponentResponse.AddMember("syncSource", _SyncSource)
-
-	ComponentResponse_areAllPropertiesReturned = ComponentResponse.AddMember("areAllPropertiesReturned", _Boolean)
-
-	ComponentResponse_compositeComponents = ComponentResponse.AddMember("compositeComponents", _CompositeComponentResponse)
-
-	ComponentResponse_areAllCompositeComponentsReturned = ComponentResponse.AddMember("areAllCompositeComponentsReturned", _Boolean)
-
-	_ComponentsMap_key = _ComponentsMap.AddMember("key", _Name)
-
-	_ComponentsMap_value = _ComponentsMap.AddMember("value", ComponentResponse)
-
-	_ComponentsMapRequest_key = _ComponentsMapRequest.AddMember("key", _Name)
-
-	_ComponentsMapRequest_value = _ComponentsMapRequest.AddMember("value", ComponentRequest)
-
-	_ComponentSummaries_member = _ComponentSummaries.AddMember("member", ComponentSummary)
-
-	ComponentTypeSummary_arn = ComponentTypeSummary.AddMember("arn", _TwinMakerArn)
-
-	ComponentTypeSummary_componentTypeId = ComponentTypeSummary.AddMember("componentTypeId", _ComponentTypeId)
-
-	ComponentTypeSummary_creationDateTime = ComponentTypeSummary.AddMember("creationDateTime", _Timestamp)
-
-	ComponentTypeSummary_updateDateTime = ComponentTypeSummary.AddMember("updateDateTime", _Timestamp)
-
-	ComponentTypeSummary_description = ComponentTypeSummary.AddMember("description", _Description)
-
-	ComponentTypeSummary_status = ComponentTypeSummary.AddMember("status", Status)
-
-	ComponentTypeSummary_componentTypeName = ComponentTypeSummary.AddMember("componentTypeName", _ComponentTypeName)
-
-	_ComponentTypeSummaries_member = _ComponentTypeSummaries.AddMember("member", ComponentTypeSummary)
-
-	ComponentUpdateRequest_updateType = ComponentUpdateRequest.AddMember("updateType", _ComponentUpdateType)
-
-	ComponentUpdateRequest_description = ComponentUpdateRequest.AddMember("description", _Description)
-
-	ComponentUpdateRequest_componentTypeId = ComponentUpdateRequest.AddMember("componentTypeId", _ComponentTypeId)
-
-	ComponentUpdateRequest_propertyUpdates = ComponentUpdateRequest.AddMember("propertyUpdates", _PropertyRequests)
-
-	ComponentUpdateRequest_propertyGroupUpdates = ComponentUpdateRequest.AddMember("propertyGroupUpdates", _ComponentPropertyGroupRequests)
-
-	_ComponentUpdatesMapRequest_key = _ComponentUpdatesMapRequest.AddMember("key", _Name)
-
-	_ComponentUpdatesMapRequest_value = _ComponentUpdatesMapRequest.AddMember("value", ComponentUpdateRequest)
-
-	CompositeComponentRequest_description = CompositeComponentRequest.AddMember("description", _Description)
-
-	CompositeComponentRequest_properties = CompositeComponentRequest.AddMember("properties", _PropertyRequests)
-
-	CompositeComponentRequest_propertyGroups = CompositeComponentRequest.AddMember("propertyGroups", _ComponentPropertyGroupRequests)
-
-	_CompositeComponentsMapRequest_key = _CompositeComponentsMapRequest.AddMember("key", _ComponentPath)
-
-	_CompositeComponentsMapRequest_value = _CompositeComponentsMapRequest.AddMember("value", CompositeComponentRequest)
-
-	CompositeComponentTypeRequest_componentTypeId = CompositeComponentTypeRequest.AddMember("componentTypeId", _ComponentTypeId)
-
-	CompositeComponentTypeResponse_componentTypeId = CompositeComponentTypeResponse.AddMember("componentTypeId", _ComponentTypeId)
-
-	CompositeComponentTypeResponse_isInherited = CompositeComponentTypeResponse.AddMember("isInherited", _Boolean)
-
-	_CompositeComponentTypesRequest_key = _CompositeComponentTypesRequest.AddMember("key", _Name)
-
-	_CompositeComponentTypesRequest_value = _CompositeComponentTypesRequest.AddMember("value", CompositeComponentTypeRequest)
-
-	_CompositeComponentTypesResponse_key = _CompositeComponentTypesResponse.AddMember("key", _Name)
-
-	_CompositeComponentTypesResponse_value = _CompositeComponentTypesResponse.AddMember("value", CompositeComponentTypeResponse)
-
-	CompositeComponentUpdateRequest_updateType = CompositeComponentUpdateRequest.AddMember("updateType", _ComponentUpdateType)
-
-	CompositeComponentUpdateRequest_description = CompositeComponentUpdateRequest.AddMember("description", _Description)
-
-	CompositeComponentUpdateRequest_propertyUpdates = CompositeComponentUpdateRequest.AddMember("propertyUpdates", _PropertyRequests)
-
-	CompositeComponentUpdateRequest_propertyGroupUpdates = CompositeComponentUpdateRequest.AddMember("propertyGroupUpdates", _ComponentPropertyGroupRequests)
-
-	_CompositeComponentUpdatesMapRequest_key = _CompositeComponentUpdatesMapRequest.AddMember("key", _ComponentPath)
-
-	_CompositeComponentUpdatesMapRequest_value = _CompositeComponentUpdatesMapRequest.AddMember("value", CompositeComponentUpdateRequest)
-
-	ConflictException_message = ConflictException.AddMember("message", _ErrorMessage)
-
-	ConnectorFailureException_message = ConnectorFailureException.AddMember("message", _ErrorMessage)
-
-	ConnectorTimeoutException_message = ConnectorTimeoutException.AddMember("message", _ErrorMessage)
-
-	LambdaFunction_arn = LambdaFunction.AddMember("arn", _LambdaArn)
-
-	DataConnector_lambda = DataConnector.AddMember("lambda", LambdaFunction)
-
-	DataConnector_isNative = DataConnector.AddMember("isNative", _Boolean)
-
-	S3DestinationConfiguration_location = S3DestinationConfiguration.AddMember("location", _S3DestinationLocation)
-
-	IotTwinMakerDestinationConfiguration_workspace = IotTwinMakerDestinationConfiguration.AddMember("workspace", _TwinMakerArn)
-
-	DestinationConfiguration_type = DestinationConfiguration.AddMember("type", _DestinationType)
-
-	DestinationConfiguration_s3Configuration = DestinationConfiguration.AddMember("s3Configuration", S3DestinationConfiguration)
-
-	DestinationConfiguration_iotTwinMakerConfiguration = DestinationConfiguration.AddMember("iotTwinMakerConfiguration", IotTwinMakerDestinationConfiguration)
-
-	EntitySummary_entityId = EntitySummary.AddMember("entityId", _EntityId)
-
-	EntitySummary_entityName = EntitySummary.AddMember("entityName", _EntityName)
-
-	EntitySummary_arn = EntitySummary.AddMember("arn", _TwinMakerArn)
-
-	EntitySummary_parentEntityId = EntitySummary.AddMember("parentEntityId", _ParentEntityId)
-
-	EntitySummary_status = EntitySummary.AddMember("status", Status)
-
-	EntitySummary_description = EntitySummary.AddMember("description", _Description)
-
-	EntitySummary_hasChildEntities = EntitySummary.AddMember("hasChildEntities", _Boolean)
-
-	EntitySummary_creationDateTime = EntitySummary.AddMember("creationDateTime", _Timestamp)
-
-	EntitySummary_updateDateTime = EntitySummary.AddMember("updateDateTime", _Timestamp)
-
-	_EntitySummaries_member = _EntitySummaries.AddMember("member", EntitySummary)
-
-	_Entries_member = _Entries.AddMember("member", PropertyValueEntry)
-
-	_ErrorEntries_member = _ErrorEntries.AddMember("member", BatchPutPropertyErrorEntry)
-
-	_ExtendsFrom_member = _ExtendsFrom.AddMember("member", _ComponentTypeId)
-
-	FilterByAsset_assetId = FilterByAsset.AddMember("assetId", _Uuid)
-
-	FilterByAsset_assetExternalId = FilterByAsset.AddMember("assetExternalId", _SiteWiseExternalId)
-
-	FilterByAsset_includeOffspring = FilterByAsset.AddMember("includeOffspring", _Boolean)
-
-	FilterByAsset_includeAssetModel = FilterByAsset.AddMember("includeAssetModel", _Boolean)
-
-	FilterByAssetModel_assetModelId = FilterByAssetModel.AddMember("assetModelId", _Uuid)
-
-	FilterByAssetModel_assetModelExternalId = FilterByAssetModel.AddMember("assetModelExternalId", _SiteWiseExternalId)
-
-	FilterByAssetModel_includeOffspring = FilterByAssetModel.AddMember("includeOffspring", _Boolean)
-
-	FilterByAssetModel_includeAssets = FilterByAssetModel.AddMember("includeAssets", _Boolean)
-
-	FilterByComponentType_componentTypeId = FilterByComponentType.AddMember("componentTypeId", _ComponentTypeId)
-
-	FilterByEntity_entityId = FilterByEntity.AddMember("entityId", _EntityId)
-
-	_RequiredProperties_member = _RequiredProperties.AddMember("member", _Name)
-
-	FunctionRequest_requiredProperties = FunctionRequest.AddMember("requiredProperties", _RequiredProperties)
-
-	FunctionRequest_scope = FunctionRequest.AddMember("scope", _Scope)
-
-	FunctionRequest_implementedBy = FunctionRequest.AddMember("implementedBy", DataConnector)
-
-	FunctionResponse_requiredProperties = FunctionResponse.AddMember("requiredProperties", _RequiredProperties)
-
-	FunctionResponse_scope = FunctionResponse.AddMember("scope", _Scope)
-
-	FunctionResponse_implementedBy = FunctionResponse.AddMember("implementedBy", DataConnector)
-
-	FunctionResponse_isInherited = FunctionResponse.AddMember("isInherited", _Boolean)
-
-	_FunctionsRequest_key = _FunctionsRequest.AddMember("key", _Name)
-
-	_FunctionsRequest_value = _FunctionsRequest.AddMember("value", FunctionRequest)
-
-	_FunctionsResponse_key = _FunctionsResponse.AddMember("key", _Name)
-
-	_FunctionsResponse_value = _FunctionsResponse.AddMember("value", FunctionResponse)
-
-	_GeneratedSceneMetadataMap_key = _GeneratedSceneMetadataMap.AddMember("key", _Name)
-
-	_GeneratedSceneMetadataMap_value = _GeneratedSceneMetadataMap.AddMember("value", _SceneMetadataValue)
-
-	InternalServerException_message = InternalServerException.AddMember("message", _ErrorMessage)
-
-	InterpolationParameters_interpolationType = InterpolationParameters.AddMember("interpolationType", _InterpolationType)
-
-	InterpolationParameters_intervalInSeconds = InterpolationParameters.AddMember("intervalInSeconds", _IntervalInSeconds)
-
-	IotSiteWiseSourceConfigurationFilter_filterByAssetModel = IotSiteWiseSourceConfigurationFilter.AddMember("filterByAssetModel", FilterByAssetModel)
-
-	IotSiteWiseSourceConfigurationFilter_filterByAsset = IotSiteWiseSourceConfigurationFilter.AddMember("filterByAsset", FilterByAsset)
-
-	_IotSiteWiseSourceConfigurationFilters_member = _IotSiteWiseSourceConfigurationFilters.AddMember("member", IotSiteWiseSourceConfigurationFilter)
-
-	IotSiteWiseSourceConfiguration_filters = IotSiteWiseSourceConfiguration.AddMember("filters", _IotSiteWiseSourceConfigurationFilters)
-
-	IotTwinMakerSourceConfigurationFilter_filterByComponentType = IotTwinMakerSourceConfigurationFilter.AddMember("filterByComponentType", FilterByComponentType)
-
-	IotTwinMakerSourceConfigurationFilter_filterByEntity = IotTwinMakerSourceConfigurationFilter.AddMember("filterByEntity", FilterByEntity)
-
-	_IotTwinMakerSourceConfigurationFilters_member = _IotTwinMakerSourceConfigurationFilters.AddMember("member", IotTwinMakerSourceConfigurationFilter)
-
-	IotTwinMakerSourceConfiguration_workspace = IotTwinMakerSourceConfiguration.AddMember("workspace", _TwinMakerArn)
-
-	IotTwinMakerSourceConfiguration_filters = IotTwinMakerSourceConfiguration.AddMember("filters", _IotTwinMakerSourceConfigurationFilters)
-
-	_LinkedServices_member = _LinkedServices.AddMember("member", _LinkedService)
-
-	ListComponentTypesFilter_extendsFrom = ListComponentTypesFilter.AddMember("extendsFrom", _ComponentTypeId)
-
-	ListComponentTypesFilter_namespace = ListComponentTypesFilter.AddMember("namespace", _String)
-
-	ListComponentTypesFilter_isAbstract = ListComponentTypesFilter.AddMember("isAbstract", _Boolean)
-
-	_ListComponentTypesFilters_member = _ListComponentTypesFilters.AddMember("member", ListComponentTypesFilter)
-
-	ListEntitiesFilter_parentEntityId = ListEntitiesFilter.AddMember("parentEntityId", _ParentEntityId)
-
-	ListEntitiesFilter_componentTypeId = ListEntitiesFilter.AddMember("componentTypeId", _ComponentTypeId)
-
-	ListEntitiesFilter_externalId = ListEntitiesFilter.AddMember("externalId", _String)
-
-	_ListEntitiesFilters_member = _ListEntitiesFilters.AddMember("member", ListEntitiesFilter)
-
-	ListMetadataTransferJobsFilter_workspaceId = ListMetadataTransferJobsFilter.AddMember("workspaceId", _Id)
-
-	ListMetadataTransferJobsFilter_state = ListMetadataTransferJobsFilter.AddMember("state", _MetadataTransferJobState)
-
-	_ListMetadataTransferJobsFilters_member = _ListMetadataTransferJobsFilters.AddMember("member", ListMetadataTransferJobsFilter)
-
-	MetadataTransferJobProgress_totalCount = MetadataTransferJobProgress.AddMember("totalCount", _Integer)
-
-	MetadataTransferJobProgress_succeededCount = MetadataTransferJobProgress.AddMember("succeededCount", _Integer)
-
-	MetadataTransferJobProgress_skippedCount = MetadataTransferJobProgress.AddMember("skippedCount", _Integer)
-
-	MetadataTransferJobProgress_failedCount = MetadataTransferJobProgress.AddMember("failedCount", _Integer)
-
-	MetadataTransferJobStatus_state = MetadataTransferJobStatus.AddMember("state", _MetadataTransferJobState)
-
-	MetadataTransferJobStatus_error = MetadataTransferJobStatus.AddMember("error", ErrorDetails)
-
-	MetadataTransferJobStatus_queuedPosition = MetadataTransferJobStatus.AddMember("queuedPosition", _Integer)
-
-	MetadataTransferJobSummary_metadataTransferJobId = MetadataTransferJobSummary.AddMember("metadataTransferJobId", _Id)
-
-	MetadataTransferJobSummary_arn = MetadataTransferJobSummary.AddMember("arn", _TwinMakerArn)
-
-	MetadataTransferJobSummary_creationDateTime = MetadataTransferJobSummary.AddMember("creationDateTime", _Timestamp)
-
-	MetadataTransferJobSummary_updateDateTime = MetadataTransferJobSummary.AddMember("updateDateTime", _Timestamp)
-
-	MetadataTransferJobSummary_status = MetadataTransferJobSummary.AddMember("status", MetadataTransferJobStatus)
-
-	MetadataTransferJobSummary_progress = MetadataTransferJobSummary.AddMember("progress", MetadataTransferJobProgress)
-
-	_MetadataTransferJobSummaries_member = _MetadataTransferJobSummaries.AddMember("member", MetadataTransferJobSummary)
-
-	OrderBy_order = OrderBy.AddMember("order", _Order)
-
-	OrderBy_propertyName = OrderBy.AddMember("propertyName", _String)
-
-	_OrderByList_member = _OrderByList.AddMember("member", OrderBy)
-
-	ParentEntityUpdateRequest_updateType = ParentEntityUpdateRequest.AddMember("updateType", _ParentEntityUpdateType)
-
-	ParentEntityUpdateRequest_parentEntityId = ParentEntityUpdateRequest.AddMember("parentEntityId", _ParentEntityId)
-
-	PricingPlan_billableEntityCount = PricingPlan.AddMember("billableEntityCount", _Long)
-
-	PricingPlan_bundleInformation = PricingPlan.AddMember("bundleInformation", BundleInformation)
-
-	PricingPlan_effectiveDateTime = PricingPlan.AddMember("effectiveDateTime", _Timestamp)
-
-	PricingPlan_pricingMode = PricingPlan.AddMember("pricingMode", _PricingMode)
-
-	PricingPlan_updateDateTime = PricingPlan.AddMember("updateDateTime", _Timestamp)
-
-	PricingPlan_updateReason = PricingPlan.AddMember("updateReason", _UpdateReason)
-
-	_PropertyDefinitionsRequest_key = _PropertyDefinitionsRequest.AddMember("key", _Name)
-
-	_PropertyDefinitionsRequest_value = _PropertyDefinitionsRequest.AddMember("value", PropertyDefinitionRequest)
-
-	_PropertyDefinitionsResponse_key = _PropertyDefinitionsResponse.AddMember("key", _Name)
-
-	_PropertyDefinitionsResponse_value = _PropertyDefinitionsResponse.AddMember("value", PropertyDefinitionResponse)
-
-	PropertyFilter_propertyName = PropertyFilter.AddMember("propertyName", _String)
-
-	PropertyFilter_operator = PropertyFilter.AddMember("operator", _String)
-
-	PropertyFilter_value = PropertyFilter.AddMember("value", DataValue)
-
-	_PropertyFilters_member = _PropertyFilters.AddMember("member", PropertyFilter)
-
-	PropertyGroupRequest_groupType = PropertyGroupRequest.AddMember("groupType", _GroupType)
-
-	PropertyGroupRequest_propertyNames = PropertyGroupRequest.AddMember("propertyNames", _PropertyNames)
-
-	PropertyGroupResponse_groupType = PropertyGroupResponse.AddMember("groupType", _GroupType)
-
-	PropertyGroupResponse_propertyNames = PropertyGroupResponse.AddMember("propertyNames", _PropertyNames)
-
-	PropertyGroupResponse_isInherited = PropertyGroupResponse.AddMember("isInherited", _Boolean)
-
-	_PropertyGroupsRequest_key = _PropertyGroupsRequest.AddMember("key", _Name)
-
-	_PropertyGroupsRequest_value = _PropertyGroupsRequest.AddMember("value", PropertyGroupRequest)
-
-	_PropertyGroupsResponse_key = _PropertyGroupsResponse.AddMember("key", _Name)
-
-	_PropertyGroupsResponse_value = _PropertyGroupsResponse.AddMember("value", PropertyGroupResponse)
-
-	PropertyLatestValue_propertyReference = PropertyLatestValue.AddMember("propertyReference", EntityPropertyReference)
-
-	PropertyLatestValue_propertyValue = PropertyLatestValue.AddMember("propertyValue", DataValue)
-
-	_PropertyLatestValueMap_key = _PropertyLatestValueMap.AddMember("key", _Name)
-
-	_PropertyLatestValueMap_value = _PropertyLatestValueMap.AddMember("value", PropertyLatestValue)
-
-	PropertySummary_definition = PropertySummary.AddMember("definition", PropertyDefinitionResponse)
-
-	PropertySummary_propertyName = PropertySummary.AddMember("propertyName", _Name)
-
-	PropertySummary_value = PropertySummary.AddMember("value", DataValue)
-
-	PropertySummary_areAllPropertyValuesReturned = PropertySummary.AddMember("areAllPropertyValuesReturned", _Boolean)
-
-	_PropertySummaries_member = _PropertySummaries.AddMember("member", PropertySummary)
-
-	_PropertyTableValue_key = _PropertyTableValue.AddMember("key", _Name)
-
-	_PropertyTableValue_value = _PropertyTableValue.AddMember("value", DataValue)
-
-	_Values_member = _Values.AddMember("member", PropertyValue)
-
-	PropertyValueHistory_entityPropertyReference = PropertyValueHistory.AddMember("entityPropertyReference", EntityPropertyReference)
-
-	PropertyValueHistory_values = PropertyValueHistory.AddMember("values", _Values)
-
-	_PropertyValueList_member = _PropertyValueList.AddMember("member", PropertyValueHistory)
-
-	QueryTimeoutException_message = QueryTimeoutException.AddMember("message", _ErrorMessage)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", _ErrorMessage)
-
-	_RowData_member = _RowData.AddMember("member", _QueryResultValue)
-
-	Row_rowData = Row.AddMember("rowData", _RowData)
-
-	_Rows_member = _Rows.AddMember("member", Row)
-
-	S3SourceConfiguration_location = S3SourceConfiguration.AddMember("location", _S3SourceLocation)
-
-	_SceneCapabilities_member = _SceneCapabilities.AddMember("member", _SceneCapability)
-
-	SceneError_code = SceneError.AddMember("code", _SceneErrorCode)
-
-	SceneError_message = SceneError.AddMember("message", _ErrorMessage)
-
-	_SceneMetadataMap_key = _SceneMetadataMap.AddMember("key", _Name)
-
-	_SceneMetadataMap_value = _SceneMetadataMap.AddMember("value", _SceneMetadataValue)
-
-	SceneSummary_sceneId = SceneSummary.AddMember("sceneId", _Id)
-
-	SceneSummary_contentLocation = SceneSummary.AddMember("contentLocation", _S3Url)
-
-	SceneSummary_arn = SceneSummary.AddMember("arn", _TwinMakerArn)
-
-	SceneSummary_creationDateTime = SceneSummary.AddMember("creationDateTime", _Timestamp)
-
-	SceneSummary_updateDateTime = SceneSummary.AddMember("updateDateTime", _Timestamp)
-
-	SceneSummary_description = SceneSummary.AddMember("description", _Description)
-
-	_SceneSummaries_member = _SceneSummaries.AddMember("member", SceneSummary)
-
-	_SelectedPropertyList_member = _SelectedPropertyList.AddMember("member", _String)
-
-	ServiceQuotaExceededException_message = ServiceQuotaExceededException.AddMember("message", _ErrorMessage)
-
-	SourceConfiguration_type = SourceConfiguration.AddMember("type", _SourceType)
-
-	SourceConfiguration_s3Configuration = SourceConfiguration.AddMember("s3Configuration", S3SourceConfiguration)
-
-	SourceConfiguration_iotSiteWiseConfiguration = SourceConfiguration.AddMember("iotSiteWiseConfiguration", IotSiteWiseSourceConfiguration)
-
-	SourceConfiguration_iotTwinMakerConfiguration = SourceConfiguration.AddMember("iotTwinMakerConfiguration", IotTwinMakerSourceConfiguration)
-
-	_SourceConfigurations_member = _SourceConfigurations.AddMember("member", SourceConfiguration)
-
-	SyncJobStatus_state = SyncJobStatus.AddMember("state", _SyncJobState)
-
-	SyncJobStatus_error = SyncJobStatus.AddMember("error", ErrorDetails)
-
-	SyncJobSummary_arn = SyncJobSummary.AddMember("arn", _TwinMakerArn)
-
-	SyncJobSummary_workspaceId = SyncJobSummary.AddMember("workspaceId", _Id)
-
-	SyncJobSummary_syncSource = SyncJobSummary.AddMember("syncSource", _SyncSource)
-
-	SyncJobSummary_status = SyncJobSummary.AddMember("status", SyncJobStatus)
-
-	SyncJobSummary_creationDateTime = SyncJobSummary.AddMember("creationDateTime", _Timestamp)
-
-	SyncJobSummary_updateDateTime = SyncJobSummary.AddMember("updateDateTime", _Timestamp)
-
-	_SyncJobSummaries_member = _SyncJobSummaries.AddMember("member", SyncJobSummary)
-
-	SyncResourceFilter_state = SyncResourceFilter.AddMember("state", _SyncResourceState)
-
-	SyncResourceFilter_resourceType = SyncResourceFilter.AddMember("resourceType", _SyncResourceType)
-
-	SyncResourceFilter_resourceId = SyncResourceFilter.AddMember("resourceId", _Id)
-
-	SyncResourceFilter_externalId = SyncResourceFilter.AddMember("externalId", _Id)
-
-	_SyncResourceFilters_member = _SyncResourceFilters.AddMember("member", SyncResourceFilter)
-
-	SyncResourceStatus_state = SyncResourceStatus.AddMember("state", _SyncResourceState)
-
-	SyncResourceStatus_error = SyncResourceStatus.AddMember("error", ErrorDetails)
-
-	SyncResourceSummary_resourceType = SyncResourceSummary.AddMember("resourceType", _SyncResourceType)
-
-	SyncResourceSummary_externalId = SyncResourceSummary.AddMember("externalId", _Id)
-
-	SyncResourceSummary_resourceId = SyncResourceSummary.AddMember("resourceId", _Id)
-
-	SyncResourceSummary_status = SyncResourceSummary.AddMember("status", SyncResourceStatus)
-
-	SyncResourceSummary_updateDateTime = SyncResourceSummary.AddMember("updateDateTime", _Timestamp)
-
-	_SyncResourceSummaries_member = _SyncResourceSummaries.AddMember("member", SyncResourceSummary)
-
-	TabularConditions_orderBy = TabularConditions.AddMember("orderBy", _OrderByList)
-
-	TabularConditions_propertyFilters = TabularConditions.AddMember("propertyFilters", _PropertyFilters)
-
-	_TabularPropertyValue_member = _TabularPropertyValue.AddMember("member", _PropertyTableValue)
-
-	_TabularPropertyValues_member = _TabularPropertyValues.AddMember("member", _TabularPropertyValue)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagMap_key = _TagMap.AddMember("key", _TagKey)
-
-	_TagMap_value = _TagMap.AddMember("value", _TagValue)
-
-	ThrottlingException_message = ThrottlingException.AddMember("message", _ErrorMessage)
-
-	TooManyTagsException_message = TooManyTagsException.AddMember("message", _ExceptionMessage)
-
-	ValidationException_message = ValidationException.AddMember("message", _ErrorMessage)
-
-	WorkspaceSummary_workspaceId = WorkspaceSummary.AddMember("workspaceId", _Id)
-
-	WorkspaceSummary_arn = WorkspaceSummary.AddMember("arn", _TwinMakerArn)
-
-	WorkspaceSummary_description = WorkspaceSummary.AddMember("description", _Description)
-
-	WorkspaceSummary_linkedServices = WorkspaceSummary.AddMember("linkedServices", _LinkedServices)
-
-	WorkspaceSummary_creationDateTime = WorkspaceSummary.AddMember("creationDateTime", _Timestamp)
-
-	WorkspaceSummary_updateDateTime = WorkspaceSummary.AddMember("updateDateTime", _Timestamp)
-
-	_WorkspaceSummaries_member = _WorkspaceSummaries.AddMember("member", WorkspaceSummary)
-
-	BatchPutPropertyValuesRequest_workspaceId = BatchPutPropertyValuesRequest.AddMember("workspaceId", _Id, &smithytraits.HTTPLabel{})
-
-	BatchPutPropertyValuesRequest_entries = BatchPutPropertyValuesRequest.AddMember("entries", _Entries)
-
-	BatchPutPropertyValuesResponse_errorEntries = BatchPutPropertyValuesResponse.AddMember("errorEntries", _ErrorEntries)
-
-	CancelMetadataTransferJobRequest_metadataTransferJobId = CancelMetadataTransferJobRequest.AddMember("metadataTransferJobId", _Id, &smithytraits.HTTPLabel{})
-
-	CancelMetadataTransferJobResponse_metadataTransferJobId = CancelMetadataTransferJobResponse.AddMember("metadataTransferJobId", _Id)
-
-	CancelMetadataTransferJobResponse_arn = CancelMetadataTransferJobResponse.AddMember("arn", _TwinMakerArn)
-
-	CancelMetadataTransferJobResponse_updateDateTime = CancelMetadataTransferJobResponse.AddMember("updateDateTime", _Timestamp)
-
-	CancelMetadataTransferJobResponse_status = CancelMetadataTransferJobResponse.AddMember("status", MetadataTransferJobStatus)
-
-	CancelMetadataTransferJobResponse_progress = CancelMetadataTransferJobResponse.AddMember("progress", MetadataTransferJobProgress)
-
-	CreateComponentTypeRequest_workspaceId = CreateComponentTypeRequest.AddMember("workspaceId", _Id, &smithytraits.HTTPLabel{})
-
-	CreateComponentTypeRequest_isSingleton = CreateComponentTypeRequest.AddMember("isSingleton", _Boolean)
-
-	CreateComponentTypeRequest_componentTypeId = CreateComponentTypeRequest.AddMember("componentTypeId", _ComponentTypeId, &smithytraits.HTTPLabel{})
-
-	CreateComponentTypeRequest_description = CreateComponentTypeRequest.AddMember("description", _Description)
-
-	CreateComponentTypeRequest_propertyDefinitions = CreateComponentTypeRequest.AddMember("propertyDefinitions", _PropertyDefinitionsRequest)
-
-	CreateComponentTypeRequest_extendsFrom = CreateComponentTypeRequest.AddMember("extendsFrom", _ExtendsFrom)
-
-	CreateComponentTypeRequest_functions = CreateComponentTypeRequest.AddMember("functions", _FunctionsRequest)
-
-	CreateComponentTypeRequest_tags = CreateComponentTypeRequest.AddMember("tags", _TagMap)
-
-	CreateComponentTypeRequest_propertyGroups = CreateComponentTypeRequest.AddMember("propertyGroups", _PropertyGroupsRequest)
-
-	CreateComponentTypeRequest_componentTypeName = CreateComponentTypeRequest.AddMember("componentTypeName", _ComponentTypeName)
-
-	CreateComponentTypeRequest_compositeComponentTypes = CreateComponentTypeRequest.AddMember("compositeComponentTypes", _CompositeComponentTypesRequest)
-
-	CreateComponentTypeResponse_arn = CreateComponentTypeResponse.AddMember("arn", _TwinMakerArn)
-
-	CreateComponentTypeResponse_creationDateTime = CreateComponentTypeResponse.AddMember("creationDateTime", _Timestamp)
-
-	CreateComponentTypeResponse_state = CreateComponentTypeResponse.AddMember("state", _State)
-
-	CreateEntityRequest_workspaceId = CreateEntityRequest.AddMember("workspaceId", _Id, &smithytraits.HTTPLabel{})
-
-	CreateEntityRequest_entityId = CreateEntityRequest.AddMember("entityId", _EntityId)
-
-	CreateEntityRequest_entityName = CreateEntityRequest.AddMember("entityName", _EntityName)
-
-	CreateEntityRequest_description = CreateEntityRequest.AddMember("description", _Description)
-
-	CreateEntityRequest_components = CreateEntityRequest.AddMember("components", _ComponentsMapRequest)
-
-	CreateEntityRequest_compositeComponents = CreateEntityRequest.AddMember("compositeComponents", _CompositeComponentsMapRequest)
-
-	CreateEntityRequest_parentEntityId = CreateEntityRequest.AddMember("parentEntityId", _ParentEntityId)
-
-	CreateEntityRequest_tags = CreateEntityRequest.AddMember("tags", _TagMap)
-
-	CreateEntityResponse_entityId = CreateEntityResponse.AddMember("entityId", _EntityId)
-
-	CreateEntityResponse_arn = CreateEntityResponse.AddMember("arn", _TwinMakerArn)
-
-	CreateEntityResponse_creationDateTime = CreateEntityResponse.AddMember("creationDateTime", _Timestamp)
-
-	CreateEntityResponse_state = CreateEntityResponse.AddMember("state", _State)
-
-	CreateMetadataTransferJobRequest_metadataTransferJobId = CreateMetadataTransferJobRequest.AddMember("metadataTransferJobId", _Id)
-
-	CreateMetadataTransferJobRequest_description = CreateMetadataTransferJobRequest.AddMember("description", _Description)
-
-	CreateMetadataTransferJobRequest_sources = CreateMetadataTransferJobRequest.AddMember("sources", _SourceConfigurations)
-
-	CreateMetadataTransferJobRequest_destination = CreateMetadataTransferJobRequest.AddMember("destination", DestinationConfiguration)
-
-	CreateMetadataTransferJobResponse_metadataTransferJobId = CreateMetadataTransferJobResponse.AddMember("metadataTransferJobId", _Id)
-
-	CreateMetadataTransferJobResponse_arn = CreateMetadataTransferJobResponse.AddMember("arn", _TwinMakerArn)
-
-	CreateMetadataTransferJobResponse_creationDateTime = CreateMetadataTransferJobResponse.AddMember("creationDateTime", _Timestamp)
-
-	CreateMetadataTransferJobResponse_status = CreateMetadataTransferJobResponse.AddMember("status", MetadataTransferJobStatus)
-
-	CreateSceneRequest_workspaceId = CreateSceneRequest.AddMember("workspaceId", _Id, &smithytraits.HTTPLabel{})
-
-	CreateSceneRequest_sceneId = CreateSceneRequest.AddMember("sceneId", _Id)
-
-	CreateSceneRequest_contentLocation = CreateSceneRequest.AddMember("contentLocation", _S3Url)
-
-	CreateSceneRequest_description = CreateSceneRequest.AddMember("description", _Description)
-
-	CreateSceneRequest_capabilities = CreateSceneRequest.AddMember("capabilities", _SceneCapabilities)
-
-	CreateSceneRequest_tags = CreateSceneRequest.AddMember("tags", _TagMap)
-
-	CreateSceneRequest_sceneMetadata = CreateSceneRequest.AddMember("sceneMetadata", _SceneMetadataMap)
-
-	CreateSceneResponse_arn = CreateSceneResponse.AddMember("arn", _TwinMakerArn)
-
-	CreateSceneResponse_creationDateTime = CreateSceneResponse.AddMember("creationDateTime", _Timestamp)
-
-	CreateSyncJobRequest_workspaceId = CreateSyncJobRequest.AddMember("workspaceId", _Id, &smithytraits.HTTPLabel{})
-
-	CreateSyncJobRequest_syncSource = CreateSyncJobRequest.AddMember("syncSource", _SyncSource, &smithytraits.HTTPLabel{})
-
-	CreateSyncJobRequest_syncRole = CreateSyncJobRequest.AddMember("syncRole", _RoleArn)
-
-	CreateSyncJobRequest_tags = CreateSyncJobRequest.AddMember("tags", _TagMap)
-
-	CreateSyncJobResponse_arn = CreateSyncJobResponse.AddMember("arn", _TwinMakerArn)
-
-	CreateSyncJobResponse_creationDateTime = CreateSyncJobResponse.AddMember("creationDateTime", _Timestamp)
-
-	CreateSyncJobResponse_state = CreateSyncJobResponse.AddMember("state", _SyncJobState)
-
-	CreateWorkspaceRequest_workspaceId = CreateWorkspaceRequest.AddMember("workspaceId", _Id, &smithytraits.HTTPLabel{})
-
-	CreateWorkspaceRequest_description = CreateWorkspaceRequest.AddMember("description", _Description)
-
-	CreateWorkspaceRequest_s3Location = CreateWorkspaceRequest.AddMember("s3Location", _S3Location)
-
-	CreateWorkspaceRequest_role = CreateWorkspaceRequest.AddMember("role", _RoleArn)
-
-	CreateWorkspaceRequest_tags = CreateWorkspaceRequest.AddMember("tags", _TagMap)
-
-	CreateWorkspaceResponse_arn = CreateWorkspaceResponse.AddMember("arn", _TwinMakerArn)
-
-	CreateWorkspaceResponse_creationDateTime = CreateWorkspaceResponse.AddMember("creationDateTime", _Timestamp)
-
-	DeleteComponentTypeRequest_workspaceId = DeleteComponentTypeRequest.AddMember("workspaceId", _Id, &smithytraits.HTTPLabel{})
-
-	DeleteComponentTypeRequest_componentTypeId = DeleteComponentTypeRequest.AddMember("componentTypeId", _ComponentTypeId, &smithytraits.HTTPLabel{})
-
-	DeleteComponentTypeResponse_state = DeleteComponentTypeResponse.AddMember("state", _State)
-
-	DeleteEntityRequest_workspaceId = DeleteEntityRequest.AddMember("workspaceId", _Id, &smithytraits.HTTPLabel{})
-
-	DeleteEntityRequest_entityId = DeleteEntityRequest.AddMember("entityId", _EntityId, &smithytraits.HTTPLabel{})
-
-	DeleteEntityRequest_isRecursive = DeleteEntityRequest.AddMember("isRecursive", _Boolean, &smithytraits.HTTPQuery{Name: "isRecursive"})
-
-	DeleteEntityResponse_state = DeleteEntityResponse.AddMember("state", _State)
-
-	DeleteSceneRequest_workspaceId = DeleteSceneRequest.AddMember("workspaceId", _Id, &smithytraits.HTTPLabel{})
-
-	DeleteSceneRequest_sceneId = DeleteSceneRequest.AddMember("sceneId", _Id, &smithytraits.HTTPLabel{})
-
-	DeleteSyncJobRequest_workspaceId = DeleteSyncJobRequest.AddMember("workspaceId", _Id, &smithytraits.HTTPLabel{})
-
-	DeleteSyncJobRequest_syncSource = DeleteSyncJobRequest.AddMember("syncSource", _SyncSource, &smithytraits.HTTPLabel{})
-
-	DeleteSyncJobResponse_state = DeleteSyncJobResponse.AddMember("state", _SyncJobState)
-
-	DeleteWorkspaceRequest_workspaceId = DeleteWorkspaceRequest.AddMember("workspaceId", _Id, &smithytraits.HTTPLabel{})
-
-	DeleteWorkspaceResponse_message = DeleteWorkspaceResponse.AddMember("message", _WorkspaceDeleteMessage)
-
-	ExecuteQueryRequest_workspaceId = ExecuteQueryRequest.AddMember("workspaceId", _Id)
-
-	ExecuteQueryRequest_queryStatement = ExecuteQueryRequest.AddMember("queryStatement", _QueryStatement)
-
-	ExecuteQueryRequest_maxResults = ExecuteQueryRequest.AddMember("maxResults", _QueryServiceMaxResults)
-
-	ExecuteQueryRequest_nextToken = ExecuteQueryRequest.AddMember("nextToken", _NextToken)
-
-	ExecuteQueryResponse_columnDescriptions = ExecuteQueryResponse.AddMember("columnDescriptions", _ColumnDescriptions)
-
-	ExecuteQueryResponse_rows = ExecuteQueryResponse.AddMember("rows", _Rows)
-
-	ExecuteQueryResponse_nextToken = ExecuteQueryResponse.AddMember("nextToken", _NextToken)
-
-	GetComponentTypeRequest_workspaceId = GetComponentTypeRequest.AddMember("workspaceId", _Id, &smithytraits.HTTPLabel{})
-
-	GetComponentTypeRequest_componentTypeId = GetComponentTypeRequest.AddMember("componentTypeId", _ComponentTypeId, &smithytraits.HTTPLabel{})
-
-	GetComponentTypeResponse_workspaceId = GetComponentTypeResponse.AddMember("workspaceId", _Id)
-
-	GetComponentTypeResponse_isSingleton = GetComponentTypeResponse.AddMember("isSingleton", _Boolean)
-
-	GetComponentTypeResponse_componentTypeId = GetComponentTypeResponse.AddMember("componentTypeId", _ComponentTypeId)
-
-	GetComponentTypeResponse_description = GetComponentTypeResponse.AddMember("description", _Description)
-
-	GetComponentTypeResponse_propertyDefinitions = GetComponentTypeResponse.AddMember("propertyDefinitions", _PropertyDefinitionsResponse)
-
-	GetComponentTypeResponse_extendsFrom = GetComponentTypeResponse.AddMember("extendsFrom", _ExtendsFrom)
-
-	GetComponentTypeResponse_functions = GetComponentTypeResponse.AddMember("functions", _FunctionsResponse)
-
-	GetComponentTypeResponse_creationDateTime = GetComponentTypeResponse.AddMember("creationDateTime", _Timestamp)
-
-	GetComponentTypeResponse_updateDateTime = GetComponentTypeResponse.AddMember("updateDateTime", _Timestamp)
-
-	GetComponentTypeResponse_arn = GetComponentTypeResponse.AddMember("arn", _TwinMakerArn)
-
-	GetComponentTypeResponse_isAbstract = GetComponentTypeResponse.AddMember("isAbstract", _Boolean)
-
-	GetComponentTypeResponse_isSchemaInitialized = GetComponentTypeResponse.AddMember("isSchemaInitialized", _Boolean)
-
-	GetComponentTypeResponse_status = GetComponentTypeResponse.AddMember("status", Status)
-
-	GetComponentTypeResponse_propertyGroups = GetComponentTypeResponse.AddMember("propertyGroups", _PropertyGroupsResponse)
-
-	GetComponentTypeResponse_syncSource = GetComponentTypeResponse.AddMember("syncSource", _SyncSource)
-
-	GetComponentTypeResponse_componentTypeName = GetComponentTypeResponse.AddMember("componentTypeName", _ComponentTypeName)
-
-	GetComponentTypeResponse_compositeComponentTypes = GetComponentTypeResponse.AddMember("compositeComponentTypes", _CompositeComponentTypesResponse)
-
-	GetEntityRequest_workspaceId = GetEntityRequest.AddMember("workspaceId", _Id, &smithytraits.HTTPLabel{})
-
-	GetEntityRequest_entityId = GetEntityRequest.AddMember("entityId", _EntityId, &smithytraits.HTTPLabel{})
-
-	GetEntityResponse_entityId = GetEntityResponse.AddMember("entityId", _EntityId)
-
-	GetEntityResponse_entityName = GetEntityResponse.AddMember("entityName", _EntityName)
-
-	GetEntityResponse_arn = GetEntityResponse.AddMember("arn", _TwinMakerArn)
-
-	GetEntityResponse_status = GetEntityResponse.AddMember("status", Status)
-
-	GetEntityResponse_workspaceId = GetEntityResponse.AddMember("workspaceId", _Id)
-
-	GetEntityResponse_description = GetEntityResponse.AddMember("description", _Description)
-
-	GetEntityResponse_components = GetEntityResponse.AddMember("components", _ComponentsMap)
-
-	GetEntityResponse_parentEntityId = GetEntityResponse.AddMember("parentEntityId", _ParentEntityId)
-
-	GetEntityResponse_hasChildEntities = GetEntityResponse.AddMember("hasChildEntities", _Boolean)
-
-	GetEntityResponse_creationDateTime = GetEntityResponse.AddMember("creationDateTime", _Timestamp)
-
-	GetEntityResponse_updateDateTime = GetEntityResponse.AddMember("updateDateTime", _Timestamp)
-
-	GetEntityResponse_syncSource = GetEntityResponse.AddMember("syncSource", _SyncSource)
-
-	GetEntityResponse_areAllComponentsReturned = GetEntityResponse.AddMember("areAllComponentsReturned", _Boolean)
-
-	GetMetadataTransferJobRequest_metadataTransferJobId = GetMetadataTransferJobRequest.AddMember("metadataTransferJobId", _Id, &smithytraits.HTTPLabel{})
-
-	GetMetadataTransferJobResponse_metadataTransferJobId = GetMetadataTransferJobResponse.AddMember("metadataTransferJobId", _Id)
-
-	GetMetadataTransferJobResponse_arn = GetMetadataTransferJobResponse.AddMember("arn", _TwinMakerArn)
-
-	GetMetadataTransferJobResponse_description = GetMetadataTransferJobResponse.AddMember("description", _Description)
-
-	GetMetadataTransferJobResponse_sources = GetMetadataTransferJobResponse.AddMember("sources", _SourceConfigurations)
-
-	GetMetadataTransferJobResponse_destination = GetMetadataTransferJobResponse.AddMember("destination", DestinationConfiguration)
-
-	GetMetadataTransferJobResponse_metadataTransferJobRole = GetMetadataTransferJobResponse.AddMember("metadataTransferJobRole", _RoleArn)
-
-	GetMetadataTransferJobResponse_reportUrl = GetMetadataTransferJobResponse.AddMember("reportUrl", _String)
-
-	GetMetadataTransferJobResponse_creationDateTime = GetMetadataTransferJobResponse.AddMember("creationDateTime", _Timestamp)
-
-	GetMetadataTransferJobResponse_updateDateTime = GetMetadataTransferJobResponse.AddMember("updateDateTime", _Timestamp)
-
-	GetMetadataTransferJobResponse_status = GetMetadataTransferJobResponse.AddMember("status", MetadataTransferJobStatus)
-
-	GetMetadataTransferJobResponse_progress = GetMetadataTransferJobResponse.AddMember("progress", MetadataTransferJobProgress)
-
-	GetPricingPlanResponse_currentPricingPlan = GetPricingPlanResponse.AddMember("currentPricingPlan", PricingPlan)
-
-	GetPricingPlanResponse_pendingPricingPlan = GetPricingPlanResponse.AddMember("pendingPricingPlan", PricingPlan)
-
-	GetPropertyValueHistoryRequest_workspaceId = GetPropertyValueHistoryRequest.AddMember("workspaceId", _Id, &smithytraits.HTTPLabel{})
-
-	GetPropertyValueHistoryRequest_entityId = GetPropertyValueHistoryRequest.AddMember("entityId", _EntityId)
-
-	GetPropertyValueHistoryRequest_componentName = GetPropertyValueHistoryRequest.AddMember("componentName", _Name)
-
-	GetPropertyValueHistoryRequest_componentPath = GetPropertyValueHistoryRequest.AddMember("componentPath", _ComponentPath)
-
-	GetPropertyValueHistoryRequest_componentTypeId = GetPropertyValueHistoryRequest.AddMember("componentTypeId", _ComponentTypeId)
-
-	GetPropertyValueHistoryRequest_selectedProperties = GetPropertyValueHistoryRequest.AddMember("selectedProperties", _SelectedPropertyList)
-
-	GetPropertyValueHistoryRequest_propertyFilters = GetPropertyValueHistoryRequest.AddMember("propertyFilters", _PropertyFilters)
-
-	GetPropertyValueHistoryRequest_startDateTime = GetPropertyValueHistoryRequest.AddMember("startDateTime", _Timestamp)
-
-	GetPropertyValueHistoryRequest_endDateTime = GetPropertyValueHistoryRequest.AddMember("endDateTime", _Timestamp)
-
-	GetPropertyValueHistoryRequest_interpolation = GetPropertyValueHistoryRequest.AddMember("interpolation", InterpolationParameters)
-
-	GetPropertyValueHistoryRequest_nextToken = GetPropertyValueHistoryRequest.AddMember("nextToken", _NextToken)
-
-	GetPropertyValueHistoryRequest_maxResults = GetPropertyValueHistoryRequest.AddMember("maxResults", _MaxResults)
-
-	GetPropertyValueHistoryRequest_orderByTime = GetPropertyValueHistoryRequest.AddMember("orderByTime", _OrderByTime)
-
-	GetPropertyValueHistoryRequest_startTime = GetPropertyValueHistoryRequest.AddMember("startTime", _Time)
-
-	GetPropertyValueHistoryRequest_endTime = GetPropertyValueHistoryRequest.AddMember("endTime", _Time)
-
-	GetPropertyValueHistoryResponse_propertyValues = GetPropertyValueHistoryResponse.AddMember("propertyValues", _PropertyValueList)
-
-	GetPropertyValueHistoryResponse_nextToken = GetPropertyValueHistoryResponse.AddMember("nextToken", _NextToken)
-
-	GetPropertyValueRequest_componentName = GetPropertyValueRequest.AddMember("componentName", _Name)
-
-	GetPropertyValueRequest_componentPath = GetPropertyValueRequest.AddMember("componentPath", _ComponentPath)
-
-	GetPropertyValueRequest_componentTypeId = GetPropertyValueRequest.AddMember("componentTypeId", _ComponentTypeId)
-
-	GetPropertyValueRequest_entityId = GetPropertyValueRequest.AddMember("entityId", _EntityId)
-
-	GetPropertyValueRequest_selectedProperties = GetPropertyValueRequest.AddMember("selectedProperties", _SelectedPropertyList)
-
-	GetPropertyValueRequest_workspaceId = GetPropertyValueRequest.AddMember("workspaceId", _Id, &smithytraits.HTTPLabel{})
-
-	GetPropertyValueRequest_maxResults = GetPropertyValueRequest.AddMember("maxResults", _MaxResults)
-
-	GetPropertyValueRequest_nextToken = GetPropertyValueRequest.AddMember("nextToken", _NextToken)
-
-	GetPropertyValueRequest_propertyGroupName = GetPropertyValueRequest.AddMember("propertyGroupName", _Name)
-
-	GetPropertyValueRequest_tabularConditions = GetPropertyValueRequest.AddMember("tabularConditions", TabularConditions)
-
-	GetPropertyValueResponse_propertyValues = GetPropertyValueResponse.AddMember("propertyValues", _PropertyLatestValueMap)
-
-	GetPropertyValueResponse_nextToken = GetPropertyValueResponse.AddMember("nextToken", _NextToken)
-
-	GetPropertyValueResponse_tabularPropertyValues = GetPropertyValueResponse.AddMember("tabularPropertyValues", _TabularPropertyValues)
-
-	GetSceneRequest_workspaceId = GetSceneRequest.AddMember("workspaceId", _Id, &smithytraits.HTTPLabel{})
-
-	GetSceneRequest_sceneId = GetSceneRequest.AddMember("sceneId", _Id, &smithytraits.HTTPLabel{})
-
-	GetSceneResponse_workspaceId = GetSceneResponse.AddMember("workspaceId", _Id)
-
-	GetSceneResponse_sceneId = GetSceneResponse.AddMember("sceneId", _Id)
-
-	GetSceneResponse_contentLocation = GetSceneResponse.AddMember("contentLocation", _S3Url)
-
-	GetSceneResponse_arn = GetSceneResponse.AddMember("arn", _TwinMakerArn)
-
-	GetSceneResponse_creationDateTime = GetSceneResponse.AddMember("creationDateTime", _Timestamp)
-
-	GetSceneResponse_updateDateTime = GetSceneResponse.AddMember("updateDateTime", _Timestamp)
-
-	GetSceneResponse_description = GetSceneResponse.AddMember("description", _Description)
-
-	GetSceneResponse_capabilities = GetSceneResponse.AddMember("capabilities", _SceneCapabilities)
-
-	GetSceneResponse_sceneMetadata = GetSceneResponse.AddMember("sceneMetadata", _SceneMetadataMap)
-
-	GetSceneResponse_generatedSceneMetadata = GetSceneResponse.AddMember("generatedSceneMetadata", _GeneratedSceneMetadataMap)
-
-	GetSceneResponse_error = GetSceneResponse.AddMember("error", SceneError)
-
-	GetSyncJobRequest_syncSource = GetSyncJobRequest.AddMember("syncSource", _SyncSource, &smithytraits.HTTPLabel{})
-
-	GetSyncJobRequest_workspaceId = GetSyncJobRequest.AddMember("workspaceId", _Id, &smithytraits.HTTPQuery{Name: "workspace"})
-
-	GetSyncJobResponse_arn = GetSyncJobResponse.AddMember("arn", _TwinMakerArn)
-
-	GetSyncJobResponse_workspaceId = GetSyncJobResponse.AddMember("workspaceId", _Id)
-
-	GetSyncJobResponse_syncSource = GetSyncJobResponse.AddMember("syncSource", _SyncSource)
-
-	GetSyncJobResponse_syncRole = GetSyncJobResponse.AddMember("syncRole", _RoleArn)
-
-	GetSyncJobResponse_status = GetSyncJobResponse.AddMember("status", SyncJobStatus)
-
-	GetSyncJobResponse_creationDateTime = GetSyncJobResponse.AddMember("creationDateTime", _Timestamp)
-
-	GetSyncJobResponse_updateDateTime = GetSyncJobResponse.AddMember("updateDateTime", _Timestamp)
-
-	GetWorkspaceRequest_workspaceId = GetWorkspaceRequest.AddMember("workspaceId", _IdOrArn, &smithytraits.HTTPLabel{})
-
-	GetWorkspaceResponse_workspaceId = GetWorkspaceResponse.AddMember("workspaceId", _Id)
-
-	GetWorkspaceResponse_arn = GetWorkspaceResponse.AddMember("arn", _TwinMakerArn)
-
-	GetWorkspaceResponse_description = GetWorkspaceResponse.AddMember("description", _Description)
-
-	GetWorkspaceResponse_linkedServices = GetWorkspaceResponse.AddMember("linkedServices", _LinkedServices)
-
-	GetWorkspaceResponse_s3Location = GetWorkspaceResponse.AddMember("s3Location", _S3Location)
-
-	GetWorkspaceResponse_role = GetWorkspaceResponse.AddMember("role", _RoleArn)
-
-	GetWorkspaceResponse_creationDateTime = GetWorkspaceResponse.AddMember("creationDateTime", _Timestamp)
-
-	GetWorkspaceResponse_updateDateTime = GetWorkspaceResponse.AddMember("updateDateTime", _Timestamp)
-
-	ListComponentsRequest_workspaceId = ListComponentsRequest.AddMember("workspaceId", _Id, &smithytraits.HTTPLabel{})
-
-	ListComponentsRequest_entityId = ListComponentsRequest.AddMember("entityId", _EntityId, &smithytraits.HTTPLabel{})
-
-	ListComponentsRequest_componentPath = ListComponentsRequest.AddMember("componentPath", _ComponentPath)
-
-	ListComponentsRequest_maxResults = ListComponentsRequest.AddMember("maxResults", _MaxResults)
-
-	ListComponentsRequest_nextToken = ListComponentsRequest.AddMember("nextToken", _NextToken)
-
-	ListComponentsResponse_componentSummaries = ListComponentsResponse.AddMember("componentSummaries", _ComponentSummaries)
-
-	ListComponentsResponse_nextToken = ListComponentsResponse.AddMember("nextToken", _NextToken)
-
-	ListComponentTypesRequest_workspaceId = ListComponentTypesRequest.AddMember("workspaceId", _Id, &smithytraits.HTTPLabel{})
-
-	ListComponentTypesRequest_filters = ListComponentTypesRequest.AddMember("filters", _ListComponentTypesFilters)
-
-	ListComponentTypesRequest_nextToken = ListComponentTypesRequest.AddMember("nextToken", _NextToken)
-
-	ListComponentTypesRequest_maxResults = ListComponentTypesRequest.AddMember("maxResults", _MaxResults)
-
-	ListComponentTypesResponse_workspaceId = ListComponentTypesResponse.AddMember("workspaceId", _Id)
-
-	ListComponentTypesResponse_componentTypeSummaries = ListComponentTypesResponse.AddMember("componentTypeSummaries", _ComponentTypeSummaries)
-
-	ListComponentTypesResponse_nextToken = ListComponentTypesResponse.AddMember("nextToken", _NextToken)
-
-	ListComponentTypesResponse_maxResults = ListComponentTypesResponse.AddMember("maxResults", _MaxResults)
-
-	ListEntitiesRequest_workspaceId = ListEntitiesRequest.AddMember("workspaceId", _Id, &smithytraits.HTTPLabel{})
-
-	ListEntitiesRequest_filters = ListEntitiesRequest.AddMember("filters", _ListEntitiesFilters)
-
-	ListEntitiesRequest_maxResults = ListEntitiesRequest.AddMember("maxResults", _MaxResults)
-
-	ListEntitiesRequest_nextToken = ListEntitiesRequest.AddMember("nextToken", _NextToken)
-
-	ListEntitiesResponse_entitySummaries = ListEntitiesResponse.AddMember("entitySummaries", _EntitySummaries)
-
-	ListEntitiesResponse_nextToken = ListEntitiesResponse.AddMember("nextToken", _NextToken)
-
-	ListMetadataTransferJobsRequest_sourceType = ListMetadataTransferJobsRequest.AddMember("sourceType", _SourceType)
-
-	ListMetadataTransferJobsRequest_destinationType = ListMetadataTransferJobsRequest.AddMember("destinationType", _DestinationType)
-
-	ListMetadataTransferJobsRequest_filters = ListMetadataTransferJobsRequest.AddMember("filters", _ListMetadataTransferJobsFilters)
-
-	ListMetadataTransferJobsRequest_nextToken = ListMetadataTransferJobsRequest.AddMember("nextToken", _NextToken)
-
-	ListMetadataTransferJobsRequest_maxResults = ListMetadataTransferJobsRequest.AddMember("maxResults", _MaxResults)
-
-	ListMetadataTransferJobsResponse_metadataTransferJobSummaries = ListMetadataTransferJobsResponse.AddMember("metadataTransferJobSummaries", _MetadataTransferJobSummaries)
-
-	ListMetadataTransferJobsResponse_nextToken = ListMetadataTransferJobsResponse.AddMember("nextToken", _NextToken)
-
-	ListPropertiesRequest_workspaceId = ListPropertiesRequest.AddMember("workspaceId", _Id, &smithytraits.HTTPLabel{})
-
-	ListPropertiesRequest_componentName = ListPropertiesRequest.AddMember("componentName", _Name)
-
-	ListPropertiesRequest_componentPath = ListPropertiesRequest.AddMember("componentPath", _ComponentPath)
-
-	ListPropertiesRequest_entityId = ListPropertiesRequest.AddMember("entityId", _EntityId)
-
-	ListPropertiesRequest_maxResults = ListPropertiesRequest.AddMember("maxResults", _MaxResults)
-
-	ListPropertiesRequest_nextToken = ListPropertiesRequest.AddMember("nextToken", _NextToken)
-
-	ListPropertiesResponse_propertySummaries = ListPropertiesResponse.AddMember("propertySummaries", _PropertySummaries)
-
-	ListPropertiesResponse_nextToken = ListPropertiesResponse.AddMember("nextToken", _NextToken)
-
-	ListScenesRequest_workspaceId = ListScenesRequest.AddMember("workspaceId", _Id, &smithytraits.HTTPLabel{})
-
-	ListScenesRequest_maxResults = ListScenesRequest.AddMember("maxResults", _MaxResults)
-
-	ListScenesRequest_nextToken = ListScenesRequest.AddMember("nextToken", _NextToken)
-
-	ListScenesResponse_sceneSummaries = ListScenesResponse.AddMember("sceneSummaries", _SceneSummaries)
-
-	ListScenesResponse_nextToken = ListScenesResponse.AddMember("nextToken", _NextToken)
-
-	ListSyncJobsRequest_workspaceId = ListSyncJobsRequest.AddMember("workspaceId", _Id, &smithytraits.HTTPLabel{})
-
-	ListSyncJobsRequest_maxResults = ListSyncJobsRequest.AddMember("maxResults", _MaxResults)
-
-	ListSyncJobsRequest_nextToken = ListSyncJobsRequest.AddMember("nextToken", _NextToken)
-
-	ListSyncJobsResponse_syncJobSummaries = ListSyncJobsResponse.AddMember("syncJobSummaries", _SyncJobSummaries)
-
-	ListSyncJobsResponse_nextToken = ListSyncJobsResponse.AddMember("nextToken", _NextToken)
-
-	ListSyncResourcesRequest_workspaceId = ListSyncResourcesRequest.AddMember("workspaceId", _Id, &smithytraits.HTTPLabel{})
-
-	ListSyncResourcesRequest_syncSource = ListSyncResourcesRequest.AddMember("syncSource", _SyncSource, &smithytraits.HTTPLabel{})
-
-	ListSyncResourcesRequest_filters = ListSyncResourcesRequest.AddMember("filters", _SyncResourceFilters)
-
-	ListSyncResourcesRequest_maxResults = ListSyncResourcesRequest.AddMember("maxResults", _MaxResults)
-
-	ListSyncResourcesRequest_nextToken = ListSyncResourcesRequest.AddMember("nextToken", _NextToken)
-
-	ListSyncResourcesResponse_syncResources = ListSyncResourcesResponse.AddMember("syncResources", _SyncResourceSummaries)
-
-	ListSyncResourcesResponse_nextToken = ListSyncResourcesResponse.AddMember("nextToken", _NextToken)
-
-	ListTagsForResourceRequest_resourceARN = ListTagsForResourceRequest.AddMember("resourceARN", _TwinMakerArn)
-
-	ListTagsForResourceRequest_maxResults = ListTagsForResourceRequest.AddMember("maxResults", _MaxResults)
-
-	ListTagsForResourceRequest_nextToken = ListTagsForResourceRequest.AddMember("nextToken", _NextToken)
-
-	ListTagsForResourceResponse_tags = ListTagsForResourceResponse.AddMember("tags", _TagMap)
-
-	ListTagsForResourceResponse_nextToken = ListTagsForResourceResponse.AddMember("nextToken", _NextToken)
-
-	ListWorkspacesRequest_maxResults = ListWorkspacesRequest.AddMember("maxResults", _MaxResults)
-
-	ListWorkspacesRequest_nextToken = ListWorkspacesRequest.AddMember("nextToken", _NextToken)
-
-	ListWorkspacesResponse_workspaceSummaries = ListWorkspacesResponse.AddMember("workspaceSummaries", _WorkspaceSummaries)
-
-	ListWorkspacesResponse_nextToken = ListWorkspacesResponse.AddMember("nextToken", _NextToken)
-
-	TagResourceRequest_resourceARN = TagResourceRequest.AddMember("resourceARN", _TwinMakerArn)
-
-	TagResourceRequest_tags = TagResourceRequest.AddMember("tags", _TagMap)
-
-	UntagResourceRequest_resourceARN = UntagResourceRequest.AddMember("resourceARN", _TwinMakerArn, &smithytraits.HTTPQuery{Name: "resourceARN"})
-
-	UntagResourceRequest_tagKeys = UntagResourceRequest.AddMember("tagKeys", _TagKeyList, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdateComponentTypeRequest_workspaceId = UpdateComponentTypeRequest.AddMember("workspaceId", _Id, &smithytraits.HTTPLabel{})
-
-	UpdateComponentTypeRequest_isSingleton = UpdateComponentTypeRequest.AddMember("isSingleton", _Boolean)
-
-	UpdateComponentTypeRequest_componentTypeId = UpdateComponentTypeRequest.AddMember("componentTypeId", _ComponentTypeId, &smithytraits.HTTPLabel{})
-
-	UpdateComponentTypeRequest_description = UpdateComponentTypeRequest.AddMember("description", _Description)
-
-	UpdateComponentTypeRequest_propertyDefinitions = UpdateComponentTypeRequest.AddMember("propertyDefinitions", _PropertyDefinitionsRequest)
-
-	UpdateComponentTypeRequest_extendsFrom = UpdateComponentTypeRequest.AddMember("extendsFrom", _ExtendsFrom)
-
-	UpdateComponentTypeRequest_functions = UpdateComponentTypeRequest.AddMember("functions", _FunctionsRequest)
-
-	UpdateComponentTypeRequest_propertyGroups = UpdateComponentTypeRequest.AddMember("propertyGroups", _PropertyGroupsRequest)
-
-	UpdateComponentTypeRequest_componentTypeName = UpdateComponentTypeRequest.AddMember("componentTypeName", _ComponentTypeName)
-
-	UpdateComponentTypeRequest_compositeComponentTypes = UpdateComponentTypeRequest.AddMember("compositeComponentTypes", _CompositeComponentTypesRequest)
-
-	UpdateComponentTypeResponse_workspaceId = UpdateComponentTypeResponse.AddMember("workspaceId", _Id)
-
-	UpdateComponentTypeResponse_arn = UpdateComponentTypeResponse.AddMember("arn", _TwinMakerArn)
-
-	UpdateComponentTypeResponse_componentTypeId = UpdateComponentTypeResponse.AddMember("componentTypeId", _ComponentTypeId)
-
-	UpdateComponentTypeResponse_state = UpdateComponentTypeResponse.AddMember("state", _State)
-
-	UpdateEntityRequest_workspaceId = UpdateEntityRequest.AddMember("workspaceId", _Id, &smithytraits.HTTPLabel{})
-
-	UpdateEntityRequest_entityId = UpdateEntityRequest.AddMember("entityId", _EntityId, &smithytraits.HTTPLabel{})
-
-	UpdateEntityRequest_entityName = UpdateEntityRequest.AddMember("entityName", _EntityName)
-
-	UpdateEntityRequest_description = UpdateEntityRequest.AddMember("description", _Description)
-
-	UpdateEntityRequest_componentUpdates = UpdateEntityRequest.AddMember("componentUpdates", _ComponentUpdatesMapRequest)
-
-	UpdateEntityRequest_compositeComponentUpdates = UpdateEntityRequest.AddMember("compositeComponentUpdates", _CompositeComponentUpdatesMapRequest)
-
-	UpdateEntityRequest_parentEntityUpdate = UpdateEntityRequest.AddMember("parentEntityUpdate", ParentEntityUpdateRequest)
-
-	UpdateEntityResponse_updateDateTime = UpdateEntityResponse.AddMember("updateDateTime", _Timestamp)
-
-	UpdateEntityResponse_state = UpdateEntityResponse.AddMember("state", _State)
-
-	UpdatePricingPlanRequest_pricingMode = UpdatePricingPlanRequest.AddMember("pricingMode", _PricingMode)
-
-	UpdatePricingPlanRequest_bundleNames = UpdatePricingPlanRequest.AddMember("bundleNames", _PricingBundles)
-
-	UpdatePricingPlanResponse_currentPricingPlan = UpdatePricingPlanResponse.AddMember("currentPricingPlan", PricingPlan)
-
-	UpdatePricingPlanResponse_pendingPricingPlan = UpdatePricingPlanResponse.AddMember("pendingPricingPlan", PricingPlan)
-
-	UpdateSceneRequest_workspaceId = UpdateSceneRequest.AddMember("workspaceId", _Id, &smithytraits.HTTPLabel{})
-
-	UpdateSceneRequest_sceneId = UpdateSceneRequest.AddMember("sceneId", _Id, &smithytraits.HTTPLabel{})
-
-	UpdateSceneRequest_contentLocation = UpdateSceneRequest.AddMember("contentLocation", _S3Url)
-
-	UpdateSceneRequest_description = UpdateSceneRequest.AddMember("description", _Description)
-
-	UpdateSceneRequest_capabilities = UpdateSceneRequest.AddMember("capabilities", _SceneCapabilities)
-
-	UpdateSceneRequest_sceneMetadata = UpdateSceneRequest.AddMember("sceneMetadata", _SceneMetadataMap)
-
-	UpdateSceneResponse_updateDateTime = UpdateSceneResponse.AddMember("updateDateTime", _Timestamp)
-
-	UpdateWorkspaceRequest_workspaceId = UpdateWorkspaceRequest.AddMember("workspaceId", _Id, &smithytraits.HTTPLabel{})
-
-	UpdateWorkspaceRequest_description = UpdateWorkspaceRequest.AddMember("description", _Description)
-
-	UpdateWorkspaceRequest_role = UpdateWorkspaceRequest.AddMember("role", _RoleArn)
-
-	UpdateWorkspaceRequest_s3Location = UpdateWorkspaceRequest.AddMember("s3Location", _S3Location)
-
-	UpdateWorkspaceResponse_updateDateTime = UpdateWorkspaceResponse.AddMember("updateDateTime", _Timestamp)
-
+const ns = "com.amazonaws.iottwinmaker"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kd = smithy.ShapeTypeDocument
+	kx = smithy.ShapeTypeDouble
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eCElH,
+	eCBDz,
+	eowmA,
+	eLixX,
+	etD3E,
+	e2c1Z,
+	eeCkv,
+	eyeoG,
+	eTLH8,
+	ecn85,
+	er7st,
+	e44ml,
+	e3hPt,
+	edJzn,
+	ew4u5,
+	eZpRl,
+	ePp6h,
+	efacG,
+	eAijy,
+	el1Ao,
+	e9juK,
+	eAau2,
+	ekcaz,
+	evXi3,
+	eMgmU,
+	eWtpZ,
+	egt5E,
+	ewRCB,
+	e1KXx,
+	eKnJu,
+	exCEk,
+	eM9Sf,
+	eL6Tp,
+	eTF9d,
+	edZFM,
+	eqf3S,
+	ekgeE,
+	e2eFP,
+	eZdi7,
+	eRRJ9,
+	evVgg,
+	erhKV, eeVOu,
+	eZnXh, ecWyZ, ezAeO, ee2wK,
+	ewiBK, eUGyL,
+	eQ92R,
+	eie7u, eXzm8, e2kaQ,
+	eRNQX,
+	e3oA1, emiig, e5GXd,
+	ezRc7, epxHN,
+	eNqph,
+	eJkI7,
+	ebE72,
+	ex6IY, edxw2, eNijE, eFl3E,
+	ezYbY, eQHqN, e9duy,
+	eVxO4, e1FCT, eLR6h, erWes,
+	eGlpY, efBIW, eMKf2,
+	eQx6Z, ela0k, e9VS8, eZQHo, eyZcU,
+	eRHuG, e4YcP, e7bTT, e21DR, e0oD4, eJVsa, emQ5L, ezCyR, eckCe, ey8Mc, emRre, eCqmG,
+	eCJs6, e6QJP, e1BvW,
+	e9LxY, e3X3w, eqzEf,
+	eYWni, epM6r,
+	eWiwB, eDq7Q, evR3b, eDTO3, eQDYr, eXHQ1, e28fE, ewCGb, ePqIF,
+	emiVA,
+	eVj0S,
+	eoV30, e0I3T,
+	e9Kgr, eg61C, eyxBB, eco3h, e2u2x, e6Uk1, eWN8u, eKVkW,
+	eN9xb, exNKC, eFCDf, eeaUE, eKvyL, e0jgb,
+	e7Geb, eYl5q, eGVgr,
+	eqzLO,
+	eoroB, em5Tp, ednfb, elOpi,
+	eS0wS, eyXj8, ebJRE,
+	e5UH2, e5ACI, eMBAj,
+	eU5aL, ehQIC,
+	e3Q45, ees4d, e9qnt,
+	eNvGd, euvpL, eKull,
+	e0Hpx, eq4rO, e6smv,
+	e4Rck, epfsn, eWTW3, ekgjj, e9ykv,
+	ek2Nw, ejm1G, eTqkN,
+	erBWA, eKS6K, eJbIw,
+	erXRE, eXdI4,
+	eyVUU, e7sz4,
+	e6pn5, epiWA,
+	e0jBS, ep8G3, eymJx,
+	ereV2, ePqDp, eWJhe, ehGhw, epZ9V, e07eo,
+	epqh0, emwpg, e01XK, eLHNp, eLVG0, ednD5, ebnTM, euDK9, eofI5, edTJ1,
+	em06I, eHLip,
+	exXqB, ea479, e47nf,
+	eaKgY,
+	ebQK4, eq8sc, eSu31, ewmWV,
+	ed65P,
+	ey7ad,
+	eD6Hj,
+	eZYsv,
+	eILeZ, etUMA, ec8s1, ebhCK, evsGs, ewZQG,
+	efAua, eEvz6,
+	ekvlW, eZ5wV, e631z, eycYX, ewBne, eNKRV, e0GNl, ehxiu, ewJIy, e338f,
+	e8Yn3, eiu3C,
+	ew8IN,
+	e3WN5, eUECK, eRp5Y,
+	eK7bK, eKHJh,
+	euPT3,
+	egvjb, ecS4l,
+	e9iqi,
+	eky6H,
+	eo6qX, eFLoq,
+	ewEac, ei1Ii, eQlZw,
+	e2oGl, em7DS, eMNTd, eK4v7, e6USi,
+	e0M1L, eIX2J, eBt0S, eHWdl, eRuua,
+	eDefO, eMrT7,
+	eJTYP, eGJwz,
+	e3gpu, e2xKT, eU6qf, eO9qU,
+	eNqDt, eMZfW, eMtaT, eO7nN, ekHeK,
+	eqyIf, e73R7, eeuUg,
+	exJrC, erqfF, eKbeB,
+	eTiO3, eKfxX, eM9hW,
+	e1zLI,
+	etlYD,
+	eh5E8,
+	eaffA,
+	ew1MU, eFXmQ,
+	ep8Xx, ezjTI, eD7PT,
+	e08eg,
+	eEOO4,
+	ehotV, ebO5J,
+	eXN6k, e6tWn, eYhAO,
+	eBzKd, e8sOp,
+	eva4M, eYQha,
+	eGWIx, ernvv, edJnY,
+	eZMPA, ejRtZ, eXAkO,
+	eoumI, eCf9F,
+	eFToF,
+	eMVw1, e5tEY,
+	e9221,
+	eeS4H, eJ6TE,
+	e6Wi6, e8vce, esORQ, eJLpy,
+	eUyf9, eyNN6,
+	e6EjA, ea6rq, emcky, elDSd,
+	e2ZzI, eKLwQ,
+	eULDx, eG0ao, ecFUa,
+	ezNTQ, enlwL,
+	ehAv0,
+	eXYwW,
+	etnnh, eqKGu, e7mNn, eD8z3, ewbjo,
+	eSUxD,
+	erRAW, eytG9, eg0ys, eRuNN,
+	e6Gd3, eIXso,
+	ev8G0, eXLSD, eOpKK, eBilJ, eNsw1, empQu, eduym,
+	eLDAO,
+	eEW8R,
+	eysqi,
+	eCQHc, eKlqX, eHR27,
+	evdzH, eO3bP,
+	e9a44,
+	ehxN8,
+	eBCYJ, eEuNr, eD6vA,
+	eQHyz,
+	ezVYP, e80sk,
+	e8BL2,
+	eG9vy, eWulx, eIDHR, eS1w7, ekoFc, eR40T, eS5EA,
+	eiwdR,
+	e96ZV, euPQW, eSvqr, eJDUE, evQ09, efFWl, eItq2, e7E8A, eWvSb,
+	esaZ4, eaUUB, e8WKK, eknR9, eDW1m, edmbY, eVIeg, eNNsu, eVqiW, eFTWi, ecaQe, eyT8l,
+	e6AaA, esQnK, eCZPn,
+	eFwrL, exiV3, eNTsR,
+	eeaEt,
+	ej01C, eY92Z, eUK6F, eCv99,
+	eZTy1, e9oun,
+	e3tEv, eU16w, erU8x,
+	enKew, eHddI, eNv64, e797w,
+	eYWyW, ehkmq, ee5cn,
+	eG0Eb, eMsA9, ecrVl,
+	eVNLh,
+	ej57E, eGXBq, e45Jk,
+	eIIAy, e0qIZ, eCms3,
+	eSZoO, eaU1r,
+	epB8W, eA5dA, esBrh, e5RO3,
+	eikLF, e1cAE, eVZzp,
+	etsmz, eyD2O, ezFAn, exlKw,
+	eW1Xa, eIxp1, efZej,
+	ePT7U, ehrtI,
+	ebowF, efdW5, eJDmo, e0led, eSNAc,
+	e5Qct, eD14a, eKxvd,
+	erMCc,
+	eQV9C, eO2WC, e2pTh, e8Ume,
+	eJNE2, e7bHL, eUrFS,
+	ektAq, eWk7J, e1IkZ,
+	eMdlO, e9FDJ,
+	eRJES, ezoRO,
+	eoin1,
+	eT9XI,
+	erSNF,
+	e61Kg, esMNG,
+	ev3Mz, eDAhT, eQI1K,
+	en1ip, enfDl, eHlv4,
+	edB9q, erF3d,
+	evunP, ezfzD,
+	eRsV6,
+	e31yq, eUna9,
+	ekX8a, eAovd,
+	eecyg, ebMmp,
+	exPup, egFga,
+	eiVj0,
+	eJu0v,
+	e2vKD, eURkr,
+	ev0J0,
+	e3UjR,
+	eSW4b, enua9,
+	eFK1j,
+	ekv3y, e1pjK, eLzoh,
+	e5dA7,
+	e9kbE, esYJE, exoSa,
+	eUwBA,
+	ePZz2, evhw6,
+	e8UhY, ehO7C, eoafb, eeIKQ, eQhzD, ei5Ln, esb4F,
+	evZO5,
+	exm9r, erkYK,
+	e0a0b, eqpX5,
+	eizgr,
+	eqn2n, etIGJ, e56rH, e7PYh, eqmRi,
+	eaHXl, eVj12,
+	eUwJi,
+	e6SLx,
+	ec8Ol, eFcaY, e8uRD,
+	eLdlk,
+	eLlrL,
+	e7NvA, ehvCc, euAKD,
+	eVe8B, ecq5N,
+	ejAxG, egEz4, eKEK1, ebIVf, e4n3w, exz6E, eolMh,
+	eSg75, elLsV, exxrJ, enxPg, eSzwg,
+	e3q5x, e3oJT,
+	eSjKi,
+	eppvI, eO2eZ, eelsG,
+	exQXO, ennmq,
+	eLGid, e7vsz, ecEak, eQRpT, eMQ8q, e3CCV,
+	eDL4S,
+	exWq7,
+	epLCQ, ehLq2, emOIE,
+	e63tC, e0Kqi,
+	eytdE, erCC5,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eOkKV, eJb8b,
+	elmv1,
+	enIVj,
+	eMPOC, ej1Vo,
+	eyx54,
+	exmMB,
+	eMr02,
+	eSyfD,
+	eOfYK, eCVAt,
+	e6R8s,
+	eWvtT, e6rpK,
+	eSUHD,
+	exsKD, eaveD,
+	eZVbg, eRV7a, eu77j, e7dim, et0OC, etwOC, eJQ6d,
+	esZpL, e3SiZ, e2zps,
+	e6s1y, eTtz0,
+	eQj1n, eAiid,
+	e0R17, eVYgB, eKNoR, eQ29Q, eznN4, eGILg,
+	eAJvc, exKx3, eAOrg, emOJO, eIp2x, eozto, eWBNe, eUWQI, ev0ob, eOCWt, efIJD, ezre9,
+	eHAww, eqWJR, eiWYn, ecigc,
+	eE2EZ, e3bT9, eKos3, ei6iA, e6Fhu, e1Duv, e6KUs, eXgIK, eAxUe,
+	eDCzz, emEVh, efv8I, ekeBo, e9BtT,
+	eyB8c, eMzK0, eWUsA, e47cj, eXbrV,
+	eMbRw, es397, eSGnH, eGgyf, eeVsu,
+	e26Q4, eUTtS, eKaqm, eU661, etus3, ePu7w, e2uHA, ezVSA,
+	e8wAR, eoxXW, e4MLU,
+	eWMM0, eCipc, e7GO3, e0sDw, ejNjf,
+	ek7A1, ec5E5, eESVd, eP57b,
+	eyDSc, e7rDJ, ewm2T, e5Dwh, eyWaG, eaym4,
+	eBqUB, eL2zb, enjcc,
+	e95jX, eb2T1, elgGz,
+	eSgXc, enlC4,
+	ejTuM, ecDGq, eYBxd, eszGG,
+	edAWi, eLQtw,
+	eQLs3, e0YGZ, eRdpq,
+	edHES,
+	etteP, erJ7W, ew4FZ,
+	e5trZ, eDbSu,
+	eDISc, ekrJN,
+	eZI2x, e0QOm,
+	e59G0, eXt4U, exVFI, e27Nr, eJAJo,
+	eYCdB, e9G7t, egO4R, eioEF,
+	e2EIY, evJ4J, eHpVb,
+	ekNHn, eCQMJ, e5LD5, ezNkf, eSZjX, eKM9D, e3uHa, efQ4F, eB10j, ebNw1, eTFmH, egmC0, e1ZTB, ejw3G, eRJkv, ezcy6, ehYGB, ed3fM,
+	e51Fk, ekGnY, ehFRO,
+	eZ94y, eUrww, epv0n, eqchr, e6YnJ, eWNKg, eq22z, eSqh6, eM7Y6, ecSxp, eR10P, ewVLZ, eynvW, euRic,
+	eGHyf, eW8q8,
+	eEj2X, edujY, eyZ7J, egiad, eYJpq, eIfef, eCXAL, erCMx, eEqu2, e4Pzf, eSX7U, eDTXf,
+	e2wQH,
+	ePhxm, eDycp, eeWDz,
+	e5eky, eWezs, eEWrD, ehXZm, e8dbK, eJedR, ejyc9, e5xNj, eq8cr, e4oSK, ey8f2, eWUEA, eI2Bc, e8RUt, e0j3B, eVKqG,
+	eikt7, e88De, eWYut,
+	ep6zJ, ewEET, eMUOy, ecDEW, eA8LQ, eWj0W, eGr1g, edM6i, eFXv2, eFP8j, eUQ68,
+	eaWbe, eSbIm, eFSE0, enlYQ,
+	eWcUh, eO86G, e2Lyf,
+	e63T2, enc0N, eADBD, evgaC, eMaLf, eNrMO, eXu64, eDPlb, eD1w6, eUt3Z, e66zm, eAXU5,
+	e1mnl, ekyFi, em7ol,
+	eGQ7u, ebIlH, eO78H, ej60e, eIrVW, eEd7P, eqy7t, eEbFF,
+	es5x1, eNVRb,
+	eMssG, eMOM7, eNAKk, eDo9s, enfhN, eDOsm, eM1sJ, eNwfy, ea82O,
+	eG2yd, evpWo, e1ubH, enzvF, eAxon, e6dnY,
+	eBY3w, e4rYn, e4Q7Y,
+	e9dCN, e0yWJ, eWnVL, eRysk, eE9gd,
+	emH1r, etMsW, emPCb, eFpKR, e6khq,
+	e6WfM, esUMA, ehzuv, eKgOg, ejNSH,
+	erHoS, eXJtN, etcpX,
+	eV7EB, eoNrw, eieIz, epIPj, enWkW, es9uj,
+	egio8, eXQSy, eQMts,
+	esVSa, e0ukq, emJsW, epZKB, ep8Z0, elslT, eNgxX,
+	e7WMN, eETXo, ecgyJ,
+	e2zRn, eFzmt, exnW9, eFQZg,
+	egAv9, eY24m, eRGNC,
+	ewr7i, ekC8v, e03iX, e77nt,
+	eJLxg, ey3I6, eF68J,
+	exyVX, eM94n, eJX4r, eeSom, eZJIM, euent,
+	e6nzg, eHIIo, eZmVe,
+	ehTxW, egkcz, eWiXI, eIE1J,
+	eafXZ, eHWdi, eMg7Z,
+	em7Fb, eAyfc, eUU31,
+	e7cXO, eufma, e9KIi,
+	eHpCO, eJEGj, eTwZT,
+	euaLD,
+	eHL0K, ezRKm, e38Ee,
+	eR4oi,
+	ebf1G, eDxb5, eKtax, e2qBv, eW9JI, eGdNT, envrL, ePYcg, eSDFZ, eLIll, e8u6o,
+	ecyyl, ezCAq, enMYs, eS1u0, e6dCG,
+	er865, eYOQL, eA5uG, eDR0n, ewMre, eB0UC, eUDri, eBMgj,
+	epjGB, e5H04, ehpBi,
+	e9qmp, eNY6G, ek86S,
+	eB3Wk, emQEk, eDVot,
+	exKbF, eUnXJ, ezQMj, eyKYa, eFXko, e6PEG, eoIr2,
+	eJYYV, elHDM,
+	e3850, eYczY, eb3FD, eam7Z, eu2BE,
+	exkNI, eGw2Y smithy.SchemaExtensions
+
+var iCElH = n("BatchPutPropertyValues")
+var iCBDz = n("CancelMetadataTransferJob")
+var iowmA = n("CreateComponentType")
+var iLixX = n("CreateEntity")
+var itD3E = n("CreateMetadataTransferJob")
+var i2c1Z = n("CreateScene")
+var ieCkv = n("CreateSyncJob")
+var iyeoG = n("CreateWorkspace")
+var iTLH8 = n("DeleteComponentType")
+var icn85 = n("DeleteEntity")
+var ir7st = n("DeleteScene")
+var i44ml = n("DeleteSyncJob")
+var i3hPt = n("DeleteWorkspace")
+var idJzn = n("ExecuteQuery")
+var iw4u5 = n("GetComponentType")
+var iZpRl = n("GetEntity")
+var iPp6h = n("GetMetadataTransferJob")
+var ifacG = n("GetPricingPlan")
+var iAijy = n("GetPropertyValue")
+var il1Ao = n("GetPropertyValueHistory")
+var i9juK = n("GetScene")
+var iAau2 = n("GetSyncJob")
+var ikcaz = n("GetWorkspace")
+var ivXi3 = n("ListComponents")
+var iMgmU = n("ListComponentTypes")
+var iWtpZ = n("ListEntities")
+var igt5E = n("ListMetadataTransferJobs")
+var iwRCB = n("ListProperties")
+var i1KXx = n("ListScenes")
+var iKnJu = n("ListSyncJobs")
+var ixCEk = n("ListSyncResources")
+var iM9Sf = n("ListTagsForResource")
+var iL6Tp = n("ListWorkspaces")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iqf3S = n("UpdateComponentType")
+var ikgeE = n("UpdateEntity")
+var i2eFP = n("UpdatePricingPlan")
+var iZdi7 = n("UpdateScene")
+var iRRJ9 = n("UpdateWorkspace")
+var ivVgg = n("AWSIoTTwinMaker")
+var irhKV = n("AccessDeniedException")
+var iZnXh = n("BatchPutPropertyError")
+var iwiBK = n("BatchPutPropertyErrorEntry")
+var iQ92R = n("Boolean")
+var iie7u = n("BundleInformation")
+var iRNQX = n("BundleName")
+var i3oA1 = n("ColumnDescription")
+var izRc7 = n("ColumnDescriptions")
+var iNqph = n("ColumnName")
+var iJkI7 = n("ColumnType")
+var ibE72 = n("ComponentPath")
+var ix6IY = n("ComponentPropertyGroupRequest")
+var izYbY = n("ComponentPropertyGroupRequests")
+var iVxO4 = n("ComponentPropertyGroupResponse")
+var iGlpY = n("ComponentPropertyGroupResponses")
+var iQx6Z = n("ComponentRequest")
+var iRHuG = n("ComponentResponse")
+var iCJs6 = n("ComponentsMap")
+var i9LxY = n("ComponentsMapRequest")
+var iYWni = n("ComponentSummaries")
+var iWiwB = n("ComponentSummary")
+var imiVA = n("ComponentTypeId")
+var iVj0S = n("ComponentTypeName")
+var ioV30 = n("ComponentTypeSummaries")
+var i9Kgr = n("ComponentTypeSummary")
+var iN9xb = n("ComponentUpdateRequest")
+var i7Geb = n("ComponentUpdatesMapRequest")
+var iqzLO = n("ComponentUpdateType")
+var ioroB = n("CompositeComponentRequest")
+var iS0wS = n("CompositeComponentResponse")
+var i5UH2 = n("CompositeComponentsMapRequest")
+var iU5aL = n("CompositeComponentTypeRequest")
+var i3Q45 = n("CompositeComponentTypeResponse")
+var iNvGd = n("CompositeComponentTypesRequest")
+var i0Hpx = n("CompositeComponentTypesResponse")
+var i4Rck = n("CompositeComponentUpdateRequest")
+var ik2Nw = n("CompositeComponentUpdatesMapRequest")
+var irBWA = n("Configuration")
+var irXRE = n("ConflictException")
+var iyVUU = n("ConnectorFailureException")
+var i6pn5 = n("ConnectorTimeoutException")
+var i0jBS = n("DataConnector")
+var ireV2 = n("DataType")
+var ipqh0 = n("DataValue")
+var im06I = n("DataValueList")
+var ixXqB = n("DataValueMap")
+var iaKgY = n("Description")
+var ibQK4 = n("DestinationConfiguration")
+var id65P = n("DestinationType")
+var iy7ad = n("Double")
+var iD6Hj = n("EntityId")
+var iZYsv = n("EntityName")
+var iILeZ = n("EntityPropertyReference")
+var ifAua = n("EntitySummaries")
+var ikvlW = n("EntitySummary")
+var i8Yn3 = n("Entries")
+var iw8IN = n("ErrorCode")
+var i3WN5 = n("ErrorDetails")
+var iK7bK = n("ErrorEntries")
+var iuPT3 = n("ErrorMessage")
+var igvjb = n("Errors")
+var i9iqi = n("ExceptionMessage")
+var iky6H = n("Expression")
+var io6qX = n("ExtendsFrom")
+var iwEac = n("ExternalIdProperty")
+var i2oGl = n("FilterByAsset")
+var i0M1L = n("FilterByAssetModel")
+var iDefO = n("FilterByComponentType")
+var iJTYP = n("FilterByEntity")
+var i3gpu = n("FunctionRequest")
+var iNqDt = n("FunctionResponse")
+var iqyIf = n("FunctionsRequest")
+var ixJrC = n("FunctionsResponse")
+var iTiO3 = n("GeneratedSceneMetadataMap")
+var i1zLI = n("GroupType")
+var itlYD = n("Id")
+var ih5E8 = n("IdOrArn")
+var iaffA = n("Integer")
+var iw1MU = n("InternalServerException")
+var ip8Xx = n("InterpolationParameters")
+var i08eg = n("InterpolationType")
+var iEOO4 = n("IntervalInSeconds")
+var ihotV = n("IotSiteWiseSourceConfiguration")
+var iXN6k = n("IotSiteWiseSourceConfigurationFilter")
+var iBzKd = n("IotSiteWiseSourceConfigurationFilters")
+var iva4M = n("IotTwinMakerDestinationConfiguration")
+var iGWIx = n("IotTwinMakerSourceConfiguration")
+var iZMPA = n("IotTwinMakerSourceConfigurationFilter")
+var ioumI = n("IotTwinMakerSourceConfigurationFilters")
+var iFToF = n("LambdaArn")
+var iMVw1 = n("LambdaFunction")
+var i9221 = n("LinkedService")
+var ieS4H = n("LinkedServices")
+var i6Wi6 = n("ListComponentTypesFilter")
+var iUyf9 = n("ListComponentTypesFilters")
+var i6EjA = n("ListEntitiesFilter")
+var i2ZzI = n("ListEntitiesFilters")
+var iULDx = n("ListMetadataTransferJobsFilter")
+var izNTQ = n("ListMetadataTransferJobsFilters")
+var ihAv0 = n("Long")
+var iXYwW = n("MaxResults")
+var itnnh = n("MetadataTransferJobProgress")
+var iSUxD = n("MetadataTransferJobState")
+var irRAW = n("MetadataTransferJobStatus")
+var i6Gd3 = n("MetadataTransferJobSummaries")
+var iv8G0 = n("MetadataTransferJobSummary")
+var iLDAO = n("Name")
+var iEW8R = n("NextToken")
+var iysqi = n("Order")
+var iCQHc = n("OrderBy")
+var ivdzH = n("OrderByList")
+var i9a44 = n("OrderByTime")
+var ihxN8 = n("ParentEntityId")
+var iBCYJ = n("ParentEntityUpdateRequest")
+var iQHyz = n("ParentEntityUpdateType")
+var izVYP = n("PricingBundles")
+var i8BL2 = n("PricingMode")
+var iG9vy = n("PricingPlan")
+var iiwdR = n("PricingTier")
+var i96ZV = n("PropertyDefinitionRequest")
+var isaZ4 = n("PropertyDefinitionResponse")
+var i6AaA = n("PropertyDefinitionsRequest")
+var iFwrL = n("PropertyDefinitionsResponse")
+var ieaEt = n("PropertyDisplayName")
+var ij01C = n("PropertyFilter")
+var iZTy1 = n("PropertyFilters")
+var i3tEv = n("PropertyGroupRequest")
+var inKew = n("PropertyGroupResponse")
+var iYWyW = n("PropertyGroupsRequest")
+var iG0Eb = n("PropertyGroupsResponse")
+var iVNLh = n("PropertyGroupUpdateType")
+var ij57E = n("PropertyLatestValue")
+var iIIAy = n("PropertyLatestValueMap")
+var iSZoO = n("PropertyNames")
+var ipB8W = n("PropertyRequest")
+var iikLF = n("PropertyRequests")
+var itsmz = n("PropertyResponse")
+var iW1Xa = n("PropertyResponses")
+var iPT7U = n("PropertySummaries")
+var ibowF = n("PropertySummary")
+var i5Qct = n("PropertyTableValue")
+var irMCc = n("PropertyUpdateType")
+var iQV9C = n("PropertyValue")
+var iJNE2 = n("PropertyValueEntry")
+var iktAq = n("PropertyValueHistory")
+var iMdlO = n("PropertyValueList")
+var iRJES = n("PropertyValues")
+var ioin1 = n("QueryResultValue")
+var iT9XI = n("QueryServiceMaxResults")
+var irSNF = n("QueryStatement")
+var i61Kg = n("QueryTimeoutException")
+var iv3Mz = n("Relationship")
+var in1ip = n("RelationshipValue")
+var idB9q = n("RequiredProperties")
+var ivunP = n("ResourceNotFoundException")
+var iRsV6 = n("RoleArn")
+var i31yq = n("Row")
+var ikX8a = n("RowData")
+var iecyg = n("Rows")
+var ixPup = n("S3DestinationConfiguration")
+var iiVj0 = n("S3DestinationLocation")
+var iJu0v = n("S3Location")
+var i2vKD = n("S3SourceConfiguration")
+var iv0J0 = n("S3SourceLocation")
+var i3UjR = n("S3Url")
+var iSW4b = n("SceneCapabilities")
+var iFK1j = n("SceneCapability")
+var ikv3y = n("SceneError")
+var i5dA7 = n("SceneErrorCode")
+var i9kbE = n("SceneMetadataMap")
+var iUwBA = n("SceneMetadataValue")
+var iPZz2 = n("SceneSummaries")
+var i8UhY = n("SceneSummary")
+var ivZO5 = n("Scope")
+var ixm9r = n("SelectedPropertyList")
+var i0a0b = n("ServiceQuotaExceededException")
+var iizgr = n("SiteWiseExternalId")
+var iqn2n = n("SourceConfiguration")
+var iaHXl = n("SourceConfigurations")
+var iUwJi = n("SourceType")
+var i6SLx = n("State")
+var ic8Ol = n("Status")
+var iLdlk = n("String")
+var iLlrL = n("SyncJobState")
+var i7NvA = n("SyncJobStatus")
+var iVe8B = n("SyncJobSummaries")
+var ijAxG = n("SyncJobSummary")
+var iSg75 = n("SyncResourceFilter")
+var i3q5x = n("SyncResourceFilters")
+var iSjKi = n("SyncResourceState")
+var ippvI = n("SyncResourceStatus")
+var ixQXO = n("SyncResourceSummaries")
+var iLGid = n("SyncResourceSummary")
+var iDL4S = n("SyncResourceType")
+var ixWq7 = n("SyncSource")
+var ipLCQ = n("TabularConditions")
+var i63tC = n("TabularPropertyValue")
+var iytdE = n("TabularPropertyValues")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var ilmv1 = n("Time")
+var inIVj = n("Timestamp")
+var iMPOC = n("TooManyTagsException")
+var iyx54 = n("TwinMakerArn")
+var ixmMB = n("Type")
+var iMr02 = n("UpdateReason")
+var iSyfD = n("Uuid")
+var iOfYK = n("ValidationException")
+var i6R8s = n("Value")
+var iWvtT = n("Values")
+var iSUHD = n("WorkspaceDeleteMessage")
+var ixsKD = n("WorkspaceSummaries")
+var iZVbg = n("WorkspaceSummary")
+var isZpL = n("BatchPutPropertyValuesRequest")
+var i6s1y = n("BatchPutPropertyValuesResponse")
+var iQj1n = n("CancelMetadataTransferJobRequest")
+var i0R17 = n("CancelMetadataTransferJobResponse")
+var iAJvc = n("CreateComponentTypeRequest")
+var iHAww = n("CreateComponentTypeResponse")
+var iE2EZ = n("CreateEntityRequest")
+var iDCzz = n("CreateEntityResponse")
+var iyB8c = n("CreateMetadataTransferJobRequest")
+var iMbRw = n("CreateMetadataTransferJobResponse")
+var i26Q4 = n("CreateSceneRequest")
+var i8wAR = n("CreateSceneResponse")
+var iWMM0 = n("CreateSyncJobRequest")
+var ik7A1 = n("CreateSyncJobResponse")
+var iyDSc = n("CreateWorkspaceRequest")
+var iBqUB = n("CreateWorkspaceResponse")
+var i95jX = n("DeleteComponentTypeRequest")
+var iSgXc = n("DeleteComponentTypeResponse")
+var ijTuM = n("DeleteEntityRequest")
+var idAWi = n("DeleteEntityResponse")
+var iQLs3 = n("DeleteSceneRequest")
+var idHES = n("DeleteSceneResponse")
+var itteP = n("DeleteSyncJobRequest")
+var i5trZ = n("DeleteSyncJobResponse")
+var iDISc = n("DeleteWorkspaceRequest")
+var iZI2x = n("DeleteWorkspaceResponse")
+var i59G0 = n("ExecuteQueryRequest")
+var iYCdB = n("ExecuteQueryResponse")
+var i2EIY = n("GetComponentTypeRequest")
+var ikNHn = n("GetComponentTypeResponse")
+var i51Fk = n("GetEntityRequest")
+var iZ94y = n("GetEntityResponse")
+var iGHyf = n("GetMetadataTransferJobRequest")
+var iEj2X = n("GetMetadataTransferJobResponse")
+var i2wQH = n("GetPricingPlanRequest")
+var iPhxm = n("GetPricingPlanResponse")
+var i5eky = n("GetPropertyValueHistoryRequest")
+var iikt7 = n("GetPropertyValueHistoryResponse")
+var ip6zJ = n("GetPropertyValueRequest")
+var iaWbe = n("GetPropertyValueResponse")
+var iWcUh = n("GetSceneRequest")
+var i63T2 = n("GetSceneResponse")
+var i1mnl = n("GetSyncJobRequest")
+var iGQ7u = n("GetSyncJobResponse")
+var is5x1 = n("GetWorkspaceRequest")
+var iMssG = n("GetWorkspaceResponse")
+var iG2yd = n("ListComponentsRequest")
+var iBY3w = n("ListComponentsResponse")
+var i9dCN = n("ListComponentTypesRequest")
+var imH1r = n("ListComponentTypesResponse")
+var i6WfM = n("ListEntitiesRequest")
+var irHoS = n("ListEntitiesResponse")
+var iV7EB = n("ListMetadataTransferJobsRequest")
+var igio8 = n("ListMetadataTransferJobsResponse")
+var isVSa = n("ListPropertiesRequest")
+var i7WMN = n("ListPropertiesResponse")
+var i2zRn = n("ListScenesRequest")
+var igAv9 = n("ListScenesResponse")
+var iwr7i = n("ListSyncJobsRequest")
+var iJLxg = n("ListSyncJobsResponse")
+var ixyVX = n("ListSyncResourcesRequest")
+var i6nzg = n("ListSyncResourcesResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var im7Fb = n("ListWorkspacesRequest")
+var i7cXO = n("ListWorkspacesResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var ibf1G = n("UpdateComponentTypeRequest")
+var icyyl = n("UpdateComponentTypeResponse")
+var ir865 = n("UpdateEntityRequest")
+var ipjGB = n("UpdateEntityResponse")
+var i9qmp = n("UpdatePricingPlanRequest")
+var iB3Wk = n("UpdatePricingPlanResponse")
+var ixKbF = n("UpdateSceneRequest")
+var iJYYV = n("UpdateSceneResponse")
+var i3850 = n("UpdateWorkspaceRequest")
+var ixkNI = n("UpdateWorkspaceResponse")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workspaces/{workspaceId}/entity-properties",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/metadata-transfer-jobs/{metadataTransferJobId}/cancel",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workspaces/{workspaceId}/component-types/{componentTypeId}",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workspaces/{workspaceId}/entities",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/metadata-transfer-jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workspaces/{workspaceId}/scenes",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workspaces/{workspaceId}/sync-jobs/{syncSource}",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workspaces/{workspaceId}",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/workspaces/{workspaceId}/component-types/{componentTypeId}",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/workspaces/{workspaceId}/entities/{entityId}",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/workspaces/{workspaceId}/scenes/{sceneId}",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/workspaces/{workspaceId}/sync-jobs/{syncSource}",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/workspaces/{workspaceId}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/queries/execution",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workspaces/{workspaceId}/component-types/{componentTypeId}",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workspaces/{workspaceId}/entities/{entityId}",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/metadata-transfer-jobs/{metadataTransferJobId}",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/pricingplan",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workspaces/{workspaceId}/entity-properties/value",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workspaces/{workspaceId}/entity-properties/history",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workspaces/{workspaceId}/scenes/{sceneId}",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sync-jobs/{syncSource}",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workspaces/{workspaceId}",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workspaces/{workspaceId}/entities/{entityId}/components-list",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workspaces/{workspaceId}/component-types-list",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workspaces/{workspaceId}/entities-list",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/metadata-transfer-jobs-list",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workspaces/{workspaceId}/properties-list",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workspaces/{workspaceId}/scenes-list",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workspaces/{workspaceId}/sync-jobs-list",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workspaces/{workspaceId}/sync-jobs/{syncSource}/resources-list",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags-list",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workspaces-list",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/workspaces/{workspaceId}/component-types/{componentTypeId}",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/workspaces/{workspaceId}/entities/{entityId}",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/pricingplan",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/workspaces/{workspaceId}/scenes/{sceneId}",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/workspaces/{workspaceId}",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 424}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "isRecursive"}}, DirectMask: 0x10}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "workspace"}}, DirectMask: 0x10}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceARN"}}, DirectMask: 0x10}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var mrhKV = l(&seVOu)
+var mZnXh = l(&scWyZ, &szAeO, &se2wK)
+var mwiBK = l(&sUGyL)
+var mie7u = l(&sXzm8, &s2kaQ)
+var m3oA1 = l(&smiig, &s5GXd)
+var mzRc7 = l(&spxHN)
+var mx6IY = l(&sdxw2, &sNijE, &sFl3E)
+var mzYbY = l(&sQHqN, &s9duy)
+var mVxO4 = l(&s1FCT, &sLR6h, &srWes)
+var mGlpY = l(&sfBIW, &sMKf2)
+var mQx6Z = l(&sla0k, &s9VS8, &sZQHo, &syZcU)
+var mRHuG = lh(&hRHuG, &s4YcP, &s7bTT, &s21DR, &s0oD4, &sJVsa, &smQ5L, &szCyR, &sckCe, &sy8Mc, &smRre, &sCqmG)
+var mCJs6 = l(&s6QJP, &s1BvW)
+var m9LxY = l(&s3X3w, &sqzEf)
+var mYWni = l(&spM6r)
+var mWiwB = l(&sDq7Q, &svR3b, &sDTO3, &sQDYr, &sXHQ1, &s28fE, &swCGb, &sPqIF)
+var moV30 = l(&s0I3T)
+var m9Kgr = l(&sg61C, &syxBB, &sco3h, &s2u2x, &s6Uk1, &sWN8u, &sKVkW)
+var mN9xb = l(&sxNKC, &sFCDf, &seaUE, &sKvyL, &s0jgb)
+var m7Geb = l(&sYl5q, &sGVgr)
+var moroB = l(&sm5Tp, &sdnfb, &slOpi)
+var mS0wS = l(&syXj8, &sbJRE)
+var m5UH2 = l(&s5ACI, &sMBAj)
+var mU5aL = l(&shQIC)
+var m3Q45 = l(&ses4d, &s9qnt)
+var mNvGd = l(&suvpL, &sKull)
+var m0Hpx = l(&sq4rO, &s6smv)
+var m4Rck = l(&spfsn, &sWTW3, &skgjj, &s9ykv)
+var mk2Nw = l(&sjm1G, &sTqkN)
+var mrBWA = l(&sKS6K, &sJbIw)
+var mrXRE = l(&sXdI4)
+var myVUU = l(&s7sz4)
+var m6pn5 = l(&spiWA)
+var m0jBS = l(&sp8G3, &symJx)
+var mreV2 = l(&sPqDp, &sWJhe, &shGhw, &spZ9V, &s07eo)
+var mpqh0 = lh(&hpqh0, &smwpg, &s01XK, &sLHNp, &sLVG0, &sdnD5, &sbnTM, &suDK9, &sofI5, &sdTJ1)
+var mm06I = l(&sHLip)
+var mxXqB = l(&sa479, &s47nf)
+var mbQK4 = l(&sq8sc, &sSu31, &swmWV)
+var mILeZ = l(&stUMA, &sc8s1, &sbhCK, &svsGs, &swZQG)
+var mfAua = l(&sEvz6)
+var mkvlW = lh(&hkvlW, &sZ5wV, &s631z, &sycYX, &swBne, &sNKRV, &s0GNl, &shxiu, &swJIy, &s338f)
+var m8Yn3 = l(&siu3C)
+var m3WN5 = l(&sUECK, &sRp5Y)
+var mK7bK = l(&sKHJh)
+var mgvjb = l(&scS4l)
+var mo6qX = l(&sFLoq)
+var mwEac = l(&si1Ii, &sQlZw)
+var m2oGl = l(&sm7DS, &sMNTd, &sK4v7, &s6USi)
+var m0M1L = l(&sIX2J, &sBt0S, &sHWdl, &sRuua)
+var mDefO = l(&sMrT7)
+var mJTYP = l(&sGJwz)
+var m3gpu = l(&s2xKT, &sU6qf, &sO9qU)
+var mNqDt = l(&sMZfW, &sMtaT, &sO7nN, &skHeK)
+var mqyIf = l(&s73R7, &seuUg)
+var mxJrC = l(&srqfF, &sKbeB)
+var mTiO3 = l(&sKfxX, &sM9hW)
+var mw1MU = l(&sFXmQ)
+var mp8Xx = l(&szjTI, &sD7PT)
+var mhotV = l(&sbO5J)
+var mXN6k = l(&s6tWn, &sYhAO)
+var mBzKd = l(&s8sOp)
+var mva4M = l(&sYQha)
+var mGWIx = l(&srnvv, &sdJnY)
+var mZMPA = l(&sjRtZ, &sXAkO)
+var moumI = l(&sCf9F)
+var mMVw1 = l(&s5tEY)
+var meS4H = l(&sJ6TE)
+var m6Wi6 = l(&s8vce, &ssORQ, &sJLpy)
+var mUyf9 = l(&syNN6)
+var m6EjA = l(&sa6rq, &smcky, &slDSd)
+var m2ZzI = l(&sKLwQ)
+var mULDx = l(&sG0ao, &scFUa)
+var mzNTQ = l(&snlwL)
+var mtnnh = l(&sqKGu, &s7mNn, &sD8z3, &swbjo)
+var mrRAW = l(&sytG9, &sg0ys, &sRuNN)
+var m6Gd3 = l(&sIXso)
+var mv8G0 = l(&sXLSD, &sOpKK, &sBilJ, &sNsw1, &smpQu, &sduym)
+var mCQHc = l(&sKlqX, &sHR27)
+var mvdzH = l(&sO3bP)
+var mBCYJ = l(&sEuNr, &sD6vA)
+var mzVYP = l(&s80sk)
+var mG9vy = l(&sWulx, &sIDHR, &sS1w7, &skoFc, &sR40T, &sS5EA)
+var m96ZV = l(&suPQW, &sSvqr, &sJDUE, &svQ09, &sfFWl, &sItq2, &s7E8A, &sWvSb)
+var msaZ4 = lh(&hsaZ4, &saUUB, &s8WKK, &sknR9, &sDW1m, &sdmbY, &sVIeg, &sNNsu, &sVqiW, &sFTWi, &scaQe, &syT8l)
+var m6AaA = l(&ssQnK, &sCZPn)
+var mFwrL = l(&sxiV3, &sNTsR)
+var mj01C = l(&sY92Z, &sUK6F, &sCv99)
+var mZTy1 = l(&s9oun)
+var m3tEv = l(&sU16w, &srU8x)
+var mnKew = l(&sHddI, &sNv64, &s797w)
+var mYWyW = l(&shkmq, &se5cn)
+var mG0Eb = l(&sMsA9, &scrVl)
+var mj57E = l(&sGXBq, &s45Jk)
+var mIIAy = l(&s0qIZ, &sCms3)
+var mSZoO = l(&saU1r)
+var mpB8W = l(&sA5dA, &ssBrh, &s5RO3)
+var mikLF = l(&s1cAE, &sVZzp)
+var mtsmz = l(&syD2O, &szFAn, &sxlKw)
+var mW1Xa = l(&sIxp1, &sfZej)
+var mPT7U = l(&shrtI)
+var mbowF = l(&sfdW5, &sJDmo, &s0led, &sSNAc)
+var m5Qct = l(&sD14a, &sKxvd)
+var mQV9C = l(&sO2WC, &s2pTh, &s8Ume)
+var mJNE2 = l(&s7bHL, &sUrFS)
+var mktAq = l(&sWk7J, &s1IkZ)
+var mMdlO = l(&s9FDJ)
+var mRJES = l(&szoRO)
+var m61Kg = l(&ssMNG)
+var mv3Mz = l(&sDAhT, &sQI1K)
+var mn1ip = l(&snfDl, &sHlv4)
+var mdB9q = l(&srF3d)
+var mvunP = l(&szfzD)
+var m31yq = l(&sUna9)
+var mkX8a = l(&sAovd)
+var mecyg = l(&sbMmp)
+var mxPup = l(&sgFga)
+var m2vKD = l(&sURkr)
+var mSW4b = l(&snua9)
+var mkv3y = l(&s1pjK, &sLzoh)
+var m9kbE = l(&ssYJE, &sxoSa)
+var mPZz2 = l(&svhw6)
+var m8UhY = l(&shO7C, &soafb, &seIKQ, &sQhzD, &si5Ln, &ssb4F)
+var mxm9r = l(&srkYK)
+var m0a0b = l(&sqpX5)
+var mqn2n = l(&stIGJ, &s56rH, &s7PYh, &sqmRi)
+var maHXl = l(&sVj12)
+var mc8Ol = l(&sFcaY, &s8uRD)
+var m7NvA = l(&shvCc, &suAKD)
+var mVe8B = l(&scq5N)
+var mjAxG = l(&sgEz4, &sKEK1, &sbIVf, &s4n3w, &sxz6E, &solMh)
+var mSg75 = l(&slLsV, &sxxrJ, &snxPg, &sSzwg)
+var m3q5x = l(&s3oJT)
+var mppvI = l(&sO2eZ, &selsG)
+var mxQXO = l(&snnmq)
+var mLGid = l(&s7vsz, &scEak, &sQRpT, &sMQ8q, &s3CCV)
+var mpLCQ = l(&shLq2, &smOIE)
+var m63tC = l(&s0Kqi)
+var mytdE = l(&srCC5)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mOkKV = l(&sJb8b)
+var mMPOC = l(&sj1Vo)
+var mOfYK = l(&sCVAt)
+var mWvtT = l(&s6rpK)
+var mxsKD = l(&saveD)
+var mZVbg = l(&sRV7a, &su77j, &s7dim, &st0OC, &stwOC, &sJQ6d)
+var msZpL = l(&s3SiZ, &s2zps)
+var m6s1y = l(&sTtz0)
+var mQj1n = l(&sAiid)
+var m0R17 = l(&sVYgB, &sKNoR, &sQ29Q, &sznN4, &sGILg)
+var mAJvc = lh(&hAJvc, &sxKx3, &sAOrg, &smOJO, &sIp2x, &sozto, &sWBNe, &sUWQI, &sv0ob, &sOCWt, &sfIJD, &szre9)
+var mHAww = l(&sqWJR, &siWYn, &scigc)
+var mE2EZ = l(&s3bT9, &sKos3, &si6iA, &s6Fhu, &s1Duv, &s6KUs, &sXgIK, &sAxUe)
+var mDCzz = l(&smEVh, &sfv8I, &skeBo, &s9BtT)
+var myB8c = l(&sMzK0, &sWUsA, &s47cj, &sXbrV)
+var mMbRw = l(&ss397, &sSGnH, &sGgyf, &seVsu)
+var m26Q4 = l(&sUTtS, &sKaqm, &sU661, &stus3, &sPu7w, &s2uHA, &szVSA)
+var m8wAR = l(&soxXW, &s4MLU)
+var mWMM0 = l(&sCipc, &s7GO3, &s0sDw, &sjNjf)
+var mk7A1 = l(&sc5E5, &sESVd, &sP57b)
+var myDSc = l(&s7rDJ, &swm2T, &s5Dwh, &syWaG, &saym4)
+var mBqUB = l(&sL2zb, &snjcc)
+var m95jX = l(&sb2T1, &slgGz)
+var mSgXc = l(&snlC4)
+var mjTuM = l(&scDGq, &sYBxd, &sszGG)
+var mdAWi = l(&sLQtw)
+var mQLs3 = l(&s0YGZ, &sRdpq)
+var mtteP = l(&srJ7W, &sw4FZ)
+var m5trZ = l(&sDbSu)
+var mDISc = l(&skrJN)
+var mZI2x = l(&s0QOm)
+var m59G0 = l(&sXt4U, &sxVFI, &s27Nr, &sJAJo)
+var mYCdB = l(&s9G7t, &sgO4R, &sioEF)
+var m2EIY = l(&svJ4J, &sHpVb)
+var mkNHn = lh(&hkNHn, &sCQMJ, &s5LD5, &szNkf, &sSZjX, &sKM9D, &s3uHa, &sfQ4F, &sB10j, &sbNw1, &sTFmH, &sgmC0, &s1ZTB, &sjw3G, &sRJkv, &szcy6, &shYGB, &sd3fM)
+var m51Fk = l(&skGnY, &shFRO)
+var mZ94y = lh(&hZ94y, &sUrww, &spv0n, &sqchr, &s6YnJ, &sWNKg, &sq22z, &sSqh6, &sM7Y6, &scSxp, &sR10P, &swVLZ, &synvW, &suRic)
+var mGHyf = l(&sW8q8)
+var mEj2X = lh(&hEj2X, &sdujY, &syZ7J, &sgiad, &sYJpq, &sIfef, &sCXAL, &srCMx, &sEqu2, &s4Pzf, &sSX7U, &sDTXf)
+var mPhxm = l(&sDycp, &seWDz)
+var m5eky = lh(&h5eky, &sWezs, &sEWrD, &shXZm, &s8dbK, &sJedR, &sjyc9, &s5xNj, &sq8cr, &s4oSK, &sy8f2, &sWUEA, &sI2Bc, &s8RUt, &s0j3B, &sVKqG)
+var mikt7 = l(&s88De, &sWYut)
+var mp6zJ = lh(&hp6zJ, &swEET, &sMUOy, &scDEW, &sA8LQ, &sWj0W, &sGr1g, &sdM6i, &sFXv2, &sFP8j, &sUQ68)
+var maWbe = l(&sSbIm, &sFSE0, &snlYQ)
+var mWcUh = l(&sO86G, &s2Lyf)
+var m63T2 = lh(&h63T2, &snc0N, &sADBD, &svgaC, &sMaLf, &sNrMO, &sXu64, &sDPlb, &sD1w6, &sUt3Z, &s66zm, &sAXU5)
+var m1mnl = l(&skyFi, &sm7ol)
+var mGQ7u = l(&sbIlH, &sO78H, &sj60e, &sIrVW, &sEd7P, &sqy7t, &sEbFF)
+var ms5x1 = l(&sNVRb)
+var mMssG = l(&sMOM7, &sNAKk, &sDo9s, &snfhN, &sDOsm, &sM1sJ, &sNwfy, &sa82O)
+var mG2yd = l(&svpWo, &s1ubH, &snzvF, &sAxon, &s6dnY)
+var mBY3w = l(&s4rYn, &s4Q7Y)
+var m9dCN = l(&s0yWJ, &sWnVL, &sRysk, &sE9gd)
+var mmH1r = l(&stMsW, &smPCb, &sFpKR, &s6khq)
+var m6WfM = l(&ssUMA, &shzuv, &sKgOg, &sjNSH)
+var mrHoS = l(&sXJtN, &stcpX)
+var mV7EB = l(&soNrw, &sieIz, &spIPj, &snWkW, &ss9uj)
+var mgio8 = l(&sXQSy, &sQMts)
+var msVSa = l(&s0ukq, &smJsW, &spZKB, &sp8Z0, &slslT, &sNgxX)
+var m7WMN = l(&sETXo, &scgyJ)
+var m2zRn = l(&sFzmt, &sxnW9, &sFQZg)
+var mgAv9 = l(&sY24m, &sRGNC)
+var mwr7i = l(&skC8v, &s03iX, &s77nt)
+var mJLxg = l(&sy3I6, &sF68J)
+var mxyVX = l(&sM94n, &sJX4r, &seSom, &sZJIM, &suent)
+var m6nzg = l(&sHIIo, &sZmVe)
+var mhTxW = l(&sgkcz, &sWiXI, &sIE1J)
+var mafXZ = l(&sHWdi, &sMg7Z)
+var mm7Fb = l(&sAyfc, &sUU31)
+var m7cXO = l(&sufma, &s9KIi)
+var mHpCO = l(&sJEGj, &sTwZT)
+var mHL0K = l(&szRKm, &s38Ee)
+var mbf1G = lh(&hbf1G, &sDxb5, &sKtax, &s2qBv, &sW9JI, &sGdNT, &snvrL, &sPYcg, &sSDFZ, &sLIll, &s8u6o)
+var mcyyl = l(&szCAq, &snMYs, &sS1u0, &s6dCG)
+var mr865 = l(&sYOQL, &sA5uG, &sDR0n, &swMre, &sB0UC, &sUDri, &sBMgj)
+var mpjGB = l(&s5H04, &shpBi)
+var m9qmp = l(&sNY6G, &sk86S)
+var mB3Wk = l(&smQEk, &sDVot)
+var mxKbF = l(&sUnXJ, &szQMj, &syKYa, &sFXko, &s6PEG, &soIr2)
+var mJYYV = l(&slHDM)
+var m3850 = l(&sYczY, &sb3FD, &sam7Z, &su2BE)
+var mxkNI = l(&sGw2Y)
+
+var hRHuG = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 8, 0, 9, 0, 0, 0, 0, 2, 0, 5, 0, 0, 4, 3, 11, 0, 10, 0,
+	6, 0, 0, 0, 7, 0, 1, 0,
+}}
+var hpqh0 = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	2, 0, 0, 0, 5, 0, 0, 7, 0, 3, 0, 0, 6, 0, 4, 0, 0, 0, 0, 0, 1, 0, 8, 0,
+	0, 0, 0, 0, 9, 0, 0, 0,
+}}
+var hkvlW = smithy.MemberHash{Seed: 14, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 3, 4, 0, 5, 1, 0, 0, 0, 7, 0, 0, 0, 0, 8, 0, 0, 0,
+	9, 0, 2, 0, 0, 6, 0, 0,
+}}
+var hsaZ4 = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 11, 0, 0, 2, 0, 3, 0, 6, 5, 10, 0, 8, 1, 0, 0, 9, 0,
+	0, 0, 0, 0, 0, 7, 4, 0,
+}}
+var hAJvc = smithy.MemberHash{Seed: 12, Slots: []uint16{
+	0, 0, 8, 0, 0, 3, 0, 0, 0, 4, 0, 0, 10, 0, 1, 11, 0, 5, 0, 0, 0, 2, 0, 7,
+	0, 0, 9, 0, 6, 0, 0, 0,
+}}
+var hkNHn = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	3, 0, 10, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 2, 17, 0, 0, 9, 15, 0, 0, 0, 5,
+	0, 0, 0, 0, 14, 12, 0, 0, 0, 0, 11, 0, 0, 7, 0, 13, 0, 0, 0, 0, 0, 0, 0, 6,
+	0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 8, 0,
+}}
+var hZ94y = smithy.MemberHash{Seed: 18, Slots: []uint16{
+	0, 0, 0, 11, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0, 0, 6, 0, 8, 0, 9, 10, 5, 13, 0,
+	4, 0, 0, 2, 0, 1, 3, 7,
+}}
+var hEj2X = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	11, 0, 0, 1, 0, 5, 0, 0, 0, 6, 0, 0, 0, 0, 0, 2, 0, 10, 7, 8, 0, 0, 0, 0,
+	0, 0, 3, 4, 0, 0, 9, 0,
+}}
+var h5eky = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	0, 3, 0, 0, 0, 0, 0, 8, 5, 0, 11, 0, 0, 14, 10, 0, 4, 0, 12, 2, 0, 6, 0, 1,
+	0, 0, 7, 9, 13, 0, 0, 15,
+}}
+var hp6zJ = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	0, 0, 0, 2, 0, 0, 0, 10, 0, 0, 6, 0, 0, 8, 9, 0, 0, 0, 0, 0, 1, 0, 0, 0,
+	0, 0, 0, 3, 0, 5, 4, 7,
+}}
+var h63T2 = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 4, 6, 0, 0, 10, 8, 0, 0, 0, 0, 9, 0, 2, 0, 0, 0, 1, 0, 11, 0, 0, 0, 0,
+	0, 3, 0, 0, 0, 7, 5, 0,
+}}
+var hbf1G = smithy.MemberHash{Seed: 12, Slots: []uint16{
+	0, 0, 0, 0, 0, 3, 0, 0, 0, 4, 0, 0, 9, 0, 1, 10, 0, 5, 0, 0, 0, 2, 0, 7,
+	0, 0, 8, 0, 6, 0, 0, 0,
+}}
+
+var sCElH = s(&iCElH, nil, &t1, kO, &eCElH)
+var sCBDz = s(&iCBDz, nil, &t2, kO, &eCBDz)
+var sowmA = s(&iowmA, nil, &t3, kO, &eowmA)
+var sLixX = s(&iLixX, nil, &t4, kO, &eLixX)
+var stD3E = s(&itD3E, nil, &t5, kO, &etD3E)
+var s2c1Z = s(&i2c1Z, nil, &t6, kO, &e2c1Z)
+var seCkv = s(&ieCkv, nil, &t7, kO, &eeCkv)
+var syeoG = s(&iyeoG, nil, &t8, kO, &eyeoG)
+var sTLH8 = s(&iTLH8, nil, &t9, kO, &eTLH8)
+var scn85 = s(&icn85, nil, &t10, kO, &ecn85)
+var sr7st = s(&ir7st, nil, &t11, kO, &er7st)
+var s44ml = s(&i44ml, nil, &t12, kO, &e44ml)
+var s3hPt = s(&i3hPt, nil, &t13, kO, &e3hPt)
+var sdJzn = s(&idJzn, nil, &t14, kO, &edJzn)
+var sw4u5 = s(&iw4u5, nil, &t15, kO, &ew4u5)
+var sZpRl = s(&iZpRl, nil, &t16, kO, &eZpRl)
+var sPp6h = s(&iPp6h, nil, &t17, kO, &ePp6h)
+var sfacG = s(&ifacG, nil, &t18, kO, &efacG)
+var sAijy = s(&iAijy, nil, &t19, kO, &eAijy)
+var sl1Ao = s(&il1Ao, nil, &t20, kO, &el1Ao)
+var s9juK = s(&i9juK, nil, &t21, kO, &e9juK)
+var sAau2 = s(&iAau2, nil, &t22, kO, &eAau2)
+var skcaz = s(&ikcaz, nil, &t23, kO, &ekcaz)
+var svXi3 = s(&ivXi3, nil, &t24, kO, &evXi3)
+var sMgmU = s(&iMgmU, nil, &t25, kO, &eMgmU)
+var sWtpZ = s(&iWtpZ, nil, &t26, kO, &eWtpZ)
+var sgt5E = s(&igt5E, nil, &t27, kO, &egt5E)
+var swRCB = s(&iwRCB, nil, &t28, kO, &ewRCB)
+var s1KXx = s(&i1KXx, nil, &t29, kO, &e1KXx)
+var sKnJu = s(&iKnJu, nil, &t30, kO, &eKnJu)
+var sxCEk = s(&ixCEk, nil, &t31, kO, &exCEk)
+var sM9Sf = s(&iM9Sf, nil, &t32, kO, &eM9Sf)
+var sL6Tp = s(&iL6Tp, nil, &t33, kO, &eL6Tp)
+var sTF9d = s(&iTF9d, nil, &t34, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t35, kO, &edZFM)
+var sqf3S = s(&iqf3S, nil, &t36, kO, &eqf3S)
+var skgeE = s(&ikgeE, nil, &t37, kO, &ekgeE)
+var s2eFP = s(&i2eFP, nil, &t38, kO, &e2eFP)
+var sZdi7 = s(&iZdi7, nil, &t39, kO, &eZdi7)
+var sRRJ9 = s(&iRRJ9, nil, &t40, kO, &eRRJ9)
+var svVgg = s(&ivVgg, nil, nil, kV, &evVgg)
+var srhKV = s(&irhKV, &mrhKV, &t41, kT, &erhKV)
+var seVOu = f("message", &iuPT3, nil, nil, ks, &eeVOu)
+var sZnXh = s(&iZnXh, &mZnXh, nil, kT, &eZnXh)
+var scWyZ = f("errorCode", &iLdlk, nil, nil, ks, &ecWyZ)
+var szAeO = f("errorMessage", &iLdlk, nil, nil, ks, &ezAeO)
+var se2wK = f("entry", &iJNE2, &mJNE2, nil, kT, &ee2wK)
+var swiBK = s(&iwiBK, &mwiBK, nil, kT, &ewiBK)
+var sUGyL = f("errors", &igvjb, &mgvjb, nil, kL, &eUGyL)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sie7u = s(&iie7u, &mie7u, nil, kT, &eie7u)
+var sXzm8 = f("bundleNames", &izVYP, &mzVYP, nil, kL, &eXzm8)
+var s2kaQ = f("pricingTier", &iiwdR, nil, nil, ks, &e2kaQ)
+var sRNQX = s(&iRNQX, nil, nil, ks, &eRNQX)
+var s3oA1 = s(&i3oA1, &m3oA1, nil, kT, &e3oA1)
+var smiig = f("name", &iNqph, nil, nil, ks, &emiig)
+var s5GXd = f("type", &iJkI7, nil, nil, ks, &e5GXd)
+var szRc7 = s(&izRc7, &mzRc7, nil, kL, &ezRc7)
+var spxHN = f("member", &i3oA1, &m3oA1, nil, kT, &epxHN)
+var sNqph = s(&iNqph, nil, nil, ks, &eNqph)
+var sJkI7 = s(&iJkI7, nil, nil, ks, &eJkI7)
+var sbE72 = s(&ibE72, nil, nil, ks, &ebE72)
+var sx6IY = s(&ix6IY, &mx6IY, nil, kT, &ex6IY)
+var sdxw2 = f("groupType", &i1zLI, nil, nil, ks, &edxw2)
+var sNijE = f("propertyNames", &iSZoO, &mSZoO, nil, kL, &eNijE)
+var sFl3E = f("updateType", &iVNLh, nil, nil, ks, &eFl3E)
+var szYbY = s(&izYbY, &mzYbY, nil, kM, &ezYbY)
+var sQHqN = f("key", &iLDAO, nil, nil, ks, &eQHqN)
+var s9duy = f("value", &ix6IY, &mx6IY, nil, kT, &e9duy)
+var sVxO4 = s(&iVxO4, &mVxO4, nil, kT, &eVxO4)
+var s1FCT = f("groupType", &i1zLI, nil, nil, ks, &e1FCT)
+var sLR6h = f("propertyNames", &iSZoO, &mSZoO, nil, kL, &eLR6h)
+var srWes = f("isInherited", &iQ92R, nil, nil, kz, &erWes)
+var sGlpY = s(&iGlpY, &mGlpY, nil, kM, &eGlpY)
+var sfBIW = f("key", &iLDAO, nil, nil, ks, &efBIW)
+var sMKf2 = f("value", &iVxO4, &mVxO4, nil, kT, &eMKf2)
+var sQx6Z = s(&iQx6Z, &mQx6Z, nil, kT, &eQx6Z)
+var sla0k = f("description", &iaKgY, nil, nil, ks, &ela0k)
+var s9VS8 = f("componentTypeId", &imiVA, nil, nil, ks, &e9VS8)
+var sZQHo = f("properties", &iikLF, &mikLF, nil, kM, &eZQHo)
+var syZcU = f("propertyGroups", &izYbY, &mzYbY, nil, kM, &eyZcU)
+var sRHuG = s(&iRHuG, &mRHuG, nil, kT, &eRHuG)
+var s4YcP = f("componentName", &iLDAO, nil, nil, ks, &e4YcP)
+var s7bTT = f("description", &iaKgY, nil, nil, ks, &e7bTT)
+var s21DR = f("componentTypeId", &imiVA, nil, nil, ks, &e21DR)
+var s0oD4 = f("status", &ic8Ol, &mc8Ol, nil, kT, &e0oD4)
+var sJVsa = f("definedIn", &iLdlk, nil, nil, ks, &eJVsa)
+var smQ5L = f("properties", &iW1Xa, &mW1Xa, nil, kM, &emQ5L)
+var szCyR = f("propertyGroups", &iGlpY, &mGlpY, nil, kM, &ezCyR)
+var sckCe = f("syncSource", &ixWq7, nil, nil, ks, &eckCe)
+var sy8Mc = f("areAllPropertiesReturned", &iQ92R, nil, nil, kz, &ey8Mc)
+var smRre = f("compositeComponents", &iS0wS, &mS0wS, nil, kM, &emRre)
+var sCqmG = f("areAllCompositeComponentsReturned", &iQ92R, nil, nil, kz, &eCqmG)
+var sCJs6 = s(&iCJs6, &mCJs6, nil, kM, &eCJs6)
+var s6QJP = f("key", &iLDAO, nil, nil, ks, &e6QJP)
+var s1BvW = f("value", &iRHuG, &mRHuG, nil, kT, &e1BvW)
+var s9LxY = s(&i9LxY, &m9LxY, nil, kM, &e9LxY)
+var s3X3w = f("key", &iLDAO, nil, nil, ks, &e3X3w)
+var sqzEf = f("value", &iQx6Z, &mQx6Z, nil, kT, &eqzEf)
+var sYWni = s(&iYWni, &mYWni, nil, kL, &eYWni)
+var spM6r = f("member", &iWiwB, &mWiwB, nil, kT, &epM6r)
+var sWiwB = s(&iWiwB, &mWiwB, nil, kT, &eWiwB)
+var sDq7Q = f("componentName", &iLDAO, nil, nil, ks, &eDq7Q)
+var svR3b = f("componentTypeId", &imiVA, nil, nil, ks, &evR3b)
+var sDTO3 = f("definedIn", &iLdlk, nil, nil, ks, &eDTO3)
+var sQDYr = f("description", &iaKgY, nil, nil, ks, &eQDYr)
+var sXHQ1 = f("propertyGroups", &iGlpY, &mGlpY, nil, kM, &eXHQ1)
+var s28fE = f("status", &ic8Ol, &mc8Ol, nil, kT, &e28fE)
+var swCGb = f("syncSource", &ixWq7, nil, nil, ks, &ewCGb)
+var sPqIF = f("componentPath", &ibE72, nil, nil, ks, &ePqIF)
+var smiVA = s(&imiVA, nil, nil, ks, &emiVA)
+var sVj0S = s(&iVj0S, nil, nil, ks, &eVj0S)
+var soV30 = s(&ioV30, &moV30, nil, kL, &eoV30)
+var s0I3T = f("member", &i9Kgr, &m9Kgr, nil, kT, &e0I3T)
+var s9Kgr = s(&i9Kgr, &m9Kgr, nil, kT, &e9Kgr)
+var sg61C = f("arn", &iyx54, nil, nil, ks, &eg61C)
+var syxBB = f("componentTypeId", &imiVA, nil, nil, ks, &eyxBB)
+var sco3h = f("creationDateTime", &inIVj, nil, nil, kt, &eco3h)
+var s2u2x = f("updateDateTime", &inIVj, nil, nil, kt, &e2u2x)
+var s6Uk1 = f("description", &iaKgY, nil, nil, ks, &e6Uk1)
+var sWN8u = f("status", &ic8Ol, &mc8Ol, nil, kT, &eWN8u)
+var sKVkW = f("componentTypeName", &iVj0S, nil, nil, ks, &eKVkW)
+var sN9xb = s(&iN9xb, &mN9xb, nil, kT, &eN9xb)
+var sxNKC = f("updateType", &iqzLO, nil, nil, ks, &exNKC)
+var sFCDf = f("description", &iaKgY, nil, nil, ks, &eFCDf)
+var seaUE = f("componentTypeId", &imiVA, nil, nil, ks, &eeaUE)
+var sKvyL = f("propertyUpdates", &iikLF, &mikLF, nil, kM, &eKvyL)
+var s0jgb = f("propertyGroupUpdates", &izYbY, &mzYbY, nil, kM, &e0jgb)
+var s7Geb = s(&i7Geb, &m7Geb, nil, kM, &e7Geb)
+var sYl5q = f("key", &iLDAO, nil, nil, ks, &eYl5q)
+var sGVgr = f("value", &iN9xb, &mN9xb, nil, kT, &eGVgr)
+var sqzLO = s(&iqzLO, nil, nil, ks, &eqzLO)
+var soroB = s(&ioroB, &moroB, nil, kT, &eoroB)
+var sm5Tp = f("description", &iaKgY, nil, nil, ks, &em5Tp)
+var sdnfb = f("properties", &iikLF, &mikLF, nil, kM, &ednfb)
+var slOpi = f("propertyGroups", &izYbY, &mzYbY, nil, kM, &elOpi)
+var sS0wS = s(&iS0wS, &mS0wS, nil, kM, &eS0wS)
+var syXj8 = f("key", &iLDAO, nil, nil, ks, &eyXj8)
+var sbJRE = f("value", &iWiwB, &mWiwB, nil, kT, &ebJRE)
+var s5UH2 = s(&i5UH2, &m5UH2, nil, kM, &e5UH2)
+var s5ACI = f("key", &ibE72, nil, nil, ks, &e5ACI)
+var sMBAj = f("value", &ioroB, &moroB, nil, kT, &eMBAj)
+var sU5aL = s(&iU5aL, &mU5aL, nil, kT, &eU5aL)
+var shQIC = f("componentTypeId", &imiVA, nil, nil, ks, &ehQIC)
+var s3Q45 = s(&i3Q45, &m3Q45, nil, kT, &e3Q45)
+var ses4d = f("componentTypeId", &imiVA, nil, nil, ks, &ees4d)
+var s9qnt = f("isInherited", &iQ92R, nil, nil, kz, &e9qnt)
+var sNvGd = s(&iNvGd, &mNvGd, nil, kM, &eNvGd)
+var suvpL = f("key", &iLDAO, nil, nil, ks, &euvpL)
+var sKull = f("value", &iU5aL, &mU5aL, nil, kT, &eKull)
+var s0Hpx = s(&i0Hpx, &m0Hpx, nil, kM, &e0Hpx)
+var sq4rO = f("key", &iLDAO, nil, nil, ks, &eq4rO)
+var s6smv = f("value", &i3Q45, &m3Q45, nil, kT, &e6smv)
+var s4Rck = s(&i4Rck, &m4Rck, nil, kT, &e4Rck)
+var spfsn = f("updateType", &iqzLO, nil, nil, ks, &epfsn)
+var sWTW3 = f("description", &iaKgY, nil, nil, ks, &eWTW3)
+var skgjj = f("propertyUpdates", &iikLF, &mikLF, nil, kM, &ekgjj)
+var s9ykv = f("propertyGroupUpdates", &izYbY, &mzYbY, nil, kM, &e9ykv)
+var sk2Nw = s(&ik2Nw, &mk2Nw, nil, kM, &ek2Nw)
+var sjm1G = f("key", &ibE72, nil, nil, ks, &ejm1G)
+var sTqkN = f("value", &i4Rck, &m4Rck, nil, kT, &eTqkN)
+var srBWA = s(&irBWA, &mrBWA, nil, kM, &erBWA)
+var sKS6K = f("key", &iLDAO, nil, nil, ks, &eKS6K)
+var sJbIw = f("value", &i6R8s, nil, nil, ks, &eJbIw)
+var srXRE = s(&irXRE, &mrXRE, &t42, kT, &erXRE)
+var sXdI4 = f("message", &iuPT3, nil, nil, ks, &eXdI4)
+var syVUU = s(&iyVUU, &myVUU, &t43, kT, &eyVUU)
+var s7sz4 = f("message", &iuPT3, nil, nil, ks, &e7sz4)
+var s6pn5 = s(&i6pn5, &m6pn5, &t43, kT, &e6pn5)
+var spiWA = f("message", &iuPT3, nil, nil, ks, &epiWA)
+var s0jBS = s(&i0jBS, &m0jBS, nil, kT, &e0jBS)
+var sp8G3 = f("lambda", &iMVw1, &mMVw1, nil, kT, &ep8G3)
+var symJx = f("isNative", &iQ92R, nil, nil, kz, &eymJx)
+var sreV2 = s(&ireV2, &mreV2, nil, kT, &ereV2)
+var sPqDp = f("type", &ixmMB, nil, nil, ks, &ePqDp)
+var sWJhe = f("nestedType", &ireV2, nil, nil, kT, &eWJhe)
+var shGhw = f("allowedValues", &im06I, &mm06I, nil, kL, &ehGhw)
+var spZ9V = f("unitOfMeasure", &iLdlk, nil, nil, ks, &epZ9V)
+var s07eo = f("relationship", &iv3Mz, &mv3Mz, nil, kT, &e07eo)
+var spqh0 = s(&ipqh0, &mpqh0, nil, kT, &epqh0)
+var smwpg = f("booleanValue", &iQ92R, nil, nil, kz, &emwpg)
+var s01XK = f("doubleValue", &iy7ad, nil, nil, kx, &e01XK)
+var sLHNp = f("integerValue", &iaffA, nil, nil, ki, &eLHNp)
+var sLVG0 = f("longValue", &ihAv0, nil, nil, kl, &eLVG0)
+var sdnD5 = f("stringValue", &iLdlk, nil, nil, ks, &ednD5)
+var sbnTM = f("listValue", &im06I, &mm06I, nil, kL, &ebnTM)
+var suDK9 = f("mapValue", &ixXqB, &mxXqB, nil, kM, &euDK9)
+var sofI5 = f("relationshipValue", &in1ip, &mn1ip, nil, kT, &eofI5)
+var sdTJ1 = f("expression", &iky6H, nil, nil, ks, &edTJ1)
+var sm06I = s(&im06I, &mm06I, nil, kL, &em06I)
+var sHLip = f("member", &ipqh0, nil, nil, kT, &eHLip)
+var sxXqB = s(&ixXqB, &mxXqB, nil, kM, &exXqB)
+var sa479 = f("key", &iLdlk, nil, nil, ks, &ea479)
+var s47nf = f("value", &ipqh0, nil, nil, kT, &e47nf)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var sbQK4 = s(&ibQK4, &mbQK4, nil, kT, &ebQK4)
+var sq8sc = f("type", &id65P, nil, nil, ks, &eq8sc)
+var sSu31 = f("s3Configuration", &ixPup, &mxPup, nil, kT, &eSu31)
+var swmWV = f("iotTwinMakerConfiguration", &iva4M, &mva4M, nil, kT, &ewmWV)
+var sd65P = s(&id65P, nil, nil, ks, &ed65P)
+var sy7ad = s(&iy7ad, nil, nil, kx, &ey7ad)
+var sD6Hj = s(&iD6Hj, nil, nil, ks, &eD6Hj)
+var sZYsv = s(&iZYsv, nil, nil, ks, &eZYsv)
+var sILeZ = s(&iILeZ, &mILeZ, nil, kT, &eILeZ)
+var stUMA = f("componentName", &iLDAO, nil, nil, ks, &etUMA)
+var sc8s1 = f("componentPath", &ibE72, nil, nil, ks, &ec8s1)
+var sbhCK = f("externalIdProperty", &iwEac, &mwEac, nil, kM, &ebhCK)
+var svsGs = f("entityId", &iD6Hj, nil, nil, ks, &evsGs)
+var swZQG = f("propertyName", &iLDAO, nil, nil, ks, &ewZQG)
+var sfAua = s(&ifAua, &mfAua, nil, kL, &efAua)
+var sEvz6 = f("member", &ikvlW, &mkvlW, nil, kT, &eEvz6)
+var skvlW = s(&ikvlW, &mkvlW, nil, kT, &ekvlW)
+var sZ5wV = f("entityId", &iD6Hj, nil, nil, ks, &eZ5wV)
+var s631z = f("entityName", &iZYsv, nil, nil, ks, &e631z)
+var sycYX = f("arn", &iyx54, nil, nil, ks, &eycYX)
+var swBne = f("parentEntityId", &ihxN8, nil, nil, ks, &ewBne)
+var sNKRV = f("status", &ic8Ol, &mc8Ol, nil, kT, &eNKRV)
+var s0GNl = f("description", &iaKgY, nil, nil, ks, &e0GNl)
+var shxiu = f("hasChildEntities", &iQ92R, nil, nil, kz, &ehxiu)
+var swJIy = f("creationDateTime", &inIVj, nil, nil, kt, &ewJIy)
+var s338f = f("updateDateTime", &inIVj, nil, nil, kt, &e338f)
+var s8Yn3 = s(&i8Yn3, &m8Yn3, nil, kL, &e8Yn3)
+var siu3C = f("member", &iJNE2, &mJNE2, nil, kT, &eiu3C)
+var sw8IN = s(&iw8IN, nil, nil, ks, &ew8IN)
+var s3WN5 = s(&i3WN5, &m3WN5, nil, kT, &e3WN5)
+var sUECK = f("code", &iw8IN, nil, nil, ks, &eUECK)
+var sRp5Y = f("message", &iuPT3, nil, nil, ks, &eRp5Y)
+var sK7bK = s(&iK7bK, &mK7bK, nil, kL, &eK7bK)
+var sKHJh = f("member", &iwiBK, &mwiBK, nil, kT, &eKHJh)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sgvjb = s(&igvjb, &mgvjb, nil, kL, &egvjb)
+var scS4l = f("member", &iZnXh, &mZnXh, nil, kT, &ecS4l)
+var s9iqi = s(&i9iqi, nil, nil, ks, &e9iqi)
+var sky6H = s(&iky6H, nil, nil, ks, &eky6H)
+var so6qX = s(&io6qX, &mo6qX, nil, kL, &eo6qX)
+var sFLoq = f("member", &imiVA, nil, nil, ks, &eFLoq)
+var swEac = s(&iwEac, &mwEac, nil, kM, &ewEac)
+var si1Ii = f("key", &iLdlk, nil, nil, ks, &ei1Ii)
+var sQlZw = f("value", &iLdlk, nil, nil, ks, &eQlZw)
+var s2oGl = s(&i2oGl, &m2oGl, nil, kT, &e2oGl)
+var sm7DS = f("assetId", &iSyfD, nil, nil, ks, &em7DS)
+var sMNTd = f("assetExternalId", &iizgr, nil, nil, ks, &eMNTd)
+var sK4v7 = f("includeOffspring", &iQ92R, nil, nil, kz, &eK4v7)
+var s6USi = f("includeAssetModel", &iQ92R, nil, nil, kz, &e6USi)
+var s0M1L = s(&i0M1L, &m0M1L, nil, kT, &e0M1L)
+var sIX2J = f("assetModelId", &iSyfD, nil, nil, ks, &eIX2J)
+var sBt0S = f("assetModelExternalId", &iizgr, nil, nil, ks, &eBt0S)
+var sHWdl = f("includeOffspring", &iQ92R, nil, nil, kz, &eHWdl)
+var sRuua = f("includeAssets", &iQ92R, nil, nil, kz, &eRuua)
+var sDefO = s(&iDefO, &mDefO, nil, kT, &eDefO)
+var sMrT7 = f("componentTypeId", &imiVA, nil, nil, ks, &eMrT7)
+var sJTYP = s(&iJTYP, &mJTYP, nil, kT, &eJTYP)
+var sGJwz = f("entityId", &iD6Hj, nil, nil, ks, &eGJwz)
+var s3gpu = s(&i3gpu, &m3gpu, nil, kT, &e3gpu)
+var s2xKT = f("requiredProperties", &idB9q, &mdB9q, nil, kL, &e2xKT)
+var sU6qf = f("scope", &ivZO5, nil, nil, ks, &eU6qf)
+var sO9qU = f("implementedBy", &i0jBS, &m0jBS, nil, kT, &eO9qU)
+var sNqDt = s(&iNqDt, &mNqDt, nil, kT, &eNqDt)
+var sMZfW = f("requiredProperties", &idB9q, &mdB9q, nil, kL, &eMZfW)
+var sMtaT = f("scope", &ivZO5, nil, nil, ks, &eMtaT)
+var sO7nN = f("implementedBy", &i0jBS, &m0jBS, nil, kT, &eO7nN)
+var skHeK = f("isInherited", &iQ92R, nil, nil, kz, &ekHeK)
+var sqyIf = s(&iqyIf, &mqyIf, nil, kM, &eqyIf)
+var s73R7 = f("key", &iLDAO, nil, nil, ks, &e73R7)
+var seuUg = f("value", &i3gpu, &m3gpu, nil, kT, &eeuUg)
+var sxJrC = s(&ixJrC, &mxJrC, nil, kM, &exJrC)
+var srqfF = f("key", &iLDAO, nil, nil, ks, &erqfF)
+var sKbeB = f("value", &iNqDt, &mNqDt, nil, kT, &eKbeB)
+var sTiO3 = s(&iTiO3, &mTiO3, nil, kM, &eTiO3)
+var sKfxX = f("key", &iLDAO, nil, nil, ks, &eKfxX)
+var sM9hW = f("value", &iUwBA, nil, nil, ks, &eM9hW)
+var s1zLI = s(&i1zLI, nil, nil, ks, &e1zLI)
+var stlYD = s(&itlYD, nil, nil, ks, &etlYD)
+var sh5E8 = s(&ih5E8, nil, nil, ks, &eh5E8)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sw1MU = s(&iw1MU, &mw1MU, &t44, kT, &ew1MU)
+var sFXmQ = f("message", &iuPT3, nil, nil, ks, &eFXmQ)
+var sp8Xx = s(&ip8Xx, &mp8Xx, nil, kT, &ep8Xx)
+var szjTI = f("interpolationType", &i08eg, nil, nil, ks, &ezjTI)
+var sD7PT = f("intervalInSeconds", &iEOO4, nil, nil, kl, &eD7PT)
+var s08eg = s(&i08eg, nil, nil, ks, &e08eg)
+var sEOO4 = s(&iEOO4, nil, nil, kl, &eEOO4)
+var shotV = s(&ihotV, &mhotV, nil, kT, &ehotV)
+var sbO5J = f("filters", &iBzKd, &mBzKd, nil, kL, &ebO5J)
+var sXN6k = s(&iXN6k, &mXN6k, nil, kU, &eXN6k)
+var s6tWn = f("filterByAssetModel", &i0M1L, &m0M1L, nil, kT, &e6tWn)
+var sYhAO = f("filterByAsset", &i2oGl, &m2oGl, nil, kT, &eYhAO)
+var sBzKd = s(&iBzKd, &mBzKd, nil, kL, &eBzKd)
+var s8sOp = f("member", &iXN6k, &mXN6k, nil, kU, &e8sOp)
+var sva4M = s(&iva4M, &mva4M, nil, kT, &eva4M)
+var sYQha = f("workspace", &iyx54, nil, nil, ks, &eYQha)
+var sGWIx = s(&iGWIx, &mGWIx, nil, kT, &eGWIx)
+var srnvv = f("workspace", &iyx54, nil, nil, ks, &ernvv)
+var sdJnY = f("filters", &ioumI, &moumI, nil, kL, &edJnY)
+var sZMPA = s(&iZMPA, &mZMPA, nil, kU, &eZMPA)
+var sjRtZ = f("filterByComponentType", &iDefO, &mDefO, nil, kT, &ejRtZ)
+var sXAkO = f("filterByEntity", &iJTYP, &mJTYP, nil, kT, &eXAkO)
+var soumI = s(&ioumI, &moumI, nil, kL, &eoumI)
+var sCf9F = f("member", &iZMPA, &mZMPA, nil, kU, &eCf9F)
+var sFToF = s(&iFToF, nil, nil, ks, &eFToF)
+var sMVw1 = s(&iMVw1, &mMVw1, nil, kT, &eMVw1)
+var s5tEY = f("arn", &iFToF, nil, nil, ks, &e5tEY)
+var s9221 = s(&i9221, nil, nil, ks, &e9221)
+var seS4H = s(&ieS4H, &meS4H, nil, kL, &eeS4H)
+var sJ6TE = f("member", &i9221, nil, nil, ks, &eJ6TE)
+var s6Wi6 = s(&i6Wi6, &m6Wi6, nil, kU, &e6Wi6)
+var s8vce = f("extendsFrom", &imiVA, nil, nil, ks, &e8vce)
+var ssORQ = f("namespace", &iLdlk, nil, nil, ks, &esORQ)
+var sJLpy = f("isAbstract", &iQ92R, nil, nil, kz, &eJLpy)
+var sUyf9 = s(&iUyf9, &mUyf9, nil, kL, &eUyf9)
+var syNN6 = f("member", &i6Wi6, &m6Wi6, nil, kU, &eyNN6)
+var s6EjA = s(&i6EjA, &m6EjA, nil, kU, &e6EjA)
+var sa6rq = f("parentEntityId", &ihxN8, nil, nil, ks, &ea6rq)
+var smcky = f("componentTypeId", &imiVA, nil, nil, ks, &emcky)
+var slDSd = f("externalId", &iLdlk, nil, nil, ks, &elDSd)
+var s2ZzI = s(&i2ZzI, &m2ZzI, nil, kL, &e2ZzI)
+var sKLwQ = f("member", &i6EjA, &m6EjA, nil, kU, &eKLwQ)
+var sULDx = s(&iULDx, &mULDx, nil, kU, &eULDx)
+var sG0ao = f("workspaceId", &itlYD, nil, nil, ks, &eG0ao)
+var scFUa = f("state", &iSUxD, nil, nil, ks, &ecFUa)
+var szNTQ = s(&izNTQ, &mzNTQ, nil, kL, &ezNTQ)
+var snlwL = f("member", &iULDx, &mULDx, nil, kU, &enlwL)
+var shAv0 = s(&ihAv0, nil, nil, kl, &ehAv0)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var stnnh = s(&itnnh, &mtnnh, nil, kT, &etnnh)
+var sqKGu = f("totalCount", &iaffA, nil, nil, ki, &eqKGu)
+var s7mNn = f("succeededCount", &iaffA, nil, nil, ki, &e7mNn)
+var sD8z3 = f("skippedCount", &iaffA, nil, nil, ki, &eD8z3)
+var swbjo = f("failedCount", &iaffA, nil, nil, ki, &ewbjo)
+var sSUxD = s(&iSUxD, nil, nil, ks, &eSUxD)
+var srRAW = s(&irRAW, &mrRAW, nil, kT, &erRAW)
+var sytG9 = f("state", &iSUxD, nil, nil, ks, &eytG9)
+var sg0ys = f("error", &i3WN5, &m3WN5, nil, kT, &eg0ys)
+var sRuNN = f("queuedPosition", &iaffA, nil, nil, ki, &eRuNN)
+var s6Gd3 = s(&i6Gd3, &m6Gd3, nil, kL, &e6Gd3)
+var sIXso = f("member", &iv8G0, &mv8G0, nil, kT, &eIXso)
+var sv8G0 = s(&iv8G0, &mv8G0, nil, kT, &ev8G0)
+var sXLSD = f("metadataTransferJobId", &itlYD, nil, nil, ks, &eXLSD)
+var sOpKK = f("arn", &iyx54, nil, nil, ks, &eOpKK)
+var sBilJ = f("creationDateTime", &inIVj, nil, nil, kt, &eBilJ)
+var sNsw1 = f("updateDateTime", &inIVj, nil, nil, kt, &eNsw1)
+var smpQu = f("status", &irRAW, &mrRAW, nil, kT, &empQu)
+var sduym = f("progress", &itnnh, &mtnnh, nil, kT, &eduym)
+var sLDAO = s(&iLDAO, nil, nil, ks, &eLDAO)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sysqi = s(&iysqi, nil, nil, ks, &eysqi)
+var sCQHc = s(&iCQHc, &mCQHc, nil, kT, &eCQHc)
+var sKlqX = f("order", &iysqi, nil, nil, ks, &eKlqX)
+var sHR27 = f("propertyName", &iLdlk, nil, nil, ks, &eHR27)
+var svdzH = s(&ivdzH, &mvdzH, nil, kL, &evdzH)
+var sO3bP = f("member", &iCQHc, &mCQHc, nil, kT, &eO3bP)
+var s9a44 = s(&i9a44, nil, nil, ks, &e9a44)
+var shxN8 = s(&ihxN8, nil, nil, ks, &ehxN8)
+var sBCYJ = s(&iBCYJ, &mBCYJ, nil, kT, &eBCYJ)
+var sEuNr = f("updateType", &iQHyz, nil, nil, ks, &eEuNr)
+var sD6vA = f("parentEntityId", &ihxN8, nil, nil, ks, &eD6vA)
+var sQHyz = s(&iQHyz, nil, nil, ks, &eQHyz)
+var szVYP = s(&izVYP, &mzVYP, nil, kL, &ezVYP)
+var s80sk = f("member", &iRNQX, nil, nil, ks, &e80sk)
+var s8BL2 = s(&i8BL2, nil, nil, ks, &e8BL2)
+var sG9vy = s(&iG9vy, &mG9vy, nil, kT, &eG9vy)
+var sWulx = f("billableEntityCount", &ihAv0, nil, nil, kl, &eWulx)
+var sIDHR = f("bundleInformation", &iie7u, &mie7u, nil, kT, &eIDHR)
+var sS1w7 = f("effectiveDateTime", &inIVj, nil, nil, kt, &eS1w7)
+var skoFc = f("pricingMode", &i8BL2, nil, nil, ks, &ekoFc)
+var sR40T = f("updateDateTime", &inIVj, nil, nil, kt, &eR40T)
+var sS5EA = f("updateReason", &iMr02, nil, nil, ks, &eS5EA)
+var siwdR = s(&iiwdR, nil, nil, ks, &eiwdR)
+var s96ZV = s(&i96ZV, &m96ZV, nil, kT, &e96ZV)
+var suPQW = f("dataType", &ireV2, &mreV2, nil, kT, &euPQW)
+var sSvqr = f("isRequiredInEntity", &iQ92R, nil, nil, kz, &eSvqr)
+var sJDUE = f("isExternalId", &iQ92R, nil, nil, kz, &eJDUE)
+var svQ09 = f("isStoredExternally", &iQ92R, nil, nil, kz, &evQ09)
+var sfFWl = f("isTimeSeries", &iQ92R, nil, nil, kz, &efFWl)
+var sItq2 = f("defaultValue", &ipqh0, &mpqh0, nil, kT, &eItq2)
+var s7E8A = f("configuration", &irBWA, &mrBWA, nil, kM, &e7E8A)
+var sWvSb = f("displayName", &ieaEt, nil, nil, ks, &eWvSb)
+var ssaZ4 = s(&isaZ4, &msaZ4, nil, kT, &esaZ4)
+var saUUB = f("dataType", &ireV2, &mreV2, nil, kT, &eaUUB)
+var s8WKK = f("isTimeSeries", &iQ92R, nil, nil, kz, &e8WKK)
+var sknR9 = f("isRequiredInEntity", &iQ92R, nil, nil, kz, &eknR9)
+var sDW1m = f("isExternalId", &iQ92R, nil, nil, kz, &eDW1m)
+var sdmbY = f("isStoredExternally", &iQ92R, nil, nil, kz, &edmbY)
+var sVIeg = f("isImported", &iQ92R, nil, nil, kz, &eVIeg)
+var sNNsu = f("isFinal", &iQ92R, nil, nil, kz, &eNNsu)
+var sVqiW = f("isInherited", &iQ92R, nil, nil, kz, &eVqiW)
+var sFTWi = f("defaultValue", &ipqh0, &mpqh0, nil, kT, &eFTWi)
+var scaQe = f("configuration", &irBWA, &mrBWA, nil, kM, &ecaQe)
+var syT8l = f("displayName", &ieaEt, nil, nil, ks, &eyT8l)
+var s6AaA = s(&i6AaA, &m6AaA, nil, kM, &e6AaA)
+var ssQnK = f("key", &iLDAO, nil, nil, ks, &esQnK)
+var sCZPn = f("value", &i96ZV, &m96ZV, nil, kT, &eCZPn)
+var sFwrL = s(&iFwrL, &mFwrL, nil, kM, &eFwrL)
+var sxiV3 = f("key", &iLDAO, nil, nil, ks, &exiV3)
+var sNTsR = f("value", &isaZ4, &msaZ4, nil, kT, &eNTsR)
+var seaEt = s(&ieaEt, nil, nil, ks, &eeaEt)
+var sj01C = s(&ij01C, &mj01C, nil, kT, &ej01C)
+var sY92Z = f("propertyName", &iLdlk, nil, nil, ks, &eY92Z)
+var sUK6F = f("operator", &iLdlk, nil, nil, ks, &eUK6F)
+var sCv99 = f("value", &ipqh0, &mpqh0, nil, kT, &eCv99)
+var sZTy1 = s(&iZTy1, &mZTy1, nil, kL, &eZTy1)
+var s9oun = f("member", &ij01C, &mj01C, nil, kT, &e9oun)
+var s3tEv = s(&i3tEv, &m3tEv, nil, kT, &e3tEv)
+var sU16w = f("groupType", &i1zLI, nil, nil, ks, &eU16w)
+var srU8x = f("propertyNames", &iSZoO, &mSZoO, nil, kL, &erU8x)
+var snKew = s(&inKew, &mnKew, nil, kT, &enKew)
+var sHddI = f("groupType", &i1zLI, nil, nil, ks, &eHddI)
+var sNv64 = f("propertyNames", &iSZoO, &mSZoO, nil, kL, &eNv64)
+var s797w = f("isInherited", &iQ92R, nil, nil, kz, &e797w)
+var sYWyW = s(&iYWyW, &mYWyW, nil, kM, &eYWyW)
+var shkmq = f("key", &iLDAO, nil, nil, ks, &ehkmq)
+var se5cn = f("value", &i3tEv, &m3tEv, nil, kT, &ee5cn)
+var sG0Eb = s(&iG0Eb, &mG0Eb, nil, kM, &eG0Eb)
+var sMsA9 = f("key", &iLDAO, nil, nil, ks, &eMsA9)
+var scrVl = f("value", &inKew, &mnKew, nil, kT, &ecrVl)
+var sVNLh = s(&iVNLh, nil, nil, ks, &eVNLh)
+var sj57E = s(&ij57E, &mj57E, nil, kT, &ej57E)
+var sGXBq = f("propertyReference", &iILeZ, &mILeZ, nil, kT, &eGXBq)
+var s45Jk = f("propertyValue", &ipqh0, &mpqh0, nil, kT, &e45Jk)
+var sIIAy = s(&iIIAy, &mIIAy, nil, kM, &eIIAy)
+var s0qIZ = f("key", &iLDAO, nil, nil, ks, &e0qIZ)
+var sCms3 = f("value", &ij57E, &mj57E, nil, kT, &eCms3)
+var sSZoO = s(&iSZoO, &mSZoO, nil, kL, &eSZoO)
+var saU1r = f("member", &iLDAO, nil, nil, ks, &eaU1r)
+var spB8W = s(&ipB8W, &mpB8W, nil, kT, &epB8W)
+var sA5dA = f("definition", &i96ZV, &m96ZV, nil, kT, &eA5dA)
+var ssBrh = f("value", &ipqh0, &mpqh0, nil, kT, &esBrh)
+var s5RO3 = f("updateType", &irMCc, nil, nil, ks, &e5RO3)
+var sikLF = s(&iikLF, &mikLF, nil, kM, &eikLF)
+var s1cAE = f("key", &iLDAO, nil, nil, ks, &e1cAE)
+var sVZzp = f("value", &ipB8W, &mpB8W, nil, kT, &eVZzp)
+var stsmz = s(&itsmz, &mtsmz, nil, kT, &etsmz)
+var syD2O = f("definition", &isaZ4, &msaZ4, nil, kT, &eyD2O)
+var szFAn = f("value", &ipqh0, &mpqh0, nil, kT, &ezFAn)
+var sxlKw = f("areAllPropertyValuesReturned", &iQ92R, nil, nil, kz, &exlKw)
+var sW1Xa = s(&iW1Xa, &mW1Xa, nil, kM, &eW1Xa)
+var sIxp1 = f("key", &iLDAO, nil, nil, ks, &eIxp1)
+var sfZej = f("value", &itsmz, &mtsmz, nil, kT, &efZej)
+var sPT7U = s(&iPT7U, &mPT7U, nil, kL, &ePT7U)
+var shrtI = f("member", &ibowF, &mbowF, nil, kT, &ehrtI)
+var sbowF = s(&ibowF, &mbowF, nil, kT, &ebowF)
+var sfdW5 = f("definition", &isaZ4, &msaZ4, nil, kT, &efdW5)
+var sJDmo = f("propertyName", &iLDAO, nil, nil, ks, &eJDmo)
+var s0led = f("value", &ipqh0, &mpqh0, nil, kT, &e0led)
+var sSNAc = f("areAllPropertyValuesReturned", &iQ92R, nil, nil, kz, &eSNAc)
+var s5Qct = s(&i5Qct, &m5Qct, nil, kM, &e5Qct)
+var sD14a = f("key", &iLDAO, nil, nil, ks, &eD14a)
+var sKxvd = f("value", &ipqh0, &mpqh0, nil, kT, &eKxvd)
+var srMCc = s(&irMCc, nil, nil, ks, &erMCc)
+var sQV9C = s(&iQV9C, &mQV9C, nil, kT, &eQV9C)
+var sO2WC = f("timestamp", &inIVj, nil, nil, kt, &eO2WC)
+var s2pTh = f("value", &ipqh0, &mpqh0, nil, kT, &e2pTh)
+var s8Ume = f("time", &ilmv1, nil, nil, ks, &e8Ume)
+var sJNE2 = s(&iJNE2, &mJNE2, nil, kT, &eJNE2)
+var s7bHL = f("entityPropertyReference", &iILeZ, &mILeZ, nil, kT, &e7bHL)
+var sUrFS = f("propertyValues", &iRJES, &mRJES, nil, kL, &eUrFS)
+var sktAq = s(&iktAq, &mktAq, nil, kT, &ektAq)
+var sWk7J = f("entityPropertyReference", &iILeZ, &mILeZ, nil, kT, &eWk7J)
+var s1IkZ = f("values", &iWvtT, &mWvtT, nil, kL, &e1IkZ)
+var sMdlO = s(&iMdlO, &mMdlO, nil, kL, &eMdlO)
+var s9FDJ = f("member", &iktAq, &mktAq, nil, kT, &e9FDJ)
+var sRJES = s(&iRJES, &mRJES, nil, kL, &eRJES)
+var szoRO = f("member", &iQV9C, &mQV9C, nil, kT, &ezoRO)
+var soin1 = s(&ioin1, nil, nil, kd, &eoin1)
+var sT9XI = s(&iT9XI, nil, nil, ki, &eT9XI)
+var srSNF = s(&irSNF, nil, nil, ks, &erSNF)
+var s61Kg = s(&i61Kg, &m61Kg, &t45, kT, &e61Kg)
+var ssMNG = f("message", &iuPT3, nil, nil, ks, &esMNG)
+var sv3Mz = s(&iv3Mz, &mv3Mz, nil, kT, &ev3Mz)
+var sDAhT = f("targetComponentTypeId", &imiVA, nil, nil, ks, &eDAhT)
+var sQI1K = f("relationshipType", &iLdlk, nil, nil, ks, &eQI1K)
+var sn1ip = s(&in1ip, &mn1ip, nil, kT, &en1ip)
+var snfDl = f("targetEntityId", &iD6Hj, nil, nil, ks, &enfDl)
+var sHlv4 = f("targetComponentName", &iLDAO, nil, nil, ks, &eHlv4)
+var sdB9q = s(&idB9q, &mdB9q, nil, kL, &edB9q)
+var srF3d = f("member", &iLDAO, nil, nil, ks, &erF3d)
+var svunP = s(&ivunP, &mvunP, &t46, kT, &evunP)
+var szfzD = f("message", &iuPT3, nil, nil, ks, &ezfzD)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var s31yq = s(&i31yq, &m31yq, nil, kT, &e31yq)
+var sUna9 = f("rowData", &ikX8a, &mkX8a, nil, kL, &eUna9)
+var skX8a = s(&ikX8a, &mkX8a, nil, kL, &ekX8a)
+var sAovd = f("member", &ioin1, nil, nil, kd, &eAovd)
+var secyg = s(&iecyg, &mecyg, nil, kL, &eecyg)
+var sbMmp = f("member", &i31yq, &m31yq, nil, kT, &ebMmp)
+var sxPup = s(&ixPup, &mxPup, nil, kT, &exPup)
+var sgFga = f("location", &iiVj0, nil, nil, ks, &egFga)
+var siVj0 = s(&iiVj0, nil, nil, ks, &eiVj0)
+var sJu0v = s(&iJu0v, nil, nil, ks, &eJu0v)
+var s2vKD = s(&i2vKD, &m2vKD, nil, kT, &e2vKD)
+var sURkr = f("location", &iv0J0, nil, nil, ks, &eURkr)
+var sv0J0 = s(&iv0J0, nil, nil, ks, &ev0J0)
+var s3UjR = s(&i3UjR, nil, nil, ks, &e3UjR)
+var sSW4b = s(&iSW4b, &mSW4b, nil, kL, &eSW4b)
+var snua9 = f("member", &iFK1j, nil, nil, ks, &enua9)
+var sFK1j = s(&iFK1j, nil, nil, ks, &eFK1j)
+var skv3y = s(&ikv3y, &mkv3y, nil, kT, &ekv3y)
+var s1pjK = f("code", &i5dA7, nil, nil, ks, &e1pjK)
+var sLzoh = f("message", &iuPT3, nil, nil, ks, &eLzoh)
+var s5dA7 = s(&i5dA7, nil, nil, ks, &e5dA7)
+var s9kbE = s(&i9kbE, &m9kbE, nil, kM, &e9kbE)
+var ssYJE = f("key", &iLDAO, nil, nil, ks, &esYJE)
+var sxoSa = f("value", &iUwBA, nil, nil, ks, &exoSa)
+var sUwBA = s(&iUwBA, nil, nil, ks, &eUwBA)
+var sPZz2 = s(&iPZz2, &mPZz2, nil, kL, &ePZz2)
+var svhw6 = f("member", &i8UhY, &m8UhY, nil, kT, &evhw6)
+var s8UhY = s(&i8UhY, &m8UhY, nil, kT, &e8UhY)
+var shO7C = f("sceneId", &itlYD, nil, nil, ks, &ehO7C)
+var soafb = f("contentLocation", &i3UjR, nil, nil, ks, &eoafb)
+var seIKQ = f("arn", &iyx54, nil, nil, ks, &eeIKQ)
+var sQhzD = f("creationDateTime", &inIVj, nil, nil, kt, &eQhzD)
+var si5Ln = f("updateDateTime", &inIVj, nil, nil, kt, &ei5Ln)
+var ssb4F = f("description", &iaKgY, nil, nil, ks, &esb4F)
+var svZO5 = s(&ivZO5, nil, nil, ks, &evZO5)
+var sxm9r = s(&ixm9r, &mxm9r, nil, kL, &exm9r)
+var srkYK = f("member", &iLdlk, nil, nil, ks, &erkYK)
+var s0a0b = s(&i0a0b, &m0a0b, &t47, kT, &e0a0b)
+var sqpX5 = f("message", &iuPT3, nil, nil, ks, &eqpX5)
+var sizgr = s(&iizgr, nil, nil, ks, &eizgr)
+var sqn2n = s(&iqn2n, &mqn2n, nil, kT, &eqn2n)
+var stIGJ = f("type", &iUwJi, nil, nil, ks, &etIGJ)
+var s56rH = f("s3Configuration", &i2vKD, &m2vKD, nil, kT, &e56rH)
+var s7PYh = f("iotSiteWiseConfiguration", &ihotV, &mhotV, nil, kT, &e7PYh)
+var sqmRi = f("iotTwinMakerConfiguration", &iGWIx, &mGWIx, nil, kT, &eqmRi)
+var saHXl = s(&iaHXl, &maHXl, nil, kL, &eaHXl)
+var sVj12 = f("member", &iqn2n, &mqn2n, nil, kT, &eVj12)
+var sUwJi = s(&iUwJi, nil, nil, ks, &eUwJi)
+var s6SLx = s(&i6SLx, nil, nil, ks, &e6SLx)
+var sc8Ol = s(&ic8Ol, &mc8Ol, nil, kT, &ec8Ol)
+var sFcaY = f("state", &i6SLx, nil, nil, ks, &eFcaY)
+var s8uRD = f("error", &i3WN5, &m3WN5, nil, kT, &e8uRD)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var sLlrL = s(&iLlrL, nil, nil, ks, &eLlrL)
+var s7NvA = s(&i7NvA, &m7NvA, nil, kT, &e7NvA)
+var shvCc = f("state", &iLlrL, nil, nil, ks, &ehvCc)
+var suAKD = f("error", &i3WN5, &m3WN5, nil, kT, &euAKD)
+var sVe8B = s(&iVe8B, &mVe8B, nil, kL, &eVe8B)
+var scq5N = f("member", &ijAxG, &mjAxG, nil, kT, &ecq5N)
+var sjAxG = s(&ijAxG, &mjAxG, nil, kT, &ejAxG)
+var sgEz4 = f("arn", &iyx54, nil, nil, ks, &egEz4)
+var sKEK1 = f("workspaceId", &itlYD, nil, nil, ks, &eKEK1)
+var sbIVf = f("syncSource", &ixWq7, nil, nil, ks, &ebIVf)
+var s4n3w = f("status", &i7NvA, &m7NvA, nil, kT, &e4n3w)
+var sxz6E = f("creationDateTime", &inIVj, nil, nil, kt, &exz6E)
+var solMh = f("updateDateTime", &inIVj, nil, nil, kt, &eolMh)
+var sSg75 = s(&iSg75, &mSg75, nil, kU, &eSg75)
+var slLsV = f("state", &iSjKi, nil, nil, ks, &elLsV)
+var sxxrJ = f("resourceType", &iDL4S, nil, nil, ks, &exxrJ)
+var snxPg = f("resourceId", &itlYD, nil, nil, ks, &enxPg)
+var sSzwg = f("externalId", &itlYD, nil, nil, ks, &eSzwg)
+var s3q5x = s(&i3q5x, &m3q5x, nil, kL, &e3q5x)
+var s3oJT = f("member", &iSg75, &mSg75, nil, kU, &e3oJT)
+var sSjKi = s(&iSjKi, nil, nil, ks, &eSjKi)
+var sppvI = s(&ippvI, &mppvI, nil, kT, &eppvI)
+var sO2eZ = f("state", &iSjKi, nil, nil, ks, &eO2eZ)
+var selsG = f("error", &i3WN5, &m3WN5, nil, kT, &eelsG)
+var sxQXO = s(&ixQXO, &mxQXO, nil, kL, &exQXO)
+var snnmq = f("member", &iLGid, &mLGid, nil, kT, &ennmq)
+var sLGid = s(&iLGid, &mLGid, nil, kT, &eLGid)
+var s7vsz = f("resourceType", &iDL4S, nil, nil, ks, &e7vsz)
+var scEak = f("externalId", &itlYD, nil, nil, ks, &ecEak)
+var sQRpT = f("resourceId", &itlYD, nil, nil, ks, &eQRpT)
+var sMQ8q = f("status", &ippvI, &mppvI, nil, kT, &eMQ8q)
+var s3CCV = f("updateDateTime", &inIVj, nil, nil, kt, &e3CCV)
+var sDL4S = s(&iDL4S, nil, nil, ks, &eDL4S)
+var sxWq7 = s(&ixWq7, nil, nil, ks, &exWq7)
+var spLCQ = s(&ipLCQ, &mpLCQ, nil, kT, &epLCQ)
+var shLq2 = f("orderBy", &ivdzH, &mvdzH, nil, kL, &ehLq2)
+var smOIE = f("propertyFilters", &iZTy1, &mZTy1, nil, kL, &emOIE)
+var s63tC = s(&i63tC, &m63tC, nil, kL, &e63tC)
+var s0Kqi = f("member", &i5Qct, &m5Qct, nil, kM, &e0Kqi)
+var sytdE = s(&iytdE, &mytdE, nil, kL, &eytdE)
+var srCC5 = f("member", &i63tC, &m63tC, nil, kL, &erCC5)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t48, kT, &eOkKV)
+var sJb8b = f("message", &iuPT3, nil, nil, ks, &eJb8b)
+var slmv1 = s(&ilmv1, nil, nil, ks, &elmv1)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sMPOC = s(&iMPOC, &mMPOC, &t45, kT, &eMPOC)
+var sj1Vo = f("message", &i9iqi, nil, nil, ks, &ej1Vo)
+var syx54 = s(&iyx54, nil, nil, ks, &eyx54)
+var sxmMB = s(&ixmMB, nil, nil, ks, &exmMB)
+var sMr02 = s(&iMr02, nil, nil, ks, &eMr02)
+var sSyfD = s(&iSyfD, nil, nil, ks, &eSyfD)
+var sOfYK = s(&iOfYK, &mOfYK, &t45, kT, &eOfYK)
+var sCVAt = f("message", &iuPT3, nil, nil, ks, &eCVAt)
+var s6R8s = s(&i6R8s, nil, nil, ks, &e6R8s)
+var sWvtT = s(&iWvtT, &mWvtT, nil, kL, &eWvtT)
+var s6rpK = f("member", &iQV9C, &mQV9C, nil, kT, &e6rpK)
+var sSUHD = s(&iSUHD, nil, nil, ks, &eSUHD)
+var sxsKD = s(&ixsKD, &mxsKD, nil, kL, &exsKD)
+var saveD = f("member", &iZVbg, &mZVbg, nil, kT, &eaveD)
+var sZVbg = s(&iZVbg, &mZVbg, nil, kT, &eZVbg)
+var sRV7a = f("workspaceId", &itlYD, nil, nil, ks, &eRV7a)
+var su77j = f("arn", &iyx54, nil, nil, ks, &eu77j)
+var s7dim = f("description", &iaKgY, nil, nil, ks, &e7dim)
+var st0OC = f("linkedServices", &ieS4H, &meS4H, nil, kL, &et0OC)
+var stwOC = f("creationDateTime", &inIVj, nil, nil, kt, &etwOC)
+var sJQ6d = f("updateDateTime", &inIVj, nil, nil, kt, &eJQ6d)
+var ssZpL = s(&isZpL, &msZpL, nil, kT, &esZpL)
+var s3SiZ = f("workspaceId", &itlYD, nil, &t49, ks, &e3SiZ)
+var s2zps = f("entries", &i8Yn3, &m8Yn3, nil, kL, &e2zps)
+var s6s1y = s(&i6s1y, &m6s1y, nil, kT, &e6s1y)
+var sTtz0 = f("errorEntries", &iK7bK, &mK7bK, nil, kL, &eTtz0)
+var sQj1n = s(&iQj1n, &mQj1n, nil, kT, &eQj1n)
+var sAiid = f("metadataTransferJobId", &itlYD, nil, &t49, ks, &eAiid)
+var s0R17 = s(&i0R17, &m0R17, nil, kT, &e0R17)
+var sVYgB = f("metadataTransferJobId", &itlYD, nil, nil, ks, &eVYgB)
+var sKNoR = f("arn", &iyx54, nil, nil, ks, &eKNoR)
+var sQ29Q = f("updateDateTime", &inIVj, nil, nil, kt, &eQ29Q)
+var sznN4 = f("status", &irRAW, &mrRAW, nil, kT, &eznN4)
+var sGILg = f("progress", &itnnh, &mtnnh, nil, kT, &eGILg)
+var sAJvc = s(&iAJvc, &mAJvc, nil, kT, &eAJvc)
+var sxKx3 = f("workspaceId", &itlYD, nil, &t49, ks, &exKx3)
+var sAOrg = f("isSingleton", &iQ92R, nil, nil, kz, &eAOrg)
+var smOJO = f("componentTypeId", &imiVA, nil, &t49, ks, &emOJO)
+var sIp2x = f("description", &iaKgY, nil, nil, ks, &eIp2x)
+var sozto = f("propertyDefinitions", &i6AaA, &m6AaA, nil, kM, &eozto)
+var sWBNe = f("extendsFrom", &io6qX, &mo6qX, nil, kL, &eWBNe)
+var sUWQI = f("functions", &iqyIf, &mqyIf, nil, kM, &eUWQI)
+var sv0ob = f("tags", &i3suJ, &m3suJ, nil, kM, &ev0ob)
+var sOCWt = f("propertyGroups", &iYWyW, &mYWyW, nil, kM, &eOCWt)
+var sfIJD = f("componentTypeName", &iVj0S, nil, nil, ks, &efIJD)
+var szre9 = f("compositeComponentTypes", &iNvGd, &mNvGd, nil, kM, &ezre9)
+var sHAww = s(&iHAww, &mHAww, nil, kT, &eHAww)
+var sqWJR = f("arn", &iyx54, nil, nil, ks, &eqWJR)
+var siWYn = f("creationDateTime", &inIVj, nil, nil, kt, &eiWYn)
+var scigc = f("state", &i6SLx, nil, nil, ks, &ecigc)
+var sE2EZ = s(&iE2EZ, &mE2EZ, nil, kT, &eE2EZ)
+var s3bT9 = f("workspaceId", &itlYD, nil, &t49, ks, &e3bT9)
+var sKos3 = f("entityId", &iD6Hj, nil, nil, ks, &eKos3)
+var si6iA = f("entityName", &iZYsv, nil, nil, ks, &ei6iA)
+var s6Fhu = f("description", &iaKgY, nil, nil, ks, &e6Fhu)
+var s1Duv = f("components", &i9LxY, &m9LxY, nil, kM, &e1Duv)
+var s6KUs = f("compositeComponents", &i5UH2, &m5UH2, nil, kM, &e6KUs)
+var sXgIK = f("parentEntityId", &ihxN8, nil, nil, ks, &eXgIK)
+var sAxUe = f("tags", &i3suJ, &m3suJ, nil, kM, &eAxUe)
+var sDCzz = s(&iDCzz, &mDCzz, nil, kT, &eDCzz)
+var smEVh = f("entityId", &iD6Hj, nil, nil, ks, &emEVh)
+var sfv8I = f("arn", &iyx54, nil, nil, ks, &efv8I)
+var skeBo = f("creationDateTime", &inIVj, nil, nil, kt, &ekeBo)
+var s9BtT = f("state", &i6SLx, nil, nil, ks, &e9BtT)
+var syB8c = s(&iyB8c, &myB8c, nil, kT, &eyB8c)
+var sMzK0 = f("metadataTransferJobId", &itlYD, nil, nil, ks, &eMzK0)
+var sWUsA = f("description", &iaKgY, nil, nil, ks, &eWUsA)
+var s47cj = f("sources", &iaHXl, &maHXl, nil, kL, &e47cj)
+var sXbrV = f("destination", &ibQK4, &mbQK4, nil, kT, &eXbrV)
+var sMbRw = s(&iMbRw, &mMbRw, nil, kT, &eMbRw)
+var ss397 = f("metadataTransferJobId", &itlYD, nil, nil, ks, &es397)
+var sSGnH = f("arn", &iyx54, nil, nil, ks, &eSGnH)
+var sGgyf = f("creationDateTime", &inIVj, nil, nil, kt, &eGgyf)
+var seVsu = f("status", &irRAW, &mrRAW, nil, kT, &eeVsu)
+var s26Q4 = s(&i26Q4, &m26Q4, nil, kT, &e26Q4)
+var sUTtS = f("workspaceId", &itlYD, nil, &t49, ks, &eUTtS)
+var sKaqm = f("sceneId", &itlYD, nil, nil, ks, &eKaqm)
+var sU661 = f("contentLocation", &i3UjR, nil, nil, ks, &eU661)
+var stus3 = f("description", &iaKgY, nil, nil, ks, &etus3)
+var sPu7w = f("capabilities", &iSW4b, &mSW4b, nil, kL, &ePu7w)
+var s2uHA = f("tags", &i3suJ, &m3suJ, nil, kM, &e2uHA)
+var szVSA = f("sceneMetadata", &i9kbE, &m9kbE, nil, kM, &ezVSA)
+var s8wAR = s(&i8wAR, &m8wAR, nil, kT, &e8wAR)
+var soxXW = f("arn", &iyx54, nil, nil, ks, &eoxXW)
+var s4MLU = f("creationDateTime", &inIVj, nil, nil, kt, &e4MLU)
+var sWMM0 = s(&iWMM0, &mWMM0, nil, kT, &eWMM0)
+var sCipc = f("workspaceId", &itlYD, nil, &t49, ks, &eCipc)
+var s7GO3 = f("syncSource", &ixWq7, nil, &t49, ks, &e7GO3)
+var s0sDw = f("syncRole", &iRsV6, nil, nil, ks, &e0sDw)
+var sjNjf = f("tags", &i3suJ, &m3suJ, nil, kM, &ejNjf)
+var sk7A1 = s(&ik7A1, &mk7A1, nil, kT, &ek7A1)
+var sc5E5 = f("arn", &iyx54, nil, nil, ks, &ec5E5)
+var sESVd = f("creationDateTime", &inIVj, nil, nil, kt, &eESVd)
+var sP57b = f("state", &iLlrL, nil, nil, ks, &eP57b)
+var syDSc = s(&iyDSc, &myDSc, nil, kT, &eyDSc)
+var s7rDJ = f("workspaceId", &itlYD, nil, &t49, ks, &e7rDJ)
+var swm2T = f("description", &iaKgY, nil, nil, ks, &ewm2T)
+var s5Dwh = f("s3Location", &iJu0v, nil, nil, ks, &e5Dwh)
+var syWaG = f("role", &iRsV6, nil, nil, ks, &eyWaG)
+var saym4 = f("tags", &i3suJ, &m3suJ, nil, kM, &eaym4)
+var sBqUB = s(&iBqUB, &mBqUB, nil, kT, &eBqUB)
+var sL2zb = f("arn", &iyx54, nil, nil, ks, &eL2zb)
+var snjcc = f("creationDateTime", &inIVj, nil, nil, kt, &enjcc)
+var s95jX = s(&i95jX, &m95jX, nil, kT, &e95jX)
+var sb2T1 = f("workspaceId", &itlYD, nil, &t49, ks, &eb2T1)
+var slgGz = f("componentTypeId", &imiVA, nil, &t49, ks, &elgGz)
+var sSgXc = s(&iSgXc, &mSgXc, nil, kT, &eSgXc)
+var snlC4 = f("state", &i6SLx, nil, nil, ks, &enlC4)
+var sjTuM = s(&ijTuM, &mjTuM, nil, kT, &ejTuM)
+var scDGq = f("workspaceId", &itlYD, nil, &t49, ks, &ecDGq)
+var sYBxd = f("entityId", &iD6Hj, nil, &t49, ks, &eYBxd)
+var sszGG = f("isRecursive", &iQ92R, nil, &t50, kz, &eszGG)
+var sdAWi = s(&idAWi, &mdAWi, nil, kT, &edAWi)
+var sLQtw = f("state", &i6SLx, nil, nil, ks, &eLQtw)
+var sQLs3 = s(&iQLs3, &mQLs3, nil, kT, &eQLs3)
+var s0YGZ = f("workspaceId", &itlYD, nil, &t49, ks, &e0YGZ)
+var sRdpq = f("sceneId", &itlYD, nil, &t49, ks, &eRdpq)
+var sdHES = s(&idHES, nil, nil, kT, &edHES)
+var stteP = s(&itteP, &mtteP, nil, kT, &etteP)
+var srJ7W = f("workspaceId", &itlYD, nil, &t49, ks, &erJ7W)
+var sw4FZ = f("syncSource", &ixWq7, nil, &t49, ks, &ew4FZ)
+var s5trZ = s(&i5trZ, &m5trZ, nil, kT, &e5trZ)
+var sDbSu = f("state", &iLlrL, nil, nil, ks, &eDbSu)
+var sDISc = s(&iDISc, &mDISc, nil, kT, &eDISc)
+var skrJN = f("workspaceId", &itlYD, nil, &t49, ks, &ekrJN)
+var sZI2x = s(&iZI2x, &mZI2x, nil, kT, &eZI2x)
+var s0QOm = f("message", &iSUHD, nil, nil, ks, &e0QOm)
+var s59G0 = s(&i59G0, &m59G0, nil, kT, &e59G0)
+var sXt4U = f("workspaceId", &itlYD, nil, nil, ks, &eXt4U)
+var sxVFI = f("queryStatement", &irSNF, nil, nil, ks, &exVFI)
+var s27Nr = f("maxResults", &iT9XI, nil, nil, ki, &e27Nr)
+var sJAJo = f("nextToken", &iEW8R, nil, nil, ks, &eJAJo)
+var sYCdB = s(&iYCdB, &mYCdB, nil, kT, &eYCdB)
+var s9G7t = f("columnDescriptions", &izRc7, &mzRc7, nil, kL, &e9G7t)
+var sgO4R = f("rows", &iecyg, &mecyg, nil, kL, &egO4R)
+var sioEF = f("nextToken", &iEW8R, nil, nil, ks, &eioEF)
+var s2EIY = s(&i2EIY, &m2EIY, nil, kT, &e2EIY)
+var svJ4J = f("workspaceId", &itlYD, nil, &t49, ks, &evJ4J)
+var sHpVb = f("componentTypeId", &imiVA, nil, &t49, ks, &eHpVb)
+var skNHn = s(&ikNHn, &mkNHn, nil, kT, &ekNHn)
+var sCQMJ = f("workspaceId", &itlYD, nil, nil, ks, &eCQMJ)
+var s5LD5 = f("isSingleton", &iQ92R, nil, nil, kz, &e5LD5)
+var szNkf = f("componentTypeId", &imiVA, nil, nil, ks, &ezNkf)
+var sSZjX = f("description", &iaKgY, nil, nil, ks, &eSZjX)
+var sKM9D = f("propertyDefinitions", &iFwrL, &mFwrL, nil, kM, &eKM9D)
+var s3uHa = f("extendsFrom", &io6qX, &mo6qX, nil, kL, &e3uHa)
+var sfQ4F = f("functions", &ixJrC, &mxJrC, nil, kM, &efQ4F)
+var sB10j = f("creationDateTime", &inIVj, nil, nil, kt, &eB10j)
+var sbNw1 = f("updateDateTime", &inIVj, nil, nil, kt, &ebNw1)
+var sTFmH = f("arn", &iyx54, nil, nil, ks, &eTFmH)
+var sgmC0 = f("isAbstract", &iQ92R, nil, nil, kz, &egmC0)
+var s1ZTB = f("isSchemaInitialized", &iQ92R, nil, nil, kz, &e1ZTB)
+var sjw3G = f("status", &ic8Ol, &mc8Ol, nil, kT, &ejw3G)
+var sRJkv = f("propertyGroups", &iG0Eb, &mG0Eb, nil, kM, &eRJkv)
+var szcy6 = f("syncSource", &ixWq7, nil, nil, ks, &ezcy6)
+var shYGB = f("componentTypeName", &iVj0S, nil, nil, ks, &ehYGB)
+var sd3fM = f("compositeComponentTypes", &i0Hpx, &m0Hpx, nil, kM, &ed3fM)
+var s51Fk = s(&i51Fk, &m51Fk, nil, kT, &e51Fk)
+var skGnY = f("workspaceId", &itlYD, nil, &t49, ks, &ekGnY)
+var shFRO = f("entityId", &iD6Hj, nil, &t49, ks, &ehFRO)
+var sZ94y = s(&iZ94y, &mZ94y, nil, kT, &eZ94y)
+var sUrww = f("entityId", &iD6Hj, nil, nil, ks, &eUrww)
+var spv0n = f("entityName", &iZYsv, nil, nil, ks, &epv0n)
+var sqchr = f("arn", &iyx54, nil, nil, ks, &eqchr)
+var s6YnJ = f("status", &ic8Ol, &mc8Ol, nil, kT, &e6YnJ)
+var sWNKg = f("workspaceId", &itlYD, nil, nil, ks, &eWNKg)
+var sq22z = f("description", &iaKgY, nil, nil, ks, &eq22z)
+var sSqh6 = f("components", &iCJs6, &mCJs6, nil, kM, &eSqh6)
+var sM7Y6 = f("parentEntityId", &ihxN8, nil, nil, ks, &eM7Y6)
+var scSxp = f("hasChildEntities", &iQ92R, nil, nil, kz, &ecSxp)
+var sR10P = f("creationDateTime", &inIVj, nil, nil, kt, &eR10P)
+var swVLZ = f("updateDateTime", &inIVj, nil, nil, kt, &ewVLZ)
+var synvW = f("syncSource", &ixWq7, nil, nil, ks, &eynvW)
+var suRic = f("areAllComponentsReturned", &iQ92R, nil, nil, kz, &euRic)
+var sGHyf = s(&iGHyf, &mGHyf, nil, kT, &eGHyf)
+var sW8q8 = f("metadataTransferJobId", &itlYD, nil, &t49, ks, &eW8q8)
+var sEj2X = s(&iEj2X, &mEj2X, nil, kT, &eEj2X)
+var sdujY = f("metadataTransferJobId", &itlYD, nil, nil, ks, &edujY)
+var syZ7J = f("arn", &iyx54, nil, nil, ks, &eyZ7J)
+var sgiad = f("description", &iaKgY, nil, nil, ks, &egiad)
+var sYJpq = f("sources", &iaHXl, &maHXl, nil, kL, &eYJpq)
+var sIfef = f("destination", &ibQK4, &mbQK4, nil, kT, &eIfef)
+var sCXAL = f("metadataTransferJobRole", &iRsV6, nil, nil, ks, &eCXAL)
+var srCMx = f("reportUrl", &iLdlk, nil, nil, ks, &erCMx)
+var sEqu2 = f("creationDateTime", &inIVj, nil, nil, kt, &eEqu2)
+var s4Pzf = f("updateDateTime", &inIVj, nil, nil, kt, &e4Pzf)
+var sSX7U = f("status", &irRAW, &mrRAW, nil, kT, &eSX7U)
+var sDTXf = f("progress", &itnnh, &mtnnh, nil, kT, &eDTXf)
+var s2wQH = s(&i2wQH, nil, nil, kT, &e2wQH)
+var sPhxm = s(&iPhxm, &mPhxm, nil, kT, &ePhxm)
+var sDycp = f("currentPricingPlan", &iG9vy, &mG9vy, nil, kT, &eDycp)
+var seWDz = f("pendingPricingPlan", &iG9vy, &mG9vy, nil, kT, &eeWDz)
+var s5eky = s(&i5eky, &m5eky, nil, kT, &e5eky)
+var sWezs = f("workspaceId", &itlYD, nil, &t49, ks, &eWezs)
+var sEWrD = f("entityId", &iD6Hj, nil, nil, ks, &eEWrD)
+var shXZm = f("componentName", &iLDAO, nil, nil, ks, &ehXZm)
+var s8dbK = f("componentPath", &ibE72, nil, nil, ks, &e8dbK)
+var sJedR = f("componentTypeId", &imiVA, nil, nil, ks, &eJedR)
+var sjyc9 = f("selectedProperties", &ixm9r, &mxm9r, nil, kL, &ejyc9)
+var s5xNj = f("propertyFilters", &iZTy1, &mZTy1, nil, kL, &e5xNj)
+var sq8cr = f("startDateTime", &inIVj, nil, nil, kt, &eq8cr)
+var s4oSK = f("endDateTime", &inIVj, nil, nil, kt, &e4oSK)
+var sy8f2 = f("interpolation", &ip8Xx, &mp8Xx, nil, kT, &ey8f2)
+var sWUEA = f("nextToken", &iEW8R, nil, nil, ks, &eWUEA)
+var sI2Bc = f("maxResults", &iXYwW, nil, nil, ki, &eI2Bc)
+var s8RUt = f("orderByTime", &i9a44, nil, nil, ks, &e8RUt)
+var s0j3B = f("startTime", &ilmv1, nil, nil, ks, &e0j3B)
+var sVKqG = f("endTime", &ilmv1, nil, nil, ks, &eVKqG)
+var sikt7 = s(&iikt7, &mikt7, nil, kT, &eikt7)
+var s88De = f("propertyValues", &iMdlO, &mMdlO, nil, kL, &e88De)
+var sWYut = f("nextToken", &iEW8R, nil, nil, ks, &eWYut)
+var sp6zJ = s(&ip6zJ, &mp6zJ, nil, kT, &ep6zJ)
+var swEET = f("componentName", &iLDAO, nil, nil, ks, &ewEET)
+var sMUOy = f("componentPath", &ibE72, nil, nil, ks, &eMUOy)
+var scDEW = f("componentTypeId", &imiVA, nil, nil, ks, &ecDEW)
+var sA8LQ = f("entityId", &iD6Hj, nil, nil, ks, &eA8LQ)
+var sWj0W = f("selectedProperties", &ixm9r, &mxm9r, nil, kL, &eWj0W)
+var sGr1g = f("workspaceId", &itlYD, nil, &t49, ks, &eGr1g)
+var sdM6i = f("maxResults", &iXYwW, nil, nil, ki, &edM6i)
+var sFXv2 = f("nextToken", &iEW8R, nil, nil, ks, &eFXv2)
+var sFP8j = f("propertyGroupName", &iLDAO, nil, nil, ks, &eFP8j)
+var sUQ68 = f("tabularConditions", &ipLCQ, &mpLCQ, nil, kT, &eUQ68)
+var saWbe = s(&iaWbe, &maWbe, nil, kT, &eaWbe)
+var sSbIm = f("propertyValues", &iIIAy, &mIIAy, nil, kM, &eSbIm)
+var sFSE0 = f("nextToken", &iEW8R, nil, nil, ks, &eFSE0)
+var snlYQ = f("tabularPropertyValues", &iytdE, &mytdE, nil, kL, &enlYQ)
+var sWcUh = s(&iWcUh, &mWcUh, nil, kT, &eWcUh)
+var sO86G = f("workspaceId", &itlYD, nil, &t49, ks, &eO86G)
+var s2Lyf = f("sceneId", &itlYD, nil, &t49, ks, &e2Lyf)
+var s63T2 = s(&i63T2, &m63T2, nil, kT, &e63T2)
+var snc0N = f("workspaceId", &itlYD, nil, nil, ks, &enc0N)
+var sADBD = f("sceneId", &itlYD, nil, nil, ks, &eADBD)
+var svgaC = f("contentLocation", &i3UjR, nil, nil, ks, &evgaC)
+var sMaLf = f("arn", &iyx54, nil, nil, ks, &eMaLf)
+var sNrMO = f("creationDateTime", &inIVj, nil, nil, kt, &eNrMO)
+var sXu64 = f("updateDateTime", &inIVj, nil, nil, kt, &eXu64)
+var sDPlb = f("description", &iaKgY, nil, nil, ks, &eDPlb)
+var sD1w6 = f("capabilities", &iSW4b, &mSW4b, nil, kL, &eD1w6)
+var sUt3Z = f("sceneMetadata", &i9kbE, &m9kbE, nil, kM, &eUt3Z)
+var s66zm = f("generatedSceneMetadata", &iTiO3, &mTiO3, nil, kM, &e66zm)
+var sAXU5 = f("error", &ikv3y, &mkv3y, nil, kT, &eAXU5)
+var s1mnl = s(&i1mnl, &m1mnl, nil, kT, &e1mnl)
+var skyFi = f("syncSource", &ixWq7, nil, &t49, ks, &ekyFi)
+var sm7ol = f("workspaceId", &itlYD, nil, &t51, ks, &em7ol)
+var sGQ7u = s(&iGQ7u, &mGQ7u, nil, kT, &eGQ7u)
+var sbIlH = f("arn", &iyx54, nil, nil, ks, &ebIlH)
+var sO78H = f("workspaceId", &itlYD, nil, nil, ks, &eO78H)
+var sj60e = f("syncSource", &ixWq7, nil, nil, ks, &ej60e)
+var sIrVW = f("syncRole", &iRsV6, nil, nil, ks, &eIrVW)
+var sEd7P = f("status", &i7NvA, &m7NvA, nil, kT, &eEd7P)
+var sqy7t = f("creationDateTime", &inIVj, nil, nil, kt, &eqy7t)
+var sEbFF = f("updateDateTime", &inIVj, nil, nil, kt, &eEbFF)
+var ss5x1 = s(&is5x1, &ms5x1, nil, kT, &es5x1)
+var sNVRb = f("workspaceId", &ih5E8, nil, &t49, ks, &eNVRb)
+var sMssG = s(&iMssG, &mMssG, nil, kT, &eMssG)
+var sMOM7 = f("workspaceId", &itlYD, nil, nil, ks, &eMOM7)
+var sNAKk = f("arn", &iyx54, nil, nil, ks, &eNAKk)
+var sDo9s = f("description", &iaKgY, nil, nil, ks, &eDo9s)
+var snfhN = f("linkedServices", &ieS4H, &meS4H, nil, kL, &enfhN)
+var sDOsm = f("s3Location", &iJu0v, nil, nil, ks, &eDOsm)
+var sM1sJ = f("role", &iRsV6, nil, nil, ks, &eM1sJ)
+var sNwfy = f("creationDateTime", &inIVj, nil, nil, kt, &eNwfy)
+var sa82O = f("updateDateTime", &inIVj, nil, nil, kt, &ea82O)
+var sG2yd = s(&iG2yd, &mG2yd, nil, kT, &eG2yd)
+var svpWo = f("workspaceId", &itlYD, nil, &t49, ks, &evpWo)
+var s1ubH = f("entityId", &iD6Hj, nil, &t49, ks, &e1ubH)
+var snzvF = f("componentPath", &ibE72, nil, nil, ks, &enzvF)
+var sAxon = f("maxResults", &iXYwW, nil, nil, ki, &eAxon)
+var s6dnY = f("nextToken", &iEW8R, nil, nil, ks, &e6dnY)
+var sBY3w = s(&iBY3w, &mBY3w, nil, kT, &eBY3w)
+var s4rYn = f("componentSummaries", &iYWni, &mYWni, nil, kL, &e4rYn)
+var s4Q7Y = f("nextToken", &iEW8R, nil, nil, ks, &e4Q7Y)
+var s9dCN = s(&i9dCN, &m9dCN, nil, kT, &e9dCN)
+var s0yWJ = f("workspaceId", &itlYD, nil, &t49, ks, &e0yWJ)
+var sWnVL = f("filters", &iUyf9, &mUyf9, nil, kL, &eWnVL)
+var sRysk = f("nextToken", &iEW8R, nil, nil, ks, &eRysk)
+var sE9gd = f("maxResults", &iXYwW, nil, nil, ki, &eE9gd)
+var smH1r = s(&imH1r, &mmH1r, nil, kT, &emH1r)
+var stMsW = f("workspaceId", &itlYD, nil, nil, ks, &etMsW)
+var smPCb = f("componentTypeSummaries", &ioV30, &moV30, nil, kL, &emPCb)
+var sFpKR = f("nextToken", &iEW8R, nil, nil, ks, &eFpKR)
+var s6khq = f("maxResults", &iXYwW, nil, nil, ki, &e6khq)
+var s6WfM = s(&i6WfM, &m6WfM, nil, kT, &e6WfM)
+var ssUMA = f("workspaceId", &itlYD, nil, &t49, ks, &esUMA)
+var shzuv = f("filters", &i2ZzI, &m2ZzI, nil, kL, &ehzuv)
+var sKgOg = f("maxResults", &iXYwW, nil, nil, ki, &eKgOg)
+var sjNSH = f("nextToken", &iEW8R, nil, nil, ks, &ejNSH)
+var srHoS = s(&irHoS, &mrHoS, nil, kT, &erHoS)
+var sXJtN = f("entitySummaries", &ifAua, &mfAua, nil, kL, &eXJtN)
+var stcpX = f("nextToken", &iEW8R, nil, nil, ks, &etcpX)
+var sV7EB = s(&iV7EB, &mV7EB, nil, kT, &eV7EB)
+var soNrw = f("sourceType", &iUwJi, nil, nil, ks, &eoNrw)
+var sieIz = f("destinationType", &id65P, nil, nil, ks, &eieIz)
+var spIPj = f("filters", &izNTQ, &mzNTQ, nil, kL, &epIPj)
+var snWkW = f("nextToken", &iEW8R, nil, nil, ks, &enWkW)
+var ss9uj = f("maxResults", &iXYwW, nil, nil, ki, &es9uj)
+var sgio8 = s(&igio8, &mgio8, nil, kT, &egio8)
+var sXQSy = f("metadataTransferJobSummaries", &i6Gd3, &m6Gd3, nil, kL, &eXQSy)
+var sQMts = f("nextToken", &iEW8R, nil, nil, ks, &eQMts)
+var ssVSa = s(&isVSa, &msVSa, nil, kT, &esVSa)
+var s0ukq = f("workspaceId", &itlYD, nil, &t49, ks, &e0ukq)
+var smJsW = f("componentName", &iLDAO, nil, nil, ks, &emJsW)
+var spZKB = f("componentPath", &ibE72, nil, nil, ks, &epZKB)
+var sp8Z0 = f("entityId", &iD6Hj, nil, nil, ks, &ep8Z0)
+var slslT = f("maxResults", &iXYwW, nil, nil, ki, &elslT)
+var sNgxX = f("nextToken", &iEW8R, nil, nil, ks, &eNgxX)
+var s7WMN = s(&i7WMN, &m7WMN, nil, kT, &e7WMN)
+var sETXo = f("propertySummaries", &iPT7U, &mPT7U, nil, kL, &eETXo)
+var scgyJ = f("nextToken", &iEW8R, nil, nil, ks, &ecgyJ)
+var s2zRn = s(&i2zRn, &m2zRn, nil, kT, &e2zRn)
+var sFzmt = f("workspaceId", &itlYD, nil, &t49, ks, &eFzmt)
+var sxnW9 = f("maxResults", &iXYwW, nil, nil, ki, &exnW9)
+var sFQZg = f("nextToken", &iEW8R, nil, nil, ks, &eFQZg)
+var sgAv9 = s(&igAv9, &mgAv9, nil, kT, &egAv9)
+var sY24m = f("sceneSummaries", &iPZz2, &mPZz2, nil, kL, &eY24m)
+var sRGNC = f("nextToken", &iEW8R, nil, nil, ks, &eRGNC)
+var swr7i = s(&iwr7i, &mwr7i, nil, kT, &ewr7i)
+var skC8v = f("workspaceId", &itlYD, nil, &t49, ks, &ekC8v)
+var s03iX = f("maxResults", &iXYwW, nil, nil, ki, &e03iX)
+var s77nt = f("nextToken", &iEW8R, nil, nil, ks, &e77nt)
+var sJLxg = s(&iJLxg, &mJLxg, nil, kT, &eJLxg)
+var sy3I6 = f("syncJobSummaries", &iVe8B, &mVe8B, nil, kL, &ey3I6)
+var sF68J = f("nextToken", &iEW8R, nil, nil, ks, &eF68J)
+var sxyVX = s(&ixyVX, &mxyVX, nil, kT, &exyVX)
+var sM94n = f("workspaceId", &itlYD, nil, &t49, ks, &eM94n)
+var sJX4r = f("syncSource", &ixWq7, nil, &t49, ks, &eJX4r)
+var seSom = f("filters", &i3q5x, &m3q5x, nil, kL, &eeSom)
+var sZJIM = f("maxResults", &iXYwW, nil, nil, ki, &eZJIM)
+var suent = f("nextToken", &iEW8R, nil, nil, ks, &euent)
+var s6nzg = s(&i6nzg, &m6nzg, nil, kT, &e6nzg)
+var sHIIo = f("syncResources", &ixQXO, &mxQXO, nil, kL, &eHIIo)
+var sZmVe = f("nextToken", &iEW8R, nil, nil, ks, &eZmVe)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sgkcz = f("resourceARN", &iyx54, nil, nil, ks, &egkcz)
+var sWiXI = f("maxResults", &iXYwW, nil, nil, ki, &eWiXI)
+var sIE1J = f("nextToken", &iEW8R, nil, nil, ks, &eIE1J)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &i3suJ, &m3suJ, nil, kM, &eHWdi)
+var sMg7Z = f("nextToken", &iEW8R, nil, nil, ks, &eMg7Z)
+var sm7Fb = s(&im7Fb, &mm7Fb, nil, kT, &em7Fb)
+var sAyfc = f("maxResults", &iXYwW, nil, nil, ki, &eAyfc)
+var sUU31 = f("nextToken", &iEW8R, nil, nil, ks, &eUU31)
+var s7cXO = s(&i7cXO, &m7cXO, nil, kT, &e7cXO)
+var sufma = f("workspaceSummaries", &ixsKD, &mxsKD, nil, kL, &eufma)
+var s9KIi = f("nextToken", &iEW8R, nil, nil, ks, &e9KIi)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sJEGj = f("resourceARN", &iyx54, nil, nil, ks, &eJEGj)
+var sTwZT = f("tags", &i3suJ, &m3suJ, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var szRKm = f("resourceARN", &iyx54, nil, &t52, ks, &ezRKm)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t53, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sbf1G = s(&ibf1G, &mbf1G, nil, kT, &ebf1G)
+var sDxb5 = f("workspaceId", &itlYD, nil, &t49, ks, &eDxb5)
+var sKtax = f("isSingleton", &iQ92R, nil, nil, kz, &eKtax)
+var s2qBv = f("componentTypeId", &imiVA, nil, &t49, ks, &e2qBv)
+var sW9JI = f("description", &iaKgY, nil, nil, ks, &eW9JI)
+var sGdNT = f("propertyDefinitions", &i6AaA, &m6AaA, nil, kM, &eGdNT)
+var snvrL = f("extendsFrom", &io6qX, &mo6qX, nil, kL, &envrL)
+var sPYcg = f("functions", &iqyIf, &mqyIf, nil, kM, &ePYcg)
+var sSDFZ = f("propertyGroups", &iYWyW, &mYWyW, nil, kM, &eSDFZ)
+var sLIll = f("componentTypeName", &iVj0S, nil, nil, ks, &eLIll)
+var s8u6o = f("compositeComponentTypes", &iNvGd, &mNvGd, nil, kM, &e8u6o)
+var scyyl = s(&icyyl, &mcyyl, nil, kT, &ecyyl)
+var szCAq = f("workspaceId", &itlYD, nil, nil, ks, &ezCAq)
+var snMYs = f("arn", &iyx54, nil, nil, ks, &enMYs)
+var sS1u0 = f("componentTypeId", &imiVA, nil, nil, ks, &eS1u0)
+var s6dCG = f("state", &i6SLx, nil, nil, ks, &e6dCG)
+var sr865 = s(&ir865, &mr865, nil, kT, &er865)
+var sYOQL = f("workspaceId", &itlYD, nil, &t49, ks, &eYOQL)
+var sA5uG = f("entityId", &iD6Hj, nil, &t49, ks, &eA5uG)
+var sDR0n = f("entityName", &iZYsv, nil, nil, ks, &eDR0n)
+var swMre = f("description", &iaKgY, nil, nil, ks, &ewMre)
+var sB0UC = f("componentUpdates", &i7Geb, &m7Geb, nil, kM, &eB0UC)
+var sUDri = f("compositeComponentUpdates", &ik2Nw, &mk2Nw, nil, kM, &eUDri)
+var sBMgj = f("parentEntityUpdate", &iBCYJ, &mBCYJ, nil, kT, &eBMgj)
+var spjGB = s(&ipjGB, &mpjGB, nil, kT, &epjGB)
+var s5H04 = f("updateDateTime", &inIVj, nil, nil, kt, &e5H04)
+var shpBi = f("state", &i6SLx, nil, nil, ks, &ehpBi)
+var s9qmp = s(&i9qmp, &m9qmp, nil, kT, &e9qmp)
+var sNY6G = f("pricingMode", &i8BL2, nil, nil, ks, &eNY6G)
+var sk86S = f("bundleNames", &izVYP, &mzVYP, nil, kL, &ek86S)
+var sB3Wk = s(&iB3Wk, &mB3Wk, nil, kT, &eB3Wk)
+var smQEk = f("currentPricingPlan", &iG9vy, &mG9vy, nil, kT, &emQEk)
+var sDVot = f("pendingPricingPlan", &iG9vy, &mG9vy, nil, kT, &eDVot)
+var sxKbF = s(&ixKbF, &mxKbF, nil, kT, &exKbF)
+var sUnXJ = f("workspaceId", &itlYD, nil, &t49, ks, &eUnXJ)
+var szQMj = f("sceneId", &itlYD, nil, &t49, ks, &ezQMj)
+var syKYa = f("contentLocation", &i3UjR, nil, nil, ks, &eyKYa)
+var sFXko = f("description", &iaKgY, nil, nil, ks, &eFXko)
+var s6PEG = f("capabilities", &iSW4b, &mSW4b, nil, kL, &e6PEG)
+var soIr2 = f("sceneMetadata", &i9kbE, &m9kbE, nil, kM, &eoIr2)
+var sJYYV = s(&iJYYV, &mJYYV, nil, kT, &eJYYV)
+var slHDM = f("updateDateTime", &inIVj, nil, nil, kt, &elHDM)
+var s3850 = s(&i3850, &m3850, nil, kT, &e3850)
+var sYczY = f("workspaceId", &itlYD, nil, &t49, ks, &eYczY)
+var sb3FD = f("description", &iaKgY, nil, nil, ks, &eb3FD)
+var sam7Z = f("role", &iRsV6, nil, nil, ks, &eam7Z)
+var su2BE = f("s3Location", &iJu0v, nil, nil, ks, &eu2BE)
+var sxkNI = s(&ixkNI, &mxkNI, nil, kT, &exkNI)
+var sGw2Y = f("updateDateTime", &inIVj, nil, nil, kt, &eGw2Y)
+
+// Members of recursive shapes would make the variables' initializers refer to
+// each other in a cycle, which Go rejects, so they are completed here.
+func init() {
+	sWJhe = f("nestedType", &ireV2, &mreV2, nil, kT, &eWJhe)
+	sHLip = f("member", &ipqh0, &mpqh0, nil, kT, &eHLip)
+	s47nf = f("value", &ipqh0, &mpqh0, nil, kT, &e47nf)
+}
+
+var BatchPutPropertyValues = &sCElH
+
+var CancelMetadataTransferJob = &sCBDz
+
+var CreateComponentType = &sowmA
+
+var CreateEntity = &sLixX
+
+var CreateMetadataTransferJob = &stD3E
+
+var CreateScene = &s2c1Z
+
+var CreateSyncJob = &seCkv
+
+var CreateWorkspace = &syeoG
+
+var DeleteComponentType = &sTLH8
+
+var DeleteEntity = &scn85
+
+var DeleteScene = &sr7st
+
+var DeleteSyncJob = &s44ml
+
+var DeleteWorkspace = &s3hPt
+
+var ExecuteQuery = &sdJzn
+
+var GetComponentType = &sw4u5
+
+var GetEntity = &sZpRl
+
+var GetMetadataTransferJob = &sPp6h
+
+var GetPricingPlan = &sfacG
+
+var GetPropertyValue = &sAijy
+
+var GetPropertyValueHistory = &sl1Ao
+
+var GetScene = &s9juK
+
+var GetSyncJob = &sAau2
+
+var GetWorkspace = &skcaz
+
+var ListComponents = &svXi3
+
+var ListComponentTypes = &sMgmU
+
+var ListEntities = &sWtpZ
+
+var ListMetadataTransferJobs = &sgt5E
+
+var ListProperties = &swRCB
+
+var ListScenes = &s1KXx
+
+var ListSyncJobs = &sKnJu
+
+var ListSyncResources = &sxCEk
+
+var ListTagsForResource = &sM9Sf
+
+var ListWorkspaces = &sL6Tp
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateComponentType = &sqf3S
+
+var UpdateEntity = &skgeE
+
+var UpdatePricingPlan = &s2eFP
+
+var UpdateScene = &sZdi7
+
+var UpdateWorkspace = &sRRJ9
+
+var _AWSIoTTwinMaker = &svVgg
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var BatchPutPropertyError = &sZnXh
+var BatchPutPropertyError_errorCode = &scWyZ
+var BatchPutPropertyError_errorMessage = &szAeO
+var BatchPutPropertyError_entry = &se2wK
+
+var BatchPutPropertyErrorEntry = &swiBK
+var BatchPutPropertyErrorEntry_errors = &sUGyL
+
+var _Boolean = &sQ92R
+
+var BundleInformation = &sie7u
+var BundleInformation_bundleNames = &sXzm8
+var BundleInformation_pricingTier = &s2kaQ
+
+var _BundleName = &sRNQX
+
+var ColumnDescription = &s3oA1
+var ColumnDescription_name = &smiig
+var ColumnDescription_type = &s5GXd
+
+var _ColumnDescriptions = &szRc7
+var _ColumnDescriptions_member = &spxHN
+
+var _ColumnName = &sNqph
+
+var _ColumnType = &sJkI7
+
+var _ComponentPath = &sbE72
+
+var ComponentPropertyGroupRequest = &sx6IY
+var ComponentPropertyGroupRequest_groupType = &sdxw2
+var ComponentPropertyGroupRequest_propertyNames = &sNijE
+var ComponentPropertyGroupRequest_updateType = &sFl3E
+
+var _ComponentPropertyGroupRequests = &szYbY
+var _ComponentPropertyGroupRequests_key = &sQHqN
+var _ComponentPropertyGroupRequests_value = &s9duy
+
+var ComponentPropertyGroupResponse = &sVxO4
+var ComponentPropertyGroupResponse_groupType = &s1FCT
+var ComponentPropertyGroupResponse_propertyNames = &sLR6h
+var ComponentPropertyGroupResponse_isInherited = &srWes
+
+var _ComponentPropertyGroupResponses = &sGlpY
+var _ComponentPropertyGroupResponses_key = &sfBIW
+var _ComponentPropertyGroupResponses_value = &sMKf2
+
+var ComponentRequest = &sQx6Z
+var ComponentRequest_description = &sla0k
+var ComponentRequest_componentTypeId = &s9VS8
+var ComponentRequest_properties = &sZQHo
+var ComponentRequest_propertyGroups = &syZcU
+
+var ComponentResponse = &sRHuG
+var ComponentResponse_componentName = &s4YcP
+var ComponentResponse_description = &s7bTT
+var ComponentResponse_componentTypeId = &s21DR
+var ComponentResponse_status = &s0oD4
+var ComponentResponse_definedIn = &sJVsa
+var ComponentResponse_properties = &smQ5L
+var ComponentResponse_propertyGroups = &szCyR
+var ComponentResponse_syncSource = &sckCe
+var ComponentResponse_areAllPropertiesReturned = &sy8Mc
+var ComponentResponse_compositeComponents = &smRre
+var ComponentResponse_areAllCompositeComponentsReturned = &sCqmG
+
+var _ComponentsMap = &sCJs6
+var _ComponentsMap_key = &s6QJP
+var _ComponentsMap_value = &s1BvW
+
+var _ComponentsMapRequest = &s9LxY
+var _ComponentsMapRequest_key = &s3X3w
+var _ComponentsMapRequest_value = &sqzEf
+
+var _ComponentSummaries = &sYWni
+var _ComponentSummaries_member = &spM6r
+
+var ComponentSummary = &sWiwB
+var ComponentSummary_componentName = &sDq7Q
+var ComponentSummary_componentTypeId = &svR3b
+var ComponentSummary_definedIn = &sDTO3
+var ComponentSummary_description = &sQDYr
+var ComponentSummary_propertyGroups = &sXHQ1
+var ComponentSummary_status = &s28fE
+var ComponentSummary_syncSource = &swCGb
+var ComponentSummary_componentPath = &sPqIF
+
+var _ComponentTypeId = &smiVA
+
+var _ComponentTypeName = &sVj0S
+
+var _ComponentTypeSummaries = &soV30
+var _ComponentTypeSummaries_member = &s0I3T
+
+var ComponentTypeSummary = &s9Kgr
+var ComponentTypeSummary_arn = &sg61C
+var ComponentTypeSummary_componentTypeId = &syxBB
+var ComponentTypeSummary_creationDateTime = &sco3h
+var ComponentTypeSummary_updateDateTime = &s2u2x
+var ComponentTypeSummary_description = &s6Uk1
+var ComponentTypeSummary_status = &sWN8u
+var ComponentTypeSummary_componentTypeName = &sKVkW
+
+var ComponentUpdateRequest = &sN9xb
+var ComponentUpdateRequest_updateType = &sxNKC
+var ComponentUpdateRequest_description = &sFCDf
+var ComponentUpdateRequest_componentTypeId = &seaUE
+var ComponentUpdateRequest_propertyUpdates = &sKvyL
+var ComponentUpdateRequest_propertyGroupUpdates = &s0jgb
+
+var _ComponentUpdatesMapRequest = &s7Geb
+var _ComponentUpdatesMapRequest_key = &sYl5q
+var _ComponentUpdatesMapRequest_value = &sGVgr
+
+var _ComponentUpdateType = &sqzLO
+
+var CompositeComponentRequest = &soroB
+var CompositeComponentRequest_description = &sm5Tp
+var CompositeComponentRequest_properties = &sdnfb
+var CompositeComponentRequest_propertyGroups = &slOpi
+
+var _CompositeComponentResponse = &sS0wS
+var _CompositeComponentResponse_key = &syXj8
+var _CompositeComponentResponse_value = &sbJRE
+
+var _CompositeComponentsMapRequest = &s5UH2
+var _CompositeComponentsMapRequest_key = &s5ACI
+var _CompositeComponentsMapRequest_value = &sMBAj
+
+var CompositeComponentTypeRequest = &sU5aL
+var CompositeComponentTypeRequest_componentTypeId = &shQIC
+
+var CompositeComponentTypeResponse = &s3Q45
+var CompositeComponentTypeResponse_componentTypeId = &ses4d
+var CompositeComponentTypeResponse_isInherited = &s9qnt
+
+var _CompositeComponentTypesRequest = &sNvGd
+var _CompositeComponentTypesRequest_key = &suvpL
+var _CompositeComponentTypesRequest_value = &sKull
+
+var _CompositeComponentTypesResponse = &s0Hpx
+var _CompositeComponentTypesResponse_key = &sq4rO
+var _CompositeComponentTypesResponse_value = &s6smv
+
+var CompositeComponentUpdateRequest = &s4Rck
+var CompositeComponentUpdateRequest_updateType = &spfsn
+var CompositeComponentUpdateRequest_description = &sWTW3
+var CompositeComponentUpdateRequest_propertyUpdates = &skgjj
+var CompositeComponentUpdateRequest_propertyGroupUpdates = &s9ykv
+
+var _CompositeComponentUpdatesMapRequest = &sk2Nw
+var _CompositeComponentUpdatesMapRequest_key = &sjm1G
+var _CompositeComponentUpdatesMapRequest_value = &sTqkN
+
+var _Configuration = &srBWA
+var _Configuration_key = &sKS6K
+var _Configuration_value = &sJbIw
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var ConnectorFailureException = &syVUU
+var ConnectorFailureException_message = &s7sz4
+
+var ConnectorTimeoutException = &s6pn5
+var ConnectorTimeoutException_message = &spiWA
+
+var DataConnector = &s0jBS
+var DataConnector_lambda = &sp8G3
+var DataConnector_isNative = &symJx
+
+var DataType = &sreV2
+var DataType_type = &sPqDp
+var DataType_nestedType = &sWJhe
+var DataType_allowedValues = &shGhw
+var DataType_unitOfMeasure = &spZ9V
+var DataType_relationship = &s07eo
+
+var DataValue = &spqh0
+var DataValue_booleanValue = &smwpg
+var DataValue_doubleValue = &s01XK
+var DataValue_integerValue = &sLHNp
+var DataValue_longValue = &sLVG0
+var DataValue_stringValue = &sdnD5
+var DataValue_listValue = &sbnTM
+var DataValue_mapValue = &suDK9
+var DataValue_relationshipValue = &sofI5
+var DataValue_expression = &sdTJ1
+
+var _DataValueList = &sm06I
+var _DataValueList_member = &sHLip
+
+var _DataValueMap = &sxXqB
+var _DataValueMap_key = &sa479
+var _DataValueMap_value = &s47nf
+
+var _Description = &saKgY
+
+var DestinationConfiguration = &sbQK4
+var DestinationConfiguration_type = &sq8sc
+var DestinationConfiguration_s3Configuration = &sSu31
+var DestinationConfiguration_iotTwinMakerConfiguration = &swmWV
+
+var _DestinationType = &sd65P
+
+var _Double = &sy7ad
+
+var _EntityId = &sD6Hj
+
+var _EntityName = &sZYsv
+
+var EntityPropertyReference = &sILeZ
+var EntityPropertyReference_componentName = &stUMA
+var EntityPropertyReference_componentPath = &sc8s1
+var EntityPropertyReference_externalIdProperty = &sbhCK
+var EntityPropertyReference_entityId = &svsGs
+var EntityPropertyReference_propertyName = &swZQG
+
+var _EntitySummaries = &sfAua
+var _EntitySummaries_member = &sEvz6
+
+var EntitySummary = &skvlW
+var EntitySummary_entityId = &sZ5wV
+var EntitySummary_entityName = &s631z
+var EntitySummary_arn = &sycYX
+var EntitySummary_parentEntityId = &swBne
+var EntitySummary_status = &sNKRV
+var EntitySummary_description = &s0GNl
+var EntitySummary_hasChildEntities = &shxiu
+var EntitySummary_creationDateTime = &swJIy
+var EntitySummary_updateDateTime = &s338f
+
+var _Entries = &s8Yn3
+var _Entries_member = &siu3C
+
+var _ErrorCode = &sw8IN
+
+var ErrorDetails = &s3WN5
+var ErrorDetails_code = &sUECK
+var ErrorDetails_message = &sRp5Y
+
+var _ErrorEntries = &sK7bK
+var _ErrorEntries_member = &sKHJh
+
+var _ErrorMessage = &suPT3
+
+var _Errors = &sgvjb
+var _Errors_member = &scS4l
+
+var _ExceptionMessage = &s9iqi
+
+var _Expression = &sky6H
+
+var _ExtendsFrom = &so6qX
+var _ExtendsFrom_member = &sFLoq
+
+var _ExternalIdProperty = &swEac
+var _ExternalIdProperty_key = &si1Ii
+var _ExternalIdProperty_value = &sQlZw
+
+var FilterByAsset = &s2oGl
+var FilterByAsset_assetId = &sm7DS
+var FilterByAsset_assetExternalId = &sMNTd
+var FilterByAsset_includeOffspring = &sK4v7
+var FilterByAsset_includeAssetModel = &s6USi
+
+var FilterByAssetModel = &s0M1L
+var FilterByAssetModel_assetModelId = &sIX2J
+var FilterByAssetModel_assetModelExternalId = &sBt0S
+var FilterByAssetModel_includeOffspring = &sHWdl
+var FilterByAssetModel_includeAssets = &sRuua
+
+var FilterByComponentType = &sDefO
+var FilterByComponentType_componentTypeId = &sMrT7
+
+var FilterByEntity = &sJTYP
+var FilterByEntity_entityId = &sGJwz
+
+var FunctionRequest = &s3gpu
+var FunctionRequest_requiredProperties = &s2xKT
+var FunctionRequest_scope = &sU6qf
+var FunctionRequest_implementedBy = &sO9qU
+
+var FunctionResponse = &sNqDt
+var FunctionResponse_requiredProperties = &sMZfW
+var FunctionResponse_scope = &sMtaT
+var FunctionResponse_implementedBy = &sO7nN
+var FunctionResponse_isInherited = &skHeK
+
+var _FunctionsRequest = &sqyIf
+var _FunctionsRequest_key = &s73R7
+var _FunctionsRequest_value = &seuUg
+
+var _FunctionsResponse = &sxJrC
+var _FunctionsResponse_key = &srqfF
+var _FunctionsResponse_value = &sKbeB
+
+var _GeneratedSceneMetadataMap = &sTiO3
+var _GeneratedSceneMetadataMap_key = &sKfxX
+var _GeneratedSceneMetadataMap_value = &sM9hW
+
+var _GroupType = &s1zLI
+
+var _Id = &stlYD
+
+var _IdOrArn = &sh5E8
+
+var _Integer = &saffA
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var InterpolationParameters = &sp8Xx
+var InterpolationParameters_interpolationType = &szjTI
+var InterpolationParameters_intervalInSeconds = &sD7PT
+
+var _InterpolationType = &s08eg
+
+var _IntervalInSeconds = &sEOO4
+
+var IotSiteWiseSourceConfiguration = &shotV
+var IotSiteWiseSourceConfiguration_filters = &sbO5J
+
+var IotSiteWiseSourceConfigurationFilter = &sXN6k
+var IotSiteWiseSourceConfigurationFilter_filterByAssetModel = &s6tWn
+var IotSiteWiseSourceConfigurationFilter_filterByAsset = &sYhAO
+
+var _IotSiteWiseSourceConfigurationFilters = &sBzKd
+var _IotSiteWiseSourceConfigurationFilters_member = &s8sOp
+
+var IotTwinMakerDestinationConfiguration = &sva4M
+var IotTwinMakerDestinationConfiguration_workspace = &sYQha
+
+var IotTwinMakerSourceConfiguration = &sGWIx
+var IotTwinMakerSourceConfiguration_workspace = &srnvv
+var IotTwinMakerSourceConfiguration_filters = &sdJnY
+
+var IotTwinMakerSourceConfigurationFilter = &sZMPA
+var IotTwinMakerSourceConfigurationFilter_filterByComponentType = &sjRtZ
+var IotTwinMakerSourceConfigurationFilter_filterByEntity = &sXAkO
+
+var _IotTwinMakerSourceConfigurationFilters = &soumI
+var _IotTwinMakerSourceConfigurationFilters_member = &sCf9F
+
+var _LambdaArn = &sFToF
+
+var LambdaFunction = &sMVw1
+var LambdaFunction_arn = &s5tEY
+
+var _LinkedService = &s9221
+
+var _LinkedServices = &seS4H
+var _LinkedServices_member = &sJ6TE
+
+var ListComponentTypesFilter = &s6Wi6
+var ListComponentTypesFilter_extendsFrom = &s8vce
+var ListComponentTypesFilter_namespace = &ssORQ
+var ListComponentTypesFilter_isAbstract = &sJLpy
+
+var _ListComponentTypesFilters = &sUyf9
+var _ListComponentTypesFilters_member = &syNN6
+
+var ListEntitiesFilter = &s6EjA
+var ListEntitiesFilter_parentEntityId = &sa6rq
+var ListEntitiesFilter_componentTypeId = &smcky
+var ListEntitiesFilter_externalId = &slDSd
+
+var _ListEntitiesFilters = &s2ZzI
+var _ListEntitiesFilters_member = &sKLwQ
+
+var ListMetadataTransferJobsFilter = &sULDx
+var ListMetadataTransferJobsFilter_workspaceId = &sG0ao
+var ListMetadataTransferJobsFilter_state = &scFUa
+
+var _ListMetadataTransferJobsFilters = &szNTQ
+var _ListMetadataTransferJobsFilters_member = &snlwL
+
+var _Long = &shAv0
+
+var _MaxResults = &sXYwW
+
+var MetadataTransferJobProgress = &stnnh
+var MetadataTransferJobProgress_totalCount = &sqKGu
+var MetadataTransferJobProgress_succeededCount = &s7mNn
+var MetadataTransferJobProgress_skippedCount = &sD8z3
+var MetadataTransferJobProgress_failedCount = &swbjo
+
+var _MetadataTransferJobState = &sSUxD
+
+var MetadataTransferJobStatus = &srRAW
+var MetadataTransferJobStatus_state = &sytG9
+var MetadataTransferJobStatus_error = &sg0ys
+var MetadataTransferJobStatus_queuedPosition = &sRuNN
+
+var _MetadataTransferJobSummaries = &s6Gd3
+var _MetadataTransferJobSummaries_member = &sIXso
+
+var MetadataTransferJobSummary = &sv8G0
+var MetadataTransferJobSummary_metadataTransferJobId = &sXLSD
+var MetadataTransferJobSummary_arn = &sOpKK
+var MetadataTransferJobSummary_creationDateTime = &sBilJ
+var MetadataTransferJobSummary_updateDateTime = &sNsw1
+var MetadataTransferJobSummary_status = &smpQu
+var MetadataTransferJobSummary_progress = &sduym
+
+var _Name = &sLDAO
+
+var _NextToken = &sEW8R
+
+var _Order = &sysqi
+
+var OrderBy = &sCQHc
+var OrderBy_order = &sKlqX
+var OrderBy_propertyName = &sHR27
+
+var _OrderByList = &svdzH
+var _OrderByList_member = &sO3bP
+
+var _OrderByTime = &s9a44
+
+var _ParentEntityId = &shxN8
+
+var ParentEntityUpdateRequest = &sBCYJ
+var ParentEntityUpdateRequest_updateType = &sEuNr
+var ParentEntityUpdateRequest_parentEntityId = &sD6vA
+
+var _ParentEntityUpdateType = &sQHyz
+
+var _PricingBundles = &szVYP
+var _PricingBundles_member = &s80sk
+
+var _PricingMode = &s8BL2
+
+var PricingPlan = &sG9vy
+var PricingPlan_billableEntityCount = &sWulx
+var PricingPlan_bundleInformation = &sIDHR
+var PricingPlan_effectiveDateTime = &sS1w7
+var PricingPlan_pricingMode = &skoFc
+var PricingPlan_updateDateTime = &sR40T
+var PricingPlan_updateReason = &sS5EA
+
+var _PricingTier = &siwdR
+
+var PropertyDefinitionRequest = &s96ZV
+var PropertyDefinitionRequest_dataType = &suPQW
+var PropertyDefinitionRequest_isRequiredInEntity = &sSvqr
+var PropertyDefinitionRequest_isExternalId = &sJDUE
+var PropertyDefinitionRequest_isStoredExternally = &svQ09
+var PropertyDefinitionRequest_isTimeSeries = &sfFWl
+var PropertyDefinitionRequest_defaultValue = &sItq2
+var PropertyDefinitionRequest_configuration = &s7E8A
+var PropertyDefinitionRequest_displayName = &sWvSb
+
+var PropertyDefinitionResponse = &ssaZ4
+var PropertyDefinitionResponse_dataType = &saUUB
+var PropertyDefinitionResponse_isTimeSeries = &s8WKK
+var PropertyDefinitionResponse_isRequiredInEntity = &sknR9
+var PropertyDefinitionResponse_isExternalId = &sDW1m
+var PropertyDefinitionResponse_isStoredExternally = &sdmbY
+var PropertyDefinitionResponse_isImported = &sVIeg
+var PropertyDefinitionResponse_isFinal = &sNNsu
+var PropertyDefinitionResponse_isInherited = &sVqiW
+var PropertyDefinitionResponse_defaultValue = &sFTWi
+var PropertyDefinitionResponse_configuration = &scaQe
+var PropertyDefinitionResponse_displayName = &syT8l
+
+var _PropertyDefinitionsRequest = &s6AaA
+var _PropertyDefinitionsRequest_key = &ssQnK
+var _PropertyDefinitionsRequest_value = &sCZPn
+
+var _PropertyDefinitionsResponse = &sFwrL
+var _PropertyDefinitionsResponse_key = &sxiV3
+var _PropertyDefinitionsResponse_value = &sNTsR
+
+var _PropertyDisplayName = &seaEt
+
+var PropertyFilter = &sj01C
+var PropertyFilter_propertyName = &sY92Z
+var PropertyFilter_operator = &sUK6F
+var PropertyFilter_value = &sCv99
+
+var _PropertyFilters = &sZTy1
+var _PropertyFilters_member = &s9oun
+
+var PropertyGroupRequest = &s3tEv
+var PropertyGroupRequest_groupType = &sU16w
+var PropertyGroupRequest_propertyNames = &srU8x
+
+var PropertyGroupResponse = &snKew
+var PropertyGroupResponse_groupType = &sHddI
+var PropertyGroupResponse_propertyNames = &sNv64
+var PropertyGroupResponse_isInherited = &s797w
+
+var _PropertyGroupsRequest = &sYWyW
+var _PropertyGroupsRequest_key = &shkmq
+var _PropertyGroupsRequest_value = &se5cn
+
+var _PropertyGroupsResponse = &sG0Eb
+var _PropertyGroupsResponse_key = &sMsA9
+var _PropertyGroupsResponse_value = &scrVl
+
+var _PropertyGroupUpdateType = &sVNLh
+
+var PropertyLatestValue = &sj57E
+var PropertyLatestValue_propertyReference = &sGXBq
+var PropertyLatestValue_propertyValue = &s45Jk
+
+var _PropertyLatestValueMap = &sIIAy
+var _PropertyLatestValueMap_key = &s0qIZ
+var _PropertyLatestValueMap_value = &sCms3
+
+var _PropertyNames = &sSZoO
+var _PropertyNames_member = &saU1r
+
+var PropertyRequest = &spB8W
+var PropertyRequest_definition = &sA5dA
+var PropertyRequest_value = &ssBrh
+var PropertyRequest_updateType = &s5RO3
+
+var _PropertyRequests = &sikLF
+var _PropertyRequests_key = &s1cAE
+var _PropertyRequests_value = &sVZzp
+
+var PropertyResponse = &stsmz
+var PropertyResponse_definition = &syD2O
+var PropertyResponse_value = &szFAn
+var PropertyResponse_areAllPropertyValuesReturned = &sxlKw
+
+var _PropertyResponses = &sW1Xa
+var _PropertyResponses_key = &sIxp1
+var _PropertyResponses_value = &sfZej
+
+var _PropertySummaries = &sPT7U
+var _PropertySummaries_member = &shrtI
+
+var PropertySummary = &sbowF
+var PropertySummary_definition = &sfdW5
+var PropertySummary_propertyName = &sJDmo
+var PropertySummary_value = &s0led
+var PropertySummary_areAllPropertyValuesReturned = &sSNAc
+
+var _PropertyTableValue = &s5Qct
+var _PropertyTableValue_key = &sD14a
+var _PropertyTableValue_value = &sKxvd
+
+var _PropertyUpdateType = &srMCc
+
+var PropertyValue = &sQV9C
+var PropertyValue_timestamp = &sO2WC
+var PropertyValue_value = &s2pTh
+var PropertyValue_time = &s8Ume
+
+var PropertyValueEntry = &sJNE2
+var PropertyValueEntry_entityPropertyReference = &s7bHL
+var PropertyValueEntry_propertyValues = &sUrFS
+
+var PropertyValueHistory = &sktAq
+var PropertyValueHistory_entityPropertyReference = &sWk7J
+var PropertyValueHistory_values = &s1IkZ
+
+var _PropertyValueList = &sMdlO
+var _PropertyValueList_member = &s9FDJ
+
+var _PropertyValues = &sRJES
+var _PropertyValues_member = &szoRO
+
+var _QueryResultValue = &soin1
+
+var _QueryServiceMaxResults = &sT9XI
+
+var _QueryStatement = &srSNF
+
+var QueryTimeoutException = &s61Kg
+var QueryTimeoutException_message = &ssMNG
+
+var Relationship = &sv3Mz
+var Relationship_targetComponentTypeId = &sDAhT
+var Relationship_relationshipType = &sQI1K
+
+var RelationshipValue = &sn1ip
+var RelationshipValue_targetEntityId = &snfDl
+var RelationshipValue_targetComponentName = &sHlv4
+
+var _RequiredProperties = &sdB9q
+var _RequiredProperties_member = &srF3d
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var _RoleArn = &sRsV6
+
+var Row = &s31yq
+var Row_rowData = &sUna9
+
+var _RowData = &skX8a
+var _RowData_member = &sAovd
+
+var _Rows = &secyg
+var _Rows_member = &sbMmp
+
+var S3DestinationConfiguration = &sxPup
+var S3DestinationConfiguration_location = &sgFga
+
+var _S3DestinationLocation = &siVj0
+
+var _S3Location = &sJu0v
+
+var S3SourceConfiguration = &s2vKD
+var S3SourceConfiguration_location = &sURkr
+
+var _S3SourceLocation = &sv0J0
+
+var _S3Url = &s3UjR
+
+var _SceneCapabilities = &sSW4b
+var _SceneCapabilities_member = &snua9
+
+var _SceneCapability = &sFK1j
+
+var SceneError = &skv3y
+var SceneError_code = &s1pjK
+var SceneError_message = &sLzoh
+
+var _SceneErrorCode = &s5dA7
+
+var _SceneMetadataMap = &s9kbE
+var _SceneMetadataMap_key = &ssYJE
+var _SceneMetadataMap_value = &sxoSa
+
+var _SceneMetadataValue = &sUwBA
+
+var _SceneSummaries = &sPZz2
+var _SceneSummaries_member = &svhw6
+
+var SceneSummary = &s8UhY
+var SceneSummary_sceneId = &shO7C
+var SceneSummary_contentLocation = &soafb
+var SceneSummary_arn = &seIKQ
+var SceneSummary_creationDateTime = &sQhzD
+var SceneSummary_updateDateTime = &si5Ln
+var SceneSummary_description = &ssb4F
+
+var _Scope = &svZO5
+
+var _SelectedPropertyList = &sxm9r
+var _SelectedPropertyList_member = &srkYK
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var _SiteWiseExternalId = &sizgr
+
+var SourceConfiguration = &sqn2n
+var SourceConfiguration_type = &stIGJ
+var SourceConfiguration_s3Configuration = &s56rH
+var SourceConfiguration_iotSiteWiseConfiguration = &s7PYh
+var SourceConfiguration_iotTwinMakerConfiguration = &sqmRi
+
+var _SourceConfigurations = &saHXl
+var _SourceConfigurations_member = &sVj12
+
+var _SourceType = &sUwJi
+
+var _State = &s6SLx
+
+var Status = &sc8Ol
+var Status_state = &sFcaY
+var Status_error = &s8uRD
+
+var _String = &sLdlk
+
+var _SyncJobState = &sLlrL
+
+var SyncJobStatus = &s7NvA
+var SyncJobStatus_state = &shvCc
+var SyncJobStatus_error = &suAKD
+
+var _SyncJobSummaries = &sVe8B
+var _SyncJobSummaries_member = &scq5N
+
+var SyncJobSummary = &sjAxG
+var SyncJobSummary_arn = &sgEz4
+var SyncJobSummary_workspaceId = &sKEK1
+var SyncJobSummary_syncSource = &sbIVf
+var SyncJobSummary_status = &s4n3w
+var SyncJobSummary_creationDateTime = &sxz6E
+var SyncJobSummary_updateDateTime = &solMh
+
+var SyncResourceFilter = &sSg75
+var SyncResourceFilter_state = &slLsV
+var SyncResourceFilter_resourceType = &sxxrJ
+var SyncResourceFilter_resourceId = &snxPg
+var SyncResourceFilter_externalId = &sSzwg
+
+var _SyncResourceFilters = &s3q5x
+var _SyncResourceFilters_member = &s3oJT
+
+var _SyncResourceState = &sSjKi
+
+var SyncResourceStatus = &sppvI
+var SyncResourceStatus_state = &sO2eZ
+var SyncResourceStatus_error = &selsG
+
+var _SyncResourceSummaries = &sxQXO
+var _SyncResourceSummaries_member = &snnmq
+
+var SyncResourceSummary = &sLGid
+var SyncResourceSummary_resourceType = &s7vsz
+var SyncResourceSummary_externalId = &scEak
+var SyncResourceSummary_resourceId = &sQRpT
+var SyncResourceSummary_status = &sMQ8q
+var SyncResourceSummary_updateDateTime = &s3CCV
+
+var _SyncResourceType = &sDL4S
+
+var _SyncSource = &sxWq7
+
+var TabularConditions = &spLCQ
+var TabularConditions_orderBy = &shLq2
+var TabularConditions_propertyFilters = &smOIE
+
+var _TabularPropertyValue = &s63tC
+var _TabularPropertyValue_member = &s0Kqi
+
+var _TabularPropertyValues = &sytdE
+var _TabularPropertyValues_member = &srCC5
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var _Time = &slmv1
+
+var _Timestamp = &snIVj
+
+var TooManyTagsException = &sMPOC
+var TooManyTagsException_message = &sj1Vo
+
+var _TwinMakerArn = &syx54
+
+var _Type = &sxmMB
+
+var _UpdateReason = &sMr02
+
+var _Uuid = &sSyfD
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var _Value = &s6R8s
+
+var _Values = &sWvtT
+var _Values_member = &s6rpK
+
+var _WorkspaceDeleteMessage = &sSUHD
+
+var _WorkspaceSummaries = &sxsKD
+var _WorkspaceSummaries_member = &saveD
+
+var WorkspaceSummary = &sZVbg
+var WorkspaceSummary_workspaceId = &sRV7a
+var WorkspaceSummary_arn = &su77j
+var WorkspaceSummary_description = &s7dim
+var WorkspaceSummary_linkedServices = &st0OC
+var WorkspaceSummary_creationDateTime = &stwOC
+var WorkspaceSummary_updateDateTime = &sJQ6d
+
+var BatchPutPropertyValuesRequest = &ssZpL
+var BatchPutPropertyValuesRequest_workspaceId = &s3SiZ
+var BatchPutPropertyValuesRequest_entries = &s2zps
+
+var BatchPutPropertyValuesResponse = &s6s1y
+var BatchPutPropertyValuesResponse_errorEntries = &sTtz0
+
+var CancelMetadataTransferJobRequest = &sQj1n
+var CancelMetadataTransferJobRequest_metadataTransferJobId = &sAiid
+
+var CancelMetadataTransferJobResponse = &s0R17
+var CancelMetadataTransferJobResponse_metadataTransferJobId = &sVYgB
+var CancelMetadataTransferJobResponse_arn = &sKNoR
+var CancelMetadataTransferJobResponse_updateDateTime = &sQ29Q
+var CancelMetadataTransferJobResponse_status = &sznN4
+var CancelMetadataTransferJobResponse_progress = &sGILg
+
+var CreateComponentTypeRequest = &sAJvc
+var CreateComponentTypeRequest_workspaceId = &sxKx3
+var CreateComponentTypeRequest_isSingleton = &sAOrg
+var CreateComponentTypeRequest_componentTypeId = &smOJO
+var CreateComponentTypeRequest_description = &sIp2x
+var CreateComponentTypeRequest_propertyDefinitions = &sozto
+var CreateComponentTypeRequest_extendsFrom = &sWBNe
+var CreateComponentTypeRequest_functions = &sUWQI
+var CreateComponentTypeRequest_tags = &sv0ob
+var CreateComponentTypeRequest_propertyGroups = &sOCWt
+var CreateComponentTypeRequest_componentTypeName = &sfIJD
+var CreateComponentTypeRequest_compositeComponentTypes = &szre9
+
+var CreateComponentTypeResponse = &sHAww
+var CreateComponentTypeResponse_arn = &sqWJR
+var CreateComponentTypeResponse_creationDateTime = &siWYn
+var CreateComponentTypeResponse_state = &scigc
+
+var CreateEntityRequest = &sE2EZ
+var CreateEntityRequest_workspaceId = &s3bT9
+var CreateEntityRequest_entityId = &sKos3
+var CreateEntityRequest_entityName = &si6iA
+var CreateEntityRequest_description = &s6Fhu
+var CreateEntityRequest_components = &s1Duv
+var CreateEntityRequest_compositeComponents = &s6KUs
+var CreateEntityRequest_parentEntityId = &sXgIK
+var CreateEntityRequest_tags = &sAxUe
+
+var CreateEntityResponse = &sDCzz
+var CreateEntityResponse_entityId = &smEVh
+var CreateEntityResponse_arn = &sfv8I
+var CreateEntityResponse_creationDateTime = &skeBo
+var CreateEntityResponse_state = &s9BtT
+
+var CreateMetadataTransferJobRequest = &syB8c
+var CreateMetadataTransferJobRequest_metadataTransferJobId = &sMzK0
+var CreateMetadataTransferJobRequest_description = &sWUsA
+var CreateMetadataTransferJobRequest_sources = &s47cj
+var CreateMetadataTransferJobRequest_destination = &sXbrV
+
+var CreateMetadataTransferJobResponse = &sMbRw
+var CreateMetadataTransferJobResponse_metadataTransferJobId = &ss397
+var CreateMetadataTransferJobResponse_arn = &sSGnH
+var CreateMetadataTransferJobResponse_creationDateTime = &sGgyf
+var CreateMetadataTransferJobResponse_status = &seVsu
+
+var CreateSceneRequest = &s26Q4
+var CreateSceneRequest_workspaceId = &sUTtS
+var CreateSceneRequest_sceneId = &sKaqm
+var CreateSceneRequest_contentLocation = &sU661
+var CreateSceneRequest_description = &stus3
+var CreateSceneRequest_capabilities = &sPu7w
+var CreateSceneRequest_tags = &s2uHA
+var CreateSceneRequest_sceneMetadata = &szVSA
+
+var CreateSceneResponse = &s8wAR
+var CreateSceneResponse_arn = &soxXW
+var CreateSceneResponse_creationDateTime = &s4MLU
+
+var CreateSyncJobRequest = &sWMM0
+var CreateSyncJobRequest_workspaceId = &sCipc
+var CreateSyncJobRequest_syncSource = &s7GO3
+var CreateSyncJobRequest_syncRole = &s0sDw
+var CreateSyncJobRequest_tags = &sjNjf
+
+var CreateSyncJobResponse = &sk7A1
+var CreateSyncJobResponse_arn = &sc5E5
+var CreateSyncJobResponse_creationDateTime = &sESVd
+var CreateSyncJobResponse_state = &sP57b
+
+var CreateWorkspaceRequest = &syDSc
+var CreateWorkspaceRequest_workspaceId = &s7rDJ
+var CreateWorkspaceRequest_description = &swm2T
+var CreateWorkspaceRequest_s3Location = &s5Dwh
+var CreateWorkspaceRequest_role = &syWaG
+var CreateWorkspaceRequest_tags = &saym4
+
+var CreateWorkspaceResponse = &sBqUB
+var CreateWorkspaceResponse_arn = &sL2zb
+var CreateWorkspaceResponse_creationDateTime = &snjcc
+
+var DeleteComponentTypeRequest = &s95jX
+var DeleteComponentTypeRequest_workspaceId = &sb2T1
+var DeleteComponentTypeRequest_componentTypeId = &slgGz
+
+var DeleteComponentTypeResponse = &sSgXc
+var DeleteComponentTypeResponse_state = &snlC4
+
+var DeleteEntityRequest = &sjTuM
+var DeleteEntityRequest_workspaceId = &scDGq
+var DeleteEntityRequest_entityId = &sYBxd
+var DeleteEntityRequest_isRecursive = &sszGG
+
+var DeleteEntityResponse = &sdAWi
+var DeleteEntityResponse_state = &sLQtw
+
+var DeleteSceneRequest = &sQLs3
+var DeleteSceneRequest_workspaceId = &s0YGZ
+var DeleteSceneRequest_sceneId = &sRdpq
+
+var DeleteSceneResponse = &sdHES
+
+var DeleteSyncJobRequest = &stteP
+var DeleteSyncJobRequest_workspaceId = &srJ7W
+var DeleteSyncJobRequest_syncSource = &sw4FZ
+
+var DeleteSyncJobResponse = &s5trZ
+var DeleteSyncJobResponse_state = &sDbSu
+
+var DeleteWorkspaceRequest = &sDISc
+var DeleteWorkspaceRequest_workspaceId = &skrJN
+
+var DeleteWorkspaceResponse = &sZI2x
+var DeleteWorkspaceResponse_message = &s0QOm
+
+var ExecuteQueryRequest = &s59G0
+var ExecuteQueryRequest_workspaceId = &sXt4U
+var ExecuteQueryRequest_queryStatement = &sxVFI
+var ExecuteQueryRequest_maxResults = &s27Nr
+var ExecuteQueryRequest_nextToken = &sJAJo
+
+var ExecuteQueryResponse = &sYCdB
+var ExecuteQueryResponse_columnDescriptions = &s9G7t
+var ExecuteQueryResponse_rows = &sgO4R
+var ExecuteQueryResponse_nextToken = &sioEF
+
+var GetComponentTypeRequest = &s2EIY
+var GetComponentTypeRequest_workspaceId = &svJ4J
+var GetComponentTypeRequest_componentTypeId = &sHpVb
+
+var GetComponentTypeResponse = &skNHn
+var GetComponentTypeResponse_workspaceId = &sCQMJ
+var GetComponentTypeResponse_isSingleton = &s5LD5
+var GetComponentTypeResponse_componentTypeId = &szNkf
+var GetComponentTypeResponse_description = &sSZjX
+var GetComponentTypeResponse_propertyDefinitions = &sKM9D
+var GetComponentTypeResponse_extendsFrom = &s3uHa
+var GetComponentTypeResponse_functions = &sfQ4F
+var GetComponentTypeResponse_creationDateTime = &sB10j
+var GetComponentTypeResponse_updateDateTime = &sbNw1
+var GetComponentTypeResponse_arn = &sTFmH
+var GetComponentTypeResponse_isAbstract = &sgmC0
+var GetComponentTypeResponse_isSchemaInitialized = &s1ZTB
+var GetComponentTypeResponse_status = &sjw3G
+var GetComponentTypeResponse_propertyGroups = &sRJkv
+var GetComponentTypeResponse_syncSource = &szcy6
+var GetComponentTypeResponse_componentTypeName = &shYGB
+var GetComponentTypeResponse_compositeComponentTypes = &sd3fM
+
+var GetEntityRequest = &s51Fk
+var GetEntityRequest_workspaceId = &skGnY
+var GetEntityRequest_entityId = &shFRO
+
+var GetEntityResponse = &sZ94y
+var GetEntityResponse_entityId = &sUrww
+var GetEntityResponse_entityName = &spv0n
+var GetEntityResponse_arn = &sqchr
+var GetEntityResponse_status = &s6YnJ
+var GetEntityResponse_workspaceId = &sWNKg
+var GetEntityResponse_description = &sq22z
+var GetEntityResponse_components = &sSqh6
+var GetEntityResponse_parentEntityId = &sM7Y6
+var GetEntityResponse_hasChildEntities = &scSxp
+var GetEntityResponse_creationDateTime = &sR10P
+var GetEntityResponse_updateDateTime = &swVLZ
+var GetEntityResponse_syncSource = &synvW
+var GetEntityResponse_areAllComponentsReturned = &suRic
+
+var GetMetadataTransferJobRequest = &sGHyf
+var GetMetadataTransferJobRequest_metadataTransferJobId = &sW8q8
+
+var GetMetadataTransferJobResponse = &sEj2X
+var GetMetadataTransferJobResponse_metadataTransferJobId = &sdujY
+var GetMetadataTransferJobResponse_arn = &syZ7J
+var GetMetadataTransferJobResponse_description = &sgiad
+var GetMetadataTransferJobResponse_sources = &sYJpq
+var GetMetadataTransferJobResponse_destination = &sIfef
+var GetMetadataTransferJobResponse_metadataTransferJobRole = &sCXAL
+var GetMetadataTransferJobResponse_reportUrl = &srCMx
+var GetMetadataTransferJobResponse_creationDateTime = &sEqu2
+var GetMetadataTransferJobResponse_updateDateTime = &s4Pzf
+var GetMetadataTransferJobResponse_status = &sSX7U
+var GetMetadataTransferJobResponse_progress = &sDTXf
+
+var GetPricingPlanRequest = &s2wQH
+
+var GetPricingPlanResponse = &sPhxm
+var GetPricingPlanResponse_currentPricingPlan = &sDycp
+var GetPricingPlanResponse_pendingPricingPlan = &seWDz
+
+var GetPropertyValueHistoryRequest = &s5eky
+var GetPropertyValueHistoryRequest_workspaceId = &sWezs
+var GetPropertyValueHistoryRequest_entityId = &sEWrD
+var GetPropertyValueHistoryRequest_componentName = &shXZm
+var GetPropertyValueHistoryRequest_componentPath = &s8dbK
+var GetPropertyValueHistoryRequest_componentTypeId = &sJedR
+var GetPropertyValueHistoryRequest_selectedProperties = &sjyc9
+var GetPropertyValueHistoryRequest_propertyFilters = &s5xNj
+var GetPropertyValueHistoryRequest_startDateTime = &sq8cr
+var GetPropertyValueHistoryRequest_endDateTime = &s4oSK
+var GetPropertyValueHistoryRequest_interpolation = &sy8f2
+var GetPropertyValueHistoryRequest_nextToken = &sWUEA
+var GetPropertyValueHistoryRequest_maxResults = &sI2Bc
+var GetPropertyValueHistoryRequest_orderByTime = &s8RUt
+var GetPropertyValueHistoryRequest_startTime = &s0j3B
+var GetPropertyValueHistoryRequest_endTime = &sVKqG
+
+var GetPropertyValueHistoryResponse = &sikt7
+var GetPropertyValueHistoryResponse_propertyValues = &s88De
+var GetPropertyValueHistoryResponse_nextToken = &sWYut
+
+var GetPropertyValueRequest = &sp6zJ
+var GetPropertyValueRequest_componentName = &swEET
+var GetPropertyValueRequest_componentPath = &sMUOy
+var GetPropertyValueRequest_componentTypeId = &scDEW
+var GetPropertyValueRequest_entityId = &sA8LQ
+var GetPropertyValueRequest_selectedProperties = &sWj0W
+var GetPropertyValueRequest_workspaceId = &sGr1g
+var GetPropertyValueRequest_maxResults = &sdM6i
+var GetPropertyValueRequest_nextToken = &sFXv2
+var GetPropertyValueRequest_propertyGroupName = &sFP8j
+var GetPropertyValueRequest_tabularConditions = &sUQ68
+
+var GetPropertyValueResponse = &saWbe
+var GetPropertyValueResponse_propertyValues = &sSbIm
+var GetPropertyValueResponse_nextToken = &sFSE0
+var GetPropertyValueResponse_tabularPropertyValues = &snlYQ
+
+var GetSceneRequest = &sWcUh
+var GetSceneRequest_workspaceId = &sO86G
+var GetSceneRequest_sceneId = &s2Lyf
+
+var GetSceneResponse = &s63T2
+var GetSceneResponse_workspaceId = &snc0N
+var GetSceneResponse_sceneId = &sADBD
+var GetSceneResponse_contentLocation = &svgaC
+var GetSceneResponse_arn = &sMaLf
+var GetSceneResponse_creationDateTime = &sNrMO
+var GetSceneResponse_updateDateTime = &sXu64
+var GetSceneResponse_description = &sDPlb
+var GetSceneResponse_capabilities = &sD1w6
+var GetSceneResponse_sceneMetadata = &sUt3Z
+var GetSceneResponse_generatedSceneMetadata = &s66zm
+var GetSceneResponse_error = &sAXU5
+
+var GetSyncJobRequest = &s1mnl
+var GetSyncJobRequest_syncSource = &skyFi
+var GetSyncJobRequest_workspaceId = &sm7ol
+
+var GetSyncJobResponse = &sGQ7u
+var GetSyncJobResponse_arn = &sbIlH
+var GetSyncJobResponse_workspaceId = &sO78H
+var GetSyncJobResponse_syncSource = &sj60e
+var GetSyncJobResponse_syncRole = &sIrVW
+var GetSyncJobResponse_status = &sEd7P
+var GetSyncJobResponse_creationDateTime = &sqy7t
+var GetSyncJobResponse_updateDateTime = &sEbFF
+
+var GetWorkspaceRequest = &ss5x1
+var GetWorkspaceRequest_workspaceId = &sNVRb
+
+var GetWorkspaceResponse = &sMssG
+var GetWorkspaceResponse_workspaceId = &sMOM7
+var GetWorkspaceResponse_arn = &sNAKk
+var GetWorkspaceResponse_description = &sDo9s
+var GetWorkspaceResponse_linkedServices = &snfhN
+var GetWorkspaceResponse_s3Location = &sDOsm
+var GetWorkspaceResponse_role = &sM1sJ
+var GetWorkspaceResponse_creationDateTime = &sNwfy
+var GetWorkspaceResponse_updateDateTime = &sa82O
+
+var ListComponentsRequest = &sG2yd
+var ListComponentsRequest_workspaceId = &svpWo
+var ListComponentsRequest_entityId = &s1ubH
+var ListComponentsRequest_componentPath = &snzvF
+var ListComponentsRequest_maxResults = &sAxon
+var ListComponentsRequest_nextToken = &s6dnY
+
+var ListComponentsResponse = &sBY3w
+var ListComponentsResponse_componentSummaries = &s4rYn
+var ListComponentsResponse_nextToken = &s4Q7Y
+
+var ListComponentTypesRequest = &s9dCN
+var ListComponentTypesRequest_workspaceId = &s0yWJ
+var ListComponentTypesRequest_filters = &sWnVL
+var ListComponentTypesRequest_nextToken = &sRysk
+var ListComponentTypesRequest_maxResults = &sE9gd
+
+var ListComponentTypesResponse = &smH1r
+var ListComponentTypesResponse_workspaceId = &stMsW
+var ListComponentTypesResponse_componentTypeSummaries = &smPCb
+var ListComponentTypesResponse_nextToken = &sFpKR
+var ListComponentTypesResponse_maxResults = &s6khq
+
+var ListEntitiesRequest = &s6WfM
+var ListEntitiesRequest_workspaceId = &ssUMA
+var ListEntitiesRequest_filters = &shzuv
+var ListEntitiesRequest_maxResults = &sKgOg
+var ListEntitiesRequest_nextToken = &sjNSH
+
+var ListEntitiesResponse = &srHoS
+var ListEntitiesResponse_entitySummaries = &sXJtN
+var ListEntitiesResponse_nextToken = &stcpX
+
+var ListMetadataTransferJobsRequest = &sV7EB
+var ListMetadataTransferJobsRequest_sourceType = &soNrw
+var ListMetadataTransferJobsRequest_destinationType = &sieIz
+var ListMetadataTransferJobsRequest_filters = &spIPj
+var ListMetadataTransferJobsRequest_nextToken = &snWkW
+var ListMetadataTransferJobsRequest_maxResults = &ss9uj
+
+var ListMetadataTransferJobsResponse = &sgio8
+var ListMetadataTransferJobsResponse_metadataTransferJobSummaries = &sXQSy
+var ListMetadataTransferJobsResponse_nextToken = &sQMts
+
+var ListPropertiesRequest = &ssVSa
+var ListPropertiesRequest_workspaceId = &s0ukq
+var ListPropertiesRequest_componentName = &smJsW
+var ListPropertiesRequest_componentPath = &spZKB
+var ListPropertiesRequest_entityId = &sp8Z0
+var ListPropertiesRequest_maxResults = &slslT
+var ListPropertiesRequest_nextToken = &sNgxX
+
+var ListPropertiesResponse = &s7WMN
+var ListPropertiesResponse_propertySummaries = &sETXo
+var ListPropertiesResponse_nextToken = &scgyJ
+
+var ListScenesRequest = &s2zRn
+var ListScenesRequest_workspaceId = &sFzmt
+var ListScenesRequest_maxResults = &sxnW9
+var ListScenesRequest_nextToken = &sFQZg
+
+var ListScenesResponse = &sgAv9
+var ListScenesResponse_sceneSummaries = &sY24m
+var ListScenesResponse_nextToken = &sRGNC
+
+var ListSyncJobsRequest = &swr7i
+var ListSyncJobsRequest_workspaceId = &skC8v
+var ListSyncJobsRequest_maxResults = &s03iX
+var ListSyncJobsRequest_nextToken = &s77nt
+
+var ListSyncJobsResponse = &sJLxg
+var ListSyncJobsResponse_syncJobSummaries = &sy3I6
+var ListSyncJobsResponse_nextToken = &sF68J
+
+var ListSyncResourcesRequest = &sxyVX
+var ListSyncResourcesRequest_workspaceId = &sM94n
+var ListSyncResourcesRequest_syncSource = &sJX4r
+var ListSyncResourcesRequest_filters = &seSom
+var ListSyncResourcesRequest_maxResults = &sZJIM
+var ListSyncResourcesRequest_nextToken = &suent
+
+var ListSyncResourcesResponse = &s6nzg
+var ListSyncResourcesResponse_syncResources = &sHIIo
+var ListSyncResourcesResponse_nextToken = &sZmVe
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceARN = &sgkcz
+var ListTagsForResourceRequest_maxResults = &sWiXI
+var ListTagsForResourceRequest_nextToken = &sIE1J
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+var ListTagsForResourceResponse_nextToken = &sMg7Z
+
+var ListWorkspacesRequest = &sm7Fb
+var ListWorkspacesRequest_maxResults = &sAyfc
+var ListWorkspacesRequest_nextToken = &sUU31
+
+var ListWorkspacesResponse = &s7cXO
+var ListWorkspacesResponse_workspaceSummaries = &sufma
+var ListWorkspacesResponse_nextToken = &s9KIi
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceARN = &sJEGj
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceARN = &szRKm
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateComponentTypeRequest = &sbf1G
+var UpdateComponentTypeRequest_workspaceId = &sDxb5
+var UpdateComponentTypeRequest_isSingleton = &sKtax
+var UpdateComponentTypeRequest_componentTypeId = &s2qBv
+var UpdateComponentTypeRequest_description = &sW9JI
+var UpdateComponentTypeRequest_propertyDefinitions = &sGdNT
+var UpdateComponentTypeRequest_extendsFrom = &snvrL
+var UpdateComponentTypeRequest_functions = &sPYcg
+var UpdateComponentTypeRequest_propertyGroups = &sSDFZ
+var UpdateComponentTypeRequest_componentTypeName = &sLIll
+var UpdateComponentTypeRequest_compositeComponentTypes = &s8u6o
+
+var UpdateComponentTypeResponse = &scyyl
+var UpdateComponentTypeResponse_workspaceId = &szCAq
+var UpdateComponentTypeResponse_arn = &snMYs
+var UpdateComponentTypeResponse_componentTypeId = &sS1u0
+var UpdateComponentTypeResponse_state = &s6dCG
+
+var UpdateEntityRequest = &sr865
+var UpdateEntityRequest_workspaceId = &sYOQL
+var UpdateEntityRequest_entityId = &sA5uG
+var UpdateEntityRequest_entityName = &sDR0n
+var UpdateEntityRequest_description = &swMre
+var UpdateEntityRequest_componentUpdates = &sB0UC
+var UpdateEntityRequest_compositeComponentUpdates = &sUDri
+var UpdateEntityRequest_parentEntityUpdate = &sBMgj
+
+var UpdateEntityResponse = &spjGB
+var UpdateEntityResponse_updateDateTime = &s5H04
+var UpdateEntityResponse_state = &shpBi
+
+var UpdatePricingPlanRequest = &s9qmp
+var UpdatePricingPlanRequest_pricingMode = &sNY6G
+var UpdatePricingPlanRequest_bundleNames = &sk86S
+
+var UpdatePricingPlanResponse = &sB3Wk
+var UpdatePricingPlanResponse_currentPricingPlan = &smQEk
+var UpdatePricingPlanResponse_pendingPricingPlan = &sDVot
+
+var UpdateSceneRequest = &sxKbF
+var UpdateSceneRequest_workspaceId = &sUnXJ
+var UpdateSceneRequest_sceneId = &szQMj
+var UpdateSceneRequest_contentLocation = &syKYa
+var UpdateSceneRequest_description = &sFXko
+var UpdateSceneRequest_capabilities = &s6PEG
+var UpdateSceneRequest_sceneMetadata = &soIr2
+
+var UpdateSceneResponse = &sJYYV
+var UpdateSceneResponse_updateDateTime = &slHDM
+
+var UpdateWorkspaceRequest = &s3850
+var UpdateWorkspaceRequest_workspaceId = &sYczY
+var UpdateWorkspaceRequest_description = &sb3FD
+var UpdateWorkspaceRequest_role = &sam7Z
+var UpdateWorkspaceRequest_s3Location = &su2BE
+
+var UpdateWorkspaceResponse = &sxkNI
+var UpdateWorkspaceResponse_updateDateTime = &sGw2Y
+
+var AWSIoTTwinMaker = &smithy.ServiceSchema{Schema: &svVgg, Version: "2021-11-29"}

@@ -68,6 +68,14 @@ type UpdateTestCaseInput struct {
 	// validation of the content.
 	Status types.TestCaseStatus
 
+	// The configuration of an AI-driven synthetic customer that you use to simulate
+	// the customer side of the test. If you specify this parameter, it replaces your
+	// entire existing configuration. If you omit it, Amazon Connect keeps your
+	// existing configuration. If you set Enabled to true and the test case status to
+	// PUBLISHED , you must provide a Persona with a Name , and a Scenario with a Name
+	// , Goal , and ExpectedOutcome .
+	SyntheticCustomerConfiguration *types.SyntheticCustomerConfiguration
+
 	noSmithyDocumentSerde
 }
 
@@ -106,6 +114,11 @@ func (v *UpdateTestCaseInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Status != "" {
 		s.WriteString(schemas.UpdateTestCaseRequest_Status, string(v.Status))
+	}
+	if v.SyntheticCustomerConfiguration != nil {
+		s.WriteStruct(schemas.UpdateTestCaseRequest_SyntheticCustomerConfiguration)
+		v.SyntheticCustomerConfiguration.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.TestCaseId != nil {
 		s.WriteString(schemas.UpdateTestCaseRequest_TestCaseId, *v.TestCaseId)

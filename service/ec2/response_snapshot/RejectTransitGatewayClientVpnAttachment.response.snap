@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<RejectTransitGatewayClientVpnAttachmentResponse><transitGatewayClientVpnAttachment><clientVpnEndpointId>__ClientVpnEndpointId__</clientVpnEndpointId><clientVpnOwnerId>__ClientVpnOwnerId__</clientVpnOwnerId><creationTime>__CreationTime__</creationTime><state>pending-acceptance</state><transitGatewayAttachmentId>__TransitGatewayAttachmentId__</transitGatewayAttachmentId><transitGatewayId>__TransitGatewayId__</transitGatewayId></transitGatewayClientVpnAttachment></RejectTransitGatewayClientVpnAttachmentResponse>

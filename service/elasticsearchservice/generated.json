@@ -55,6 +55,7 @@
         "api_op_RemoveTags.go",
         "api_op_RevokeVpcEndpointAccess.go",
         "api_op_StartElasticsearchServiceSoftwareUpdate.go",
+        "api_op_UpdateClone.go",
         "api_op_UpdateElasticsearchDomainConfig.go",
         "api_op_UpdatePackage.go",
         "api_op_UpdateVpcEndpoint.go",
@@ -80,9 +81,10 @@
         "types/enums.go",
         "types/errors.go",
         "types/types.go",
+        "types/types_exported_test.go",
         "validators.go"
     ],
-    "go": "1.24",
+    "go": "1.25",
     "module": "github.com/aws/aws-sdk-go-v2/service/elasticsearchservice",
     "unstable": false
 }

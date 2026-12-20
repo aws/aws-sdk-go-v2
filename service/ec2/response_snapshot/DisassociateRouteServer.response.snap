@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DisassociateRouteServerResponse><routeServerAssociation><routeServerId>__RouteServerId__</routeServerId><state>associating</state><vpcId>__VpcId__</vpcId></routeServerAssociation></DisassociateRouteServerResponse>

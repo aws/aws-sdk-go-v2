@@ -105,7 +105,7 @@ func (v *AccountPolicy) Deserialize(d smithy.ShapeDeserializer) error {
 
 // This object defines one key that will be added with the [addKeys] processor.
 //
-// [addKeys]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-addKey
+// [addKeys]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-addKeys
 type AddKeyEntry struct {
 
 	// The key of the new entry to be added to the log event
@@ -163,7 +163,7 @@ func (v *AddKeyEntry) Deserialize(d smithy.ShapeDeserializer) error {
 // For more information about this processor including examples, see [addKeys] in the
 // CloudWatch Logs User Guide.
 //
-// [addKeys]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-addKeys
+// [addKeys]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-addKeys
 type AddKeys struct {
 
 	// An array of objects, where each object contains the information about one key
@@ -182,7 +182,9 @@ func (v *AddKeys) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AddKeys) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAddKeyEntries(s, schemas.AddKeys_entries, v.Entries)
+	if v.Entries != nil {
+		serializeAddKeyEntries(s, schemas.AddKeys_entries, v.Entries)
+	}
 }
 func (v *AddKeys) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AddKeys, func(s *smithy.Schema) error {
@@ -219,7 +221,9 @@ func (v *AggregateLogGroupSummary) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AggregateLogGroupSummary) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeGroupingIdentifiers(s, schemas.AggregateLogGroupSummary_groupingIdentifiers, v.GroupingIdentifiers)
+	if v.GroupingIdentifiers != nil {
+		serializeGroupingIdentifiers(s, schemas.AggregateLogGroupSummary_groupingIdentifiers, v.GroupingIdentifiers)
+	}
 	if v.LogGroupCount != nil {
 		s.WriteInt32(schemas.AggregateLogGroupSummary_logGroupCount, *v.LogGroupCount)
 	}
@@ -376,13 +380,19 @@ func (v *Anomaly) SerializeMembers(s smithy.ShapeSerializer) {
 		s.WriteString(schemas.Anomaly_description, *v.Description)
 	}
 	s.WriteInt64(schemas.Anomaly_firstSeen, v.FirstSeen)
-	serializeHistogram(s, schemas.Anomaly_histogram, v.Histogram)
+	if v.Histogram != nil {
+		serializeHistogram(s, schemas.Anomaly_histogram, v.Histogram)
+	}
 	if v.IsPatternLevelSuppression != nil {
 		s.WriteBool(schemas.Anomaly_isPatternLevelSuppression, *v.IsPatternLevelSuppression)
 	}
 	s.WriteInt64(schemas.Anomaly_lastSeen, v.LastSeen)
-	serializeLogGroupArnList(s, schemas.Anomaly_logGroupArnList, v.LogGroupArnList)
-	serializeLogSamples(s, schemas.Anomaly_logSamples, v.LogSamples)
+	if v.LogGroupArnList != nil {
+		serializeLogGroupArnList(s, schemas.Anomaly_logGroupArnList, v.LogGroupArnList)
+	}
+	if v.LogSamples != nil {
+		serializeLogSamples(s, schemas.Anomaly_logSamples, v.LogSamples)
+	}
 	if v.PatternId != nil {
 		s.WriteString(schemas.Anomaly_patternId, *v.PatternId)
 	}
@@ -392,7 +402,9 @@ func (v *Anomaly) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.PatternString != nil {
 		s.WriteString(schemas.Anomaly_patternString, *v.PatternString)
 	}
-	serializePatternTokens(s, schemas.Anomaly_patternTokens, v.PatternTokens)
+	if v.PatternTokens != nil {
+		serializePatternTokens(s, schemas.Anomaly_patternTokens, v.PatternTokens)
+	}
 	if v.Priority != nil {
 		s.WriteString(schemas.Anomaly_priority, *v.Priority)
 	}
@@ -548,7 +560,9 @@ func (v *AnomalyDetector) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LastModifiedTimeStamp != 0 {
 		s.WriteInt64(schemas.AnomalyDetector_lastModifiedTimeStamp, v.LastModifiedTimeStamp)
 	}
-	serializeLogGroupArnList(s, schemas.AnomalyDetector_logGroupArnList, v.LogGroupArnList)
+	if v.LogGroupArnList != nil {
+		serializeLogGroupArnList(s, schemas.AnomalyDetector_logGroupArnList, v.LogGroupArnList)
+	}
 }
 func (v *AnomalyDetector) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AnomalyDetector, func(s *smithy.Schema) error {
@@ -588,6 +602,86 @@ func (v *AnomalyDetector) Deserialize(d smithy.ShapeDeserializer) error {
 			return d.ReadInt64(schemas.AnomalyDetector_lastModifiedTimeStamp, &v.LastModifiedTimeStamp)
 		case schemas.AnomalyDetector_logGroupArnList:
 			return deserializeLogGroupArnList(d, schemas.AnomalyDetector_logGroupArnList, &v.LogGroupArnList)
+		}
+		return nil
+	})
+}
+
+// Sends the secret value in the header named by headerName , for example
+// x-api-key: secret-value .
+type ApiKeyAuthentication struct {
+
+	// The name of the HTTP header that carries the API key. The name can't start with
+	// x-amz- or proxy- .
+	//
+	// This member is required.
+	HeaderName *string
+
+	// The ARN of the Secrets Manager secret whose value is the API key, exactly as
+	// the endpoint expects it.
+	//
+	// This member is required.
+	SecretArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ApiKeyAuthentication) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ApiKeyAuthentication)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ApiKeyAuthentication) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HeaderName != nil {
+		s.WriteString(schemas.ApiKeyAuthentication_headerName, *v.HeaderName)
+	}
+	if v.SecretArn != nil {
+		s.WriteString(schemas.ApiKeyAuthentication_secretArn, *v.SecretArn)
+	}
+}
+func (v *ApiKeyAuthentication) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ApiKeyAuthentication, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ApiKeyAuthentication_headerName:
+			v.HeaderName = new(string)
+			return d.ReadString(schemas.ApiKeyAuthentication_headerName, v.HeaderName)
+		case schemas.ApiKeyAuthentication_secretArn:
+			v.SecretArn = new(string)
+			return d.ReadString(schemas.ApiKeyAuthentication_secretArn, v.SecretArn)
+		}
+		return nil
+	})
+}
+
+// Sends Authorization: Bearer secret-value .
+type BearerTokenAuthentication struct {
+
+	// The ARN of the Secrets Manager secret whose value is the bearer token.
+	//
+	// This member is required.
+	SecretArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *BearerTokenAuthentication) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BearerTokenAuthentication)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BearerTokenAuthentication) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SecretArn != nil {
+		s.WriteString(schemas.BearerTokenAuthentication_secretArn, *v.SecretArn)
+	}
+}
+func (v *BearerTokenAuthentication) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BearerTokenAuthentication, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BearerTokenAuthentication_secretArn:
+			v.SecretArn = new(string)
+			return d.ReadString(schemas.BearerTokenAuthentication_secretArn, v.SecretArn)
 		}
 		return nil
 	})
@@ -672,10 +766,18 @@ func (v *ConfigurationTemplate) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AllowedActionForAllowVendedLogsDeliveryForResource != nil {
 		s.WriteString(schemas.ConfigurationTemplate_allowedActionForAllowVendedLogsDeliveryForResource, *v.AllowedActionForAllowVendedLogsDeliveryForResource)
 	}
-	serializeAllowedFieldDelimiters(s, schemas.ConfigurationTemplate_allowedFieldDelimiters, v.AllowedFieldDelimiters)
-	serializeAllowedFields(s, schemas.ConfigurationTemplate_allowedFields, v.AllowedFields)
-	serializeOutputFormats(s, schemas.ConfigurationTemplate_allowedOutputFormats, v.AllowedOutputFormats)
-	serializeRecordFields(s, schemas.ConfigurationTemplate_allowedSuffixPathFields, v.AllowedSuffixPathFields)
+	if v.AllowedFieldDelimiters != nil {
+		serializeAllowedFieldDelimiters(s, schemas.ConfigurationTemplate_allowedFieldDelimiters, v.AllowedFieldDelimiters)
+	}
+	if v.AllowedFields != nil {
+		serializeAllowedFields(s, schemas.ConfigurationTemplate_allowedFields, v.AllowedFields)
+	}
+	if v.AllowedOutputFormats != nil {
+		serializeOutputFormats(s, schemas.ConfigurationTemplate_allowedOutputFormats, v.AllowedOutputFormats)
+	}
+	if v.AllowedSuffixPathFields != nil {
+		serializeRecordFields(s, schemas.ConfigurationTemplate_allowedSuffixPathFields, v.AllowedSuffixPathFields)
+	}
 	if v.DefaultDeliveryConfigValues != nil {
 		s.WriteStruct(schemas.ConfigurationTemplate_defaultDeliveryConfigValues)
 		v.DefaultDeliveryConfigValues.SerializeMembers(s)
@@ -684,7 +786,9 @@ func (v *ConfigurationTemplate) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DeliveryDestinationType != "" {
 		s.WriteString(schemas.ConfigurationTemplate_deliveryDestinationType, string(v.DeliveryDestinationType))
 	}
-	serializeDeliverySourceConfigurationSchemas(s, schemas.ConfigurationTemplate_deliverySourceConfiguration, v.DeliverySourceConfiguration)
+	if v.DeliverySourceConfiguration != nil {
+		serializeDeliverySourceConfigurationSchemas(s, schemas.ConfigurationTemplate_deliverySourceConfiguration, v.DeliverySourceConfiguration)
+	}
 	if v.LogType != nil {
 		s.WriteString(schemas.ConfigurationTemplate_logType, *v.LogType)
 	}
@@ -780,7 +884,9 @@ func (v *ConfigurationTemplateDeliveryConfigValues) SerializeMembers(s smithy.Sh
 	if v.FieldDelimiter != nil {
 		s.WriteString(schemas.ConfigurationTemplateDeliveryConfigValues_fieldDelimiter, *v.FieldDelimiter)
 	}
-	serializeRecordFields(s, schemas.ConfigurationTemplateDeliveryConfigValues_recordFields, v.RecordFields)
+	if v.RecordFields != nil {
+		serializeRecordFields(s, schemas.ConfigurationTemplateDeliveryConfigValues_recordFields, v.RecordFields)
+	}
 	if v.S3DeliveryConfiguration != nil {
 		s.WriteStruct(schemas.ConfigurationTemplateDeliveryConfigValues_s3DeliveryConfiguration)
 		v.S3DeliveryConfiguration.SerializeMembers(s)
@@ -811,7 +917,7 @@ func (v *ConfigurationTemplateDeliveryConfigValues) Deserialize(d smithy.ShapeDe
 // For more information about this processor including examples, see [copyValue] in the
 // CloudWatch Logs User Guide.
 //
-// [copyValue]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-copyValue
+// [copyValue]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-copyValue
 type CopyValue struct {
 
 	// An array of CopyValueEntry objects, where each object contains the information
@@ -830,7 +936,9 @@ func (v *CopyValue) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CopyValue) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCopyValueEntries(s, schemas.CopyValue_entries, v.Entries)
+	if v.Entries != nil {
+		serializeCopyValueEntries(s, schemas.CopyValue_entries, v.Entries)
+	}
 }
 func (v *CopyValue) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CopyValue, func(s *smithy.Schema) error {
@@ -844,7 +952,7 @@ func (v *CopyValue) Deserialize(d smithy.ShapeDeserializer) error {
 
 // This object defines one value to be copied with the [copyValue] processor.
 //
-// [copyValue]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-copoyValue
+// [copyValue]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-copyValue
 type CopyValueEntry struct {
 
 	// The key to copy.
@@ -903,7 +1011,7 @@ func (v *CopyValueEntry) Deserialize(d smithy.ShapeDeserializer) error {
 // For more information about this processor including examples, see [csv] in the
 // CloudWatch Logs User Guide.
 //
-// [csv]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-csv
+// [csv]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-csv
 type CSV struct {
 
 	// An array of names to use for the columns in the transformed log event.
@@ -938,7 +1046,9 @@ func (v *CSV) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CSV) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeColumns(s, schemas.CSV_columns, v.Columns)
+	if v.Columns != nil {
+		serializeColumns(s, schemas.CSV_columns, v.Columns)
+	}
 	if v.Delimiter != nil {
 		s.WriteString(schemas.CSV_delimiter, *v.Delimiter)
 	}
@@ -1065,7 +1175,7 @@ func (v *DataSourceFilter) Deserialize(d smithy.ShapeDeserializer) error {
 // For more information about this processor including examples, see [datetimeConverter] in the
 // CloudWatch Logs User Guide.
 //
-// [datetimeConverter]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-datetimeConverter
+// [datetimeConverter]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Datatype.html#CloudWatch-Logs-Transformation-datetimeConverter
 type DateTimeConverter struct {
 
 	// A list of patterns to match against the source field.
@@ -1113,7 +1223,9 @@ func (v *DateTimeConverter) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Locale != nil {
 		s.WriteString(schemas.DateTimeConverter_locale, *v.Locale)
 	}
-	serializeMatchPatterns(s, schemas.DateTimeConverter_matchPatterns, v.MatchPatterns)
+	if v.MatchPatterns != nil {
+		serializeMatchPatterns(s, schemas.DateTimeConverter_matchPatterns, v.MatchPatterns)
+	}
 	if v.Source != nil {
 		s.WriteString(schemas.DateTimeConverter_source, *v.Source)
 	}
@@ -1164,7 +1276,7 @@ func (v *DateTimeConverter) Deserialize(d smithy.ShapeDeserializer) error {
 // For more information about this processor including examples, see [deleteKeys] in the
 // CloudWatch Logs User Guide.
 //
-// [deleteKeys]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-deleteKeys
+// [deleteKeys]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-deleteKeys
 type DeleteKeys struct {
 
 	// The list of keys to delete.
@@ -1182,7 +1294,9 @@ func (v *DeleteKeys) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DeleteKeys) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeDeleteWithKeys(s, schemas.DeleteKeys_withKeys, v.WithKeys)
+	if v.WithKeys != nil {
+		serializeDeleteWithKeys(s, schemas.DeleteKeys_withKeys, v.WithKeys)
+	}
 }
 func (v *DeleteKeys) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DeleteKeys, func(s *smithy.Schema) error {
@@ -1265,13 +1379,17 @@ func (v *Delivery) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Id != nil {
 		s.WriteString(schemas.Delivery_id, *v.Id)
 	}
-	serializeRecordFields(s, schemas.Delivery_recordFields, v.RecordFields)
+	if v.RecordFields != nil {
+		serializeRecordFields(s, schemas.Delivery_recordFields, v.RecordFields)
+	}
 	if v.S3DeliveryConfiguration != nil {
 		s.WriteStruct(schemas.Delivery_s3DeliveryConfiguration)
 		v.S3DeliveryConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTags(s, schemas.Delivery_tags, v.Tags)
+	if v.Tags != nil {
+		serializeTags(s, schemas.Delivery_tags, v.Tags)
+	}
 }
 func (v *Delivery) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Delivery, func(s *smithy.Schema) error {
@@ -1359,6 +1477,11 @@ type DeliveryDestination struct {
 	// The format of the logs that are sent to this delivery destination.
 	OutputFormat OutputFormat
 
+	// The ARN of the IAM role that CloudWatch Logs assumes to deliver to this
+	// delivery destination. This field is present only for X-Ray trace delivery
+	// destinations that were created with a role.
+	RoleArn *string
+
 	// The tags that have been assigned to this delivery destination.
 	Tags map[string]string
 
@@ -1389,7 +1512,12 @@ func (v *DeliveryDestination) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.OutputFormat != "" {
 		s.WriteString(schemas.DeliveryDestination_outputFormat, string(v.OutputFormat))
 	}
-	serializeTags(s, schemas.DeliveryDestination_tags, v.Tags)
+	if v.RoleArn != nil {
+		s.WriteString(schemas.DeliveryDestination_roleArn, *v.RoleArn)
+	}
+	if v.Tags != nil {
+		serializeTags(s, schemas.DeliveryDestination_tags, v.Tags)
+	}
 }
 func (v *DeliveryDestination) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DeliveryDestination, func(s *smithy.Schema) error {
@@ -1417,6 +1545,9 @@ func (v *DeliveryDestination) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.OutputFormat = OutputFormat(ev)
 			return nil
+		case schemas.DeliveryDestination_roleArn:
+			v.RoleArn = new(string)
+			return d.ReadString(schemas.DeliveryDestination_roleArn, v.RoleArn)
 		case schemas.DeliveryDestination_tags:
 			return deserializeTags(d, schemas.DeliveryDestination_tags, &v.Tags)
 		}
@@ -1541,14 +1672,18 @@ func (v *DeliverySource) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Arn != nil {
 		s.WriteString(schemas.DeliverySource_arn, *v.Arn)
 	}
-	serializeDeliverySourceConfiguration(s, schemas.DeliverySource_deliverySourceConfiguration, v.DeliverySourceConfiguration)
+	if v.DeliverySourceConfiguration != nil {
+		serializeDeliverySourceConfiguration(s, schemas.DeliverySource_deliverySourceConfiguration, v.DeliverySourceConfiguration)
+	}
 	if v.LogType != nil {
 		s.WriteString(schemas.DeliverySource_logType, *v.LogType)
 	}
 	if v.Name != nil {
 		s.WriteString(schemas.DeliverySource_name, *v.Name)
 	}
-	serializeResourceArns(s, schemas.DeliverySource_resourceArns, v.ResourceArns)
+	if v.ResourceArns != nil {
+		serializeResourceArns(s, schemas.DeliverySource_resourceArns, v.ResourceArns)
+	}
 	if v.Service != nil {
 		s.WriteString(schemas.DeliverySource_service, *v.Service)
 	}
@@ -1558,7 +1693,9 @@ func (v *DeliverySource) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.StatusReason != "" {
 		s.WriteString(schemas.DeliverySource_statusReason, string(v.StatusReason))
 	}
-	serializeTags(s, schemas.DeliverySource_tags, v.Tags)
+	if v.Tags != nil {
+		serializeTags(s, schemas.DeliverySource_tags, v.Tags)
+	}
 }
 func (v *DeliverySource) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DeliverySource, func(s *smithy.Schema) error {
@@ -1657,7 +1794,9 @@ func (v *DeliverySourceConfigurationSchema) SerializeMembers(s smithy.ShapeSeria
 	if v.MinValue != nil {
 		s.WriteFloat64(schemas.DeliverySourceConfigurationSchema_minValue, *v.MinValue)
 	}
-	serializeDeliverySourceConfigurationSupportedValues(s, schemas.DeliverySourceConfigurationSchema_supportedValues, v.SupportedValues)
+	if v.SupportedValues != nil {
+		serializeDeliverySourceConfigurationSupportedValues(s, schemas.DeliverySourceConfigurationSchema_supportedValues, v.SupportedValues)
+	}
 	if v.ValueType != "" {
 		s.WriteString(schemas.DeliverySourceConfigurationSchema_valueType, string(v.ValueType))
 	}
@@ -1817,6 +1956,86 @@ func (v *DestinationConfiguration) Deserialize(d smithy.ShapeDeserializer) error
 	})
 }
 
+// Contains the estimated impact of creating, updating, or deleting an
+// account-level retention policy. The analysis compares the effective retention
+// period of each log group, which accounts for all account-level retention
+// policies that apply to it, before and after the change. Log groups in the
+// Delivery class are not included.
+type DryRunResult struct {
+
+	// The number of log groups whose effective retention period would become shorter.
+	DecreasedRetentionLogGroupCount int32
+
+	// The number of log groups in the scope of the policy that could not be analyzed.
+	// These log groups are not included in totalMatchedLogGroups .
+	FailedAnalysisCount int32
+
+	// The number of log groups whose effective retention period would become longer.
+	IncreasedRetentionLogGroupCount int32
+
+	// Up to 20 log groups in the scope of the policy, sorted by stored bytes in
+	// descending order. This list can include log groups whose effective retention
+	// period would not change.
+	TopLogGroupsImpacted []LogGroupImpact
+
+	// The number of log groups in the scope of the policy that were analyzed. This
+	// value is the sum of increasedRetentionLogGroupCount ,
+	// decreasedRetentionLogGroupCount , and unchangedRetentionLogGroupCount , and does
+	// not include log groups that could not be analyzed.
+	TotalMatchedLogGroups int32
+
+	// The number of log groups whose effective retention period would not change.
+	UnchangedRetentionLogGroupCount int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *DryRunResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DryRunResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DryRunResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DecreasedRetentionLogGroupCount != 0 {
+		s.WriteInt32(schemas.DryRunResult_decreasedRetentionLogGroupCount, v.DecreasedRetentionLogGroupCount)
+	}
+	if v.FailedAnalysisCount != 0 {
+		s.WriteInt32(schemas.DryRunResult_failedAnalysisCount, v.FailedAnalysisCount)
+	}
+	if v.IncreasedRetentionLogGroupCount != 0 {
+		s.WriteInt32(schemas.DryRunResult_increasedRetentionLogGroupCount, v.IncreasedRetentionLogGroupCount)
+	}
+	if v.TopLogGroupsImpacted != nil {
+		serializeLogGroupImpacts(s, schemas.DryRunResult_topLogGroupsImpacted, v.TopLogGroupsImpacted)
+	}
+	if v.TotalMatchedLogGroups != 0 {
+		s.WriteInt32(schemas.DryRunResult_totalMatchedLogGroups, v.TotalMatchedLogGroups)
+	}
+	if v.UnchangedRetentionLogGroupCount != 0 {
+		s.WriteInt32(schemas.DryRunResult_unchangedRetentionLogGroupCount, v.UnchangedRetentionLogGroupCount)
+	}
+}
+func (v *DryRunResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DryRunResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DryRunResult_decreasedRetentionLogGroupCount:
+			return d.ReadInt32(schemas.DryRunResult_decreasedRetentionLogGroupCount, &v.DecreasedRetentionLogGroupCount)
+		case schemas.DryRunResult_failedAnalysisCount:
+			return d.ReadInt32(schemas.DryRunResult_failedAnalysisCount, &v.FailedAnalysisCount)
+		case schemas.DryRunResult_increasedRetentionLogGroupCount:
+			return d.ReadInt32(schemas.DryRunResult_increasedRetentionLogGroupCount, &v.IncreasedRetentionLogGroupCount)
+		case schemas.DryRunResult_topLogGroupsImpacted:
+			return deserializeLogGroupImpacts(d, schemas.DryRunResult_topLogGroupsImpacted, &v.TopLogGroupsImpacted)
+		case schemas.DryRunResult_totalMatchedLogGroups:
+			return d.ReadInt32(schemas.DryRunResult_totalMatchedLogGroups, &v.TotalMatchedLogGroups)
+		case schemas.DryRunResult_unchangedRetentionLogGroupCount:
+			return d.ReadInt32(schemas.DryRunResult_unchangedRetentionLogGroupCount, &v.UnchangedRetentionLogGroupCount)
+		}
+		return nil
+	})
+}
+
 // The entity associated with the log events in a PutLogEvents call.
 type Entity struct {
 
@@ -1851,8 +2070,12 @@ func (v *Entity) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Entity) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeEntityAttributes(s, schemas.Entity_attributes, v.Attributes)
-	serializeEntityKeyAttributes(s, schemas.Entity_keyAttributes, v.KeyAttributes)
+	if v.Attributes != nil {
+		serializeEntityAttributes(s, schemas.Entity_attributes, v.Attributes)
+	}
+	if v.KeyAttributes != nil {
+		serializeEntityKeyAttributes(s, schemas.Entity_keyAttributes, v.KeyAttributes)
+	}
 }
 func (v *Entity) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Entity, func(s *smithy.Schema) error {
@@ -2327,7 +2550,7 @@ type Grok struct {
 	// The grok pattern to match against the log event. For a list of supported grok
 	// patterns, see [Supported grok patterns].
 	//
-	// [Supported grok patterns]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-Grok
+	// [Supported grok patterns]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#Grok-Patterns
 	//
 	// This member is required.
 	Match *string
@@ -2406,6 +2629,128 @@ func (v *GroupingIdentifier) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GroupingIdentifier_value:
 			v.Value = new(string)
 			return d.ReadString(schemas.GroupingIdentifier_value, v.Value)
+		}
+		return nil
+	})
+}
+
+// The credential that CloudWatch Logs sends to an OTLP endpoint. Specify exactly
+// one of apiKey , bearerToken , and httpBasic .
+//
+// Each method references a secret in Secrets Manager in the same account and
+// Region as the subscription filter. The entire secret string is sent as the
+// credential, so store it as plain text, not as a JSON key-value pair.
+//
+// You must have secretsmanager:GetSecretValue permission on the secret and
+// kms:Decrypt permission on its key. The secret's resource policy must allow the
+// logs.amazonaws.com service principal to call secretsmanager:GetSecretValue . The
+// key policy of the customer managed KMS key that encrypts the secret must allow
+// the same principal to call kms:Decrypt . You can't use the Amazon Web Services
+// managed key aws/secretsmanager . When you update the secret value, CloudWatch
+// Logs uses the new value without any change to the subscription filter.
+//
+// The following types satisfy this interface:
+//
+//	HttpAuthenticationMemberApiKey
+//	HttpAuthenticationMemberBearerToken
+//	HttpAuthenticationMemberHttpBasic
+type HttpAuthentication interface {
+	isHttpAuthentication()
+}
+
+// Sends the secret value in a header that you name.
+type HttpAuthenticationMemberApiKey struct {
+	Value ApiKeyAuthentication
+
+	noSmithyDocumentSerde
+}
+
+func (*HttpAuthenticationMemberApiKey) isHttpAuthentication() {}
+func (v *HttpAuthenticationMemberApiKey) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HttpAuthentication_apiKey)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *HttpAuthenticationMemberApiKey) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Sends the secret value as a bearer token in the Authorization header.
+type HttpAuthenticationMemberBearerToken struct {
+	Value BearerTokenAuthentication
+
+	noSmithyDocumentSerde
+}
+
+func (*HttpAuthenticationMemberBearerToken) isHttpAuthentication() {}
+func (v *HttpAuthenticationMemberBearerToken) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HttpAuthentication_bearerToken)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *HttpAuthenticationMemberBearerToken) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Sends HTTP Basic authentication, with a user name that you specify and the
+// secret value as the password.
+type HttpAuthenticationMemberHttpBasic struct {
+	Value HttpBasicAuthentication
+
+	noSmithyDocumentSerde
+}
+
+func (*HttpAuthenticationMemberHttpBasic) isHttpAuthentication() {}
+func (v *HttpAuthenticationMemberHttpBasic) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HttpAuthentication_httpBasic)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *HttpAuthenticationMemberHttpBasic) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Sends Authorization: Basic followed by the Base64 encoding of
+// username:secret-value .
+type HttpBasicAuthentication struct {
+
+	// The ARN of the Secrets Manager secret whose value is the password.
+	//
+	// This member is required.
+	SecretArn *string
+
+	// The user name for HTTP basic authentication. The user name can't contain a
+	// colon ( : ).
+	//
+	// This member is required.
+	Username *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *HttpBasicAuthentication) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HttpBasicAuthentication)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HttpBasicAuthentication) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SecretArn != nil {
+		s.WriteString(schemas.HttpBasicAuthentication_secretArn, *v.SecretArn)
+	}
+	if v.Username != nil {
+		s.WriteString(schemas.HttpBasicAuthentication_username, *v.Username)
+	}
+}
+func (v *HttpBasicAuthentication) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HttpBasicAuthentication, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HttpBasicAuthentication_secretArn:
+			v.SecretArn = new(string)
+			return d.ReadString(schemas.HttpBasicAuthentication_secretArn, v.SecretArn)
+		case schemas.HttpBasicAuthentication_username:
+			v.Username = new(string)
+			return d.ReadString(schemas.HttpBasicAuthentication_username, v.Username)
 		}
 		return nil
 	})
@@ -2878,7 +3223,7 @@ func (v *IntegrationSummary) Deserialize(d smithy.ShapeDeserializer) error {
 // For more information about this processor including examples, see [listToMap] in the
 // CloudWatch Logs User Guide.
 //
-// [listToMap]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Processors.html#CloudWatch-Logs-Transformation-listToMap
+// [listToMap]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-listToMap
 type ListToMap struct {
 
 	// The key of the field to be extracted as keys in the generated map
@@ -3122,9 +3467,15 @@ func (v *LiveTailSessionStart) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LogEventFilterPattern != nil {
 		s.WriteString(schemas.LiveTailSessionStart_logEventFilterPattern, *v.LogEventFilterPattern)
 	}
-	serializeStartLiveTailLogGroupIdentifiers(s, schemas.LiveTailSessionStart_logGroupIdentifiers, v.LogGroupIdentifiers)
-	serializeInputLogStreamNames(s, schemas.LiveTailSessionStart_logStreamNamePrefixes, v.LogStreamNamePrefixes)
-	serializeInputLogStreamNames(s, schemas.LiveTailSessionStart_logStreamNames, v.LogStreamNames)
+	if v.LogGroupIdentifiers != nil {
+		serializeStartLiveTailLogGroupIdentifiers(s, schemas.LiveTailSessionStart_logGroupIdentifiers, v.LogGroupIdentifiers)
+	}
+	if v.LogStreamNamePrefixes != nil {
+		serializeInputLogStreamNames(s, schemas.LiveTailSessionStart_logStreamNamePrefixes, v.LogStreamNamePrefixes)
+	}
+	if v.LogStreamNames != nil {
+		serializeInputLogStreamNames(s, schemas.LiveTailSessionStart_logStreamNames, v.LogStreamNames)
+	}
 	if v.RequestId != nil {
 		s.WriteString(schemas.LiveTailSessionStart_requestId, *v.RequestId)
 	}
@@ -3184,7 +3535,9 @@ func (v *LiveTailSessionUpdate) SerializeMembers(s smithy.ShapeSerializer) {
 		v.SessionMetadata.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeLiveTailSessionResults(s, schemas.LiveTailSessionUpdate_sessionResults, v.SessionResults)
+	if v.SessionResults != nil {
+		serializeLiveTailSessionResults(s, schemas.LiveTailSessionUpdate_sessionResults, v.SessionResults)
+	}
 }
 func (v *LiveTailSessionUpdate) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.LiveTailSessionUpdate, func(s *smithy.Schema) error {
@@ -3311,7 +3664,9 @@ func (v *LogFieldType) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Element.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeLogFieldsList(s, schemas.LogFieldType_fields, v.Fields)
+	if v.Fields != nil {
+		serializeLogFieldsList(s, schemas.LogFieldType_fields, v.Fields)
+	}
 	if v.Type != nil {
 		s.WriteString(schemas.LogFieldType_type, *v.Type)
 	}
@@ -3391,20 +3746,23 @@ type LogGroup struct {
 	// [ListTagsForResource]: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_ListTagsForResource.html
 	LogGroupArn *string
 
-	// This specifies the log group class for this log group. There are three classes:
+	// This specifies the log group class for this log group. There are four classes:
 	//
 	//   - The Standard log class supports all CloudWatch Logs features.
 	//
 	//   - The Infrequent Access log class supports a subset of CloudWatch Logs
 	//   features and incurs lower costs.
 	//
+	//   - The Essentials log class supports a subset of CloudWatch Logs features and
+	//   incurs lower costs.
+	//
 	//   - Use the Delivery log class only for delivering Lambda logs to store in
 	//   Amazon S3 or Amazon Data Firehose. Log events in log groups in the Delivery
 	//   class are kept in CloudWatch Logs for only one day. This log class doesn't offer
 	//   rich CloudWatch Logs capabilities such as CloudWatch Logs Insights queries.
 	//
-	// For details about the features supported by the Standard and Infrequent Access
-	// classes, see [Log classes]
+	// For details about the features supported by the Standard, Infrequent Access,
+	// and Essentials classes, see [Log classes]
 	//
 	// [Log classes]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch_Logs_Log_Classes.html
 	LogGroupClass LogGroupClass
@@ -3423,6 +3781,14 @@ type LogGroup struct {
 	//
 	// [DeleteRetentionPolicy]: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_DeleteRetentionPolicy.html
 	RetentionInDays *int32
+
+	// The name of the account-level retention policy that determines the retention
+	// period of this log group. This field is returned only when an account-level
+	// retention policy applies to the log group. When it is returned, retentionInDays
+	// shows the retention period from that policy instead of the retention period set
+	// on the log group. If the policy specifies that log events never expire,
+	// retentionInDays is not returned.
+	RetentionPolicyName *string
 
 	// The number of bytes stored.
 	StoredBytes *int64
@@ -3452,7 +3818,9 @@ func (v *LogGroup) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DeletionProtectionEnabled != nil {
 		s.WriteBool(schemas.LogGroup_deletionProtectionEnabled, *v.DeletionProtectionEnabled)
 	}
-	serializeInheritedProperties(s, schemas.LogGroup_inheritedProperties, v.InheritedProperties)
+	if v.InheritedProperties != nil {
+		serializeInheritedProperties(s, schemas.LogGroup_inheritedProperties, v.InheritedProperties)
+	}
 	if v.KmsKeyId != nil {
 		s.WriteString(schemas.LogGroup_kmsKeyId, *v.KmsKeyId)
 	}
@@ -3470,6 +3838,9 @@ func (v *LogGroup) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.RetentionInDays != nil {
 		s.WriteInt32(schemas.LogGroup_retentionInDays, *v.RetentionInDays)
+	}
+	if v.RetentionPolicyName != nil {
+		s.WriteString(schemas.LogGroup_retentionPolicyName, *v.RetentionPolicyName)
 	}
 	if v.StoredBytes != nil {
 		s.WriteInt64(schemas.LogGroup_storedBytes, *v.StoredBytes)
@@ -3521,6 +3892,9 @@ func (v *LogGroup) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.LogGroup_retentionInDays:
 			v.RetentionInDays = new(int32)
 			return d.ReadInt32(schemas.LogGroup_retentionInDays, v.RetentionInDays)
+		case schemas.LogGroup_retentionPolicyName:
+			v.RetentionPolicyName = new(string)
+			return d.ReadString(schemas.LogGroup_retentionPolicyName, v.RetentionPolicyName)
 		case schemas.LogGroup_storedBytes:
 			v.StoredBytes = new(int64)
 			return d.ReadInt64(schemas.LogGroup_storedBytes, v.StoredBytes)
@@ -3564,6 +3938,68 @@ func (v *LogGroupField) Deserialize(d smithy.ShapeDeserializer) error {
 			return d.ReadString(schemas.LogGroupField_name, v.Name)
 		case schemas.LogGroupField_percent:
 			return d.ReadInt32(schemas.LogGroupField_percent, &v.Percent)
+		}
+		return nil
+	})
+}
+
+// Describes the estimated effect of an account-level retention policy change on
+// one log group.
+type LogGroupImpact struct {
+
+	// The current effective retention period of the log group, in days. A value of
+	// NEVER_EXPIRE indicates that log events in the log group never expire.
+	CurrentRetention *string
+
+	// The name of the log group.
+	LogGroupName *string
+
+	// The effective retention period of the log group, in days, after the change. A
+	// value of NEVER_EXPIRE indicates that log events in the log group would never
+	// expire.
+	ProposedRetention *string
+
+	// The number of bytes stored in the log group.
+	StoredBytes *int64
+
+	noSmithyDocumentSerde
+}
+
+func (v *LogGroupImpact) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LogGroupImpact)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LogGroupImpact) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CurrentRetention != nil {
+		s.WriteString(schemas.LogGroupImpact_currentRetention, *v.CurrentRetention)
+	}
+	if v.LogGroupName != nil {
+		s.WriteString(schemas.LogGroupImpact_logGroupName, *v.LogGroupName)
+	}
+	if v.ProposedRetention != nil {
+		s.WriteString(schemas.LogGroupImpact_proposedRetention, *v.ProposedRetention)
+	}
+	if v.StoredBytes != nil {
+		s.WriteInt64(schemas.LogGroupImpact_storedBytes, *v.StoredBytes)
+	}
+}
+func (v *LogGroupImpact) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LogGroupImpact, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LogGroupImpact_currentRetention:
+			v.CurrentRetention = new(string)
+			return d.ReadString(schemas.LogGroupImpact_currentRetention, v.CurrentRetention)
+		case schemas.LogGroupImpact_logGroupName:
+			v.LogGroupName = new(string)
+			return d.ReadString(schemas.LogGroupImpact_logGroupName, v.LogGroupName)
+		case schemas.LogGroupImpact_proposedRetention:
+			v.ProposedRetention = new(string)
+			return d.ReadString(schemas.LogGroupImpact_proposedRetention, v.ProposedRetention)
+		case schemas.LogGroupImpact_storedBytes:
+			v.StoredBytes = new(int64)
+			return d.ReadInt64(schemas.LogGroupImpact_storedBytes, v.StoredBytes)
 		}
 		return nil
 	})
@@ -3800,7 +4236,9 @@ func (v *LookupTable) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SizeBytes != nil {
 		s.WriteInt64(schemas.LookupTable_sizeBytes, *v.SizeBytes)
 	}
-	serializeTableFields(s, schemas.LookupTable_tableFields, v.TableFields)
+	if v.TableFields != nil {
+		serializeTableFields(s, schemas.LookupTable_tableFields, v.TableFields)
+	}
 }
 func (v *LookupTable) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.LookupTable, func(s *smithy.Schema) error {
@@ -3882,7 +4320,9 @@ func (v *LookupTableConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.TableName != nil {
 		s.WriteString(schemas.LookupTableConfiguration_tableName, *v.TableName)
 	}
-	serializeTags(s, schemas.LookupTableConfiguration_tags, v.Tags)
+	if v.Tags != nil {
+		serializeTags(s, schemas.LookupTableConfiguration_tags, v.Tags)
+	}
 }
 func (v *LookupTableConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.LookupTableConfiguration, func(s *smithy.Schema) error {
@@ -3911,7 +4351,7 @@ func (v *LookupTableConfiguration) Deserialize(d smithy.ShapeDeserializer) error
 // For more information about this processor including examples, see [lowerCaseString] in the
 // CloudWatch Logs User Guide.
 //
-// [lowerCaseString]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-lowerCaseString
+// [lowerCaseString]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-lowerCaseString
 type LowerCaseString struct {
 
 	// The array caontaining the keys of the fields to convert to lowercase.
@@ -3929,7 +4369,9 @@ func (v *LowerCaseString) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *LowerCaseString) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeLowerCaseStringWithKeys(s, schemas.LowerCaseString_withKeys, v.WithKeys)
+	if v.WithKeys != nil {
+		serializeLowerCaseStringWithKeys(s, schemas.LowerCaseString_withKeys, v.WithKeys)
+	}
 }
 func (v *LowerCaseString) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.LowerCaseString, func(s *smithy.Schema) error {
@@ -4000,7 +4442,9 @@ func (v *MetricFilter) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreationTime != nil {
 		s.WriteInt64(schemas.MetricFilter_creationTime, *v.CreationTime)
 	}
-	serializeEmitSystemFields(s, schemas.MetricFilter_emitSystemFieldDimensions, v.EmitSystemFieldDimensions)
+	if v.EmitSystemFieldDimensions != nil {
+		serializeEmitSystemFields(s, schemas.MetricFilter_emitSystemFieldDimensions, v.EmitSystemFieldDimensions)
+	}
 	if v.FieldSelectionCriteria != nil {
 		s.WriteString(schemas.MetricFilter_fieldSelectionCriteria, *v.FieldSelectionCriteria)
 	}
@@ -4013,7 +4457,9 @@ func (v *MetricFilter) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LogGroupName != nil {
 		s.WriteString(schemas.MetricFilter_logGroupName, *v.LogGroupName)
 	}
-	serializeMetricTransformations(s, schemas.MetricFilter_metricTransformations, v.MetricTransformations)
+	if v.MetricTransformations != nil {
+		serializeMetricTransformations(s, schemas.MetricFilter_metricTransformations, v.MetricTransformations)
+	}
 }
 func (v *MetricFilter) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.MetricFilter, func(s *smithy.Schema) error {
@@ -4072,7 +4518,9 @@ func (v *MetricFilterMatchRecord) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.EventNumber != 0 {
 		s.WriteInt64(schemas.MetricFilterMatchRecord_eventNumber, v.EventNumber)
 	}
-	serializeExtractedValues(s, schemas.MetricFilterMatchRecord_extractedValues, v.ExtractedValues)
+	if v.ExtractedValues != nil {
+		serializeExtractedValues(s, schemas.MetricFilterMatchRecord_extractedValues, v.ExtractedValues)
+	}
 }
 func (v *MetricFilterMatchRecord) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.MetricFilterMatchRecord, func(s *smithy.Schema) error {
@@ -4151,7 +4599,9 @@ func (v *MetricTransformation) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DefaultValue != nil {
 		s.WriteFloat64(schemas.MetricTransformation_defaultValue, *v.DefaultValue)
 	}
-	serializeDimensions(s, schemas.MetricTransformation_dimensions, v.Dimensions)
+	if v.Dimensions != nil {
+		serializeDimensions(s, schemas.MetricTransformation_dimensions, v.Dimensions)
+	}
 	if v.MetricName != nil {
 		s.WriteString(schemas.MetricTransformation_metricName, *v.MetricName)
 	}
@@ -4196,7 +4646,7 @@ func (v *MetricTransformation) Deserialize(d smithy.ShapeDeserializer) error {
 
 // This object defines one key that will be moved with the [moveKey] processor.
 //
-// [moveKey]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-moveKey
+// [moveKey]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-moveKeys
 type MoveKeyEntry struct {
 
 	// The key to move.
@@ -4255,7 +4705,7 @@ func (v *MoveKeyEntry) Deserialize(d smithy.ShapeDeserializer) error {
 // For more information about this processor including examples, see [moveKeys] in the
 // CloudWatch Logs User Guide.
 //
-// [moveKeys]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-moveKeys
+// [moveKeys]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-moveKeys
 type MoveKeys struct {
 
 	// An array of objects, where each object contains the information about one key
@@ -4274,7 +4724,9 @@ func (v *MoveKeys) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *MoveKeys) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeMoveKeyEntries(s, schemas.MoveKeys_entries, v.Entries)
+	if v.Entries != nil {
+		serializeMoveKeyEntries(s, schemas.MoveKeys_entries, v.Entries)
+	}
 }
 func (v *MoveKeys) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.MoveKeys, func(s *smithy.Schema) error {
@@ -4867,7 +5319,9 @@ func (v *OpenSearchResourceConfig) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ApplicationArn != nil {
 		s.WriteString(schemas.OpenSearchResourceConfig_applicationArn, *v.ApplicationArn)
 	}
-	serializeDashboardViewerPrincipals(s, schemas.OpenSearchResourceConfig_dashboardViewerPrincipals, v.DashboardViewerPrincipals)
+	if v.DashboardViewerPrincipals != nil {
+		serializeDashboardViewerPrincipals(s, schemas.OpenSearchResourceConfig_dashboardViewerPrincipals, v.DashboardViewerPrincipals)
+	}
 	if v.DataSourceRoleArn != nil {
 		s.WriteString(schemas.OpenSearchResourceConfig_dataSourceRoleArn, *v.DataSourceRoleArn)
 	}
@@ -4993,6 +5447,108 @@ func (v *OpenSearchWorkspace) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The configuration for delivering log events to an HTTPS endpoint that accepts
+// OpenTelemetry Protocol (OTLP) data over HTTP. CloudWatch Logs sends
+// gzip-compressed protobuf payloads.
+//
+// Each signal that the subscription filter delivers needs a URL. Spans, which are
+// log events whose @data_format is AWS-OTEL-TRACE-V1 , go to tracesEndpoint , or
+// to endpoint with /v1/traces appended. All other log events go to logsEndpoint ,
+// or to endpoint with /v1/logs appended. Unless fieldSelectionCriteria limits
+// @data_format , the filter delivers both signals, so specify endpoint or both
+// logsEndpoint and tracesEndpoint .
+//
+// Each URL must use HTTPS on port 443 or 4318, and must name a DNS host that
+// resolves only to public IP addresses. A URL can't be an IP address, and can't
+// contain user information, a query string, or a fragment. URLs can't point to
+// CloudWatch Logs or X-Ray endpoints. CloudWatch Logs doesn't follow HTTP
+// redirects.
+type OtlpDestinationConfiguration struct {
+
+	// How CloudWatch Logs authenticates to the endpoint. The credential is stored in
+	// Secrets Manager, and the subscription filter stores only the ARN of the secret.
+	//
+	// This member is required.
+	Authentication HttpAuthentication
+
+	// The base HTTPS URL of the OTLP endpoint. CloudWatch Logs appends /v1/logs for
+	// logs and /v1/traces for traces. If you also specify logsEndpoint or
+	// tracesEndpoint , that URL is used for its signal instead.
+	Endpoint *string
+
+	// Up to 20 additional HTTP headers to send with every request, for example
+	// vendor-specific settings. Header names can't be standard HTTP header names,
+	// can't start with x-amz- or proxy- , and can't be the header that authentication
+	// sets. Don't use headers for credentials. Use authentication instead.
+	Headers map[string]string
+
+	// The full HTTPS URL to send logs to. CloudWatch Logs uses this URL exactly as
+	// given. If you specify both endpoint and logsEndpoint , logs are sent to
+	// logsEndpoint .
+	LogsEndpoint *string
+
+	// The maximum uncompressed size, in bytes, of the body of one request to the
+	// endpoint. Valid values are from 65,536 to 4,194,304. The default is 1,048,576.
+	MaxPayloadSizeInBytes *int32
+
+	// The full HTTPS URL to send traces to. CloudWatch Logs uses this URL exactly as
+	// given. If you specify both endpoint and tracesEndpoint , traces are sent to
+	// tracesEndpoint .
+	TracesEndpoint *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *OtlpDestinationConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OtlpDestinationConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OtlpDestinationConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Authentication != nil {
+		serializeHttpAuthentication(s, schemas.OtlpDestinationConfiguration_authentication, v.Authentication)
+	}
+	if v.Endpoint != nil {
+		s.WriteString(schemas.OtlpDestinationConfiguration_endpoint, *v.Endpoint)
+	}
+	if v.Headers != nil {
+		serializeHttpHeaders(s, schemas.OtlpDestinationConfiguration_headers, v.Headers)
+	}
+	if v.LogsEndpoint != nil {
+		s.WriteString(schemas.OtlpDestinationConfiguration_logsEndpoint, *v.LogsEndpoint)
+	}
+	if v.MaxPayloadSizeInBytes != nil {
+		s.WriteInt32(schemas.OtlpDestinationConfiguration_maxPayloadSizeInBytes, *v.MaxPayloadSizeInBytes)
+	}
+	if v.TracesEndpoint != nil {
+		s.WriteString(schemas.OtlpDestinationConfiguration_tracesEndpoint, *v.TracesEndpoint)
+	}
+}
+func (v *OtlpDestinationConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OtlpDestinationConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OtlpDestinationConfiguration_authentication:
+			return deserializeHttpAuthentication(d, schemas.OtlpDestinationConfiguration_authentication, &v.Authentication)
+		case schemas.OtlpDestinationConfiguration_endpoint:
+			v.Endpoint = new(string)
+			return d.ReadString(schemas.OtlpDestinationConfiguration_endpoint, v.Endpoint)
+		case schemas.OtlpDestinationConfiguration_headers:
+			return deserializeHttpHeaders(d, schemas.OtlpDestinationConfiguration_headers, &v.Headers)
+		case schemas.OtlpDestinationConfiguration_logsEndpoint:
+			v.LogsEndpoint = new(string)
+			return d.ReadString(schemas.OtlpDestinationConfiguration_logsEndpoint, v.LogsEndpoint)
+		case schemas.OtlpDestinationConfiguration_maxPayloadSizeInBytes:
+			v.MaxPayloadSizeInBytes = new(int32)
+			return d.ReadInt32(schemas.OtlpDestinationConfiguration_maxPayloadSizeInBytes, v.MaxPayloadSizeInBytes)
+		case schemas.OtlpDestinationConfiguration_tracesEndpoint:
+			v.TracesEndpoint = new(string)
+			return d.ReadString(schemas.OtlpDestinationConfiguration_tracesEndpoint, v.TracesEndpoint)
+		}
+		return nil
+	})
+}
+
 // Represents a log event.
 type OutputLogEvent struct {
 
@@ -5053,7 +5609,7 @@ func (v *OutputLogEvent) Deserialize(d smithy.ShapeDeserializer) error {
 //
 // If you use this processor, it must be the first processor in your transformer.
 //
-// [parseCloudfront]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseCloudfront
+// [parseCloudfront]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseCloudFront
 // [Configure and use standard logs (access logs)]: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/AccessLogs.html
 type ParseCloudfront struct {
 
@@ -5097,7 +5653,7 @@ func (v *ParseCloudfront) Deserialize(d smithy.ShapeDeserializer) error {
 // For more information about this processor including examples, see [parseJSON] in the
 // CloudWatch Logs User Guide.
 //
-// [parseJSON]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseJSON
+// [parseJSON]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-parseJSON
 type ParseJSON struct {
 
 	// The location to put the parsed key value pair into. If you omit this parameter,
@@ -5145,7 +5701,7 @@ func (v *ParseJSON) Deserialize(d smithy.ShapeDeserializer) error {
 // For more information about this processor including examples, see [parseKeyValue] in the
 // CloudWatch Logs User Guide.
 //
-// [parseKeyValue]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseKeyValue
+// [parseKeyValue]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-parseKeyValue
 type ParseKeyValue struct {
 
 	// The destination field to put the extracted key-value pairs into
@@ -5246,7 +5802,7 @@ func (v *ParseKeyValue) Deserialize(d smithy.ShapeDeserializer) error {
 // If you use this processor, it must be the first processor in your transformer.
 //
 // [RDS for PostgreSQL database log filesTCP flag sequence]: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_LogAccess.Concepts.PostgreSQL.html#USER_LogAccess.Concepts.PostgreSQL.Log_Format.log-line-prefix
-// [parsePostGres]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parsePostGres
+// [parsePostGres]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parsePostGres
 type ParsePostgres struct {
 
 	// Omit this parameter and the whole log message will be processed by this
@@ -5285,7 +5841,7 @@ func (v *ParsePostgres) Deserialize(d smithy.ShapeDeserializer) error {
 //
 // If you use this processor, it must be the first processor in your transformer.
 //
-// [parseRoute53]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseRoute53
+// [parseRoute53]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseRoute53
 type ParseRoute53 struct {
 
 	// Omit this parameter and the whole log message will be processed by this
@@ -5322,7 +5878,7 @@ func (v *ParseRoute53) Deserialize(d smithy.ShapeDeserializer) error {
 // For more information about this processor including examples, see [parseToOCSF] in the
 // CloudWatch Logs User Guide.
 //
-// [parseToOCSF]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseToOCSF
+// [parseToOCSF]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-parseToOCSF.html
 // [Open Cybersecurity Schema Framework (OCSF)]: https://ocsf.io
 type ParseToOCSF struct {
 
@@ -5405,7 +5961,7 @@ func (v *ParseToOCSF) Deserialize(d smithy.ShapeDeserializer) error {
 //
 // If you use this processor, it must be the first processor in your transformer.
 //
-// [parseVPC]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseVPC
+// [parseVPC]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseVPC
 type ParseVPC struct {
 
 	// Omit this parameter and the whole log message will be processed by this
@@ -5446,7 +6002,7 @@ func (v *ParseVPC) Deserialize(d smithy.ShapeDeserializer) error {
 // If you use this processor, it must be the first processor in your transformer.
 //
 // [Log examples for web ACL traffic]: https://docs.aws.amazon.com/waf/latest/developerguide/logging-examples.html
-// [parseWAF]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parsePostGres
+// [parseWAF]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseWAF
 type ParseWAF struct {
 
 	// Omit this parameter and the whole log message will be processed by this
@@ -5527,7 +6083,9 @@ func (v *PatternToken) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DynamicTokenPosition != 0 {
 		s.WriteInt32(schemas.PatternToken_dynamicTokenPosition, v.DynamicTokenPosition)
 	}
-	serializeEnumerations(s, schemas.PatternToken_enumerations, v.Enumerations)
+	if v.Enumerations != nil {
+		serializeEnumerations(s, schemas.PatternToken_enumerations, v.Enumerations)
+	}
 	if v.InferredTokenName != nil {
 		s.WriteString(schemas.PatternToken_inferredTokenName, *v.InferredTokenName)
 	}
@@ -5596,78 +6154,78 @@ type Processor struct {
 
 	// Use this parameter to include the [addKeys] processor in your transformer.
 	//
-	// [addKeys]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-addKeys
+	// [addKeys]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-addKeys
 	AddKeys *AddKeys
 
 	// Use this parameter to include the [copyValue] processor in your transformer.
 	//
-	// [copyValue]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-copyValue
+	// [copyValue]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-copyValue
 	CopyValue *CopyValue
 
 	// Use this parameter to include the [CSV] processor in your transformer.
 	//
-	// [CSV]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-CSV
+	// [CSV]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-csv
 	Csv *CSV
 
 	// Use this parameter to include the [datetimeConverter] processor in your transformer.
 	//
-	// [datetimeConverter]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-datetimeConverter
+	// [datetimeConverter]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Datatype.html#CloudWatch-Logs-Transformation-datetimeConverter
 	DateTimeConverter *DateTimeConverter
 
 	// Use this parameter to include the [deleteKeys] processor in your transformer.
 	//
-	// [deleteKeys]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-deleteKeys
+	// [deleteKeys]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-deleteKeys
 	DeleteKeys *DeleteKeys
 
 	// Use this parameter to include the [grok] processor in your transformer.
 	//
-	// [grok]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-grok
+	// [grok]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-Grok
 	Grok *Grok
 
 	// Use this parameter to include the [listToMap] processor in your transformer.
 	//
-	// [listToMap]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-listToMap
+	// [listToMap]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-listToMap
 	ListToMap *ListToMap
 
 	// Use this parameter to include the [lowerCaseString] processor in your transformer.
 	//
-	// [lowerCaseString]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-lowerCaseString
+	// [lowerCaseString]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-lowerCaseString
 	LowerCaseString *LowerCaseString
 
 	// Use this parameter to include the [moveKeys] processor in your transformer.
 	//
-	// [moveKeys]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-moveKeys
+	// [moveKeys]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-moveKeys
 	MoveKeys *MoveKeys
 
 	// Use this parameter to include the [parseCloudfront] processor in your transformer.
 	//
 	// If you use this processor, it must be the first processor in your transformer.
 	//
-	// [parseCloudfront]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseCloudfront
+	// [parseCloudfront]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseCloudFront
 	ParseCloudfront *ParseCloudfront
 
 	// Use this parameter to include the [parseJSON] processor in your transformer.
 	//
-	// [parseJSON]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseJSON
+	// [parseJSON]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-parseJSON
 	ParseJSON *ParseJSON
 
 	// Use this parameter to include the [parseKeyValue] processor in your transformer.
 	//
-	// [parseKeyValue]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseKeyValue
+	// [parseKeyValue]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-parseKeyValue
 	ParseKeyValue *ParseKeyValue
 
 	// Use this parameter to include the [parsePostGres] processor in your transformer.
 	//
 	// If you use this processor, it must be the first processor in your transformer.
 	//
-	// [parsePostGres]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parsePostGres
+	// [parsePostGres]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parsePostGres
 	ParsePostgres *ParsePostgres
 
 	// Use this parameter to include the [parseRoute53] processor in your transformer.
 	//
 	// If you use this processor, it must be the first processor in your transformer.
 	//
-	// [parseRoute53]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseRoute53
+	// [parseRoute53]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseRoute53
 	ParseRoute53 *ParseRoute53
 
 	// Use this parameter to convert logs into Open Cybersecurity Schema (OCSF) format.
@@ -5677,44 +6235,44 @@ type Processor struct {
 	//
 	// If you use this processor, it must be the first processor in your transformer.
 	//
-	// [parseVPC]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseVPC
+	// [parseVPC]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseVPC
 	ParseVPC *ParseVPC
 
 	// Use this parameter to include the [parseWAF] processor in your transformer.
 	//
 	// If you use this processor, it must be the first processor in your transformer.
 	//
-	// [parseWAF]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseWAF
+	// [parseWAF]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseWAF
 	ParseWAF *ParseWAF
 
 	// Use this parameter to include the [renameKeys] processor in your transformer.
 	//
-	// [renameKeys]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-renameKeys
+	// [renameKeys]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-renameKeys
 	RenameKeys *RenameKeys
 
 	// Use this parameter to include the [splitString] processor in your transformer.
 	//
-	// [splitString]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-splitString
+	// [splitString]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-splitString
 	SplitString *SplitString
 
 	// Use this parameter to include the [substituteString] processor in your transformer.
 	//
-	// [substituteString]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-substituteString
+	// [substituteString]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-substituteString
 	SubstituteString *SubstituteString
 
 	// Use this parameter to include the [trimString] processor in your transformer.
 	//
-	// [trimString]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-trimString
+	// [trimString]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-trimString
 	TrimString *TrimString
 
 	// Use this parameter to include the [typeConverter] processor in your transformer.
 	//
-	// [typeConverter]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-typeConverter
+	// [typeConverter]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Datatype.html#CloudWatch-Logs-Transformation-typeConverter
 	TypeConverter *TypeConverter
 
 	// Use this parameter to include the [upperCaseString] processor in your transformer.
 	//
-	// [upperCaseString]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-upperCaseString
+	// [upperCaseString]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-upperCaseString
 	UpperCaseString *UpperCaseString
 
 	noSmithyDocumentSerde
@@ -6047,11 +6605,15 @@ func (v *QueryDefinition) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LastModified != nil {
 		s.WriteInt64(schemas.QueryDefinition_lastModified, *v.LastModified)
 	}
-	serializeLogGroupNames(s, schemas.QueryDefinition_logGroupNames, v.LogGroupNames)
+	if v.LogGroupNames != nil {
+		serializeLogGroupNames(s, schemas.QueryDefinition_logGroupNames, v.LogGroupNames)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.QueryDefinition_name, *v.Name)
 	}
-	serializeQueryParameterList(s, schemas.QueryDefinition_parameters, v.Parameters)
+	if v.Parameters != nil {
+		serializeQueryParameterList(s, schemas.QueryDefinition_parameters, v.Parameters)
+	}
 	if v.QueryDefinitionId != nil {
 		s.WriteString(schemas.QueryDefinition_queryDefinitionId, *v.QueryDefinitionId)
 	}
@@ -6507,7 +7069,7 @@ func (v *RejectedLogEventsInfo) Deserialize(d smithy.ShapeDeserializer) error {
 
 // This object defines one key that will be renamed with the [renameKey] processor.
 //
-// [renameKey]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-renameKey
+// [renameKey]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-renameKeys
 type RenameKeyEntry struct {
 
 	// The key to rename
@@ -6565,7 +7127,7 @@ func (v *RenameKeyEntry) Deserialize(d smithy.ShapeDeserializer) error {
 // For more information about this processor including examples, see [renameKeys] in the
 // CloudWatch Logs User Guide.
 //
-// [renameKeys]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-renameKeys
+// [renameKeys]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-renameKeys
 type RenameKeys struct {
 
 	// An array of RenameKeyEntry objects, where each object contains the information
@@ -6584,7 +7146,9 @@ func (v *RenameKeys) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *RenameKeys) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeRenameKeyEntries(s, schemas.RenameKeys_entries, v.Entries)
+	if v.Entries != nil {
+		serializeRenameKeyEntries(s, schemas.RenameKeys_entries, v.Entries)
+	}
 }
 func (v *RenameKeys) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.RenameKeys, func(s *smithy.Schema) error {
@@ -6829,12 +7393,14 @@ type S3DeliveryConfiguration struct {
 	EnableHiveCompatiblePath *bool
 
 	// This string allows re-configuring the S3 object prefix to contain either static
-	// or variable sections. The valid variables to use in the suffix path will vary by
-	// each log source. To find the values supported for the suffix path for each log
-	// source, use the [DescribeConfigurationTemplates]operation and check the allowedSuffixPathFields field in the
-	// response.
+	// or variable sections. The valid variables to use in the suffix path vary by log
+	// type. To find the values supported for the suffix path for each log type, use
+	// the [DescribeConfigurationTemplates]operation and check the allowedSuffixPathFields field in the response. For
+	// more information about how the destination prefix, suffix path, and
+	// Hive-compatible setting determine the Amazon S3 object key, see [Amazon S3 object key for V2 deliveries].
 	//
 	// [DescribeConfigurationTemplates]: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_DescribeConfigurationTemplates.html
+	// [Amazon S3 object key for V2 deliveries]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AWS-logs-infrastructure-V2-S3.html#AWS-logs-infrastructure-V2-S3-object-key
 	SuffixPath *string
 
 	noSmithyDocumentSerde
@@ -7251,7 +7817,7 @@ func (v *SearchedLogStream) Deserialize(d smithy.ShapeDeserializer) error {
 // For more information about this processor including examples, see [splitString] in the
 // CloudWatch Logs User Guide.
 //
-// [splitString]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-splitString
+// [splitString]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-splitString
 type SplitString struct {
 
 	// An array of SplitStringEntry objects, where each object contains the
@@ -7270,7 +7836,9 @@ func (v *SplitString) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SplitString) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSplitStringEntries(s, schemas.SplitString_entries, v.Entries)
+	if v.Entries != nil {
+		serializeSplitStringEntries(s, schemas.SplitString_entries, v.Entries)
+	}
 }
 func (v *SplitString) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SplitString, func(s *smithy.Schema) error {
@@ -7284,7 +7852,7 @@ func (v *SplitString) Deserialize(d smithy.ShapeDeserializer) error {
 
 // This object defines one log field that will be split with the [splitString] processor.
 //
-// [splitString]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-splitString
+// [splitString]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-splitString
 type SplitStringEntry struct {
 
 	// The separator characters to split the string entry on.
@@ -7391,7 +7959,9 @@ type SubscriptionFilter struct {
 	// milliseconds after Jan 1, 1970 00:00:00 UTC .
 	CreationTime *int64
 
-	// The Amazon Resource Name (ARN) of the destination.
+	// The Amazon Resource Name (ARN) of the destination. This is absent for
+	// subscription filters that deliver to an OTLP endpoint. For those, see
+	// otlpDestination .
 	DestinationArn *string
 
 	// The method used to distribute log data to the destination, which can be either
@@ -7420,6 +7990,12 @@ type SubscriptionFilter struct {
 	// The name of the log group.
 	LogGroupName *string
 
+	// The configuration of the OTLP endpoint that this subscription filter delivers
+	// log events to. This is present only for subscription filters created with
+	// otlpDestination . For these filters, destinationArn , roleArn , and distribution
+	// are absent. Secret values are never returned, only the ARNs of the secrets.
+	OtlpDestination *OtlpDestinationConfiguration
+
 	//
 	RoleArn *string
 
@@ -7445,7 +8021,9 @@ func (v *SubscriptionFilter) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Distribution != "" {
 		s.WriteString(schemas.SubscriptionFilter_distribution, string(v.Distribution))
 	}
-	serializeEmitSystemFields(s, schemas.SubscriptionFilter_emitSystemFields, v.EmitSystemFields)
+	if v.EmitSystemFields != nil {
+		serializeEmitSystemFields(s, schemas.SubscriptionFilter_emitSystemFields, v.EmitSystemFields)
+	}
 	if v.FieldSelectionCriteria != nil {
 		s.WriteString(schemas.SubscriptionFilter_fieldSelectionCriteria, *v.FieldSelectionCriteria)
 	}
@@ -7457,6 +8035,11 @@ func (v *SubscriptionFilter) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.LogGroupName != nil {
 		s.WriteString(schemas.SubscriptionFilter_logGroupName, *v.LogGroupName)
+	}
+	if v.OtlpDestination != nil {
+		s.WriteStruct(schemas.SubscriptionFilter_otlpDestination)
+		v.OtlpDestination.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.RoleArn != nil {
 		s.WriteString(schemas.SubscriptionFilter_roleArn, *v.RoleArn)
@@ -7494,6 +8077,9 @@ func (v *SubscriptionFilter) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.SubscriptionFilter_logGroupName:
 			v.LogGroupName = new(string)
 			return d.ReadString(schemas.SubscriptionFilter_logGroupName, v.LogGroupName)
+		case schemas.SubscriptionFilter_otlpDestination:
+			v.OtlpDestination = &OtlpDestinationConfiguration{}
+			return v.OtlpDestination.Deserialize(d)
 		case schemas.SubscriptionFilter_roleArn:
 			v.RoleArn = new(string)
 			return d.ReadString(schemas.SubscriptionFilter_roleArn, v.RoleArn)
@@ -7508,7 +8094,7 @@ func (v *SubscriptionFilter) Deserialize(d smithy.ShapeDeserializer) error {
 // For more information about this processor including examples, see [substituteString] in the
 // CloudWatch Logs User Guide.
 //
-// [substituteString]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-substituteString
+// [substituteString]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-substituteString
 type SubstituteString struct {
 
 	// An array of objects, where each object contains the information about one key
@@ -7527,7 +8113,9 @@ func (v *SubstituteString) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SubstituteString) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeSubstituteStringEntries(s, schemas.SubstituteString_entries, v.Entries)
+	if v.Entries != nil {
+		serializeSubstituteStringEntries(s, schemas.SubstituteString_entries, v.Entries)
+	}
 }
 func (v *SubstituteString) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SubstituteString, func(s *smithy.Schema) error {
@@ -7542,7 +8130,7 @@ func (v *SubstituteString) Deserialize(d smithy.ShapeDeserializer) error {
 // This object defines one log field key that will be replaced using the [substituteString]
 // processor.
 //
-// [substituteString]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-substituteString
+// [substituteString]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-substituteString
 type SubstituteStringEntry struct {
 
 	// The regular expression string to be replaced. Special regex characters such as
@@ -7749,7 +8337,9 @@ func (v *TagFilter) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Key != nil {
 		s.WriteString(schemas.TagFilter_key, *v.Key)
 	}
-	serializeTagFilterValues(s, schemas.TagFilter_values, v.Values)
+	if v.Values != nil {
+		serializeTagFilterValues(s, schemas.TagFilter_values, v.Values)
+	}
 }
 func (v *TagFilter) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TagFilter, func(s *smithy.Schema) error {
@@ -7842,7 +8432,9 @@ func (v *TriggerHistoryRecord) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TriggerHistoryRecord) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeScheduledQueryDestinationList(s, schemas.TriggerHistoryRecord_destinations, v.Destinations)
+	if v.Destinations != nil {
+		serializeScheduledQueryDestinationList(s, schemas.TriggerHistoryRecord_destinations, v.Destinations)
+	}
 	if v.ErrorMessage != nil {
 		s.WriteString(schemas.TriggerHistoryRecord_errorMessage, *v.ErrorMessage)
 	}
@@ -7887,7 +8479,7 @@ func (v *TriggerHistoryRecord) Deserialize(d smithy.ShapeDeserializer) error {
 // For more information about this processor including examples, see [trimString] in the
 // CloudWatch Logs User Guide.
 //
-// [trimString]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-trimString
+// [trimString]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-trimString
 type TrimString struct {
 
 	// The array containing the keys of the fields to trim.
@@ -7905,7 +8497,9 @@ func (v *TrimString) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TrimString) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeTrimStringWithKeys(s, schemas.TrimString_withKeys, v.WithKeys)
+	if v.WithKeys != nil {
+		serializeTrimStringWithKeys(s, schemas.TrimString_withKeys, v.WithKeys)
+	}
 }
 func (v *TrimString) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TrimString, func(s *smithy.Schema) error {
@@ -7922,10 +8516,10 @@ func (v *TrimString) Deserialize(d smithy.ShapeDeserializer) error {
 // specified fields. Values can be converted into one of the following datatypes:
 // integer , double , string and boolean .
 //
-// For more information about this processor including examples, see [trimString] in the
+// For more information about this processor including examples, see [typeConverter] in the
 // CloudWatch Logs User Guide.
 //
-// [trimString]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-trimString
+// [typeConverter]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Datatype.html#CloudWatch-Logs-Transformation-typeConverter
 type TypeConverter struct {
 
 	// An array of TypeConverterEntry objects, where each object contains the
@@ -7944,7 +8538,9 @@ func (v *TypeConverter) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *TypeConverter) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeTypeConverterEntries(s, schemas.TypeConverter_entries, v.Entries)
+	if v.Entries != nil {
+		serializeTypeConverterEntries(s, schemas.TypeConverter_entries, v.Entries)
+	}
 }
 func (v *TypeConverter) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.TypeConverter, func(s *smithy.Schema) error {
@@ -7958,7 +8554,7 @@ func (v *TypeConverter) Deserialize(d smithy.ShapeDeserializer) error {
 
 // This object defines one value type that will be converted using the [typeConverter] processor.
 //
-// [typeConverter]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-typeConverter
+// [typeConverter]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Datatype.html#CloudWatch-Logs-Transformation-typeConverter
 type TypeConverterEntry struct {
 
 	// The key with the value that is to be converted to a different type.
@@ -8012,7 +8608,7 @@ func (v *TypeConverterEntry) Deserialize(d smithy.ShapeDeserializer) error {
 // For more information about this processor including examples, see [upperCaseString] in the
 // CloudWatch Logs User Guide.
 //
-// [upperCaseString]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-upperCaseString
+// [upperCaseString]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-upperCaseString
 type UpperCaseString struct {
 
 	// The array of containing the keys of the field to convert to uppercase.
@@ -8030,7 +8626,9 @@ func (v *UpperCaseString) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *UpperCaseString) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeUpperCaseStringWithKeys(s, schemas.UpperCaseString_withKeys, v.WithKeys)
+	if v.WithKeys != nil {
+		serializeUpperCaseStringWithKeys(s, schemas.UpperCaseString_withKeys, v.WithKeys)
+	}
 }
 func (v *UpperCaseString) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.UpperCaseString, func(s *smithy.Schema) error {
@@ -8054,6 +8652,7 @@ type UnknownUnionMember struct {
 }
 
 func (*UnknownUnionMember) isGetLogObjectResponseStream()  {}
+func (*UnknownUnionMember) isHttpAuthentication()          {}
 func (*UnknownUnionMember) isIntegrationDetails()          {}
 func (*UnknownUnionMember) isResourceConfig()              {}
 func (*UnknownUnionMember) isStartLiveTailResponseStream() {}

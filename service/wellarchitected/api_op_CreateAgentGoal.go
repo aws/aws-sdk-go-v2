@@ -31,7 +31,8 @@ func (c *Client) CreateAgentGoal(ctx context.Context, params *CreateAgentGoalInp
 
 type CreateAgentGoalInput struct {
 
-	// The Well-Architected Tool Framework pillars to associate with this goal.
+	// The Amazon Web Services Well-Architected Framework pillars to associate with
+	// this goal.
 	//
 	// This member is required.
 	Pillars []types.Pillar
@@ -69,7 +70,9 @@ func (v *CreateAgentGoalInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Description != nil {
 		s.WriteString(schemas.CreateAgentGoalRequest_description, *v.Description)
 	}
-	serializePillars(s, schemas.CreateAgentGoalRequest_pillars, v.Pillars)
+	if v.Pillars != nil {
+		serializePillars(s, schemas.CreateAgentGoalRequest_pillars, v.Pillars)
+	}
 	if v.ProfileArn != nil {
 		s.WriteString(schemas.CreateAgentGoalRequest_profileArn, *v.ProfileArn)
 	}

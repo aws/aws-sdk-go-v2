@@ -1,0 +1,5 @@
+POST /apps/__AppId__/entitlements/check
+
+Content-Type: application/json
+
+{"eventType":"__EventType__","properties":{"key0":"__Value__"},"quantity":"__Quantity__","scope":"sandbox","userId":"__UserId__"}

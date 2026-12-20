@@ -4,6 +4,8 @@ package s3tables
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/s3tables/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -13,8 +15,9 @@ import (
 //
 // For a list of S3 resources that support tagging, see [Managing tags for Amazon S3 resources].
 //
-// Permissions For tables and table buckets, you must have the
-// s3tables:ListTagsForResource permission to use this operation.
+// Permissions For tables, table buckets, and S3 Storage Lens for Tables
+// configurations, you must have the s3tables:ListTagsForResource permission to
+// use this operation.
 //
 // [Managing tags for Amazon S3 resources]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags
 func (c *Client) ListTagsForResource(ctx context.Context, params *ListTagsForResourceInput, optFns ...func(*Options)) (*ListTagsForResourceOutput, error) {
@@ -35,8 +38,9 @@ func (c *Client) ListTagsForResource(ctx context.Context, params *ListTagsForRes
 type ListTagsForResourceInput struct {
 
 	// The Amazon Resource Name (ARN) of the Amazon S3 Tables resource that you want
-	// to list tags for. The tagged resource can be a table bucket or a table. For a
-	// list of all S3 resources that support tagging, see [Managing tags for Amazon S3 resources].
+	// to list tags for. The tagged resource can be a table bucket, a table, or an S3
+	// Storage Lens for Tables configuration. For a list of all S3 resources that
+	// support tagging, see [Managing tags for Amazon S3 resources].
 	//
 	// [Managing tags for Amazon S3 resources]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags
 	//
@@ -44,6 +48,18 @@ type ListTagsForResourceInput struct {
 	ResourceArn *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ListTagsForResourceInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListTagsForResourceRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListTagsForResourceInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ResourceArn != nil {
+		s.WriteString(schemas.ListTagsForResourceRequest_resourceArn, *v.ResourceArn)
+	}
 }
 
 type ListTagsForResourceOutput struct {
@@ -60,13 +76,31 @@ type ListTagsForResourceOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListTagsForResourceOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListTagsForResourceResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListTagsForResourceOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Tags != nil {
+		serializeTags(s, schemas.ListTagsForResourceResponse_tags, v.Tags)
+	}
+}
+func (v *ListTagsForResourceOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListTagsForResourceResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListTagsForResourceResponse_tags:
+			return deserializeTags(d, schemas.ListTagsForResourceResponse_tags, &v.Tags)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListTagsForResourceMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpListTagsForResource{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListTagsForResource, schemas.ListTagsForResourceRequest, schemas.ListTagsForResourceResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpListTagsForResource{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListTagsForResource, schemas.ListTagsForResourceRequest, schemas.ListTagsForResourceResponse), output: &ListTagsForResourceOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

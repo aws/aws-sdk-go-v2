@@ -90,26 +90,6 @@ func (m *validateOpAssociateSubnets) HandleInitialize(ctx context.Context, in mi
 	return next.HandleInitialize(ctx, in)
 }
 
-type validateOpAttachRuleGroupsToProxyConfiguration struct {
-}
-
-func (*validateOpAttachRuleGroupsToProxyConfiguration) ID() string {
-	return "OperationInputValidation"
-}
-
-func (m *validateOpAttachRuleGroupsToProxyConfiguration) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
-	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
-) {
-	input, ok := in.Parameters.(*AttachRuleGroupsToProxyConfigurationInput)
-	if !ok {
-		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
-	}
-	if err := validateOpAttachRuleGroupsToProxyConfigurationInput(input); err != nil {
-		return out, metadata, err
-	}
-	return next.HandleInitialize(ctx, in)
-}
-
 type validateOpCreateContainerAssociation struct {
 }
 
@@ -170,81 +150,21 @@ func (m *validateOpCreateFirewallPolicy) HandleInitialize(ctx context.Context, i
 	return next.HandleInitialize(ctx, in)
 }
 
-type validateOpCreateProxyConfiguration struct {
+type validateOpCreateFirewallPolicyV2 struct {
 }
 
-func (*validateOpCreateProxyConfiguration) ID() string {
+func (*validateOpCreateFirewallPolicyV2) ID() string {
 	return "OperationInputValidation"
 }
 
-func (m *validateOpCreateProxyConfiguration) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+func (m *validateOpCreateFirewallPolicyV2) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
 	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
 ) {
-	input, ok := in.Parameters.(*CreateProxyConfigurationInput)
+	input, ok := in.Parameters.(*CreateFirewallPolicyV2Input)
 	if !ok {
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
-	if err := validateOpCreateProxyConfigurationInput(input); err != nil {
-		return out, metadata, err
-	}
-	return next.HandleInitialize(ctx, in)
-}
-
-type validateOpCreateProxy struct {
-}
-
-func (*validateOpCreateProxy) ID() string {
-	return "OperationInputValidation"
-}
-
-func (m *validateOpCreateProxy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
-	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
-) {
-	input, ok := in.Parameters.(*CreateProxyInput)
-	if !ok {
-		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
-	}
-	if err := validateOpCreateProxyInput(input); err != nil {
-		return out, metadata, err
-	}
-	return next.HandleInitialize(ctx, in)
-}
-
-type validateOpCreateProxyRuleGroup struct {
-}
-
-func (*validateOpCreateProxyRuleGroup) ID() string {
-	return "OperationInputValidation"
-}
-
-func (m *validateOpCreateProxyRuleGroup) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
-	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
-) {
-	input, ok := in.Parameters.(*CreateProxyRuleGroupInput)
-	if !ok {
-		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
-	}
-	if err := validateOpCreateProxyRuleGroupInput(input); err != nil {
-		return out, metadata, err
-	}
-	return next.HandleInitialize(ctx, in)
-}
-
-type validateOpCreateProxyRules struct {
-}
-
-func (*validateOpCreateProxyRules) ID() string {
-	return "OperationInputValidation"
-}
-
-func (m *validateOpCreateProxyRules) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
-	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
-) {
-	input, ok := in.Parameters.(*CreateProxyRulesInput)
-	if !ok {
-		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
-	}
-	if err := validateOpCreateProxyRulesInput(input); err != nil {
+	if err := validateOpCreateFirewallPolicyV2Input(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -350,26 +270,6 @@ func (m *validateOpDeleteProxy) HandleInitialize(ctx context.Context, in middlew
 	return next.HandleInitialize(ctx, in)
 }
 
-type validateOpDeleteProxyRules struct {
-}
-
-func (*validateOpDeleteProxyRules) ID() string {
-	return "OperationInputValidation"
-}
-
-func (m *validateOpDeleteProxyRules) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
-	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
-) {
-	input, ok := in.Parameters.(*DeleteProxyRulesInput)
-	if !ok {
-		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
-	}
-	if err := validateOpDeleteProxyRulesInput(input); err != nil {
-		return out, metadata, err
-	}
-	return next.HandleInitialize(ctx, in)
-}
-
 type validateOpDeleteResourcePolicy struct {
 }
 
@@ -430,26 +330,6 @@ func (m *validateOpDescribeFlowOperation) HandleInitialize(ctx context.Context, 
 	return next.HandleInitialize(ctx, in)
 }
 
-type validateOpDescribeProxyRule struct {
-}
-
-func (*validateOpDescribeProxyRule) ID() string {
-	return "OperationInputValidation"
-}
-
-func (m *validateOpDescribeProxyRule) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
-	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
-) {
-	input, ok := in.Parameters.(*DescribeProxyRuleInput)
-	if !ok {
-		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
-	}
-	if err := validateOpDescribeProxyRuleInput(input); err != nil {
-		return out, metadata, err
-	}
-	return next.HandleInitialize(ctx, in)
-}
-
 type validateOpDescribeResourcePolicy struct {
 }
 
@@ -485,26 +365,6 @@ func (m *validateOpDescribeVpcEndpointAssociation) HandleInitialize(ctx context.
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDescribeVpcEndpointAssociationInput(input); err != nil {
-		return out, metadata, err
-	}
-	return next.HandleInitialize(ctx, in)
-}
-
-type validateOpDetachRuleGroupsFromProxyConfiguration struct {
-}
-
-func (*validateOpDetachRuleGroupsFromProxyConfiguration) ID() string {
-	return "OperationInputValidation"
-}
-
-func (m *validateOpDetachRuleGroupsFromProxyConfiguration) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
-	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
-) {
-	input, ok := in.Parameters.(*DetachRuleGroupsFromProxyConfigurationInput)
-	if !ok {
-		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
-	}
-	if err := validateOpDetachRuleGroupsFromProxyConfigurationInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -605,6 +465,26 @@ func (m *validateOpListFlowOperations) HandleInitialize(ctx context.Context, in 
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpListFlowOperationsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListResourcesInContextStore struct {
+}
+
+func (*validateOpListResourcesInContextStore) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListResourcesInContextStore) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListResourcesInContextStoreInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListResourcesInContextStoreInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -890,6 +770,26 @@ func (m *validateOpUpdateFirewallPolicy) HandleInitialize(ctx context.Context, i
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateFirewallPolicyV2 struct {
+}
+
+func (*validateOpUpdateFirewallPolicyV2) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateFirewallPolicyV2) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateFirewallPolicyV2Input)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateFirewallPolicyV2Input(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateLoggingConfiguration struct {
 }
 
@@ -905,106 +805,6 @@ func (m *validateOpUpdateLoggingConfiguration) HandleInitialize(ctx context.Cont
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpUpdateLoggingConfigurationInput(input); err != nil {
-		return out, metadata, err
-	}
-	return next.HandleInitialize(ctx, in)
-}
-
-type validateOpUpdateProxyConfiguration struct {
-}
-
-func (*validateOpUpdateProxyConfiguration) ID() string {
-	return "OperationInputValidation"
-}
-
-func (m *validateOpUpdateProxyConfiguration) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
-	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
-) {
-	input, ok := in.Parameters.(*UpdateProxyConfigurationInput)
-	if !ok {
-		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
-	}
-	if err := validateOpUpdateProxyConfigurationInput(input); err != nil {
-		return out, metadata, err
-	}
-	return next.HandleInitialize(ctx, in)
-}
-
-type validateOpUpdateProxy struct {
-}
-
-func (*validateOpUpdateProxy) ID() string {
-	return "OperationInputValidation"
-}
-
-func (m *validateOpUpdateProxy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
-	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
-) {
-	input, ok := in.Parameters.(*UpdateProxyInput)
-	if !ok {
-		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
-	}
-	if err := validateOpUpdateProxyInput(input); err != nil {
-		return out, metadata, err
-	}
-	return next.HandleInitialize(ctx, in)
-}
-
-type validateOpUpdateProxyRuleGroupPriorities struct {
-}
-
-func (*validateOpUpdateProxyRuleGroupPriorities) ID() string {
-	return "OperationInputValidation"
-}
-
-func (m *validateOpUpdateProxyRuleGroupPriorities) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
-	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
-) {
-	input, ok := in.Parameters.(*UpdateProxyRuleGroupPrioritiesInput)
-	if !ok {
-		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
-	}
-	if err := validateOpUpdateProxyRuleGroupPrioritiesInput(input); err != nil {
-		return out, metadata, err
-	}
-	return next.HandleInitialize(ctx, in)
-}
-
-type validateOpUpdateProxyRule struct {
-}
-
-func (*validateOpUpdateProxyRule) ID() string {
-	return "OperationInputValidation"
-}
-
-func (m *validateOpUpdateProxyRule) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
-	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
-) {
-	input, ok := in.Parameters.(*UpdateProxyRuleInput)
-	if !ok {
-		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
-	}
-	if err := validateOpUpdateProxyRuleInput(input); err != nil {
-		return out, metadata, err
-	}
-	return next.HandleInitialize(ctx, in)
-}
-
-type validateOpUpdateProxyRulePriorities struct {
-}
-
-func (*validateOpUpdateProxyRulePriorities) ID() string {
-	return "OperationInputValidation"
-}
-
-func (m *validateOpUpdateProxyRulePriorities) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
-	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
-) {
-	input, ok := in.Parameters.(*UpdateProxyRulePrioritiesInput)
-	if !ok {
-		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
-	}
-	if err := validateOpUpdateProxyRulePrioritiesInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1106,10 +906,6 @@ func addOpAssociateSubnetsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpAssociateSubnets{}, middleware.After)
 }
 
-func addOpAttachRuleGroupsToProxyConfigurationValidationMiddleware(stack *middleware.Stack) error {
-	return stack.Initialize.Add(&validateOpAttachRuleGroupsToProxyConfiguration{}, middleware.After)
-}
-
 func addOpCreateContainerAssociationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateContainerAssociation{}, middleware.After)
 }
@@ -1122,20 +918,8 @@ func addOpCreateFirewallPolicyValidationMiddleware(stack *middleware.Stack) erro
 	return stack.Initialize.Add(&validateOpCreateFirewallPolicy{}, middleware.After)
 }
 
-func addOpCreateProxyConfigurationValidationMiddleware(stack *middleware.Stack) error {
-	return stack.Initialize.Add(&validateOpCreateProxyConfiguration{}, middleware.After)
-}
-
-func addOpCreateProxyValidationMiddleware(stack *middleware.Stack) error {
-	return stack.Initialize.Add(&validateOpCreateProxy{}, middleware.After)
-}
-
-func addOpCreateProxyRuleGroupValidationMiddleware(stack *middleware.Stack) error {
-	return stack.Initialize.Add(&validateOpCreateProxyRuleGroup{}, middleware.After)
-}
-
-func addOpCreateProxyRulesValidationMiddleware(stack *middleware.Stack) error {
-	return stack.Initialize.Add(&validateOpCreateProxyRules{}, middleware.After)
+func addOpCreateFirewallPolicyV2ValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateFirewallPolicyV2{}, middleware.After)
 }
 
 func addOpCreateRuleGroupValidationMiddleware(stack *middleware.Stack) error {
@@ -1158,10 +942,6 @@ func addOpDeleteProxyValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteProxy{}, middleware.After)
 }
 
-func addOpDeleteProxyRulesValidationMiddleware(stack *middleware.Stack) error {
-	return stack.Initialize.Add(&validateOpDeleteProxyRules{}, middleware.After)
-}
-
 func addOpDeleteResourcePolicyValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteResourcePolicy{}, middleware.After)
 }
@@ -1174,20 +954,12 @@ func addOpDescribeFlowOperationValidationMiddleware(stack *middleware.Stack) err
 	return stack.Initialize.Add(&validateOpDescribeFlowOperation{}, middleware.After)
 }
 
-func addOpDescribeProxyRuleValidationMiddleware(stack *middleware.Stack) error {
-	return stack.Initialize.Add(&validateOpDescribeProxyRule{}, middleware.After)
-}
-
 func addOpDescribeResourcePolicyValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDescribeResourcePolicy{}, middleware.After)
 }
 
 func addOpDescribeVpcEndpointAssociationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDescribeVpcEndpointAssociation{}, middleware.After)
-}
-
-func addOpDetachRuleGroupsFromProxyConfigurationValidationMiddleware(stack *middleware.Stack) error {
-	return stack.Initialize.Add(&validateOpDetachRuleGroupsFromProxyConfiguration{}, middleware.After)
 }
 
 func addOpDisassociateAvailabilityZonesValidationMiddleware(stack *middleware.Stack) error {
@@ -1208,6 +980,10 @@ func addOpListFlowOperationResultsValidationMiddleware(stack *middleware.Stack) 
 
 func addOpListFlowOperationsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListFlowOperations{}, middleware.After)
+}
+
+func addOpListResourcesInContextStoreValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListResourcesInContextStore{}, middleware.After)
 }
 
 func addOpListTagsForResourceValidationMiddleware(stack *middleware.Stack) error {
@@ -1266,28 +1042,12 @@ func addOpUpdateFirewallPolicyValidationMiddleware(stack *middleware.Stack) erro
 	return stack.Initialize.Add(&validateOpUpdateFirewallPolicy{}, middleware.After)
 }
 
+func addOpUpdateFirewallPolicyV2ValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateFirewallPolicyV2{}, middleware.After)
+}
+
 func addOpUpdateLoggingConfigurationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateLoggingConfiguration{}, middleware.After)
-}
-
-func addOpUpdateProxyConfigurationValidationMiddleware(stack *middleware.Stack) error {
-	return stack.Initialize.Add(&validateOpUpdateProxyConfiguration{}, middleware.After)
-}
-
-func addOpUpdateProxyValidationMiddleware(stack *middleware.Stack) error {
-	return stack.Initialize.Add(&validateOpUpdateProxy{}, middleware.After)
-}
-
-func addOpUpdateProxyRuleGroupPrioritiesValidationMiddleware(stack *middleware.Stack) error {
-	return stack.Initialize.Add(&validateOpUpdateProxyRuleGroupPriorities{}, middleware.After)
-}
-
-func addOpUpdateProxyRuleValidationMiddleware(stack *middleware.Stack) error {
-	return stack.Initialize.Add(&validateOpUpdateProxyRule{}, middleware.After)
-}
-
-func addOpUpdateProxyRulePrioritiesValidationMiddleware(stack *middleware.Stack) error {
-	return stack.Initialize.Add(&validateOpUpdateProxyRulePriorities{}, middleware.After)
 }
 
 func addOpUpdateProxySettingsValidationMiddleware(stack *middleware.Stack) error {
@@ -1405,6 +1165,75 @@ func validateContainerAttribute(v *types.ContainerAttribute) error {
 	}
 }
 
+func validateContainerAttributeFilterGroup(v *types.ContainerAttributeFilterGroup) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ContainerAttributeFilterGroup"}
+	if v.AttributeFilters != nil {
+		if err := validateContainerAttributePredicates(v.AttributeFilters); err != nil {
+			invalidParams.AddNested("AttributeFilters", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateContainerAttributeFilterGroups(v []types.ContainerAttributeFilterGroup) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ContainerAttributeFilterGroups"}
+	for i := range v {
+		if err := validateContainerAttributeFilterGroup(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateContainerAttributePredicate(v *types.ContainerAttributePredicate) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ContainerAttributePredicate"}
+	if v.Key == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Key"))
+	}
+	if v.Value == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Value"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateContainerAttributePredicates(v []types.ContainerAttributePredicate) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ContainerAttributePredicates"}
+	for i := range v {
+		if err := validateContainerAttributePredicate(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateContainerAttributes(v []types.ContainerAttribute) error {
 	if v == nil {
 		return nil
@@ -1435,6 +1264,11 @@ func validateContainerMonitoringConfiguration(v *types.ContainerMonitoringConfig
 			invalidParams.AddNested("AttributeFilters", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.AttributeFilterGroups != nil {
+		if err := validateContainerAttributeFilterGroups(v.AttributeFilterGroups); err != nil {
+			invalidParams.AddNested("AttributeFilterGroups", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -1450,6 +1284,39 @@ func validateContainerMonitoringConfigurations(v []types.ContainerMonitoringConf
 	for i := range v {
 		if err := validateContainerMonitoringConfiguration(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateContextSet(v *types.ContextSet) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ContextSet"}
+	if v.Definition == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Definition"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateContextSets(v map[string]types.ContextSet) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ContextSets"}
+	for key := range v {
+		value := v[key]
+		if err := validateContextSet(&value); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%q]", key), err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -1530,6 +1397,21 @@ func validateDimensions(v []types.Dimension) error {
 	}
 }
 
+func validateDomainMatch(v *types.DomainMatch) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DomainMatch"}
+	if v.Domains == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Domains"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateEncryptionConfiguration(v *types.EncryptionConfiguration) error {
 	if v == nil {
 		return nil
@@ -1574,6 +1456,169 @@ func validateFirewallPolicy(v *types.FirewallPolicy) error {
 	if v.PolicyVariables != nil {
 		if err := validatePolicyVariables(v.PolicyVariables); err != nil {
 			invalidParams.AddNested("PolicyVariables", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Route53ResolvedIPValidation != nil {
+		if err := validateRoute53ResolvedIPValidation(v.Route53ResolvedIPValidation); err != nil {
+			invalidParams.AddNested("Route53ResolvedIPValidation", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateFirewallPolicyV2(v *types.FirewallPolicyV2) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "FirewallPolicyV2"}
+	if v.FirewallRuleGroupEntries != nil {
+		if err := validateFirewallRuleGroupEntries(v.FirewallRuleGroupEntries); err != nil {
+			invalidParams.AddNested("FirewallRuleGroupEntries", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.IpsRuleGroupEntries != nil {
+		if err := validateIpsRuleGroupEntries(v.IpsRuleGroupEntries); err != nil {
+			invalidParams.AddNested("IpsRuleGroupEntries", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.PolicyVariables != nil {
+		if err := validatePolicyVariables(v.PolicyVariables); err != nil {
+			invalidParams.AddNested("PolicyVariables", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Route53ResolvedIPValidation != nil {
+		if err := validateRoute53ResolvedIPValidation(v.Route53ResolvedIPValidation); err != nil {
+			invalidParams.AddNested("Route53ResolvedIPValidation", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateFirewallRule(v *types.FirewallRule) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "FirewallRule"}
+	if len(v.Action) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Action"))
+	}
+	if len(v.ActionScope) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("ActionScope"))
+	}
+	if len(v.Hook) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Hook"))
+	}
+	if len(v.Protocol) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Protocol"))
+	}
+	if v.RuleOptions != nil {
+		if err := validateRuleOptions(v.RuleOptions); err != nil {
+			invalidParams.AddNested("RuleOptions", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateFirewallRuleGroup(v *types.FirewallRuleGroup) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "FirewallRuleGroup"}
+	if v.RulesSource == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RulesSource"))
+	} else if v.RulesSource != nil {
+		if err := validateFirewallRulesSource(v.RulesSource); err != nil {
+			invalidParams.AddNested("RulesSource", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.RuleVariables != nil {
+		if err := validateRuleVariables(v.RuleVariables); err != nil {
+			invalidParams.AddNested("RuleVariables", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateFirewallRuleGroupEntries(v []types.FirewallRuleGroupEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "FirewallRuleGroupEntries"}
+	for i := range v {
+		if err := validateFirewallRuleGroupEntry(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateFirewallRuleGroupEntry(v *types.FirewallRuleGroupEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "FirewallRuleGroupEntry"}
+	if v.InlineRuleGroup != nil {
+		if err := validateFirewallRuleGroup(v.InlineRuleGroup); err != nil {
+			invalidParams.AddNested("InlineRuleGroup", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateFirewallRules(v []types.FirewallRule) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "FirewallRules"}
+	for i := range v {
+		if err := validateFirewallRule(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateFirewallRulesSource(v *types.FirewallRulesSource) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "FirewallRulesSource"}
+	if v.FirewallRules != nil {
+		if err := validateFirewallRules(v.FirewallRules); err != nil {
+			invalidParams.AddNested("FirewallRules", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.RulesSourceList != nil {
+		if err := validateRulesSourceList(v.RulesSourceList); err != nil {
+			invalidParams.AddNested("RulesSourceList", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -1652,6 +1697,21 @@ func validateHeader(v *types.Header) error {
 	}
 }
 
+func validateIgwFirewallConfiguration(v *types.IgwFirewallConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IgwFirewallConfiguration"}
+	if len(v.EnforcementMode) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("EnforcementMode"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateIPSet(v *types.IPSet) error {
 	if v == nil {
 		return nil
@@ -1685,13 +1745,33 @@ func validateIPSets(v map[string]types.IPSet) error {
 	}
 }
 
-func validateListenerPropertiesRequest(v []types.ListenerPropertyRequest) error {
+func validateIpsRuleGroup(v *types.IpsRuleGroup) error {
 	if v == nil {
 		return nil
 	}
-	invalidParams := smithy.InvalidParamsError{Context: "ListenerPropertiesRequest"}
+	invalidParams := smithy.InvalidParamsError{Context: "IpsRuleGroup"}
+	if v.RulesSource == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RulesSource"))
+	}
+	if v.RuleVariables != nil {
+		if err := validateRuleVariables(v.RuleVariables); err != nil {
+			invalidParams.AddNested("RuleVariables", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateIpsRuleGroupEntries(v []types.IpsRuleGroupEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IpsRuleGroupEntries"}
 	for i := range v {
-		if err := validateListenerPropertyRequest(&v[i]); err != nil {
+		if err := validateIpsRuleGroupEntry(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
 	}
@@ -1702,16 +1782,15 @@ func validateListenerPropertiesRequest(v []types.ListenerPropertyRequest) error 
 	}
 }
 
-func validateListenerPropertyRequest(v *types.ListenerPropertyRequest) error {
+func validateIpsRuleGroupEntry(v *types.IpsRuleGroupEntry) error {
 	if v == nil {
 		return nil
 	}
-	invalidParams := smithy.InvalidParamsError{Context: "ListenerPropertyRequest"}
-	if v.Port == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("Port"))
-	}
-	if len(v.Type) == 0 {
-		invalidParams.Add(smithy.NewErrParamRequired("Type"))
+	invalidParams := smithy.InvalidParamsError{Context: "IpsRuleGroupEntry"}
+	if v.InlineRuleGroup != nil {
+		if err := validateIpsRuleGroup(v.InlineRuleGroup); err != nil {
+			invalidParams.AddNested("InlineRuleGroup", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1814,13 +1893,13 @@ func validateMatchAttributes(v *types.MatchAttributes) error {
 	}
 }
 
-func validateNatGatewayMapping(v *types.NatGatewayMapping) error {
+func validateNatGatewayCreateMapping(v *types.NatGatewayCreateMapping) error {
 	if v == nil {
 		return nil
 	}
-	invalidParams := smithy.InvalidParamsError{Context: "NatGatewayMapping"}
-	if v.NatGatewayId == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("NatGatewayId"))
+	invalidParams := smithy.InvalidParamsError{Context: "NatGatewayCreateMapping"}
+	if v.SubnetId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SubnetId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1829,13 +1908,13 @@ func validateNatGatewayMapping(v *types.NatGatewayMapping) error {
 	}
 }
 
-func validateNatGatewayMappingsList(v []types.NatGatewayMapping) error {
+func validateNatGatewayCreateMappingsList(v []types.NatGatewayCreateMapping) error {
 	if v == nil {
 		return nil
 	}
-	invalidParams := smithy.InvalidParamsError{Context: "NatGatewayMappingsList"}
+	invalidParams := smithy.InvalidParamsError{Context: "NatGatewayCreateMappingsList"}
 	for i := range v {
-		if err := validateNatGatewayMapping(&v[i]); err != nil {
+		if err := validateNatGatewayCreateMapping(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
 	}
@@ -1917,6 +1996,54 @@ func validatePublishMetricAction(v *types.PublishMetricAction) error {
 	} else if v.Dimensions != nil {
 		if err := validateDimensions(v.Dimensions); err != nil {
 			invalidParams.AddNested("Dimensions", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateRoute53ResolvedIPValidation(v *types.Route53ResolvedIPValidation) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "Route53ResolvedIPValidation"}
+	if len(v.Action) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Action"))
+	}
+	if v.DNSFirewallRuleGroupId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DNSFirewallRuleGroupId"))
+	}
+	if len(v.DNSExpiryExceptionPolicy) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("DNSExpiryExceptionPolicy"))
+	}
+	if v.BypassDestinationValidationIPRanges != nil {
+		if err := validateRoute53ResolvedIPValidationAddresses(v.BypassDestinationValidationIPRanges); err != nil {
+			invalidParams.AddNested("BypassDestinationValidationIPRanges", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.SourceIPRanges != nil {
+		if err := validateRoute53ResolvedIPValidationAddresses(v.SourceIPRanges); err != nil {
+			invalidParams.AddNested("SourceIPRanges", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateRoute53ResolvedIPValidationAddresses(v []types.Address) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "Route53ResolvedIPValidationAddresses"}
+	for i := range v {
+		if err := validateAddress(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -2062,6 +2189,11 @@ func validateRuleVariables(v *types.RuleVariables) error {
 			invalidParams.AddNested("IPSets", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.ContextSets != nil {
+		if err := validateContextSets(v.ContextSets); err != nil {
+			invalidParams.AddNested("ContextSets", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -2126,6 +2258,11 @@ func validateServerCertificateScope(v *types.ServerCertificateScope) error {
 	if v.DestinationPorts != nil {
 		if err := validatePortRanges(v.DestinationPorts); err != nil {
 			invalidParams.AddNested("DestinationPorts", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.DomainMatch != nil {
+		if err := validateDomainMatch(v.DomainMatch); err != nil {
+			invalidParams.AddNested("DomainMatch", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -2527,23 +2664,10 @@ func validateOpAssociateSubnetsInput(v *AssociateSubnetsInput) error {
 			invalidParams.AddNested("SubnetMappings", err.(smithy.InvalidParamsError))
 		}
 	}
-	if invalidParams.Len() > 0 {
-		return invalidParams
-	} else {
-		return nil
-	}
-}
-
-func validateOpAttachRuleGroupsToProxyConfigurationInput(v *AttachRuleGroupsToProxyConfigurationInput) error {
-	if v == nil {
-		return nil
-	}
-	invalidParams := smithy.InvalidParamsError{Context: "AttachRuleGroupsToProxyConfigurationInput"}
-	if v.RuleGroups == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("RuleGroups"))
-	}
-	if v.UpdateToken == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("UpdateToken"))
+	if v.NatGatewayCreateMappings != nil {
+		if err := validateNatGatewayCreateMappingsList(v.NatGatewayCreateMappings); err != nil {
+			invalidParams.AddNested("NatGatewayCreateMappings", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2613,9 +2737,14 @@ func validateOpCreateFirewallInput(v *CreateFirewallInput) error {
 			invalidParams.AddNested("AvailabilityZoneMappings", err.(smithy.InvalidParamsError))
 		}
 	}
-	if v.NatGatewayMappings != nil {
-		if err := validateNatGatewayMappingsList(v.NatGatewayMappings); err != nil {
-			invalidParams.AddNested("NatGatewayMappings", err.(smithy.InvalidParamsError))
+	if v.IgwFirewallConfiguration != nil {
+		if err := validateIgwFirewallConfiguration(v.IgwFirewallConfiguration); err != nil {
+			invalidParams.AddNested("IgwFirewallConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.NatGatewayCreateMappings != nil {
+		if err := validateNatGatewayCreateMappingsList(v.NatGatewayCreateMappings); err != nil {
+			invalidParams.AddNested("NatGatewayCreateMappings", err.(smithy.InvalidParamsError))
 		}
 	}
 	if v.ProxySettings != nil {
@@ -2667,87 +2796,30 @@ func validateOpCreateFirewallPolicyInput(v *CreateFirewallPolicyInput) error {
 	}
 }
 
-func validateOpCreateProxyConfigurationInput(v *CreateProxyConfigurationInput) error {
+func validateOpCreateFirewallPolicyV2Input(v *CreateFirewallPolicyV2Input) error {
 	if v == nil {
 		return nil
 	}
-	invalidParams := smithy.InvalidParamsError{Context: "CreateProxyConfigurationInput"}
-	if v.ProxyConfigurationName == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("ProxyConfigurationName"))
+	invalidParams := smithy.InvalidParamsError{Context: "CreateFirewallPolicyV2Input"}
+	if v.FirewallPolicyV2Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("FirewallPolicyV2Name"))
 	}
-	if v.DefaultRulePhaseActions == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("DefaultRulePhaseActions"))
+	if v.FirewallPolicyV2 == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("FirewallPolicyV2"))
+	} else if v.FirewallPolicyV2 != nil {
+		if err := validateFirewallPolicyV2(v.FirewallPolicyV2); err != nil {
+			invalidParams.AddNested("FirewallPolicyV2", err.(smithy.InvalidParamsError))
+		}
 	}
 	if v.Tags != nil {
 		if err := validateTagList(v.Tags); err != nil {
 			invalidParams.AddNested("Tags", err.(smithy.InvalidParamsError))
 		}
 	}
-	if invalidParams.Len() > 0 {
-		return invalidParams
-	} else {
-		return nil
-	}
-}
-
-func validateOpCreateProxyInput(v *CreateProxyInput) error {
-	if v == nil {
-		return nil
-	}
-	invalidParams := smithy.InvalidParamsError{Context: "CreateProxyInput"}
-	if v.ProxyName == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("ProxyName"))
-	}
-	if v.NatGatewayId == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("NatGatewayId"))
-	}
-	if v.ListenerProperties != nil {
-		if err := validateListenerPropertiesRequest(v.ListenerProperties); err != nil {
-			invalidParams.AddNested("ListenerProperties", err.(smithy.InvalidParamsError))
+	if v.EncryptionConfiguration != nil {
+		if err := validateEncryptionConfiguration(v.EncryptionConfiguration); err != nil {
+			invalidParams.AddNested("EncryptionConfiguration", err.(smithy.InvalidParamsError))
 		}
-	}
-	if v.TlsInterceptProperties == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("TlsInterceptProperties"))
-	}
-	if v.Tags != nil {
-		if err := validateTagList(v.Tags); err != nil {
-			invalidParams.AddNested("Tags", err.(smithy.InvalidParamsError))
-		}
-	}
-	if invalidParams.Len() > 0 {
-		return invalidParams
-	} else {
-		return nil
-	}
-}
-
-func validateOpCreateProxyRuleGroupInput(v *CreateProxyRuleGroupInput) error {
-	if v == nil {
-		return nil
-	}
-	invalidParams := smithy.InvalidParamsError{Context: "CreateProxyRuleGroupInput"}
-	if v.ProxyRuleGroupName == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("ProxyRuleGroupName"))
-	}
-	if v.Tags != nil {
-		if err := validateTagList(v.Tags); err != nil {
-			invalidParams.AddNested("Tags", err.(smithy.InvalidParamsError))
-		}
-	}
-	if invalidParams.Len() > 0 {
-		return invalidParams
-	} else {
-		return nil
-	}
-}
-
-func validateOpCreateProxyRulesInput(v *CreateProxyRulesInput) error {
-	if v == nil {
-		return nil
-	}
-	invalidParams := smithy.InvalidParamsError{Context: "CreateProxyRulesInput"}
-	if v.Rules == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("Rules"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2767,6 +2839,16 @@ func validateOpCreateRuleGroupInput(v *CreateRuleGroupInput) error {
 	if v.RuleGroup != nil {
 		if err := validateRuleGroup(v.RuleGroup); err != nil {
 			invalidParams.AddNested("RuleGroup", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.FirewallRuleGroup != nil {
+		if err := validateFirewallRuleGroup(v.FirewallRuleGroup); err != nil {
+			invalidParams.AddNested("FirewallRuleGroup", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.IpsRuleGroup != nil {
+		if err := validateIpsRuleGroup(v.IpsRuleGroup); err != nil {
+			invalidParams.AddNested("IpsRuleGroup", err.(smithy.InvalidParamsError))
 		}
 	}
 	if len(v.Type) == 0 {
@@ -2884,21 +2966,6 @@ func validateOpDeleteProxyInput(v *DeleteProxyInput) error {
 	}
 }
 
-func validateOpDeleteProxyRulesInput(v *DeleteProxyRulesInput) error {
-	if v == nil {
-		return nil
-	}
-	invalidParams := smithy.InvalidParamsError{Context: "DeleteProxyRulesInput"}
-	if v.Rules == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("Rules"))
-	}
-	if invalidParams.Len() > 0 {
-		return invalidParams
-	} else {
-		return nil
-	}
-}
-
 func validateOpDeleteResourcePolicyInput(v *DeleteResourcePolicyInput) error {
 	if v == nil {
 		return nil
@@ -2947,21 +3014,6 @@ func validateOpDescribeFlowOperationInput(v *DescribeFlowOperationInput) error {
 	}
 }
 
-func validateOpDescribeProxyRuleInput(v *DescribeProxyRuleInput) error {
-	if v == nil {
-		return nil
-	}
-	invalidParams := smithy.InvalidParamsError{Context: "DescribeProxyRuleInput"}
-	if v.ProxyRuleName == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("ProxyRuleName"))
-	}
-	if invalidParams.Len() > 0 {
-		return invalidParams
-	} else {
-		return nil
-	}
-}
-
 func validateOpDescribeResourcePolicyInput(v *DescribeResourcePolicyInput) error {
 	if v == nil {
 		return nil
@@ -2984,21 +3036,6 @@ func validateOpDescribeVpcEndpointAssociationInput(v *DescribeVpcEndpointAssocia
 	invalidParams := smithy.InvalidParamsError{Context: "DescribeVpcEndpointAssociationInput"}
 	if v.VpcEndpointAssociationArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("VpcEndpointAssociationArn"))
-	}
-	if invalidParams.Len() > 0 {
-		return invalidParams
-	} else {
-		return nil
-	}
-}
-
-func validateOpDetachRuleGroupsFromProxyConfigurationInput(v *DetachRuleGroupsFromProxyConfigurationInput) error {
-	if v == nil {
-		return nil
-	}
-	invalidParams := smithy.InvalidParamsError{Context: "DetachRuleGroupsFromProxyConfigurationInput"}
-	if v.UpdateToken == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("UpdateToken"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -3081,6 +3118,21 @@ func validateOpListFlowOperationsInput(v *ListFlowOperationsInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "ListFlowOperationsInput"}
 	if v.FirewallArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("FirewallArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListResourcesInContextStoreInput(v *ListResourcesInContextStoreInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListResourcesInContextStoreInput"}
+	if v.ContextStoreId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ContextStoreId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -3346,6 +3398,33 @@ func validateOpUpdateFirewallPolicyInput(v *UpdateFirewallPolicyInput) error {
 	}
 }
 
+func validateOpUpdateFirewallPolicyV2Input(v *UpdateFirewallPolicyV2Input) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateFirewallPolicyV2Input"}
+	if v.UpdateToken == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("UpdateToken"))
+	}
+	if v.FirewallPolicyV2 == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("FirewallPolicyV2"))
+	} else if v.FirewallPolicyV2 != nil {
+		if err := validateFirewallPolicyV2(v.FirewallPolicyV2); err != nil {
+			invalidParams.AddNested("FirewallPolicyV2", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.EncryptionConfiguration != nil {
+		if err := validateEncryptionConfiguration(v.EncryptionConfiguration); err != nil {
+			invalidParams.AddNested("EncryptionConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpUpdateLoggingConfigurationInput(v *UpdateLoggingConfigurationInput) error {
 	if v == nil {
 		return nil
@@ -3355,109 +3434,6 @@ func validateOpUpdateLoggingConfigurationInput(v *UpdateLoggingConfigurationInpu
 		if err := validateLoggingConfiguration(v.LoggingConfiguration); err != nil {
 			invalidParams.AddNested("LoggingConfiguration", err.(smithy.InvalidParamsError))
 		}
-	}
-	if invalidParams.Len() > 0 {
-		return invalidParams
-	} else {
-		return nil
-	}
-}
-
-func validateOpUpdateProxyConfigurationInput(v *UpdateProxyConfigurationInput) error {
-	if v == nil {
-		return nil
-	}
-	invalidParams := smithy.InvalidParamsError{Context: "UpdateProxyConfigurationInput"}
-	if v.DefaultRulePhaseActions == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("DefaultRulePhaseActions"))
-	}
-	if v.UpdateToken == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("UpdateToken"))
-	}
-	if invalidParams.Len() > 0 {
-		return invalidParams
-	} else {
-		return nil
-	}
-}
-
-func validateOpUpdateProxyInput(v *UpdateProxyInput) error {
-	if v == nil {
-		return nil
-	}
-	invalidParams := smithy.InvalidParamsError{Context: "UpdateProxyInput"}
-	if v.NatGatewayId == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("NatGatewayId"))
-	}
-	if v.ListenerPropertiesToAdd != nil {
-		if err := validateListenerPropertiesRequest(v.ListenerPropertiesToAdd); err != nil {
-			invalidParams.AddNested("ListenerPropertiesToAdd", err.(smithy.InvalidParamsError))
-		}
-	}
-	if v.ListenerPropertiesToRemove != nil {
-		if err := validateListenerPropertiesRequest(v.ListenerPropertiesToRemove); err != nil {
-			invalidParams.AddNested("ListenerPropertiesToRemove", err.(smithy.InvalidParamsError))
-		}
-	}
-	if v.UpdateToken == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("UpdateToken"))
-	}
-	if invalidParams.Len() > 0 {
-		return invalidParams
-	} else {
-		return nil
-	}
-}
-
-func validateOpUpdateProxyRuleGroupPrioritiesInput(v *UpdateProxyRuleGroupPrioritiesInput) error {
-	if v == nil {
-		return nil
-	}
-	invalidParams := smithy.InvalidParamsError{Context: "UpdateProxyRuleGroupPrioritiesInput"}
-	if v.RuleGroups == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("RuleGroups"))
-	}
-	if v.UpdateToken == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("UpdateToken"))
-	}
-	if invalidParams.Len() > 0 {
-		return invalidParams
-	} else {
-		return nil
-	}
-}
-
-func validateOpUpdateProxyRuleInput(v *UpdateProxyRuleInput) error {
-	if v == nil {
-		return nil
-	}
-	invalidParams := smithy.InvalidParamsError{Context: "UpdateProxyRuleInput"}
-	if v.ProxyRuleName == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("ProxyRuleName"))
-	}
-	if v.UpdateToken == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("UpdateToken"))
-	}
-	if invalidParams.Len() > 0 {
-		return invalidParams
-	} else {
-		return nil
-	}
-}
-
-func validateOpUpdateProxyRulePrioritiesInput(v *UpdateProxyRulePrioritiesInput) error {
-	if v == nil {
-		return nil
-	}
-	invalidParams := smithy.InvalidParamsError{Context: "UpdateProxyRulePrioritiesInput"}
-	if len(v.RuleGroupRequestPhase) == 0 {
-		invalidParams.Add(smithy.NewErrParamRequired("RuleGroupRequestPhase"))
-	}
-	if v.Rules == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("Rules"))
-	}
-	if v.UpdateToken == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("UpdateToken"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -3494,6 +3470,16 @@ func validateOpUpdateRuleGroupInput(v *UpdateRuleGroupInput) error {
 	if v.RuleGroup != nil {
 		if err := validateRuleGroup(v.RuleGroup); err != nil {
 			invalidParams.AddNested("RuleGroup", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.FirewallRuleGroup != nil {
+		if err := validateFirewallRuleGroup(v.FirewallRuleGroup); err != nil {
+			invalidParams.AddNested("FirewallRuleGroup", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.IpsRuleGroup != nil {
+		if err := validateIpsRuleGroup(v.IpsRuleGroup); err != nil {
+			invalidParams.AddNested("IpsRuleGroup", err.(smithy.InvalidParamsError))
 		}
 	}
 	if v.EncryptionConfiguration != nil {

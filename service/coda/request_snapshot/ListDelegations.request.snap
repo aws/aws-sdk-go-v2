@@ -1,0 +1,6 @@
+POST /
+
+Content-Type: application/x-amz-json-1.0
+X-Amz-Target: CODA_20261007.ListDelegations
+
+{"Direction":"INCOMING","MaxResults":1,"NextToken":"__NextToken__","RenewalStatus":[{"Comparison":"EQUALS","Value":"PENDING_RENEWAL"},{"Comparison":"EQUALS","Value":"PENDING_RENEWAL"}],"Status":[{"Comparison":"EQUALS","Value":"REQUESTED"},{"Comparison":"EQUALS","Value":"REQUESTED"}],"TargetAccountId":[{"Comparison":"EQUALS","Value":"__Value__"},{"Comparison":"EQUALS","Value":"__Value__"}]}

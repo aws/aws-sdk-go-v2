@@ -31,6 +31,8 @@ func (c *Client) StartOpportunityFromEngagementTask(ctx context.Context, params 
 	return out, nil
 }
 
+// Contains the request parameters for the StartOpportunityFromEngagementTask
+// operation.
 type StartOpportunityFromEngagementTaskInput struct {
 
 	// Specifies the catalog in which the opportunity creation task is executed.
@@ -85,9 +87,13 @@ func (v *StartOpportunityFromEngagementTaskInput) SerializeMembers(s smithy.Shap
 	if v.Identifier != nil {
 		s.WriteString(schemas.StartOpportunityFromEngagementTaskRequest_Identifier, *v.Identifier)
 	}
-	serializeTagList(s, schemas.StartOpportunityFromEngagementTaskRequest_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.StartOpportunityFromEngagementTaskRequest_Tags, v.Tags)
+	}
 }
 
+// Contains the response that the StartOpportunityFromEngagementTask action
+// returns.
 type StartOpportunityFromEngagementTaskOutput struct {
 
 	// The unique identifier of the engagement context used to create the opportunity.

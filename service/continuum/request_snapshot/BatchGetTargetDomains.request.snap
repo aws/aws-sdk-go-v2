@@ -1,0 +1,5 @@
+POST /target-domains:batch-get
+
+Content-Type: application/json
+
+{"targetDomainIds":["__Member__","__Member__"]}

@@ -1,12 +1,10 @@
 software.amazon.smithy.aws.go.codegen.customization.AwsWaiters
 software.amazon.smithy.aws.go.codegen.customization.AwsPaginators
 software.amazon.smithy.aws.go.codegen.customization.auth.BackfillSigV4ATrait
-software.amazon.smithy.aws.go.codegen.AddProtocols
 software.amazon.smithy.aws.go.codegen.ClientResolvedDefaultsMode
 software.amazon.smithy.aws.go.codegen.AddAwsConfigFields
 software.amazon.smithy.aws.go.codegen.AwsHttpChecksumGenerator
 software.amazon.smithy.aws.go.codegen.RegisterServiceMetadataMiddleware
-software.amazon.smithy.aws.go.codegen.AwsEventStreamIntegration
 software.amazon.smithy.aws.go.codegen.AssembleMiddlewareStack
 software.amazon.smithy.aws.go.codegen.AwsEndpointGenerator
 software.amazon.smithy.aws.go.codegen.AwsSignatureVersion4
@@ -34,6 +32,7 @@ software.amazon.smithy.aws.go.codegen.customization.service.s3.BackfillS3ObjectS
 software.amazon.smithy.aws.go.codegen.customization.service.machinelearning.MachineLearningCustomizations
 software.amazon.smithy.aws.go.codegen.customization.service.s3.S3AcceptEncodingGzip
 software.amazon.smithy.aws.go.codegen.customization.service.s3.S3ErrorWith200Status
+software.amazon.smithy.aws.go.codegen.customization.service.s3.S3ErrorCodeFromStatus
 software.amazon.smithy.aws.go.codegen.customization.service.route53.Route53Customizations
 software.amazon.smithy.aws.go.codegen.customization.PresignURLAutoFill
 software.amazon.smithy.aws.go.codegen.customization.service.s3.S3ExportInternalFeatures
@@ -43,7 +42,6 @@ software.amazon.smithy.aws.go.codegen.AwsHttpPresignURLClientGenerator
 software.amazon.smithy.aws.go.codegen.ResolveClientConfigFromSources
 software.amazon.smithy.aws.go.codegen.customization.service.s3.S3GetBucketLocation
 software.amazon.smithy.aws.go.codegen.RequestResponseLogging
-software.amazon.smithy.aws.go.codegen.customization.service.s3.S3AddPutObjectUnseekableBodyDoc
 software.amazon.smithy.aws.go.codegen.customization.service.ec2.BackfillEc2UnboxedToBoxedShapes
 software.amazon.smithy.aws.go.codegen.customization.AdjustAwsRestJsonContentType
 software.amazon.smithy.aws.go.codegen.customization.service.sqs.SQSValidateMessageChecksum
@@ -69,6 +67,7 @@ software.amazon.smithy.aws.go.codegen.customization.auth.EndpointAuthResolution
 software.amazon.smithy.aws.go.codegen.customization.auth.AwsSigV4aAuthScheme
 software.amazon.smithy.aws.go.codegen.customization.auth.LegacyAuthContextOverride
 software.amazon.smithy.aws.go.codegen.customization.auth.IgnoreAnonymousCredentials
+software.amazon.smithy.aws.go.codegen.customization.auth.WrapCredentialsCache
 software.amazon.smithy.aws.go.codegen.customization.RemoveDefaults
 software.amazon.smithy.aws.go.codegen.customization.auth.S3ExpressAuthScheme
 software.amazon.smithy.aws.go.codegen.customization.service.s3.S3BucketContext

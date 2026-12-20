@@ -32,3 +32,43 @@ func ExamplePolicyIdentifier_outputUsage() {
 var _ *string
 var _ types.PolicyIdentifierPolicyType
 var _ *types.InlinePolicyIdentifierType
+
+func ExampleWorkloadIdentityOutboundSignerConfiguration_outputUsage() {
+	var union types.WorkloadIdentityOutboundSignerConfiguration
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.WorkloadIdentityOutboundSignerConfigurationMemberX509:
+		_ = v.Value // Value is types.WorkloadIdentityPrivateCa
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.WorkloadIdentityPrivateCa
+
+func ExampleWorkloadIdentityOutboundSignerDetailConfiguration_outputUsage() {
+	var union types.WorkloadIdentityOutboundSignerDetailConfiguration
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.WorkloadIdentityOutboundSignerDetailConfigurationMemberJwt:
+		_ = v.Value // Value is types.WorkloadIdentityJwtSignerConfiguration
+
+	case *types.WorkloadIdentityOutboundSignerDetailConfigurationMemberX509:
+		_ = v.Value // Value is types.WorkloadIdentityPrivateCa
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.WorkloadIdentityPrivateCa
+var _ *types.WorkloadIdentityJwtSignerConfiguration

@@ -4,7 +4,9 @@ package redshiftserverless
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/redshiftserverless/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/redshiftserverless/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -56,14 +58,14 @@ type UpdateWorkgroupInput struct {
 
 	// An array of parameters to set for advanced control over a database. The options
 	// are auto_mv , datestyle , enable_case_sensitive_identifier ,
-	// enable_user_activity_logging , query_group , search_path , require_ssl ,
-	// use_fips_ssl , and either wlm_json_configuration or query monitoring metrics
-	// that let you define performance boundaries. You can either specify individual
-	// query monitoring metrics (such as max_scan_row_count , max_query_execution_time
-	// ) or use wlm_json_configuration to define query queues with rules, but not
-	// both. If you're using wlm_json_configuration , the maximum size of
-	// parameterValue is 8000 characters. For more information about query monitoring
-	// rules and available metrics, see [Query monitoring metrics for Amazon Redshift Serverless].
+	// enable_large_strings_opt_in , enable_user_activity_logging , query_group ,
+	// search_path , require_ssl , use_fips_ssl , and either wlm_json_configuration or
+	// query monitoring metrics that let you define performance boundaries. You can
+	// either specify individual query monitoring metrics (such as max_scan_row_count ,
+	// max_query_execution_time ) or use wlm_json_configuration to define query queues
+	// with rules, but not both. If you're using wlm_json_configuration , the maximum
+	// size of parameterValue is 8000 characters. For more information about query
+	// monitoring rules and available metrics, see [Query monitoring metrics for Amazon Redshift Serverless].
 	//
 	// [Query monitoring metrics for Amazon Redshift Serverless]: https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless
 	ConfigParameters []types.ConfigParameter
@@ -112,6 +114,56 @@ type UpdateWorkgroupInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateWorkgroupInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateWorkgroupRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateWorkgroupInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BaseCapacity != nil {
+		s.WriteInt32(schemas.UpdateWorkgroupRequest_baseCapacity, *v.BaseCapacity)
+	}
+	if v.ConfigParameters != nil {
+		serializeConfigParameterList(s, schemas.UpdateWorkgroupRequest_configParameters, v.ConfigParameters)
+	}
+	if v.EnhancedVpcRouting != nil {
+		s.WriteBool(schemas.UpdateWorkgroupRequest_enhancedVpcRouting, *v.EnhancedVpcRouting)
+	}
+	if v.ExtraComputeForAutomaticOptimization != nil {
+		s.WriteBool(schemas.UpdateWorkgroupRequest_extraComputeForAutomaticOptimization, *v.ExtraComputeForAutomaticOptimization)
+	}
+	if v.IpAddressType != nil {
+		s.WriteString(schemas.UpdateWorkgroupRequest_ipAddressType, *v.IpAddressType)
+	}
+	if v.MaxCapacity != nil {
+		s.WriteInt32(schemas.UpdateWorkgroupRequest_maxCapacity, *v.MaxCapacity)
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.UpdateWorkgroupRequest_port, *v.Port)
+	}
+	if v.PricePerformanceTarget != nil {
+		s.WriteStruct(schemas.UpdateWorkgroupRequest_pricePerformanceTarget)
+		v.PricePerformanceTarget.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PubliclyAccessible != nil {
+		s.WriteBool(schemas.UpdateWorkgroupRequest_publiclyAccessible, *v.PubliclyAccessible)
+	}
+	if v.SecurityGroupIds != nil {
+		serializeSecurityGroupIdList(s, schemas.UpdateWorkgroupRequest_securityGroupIds, v.SecurityGroupIds)
+	}
+	if v.SubnetIds != nil {
+		serializeSubnetIdList(s, schemas.UpdateWorkgroupRequest_subnetIds, v.SubnetIds)
+	}
+	if v.TrackName != nil {
+		s.WriteString(schemas.UpdateWorkgroupRequest_trackName, *v.TrackName)
+	}
+	if v.WorkgroupName != nil {
+		s.WriteString(schemas.UpdateWorkgroupRequest_workgroupName, *v.WorkgroupName)
+	}
+}
+
 type UpdateWorkgroupOutput struct {
 
 	// The updated workgroup object.
@@ -125,13 +177,34 @@ type UpdateWorkgroupOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateWorkgroupOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateWorkgroupResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateWorkgroupOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Workgroup != nil {
+		s.WriteStruct(schemas.UpdateWorkgroupResponse_workgroup)
+		v.Workgroup.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *UpdateWorkgroupOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateWorkgroupResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateWorkgroupResponse_workgroup:
+			v.Workgroup = &types.Workgroup{}
+			return v.Workgroup.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateWorkgroupMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsAwsjson11_serializeOpUpdateWorkgroup{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateWorkgroup, schemas.UpdateWorkgroupRequest, schemas.UpdateWorkgroupResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsAwsjson11_deserializeOpUpdateWorkgroup{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateWorkgroup, schemas.UpdateWorkgroupRequest, schemas.UpdateWorkgroupResponse), output: &UpdateWorkgroupOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

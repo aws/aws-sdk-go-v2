@@ -4,3213 +4,2719 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AssociateChannelFlow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "AssociateChannelFlow",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/channels/{ChannelArn}/channel-flow",
-	Code: 200})
-
-var BatchCreateChannelMembership = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "BatchCreateChannelMembership",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/channels/{ChannelArn}/memberships?operation=batch-create",
-	Code: 200})
-
-var ChannelFlowCallback = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelFlowCallback",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/channels/{ChannelArn}?operation=channel-flow-callback",
-	Code: 200})
-
-var CreateChannel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "CreateChannel",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/channels",
-	Code: 201})
-
-var CreateChannelBan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "CreateChannelBan",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/channels/{ChannelArn}/bans",
-	Code: 201})
-
-var CreateChannelFlow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "CreateChannelFlow",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/channel-flows",
-	Code: 201})
-
-var CreateChannelMembership = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "CreateChannelMembership",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/channels/{ChannelArn}/memberships",
-	Code: 201})
-
-var CreateChannelModerator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "CreateChannelModerator",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/channels/{ChannelArn}/moderators",
-	Code: 201})
-
-var DeleteChannel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DeleteChannel",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/channels/{ChannelArn}",
-	Code: 204})
-
-var DeleteChannelBan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DeleteChannelBan",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/channels/{ChannelArn}/bans/{MemberArn}",
-	Code: 204})
-
-var DeleteChannelFlow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DeleteChannelFlow",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/channel-flows/{ChannelFlowArn}",
-	Code: 204})
-
-var DeleteChannelMembership = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DeleteChannelMembership",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/channels/{ChannelArn}/memberships/{MemberArn}",
-	Code: 204})
-
-var DeleteChannelMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DeleteChannelMessage",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/channels/{ChannelArn}/messages/{MessageId}",
-	Code: 204})
-
-var DeleteChannelModerator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DeleteChannelModerator",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/channels/{ChannelArn}/moderators/{ChannelModeratorArn}",
-	Code: 204})
-
-var DeleteMessagingStreamingConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DeleteMessagingStreamingConfigurations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/app-instances/{AppInstanceArn}/streaming-configurations",
-	Code: 204})
-
-var DescribeChannel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DescribeChannel",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/channels/{ChannelArn}",
-	Code: 200})
-
-var DescribeChannelBan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DescribeChannelBan",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/channels/{ChannelArn}/bans/{MemberArn}",
-	Code: 200})
-
-var DescribeChannelFlow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DescribeChannelFlow",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/channel-flows/{ChannelFlowArn}",
-	Code: 200})
-
-var DescribeChannelMembership = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DescribeChannelMembership",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/channels/{ChannelArn}/memberships/{MemberArn}",
-	Code: 200})
-
-var DescribeChannelMembershipForAppInstanceUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DescribeChannelMembershipForAppInstanceUser",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/channels/{ChannelArn}?scope=app-instance-user-membership",
-	Code: 200})
-
-var DescribeChannelModeratedByAppInstanceUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DescribeChannelModeratedByAppInstanceUser",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/channels/{ChannelArn}?scope=app-instance-user-moderated-channel",
-	Code: 200})
-
-var DescribeChannelModerator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DescribeChannelModerator",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/channels/{ChannelArn}/moderators/{ChannelModeratorArn}",
-	Code: 200})
-
-var DisassociateChannelFlow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DisassociateChannelFlow",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/channels/{ChannelArn}/channel-flow/{ChannelFlowArn}",
-	Code: 204})
-
-var GetChannelMembershipPreferences = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "GetChannelMembershipPreferences",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/channels/{ChannelArn}/memberships/{MemberArn}/preferences",
-	Code: 200})
-
-var GetChannelMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "GetChannelMessage",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/channels/{ChannelArn}/messages/{MessageId}",
-	Code: 200})
-
-var GetChannelMessageStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "GetChannelMessageStatus",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/channels/{ChannelArn}/messages/{MessageId}?scope=message-status",
-	Code: 200})
-
-var GetMessagingSessionEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "GetMessagingSessionEndpoint",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/endpoints/messaging-session",
-	Code: 200})
-
-var GetMessagingStreamingConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "GetMessagingStreamingConfigurations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/app-instances/{AppInstanceArn}/streaming-configurations",
-	Code: 200})
-
-var ListChannelBans = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListChannelBans",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/channels/{ChannelArn}/bans",
-	Code: 200})
-
-var ListChannelFlows = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListChannelFlows",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/channel-flows",
-	Code: 200})
-
-var ListChannelMemberships = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListChannelMemberships",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/channels/{ChannelArn}/memberships",
-	Code: 200})
-
-var ListChannelMembershipsForAppInstanceUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListChannelMembershipsForAppInstanceUser",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/channels?scope=app-instance-user-memberships",
-	Code: 200})
-
-var ListChannelMessages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListChannelMessages",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/channels/{ChannelArn}/messages",
-	Code: 200})
-
-var ListChannelModerators = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListChannelModerators",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/channels/{ChannelArn}/moderators",
-	Code: 200})
-
-var ListChannels = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListChannels",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/channels",
-	Code: 200})
-
-var ListChannelsAssociatedWithChannelFlow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListChannelsAssociatedWithChannelFlow",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/channels?scope=channel-flow-associations",
-	Code: 200})
-
-var ListChannelsModeratedByAppInstanceUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListChannelsModeratedByAppInstanceUser",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/channels?scope=app-instance-user-moderated-channels",
-	Code: 200})
-
-var ListSubChannels = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListSubChannels",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/channels/{ChannelArn}/subchannels",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags",
-	Code: 200})
-
-var PutChannelExpirationSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "PutChannelExpirationSettings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/channels/{ChannelArn}/expiration-settings",
-	Code: 200})
-
-var PutChannelMembershipPreferences = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "PutChannelMembershipPreferences",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/channels/{ChannelArn}/memberships/{MemberArn}/preferences",
-	Code: 200})
-
-var PutMessagingStreamingConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "PutMessagingStreamingConfigurations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/app-instances/{AppInstanceArn}/streaming-configurations",
-	Code: 200})
-
-var RedactChannelMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "RedactChannelMessage",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/channels/{ChannelArn}/messages/{MessageId}?operation=redact",
-	Code: 200})
-
-var SearchChannels = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "SearchChannels",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/channels?operation=search",
-	Code: 200})
-
-var SendChannelMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "SendChannelMessage",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/channels/{ChannelArn}/messages",
-	Code: 201})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags?operation=tag-resource",
-	Code: 204})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags?operation=untag-resource",
-	Code: 204})
-
-var UpdateChannel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "UpdateChannel",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/channels/{ChannelArn}",
-	Code: 200})
-
-var UpdateChannelFlow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "UpdateChannelFlow",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/channel-flows/{ChannelFlowArn}",
-	Code: 200})
-
-var UpdateChannelMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "UpdateChannelMessage",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/channels/{ChannelArn}/messages/{MessageId}",
-	Code: 200})
-
-var UpdateChannelReadMarker = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "UpdateChannelReadMarker",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/channels/{ChannelArn}/readMarker",
-	Code: 200})
-
-var _ChimeMessagingService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChimeMessagingService",
-}, smithy.ShapeTypeService, 0)
-
-var ChimeMessagingService = smithy.NewServiceSchema(_ChimeMessagingService, "2021-05-15")
-
-var AllowNotifications = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "AllowNotifications",
-}, smithy.ShapeTypeEnum, 3)
-var AllowNotifications_ALL *smithy.Schema
-
-var AllowNotifications_NONE *smithy.Schema
-
-var AllowNotifications_FILTERED *smithy.Schema
-
-var AppInstanceUserMembershipSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "AppInstanceUserMembershipSummary",
-}, smithy.ShapeTypeStructure, 3)
-var AppInstanceUserMembershipSummary_Type *smithy.Schema
-
-var AppInstanceUserMembershipSummary_ReadMarkerTimestamp *smithy.Schema
-
-var AppInstanceUserMembershipSummary_SubChannelId *smithy.Schema
-
-var BadRequestException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "BadRequestException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 400})
-var BadRequestException_Code *smithy.Schema
-
-var BadRequestException_Message *smithy.Schema
-
-var BatchChannelMemberships = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "BatchChannelMemberships",
-}, smithy.ShapeTypeStructure, 5)
-var BatchChannelMemberships_InvitedBy *smithy.Schema
-
-var BatchChannelMemberships_Type *smithy.Schema
-
-var BatchChannelMemberships_Members *smithy.Schema
-
-var BatchChannelMemberships_ChannelArn *smithy.Schema
-
-var BatchChannelMemberships_SubChannelId *smithy.Schema
-
-var BatchCreateChannelMembershipError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "BatchCreateChannelMembershipError",
-}, smithy.ShapeTypeStructure, 3)
-var BatchCreateChannelMembershipError_MemberArn *smithy.Schema
-
-var BatchCreateChannelMembershipError_ErrorCode *smithy.Schema
-
-var BatchCreateChannelMembershipError_ErrorMessage *smithy.Schema
-
-var _BatchCreateChannelMembershipErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "BatchCreateChannelMembershipErrors",
-}, smithy.ShapeTypeList, 1)
-var _BatchCreateChannelMembershipErrors_member *smithy.Schema
-
-var _CallbackIdType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "CallbackIdType",
-}, smithy.ShapeTypeString, 0)
-
-var Channel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "Channel",
-}, smithy.ShapeTypeStructure, 12)
-var Channel_Name *smithy.Schema
-
-var Channel_ChannelArn *smithy.Schema
-
-var Channel_Mode *smithy.Schema
-
-var Channel_Privacy *smithy.Schema
-
-var Channel_Metadata *smithy.Schema
-
-var Channel_CreatedBy *smithy.Schema
-
-var Channel_CreatedTimestamp *smithy.Schema
-
-var Channel_LastMessageTimestamp *smithy.Schema
-
-var Channel_LastUpdatedTimestamp *smithy.Schema
-
-var Channel_ChannelFlowArn *smithy.Schema
-
-var Channel_ElasticChannelConfiguration *smithy.Schema
-
-var Channel_ExpirationSettings *smithy.Schema
-
-var ChannelAssociatedWithFlowSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelAssociatedWithFlowSummary",
-}, smithy.ShapeTypeStructure, 5)
-var ChannelAssociatedWithFlowSummary_Name *smithy.Schema
-
-var ChannelAssociatedWithFlowSummary_ChannelArn *smithy.Schema
-
-var ChannelAssociatedWithFlowSummary_Mode *smithy.Schema
-
-var ChannelAssociatedWithFlowSummary_Privacy *smithy.Schema
-
-var ChannelAssociatedWithFlowSummary_Metadata *smithy.Schema
-
-var _ChannelAssociatedWithFlowSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelAssociatedWithFlowSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ChannelAssociatedWithFlowSummaryList_member *smithy.Schema
-
-var ChannelBan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelBan",
-}, smithy.ShapeTypeStructure, 4)
-var ChannelBan_Member *smithy.Schema
-
-var ChannelBan_ChannelArn *smithy.Schema
-
-var ChannelBan_CreatedTimestamp *smithy.Schema
-
-var ChannelBan_CreatedBy *smithy.Schema
-
-var ChannelBanSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelBanSummary",
-}, smithy.ShapeTypeStructure, 1)
-var ChannelBanSummary_Member *smithy.Schema
-
-var _ChannelBanSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelBanSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ChannelBanSummaryList_member *smithy.Schema
-
-var ChannelFlow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelFlow",
-}, smithy.ShapeTypeStructure, 5)
-var ChannelFlow_ChannelFlowArn *smithy.Schema
-
-var ChannelFlow_Processors *smithy.Schema
-
-var ChannelFlow_Name *smithy.Schema
-
-var ChannelFlow_CreatedTimestamp *smithy.Schema
-
-var ChannelFlow_LastUpdatedTimestamp *smithy.Schema
-
-var _ChannelFlowExecutionOrder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelFlowExecutionOrder",
-}, smithy.ShapeTypeInteger, 0)
-
-var ChannelFlowSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelFlowSummary",
-}, smithy.ShapeTypeStructure, 3)
-var ChannelFlowSummary_ChannelFlowArn *smithy.Schema
-
-var ChannelFlowSummary_Name *smithy.Schema
-
-var ChannelFlowSummary_Processors *smithy.Schema
-
-var _ChannelFlowSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelFlowSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ChannelFlowSummaryList_member *smithy.Schema
-
-var _ChannelId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelId",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _ChannelMemberArns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelMemberArns",
-}, smithy.ShapeTypeList, 1)
-var _ChannelMemberArns_member *smithy.Schema
-
-var ChannelMembership = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelMembership",
-}, smithy.ShapeTypeStructure, 7)
-var ChannelMembership_InvitedBy *smithy.Schema
-
-var ChannelMembership_Type *smithy.Schema
-
-var ChannelMembership_Member *smithy.Schema
-
-var ChannelMembership_ChannelArn *smithy.Schema
-
-var ChannelMembership_CreatedTimestamp *smithy.Schema
-
-var ChannelMembership_LastUpdatedTimestamp *smithy.Schema
-
-var ChannelMembership_SubChannelId *smithy.Schema
-
-var ChannelMembershipForAppInstanceUserSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelMembershipForAppInstanceUserSummary",
-}, smithy.ShapeTypeStructure, 2)
-var ChannelMembershipForAppInstanceUserSummary_ChannelSummary *smithy.Schema
-
-var ChannelMembershipForAppInstanceUserSummary_AppInstanceUserMembershipSummary *smithy.Schema
-
-var _ChannelMembershipForAppInstanceUserSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelMembershipForAppInstanceUserSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ChannelMembershipForAppInstanceUserSummaryList_member *smithy.Schema
-
-var ChannelMembershipPreferences = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelMembershipPreferences",
-}, smithy.ShapeTypeStructure, 1)
-var ChannelMembershipPreferences_PushNotifications *smithy.Schema
-
-var ChannelMembershipSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelMembershipSummary",
-}, smithy.ShapeTypeStructure, 1)
-var ChannelMembershipSummary_Member *smithy.Schema
-
-var _ChannelMembershipSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelMembershipSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ChannelMembershipSummaryList_member *smithy.Schema
-
-var ChannelMembershipType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelMembershipType",
-}, smithy.ShapeTypeEnum, 2)
-var ChannelMembershipType_DEFAULT *smithy.Schema
-
-var ChannelMembershipType_HIDDEN *smithy.Schema
-
-var ChannelMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelMessage",
-}, smithy.ShapeTypeStructure, 16)
-var ChannelMessage_ChannelArn *smithy.Schema
-
-var ChannelMessage_MessageId *smithy.Schema
-
-var ChannelMessage_Content *smithy.Schema
-
-var ChannelMessage_Metadata *smithy.Schema
-
-var ChannelMessage_Type *smithy.Schema
-
-var ChannelMessage_CreatedTimestamp *smithy.Schema
-
-var ChannelMessage_LastEditedTimestamp *smithy.Schema
-
-var ChannelMessage_LastUpdatedTimestamp *smithy.Schema
-
-var ChannelMessage_Sender *smithy.Schema
-
-var ChannelMessage_Redacted *smithy.Schema
-
-var ChannelMessage_Persistence *smithy.Schema
-
-var ChannelMessage_Status *smithy.Schema
-
-var ChannelMessage_MessageAttributes *smithy.Schema
-
-var ChannelMessage_SubChannelId *smithy.Schema
-
-var ChannelMessage_ContentType *smithy.Schema
-
-var ChannelMessage_Target *smithy.Schema
-
-var ChannelMessageCallback = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelMessageCallback",
-}, smithy.ShapeTypeStructure, 7)
-var ChannelMessageCallback_MessageId *smithy.Schema
-
-var ChannelMessageCallback_Content *smithy.Schema
-
-var ChannelMessageCallback_Metadata *smithy.Schema
-
-var ChannelMessageCallback_PushNotification *smithy.Schema
-
-var ChannelMessageCallback_MessageAttributes *smithy.Schema
-
-var ChannelMessageCallback_SubChannelId *smithy.Schema
-
-var ChannelMessageCallback_ContentType *smithy.Schema
-
-var ChannelMessagePersistenceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelMessagePersistenceType",
-}, smithy.ShapeTypeEnum, 2)
-var ChannelMessagePersistenceType_PERSISTENT *smithy.Schema
-
-var ChannelMessagePersistenceType_NON_PERSISTENT *smithy.Schema
-
-var ChannelMessageStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelMessageStatus",
-}, smithy.ShapeTypeEnum, 4)
-var ChannelMessageStatus_SENT *smithy.Schema
-
-var ChannelMessageStatus_PENDING *smithy.Schema
-
-var ChannelMessageStatus_FAILED *smithy.Schema
-
-var ChannelMessageStatus_DENIED *smithy.Schema
-
-var ChannelMessageStatusStructure = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelMessageStatusStructure",
-}, smithy.ShapeTypeStructure, 2)
-var ChannelMessageStatusStructure_Value *smithy.Schema
-
-var ChannelMessageStatusStructure_Detail *smithy.Schema
-
-var ChannelMessageSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelMessageSummary",
-}, smithy.ShapeTypeStructure, 13)
-var ChannelMessageSummary_MessageId *smithy.Schema
-
-var ChannelMessageSummary_Content *smithy.Schema
-
-var ChannelMessageSummary_Metadata *smithy.Schema
-
-var ChannelMessageSummary_Type *smithy.Schema
-
-var ChannelMessageSummary_CreatedTimestamp *smithy.Schema
-
-var ChannelMessageSummary_LastUpdatedTimestamp *smithy.Schema
-
-var ChannelMessageSummary_LastEditedTimestamp *smithy.Schema
-
-var ChannelMessageSummary_Sender *smithy.Schema
-
-var ChannelMessageSummary_Redacted *smithy.Schema
-
-var ChannelMessageSummary_Status *smithy.Schema
-
-var ChannelMessageSummary_MessageAttributes *smithy.Schema
-
-var ChannelMessageSummary_ContentType *smithy.Schema
-
-var ChannelMessageSummary_Target *smithy.Schema
-
-var _ChannelMessageSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelMessageSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ChannelMessageSummaryList_member *smithy.Schema
-
-var ChannelMessageType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelMessageType",
-}, smithy.ShapeTypeEnum, 2)
-var ChannelMessageType_STANDARD *smithy.Schema
-
-var ChannelMessageType_CONTROL *smithy.Schema
-
-var ChannelMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelMode",
-}, smithy.ShapeTypeEnum, 2)
-var ChannelMode_UNRESTRICTED *smithy.Schema
-
-var ChannelMode_RESTRICTED *smithy.Schema
-
-var ChannelModeratedByAppInstanceUserSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelModeratedByAppInstanceUserSummary",
-}, smithy.ShapeTypeStructure, 1)
-var ChannelModeratedByAppInstanceUserSummary_ChannelSummary *smithy.Schema
-
-var _ChannelModeratedByAppInstanceUserSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelModeratedByAppInstanceUserSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ChannelModeratedByAppInstanceUserSummaryList_member *smithy.Schema
-
-var ChannelModerator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelModerator",
-}, smithy.ShapeTypeStructure, 4)
-var ChannelModerator_Moderator *smithy.Schema
-
-var ChannelModerator_ChannelArn *smithy.Schema
-
-var ChannelModerator_CreatedTimestamp *smithy.Schema
-
-var ChannelModerator_CreatedBy *smithy.Schema
-
-var _ChannelModeratorArns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelModeratorArns",
-}, smithy.ShapeTypeList, 1)
-var _ChannelModeratorArns_member *smithy.Schema
-
-var ChannelModeratorSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelModeratorSummary",
-}, smithy.ShapeTypeStructure, 1)
-var ChannelModeratorSummary_Moderator *smithy.Schema
-
-var _ChannelModeratorSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelModeratorSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ChannelModeratorSummaryList_member *smithy.Schema
-
-var ChannelPrivacy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelPrivacy",
-}, smithy.ShapeTypeEnum, 2)
-var ChannelPrivacy_PUBLIC *smithy.Schema
-
-var ChannelPrivacy_PRIVATE *smithy.Schema
-
-var ChannelSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelSummary",
-}, smithy.ShapeTypeStructure, 6)
-var ChannelSummary_Name *smithy.Schema
-
-var ChannelSummary_ChannelArn *smithy.Schema
-
-var ChannelSummary_Mode *smithy.Schema
-
-var ChannelSummary_Privacy *smithy.Schema
-
-var ChannelSummary_Metadata *smithy.Schema
-
-var ChannelSummary_LastMessageTimestamp *smithy.Schema
-
-var _ChannelSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ChannelSummaryList_member *smithy.Schema
-
-var _ChimeArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChimeArn",
-}, smithy.ShapeTypeString, 0)
-
-var _ClientRequestToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ClientRequestToken",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 409})
-var ConflictException_Code *smithy.Schema
-
-var ConflictException_Message *smithy.Schema
-
-var _Content = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "Content",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _ContentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ContentType",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ElasticChannelConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ElasticChannelConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var ElasticChannelConfiguration_MaximumSubChannels *smithy.Schema
-
-var ElasticChannelConfiguration_TargetMembershipsPerSubChannel *smithy.Schema
-
-var ElasticChannelConfiguration_MinimumMembershipPercentage *smithy.Schema
-
-var ErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ErrorCode",
-}, smithy.ShapeTypeEnum, 15)
-var ErrorCode_BadRequest *smithy.Schema
-
-var ErrorCode_Conflict *smithy.Schema
-
-var ErrorCode_Forbidden *smithy.Schema
-
-var ErrorCode_NotFound *smithy.Schema
-
-var ErrorCode_PreconditionFailed *smithy.Schema
-
-var ErrorCode_ResourceLimitExceeded *smithy.Schema
-
-var ErrorCode_ServiceFailure *smithy.Schema
-
-var ErrorCode_AccessDenied *smithy.Schema
-
-var ErrorCode_ServiceUnavailable *smithy.Schema
-
-var ErrorCode_Throttled *smithy.Schema
-
-var ErrorCode_Throttling *smithy.Schema
-
-var ErrorCode_Unauthorized *smithy.Schema
-
-var ErrorCode_Unprocessable *smithy.Schema
-
-var ErrorCode_VoiceConnectorGroupAssociationsExist *smithy.Schema
-
-var ErrorCode_PhoneNumberAssociationsExist *smithy.Schema
-
-var ExpirationCriterion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ExpirationCriterion",
-}, smithy.ShapeTypeEnum, 2)
-var ExpirationCriterion_CREATED_TIMESTAMP *smithy.Schema
-
-var ExpirationCriterion_LAST_MESSAGE_TIMESTAMP *smithy.Schema
-
-var _ExpirationDays = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ExpirationDays",
-}, smithy.ShapeTypeInteger, 0)
-
-var ExpirationSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ExpirationSettings",
-}, smithy.ShapeTypeStructure, 2)
-var ExpirationSettings_ExpirationDays *smithy.Schema
-
-var ExpirationSettings_ExpirationCriterion *smithy.Schema
-
-var FallbackAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "FallbackAction",
-}, smithy.ShapeTypeEnum, 2)
-var FallbackAction_CONTINUE *smithy.Schema
-
-var FallbackAction_ABORT *smithy.Schema
-
-var _FilterRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "FilterRule",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ForbiddenException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ForbiddenException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 403})
-var ForbiddenException_Code *smithy.Schema
-
-var ForbiddenException_Message *smithy.Schema
-
-var Identity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "Identity",
-}, smithy.ShapeTypeStructure, 2)
-var Identity_Arn *smithy.Schema
-
-var Identity_Name *smithy.Schema
-
-var InvocationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "InvocationType",
-}, smithy.ShapeTypeEnum, 1)
-var InvocationType_ASYNC *smithy.Schema
-
-var LambdaConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "LambdaConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var LambdaConfiguration_ResourceArn *smithy.Schema
-
-var LambdaConfiguration_InvocationType *smithy.Schema
-
-var _LambdaFunctionArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "LambdaFunctionArn",
-}, smithy.ShapeTypeString, 0)
-
-var _MaximumSubChannels = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "MaximumSubChannels",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MemberArns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "MemberArns",
-}, smithy.ShapeTypeList, 1)
-var _MemberArns_member *smithy.Schema
-
-var _Members = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "Members",
-}, smithy.ShapeTypeList, 1)
-var _Members_member *smithy.Schema
-
-var _MembershipCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "MembershipCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MessageAttributeMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "MessageAttributeMap",
-}, smithy.ShapeTypeMap, 2)
-var _MessageAttributeMap_key *smithy.Schema
-
-var _MessageAttributeMap_value *smithy.Schema
-
-var _MessageAttributeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "MessageAttributeName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _MessageAttributeStringValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "MessageAttributeStringValue",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _MessageAttributeStringValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "MessageAttributeStringValues",
-}, smithy.ShapeTypeList, 1)
-var _MessageAttributeStringValues_member *smithy.Schema
-
-var MessageAttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "MessageAttributeValue",
-}, smithy.ShapeTypeStructure, 1)
-var MessageAttributeValue_StringValues *smithy.Schema
-
-var _MessageId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "MessageId",
-}, smithy.ShapeTypeString, 0)
-
-var MessagingDataType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "MessagingDataType",
-}, smithy.ShapeTypeEnum, 2)
-var MessagingDataType_Channel *smithy.Schema
-
-var MessagingDataType_ChannelMessage *smithy.Schema
-
-var MessagingSessionEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "MessagingSessionEndpoint",
-}, smithy.ShapeTypeStructure, 1)
-var MessagingSessionEndpoint_Url *smithy.Schema
-
-var _Metadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "Metadata",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _MinimumMembershipPercentage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "MinimumMembershipPercentage",
-}, smithy.ShapeTypeInteger, 0)
-
-var NetworkType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "NetworkType",
-}, smithy.ShapeTypeEnum, 2)
-var NetworkType_IPV4_ONLY *smithy.Schema
-
-var NetworkType_DUAL_STACK *smithy.Schema
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _NonEmptyContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "NonEmptyContent",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _NonEmptyResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "NonEmptyResourceName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _NonNullableBoolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "NonNullableBoolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var NotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "NotFoundException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 404})
-var NotFoundException_Code *smithy.Schema
-
-var NotFoundException_Message *smithy.Schema
-
-var Processor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "Processor",
-}, smithy.ShapeTypeStructure, 4)
-var Processor_Name *smithy.Schema
-
-var Processor_Configuration *smithy.Schema
-
-var Processor_ExecutionOrder *smithy.Schema
-
-var Processor_FallbackAction *smithy.Schema
-
-var ProcessorConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ProcessorConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var ProcessorConfiguration_Lambda *smithy.Schema
-
-var _ProcessorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ProcessorList",
-}, smithy.ShapeTypeList, 1)
-var _ProcessorList_member *smithy.Schema
-
-var _PushNotificationBody = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "PushNotificationBody",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var PushNotificationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "PushNotificationConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var PushNotificationConfiguration_Title *smithy.Schema
-
-var PushNotificationConfiguration_Body *smithy.Schema
-
-var PushNotificationConfiguration_Type *smithy.Schema
-
-var PushNotificationPreferences = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "PushNotificationPreferences",
-}, smithy.ShapeTypeStructure, 2)
-var PushNotificationPreferences_AllowNotifications *smithy.Schema
-
-var PushNotificationPreferences_FilterRule *smithy.Schema
-
-var _PushNotificationTitle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "PushNotificationTitle",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var PushNotificationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "PushNotificationType",
-}, smithy.ShapeTypeEnum, 2)
-var PushNotificationType_DEFAULT *smithy.Schema
-
-var PushNotificationType_VOIP *smithy.Schema
-
-var ResourceLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ResourceLimitExceededException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 400})
-var ResourceLimitExceededException_Code *smithy.Schema
-
-var ResourceLimitExceededException_Message *smithy.Schema
-
-var _ResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ResourceName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var SearchField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "SearchField",
-}, smithy.ShapeTypeStructure, 3)
-var SearchField_Key *smithy.Schema
-
-var SearchField_Values *smithy.Schema
-
-var SearchField_Operator *smithy.Schema
-
-var SearchFieldKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "SearchFieldKey",
-}, smithy.ShapeTypeEnum, 1)
-var SearchFieldKey_MEMBERS *smithy.Schema
-
-var SearchFieldOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "SearchFieldOperator",
-}, smithy.ShapeTypeEnum, 2)
-var SearchFieldOperator_EQUALS *smithy.Schema
-
-var SearchFieldOperator_INCLUDES *smithy.Schema
-
-var _SearchFields = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "SearchFields",
-}, smithy.ShapeTypeList, 1)
-var _SearchFields_member *smithy.Schema
-
-var _SearchFieldValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "SearchFieldValue",
-}, smithy.ShapeTypeString, 0)
-
-var _SearchFieldValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "SearchFieldValues",
-}, smithy.ShapeTypeList, 1)
-var _SearchFieldValues_member *smithy.Schema
-
-var ServiceFailureException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ServiceFailureException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 500})
-var ServiceFailureException_Code *smithy.Schema
-
-var ServiceFailureException_Message *smithy.Schema
-
-var ServiceUnavailableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ServiceUnavailableException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 503})
-var ServiceUnavailableException_Code *smithy.Schema
-
-var ServiceUnavailableException_Message *smithy.Schema
-
-var SortOrder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "SortOrder",
-}, smithy.ShapeTypeEnum, 2)
-var SortOrder_ASCENDING *smithy.Schema
-
-var SortOrder_DESCENDING *smithy.Schema
-
-var _StatusDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "StatusDetail",
-}, smithy.ShapeTypeString, 0)
-
-var StreamingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "StreamingConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var StreamingConfiguration_DataType *smithy.Schema
-
-var StreamingConfiguration_ResourceArn *smithy.Schema
-
-var _StreamingConfigurationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "StreamingConfigurationList",
-}, smithy.ShapeTypeList, 1)
-var _StreamingConfigurationList_member *smithy.Schema
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var _SubChannelId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "SubChannelId",
-}, smithy.ShapeTypeString, 0)
-
-var SubChannelSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "SubChannelSummary",
-}, smithy.ShapeTypeStructure, 2)
-var SubChannelSummary_SubChannelId *smithy.Schema
-
-var SubChannelSummary_MembershipCount *smithy.Schema
-
-var _SubChannelSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "SubChannelSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _SubChannelSummaryList_member *smithy.Schema
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var Target = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "Target",
-}, smithy.ShapeTypeStructure, 1)
-var Target_MemberArn *smithy.Schema
-
-var _TargetList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "TargetList",
-}, smithy.ShapeTypeList, 1)
-var _TargetList_member *smithy.Schema
-
-var _TargetMembershipsPerSubChannel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "TargetMembershipsPerSubChannel",
-}, smithy.ShapeTypeInteger, 0)
-
-var ThrottledClientException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ThrottledClientException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 429})
-var ThrottledClientException_Code *smithy.Schema
-
-var ThrottledClientException_Message *smithy.Schema
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var UnauthorizedClientException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "UnauthorizedClientException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 401})
-var UnauthorizedClientException_Code *smithy.Schema
-
-var UnauthorizedClientException_Message *smithy.Schema
-
-var _UrlType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "UrlType",
-}, smithy.ShapeTypeString, 0)
-
-var AssociateChannelFlowRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "AssociateChannelFlowRequest",
-}, smithy.ShapeTypeStructure, 3)
-var AssociateChannelFlowRequest_ChannelArn *smithy.Schema
-
-var AssociateChannelFlowRequest_ChannelFlowArn *smithy.Schema
-
-var AssociateChannelFlowRequest_ChimeBearer *smithy.Schema
-
-var BatchCreateChannelMembershipRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "BatchCreateChannelMembershipRequest",
-}, smithy.ShapeTypeStructure, 5)
-var BatchCreateChannelMembershipRequest_ChannelArn *smithy.Schema
-
-var BatchCreateChannelMembershipRequest_Type *smithy.Schema
-
-var BatchCreateChannelMembershipRequest_MemberArns *smithy.Schema
-
-var BatchCreateChannelMembershipRequest_ChimeBearer *smithy.Schema
-
-var BatchCreateChannelMembershipRequest_SubChannelId *smithy.Schema
-
-var BatchCreateChannelMembershipResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "BatchCreateChannelMembershipResponse",
-}, smithy.ShapeTypeStructure, 2)
-var BatchCreateChannelMembershipResponse_BatchChannelMemberships *smithy.Schema
-
-var BatchCreateChannelMembershipResponse_Errors *smithy.Schema
-
-var ChannelFlowCallbackRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelFlowCallbackRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ChannelFlowCallbackRequest_CallbackId *smithy.Schema
-
-var ChannelFlowCallbackRequest_ChannelArn *smithy.Schema
-
-var ChannelFlowCallbackRequest_DeleteResource *smithy.Schema
-
-var ChannelFlowCallbackRequest_ChannelMessage *smithy.Schema
-
-var ChannelFlowCallbackResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ChannelFlowCallbackResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ChannelFlowCallbackResponse_ChannelArn *smithy.Schema
-
-var ChannelFlowCallbackResponse_CallbackId *smithy.Schema
-
-var CreateChannelBanRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "CreateChannelBanRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateChannelBanRequest_ChannelArn *smithy.Schema
-
-var CreateChannelBanRequest_MemberArn *smithy.Schema
-
-var CreateChannelBanRequest_ChimeBearer *smithy.Schema
-
-var CreateChannelBanResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "CreateChannelBanResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateChannelBanResponse_ChannelArn *smithy.Schema
-
-var CreateChannelBanResponse_Member *smithy.Schema
-
-var CreateChannelFlowRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "CreateChannelFlowRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateChannelFlowRequest_AppInstanceArn *smithy.Schema
-
-var CreateChannelFlowRequest_Processors *smithy.Schema
-
-var CreateChannelFlowRequest_Name *smithy.Schema
-
-var CreateChannelFlowRequest_Tags *smithy.Schema
-
-var CreateChannelFlowRequest_ClientRequestToken *smithy.Schema
-
-var CreateChannelFlowResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "CreateChannelFlowResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateChannelFlowResponse_ChannelFlowArn *smithy.Schema
-
-var CreateChannelRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "CreateChannelRequest",
-}, smithy.ShapeTypeStructure, 13)
-var CreateChannelRequest_AppInstanceArn *smithy.Schema
-
-var CreateChannelRequest_Name *smithy.Schema
-
-var CreateChannelRequest_Mode *smithy.Schema
-
-var CreateChannelRequest_Privacy *smithy.Schema
-
-var CreateChannelRequest_Metadata *smithy.Schema
-
-var CreateChannelRequest_ClientRequestToken *smithy.Schema
-
-var CreateChannelRequest_Tags *smithy.Schema
-
-var CreateChannelRequest_ChimeBearer *smithy.Schema
-
-var CreateChannelRequest_ChannelId *smithy.Schema
-
-var CreateChannelRequest_MemberArns *smithy.Schema
-
-var CreateChannelRequest_ModeratorArns *smithy.Schema
-
-var CreateChannelRequest_ElasticChannelConfiguration *smithy.Schema
-
-var CreateChannelRequest_ExpirationSettings *smithy.Schema
-
-var CreateChannelMembershipRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "CreateChannelMembershipRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateChannelMembershipRequest_ChannelArn *smithy.Schema
-
-var CreateChannelMembershipRequest_MemberArn *smithy.Schema
-
-var CreateChannelMembershipRequest_Type *smithy.Schema
-
-var CreateChannelMembershipRequest_ChimeBearer *smithy.Schema
-
-var CreateChannelMembershipRequest_SubChannelId *smithy.Schema
-
-var CreateChannelMembershipResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "CreateChannelMembershipResponse",
-}, smithy.ShapeTypeStructure, 3)
-var CreateChannelMembershipResponse_ChannelArn *smithy.Schema
-
-var CreateChannelMembershipResponse_Member *smithy.Schema
-
-var CreateChannelMembershipResponse_SubChannelId *smithy.Schema
-
-var CreateChannelModeratorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "CreateChannelModeratorRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateChannelModeratorRequest_ChannelArn *smithy.Schema
-
-var CreateChannelModeratorRequest_ChannelModeratorArn *smithy.Schema
-
-var CreateChannelModeratorRequest_ChimeBearer *smithy.Schema
-
-var CreateChannelModeratorResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "CreateChannelModeratorResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateChannelModeratorResponse_ChannelArn *smithy.Schema
-
-var CreateChannelModeratorResponse_ChannelModerator *smithy.Schema
-
-var CreateChannelResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "CreateChannelResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateChannelResponse_ChannelArn *smithy.Schema
-
-var DeleteChannelBanRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DeleteChannelBanRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteChannelBanRequest_ChannelArn *smithy.Schema
-
-var DeleteChannelBanRequest_MemberArn *smithy.Schema
-
-var DeleteChannelBanRequest_ChimeBearer *smithy.Schema
-
-var DeleteChannelFlowRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DeleteChannelFlowRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteChannelFlowRequest_ChannelFlowArn *smithy.Schema
-
-var DeleteChannelRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DeleteChannelRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteChannelRequest_ChannelArn *smithy.Schema
-
-var DeleteChannelRequest_ChimeBearer *smithy.Schema
-
-var DeleteChannelMembershipRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DeleteChannelMembershipRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DeleteChannelMembershipRequest_ChannelArn *smithy.Schema
-
-var DeleteChannelMembershipRequest_MemberArn *smithy.Schema
-
-var DeleteChannelMembershipRequest_ChimeBearer *smithy.Schema
-
-var DeleteChannelMembershipRequest_SubChannelId *smithy.Schema
-
-var DeleteChannelMessageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DeleteChannelMessageRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DeleteChannelMessageRequest_ChannelArn *smithy.Schema
-
-var DeleteChannelMessageRequest_MessageId *smithy.Schema
-
-var DeleteChannelMessageRequest_ChimeBearer *smithy.Schema
-
-var DeleteChannelMessageRequest_SubChannelId *smithy.Schema
-
-var DeleteChannelModeratorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DeleteChannelModeratorRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteChannelModeratorRequest_ChannelArn *smithy.Schema
-
-var DeleteChannelModeratorRequest_ChannelModeratorArn *smithy.Schema
-
-var DeleteChannelModeratorRequest_ChimeBearer *smithy.Schema
-
-var DeleteMessagingStreamingConfigurationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DeleteMessagingStreamingConfigurationsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteMessagingStreamingConfigurationsRequest_AppInstanceArn *smithy.Schema
-
-var DescribeChannelBanRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DescribeChannelBanRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeChannelBanRequest_ChannelArn *smithy.Schema
-
-var DescribeChannelBanRequest_MemberArn *smithy.Schema
-
-var DescribeChannelBanRequest_ChimeBearer *smithy.Schema
-
-var DescribeChannelBanResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DescribeChannelBanResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeChannelBanResponse_ChannelBan *smithy.Schema
-
-var DescribeChannelFlowRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DescribeChannelFlowRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeChannelFlowRequest_ChannelFlowArn *smithy.Schema
-
-var DescribeChannelFlowResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DescribeChannelFlowResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeChannelFlowResponse_ChannelFlow *smithy.Schema
-
-var DescribeChannelRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DescribeChannelRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeChannelRequest_ChannelArn *smithy.Schema
-
-var DescribeChannelRequest_ChimeBearer *smithy.Schema
-
-var DescribeChannelMembershipForAppInstanceUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DescribeChannelMembershipForAppInstanceUserRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeChannelMembershipForAppInstanceUserRequest_ChannelArn *smithy.Schema
-
-var DescribeChannelMembershipForAppInstanceUserRequest_AppInstanceUserArn *smithy.Schema
-
-var DescribeChannelMembershipForAppInstanceUserRequest_ChimeBearer *smithy.Schema
-
-var DescribeChannelMembershipForAppInstanceUserResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DescribeChannelMembershipForAppInstanceUserResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeChannelMembershipForAppInstanceUserResponse_ChannelMembership *smithy.Schema
-
-var DescribeChannelMembershipRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DescribeChannelMembershipRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeChannelMembershipRequest_ChannelArn *smithy.Schema
-
-var DescribeChannelMembershipRequest_MemberArn *smithy.Schema
-
-var DescribeChannelMembershipRequest_ChimeBearer *smithy.Schema
-
-var DescribeChannelMembershipRequest_SubChannelId *smithy.Schema
-
-var DescribeChannelMembershipResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DescribeChannelMembershipResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeChannelMembershipResponse_ChannelMembership *smithy.Schema
-
-var DescribeChannelModeratedByAppInstanceUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DescribeChannelModeratedByAppInstanceUserRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeChannelModeratedByAppInstanceUserRequest_ChannelArn *smithy.Schema
-
-var DescribeChannelModeratedByAppInstanceUserRequest_AppInstanceUserArn *smithy.Schema
-
-var DescribeChannelModeratedByAppInstanceUserRequest_ChimeBearer *smithy.Schema
-
-var DescribeChannelModeratedByAppInstanceUserResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DescribeChannelModeratedByAppInstanceUserResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeChannelModeratedByAppInstanceUserResponse_Channel *smithy.Schema
-
-var DescribeChannelModeratorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DescribeChannelModeratorRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeChannelModeratorRequest_ChannelArn *smithy.Schema
-
-var DescribeChannelModeratorRequest_ChannelModeratorArn *smithy.Schema
-
-var DescribeChannelModeratorRequest_ChimeBearer *smithy.Schema
-
-var DescribeChannelModeratorResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DescribeChannelModeratorResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeChannelModeratorResponse_ChannelModerator *smithy.Schema
-
-var DescribeChannelResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DescribeChannelResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeChannelResponse_Channel *smithy.Schema
-
-var DisassociateChannelFlowRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "DisassociateChannelFlowRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DisassociateChannelFlowRequest_ChannelArn *smithy.Schema
-
-var DisassociateChannelFlowRequest_ChannelFlowArn *smithy.Schema
-
-var DisassociateChannelFlowRequest_ChimeBearer *smithy.Schema
-
-var GetChannelMembershipPreferencesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "GetChannelMembershipPreferencesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetChannelMembershipPreferencesRequest_ChannelArn *smithy.Schema
-
-var GetChannelMembershipPreferencesRequest_MemberArn *smithy.Schema
-
-var GetChannelMembershipPreferencesRequest_ChimeBearer *smithy.Schema
-
-var GetChannelMembershipPreferencesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "GetChannelMembershipPreferencesResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetChannelMembershipPreferencesResponse_ChannelArn *smithy.Schema
-
-var GetChannelMembershipPreferencesResponse_Member *smithy.Schema
-
-var GetChannelMembershipPreferencesResponse_Preferences *smithy.Schema
-
-var GetChannelMessageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "GetChannelMessageRequest",
-}, smithy.ShapeTypeStructure, 4)
-var GetChannelMessageRequest_ChannelArn *smithy.Schema
-
-var GetChannelMessageRequest_MessageId *smithy.Schema
-
-var GetChannelMessageRequest_ChimeBearer *smithy.Schema
-
-var GetChannelMessageRequest_SubChannelId *smithy.Schema
-
-var GetChannelMessageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "GetChannelMessageResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetChannelMessageResponse_ChannelMessage *smithy.Schema
-
-var GetChannelMessageStatusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "GetChannelMessageStatusRequest",
-}, smithy.ShapeTypeStructure, 4)
-var GetChannelMessageStatusRequest_ChannelArn *smithy.Schema
-
-var GetChannelMessageStatusRequest_MessageId *smithy.Schema
-
-var GetChannelMessageStatusRequest_ChimeBearer *smithy.Schema
-
-var GetChannelMessageStatusRequest_SubChannelId *smithy.Schema
-
-var GetChannelMessageStatusResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "GetChannelMessageStatusResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetChannelMessageStatusResponse_Status *smithy.Schema
-
-var GetMessagingSessionEndpointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "GetMessagingSessionEndpointRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetMessagingSessionEndpointRequest_NetworkType *smithy.Schema
-
-var GetMessagingSessionEndpointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "GetMessagingSessionEndpointResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetMessagingSessionEndpointResponse_Endpoint *smithy.Schema
-
-var GetMessagingStreamingConfigurationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "GetMessagingStreamingConfigurationsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetMessagingStreamingConfigurationsRequest_AppInstanceArn *smithy.Schema
-
-var GetMessagingStreamingConfigurationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "GetMessagingStreamingConfigurationsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetMessagingStreamingConfigurationsResponse_StreamingConfigurations *smithy.Schema
-
-var ListChannelBansRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListChannelBansRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListChannelBansRequest_ChannelArn *smithy.Schema
-
-var ListChannelBansRequest_MaxResults *smithy.Schema
-
-var ListChannelBansRequest_NextToken *smithy.Schema
-
-var ListChannelBansRequest_ChimeBearer *smithy.Schema
-
-var ListChannelBansResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListChannelBansResponse",
-}, smithy.ShapeTypeStructure, 3)
-var ListChannelBansResponse_ChannelArn *smithy.Schema
-
-var ListChannelBansResponse_NextToken *smithy.Schema
-
-var ListChannelBansResponse_ChannelBans *smithy.Schema
-
-var ListChannelFlowsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListChannelFlowsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListChannelFlowsRequest_AppInstanceArn *smithy.Schema
-
-var ListChannelFlowsRequest_MaxResults *smithy.Schema
-
-var ListChannelFlowsRequest_NextToken *smithy.Schema
-
-var ListChannelFlowsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListChannelFlowsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListChannelFlowsResponse_ChannelFlows *smithy.Schema
-
-var ListChannelFlowsResponse_NextToken *smithy.Schema
-
-var ListChannelMembershipsForAppInstanceUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListChannelMembershipsForAppInstanceUserRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListChannelMembershipsForAppInstanceUserRequest_AppInstanceUserArn *smithy.Schema
-
-var ListChannelMembershipsForAppInstanceUserRequest_MaxResults *smithy.Schema
-
-var ListChannelMembershipsForAppInstanceUserRequest_NextToken *smithy.Schema
-
-var ListChannelMembershipsForAppInstanceUserRequest_ChimeBearer *smithy.Schema
-
-var ListChannelMembershipsForAppInstanceUserResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListChannelMembershipsForAppInstanceUserResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListChannelMembershipsForAppInstanceUserResponse_ChannelMemberships *smithy.Schema
-
-var ListChannelMembershipsForAppInstanceUserResponse_NextToken *smithy.Schema
-
-var ListChannelMembershipsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListChannelMembershipsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var ListChannelMembershipsRequest_ChannelArn *smithy.Schema
-
-var ListChannelMembershipsRequest_Type *smithy.Schema
-
-var ListChannelMembershipsRequest_MaxResults *smithy.Schema
-
-var ListChannelMembershipsRequest_NextToken *smithy.Schema
-
-var ListChannelMembershipsRequest_ChimeBearer *smithy.Schema
-
-var ListChannelMembershipsRequest_SubChannelId *smithy.Schema
-
-var ListChannelMembershipsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListChannelMembershipsResponse",
-}, smithy.ShapeTypeStructure, 3)
-var ListChannelMembershipsResponse_ChannelArn *smithy.Schema
-
-var ListChannelMembershipsResponse_ChannelMemberships *smithy.Schema
-
-var ListChannelMembershipsResponse_NextToken *smithy.Schema
-
-var ListChannelMessagesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListChannelMessagesRequest",
-}, smithy.ShapeTypeStructure, 8)
-var ListChannelMessagesRequest_ChannelArn *smithy.Schema
-
-var ListChannelMessagesRequest_SortOrder *smithy.Schema
-
-var ListChannelMessagesRequest_NotBefore *smithy.Schema
-
-var ListChannelMessagesRequest_NotAfter *smithy.Schema
-
-var ListChannelMessagesRequest_MaxResults *smithy.Schema
-
-var ListChannelMessagesRequest_NextToken *smithy.Schema
-
-var ListChannelMessagesRequest_ChimeBearer *smithy.Schema
-
-var ListChannelMessagesRequest_SubChannelId *smithy.Schema
-
-var ListChannelMessagesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListChannelMessagesResponse",
-}, smithy.ShapeTypeStructure, 4)
-var ListChannelMessagesResponse_ChannelArn *smithy.Schema
-
-var ListChannelMessagesResponse_NextToken *smithy.Schema
-
-var ListChannelMessagesResponse_ChannelMessages *smithy.Schema
-
-var ListChannelMessagesResponse_SubChannelId *smithy.Schema
-
-var ListChannelModeratorsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListChannelModeratorsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListChannelModeratorsRequest_ChannelArn *smithy.Schema
-
-var ListChannelModeratorsRequest_MaxResults *smithy.Schema
-
-var ListChannelModeratorsRequest_NextToken *smithy.Schema
-
-var ListChannelModeratorsRequest_ChimeBearer *smithy.Schema
-
-var ListChannelModeratorsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListChannelModeratorsResponse",
-}, smithy.ShapeTypeStructure, 3)
-var ListChannelModeratorsResponse_ChannelArn *smithy.Schema
-
-var ListChannelModeratorsResponse_NextToken *smithy.Schema
-
-var ListChannelModeratorsResponse_ChannelModerators *smithy.Schema
-
-var ListChannelsAssociatedWithChannelFlowRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListChannelsAssociatedWithChannelFlowRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListChannelsAssociatedWithChannelFlowRequest_ChannelFlowArn *smithy.Schema
-
-var ListChannelsAssociatedWithChannelFlowRequest_MaxResults *smithy.Schema
-
-var ListChannelsAssociatedWithChannelFlowRequest_NextToken *smithy.Schema
-
-var ListChannelsAssociatedWithChannelFlowResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListChannelsAssociatedWithChannelFlowResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListChannelsAssociatedWithChannelFlowResponse_Channels *smithy.Schema
-
-var ListChannelsAssociatedWithChannelFlowResponse_NextToken *smithy.Schema
-
-var ListChannelsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListChannelsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListChannelsRequest_AppInstanceArn *smithy.Schema
-
-var ListChannelsRequest_Privacy *smithy.Schema
-
-var ListChannelsRequest_MaxResults *smithy.Schema
-
-var ListChannelsRequest_NextToken *smithy.Schema
-
-var ListChannelsRequest_ChimeBearer *smithy.Schema
-
-var ListChannelsModeratedByAppInstanceUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListChannelsModeratedByAppInstanceUserRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListChannelsModeratedByAppInstanceUserRequest_AppInstanceUserArn *smithy.Schema
-
-var ListChannelsModeratedByAppInstanceUserRequest_MaxResults *smithy.Schema
-
-var ListChannelsModeratedByAppInstanceUserRequest_NextToken *smithy.Schema
-
-var ListChannelsModeratedByAppInstanceUserRequest_ChimeBearer *smithy.Schema
-
-var ListChannelsModeratedByAppInstanceUserResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListChannelsModeratedByAppInstanceUserResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListChannelsModeratedByAppInstanceUserResponse_Channels *smithy.Schema
-
-var ListChannelsModeratedByAppInstanceUserResponse_NextToken *smithy.Schema
-
-var ListChannelsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListChannelsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListChannelsResponse_Channels *smithy.Schema
-
-var ListChannelsResponse_NextToken *smithy.Schema
-
-var ListSubChannelsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListSubChannelsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListSubChannelsRequest_ChannelArn *smithy.Schema
-
-var ListSubChannelsRequest_ChimeBearer *smithy.Schema
-
-var ListSubChannelsRequest_MaxResults *smithy.Schema
-
-var ListSubChannelsRequest_NextToken *smithy.Schema
-
-var ListSubChannelsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListSubChannelsResponse",
-}, smithy.ShapeTypeStructure, 3)
-var ListSubChannelsResponse_ChannelArn *smithy.Schema
-
-var ListSubChannelsResponse_SubChannels *smithy.Schema
-
-var ListSubChannelsResponse_NextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceARN *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var PutChannelExpirationSettingsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "PutChannelExpirationSettingsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var PutChannelExpirationSettingsRequest_ChannelArn *smithy.Schema
-
-var PutChannelExpirationSettingsRequest_ChimeBearer *smithy.Schema
-
-var PutChannelExpirationSettingsRequest_ExpirationSettings *smithy.Schema
-
-var PutChannelExpirationSettingsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "PutChannelExpirationSettingsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var PutChannelExpirationSettingsResponse_ChannelArn *smithy.Schema
-
-var PutChannelExpirationSettingsResponse_ExpirationSettings *smithy.Schema
-
-var PutChannelMembershipPreferencesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "PutChannelMembershipPreferencesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var PutChannelMembershipPreferencesRequest_ChannelArn *smithy.Schema
-
-var PutChannelMembershipPreferencesRequest_MemberArn *smithy.Schema
-
-var PutChannelMembershipPreferencesRequest_ChimeBearer *smithy.Schema
-
-var PutChannelMembershipPreferencesRequest_Preferences *smithy.Schema
-
-var PutChannelMembershipPreferencesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "PutChannelMembershipPreferencesResponse",
-}, smithy.ShapeTypeStructure, 3)
-var PutChannelMembershipPreferencesResponse_ChannelArn *smithy.Schema
-
-var PutChannelMembershipPreferencesResponse_Member *smithy.Schema
-
-var PutChannelMembershipPreferencesResponse_Preferences *smithy.Schema
-
-var PutMessagingStreamingConfigurationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "PutMessagingStreamingConfigurationsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var PutMessagingStreamingConfigurationsRequest_AppInstanceArn *smithy.Schema
-
-var PutMessagingStreamingConfigurationsRequest_StreamingConfigurations *smithy.Schema
-
-var PutMessagingStreamingConfigurationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "PutMessagingStreamingConfigurationsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var PutMessagingStreamingConfigurationsResponse_StreamingConfigurations *smithy.Schema
-
-var RedactChannelMessageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "RedactChannelMessageRequest",
-}, smithy.ShapeTypeStructure, 4)
-var RedactChannelMessageRequest_ChannelArn *smithy.Schema
-
-var RedactChannelMessageRequest_MessageId *smithy.Schema
-
-var RedactChannelMessageRequest_ChimeBearer *smithy.Schema
-
-var RedactChannelMessageRequest_SubChannelId *smithy.Schema
-
-var RedactChannelMessageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "RedactChannelMessageResponse",
-}, smithy.ShapeTypeStructure, 3)
-var RedactChannelMessageResponse_ChannelArn *smithy.Schema
-
-var RedactChannelMessageResponse_MessageId *smithy.Schema
-
-var RedactChannelMessageResponse_SubChannelId *smithy.Schema
-
-var SearchChannelsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "SearchChannelsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var SearchChannelsRequest_ChimeBearer *smithy.Schema
-
-var SearchChannelsRequest_Fields *smithy.Schema
-
-var SearchChannelsRequest_MaxResults *smithy.Schema
-
-var SearchChannelsRequest_NextToken *smithy.Schema
-
-var SearchChannelsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "SearchChannelsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var SearchChannelsResponse_Channels *smithy.Schema
-
-var SearchChannelsResponse_NextToken *smithy.Schema
-
-var SendChannelMessageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "SendChannelMessageRequest",
-}, smithy.ShapeTypeStructure, 12)
-var SendChannelMessageRequest_ChannelArn *smithy.Schema
-
-var SendChannelMessageRequest_Content *smithy.Schema
-
-var SendChannelMessageRequest_Type *smithy.Schema
-
-var SendChannelMessageRequest_Persistence *smithy.Schema
-
-var SendChannelMessageRequest_Metadata *smithy.Schema
-
-var SendChannelMessageRequest_ClientRequestToken *smithy.Schema
-
-var SendChannelMessageRequest_ChimeBearer *smithy.Schema
-
-var SendChannelMessageRequest_PushNotification *smithy.Schema
-
-var SendChannelMessageRequest_MessageAttributes *smithy.Schema
-
-var SendChannelMessageRequest_SubChannelId *smithy.Schema
-
-var SendChannelMessageRequest_ContentType *smithy.Schema
-
-var SendChannelMessageRequest_Target *smithy.Schema
-
-var SendChannelMessageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "SendChannelMessageResponse",
-}, smithy.ShapeTypeStructure, 4)
-var SendChannelMessageResponse_ChannelArn *smithy.Schema
-
-var SendChannelMessageResponse_MessageId *smithy.Schema
-
-var SendChannelMessageResponse_Status *smithy.Schema
-
-var SendChannelMessageResponse_SubChannelId *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceARN *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceARN *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UpdateChannelFlowRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "UpdateChannelFlowRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateChannelFlowRequest_ChannelFlowArn *smithy.Schema
-
-var UpdateChannelFlowRequest_Processors *smithy.Schema
-
-var UpdateChannelFlowRequest_Name *smithy.Schema
-
-var UpdateChannelFlowResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "UpdateChannelFlowResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateChannelFlowResponse_ChannelFlowArn *smithy.Schema
-
-var UpdateChannelRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "UpdateChannelRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateChannelRequest_ChannelArn *smithy.Schema
-
-var UpdateChannelRequest_Name *smithy.Schema
-
-var UpdateChannelRequest_Mode *smithy.Schema
-
-var UpdateChannelRequest_Metadata *smithy.Schema
-
-var UpdateChannelRequest_ChimeBearer *smithy.Schema
-
-var UpdateChannelMessageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "UpdateChannelMessageRequest",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateChannelMessageRequest_ChannelArn *smithy.Schema
-
-var UpdateChannelMessageRequest_MessageId *smithy.Schema
-
-var UpdateChannelMessageRequest_Content *smithy.Schema
-
-var UpdateChannelMessageRequest_Metadata *smithy.Schema
-
-var UpdateChannelMessageRequest_ChimeBearer *smithy.Schema
-
-var UpdateChannelMessageRequest_SubChannelId *smithy.Schema
-
-var UpdateChannelMessageRequest_ContentType *smithy.Schema
-
-var UpdateChannelMessageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "UpdateChannelMessageResponse",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateChannelMessageResponse_ChannelArn *smithy.Schema
-
-var UpdateChannelMessageResponse_MessageId *smithy.Schema
-
-var UpdateChannelMessageResponse_Status *smithy.Schema
-
-var UpdateChannelMessageResponse_SubChannelId *smithy.Schema
-
-var UpdateChannelResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "UpdateChannelResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateChannelResponse_ChannelArn *smithy.Schema
-
-var UpdateChannelReadMarkerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "UpdateChannelReadMarkerRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateChannelReadMarkerRequest_ChannelArn *smithy.Schema
-
-var UpdateChannelReadMarkerRequest_ChimeBearer *smithy.Schema
-
-var UpdateChannelReadMarkerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.chimesdkmessaging",
-	Name:      "UpdateChannelReadMarkerResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateChannelReadMarkerResponse_ChannelArn *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AllowNotifications_ALL = AllowNotifications.AddMember("ALL", smithyprelude.Unit)
-
-	AllowNotifications_NONE = AllowNotifications.AddMember("NONE", smithyprelude.Unit)
-
-	AllowNotifications_FILTERED = AllowNotifications.AddMember("FILTERED", smithyprelude.Unit)
-
-	ChannelMembershipType_DEFAULT = ChannelMembershipType.AddMember("DEFAULT", smithyprelude.Unit)
-
-	ChannelMembershipType_HIDDEN = ChannelMembershipType.AddMember("HIDDEN", smithyprelude.Unit)
-
-	AppInstanceUserMembershipSummary_Type = AppInstanceUserMembershipSummary.AddMember("Type", ChannelMembershipType)
-
-	AppInstanceUserMembershipSummary_ReadMarkerTimestamp = AppInstanceUserMembershipSummary.AddMember("ReadMarkerTimestamp", _Timestamp)
-
-	AppInstanceUserMembershipSummary_SubChannelId = AppInstanceUserMembershipSummary.AddMember("SubChannelId", _SubChannelId)
-
-	ErrorCode_BadRequest = ErrorCode.AddMember("BadRequest", smithyprelude.Unit)
-
-	ErrorCode_Conflict = ErrorCode.AddMember("Conflict", smithyprelude.Unit)
-
-	ErrorCode_Forbidden = ErrorCode.AddMember("Forbidden", smithyprelude.Unit)
-
-	ErrorCode_NotFound = ErrorCode.AddMember("NotFound", smithyprelude.Unit)
-
-	ErrorCode_PreconditionFailed = ErrorCode.AddMember("PreconditionFailed", smithyprelude.Unit)
-
-	ErrorCode_ResourceLimitExceeded = ErrorCode.AddMember("ResourceLimitExceeded", smithyprelude.Unit)
-
-	ErrorCode_ServiceFailure = ErrorCode.AddMember("ServiceFailure", smithyprelude.Unit)
-
-	ErrorCode_AccessDenied = ErrorCode.AddMember("AccessDenied", smithyprelude.Unit)
-
-	ErrorCode_ServiceUnavailable = ErrorCode.AddMember("ServiceUnavailable", smithyprelude.Unit)
-
-	ErrorCode_Throttled = ErrorCode.AddMember("Throttled", smithyprelude.Unit)
-
-	ErrorCode_Throttling = ErrorCode.AddMember("Throttling", smithyprelude.Unit)
-
-	ErrorCode_Unauthorized = ErrorCode.AddMember("Unauthorized", smithyprelude.Unit)
-
-	ErrorCode_Unprocessable = ErrorCode.AddMember("Unprocessable", smithyprelude.Unit)
-
-	ErrorCode_VoiceConnectorGroupAssociationsExist = ErrorCode.AddMember("VoiceConnectorGroupAssociationsExist", smithyprelude.Unit)
-
-	ErrorCode_PhoneNumberAssociationsExist = ErrorCode.AddMember("PhoneNumberAssociationsExist", smithyprelude.Unit)
-
-	BadRequestException_Code = BadRequestException.AddMember("Code", ErrorCode)
-
-	BadRequestException_Message = BadRequestException.AddMember("Message", _String)
-
-	Identity_Arn = Identity.AddMember("Arn", _ChimeArn)
-
-	Identity_Name = Identity.AddMember("Name", _ResourceName)
-
-	_Members_member = _Members.AddMember("member", Identity)
-
-	BatchChannelMemberships_InvitedBy = BatchChannelMemberships.AddMember("InvitedBy", Identity)
-
-	BatchChannelMemberships_Type = BatchChannelMemberships.AddMember("Type", ChannelMembershipType)
-
-	BatchChannelMemberships_Members = BatchChannelMemberships.AddMember("Members", _Members)
-
-	BatchChannelMemberships_ChannelArn = BatchChannelMemberships.AddMember("ChannelArn", _ChimeArn)
-
-	BatchChannelMemberships_SubChannelId = BatchChannelMemberships.AddMember("SubChannelId", _SubChannelId)
-
-	BatchCreateChannelMembershipError_MemberArn = BatchCreateChannelMembershipError.AddMember("MemberArn", _ChimeArn)
-
-	BatchCreateChannelMembershipError_ErrorCode = BatchCreateChannelMembershipError.AddMember("ErrorCode", ErrorCode)
-
-	BatchCreateChannelMembershipError_ErrorMessage = BatchCreateChannelMembershipError.AddMember("ErrorMessage", _String)
-
-	_BatchCreateChannelMembershipErrors_member = _BatchCreateChannelMembershipErrors.AddMember("member", BatchCreateChannelMembershipError)
-
-	ChannelMode_UNRESTRICTED = ChannelMode.AddMember("UNRESTRICTED", smithyprelude.Unit)
-
-	ChannelMode_RESTRICTED = ChannelMode.AddMember("RESTRICTED", smithyprelude.Unit)
-
-	ChannelPrivacy_PUBLIC = ChannelPrivacy.AddMember("PUBLIC", smithyprelude.Unit)
-
-	ChannelPrivacy_PRIVATE = ChannelPrivacy.AddMember("PRIVATE", smithyprelude.Unit)
-
-	ElasticChannelConfiguration_MaximumSubChannels = ElasticChannelConfiguration.AddMember("MaximumSubChannels", _MaximumSubChannels)
-
-	ElasticChannelConfiguration_TargetMembershipsPerSubChannel = ElasticChannelConfiguration.AddMember("TargetMembershipsPerSubChannel", _TargetMembershipsPerSubChannel)
-
-	ElasticChannelConfiguration_MinimumMembershipPercentage = ElasticChannelConfiguration.AddMember("MinimumMembershipPercentage", _MinimumMembershipPercentage)
-
-	ExpirationCriterion_CREATED_TIMESTAMP = ExpirationCriterion.AddMember("CREATED_TIMESTAMP", smithyprelude.Unit)
-
-	ExpirationCriterion_LAST_MESSAGE_TIMESTAMP = ExpirationCriterion.AddMember("LAST_MESSAGE_TIMESTAMP", smithyprelude.Unit)
-
-	ExpirationSettings_ExpirationDays = ExpirationSettings.AddMember("ExpirationDays", _ExpirationDays)
-
-	ExpirationSettings_ExpirationCriterion = ExpirationSettings.AddMember("ExpirationCriterion", ExpirationCriterion)
-
-	Channel_Name = Channel.AddMember("Name", _NonEmptyResourceName)
-
-	Channel_ChannelArn = Channel.AddMember("ChannelArn", _ChimeArn)
-
-	Channel_Mode = Channel.AddMember("Mode", ChannelMode)
-
-	Channel_Privacy = Channel.AddMember("Privacy", ChannelPrivacy)
-
-	Channel_Metadata = Channel.AddMember("Metadata", _Metadata)
-
-	Channel_CreatedBy = Channel.AddMember("CreatedBy", Identity)
-
-	Channel_CreatedTimestamp = Channel.AddMember("CreatedTimestamp", _Timestamp)
-
-	Channel_LastMessageTimestamp = Channel.AddMember("LastMessageTimestamp", _Timestamp)
-
-	Channel_LastUpdatedTimestamp = Channel.AddMember("LastUpdatedTimestamp", _Timestamp)
-
-	Channel_ChannelFlowArn = Channel.AddMember("ChannelFlowArn", _ChimeArn)
-
-	Channel_ElasticChannelConfiguration = Channel.AddMember("ElasticChannelConfiguration", ElasticChannelConfiguration)
-
-	Channel_ExpirationSettings = Channel.AddMember("ExpirationSettings", ExpirationSettings)
-
-	ChannelAssociatedWithFlowSummary_Name = ChannelAssociatedWithFlowSummary.AddMember("Name", _NonEmptyResourceName)
-
-	ChannelAssociatedWithFlowSummary_ChannelArn = ChannelAssociatedWithFlowSummary.AddMember("ChannelArn", _ChimeArn)
-
-	ChannelAssociatedWithFlowSummary_Mode = ChannelAssociatedWithFlowSummary.AddMember("Mode", ChannelMode)
-
-	ChannelAssociatedWithFlowSummary_Privacy = ChannelAssociatedWithFlowSummary.AddMember("Privacy", ChannelPrivacy)
-
-	ChannelAssociatedWithFlowSummary_Metadata = ChannelAssociatedWithFlowSummary.AddMember("Metadata", _Metadata)
-
-	_ChannelAssociatedWithFlowSummaryList_member = _ChannelAssociatedWithFlowSummaryList.AddMember("member", ChannelAssociatedWithFlowSummary)
-
-	ChannelBan_Member = ChannelBan.AddMember("Member", Identity)
-
-	ChannelBan_ChannelArn = ChannelBan.AddMember("ChannelArn", _ChimeArn)
-
-	ChannelBan_CreatedTimestamp = ChannelBan.AddMember("CreatedTimestamp", _Timestamp)
-
-	ChannelBan_CreatedBy = ChannelBan.AddMember("CreatedBy", Identity)
-
-	ChannelBanSummary_Member = ChannelBanSummary.AddMember("Member", Identity)
-
-	_ChannelBanSummaryList_member = _ChannelBanSummaryList.AddMember("member", ChannelBanSummary)
-
-	InvocationType_ASYNC = InvocationType.AddMember("ASYNC", smithyprelude.Unit)
-
-	LambdaConfiguration_ResourceArn = LambdaConfiguration.AddMember("ResourceArn", _LambdaFunctionArn)
-
-	LambdaConfiguration_InvocationType = LambdaConfiguration.AddMember("InvocationType", InvocationType)
-
-	ProcessorConfiguration_Lambda = ProcessorConfiguration.AddMember("Lambda", LambdaConfiguration)
-
-	FallbackAction_CONTINUE = FallbackAction.AddMember("CONTINUE", smithyprelude.Unit)
-
-	FallbackAction_ABORT = FallbackAction.AddMember("ABORT", smithyprelude.Unit)
-
-	Processor_Name = Processor.AddMember("Name", _NonEmptyResourceName)
-
-	Processor_Configuration = Processor.AddMember("Configuration", ProcessorConfiguration)
-
-	Processor_ExecutionOrder = Processor.AddMember("ExecutionOrder", _ChannelFlowExecutionOrder)
-
-	Processor_FallbackAction = Processor.AddMember("FallbackAction", FallbackAction)
-
-	_ProcessorList_member = _ProcessorList.AddMember("member", Processor)
-
-	ChannelFlow_ChannelFlowArn = ChannelFlow.AddMember("ChannelFlowArn", _ChimeArn)
-
-	ChannelFlow_Processors = ChannelFlow.AddMember("Processors", _ProcessorList)
-
-	ChannelFlow_Name = ChannelFlow.AddMember("Name", _NonEmptyResourceName)
-
-	ChannelFlow_CreatedTimestamp = ChannelFlow.AddMember("CreatedTimestamp", _Timestamp)
-
-	ChannelFlow_LastUpdatedTimestamp = ChannelFlow.AddMember("LastUpdatedTimestamp", _Timestamp)
-
-	ChannelFlowSummary_ChannelFlowArn = ChannelFlowSummary.AddMember("ChannelFlowArn", _ChimeArn)
-
-	ChannelFlowSummary_Name = ChannelFlowSummary.AddMember("Name", _NonEmptyResourceName)
-
-	ChannelFlowSummary_Processors = ChannelFlowSummary.AddMember("Processors", _ProcessorList)
-
-	_ChannelFlowSummaryList_member = _ChannelFlowSummaryList.AddMember("member", ChannelFlowSummary)
-
-	_ChannelMemberArns_member = _ChannelMemberArns.AddMember("member", _ChimeArn)
-
-	ChannelMembership_InvitedBy = ChannelMembership.AddMember("InvitedBy", Identity)
-
-	ChannelMembership_Type = ChannelMembership.AddMember("Type", ChannelMembershipType)
-
-	ChannelMembership_Member = ChannelMembership.AddMember("Member", Identity)
-
-	ChannelMembership_ChannelArn = ChannelMembership.AddMember("ChannelArn", _ChimeArn)
-
-	ChannelMembership_CreatedTimestamp = ChannelMembership.AddMember("CreatedTimestamp", _Timestamp)
-
-	ChannelMembership_LastUpdatedTimestamp = ChannelMembership.AddMember("LastUpdatedTimestamp", _Timestamp)
-
-	ChannelMembership_SubChannelId = ChannelMembership.AddMember("SubChannelId", _SubChannelId)
-
-	ChannelSummary_Name = ChannelSummary.AddMember("Name", _NonEmptyResourceName)
-
-	ChannelSummary_ChannelArn = ChannelSummary.AddMember("ChannelArn", _ChimeArn)
-
-	ChannelSummary_Mode = ChannelSummary.AddMember("Mode", ChannelMode)
-
-	ChannelSummary_Privacy = ChannelSummary.AddMember("Privacy", ChannelPrivacy)
-
-	ChannelSummary_Metadata = ChannelSummary.AddMember("Metadata", _Metadata)
-
-	ChannelSummary_LastMessageTimestamp = ChannelSummary.AddMember("LastMessageTimestamp", _Timestamp)
-
-	ChannelMembershipForAppInstanceUserSummary_ChannelSummary = ChannelMembershipForAppInstanceUserSummary.AddMember("ChannelSummary", ChannelSummary)
-
-	ChannelMembershipForAppInstanceUserSummary_AppInstanceUserMembershipSummary = ChannelMembershipForAppInstanceUserSummary.AddMember("AppInstanceUserMembershipSummary", AppInstanceUserMembershipSummary)
-
-	_ChannelMembershipForAppInstanceUserSummaryList_member = _ChannelMembershipForAppInstanceUserSummaryList.AddMember("member", ChannelMembershipForAppInstanceUserSummary)
-
-	PushNotificationPreferences_AllowNotifications = PushNotificationPreferences.AddMember("AllowNotifications", AllowNotifications)
-
-	PushNotificationPreferences_FilterRule = PushNotificationPreferences.AddMember("FilterRule", _FilterRule)
-
-	ChannelMembershipPreferences_PushNotifications = ChannelMembershipPreferences.AddMember("PushNotifications", PushNotificationPreferences)
-
-	ChannelMembershipSummary_Member = ChannelMembershipSummary.AddMember("Member", Identity)
-
-	_ChannelMembershipSummaryList_member = _ChannelMembershipSummaryList.AddMember("member", ChannelMembershipSummary)
-
-	ChannelMessageType_STANDARD = ChannelMessageType.AddMember("STANDARD", smithyprelude.Unit)
-
-	ChannelMessageType_CONTROL = ChannelMessageType.AddMember("CONTROL", smithyprelude.Unit)
-
-	ChannelMessagePersistenceType_PERSISTENT = ChannelMessagePersistenceType.AddMember("PERSISTENT", smithyprelude.Unit)
-
-	ChannelMessagePersistenceType_NON_PERSISTENT = ChannelMessagePersistenceType.AddMember("NON_PERSISTENT", smithyprelude.Unit)
-
-	ChannelMessageStatus_SENT = ChannelMessageStatus.AddMember("SENT", smithyprelude.Unit)
-
-	ChannelMessageStatus_PENDING = ChannelMessageStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	ChannelMessageStatus_FAILED = ChannelMessageStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	ChannelMessageStatus_DENIED = ChannelMessageStatus.AddMember("DENIED", smithyprelude.Unit)
-
-	ChannelMessageStatusStructure_Value = ChannelMessageStatusStructure.AddMember("Value", ChannelMessageStatus)
-
-	ChannelMessageStatusStructure_Detail = ChannelMessageStatusStructure.AddMember("Detail", _StatusDetail)
-
-	_MessageAttributeStringValues_member = _MessageAttributeStringValues.AddMember("member", _MessageAttributeStringValue)
-
-	MessageAttributeValue_StringValues = MessageAttributeValue.AddMember("StringValues", _MessageAttributeStringValues)
-
-	_MessageAttributeMap_key = _MessageAttributeMap.AddMember("key", _MessageAttributeName)
-
-	_MessageAttributeMap_value = _MessageAttributeMap.AddMember("value", MessageAttributeValue)
-
-	Target_MemberArn = Target.AddMember("MemberArn", _ChimeArn)
-
-	_TargetList_member = _TargetList.AddMember("member", Target)
-
-	ChannelMessage_ChannelArn = ChannelMessage.AddMember("ChannelArn", _ChimeArn)
-
-	ChannelMessage_MessageId = ChannelMessage.AddMember("MessageId", _MessageId)
-
-	ChannelMessage_Content = ChannelMessage.AddMember("Content", _Content)
-
-	ChannelMessage_Metadata = ChannelMessage.AddMember("Metadata", _Metadata)
-
-	ChannelMessage_Type = ChannelMessage.AddMember("Type", ChannelMessageType)
-
-	ChannelMessage_CreatedTimestamp = ChannelMessage.AddMember("CreatedTimestamp", _Timestamp)
-
-	ChannelMessage_LastEditedTimestamp = ChannelMessage.AddMember("LastEditedTimestamp", _Timestamp)
-
-	ChannelMessage_LastUpdatedTimestamp = ChannelMessage.AddMember("LastUpdatedTimestamp", _Timestamp)
-
-	ChannelMessage_Sender = ChannelMessage.AddMember("Sender", Identity)
-
-	ChannelMessage_Redacted = ChannelMessage.AddMember("Redacted", _NonNullableBoolean)
-
-	ChannelMessage_Persistence = ChannelMessage.AddMember("Persistence", ChannelMessagePersistenceType)
-
-	ChannelMessage_Status = ChannelMessage.AddMember("Status", ChannelMessageStatusStructure)
-
-	ChannelMessage_MessageAttributes = ChannelMessage.AddMember("MessageAttributes", _MessageAttributeMap)
-
-	ChannelMessage_SubChannelId = ChannelMessage.AddMember("SubChannelId", _SubChannelId)
-
-	ChannelMessage_ContentType = ChannelMessage.AddMember("ContentType", _ContentType)
-
-	ChannelMessage_Target = ChannelMessage.AddMember("Target", _TargetList)
-
-	PushNotificationType_DEFAULT = PushNotificationType.AddMember("DEFAULT", smithyprelude.Unit)
-
-	PushNotificationType_VOIP = PushNotificationType.AddMember("VOIP", smithyprelude.Unit)
-
-	PushNotificationConfiguration_Title = PushNotificationConfiguration.AddMember("Title", _PushNotificationTitle)
-
-	PushNotificationConfiguration_Body = PushNotificationConfiguration.AddMember("Body", _PushNotificationBody)
-
-	PushNotificationConfiguration_Type = PushNotificationConfiguration.AddMember("Type", PushNotificationType)
-
-	ChannelMessageCallback_MessageId = ChannelMessageCallback.AddMember("MessageId", _MessageId)
-
-	ChannelMessageCallback_Content = ChannelMessageCallback.AddMember("Content", _NonEmptyContent)
-
-	ChannelMessageCallback_Metadata = ChannelMessageCallback.AddMember("Metadata", _Metadata)
-
-	ChannelMessageCallback_PushNotification = ChannelMessageCallback.AddMember("PushNotification", PushNotificationConfiguration)
-
-	ChannelMessageCallback_MessageAttributes = ChannelMessageCallback.AddMember("MessageAttributes", _MessageAttributeMap)
-
-	ChannelMessageCallback_SubChannelId = ChannelMessageCallback.AddMember("SubChannelId", _SubChannelId)
-
-	ChannelMessageCallback_ContentType = ChannelMessageCallback.AddMember("ContentType", _ContentType)
-
-	ChannelMessageSummary_MessageId = ChannelMessageSummary.AddMember("MessageId", _MessageId)
-
-	ChannelMessageSummary_Content = ChannelMessageSummary.AddMember("Content", _Content)
-
-	ChannelMessageSummary_Metadata = ChannelMessageSummary.AddMember("Metadata", _Metadata)
-
-	ChannelMessageSummary_Type = ChannelMessageSummary.AddMember("Type", ChannelMessageType)
-
-	ChannelMessageSummary_CreatedTimestamp = ChannelMessageSummary.AddMember("CreatedTimestamp", _Timestamp)
-
-	ChannelMessageSummary_LastUpdatedTimestamp = ChannelMessageSummary.AddMember("LastUpdatedTimestamp", _Timestamp)
-
-	ChannelMessageSummary_LastEditedTimestamp = ChannelMessageSummary.AddMember("LastEditedTimestamp", _Timestamp)
-
-	ChannelMessageSummary_Sender = ChannelMessageSummary.AddMember("Sender", Identity)
-
-	ChannelMessageSummary_Redacted = ChannelMessageSummary.AddMember("Redacted", _NonNullableBoolean)
-
-	ChannelMessageSummary_Status = ChannelMessageSummary.AddMember("Status", ChannelMessageStatusStructure)
-
-	ChannelMessageSummary_MessageAttributes = ChannelMessageSummary.AddMember("MessageAttributes", _MessageAttributeMap)
-
-	ChannelMessageSummary_ContentType = ChannelMessageSummary.AddMember("ContentType", _ContentType)
-
-	ChannelMessageSummary_Target = ChannelMessageSummary.AddMember("Target", _TargetList)
-
-	_ChannelMessageSummaryList_member = _ChannelMessageSummaryList.AddMember("member", ChannelMessageSummary)
-
-	ChannelModeratedByAppInstanceUserSummary_ChannelSummary = ChannelModeratedByAppInstanceUserSummary.AddMember("ChannelSummary", ChannelSummary)
-
-	_ChannelModeratedByAppInstanceUserSummaryList_member = _ChannelModeratedByAppInstanceUserSummaryList.AddMember("member", ChannelModeratedByAppInstanceUserSummary)
-
-	ChannelModerator_Moderator = ChannelModerator.AddMember("Moderator", Identity)
-
-	ChannelModerator_ChannelArn = ChannelModerator.AddMember("ChannelArn", _ChimeArn)
-
-	ChannelModerator_CreatedTimestamp = ChannelModerator.AddMember("CreatedTimestamp", _Timestamp)
-
-	ChannelModerator_CreatedBy = ChannelModerator.AddMember("CreatedBy", Identity)
-
-	_ChannelModeratorArns_member = _ChannelModeratorArns.AddMember("member", _ChimeArn)
-
-	ChannelModeratorSummary_Moderator = ChannelModeratorSummary.AddMember("Moderator", Identity)
-
-	_ChannelModeratorSummaryList_member = _ChannelModeratorSummaryList.AddMember("member", ChannelModeratorSummary)
-
-	_ChannelSummaryList_member = _ChannelSummaryList.AddMember("member", ChannelSummary)
-
-	ConflictException_Code = ConflictException.AddMember("Code", ErrorCode)
-
-	ConflictException_Message = ConflictException.AddMember("Message", _String)
-
-	ForbiddenException_Code = ForbiddenException.AddMember("Code", ErrorCode)
-
-	ForbiddenException_Message = ForbiddenException.AddMember("Message", _String)
-
-	_MemberArns_member = _MemberArns.AddMember("member", _ChimeArn)
-
-	MessagingDataType_Channel = MessagingDataType.AddMember("Channel", smithyprelude.Unit)
-
-	MessagingDataType_ChannelMessage = MessagingDataType.AddMember("ChannelMessage", smithyprelude.Unit)
-
-	MessagingSessionEndpoint_Url = MessagingSessionEndpoint.AddMember("Url", _UrlType)
-
-	NetworkType_IPV4_ONLY = NetworkType.AddMember("IPV4_ONLY", smithyprelude.Unit)
-
-	NetworkType_DUAL_STACK = NetworkType.AddMember("DUAL_STACK", smithyprelude.Unit)
-
-	NotFoundException_Code = NotFoundException.AddMember("Code", ErrorCode)
-
-	NotFoundException_Message = NotFoundException.AddMember("Message", _String)
-
-	ResourceLimitExceededException_Code = ResourceLimitExceededException.AddMember("Code", ErrorCode)
-
-	ResourceLimitExceededException_Message = ResourceLimitExceededException.AddMember("Message", _String)
-
-	SearchFieldKey_MEMBERS = SearchFieldKey.AddMember("MEMBERS", smithyprelude.Unit)
-
-	_SearchFieldValues_member = _SearchFieldValues.AddMember("member", _SearchFieldValue)
-
-	SearchFieldOperator_EQUALS = SearchFieldOperator.AddMember("EQUALS", smithyprelude.Unit)
-
-	SearchFieldOperator_INCLUDES = SearchFieldOperator.AddMember("INCLUDES", smithyprelude.Unit)
-
-	SearchField_Key = SearchField.AddMember("Key", SearchFieldKey)
-
-	SearchField_Values = SearchField.AddMember("Values", _SearchFieldValues)
-
-	SearchField_Operator = SearchField.AddMember("Operator", SearchFieldOperator)
-
-	_SearchFields_member = _SearchFields.AddMember("member", SearchField)
-
-	ServiceFailureException_Code = ServiceFailureException.AddMember("Code", ErrorCode)
-
-	ServiceFailureException_Message = ServiceFailureException.AddMember("Message", _String)
-
-	ServiceUnavailableException_Code = ServiceUnavailableException.AddMember("Code", ErrorCode)
-
-	ServiceUnavailableException_Message = ServiceUnavailableException.AddMember("Message", _String)
-
-	SortOrder_ASCENDING = SortOrder.AddMember("ASCENDING", smithyprelude.Unit)
-
-	SortOrder_DESCENDING = SortOrder.AddMember("DESCENDING", smithyprelude.Unit)
-
-	StreamingConfiguration_DataType = StreamingConfiguration.AddMember("DataType", MessagingDataType)
-
-	StreamingConfiguration_ResourceArn = StreamingConfiguration.AddMember("ResourceArn", _ChimeArn)
-
-	_StreamingConfigurationList_member = _StreamingConfigurationList.AddMember("member", StreamingConfiguration)
-
-	SubChannelSummary_SubChannelId = SubChannelSummary.AddMember("SubChannelId", _SubChannelId)
-
-	SubChannelSummary_MembershipCount = SubChannelSummary.AddMember("MembershipCount", _MembershipCount)
-
-	_SubChannelSummaryList_member = _SubChannelSummaryList.AddMember("member", SubChannelSummary)
-
-	Tag_Key = Tag.AddMember("Key", _TagKey)
-
-	Tag_Value = Tag.AddMember("Value", _TagValue)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
-	ThrottledClientException_Code = ThrottledClientException.AddMember("Code", ErrorCode)
-
-	ThrottledClientException_Message = ThrottledClientException.AddMember("Message", _String)
-
-	UnauthorizedClientException_Code = UnauthorizedClientException.AddMember("Code", ErrorCode)
-
-	UnauthorizedClientException_Message = UnauthorizedClientException.AddMember("Message", _String)
-
-	AssociateChannelFlowRequest_ChannelArn = AssociateChannelFlowRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	AssociateChannelFlowRequest_ChannelFlowArn = AssociateChannelFlowRequest.AddMember("ChannelFlowArn", _ChimeArn)
-
-	AssociateChannelFlowRequest_ChimeBearer = AssociateChannelFlowRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	BatchCreateChannelMembershipRequest_ChannelArn = BatchCreateChannelMembershipRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	BatchCreateChannelMembershipRequest_Type = BatchCreateChannelMembershipRequest.AddMember("Type", ChannelMembershipType)
-
-	BatchCreateChannelMembershipRequest_MemberArns = BatchCreateChannelMembershipRequest.AddMember("MemberArns", _MemberArns)
-
-	BatchCreateChannelMembershipRequest_ChimeBearer = BatchCreateChannelMembershipRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	BatchCreateChannelMembershipRequest_SubChannelId = BatchCreateChannelMembershipRequest.AddMember("SubChannelId", _SubChannelId)
-
-	BatchCreateChannelMembershipResponse_BatchChannelMemberships = BatchCreateChannelMembershipResponse.AddMember("BatchChannelMemberships", BatchChannelMemberships)
-
-	BatchCreateChannelMembershipResponse_Errors = BatchCreateChannelMembershipResponse.AddMember("Errors", _BatchCreateChannelMembershipErrors)
-
-	ChannelFlowCallbackRequest_CallbackId = ChannelFlowCallbackRequest.AddMember("CallbackId", _CallbackIdType)
-
-	ChannelFlowCallbackRequest_ChannelArn = ChannelFlowCallbackRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	ChannelFlowCallbackRequest_DeleteResource = ChannelFlowCallbackRequest.AddMember("DeleteResource", _NonNullableBoolean)
-
-	ChannelFlowCallbackRequest_ChannelMessage = ChannelFlowCallbackRequest.AddMember("ChannelMessage", ChannelMessageCallback)
-
-	ChannelFlowCallbackResponse_ChannelArn = ChannelFlowCallbackResponse.AddMember("ChannelArn", _ChimeArn)
-
-	ChannelFlowCallbackResponse_CallbackId = ChannelFlowCallbackResponse.AddMember("CallbackId", _CallbackIdType)
-
-	CreateChannelBanRequest_ChannelArn = CreateChannelBanRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	CreateChannelBanRequest_MemberArn = CreateChannelBanRequest.AddMember("MemberArn", _ChimeArn)
-
-	CreateChannelBanRequest_ChimeBearer = CreateChannelBanRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	CreateChannelBanResponse_ChannelArn = CreateChannelBanResponse.AddMember("ChannelArn", _ChimeArn)
-
-	CreateChannelBanResponse_Member = CreateChannelBanResponse.AddMember("Member", Identity)
-
-	CreateChannelFlowRequest_AppInstanceArn = CreateChannelFlowRequest.AddMember("AppInstanceArn", _ChimeArn)
-
-	CreateChannelFlowRequest_Processors = CreateChannelFlowRequest.AddMember("Processors", _ProcessorList)
-
-	CreateChannelFlowRequest_Name = CreateChannelFlowRequest.AddMember("Name", _NonEmptyResourceName)
-
-	CreateChannelFlowRequest_Tags = CreateChannelFlowRequest.AddMember("Tags", _TagList)
-
-	CreateChannelFlowRequest_ClientRequestToken = CreateChannelFlowRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateChannelFlowResponse_ChannelFlowArn = CreateChannelFlowResponse.AddMember("ChannelFlowArn", _ChimeArn)
-
-	CreateChannelRequest_AppInstanceArn = CreateChannelRequest.AddMember("AppInstanceArn", _ChimeArn)
-
-	CreateChannelRequest_Name = CreateChannelRequest.AddMember("Name", _NonEmptyResourceName)
-
-	CreateChannelRequest_Mode = CreateChannelRequest.AddMember("Mode", ChannelMode)
-
-	CreateChannelRequest_Privacy = CreateChannelRequest.AddMember("Privacy", ChannelPrivacy)
-
-	CreateChannelRequest_Metadata = CreateChannelRequest.AddMember("Metadata", _Metadata)
-
-	CreateChannelRequest_ClientRequestToken = CreateChannelRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateChannelRequest_Tags = CreateChannelRequest.AddMember("Tags", _TagList)
-
-	CreateChannelRequest_ChimeBearer = CreateChannelRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	CreateChannelRequest_ChannelId = CreateChannelRequest.AddMember("ChannelId", _ChannelId)
-
-	CreateChannelRequest_MemberArns = CreateChannelRequest.AddMember("MemberArns", _ChannelMemberArns)
-
-	CreateChannelRequest_ModeratorArns = CreateChannelRequest.AddMember("ModeratorArns", _ChannelModeratorArns)
-
-	CreateChannelRequest_ElasticChannelConfiguration = CreateChannelRequest.AddMember("ElasticChannelConfiguration", ElasticChannelConfiguration)
-
-	CreateChannelRequest_ExpirationSettings = CreateChannelRequest.AddMember("ExpirationSettings", ExpirationSettings)
-
-	CreateChannelMembershipRequest_ChannelArn = CreateChannelMembershipRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	CreateChannelMembershipRequest_MemberArn = CreateChannelMembershipRequest.AddMember("MemberArn", _ChimeArn)
-
-	CreateChannelMembershipRequest_Type = CreateChannelMembershipRequest.AddMember("Type", ChannelMembershipType)
-
-	CreateChannelMembershipRequest_ChimeBearer = CreateChannelMembershipRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	CreateChannelMembershipRequest_SubChannelId = CreateChannelMembershipRequest.AddMember("SubChannelId", _SubChannelId)
-
-	CreateChannelMembershipResponse_ChannelArn = CreateChannelMembershipResponse.AddMember("ChannelArn", _ChimeArn)
-
-	CreateChannelMembershipResponse_Member = CreateChannelMembershipResponse.AddMember("Member", Identity)
-
-	CreateChannelMembershipResponse_SubChannelId = CreateChannelMembershipResponse.AddMember("SubChannelId", _SubChannelId)
-
-	CreateChannelModeratorRequest_ChannelArn = CreateChannelModeratorRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	CreateChannelModeratorRequest_ChannelModeratorArn = CreateChannelModeratorRequest.AddMember("ChannelModeratorArn", _ChimeArn)
-
-	CreateChannelModeratorRequest_ChimeBearer = CreateChannelModeratorRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	CreateChannelModeratorResponse_ChannelArn = CreateChannelModeratorResponse.AddMember("ChannelArn", _ChimeArn)
-
-	CreateChannelModeratorResponse_ChannelModerator = CreateChannelModeratorResponse.AddMember("ChannelModerator", Identity)
-
-	CreateChannelResponse_ChannelArn = CreateChannelResponse.AddMember("ChannelArn", _ChimeArn)
-
-	DeleteChannelBanRequest_ChannelArn = DeleteChannelBanRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DeleteChannelBanRequest_MemberArn = DeleteChannelBanRequest.AddMember("MemberArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DeleteChannelBanRequest_ChimeBearer = DeleteChannelBanRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	DeleteChannelFlowRequest_ChannelFlowArn = DeleteChannelFlowRequest.AddMember("ChannelFlowArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DeleteChannelRequest_ChannelArn = DeleteChannelRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DeleteChannelRequest_ChimeBearer = DeleteChannelRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	DeleteChannelMembershipRequest_ChannelArn = DeleteChannelMembershipRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DeleteChannelMembershipRequest_MemberArn = DeleteChannelMembershipRequest.AddMember("MemberArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DeleteChannelMembershipRequest_ChimeBearer = DeleteChannelMembershipRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	DeleteChannelMembershipRequest_SubChannelId = DeleteChannelMembershipRequest.AddMember("SubChannelId", _SubChannelId, &smithytraits.HTTPQuery{Name: "sub-channel-id"})
-
-	DeleteChannelMessageRequest_ChannelArn = DeleteChannelMessageRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DeleteChannelMessageRequest_MessageId = DeleteChannelMessageRequest.AddMember("MessageId", _MessageId, &smithytraits.HTTPLabel{})
-
-	DeleteChannelMessageRequest_ChimeBearer = DeleteChannelMessageRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	DeleteChannelMessageRequest_SubChannelId = DeleteChannelMessageRequest.AddMember("SubChannelId", _SubChannelId, &smithytraits.HTTPQuery{Name: "sub-channel-id"})
-
-	DeleteChannelModeratorRequest_ChannelArn = DeleteChannelModeratorRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DeleteChannelModeratorRequest_ChannelModeratorArn = DeleteChannelModeratorRequest.AddMember("ChannelModeratorArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DeleteChannelModeratorRequest_ChimeBearer = DeleteChannelModeratorRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	DeleteMessagingStreamingConfigurationsRequest_AppInstanceArn = DeleteMessagingStreamingConfigurationsRequest.AddMember("AppInstanceArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DescribeChannelBanRequest_ChannelArn = DescribeChannelBanRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DescribeChannelBanRequest_MemberArn = DescribeChannelBanRequest.AddMember("MemberArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DescribeChannelBanRequest_ChimeBearer = DescribeChannelBanRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	DescribeChannelBanResponse_ChannelBan = DescribeChannelBanResponse.AddMember("ChannelBan", ChannelBan)
-
-	DescribeChannelFlowRequest_ChannelFlowArn = DescribeChannelFlowRequest.AddMember("ChannelFlowArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DescribeChannelFlowResponse_ChannelFlow = DescribeChannelFlowResponse.AddMember("ChannelFlow", ChannelFlow)
-
-	DescribeChannelRequest_ChannelArn = DescribeChannelRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DescribeChannelRequest_ChimeBearer = DescribeChannelRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	DescribeChannelMembershipForAppInstanceUserRequest_ChannelArn = DescribeChannelMembershipForAppInstanceUserRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DescribeChannelMembershipForAppInstanceUserRequest_AppInstanceUserArn = DescribeChannelMembershipForAppInstanceUserRequest.AddMember("AppInstanceUserArn", _ChimeArn, &smithytraits.HTTPQuery{Name: "app-instance-user-arn"})
-
-	DescribeChannelMembershipForAppInstanceUserRequest_ChimeBearer = DescribeChannelMembershipForAppInstanceUserRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	DescribeChannelMembershipForAppInstanceUserResponse_ChannelMembership = DescribeChannelMembershipForAppInstanceUserResponse.AddMember("ChannelMembership", ChannelMembershipForAppInstanceUserSummary)
-
-	DescribeChannelMembershipRequest_ChannelArn = DescribeChannelMembershipRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DescribeChannelMembershipRequest_MemberArn = DescribeChannelMembershipRequest.AddMember("MemberArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DescribeChannelMembershipRequest_ChimeBearer = DescribeChannelMembershipRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	DescribeChannelMembershipRequest_SubChannelId = DescribeChannelMembershipRequest.AddMember("SubChannelId", _SubChannelId, &smithytraits.HTTPQuery{Name: "sub-channel-id"})
-
-	DescribeChannelMembershipResponse_ChannelMembership = DescribeChannelMembershipResponse.AddMember("ChannelMembership", ChannelMembership)
-
-	DescribeChannelModeratedByAppInstanceUserRequest_ChannelArn = DescribeChannelModeratedByAppInstanceUserRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DescribeChannelModeratedByAppInstanceUserRequest_AppInstanceUserArn = DescribeChannelModeratedByAppInstanceUserRequest.AddMember("AppInstanceUserArn", _ChimeArn, &smithytraits.HTTPQuery{Name: "app-instance-user-arn"})
-
-	DescribeChannelModeratedByAppInstanceUserRequest_ChimeBearer = DescribeChannelModeratedByAppInstanceUserRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	DescribeChannelModeratedByAppInstanceUserResponse_Channel = DescribeChannelModeratedByAppInstanceUserResponse.AddMember("Channel", ChannelModeratedByAppInstanceUserSummary)
-
-	DescribeChannelModeratorRequest_ChannelArn = DescribeChannelModeratorRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DescribeChannelModeratorRequest_ChannelModeratorArn = DescribeChannelModeratorRequest.AddMember("ChannelModeratorArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DescribeChannelModeratorRequest_ChimeBearer = DescribeChannelModeratorRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	DescribeChannelModeratorResponse_ChannelModerator = DescribeChannelModeratorResponse.AddMember("ChannelModerator", ChannelModerator)
-
-	DescribeChannelResponse_Channel = DescribeChannelResponse.AddMember("Channel", Channel)
-
-	DisassociateChannelFlowRequest_ChannelArn = DisassociateChannelFlowRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DisassociateChannelFlowRequest_ChannelFlowArn = DisassociateChannelFlowRequest.AddMember("ChannelFlowArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	DisassociateChannelFlowRequest_ChimeBearer = DisassociateChannelFlowRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	GetChannelMembershipPreferencesRequest_ChannelArn = GetChannelMembershipPreferencesRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	GetChannelMembershipPreferencesRequest_MemberArn = GetChannelMembershipPreferencesRequest.AddMember("MemberArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	GetChannelMembershipPreferencesRequest_ChimeBearer = GetChannelMembershipPreferencesRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	GetChannelMembershipPreferencesResponse_ChannelArn = GetChannelMembershipPreferencesResponse.AddMember("ChannelArn", _ChimeArn)
-
-	GetChannelMembershipPreferencesResponse_Member = GetChannelMembershipPreferencesResponse.AddMember("Member", Identity)
-
-	GetChannelMembershipPreferencesResponse_Preferences = GetChannelMembershipPreferencesResponse.AddMember("Preferences", ChannelMembershipPreferences)
-
-	GetChannelMessageRequest_ChannelArn = GetChannelMessageRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	GetChannelMessageRequest_MessageId = GetChannelMessageRequest.AddMember("MessageId", _MessageId, &smithytraits.HTTPLabel{})
-
-	GetChannelMessageRequest_ChimeBearer = GetChannelMessageRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	GetChannelMessageRequest_SubChannelId = GetChannelMessageRequest.AddMember("SubChannelId", _SubChannelId, &smithytraits.HTTPQuery{Name: "sub-channel-id"})
-
-	GetChannelMessageResponse_ChannelMessage = GetChannelMessageResponse.AddMember("ChannelMessage", ChannelMessage)
-
-	GetChannelMessageStatusRequest_ChannelArn = GetChannelMessageStatusRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	GetChannelMessageStatusRequest_MessageId = GetChannelMessageStatusRequest.AddMember("MessageId", _MessageId, &smithytraits.HTTPLabel{})
-
-	GetChannelMessageStatusRequest_ChimeBearer = GetChannelMessageStatusRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	GetChannelMessageStatusRequest_SubChannelId = GetChannelMessageStatusRequest.AddMember("SubChannelId", _SubChannelId, &smithytraits.HTTPQuery{Name: "sub-channel-id"})
-
-	GetChannelMessageStatusResponse_Status = GetChannelMessageStatusResponse.AddMember("Status", ChannelMessageStatusStructure)
-
-	GetMessagingSessionEndpointRequest_NetworkType = GetMessagingSessionEndpointRequest.AddMember("NetworkType", NetworkType, &smithytraits.HTTPQuery{Name: "network-type"})
-
-	GetMessagingSessionEndpointResponse_Endpoint = GetMessagingSessionEndpointResponse.AddMember("Endpoint", MessagingSessionEndpoint)
-
-	GetMessagingStreamingConfigurationsRequest_AppInstanceArn = GetMessagingStreamingConfigurationsRequest.AddMember("AppInstanceArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	GetMessagingStreamingConfigurationsResponse_StreamingConfigurations = GetMessagingStreamingConfigurationsResponse.AddMember("StreamingConfigurations", _StreamingConfigurationList)
-
-	ListChannelBansRequest_ChannelArn = ListChannelBansRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	ListChannelBansRequest_MaxResults = ListChannelBansRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "max-results"})
-
-	ListChannelBansRequest_NextToken = ListChannelBansRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "next-token"})
-
-	ListChannelBansRequest_ChimeBearer = ListChannelBansRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	ListChannelBansResponse_ChannelArn = ListChannelBansResponse.AddMember("ChannelArn", _ChimeArn)
-
-	ListChannelBansResponse_NextToken = ListChannelBansResponse.AddMember("NextToken", _NextToken)
-
-	ListChannelBansResponse_ChannelBans = ListChannelBansResponse.AddMember("ChannelBans", _ChannelBanSummaryList)
-
-	ListChannelFlowsRequest_AppInstanceArn = ListChannelFlowsRequest.AddMember("AppInstanceArn", _ChimeArn, &smithytraits.HTTPQuery{Name: "app-instance-arn"})
-
-	ListChannelFlowsRequest_MaxResults = ListChannelFlowsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "max-results"})
-
-	ListChannelFlowsRequest_NextToken = ListChannelFlowsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "next-token"})
-
-	ListChannelFlowsResponse_ChannelFlows = ListChannelFlowsResponse.AddMember("ChannelFlows", _ChannelFlowSummaryList)
-
-	ListChannelFlowsResponse_NextToken = ListChannelFlowsResponse.AddMember("NextToken", _NextToken)
-
-	ListChannelMembershipsForAppInstanceUserRequest_AppInstanceUserArn = ListChannelMembershipsForAppInstanceUserRequest.AddMember("AppInstanceUserArn", _ChimeArn, &smithytraits.HTTPQuery{Name: "app-instance-user-arn"})
-
-	ListChannelMembershipsForAppInstanceUserRequest_MaxResults = ListChannelMembershipsForAppInstanceUserRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "max-results"})
-
-	ListChannelMembershipsForAppInstanceUserRequest_NextToken = ListChannelMembershipsForAppInstanceUserRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "next-token"})
-
-	ListChannelMembershipsForAppInstanceUserRequest_ChimeBearer = ListChannelMembershipsForAppInstanceUserRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	ListChannelMembershipsForAppInstanceUserResponse_ChannelMemberships = ListChannelMembershipsForAppInstanceUserResponse.AddMember("ChannelMemberships", _ChannelMembershipForAppInstanceUserSummaryList)
-
-	ListChannelMembershipsForAppInstanceUserResponse_NextToken = ListChannelMembershipsForAppInstanceUserResponse.AddMember("NextToken", _NextToken)
-
-	ListChannelMembershipsRequest_ChannelArn = ListChannelMembershipsRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	ListChannelMembershipsRequest_Type = ListChannelMembershipsRequest.AddMember("Type", ChannelMembershipType, &smithytraits.HTTPQuery{Name: "type"})
-
-	ListChannelMembershipsRequest_MaxResults = ListChannelMembershipsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "max-results"})
-
-	ListChannelMembershipsRequest_NextToken = ListChannelMembershipsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "next-token"})
-
-	ListChannelMembershipsRequest_ChimeBearer = ListChannelMembershipsRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	ListChannelMembershipsRequest_SubChannelId = ListChannelMembershipsRequest.AddMember("SubChannelId", _SubChannelId, &smithytraits.HTTPQuery{Name: "sub-channel-id"})
-
-	ListChannelMembershipsResponse_ChannelArn = ListChannelMembershipsResponse.AddMember("ChannelArn", _ChimeArn)
-
-	ListChannelMembershipsResponse_ChannelMemberships = ListChannelMembershipsResponse.AddMember("ChannelMemberships", _ChannelMembershipSummaryList)
-
-	ListChannelMembershipsResponse_NextToken = ListChannelMembershipsResponse.AddMember("NextToken", _NextToken)
-
-	ListChannelMessagesRequest_ChannelArn = ListChannelMessagesRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	ListChannelMessagesRequest_SortOrder = ListChannelMessagesRequest.AddMember("SortOrder", SortOrder, &smithytraits.HTTPQuery{Name: "sort-order"})
-
-	ListChannelMessagesRequest_NotBefore = ListChannelMessagesRequest.AddMember("NotBefore", _Timestamp, &smithytraits.HTTPQuery{Name: "not-before"})
-
-	ListChannelMessagesRequest_NotAfter = ListChannelMessagesRequest.AddMember("NotAfter", _Timestamp, &smithytraits.HTTPQuery{Name: "not-after"})
-
-	ListChannelMessagesRequest_MaxResults = ListChannelMessagesRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "max-results"})
-
-	ListChannelMessagesRequest_NextToken = ListChannelMessagesRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "next-token"})
-
-	ListChannelMessagesRequest_ChimeBearer = ListChannelMessagesRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	ListChannelMessagesRequest_SubChannelId = ListChannelMessagesRequest.AddMember("SubChannelId", _SubChannelId, &smithytraits.HTTPQuery{Name: "sub-channel-id"})
-
-	ListChannelMessagesResponse_ChannelArn = ListChannelMessagesResponse.AddMember("ChannelArn", _ChimeArn)
-
-	ListChannelMessagesResponse_NextToken = ListChannelMessagesResponse.AddMember("NextToken", _NextToken)
-
-	ListChannelMessagesResponse_ChannelMessages = ListChannelMessagesResponse.AddMember("ChannelMessages", _ChannelMessageSummaryList)
-
-	ListChannelMessagesResponse_SubChannelId = ListChannelMessagesResponse.AddMember("SubChannelId", _SubChannelId)
-
-	ListChannelModeratorsRequest_ChannelArn = ListChannelModeratorsRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	ListChannelModeratorsRequest_MaxResults = ListChannelModeratorsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "max-results"})
-
-	ListChannelModeratorsRequest_NextToken = ListChannelModeratorsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "next-token"})
-
-	ListChannelModeratorsRequest_ChimeBearer = ListChannelModeratorsRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	ListChannelModeratorsResponse_ChannelArn = ListChannelModeratorsResponse.AddMember("ChannelArn", _ChimeArn)
-
-	ListChannelModeratorsResponse_NextToken = ListChannelModeratorsResponse.AddMember("NextToken", _NextToken)
-
-	ListChannelModeratorsResponse_ChannelModerators = ListChannelModeratorsResponse.AddMember("ChannelModerators", _ChannelModeratorSummaryList)
-
-	ListChannelsAssociatedWithChannelFlowRequest_ChannelFlowArn = ListChannelsAssociatedWithChannelFlowRequest.AddMember("ChannelFlowArn", _ChimeArn, &smithytraits.HTTPQuery{Name: "channel-flow-arn"})
-
-	ListChannelsAssociatedWithChannelFlowRequest_MaxResults = ListChannelsAssociatedWithChannelFlowRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "max-results"})
-
-	ListChannelsAssociatedWithChannelFlowRequest_NextToken = ListChannelsAssociatedWithChannelFlowRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "next-token"})
-
-	ListChannelsAssociatedWithChannelFlowResponse_Channels = ListChannelsAssociatedWithChannelFlowResponse.AddMember("Channels", _ChannelAssociatedWithFlowSummaryList)
-
-	ListChannelsAssociatedWithChannelFlowResponse_NextToken = ListChannelsAssociatedWithChannelFlowResponse.AddMember("NextToken", _NextToken)
-
-	ListChannelsRequest_AppInstanceArn = ListChannelsRequest.AddMember("AppInstanceArn", _ChimeArn, &smithytraits.HTTPQuery{Name: "app-instance-arn"})
-
-	ListChannelsRequest_Privacy = ListChannelsRequest.AddMember("Privacy", ChannelPrivacy, &smithytraits.HTTPQuery{Name: "privacy"})
-
-	ListChannelsRequest_MaxResults = ListChannelsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "max-results"})
-
-	ListChannelsRequest_NextToken = ListChannelsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "next-token"})
-
-	ListChannelsRequest_ChimeBearer = ListChannelsRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	ListChannelsModeratedByAppInstanceUserRequest_AppInstanceUserArn = ListChannelsModeratedByAppInstanceUserRequest.AddMember("AppInstanceUserArn", _ChimeArn, &smithytraits.HTTPQuery{Name: "app-instance-user-arn"})
-
-	ListChannelsModeratedByAppInstanceUserRequest_MaxResults = ListChannelsModeratedByAppInstanceUserRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "max-results"})
-
-	ListChannelsModeratedByAppInstanceUserRequest_NextToken = ListChannelsModeratedByAppInstanceUserRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "next-token"})
-
-	ListChannelsModeratedByAppInstanceUserRequest_ChimeBearer = ListChannelsModeratedByAppInstanceUserRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	ListChannelsModeratedByAppInstanceUserResponse_Channels = ListChannelsModeratedByAppInstanceUserResponse.AddMember("Channels", _ChannelModeratedByAppInstanceUserSummaryList)
-
-	ListChannelsModeratedByAppInstanceUserResponse_NextToken = ListChannelsModeratedByAppInstanceUserResponse.AddMember("NextToken", _NextToken)
-
-	ListChannelsResponse_Channels = ListChannelsResponse.AddMember("Channels", _ChannelSummaryList)
-
-	ListChannelsResponse_NextToken = ListChannelsResponse.AddMember("NextToken", _NextToken)
-
-	ListSubChannelsRequest_ChannelArn = ListSubChannelsRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	ListSubChannelsRequest_ChimeBearer = ListSubChannelsRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	ListSubChannelsRequest_MaxResults = ListSubChannelsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "max-results"})
-
-	ListSubChannelsRequest_NextToken = ListSubChannelsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "next-token"})
-
-	ListSubChannelsResponse_ChannelArn = ListSubChannelsResponse.AddMember("ChannelArn", _ChimeArn)
-
-	ListSubChannelsResponse_SubChannels = ListSubChannelsResponse.AddMember("SubChannels", _SubChannelSummaryList)
-
-	ListSubChannelsResponse_NextToken = ListSubChannelsResponse.AddMember("NextToken", _NextToken)
-
-	ListTagsForResourceRequest_ResourceARN = ListTagsForResourceRequest.AddMember("ResourceARN", _ChimeArn, &smithytraits.HTTPQuery{Name: "arn"})
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _TagList)
-
-	PutChannelExpirationSettingsRequest_ChannelArn = PutChannelExpirationSettingsRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	PutChannelExpirationSettingsRequest_ChimeBearer = PutChannelExpirationSettingsRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	PutChannelExpirationSettingsRequest_ExpirationSettings = PutChannelExpirationSettingsRequest.AddMember("ExpirationSettings", ExpirationSettings)
-
-	PutChannelExpirationSettingsResponse_ChannelArn = PutChannelExpirationSettingsResponse.AddMember("ChannelArn", _ChimeArn)
-
-	PutChannelExpirationSettingsResponse_ExpirationSettings = PutChannelExpirationSettingsResponse.AddMember("ExpirationSettings", ExpirationSettings)
-
-	PutChannelMembershipPreferencesRequest_ChannelArn = PutChannelMembershipPreferencesRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	PutChannelMembershipPreferencesRequest_MemberArn = PutChannelMembershipPreferencesRequest.AddMember("MemberArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	PutChannelMembershipPreferencesRequest_ChimeBearer = PutChannelMembershipPreferencesRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	PutChannelMembershipPreferencesRequest_Preferences = PutChannelMembershipPreferencesRequest.AddMember("Preferences", ChannelMembershipPreferences)
-
-	PutChannelMembershipPreferencesResponse_ChannelArn = PutChannelMembershipPreferencesResponse.AddMember("ChannelArn", _ChimeArn)
-
-	PutChannelMembershipPreferencesResponse_Member = PutChannelMembershipPreferencesResponse.AddMember("Member", Identity)
-
-	PutChannelMembershipPreferencesResponse_Preferences = PutChannelMembershipPreferencesResponse.AddMember("Preferences", ChannelMembershipPreferences)
-
-	PutMessagingStreamingConfigurationsRequest_AppInstanceArn = PutMessagingStreamingConfigurationsRequest.AddMember("AppInstanceArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	PutMessagingStreamingConfigurationsRequest_StreamingConfigurations = PutMessagingStreamingConfigurationsRequest.AddMember("StreamingConfigurations", _StreamingConfigurationList)
-
-	PutMessagingStreamingConfigurationsResponse_StreamingConfigurations = PutMessagingStreamingConfigurationsResponse.AddMember("StreamingConfigurations", _StreamingConfigurationList)
-
-	RedactChannelMessageRequest_ChannelArn = RedactChannelMessageRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	RedactChannelMessageRequest_MessageId = RedactChannelMessageRequest.AddMember("MessageId", _MessageId, &smithytraits.HTTPLabel{})
-
-	RedactChannelMessageRequest_ChimeBearer = RedactChannelMessageRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	RedactChannelMessageRequest_SubChannelId = RedactChannelMessageRequest.AddMember("SubChannelId", _SubChannelId)
-
-	RedactChannelMessageResponse_ChannelArn = RedactChannelMessageResponse.AddMember("ChannelArn", _ChimeArn)
-
-	RedactChannelMessageResponse_MessageId = RedactChannelMessageResponse.AddMember("MessageId", _MessageId)
-
-	RedactChannelMessageResponse_SubChannelId = RedactChannelMessageResponse.AddMember("SubChannelId", _SubChannelId)
-
-	SearchChannelsRequest_ChimeBearer = SearchChannelsRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	SearchChannelsRequest_Fields = SearchChannelsRequest.AddMember("Fields", _SearchFields)
-
-	SearchChannelsRequest_MaxResults = SearchChannelsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "max-results"})
-
-	SearchChannelsRequest_NextToken = SearchChannelsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "next-token"})
-
-	SearchChannelsResponse_Channels = SearchChannelsResponse.AddMember("Channels", _ChannelSummaryList)
-
-	SearchChannelsResponse_NextToken = SearchChannelsResponse.AddMember("NextToken", _NextToken)
-
-	SendChannelMessageRequest_ChannelArn = SendChannelMessageRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	SendChannelMessageRequest_Content = SendChannelMessageRequest.AddMember("Content", _NonEmptyContent)
-
-	SendChannelMessageRequest_Type = SendChannelMessageRequest.AddMember("Type", ChannelMessageType)
-
-	SendChannelMessageRequest_Persistence = SendChannelMessageRequest.AddMember("Persistence", ChannelMessagePersistenceType)
-
-	SendChannelMessageRequest_Metadata = SendChannelMessageRequest.AddMember("Metadata", _Metadata)
-
-	SendChannelMessageRequest_ClientRequestToken = SendChannelMessageRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	SendChannelMessageRequest_ChimeBearer = SendChannelMessageRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	SendChannelMessageRequest_PushNotification = SendChannelMessageRequest.AddMember("PushNotification", PushNotificationConfiguration)
-
-	SendChannelMessageRequest_MessageAttributes = SendChannelMessageRequest.AddMember("MessageAttributes", _MessageAttributeMap)
-
-	SendChannelMessageRequest_SubChannelId = SendChannelMessageRequest.AddMember("SubChannelId", _SubChannelId)
-
-	SendChannelMessageRequest_ContentType = SendChannelMessageRequest.AddMember("ContentType", _ContentType)
-
-	SendChannelMessageRequest_Target = SendChannelMessageRequest.AddMember("Target", _TargetList)
-
-	SendChannelMessageResponse_ChannelArn = SendChannelMessageResponse.AddMember("ChannelArn", _ChimeArn)
-
-	SendChannelMessageResponse_MessageId = SendChannelMessageResponse.AddMember("MessageId", _MessageId)
-
-	SendChannelMessageResponse_Status = SendChannelMessageResponse.AddMember("Status", ChannelMessageStatusStructure)
-
-	SendChannelMessageResponse_SubChannelId = SendChannelMessageResponse.AddMember("SubChannelId", _SubChannelId)
-
-	TagResourceRequest_ResourceARN = TagResourceRequest.AddMember("ResourceARN", _ChimeArn)
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _TagList)
-
-	UntagResourceRequest_ResourceARN = UntagResourceRequest.AddMember("ResourceARN", _ChimeArn)
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyList)
-
-	UpdateChannelFlowRequest_ChannelFlowArn = UpdateChannelFlowRequest.AddMember("ChannelFlowArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	UpdateChannelFlowRequest_Processors = UpdateChannelFlowRequest.AddMember("Processors", _ProcessorList)
-
-	UpdateChannelFlowRequest_Name = UpdateChannelFlowRequest.AddMember("Name", _NonEmptyResourceName)
-
-	UpdateChannelFlowResponse_ChannelFlowArn = UpdateChannelFlowResponse.AddMember("ChannelFlowArn", _ChimeArn)
-
-	UpdateChannelRequest_ChannelArn = UpdateChannelRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	UpdateChannelRequest_Name = UpdateChannelRequest.AddMember("Name", _NonEmptyResourceName)
-
-	UpdateChannelRequest_Mode = UpdateChannelRequest.AddMember("Mode", ChannelMode)
-
-	UpdateChannelRequest_Metadata = UpdateChannelRequest.AddMember("Metadata", _Metadata)
-
-	UpdateChannelRequest_ChimeBearer = UpdateChannelRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	UpdateChannelMessageRequest_ChannelArn = UpdateChannelMessageRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	UpdateChannelMessageRequest_MessageId = UpdateChannelMessageRequest.AddMember("MessageId", _MessageId, &smithytraits.HTTPLabel{})
-
-	UpdateChannelMessageRequest_Content = UpdateChannelMessageRequest.AddMember("Content", _NonEmptyContent)
-
-	UpdateChannelMessageRequest_Metadata = UpdateChannelMessageRequest.AddMember("Metadata", _Metadata)
-
-	UpdateChannelMessageRequest_ChimeBearer = UpdateChannelMessageRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	UpdateChannelMessageRequest_SubChannelId = UpdateChannelMessageRequest.AddMember("SubChannelId", _SubChannelId)
-
-	UpdateChannelMessageRequest_ContentType = UpdateChannelMessageRequest.AddMember("ContentType", _ContentType)
-
-	UpdateChannelMessageResponse_ChannelArn = UpdateChannelMessageResponse.AddMember("ChannelArn", _ChimeArn)
-
-	UpdateChannelMessageResponse_MessageId = UpdateChannelMessageResponse.AddMember("MessageId", _MessageId)
-
-	UpdateChannelMessageResponse_Status = UpdateChannelMessageResponse.AddMember("Status", ChannelMessageStatusStructure)
-
-	UpdateChannelMessageResponse_SubChannelId = UpdateChannelMessageResponse.AddMember("SubChannelId", _SubChannelId)
-
-	UpdateChannelResponse_ChannelArn = UpdateChannelResponse.AddMember("ChannelArn", _ChimeArn)
-
-	UpdateChannelReadMarkerRequest_ChannelArn = UpdateChannelReadMarkerRequest.AddMember("ChannelArn", _ChimeArn, &smithytraits.HTTPLabel{})
-
-	UpdateChannelReadMarkerRequest_ChimeBearer = UpdateChannelReadMarkerRequest.AddMember("ChimeBearer", _ChimeArn, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"})
-
-	UpdateChannelReadMarkerResponse_ChannelArn = UpdateChannelReadMarkerResponse.AddMember("ChannelArn", _ChimeArn)
-
+const ns = "com.amazonaws.chimesdkmessaging"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eejel,
+	eAhdP,
+	emJIi,
+	el2tk,
+	e3hEQ,
+	ezNaD,
+	etnNy,
+	erUch,
+	eNjYG,
+	ef6FH,
+	etgPF,
+	e3Pp0,
+	eh7wp,
+	eW1vg,
+	e98eK,
+	eYTRz,
+	eGNrt,
+	ebQ7E,
+	eBypc,
+	eyzYH,
+	eZw2N,
+	eJJCQ,
+	exoW6,
+	eSeC2,
+	eAKDV,
+	eQEXK,
+	ef35d,
+	eHIi2,
+	eX45X,
+	e0jBb,
+	e5nix,
+	eNyz4,
+	ePcAi,
+	eaVXH,
+	e6PzG,
+	emuv1,
+	exD9M,
+	e4AEK,
+	eM9Sf,
+	eQneh,
+	eTWjp,
+	e9B1I,
+	eHBWC,
+	eCZkv,
+	ekgdK,
+	eTF9d,
+	edZFM,
+	eY72D,
+	etemD,
+	excNx,
+	e9sXp,
+	eaq49,
+	e3qpn, egC4u, ewhm1, egXOm,
+	eCBgr, eoVh7, e3oYH, emXKF,
+	efMKj, ej1zz, eAEtf,
+	eAQXd, epahP, eOWqD, e2oyC, evGhx, e6gLf,
+	eEwaP, e1B6q, emhw7, eQ64p,
+	edLAa, ejZaU,
+	ehSRW,
+	emc8J, eWyfU, eTQk3, em6ay, eXzIr, e5Z7L, e8l23, eHshm, eJzmt, e34KC, ekYxR, ekZED, eobCw,
+	e9Sqq, eUEIy, e7li0, eWmqT, ecKQm, ekAcq,
+	eHnLm, eomsI,
+	ebHlu, eIgWG, eA5LQ, eDNI8, e9rBk,
+	eBdKP, e4Fdx,
+	eR89D, egp1L,
+	eBXuP, eAo9d, eXFRl, e6sic, enift, eyAir,
+	eVXYy,
+	eLlU2, ecGk7, eArNr, eWCxm,
+	ey4Cq, eyd44,
+	elxnD,
+	eZCvs, e8o7l,
+	ezbbZ, eQfEE, eDveq, e0ZxC, egHuy, ez6rI, eGzkk, epunY,
+	eZYBi, eO5pg, eDwU4,
+	efvgU, ef8Fd,
+	eZcuR, eMk7J,
+	eQM5t, eCPDl,
+	ebtt0, eh3Bt,
+	eA735, e0HDe, eGomQ,
+	eSBhF, eMBZT, eBnSg, e4h6l, eKsgO, eSxQN, eVinx, eQIxG, esyQ8, eIwf7, e8qeB, epNl2, eZR7F, eeMhq, eyPvt, eKd2l, egyrz,
+	eukwT, eFS6X, enBSt, eVbWb, e093o, etaZG, eEZWE, eL5M1,
+	e0C6N, eLkxK, eOMlg,
+	eqvR8, egsd7, eWYyQ, eRmKL, eUhXb,
+	eaxMG, eoXP0, eZYjp,
+	epj6q, er6Q0, eetWY, eTgwA, e180d, ercBt, ewzZK, exeNs, eGWUM, e1NAF, eqW6F, e6JqJ, ez8bG, el1rA,
+	ewUQl, ejTbZ,
+	eWzwW, epHEk, eV8IP,
+	en3ut, eFFUk, e3rfv,
+	eQZWX, eB5qs,
+	enZ0D, e10Te,
+	e006e, eYZba, e70l0, erKoG, ehMvM,
+	eYH8A, eJzoL,
+	eozCE, eeNVb,
+	eNeQK, eHnYG,
+	e0Hnh, e49W3, etvqi,
+	ezm9q, eRjtk, eIDGA, eeHjQ, eGhv3, eQQto, e6VbC,
+	e49wG, e9RTz,
+	e6CTu,
+	edzfO,
+	erXRE, ec5iI, eNc7w,
+	ejuGU,
+	euBZk,
+	eIsws, e5v4F, e0pTI, eyHwL,
+	eqfQd, emEX4, eLPuM, eC1GH, eRC3z, etBIt, egsN3, ekQwl, ewWiL, ezvx5, eq8Ab, efbtG, esHkg, eYrOI, e5QDY, e9Mqg,
+	evZoR, ed7jX, en0bo,
+	eNMAy,
+	edXGO, eG4ZO, eQAoj,
+	ePJDI, eSBvc, eQuiv,
+	e9Og3,
+	ejwP3, eGhqy, eoMT2,
+	euNQb, ecc4j, eG4aw,
+	eJtYz, eumJ3,
+	ecuVK, eeWYL, efJWx,
+	eooAp,
+	e50Hh,
+	eXYwW,
+	eWGcT, eW9Q2,
+	ekozA, eR8xN,
+	eQX9Z,
+	eN5pn, eUvTj, ezVml,
+	ecDPI,
+	ew4aY,
+	eaqGh, eS8sc,
+	edk9r, eDztO,
+	e52jg,
+	e6Chi, ewvvn, ee0Nk,
+	eVfsU, eqhmT,
+	eAobr,
+	eiJ5b,
+	eK960, e9mrd, eqmZy,
+	eEW8R,
+	eubXj,
+	ejQUA,
+	eVUlf,
+	eoXX2, eOIS2, eXmQ2,
+	e4ugN, e3WQL, eamLT, enlrI, eBcA5,
+	e1DXy, enCLe,
+	eQSrJ, erU8x,
+	eT3uY,
+	erTrj, etj0n, e0vcU, eR9Cd,
+	eTp6Y, ejxHw, eKBRv,
+	egSFZ,
+	ejxCe, eLbGX, e0VZE,
+	ervnm, ercDH, eEM4s,
+	eSKtp,
+	eZtDF, esZZT, eTiiD, emd8Y,
+	eiJr0, ele4c,
+	eVIKN, eXH3P, eDMGg,
+	em1rF, eXsCe,
+	ePahz,
+	ea1Na, elNue,
+	eIBXE, eipMz, eakln,
+	eywKk, eiIOT, edz7I,
+	eUAS0, e3j2g, eDAXC,
+	eCOjT,
+	edVr8, eRhGl, eyggS,
+	emMqR, efKAc,
+	eLdlk,
+	eOcse,
+	ecnn8, eR3U0, evMyW,
+	eQW0r, eoS69,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	edhjO, eJTGK,
+	eU1yW, eb1iz,
+	exRFI,
+	ea63L, eaAx9, eUpUB,
+	enIVj,
+	eQAZw, e9xDa, eTxLh,
+	ekkOo,
+	e8yd3, e5Sgp, eJCAk, eIFx4,
+	e2vSo, epBln, eVaDM, eOjZx, eoyJ5, e0ais,
+	eMjRJ, eNrVE, ePFTd,
+	erKB8, eAbyF, ejLKl, eATTq, eHFSL,
+	eFbow, etmaZ, e9dWP,
+	eEAEH, ekuot, eXmDf, ehDMX,
+	eMihg, eVmTU, eu8yM,
+	etPtD, ezLbt, emk3Z, eaEd1, em3h2, e8KAp,
+	e4Bq6, eY8re,
+	eWkiP, evKUT, e5bsP, eroA4, eyLQU, erQN0, euYoa, eYduS, eROdq, efUiE, ejrdN, exO7H, eL1KB, e79Ap,
+	eL8ve, eRWOT, eoMWi, eMt4G, eg4LU, evb5A,
+	erTmP, en9lO, en1AO, ef0Tc,
+	exC9A, e6RAM, ecFFg, eoLOa,
+	epRKE, eneeT, e7pOy,
+	eZHE2, eXjvm,
+	erMMT, eDOr0, eKyvz, ejWff,
+	e0fWI, eVyHX,
+	exNKM, eCrQ2, e8RqJ,
+	es5su, eJMYp, er701, eoK9A, eVTur,
+	etWqo, eLW67, eyLhH, eIyAK, efU64,
+	equkb, ewIBY, eSWZA, em19C,
+	eRN0I, eLCpO,
+	e5gFK, eMAvr, eOB2o, epoEB,
+	eaZwm, eB5GA,
+	ebo9z, eaWtj,
+	eHG7e, eshlr,
+	e1NeC, e9Njo, eulud,
+	euXZg, eiMfu, etGJB, eAUG5,
+	eN0HL, eSLZv,
+	e1EEW, eQyL4, etbYl, elgkz, eAjHN,
+	e3i0g, eN7A1,
+	eHYGY, eDSTE, eXldF, e5yv8,
+	ewR9w, e5lET,
+	ejJ26, evHYb, eoX2X, eYYFV,
+	e8gFW, eKsHL,
+	etGnx, eJkJO,
+	eE3Wi, e2x8h, eOjGV, eQlds,
+	etfdG, eraIt, eUlXt, ehJ1v,
+	eM4OR, eo7KM, e79Ok, eks7C,
+	epLYu, eHRGd, e1BQN, eh8Or, eWSWx,
+	efvSq, ef6LD,
+	eYyis, eSAwb, eV0Qn, eTQqJ, eaH1T,
+	ehdee, e7Ml6,
+	eVbAi, e0A39,
+	eJoHR, eFKss,
+	ew6zj, eiXUa,
+	e4J5N, eTZXB,
+	eHVuJ, ev3Bb, eynr3, eUOX4, eHAZs,
+	eyEbh, eilpw, eWxdx, e6JD4,
+	ezaQc, eykGn, eHnpQ, eGHBz,
+	eT3Wu, e0QC2, egxTw,
+	ewOf4, elhs8, ejz98, eyxHt, e9zny,
+	eR5MS, evIly, eQUUQ,
+	eZja7, epJDI, evNoR, epvpC, etab6, el8wk, ehe4U,
+	eowDv, emZ2Y, eDOMN, eCpth,
+	eu8GK, evLRd, ejCom, e7N9n, evcwk, e0zCY, e9p06, eSmli, ehaJe,
+	eVbud, ec9r3, ed2na, eh05o, eekqj,
+	eYS2l, eMrdr, eQJpY, ebFNQ, eJ2mq,
+	eygr9, egJYK, eZrMB, efwVw,
+	e4Tnm, epuMh, ee7f0, eTn3M,
+	e8afQ, ej5HI, eIDZZ,
+	etQWf, eQfeW, eM4Hz, esb5f, ebaQs, eqzdt,
+	eycnB, efzdc, erw6x, eIKSt, e46CI,
+	e53aQ, ezZZm, e5FT3,
+	ezPjx, eBayB, eFW94,
+	ec66T, e98TN, exuZb, eFXtM, eQF3E,
+	evFIY, e6Ihx, eC7fA, eCFOm,
+	ehTxW, eDOAh,
+	eafXZ, eXaSM,
+	edHRv, ea7OW, e3Da0, eS0JT,
+	et8bt, eE0C7, edz5e,
+	e8lBm, eQbky, eR4pU, eMSUS, eEsss,
+	eTA8c, eqlYX, eQZfz, eEhd8,
+	ehskr, e6Fwx, emMFn,
+	e6mrW, e9r23,
+	eiBKJ, eVeOT, e7Kwr, eeF0r, e0Ivl,
+	eGaKx, ea65X, eaBQa, e7p93,
+	e1qmA, esT26, ePZ36, e9pZM, eT3pa,
+	eGwUc, e1lcE, emwYl,
+	eLYot, egMGH, eXQCP, ewxHo, eKkNy, eBV79, evxjl, eTtaF, e4PeS, eKexp, eUoQs, e0rEs, eZXDS,
+	eBhNO, efiHa, ej4OL, eO0lZ, eLv8n,
+	eHpCO, edysU, eeLaW,
+	eHL0K, eELzD, eK3Vp,
+	eKyYn, e7xaJ, eZHbu, eCVcH,
+	eGAZW, eLINh,
+	e3XIt, eBFnz, eRGbq, eG5Gt, eb3YN, euR6B,
+	eveXN, ewaWw, e491I, eHqsa, eCAHm, ereL1, eeYJs, eFnl3,
+	edlDs, e8gv5, e4gXP, e00yF, ehaC0,
+	e17Dc, eitxG,
+	eR5aO, e8TRR, etB8i,
+	eOcmu, eEb0B smithy.SchemaExtensions
+
+var iejel = n("AssociateChannelFlow")
+var iAhdP = n("BatchCreateChannelMembership")
+var imJIi = n("ChannelFlowCallback")
+var il2tk = n("CreateChannel")
+var i3hEQ = n("CreateChannelBan")
+var izNaD = n("CreateChannelFlow")
+var itnNy = n("CreateChannelMembership")
+var irUch = n("CreateChannelModerator")
+var iNjYG = n("DeleteChannel")
+var if6FH = n("DeleteChannelBan")
+var itgPF = n("DeleteChannelFlow")
+var i3Pp0 = n("DeleteChannelMembership")
+var ih7wp = n("DeleteChannelMessage")
+var iW1vg = n("DeleteChannelModerator")
+var i98eK = n("DeleteMessagingStreamingConfigurations")
+var iYTRz = n("DescribeChannel")
+var iGNrt = n("DescribeChannelBan")
+var ibQ7E = n("DescribeChannelFlow")
+var iBypc = n("DescribeChannelMembership")
+var iyzYH = n("DescribeChannelMembershipForAppInstanceUser")
+var iZw2N = n("DescribeChannelModeratedByAppInstanceUser")
+var iJJCQ = n("DescribeChannelModerator")
+var ixoW6 = n("DisassociateChannelFlow")
+var iSeC2 = n("GetChannelMembershipPreferences")
+var iAKDV = n("GetChannelMessage")
+var iQEXK = n("GetChannelMessageStatus")
+var if35d = n("GetMessagingSessionEndpoint")
+var iHIi2 = n("GetMessagingStreamingConfigurations")
+var iX45X = n("ListChannelBans")
+var i0jBb = n("ListChannelFlows")
+var i5nix = n("ListChannelMemberships")
+var iNyz4 = n("ListChannelMembershipsForAppInstanceUser")
+var iPcAi = n("ListChannelMessages")
+var iaVXH = n("ListChannelModerators")
+var i6PzG = n("ListChannels")
+var imuv1 = n("ListChannelsAssociatedWithChannelFlow")
+var ixD9M = n("ListChannelsModeratedByAppInstanceUser")
+var i4AEK = n("ListSubChannels")
+var iM9Sf = n("ListTagsForResource")
+var iQneh = n("PutChannelExpirationSettings")
+var iTWjp = n("PutChannelMembershipPreferences")
+var i9B1I = n("PutMessagingStreamingConfigurations")
+var iHBWC = n("RedactChannelMessage")
+var iCZkv = n("SearchChannels")
+var ikgdK = n("SendChannelMessage")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iY72D = n("UpdateChannel")
+var itemD = n("UpdateChannelFlow")
+var ixcNx = n("UpdateChannelMessage")
+var i9sXp = n("UpdateChannelReadMarker")
+var iaq49 = n("ChimeMessagingService")
+var i3qpn = n("AllowNotifications")
+var iCBgr = n("AppInstanceUserMembershipSummary")
+var ifMKj = n("BadRequestException")
+var iAQXd = n("BatchChannelMemberships")
+var iEwaP = n("BatchCreateChannelMembershipError")
+var idLAa = n("BatchCreateChannelMembershipErrors")
+var ihSRW = n("CallbackIdType")
+var imc8J = n("Channel")
+var i9Sqq = n("ChannelAssociatedWithFlowSummary")
+var iHnLm = n("ChannelAssociatedWithFlowSummaryList")
+var ibHlu = n("ChannelBan")
+var iBdKP = n("ChannelBanSummary")
+var iR89D = n("ChannelBanSummaryList")
+var iBXuP = n("ChannelFlow")
+var iVXYy = n("ChannelFlowExecutionOrder")
+var iLlU2 = n("ChannelFlowSummary")
+var iy4Cq = n("ChannelFlowSummaryList")
+var ilxnD = n("ChannelId")
+var iZCvs = n("ChannelMemberArns")
+var izbbZ = n("ChannelMembership")
+var iZYBi = n("ChannelMembershipForAppInstanceUserSummary")
+var ifvgU = n("ChannelMembershipForAppInstanceUserSummaryList")
+var iZcuR = n("ChannelMembershipPreferences")
+var iQM5t = n("ChannelMembershipSummary")
+var ibtt0 = n("ChannelMembershipSummaryList")
+var iA735 = n("ChannelMembershipType")
+var iSBhF = n("ChannelMessage")
+var iukwT = n("ChannelMessageCallback")
+var i0C6N = n("ChannelMessagePersistenceType")
+var iqvR8 = n("ChannelMessageStatus")
+var iaxMG = n("ChannelMessageStatusStructure")
+var ipj6q = n("ChannelMessageSummary")
+var iwUQl = n("ChannelMessageSummaryList")
+var iWzwW = n("ChannelMessageType")
+var in3ut = n("ChannelMode")
+var iQZWX = n("ChannelModeratedByAppInstanceUserSummary")
+var inZ0D = n("ChannelModeratedByAppInstanceUserSummaryList")
+var i006e = n("ChannelModerator")
+var iYH8A = n("ChannelModeratorArns")
+var iozCE = n("ChannelModeratorSummary")
+var iNeQK = n("ChannelModeratorSummaryList")
+var i0Hnh = n("ChannelPrivacy")
+var izm9q = n("ChannelSummary")
+var i49wG = n("ChannelSummaryList")
+var i6CTu = n("ChimeArn")
+var idzfO = n("ClientRequestToken")
+var irXRE = n("ConflictException")
+var ijuGU = n("Content")
+var iuBZk = n("ContentType")
+var iIsws = n("ElasticChannelConfiguration")
+var iqfQd = n("ErrorCode")
+var ivZoR = n("ExpirationCriterion")
+var iNMAy = n("ExpirationDays")
+var idXGO = n("ExpirationSettings")
+var iPJDI = n("FallbackAction")
+var i9Og3 = n("FilterRule")
+var ijwP3 = n("ForbiddenException")
+var iuNQb = n("Identity")
+var iJtYz = n("InvocationType")
+var icuVK = n("LambdaConfiguration")
+var iooAp = n("LambdaFunctionArn")
+var i50Hh = n("MaximumSubChannels")
+var iXYwW = n("MaxResults")
+var iWGcT = n("MemberArns")
+var ikozA = n("Members")
+var iQX9Z = n("MembershipCount")
+var iN5pn = n("MessageAttributeMap")
+var icDPI = n("MessageAttributeName")
+var iw4aY = n("MessageAttributeStringValue")
+var iaqGh = n("MessageAttributeStringValues")
+var idk9r = n("MessageAttributeValue")
+var i52jg = n("MessageId")
+var i6Chi = n("MessagingDataType")
+var iVfsU = n("MessagingSessionEndpoint")
+var iAobr = n("Metadata")
+var iiJ5b = n("MinimumMembershipPercentage")
+var iK960 = n("NetworkType")
+var iEW8R = n("NextToken")
+var iubXj = n("NonEmptyContent")
+var ijQUA = n("NonEmptyResourceName")
+var iVUlf = n("NonNullableBoolean")
+var ioXX2 = n("NotFoundException")
+var i4ugN = n("Processor")
+var i1DXy = n("ProcessorConfiguration")
+var iQSrJ = n("ProcessorList")
+var iT3uY = n("PushNotificationBody")
+var irTrj = n("PushNotificationConfiguration")
+var iTp6Y = n("PushNotificationPreferences")
+var igSFZ = n("PushNotificationTitle")
+var ijxCe = n("PushNotificationType")
+var irvnm = n("ResourceLimitExceededException")
+var iSKtp = n("ResourceName")
+var iZtDF = n("SearchField")
+var iiJr0 = n("SearchFieldKey")
+var iVIKN = n("SearchFieldOperator")
+var im1rF = n("SearchFields")
+var iPahz = n("SearchFieldValue")
+var ia1Na = n("SearchFieldValues")
+var iIBXE = n("ServiceFailureException")
+var iywKk = n("ServiceUnavailableException")
+var iUAS0 = n("SortOrder")
+var iCOjT = n("StatusDetail")
+var idVr8 = n("StreamingConfiguration")
+var imMqR = n("StreamingConfigurationList")
+var iLdlk = n("String")
+var iOcse = n("SubChannelId")
+var icnn8 = n("SubChannelSummary")
+var iQW0r = n("SubChannelSummaryList")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var idhjO = n("Target")
+var iU1yW = n("TargetList")
+var ixRFI = n("TargetMembershipsPerSubChannel")
+var ia63L = n("ThrottledClientException")
+var inIVj = n("Timestamp")
+var iQAZw = n("UnauthorizedClientException")
+var ikkOo = n("UrlType")
+var i8yd3 = n("AssociateChannelFlowRequest")
+var i2vSo = n("BatchCreateChannelMembershipRequest")
+var iMjRJ = n("BatchCreateChannelMembershipResponse")
+var irKB8 = n("ChannelFlowCallbackRequest")
+var iFbow = n("ChannelFlowCallbackResponse")
+var iEAEH = n("CreateChannelBanRequest")
+var iMihg = n("CreateChannelBanResponse")
+var itPtD = n("CreateChannelFlowRequest")
+var i4Bq6 = n("CreateChannelFlowResponse")
+var iWkiP = n("CreateChannelRequest")
+var iL8ve = n("CreateChannelMembershipRequest")
+var irTmP = n("CreateChannelMembershipResponse")
+var ixC9A = n("CreateChannelModeratorRequest")
+var ipRKE = n("CreateChannelModeratorResponse")
+var iZHE2 = n("CreateChannelResponse")
+var irMMT = n("DeleteChannelBanRequest")
+var i0fWI = n("DeleteChannelFlowRequest")
+var ixNKM = n("DeleteChannelRequest")
+var is5su = n("DeleteChannelMembershipRequest")
+var itWqo = n("DeleteChannelMessageRequest")
+var iqukb = n("DeleteChannelModeratorRequest")
+var iRN0I = n("DeleteMessagingStreamingConfigurationsRequest")
+var i5gFK = n("DescribeChannelBanRequest")
+var iaZwm = n("DescribeChannelBanResponse")
+var ibo9z = n("DescribeChannelFlowRequest")
+var iHG7e = n("DescribeChannelFlowResponse")
+var i1NeC = n("DescribeChannelRequest")
+var iuXZg = n("DescribeChannelMembershipForAppInstanceUserRequest")
+var iN0HL = n("DescribeChannelMembershipForAppInstanceUserResponse")
+var i1EEW = n("DescribeChannelMembershipRequest")
+var i3i0g = n("DescribeChannelMembershipResponse")
+var iHYGY = n("DescribeChannelModeratedByAppInstanceUserRequest")
+var iwR9w = n("DescribeChannelModeratedByAppInstanceUserResponse")
+var ijJ26 = n("DescribeChannelModeratorRequest")
+var i8gFW = n("DescribeChannelModeratorResponse")
+var itGnx = n("DescribeChannelResponse")
+var iE3Wi = n("DisassociateChannelFlowRequest")
+var itfdG = n("GetChannelMembershipPreferencesRequest")
+var iM4OR = n("GetChannelMembershipPreferencesResponse")
+var ipLYu = n("GetChannelMessageRequest")
+var ifvSq = n("GetChannelMessageResponse")
+var iYyis = n("GetChannelMessageStatusRequest")
+var ihdee = n("GetChannelMessageStatusResponse")
+var iVbAi = n("GetMessagingSessionEndpointRequest")
+var iJoHR = n("GetMessagingSessionEndpointResponse")
+var iw6zj = n("GetMessagingStreamingConfigurationsRequest")
+var i4J5N = n("GetMessagingStreamingConfigurationsResponse")
+var iHVuJ = n("ListChannelBansRequest")
+var iyEbh = n("ListChannelBansResponse")
+var izaQc = n("ListChannelFlowsRequest")
+var iT3Wu = n("ListChannelFlowsResponse")
+var iwOf4 = n("ListChannelMembershipsForAppInstanceUserRequest")
+var iR5MS = n("ListChannelMembershipsForAppInstanceUserResponse")
+var iZja7 = n("ListChannelMembershipsRequest")
+var iowDv = n("ListChannelMembershipsResponse")
+var iu8GK = n("ListChannelMessagesRequest")
+var iVbud = n("ListChannelMessagesResponse")
+var iYS2l = n("ListChannelModeratorsRequest")
+var iygr9 = n("ListChannelModeratorsResponse")
+var i4Tnm = n("ListChannelsAssociatedWithChannelFlowRequest")
+var i8afQ = n("ListChannelsAssociatedWithChannelFlowResponse")
+var itQWf = n("ListChannelsRequest")
+var iycnB = n("ListChannelsModeratedByAppInstanceUserRequest")
+var i53aQ = n("ListChannelsModeratedByAppInstanceUserResponse")
+var izPjx = n("ListChannelsResponse")
+var ic66T = n("ListSubChannelsRequest")
+var ivFIY = n("ListSubChannelsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var idHRv = n("PutChannelExpirationSettingsRequest")
+var it8bt = n("PutChannelExpirationSettingsResponse")
+var i8lBm = n("PutChannelMembershipPreferencesRequest")
+var iTA8c = n("PutChannelMembershipPreferencesResponse")
+var ihskr = n("PutMessagingStreamingConfigurationsRequest")
+var i6mrW = n("PutMessagingStreamingConfigurationsResponse")
+var iiBKJ = n("RedactChannelMessageRequest")
+var iGaKx = n("RedactChannelMessageResponse")
+var i1qmA = n("SearchChannelsRequest")
+var iGwUc = n("SearchChannelsResponse")
+var iLYot = n("SendChannelMessageRequest")
+var iBhNO = n("SendChannelMessageResponse")
+var iHpCO = n("TagResourceRequest")
+var iHL0K = n("UntagResourceRequest")
+var iKyYn = n("UpdateChannelFlowRequest")
+var iGAZW = n("UpdateChannelFlowResponse")
+var i3XIt = n("UpdateChannelRequest")
+var iveXN = n("UpdateChannelMessageRequest")
+var idlDs = n("UpdateChannelMessageResponse")
+var i17Dc = n("UpdateChannelResponse")
+var iR5aO = n("UpdateChannelReadMarkerRequest")
+var iOcmu = n("UpdateChannelReadMarkerResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/channels/{ChannelArn}/channel-flow",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/channels/{ChannelArn}/memberships?operation=batch-create",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/channels/{ChannelArn}?operation=channel-flow-callback",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/channels",
+	Code: 201}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/channels/{ChannelArn}/bans",
+	Code: 201}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/channel-flows",
+	Code: 201}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/channels/{ChannelArn}/memberships",
+	Code: 201}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/channels/{ChannelArn}/moderators",
+	Code: 201}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/channels/{ChannelArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/channels/{ChannelArn}/bans/{MemberArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/channel-flows/{ChannelFlowArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/channels/{ChannelArn}/memberships/{MemberArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/channels/{ChannelArn}/messages/{MessageId}",
+	Code: 204}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/channels/{ChannelArn}/moderators/{ChannelModeratorArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/app-instances/{AppInstanceArn}/streaming-configurations",
+	Code: 204}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/channels/{ChannelArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/channels/{ChannelArn}/bans/{MemberArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/channel-flows/{ChannelFlowArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/channels/{ChannelArn}/memberships/{MemberArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/channels/{ChannelArn}?scope=app-instance-user-membership",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/channels/{ChannelArn}?scope=app-instance-user-moderated-channel",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/channels/{ChannelArn}/moderators/{ChannelModeratorArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/channels/{ChannelArn}/channel-flow/{ChannelFlowArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/channels/{ChannelArn}/memberships/{MemberArn}/preferences",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/channels/{ChannelArn}/messages/{MessageId}",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/channels/{ChannelArn}/messages/{MessageId}?scope=message-status",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/endpoints/messaging-session",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/app-instances/{AppInstanceArn}/streaming-configurations",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/channels/{ChannelArn}/bans",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/channel-flows",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/channels/{ChannelArn}/memberships",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/channels?scope=app-instance-user-memberships",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/channels/{ChannelArn}/messages",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/channels/{ChannelArn}/moderators",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/channels",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/channels?scope=channel-flow-associations",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/channels?scope=app-instance-user-moderated-channels",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/channels/{ChannelArn}/subchannels",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/channels/{ChannelArn}/expiration-settings",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/channels/{ChannelArn}/memberships/{MemberArn}/preferences",
+	Code: 200}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/app-instances/{AppInstanceArn}/streaming-configurations",
+	Code: 200}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/channels/{ChannelArn}/messages/{MessageId}?operation=redact",
+	Code: 200}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/channels?operation=search",
+	Code: 200}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/channels/{ChannelArn}/messages",
+	Code: 201}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags?operation=tag-resource",
+	Code: 204}}, DirectMask: 0x2}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags?operation=untag-resource",
+	Code: 204}}, DirectMask: 0x2}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/channels/{ChannelArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/channel-flows/{ChannelFlowArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/channels/{ChannelArn}/messages/{MessageId}",
+	Code: 200}}, DirectMask: 0x2}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/channels/{ChannelArn}/readMarker",
+	Code: 200}}, DirectMask: 0x2}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 401}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-chime-bearer"}}, DirectMask: 0x80}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sub-channel-id"}}, DirectMask: 0x10}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "app-instance-user-arn"}}, DirectMask: 0x10}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "network-type"}}, DirectMask: 0x10}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "max-results"}}, DirectMask: 0x10}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "next-token"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "app-instance-arn"}}, DirectMask: 0x10}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "type"}}, DirectMask: 0x10}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sort-order"}}, DirectMask: 0x10}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "not-before"}}, DirectMask: 0x10}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "not-after"}}, DirectMask: 0x10}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "channel-flow-arn"}}, DirectMask: 0x10}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "privacy"}}, DirectMask: 0x10}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "arn"}}, DirectMask: 0x10}
+
+var m3qpn = l(&sgC4u, &swhm1, &sgXOm)
+var mCBgr = l(&soVh7, &s3oYH, &smXKF)
+var mfMKj = l(&sj1zz, &sAEtf)
+var mAQXd = l(&spahP, &sOWqD, &s2oyC, &svGhx, &s6gLf)
+var mEwaP = l(&s1B6q, &smhw7, &sQ64p)
+var mdLAa = l(&sjZaU)
+var mmc8J = lh(&hmc8J, &sWyfU, &sTQk3, &sm6ay, &sXzIr, &s5Z7L, &s8l23, &sHshm, &sJzmt, &s34KC, &skYxR, &skZED, &sobCw)
+var m9Sqq = l(&sUEIy, &s7li0, &sWmqT, &scKQm, &skAcq)
+var mHnLm = l(&somsI)
+var mbHlu = l(&sIgWG, &sA5LQ, &sDNI8, &s9rBk)
+var mBdKP = l(&s4Fdx)
+var mR89D = l(&sgp1L)
+var mBXuP = l(&sAo9d, &sXFRl, &s6sic, &snift, &syAir)
+var mLlU2 = l(&scGk7, &sArNr, &sWCxm)
+var my4Cq = l(&syd44)
+var mZCvs = l(&s8o7l)
+var mzbbZ = l(&sQfEE, &sDveq, &s0ZxC, &sgHuy, &sz6rI, &sGzkk, &spunY)
+var mZYBi = l(&sO5pg, &sDwU4)
+var mfvgU = l(&sf8Fd)
+var mZcuR = l(&sMk7J)
+var mQM5t = l(&sCPDl)
+var mbtt0 = l(&sh3Bt)
+var mA735 = l(&s0HDe, &sGomQ)
+var mSBhF = lh(&hSBhF, &sMBZT, &sBnSg, &s4h6l, &sKsgO, &sSxQN, &sVinx, &sQIxG, &ssyQ8, &sIwf7, &s8qeB, &spNl2, &sZR7F, &seMhq, &syPvt, &sKd2l, &sgyrz)
+var mukwT = l(&sFS6X, &snBSt, &sVbWb, &s093o, &staZG, &sEZWE, &sL5M1)
+var m0C6N = l(&sLkxK, &sOMlg)
+var mqvR8 = l(&sgsd7, &sWYyQ, &sRmKL, &sUhXb)
+var maxMG = l(&soXP0, &sZYjp)
+var mpj6q = lh(&hpj6q, &sr6Q0, &setWY, &sTgwA, &s180d, &srcBt, &swzZK, &sxeNs, &sGWUM, &s1NAF, &sqW6F, &s6JqJ, &sz8bG, &sl1rA)
+var mwUQl = l(&sjTbZ)
+var mWzwW = l(&spHEk, &sV8IP)
+var mn3ut = l(&sFFUk, &s3rfv)
+var mQZWX = l(&sB5qs)
+var mnZ0D = l(&s10Te)
+var m006e = l(&sYZba, &s70l0, &srKoG, &shMvM)
+var mYH8A = l(&sJzoL)
+var mozCE = l(&seNVb)
+var mNeQK = l(&sHnYG)
+var m0Hnh = l(&s49W3, &stvqi)
+var mzm9q = l(&sRjtk, &sIDGA, &seHjQ, &sGhv3, &sQQto, &s6VbC)
+var m49wG = l(&s9RTz)
+var mrXRE = l(&sc5iI, &sNc7w)
+var mIsws = l(&s5v4F, &s0pTI, &syHwL)
+var mqfQd = lh(&hqfQd, &smEX4, &sLPuM, &sC1GH, &sRC3z, &stBIt, &sgsN3, &skQwl, &swWiL, &szvx5, &sq8Ab, &sfbtG, &ssHkg, &sYrOI, &s5QDY, &s9Mqg)
+var mvZoR = l(&sd7jX, &sn0bo)
+var mdXGO = l(&sG4ZO, &sQAoj)
+var mPJDI = l(&sSBvc, &sQuiv)
+var mjwP3 = l(&sGhqy, &soMT2)
+var muNQb = l(&scc4j, &sG4aw)
+var mJtYz = l(&sumJ3)
+var mcuVK = l(&seWYL, &sfJWx)
+var mWGcT = l(&sW9Q2)
+var mkozA = l(&sR8xN)
+var mN5pn = l(&sUvTj, &szVml)
+var maqGh = l(&sS8sc)
+var mdk9r = l(&sDztO)
+var m6Chi = l(&swvvn, &se0Nk)
+var mVfsU = l(&sqhmT)
+var mK960 = l(&s9mrd, &sqmZy)
+var moXX2 = l(&sOIS2, &sXmQ2)
+var m4ugN = l(&s3WQL, &samLT, &snlrI, &sBcA5)
+var m1DXy = l(&snCLe)
+var mQSrJ = l(&srU8x)
+var mrTrj = l(&stj0n, &s0vcU, &sR9Cd)
+var mTp6Y = l(&sjxHw, &sKBRv)
+var mjxCe = l(&sLbGX, &s0VZE)
+var mrvnm = l(&srcDH, &sEM4s)
+var mZtDF = l(&ssZZT, &sTiiD, &smd8Y)
+var miJr0 = l(&sle4c)
+var mVIKN = l(&sXH3P, &sDMGg)
+var mm1rF = l(&sXsCe)
+var ma1Na = l(&slNue)
+var mIBXE = l(&sipMz, &sakln)
+var mywKk = l(&siIOT, &sdz7I)
+var mUAS0 = l(&s3j2g, &sDAXC)
+var mdVr8 = l(&sRhGl, &syggS)
+var mmMqR = l(&sfKAc)
+var mcnn8 = l(&sR3U0, &svMyW)
+var mQW0r = l(&soS69)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mdhjO = l(&sJTGK)
+var mU1yW = l(&sb1iz)
+var ma63L = l(&saAx9, &sUpUB)
+var mQAZw = l(&s9xDa, &sTxLh)
+var m8yd3 = l(&s5Sgp, &sJCAk, &sIFx4)
+var m2vSo = l(&spBln, &sVaDM, &sOjZx, &soyJ5, &s0ais)
+var mMjRJ = l(&sNrVE, &sPFTd)
+var mrKB8 = l(&sAbyF, &sjLKl, &sATTq, &sHFSL)
+var mFbow = l(&stmaZ, &s9dWP)
+var mEAEH = l(&skuot, &sXmDf, &shDMX)
+var mMihg = l(&sVmTU, &su8yM)
+var mtPtD = l(&szLbt, &smk3Z, &saEd1, &sm3h2, &s8KAp)
+var m4Bq6 = l(&sY8re)
+var mWkiP = lh(&hWkiP, &svKUT, &s5bsP, &sroA4, &syLQU, &srQN0, &suYoa, &sYduS, &sROdq, &sfUiE, &sjrdN, &sxO7H, &sL1KB, &s79Ap)
+var mL8ve = l(&sRWOT, &soMWi, &sMt4G, &sg4LU, &svb5A)
+var mrTmP = l(&sn9lO, &sn1AO, &sf0Tc)
+var mxC9A = l(&s6RAM, &scFFg, &soLOa)
+var mpRKE = l(&sneeT, &s7pOy)
+var mZHE2 = l(&sXjvm)
+var mrMMT = l(&sDOr0, &sKyvz, &sjWff)
+var m0fWI = l(&sVyHX)
+var mxNKM = l(&sCrQ2, &s8RqJ)
+var ms5su = l(&sJMYp, &sr701, &soK9A, &sVTur)
+var mtWqo = l(&sLW67, &syLhH, &sIyAK, &sfU64)
+var mqukb = l(&swIBY, &sSWZA, &sm19C)
+var mRN0I = l(&sLCpO)
+var m5gFK = l(&sMAvr, &sOB2o, &spoEB)
+var maZwm = l(&sB5GA)
+var mbo9z = l(&saWtj)
+var mHG7e = l(&sshlr)
+var m1NeC = l(&s9Njo, &sulud)
+var muXZg = l(&siMfu, &stGJB, &sAUG5)
+var mN0HL = l(&sSLZv)
+var m1EEW = l(&sQyL4, &stbYl, &slgkz, &sAjHN)
+var m3i0g = l(&sN7A1)
+var mHYGY = l(&sDSTE, &sXldF, &s5yv8)
+var mwR9w = l(&s5lET)
+var mjJ26 = l(&svHYb, &soX2X, &sYYFV)
+var m8gFW = l(&sKsHL)
+var mtGnx = l(&sJkJO)
+var mE3Wi = l(&s2x8h, &sOjGV, &sQlds)
+var mtfdG = l(&sraIt, &sUlXt, &shJ1v)
+var mM4OR = l(&so7KM, &s79Ok, &sks7C)
+var mpLYu = l(&sHRGd, &s1BQN, &sh8Or, &sWSWx)
+var mfvSq = l(&sf6LD)
+var mYyis = l(&sSAwb, &sV0Qn, &sTQqJ, &saH1T)
+var mhdee = l(&s7Ml6)
+var mVbAi = l(&s0A39)
+var mJoHR = l(&sFKss)
+var mw6zj = l(&siXUa)
+var m4J5N = l(&sTZXB)
+var mHVuJ = l(&sv3Bb, &synr3, &sUOX4, &sHAZs)
+var myEbh = l(&silpw, &sWxdx, &s6JD4)
+var mzaQc = l(&sykGn, &sHnpQ, &sGHBz)
+var mT3Wu = l(&s0QC2, &sgxTw)
+var mwOf4 = l(&slhs8, &sjz98, &syxHt, &s9zny)
+var mR5MS = l(&svIly, &sQUUQ)
+var mZja7 = l(&spJDI, &svNoR, &spvpC, &stab6, &sl8wk, &she4U)
+var mowDv = l(&smZ2Y, &sDOMN, &sCpth)
+var mu8GK = l(&svLRd, &sjCom, &s7N9n, &svcwk, &s0zCY, &s9p06, &sSmli, &shaJe)
+var mVbud = l(&sc9r3, &sd2na, &sh05o, &sekqj)
+var mYS2l = l(&sMrdr, &sQJpY, &sbFNQ, &sJ2mq)
+var mygr9 = l(&sgJYK, &sZrMB, &sfwVw)
+var m4Tnm = l(&spuMh, &se7f0, &sTn3M)
+var m8afQ = l(&sj5HI, &sIDZZ)
+var mtQWf = l(&sQfeW, &sM4Hz, &ssb5f, &sbaQs, &sqzdt)
+var mycnB = l(&sfzdc, &srw6x, &sIKSt, &s46CI)
+var m53aQ = l(&szZZm, &s5FT3)
+var mzPjx = l(&sBayB, &sFW94)
+var mc66T = l(&s98TN, &sxuZb, &sFXtM, &sQF3E)
+var mvFIY = l(&s6Ihx, &sC7fA, &sCFOm)
+var mhTxW = l(&sDOAh)
+var mafXZ = l(&sXaSM)
+var mdHRv = l(&sa7OW, &s3Da0, &sS0JT)
+var mt8bt = l(&sE0C7, &sdz5e)
+var m8lBm = l(&sQbky, &sR4pU, &sMSUS, &sEsss)
+var mTA8c = l(&sqlYX, &sQZfz, &sEhd8)
+var mhskr = l(&s6Fwx, &smMFn)
+var m6mrW = l(&s9r23)
+var miBKJ = l(&sVeOT, &s7Kwr, &seF0r, &s0Ivl)
+var mGaKx = l(&sa65X, &saBQa, &s7p93)
+var m1qmA = l(&ssT26, &sPZ36, &s9pZM, &sT3pa)
+var mGwUc = l(&s1lcE, &smwYl)
+var mLYot = lh(&hLYot, &sgMGH, &sXQCP, &swxHo, &sKkNy, &sBV79, &svxjl, &sTtaF, &s4PeS, &sKexp, &sUoQs, &s0rEs, &sZXDS)
+var mBhNO = l(&sfiHa, &sj4OL, &sO0lZ, &sLv8n)
+var mHpCO = l(&sdysU, &seLaW)
+var mHL0K = l(&sELzD, &sK3Vp)
+var mKyYn = l(&s7xaJ, &sZHbu, &sCVcH)
+var mGAZW = l(&sLINh)
+var m3XIt = l(&sBFnz, &sRGbq, &sG5Gt, &sb3YN, &suR6B)
+var mveXN = l(&swaWw, &s491I, &sHqsa, &sCAHm, &sreL1, &seYJs, &sFnl3)
+var mdlDs = l(&s8gv5, &s4gXP, &s00yF, &shaC0)
+var m17Dc = l(&sitxG)
+var mR5aO = l(&s8TRR, &stB8i)
+var mOcmu = l(&sEb0B)
+
+var hmc8J = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 6, 2, 0, 1, 9, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 3, 0, 10, 0, 8, 0, 12,
+	5, 0, 0, 0, 11, 0, 0, 4,
+}}
+var hSBhF = smithy.MemberHash{Seed: 205, Slots: []uint16{
+	0, 11, 0, 5, 0, 3, 0, 2, 0, 0, 7, 0, 8, 0, 15, 14, 0, 1, 0, 0, 13, 10, 0, 0,
+	0, 0, 6, 9, 16, 4, 12, 0,
+}}
+var hpj6q = smithy.MemberHash{Seed: 22, Slots: []uint16{
+	3, 13, 7, 0, 0, 9, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 12, 0, 0, 0, 10, 11, 2, 6,
+	8, 0, 5, 4, 0, 0, 0, 0,
+}}
+var hqfQd = smithy.MemberHash{Seed: 35, Slots: []uint16{
+	6, 0, 7, 0, 0, 0, 5, 0, 0, 0, 1, 0, 0, 0, 14, 15, 3, 13, 8, 0, 9, 10, 0, 12,
+	0, 0, 11, 2, 0, 0, 4, 0,
+}}
+var hWkiP = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	11, 13, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 7, 2, 0, 5, 12, 9, 0, 0, 0, 8, 0,
+	4, 0, 10, 0, 3, 0, 1, 0,
+}}
+var hLYot = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 8, 9, 0, 0, 0, 0, 1, 3, 10, 12, 2, 0, 0, 0, 0, 5, 0, 0, 0, 6,
+	0, 7, 0, 11, 0, 0, 0, 4,
+}}
+
+var sejel = s(&iejel, nil, &t1, kO, &eejel)
+var sAhdP = s(&iAhdP, nil, &t2, kO, &eAhdP)
+var smJIi = s(&imJIi, nil, &t3, kO, &emJIi)
+var sl2tk = s(&il2tk, nil, &t4, kO, &el2tk)
+var s3hEQ = s(&i3hEQ, nil, &t5, kO, &e3hEQ)
+var szNaD = s(&izNaD, nil, &t6, kO, &ezNaD)
+var stnNy = s(&itnNy, nil, &t7, kO, &etnNy)
+var srUch = s(&irUch, nil, &t8, kO, &erUch)
+var sNjYG = s(&iNjYG, nil, &t9, kO, &eNjYG)
+var sf6FH = s(&if6FH, nil, &t10, kO, &ef6FH)
+var stgPF = s(&itgPF, nil, &t11, kO, &etgPF)
+var s3Pp0 = s(&i3Pp0, nil, &t12, kO, &e3Pp0)
+var sh7wp = s(&ih7wp, nil, &t13, kO, &eh7wp)
+var sW1vg = s(&iW1vg, nil, &t14, kO, &eW1vg)
+var s98eK = s(&i98eK, nil, &t15, kO, &e98eK)
+var sYTRz = s(&iYTRz, nil, &t16, kO, &eYTRz)
+var sGNrt = s(&iGNrt, nil, &t17, kO, &eGNrt)
+var sbQ7E = s(&ibQ7E, nil, &t18, kO, &ebQ7E)
+var sBypc = s(&iBypc, nil, &t19, kO, &eBypc)
+var syzYH = s(&iyzYH, nil, &t20, kO, &eyzYH)
+var sZw2N = s(&iZw2N, nil, &t21, kO, &eZw2N)
+var sJJCQ = s(&iJJCQ, nil, &t22, kO, &eJJCQ)
+var sxoW6 = s(&ixoW6, nil, &t23, kO, &exoW6)
+var sSeC2 = s(&iSeC2, nil, &t24, kO, &eSeC2)
+var sAKDV = s(&iAKDV, nil, &t25, kO, &eAKDV)
+var sQEXK = s(&iQEXK, nil, &t26, kO, &eQEXK)
+var sf35d = s(&if35d, nil, &t27, kO, &ef35d)
+var sHIi2 = s(&iHIi2, nil, &t28, kO, &eHIi2)
+var sX45X = s(&iX45X, nil, &t29, kO, &eX45X)
+var s0jBb = s(&i0jBb, nil, &t30, kO, &e0jBb)
+var s5nix = s(&i5nix, nil, &t31, kO, &e5nix)
+var sNyz4 = s(&iNyz4, nil, &t32, kO, &eNyz4)
+var sPcAi = s(&iPcAi, nil, &t33, kO, &ePcAi)
+var saVXH = s(&iaVXH, nil, &t34, kO, &eaVXH)
+var s6PzG = s(&i6PzG, nil, &t35, kO, &e6PzG)
+var smuv1 = s(&imuv1, nil, &t36, kO, &emuv1)
+var sxD9M = s(&ixD9M, nil, &t37, kO, &exD9M)
+var s4AEK = s(&i4AEK, nil, &t38, kO, &e4AEK)
+var sM9Sf = s(&iM9Sf, nil, &t39, kO, &eM9Sf)
+var sQneh = s(&iQneh, nil, &t40, kO, &eQneh)
+var sTWjp = s(&iTWjp, nil, &t41, kO, &eTWjp)
+var s9B1I = s(&i9B1I, nil, &t42, kO, &e9B1I)
+var sHBWC = s(&iHBWC, nil, &t43, kO, &eHBWC)
+var sCZkv = s(&iCZkv, nil, &t44, kO, &eCZkv)
+var skgdK = s(&ikgdK, nil, &t45, kO, &ekgdK)
+var sTF9d = s(&iTF9d, nil, &t46, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t47, kO, &edZFM)
+var sY72D = s(&iY72D, nil, &t48, kO, &eY72D)
+var stemD = s(&itemD, nil, &t49, kO, &etemD)
+var sxcNx = s(&ixcNx, nil, &t50, kO, &excNx)
+var s9sXp = s(&i9sXp, nil, &t51, kO, &e9sXp)
+var saq49 = s(&iaq49, nil, nil, kV, &eaq49)
+var s3qpn = s(&i3qpn, &m3qpn, nil, ke, &e3qpn)
+var sgC4u = f("ALL", &pUnit, nil, nil, kT, &egC4u)
+var swhm1 = f("NONE", &pUnit, nil, nil, kT, &ewhm1)
+var sgXOm = f("FILTERED", &pUnit, nil, nil, kT, &egXOm)
+var sCBgr = s(&iCBgr, &mCBgr, nil, kT, &eCBgr)
+var soVh7 = f("Type", &iA735, &mA735, nil, ke, &eoVh7)
+var s3oYH = f("ReadMarkerTimestamp", &inIVj, nil, nil, kt, &e3oYH)
+var smXKF = f("SubChannelId", &iOcse, nil, nil, ks, &emXKF)
+var sfMKj = s(&ifMKj, &mfMKj, &t52, kT, &efMKj)
+var sj1zz = f("Code", &iqfQd, &mqfQd, nil, ke, &ej1zz)
+var sAEtf = f("Message", &iLdlk, nil, nil, ks, &eAEtf)
+var sAQXd = s(&iAQXd, &mAQXd, nil, kT, &eAQXd)
+var spahP = f("InvitedBy", &iuNQb, &muNQb, nil, kT, &epahP)
+var sOWqD = f("Type", &iA735, &mA735, nil, ke, &eOWqD)
+var s2oyC = f("Members", &ikozA, &mkozA, nil, kL, &e2oyC)
+var svGhx = f("ChannelArn", &i6CTu, nil, nil, ks, &evGhx)
+var s6gLf = f("SubChannelId", &iOcse, nil, nil, ks, &e6gLf)
+var sEwaP = s(&iEwaP, &mEwaP, nil, kT, &eEwaP)
+var s1B6q = f("MemberArn", &i6CTu, nil, nil, ks, &e1B6q)
+var smhw7 = f("ErrorCode", &iqfQd, &mqfQd, nil, ke, &emhw7)
+var sQ64p = f("ErrorMessage", &iLdlk, nil, nil, ks, &eQ64p)
+var sdLAa = s(&idLAa, &mdLAa, nil, kL, &edLAa)
+var sjZaU = f("member", &iEwaP, &mEwaP, nil, kT, &ejZaU)
+var shSRW = s(&ihSRW, nil, nil, ks, &ehSRW)
+var smc8J = s(&imc8J, &mmc8J, nil, kT, &emc8J)
+var sWyfU = f("Name", &ijQUA, nil, &t53, ks, &eWyfU)
+var sTQk3 = f("ChannelArn", &i6CTu, nil, nil, ks, &eTQk3)
+var sm6ay = f("Mode", &in3ut, &mn3ut, nil, ke, &em6ay)
+var sXzIr = f("Privacy", &i0Hnh, &m0Hnh, nil, ke, &eXzIr)
+var s5Z7L = f("Metadata", &iAobr, nil, &t53, ks, &e5Z7L)
+var s8l23 = f("CreatedBy", &iuNQb, &muNQb, nil, kT, &e8l23)
+var sHshm = f("CreatedTimestamp", &inIVj, nil, nil, kt, &eHshm)
+var sJzmt = f("LastMessageTimestamp", &inIVj, nil, nil, kt, &eJzmt)
+var s34KC = f("LastUpdatedTimestamp", &inIVj, nil, nil, kt, &e34KC)
+var skYxR = f("ChannelFlowArn", &i6CTu, nil, nil, ks, &ekYxR)
+var skZED = f("ElasticChannelConfiguration", &iIsws, &mIsws, nil, kT, &ekZED)
+var sobCw = f("ExpirationSettings", &idXGO, &mdXGO, nil, kT, &eobCw)
+var s9Sqq = s(&i9Sqq, &m9Sqq, nil, kT, &e9Sqq)
+var sUEIy = f("Name", &ijQUA, nil, &t53, ks, &eUEIy)
+var s7li0 = f("ChannelArn", &i6CTu, nil, nil, ks, &e7li0)
+var sWmqT = f("Mode", &in3ut, &mn3ut, nil, ke, &eWmqT)
+var scKQm = f("Privacy", &i0Hnh, &m0Hnh, nil, ke, &ecKQm)
+var skAcq = f("Metadata", &iAobr, nil, &t53, ks, &ekAcq)
+var sHnLm = s(&iHnLm, &mHnLm, nil, kL, &eHnLm)
+var somsI = f("member", &i9Sqq, &m9Sqq, nil, kT, &eomsI)
+var sbHlu = s(&ibHlu, &mbHlu, nil, kT, &ebHlu)
+var sIgWG = f("Member", &iuNQb, &muNQb, nil, kT, &eIgWG)
+var sA5LQ = f("ChannelArn", &i6CTu, nil, nil, ks, &eA5LQ)
+var sDNI8 = f("CreatedTimestamp", &inIVj, nil, nil, kt, &eDNI8)
+var s9rBk = f("CreatedBy", &iuNQb, &muNQb, nil, kT, &e9rBk)
+var sBdKP = s(&iBdKP, &mBdKP, nil, kT, &eBdKP)
+var s4Fdx = f("Member", &iuNQb, &muNQb, nil, kT, &e4Fdx)
+var sR89D = s(&iR89D, &mR89D, nil, kL, &eR89D)
+var sgp1L = f("member", &iBdKP, &mBdKP, nil, kT, &egp1L)
+var sBXuP = s(&iBXuP, &mBXuP, nil, kT, &eBXuP)
+var sAo9d = f("ChannelFlowArn", &i6CTu, nil, nil, ks, &eAo9d)
+var sXFRl = f("Processors", &iQSrJ, &mQSrJ, nil, kL, &eXFRl)
+var s6sic = f("Name", &ijQUA, nil, &t53, ks, &e6sic)
+var snift = f("CreatedTimestamp", &inIVj, nil, nil, kt, &enift)
+var syAir = f("LastUpdatedTimestamp", &inIVj, nil, nil, kt, &eyAir)
+var sVXYy = s(&iVXYy, nil, nil, ki, &eVXYy)
+var sLlU2 = s(&iLlU2, &mLlU2, nil, kT, &eLlU2)
+var scGk7 = f("ChannelFlowArn", &i6CTu, nil, nil, ks, &ecGk7)
+var sArNr = f("Name", &ijQUA, nil, &t53, ks, &eArNr)
+var sWCxm = f("Processors", &iQSrJ, &mQSrJ, nil, kL, &eWCxm)
+var sy4Cq = s(&iy4Cq, &my4Cq, nil, kL, &ey4Cq)
+var syd44 = f("member", &iLlU2, &mLlU2, nil, kT, &eyd44)
+var slxnD = s(&ilxnD, nil, &t54, ks, &elxnD)
+var sZCvs = s(&iZCvs, &mZCvs, nil, kL, &eZCvs)
+var s8o7l = f("member", &i6CTu, nil, nil, ks, &e8o7l)
+var szbbZ = s(&izbbZ, &mzbbZ, nil, kT, &ezbbZ)
+var sQfEE = f("InvitedBy", &iuNQb, &muNQb, nil, kT, &eQfEE)
+var sDveq = f("Type", &iA735, &mA735, nil, ke, &eDveq)
+var s0ZxC = f("Member", &iuNQb, &muNQb, nil, kT, &e0ZxC)
+var sgHuy = f("ChannelArn", &i6CTu, nil, nil, ks, &egHuy)
+var sz6rI = f("CreatedTimestamp", &inIVj, nil, nil, kt, &ez6rI)
+var sGzkk = f("LastUpdatedTimestamp", &inIVj, nil, nil, kt, &eGzkk)
+var spunY = f("SubChannelId", &iOcse, nil, nil, ks, &epunY)
+var sZYBi = s(&iZYBi, &mZYBi, nil, kT, &eZYBi)
+var sO5pg = f("ChannelSummary", &izm9q, &mzm9q, nil, kT, &eO5pg)
+var sDwU4 = f("AppInstanceUserMembershipSummary", &iCBgr, &mCBgr, nil, kT, &eDwU4)
+var sfvgU = s(&ifvgU, &mfvgU, nil, kL, &efvgU)
+var sf8Fd = f("member", &iZYBi, &mZYBi, nil, kT, &ef8Fd)
+var sZcuR = s(&iZcuR, &mZcuR, nil, kT, &eZcuR)
+var sMk7J = f("PushNotifications", &iTp6Y, &mTp6Y, nil, kT, &eMk7J)
+var sQM5t = s(&iQM5t, &mQM5t, nil, kT, &eQM5t)
+var sCPDl = f("Member", &iuNQb, &muNQb, nil, kT, &eCPDl)
+var sbtt0 = s(&ibtt0, &mbtt0, nil, kL, &ebtt0)
+var sh3Bt = f("member", &iQM5t, &mQM5t, nil, kT, &eh3Bt)
+var sA735 = s(&iA735, &mA735, nil, ke, &eA735)
+var s0HDe = f("DEFAULT", &pUnit, nil, nil, kT, &e0HDe)
+var sGomQ = f("HIDDEN", &pUnit, nil, nil, kT, &eGomQ)
+var sSBhF = s(&iSBhF, &mSBhF, nil, kT, &eSBhF)
+var sMBZT = f("ChannelArn", &i6CTu, nil, nil, ks, &eMBZT)
+var sBnSg = f("MessageId", &i52jg, nil, nil, ks, &eBnSg)
+var s4h6l = f("Content", &ijuGU, nil, &t53, ks, &e4h6l)
+var sKsgO = f("Metadata", &iAobr, nil, &t53, ks, &eKsgO)
+var sSxQN = f("Type", &iWzwW, &mWzwW, nil, ke, &eSxQN)
+var sVinx = f("CreatedTimestamp", &inIVj, nil, nil, kt, &eVinx)
+var sQIxG = f("LastEditedTimestamp", &inIVj, nil, nil, kt, &eQIxG)
+var ssyQ8 = f("LastUpdatedTimestamp", &inIVj, nil, nil, kt, &esyQ8)
+var sIwf7 = f("Sender", &iuNQb, &muNQb, nil, kT, &eIwf7)
+var s8qeB = f("Redacted", &iVUlf, nil, nil, kz, &e8qeB)
+var spNl2 = f("Persistence", &i0C6N, &m0C6N, nil, ke, &epNl2)
+var sZR7F = f("Status", &iaxMG, &maxMG, nil, kT, &eZR7F)
+var seMhq = f("MessageAttributes", &iN5pn, &mN5pn, nil, kM, &eeMhq)
+var syPvt = f("SubChannelId", &iOcse, nil, nil, ks, &eyPvt)
+var sKd2l = f("ContentType", &iuBZk, nil, &t53, ks, &eKd2l)
+var sgyrz = f("Target", &iU1yW, &mU1yW, nil, kL, &egyrz)
+var sukwT = s(&iukwT, &mukwT, nil, kT, &eukwT)
+var sFS6X = f("MessageId", &i52jg, nil, nil, ks, &eFS6X)
+var snBSt = f("Content", &iubXj, nil, &t53, ks, &enBSt)
+var sVbWb = f("Metadata", &iAobr, nil, &t53, ks, &eVbWb)
+var s093o = f("PushNotification", &irTrj, &mrTrj, nil, kT, &e093o)
+var staZG = f("MessageAttributes", &iN5pn, &mN5pn, nil, kM, &etaZG)
+var sEZWE = f("SubChannelId", &iOcse, nil, nil, ks, &eEZWE)
+var sL5M1 = f("ContentType", &iuBZk, nil, &t53, ks, &eL5M1)
+var s0C6N = s(&i0C6N, &m0C6N, nil, ke, &e0C6N)
+var sLkxK = f("PERSISTENT", &pUnit, nil, nil, kT, &eLkxK)
+var sOMlg = f("NON_PERSISTENT", &pUnit, nil, nil, kT, &eOMlg)
+var sqvR8 = s(&iqvR8, &mqvR8, nil, ke, &eqvR8)
+var sgsd7 = f("SENT", &pUnit, nil, nil, kT, &egsd7)
+var sWYyQ = f("PENDING", &pUnit, nil, nil, kT, &eWYyQ)
+var sRmKL = f("FAILED", &pUnit, nil, nil, kT, &eRmKL)
+var sUhXb = f("DENIED", &pUnit, nil, nil, kT, &eUhXb)
+var saxMG = s(&iaxMG, &maxMG, nil, kT, &eaxMG)
+var soXP0 = f("Value", &iqvR8, &mqvR8, nil, ke, &eoXP0)
+var sZYjp = f("Detail", &iCOjT, nil, nil, ks, &eZYjp)
+var spj6q = s(&ipj6q, &mpj6q, nil, kT, &epj6q)
+var sr6Q0 = f("MessageId", &i52jg, nil, nil, ks, &er6Q0)
+var setWY = f("Content", &ijuGU, nil, &t53, ks, &eetWY)
+var sTgwA = f("Metadata", &iAobr, nil, &t53, ks, &eTgwA)
+var s180d = f("Type", &iWzwW, &mWzwW, nil, ke, &e180d)
+var srcBt = f("CreatedTimestamp", &inIVj, nil, nil, kt, &ercBt)
+var swzZK = f("LastUpdatedTimestamp", &inIVj, nil, nil, kt, &ewzZK)
+var sxeNs = f("LastEditedTimestamp", &inIVj, nil, nil, kt, &exeNs)
+var sGWUM = f("Sender", &iuNQb, &muNQb, nil, kT, &eGWUM)
+var s1NAF = f("Redacted", &iVUlf, nil, nil, kz, &e1NAF)
+var sqW6F = f("Status", &iaxMG, &maxMG, nil, kT, &eqW6F)
+var s6JqJ = f("MessageAttributes", &iN5pn, &mN5pn, nil, kM, &e6JqJ)
+var sz8bG = f("ContentType", &iuBZk, nil, &t53, ks, &ez8bG)
+var sl1rA = f("Target", &iU1yW, &mU1yW, nil, kL, &el1rA)
+var swUQl = s(&iwUQl, &mwUQl, nil, kL, &ewUQl)
+var sjTbZ = f("member", &ipj6q, &mpj6q, nil, kT, &ejTbZ)
+var sWzwW = s(&iWzwW, &mWzwW, nil, ke, &eWzwW)
+var spHEk = f("STANDARD", &pUnit, nil, nil, kT, &epHEk)
+var sV8IP = f("CONTROL", &pUnit, nil, nil, kT, &eV8IP)
+var sn3ut = s(&in3ut, &mn3ut, nil, ke, &en3ut)
+var sFFUk = f("UNRESTRICTED", &pUnit, nil, nil, kT, &eFFUk)
+var s3rfv = f("RESTRICTED", &pUnit, nil, nil, kT, &e3rfv)
+var sQZWX = s(&iQZWX, &mQZWX, nil, kT, &eQZWX)
+var sB5qs = f("ChannelSummary", &izm9q, &mzm9q, nil, kT, &eB5qs)
+var snZ0D = s(&inZ0D, &mnZ0D, nil, kL, &enZ0D)
+var s10Te = f("member", &iQZWX, &mQZWX, nil, kT, &e10Te)
+var s006e = s(&i006e, &m006e, nil, kT, &e006e)
+var sYZba = f("Moderator", &iuNQb, &muNQb, nil, kT, &eYZba)
+var s70l0 = f("ChannelArn", &i6CTu, nil, nil, ks, &e70l0)
+var srKoG = f("CreatedTimestamp", &inIVj, nil, nil, kt, &erKoG)
+var shMvM = f("CreatedBy", &iuNQb, &muNQb, nil, kT, &ehMvM)
+var sYH8A = s(&iYH8A, &mYH8A, nil, kL, &eYH8A)
+var sJzoL = f("member", &i6CTu, nil, nil, ks, &eJzoL)
+var sozCE = s(&iozCE, &mozCE, nil, kT, &eozCE)
+var seNVb = f("Moderator", &iuNQb, &muNQb, nil, kT, &eeNVb)
+var sNeQK = s(&iNeQK, &mNeQK, nil, kL, &eNeQK)
+var sHnYG = f("member", &iozCE, &mozCE, nil, kT, &eHnYG)
+var s0Hnh = s(&i0Hnh, &m0Hnh, nil, ke, &e0Hnh)
+var s49W3 = f("PUBLIC", &pUnit, nil, nil, kT, &e49W3)
+var stvqi = f("PRIVATE", &pUnit, nil, nil, kT, &etvqi)
+var szm9q = s(&izm9q, &mzm9q, nil, kT, &ezm9q)
+var sRjtk = f("Name", &ijQUA, nil, &t53, ks, &eRjtk)
+var sIDGA = f("ChannelArn", &i6CTu, nil, nil, ks, &eIDGA)
+var seHjQ = f("Mode", &in3ut, &mn3ut, nil, ke, &eeHjQ)
+var sGhv3 = f("Privacy", &i0Hnh, &m0Hnh, nil, ke, &eGhv3)
+var sQQto = f("Metadata", &iAobr, nil, &t53, ks, &eQQto)
+var s6VbC = f("LastMessageTimestamp", &inIVj, nil, nil, kt, &e6VbC)
+var s49wG = s(&i49wG, &m49wG, nil, kL, &e49wG)
+var s9RTz = f("member", &izm9q, &mzm9q, nil, kT, &e9RTz)
+var s6CTu = s(&i6CTu, nil, nil, ks, &e6CTu)
+var sdzfO = s(&idzfO, nil, &t54, ks, &edzfO)
+var srXRE = s(&irXRE, &mrXRE, &t55, kT, &erXRE)
+var sc5iI = f("Code", &iqfQd, &mqfQd, nil, ke, &ec5iI)
+var sNc7w = f("Message", &iLdlk, nil, nil, ks, &eNc7w)
+var sjuGU = s(&ijuGU, nil, &t54, ks, &ejuGU)
+var suBZk = s(&iuBZk, nil, &t54, ks, &euBZk)
+var sIsws = s(&iIsws, &mIsws, nil, kT, &eIsws)
+var s5v4F = f("MaximumSubChannels", &i50Hh, nil, nil, ki, &e5v4F)
+var s0pTI = f("TargetMembershipsPerSubChannel", &ixRFI, nil, nil, ki, &e0pTI)
+var syHwL = f("MinimumMembershipPercentage", &iiJ5b, nil, nil, ki, &eyHwL)
+var sqfQd = s(&iqfQd, &mqfQd, nil, ke, &eqfQd)
+var smEX4 = f("BadRequest", &pUnit, nil, nil, kT, &emEX4)
+var sLPuM = f("Conflict", &pUnit, nil, nil, kT, &eLPuM)
+var sC1GH = f("Forbidden", &pUnit, nil, nil, kT, &eC1GH)
+var sRC3z = f("NotFound", &pUnit, nil, nil, kT, &eRC3z)
+var stBIt = f("PreconditionFailed", &pUnit, nil, nil, kT, &etBIt)
+var sgsN3 = f("ResourceLimitExceeded", &pUnit, nil, nil, kT, &egsN3)
+var skQwl = f("ServiceFailure", &pUnit, nil, nil, kT, &ekQwl)
+var swWiL = f("AccessDenied", &pUnit, nil, nil, kT, &ewWiL)
+var szvx5 = f("ServiceUnavailable", &pUnit, nil, nil, kT, &ezvx5)
+var sq8Ab = f("Throttled", &pUnit, nil, nil, kT, &eq8Ab)
+var sfbtG = f("Throttling", &pUnit, nil, nil, kT, &efbtG)
+var ssHkg = f("Unauthorized", &pUnit, nil, nil, kT, &esHkg)
+var sYrOI = f("Unprocessable", &pUnit, nil, nil, kT, &eYrOI)
+var s5QDY = f("VoiceConnectorGroupAssociationsExist", &pUnit, nil, nil, kT, &e5QDY)
+var s9Mqg = f("PhoneNumberAssociationsExist", &pUnit, nil, nil, kT, &e9Mqg)
+var svZoR = s(&ivZoR, &mvZoR, nil, ke, &evZoR)
+var sd7jX = f("CREATED_TIMESTAMP", &pUnit, nil, nil, kT, &ed7jX)
+var sn0bo = f("LAST_MESSAGE_TIMESTAMP", &pUnit, nil, nil, kT, &en0bo)
+var sNMAy = s(&iNMAy, nil, nil, ki, &eNMAy)
+var sdXGO = s(&idXGO, &mdXGO, nil, kT, &edXGO)
+var sG4ZO = f("ExpirationDays", &iNMAy, nil, nil, ki, &eG4ZO)
+var sQAoj = f("ExpirationCriterion", &ivZoR, &mvZoR, nil, ke, &eQAoj)
+var sPJDI = s(&iPJDI, &mPJDI, nil, ke, &ePJDI)
+var sSBvc = f("CONTINUE", &pUnit, nil, nil, kT, &eSBvc)
+var sQuiv = f("ABORT", &pUnit, nil, nil, kT, &eQuiv)
+var s9Og3 = s(&i9Og3, nil, &t54, ks, &e9Og3)
+var sjwP3 = s(&ijwP3, &mjwP3, &t56, kT, &ejwP3)
+var sGhqy = f("Code", &iqfQd, &mqfQd, nil, ke, &eGhqy)
+var soMT2 = f("Message", &iLdlk, nil, nil, ks, &eoMT2)
+var suNQb = s(&iuNQb, &muNQb, nil, kT, &euNQb)
+var scc4j = f("Arn", &i6CTu, nil, nil, ks, &ecc4j)
+var sG4aw = f("Name", &iSKtp, nil, &t53, ks, &eG4aw)
+var sJtYz = s(&iJtYz, &mJtYz, nil, ke, &eJtYz)
+var sumJ3 = f("ASYNC", &pUnit, nil, nil, kT, &eumJ3)
+var scuVK = s(&icuVK, &mcuVK, nil, kT, &ecuVK)
+var seWYL = f("ResourceArn", &iooAp, nil, nil, ks, &eeWYL)
+var sfJWx = f("InvocationType", &iJtYz, &mJtYz, nil, ke, &efJWx)
+var sooAp = s(&iooAp, nil, nil, ks, &eooAp)
+var s50Hh = s(&i50Hh, nil, nil, ki, &e50Hh)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sWGcT = s(&iWGcT, &mWGcT, nil, kL, &eWGcT)
+var sW9Q2 = f("member", &i6CTu, nil, nil, ks, &eW9Q2)
+var skozA = s(&ikozA, &mkozA, nil, kL, &ekozA)
+var sR8xN = f("member", &iuNQb, &muNQb, nil, kT, &eR8xN)
+var sQX9Z = s(&iQX9Z, nil, nil, ki, &eQX9Z)
+var sN5pn = s(&iN5pn, &mN5pn, nil, kM, &eN5pn)
+var sUvTj = f("key", &icDPI, nil, &t53, ks, &eUvTj)
+var szVml = f("value", &idk9r, &mdk9r, nil, kT, &ezVml)
+var scDPI = s(&icDPI, nil, &t54, ks, &ecDPI)
+var sw4aY = s(&iw4aY, nil, &t54, ks, &ew4aY)
+var saqGh = s(&iaqGh, &maqGh, nil, kL, &eaqGh)
+var sS8sc = f("member", &iw4aY, nil, &t53, ks, &eS8sc)
+var sdk9r = s(&idk9r, &mdk9r, nil, kT, &edk9r)
+var sDztO = f("StringValues", &iaqGh, &maqGh, nil, kL, &eDztO)
+var s52jg = s(&i52jg, nil, nil, ks, &e52jg)
+var s6Chi = s(&i6Chi, &m6Chi, nil, ke, &e6Chi)
+var swvvn = f("Channel", &pUnit, nil, nil, kT, &ewvvn)
+var se0Nk = f("ChannelMessage", &pUnit, nil, nil, kT, &ee0Nk)
+var sVfsU = s(&iVfsU, &mVfsU, nil, kT, &eVfsU)
+var sqhmT = f("Url", &ikkOo, nil, nil, ks, &eqhmT)
+var sAobr = s(&iAobr, nil, &t54, ks, &eAobr)
+var siJ5b = s(&iiJ5b, nil, nil, ki, &eiJ5b)
+var sK960 = s(&iK960, &mK960, nil, ke, &eK960)
+var s9mrd = f("IPV4_ONLY", &pUnit, nil, nil, kT, &e9mrd)
+var sqmZy = f("DUAL_STACK", &pUnit, nil, nil, kT, &eqmZy)
+var sEW8R = s(&iEW8R, nil, &t54, ks, &eEW8R)
+var subXj = s(&iubXj, nil, &t54, ks, &eubXj)
+var sjQUA = s(&ijQUA, nil, &t54, ks, &ejQUA)
+var sVUlf = s(&iVUlf, nil, nil, kz, &eVUlf)
+var soXX2 = s(&ioXX2, &moXX2, &t57, kT, &eoXX2)
+var sOIS2 = f("Code", &iqfQd, &mqfQd, nil, ke, &eOIS2)
+var sXmQ2 = f("Message", &iLdlk, nil, nil, ks, &eXmQ2)
+var s4ugN = s(&i4ugN, &m4ugN, nil, kT, &e4ugN)
+var s3WQL = f("Name", &ijQUA, nil, &t53, ks, &e3WQL)
+var samLT = f("Configuration", &i1DXy, &m1DXy, nil, kT, &eamLT)
+var snlrI = f("ExecutionOrder", &iVXYy, nil, nil, ki, &enlrI)
+var sBcA5 = f("FallbackAction", &iPJDI, &mPJDI, nil, ke, &eBcA5)
+var s1DXy = s(&i1DXy, &m1DXy, nil, kT, &e1DXy)
+var snCLe = f("Lambda", &icuVK, &mcuVK, nil, kT, &enCLe)
+var sQSrJ = s(&iQSrJ, &mQSrJ, nil, kL, &eQSrJ)
+var srU8x = f("member", &i4ugN, &m4ugN, nil, kT, &erU8x)
+var sT3uY = s(&iT3uY, nil, &t54, ks, &eT3uY)
+var srTrj = s(&irTrj, &mrTrj, nil, kT, &erTrj)
+var stj0n = f("Title", &igSFZ, nil, &t53, ks, &etj0n)
+var s0vcU = f("Body", &iT3uY, nil, &t53, ks, &e0vcU)
+var sR9Cd = f("Type", &ijxCe, &mjxCe, nil, ke, &eR9Cd)
+var sTp6Y = s(&iTp6Y, &mTp6Y, nil, kT, &eTp6Y)
+var sjxHw = f("AllowNotifications", &i3qpn, &m3qpn, nil, ke, &ejxHw)
+var sKBRv = f("FilterRule", &i9Og3, nil, &t53, ks, &eKBRv)
+var sgSFZ = s(&igSFZ, nil, &t54, ks, &egSFZ)
+var sjxCe = s(&ijxCe, &mjxCe, nil, ke, &ejxCe)
+var sLbGX = f("DEFAULT", &pUnit, nil, nil, kT, &eLbGX)
+var s0VZE = f("VOIP", &pUnit, nil, nil, kT, &e0VZE)
+var srvnm = s(&irvnm, &mrvnm, &t52, kT, &ervnm)
+var srcDH = f("Code", &iqfQd, &mqfQd, nil, ke, &ercDH)
+var sEM4s = f("Message", &iLdlk, nil, nil, ks, &eEM4s)
+var sSKtp = s(&iSKtp, nil, &t54, ks, &eSKtp)
+var sZtDF = s(&iZtDF, &mZtDF, nil, kT, &eZtDF)
+var ssZZT = f("Key", &iiJr0, &miJr0, nil, ke, &esZZT)
+var sTiiD = f("Values", &ia1Na, &ma1Na, nil, kL, &eTiiD)
+var smd8Y = f("Operator", &iVIKN, &mVIKN, nil, ke, &emd8Y)
+var siJr0 = s(&iiJr0, &miJr0, nil, ke, &eiJr0)
+var sle4c = f("MEMBERS", &pUnit, nil, nil, kT, &ele4c)
+var sVIKN = s(&iVIKN, &mVIKN, nil, ke, &eVIKN)
+var sXH3P = f("EQUALS", &pUnit, nil, nil, kT, &eXH3P)
+var sDMGg = f("INCLUDES", &pUnit, nil, nil, kT, &eDMGg)
+var sm1rF = s(&im1rF, &mm1rF, nil, kL, &em1rF)
+var sXsCe = f("member", &iZtDF, &mZtDF, nil, kT, &eXsCe)
+var sPahz = s(&iPahz, nil, nil, ks, &ePahz)
+var sa1Na = s(&ia1Na, &ma1Na, nil, kL, &ea1Na)
+var slNue = f("member", &iPahz, nil, nil, ks, &elNue)
+var sIBXE = s(&iIBXE, &mIBXE, &t58, kT, &eIBXE)
+var sipMz = f("Code", &iqfQd, &mqfQd, nil, ke, &eipMz)
+var sakln = f("Message", &iLdlk, nil, nil, ks, &eakln)
+var sywKk = s(&iywKk, &mywKk, &t59, kT, &eywKk)
+var siIOT = f("Code", &iqfQd, &mqfQd, nil, ke, &eiIOT)
+var sdz7I = f("Message", &iLdlk, nil, nil, ks, &edz7I)
+var sUAS0 = s(&iUAS0, &mUAS0, nil, ke, &eUAS0)
+var s3j2g = f("ASCENDING", &pUnit, nil, nil, kT, &e3j2g)
+var sDAXC = f("DESCENDING", &pUnit, nil, nil, kT, &eDAXC)
+var sCOjT = s(&iCOjT, nil, nil, ks, &eCOjT)
+var sdVr8 = s(&idVr8, &mdVr8, nil, kT, &edVr8)
+var sRhGl = f("DataType", &i6Chi, &m6Chi, nil, ke, &eRhGl)
+var syggS = f("ResourceArn", &i6CTu, nil, nil, ks, &eyggS)
+var smMqR = s(&imMqR, &mmMqR, nil, kL, &emMqR)
+var sfKAc = f("member", &idVr8, &mdVr8, nil, kT, &efKAc)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var sOcse = s(&iOcse, nil, nil, ks, &eOcse)
+var scnn8 = s(&icnn8, &mcnn8, nil, kT, &ecnn8)
+var sR3U0 = f("SubChannelId", &iOcse, nil, nil, ks, &eR3U0)
+var svMyW = f("MembershipCount", &iQX9Z, nil, nil, ki, &evMyW)
+var sQW0r = s(&iQW0r, &mQW0r, nil, kL, &eQW0r)
+var soS69 = f("member", &icnn8, &mcnn8, nil, kT, &eoS69)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, &t53, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, &t53, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, &t54, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, &t53, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, &t54, ks, &eH8rv)
+var sdhjO = s(&idhjO, &mdhjO, nil, kT, &edhjO)
+var sJTGK = f("MemberArn", &i6CTu, nil, nil, ks, &eJTGK)
+var sU1yW = s(&iU1yW, &mU1yW, nil, kL, &eU1yW)
+var sb1iz = f("member", &idhjO, &mdhjO, nil, kT, &eb1iz)
+var sxRFI = s(&ixRFI, nil, nil, ki, &exRFI)
+var sa63L = s(&ia63L, &ma63L, &t60, kT, &ea63L)
+var saAx9 = f("Code", &iqfQd, &mqfQd, nil, ke, &eaAx9)
+var sUpUB = f("Message", &iLdlk, nil, nil, ks, &eUpUB)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sQAZw = s(&iQAZw, &mQAZw, &t61, kT, &eQAZw)
+var s9xDa = f("Code", &iqfQd, &mqfQd, nil, ke, &e9xDa)
+var sTxLh = f("Message", &iLdlk, nil, nil, ks, &eTxLh)
+var skkOo = s(&ikkOo, nil, nil, ks, &ekkOo)
+var s8yd3 = s(&i8yd3, &m8yd3, nil, kT, &e8yd3)
+var s5Sgp = f("ChannelArn", &i6CTu, nil, &t62, ks, &e5Sgp)
+var sJCAk = f("ChannelFlowArn", &i6CTu, nil, nil, ks, &eJCAk)
+var sIFx4 = f("ChimeBearer", &i6CTu, nil, &t63, ks, &eIFx4)
+var s2vSo = s(&i2vSo, &m2vSo, nil, kT, &e2vSo)
+var spBln = f("ChannelArn", &i6CTu, nil, &t62, ks, &epBln)
+var sVaDM = f("Type", &iA735, &mA735, nil, ke, &eVaDM)
+var sOjZx = f("MemberArns", &iWGcT, &mWGcT, nil, kL, &eOjZx)
+var soyJ5 = f("ChimeBearer", &i6CTu, nil, &t63, ks, &eoyJ5)
+var s0ais = f("SubChannelId", &iOcse, nil, nil, ks, &e0ais)
+var sMjRJ = s(&iMjRJ, &mMjRJ, nil, kT, &eMjRJ)
+var sNrVE = f("BatchChannelMemberships", &iAQXd, &mAQXd, nil, kT, &eNrVE)
+var sPFTd = f("Errors", &idLAa, &mdLAa, nil, kL, &ePFTd)
+var srKB8 = s(&irKB8, &mrKB8, nil, kT, &erKB8)
+var sAbyF = f("CallbackId", &ihSRW, nil, nil, ks, &eAbyF)
+var sjLKl = f("ChannelArn", &i6CTu, nil, &t62, ks, &ejLKl)
+var sATTq = f("DeleteResource", &iVUlf, nil, nil, kz, &eATTq)
+var sHFSL = f("ChannelMessage", &iukwT, &mukwT, nil, kT, &eHFSL)
+var sFbow = s(&iFbow, &mFbow, nil, kT, &eFbow)
+var stmaZ = f("ChannelArn", &i6CTu, nil, nil, ks, &etmaZ)
+var s9dWP = f("CallbackId", &ihSRW, nil, nil, ks, &e9dWP)
+var sEAEH = s(&iEAEH, &mEAEH, nil, kT, &eEAEH)
+var skuot = f("ChannelArn", &i6CTu, nil, &t62, ks, &ekuot)
+var sXmDf = f("MemberArn", &i6CTu, nil, nil, ks, &eXmDf)
+var shDMX = f("ChimeBearer", &i6CTu, nil, &t63, ks, &ehDMX)
+var sMihg = s(&iMihg, &mMihg, nil, kT, &eMihg)
+var sVmTU = f("ChannelArn", &i6CTu, nil, nil, ks, &eVmTU)
+var su8yM = f("Member", &iuNQb, &muNQb, nil, kT, &eu8yM)
+var stPtD = s(&itPtD, &mtPtD, nil, kT, &etPtD)
+var szLbt = f("AppInstanceArn", &i6CTu, nil, nil, ks, &ezLbt)
+var smk3Z = f("Processors", &iQSrJ, &mQSrJ, nil, kL, &emk3Z)
+var saEd1 = f("Name", &ijQUA, nil, &t53, ks, &eaEd1)
+var sm3h2 = f("Tags", &ivT8A, &mvT8A, nil, kL, &em3h2)
+var s8KAp = f("ClientRequestToken", &idzfO, nil, &t53, ks, &e8KAp)
+var s4Bq6 = s(&i4Bq6, &m4Bq6, nil, kT, &e4Bq6)
+var sY8re = f("ChannelFlowArn", &i6CTu, nil, nil, ks, &eY8re)
+var sWkiP = s(&iWkiP, &mWkiP, nil, kT, &eWkiP)
+var svKUT = f("AppInstanceArn", &i6CTu, nil, nil, ks, &evKUT)
+var s5bsP = f("Name", &ijQUA, nil, &t53, ks, &e5bsP)
+var sroA4 = f("Mode", &in3ut, &mn3ut, nil, ke, &eroA4)
+var syLQU = f("Privacy", &i0Hnh, &m0Hnh, nil, ke, &eyLQU)
+var srQN0 = f("Metadata", &iAobr, nil, &t53, ks, &erQN0)
+var suYoa = f("ClientRequestToken", &idzfO, nil, &t53, ks, &euYoa)
+var sYduS = f("Tags", &ivT8A, &mvT8A, nil, kL, &eYduS)
+var sROdq = f("ChimeBearer", &i6CTu, nil, &t63, ks, &eROdq)
+var sfUiE = f("ChannelId", &ilxnD, nil, &t53, ks, &efUiE)
+var sjrdN = f("MemberArns", &iZCvs, &mZCvs, nil, kL, &ejrdN)
+var sxO7H = f("ModeratorArns", &iYH8A, &mYH8A, nil, kL, &exO7H)
+var sL1KB = f("ElasticChannelConfiguration", &iIsws, &mIsws, nil, kT, &eL1KB)
+var s79Ap = f("ExpirationSettings", &idXGO, &mdXGO, nil, kT, &e79Ap)
+var sL8ve = s(&iL8ve, &mL8ve, nil, kT, &eL8ve)
+var sRWOT = f("ChannelArn", &i6CTu, nil, &t62, ks, &eRWOT)
+var soMWi = f("MemberArn", &i6CTu, nil, nil, ks, &eoMWi)
+var sMt4G = f("Type", &iA735, &mA735, nil, ke, &eMt4G)
+var sg4LU = f("ChimeBearer", &i6CTu, nil, &t63, ks, &eg4LU)
+var svb5A = f("SubChannelId", &iOcse, nil, nil, ks, &evb5A)
+var srTmP = s(&irTmP, &mrTmP, nil, kT, &erTmP)
+var sn9lO = f("ChannelArn", &i6CTu, nil, nil, ks, &en9lO)
+var sn1AO = f("Member", &iuNQb, &muNQb, nil, kT, &en1AO)
+var sf0Tc = f("SubChannelId", &iOcse, nil, nil, ks, &ef0Tc)
+var sxC9A = s(&ixC9A, &mxC9A, nil, kT, &exC9A)
+var s6RAM = f("ChannelArn", &i6CTu, nil, &t62, ks, &e6RAM)
+var scFFg = f("ChannelModeratorArn", &i6CTu, nil, nil, ks, &ecFFg)
+var soLOa = f("ChimeBearer", &i6CTu, nil, &t63, ks, &eoLOa)
+var spRKE = s(&ipRKE, &mpRKE, nil, kT, &epRKE)
+var sneeT = f("ChannelArn", &i6CTu, nil, nil, ks, &eneeT)
+var s7pOy = f("ChannelModerator", &iuNQb, &muNQb, nil, kT, &e7pOy)
+var sZHE2 = s(&iZHE2, &mZHE2, nil, kT, &eZHE2)
+var sXjvm = f("ChannelArn", &i6CTu, nil, nil, ks, &eXjvm)
+var srMMT = s(&irMMT, &mrMMT, nil, kT, &erMMT)
+var sDOr0 = f("ChannelArn", &i6CTu, nil, &t62, ks, &eDOr0)
+var sKyvz = f("MemberArn", &i6CTu, nil, &t62, ks, &eKyvz)
+var sjWff = f("ChimeBearer", &i6CTu, nil, &t63, ks, &ejWff)
+var s0fWI = s(&i0fWI, &m0fWI, nil, kT, &e0fWI)
+var sVyHX = f("ChannelFlowArn", &i6CTu, nil, &t62, ks, &eVyHX)
+var sxNKM = s(&ixNKM, &mxNKM, nil, kT, &exNKM)
+var sCrQ2 = f("ChannelArn", &i6CTu, nil, &t62, ks, &eCrQ2)
+var s8RqJ = f("ChimeBearer", &i6CTu, nil, &t63, ks, &e8RqJ)
+var ss5su = s(&is5su, &ms5su, nil, kT, &es5su)
+var sJMYp = f("ChannelArn", &i6CTu, nil, &t62, ks, &eJMYp)
+var sr701 = f("MemberArn", &i6CTu, nil, &t62, ks, &er701)
+var soK9A = f("ChimeBearer", &i6CTu, nil, &t63, ks, &eoK9A)
+var sVTur = f("SubChannelId", &iOcse, nil, &t64, ks, &eVTur)
+var stWqo = s(&itWqo, &mtWqo, nil, kT, &etWqo)
+var sLW67 = f("ChannelArn", &i6CTu, nil, &t62, ks, &eLW67)
+var syLhH = f("MessageId", &i52jg, nil, &t62, ks, &eyLhH)
+var sIyAK = f("ChimeBearer", &i6CTu, nil, &t63, ks, &eIyAK)
+var sfU64 = f("SubChannelId", &iOcse, nil, &t64, ks, &efU64)
+var squkb = s(&iqukb, &mqukb, nil, kT, &equkb)
+var swIBY = f("ChannelArn", &i6CTu, nil, &t62, ks, &ewIBY)
+var sSWZA = f("ChannelModeratorArn", &i6CTu, nil, &t62, ks, &eSWZA)
+var sm19C = f("ChimeBearer", &i6CTu, nil, &t63, ks, &em19C)
+var sRN0I = s(&iRN0I, &mRN0I, nil, kT, &eRN0I)
+var sLCpO = f("AppInstanceArn", &i6CTu, nil, &t62, ks, &eLCpO)
+var s5gFK = s(&i5gFK, &m5gFK, nil, kT, &e5gFK)
+var sMAvr = f("ChannelArn", &i6CTu, nil, &t62, ks, &eMAvr)
+var sOB2o = f("MemberArn", &i6CTu, nil, &t62, ks, &eOB2o)
+var spoEB = f("ChimeBearer", &i6CTu, nil, &t63, ks, &epoEB)
+var saZwm = s(&iaZwm, &maZwm, nil, kT, &eaZwm)
+var sB5GA = f("ChannelBan", &ibHlu, &mbHlu, nil, kT, &eB5GA)
+var sbo9z = s(&ibo9z, &mbo9z, nil, kT, &ebo9z)
+var saWtj = f("ChannelFlowArn", &i6CTu, nil, &t62, ks, &eaWtj)
+var sHG7e = s(&iHG7e, &mHG7e, nil, kT, &eHG7e)
+var sshlr = f("ChannelFlow", &iBXuP, &mBXuP, nil, kT, &eshlr)
+var s1NeC = s(&i1NeC, &m1NeC, nil, kT, &e1NeC)
+var s9Njo = f("ChannelArn", &i6CTu, nil, &t62, ks, &e9Njo)
+var sulud = f("ChimeBearer", &i6CTu, nil, &t63, ks, &eulud)
+var suXZg = s(&iuXZg, &muXZg, nil, kT, &euXZg)
+var siMfu = f("ChannelArn", &i6CTu, nil, &t62, ks, &eiMfu)
+var stGJB = f("AppInstanceUserArn", &i6CTu, nil, &t65, ks, &etGJB)
+var sAUG5 = f("ChimeBearer", &i6CTu, nil, &t63, ks, &eAUG5)
+var sN0HL = s(&iN0HL, &mN0HL, nil, kT, &eN0HL)
+var sSLZv = f("ChannelMembership", &iZYBi, &mZYBi, nil, kT, &eSLZv)
+var s1EEW = s(&i1EEW, &m1EEW, nil, kT, &e1EEW)
+var sQyL4 = f("ChannelArn", &i6CTu, nil, &t62, ks, &eQyL4)
+var stbYl = f("MemberArn", &i6CTu, nil, &t62, ks, &etbYl)
+var slgkz = f("ChimeBearer", &i6CTu, nil, &t63, ks, &elgkz)
+var sAjHN = f("SubChannelId", &iOcse, nil, &t64, ks, &eAjHN)
+var s3i0g = s(&i3i0g, &m3i0g, nil, kT, &e3i0g)
+var sN7A1 = f("ChannelMembership", &izbbZ, &mzbbZ, nil, kT, &eN7A1)
+var sHYGY = s(&iHYGY, &mHYGY, nil, kT, &eHYGY)
+var sDSTE = f("ChannelArn", &i6CTu, nil, &t62, ks, &eDSTE)
+var sXldF = f("AppInstanceUserArn", &i6CTu, nil, &t65, ks, &eXldF)
+var s5yv8 = f("ChimeBearer", &i6CTu, nil, &t63, ks, &e5yv8)
+var swR9w = s(&iwR9w, &mwR9w, nil, kT, &ewR9w)
+var s5lET = f("Channel", &iQZWX, &mQZWX, nil, kT, &e5lET)
+var sjJ26 = s(&ijJ26, &mjJ26, nil, kT, &ejJ26)
+var svHYb = f("ChannelArn", &i6CTu, nil, &t62, ks, &evHYb)
+var soX2X = f("ChannelModeratorArn", &i6CTu, nil, &t62, ks, &eoX2X)
+var sYYFV = f("ChimeBearer", &i6CTu, nil, &t63, ks, &eYYFV)
+var s8gFW = s(&i8gFW, &m8gFW, nil, kT, &e8gFW)
+var sKsHL = f("ChannelModerator", &i006e, &m006e, nil, kT, &eKsHL)
+var stGnx = s(&itGnx, &mtGnx, nil, kT, &etGnx)
+var sJkJO = f("Channel", &imc8J, &mmc8J, nil, kT, &eJkJO)
+var sE3Wi = s(&iE3Wi, &mE3Wi, nil, kT, &eE3Wi)
+var s2x8h = f("ChannelArn", &i6CTu, nil, &t62, ks, &e2x8h)
+var sOjGV = f("ChannelFlowArn", &i6CTu, nil, &t62, ks, &eOjGV)
+var sQlds = f("ChimeBearer", &i6CTu, nil, &t63, ks, &eQlds)
+var stfdG = s(&itfdG, &mtfdG, nil, kT, &etfdG)
+var sraIt = f("ChannelArn", &i6CTu, nil, &t62, ks, &eraIt)
+var sUlXt = f("MemberArn", &i6CTu, nil, &t62, ks, &eUlXt)
+var shJ1v = f("ChimeBearer", &i6CTu, nil, &t63, ks, &ehJ1v)
+var sM4OR = s(&iM4OR, &mM4OR, nil, kT, &eM4OR)
+var so7KM = f("ChannelArn", &i6CTu, nil, nil, ks, &eo7KM)
+var s79Ok = f("Member", &iuNQb, &muNQb, nil, kT, &e79Ok)
+var sks7C = f("Preferences", &iZcuR, &mZcuR, nil, kT, &eks7C)
+var spLYu = s(&ipLYu, &mpLYu, nil, kT, &epLYu)
+var sHRGd = f("ChannelArn", &i6CTu, nil, &t62, ks, &eHRGd)
+var s1BQN = f("MessageId", &i52jg, nil, &t62, ks, &e1BQN)
+var sh8Or = f("ChimeBearer", &i6CTu, nil, &t63, ks, &eh8Or)
+var sWSWx = f("SubChannelId", &iOcse, nil, &t64, ks, &eWSWx)
+var sfvSq = s(&ifvSq, &mfvSq, nil, kT, &efvSq)
+var sf6LD = f("ChannelMessage", &iSBhF, &mSBhF, nil, kT, &ef6LD)
+var sYyis = s(&iYyis, &mYyis, nil, kT, &eYyis)
+var sSAwb = f("ChannelArn", &i6CTu, nil, &t62, ks, &eSAwb)
+var sV0Qn = f("MessageId", &i52jg, nil, &t62, ks, &eV0Qn)
+var sTQqJ = f("ChimeBearer", &i6CTu, nil, &t63, ks, &eTQqJ)
+var saH1T = f("SubChannelId", &iOcse, nil, &t64, ks, &eaH1T)
+var shdee = s(&ihdee, &mhdee, nil, kT, &ehdee)
+var s7Ml6 = f("Status", &iaxMG, &maxMG, nil, kT, &e7Ml6)
+var sVbAi = s(&iVbAi, &mVbAi, nil, kT, &eVbAi)
+var s0A39 = f("NetworkType", &iK960, &mK960, &t66, ke, &e0A39)
+var sJoHR = s(&iJoHR, &mJoHR, nil, kT, &eJoHR)
+var sFKss = f("Endpoint", &iVfsU, &mVfsU, nil, kT, &eFKss)
+var sw6zj = s(&iw6zj, &mw6zj, nil, kT, &ew6zj)
+var siXUa = f("AppInstanceArn", &i6CTu, nil, &t62, ks, &eiXUa)
+var s4J5N = s(&i4J5N, &m4J5N, nil, kT, &e4J5N)
+var sTZXB = f("StreamingConfigurations", &imMqR, &mmMqR, nil, kL, &eTZXB)
+var sHVuJ = s(&iHVuJ, &mHVuJ, nil, kT, &eHVuJ)
+var sv3Bb = f("ChannelArn", &i6CTu, nil, &t62, ks, &ev3Bb)
+var synr3 = f("MaxResults", &iXYwW, nil, &t67, ki, &eynr3)
+var sUOX4 = f("NextToken", &iEW8R, nil, &t68, ks, &eUOX4)
+var sHAZs = f("ChimeBearer", &i6CTu, nil, &t63, ks, &eHAZs)
+var syEbh = s(&iyEbh, &myEbh, nil, kT, &eyEbh)
+var silpw = f("ChannelArn", &i6CTu, nil, nil, ks, &eilpw)
+var sWxdx = f("NextToken", &iEW8R, nil, &t53, ks, &eWxdx)
+var s6JD4 = f("ChannelBans", &iR89D, &mR89D, nil, kL, &e6JD4)
+var szaQc = s(&izaQc, &mzaQc, nil, kT, &ezaQc)
+var sykGn = f("AppInstanceArn", &i6CTu, nil, &t69, ks, &eykGn)
+var sHnpQ = f("MaxResults", &iXYwW, nil, &t67, ki, &eHnpQ)
+var sGHBz = f("NextToken", &iEW8R, nil, &t68, ks, &eGHBz)
+var sT3Wu = s(&iT3Wu, &mT3Wu, nil, kT, &eT3Wu)
+var s0QC2 = f("ChannelFlows", &iy4Cq, &my4Cq, nil, kL, &e0QC2)
+var sgxTw = f("NextToken", &iEW8R, nil, &t53, ks, &egxTw)
+var swOf4 = s(&iwOf4, &mwOf4, nil, kT, &ewOf4)
+var slhs8 = f("AppInstanceUserArn", &i6CTu, nil, &t65, ks, &elhs8)
+var sjz98 = f("MaxResults", &iXYwW, nil, &t67, ki, &ejz98)
+var syxHt = f("NextToken", &iEW8R, nil, &t68, ks, &eyxHt)
+var s9zny = f("ChimeBearer", &i6CTu, nil, &t63, ks, &e9zny)
+var sR5MS = s(&iR5MS, &mR5MS, nil, kT, &eR5MS)
+var svIly = f("ChannelMemberships", &ifvgU, &mfvgU, nil, kL, &evIly)
+var sQUUQ = f("NextToken", &iEW8R, nil, &t53, ks, &eQUUQ)
+var sZja7 = s(&iZja7, &mZja7, nil, kT, &eZja7)
+var spJDI = f("ChannelArn", &i6CTu, nil, &t62, ks, &epJDI)
+var svNoR = f("Type", &iA735, &mA735, &t70, ke, &evNoR)
+var spvpC = f("MaxResults", &iXYwW, nil, &t67, ki, &epvpC)
+var stab6 = f("NextToken", &iEW8R, nil, &t68, ks, &etab6)
+var sl8wk = f("ChimeBearer", &i6CTu, nil, &t63, ks, &el8wk)
+var she4U = f("SubChannelId", &iOcse, nil, &t64, ks, &ehe4U)
+var sowDv = s(&iowDv, &mowDv, nil, kT, &eowDv)
+var smZ2Y = f("ChannelArn", &i6CTu, nil, nil, ks, &emZ2Y)
+var sDOMN = f("ChannelMemberships", &ibtt0, &mbtt0, nil, kL, &eDOMN)
+var sCpth = f("NextToken", &iEW8R, nil, &t53, ks, &eCpth)
+var su8GK = s(&iu8GK, &mu8GK, nil, kT, &eu8GK)
+var svLRd = f("ChannelArn", &i6CTu, nil, &t62, ks, &evLRd)
+var sjCom = f("SortOrder", &iUAS0, &mUAS0, &t71, ke, &ejCom)
+var s7N9n = f("NotBefore", &inIVj, nil, &t72, kt, &e7N9n)
+var svcwk = f("NotAfter", &inIVj, nil, &t73, kt, &evcwk)
+var s0zCY = f("MaxResults", &iXYwW, nil, &t67, ki, &e0zCY)
+var s9p06 = f("NextToken", &iEW8R, nil, &t68, ks, &e9p06)
+var sSmli = f("ChimeBearer", &i6CTu, nil, &t63, ks, &eSmli)
+var shaJe = f("SubChannelId", &iOcse, nil, &t64, ks, &ehaJe)
+var sVbud = s(&iVbud, &mVbud, nil, kT, &eVbud)
+var sc9r3 = f("ChannelArn", &i6CTu, nil, nil, ks, &ec9r3)
+var sd2na = f("NextToken", &iEW8R, nil, &t53, ks, &ed2na)
+var sh05o = f("ChannelMessages", &iwUQl, &mwUQl, nil, kL, &eh05o)
+var sekqj = f("SubChannelId", &iOcse, nil, nil, ks, &eekqj)
+var sYS2l = s(&iYS2l, &mYS2l, nil, kT, &eYS2l)
+var sMrdr = f("ChannelArn", &i6CTu, nil, &t62, ks, &eMrdr)
+var sQJpY = f("MaxResults", &iXYwW, nil, &t67, ki, &eQJpY)
+var sbFNQ = f("NextToken", &iEW8R, nil, &t68, ks, &ebFNQ)
+var sJ2mq = f("ChimeBearer", &i6CTu, nil, &t63, ks, &eJ2mq)
+var sygr9 = s(&iygr9, &mygr9, nil, kT, &eygr9)
+var sgJYK = f("ChannelArn", &i6CTu, nil, nil, ks, &egJYK)
+var sZrMB = f("NextToken", &iEW8R, nil, &t53, ks, &eZrMB)
+var sfwVw = f("ChannelModerators", &iNeQK, &mNeQK, nil, kL, &efwVw)
+var s4Tnm = s(&i4Tnm, &m4Tnm, nil, kT, &e4Tnm)
+var spuMh = f("ChannelFlowArn", &i6CTu, nil, &t74, ks, &epuMh)
+var se7f0 = f("MaxResults", &iXYwW, nil, &t67, ki, &ee7f0)
+var sTn3M = f("NextToken", &iEW8R, nil, &t68, ks, &eTn3M)
+var s8afQ = s(&i8afQ, &m8afQ, nil, kT, &e8afQ)
+var sj5HI = f("Channels", &iHnLm, &mHnLm, nil, kL, &ej5HI)
+var sIDZZ = f("NextToken", &iEW8R, nil, &t53, ks, &eIDZZ)
+var stQWf = s(&itQWf, &mtQWf, nil, kT, &etQWf)
+var sQfeW = f("AppInstanceArn", &i6CTu, nil, &t69, ks, &eQfeW)
+var sM4Hz = f("Privacy", &i0Hnh, &m0Hnh, &t75, ke, &eM4Hz)
+var ssb5f = f("MaxResults", &iXYwW, nil, &t67, ki, &esb5f)
+var sbaQs = f("NextToken", &iEW8R, nil, &t68, ks, &ebaQs)
+var sqzdt = f("ChimeBearer", &i6CTu, nil, &t63, ks, &eqzdt)
+var sycnB = s(&iycnB, &mycnB, nil, kT, &eycnB)
+var sfzdc = f("AppInstanceUserArn", &i6CTu, nil, &t65, ks, &efzdc)
+var srw6x = f("MaxResults", &iXYwW, nil, &t67, ki, &erw6x)
+var sIKSt = f("NextToken", &iEW8R, nil, &t68, ks, &eIKSt)
+var s46CI = f("ChimeBearer", &i6CTu, nil, &t63, ks, &e46CI)
+var s53aQ = s(&i53aQ, &m53aQ, nil, kT, &e53aQ)
+var szZZm = f("Channels", &inZ0D, &mnZ0D, nil, kL, &ezZZm)
+var s5FT3 = f("NextToken", &iEW8R, nil, &t53, ks, &e5FT3)
+var szPjx = s(&izPjx, &mzPjx, nil, kT, &ezPjx)
+var sBayB = f("Channels", &i49wG, &m49wG, nil, kL, &eBayB)
+var sFW94 = f("NextToken", &iEW8R, nil, &t53, ks, &eFW94)
+var sc66T = s(&ic66T, &mc66T, nil, kT, &ec66T)
+var s98TN = f("ChannelArn", &i6CTu, nil, &t62, ks, &e98TN)
+var sxuZb = f("ChimeBearer", &i6CTu, nil, &t63, ks, &exuZb)
+var sFXtM = f("MaxResults", &iXYwW, nil, &t67, ki, &eFXtM)
+var sQF3E = f("NextToken", &iEW8R, nil, &t68, ks, &eQF3E)
+var svFIY = s(&ivFIY, &mvFIY, nil, kT, &evFIY)
+var s6Ihx = f("ChannelArn", &i6CTu, nil, nil, ks, &e6Ihx)
+var sC7fA = f("SubChannels", &iQW0r, &mQW0r, nil, kL, &eC7fA)
+var sCFOm = f("NextToken", &iEW8R, nil, &t53, ks, &eCFOm)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sDOAh = f("ResourceARN", &i6CTu, nil, &t76, ks, &eDOAh)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var sdHRv = s(&idHRv, &mdHRv, nil, kT, &edHRv)
+var sa7OW = f("ChannelArn", &i6CTu, nil, &t62, ks, &ea7OW)
+var s3Da0 = f("ChimeBearer", &i6CTu, nil, &t63, ks, &e3Da0)
+var sS0JT = f("ExpirationSettings", &idXGO, &mdXGO, nil, kT, &eS0JT)
+var st8bt = s(&it8bt, &mt8bt, nil, kT, &et8bt)
+var sE0C7 = f("ChannelArn", &i6CTu, nil, nil, ks, &eE0C7)
+var sdz5e = f("ExpirationSettings", &idXGO, &mdXGO, nil, kT, &edz5e)
+var s8lBm = s(&i8lBm, &m8lBm, nil, kT, &e8lBm)
+var sQbky = f("ChannelArn", &i6CTu, nil, &t62, ks, &eQbky)
+var sR4pU = f("MemberArn", &i6CTu, nil, &t62, ks, &eR4pU)
+var sMSUS = f("ChimeBearer", &i6CTu, nil, &t63, ks, &eMSUS)
+var sEsss = f("Preferences", &iZcuR, &mZcuR, nil, kT, &eEsss)
+var sTA8c = s(&iTA8c, &mTA8c, nil, kT, &eTA8c)
+var sqlYX = f("ChannelArn", &i6CTu, nil, nil, ks, &eqlYX)
+var sQZfz = f("Member", &iuNQb, &muNQb, nil, kT, &eQZfz)
+var sEhd8 = f("Preferences", &iZcuR, &mZcuR, nil, kT, &eEhd8)
+var shskr = s(&ihskr, &mhskr, nil, kT, &ehskr)
+var s6Fwx = f("AppInstanceArn", &i6CTu, nil, &t62, ks, &e6Fwx)
+var smMFn = f("StreamingConfigurations", &imMqR, &mmMqR, nil, kL, &emMFn)
+var s6mrW = s(&i6mrW, &m6mrW, nil, kT, &e6mrW)
+var s9r23 = f("StreamingConfigurations", &imMqR, &mmMqR, nil, kL, &e9r23)
+var siBKJ = s(&iiBKJ, &miBKJ, nil, kT, &eiBKJ)
+var sVeOT = f("ChannelArn", &i6CTu, nil, &t62, ks, &eVeOT)
+var s7Kwr = f("MessageId", &i52jg, nil, &t62, ks, &e7Kwr)
+var seF0r = f("ChimeBearer", &i6CTu, nil, &t63, ks, &eeF0r)
+var s0Ivl = f("SubChannelId", &iOcse, nil, nil, ks, &e0Ivl)
+var sGaKx = s(&iGaKx, &mGaKx, nil, kT, &eGaKx)
+var sa65X = f("ChannelArn", &i6CTu, nil, nil, ks, &ea65X)
+var saBQa = f("MessageId", &i52jg, nil, nil, ks, &eaBQa)
+var s7p93 = f("SubChannelId", &iOcse, nil, nil, ks, &e7p93)
+var s1qmA = s(&i1qmA, &m1qmA, nil, kT, &e1qmA)
+var ssT26 = f("ChimeBearer", &i6CTu, nil, &t63, ks, &esT26)
+var sPZ36 = f("Fields", &im1rF, &mm1rF, nil, kL, &ePZ36)
+var s9pZM = f("MaxResults", &iXYwW, nil, &t67, ki, &e9pZM)
+var sT3pa = f("NextToken", &iEW8R, nil, &t68, ks, &eT3pa)
+var sGwUc = s(&iGwUc, &mGwUc, nil, kT, &eGwUc)
+var s1lcE = f("Channels", &i49wG, &m49wG, nil, kL, &e1lcE)
+var smwYl = f("NextToken", &iEW8R, nil, &t53, ks, &emwYl)
+var sLYot = s(&iLYot, &mLYot, nil, kT, &eLYot)
+var sgMGH = f("ChannelArn", &i6CTu, nil, &t62, ks, &egMGH)
+var sXQCP = f("Content", &iubXj, nil, &t53, ks, &eXQCP)
+var swxHo = f("Type", &iWzwW, &mWzwW, nil, ke, &ewxHo)
+var sKkNy = f("Persistence", &i0C6N, &m0C6N, nil, ke, &eKkNy)
+var sBV79 = f("Metadata", &iAobr, nil, &t53, ks, &eBV79)
+var svxjl = f("ClientRequestToken", &idzfO, nil, &t53, ks, &evxjl)
+var sTtaF = f("ChimeBearer", &i6CTu, nil, &t63, ks, &eTtaF)
+var s4PeS = f("PushNotification", &irTrj, &mrTrj, nil, kT, &e4PeS)
+var sKexp = f("MessageAttributes", &iN5pn, &mN5pn, nil, kM, &eKexp)
+var sUoQs = f("SubChannelId", &iOcse, nil, nil, ks, &eUoQs)
+var s0rEs = f("ContentType", &iuBZk, nil, &t53, ks, &e0rEs)
+var sZXDS = f("Target", &iU1yW, &mU1yW, nil, kL, &eZXDS)
+var sBhNO = s(&iBhNO, &mBhNO, nil, kT, &eBhNO)
+var sfiHa = f("ChannelArn", &i6CTu, nil, nil, ks, &efiHa)
+var sj4OL = f("MessageId", &i52jg, nil, nil, ks, &ej4OL)
+var sO0lZ = f("Status", &iaxMG, &maxMG, nil, kT, &eO0lZ)
+var sLv8n = f("SubChannelId", &iOcse, nil, nil, ks, &eLv8n)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sdysU = f("ResourceARN", &i6CTu, nil, nil, ks, &edysU)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sELzD = f("ResourceARN", &i6CTu, nil, nil, ks, &eELzD)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sKyYn = s(&iKyYn, &mKyYn, nil, kT, &eKyYn)
+var s7xaJ = f("ChannelFlowArn", &i6CTu, nil, &t62, ks, &e7xaJ)
+var sZHbu = f("Processors", &iQSrJ, &mQSrJ, nil, kL, &eZHbu)
+var sCVcH = f("Name", &ijQUA, nil, &t53, ks, &eCVcH)
+var sGAZW = s(&iGAZW, &mGAZW, nil, kT, &eGAZW)
+var sLINh = f("ChannelFlowArn", &i6CTu, nil, nil, ks, &eLINh)
+var s3XIt = s(&i3XIt, &m3XIt, nil, kT, &e3XIt)
+var sBFnz = f("ChannelArn", &i6CTu, nil, &t62, ks, &eBFnz)
+var sRGbq = f("Name", &ijQUA, nil, &t53, ks, &eRGbq)
+var sG5Gt = f("Mode", &in3ut, &mn3ut, nil, ke, &eG5Gt)
+var sb3YN = f("Metadata", &iAobr, nil, &t53, ks, &eb3YN)
+var suR6B = f("ChimeBearer", &i6CTu, nil, &t63, ks, &euR6B)
+var sveXN = s(&iveXN, &mveXN, nil, kT, &eveXN)
+var swaWw = f("ChannelArn", &i6CTu, nil, &t62, ks, &ewaWw)
+var s491I = f("MessageId", &i52jg, nil, &t62, ks, &e491I)
+var sHqsa = f("Content", &iubXj, nil, &t53, ks, &eHqsa)
+var sCAHm = f("Metadata", &iAobr, nil, &t53, ks, &eCAHm)
+var sreL1 = f("ChimeBearer", &i6CTu, nil, &t63, ks, &ereL1)
+var seYJs = f("SubChannelId", &iOcse, nil, nil, ks, &eeYJs)
+var sFnl3 = f("ContentType", &iuBZk, nil, &t53, ks, &eFnl3)
+var sdlDs = s(&idlDs, &mdlDs, nil, kT, &edlDs)
+var s8gv5 = f("ChannelArn", &i6CTu, nil, nil, ks, &e8gv5)
+var s4gXP = f("MessageId", &i52jg, nil, nil, ks, &e4gXP)
+var s00yF = f("Status", &iaxMG, &maxMG, nil, kT, &e00yF)
+var shaC0 = f("SubChannelId", &iOcse, nil, nil, ks, &ehaC0)
+var s17Dc = s(&i17Dc, &m17Dc, nil, kT, &e17Dc)
+var sitxG = f("ChannelArn", &i6CTu, nil, nil, ks, &eitxG)
+var sR5aO = s(&iR5aO, &mR5aO, nil, kT, &eR5aO)
+var s8TRR = f("ChannelArn", &i6CTu, nil, &t62, ks, &e8TRR)
+var stB8i = f("ChimeBearer", &i6CTu, nil, &t63, ks, &etB8i)
+var sOcmu = s(&iOcmu, &mOcmu, nil, kT, &eOcmu)
+var sEb0B = f("ChannelArn", &i6CTu, nil, nil, ks, &eEb0B)
+
+var AssociateChannelFlow = &sejel
+
+var BatchCreateChannelMembership = &sAhdP
+
+var ChannelFlowCallback = &smJIi
+
+var CreateChannel = &sl2tk
+
+var CreateChannelBan = &s3hEQ
+
+var CreateChannelFlow = &szNaD
+
+var CreateChannelMembership = &stnNy
+
+var CreateChannelModerator = &srUch
+
+var DeleteChannel = &sNjYG
+
+var DeleteChannelBan = &sf6FH
+
+var DeleteChannelFlow = &stgPF
+
+var DeleteChannelMembership = &s3Pp0
+
+var DeleteChannelMessage = &sh7wp
+
+var DeleteChannelModerator = &sW1vg
+
+var DeleteMessagingStreamingConfigurations = &s98eK
+
+var DescribeChannel = &sYTRz
+
+var DescribeChannelBan = &sGNrt
+
+var DescribeChannelFlow = &sbQ7E
+
+var DescribeChannelMembership = &sBypc
+
+var DescribeChannelMembershipForAppInstanceUser = &syzYH
+
+var DescribeChannelModeratedByAppInstanceUser = &sZw2N
+
+var DescribeChannelModerator = &sJJCQ
+
+var DisassociateChannelFlow = &sxoW6
+
+var GetChannelMembershipPreferences = &sSeC2
+
+var GetChannelMessage = &sAKDV
+
+var GetChannelMessageStatus = &sQEXK
+
+var GetMessagingSessionEndpoint = &sf35d
+
+var GetMessagingStreamingConfigurations = &sHIi2
+
+var ListChannelBans = &sX45X
+
+var ListChannelFlows = &s0jBb
+
+var ListChannelMemberships = &s5nix
+
+var ListChannelMembershipsForAppInstanceUser = &sNyz4
+
+var ListChannelMessages = &sPcAi
+
+var ListChannelModerators = &saVXH
+
+var ListChannels = &s6PzG
+
+var ListChannelsAssociatedWithChannelFlow = &smuv1
+
+var ListChannelsModeratedByAppInstanceUser = &sxD9M
+
+var ListSubChannels = &s4AEK
+
+var ListTagsForResource = &sM9Sf
+
+var PutChannelExpirationSettings = &sQneh
+
+var PutChannelMembershipPreferences = &sTWjp
+
+var PutMessagingStreamingConfigurations = &s9B1I
+
+var RedactChannelMessage = &sHBWC
+
+var SearchChannels = &sCZkv
+
+var SendChannelMessage = &skgdK
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateChannel = &sY72D
+
+var UpdateChannelFlow = &stemD
+
+var UpdateChannelMessage = &sxcNx
+
+var UpdateChannelReadMarker = &s9sXp
+
+var _ChimeMessagingService = &saq49
+
+var AllowNotifications = &s3qpn
+var AllowNotifications_ALL = &sgC4u
+var AllowNotifications_NONE = &swhm1
+var AllowNotifications_FILTERED = &sgXOm
+
+var AppInstanceUserMembershipSummary = &sCBgr
+var AppInstanceUserMembershipSummary_Type = &soVh7
+var AppInstanceUserMembershipSummary_ReadMarkerTimestamp = &s3oYH
+var AppInstanceUserMembershipSummary_SubChannelId = &smXKF
+
+var BadRequestException = &sfMKj
+var BadRequestException_Code = &sj1zz
+var BadRequestException_Message = &sAEtf
+
+var BatchChannelMemberships = &sAQXd
+var BatchChannelMemberships_InvitedBy = &spahP
+var BatchChannelMemberships_Type = &sOWqD
+var BatchChannelMemberships_Members = &s2oyC
+var BatchChannelMemberships_ChannelArn = &svGhx
+var BatchChannelMemberships_SubChannelId = &s6gLf
+
+var BatchCreateChannelMembershipError = &sEwaP
+var BatchCreateChannelMembershipError_MemberArn = &s1B6q
+var BatchCreateChannelMembershipError_ErrorCode = &smhw7
+var BatchCreateChannelMembershipError_ErrorMessage = &sQ64p
+
+var _BatchCreateChannelMembershipErrors = &sdLAa
+var _BatchCreateChannelMembershipErrors_member = &sjZaU
+
+var _CallbackIdType = &shSRW
+
+var Channel = &smc8J
+var Channel_Name = &sWyfU
+var Channel_ChannelArn = &sTQk3
+var Channel_Mode = &sm6ay
+var Channel_Privacy = &sXzIr
+var Channel_Metadata = &s5Z7L
+var Channel_CreatedBy = &s8l23
+var Channel_CreatedTimestamp = &sHshm
+var Channel_LastMessageTimestamp = &sJzmt
+var Channel_LastUpdatedTimestamp = &s34KC
+var Channel_ChannelFlowArn = &skYxR
+var Channel_ElasticChannelConfiguration = &skZED
+var Channel_ExpirationSettings = &sobCw
+
+var ChannelAssociatedWithFlowSummary = &s9Sqq
+var ChannelAssociatedWithFlowSummary_Name = &sUEIy
+var ChannelAssociatedWithFlowSummary_ChannelArn = &s7li0
+var ChannelAssociatedWithFlowSummary_Mode = &sWmqT
+var ChannelAssociatedWithFlowSummary_Privacy = &scKQm
+var ChannelAssociatedWithFlowSummary_Metadata = &skAcq
+
+var _ChannelAssociatedWithFlowSummaryList = &sHnLm
+var _ChannelAssociatedWithFlowSummaryList_member = &somsI
+
+var ChannelBan = &sbHlu
+var ChannelBan_Member = &sIgWG
+var ChannelBan_ChannelArn = &sA5LQ
+var ChannelBan_CreatedTimestamp = &sDNI8
+var ChannelBan_CreatedBy = &s9rBk
+
+var ChannelBanSummary = &sBdKP
+var ChannelBanSummary_Member = &s4Fdx
+
+var _ChannelBanSummaryList = &sR89D
+var _ChannelBanSummaryList_member = &sgp1L
+
+var ChannelFlow = &sBXuP
+var ChannelFlow_ChannelFlowArn = &sAo9d
+var ChannelFlow_Processors = &sXFRl
+var ChannelFlow_Name = &s6sic
+var ChannelFlow_CreatedTimestamp = &snift
+var ChannelFlow_LastUpdatedTimestamp = &syAir
+
+var _ChannelFlowExecutionOrder = &sVXYy
+
+var ChannelFlowSummary = &sLlU2
+var ChannelFlowSummary_ChannelFlowArn = &scGk7
+var ChannelFlowSummary_Name = &sArNr
+var ChannelFlowSummary_Processors = &sWCxm
+
+var _ChannelFlowSummaryList = &sy4Cq
+var _ChannelFlowSummaryList_member = &syd44
+
+var _ChannelId = &slxnD
+
+var _ChannelMemberArns = &sZCvs
+var _ChannelMemberArns_member = &s8o7l
+
+var ChannelMembership = &szbbZ
+var ChannelMembership_InvitedBy = &sQfEE
+var ChannelMembership_Type = &sDveq
+var ChannelMembership_Member = &s0ZxC
+var ChannelMembership_ChannelArn = &sgHuy
+var ChannelMembership_CreatedTimestamp = &sz6rI
+var ChannelMembership_LastUpdatedTimestamp = &sGzkk
+var ChannelMembership_SubChannelId = &spunY
+
+var ChannelMembershipForAppInstanceUserSummary = &sZYBi
+var ChannelMembershipForAppInstanceUserSummary_ChannelSummary = &sO5pg
+var ChannelMembershipForAppInstanceUserSummary_AppInstanceUserMembershipSummary = &sDwU4
+
+var _ChannelMembershipForAppInstanceUserSummaryList = &sfvgU
+var _ChannelMembershipForAppInstanceUserSummaryList_member = &sf8Fd
+
+var ChannelMembershipPreferences = &sZcuR
+var ChannelMembershipPreferences_PushNotifications = &sMk7J
+
+var ChannelMembershipSummary = &sQM5t
+var ChannelMembershipSummary_Member = &sCPDl
+
+var _ChannelMembershipSummaryList = &sbtt0
+var _ChannelMembershipSummaryList_member = &sh3Bt
+
+var ChannelMembershipType = &sA735
+var ChannelMembershipType_DEFAULT = &s0HDe
+var ChannelMembershipType_HIDDEN = &sGomQ
+
+var ChannelMessage = &sSBhF
+var ChannelMessage_ChannelArn = &sMBZT
+var ChannelMessage_MessageId = &sBnSg
+var ChannelMessage_Content = &s4h6l
+var ChannelMessage_Metadata = &sKsgO
+var ChannelMessage_Type = &sSxQN
+var ChannelMessage_CreatedTimestamp = &sVinx
+var ChannelMessage_LastEditedTimestamp = &sQIxG
+var ChannelMessage_LastUpdatedTimestamp = &ssyQ8
+var ChannelMessage_Sender = &sIwf7
+var ChannelMessage_Redacted = &s8qeB
+var ChannelMessage_Persistence = &spNl2
+var ChannelMessage_Status = &sZR7F
+var ChannelMessage_MessageAttributes = &seMhq
+var ChannelMessage_SubChannelId = &syPvt
+var ChannelMessage_ContentType = &sKd2l
+var ChannelMessage_Target = &sgyrz
+
+var ChannelMessageCallback = &sukwT
+var ChannelMessageCallback_MessageId = &sFS6X
+var ChannelMessageCallback_Content = &snBSt
+var ChannelMessageCallback_Metadata = &sVbWb
+var ChannelMessageCallback_PushNotification = &s093o
+var ChannelMessageCallback_MessageAttributes = &staZG
+var ChannelMessageCallback_SubChannelId = &sEZWE
+var ChannelMessageCallback_ContentType = &sL5M1
+
+var ChannelMessagePersistenceType = &s0C6N
+var ChannelMessagePersistenceType_PERSISTENT = &sLkxK
+var ChannelMessagePersistenceType_NON_PERSISTENT = &sOMlg
+
+var ChannelMessageStatus = &sqvR8
+var ChannelMessageStatus_SENT = &sgsd7
+var ChannelMessageStatus_PENDING = &sWYyQ
+var ChannelMessageStatus_FAILED = &sRmKL
+var ChannelMessageStatus_DENIED = &sUhXb
+
+var ChannelMessageStatusStructure = &saxMG
+var ChannelMessageStatusStructure_Value = &soXP0
+var ChannelMessageStatusStructure_Detail = &sZYjp
+
+var ChannelMessageSummary = &spj6q
+var ChannelMessageSummary_MessageId = &sr6Q0
+var ChannelMessageSummary_Content = &setWY
+var ChannelMessageSummary_Metadata = &sTgwA
+var ChannelMessageSummary_Type = &s180d
+var ChannelMessageSummary_CreatedTimestamp = &srcBt
+var ChannelMessageSummary_LastUpdatedTimestamp = &swzZK
+var ChannelMessageSummary_LastEditedTimestamp = &sxeNs
+var ChannelMessageSummary_Sender = &sGWUM
+var ChannelMessageSummary_Redacted = &s1NAF
+var ChannelMessageSummary_Status = &sqW6F
+var ChannelMessageSummary_MessageAttributes = &s6JqJ
+var ChannelMessageSummary_ContentType = &sz8bG
+var ChannelMessageSummary_Target = &sl1rA
+
+var _ChannelMessageSummaryList = &swUQl
+var _ChannelMessageSummaryList_member = &sjTbZ
+
+var ChannelMessageType = &sWzwW
+var ChannelMessageType_STANDARD = &spHEk
+var ChannelMessageType_CONTROL = &sV8IP
+
+var ChannelMode = &sn3ut
+var ChannelMode_UNRESTRICTED = &sFFUk
+var ChannelMode_RESTRICTED = &s3rfv
+
+var ChannelModeratedByAppInstanceUserSummary = &sQZWX
+var ChannelModeratedByAppInstanceUserSummary_ChannelSummary = &sB5qs
+
+var _ChannelModeratedByAppInstanceUserSummaryList = &snZ0D
+var _ChannelModeratedByAppInstanceUserSummaryList_member = &s10Te
+
+var ChannelModerator = &s006e
+var ChannelModerator_Moderator = &sYZba
+var ChannelModerator_ChannelArn = &s70l0
+var ChannelModerator_CreatedTimestamp = &srKoG
+var ChannelModerator_CreatedBy = &shMvM
+
+var _ChannelModeratorArns = &sYH8A
+var _ChannelModeratorArns_member = &sJzoL
+
+var ChannelModeratorSummary = &sozCE
+var ChannelModeratorSummary_Moderator = &seNVb
+
+var _ChannelModeratorSummaryList = &sNeQK
+var _ChannelModeratorSummaryList_member = &sHnYG
+
+var ChannelPrivacy = &s0Hnh
+var ChannelPrivacy_PUBLIC = &s49W3
+var ChannelPrivacy_PRIVATE = &stvqi
+
+var ChannelSummary = &szm9q
+var ChannelSummary_Name = &sRjtk
+var ChannelSummary_ChannelArn = &sIDGA
+var ChannelSummary_Mode = &seHjQ
+var ChannelSummary_Privacy = &sGhv3
+var ChannelSummary_Metadata = &sQQto
+var ChannelSummary_LastMessageTimestamp = &s6VbC
+
+var _ChannelSummaryList = &s49wG
+var _ChannelSummaryList_member = &s9RTz
+
+var _ChimeArn = &s6CTu
+
+var _ClientRequestToken = &sdzfO
+
+var ConflictException = &srXRE
+var ConflictException_Code = &sc5iI
+var ConflictException_Message = &sNc7w
+
+var _Content = &sjuGU
+
+var _ContentType = &suBZk
+
+var ElasticChannelConfiguration = &sIsws
+var ElasticChannelConfiguration_MaximumSubChannels = &s5v4F
+var ElasticChannelConfiguration_TargetMembershipsPerSubChannel = &s0pTI
+var ElasticChannelConfiguration_MinimumMembershipPercentage = &syHwL
+
+var ErrorCode = &sqfQd
+var ErrorCode_BadRequest = &smEX4
+var ErrorCode_Conflict = &sLPuM
+var ErrorCode_Forbidden = &sC1GH
+var ErrorCode_NotFound = &sRC3z
+var ErrorCode_PreconditionFailed = &stBIt
+var ErrorCode_ResourceLimitExceeded = &sgsN3
+var ErrorCode_ServiceFailure = &skQwl
+var ErrorCode_AccessDenied = &swWiL
+var ErrorCode_ServiceUnavailable = &szvx5
+var ErrorCode_Throttled = &sq8Ab
+var ErrorCode_Throttling = &sfbtG
+var ErrorCode_Unauthorized = &ssHkg
+var ErrorCode_Unprocessable = &sYrOI
+var ErrorCode_VoiceConnectorGroupAssociationsExist = &s5QDY
+var ErrorCode_PhoneNumberAssociationsExist = &s9Mqg
+
+var ExpirationCriterion = &svZoR
+var ExpirationCriterion_CREATED_TIMESTAMP = &sd7jX
+var ExpirationCriterion_LAST_MESSAGE_TIMESTAMP = &sn0bo
+
+var _ExpirationDays = &sNMAy
+
+var ExpirationSettings = &sdXGO
+var ExpirationSettings_ExpirationDays = &sG4ZO
+var ExpirationSettings_ExpirationCriterion = &sQAoj
+
+var FallbackAction = &sPJDI
+var FallbackAction_CONTINUE = &sSBvc
+var FallbackAction_ABORT = &sQuiv
+
+var _FilterRule = &s9Og3
+
+var ForbiddenException = &sjwP3
+var ForbiddenException_Code = &sGhqy
+var ForbiddenException_Message = &soMT2
+
+var Identity = &suNQb
+var Identity_Arn = &scc4j
+var Identity_Name = &sG4aw
+
+var InvocationType = &sJtYz
+var InvocationType_ASYNC = &sumJ3
+
+var LambdaConfiguration = &scuVK
+var LambdaConfiguration_ResourceArn = &seWYL
+var LambdaConfiguration_InvocationType = &sfJWx
+
+var _LambdaFunctionArn = &sooAp
+
+var _MaximumSubChannels = &s50Hh
+
+var _MaxResults = &sXYwW
+
+var _MemberArns = &sWGcT
+var _MemberArns_member = &sW9Q2
+
+var _Members = &skozA
+var _Members_member = &sR8xN
+
+var _MembershipCount = &sQX9Z
+
+var _MessageAttributeMap = &sN5pn
+var _MessageAttributeMap_key = &sUvTj
+var _MessageAttributeMap_value = &szVml
+
+var _MessageAttributeName = &scDPI
+
+var _MessageAttributeStringValue = &sw4aY
+
+var _MessageAttributeStringValues = &saqGh
+var _MessageAttributeStringValues_member = &sS8sc
+
+var MessageAttributeValue = &sdk9r
+var MessageAttributeValue_StringValues = &sDztO
+
+var _MessageId = &s52jg
+
+var MessagingDataType = &s6Chi
+var MessagingDataType_Channel = &swvvn
+var MessagingDataType_ChannelMessage = &se0Nk
+
+var MessagingSessionEndpoint = &sVfsU
+var MessagingSessionEndpoint_Url = &sqhmT
+
+var _Metadata = &sAobr
+
+var _MinimumMembershipPercentage = &siJ5b
+
+var NetworkType = &sK960
+var NetworkType_IPV4_ONLY = &s9mrd
+var NetworkType_DUAL_STACK = &sqmZy
+
+var _NextToken = &sEW8R
+
+var _NonEmptyContent = &subXj
+
+var _NonEmptyResourceName = &sjQUA
+
+var _NonNullableBoolean = &sVUlf
+
+var NotFoundException = &soXX2
+var NotFoundException_Code = &sOIS2
+var NotFoundException_Message = &sXmQ2
+
+var Processor = &s4ugN
+var Processor_Name = &s3WQL
+var Processor_Configuration = &samLT
+var Processor_ExecutionOrder = &snlrI
+var Processor_FallbackAction = &sBcA5
+
+var ProcessorConfiguration = &s1DXy
+var ProcessorConfiguration_Lambda = &snCLe
+
+var _ProcessorList = &sQSrJ
+var _ProcessorList_member = &srU8x
+
+var _PushNotificationBody = &sT3uY
+
+var PushNotificationConfiguration = &srTrj
+var PushNotificationConfiguration_Title = &stj0n
+var PushNotificationConfiguration_Body = &s0vcU
+var PushNotificationConfiguration_Type = &sR9Cd
+
+var PushNotificationPreferences = &sTp6Y
+var PushNotificationPreferences_AllowNotifications = &sjxHw
+var PushNotificationPreferences_FilterRule = &sKBRv
+
+var _PushNotificationTitle = &sgSFZ
+
+var PushNotificationType = &sjxCe
+var PushNotificationType_DEFAULT = &sLbGX
+var PushNotificationType_VOIP = &s0VZE
+
+var ResourceLimitExceededException = &srvnm
+var ResourceLimitExceededException_Code = &srcDH
+var ResourceLimitExceededException_Message = &sEM4s
+
+var _ResourceName = &sSKtp
+
+var SearchField = &sZtDF
+var SearchField_Key = &ssZZT
+var SearchField_Values = &sTiiD
+var SearchField_Operator = &smd8Y
+
+var SearchFieldKey = &siJr0
+var SearchFieldKey_MEMBERS = &sle4c
+
+var SearchFieldOperator = &sVIKN
+var SearchFieldOperator_EQUALS = &sXH3P
+var SearchFieldOperator_INCLUDES = &sDMGg
+
+var _SearchFields = &sm1rF
+var _SearchFields_member = &sXsCe
+
+var _SearchFieldValue = &sPahz
+
+var _SearchFieldValues = &sa1Na
+var _SearchFieldValues_member = &slNue
+
+var ServiceFailureException = &sIBXE
+var ServiceFailureException_Code = &sipMz
+var ServiceFailureException_Message = &sakln
+
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_Code = &siIOT
+var ServiceUnavailableException_Message = &sdz7I
+
+var SortOrder = &sUAS0
+var SortOrder_ASCENDING = &s3j2g
+var SortOrder_DESCENDING = &sDAXC
+
+var _StatusDetail = &sCOjT
+
+var StreamingConfiguration = &sdVr8
+var StreamingConfiguration_DataType = &sRhGl
+var StreamingConfiguration_ResourceArn = &syggS
+
+var _StreamingConfigurationList = &smMqR
+var _StreamingConfigurationList_member = &sfKAc
+
+var _String = &sLdlk
+
+var _SubChannelId = &sOcse
+
+var SubChannelSummary = &scnn8
+var SubChannelSummary_SubChannelId = &sR3U0
+var SubChannelSummary_MembershipCount = &svMyW
+
+var _SubChannelSummaryList = &sQW0r
+var _SubChannelSummaryList_member = &soS69
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var Target = &sdhjO
+var Target_MemberArn = &sJTGK
+
+var _TargetList = &sU1yW
+var _TargetList_member = &sb1iz
+
+var _TargetMembershipsPerSubChannel = &sxRFI
+
+var ThrottledClientException = &sa63L
+var ThrottledClientException_Code = &saAx9
+var ThrottledClientException_Message = &sUpUB
+
+var _Timestamp = &snIVj
+
+var UnauthorizedClientException = &sQAZw
+var UnauthorizedClientException_Code = &s9xDa
+var UnauthorizedClientException_Message = &sTxLh
+
+var _UrlType = &skkOo
+
+var AssociateChannelFlowRequest = &s8yd3
+var AssociateChannelFlowRequest_ChannelArn = &s5Sgp
+var AssociateChannelFlowRequest_ChannelFlowArn = &sJCAk
+var AssociateChannelFlowRequest_ChimeBearer = &sIFx4
+
+var BatchCreateChannelMembershipRequest = &s2vSo
+var BatchCreateChannelMembershipRequest_ChannelArn = &spBln
+var BatchCreateChannelMembershipRequest_Type = &sVaDM
+var BatchCreateChannelMembershipRequest_MemberArns = &sOjZx
+var BatchCreateChannelMembershipRequest_ChimeBearer = &soyJ5
+var BatchCreateChannelMembershipRequest_SubChannelId = &s0ais
+
+var BatchCreateChannelMembershipResponse = &sMjRJ
+var BatchCreateChannelMembershipResponse_BatchChannelMemberships = &sNrVE
+var BatchCreateChannelMembershipResponse_Errors = &sPFTd
+
+var ChannelFlowCallbackRequest = &srKB8
+var ChannelFlowCallbackRequest_CallbackId = &sAbyF
+var ChannelFlowCallbackRequest_ChannelArn = &sjLKl
+var ChannelFlowCallbackRequest_DeleteResource = &sATTq
+var ChannelFlowCallbackRequest_ChannelMessage = &sHFSL
+
+var ChannelFlowCallbackResponse = &sFbow
+var ChannelFlowCallbackResponse_ChannelArn = &stmaZ
+var ChannelFlowCallbackResponse_CallbackId = &s9dWP
+
+var CreateChannelBanRequest = &sEAEH
+var CreateChannelBanRequest_ChannelArn = &skuot
+var CreateChannelBanRequest_MemberArn = &sXmDf
+var CreateChannelBanRequest_ChimeBearer = &shDMX
+
+var CreateChannelBanResponse = &sMihg
+var CreateChannelBanResponse_ChannelArn = &sVmTU
+var CreateChannelBanResponse_Member = &su8yM
+
+var CreateChannelFlowRequest = &stPtD
+var CreateChannelFlowRequest_AppInstanceArn = &szLbt
+var CreateChannelFlowRequest_Processors = &smk3Z
+var CreateChannelFlowRequest_Name = &saEd1
+var CreateChannelFlowRequest_Tags = &sm3h2
+var CreateChannelFlowRequest_ClientRequestToken = &s8KAp
+
+var CreateChannelFlowResponse = &s4Bq6
+var CreateChannelFlowResponse_ChannelFlowArn = &sY8re
+
+var CreateChannelRequest = &sWkiP
+var CreateChannelRequest_AppInstanceArn = &svKUT
+var CreateChannelRequest_Name = &s5bsP
+var CreateChannelRequest_Mode = &sroA4
+var CreateChannelRequest_Privacy = &syLQU
+var CreateChannelRequest_Metadata = &srQN0
+var CreateChannelRequest_ClientRequestToken = &suYoa
+var CreateChannelRequest_Tags = &sYduS
+var CreateChannelRequest_ChimeBearer = &sROdq
+var CreateChannelRequest_ChannelId = &sfUiE
+var CreateChannelRequest_MemberArns = &sjrdN
+var CreateChannelRequest_ModeratorArns = &sxO7H
+var CreateChannelRequest_ElasticChannelConfiguration = &sL1KB
+var CreateChannelRequest_ExpirationSettings = &s79Ap
+
+var CreateChannelMembershipRequest = &sL8ve
+var CreateChannelMembershipRequest_ChannelArn = &sRWOT
+var CreateChannelMembershipRequest_MemberArn = &soMWi
+var CreateChannelMembershipRequest_Type = &sMt4G
+var CreateChannelMembershipRequest_ChimeBearer = &sg4LU
+var CreateChannelMembershipRequest_SubChannelId = &svb5A
+
+var CreateChannelMembershipResponse = &srTmP
+var CreateChannelMembershipResponse_ChannelArn = &sn9lO
+var CreateChannelMembershipResponse_Member = &sn1AO
+var CreateChannelMembershipResponse_SubChannelId = &sf0Tc
+
+var CreateChannelModeratorRequest = &sxC9A
+var CreateChannelModeratorRequest_ChannelArn = &s6RAM
+var CreateChannelModeratorRequest_ChannelModeratorArn = &scFFg
+var CreateChannelModeratorRequest_ChimeBearer = &soLOa
+
+var CreateChannelModeratorResponse = &spRKE
+var CreateChannelModeratorResponse_ChannelArn = &sneeT
+var CreateChannelModeratorResponse_ChannelModerator = &s7pOy
+
+var CreateChannelResponse = &sZHE2
+var CreateChannelResponse_ChannelArn = &sXjvm
+
+var DeleteChannelBanRequest = &srMMT
+var DeleteChannelBanRequest_ChannelArn = &sDOr0
+var DeleteChannelBanRequest_MemberArn = &sKyvz
+var DeleteChannelBanRequest_ChimeBearer = &sjWff
+
+var DeleteChannelFlowRequest = &s0fWI
+var DeleteChannelFlowRequest_ChannelFlowArn = &sVyHX
+
+var DeleteChannelRequest = &sxNKM
+var DeleteChannelRequest_ChannelArn = &sCrQ2
+var DeleteChannelRequest_ChimeBearer = &s8RqJ
+
+var DeleteChannelMembershipRequest = &ss5su
+var DeleteChannelMembershipRequest_ChannelArn = &sJMYp
+var DeleteChannelMembershipRequest_MemberArn = &sr701
+var DeleteChannelMembershipRequest_ChimeBearer = &soK9A
+var DeleteChannelMembershipRequest_SubChannelId = &sVTur
+
+var DeleteChannelMessageRequest = &stWqo
+var DeleteChannelMessageRequest_ChannelArn = &sLW67
+var DeleteChannelMessageRequest_MessageId = &syLhH
+var DeleteChannelMessageRequest_ChimeBearer = &sIyAK
+var DeleteChannelMessageRequest_SubChannelId = &sfU64
+
+var DeleteChannelModeratorRequest = &squkb
+var DeleteChannelModeratorRequest_ChannelArn = &swIBY
+var DeleteChannelModeratorRequest_ChannelModeratorArn = &sSWZA
+var DeleteChannelModeratorRequest_ChimeBearer = &sm19C
+
+var DeleteMessagingStreamingConfigurationsRequest = &sRN0I
+var DeleteMessagingStreamingConfigurationsRequest_AppInstanceArn = &sLCpO
+
+var DescribeChannelBanRequest = &s5gFK
+var DescribeChannelBanRequest_ChannelArn = &sMAvr
+var DescribeChannelBanRequest_MemberArn = &sOB2o
+var DescribeChannelBanRequest_ChimeBearer = &spoEB
+
+var DescribeChannelBanResponse = &saZwm
+var DescribeChannelBanResponse_ChannelBan = &sB5GA
+
+var DescribeChannelFlowRequest = &sbo9z
+var DescribeChannelFlowRequest_ChannelFlowArn = &saWtj
+
+var DescribeChannelFlowResponse = &sHG7e
+var DescribeChannelFlowResponse_ChannelFlow = &sshlr
+
+var DescribeChannelRequest = &s1NeC
+var DescribeChannelRequest_ChannelArn = &s9Njo
+var DescribeChannelRequest_ChimeBearer = &sulud
+
+var DescribeChannelMembershipForAppInstanceUserRequest = &suXZg
+var DescribeChannelMembershipForAppInstanceUserRequest_ChannelArn = &siMfu
+var DescribeChannelMembershipForAppInstanceUserRequest_AppInstanceUserArn = &stGJB
+var DescribeChannelMembershipForAppInstanceUserRequest_ChimeBearer = &sAUG5
+
+var DescribeChannelMembershipForAppInstanceUserResponse = &sN0HL
+var DescribeChannelMembershipForAppInstanceUserResponse_ChannelMembership = &sSLZv
+
+var DescribeChannelMembershipRequest = &s1EEW
+var DescribeChannelMembershipRequest_ChannelArn = &sQyL4
+var DescribeChannelMembershipRequest_MemberArn = &stbYl
+var DescribeChannelMembershipRequest_ChimeBearer = &slgkz
+var DescribeChannelMembershipRequest_SubChannelId = &sAjHN
+
+var DescribeChannelMembershipResponse = &s3i0g
+var DescribeChannelMembershipResponse_ChannelMembership = &sN7A1
+
+var DescribeChannelModeratedByAppInstanceUserRequest = &sHYGY
+var DescribeChannelModeratedByAppInstanceUserRequest_ChannelArn = &sDSTE
+var DescribeChannelModeratedByAppInstanceUserRequest_AppInstanceUserArn = &sXldF
+var DescribeChannelModeratedByAppInstanceUserRequest_ChimeBearer = &s5yv8
+
+var DescribeChannelModeratedByAppInstanceUserResponse = &swR9w
+var DescribeChannelModeratedByAppInstanceUserResponse_Channel = &s5lET
+
+var DescribeChannelModeratorRequest = &sjJ26
+var DescribeChannelModeratorRequest_ChannelArn = &svHYb
+var DescribeChannelModeratorRequest_ChannelModeratorArn = &soX2X
+var DescribeChannelModeratorRequest_ChimeBearer = &sYYFV
+
+var DescribeChannelModeratorResponse = &s8gFW
+var DescribeChannelModeratorResponse_ChannelModerator = &sKsHL
+
+var DescribeChannelResponse = &stGnx
+var DescribeChannelResponse_Channel = &sJkJO
+
+var DisassociateChannelFlowRequest = &sE3Wi
+var DisassociateChannelFlowRequest_ChannelArn = &s2x8h
+var DisassociateChannelFlowRequest_ChannelFlowArn = &sOjGV
+var DisassociateChannelFlowRequest_ChimeBearer = &sQlds
+
+var GetChannelMembershipPreferencesRequest = &stfdG
+var GetChannelMembershipPreferencesRequest_ChannelArn = &sraIt
+var GetChannelMembershipPreferencesRequest_MemberArn = &sUlXt
+var GetChannelMembershipPreferencesRequest_ChimeBearer = &shJ1v
+
+var GetChannelMembershipPreferencesResponse = &sM4OR
+var GetChannelMembershipPreferencesResponse_ChannelArn = &so7KM
+var GetChannelMembershipPreferencesResponse_Member = &s79Ok
+var GetChannelMembershipPreferencesResponse_Preferences = &sks7C
+
+var GetChannelMessageRequest = &spLYu
+var GetChannelMessageRequest_ChannelArn = &sHRGd
+var GetChannelMessageRequest_MessageId = &s1BQN
+var GetChannelMessageRequest_ChimeBearer = &sh8Or
+var GetChannelMessageRequest_SubChannelId = &sWSWx
+
+var GetChannelMessageResponse = &sfvSq
+var GetChannelMessageResponse_ChannelMessage = &sf6LD
+
+var GetChannelMessageStatusRequest = &sYyis
+var GetChannelMessageStatusRequest_ChannelArn = &sSAwb
+var GetChannelMessageStatusRequest_MessageId = &sV0Qn
+var GetChannelMessageStatusRequest_ChimeBearer = &sTQqJ
+var GetChannelMessageStatusRequest_SubChannelId = &saH1T
+
+var GetChannelMessageStatusResponse = &shdee
+var GetChannelMessageStatusResponse_Status = &s7Ml6
+
+var GetMessagingSessionEndpointRequest = &sVbAi
+var GetMessagingSessionEndpointRequest_NetworkType = &s0A39
+
+var GetMessagingSessionEndpointResponse = &sJoHR
+var GetMessagingSessionEndpointResponse_Endpoint = &sFKss
+
+var GetMessagingStreamingConfigurationsRequest = &sw6zj
+var GetMessagingStreamingConfigurationsRequest_AppInstanceArn = &siXUa
+
+var GetMessagingStreamingConfigurationsResponse = &s4J5N
+var GetMessagingStreamingConfigurationsResponse_StreamingConfigurations = &sTZXB
+
+var ListChannelBansRequest = &sHVuJ
+var ListChannelBansRequest_ChannelArn = &sv3Bb
+var ListChannelBansRequest_MaxResults = &synr3
+var ListChannelBansRequest_NextToken = &sUOX4
+var ListChannelBansRequest_ChimeBearer = &sHAZs
+
+var ListChannelBansResponse = &syEbh
+var ListChannelBansResponse_ChannelArn = &silpw
+var ListChannelBansResponse_NextToken = &sWxdx
+var ListChannelBansResponse_ChannelBans = &s6JD4
+
+var ListChannelFlowsRequest = &szaQc
+var ListChannelFlowsRequest_AppInstanceArn = &sykGn
+var ListChannelFlowsRequest_MaxResults = &sHnpQ
+var ListChannelFlowsRequest_NextToken = &sGHBz
+
+var ListChannelFlowsResponse = &sT3Wu
+var ListChannelFlowsResponse_ChannelFlows = &s0QC2
+var ListChannelFlowsResponse_NextToken = &sgxTw
+
+var ListChannelMembershipsForAppInstanceUserRequest = &swOf4
+var ListChannelMembershipsForAppInstanceUserRequest_AppInstanceUserArn = &slhs8
+var ListChannelMembershipsForAppInstanceUserRequest_MaxResults = &sjz98
+var ListChannelMembershipsForAppInstanceUserRequest_NextToken = &syxHt
+var ListChannelMembershipsForAppInstanceUserRequest_ChimeBearer = &s9zny
+
+var ListChannelMembershipsForAppInstanceUserResponse = &sR5MS
+var ListChannelMembershipsForAppInstanceUserResponse_ChannelMemberships = &svIly
+var ListChannelMembershipsForAppInstanceUserResponse_NextToken = &sQUUQ
+
+var ListChannelMembershipsRequest = &sZja7
+var ListChannelMembershipsRequest_ChannelArn = &spJDI
+var ListChannelMembershipsRequest_Type = &svNoR
+var ListChannelMembershipsRequest_MaxResults = &spvpC
+var ListChannelMembershipsRequest_NextToken = &stab6
+var ListChannelMembershipsRequest_ChimeBearer = &sl8wk
+var ListChannelMembershipsRequest_SubChannelId = &she4U
+
+var ListChannelMembershipsResponse = &sowDv
+var ListChannelMembershipsResponse_ChannelArn = &smZ2Y
+var ListChannelMembershipsResponse_ChannelMemberships = &sDOMN
+var ListChannelMembershipsResponse_NextToken = &sCpth
+
+var ListChannelMessagesRequest = &su8GK
+var ListChannelMessagesRequest_ChannelArn = &svLRd
+var ListChannelMessagesRequest_SortOrder = &sjCom
+var ListChannelMessagesRequest_NotBefore = &s7N9n
+var ListChannelMessagesRequest_NotAfter = &svcwk
+var ListChannelMessagesRequest_MaxResults = &s0zCY
+var ListChannelMessagesRequest_NextToken = &s9p06
+var ListChannelMessagesRequest_ChimeBearer = &sSmli
+var ListChannelMessagesRequest_SubChannelId = &shaJe
+
+var ListChannelMessagesResponse = &sVbud
+var ListChannelMessagesResponse_ChannelArn = &sc9r3
+var ListChannelMessagesResponse_NextToken = &sd2na
+var ListChannelMessagesResponse_ChannelMessages = &sh05o
+var ListChannelMessagesResponse_SubChannelId = &sekqj
+
+var ListChannelModeratorsRequest = &sYS2l
+var ListChannelModeratorsRequest_ChannelArn = &sMrdr
+var ListChannelModeratorsRequest_MaxResults = &sQJpY
+var ListChannelModeratorsRequest_NextToken = &sbFNQ
+var ListChannelModeratorsRequest_ChimeBearer = &sJ2mq
+
+var ListChannelModeratorsResponse = &sygr9
+var ListChannelModeratorsResponse_ChannelArn = &sgJYK
+var ListChannelModeratorsResponse_NextToken = &sZrMB
+var ListChannelModeratorsResponse_ChannelModerators = &sfwVw
+
+var ListChannelsAssociatedWithChannelFlowRequest = &s4Tnm
+var ListChannelsAssociatedWithChannelFlowRequest_ChannelFlowArn = &spuMh
+var ListChannelsAssociatedWithChannelFlowRequest_MaxResults = &se7f0
+var ListChannelsAssociatedWithChannelFlowRequest_NextToken = &sTn3M
+
+var ListChannelsAssociatedWithChannelFlowResponse = &s8afQ
+var ListChannelsAssociatedWithChannelFlowResponse_Channels = &sj5HI
+var ListChannelsAssociatedWithChannelFlowResponse_NextToken = &sIDZZ
+
+var ListChannelsRequest = &stQWf
+var ListChannelsRequest_AppInstanceArn = &sQfeW
+var ListChannelsRequest_Privacy = &sM4Hz
+var ListChannelsRequest_MaxResults = &ssb5f
+var ListChannelsRequest_NextToken = &sbaQs
+var ListChannelsRequest_ChimeBearer = &sqzdt
+
+var ListChannelsModeratedByAppInstanceUserRequest = &sycnB
+var ListChannelsModeratedByAppInstanceUserRequest_AppInstanceUserArn = &sfzdc
+var ListChannelsModeratedByAppInstanceUserRequest_MaxResults = &srw6x
+var ListChannelsModeratedByAppInstanceUserRequest_NextToken = &sIKSt
+var ListChannelsModeratedByAppInstanceUserRequest_ChimeBearer = &s46CI
+
+var ListChannelsModeratedByAppInstanceUserResponse = &s53aQ
+var ListChannelsModeratedByAppInstanceUserResponse_Channels = &szZZm
+var ListChannelsModeratedByAppInstanceUserResponse_NextToken = &s5FT3
+
+var ListChannelsResponse = &szPjx
+var ListChannelsResponse_Channels = &sBayB
+var ListChannelsResponse_NextToken = &sFW94
+
+var ListSubChannelsRequest = &sc66T
+var ListSubChannelsRequest_ChannelArn = &s98TN
+var ListSubChannelsRequest_ChimeBearer = &sxuZb
+var ListSubChannelsRequest_MaxResults = &sFXtM
+var ListSubChannelsRequest_NextToken = &sQF3E
+
+var ListSubChannelsResponse = &svFIY
+var ListSubChannelsResponse_ChannelArn = &s6Ihx
+var ListSubChannelsResponse_SubChannels = &sC7fA
+var ListSubChannelsResponse_NextToken = &sCFOm
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceARN = &sDOAh
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var PutChannelExpirationSettingsRequest = &sdHRv
+var PutChannelExpirationSettingsRequest_ChannelArn = &sa7OW
+var PutChannelExpirationSettingsRequest_ChimeBearer = &s3Da0
+var PutChannelExpirationSettingsRequest_ExpirationSettings = &sS0JT
+
+var PutChannelExpirationSettingsResponse = &st8bt
+var PutChannelExpirationSettingsResponse_ChannelArn = &sE0C7
+var PutChannelExpirationSettingsResponse_ExpirationSettings = &sdz5e
+
+var PutChannelMembershipPreferencesRequest = &s8lBm
+var PutChannelMembershipPreferencesRequest_ChannelArn = &sQbky
+var PutChannelMembershipPreferencesRequest_MemberArn = &sR4pU
+var PutChannelMembershipPreferencesRequest_ChimeBearer = &sMSUS
+var PutChannelMembershipPreferencesRequest_Preferences = &sEsss
+
+var PutChannelMembershipPreferencesResponse = &sTA8c
+var PutChannelMembershipPreferencesResponse_ChannelArn = &sqlYX
+var PutChannelMembershipPreferencesResponse_Member = &sQZfz
+var PutChannelMembershipPreferencesResponse_Preferences = &sEhd8
+
+var PutMessagingStreamingConfigurationsRequest = &shskr
+var PutMessagingStreamingConfigurationsRequest_AppInstanceArn = &s6Fwx
+var PutMessagingStreamingConfigurationsRequest_StreamingConfigurations = &smMFn
+
+var PutMessagingStreamingConfigurationsResponse = &s6mrW
+var PutMessagingStreamingConfigurationsResponse_StreamingConfigurations = &s9r23
+
+var RedactChannelMessageRequest = &siBKJ
+var RedactChannelMessageRequest_ChannelArn = &sVeOT
+var RedactChannelMessageRequest_MessageId = &s7Kwr
+var RedactChannelMessageRequest_ChimeBearer = &seF0r
+var RedactChannelMessageRequest_SubChannelId = &s0Ivl
+
+var RedactChannelMessageResponse = &sGaKx
+var RedactChannelMessageResponse_ChannelArn = &sa65X
+var RedactChannelMessageResponse_MessageId = &saBQa
+var RedactChannelMessageResponse_SubChannelId = &s7p93
+
+var SearchChannelsRequest = &s1qmA
+var SearchChannelsRequest_ChimeBearer = &ssT26
+var SearchChannelsRequest_Fields = &sPZ36
+var SearchChannelsRequest_MaxResults = &s9pZM
+var SearchChannelsRequest_NextToken = &sT3pa
+
+var SearchChannelsResponse = &sGwUc
+var SearchChannelsResponse_Channels = &s1lcE
+var SearchChannelsResponse_NextToken = &smwYl
+
+var SendChannelMessageRequest = &sLYot
+var SendChannelMessageRequest_ChannelArn = &sgMGH
+var SendChannelMessageRequest_Content = &sXQCP
+var SendChannelMessageRequest_Type = &swxHo
+var SendChannelMessageRequest_Persistence = &sKkNy
+var SendChannelMessageRequest_Metadata = &sBV79
+var SendChannelMessageRequest_ClientRequestToken = &svxjl
+var SendChannelMessageRequest_ChimeBearer = &sTtaF
+var SendChannelMessageRequest_PushNotification = &s4PeS
+var SendChannelMessageRequest_MessageAttributes = &sKexp
+var SendChannelMessageRequest_SubChannelId = &sUoQs
+var SendChannelMessageRequest_ContentType = &s0rEs
+var SendChannelMessageRequest_Target = &sZXDS
+
+var SendChannelMessageResponse = &sBhNO
+var SendChannelMessageResponse_ChannelArn = &sfiHa
+var SendChannelMessageResponse_MessageId = &sj4OL
+var SendChannelMessageResponse_Status = &sO0lZ
+var SendChannelMessageResponse_SubChannelId = &sLv8n
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceARN = &sdysU
+var TagResourceRequest_Tags = &seLaW
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceARN = &sELzD
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UpdateChannelFlowRequest = &sKyYn
+var UpdateChannelFlowRequest_ChannelFlowArn = &s7xaJ
+var UpdateChannelFlowRequest_Processors = &sZHbu
+var UpdateChannelFlowRequest_Name = &sCVcH
+
+var UpdateChannelFlowResponse = &sGAZW
+var UpdateChannelFlowResponse_ChannelFlowArn = &sLINh
+
+var UpdateChannelRequest = &s3XIt
+var UpdateChannelRequest_ChannelArn = &sBFnz
+var UpdateChannelRequest_Name = &sRGbq
+var UpdateChannelRequest_Mode = &sG5Gt
+var UpdateChannelRequest_Metadata = &sb3YN
+var UpdateChannelRequest_ChimeBearer = &suR6B
+
+var UpdateChannelMessageRequest = &sveXN
+var UpdateChannelMessageRequest_ChannelArn = &swaWw
+var UpdateChannelMessageRequest_MessageId = &s491I
+var UpdateChannelMessageRequest_Content = &sHqsa
+var UpdateChannelMessageRequest_Metadata = &sCAHm
+var UpdateChannelMessageRequest_ChimeBearer = &sreL1
+var UpdateChannelMessageRequest_SubChannelId = &seYJs
+var UpdateChannelMessageRequest_ContentType = &sFnl3
+
+var UpdateChannelMessageResponse = &sdlDs
+var UpdateChannelMessageResponse_ChannelArn = &s8gv5
+var UpdateChannelMessageResponse_MessageId = &s4gXP
+var UpdateChannelMessageResponse_Status = &s00yF
+var UpdateChannelMessageResponse_SubChannelId = &shaC0
+
+var UpdateChannelResponse = &s17Dc
+var UpdateChannelResponse_ChannelArn = &sitxG
+
+var UpdateChannelReadMarkerRequest = &sR5aO
+var UpdateChannelReadMarkerRequest_ChannelArn = &s8TRR
+var UpdateChannelReadMarkerRequest_ChimeBearer = &stB8i
+
+var UpdateChannelReadMarkerResponse = &sOcmu
+var UpdateChannelReadMarkerResponse_ChannelArn = &sEb0B
+
+var ChimeMessagingService = &smithy.ServiceSchema{Schema: &saq49, Version: "2021-05-15"}

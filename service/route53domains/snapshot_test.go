@@ -230,6 +230,18 @@ func TestCheckSnapshot_GetDomainDetail(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetDomainPrices(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetDomainPrices(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetDomainPrices")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetDomainSuggestions(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetDomainSuggestions(context.Background(), nil, func(o *Options) {
@@ -367,6 +379,18 @@ func TestCheckSnapshot_ResendOperationAuthorization(t *testing.T) {
 	_, err := svc.ResendOperationAuthorization(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ResendOperationAuthorization")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_RestoreDomain(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.RestoreDomain(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "RestoreDomain")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -637,6 +661,18 @@ func TestUpdateSnapshot_GetDomainDetail(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetDomainPrices(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetDomainPrices(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetDomainPrices")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetDomainSuggestions(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetDomainSuggestions(context.Background(), nil, func(o *Options) {
@@ -774,6 +810,18 @@ func TestUpdateSnapshot_ResendOperationAuthorization(t *testing.T) {
 	_, err := svc.ResendOperationAuthorization(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ResendOperationAuthorization")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_RestoreDomain(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.RestoreDomain(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "RestoreDomain")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

@@ -122,7 +122,9 @@ func (v *ListAgreementPaymentRequestsOutput) Serialize(s smithy.ShapeSerializer)
 }
 
 func (v *ListAgreementPaymentRequestsOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializePaymentRequestSummaryList(s, schemas.ListAgreementPaymentRequestsOutput_items, v.Items)
+	if v.Items != nil {
+		serializePaymentRequestSummaryList(s, schemas.ListAgreementPaymentRequestsOutput_items, v.Items)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListAgreementPaymentRequestsOutput_nextToken, *v.NextToken)
 	}
@@ -154,6 +156,9 @@ func (c *Client) addOperationListAgreementPaymentRequestsMiddlewares(stack *midd
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

@@ -73,9 +73,9 @@ type UpdateVocabularyInput struct {
 	// [IAM ARNs]: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html#identifiers-arns
 	DataAccessRoleArn *string
 
-	// Specifies the new encryption configuration for your custom vocabulary. The
-	// vocabulary artifacts are re-encrypted in place using the specified KMS key or
-	// with an AWS-owned key if a key is not supplied.
+	// Specifies the encryption configuration for your custom vocabulary. Your
+	// vocabulary artifacts are encrypted with the specified KMS key or with an Amazon
+	// Web Services owned key if a key is not supplied.
 	EncryptionConfiguration *types.EncryptionConfiguration
 
 	// Use this parameter if you want to update your custom vocabulary by including
@@ -125,7 +125,9 @@ func (v *UpdateVocabularyInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LanguageCode != "" {
 		s.WriteString(schemas.UpdateVocabularyRequest_LanguageCode, string(v.LanguageCode))
 	}
-	serializePhrases(s, schemas.UpdateVocabularyRequest_Phrases, v.Phrases)
+	if v.Phrases != nil {
+		serializePhrases(s, schemas.UpdateVocabularyRequest_Phrases, v.Phrases)
+	}
 	if v.VocabularyFileUri != nil {
 		s.WriteString(schemas.UpdateVocabularyRequest_VocabularyFileUri, *v.VocabularyFileUri)
 	}
@@ -220,6 +222,9 @@ func (c *Client) addOperationUpdateVocabularyMiddlewares(stack *middleware.Stack
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

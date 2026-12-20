@@ -903,6 +903,8 @@ type PhoneNumberType string
 const (
 	PhoneNumberTypeMobile   PhoneNumberType = "MOBILE"
 	PhoneNumberTypeLandline PhoneNumberType = "LANDLINE"
+	PhoneNumberTypeVoip     PhoneNumberType = "VOIP"
+	PhoneNumberTypePrepaid  PhoneNumberType = "PREPAID"
 	PhoneNumberTypeOther    PhoneNumberType = "OTHER"
 	PhoneNumberTypeInvalid  PhoneNumberType = "INVALID"
 )
@@ -915,6 +917,8 @@ func (PhoneNumberType) Values() []PhoneNumberType {
 	return []PhoneNumberType{
 		"MOBILE",
 		"LANDLINE",
+		"VOIP",
+		"PREPAID",
 		"OTHER",
 		"INVALID",
 	}
@@ -1294,6 +1298,7 @@ const (
 	RegistrationStatusProvisioning           RegistrationStatus = "PROVISIONING"
 	RegistrationStatusComplete               RegistrationStatus = "COMPLETE"
 	RegistrationStatusRequiresUpdates        RegistrationStatus = "REQUIRES_UPDATES"
+	RegistrationStatusArchived               RegistrationStatus = "ARCHIVED"
 	RegistrationStatusClosed                 RegistrationStatus = "CLOSED"
 	RegistrationStatusDeleted                RegistrationStatus = "DELETED"
 )
@@ -1312,6 +1317,7 @@ func (RegistrationStatus) Values() []RegistrationStatus {
 		"PROVISIONING",
 		"COMPLETE",
 		"REQUIRES_UPDATES",
+		"ARCHIVED",
 		"CLOSED",
 		"DELETED",
 	}
@@ -1369,6 +1375,7 @@ const (
 	RegistrationVersionStatusRevoked                RegistrationVersionStatus = "REVOKED"
 	RegistrationVersionStatusArchived               RegistrationVersionStatus = "ARCHIVED"
 	RegistrationVersionStatusRequiresOfflineReview  RegistrationVersionStatus = "REQUIRES_OFFLINE_REVIEW"
+	RegistrationVersionStatusPartiallyApproved      RegistrationVersionStatus = "PARTIALLY_APPROVED"
 )
 
 // Values returns all known values for RegistrationVersionStatus. Note that this
@@ -1388,6 +1395,7 @@ func (RegistrationVersionStatus) Values() []RegistrationVersionStatus {
 		"REVOKED",
 		"ARCHIVED",
 		"REQUIRES_OFFLINE_REVIEW",
+		"PARTIALLY_APPROVED",
 	}
 }
 

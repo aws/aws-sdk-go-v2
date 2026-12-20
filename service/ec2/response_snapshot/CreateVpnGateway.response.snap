@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CreateVpnGatewayResponse><vpnGateway><amazonSideAsn>1</amazonSideAsn><availabilityZone>__AvailabilityZone__</availabilityZone><state>pending</state><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet><type>ipsec.1</type><attachments><item><state>attaching</state><vpcId>__VpcId__</vpcId></item><item><state>attaching</state><vpcId>__VpcId__</vpcId></item></attachments><vpnGatewayId>__VpnGatewayId__</vpnGatewayId></vpnGateway></CreateVpnGatewayResponse>

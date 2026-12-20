@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"storageLensConfiguration":{"advancedMetricsCategories":["ActivityMetrics","ActivityMetrics"],"awsOrg":{"arn":"__Arn__"},"dataExport":{"cloudWatchMetrics":{"isEnabled":true},"s3BucketDestination":{"accountId":"__AccountId__","arn":"__Arn__","encryption":{"kmsKeyArn":"__KmsKeyArn__","sseAlgorithm":"AES256"},"format":"CSV","outputSchemaVersion":"V_1","prefix":"__Prefix__"},"storageLensTableDestination":{"encryption":{"kmsKeyArn":"__KmsKeyArn__","sseAlgorithm":"AES256"},"isEnabled":true}},"exclude":{"regions":["__Member__","__Member__"],"tableBuckets":["__Member__","__Member__"]},"id":"__Id__","include":{"regions":["__Member__","__Member__"],"tableBuckets":["__Member__","__Member__"]},"isEnabled":true,"storageLensArn":"__StorageLensArn__"}}

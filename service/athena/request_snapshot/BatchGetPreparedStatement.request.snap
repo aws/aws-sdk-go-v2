@@ -1,6 +1,5 @@
-POST /
+POST /workgroups/__WorkGroup__/batch-get-prepared-statements
 
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.BatchGetPreparedStatement
+Content-Type: application/json
 
-{"PreparedStatementNames":["__Member__","__Member__"],"WorkGroup":"__WorkGroup__"}
+{"PreparedStatementNames":["__Member__","__Member__"]}

@@ -5,7 +5,9 @@ package bedrockagentcore
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/bedrockagentcore/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/bedrockagentcore/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	"time"
 )
@@ -47,6 +49,15 @@ type StartBatchEvaluationInput struct {
 	// ignores the request, but does not return an error.
 	ClientToken *string
 
+	// The configuration for running the scenarios in a dataset against an agent
+	// before evaluating the resulting sessions. When you specify this field, the batch
+	// evaluation runs each scenario in the dataset against the agent. It then
+	// evaluates the sessions that the agent produces. You must also specify evaluators
+	// and a dataSourceConfig that uses cloudWatchLogs . Configure cloudWatchLogs with
+	// the service name and log groups that the agent uses for its traces. You can't
+	// specify insights or an onlineEvaluationConfigSource data source with this field.
+	DatasetExecutionConfig *types.DatasetExecutionConfig
+
 	// The description of the batch evaluation.
 	Description *string
 
@@ -73,6 +84,50 @@ type StartBatchEvaluationInput struct {
 	Tags map[string]string
 
 	noSmithyDocumentSerde
+}
+
+func (v *StartBatchEvaluationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StartBatchEvaluationRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StartBatchEvaluationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BatchEvaluationName != nil {
+		s.WriteString(schemas.StartBatchEvaluationRequest_batchEvaluationName, *v.BatchEvaluationName)
+	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.StartBatchEvaluationRequest_clientToken, *v.ClientToken)
+	}
+	if v.DataSourceConfig != nil {
+		serializeDataSourceConfig(s, schemas.StartBatchEvaluationRequest_dataSourceConfig, v.DataSourceConfig)
+	}
+	if v.DatasetExecutionConfig != nil {
+		s.WriteStruct(schemas.StartBatchEvaluationRequest_datasetExecutionConfig)
+		v.DatasetExecutionConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.StartBatchEvaluationRequest_description, *v.Description)
+	}
+	if v.EvaluationMetadata != nil {
+		serializeEvaluationMetadata(s, schemas.StartBatchEvaluationRequest_evaluationMetadata, v.EvaluationMetadata)
+	}
+	if v.Evaluators != nil {
+		serializeEvaluatorList(s, schemas.StartBatchEvaluationRequest_evaluators, v.Evaluators)
+	}
+	if v.Insights != nil {
+		serializeInsightList(s, schemas.StartBatchEvaluationRequest_insights, v.Insights)
+	}
+	if v.KmsKeyArn != nil {
+		s.WriteString(schemas.StartBatchEvaluationRequest_kmsKeyArn, *v.KmsKeyArn)
+	}
+	if v.OutputConfig != nil {
+		serializeOutputConfig(s, schemas.StartBatchEvaluationRequest_outputConfig, v.OutputConfig)
+	}
+	if v.Tags != nil {
+		serializeTagsMap(s, schemas.StartBatchEvaluationRequest_tags, v.Tags)
+	}
 }
 
 type StartBatchEvaluationOutput struct {
@@ -126,13 +181,92 @@ type StartBatchEvaluationOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *StartBatchEvaluationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StartBatchEvaluationResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StartBatchEvaluationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BatchEvaluationArn != nil {
+		s.WriteString(schemas.StartBatchEvaluationResponse_batchEvaluationArn, *v.BatchEvaluationArn)
+	}
+	if v.BatchEvaluationId != nil {
+		s.WriteString(schemas.StartBatchEvaluationResponse_batchEvaluationId, *v.BatchEvaluationId)
+	}
+	if v.BatchEvaluationName != nil {
+		s.WriteString(schemas.StartBatchEvaluationResponse_batchEvaluationName, *v.BatchEvaluationName)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.StartBatchEvaluationResponse_createdAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.StartBatchEvaluationResponse_description, *v.Description)
+	}
+	if v.Evaluators != nil {
+		serializeEvaluatorList(s, schemas.StartBatchEvaluationResponse_evaluators, v.Evaluators)
+	}
+	if v.Insights != nil {
+		serializeInsightList(s, schemas.StartBatchEvaluationResponse_insights, v.Insights)
+	}
+	if v.KmsKeyArn != nil {
+		s.WriteString(schemas.StartBatchEvaluationResponse_kmsKeyArn, *v.KmsKeyArn)
+	}
+	if v.OutputConfig != nil {
+		serializeOutputConfig(s, schemas.StartBatchEvaluationResponse_outputConfig, v.OutputConfig)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.StartBatchEvaluationResponse_status, string(v.Status))
+	}
+	if v.Tags != nil {
+		serializeTagsMap(s, schemas.StartBatchEvaluationResponse_tags, v.Tags)
+	}
+}
+func (v *StartBatchEvaluationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StartBatchEvaluationResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StartBatchEvaluationResponse_batchEvaluationArn:
+			v.BatchEvaluationArn = new(string)
+			return d.ReadString(schemas.StartBatchEvaluationResponse_batchEvaluationArn, v.BatchEvaluationArn)
+		case schemas.StartBatchEvaluationResponse_batchEvaluationId:
+			v.BatchEvaluationId = new(string)
+			return d.ReadString(schemas.StartBatchEvaluationResponse_batchEvaluationId, v.BatchEvaluationId)
+		case schemas.StartBatchEvaluationResponse_batchEvaluationName:
+			v.BatchEvaluationName = new(string)
+			return d.ReadString(schemas.StartBatchEvaluationResponse_batchEvaluationName, v.BatchEvaluationName)
+		case schemas.StartBatchEvaluationResponse_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.StartBatchEvaluationResponse_createdAt, v.CreatedAt)
+		case schemas.StartBatchEvaluationResponse_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.StartBatchEvaluationResponse_description, v.Description)
+		case schemas.StartBatchEvaluationResponse_evaluators:
+			return deserializeEvaluatorList(d, schemas.StartBatchEvaluationResponse_evaluators, &v.Evaluators)
+		case schemas.StartBatchEvaluationResponse_insights:
+			return deserializeInsightList(d, schemas.StartBatchEvaluationResponse_insights, &v.Insights)
+		case schemas.StartBatchEvaluationResponse_kmsKeyArn:
+			v.KmsKeyArn = new(string)
+			return d.ReadString(schemas.StartBatchEvaluationResponse_kmsKeyArn, v.KmsKeyArn)
+		case schemas.StartBatchEvaluationResponse_outputConfig:
+			return deserializeOutputConfig(d, schemas.StartBatchEvaluationResponse_outputConfig, &v.OutputConfig)
+		case schemas.StartBatchEvaluationResponse_status:
+			var ev string
+			if err := d.ReadString(schemas.StartBatchEvaluationResponse_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.BatchEvaluationStatus(ev)
+			return nil
+		case schemas.StartBatchEvaluationResponse_tags:
+			return deserializeTagsMap(d, schemas.StartBatchEvaluationResponse_tags, &v.Tags)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationStartBatchEvaluationMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpStartBatchEvaluation{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.StartBatchEvaluation, schemas.StartBatchEvaluationRequest, schemas.StartBatchEvaluationResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpStartBatchEvaluation{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.StartBatchEvaluation, schemas.StartBatchEvaluationRequest, schemas.StartBatchEvaluationResponse), output: &StartBatchEvaluationOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

@@ -111,7 +111,9 @@ func (v *ListPerformanceAnalysisReportsOutput) Serialize(s smithy.ShapeSerialize
 }
 
 func (v *ListPerformanceAnalysisReportsOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAnalysisReportSummaryList(s, schemas.ListPerformanceAnalysisReportsResponse_AnalysisReports, v.AnalysisReports)
+	if v.AnalysisReports != nil {
+		serializeAnalysisReportSummaryList(s, schemas.ListPerformanceAnalysisReportsResponse_AnalysisReports, v.AnalysisReports)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListPerformanceAnalysisReportsResponse_NextToken, *v.NextToken)
 	}
@@ -143,6 +145,9 @@ func (c *Client) addOperationListPerformanceAnalysisReportsMiddlewares(stack *mi
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

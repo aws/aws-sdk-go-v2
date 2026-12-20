@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<EnableSnapshotBlockPublicAccessResponse><state>block-all-sharing</state></EnableSnapshotBlockPublicAccessResponse>

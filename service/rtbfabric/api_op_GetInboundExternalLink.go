@@ -5,7 +5,9 @@ package rtbfabric
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/rtbfabric/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rtbfabric/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	smithytime "github.com/aws/smithy-go/time"
 	smithywaiter "github.com/aws/smithy-go/waiter"
@@ -43,6 +45,21 @@ type GetInboundExternalLinkInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetInboundExternalLinkInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetInboundExternalLinkRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetInboundExternalLinkInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.GatewayId != nil {
+		s.WriteString(schemas.GetInboundExternalLinkRequest_gatewayId, *v.GatewayId)
+	}
+	if v.LinkId != nil {
+		s.WriteString(schemas.GetInboundExternalLinkRequest_linkId, *v.LinkId)
+	}
+}
+
 type GetInboundExternalLinkOutput struct {
 
 	// The domain name.
@@ -74,8 +91,20 @@ type GetInboundExternalLinkOutput struct {
 	// The timestamp of when the inbound external link was created.
 	CreatedAt *time.Time
 
+	// The causes of the failure, such as a deleted subnet. Present only when the
+	// resource has failed.
+	ErrorDetails []types.ErrorDetail
+
 	// The configuration of flow modules.
 	FlowModules []types.ModuleConfiguration
+
+	// The link's active flows, in the form PutLinkFlows takes. Empty when the link
+	// has no modules, and absent when its modules were set with UpdateLinkModuleFlow.
+	Flows []types.Flow
+
+	// The link's concurrency token. Pass it to PutLinkFlows unchanged; it changes
+	// whenever the link does.
+	LockToken *string
 
 	// Settings for the application logs.
 	LogSettings *types.LinkLogSettings
@@ -96,13 +125,123 @@ type GetInboundExternalLinkOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetInboundExternalLinkOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetInboundExternalLinkResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetInboundExternalLinkOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Attributes != nil {
+		s.WriteStruct(schemas.GetInboundExternalLinkResponse_attributes)
+		v.Attributes.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ConnectivityType != "" {
+		s.WriteString(schemas.GetInboundExternalLinkResponse_connectivityType, string(v.ConnectivityType))
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.GetInboundExternalLinkResponse_createdAt, *v.CreatedAt)
+	}
+	if v.DomainName != nil {
+		s.WriteString(schemas.GetInboundExternalLinkResponse_domainName, *v.DomainName)
+	}
+	if v.ErrorDetails != nil {
+		serializeErrorDetails(s, schemas.GetInboundExternalLinkResponse_errorDetails, v.ErrorDetails)
+	}
+	if v.FlowModules != nil {
+		serializeModuleConfigurationList(s, schemas.GetInboundExternalLinkResponse_flowModules, v.FlowModules)
+	}
+	if v.Flows != nil {
+		serializeFlowList(s, schemas.GetInboundExternalLinkResponse_flows, v.Flows)
+	}
+	if v.GatewayId != nil {
+		s.WriteString(schemas.GetInboundExternalLinkResponse_gatewayId, *v.GatewayId)
+	}
+	if v.LinkId != nil {
+		s.WriteString(schemas.GetInboundExternalLinkResponse_linkId, *v.LinkId)
+	}
+	if v.LockToken != nil {
+		s.WriteString(schemas.GetInboundExternalLinkResponse_lockToken, *v.LockToken)
+	}
+	if v.LogSettings != nil {
+		s.WriteStruct(schemas.GetInboundExternalLinkResponse_logSettings)
+		v.LogSettings.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PendingFlowModules != nil {
+		serializeModuleConfigurationList(s, schemas.GetInboundExternalLinkResponse_pendingFlowModules, v.PendingFlowModules)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.GetInboundExternalLinkResponse_status, string(v.Status))
+	}
+	if v.Tags != nil {
+		serializeTagsMap(s, schemas.GetInboundExternalLinkResponse_tags, v.Tags)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.GetInboundExternalLinkResponse_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *GetInboundExternalLinkOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetInboundExternalLinkResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetInboundExternalLinkResponse_attributes:
+			v.Attributes = &types.LinkAttributes{}
+			return v.Attributes.Deserialize(d)
+		case schemas.GetInboundExternalLinkResponse_connectivityType:
+			var ev string
+			if err := d.ReadString(schemas.GetInboundExternalLinkResponse_connectivityType, &ev); err != nil {
+				return err
+			}
+			v.ConnectivityType = types.ConnectivityType(ev)
+			return nil
+		case schemas.GetInboundExternalLinkResponse_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetInboundExternalLinkResponse_createdAt, v.CreatedAt)
+		case schemas.GetInboundExternalLinkResponse_domainName:
+			v.DomainName = new(string)
+			return d.ReadString(schemas.GetInboundExternalLinkResponse_domainName, v.DomainName)
+		case schemas.GetInboundExternalLinkResponse_errorDetails:
+			return deserializeErrorDetails(d, schemas.GetInboundExternalLinkResponse_errorDetails, &v.ErrorDetails)
+		case schemas.GetInboundExternalLinkResponse_flowModules:
+			return deserializeModuleConfigurationList(d, schemas.GetInboundExternalLinkResponse_flowModules, &v.FlowModules)
+		case schemas.GetInboundExternalLinkResponse_flows:
+			return deserializeFlowList(d, schemas.GetInboundExternalLinkResponse_flows, &v.Flows)
+		case schemas.GetInboundExternalLinkResponse_gatewayId:
+			v.GatewayId = new(string)
+			return d.ReadString(schemas.GetInboundExternalLinkResponse_gatewayId, v.GatewayId)
+		case schemas.GetInboundExternalLinkResponse_linkId:
+			v.LinkId = new(string)
+			return d.ReadString(schemas.GetInboundExternalLinkResponse_linkId, v.LinkId)
+		case schemas.GetInboundExternalLinkResponse_lockToken:
+			v.LockToken = new(string)
+			return d.ReadString(schemas.GetInboundExternalLinkResponse_lockToken, v.LockToken)
+		case schemas.GetInboundExternalLinkResponse_logSettings:
+			v.LogSettings = &types.LinkLogSettings{}
+			return v.LogSettings.Deserialize(d)
+		case schemas.GetInboundExternalLinkResponse_pendingFlowModules:
+			return deserializeModuleConfigurationList(d, schemas.GetInboundExternalLinkResponse_pendingFlowModules, &v.PendingFlowModules)
+		case schemas.GetInboundExternalLinkResponse_status:
+			var ev string
+			if err := d.ReadString(schemas.GetInboundExternalLinkResponse_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.LinkStatus(ev)
+			return nil
+		case schemas.GetInboundExternalLinkResponse_tags:
+			return deserializeTagsMap(d, schemas.GetInboundExternalLinkResponse_tags, &v.Tags)
+		case schemas.GetInboundExternalLinkResponse_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetInboundExternalLinkResponse_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetInboundExternalLinkMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetInboundExternalLink{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetInboundExternalLink, schemas.GetInboundExternalLinkRequest, schemas.GetInboundExternalLinkResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetInboundExternalLink{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetInboundExternalLink, schemas.GetInboundExternalLinkRequest, schemas.GetInboundExternalLinkResponse), output: &GetInboundExternalLinkOutput{}}, middleware.After); err != nil {
 		return err
 	}
 
@@ -300,6 +439,16 @@ func (w *InboundExternalLinkActiveWaiter) WaitForOutput(ctx context.Context, par
 }
 
 func inboundExternalLinkActiveStateRetryable(ctx context.Context, input *GetInboundExternalLinkInput, output *GetInboundExternalLinkOutput, err error) (bool, error) {
+
+	if err == nil {
+		v1 := output.Status
+		expectedValue := "CREATE_FAILED"
+		var pathValue string
+		pathValue = string(v1)
+		if pathValue == expectedValue {
+			return false, fmt.Errorf("waiter state transitioned to Failure")
+		}
+	}
 
 	if err == nil {
 		v1 := output.Status
@@ -519,6 +668,16 @@ func (w *InboundExternalLinkDeletedWaiter) WaitForOutput(ctx context.Context, pa
 }
 
 func inboundExternalLinkDeletedStateRetryable(ctx context.Context, input *GetInboundExternalLinkInput, output *GetInboundExternalLinkOutput, err error) (bool, error) {
+
+	if err == nil {
+		v1 := output.Status
+		expectedValue := "DELETE_FAILED"
+		var pathValue string
+		pathValue = string(v1)
+		if pathValue == expectedValue {
+			return false, fmt.Errorf("waiter state transitioned to Failure")
+		}
+	}
 
 	if err == nil {
 		v1 := output.Status

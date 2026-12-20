@@ -4,4675 +4,3853 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CancelCapacityTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CancelCapacityTask",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/outposts/{OutpostIdentifier}/capacity/{CapacityTaskId}",
-	Code: 200})
-
-var CancelOrder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CancelOrder",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/orders/{OrderId}/cancel",
-	Code: 200})
-
-var CreateOrder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CreateOrder",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/orders",
-	Code: 200})
-
-var CreateOutpost = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CreateOutpost",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/outposts",
-	Code: 200})
-
-var CreatePrivateConnectivityConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CreatePrivateConnectivityConfig",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/outposts/{OutpostId}/privateConnectivity",
-	Code: 200})
-
-var CreateQuote = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CreateQuote",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/quotes",
-	Code: 200})
-
-var CreateRenewal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CreateRenewal",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/renewals",
-	Code: 200})
-
-var CreateSite = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CreateSite",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/sites",
-	Code: 200})
-
-var DeleteOutpost = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "DeleteOutpost",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/outposts/{OutpostId}",
-	Code: 200})
-
-var DeleteQuote = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "DeleteQuote",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/quotes/{QuoteIdentifier}",
-	Code: 200})
-
-var DeleteSite = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "DeleteSite",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/sites/{SiteId}",
-	Code: 200})
-
-var GetCapacityTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetCapacityTask",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/outposts/{OutpostIdentifier}/capacity/{CapacityTaskId}",
-	Code: 200})
-
-var GetCatalogItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetCatalogItem",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/catalog/item/{CatalogItemId}",
-	Code: 200})
-
-var GetConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetConnection",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/connections/{ConnectionId}",
-	Code: 200})
-
-var GetOrder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetOrder",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/orders/{OrderId}",
-	Code: 200})
-
-var GetOutpost = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetOutpost",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/outposts/{OutpostId}",
-	Code: 200})
-
-var GetOutpostBillingInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetOutpostBillingInformation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/outpost/{OutpostIdentifier}/billing-information",
-	Code: 200})
-
-var GetOutpostInstanceTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetOutpostInstanceTypes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/outposts/{OutpostId}/instanceTypes",
-	Code: 200})
-
-var GetOutpostSupportedInstanceTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetOutpostSupportedInstanceTypes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/outposts/{OutpostIdentifier}/supportedInstanceTypes",
-	Code: 200})
-
-var GetPrivateConnectivityConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetPrivateConnectivityConfig",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/outposts/{OutpostId}/privateConnectivity",
-	Code: 200})
-
-var GetQuote = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetQuote",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/quotes/{QuoteIdentifier}",
-	Code: 200})
-
-var GetRenewalPricing = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetRenewalPricing",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/outpost/{OutpostIdentifier}/renewal-pricing",
-	Code: 200})
-
-var GetSite = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetSite",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/sites/{SiteId}",
-	Code: 200})
-
-var GetSiteAddress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetSiteAddress",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/sites/{SiteId}/address",
-	Code: 200})
-
-var ListAssetInstances = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListAssetInstances",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/outposts/{OutpostIdentifier}/assetInstances",
-	Code: 200})
-
-var ListAssets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListAssets",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/outposts/{OutpostIdentifier}/assets",
-	Code: 200})
-
-var ListBlockingInstancesForCapacityTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListBlockingInstancesForCapacityTask",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/outposts/{OutpostIdentifier}/capacity/{CapacityTaskId}/blockingInstances",
-	Code: 200})
-
-var ListCapacityTasks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListCapacityTasks",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/capacity/tasks",
-	Code: 200})
-
-var ListCatalogItems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListCatalogItems",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/catalog/items",
-	Code: 200})
-
-var ListOrderableInstanceTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListOrderableInstanceTypes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/instanceTypes",
-	Code: 200})
-
-var ListOrders = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListOrders",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/list-orders",
-	Code: 200})
-
-var ListOutposts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListOutposts",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/outposts",
-	Code: 200})
-
-var ListQuotes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListQuotes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/quotes",
-	Code: 200})
-
-var ListSites = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListSites",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/sites",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200})
-
-var StartCapacityTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "StartCapacityTask",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/outposts/{OutpostIdentifier}/capacity",
-	Code: 200})
-
-var StartConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "StartConnection",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/connections",
-	Code: 200})
-
-var StartOutpostDecommission = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "StartOutpostDecommission",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/outposts/{OutpostIdentifier}/decommission",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200})
-
-var UpdateOutpost = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "UpdateOutpost",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/outposts/{OutpostId}",
-	Code: 200})
-
-var UpdateQuote = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "UpdateQuote",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/quotes/{QuoteIdentifier}",
-	Code: 200})
-
-var UpdateSite = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "UpdateSite",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/sites/{SiteId}",
-	Code: 200})
-
-var UpdateSiteAddress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "UpdateSiteAddress",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/sites/{SiteId}/address",
-	Code: 200})
-
-var UpdateSiteRackPhysicalProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "UpdateSiteRackPhysicalProperties",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/sites/{SiteId}/rackPhysicalProperties",
-	Code: 200})
-
-var _OutpostsOlafService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "OutpostsOlafService",
-}, smithy.ShapeTypeService, 0)
-
-var OutpostsOlafService = smithy.NewServiceSchema(_OutpostsOlafService, "2019-12-03")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_Message *smithy.Schema
-
-var _AccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "AccountId",
-}, smithy.ShapeTypeString, 0)
-
-var _AccountIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "AccountIdList",
-}, smithy.ShapeTypeList, 1)
-var _AccountIdList_member *smithy.Schema
-
-var Address = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "Address",
-}, smithy.ShapeTypeStructure, 11, &smithytraits.Sensitive{})
-var Address_ContactName *smithy.Schema
-
-var Address_ContactPhoneNumber *smithy.Schema
-
-var Address_AddressLine1 *smithy.Schema
-
-var Address_AddressLine2 *smithy.Schema
-
-var Address_AddressLine3 *smithy.Schema
-
-var Address_City *smithy.Schema
-
-var Address_StateOrRegion *smithy.Schema
-
-var Address_DistrictOrCounty *smithy.Schema
-
-var Address_PostalCode *smithy.Schema
-
-var Address_CountryCode *smithy.Schema
-
-var Address_Municipality *smithy.Schema
-
-var _AddressLine1 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "AddressLine1",
-}, smithy.ShapeTypeString, 0)
-
-var _AddressLine2 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "AddressLine2",
-}, smithy.ShapeTypeString, 0)
-
-var _AddressLine3 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "AddressLine3",
-}, smithy.ShapeTypeString, 0)
-
-var AddressType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "AddressType",
-}, smithy.ShapeTypeEnum, 2)
-var AddressType_SHIPPING_ADDRESS *smithy.Schema
-
-var AddressType_OPERATING_ADDRESS *smithy.Schema
-
-var _Arn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "Arn",
-}, smithy.ShapeTypeString, 0)
-
-var _AssetId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "AssetId",
-}, smithy.ShapeTypeString, 0)
-
-var _AssetIdInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "AssetIdInput",
-}, smithy.ShapeTypeString, 0)
-
-var _AssetIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "AssetIdList",
-}, smithy.ShapeTypeList, 1)
-var _AssetIdList_member *smithy.Schema
-
-var AssetInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "AssetInfo",
-}, smithy.ShapeTypeStructure, 5)
-var AssetInfo_AssetId *smithy.Schema
-
-var AssetInfo_RackId *smithy.Schema
-
-var AssetInfo_AssetType *smithy.Schema
-
-var AssetInfo_ComputeAttributes *smithy.Schema
-
-var AssetInfo_AssetLocation *smithy.Schema
-
-var AssetInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "AssetInstance",
-}, smithy.ShapeTypeStructure, 5)
-var AssetInstance_InstanceId *smithy.Schema
-
-var AssetInstance_InstanceType *smithy.Schema
-
-var AssetInstance_AssetId *smithy.Schema
-
-var AssetInstance_AccountId *smithy.Schema
-
-var AssetInstance_AwsServiceName *smithy.Schema
-
-var _AssetInstanceCapacityList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "AssetInstanceCapacityList",
-}, smithy.ShapeTypeList, 1)
-var _AssetInstanceCapacityList_member *smithy.Schema
-
-var _AssetInstanceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "AssetInstanceList",
-}, smithy.ShapeTypeList, 1)
-var _AssetInstanceList_member *smithy.Schema
-
-var AssetInstanceTypeCapacity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "AssetInstanceTypeCapacity",
-}, smithy.ShapeTypeStructure, 2)
-var AssetInstanceTypeCapacity_InstanceType *smithy.Schema
-
-var AssetInstanceTypeCapacity_Count *smithy.Schema
-
-var _AssetListDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "AssetListDefinition",
-}, smithy.ShapeTypeList, 1)
-var _AssetListDefinition_member *smithy.Schema
-
-var AssetLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "AssetLocation",
-}, smithy.ShapeTypeStructure, 1)
-var AssetLocation_RackElevation *smithy.Schema
-
-var AssetState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "AssetState",
-}, smithy.ShapeTypeEnum, 4)
-var AssetState_ACTIVE *smithy.Schema
-
-var AssetState_RETIRING *smithy.Schema
-
-var AssetState_ISOLATED *smithy.Schema
-
-var AssetState_INSTALLING *smithy.Schema
-
-var AssetType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "AssetType",
-}, smithy.ShapeTypeEnum, 5)
-var AssetType_COMPUTE *smithy.Schema
-
-var AssetType_STORAGE *smithy.Schema
-
-var AssetType_POWERSHELF *smithy.Schema
-
-var AssetType_SWITCH *smithy.Schema
-
-var AssetType_NETWORKING *smithy.Schema
-
-var _AssetTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "AssetTypeList",
-}, smithy.ShapeTypeList, 1)
-var _AssetTypeList_member *smithy.Schema
-
-var _AutoFillIdempotencyToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "AutoFillIdempotencyToken",
-}, smithy.ShapeTypeString, 0)
-
-var _AvailabilityZone = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "AvailabilityZone",
-}, smithy.ShapeTypeString, 0)
-
-var _AvailabilityZoneId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "AvailabilityZoneId",
-}, smithy.ShapeTypeString, 0)
-
-var _AvailabilityZoneIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "AvailabilityZoneIdList",
-}, smithy.ShapeTypeList, 1)
-var _AvailabilityZoneIdList_member *smithy.Schema
-
-var _AvailabilityZoneList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "AvailabilityZoneList",
-}, smithy.ShapeTypeList, 1)
-var _AvailabilityZoneList_member *smithy.Schema
-
-var AWSServiceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "AWSServiceName",
-}, smithy.ShapeTypeEnum, 7)
-var AWSServiceName_AWS *smithy.Schema
-
-var AWSServiceName_EC2 *smithy.Schema
-
-var AWSServiceName_EKS *smithy.Schema
-
-var AWSServiceName_ELASTICACHE *smithy.Schema
-
-var AWSServiceName_ELB *smithy.Schema
-
-var AWSServiceName_RDS *smithy.Schema
-
-var AWSServiceName_ROUTE53 *smithy.Schema
-
-var _AWSServiceNameList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "AWSServiceNameList",
-}, smithy.ShapeTypeList, 1)
-var _AWSServiceNameList_member *smithy.Schema
-
-var BlockingInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "BlockingInstance",
-}, smithy.ShapeTypeStructure, 3)
-var BlockingInstance_InstanceId *smithy.Schema
-
-var BlockingInstance_AccountId *smithy.Schema
-
-var BlockingInstance_AwsServiceName *smithy.Schema
-
-var _BlockingInstancesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "BlockingInstancesList",
-}, smithy.ShapeTypeList, 1)
-var _BlockingInstancesList_member *smithy.Schema
-
-var BlockingResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "BlockingResourceType",
-}, smithy.ShapeTypeEnum, 7)
-var BlockingResourceType_EC2_INSTANCE *smithy.Schema
-
-var BlockingResourceType_OUTPOST_RAM_SHARE *smithy.Schema
-
-var BlockingResourceType_LGW_ROUTING_DOMAIN *smithy.Schema
-
-var BlockingResourceType_LGW_ROUTE_TABLE *smithy.Schema
-
-var BlockingResourceType_LGW_VIRTUAL_INTERFACE_GROUP *smithy.Schema
-
-var BlockingResourceType_OUTPOST_ORDER_CANCELLABLE *smithy.Schema
-
-var BlockingResourceType_OUTPOST_ORDER_INTERVENTION_REQUIRED *smithy.Schema
-
-var _BlockingResourceTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "BlockingResourceTypeList",
-}, smithy.ShapeTypeList, 1)
-var _BlockingResourceTypeList_member *smithy.Schema
-
-var CapacitySummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CapacitySummary",
-}, smithy.ShapeTypeStructure, 3)
-var CapacitySummary_ExistingCapacities *smithy.Schema
-
-var CapacitySummary_FinalCapacities *smithy.Schema
-
-var CapacitySummary_CapacityChange *smithy.Schema
-
-var CapacityTaskFailure = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CapacityTaskFailure",
-}, smithy.ShapeTypeStructure, 2)
-var CapacityTaskFailure_Reason *smithy.Schema
-
-var CapacityTaskFailure_Type *smithy.Schema
-
-var CapacityTaskFailureType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CapacityTaskFailureType",
-}, smithy.ShapeTypeEnum, 5)
-var CapacityTaskFailureType_UNSUPPORTED_CAPACITY_CONFIGURATION *smithy.Schema
-
-var CapacityTaskFailureType_UNEXPECTED_ASSET_STATE *smithy.Schema
-
-var CapacityTaskFailureType_BLOCKING_INSTANCES_NOT_EVACUATED *smithy.Schema
-
-var CapacityTaskFailureType_INTERNAL_SERVER_ERROR *smithy.Schema
-
-var CapacityTaskFailureType_RESOURCE_NOT_FOUND *smithy.Schema
-
-var _CapacityTaskId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CapacityTaskId",
-}, smithy.ShapeTypeString, 0)
-
-var _CapacityTaskList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CapacityTaskList",
-}, smithy.ShapeTypeList, 1)
-var _CapacityTaskList_member *smithy.Schema
-
-var CapacityTaskStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CapacityTaskStatus",
-}, smithy.ShapeTypeEnum, 7)
-var CapacityTaskStatus_REQUESTED *smithy.Schema
-
-var CapacityTaskStatus_IN_PROGRESS *smithy.Schema
-
-var CapacityTaskStatus_FAILED *smithy.Schema
-
-var CapacityTaskStatus_COMPLETED *smithy.Schema
-
-var CapacityTaskStatus_WAITING_FOR_EVACUATION *smithy.Schema
-
-var CapacityTaskStatus_CANCELLATION_IN_PROGRESS *smithy.Schema
-
-var CapacityTaskStatus_CANCELLED *smithy.Schema
-
-var _CapacityTaskStatusList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CapacityTaskStatusList",
-}, smithy.ShapeTypeList, 1)
-var _CapacityTaskStatusList_member *smithy.Schema
-
-var _CapacityTaskStatusReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CapacityTaskStatusReason",
-}, smithy.ShapeTypeString, 0)
-
-var CapacityTaskSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CapacityTaskSummary",
-}, smithy.ShapeTypeStructure, 8)
-var CapacityTaskSummary_CapacityTaskId *smithy.Schema
-
-var CapacityTaskSummary_OutpostId *smithy.Schema
-
-var CapacityTaskSummary_OrderId *smithy.Schema
-
-var CapacityTaskSummary_AssetId *smithy.Schema
-
-var CapacityTaskSummary_CapacityTaskStatus *smithy.Schema
-
-var CapacityTaskSummary_CreationDate *smithy.Schema
-
-var CapacityTaskSummary_CompletionDate *smithy.Schema
-
-var CapacityTaskSummary_LastModifiedDate *smithy.Schema
-
-var CatalogItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CatalogItem",
-}, smithy.ShapeTypeStructure, 8)
-var CatalogItem_CatalogItemId *smithy.Schema
-
-var CatalogItem_ItemStatus *smithy.Schema
-
-var CatalogItem_EC2Capacities *smithy.Schema
-
-var CatalogItem_PowerKva *smithy.Schema
-
-var CatalogItem_WeightLbs *smithy.Schema
-
-var CatalogItem_SupportedUplinkGbps *smithy.Schema
-
-var CatalogItem_SupportedStorage *smithy.Schema
-
-var CatalogItem_RackScalingType *smithy.Schema
-
-var CatalogItemClass = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CatalogItemClass",
-}, smithy.ShapeTypeEnum, 2)
-var CatalogItemClass_RACK *smithy.Schema
-
-var CatalogItemClass_SERVER *smithy.Schema
-
-var _CatalogItemClassList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CatalogItemClassList",
-}, smithy.ShapeTypeList, 1)
-var _CatalogItemClassList_member *smithy.Schema
-
-var _CatalogItemListDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CatalogItemListDefinition",
-}, smithy.ShapeTypeList, 1)
-var _CatalogItemListDefinition_member *smithy.Schema
-
-var _CatalogItemPowerKva = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CatalogItemPowerKva",
-}, smithy.ShapeTypeFloat, 0)
-
-var CatalogItemStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CatalogItemStatus",
-}, smithy.ShapeTypeEnum, 2)
-var CatalogItemStatus_AVAILABLE *smithy.Schema
-
-var CatalogItemStatus_DISCONTINUED *smithy.Schema
-
-var _CatalogItemWeightLbs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CatalogItemWeightLbs",
-}, smithy.ShapeTypeInteger, 0)
-
-var _CIDR = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CIDR",
-}, smithy.ShapeTypeString, 0)
-
-var _CIDRList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CIDRList",
-}, smithy.ShapeTypeList, 1)
-var _CIDRList_member *smithy.Schema
-
-var _City = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "City",
-}, smithy.ShapeTypeString, 0)
-
-var _CityList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CityList",
-}, smithy.ShapeTypeList, 1)
-var _CityList_member *smithy.Schema
-
-var ComputeAssetState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ComputeAssetState",
-}, smithy.ShapeTypeEnum, 4)
-var ComputeAssetState_ACTIVE *smithy.Schema
-
-var ComputeAssetState_ISOLATED *smithy.Schema
-
-var ComputeAssetState_RETIRING *smithy.Schema
-
-var ComputeAssetState_INSTALLING *smithy.Schema
-
-var ComputeAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ComputeAttributes",
-}, smithy.ShapeTypeStructure, 5)
-var ComputeAttributes_HostId *smithy.Schema
-
-var ComputeAttributes_State *smithy.Schema
-
-var ComputeAttributes_InstanceFamilies *smithy.Schema
-
-var ComputeAttributes_InstanceTypeCapacities *smithy.Schema
-
-var ComputeAttributes_MaxVcpus *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 409})
-var ConflictException_Message *smithy.Schema
-
-var ConflictException_ResourceId *smithy.Schema
-
-var ConflictException_ResourceType *smithy.Schema
-
-var ConnectionDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ConnectionDetails",
-}, smithy.ShapeTypeStructure, 6)
-var ConnectionDetails_ClientPublicKey *smithy.Schema
-
-var ConnectionDetails_ServerPublicKey *smithy.Schema
-
-var ConnectionDetails_ServerEndpoint *smithy.Schema
-
-var ConnectionDetails_ClientTunnelAddress *smithy.Schema
-
-var ConnectionDetails_ServerTunnelAddress *smithy.Schema
-
-var ConnectionDetails_AllowedIps *smithy.Schema
-
-var _ConnectionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ConnectionId",
-}, smithy.ShapeTypeString, 0)
-
-var _ConstraintValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ConstraintValue",
-}, smithy.ShapeTypeString, 0)
-
-var _ContactName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ContactName",
-}, smithy.ShapeTypeString, 0)
-
-var _ContactPhoneNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ContactPhoneNumber",
-}, smithy.ShapeTypeString, 0)
-
-var _CountryCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CountryCode",
-}, smithy.ShapeTypeString, 0)
-
-var _CountryCodeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CountryCodeList",
-}, smithy.ShapeTypeList, 1)
-var _CountryCodeList_member *smithy.Schema
-
-var CurrencyCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CurrencyCode",
-}, smithy.ShapeTypeEnum, 1)
-var CurrencyCode_USD *smithy.Schema
-
-var DecommissionRequestStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "DecommissionRequestStatus",
-}, smithy.ShapeTypeEnum, 3)
-var DecommissionRequestStatus_SKIPPED *smithy.Schema
-
-var DecommissionRequestStatus_BLOCKED *smithy.Schema
-
-var DecommissionRequestStatus_REQUESTED *smithy.Schema
-
-var DetailedInstanceTypeItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "DetailedInstanceTypeItem",
-}, smithy.ShapeTypeStructure, 5)
-var DetailedInstanceTypeItem_InstanceType *smithy.Schema
-
-var DetailedInstanceTypeItem_VCPUs *smithy.Schema
-
-var DetailedInstanceTypeItem_MemoryInMib *smithy.Schema
-
-var DetailedInstanceTypeItem_NetworkPerformance *smithy.Schema
-
-var DetailedInstanceTypeItem_FormFactorConfigs *smithy.Schema
-
-var _DetailedInstanceTypeListDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "DetailedInstanceTypeListDefinition",
-}, smithy.ShapeTypeList, 1)
-var _DetailedInstanceTypeListDefinition_member *smithy.Schema
-
-var _DeviceSerialNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "DeviceSerialNumber",
-}, smithy.ShapeTypeString, 0)
-
-var _DistrictOrCounty = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "DistrictOrCounty",
-}, smithy.ShapeTypeString, 0)
-
-var _DryRun = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "DryRun",
-}, smithy.ShapeTypeBoolean, 0)
-
-var EC2Capacity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "EC2Capacity",
-}, smithy.ShapeTypeStructure, 3)
-var EC2Capacity_Family *smithy.Schema
-
-var EC2Capacity_MaxSize *smithy.Schema
-
-var EC2Capacity_Quantity *smithy.Schema
-
-var _EC2CapacityListDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "EC2CapacityListDefinition",
-}, smithy.ShapeTypeList, 1)
-var _EC2CapacityListDefinition_member *smithy.Schema
-
-var _EC2FamilyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "EC2FamilyList",
-}, smithy.ShapeTypeList, 1)
-var _EC2FamilyList_member *smithy.Schema
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _Family = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "Family",
-}, smithy.ShapeTypeString, 0)
-
-var FiberOpticCableType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "FiberOpticCableType",
-}, smithy.ShapeTypeEnum, 2)
-var FiberOpticCableType_SINGLE_MODE *smithy.Schema
-
-var FiberOpticCableType_MULTI_MODE *smithy.Schema
-
-var FormFactor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "FormFactor",
-}, smithy.ShapeTypeEnum, 2)
-var FormFactor_RACK *smithy.Schema
-
-var FormFactor_SERVER *smithy.Schema
-
-var FormFactorConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "FormFactorConfig",
-}, smithy.ShapeTypeStructure, 2)
-var FormFactorConfig_FormFactor *smithy.Schema
-
-var FormFactorConfig_OutpostGeneration *smithy.Schema
-
-var _FormFactorConfigList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "FormFactorConfigList",
-}, smithy.ShapeTypeList, 1)
-var _FormFactorConfigList_member *smithy.Schema
-
-var _HostId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "HostId",
-}, smithy.ShapeTypeString, 0)
-
-var _HostIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "HostIdList",
-}, smithy.ShapeTypeList, 1)
-var _HostIdList_member *smithy.Schema
-
-var _InstanceFamilies = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "InstanceFamilies",
-}, smithy.ShapeTypeList, 1)
-var _InstanceFamilies_member *smithy.Schema
-
-var _InstanceFamilyName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "InstanceFamilyName",
-}, smithy.ShapeTypeString, 0)
-
-var _InstanceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "InstanceId",
-}, smithy.ShapeTypeString, 0)
-
-var _InstanceIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "InstanceIdList",
-}, smithy.ShapeTypeList, 1)
-var _InstanceIdList_member *smithy.Schema
-
-var InstancesToExclude = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "InstancesToExclude",
-}, smithy.ShapeTypeStructure, 3)
-var InstancesToExclude_Instances *smithy.Schema
-
-var InstancesToExclude_AccountIds *smithy.Schema
-
-var InstancesToExclude_Services *smithy.Schema
-
-var _InstanceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "InstanceType",
-}, smithy.ShapeTypeString, 0)
-
-var InstanceTypeCapacity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "InstanceTypeCapacity",
-}, smithy.ShapeTypeStructure, 2)
-var InstanceTypeCapacity_InstanceType *smithy.Schema
-
-var InstanceTypeCapacity_Count *smithy.Schema
-
-var _InstanceTypeCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "InstanceTypeCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var InstanceTypeItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "InstanceTypeItem",
-}, smithy.ShapeTypeStructure, 2)
-var InstanceTypeItem_InstanceType *smithy.Schema
-
-var InstanceTypeItem_VCPUs *smithy.Schema
-
-var _InstanceTypeListDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "InstanceTypeListDefinition",
-}, smithy.ShapeTypeList, 1)
-var _InstanceTypeListDefinition_member *smithy.Schema
-
-var _InstanceTypeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "InstanceTypeName",
-}, smithy.ShapeTypeString, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_Message *smithy.Schema
-
-var _ISO8601Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ISO8601Timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _LifeCycleStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "LifeCycleStatus",
-}, smithy.ShapeTypeString, 0)
-
-var _LifeCycleStatusList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "LifeCycleStatusList",
-}, smithy.ShapeTypeList, 1)
-var _LifeCycleStatusList_member *smithy.Schema
-
-var LineItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "LineItem",
-}, smithy.ShapeTypeStructure, 8)
-var LineItem_CatalogItemId *smithy.Schema
-
-var LineItem_LineItemId *smithy.Schema
-
-var LineItem_Quantity *smithy.Schema
-
-var LineItem_Status *smithy.Schema
-
-var LineItem_ShipmentInformation *smithy.Schema
-
-var LineItem_AssetInformationList *smithy.Schema
-
-var LineItem_PreviousLineItemId *smithy.Schema
-
-var LineItem_PreviousOrderId *smithy.Schema
-
-var LineItemAssetInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "LineItemAssetInformation",
-}, smithy.ShapeTypeStructure, 2)
-var LineItemAssetInformation_AssetId *smithy.Schema
-
-var LineItemAssetInformation_MacAddressList *smithy.Schema
-
-var _LineItemAssetInformationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "LineItemAssetInformationList",
-}, smithy.ShapeTypeList, 1)
-var _LineItemAssetInformationList_member *smithy.Schema
-
-var _LineItemId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "LineItemId",
-}, smithy.ShapeTypeString, 0)
-
-var _LineItemListDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "LineItemListDefinition",
-}, smithy.ShapeTypeList, 1)
-var _LineItemListDefinition_member *smithy.Schema
-
-var _LineItemQuantity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "LineItemQuantity",
-}, smithy.ShapeTypeInteger, 0)
-
-var LineItemRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "LineItemRequest",
-}, smithy.ShapeTypeStructure, 2)
-var LineItemRequest_CatalogItemId *smithy.Schema
-
-var LineItemRequest_Quantity *smithy.Schema
-
-var _LineItemRequestListDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "LineItemRequestListDefinition",
-}, smithy.ShapeTypeList, 1)
-var _LineItemRequestListDefinition_member *smithy.Schema
-
-var LineItemStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "LineItemStatus",
-}, smithy.ShapeTypeEnum, 9)
-var LineItemStatus_PREPARING *smithy.Schema
-
-var LineItemStatus_BUILDING *smithy.Schema
-
-var LineItemStatus_SHIPPED *smithy.Schema
-
-var LineItemStatus_DELIVERED *smithy.Schema
-
-var LineItemStatus_INSTALLING *smithy.Schema
-
-var LineItemStatus_INSTALLED *smithy.Schema
-
-var LineItemStatus_ERROR *smithy.Schema
-
-var LineItemStatus_CANCELLED *smithy.Schema
-
-var LineItemStatus_REPLACED *smithy.Schema
-
-var _LineItemStatusCounts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "LineItemStatusCounts",
-}, smithy.ShapeTypeMap, 2)
-var _LineItemStatusCounts_key *smithy.Schema
-
-var _LineItemStatusCounts_value *smithy.Schema
-
-var _MacAddress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "MacAddress",
-}, smithy.ShapeTypeString, 0)
-
-var _MacAddressList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "MacAddressList",
-}, smithy.ShapeTypeList, 1)
-var _MacAddressList_member *smithy.Schema
-
-var MaximumSupportedWeightLbs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "MaximumSupportedWeightLbs",
-}, smithy.ShapeTypeEnum, 5)
-var MaximumSupportedWeightLbs_NO_LIMIT *smithy.Schema
-
-var MaximumSupportedWeightLbs_MAX_1400_LBS *smithy.Schema
-
-var MaximumSupportedWeightLbs_MAX_1600_LBS *smithy.Schema
-
-var MaximumSupportedWeightLbs_MAX_1800_LBS *smithy.Schema
-
-var MaximumSupportedWeightLbs_MAX_2000_LBS *smithy.Schema
-
-var _MaxResults1000 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "MaxResults1000",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxSize = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "MaxSize",
-}, smithy.ShapeTypeString, 0)
-
-var _MemoryInMib = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "MemoryInMib",
-}, smithy.ShapeTypeInteger, 0)
-
-var _Municipality = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "Municipality",
-}, smithy.ShapeTypeString, 0)
-
-var _NetworkInterfaceDeviceIndex = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "NetworkInterfaceDeviceIndex",
-}, smithy.ShapeTypeInteger, 0)
-
-var _NetworkPerformance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "NetworkPerformance",
-}, smithy.ShapeTypeString, 0)
-
-var NotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "NotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var NotFoundException_Message *smithy.Schema
-
-var _NullableDouble = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "NullableDouble",
-}, smithy.ShapeTypeDouble, 0)
-
-var _NullableFloat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "NullableFloat",
-}, smithy.ShapeTypeFloat, 0)
-
-var OpticalStandard = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "OpticalStandard",
-}, smithy.ShapeTypeEnum, 13)
-var OpticalStandard_OPTIC_10GBASE_SR *smithy.Schema
-
-var OpticalStandard_OPTIC_10GBASE_IR *smithy.Schema
-
-var OpticalStandard_OPTIC_10GBASE_LR *smithy.Schema
-
-var OpticalStandard_OPTIC_40GBASE_SR *smithy.Schema
-
-var OpticalStandard_OPTIC_40GBASE_ESR *smithy.Schema
-
-var OpticalStandard_OPTIC_40GBASE_IR4_LR4L *smithy.Schema
-
-var OpticalStandard_OPTIC_40GBASE_LR4 *smithy.Schema
-
-var OpticalStandard_OPTIC_100GBASE_SR4 *smithy.Schema
-
-var OpticalStandard_OPTIC_100GBASE_CWDM4 *smithy.Schema
-
-var OpticalStandard_OPTIC_100GBASE_LR4 *smithy.Schema
-
-var OpticalStandard_OPTIC_100G_PSM4_MSA *smithy.Schema
-
-var OpticalStandard_OPTIC_1000BASE_LX *smithy.Schema
-
-var OpticalStandard_OPTIC_1000BASE_SX *smithy.Schema
-
-var Order = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "Order",
-}, smithy.ShapeTypeStructure, 11)
-var Order_OutpostId *smithy.Schema
-
-var Order_QuoteIdentifier *smithy.Schema
-
-var Order_QuoteOptionIdentifier *smithy.Schema
-
-var Order_OrderId *smithy.Schema
-
-var Order_Status *smithy.Schema
-
-var Order_LineItems *smithy.Schema
-
-var Order_PaymentOption *smithy.Schema
-
-var Order_OrderSubmissionDate *smithy.Schema
-
-var Order_OrderFulfilledDate *smithy.Schema
-
-var Order_PaymentTerm *smithy.Schema
-
-var Order_OrderType *smithy.Schema
-
-var _OrderId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "OrderId",
-}, smithy.ShapeTypeString, 0)
-
-var _OrderIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "OrderIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var _OrderIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "OrderIdList",
-}, smithy.ShapeTypeList, 1)
-var _OrderIdList_member *smithy.Schema
-
-var OrderingRequirement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "OrderingRequirement",
-}, smithy.ShapeTypeStructure, 3)
-var OrderingRequirement_StatusMessage *smithy.Schema
-
-var OrderingRequirement_OrderingRequirementType *smithy.Schema
-
-var OrderingRequirement_Status *smithy.Schema
-
-var _OrderingRequirementList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "OrderingRequirementList",
-}, smithy.ShapeTypeList, 1)
-var _OrderingRequirementList_member *smithy.Schema
-
-var OrderingRequirementStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "OrderingRequirementStatus",
-}, smithy.ShapeTypeEnum, 3)
-var OrderingRequirementStatus_PASS *smithy.Schema
-
-var OrderingRequirementStatus_FAIL *smithy.Schema
-
-var OrderingRequirementStatus_EXEMPT *smithy.Schema
-
-var OrderingRequirementType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "OrderingRequirementType",
-}, smithy.ShapeTypeEnum, 17)
-var OrderingRequirementType_OUTPOST_ACTIVE_CHECK_ERROR *smithy.Schema
-
-var OrderingRequirementType_MAXIMUM_ALLOWED_ORDERS_CHECK_ERROR *smithy.Schema
-
-var OrderingRequirementType_VALID_ZIP_CODE_CHECK_ERROR *smithy.Schema
-
-var OrderingRequirementType_RACK_PHYSICAL_PROPERTIES_CHECK_ERROR *smithy.Schema
-
-var OrderingRequirementType_OPERATING_ADDRESS_EXISTENCE_CHECK_ERROR *smithy.Schema
-
-var OrderingRequirementType_SHIPPING_ADDRESS_EXISTENCE_CHECK_ERROR *smithy.Schema
-
-var OrderingRequirementType_COUNTRY_CODE_MISMATCH_CHECK_ERROR *smithy.Schema
-
-var OrderingRequirementType_OUTPOST_GENERATION_MISMATCH_ERROR *smithy.Schema
-
-var OrderingRequirementType_UNSUPPORTED *smithy.Schema
-
-var OrderingRequirementType_OUTPOST_ID_MISSING_ON_QUOTE_ERROR *smithy.Schema
-
-var OrderingRequirementType_ENTERPRISE_SUPPORT_ERROR *smithy.Schema
-
-var OrderingRequirementType_SHIPPING_ADDRESS_MISSING_CONTACT_NAME_ERROR *smithy.Schema
-
-var OrderingRequirementType_SHIPPING_ADDRESS_MISSING_CONTACT_NUMBER_ERROR *smithy.Schema
-
-var OrderingRequirementType_SHIPPING_ADDRESS_MISSING_CONTACT_INFO_ERROR *smithy.Schema
-
-var OrderingRequirementType_OUTPOST_STATE_CHANGED_ERROR *smithy.Schema
-
-var OrderingRequirementType_OUTPOST_NOT_FOUND_ERROR *smithy.Schema
-
-var OrderingRequirementType_OUTPOST_RENEWAL_REQUIRED_ERROR *smithy.Schema
-
-var OrderStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "OrderStatus",
-}, smithy.ShapeTypeEnum, 11)
-var OrderStatus_RECEIVED *smithy.Schema
-
-var OrderStatus_PENDING *smithy.Schema
-
-var OrderStatus_PROCESSING *smithy.Schema
-
-var OrderStatus_INSTALLING *smithy.Schema
-
-var OrderStatus_FULFILLED *smithy.Schema
-
-var OrderStatus_CANCELLED *smithy.Schema
-
-var OrderStatus_PREPARING *smithy.Schema
-
-var OrderStatus_IN_PROGRESS *smithy.Schema
-
-var OrderStatus_DELIVERED *smithy.Schema
-
-var OrderStatus_COMPLETED *smithy.Schema
-
-var OrderStatus_ERROR *smithy.Schema
-
-var OrderSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "OrderSummary",
-}, smithy.ShapeTypeStructure, 7)
-var OrderSummary_OutpostId *smithy.Schema
-
-var OrderSummary_OrderId *smithy.Schema
-
-var OrderSummary_OrderType *smithy.Schema
-
-var OrderSummary_Status *smithy.Schema
-
-var OrderSummary_LineItemCountsByStatus *smithy.Schema
-
-var OrderSummary_OrderSubmissionDate *smithy.Schema
-
-var OrderSummary_OrderFulfilledDate *smithy.Schema
-
-var _OrderSummaryListDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "OrderSummaryListDefinition",
-}, smithy.ShapeTypeList, 1)
-var _OrderSummaryListDefinition_member *smithy.Schema
-
-var OrderType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "OrderType",
-}, smithy.ShapeTypeEnum, 2)
-var OrderType_OUTPOST *smithy.Schema
-
-var OrderType_REPLACEMENT *smithy.Schema
-
-var Outpost = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "Outpost",
-}, smithy.ShapeTypeStructure, 14)
-var Outpost_OutpostId *smithy.Schema
-
-var Outpost_OwnerId *smithy.Schema
-
-var Outpost_OutpostArn *smithy.Schema
-
-var Outpost_SiteId *smithy.Schema
-
-var Outpost_Name *smithy.Schema
-
-var Outpost_Description *smithy.Schema
-
-var Outpost_LifeCycleStatus *smithy.Schema
-
-var Outpost_AvailabilityZone *smithy.Schema
-
-var Outpost_AvailabilityZoneId *smithy.Schema
-
-var Outpost_Tags *smithy.Schema
-
-var Outpost_SiteArn *smithy.Schema
-
-var Outpost_SupportedHardwareType *smithy.Schema
-
-var Outpost_Generation *smithy.Schema
-
-var Outpost_RackScalingType *smithy.Schema
-
-var _OutpostArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "OutpostArn",
-}, smithy.ShapeTypeString, 0)
-
-var _OutpostDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "OutpostDescription",
-}, smithy.ShapeTypeString, 0)
-
-var OutpostGeneration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "OutpostGeneration",
-}, smithy.ShapeTypeEnum, 2)
-var OutpostGeneration_GENERATION_2 *smithy.Schema
-
-var OutpostGeneration_GENERATION_1 *smithy.Schema
-
-var _OutpostId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "OutpostId",
-}, smithy.ShapeTypeString, 0)
-
-var _OutpostIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "OutpostIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var _OutpostIdentifierOrEmpty = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "OutpostIdentifierOrEmpty",
-}, smithy.ShapeTypeString, 0)
-
-var _OutpostIdOnly = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "OutpostIdOnly",
-}, smithy.ShapeTypeString, 0)
-
-var _OutpostInstanceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "OutpostInstanceType",
-}, smithy.ShapeTypeString, 0)
-
-var _OutpostInstanceTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "OutpostInstanceTypeList",
-}, smithy.ShapeTypeList, 1)
-var _OutpostInstanceTypeList_member *smithy.Schema
-
-var _outpostListDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "outpostListDefinition",
-}, smithy.ShapeTypeList, 1)
-var _outpostListDefinition_member *smithy.Schema
-
-var _OutpostName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "OutpostName",
-}, smithy.ShapeTypeString, 0)
-
-var _OwnerId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "OwnerId",
-}, smithy.ShapeTypeString, 0)
-
-var PaymentOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "PaymentOption",
-}, smithy.ShapeTypeEnum, 3)
-var PaymentOption_ALL_UPFRONT *smithy.Schema
-
-var PaymentOption_NO_UPFRONT *smithy.Schema
-
-var PaymentOption_PARTIAL_UPFRONT *smithy.Schema
-
-var _PaymentOptionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "PaymentOptionList",
-}, smithy.ShapeTypeList, 1)
-var _PaymentOptionList_member *smithy.Schema
-
-var PaymentTerm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "PaymentTerm",
-}, smithy.ShapeTypeEnum, 3)
-var PaymentTerm_THREE_YEARS *smithy.Schema
-
-var PaymentTerm_ONE_YEAR *smithy.Schema
-
-var PaymentTerm_FIVE_YEARS *smithy.Schema
-
-var _PaymentTermList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "PaymentTermList",
-}, smithy.ShapeTypeList, 1)
-var _PaymentTermList_member *smithy.Schema
-
-var _PostalCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "PostalCode",
-}, smithy.ShapeTypeString, 0)
-
-var PowerConnector = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "PowerConnector",
-}, smithy.ShapeTypeEnum, 5)
-var PowerConnector_L6_30P *smithy.Schema
-
-var PowerConnector_IEC309 *smithy.Schema
-
-var PowerConnector_AH530P7W *smithy.Schema
-
-var PowerConnector_AH532P6W *smithy.Schema
-
-var PowerConnector_CS8365C *smithy.Schema
-
-var PowerDrawKva = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "PowerDrawKva",
-}, smithy.ShapeTypeEnum, 4)
-var PowerDrawKva_POWER_5_KVA *smithy.Schema
-
-var PowerDrawKva_POWER_10_KVA *smithy.Schema
-
-var PowerDrawKva_POWER_15_KVA *smithy.Schema
-
-var PowerDrawKva_POWER_30_KVA *smithy.Schema
-
-var PowerFeedDrop = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "PowerFeedDrop",
-}, smithy.ShapeTypeEnum, 2)
-var PowerFeedDrop_ABOVE_RACK *smithy.Schema
-
-var PowerFeedDrop_BELOW_RACK *smithy.Schema
-
-var PowerPhase = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "PowerPhase",
-}, smithy.ShapeTypeEnum, 2)
-var PowerPhase_SINGLE_PHASE *smithy.Schema
-
-var PowerPhase_THREE_PHASE *smithy.Schema
-
-var PricingOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "PricingOption",
-}, smithy.ShapeTypeStructure, 2)
-var PricingOption_PricingType *smithy.Schema
-
-var PricingOption_SubscriptionPricingDetails *smithy.Schema
-
-var _PricingOptionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "PricingOptionList",
-}, smithy.ShapeTypeList, 1)
-var _PricingOptionList_member *smithy.Schema
-
-var PricingResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "PricingResult",
-}, smithy.ShapeTypeEnum, 2)
-var PricingResult_PRICED *smithy.Schema
-
-var PricingResult_UNABLE_TO_PRICE *smithy.Schema
-
-var PrivateConnectivityConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "PrivateConnectivityConfig",
-}, smithy.ShapeTypeStructure, 4)
-var PrivateConnectivityConfig_RoleArn *smithy.Schema
-
-var PrivateConnectivityConfig_PrivateConnectivityStatus *smithy.Schema
-
-var PrivateConnectivityConfig_VpcInformationList *smithy.Schema
-
-var PrivateConnectivityConfig_ProvisioningRoleArn *smithy.Schema
-
-var PrivateConnectivityStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "PrivateConnectivityStatus",
-}, smithy.ShapeTypeEnum, 2)
-var PrivateConnectivityStatus_ENABLED *smithy.Schema
-
-var PrivateConnectivityStatus_DISABLED *smithy.Schema
-
-var _Quantity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "Quantity",
-}, smithy.ShapeTypeString, 0)
-
-var Quote = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "Quote",
-}, smithy.ShapeTypeStructure, 16)
-var Quote_QuoteId *smithy.Schema
-
-var Quote_AccountId *smithy.Schema
-
-var Quote_QuoteStatus *smithy.Schema
-
-var Quote_StatusMessage *smithy.Schema
-
-var Quote_OutpostArn *smithy.Schema
-
-var Quote_CountryCode *smithy.Schema
-
-var Quote_RequestedCapacities *smithy.Schema
-
-var Quote_RequestedConstraints *smithy.Schema
-
-var Quote_RequestedPaymentOptions *smithy.Schema
-
-var Quote_RequestedPaymentTerms *smithy.Schema
-
-var Quote_QuoteOptions *smithy.Schema
-
-var Quote_OrderingRequirements *smithy.Schema
-
-var Quote_SubmittedOrderId *smithy.Schema
-
-var Quote_CreatedDate *smithy.Schema
-
-var Quote_ExpirationDate *smithy.Schema
-
-var Quote_Description *smithy.Schema
-
-var QuoteCapacity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "QuoteCapacity",
-}, smithy.ShapeTypeStructure, 3)
-var QuoteCapacity_QuoteCapacityType *smithy.Schema
-
-var QuoteCapacity_Unit *smithy.Schema
-
-var QuoteCapacity_Quantity *smithy.Schema
-
-var _QuoteCapacityList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "QuoteCapacityList",
-}, smithy.ShapeTypeList, 1)
-var _QuoteCapacityList_member *smithy.Schema
-
-var QuoteCapacityType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "QuoteCapacityType",
-}, smithy.ShapeTypeEnum, 3)
-var QuoteCapacityType_EC2 *smithy.Schema
-
-var QuoteCapacityType_EBS *smithy.Schema
-
-var QuoteCapacityType_S3 *smithy.Schema
-
-var QuoteConstraint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "QuoteConstraint",
-}, smithy.ShapeTypeStructure, 2)
-var QuoteConstraint_QuoteConstraintType *smithy.Schema
-
-var QuoteConstraint_Value *smithy.Schema
-
-var _QuoteConstraintList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "QuoteConstraintList",
-}, smithy.ShapeTypeList, 1)
-var _QuoteConstraintList_member *smithy.Schema
-
-var QuoteConstraintType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "QuoteConstraintType",
-}, smithy.ShapeTypeEnum, 4)
-var QuoteConstraintType_RACK_MAXIMUM *smithy.Schema
-
-var QuoteConstraintType_RACK_MAX_POWER_KVA *smithy.Schema
-
-var QuoteConstraintType_RACK_MAX_WEIGHT_LBS *smithy.Schema
-
-var QuoteConstraintType_RACK_SPACE_CONSTRAINED *smithy.Schema
-
-var _QuoteDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "QuoteDescription",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _QuoteId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "QuoteId",
-}, smithy.ShapeTypeString, 0)
-
-var _QuoteIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "QuoteIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var QuoteOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "QuoteOption",
-}, smithy.ShapeTypeStructure, 5)
-var QuoteOption_QuoteOptionIdentifier *smithy.Schema
-
-var QuoteOption_Capacities *smithy.Schema
-
-var QuoteOption_CapacitySummary *smithy.Schema
-
-var QuoteOption_Specifications *smithy.Schema
-
-var QuoteOption_PricingOptions *smithy.Schema
-
-var _QuoteOptionIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "QuoteOptionIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var _QuoteOptionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "QuoteOptionList",
-}, smithy.ShapeTypeList, 1)
-var _QuoteOptionList_member *smithy.Schema
-
-var QuotePricingType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "QuotePricingType",
-}, smithy.ShapeTypeEnum, 1)
-var QuotePricingType_SUBSCRIPTION *smithy.Schema
-
-var QuoteRackUseType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "QuoteRackUseType",
-}, smithy.ShapeTypeEnum, 2)
-var QuoteRackUseType_NETWORKING *smithy.Schema
-
-var QuoteRackUseType_COMPUTE *smithy.Schema
-
-var QuoteSpecification = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "QuoteSpecification",
-}, smithy.ShapeTypeStructure, 4)
-var QuoteSpecification_QuoteSpecificationType *smithy.Schema
-
-var QuoteSpecification_ExistingRackSpecificationDetails *smithy.Schema
-
-var QuoteSpecification_FinalRackSpecificationDetails *smithy.Schema
-
-var QuoteSpecification_ServerSpecificationDetails *smithy.Schema
-
-var _QuoteSpecificationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "QuoteSpecificationList",
-}, smithy.ShapeTypeList, 1)
-var _QuoteSpecificationList_member *smithy.Schema
-
-var QuoteSpecificationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "QuoteSpecificationType",
-}, smithy.ShapeTypeEnum, 4)
-var QuoteSpecificationType_UPDATED_RACK *smithy.Schema
-
-var QuoteSpecificationType_NEW_RACK *smithy.Schema
-
-var QuoteSpecificationType_EXISTING_RACK *smithy.Schema
-
-var QuoteSpecificationType_SERVER *smithy.Schema
-
-var QuoteStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "QuoteStatus",
-}, smithy.ShapeTypeEnum, 3)
-var QuoteStatus_CREATED *smithy.Schema
-
-var QuoteStatus_ORDER_SUBMITTED *smithy.Schema
-
-var QuoteStatus_EXPIRED *smithy.Schema
-
-var QuoteSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "QuoteSummary",
-}, smithy.ShapeTypeStructure, 15)
-var QuoteSummary_QuoteId *smithy.Schema
-
-var QuoteSummary_AccountId *smithy.Schema
-
-var QuoteSummary_QuoteStatus *smithy.Schema
-
-var QuoteSummary_StatusMessage *smithy.Schema
-
-var QuoteSummary_OutpostArn *smithy.Schema
-
-var QuoteSummary_CountryCode *smithy.Schema
-
-var QuoteSummary_RequestedCapacities *smithy.Schema
-
-var QuoteSummary_RequestedConstraints *smithy.Schema
-
-var QuoteSummary_RequestedPaymentOptions *smithy.Schema
-
-var QuoteSummary_RequestedPaymentTerms *smithy.Schema
-
-var QuoteSummary_QuoteOptions *smithy.Schema
-
-var QuoteSummary_SubmittedOrderId *smithy.Schema
-
-var QuoteSummary_CreatedDate *smithy.Schema
-
-var QuoteSummary_ExpirationDate *smithy.Schema
-
-var QuoteSummary_Description *smithy.Schema
-
-var _QuoteSummaryListDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "QuoteSummaryListDefinition",
-}, smithy.ShapeTypeList, 1)
-var _QuoteSummaryListDefinition_member *smithy.Schema
-
-var _RackElevation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "RackElevation",
-}, smithy.ShapeTypeFloat, 0)
-
-var _RackId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "RackId",
-}, smithy.ShapeTypeString, 0)
-
-var RackPhysicalProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "RackPhysicalProperties",
-}, smithy.ShapeTypeStructure, 9)
-var RackPhysicalProperties_PowerDrawKva *smithy.Schema
-
-var RackPhysicalProperties_PowerPhase *smithy.Schema
-
-var RackPhysicalProperties_PowerConnector *smithy.Schema
-
-var RackPhysicalProperties_PowerFeedDrop *smithy.Schema
-
-var RackPhysicalProperties_UplinkGbps *smithy.Schema
-
-var RackPhysicalProperties_UplinkCount *smithy.Schema
-
-var RackPhysicalProperties_FiberOpticCableType *smithy.Schema
-
-var RackPhysicalProperties_OpticalStandard *smithy.Schema
-
-var RackPhysicalProperties_MaximumSupportedWeightLbs *smithy.Schema
-
-var RackScalingType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "RackScalingType",
-}, smithy.ShapeTypeEnum, 2)
-var RackScalingType_SINGLE_RACK *smithy.Schema
-
-var RackScalingType_MULTI_RACK *smithy.Schema
-
-var RackSpecificationDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "RackSpecificationDetails",
-}, smithy.ShapeTypeStructure, 9)
-var RackSpecificationDetails_RackId *smithy.Schema
-
-var RackSpecificationDetails_RackUse *smithy.Schema
-
-var RackSpecificationDetails_RackPowerDrawKva *smithy.Schema
-
-var RackSpecificationDetails_RackWeightLbs *smithy.Schema
-
-var RackSpecificationDetails_RackHeightInches *smithy.Schema
-
-var RackSpecificationDetails_RackWidthInches *smithy.Schema
-
-var RackSpecificationDetails_RackDepthInches *smithy.Schema
-
-var RackSpecificationDetails_RackUnitHeight *smithy.Schema
-
-var RackSpecificationDetails_EC2Capacities *smithy.Schema
-
-var RackUnitHeight = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "RackUnitHeight",
-}, smithy.ShapeTypeEnum, 3)
-var RackUnitHeight_HEIGHT_42U *smithy.Schema
-
-var RackUnitHeight_HEIGHT_2U *smithy.Schema
-
-var RackUnitHeight_HEIGHT_1U *smithy.Schema
-
-var _RequestedInstancePools = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "RequestedInstancePools",
-}, smithy.ShapeTypeList, 1)
-var _RequestedInstancePools_member *smithy.Schema
-
-var ResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ResourceType",
-}, smithy.ShapeTypeEnum, 2)
-var ResourceType_OUTPOST *smithy.Schema
-
-var ResourceType_ORDER *smithy.Schema
-
-var _RoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "RoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var _ServerEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ServerEndpoint",
-}, smithy.ShapeTypeString, 0)
-
-var ServerSpecificationDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ServerSpecificationDetails",
-}, smithy.ShapeTypeStructure, 7)
-var ServerSpecificationDetails_ServerPowerDrawKva *smithy.Schema
-
-var ServerSpecificationDetails_ServerWeightLbs *smithy.Schema
-
-var ServerSpecificationDetails_ServerHeightInches *smithy.Schema
-
-var ServerSpecificationDetails_ServerWidthInches *smithy.Schema
-
-var ServerSpecificationDetails_ServerDepthInches *smithy.Schema
-
-var ServerSpecificationDetails_RackUnitHeight *smithy.Schema
-
-var ServerSpecificationDetails_EC2Capacities *smithy.Schema
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_Message *smithy.Schema
-
-var ShipmentCarrier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ShipmentCarrier",
-}, smithy.ShapeTypeEnum, 5)
-var ShipmentCarrier_DHL *smithy.Schema
-
-var ShipmentCarrier_DBS *smithy.Schema
-
-var ShipmentCarrier_FEDEX *smithy.Schema
-
-var ShipmentCarrier_UPS *smithy.Schema
-
-var ShipmentCarrier_EXPEDITORS *smithy.Schema
-
-var ShipmentInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ShipmentInformation",
-}, smithy.ShapeTypeStructure, 2)
-var ShipmentInformation_ShipmentTrackingNumber *smithy.Schema
-
-var ShipmentInformation_ShipmentCarrier *smithy.Schema
-
-var Site = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "Site",
-}, smithy.ShapeTypeStructure, 11)
-var Site_SiteId *smithy.Schema
-
-var Site_AccountId *smithy.Schema
-
-var Site_Name *smithy.Schema
-
-var Site_Description *smithy.Schema
-
-var Site_Tags *smithy.Schema
-
-var Site_SiteArn *smithy.Schema
-
-var Site_Notes *smithy.Schema
-
-var Site_OperatingAddressCountryCode *smithy.Schema
-
-var Site_OperatingAddressStateOrRegion *smithy.Schema
-
-var Site_OperatingAddressCity *smithy.Schema
-
-var Site_RackPhysicalProperties *smithy.Schema
-
-var _SiteArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "SiteArn",
-}, smithy.ShapeTypeString, 0)
-
-var _SiteDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "SiteDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _SiteId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "SiteId",
-}, smithy.ShapeTypeString, 0)
-
-var _siteListDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "siteListDefinition",
-}, smithy.ShapeTypeList, 1)
-var _siteListDefinition_member *smithy.Schema
-
-var _SiteName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "SiteName",
-}, smithy.ShapeTypeString, 0)
-
-var _SiteNotes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "SiteNotes",
-}, smithy.ShapeTypeString, 0)
-
-var _SkuCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "SkuCode",
-}, smithy.ShapeTypeString, 0)
-
-var _StateOrRegion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "StateOrRegion",
-}, smithy.ShapeTypeString, 0)
-
-var _StateOrRegionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "StateOrRegionList",
-}, smithy.ShapeTypeList, 1)
-var _StateOrRegionList_member *smithy.Schema
-
-var _StatusList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "StatusList",
-}, smithy.ShapeTypeList, 1)
-var _StatusList_member *smithy.Schema
-
-var _StatusMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "StatusMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var _SubnetId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "SubnetId",
-}, smithy.ShapeTypeString, 0)
-
-var _SubnetIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "SubnetIds",
-}, smithy.ShapeTypeList, 1)
-var _SubnetIds_member *smithy.Schema
-
-var Subscription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "Subscription",
-}, smithy.ShapeTypeStructure, 9)
-var Subscription_SubscriptionId *smithy.Schema
-
-var Subscription_SubscriptionType *smithy.Schema
-
-var Subscription_SubscriptionStatus *smithy.Schema
-
-var Subscription_OrderIds *smithy.Schema
-
-var Subscription_BeginDate *smithy.Schema
-
-var Subscription_EndDate *smithy.Schema
-
-var Subscription_Currency *smithy.Schema
-
-var Subscription_MonthlyRecurringPrice *smithy.Schema
-
-var Subscription_UpfrontPrice *smithy.Schema
-
-var _SubscriptionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "SubscriptionList",
-}, smithy.ShapeTypeList, 1)
-var _SubscriptionList_member *smithy.Schema
-
-var SubscriptionPricingDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "SubscriptionPricingDetails",
-}, smithy.ShapeTypeStructure, 5)
-var SubscriptionPricingDetails_PaymentOption *smithy.Schema
-
-var SubscriptionPricingDetails_PaymentTerm *smithy.Schema
-
-var SubscriptionPricingDetails_UpfrontPrice *smithy.Schema
-
-var SubscriptionPricingDetails_MonthlyRecurringPrice *smithy.Schema
-
-var SubscriptionPricingDetails_Currency *smithy.Schema
-
-var SubscriptionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "SubscriptionStatus",
-}, smithy.ShapeTypeEnum, 4)
-var SubscriptionStatus_ACTIVE *smithy.Schema
-
-var SubscriptionStatus_PENDING *smithy.Schema
-
-var SubscriptionStatus_INACTIVE *smithy.Schema
-
-var SubscriptionStatus_CANCELLED *smithy.Schema
-
-var SubscriptionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "SubscriptionType",
-}, smithy.ShapeTypeEnum, 3)
-var SubscriptionType_ORIGINAL *smithy.Schema
-
-var SubscriptionType_RENEWAL *smithy.Schema
-
-var SubscriptionType_CAPACITY_INCREASE *smithy.Schema
-
-var SupportedHardwareType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "SupportedHardwareType",
-}, smithy.ShapeTypeEnum, 2)
-var SupportedHardwareType_RACK *smithy.Schema
-
-var SupportedHardwareType_SERVER *smithy.Schema
-
-var SupportedStorageEnum = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "SupportedStorageEnum",
-}, smithy.ShapeTypeEnum, 2)
-var SupportedStorageEnum_EBS *smithy.Schema
-
-var SupportedStorageEnum_S3 *smithy.Schema
-
-var _SupportedStorageList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "SupportedStorageList",
-}, smithy.ShapeTypeList, 1)
-var _SupportedStorageList_member *smithy.Schema
-
-var _SupportedUplinkGbps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "SupportedUplinkGbps",
-}, smithy.ShapeTypeInteger, 0)
-
-var _SupportedUplinkGbpsListDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "SupportedUplinkGbpsListDefinition",
-}, smithy.ShapeTypeList, 1)
-var _SupportedUplinkGbpsListDefinition_member *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "TagMap",
-}, smithy.ShapeTypeMap, 2)
-var _TagMap_key *smithy.Schema
-
-var _TagMap_value *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var TaskActionOnBlockingInstances = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "TaskActionOnBlockingInstances",
-}, smithy.ShapeTypeEnum, 2)
-var TaskActionOnBlockingInstances_WAIT_FOR_EVACUATION *smithy.Schema
-
-var TaskActionOnBlockingInstances_FAIL_TASK *smithy.Schema
-
-var _Token = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "Token",
-}, smithy.ShapeTypeString, 0)
-
-var _TrackingId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "TrackingId",
-}, smithy.ShapeTypeString, 0)
-
-var _UnderlayIpAddress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "UnderlayIpAddress",
-}, smithy.ShapeTypeString, 0)
-
-var UplinkCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "UplinkCount",
-}, smithy.ShapeTypeEnum, 10)
-var UplinkCount_UPLINK_COUNT_1 *smithy.Schema
-
-var UplinkCount_UPLINK_COUNT_2 *smithy.Schema
-
-var UplinkCount_UPLINK_COUNT_3 *smithy.Schema
-
-var UplinkCount_UPLINK_COUNT_4 *smithy.Schema
-
-var UplinkCount_UPLINK_COUNT_5 *smithy.Schema
-
-var UplinkCount_UPLINK_COUNT_6 *smithy.Schema
-
-var UplinkCount_UPLINK_COUNT_7 *smithy.Schema
-
-var UplinkCount_UPLINK_COUNT_8 *smithy.Schema
-
-var UplinkCount_UPLINK_COUNT_12 *smithy.Schema
-
-var UplinkCount_UPLINK_COUNT_16 *smithy.Schema
-
-var UplinkGbps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "UplinkGbps",
-}, smithy.ShapeTypeEnum, 4)
-var UplinkGbps_UPLINK_1G *smithy.Schema
-
-var UplinkGbps_UPLINK_10G *smithy.Schema
-
-var UplinkGbps_UPLINK_40G *smithy.Schema
-
-var UplinkGbps_UPLINK_100G *smithy.Schema
-
-var _ValidateOnly = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ValidateOnly",
-}, smithy.ShapeTypeBoolean, 0)
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ValidationException_Message *smithy.Schema
-
-var _VCPUCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "VCPUCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var _VpcEndpointId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "VpcEndpointId",
-}, smithy.ShapeTypeString, 0)
-
-var _VpcId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "VpcId",
-}, smithy.ShapeTypeString, 0)
-
-var VpcInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "VpcInformation",
-}, smithy.ShapeTypeStructure, 3)
-var VpcInformation_VpcId *smithy.Schema
-
-var VpcInformation_SubnetIds *smithy.Schema
-
-var VpcInformation_VpcEndpointId *smithy.Schema
-
-var _VpcInformationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "VpcInformationList",
-}, smithy.ShapeTypeList, 1)
-var _VpcInformationList_member *smithy.Schema
-
-var _WireGuardPublicKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "WireGuardPublicKey",
-}, smithy.ShapeTypeString, 0)
-
-var CancelCapacityTaskInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CancelCapacityTaskInput",
-}, smithy.ShapeTypeStructure, 2)
-var CancelCapacityTaskInput_CapacityTaskId *smithy.Schema
-
-var CancelCapacityTaskInput_OutpostIdentifier *smithy.Schema
-
-var CancelCapacityTaskOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CancelCapacityTaskOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var CancelOrderInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CancelOrderInput",
-}, smithy.ShapeTypeStructure, 1)
-var CancelOrderInput_OrderId *smithy.Schema
-
-var CancelOrderOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CancelOrderOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var CreateOrderInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CreateOrderInput",
-}, smithy.ShapeTypeStructure, 6)
-var CreateOrderInput_OutpostIdentifier *smithy.Schema
-
-var CreateOrderInput_QuoteIdentifier *smithy.Schema
-
-var CreateOrderInput_QuoteOptionIdentifier *smithy.Schema
-
-var CreateOrderInput_LineItems *smithy.Schema
-
-var CreateOrderInput_PaymentOption *smithy.Schema
-
-var CreateOrderInput_PaymentTerm *smithy.Schema
-
-var CreateOrderOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CreateOrderOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateOrderOutput_Order *smithy.Schema
-
-var CreateOutpostInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CreateOutpostInput",
-}, smithy.ShapeTypeStructure, 7)
-var CreateOutpostInput_Name *smithy.Schema
-
-var CreateOutpostInput_Description *smithy.Schema
-
-var CreateOutpostInput_SiteId *smithy.Schema
-
-var CreateOutpostInput_AvailabilityZone *smithy.Schema
-
-var CreateOutpostInput_AvailabilityZoneId *smithy.Schema
-
-var CreateOutpostInput_Tags *smithy.Schema
-
-var CreateOutpostInput_SupportedHardwareType *smithy.Schema
-
-var CreateOutpostOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CreateOutpostOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateOutpostOutput_Outpost *smithy.Schema
-
-var CreatePrivateConnectivityConfigInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CreatePrivateConnectivityConfigInput",
-}, smithy.ShapeTypeStructure, 2)
-var CreatePrivateConnectivityConfigInput_OutpostId *smithy.Schema
-
-var CreatePrivateConnectivityConfigInput_VpcInformationList *smithy.Schema
-
-var CreatePrivateConnectivityConfigOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CreatePrivateConnectivityConfigOutput",
-}, smithy.ShapeTypeStructure, 2)
-var CreatePrivateConnectivityConfigOutput_PrivateConnectivityConfig *smithy.Schema
-
-var CreatePrivateConnectivityConfigOutput_OutpostId *smithy.Schema
-
-var CreateQuoteInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CreateQuoteInput",
-}, smithy.ShapeTypeStructure, 7)
-var CreateQuoteInput_OutpostIdentifier *smithy.Schema
-
-var CreateQuoteInput_CountryCode *smithy.Schema
-
-var CreateQuoteInput_RequestedCapacities *smithy.Schema
-
-var CreateQuoteInput_RequestedConstraints *smithy.Schema
-
-var CreateQuoteInput_RequestedPaymentOptions *smithy.Schema
-
-var CreateQuoteInput_RequestedPaymentTerms *smithy.Schema
-
-var CreateQuoteInput_Description *smithy.Schema
-
-var CreateQuoteOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CreateQuoteOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateQuoteOutput_Quote *smithy.Schema
-
-var CreateRenewalInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CreateRenewalInput",
-}, smithy.ShapeTypeStructure, 4)
-var CreateRenewalInput_PaymentOption *smithy.Schema
-
-var CreateRenewalInput_PaymentTerm *smithy.Schema
-
-var CreateRenewalInput_OutpostIdentifier *smithy.Schema
-
-var CreateRenewalInput_ClientToken *smithy.Schema
-
-var CreateRenewalOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CreateRenewalOutput",
-}, smithy.ShapeTypeStructure, 6)
-var CreateRenewalOutput_PaymentOption *smithy.Schema
-
-var CreateRenewalOutput_PaymentTerm *smithy.Schema
-
-var CreateRenewalOutput_OutpostId *smithy.Schema
-
-var CreateRenewalOutput_UpfrontPrice *smithy.Schema
-
-var CreateRenewalOutput_MonthlyRecurringPrice *smithy.Schema
-
-var CreateRenewalOutput_Currency *smithy.Schema
-
-var CreateSiteInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CreateSiteInput",
-}, smithy.ShapeTypeStructure, 7)
-var CreateSiteInput_Name *smithy.Schema
-
-var CreateSiteInput_Description *smithy.Schema
-
-var CreateSiteInput_Notes *smithy.Schema
-
-var CreateSiteInput_Tags *smithy.Schema
-
-var CreateSiteInput_OperatingAddress *smithy.Schema
-
-var CreateSiteInput_ShippingAddress *smithy.Schema
-
-var CreateSiteInput_RackPhysicalProperties *smithy.Schema
-
-var CreateSiteOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "CreateSiteOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateSiteOutput_Site *smithy.Schema
-
-var DeleteOutpostInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "DeleteOutpostInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteOutpostInput_OutpostId *smithy.Schema
-
-var DeleteOutpostOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "DeleteOutpostOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteQuoteInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "DeleteQuoteInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteQuoteInput_QuoteIdentifier *smithy.Schema
-
-var DeleteQuoteOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "DeleteQuoteOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteSiteInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "DeleteSiteInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteSiteInput_SiteId *smithy.Schema
-
-var DeleteSiteOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "DeleteSiteOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetCapacityTaskInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetCapacityTaskInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetCapacityTaskInput_CapacityTaskId *smithy.Schema
-
-var GetCapacityTaskInput_OutpostIdentifier *smithy.Schema
-
-var GetCapacityTaskOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetCapacityTaskOutput",
-}, smithy.ShapeTypeStructure, 13)
-var GetCapacityTaskOutput_CapacityTaskId *smithy.Schema
-
-var GetCapacityTaskOutput_OutpostId *smithy.Schema
-
-var GetCapacityTaskOutput_OrderId *smithy.Schema
-
-var GetCapacityTaskOutput_AssetId *smithy.Schema
-
-var GetCapacityTaskOutput_RequestedInstancePools *smithy.Schema
-
-var GetCapacityTaskOutput_InstancesToExclude *smithy.Schema
-
-var GetCapacityTaskOutput_DryRun *smithy.Schema
-
-var GetCapacityTaskOutput_CapacityTaskStatus *smithy.Schema
-
-var GetCapacityTaskOutput_Failed *smithy.Schema
-
-var GetCapacityTaskOutput_CreationDate *smithy.Schema
-
-var GetCapacityTaskOutput_CompletionDate *smithy.Schema
-
-var GetCapacityTaskOutput_LastModifiedDate *smithy.Schema
-
-var GetCapacityTaskOutput_TaskActionOnBlockingInstances *smithy.Schema
-
-var GetCatalogItemInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetCatalogItemInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetCatalogItemInput_CatalogItemId *smithy.Schema
-
-var GetCatalogItemOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetCatalogItemOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetCatalogItemOutput_CatalogItem *smithy.Schema
-
-var GetConnectionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetConnectionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetConnectionRequest_ConnectionId *smithy.Schema
-
-var GetConnectionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetConnectionResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetConnectionResponse_ConnectionId *smithy.Schema
-
-var GetConnectionResponse_ConnectionDetails *smithy.Schema
-
-var GetOrderInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetOrderInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetOrderInput_OrderId *smithy.Schema
-
-var GetOrderOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetOrderOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetOrderOutput_Order *smithy.Schema
-
-var GetOutpostBillingInformationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetOutpostBillingInformationInput",
-}, smithy.ShapeTypeStructure, 3)
-var GetOutpostBillingInformationInput_NextToken *smithy.Schema
-
-var GetOutpostBillingInformationInput_MaxResults *smithy.Schema
-
-var GetOutpostBillingInformationInput_OutpostIdentifier *smithy.Schema
-
-var GetOutpostBillingInformationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetOutpostBillingInformationOutput",
-}, smithy.ShapeTypeStructure, 5)
-var GetOutpostBillingInformationOutput_NextToken *smithy.Schema
-
-var GetOutpostBillingInformationOutput_Subscriptions *smithy.Schema
-
-var GetOutpostBillingInformationOutput_ContractEndDate *smithy.Schema
-
-var GetOutpostBillingInformationOutput_PaymentTerm *smithy.Schema
-
-var GetOutpostBillingInformationOutput_PaymentOption *smithy.Schema
-
-var GetOutpostInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetOutpostInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetOutpostInput_OutpostId *smithy.Schema
-
-var GetOutpostInstanceTypesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetOutpostInstanceTypesInput",
-}, smithy.ShapeTypeStructure, 3)
-var GetOutpostInstanceTypesInput_OutpostId *smithy.Schema
-
-var GetOutpostInstanceTypesInput_NextToken *smithy.Schema
-
-var GetOutpostInstanceTypesInput_MaxResults *smithy.Schema
-
-var GetOutpostInstanceTypesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetOutpostInstanceTypesOutput",
-}, smithy.ShapeTypeStructure, 4)
-var GetOutpostInstanceTypesOutput_InstanceTypes *smithy.Schema
-
-var GetOutpostInstanceTypesOutput_NextToken *smithy.Schema
-
-var GetOutpostInstanceTypesOutput_OutpostId *smithy.Schema
-
-var GetOutpostInstanceTypesOutput_OutpostArn *smithy.Schema
-
-var GetOutpostOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetOutpostOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetOutpostOutput_Outpost *smithy.Schema
-
-var GetOutpostSupportedInstanceTypesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetOutpostSupportedInstanceTypesInput",
-}, smithy.ShapeTypeStructure, 5)
-var GetOutpostSupportedInstanceTypesInput_OutpostIdentifier *smithy.Schema
-
-var GetOutpostSupportedInstanceTypesInput_OrderId *smithy.Schema
-
-var GetOutpostSupportedInstanceTypesInput_AssetId *smithy.Schema
-
-var GetOutpostSupportedInstanceTypesInput_MaxResults *smithy.Schema
-
-var GetOutpostSupportedInstanceTypesInput_NextToken *smithy.Schema
-
-var GetOutpostSupportedInstanceTypesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetOutpostSupportedInstanceTypesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var GetOutpostSupportedInstanceTypesOutput_InstanceTypes *smithy.Schema
-
-var GetOutpostSupportedInstanceTypesOutput_NextToken *smithy.Schema
-
-var GetPrivateConnectivityConfigInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetPrivateConnectivityConfigInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetPrivateConnectivityConfigInput_OutpostId *smithy.Schema
-
-var GetPrivateConnectivityConfigOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetPrivateConnectivityConfigOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetPrivateConnectivityConfigOutput_PrivateConnectivityConfig *smithy.Schema
-
-var GetQuoteInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetQuoteInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetQuoteInput_QuoteIdentifier *smithy.Schema
-
-var GetQuoteOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetQuoteOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetQuoteOutput_Quote *smithy.Schema
-
-var GetRenewalPricingInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetRenewalPricingInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetRenewalPricingInput_OutpostIdentifier *smithy.Schema
-
-var GetRenewalPricingOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetRenewalPricingOutput",
-}, smithy.ShapeTypeStructure, 2)
-var GetRenewalPricingOutput_PricingResult *smithy.Schema
-
-var GetRenewalPricingOutput_PricingOptions *smithy.Schema
-
-var GetSiteAddressInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetSiteAddressInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetSiteAddressInput_SiteId *smithy.Schema
-
-var GetSiteAddressInput_AddressType *smithy.Schema
-
-var GetSiteAddressOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetSiteAddressOutput",
-}, smithy.ShapeTypeStructure, 3)
-var GetSiteAddressOutput_SiteId *smithy.Schema
-
-var GetSiteAddressOutput_AddressType *smithy.Schema
-
-var GetSiteAddressOutput_Address *smithy.Schema
-
-var GetSiteInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetSiteInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetSiteInput_SiteId *smithy.Schema
-
-var GetSiteOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "GetSiteOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetSiteOutput_Site *smithy.Schema
-
-var ListAssetInstancesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListAssetInstancesInput",
-}, smithy.ShapeTypeStructure, 7)
-var ListAssetInstancesInput_OutpostIdentifier *smithy.Schema
-
-var ListAssetInstancesInput_AssetIdFilter *smithy.Schema
-
-var ListAssetInstancesInput_InstanceTypeFilter *smithy.Schema
-
-var ListAssetInstancesInput_AccountIdFilter *smithy.Schema
-
-var ListAssetInstancesInput_AwsServiceFilter *smithy.Schema
-
-var ListAssetInstancesInput_MaxResults *smithy.Schema
-
-var ListAssetInstancesInput_NextToken *smithy.Schema
-
-var ListAssetInstancesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListAssetInstancesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListAssetInstancesOutput_AssetInstances *smithy.Schema
-
-var ListAssetInstancesOutput_NextToken *smithy.Schema
-
-var ListAssetsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListAssetsInput",
-}, smithy.ShapeTypeStructure, 6)
-var ListAssetsInput_OutpostIdentifier *smithy.Schema
-
-var ListAssetsInput_HostIdFilter *smithy.Schema
-
-var ListAssetsInput_MaxResults *smithy.Schema
-
-var ListAssetsInput_NextToken *smithy.Schema
-
-var ListAssetsInput_StatusFilter *smithy.Schema
-
-var ListAssetsInput_AssetTypeFilter *smithy.Schema
-
-var ListAssetsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListAssetsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListAssetsOutput_Assets *smithy.Schema
-
-var ListAssetsOutput_NextToken *smithy.Schema
-
-var ListBlockingInstancesForCapacityTaskInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListBlockingInstancesForCapacityTaskInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListBlockingInstancesForCapacityTaskInput_OutpostIdentifier *smithy.Schema
-
-var ListBlockingInstancesForCapacityTaskInput_CapacityTaskId *smithy.Schema
-
-var ListBlockingInstancesForCapacityTaskInput_MaxResults *smithy.Schema
-
-var ListBlockingInstancesForCapacityTaskInput_NextToken *smithy.Schema
-
-var ListBlockingInstancesForCapacityTaskOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListBlockingInstancesForCapacityTaskOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListBlockingInstancesForCapacityTaskOutput_BlockingInstances *smithy.Schema
-
-var ListBlockingInstancesForCapacityTaskOutput_NextToken *smithy.Schema
-
-var ListCapacityTasksInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListCapacityTasksInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListCapacityTasksInput_OutpostIdentifierFilter *smithy.Schema
-
-var ListCapacityTasksInput_MaxResults *smithy.Schema
-
-var ListCapacityTasksInput_NextToken *smithy.Schema
-
-var ListCapacityTasksInput_CapacityTaskStatusFilter *smithy.Schema
-
-var ListCapacityTasksOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListCapacityTasksOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListCapacityTasksOutput_CapacityTasks *smithy.Schema
-
-var ListCapacityTasksOutput_NextToken *smithy.Schema
-
-var ListCatalogItemsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListCatalogItemsInput",
-}, smithy.ShapeTypeStructure, 5)
-var ListCatalogItemsInput_NextToken *smithy.Schema
-
-var ListCatalogItemsInput_MaxResults *smithy.Schema
-
-var ListCatalogItemsInput_ItemClassFilter *smithy.Schema
-
-var ListCatalogItemsInput_SupportedStorageFilter *smithy.Schema
-
-var ListCatalogItemsInput_EC2FamilyFilter *smithy.Schema
-
-var ListCatalogItemsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListCatalogItemsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListCatalogItemsOutput_CatalogItems *smithy.Schema
-
-var ListCatalogItemsOutput_NextToken *smithy.Schema
-
-var ListOrderableInstanceTypesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListOrderableInstanceTypesInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListOrderableInstanceTypesInput_OutpostGenerationFilter *smithy.Schema
-
-var ListOrderableInstanceTypesInput_MaxResults *smithy.Schema
-
-var ListOrderableInstanceTypesInput_NextToken *smithy.Schema
-
-var ListOrderableInstanceTypesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListOrderableInstanceTypesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListOrderableInstanceTypesOutput_InstanceTypes *smithy.Schema
-
-var ListOrderableInstanceTypesOutput_NextToken *smithy.Schema
-
-var ListOrdersInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListOrdersInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListOrdersInput_OutpostIdentifierFilter *smithy.Schema
-
-var ListOrdersInput_NextToken *smithy.Schema
-
-var ListOrdersInput_MaxResults *smithy.Schema
-
-var ListOrdersOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListOrdersOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListOrdersOutput_Orders *smithy.Schema
-
-var ListOrdersOutput_NextToken *smithy.Schema
-
-var ListOutpostsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListOutpostsInput",
-}, smithy.ShapeTypeStructure, 5)
-var ListOutpostsInput_NextToken *smithy.Schema
-
-var ListOutpostsInput_MaxResults *smithy.Schema
-
-var ListOutpostsInput_LifeCycleStatusFilter *smithy.Schema
-
-var ListOutpostsInput_AvailabilityZoneFilter *smithy.Schema
-
-var ListOutpostsInput_AvailabilityZoneIdFilter *smithy.Schema
-
-var ListOutpostsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListOutpostsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListOutpostsOutput_Outposts *smithy.Schema
-
-var ListOutpostsOutput_NextToken *smithy.Schema
-
-var ListQuotesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListQuotesInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListQuotesInput_NextToken *smithy.Schema
-
-var ListQuotesInput_MaxResults *smithy.Schema
-
-var ListQuotesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListQuotesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListQuotesOutput_Quotes *smithy.Schema
-
-var ListQuotesOutput_NextToken *smithy.Schema
-
-var ListSitesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListSitesInput",
-}, smithy.ShapeTypeStructure, 5)
-var ListSitesInput_NextToken *smithy.Schema
-
-var ListSitesInput_MaxResults *smithy.Schema
-
-var ListSitesInput_OperatingAddressCountryCodeFilter *smithy.Schema
-
-var ListSitesInput_OperatingAddressStateOrRegionFilter *smithy.Schema
-
-var ListSitesInput_OperatingAddressCityFilter *smithy.Schema
-
-var ListSitesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListSitesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListSitesOutput_Sites *smithy.Schema
-
-var ListSitesOutput_NextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var StartCapacityTaskInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "StartCapacityTaskInput",
-}, smithy.ShapeTypeStructure, 7)
-var StartCapacityTaskInput_OutpostIdentifier *smithy.Schema
-
-var StartCapacityTaskInput_OrderId *smithy.Schema
-
-var StartCapacityTaskInput_AssetId *smithy.Schema
-
-var StartCapacityTaskInput_InstancePools *smithy.Schema
-
-var StartCapacityTaskInput_InstancesToExclude *smithy.Schema
-
-var StartCapacityTaskInput_DryRun *smithy.Schema
-
-var StartCapacityTaskInput_TaskActionOnBlockingInstances *smithy.Schema
-
-var StartCapacityTaskOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "StartCapacityTaskOutput",
-}, smithy.ShapeTypeStructure, 13)
-var StartCapacityTaskOutput_CapacityTaskId *smithy.Schema
-
-var StartCapacityTaskOutput_OutpostId *smithy.Schema
-
-var StartCapacityTaskOutput_OrderId *smithy.Schema
-
-var StartCapacityTaskOutput_AssetId *smithy.Schema
-
-var StartCapacityTaskOutput_RequestedInstancePools *smithy.Schema
-
-var StartCapacityTaskOutput_InstancesToExclude *smithy.Schema
-
-var StartCapacityTaskOutput_DryRun *smithy.Schema
-
-var StartCapacityTaskOutput_CapacityTaskStatus *smithy.Schema
-
-var StartCapacityTaskOutput_Failed *smithy.Schema
-
-var StartCapacityTaskOutput_CreationDate *smithy.Schema
-
-var StartCapacityTaskOutput_CompletionDate *smithy.Schema
-
-var StartCapacityTaskOutput_LastModifiedDate *smithy.Schema
-
-var StartCapacityTaskOutput_TaskActionOnBlockingInstances *smithy.Schema
-
-var StartConnectionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "StartConnectionRequest",
-}, smithy.ShapeTypeStructure, 4)
-var StartConnectionRequest_DeviceSerialNumber *smithy.Schema
-
-var StartConnectionRequest_AssetId *smithy.Schema
-
-var StartConnectionRequest_ClientPublicKey *smithy.Schema
-
-var StartConnectionRequest_NetworkInterfaceDeviceIndex *smithy.Schema
-
-var StartConnectionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "StartConnectionResponse",
-}, smithy.ShapeTypeStructure, 2)
-var StartConnectionResponse_ConnectionId *smithy.Schema
-
-var StartConnectionResponse_UnderlayIpAddress *smithy.Schema
-
-var StartOutpostDecommissionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "StartOutpostDecommissionInput",
-}, smithy.ShapeTypeStructure, 2)
-var StartOutpostDecommissionInput_OutpostIdentifier *smithy.Schema
-
-var StartOutpostDecommissionInput_ValidateOnly *smithy.Schema
-
-var StartOutpostDecommissionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "StartOutpostDecommissionOutput",
-}, smithy.ShapeTypeStructure, 2)
-var StartOutpostDecommissionOutput_Status *smithy.Schema
-
-var StartOutpostDecommissionOutput_BlockingResourceTypes *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceArn *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceArn *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateOutpostInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "UpdateOutpostInput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateOutpostInput_OutpostId *smithy.Schema
-
-var UpdateOutpostInput_Name *smithy.Schema
-
-var UpdateOutpostInput_Description *smithy.Schema
-
-var UpdateOutpostInput_SupportedHardwareType *smithy.Schema
-
-var UpdateOutpostOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "UpdateOutpostOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateOutpostOutput_Outpost *smithy.Schema
-
-var UpdateQuoteInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "UpdateQuoteInput",
-}, smithy.ShapeTypeStructure, 8)
-var UpdateQuoteInput_QuoteIdentifier *smithy.Schema
-
-var UpdateQuoteInput_OutpostIdentifier *smithy.Schema
-
-var UpdateQuoteInput_CountryCode *smithy.Schema
-
-var UpdateQuoteInput_RequestedCapacities *smithy.Schema
-
-var UpdateQuoteInput_RequestedConstraints *smithy.Schema
-
-var UpdateQuoteInput_RequestedPaymentOptions *smithy.Schema
-
-var UpdateQuoteInput_RequestedPaymentTerms *smithy.Schema
-
-var UpdateQuoteInput_Description *smithy.Schema
-
-var UpdateQuoteOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "UpdateQuoteOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateQuoteOutput_Quote *smithy.Schema
-
-var UpdateSiteAddressInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "UpdateSiteAddressInput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateSiteAddressInput_SiteId *smithy.Schema
-
-var UpdateSiteAddressInput_AddressType *smithy.Schema
-
-var UpdateSiteAddressInput_Address *smithy.Schema
-
-var UpdateSiteAddressOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "UpdateSiteAddressOutput",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateSiteAddressOutput_AddressType *smithy.Schema
-
-var UpdateSiteAddressOutput_Address *smithy.Schema
-
-var UpdateSiteInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "UpdateSiteInput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateSiteInput_SiteId *smithy.Schema
-
-var UpdateSiteInput_Name *smithy.Schema
-
-var UpdateSiteInput_Description *smithy.Schema
-
-var UpdateSiteInput_Notes *smithy.Schema
-
-var UpdateSiteOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "UpdateSiteOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateSiteOutput_Site *smithy.Schema
-
-var UpdateSiteRackPhysicalPropertiesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "UpdateSiteRackPhysicalPropertiesInput",
-}, smithy.ShapeTypeStructure, 10)
-var UpdateSiteRackPhysicalPropertiesInput_SiteId *smithy.Schema
-
-var UpdateSiteRackPhysicalPropertiesInput_PowerDrawKva *smithy.Schema
-
-var UpdateSiteRackPhysicalPropertiesInput_PowerPhase *smithy.Schema
-
-var UpdateSiteRackPhysicalPropertiesInput_PowerConnector *smithy.Schema
-
-var UpdateSiteRackPhysicalPropertiesInput_PowerFeedDrop *smithy.Schema
-
-var UpdateSiteRackPhysicalPropertiesInput_UplinkGbps *smithy.Schema
-
-var UpdateSiteRackPhysicalPropertiesInput_UplinkCount *smithy.Schema
-
-var UpdateSiteRackPhysicalPropertiesInput_FiberOpticCableType *smithy.Schema
-
-var UpdateSiteRackPhysicalPropertiesInput_OpticalStandard *smithy.Schema
-
-var UpdateSiteRackPhysicalPropertiesInput_MaximumSupportedWeightLbs *smithy.Schema
-
-var UpdateSiteRackPhysicalPropertiesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.outposts",
-	Name:      "UpdateSiteRackPhysicalPropertiesOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateSiteRackPhysicalPropertiesOutput_Site *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _ErrorMessage)
-
-	_AccountIdList_member = _AccountIdList.AddMember("member", _AccountId)
-
-	Address_ContactName = Address.AddMember("ContactName", _ContactName)
-
-	Address_ContactPhoneNumber = Address.AddMember("ContactPhoneNumber", _ContactPhoneNumber)
-
-	Address_AddressLine1 = Address.AddMember("AddressLine1", _AddressLine1)
-
-	Address_AddressLine2 = Address.AddMember("AddressLine2", _AddressLine2)
-
-	Address_AddressLine3 = Address.AddMember("AddressLine3", _AddressLine3)
-
-	Address_City = Address.AddMember("City", _City)
-
-	Address_StateOrRegion = Address.AddMember("StateOrRegion", _StateOrRegion)
-
-	Address_DistrictOrCounty = Address.AddMember("DistrictOrCounty", _DistrictOrCounty)
-
-	Address_PostalCode = Address.AddMember("PostalCode", _PostalCode)
-
-	Address_CountryCode = Address.AddMember("CountryCode", _CountryCode)
-
-	Address_Municipality = Address.AddMember("Municipality", _Municipality)
-
-	AddressType_SHIPPING_ADDRESS = AddressType.AddMember("SHIPPING_ADDRESS", smithyprelude.Unit)
-
-	AddressType_OPERATING_ADDRESS = AddressType.AddMember("OPERATING_ADDRESS", smithyprelude.Unit)
-
-	_AssetIdList_member = _AssetIdList.AddMember("member", _AssetId)
-
-	AssetType_COMPUTE = AssetType.AddMember("COMPUTE", smithyprelude.Unit)
-
-	AssetType_STORAGE = AssetType.AddMember("STORAGE", smithyprelude.Unit)
-
-	AssetType_POWERSHELF = AssetType.AddMember("POWERSHELF", smithyprelude.Unit)
-
-	AssetType_SWITCH = AssetType.AddMember("SWITCH", smithyprelude.Unit)
-
-	AssetType_NETWORKING = AssetType.AddMember("NETWORKING", smithyprelude.Unit)
-
-	ComputeAssetState_ACTIVE = ComputeAssetState.AddMember("ACTIVE", smithyprelude.Unit)
-
-	ComputeAssetState_ISOLATED = ComputeAssetState.AddMember("ISOLATED", smithyprelude.Unit)
-
-	ComputeAssetState_RETIRING = ComputeAssetState.AddMember("RETIRING", smithyprelude.Unit)
-
-	ComputeAssetState_INSTALLING = ComputeAssetState.AddMember("INSTALLING", smithyprelude.Unit)
-
-	_InstanceFamilies_member = _InstanceFamilies.AddMember("member", _InstanceFamilyName)
-
-	AssetInstanceTypeCapacity_InstanceType = AssetInstanceTypeCapacity.AddMember("InstanceType", _InstanceTypeName)
-
-	AssetInstanceTypeCapacity_Count = AssetInstanceTypeCapacity.AddMember("Count", _InstanceTypeCount)
-
-	_AssetInstanceCapacityList_member = _AssetInstanceCapacityList.AddMember("member", AssetInstanceTypeCapacity)
-
-	ComputeAttributes_HostId = ComputeAttributes.AddMember("HostId", _HostId)
-
-	ComputeAttributes_State = ComputeAttributes.AddMember("State", ComputeAssetState)
-
-	ComputeAttributes_InstanceFamilies = ComputeAttributes.AddMember("InstanceFamilies", _InstanceFamilies)
-
-	ComputeAttributes_InstanceTypeCapacities = ComputeAttributes.AddMember("InstanceTypeCapacities", _AssetInstanceCapacityList)
-
-	ComputeAttributes_MaxVcpus = ComputeAttributes.AddMember("MaxVcpus", _VCPUCount)
-
-	AssetLocation_RackElevation = AssetLocation.AddMember("RackElevation", _RackElevation)
-
-	AssetInfo_AssetId = AssetInfo.AddMember("AssetId", _AssetId)
-
-	AssetInfo_RackId = AssetInfo.AddMember("RackId", _RackId)
-
-	AssetInfo_AssetType = AssetInfo.AddMember("AssetType", AssetType)
-
-	AssetInfo_ComputeAttributes = AssetInfo.AddMember("ComputeAttributes", ComputeAttributes)
-
-	AssetInfo_AssetLocation = AssetInfo.AddMember("AssetLocation", AssetLocation)
-
-	AWSServiceName_AWS = AWSServiceName.AddMember("AWS", smithyprelude.Unit)
-
-	AWSServiceName_EC2 = AWSServiceName.AddMember("EC2", smithyprelude.Unit)
-
-	AWSServiceName_EKS = AWSServiceName.AddMember("EKS", smithyprelude.Unit)
-
-	AWSServiceName_ELASTICACHE = AWSServiceName.AddMember("ELASTICACHE", smithyprelude.Unit)
-
-	AWSServiceName_ELB = AWSServiceName.AddMember("ELB", smithyprelude.Unit)
-
-	AWSServiceName_RDS = AWSServiceName.AddMember("RDS", smithyprelude.Unit)
-
-	AWSServiceName_ROUTE53 = AWSServiceName.AddMember("ROUTE53", smithyprelude.Unit)
-
-	AssetInstance_InstanceId = AssetInstance.AddMember("InstanceId", _InstanceId)
-
-	AssetInstance_InstanceType = AssetInstance.AddMember("InstanceType", _OutpostInstanceType)
-
-	AssetInstance_AssetId = AssetInstance.AddMember("AssetId", _AssetId)
-
-	AssetInstance_AccountId = AssetInstance.AddMember("AccountId", _AccountId)
-
-	AssetInstance_AwsServiceName = AssetInstance.AddMember("AwsServiceName", AWSServiceName)
-
-	_AssetInstanceList_member = _AssetInstanceList.AddMember("member", AssetInstance)
-
-	_AssetListDefinition_member = _AssetListDefinition.AddMember("member", AssetInfo)
-
-	AssetState_ACTIVE = AssetState.AddMember("ACTIVE", smithyprelude.Unit)
-
-	AssetState_RETIRING = AssetState.AddMember("RETIRING", smithyprelude.Unit)
-
-	AssetState_ISOLATED = AssetState.AddMember("ISOLATED", smithyprelude.Unit)
-
-	AssetState_INSTALLING = AssetState.AddMember("INSTALLING", smithyprelude.Unit)
-
-	_AssetTypeList_member = _AssetTypeList.AddMember("member", AssetType)
-
-	_AvailabilityZoneIdList_member = _AvailabilityZoneIdList.AddMember("member", _AvailabilityZoneId)
-
-	_AvailabilityZoneList_member = _AvailabilityZoneList.AddMember("member", _AvailabilityZone)
-
-	_AWSServiceNameList_member = _AWSServiceNameList.AddMember("member", AWSServiceName)
-
-	BlockingInstance_InstanceId = BlockingInstance.AddMember("InstanceId", _InstanceId)
-
-	BlockingInstance_AccountId = BlockingInstance.AddMember("AccountId", _AccountId)
-
-	BlockingInstance_AwsServiceName = BlockingInstance.AddMember("AwsServiceName", AWSServiceName)
-
-	_BlockingInstancesList_member = _BlockingInstancesList.AddMember("member", BlockingInstance)
-
-	BlockingResourceType_EC2_INSTANCE = BlockingResourceType.AddMember("EC2_INSTANCE", smithyprelude.Unit)
-
-	BlockingResourceType_OUTPOST_RAM_SHARE = BlockingResourceType.AddMember("OUTPOST_RAM_SHARE", smithyprelude.Unit)
-
-	BlockingResourceType_LGW_ROUTING_DOMAIN = BlockingResourceType.AddMember("LGW_ROUTING_DOMAIN", smithyprelude.Unit)
-
-	BlockingResourceType_LGW_ROUTE_TABLE = BlockingResourceType.AddMember("LGW_ROUTE_TABLE", smithyprelude.Unit)
-
-	BlockingResourceType_LGW_VIRTUAL_INTERFACE_GROUP = BlockingResourceType.AddMember("LGW_VIRTUAL_INTERFACE_GROUP", smithyprelude.Unit)
-
-	BlockingResourceType_OUTPOST_ORDER_CANCELLABLE = BlockingResourceType.AddMember("OUTPOST_ORDER_CANCELLABLE", smithyprelude.Unit)
-
-	BlockingResourceType_OUTPOST_ORDER_INTERVENTION_REQUIRED = BlockingResourceType.AddMember("OUTPOST_ORDER_INTERVENTION_REQUIRED", smithyprelude.Unit)
-
-	_BlockingResourceTypeList_member = _BlockingResourceTypeList.AddMember("member", BlockingResourceType)
-
-	QuoteCapacityType_EC2 = QuoteCapacityType.AddMember("EC2", smithyprelude.Unit)
-
-	QuoteCapacityType_EBS = QuoteCapacityType.AddMember("EBS", smithyprelude.Unit)
-
-	QuoteCapacityType_S3 = QuoteCapacityType.AddMember("S3", smithyprelude.Unit)
-
-	QuoteCapacity_QuoteCapacityType = QuoteCapacity.AddMember("QuoteCapacityType", QuoteCapacityType)
-
-	QuoteCapacity_Unit = QuoteCapacity.AddMember("Unit", _String)
-
-	QuoteCapacity_Quantity = QuoteCapacity.AddMember("Quantity", _NullableFloat)
-
-	_QuoteCapacityList_member = _QuoteCapacityList.AddMember("member", QuoteCapacity)
-
-	CapacitySummary_ExistingCapacities = CapacitySummary.AddMember("ExistingCapacities", _QuoteCapacityList)
-
-	CapacitySummary_FinalCapacities = CapacitySummary.AddMember("FinalCapacities", _QuoteCapacityList)
-
-	CapacitySummary_CapacityChange = CapacitySummary.AddMember("CapacityChange", _QuoteCapacityList)
-
-	CapacityTaskFailureType_UNSUPPORTED_CAPACITY_CONFIGURATION = CapacityTaskFailureType.AddMember("UNSUPPORTED_CAPACITY_CONFIGURATION", smithyprelude.Unit)
-
-	CapacityTaskFailureType_UNEXPECTED_ASSET_STATE = CapacityTaskFailureType.AddMember("UNEXPECTED_ASSET_STATE", smithyprelude.Unit)
-
-	CapacityTaskFailureType_BLOCKING_INSTANCES_NOT_EVACUATED = CapacityTaskFailureType.AddMember("BLOCKING_INSTANCES_NOT_EVACUATED", smithyprelude.Unit)
-
-	CapacityTaskFailureType_INTERNAL_SERVER_ERROR = CapacityTaskFailureType.AddMember("INTERNAL_SERVER_ERROR", smithyprelude.Unit)
-
-	CapacityTaskFailureType_RESOURCE_NOT_FOUND = CapacityTaskFailureType.AddMember("RESOURCE_NOT_FOUND", smithyprelude.Unit)
-
-	CapacityTaskFailure_Reason = CapacityTaskFailure.AddMember("Reason", _CapacityTaskStatusReason)
-
-	CapacityTaskFailure_Type = CapacityTaskFailure.AddMember("Type", CapacityTaskFailureType)
-
-	CapacityTaskStatus_REQUESTED = CapacityTaskStatus.AddMember("REQUESTED", smithyprelude.Unit)
-
-	CapacityTaskStatus_IN_PROGRESS = CapacityTaskStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	CapacityTaskStatus_FAILED = CapacityTaskStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	CapacityTaskStatus_COMPLETED = CapacityTaskStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	CapacityTaskStatus_WAITING_FOR_EVACUATION = CapacityTaskStatus.AddMember("WAITING_FOR_EVACUATION", smithyprelude.Unit)
-
-	CapacityTaskStatus_CANCELLATION_IN_PROGRESS = CapacityTaskStatus.AddMember("CANCELLATION_IN_PROGRESS", smithyprelude.Unit)
-
-	CapacityTaskStatus_CANCELLED = CapacityTaskStatus.AddMember("CANCELLED", smithyprelude.Unit)
-
-	CapacityTaskSummary_CapacityTaskId = CapacityTaskSummary.AddMember("CapacityTaskId", _CapacityTaskId)
-
-	CapacityTaskSummary_OutpostId = CapacityTaskSummary.AddMember("OutpostId", _OutpostId)
-
-	CapacityTaskSummary_OrderId = CapacityTaskSummary.AddMember("OrderId", _OrderId)
-
-	CapacityTaskSummary_AssetId = CapacityTaskSummary.AddMember("AssetId", _AssetId)
-
-	CapacityTaskSummary_CapacityTaskStatus = CapacityTaskSummary.AddMember("CapacityTaskStatus", CapacityTaskStatus)
-
-	CapacityTaskSummary_CreationDate = CapacityTaskSummary.AddMember("CreationDate", _ISO8601Timestamp)
-
-	CapacityTaskSummary_CompletionDate = CapacityTaskSummary.AddMember("CompletionDate", _ISO8601Timestamp)
-
-	CapacityTaskSummary_LastModifiedDate = CapacityTaskSummary.AddMember("LastModifiedDate", _ISO8601Timestamp)
-
-	_CapacityTaskList_member = _CapacityTaskList.AddMember("member", CapacityTaskSummary)
-
-	_CapacityTaskStatusList_member = _CapacityTaskStatusList.AddMember("member", CapacityTaskStatus)
-
-	CatalogItemStatus_AVAILABLE = CatalogItemStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	CatalogItemStatus_DISCONTINUED = CatalogItemStatus.AddMember("DISCONTINUED", smithyprelude.Unit)
-
-	EC2Capacity_Family = EC2Capacity.AddMember("Family", _Family)
-
-	EC2Capacity_MaxSize = EC2Capacity.AddMember("MaxSize", _MaxSize)
-
-	EC2Capacity_Quantity = EC2Capacity.AddMember("Quantity", _Quantity)
-
-	_EC2CapacityListDefinition_member = _EC2CapacityListDefinition.AddMember("member", EC2Capacity)
-
-	_SupportedUplinkGbpsListDefinition_member = _SupportedUplinkGbpsListDefinition.AddMember("member", _SupportedUplinkGbps)
-
-	SupportedStorageEnum_EBS = SupportedStorageEnum.AddMember("EBS", smithyprelude.Unit)
-
-	SupportedStorageEnum_S3 = SupportedStorageEnum.AddMember("S3", smithyprelude.Unit)
-
-	_SupportedStorageList_member = _SupportedStorageList.AddMember("member", SupportedStorageEnum)
-
-	RackScalingType_SINGLE_RACK = RackScalingType.AddMember("SINGLE_RACK", smithyprelude.Unit)
-
-	RackScalingType_MULTI_RACK = RackScalingType.AddMember("MULTI_RACK", smithyprelude.Unit)
-
-	CatalogItem_CatalogItemId = CatalogItem.AddMember("CatalogItemId", _SkuCode)
-
-	CatalogItem_ItemStatus = CatalogItem.AddMember("ItemStatus", CatalogItemStatus)
-
-	CatalogItem_EC2Capacities = CatalogItem.AddMember("EC2Capacities", _EC2CapacityListDefinition)
-
-	CatalogItem_PowerKva = CatalogItem.AddMember("PowerKva", _CatalogItemPowerKva)
-
-	CatalogItem_WeightLbs = CatalogItem.AddMember("WeightLbs", _CatalogItemWeightLbs)
-
-	CatalogItem_SupportedUplinkGbps = CatalogItem.AddMember("SupportedUplinkGbps", _SupportedUplinkGbpsListDefinition)
-
-	CatalogItem_SupportedStorage = CatalogItem.AddMember("SupportedStorage", _SupportedStorageList)
-
-	CatalogItem_RackScalingType = CatalogItem.AddMember("RackScalingType", RackScalingType)
-
-	CatalogItemClass_RACK = CatalogItemClass.AddMember("RACK", smithyprelude.Unit)
-
-	CatalogItemClass_SERVER = CatalogItemClass.AddMember("SERVER", smithyprelude.Unit)
-
-	_CatalogItemClassList_member = _CatalogItemClassList.AddMember("member", CatalogItemClass)
-
-	_CatalogItemListDefinition_member = _CatalogItemListDefinition.AddMember("member", CatalogItem)
-
-	_CIDRList_member = _CIDRList.AddMember("member", _CIDR)
-
-	_CityList_member = _CityList.AddMember("member", _City)
-
-	ResourceType_OUTPOST = ResourceType.AddMember("OUTPOST", smithyprelude.Unit)
-
-	ResourceType_ORDER = ResourceType.AddMember("ORDER", smithyprelude.Unit)
-
-	ConflictException_Message = ConflictException.AddMember("Message", _ErrorMessage)
-
-	ConflictException_ResourceId = ConflictException.AddMember("ResourceId", _String)
-
-	ConflictException_ResourceType = ConflictException.AddMember("ResourceType", ResourceType)
-
-	ConnectionDetails_ClientPublicKey = ConnectionDetails.AddMember("ClientPublicKey", _WireGuardPublicKey)
-
-	ConnectionDetails_ServerPublicKey = ConnectionDetails.AddMember("ServerPublicKey", _WireGuardPublicKey)
-
-	ConnectionDetails_ServerEndpoint = ConnectionDetails.AddMember("ServerEndpoint", _ServerEndpoint)
-
-	ConnectionDetails_ClientTunnelAddress = ConnectionDetails.AddMember("ClientTunnelAddress", _CIDR)
-
-	ConnectionDetails_ServerTunnelAddress = ConnectionDetails.AddMember("ServerTunnelAddress", _CIDR)
-
-	ConnectionDetails_AllowedIps = ConnectionDetails.AddMember("AllowedIps", _CIDRList)
-
-	_CountryCodeList_member = _CountryCodeList.AddMember("member", _CountryCode)
-
-	CurrencyCode_USD = CurrencyCode.AddMember("USD", smithyprelude.Unit)
-
-	DecommissionRequestStatus_SKIPPED = DecommissionRequestStatus.AddMember("SKIPPED", smithyprelude.Unit)
-
-	DecommissionRequestStatus_BLOCKED = DecommissionRequestStatus.AddMember("BLOCKED", smithyprelude.Unit)
-
-	DecommissionRequestStatus_REQUESTED = DecommissionRequestStatus.AddMember("REQUESTED", smithyprelude.Unit)
-
-	FormFactor_RACK = FormFactor.AddMember("RACK", smithyprelude.Unit)
-
-	FormFactor_SERVER = FormFactor.AddMember("SERVER", smithyprelude.Unit)
-
-	OutpostGeneration_GENERATION_2 = OutpostGeneration.AddMember("GENERATION_2", smithyprelude.Unit)
-
-	OutpostGeneration_GENERATION_1 = OutpostGeneration.AddMember("GENERATION_1", smithyprelude.Unit)
-
-	FormFactorConfig_FormFactor = FormFactorConfig.AddMember("FormFactor", FormFactor)
-
-	FormFactorConfig_OutpostGeneration = FormFactorConfig.AddMember("OutpostGeneration", OutpostGeneration)
-
-	_FormFactorConfigList_member = _FormFactorConfigList.AddMember("member", FormFactorConfig)
-
-	DetailedInstanceTypeItem_InstanceType = DetailedInstanceTypeItem.AddMember("InstanceType", _InstanceType)
-
-	DetailedInstanceTypeItem_VCPUs = DetailedInstanceTypeItem.AddMember("VCPUs", _VCPUCount)
-
-	DetailedInstanceTypeItem_MemoryInMib = DetailedInstanceTypeItem.AddMember("MemoryInMib", _MemoryInMib)
-
-	DetailedInstanceTypeItem_NetworkPerformance = DetailedInstanceTypeItem.AddMember("NetworkPerformance", _NetworkPerformance)
-
-	DetailedInstanceTypeItem_FormFactorConfigs = DetailedInstanceTypeItem.AddMember("FormFactorConfigs", _FormFactorConfigList)
-
-	_DetailedInstanceTypeListDefinition_member = _DetailedInstanceTypeListDefinition.AddMember("member", DetailedInstanceTypeItem)
-
-	_EC2FamilyList_member = _EC2FamilyList.AddMember("member", _Family)
-
-	FiberOpticCableType_SINGLE_MODE = FiberOpticCableType.AddMember("SINGLE_MODE", smithyprelude.Unit)
-
-	FiberOpticCableType_MULTI_MODE = FiberOpticCableType.AddMember("MULTI_MODE", smithyprelude.Unit)
-
-	_HostIdList_member = _HostIdList.AddMember("member", _HostId)
-
-	_InstanceIdList_member = _InstanceIdList.AddMember("member", _InstanceId)
-
-	InstancesToExclude_Instances = InstancesToExclude.AddMember("Instances", _InstanceIdList)
-
-	InstancesToExclude_AccountIds = InstancesToExclude.AddMember("AccountIds", _AccountIdList)
-
-	InstancesToExclude_Services = InstancesToExclude.AddMember("Services", _AWSServiceNameList)
-
-	InstanceTypeCapacity_InstanceType = InstanceTypeCapacity.AddMember("InstanceType", _InstanceTypeName)
-
-	InstanceTypeCapacity_Count = InstanceTypeCapacity.AddMember("Count", _InstanceTypeCount)
-
-	InstanceTypeItem_InstanceType = InstanceTypeItem.AddMember("InstanceType", _InstanceType)
-
-	InstanceTypeItem_VCPUs = InstanceTypeItem.AddMember("VCPUs", _VCPUCount)
-
-	_InstanceTypeListDefinition_member = _InstanceTypeListDefinition.AddMember("member", InstanceTypeItem)
-
-	InternalServerException_Message = InternalServerException.AddMember("Message", _ErrorMessage)
-
-	_LifeCycleStatusList_member = _LifeCycleStatusList.AddMember("member", _LifeCycleStatus)
-
-	LineItemStatus_PREPARING = LineItemStatus.AddMember("PREPARING", smithyprelude.Unit)
-
-	LineItemStatus_BUILDING = LineItemStatus.AddMember("BUILDING", smithyprelude.Unit)
-
-	LineItemStatus_SHIPPED = LineItemStatus.AddMember("SHIPPED", smithyprelude.Unit)
-
-	LineItemStatus_DELIVERED = LineItemStatus.AddMember("DELIVERED", smithyprelude.Unit)
-
-	LineItemStatus_INSTALLING = LineItemStatus.AddMember("INSTALLING", smithyprelude.Unit)
-
-	LineItemStatus_INSTALLED = LineItemStatus.AddMember("INSTALLED", smithyprelude.Unit)
-
-	LineItemStatus_ERROR = LineItemStatus.AddMember("ERROR", smithyprelude.Unit)
-
-	LineItemStatus_CANCELLED = LineItemStatus.AddMember("CANCELLED", smithyprelude.Unit)
-
-	LineItemStatus_REPLACED = LineItemStatus.AddMember("REPLACED", smithyprelude.Unit)
-
-	ShipmentCarrier_DHL = ShipmentCarrier.AddMember("DHL", smithyprelude.Unit)
-
-	ShipmentCarrier_DBS = ShipmentCarrier.AddMember("DBS", smithyprelude.Unit)
-
-	ShipmentCarrier_FEDEX = ShipmentCarrier.AddMember("FEDEX", smithyprelude.Unit)
-
-	ShipmentCarrier_UPS = ShipmentCarrier.AddMember("UPS", smithyprelude.Unit)
-
-	ShipmentCarrier_EXPEDITORS = ShipmentCarrier.AddMember("EXPEDITORS", smithyprelude.Unit)
-
-	ShipmentInformation_ShipmentTrackingNumber = ShipmentInformation.AddMember("ShipmentTrackingNumber", _TrackingId)
-
-	ShipmentInformation_ShipmentCarrier = ShipmentInformation.AddMember("ShipmentCarrier", ShipmentCarrier)
-
-	_MacAddressList_member = _MacAddressList.AddMember("member", _MacAddress)
-
-	LineItemAssetInformation_AssetId = LineItemAssetInformation.AddMember("AssetId", _AssetId)
-
-	LineItemAssetInformation_MacAddressList = LineItemAssetInformation.AddMember("MacAddressList", _MacAddressList)
-
-	_LineItemAssetInformationList_member = _LineItemAssetInformationList.AddMember("member", LineItemAssetInformation)
-
-	LineItem_CatalogItemId = LineItem.AddMember("CatalogItemId", _SkuCode)
-
-	LineItem_LineItemId = LineItem.AddMember("LineItemId", _LineItemId)
-
-	LineItem_Quantity = LineItem.AddMember("Quantity", _LineItemQuantity)
-
-	LineItem_Status = LineItem.AddMember("Status", LineItemStatus)
-
-	LineItem_ShipmentInformation = LineItem.AddMember("ShipmentInformation", ShipmentInformation)
-
-	LineItem_AssetInformationList = LineItem.AddMember("AssetInformationList", _LineItemAssetInformationList)
-
-	LineItem_PreviousLineItemId = LineItem.AddMember("PreviousLineItemId", _LineItemId)
-
-	LineItem_PreviousOrderId = LineItem.AddMember("PreviousOrderId", _OrderId)
-
-	_LineItemListDefinition_member = _LineItemListDefinition.AddMember("member", LineItem)
-
-	LineItemRequest_CatalogItemId = LineItemRequest.AddMember("CatalogItemId", _SkuCode)
-
-	LineItemRequest_Quantity = LineItemRequest.AddMember("Quantity", _LineItemQuantity)
-
-	_LineItemRequestListDefinition_member = _LineItemRequestListDefinition.AddMember("member", LineItemRequest)
-
-	_LineItemStatusCounts_key = _LineItemStatusCounts.AddMember("key", LineItemStatus)
-
-	_LineItemStatusCounts_value = _LineItemStatusCounts.AddMember("value", _LineItemQuantity)
-
-	MaximumSupportedWeightLbs_NO_LIMIT = MaximumSupportedWeightLbs.AddMember("NO_LIMIT", smithyprelude.Unit)
-
-	MaximumSupportedWeightLbs_MAX_1400_LBS = MaximumSupportedWeightLbs.AddMember("MAX_1400_LBS", smithyprelude.Unit)
-
-	MaximumSupportedWeightLbs_MAX_1600_LBS = MaximumSupportedWeightLbs.AddMember("MAX_1600_LBS", smithyprelude.Unit)
-
-	MaximumSupportedWeightLbs_MAX_1800_LBS = MaximumSupportedWeightLbs.AddMember("MAX_1800_LBS", smithyprelude.Unit)
-
-	MaximumSupportedWeightLbs_MAX_2000_LBS = MaximumSupportedWeightLbs.AddMember("MAX_2000_LBS", smithyprelude.Unit)
-
-	NotFoundException_Message = NotFoundException.AddMember("Message", _ErrorMessage)
-
-	OpticalStandard_OPTIC_10GBASE_SR = OpticalStandard.AddMember("OPTIC_10GBASE_SR", smithyprelude.Unit)
-
-	OpticalStandard_OPTIC_10GBASE_IR = OpticalStandard.AddMember("OPTIC_10GBASE_IR", smithyprelude.Unit)
-
-	OpticalStandard_OPTIC_10GBASE_LR = OpticalStandard.AddMember("OPTIC_10GBASE_LR", smithyprelude.Unit)
-
-	OpticalStandard_OPTIC_40GBASE_SR = OpticalStandard.AddMember("OPTIC_40GBASE_SR", smithyprelude.Unit)
-
-	OpticalStandard_OPTIC_40GBASE_ESR = OpticalStandard.AddMember("OPTIC_40GBASE_ESR", smithyprelude.Unit)
-
-	OpticalStandard_OPTIC_40GBASE_IR4_LR4L = OpticalStandard.AddMember("OPTIC_40GBASE_IR4_LR4L", smithyprelude.Unit)
-
-	OpticalStandard_OPTIC_40GBASE_LR4 = OpticalStandard.AddMember("OPTIC_40GBASE_LR4", smithyprelude.Unit)
-
-	OpticalStandard_OPTIC_100GBASE_SR4 = OpticalStandard.AddMember("OPTIC_100GBASE_SR4", smithyprelude.Unit)
-
-	OpticalStandard_OPTIC_100GBASE_CWDM4 = OpticalStandard.AddMember("OPTIC_100GBASE_CWDM4", smithyprelude.Unit)
-
-	OpticalStandard_OPTIC_100GBASE_LR4 = OpticalStandard.AddMember("OPTIC_100GBASE_LR4", smithyprelude.Unit)
-
-	OpticalStandard_OPTIC_100G_PSM4_MSA = OpticalStandard.AddMember("OPTIC_100G_PSM4_MSA", smithyprelude.Unit)
-
-	OpticalStandard_OPTIC_1000BASE_LX = OpticalStandard.AddMember("OPTIC_1000BASE_LX", smithyprelude.Unit)
-
-	OpticalStandard_OPTIC_1000BASE_SX = OpticalStandard.AddMember("OPTIC_1000BASE_SX", smithyprelude.Unit)
-
-	OrderStatus_RECEIVED = OrderStatus.AddMember("RECEIVED", smithyprelude.Unit)
-
-	OrderStatus_PENDING = OrderStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	OrderStatus_PROCESSING = OrderStatus.AddMember("PROCESSING", smithyprelude.Unit)
-
-	OrderStatus_INSTALLING = OrderStatus.AddMember("INSTALLING", smithyprelude.Unit)
-
-	OrderStatus_FULFILLED = OrderStatus.AddMember("FULFILLED", smithyprelude.Unit)
-
-	OrderStatus_CANCELLED = OrderStatus.AddMember("CANCELLED", smithyprelude.Unit)
-
-	OrderStatus_PREPARING = OrderStatus.AddMember("PREPARING", smithyprelude.Unit)
-
-	OrderStatus_IN_PROGRESS = OrderStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	OrderStatus_DELIVERED = OrderStatus.AddMember("DELIVERED", smithyprelude.Unit)
-
-	OrderStatus_COMPLETED = OrderStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	OrderStatus_ERROR = OrderStatus.AddMember("ERROR", smithyprelude.Unit)
-
-	PaymentOption_ALL_UPFRONT = PaymentOption.AddMember("ALL_UPFRONT", smithyprelude.Unit)
-
-	PaymentOption_NO_UPFRONT = PaymentOption.AddMember("NO_UPFRONT", smithyprelude.Unit)
-
-	PaymentOption_PARTIAL_UPFRONT = PaymentOption.AddMember("PARTIAL_UPFRONT", smithyprelude.Unit)
-
-	PaymentTerm_THREE_YEARS = PaymentTerm.AddMember("THREE_YEARS", smithyprelude.Unit)
-
-	PaymentTerm_ONE_YEAR = PaymentTerm.AddMember("ONE_YEAR", smithyprelude.Unit)
-
-	PaymentTerm_FIVE_YEARS = PaymentTerm.AddMember("FIVE_YEARS", smithyprelude.Unit)
-
-	OrderType_OUTPOST = OrderType.AddMember("OUTPOST", smithyprelude.Unit)
-
-	OrderType_REPLACEMENT = OrderType.AddMember("REPLACEMENT", smithyprelude.Unit)
-
-	Order_OutpostId = Order.AddMember("OutpostId", _OutpostIdOnly)
-
-	Order_QuoteIdentifier = Order.AddMember("QuoteIdentifier", _QuoteIdentifier)
-
-	Order_QuoteOptionIdentifier = Order.AddMember("QuoteOptionIdentifier", _QuoteOptionIdentifier)
-
-	Order_OrderId = Order.AddMember("OrderId", _OrderId)
-
-	Order_Status = Order.AddMember("Status", OrderStatus)
-
-	Order_LineItems = Order.AddMember("LineItems", _LineItemListDefinition)
-
-	Order_PaymentOption = Order.AddMember("PaymentOption", PaymentOption)
-
-	Order_OrderSubmissionDate = Order.AddMember("OrderSubmissionDate", _ISO8601Timestamp)
-
-	Order_OrderFulfilledDate = Order.AddMember("OrderFulfilledDate", _ISO8601Timestamp)
-
-	Order_PaymentTerm = Order.AddMember("PaymentTerm", PaymentTerm)
-
-	Order_OrderType = Order.AddMember("OrderType", OrderType)
-
-	_OrderIdList_member = _OrderIdList.AddMember("member", _String)
-
-	OrderingRequirementType_OUTPOST_ACTIVE_CHECK_ERROR = OrderingRequirementType.AddMember("OUTPOST_ACTIVE_CHECK_ERROR", smithyprelude.Unit)
-
-	OrderingRequirementType_MAXIMUM_ALLOWED_ORDERS_CHECK_ERROR = OrderingRequirementType.AddMember("MAXIMUM_ALLOWED_ORDERS_CHECK_ERROR", smithyprelude.Unit)
-
-	OrderingRequirementType_VALID_ZIP_CODE_CHECK_ERROR = OrderingRequirementType.AddMember("VALID_ZIP_CODE_CHECK_ERROR", smithyprelude.Unit)
-
-	OrderingRequirementType_RACK_PHYSICAL_PROPERTIES_CHECK_ERROR = OrderingRequirementType.AddMember("RACK_PHYSICAL_PROPERTIES_CHECK_ERROR", smithyprelude.Unit)
-
-	OrderingRequirementType_OPERATING_ADDRESS_EXISTENCE_CHECK_ERROR = OrderingRequirementType.AddMember("OPERATING_ADDRESS_EXISTENCE_CHECK_ERROR", smithyprelude.Unit)
-
-	OrderingRequirementType_SHIPPING_ADDRESS_EXISTENCE_CHECK_ERROR = OrderingRequirementType.AddMember("SHIPPING_ADDRESS_EXISTENCE_CHECK_ERROR", smithyprelude.Unit)
-
-	OrderingRequirementType_COUNTRY_CODE_MISMATCH_CHECK_ERROR = OrderingRequirementType.AddMember("COUNTRY_CODE_MISMATCH_CHECK_ERROR", smithyprelude.Unit)
-
-	OrderingRequirementType_OUTPOST_GENERATION_MISMATCH_ERROR = OrderingRequirementType.AddMember("OUTPOST_GENERATION_MISMATCH_ERROR", smithyprelude.Unit)
-
-	OrderingRequirementType_UNSUPPORTED = OrderingRequirementType.AddMember("UNSUPPORTED", smithyprelude.Unit)
-
-	OrderingRequirementType_OUTPOST_ID_MISSING_ON_QUOTE_ERROR = OrderingRequirementType.AddMember("OUTPOST_ID_MISSING_ON_QUOTE_ERROR", smithyprelude.Unit)
-
-	OrderingRequirementType_ENTERPRISE_SUPPORT_ERROR = OrderingRequirementType.AddMember("ENTERPRISE_SUPPORT_ERROR", smithyprelude.Unit)
-
-	OrderingRequirementType_SHIPPING_ADDRESS_MISSING_CONTACT_NAME_ERROR = OrderingRequirementType.AddMember("SHIPPING_ADDRESS_MISSING_CONTACT_NAME_ERROR", smithyprelude.Unit)
-
-	OrderingRequirementType_SHIPPING_ADDRESS_MISSING_CONTACT_NUMBER_ERROR = OrderingRequirementType.AddMember("SHIPPING_ADDRESS_MISSING_CONTACT_NUMBER_ERROR", smithyprelude.Unit)
-
-	OrderingRequirementType_SHIPPING_ADDRESS_MISSING_CONTACT_INFO_ERROR = OrderingRequirementType.AddMember("SHIPPING_ADDRESS_MISSING_CONTACT_INFO_ERROR", smithyprelude.Unit)
-
-	OrderingRequirementType_OUTPOST_STATE_CHANGED_ERROR = OrderingRequirementType.AddMember("OUTPOST_STATE_CHANGED_ERROR", smithyprelude.Unit)
-
-	OrderingRequirementType_OUTPOST_NOT_FOUND_ERROR = OrderingRequirementType.AddMember("OUTPOST_NOT_FOUND_ERROR", smithyprelude.Unit)
-
-	OrderingRequirementType_OUTPOST_RENEWAL_REQUIRED_ERROR = OrderingRequirementType.AddMember("OUTPOST_RENEWAL_REQUIRED_ERROR", smithyprelude.Unit)
-
-	OrderingRequirementStatus_PASS = OrderingRequirementStatus.AddMember("PASS", smithyprelude.Unit)
-
-	OrderingRequirementStatus_FAIL = OrderingRequirementStatus.AddMember("FAIL", smithyprelude.Unit)
-
-	OrderingRequirementStatus_EXEMPT = OrderingRequirementStatus.AddMember("EXEMPT", smithyprelude.Unit)
-
-	OrderingRequirement_StatusMessage = OrderingRequirement.AddMember("StatusMessage", _StatusMessage)
-
-	OrderingRequirement_OrderingRequirementType = OrderingRequirement.AddMember("OrderingRequirementType", OrderingRequirementType)
-
-	OrderingRequirement_Status = OrderingRequirement.AddMember("Status", OrderingRequirementStatus)
-
-	_OrderingRequirementList_member = _OrderingRequirementList.AddMember("member", OrderingRequirement)
-
-	OrderSummary_OutpostId = OrderSummary.AddMember("OutpostId", _OutpostIdOnly)
-
-	OrderSummary_OrderId = OrderSummary.AddMember("OrderId", _OrderId)
-
-	OrderSummary_OrderType = OrderSummary.AddMember("OrderType", OrderType)
-
-	OrderSummary_Status = OrderSummary.AddMember("Status", OrderStatus)
-
-	OrderSummary_LineItemCountsByStatus = OrderSummary.AddMember("LineItemCountsByStatus", _LineItemStatusCounts)
-
-	OrderSummary_OrderSubmissionDate = OrderSummary.AddMember("OrderSubmissionDate", _ISO8601Timestamp)
-
-	OrderSummary_OrderFulfilledDate = OrderSummary.AddMember("OrderFulfilledDate", _ISO8601Timestamp)
-
-	_OrderSummaryListDefinition_member = _OrderSummaryListDefinition.AddMember("member", OrderSummary)
-
-	_TagMap_key = _TagMap.AddMember("key", _TagKey)
-
-	_TagMap_value = _TagMap.AddMember("value", _TagValue)
-
-	SupportedHardwareType_RACK = SupportedHardwareType.AddMember("RACK", smithyprelude.Unit)
-
-	SupportedHardwareType_SERVER = SupportedHardwareType.AddMember("SERVER", smithyprelude.Unit)
-
-	Outpost_OutpostId = Outpost.AddMember("OutpostId", _OutpostId)
-
-	Outpost_OwnerId = Outpost.AddMember("OwnerId", _OwnerId)
-
-	Outpost_OutpostArn = Outpost.AddMember("OutpostArn", _OutpostArn)
-
-	Outpost_SiteId = Outpost.AddMember("SiteId", _SiteId)
-
-	Outpost_Name = Outpost.AddMember("Name", _OutpostName)
-
-	Outpost_Description = Outpost.AddMember("Description", _OutpostDescription)
-
-	Outpost_LifeCycleStatus = Outpost.AddMember("LifeCycleStatus", _LifeCycleStatus)
-
-	Outpost_AvailabilityZone = Outpost.AddMember("AvailabilityZone", _AvailabilityZone)
-
-	Outpost_AvailabilityZoneId = Outpost.AddMember("AvailabilityZoneId", _AvailabilityZoneId)
-
-	Outpost_Tags = Outpost.AddMember("Tags", _TagMap)
-
-	Outpost_SiteArn = Outpost.AddMember("SiteArn", _SiteArn)
-
-	Outpost_SupportedHardwareType = Outpost.AddMember("SupportedHardwareType", SupportedHardwareType)
-
-	Outpost_Generation = Outpost.AddMember("Generation", OutpostGeneration)
-
-	Outpost_RackScalingType = Outpost.AddMember("RackScalingType", RackScalingType)
-
-	_OutpostInstanceTypeList_member = _OutpostInstanceTypeList.AddMember("member", _OutpostInstanceType)
-
-	_outpostListDefinition_member = _outpostListDefinition.AddMember("member", Outpost)
-
-	_PaymentOptionList_member = _PaymentOptionList.AddMember("member", PaymentOption)
-
-	_PaymentTermList_member = _PaymentTermList.AddMember("member", PaymentTerm)
-
-	PowerConnector_L6_30P = PowerConnector.AddMember("L6_30P", smithyprelude.Unit)
-
-	PowerConnector_IEC309 = PowerConnector.AddMember("IEC309", smithyprelude.Unit)
-
-	PowerConnector_AH530P7W = PowerConnector.AddMember("AH530P7W", smithyprelude.Unit)
-
-	PowerConnector_AH532P6W = PowerConnector.AddMember("AH532P6W", smithyprelude.Unit)
-
-	PowerConnector_CS8365C = PowerConnector.AddMember("CS8365C", smithyprelude.Unit)
-
-	PowerDrawKva_POWER_5_KVA = PowerDrawKva.AddMember("POWER_5_KVA", smithyprelude.Unit)
-
-	PowerDrawKva_POWER_10_KVA = PowerDrawKva.AddMember("POWER_10_KVA", smithyprelude.Unit)
-
-	PowerDrawKva_POWER_15_KVA = PowerDrawKva.AddMember("POWER_15_KVA", smithyprelude.Unit)
-
-	PowerDrawKva_POWER_30_KVA = PowerDrawKva.AddMember("POWER_30_KVA", smithyprelude.Unit)
-
-	PowerFeedDrop_ABOVE_RACK = PowerFeedDrop.AddMember("ABOVE_RACK", smithyprelude.Unit)
-
-	PowerFeedDrop_BELOW_RACK = PowerFeedDrop.AddMember("BELOW_RACK", smithyprelude.Unit)
-
-	PowerPhase_SINGLE_PHASE = PowerPhase.AddMember("SINGLE_PHASE", smithyprelude.Unit)
-
-	PowerPhase_THREE_PHASE = PowerPhase.AddMember("THREE_PHASE", smithyprelude.Unit)
-
-	QuotePricingType_SUBSCRIPTION = QuotePricingType.AddMember("SUBSCRIPTION", smithyprelude.Unit)
-
-	SubscriptionPricingDetails_PaymentOption = SubscriptionPricingDetails.AddMember("PaymentOption", PaymentOption)
-
-	SubscriptionPricingDetails_PaymentTerm = SubscriptionPricingDetails.AddMember("PaymentTerm", PaymentTerm)
-
-	SubscriptionPricingDetails_UpfrontPrice = SubscriptionPricingDetails.AddMember("UpfrontPrice", _NullableFloat)
-
-	SubscriptionPricingDetails_MonthlyRecurringPrice = SubscriptionPricingDetails.AddMember("MonthlyRecurringPrice", _NullableFloat)
-
-	SubscriptionPricingDetails_Currency = SubscriptionPricingDetails.AddMember("Currency", CurrencyCode)
-
-	PricingOption_PricingType = PricingOption.AddMember("PricingType", QuotePricingType)
-
-	PricingOption_SubscriptionPricingDetails = PricingOption.AddMember("SubscriptionPricingDetails", SubscriptionPricingDetails)
-
-	_PricingOptionList_member = _PricingOptionList.AddMember("member", PricingOption)
-
-	PricingResult_PRICED = PricingResult.AddMember("PRICED", smithyprelude.Unit)
-
-	PricingResult_UNABLE_TO_PRICE = PricingResult.AddMember("UNABLE_TO_PRICE", smithyprelude.Unit)
-
-	PrivateConnectivityStatus_ENABLED = PrivateConnectivityStatus.AddMember("ENABLED", smithyprelude.Unit)
-
-	PrivateConnectivityStatus_DISABLED = PrivateConnectivityStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	_SubnetIds_member = _SubnetIds.AddMember("member", _SubnetId)
-
-	VpcInformation_VpcId = VpcInformation.AddMember("VpcId", _VpcId)
-
-	VpcInformation_SubnetIds = VpcInformation.AddMember("SubnetIds", _SubnetIds)
-
-	VpcInformation_VpcEndpointId = VpcInformation.AddMember("VpcEndpointId", _VpcEndpointId)
-
-	_VpcInformationList_member = _VpcInformationList.AddMember("member", VpcInformation)
-
-	PrivateConnectivityConfig_RoleArn = PrivateConnectivityConfig.AddMember("RoleArn", _RoleArn)
-
-	PrivateConnectivityConfig_PrivateConnectivityStatus = PrivateConnectivityConfig.AddMember("PrivateConnectivityStatus", PrivateConnectivityStatus)
-
-	PrivateConnectivityConfig_VpcInformationList = PrivateConnectivityConfig.AddMember("VpcInformationList", _VpcInformationList)
-
-	PrivateConnectivityConfig_ProvisioningRoleArn = PrivateConnectivityConfig.AddMember("ProvisioningRoleArn", _RoleArn)
-
-	QuoteStatus_CREATED = QuoteStatus.AddMember("CREATED", smithyprelude.Unit)
-
-	QuoteStatus_ORDER_SUBMITTED = QuoteStatus.AddMember("ORDER_SUBMITTED", smithyprelude.Unit)
-
-	QuoteStatus_EXPIRED = QuoteStatus.AddMember("EXPIRED", smithyprelude.Unit)
-
-	QuoteConstraintType_RACK_MAXIMUM = QuoteConstraintType.AddMember("RACK_MAXIMUM", smithyprelude.Unit)
-
-	QuoteConstraintType_RACK_MAX_POWER_KVA = QuoteConstraintType.AddMember("RACK_MAX_POWER_KVA", smithyprelude.Unit)
-
-	QuoteConstraintType_RACK_MAX_WEIGHT_LBS = QuoteConstraintType.AddMember("RACK_MAX_WEIGHT_LBS", smithyprelude.Unit)
-
-	QuoteConstraintType_RACK_SPACE_CONSTRAINED = QuoteConstraintType.AddMember("RACK_SPACE_CONSTRAINED", smithyprelude.Unit)
-
-	QuoteConstraint_QuoteConstraintType = QuoteConstraint.AddMember("QuoteConstraintType", QuoteConstraintType)
-
-	QuoteConstraint_Value = QuoteConstraint.AddMember("Value", _ConstraintValue)
-
-	_QuoteConstraintList_member = _QuoteConstraintList.AddMember("member", QuoteConstraint)
-
-	QuoteSpecificationType_UPDATED_RACK = QuoteSpecificationType.AddMember("UPDATED_RACK", smithyprelude.Unit)
-
-	QuoteSpecificationType_NEW_RACK = QuoteSpecificationType.AddMember("NEW_RACK", smithyprelude.Unit)
-
-	QuoteSpecificationType_EXISTING_RACK = QuoteSpecificationType.AddMember("EXISTING_RACK", smithyprelude.Unit)
-
-	QuoteSpecificationType_SERVER = QuoteSpecificationType.AddMember("SERVER", smithyprelude.Unit)
-
-	QuoteRackUseType_NETWORKING = QuoteRackUseType.AddMember("NETWORKING", smithyprelude.Unit)
-
-	QuoteRackUseType_COMPUTE = QuoteRackUseType.AddMember("COMPUTE", smithyprelude.Unit)
-
-	RackUnitHeight_HEIGHT_42U = RackUnitHeight.AddMember("HEIGHT_42U", smithyprelude.Unit)
-
-	RackUnitHeight_HEIGHT_2U = RackUnitHeight.AddMember("HEIGHT_2U", smithyprelude.Unit)
-
-	RackUnitHeight_HEIGHT_1U = RackUnitHeight.AddMember("HEIGHT_1U", smithyprelude.Unit)
-
-	RackSpecificationDetails_RackId = RackSpecificationDetails.AddMember("RackId", _RackId)
-
-	RackSpecificationDetails_RackUse = RackSpecificationDetails.AddMember("RackUse", QuoteRackUseType)
-
-	RackSpecificationDetails_RackPowerDrawKva = RackSpecificationDetails.AddMember("RackPowerDrawKva", _NullableFloat)
-
-	RackSpecificationDetails_RackWeightLbs = RackSpecificationDetails.AddMember("RackWeightLbs", _NullableFloat)
-
-	RackSpecificationDetails_RackHeightInches = RackSpecificationDetails.AddMember("RackHeightInches", _NullableFloat)
-
-	RackSpecificationDetails_RackWidthInches = RackSpecificationDetails.AddMember("RackWidthInches", _NullableFloat)
-
-	RackSpecificationDetails_RackDepthInches = RackSpecificationDetails.AddMember("RackDepthInches", _NullableFloat)
-
-	RackSpecificationDetails_RackUnitHeight = RackSpecificationDetails.AddMember("RackUnitHeight", RackUnitHeight)
-
-	RackSpecificationDetails_EC2Capacities = RackSpecificationDetails.AddMember("EC2Capacities", _EC2CapacityListDefinition)
-
-	ServerSpecificationDetails_ServerPowerDrawKva = ServerSpecificationDetails.AddMember("ServerPowerDrawKva", _NullableFloat)
-
-	ServerSpecificationDetails_ServerWeightLbs = ServerSpecificationDetails.AddMember("ServerWeightLbs", _NullableFloat)
-
-	ServerSpecificationDetails_ServerHeightInches = ServerSpecificationDetails.AddMember("ServerHeightInches", _NullableFloat)
-
-	ServerSpecificationDetails_ServerWidthInches = ServerSpecificationDetails.AddMember("ServerWidthInches", _NullableFloat)
-
-	ServerSpecificationDetails_ServerDepthInches = ServerSpecificationDetails.AddMember("ServerDepthInches", _NullableFloat)
-
-	ServerSpecificationDetails_RackUnitHeight = ServerSpecificationDetails.AddMember("RackUnitHeight", RackUnitHeight)
-
-	ServerSpecificationDetails_EC2Capacities = ServerSpecificationDetails.AddMember("EC2Capacities", _EC2CapacityListDefinition)
-
-	QuoteSpecification_QuoteSpecificationType = QuoteSpecification.AddMember("QuoteSpecificationType", QuoteSpecificationType)
-
-	QuoteSpecification_ExistingRackSpecificationDetails = QuoteSpecification.AddMember("ExistingRackSpecificationDetails", RackSpecificationDetails)
-
-	QuoteSpecification_FinalRackSpecificationDetails = QuoteSpecification.AddMember("FinalRackSpecificationDetails", RackSpecificationDetails)
-
-	QuoteSpecification_ServerSpecificationDetails = QuoteSpecification.AddMember("ServerSpecificationDetails", ServerSpecificationDetails)
-
-	_QuoteSpecificationList_member = _QuoteSpecificationList.AddMember("member", QuoteSpecification)
-
-	QuoteOption_QuoteOptionIdentifier = QuoteOption.AddMember("QuoteOptionIdentifier", _QuoteOptionIdentifier)
-
-	QuoteOption_Capacities = QuoteOption.AddMember("Capacities", _QuoteCapacityList)
-
-	QuoteOption_CapacitySummary = QuoteOption.AddMember("CapacitySummary", CapacitySummary)
-
-	QuoteOption_Specifications = QuoteOption.AddMember("Specifications", _QuoteSpecificationList)
-
-	QuoteOption_PricingOptions = QuoteOption.AddMember("PricingOptions", _PricingOptionList)
-
-	_QuoteOptionList_member = _QuoteOptionList.AddMember("member", QuoteOption)
-
-	Quote_QuoteId = Quote.AddMember("QuoteId", _QuoteId)
-
-	Quote_AccountId = Quote.AddMember("AccountId", _AccountId)
-
-	Quote_QuoteStatus = Quote.AddMember("QuoteStatus", QuoteStatus)
-
-	Quote_StatusMessage = Quote.AddMember("StatusMessage", _StatusMessage)
-
-	Quote_OutpostArn = Quote.AddMember("OutpostArn", _OutpostArn)
-
-	Quote_CountryCode = Quote.AddMember("CountryCode", _CountryCode)
-
-	Quote_RequestedCapacities = Quote.AddMember("RequestedCapacities", _QuoteCapacityList)
-
-	Quote_RequestedConstraints = Quote.AddMember("RequestedConstraints", _QuoteConstraintList)
-
-	Quote_RequestedPaymentOptions = Quote.AddMember("RequestedPaymentOptions", _PaymentOptionList)
-
-	Quote_RequestedPaymentTerms = Quote.AddMember("RequestedPaymentTerms", _PaymentTermList)
-
-	Quote_QuoteOptions = Quote.AddMember("QuoteOptions", _QuoteOptionList)
-
-	Quote_OrderingRequirements = Quote.AddMember("OrderingRequirements", _OrderingRequirementList)
-
-	Quote_SubmittedOrderId = Quote.AddMember("SubmittedOrderId", _OrderIdentifier)
-
-	Quote_CreatedDate = Quote.AddMember("CreatedDate", _ISO8601Timestamp)
-
-	Quote_ExpirationDate = Quote.AddMember("ExpirationDate", _ISO8601Timestamp)
-
-	Quote_Description = Quote.AddMember("Description", _QuoteDescription)
-
-	QuoteSummary_QuoteId = QuoteSummary.AddMember("QuoteId", _QuoteId)
-
-	QuoteSummary_AccountId = QuoteSummary.AddMember("AccountId", _AccountId)
-
-	QuoteSummary_QuoteStatus = QuoteSummary.AddMember("QuoteStatus", QuoteStatus)
-
-	QuoteSummary_StatusMessage = QuoteSummary.AddMember("StatusMessage", _StatusMessage)
-
-	QuoteSummary_OutpostArn = QuoteSummary.AddMember("OutpostArn", _OutpostArn)
-
-	QuoteSummary_CountryCode = QuoteSummary.AddMember("CountryCode", _CountryCode)
-
-	QuoteSummary_RequestedCapacities = QuoteSummary.AddMember("RequestedCapacities", _QuoteCapacityList)
-
-	QuoteSummary_RequestedConstraints = QuoteSummary.AddMember("RequestedConstraints", _QuoteConstraintList)
-
-	QuoteSummary_RequestedPaymentOptions = QuoteSummary.AddMember("RequestedPaymentOptions", _PaymentOptionList)
-
-	QuoteSummary_RequestedPaymentTerms = QuoteSummary.AddMember("RequestedPaymentTerms", _PaymentTermList)
-
-	QuoteSummary_QuoteOptions = QuoteSummary.AddMember("QuoteOptions", _QuoteOptionList)
-
-	QuoteSummary_SubmittedOrderId = QuoteSummary.AddMember("SubmittedOrderId", _OrderIdentifier)
-
-	QuoteSummary_CreatedDate = QuoteSummary.AddMember("CreatedDate", _ISO8601Timestamp)
-
-	QuoteSummary_ExpirationDate = QuoteSummary.AddMember("ExpirationDate", _ISO8601Timestamp)
-
-	QuoteSummary_Description = QuoteSummary.AddMember("Description", _QuoteDescription)
-
-	_QuoteSummaryListDefinition_member = _QuoteSummaryListDefinition.AddMember("member", QuoteSummary)
-
-	UplinkGbps_UPLINK_1G = UplinkGbps.AddMember("UPLINK_1G", smithyprelude.Unit)
-
-	UplinkGbps_UPLINK_10G = UplinkGbps.AddMember("UPLINK_10G", smithyprelude.Unit)
-
-	UplinkGbps_UPLINK_40G = UplinkGbps.AddMember("UPLINK_40G", smithyprelude.Unit)
-
-	UplinkGbps_UPLINK_100G = UplinkGbps.AddMember("UPLINK_100G", smithyprelude.Unit)
-
-	UplinkCount_UPLINK_COUNT_1 = UplinkCount.AddMember("UPLINK_COUNT_1", smithyprelude.Unit)
-
-	UplinkCount_UPLINK_COUNT_2 = UplinkCount.AddMember("UPLINK_COUNT_2", smithyprelude.Unit)
-
-	UplinkCount_UPLINK_COUNT_3 = UplinkCount.AddMember("UPLINK_COUNT_3", smithyprelude.Unit)
-
-	UplinkCount_UPLINK_COUNT_4 = UplinkCount.AddMember("UPLINK_COUNT_4", smithyprelude.Unit)
-
-	UplinkCount_UPLINK_COUNT_5 = UplinkCount.AddMember("UPLINK_COUNT_5", smithyprelude.Unit)
-
-	UplinkCount_UPLINK_COUNT_6 = UplinkCount.AddMember("UPLINK_COUNT_6", smithyprelude.Unit)
-
-	UplinkCount_UPLINK_COUNT_7 = UplinkCount.AddMember("UPLINK_COUNT_7", smithyprelude.Unit)
-
-	UplinkCount_UPLINK_COUNT_8 = UplinkCount.AddMember("UPLINK_COUNT_8", smithyprelude.Unit)
-
-	UplinkCount_UPLINK_COUNT_12 = UplinkCount.AddMember("UPLINK_COUNT_12", smithyprelude.Unit)
-
-	UplinkCount_UPLINK_COUNT_16 = UplinkCount.AddMember("UPLINK_COUNT_16", smithyprelude.Unit)
-
-	RackPhysicalProperties_PowerDrawKva = RackPhysicalProperties.AddMember("PowerDrawKva", PowerDrawKva)
-
-	RackPhysicalProperties_PowerPhase = RackPhysicalProperties.AddMember("PowerPhase", PowerPhase)
-
-	RackPhysicalProperties_PowerConnector = RackPhysicalProperties.AddMember("PowerConnector", PowerConnector)
-
-	RackPhysicalProperties_PowerFeedDrop = RackPhysicalProperties.AddMember("PowerFeedDrop", PowerFeedDrop)
-
-	RackPhysicalProperties_UplinkGbps = RackPhysicalProperties.AddMember("UplinkGbps", UplinkGbps)
-
-	RackPhysicalProperties_UplinkCount = RackPhysicalProperties.AddMember("UplinkCount", UplinkCount)
-
-	RackPhysicalProperties_FiberOpticCableType = RackPhysicalProperties.AddMember("FiberOpticCableType", FiberOpticCableType)
-
-	RackPhysicalProperties_OpticalStandard = RackPhysicalProperties.AddMember("OpticalStandard", OpticalStandard)
-
-	RackPhysicalProperties_MaximumSupportedWeightLbs = RackPhysicalProperties.AddMember("MaximumSupportedWeightLbs", MaximumSupportedWeightLbs)
-
-	_RequestedInstancePools_member = _RequestedInstancePools.AddMember("member", InstanceTypeCapacity)
-
-	ServiceQuotaExceededException_Message = ServiceQuotaExceededException.AddMember("Message", _ErrorMessage)
-
-	Site_SiteId = Site.AddMember("SiteId", _SiteId)
-
-	Site_AccountId = Site.AddMember("AccountId", _AccountId)
-
-	Site_Name = Site.AddMember("Name", _SiteName)
-
-	Site_Description = Site.AddMember("Description", _SiteDescription)
-
-	Site_Tags = Site.AddMember("Tags", _TagMap)
-
-	Site_SiteArn = Site.AddMember("SiteArn", _SiteArn)
-
-	Site_Notes = Site.AddMember("Notes", _SiteNotes)
-
-	Site_OperatingAddressCountryCode = Site.AddMember("OperatingAddressCountryCode", _CountryCode)
-
-	Site_OperatingAddressStateOrRegion = Site.AddMember("OperatingAddressStateOrRegion", _StateOrRegion)
-
-	Site_OperatingAddressCity = Site.AddMember("OperatingAddressCity", _City)
-
-	Site_RackPhysicalProperties = Site.AddMember("RackPhysicalProperties", RackPhysicalProperties)
-
-	_siteListDefinition_member = _siteListDefinition.AddMember("member", Site)
-
-	_StateOrRegionList_member = _StateOrRegionList.AddMember("member", _StateOrRegion)
-
-	_StatusList_member = _StatusList.AddMember("member", AssetState)
-
-	SubscriptionType_ORIGINAL = SubscriptionType.AddMember("ORIGINAL", smithyprelude.Unit)
-
-	SubscriptionType_RENEWAL = SubscriptionType.AddMember("RENEWAL", smithyprelude.Unit)
-
-	SubscriptionType_CAPACITY_INCREASE = SubscriptionType.AddMember("CAPACITY_INCREASE", smithyprelude.Unit)
-
-	SubscriptionStatus_ACTIVE = SubscriptionStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	SubscriptionStatus_PENDING = SubscriptionStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	SubscriptionStatus_INACTIVE = SubscriptionStatus.AddMember("INACTIVE", smithyprelude.Unit)
-
-	SubscriptionStatus_CANCELLED = SubscriptionStatus.AddMember("CANCELLED", smithyprelude.Unit)
-
-	Subscription_SubscriptionId = Subscription.AddMember("SubscriptionId", _String)
-
-	Subscription_SubscriptionType = Subscription.AddMember("SubscriptionType", SubscriptionType)
-
-	Subscription_SubscriptionStatus = Subscription.AddMember("SubscriptionStatus", SubscriptionStatus)
-
-	Subscription_OrderIds = Subscription.AddMember("OrderIds", _OrderIdList)
-
-	Subscription_BeginDate = Subscription.AddMember("BeginDate", _ISO8601Timestamp)
-
-	Subscription_EndDate = Subscription.AddMember("EndDate", _ISO8601Timestamp)
-
-	Subscription_Currency = Subscription.AddMember("Currency", CurrencyCode)
-
-	Subscription_MonthlyRecurringPrice = Subscription.AddMember("MonthlyRecurringPrice", _NullableDouble)
-
-	Subscription_UpfrontPrice = Subscription.AddMember("UpfrontPrice", _NullableDouble)
-
-	_SubscriptionList_member = _SubscriptionList.AddMember("member", Subscription)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	TaskActionOnBlockingInstances_WAIT_FOR_EVACUATION = TaskActionOnBlockingInstances.AddMember("WAIT_FOR_EVACUATION", smithyprelude.Unit)
-
-	TaskActionOnBlockingInstances_FAIL_TASK = TaskActionOnBlockingInstances.AddMember("FAIL_TASK", smithyprelude.Unit)
-
-	ValidationException_Message = ValidationException.AddMember("Message", _ErrorMessage)
-
-	CancelCapacityTaskInput_CapacityTaskId = CancelCapacityTaskInput.AddMember("CapacityTaskId", _CapacityTaskId, &smithytraits.HTTPLabel{})
-
-	CancelCapacityTaskInput_OutpostIdentifier = CancelCapacityTaskInput.AddMember("OutpostIdentifier", _OutpostIdentifier, &smithytraits.HTTPLabel{})
-
-	CancelOrderInput_OrderId = CancelOrderInput.AddMember("OrderId", _OrderId, &smithytraits.HTTPLabel{})
-
-	CreateOrderInput_OutpostIdentifier = CreateOrderInput.AddMember("OutpostIdentifier", _OutpostIdentifier)
-
-	CreateOrderInput_QuoteIdentifier = CreateOrderInput.AddMember("QuoteIdentifier", _QuoteIdentifier)
-
-	CreateOrderInput_QuoteOptionIdentifier = CreateOrderInput.AddMember("QuoteOptionIdentifier", _QuoteOptionIdentifier)
-
-	CreateOrderInput_LineItems = CreateOrderInput.AddMember("LineItems", _LineItemRequestListDefinition)
-
-	CreateOrderInput_PaymentOption = CreateOrderInput.AddMember("PaymentOption", PaymentOption)
-
-	CreateOrderInput_PaymentTerm = CreateOrderInput.AddMember("PaymentTerm", PaymentTerm)
-
-	CreateOrderOutput_Order = CreateOrderOutput.AddMember("Order", Order)
-
-	CreateOutpostInput_Name = CreateOutpostInput.AddMember("Name", _OutpostName)
-
-	CreateOutpostInput_Description = CreateOutpostInput.AddMember("Description", _OutpostDescription)
-
-	CreateOutpostInput_SiteId = CreateOutpostInput.AddMember("SiteId", _SiteId)
-
-	CreateOutpostInput_AvailabilityZone = CreateOutpostInput.AddMember("AvailabilityZone", _AvailabilityZone)
-
-	CreateOutpostInput_AvailabilityZoneId = CreateOutpostInput.AddMember("AvailabilityZoneId", _AvailabilityZoneId)
-
-	CreateOutpostInput_Tags = CreateOutpostInput.AddMember("Tags", _TagMap)
-
-	CreateOutpostInput_SupportedHardwareType = CreateOutpostInput.AddMember("SupportedHardwareType", SupportedHardwareType)
-
-	CreateOutpostOutput_Outpost = CreateOutpostOutput.AddMember("Outpost", Outpost)
-
-	CreatePrivateConnectivityConfigInput_OutpostId = CreatePrivateConnectivityConfigInput.AddMember("OutpostId", _OutpostId, &smithytraits.HTTPLabel{})
-
-	CreatePrivateConnectivityConfigInput_VpcInformationList = CreatePrivateConnectivityConfigInput.AddMember("VpcInformationList", _VpcInformationList)
-
-	CreatePrivateConnectivityConfigOutput_PrivateConnectivityConfig = CreatePrivateConnectivityConfigOutput.AddMember("PrivateConnectivityConfig", PrivateConnectivityConfig)
-
-	CreatePrivateConnectivityConfigOutput_OutpostId = CreatePrivateConnectivityConfigOutput.AddMember("OutpostId", _OutpostId)
-
-	CreateQuoteInput_OutpostIdentifier = CreateQuoteInput.AddMember("OutpostIdentifier", _OutpostIdentifier)
-
-	CreateQuoteInput_CountryCode = CreateQuoteInput.AddMember("CountryCode", _CountryCode)
-
-	CreateQuoteInput_RequestedCapacities = CreateQuoteInput.AddMember("RequestedCapacities", _QuoteCapacityList)
-
-	CreateQuoteInput_RequestedConstraints = CreateQuoteInput.AddMember("RequestedConstraints", _QuoteConstraintList)
-
-	CreateQuoteInput_RequestedPaymentOptions = CreateQuoteInput.AddMember("RequestedPaymentOptions", _PaymentOptionList)
-
-	CreateQuoteInput_RequestedPaymentTerms = CreateQuoteInput.AddMember("RequestedPaymentTerms", _PaymentTermList)
-
-	CreateQuoteInput_Description = CreateQuoteInput.AddMember("Description", _QuoteDescription)
-
-	CreateQuoteOutput_Quote = CreateQuoteOutput.AddMember("Quote", Quote)
-
-	CreateRenewalInput_PaymentOption = CreateRenewalInput.AddMember("PaymentOption", PaymentOption)
-
-	CreateRenewalInput_PaymentTerm = CreateRenewalInput.AddMember("PaymentTerm", PaymentTerm)
-
-	CreateRenewalInput_OutpostIdentifier = CreateRenewalInput.AddMember("OutpostIdentifier", _OutpostIdentifier)
-
-	CreateRenewalInput_ClientToken = CreateRenewalInput.AddMember("ClientToken", _AutoFillIdempotencyToken)
-
-	CreateRenewalOutput_PaymentOption = CreateRenewalOutput.AddMember("PaymentOption", PaymentOption)
-
-	CreateRenewalOutput_PaymentTerm = CreateRenewalOutput.AddMember("PaymentTerm", PaymentTerm)
-
-	CreateRenewalOutput_OutpostId = CreateRenewalOutput.AddMember("OutpostId", _OutpostIdOnly)
-
-	CreateRenewalOutput_UpfrontPrice = CreateRenewalOutput.AddMember("UpfrontPrice", _NullableFloat)
-
-	CreateRenewalOutput_MonthlyRecurringPrice = CreateRenewalOutput.AddMember("MonthlyRecurringPrice", _NullableFloat)
-
-	CreateRenewalOutput_Currency = CreateRenewalOutput.AddMember("Currency", CurrencyCode)
-
-	CreateSiteInput_Name = CreateSiteInput.AddMember("Name", _SiteName)
-
-	CreateSiteInput_Description = CreateSiteInput.AddMember("Description", _SiteDescription)
-
-	CreateSiteInput_Notes = CreateSiteInput.AddMember("Notes", _SiteNotes)
-
-	CreateSiteInput_Tags = CreateSiteInput.AddMember("Tags", _TagMap)
-
-	CreateSiteInput_OperatingAddress = CreateSiteInput.AddMember("OperatingAddress", Address)
-
-	CreateSiteInput_ShippingAddress = CreateSiteInput.AddMember("ShippingAddress", Address)
-
-	CreateSiteInput_RackPhysicalProperties = CreateSiteInput.AddMember("RackPhysicalProperties", RackPhysicalProperties)
-
-	CreateSiteOutput_Site = CreateSiteOutput.AddMember("Site", Site)
-
-	DeleteOutpostInput_OutpostId = DeleteOutpostInput.AddMember("OutpostId", _OutpostId, &smithytraits.HTTPLabel{})
-
-	DeleteQuoteInput_QuoteIdentifier = DeleteQuoteInput.AddMember("QuoteIdentifier", _QuoteIdentifier, &smithytraits.HTTPLabel{})
-
-	DeleteSiteInput_SiteId = DeleteSiteInput.AddMember("SiteId", _SiteId, &smithytraits.HTTPLabel{})
-
-	GetCapacityTaskInput_CapacityTaskId = GetCapacityTaskInput.AddMember("CapacityTaskId", _CapacityTaskId, &smithytraits.HTTPLabel{})
-
-	GetCapacityTaskInput_OutpostIdentifier = GetCapacityTaskInput.AddMember("OutpostIdentifier", _OutpostIdentifier, &smithytraits.HTTPLabel{})
-
-	GetCapacityTaskOutput_CapacityTaskId = GetCapacityTaskOutput.AddMember("CapacityTaskId", _CapacityTaskId)
-
-	GetCapacityTaskOutput_OutpostId = GetCapacityTaskOutput.AddMember("OutpostId", _OutpostId)
-
-	GetCapacityTaskOutput_OrderId = GetCapacityTaskOutput.AddMember("OrderId", _OrderId)
-
-	GetCapacityTaskOutput_AssetId = GetCapacityTaskOutput.AddMember("AssetId", _AssetId)
-
-	GetCapacityTaskOutput_RequestedInstancePools = GetCapacityTaskOutput.AddMember("RequestedInstancePools", _RequestedInstancePools)
-
-	GetCapacityTaskOutput_InstancesToExclude = GetCapacityTaskOutput.AddMember("InstancesToExclude", InstancesToExclude)
-
-	GetCapacityTaskOutput_DryRun = GetCapacityTaskOutput.AddMember("DryRun", _DryRun)
-
-	GetCapacityTaskOutput_CapacityTaskStatus = GetCapacityTaskOutput.AddMember("CapacityTaskStatus", CapacityTaskStatus)
-
-	GetCapacityTaskOutput_Failed = GetCapacityTaskOutput.AddMember("Failed", CapacityTaskFailure)
-
-	GetCapacityTaskOutput_CreationDate = GetCapacityTaskOutput.AddMember("CreationDate", _ISO8601Timestamp)
-
-	GetCapacityTaskOutput_CompletionDate = GetCapacityTaskOutput.AddMember("CompletionDate", _ISO8601Timestamp)
-
-	GetCapacityTaskOutput_LastModifiedDate = GetCapacityTaskOutput.AddMember("LastModifiedDate", _ISO8601Timestamp)
-
-	GetCapacityTaskOutput_TaskActionOnBlockingInstances = GetCapacityTaskOutput.AddMember("TaskActionOnBlockingInstances", TaskActionOnBlockingInstances)
-
-	GetCatalogItemInput_CatalogItemId = GetCatalogItemInput.AddMember("CatalogItemId", _SkuCode, &smithytraits.HTTPLabel{})
-
-	GetCatalogItemOutput_CatalogItem = GetCatalogItemOutput.AddMember("CatalogItem", CatalogItem)
-
-	GetConnectionRequest_ConnectionId = GetConnectionRequest.AddMember("ConnectionId", _ConnectionId, &smithytraits.HTTPLabel{})
-
-	GetConnectionResponse_ConnectionId = GetConnectionResponse.AddMember("ConnectionId", _ConnectionId)
-
-	GetConnectionResponse_ConnectionDetails = GetConnectionResponse.AddMember("ConnectionDetails", ConnectionDetails)
-
-	GetOrderInput_OrderId = GetOrderInput.AddMember("OrderId", _OrderId, &smithytraits.HTTPLabel{})
-
-	GetOrderOutput_Order = GetOrderOutput.AddMember("Order", Order)
-
-	GetOutpostBillingInformationInput_NextToken = GetOutpostBillingInformationInput.AddMember("NextToken", _Token, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	GetOutpostBillingInformationInput_MaxResults = GetOutpostBillingInformationInput.AddMember("MaxResults", _MaxResults1000, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	GetOutpostBillingInformationInput_OutpostIdentifier = GetOutpostBillingInformationInput.AddMember("OutpostIdentifier", _OutpostIdentifier, &smithytraits.HTTPLabel{})
-
-	GetOutpostBillingInformationOutput_NextToken = GetOutpostBillingInformationOutput.AddMember("NextToken", _Token)
-
-	GetOutpostBillingInformationOutput_Subscriptions = GetOutpostBillingInformationOutput.AddMember("Subscriptions", _SubscriptionList)
-
-	GetOutpostBillingInformationOutput_ContractEndDate = GetOutpostBillingInformationOutput.AddMember("ContractEndDate", _String)
-
-	GetOutpostBillingInformationOutput_PaymentTerm = GetOutpostBillingInformationOutput.AddMember("PaymentTerm", PaymentTerm)
-
-	GetOutpostBillingInformationOutput_PaymentOption = GetOutpostBillingInformationOutput.AddMember("PaymentOption", PaymentOption)
-
-	GetOutpostInput_OutpostId = GetOutpostInput.AddMember("OutpostId", _OutpostId, &smithytraits.HTTPLabel{})
-
-	GetOutpostInstanceTypesInput_OutpostId = GetOutpostInstanceTypesInput.AddMember("OutpostId", _OutpostId, &smithytraits.HTTPLabel{})
-
-	GetOutpostInstanceTypesInput_NextToken = GetOutpostInstanceTypesInput.AddMember("NextToken", _Token, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	GetOutpostInstanceTypesInput_MaxResults = GetOutpostInstanceTypesInput.AddMember("MaxResults", _MaxResults1000, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	GetOutpostInstanceTypesOutput_InstanceTypes = GetOutpostInstanceTypesOutput.AddMember("InstanceTypes", _InstanceTypeListDefinition)
-
-	GetOutpostInstanceTypesOutput_NextToken = GetOutpostInstanceTypesOutput.AddMember("NextToken", _Token)
-
-	GetOutpostInstanceTypesOutput_OutpostId = GetOutpostInstanceTypesOutput.AddMember("OutpostId", _OutpostId)
-
-	GetOutpostInstanceTypesOutput_OutpostArn = GetOutpostInstanceTypesOutput.AddMember("OutpostArn", _OutpostArn)
-
-	GetOutpostOutput_Outpost = GetOutpostOutput.AddMember("Outpost", Outpost)
-
-	GetOutpostSupportedInstanceTypesInput_OutpostIdentifier = GetOutpostSupportedInstanceTypesInput.AddMember("OutpostIdentifier", _OutpostIdentifier, &smithytraits.HTTPLabel{})
-
-	GetOutpostSupportedInstanceTypesInput_OrderId = GetOutpostSupportedInstanceTypesInput.AddMember("OrderId", _OrderId, &smithytraits.HTTPQuery{Name: "OrderId"})
-
-	GetOutpostSupportedInstanceTypesInput_AssetId = GetOutpostSupportedInstanceTypesInput.AddMember("AssetId", _AssetIdInput, &smithytraits.HTTPQuery{Name: "AssetId"})
-
-	GetOutpostSupportedInstanceTypesInput_MaxResults = GetOutpostSupportedInstanceTypesInput.AddMember("MaxResults", _MaxResults1000, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	GetOutpostSupportedInstanceTypesInput_NextToken = GetOutpostSupportedInstanceTypesInput.AddMember("NextToken", _Token, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	GetOutpostSupportedInstanceTypesOutput_InstanceTypes = GetOutpostSupportedInstanceTypesOutput.AddMember("InstanceTypes", _InstanceTypeListDefinition)
-
-	GetOutpostSupportedInstanceTypesOutput_NextToken = GetOutpostSupportedInstanceTypesOutput.AddMember("NextToken", _Token)
-
-	GetPrivateConnectivityConfigInput_OutpostId = GetPrivateConnectivityConfigInput.AddMember("OutpostId", _OutpostId, &smithytraits.HTTPLabel{})
-
-	GetPrivateConnectivityConfigOutput_PrivateConnectivityConfig = GetPrivateConnectivityConfigOutput.AddMember("PrivateConnectivityConfig", PrivateConnectivityConfig)
-
-	GetQuoteInput_QuoteIdentifier = GetQuoteInput.AddMember("QuoteIdentifier", _QuoteIdentifier, &smithytraits.HTTPLabel{})
-
-	GetQuoteOutput_Quote = GetQuoteOutput.AddMember("Quote", Quote)
-
-	GetRenewalPricingInput_OutpostIdentifier = GetRenewalPricingInput.AddMember("OutpostIdentifier", _OutpostIdentifier, &smithytraits.HTTPLabel{})
-
-	GetRenewalPricingOutput_PricingResult = GetRenewalPricingOutput.AddMember("PricingResult", PricingResult)
-
-	GetRenewalPricingOutput_PricingOptions = GetRenewalPricingOutput.AddMember("PricingOptions", _PricingOptionList)
-
-	GetSiteAddressInput_SiteId = GetSiteAddressInput.AddMember("SiteId", _SiteId, &smithytraits.HTTPLabel{})
-
-	GetSiteAddressInput_AddressType = GetSiteAddressInput.AddMember("AddressType", AddressType, &smithytraits.HTTPQuery{Name: "AddressType"})
-
-	GetSiteAddressOutput_SiteId = GetSiteAddressOutput.AddMember("SiteId", _SiteId)
-
-	GetSiteAddressOutput_AddressType = GetSiteAddressOutput.AddMember("AddressType", AddressType)
-
-	GetSiteAddressOutput_Address = GetSiteAddressOutput.AddMember("Address", Address)
-
-	GetSiteInput_SiteId = GetSiteInput.AddMember("SiteId", _SiteId, &smithytraits.HTTPLabel{})
-
-	GetSiteOutput_Site = GetSiteOutput.AddMember("Site", Site)
-
-	ListAssetInstancesInput_OutpostIdentifier = ListAssetInstancesInput.AddMember("OutpostIdentifier", _OutpostIdentifier, &smithytraits.HTTPLabel{})
-
-	ListAssetInstancesInput_AssetIdFilter = ListAssetInstancesInput.AddMember("AssetIdFilter", _AssetIdList, &smithytraits.HTTPQuery{Name: "AssetIdFilter"})
-
-	ListAssetInstancesInput_InstanceTypeFilter = ListAssetInstancesInput.AddMember("InstanceTypeFilter", _OutpostInstanceTypeList, &smithytraits.HTTPQuery{Name: "InstanceTypeFilter"})
-
-	ListAssetInstancesInput_AccountIdFilter = ListAssetInstancesInput.AddMember("AccountIdFilter", _AccountIdList, &smithytraits.HTTPQuery{Name: "AccountIdFilter"})
-
-	ListAssetInstancesInput_AwsServiceFilter = ListAssetInstancesInput.AddMember("AwsServiceFilter", _AWSServiceNameList, &smithytraits.HTTPQuery{Name: "AwsServiceFilter"})
-
-	ListAssetInstancesInput_MaxResults = ListAssetInstancesInput.AddMember("MaxResults", _MaxResults1000, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListAssetInstancesInput_NextToken = ListAssetInstancesInput.AddMember("NextToken", _Token, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListAssetInstancesOutput_AssetInstances = ListAssetInstancesOutput.AddMember("AssetInstances", _AssetInstanceList)
-
-	ListAssetInstancesOutput_NextToken = ListAssetInstancesOutput.AddMember("NextToken", _Token)
-
-	ListAssetsInput_OutpostIdentifier = ListAssetsInput.AddMember("OutpostIdentifier", _OutpostIdentifier, &smithytraits.HTTPLabel{})
-
-	ListAssetsInput_HostIdFilter = ListAssetsInput.AddMember("HostIdFilter", _HostIdList, &smithytraits.HTTPQuery{Name: "HostIdFilter"})
-
-	ListAssetsInput_MaxResults = ListAssetsInput.AddMember("MaxResults", _MaxResults1000, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListAssetsInput_NextToken = ListAssetsInput.AddMember("NextToken", _Token, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListAssetsInput_StatusFilter = ListAssetsInput.AddMember("StatusFilter", _StatusList, &smithytraits.HTTPQuery{Name: "StatusFilter"})
-
-	ListAssetsInput_AssetTypeFilter = ListAssetsInput.AddMember("AssetTypeFilter", _AssetTypeList, &smithytraits.HTTPQuery{Name: "AssetTypeFilter"})
-
-	ListAssetsOutput_Assets = ListAssetsOutput.AddMember("Assets", _AssetListDefinition)
-
-	ListAssetsOutput_NextToken = ListAssetsOutput.AddMember("NextToken", _Token)
-
-	ListBlockingInstancesForCapacityTaskInput_OutpostIdentifier = ListBlockingInstancesForCapacityTaskInput.AddMember("OutpostIdentifier", _OutpostIdentifier, &smithytraits.HTTPLabel{})
-
-	ListBlockingInstancesForCapacityTaskInput_CapacityTaskId = ListBlockingInstancesForCapacityTaskInput.AddMember("CapacityTaskId", _CapacityTaskId, &smithytraits.HTTPLabel{})
-
-	ListBlockingInstancesForCapacityTaskInput_MaxResults = ListBlockingInstancesForCapacityTaskInput.AddMember("MaxResults", _MaxResults1000, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListBlockingInstancesForCapacityTaskInput_NextToken = ListBlockingInstancesForCapacityTaskInput.AddMember("NextToken", _Token, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListBlockingInstancesForCapacityTaskOutput_BlockingInstances = ListBlockingInstancesForCapacityTaskOutput.AddMember("BlockingInstances", _BlockingInstancesList)
-
-	ListBlockingInstancesForCapacityTaskOutput_NextToken = ListBlockingInstancesForCapacityTaskOutput.AddMember("NextToken", _Token)
-
-	ListCapacityTasksInput_OutpostIdentifierFilter = ListCapacityTasksInput.AddMember("OutpostIdentifierFilter", _OutpostIdentifier, &smithytraits.HTTPQuery{Name: "OutpostIdentifierFilter"})
-
-	ListCapacityTasksInput_MaxResults = ListCapacityTasksInput.AddMember("MaxResults", _MaxResults1000, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListCapacityTasksInput_NextToken = ListCapacityTasksInput.AddMember("NextToken", _Token, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListCapacityTasksInput_CapacityTaskStatusFilter = ListCapacityTasksInput.AddMember("CapacityTaskStatusFilter", _CapacityTaskStatusList, &smithytraits.HTTPQuery{Name: "CapacityTaskStatusFilter"})
-
-	ListCapacityTasksOutput_CapacityTasks = ListCapacityTasksOutput.AddMember("CapacityTasks", _CapacityTaskList)
-
-	ListCapacityTasksOutput_NextToken = ListCapacityTasksOutput.AddMember("NextToken", _Token)
-
-	ListCatalogItemsInput_NextToken = ListCatalogItemsInput.AddMember("NextToken", _Token, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListCatalogItemsInput_MaxResults = ListCatalogItemsInput.AddMember("MaxResults", _MaxResults1000, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListCatalogItemsInput_ItemClassFilter = ListCatalogItemsInput.AddMember("ItemClassFilter", _CatalogItemClassList, &smithytraits.HTTPQuery{Name: "ItemClassFilter"})
-
-	ListCatalogItemsInput_SupportedStorageFilter = ListCatalogItemsInput.AddMember("SupportedStorageFilter", _SupportedStorageList, &smithytraits.HTTPQuery{Name: "SupportedStorageFilter"})
-
-	ListCatalogItemsInput_EC2FamilyFilter = ListCatalogItemsInput.AddMember("EC2FamilyFilter", _EC2FamilyList, &smithytraits.HTTPQuery{Name: "EC2FamilyFilter"})
-
-	ListCatalogItemsOutput_CatalogItems = ListCatalogItemsOutput.AddMember("CatalogItems", _CatalogItemListDefinition)
-
-	ListCatalogItemsOutput_NextToken = ListCatalogItemsOutput.AddMember("NextToken", _Token)
-
-	ListOrderableInstanceTypesInput_OutpostGenerationFilter = ListOrderableInstanceTypesInput.AddMember("OutpostGenerationFilter", OutpostGeneration, &smithytraits.HTTPQuery{Name: "OutpostGenerationFilter"})
-
-	ListOrderableInstanceTypesInput_MaxResults = ListOrderableInstanceTypesInput.AddMember("MaxResults", _MaxResults1000, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListOrderableInstanceTypesInput_NextToken = ListOrderableInstanceTypesInput.AddMember("NextToken", _Token, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListOrderableInstanceTypesOutput_InstanceTypes = ListOrderableInstanceTypesOutput.AddMember("InstanceTypes", _DetailedInstanceTypeListDefinition)
-
-	ListOrderableInstanceTypesOutput_NextToken = ListOrderableInstanceTypesOutput.AddMember("NextToken", _Token)
-
-	ListOrdersInput_OutpostIdentifierFilter = ListOrdersInput.AddMember("OutpostIdentifierFilter", _OutpostIdentifier, &smithytraits.HTTPQuery{Name: "OutpostIdentifierFilter"})
-
-	ListOrdersInput_NextToken = ListOrdersInput.AddMember("NextToken", _Token, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListOrdersInput_MaxResults = ListOrdersInput.AddMember("MaxResults", _MaxResults1000, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListOrdersOutput_Orders = ListOrdersOutput.AddMember("Orders", _OrderSummaryListDefinition)
-
-	ListOrdersOutput_NextToken = ListOrdersOutput.AddMember("NextToken", _Token)
-
-	ListOutpostsInput_NextToken = ListOutpostsInput.AddMember("NextToken", _Token, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListOutpostsInput_MaxResults = ListOutpostsInput.AddMember("MaxResults", _MaxResults1000, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListOutpostsInput_LifeCycleStatusFilter = ListOutpostsInput.AddMember("LifeCycleStatusFilter", _LifeCycleStatusList, &smithytraits.HTTPQuery{Name: "LifeCycleStatusFilter"})
-
-	ListOutpostsInput_AvailabilityZoneFilter = ListOutpostsInput.AddMember("AvailabilityZoneFilter", _AvailabilityZoneList, &smithytraits.HTTPQuery{Name: "AvailabilityZoneFilter"})
-
-	ListOutpostsInput_AvailabilityZoneIdFilter = ListOutpostsInput.AddMember("AvailabilityZoneIdFilter", _AvailabilityZoneIdList, &smithytraits.HTTPQuery{Name: "AvailabilityZoneIdFilter"})
-
-	ListOutpostsOutput_Outposts = ListOutpostsOutput.AddMember("Outposts", _outpostListDefinition)
-
-	ListOutpostsOutput_NextToken = ListOutpostsOutput.AddMember("NextToken", _Token)
-
-	ListQuotesInput_NextToken = ListQuotesInput.AddMember("NextToken", _Token, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListQuotesInput_MaxResults = ListQuotesInput.AddMember("MaxResults", _MaxResults1000, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListQuotesOutput_Quotes = ListQuotesOutput.AddMember("Quotes", _QuoteSummaryListDefinition)
-
-	ListQuotesOutput_NextToken = ListQuotesOutput.AddMember("NextToken", _Token)
-
-	ListSitesInput_NextToken = ListSitesInput.AddMember("NextToken", _Token, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListSitesInput_MaxResults = ListSitesInput.AddMember("MaxResults", _MaxResults1000, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListSitesInput_OperatingAddressCountryCodeFilter = ListSitesInput.AddMember("OperatingAddressCountryCodeFilter", _CountryCodeList, &smithytraits.HTTPQuery{Name: "OperatingAddressCountryCodeFilter"})
-
-	ListSitesInput_OperatingAddressStateOrRegionFilter = ListSitesInput.AddMember("OperatingAddressStateOrRegionFilter", _StateOrRegionList, &smithytraits.HTTPQuery{Name: "OperatingAddressStateOrRegionFilter"})
-
-	ListSitesInput_OperatingAddressCityFilter = ListSitesInput.AddMember("OperatingAddressCityFilter", _CityList, &smithytraits.HTTPQuery{Name: "OperatingAddressCityFilter"})
-
-	ListSitesOutput_Sites = ListSitesOutput.AddMember("Sites", _siteListDefinition)
-
-	ListSitesOutput_NextToken = ListSitesOutput.AddMember("NextToken", _Token)
-
-	ListTagsForResourceRequest_ResourceArn = ListTagsForResourceRequest.AddMember("ResourceArn", _Arn, &smithytraits.HTTPLabel{})
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _TagMap)
-
-	StartCapacityTaskInput_OutpostIdentifier = StartCapacityTaskInput.AddMember("OutpostIdentifier", _OutpostIdentifier, &smithytraits.HTTPLabel{})
-
-	StartCapacityTaskInput_OrderId = StartCapacityTaskInput.AddMember("OrderId", _OrderId)
-
-	StartCapacityTaskInput_AssetId = StartCapacityTaskInput.AddMember("AssetId", _AssetIdInput)
-
-	StartCapacityTaskInput_InstancePools = StartCapacityTaskInput.AddMember("InstancePools", _RequestedInstancePools)
-
-	StartCapacityTaskInput_InstancesToExclude = StartCapacityTaskInput.AddMember("InstancesToExclude", InstancesToExclude)
-
-	StartCapacityTaskInput_DryRun = StartCapacityTaskInput.AddMember("DryRun", _DryRun)
-
-	StartCapacityTaskInput_TaskActionOnBlockingInstances = StartCapacityTaskInput.AddMember("TaskActionOnBlockingInstances", TaskActionOnBlockingInstances)
-
-	StartCapacityTaskOutput_CapacityTaskId = StartCapacityTaskOutput.AddMember("CapacityTaskId", _CapacityTaskId)
-
-	StartCapacityTaskOutput_OutpostId = StartCapacityTaskOutput.AddMember("OutpostId", _OutpostId)
-
-	StartCapacityTaskOutput_OrderId = StartCapacityTaskOutput.AddMember("OrderId", _OrderId)
-
-	StartCapacityTaskOutput_AssetId = StartCapacityTaskOutput.AddMember("AssetId", _AssetId)
-
-	StartCapacityTaskOutput_RequestedInstancePools = StartCapacityTaskOutput.AddMember("RequestedInstancePools", _RequestedInstancePools)
-
-	StartCapacityTaskOutput_InstancesToExclude = StartCapacityTaskOutput.AddMember("InstancesToExclude", InstancesToExclude)
-
-	StartCapacityTaskOutput_DryRun = StartCapacityTaskOutput.AddMember("DryRun", _DryRun)
-
-	StartCapacityTaskOutput_CapacityTaskStatus = StartCapacityTaskOutput.AddMember("CapacityTaskStatus", CapacityTaskStatus)
-
-	StartCapacityTaskOutput_Failed = StartCapacityTaskOutput.AddMember("Failed", CapacityTaskFailure)
-
-	StartCapacityTaskOutput_CreationDate = StartCapacityTaskOutput.AddMember("CreationDate", _ISO8601Timestamp)
-
-	StartCapacityTaskOutput_CompletionDate = StartCapacityTaskOutput.AddMember("CompletionDate", _ISO8601Timestamp)
-
-	StartCapacityTaskOutput_LastModifiedDate = StartCapacityTaskOutput.AddMember("LastModifiedDate", _ISO8601Timestamp)
-
-	StartCapacityTaskOutput_TaskActionOnBlockingInstances = StartCapacityTaskOutput.AddMember("TaskActionOnBlockingInstances", TaskActionOnBlockingInstances)
-
-	StartConnectionRequest_DeviceSerialNumber = StartConnectionRequest.AddMember("DeviceSerialNumber", _DeviceSerialNumber)
-
-	StartConnectionRequest_AssetId = StartConnectionRequest.AddMember("AssetId", _AssetId)
-
-	StartConnectionRequest_ClientPublicKey = StartConnectionRequest.AddMember("ClientPublicKey", _WireGuardPublicKey)
-
-	StartConnectionRequest_NetworkInterfaceDeviceIndex = StartConnectionRequest.AddMember("NetworkInterfaceDeviceIndex", _NetworkInterfaceDeviceIndex)
-
-	StartConnectionResponse_ConnectionId = StartConnectionResponse.AddMember("ConnectionId", _ConnectionId)
-
-	StartConnectionResponse_UnderlayIpAddress = StartConnectionResponse.AddMember("UnderlayIpAddress", _UnderlayIpAddress)
-
-	StartOutpostDecommissionInput_OutpostIdentifier = StartOutpostDecommissionInput.AddMember("OutpostIdentifier", _OutpostIdentifier, &smithytraits.HTTPLabel{})
-
-	StartOutpostDecommissionInput_ValidateOnly = StartOutpostDecommissionInput.AddMember("ValidateOnly", _ValidateOnly)
-
-	StartOutpostDecommissionOutput_Status = StartOutpostDecommissionOutput.AddMember("Status", DecommissionRequestStatus)
-
-	StartOutpostDecommissionOutput_BlockingResourceTypes = StartOutpostDecommissionOutput.AddMember("BlockingResourceTypes", _BlockingResourceTypeList)
-
-	TagResourceRequest_ResourceArn = TagResourceRequest.AddMember("ResourceArn", _Arn, &smithytraits.HTTPLabel{})
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _TagMap)
-
-	UntagResourceRequest_ResourceArn = UntagResourceRequest.AddMember("ResourceArn", _Arn, &smithytraits.HTTPLabel{})
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyList, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdateOutpostInput_OutpostId = UpdateOutpostInput.AddMember("OutpostId", _OutpostId, &smithytraits.HTTPLabel{})
-
-	UpdateOutpostInput_Name = UpdateOutpostInput.AddMember("Name", _OutpostName)
-
-	UpdateOutpostInput_Description = UpdateOutpostInput.AddMember("Description", _OutpostDescription)
-
-	UpdateOutpostInput_SupportedHardwareType = UpdateOutpostInput.AddMember("SupportedHardwareType", SupportedHardwareType)
-
-	UpdateOutpostOutput_Outpost = UpdateOutpostOutput.AddMember("Outpost", Outpost)
-
-	UpdateQuoteInput_QuoteIdentifier = UpdateQuoteInput.AddMember("QuoteIdentifier", _QuoteIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateQuoteInput_OutpostIdentifier = UpdateQuoteInput.AddMember("OutpostIdentifier", _OutpostIdentifierOrEmpty)
-
-	UpdateQuoteInput_CountryCode = UpdateQuoteInput.AddMember("CountryCode", _CountryCode)
-
-	UpdateQuoteInput_RequestedCapacities = UpdateQuoteInput.AddMember("RequestedCapacities", _QuoteCapacityList)
-
-	UpdateQuoteInput_RequestedConstraints = UpdateQuoteInput.AddMember("RequestedConstraints", _QuoteConstraintList)
-
-	UpdateQuoteInput_RequestedPaymentOptions = UpdateQuoteInput.AddMember("RequestedPaymentOptions", _PaymentOptionList)
-
-	UpdateQuoteInput_RequestedPaymentTerms = UpdateQuoteInput.AddMember("RequestedPaymentTerms", _PaymentTermList)
-
-	UpdateQuoteInput_Description = UpdateQuoteInput.AddMember("Description", _QuoteDescription)
-
-	UpdateQuoteOutput_Quote = UpdateQuoteOutput.AddMember("Quote", Quote)
-
-	UpdateSiteAddressInput_SiteId = UpdateSiteAddressInput.AddMember("SiteId", _SiteId, &smithytraits.HTTPLabel{})
-
-	UpdateSiteAddressInput_AddressType = UpdateSiteAddressInput.AddMember("AddressType", AddressType)
-
-	UpdateSiteAddressInput_Address = UpdateSiteAddressInput.AddMember("Address", Address)
-
-	UpdateSiteAddressOutput_AddressType = UpdateSiteAddressOutput.AddMember("AddressType", AddressType)
-
-	UpdateSiteAddressOutput_Address = UpdateSiteAddressOutput.AddMember("Address", Address)
-
-	UpdateSiteInput_SiteId = UpdateSiteInput.AddMember("SiteId", _SiteId, &smithytraits.HTTPLabel{})
-
-	UpdateSiteInput_Name = UpdateSiteInput.AddMember("Name", _SiteName)
-
-	UpdateSiteInput_Description = UpdateSiteInput.AddMember("Description", _SiteDescription)
-
-	UpdateSiteInput_Notes = UpdateSiteInput.AddMember("Notes", _SiteNotes)
-
-	UpdateSiteOutput_Site = UpdateSiteOutput.AddMember("Site", Site)
-
-	UpdateSiteRackPhysicalPropertiesInput_SiteId = UpdateSiteRackPhysicalPropertiesInput.AddMember("SiteId", _SiteId, &smithytraits.HTTPLabel{})
-
-	UpdateSiteRackPhysicalPropertiesInput_PowerDrawKva = UpdateSiteRackPhysicalPropertiesInput.AddMember("PowerDrawKva", PowerDrawKva)
-
-	UpdateSiteRackPhysicalPropertiesInput_PowerPhase = UpdateSiteRackPhysicalPropertiesInput.AddMember("PowerPhase", PowerPhase)
-
-	UpdateSiteRackPhysicalPropertiesInput_PowerConnector = UpdateSiteRackPhysicalPropertiesInput.AddMember("PowerConnector", PowerConnector)
-
-	UpdateSiteRackPhysicalPropertiesInput_PowerFeedDrop = UpdateSiteRackPhysicalPropertiesInput.AddMember("PowerFeedDrop", PowerFeedDrop)
-
-	UpdateSiteRackPhysicalPropertiesInput_UplinkGbps = UpdateSiteRackPhysicalPropertiesInput.AddMember("UplinkGbps", UplinkGbps)
-
-	UpdateSiteRackPhysicalPropertiesInput_UplinkCount = UpdateSiteRackPhysicalPropertiesInput.AddMember("UplinkCount", UplinkCount)
-
-	UpdateSiteRackPhysicalPropertiesInput_FiberOpticCableType = UpdateSiteRackPhysicalPropertiesInput.AddMember("FiberOpticCableType", FiberOpticCableType)
-
-	UpdateSiteRackPhysicalPropertiesInput_OpticalStandard = UpdateSiteRackPhysicalPropertiesInput.AddMember("OpticalStandard", OpticalStandard)
-
-	UpdateSiteRackPhysicalPropertiesInput_MaximumSupportedWeightLbs = UpdateSiteRackPhysicalPropertiesInput.AddMember("MaximumSupportedWeightLbs", MaximumSupportedWeightLbs)
-
-	UpdateSiteRackPhysicalPropertiesOutput_Site = UpdateSiteRackPhysicalPropertiesOutput.AddMember("Site", Site)
-
+const ns = "com.amazonaws.outposts"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eTLrh,
+	eLENT,
+	enTj9,
+	evVSq,
+	euhWV,
+	eNY7A,
+	eaCS6,
+	e7TPM,
+	ePDAu,
+	eVvIj,
+	ev3VW,
+	eXvOS,
+	edF0l,
+	eQGoK,
+	e2YK8,
+	e60ZW,
+	exBYq,
+	eoFcu,
+	eBew1,
+	e4USt,
+	e4grf,
+	ekXTW,
+	elfHP,
+	eH3HR,
+	eq55o,
+	e3ATS,
+	ems3f,
+	eYZGJ,
+	eDO1u,
+	e1EpE,
+	eR23O,
+	eKEBN,
+	eBSsP,
+	egnMn,
+	eM9Sf,
+	eL3sn,
+	eJJxM,
+	eXguZ,
+	eTF9d,
+	edZFM,
+	e28ua,
+	e9JoF,
+	elsKr,
+	eeQrk,
+	e86Pa,
+	eHzKv,
+	erhKV, exSnA,
+	eB6R6,
+	ee5n1, e9Uku,
+	eghYo, eekO1, ejKQN, eCejn, ez25s, ekWTw, epKBS, erzBP, eJTbj, ehim8, ephfM, eLtfj,
+	eWZK9,
+	e9GqX,
+	eUMiV,
+	e1xfw, efDL5, eqDbr,
+	ec9eP,
+	elYHO,
+	e6ObH,
+	ez0yZ, ecad4,
+	eP5B9, ew6td, eL9QS, eYhkX, ePosN, e9kaU,
+	elA01, en9DG, eC6WX, eYY1n, ePHfl, eCmMP,
+	elgv4, ej0dU,
+	eaCrb, eF7HB,
+	e2Tru, ehqPn, e9i9e,
+	eJAp8, eGzYT,
+	e3r9T, eVzCm,
+	ewydg, eTQ3W, eHIcb, eQ83A, eMR3A,
+	eTzbP, elSBy, eeNg0, eTebE, elr5d, eOSIW,
+	evR1H, egjPC,
+	eW3Pd,
+	e9WlG,
+	eQYlq,
+	eD0wR, eQ3cX,
+	efiTh, eIK6h,
+	ed40P, eZuZ5, eovwo, eIvJV, e3JTf, eNfYw, eNpqf, eHTTs,
+	e4EYD, esnwg,
+	e7uGq, e2Cws, ez9Q1, eqPGr,
+	eXTol, ew4Nq,
+	ekZib, efR9k, egluO, exF1A, evs2w, eCU79, eD8zX, eS3Kc,
+	e1870, e4UDI,
+	e0mkA, ei0ZK, ecOoZ, ejMdz,
+	eOPNi, eLJ9X, erQtN,
+	eX5xb, erPum, eGnGR, e78MO, eo9RD, eR1z4,
+	ej8Qy,
+	evvDT, eBiZ7,
+	erIaW, eCc9H, eFZhG, eQgTi, eeL7A, eQqqq, eUBn1, eydgc,
+	e0EtD, e2FGv,
+	er0Gm,
+	egzvP, euhU6, eq6mX, eDevl, e8omW, ezC9E, elcow, enaMB, e1hbZ,
+	eh1ZC, eLrZy, eCmDp, eMeQV, eru5w, ehORT, eFxGv, ee0U5, euDUM,
+	eWxej, eGxla, e7nSq,
+	eZDYN, eCIyl,
+	eaURw, evQMy,
+	eCFdS,
+	eC7uN, eH7Gi, e6vtT,
+	eIzGt,
+	efIz5,
+	eM9Ej, egXW7,
+	eJWCp,
+	errzt, etFS8,
+	eo98d, eiKqz, efh5k, e431u, eqifl,
+	e9wLQ, ep2QY, e3kRH, evopW, e0adO, eMPUh,
+	erXRE, eNc7w, eq6sr, eYDjQ,
+	eeZcQ, eQfO5, eD6KJ, emwVa, eiqeY, eiUvE, eDPx0,
+	eNIDC,
+	eWLqV,
+	ex2wc,
+	eNMI6,
+	eMJqC,
+	ervdj, ecqDM,
+	eFV2L, eSgwr,
+	e7weZ, e3dMM, ecCIp, ePNIg,
+	eKpai, eZXQG, edcNU, eK2za, erMgu, ej7ny,
+	e83md, exj3b,
+	ewK1j,
+	e0ZXR,
+	er4yL,
+	esQ69, eTpPP, epKZ2, eYvZB,
+	etNyZ, e7xgu,
+	eNsvt, ejB0r,
+	euPT3,
+	eZt3n,
+	eYRby, e3nkg, eJ5ug,
+	etGro, evJWn, ex79N,
+	eNWGn, eQRqz, e2Gp1,
+	ehcz0, eTNRN,
+	etwPg,
+	eeK0y, eu9kg,
+	ete1D, e10rq,
+	ek95n,
+	eIBhK,
+	eNesq, eqFzt,
+	eYVkX, eeTqK, ecxvv, eUKv2,
+	enZp0,
+	eNaAK, elmx8, eNP0t,
+	elGeE,
+	eoabG, eRvdp, e1Eji,
+	eQYIk, exkgm,
+	exLX6,
+	ew1MU, evx6u,
+	eFvBM,
+	erGcx,
+	ekKTO, eUHJ6,
+	eXDWy, eZcQA, ez2W2, ersl1, eMkug, em5rz, eRw48, exEg1, eUFhw,
+	e8L1S, eVil9, eHr5L,
+	etocj, eFrvg,
+	eCAg6,
+	e6kG8, ejG4a,
+	etDob,
+	edjSj, e6Lnv, efyJ2,
+	enzUo, e1vgY,
+	eGqNf, erCeM, etgGS, exls8, elsw7, eY672, e3av2, eiimE, eEaAB, eYgZW,
+	eOK11, e4drv, ezAaR,
+	eE3mp,
+	eD7nI, ewJlR,
+	eX3Jc, ebGws, eaDgz, ePKQW, en1Rf, e8P91,
+	exd6Q,
+	efJyu,
+	eLPyB,
+	eik2B,
+	eLSVg,
+	ekZVp,
+	eoXX2, eXmQ2,
+	e5rJ6,
+	e6eIV,
+	enwag, eQCP4, e1FZh, eMoqq, eHHJ4, ea9Hx, eCroh, eA5CM, eXRFb, eTNqO, eyulU, eSHyp, eqSOa, ed8eb,
+	eOB4n, eYuX4, e9KfW, eOkIn, eujLg, eLpvC, efpGk, em5NZ, e7TAv, eGB3Y, eqYop, e5NjI,
+	eR5a8,
+	ePVjG,
+	eB4Dn, eZSR0,
+	eqR6f, eTMSI, eZm22, edbRg,
+	erQBb, e4w1V,
+	epoq7, eO8US, eiyyH, e9RPx,
+	eJTX7, ejbqh, ePtuk, exDrI, eNhKj, epBf6, epNx0, ezxLL, eVj2Q, ehEDP, eYXWD, e8s8m, eDRYr, eEWsg, eaMth, elfBK, eqaEu, eR4kA,
+	eTocR, ebQVY, eTIRG, eVhba, ei91A, eyRuA, eVCF2, eCf8A, etZa9, ee0Gs, eRjwJ, ecP0O,
+	eiWIr, eYhok, etsWy, etUJd, eToU7, eGEJX, eGHFJ, eepn7,
+	eu8Sb, eBAei,
+	eLNP6, e9cRO, eGEqe,
+	e3u73, e7iM1, etJZg, e5eyK, eAhBe, eVzqo, etMyI, eIR9d, eYlSp, eSvp6, e9Stb, emZkq, eyrTW, eWRUq, e2Pac,
+	eoUxu,
+	eLMSt,
+	e6OO8, e7rPc, eItpK,
+	eFVDI,
+	eKIGF,
+	eZMBz,
+	eiR1B,
+	eObJu,
+	eqUsE, eqKLn,
+	eygN9, eL0gv,
+	e8EHx,
+	eDYTt,
+	e6rgh, eWIbP, e4All, embNW,
+	eClw0, eCfkl,
+	ehGKw, eVpeH, exmTR, etKdD,
+	eZJgz, edneR,
+	edzxD,
+	evVfK, et9Vt, eYh41, ez0Nz, ev1mT, ebqrA,
+	ejA6p, ed3CV, e9CZv, e6Ild, e7L15,
+	euRjZ, eylVB, e3Gjt,
+	einwX, ewffb, em225,
+	e3mCP, e5RNl, eZ30b,
+	e4CdF, eEXzR,
+	e9HJK, eDKX0, eCXUR,
+	e2TYR, e7nPh, ejJxU, eUUYt, ezl74,
+	e2Dau, ePdwn, eTaAp,
+	e9t83,
+	eIWUs, ejBuE, eiHWE, eILbs, el1yJ, ee7Ak, ePNpO, e9qkr, e9aSW, ejVOl, e7Wtm, eTVq0, eOem8, eqHoU, eBSTE, eDyhM, eRnw0,
+	eHhhT, edizC, eZEkd, e4P7T,
+	eBI7M, ejBIc,
+	eS42R, enLdH, e1It2, esygO,
+	eOPK8, earHG, ehQG7,
+	eAABY, etUrs,
+	eSqrc, euVfn, ejkph, eTPlT, eQofz,
+	ePTdo,
+	eU5vg,
+	ecCy8,
+	eHK9W, eVEMp, eHoco, eHjGI, eFmwG, eZSe7,
+	eH2jt,
+	eug5G, ecqND,
+	eEEQl, e0moP,
+	eQ1ZU, elpLs, eGMyR,
+	exET2, e6Q0o, edYbU, egWNP, e3hLX,
+	eWEOd, ea36q,
+	e9tzy, eaVs1, e6DOu, etfLM, enPSB,
+	eI815, e7d3G, ejw1v, e7L9D,
+	eHTBt, eurYk, eWB3V, eB1oM, epJHm, e3z2S, ejZPa, eCklc, ewQKP, eoEBM, enEy1, ehufH, e30TS, elykm, emT0g, eSPAH,
+	e2xgo, emuug,
+	eg7ax,
+	eAr9O,
+	eGYAf, en7Qw, eVqZo, e3haT, evmwY, e8aZ2, ei55y, eLBP1, etncS, ePM26,
+	eXZd8, eAclE, eyDJ9,
+	etEtx, eNxjf, eycCW, em282, eTmqE, eM8z6, eUYB7, euEFt, eBqmH, eQMfp,
+	emD8A, eqd28, e8Z7A, eex1d,
+	e6IDH, ec3XK,
+	e7i0o, enzev, e1Pr7,
+	eRsV6,
+	eGMSV,
+	eEDuS, ewn29, eGJ0Z, ePXYC, ePUXT, ez2iH, e589R, edpSS,
+	e0a0b, eCqnO,
+	enups, easrQ, ecNCW, eELdb, eloh8, eXHmb,
+	ebnvI, eCmTW, esnBt,
+	eDY1t, eStZp, eULxv, egIfv, ewFcz, eYKQz, eGw2J, ekxua, eqRSI, e6sHM, eAq5H, ejNHT,
+	eYznT,
+	elDbs,
+	exdGU,
+	elzqa, e1Qdp,
+	eng3j,
+	eYRLv,
+	epd9t,
+	eIxTl,
+	ewHP8, eIFKx,
+	eXj1O, e01wV,
+	ebS30,
+	eLdlk,
+	epeDF,
+	eOzZV, evkqu,
+	eBSvj, egYXD, eVSDB, eC3Nk, em8DZ, eRaz4, eifhU, eQBn4, eCGAX, esEpx,
+	egwLe, eNGcs,
+	eCQIJ, eyJhQ, erDGo, eGWqF, e63LW, eQG84,
+	e0gBh, eZD3L, eTm8F, eEb8r, e3vpa,
+	eYUkC, eBIur, euUeD, e5MVo,
+	eVO2n, e40qu, eOl5r,
+	ePkWi, eWYOu, e9bao,
+	eTBMT, eVsN0,
+	ekezY,
+	eS2eH, eP4Jc,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eb8vd, eAGLv, e0JPT,
+	eu3R1,
+	egWfg,
+	eg7iI,
+	eDmdw, enkoD, ei9P6, ecajc, erOFO, e9abj, eyPwZ, er9OI, egfD5, eW3op, eK1iK,
+	eVdTb, eAXIz, eBRiR, eDJLi, egfvN,
+	eVmWu,
+	eOfYK, ed9Ix,
+	emjMh,
+	eFV0Q,
+	ebhaQ,
+	ewIyp, eobSz, eyYYy, efW8k,
+	egM8c, exe1H,
+	eLZg9,
+	e06Gu, eIFsA, e3xSo,
+	euuZ4,
+	ekWI1, eAQAG,
+	e534c,
+	eYmER, es030, eJa37, eBC8s, eFTfM, eZEbX, enut1,
+	evZUN, eOs75,
+	eLTVi, eYNQ0, e6Tf5, e0Alb, ewaMe, e567i, e5EpK, esnTJ,
+	ebwoV, efHjR,
+	eGDWp, e0Epv, eqBzY,
+	eaN5n, eEiMl, ewPRO,
+	epgFy, eUS61, e36Xm, evvcD, ewkCa, eA95Y, eunJW, eTgdy,
+	e0rIC, ecy3l,
+	eu3dK, eeioM, e9voT, ezJ3I, etwBl,
+	elHXW, e0fzW, emP2j, eMgNA, eyRoF, erB4v, eX5oJ,
+	ez1Go, envYe, edTPf, eOCW7, e9yme, eCExo, eMVVn, exQfi,
+	eVXep, eZEpY,
+	eflYH, eV3TB,
+	eTfSm,
+	eU4kQ, erBHi,
+	elmMB,
+	e0qgA, eGrWA,
+	e8F4i,
+	e1Dsl, eS7TS, ecAwL,
+	eJXbM, e4aZf, e4QBL, eyFp4, eX9Sl, e8chL, e1Kef, eu4oV, emrS3, exhCb, eDkVV, eK6yb, eMjKf, eymVa,
+	esFQ7, eiF2B,
+	e8KWW, eATDg,
+	eKx5P, eWE9p,
+	eLxZc, e2OSj, eUHnh,
+	eGqyQ, eCVkk,
+	eVgEI, e8EeS,
+	eKMyU, eKKsP, eEMtB, e1vXx,
+	eMO6h, e4QNi, eXiLV, evpL3, euoUW, epLhE,
+	eyu31, eZNh0,
+	e2Xrh, eEAOd, eP4rj, eiBAA,
+	e0s6a, e1fxE, eZEPo, efHHi, eTlE5,
+	eoXgF, eXTC0,
+	e2w7m, eI7om, eNyFN, e3Jyy, eutsO, ehcPm,
+	esck7, ePkcG, eKJ24,
+	eQgNT, e9Gbk,
+	eljYj, eKJ03,
+	e2e00, eTmN9,
+	exZ7K, eCqCc,
+	eiBAZ, eTKHC,
+	eZBOD, ePNrd, e35SH,
+	e13Bx, em7gg, el5Ot,
+	etCNm, eml6m, eDEBA, eW7tK,
+	eM6HH, eoxdg,
+	ejLyk, ecOdp,
+	eSoYG, eStIQ, eSOo0, eGrPc, eIblX, expx4, eqRHJ, eVbWx,
+	eLWRO, epDZy, esfIu,
+	e5XqL, emGAc, eHigF, eyaFG, eIL4U, eHFhE, ep1x5,
+	e2Mud, eO6As, eHzIl,
+	egJdo, eaF99, eaZLc, eE77N, eouqb,
+	ePoAF, emaIS, evA3S,
+	eaGYM, e7bXP, eASCZ, eiCTW, esVFY,
+	eZEwv, eNJ0U, eadVr,
+	eqh5j, e1ObF, epGqF, eY5zM, ePoef, eVqLL,
+	ejlKY, eO8uJ, e8meb,
+	e3Uv6, e75jH, eQAiN, e9qpf,
+	eHTUa, eV40n, eR9w3,
+	eb9Ih, eFtS9, eIM7A, eHv4a,
+	enZPO, eGRl2, eBEv0,
+	eH6iv, eUiA4, e6ne9, e6o9d, eKsaT, eYnVN,
+	ervus, eaerM, eAB8D,
+	egegb, eZ80q, eupAE,
+	eNC2t, e5Ia6, evLFf,
+	eyKRr, e91YL, eTYAN, eoMU5, ehPpX, e9uwf,
+	eJN6E, e2ODb, etwRj,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	eUPfv, eSm8J, eMy5V, eMo6H, ezDS1, eXlAb, e1Xlu, eJPYX,
+	eUcgu, ePOFY, eelCl, ejl6z, euXFh, eRi0p, eQhfS, e47dh, e9rjQ, eUPRs, e37R8, e0uIO, etMzT, enjf4,
+	eABsq, eIoVL, ePBam, e8EMv, eLAQg,
+	edGRr, edNCt, eTvVz,
+	ecBha, e6nMP, e5Dxm,
+	ekYzG, e8UQn, e10ur,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	erBLg, edqpO, en8ww, eo0LG, edajE,
+	eBm4L, eKgGo,
+	eMMyi, e8lF5, eKmmM, eBtIk, ejddb, e0xua, ec1cR, eLjr6, eD1EA,
+	eNVIi, eeLSL,
+	eOHrd, e04d7, eKPjh, eseB1,
+	ebeBj, eGHu1, eZIsb,
+	eLfon, ebQ6y, ekbHr, ep4jH, eNbTJ,
+	e89U2, enaUU,
+	eIHne, e7Sod, e4QfZ, eHzLK, ePwhC, eL6En, evczx, e06YA, eAR4w, eubIv, erDjc,
+	eMyQy, eKmcr smithy.SchemaExtensions
+
+var iTLrh = n("CancelCapacityTask")
+var iLENT = n("CancelOrder")
+var inTj9 = n("CreateOrder")
+var ivVSq = n("CreateOutpost")
+var iuhWV = n("CreatePrivateConnectivityConfig")
+var iNY7A = n("CreateQuote")
+var iaCS6 = n("CreateRenewal")
+var i7TPM = n("CreateSite")
+var iPDAu = n("DeleteOutpost")
+var iVvIj = n("DeleteQuote")
+var iv3VW = n("DeleteSite")
+var iXvOS = n("GetCapacityTask")
+var idF0l = n("GetCatalogItem")
+var iQGoK = n("GetConnection")
+var i2YK8 = n("GetOrder")
+var i60ZW = n("GetOutpost")
+var ixBYq = n("GetOutpostBillingInformation")
+var ioFcu = n("GetOutpostInstanceTypes")
+var iBew1 = n("GetOutpostSupportedInstanceTypes")
+var i4USt = n("GetPrivateConnectivityConfig")
+var i4grf = n("GetQuote")
+var ikXTW = n("GetRenewalPricing")
+var ilfHP = n("GetSite")
+var iH3HR = n("GetSiteAddress")
+var iq55o = n("ListAssetInstances")
+var i3ATS = n("ListAssets")
+var ims3f = n("ListBlockingInstancesForCapacityTask")
+var iYZGJ = n("ListCapacityTasks")
+var iDO1u = n("ListCatalogItems")
+var i1EpE = n("ListOrderableInstanceTypes")
+var iR23O = n("ListOrders")
+var iKEBN = n("ListOutposts")
+var iBSsP = n("ListQuotes")
+var ignMn = n("ListSites")
+var iM9Sf = n("ListTagsForResource")
+var iL3sn = n("StartCapacityTask")
+var iJJxM = n("StartConnection")
+var iXguZ = n("StartOutpostDecommission")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i28ua = n("UpdateOutpost")
+var i9JoF = n("UpdateQuote")
+var ilsKr = n("UpdateSite")
+var ieQrk = n("UpdateSiteAddress")
+var i86Pa = n("UpdateSiteRackPhysicalProperties")
+var iHzKv = n("OutpostsOlafService")
+var irhKV = n("AccessDeniedException")
+var iB6R6 = n("AccountId")
+var ie5n1 = n("AccountIdList")
+var ighYo = n("Address")
+var iWZK9 = n("AddressLine1")
+var i9GqX = n("AddressLine2")
+var iUMiV = n("AddressLine3")
+var i1xfw = n("AddressType")
+var ic9eP = n("Arn")
+var ilYHO = n("AssetId")
+var i6ObH = n("AssetIdInput")
+var iz0yZ = n("AssetIdList")
+var iP5B9 = n("AssetInfo")
+var ilA01 = n("AssetInstance")
+var ilgv4 = n("AssetInstanceCapacityList")
+var iaCrb = n("AssetInstanceList")
+var i2Tru = n("AssetInstanceTypeCapacity")
+var iJAp8 = n("AssetListDefinition")
+var i3r9T = n("AssetLocation")
+var iwydg = n("AssetState")
+var iTzbP = n("AssetType")
+var ivR1H = n("AssetTypeList")
+var iW3Pd = n("AutoFillIdempotencyToken")
+var i9WlG = n("AvailabilityZone")
+var iQYlq = n("AvailabilityZoneId")
+var iD0wR = n("AvailabilityZoneIdList")
+var ifiTh = n("AvailabilityZoneList")
+var id40P = n("AWSServiceName")
+var i4EYD = n("AWSServiceNameList")
+var i7uGq = n("BlockingInstance")
+var iXTol = n("BlockingInstancesList")
+var ikZib = n("BlockingResourceType")
+var i1870 = n("BlockingResourceTypeList")
+var i0mkA = n("CapacitySummary")
+var iOPNi = n("CapacityTaskFailure")
+var iX5xb = n("CapacityTaskFailureType")
+var ij8Qy = n("CapacityTaskId")
+var ivvDT = n("CapacityTaskList")
+var irIaW = n("CapacityTaskStatus")
+var i0EtD = n("CapacityTaskStatusList")
+var ir0Gm = n("CapacityTaskStatusReason")
+var igzvP = n("CapacityTaskSummary")
+var ih1ZC = n("CatalogItem")
+var iWxej = n("CatalogItemClass")
+var iZDYN = n("CatalogItemClassList")
+var iaURw = n("CatalogItemListDefinition")
+var iCFdS = n("CatalogItemPowerKva")
+var iC7uN = n("CatalogItemStatus")
+var iIzGt = n("CatalogItemWeightLbs")
+var ifIz5 = n("CIDR")
+var iM9Ej = n("CIDRList")
+var iJWCp = n("City")
+var irrzt = n("CityList")
+var io98d = n("ComputeAssetState")
+var i9wLQ = n("ComputeAttributes")
+var irXRE = n("ConflictException")
+var ieZcQ = n("ConnectionDetails")
+var iNIDC = n("ConnectionId")
+var iWLqV = n("ConstraintValue")
+var ix2wc = n("ContactName")
+var iNMI6 = n("ContactPhoneNumber")
+var iMJqC = n("CountryCode")
+var irvdj = n("CountryCodeList")
+var iFV2L = n("CurrencyCode")
+var i7weZ = n("DecommissionRequestStatus")
+var iKpai = n("DetailedInstanceTypeItem")
+var i83md = n("DetailedInstanceTypeListDefinition")
+var iwK1j = n("DeviceSerialNumber")
+var i0ZXR = n("DistrictOrCounty")
+var ir4yL = n("DryRun")
+var isQ69 = n("EC2Capacity")
+var itNyZ = n("EC2CapacityListDefinition")
+var iNsvt = n("EC2FamilyList")
+var iuPT3 = n("ErrorMessage")
+var iZt3n = n("Family")
+var iYRby = n("FiberOpticCableType")
+var itGro = n("FormFactor")
+var iNWGn = n("FormFactorConfig")
+var ihcz0 = n("FormFactorConfigList")
+var itwPg = n("HostId")
+var ieK0y = n("HostIdList")
+var ite1D = n("InstanceFamilies")
+var ik95n = n("InstanceFamilyName")
+var iIBhK = n("InstanceId")
+var iNesq = n("InstanceIdList")
+var iYVkX = n("InstancesToExclude")
+var inZp0 = n("InstanceType")
+var iNaAK = n("InstanceTypeCapacity")
+var ilGeE = n("InstanceTypeCount")
+var ioabG = n("InstanceTypeItem")
+var iQYIk = n("InstanceTypeListDefinition")
+var ixLX6 = n("InstanceTypeName")
+var iw1MU = n("InternalServerException")
+var iFvBM = n("ISO8601Timestamp")
+var irGcx = n("LifeCycleStatus")
+var ikKTO = n("LifeCycleStatusList")
+var iXDWy = n("LineItem")
+var i8L1S = n("LineItemAssetInformation")
+var itocj = n("LineItemAssetInformationList")
+var iCAg6 = n("LineItemId")
+var i6kG8 = n("LineItemListDefinition")
+var itDob = n("LineItemQuantity")
+var idjSj = n("LineItemRequest")
+var inzUo = n("LineItemRequestListDefinition")
+var iGqNf = n("LineItemStatus")
+var iOK11 = n("LineItemStatusCounts")
+var iE3mp = n("MacAddress")
+var iD7nI = n("MacAddressList")
+var iX3Jc = n("MaximumSupportedWeightLbs")
+var ixd6Q = n("MaxResults1000")
+var ifJyu = n("MaxSize")
+var iLPyB = n("MemoryInMib")
+var iik2B = n("Municipality")
+var iLSVg = n("NetworkInterfaceDeviceIndex")
+var ikZVp = n("NetworkPerformance")
+var ioXX2 = n("NotFoundException")
+var i5rJ6 = n("NullableDouble")
+var i6eIV = n("NullableFloat")
+var inwag = n("OpticalStandard")
+var iOB4n = n("Order")
+var iR5a8 = n("OrderId")
+var iPVjG = n("OrderIdentifier")
+var iB4Dn = n("OrderIdList")
+var iqR6f = n("OrderingRequirement")
+var irQBb = n("OrderingRequirementList")
+var ipoq7 = n("OrderingRequirementStatus")
+var iJTX7 = n("OrderingRequirementType")
+var iTocR = n("OrderStatus")
+var iiWIr = n("OrderSummary")
+var iu8Sb = n("OrderSummaryListDefinition")
+var iLNP6 = n("OrderType")
+var i3u73 = n("Outpost")
+var ioUxu = n("OutpostArn")
+var iLMSt = n("OutpostDescription")
+var i6OO8 = n("OutpostGeneration")
+var iFVDI = n("OutpostId")
+var iKIGF = n("OutpostIdentifier")
+var iZMBz = n("OutpostIdentifierOrEmpty")
+var iiR1B = n("OutpostIdOnly")
+var iObJu = n("OutpostInstanceType")
+var iqUsE = n("OutpostInstanceTypeList")
+var iygN9 = n("outpostListDefinition")
+var i8EHx = n("OutpostName")
+var iDYTt = n("OwnerId")
+var i6rgh = n("PaymentOption")
+var iClw0 = n("PaymentOptionList")
+var ihGKw = n("PaymentTerm")
+var iZJgz = n("PaymentTermList")
+var idzxD = n("PostalCode")
+var ivVfK = n("PowerConnector")
+var ijA6p = n("PowerDrawKva")
+var iuRjZ = n("PowerFeedDrop")
+var iinwX = n("PowerPhase")
+var i3mCP = n("PricingOption")
+var i4CdF = n("PricingOptionList")
+var i9HJK = n("PricingResult")
+var i2TYR = n("PrivateConnectivityConfig")
+var i2Dau = n("PrivateConnectivityStatus")
+var i9t83 = n("Quantity")
+var iIWUs = n("Quote")
+var iHhhT = n("QuoteCapacity")
+var iBI7M = n("QuoteCapacityList")
+var iS42R = n("QuoteCapacityType")
+var iOPK8 = n("QuoteConstraint")
+var iAABY = n("QuoteConstraintList")
+var iSqrc = n("QuoteConstraintType")
+var iPTdo = n("QuoteDescription")
+var iU5vg = n("QuoteId")
+var icCy8 = n("QuoteIdentifier")
+var iHK9W = n("QuoteOption")
+var iH2jt = n("QuoteOptionIdentifier")
+var iug5G = n("QuoteOptionList")
+var iEEQl = n("QuotePricingType")
+var iQ1ZU = n("QuoteRackUseType")
+var ixET2 = n("QuoteSpecification")
+var iWEOd = n("QuoteSpecificationList")
+var i9tzy = n("QuoteSpecificationType")
+var iI815 = n("QuoteStatus")
+var iHTBt = n("QuoteSummary")
+var i2xgo = n("QuoteSummaryListDefinition")
+var ig7ax = n("RackElevation")
+var iAr9O = n("RackId")
+var iGYAf = n("RackPhysicalProperties")
+var iXZd8 = n("RackScalingType")
+var itEtx = n("RackSpecificationDetails")
+var imD8A = n("RackUnitHeight")
+var i6IDH = n("RequestedInstancePools")
+var i7i0o = n("ResourceType")
+var iRsV6 = n("RoleArn")
+var iGMSV = n("ServerEndpoint")
+var iEDuS = n("ServerSpecificationDetails")
+var i0a0b = n("ServiceQuotaExceededException")
+var inups = n("ShipmentCarrier")
+var ibnvI = n("ShipmentInformation")
+var iDY1t = n("Site")
+var iYznT = n("SiteArn")
+var ilDbs = n("SiteDescription")
+var ixdGU = n("SiteId")
+var ilzqa = n("siteListDefinition")
+var ing3j = n("SiteName")
+var iYRLv = n("SiteNotes")
+var ipd9t = n("SkuCode")
+var iIxTl = n("StateOrRegion")
+var iwHP8 = n("StateOrRegionList")
+var iXj1O = n("StatusList")
+var ibS30 = n("StatusMessage")
+var iLdlk = n("String")
+var ipeDF = n("SubnetId")
+var iOzZV = n("SubnetIds")
+var iBSvj = n("Subscription")
+var igwLe = n("SubscriptionList")
+var iCQIJ = n("SubscriptionPricingDetails")
+var i0gBh = n("SubscriptionStatus")
+var iYUkC = n("SubscriptionType")
+var iVO2n = n("SupportedHardwareType")
+var iPkWi = n("SupportedStorageEnum")
+var iTBMT = n("SupportedStorageList")
+var ikezY = n("SupportedUplinkGbps")
+var iS2eH = n("SupportedUplinkGbpsListDefinition")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var ib8vd = n("TaskActionOnBlockingInstances")
+var iu3R1 = n("Token")
+var igWfg = n("TrackingId")
+var ig7iI = n("UnderlayIpAddress")
+var iDmdw = n("UplinkCount")
+var iVdTb = n("UplinkGbps")
+var iVmWu = n("ValidateOnly")
+var iOfYK = n("ValidationException")
+var imjMh = n("VCPUCount")
+var iFV0Q = n("VpcEndpointId")
+var ibhaQ = n("VpcId")
+var iwIyp = n("VpcInformation")
+var igM8c = n("VpcInformationList")
+var iLZg9 = n("WireGuardPublicKey")
+var i06Gu = n("CancelCapacityTaskInput")
+var iuuZ4 = n("CancelCapacityTaskOutput")
+var ikWI1 = n("CancelOrderInput")
+var i534c = n("CancelOrderOutput")
+var iYmER = n("CreateOrderInput")
+var ivZUN = n("CreateOrderOutput")
+var iLTVi = n("CreateOutpostInput")
+var ibwoV = n("CreateOutpostOutput")
+var iGDWp = n("CreatePrivateConnectivityConfigInput")
+var iaN5n = n("CreatePrivateConnectivityConfigOutput")
+var ipgFy = n("CreateQuoteInput")
+var i0rIC = n("CreateQuoteOutput")
+var iu3dK = n("CreateRenewalInput")
+var ilHXW = n("CreateRenewalOutput")
+var iz1Go = n("CreateSiteInput")
+var iVXep = n("CreateSiteOutput")
+var iflYH = n("DeleteOutpostInput")
+var iTfSm = n("DeleteOutpostOutput")
+var iU4kQ = n("DeleteQuoteInput")
+var ilmMB = n("DeleteQuoteOutput")
+var i0qgA = n("DeleteSiteInput")
+var i8F4i = n("DeleteSiteOutput")
+var i1Dsl = n("GetCapacityTaskInput")
+var iJXbM = n("GetCapacityTaskOutput")
+var isFQ7 = n("GetCatalogItemInput")
+var i8KWW = n("GetCatalogItemOutput")
+var iKx5P = n("GetConnectionRequest")
+var iLxZc = n("GetConnectionResponse")
+var iGqyQ = n("GetOrderInput")
+var iVgEI = n("GetOrderOutput")
+var iKMyU = n("GetOutpostBillingInformationInput")
+var iMO6h = n("GetOutpostBillingInformationOutput")
+var iyu31 = n("GetOutpostInput")
+var i2Xrh = n("GetOutpostInstanceTypesInput")
+var i0s6a = n("GetOutpostInstanceTypesOutput")
+var ioXgF = n("GetOutpostOutput")
+var i2w7m = n("GetOutpostSupportedInstanceTypesInput")
+var isck7 = n("GetOutpostSupportedInstanceTypesOutput")
+var iQgNT = n("GetPrivateConnectivityConfigInput")
+var iljYj = n("GetPrivateConnectivityConfigOutput")
+var i2e00 = n("GetQuoteInput")
+var ixZ7K = n("GetQuoteOutput")
+var iiBAZ = n("GetRenewalPricingInput")
+var iZBOD = n("GetRenewalPricingOutput")
+var i13Bx = n("GetSiteAddressInput")
+var itCNm = n("GetSiteAddressOutput")
+var iM6HH = n("GetSiteInput")
+var ijLyk = n("GetSiteOutput")
+var iSoYG = n("ListAssetInstancesInput")
+var iLWRO = n("ListAssetInstancesOutput")
+var i5XqL = n("ListAssetsInput")
+var i2Mud = n("ListAssetsOutput")
+var igJdo = n("ListBlockingInstancesForCapacityTaskInput")
+var iPoAF = n("ListBlockingInstancesForCapacityTaskOutput")
+var iaGYM = n("ListCapacityTasksInput")
+var iZEwv = n("ListCapacityTasksOutput")
+var iqh5j = n("ListCatalogItemsInput")
+var ijlKY = n("ListCatalogItemsOutput")
+var i3Uv6 = n("ListOrderableInstanceTypesInput")
+var iHTUa = n("ListOrderableInstanceTypesOutput")
+var ib9Ih = n("ListOrdersInput")
+var inZPO = n("ListOrdersOutput")
+var iH6iv = n("ListOutpostsInput")
+var irvus = n("ListOutpostsOutput")
+var igegb = n("ListQuotesInput")
+var iNC2t = n("ListQuotesOutput")
+var iyKRr = n("ListSitesInput")
+var iJN6E = n("ListSitesOutput")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iUPfv = n("StartCapacityTaskInput")
+var iUcgu = n("StartCapacityTaskOutput")
+var iABsq = n("StartConnectionRequest")
+var idGRr = n("StartConnectionResponse")
+var icBha = n("StartOutpostDecommissionInput")
+var ikYzG = n("StartOutpostDecommissionOutput")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var irBLg = n("UpdateOutpostInput")
+var iBm4L = n("UpdateOutpostOutput")
+var iMMyi = n("UpdateQuoteInput")
+var iNVIi = n("UpdateQuoteOutput")
+var iOHrd = n("UpdateSiteAddressInput")
+var ibeBj = n("UpdateSiteAddressOutput")
+var iLfon = n("UpdateSiteInput")
+var i89U2 = n("UpdateSiteOutput")
+var iIHne = n("UpdateSiteRackPhysicalPropertiesInput")
+var iMyQy = n("UpdateSiteRackPhysicalPropertiesOutput")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/outposts/{OutpostIdentifier}/capacity/{CapacityTaskId}",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/orders/{OrderId}/cancel",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/orders",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/outposts",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/outposts/{OutpostId}/privateConnectivity",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/quotes",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/renewals",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/sites",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/outposts/{OutpostId}",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/quotes/{QuoteIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/sites/{SiteId}",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/outposts/{OutpostIdentifier}/capacity/{CapacityTaskId}",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/catalog/item/{CatalogItemId}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/connections/{ConnectionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/orders/{OrderId}",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/outposts/{OutpostId}",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/outpost/{OutpostIdentifier}/billing-information",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/outposts/{OutpostId}/instanceTypes",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/outposts/{OutpostIdentifier}/supportedInstanceTypes",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/outposts/{OutpostId}/privateConnectivity",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/quotes/{QuoteIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/outpost/{OutpostIdentifier}/renewal-pricing",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sites/{SiteId}",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sites/{SiteId}/address",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/outposts/{OutpostIdentifier}/assetInstances",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/outposts/{OutpostIdentifier}/assets",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/outposts/{OutpostIdentifier}/capacity/{CapacityTaskId}/blockingInstances",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/capacity/tasks",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/catalog/items",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/instanceTypes",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/list-orders",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/outposts",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/quotes",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sites",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/outposts/{OutpostIdentifier}/capacity",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/connections",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/outposts/{OutpostIdentifier}/decommission",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/outposts/{OutpostId}",
+	Code: 200}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/quotes/{QuoteIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/sites/{SiteId}",
+	Code: 200}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/sites/{SiteId}/address",
+	Code: 200}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/sites/{SiteId}/rackPhysicalProperties",
+	Code: 200}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "OrderId"}}, DirectMask: 0x10}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "AssetId"}}, DirectMask: 0x10}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "AddressType"}}, DirectMask: 0x10}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "AssetIdFilter"}}, DirectMask: 0x10}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "InstanceTypeFilter"}}, DirectMask: 0x10}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "AccountIdFilter"}}, DirectMask: 0x10}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "AwsServiceFilter"}}, DirectMask: 0x10}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "HostIdFilter"}}, DirectMask: 0x10}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "StatusFilter"}}, DirectMask: 0x10}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "AssetTypeFilter"}}, DirectMask: 0x10}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "OutpostIdentifierFilter"}}, DirectMask: 0x10}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "CapacityTaskStatusFilter"}}, DirectMask: 0x10}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ItemClassFilter"}}, DirectMask: 0x10}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "SupportedStorageFilter"}}, DirectMask: 0x10}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "EC2FamilyFilter"}}, DirectMask: 0x10}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "OutpostGenerationFilter"}}, DirectMask: 0x10}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "LifeCycleStatusFilter"}}, DirectMask: 0x10}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "AvailabilityZoneFilter"}}, DirectMask: 0x10}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "AvailabilityZoneIdFilter"}}, DirectMask: 0x10}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "OperatingAddressCountryCodeFilter"}}, DirectMask: 0x10}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "OperatingAddressStateOrRegionFilter"}}, DirectMask: 0x10}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "OperatingAddressCityFilter"}}, DirectMask: 0x10}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var mrhKV = l(&sxSnA)
+var me5n1 = l(&s9Uku)
+var mghYo = lh(&hghYo, &sekO1, &sjKQN, &sCejn, &sz25s, &skWTw, &spKBS, &srzBP, &sJTbj, &shim8, &sphfM, &sLtfj)
+var m1xfw = l(&sfDL5, &sqDbr)
+var mz0yZ = l(&scad4)
+var mP5B9 = l(&sw6td, &sL9QS, &sYhkX, &sPosN, &s9kaU)
+var mlA01 = l(&sn9DG, &sC6WX, &sYY1n, &sPHfl, &sCmMP)
+var mlgv4 = l(&sj0dU)
+var maCrb = l(&sF7HB)
+var m2Tru = l(&shqPn, &s9i9e)
+var mJAp8 = l(&sGzYT)
+var m3r9T = l(&sVzCm)
+var mwydg = l(&sTQ3W, &sHIcb, &sQ83A, &sMR3A)
+var mTzbP = l(&slSBy, &seNg0, &sTebE, &slr5d, &sOSIW)
+var mvR1H = l(&sgjPC)
+var mD0wR = l(&sQ3cX)
+var mfiTh = l(&sIK6h)
+var md40P = l(&sZuZ5, &sovwo, &sIvJV, &s3JTf, &sNfYw, &sNpqf, &sHTTs)
+var m4EYD = l(&ssnwg)
+var m7uGq = l(&s2Cws, &sz9Q1, &sqPGr)
+var mXTol = l(&sw4Nq)
+var mkZib = l(&sfR9k, &sgluO, &sxF1A, &svs2w, &sCU79, &sD8zX, &sS3Kc)
+var m1870 = l(&s4UDI)
+var m0mkA = l(&si0ZK, &scOoZ, &sjMdz)
+var mOPNi = l(&sLJ9X, &srQtN)
+var mX5xb = l(&srPum, &sGnGR, &s78MO, &so9RD, &sR1z4)
+var mvvDT = l(&sBiZ7)
+var mrIaW = l(&sCc9H, &sFZhG, &sQgTi, &seL7A, &sQqqq, &sUBn1, &sydgc)
+var m0EtD = l(&s2FGv)
+var mgzvP = l(&suhU6, &sq6mX, &sDevl, &s8omW, &szC9E, &slcow, &snaMB, &s1hbZ)
+var mh1ZC = l(&sLrZy, &sCmDp, &sMeQV, &sru5w, &shORT, &sFxGv, &se0U5, &suDUM)
+var mWxej = l(&sGxla, &s7nSq)
+var mZDYN = l(&sCIyl)
+var maURw = l(&svQMy)
+var mC7uN = l(&sH7Gi, &s6vtT)
+var mM9Ej = l(&sgXW7)
+var mrrzt = l(&stFS8)
+var mo98d = l(&siKqz, &sfh5k, &s431u, &sqifl)
+var m9wLQ = l(&sp2QY, &s3kRH, &svopW, &s0adO, &sMPUh)
+var mrXRE = l(&sNc7w, &sq6sr, &sYDjQ)
+var meZcQ = l(&sQfO5, &sD6KJ, &smwVa, &siqeY, &siUvE, &sDPx0)
+var mrvdj = l(&scqDM)
+var mFV2L = l(&sSgwr)
+var m7weZ = l(&s3dMM, &scCIp, &sPNIg)
+var mKpai = l(&sZXQG, &sdcNU, &sK2za, &srMgu, &sj7ny)
+var m83md = l(&sxj3b)
+var msQ69 = l(&sTpPP, &spKZ2, &sYvZB)
+var mtNyZ = l(&s7xgu)
+var mNsvt = l(&sjB0r)
+var mYRby = l(&s3nkg, &sJ5ug)
+var mtGro = l(&svJWn, &sx79N)
+var mNWGn = l(&sQRqz, &s2Gp1)
+var mhcz0 = l(&sTNRN)
+var meK0y = l(&su9kg)
+var mte1D = l(&s10rq)
+var mNesq = l(&sqFzt)
+var mYVkX = l(&seTqK, &scxvv, &sUKv2)
+var mNaAK = l(&slmx8, &sNP0t)
+var moabG = l(&sRvdp, &s1Eji)
+var mQYIk = l(&sxkgm)
+var mw1MU = l(&svx6u)
+var mkKTO = l(&sUHJ6)
+var mXDWy = l(&sZcQA, &sz2W2, &srsl1, &sMkug, &sm5rz, &sRw48, &sxEg1, &sUFhw)
+var m8L1S = l(&sVil9, &sHr5L)
+var mtocj = l(&sFrvg)
+var m6kG8 = l(&sjG4a)
+var mdjSj = l(&s6Lnv, &sfyJ2)
+var mnzUo = l(&s1vgY)
+var mGqNf = lh(&hGqNf, &srCeM, &stgGS, &sxls8, &slsw7, &sY672, &s3av2, &siimE, &sEaAB, &sYgZW)
+var mOK11 = l(&s4drv, &szAaR)
+var mD7nI = l(&swJlR)
+var mX3Jc = l(&sbGws, &saDgz, &sPKQW, &sn1Rf, &s8P91)
+var moXX2 = l(&sXmQ2)
+var mnwag = lh(&hnwag, &sQCP4, &s1FZh, &sMoqq, &sHHJ4, &sa9Hx, &sCroh, &sA5CM, &sXRFb, &sTNqO, &syulU, &sSHyp, &sqSOa, &sd8eb)
+var mOB4n = lh(&hOB4n, &sYuX4, &s9KfW, &sOkIn, &sujLg, &sLpvC, &sfpGk, &sm5NZ, &s7TAv, &sGB3Y, &sqYop, &s5NjI)
+var mB4Dn = l(&sZSR0)
+var mqR6f = l(&sTMSI, &sZm22, &sdbRg)
+var mrQBb = l(&s4w1V)
+var mpoq7 = l(&sO8US, &siyyH, &s9RPx)
+var mJTX7 = lh(&hJTX7, &sjbqh, &sPtuk, &sxDrI, &sNhKj, &spBf6, &spNx0, &szxLL, &sVj2Q, &shEDP, &sYXWD, &s8s8m, &sDRYr, &sEWsg, &saMth, &slfBK, &sqaEu, &sR4kA)
+var mTocR = lh(&hTocR, &sbQVY, &sTIRG, &sVhba, &si91A, &syRuA, &sVCF2, &sCf8A, &stZa9, &se0Gs, &sRjwJ, &scP0O)
+var miWIr = l(&sYhok, &stsWy, &stUJd, &sToU7, &sGEJX, &sGHFJ, &sepn7)
+var mu8Sb = l(&sBAei)
+var mLNP6 = l(&s9cRO, &sGEqe)
+var m3u73 = lh(&h3u73, &s7iM1, &stJZg, &s5eyK, &sAhBe, &sVzqo, &stMyI, &sIR9d, &sYlSp, &sSvp6, &s9Stb, &smZkq, &syrTW, &sWRUq, &s2Pac)
+var m6OO8 = l(&s7rPc, &sItpK)
+var mqUsE = l(&sqKLn)
+var mygN9 = l(&sL0gv)
+var m6rgh = l(&sWIbP, &s4All, &smbNW)
+var mClw0 = l(&sCfkl)
+var mhGKw = l(&sVpeH, &sxmTR, &stKdD)
+var mZJgz = l(&sdneR)
+var mvVfK = l(&st9Vt, &sYh41, &sz0Nz, &sv1mT, &sbqrA)
+var mjA6p = l(&sd3CV, &s9CZv, &s6Ild, &s7L15)
+var muRjZ = l(&sylVB, &s3Gjt)
+var minwX = l(&swffb, &sm225)
+var m3mCP = l(&s5RNl, &sZ30b)
+var m4CdF = l(&sEXzR)
+var m9HJK = l(&sDKX0, &sCXUR)
+var m2TYR = l(&s7nPh, &sjJxU, &sUUYt, &szl74)
+var m2Dau = l(&sPdwn, &sTaAp)
+var mIWUs = lh(&hIWUs, &sjBuE, &siHWE, &sILbs, &sl1yJ, &se7Ak, &sPNpO, &s9qkr, &s9aSW, &sjVOl, &s7Wtm, &sTVq0, &sOem8, &sqHoU, &sBSTE, &sDyhM, &sRnw0)
+var mHhhT = l(&sdizC, &sZEkd, &s4P7T)
+var mBI7M = l(&sjBIc)
+var mS42R = l(&snLdH, &s1It2, &ssygO)
+var mOPK8 = l(&sarHG, &shQG7)
+var mAABY = l(&stUrs)
+var mSqrc = l(&suVfn, &sjkph, &sTPlT, &sQofz)
+var mHK9W = l(&sVEMp, &sHoco, &sHjGI, &sFmwG, &sZSe7)
+var mug5G = l(&scqND)
+var mEEQl = l(&s0moP)
+var mQ1ZU = l(&slpLs, &sGMyR)
+var mxET2 = l(&s6Q0o, &sdYbU, &sgWNP, &s3hLX)
+var mWEOd = l(&sa36q)
+var m9tzy = l(&saVs1, &s6DOu, &stfLM, &snPSB)
+var mI815 = l(&s7d3G, &sjw1v, &s7L9D)
+var mHTBt = lh(&hHTBt, &surYk, &sWB3V, &sB1oM, &spJHm, &s3z2S, &sjZPa, &sCklc, &swQKP, &soEBM, &snEy1, &shufH, &s30TS, &slykm, &smT0g, &sSPAH)
+var m2xgo = l(&smuug)
+var mGYAf = lh(&hGYAf, &sn7Qw, &sVqZo, &s3haT, &svmwY, &s8aZ2, &si55y, &sLBP1, &stncS, &sPM26)
+var mXZd8 = l(&sAclE, &syDJ9)
+var mtEtx = lh(&htEtx, &sNxjf, &sycCW, &sm282, &sTmqE, &sM8z6, &sUYB7, &suEFt, &sBqmH, &sQMfp)
+var mmD8A = l(&sqd28, &s8Z7A, &sex1d)
+var m6IDH = l(&sc3XK)
+var m7i0o = l(&snzev, &s1Pr7)
+var mEDuS = l(&swn29, &sGJ0Z, &sPXYC, &sPUXT, &sz2iH, &s589R, &sdpSS)
+var m0a0b = l(&sCqnO)
+var mnups = l(&sasrQ, &scNCW, &sELdb, &sloh8, &sXHmb)
+var mbnvI = l(&sCmTW, &ssnBt)
+var mDY1t = lh(&hDY1t, &sStZp, &sULxv, &sgIfv, &swFcz, &sYKQz, &sGw2J, &skxua, &sqRSI, &s6sHM, &sAq5H, &sjNHT)
+var mlzqa = l(&s1Qdp)
+var mwHP8 = l(&sIFKx)
+var mXj1O = l(&s01wV)
+var mOzZV = l(&svkqu)
+var mBSvj = lh(&hBSvj, &sgYXD, &sVSDB, &sC3Nk, &sm8DZ, &sRaz4, &sifhU, &sQBn4, &sCGAX, &ssEpx)
+var mgwLe = l(&sNGcs)
+var mCQIJ = l(&syJhQ, &srDGo, &sGWqF, &s63LW, &sQG84)
+var m0gBh = l(&sZD3L, &sTm8F, &sEb8r, &s3vpa)
+var mYUkC = l(&sBIur, &suUeD, &s5MVo)
+var mVO2n = l(&s40qu, &sOl5r)
+var mPkWi = l(&sWYOu, &s9bao)
+var mTBMT = l(&sVsN0)
+var mS2eH = l(&sP4Jc)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mb8vd = l(&sAGLv, &s0JPT)
+var mDmdw = lh(&hDmdw, &snkoD, &si9P6, &scajc, &srOFO, &s9abj, &syPwZ, &sr9OI, &sgfD5, &sW3op, &sK1iK)
+var mVdTb = l(&sAXIz, &sBRiR, &sDJLi, &sgfvN)
+var mOfYK = l(&sd9Ix)
+var mwIyp = l(&sobSz, &syYYy, &sfW8k)
+var mgM8c = l(&sxe1H)
+var m06Gu = l(&sIFsA, &s3xSo)
+var mkWI1 = l(&sAQAG)
+var mYmER = l(&ss030, &sJa37, &sBC8s, &sFTfM, &sZEbX, &snut1)
+var mvZUN = l(&sOs75)
+var mLTVi = l(&sYNQ0, &s6Tf5, &s0Alb, &swaMe, &s567i, &s5EpK, &ssnTJ)
+var mbwoV = l(&sfHjR)
+var mGDWp = l(&s0Epv, &sqBzY)
+var maN5n = l(&sEiMl, &swPRO)
+var mpgFy = l(&sUS61, &s36Xm, &svvcD, &swkCa, &sA95Y, &sunJW, &sTgdy)
+var m0rIC = l(&scy3l)
+var mu3dK = l(&seioM, &s9voT, &szJ3I, &stwBl)
+var mlHXW = l(&s0fzW, &smP2j, &sMgNA, &syRoF, &srB4v, &sX5oJ)
+var mz1Go = l(&snvYe, &sdTPf, &sOCW7, &s9yme, &sCExo, &sMVVn, &sxQfi)
+var mVXep = l(&sZEpY)
+var mflYH = l(&sV3TB)
+var mU4kQ = l(&srBHi)
+var m0qgA = l(&sGrWA)
+var m1Dsl = l(&sS7TS, &scAwL)
+var mJXbM = lh(&hJXbM, &s4aZf, &s4QBL, &syFp4, &sX9Sl, &s8chL, &s1Kef, &su4oV, &smrS3, &sxhCb, &sDkVV, &sK6yb, &sMjKf, &symVa)
+var msFQ7 = l(&siF2B)
+var m8KWW = l(&sATDg)
+var mKx5P = l(&sWE9p)
+var mLxZc = l(&s2OSj, &sUHnh)
+var mGqyQ = l(&sCVkk)
+var mVgEI = l(&s8EeS)
+var mKMyU = l(&sKKsP, &sEMtB, &s1vXx)
+var mMO6h = l(&s4QNi, &sXiLV, &svpL3, &suoUW, &spLhE)
+var myu31 = l(&sZNh0)
+var m2Xrh = l(&sEAOd, &sP4rj, &siBAA)
+var m0s6a = l(&s1fxE, &sZEPo, &sfHHi, &sTlE5)
+var moXgF = l(&sXTC0)
+var m2w7m = l(&sI7om, &sNyFN, &s3Jyy, &sutsO, &shcPm)
+var msck7 = l(&sPkcG, &sKJ24)
+var mQgNT = l(&s9Gbk)
+var mljYj = l(&sKJ03)
+var m2e00 = l(&sTmN9)
+var mxZ7K = l(&sCqCc)
+var miBAZ = l(&sTKHC)
+var mZBOD = l(&sPNrd, &s35SH)
+var m13Bx = l(&sm7gg, &sl5Ot)
+var mtCNm = l(&sml6m, &sDEBA, &sW7tK)
+var mM6HH = l(&soxdg)
+var mjLyk = l(&scOdp)
+var mSoYG = l(&sStIQ, &sSOo0, &sGrPc, &sIblX, &sxpx4, &sqRHJ, &sVbWx)
+var mLWRO = l(&spDZy, &ssfIu)
+var m5XqL = l(&smGAc, &sHigF, &syaFG, &sIL4U, &sHFhE, &sp1x5)
+var m2Mud = l(&sO6As, &sHzIl)
+var mgJdo = l(&saF99, &saZLc, &sE77N, &souqb)
+var mPoAF = l(&smaIS, &svA3S)
+var maGYM = l(&s7bXP, &sASCZ, &siCTW, &ssVFY)
+var mZEwv = l(&sNJ0U, &sadVr)
+var mqh5j = l(&s1ObF, &spGqF, &sY5zM, &sPoef, &sVqLL)
+var mjlKY = l(&sO8uJ, &s8meb)
+var m3Uv6 = l(&s75jH, &sQAiN, &s9qpf)
+var mHTUa = l(&sV40n, &sR9w3)
+var mb9Ih = l(&sFtS9, &sIM7A, &sHv4a)
+var mnZPO = l(&sGRl2, &sBEv0)
+var mH6iv = l(&sUiA4, &s6ne9, &s6o9d, &sKsaT, &sYnVN)
+var mrvus = l(&saerM, &sAB8D)
+var mgegb = l(&sZ80q, &supAE)
+var mNC2t = l(&s5Ia6, &svLFf)
+var myKRr = l(&s91YL, &sTYAN, &soMU5, &shPpX, &s9uwf)
+var mJN6E = l(&s2ODb, &stwRj)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var mUPfv = l(&sSm8J, &sMy5V, &sMo6H, &szDS1, &sXlAb, &s1Xlu, &sJPYX)
+var mUcgu = lh(&hUcgu, &sPOFY, &selCl, &sjl6z, &suXFh, &sRi0p, &sQhfS, &s47dh, &s9rjQ, &sUPRs, &s37R8, &s0uIO, &stMzT, &snjf4)
+var mABsq = l(&sIoVL, &sPBam, &s8EMv, &sLAQg)
+var mdGRr = l(&sdNCt, &sTvVz)
+var mcBha = l(&s6nMP, &s5Dxm)
+var mkYzG = l(&s8UQn, &s10ur)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mrBLg = l(&sdqpO, &sn8ww, &so0LG, &sdajE)
+var mBm4L = l(&sKgGo)
+var mMMyi = l(&s8lF5, &sKmmM, &sBtIk, &sjddb, &s0xua, &sc1cR, &sLjr6, &sD1EA)
+var mNVIi = l(&seLSL)
+var mOHrd = l(&s04d7, &sKPjh, &sseB1)
+var mbeBj = l(&sGHu1, &sZIsb)
+var mLfon = l(&sbQ6y, &skbHr, &sp4jH, &sNbTJ)
+var m89U2 = l(&snaUU)
+var mIHne = lh(&hIHne, &s7Sod, &s4QfZ, &sHzLK, &sPwhC, &sL6En, &svczx, &s06YA, &sAR4w, &subIv, &srDjc)
+var mMyQy = l(&sKmcr)
+
+var hghYo = smithy.MemberHash{Seed: 10, Slots: []uint16{
+	0, 7, 0, 0, 0, 0, 0, 11, 6, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 2, 0, 9, 0,
+	10, 0, 0, 0, 5, 3, 1, 4,
+}}
+var hGqNf = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 2, 5, 0, 0, 8, 0, 0, 3, 7, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 6, 0, 0, 1, 0, 0, 4,
+}}
+var hnwag = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	3, 0, 0, 7, 12, 0, 0, 5, 0, 0, 0, 8, 4, 1, 10, 0, 0, 0, 0, 0, 0, 11, 0, 0,
+	6, 9, 0, 13, 2, 0, 0, 0,
+}}
+var hOB4n = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 4, 0, 7, 0, 9, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 8, 0,
+	3, 0, 1, 0, 0, 5, 11, 2,
+}}
+var hJTX7 = smithy.MemberHash{Seed: 31, Slots: []uint16{
+	0, 1, 0, 0, 0, 0, 0, 0, 3, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 9, 0, 0,
+	0, 5, 0, 0, 0, 0, 0, 8, 0, 0, 6, 4, 0, 11, 0, 0, 0, 0, 16, 0, 0, 0, 10, 0,
+	0, 2, 14, 0, 0, 0, 0, 15, 0, 0, 7, 0, 0, 0, 0, 17,
+}}
+var hTocR = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 6, 5, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 2, 0, 0, 7, 0, 4, 11, 0, 0, 0, 0,
+	3, 10, 0, 1, 0, 0, 0, 8,
+}}
+var h3u73 = smithy.MemberHash{Seed: 77, Slots: []uint16{
+	0, 4, 7, 0, 0, 9, 0, 2, 0, 5, 0, 3, 0, 0, 8, 0, 12, 0, 0, 0, 13, 10, 0, 0,
+	6, 0, 0, 0, 1, 11, 14, 0,
+}}
+var hIWUs = smithy.MemberHash{Seed: 345, Slots: []uint16{
+	0, 0, 11, 6, 0, 12, 0, 0, 0, 7, 0, 0, 1, 8, 0, 3, 2, 14, 13, 0, 0, 0, 10, 15,
+	4, 9, 0, 0, 0, 5, 0, 16,
+}}
+var hHTBt = smithy.MemberHash{Seed: 86, Slots: []uint16{
+	11, 0, 0, 14, 0, 15, 0, 0, 12, 0, 0, 8, 2, 0, 0, 5, 10, 4, 0, 13, 0, 9, 3, 0,
+	0, 6, 0, 0, 0, 0, 1, 7,
+}}
+var hGYAf = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 5, 3, 0, 1, 0, 4, 0, 8, 0, 0, 2, 0, 0, 7,
+	0, 0, 9, 0, 0, 0, 0, 0,
+}}
+var htEtx = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 3, 0, 0, 0, 1, 0, 0, 0, 0, 0, 6, 0, 0, 0, 2, 0, 0, 0, 0, 7, 8, 0, 0,
+	0, 0, 4, 5, 0, 0, 9, 0,
+}}
+var hDY1t = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 11, 0, 0, 0, 3, 0, 0, 0, 0, 0, 6, 0, 0, 9, 10, 1, 0, 0, 0, 2, 0, 4, 0,
+	0, 7, 0, 0, 0, 0, 8, 5,
+}}
+var hBSvj = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 8, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 9, 6, 0, 0, 0, 7, 0, 0, 0, 3,
+	0, 0, 0, 5, 0, 1, 4, 0,
+}}
+var hDmdw = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 3, 8, 6, 0, 0, 0, 0, 0, 0, 1, 9, 4, 0, 0, 7, 0, 0, 0, 0, 0, 2, 0, 0,
+	5, 0, 10, 0, 0, 0, 0, 0,
+}}
+var hJXbM = smithy.MemberHash{Seed: 18, Slots: []uint16{
+	0, 8, 10, 4, 1, 0, 0, 0, 0, 11, 2, 5, 0, 0, 13, 0, 6, 0, 0, 0, 0, 3, 7, 0,
+	12, 9, 0, 0, 0, 0, 0, 0,
+}}
+var hUcgu = smithy.MemberHash{Seed: 18, Slots: []uint16{
+	0, 8, 10, 4, 1, 0, 0, 0, 0, 11, 2, 5, 0, 0, 13, 0, 6, 0, 0, 0, 0, 3, 7, 0,
+	12, 9, 0, 0, 0, 0, 0, 0,
+}}
+var hIHne = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	0, 1, 0, 0, 0, 10, 0, 0, 9, 0, 0, 0, 2, 5, 0, 0, 0, 4, 0, 0, 7, 0, 0, 0,
+	8, 6, 0, 0, 3, 0, 0, 0,
+}}
+
+var sTLrh = s(&iTLrh, nil, &t1, kO, &eTLrh)
+var sLENT = s(&iLENT, nil, &t2, kO, &eLENT)
+var snTj9 = s(&inTj9, nil, &t3, kO, &enTj9)
+var svVSq = s(&ivVSq, nil, &t4, kO, &evVSq)
+var suhWV = s(&iuhWV, nil, &t5, kO, &euhWV)
+var sNY7A = s(&iNY7A, nil, &t6, kO, &eNY7A)
+var saCS6 = s(&iaCS6, nil, &t7, kO, &eaCS6)
+var s7TPM = s(&i7TPM, nil, &t8, kO, &e7TPM)
+var sPDAu = s(&iPDAu, nil, &t9, kO, &ePDAu)
+var sVvIj = s(&iVvIj, nil, &t10, kO, &eVvIj)
+var sv3VW = s(&iv3VW, nil, &t11, kO, &ev3VW)
+var sXvOS = s(&iXvOS, nil, &t12, kO, &eXvOS)
+var sdF0l = s(&idF0l, nil, &t13, kO, &edF0l)
+var sQGoK = s(&iQGoK, nil, &t14, kO, &eQGoK)
+var s2YK8 = s(&i2YK8, nil, &t15, kO, &e2YK8)
+var s60ZW = s(&i60ZW, nil, &t16, kO, &e60ZW)
+var sxBYq = s(&ixBYq, nil, &t17, kO, &exBYq)
+var soFcu = s(&ioFcu, nil, &t18, kO, &eoFcu)
+var sBew1 = s(&iBew1, nil, &t19, kO, &eBew1)
+var s4USt = s(&i4USt, nil, &t20, kO, &e4USt)
+var s4grf = s(&i4grf, nil, &t21, kO, &e4grf)
+var skXTW = s(&ikXTW, nil, &t22, kO, &ekXTW)
+var slfHP = s(&ilfHP, nil, &t23, kO, &elfHP)
+var sH3HR = s(&iH3HR, nil, &t24, kO, &eH3HR)
+var sq55o = s(&iq55o, nil, &t25, kO, &eq55o)
+var s3ATS = s(&i3ATS, nil, &t26, kO, &e3ATS)
+var sms3f = s(&ims3f, nil, &t27, kO, &ems3f)
+var sYZGJ = s(&iYZGJ, nil, &t28, kO, &eYZGJ)
+var sDO1u = s(&iDO1u, nil, &t29, kO, &eDO1u)
+var s1EpE = s(&i1EpE, nil, &t30, kO, &e1EpE)
+var sR23O = s(&iR23O, nil, &t31, kO, &eR23O)
+var sKEBN = s(&iKEBN, nil, &t32, kO, &eKEBN)
+var sBSsP = s(&iBSsP, nil, &t33, kO, &eBSsP)
+var sgnMn = s(&ignMn, nil, &t34, kO, &egnMn)
+var sM9Sf = s(&iM9Sf, nil, &t35, kO, &eM9Sf)
+var sL3sn = s(&iL3sn, nil, &t36, kO, &eL3sn)
+var sJJxM = s(&iJJxM, nil, &t37, kO, &eJJxM)
+var sXguZ = s(&iXguZ, nil, &t38, kO, &eXguZ)
+var sTF9d = s(&iTF9d, nil, &t39, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t40, kO, &edZFM)
+var s28ua = s(&i28ua, nil, &t41, kO, &e28ua)
+var s9JoF = s(&i9JoF, nil, &t42, kO, &e9JoF)
+var slsKr = s(&ilsKr, nil, &t43, kO, &elsKr)
+var seQrk = s(&ieQrk, nil, &t44, kO, &eeQrk)
+var s86Pa = s(&i86Pa, nil, &t45, kO, &e86Pa)
+var sHzKv = s(&iHzKv, nil, nil, kV, &eHzKv)
+var srhKV = s(&irhKV, &mrhKV, &t46, kT, &erhKV)
+var sxSnA = f("Message", &iuPT3, nil, nil, ks, &exSnA)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var se5n1 = s(&ie5n1, &me5n1, nil, kL, &ee5n1)
+var s9Uku = f("member", &iB6R6, nil, nil, ks, &e9Uku)
+var sghYo = s(&ighYo, &mghYo, &t47, kT, &eghYo)
+var sekO1 = f("ContactName", &ix2wc, nil, nil, ks, &eekO1)
+var sjKQN = f("ContactPhoneNumber", &iNMI6, nil, nil, ks, &ejKQN)
+var sCejn = f("AddressLine1", &iWZK9, nil, nil, ks, &eCejn)
+var sz25s = f("AddressLine2", &i9GqX, nil, nil, ks, &ez25s)
+var skWTw = f("AddressLine3", &iUMiV, nil, nil, ks, &ekWTw)
+var spKBS = f("City", &iJWCp, nil, nil, ks, &epKBS)
+var srzBP = f("StateOrRegion", &iIxTl, nil, nil, ks, &erzBP)
+var sJTbj = f("DistrictOrCounty", &i0ZXR, nil, nil, ks, &eJTbj)
+var shim8 = f("PostalCode", &idzxD, nil, nil, ks, &ehim8)
+var sphfM = f("CountryCode", &iMJqC, nil, nil, ks, &ephfM)
+var sLtfj = f("Municipality", &iik2B, nil, nil, ks, &eLtfj)
+var sWZK9 = s(&iWZK9, nil, nil, ks, &eWZK9)
+var s9GqX = s(&i9GqX, nil, nil, ks, &e9GqX)
+var sUMiV = s(&iUMiV, nil, nil, ks, &eUMiV)
+var s1xfw = s(&i1xfw, &m1xfw, nil, ke, &e1xfw)
+var sfDL5 = f("SHIPPING_ADDRESS", &pUnit, nil, nil, kT, &efDL5)
+var sqDbr = f("OPERATING_ADDRESS", &pUnit, nil, nil, kT, &eqDbr)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var slYHO = s(&ilYHO, nil, nil, ks, &elYHO)
+var s6ObH = s(&i6ObH, nil, nil, ks, &e6ObH)
+var sz0yZ = s(&iz0yZ, &mz0yZ, nil, kL, &ez0yZ)
+var scad4 = f("member", &ilYHO, nil, nil, ks, &ecad4)
+var sP5B9 = s(&iP5B9, &mP5B9, nil, kT, &eP5B9)
+var sw6td = f("AssetId", &ilYHO, nil, nil, ks, &ew6td)
+var sL9QS = f("RackId", &iAr9O, nil, nil, ks, &eL9QS)
+var sYhkX = f("AssetType", &iTzbP, &mTzbP, nil, ke, &eYhkX)
+var sPosN = f("ComputeAttributes", &i9wLQ, &m9wLQ, nil, kT, &ePosN)
+var s9kaU = f("AssetLocation", &i3r9T, &m3r9T, nil, kT, &e9kaU)
+var slA01 = s(&ilA01, &mlA01, nil, kT, &elA01)
+var sn9DG = f("InstanceId", &iIBhK, nil, nil, ks, &en9DG)
+var sC6WX = f("InstanceType", &iObJu, nil, nil, ks, &eC6WX)
+var sYY1n = f("AssetId", &ilYHO, nil, nil, ks, &eYY1n)
+var sPHfl = f("AccountId", &iB6R6, nil, nil, ks, &ePHfl)
+var sCmMP = f("AwsServiceName", &id40P, &md40P, nil, ke, &eCmMP)
+var slgv4 = s(&ilgv4, &mlgv4, nil, kL, &elgv4)
+var sj0dU = f("member", &i2Tru, &m2Tru, nil, kT, &ej0dU)
+var saCrb = s(&iaCrb, &maCrb, nil, kL, &eaCrb)
+var sF7HB = f("member", &ilA01, &mlA01, nil, kT, &eF7HB)
+var s2Tru = s(&i2Tru, &m2Tru, nil, kT, &e2Tru)
+var shqPn = f("InstanceType", &ixLX6, nil, nil, ks, &ehqPn)
+var s9i9e = f("Count", &ilGeE, nil, nil, ki, &e9i9e)
+var sJAp8 = s(&iJAp8, &mJAp8, nil, kL, &eJAp8)
+var sGzYT = f("member", &iP5B9, &mP5B9, nil, kT, &eGzYT)
+var s3r9T = s(&i3r9T, &m3r9T, nil, kT, &e3r9T)
+var sVzCm = f("RackElevation", &ig7ax, nil, nil, kf, &eVzCm)
+var swydg = s(&iwydg, &mwydg, nil, ke, &ewydg)
+var sTQ3W = f("ACTIVE", &pUnit, nil, nil, kT, &eTQ3W)
+var sHIcb = f("RETIRING", &pUnit, nil, nil, kT, &eHIcb)
+var sQ83A = f("ISOLATED", &pUnit, nil, nil, kT, &eQ83A)
+var sMR3A = f("INSTALLING", &pUnit, nil, nil, kT, &eMR3A)
+var sTzbP = s(&iTzbP, &mTzbP, nil, ke, &eTzbP)
+var slSBy = f("COMPUTE", &pUnit, nil, nil, kT, &elSBy)
+var seNg0 = f("STORAGE", &pUnit, nil, nil, kT, &eeNg0)
+var sTebE = f("POWERSHELF", &pUnit, nil, nil, kT, &eTebE)
+var slr5d = f("SWITCH", &pUnit, nil, nil, kT, &elr5d)
+var sOSIW = f("NETWORKING", &pUnit, nil, nil, kT, &eOSIW)
+var svR1H = s(&ivR1H, &mvR1H, nil, kL, &evR1H)
+var sgjPC = f("member", &iTzbP, &mTzbP, nil, ke, &egjPC)
+var sW3Pd = s(&iW3Pd, nil, nil, ks, &eW3Pd)
+var s9WlG = s(&i9WlG, nil, nil, ks, &e9WlG)
+var sQYlq = s(&iQYlq, nil, nil, ks, &eQYlq)
+var sD0wR = s(&iD0wR, &mD0wR, nil, kL, &eD0wR)
+var sQ3cX = f("member", &iQYlq, nil, nil, ks, &eQ3cX)
+var sfiTh = s(&ifiTh, &mfiTh, nil, kL, &efiTh)
+var sIK6h = f("member", &i9WlG, nil, nil, ks, &eIK6h)
+var sd40P = s(&id40P, &md40P, nil, ke, &ed40P)
+var sZuZ5 = f("AWS", &pUnit, nil, nil, kT, &eZuZ5)
+var sovwo = f("EC2", &pUnit, nil, nil, kT, &eovwo)
+var sIvJV = f("EKS", &pUnit, nil, nil, kT, &eIvJV)
+var s3JTf = f("ELASTICACHE", &pUnit, nil, nil, kT, &e3JTf)
+var sNfYw = f("ELB", &pUnit, nil, nil, kT, &eNfYw)
+var sNpqf = f("RDS", &pUnit, nil, nil, kT, &eNpqf)
+var sHTTs = f("ROUTE53", &pUnit, nil, nil, kT, &eHTTs)
+var s4EYD = s(&i4EYD, &m4EYD, nil, kL, &e4EYD)
+var ssnwg = f("member", &id40P, &md40P, nil, ke, &esnwg)
+var s7uGq = s(&i7uGq, &m7uGq, nil, kT, &e7uGq)
+var s2Cws = f("InstanceId", &iIBhK, nil, nil, ks, &e2Cws)
+var sz9Q1 = f("AccountId", &iB6R6, nil, nil, ks, &ez9Q1)
+var sqPGr = f("AwsServiceName", &id40P, &md40P, nil, ke, &eqPGr)
+var sXTol = s(&iXTol, &mXTol, nil, kL, &eXTol)
+var sw4Nq = f("member", &i7uGq, &m7uGq, nil, kT, &ew4Nq)
+var skZib = s(&ikZib, &mkZib, nil, ke, &ekZib)
+var sfR9k = f("EC2_INSTANCE", &pUnit, nil, nil, kT, &efR9k)
+var sgluO = f("OUTPOST_RAM_SHARE", &pUnit, nil, nil, kT, &egluO)
+var sxF1A = f("LGW_ROUTING_DOMAIN", &pUnit, nil, nil, kT, &exF1A)
+var svs2w = f("LGW_ROUTE_TABLE", &pUnit, nil, nil, kT, &evs2w)
+var sCU79 = f("LGW_VIRTUAL_INTERFACE_GROUP", &pUnit, nil, nil, kT, &eCU79)
+var sD8zX = f("OUTPOST_ORDER_CANCELLABLE", &pUnit, nil, nil, kT, &eD8zX)
+var sS3Kc = f("OUTPOST_ORDER_INTERVENTION_REQUIRED", &pUnit, nil, nil, kT, &eS3Kc)
+var s1870 = s(&i1870, &m1870, nil, kL, &e1870)
+var s4UDI = f("member", &ikZib, &mkZib, nil, ke, &e4UDI)
+var s0mkA = s(&i0mkA, &m0mkA, nil, kT, &e0mkA)
+var si0ZK = f("ExistingCapacities", &iBI7M, &mBI7M, nil, kL, &ei0ZK)
+var scOoZ = f("FinalCapacities", &iBI7M, &mBI7M, nil, kL, &ecOoZ)
+var sjMdz = f("CapacityChange", &iBI7M, &mBI7M, nil, kL, &ejMdz)
+var sOPNi = s(&iOPNi, &mOPNi, nil, kT, &eOPNi)
+var sLJ9X = f("Reason", &ir0Gm, nil, nil, ks, &eLJ9X)
+var srQtN = f("Type", &iX5xb, &mX5xb, nil, ke, &erQtN)
+var sX5xb = s(&iX5xb, &mX5xb, nil, ke, &eX5xb)
+var srPum = f("UNSUPPORTED_CAPACITY_CONFIGURATION", &pUnit, nil, nil, kT, &erPum)
+var sGnGR = f("UNEXPECTED_ASSET_STATE", &pUnit, nil, nil, kT, &eGnGR)
+var s78MO = f("BLOCKING_INSTANCES_NOT_EVACUATED", &pUnit, nil, nil, kT, &e78MO)
+var so9RD = f("INTERNAL_SERVER_ERROR", &pUnit, nil, nil, kT, &eo9RD)
+var sR1z4 = f("RESOURCE_NOT_FOUND", &pUnit, nil, nil, kT, &eR1z4)
+var sj8Qy = s(&ij8Qy, nil, nil, ks, &ej8Qy)
+var svvDT = s(&ivvDT, &mvvDT, nil, kL, &evvDT)
+var sBiZ7 = f("member", &igzvP, &mgzvP, nil, kT, &eBiZ7)
+var srIaW = s(&irIaW, &mrIaW, nil, ke, &erIaW)
+var sCc9H = f("REQUESTED", &pUnit, nil, nil, kT, &eCc9H)
+var sFZhG = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eFZhG)
+var sQgTi = f("FAILED", &pUnit, nil, nil, kT, &eQgTi)
+var seL7A = f("COMPLETED", &pUnit, nil, nil, kT, &eeL7A)
+var sQqqq = f("WAITING_FOR_EVACUATION", &pUnit, nil, nil, kT, &eQqqq)
+var sUBn1 = f("CANCELLATION_IN_PROGRESS", &pUnit, nil, nil, kT, &eUBn1)
+var sydgc = f("CANCELLED", &pUnit, nil, nil, kT, &eydgc)
+var s0EtD = s(&i0EtD, &m0EtD, nil, kL, &e0EtD)
+var s2FGv = f("member", &irIaW, &mrIaW, nil, ke, &e2FGv)
+var sr0Gm = s(&ir0Gm, nil, nil, ks, &er0Gm)
+var sgzvP = s(&igzvP, &mgzvP, nil, kT, &egzvP)
+var suhU6 = f("CapacityTaskId", &ij8Qy, nil, nil, ks, &euhU6)
+var sq6mX = f("OutpostId", &iFVDI, nil, nil, ks, &eq6mX)
+var sDevl = f("OrderId", &iR5a8, nil, nil, ks, &eDevl)
+var s8omW = f("AssetId", &ilYHO, nil, nil, ks, &e8omW)
+var szC9E = f("CapacityTaskStatus", &irIaW, &mrIaW, nil, ke, &ezC9E)
+var slcow = f("CreationDate", &iFvBM, nil, nil, kt, &elcow)
+var snaMB = f("CompletionDate", &iFvBM, nil, nil, kt, &enaMB)
+var s1hbZ = f("LastModifiedDate", &iFvBM, nil, nil, kt, &e1hbZ)
+var sh1ZC = s(&ih1ZC, &mh1ZC, nil, kT, &eh1ZC)
+var sLrZy = f("CatalogItemId", &ipd9t, nil, nil, ks, &eLrZy)
+var sCmDp = f("ItemStatus", &iC7uN, &mC7uN, nil, ke, &eCmDp)
+var sMeQV = f("EC2Capacities", &itNyZ, &mtNyZ, nil, kL, &eMeQV)
+var sru5w = f("PowerKva", &iCFdS, nil, nil, kf, &eru5w)
+var shORT = f("WeightLbs", &iIzGt, nil, nil, ki, &ehORT)
+var sFxGv = f("SupportedUplinkGbps", &iS2eH, &mS2eH, nil, kL, &eFxGv)
+var se0U5 = f("SupportedStorage", &iTBMT, &mTBMT, nil, kL, &ee0U5)
+var suDUM = f("RackScalingType", &iXZd8, &mXZd8, nil, ke, &euDUM)
+var sWxej = s(&iWxej, &mWxej, nil, ke, &eWxej)
+var sGxla = f("RACK", &pUnit, nil, nil, kT, &eGxla)
+var s7nSq = f("SERVER", &pUnit, nil, nil, kT, &e7nSq)
+var sZDYN = s(&iZDYN, &mZDYN, nil, kL, &eZDYN)
+var sCIyl = f("member", &iWxej, &mWxej, nil, ke, &eCIyl)
+var saURw = s(&iaURw, &maURw, nil, kL, &eaURw)
+var svQMy = f("member", &ih1ZC, &mh1ZC, nil, kT, &evQMy)
+var sCFdS = s(&iCFdS, nil, nil, kf, &eCFdS)
+var sC7uN = s(&iC7uN, &mC7uN, nil, ke, &eC7uN)
+var sH7Gi = f("AVAILABLE", &pUnit, nil, nil, kT, &eH7Gi)
+var s6vtT = f("DISCONTINUED", &pUnit, nil, nil, kT, &e6vtT)
+var sIzGt = s(&iIzGt, nil, nil, ki, &eIzGt)
+var sfIz5 = s(&ifIz5, nil, nil, ks, &efIz5)
+var sM9Ej = s(&iM9Ej, &mM9Ej, nil, kL, &eM9Ej)
+var sgXW7 = f("member", &ifIz5, nil, nil, ks, &egXW7)
+var sJWCp = s(&iJWCp, nil, nil, ks, &eJWCp)
+var srrzt = s(&irrzt, &mrrzt, nil, kL, &errzt)
+var stFS8 = f("member", &iJWCp, nil, nil, ks, &etFS8)
+var so98d = s(&io98d, &mo98d, nil, ke, &eo98d)
+var siKqz = f("ACTIVE", &pUnit, nil, nil, kT, &eiKqz)
+var sfh5k = f("ISOLATED", &pUnit, nil, nil, kT, &efh5k)
+var s431u = f("RETIRING", &pUnit, nil, nil, kT, &e431u)
+var sqifl = f("INSTALLING", &pUnit, nil, nil, kT, &eqifl)
+var s9wLQ = s(&i9wLQ, &m9wLQ, nil, kT, &e9wLQ)
+var sp2QY = f("HostId", &itwPg, nil, nil, ks, &ep2QY)
+var s3kRH = f("State", &io98d, &mo98d, nil, ke, &e3kRH)
+var svopW = f("InstanceFamilies", &ite1D, &mte1D, nil, kL, &evopW)
+var s0adO = f("InstanceTypeCapacities", &ilgv4, &mlgv4, nil, kL, &e0adO)
+var sMPUh = f("MaxVcpus", &imjMh, nil, nil, ki, &eMPUh)
+var srXRE = s(&irXRE, &mrXRE, &t48, kT, &erXRE)
+var sNc7w = f("Message", &iuPT3, nil, nil, ks, &eNc7w)
+var sq6sr = f("ResourceId", &iLdlk, nil, nil, ks, &eq6sr)
+var sYDjQ = f("ResourceType", &i7i0o, &m7i0o, nil, ke, &eYDjQ)
+var seZcQ = s(&ieZcQ, &meZcQ, nil, kT, &eeZcQ)
+var sQfO5 = f("ClientPublicKey", &iLZg9, nil, nil, ks, &eQfO5)
+var sD6KJ = f("ServerPublicKey", &iLZg9, nil, nil, ks, &eD6KJ)
+var smwVa = f("ServerEndpoint", &iGMSV, nil, nil, ks, &emwVa)
+var siqeY = f("ClientTunnelAddress", &ifIz5, nil, nil, ks, &eiqeY)
+var siUvE = f("ServerTunnelAddress", &ifIz5, nil, nil, ks, &eiUvE)
+var sDPx0 = f("AllowedIps", &iM9Ej, &mM9Ej, nil, kL, &eDPx0)
+var sNIDC = s(&iNIDC, nil, nil, ks, &eNIDC)
+var sWLqV = s(&iWLqV, nil, nil, ks, &eWLqV)
+var sx2wc = s(&ix2wc, nil, nil, ks, &ex2wc)
+var sNMI6 = s(&iNMI6, nil, nil, ks, &eNMI6)
+var sMJqC = s(&iMJqC, nil, nil, ks, &eMJqC)
+var srvdj = s(&irvdj, &mrvdj, nil, kL, &ervdj)
+var scqDM = f("member", &iMJqC, nil, nil, ks, &ecqDM)
+var sFV2L = s(&iFV2L, &mFV2L, nil, ke, &eFV2L)
+var sSgwr = f("USD", &pUnit, nil, nil, kT, &eSgwr)
+var s7weZ = s(&i7weZ, &m7weZ, nil, ke, &e7weZ)
+var s3dMM = f("SKIPPED", &pUnit, nil, nil, kT, &e3dMM)
+var scCIp = f("BLOCKED", &pUnit, nil, nil, kT, &ecCIp)
+var sPNIg = f("REQUESTED", &pUnit, nil, nil, kT, &ePNIg)
+var sKpai = s(&iKpai, &mKpai, nil, kT, &eKpai)
+var sZXQG = f("InstanceType", &inZp0, nil, nil, ks, &eZXQG)
+var sdcNU = f("VCPUs", &imjMh, nil, nil, ki, &edcNU)
+var sK2za = f("MemoryInMib", &iLPyB, nil, nil, ki, &eK2za)
+var srMgu = f("NetworkPerformance", &ikZVp, nil, nil, ks, &erMgu)
+var sj7ny = f("FormFactorConfigs", &ihcz0, &mhcz0, nil, kL, &ej7ny)
+var s83md = s(&i83md, &m83md, nil, kL, &e83md)
+var sxj3b = f("member", &iKpai, &mKpai, nil, kT, &exj3b)
+var swK1j = s(&iwK1j, nil, nil, ks, &ewK1j)
+var s0ZXR = s(&i0ZXR, nil, nil, ks, &e0ZXR)
+var sr4yL = s(&ir4yL, nil, nil, kz, &er4yL)
+var ssQ69 = s(&isQ69, &msQ69, nil, kT, &esQ69)
+var sTpPP = f("Family", &iZt3n, nil, nil, ks, &eTpPP)
+var spKZ2 = f("MaxSize", &ifJyu, nil, nil, ks, &epKZ2)
+var sYvZB = f("Quantity", &i9t83, nil, nil, ks, &eYvZB)
+var stNyZ = s(&itNyZ, &mtNyZ, nil, kL, &etNyZ)
+var s7xgu = f("member", &isQ69, &msQ69, nil, kT, &e7xgu)
+var sNsvt = s(&iNsvt, &mNsvt, nil, kL, &eNsvt)
+var sjB0r = f("member", &iZt3n, nil, nil, ks, &ejB0r)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sZt3n = s(&iZt3n, nil, nil, ks, &eZt3n)
+var sYRby = s(&iYRby, &mYRby, nil, ke, &eYRby)
+var s3nkg = f("SINGLE_MODE", &pUnit, nil, nil, kT, &e3nkg)
+var sJ5ug = f("MULTI_MODE", &pUnit, nil, nil, kT, &eJ5ug)
+var stGro = s(&itGro, &mtGro, nil, ke, &etGro)
+var svJWn = f("RACK", &pUnit, nil, nil, kT, &evJWn)
+var sx79N = f("SERVER", &pUnit, nil, nil, kT, &ex79N)
+var sNWGn = s(&iNWGn, &mNWGn, nil, kT, &eNWGn)
+var sQRqz = f("FormFactor", &itGro, &mtGro, nil, ke, &eQRqz)
+var s2Gp1 = f("OutpostGeneration", &i6OO8, &m6OO8, nil, ke, &e2Gp1)
+var shcz0 = s(&ihcz0, &mhcz0, nil, kL, &ehcz0)
+var sTNRN = f("member", &iNWGn, &mNWGn, nil, kT, &eTNRN)
+var stwPg = s(&itwPg, nil, nil, ks, &etwPg)
+var seK0y = s(&ieK0y, &meK0y, nil, kL, &eeK0y)
+var su9kg = f("member", &itwPg, nil, nil, ks, &eu9kg)
+var ste1D = s(&ite1D, &mte1D, nil, kL, &ete1D)
+var s10rq = f("member", &ik95n, nil, nil, ks, &e10rq)
+var sk95n = s(&ik95n, nil, nil, ks, &ek95n)
+var sIBhK = s(&iIBhK, nil, nil, ks, &eIBhK)
+var sNesq = s(&iNesq, &mNesq, nil, kL, &eNesq)
+var sqFzt = f("member", &iIBhK, nil, nil, ks, &eqFzt)
+var sYVkX = s(&iYVkX, &mYVkX, nil, kT, &eYVkX)
+var seTqK = f("Instances", &iNesq, &mNesq, nil, kL, &eeTqK)
+var scxvv = f("AccountIds", &ie5n1, &me5n1, nil, kL, &ecxvv)
+var sUKv2 = f("Services", &i4EYD, &m4EYD, nil, kL, &eUKv2)
+var snZp0 = s(&inZp0, nil, nil, ks, &enZp0)
+var sNaAK = s(&iNaAK, &mNaAK, nil, kT, &eNaAK)
+var slmx8 = f("InstanceType", &ixLX6, nil, nil, ks, &elmx8)
+var sNP0t = f("Count", &ilGeE, nil, nil, ki, &eNP0t)
+var slGeE = s(&ilGeE, nil, nil, ki, &elGeE)
+var soabG = s(&ioabG, &moabG, nil, kT, &eoabG)
+var sRvdp = f("InstanceType", &inZp0, nil, nil, ks, &eRvdp)
+var s1Eji = f("VCPUs", &imjMh, nil, nil, ki, &e1Eji)
+var sQYIk = s(&iQYIk, &mQYIk, nil, kL, &eQYIk)
+var sxkgm = f("member", &ioabG, &moabG, nil, kT, &exkgm)
+var sxLX6 = s(&ixLX6, nil, nil, ks, &exLX6)
+var sw1MU = s(&iw1MU, &mw1MU, &t49, kT, &ew1MU)
+var svx6u = f("Message", &iuPT3, nil, nil, ks, &evx6u)
+var sFvBM = s(&iFvBM, nil, nil, kt, &eFvBM)
+var srGcx = s(&irGcx, nil, nil, ks, &erGcx)
+var skKTO = s(&ikKTO, &mkKTO, nil, kL, &ekKTO)
+var sUHJ6 = f("member", &irGcx, nil, nil, ks, &eUHJ6)
+var sXDWy = s(&iXDWy, &mXDWy, nil, kT, &eXDWy)
+var sZcQA = f("CatalogItemId", &ipd9t, nil, nil, ks, &eZcQA)
+var sz2W2 = f("LineItemId", &iCAg6, nil, nil, ks, &ez2W2)
+var srsl1 = f("Quantity", &itDob, nil, nil, ki, &ersl1)
+var sMkug = f("Status", &iGqNf, &mGqNf, nil, ke, &eMkug)
+var sm5rz = f("ShipmentInformation", &ibnvI, &mbnvI, nil, kT, &em5rz)
+var sRw48 = f("AssetInformationList", &itocj, &mtocj, nil, kL, &eRw48)
+var sxEg1 = f("PreviousLineItemId", &iCAg6, nil, nil, ks, &exEg1)
+var sUFhw = f("PreviousOrderId", &iR5a8, nil, nil, ks, &eUFhw)
+var s8L1S = s(&i8L1S, &m8L1S, nil, kT, &e8L1S)
+var sVil9 = f("AssetId", &ilYHO, nil, nil, ks, &eVil9)
+var sHr5L = f("MacAddressList", &iD7nI, &mD7nI, nil, kL, &eHr5L)
+var stocj = s(&itocj, &mtocj, nil, kL, &etocj)
+var sFrvg = f("member", &i8L1S, &m8L1S, nil, kT, &eFrvg)
+var sCAg6 = s(&iCAg6, nil, nil, ks, &eCAg6)
+var s6kG8 = s(&i6kG8, &m6kG8, nil, kL, &e6kG8)
+var sjG4a = f("member", &iXDWy, &mXDWy, nil, kT, &ejG4a)
+var stDob = s(&itDob, nil, nil, ki, &etDob)
+var sdjSj = s(&idjSj, &mdjSj, nil, kT, &edjSj)
+var s6Lnv = f("CatalogItemId", &ipd9t, nil, nil, ks, &e6Lnv)
+var sfyJ2 = f("Quantity", &itDob, nil, nil, ki, &efyJ2)
+var snzUo = s(&inzUo, &mnzUo, nil, kL, &enzUo)
+var s1vgY = f("member", &idjSj, &mdjSj, nil, kT, &e1vgY)
+var sGqNf = s(&iGqNf, &mGqNf, nil, ke, &eGqNf)
+var srCeM = f("PREPARING", &pUnit, nil, nil, kT, &erCeM)
+var stgGS = f("BUILDING", &pUnit, nil, nil, kT, &etgGS)
+var sxls8 = f("SHIPPED", &pUnit, nil, nil, kT, &exls8)
+var slsw7 = f("DELIVERED", &pUnit, nil, nil, kT, &elsw7)
+var sY672 = f("INSTALLING", &pUnit, nil, nil, kT, &eY672)
+var s3av2 = f("INSTALLED", &pUnit, nil, nil, kT, &e3av2)
+var siimE = f("ERROR", &pUnit, nil, nil, kT, &eiimE)
+var sEaAB = f("CANCELLED", &pUnit, nil, nil, kT, &eEaAB)
+var sYgZW = f("REPLACED", &pUnit, nil, nil, kT, &eYgZW)
+var sOK11 = s(&iOK11, &mOK11, nil, kM, &eOK11)
+var s4drv = f("key", &iGqNf, &mGqNf, nil, ke, &e4drv)
+var szAaR = f("value", &itDob, nil, nil, ki, &ezAaR)
+var sE3mp = s(&iE3mp, nil, nil, ks, &eE3mp)
+var sD7nI = s(&iD7nI, &mD7nI, nil, kL, &eD7nI)
+var swJlR = f("member", &iE3mp, nil, nil, ks, &ewJlR)
+var sX3Jc = s(&iX3Jc, &mX3Jc, nil, ke, &eX3Jc)
+var sbGws = f("NO_LIMIT", &pUnit, nil, nil, kT, &ebGws)
+var saDgz = f("MAX_1400_LBS", &pUnit, nil, nil, kT, &eaDgz)
+var sPKQW = f("MAX_1600_LBS", &pUnit, nil, nil, kT, &ePKQW)
+var sn1Rf = f("MAX_1800_LBS", &pUnit, nil, nil, kT, &en1Rf)
+var s8P91 = f("MAX_2000_LBS", &pUnit, nil, nil, kT, &e8P91)
+var sxd6Q = s(&ixd6Q, nil, nil, ki, &exd6Q)
+var sfJyu = s(&ifJyu, nil, nil, ks, &efJyu)
+var sLPyB = s(&iLPyB, nil, nil, ki, &eLPyB)
+var sik2B = s(&iik2B, nil, nil, ks, &eik2B)
+var sLSVg = s(&iLSVg, nil, nil, ki, &eLSVg)
+var skZVp = s(&ikZVp, nil, nil, ks, &ekZVp)
+var soXX2 = s(&ioXX2, &moXX2, &t50, kT, &eoXX2)
+var sXmQ2 = f("Message", &iuPT3, nil, nil, ks, &eXmQ2)
+var s5rJ6 = s(&i5rJ6, nil, nil, kx, &e5rJ6)
+var s6eIV = s(&i6eIV, nil, nil, kf, &e6eIV)
+var snwag = s(&inwag, &mnwag, nil, ke, &enwag)
+var sQCP4 = f("OPTIC_10GBASE_SR", &pUnit, nil, nil, kT, &eQCP4)
+var s1FZh = f("OPTIC_10GBASE_IR", &pUnit, nil, nil, kT, &e1FZh)
+var sMoqq = f("OPTIC_10GBASE_LR", &pUnit, nil, nil, kT, &eMoqq)
+var sHHJ4 = f("OPTIC_40GBASE_SR", &pUnit, nil, nil, kT, &eHHJ4)
+var sa9Hx = f("OPTIC_40GBASE_ESR", &pUnit, nil, nil, kT, &ea9Hx)
+var sCroh = f("OPTIC_40GBASE_IR4_LR4L", &pUnit, nil, nil, kT, &eCroh)
+var sA5CM = f("OPTIC_40GBASE_LR4", &pUnit, nil, nil, kT, &eA5CM)
+var sXRFb = f("OPTIC_100GBASE_SR4", &pUnit, nil, nil, kT, &eXRFb)
+var sTNqO = f("OPTIC_100GBASE_CWDM4", &pUnit, nil, nil, kT, &eTNqO)
+var syulU = f("OPTIC_100GBASE_LR4", &pUnit, nil, nil, kT, &eyulU)
+var sSHyp = f("OPTIC_100G_PSM4_MSA", &pUnit, nil, nil, kT, &eSHyp)
+var sqSOa = f("OPTIC_1000BASE_LX", &pUnit, nil, nil, kT, &eqSOa)
+var sd8eb = f("OPTIC_1000BASE_SX", &pUnit, nil, nil, kT, &ed8eb)
+var sOB4n = s(&iOB4n, &mOB4n, nil, kT, &eOB4n)
+var sYuX4 = f("OutpostId", &iiR1B, nil, nil, ks, &eYuX4)
+var s9KfW = f("QuoteIdentifier", &icCy8, nil, nil, ks, &e9KfW)
+var sOkIn = f("QuoteOptionIdentifier", &iH2jt, nil, nil, ks, &eOkIn)
+var sujLg = f("OrderId", &iR5a8, nil, nil, ks, &eujLg)
+var sLpvC = f("Status", &iTocR, &mTocR, nil, ke, &eLpvC)
+var sfpGk = f("LineItems", &i6kG8, &m6kG8, nil, kL, &efpGk)
+var sm5NZ = f("PaymentOption", &i6rgh, &m6rgh, nil, ke, &em5NZ)
+var s7TAv = f("OrderSubmissionDate", &iFvBM, nil, nil, kt, &e7TAv)
+var sGB3Y = f("OrderFulfilledDate", &iFvBM, nil, nil, kt, &eGB3Y)
+var sqYop = f("PaymentTerm", &ihGKw, &mhGKw, nil, ke, &eqYop)
+var s5NjI = f("OrderType", &iLNP6, &mLNP6, nil, ke, &e5NjI)
+var sR5a8 = s(&iR5a8, nil, nil, ks, &eR5a8)
+var sPVjG = s(&iPVjG, nil, nil, ks, &ePVjG)
+var sB4Dn = s(&iB4Dn, &mB4Dn, nil, kL, &eB4Dn)
+var sZSR0 = f("member", &iLdlk, nil, nil, ks, &eZSR0)
+var sqR6f = s(&iqR6f, &mqR6f, nil, kT, &eqR6f)
+var sTMSI = f("StatusMessage", &ibS30, nil, nil, ks, &eTMSI)
+var sZm22 = f("OrderingRequirementType", &iJTX7, &mJTX7, nil, ke, &eZm22)
+var sdbRg = f("Status", &ipoq7, &mpoq7, nil, ke, &edbRg)
+var srQBb = s(&irQBb, &mrQBb, nil, kL, &erQBb)
+var s4w1V = f("member", &iqR6f, &mqR6f, nil, kT, &e4w1V)
+var spoq7 = s(&ipoq7, &mpoq7, nil, ke, &epoq7)
+var sO8US = f("PASS", &pUnit, nil, nil, kT, &eO8US)
+var siyyH = f("FAIL", &pUnit, nil, nil, kT, &eiyyH)
+var s9RPx = f("EXEMPT", &pUnit, nil, nil, kT, &e9RPx)
+var sJTX7 = s(&iJTX7, &mJTX7, nil, ke, &eJTX7)
+var sjbqh = f("OUTPOST_ACTIVE_CHECK_ERROR", &pUnit, nil, nil, kT, &ejbqh)
+var sPtuk = f("MAXIMUM_ALLOWED_ORDERS_CHECK_ERROR", &pUnit, nil, nil, kT, &ePtuk)
+var sxDrI = f("VALID_ZIP_CODE_CHECK_ERROR", &pUnit, nil, nil, kT, &exDrI)
+var sNhKj = f("RACK_PHYSICAL_PROPERTIES_CHECK_ERROR", &pUnit, nil, nil, kT, &eNhKj)
+var spBf6 = f("OPERATING_ADDRESS_EXISTENCE_CHECK_ERROR", &pUnit, nil, nil, kT, &epBf6)
+var spNx0 = f("SHIPPING_ADDRESS_EXISTENCE_CHECK_ERROR", &pUnit, nil, nil, kT, &epNx0)
+var szxLL = f("COUNTRY_CODE_MISMATCH_CHECK_ERROR", &pUnit, nil, nil, kT, &ezxLL)
+var sVj2Q = f("OUTPOST_GENERATION_MISMATCH_ERROR", &pUnit, nil, nil, kT, &eVj2Q)
+var shEDP = f("UNSUPPORTED", &pUnit, nil, nil, kT, &ehEDP)
+var sYXWD = f("OUTPOST_ID_MISSING_ON_QUOTE_ERROR", &pUnit, nil, nil, kT, &eYXWD)
+var s8s8m = f("ENTERPRISE_SUPPORT_ERROR", &pUnit, nil, nil, kT, &e8s8m)
+var sDRYr = f("SHIPPING_ADDRESS_MISSING_CONTACT_NAME_ERROR", &pUnit, nil, nil, kT, &eDRYr)
+var sEWsg = f("SHIPPING_ADDRESS_MISSING_CONTACT_NUMBER_ERROR", &pUnit, nil, nil, kT, &eEWsg)
+var saMth = f("SHIPPING_ADDRESS_MISSING_CONTACT_INFO_ERROR", &pUnit, nil, nil, kT, &eaMth)
+var slfBK = f("OUTPOST_STATE_CHANGED_ERROR", &pUnit, nil, nil, kT, &elfBK)
+var sqaEu = f("OUTPOST_NOT_FOUND_ERROR", &pUnit, nil, nil, kT, &eqaEu)
+var sR4kA = f("OUTPOST_RENEWAL_REQUIRED_ERROR", &pUnit, nil, nil, kT, &eR4kA)
+var sTocR = s(&iTocR, &mTocR, nil, ke, &eTocR)
+var sbQVY = f("RECEIVED", &pUnit, nil, nil, kT, &ebQVY)
+var sTIRG = f("PENDING", &pUnit, nil, nil, kT, &eTIRG)
+var sVhba = f("PROCESSING", &pUnit, nil, nil, kT, &eVhba)
+var si91A = f("INSTALLING", &pUnit, nil, nil, kT, &ei91A)
+var syRuA = f("FULFILLED", &pUnit, nil, nil, kT, &eyRuA)
+var sVCF2 = f("CANCELLED", &pUnit, nil, nil, kT, &eVCF2)
+var sCf8A = f("PREPARING", &pUnit, nil, nil, kT, &eCf8A)
+var stZa9 = f("IN_PROGRESS", &pUnit, nil, nil, kT, &etZa9)
+var se0Gs = f("DELIVERED", &pUnit, nil, nil, kT, &ee0Gs)
+var sRjwJ = f("COMPLETED", &pUnit, nil, nil, kT, &eRjwJ)
+var scP0O = f("ERROR", &pUnit, nil, nil, kT, &ecP0O)
+var siWIr = s(&iiWIr, &miWIr, nil, kT, &eiWIr)
+var sYhok = f("OutpostId", &iiR1B, nil, nil, ks, &eYhok)
+var stsWy = f("OrderId", &iR5a8, nil, nil, ks, &etsWy)
+var stUJd = f("OrderType", &iLNP6, &mLNP6, nil, ke, &etUJd)
+var sToU7 = f("Status", &iTocR, &mTocR, nil, ke, &eToU7)
+var sGEJX = f("LineItemCountsByStatus", &iOK11, &mOK11, nil, kM, &eGEJX)
+var sGHFJ = f("OrderSubmissionDate", &iFvBM, nil, nil, kt, &eGHFJ)
+var sepn7 = f("OrderFulfilledDate", &iFvBM, nil, nil, kt, &eepn7)
+var su8Sb = s(&iu8Sb, &mu8Sb, nil, kL, &eu8Sb)
+var sBAei = f("member", &iiWIr, &miWIr, nil, kT, &eBAei)
+var sLNP6 = s(&iLNP6, &mLNP6, nil, ke, &eLNP6)
+var s9cRO = f("OUTPOST", &pUnit, nil, nil, kT, &e9cRO)
+var sGEqe = f("REPLACEMENT", &pUnit, nil, nil, kT, &eGEqe)
+var s3u73 = s(&i3u73, &m3u73, nil, kT, &e3u73)
+var s7iM1 = f("OutpostId", &iFVDI, nil, nil, ks, &e7iM1)
+var stJZg = f("OwnerId", &iDYTt, nil, nil, ks, &etJZg)
+var s5eyK = f("OutpostArn", &ioUxu, nil, nil, ks, &e5eyK)
+var sAhBe = f("SiteId", &ixdGU, nil, nil, ks, &eAhBe)
+var sVzqo = f("Name", &i8EHx, nil, nil, ks, &eVzqo)
+var stMyI = f("Description", &iLMSt, nil, nil, ks, &etMyI)
+var sIR9d = f("LifeCycleStatus", &irGcx, nil, nil, ks, &eIR9d)
+var sYlSp = f("AvailabilityZone", &i9WlG, nil, nil, ks, &eYlSp)
+var sSvp6 = f("AvailabilityZoneId", &iQYlq, nil, nil, ks, &eSvp6)
+var s9Stb = f("Tags", &i3suJ, &m3suJ, nil, kM, &e9Stb)
+var smZkq = f("SiteArn", &iYznT, nil, nil, ks, &emZkq)
+var syrTW = f("SupportedHardwareType", &iVO2n, &mVO2n, nil, ke, &eyrTW)
+var sWRUq = f("Generation", &i6OO8, &m6OO8, nil, ke, &eWRUq)
+var s2Pac = f("RackScalingType", &iXZd8, &mXZd8, nil, ke, &e2Pac)
+var soUxu = s(&ioUxu, nil, nil, ks, &eoUxu)
+var sLMSt = s(&iLMSt, nil, nil, ks, &eLMSt)
+var s6OO8 = s(&i6OO8, &m6OO8, nil, ke, &e6OO8)
+var s7rPc = f("GENERATION_2", &pUnit, nil, nil, kT, &e7rPc)
+var sItpK = f("GENERATION_1", &pUnit, nil, nil, kT, &eItpK)
+var sFVDI = s(&iFVDI, nil, nil, ks, &eFVDI)
+var sKIGF = s(&iKIGF, nil, nil, ks, &eKIGF)
+var sZMBz = s(&iZMBz, nil, nil, ks, &eZMBz)
+var siR1B = s(&iiR1B, nil, nil, ks, &eiR1B)
+var sObJu = s(&iObJu, nil, nil, ks, &eObJu)
+var sqUsE = s(&iqUsE, &mqUsE, nil, kL, &eqUsE)
+var sqKLn = f("member", &iObJu, nil, nil, ks, &eqKLn)
+var sygN9 = s(&iygN9, &mygN9, nil, kL, &eygN9)
+var sL0gv = f("member", &i3u73, &m3u73, nil, kT, &eL0gv)
+var s8EHx = s(&i8EHx, nil, nil, ks, &e8EHx)
+var sDYTt = s(&iDYTt, nil, nil, ks, &eDYTt)
+var s6rgh = s(&i6rgh, &m6rgh, nil, ke, &e6rgh)
+var sWIbP = f("ALL_UPFRONT", &pUnit, nil, nil, kT, &eWIbP)
+var s4All = f("NO_UPFRONT", &pUnit, nil, nil, kT, &e4All)
+var smbNW = f("PARTIAL_UPFRONT", &pUnit, nil, nil, kT, &embNW)
+var sClw0 = s(&iClw0, &mClw0, nil, kL, &eClw0)
+var sCfkl = f("member", &i6rgh, &m6rgh, nil, ke, &eCfkl)
+var shGKw = s(&ihGKw, &mhGKw, nil, ke, &ehGKw)
+var sVpeH = f("THREE_YEARS", &pUnit, nil, nil, kT, &eVpeH)
+var sxmTR = f("ONE_YEAR", &pUnit, nil, nil, kT, &exmTR)
+var stKdD = f("FIVE_YEARS", &pUnit, nil, nil, kT, &etKdD)
+var sZJgz = s(&iZJgz, &mZJgz, nil, kL, &eZJgz)
+var sdneR = f("member", &ihGKw, &mhGKw, nil, ke, &edneR)
+var sdzxD = s(&idzxD, nil, nil, ks, &edzxD)
+var svVfK = s(&ivVfK, &mvVfK, nil, ke, &evVfK)
+var st9Vt = f("L6_30P", &pUnit, nil, nil, kT, &et9Vt)
+var sYh41 = f("IEC309", &pUnit, nil, nil, kT, &eYh41)
+var sz0Nz = f("AH530P7W", &pUnit, nil, nil, kT, &ez0Nz)
+var sv1mT = f("AH532P6W", &pUnit, nil, nil, kT, &ev1mT)
+var sbqrA = f("CS8365C", &pUnit, nil, nil, kT, &ebqrA)
+var sjA6p = s(&ijA6p, &mjA6p, nil, ke, &ejA6p)
+var sd3CV = f("POWER_5_KVA", &pUnit, nil, nil, kT, &ed3CV)
+var s9CZv = f("POWER_10_KVA", &pUnit, nil, nil, kT, &e9CZv)
+var s6Ild = f("POWER_15_KVA", &pUnit, nil, nil, kT, &e6Ild)
+var s7L15 = f("POWER_30_KVA", &pUnit, nil, nil, kT, &e7L15)
+var suRjZ = s(&iuRjZ, &muRjZ, nil, ke, &euRjZ)
+var sylVB = f("ABOVE_RACK", &pUnit, nil, nil, kT, &eylVB)
+var s3Gjt = f("BELOW_RACK", &pUnit, nil, nil, kT, &e3Gjt)
+var sinwX = s(&iinwX, &minwX, nil, ke, &einwX)
+var swffb = f("SINGLE_PHASE", &pUnit, nil, nil, kT, &ewffb)
+var sm225 = f("THREE_PHASE", &pUnit, nil, nil, kT, &em225)
+var s3mCP = s(&i3mCP, &m3mCP, nil, kT, &e3mCP)
+var s5RNl = f("PricingType", &iEEQl, &mEEQl, nil, ke, &e5RNl)
+var sZ30b = f("SubscriptionPricingDetails", &iCQIJ, &mCQIJ, nil, kT, &eZ30b)
+var s4CdF = s(&i4CdF, &m4CdF, nil, kL, &e4CdF)
+var sEXzR = f("member", &i3mCP, &m3mCP, nil, kT, &eEXzR)
+var s9HJK = s(&i9HJK, &m9HJK, nil, ke, &e9HJK)
+var sDKX0 = f("PRICED", &pUnit, nil, nil, kT, &eDKX0)
+var sCXUR = f("UNABLE_TO_PRICE", &pUnit, nil, nil, kT, &eCXUR)
+var s2TYR = s(&i2TYR, &m2TYR, nil, kT, &e2TYR)
+var s7nPh = f("RoleArn", &iRsV6, nil, nil, ks, &e7nPh)
+var sjJxU = f("PrivateConnectivityStatus", &i2Dau, &m2Dau, nil, ke, &ejJxU)
+var sUUYt = f("VpcInformationList", &igM8c, &mgM8c, nil, kL, &eUUYt)
+var szl74 = f("ProvisioningRoleArn", &iRsV6, nil, nil, ks, &ezl74)
+var s2Dau = s(&i2Dau, &m2Dau, nil, ke, &e2Dau)
+var sPdwn = f("ENABLED", &pUnit, nil, nil, kT, &ePdwn)
+var sTaAp = f("DISABLED", &pUnit, nil, nil, kT, &eTaAp)
+var s9t83 = s(&i9t83, nil, nil, ks, &e9t83)
+var sIWUs = s(&iIWUs, &mIWUs, nil, kT, &eIWUs)
+var sjBuE = f("QuoteId", &iU5vg, nil, nil, ks, &ejBuE)
+var siHWE = f("AccountId", &iB6R6, nil, nil, ks, &eiHWE)
+var sILbs = f("QuoteStatus", &iI815, &mI815, nil, ke, &eILbs)
+var sl1yJ = f("StatusMessage", &ibS30, nil, nil, ks, &el1yJ)
+var se7Ak = f("OutpostArn", &ioUxu, nil, nil, ks, &ee7Ak)
+var sPNpO = f("CountryCode", &iMJqC, nil, nil, ks, &ePNpO)
+var s9qkr = f("RequestedCapacities", &iBI7M, &mBI7M, nil, kL, &e9qkr)
+var s9aSW = f("RequestedConstraints", &iAABY, &mAABY, nil, kL, &e9aSW)
+var sjVOl = f("RequestedPaymentOptions", &iClw0, &mClw0, nil, kL, &ejVOl)
+var s7Wtm = f("RequestedPaymentTerms", &iZJgz, &mZJgz, nil, kL, &e7Wtm)
+var sTVq0 = f("QuoteOptions", &iug5G, &mug5G, nil, kL, &eTVq0)
+var sOem8 = f("OrderingRequirements", &irQBb, &mrQBb, nil, kL, &eOem8)
+var sqHoU = f("SubmittedOrderId", &iPVjG, nil, nil, ks, &eqHoU)
+var sBSTE = f("CreatedDate", &iFvBM, nil, nil, kt, &eBSTE)
+var sDyhM = f("ExpirationDate", &iFvBM, nil, nil, kt, &eDyhM)
+var sRnw0 = f("Description", &iPTdo, nil, &t51, ks, &eRnw0)
+var sHhhT = s(&iHhhT, &mHhhT, nil, kT, &eHhhT)
+var sdizC = f("QuoteCapacityType", &iS42R, &mS42R, nil, ke, &edizC)
+var sZEkd = f("Unit", &iLdlk, nil, nil, ks, &eZEkd)
+var s4P7T = f("Quantity", &i6eIV, nil, nil, kf, &e4P7T)
+var sBI7M = s(&iBI7M, &mBI7M, nil, kL, &eBI7M)
+var sjBIc = f("member", &iHhhT, &mHhhT, nil, kT, &ejBIc)
+var sS42R = s(&iS42R, &mS42R, nil, ke, &eS42R)
+var snLdH = f("EC2", &pUnit, nil, nil, kT, &enLdH)
+var s1It2 = f("EBS", &pUnit, nil, nil, kT, &e1It2)
+var ssygO = f("S3", &pUnit, nil, nil, kT, &esygO)
+var sOPK8 = s(&iOPK8, &mOPK8, nil, kT, &eOPK8)
+var sarHG = f("QuoteConstraintType", &iSqrc, &mSqrc, nil, ke, &earHG)
+var shQG7 = f("Value", &iWLqV, nil, nil, ks, &ehQG7)
+var sAABY = s(&iAABY, &mAABY, nil, kL, &eAABY)
+var stUrs = f("member", &iOPK8, &mOPK8, nil, kT, &etUrs)
+var sSqrc = s(&iSqrc, &mSqrc, nil, ke, &eSqrc)
+var suVfn = f("RACK_MAXIMUM", &pUnit, nil, nil, kT, &euVfn)
+var sjkph = f("RACK_MAX_POWER_KVA", &pUnit, nil, nil, kT, &ejkph)
+var sTPlT = f("RACK_MAX_WEIGHT_LBS", &pUnit, nil, nil, kT, &eTPlT)
+var sQofz = f("RACK_SPACE_CONSTRAINED", &pUnit, nil, nil, kT, &eQofz)
+var sPTdo = s(&iPTdo, nil, &t47, ks, &ePTdo)
+var sU5vg = s(&iU5vg, nil, nil, ks, &eU5vg)
+var scCy8 = s(&icCy8, nil, nil, ks, &ecCy8)
+var sHK9W = s(&iHK9W, &mHK9W, nil, kT, &eHK9W)
+var sVEMp = f("QuoteOptionIdentifier", &iH2jt, nil, nil, ks, &eVEMp)
+var sHoco = f("Capacities", &iBI7M, &mBI7M, nil, kL, &eHoco)
+var sHjGI = f("CapacitySummary", &i0mkA, &m0mkA, nil, kT, &eHjGI)
+var sFmwG = f("Specifications", &iWEOd, &mWEOd, nil, kL, &eFmwG)
+var sZSe7 = f("PricingOptions", &i4CdF, &m4CdF, nil, kL, &eZSe7)
+var sH2jt = s(&iH2jt, nil, nil, ks, &eH2jt)
+var sug5G = s(&iug5G, &mug5G, nil, kL, &eug5G)
+var scqND = f("member", &iHK9W, &mHK9W, nil, kT, &ecqND)
+var sEEQl = s(&iEEQl, &mEEQl, nil, ke, &eEEQl)
+var s0moP = f("SUBSCRIPTION", &pUnit, nil, nil, kT, &e0moP)
+var sQ1ZU = s(&iQ1ZU, &mQ1ZU, nil, ke, &eQ1ZU)
+var slpLs = f("NETWORKING", &pUnit, nil, nil, kT, &elpLs)
+var sGMyR = f("COMPUTE", &pUnit, nil, nil, kT, &eGMyR)
+var sxET2 = s(&ixET2, &mxET2, nil, kT, &exET2)
+var s6Q0o = f("QuoteSpecificationType", &i9tzy, &m9tzy, nil, ke, &e6Q0o)
+var sdYbU = f("ExistingRackSpecificationDetails", &itEtx, &mtEtx, nil, kT, &edYbU)
+var sgWNP = f("FinalRackSpecificationDetails", &itEtx, &mtEtx, nil, kT, &egWNP)
+var s3hLX = f("ServerSpecificationDetails", &iEDuS, &mEDuS, nil, kT, &e3hLX)
+var sWEOd = s(&iWEOd, &mWEOd, nil, kL, &eWEOd)
+var sa36q = f("member", &ixET2, &mxET2, nil, kT, &ea36q)
+var s9tzy = s(&i9tzy, &m9tzy, nil, ke, &e9tzy)
+var saVs1 = f("UPDATED_RACK", &pUnit, nil, nil, kT, &eaVs1)
+var s6DOu = f("NEW_RACK", &pUnit, nil, nil, kT, &e6DOu)
+var stfLM = f("EXISTING_RACK", &pUnit, nil, nil, kT, &etfLM)
+var snPSB = f("SERVER", &pUnit, nil, nil, kT, &enPSB)
+var sI815 = s(&iI815, &mI815, nil, ke, &eI815)
+var s7d3G = f("CREATED", &pUnit, nil, nil, kT, &e7d3G)
+var sjw1v = f("ORDER_SUBMITTED", &pUnit, nil, nil, kT, &ejw1v)
+var s7L9D = f("EXPIRED", &pUnit, nil, nil, kT, &e7L9D)
+var sHTBt = s(&iHTBt, &mHTBt, nil, kT, &eHTBt)
+var surYk = f("QuoteId", &iU5vg, nil, nil, ks, &eurYk)
+var sWB3V = f("AccountId", &iB6R6, nil, nil, ks, &eWB3V)
+var sB1oM = f("QuoteStatus", &iI815, &mI815, nil, ke, &eB1oM)
+var spJHm = f("StatusMessage", &ibS30, nil, nil, ks, &epJHm)
+var s3z2S = f("OutpostArn", &ioUxu, nil, nil, ks, &e3z2S)
+var sjZPa = f("CountryCode", &iMJqC, nil, nil, ks, &ejZPa)
+var sCklc = f("RequestedCapacities", &iBI7M, &mBI7M, nil, kL, &eCklc)
+var swQKP = f("RequestedConstraints", &iAABY, &mAABY, nil, kL, &ewQKP)
+var soEBM = f("RequestedPaymentOptions", &iClw0, &mClw0, nil, kL, &eoEBM)
+var snEy1 = f("RequestedPaymentTerms", &iZJgz, &mZJgz, nil, kL, &enEy1)
+var shufH = f("QuoteOptions", &iug5G, &mug5G, nil, kL, &ehufH)
+var s30TS = f("SubmittedOrderId", &iPVjG, nil, nil, ks, &e30TS)
+var slykm = f("CreatedDate", &iFvBM, nil, nil, kt, &elykm)
+var smT0g = f("ExpirationDate", &iFvBM, nil, nil, kt, &emT0g)
+var sSPAH = f("Description", &iPTdo, nil, &t51, ks, &eSPAH)
+var s2xgo = s(&i2xgo, &m2xgo, nil, kL, &e2xgo)
+var smuug = f("member", &iHTBt, &mHTBt, nil, kT, &emuug)
+var sg7ax = s(&ig7ax, nil, nil, kf, &eg7ax)
+var sAr9O = s(&iAr9O, nil, nil, ks, &eAr9O)
+var sGYAf = s(&iGYAf, &mGYAf, nil, kT, &eGYAf)
+var sn7Qw = f("PowerDrawKva", &ijA6p, &mjA6p, nil, ke, &en7Qw)
+var sVqZo = f("PowerPhase", &iinwX, &minwX, nil, ke, &eVqZo)
+var s3haT = f("PowerConnector", &ivVfK, &mvVfK, nil, ke, &e3haT)
+var svmwY = f("PowerFeedDrop", &iuRjZ, &muRjZ, nil, ke, &evmwY)
+var s8aZ2 = f("UplinkGbps", &iVdTb, &mVdTb, nil, ke, &e8aZ2)
+var si55y = f("UplinkCount", &iDmdw, &mDmdw, nil, ke, &ei55y)
+var sLBP1 = f("FiberOpticCableType", &iYRby, &mYRby, nil, ke, &eLBP1)
+var stncS = f("OpticalStandard", &inwag, &mnwag, nil, ke, &etncS)
+var sPM26 = f("MaximumSupportedWeightLbs", &iX3Jc, &mX3Jc, nil, ke, &ePM26)
+var sXZd8 = s(&iXZd8, &mXZd8, nil, ke, &eXZd8)
+var sAclE = f("SINGLE_RACK", &pUnit, nil, nil, kT, &eAclE)
+var syDJ9 = f("MULTI_RACK", &pUnit, nil, nil, kT, &eyDJ9)
+var stEtx = s(&itEtx, &mtEtx, nil, kT, &etEtx)
+var sNxjf = f("RackId", &iAr9O, nil, nil, ks, &eNxjf)
+var sycCW = f("RackUse", &iQ1ZU, &mQ1ZU, nil, ke, &eycCW)
+var sm282 = f("RackPowerDrawKva", &i6eIV, nil, nil, kf, &em282)
+var sTmqE = f("RackWeightLbs", &i6eIV, nil, nil, kf, &eTmqE)
+var sM8z6 = f("RackHeightInches", &i6eIV, nil, nil, kf, &eM8z6)
+var sUYB7 = f("RackWidthInches", &i6eIV, nil, nil, kf, &eUYB7)
+var suEFt = f("RackDepthInches", &i6eIV, nil, nil, kf, &euEFt)
+var sBqmH = f("RackUnitHeight", &imD8A, &mmD8A, nil, ke, &eBqmH)
+var sQMfp = f("EC2Capacities", &itNyZ, &mtNyZ, nil, kL, &eQMfp)
+var smD8A = s(&imD8A, &mmD8A, nil, ke, &emD8A)
+var sqd28 = f("HEIGHT_42U", &pUnit, nil, nil, kT, &eqd28)
+var s8Z7A = f("HEIGHT_2U", &pUnit, nil, nil, kT, &e8Z7A)
+var sex1d = f("HEIGHT_1U", &pUnit, nil, nil, kT, &eex1d)
+var s6IDH = s(&i6IDH, &m6IDH, nil, kL, &e6IDH)
+var sc3XK = f("member", &iNaAK, &mNaAK, nil, kT, &ec3XK)
+var s7i0o = s(&i7i0o, &m7i0o, nil, ke, &e7i0o)
+var snzev = f("OUTPOST", &pUnit, nil, nil, kT, &enzev)
+var s1Pr7 = f("ORDER", &pUnit, nil, nil, kT, &e1Pr7)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var sGMSV = s(&iGMSV, nil, nil, ks, &eGMSV)
+var sEDuS = s(&iEDuS, &mEDuS, nil, kT, &eEDuS)
+var swn29 = f("ServerPowerDrawKva", &i6eIV, nil, nil, kf, &ewn29)
+var sGJ0Z = f("ServerWeightLbs", &i6eIV, nil, nil, kf, &eGJ0Z)
+var sPXYC = f("ServerHeightInches", &i6eIV, nil, nil, kf, &ePXYC)
+var sPUXT = f("ServerWidthInches", &i6eIV, nil, nil, kf, &ePUXT)
+var sz2iH = f("ServerDepthInches", &i6eIV, nil, nil, kf, &ez2iH)
+var s589R = f("RackUnitHeight", &imD8A, &mmD8A, nil, ke, &e589R)
+var sdpSS = f("EC2Capacities", &itNyZ, &mtNyZ, nil, kL, &edpSS)
+var s0a0b = s(&i0a0b, &m0a0b, &t52, kT, &e0a0b)
+var sCqnO = f("Message", &iuPT3, nil, nil, ks, &eCqnO)
+var snups = s(&inups, &mnups, nil, ke, &enups)
+var sasrQ = f("DHL", &pUnit, nil, nil, kT, &easrQ)
+var scNCW = f("DBS", &pUnit, nil, nil, kT, &ecNCW)
+var sELdb = f("FEDEX", &pUnit, nil, nil, kT, &eELdb)
+var sloh8 = f("UPS", &pUnit, nil, nil, kT, &eloh8)
+var sXHmb = f("EXPEDITORS", &pUnit, nil, nil, kT, &eXHmb)
+var sbnvI = s(&ibnvI, &mbnvI, nil, kT, &ebnvI)
+var sCmTW = f("ShipmentTrackingNumber", &igWfg, nil, nil, ks, &eCmTW)
+var ssnBt = f("ShipmentCarrier", &inups, &mnups, nil, ke, &esnBt)
+var sDY1t = s(&iDY1t, &mDY1t, nil, kT, &eDY1t)
+var sStZp = f("SiteId", &ixdGU, nil, nil, ks, &eStZp)
+var sULxv = f("AccountId", &iB6R6, nil, nil, ks, &eULxv)
+var sgIfv = f("Name", &ing3j, nil, nil, ks, &egIfv)
+var swFcz = f("Description", &ilDbs, nil, nil, ks, &ewFcz)
+var sYKQz = f("Tags", &i3suJ, &m3suJ, nil, kM, &eYKQz)
+var sGw2J = f("SiteArn", &iYznT, nil, nil, ks, &eGw2J)
+var skxua = f("Notes", &iYRLv, nil, nil, ks, &ekxua)
+var sqRSI = f("OperatingAddressCountryCode", &iMJqC, nil, nil, ks, &eqRSI)
+var s6sHM = f("OperatingAddressStateOrRegion", &iIxTl, nil, nil, ks, &e6sHM)
+var sAq5H = f("OperatingAddressCity", &iJWCp, nil, nil, ks, &eAq5H)
+var sjNHT = f("RackPhysicalProperties", &iGYAf, &mGYAf, nil, kT, &ejNHT)
+var sYznT = s(&iYznT, nil, nil, ks, &eYznT)
+var slDbs = s(&ilDbs, nil, nil, ks, &elDbs)
+var sxdGU = s(&ixdGU, nil, nil, ks, &exdGU)
+var slzqa = s(&ilzqa, &mlzqa, nil, kL, &elzqa)
+var s1Qdp = f("member", &iDY1t, &mDY1t, nil, kT, &e1Qdp)
+var sng3j = s(&ing3j, nil, nil, ks, &eng3j)
+var sYRLv = s(&iYRLv, nil, nil, ks, &eYRLv)
+var spd9t = s(&ipd9t, nil, nil, ks, &epd9t)
+var sIxTl = s(&iIxTl, nil, nil, ks, &eIxTl)
+var swHP8 = s(&iwHP8, &mwHP8, nil, kL, &ewHP8)
+var sIFKx = f("member", &iIxTl, nil, nil, ks, &eIFKx)
+var sXj1O = s(&iXj1O, &mXj1O, nil, kL, &eXj1O)
+var s01wV = f("member", &iwydg, &mwydg, nil, ke, &e01wV)
+var sbS30 = s(&ibS30, nil, nil, ks, &ebS30)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var speDF = s(&ipeDF, nil, nil, ks, &epeDF)
+var sOzZV = s(&iOzZV, &mOzZV, nil, kL, &eOzZV)
+var svkqu = f("member", &ipeDF, nil, nil, ks, &evkqu)
+var sBSvj = s(&iBSvj, &mBSvj, nil, kT, &eBSvj)
+var sgYXD = f("SubscriptionId", &iLdlk, nil, nil, ks, &egYXD)
+var sVSDB = f("SubscriptionType", &iYUkC, &mYUkC, nil, ke, &eVSDB)
+var sC3Nk = f("SubscriptionStatus", &i0gBh, &m0gBh, nil, ke, &eC3Nk)
+var sm8DZ = f("OrderIds", &iB4Dn, &mB4Dn, nil, kL, &em8DZ)
+var sRaz4 = f("BeginDate", &iFvBM, nil, nil, kt, &eRaz4)
+var sifhU = f("EndDate", &iFvBM, nil, nil, kt, &eifhU)
+var sQBn4 = f("Currency", &iFV2L, &mFV2L, nil, ke, &eQBn4)
+var sCGAX = f("MonthlyRecurringPrice", &i5rJ6, nil, nil, kx, &eCGAX)
+var ssEpx = f("UpfrontPrice", &i5rJ6, nil, nil, kx, &esEpx)
+var sgwLe = s(&igwLe, &mgwLe, nil, kL, &egwLe)
+var sNGcs = f("member", &iBSvj, &mBSvj, nil, kT, &eNGcs)
+var sCQIJ = s(&iCQIJ, &mCQIJ, nil, kT, &eCQIJ)
+var syJhQ = f("PaymentOption", &i6rgh, &m6rgh, nil, ke, &eyJhQ)
+var srDGo = f("PaymentTerm", &ihGKw, &mhGKw, nil, ke, &erDGo)
+var sGWqF = f("UpfrontPrice", &i6eIV, nil, nil, kf, &eGWqF)
+var s63LW = f("MonthlyRecurringPrice", &i6eIV, nil, nil, kf, &e63LW)
+var sQG84 = f("Currency", &iFV2L, &mFV2L, nil, ke, &eQG84)
+var s0gBh = s(&i0gBh, &m0gBh, nil, ke, &e0gBh)
+var sZD3L = f("ACTIVE", &pUnit, nil, nil, kT, &eZD3L)
+var sTm8F = f("PENDING", &pUnit, nil, nil, kT, &eTm8F)
+var sEb8r = f("INACTIVE", &pUnit, nil, nil, kT, &eEb8r)
+var s3vpa = f("CANCELLED", &pUnit, nil, nil, kT, &e3vpa)
+var sYUkC = s(&iYUkC, &mYUkC, nil, ke, &eYUkC)
+var sBIur = f("ORIGINAL", &pUnit, nil, nil, kT, &eBIur)
+var suUeD = f("RENEWAL", &pUnit, nil, nil, kT, &euUeD)
+var s5MVo = f("CAPACITY_INCREASE", &pUnit, nil, nil, kT, &e5MVo)
+var sVO2n = s(&iVO2n, &mVO2n, nil, ke, &eVO2n)
+var s40qu = f("RACK", &pUnit, nil, nil, kT, &e40qu)
+var sOl5r = f("SERVER", &pUnit, nil, nil, kT, &eOl5r)
+var sPkWi = s(&iPkWi, &mPkWi, nil, ke, &ePkWi)
+var sWYOu = f("EBS", &pUnit, nil, nil, kT, &eWYOu)
+var s9bao = f("S3", &pUnit, nil, nil, kT, &e9bao)
+var sTBMT = s(&iTBMT, &mTBMT, nil, kL, &eTBMT)
+var sVsN0 = f("member", &iPkWi, &mPkWi, nil, ke, &eVsN0)
+var skezY = s(&ikezY, nil, nil, ki, &ekezY)
+var sS2eH = s(&iS2eH, &mS2eH, nil, kL, &eS2eH)
+var sP4Jc = f("member", &ikezY, nil, nil, ki, &eP4Jc)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sb8vd = s(&ib8vd, &mb8vd, nil, ke, &eb8vd)
+var sAGLv = f("WAIT_FOR_EVACUATION", &pUnit, nil, nil, kT, &eAGLv)
+var s0JPT = f("FAIL_TASK", &pUnit, nil, nil, kT, &e0JPT)
+var su3R1 = s(&iu3R1, nil, nil, ks, &eu3R1)
+var sgWfg = s(&igWfg, nil, nil, ks, &egWfg)
+var sg7iI = s(&ig7iI, nil, nil, ks, &eg7iI)
+var sDmdw = s(&iDmdw, &mDmdw, nil, ke, &eDmdw)
+var snkoD = f("UPLINK_COUNT_1", &pUnit, nil, nil, kT, &enkoD)
+var si9P6 = f("UPLINK_COUNT_2", &pUnit, nil, nil, kT, &ei9P6)
+var scajc = f("UPLINK_COUNT_3", &pUnit, nil, nil, kT, &ecajc)
+var srOFO = f("UPLINK_COUNT_4", &pUnit, nil, nil, kT, &erOFO)
+var s9abj = f("UPLINK_COUNT_5", &pUnit, nil, nil, kT, &e9abj)
+var syPwZ = f("UPLINK_COUNT_6", &pUnit, nil, nil, kT, &eyPwZ)
+var sr9OI = f("UPLINK_COUNT_7", &pUnit, nil, nil, kT, &er9OI)
+var sgfD5 = f("UPLINK_COUNT_8", &pUnit, nil, nil, kT, &egfD5)
+var sW3op = f("UPLINK_COUNT_12", &pUnit, nil, nil, kT, &eW3op)
+var sK1iK = f("UPLINK_COUNT_16", &pUnit, nil, nil, kT, &eK1iK)
+var sVdTb = s(&iVdTb, &mVdTb, nil, ke, &eVdTb)
+var sAXIz = f("UPLINK_1G", &pUnit, nil, nil, kT, &eAXIz)
+var sBRiR = f("UPLINK_10G", &pUnit, nil, nil, kT, &eBRiR)
+var sDJLi = f("UPLINK_40G", &pUnit, nil, nil, kT, &eDJLi)
+var sgfvN = f("UPLINK_100G", &pUnit, nil, nil, kT, &egfvN)
+var sVmWu = s(&iVmWu, nil, nil, kz, &eVmWu)
+var sOfYK = s(&iOfYK, &mOfYK, &t53, kT, &eOfYK)
+var sd9Ix = f("Message", &iuPT3, nil, nil, ks, &ed9Ix)
+var smjMh = s(&imjMh, nil, nil, ki, &emjMh)
+var sFV0Q = s(&iFV0Q, nil, nil, ks, &eFV0Q)
+var sbhaQ = s(&ibhaQ, nil, nil, ks, &ebhaQ)
+var swIyp = s(&iwIyp, &mwIyp, nil, kT, &ewIyp)
+var sobSz = f("VpcId", &ibhaQ, nil, nil, ks, &eobSz)
+var syYYy = f("SubnetIds", &iOzZV, &mOzZV, nil, kL, &eyYYy)
+var sfW8k = f("VpcEndpointId", &iFV0Q, nil, nil, ks, &efW8k)
+var sgM8c = s(&igM8c, &mgM8c, nil, kL, &egM8c)
+var sxe1H = f("member", &iwIyp, &mwIyp, nil, kT, &exe1H)
+var sLZg9 = s(&iLZg9, nil, nil, ks, &eLZg9)
+var s06Gu = s(&i06Gu, &m06Gu, nil, kT, &e06Gu)
+var sIFsA = f("CapacityTaskId", &ij8Qy, nil, &t54, ks, &eIFsA)
+var s3xSo = f("OutpostIdentifier", &iKIGF, nil, &t54, ks, &e3xSo)
+var suuZ4 = s(&iuuZ4, nil, nil, kT, &euuZ4)
+var skWI1 = s(&ikWI1, &mkWI1, nil, kT, &ekWI1)
+var sAQAG = f("OrderId", &iR5a8, nil, &t54, ks, &eAQAG)
+var s534c = s(&i534c, nil, nil, kT, &e534c)
+var sYmER = s(&iYmER, &mYmER, nil, kT, &eYmER)
+var ss030 = f("OutpostIdentifier", &iKIGF, nil, nil, ks, &es030)
+var sJa37 = f("QuoteIdentifier", &icCy8, nil, nil, ks, &eJa37)
+var sBC8s = f("QuoteOptionIdentifier", &iH2jt, nil, nil, ks, &eBC8s)
+var sFTfM = f("LineItems", &inzUo, &mnzUo, nil, kL, &eFTfM)
+var sZEbX = f("PaymentOption", &i6rgh, &m6rgh, nil, ke, &eZEbX)
+var snut1 = f("PaymentTerm", &ihGKw, &mhGKw, nil, ke, &enut1)
+var svZUN = s(&ivZUN, &mvZUN, nil, kT, &evZUN)
+var sOs75 = f("Order", &iOB4n, &mOB4n, nil, kT, &eOs75)
+var sLTVi = s(&iLTVi, &mLTVi, nil, kT, &eLTVi)
+var sYNQ0 = f("Name", &i8EHx, nil, nil, ks, &eYNQ0)
+var s6Tf5 = f("Description", &iLMSt, nil, nil, ks, &e6Tf5)
+var s0Alb = f("SiteId", &ixdGU, nil, nil, ks, &e0Alb)
+var swaMe = f("AvailabilityZone", &i9WlG, nil, nil, ks, &ewaMe)
+var s567i = f("AvailabilityZoneId", &iQYlq, nil, nil, ks, &e567i)
+var s5EpK = f("Tags", &i3suJ, &m3suJ, nil, kM, &e5EpK)
+var ssnTJ = f("SupportedHardwareType", &iVO2n, &mVO2n, nil, ke, &esnTJ)
+var sbwoV = s(&ibwoV, &mbwoV, nil, kT, &ebwoV)
+var sfHjR = f("Outpost", &i3u73, &m3u73, nil, kT, &efHjR)
+var sGDWp = s(&iGDWp, &mGDWp, nil, kT, &eGDWp)
+var s0Epv = f("OutpostId", &iFVDI, nil, &t54, ks, &e0Epv)
+var sqBzY = f("VpcInformationList", &igM8c, &mgM8c, nil, kL, &eqBzY)
+var saN5n = s(&iaN5n, &maN5n, nil, kT, &eaN5n)
+var sEiMl = f("PrivateConnectivityConfig", &i2TYR, &m2TYR, nil, kT, &eEiMl)
+var swPRO = f("OutpostId", &iFVDI, nil, nil, ks, &ewPRO)
+var spgFy = s(&ipgFy, &mpgFy, nil, kT, &epgFy)
+var sUS61 = f("OutpostIdentifier", &iKIGF, nil, nil, ks, &eUS61)
+var s36Xm = f("CountryCode", &iMJqC, nil, nil, ks, &e36Xm)
+var svvcD = f("RequestedCapacities", &iBI7M, &mBI7M, nil, kL, &evvcD)
+var swkCa = f("RequestedConstraints", &iAABY, &mAABY, nil, kL, &ewkCa)
+var sA95Y = f("RequestedPaymentOptions", &iClw0, &mClw0, nil, kL, &eA95Y)
+var sunJW = f("RequestedPaymentTerms", &iZJgz, &mZJgz, nil, kL, &eunJW)
+var sTgdy = f("Description", &iPTdo, nil, &t51, ks, &eTgdy)
+var s0rIC = s(&i0rIC, &m0rIC, nil, kT, &e0rIC)
+var scy3l = f("Quote", &iIWUs, &mIWUs, nil, kT, &ecy3l)
+var su3dK = s(&iu3dK, &mu3dK, nil, kT, &eu3dK)
+var seioM = f("PaymentOption", &i6rgh, &m6rgh, nil, ke, &eeioM)
+var s9voT = f("PaymentTerm", &ihGKw, &mhGKw, nil, ke, &e9voT)
+var szJ3I = f("OutpostIdentifier", &iKIGF, nil, nil, ks, &ezJ3I)
+var stwBl = f("ClientToken", &iW3Pd, nil, nil, ks, &etwBl)
+var slHXW = s(&ilHXW, &mlHXW, nil, kT, &elHXW)
+var s0fzW = f("PaymentOption", &i6rgh, &m6rgh, nil, ke, &e0fzW)
+var smP2j = f("PaymentTerm", &ihGKw, &mhGKw, nil, ke, &emP2j)
+var sMgNA = f("OutpostId", &iiR1B, nil, nil, ks, &eMgNA)
+var syRoF = f("UpfrontPrice", &i6eIV, nil, nil, kf, &eyRoF)
+var srB4v = f("MonthlyRecurringPrice", &i6eIV, nil, nil, kf, &erB4v)
+var sX5oJ = f("Currency", &iFV2L, &mFV2L, nil, ke, &eX5oJ)
+var sz1Go = s(&iz1Go, &mz1Go, nil, kT, &ez1Go)
+var snvYe = f("Name", &ing3j, nil, nil, ks, &envYe)
+var sdTPf = f("Description", &ilDbs, nil, nil, ks, &edTPf)
+var sOCW7 = f("Notes", &iYRLv, nil, nil, ks, &eOCW7)
+var s9yme = f("Tags", &i3suJ, &m3suJ, nil, kM, &e9yme)
+var sCExo = f("OperatingAddress", &ighYo, &mghYo, &t51, kT, &eCExo)
+var sMVVn = f("ShippingAddress", &ighYo, &mghYo, &t51, kT, &eMVVn)
+var sxQfi = f("RackPhysicalProperties", &iGYAf, &mGYAf, nil, kT, &exQfi)
+var sVXep = s(&iVXep, &mVXep, nil, kT, &eVXep)
+var sZEpY = f("Site", &iDY1t, &mDY1t, nil, kT, &eZEpY)
+var sflYH = s(&iflYH, &mflYH, nil, kT, &eflYH)
+var sV3TB = f("OutpostId", &iFVDI, nil, &t54, ks, &eV3TB)
+var sTfSm = s(&iTfSm, nil, nil, kT, &eTfSm)
+var sU4kQ = s(&iU4kQ, &mU4kQ, nil, kT, &eU4kQ)
+var srBHi = f("QuoteIdentifier", &icCy8, nil, &t54, ks, &erBHi)
+var slmMB = s(&ilmMB, nil, nil, kT, &elmMB)
+var s0qgA = s(&i0qgA, &m0qgA, nil, kT, &e0qgA)
+var sGrWA = f("SiteId", &ixdGU, nil, &t54, ks, &eGrWA)
+var s8F4i = s(&i8F4i, nil, nil, kT, &e8F4i)
+var s1Dsl = s(&i1Dsl, &m1Dsl, nil, kT, &e1Dsl)
+var sS7TS = f("CapacityTaskId", &ij8Qy, nil, &t54, ks, &eS7TS)
+var scAwL = f("OutpostIdentifier", &iKIGF, nil, &t54, ks, &ecAwL)
+var sJXbM = s(&iJXbM, &mJXbM, nil, kT, &eJXbM)
+var s4aZf = f("CapacityTaskId", &ij8Qy, nil, nil, ks, &e4aZf)
+var s4QBL = f("OutpostId", &iFVDI, nil, nil, ks, &e4QBL)
+var syFp4 = f("OrderId", &iR5a8, nil, nil, ks, &eyFp4)
+var sX9Sl = f("AssetId", &ilYHO, nil, nil, ks, &eX9Sl)
+var s8chL = f("RequestedInstancePools", &i6IDH, &m6IDH, nil, kL, &e8chL)
+var s1Kef = f("InstancesToExclude", &iYVkX, &mYVkX, nil, kT, &e1Kef)
+var su4oV = f("DryRun", &ir4yL, nil, nil, kz, &eu4oV)
+var smrS3 = f("CapacityTaskStatus", &irIaW, &mrIaW, nil, ke, &emrS3)
+var sxhCb = f("Failed", &iOPNi, &mOPNi, nil, kT, &exhCb)
+var sDkVV = f("CreationDate", &iFvBM, nil, nil, kt, &eDkVV)
+var sK6yb = f("CompletionDate", &iFvBM, nil, nil, kt, &eK6yb)
+var sMjKf = f("LastModifiedDate", &iFvBM, nil, nil, kt, &eMjKf)
+var symVa = f("TaskActionOnBlockingInstances", &ib8vd, &mb8vd, nil, ke, &eymVa)
+var ssFQ7 = s(&isFQ7, &msFQ7, nil, kT, &esFQ7)
+var siF2B = f("CatalogItemId", &ipd9t, nil, &t54, ks, &eiF2B)
+var s8KWW = s(&i8KWW, &m8KWW, nil, kT, &e8KWW)
+var sATDg = f("CatalogItem", &ih1ZC, &mh1ZC, nil, kT, &eATDg)
+var sKx5P = s(&iKx5P, &mKx5P, nil, kT, &eKx5P)
+var sWE9p = f("ConnectionId", &iNIDC, nil, &t54, ks, &eWE9p)
+var sLxZc = s(&iLxZc, &mLxZc, nil, kT, &eLxZc)
+var s2OSj = f("ConnectionId", &iNIDC, nil, nil, ks, &e2OSj)
+var sUHnh = f("ConnectionDetails", &ieZcQ, &meZcQ, nil, kT, &eUHnh)
+var sGqyQ = s(&iGqyQ, &mGqyQ, nil, kT, &eGqyQ)
+var sCVkk = f("OrderId", &iR5a8, nil, &t54, ks, &eCVkk)
+var sVgEI = s(&iVgEI, &mVgEI, nil, kT, &eVgEI)
+var s8EeS = f("Order", &iOB4n, &mOB4n, nil, kT, &e8EeS)
+var sKMyU = s(&iKMyU, &mKMyU, nil, kT, &eKMyU)
+var sKKsP = f("NextToken", &iu3R1, nil, &t55, ks, &eKKsP)
+var sEMtB = f("MaxResults", &ixd6Q, nil, &t56, ki, &eEMtB)
+var s1vXx = f("OutpostIdentifier", &iKIGF, nil, &t54, ks, &e1vXx)
+var sMO6h = s(&iMO6h, &mMO6h, nil, kT, &eMO6h)
+var s4QNi = f("NextToken", &iu3R1, nil, nil, ks, &e4QNi)
+var sXiLV = f("Subscriptions", &igwLe, &mgwLe, nil, kL, &eXiLV)
+var svpL3 = f("ContractEndDate", &iLdlk, nil, nil, ks, &evpL3)
+var suoUW = f("PaymentTerm", &ihGKw, &mhGKw, nil, ke, &euoUW)
+var spLhE = f("PaymentOption", &i6rgh, &m6rgh, nil, ke, &epLhE)
+var syu31 = s(&iyu31, &myu31, nil, kT, &eyu31)
+var sZNh0 = f("OutpostId", &iFVDI, nil, &t54, ks, &eZNh0)
+var s2Xrh = s(&i2Xrh, &m2Xrh, nil, kT, &e2Xrh)
+var sEAOd = f("OutpostId", &iFVDI, nil, &t54, ks, &eEAOd)
+var sP4rj = f("NextToken", &iu3R1, nil, &t55, ks, &eP4rj)
+var siBAA = f("MaxResults", &ixd6Q, nil, &t56, ki, &eiBAA)
+var s0s6a = s(&i0s6a, &m0s6a, nil, kT, &e0s6a)
+var s1fxE = f("InstanceTypes", &iQYIk, &mQYIk, nil, kL, &e1fxE)
+var sZEPo = f("NextToken", &iu3R1, nil, nil, ks, &eZEPo)
+var sfHHi = f("OutpostId", &iFVDI, nil, nil, ks, &efHHi)
+var sTlE5 = f("OutpostArn", &ioUxu, nil, nil, ks, &eTlE5)
+var soXgF = s(&ioXgF, &moXgF, nil, kT, &eoXgF)
+var sXTC0 = f("Outpost", &i3u73, &m3u73, nil, kT, &eXTC0)
+var s2w7m = s(&i2w7m, &m2w7m, nil, kT, &e2w7m)
+var sI7om = f("OutpostIdentifier", &iKIGF, nil, &t54, ks, &eI7om)
+var sNyFN = f("OrderId", &iR5a8, nil, &t57, ks, &eNyFN)
+var s3Jyy = f("AssetId", &i6ObH, nil, &t58, ks, &e3Jyy)
+var sutsO = f("MaxResults", &ixd6Q, nil, &t56, ki, &eutsO)
+var shcPm = f("NextToken", &iu3R1, nil, &t55, ks, &ehcPm)
+var ssck7 = s(&isck7, &msck7, nil, kT, &esck7)
+var sPkcG = f("InstanceTypes", &iQYIk, &mQYIk, nil, kL, &ePkcG)
+var sKJ24 = f("NextToken", &iu3R1, nil, nil, ks, &eKJ24)
+var sQgNT = s(&iQgNT, &mQgNT, nil, kT, &eQgNT)
+var s9Gbk = f("OutpostId", &iFVDI, nil, &t54, ks, &e9Gbk)
+var sljYj = s(&iljYj, &mljYj, nil, kT, &eljYj)
+var sKJ03 = f("PrivateConnectivityConfig", &i2TYR, &m2TYR, nil, kT, &eKJ03)
+var s2e00 = s(&i2e00, &m2e00, nil, kT, &e2e00)
+var sTmN9 = f("QuoteIdentifier", &icCy8, nil, &t54, ks, &eTmN9)
+var sxZ7K = s(&ixZ7K, &mxZ7K, nil, kT, &exZ7K)
+var sCqCc = f("Quote", &iIWUs, &mIWUs, nil, kT, &eCqCc)
+var siBAZ = s(&iiBAZ, &miBAZ, nil, kT, &eiBAZ)
+var sTKHC = f("OutpostIdentifier", &iKIGF, nil, &t54, ks, &eTKHC)
+var sZBOD = s(&iZBOD, &mZBOD, nil, kT, &eZBOD)
+var sPNrd = f("PricingResult", &i9HJK, &m9HJK, nil, ke, &ePNrd)
+var s35SH = f("PricingOptions", &i4CdF, &m4CdF, nil, kL, &e35SH)
+var s13Bx = s(&i13Bx, &m13Bx, nil, kT, &e13Bx)
+var sm7gg = f("SiteId", &ixdGU, nil, &t54, ks, &em7gg)
+var sl5Ot = f("AddressType", &i1xfw, &m1xfw, &t59, ke, &el5Ot)
+var stCNm = s(&itCNm, &mtCNm, nil, kT, &etCNm)
+var sml6m = f("SiteId", &ixdGU, nil, nil, ks, &eml6m)
+var sDEBA = f("AddressType", &i1xfw, &m1xfw, nil, ke, &eDEBA)
+var sW7tK = f("Address", &ighYo, &mghYo, &t51, kT, &eW7tK)
+var sM6HH = s(&iM6HH, &mM6HH, nil, kT, &eM6HH)
+var soxdg = f("SiteId", &ixdGU, nil, &t54, ks, &eoxdg)
+var sjLyk = s(&ijLyk, &mjLyk, nil, kT, &ejLyk)
+var scOdp = f("Site", &iDY1t, &mDY1t, nil, kT, &ecOdp)
+var sSoYG = s(&iSoYG, &mSoYG, nil, kT, &eSoYG)
+var sStIQ = f("OutpostIdentifier", &iKIGF, nil, &t54, ks, &eStIQ)
+var sSOo0 = f("AssetIdFilter", &iz0yZ, &mz0yZ, &t60, kL, &eSOo0)
+var sGrPc = f("InstanceTypeFilter", &iqUsE, &mqUsE, &t61, kL, &eGrPc)
+var sIblX = f("AccountIdFilter", &ie5n1, &me5n1, &t62, kL, &eIblX)
+var sxpx4 = f("AwsServiceFilter", &i4EYD, &m4EYD, &t63, kL, &expx4)
+var sqRHJ = f("MaxResults", &ixd6Q, nil, &t56, ki, &eqRHJ)
+var sVbWx = f("NextToken", &iu3R1, nil, &t55, ks, &eVbWx)
+var sLWRO = s(&iLWRO, &mLWRO, nil, kT, &eLWRO)
+var spDZy = f("AssetInstances", &iaCrb, &maCrb, nil, kL, &epDZy)
+var ssfIu = f("NextToken", &iu3R1, nil, nil, ks, &esfIu)
+var s5XqL = s(&i5XqL, &m5XqL, nil, kT, &e5XqL)
+var smGAc = f("OutpostIdentifier", &iKIGF, nil, &t54, ks, &emGAc)
+var sHigF = f("HostIdFilter", &ieK0y, &meK0y, &t64, kL, &eHigF)
+var syaFG = f("MaxResults", &ixd6Q, nil, &t56, ki, &eyaFG)
+var sIL4U = f("NextToken", &iu3R1, nil, &t55, ks, &eIL4U)
+var sHFhE = f("StatusFilter", &iXj1O, &mXj1O, &t65, kL, &eHFhE)
+var sp1x5 = f("AssetTypeFilter", &ivR1H, &mvR1H, &t66, kL, &ep1x5)
+var s2Mud = s(&i2Mud, &m2Mud, nil, kT, &e2Mud)
+var sO6As = f("Assets", &iJAp8, &mJAp8, nil, kL, &eO6As)
+var sHzIl = f("NextToken", &iu3R1, nil, nil, ks, &eHzIl)
+var sgJdo = s(&igJdo, &mgJdo, nil, kT, &egJdo)
+var saF99 = f("OutpostIdentifier", &iKIGF, nil, &t54, ks, &eaF99)
+var saZLc = f("CapacityTaskId", &ij8Qy, nil, &t54, ks, &eaZLc)
+var sE77N = f("MaxResults", &ixd6Q, nil, &t56, ki, &eE77N)
+var souqb = f("NextToken", &iu3R1, nil, &t55, ks, &eouqb)
+var sPoAF = s(&iPoAF, &mPoAF, nil, kT, &ePoAF)
+var smaIS = f("BlockingInstances", &iXTol, &mXTol, nil, kL, &emaIS)
+var svA3S = f("NextToken", &iu3R1, nil, nil, ks, &evA3S)
+var saGYM = s(&iaGYM, &maGYM, nil, kT, &eaGYM)
+var s7bXP = f("OutpostIdentifierFilter", &iKIGF, nil, &t67, ks, &e7bXP)
+var sASCZ = f("MaxResults", &ixd6Q, nil, &t56, ki, &eASCZ)
+var siCTW = f("NextToken", &iu3R1, nil, &t55, ks, &eiCTW)
+var ssVFY = f("CapacityTaskStatusFilter", &i0EtD, &m0EtD, &t68, kL, &esVFY)
+var sZEwv = s(&iZEwv, &mZEwv, nil, kT, &eZEwv)
+var sNJ0U = f("CapacityTasks", &ivvDT, &mvvDT, nil, kL, &eNJ0U)
+var sadVr = f("NextToken", &iu3R1, nil, nil, ks, &eadVr)
+var sqh5j = s(&iqh5j, &mqh5j, nil, kT, &eqh5j)
+var s1ObF = f("NextToken", &iu3R1, nil, &t55, ks, &e1ObF)
+var spGqF = f("MaxResults", &ixd6Q, nil, &t56, ki, &epGqF)
+var sY5zM = f("ItemClassFilter", &iZDYN, &mZDYN, &t69, kL, &eY5zM)
+var sPoef = f("SupportedStorageFilter", &iTBMT, &mTBMT, &t70, kL, &ePoef)
+var sVqLL = f("EC2FamilyFilter", &iNsvt, &mNsvt, &t71, kL, &eVqLL)
+var sjlKY = s(&ijlKY, &mjlKY, nil, kT, &ejlKY)
+var sO8uJ = f("CatalogItems", &iaURw, &maURw, nil, kL, &eO8uJ)
+var s8meb = f("NextToken", &iu3R1, nil, nil, ks, &e8meb)
+var s3Uv6 = s(&i3Uv6, &m3Uv6, nil, kT, &e3Uv6)
+var s75jH = f("OutpostGenerationFilter", &i6OO8, &m6OO8, &t72, ke, &e75jH)
+var sQAiN = f("MaxResults", &ixd6Q, nil, &t56, ki, &eQAiN)
+var s9qpf = f("NextToken", &iu3R1, nil, &t55, ks, &e9qpf)
+var sHTUa = s(&iHTUa, &mHTUa, nil, kT, &eHTUa)
+var sV40n = f("InstanceTypes", &i83md, &m83md, nil, kL, &eV40n)
+var sR9w3 = f("NextToken", &iu3R1, nil, nil, ks, &eR9w3)
+var sb9Ih = s(&ib9Ih, &mb9Ih, nil, kT, &eb9Ih)
+var sFtS9 = f("OutpostIdentifierFilter", &iKIGF, nil, &t67, ks, &eFtS9)
+var sIM7A = f("NextToken", &iu3R1, nil, &t55, ks, &eIM7A)
+var sHv4a = f("MaxResults", &ixd6Q, nil, &t56, ki, &eHv4a)
+var snZPO = s(&inZPO, &mnZPO, nil, kT, &enZPO)
+var sGRl2 = f("Orders", &iu8Sb, &mu8Sb, nil, kL, &eGRl2)
+var sBEv0 = f("NextToken", &iu3R1, nil, nil, ks, &eBEv0)
+var sH6iv = s(&iH6iv, &mH6iv, nil, kT, &eH6iv)
+var sUiA4 = f("NextToken", &iu3R1, nil, &t55, ks, &eUiA4)
+var s6ne9 = f("MaxResults", &ixd6Q, nil, &t56, ki, &e6ne9)
+var s6o9d = f("LifeCycleStatusFilter", &ikKTO, &mkKTO, &t73, kL, &e6o9d)
+var sKsaT = f("AvailabilityZoneFilter", &ifiTh, &mfiTh, &t74, kL, &eKsaT)
+var sYnVN = f("AvailabilityZoneIdFilter", &iD0wR, &mD0wR, &t75, kL, &eYnVN)
+var srvus = s(&irvus, &mrvus, nil, kT, &ervus)
+var saerM = f("Outposts", &iygN9, &mygN9, nil, kL, &eaerM)
+var sAB8D = f("NextToken", &iu3R1, nil, nil, ks, &eAB8D)
+var sgegb = s(&igegb, &mgegb, nil, kT, &egegb)
+var sZ80q = f("NextToken", &iu3R1, nil, &t55, ks, &eZ80q)
+var supAE = f("MaxResults", &ixd6Q, nil, &t56, ki, &eupAE)
+var sNC2t = s(&iNC2t, &mNC2t, nil, kT, &eNC2t)
+var s5Ia6 = f("Quotes", &i2xgo, &m2xgo, nil, kL, &e5Ia6)
+var svLFf = f("NextToken", &iu3R1, nil, nil, ks, &evLFf)
+var syKRr = s(&iyKRr, &myKRr, nil, kT, &eyKRr)
+var s91YL = f("NextToken", &iu3R1, nil, &t55, ks, &e91YL)
+var sTYAN = f("MaxResults", &ixd6Q, nil, &t56, ki, &eTYAN)
+var soMU5 = f("OperatingAddressCountryCodeFilter", &irvdj, &mrvdj, &t76, kL, &eoMU5)
+var shPpX = f("OperatingAddressStateOrRegionFilter", &iwHP8, &mwHP8, &t77, kL, &ehPpX)
+var s9uwf = f("OperatingAddressCityFilter", &irrzt, &mrrzt, &t78, kL, &e9uwf)
+var sJN6E = s(&iJN6E, &mJN6E, nil, kT, &eJN6E)
+var s2ODb = f("Sites", &ilzqa, &mlzqa, nil, kL, &e2ODb)
+var stwRj = f("NextToken", &iu3R1, nil, nil, ks, &etwRj)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &ic9eP, nil, &t54, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &i3suJ, &m3suJ, nil, kM, &eXaSM)
+var sUPfv = s(&iUPfv, &mUPfv, nil, kT, &eUPfv)
+var sSm8J = f("OutpostIdentifier", &iKIGF, nil, &t54, ks, &eSm8J)
+var sMy5V = f("OrderId", &iR5a8, nil, nil, ks, &eMy5V)
+var sMo6H = f("AssetId", &i6ObH, nil, nil, ks, &eMo6H)
+var szDS1 = f("InstancePools", &i6IDH, &m6IDH, nil, kL, &ezDS1)
+var sXlAb = f("InstancesToExclude", &iYVkX, &mYVkX, nil, kT, &eXlAb)
+var s1Xlu = f("DryRun", &ir4yL, nil, nil, kz, &e1Xlu)
+var sJPYX = f("TaskActionOnBlockingInstances", &ib8vd, &mb8vd, nil, ke, &eJPYX)
+var sUcgu = s(&iUcgu, &mUcgu, nil, kT, &eUcgu)
+var sPOFY = f("CapacityTaskId", &ij8Qy, nil, nil, ks, &ePOFY)
+var selCl = f("OutpostId", &iFVDI, nil, nil, ks, &eelCl)
+var sjl6z = f("OrderId", &iR5a8, nil, nil, ks, &ejl6z)
+var suXFh = f("AssetId", &ilYHO, nil, nil, ks, &euXFh)
+var sRi0p = f("RequestedInstancePools", &i6IDH, &m6IDH, nil, kL, &eRi0p)
+var sQhfS = f("InstancesToExclude", &iYVkX, &mYVkX, nil, kT, &eQhfS)
+var s47dh = f("DryRun", &ir4yL, nil, nil, kz, &e47dh)
+var s9rjQ = f("CapacityTaskStatus", &irIaW, &mrIaW, nil, ke, &e9rjQ)
+var sUPRs = f("Failed", &iOPNi, &mOPNi, nil, kT, &eUPRs)
+var s37R8 = f("CreationDate", &iFvBM, nil, nil, kt, &e37R8)
+var s0uIO = f("CompletionDate", &iFvBM, nil, nil, kt, &e0uIO)
+var stMzT = f("LastModifiedDate", &iFvBM, nil, nil, kt, &etMzT)
+var snjf4 = f("TaskActionOnBlockingInstances", &ib8vd, &mb8vd, nil, ke, &enjf4)
+var sABsq = s(&iABsq, &mABsq, nil, kT, &eABsq)
+var sIoVL = f("DeviceSerialNumber", &iwK1j, nil, nil, ks, &eIoVL)
+var sPBam = f("AssetId", &ilYHO, nil, nil, ks, &ePBam)
+var s8EMv = f("ClientPublicKey", &iLZg9, nil, nil, ks, &e8EMv)
+var sLAQg = f("NetworkInterfaceDeviceIndex", &iLSVg, nil, nil, ki, &eLAQg)
+var sdGRr = s(&idGRr, &mdGRr, nil, kT, &edGRr)
+var sdNCt = f("ConnectionId", &iNIDC, nil, nil, ks, &edNCt)
+var sTvVz = f("UnderlayIpAddress", &ig7iI, nil, nil, ks, &eTvVz)
+var scBha = s(&icBha, &mcBha, nil, kT, &ecBha)
+var s6nMP = f("OutpostIdentifier", &iKIGF, nil, &t54, ks, &e6nMP)
+var s5Dxm = f("ValidateOnly", &iVmWu, nil, nil, kz, &e5Dxm)
+var skYzG = s(&ikYzG, &mkYzG, nil, kT, &ekYzG)
+var s8UQn = f("Status", &i7weZ, &m7weZ, nil, ke, &e8UQn)
+var s10ur = f("BlockingResourceTypes", &i1870, &m1870, nil, kL, &e10ur)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &ic9eP, nil, &t54, ks, &eRXzc)
+var seLaW = f("Tags", &i3suJ, &m3suJ, nil, kM, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &ic9eP, nil, &t54, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, &t79, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var srBLg = s(&irBLg, &mrBLg, nil, kT, &erBLg)
+var sdqpO = f("OutpostId", &iFVDI, nil, &t54, ks, &edqpO)
+var sn8ww = f("Name", &i8EHx, nil, nil, ks, &en8ww)
+var so0LG = f("Description", &iLMSt, nil, nil, ks, &eo0LG)
+var sdajE = f("SupportedHardwareType", &iVO2n, &mVO2n, nil, ke, &edajE)
+var sBm4L = s(&iBm4L, &mBm4L, nil, kT, &eBm4L)
+var sKgGo = f("Outpost", &i3u73, &m3u73, nil, kT, &eKgGo)
+var sMMyi = s(&iMMyi, &mMMyi, nil, kT, &eMMyi)
+var s8lF5 = f("QuoteIdentifier", &icCy8, nil, &t54, ks, &e8lF5)
+var sKmmM = f("OutpostIdentifier", &iZMBz, nil, nil, ks, &eKmmM)
+var sBtIk = f("CountryCode", &iMJqC, nil, nil, ks, &eBtIk)
+var sjddb = f("RequestedCapacities", &iBI7M, &mBI7M, nil, kL, &ejddb)
+var s0xua = f("RequestedConstraints", &iAABY, &mAABY, nil, kL, &e0xua)
+var sc1cR = f("RequestedPaymentOptions", &iClw0, &mClw0, nil, kL, &ec1cR)
+var sLjr6 = f("RequestedPaymentTerms", &iZJgz, &mZJgz, nil, kL, &eLjr6)
+var sD1EA = f("Description", &iPTdo, nil, &t51, ks, &eD1EA)
+var sNVIi = s(&iNVIi, &mNVIi, nil, kT, &eNVIi)
+var seLSL = f("Quote", &iIWUs, &mIWUs, nil, kT, &eeLSL)
+var sOHrd = s(&iOHrd, &mOHrd, nil, kT, &eOHrd)
+var s04d7 = f("SiteId", &ixdGU, nil, &t54, ks, &e04d7)
+var sKPjh = f("AddressType", &i1xfw, &m1xfw, nil, ke, &eKPjh)
+var sseB1 = f("Address", &ighYo, &mghYo, &t51, kT, &eseB1)
+var sbeBj = s(&ibeBj, &mbeBj, nil, kT, &ebeBj)
+var sGHu1 = f("AddressType", &i1xfw, &m1xfw, nil, ke, &eGHu1)
+var sZIsb = f("Address", &ighYo, &mghYo, &t51, kT, &eZIsb)
+var sLfon = s(&iLfon, &mLfon, nil, kT, &eLfon)
+var sbQ6y = f("SiteId", &ixdGU, nil, &t54, ks, &ebQ6y)
+var skbHr = f("Name", &ing3j, nil, nil, ks, &ekbHr)
+var sp4jH = f("Description", &ilDbs, nil, nil, ks, &ep4jH)
+var sNbTJ = f("Notes", &iYRLv, nil, nil, ks, &eNbTJ)
+var s89U2 = s(&i89U2, &m89U2, nil, kT, &e89U2)
+var snaUU = f("Site", &iDY1t, &mDY1t, nil, kT, &enaUU)
+var sIHne = s(&iIHne, &mIHne, nil, kT, &eIHne)
+var s7Sod = f("SiteId", &ixdGU, nil, &t54, ks, &e7Sod)
+var s4QfZ = f("PowerDrawKva", &ijA6p, &mjA6p, nil, ke, &e4QfZ)
+var sHzLK = f("PowerPhase", &iinwX, &minwX, nil, ke, &eHzLK)
+var sPwhC = f("PowerConnector", &ivVfK, &mvVfK, nil, ke, &ePwhC)
+var sL6En = f("PowerFeedDrop", &iuRjZ, &muRjZ, nil, ke, &eL6En)
+var svczx = f("UplinkGbps", &iVdTb, &mVdTb, nil, ke, &evczx)
+var s06YA = f("UplinkCount", &iDmdw, &mDmdw, nil, ke, &e06YA)
+var sAR4w = f("FiberOpticCableType", &iYRby, &mYRby, nil, ke, &eAR4w)
+var subIv = f("OpticalStandard", &inwag, &mnwag, nil, ke, &eubIv)
+var srDjc = f("MaximumSupportedWeightLbs", &iX3Jc, &mX3Jc, nil, ke, &erDjc)
+var sMyQy = s(&iMyQy, &mMyQy, nil, kT, &eMyQy)
+var sKmcr = f("Site", &iDY1t, &mDY1t, nil, kT, &eKmcr)
+
+var CancelCapacityTask = &sTLrh
+
+var CancelOrder = &sLENT
+
+var CreateOrder = &snTj9
+
+var CreateOutpost = &svVSq
+
+var CreatePrivateConnectivityConfig = &suhWV
+
+var CreateQuote = &sNY7A
+
+var CreateRenewal = &saCS6
+
+var CreateSite = &s7TPM
+
+var DeleteOutpost = &sPDAu
+
+var DeleteQuote = &sVvIj
+
+var DeleteSite = &sv3VW
+
+var GetCapacityTask = &sXvOS
+
+var GetCatalogItem = &sdF0l
+
+var GetConnection = &sQGoK
+
+var GetOrder = &s2YK8
+
+var GetOutpost = &s60ZW
+
+var GetOutpostBillingInformation = &sxBYq
+
+var GetOutpostInstanceTypes = &soFcu
+
+var GetOutpostSupportedInstanceTypes = &sBew1
+
+var GetPrivateConnectivityConfig = &s4USt
+
+var GetQuote = &s4grf
+
+var GetRenewalPricing = &skXTW
+
+var GetSite = &slfHP
+
+var GetSiteAddress = &sH3HR
+
+var ListAssetInstances = &sq55o
+
+var ListAssets = &s3ATS
+
+var ListBlockingInstancesForCapacityTask = &sms3f
+
+var ListCapacityTasks = &sYZGJ
+
+var ListCatalogItems = &sDO1u
+
+var ListOrderableInstanceTypes = &s1EpE
+
+var ListOrders = &sR23O
+
+var ListOutposts = &sKEBN
+
+var ListQuotes = &sBSsP
+
+var ListSites = &sgnMn
+
+var ListTagsForResource = &sM9Sf
+
+var StartCapacityTask = &sL3sn
+
+var StartConnection = &sJJxM
+
+var StartOutpostDecommission = &sXguZ
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateOutpost = &s28ua
+
+var UpdateQuote = &s9JoF
+
+var UpdateSite = &slsKr
+
+var UpdateSiteAddress = &seQrk
+
+var UpdateSiteRackPhysicalProperties = &s86Pa
+
+var _OutpostsOlafService = &sHzKv
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var _AccountId = &sB6R6
+
+var _AccountIdList = &se5n1
+var _AccountIdList_member = &s9Uku
+
+var Address = &sghYo
+var Address_ContactName = &sekO1
+var Address_ContactPhoneNumber = &sjKQN
+var Address_AddressLine1 = &sCejn
+var Address_AddressLine2 = &sz25s
+var Address_AddressLine3 = &skWTw
+var Address_City = &spKBS
+var Address_StateOrRegion = &srzBP
+var Address_DistrictOrCounty = &sJTbj
+var Address_PostalCode = &shim8
+var Address_CountryCode = &sphfM
+var Address_Municipality = &sLtfj
+
+var _AddressLine1 = &sWZK9
+
+var _AddressLine2 = &s9GqX
+
+var _AddressLine3 = &sUMiV
+
+var AddressType = &s1xfw
+var AddressType_SHIPPING_ADDRESS = &sfDL5
+var AddressType_OPERATING_ADDRESS = &sqDbr
+
+var _Arn = &sc9eP
+
+var _AssetId = &slYHO
+
+var _AssetIdInput = &s6ObH
+
+var _AssetIdList = &sz0yZ
+var _AssetIdList_member = &scad4
+
+var AssetInfo = &sP5B9
+var AssetInfo_AssetId = &sw6td
+var AssetInfo_RackId = &sL9QS
+var AssetInfo_AssetType = &sYhkX
+var AssetInfo_ComputeAttributes = &sPosN
+var AssetInfo_AssetLocation = &s9kaU
+
+var AssetInstance = &slA01
+var AssetInstance_InstanceId = &sn9DG
+var AssetInstance_InstanceType = &sC6WX
+var AssetInstance_AssetId = &sYY1n
+var AssetInstance_AccountId = &sPHfl
+var AssetInstance_AwsServiceName = &sCmMP
+
+var _AssetInstanceCapacityList = &slgv4
+var _AssetInstanceCapacityList_member = &sj0dU
+
+var _AssetInstanceList = &saCrb
+var _AssetInstanceList_member = &sF7HB
+
+var AssetInstanceTypeCapacity = &s2Tru
+var AssetInstanceTypeCapacity_InstanceType = &shqPn
+var AssetInstanceTypeCapacity_Count = &s9i9e
+
+var _AssetListDefinition = &sJAp8
+var _AssetListDefinition_member = &sGzYT
+
+var AssetLocation = &s3r9T
+var AssetLocation_RackElevation = &sVzCm
+
+var AssetState = &swydg
+var AssetState_ACTIVE = &sTQ3W
+var AssetState_RETIRING = &sHIcb
+var AssetState_ISOLATED = &sQ83A
+var AssetState_INSTALLING = &sMR3A
+
+var AssetType = &sTzbP
+var AssetType_COMPUTE = &slSBy
+var AssetType_STORAGE = &seNg0
+var AssetType_POWERSHELF = &sTebE
+var AssetType_SWITCH = &slr5d
+var AssetType_NETWORKING = &sOSIW
+
+var _AssetTypeList = &svR1H
+var _AssetTypeList_member = &sgjPC
+
+var _AutoFillIdempotencyToken = &sW3Pd
+
+var _AvailabilityZone = &s9WlG
+
+var _AvailabilityZoneId = &sQYlq
+
+var _AvailabilityZoneIdList = &sD0wR
+var _AvailabilityZoneIdList_member = &sQ3cX
+
+var _AvailabilityZoneList = &sfiTh
+var _AvailabilityZoneList_member = &sIK6h
+
+var AWSServiceName = &sd40P
+var AWSServiceName_AWS = &sZuZ5
+var AWSServiceName_EC2 = &sovwo
+var AWSServiceName_EKS = &sIvJV
+var AWSServiceName_ELASTICACHE = &s3JTf
+var AWSServiceName_ELB = &sNfYw
+var AWSServiceName_RDS = &sNpqf
+var AWSServiceName_ROUTE53 = &sHTTs
+
+var _AWSServiceNameList = &s4EYD
+var _AWSServiceNameList_member = &ssnwg
+
+var BlockingInstance = &s7uGq
+var BlockingInstance_InstanceId = &s2Cws
+var BlockingInstance_AccountId = &sz9Q1
+var BlockingInstance_AwsServiceName = &sqPGr
+
+var _BlockingInstancesList = &sXTol
+var _BlockingInstancesList_member = &sw4Nq
+
+var BlockingResourceType = &skZib
+var BlockingResourceType_EC2_INSTANCE = &sfR9k
+var BlockingResourceType_OUTPOST_RAM_SHARE = &sgluO
+var BlockingResourceType_LGW_ROUTING_DOMAIN = &sxF1A
+var BlockingResourceType_LGW_ROUTE_TABLE = &svs2w
+var BlockingResourceType_LGW_VIRTUAL_INTERFACE_GROUP = &sCU79
+var BlockingResourceType_OUTPOST_ORDER_CANCELLABLE = &sD8zX
+var BlockingResourceType_OUTPOST_ORDER_INTERVENTION_REQUIRED = &sS3Kc
+
+var _BlockingResourceTypeList = &s1870
+var _BlockingResourceTypeList_member = &s4UDI
+
+var CapacitySummary = &s0mkA
+var CapacitySummary_ExistingCapacities = &si0ZK
+var CapacitySummary_FinalCapacities = &scOoZ
+var CapacitySummary_CapacityChange = &sjMdz
+
+var CapacityTaskFailure = &sOPNi
+var CapacityTaskFailure_Reason = &sLJ9X
+var CapacityTaskFailure_Type = &srQtN
+
+var CapacityTaskFailureType = &sX5xb
+var CapacityTaskFailureType_UNSUPPORTED_CAPACITY_CONFIGURATION = &srPum
+var CapacityTaskFailureType_UNEXPECTED_ASSET_STATE = &sGnGR
+var CapacityTaskFailureType_BLOCKING_INSTANCES_NOT_EVACUATED = &s78MO
+var CapacityTaskFailureType_INTERNAL_SERVER_ERROR = &so9RD
+var CapacityTaskFailureType_RESOURCE_NOT_FOUND = &sR1z4
+
+var _CapacityTaskId = &sj8Qy
+
+var _CapacityTaskList = &svvDT
+var _CapacityTaskList_member = &sBiZ7
+
+var CapacityTaskStatus = &srIaW
+var CapacityTaskStatus_REQUESTED = &sCc9H
+var CapacityTaskStatus_IN_PROGRESS = &sFZhG
+var CapacityTaskStatus_FAILED = &sQgTi
+var CapacityTaskStatus_COMPLETED = &seL7A
+var CapacityTaskStatus_WAITING_FOR_EVACUATION = &sQqqq
+var CapacityTaskStatus_CANCELLATION_IN_PROGRESS = &sUBn1
+var CapacityTaskStatus_CANCELLED = &sydgc
+
+var _CapacityTaskStatusList = &s0EtD
+var _CapacityTaskStatusList_member = &s2FGv
+
+var _CapacityTaskStatusReason = &sr0Gm
+
+var CapacityTaskSummary = &sgzvP
+var CapacityTaskSummary_CapacityTaskId = &suhU6
+var CapacityTaskSummary_OutpostId = &sq6mX
+var CapacityTaskSummary_OrderId = &sDevl
+var CapacityTaskSummary_AssetId = &s8omW
+var CapacityTaskSummary_CapacityTaskStatus = &szC9E
+var CapacityTaskSummary_CreationDate = &slcow
+var CapacityTaskSummary_CompletionDate = &snaMB
+var CapacityTaskSummary_LastModifiedDate = &s1hbZ
+
+var CatalogItem = &sh1ZC
+var CatalogItem_CatalogItemId = &sLrZy
+var CatalogItem_ItemStatus = &sCmDp
+var CatalogItem_EC2Capacities = &sMeQV
+var CatalogItem_PowerKva = &sru5w
+var CatalogItem_WeightLbs = &shORT
+var CatalogItem_SupportedUplinkGbps = &sFxGv
+var CatalogItem_SupportedStorage = &se0U5
+var CatalogItem_RackScalingType = &suDUM
+
+var CatalogItemClass = &sWxej
+var CatalogItemClass_RACK = &sGxla
+var CatalogItemClass_SERVER = &s7nSq
+
+var _CatalogItemClassList = &sZDYN
+var _CatalogItemClassList_member = &sCIyl
+
+var _CatalogItemListDefinition = &saURw
+var _CatalogItemListDefinition_member = &svQMy
+
+var _CatalogItemPowerKva = &sCFdS
+
+var CatalogItemStatus = &sC7uN
+var CatalogItemStatus_AVAILABLE = &sH7Gi
+var CatalogItemStatus_DISCONTINUED = &s6vtT
+
+var _CatalogItemWeightLbs = &sIzGt
+
+var _CIDR = &sfIz5
+
+var _CIDRList = &sM9Ej
+var _CIDRList_member = &sgXW7
+
+var _City = &sJWCp
+
+var _CityList = &srrzt
+var _CityList_member = &stFS8
+
+var ComputeAssetState = &so98d
+var ComputeAssetState_ACTIVE = &siKqz
+var ComputeAssetState_ISOLATED = &sfh5k
+var ComputeAssetState_RETIRING = &s431u
+var ComputeAssetState_INSTALLING = &sqifl
+
+var ComputeAttributes = &s9wLQ
+var ComputeAttributes_HostId = &sp2QY
+var ComputeAttributes_State = &s3kRH
+var ComputeAttributes_InstanceFamilies = &svopW
+var ComputeAttributes_InstanceTypeCapacities = &s0adO
+var ComputeAttributes_MaxVcpus = &sMPUh
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+var ConflictException_ResourceId = &sq6sr
+var ConflictException_ResourceType = &sYDjQ
+
+var ConnectionDetails = &seZcQ
+var ConnectionDetails_ClientPublicKey = &sQfO5
+var ConnectionDetails_ServerPublicKey = &sD6KJ
+var ConnectionDetails_ServerEndpoint = &smwVa
+var ConnectionDetails_ClientTunnelAddress = &siqeY
+var ConnectionDetails_ServerTunnelAddress = &siUvE
+var ConnectionDetails_AllowedIps = &sDPx0
+
+var _ConnectionId = &sNIDC
+
+var _ConstraintValue = &sWLqV
+
+var _ContactName = &sx2wc
+
+var _ContactPhoneNumber = &sNMI6
+
+var _CountryCode = &sMJqC
+
+var _CountryCodeList = &srvdj
+var _CountryCodeList_member = &scqDM
+
+var CurrencyCode = &sFV2L
+var CurrencyCode_USD = &sSgwr
+
+var DecommissionRequestStatus = &s7weZ
+var DecommissionRequestStatus_SKIPPED = &s3dMM
+var DecommissionRequestStatus_BLOCKED = &scCIp
+var DecommissionRequestStatus_REQUESTED = &sPNIg
+
+var DetailedInstanceTypeItem = &sKpai
+var DetailedInstanceTypeItem_InstanceType = &sZXQG
+var DetailedInstanceTypeItem_VCPUs = &sdcNU
+var DetailedInstanceTypeItem_MemoryInMib = &sK2za
+var DetailedInstanceTypeItem_NetworkPerformance = &srMgu
+var DetailedInstanceTypeItem_FormFactorConfigs = &sj7ny
+
+var _DetailedInstanceTypeListDefinition = &s83md
+var _DetailedInstanceTypeListDefinition_member = &sxj3b
+
+var _DeviceSerialNumber = &swK1j
+
+var _DistrictOrCounty = &s0ZXR
+
+var _DryRun = &sr4yL
+
+var EC2Capacity = &ssQ69
+var EC2Capacity_Family = &sTpPP
+var EC2Capacity_MaxSize = &spKZ2
+var EC2Capacity_Quantity = &sYvZB
+
+var _EC2CapacityListDefinition = &stNyZ
+var _EC2CapacityListDefinition_member = &s7xgu
+
+var _EC2FamilyList = &sNsvt
+var _EC2FamilyList_member = &sjB0r
+
+var _ErrorMessage = &suPT3
+
+var _Family = &sZt3n
+
+var FiberOpticCableType = &sYRby
+var FiberOpticCableType_SINGLE_MODE = &s3nkg
+var FiberOpticCableType_MULTI_MODE = &sJ5ug
+
+var FormFactor = &stGro
+var FormFactor_RACK = &svJWn
+var FormFactor_SERVER = &sx79N
+
+var FormFactorConfig = &sNWGn
+var FormFactorConfig_FormFactor = &sQRqz
+var FormFactorConfig_OutpostGeneration = &s2Gp1
+
+var _FormFactorConfigList = &shcz0
+var _FormFactorConfigList_member = &sTNRN
+
+var _HostId = &stwPg
+
+var _HostIdList = &seK0y
+var _HostIdList_member = &su9kg
+
+var _InstanceFamilies = &ste1D
+var _InstanceFamilies_member = &s10rq
+
+var _InstanceFamilyName = &sk95n
+
+var _InstanceId = &sIBhK
+
+var _InstanceIdList = &sNesq
+var _InstanceIdList_member = &sqFzt
+
+var InstancesToExclude = &sYVkX
+var InstancesToExclude_Instances = &seTqK
+var InstancesToExclude_AccountIds = &scxvv
+var InstancesToExclude_Services = &sUKv2
+
+var _InstanceType = &snZp0
+
+var InstanceTypeCapacity = &sNaAK
+var InstanceTypeCapacity_InstanceType = &slmx8
+var InstanceTypeCapacity_Count = &sNP0t
+
+var _InstanceTypeCount = &slGeE
+
+var InstanceTypeItem = &soabG
+var InstanceTypeItem_InstanceType = &sRvdp
+var InstanceTypeItem_VCPUs = &s1Eji
+
+var _InstanceTypeListDefinition = &sQYIk
+var _InstanceTypeListDefinition_member = &sxkgm
+
+var _InstanceTypeName = &sxLX6
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var _ISO8601Timestamp = &sFvBM
+
+var _LifeCycleStatus = &srGcx
+
+var _LifeCycleStatusList = &skKTO
+var _LifeCycleStatusList_member = &sUHJ6
+
+var LineItem = &sXDWy
+var LineItem_CatalogItemId = &sZcQA
+var LineItem_LineItemId = &sz2W2
+var LineItem_Quantity = &srsl1
+var LineItem_Status = &sMkug
+var LineItem_ShipmentInformation = &sm5rz
+var LineItem_AssetInformationList = &sRw48
+var LineItem_PreviousLineItemId = &sxEg1
+var LineItem_PreviousOrderId = &sUFhw
+
+var LineItemAssetInformation = &s8L1S
+var LineItemAssetInformation_AssetId = &sVil9
+var LineItemAssetInformation_MacAddressList = &sHr5L
+
+var _LineItemAssetInformationList = &stocj
+var _LineItemAssetInformationList_member = &sFrvg
+
+var _LineItemId = &sCAg6
+
+var _LineItemListDefinition = &s6kG8
+var _LineItemListDefinition_member = &sjG4a
+
+var _LineItemQuantity = &stDob
+
+var LineItemRequest = &sdjSj
+var LineItemRequest_CatalogItemId = &s6Lnv
+var LineItemRequest_Quantity = &sfyJ2
+
+var _LineItemRequestListDefinition = &snzUo
+var _LineItemRequestListDefinition_member = &s1vgY
+
+var LineItemStatus = &sGqNf
+var LineItemStatus_PREPARING = &srCeM
+var LineItemStatus_BUILDING = &stgGS
+var LineItemStatus_SHIPPED = &sxls8
+var LineItemStatus_DELIVERED = &slsw7
+var LineItemStatus_INSTALLING = &sY672
+var LineItemStatus_INSTALLED = &s3av2
+var LineItemStatus_ERROR = &siimE
+var LineItemStatus_CANCELLED = &sEaAB
+var LineItemStatus_REPLACED = &sYgZW
+
+var _LineItemStatusCounts = &sOK11
+var _LineItemStatusCounts_key = &s4drv
+var _LineItemStatusCounts_value = &szAaR
+
+var _MacAddress = &sE3mp
+
+var _MacAddressList = &sD7nI
+var _MacAddressList_member = &swJlR
+
+var MaximumSupportedWeightLbs = &sX3Jc
+var MaximumSupportedWeightLbs_NO_LIMIT = &sbGws
+var MaximumSupportedWeightLbs_MAX_1400_LBS = &saDgz
+var MaximumSupportedWeightLbs_MAX_1600_LBS = &sPKQW
+var MaximumSupportedWeightLbs_MAX_1800_LBS = &sn1Rf
+var MaximumSupportedWeightLbs_MAX_2000_LBS = &s8P91
+
+var _MaxResults1000 = &sxd6Q
+
+var _MaxSize = &sfJyu
+
+var _MemoryInMib = &sLPyB
+
+var _Municipality = &sik2B
+
+var _NetworkInterfaceDeviceIndex = &sLSVg
+
+var _NetworkPerformance = &skZVp
+
+var NotFoundException = &soXX2
+var NotFoundException_Message = &sXmQ2
+
+var _NullableDouble = &s5rJ6
+
+var _NullableFloat = &s6eIV
+
+var OpticalStandard = &snwag
+var OpticalStandard_OPTIC_10GBASE_SR = &sQCP4
+var OpticalStandard_OPTIC_10GBASE_IR = &s1FZh
+var OpticalStandard_OPTIC_10GBASE_LR = &sMoqq
+var OpticalStandard_OPTIC_40GBASE_SR = &sHHJ4
+var OpticalStandard_OPTIC_40GBASE_ESR = &sa9Hx
+var OpticalStandard_OPTIC_40GBASE_IR4_LR4L = &sCroh
+var OpticalStandard_OPTIC_40GBASE_LR4 = &sA5CM
+var OpticalStandard_OPTIC_100GBASE_SR4 = &sXRFb
+var OpticalStandard_OPTIC_100GBASE_CWDM4 = &sTNqO
+var OpticalStandard_OPTIC_100GBASE_LR4 = &syulU
+var OpticalStandard_OPTIC_100G_PSM4_MSA = &sSHyp
+var OpticalStandard_OPTIC_1000BASE_LX = &sqSOa
+var OpticalStandard_OPTIC_1000BASE_SX = &sd8eb
+
+var Order = &sOB4n
+var Order_OutpostId = &sYuX4
+var Order_QuoteIdentifier = &s9KfW
+var Order_QuoteOptionIdentifier = &sOkIn
+var Order_OrderId = &sujLg
+var Order_Status = &sLpvC
+var Order_LineItems = &sfpGk
+var Order_PaymentOption = &sm5NZ
+var Order_OrderSubmissionDate = &s7TAv
+var Order_OrderFulfilledDate = &sGB3Y
+var Order_PaymentTerm = &sqYop
+var Order_OrderType = &s5NjI
+
+var _OrderId = &sR5a8
+
+var _OrderIdentifier = &sPVjG
+
+var _OrderIdList = &sB4Dn
+var _OrderIdList_member = &sZSR0
+
+var OrderingRequirement = &sqR6f
+var OrderingRequirement_StatusMessage = &sTMSI
+var OrderingRequirement_OrderingRequirementType = &sZm22
+var OrderingRequirement_Status = &sdbRg
+
+var _OrderingRequirementList = &srQBb
+var _OrderingRequirementList_member = &s4w1V
+
+var OrderingRequirementStatus = &spoq7
+var OrderingRequirementStatus_PASS = &sO8US
+var OrderingRequirementStatus_FAIL = &siyyH
+var OrderingRequirementStatus_EXEMPT = &s9RPx
+
+var OrderingRequirementType = &sJTX7
+var OrderingRequirementType_OUTPOST_ACTIVE_CHECK_ERROR = &sjbqh
+var OrderingRequirementType_MAXIMUM_ALLOWED_ORDERS_CHECK_ERROR = &sPtuk
+var OrderingRequirementType_VALID_ZIP_CODE_CHECK_ERROR = &sxDrI
+var OrderingRequirementType_RACK_PHYSICAL_PROPERTIES_CHECK_ERROR = &sNhKj
+var OrderingRequirementType_OPERATING_ADDRESS_EXISTENCE_CHECK_ERROR = &spBf6
+var OrderingRequirementType_SHIPPING_ADDRESS_EXISTENCE_CHECK_ERROR = &spNx0
+var OrderingRequirementType_COUNTRY_CODE_MISMATCH_CHECK_ERROR = &szxLL
+var OrderingRequirementType_OUTPOST_GENERATION_MISMATCH_ERROR = &sVj2Q
+var OrderingRequirementType_UNSUPPORTED = &shEDP
+var OrderingRequirementType_OUTPOST_ID_MISSING_ON_QUOTE_ERROR = &sYXWD
+var OrderingRequirementType_ENTERPRISE_SUPPORT_ERROR = &s8s8m
+var OrderingRequirementType_SHIPPING_ADDRESS_MISSING_CONTACT_NAME_ERROR = &sDRYr
+var OrderingRequirementType_SHIPPING_ADDRESS_MISSING_CONTACT_NUMBER_ERROR = &sEWsg
+var OrderingRequirementType_SHIPPING_ADDRESS_MISSING_CONTACT_INFO_ERROR = &saMth
+var OrderingRequirementType_OUTPOST_STATE_CHANGED_ERROR = &slfBK
+var OrderingRequirementType_OUTPOST_NOT_FOUND_ERROR = &sqaEu
+var OrderingRequirementType_OUTPOST_RENEWAL_REQUIRED_ERROR = &sR4kA
+
+var OrderStatus = &sTocR
+var OrderStatus_RECEIVED = &sbQVY
+var OrderStatus_PENDING = &sTIRG
+var OrderStatus_PROCESSING = &sVhba
+var OrderStatus_INSTALLING = &si91A
+var OrderStatus_FULFILLED = &syRuA
+var OrderStatus_CANCELLED = &sVCF2
+var OrderStatus_PREPARING = &sCf8A
+var OrderStatus_IN_PROGRESS = &stZa9
+var OrderStatus_DELIVERED = &se0Gs
+var OrderStatus_COMPLETED = &sRjwJ
+var OrderStatus_ERROR = &scP0O
+
+var OrderSummary = &siWIr
+var OrderSummary_OutpostId = &sYhok
+var OrderSummary_OrderId = &stsWy
+var OrderSummary_OrderType = &stUJd
+var OrderSummary_Status = &sToU7
+var OrderSummary_LineItemCountsByStatus = &sGEJX
+var OrderSummary_OrderSubmissionDate = &sGHFJ
+var OrderSummary_OrderFulfilledDate = &sepn7
+
+var _OrderSummaryListDefinition = &su8Sb
+var _OrderSummaryListDefinition_member = &sBAei
+
+var OrderType = &sLNP6
+var OrderType_OUTPOST = &s9cRO
+var OrderType_REPLACEMENT = &sGEqe
+
+var Outpost = &s3u73
+var Outpost_OutpostId = &s7iM1
+var Outpost_OwnerId = &stJZg
+var Outpost_OutpostArn = &s5eyK
+var Outpost_SiteId = &sAhBe
+var Outpost_Name = &sVzqo
+var Outpost_Description = &stMyI
+var Outpost_LifeCycleStatus = &sIR9d
+var Outpost_AvailabilityZone = &sYlSp
+var Outpost_AvailabilityZoneId = &sSvp6
+var Outpost_Tags = &s9Stb
+var Outpost_SiteArn = &smZkq
+var Outpost_SupportedHardwareType = &syrTW
+var Outpost_Generation = &sWRUq
+var Outpost_RackScalingType = &s2Pac
+
+var _OutpostArn = &soUxu
+
+var _OutpostDescription = &sLMSt
+
+var OutpostGeneration = &s6OO8
+var OutpostGeneration_GENERATION_2 = &s7rPc
+var OutpostGeneration_GENERATION_1 = &sItpK
+
+var _OutpostId = &sFVDI
+
+var _OutpostIdentifier = &sKIGF
+
+var _OutpostIdentifierOrEmpty = &sZMBz
+
+var _OutpostIdOnly = &siR1B
+
+var _OutpostInstanceType = &sObJu
+
+var _OutpostInstanceTypeList = &sqUsE
+var _OutpostInstanceTypeList_member = &sqKLn
+
+var _outpostListDefinition = &sygN9
+var _outpostListDefinition_member = &sL0gv
+
+var _OutpostName = &s8EHx
+
+var _OwnerId = &sDYTt
+
+var PaymentOption = &s6rgh
+var PaymentOption_ALL_UPFRONT = &sWIbP
+var PaymentOption_NO_UPFRONT = &s4All
+var PaymentOption_PARTIAL_UPFRONT = &smbNW
+
+var _PaymentOptionList = &sClw0
+var _PaymentOptionList_member = &sCfkl
+
+var PaymentTerm = &shGKw
+var PaymentTerm_THREE_YEARS = &sVpeH
+var PaymentTerm_ONE_YEAR = &sxmTR
+var PaymentTerm_FIVE_YEARS = &stKdD
+
+var _PaymentTermList = &sZJgz
+var _PaymentTermList_member = &sdneR
+
+var _PostalCode = &sdzxD
+
+var PowerConnector = &svVfK
+var PowerConnector_L6_30P = &st9Vt
+var PowerConnector_IEC309 = &sYh41
+var PowerConnector_AH530P7W = &sz0Nz
+var PowerConnector_AH532P6W = &sv1mT
+var PowerConnector_CS8365C = &sbqrA
+
+var PowerDrawKva = &sjA6p
+var PowerDrawKva_POWER_5_KVA = &sd3CV
+var PowerDrawKva_POWER_10_KVA = &s9CZv
+var PowerDrawKva_POWER_15_KVA = &s6Ild
+var PowerDrawKva_POWER_30_KVA = &s7L15
+
+var PowerFeedDrop = &suRjZ
+var PowerFeedDrop_ABOVE_RACK = &sylVB
+var PowerFeedDrop_BELOW_RACK = &s3Gjt
+
+var PowerPhase = &sinwX
+var PowerPhase_SINGLE_PHASE = &swffb
+var PowerPhase_THREE_PHASE = &sm225
+
+var PricingOption = &s3mCP
+var PricingOption_PricingType = &s5RNl
+var PricingOption_SubscriptionPricingDetails = &sZ30b
+
+var _PricingOptionList = &s4CdF
+var _PricingOptionList_member = &sEXzR
+
+var PricingResult = &s9HJK
+var PricingResult_PRICED = &sDKX0
+var PricingResult_UNABLE_TO_PRICE = &sCXUR
+
+var PrivateConnectivityConfig = &s2TYR
+var PrivateConnectivityConfig_RoleArn = &s7nPh
+var PrivateConnectivityConfig_PrivateConnectivityStatus = &sjJxU
+var PrivateConnectivityConfig_VpcInformationList = &sUUYt
+var PrivateConnectivityConfig_ProvisioningRoleArn = &szl74
+
+var PrivateConnectivityStatus = &s2Dau
+var PrivateConnectivityStatus_ENABLED = &sPdwn
+var PrivateConnectivityStatus_DISABLED = &sTaAp
+
+var _Quantity = &s9t83
+
+var Quote = &sIWUs
+var Quote_QuoteId = &sjBuE
+var Quote_AccountId = &siHWE
+var Quote_QuoteStatus = &sILbs
+var Quote_StatusMessage = &sl1yJ
+var Quote_OutpostArn = &se7Ak
+var Quote_CountryCode = &sPNpO
+var Quote_RequestedCapacities = &s9qkr
+var Quote_RequestedConstraints = &s9aSW
+var Quote_RequestedPaymentOptions = &sjVOl
+var Quote_RequestedPaymentTerms = &s7Wtm
+var Quote_QuoteOptions = &sTVq0
+var Quote_OrderingRequirements = &sOem8
+var Quote_SubmittedOrderId = &sqHoU
+var Quote_CreatedDate = &sBSTE
+var Quote_ExpirationDate = &sDyhM
+var Quote_Description = &sRnw0
+
+var QuoteCapacity = &sHhhT
+var QuoteCapacity_QuoteCapacityType = &sdizC
+var QuoteCapacity_Unit = &sZEkd
+var QuoteCapacity_Quantity = &s4P7T
+
+var _QuoteCapacityList = &sBI7M
+var _QuoteCapacityList_member = &sjBIc
+
+var QuoteCapacityType = &sS42R
+var QuoteCapacityType_EC2 = &snLdH
+var QuoteCapacityType_EBS = &s1It2
+var QuoteCapacityType_S3 = &ssygO
+
+var QuoteConstraint = &sOPK8
+var QuoteConstraint_QuoteConstraintType = &sarHG
+var QuoteConstraint_Value = &shQG7
+
+var _QuoteConstraintList = &sAABY
+var _QuoteConstraintList_member = &stUrs
+
+var QuoteConstraintType = &sSqrc
+var QuoteConstraintType_RACK_MAXIMUM = &suVfn
+var QuoteConstraintType_RACK_MAX_POWER_KVA = &sjkph
+var QuoteConstraintType_RACK_MAX_WEIGHT_LBS = &sTPlT
+var QuoteConstraintType_RACK_SPACE_CONSTRAINED = &sQofz
+
+var _QuoteDescription = &sPTdo
+
+var _QuoteId = &sU5vg
+
+var _QuoteIdentifier = &scCy8
+
+var QuoteOption = &sHK9W
+var QuoteOption_QuoteOptionIdentifier = &sVEMp
+var QuoteOption_Capacities = &sHoco
+var QuoteOption_CapacitySummary = &sHjGI
+var QuoteOption_Specifications = &sFmwG
+var QuoteOption_PricingOptions = &sZSe7
+
+var _QuoteOptionIdentifier = &sH2jt
+
+var _QuoteOptionList = &sug5G
+var _QuoteOptionList_member = &scqND
+
+var QuotePricingType = &sEEQl
+var QuotePricingType_SUBSCRIPTION = &s0moP
+
+var QuoteRackUseType = &sQ1ZU
+var QuoteRackUseType_NETWORKING = &slpLs
+var QuoteRackUseType_COMPUTE = &sGMyR
+
+var QuoteSpecification = &sxET2
+var QuoteSpecification_QuoteSpecificationType = &s6Q0o
+var QuoteSpecification_ExistingRackSpecificationDetails = &sdYbU
+var QuoteSpecification_FinalRackSpecificationDetails = &sgWNP
+var QuoteSpecification_ServerSpecificationDetails = &s3hLX
+
+var _QuoteSpecificationList = &sWEOd
+var _QuoteSpecificationList_member = &sa36q
+
+var QuoteSpecificationType = &s9tzy
+var QuoteSpecificationType_UPDATED_RACK = &saVs1
+var QuoteSpecificationType_NEW_RACK = &s6DOu
+var QuoteSpecificationType_EXISTING_RACK = &stfLM
+var QuoteSpecificationType_SERVER = &snPSB
+
+var QuoteStatus = &sI815
+var QuoteStatus_CREATED = &s7d3G
+var QuoteStatus_ORDER_SUBMITTED = &sjw1v
+var QuoteStatus_EXPIRED = &s7L9D
+
+var QuoteSummary = &sHTBt
+var QuoteSummary_QuoteId = &surYk
+var QuoteSummary_AccountId = &sWB3V
+var QuoteSummary_QuoteStatus = &sB1oM
+var QuoteSummary_StatusMessage = &spJHm
+var QuoteSummary_OutpostArn = &s3z2S
+var QuoteSummary_CountryCode = &sjZPa
+var QuoteSummary_RequestedCapacities = &sCklc
+var QuoteSummary_RequestedConstraints = &swQKP
+var QuoteSummary_RequestedPaymentOptions = &soEBM
+var QuoteSummary_RequestedPaymentTerms = &snEy1
+var QuoteSummary_QuoteOptions = &shufH
+var QuoteSummary_SubmittedOrderId = &s30TS
+var QuoteSummary_CreatedDate = &slykm
+var QuoteSummary_ExpirationDate = &smT0g
+var QuoteSummary_Description = &sSPAH
+
+var _QuoteSummaryListDefinition = &s2xgo
+var _QuoteSummaryListDefinition_member = &smuug
+
+var _RackElevation = &sg7ax
+
+var _RackId = &sAr9O
+
+var RackPhysicalProperties = &sGYAf
+var RackPhysicalProperties_PowerDrawKva = &sn7Qw
+var RackPhysicalProperties_PowerPhase = &sVqZo
+var RackPhysicalProperties_PowerConnector = &s3haT
+var RackPhysicalProperties_PowerFeedDrop = &svmwY
+var RackPhysicalProperties_UplinkGbps = &s8aZ2
+var RackPhysicalProperties_UplinkCount = &si55y
+var RackPhysicalProperties_FiberOpticCableType = &sLBP1
+var RackPhysicalProperties_OpticalStandard = &stncS
+var RackPhysicalProperties_MaximumSupportedWeightLbs = &sPM26
+
+var RackScalingType = &sXZd8
+var RackScalingType_SINGLE_RACK = &sAclE
+var RackScalingType_MULTI_RACK = &syDJ9
+
+var RackSpecificationDetails = &stEtx
+var RackSpecificationDetails_RackId = &sNxjf
+var RackSpecificationDetails_RackUse = &sycCW
+var RackSpecificationDetails_RackPowerDrawKva = &sm282
+var RackSpecificationDetails_RackWeightLbs = &sTmqE
+var RackSpecificationDetails_RackHeightInches = &sM8z6
+var RackSpecificationDetails_RackWidthInches = &sUYB7
+var RackSpecificationDetails_RackDepthInches = &suEFt
+var RackSpecificationDetails_RackUnitHeight = &sBqmH
+var RackSpecificationDetails_EC2Capacities = &sQMfp
+
+var RackUnitHeight = &smD8A
+var RackUnitHeight_HEIGHT_42U = &sqd28
+var RackUnitHeight_HEIGHT_2U = &s8Z7A
+var RackUnitHeight_HEIGHT_1U = &sex1d
+
+var _RequestedInstancePools = &s6IDH
+var _RequestedInstancePools_member = &sc3XK
+
+var ResourceType = &s7i0o
+var ResourceType_OUTPOST = &snzev
+var ResourceType_ORDER = &s1Pr7
+
+var _RoleArn = &sRsV6
+
+var _ServerEndpoint = &sGMSV
+
+var ServerSpecificationDetails = &sEDuS
+var ServerSpecificationDetails_ServerPowerDrawKva = &swn29
+var ServerSpecificationDetails_ServerWeightLbs = &sGJ0Z
+var ServerSpecificationDetails_ServerHeightInches = &sPXYC
+var ServerSpecificationDetails_ServerWidthInches = &sPUXT
+var ServerSpecificationDetails_ServerDepthInches = &sz2iH
+var ServerSpecificationDetails_RackUnitHeight = &s589R
+var ServerSpecificationDetails_EC2Capacities = &sdpSS
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+
+var ShipmentCarrier = &snups
+var ShipmentCarrier_DHL = &sasrQ
+var ShipmentCarrier_DBS = &scNCW
+var ShipmentCarrier_FEDEX = &sELdb
+var ShipmentCarrier_UPS = &sloh8
+var ShipmentCarrier_EXPEDITORS = &sXHmb
+
+var ShipmentInformation = &sbnvI
+var ShipmentInformation_ShipmentTrackingNumber = &sCmTW
+var ShipmentInformation_ShipmentCarrier = &ssnBt
+
+var Site = &sDY1t
+var Site_SiteId = &sStZp
+var Site_AccountId = &sULxv
+var Site_Name = &sgIfv
+var Site_Description = &swFcz
+var Site_Tags = &sYKQz
+var Site_SiteArn = &sGw2J
+var Site_Notes = &skxua
+var Site_OperatingAddressCountryCode = &sqRSI
+var Site_OperatingAddressStateOrRegion = &s6sHM
+var Site_OperatingAddressCity = &sAq5H
+var Site_RackPhysicalProperties = &sjNHT
+
+var _SiteArn = &sYznT
+
+var _SiteDescription = &slDbs
+
+var _SiteId = &sxdGU
+
+var _siteListDefinition = &slzqa
+var _siteListDefinition_member = &s1Qdp
+
+var _SiteName = &sng3j
+
+var _SiteNotes = &sYRLv
+
+var _SkuCode = &spd9t
+
+var _StateOrRegion = &sIxTl
+
+var _StateOrRegionList = &swHP8
+var _StateOrRegionList_member = &sIFKx
+
+var _StatusList = &sXj1O
+var _StatusList_member = &s01wV
+
+var _StatusMessage = &sbS30
+
+var _String = &sLdlk
+
+var _SubnetId = &speDF
+
+var _SubnetIds = &sOzZV
+var _SubnetIds_member = &svkqu
+
+var Subscription = &sBSvj
+var Subscription_SubscriptionId = &sgYXD
+var Subscription_SubscriptionType = &sVSDB
+var Subscription_SubscriptionStatus = &sC3Nk
+var Subscription_OrderIds = &sm8DZ
+var Subscription_BeginDate = &sRaz4
+var Subscription_EndDate = &sifhU
+var Subscription_Currency = &sQBn4
+var Subscription_MonthlyRecurringPrice = &sCGAX
+var Subscription_UpfrontPrice = &ssEpx
+
+var _SubscriptionList = &sgwLe
+var _SubscriptionList_member = &sNGcs
+
+var SubscriptionPricingDetails = &sCQIJ
+var SubscriptionPricingDetails_PaymentOption = &syJhQ
+var SubscriptionPricingDetails_PaymentTerm = &srDGo
+var SubscriptionPricingDetails_UpfrontPrice = &sGWqF
+var SubscriptionPricingDetails_MonthlyRecurringPrice = &s63LW
+var SubscriptionPricingDetails_Currency = &sQG84
+
+var SubscriptionStatus = &s0gBh
+var SubscriptionStatus_ACTIVE = &sZD3L
+var SubscriptionStatus_PENDING = &sTm8F
+var SubscriptionStatus_INACTIVE = &sEb8r
+var SubscriptionStatus_CANCELLED = &s3vpa
+
+var SubscriptionType = &sYUkC
+var SubscriptionType_ORIGINAL = &sBIur
+var SubscriptionType_RENEWAL = &suUeD
+var SubscriptionType_CAPACITY_INCREASE = &s5MVo
+
+var SupportedHardwareType = &sVO2n
+var SupportedHardwareType_RACK = &s40qu
+var SupportedHardwareType_SERVER = &sOl5r
+
+var SupportedStorageEnum = &sPkWi
+var SupportedStorageEnum_EBS = &sWYOu
+var SupportedStorageEnum_S3 = &s9bao
+
+var _SupportedStorageList = &sTBMT
+var _SupportedStorageList_member = &sVsN0
+
+var _SupportedUplinkGbps = &skezY
+
+var _SupportedUplinkGbpsListDefinition = &sS2eH
+var _SupportedUplinkGbpsListDefinition_member = &sP4Jc
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var TaskActionOnBlockingInstances = &sb8vd
+var TaskActionOnBlockingInstances_WAIT_FOR_EVACUATION = &sAGLv
+var TaskActionOnBlockingInstances_FAIL_TASK = &s0JPT
+
+var _Token = &su3R1
+
+var _TrackingId = &sgWfg
+
+var _UnderlayIpAddress = &sg7iI
+
+var UplinkCount = &sDmdw
+var UplinkCount_UPLINK_COUNT_1 = &snkoD
+var UplinkCount_UPLINK_COUNT_2 = &si9P6
+var UplinkCount_UPLINK_COUNT_3 = &scajc
+var UplinkCount_UPLINK_COUNT_4 = &srOFO
+var UplinkCount_UPLINK_COUNT_5 = &s9abj
+var UplinkCount_UPLINK_COUNT_6 = &syPwZ
+var UplinkCount_UPLINK_COUNT_7 = &sr9OI
+var UplinkCount_UPLINK_COUNT_8 = &sgfD5
+var UplinkCount_UPLINK_COUNT_12 = &sW3op
+var UplinkCount_UPLINK_COUNT_16 = &sK1iK
+
+var UplinkGbps = &sVdTb
+var UplinkGbps_UPLINK_1G = &sAXIz
+var UplinkGbps_UPLINK_10G = &sBRiR
+var UplinkGbps_UPLINK_40G = &sDJLi
+var UplinkGbps_UPLINK_100G = &sgfvN
+
+var _ValidateOnly = &sVmWu
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+
+var _VCPUCount = &smjMh
+
+var _VpcEndpointId = &sFV0Q
+
+var _VpcId = &sbhaQ
+
+var VpcInformation = &swIyp
+var VpcInformation_VpcId = &sobSz
+var VpcInformation_SubnetIds = &syYYy
+var VpcInformation_VpcEndpointId = &sfW8k
+
+var _VpcInformationList = &sgM8c
+var _VpcInformationList_member = &sxe1H
+
+var _WireGuardPublicKey = &sLZg9
+
+var CancelCapacityTaskInput = &s06Gu
+var CancelCapacityTaskInput_CapacityTaskId = &sIFsA
+var CancelCapacityTaskInput_OutpostIdentifier = &s3xSo
+
+var CancelCapacityTaskOutput = &suuZ4
+
+var CancelOrderInput = &skWI1
+var CancelOrderInput_OrderId = &sAQAG
+
+var CancelOrderOutput = &s534c
+
+var CreateOrderInput = &sYmER
+var CreateOrderInput_OutpostIdentifier = &ss030
+var CreateOrderInput_QuoteIdentifier = &sJa37
+var CreateOrderInput_QuoteOptionIdentifier = &sBC8s
+var CreateOrderInput_LineItems = &sFTfM
+var CreateOrderInput_PaymentOption = &sZEbX
+var CreateOrderInput_PaymentTerm = &snut1
+
+var CreateOrderOutput = &svZUN
+var CreateOrderOutput_Order = &sOs75
+
+var CreateOutpostInput = &sLTVi
+var CreateOutpostInput_Name = &sYNQ0
+var CreateOutpostInput_Description = &s6Tf5
+var CreateOutpostInput_SiteId = &s0Alb
+var CreateOutpostInput_AvailabilityZone = &swaMe
+var CreateOutpostInput_AvailabilityZoneId = &s567i
+var CreateOutpostInput_Tags = &s5EpK
+var CreateOutpostInput_SupportedHardwareType = &ssnTJ
+
+var CreateOutpostOutput = &sbwoV
+var CreateOutpostOutput_Outpost = &sfHjR
+
+var CreatePrivateConnectivityConfigInput = &sGDWp
+var CreatePrivateConnectivityConfigInput_OutpostId = &s0Epv
+var CreatePrivateConnectivityConfigInput_VpcInformationList = &sqBzY
+
+var CreatePrivateConnectivityConfigOutput = &saN5n
+var CreatePrivateConnectivityConfigOutput_PrivateConnectivityConfig = &sEiMl
+var CreatePrivateConnectivityConfigOutput_OutpostId = &swPRO
+
+var CreateQuoteInput = &spgFy
+var CreateQuoteInput_OutpostIdentifier = &sUS61
+var CreateQuoteInput_CountryCode = &s36Xm
+var CreateQuoteInput_RequestedCapacities = &svvcD
+var CreateQuoteInput_RequestedConstraints = &swkCa
+var CreateQuoteInput_RequestedPaymentOptions = &sA95Y
+var CreateQuoteInput_RequestedPaymentTerms = &sunJW
+var CreateQuoteInput_Description = &sTgdy
+
+var CreateQuoteOutput = &s0rIC
+var CreateQuoteOutput_Quote = &scy3l
+
+var CreateRenewalInput = &su3dK
+var CreateRenewalInput_PaymentOption = &seioM
+var CreateRenewalInput_PaymentTerm = &s9voT
+var CreateRenewalInput_OutpostIdentifier = &szJ3I
+var CreateRenewalInput_ClientToken = &stwBl
+
+var CreateRenewalOutput = &slHXW
+var CreateRenewalOutput_PaymentOption = &s0fzW
+var CreateRenewalOutput_PaymentTerm = &smP2j
+var CreateRenewalOutput_OutpostId = &sMgNA
+var CreateRenewalOutput_UpfrontPrice = &syRoF
+var CreateRenewalOutput_MonthlyRecurringPrice = &srB4v
+var CreateRenewalOutput_Currency = &sX5oJ
+
+var CreateSiteInput = &sz1Go
+var CreateSiteInput_Name = &snvYe
+var CreateSiteInput_Description = &sdTPf
+var CreateSiteInput_Notes = &sOCW7
+var CreateSiteInput_Tags = &s9yme
+var CreateSiteInput_OperatingAddress = &sCExo
+var CreateSiteInput_ShippingAddress = &sMVVn
+var CreateSiteInput_RackPhysicalProperties = &sxQfi
+
+var CreateSiteOutput = &sVXep
+var CreateSiteOutput_Site = &sZEpY
+
+var DeleteOutpostInput = &sflYH
+var DeleteOutpostInput_OutpostId = &sV3TB
+
+var DeleteOutpostOutput = &sTfSm
+
+var DeleteQuoteInput = &sU4kQ
+var DeleteQuoteInput_QuoteIdentifier = &srBHi
+
+var DeleteQuoteOutput = &slmMB
+
+var DeleteSiteInput = &s0qgA
+var DeleteSiteInput_SiteId = &sGrWA
+
+var DeleteSiteOutput = &s8F4i
+
+var GetCapacityTaskInput = &s1Dsl
+var GetCapacityTaskInput_CapacityTaskId = &sS7TS
+var GetCapacityTaskInput_OutpostIdentifier = &scAwL
+
+var GetCapacityTaskOutput = &sJXbM
+var GetCapacityTaskOutput_CapacityTaskId = &s4aZf
+var GetCapacityTaskOutput_OutpostId = &s4QBL
+var GetCapacityTaskOutput_OrderId = &syFp4
+var GetCapacityTaskOutput_AssetId = &sX9Sl
+var GetCapacityTaskOutput_RequestedInstancePools = &s8chL
+var GetCapacityTaskOutput_InstancesToExclude = &s1Kef
+var GetCapacityTaskOutput_DryRun = &su4oV
+var GetCapacityTaskOutput_CapacityTaskStatus = &smrS3
+var GetCapacityTaskOutput_Failed = &sxhCb
+var GetCapacityTaskOutput_CreationDate = &sDkVV
+var GetCapacityTaskOutput_CompletionDate = &sK6yb
+var GetCapacityTaskOutput_LastModifiedDate = &sMjKf
+var GetCapacityTaskOutput_TaskActionOnBlockingInstances = &symVa
+
+var GetCatalogItemInput = &ssFQ7
+var GetCatalogItemInput_CatalogItemId = &siF2B
+
+var GetCatalogItemOutput = &s8KWW
+var GetCatalogItemOutput_CatalogItem = &sATDg
+
+var GetConnectionRequest = &sKx5P
+var GetConnectionRequest_ConnectionId = &sWE9p
+
+var GetConnectionResponse = &sLxZc
+var GetConnectionResponse_ConnectionId = &s2OSj
+var GetConnectionResponse_ConnectionDetails = &sUHnh
+
+var GetOrderInput = &sGqyQ
+var GetOrderInput_OrderId = &sCVkk
+
+var GetOrderOutput = &sVgEI
+var GetOrderOutput_Order = &s8EeS
+
+var GetOutpostBillingInformationInput = &sKMyU
+var GetOutpostBillingInformationInput_NextToken = &sKKsP
+var GetOutpostBillingInformationInput_MaxResults = &sEMtB
+var GetOutpostBillingInformationInput_OutpostIdentifier = &s1vXx
+
+var GetOutpostBillingInformationOutput = &sMO6h
+var GetOutpostBillingInformationOutput_NextToken = &s4QNi
+var GetOutpostBillingInformationOutput_Subscriptions = &sXiLV
+var GetOutpostBillingInformationOutput_ContractEndDate = &svpL3
+var GetOutpostBillingInformationOutput_PaymentTerm = &suoUW
+var GetOutpostBillingInformationOutput_PaymentOption = &spLhE
+
+var GetOutpostInput = &syu31
+var GetOutpostInput_OutpostId = &sZNh0
+
+var GetOutpostInstanceTypesInput = &s2Xrh
+var GetOutpostInstanceTypesInput_OutpostId = &sEAOd
+var GetOutpostInstanceTypesInput_NextToken = &sP4rj
+var GetOutpostInstanceTypesInput_MaxResults = &siBAA
+
+var GetOutpostInstanceTypesOutput = &s0s6a
+var GetOutpostInstanceTypesOutput_InstanceTypes = &s1fxE
+var GetOutpostInstanceTypesOutput_NextToken = &sZEPo
+var GetOutpostInstanceTypesOutput_OutpostId = &sfHHi
+var GetOutpostInstanceTypesOutput_OutpostArn = &sTlE5
+
+var GetOutpostOutput = &soXgF
+var GetOutpostOutput_Outpost = &sXTC0
+
+var GetOutpostSupportedInstanceTypesInput = &s2w7m
+var GetOutpostSupportedInstanceTypesInput_OutpostIdentifier = &sI7om
+var GetOutpostSupportedInstanceTypesInput_OrderId = &sNyFN
+var GetOutpostSupportedInstanceTypesInput_AssetId = &s3Jyy
+var GetOutpostSupportedInstanceTypesInput_MaxResults = &sutsO
+var GetOutpostSupportedInstanceTypesInput_NextToken = &shcPm
+
+var GetOutpostSupportedInstanceTypesOutput = &ssck7
+var GetOutpostSupportedInstanceTypesOutput_InstanceTypes = &sPkcG
+var GetOutpostSupportedInstanceTypesOutput_NextToken = &sKJ24
+
+var GetPrivateConnectivityConfigInput = &sQgNT
+var GetPrivateConnectivityConfigInput_OutpostId = &s9Gbk
+
+var GetPrivateConnectivityConfigOutput = &sljYj
+var GetPrivateConnectivityConfigOutput_PrivateConnectivityConfig = &sKJ03
+
+var GetQuoteInput = &s2e00
+var GetQuoteInput_QuoteIdentifier = &sTmN9
+
+var GetQuoteOutput = &sxZ7K
+var GetQuoteOutput_Quote = &sCqCc
+
+var GetRenewalPricingInput = &siBAZ
+var GetRenewalPricingInput_OutpostIdentifier = &sTKHC
+
+var GetRenewalPricingOutput = &sZBOD
+var GetRenewalPricingOutput_PricingResult = &sPNrd
+var GetRenewalPricingOutput_PricingOptions = &s35SH
+
+var GetSiteAddressInput = &s13Bx
+var GetSiteAddressInput_SiteId = &sm7gg
+var GetSiteAddressInput_AddressType = &sl5Ot
+
+var GetSiteAddressOutput = &stCNm
+var GetSiteAddressOutput_SiteId = &sml6m
+var GetSiteAddressOutput_AddressType = &sDEBA
+var GetSiteAddressOutput_Address = &sW7tK
+
+var GetSiteInput = &sM6HH
+var GetSiteInput_SiteId = &soxdg
+
+var GetSiteOutput = &sjLyk
+var GetSiteOutput_Site = &scOdp
+
+var ListAssetInstancesInput = &sSoYG
+var ListAssetInstancesInput_OutpostIdentifier = &sStIQ
+var ListAssetInstancesInput_AssetIdFilter = &sSOo0
+var ListAssetInstancesInput_InstanceTypeFilter = &sGrPc
+var ListAssetInstancesInput_AccountIdFilter = &sIblX
+var ListAssetInstancesInput_AwsServiceFilter = &sxpx4
+var ListAssetInstancesInput_MaxResults = &sqRHJ
+var ListAssetInstancesInput_NextToken = &sVbWx
+
+var ListAssetInstancesOutput = &sLWRO
+var ListAssetInstancesOutput_AssetInstances = &spDZy
+var ListAssetInstancesOutput_NextToken = &ssfIu
+
+var ListAssetsInput = &s5XqL
+var ListAssetsInput_OutpostIdentifier = &smGAc
+var ListAssetsInput_HostIdFilter = &sHigF
+var ListAssetsInput_MaxResults = &syaFG
+var ListAssetsInput_NextToken = &sIL4U
+var ListAssetsInput_StatusFilter = &sHFhE
+var ListAssetsInput_AssetTypeFilter = &sp1x5
+
+var ListAssetsOutput = &s2Mud
+var ListAssetsOutput_Assets = &sO6As
+var ListAssetsOutput_NextToken = &sHzIl
+
+var ListBlockingInstancesForCapacityTaskInput = &sgJdo
+var ListBlockingInstancesForCapacityTaskInput_OutpostIdentifier = &saF99
+var ListBlockingInstancesForCapacityTaskInput_CapacityTaskId = &saZLc
+var ListBlockingInstancesForCapacityTaskInput_MaxResults = &sE77N
+var ListBlockingInstancesForCapacityTaskInput_NextToken = &souqb
+
+var ListBlockingInstancesForCapacityTaskOutput = &sPoAF
+var ListBlockingInstancesForCapacityTaskOutput_BlockingInstances = &smaIS
+var ListBlockingInstancesForCapacityTaskOutput_NextToken = &svA3S
+
+var ListCapacityTasksInput = &saGYM
+var ListCapacityTasksInput_OutpostIdentifierFilter = &s7bXP
+var ListCapacityTasksInput_MaxResults = &sASCZ
+var ListCapacityTasksInput_NextToken = &siCTW
+var ListCapacityTasksInput_CapacityTaskStatusFilter = &ssVFY
+
+var ListCapacityTasksOutput = &sZEwv
+var ListCapacityTasksOutput_CapacityTasks = &sNJ0U
+var ListCapacityTasksOutput_NextToken = &sadVr
+
+var ListCatalogItemsInput = &sqh5j
+var ListCatalogItemsInput_NextToken = &s1ObF
+var ListCatalogItemsInput_MaxResults = &spGqF
+var ListCatalogItemsInput_ItemClassFilter = &sY5zM
+var ListCatalogItemsInput_SupportedStorageFilter = &sPoef
+var ListCatalogItemsInput_EC2FamilyFilter = &sVqLL
+
+var ListCatalogItemsOutput = &sjlKY
+var ListCatalogItemsOutput_CatalogItems = &sO8uJ
+var ListCatalogItemsOutput_NextToken = &s8meb
+
+var ListOrderableInstanceTypesInput = &s3Uv6
+var ListOrderableInstanceTypesInput_OutpostGenerationFilter = &s75jH
+var ListOrderableInstanceTypesInput_MaxResults = &sQAiN
+var ListOrderableInstanceTypesInput_NextToken = &s9qpf
+
+var ListOrderableInstanceTypesOutput = &sHTUa
+var ListOrderableInstanceTypesOutput_InstanceTypes = &sV40n
+var ListOrderableInstanceTypesOutput_NextToken = &sR9w3
+
+var ListOrdersInput = &sb9Ih
+var ListOrdersInput_OutpostIdentifierFilter = &sFtS9
+var ListOrdersInput_NextToken = &sIM7A
+var ListOrdersInput_MaxResults = &sHv4a
+
+var ListOrdersOutput = &snZPO
+var ListOrdersOutput_Orders = &sGRl2
+var ListOrdersOutput_NextToken = &sBEv0
+
+var ListOutpostsInput = &sH6iv
+var ListOutpostsInput_NextToken = &sUiA4
+var ListOutpostsInput_MaxResults = &s6ne9
+var ListOutpostsInput_LifeCycleStatusFilter = &s6o9d
+var ListOutpostsInput_AvailabilityZoneFilter = &sKsaT
+var ListOutpostsInput_AvailabilityZoneIdFilter = &sYnVN
+
+var ListOutpostsOutput = &srvus
+var ListOutpostsOutput_Outposts = &saerM
+var ListOutpostsOutput_NextToken = &sAB8D
+
+var ListQuotesInput = &sgegb
+var ListQuotesInput_NextToken = &sZ80q
+var ListQuotesInput_MaxResults = &supAE
+
+var ListQuotesOutput = &sNC2t
+var ListQuotesOutput_Quotes = &s5Ia6
+var ListQuotesOutput_NextToken = &svLFf
+
+var ListSitesInput = &syKRr
+var ListSitesInput_NextToken = &s91YL
+var ListSitesInput_MaxResults = &sTYAN
+var ListSitesInput_OperatingAddressCountryCodeFilter = &soMU5
+var ListSitesInput_OperatingAddressStateOrRegionFilter = &shPpX
+var ListSitesInput_OperatingAddressCityFilter = &s9uwf
+
+var ListSitesOutput = &sJN6E
+var ListSitesOutput_Sites = &s2ODb
+var ListSitesOutput_NextToken = &stwRj
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var StartCapacityTaskInput = &sUPfv
+var StartCapacityTaskInput_OutpostIdentifier = &sSm8J
+var StartCapacityTaskInput_OrderId = &sMy5V
+var StartCapacityTaskInput_AssetId = &sMo6H
+var StartCapacityTaskInput_InstancePools = &szDS1
+var StartCapacityTaskInput_InstancesToExclude = &sXlAb
+var StartCapacityTaskInput_DryRun = &s1Xlu
+var StartCapacityTaskInput_TaskActionOnBlockingInstances = &sJPYX
+
+var StartCapacityTaskOutput = &sUcgu
+var StartCapacityTaskOutput_CapacityTaskId = &sPOFY
+var StartCapacityTaskOutput_OutpostId = &selCl
+var StartCapacityTaskOutput_OrderId = &sjl6z
+var StartCapacityTaskOutput_AssetId = &suXFh
+var StartCapacityTaskOutput_RequestedInstancePools = &sRi0p
+var StartCapacityTaskOutput_InstancesToExclude = &sQhfS
+var StartCapacityTaskOutput_DryRun = &s47dh
+var StartCapacityTaskOutput_CapacityTaskStatus = &s9rjQ
+var StartCapacityTaskOutput_Failed = &sUPRs
+var StartCapacityTaskOutput_CreationDate = &s37R8
+var StartCapacityTaskOutput_CompletionDate = &s0uIO
+var StartCapacityTaskOutput_LastModifiedDate = &stMzT
+var StartCapacityTaskOutput_TaskActionOnBlockingInstances = &snjf4
+
+var StartConnectionRequest = &sABsq
+var StartConnectionRequest_DeviceSerialNumber = &sIoVL
+var StartConnectionRequest_AssetId = &sPBam
+var StartConnectionRequest_ClientPublicKey = &s8EMv
+var StartConnectionRequest_NetworkInterfaceDeviceIndex = &sLAQg
+
+var StartConnectionResponse = &sdGRr
+var StartConnectionResponse_ConnectionId = &sdNCt
+var StartConnectionResponse_UnderlayIpAddress = &sTvVz
+
+var StartOutpostDecommissionInput = &scBha
+var StartOutpostDecommissionInput_OutpostIdentifier = &s6nMP
+var StartOutpostDecommissionInput_ValidateOnly = &s5Dxm
+
+var StartOutpostDecommissionOutput = &skYzG
+var StartOutpostDecommissionOutput_Status = &s8UQn
+var StartOutpostDecommissionOutput_BlockingResourceTypes = &s10ur
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateOutpostInput = &srBLg
+var UpdateOutpostInput_OutpostId = &sdqpO
+var UpdateOutpostInput_Name = &sn8ww
+var UpdateOutpostInput_Description = &so0LG
+var UpdateOutpostInput_SupportedHardwareType = &sdajE
+
+var UpdateOutpostOutput = &sBm4L
+var UpdateOutpostOutput_Outpost = &sKgGo
+
+var UpdateQuoteInput = &sMMyi
+var UpdateQuoteInput_QuoteIdentifier = &s8lF5
+var UpdateQuoteInput_OutpostIdentifier = &sKmmM
+var UpdateQuoteInput_CountryCode = &sBtIk
+var UpdateQuoteInput_RequestedCapacities = &sjddb
+var UpdateQuoteInput_RequestedConstraints = &s0xua
+var UpdateQuoteInput_RequestedPaymentOptions = &sc1cR
+var UpdateQuoteInput_RequestedPaymentTerms = &sLjr6
+var UpdateQuoteInput_Description = &sD1EA
+
+var UpdateQuoteOutput = &sNVIi
+var UpdateQuoteOutput_Quote = &seLSL
+
+var UpdateSiteAddressInput = &sOHrd
+var UpdateSiteAddressInput_SiteId = &s04d7
+var UpdateSiteAddressInput_AddressType = &sKPjh
+var UpdateSiteAddressInput_Address = &sseB1
+
+var UpdateSiteAddressOutput = &sbeBj
+var UpdateSiteAddressOutput_AddressType = &sGHu1
+var UpdateSiteAddressOutput_Address = &sZIsb
+
+var UpdateSiteInput = &sLfon
+var UpdateSiteInput_SiteId = &sbQ6y
+var UpdateSiteInput_Name = &skbHr
+var UpdateSiteInput_Description = &sp4jH
+var UpdateSiteInput_Notes = &sNbTJ
+
+var UpdateSiteOutput = &s89U2
+var UpdateSiteOutput_Site = &snaUU
+
+var UpdateSiteRackPhysicalPropertiesInput = &sIHne
+var UpdateSiteRackPhysicalPropertiesInput_SiteId = &s7Sod
+var UpdateSiteRackPhysicalPropertiesInput_PowerDrawKva = &s4QfZ
+var UpdateSiteRackPhysicalPropertiesInput_PowerPhase = &sHzLK
+var UpdateSiteRackPhysicalPropertiesInput_PowerConnector = &sPwhC
+var UpdateSiteRackPhysicalPropertiesInput_PowerFeedDrop = &sL6En
+var UpdateSiteRackPhysicalPropertiesInput_UplinkGbps = &svczx
+var UpdateSiteRackPhysicalPropertiesInput_UplinkCount = &s06YA
+var UpdateSiteRackPhysicalPropertiesInput_FiberOpticCableType = &sAR4w
+var UpdateSiteRackPhysicalPropertiesInput_OpticalStandard = &subIv
+var UpdateSiteRackPhysicalPropertiesInput_MaximumSupportedWeightLbs = &srDjc
+
+var UpdateSiteRackPhysicalPropertiesOutput = &sMyQy
+var UpdateSiteRackPhysicalPropertiesOutput_Site = &sKmcr
+
+var OutpostsOlafService = &smithy.ServiceSchema{Schema: &sHzKv, Version: "2019-12-03"}

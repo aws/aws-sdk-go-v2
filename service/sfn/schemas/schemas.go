@@ -4,3996 +4,3183 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreateActivity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "CreateActivity",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateStateMachine = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "CreateStateMachine",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateStateMachineAlias = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "CreateStateMachineAlias",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteActivity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "DeleteActivity",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteStateMachine = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "DeleteStateMachine",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteStateMachineAlias = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "DeleteStateMachineAlias",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteStateMachineVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "DeleteStateMachineVersion",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeActivity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "DescribeActivity",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeExecution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "DescribeExecution",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeMapRun = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "DescribeMapRun",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeStateMachine = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "DescribeStateMachine",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeStateMachineAlias = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "DescribeStateMachineAlias",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeStateMachineForExecution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "DescribeStateMachineForExecution",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetActivityTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "GetActivityTask",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetExecutionHistory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "GetExecutionHistory",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListActivities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ListActivities",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListExecutions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ListExecutions",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListMapRuns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ListMapRuns",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListStateMachineAliases = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ListStateMachineAliases",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListStateMachines = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ListStateMachines",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListStateMachineVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ListStateMachineVersions",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var PublishStateMachineVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "PublishStateMachineVersion",
-}, smithy.ShapeTypeOperation, 0)
-
-var RedriveExecution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "RedriveExecution",
-}, smithy.ShapeTypeOperation, 0)
-
-var SendTaskFailure = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "SendTaskFailure",
-}, smithy.ShapeTypeOperation, 0)
-
-var SendTaskHeartbeat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "SendTaskHeartbeat",
-}, smithy.ShapeTypeOperation, 0)
-
-var SendTaskSuccess = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "SendTaskSuccess",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartExecution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "StartExecution",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartSyncExecution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "StartSyncExecution",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopExecution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "StopExecution",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var TestState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "TestState",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateMapRun = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "UpdateMapRun",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateStateMachine = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "UpdateStateMachine",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateStateMachineAlias = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "UpdateStateMachineAlias",
-}, smithy.ShapeTypeOperation, 0)
-
-var ValidateStateMachineDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ValidateStateMachineDefinition",
-}, smithy.ShapeTypeOperation, 0)
-
-var _AWSStepFunctions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "AWSStepFunctions",
-}, smithy.ShapeTypeService, 0, &smithytraits.XMLNamespace{URI: "http://swf.amazonaws.com/doc/2015-07-20/"})
-
-var AWSStepFunctions = smithy.NewServiceSchema(_AWSStepFunctions, "2016-11-23")
-
-var ActivityAlreadyExists = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ActivityAlreadyExists",
-}, smithy.ShapeTypeStructure, 1)
-var ActivityAlreadyExists_message *smithy.Schema
-
-var ActivityDoesNotExist = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ActivityDoesNotExist",
-}, smithy.ShapeTypeStructure, 1)
-var ActivityDoesNotExist_message *smithy.Schema
-
-var ActivityFailedEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ActivityFailedEventDetails",
-}, smithy.ShapeTypeStructure, 2)
-var ActivityFailedEventDetails_error *smithy.Schema
-
-var ActivityFailedEventDetails_cause *smithy.Schema
-
-var ActivityLimitExceeded = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ActivityLimitExceeded",
-}, smithy.ShapeTypeStructure, 1)
-var ActivityLimitExceeded_message *smithy.Schema
-
-var _ActivityList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ActivityList",
-}, smithy.ShapeTypeList, 1)
-var _ActivityList_member *smithy.Schema
-
-var ActivityListItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ActivityListItem",
-}, smithy.ShapeTypeStructure, 3)
-var ActivityListItem_activityArn *smithy.Schema
-
-var ActivityListItem_name *smithy.Schema
-
-var ActivityListItem_creationDate *smithy.Schema
-
-var ActivityScheduledEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ActivityScheduledEventDetails",
-}, smithy.ShapeTypeStructure, 5)
-var ActivityScheduledEventDetails_resource *smithy.Schema
-
-var ActivityScheduledEventDetails_input *smithy.Schema
-
-var ActivityScheduledEventDetails_inputDetails *smithy.Schema
-
-var ActivityScheduledEventDetails_timeoutInSeconds *smithy.Schema
-
-var ActivityScheduledEventDetails_heartbeatInSeconds *smithy.Schema
-
-var ActivityScheduleFailedEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ActivityScheduleFailedEventDetails",
-}, smithy.ShapeTypeStructure, 2)
-var ActivityScheduleFailedEventDetails_error *smithy.Schema
-
-var ActivityScheduleFailedEventDetails_cause *smithy.Schema
-
-var ActivityStartedEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ActivityStartedEventDetails",
-}, smithy.ShapeTypeStructure, 1)
-var ActivityStartedEventDetails_workerName *smithy.Schema
-
-var ActivitySucceededEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ActivitySucceededEventDetails",
-}, smithy.ShapeTypeStructure, 2)
-var ActivitySucceededEventDetails_output *smithy.Schema
-
-var ActivitySucceededEventDetails_outputDetails *smithy.Schema
-
-var ActivityTimedOutEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ActivityTimedOutEventDetails",
-}, smithy.ShapeTypeStructure, 2)
-var ActivityTimedOutEventDetails_error *smithy.Schema
-
-var ActivityTimedOutEventDetails_cause *smithy.Schema
-
-var ActivityWorkerLimitExceeded = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ActivityWorkerLimitExceeded",
-}, smithy.ShapeTypeStructure, 1)
-var ActivityWorkerLimitExceeded_message *smithy.Schema
-
-var _AliasDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "AliasDescription",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _Arn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "Arn",
-}, smithy.ShapeTypeString, 0)
-
-var _AssignedVariables = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "AssignedVariables",
-}, smithy.ShapeTypeMap, 2)
-var _AssignedVariables_key *smithy.Schema
-
-var _AssignedVariables_value *smithy.Schema
-
-var AssignedVariablesDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "AssignedVariablesDetails",
-}, smithy.ShapeTypeStructure, 1)
-var AssignedVariablesDetails_truncated *smithy.Schema
-
-var _BilledDuration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "BilledDuration",
-}, smithy.ShapeTypeLong, 0)
-
-var _BilledMemoryUsed = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "BilledMemoryUsed",
-}, smithy.ShapeTypeLong, 0)
-
-var BillingDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "BillingDetails",
-}, smithy.ShapeTypeStructure, 2)
-var BillingDetails_billedMemoryUsedInMB *smithy.Schema
-
-var BillingDetails_billedDurationInMilliseconds *smithy.Schema
-
-var _CharacterRestrictedName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "CharacterRestrictedName",
-}, smithy.ShapeTypeString, 0)
-
-var _ClientToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ClientToken",
-}, smithy.ShapeTypeString, 0)
-
-var CloudWatchEventsExecutionDataDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "CloudWatchEventsExecutionDataDetails",
-}, smithy.ShapeTypeStructure, 1)
-var CloudWatchEventsExecutionDataDetails_included *smithy.Schema
-
-var CloudWatchLogsLogGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "CloudWatchLogsLogGroup",
-}, smithy.ShapeTypeStructure, 1)
-var CloudWatchLogsLogGroup_logGroupArn *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConflictException_message *smithy.Schema
-
-var _ConnectorParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ConnectorParameters",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _Definition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "Definition",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _Enabled = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "Enabled",
-}, smithy.ShapeTypeBoolean, 0)
-
-var EncryptionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "EncryptionConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var EncryptionConfiguration_kmsKeyId *smithy.Schema
-
-var EncryptionConfiguration_kmsDataKeyReusePeriodSeconds *smithy.Schema
-
-var EncryptionConfiguration_type *smithy.Schema
-
-var EncryptionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "EncryptionType",
-}, smithy.ShapeTypeEnum, 2)
-var EncryptionType_AWS_OWNED_KEY *smithy.Schema
-
-var EncryptionType_CUSTOMER_MANAGED_KMS_KEY *smithy.Schema
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var EvaluationFailedEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "EvaluationFailedEventDetails",
-}, smithy.ShapeTypeStructure, 4)
-var EvaluationFailedEventDetails_error *smithy.Schema
-
-var EvaluationFailedEventDetails_cause *smithy.Schema
-
-var EvaluationFailedEventDetails_location *smithy.Schema
-
-var EvaluationFailedEventDetails_state *smithy.Schema
-
-var _EvaluationFailureLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "EvaluationFailureLocation",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _EventId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "EventId",
-}, smithy.ShapeTypeLong, 0)
-
-var _ExceptionHandlerIndex = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ExceptionHandlerIndex",
-}, smithy.ShapeTypeInteger, 0, &smithytraits.Sensitive{})
-
-var ExecutionAbortedEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ExecutionAbortedEventDetails",
-}, smithy.ShapeTypeStructure, 2)
-var ExecutionAbortedEventDetails_error *smithy.Schema
-
-var ExecutionAbortedEventDetails_cause *smithy.Schema
-
-var ExecutionAlreadyExists = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ExecutionAlreadyExists",
-}, smithy.ShapeTypeStructure, 1)
-var ExecutionAlreadyExists_message *smithy.Schema
-
-var ExecutionDoesNotExist = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ExecutionDoesNotExist",
-}, smithy.ShapeTypeStructure, 1)
-var ExecutionDoesNotExist_message *smithy.Schema
-
-var ExecutionFailedEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ExecutionFailedEventDetails",
-}, smithy.ShapeTypeStructure, 2)
-var ExecutionFailedEventDetails_error *smithy.Schema
-
-var ExecutionFailedEventDetails_cause *smithy.Schema
-
-var ExecutionLimitExceeded = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ExecutionLimitExceeded",
-}, smithy.ShapeTypeStructure, 1)
-var ExecutionLimitExceeded_message *smithy.Schema
-
-var _ExecutionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ExecutionList",
-}, smithy.ShapeTypeList, 1)
-var _ExecutionList_member *smithy.Schema
-
-var ExecutionListItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ExecutionListItem",
-}, smithy.ShapeTypeStructure, 12)
-var ExecutionListItem_executionArn *smithy.Schema
-
-var ExecutionListItem_stateMachineArn *smithy.Schema
-
-var ExecutionListItem_name *smithy.Schema
-
-var ExecutionListItem_status *smithy.Schema
-
-var ExecutionListItem_startDate *smithy.Schema
-
-var ExecutionListItem_stopDate *smithy.Schema
-
-var ExecutionListItem_mapRunArn *smithy.Schema
-
-var ExecutionListItem_itemCount *smithy.Schema
-
-var ExecutionListItem_stateMachineVersionArn *smithy.Schema
-
-var ExecutionListItem_stateMachineAliasArn *smithy.Schema
-
-var ExecutionListItem_redriveCount *smithy.Schema
-
-var ExecutionListItem_redriveDate *smithy.Schema
-
-var ExecutionNotRedrivable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ExecutionNotRedrivable",
-}, smithy.ShapeTypeStructure, 1)
-var ExecutionNotRedrivable_message *smithy.Schema
-
-var ExecutionRedriveFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ExecutionRedriveFilter",
-}, smithy.ShapeTypeEnum, 2)
-var ExecutionRedriveFilter_REDRIVEN *smithy.Schema
-
-var ExecutionRedriveFilter_NOT_REDRIVEN *smithy.Schema
-
-var ExecutionRedrivenEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ExecutionRedrivenEventDetails",
-}, smithy.ShapeTypeStructure, 1)
-var ExecutionRedrivenEventDetails_redriveCount *smithy.Schema
-
-var ExecutionRedriveStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ExecutionRedriveStatus",
-}, smithy.ShapeTypeEnum, 3)
-var ExecutionRedriveStatus_REDRIVABLE *smithy.Schema
-
-var ExecutionRedriveStatus_NOT_REDRIVABLE *smithy.Schema
-
-var ExecutionRedriveStatus_REDRIVABLE_BY_MAP_RUN *smithy.Schema
-
-var ExecutionStartedEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ExecutionStartedEventDetails",
-}, smithy.ShapeTypeStructure, 5)
-var ExecutionStartedEventDetails_input *smithy.Schema
-
-var ExecutionStartedEventDetails_inputDetails *smithy.Schema
-
-var ExecutionStartedEventDetails_roleArn *smithy.Schema
-
-var ExecutionStartedEventDetails_stateMachineAliasArn *smithy.Schema
-
-var ExecutionStartedEventDetails_stateMachineVersionArn *smithy.Schema
-
-var ExecutionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ExecutionStatus",
-}, smithy.ShapeTypeEnum, 6)
-var ExecutionStatus_RUNNING *smithy.Schema
-
-var ExecutionStatus_SUCCEEDED *smithy.Schema
-
-var ExecutionStatus_FAILED *smithy.Schema
-
-var ExecutionStatus_TIMED_OUT *smithy.Schema
-
-var ExecutionStatus_ABORTED *smithy.Schema
-
-var ExecutionStatus_PENDING_REDRIVE *smithy.Schema
-
-var ExecutionSucceededEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ExecutionSucceededEventDetails",
-}, smithy.ShapeTypeStructure, 2)
-var ExecutionSucceededEventDetails_output *smithy.Schema
-
-var ExecutionSucceededEventDetails_outputDetails *smithy.Schema
-
-var ExecutionTimedOutEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ExecutionTimedOutEventDetails",
-}, smithy.ShapeTypeStructure, 2)
-var ExecutionTimedOutEventDetails_error *smithy.Schema
-
-var ExecutionTimedOutEventDetails_cause *smithy.Schema
-
-var HistoryEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "HistoryEvent",
-}, smithy.ShapeTypeStructure, 41)
-var HistoryEvent_timestamp *smithy.Schema
-
-var HistoryEvent_type *smithy.Schema
-
-var HistoryEvent_id *smithy.Schema
-
-var HistoryEvent_previousEventId *smithy.Schema
-
-var HistoryEvent_activityFailedEventDetails *smithy.Schema
-
-var HistoryEvent_activityScheduleFailedEventDetails *smithy.Schema
-
-var HistoryEvent_activityScheduledEventDetails *smithy.Schema
-
-var HistoryEvent_activityStartedEventDetails *smithy.Schema
-
-var HistoryEvent_activitySucceededEventDetails *smithy.Schema
-
-var HistoryEvent_activityTimedOutEventDetails *smithy.Schema
-
-var HistoryEvent_taskFailedEventDetails *smithy.Schema
-
-var HistoryEvent_taskScheduledEventDetails *smithy.Schema
-
-var HistoryEvent_taskStartFailedEventDetails *smithy.Schema
-
-var HistoryEvent_taskStartedEventDetails *smithy.Schema
-
-var HistoryEvent_taskSubmitFailedEventDetails *smithy.Schema
-
-var HistoryEvent_taskSubmittedEventDetails *smithy.Schema
-
-var HistoryEvent_taskSucceededEventDetails *smithy.Schema
-
-var HistoryEvent_taskTimedOutEventDetails *smithy.Schema
-
-var HistoryEvent_executionFailedEventDetails *smithy.Schema
-
-var HistoryEvent_executionStartedEventDetails *smithy.Schema
-
-var HistoryEvent_executionSucceededEventDetails *smithy.Schema
-
-var HistoryEvent_executionAbortedEventDetails *smithy.Schema
-
-var HistoryEvent_executionTimedOutEventDetails *smithy.Schema
-
-var HistoryEvent_executionRedrivenEventDetails *smithy.Schema
-
-var HistoryEvent_mapStateStartedEventDetails *smithy.Schema
-
-var HistoryEvent_mapIterationStartedEventDetails *smithy.Schema
-
-var HistoryEvent_mapIterationSucceededEventDetails *smithy.Schema
-
-var HistoryEvent_mapIterationFailedEventDetails *smithy.Schema
-
-var HistoryEvent_mapIterationAbortedEventDetails *smithy.Schema
-
-var HistoryEvent_lambdaFunctionFailedEventDetails *smithy.Schema
-
-var HistoryEvent_lambdaFunctionScheduleFailedEventDetails *smithy.Schema
-
-var HistoryEvent_lambdaFunctionScheduledEventDetails *smithy.Schema
-
-var HistoryEvent_lambdaFunctionStartFailedEventDetails *smithy.Schema
-
-var HistoryEvent_lambdaFunctionSucceededEventDetails *smithy.Schema
-
-var HistoryEvent_lambdaFunctionTimedOutEventDetails *smithy.Schema
-
-var HistoryEvent_stateEnteredEventDetails *smithy.Schema
-
-var HistoryEvent_stateExitedEventDetails *smithy.Schema
-
-var HistoryEvent_mapRunStartedEventDetails *smithy.Schema
-
-var HistoryEvent_mapRunFailedEventDetails *smithy.Schema
-
-var HistoryEvent_mapRunRedrivenEventDetails *smithy.Schema
-
-var HistoryEvent_evaluationFailedEventDetails *smithy.Schema
-
-var HistoryEventExecutionDataDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "HistoryEventExecutionDataDetails",
-}, smithy.ShapeTypeStructure, 1)
-var HistoryEventExecutionDataDetails_truncated *smithy.Schema
-
-var _HistoryEventList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "HistoryEventList",
-}, smithy.ShapeTypeList, 1)
-var _HistoryEventList_member *smithy.Schema
-
-var HistoryEventType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "HistoryEventType",
-}, smithy.ShapeTypeEnum, 62)
-var HistoryEventType_ActivityFailed *smithy.Schema
-
-var HistoryEventType_ActivityScheduled *smithy.Schema
-
-var HistoryEventType_ActivityScheduleFailed *smithy.Schema
-
-var HistoryEventType_ActivityStarted *smithy.Schema
-
-var HistoryEventType_ActivitySucceeded *smithy.Schema
-
-var HistoryEventType_ActivityTimedOut *smithy.Schema
-
-var HistoryEventType_ChoiceStateEntered *smithy.Schema
-
-var HistoryEventType_ChoiceStateExited *smithy.Schema
-
-var HistoryEventType_ExecutionAborted *smithy.Schema
-
-var HistoryEventType_ExecutionFailed *smithy.Schema
-
-var HistoryEventType_ExecutionStarted *smithy.Schema
-
-var HistoryEventType_ExecutionSucceeded *smithy.Schema
-
-var HistoryEventType_ExecutionTimedOut *smithy.Schema
-
-var HistoryEventType_FailStateEntered *smithy.Schema
-
-var HistoryEventType_LambdaFunctionFailed *smithy.Schema
-
-var HistoryEventType_LambdaFunctionScheduled *smithy.Schema
-
-var HistoryEventType_LambdaFunctionScheduleFailed *smithy.Schema
-
-var HistoryEventType_LambdaFunctionStarted *smithy.Schema
-
-var HistoryEventType_LambdaFunctionStartFailed *smithy.Schema
-
-var HistoryEventType_LambdaFunctionSucceeded *smithy.Schema
-
-var HistoryEventType_LambdaFunctionTimedOut *smithy.Schema
-
-var HistoryEventType_MapIterationAborted *smithy.Schema
-
-var HistoryEventType_MapIterationFailed *smithy.Schema
-
-var HistoryEventType_MapIterationStarted *smithy.Schema
-
-var HistoryEventType_MapIterationSucceeded *smithy.Schema
-
-var HistoryEventType_MapStateAborted *smithy.Schema
-
-var HistoryEventType_MapStateEntered *smithy.Schema
-
-var HistoryEventType_MapStateExited *smithy.Schema
-
-var HistoryEventType_MapStateFailed *smithy.Schema
-
-var HistoryEventType_MapStateStarted *smithy.Schema
-
-var HistoryEventType_MapStateSucceeded *smithy.Schema
-
-var HistoryEventType_ParallelStateAborted *smithy.Schema
-
-var HistoryEventType_ParallelStateEntered *smithy.Schema
-
-var HistoryEventType_ParallelStateExited *smithy.Schema
-
-var HistoryEventType_ParallelStateFailed *smithy.Schema
-
-var HistoryEventType_ParallelStateStarted *smithy.Schema
-
-var HistoryEventType_ParallelStateSucceeded *smithy.Schema
-
-var HistoryEventType_PassStateEntered *smithy.Schema
-
-var HistoryEventType_PassStateExited *smithy.Schema
-
-var HistoryEventType_SucceedStateEntered *smithy.Schema
-
-var HistoryEventType_SucceedStateExited *smithy.Schema
-
-var HistoryEventType_TaskFailed *smithy.Schema
-
-var HistoryEventType_TaskScheduled *smithy.Schema
-
-var HistoryEventType_TaskStarted *smithy.Schema
-
-var HistoryEventType_TaskStartFailed *smithy.Schema
-
-var HistoryEventType_TaskStateAborted *smithy.Schema
-
-var HistoryEventType_TaskStateEntered *smithy.Schema
-
-var HistoryEventType_TaskStateExited *smithy.Schema
-
-var HistoryEventType_TaskSubmitFailed *smithy.Schema
-
-var HistoryEventType_TaskSubmitted *smithy.Schema
-
-var HistoryEventType_TaskSucceeded *smithy.Schema
-
-var HistoryEventType_TaskTimedOut *smithy.Schema
-
-var HistoryEventType_WaitStateAborted *smithy.Schema
-
-var HistoryEventType_WaitStateEntered *smithy.Schema
-
-var HistoryEventType_WaitStateExited *smithy.Schema
-
-var HistoryEventType_MapRunAborted *smithy.Schema
-
-var HistoryEventType_MapRunFailed *smithy.Schema
-
-var HistoryEventType_MapRunStarted *smithy.Schema
-
-var HistoryEventType_MapRunSucceeded *smithy.Schema
-
-var HistoryEventType_ExecutionRedriven *smithy.Schema
-
-var HistoryEventType_MapRunRedriven *smithy.Schema
-
-var HistoryEventType_EvaluationFailed *smithy.Schema
-
-var _HTTPBody = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "HTTPBody",
-}, smithy.ShapeTypeString, 0)
-
-var _HTTPHeaders = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "HTTPHeaders",
-}, smithy.ShapeTypeString, 0)
-
-var _HTTPMethod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "HTTPMethod",
-}, smithy.ShapeTypeString, 0)
-
-var _HTTPProtocol = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "HTTPProtocol",
-}, smithy.ShapeTypeString, 0)
-
-var _HTTPStatusCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "HTTPStatusCode",
-}, smithy.ShapeTypeString, 0)
-
-var _HTTPStatusMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "HTTPStatusMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _Identity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "Identity",
-}, smithy.ShapeTypeString, 0)
-
-var IncludedData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "IncludedData",
-}, smithy.ShapeTypeEnum, 2)
-var IncludedData_ALL_DATA *smithy.Schema
-
-var IncludedData_METADATA_ONLY *smithy.Schema
-
-var _includedDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "includedDetails",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _IncludeExecutionData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "IncludeExecutionData",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _IncludeExecutionDataGetExecutionHistory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "IncludeExecutionDataGetExecutionHistory",
-}, smithy.ShapeTypeBoolean, 0)
-
-var InspectionData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "InspectionData",
-}, smithy.ShapeTypeStructure, 18, &smithytraits.Sensitive{})
-var InspectionData_input *smithy.Schema
-
-var InspectionData_afterArguments *smithy.Schema
-
-var InspectionData_afterInputPath *smithy.Schema
-
-var InspectionData_afterParameters *smithy.Schema
-
-var InspectionData_result *smithy.Schema
-
-var InspectionData_afterResultSelector *smithy.Schema
-
-var InspectionData_afterResultPath *smithy.Schema
-
-var InspectionData_request *smithy.Schema
-
-var InspectionData_response *smithy.Schema
-
-var InspectionData_variables *smithy.Schema
-
-var InspectionData_errorDetails *smithy.Schema
-
-var InspectionData_afterItemsPath *smithy.Schema
-
-var InspectionData_afterItemSelector *smithy.Schema
-
-var InspectionData_afterItemBatcher *smithy.Schema
-
-var InspectionData_afterItemsPointer *smithy.Schema
-
-var InspectionData_toleratedFailureCount *smithy.Schema
-
-var InspectionData_toleratedFailurePercentage *smithy.Schema
-
-var InspectionData_maxConcurrency *smithy.Schema
-
-var InspectionDataRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "InspectionDataRequest",
-}, smithy.ShapeTypeStructure, 5)
-var InspectionDataRequest_protocol *smithy.Schema
-
-var InspectionDataRequest_method *smithy.Schema
-
-var InspectionDataRequest_url *smithy.Schema
-
-var InspectionDataRequest_headers *smithy.Schema
-
-var InspectionDataRequest_body *smithy.Schema
-
-var InspectionDataResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "InspectionDataResponse",
-}, smithy.ShapeTypeStructure, 5)
-var InspectionDataResponse_protocol *smithy.Schema
-
-var InspectionDataResponse_statusCode *smithy.Schema
-
-var InspectionDataResponse_statusMessage *smithy.Schema
-
-var InspectionDataResponse_headers *smithy.Schema
-
-var InspectionDataResponse_body *smithy.Schema
-
-var InspectionErrorDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "InspectionErrorDetails",
-}, smithy.ShapeTypeStructure, 3)
-var InspectionErrorDetails_catchIndex *smithy.Schema
-
-var InspectionErrorDetails_retryIndex *smithy.Schema
-
-var InspectionErrorDetails_retryBackoffIntervalSeconds *smithy.Schema
-
-var InspectionLevel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "InspectionLevel",
-}, smithy.ShapeTypeEnum, 3)
-var InspectionLevel_INFO *smithy.Schema
-
-var InspectionLevel_DEBUG *smithy.Schema
-
-var InspectionLevel_TRACE *smithy.Schema
-
-var _InspectionMaxConcurrency = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "InspectionMaxConcurrency",
-}, smithy.ShapeTypeInteger, 0, &smithytraits.Sensitive{})
-
-var _InspectionToleratedFailureCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "InspectionToleratedFailureCount",
-}, smithy.ShapeTypeInteger, 0, &smithytraits.Sensitive{})
-
-var _InspectionToleratedFailurePercentage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "InspectionToleratedFailurePercentage",
-}, smithy.ShapeTypeFloat, 0, &smithytraits.Sensitive{})
-
-var InvalidArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "InvalidArn",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidArn_message *smithy.Schema
-
-var InvalidDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "InvalidDefinition",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidDefinition_message *smithy.Schema
-
-var InvalidEncryptionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "InvalidEncryptionConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidEncryptionConfiguration_message *smithy.Schema
-
-var InvalidExecutionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "InvalidExecutionInput",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidExecutionInput_message *smithy.Schema
-
-var InvalidLoggingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "InvalidLoggingConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidLoggingConfiguration_message *smithy.Schema
-
-var InvalidName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "InvalidName",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidName_message *smithy.Schema
-
-var InvalidOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "InvalidOutput",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidOutput_message *smithy.Schema
-
-var InvalidToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "InvalidToken",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidToken_message *smithy.Schema
-
-var InvalidTracingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "InvalidTracingConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidTracingConfiguration_message *smithy.Schema
-
-var KmsAccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "KmsAccessDeniedException",
-}, smithy.ShapeTypeStructure, 1)
-var KmsAccessDeniedException_message *smithy.Schema
-
-var _KmsDataKeyReusePeriodSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "KmsDataKeyReusePeriodSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var KmsInvalidStateException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "KmsInvalidStateException",
-}, smithy.ShapeTypeStructure, 2)
-var KmsInvalidStateException_kmsKeyState *smithy.Schema
-
-var KmsInvalidStateException_message *smithy.Schema
-
-var _KmsKeyId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "KmsKeyId",
-}, smithy.ShapeTypeString, 0)
-
-var KmsKeyState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "KmsKeyState",
-}, smithy.ShapeTypeEnum, 5)
-var KmsKeyState_DISABLED *smithy.Schema
-
-var KmsKeyState_PENDING_DELETION *smithy.Schema
-
-var KmsKeyState_PENDING_IMPORT *smithy.Schema
-
-var KmsKeyState_UNAVAILABLE *smithy.Schema
-
-var KmsKeyState_CREATING *smithy.Schema
-
-var KmsThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "KmsThrottlingException",
-}, smithy.ShapeTypeStructure, 1)
-var KmsThrottlingException_message *smithy.Schema
-
-var LambdaFunctionFailedEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "LambdaFunctionFailedEventDetails",
-}, smithy.ShapeTypeStructure, 2)
-var LambdaFunctionFailedEventDetails_error *smithy.Schema
-
-var LambdaFunctionFailedEventDetails_cause *smithy.Schema
-
-var LambdaFunctionScheduledEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "LambdaFunctionScheduledEventDetails",
-}, smithy.ShapeTypeStructure, 5)
-var LambdaFunctionScheduledEventDetails_resource *smithy.Schema
-
-var LambdaFunctionScheduledEventDetails_input *smithy.Schema
-
-var LambdaFunctionScheduledEventDetails_inputDetails *smithy.Schema
-
-var LambdaFunctionScheduledEventDetails_timeoutInSeconds *smithy.Schema
-
-var LambdaFunctionScheduledEventDetails_taskCredentials *smithy.Schema
-
-var LambdaFunctionScheduleFailedEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "LambdaFunctionScheduleFailedEventDetails",
-}, smithy.ShapeTypeStructure, 2)
-var LambdaFunctionScheduleFailedEventDetails_error *smithy.Schema
-
-var LambdaFunctionScheduleFailedEventDetails_cause *smithy.Schema
-
-var LambdaFunctionStartFailedEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "LambdaFunctionStartFailedEventDetails",
-}, smithy.ShapeTypeStructure, 2)
-var LambdaFunctionStartFailedEventDetails_error *smithy.Schema
-
-var LambdaFunctionStartFailedEventDetails_cause *smithy.Schema
-
-var LambdaFunctionSucceededEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "LambdaFunctionSucceededEventDetails",
-}, smithy.ShapeTypeStructure, 2)
-var LambdaFunctionSucceededEventDetails_output *smithy.Schema
-
-var LambdaFunctionSucceededEventDetails_outputDetails *smithy.Schema
-
-var LambdaFunctionTimedOutEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "LambdaFunctionTimedOutEventDetails",
-}, smithy.ShapeTypeStructure, 2)
-var LambdaFunctionTimedOutEventDetails_error *smithy.Schema
-
-var LambdaFunctionTimedOutEventDetails_cause *smithy.Schema
-
-var _ListExecutionsPageToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ListExecutionsPageToken",
-}, smithy.ShapeTypeString, 0)
-
-var LogDestination = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "LogDestination",
-}, smithy.ShapeTypeStructure, 1)
-var LogDestination_cloudWatchLogsLogGroup *smithy.Schema
-
-var _LogDestinationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "LogDestinationList",
-}, smithy.ShapeTypeList, 1)
-var _LogDestinationList_member *smithy.Schema
-
-var LoggingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "LoggingConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var LoggingConfiguration_level *smithy.Schema
-
-var LoggingConfiguration_includeExecutionData *smithy.Schema
-
-var LoggingConfiguration_destinations *smithy.Schema
-
-var LogLevel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "LogLevel",
-}, smithy.ShapeTypeEnum, 4)
-var LogLevel_ALL *smithy.Schema
-
-var LogLevel_ERROR *smithy.Schema
-
-var LogLevel_FATAL *smithy.Schema
-
-var LogLevel_OFF *smithy.Schema
-
-var _LongArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "LongArn",
-}, smithy.ShapeTypeString, 0)
-
-var _LongObject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "LongObject",
-}, smithy.ShapeTypeLong, 0)
-
-var MapIterationEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "MapIterationEventDetails",
-}, smithy.ShapeTypeStructure, 2)
-var MapIterationEventDetails_name *smithy.Schema
-
-var MapIterationEventDetails_index *smithy.Schema
-
-var _MapIterationFailureCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "MapIterationFailureCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var MapRunExecutionCounts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "MapRunExecutionCounts",
-}, smithy.ShapeTypeStructure, 10)
-var MapRunExecutionCounts_pending *smithy.Schema
-
-var MapRunExecutionCounts_running *smithy.Schema
-
-var MapRunExecutionCounts_succeeded *smithy.Schema
-
-var MapRunExecutionCounts_failed *smithy.Schema
-
-var MapRunExecutionCounts_timedOut *smithy.Schema
-
-var MapRunExecutionCounts_aborted *smithy.Schema
-
-var MapRunExecutionCounts_total *smithy.Schema
-
-var MapRunExecutionCounts_resultsWritten *smithy.Schema
-
-var MapRunExecutionCounts_failuresNotRedrivable *smithy.Schema
-
-var MapRunExecutionCounts_pendingRedrive *smithy.Schema
-
-var MapRunFailedEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "MapRunFailedEventDetails",
-}, smithy.ShapeTypeStructure, 2)
-var MapRunFailedEventDetails_error *smithy.Schema
-
-var MapRunFailedEventDetails_cause *smithy.Schema
-
-var MapRunItemCounts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "MapRunItemCounts",
-}, smithy.ShapeTypeStructure, 10)
-var MapRunItemCounts_pending *smithy.Schema
-
-var MapRunItemCounts_running *smithy.Schema
-
-var MapRunItemCounts_succeeded *smithy.Schema
-
-var MapRunItemCounts_failed *smithy.Schema
-
-var MapRunItemCounts_timedOut *smithy.Schema
-
-var MapRunItemCounts_aborted *smithy.Schema
-
-var MapRunItemCounts_total *smithy.Schema
-
-var MapRunItemCounts_resultsWritten *smithy.Schema
-
-var MapRunItemCounts_failuresNotRedrivable *smithy.Schema
-
-var MapRunItemCounts_pendingRedrive *smithy.Schema
-
-var _MapRunLabel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "MapRunLabel",
-}, smithy.ShapeTypeString, 0)
-
-var _MapRunList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "MapRunList",
-}, smithy.ShapeTypeList, 1)
-var _MapRunList_member *smithy.Schema
-
-var MapRunListItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "MapRunListItem",
-}, smithy.ShapeTypeStructure, 5)
-var MapRunListItem_executionArn *smithy.Schema
-
-var MapRunListItem_mapRunArn *smithy.Schema
-
-var MapRunListItem_stateMachineArn *smithy.Schema
-
-var MapRunListItem_startDate *smithy.Schema
-
-var MapRunListItem_stopDate *smithy.Schema
-
-var MapRunRedrivenEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "MapRunRedrivenEventDetails",
-}, smithy.ShapeTypeStructure, 2)
-var MapRunRedrivenEventDetails_mapRunArn *smithy.Schema
-
-var MapRunRedrivenEventDetails_redriveCount *smithy.Schema
-
-var MapRunStartedEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "MapRunStartedEventDetails",
-}, smithy.ShapeTypeStructure, 1)
-var MapRunStartedEventDetails_mapRunArn *smithy.Schema
-
-var MapRunStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "MapRunStatus",
-}, smithy.ShapeTypeEnum, 4)
-var MapRunStatus_RUNNING *smithy.Schema
-
-var MapRunStatus_SUCCEEDED *smithy.Schema
-
-var MapRunStatus_FAILED *smithy.Schema
-
-var MapRunStatus_ABORTED *smithy.Schema
-
-var MapStateStartedEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "MapStateStartedEventDetails",
-}, smithy.ShapeTypeStructure, 1)
-var MapStateStartedEventDetails_length *smithy.Schema
-
-var _MaxConcurrency = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "MaxConcurrency",
-}, smithy.ShapeTypeInteger, 0)
-
-var MissingRequiredParameter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "MissingRequiredParameter",
-}, smithy.ShapeTypeStructure, 1)
-var MissingRequiredParameter_message *smithy.Schema
-
-var MockErrorOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "MockErrorOutput",
-}, smithy.ShapeTypeStructure, 2)
-var MockErrorOutput_error *smithy.Schema
-
-var MockErrorOutput_cause *smithy.Schema
-
-var MockInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "MockInput",
-}, smithy.ShapeTypeStructure, 3)
-var MockInput_result *smithy.Schema
-
-var MockInput_errorOutput *smithy.Schema
-
-var MockInput_fieldValidationMode *smithy.Schema
-
-var MockResponseValidationMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "MockResponseValidationMode",
-}, smithy.ShapeTypeEnum, 3)
-var MockResponseValidationMode_STRICT *smithy.Schema
-
-var MockResponseValidationMode_PRESENT *smithy.Schema
-
-var MockResponseValidationMode_NONE *smithy.Schema
-
-var _Name = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "Name",
-}, smithy.ShapeTypeString, 0)
-
-var _PageSize = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "PageSize",
-}, smithy.ShapeTypeInteger, 0)
-
-var _PageToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "PageToken",
-}, smithy.ShapeTypeString, 0)
-
-var _Publish = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "Publish",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _RedriveCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "RedriveCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var ResourceNotFound = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ResourceNotFound",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFound_message *smithy.Schema
-
-var ResourceNotFound_resourceName *smithy.Schema
-
-var _RetrierRetryCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "RetrierRetryCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var _RetryBackoffIntervalSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "RetryBackoffIntervalSeconds",
-}, smithy.ShapeTypeInteger, 0, &smithytraits.Sensitive{})
-
-var _RevealSecrets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "RevealSecrets",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _ReverseOrder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ReverseOrder",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _RevisionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "RevisionId",
-}, smithy.ShapeTypeString, 0)
-
-var _RoutingConfigurationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "RoutingConfigurationList",
-}, smithy.ShapeTypeList, 1)
-var _RoutingConfigurationList_member *smithy.Schema
-
-var RoutingConfigurationListItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "RoutingConfigurationListItem",
-}, smithy.ShapeTypeStructure, 2)
-var RoutingConfigurationListItem_stateMachineVersionArn *smithy.Schema
-
-var RoutingConfigurationListItem_weight *smithy.Schema
-
-var _SensitiveCause = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "SensitiveCause",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _SensitiveData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "SensitiveData",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _SensitiveDataJobInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "SensitiveDataJobInput",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _SensitiveError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "SensitiveError",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_message *smithy.Schema
-
-var StateEnteredEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "StateEnteredEventDetails",
-}, smithy.ShapeTypeStructure, 3)
-var StateEnteredEventDetails_name *smithy.Schema
-
-var StateEnteredEventDetails_input *smithy.Schema
-
-var StateEnteredEventDetails_inputDetails *smithy.Schema
-
-var StateExitedEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "StateExitedEventDetails",
-}, smithy.ShapeTypeStructure, 5)
-var StateExitedEventDetails_name *smithy.Schema
-
-var StateExitedEventDetails_output *smithy.Schema
-
-var StateExitedEventDetails_outputDetails *smithy.Schema
-
-var StateExitedEventDetails_assignedVariables *smithy.Schema
-
-var StateExitedEventDetails_assignedVariablesDetails *smithy.Schema
-
-var _StateMachineAliasList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "StateMachineAliasList",
-}, smithy.ShapeTypeList, 1)
-var _StateMachineAliasList_member *smithy.Schema
-
-var StateMachineAliasListItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "StateMachineAliasListItem",
-}, smithy.ShapeTypeStructure, 2)
-var StateMachineAliasListItem_stateMachineAliasArn *smithy.Schema
-
-var StateMachineAliasListItem_creationDate *smithy.Schema
-
-var StateMachineAlreadyExists = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "StateMachineAlreadyExists",
-}, smithy.ShapeTypeStructure, 1)
-var StateMachineAlreadyExists_message *smithy.Schema
-
-var StateMachineDeleting = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "StateMachineDeleting",
-}, smithy.ShapeTypeStructure, 1)
-var StateMachineDeleting_message *smithy.Schema
-
-var StateMachineDoesNotExist = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "StateMachineDoesNotExist",
-}, smithy.ShapeTypeStructure, 1)
-var StateMachineDoesNotExist_message *smithy.Schema
-
-var StateMachineLimitExceeded = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "StateMachineLimitExceeded",
-}, smithy.ShapeTypeStructure, 1)
-var StateMachineLimitExceeded_message *smithy.Schema
-
-var _StateMachineList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "StateMachineList",
-}, smithy.ShapeTypeList, 1)
-var _StateMachineList_member *smithy.Schema
-
-var StateMachineListItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "StateMachineListItem",
-}, smithy.ShapeTypeStructure, 4)
-var StateMachineListItem_stateMachineArn *smithy.Schema
-
-var StateMachineListItem_name *smithy.Schema
-
-var StateMachineListItem_type *smithy.Schema
-
-var StateMachineListItem_creationDate *smithy.Schema
-
-var StateMachineStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "StateMachineStatus",
-}, smithy.ShapeTypeEnum, 2)
-var StateMachineStatus_ACTIVE *smithy.Schema
-
-var StateMachineStatus_DELETING *smithy.Schema
-
-var StateMachineType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "StateMachineType",
-}, smithy.ShapeTypeEnum, 2)
-var StateMachineType_STANDARD *smithy.Schema
-
-var StateMachineType_EXPRESS *smithy.Schema
-
-var StateMachineTypeNotSupported = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "StateMachineTypeNotSupported",
-}, smithy.ShapeTypeStructure, 1)
-var StateMachineTypeNotSupported_message *smithy.Schema
-
-var _StateMachineVersionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "StateMachineVersionList",
-}, smithy.ShapeTypeList, 1)
-var _StateMachineVersionList_member *smithy.Schema
-
-var StateMachineVersionListItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "StateMachineVersionListItem",
-}, smithy.ShapeTypeStructure, 2)
-var StateMachineVersionListItem_stateMachineVersionArn *smithy.Schema
-
-var StateMachineVersionListItem_creationDate *smithy.Schema
-
-var _StateName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "StateName",
-}, smithy.ShapeTypeString, 0)
-
-var SyncExecutionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "SyncExecutionStatus",
-}, smithy.ShapeTypeEnum, 3)
-var SyncExecutionStatus_SUCCEEDED *smithy.Schema
-
-var SyncExecutionStatus_FAILED *smithy.Schema
-
-var SyncExecutionStatus_TIMED_OUT *smithy.Schema
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_key *smithy.Schema
-
-var Tag_value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var TaskCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "TaskCredentials",
-}, smithy.ShapeTypeStructure, 1)
-var TaskCredentials_roleArn *smithy.Schema
-
-var TaskDoesNotExist = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "TaskDoesNotExist",
-}, smithy.ShapeTypeStructure, 1)
-var TaskDoesNotExist_message *smithy.Schema
-
-var TaskFailedEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "TaskFailedEventDetails",
-}, smithy.ShapeTypeStructure, 4)
-var TaskFailedEventDetails_resourceType *smithy.Schema
-
-var TaskFailedEventDetails_resource *smithy.Schema
-
-var TaskFailedEventDetails_error *smithy.Schema
-
-var TaskFailedEventDetails_cause *smithy.Schema
-
-var TaskScheduledEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "TaskScheduledEventDetails",
-}, smithy.ShapeTypeStructure, 7)
-var TaskScheduledEventDetails_resourceType *smithy.Schema
-
-var TaskScheduledEventDetails_resource *smithy.Schema
-
-var TaskScheduledEventDetails_region *smithy.Schema
-
-var TaskScheduledEventDetails_parameters *smithy.Schema
-
-var TaskScheduledEventDetails_timeoutInSeconds *smithy.Schema
-
-var TaskScheduledEventDetails_heartbeatInSeconds *smithy.Schema
-
-var TaskScheduledEventDetails_taskCredentials *smithy.Schema
-
-var TaskStartedEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "TaskStartedEventDetails",
-}, smithy.ShapeTypeStructure, 2)
-var TaskStartedEventDetails_resourceType *smithy.Schema
-
-var TaskStartedEventDetails_resource *smithy.Schema
-
-var TaskStartFailedEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "TaskStartFailedEventDetails",
-}, smithy.ShapeTypeStructure, 4)
-var TaskStartFailedEventDetails_resourceType *smithy.Schema
-
-var TaskStartFailedEventDetails_resource *smithy.Schema
-
-var TaskStartFailedEventDetails_error *smithy.Schema
-
-var TaskStartFailedEventDetails_cause *smithy.Schema
-
-var TaskSubmitFailedEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "TaskSubmitFailedEventDetails",
-}, smithy.ShapeTypeStructure, 4)
-var TaskSubmitFailedEventDetails_resourceType *smithy.Schema
-
-var TaskSubmitFailedEventDetails_resource *smithy.Schema
-
-var TaskSubmitFailedEventDetails_error *smithy.Schema
-
-var TaskSubmitFailedEventDetails_cause *smithy.Schema
-
-var TaskSubmittedEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "TaskSubmittedEventDetails",
-}, smithy.ShapeTypeStructure, 4)
-var TaskSubmittedEventDetails_resourceType *smithy.Schema
-
-var TaskSubmittedEventDetails_resource *smithy.Schema
-
-var TaskSubmittedEventDetails_output *smithy.Schema
-
-var TaskSubmittedEventDetails_outputDetails *smithy.Schema
-
-var TaskSucceededEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "TaskSucceededEventDetails",
-}, smithy.ShapeTypeStructure, 4)
-var TaskSucceededEventDetails_resourceType *smithy.Schema
-
-var TaskSucceededEventDetails_resource *smithy.Schema
-
-var TaskSucceededEventDetails_output *smithy.Schema
-
-var TaskSucceededEventDetails_outputDetails *smithy.Schema
-
-var TaskTimedOut = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "TaskTimedOut",
-}, smithy.ShapeTypeStructure, 1)
-var TaskTimedOut_message *smithy.Schema
-
-var TaskTimedOutEventDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "TaskTimedOutEventDetails",
-}, smithy.ShapeTypeStructure, 4)
-var TaskTimedOutEventDetails_resourceType *smithy.Schema
-
-var TaskTimedOutEventDetails_resource *smithy.Schema
-
-var TaskTimedOutEventDetails_error *smithy.Schema
-
-var TaskTimedOutEventDetails_cause *smithy.Schema
-
-var _TaskToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "TaskToken",
-}, smithy.ShapeTypeString, 0)
-
-var TestExecutionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "TestExecutionStatus",
-}, smithy.ShapeTypeEnum, 4)
-var TestExecutionStatus_SUCCEEDED *smithy.Schema
-
-var TestExecutionStatus_FAILED *smithy.Schema
-
-var TestExecutionStatus_RETRIABLE *smithy.Schema
-
-var TestExecutionStatus_CAUGHT_ERROR *smithy.Schema
-
-var TestStateConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "TestStateConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var TestStateConfiguration_retrierRetryCount *smithy.Schema
-
-var TestStateConfiguration_errorCausedByState *smithy.Schema
-
-var TestStateConfiguration_mapIterationFailureCount *smithy.Schema
-
-var TestStateConfiguration_mapItemReaderData *smithy.Schema
-
-var _TestStateStateName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "TestStateStateName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _TimeoutInSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "TimeoutInSeconds",
-}, smithy.ShapeTypeLong, 0)
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _ToleratedFailureCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ToleratedFailureCount",
-}, smithy.ShapeTypeLong, 0)
-
-var _ToleratedFailurePercentage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ToleratedFailurePercentage",
-}, smithy.ShapeTypeFloat, 0)
-
-var TooManyTags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "TooManyTags",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 400})
-var TooManyTags_message *smithy.Schema
-
-var TooManyTags_resourceName *smithy.Schema
-
-var _TraceHeader = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "TraceHeader",
-}, smithy.ShapeTypeString, 0)
-
-var TracingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "TracingConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var TracingConfiguration_enabled *smithy.Schema
-
-var _truncated = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "truncated",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _UnsignedInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "UnsignedInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var _UnsignedLong = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "UnsignedLong",
-}, smithy.ShapeTypeLong, 0)
-
-var _URL = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "URL",
-}, smithy.ShapeTypeString, 0)
-
-var _ValidateStateMachineDefinitionCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ValidateStateMachineDefinitionCode",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ValidateStateMachineDefinitionDiagnostic = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ValidateStateMachineDefinitionDiagnostic",
-}, smithy.ShapeTypeStructure, 4)
-var ValidateStateMachineDefinitionDiagnostic_severity *smithy.Schema
-
-var ValidateStateMachineDefinitionDiagnostic_code *smithy.Schema
-
-var ValidateStateMachineDefinitionDiagnostic_message *smithy.Schema
-
-var ValidateStateMachineDefinitionDiagnostic_location *smithy.Schema
-
-var _ValidateStateMachineDefinitionDiagnosticList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ValidateStateMachineDefinitionDiagnosticList",
-}, smithy.ShapeTypeList, 1)
-var _ValidateStateMachineDefinitionDiagnosticList_member *smithy.Schema
-
-var _ValidateStateMachineDefinitionLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ValidateStateMachineDefinitionLocation",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _ValidateStateMachineDefinitionMaxResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ValidateStateMachineDefinitionMaxResult",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ValidateStateMachineDefinitionMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ValidateStateMachineDefinitionMessage",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ValidateStateMachineDefinitionResultCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ValidateStateMachineDefinitionResultCode",
-}, smithy.ShapeTypeEnum, 2)
-var ValidateStateMachineDefinitionResultCode_OK *smithy.Schema
-
-var ValidateStateMachineDefinitionResultCode_FAIL *smithy.Schema
-
-var ValidateStateMachineDefinitionSeverity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ValidateStateMachineDefinitionSeverity",
-}, smithy.ShapeTypeEnum, 2)
-var ValidateStateMachineDefinitionSeverity_ERROR *smithy.Schema
-
-var ValidateStateMachineDefinitionSeverity_WARNING *smithy.Schema
-
-var _ValidateStateMachineDefinitionTruncated = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ValidateStateMachineDefinitionTruncated",
-}, smithy.ShapeTypeBoolean, 0)
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 400})
-var ValidationException_message *smithy.Schema
-
-var ValidationException_reason *smithy.Schema
-
-var ValidationExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ValidationExceptionReason",
-}, smithy.ShapeTypeEnum, 4)
-var ValidationExceptionReason_API_DOES_NOT_SUPPORT_LABELED_ARNS *smithy.Schema
-
-var ValidationExceptionReason_MISSING_REQUIRED_PARAMETER *smithy.Schema
-
-var ValidationExceptionReason_CANNOT_UPDATE_COMPLETED_MAP_RUN *smithy.Schema
-
-var ValidationExceptionReason_INVALID_ROUTING_CONFIGURATION *smithy.Schema
-
-var _VariableName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "VariableName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _VariableNameList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "VariableNameList",
-}, smithy.ShapeTypeList, 1)
-var _VariableNameList_member *smithy.Schema
-
-var _VariableReferences = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "VariableReferences",
-}, smithy.ShapeTypeMap, 2, &smithytraits.Sensitive{})
-var _VariableReferences_key *smithy.Schema
-
-var _VariableReferences_value *smithy.Schema
-
-var _VariableValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "VariableValue",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _VersionDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "VersionDescription",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _VersionWeight = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "VersionWeight",
-}, smithy.ShapeTypeInteger, 0)
-
-var CreateActivityInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "CreateActivityInput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateActivityInput_name *smithy.Schema
-
-var CreateActivityInput_tags *smithy.Schema
-
-var CreateActivityInput_encryptionConfiguration *smithy.Schema
-
-var CreateActivityOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "CreateActivityOutput",
-}, smithy.ShapeTypeStructure, 2)
-var CreateActivityOutput_activityArn *smithy.Schema
-
-var CreateActivityOutput_creationDate *smithy.Schema
-
-var CreateStateMachineAliasInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "CreateStateMachineAliasInput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateStateMachineAliasInput_description *smithy.Schema
-
-var CreateStateMachineAliasInput_name *smithy.Schema
-
-var CreateStateMachineAliasInput_routingConfiguration *smithy.Schema
-
-var CreateStateMachineAliasOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "CreateStateMachineAliasOutput",
-}, smithy.ShapeTypeStructure, 2)
-var CreateStateMachineAliasOutput_stateMachineAliasArn *smithy.Schema
-
-var CreateStateMachineAliasOutput_creationDate *smithy.Schema
-
-var CreateStateMachineInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "CreateStateMachineInput",
-}, smithy.ShapeTypeStructure, 10)
-var CreateStateMachineInput_name *smithy.Schema
-
-var CreateStateMachineInput_definition *smithy.Schema
-
-var CreateStateMachineInput_roleArn *smithy.Schema
-
-var CreateStateMachineInput_type *smithy.Schema
-
-var CreateStateMachineInput_loggingConfiguration *smithy.Schema
-
-var CreateStateMachineInput_tags *smithy.Schema
-
-var CreateStateMachineInput_tracingConfiguration *smithy.Schema
-
-var CreateStateMachineInput_publish *smithy.Schema
-
-var CreateStateMachineInput_versionDescription *smithy.Schema
-
-var CreateStateMachineInput_encryptionConfiguration *smithy.Schema
-
-var CreateStateMachineOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "CreateStateMachineOutput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateStateMachineOutput_stateMachineArn *smithy.Schema
-
-var CreateStateMachineOutput_creationDate *smithy.Schema
-
-var CreateStateMachineOutput_stateMachineVersionArn *smithy.Schema
-
-var DeleteActivityInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "DeleteActivityInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteActivityInput_activityArn *smithy.Schema
-
-var DeleteActivityOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "DeleteActivityOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteStateMachineAliasInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "DeleteStateMachineAliasInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteStateMachineAliasInput_stateMachineAliasArn *smithy.Schema
-
-var DeleteStateMachineAliasOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "DeleteStateMachineAliasOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteStateMachineInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "DeleteStateMachineInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteStateMachineInput_stateMachineArn *smithy.Schema
-
-var DeleteStateMachineOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "DeleteStateMachineOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteStateMachineVersionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "DeleteStateMachineVersionInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteStateMachineVersionInput_stateMachineVersionArn *smithy.Schema
-
-var DeleteStateMachineVersionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "DeleteStateMachineVersionOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DescribeActivityInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "DescribeActivityInput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeActivityInput_activityArn *smithy.Schema
-
-var DescribeActivityOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "DescribeActivityOutput",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeActivityOutput_activityArn *smithy.Schema
-
-var DescribeActivityOutput_name *smithy.Schema
-
-var DescribeActivityOutput_creationDate *smithy.Schema
-
-var DescribeActivityOutput_encryptionConfiguration *smithy.Schema
-
-var DescribeExecutionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "DescribeExecutionInput",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeExecutionInput_executionArn *smithy.Schema
-
-var DescribeExecutionInput_includedData *smithy.Schema
-
-var DescribeExecutionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "DescribeExecutionOutput",
-}, smithy.ShapeTypeStructure, 20)
-var DescribeExecutionOutput_executionArn *smithy.Schema
-
-var DescribeExecutionOutput_stateMachineArn *smithy.Schema
-
-var DescribeExecutionOutput_name *smithy.Schema
-
-var DescribeExecutionOutput_status *smithy.Schema
-
-var DescribeExecutionOutput_startDate *smithy.Schema
-
-var DescribeExecutionOutput_stopDate *smithy.Schema
-
-var DescribeExecutionOutput_input *smithy.Schema
-
-var DescribeExecutionOutput_inputDetails *smithy.Schema
-
-var DescribeExecutionOutput_output *smithy.Schema
-
-var DescribeExecutionOutput_outputDetails *smithy.Schema
-
-var DescribeExecutionOutput_traceHeader *smithy.Schema
-
-var DescribeExecutionOutput_mapRunArn *smithy.Schema
-
-var DescribeExecutionOutput_error *smithy.Schema
-
-var DescribeExecutionOutput_cause *smithy.Schema
-
-var DescribeExecutionOutput_stateMachineVersionArn *smithy.Schema
-
-var DescribeExecutionOutput_stateMachineAliasArn *smithy.Schema
-
-var DescribeExecutionOutput_redriveCount *smithy.Schema
-
-var DescribeExecutionOutput_redriveDate *smithy.Schema
-
-var DescribeExecutionOutput_redriveStatus *smithy.Schema
-
-var DescribeExecutionOutput_redriveStatusReason *smithy.Schema
-
-var DescribeMapRunInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "DescribeMapRunInput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeMapRunInput_mapRunArn *smithy.Schema
-
-var DescribeMapRunOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "DescribeMapRunOutput",
-}, smithy.ShapeTypeStructure, 12)
-var DescribeMapRunOutput_mapRunArn *smithy.Schema
-
-var DescribeMapRunOutput_executionArn *smithy.Schema
-
-var DescribeMapRunOutput_status *smithy.Schema
-
-var DescribeMapRunOutput_startDate *smithy.Schema
-
-var DescribeMapRunOutput_stopDate *smithy.Schema
-
-var DescribeMapRunOutput_maxConcurrency *smithy.Schema
-
-var DescribeMapRunOutput_toleratedFailurePercentage *smithy.Schema
-
-var DescribeMapRunOutput_toleratedFailureCount *smithy.Schema
-
-var DescribeMapRunOutput_itemCounts *smithy.Schema
-
-var DescribeMapRunOutput_executionCounts *smithy.Schema
-
-var DescribeMapRunOutput_redriveCount *smithy.Schema
-
-var DescribeMapRunOutput_redriveDate *smithy.Schema
-
-var DescribeStateMachineAliasInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "DescribeStateMachineAliasInput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeStateMachineAliasInput_stateMachineAliasArn *smithy.Schema
-
-var DescribeStateMachineAliasOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "DescribeStateMachineAliasOutput",
-}, smithy.ShapeTypeStructure, 6)
-var DescribeStateMachineAliasOutput_stateMachineAliasArn *smithy.Schema
-
-var DescribeStateMachineAliasOutput_name *smithy.Schema
-
-var DescribeStateMachineAliasOutput_description *smithy.Schema
-
-var DescribeStateMachineAliasOutput_routingConfiguration *smithy.Schema
-
-var DescribeStateMachineAliasOutput_creationDate *smithy.Schema
-
-var DescribeStateMachineAliasOutput_updateDate *smithy.Schema
-
-var DescribeStateMachineForExecutionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "DescribeStateMachineForExecutionInput",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeStateMachineForExecutionInput_executionArn *smithy.Schema
-
-var DescribeStateMachineForExecutionInput_includedData *smithy.Schema
-
-var DescribeStateMachineForExecutionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "DescribeStateMachineForExecutionOutput",
-}, smithy.ShapeTypeStructure, 12)
-var DescribeStateMachineForExecutionOutput_stateMachineArn *smithy.Schema
-
-var DescribeStateMachineForExecutionOutput_name *smithy.Schema
-
-var DescribeStateMachineForExecutionOutput_definition *smithy.Schema
-
-var DescribeStateMachineForExecutionOutput_roleArn *smithy.Schema
-
-var DescribeStateMachineForExecutionOutput_updateDate *smithy.Schema
-
-var DescribeStateMachineForExecutionOutput_loggingConfiguration *smithy.Schema
-
-var DescribeStateMachineForExecutionOutput_tracingConfiguration *smithy.Schema
-
-var DescribeStateMachineForExecutionOutput_mapRunArn *smithy.Schema
-
-var DescribeStateMachineForExecutionOutput_label *smithy.Schema
-
-var DescribeStateMachineForExecutionOutput_revisionId *smithy.Schema
-
-var DescribeStateMachineForExecutionOutput_encryptionConfiguration *smithy.Schema
-
-var DescribeStateMachineForExecutionOutput_variableReferences *smithy.Schema
-
-var DescribeStateMachineInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "DescribeStateMachineInput",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeStateMachineInput_stateMachineArn *smithy.Schema
-
-var DescribeStateMachineInput_includedData *smithy.Schema
-
-var DescribeStateMachineOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "DescribeStateMachineOutput",
-}, smithy.ShapeTypeStructure, 14)
-var DescribeStateMachineOutput_stateMachineArn *smithy.Schema
-
-var DescribeStateMachineOutput_name *smithy.Schema
-
-var DescribeStateMachineOutput_status *smithy.Schema
-
-var DescribeStateMachineOutput_definition *smithy.Schema
-
-var DescribeStateMachineOutput_roleArn *smithy.Schema
-
-var DescribeStateMachineOutput_type *smithy.Schema
-
-var DescribeStateMachineOutput_creationDate *smithy.Schema
-
-var DescribeStateMachineOutput_loggingConfiguration *smithy.Schema
-
-var DescribeStateMachineOutput_tracingConfiguration *smithy.Schema
-
-var DescribeStateMachineOutput_label *smithy.Schema
-
-var DescribeStateMachineOutput_revisionId *smithy.Schema
-
-var DescribeStateMachineOutput_description *smithy.Schema
-
-var DescribeStateMachineOutput_encryptionConfiguration *smithy.Schema
-
-var DescribeStateMachineOutput_variableReferences *smithy.Schema
-
-var GetActivityTaskInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "GetActivityTaskInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetActivityTaskInput_activityArn *smithy.Schema
-
-var GetActivityTaskInput_workerName *smithy.Schema
-
-var GetActivityTaskOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "GetActivityTaskOutput",
-}, smithy.ShapeTypeStructure, 2)
-var GetActivityTaskOutput_taskToken *smithy.Schema
-
-var GetActivityTaskOutput_input *smithy.Schema
-
-var GetExecutionHistoryInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "GetExecutionHistoryInput",
-}, smithy.ShapeTypeStructure, 5)
-var GetExecutionHistoryInput_executionArn *smithy.Schema
-
-var GetExecutionHistoryInput_maxResults *smithy.Schema
-
-var GetExecutionHistoryInput_reverseOrder *smithy.Schema
-
-var GetExecutionHistoryInput_nextToken *smithy.Schema
-
-var GetExecutionHistoryInput_includeExecutionData *smithy.Schema
-
-var GetExecutionHistoryOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "GetExecutionHistoryOutput",
-}, smithy.ShapeTypeStructure, 2)
-var GetExecutionHistoryOutput_events *smithy.Schema
-
-var GetExecutionHistoryOutput_nextToken *smithy.Schema
-
-var ListActivitiesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ListActivitiesInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListActivitiesInput_maxResults *smithy.Schema
-
-var ListActivitiesInput_nextToken *smithy.Schema
-
-var ListActivitiesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ListActivitiesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListActivitiesOutput_activities *smithy.Schema
-
-var ListActivitiesOutput_nextToken *smithy.Schema
-
-var ListExecutionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ListExecutionsInput",
-}, smithy.ShapeTypeStructure, 6)
-var ListExecutionsInput_stateMachineArn *smithy.Schema
-
-var ListExecutionsInput_statusFilter *smithy.Schema
-
-var ListExecutionsInput_maxResults *smithy.Schema
-
-var ListExecutionsInput_nextToken *smithy.Schema
-
-var ListExecutionsInput_mapRunArn *smithy.Schema
-
-var ListExecutionsInput_redriveFilter *smithy.Schema
-
-var ListExecutionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ListExecutionsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListExecutionsOutput_executions *smithy.Schema
-
-var ListExecutionsOutput_nextToken *smithy.Schema
-
-var ListMapRunsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ListMapRunsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListMapRunsInput_executionArn *smithy.Schema
-
-var ListMapRunsInput_maxResults *smithy.Schema
-
-var ListMapRunsInput_nextToken *smithy.Schema
-
-var ListMapRunsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ListMapRunsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListMapRunsOutput_mapRuns *smithy.Schema
-
-var ListMapRunsOutput_nextToken *smithy.Schema
-
-var ListStateMachineAliasesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ListStateMachineAliasesInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListStateMachineAliasesInput_stateMachineArn *smithy.Schema
-
-var ListStateMachineAliasesInput_nextToken *smithy.Schema
-
-var ListStateMachineAliasesInput_maxResults *smithy.Schema
-
-var ListStateMachineAliasesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ListStateMachineAliasesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListStateMachineAliasesOutput_stateMachineAliases *smithy.Schema
-
-var ListStateMachineAliasesOutput_nextToken *smithy.Schema
-
-var ListStateMachinesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ListStateMachinesInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListStateMachinesInput_maxResults *smithy.Schema
-
-var ListStateMachinesInput_nextToken *smithy.Schema
-
-var ListStateMachinesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ListStateMachinesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListStateMachinesOutput_stateMachines *smithy.Schema
-
-var ListStateMachinesOutput_nextToken *smithy.Schema
-
-var ListStateMachineVersionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ListStateMachineVersionsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListStateMachineVersionsInput_stateMachineArn *smithy.Schema
-
-var ListStateMachineVersionsInput_nextToken *smithy.Schema
-
-var ListStateMachineVersionsInput_maxResults *smithy.Schema
-
-var ListStateMachineVersionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ListStateMachineVersionsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListStateMachineVersionsOutput_stateMachineVersions *smithy.Schema
-
-var ListStateMachineVersionsOutput_nextToken *smithy.Schema
-
-var ListTagsForResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ListTagsForResourceInput",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceInput_resourceArn *smithy.Schema
-
-var ListTagsForResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ListTagsForResourceOutput",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceOutput_tags *smithy.Schema
-
-var PublishStateMachineVersionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "PublishStateMachineVersionInput",
-}, smithy.ShapeTypeStructure, 3)
-var PublishStateMachineVersionInput_stateMachineArn *smithy.Schema
-
-var PublishStateMachineVersionInput_revisionId *smithy.Schema
-
-var PublishStateMachineVersionInput_description *smithy.Schema
-
-var PublishStateMachineVersionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "PublishStateMachineVersionOutput",
-}, smithy.ShapeTypeStructure, 2)
-var PublishStateMachineVersionOutput_creationDate *smithy.Schema
-
-var PublishStateMachineVersionOutput_stateMachineVersionArn *smithy.Schema
-
-var RedriveExecutionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "RedriveExecutionInput",
-}, smithy.ShapeTypeStructure, 2)
-var RedriveExecutionInput_executionArn *smithy.Schema
-
-var RedriveExecutionInput_clientToken *smithy.Schema
-
-var RedriveExecutionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "RedriveExecutionOutput",
-}, smithy.ShapeTypeStructure, 1)
-var RedriveExecutionOutput_redriveDate *smithy.Schema
-
-var SendTaskFailureInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "SendTaskFailureInput",
-}, smithy.ShapeTypeStructure, 3)
-var SendTaskFailureInput_taskToken *smithy.Schema
-
-var SendTaskFailureInput_error *smithy.Schema
-
-var SendTaskFailureInput_cause *smithy.Schema
-
-var SendTaskFailureOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "SendTaskFailureOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var SendTaskHeartbeatInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "SendTaskHeartbeatInput",
-}, smithy.ShapeTypeStructure, 1)
-var SendTaskHeartbeatInput_taskToken *smithy.Schema
-
-var SendTaskHeartbeatOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "SendTaskHeartbeatOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var SendTaskSuccessInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "SendTaskSuccessInput",
-}, smithy.ShapeTypeStructure, 2)
-var SendTaskSuccessInput_taskToken *smithy.Schema
-
-var SendTaskSuccessInput_output *smithy.Schema
-
-var SendTaskSuccessOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "SendTaskSuccessOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var StartExecutionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "StartExecutionInput",
-}, smithy.ShapeTypeStructure, 4)
-var StartExecutionInput_stateMachineArn *smithy.Schema
-
-var StartExecutionInput_name *smithy.Schema
-
-var StartExecutionInput_input *smithy.Schema
-
-var StartExecutionInput_traceHeader *smithy.Schema
-
-var StartExecutionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "StartExecutionOutput",
-}, smithy.ShapeTypeStructure, 2)
-var StartExecutionOutput_executionArn *smithy.Schema
-
-var StartExecutionOutput_startDate *smithy.Schema
-
-var StartSyncExecutionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "StartSyncExecutionInput",
-}, smithy.ShapeTypeStructure, 5)
-var StartSyncExecutionInput_stateMachineArn *smithy.Schema
-
-var StartSyncExecutionInput_name *smithy.Schema
-
-var StartSyncExecutionInput_input *smithy.Schema
-
-var StartSyncExecutionInput_traceHeader *smithy.Schema
-
-var StartSyncExecutionInput_includedData *smithy.Schema
-
-var StartSyncExecutionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "StartSyncExecutionOutput",
-}, smithy.ShapeTypeStructure, 14)
-var StartSyncExecutionOutput_executionArn *smithy.Schema
-
-var StartSyncExecutionOutput_stateMachineArn *smithy.Schema
-
-var StartSyncExecutionOutput_name *smithy.Schema
-
-var StartSyncExecutionOutput_startDate *smithy.Schema
-
-var StartSyncExecutionOutput_stopDate *smithy.Schema
-
-var StartSyncExecutionOutput_status *smithy.Schema
-
-var StartSyncExecutionOutput_error *smithy.Schema
-
-var StartSyncExecutionOutput_cause *smithy.Schema
-
-var StartSyncExecutionOutput_input *smithy.Schema
-
-var StartSyncExecutionOutput_inputDetails *smithy.Schema
-
-var StartSyncExecutionOutput_output *smithy.Schema
-
-var StartSyncExecutionOutput_outputDetails *smithy.Schema
-
-var StartSyncExecutionOutput_traceHeader *smithy.Schema
-
-var StartSyncExecutionOutput_billingDetails *smithy.Schema
-
-var StopExecutionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "StopExecutionInput",
-}, smithy.ShapeTypeStructure, 3)
-var StopExecutionInput_executionArn *smithy.Schema
-
-var StopExecutionInput_error *smithy.Schema
-
-var StopExecutionInput_cause *smithy.Schema
-
-var StopExecutionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "StopExecutionOutput",
-}, smithy.ShapeTypeStructure, 1)
-var StopExecutionOutput_stopDate *smithy.Schema
-
-var TagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "TagResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceInput_resourceArn *smithy.Schema
-
-var TagResourceInput_tags *smithy.Schema
-
-var TagResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "TagResourceOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var TestStateInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "TestStateInput",
-}, smithy.ShapeTypeStructure, 10)
-var TestStateInput_definition *smithy.Schema
-
-var TestStateInput_roleArn *smithy.Schema
-
-var TestStateInput_input *smithy.Schema
-
-var TestStateInput_inspectionLevel *smithy.Schema
-
-var TestStateInput_revealSecrets *smithy.Schema
-
-var TestStateInput_variables *smithy.Schema
-
-var TestStateInput_stateName *smithy.Schema
-
-var TestStateInput_mock *smithy.Schema
-
-var TestStateInput_context *smithy.Schema
-
-var TestStateInput_stateConfiguration *smithy.Schema
-
-var TestStateOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "TestStateOutput",
-}, smithy.ShapeTypeStructure, 6)
-var TestStateOutput_output *smithy.Schema
-
-var TestStateOutput_error *smithy.Schema
-
-var TestStateOutput_cause *smithy.Schema
-
-var TestStateOutput_inspectionData *smithy.Schema
-
-var TestStateOutput_nextState *smithy.Schema
-
-var TestStateOutput_status *smithy.Schema
-
-var UntagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "UntagResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceInput_resourceArn *smithy.Schema
-
-var UntagResourceInput_tagKeys *smithy.Schema
-
-var UntagResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "UntagResourceOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateMapRunInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "UpdateMapRunInput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateMapRunInput_mapRunArn *smithy.Schema
-
-var UpdateMapRunInput_maxConcurrency *smithy.Schema
-
-var UpdateMapRunInput_toleratedFailurePercentage *smithy.Schema
-
-var UpdateMapRunInput_toleratedFailureCount *smithy.Schema
-
-var UpdateMapRunOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "UpdateMapRunOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateStateMachineAliasInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "UpdateStateMachineAliasInput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateStateMachineAliasInput_stateMachineAliasArn *smithy.Schema
-
-var UpdateStateMachineAliasInput_description *smithy.Schema
-
-var UpdateStateMachineAliasInput_routingConfiguration *smithy.Schema
-
-var UpdateStateMachineAliasOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "UpdateStateMachineAliasOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateStateMachineAliasOutput_updateDate *smithy.Schema
-
-var UpdateStateMachineInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "UpdateStateMachineInput",
-}, smithy.ShapeTypeStructure, 8)
-var UpdateStateMachineInput_stateMachineArn *smithy.Schema
-
-var UpdateStateMachineInput_definition *smithy.Schema
-
-var UpdateStateMachineInput_roleArn *smithy.Schema
-
-var UpdateStateMachineInput_loggingConfiguration *smithy.Schema
-
-var UpdateStateMachineInput_tracingConfiguration *smithy.Schema
-
-var UpdateStateMachineInput_publish *smithy.Schema
-
-var UpdateStateMachineInput_versionDescription *smithy.Schema
-
-var UpdateStateMachineInput_encryptionConfiguration *smithy.Schema
-
-var UpdateStateMachineOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "UpdateStateMachineOutput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateStateMachineOutput_updateDate *smithy.Schema
-
-var UpdateStateMachineOutput_revisionId *smithy.Schema
-
-var UpdateStateMachineOutput_stateMachineVersionArn *smithy.Schema
-
-var ValidateStateMachineDefinitionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ValidateStateMachineDefinitionInput",
-}, smithy.ShapeTypeStructure, 4)
-var ValidateStateMachineDefinitionInput_definition *smithy.Schema
-
-var ValidateStateMachineDefinitionInput_type *smithy.Schema
-
-var ValidateStateMachineDefinitionInput_severity *smithy.Schema
-
-var ValidateStateMachineDefinitionInput_maxResults *smithy.Schema
-
-var ValidateStateMachineDefinitionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sfn",
-	Name:      "ValidateStateMachineDefinitionOutput",
-}, smithy.ShapeTypeStructure, 3)
-var ValidateStateMachineDefinitionOutput_result *smithy.Schema
-
-var ValidateStateMachineDefinitionOutput_diagnostics *smithy.Schema
-
-var ValidateStateMachineDefinitionOutput_truncated *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	ActivityAlreadyExists_message = ActivityAlreadyExists.AddMember("message", _ErrorMessage)
-
-	ActivityDoesNotExist_message = ActivityDoesNotExist.AddMember("message", _ErrorMessage)
-
-	ActivityFailedEventDetails_error = ActivityFailedEventDetails.AddMember("error", _SensitiveError)
-
-	ActivityFailedEventDetails_cause = ActivityFailedEventDetails.AddMember("cause", _SensitiveCause)
-
-	ActivityLimitExceeded_message = ActivityLimitExceeded.AddMember("message", _ErrorMessage)
-
-	ActivityListItem_activityArn = ActivityListItem.AddMember("activityArn", _Arn)
-
-	ActivityListItem_name = ActivityListItem.AddMember("name", _Name)
-
-	ActivityListItem_creationDate = ActivityListItem.AddMember("creationDate", _Timestamp)
-
-	_ActivityList_member = _ActivityList.AddMember("member", ActivityListItem)
-
-	HistoryEventExecutionDataDetails_truncated = HistoryEventExecutionDataDetails.AddMember("truncated", _truncated)
-
-	ActivityScheduledEventDetails_resource = ActivityScheduledEventDetails.AddMember("resource", _Arn)
-
-	ActivityScheduledEventDetails_input = ActivityScheduledEventDetails.AddMember("input", _SensitiveData)
-
-	ActivityScheduledEventDetails_inputDetails = ActivityScheduledEventDetails.AddMember("inputDetails", HistoryEventExecutionDataDetails)
-
-	ActivityScheduledEventDetails_timeoutInSeconds = ActivityScheduledEventDetails.AddMember("timeoutInSeconds", _TimeoutInSeconds)
-
-	ActivityScheduledEventDetails_heartbeatInSeconds = ActivityScheduledEventDetails.AddMember("heartbeatInSeconds", _TimeoutInSeconds)
-
-	ActivityScheduleFailedEventDetails_error = ActivityScheduleFailedEventDetails.AddMember("error", _SensitiveError)
-
-	ActivityScheduleFailedEventDetails_cause = ActivityScheduleFailedEventDetails.AddMember("cause", _SensitiveCause)
-
-	ActivityStartedEventDetails_workerName = ActivityStartedEventDetails.AddMember("workerName", _Identity)
-
-	ActivitySucceededEventDetails_output = ActivitySucceededEventDetails.AddMember("output", _SensitiveData)
-
-	ActivitySucceededEventDetails_outputDetails = ActivitySucceededEventDetails.AddMember("outputDetails", HistoryEventExecutionDataDetails)
-
-	ActivityTimedOutEventDetails_error = ActivityTimedOutEventDetails.AddMember("error", _SensitiveError)
-
-	ActivityTimedOutEventDetails_cause = ActivityTimedOutEventDetails.AddMember("cause", _SensitiveCause)
-
-	ActivityWorkerLimitExceeded_message = ActivityWorkerLimitExceeded.AddMember("message", _ErrorMessage)
-
-	_AssignedVariables_key = _AssignedVariables.AddMember("key", _VariableName)
-
-	_AssignedVariables_value = _AssignedVariables.AddMember("value", _VariableValue)
-
-	AssignedVariablesDetails_truncated = AssignedVariablesDetails.AddMember("truncated", _truncated)
-
-	BillingDetails_billedMemoryUsedInMB = BillingDetails.AddMember("billedMemoryUsedInMB", _BilledMemoryUsed)
-
-	BillingDetails_billedDurationInMilliseconds = BillingDetails.AddMember("billedDurationInMilliseconds", _BilledDuration)
-
-	CloudWatchEventsExecutionDataDetails_included = CloudWatchEventsExecutionDataDetails.AddMember("included", _includedDetails)
-
-	CloudWatchLogsLogGroup_logGroupArn = CloudWatchLogsLogGroup.AddMember("logGroupArn", _Arn)
-
-	ConflictException_message = ConflictException.AddMember("message", _ErrorMessage)
-
-	EncryptionType_AWS_OWNED_KEY = EncryptionType.AddMember("AWS_OWNED_KEY", smithyprelude.Unit)
-
-	EncryptionType_CUSTOMER_MANAGED_KMS_KEY = EncryptionType.AddMember("CUSTOMER_MANAGED_KMS_KEY", smithyprelude.Unit)
-
-	EncryptionConfiguration_kmsKeyId = EncryptionConfiguration.AddMember("kmsKeyId", _KmsKeyId)
-
-	EncryptionConfiguration_kmsDataKeyReusePeriodSeconds = EncryptionConfiguration.AddMember("kmsDataKeyReusePeriodSeconds", _KmsDataKeyReusePeriodSeconds)
-
-	EncryptionConfiguration_type = EncryptionConfiguration.AddMember("type", EncryptionType)
-
-	EvaluationFailedEventDetails_error = EvaluationFailedEventDetails.AddMember("error", _SensitiveError)
-
-	EvaluationFailedEventDetails_cause = EvaluationFailedEventDetails.AddMember("cause", _SensitiveCause)
-
-	EvaluationFailedEventDetails_location = EvaluationFailedEventDetails.AddMember("location", _EvaluationFailureLocation)
-
-	EvaluationFailedEventDetails_state = EvaluationFailedEventDetails.AddMember("state", _StateName)
-
-	ExecutionAbortedEventDetails_error = ExecutionAbortedEventDetails.AddMember("error", _SensitiveError)
-
-	ExecutionAbortedEventDetails_cause = ExecutionAbortedEventDetails.AddMember("cause", _SensitiveCause)
-
-	ExecutionAlreadyExists_message = ExecutionAlreadyExists.AddMember("message", _ErrorMessage)
-
-	ExecutionDoesNotExist_message = ExecutionDoesNotExist.AddMember("message", _ErrorMessage)
-
-	ExecutionFailedEventDetails_error = ExecutionFailedEventDetails.AddMember("error", _SensitiveError)
-
-	ExecutionFailedEventDetails_cause = ExecutionFailedEventDetails.AddMember("cause", _SensitiveCause)
-
-	ExecutionLimitExceeded_message = ExecutionLimitExceeded.AddMember("message", _ErrorMessage)
-
-	ExecutionStatus_RUNNING = ExecutionStatus.AddMember("RUNNING", smithyprelude.Unit)
-
-	ExecutionStatus_SUCCEEDED = ExecutionStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	ExecutionStatus_FAILED = ExecutionStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	ExecutionStatus_TIMED_OUT = ExecutionStatus.AddMember("TIMED_OUT", smithyprelude.Unit)
-
-	ExecutionStatus_ABORTED = ExecutionStatus.AddMember("ABORTED", smithyprelude.Unit)
-
-	ExecutionStatus_PENDING_REDRIVE = ExecutionStatus.AddMember("PENDING_REDRIVE", smithyprelude.Unit)
-
-	ExecutionListItem_executionArn = ExecutionListItem.AddMember("executionArn", _Arn)
-
-	ExecutionListItem_stateMachineArn = ExecutionListItem.AddMember("stateMachineArn", _Arn)
-
-	ExecutionListItem_name = ExecutionListItem.AddMember("name", _Name)
-
-	ExecutionListItem_status = ExecutionListItem.AddMember("status", ExecutionStatus)
-
-	ExecutionListItem_startDate = ExecutionListItem.AddMember("startDate", _Timestamp)
-
-	ExecutionListItem_stopDate = ExecutionListItem.AddMember("stopDate", _Timestamp)
-
-	ExecutionListItem_mapRunArn = ExecutionListItem.AddMember("mapRunArn", _LongArn)
-
-	ExecutionListItem_itemCount = ExecutionListItem.AddMember("itemCount", _UnsignedInteger)
-
-	ExecutionListItem_stateMachineVersionArn = ExecutionListItem.AddMember("stateMachineVersionArn", _Arn)
-
-	ExecutionListItem_stateMachineAliasArn = ExecutionListItem.AddMember("stateMachineAliasArn", _Arn)
-
-	ExecutionListItem_redriveCount = ExecutionListItem.AddMember("redriveCount", _RedriveCount)
-
-	ExecutionListItem_redriveDate = ExecutionListItem.AddMember("redriveDate", _Timestamp)
-
-	_ExecutionList_member = _ExecutionList.AddMember("member", ExecutionListItem)
-
-	ExecutionNotRedrivable_message = ExecutionNotRedrivable.AddMember("message", _ErrorMessage)
-
-	ExecutionRedriveFilter_REDRIVEN = ExecutionRedriveFilter.AddMember("REDRIVEN", smithyprelude.Unit)
-
-	ExecutionRedriveFilter_NOT_REDRIVEN = ExecutionRedriveFilter.AddMember("NOT_REDRIVEN", smithyprelude.Unit)
-
-	ExecutionRedrivenEventDetails_redriveCount = ExecutionRedrivenEventDetails.AddMember("redriveCount", _RedriveCount)
-
-	ExecutionRedriveStatus_REDRIVABLE = ExecutionRedriveStatus.AddMember("REDRIVABLE", smithyprelude.Unit)
-
-	ExecutionRedriveStatus_NOT_REDRIVABLE = ExecutionRedriveStatus.AddMember("NOT_REDRIVABLE", smithyprelude.Unit)
-
-	ExecutionRedriveStatus_REDRIVABLE_BY_MAP_RUN = ExecutionRedriveStatus.AddMember("REDRIVABLE_BY_MAP_RUN", smithyprelude.Unit)
-
-	ExecutionStartedEventDetails_input = ExecutionStartedEventDetails.AddMember("input", _SensitiveData)
-
-	ExecutionStartedEventDetails_inputDetails = ExecutionStartedEventDetails.AddMember("inputDetails", HistoryEventExecutionDataDetails)
-
-	ExecutionStartedEventDetails_roleArn = ExecutionStartedEventDetails.AddMember("roleArn", _Arn)
-
-	ExecutionStartedEventDetails_stateMachineAliasArn = ExecutionStartedEventDetails.AddMember("stateMachineAliasArn", _Arn)
-
-	ExecutionStartedEventDetails_stateMachineVersionArn = ExecutionStartedEventDetails.AddMember("stateMachineVersionArn", _Arn)
-
-	ExecutionSucceededEventDetails_output = ExecutionSucceededEventDetails.AddMember("output", _SensitiveData)
-
-	ExecutionSucceededEventDetails_outputDetails = ExecutionSucceededEventDetails.AddMember("outputDetails", HistoryEventExecutionDataDetails)
-
-	ExecutionTimedOutEventDetails_error = ExecutionTimedOutEventDetails.AddMember("error", _SensitiveError)
-
-	ExecutionTimedOutEventDetails_cause = ExecutionTimedOutEventDetails.AddMember("cause", _SensitiveCause)
-
-	HistoryEventType_ActivityFailed = HistoryEventType.AddMember("ActivityFailed", smithyprelude.Unit)
-
-	HistoryEventType_ActivityScheduled = HistoryEventType.AddMember("ActivityScheduled", smithyprelude.Unit)
-
-	HistoryEventType_ActivityScheduleFailed = HistoryEventType.AddMember("ActivityScheduleFailed", smithyprelude.Unit)
-
-	HistoryEventType_ActivityStarted = HistoryEventType.AddMember("ActivityStarted", smithyprelude.Unit)
-
-	HistoryEventType_ActivitySucceeded = HistoryEventType.AddMember("ActivitySucceeded", smithyprelude.Unit)
-
-	HistoryEventType_ActivityTimedOut = HistoryEventType.AddMember("ActivityTimedOut", smithyprelude.Unit)
-
-	HistoryEventType_ChoiceStateEntered = HistoryEventType.AddMember("ChoiceStateEntered", smithyprelude.Unit)
-
-	HistoryEventType_ChoiceStateExited = HistoryEventType.AddMember("ChoiceStateExited", smithyprelude.Unit)
-
-	HistoryEventType_ExecutionAborted = HistoryEventType.AddMember("ExecutionAborted", smithyprelude.Unit)
-
-	HistoryEventType_ExecutionFailed = HistoryEventType.AddMember("ExecutionFailed", smithyprelude.Unit)
-
-	HistoryEventType_ExecutionStarted = HistoryEventType.AddMember("ExecutionStarted", smithyprelude.Unit)
-
-	HistoryEventType_ExecutionSucceeded = HistoryEventType.AddMember("ExecutionSucceeded", smithyprelude.Unit)
-
-	HistoryEventType_ExecutionTimedOut = HistoryEventType.AddMember("ExecutionTimedOut", smithyprelude.Unit)
-
-	HistoryEventType_FailStateEntered = HistoryEventType.AddMember("FailStateEntered", smithyprelude.Unit)
-
-	HistoryEventType_LambdaFunctionFailed = HistoryEventType.AddMember("LambdaFunctionFailed", smithyprelude.Unit)
-
-	HistoryEventType_LambdaFunctionScheduled = HistoryEventType.AddMember("LambdaFunctionScheduled", smithyprelude.Unit)
-
-	HistoryEventType_LambdaFunctionScheduleFailed = HistoryEventType.AddMember("LambdaFunctionScheduleFailed", smithyprelude.Unit)
-
-	HistoryEventType_LambdaFunctionStarted = HistoryEventType.AddMember("LambdaFunctionStarted", smithyprelude.Unit)
-
-	HistoryEventType_LambdaFunctionStartFailed = HistoryEventType.AddMember("LambdaFunctionStartFailed", smithyprelude.Unit)
-
-	HistoryEventType_LambdaFunctionSucceeded = HistoryEventType.AddMember("LambdaFunctionSucceeded", smithyprelude.Unit)
-
-	HistoryEventType_LambdaFunctionTimedOut = HistoryEventType.AddMember("LambdaFunctionTimedOut", smithyprelude.Unit)
-
-	HistoryEventType_MapIterationAborted = HistoryEventType.AddMember("MapIterationAborted", smithyprelude.Unit)
-
-	HistoryEventType_MapIterationFailed = HistoryEventType.AddMember("MapIterationFailed", smithyprelude.Unit)
-
-	HistoryEventType_MapIterationStarted = HistoryEventType.AddMember("MapIterationStarted", smithyprelude.Unit)
-
-	HistoryEventType_MapIterationSucceeded = HistoryEventType.AddMember("MapIterationSucceeded", smithyprelude.Unit)
-
-	HistoryEventType_MapStateAborted = HistoryEventType.AddMember("MapStateAborted", smithyprelude.Unit)
-
-	HistoryEventType_MapStateEntered = HistoryEventType.AddMember("MapStateEntered", smithyprelude.Unit)
-
-	HistoryEventType_MapStateExited = HistoryEventType.AddMember("MapStateExited", smithyprelude.Unit)
-
-	HistoryEventType_MapStateFailed = HistoryEventType.AddMember("MapStateFailed", smithyprelude.Unit)
-
-	HistoryEventType_MapStateStarted = HistoryEventType.AddMember("MapStateStarted", smithyprelude.Unit)
-
-	HistoryEventType_MapStateSucceeded = HistoryEventType.AddMember("MapStateSucceeded", smithyprelude.Unit)
-
-	HistoryEventType_ParallelStateAborted = HistoryEventType.AddMember("ParallelStateAborted", smithyprelude.Unit)
-
-	HistoryEventType_ParallelStateEntered = HistoryEventType.AddMember("ParallelStateEntered", smithyprelude.Unit)
-
-	HistoryEventType_ParallelStateExited = HistoryEventType.AddMember("ParallelStateExited", smithyprelude.Unit)
-
-	HistoryEventType_ParallelStateFailed = HistoryEventType.AddMember("ParallelStateFailed", smithyprelude.Unit)
-
-	HistoryEventType_ParallelStateStarted = HistoryEventType.AddMember("ParallelStateStarted", smithyprelude.Unit)
-
-	HistoryEventType_ParallelStateSucceeded = HistoryEventType.AddMember("ParallelStateSucceeded", smithyprelude.Unit)
-
-	HistoryEventType_PassStateEntered = HistoryEventType.AddMember("PassStateEntered", smithyprelude.Unit)
-
-	HistoryEventType_PassStateExited = HistoryEventType.AddMember("PassStateExited", smithyprelude.Unit)
-
-	HistoryEventType_SucceedStateEntered = HistoryEventType.AddMember("SucceedStateEntered", smithyprelude.Unit)
-
-	HistoryEventType_SucceedStateExited = HistoryEventType.AddMember("SucceedStateExited", smithyprelude.Unit)
-
-	HistoryEventType_TaskFailed = HistoryEventType.AddMember("TaskFailed", smithyprelude.Unit)
-
-	HistoryEventType_TaskScheduled = HistoryEventType.AddMember("TaskScheduled", smithyprelude.Unit)
-
-	HistoryEventType_TaskStarted = HistoryEventType.AddMember("TaskStarted", smithyprelude.Unit)
-
-	HistoryEventType_TaskStartFailed = HistoryEventType.AddMember("TaskStartFailed", smithyprelude.Unit)
-
-	HistoryEventType_TaskStateAborted = HistoryEventType.AddMember("TaskStateAborted", smithyprelude.Unit)
-
-	HistoryEventType_TaskStateEntered = HistoryEventType.AddMember("TaskStateEntered", smithyprelude.Unit)
-
-	HistoryEventType_TaskStateExited = HistoryEventType.AddMember("TaskStateExited", smithyprelude.Unit)
-
-	HistoryEventType_TaskSubmitFailed = HistoryEventType.AddMember("TaskSubmitFailed", smithyprelude.Unit)
-
-	HistoryEventType_TaskSubmitted = HistoryEventType.AddMember("TaskSubmitted", smithyprelude.Unit)
-
-	HistoryEventType_TaskSucceeded = HistoryEventType.AddMember("TaskSucceeded", smithyprelude.Unit)
-
-	HistoryEventType_TaskTimedOut = HistoryEventType.AddMember("TaskTimedOut", smithyprelude.Unit)
-
-	HistoryEventType_WaitStateAborted = HistoryEventType.AddMember("WaitStateAborted", smithyprelude.Unit)
-
-	HistoryEventType_WaitStateEntered = HistoryEventType.AddMember("WaitStateEntered", smithyprelude.Unit)
-
-	HistoryEventType_WaitStateExited = HistoryEventType.AddMember("WaitStateExited", smithyprelude.Unit)
-
-	HistoryEventType_MapRunAborted = HistoryEventType.AddMember("MapRunAborted", smithyprelude.Unit)
-
-	HistoryEventType_MapRunFailed = HistoryEventType.AddMember("MapRunFailed", smithyprelude.Unit)
-
-	HistoryEventType_MapRunStarted = HistoryEventType.AddMember("MapRunStarted", smithyprelude.Unit)
-
-	HistoryEventType_MapRunSucceeded = HistoryEventType.AddMember("MapRunSucceeded", smithyprelude.Unit)
-
-	HistoryEventType_ExecutionRedriven = HistoryEventType.AddMember("ExecutionRedriven", smithyprelude.Unit)
-
-	HistoryEventType_MapRunRedriven = HistoryEventType.AddMember("MapRunRedriven", smithyprelude.Unit)
-
-	HistoryEventType_EvaluationFailed = HistoryEventType.AddMember("EvaluationFailed", smithyprelude.Unit)
-
-	TaskFailedEventDetails_resourceType = TaskFailedEventDetails.AddMember("resourceType", _Name)
-
-	TaskFailedEventDetails_resource = TaskFailedEventDetails.AddMember("resource", _Name)
-
-	TaskFailedEventDetails_error = TaskFailedEventDetails.AddMember("error", _SensitiveError)
-
-	TaskFailedEventDetails_cause = TaskFailedEventDetails.AddMember("cause", _SensitiveCause)
-
-	TaskCredentials_roleArn = TaskCredentials.AddMember("roleArn", _LongArn)
-
-	TaskScheduledEventDetails_resourceType = TaskScheduledEventDetails.AddMember("resourceType", _Name)
-
-	TaskScheduledEventDetails_resource = TaskScheduledEventDetails.AddMember("resource", _Name)
-
-	TaskScheduledEventDetails_region = TaskScheduledEventDetails.AddMember("region", _Name)
-
-	TaskScheduledEventDetails_parameters = TaskScheduledEventDetails.AddMember("parameters", _ConnectorParameters)
-
-	TaskScheduledEventDetails_timeoutInSeconds = TaskScheduledEventDetails.AddMember("timeoutInSeconds", _TimeoutInSeconds)
-
-	TaskScheduledEventDetails_heartbeatInSeconds = TaskScheduledEventDetails.AddMember("heartbeatInSeconds", _TimeoutInSeconds)
-
-	TaskScheduledEventDetails_taskCredentials = TaskScheduledEventDetails.AddMember("taskCredentials", TaskCredentials)
-
-	TaskStartFailedEventDetails_resourceType = TaskStartFailedEventDetails.AddMember("resourceType", _Name)
-
-	TaskStartFailedEventDetails_resource = TaskStartFailedEventDetails.AddMember("resource", _Name)
-
-	TaskStartFailedEventDetails_error = TaskStartFailedEventDetails.AddMember("error", _SensitiveError)
-
-	TaskStartFailedEventDetails_cause = TaskStartFailedEventDetails.AddMember("cause", _SensitiveCause)
-
-	TaskStartedEventDetails_resourceType = TaskStartedEventDetails.AddMember("resourceType", _Name)
-
-	TaskStartedEventDetails_resource = TaskStartedEventDetails.AddMember("resource", _Name)
-
-	TaskSubmitFailedEventDetails_resourceType = TaskSubmitFailedEventDetails.AddMember("resourceType", _Name)
-
-	TaskSubmitFailedEventDetails_resource = TaskSubmitFailedEventDetails.AddMember("resource", _Name)
-
-	TaskSubmitFailedEventDetails_error = TaskSubmitFailedEventDetails.AddMember("error", _SensitiveError)
-
-	TaskSubmitFailedEventDetails_cause = TaskSubmitFailedEventDetails.AddMember("cause", _SensitiveCause)
-
-	TaskSubmittedEventDetails_resourceType = TaskSubmittedEventDetails.AddMember("resourceType", _Name)
-
-	TaskSubmittedEventDetails_resource = TaskSubmittedEventDetails.AddMember("resource", _Name)
-
-	TaskSubmittedEventDetails_output = TaskSubmittedEventDetails.AddMember("output", _SensitiveData)
-
-	TaskSubmittedEventDetails_outputDetails = TaskSubmittedEventDetails.AddMember("outputDetails", HistoryEventExecutionDataDetails)
-
-	TaskSucceededEventDetails_resourceType = TaskSucceededEventDetails.AddMember("resourceType", _Name)
-
-	TaskSucceededEventDetails_resource = TaskSucceededEventDetails.AddMember("resource", _Name)
-
-	TaskSucceededEventDetails_output = TaskSucceededEventDetails.AddMember("output", _SensitiveData)
-
-	TaskSucceededEventDetails_outputDetails = TaskSucceededEventDetails.AddMember("outputDetails", HistoryEventExecutionDataDetails)
-
-	TaskTimedOutEventDetails_resourceType = TaskTimedOutEventDetails.AddMember("resourceType", _Name)
-
-	TaskTimedOutEventDetails_resource = TaskTimedOutEventDetails.AddMember("resource", _Name)
-
-	TaskTimedOutEventDetails_error = TaskTimedOutEventDetails.AddMember("error", _SensitiveError)
-
-	TaskTimedOutEventDetails_cause = TaskTimedOutEventDetails.AddMember("cause", _SensitiveCause)
-
-	MapStateStartedEventDetails_length = MapStateStartedEventDetails.AddMember("length", _UnsignedInteger)
-
-	MapIterationEventDetails_name = MapIterationEventDetails.AddMember("name", _Name)
-
-	MapIterationEventDetails_index = MapIterationEventDetails.AddMember("index", _UnsignedInteger)
-
-	LambdaFunctionFailedEventDetails_error = LambdaFunctionFailedEventDetails.AddMember("error", _SensitiveError)
-
-	LambdaFunctionFailedEventDetails_cause = LambdaFunctionFailedEventDetails.AddMember("cause", _SensitiveCause)
-
-	LambdaFunctionScheduleFailedEventDetails_error = LambdaFunctionScheduleFailedEventDetails.AddMember("error", _SensitiveError)
-
-	LambdaFunctionScheduleFailedEventDetails_cause = LambdaFunctionScheduleFailedEventDetails.AddMember("cause", _SensitiveCause)
-
-	LambdaFunctionScheduledEventDetails_resource = LambdaFunctionScheduledEventDetails.AddMember("resource", _Arn)
-
-	LambdaFunctionScheduledEventDetails_input = LambdaFunctionScheduledEventDetails.AddMember("input", _SensitiveData)
-
-	LambdaFunctionScheduledEventDetails_inputDetails = LambdaFunctionScheduledEventDetails.AddMember("inputDetails", HistoryEventExecutionDataDetails)
-
-	LambdaFunctionScheduledEventDetails_timeoutInSeconds = LambdaFunctionScheduledEventDetails.AddMember("timeoutInSeconds", _TimeoutInSeconds)
-
-	LambdaFunctionScheduledEventDetails_taskCredentials = LambdaFunctionScheduledEventDetails.AddMember("taskCredentials", TaskCredentials)
-
-	LambdaFunctionStartFailedEventDetails_error = LambdaFunctionStartFailedEventDetails.AddMember("error", _SensitiveError)
-
-	LambdaFunctionStartFailedEventDetails_cause = LambdaFunctionStartFailedEventDetails.AddMember("cause", _SensitiveCause)
-
-	LambdaFunctionSucceededEventDetails_output = LambdaFunctionSucceededEventDetails.AddMember("output", _SensitiveData)
-
-	LambdaFunctionSucceededEventDetails_outputDetails = LambdaFunctionSucceededEventDetails.AddMember("outputDetails", HistoryEventExecutionDataDetails)
-
-	LambdaFunctionTimedOutEventDetails_error = LambdaFunctionTimedOutEventDetails.AddMember("error", _SensitiveError)
-
-	LambdaFunctionTimedOutEventDetails_cause = LambdaFunctionTimedOutEventDetails.AddMember("cause", _SensitiveCause)
-
-	StateEnteredEventDetails_name = StateEnteredEventDetails.AddMember("name", _Name)
-
-	StateEnteredEventDetails_input = StateEnteredEventDetails.AddMember("input", _SensitiveData)
-
-	StateEnteredEventDetails_inputDetails = StateEnteredEventDetails.AddMember("inputDetails", HistoryEventExecutionDataDetails)
-
-	StateExitedEventDetails_name = StateExitedEventDetails.AddMember("name", _Name)
-
-	StateExitedEventDetails_output = StateExitedEventDetails.AddMember("output", _SensitiveData)
-
-	StateExitedEventDetails_outputDetails = StateExitedEventDetails.AddMember("outputDetails", HistoryEventExecutionDataDetails)
-
-	StateExitedEventDetails_assignedVariables = StateExitedEventDetails.AddMember("assignedVariables", _AssignedVariables)
-
-	StateExitedEventDetails_assignedVariablesDetails = StateExitedEventDetails.AddMember("assignedVariablesDetails", AssignedVariablesDetails)
-
-	MapRunStartedEventDetails_mapRunArn = MapRunStartedEventDetails.AddMember("mapRunArn", _LongArn)
-
-	MapRunFailedEventDetails_error = MapRunFailedEventDetails.AddMember("error", _SensitiveError)
-
-	MapRunFailedEventDetails_cause = MapRunFailedEventDetails.AddMember("cause", _SensitiveCause)
-
-	MapRunRedrivenEventDetails_mapRunArn = MapRunRedrivenEventDetails.AddMember("mapRunArn", _LongArn)
-
-	MapRunRedrivenEventDetails_redriveCount = MapRunRedrivenEventDetails.AddMember("redriveCount", _RedriveCount)
-
-	HistoryEvent_timestamp = HistoryEvent.AddMember("timestamp", _Timestamp)
-
-	HistoryEvent_type = HistoryEvent.AddMember("type", HistoryEventType)
-
-	HistoryEvent_id = HistoryEvent.AddMember("id", _EventId)
-
-	HistoryEvent_previousEventId = HistoryEvent.AddMember("previousEventId", _EventId)
-
-	HistoryEvent_activityFailedEventDetails = HistoryEvent.AddMember("activityFailedEventDetails", ActivityFailedEventDetails)
-
-	HistoryEvent_activityScheduleFailedEventDetails = HistoryEvent.AddMember("activityScheduleFailedEventDetails", ActivityScheduleFailedEventDetails)
-
-	HistoryEvent_activityScheduledEventDetails = HistoryEvent.AddMember("activityScheduledEventDetails", ActivityScheduledEventDetails)
-
-	HistoryEvent_activityStartedEventDetails = HistoryEvent.AddMember("activityStartedEventDetails", ActivityStartedEventDetails)
-
-	HistoryEvent_activitySucceededEventDetails = HistoryEvent.AddMember("activitySucceededEventDetails", ActivitySucceededEventDetails)
-
-	HistoryEvent_activityTimedOutEventDetails = HistoryEvent.AddMember("activityTimedOutEventDetails", ActivityTimedOutEventDetails)
-
-	HistoryEvent_taskFailedEventDetails = HistoryEvent.AddMember("taskFailedEventDetails", TaskFailedEventDetails)
-
-	HistoryEvent_taskScheduledEventDetails = HistoryEvent.AddMember("taskScheduledEventDetails", TaskScheduledEventDetails)
-
-	HistoryEvent_taskStartFailedEventDetails = HistoryEvent.AddMember("taskStartFailedEventDetails", TaskStartFailedEventDetails)
-
-	HistoryEvent_taskStartedEventDetails = HistoryEvent.AddMember("taskStartedEventDetails", TaskStartedEventDetails)
-
-	HistoryEvent_taskSubmitFailedEventDetails = HistoryEvent.AddMember("taskSubmitFailedEventDetails", TaskSubmitFailedEventDetails)
-
-	HistoryEvent_taskSubmittedEventDetails = HistoryEvent.AddMember("taskSubmittedEventDetails", TaskSubmittedEventDetails)
-
-	HistoryEvent_taskSucceededEventDetails = HistoryEvent.AddMember("taskSucceededEventDetails", TaskSucceededEventDetails)
-
-	HistoryEvent_taskTimedOutEventDetails = HistoryEvent.AddMember("taskTimedOutEventDetails", TaskTimedOutEventDetails)
-
-	HistoryEvent_executionFailedEventDetails = HistoryEvent.AddMember("executionFailedEventDetails", ExecutionFailedEventDetails)
-
-	HistoryEvent_executionStartedEventDetails = HistoryEvent.AddMember("executionStartedEventDetails", ExecutionStartedEventDetails)
-
-	HistoryEvent_executionSucceededEventDetails = HistoryEvent.AddMember("executionSucceededEventDetails", ExecutionSucceededEventDetails)
-
-	HistoryEvent_executionAbortedEventDetails = HistoryEvent.AddMember("executionAbortedEventDetails", ExecutionAbortedEventDetails)
-
-	HistoryEvent_executionTimedOutEventDetails = HistoryEvent.AddMember("executionTimedOutEventDetails", ExecutionTimedOutEventDetails)
-
-	HistoryEvent_executionRedrivenEventDetails = HistoryEvent.AddMember("executionRedrivenEventDetails", ExecutionRedrivenEventDetails)
-
-	HistoryEvent_mapStateStartedEventDetails = HistoryEvent.AddMember("mapStateStartedEventDetails", MapStateStartedEventDetails)
-
-	HistoryEvent_mapIterationStartedEventDetails = HistoryEvent.AddMember("mapIterationStartedEventDetails", MapIterationEventDetails)
-
-	HistoryEvent_mapIterationSucceededEventDetails = HistoryEvent.AddMember("mapIterationSucceededEventDetails", MapIterationEventDetails)
-
-	HistoryEvent_mapIterationFailedEventDetails = HistoryEvent.AddMember("mapIterationFailedEventDetails", MapIterationEventDetails)
-
-	HistoryEvent_mapIterationAbortedEventDetails = HistoryEvent.AddMember("mapIterationAbortedEventDetails", MapIterationEventDetails)
-
-	HistoryEvent_lambdaFunctionFailedEventDetails = HistoryEvent.AddMember("lambdaFunctionFailedEventDetails", LambdaFunctionFailedEventDetails)
-
-	HistoryEvent_lambdaFunctionScheduleFailedEventDetails = HistoryEvent.AddMember("lambdaFunctionScheduleFailedEventDetails", LambdaFunctionScheduleFailedEventDetails)
-
-	HistoryEvent_lambdaFunctionScheduledEventDetails = HistoryEvent.AddMember("lambdaFunctionScheduledEventDetails", LambdaFunctionScheduledEventDetails)
-
-	HistoryEvent_lambdaFunctionStartFailedEventDetails = HistoryEvent.AddMember("lambdaFunctionStartFailedEventDetails", LambdaFunctionStartFailedEventDetails)
-
-	HistoryEvent_lambdaFunctionSucceededEventDetails = HistoryEvent.AddMember("lambdaFunctionSucceededEventDetails", LambdaFunctionSucceededEventDetails)
-
-	HistoryEvent_lambdaFunctionTimedOutEventDetails = HistoryEvent.AddMember("lambdaFunctionTimedOutEventDetails", LambdaFunctionTimedOutEventDetails)
-
-	HistoryEvent_stateEnteredEventDetails = HistoryEvent.AddMember("stateEnteredEventDetails", StateEnteredEventDetails)
-
-	HistoryEvent_stateExitedEventDetails = HistoryEvent.AddMember("stateExitedEventDetails", StateExitedEventDetails)
-
-	HistoryEvent_mapRunStartedEventDetails = HistoryEvent.AddMember("mapRunStartedEventDetails", MapRunStartedEventDetails)
-
-	HistoryEvent_mapRunFailedEventDetails = HistoryEvent.AddMember("mapRunFailedEventDetails", MapRunFailedEventDetails)
-
-	HistoryEvent_mapRunRedrivenEventDetails = HistoryEvent.AddMember("mapRunRedrivenEventDetails", MapRunRedrivenEventDetails)
-
-	HistoryEvent_evaluationFailedEventDetails = HistoryEvent.AddMember("evaluationFailedEventDetails", EvaluationFailedEventDetails)
-
-	_HistoryEventList_member = _HistoryEventList.AddMember("member", HistoryEvent)
-
-	IncludedData_ALL_DATA = IncludedData.AddMember("ALL_DATA", smithyprelude.Unit)
-
-	IncludedData_METADATA_ONLY = IncludedData.AddMember("METADATA_ONLY", smithyprelude.Unit)
-
-	InspectionDataRequest_protocol = InspectionDataRequest.AddMember("protocol", _HTTPProtocol)
-
-	InspectionDataRequest_method = InspectionDataRequest.AddMember("method", _HTTPMethod)
-
-	InspectionDataRequest_url = InspectionDataRequest.AddMember("url", _URL)
-
-	InspectionDataRequest_headers = InspectionDataRequest.AddMember("headers", _HTTPHeaders)
-
-	InspectionDataRequest_body = InspectionDataRequest.AddMember("body", _HTTPBody)
-
-	InspectionDataResponse_protocol = InspectionDataResponse.AddMember("protocol", _HTTPProtocol)
-
-	InspectionDataResponse_statusCode = InspectionDataResponse.AddMember("statusCode", _HTTPStatusCode)
-
-	InspectionDataResponse_statusMessage = InspectionDataResponse.AddMember("statusMessage", _HTTPStatusMessage)
-
-	InspectionDataResponse_headers = InspectionDataResponse.AddMember("headers", _HTTPHeaders)
-
-	InspectionDataResponse_body = InspectionDataResponse.AddMember("body", _HTTPBody)
-
-	InspectionErrorDetails_catchIndex = InspectionErrorDetails.AddMember("catchIndex", _ExceptionHandlerIndex)
-
-	InspectionErrorDetails_retryIndex = InspectionErrorDetails.AddMember("retryIndex", _ExceptionHandlerIndex)
-
-	InspectionErrorDetails_retryBackoffIntervalSeconds = InspectionErrorDetails.AddMember("retryBackoffIntervalSeconds", _RetryBackoffIntervalSeconds)
-
-	InspectionData_input = InspectionData.AddMember("input", _SensitiveData)
-
-	InspectionData_afterArguments = InspectionData.AddMember("afterArguments", _SensitiveData)
-
-	InspectionData_afterInputPath = InspectionData.AddMember("afterInputPath", _SensitiveData)
-
-	InspectionData_afterParameters = InspectionData.AddMember("afterParameters", _SensitiveData)
-
-	InspectionData_result = InspectionData.AddMember("result", _SensitiveData)
-
-	InspectionData_afterResultSelector = InspectionData.AddMember("afterResultSelector", _SensitiveData)
-
-	InspectionData_afterResultPath = InspectionData.AddMember("afterResultPath", _SensitiveData)
-
-	InspectionData_request = InspectionData.AddMember("request", InspectionDataRequest)
-
-	InspectionData_response = InspectionData.AddMember("response", InspectionDataResponse)
-
-	InspectionData_variables = InspectionData.AddMember("variables", _SensitiveData)
-
-	InspectionData_errorDetails = InspectionData.AddMember("errorDetails", InspectionErrorDetails)
-
-	InspectionData_afterItemsPath = InspectionData.AddMember("afterItemsPath", _SensitiveData)
-
-	InspectionData_afterItemSelector = InspectionData.AddMember("afterItemSelector", _SensitiveData)
-
-	InspectionData_afterItemBatcher = InspectionData.AddMember("afterItemBatcher", _SensitiveData)
-
-	InspectionData_afterItemsPointer = InspectionData.AddMember("afterItemsPointer", _SensitiveData)
-
-	InspectionData_toleratedFailureCount = InspectionData.AddMember("toleratedFailureCount", _InspectionToleratedFailureCount)
-
-	InspectionData_toleratedFailurePercentage = InspectionData.AddMember("toleratedFailurePercentage", _InspectionToleratedFailurePercentage)
-
-	InspectionData_maxConcurrency = InspectionData.AddMember("maxConcurrency", _InspectionMaxConcurrency)
-
-	InspectionLevel_INFO = InspectionLevel.AddMember("INFO", smithyprelude.Unit)
-
-	InspectionLevel_DEBUG = InspectionLevel.AddMember("DEBUG", smithyprelude.Unit)
-
-	InspectionLevel_TRACE = InspectionLevel.AddMember("TRACE", smithyprelude.Unit)
-
-	InvalidArn_message = InvalidArn.AddMember("message", _ErrorMessage)
-
-	InvalidDefinition_message = InvalidDefinition.AddMember("message", _ErrorMessage)
-
-	InvalidEncryptionConfiguration_message = InvalidEncryptionConfiguration.AddMember("message", _ErrorMessage)
-
-	InvalidExecutionInput_message = InvalidExecutionInput.AddMember("message", _ErrorMessage)
-
-	InvalidLoggingConfiguration_message = InvalidLoggingConfiguration.AddMember("message", _ErrorMessage)
-
-	InvalidName_message = InvalidName.AddMember("message", _ErrorMessage)
-
-	InvalidOutput_message = InvalidOutput.AddMember("message", _ErrorMessage)
-
-	InvalidToken_message = InvalidToken.AddMember("message", _ErrorMessage)
-
-	InvalidTracingConfiguration_message = InvalidTracingConfiguration.AddMember("message", _ErrorMessage)
-
-	KmsAccessDeniedException_message = KmsAccessDeniedException.AddMember("message", _ErrorMessage)
-
-	KmsKeyState_DISABLED = KmsKeyState.AddMember("DISABLED", smithyprelude.Unit)
-
-	KmsKeyState_PENDING_DELETION = KmsKeyState.AddMember("PENDING_DELETION", smithyprelude.Unit)
-
-	KmsKeyState_PENDING_IMPORT = KmsKeyState.AddMember("PENDING_IMPORT", smithyprelude.Unit)
-
-	KmsKeyState_UNAVAILABLE = KmsKeyState.AddMember("UNAVAILABLE", smithyprelude.Unit)
-
-	KmsKeyState_CREATING = KmsKeyState.AddMember("CREATING", smithyprelude.Unit)
-
-	KmsInvalidStateException_kmsKeyState = KmsInvalidStateException.AddMember("kmsKeyState", KmsKeyState)
-
-	KmsInvalidStateException_message = KmsInvalidStateException.AddMember("message", _ErrorMessage)
-
-	KmsThrottlingException_message = KmsThrottlingException.AddMember("message", _ErrorMessage)
-
-	LogDestination_cloudWatchLogsLogGroup = LogDestination.AddMember("cloudWatchLogsLogGroup", CloudWatchLogsLogGroup)
-
-	_LogDestinationList_member = _LogDestinationList.AddMember("member", LogDestination)
-
-	LogLevel_ALL = LogLevel.AddMember("ALL", smithyprelude.Unit)
-
-	LogLevel_ERROR = LogLevel.AddMember("ERROR", smithyprelude.Unit)
-
-	LogLevel_FATAL = LogLevel.AddMember("FATAL", smithyprelude.Unit)
-
-	LogLevel_OFF = LogLevel.AddMember("OFF", smithyprelude.Unit)
-
-	LoggingConfiguration_level = LoggingConfiguration.AddMember("level", LogLevel)
-
-	LoggingConfiguration_includeExecutionData = LoggingConfiguration.AddMember("includeExecutionData", _IncludeExecutionData)
-
-	LoggingConfiguration_destinations = LoggingConfiguration.AddMember("destinations", _LogDestinationList)
-
-	MapRunExecutionCounts_pending = MapRunExecutionCounts.AddMember("pending", _UnsignedLong)
-
-	MapRunExecutionCounts_running = MapRunExecutionCounts.AddMember("running", _UnsignedLong)
-
-	MapRunExecutionCounts_succeeded = MapRunExecutionCounts.AddMember("succeeded", _UnsignedLong)
-
-	MapRunExecutionCounts_failed = MapRunExecutionCounts.AddMember("failed", _UnsignedLong)
-
-	MapRunExecutionCounts_timedOut = MapRunExecutionCounts.AddMember("timedOut", _UnsignedLong)
-
-	MapRunExecutionCounts_aborted = MapRunExecutionCounts.AddMember("aborted", _UnsignedLong)
-
-	MapRunExecutionCounts_total = MapRunExecutionCounts.AddMember("total", _UnsignedLong)
-
-	MapRunExecutionCounts_resultsWritten = MapRunExecutionCounts.AddMember("resultsWritten", _UnsignedLong)
-
-	MapRunExecutionCounts_failuresNotRedrivable = MapRunExecutionCounts.AddMember("failuresNotRedrivable", _LongObject)
-
-	MapRunExecutionCounts_pendingRedrive = MapRunExecutionCounts.AddMember("pendingRedrive", _LongObject)
-
-	MapRunItemCounts_pending = MapRunItemCounts.AddMember("pending", _UnsignedLong)
-
-	MapRunItemCounts_running = MapRunItemCounts.AddMember("running", _UnsignedLong)
-
-	MapRunItemCounts_succeeded = MapRunItemCounts.AddMember("succeeded", _UnsignedLong)
-
-	MapRunItemCounts_failed = MapRunItemCounts.AddMember("failed", _UnsignedLong)
-
-	MapRunItemCounts_timedOut = MapRunItemCounts.AddMember("timedOut", _UnsignedLong)
-
-	MapRunItemCounts_aborted = MapRunItemCounts.AddMember("aborted", _UnsignedLong)
-
-	MapRunItemCounts_total = MapRunItemCounts.AddMember("total", _UnsignedLong)
-
-	MapRunItemCounts_resultsWritten = MapRunItemCounts.AddMember("resultsWritten", _UnsignedLong)
-
-	MapRunItemCounts_failuresNotRedrivable = MapRunItemCounts.AddMember("failuresNotRedrivable", _LongObject)
-
-	MapRunItemCounts_pendingRedrive = MapRunItemCounts.AddMember("pendingRedrive", _LongObject)
-
-	MapRunListItem_executionArn = MapRunListItem.AddMember("executionArn", _Arn)
-
-	MapRunListItem_mapRunArn = MapRunListItem.AddMember("mapRunArn", _LongArn)
-
-	MapRunListItem_stateMachineArn = MapRunListItem.AddMember("stateMachineArn", _Arn)
-
-	MapRunListItem_startDate = MapRunListItem.AddMember("startDate", _Timestamp)
-
-	MapRunListItem_stopDate = MapRunListItem.AddMember("stopDate", _Timestamp)
-
-	_MapRunList_member = _MapRunList.AddMember("member", MapRunListItem)
-
-	MapRunStatus_RUNNING = MapRunStatus.AddMember("RUNNING", smithyprelude.Unit)
-
-	MapRunStatus_SUCCEEDED = MapRunStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	MapRunStatus_FAILED = MapRunStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	MapRunStatus_ABORTED = MapRunStatus.AddMember("ABORTED", smithyprelude.Unit)
-
-	MissingRequiredParameter_message = MissingRequiredParameter.AddMember("message", _ErrorMessage)
-
-	MockErrorOutput_error = MockErrorOutput.AddMember("error", _SensitiveError)
-
-	MockErrorOutput_cause = MockErrorOutput.AddMember("cause", _SensitiveCause)
-
-	MockResponseValidationMode_STRICT = MockResponseValidationMode.AddMember("STRICT", smithyprelude.Unit)
-
-	MockResponseValidationMode_PRESENT = MockResponseValidationMode.AddMember("PRESENT", smithyprelude.Unit)
-
-	MockResponseValidationMode_NONE = MockResponseValidationMode.AddMember("NONE", smithyprelude.Unit)
-
-	MockInput_result = MockInput.AddMember("result", _SensitiveData)
-
-	MockInput_errorOutput = MockInput.AddMember("errorOutput", MockErrorOutput)
-
-	MockInput_fieldValidationMode = MockInput.AddMember("fieldValidationMode", MockResponseValidationMode)
-
-	ResourceNotFound_message = ResourceNotFound.AddMember("message", _ErrorMessage)
-
-	ResourceNotFound_resourceName = ResourceNotFound.AddMember("resourceName", _Arn)
-
-	RoutingConfigurationListItem_stateMachineVersionArn = RoutingConfigurationListItem.AddMember("stateMachineVersionArn", _Arn)
-
-	RoutingConfigurationListItem_weight = RoutingConfigurationListItem.AddMember("weight", _VersionWeight)
-
-	_RoutingConfigurationList_member = _RoutingConfigurationList.AddMember("member", RoutingConfigurationListItem)
-
-	ServiceQuotaExceededException_message = ServiceQuotaExceededException.AddMember("message", _ErrorMessage)
-
-	StateMachineAliasListItem_stateMachineAliasArn = StateMachineAliasListItem.AddMember("stateMachineAliasArn", _LongArn)
-
-	StateMachineAliasListItem_creationDate = StateMachineAliasListItem.AddMember("creationDate", _Timestamp)
-
-	_StateMachineAliasList_member = _StateMachineAliasList.AddMember("member", StateMachineAliasListItem)
-
-	StateMachineAlreadyExists_message = StateMachineAlreadyExists.AddMember("message", _ErrorMessage)
-
-	StateMachineDeleting_message = StateMachineDeleting.AddMember("message", _ErrorMessage)
-
-	StateMachineDoesNotExist_message = StateMachineDoesNotExist.AddMember("message", _ErrorMessage)
-
-	StateMachineLimitExceeded_message = StateMachineLimitExceeded.AddMember("message", _ErrorMessage)
-
-	StateMachineType_STANDARD = StateMachineType.AddMember("STANDARD", smithyprelude.Unit)
-
-	StateMachineType_EXPRESS = StateMachineType.AddMember("EXPRESS", smithyprelude.Unit)
-
-	StateMachineListItem_stateMachineArn = StateMachineListItem.AddMember("stateMachineArn", _Arn)
-
-	StateMachineListItem_name = StateMachineListItem.AddMember("name", _Name)
-
-	StateMachineListItem_type = StateMachineListItem.AddMember("type", StateMachineType)
-
-	StateMachineListItem_creationDate = StateMachineListItem.AddMember("creationDate", _Timestamp)
-
-	_StateMachineList_member = _StateMachineList.AddMember("member", StateMachineListItem)
-
-	StateMachineStatus_ACTIVE = StateMachineStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	StateMachineStatus_DELETING = StateMachineStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	StateMachineTypeNotSupported_message = StateMachineTypeNotSupported.AddMember("message", _ErrorMessage)
-
-	StateMachineVersionListItem_stateMachineVersionArn = StateMachineVersionListItem.AddMember("stateMachineVersionArn", _LongArn)
-
-	StateMachineVersionListItem_creationDate = StateMachineVersionListItem.AddMember("creationDate", _Timestamp)
-
-	_StateMachineVersionList_member = _StateMachineVersionList.AddMember("member", StateMachineVersionListItem)
-
-	SyncExecutionStatus_SUCCEEDED = SyncExecutionStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	SyncExecutionStatus_FAILED = SyncExecutionStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	SyncExecutionStatus_TIMED_OUT = SyncExecutionStatus.AddMember("TIMED_OUT", smithyprelude.Unit)
-
-	Tag_key = Tag.AddMember("key", _TagKey)
-
-	Tag_value = Tag.AddMember("value", _TagValue)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
-	TaskDoesNotExist_message = TaskDoesNotExist.AddMember("message", _ErrorMessage)
-
-	TaskTimedOut_message = TaskTimedOut.AddMember("message", _ErrorMessage)
-
-	TestExecutionStatus_SUCCEEDED = TestExecutionStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	TestExecutionStatus_FAILED = TestExecutionStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	TestExecutionStatus_RETRIABLE = TestExecutionStatus.AddMember("RETRIABLE", smithyprelude.Unit)
-
-	TestExecutionStatus_CAUGHT_ERROR = TestExecutionStatus.AddMember("CAUGHT_ERROR", smithyprelude.Unit)
-
-	TestStateConfiguration_retrierRetryCount = TestStateConfiguration.AddMember("retrierRetryCount", _RetrierRetryCount)
-
-	TestStateConfiguration_errorCausedByState = TestStateConfiguration.AddMember("errorCausedByState", _TestStateStateName)
-
-	TestStateConfiguration_mapIterationFailureCount = TestStateConfiguration.AddMember("mapIterationFailureCount", _MapIterationFailureCount)
-
-	TestStateConfiguration_mapItemReaderData = TestStateConfiguration.AddMember("mapItemReaderData", _SensitiveData)
-
-	TooManyTags_message = TooManyTags.AddMember("message", _ErrorMessage)
-
-	TooManyTags_resourceName = TooManyTags.AddMember("resourceName", _Arn)
-
-	TracingConfiguration_enabled = TracingConfiguration.AddMember("enabled", _Enabled)
-
-	ValidateStateMachineDefinitionSeverity_ERROR = ValidateStateMachineDefinitionSeverity.AddMember("ERROR", smithyprelude.Unit)
-
-	ValidateStateMachineDefinitionSeverity_WARNING = ValidateStateMachineDefinitionSeverity.AddMember("WARNING", smithyprelude.Unit)
-
-	ValidateStateMachineDefinitionDiagnostic_severity = ValidateStateMachineDefinitionDiagnostic.AddMember("severity", ValidateStateMachineDefinitionSeverity)
-
-	ValidateStateMachineDefinitionDiagnostic_code = ValidateStateMachineDefinitionDiagnostic.AddMember("code", _ValidateStateMachineDefinitionCode)
-
-	ValidateStateMachineDefinitionDiagnostic_message = ValidateStateMachineDefinitionDiagnostic.AddMember("message", _ValidateStateMachineDefinitionMessage)
-
-	ValidateStateMachineDefinitionDiagnostic_location = ValidateStateMachineDefinitionDiagnostic.AddMember("location", _ValidateStateMachineDefinitionLocation)
-
-	_ValidateStateMachineDefinitionDiagnosticList_member = _ValidateStateMachineDefinitionDiagnosticList.AddMember("member", ValidateStateMachineDefinitionDiagnostic)
-
-	ValidateStateMachineDefinitionResultCode_OK = ValidateStateMachineDefinitionResultCode.AddMember("OK", smithyprelude.Unit)
-
-	ValidateStateMachineDefinitionResultCode_FAIL = ValidateStateMachineDefinitionResultCode.AddMember("FAIL", smithyprelude.Unit)
-
-	ValidationExceptionReason_API_DOES_NOT_SUPPORT_LABELED_ARNS = ValidationExceptionReason.AddMember("API_DOES_NOT_SUPPORT_LABELED_ARNS", smithyprelude.Unit)
-
-	ValidationExceptionReason_MISSING_REQUIRED_PARAMETER = ValidationExceptionReason.AddMember("MISSING_REQUIRED_PARAMETER", smithyprelude.Unit)
-
-	ValidationExceptionReason_CANNOT_UPDATE_COMPLETED_MAP_RUN = ValidationExceptionReason.AddMember("CANNOT_UPDATE_COMPLETED_MAP_RUN", smithyprelude.Unit)
-
-	ValidationExceptionReason_INVALID_ROUTING_CONFIGURATION = ValidationExceptionReason.AddMember("INVALID_ROUTING_CONFIGURATION", smithyprelude.Unit)
-
-	ValidationException_message = ValidationException.AddMember("message", _ErrorMessage)
-
-	ValidationException_reason = ValidationException.AddMember("reason", ValidationExceptionReason)
-
-	_VariableNameList_member = _VariableNameList.AddMember("member", _VariableName)
-
-	_VariableReferences_key = _VariableReferences.AddMember("key", _StateName)
-
-	_VariableReferences_value = _VariableReferences.AddMember("value", _VariableNameList)
-
-	CreateActivityInput_name = CreateActivityInput.AddMember("name", _Name)
-
-	CreateActivityInput_tags = CreateActivityInput.AddMember("tags", _TagList)
-
-	CreateActivityInput_encryptionConfiguration = CreateActivityInput.AddMember("encryptionConfiguration", EncryptionConfiguration)
-
-	CreateActivityOutput_activityArn = CreateActivityOutput.AddMember("activityArn", _Arn)
-
-	CreateActivityOutput_creationDate = CreateActivityOutput.AddMember("creationDate", _Timestamp)
-
-	CreateStateMachineAliasInput_description = CreateStateMachineAliasInput.AddMember("description", _AliasDescription)
-
-	CreateStateMachineAliasInput_name = CreateStateMachineAliasInput.AddMember("name", _CharacterRestrictedName)
-
-	CreateStateMachineAliasInput_routingConfiguration = CreateStateMachineAliasInput.AddMember("routingConfiguration", _RoutingConfigurationList)
-
-	CreateStateMachineAliasOutput_stateMachineAliasArn = CreateStateMachineAliasOutput.AddMember("stateMachineAliasArn", _Arn)
-
-	CreateStateMachineAliasOutput_creationDate = CreateStateMachineAliasOutput.AddMember("creationDate", _Timestamp)
-
-	CreateStateMachineInput_name = CreateStateMachineInput.AddMember("name", _Name)
-
-	CreateStateMachineInput_definition = CreateStateMachineInput.AddMember("definition", _Definition)
-
-	CreateStateMachineInput_roleArn = CreateStateMachineInput.AddMember("roleArn", _Arn)
-
-	CreateStateMachineInput_type = CreateStateMachineInput.AddMember("type", StateMachineType)
-
-	CreateStateMachineInput_loggingConfiguration = CreateStateMachineInput.AddMember("loggingConfiguration", LoggingConfiguration)
-
-	CreateStateMachineInput_tags = CreateStateMachineInput.AddMember("tags", _TagList)
-
-	CreateStateMachineInput_tracingConfiguration = CreateStateMachineInput.AddMember("tracingConfiguration", TracingConfiguration)
-
-	CreateStateMachineInput_publish = CreateStateMachineInput.AddMember("publish", _Publish)
-
-	CreateStateMachineInput_versionDescription = CreateStateMachineInput.AddMember("versionDescription", _VersionDescription)
-
-	CreateStateMachineInput_encryptionConfiguration = CreateStateMachineInput.AddMember("encryptionConfiguration", EncryptionConfiguration)
-
-	CreateStateMachineOutput_stateMachineArn = CreateStateMachineOutput.AddMember("stateMachineArn", _Arn)
-
-	CreateStateMachineOutput_creationDate = CreateStateMachineOutput.AddMember("creationDate", _Timestamp)
-
-	CreateStateMachineOutput_stateMachineVersionArn = CreateStateMachineOutput.AddMember("stateMachineVersionArn", _Arn)
-
-	DeleteActivityInput_activityArn = DeleteActivityInput.AddMember("activityArn", _Arn)
-
-	DeleteStateMachineAliasInput_stateMachineAliasArn = DeleteStateMachineAliasInput.AddMember("stateMachineAliasArn", _Arn)
-
-	DeleteStateMachineInput_stateMachineArn = DeleteStateMachineInput.AddMember("stateMachineArn", _Arn)
-
-	DeleteStateMachineVersionInput_stateMachineVersionArn = DeleteStateMachineVersionInput.AddMember("stateMachineVersionArn", _LongArn)
-
-	DescribeActivityInput_activityArn = DescribeActivityInput.AddMember("activityArn", _Arn)
-
-	DescribeActivityOutput_activityArn = DescribeActivityOutput.AddMember("activityArn", _Arn)
-
-	DescribeActivityOutput_name = DescribeActivityOutput.AddMember("name", _Name)
-
-	DescribeActivityOutput_creationDate = DescribeActivityOutput.AddMember("creationDate", _Timestamp)
-
-	DescribeActivityOutput_encryptionConfiguration = DescribeActivityOutput.AddMember("encryptionConfiguration", EncryptionConfiguration)
-
-	DescribeExecutionInput_executionArn = DescribeExecutionInput.AddMember("executionArn", _Arn)
-
-	DescribeExecutionInput_includedData = DescribeExecutionInput.AddMember("includedData", IncludedData)
-
-	DescribeExecutionOutput_executionArn = DescribeExecutionOutput.AddMember("executionArn", _Arn)
-
-	DescribeExecutionOutput_stateMachineArn = DescribeExecutionOutput.AddMember("stateMachineArn", _Arn)
-
-	DescribeExecutionOutput_name = DescribeExecutionOutput.AddMember("name", _Name)
-
-	DescribeExecutionOutput_status = DescribeExecutionOutput.AddMember("status", ExecutionStatus)
-
-	DescribeExecutionOutput_startDate = DescribeExecutionOutput.AddMember("startDate", _Timestamp)
-
-	DescribeExecutionOutput_stopDate = DescribeExecutionOutput.AddMember("stopDate", _Timestamp)
-
-	DescribeExecutionOutput_input = DescribeExecutionOutput.AddMember("input", _SensitiveData)
-
-	DescribeExecutionOutput_inputDetails = DescribeExecutionOutput.AddMember("inputDetails", CloudWatchEventsExecutionDataDetails)
-
-	DescribeExecutionOutput_output = DescribeExecutionOutput.AddMember("output", _SensitiveData)
-
-	DescribeExecutionOutput_outputDetails = DescribeExecutionOutput.AddMember("outputDetails", CloudWatchEventsExecutionDataDetails)
-
-	DescribeExecutionOutput_traceHeader = DescribeExecutionOutput.AddMember("traceHeader", _TraceHeader)
-
-	DescribeExecutionOutput_mapRunArn = DescribeExecutionOutput.AddMember("mapRunArn", _LongArn)
-
-	DescribeExecutionOutput_error = DescribeExecutionOutput.AddMember("error", _SensitiveError)
-
-	DescribeExecutionOutput_cause = DescribeExecutionOutput.AddMember("cause", _SensitiveCause)
-
-	DescribeExecutionOutput_stateMachineVersionArn = DescribeExecutionOutput.AddMember("stateMachineVersionArn", _Arn)
-
-	DescribeExecutionOutput_stateMachineAliasArn = DescribeExecutionOutput.AddMember("stateMachineAliasArn", _Arn)
-
-	DescribeExecutionOutput_redriveCount = DescribeExecutionOutput.AddMember("redriveCount", _RedriveCount)
-
-	DescribeExecutionOutput_redriveDate = DescribeExecutionOutput.AddMember("redriveDate", _Timestamp)
-
-	DescribeExecutionOutput_redriveStatus = DescribeExecutionOutput.AddMember("redriveStatus", ExecutionRedriveStatus)
-
-	DescribeExecutionOutput_redriveStatusReason = DescribeExecutionOutput.AddMember("redriveStatusReason", _SensitiveData)
-
-	DescribeMapRunInput_mapRunArn = DescribeMapRunInput.AddMember("mapRunArn", _LongArn)
-
-	DescribeMapRunOutput_mapRunArn = DescribeMapRunOutput.AddMember("mapRunArn", _LongArn)
-
-	DescribeMapRunOutput_executionArn = DescribeMapRunOutput.AddMember("executionArn", _Arn)
-
-	DescribeMapRunOutput_status = DescribeMapRunOutput.AddMember("status", MapRunStatus)
-
-	DescribeMapRunOutput_startDate = DescribeMapRunOutput.AddMember("startDate", _Timestamp)
-
-	DescribeMapRunOutput_stopDate = DescribeMapRunOutput.AddMember("stopDate", _Timestamp)
-
-	DescribeMapRunOutput_maxConcurrency = DescribeMapRunOutput.AddMember("maxConcurrency", _MaxConcurrency)
-
-	DescribeMapRunOutput_toleratedFailurePercentage = DescribeMapRunOutput.AddMember("toleratedFailurePercentage", _ToleratedFailurePercentage)
-
-	DescribeMapRunOutput_toleratedFailureCount = DescribeMapRunOutput.AddMember("toleratedFailureCount", _ToleratedFailureCount)
-
-	DescribeMapRunOutput_itemCounts = DescribeMapRunOutput.AddMember("itemCounts", MapRunItemCounts)
-
-	DescribeMapRunOutput_executionCounts = DescribeMapRunOutput.AddMember("executionCounts", MapRunExecutionCounts)
-
-	DescribeMapRunOutput_redriveCount = DescribeMapRunOutput.AddMember("redriveCount", _RedriveCount)
-
-	DescribeMapRunOutput_redriveDate = DescribeMapRunOutput.AddMember("redriveDate", _Timestamp)
-
-	DescribeStateMachineAliasInput_stateMachineAliasArn = DescribeStateMachineAliasInput.AddMember("stateMachineAliasArn", _Arn)
-
-	DescribeStateMachineAliasOutput_stateMachineAliasArn = DescribeStateMachineAliasOutput.AddMember("stateMachineAliasArn", _Arn)
-
-	DescribeStateMachineAliasOutput_name = DescribeStateMachineAliasOutput.AddMember("name", _Name)
-
-	DescribeStateMachineAliasOutput_description = DescribeStateMachineAliasOutput.AddMember("description", _AliasDescription)
-
-	DescribeStateMachineAliasOutput_routingConfiguration = DescribeStateMachineAliasOutput.AddMember("routingConfiguration", _RoutingConfigurationList)
-
-	DescribeStateMachineAliasOutput_creationDate = DescribeStateMachineAliasOutput.AddMember("creationDate", _Timestamp)
-
-	DescribeStateMachineAliasOutput_updateDate = DescribeStateMachineAliasOutput.AddMember("updateDate", _Timestamp)
-
-	DescribeStateMachineForExecutionInput_executionArn = DescribeStateMachineForExecutionInput.AddMember("executionArn", _Arn)
-
-	DescribeStateMachineForExecutionInput_includedData = DescribeStateMachineForExecutionInput.AddMember("includedData", IncludedData)
-
-	DescribeStateMachineForExecutionOutput_stateMachineArn = DescribeStateMachineForExecutionOutput.AddMember("stateMachineArn", _Arn)
-
-	DescribeStateMachineForExecutionOutput_name = DescribeStateMachineForExecutionOutput.AddMember("name", _Name)
-
-	DescribeStateMachineForExecutionOutput_definition = DescribeStateMachineForExecutionOutput.AddMember("definition", _Definition)
-
-	DescribeStateMachineForExecutionOutput_roleArn = DescribeStateMachineForExecutionOutput.AddMember("roleArn", _Arn)
-
-	DescribeStateMachineForExecutionOutput_updateDate = DescribeStateMachineForExecutionOutput.AddMember("updateDate", _Timestamp)
-
-	DescribeStateMachineForExecutionOutput_loggingConfiguration = DescribeStateMachineForExecutionOutput.AddMember("loggingConfiguration", LoggingConfiguration)
-
-	DescribeStateMachineForExecutionOutput_tracingConfiguration = DescribeStateMachineForExecutionOutput.AddMember("tracingConfiguration", TracingConfiguration)
-
-	DescribeStateMachineForExecutionOutput_mapRunArn = DescribeStateMachineForExecutionOutput.AddMember("mapRunArn", _LongArn)
-
-	DescribeStateMachineForExecutionOutput_label = DescribeStateMachineForExecutionOutput.AddMember("label", _MapRunLabel)
-
-	DescribeStateMachineForExecutionOutput_revisionId = DescribeStateMachineForExecutionOutput.AddMember("revisionId", _RevisionId)
-
-	DescribeStateMachineForExecutionOutput_encryptionConfiguration = DescribeStateMachineForExecutionOutput.AddMember("encryptionConfiguration", EncryptionConfiguration)
-
-	DescribeStateMachineForExecutionOutput_variableReferences = DescribeStateMachineForExecutionOutput.AddMember("variableReferences", _VariableReferences)
-
-	DescribeStateMachineInput_stateMachineArn = DescribeStateMachineInput.AddMember("stateMachineArn", _Arn)
-
-	DescribeStateMachineInput_includedData = DescribeStateMachineInput.AddMember("includedData", IncludedData)
-
-	DescribeStateMachineOutput_stateMachineArn = DescribeStateMachineOutput.AddMember("stateMachineArn", _Arn)
-
-	DescribeStateMachineOutput_name = DescribeStateMachineOutput.AddMember("name", _Name)
-
-	DescribeStateMachineOutput_status = DescribeStateMachineOutput.AddMember("status", StateMachineStatus)
-
-	DescribeStateMachineOutput_definition = DescribeStateMachineOutput.AddMember("definition", _Definition)
-
-	DescribeStateMachineOutput_roleArn = DescribeStateMachineOutput.AddMember("roleArn", _Arn)
-
-	DescribeStateMachineOutput_type = DescribeStateMachineOutput.AddMember("type", StateMachineType)
-
-	DescribeStateMachineOutput_creationDate = DescribeStateMachineOutput.AddMember("creationDate", _Timestamp)
-
-	DescribeStateMachineOutput_loggingConfiguration = DescribeStateMachineOutput.AddMember("loggingConfiguration", LoggingConfiguration)
-
-	DescribeStateMachineOutput_tracingConfiguration = DescribeStateMachineOutput.AddMember("tracingConfiguration", TracingConfiguration)
-
-	DescribeStateMachineOutput_label = DescribeStateMachineOutput.AddMember("label", _MapRunLabel)
-
-	DescribeStateMachineOutput_revisionId = DescribeStateMachineOutput.AddMember("revisionId", _RevisionId)
-
-	DescribeStateMachineOutput_description = DescribeStateMachineOutput.AddMember("description", _VersionDescription)
-
-	DescribeStateMachineOutput_encryptionConfiguration = DescribeStateMachineOutput.AddMember("encryptionConfiguration", EncryptionConfiguration)
-
-	DescribeStateMachineOutput_variableReferences = DescribeStateMachineOutput.AddMember("variableReferences", _VariableReferences)
-
-	GetActivityTaskInput_activityArn = GetActivityTaskInput.AddMember("activityArn", _Arn)
-
-	GetActivityTaskInput_workerName = GetActivityTaskInput.AddMember("workerName", _Name)
-
-	GetActivityTaskOutput_taskToken = GetActivityTaskOutput.AddMember("taskToken", _TaskToken)
-
-	GetActivityTaskOutput_input = GetActivityTaskOutput.AddMember("input", _SensitiveDataJobInput)
-
-	GetExecutionHistoryInput_executionArn = GetExecutionHistoryInput.AddMember("executionArn", _Arn)
-
-	GetExecutionHistoryInput_maxResults = GetExecutionHistoryInput.AddMember("maxResults", _PageSize)
-
-	GetExecutionHistoryInput_reverseOrder = GetExecutionHistoryInput.AddMember("reverseOrder", _ReverseOrder)
-
-	GetExecutionHistoryInput_nextToken = GetExecutionHistoryInput.AddMember("nextToken", _PageToken)
-
-	GetExecutionHistoryInput_includeExecutionData = GetExecutionHistoryInput.AddMember("includeExecutionData", _IncludeExecutionDataGetExecutionHistory)
-
-	GetExecutionHistoryOutput_events = GetExecutionHistoryOutput.AddMember("events", _HistoryEventList)
-
-	GetExecutionHistoryOutput_nextToken = GetExecutionHistoryOutput.AddMember("nextToken", _PageToken)
-
-	ListActivitiesInput_maxResults = ListActivitiesInput.AddMember("maxResults", _PageSize)
-
-	ListActivitiesInput_nextToken = ListActivitiesInput.AddMember("nextToken", _PageToken)
-
-	ListActivitiesOutput_activities = ListActivitiesOutput.AddMember("activities", _ActivityList)
-
-	ListActivitiesOutput_nextToken = ListActivitiesOutput.AddMember("nextToken", _PageToken)
-
-	ListExecutionsInput_stateMachineArn = ListExecutionsInput.AddMember("stateMachineArn", _Arn)
-
-	ListExecutionsInput_statusFilter = ListExecutionsInput.AddMember("statusFilter", ExecutionStatus)
-
-	ListExecutionsInput_maxResults = ListExecutionsInput.AddMember("maxResults", _PageSize)
-
-	ListExecutionsInput_nextToken = ListExecutionsInput.AddMember("nextToken", _ListExecutionsPageToken)
-
-	ListExecutionsInput_mapRunArn = ListExecutionsInput.AddMember("mapRunArn", _LongArn)
-
-	ListExecutionsInput_redriveFilter = ListExecutionsInput.AddMember("redriveFilter", ExecutionRedriveFilter)
-
-	ListExecutionsOutput_executions = ListExecutionsOutput.AddMember("executions", _ExecutionList)
-
-	ListExecutionsOutput_nextToken = ListExecutionsOutput.AddMember("nextToken", _ListExecutionsPageToken)
-
-	ListMapRunsInput_executionArn = ListMapRunsInput.AddMember("executionArn", _Arn)
-
-	ListMapRunsInput_maxResults = ListMapRunsInput.AddMember("maxResults", _PageSize)
-
-	ListMapRunsInput_nextToken = ListMapRunsInput.AddMember("nextToken", _PageToken)
-
-	ListMapRunsOutput_mapRuns = ListMapRunsOutput.AddMember("mapRuns", _MapRunList)
-
-	ListMapRunsOutput_nextToken = ListMapRunsOutput.AddMember("nextToken", _PageToken)
-
-	ListStateMachineAliasesInput_stateMachineArn = ListStateMachineAliasesInput.AddMember("stateMachineArn", _Arn)
-
-	ListStateMachineAliasesInput_nextToken = ListStateMachineAliasesInput.AddMember("nextToken", _PageToken)
-
-	ListStateMachineAliasesInput_maxResults = ListStateMachineAliasesInput.AddMember("maxResults", _PageSize)
-
-	ListStateMachineAliasesOutput_stateMachineAliases = ListStateMachineAliasesOutput.AddMember("stateMachineAliases", _StateMachineAliasList)
-
-	ListStateMachineAliasesOutput_nextToken = ListStateMachineAliasesOutput.AddMember("nextToken", _PageToken)
-
-	ListStateMachinesInput_maxResults = ListStateMachinesInput.AddMember("maxResults", _PageSize)
-
-	ListStateMachinesInput_nextToken = ListStateMachinesInput.AddMember("nextToken", _PageToken)
-
-	ListStateMachinesOutput_stateMachines = ListStateMachinesOutput.AddMember("stateMachines", _StateMachineList)
-
-	ListStateMachinesOutput_nextToken = ListStateMachinesOutput.AddMember("nextToken", _PageToken)
-
-	ListStateMachineVersionsInput_stateMachineArn = ListStateMachineVersionsInput.AddMember("stateMachineArn", _Arn)
-
-	ListStateMachineVersionsInput_nextToken = ListStateMachineVersionsInput.AddMember("nextToken", _PageToken)
-
-	ListStateMachineVersionsInput_maxResults = ListStateMachineVersionsInput.AddMember("maxResults", _PageSize)
-
-	ListStateMachineVersionsOutput_stateMachineVersions = ListStateMachineVersionsOutput.AddMember("stateMachineVersions", _StateMachineVersionList)
-
-	ListStateMachineVersionsOutput_nextToken = ListStateMachineVersionsOutput.AddMember("nextToken", _PageToken)
-
-	ListTagsForResourceInput_resourceArn = ListTagsForResourceInput.AddMember("resourceArn", _Arn)
-
-	ListTagsForResourceOutput_tags = ListTagsForResourceOutput.AddMember("tags", _TagList)
-
-	PublishStateMachineVersionInput_stateMachineArn = PublishStateMachineVersionInput.AddMember("stateMachineArn", _Arn)
-
-	PublishStateMachineVersionInput_revisionId = PublishStateMachineVersionInput.AddMember("revisionId", _RevisionId)
-
-	PublishStateMachineVersionInput_description = PublishStateMachineVersionInput.AddMember("description", _VersionDescription)
-
-	PublishStateMachineVersionOutput_creationDate = PublishStateMachineVersionOutput.AddMember("creationDate", _Timestamp)
-
-	PublishStateMachineVersionOutput_stateMachineVersionArn = PublishStateMachineVersionOutput.AddMember("stateMachineVersionArn", _Arn)
-
-	RedriveExecutionInput_executionArn = RedriveExecutionInput.AddMember("executionArn", _Arn)
-
-	RedriveExecutionInput_clientToken = RedriveExecutionInput.AddMember("clientToken", _ClientToken)
-
-	RedriveExecutionOutput_redriveDate = RedriveExecutionOutput.AddMember("redriveDate", _Timestamp)
-
-	SendTaskFailureInput_taskToken = SendTaskFailureInput.AddMember("taskToken", _TaskToken)
-
-	SendTaskFailureInput_error = SendTaskFailureInput.AddMember("error", _SensitiveError)
-
-	SendTaskFailureInput_cause = SendTaskFailureInput.AddMember("cause", _SensitiveCause)
-
-	SendTaskHeartbeatInput_taskToken = SendTaskHeartbeatInput.AddMember("taskToken", _TaskToken)
-
-	SendTaskSuccessInput_taskToken = SendTaskSuccessInput.AddMember("taskToken", _TaskToken)
-
-	SendTaskSuccessInput_output = SendTaskSuccessInput.AddMember("output", _SensitiveData)
-
-	StartExecutionInput_stateMachineArn = StartExecutionInput.AddMember("stateMachineArn", _Arn)
-
-	StartExecutionInput_name = StartExecutionInput.AddMember("name", _Name)
-
-	StartExecutionInput_input = StartExecutionInput.AddMember("input", _SensitiveData)
-
-	StartExecutionInput_traceHeader = StartExecutionInput.AddMember("traceHeader", _TraceHeader)
-
-	StartExecutionOutput_executionArn = StartExecutionOutput.AddMember("executionArn", _Arn)
-
-	StartExecutionOutput_startDate = StartExecutionOutput.AddMember("startDate", _Timestamp)
-
-	StartSyncExecutionInput_stateMachineArn = StartSyncExecutionInput.AddMember("stateMachineArn", _Arn)
-
-	StartSyncExecutionInput_name = StartSyncExecutionInput.AddMember("name", _Name)
-
-	StartSyncExecutionInput_input = StartSyncExecutionInput.AddMember("input", _SensitiveData)
-
-	StartSyncExecutionInput_traceHeader = StartSyncExecutionInput.AddMember("traceHeader", _TraceHeader)
-
-	StartSyncExecutionInput_includedData = StartSyncExecutionInput.AddMember("includedData", IncludedData)
-
-	StartSyncExecutionOutput_executionArn = StartSyncExecutionOutput.AddMember("executionArn", _Arn)
-
-	StartSyncExecutionOutput_stateMachineArn = StartSyncExecutionOutput.AddMember("stateMachineArn", _Arn)
-
-	StartSyncExecutionOutput_name = StartSyncExecutionOutput.AddMember("name", _Name)
-
-	StartSyncExecutionOutput_startDate = StartSyncExecutionOutput.AddMember("startDate", _Timestamp)
-
-	StartSyncExecutionOutput_stopDate = StartSyncExecutionOutput.AddMember("stopDate", _Timestamp)
-
-	StartSyncExecutionOutput_status = StartSyncExecutionOutput.AddMember("status", SyncExecutionStatus)
-
-	StartSyncExecutionOutput_error = StartSyncExecutionOutput.AddMember("error", _SensitiveError)
-
-	StartSyncExecutionOutput_cause = StartSyncExecutionOutput.AddMember("cause", _SensitiveCause)
-
-	StartSyncExecutionOutput_input = StartSyncExecutionOutput.AddMember("input", _SensitiveData)
-
-	StartSyncExecutionOutput_inputDetails = StartSyncExecutionOutput.AddMember("inputDetails", CloudWatchEventsExecutionDataDetails)
-
-	StartSyncExecutionOutput_output = StartSyncExecutionOutput.AddMember("output", _SensitiveData)
-
-	StartSyncExecutionOutput_outputDetails = StartSyncExecutionOutput.AddMember("outputDetails", CloudWatchEventsExecutionDataDetails)
-
-	StartSyncExecutionOutput_traceHeader = StartSyncExecutionOutput.AddMember("traceHeader", _TraceHeader)
-
-	StartSyncExecutionOutput_billingDetails = StartSyncExecutionOutput.AddMember("billingDetails", BillingDetails)
-
-	StopExecutionInput_executionArn = StopExecutionInput.AddMember("executionArn", _Arn)
-
-	StopExecutionInput_error = StopExecutionInput.AddMember("error", _SensitiveError)
-
-	StopExecutionInput_cause = StopExecutionInput.AddMember("cause", _SensitiveCause)
-
-	StopExecutionOutput_stopDate = StopExecutionOutput.AddMember("stopDate", _Timestamp)
-
-	TagResourceInput_resourceArn = TagResourceInput.AddMember("resourceArn", _Arn)
-
-	TagResourceInput_tags = TagResourceInput.AddMember("tags", _TagList)
-
-	TestStateInput_definition = TestStateInput.AddMember("definition", _Definition)
-
-	TestStateInput_roleArn = TestStateInput.AddMember("roleArn", _Arn)
-
-	TestStateInput_input = TestStateInput.AddMember("input", _SensitiveData)
-
-	TestStateInput_inspectionLevel = TestStateInput.AddMember("inspectionLevel", InspectionLevel)
-
-	TestStateInput_revealSecrets = TestStateInput.AddMember("revealSecrets", _RevealSecrets)
-
-	TestStateInput_variables = TestStateInput.AddMember("variables", _SensitiveData)
-
-	TestStateInput_stateName = TestStateInput.AddMember("stateName", _TestStateStateName)
-
-	TestStateInput_mock = TestStateInput.AddMember("mock", MockInput)
-
-	TestStateInput_context = TestStateInput.AddMember("context", _SensitiveData)
-
-	TestStateInput_stateConfiguration = TestStateInput.AddMember("stateConfiguration", TestStateConfiguration)
-
-	TestStateOutput_output = TestStateOutput.AddMember("output", _SensitiveData)
-
-	TestStateOutput_error = TestStateOutput.AddMember("error", _SensitiveError)
-
-	TestStateOutput_cause = TestStateOutput.AddMember("cause", _SensitiveCause)
-
-	TestStateOutput_inspectionData = TestStateOutput.AddMember("inspectionData", InspectionData)
-
-	TestStateOutput_nextState = TestStateOutput.AddMember("nextState", _StateName)
-
-	TestStateOutput_status = TestStateOutput.AddMember("status", TestExecutionStatus)
-
-	UntagResourceInput_resourceArn = UntagResourceInput.AddMember("resourceArn", _Arn)
-
-	UntagResourceInput_tagKeys = UntagResourceInput.AddMember("tagKeys", _TagKeyList)
-
-	UpdateMapRunInput_mapRunArn = UpdateMapRunInput.AddMember("mapRunArn", _LongArn)
-
-	UpdateMapRunInput_maxConcurrency = UpdateMapRunInput.AddMember("maxConcurrency", _MaxConcurrency)
-
-	UpdateMapRunInput_toleratedFailurePercentage = UpdateMapRunInput.AddMember("toleratedFailurePercentage", _ToleratedFailurePercentage)
-
-	UpdateMapRunInput_toleratedFailureCount = UpdateMapRunInput.AddMember("toleratedFailureCount", _ToleratedFailureCount)
-
-	UpdateStateMachineAliasInput_stateMachineAliasArn = UpdateStateMachineAliasInput.AddMember("stateMachineAliasArn", _Arn)
-
-	UpdateStateMachineAliasInput_description = UpdateStateMachineAliasInput.AddMember("description", _AliasDescription)
-
-	UpdateStateMachineAliasInput_routingConfiguration = UpdateStateMachineAliasInput.AddMember("routingConfiguration", _RoutingConfigurationList)
-
-	UpdateStateMachineAliasOutput_updateDate = UpdateStateMachineAliasOutput.AddMember("updateDate", _Timestamp)
-
-	UpdateStateMachineInput_stateMachineArn = UpdateStateMachineInput.AddMember("stateMachineArn", _Arn)
-
-	UpdateStateMachineInput_definition = UpdateStateMachineInput.AddMember("definition", _Definition)
-
-	UpdateStateMachineInput_roleArn = UpdateStateMachineInput.AddMember("roleArn", _Arn)
-
-	UpdateStateMachineInput_loggingConfiguration = UpdateStateMachineInput.AddMember("loggingConfiguration", LoggingConfiguration)
-
-	UpdateStateMachineInput_tracingConfiguration = UpdateStateMachineInput.AddMember("tracingConfiguration", TracingConfiguration)
-
-	UpdateStateMachineInput_publish = UpdateStateMachineInput.AddMember("publish", _Publish)
-
-	UpdateStateMachineInput_versionDescription = UpdateStateMachineInput.AddMember("versionDescription", _VersionDescription)
-
-	UpdateStateMachineInput_encryptionConfiguration = UpdateStateMachineInput.AddMember("encryptionConfiguration", EncryptionConfiguration)
-
-	UpdateStateMachineOutput_updateDate = UpdateStateMachineOutput.AddMember("updateDate", _Timestamp)
-
-	UpdateStateMachineOutput_revisionId = UpdateStateMachineOutput.AddMember("revisionId", _RevisionId)
-
-	UpdateStateMachineOutput_stateMachineVersionArn = UpdateStateMachineOutput.AddMember("stateMachineVersionArn", _Arn)
-
-	ValidateStateMachineDefinitionInput_definition = ValidateStateMachineDefinitionInput.AddMember("definition", _Definition)
-
-	ValidateStateMachineDefinitionInput_type = ValidateStateMachineDefinitionInput.AddMember("type", StateMachineType)
-
-	ValidateStateMachineDefinitionInput_severity = ValidateStateMachineDefinitionInput.AddMember("severity", ValidateStateMachineDefinitionSeverity)
-
-	ValidateStateMachineDefinitionInput_maxResults = ValidateStateMachineDefinitionInput.AddMember("maxResults", _ValidateStateMachineDefinitionMaxResult)
-
-	ValidateStateMachineDefinitionOutput_result = ValidateStateMachineDefinitionOutput.AddMember("result", ValidateStateMachineDefinitionResultCode)
-
-	ValidateStateMachineDefinitionOutput_diagnostics = ValidateStateMachineDefinitionOutput.AddMember("diagnostics", _ValidateStateMachineDefinitionDiagnosticList)
-
-	ValidateStateMachineDefinitionOutput_truncated = ValidateStateMachineDefinitionOutput.AddMember("truncated", _ValidateStateMachineDefinitionTruncated)
-
+const ns = "com.amazonaws.sfn"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eOBXg,
+	egGwk,
+	eTO69,
+	evGVH,
+	ed3KE,
+	etOga,
+	egAfj,
+	ezeMh,
+	eAzUG,
+	eKzhn,
+	e5XvA,
+	e0fJs,
+	esifA,
+	e4uI6,
+	eFtk5,
+	e20SS,
+	eVO1L,
+	eFkAz,
+	e79WB,
+	ecq75,
+	eiEke,
+	eM9Sf,
+	emZXy,
+	exopZ,
+	e3NTc,
+	e6u03,
+	eSPdW,
+	etkNy,
+	eFLes,
+	egc2m,
+	eTF9d,
+	elK4x,
+	edZFM,
+	eXxgq,
+	ebaGu,
+	evb6b,
+	edsD2,
+	ev3Sj,
+	eAZTM, ey2oH,
+	eXdQR, eeyE7,
+	eXY3c, ewnZz, eQrAW,
+	evG0r, eOotE,
+	enBb9, eCKj7,
+	eBlR6, eCV8L, eS22m, e1dUO,
+	eDSiT, ew9t2, eTFtG, ej09P, eBqgJ, ekPo8,
+	euMno, ebftL, ecJTG,
+	eyhRS, eVRSI,
+	e1uzt, eYNLI, eu1HQ,
+	eG8yW, ezB1i, evQod,
+	e49Xw, eyHa3,
+	enk8T,
+	ec9eP,
+	eJzH5, eKWt9, eYATp,
+	ed8JA, elKDg,
+	eKLML,
+	eVtQ1,
+	e6sSG, eS3r5, esA0U,
+	eIBIY,
+	eMQq9,
+	eWi8D, eA0nm,
+	eifqE, eui0v,
+	erXRE, eXdI4,
+	epQjI,
+	e2cCL,
+	eQWC1,
+	eNS4F, evddC, ex2Vr, eG1WD,
+	eg8Uk, ezaDO, eZ6dB,
+	euPT3,
+	eC0sn, eCxUm, ev3KL, ebh53, e2DFA,
+	eS5WL,
+	eHUnT,
+	eAYKc,
+	eFDEj, eosH4, e0XWl,
+	eLVR4, eZnVI,
+	efdAL, empqv,
+	e8OEm, eqQqQ, ex90m,
+	eES33, eYPRW,
+	ewE25, eb0fm,
+	ec2Qu, effWP, e2pcI, e5eMn, eDyQg, eofBM, e5ai5, ebWiY, e6zeB, eVgxH, emZgZ, e5trg, enaVk,
+	eMAYW, eU7TU,
+	eCqTo, eyMvW, eHRU1,
+	elXDM, efNXs,
+	ezyPQ, eRte4, e5hAN, eUkUf,
+	eUYDv, eWkBA, ewoEM, eLalF, eBV3t, eYfLB,
+	e8877, eQWFf, ejFEZ, eArZT, ekv6Y, eYYlK, epfqK,
+	e24Q1, eXK3r, ex7YW,
+	e0IAJ, ejh68, exhUl,
+	esA8P, e6RVq, eZQOc, embqH, eaiOq, eJbmS, eK8x0, esogz, ejIcT, eV0HD, eFykt, eexh7, e4N8I, ewFdr, e9YDM, eoPYn, ehkor, ezrzP, eFlfl, eUT55, egUIa, eyypP, exsCm, emiCG, ePxOi, e1Rfc, eYopj, e78dy, eidzM, e4wp5, e9KGT, etIoe, eMQfi, eMLHU, e7kbS, eHlIO, e1L2b, eQHFt, er20c, eRbvV, eQLXk, e7nvB,
+	e7GeH, eBI0B,
+	ekmyC, eDHV4,
+	eUaqD, eDE7s, e1gL4, eZKCc, eB7yO, emZew, e7Cu7, eUoxA, e5HO8, eJsnr, e0SbY, eV2bU, e0x1n, eUpAR, e4PjG, eUTKX, eKMbT, eM4A8, eBgZn, e6c1m, eFHfB, ecKGD, ejYaS, exBPQ, eJJyA, e6mtV, ekoFS, ePTWl, ep1xI, eWLJs, e6WHV, e52Bz, eDbyn, eTViW, ewSrD, e4WoP, eB1WD, enYli, e3w4p, eEBxF, eJkTW, emsRL, el3UQ, ez2NM, eAi1h, e3Nj1, ec3tz, eP1pp, eeYZr, eBz6A, ejfRR, ehiC0, egvxy, e6Go1, eiDCx, eTYeJ, e7kr0, epZFf, enpmD, ejUJl, eJA3x, enD6C, ebMX6,
+	eJtYK,
+	eFRHy,
+	epDAf,
+	eoFNC,
+	eiTOI,
+	eix8U,
+	ezr08,
+	eTay7, ercpc, ewhKb,
+	ebtVp,
+	eTuMJ,
+	eK9p4,
+	eDydx, ecw2n, eUAX7, eiXQ4, ex0Bg, ezA6s, ewnkh, eCwYb, eqZDV, eTfmz, eMUyo, etZlo, eGZhw, eYbMr, e9bDO, er0Vz, evvVX, eRbsO, eQY1B,
+	eXuPF, eScop, euczD, eUPlm, ejVzH, e6uYV,
+	eksw8, eqzkI, e9jtH, eT1po, eOQ66, ecxyq,
+	e0KYE, ewtrG, eZjFU, ecKVR,
+	exX5P, e0ve1, erFJ0, eRJ39,
+	e1o5v,
+	ejZyW,
+	ef8Qz,
+	eErS5, eOKfA,
+	eZ666, eOIAO,
+	ecxvz, edxbM,
+	e0FgJ, exhzq,
+	ed0Ao, euqot,
+	erJkp, eXMdo,
+	eWKQ8, eAD9y,
+	e1KIh, e17lF,
+	elyB3, ezK8M,
+	e1Ln4, erFoP,
+	ekJq8,
+	eJJBL, eRLGC, eKTQb,
+	eKbe2,
+	eSmrF, ek4xX, evsUo, eAHk0, ep4fs, ekXR5,
+	eDRM9, e4qAc,
+	eDYg7, eGcT1, egiMH,
+	e3lW7, eQDVf, ejwbT, eRDHV, eFQDl, e22pf,
+	ecda2, eAiQa, eNcaG,
+	eWqT8, eLj2M, eTeB4,
+	eDtbr, eDJG7, eNQnI,
+	evn3s, e4FnX, e6XYq,
+	eliGz,
+	ef18G, eB94i,
+	eZufF, eurOi,
+	eNNZy, eL5XE, eKOvx, eJmZK,
+	eEq02, eLoue, epGBv, eSXHF, e8WSX,
+	eL3kz,
+	e5Wms,
+	e6w43, eVfEa, evsu7,
+	ey6VR,
+	enoiM, eJjB8, ehxcc, eofV8, ejBTg, e7DXO, eTJ46, eySFF, excT3, ey7cy, eQXnN,
+	ecW3F, eTNrz, eDwgb,
+	e9suI, e93TE, eOQM8, enwYN, e4Q0D, evugF, egY8T, eKkpw, edixV, ecz4s, e7xTS,
+	ea4Oh,
+	exFS4, empNn,
+	e6kbz, ekaDQ, eLtpo, eBqKH, etVbQ, emMNy,
+	eD0mV, eJ22Y, eQvbk,
+	e1n2l, eVbWY,
+	eMAbl, eJoxJ, eXsib, e2d1V, enidS,
+	ewtCX, e34Kw,
+	eWAMp,
+	eXPd1, ehw7q,
+	eDh9G, evarX, esF8O,
+	efgcj, eloJL, ey5OR, eyfmk,
+	eUO0u, eDVVE, et03U, ek9Zp,
+	eLDAO,
+	e8Rgu,
+	eYH1Y,
+	eQ0pw,
+	eVPGl,
+	eOH0L, eQqLP, e1xXR,
+	e7IKK,
+	e1bP0,
+	eOD2w,
+	eXavH,
+	ea6l8,
+	e45LJ, eV30h,
+	ePbMt, elYem, eDuop,
+	eLg3r,
+	eeBIB,
+	eNqJp,
+	eacZW,
+	e0a0b, eqpX5,
+	eIWM4, eLSJu, eFDxU, eZhYY,
+	ebo8i, ecGkQ, evFPj, elSkr, eIyPM, eChMV,
+	eKUiA, eW04B,
+	eGQ6C, eMWYe, esgR7,
+	eIxix, eTidN,
+	eKCUw, ex7p2,
+	eGdNj, esfbV,
+	eHpkd, etdmB,
+	e1Usj, eN6wX,
+	etLzg, eVVvs, ew6iK, eh8Ew, eUmP5,
+	e484X, e1mMD, ebdWw,
+	eXJoi, e0yzM, e5DHB,
+	eca5t, eAsN1,
+	eiCry, eI4GZ,
+	e6PRk, eWlpC, eUEcQ,
+	eojcj,
+	eAQR8, eriai, eF0Np, eVUdw,
+	e40B7, e0SLl, eLq6I,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eUO8c, eK02s,
+	e8jAT, esuaA,
+	eaNYw, eVi0I, eJDND, ePyQv, eZX22,
+	ejttD, eMam4, enHmB, eyv1g, eADej, eKemg, e9SLE, eAJ4L,
+	eWsyx, ehfT1, eaGAI,
+	etgcD, ejX8v, ek8D5, emhRL, esKFY,
+	euYHZ, eElGF, e8eOo, exPwx, eOIPj,
+	eZSYW, ebsYr, eC0f5, exoXD, elwsQ,
+	ezv9v, ePtOz, eRJVB, ez51I, e56gs,
+	ebhFl, eDspo,
+	edFxU, eztyO, eX1c5, erycM, ePtkx,
+	eXUeu,
+	ecRO7, eRkXI, eiKCM, eDOmv, eMwq2,
+	eizAh, eSLAM, egK2A, eCGkO, eAr1s,
+	e1TJb,
+	eKfyX,
+	enIVj,
+	eHfIY,
+	ehUBd,
+	eSKv3, eBUgI, eVQpJ,
+	eYg92,
+	eGlun, eRASr,
+	eHyEO,
+	eMS3v,
+	eY86s,
+	emidu,
+	eCeAT,
+	eyS1l, ebQKJ, evrSj, ed6HA, eXH6p,
+	eBqrN, elORO,
+	ejo4b,
+	es91Y,
+	eTZ56,
+	ewT5i, e5vzt, euRcs,
+	epgPL, ehhz3, ezf8X,
+	eRaEp,
+	eOfYK, eCVAt, epjkU,
+	eKUWJ, eN5cQ, euHXz, e1iiX, eG9jo,
+	e4Kje,
+	ekLBi, eXWrS,
+	e7c92, eeLLG, ew0dR,
+	eFQxC,
+	ee9Nh,
+	ekkZ1,
+	eyMtU, ewcNa, enRQ3, eZ7X3,
+	eYx84, eGqio, eSver,
+	ekcl3, eZ2zl, e1t4d, e0Wzg,
+	ewF4y, eSEZS, erNkr,
+	edbpx, edKcV, e97Wt, eSkut, eQ9q9, eWhtK, e1Yjv, eULSE, e6ngj, e3WL8, eWK1g,
+	ebFrp, eaDlz, eWXGC, eQCiu,
+	eXNGf, eMPFJ,
+	enV4M,
+	eZr2J, enMYE,
+	e7Ls9,
+	e5iYp, eBV0W,
+	e8w6s,
+	eFD3L, eDg6o,
+	eiV1m,
+	eIHer, e3YMH,
+	eIHMv, eplu3, ec5ie, eUViy, enyUU,
+	eB5fz, eOLBf, evDgW,
+	e6xnU, eiIkB, eNJke, eLy3m, ewiN1, ew8HG, eVn1P, eglHL, eQijp, eB0a1, ef88d, eBCKE, eJPyA, eKBO6, egctH, eHouq, eTPmd, eJwa0, emeSj, e7JOf, ebySW,
+	eqQjO, elB1N,
+	ehgoZ, e3BJM, e2kos, eFyqN, ewkOg, ekR3G, eiCbm, eVkny, ePUY0, efIPA, eGljC, eqO90, eH3yg,
+	eJzCy, eo420,
+	eVVZn, et4r7, etrjC, eV8Kj, ewvrQ, eJnQL, ebe7s,
+	e5qwk, eIQ29, eDCx9,
+	eEiLB, eKHha, eAfwz, eoSHF, egm4z, eMies, eRQ8c, eQP9y, e26Zc, e7skC, eyft4, eyJgB, e7fNK,
+	eQbQ7, ekmpA, eW7CF,
+	eD03D, eQZEU, et7JM, egynQ, enxNd, eUGWR, eoN4S, e2kFX, eACpX, eWsAo, eKCNk, emHkP, eI0tI, ep4MY, eRvC5,
+	eC0vU, eu6HB, erW80,
+	eYVeJ, ezMaF, ewgY8,
+	ek8Nm, e9CqC, ee4qf, ekBQ5, eZnJk, ejjOL,
+	ekI2S, e97Du, epeYf,
+	epVQT, eQtbc, eyioC,
+	eheKH, eRUg5, evy64,
+	edBYx, ea0i3, eYEIB, eNY08, e8Nne, ecTmg, ecYwH,
+	eZC09, eR8PO, eB1Ov,
+	ecRV0, e7Hli, e8PaK, e1Ds0,
+	epbf9, eBORq, eoh29,
+	eD41P, eWs1d, easlq, eeIyv,
+	eqHiq, eFbMp, eUxIx,
+	eUkiA, eiLlp, eS3Nj,
+	eqxnk, edoU5, eDBtT,
+	e9P8s, eTeXd, eKnqO, eoiNo,
+	ewqiT, euc6M, eyuVS,
+	eICp0, ebcjk,
+	e1Zyj, e1hHY,
+	esZvf, eMREx, edBFI, eTvEy,
+	ehwzA, e6pxJ, evECd,
+	eSVg4, eD1Cy, eBntw,
+	egsTd, ezfoN,
+	enc84, eImVQ, eRxlP, ecBiw,
+	ej71w,
+	ef6cO, eSxIE,
+	eUDoF,
+	esWcC, eTPkV, ekJES,
+	ejt8N,
+	eRf18, e4neS, eA321, eqz5U, eSNE2,
+	eqnZj, ebSOh, eHqAW,
+	eGUFQ, eZ7J7, eDIPG, enqtF, e1NKx, exbZW,
+	eEDwo, eSYt3, eU4LX, exvfe, epCOm, ew7Ve, ehOtq, ei2ta, eIyeL, eGh3z, exPYI, eKTo5, eXKrn, ezweS, eTyzY,
+	eV2IP, efxZE, ee2V8, eCgyx,
+	efOod, e6cSG,
+	eC116, esAPj, eYvO8,
+	eSplO,
+	e3anM, eJSNz, egpdp, eKAZJ, ekvAW, eW6ih, e6piy, emME4, e8pht, eSbt0, eU6xE,
+	ern1N, e8owU, eRhs2, ek2ku, egKnw, eX3Pd, e6rxd,
+	esgWv, era5Z, etH3x,
+	eXYR6,
+	epVG5, edCVs, eAePd, ePoa8, eZbWG,
+	e39Wq,
+	eQTVw, eRXcO, efxQZ, emnOT,
+	eRoIL, er5yv,
+	eU07v, eh57s, etpUZ, eNZoY, eXSLw, eSfGd, eQjIX, eLeH4, etult,
+	e127a, e6P3d, e7PJP, eM3e6,
+	eq6j8, eC1aj, edU6e, ee4JE, eUriz,
+	ewPPu, eDJYN, e8Q9u, eimwv smithy.SchemaExtensions
+
+var iOBXg = n("CreateActivity")
+var igGwk = n("CreateStateMachine")
+var iTO69 = n("CreateStateMachineAlias")
+var ivGVH = n("DeleteActivity")
+var id3KE = n("DeleteStateMachine")
+var itOga = n("DeleteStateMachineAlias")
+var igAfj = n("DeleteStateMachineVersion")
+var izeMh = n("DescribeActivity")
+var iAzUG = n("DescribeExecution")
+var iKzhn = n("DescribeMapRun")
+var i5XvA = n("DescribeStateMachine")
+var i0fJs = n("DescribeStateMachineAlias")
+var isifA = n("DescribeStateMachineForExecution")
+var i4uI6 = n("GetActivityTask")
+var iFtk5 = n("GetExecutionHistory")
+var i20SS = n("ListActivities")
+var iVO1L = n("ListExecutions")
+var iFkAz = n("ListMapRuns")
+var i79WB = n("ListStateMachineAliases")
+var icq75 = n("ListStateMachines")
+var iiEke = n("ListStateMachineVersions")
+var iM9Sf = n("ListTagsForResource")
+var imZXy = n("PublishStateMachineVersion")
+var ixopZ = n("RedriveExecution")
+var i3NTc = n("SendTaskFailure")
+var i6u03 = n("SendTaskHeartbeat")
+var iSPdW = n("SendTaskSuccess")
+var itkNy = n("StartExecution")
+var iFLes = n("StartSyncExecution")
+var igc2m = n("StopExecution")
+var iTF9d = n("TagResource")
+var ilK4x = n("TestState")
+var idZFM = n("UntagResource")
+var iXxgq = n("UpdateMapRun")
+var ibaGu = n("UpdateStateMachine")
+var ivb6b = n("UpdateStateMachineAlias")
+var idsD2 = n("ValidateStateMachineDefinition")
+var iv3Sj = n("AWSStepFunctions")
+var iAZTM = n("ActivityAlreadyExists")
+var iXdQR = n("ActivityDoesNotExist")
+var iXY3c = n("ActivityFailedEventDetails")
+var ivG0r = n("ActivityLimitExceeded")
+var inBb9 = n("ActivityList")
+var iBlR6 = n("ActivityListItem")
+var iDSiT = n("ActivityScheduledEventDetails")
+var iuMno = n("ActivityScheduleFailedEventDetails")
+var iyhRS = n("ActivityStartedEventDetails")
+var i1uzt = n("ActivitySucceededEventDetails")
+var iG8yW = n("ActivityTimedOutEventDetails")
+var i49Xw = n("ActivityWorkerLimitExceeded")
+var ink8T = n("AliasDescription")
+var ic9eP = n("Arn")
+var iJzH5 = n("AssignedVariables")
+var id8JA = n("AssignedVariablesDetails")
+var iKLML = n("BilledDuration")
+var iVtQ1 = n("BilledMemoryUsed")
+var i6sSG = n("BillingDetails")
+var iIBIY = n("CharacterRestrictedName")
+var iMQq9 = n("ClientToken")
+var iWi8D = n("CloudWatchEventsExecutionDataDetails")
+var iifqE = n("CloudWatchLogsLogGroup")
+var irXRE = n("ConflictException")
+var ipQjI = n("ConnectorParameters")
+var i2cCL = n("Definition")
+var iQWC1 = n("Enabled")
+var iNS4F = n("EncryptionConfiguration")
+var ig8Uk = n("EncryptionType")
+var iuPT3 = n("ErrorMessage")
+var iC0sn = n("EvaluationFailedEventDetails")
+var iS5WL = n("EvaluationFailureLocation")
+var iHUnT = n("EventId")
+var iAYKc = n("ExceptionHandlerIndex")
+var iFDEj = n("ExecutionAbortedEventDetails")
+var iLVR4 = n("ExecutionAlreadyExists")
+var ifdAL = n("ExecutionDoesNotExist")
+var i8OEm = n("ExecutionFailedEventDetails")
+var iES33 = n("ExecutionLimitExceeded")
+var iwE25 = n("ExecutionList")
+var ic2Qu = n("ExecutionListItem")
+var iMAYW = n("ExecutionNotRedrivable")
+var iCqTo = n("ExecutionRedriveFilter")
+var ilXDM = n("ExecutionRedrivenEventDetails")
+var izyPQ = n("ExecutionRedriveStatus")
+var iUYDv = n("ExecutionStartedEventDetails")
+var i8877 = n("ExecutionStatus")
+var i24Q1 = n("ExecutionSucceededEventDetails")
+var i0IAJ = n("ExecutionTimedOutEventDetails")
+var isA8P = n("HistoryEvent")
+var i7GeH = n("HistoryEventExecutionDataDetails")
+var ikmyC = n("HistoryEventList")
+var iUaqD = n("HistoryEventType")
+var iJtYK = n("HTTPBody")
+var iFRHy = n("HTTPHeaders")
+var ipDAf = n("HTTPMethod")
+var ioFNC = n("HTTPProtocol")
+var iiTOI = n("HTTPStatusCode")
+var iix8U = n("HTTPStatusMessage")
+var izr08 = n("Identity")
+var iTay7 = n("IncludedData")
+var ibtVp = n("includedDetails")
+var iTuMJ = n("IncludeExecutionData")
+var iK9p4 = n("IncludeExecutionDataGetExecutionHistory")
+var iDydx = n("InspectionData")
+var iXuPF = n("InspectionDataRequest")
+var iksw8 = n("InspectionDataResponse")
+var i0KYE = n("InspectionErrorDetails")
+var ixX5P = n("InspectionLevel")
+var i1o5v = n("InspectionMaxConcurrency")
+var ijZyW = n("InspectionToleratedFailureCount")
+var if8Qz = n("InspectionToleratedFailurePercentage")
+var iErS5 = n("InvalidArn")
+var iZ666 = n("InvalidDefinition")
+var icxvz = n("InvalidEncryptionConfiguration")
+var i0FgJ = n("InvalidExecutionInput")
+var id0Ao = n("InvalidLoggingConfiguration")
+var irJkp = n("InvalidName")
+var iWKQ8 = n("InvalidOutput")
+var i1KIh = n("InvalidToken")
+var ilyB3 = n("InvalidTracingConfiguration")
+var i1Ln4 = n("KmsAccessDeniedException")
+var ikJq8 = n("KmsDataKeyReusePeriodSeconds")
+var iJJBL = n("KmsInvalidStateException")
+var iKbe2 = n("KmsKeyId")
+var iSmrF = n("KmsKeyState")
+var iDRM9 = n("KmsThrottlingException")
+var iDYg7 = n("LambdaFunctionFailedEventDetails")
+var i3lW7 = n("LambdaFunctionScheduledEventDetails")
+var icda2 = n("LambdaFunctionScheduleFailedEventDetails")
+var iWqT8 = n("LambdaFunctionStartFailedEventDetails")
+var iDtbr = n("LambdaFunctionSucceededEventDetails")
+var ivn3s = n("LambdaFunctionTimedOutEventDetails")
+var iliGz = n("ListExecutionsPageToken")
+var if18G = n("LogDestination")
+var iZufF = n("LogDestinationList")
+var iNNZy = n("LoggingConfiguration")
+var iEq02 = n("LogLevel")
+var iL3kz = n("LongArn")
+var i5Wms = n("LongObject")
+var i6w43 = n("MapIterationEventDetails")
+var iy6VR = n("MapIterationFailureCount")
+var inoiM = n("MapRunExecutionCounts")
+var icW3F = n("MapRunFailedEventDetails")
+var i9suI = n("MapRunItemCounts")
+var ia4Oh = n("MapRunLabel")
+var ixFS4 = n("MapRunList")
+var i6kbz = n("MapRunListItem")
+var iD0mV = n("MapRunRedrivenEventDetails")
+var i1n2l = n("MapRunStartedEventDetails")
+var iMAbl = n("MapRunStatus")
+var iwtCX = n("MapStateStartedEventDetails")
+var iWAMp = n("MaxConcurrency")
+var iXPd1 = n("MissingRequiredParameter")
+var iDh9G = n("MockErrorOutput")
+var ifgcj = n("MockInput")
+var iUO0u = n("MockResponseValidationMode")
+var iLDAO = n("Name")
+var i8Rgu = n("PageSize")
+var iYH1Y = n("PageToken")
+var iQ0pw = n("Publish")
+var iVPGl = n("RedriveCount")
+var iOH0L = n("ResourceNotFound")
+var i7IKK = n("RetrierRetryCount")
+var i1bP0 = n("RetryBackoffIntervalSeconds")
+var iOD2w = n("RevealSecrets")
+var iXavH = n("ReverseOrder")
+var ia6l8 = n("RevisionId")
+var i45LJ = n("RoutingConfigurationList")
+var iPbMt = n("RoutingConfigurationListItem")
+var iLg3r = n("SensitiveCause")
+var ieBIB = n("SensitiveData")
+var iNqJp = n("SensitiveDataJobInput")
+var iacZW = n("SensitiveError")
+var i0a0b = n("ServiceQuotaExceededException")
+var iIWM4 = n("StateEnteredEventDetails")
+var ibo8i = n("StateExitedEventDetails")
+var iKUiA = n("StateMachineAliasList")
+var iGQ6C = n("StateMachineAliasListItem")
+var iIxix = n("StateMachineAlreadyExists")
+var iKCUw = n("StateMachineDeleting")
+var iGdNj = n("StateMachineDoesNotExist")
+var iHpkd = n("StateMachineLimitExceeded")
+var i1Usj = n("StateMachineList")
+var itLzg = n("StateMachineListItem")
+var i484X = n("StateMachineStatus")
+var iXJoi = n("StateMachineType")
+var ica5t = n("StateMachineTypeNotSupported")
+var iiCry = n("StateMachineVersionList")
+var i6PRk = n("StateMachineVersionListItem")
+var iojcj = n("StateName")
+var iAQR8 = n("SyncExecutionStatus")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iUO8c = n("TaskCredentials")
+var i8jAT = n("TaskDoesNotExist")
+var iaNYw = n("TaskFailedEventDetails")
+var ijttD = n("TaskScheduledEventDetails")
+var iWsyx = n("TaskStartedEventDetails")
+var itgcD = n("TaskStartFailedEventDetails")
+var iuYHZ = n("TaskSubmitFailedEventDetails")
+var iZSYW = n("TaskSubmittedEventDetails")
+var izv9v = n("TaskSucceededEventDetails")
+var ibhFl = n("TaskTimedOut")
+var idFxU = n("TaskTimedOutEventDetails")
+var iXUeu = n("TaskToken")
+var icRO7 = n("TestExecutionStatus")
+var iizAh = n("TestStateConfiguration")
+var i1TJb = n("TestStateStateName")
+var iKfyX = n("TimeoutInSeconds")
+var inIVj = n("Timestamp")
+var iHfIY = n("ToleratedFailureCount")
+var ihUBd = n("ToleratedFailurePercentage")
+var iSKv3 = n("TooManyTags")
+var iYg92 = n("TraceHeader")
+var iGlun = n("TracingConfiguration")
+var iHyEO = n("truncated")
+var iMS3v = n("UnsignedInteger")
+var iY86s = n("UnsignedLong")
+var imidu = n("URL")
+var iCeAT = n("ValidateStateMachineDefinitionCode")
+var iyS1l = n("ValidateStateMachineDefinitionDiagnostic")
+var iBqrN = n("ValidateStateMachineDefinitionDiagnosticList")
+var ijo4b = n("ValidateStateMachineDefinitionLocation")
+var is91Y = n("ValidateStateMachineDefinitionMaxResult")
+var iTZ56 = n("ValidateStateMachineDefinitionMessage")
+var iwT5i = n("ValidateStateMachineDefinitionResultCode")
+var ipgPL = n("ValidateStateMachineDefinitionSeverity")
+var iRaEp = n("ValidateStateMachineDefinitionTruncated")
+var iOfYK = n("ValidationException")
+var iKUWJ = n("ValidationExceptionReason")
+var i4Kje = n("VariableName")
+var ikLBi = n("VariableNameList")
+var i7c92 = n("VariableReferences")
+var iFQxC = n("VariableValue")
+var ie9Nh = n("VersionDescription")
+var ikkZ1 = n("VersionWeight")
+var iyMtU = n("CreateActivityInput")
+var iYx84 = n("CreateActivityOutput")
+var ikcl3 = n("CreateStateMachineAliasInput")
+var iwF4y = n("CreateStateMachineAliasOutput")
+var idbpx = n("CreateStateMachineInput")
+var ibFrp = n("CreateStateMachineOutput")
+var iXNGf = n("DeleteActivityInput")
+var inV4M = n("DeleteActivityOutput")
+var iZr2J = n("DeleteStateMachineAliasInput")
+var i7Ls9 = n("DeleteStateMachineAliasOutput")
+var i5iYp = n("DeleteStateMachineInput")
+var i8w6s = n("DeleteStateMachineOutput")
+var iFD3L = n("DeleteStateMachineVersionInput")
+var iiV1m = n("DeleteStateMachineVersionOutput")
+var iIHer = n("DescribeActivityInput")
+var iIHMv = n("DescribeActivityOutput")
+var iB5fz = n("DescribeExecutionInput")
+var i6xnU = n("DescribeExecutionOutput")
+var iqQjO = n("DescribeMapRunInput")
+var ihgoZ = n("DescribeMapRunOutput")
+var iJzCy = n("DescribeStateMachineAliasInput")
+var iVVZn = n("DescribeStateMachineAliasOutput")
+var i5qwk = n("DescribeStateMachineForExecutionInput")
+var iEiLB = n("DescribeStateMachineForExecutionOutput")
+var iQbQ7 = n("DescribeStateMachineInput")
+var iD03D = n("DescribeStateMachineOutput")
+var iC0vU = n("GetActivityTaskInput")
+var iYVeJ = n("GetActivityTaskOutput")
+var ik8Nm = n("GetExecutionHistoryInput")
+var ikI2S = n("GetExecutionHistoryOutput")
+var ipVQT = n("ListActivitiesInput")
+var iheKH = n("ListActivitiesOutput")
+var idBYx = n("ListExecutionsInput")
+var iZC09 = n("ListExecutionsOutput")
+var icRV0 = n("ListMapRunsInput")
+var ipbf9 = n("ListMapRunsOutput")
+var iD41P = n("ListStateMachineAliasesInput")
+var iqHiq = n("ListStateMachineAliasesOutput")
+var iUkiA = n("ListStateMachinesInput")
+var iqxnk = n("ListStateMachinesOutput")
+var i9P8s = n("ListStateMachineVersionsInput")
+var iwqiT = n("ListStateMachineVersionsOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var isZvf = n("PublishStateMachineVersionInput")
+var ihwzA = n("PublishStateMachineVersionOutput")
+var iSVg4 = n("RedriveExecutionInput")
+var igsTd = n("RedriveExecutionOutput")
+var inc84 = n("SendTaskFailureInput")
+var ij71w = n("SendTaskFailureOutput")
+var if6cO = n("SendTaskHeartbeatInput")
+var iUDoF = n("SendTaskHeartbeatOutput")
+var isWcC = n("SendTaskSuccessInput")
+var ijt8N = n("SendTaskSuccessOutput")
+var iRf18 = n("StartExecutionInput")
+var iqnZj = n("StartExecutionOutput")
+var iGUFQ = n("StartSyncExecutionInput")
+var iEDwo = n("StartSyncExecutionOutput")
+var iV2IP = n("StopExecutionInput")
+var ifOod = n("StopExecutionOutput")
+var iC116 = n("TagResourceInput")
+var iSplO = n("TagResourceOutput")
+var i3anM = n("TestStateInput")
+var irn1N = n("TestStateOutput")
+var isgWv = n("UntagResourceInput")
+var iXYR6 = n("UntagResourceOutput")
+var ipVG5 = n("UpdateMapRunInput")
+var i39Wq = n("UpdateMapRunOutput")
+var iQTVw = n("UpdateStateMachineAliasInput")
+var iRoIL = n("UpdateStateMachineAliasOutput")
+var iU07v = n("UpdateStateMachineInput")
+var i127a = n("UpdateStateMachineOutput")
+var iq6j8 = n("ValidateStateMachineDefinitionInput")
+var iwPPu = n("ValidateStateMachineDefinitionOutput")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://swf.amazonaws.com/doc/2015-07-20/"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mAZTM = l(&sy2oH)
+var mXdQR = l(&seyE7)
+var mXY3c = l(&swnZz, &sQrAW)
+var mvG0r = l(&sOotE)
+var mnBb9 = l(&sCKj7)
+var mBlR6 = l(&sCV8L, &sS22m, &s1dUO)
+var mDSiT = l(&sw9t2, &sTFtG, &sj09P, &sBqgJ, &skPo8)
+var muMno = l(&sbftL, &scJTG)
+var myhRS = l(&sVRSI)
+var m1uzt = l(&sYNLI, &su1HQ)
+var mG8yW = l(&szB1i, &svQod)
+var m49Xw = l(&syHa3)
+var mJzH5 = l(&sKWt9, &sYATp)
+var md8JA = l(&slKDg)
+var m6sSG = l(&sS3r5, &ssA0U)
+var mWi8D = l(&sA0nm)
+var mifqE = l(&sui0v)
+var mrXRE = l(&sXdI4)
+var mNS4F = l(&svddC, &sx2Vr, &sG1WD)
+var mg8Uk = l(&szaDO, &sZ6dB)
+var mC0sn = l(&sCxUm, &sv3KL, &sbh53, &s2DFA)
+var mFDEj = l(&sosH4, &s0XWl)
+var mLVR4 = l(&sZnVI)
+var mfdAL = l(&smpqv)
+var m8OEm = l(&sqQqQ, &sx90m)
+var mES33 = l(&sYPRW)
+var mwE25 = l(&sb0fm)
+var mc2Qu = lh(&hc2Qu, &sffWP, &s2pcI, &s5eMn, &sDyQg, &sofBM, &s5ai5, &sbWiY, &s6zeB, &sVgxH, &smZgZ, &s5trg, &snaVk)
+var mMAYW = l(&sU7TU)
+var mCqTo = l(&syMvW, &sHRU1)
+var mlXDM = l(&sfNXs)
+var mzyPQ = l(&sRte4, &s5hAN, &sUkUf)
+var mUYDv = l(&sWkBA, &swoEM, &sLalF, &sBV3t, &sYfLB)
+var m8877 = l(&sQWFf, &sjFEZ, &sArZT, &skv6Y, &sYYlK, &spfqK)
+var m24Q1 = l(&sXK3r, &sx7YW)
+var m0IAJ = l(&sjh68, &sxhUl)
+var msA8P = lh(&hsA8P, &s6RVq, &sZQOc, &smbqH, &saiOq, &sJbmS, &sK8x0, &ssogz, &sjIcT, &sV0HD, &sFykt, &sexh7, &s4N8I, &swFdr, &s9YDM, &soPYn, &shkor, &szrzP, &sFlfl, &sUT55, &sgUIa, &syypP, &sxsCm, &smiCG, &sPxOi, &s1Rfc, &sYopj, &s78dy, &sidzM, &s4wp5, &s9KGT, &stIoe, &sMQfi, &sMLHU, &s7kbS, &sHlIO, &s1L2b, &sQHFt, &sr20c, &sRbvV, &sQLXk, &s7nvB)
+var m7GeH = l(&sBI0B)
+var mkmyC = l(&sDHV4)
+var mUaqD = lh(&hUaqD, &sDE7s, &s1gL4, &sZKCc, &sB7yO, &smZew, &s7Cu7, &sUoxA, &s5HO8, &sJsnr, &s0SbY, &sV2bU, &s0x1n, &sUpAR, &s4PjG, &sUTKX, &sKMbT, &sM4A8, &sBgZn, &s6c1m, &sFHfB, &scKGD, &sjYaS, &sxBPQ, &sJJyA, &s6mtV, &skoFS, &sPTWl, &sp1xI, &sWLJs, &s6WHV, &s52Bz, &sDbyn, &sTViW, &swSrD, &s4WoP, &sB1WD, &snYli, &s3w4p, &sEBxF, &sJkTW, &smsRL, &sl3UQ, &sz2NM, &sAi1h, &s3Nj1, &sc3tz, &sP1pp, &seYZr, &sBz6A, &sjfRR, &shiC0, &sgvxy, &s6Go1, &siDCx, &sTYeJ, &s7kr0, &spZFf, &snpmD, &sjUJl, &sJA3x, &snD6C, &sbMX6)
+var mTay7 = l(&srcpc, &swhKb)
+var mDydx = lh(&hDydx, &scw2n, &sUAX7, &siXQ4, &sx0Bg, &szA6s, &swnkh, &sCwYb, &sqZDV, &sTfmz, &sMUyo, &stZlo, &sGZhw, &sYbMr, &s9bDO, &sr0Vz, &svvVX, &sRbsO, &sQY1B)
+var mXuPF = l(&sScop, &suczD, &sUPlm, &sjVzH, &s6uYV)
+var mksw8 = l(&sqzkI, &s9jtH, &sT1po, &sOQ66, &scxyq)
+var m0KYE = l(&swtrG, &sZjFU, &scKVR)
+var mxX5P = l(&s0ve1, &srFJ0, &sRJ39)
+var mErS5 = l(&sOKfA)
+var mZ666 = l(&sOIAO)
+var mcxvz = l(&sdxbM)
+var m0FgJ = l(&sxhzq)
+var md0Ao = l(&suqot)
+var mrJkp = l(&sXMdo)
+var mWKQ8 = l(&sAD9y)
+var m1KIh = l(&s17lF)
+var mlyB3 = l(&szK8M)
+var m1Ln4 = l(&srFoP)
+var mJJBL = l(&sRLGC, &sKTQb)
+var mSmrF = l(&sk4xX, &svsUo, &sAHk0, &sp4fs, &skXR5)
+var mDRM9 = l(&s4qAc)
+var mDYg7 = l(&sGcT1, &sgiMH)
+var m3lW7 = l(&sQDVf, &sjwbT, &sRDHV, &sFQDl, &s22pf)
+var mcda2 = l(&sAiQa, &sNcaG)
+var mWqT8 = l(&sLj2M, &sTeB4)
+var mDtbr = l(&sDJG7, &sNQnI)
+var mvn3s = l(&s4FnX, &s6XYq)
+var mf18G = l(&sB94i)
+var mZufF = l(&surOi)
+var mNNZy = l(&sL5XE, &sKOvx, &sJmZK)
+var mEq02 = l(&sLoue, &spGBv, &sSXHF, &s8WSX)
+var m6w43 = l(&sVfEa, &svsu7)
+var mnoiM = lh(&hnoiM, &sJjB8, &shxcc, &sofV8, &sjBTg, &s7DXO, &sTJ46, &sySFF, &sxcT3, &sy7cy, &sQXnN)
+var mcW3F = l(&sTNrz, &sDwgb)
+var m9suI = lh(&h9suI, &s93TE, &sOQM8, &snwYN, &s4Q0D, &svugF, &sgY8T, &sKkpw, &sdixV, &scz4s, &s7xTS)
+var mxFS4 = l(&smpNn)
+var m6kbz = l(&skaDQ, &sLtpo, &sBqKH, &stVbQ, &smMNy)
+var mD0mV = l(&sJ22Y, &sQvbk)
+var m1n2l = l(&sVbWY)
+var mMAbl = l(&sJoxJ, &sXsib, &s2d1V, &snidS)
+var mwtCX = l(&s34Kw)
+var mXPd1 = l(&shw7q)
+var mDh9G = l(&svarX, &ssF8O)
+var mfgcj = l(&sloJL, &sy5OR, &syfmk)
+var mUO0u = l(&sDVVE, &st03U, &sk9Zp)
+var mOH0L = l(&sQqLP, &s1xXR)
+var m45LJ = l(&sV30h)
+var mPbMt = l(&slYem, &sDuop)
+var m0a0b = l(&sqpX5)
+var mIWM4 = l(&sLSJu, &sFDxU, &sZhYY)
+var mbo8i = l(&scGkQ, &svFPj, &slSkr, &sIyPM, &sChMV)
+var mKUiA = l(&sW04B)
+var mGQ6C = l(&sMWYe, &ssgR7)
+var mIxix = l(&sTidN)
+var mKCUw = l(&sx7p2)
+var mGdNj = l(&ssfbV)
+var mHpkd = l(&stdmB)
+var m1Usj = l(&sN6wX)
+var mtLzg = l(&sVVvs, &sw6iK, &sh8Ew, &sUmP5)
+var m484X = l(&s1mMD, &sbdWw)
+var mXJoi = l(&s0yzM, &s5DHB)
+var mca5t = l(&sAsN1)
+var miCry = l(&sI4GZ)
+var m6PRk = l(&sWlpC, &sUEcQ)
+var mAQR8 = l(&sriai, &sF0Np, &sVUdw)
+var m40B7 = l(&s0SLl, &sLq6I)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mUO8c = l(&sK02s)
+var m8jAT = l(&ssuaA)
+var maNYw = l(&sVi0I, &sJDND, &sPyQv, &sZX22)
+var mjttD = l(&sMam4, &snHmB, &syv1g, &sADej, &sKemg, &s9SLE, &sAJ4L)
+var mWsyx = l(&shfT1, &saGAI)
+var mtgcD = l(&sjX8v, &sk8D5, &smhRL, &ssKFY)
+var muYHZ = l(&sElGF, &s8eOo, &sxPwx, &sOIPj)
+var mZSYW = l(&sbsYr, &sC0f5, &sxoXD, &slwsQ)
+var mzv9v = l(&sPtOz, &sRJVB, &sz51I, &s56gs)
+var mbhFl = l(&sDspo)
+var mdFxU = l(&sztyO, &sX1c5, &srycM, &sPtkx)
+var mcRO7 = l(&sRkXI, &siKCM, &sDOmv, &sMwq2)
+var mizAh = l(&sSLAM, &sgK2A, &sCGkO, &sAr1s)
+var mSKv3 = l(&sBUgI, &sVQpJ)
+var mGlun = l(&sRASr)
+var myS1l = l(&sbQKJ, &svrSj, &sd6HA, &sXH6p)
+var mBqrN = l(&slORO)
+var mwT5i = l(&s5vzt, &suRcs)
+var mpgPL = l(&shhz3, &szf8X)
+var mOfYK = l(&sCVAt, &spjkU)
+var mKUWJ = l(&sN5cQ, &suHXz, &s1iiX, &sG9jo)
+var mkLBi = l(&sXWrS)
+var m7c92 = l(&seLLG, &sw0dR)
+var myMtU = l(&swcNa, &snRQ3, &sZ7X3)
+var mYx84 = l(&sGqio, &sSver)
+var mkcl3 = l(&sZ2zl, &s1t4d, &s0Wzg)
+var mwF4y = l(&sSEZS, &srNkr)
+var mdbpx = lh(&hdbpx, &sdKcV, &s97Wt, &sSkut, &sQ9q9, &sWhtK, &s1Yjv, &sULSE, &s6ngj, &s3WL8, &sWK1g)
+var mbFrp = l(&saDlz, &sWXGC, &sQCiu)
+var mXNGf = l(&sMPFJ)
+var mZr2J = l(&snMYE)
+var m5iYp = l(&sBV0W)
+var mFD3L = l(&sDg6o)
+var mIHer = l(&s3YMH)
+var mIHMv = l(&splu3, &sc5ie, &sUViy, &snyUU)
+var mB5fz = l(&sOLBf, &svDgW)
+var m6xnU = lh(&h6xnU, &siIkB, &sNJke, &sLy3m, &swiN1, &sw8HG, &sVn1P, &sglHL, &sQijp, &sB0a1, &sf88d, &sBCKE, &sJPyA, &sKBO6, &sgctH, &sHouq, &sTPmd, &sJwa0, &smeSj, &s7JOf, &sbySW)
+var mqQjO = l(&slB1N)
+var mhgoZ = lh(&hhgoZ, &s3BJM, &s2kos, &sFyqN, &swkOg, &skR3G, &siCbm, &sVkny, &sPUY0, &sfIPA, &sGljC, &sqO90, &sH3yg)
+var mJzCy = l(&so420)
+var mVVZn = l(&st4r7, &strjC, &sV8Kj, &swvrQ, &sJnQL, &sbe7s)
+var m5qwk = l(&sIQ29, &sDCx9)
+var mEiLB = lh(&hEiLB, &sKHha, &sAfwz, &soSHF, &sgm4z, &sMies, &sRQ8c, &sQP9y, &s26Zc, &s7skC, &syft4, &syJgB, &s7fNK)
+var mQbQ7 = l(&skmpA, &sW7CF)
+var mD03D = lh(&hD03D, &sQZEU, &st7JM, &sgynQ, &snxNd, &sUGWR, &soN4S, &s2kFX, &sACpX, &sWsAo, &sKCNk, &smHkP, &sI0tI, &sp4MY, &sRvC5)
+var mC0vU = l(&su6HB, &srW80)
+var mYVeJ = l(&szMaF, &swgY8)
+var mk8Nm = l(&s9CqC, &se4qf, &skBQ5, &sZnJk, &sjjOL)
+var mkI2S = l(&s97Du, &speYf)
+var mpVQT = l(&sQtbc, &syioC)
+var mheKH = l(&sRUg5, &svy64)
+var mdBYx = l(&sa0i3, &sYEIB, &sNY08, &s8Nne, &scTmg, &scYwH)
+var mZC09 = l(&sR8PO, &sB1Ov)
+var mcRV0 = l(&s7Hli, &s8PaK, &s1Ds0)
+var mpbf9 = l(&sBORq, &soh29)
+var mD41P = l(&sWs1d, &saslq, &seIyv)
+var mqHiq = l(&sFbMp, &sUxIx)
+var mUkiA = l(&siLlp, &sS3Nj)
+var mqxnk = l(&sdoU5, &sDBtT)
+var m9P8s = l(&sTeXd, &sKnqO, &soiNo)
+var mwqiT = l(&suc6M, &syuVS)
+var mICp0 = l(&sbcjk)
+var m1Zyj = l(&s1hHY)
+var msZvf = l(&sMREx, &sdBFI, &sTvEy)
+var mhwzA = l(&s6pxJ, &svECd)
+var mSVg4 = l(&sD1Cy, &sBntw)
+var mgsTd = l(&szfoN)
+var mnc84 = l(&sImVQ, &sRxlP, &scBiw)
+var mf6cO = l(&sSxIE)
+var msWcC = l(&sTPkV, &skJES)
+var mRf18 = l(&s4neS, &sA321, &sqz5U, &sSNE2)
+var mqnZj = l(&sbSOh, &sHqAW)
+var mGUFQ = l(&sZ7J7, &sDIPG, &snqtF, &s1NKx, &sxbZW)
+var mEDwo = lh(&hEDwo, &sSYt3, &sU4LX, &sxvfe, &spCOm, &sw7Ve, &shOtq, &si2ta, &sIyeL, &sGh3z, &sxPYI, &sKTo5, &sXKrn, &szweS, &sTyzY)
+var mV2IP = l(&sfxZE, &se2V8, &sCgyx)
+var mfOod = l(&s6cSG)
+var mC116 = l(&ssAPj, &sYvO8)
+var m3anM = lh(&h3anM, &sJSNz, &sgpdp, &sKAZJ, &skvAW, &sW6ih, &s6piy, &smME4, &s8pht, &sSbt0, &sU6xE)
+var mrn1N = l(&s8owU, &sRhs2, &sk2ku, &sgKnw, &sX3Pd, &s6rxd)
+var msgWv = l(&sra5Z, &stH3x)
+var mpVG5 = l(&sdCVs, &sAePd, &sPoa8, &sZbWG)
+var mQTVw = l(&sRXcO, &sfxQZ, &smnOT)
+var mRoIL = l(&sr5yv)
+var mU07v = l(&sh57s, &stpUZ, &sNZoY, &sXSLw, &sSfGd, &sQjIX, &sLeH4, &stult)
+var m127a = l(&s6P3d, &s7PJP, &sM3e6)
+var mq6j8 = l(&sC1aj, &sdU6e, &se4JE, &sUriz)
+var mwPPu = l(&sDJYN, &s8Q9u, &simwv)
+
+var hc2Qu = smithy.MemberHash{Seed: 28, Slots: []uint16{
+	0, 0, 9, 0, 0, 7, 0, 0, 0, 0, 0, 0, 2, 1, 0, 12, 11, 10, 0, 0, 0, 0, 3, 5,
+	0, 0, 4, 6, 0, 0, 0, 8,
+}}
+var hsA8P = smithy.MemberHash{Seed: 2125, Slots: []uint16{
+	37, 22, 12, 0, 0, 0, 0, 0, 28, 21, 0, 0, 0, 0, 0, 0, 16, 10, 0, 0, 0, 0, 0, 3,
+	0, 38, 0, 0, 0, 0, 0, 0, 15, 14, 0, 36, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	18, 0, 11, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25, 0, 20, 13, 26, 0, 17, 0, 0, 0,
+	0, 0, 0, 0, 33, 0, 0, 0, 0, 6, 0, 32, 31, 24, 0, 0, 0, 0, 0, 0, 40, 9, 0, 0,
+	35, 0, 0, 0, 0, 0, 0, 0, 19, 8, 34, 0, 5, 0, 0, 4, 0, 41, 2, 0, 0, 0, 29, 39,
+	27, 30, 1, 0, 0, 23, 0, 0,
+}}
+var hUaqD = smithy.MemberHash{Seed: 4265, Slots: []uint16{
+	0, 0, 23, 0, 0, 0, 0, 0, 8, 62, 0, 16, 0, 0, 59, 0, 0, 0, 0, 15, 0, 0, 0, 0,
+	0, 14, 0, 0, 0, 0, 0, 0, 0, 38, 0, 0, 0, 0, 22, 0, 0, 0, 0, 0, 0, 0, 29, 0,
+	32, 0, 18, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 33, 31, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 46, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 47, 0, 0, 49, 0, 52, 42, 0, 0, 44, 5, 0, 0, 0, 40, 0, 0,
+	0, 0, 60, 0, 0, 0, 0, 0, 0, 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12,
+	0, 0, 0, 0, 0, 0, 0, 43, 4, 0, 26, 0, 0, 0, 0, 0, 0, 30, 0, 13, 58, 0, 0, 0,
+	0, 53, 0, 11, 20, 0, 0, 0, 0, 0, 0, 51, 41, 0, 0, 0, 0, 9, 0, 0, 7, 54, 0, 0,
+	0, 0, 0, 0, 0, 61, 21, 0, 0, 25, 0, 0, 0, 0, 0, 0, 50, 27, 55, 1, 0, 0, 36, 39,
+	0, 0, 0, 0, 34, 0, 0, 0, 0, 0, 0, 0, 0, 24, 0, 0, 28, 0, 0, 0, 35, 45, 0, 3,
+	37, 0, 0, 57, 0, 2, 0, 0, 48, 56, 0, 0, 0, 0, 0, 0,
+}}
+var hDydx = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	11, 0, 3, 0, 0, 16, 18, 0, 0, 0, 0, 0, 0, 0, 8, 0, 2, 9, 0, 0, 0, 0, 0, 0,
+	5, 0, 0, 0, 0, 12, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 14, 15, 0, 0, 0, 0, 0, 13,
+	0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 10, 0, 6, 7, 4, 0,
+}}
+var hnoiM = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 7, 0, 0, 0, 0, 0, 0, 3, 0, 0, 10, 8, 0, 6, 0, 1, 0, 9, 0, 4, 5, 0,
+	0, 0, 0, 0, 2, 0, 0, 0,
+}}
+var h9suI = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 7, 0, 0, 0, 0, 0, 0, 3, 0, 0, 10, 8, 0, 6, 0, 1, 0, 9, 0, 4, 5, 0,
+	0, 0, 0, 0, 2, 0, 0, 0,
+}}
+var hdbpx = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 2, 0, 0, 6, 8, 1, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 10, 9, 7, 0,
+	0, 0, 4, 3, 0, 0, 0, 0,
+}}
+var h6xnU = smithy.MemberHash{Seed: 37, Slots: []uint16{
+	0, 6, 0, 0, 2, 0, 12, 0, 17, 1, 0, 0, 0, 14, 0, 0, 15, 0, 0, 0, 0, 0, 0, 0,
+	10, 0, 0, 0, 0, 0, 5, 7, 0, 0, 11, 0, 0, 0, 0, 0, 4, 0, 19, 0, 0, 0, 0, 20,
+	8, 0, 0, 3, 0, 16, 0, 13, 0, 9, 0, 0, 0, 18, 0, 0,
+}}
+var hhgoZ = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 8, 1, 9, 0, 0, 7, 4, 0, 0, 0, 0, 12, 0, 0, 0, 10, 5, 3, 0, 0, 0, 0, 0,
+	0, 2, 11, 0, 0, 0, 6, 0,
+}}
+var hEiLB = smithy.MemberHash{Seed: 25, Slots: []uint16{
+	0, 6, 5, 8, 0, 0, 1, 0, 4, 11, 0, 0, 0, 2, 0, 0, 3, 0, 0, 7, 0, 0, 9, 10,
+	0, 0, 0, 0, 0, 12, 0, 0,
+}}
+var hD03D = smithy.MemberHash{Seed: 59, Slots: []uint16{
+	1, 0, 10, 9, 6, 11, 0, 0, 7, 0, 12, 0, 0, 4, 0, 0, 0, 0, 3, 14, 0, 0, 0, 0,
+	2, 0, 13, 0, 0, 0, 8, 5,
+}}
+var hEDwo = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	11, 0, 5, 10, 8, 2, 0, 0, 0, 0, 0, 0, 3, 0, 0, 6, 0, 0, 0, 14, 13, 0, 0, 12,
+	9, 1, 0, 0, 0, 4, 7, 0,
+}}
+var h3anM = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 1, 0, 0, 0, 3, 10, 4, 7, 0, 5, 0, 0, 0, 9, 8, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 6, 2, 0, 0, 0, 0,
+}}
+
+var sOBXg = s(&iOBXg, nil, nil, kO, &eOBXg)
+var sgGwk = s(&igGwk, nil, nil, kO, &egGwk)
+var sTO69 = s(&iTO69, nil, nil, kO, &eTO69)
+var svGVH = s(&ivGVH, nil, nil, kO, &evGVH)
+var sd3KE = s(&id3KE, nil, nil, kO, &ed3KE)
+var stOga = s(&itOga, nil, nil, kO, &etOga)
+var sgAfj = s(&igAfj, nil, nil, kO, &egAfj)
+var szeMh = s(&izeMh, nil, nil, kO, &ezeMh)
+var sAzUG = s(&iAzUG, nil, nil, kO, &eAzUG)
+var sKzhn = s(&iKzhn, nil, nil, kO, &eKzhn)
+var s5XvA = s(&i5XvA, nil, nil, kO, &e5XvA)
+var s0fJs = s(&i0fJs, nil, nil, kO, &e0fJs)
+var ssifA = s(&isifA, nil, nil, kO, &esifA)
+var s4uI6 = s(&i4uI6, nil, nil, kO, &e4uI6)
+var sFtk5 = s(&iFtk5, nil, nil, kO, &eFtk5)
+var s20SS = s(&i20SS, nil, nil, kO, &e20SS)
+var sVO1L = s(&iVO1L, nil, nil, kO, &eVO1L)
+var sFkAz = s(&iFkAz, nil, nil, kO, &eFkAz)
+var s79WB = s(&i79WB, nil, nil, kO, &e79WB)
+var scq75 = s(&icq75, nil, nil, kO, &ecq75)
+var siEke = s(&iiEke, nil, nil, kO, &eiEke)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var smZXy = s(&imZXy, nil, nil, kO, &emZXy)
+var sxopZ = s(&ixopZ, nil, nil, kO, &exopZ)
+var s3NTc = s(&i3NTc, nil, nil, kO, &e3NTc)
+var s6u03 = s(&i6u03, nil, nil, kO, &e6u03)
+var sSPdW = s(&iSPdW, nil, nil, kO, &eSPdW)
+var stkNy = s(&itkNy, nil, nil, kO, &etkNy)
+var sFLes = s(&iFLes, nil, nil, kO, &eFLes)
+var sgc2m = s(&igc2m, nil, nil, kO, &egc2m)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var slK4x = s(&ilK4x, nil, nil, kO, &elK4x)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sXxgq = s(&iXxgq, nil, nil, kO, &eXxgq)
+var sbaGu = s(&ibaGu, nil, nil, kO, &ebaGu)
+var svb6b = s(&ivb6b, nil, nil, kO, &evb6b)
+var sdsD2 = s(&idsD2, nil, nil, kO, &edsD2)
+var sv3Sj = s(&iv3Sj, nil, &t1, kV, &ev3Sj)
+var sAZTM = s(&iAZTM, &mAZTM, &t2, kT, &eAZTM)
+var sy2oH = f("message", &iuPT3, nil, nil, ks, &ey2oH)
+var sXdQR = s(&iXdQR, &mXdQR, &t2, kT, &eXdQR)
+var seyE7 = f("message", &iuPT3, nil, nil, ks, &eeyE7)
+var sXY3c = s(&iXY3c, &mXY3c, nil, kT, &eXY3c)
+var swnZz = f("error", &iacZW, nil, &t3, ks, &ewnZz)
+var sQrAW = f("cause", &iLg3r, nil, &t3, ks, &eQrAW)
+var svG0r = s(&ivG0r, &mvG0r, &t2, kT, &evG0r)
+var sOotE = f("message", &iuPT3, nil, nil, ks, &eOotE)
+var snBb9 = s(&inBb9, &mnBb9, nil, kL, &enBb9)
+var sCKj7 = f("member", &iBlR6, &mBlR6, nil, kT, &eCKj7)
+var sBlR6 = s(&iBlR6, &mBlR6, nil, kT, &eBlR6)
+var sCV8L = f("activityArn", &ic9eP, nil, nil, ks, &eCV8L)
+var sS22m = f("name", &iLDAO, nil, nil, ks, &eS22m)
+var s1dUO = f("creationDate", &inIVj, nil, nil, kt, &e1dUO)
+var sDSiT = s(&iDSiT, &mDSiT, nil, kT, &eDSiT)
+var sw9t2 = f("resource", &ic9eP, nil, nil, ks, &ew9t2)
+var sTFtG = f("input", &ieBIB, nil, &t3, ks, &eTFtG)
+var sj09P = f("inputDetails", &i7GeH, &m7GeH, nil, kT, &ej09P)
+var sBqgJ = f("timeoutInSeconds", &iKfyX, nil, nil, kl, &eBqgJ)
+var skPo8 = f("heartbeatInSeconds", &iKfyX, nil, nil, kl, &ekPo8)
+var suMno = s(&iuMno, &muMno, nil, kT, &euMno)
+var sbftL = f("error", &iacZW, nil, &t3, ks, &ebftL)
+var scJTG = f("cause", &iLg3r, nil, &t3, ks, &ecJTG)
+var syhRS = s(&iyhRS, &myhRS, nil, kT, &eyhRS)
+var sVRSI = f("workerName", &izr08, nil, nil, ks, &eVRSI)
+var s1uzt = s(&i1uzt, &m1uzt, nil, kT, &e1uzt)
+var sYNLI = f("output", &ieBIB, nil, &t3, ks, &eYNLI)
+var su1HQ = f("outputDetails", &i7GeH, &m7GeH, nil, kT, &eu1HQ)
+var sG8yW = s(&iG8yW, &mG8yW, nil, kT, &eG8yW)
+var szB1i = f("error", &iacZW, nil, &t3, ks, &ezB1i)
+var svQod = f("cause", &iLg3r, nil, &t3, ks, &evQod)
+var s49Xw = s(&i49Xw, &m49Xw, &t2, kT, &e49Xw)
+var syHa3 = f("message", &iuPT3, nil, nil, ks, &eyHa3)
+var snk8T = s(&ink8T, nil, &t4, ks, &enk8T)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sJzH5 = s(&iJzH5, &mJzH5, nil, kM, &eJzH5)
+var sKWt9 = f("key", &i4Kje, nil, &t3, ks, &eKWt9)
+var sYATp = f("value", &iFQxC, nil, &t3, ks, &eYATp)
+var sd8JA = s(&id8JA, &md8JA, nil, kT, &ed8JA)
+var slKDg = f("truncated", &iHyEO, nil, nil, kz, &elKDg)
+var sKLML = s(&iKLML, nil, nil, kl, &eKLML)
+var sVtQ1 = s(&iVtQ1, nil, nil, kl, &eVtQ1)
+var s6sSG = s(&i6sSG, &m6sSG, nil, kT, &e6sSG)
+var sS3r5 = f("billedMemoryUsedInMB", &iVtQ1, nil, nil, kl, &eS3r5)
+var ssA0U = f("billedDurationInMilliseconds", &iKLML, nil, nil, kl, &esA0U)
+var sIBIY = s(&iIBIY, nil, nil, ks, &eIBIY)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var sWi8D = s(&iWi8D, &mWi8D, nil, kT, &eWi8D)
+var sA0nm = f("included", &ibtVp, nil, nil, kz, &eA0nm)
+var sifqE = s(&iifqE, &mifqE, nil, kT, &eifqE)
+var sui0v = f("logGroupArn", &ic9eP, nil, nil, ks, &eui0v)
+var srXRE = s(&irXRE, &mrXRE, &t5, kT, &erXRE)
+var sXdI4 = f("message", &iuPT3, nil, nil, ks, &eXdI4)
+var spQjI = s(&ipQjI, nil, &t4, ks, &epQjI)
+var s2cCL = s(&i2cCL, nil, &t4, ks, &e2cCL)
+var sQWC1 = s(&iQWC1, nil, nil, kz, &eQWC1)
+var sNS4F = s(&iNS4F, &mNS4F, nil, kT, &eNS4F)
+var svddC = f("kmsKeyId", &iKbe2, nil, nil, ks, &evddC)
+var sx2Vr = f("kmsDataKeyReusePeriodSeconds", &ikJq8, nil, nil, ki, &ex2Vr)
+var sG1WD = f("type", &ig8Uk, &mg8Uk, nil, ke, &eG1WD)
+var sg8Uk = s(&ig8Uk, &mg8Uk, nil, ke, &eg8Uk)
+var szaDO = f("AWS_OWNED_KEY", &pUnit, nil, nil, kT, &ezaDO)
+var sZ6dB = f("CUSTOMER_MANAGED_KMS_KEY", &pUnit, nil, nil, kT, &eZ6dB)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sC0sn = s(&iC0sn, &mC0sn, nil, kT, &eC0sn)
+var sCxUm = f("error", &iacZW, nil, &t3, ks, &eCxUm)
+var sv3KL = f("cause", &iLg3r, nil, &t3, ks, &ev3KL)
+var sbh53 = f("location", &iS5WL, nil, &t3, ks, &ebh53)
+var s2DFA = f("state", &iojcj, nil, nil, ks, &e2DFA)
+var sS5WL = s(&iS5WL, nil, &t4, ks, &eS5WL)
+var sHUnT = s(&iHUnT, nil, nil, kl, &eHUnT)
+var sAYKc = s(&iAYKc, nil, &t4, ki, &eAYKc)
+var sFDEj = s(&iFDEj, &mFDEj, nil, kT, &eFDEj)
+var sosH4 = f("error", &iacZW, nil, &t3, ks, &eosH4)
+var s0XWl = f("cause", &iLg3r, nil, &t3, ks, &e0XWl)
+var sLVR4 = s(&iLVR4, &mLVR4, &t2, kT, &eLVR4)
+var sZnVI = f("message", &iuPT3, nil, nil, ks, &eZnVI)
+var sfdAL = s(&ifdAL, &mfdAL, &t2, kT, &efdAL)
+var smpqv = f("message", &iuPT3, nil, nil, ks, &empqv)
+var s8OEm = s(&i8OEm, &m8OEm, nil, kT, &e8OEm)
+var sqQqQ = f("error", &iacZW, nil, &t3, ks, &eqQqQ)
+var sx90m = f("cause", &iLg3r, nil, &t3, ks, &ex90m)
+var sES33 = s(&iES33, &mES33, &t2, kT, &eES33)
+var sYPRW = f("message", &iuPT3, nil, nil, ks, &eYPRW)
+var swE25 = s(&iwE25, &mwE25, nil, kL, &ewE25)
+var sb0fm = f("member", &ic2Qu, &mc2Qu, nil, kT, &eb0fm)
+var sc2Qu = s(&ic2Qu, &mc2Qu, nil, kT, &ec2Qu)
+var sffWP = f("executionArn", &ic9eP, nil, nil, ks, &effWP)
+var s2pcI = f("stateMachineArn", &ic9eP, nil, nil, ks, &e2pcI)
+var s5eMn = f("name", &iLDAO, nil, nil, ks, &e5eMn)
+var sDyQg = f("status", &i8877, &m8877, nil, ke, &eDyQg)
+var sofBM = f("startDate", &inIVj, nil, nil, kt, &eofBM)
+var s5ai5 = f("stopDate", &inIVj, nil, nil, kt, &e5ai5)
+var sbWiY = f("mapRunArn", &iL3kz, nil, nil, ks, &ebWiY)
+var s6zeB = f("itemCount", &iMS3v, nil, nil, ki, &e6zeB)
+var sVgxH = f("stateMachineVersionArn", &ic9eP, nil, nil, ks, &eVgxH)
+var smZgZ = f("stateMachineAliasArn", &ic9eP, nil, nil, ks, &emZgZ)
+var s5trg = f("redriveCount", &iVPGl, nil, nil, ki, &e5trg)
+var snaVk = f("redriveDate", &inIVj, nil, nil, kt, &enaVk)
+var sMAYW = s(&iMAYW, &mMAYW, &t2, kT, &eMAYW)
+var sU7TU = f("message", &iuPT3, nil, nil, ks, &eU7TU)
+var sCqTo = s(&iCqTo, &mCqTo, nil, ke, &eCqTo)
+var syMvW = f("REDRIVEN", &pUnit, nil, nil, kT, &eyMvW)
+var sHRU1 = f("NOT_REDRIVEN", &pUnit, nil, nil, kT, &eHRU1)
+var slXDM = s(&ilXDM, &mlXDM, nil, kT, &elXDM)
+var sfNXs = f("redriveCount", &iVPGl, nil, nil, ki, &efNXs)
+var szyPQ = s(&izyPQ, &mzyPQ, nil, ke, &ezyPQ)
+var sRte4 = f("REDRIVABLE", &pUnit, nil, nil, kT, &eRte4)
+var s5hAN = f("NOT_REDRIVABLE", &pUnit, nil, nil, kT, &e5hAN)
+var sUkUf = f("REDRIVABLE_BY_MAP_RUN", &pUnit, nil, nil, kT, &eUkUf)
+var sUYDv = s(&iUYDv, &mUYDv, nil, kT, &eUYDv)
+var sWkBA = f("input", &ieBIB, nil, &t3, ks, &eWkBA)
+var swoEM = f("inputDetails", &i7GeH, &m7GeH, nil, kT, &ewoEM)
+var sLalF = f("roleArn", &ic9eP, nil, nil, ks, &eLalF)
+var sBV3t = f("stateMachineAliasArn", &ic9eP, nil, nil, ks, &eBV3t)
+var sYfLB = f("stateMachineVersionArn", &ic9eP, nil, nil, ks, &eYfLB)
+var s8877 = s(&i8877, &m8877, nil, ke, &e8877)
+var sQWFf = f("RUNNING", &pUnit, nil, nil, kT, &eQWFf)
+var sjFEZ = f("SUCCEEDED", &pUnit, nil, nil, kT, &ejFEZ)
+var sArZT = f("FAILED", &pUnit, nil, nil, kT, &eArZT)
+var skv6Y = f("TIMED_OUT", &pUnit, nil, nil, kT, &ekv6Y)
+var sYYlK = f("ABORTED", &pUnit, nil, nil, kT, &eYYlK)
+var spfqK = f("PENDING_REDRIVE", &pUnit, nil, nil, kT, &epfqK)
+var s24Q1 = s(&i24Q1, &m24Q1, nil, kT, &e24Q1)
+var sXK3r = f("output", &ieBIB, nil, &t3, ks, &eXK3r)
+var sx7YW = f("outputDetails", &i7GeH, &m7GeH, nil, kT, &ex7YW)
+var s0IAJ = s(&i0IAJ, &m0IAJ, nil, kT, &e0IAJ)
+var sjh68 = f("error", &iacZW, nil, &t3, ks, &ejh68)
+var sxhUl = f("cause", &iLg3r, nil, &t3, ks, &exhUl)
+var ssA8P = s(&isA8P, &msA8P, nil, kT, &esA8P)
+var s6RVq = f("timestamp", &inIVj, nil, nil, kt, &e6RVq)
+var sZQOc = f("type", &iUaqD, &mUaqD, nil, ke, &eZQOc)
+var smbqH = f("id", &iHUnT, nil, nil, kl, &embqH)
+var saiOq = f("previousEventId", &iHUnT, nil, nil, kl, &eaiOq)
+var sJbmS = f("activityFailedEventDetails", &iXY3c, &mXY3c, nil, kT, &eJbmS)
+var sK8x0 = f("activityScheduleFailedEventDetails", &iuMno, &muMno, nil, kT, &eK8x0)
+var ssogz = f("activityScheduledEventDetails", &iDSiT, &mDSiT, nil, kT, &esogz)
+var sjIcT = f("activityStartedEventDetails", &iyhRS, &myhRS, nil, kT, &ejIcT)
+var sV0HD = f("activitySucceededEventDetails", &i1uzt, &m1uzt, nil, kT, &eV0HD)
+var sFykt = f("activityTimedOutEventDetails", &iG8yW, &mG8yW, nil, kT, &eFykt)
+var sexh7 = f("taskFailedEventDetails", &iaNYw, &maNYw, nil, kT, &eexh7)
+var s4N8I = f("taskScheduledEventDetails", &ijttD, &mjttD, nil, kT, &e4N8I)
+var swFdr = f("taskStartFailedEventDetails", &itgcD, &mtgcD, nil, kT, &ewFdr)
+var s9YDM = f("taskStartedEventDetails", &iWsyx, &mWsyx, nil, kT, &e9YDM)
+var soPYn = f("taskSubmitFailedEventDetails", &iuYHZ, &muYHZ, nil, kT, &eoPYn)
+var shkor = f("taskSubmittedEventDetails", &iZSYW, &mZSYW, nil, kT, &ehkor)
+var szrzP = f("taskSucceededEventDetails", &izv9v, &mzv9v, nil, kT, &ezrzP)
+var sFlfl = f("taskTimedOutEventDetails", &idFxU, &mdFxU, nil, kT, &eFlfl)
+var sUT55 = f("executionFailedEventDetails", &i8OEm, &m8OEm, nil, kT, &eUT55)
+var sgUIa = f("executionStartedEventDetails", &iUYDv, &mUYDv, nil, kT, &egUIa)
+var syypP = f("executionSucceededEventDetails", &i24Q1, &m24Q1, nil, kT, &eyypP)
+var sxsCm = f("executionAbortedEventDetails", &iFDEj, &mFDEj, nil, kT, &exsCm)
+var smiCG = f("executionTimedOutEventDetails", &i0IAJ, &m0IAJ, nil, kT, &emiCG)
+var sPxOi = f("executionRedrivenEventDetails", &ilXDM, &mlXDM, nil, kT, &ePxOi)
+var s1Rfc = f("mapStateStartedEventDetails", &iwtCX, &mwtCX, nil, kT, &e1Rfc)
+var sYopj = f("mapIterationStartedEventDetails", &i6w43, &m6w43, nil, kT, &eYopj)
+var s78dy = f("mapIterationSucceededEventDetails", &i6w43, &m6w43, nil, kT, &e78dy)
+var sidzM = f("mapIterationFailedEventDetails", &i6w43, &m6w43, nil, kT, &eidzM)
+var s4wp5 = f("mapIterationAbortedEventDetails", &i6w43, &m6w43, nil, kT, &e4wp5)
+var s9KGT = f("lambdaFunctionFailedEventDetails", &iDYg7, &mDYg7, nil, kT, &e9KGT)
+var stIoe = f("lambdaFunctionScheduleFailedEventDetails", &icda2, &mcda2, nil, kT, &etIoe)
+var sMQfi = f("lambdaFunctionScheduledEventDetails", &i3lW7, &m3lW7, nil, kT, &eMQfi)
+var sMLHU = f("lambdaFunctionStartFailedEventDetails", &iWqT8, &mWqT8, nil, kT, &eMLHU)
+var s7kbS = f("lambdaFunctionSucceededEventDetails", &iDtbr, &mDtbr, nil, kT, &e7kbS)
+var sHlIO = f("lambdaFunctionTimedOutEventDetails", &ivn3s, &mvn3s, nil, kT, &eHlIO)
+var s1L2b = f("stateEnteredEventDetails", &iIWM4, &mIWM4, nil, kT, &e1L2b)
+var sQHFt = f("stateExitedEventDetails", &ibo8i, &mbo8i, nil, kT, &eQHFt)
+var sr20c = f("mapRunStartedEventDetails", &i1n2l, &m1n2l, nil, kT, &er20c)
+var sRbvV = f("mapRunFailedEventDetails", &icW3F, &mcW3F, nil, kT, &eRbvV)
+var sQLXk = f("mapRunRedrivenEventDetails", &iD0mV, &mD0mV, nil, kT, &eQLXk)
+var s7nvB = f("evaluationFailedEventDetails", &iC0sn, &mC0sn, nil, kT, &e7nvB)
+var s7GeH = s(&i7GeH, &m7GeH, nil, kT, &e7GeH)
+var sBI0B = f("truncated", &iHyEO, nil, nil, kz, &eBI0B)
+var skmyC = s(&ikmyC, &mkmyC, nil, kL, &ekmyC)
+var sDHV4 = f("member", &isA8P, &msA8P, nil, kT, &eDHV4)
+var sUaqD = s(&iUaqD, &mUaqD, nil, ke, &eUaqD)
+var sDE7s = f("ActivityFailed", &pUnit, nil, nil, kT, &eDE7s)
+var s1gL4 = f("ActivityScheduled", &pUnit, nil, nil, kT, &e1gL4)
+var sZKCc = f("ActivityScheduleFailed", &pUnit, nil, nil, kT, &eZKCc)
+var sB7yO = f("ActivityStarted", &pUnit, nil, nil, kT, &eB7yO)
+var smZew = f("ActivitySucceeded", &pUnit, nil, nil, kT, &emZew)
+var s7Cu7 = f("ActivityTimedOut", &pUnit, nil, nil, kT, &e7Cu7)
+var sUoxA = f("ChoiceStateEntered", &pUnit, nil, nil, kT, &eUoxA)
+var s5HO8 = f("ChoiceStateExited", &pUnit, nil, nil, kT, &e5HO8)
+var sJsnr = f("ExecutionAborted", &pUnit, nil, nil, kT, &eJsnr)
+var s0SbY = f("ExecutionFailed", &pUnit, nil, nil, kT, &e0SbY)
+var sV2bU = f("ExecutionStarted", &pUnit, nil, nil, kT, &eV2bU)
+var s0x1n = f("ExecutionSucceeded", &pUnit, nil, nil, kT, &e0x1n)
+var sUpAR = f("ExecutionTimedOut", &pUnit, nil, nil, kT, &eUpAR)
+var s4PjG = f("FailStateEntered", &pUnit, nil, nil, kT, &e4PjG)
+var sUTKX = f("LambdaFunctionFailed", &pUnit, nil, nil, kT, &eUTKX)
+var sKMbT = f("LambdaFunctionScheduled", &pUnit, nil, nil, kT, &eKMbT)
+var sM4A8 = f("LambdaFunctionScheduleFailed", &pUnit, nil, nil, kT, &eM4A8)
+var sBgZn = f("LambdaFunctionStarted", &pUnit, nil, nil, kT, &eBgZn)
+var s6c1m = f("LambdaFunctionStartFailed", &pUnit, nil, nil, kT, &e6c1m)
+var sFHfB = f("LambdaFunctionSucceeded", &pUnit, nil, nil, kT, &eFHfB)
+var scKGD = f("LambdaFunctionTimedOut", &pUnit, nil, nil, kT, &ecKGD)
+var sjYaS = f("MapIterationAborted", &pUnit, nil, nil, kT, &ejYaS)
+var sxBPQ = f("MapIterationFailed", &pUnit, nil, nil, kT, &exBPQ)
+var sJJyA = f("MapIterationStarted", &pUnit, nil, nil, kT, &eJJyA)
+var s6mtV = f("MapIterationSucceeded", &pUnit, nil, nil, kT, &e6mtV)
+var skoFS = f("MapStateAborted", &pUnit, nil, nil, kT, &ekoFS)
+var sPTWl = f("MapStateEntered", &pUnit, nil, nil, kT, &ePTWl)
+var sp1xI = f("MapStateExited", &pUnit, nil, nil, kT, &ep1xI)
+var sWLJs = f("MapStateFailed", &pUnit, nil, nil, kT, &eWLJs)
+var s6WHV = f("MapStateStarted", &pUnit, nil, nil, kT, &e6WHV)
+var s52Bz = f("MapStateSucceeded", &pUnit, nil, nil, kT, &e52Bz)
+var sDbyn = f("ParallelStateAborted", &pUnit, nil, nil, kT, &eDbyn)
+var sTViW = f("ParallelStateEntered", &pUnit, nil, nil, kT, &eTViW)
+var swSrD = f("ParallelStateExited", &pUnit, nil, nil, kT, &ewSrD)
+var s4WoP = f("ParallelStateFailed", &pUnit, nil, nil, kT, &e4WoP)
+var sB1WD = f("ParallelStateStarted", &pUnit, nil, nil, kT, &eB1WD)
+var snYli = f("ParallelStateSucceeded", &pUnit, nil, nil, kT, &enYli)
+var s3w4p = f("PassStateEntered", &pUnit, nil, nil, kT, &e3w4p)
+var sEBxF = f("PassStateExited", &pUnit, nil, nil, kT, &eEBxF)
+var sJkTW = f("SucceedStateEntered", &pUnit, nil, nil, kT, &eJkTW)
+var smsRL = f("SucceedStateExited", &pUnit, nil, nil, kT, &emsRL)
+var sl3UQ = f("TaskFailed", &pUnit, nil, nil, kT, &el3UQ)
+var sz2NM = f("TaskScheduled", &pUnit, nil, nil, kT, &ez2NM)
+var sAi1h = f("TaskStarted", &pUnit, nil, nil, kT, &eAi1h)
+var s3Nj1 = f("TaskStartFailed", &pUnit, nil, nil, kT, &e3Nj1)
+var sc3tz = f("TaskStateAborted", &pUnit, nil, nil, kT, &ec3tz)
+var sP1pp = f("TaskStateEntered", &pUnit, nil, nil, kT, &eP1pp)
+var seYZr = f("TaskStateExited", &pUnit, nil, nil, kT, &eeYZr)
+var sBz6A = f("TaskSubmitFailed", &pUnit, nil, nil, kT, &eBz6A)
+var sjfRR = f("TaskSubmitted", &pUnit, nil, nil, kT, &ejfRR)
+var shiC0 = f("TaskSucceeded", &pUnit, nil, nil, kT, &ehiC0)
+var sgvxy = f("TaskTimedOut", &pUnit, nil, nil, kT, &egvxy)
+var s6Go1 = f("WaitStateAborted", &pUnit, nil, nil, kT, &e6Go1)
+var siDCx = f("WaitStateEntered", &pUnit, nil, nil, kT, &eiDCx)
+var sTYeJ = f("WaitStateExited", &pUnit, nil, nil, kT, &eTYeJ)
+var s7kr0 = f("MapRunAborted", &pUnit, nil, nil, kT, &e7kr0)
+var spZFf = f("MapRunFailed", &pUnit, nil, nil, kT, &epZFf)
+var snpmD = f("MapRunStarted", &pUnit, nil, nil, kT, &enpmD)
+var sjUJl = f("MapRunSucceeded", &pUnit, nil, nil, kT, &ejUJl)
+var sJA3x = f("ExecutionRedriven", &pUnit, nil, nil, kT, &eJA3x)
+var snD6C = f("MapRunRedriven", &pUnit, nil, nil, kT, &enD6C)
+var sbMX6 = f("EvaluationFailed", &pUnit, nil, nil, kT, &ebMX6)
+var sJtYK = s(&iJtYK, nil, nil, ks, &eJtYK)
+var sFRHy = s(&iFRHy, nil, nil, ks, &eFRHy)
+var spDAf = s(&ipDAf, nil, nil, ks, &epDAf)
+var soFNC = s(&ioFNC, nil, nil, ks, &eoFNC)
+var siTOI = s(&iiTOI, nil, nil, ks, &eiTOI)
+var six8U = s(&iix8U, nil, nil, ks, &eix8U)
+var szr08 = s(&izr08, nil, nil, ks, &ezr08)
+var sTay7 = s(&iTay7, &mTay7, nil, ke, &eTay7)
+var srcpc = f("ALL_DATA", &pUnit, nil, nil, kT, &ercpc)
+var swhKb = f("METADATA_ONLY", &pUnit, nil, nil, kT, &ewhKb)
+var sbtVp = s(&ibtVp, nil, nil, kz, &ebtVp)
+var sTuMJ = s(&iTuMJ, nil, nil, kz, &eTuMJ)
+var sK9p4 = s(&iK9p4, nil, nil, kz, &eK9p4)
+var sDydx = s(&iDydx, &mDydx, &t4, kT, &eDydx)
+var scw2n = f("input", &ieBIB, nil, &t3, ks, &ecw2n)
+var sUAX7 = f("afterArguments", &ieBIB, nil, &t3, ks, &eUAX7)
+var siXQ4 = f("afterInputPath", &ieBIB, nil, &t3, ks, &eiXQ4)
+var sx0Bg = f("afterParameters", &ieBIB, nil, &t3, ks, &ex0Bg)
+var szA6s = f("result", &ieBIB, nil, &t3, ks, &ezA6s)
+var swnkh = f("afterResultSelector", &ieBIB, nil, &t3, ks, &ewnkh)
+var sCwYb = f("afterResultPath", &ieBIB, nil, &t3, ks, &eCwYb)
+var sqZDV = f("request", &iXuPF, &mXuPF, nil, kT, &eqZDV)
+var sTfmz = f("response", &iksw8, &mksw8, nil, kT, &eTfmz)
+var sMUyo = f("variables", &ieBIB, nil, &t3, ks, &eMUyo)
+var stZlo = f("errorDetails", &i0KYE, &m0KYE, nil, kT, &etZlo)
+var sGZhw = f("afterItemsPath", &ieBIB, nil, &t3, ks, &eGZhw)
+var sYbMr = f("afterItemSelector", &ieBIB, nil, &t3, ks, &eYbMr)
+var s9bDO = f("afterItemBatcher", &ieBIB, nil, &t3, ks, &e9bDO)
+var sr0Vz = f("afterItemsPointer", &ieBIB, nil, &t3, ks, &er0Vz)
+var svvVX = f("toleratedFailureCount", &ijZyW, nil, &t3, ki, &evvVX)
+var sRbsO = f("toleratedFailurePercentage", &if8Qz, nil, &t3, kf, &eRbsO)
+var sQY1B = f("maxConcurrency", &i1o5v, nil, &t3, ki, &eQY1B)
+var sXuPF = s(&iXuPF, &mXuPF, nil, kT, &eXuPF)
+var sScop = f("protocol", &ioFNC, nil, nil, ks, &eScop)
+var suczD = f("method", &ipDAf, nil, nil, ks, &euczD)
+var sUPlm = f("url", &imidu, nil, nil, ks, &eUPlm)
+var sjVzH = f("headers", &iFRHy, nil, nil, ks, &ejVzH)
+var s6uYV = f("body", &iJtYK, nil, nil, ks, &e6uYV)
+var sksw8 = s(&iksw8, &mksw8, nil, kT, &eksw8)
+var sqzkI = f("protocol", &ioFNC, nil, nil, ks, &eqzkI)
+var s9jtH = f("statusCode", &iiTOI, nil, nil, ks, &e9jtH)
+var sT1po = f("statusMessage", &iix8U, nil, nil, ks, &eT1po)
+var sOQ66 = f("headers", &iFRHy, nil, nil, ks, &eOQ66)
+var scxyq = f("body", &iJtYK, nil, nil, ks, &ecxyq)
+var s0KYE = s(&i0KYE, &m0KYE, nil, kT, &e0KYE)
+var swtrG = f("catchIndex", &iAYKc, nil, &t3, ki, &ewtrG)
+var sZjFU = f("retryIndex", &iAYKc, nil, &t3, ki, &eZjFU)
+var scKVR = f("retryBackoffIntervalSeconds", &i1bP0, nil, &t3, ki, &ecKVR)
+var sxX5P = s(&ixX5P, &mxX5P, nil, ke, &exX5P)
+var s0ve1 = f("INFO", &pUnit, nil, nil, kT, &e0ve1)
+var srFJ0 = f("DEBUG", &pUnit, nil, nil, kT, &erFJ0)
+var sRJ39 = f("TRACE", &pUnit, nil, nil, kT, &eRJ39)
+var s1o5v = s(&i1o5v, nil, &t4, ki, &e1o5v)
+var sjZyW = s(&ijZyW, nil, &t4, ki, &ejZyW)
+var sf8Qz = s(&if8Qz, nil, &t4, kf, &ef8Qz)
+var sErS5 = s(&iErS5, &mErS5, &t2, kT, &eErS5)
+var sOKfA = f("message", &iuPT3, nil, nil, ks, &eOKfA)
+var sZ666 = s(&iZ666, &mZ666, &t2, kT, &eZ666)
+var sOIAO = f("message", &iuPT3, nil, nil, ks, &eOIAO)
+var scxvz = s(&icxvz, &mcxvz, &t2, kT, &ecxvz)
+var sdxbM = f("message", &iuPT3, nil, nil, ks, &edxbM)
+var s0FgJ = s(&i0FgJ, &m0FgJ, &t2, kT, &e0FgJ)
+var sxhzq = f("message", &iuPT3, nil, nil, ks, &exhzq)
+var sd0Ao = s(&id0Ao, &md0Ao, &t2, kT, &ed0Ao)
+var suqot = f("message", &iuPT3, nil, nil, ks, &euqot)
+var srJkp = s(&irJkp, &mrJkp, &t2, kT, &erJkp)
+var sXMdo = f("message", &iuPT3, nil, nil, ks, &eXMdo)
+var sWKQ8 = s(&iWKQ8, &mWKQ8, &t2, kT, &eWKQ8)
+var sAD9y = f("message", &iuPT3, nil, nil, ks, &eAD9y)
+var s1KIh = s(&i1KIh, &m1KIh, &t2, kT, &e1KIh)
+var s17lF = f("message", &iuPT3, nil, nil, ks, &e17lF)
+var slyB3 = s(&ilyB3, &mlyB3, &t2, kT, &elyB3)
+var szK8M = f("message", &iuPT3, nil, nil, ks, &ezK8M)
+var s1Ln4 = s(&i1Ln4, &m1Ln4, &t2, kT, &e1Ln4)
+var srFoP = f("message", &iuPT3, nil, nil, ks, &erFoP)
+var skJq8 = s(&ikJq8, nil, nil, ki, &ekJq8)
+var sJJBL = s(&iJJBL, &mJJBL, &t2, kT, &eJJBL)
+var sRLGC = f("kmsKeyState", &iSmrF, &mSmrF, nil, ke, &eRLGC)
+var sKTQb = f("message", &iuPT3, nil, nil, ks, &eKTQb)
+var sKbe2 = s(&iKbe2, nil, nil, ks, &eKbe2)
+var sSmrF = s(&iSmrF, &mSmrF, nil, ke, &eSmrF)
+var sk4xX = f("DISABLED", &pUnit, nil, nil, kT, &ek4xX)
+var svsUo = f("PENDING_DELETION", &pUnit, nil, nil, kT, &evsUo)
+var sAHk0 = f("PENDING_IMPORT", &pUnit, nil, nil, kT, &eAHk0)
+var sp4fs = f("UNAVAILABLE", &pUnit, nil, nil, kT, &ep4fs)
+var skXR5 = f("CREATING", &pUnit, nil, nil, kT, &ekXR5)
+var sDRM9 = s(&iDRM9, &mDRM9, &t2, kT, &eDRM9)
+var s4qAc = f("message", &iuPT3, nil, nil, ks, &e4qAc)
+var sDYg7 = s(&iDYg7, &mDYg7, nil, kT, &eDYg7)
+var sGcT1 = f("error", &iacZW, nil, &t3, ks, &eGcT1)
+var sgiMH = f("cause", &iLg3r, nil, &t3, ks, &egiMH)
+var s3lW7 = s(&i3lW7, &m3lW7, nil, kT, &e3lW7)
+var sQDVf = f("resource", &ic9eP, nil, nil, ks, &eQDVf)
+var sjwbT = f("input", &ieBIB, nil, &t3, ks, &ejwbT)
+var sRDHV = f("inputDetails", &i7GeH, &m7GeH, nil, kT, &eRDHV)
+var sFQDl = f("timeoutInSeconds", &iKfyX, nil, nil, kl, &eFQDl)
+var s22pf = f("taskCredentials", &iUO8c, &mUO8c, nil, kT, &e22pf)
+var scda2 = s(&icda2, &mcda2, nil, kT, &ecda2)
+var sAiQa = f("error", &iacZW, nil, &t3, ks, &eAiQa)
+var sNcaG = f("cause", &iLg3r, nil, &t3, ks, &eNcaG)
+var sWqT8 = s(&iWqT8, &mWqT8, nil, kT, &eWqT8)
+var sLj2M = f("error", &iacZW, nil, &t3, ks, &eLj2M)
+var sTeB4 = f("cause", &iLg3r, nil, &t3, ks, &eTeB4)
+var sDtbr = s(&iDtbr, &mDtbr, nil, kT, &eDtbr)
+var sDJG7 = f("output", &ieBIB, nil, &t3, ks, &eDJG7)
+var sNQnI = f("outputDetails", &i7GeH, &m7GeH, nil, kT, &eNQnI)
+var svn3s = s(&ivn3s, &mvn3s, nil, kT, &evn3s)
+var s4FnX = f("error", &iacZW, nil, &t3, ks, &e4FnX)
+var s6XYq = f("cause", &iLg3r, nil, &t3, ks, &e6XYq)
+var sliGz = s(&iliGz, nil, nil, ks, &eliGz)
+var sf18G = s(&if18G, &mf18G, nil, kT, &ef18G)
+var sB94i = f("cloudWatchLogsLogGroup", &iifqE, &mifqE, nil, kT, &eB94i)
+var sZufF = s(&iZufF, &mZufF, nil, kL, &eZufF)
+var surOi = f("member", &if18G, &mf18G, nil, kT, &eurOi)
+var sNNZy = s(&iNNZy, &mNNZy, nil, kT, &eNNZy)
+var sL5XE = f("level", &iEq02, &mEq02, nil, ke, &eL5XE)
+var sKOvx = f("includeExecutionData", &iTuMJ, nil, nil, kz, &eKOvx)
+var sJmZK = f("destinations", &iZufF, &mZufF, nil, kL, &eJmZK)
+var sEq02 = s(&iEq02, &mEq02, nil, ke, &eEq02)
+var sLoue = f("ALL", &pUnit, nil, nil, kT, &eLoue)
+var spGBv = f("ERROR", &pUnit, nil, nil, kT, &epGBv)
+var sSXHF = f("FATAL", &pUnit, nil, nil, kT, &eSXHF)
+var s8WSX = f("OFF", &pUnit, nil, nil, kT, &e8WSX)
+var sL3kz = s(&iL3kz, nil, nil, ks, &eL3kz)
+var s5Wms = s(&i5Wms, nil, nil, kl, &e5Wms)
+var s6w43 = s(&i6w43, &m6w43, nil, kT, &e6w43)
+var sVfEa = f("name", &iLDAO, nil, nil, ks, &eVfEa)
+var svsu7 = f("index", &iMS3v, nil, nil, ki, &evsu7)
+var sy6VR = s(&iy6VR, nil, nil, ki, &ey6VR)
+var snoiM = s(&inoiM, &mnoiM, nil, kT, &enoiM)
+var sJjB8 = f("pending", &iY86s, nil, nil, kl, &eJjB8)
+var shxcc = f("running", &iY86s, nil, nil, kl, &ehxcc)
+var sofV8 = f("succeeded", &iY86s, nil, nil, kl, &eofV8)
+var sjBTg = f("failed", &iY86s, nil, nil, kl, &ejBTg)
+var s7DXO = f("timedOut", &iY86s, nil, nil, kl, &e7DXO)
+var sTJ46 = f("aborted", &iY86s, nil, nil, kl, &eTJ46)
+var sySFF = f("total", &iY86s, nil, nil, kl, &eySFF)
+var sxcT3 = f("resultsWritten", &iY86s, nil, nil, kl, &excT3)
+var sy7cy = f("failuresNotRedrivable", &i5Wms, nil, nil, kl, &ey7cy)
+var sQXnN = f("pendingRedrive", &i5Wms, nil, nil, kl, &eQXnN)
+var scW3F = s(&icW3F, &mcW3F, nil, kT, &ecW3F)
+var sTNrz = f("error", &iacZW, nil, &t3, ks, &eTNrz)
+var sDwgb = f("cause", &iLg3r, nil, &t3, ks, &eDwgb)
+var s9suI = s(&i9suI, &m9suI, nil, kT, &e9suI)
+var s93TE = f("pending", &iY86s, nil, nil, kl, &e93TE)
+var sOQM8 = f("running", &iY86s, nil, nil, kl, &eOQM8)
+var snwYN = f("succeeded", &iY86s, nil, nil, kl, &enwYN)
+var s4Q0D = f("failed", &iY86s, nil, nil, kl, &e4Q0D)
+var svugF = f("timedOut", &iY86s, nil, nil, kl, &evugF)
+var sgY8T = f("aborted", &iY86s, nil, nil, kl, &egY8T)
+var sKkpw = f("total", &iY86s, nil, nil, kl, &eKkpw)
+var sdixV = f("resultsWritten", &iY86s, nil, nil, kl, &edixV)
+var scz4s = f("failuresNotRedrivable", &i5Wms, nil, nil, kl, &ecz4s)
+var s7xTS = f("pendingRedrive", &i5Wms, nil, nil, kl, &e7xTS)
+var sa4Oh = s(&ia4Oh, nil, nil, ks, &ea4Oh)
+var sxFS4 = s(&ixFS4, &mxFS4, nil, kL, &exFS4)
+var smpNn = f("member", &i6kbz, &m6kbz, nil, kT, &empNn)
+var s6kbz = s(&i6kbz, &m6kbz, nil, kT, &e6kbz)
+var skaDQ = f("executionArn", &ic9eP, nil, nil, ks, &ekaDQ)
+var sLtpo = f("mapRunArn", &iL3kz, nil, nil, ks, &eLtpo)
+var sBqKH = f("stateMachineArn", &ic9eP, nil, nil, ks, &eBqKH)
+var stVbQ = f("startDate", &inIVj, nil, nil, kt, &etVbQ)
+var smMNy = f("stopDate", &inIVj, nil, nil, kt, &emMNy)
+var sD0mV = s(&iD0mV, &mD0mV, nil, kT, &eD0mV)
+var sJ22Y = f("mapRunArn", &iL3kz, nil, nil, ks, &eJ22Y)
+var sQvbk = f("redriveCount", &iVPGl, nil, nil, ki, &eQvbk)
+var s1n2l = s(&i1n2l, &m1n2l, nil, kT, &e1n2l)
+var sVbWY = f("mapRunArn", &iL3kz, nil, nil, ks, &eVbWY)
+var sMAbl = s(&iMAbl, &mMAbl, nil, ke, &eMAbl)
+var sJoxJ = f("RUNNING", &pUnit, nil, nil, kT, &eJoxJ)
+var sXsib = f("SUCCEEDED", &pUnit, nil, nil, kT, &eXsib)
+var s2d1V = f("FAILED", &pUnit, nil, nil, kT, &e2d1V)
+var snidS = f("ABORTED", &pUnit, nil, nil, kT, &enidS)
+var swtCX = s(&iwtCX, &mwtCX, nil, kT, &ewtCX)
+var s34Kw = f("length", &iMS3v, nil, nil, ki, &e34Kw)
+var sWAMp = s(&iWAMp, nil, nil, ki, &eWAMp)
+var sXPd1 = s(&iXPd1, &mXPd1, &t2, kT, &eXPd1)
+var shw7q = f("message", &iuPT3, nil, nil, ks, &ehw7q)
+var sDh9G = s(&iDh9G, &mDh9G, nil, kT, &eDh9G)
+var svarX = f("error", &iacZW, nil, &t3, ks, &evarX)
+var ssF8O = f("cause", &iLg3r, nil, &t3, ks, &esF8O)
+var sfgcj = s(&ifgcj, &mfgcj, nil, kT, &efgcj)
+var sloJL = f("result", &ieBIB, nil, &t3, ks, &eloJL)
+var sy5OR = f("errorOutput", &iDh9G, &mDh9G, nil, kT, &ey5OR)
+var syfmk = f("fieldValidationMode", &iUO0u, &mUO0u, nil, ke, &eyfmk)
+var sUO0u = s(&iUO0u, &mUO0u, nil, ke, &eUO0u)
+var sDVVE = f("STRICT", &pUnit, nil, nil, kT, &eDVVE)
+var st03U = f("PRESENT", &pUnit, nil, nil, kT, &et03U)
+var sk9Zp = f("NONE", &pUnit, nil, nil, kT, &ek9Zp)
+var sLDAO = s(&iLDAO, nil, nil, ks, &eLDAO)
+var s8Rgu = s(&i8Rgu, nil, nil, ki, &e8Rgu)
+var sYH1Y = s(&iYH1Y, nil, nil, ks, &eYH1Y)
+var sQ0pw = s(&iQ0pw, nil, nil, kz, &eQ0pw)
+var sVPGl = s(&iVPGl, nil, nil, ki, &eVPGl)
+var sOH0L = s(&iOH0L, &mOH0L, &t6, kT, &eOH0L)
+var sQqLP = f("message", &iuPT3, nil, nil, ks, &eQqLP)
+var s1xXR = f("resourceName", &ic9eP, nil, nil, ks, &e1xXR)
+var s7IKK = s(&i7IKK, nil, nil, ki, &e7IKK)
+var s1bP0 = s(&i1bP0, nil, &t4, ki, &e1bP0)
+var sOD2w = s(&iOD2w, nil, nil, kz, &eOD2w)
+var sXavH = s(&iXavH, nil, nil, kz, &eXavH)
+var sa6l8 = s(&ia6l8, nil, nil, ks, &ea6l8)
+var s45LJ = s(&i45LJ, &m45LJ, nil, kL, &e45LJ)
+var sV30h = f("member", &iPbMt, &mPbMt, nil, kT, &eV30h)
+var sPbMt = s(&iPbMt, &mPbMt, nil, kT, &ePbMt)
+var slYem = f("stateMachineVersionArn", &ic9eP, nil, nil, ks, &elYem)
+var sDuop = f("weight", &ikkZ1, nil, nil, ki, &eDuop)
+var sLg3r = s(&iLg3r, nil, &t4, ks, &eLg3r)
+var seBIB = s(&ieBIB, nil, &t4, ks, &eeBIB)
+var sNqJp = s(&iNqJp, nil, &t4, ks, &eNqJp)
+var sacZW = s(&iacZW, nil, &t4, ks, &eacZW)
+var s0a0b = s(&i0a0b, &m0a0b, &t7, kT, &e0a0b)
+var sqpX5 = f("message", &iuPT3, nil, nil, ks, &eqpX5)
+var sIWM4 = s(&iIWM4, &mIWM4, nil, kT, &eIWM4)
+var sLSJu = f("name", &iLDAO, nil, nil, ks, &eLSJu)
+var sFDxU = f("input", &ieBIB, nil, &t3, ks, &eFDxU)
+var sZhYY = f("inputDetails", &i7GeH, &m7GeH, nil, kT, &eZhYY)
+var sbo8i = s(&ibo8i, &mbo8i, nil, kT, &ebo8i)
+var scGkQ = f("name", &iLDAO, nil, nil, ks, &ecGkQ)
+var svFPj = f("output", &ieBIB, nil, &t3, ks, &evFPj)
+var slSkr = f("outputDetails", &i7GeH, &m7GeH, nil, kT, &elSkr)
+var sIyPM = f("assignedVariables", &iJzH5, &mJzH5, nil, kM, &eIyPM)
+var sChMV = f("assignedVariablesDetails", &id8JA, &md8JA, nil, kT, &eChMV)
+var sKUiA = s(&iKUiA, &mKUiA, nil, kL, &eKUiA)
+var sW04B = f("member", &iGQ6C, &mGQ6C, nil, kT, &eW04B)
+var sGQ6C = s(&iGQ6C, &mGQ6C, nil, kT, &eGQ6C)
+var sMWYe = f("stateMachineAliasArn", &iL3kz, nil, nil, ks, &eMWYe)
+var ssgR7 = f("creationDate", &inIVj, nil, nil, kt, &esgR7)
+var sIxix = s(&iIxix, &mIxix, &t2, kT, &eIxix)
+var sTidN = f("message", &iuPT3, nil, nil, ks, &eTidN)
+var sKCUw = s(&iKCUw, &mKCUw, &t2, kT, &eKCUw)
+var sx7p2 = f("message", &iuPT3, nil, nil, ks, &ex7p2)
+var sGdNj = s(&iGdNj, &mGdNj, &t2, kT, &eGdNj)
+var ssfbV = f("message", &iuPT3, nil, nil, ks, &esfbV)
+var sHpkd = s(&iHpkd, &mHpkd, &t2, kT, &eHpkd)
+var stdmB = f("message", &iuPT3, nil, nil, ks, &etdmB)
+var s1Usj = s(&i1Usj, &m1Usj, nil, kL, &e1Usj)
+var sN6wX = f("member", &itLzg, &mtLzg, nil, kT, &eN6wX)
+var stLzg = s(&itLzg, &mtLzg, nil, kT, &etLzg)
+var sVVvs = f("stateMachineArn", &ic9eP, nil, nil, ks, &eVVvs)
+var sw6iK = f("name", &iLDAO, nil, nil, ks, &ew6iK)
+var sh8Ew = f("type", &iXJoi, &mXJoi, nil, ke, &eh8Ew)
+var sUmP5 = f("creationDate", &inIVj, nil, nil, kt, &eUmP5)
+var s484X = s(&i484X, &m484X, nil, ke, &e484X)
+var s1mMD = f("ACTIVE", &pUnit, nil, nil, kT, &e1mMD)
+var sbdWw = f("DELETING", &pUnit, nil, nil, kT, &ebdWw)
+var sXJoi = s(&iXJoi, &mXJoi, nil, ke, &eXJoi)
+var s0yzM = f("STANDARD", &pUnit, nil, nil, kT, &e0yzM)
+var s5DHB = f("EXPRESS", &pUnit, nil, nil, kT, &e5DHB)
+var sca5t = s(&ica5t, &mca5t, &t2, kT, &eca5t)
+var sAsN1 = f("message", &iuPT3, nil, nil, ks, &eAsN1)
+var siCry = s(&iiCry, &miCry, nil, kL, &eiCry)
+var sI4GZ = f("member", &i6PRk, &m6PRk, nil, kT, &eI4GZ)
+var s6PRk = s(&i6PRk, &m6PRk, nil, kT, &e6PRk)
+var sWlpC = f("stateMachineVersionArn", &iL3kz, nil, nil, ks, &eWlpC)
+var sUEcQ = f("creationDate", &inIVj, nil, nil, kt, &eUEcQ)
+var sojcj = s(&iojcj, nil, nil, ks, &eojcj)
+var sAQR8 = s(&iAQR8, &mAQR8, nil, ke, &eAQR8)
+var sriai = f("SUCCEEDED", &pUnit, nil, nil, kT, &eriai)
+var sF0Np = f("FAILED", &pUnit, nil, nil, kT, &eF0Np)
+var sVUdw = f("TIMED_OUT", &pUnit, nil, nil, kT, &eVUdw)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var s0SLl = f("key", &inU9A, nil, nil, ks, &e0SLl)
+var sLq6I = f("value", &iH8rv, nil, nil, ks, &eLq6I)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sUO8c = s(&iUO8c, &mUO8c, nil, kT, &eUO8c)
+var sK02s = f("roleArn", &iL3kz, nil, nil, ks, &eK02s)
+var s8jAT = s(&i8jAT, &m8jAT, &t2, kT, &e8jAT)
+var ssuaA = f("message", &iuPT3, nil, nil, ks, &esuaA)
+var saNYw = s(&iaNYw, &maNYw, nil, kT, &eaNYw)
+var sVi0I = f("resourceType", &iLDAO, nil, nil, ks, &eVi0I)
+var sJDND = f("resource", &iLDAO, nil, nil, ks, &eJDND)
+var sPyQv = f("error", &iacZW, nil, &t3, ks, &ePyQv)
+var sZX22 = f("cause", &iLg3r, nil, &t3, ks, &eZX22)
+var sjttD = s(&ijttD, &mjttD, nil, kT, &ejttD)
+var sMam4 = f("resourceType", &iLDAO, nil, nil, ks, &eMam4)
+var snHmB = f("resource", &iLDAO, nil, nil, ks, &enHmB)
+var syv1g = f("region", &iLDAO, nil, nil, ks, &eyv1g)
+var sADej = f("parameters", &ipQjI, nil, &t3, ks, &eADej)
+var sKemg = f("timeoutInSeconds", &iKfyX, nil, nil, kl, &eKemg)
+var s9SLE = f("heartbeatInSeconds", &iKfyX, nil, nil, kl, &e9SLE)
+var sAJ4L = f("taskCredentials", &iUO8c, &mUO8c, nil, kT, &eAJ4L)
+var sWsyx = s(&iWsyx, &mWsyx, nil, kT, &eWsyx)
+var shfT1 = f("resourceType", &iLDAO, nil, nil, ks, &ehfT1)
+var saGAI = f("resource", &iLDAO, nil, nil, ks, &eaGAI)
+var stgcD = s(&itgcD, &mtgcD, nil, kT, &etgcD)
+var sjX8v = f("resourceType", &iLDAO, nil, nil, ks, &ejX8v)
+var sk8D5 = f("resource", &iLDAO, nil, nil, ks, &ek8D5)
+var smhRL = f("error", &iacZW, nil, &t3, ks, &emhRL)
+var ssKFY = f("cause", &iLg3r, nil, &t3, ks, &esKFY)
+var suYHZ = s(&iuYHZ, &muYHZ, nil, kT, &euYHZ)
+var sElGF = f("resourceType", &iLDAO, nil, nil, ks, &eElGF)
+var s8eOo = f("resource", &iLDAO, nil, nil, ks, &e8eOo)
+var sxPwx = f("error", &iacZW, nil, &t3, ks, &exPwx)
+var sOIPj = f("cause", &iLg3r, nil, &t3, ks, &eOIPj)
+var sZSYW = s(&iZSYW, &mZSYW, nil, kT, &eZSYW)
+var sbsYr = f("resourceType", &iLDAO, nil, nil, ks, &ebsYr)
+var sC0f5 = f("resource", &iLDAO, nil, nil, ks, &eC0f5)
+var sxoXD = f("output", &ieBIB, nil, &t3, ks, &exoXD)
+var slwsQ = f("outputDetails", &i7GeH, &m7GeH, nil, kT, &elwsQ)
+var szv9v = s(&izv9v, &mzv9v, nil, kT, &ezv9v)
+var sPtOz = f("resourceType", &iLDAO, nil, nil, ks, &ePtOz)
+var sRJVB = f("resource", &iLDAO, nil, nil, ks, &eRJVB)
+var sz51I = f("output", &ieBIB, nil, &t3, ks, &ez51I)
+var s56gs = f("outputDetails", &i7GeH, &m7GeH, nil, kT, &e56gs)
+var sbhFl = s(&ibhFl, &mbhFl, &t2, kT, &ebhFl)
+var sDspo = f("message", &iuPT3, nil, nil, ks, &eDspo)
+var sdFxU = s(&idFxU, &mdFxU, nil, kT, &edFxU)
+var sztyO = f("resourceType", &iLDAO, nil, nil, ks, &eztyO)
+var sX1c5 = f("resource", &iLDAO, nil, nil, ks, &eX1c5)
+var srycM = f("error", &iacZW, nil, &t3, ks, &erycM)
+var sPtkx = f("cause", &iLg3r, nil, &t3, ks, &ePtkx)
+var sXUeu = s(&iXUeu, nil, &t4, ks, &eXUeu)
+var scRO7 = s(&icRO7, &mcRO7, nil, ke, &ecRO7)
+var sRkXI = f("SUCCEEDED", &pUnit, nil, nil, kT, &eRkXI)
+var siKCM = f("FAILED", &pUnit, nil, nil, kT, &eiKCM)
+var sDOmv = f("RETRIABLE", &pUnit, nil, nil, kT, &eDOmv)
+var sMwq2 = f("CAUGHT_ERROR", &pUnit, nil, nil, kT, &eMwq2)
+var sizAh = s(&iizAh, &mizAh, nil, kT, &eizAh)
+var sSLAM = f("retrierRetryCount", &i7IKK, nil, nil, ki, &eSLAM)
+var sgK2A = f("errorCausedByState", &i1TJb, nil, &t3, ks, &egK2A)
+var sCGkO = f("mapIterationFailureCount", &iy6VR, nil, nil, ki, &eCGkO)
+var sAr1s = f("mapItemReaderData", &ieBIB, nil, &t3, ks, &eAr1s)
+var s1TJb = s(&i1TJb, nil, &t4, ks, &e1TJb)
+var sKfyX = s(&iKfyX, nil, nil, kl, &eKfyX)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sHfIY = s(&iHfIY, nil, nil, kl, &eHfIY)
+var shUBd = s(&ihUBd, nil, nil, kf, &ehUBd)
+var sSKv3 = s(&iSKv3, &mSKv3, &t8, kT, &eSKv3)
+var sBUgI = f("message", &iuPT3, nil, nil, ks, &eBUgI)
+var sVQpJ = f("resourceName", &ic9eP, nil, nil, ks, &eVQpJ)
+var sYg92 = s(&iYg92, nil, nil, ks, &eYg92)
+var sGlun = s(&iGlun, &mGlun, nil, kT, &eGlun)
+var sRASr = f("enabled", &iQWC1, nil, nil, kz, &eRASr)
+var sHyEO = s(&iHyEO, nil, nil, kz, &eHyEO)
+var sMS3v = s(&iMS3v, nil, nil, ki, &eMS3v)
+var sY86s = s(&iY86s, nil, nil, kl, &eY86s)
+var smidu = s(&imidu, nil, nil, ks, &emidu)
+var sCeAT = s(&iCeAT, nil, &t4, ks, &eCeAT)
+var syS1l = s(&iyS1l, &myS1l, nil, kT, &eyS1l)
+var sbQKJ = f("severity", &ipgPL, &mpgPL, nil, ke, &ebQKJ)
+var svrSj = f("code", &iCeAT, nil, &t3, ks, &evrSj)
+var sd6HA = f("message", &iTZ56, nil, &t3, ks, &ed6HA)
+var sXH6p = f("location", &ijo4b, nil, &t3, ks, &eXH6p)
+var sBqrN = s(&iBqrN, &mBqrN, nil, kL, &eBqrN)
+var slORO = f("member", &iyS1l, &myS1l, nil, kT, &elORO)
+var sjo4b = s(&ijo4b, nil, &t4, ks, &ejo4b)
+var ss91Y = s(&is91Y, nil, nil, ki, &es91Y)
+var sTZ56 = s(&iTZ56, nil, &t4, ks, &eTZ56)
+var swT5i = s(&iwT5i, &mwT5i, nil, ke, &ewT5i)
+var s5vzt = f("OK", &pUnit, nil, nil, kT, &e5vzt)
+var suRcs = f("FAIL", &pUnit, nil, nil, kT, &euRcs)
+var spgPL = s(&ipgPL, &mpgPL, nil, ke, &epgPL)
+var shhz3 = f("ERROR", &pUnit, nil, nil, kT, &ehhz3)
+var szf8X = f("WARNING", &pUnit, nil, nil, kT, &ezf8X)
+var sRaEp = s(&iRaEp, nil, nil, kz, &eRaEp)
+var sOfYK = s(&iOfYK, &mOfYK, &t8, kT, &eOfYK)
+var sCVAt = f("message", &iuPT3, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iKUWJ, &mKUWJ, nil, ke, &epjkU)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sN5cQ = f("API_DOES_NOT_SUPPORT_LABELED_ARNS", &pUnit, nil, nil, kT, &eN5cQ)
+var suHXz = f("MISSING_REQUIRED_PARAMETER", &pUnit, nil, nil, kT, &euHXz)
+var s1iiX = f("CANNOT_UPDATE_COMPLETED_MAP_RUN", &pUnit, nil, nil, kT, &e1iiX)
+var sG9jo = f("INVALID_ROUTING_CONFIGURATION", &pUnit, nil, nil, kT, &eG9jo)
+var s4Kje = s(&i4Kje, nil, &t4, ks, &e4Kje)
+var skLBi = s(&ikLBi, &mkLBi, nil, kL, &ekLBi)
+var sXWrS = f("member", &i4Kje, nil, &t3, ks, &eXWrS)
+var s7c92 = s(&i7c92, &m7c92, &t4, kM, &e7c92)
+var seLLG = f("key", &iojcj, nil, nil, ks, &eeLLG)
+var sw0dR = f("value", &ikLBi, &mkLBi, nil, kL, &ew0dR)
+var sFQxC = s(&iFQxC, nil, &t4, ks, &eFQxC)
+var se9Nh = s(&ie9Nh, nil, &t4, ks, &ee9Nh)
+var skkZ1 = s(&ikkZ1, nil, nil, ki, &ekkZ1)
+var syMtU = s(&iyMtU, &myMtU, nil, kT, &eyMtU)
+var swcNa = f("name", &iLDAO, nil, nil, ks, &ewcNa)
+var snRQ3 = f("tags", &ivT8A, &mvT8A, nil, kL, &enRQ3)
+var sZ7X3 = f("encryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &eZ7X3)
+var sYx84 = s(&iYx84, &mYx84, nil, kT, &eYx84)
+var sGqio = f("activityArn", &ic9eP, nil, nil, ks, &eGqio)
+var sSver = f("creationDate", &inIVj, nil, nil, kt, &eSver)
+var skcl3 = s(&ikcl3, &mkcl3, nil, kT, &ekcl3)
+var sZ2zl = f("description", &ink8T, nil, &t3, ks, &eZ2zl)
+var s1t4d = f("name", &iIBIY, nil, nil, ks, &e1t4d)
+var s0Wzg = f("routingConfiguration", &i45LJ, &m45LJ, nil, kL, &e0Wzg)
+var swF4y = s(&iwF4y, &mwF4y, nil, kT, &ewF4y)
+var sSEZS = f("stateMachineAliasArn", &ic9eP, nil, nil, ks, &eSEZS)
+var srNkr = f("creationDate", &inIVj, nil, nil, kt, &erNkr)
+var sdbpx = s(&idbpx, &mdbpx, nil, kT, &edbpx)
+var sdKcV = f("name", &iLDAO, nil, nil, ks, &edKcV)
+var s97Wt = f("definition", &i2cCL, nil, &t3, ks, &e97Wt)
+var sSkut = f("roleArn", &ic9eP, nil, nil, ks, &eSkut)
+var sQ9q9 = f("type", &iXJoi, &mXJoi, nil, ke, &eQ9q9)
+var sWhtK = f("loggingConfiguration", &iNNZy, &mNNZy, nil, kT, &eWhtK)
+var s1Yjv = f("tags", &ivT8A, &mvT8A, nil, kL, &e1Yjv)
+var sULSE = f("tracingConfiguration", &iGlun, &mGlun, nil, kT, &eULSE)
+var s6ngj = f("publish", &iQ0pw, nil, nil, kz, &e6ngj)
+var s3WL8 = f("versionDescription", &ie9Nh, nil, &t3, ks, &e3WL8)
+var sWK1g = f("encryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &eWK1g)
+var sbFrp = s(&ibFrp, &mbFrp, nil, kT, &ebFrp)
+var saDlz = f("stateMachineArn", &ic9eP, nil, nil, ks, &eaDlz)
+var sWXGC = f("creationDate", &inIVj, nil, nil, kt, &eWXGC)
+var sQCiu = f("stateMachineVersionArn", &ic9eP, nil, nil, ks, &eQCiu)
+var sXNGf = s(&iXNGf, &mXNGf, nil, kT, &eXNGf)
+var sMPFJ = f("activityArn", &ic9eP, nil, nil, ks, &eMPFJ)
+var snV4M = s(&inV4M, nil, nil, kT, &enV4M)
+var sZr2J = s(&iZr2J, &mZr2J, nil, kT, &eZr2J)
+var snMYE = f("stateMachineAliasArn", &ic9eP, nil, nil, ks, &enMYE)
+var s7Ls9 = s(&i7Ls9, nil, nil, kT, &e7Ls9)
+var s5iYp = s(&i5iYp, &m5iYp, nil, kT, &e5iYp)
+var sBV0W = f("stateMachineArn", &ic9eP, nil, nil, ks, &eBV0W)
+var s8w6s = s(&i8w6s, nil, nil, kT, &e8w6s)
+var sFD3L = s(&iFD3L, &mFD3L, nil, kT, &eFD3L)
+var sDg6o = f("stateMachineVersionArn", &iL3kz, nil, nil, ks, &eDg6o)
+var siV1m = s(&iiV1m, nil, nil, kT, &eiV1m)
+var sIHer = s(&iIHer, &mIHer, nil, kT, &eIHer)
+var s3YMH = f("activityArn", &ic9eP, nil, nil, ks, &e3YMH)
+var sIHMv = s(&iIHMv, &mIHMv, nil, kT, &eIHMv)
+var splu3 = f("activityArn", &ic9eP, nil, nil, ks, &eplu3)
+var sc5ie = f("name", &iLDAO, nil, nil, ks, &ec5ie)
+var sUViy = f("creationDate", &inIVj, nil, nil, kt, &eUViy)
+var snyUU = f("encryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &enyUU)
+var sB5fz = s(&iB5fz, &mB5fz, nil, kT, &eB5fz)
+var sOLBf = f("executionArn", &ic9eP, nil, nil, ks, &eOLBf)
+var svDgW = f("includedData", &iTay7, &mTay7, nil, ke, &evDgW)
+var s6xnU = s(&i6xnU, &m6xnU, nil, kT, &e6xnU)
+var siIkB = f("executionArn", &ic9eP, nil, nil, ks, &eiIkB)
+var sNJke = f("stateMachineArn", &ic9eP, nil, nil, ks, &eNJke)
+var sLy3m = f("name", &iLDAO, nil, nil, ks, &eLy3m)
+var swiN1 = f("status", &i8877, &m8877, nil, ke, &ewiN1)
+var sw8HG = f("startDate", &inIVj, nil, nil, kt, &ew8HG)
+var sVn1P = f("stopDate", &inIVj, nil, nil, kt, &eVn1P)
+var sglHL = f("input", &ieBIB, nil, &t3, ks, &eglHL)
+var sQijp = f("inputDetails", &iWi8D, &mWi8D, nil, kT, &eQijp)
+var sB0a1 = f("output", &ieBIB, nil, &t3, ks, &eB0a1)
+var sf88d = f("outputDetails", &iWi8D, &mWi8D, nil, kT, &ef88d)
+var sBCKE = f("traceHeader", &iYg92, nil, nil, ks, &eBCKE)
+var sJPyA = f("mapRunArn", &iL3kz, nil, nil, ks, &eJPyA)
+var sKBO6 = f("error", &iacZW, nil, &t3, ks, &eKBO6)
+var sgctH = f("cause", &iLg3r, nil, &t3, ks, &egctH)
+var sHouq = f("stateMachineVersionArn", &ic9eP, nil, nil, ks, &eHouq)
+var sTPmd = f("stateMachineAliasArn", &ic9eP, nil, nil, ks, &eTPmd)
+var sJwa0 = f("redriveCount", &iVPGl, nil, nil, ki, &eJwa0)
+var smeSj = f("redriveDate", &inIVj, nil, nil, kt, &emeSj)
+var s7JOf = f("redriveStatus", &izyPQ, &mzyPQ, nil, ke, &e7JOf)
+var sbySW = f("redriveStatusReason", &ieBIB, nil, &t3, ks, &ebySW)
+var sqQjO = s(&iqQjO, &mqQjO, nil, kT, &eqQjO)
+var slB1N = f("mapRunArn", &iL3kz, nil, nil, ks, &elB1N)
+var shgoZ = s(&ihgoZ, &mhgoZ, nil, kT, &ehgoZ)
+var s3BJM = f("mapRunArn", &iL3kz, nil, nil, ks, &e3BJM)
+var s2kos = f("executionArn", &ic9eP, nil, nil, ks, &e2kos)
+var sFyqN = f("status", &iMAbl, &mMAbl, nil, ke, &eFyqN)
+var swkOg = f("startDate", &inIVj, nil, nil, kt, &ewkOg)
+var skR3G = f("stopDate", &inIVj, nil, nil, kt, &ekR3G)
+var siCbm = f("maxConcurrency", &iWAMp, nil, nil, ki, &eiCbm)
+var sVkny = f("toleratedFailurePercentage", &ihUBd, nil, nil, kf, &eVkny)
+var sPUY0 = f("toleratedFailureCount", &iHfIY, nil, nil, kl, &ePUY0)
+var sfIPA = f("itemCounts", &i9suI, &m9suI, nil, kT, &efIPA)
+var sGljC = f("executionCounts", &inoiM, &mnoiM, nil, kT, &eGljC)
+var sqO90 = f("redriveCount", &iVPGl, nil, nil, ki, &eqO90)
+var sH3yg = f("redriveDate", &inIVj, nil, nil, kt, &eH3yg)
+var sJzCy = s(&iJzCy, &mJzCy, nil, kT, &eJzCy)
+var so420 = f("stateMachineAliasArn", &ic9eP, nil, nil, ks, &eo420)
+var sVVZn = s(&iVVZn, &mVVZn, nil, kT, &eVVZn)
+var st4r7 = f("stateMachineAliasArn", &ic9eP, nil, nil, ks, &et4r7)
+var strjC = f("name", &iLDAO, nil, nil, ks, &etrjC)
+var sV8Kj = f("description", &ink8T, nil, &t3, ks, &eV8Kj)
+var swvrQ = f("routingConfiguration", &i45LJ, &m45LJ, nil, kL, &ewvrQ)
+var sJnQL = f("creationDate", &inIVj, nil, nil, kt, &eJnQL)
+var sbe7s = f("updateDate", &inIVj, nil, nil, kt, &ebe7s)
+var s5qwk = s(&i5qwk, &m5qwk, nil, kT, &e5qwk)
+var sIQ29 = f("executionArn", &ic9eP, nil, nil, ks, &eIQ29)
+var sDCx9 = f("includedData", &iTay7, &mTay7, nil, ke, &eDCx9)
+var sEiLB = s(&iEiLB, &mEiLB, nil, kT, &eEiLB)
+var sKHha = f("stateMachineArn", &ic9eP, nil, nil, ks, &eKHha)
+var sAfwz = f("name", &iLDAO, nil, nil, ks, &eAfwz)
+var soSHF = f("definition", &i2cCL, nil, &t3, ks, &eoSHF)
+var sgm4z = f("roleArn", &ic9eP, nil, nil, ks, &egm4z)
+var sMies = f("updateDate", &inIVj, nil, nil, kt, &eMies)
+var sRQ8c = f("loggingConfiguration", &iNNZy, &mNNZy, nil, kT, &eRQ8c)
+var sQP9y = f("tracingConfiguration", &iGlun, &mGlun, nil, kT, &eQP9y)
+var s26Zc = f("mapRunArn", &iL3kz, nil, nil, ks, &e26Zc)
+var s7skC = f("label", &ia4Oh, nil, nil, ks, &e7skC)
+var syft4 = f("revisionId", &ia6l8, nil, nil, ks, &eyft4)
+var syJgB = f("encryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &eyJgB)
+var s7fNK = f("variableReferences", &i7c92, &m7c92, &t3, kM, &e7fNK)
+var sQbQ7 = s(&iQbQ7, &mQbQ7, nil, kT, &eQbQ7)
+var skmpA = f("stateMachineArn", &ic9eP, nil, nil, ks, &ekmpA)
+var sW7CF = f("includedData", &iTay7, &mTay7, nil, ke, &eW7CF)
+var sD03D = s(&iD03D, &mD03D, nil, kT, &eD03D)
+var sQZEU = f("stateMachineArn", &ic9eP, nil, nil, ks, &eQZEU)
+var st7JM = f("name", &iLDAO, nil, nil, ks, &et7JM)
+var sgynQ = f("status", &i484X, &m484X, nil, ke, &egynQ)
+var snxNd = f("definition", &i2cCL, nil, &t3, ks, &enxNd)
+var sUGWR = f("roleArn", &ic9eP, nil, nil, ks, &eUGWR)
+var soN4S = f("type", &iXJoi, &mXJoi, nil, ke, &eoN4S)
+var s2kFX = f("creationDate", &inIVj, nil, nil, kt, &e2kFX)
+var sACpX = f("loggingConfiguration", &iNNZy, &mNNZy, nil, kT, &eACpX)
+var sWsAo = f("tracingConfiguration", &iGlun, &mGlun, nil, kT, &eWsAo)
+var sKCNk = f("label", &ia4Oh, nil, nil, ks, &eKCNk)
+var smHkP = f("revisionId", &ia6l8, nil, nil, ks, &emHkP)
+var sI0tI = f("description", &ie9Nh, nil, &t3, ks, &eI0tI)
+var sp4MY = f("encryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &ep4MY)
+var sRvC5 = f("variableReferences", &i7c92, &m7c92, &t3, kM, &eRvC5)
+var sC0vU = s(&iC0vU, &mC0vU, nil, kT, &eC0vU)
+var su6HB = f("activityArn", &ic9eP, nil, nil, ks, &eu6HB)
+var srW80 = f("workerName", &iLDAO, nil, nil, ks, &erW80)
+var sYVeJ = s(&iYVeJ, &mYVeJ, nil, kT, &eYVeJ)
+var szMaF = f("taskToken", &iXUeu, nil, &t3, ks, &ezMaF)
+var swgY8 = f("input", &iNqJp, nil, &t3, ks, &ewgY8)
+var sk8Nm = s(&ik8Nm, &mk8Nm, nil, kT, &ek8Nm)
+var s9CqC = f("executionArn", &ic9eP, nil, nil, ks, &e9CqC)
+var se4qf = f("maxResults", &i8Rgu, nil, nil, ki, &ee4qf)
+var skBQ5 = f("reverseOrder", &iXavH, nil, nil, kz, &ekBQ5)
+var sZnJk = f("nextToken", &iYH1Y, nil, nil, ks, &eZnJk)
+var sjjOL = f("includeExecutionData", &iK9p4, nil, nil, kz, &ejjOL)
+var skI2S = s(&ikI2S, &mkI2S, nil, kT, &ekI2S)
+var s97Du = f("events", &ikmyC, &mkmyC, nil, kL, &e97Du)
+var speYf = f("nextToken", &iYH1Y, nil, nil, ks, &epeYf)
+var spVQT = s(&ipVQT, &mpVQT, nil, kT, &epVQT)
+var sQtbc = f("maxResults", &i8Rgu, nil, nil, ki, &eQtbc)
+var syioC = f("nextToken", &iYH1Y, nil, nil, ks, &eyioC)
+var sheKH = s(&iheKH, &mheKH, nil, kT, &eheKH)
+var sRUg5 = f("activities", &inBb9, &mnBb9, nil, kL, &eRUg5)
+var svy64 = f("nextToken", &iYH1Y, nil, nil, ks, &evy64)
+var sdBYx = s(&idBYx, &mdBYx, nil, kT, &edBYx)
+var sa0i3 = f("stateMachineArn", &ic9eP, nil, nil, ks, &ea0i3)
+var sYEIB = f("statusFilter", &i8877, &m8877, nil, ke, &eYEIB)
+var sNY08 = f("maxResults", &i8Rgu, nil, nil, ki, &eNY08)
+var s8Nne = f("nextToken", &iliGz, nil, nil, ks, &e8Nne)
+var scTmg = f("mapRunArn", &iL3kz, nil, nil, ks, &ecTmg)
+var scYwH = f("redriveFilter", &iCqTo, &mCqTo, nil, ke, &ecYwH)
+var sZC09 = s(&iZC09, &mZC09, nil, kT, &eZC09)
+var sR8PO = f("executions", &iwE25, &mwE25, nil, kL, &eR8PO)
+var sB1Ov = f("nextToken", &iliGz, nil, nil, ks, &eB1Ov)
+var scRV0 = s(&icRV0, &mcRV0, nil, kT, &ecRV0)
+var s7Hli = f("executionArn", &ic9eP, nil, nil, ks, &e7Hli)
+var s8PaK = f("maxResults", &i8Rgu, nil, nil, ki, &e8PaK)
+var s1Ds0 = f("nextToken", &iYH1Y, nil, nil, ks, &e1Ds0)
+var spbf9 = s(&ipbf9, &mpbf9, nil, kT, &epbf9)
+var sBORq = f("mapRuns", &ixFS4, &mxFS4, nil, kL, &eBORq)
+var soh29 = f("nextToken", &iYH1Y, nil, nil, ks, &eoh29)
+var sD41P = s(&iD41P, &mD41P, nil, kT, &eD41P)
+var sWs1d = f("stateMachineArn", &ic9eP, nil, nil, ks, &eWs1d)
+var saslq = f("nextToken", &iYH1Y, nil, nil, ks, &easlq)
+var seIyv = f("maxResults", &i8Rgu, nil, nil, ki, &eeIyv)
+var sqHiq = s(&iqHiq, &mqHiq, nil, kT, &eqHiq)
+var sFbMp = f("stateMachineAliases", &iKUiA, &mKUiA, nil, kL, &eFbMp)
+var sUxIx = f("nextToken", &iYH1Y, nil, nil, ks, &eUxIx)
+var sUkiA = s(&iUkiA, &mUkiA, nil, kT, &eUkiA)
+var siLlp = f("maxResults", &i8Rgu, nil, nil, ki, &eiLlp)
+var sS3Nj = f("nextToken", &iYH1Y, nil, nil, ks, &eS3Nj)
+var sqxnk = s(&iqxnk, &mqxnk, nil, kT, &eqxnk)
+var sdoU5 = f("stateMachines", &i1Usj, &m1Usj, nil, kL, &edoU5)
+var sDBtT = f("nextToken", &iYH1Y, nil, nil, ks, &eDBtT)
+var s9P8s = s(&i9P8s, &m9P8s, nil, kT, &e9P8s)
+var sTeXd = f("stateMachineArn", &ic9eP, nil, nil, ks, &eTeXd)
+var sKnqO = f("nextToken", &iYH1Y, nil, nil, ks, &eKnqO)
+var soiNo = f("maxResults", &i8Rgu, nil, nil, ki, &eoiNo)
+var swqiT = s(&iwqiT, &mwqiT, nil, kT, &ewqiT)
+var suc6M = f("stateMachineVersions", &iiCry, &miCry, nil, kL, &euc6M)
+var syuVS = f("nextToken", &iYH1Y, nil, nil, ks, &eyuVS)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var sbcjk = f("resourceArn", &ic9eP, nil, nil, ks, &ebcjk)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var s1hHY = f("tags", &ivT8A, &mvT8A, nil, kL, &e1hHY)
+var ssZvf = s(&isZvf, &msZvf, nil, kT, &esZvf)
+var sMREx = f("stateMachineArn", &ic9eP, nil, nil, ks, &eMREx)
+var sdBFI = f("revisionId", &ia6l8, nil, nil, ks, &edBFI)
+var sTvEy = f("description", &ie9Nh, nil, &t3, ks, &eTvEy)
+var shwzA = s(&ihwzA, &mhwzA, nil, kT, &ehwzA)
+var s6pxJ = f("creationDate", &inIVj, nil, nil, kt, &e6pxJ)
+var svECd = f("stateMachineVersionArn", &ic9eP, nil, nil, ks, &evECd)
+var sSVg4 = s(&iSVg4, &mSVg4, nil, kT, &eSVg4)
+var sD1Cy = f("executionArn", &ic9eP, nil, nil, ks, &eD1Cy)
+var sBntw = f("clientToken", &iMQq9, nil, nil, ks, &eBntw)
+var sgsTd = s(&igsTd, &mgsTd, nil, kT, &egsTd)
+var szfoN = f("redriveDate", &inIVj, nil, nil, kt, &ezfoN)
+var snc84 = s(&inc84, &mnc84, nil, kT, &enc84)
+var sImVQ = f("taskToken", &iXUeu, nil, &t3, ks, &eImVQ)
+var sRxlP = f("error", &iacZW, nil, &t3, ks, &eRxlP)
+var scBiw = f("cause", &iLg3r, nil, &t3, ks, &ecBiw)
+var sj71w = s(&ij71w, nil, nil, kT, &ej71w)
+var sf6cO = s(&if6cO, &mf6cO, nil, kT, &ef6cO)
+var sSxIE = f("taskToken", &iXUeu, nil, &t3, ks, &eSxIE)
+var sUDoF = s(&iUDoF, nil, nil, kT, &eUDoF)
+var ssWcC = s(&isWcC, &msWcC, nil, kT, &esWcC)
+var sTPkV = f("taskToken", &iXUeu, nil, &t3, ks, &eTPkV)
+var skJES = f("output", &ieBIB, nil, &t3, ks, &ekJES)
+var sjt8N = s(&ijt8N, nil, nil, kT, &ejt8N)
+var sRf18 = s(&iRf18, &mRf18, nil, kT, &eRf18)
+var s4neS = f("stateMachineArn", &ic9eP, nil, nil, ks, &e4neS)
+var sA321 = f("name", &iLDAO, nil, nil, ks, &eA321)
+var sqz5U = f("input", &ieBIB, nil, &t3, ks, &eqz5U)
+var sSNE2 = f("traceHeader", &iYg92, nil, nil, ks, &eSNE2)
+var sqnZj = s(&iqnZj, &mqnZj, nil, kT, &eqnZj)
+var sbSOh = f("executionArn", &ic9eP, nil, nil, ks, &ebSOh)
+var sHqAW = f("startDate", &inIVj, nil, nil, kt, &eHqAW)
+var sGUFQ = s(&iGUFQ, &mGUFQ, nil, kT, &eGUFQ)
+var sZ7J7 = f("stateMachineArn", &ic9eP, nil, nil, ks, &eZ7J7)
+var sDIPG = f("name", &iLDAO, nil, nil, ks, &eDIPG)
+var snqtF = f("input", &ieBIB, nil, &t3, ks, &enqtF)
+var s1NKx = f("traceHeader", &iYg92, nil, nil, ks, &e1NKx)
+var sxbZW = f("includedData", &iTay7, &mTay7, nil, ke, &exbZW)
+var sEDwo = s(&iEDwo, &mEDwo, nil, kT, &eEDwo)
+var sSYt3 = f("executionArn", &ic9eP, nil, nil, ks, &eSYt3)
+var sU4LX = f("stateMachineArn", &ic9eP, nil, nil, ks, &eU4LX)
+var sxvfe = f("name", &iLDAO, nil, nil, ks, &exvfe)
+var spCOm = f("startDate", &inIVj, nil, nil, kt, &epCOm)
+var sw7Ve = f("stopDate", &inIVj, nil, nil, kt, &ew7Ve)
+var shOtq = f("status", &iAQR8, &mAQR8, nil, ke, &ehOtq)
+var si2ta = f("error", &iacZW, nil, &t3, ks, &ei2ta)
+var sIyeL = f("cause", &iLg3r, nil, &t3, ks, &eIyeL)
+var sGh3z = f("input", &ieBIB, nil, &t3, ks, &eGh3z)
+var sxPYI = f("inputDetails", &iWi8D, &mWi8D, nil, kT, &exPYI)
+var sKTo5 = f("output", &ieBIB, nil, &t3, ks, &eKTo5)
+var sXKrn = f("outputDetails", &iWi8D, &mWi8D, nil, kT, &eXKrn)
+var szweS = f("traceHeader", &iYg92, nil, nil, ks, &ezweS)
+var sTyzY = f("billingDetails", &i6sSG, &m6sSG, nil, kT, &eTyzY)
+var sV2IP = s(&iV2IP, &mV2IP, nil, kT, &eV2IP)
+var sfxZE = f("executionArn", &ic9eP, nil, nil, ks, &efxZE)
+var se2V8 = f("error", &iacZW, nil, &t3, ks, &ee2V8)
+var sCgyx = f("cause", &iLg3r, nil, &t3, ks, &eCgyx)
+var sfOod = s(&ifOod, &mfOod, nil, kT, &efOod)
+var s6cSG = f("stopDate", &inIVj, nil, nil, kt, &e6cSG)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var ssAPj = f("resourceArn", &ic9eP, nil, nil, ks, &esAPj)
+var sYvO8 = f("tags", &ivT8A, &mvT8A, nil, kL, &eYvO8)
+var sSplO = s(&iSplO, nil, nil, kT, &eSplO)
+var s3anM = s(&i3anM, &m3anM, nil, kT, &e3anM)
+var sJSNz = f("definition", &i2cCL, nil, &t3, ks, &eJSNz)
+var sgpdp = f("roleArn", &ic9eP, nil, nil, ks, &egpdp)
+var sKAZJ = f("input", &ieBIB, nil, &t3, ks, &eKAZJ)
+var skvAW = f("inspectionLevel", &ixX5P, &mxX5P, nil, ke, &ekvAW)
+var sW6ih = f("revealSecrets", &iOD2w, nil, nil, kz, &eW6ih)
+var s6piy = f("variables", &ieBIB, nil, &t3, ks, &e6piy)
+var smME4 = f("stateName", &i1TJb, nil, &t3, ks, &emME4)
+var s8pht = f("mock", &ifgcj, &mfgcj, nil, kT, &e8pht)
+var sSbt0 = f("context", &ieBIB, nil, &t3, ks, &eSbt0)
+var sU6xE = f("stateConfiguration", &iizAh, &mizAh, nil, kT, &eU6xE)
+var srn1N = s(&irn1N, &mrn1N, nil, kT, &ern1N)
+var s8owU = f("output", &ieBIB, nil, &t3, ks, &e8owU)
+var sRhs2 = f("error", &iacZW, nil, &t3, ks, &eRhs2)
+var sk2ku = f("cause", &iLg3r, nil, &t3, ks, &ek2ku)
+var sgKnw = f("inspectionData", &iDydx, &mDydx, &t3, kT, &egKnw)
+var sX3Pd = f("nextState", &iojcj, nil, nil, ks, &eX3Pd)
+var s6rxd = f("status", &icRO7, &mcRO7, nil, ke, &e6rxd)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var sra5Z = f("resourceArn", &ic9eP, nil, nil, ks, &era5Z)
+var stH3x = f("tagKeys", &iB7IJ, &mB7IJ, nil, kL, &etH3x)
+var sXYR6 = s(&iXYR6, nil, nil, kT, &eXYR6)
+var spVG5 = s(&ipVG5, &mpVG5, nil, kT, &epVG5)
+var sdCVs = f("mapRunArn", &iL3kz, nil, nil, ks, &edCVs)
+var sAePd = f("maxConcurrency", &iWAMp, nil, nil, ki, &eAePd)
+var sPoa8 = f("toleratedFailurePercentage", &ihUBd, nil, nil, kf, &ePoa8)
+var sZbWG = f("toleratedFailureCount", &iHfIY, nil, nil, kl, &eZbWG)
+var s39Wq = s(&i39Wq, nil, nil, kT, &e39Wq)
+var sQTVw = s(&iQTVw, &mQTVw, nil, kT, &eQTVw)
+var sRXcO = f("stateMachineAliasArn", &ic9eP, nil, nil, ks, &eRXcO)
+var sfxQZ = f("description", &ink8T, nil, &t3, ks, &efxQZ)
+var smnOT = f("routingConfiguration", &i45LJ, &m45LJ, nil, kL, &emnOT)
+var sRoIL = s(&iRoIL, &mRoIL, nil, kT, &eRoIL)
+var sr5yv = f("updateDate", &inIVj, nil, nil, kt, &er5yv)
+var sU07v = s(&iU07v, &mU07v, nil, kT, &eU07v)
+var sh57s = f("stateMachineArn", &ic9eP, nil, nil, ks, &eh57s)
+var stpUZ = f("definition", &i2cCL, nil, &t3, ks, &etpUZ)
+var sNZoY = f("roleArn", &ic9eP, nil, nil, ks, &eNZoY)
+var sXSLw = f("loggingConfiguration", &iNNZy, &mNNZy, nil, kT, &eXSLw)
+var sSfGd = f("tracingConfiguration", &iGlun, &mGlun, nil, kT, &eSfGd)
+var sQjIX = f("publish", &iQ0pw, nil, nil, kz, &eQjIX)
+var sLeH4 = f("versionDescription", &ie9Nh, nil, &t3, ks, &eLeH4)
+var stult = f("encryptionConfiguration", &iNS4F, &mNS4F, nil, kT, &etult)
+var s127a = s(&i127a, &m127a, nil, kT, &e127a)
+var s6P3d = f("updateDate", &inIVj, nil, nil, kt, &e6P3d)
+var s7PJP = f("revisionId", &ia6l8, nil, nil, ks, &e7PJP)
+var sM3e6 = f("stateMachineVersionArn", &ic9eP, nil, nil, ks, &eM3e6)
+var sq6j8 = s(&iq6j8, &mq6j8, nil, kT, &eq6j8)
+var sC1aj = f("definition", &i2cCL, nil, &t3, ks, &eC1aj)
+var sdU6e = f("type", &iXJoi, &mXJoi, nil, ke, &edU6e)
+var se4JE = f("severity", &ipgPL, &mpgPL, nil, ke, &ee4JE)
+var sUriz = f("maxResults", &is91Y, nil, nil, ki, &eUriz)
+var swPPu = s(&iwPPu, &mwPPu, nil, kT, &ewPPu)
+var sDJYN = f("result", &iwT5i, &mwT5i, nil, ke, &eDJYN)
+var s8Q9u = f("diagnostics", &iBqrN, &mBqrN, nil, kL, &e8Q9u)
+var simwv = f("truncated", &iRaEp, nil, nil, kz, &eimwv)
+
+var CreateActivity = &sOBXg
+
+var CreateStateMachine = &sgGwk
+
+var CreateStateMachineAlias = &sTO69
+
+var DeleteActivity = &svGVH
+
+var DeleteStateMachine = &sd3KE
+
+var DeleteStateMachineAlias = &stOga
+
+var DeleteStateMachineVersion = &sgAfj
+
+var DescribeActivity = &szeMh
+
+var DescribeExecution = &sAzUG
+
+var DescribeMapRun = &sKzhn
+
+var DescribeStateMachine = &s5XvA
+
+var DescribeStateMachineAlias = &s0fJs
+
+var DescribeStateMachineForExecution = &ssifA
+
+var GetActivityTask = &s4uI6
+
+var GetExecutionHistory = &sFtk5
+
+var ListActivities = &s20SS
+
+var ListExecutions = &sVO1L
+
+var ListMapRuns = &sFkAz
+
+var ListStateMachineAliases = &s79WB
+
+var ListStateMachines = &scq75
+
+var ListStateMachineVersions = &siEke
+
+var ListTagsForResource = &sM9Sf
+
+var PublishStateMachineVersion = &smZXy
+
+var RedriveExecution = &sxopZ
+
+var SendTaskFailure = &s3NTc
+
+var SendTaskHeartbeat = &s6u03
+
+var SendTaskSuccess = &sSPdW
+
+var StartExecution = &stkNy
+
+var StartSyncExecution = &sFLes
+
+var StopExecution = &sgc2m
+
+var TagResource = &sTF9d
+
+var TestState = &slK4x
+
+var UntagResource = &sdZFM
+
+var UpdateMapRun = &sXxgq
+
+var UpdateStateMachine = &sbaGu
+
+var UpdateStateMachineAlias = &svb6b
+
+var ValidateStateMachineDefinition = &sdsD2
+
+var _AWSStepFunctions = &sv3Sj
+
+var ActivityAlreadyExists = &sAZTM
+var ActivityAlreadyExists_message = &sy2oH
+
+var ActivityDoesNotExist = &sXdQR
+var ActivityDoesNotExist_message = &seyE7
+
+var ActivityFailedEventDetails = &sXY3c
+var ActivityFailedEventDetails_error = &swnZz
+var ActivityFailedEventDetails_cause = &sQrAW
+
+var ActivityLimitExceeded = &svG0r
+var ActivityLimitExceeded_message = &sOotE
+
+var _ActivityList = &snBb9
+var _ActivityList_member = &sCKj7
+
+var ActivityListItem = &sBlR6
+var ActivityListItem_activityArn = &sCV8L
+var ActivityListItem_name = &sS22m
+var ActivityListItem_creationDate = &s1dUO
+
+var ActivityScheduledEventDetails = &sDSiT
+var ActivityScheduledEventDetails_resource = &sw9t2
+var ActivityScheduledEventDetails_input = &sTFtG
+var ActivityScheduledEventDetails_inputDetails = &sj09P
+var ActivityScheduledEventDetails_timeoutInSeconds = &sBqgJ
+var ActivityScheduledEventDetails_heartbeatInSeconds = &skPo8
+
+var ActivityScheduleFailedEventDetails = &suMno
+var ActivityScheduleFailedEventDetails_error = &sbftL
+var ActivityScheduleFailedEventDetails_cause = &scJTG
+
+var ActivityStartedEventDetails = &syhRS
+var ActivityStartedEventDetails_workerName = &sVRSI
+
+var ActivitySucceededEventDetails = &s1uzt
+var ActivitySucceededEventDetails_output = &sYNLI
+var ActivitySucceededEventDetails_outputDetails = &su1HQ
+
+var ActivityTimedOutEventDetails = &sG8yW
+var ActivityTimedOutEventDetails_error = &szB1i
+var ActivityTimedOutEventDetails_cause = &svQod
+
+var ActivityWorkerLimitExceeded = &s49Xw
+var ActivityWorkerLimitExceeded_message = &syHa3
+
+var _AliasDescription = &snk8T
+
+var _Arn = &sc9eP
+
+var _AssignedVariables = &sJzH5
+var _AssignedVariables_key = &sKWt9
+var _AssignedVariables_value = &sYATp
+
+var AssignedVariablesDetails = &sd8JA
+var AssignedVariablesDetails_truncated = &slKDg
+
+var _BilledDuration = &sKLML
+
+var _BilledMemoryUsed = &sVtQ1
+
+var BillingDetails = &s6sSG
+var BillingDetails_billedMemoryUsedInMB = &sS3r5
+var BillingDetails_billedDurationInMilliseconds = &ssA0U
+
+var _CharacterRestrictedName = &sIBIY
+
+var _ClientToken = &sMQq9
+
+var CloudWatchEventsExecutionDataDetails = &sWi8D
+var CloudWatchEventsExecutionDataDetails_included = &sA0nm
+
+var CloudWatchLogsLogGroup = &sifqE
+var CloudWatchLogsLogGroup_logGroupArn = &sui0v
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var _ConnectorParameters = &spQjI
+
+var _Definition = &s2cCL
+
+var _Enabled = &sQWC1
+
+var EncryptionConfiguration = &sNS4F
+var EncryptionConfiguration_kmsKeyId = &svddC
+var EncryptionConfiguration_kmsDataKeyReusePeriodSeconds = &sx2Vr
+var EncryptionConfiguration_type = &sG1WD
+
+var EncryptionType = &sg8Uk
+var EncryptionType_AWS_OWNED_KEY = &szaDO
+var EncryptionType_CUSTOMER_MANAGED_KMS_KEY = &sZ6dB
+
+var _ErrorMessage = &suPT3
+
+var EvaluationFailedEventDetails = &sC0sn
+var EvaluationFailedEventDetails_error = &sCxUm
+var EvaluationFailedEventDetails_cause = &sv3KL
+var EvaluationFailedEventDetails_location = &sbh53
+var EvaluationFailedEventDetails_state = &s2DFA
+
+var _EvaluationFailureLocation = &sS5WL
+
+var _EventId = &sHUnT
+
+var _ExceptionHandlerIndex = &sAYKc
+
+var ExecutionAbortedEventDetails = &sFDEj
+var ExecutionAbortedEventDetails_error = &sosH4
+var ExecutionAbortedEventDetails_cause = &s0XWl
+
+var ExecutionAlreadyExists = &sLVR4
+var ExecutionAlreadyExists_message = &sZnVI
+
+var ExecutionDoesNotExist = &sfdAL
+var ExecutionDoesNotExist_message = &smpqv
+
+var ExecutionFailedEventDetails = &s8OEm
+var ExecutionFailedEventDetails_error = &sqQqQ
+var ExecutionFailedEventDetails_cause = &sx90m
+
+var ExecutionLimitExceeded = &sES33
+var ExecutionLimitExceeded_message = &sYPRW
+
+var _ExecutionList = &swE25
+var _ExecutionList_member = &sb0fm
+
+var ExecutionListItem = &sc2Qu
+var ExecutionListItem_executionArn = &sffWP
+var ExecutionListItem_stateMachineArn = &s2pcI
+var ExecutionListItem_name = &s5eMn
+var ExecutionListItem_status = &sDyQg
+var ExecutionListItem_startDate = &sofBM
+var ExecutionListItem_stopDate = &s5ai5
+var ExecutionListItem_mapRunArn = &sbWiY
+var ExecutionListItem_itemCount = &s6zeB
+var ExecutionListItem_stateMachineVersionArn = &sVgxH
+var ExecutionListItem_stateMachineAliasArn = &smZgZ
+var ExecutionListItem_redriveCount = &s5trg
+var ExecutionListItem_redriveDate = &snaVk
+
+var ExecutionNotRedrivable = &sMAYW
+var ExecutionNotRedrivable_message = &sU7TU
+
+var ExecutionRedriveFilter = &sCqTo
+var ExecutionRedriveFilter_REDRIVEN = &syMvW
+var ExecutionRedriveFilter_NOT_REDRIVEN = &sHRU1
+
+var ExecutionRedrivenEventDetails = &slXDM
+var ExecutionRedrivenEventDetails_redriveCount = &sfNXs
+
+var ExecutionRedriveStatus = &szyPQ
+var ExecutionRedriveStatus_REDRIVABLE = &sRte4
+var ExecutionRedriveStatus_NOT_REDRIVABLE = &s5hAN
+var ExecutionRedriveStatus_REDRIVABLE_BY_MAP_RUN = &sUkUf
+
+var ExecutionStartedEventDetails = &sUYDv
+var ExecutionStartedEventDetails_input = &sWkBA
+var ExecutionStartedEventDetails_inputDetails = &swoEM
+var ExecutionStartedEventDetails_roleArn = &sLalF
+var ExecutionStartedEventDetails_stateMachineAliasArn = &sBV3t
+var ExecutionStartedEventDetails_stateMachineVersionArn = &sYfLB
+
+var ExecutionStatus = &s8877
+var ExecutionStatus_RUNNING = &sQWFf
+var ExecutionStatus_SUCCEEDED = &sjFEZ
+var ExecutionStatus_FAILED = &sArZT
+var ExecutionStatus_TIMED_OUT = &skv6Y
+var ExecutionStatus_ABORTED = &sYYlK
+var ExecutionStatus_PENDING_REDRIVE = &spfqK
+
+var ExecutionSucceededEventDetails = &s24Q1
+var ExecutionSucceededEventDetails_output = &sXK3r
+var ExecutionSucceededEventDetails_outputDetails = &sx7YW
+
+var ExecutionTimedOutEventDetails = &s0IAJ
+var ExecutionTimedOutEventDetails_error = &sjh68
+var ExecutionTimedOutEventDetails_cause = &sxhUl
+
+var HistoryEvent = &ssA8P
+var HistoryEvent_timestamp = &s6RVq
+var HistoryEvent_type = &sZQOc
+var HistoryEvent_id = &smbqH
+var HistoryEvent_previousEventId = &saiOq
+var HistoryEvent_activityFailedEventDetails = &sJbmS
+var HistoryEvent_activityScheduleFailedEventDetails = &sK8x0
+var HistoryEvent_activityScheduledEventDetails = &ssogz
+var HistoryEvent_activityStartedEventDetails = &sjIcT
+var HistoryEvent_activitySucceededEventDetails = &sV0HD
+var HistoryEvent_activityTimedOutEventDetails = &sFykt
+var HistoryEvent_taskFailedEventDetails = &sexh7
+var HistoryEvent_taskScheduledEventDetails = &s4N8I
+var HistoryEvent_taskStartFailedEventDetails = &swFdr
+var HistoryEvent_taskStartedEventDetails = &s9YDM
+var HistoryEvent_taskSubmitFailedEventDetails = &soPYn
+var HistoryEvent_taskSubmittedEventDetails = &shkor
+var HistoryEvent_taskSucceededEventDetails = &szrzP
+var HistoryEvent_taskTimedOutEventDetails = &sFlfl
+var HistoryEvent_executionFailedEventDetails = &sUT55
+var HistoryEvent_executionStartedEventDetails = &sgUIa
+var HistoryEvent_executionSucceededEventDetails = &syypP
+var HistoryEvent_executionAbortedEventDetails = &sxsCm
+var HistoryEvent_executionTimedOutEventDetails = &smiCG
+var HistoryEvent_executionRedrivenEventDetails = &sPxOi
+var HistoryEvent_mapStateStartedEventDetails = &s1Rfc
+var HistoryEvent_mapIterationStartedEventDetails = &sYopj
+var HistoryEvent_mapIterationSucceededEventDetails = &s78dy
+var HistoryEvent_mapIterationFailedEventDetails = &sidzM
+var HistoryEvent_mapIterationAbortedEventDetails = &s4wp5
+var HistoryEvent_lambdaFunctionFailedEventDetails = &s9KGT
+var HistoryEvent_lambdaFunctionScheduleFailedEventDetails = &stIoe
+var HistoryEvent_lambdaFunctionScheduledEventDetails = &sMQfi
+var HistoryEvent_lambdaFunctionStartFailedEventDetails = &sMLHU
+var HistoryEvent_lambdaFunctionSucceededEventDetails = &s7kbS
+var HistoryEvent_lambdaFunctionTimedOutEventDetails = &sHlIO
+var HistoryEvent_stateEnteredEventDetails = &s1L2b
+var HistoryEvent_stateExitedEventDetails = &sQHFt
+var HistoryEvent_mapRunStartedEventDetails = &sr20c
+var HistoryEvent_mapRunFailedEventDetails = &sRbvV
+var HistoryEvent_mapRunRedrivenEventDetails = &sQLXk
+var HistoryEvent_evaluationFailedEventDetails = &s7nvB
+
+var HistoryEventExecutionDataDetails = &s7GeH
+var HistoryEventExecutionDataDetails_truncated = &sBI0B
+
+var _HistoryEventList = &skmyC
+var _HistoryEventList_member = &sDHV4
+
+var HistoryEventType = &sUaqD
+var HistoryEventType_ActivityFailed = &sDE7s
+var HistoryEventType_ActivityScheduled = &s1gL4
+var HistoryEventType_ActivityScheduleFailed = &sZKCc
+var HistoryEventType_ActivityStarted = &sB7yO
+var HistoryEventType_ActivitySucceeded = &smZew
+var HistoryEventType_ActivityTimedOut = &s7Cu7
+var HistoryEventType_ChoiceStateEntered = &sUoxA
+var HistoryEventType_ChoiceStateExited = &s5HO8
+var HistoryEventType_ExecutionAborted = &sJsnr
+var HistoryEventType_ExecutionFailed = &s0SbY
+var HistoryEventType_ExecutionStarted = &sV2bU
+var HistoryEventType_ExecutionSucceeded = &s0x1n
+var HistoryEventType_ExecutionTimedOut = &sUpAR
+var HistoryEventType_FailStateEntered = &s4PjG
+var HistoryEventType_LambdaFunctionFailed = &sUTKX
+var HistoryEventType_LambdaFunctionScheduled = &sKMbT
+var HistoryEventType_LambdaFunctionScheduleFailed = &sM4A8
+var HistoryEventType_LambdaFunctionStarted = &sBgZn
+var HistoryEventType_LambdaFunctionStartFailed = &s6c1m
+var HistoryEventType_LambdaFunctionSucceeded = &sFHfB
+var HistoryEventType_LambdaFunctionTimedOut = &scKGD
+var HistoryEventType_MapIterationAborted = &sjYaS
+var HistoryEventType_MapIterationFailed = &sxBPQ
+var HistoryEventType_MapIterationStarted = &sJJyA
+var HistoryEventType_MapIterationSucceeded = &s6mtV
+var HistoryEventType_MapStateAborted = &skoFS
+var HistoryEventType_MapStateEntered = &sPTWl
+var HistoryEventType_MapStateExited = &sp1xI
+var HistoryEventType_MapStateFailed = &sWLJs
+var HistoryEventType_MapStateStarted = &s6WHV
+var HistoryEventType_MapStateSucceeded = &s52Bz
+var HistoryEventType_ParallelStateAborted = &sDbyn
+var HistoryEventType_ParallelStateEntered = &sTViW
+var HistoryEventType_ParallelStateExited = &swSrD
+var HistoryEventType_ParallelStateFailed = &s4WoP
+var HistoryEventType_ParallelStateStarted = &sB1WD
+var HistoryEventType_ParallelStateSucceeded = &snYli
+var HistoryEventType_PassStateEntered = &s3w4p
+var HistoryEventType_PassStateExited = &sEBxF
+var HistoryEventType_SucceedStateEntered = &sJkTW
+var HistoryEventType_SucceedStateExited = &smsRL
+var HistoryEventType_TaskFailed = &sl3UQ
+var HistoryEventType_TaskScheduled = &sz2NM
+var HistoryEventType_TaskStarted = &sAi1h
+var HistoryEventType_TaskStartFailed = &s3Nj1
+var HistoryEventType_TaskStateAborted = &sc3tz
+var HistoryEventType_TaskStateEntered = &sP1pp
+var HistoryEventType_TaskStateExited = &seYZr
+var HistoryEventType_TaskSubmitFailed = &sBz6A
+var HistoryEventType_TaskSubmitted = &sjfRR
+var HistoryEventType_TaskSucceeded = &shiC0
+var HistoryEventType_TaskTimedOut = &sgvxy
+var HistoryEventType_WaitStateAborted = &s6Go1
+var HistoryEventType_WaitStateEntered = &siDCx
+var HistoryEventType_WaitStateExited = &sTYeJ
+var HistoryEventType_MapRunAborted = &s7kr0
+var HistoryEventType_MapRunFailed = &spZFf
+var HistoryEventType_MapRunStarted = &snpmD
+var HistoryEventType_MapRunSucceeded = &sjUJl
+var HistoryEventType_ExecutionRedriven = &sJA3x
+var HistoryEventType_MapRunRedriven = &snD6C
+var HistoryEventType_EvaluationFailed = &sbMX6
+
+var _HTTPBody = &sJtYK
+
+var _HTTPHeaders = &sFRHy
+
+var _HTTPMethod = &spDAf
+
+var _HTTPProtocol = &soFNC
+
+var _HTTPStatusCode = &siTOI
+
+var _HTTPStatusMessage = &six8U
+
+var _Identity = &szr08
+
+var IncludedData = &sTay7
+var IncludedData_ALL_DATA = &srcpc
+var IncludedData_METADATA_ONLY = &swhKb
+
+var _includedDetails = &sbtVp
+
+var _IncludeExecutionData = &sTuMJ
+
+var _IncludeExecutionDataGetExecutionHistory = &sK9p4
+
+var InspectionData = &sDydx
+var InspectionData_input = &scw2n
+var InspectionData_afterArguments = &sUAX7
+var InspectionData_afterInputPath = &siXQ4
+var InspectionData_afterParameters = &sx0Bg
+var InspectionData_result = &szA6s
+var InspectionData_afterResultSelector = &swnkh
+var InspectionData_afterResultPath = &sCwYb
+var InspectionData_request = &sqZDV
+var InspectionData_response = &sTfmz
+var InspectionData_variables = &sMUyo
+var InspectionData_errorDetails = &stZlo
+var InspectionData_afterItemsPath = &sGZhw
+var InspectionData_afterItemSelector = &sYbMr
+var InspectionData_afterItemBatcher = &s9bDO
+var InspectionData_afterItemsPointer = &sr0Vz
+var InspectionData_toleratedFailureCount = &svvVX
+var InspectionData_toleratedFailurePercentage = &sRbsO
+var InspectionData_maxConcurrency = &sQY1B
+
+var InspectionDataRequest = &sXuPF
+var InspectionDataRequest_protocol = &sScop
+var InspectionDataRequest_method = &suczD
+var InspectionDataRequest_url = &sUPlm
+var InspectionDataRequest_headers = &sjVzH
+var InspectionDataRequest_body = &s6uYV
+
+var InspectionDataResponse = &sksw8
+var InspectionDataResponse_protocol = &sqzkI
+var InspectionDataResponse_statusCode = &s9jtH
+var InspectionDataResponse_statusMessage = &sT1po
+var InspectionDataResponse_headers = &sOQ66
+var InspectionDataResponse_body = &scxyq
+
+var InspectionErrorDetails = &s0KYE
+var InspectionErrorDetails_catchIndex = &swtrG
+var InspectionErrorDetails_retryIndex = &sZjFU
+var InspectionErrorDetails_retryBackoffIntervalSeconds = &scKVR
+
+var InspectionLevel = &sxX5P
+var InspectionLevel_INFO = &s0ve1
+var InspectionLevel_DEBUG = &srFJ0
+var InspectionLevel_TRACE = &sRJ39
+
+var _InspectionMaxConcurrency = &s1o5v
+
+var _InspectionToleratedFailureCount = &sjZyW
+
+var _InspectionToleratedFailurePercentage = &sf8Qz
+
+var InvalidArn = &sErS5
+var InvalidArn_message = &sOKfA
+
+var InvalidDefinition = &sZ666
+var InvalidDefinition_message = &sOIAO
+
+var InvalidEncryptionConfiguration = &scxvz
+var InvalidEncryptionConfiguration_message = &sdxbM
+
+var InvalidExecutionInput = &s0FgJ
+var InvalidExecutionInput_message = &sxhzq
+
+var InvalidLoggingConfiguration = &sd0Ao
+var InvalidLoggingConfiguration_message = &suqot
+
+var InvalidName = &srJkp
+var InvalidName_message = &sXMdo
+
+var InvalidOutput = &sWKQ8
+var InvalidOutput_message = &sAD9y
+
+var InvalidToken = &s1KIh
+var InvalidToken_message = &s17lF
+
+var InvalidTracingConfiguration = &slyB3
+var InvalidTracingConfiguration_message = &szK8M
+
+var KmsAccessDeniedException = &s1Ln4
+var KmsAccessDeniedException_message = &srFoP
+
+var _KmsDataKeyReusePeriodSeconds = &skJq8
+
+var KmsInvalidStateException = &sJJBL
+var KmsInvalidStateException_kmsKeyState = &sRLGC
+var KmsInvalidStateException_message = &sKTQb
+
+var _KmsKeyId = &sKbe2
+
+var KmsKeyState = &sSmrF
+var KmsKeyState_DISABLED = &sk4xX
+var KmsKeyState_PENDING_DELETION = &svsUo
+var KmsKeyState_PENDING_IMPORT = &sAHk0
+var KmsKeyState_UNAVAILABLE = &sp4fs
+var KmsKeyState_CREATING = &skXR5
+
+var KmsThrottlingException = &sDRM9
+var KmsThrottlingException_message = &s4qAc
+
+var LambdaFunctionFailedEventDetails = &sDYg7
+var LambdaFunctionFailedEventDetails_error = &sGcT1
+var LambdaFunctionFailedEventDetails_cause = &sgiMH
+
+var LambdaFunctionScheduledEventDetails = &s3lW7
+var LambdaFunctionScheduledEventDetails_resource = &sQDVf
+var LambdaFunctionScheduledEventDetails_input = &sjwbT
+var LambdaFunctionScheduledEventDetails_inputDetails = &sRDHV
+var LambdaFunctionScheduledEventDetails_timeoutInSeconds = &sFQDl
+var LambdaFunctionScheduledEventDetails_taskCredentials = &s22pf
+
+var LambdaFunctionScheduleFailedEventDetails = &scda2
+var LambdaFunctionScheduleFailedEventDetails_error = &sAiQa
+var LambdaFunctionScheduleFailedEventDetails_cause = &sNcaG
+
+var LambdaFunctionStartFailedEventDetails = &sWqT8
+var LambdaFunctionStartFailedEventDetails_error = &sLj2M
+var LambdaFunctionStartFailedEventDetails_cause = &sTeB4
+
+var LambdaFunctionSucceededEventDetails = &sDtbr
+var LambdaFunctionSucceededEventDetails_output = &sDJG7
+var LambdaFunctionSucceededEventDetails_outputDetails = &sNQnI
+
+var LambdaFunctionTimedOutEventDetails = &svn3s
+var LambdaFunctionTimedOutEventDetails_error = &s4FnX
+var LambdaFunctionTimedOutEventDetails_cause = &s6XYq
+
+var _ListExecutionsPageToken = &sliGz
+
+var LogDestination = &sf18G
+var LogDestination_cloudWatchLogsLogGroup = &sB94i
+
+var _LogDestinationList = &sZufF
+var _LogDestinationList_member = &surOi
+
+var LoggingConfiguration = &sNNZy
+var LoggingConfiguration_level = &sL5XE
+var LoggingConfiguration_includeExecutionData = &sKOvx
+var LoggingConfiguration_destinations = &sJmZK
+
+var LogLevel = &sEq02
+var LogLevel_ALL = &sLoue
+var LogLevel_ERROR = &spGBv
+var LogLevel_FATAL = &sSXHF
+var LogLevel_OFF = &s8WSX
+
+var _LongArn = &sL3kz
+
+var _LongObject = &s5Wms
+
+var MapIterationEventDetails = &s6w43
+var MapIterationEventDetails_name = &sVfEa
+var MapIterationEventDetails_index = &svsu7
+
+var _MapIterationFailureCount = &sy6VR
+
+var MapRunExecutionCounts = &snoiM
+var MapRunExecutionCounts_pending = &sJjB8
+var MapRunExecutionCounts_running = &shxcc
+var MapRunExecutionCounts_succeeded = &sofV8
+var MapRunExecutionCounts_failed = &sjBTg
+var MapRunExecutionCounts_timedOut = &s7DXO
+var MapRunExecutionCounts_aborted = &sTJ46
+var MapRunExecutionCounts_total = &sySFF
+var MapRunExecutionCounts_resultsWritten = &sxcT3
+var MapRunExecutionCounts_failuresNotRedrivable = &sy7cy
+var MapRunExecutionCounts_pendingRedrive = &sQXnN
+
+var MapRunFailedEventDetails = &scW3F
+var MapRunFailedEventDetails_error = &sTNrz
+var MapRunFailedEventDetails_cause = &sDwgb
+
+var MapRunItemCounts = &s9suI
+var MapRunItemCounts_pending = &s93TE
+var MapRunItemCounts_running = &sOQM8
+var MapRunItemCounts_succeeded = &snwYN
+var MapRunItemCounts_failed = &s4Q0D
+var MapRunItemCounts_timedOut = &svugF
+var MapRunItemCounts_aborted = &sgY8T
+var MapRunItemCounts_total = &sKkpw
+var MapRunItemCounts_resultsWritten = &sdixV
+var MapRunItemCounts_failuresNotRedrivable = &scz4s
+var MapRunItemCounts_pendingRedrive = &s7xTS
+
+var _MapRunLabel = &sa4Oh
+
+var _MapRunList = &sxFS4
+var _MapRunList_member = &smpNn
+
+var MapRunListItem = &s6kbz
+var MapRunListItem_executionArn = &skaDQ
+var MapRunListItem_mapRunArn = &sLtpo
+var MapRunListItem_stateMachineArn = &sBqKH
+var MapRunListItem_startDate = &stVbQ
+var MapRunListItem_stopDate = &smMNy
+
+var MapRunRedrivenEventDetails = &sD0mV
+var MapRunRedrivenEventDetails_mapRunArn = &sJ22Y
+var MapRunRedrivenEventDetails_redriveCount = &sQvbk
+
+var MapRunStartedEventDetails = &s1n2l
+var MapRunStartedEventDetails_mapRunArn = &sVbWY
+
+var MapRunStatus = &sMAbl
+var MapRunStatus_RUNNING = &sJoxJ
+var MapRunStatus_SUCCEEDED = &sXsib
+var MapRunStatus_FAILED = &s2d1V
+var MapRunStatus_ABORTED = &snidS
+
+var MapStateStartedEventDetails = &swtCX
+var MapStateStartedEventDetails_length = &s34Kw
+
+var _MaxConcurrency = &sWAMp
+
+var MissingRequiredParameter = &sXPd1
+var MissingRequiredParameter_message = &shw7q
+
+var MockErrorOutput = &sDh9G
+var MockErrorOutput_error = &svarX
+var MockErrorOutput_cause = &ssF8O
+
+var MockInput = &sfgcj
+var MockInput_result = &sloJL
+var MockInput_errorOutput = &sy5OR
+var MockInput_fieldValidationMode = &syfmk
+
+var MockResponseValidationMode = &sUO0u
+var MockResponseValidationMode_STRICT = &sDVVE
+var MockResponseValidationMode_PRESENT = &st03U
+var MockResponseValidationMode_NONE = &sk9Zp
+
+var _Name = &sLDAO
+
+var _PageSize = &s8Rgu
+
+var _PageToken = &sYH1Y
+
+var _Publish = &sQ0pw
+
+var _RedriveCount = &sVPGl
+
+var ResourceNotFound = &sOH0L
+var ResourceNotFound_message = &sQqLP
+var ResourceNotFound_resourceName = &s1xXR
+
+var _RetrierRetryCount = &s7IKK
+
+var _RetryBackoffIntervalSeconds = &s1bP0
+
+var _RevealSecrets = &sOD2w
+
+var _ReverseOrder = &sXavH
+
+var _RevisionId = &sa6l8
+
+var _RoutingConfigurationList = &s45LJ
+var _RoutingConfigurationList_member = &sV30h
+
+var RoutingConfigurationListItem = &sPbMt
+var RoutingConfigurationListItem_stateMachineVersionArn = &slYem
+var RoutingConfigurationListItem_weight = &sDuop
+
+var _SensitiveCause = &sLg3r
+
+var _SensitiveData = &seBIB
+
+var _SensitiveDataJobInput = &sNqJp
+
+var _SensitiveError = &sacZW
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var StateEnteredEventDetails = &sIWM4
+var StateEnteredEventDetails_name = &sLSJu
+var StateEnteredEventDetails_input = &sFDxU
+var StateEnteredEventDetails_inputDetails = &sZhYY
+
+var StateExitedEventDetails = &sbo8i
+var StateExitedEventDetails_name = &scGkQ
+var StateExitedEventDetails_output = &svFPj
+var StateExitedEventDetails_outputDetails = &slSkr
+var StateExitedEventDetails_assignedVariables = &sIyPM
+var StateExitedEventDetails_assignedVariablesDetails = &sChMV
+
+var _StateMachineAliasList = &sKUiA
+var _StateMachineAliasList_member = &sW04B
+
+var StateMachineAliasListItem = &sGQ6C
+var StateMachineAliasListItem_stateMachineAliasArn = &sMWYe
+var StateMachineAliasListItem_creationDate = &ssgR7
+
+var StateMachineAlreadyExists = &sIxix
+var StateMachineAlreadyExists_message = &sTidN
+
+var StateMachineDeleting = &sKCUw
+var StateMachineDeleting_message = &sx7p2
+
+var StateMachineDoesNotExist = &sGdNj
+var StateMachineDoesNotExist_message = &ssfbV
+
+var StateMachineLimitExceeded = &sHpkd
+var StateMachineLimitExceeded_message = &stdmB
+
+var _StateMachineList = &s1Usj
+var _StateMachineList_member = &sN6wX
+
+var StateMachineListItem = &stLzg
+var StateMachineListItem_stateMachineArn = &sVVvs
+var StateMachineListItem_name = &sw6iK
+var StateMachineListItem_type = &sh8Ew
+var StateMachineListItem_creationDate = &sUmP5
+
+var StateMachineStatus = &s484X
+var StateMachineStatus_ACTIVE = &s1mMD
+var StateMachineStatus_DELETING = &sbdWw
+
+var StateMachineType = &sXJoi
+var StateMachineType_STANDARD = &s0yzM
+var StateMachineType_EXPRESS = &s5DHB
+
+var StateMachineTypeNotSupported = &sca5t
+var StateMachineTypeNotSupported_message = &sAsN1
+
+var _StateMachineVersionList = &siCry
+var _StateMachineVersionList_member = &sI4GZ
+
+var StateMachineVersionListItem = &s6PRk
+var StateMachineVersionListItem_stateMachineVersionArn = &sWlpC
+var StateMachineVersionListItem_creationDate = &sUEcQ
+
+var _StateName = &sojcj
+
+var SyncExecutionStatus = &sAQR8
+var SyncExecutionStatus_SUCCEEDED = &sriai
+var SyncExecutionStatus_FAILED = &sF0Np
+var SyncExecutionStatus_TIMED_OUT = &sVUdw
+
+var Tag = &s40B7
+var Tag_key = &s0SLl
+var Tag_value = &sLq6I
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var TaskCredentials = &sUO8c
+var TaskCredentials_roleArn = &sK02s
+
+var TaskDoesNotExist = &s8jAT
+var TaskDoesNotExist_message = &ssuaA
+
+var TaskFailedEventDetails = &saNYw
+var TaskFailedEventDetails_resourceType = &sVi0I
+var TaskFailedEventDetails_resource = &sJDND
+var TaskFailedEventDetails_error = &sPyQv
+var TaskFailedEventDetails_cause = &sZX22
+
+var TaskScheduledEventDetails = &sjttD
+var TaskScheduledEventDetails_resourceType = &sMam4
+var TaskScheduledEventDetails_resource = &snHmB
+var TaskScheduledEventDetails_region = &syv1g
+var TaskScheduledEventDetails_parameters = &sADej
+var TaskScheduledEventDetails_timeoutInSeconds = &sKemg
+var TaskScheduledEventDetails_heartbeatInSeconds = &s9SLE
+var TaskScheduledEventDetails_taskCredentials = &sAJ4L
+
+var TaskStartedEventDetails = &sWsyx
+var TaskStartedEventDetails_resourceType = &shfT1
+var TaskStartedEventDetails_resource = &saGAI
+
+var TaskStartFailedEventDetails = &stgcD
+var TaskStartFailedEventDetails_resourceType = &sjX8v
+var TaskStartFailedEventDetails_resource = &sk8D5
+var TaskStartFailedEventDetails_error = &smhRL
+var TaskStartFailedEventDetails_cause = &ssKFY
+
+var TaskSubmitFailedEventDetails = &suYHZ
+var TaskSubmitFailedEventDetails_resourceType = &sElGF
+var TaskSubmitFailedEventDetails_resource = &s8eOo
+var TaskSubmitFailedEventDetails_error = &sxPwx
+var TaskSubmitFailedEventDetails_cause = &sOIPj
+
+var TaskSubmittedEventDetails = &sZSYW
+var TaskSubmittedEventDetails_resourceType = &sbsYr
+var TaskSubmittedEventDetails_resource = &sC0f5
+var TaskSubmittedEventDetails_output = &sxoXD
+var TaskSubmittedEventDetails_outputDetails = &slwsQ
+
+var TaskSucceededEventDetails = &szv9v
+var TaskSucceededEventDetails_resourceType = &sPtOz
+var TaskSucceededEventDetails_resource = &sRJVB
+var TaskSucceededEventDetails_output = &sz51I
+var TaskSucceededEventDetails_outputDetails = &s56gs
+
+var TaskTimedOut = &sbhFl
+var TaskTimedOut_message = &sDspo
+
+var TaskTimedOutEventDetails = &sdFxU
+var TaskTimedOutEventDetails_resourceType = &sztyO
+var TaskTimedOutEventDetails_resource = &sX1c5
+var TaskTimedOutEventDetails_error = &srycM
+var TaskTimedOutEventDetails_cause = &sPtkx
+
+var _TaskToken = &sXUeu
+
+var TestExecutionStatus = &scRO7
+var TestExecutionStatus_SUCCEEDED = &sRkXI
+var TestExecutionStatus_FAILED = &siKCM
+var TestExecutionStatus_RETRIABLE = &sDOmv
+var TestExecutionStatus_CAUGHT_ERROR = &sMwq2
+
+var TestStateConfiguration = &sizAh
+var TestStateConfiguration_retrierRetryCount = &sSLAM
+var TestStateConfiguration_errorCausedByState = &sgK2A
+var TestStateConfiguration_mapIterationFailureCount = &sCGkO
+var TestStateConfiguration_mapItemReaderData = &sAr1s
+
+var _TestStateStateName = &s1TJb
+
+var _TimeoutInSeconds = &sKfyX
+
+var _Timestamp = &snIVj
+
+var _ToleratedFailureCount = &sHfIY
+
+var _ToleratedFailurePercentage = &shUBd
+
+var TooManyTags = &sSKv3
+var TooManyTags_message = &sBUgI
+var TooManyTags_resourceName = &sVQpJ
+
+var _TraceHeader = &sYg92
+
+var TracingConfiguration = &sGlun
+var TracingConfiguration_enabled = &sRASr
+
+var _truncated = &sHyEO
+
+var _UnsignedInteger = &sMS3v
+
+var _UnsignedLong = &sY86s
+
+var _URL = &smidu
+
+var _ValidateStateMachineDefinitionCode = &sCeAT
+
+var ValidateStateMachineDefinitionDiagnostic = &syS1l
+var ValidateStateMachineDefinitionDiagnostic_severity = &sbQKJ
+var ValidateStateMachineDefinitionDiagnostic_code = &svrSj
+var ValidateStateMachineDefinitionDiagnostic_message = &sd6HA
+var ValidateStateMachineDefinitionDiagnostic_location = &sXH6p
+
+var _ValidateStateMachineDefinitionDiagnosticList = &sBqrN
+var _ValidateStateMachineDefinitionDiagnosticList_member = &slORO
+
+var _ValidateStateMachineDefinitionLocation = &sjo4b
+
+var _ValidateStateMachineDefinitionMaxResult = &ss91Y
+
+var _ValidateStateMachineDefinitionMessage = &sTZ56
+
+var ValidateStateMachineDefinitionResultCode = &swT5i
+var ValidateStateMachineDefinitionResultCode_OK = &s5vzt
+var ValidateStateMachineDefinitionResultCode_FAIL = &suRcs
+
+var ValidateStateMachineDefinitionSeverity = &spgPL
+var ValidateStateMachineDefinitionSeverity_ERROR = &shhz3
+var ValidateStateMachineDefinitionSeverity_WARNING = &szf8X
+
+var _ValidateStateMachineDefinitionTruncated = &sRaEp
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_API_DOES_NOT_SUPPORT_LABELED_ARNS = &sN5cQ
+var ValidationExceptionReason_MISSING_REQUIRED_PARAMETER = &suHXz
+var ValidationExceptionReason_CANNOT_UPDATE_COMPLETED_MAP_RUN = &s1iiX
+var ValidationExceptionReason_INVALID_ROUTING_CONFIGURATION = &sG9jo
+
+var _VariableName = &s4Kje
+
+var _VariableNameList = &skLBi
+var _VariableNameList_member = &sXWrS
+
+var _VariableReferences = &s7c92
+var _VariableReferences_key = &seLLG
+var _VariableReferences_value = &sw0dR
+
+var _VariableValue = &sFQxC
+
+var _VersionDescription = &se9Nh
+
+var _VersionWeight = &skkZ1
+
+var CreateActivityInput = &syMtU
+var CreateActivityInput_name = &swcNa
+var CreateActivityInput_tags = &snRQ3
+var CreateActivityInput_encryptionConfiguration = &sZ7X3
+
+var CreateActivityOutput = &sYx84
+var CreateActivityOutput_activityArn = &sGqio
+var CreateActivityOutput_creationDate = &sSver
+
+var CreateStateMachineAliasInput = &skcl3
+var CreateStateMachineAliasInput_description = &sZ2zl
+var CreateStateMachineAliasInput_name = &s1t4d
+var CreateStateMachineAliasInput_routingConfiguration = &s0Wzg
+
+var CreateStateMachineAliasOutput = &swF4y
+var CreateStateMachineAliasOutput_stateMachineAliasArn = &sSEZS
+var CreateStateMachineAliasOutput_creationDate = &srNkr
+
+var CreateStateMachineInput = &sdbpx
+var CreateStateMachineInput_name = &sdKcV
+var CreateStateMachineInput_definition = &s97Wt
+var CreateStateMachineInput_roleArn = &sSkut
+var CreateStateMachineInput_type = &sQ9q9
+var CreateStateMachineInput_loggingConfiguration = &sWhtK
+var CreateStateMachineInput_tags = &s1Yjv
+var CreateStateMachineInput_tracingConfiguration = &sULSE
+var CreateStateMachineInput_publish = &s6ngj
+var CreateStateMachineInput_versionDescription = &s3WL8
+var CreateStateMachineInput_encryptionConfiguration = &sWK1g
+
+var CreateStateMachineOutput = &sbFrp
+var CreateStateMachineOutput_stateMachineArn = &saDlz
+var CreateStateMachineOutput_creationDate = &sWXGC
+var CreateStateMachineOutput_stateMachineVersionArn = &sQCiu
+
+var DeleteActivityInput = &sXNGf
+var DeleteActivityInput_activityArn = &sMPFJ
+
+var DeleteActivityOutput = &snV4M
+
+var DeleteStateMachineAliasInput = &sZr2J
+var DeleteStateMachineAliasInput_stateMachineAliasArn = &snMYE
+
+var DeleteStateMachineAliasOutput = &s7Ls9
+
+var DeleteStateMachineInput = &s5iYp
+var DeleteStateMachineInput_stateMachineArn = &sBV0W
+
+var DeleteStateMachineOutput = &s8w6s
+
+var DeleteStateMachineVersionInput = &sFD3L
+var DeleteStateMachineVersionInput_stateMachineVersionArn = &sDg6o
+
+var DeleteStateMachineVersionOutput = &siV1m
+
+var DescribeActivityInput = &sIHer
+var DescribeActivityInput_activityArn = &s3YMH
+
+var DescribeActivityOutput = &sIHMv
+var DescribeActivityOutput_activityArn = &splu3
+var DescribeActivityOutput_name = &sc5ie
+var DescribeActivityOutput_creationDate = &sUViy
+var DescribeActivityOutput_encryptionConfiguration = &snyUU
+
+var DescribeExecutionInput = &sB5fz
+var DescribeExecutionInput_executionArn = &sOLBf
+var DescribeExecutionInput_includedData = &svDgW
+
+var DescribeExecutionOutput = &s6xnU
+var DescribeExecutionOutput_executionArn = &siIkB
+var DescribeExecutionOutput_stateMachineArn = &sNJke
+var DescribeExecutionOutput_name = &sLy3m
+var DescribeExecutionOutput_status = &swiN1
+var DescribeExecutionOutput_startDate = &sw8HG
+var DescribeExecutionOutput_stopDate = &sVn1P
+var DescribeExecutionOutput_input = &sglHL
+var DescribeExecutionOutput_inputDetails = &sQijp
+var DescribeExecutionOutput_output = &sB0a1
+var DescribeExecutionOutput_outputDetails = &sf88d
+var DescribeExecutionOutput_traceHeader = &sBCKE
+var DescribeExecutionOutput_mapRunArn = &sJPyA
+var DescribeExecutionOutput_error = &sKBO6
+var DescribeExecutionOutput_cause = &sgctH
+var DescribeExecutionOutput_stateMachineVersionArn = &sHouq
+var DescribeExecutionOutput_stateMachineAliasArn = &sTPmd
+var DescribeExecutionOutput_redriveCount = &sJwa0
+var DescribeExecutionOutput_redriveDate = &smeSj
+var DescribeExecutionOutput_redriveStatus = &s7JOf
+var DescribeExecutionOutput_redriveStatusReason = &sbySW
+
+var DescribeMapRunInput = &sqQjO
+var DescribeMapRunInput_mapRunArn = &slB1N
+
+var DescribeMapRunOutput = &shgoZ
+var DescribeMapRunOutput_mapRunArn = &s3BJM
+var DescribeMapRunOutput_executionArn = &s2kos
+var DescribeMapRunOutput_status = &sFyqN
+var DescribeMapRunOutput_startDate = &swkOg
+var DescribeMapRunOutput_stopDate = &skR3G
+var DescribeMapRunOutput_maxConcurrency = &siCbm
+var DescribeMapRunOutput_toleratedFailurePercentage = &sVkny
+var DescribeMapRunOutput_toleratedFailureCount = &sPUY0
+var DescribeMapRunOutput_itemCounts = &sfIPA
+var DescribeMapRunOutput_executionCounts = &sGljC
+var DescribeMapRunOutput_redriveCount = &sqO90
+var DescribeMapRunOutput_redriveDate = &sH3yg
+
+var DescribeStateMachineAliasInput = &sJzCy
+var DescribeStateMachineAliasInput_stateMachineAliasArn = &so420
+
+var DescribeStateMachineAliasOutput = &sVVZn
+var DescribeStateMachineAliasOutput_stateMachineAliasArn = &st4r7
+var DescribeStateMachineAliasOutput_name = &strjC
+var DescribeStateMachineAliasOutput_description = &sV8Kj
+var DescribeStateMachineAliasOutput_routingConfiguration = &swvrQ
+var DescribeStateMachineAliasOutput_creationDate = &sJnQL
+var DescribeStateMachineAliasOutput_updateDate = &sbe7s
+
+var DescribeStateMachineForExecutionInput = &s5qwk
+var DescribeStateMachineForExecutionInput_executionArn = &sIQ29
+var DescribeStateMachineForExecutionInput_includedData = &sDCx9
+
+var DescribeStateMachineForExecutionOutput = &sEiLB
+var DescribeStateMachineForExecutionOutput_stateMachineArn = &sKHha
+var DescribeStateMachineForExecutionOutput_name = &sAfwz
+var DescribeStateMachineForExecutionOutput_definition = &soSHF
+var DescribeStateMachineForExecutionOutput_roleArn = &sgm4z
+var DescribeStateMachineForExecutionOutput_updateDate = &sMies
+var DescribeStateMachineForExecutionOutput_loggingConfiguration = &sRQ8c
+var DescribeStateMachineForExecutionOutput_tracingConfiguration = &sQP9y
+var DescribeStateMachineForExecutionOutput_mapRunArn = &s26Zc
+var DescribeStateMachineForExecutionOutput_label = &s7skC
+var DescribeStateMachineForExecutionOutput_revisionId = &syft4
+var DescribeStateMachineForExecutionOutput_encryptionConfiguration = &syJgB
+var DescribeStateMachineForExecutionOutput_variableReferences = &s7fNK
+
+var DescribeStateMachineInput = &sQbQ7
+var DescribeStateMachineInput_stateMachineArn = &skmpA
+var DescribeStateMachineInput_includedData = &sW7CF
+
+var DescribeStateMachineOutput = &sD03D
+var DescribeStateMachineOutput_stateMachineArn = &sQZEU
+var DescribeStateMachineOutput_name = &st7JM
+var DescribeStateMachineOutput_status = &sgynQ
+var DescribeStateMachineOutput_definition = &snxNd
+var DescribeStateMachineOutput_roleArn = &sUGWR
+var DescribeStateMachineOutput_type = &soN4S
+var DescribeStateMachineOutput_creationDate = &s2kFX
+var DescribeStateMachineOutput_loggingConfiguration = &sACpX
+var DescribeStateMachineOutput_tracingConfiguration = &sWsAo
+var DescribeStateMachineOutput_label = &sKCNk
+var DescribeStateMachineOutput_revisionId = &smHkP
+var DescribeStateMachineOutput_description = &sI0tI
+var DescribeStateMachineOutput_encryptionConfiguration = &sp4MY
+var DescribeStateMachineOutput_variableReferences = &sRvC5
+
+var GetActivityTaskInput = &sC0vU
+var GetActivityTaskInput_activityArn = &su6HB
+var GetActivityTaskInput_workerName = &srW80
+
+var GetActivityTaskOutput = &sYVeJ
+var GetActivityTaskOutput_taskToken = &szMaF
+var GetActivityTaskOutput_input = &swgY8
+
+var GetExecutionHistoryInput = &sk8Nm
+var GetExecutionHistoryInput_executionArn = &s9CqC
+var GetExecutionHistoryInput_maxResults = &se4qf
+var GetExecutionHistoryInput_reverseOrder = &skBQ5
+var GetExecutionHistoryInput_nextToken = &sZnJk
+var GetExecutionHistoryInput_includeExecutionData = &sjjOL
+
+var GetExecutionHistoryOutput = &skI2S
+var GetExecutionHistoryOutput_events = &s97Du
+var GetExecutionHistoryOutput_nextToken = &speYf
+
+var ListActivitiesInput = &spVQT
+var ListActivitiesInput_maxResults = &sQtbc
+var ListActivitiesInput_nextToken = &syioC
+
+var ListActivitiesOutput = &sheKH
+var ListActivitiesOutput_activities = &sRUg5
+var ListActivitiesOutput_nextToken = &svy64
+
+var ListExecutionsInput = &sdBYx
+var ListExecutionsInput_stateMachineArn = &sa0i3
+var ListExecutionsInput_statusFilter = &sYEIB
+var ListExecutionsInput_maxResults = &sNY08
+var ListExecutionsInput_nextToken = &s8Nne
+var ListExecutionsInput_mapRunArn = &scTmg
+var ListExecutionsInput_redriveFilter = &scYwH
+
+var ListExecutionsOutput = &sZC09
+var ListExecutionsOutput_executions = &sR8PO
+var ListExecutionsOutput_nextToken = &sB1Ov
+
+var ListMapRunsInput = &scRV0
+var ListMapRunsInput_executionArn = &s7Hli
+var ListMapRunsInput_maxResults = &s8PaK
+var ListMapRunsInput_nextToken = &s1Ds0
+
+var ListMapRunsOutput = &spbf9
+var ListMapRunsOutput_mapRuns = &sBORq
+var ListMapRunsOutput_nextToken = &soh29
+
+var ListStateMachineAliasesInput = &sD41P
+var ListStateMachineAliasesInput_stateMachineArn = &sWs1d
+var ListStateMachineAliasesInput_nextToken = &saslq
+var ListStateMachineAliasesInput_maxResults = &seIyv
+
+var ListStateMachineAliasesOutput = &sqHiq
+var ListStateMachineAliasesOutput_stateMachineAliases = &sFbMp
+var ListStateMachineAliasesOutput_nextToken = &sUxIx
+
+var ListStateMachinesInput = &sUkiA
+var ListStateMachinesInput_maxResults = &siLlp
+var ListStateMachinesInput_nextToken = &sS3Nj
+
+var ListStateMachinesOutput = &sqxnk
+var ListStateMachinesOutput_stateMachines = &sdoU5
+var ListStateMachinesOutput_nextToken = &sDBtT
+
+var ListStateMachineVersionsInput = &s9P8s
+var ListStateMachineVersionsInput_stateMachineArn = &sTeXd
+var ListStateMachineVersionsInput_nextToken = &sKnqO
+var ListStateMachineVersionsInput_maxResults = &soiNo
+
+var ListStateMachineVersionsOutput = &swqiT
+var ListStateMachineVersionsOutput_stateMachineVersions = &suc6M
+var ListStateMachineVersionsOutput_nextToken = &syuVS
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_resourceArn = &sbcjk
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_tags = &s1hHY
+
+var PublishStateMachineVersionInput = &ssZvf
+var PublishStateMachineVersionInput_stateMachineArn = &sMREx
+var PublishStateMachineVersionInput_revisionId = &sdBFI
+var PublishStateMachineVersionInput_description = &sTvEy
+
+var PublishStateMachineVersionOutput = &shwzA
+var PublishStateMachineVersionOutput_creationDate = &s6pxJ
+var PublishStateMachineVersionOutput_stateMachineVersionArn = &svECd
+
+var RedriveExecutionInput = &sSVg4
+var RedriveExecutionInput_executionArn = &sD1Cy
+var RedriveExecutionInput_clientToken = &sBntw
+
+var RedriveExecutionOutput = &sgsTd
+var RedriveExecutionOutput_redriveDate = &szfoN
+
+var SendTaskFailureInput = &snc84
+var SendTaskFailureInput_taskToken = &sImVQ
+var SendTaskFailureInput_error = &sRxlP
+var SendTaskFailureInput_cause = &scBiw
+
+var SendTaskFailureOutput = &sj71w
+
+var SendTaskHeartbeatInput = &sf6cO
+var SendTaskHeartbeatInput_taskToken = &sSxIE
+
+var SendTaskHeartbeatOutput = &sUDoF
+
+var SendTaskSuccessInput = &ssWcC
+var SendTaskSuccessInput_taskToken = &sTPkV
+var SendTaskSuccessInput_output = &skJES
+
+var SendTaskSuccessOutput = &sjt8N
+
+var StartExecutionInput = &sRf18
+var StartExecutionInput_stateMachineArn = &s4neS
+var StartExecutionInput_name = &sA321
+var StartExecutionInput_input = &sqz5U
+var StartExecutionInput_traceHeader = &sSNE2
+
+var StartExecutionOutput = &sqnZj
+var StartExecutionOutput_executionArn = &sbSOh
+var StartExecutionOutput_startDate = &sHqAW
+
+var StartSyncExecutionInput = &sGUFQ
+var StartSyncExecutionInput_stateMachineArn = &sZ7J7
+var StartSyncExecutionInput_name = &sDIPG
+var StartSyncExecutionInput_input = &snqtF
+var StartSyncExecutionInput_traceHeader = &s1NKx
+var StartSyncExecutionInput_includedData = &sxbZW
+
+var StartSyncExecutionOutput = &sEDwo
+var StartSyncExecutionOutput_executionArn = &sSYt3
+var StartSyncExecutionOutput_stateMachineArn = &sU4LX
+var StartSyncExecutionOutput_name = &sxvfe
+var StartSyncExecutionOutput_startDate = &spCOm
+var StartSyncExecutionOutput_stopDate = &sw7Ve
+var StartSyncExecutionOutput_status = &shOtq
+var StartSyncExecutionOutput_error = &si2ta
+var StartSyncExecutionOutput_cause = &sIyeL
+var StartSyncExecutionOutput_input = &sGh3z
+var StartSyncExecutionOutput_inputDetails = &sxPYI
+var StartSyncExecutionOutput_output = &sKTo5
+var StartSyncExecutionOutput_outputDetails = &sXKrn
+var StartSyncExecutionOutput_traceHeader = &szweS
+var StartSyncExecutionOutput_billingDetails = &sTyzY
+
+var StopExecutionInput = &sV2IP
+var StopExecutionInput_executionArn = &sfxZE
+var StopExecutionInput_error = &se2V8
+var StopExecutionInput_cause = &sCgyx
+
+var StopExecutionOutput = &sfOod
+var StopExecutionOutput_stopDate = &s6cSG
+
+var TagResourceInput = &sC116
+var TagResourceInput_resourceArn = &ssAPj
+var TagResourceInput_tags = &sYvO8
+
+var TagResourceOutput = &sSplO
+
+var TestStateInput = &s3anM
+var TestStateInput_definition = &sJSNz
+var TestStateInput_roleArn = &sgpdp
+var TestStateInput_input = &sKAZJ
+var TestStateInput_inspectionLevel = &skvAW
+var TestStateInput_revealSecrets = &sW6ih
+var TestStateInput_variables = &s6piy
+var TestStateInput_stateName = &smME4
+var TestStateInput_mock = &s8pht
+var TestStateInput_context = &sSbt0
+var TestStateInput_stateConfiguration = &sU6xE
+
+var TestStateOutput = &srn1N
+var TestStateOutput_output = &s8owU
+var TestStateOutput_error = &sRhs2
+var TestStateOutput_cause = &sk2ku
+var TestStateOutput_inspectionData = &sgKnw
+var TestStateOutput_nextState = &sX3Pd
+var TestStateOutput_status = &s6rxd
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_resourceArn = &sra5Z
+var UntagResourceInput_tagKeys = &stH3x
+
+var UntagResourceOutput = &sXYR6
+
+var UpdateMapRunInput = &spVG5
+var UpdateMapRunInput_mapRunArn = &sdCVs
+var UpdateMapRunInput_maxConcurrency = &sAePd
+var UpdateMapRunInput_toleratedFailurePercentage = &sPoa8
+var UpdateMapRunInput_toleratedFailureCount = &sZbWG
+
+var UpdateMapRunOutput = &s39Wq
+
+var UpdateStateMachineAliasInput = &sQTVw
+var UpdateStateMachineAliasInput_stateMachineAliasArn = &sRXcO
+var UpdateStateMachineAliasInput_description = &sfxQZ
+var UpdateStateMachineAliasInput_routingConfiguration = &smnOT
+
+var UpdateStateMachineAliasOutput = &sRoIL
+var UpdateStateMachineAliasOutput_updateDate = &sr5yv
+
+var UpdateStateMachineInput = &sU07v
+var UpdateStateMachineInput_stateMachineArn = &sh57s
+var UpdateStateMachineInput_definition = &stpUZ
+var UpdateStateMachineInput_roleArn = &sNZoY
+var UpdateStateMachineInput_loggingConfiguration = &sXSLw
+var UpdateStateMachineInput_tracingConfiguration = &sSfGd
+var UpdateStateMachineInput_publish = &sQjIX
+var UpdateStateMachineInput_versionDescription = &sLeH4
+var UpdateStateMachineInput_encryptionConfiguration = &stult
+
+var UpdateStateMachineOutput = &s127a
+var UpdateStateMachineOutput_updateDate = &s6P3d
+var UpdateStateMachineOutput_revisionId = &s7PJP
+var UpdateStateMachineOutput_stateMachineVersionArn = &sM3e6
+
+var ValidateStateMachineDefinitionInput = &sq6j8
+var ValidateStateMachineDefinitionInput_definition = &sC1aj
+var ValidateStateMachineDefinitionInput_type = &sdU6e
+var ValidateStateMachineDefinitionInput_severity = &se4JE
+var ValidateStateMachineDefinitionInput_maxResults = &sUriz
+
+var ValidateStateMachineDefinitionOutput = &swPPu
+var ValidateStateMachineDefinitionOutput_result = &sDJYN
+var ValidateStateMachineDefinitionOutput_diagnostics = &s8Q9u
+var ValidateStateMachineDefinitionOutput_truncated = &simwv
+
+var AWSStepFunctions = &smithy.ServiceSchema{Schema: &sv3Sj, Version: "2016-11-23"}

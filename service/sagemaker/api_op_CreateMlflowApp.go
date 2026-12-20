@@ -47,6 +47,12 @@ type CreateMlflowAppInput struct {
 	// This member is required.
 	RoleArn *string
 
+	// Specifies the fine-grained access control (FGAC) configuration for the MLflow
+	// App, including whether FGAC is enabled and the Platform Admin. To enable FGAC
+	// when you create the app, set Status to ENABLED and specify an AdminPrincipalArn
+	// . If you don't specify this parameter, the app doesn't use FGAC.
+	AccessControlConfiguration *types.AccessControlConfiguration
+
 	// Indicates whether this MLflow app is the default for the entire account.
 	AccountDefaultStatus types.AccountDefaultStatus
 
@@ -83,13 +89,20 @@ func (v *CreateMlflowAppInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CreateMlflowAppInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessControlConfiguration != nil {
+		s.WriteStruct(schemas.CreateMlflowAppRequest_AccessControlConfiguration)
+		v.AccessControlConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.AccountDefaultStatus != "" {
 		s.WriteString(schemas.CreateMlflowAppRequest_AccountDefaultStatus, string(v.AccountDefaultStatus))
 	}
 	if v.ArtifactStoreUri != nil {
 		s.WriteString(schemas.CreateMlflowAppRequest_ArtifactStoreUri, *v.ArtifactStoreUri)
 	}
-	serializeDefaultDomainIdList(s, schemas.CreateMlflowAppRequest_DefaultDomainIdList, v.DefaultDomainIdList)
+	if v.DefaultDomainIdList != nil {
+		serializeDefaultDomainIdList(s, schemas.CreateMlflowAppRequest_DefaultDomainIdList, v.DefaultDomainIdList)
+	}
 	if v.KmsKeyId != nil {
 		s.WriteString(schemas.CreateMlflowAppRequest_KmsKeyId, *v.KmsKeyId)
 	}
@@ -102,7 +115,9 @@ func (v *CreateMlflowAppInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.RoleArn != nil {
 		s.WriteString(schemas.CreateMlflowAppRequest_RoleArn, *v.RoleArn)
 	}
-	serializeTagList(s, schemas.CreateMlflowAppRequest_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateMlflowAppRequest_Tags, v.Tags)
+	}
 	if v.WeeklyMaintenanceWindowStart != nil {
 		s.WriteString(schemas.CreateMlflowAppRequest_WeeklyMaintenanceWindowStart, *v.WeeklyMaintenanceWindowStart)
 	}

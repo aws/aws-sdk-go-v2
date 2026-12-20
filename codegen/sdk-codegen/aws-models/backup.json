@@ -351,7 +351,7 @@
                 "VaultType": {
                     "target": "com.amazonaws.backup#string",
                     "traits": {
-                        "smithy.api#documentation": "<p>The type of backup vault where the recovery point is stored. Valid values are <code>BACKUP_VAULT</code> for standard backup vaults and <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped vaults.</p>"
+                        "smithy.api#documentation": "<p>The type of backup vault where the recovery point is stored. Valid values are\n         <code>BACKUP_VAULT</code> for standard backup vaults,\n         <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped vaults, and\n         <code>LOCAL_BACKUP_VAULT</code> for local backup vaults on a backup appliance.</p>"
                     }
                 },
                 "VaultLockState": {
@@ -996,6 +996,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Contains your scanning configuration for the backup rule and includes the malware scanner, and scan mode of either full or incremental.</p>"
                     }
+                },
+                "LocalBackupConfiguration": {
+                    "target": "com.amazonaws.backup#LocalBackupConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Contains the backup settings for resources that you register with a backup appliance.\n         These settings apply only to registered resources, which always back up to the local\n         backup vault of their appliance. For other resources, Backup ignores this\n         setting.</p>"
+                    }
                 }
             },
             "traits": {
@@ -1083,6 +1089,12 @@
                     "target": "com.amazonaws.backup#ScanActions",
                     "traits": {
                         "smithy.api#documentation": "<p>Contains your scanning configuration for the backup rule and includes the malware scanner, and scan mode of either full or incremental.</p>"
+                    }
+                },
+                "LocalBackupConfiguration": {
+                    "target": "com.amazonaws.backup#LocalBackupConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Contains the backup settings for resources that you register with a backup appliance.\n         These settings apply only to registered resources, which always back up to the local\n         backup vault of their appliance. For other resources, Backup ignores this\n         setting.</p>\n         <p>If you don't specify this setting, local backups are copied to the target backup\n         vault of the rule and are retained in the local backup vault for the number of days in\n         the rule's <code>Lifecycle</code>. For snapshot backups, Backup also deletes\n         a local backup earlier if a newer backup of the same resource exists in the local backup\n         vault and the copy to the target backup vault has completed successfully.</p>"
                     }
                 }
             },
@@ -1360,6 +1372,48 @@
                         "smithy.api#enumValue": "EKS_BACKUP_OBJECT_FAILED"
                     }
                 },
+                "EKS_RESTORE_MODIFICATION_SUCCESS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "EKS_RESTORE_MODIFICATION_SUCCESS"
+                    }
+                },
+                "EKS_RESTORE_MODIFICATION_FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "EKS_RESTORE_MODIFICATION_FAILED"
+                    }
+                },
+                "LOG_BACKUP_PENDING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LOG_BACKUP_PENDING"
+                    }
+                },
+                "LOG_BACKUP_CAPTURING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LOG_BACKUP_CAPTURING"
+                    }
+                },
+                "LOG_BACKUP_NOT_CAPTURING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LOG_BACKUP_NOT_CAPTURING"
+                    }
+                },
+                "LOG_BACKUP_UNKNOWN": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LOG_BACKUP_UNKNOWN"
+                    }
+                },
+                "LOG_BACKUP_RANGE_BREAK": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LOG_BACKUP_RANGE_BREAK"
+                    }
+                },
                 "ACCESS_POINT_AVAILABLE": {
                     "target": "smithy.api#Unit",
                     "traits": {
@@ -1490,6 +1544,12 @@
                     "target": "com.amazonaws.backup#EncryptionKeyType",
                     "traits": {
                         "smithy.api#documentation": "<p>The type of encryption key used for the backup vault. Valid values are CUSTOMER_MANAGED_KMS_KEY for customer-managed keys or Amazon Web Services_OWNED_KMS_KEY for Amazon Web Services-owned keys.</p>"
+                    }
+                },
+                "ApplianceArn": {
+                    "target": "com.amazonaws.backup#ARN",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the backup appliance that the local backup vault is\n         associated with. This value is returned only for local backup vaults.</p>"
                     }
                 }
             },
@@ -2800,6 +2860,113 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.backup#CreateLocalBackupVault": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.backup#CreateLocalBackupVaultInput"
+            },
+            "output": {
+                "target": "com.amazonaws.backup#CreateLocalBackupVaultOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.backup#AlreadyExistsException"
+                },
+                {
+                    "target": "com.amazonaws.backup#InvalidParameterValueException"
+                },
+                {
+                    "target": "com.amazonaws.backup#LimitExceededException"
+                },
+                {
+                    "target": "com.amazonaws.backup#MissingParameterValueException"
+                },
+                {
+                    "target": "com.amazonaws.backup#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.backup#ServiceUnavailableException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Creates a local backup vault for a backup appliance. A local backup vault represents,\n         in the Amazon Web Services Cloud, the backup storage on a backup appliance that runs in\n         your own environment. Recovery points in a local backup vault are stored on the\n         appliance.</p>\n         <p>Resources that you register with a backup appliance always back up to the\n         appliance's local backup vault. To store those recovery points in the\n         Amazon Web Services Cloud, copy them to a backup vault or a logically air-gapped\n         backup vault.</p>\n         <p>Each backup appliance can have one local backup vault. A local backup vault must be\n         encrypted with a customer managed KMS key, and you can't change the key after you\n         create the vault.</p>\n         <note>\n            <p>Do not include sensitive data, such as passport numbers, in the name of a backup\n         vault.</p>\n         </note>",
+                "smithy.api#http": {
+                    "method": "PUT",
+                    "uri": "/local-backup-vaults/{BackupVaultName}",
+                    "code": 200
+                },
+                "smithy.api#idempotent": {}
+            }
+        },
+        "com.amazonaws.backup#CreateLocalBackupVaultInput": {
+            "type": "structure",
+            "members": {
+                "ApplianceArn": {
+                    "target": "com.amazonaws.backup#string",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the backup appliance to associate with the local\n         backup vault. The appliance must be activated and exist in the same account and Region.\n         You cannot create a local backup vault for an appliance that is pending activation or\n         being deleted.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "BackupVaultName": {
+                    "target": "com.amazonaws.backup#BackupVaultName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the local backup vault. The local backup vault represents, in the\n         Amazon Web Services Cloud, the backup storage on the backup appliance. Recovery points in\n         a local backup vault are stored on the appliance, not in the Amazon Web Services Cloud.\n         Backup vault names are unique to the account used to create them and the\n         Amazon Web Services Region where they are created. They consist of letters, numbers, and\n         hyphens.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "BackupVaultTags": {
+                    "target": "com.amazonaws.backup#Tags",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The tags to assign to the local backup vault.</p>"
+                    }
+                },
+                "EncryptionKeyArn": {
+                    "target": "com.amazonaws.backup#ARN",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the customer managed KMS key that is used to encrypt backups in the local\n         backup vault; for example,\n            <code>arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab</code>.</p>\n         <p>A local backup vault can't use an Amazon Web Services owned key. You can't change the\n         key after the vault is created.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CreatorRequestId": {
+                    "target": "com.amazonaws.backup#string",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A unique string that identifies the request and allows failed requests to be retried\n         without the risk of running the operation twice. This parameter is optional.</p>\n         <p>If used, this parameter must contain 1 to 50 alphanumeric or '-_.' characters.</p>",
+                        "smithy.api#idempotencyToken": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.backup#CreateLocalBackupVaultOutput": {
+            "type": "structure",
+            "members": {
+                "BackupVaultName": {
+                    "target": "com.amazonaws.backup#BackupVaultName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the local backup vault. Backup vault names are unique to the account used\n         to create them and the Region where they are created.</p>"
+                    }
+                },
+                "BackupVaultArn": {
+                    "target": "com.amazonaws.backup#ARN",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An Amazon Resource Name (ARN) that uniquely identifies the local backup vault; for\n         example, <code>arn:aws:backup:us-east-1:123456789012:backup-vault:aBackupVault</code>.</p>"
+                    }
+                },
+                "CreationDate": {
+                    "target": "com.amazonaws.backup#timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time when the local backup vault was created.</p>\n         <p>This value is in Unix format, Coordinated Universal Time (UTC), and accurate to\n         milliseconds. For example, the value 1516925490.087 represents Friday, January 26, 2018\n         12:11:30.087 AM.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.backup#CreateLogicallyAirGappedBackupVault": {
             "type": "operation",
             "input": {
@@ -3463,6 +3630,9 @@
                 },
                 {
                     "target": "com.amazonaws.backup#CreateLegalHold"
+                },
+                {
+                    "target": "com.amazonaws.backup#CreateLocalBackupVault"
                 },
                 {
                     "target": "com.amazonaws.backup#CreateLogicallyAirGappedBackupVault"
@@ -5093,6 +5263,9 @@
             },
             "errors": [
                 {
+                    "target": "com.amazonaws.backup#ConflictException"
+                },
+                {
                     "target": "com.amazonaws.backup#InvalidParameterValueException"
                 },
                 {
@@ -5835,7 +6008,7 @@
                 "VaultType": {
                     "target": "com.amazonaws.backup#string",
                     "traits": {
-                        "smithy.api#documentation": "<p>The type of backup vault where the recovery point is stored. Valid values are <code>BACKUP_VAULT</code> for standard backup vaults and <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped vaults.</p>"
+                        "smithy.api#documentation": "<p>The type of backup vault where the recovery point is stored. Valid values are\n         <code>BACKUP_VAULT</code> for standard backup vaults,\n         <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped vaults, and\n         <code>LOCAL_BACKUP_VAULT</code> for local backup vaults on a backup appliance.</p>"
                     }
                 },
                 "VaultLockState": {
@@ -5994,6 +6167,12 @@
                     "target": "com.amazonaws.backup#string",
                     "traits": {
                         "smithy.api#documentation": "<p>The job count for the specified \n         message category.</p>\n         <p>Example strings may include <code>AccessDenied</code>, <code>SUCCESS</code>,\n            <code>AGGREGATE_ALL</code>, and <code>INVALIDPARAMETERS</code>. View <a href=\"https://docs.aws.amazon.com/aws-backup/latest/devguide/monitoring.html\">Monitoring</a>\n         for a list of accepted MessageCategory strings.</p>"
+                    }
+                },
+                "JobStatusCode": {
+                    "target": "com.amazonaws.backup#string",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A code that gives more detail about the progress of a running backup job. For\n         example, for log backups of resources that you register with a backup appliance, this\n         code shows the log capture status of the job.</p>"
                     }
                 }
             },
@@ -6160,6 +6339,12 @@
                     "target": "com.amazonaws.backup#EncryptionKeyType",
                     "traits": {
                         "smithy.api#documentation": "<p>The type of encryption key used for the backup vault. Valid values are CUSTOMER_MANAGED_KMS_KEY for customer-managed keys or Amazon Web Services_OWNED_KMS_KEY for Amazon Web Services-owned keys.</p>"
+                    }
+                },
+                "ApplianceArn": {
+                    "target": "com.amazonaws.backup#ARN",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the backup appliance that the local backup vault is\n         associated with. This value is returned only for local backup vaults.</p>"
                     }
                 }
             },
@@ -6783,6 +6968,12 @@
                     "target": "com.amazonaws.backup#ResourceTypeManagementPreference",
                     "traits": {
                         "smithy.api#documentation": "<p>Returns whether Backup fully manages the backups for a resource type.</p>\n         <p>For the benefits of full Backup management, see <a href=\"https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html#full-management\">Full Backup \n         management</a>.</p>\n         <p>For a list of resource types and whether each supports full Backup management, \n         see the <a href=\"https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-feature-availability.html#features-by-resource\">Feature availability by resource</a> table.</p>\n         <p>If <code>\"DynamoDB\":false</code>, you can enable full Backup management for\n         DynamoDB backup by enabling <a href=\"https://docs.aws.amazon.com/aws-backup/latest/devguide/advanced-ddb-backup.html#advanced-ddb-backup-enable-cli\">\n            Backup's advanced DynamoDB backup features</a>.</p>"
+                    }
+                },
+                "ResourceTypeOptInIncremental": {
+                    "target": "com.amazonaws.backup#ResourceTypeOptInIncremental",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether you have opted in to incremental backups for each resource type in\n         the Region. When you opt in, each backup captures only the changes made since your\n         previous backup. Incremental backup opt-in is currently available for\n         Amazon DynamoDB.</p>\n         <p>Consider opting in if your resources are large and change infrequently, because\n         incremental backups can reduce your backup storage and backup time. To opt in, use the\n         <code>UpdateRegionSettings</code> API. For a list of the Backup features that\n         each resource type supports, see <a href=\"https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-feature-availability.html#features-by-resource\">Feature availability by resource</a>.</p>"
                     }
                 }
             },
@@ -8169,6 +8360,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>An array of events that indicate the status of jobs to back up resources to the backup\n         vault.</p>"
                     }
+                },
+                "ReportsInS3": {
+                    "target": "com.amazonaws.backup#ReportsInS3Configuration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration that Backup uses to deliver file-level error reports for\n         jobs in this local backup vault to an Amazon S3 bucket. This value is returned\n         only for local backup vaults that have reports configured.</p>"
+                    }
                 }
             },
             "traits": {
@@ -9433,7 +9630,7 @@
                 "DeleteAfterEvent": {
                     "target": "com.amazonaws.backup#LifecycleDeleteAfterEvent",
                     "traits": {
-                        "smithy.api#documentation": "<p>The event after which a recovery point is deleted. A recovery point with both\n            <code>DeleteAfterDays</code> and <code>DeleteAfterEvent</code> will delete after\n            whichever condition is satisfied first. Not valid as an input.</p>"
+                        "smithy.api#documentation": "<p>The event after which a recovery point is deleted. A recovery point with both\n            <code>DeleteAfterDays</code> and <code>DeleteAfterEvent</code> will delete after\n            whichever condition is satisfied first. Not valid as an input.</p>\n         <p>Valid values: <code>DELETE_AFTER_COPY</code> | <code>DELETE_AFTER_NEXT_BACKUP</code>.</p>"
                     }
                 }
             },
@@ -9448,6 +9645,12 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "DELETE_AFTER_COPY"
+                    }
+                },
+                "DELETE_AFTER_NEXT_BACKUP": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DELETE_AFTER_NEXT_BACKUP"
                     }
                 }
             }
@@ -12783,6 +12986,33 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.backup#LocalBackupConfiguration": {
+            "type": "structure",
+            "members": {
+                "BackupToLocalVaultOnly": {
+                    "target": "com.amazonaws.backup#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>If the value is true, Backup stores backups only in the local backup vault\n         of the appliance and doesn't copy them to the target backup vault of the backup rule.\n         The default is false.</p>"
+                    }
+                },
+                "DeleteAfterDays": {
+                    "target": "com.amazonaws.backup#Long",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of days after creation that a backup in the local backup vault is\n         deleted. This retention period applies only to the local backup, not to its copies in\n         other backup vaults.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DeleteAfterNextBackup": {
+                    "target": "com.amazonaws.backup#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>If the value is true, Backup deletes a backup in the local backup vault\n         only when both of the following are true: a newer backup of the same resource exists\n         in the same local backup vault, and the scheduled copy of the backup to the target\n         backup vault has completed successfully. If <code>BackupToLocalVaultOnly</code> is\n         true, there is no copy, so only the first condition applies. The backup is also\n         deleted when the <code>DeleteAfterDays</code> retention period ends, whichever\n         happens first.</p>\n         <p>This setting applies only to snapshot backups. Log backups follow the\n         <code>DeleteAfterDays</code> retention period.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Specifies how Backup handles backups of resources that you register with a\n         backup appliance. Backups of these resources are stored in the local backup vault of the\n         appliance. By default, Backup then copies each backup to the target backup\n         vault of the backup rule.</p>\n         <p>Retention that you set here applies only to the backup in the local backup vault. It\n         doesn't apply to copies in other vaults. Local backup vaults don't support cold\n         storage.</p>"
+            }
+        },
         "com.amazonaws.backup#Long": {
             "type": "long"
         },
@@ -13173,6 +13403,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>An array of events that indicate the status of jobs to back up resources to the backup\n         vault. For the list of supported events, common use cases, and code samples, see <a href=\"https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-notifications.html\">Notification options\n            with Backup</a>.</p>",
                         "smithy.api#required": {}
+                    }
+                },
+                "ReportsInS3": {
+                    "target": "com.amazonaws.backup#ReportsInS3Configuration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration for delivering file-level error reports to an Amazon S3\n         bucket. A file-level error report lists the individual files that Backup\n         could not back up or restore during a job.</p>\n         <p>This parameter is supported only for local backup vaults.</p>"
                     }
                 }
             },
@@ -13952,6 +14188,41 @@
                 "smithy.api#documentation": "<p>Contains detailed information about a report setting.</p>"
             }
         },
+        "com.amazonaws.backup#ReportsInS3Configuration": {
+            "type": "structure",
+            "members": {
+                "BucketName": {
+                    "target": "com.amazonaws.backup#S3BucketName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the Amazon S3 bucket that receives the reports.</p>\n         <p>The name must be between 3 and 63 characters and can contain only lowercase letters,\n         numbers, periods (.), and hyphens (-).</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "KeyPrefix": {
+                    "target": "com.amazonaws.backup#S3KeyPrefix",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The prefix that Backup adds to the object key of each report. If not\n         specified, there is no prefix.</p>\n         <p>The prefix can be up to 200 characters and can contain letters, numbers, and the\n         characters ! - _ . * ' ( ) /.</p>"
+                    }
+                },
+                "ExpectedBucketOwner": {
+                    "target": "com.amazonaws.backup#AccountId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The 12-digit account ID of the owner of the Amazon S3 bucket. The account\n         must be your own account or an account in the same organization in\n         Amazon Web Services Organizations. If the bucket is owned by a different account,\n         Backup doesn't deliver the report.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ResourceTypes": {
+                    "target": "com.amazonaws.backup#ResourceTypes",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The resource types to deliver file-level error reports for. Specify at least one\n         resource type, and specify each resource type only once. Each resource type must support\n         file-level error reports.</p>\n         <p>To get the resource types available in your account, use the\n         <code>GetSupportedResourceTypes</code> API.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains information about where Backup delivers file-level error reports\n         for jobs in a local backup vault, and which resource types the reports cover.</p>"
+            }
+        },
         "com.amazonaws.backup#RequesterComment": {
             "type": "string",
             "traits": {
@@ -14051,6 +14322,15 @@
             }
         },
         "com.amazonaws.backup#ResourceTypeManagementPreference": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.backup#ResourceType"
+            },
+            "value": {
+                "target": "com.amazonaws.backup#IsEnabled"
+            }
+        },
+        "com.amazonaws.backup#ResourceTypeOptInIncremental": {
             "type": "map",
             "key": {
                 "target": "com.amazonaws.backup#ResourceType"
@@ -15088,6 +15368,25 @@
                     "traits": {
                         "smithy.api#enumValue": "CONTINUOUS_AND_SNAPSHOTS"
                     }
+                }
+            }
+        },
+        "com.amazonaws.backup#S3BucketName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 3,
+                    "max": 63
+                },
+                "smithy.api#pattern": "^[a-z0-9]+([.\\-][a-z0-9]+)*$"
+            }
+        },
+        "com.amazonaws.backup#S3KeyPrefix": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 200
                 }
             }
         },
@@ -17206,6 +17505,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Enables or disables full Backup management of backups for a resource type.\n         To enable full Backup management for DynamoDB along with <a href=\"https://docs.aws.amazon.com/aws-backup/latest/devguide/advanced-ddb-backup.html\">\n            Backup's advanced DynamoDB backup features</a>, follow the\n         procedure to <a href=\"https://docs.aws.amazon.com/aws-backup/latest/devguide/advanced-ddb-backup.html#advanced-ddb-backup-enable-cli\"> enable advanced DynamoDB backup programmatically</a>.</p>"
                     }
+                },
+                "ResourceTypeOptInIncremental": {
+                    "target": "com.amazonaws.backup#ResourceTypeOptInIncremental",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether you opt in to incremental backups for each resource type in the\n         Region. Opt in when you want to reduce backup storage and backup time for large resources\n         that change infrequently. Incremental backup opt-in is currently available for\n         Amazon DynamoDB.</p>\n         <p>To view your current incremental backup settings, use the\n         <code>DescribeRegionSettings</code> API. For the resource types that each\n         Backup feature supports, see the <a href=\"https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-feature-availability.html#features-by-resource\">Feature availability by resource</a> table.</p>"
+                    }
                 }
             },
             "traits": {
@@ -17661,6 +17966,12 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "RESTORE_ACCESS_BACKUP_VAULT"
+                    }
+                },
+                "LOCAL_BACKUP_VAULT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LOCAL_BACKUP_VAULT"
                     }
                 }
             }

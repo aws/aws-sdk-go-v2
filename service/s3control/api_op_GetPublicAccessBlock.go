@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	s3controlcust "github.com/aws/aws-sdk-go-v2/service/s3control/internal/customizations"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/s3control/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
@@ -56,6 +57,17 @@ type GetPublicAccessBlockInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetPublicAccessBlockInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetPublicAccessBlockRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetPublicAccessBlockInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.GetPublicAccessBlockRequest_AccountId, *v.AccountId)
+	}
+}
 func (in *GetPublicAccessBlockInput) bindEndpointParams(p *EndpointParameters) {
 
 	p.AccountId = in.AccountId
@@ -74,13 +86,34 @@ type GetPublicAccessBlockOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetPublicAccessBlockOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetPublicAccessBlockOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetPublicAccessBlockOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PublicAccessBlockConfiguration != nil {
+		s.WriteStruct(schemas.GetPublicAccessBlockOutput_PublicAccessBlockConfiguration)
+		v.PublicAccessBlockConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *GetPublicAccessBlockOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetPublicAccessBlockOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetPublicAccessBlockOutput_PublicAccessBlockConfiguration:
+			v.PublicAccessBlockConfiguration = &types.PublicAccessBlockConfiguration{}
+			return v.PublicAccessBlockConfiguration.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetPublicAccessBlockMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetPublicAccessBlock{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetPublicAccessBlock, schemas.GetPublicAccessBlockRequest, schemas.GetPublicAccessBlockOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetPublicAccessBlock{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetPublicAccessBlock, schemas.GetPublicAccessBlockRequest, schemas.GetPublicAccessBlockOutput), output: &GetPublicAccessBlockOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

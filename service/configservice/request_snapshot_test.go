@@ -1222,6 +1222,12 @@ func TestCheckRequestSnapshot_DescribeConformancePacks(t *testing.T) {
 			"__Member__",
 			"__Member__",
 		},
+		Filters: &types.DescribeConformancePacksFilters{
+			Types: []types.ConformancePackType{
+				types.ConformancePackType("CUSTOM"),
+				types.ConformancePackType("CUSTOM"),
+			},
+		},
 		Limit:     1,
 		NextToken: ptr.String("__NextToken__"),
 	}
@@ -1253,6 +1259,12 @@ func TestCheckRequestSnapshot_DescribeConformancePackStatus(t *testing.T) {
 		ConformancePackNames: []string{
 			"__Member__",
 			"__Member__",
+		},
+		Filters: &types.DescribeConformancePacksFilters{
+			Types: []types.ConformancePackType{
+				types.ConformancePackType("CUSTOM"),
+				types.ConformancePackType("CUSTOM"),
+			},
 		},
 		Limit:     1,
 		NextToken: ptr.String("__NextToken__"),
@@ -2922,6 +2934,13 @@ func TestCheckRequestSnapshot_PutConformancePack(t *testing.T) {
 				Value: ptr.String("__Value__"),
 			},
 		},
+		Source: &types.ConformancePackSource{
+			SourceIdentifier: ptr.String("__SourceIdentifier__"),
+		},
+		Scope: &types.ConformancePackScope{
+			TagKey:   ptr.String("__TagKey__"),
+			TagValue: ptr.String("__TagValue__"),
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2952,6 +2971,11 @@ func TestCheckRequestSnapshot_PutConnector(t *testing.T) {
 			Azure: &types.AzureConnectorConfiguration{
 				TenantIdentifier: ptr.String("__TenantIdentifier__"),
 				ClientIdentifier: ptr.String("__ClientIdentifier__"),
+			},
+			Gcp: &types.GcpConnectorConfiguration{
+				GcpOrganizationId:            ptr.String("__GcpOrganizationId__"),
+				ServiceAccountEmail:          ptr.String("__ServiceAccountEmail__"),
+				WorkloadIdentityPoolProvider: ptr.String("__WorkloadIdentityPoolProvider__"),
 			},
 		},
 		Tags: []types.Tag{
@@ -4872,6 +4896,12 @@ func TestUpdateRequestSnapshot_DescribeConformancePacks(t *testing.T) {
 			"__Member__",
 			"__Member__",
 		},
+		Filters: &types.DescribeConformancePacksFilters{
+			Types: []types.ConformancePackType{
+				types.ConformancePackType("CUSTOM"),
+				types.ConformancePackType("CUSTOM"),
+			},
+		},
 		Limit:     1,
 		NextToken: ptr.String("__NextToken__"),
 	}
@@ -4903,6 +4933,12 @@ func TestUpdateRequestSnapshot_DescribeConformancePackStatus(t *testing.T) {
 		ConformancePackNames: []string{
 			"__Member__",
 			"__Member__",
+		},
+		Filters: &types.DescribeConformancePacksFilters{
+			Types: []types.ConformancePackType{
+				types.ConformancePackType("CUSTOM"),
+				types.ConformancePackType("CUSTOM"),
+			},
 		},
 		Limit:     1,
 		NextToken: ptr.String("__NextToken__"),
@@ -6572,6 +6608,13 @@ func TestUpdateRequestSnapshot_PutConformancePack(t *testing.T) {
 				Value: ptr.String("__Value__"),
 			},
 		},
+		Source: &types.ConformancePackSource{
+			SourceIdentifier: ptr.String("__SourceIdentifier__"),
+		},
+		Scope: &types.ConformancePackScope{
+			TagKey:   ptr.String("__TagKey__"),
+			TagValue: ptr.String("__TagValue__"),
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -6602,6 +6645,11 @@ func TestUpdateRequestSnapshot_PutConnector(t *testing.T) {
 			Azure: &types.AzureConnectorConfiguration{
 				TenantIdentifier: ptr.String("__TenantIdentifier__"),
 				ClientIdentifier: ptr.String("__ClientIdentifier__"),
+			},
+			Gcp: &types.GcpConnectorConfiguration{
+				GcpOrganizationId:            ptr.String("__GcpOrganizationId__"),
+				ServiceAccountEmail:          ptr.String("__ServiceAccountEmail__"),
+				WorkloadIdentityPoolProvider: ptr.String("__WorkloadIdentityPoolProvider__"),
 			},
 		},
 		Tags: []types.Tag{

@@ -12,6 +12,11 @@ import (
 	"github.com/aws/smithy-go/ptr"
 )
 
+// Application-level recommendations are a new recommendation format currently in
+// beta. We are actively seeking customer feedback to improve their quality and
+// relevance. As with any AI-generated content, please thoroughly review each
+// recommendation before taking any action based on it.
+//
 // Lists recommendation generation processes for a specified profile.
 func (c *Client) ListAgentRecommendationGenerations(ctx context.Context, params *ListAgentRecommendationGenerationsInput, optFns ...func(*Options)) (*ListAgentRecommendationGenerationsOutput, error) {
 	if params == nil {
@@ -96,7 +101,9 @@ func (v *ListAgentRecommendationGenerationsOutput) Serialize(s smithy.ShapeSeria
 }
 
 func (v *ListAgentRecommendationGenerationsOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAgentRecommendationGenerationSummaries(s, schemas.ListAgentRecommendationGenerationsResponse_items, v.Items)
+	if v.Items != nil {
+		serializeAgentRecommendationGenerationSummaries(s, schemas.ListAgentRecommendationGenerationsResponse_items, v.Items)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListAgentRecommendationGenerationsResponse_nextToken, *v.NextToken)
 	}

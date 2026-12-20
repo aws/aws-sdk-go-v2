@@ -12,6 +12,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/aws/aws-sdk-go-v2/aws"
 	awsmiddle "github.com/aws/aws-sdk-go-v2/aws/middleware"
 	"github.com/aws/aws-sdk-go-v2/aws/ratelimit"
 	"github.com/aws/aws-sdk-go-v2/internal/sdk"
@@ -54,6 +55,23 @@ func TestMetricsHeaderMiddleware(t *testing.T) {
 			expectedHeader: "attempt=1; max=5; ttl=20200102T030506Z",
 		},
 		{
+			// deadline in a non-UTC location must still be serialized as UTC
+			input: middleware.FinalizeInput{Request: &smithyhttp.Request{Request: &http.Request{Header: make(http.Header)}}},
+			ctx: func() context.Context {
+				attemptTime := time.Date(2020, 01, 02, 03, 04, 05, 0, time.UTC)
+				deadline := attemptTime.Add(time.Minute).In(time.FixedZone("UTC-8", -8*60*60))
+				ctx, cancel := context.WithDeadline(context.Background(), deadline)
+				defer cancel()
+				return setRetryMetadata(ctx, retryMetadata{
+					AttemptNum:       1,
+					AttemptTime:      attemptTime,
+					MaxAttempts:      5,
+					AttemptClockSkew: time.Second * 1,
+				})
+			}(),
+			expectedHeader: "attempt=1; max=5; ttl=20200102T030506Z",
+		},
+		{
 			ctx: func() context.Context {
 				return setRetryMetadata(context.Background(), retryMetadata{})
 			}(),
@@ -85,6 +103,64 @@ func TestMetricsHeaderMiddleware(t *testing.T) {
 				}
 			} else if err == nil && len(tt.expectedErr) != 0 {
 				t.Fatalf("expected error, got nil")
+			}
+		})
+	}
+}
+
+func TestSetRetryMetricsHeader(t *testing.T) {
+	attemptTime := time.Date(2020, 01, 02, 03, 04, 05, 0, time.UTC)
+
+	cases := map[string]struct {
+		deadline       time.Time
+		skew           time.Duration
+		expectedHeader string
+	}{
+		"no deadline": {
+			skew:           time.Second,
+			expectedHeader: "attempt=1; max=5",
+		},
+		"no skew": {
+			deadline:       attemptTime.Add(time.Minute),
+			expectedHeader: "attempt=1; max=5",
+		},
+		"UTC deadline": {
+			deadline:       attemptTime.Add(time.Minute),
+			skew:           time.Second,
+			expectedHeader: "attempt=1; max=5; ttl=20200102T030506Z",
+		},
+		"deadline west of UTC": {
+			deadline:       attemptTime.Add(time.Minute).In(time.FixedZone("UTC-8", -8*60*60)),
+			skew:           time.Second,
+			expectedHeader: "attempt=1; max=5; ttl=20200102T030506Z",
+		},
+		"deadline east of UTC": {
+			deadline:       attemptTime.Add(time.Minute).In(time.FixedZone("UTC+5:30", 5*60*60+30*60)),
+			skew:           time.Second,
+			expectedHeader: "attempt=1; max=5; ttl=20200102T030506Z",
+		},
+	}
+
+	for name, tt := range cases {
+		t.Run(name, func(t *testing.T) {
+			ctx := context.Background()
+			if !tt.deadline.IsZero() {
+				var cancel context.CancelFunc
+				ctx, cancel = context.WithDeadline(ctx, tt.deadline)
+				defer cancel()
+			}
+			ctx = setRetryMetadata(ctx, retryMetadata{
+				AttemptNum:       1,
+				AttemptTime:      attemptTime,
+				MaxAttempts:      5,
+				AttemptClockSkew: tt.skew,
+			})
+
+			req := &smithyhttp.Request{Request: &http.Request{Header: make(http.Header)}}
+			setRetryMetricsHeader(ctx, req)
+
+			if e, a := tt.expectedHeader, req.Header.Get("amz-sdk-request"); e != a {
+				t.Errorf("expected %v, got %v", e, a)
 			}
 		})
 	}
@@ -622,10 +698,11 @@ func observedSkewMetadata(t *testing.T, skew time.Duration) middleware.Metadata 
 	return md
 }
 
-// TestLegacyRetryDelayAttemptValue verifies that when the new retries flag is
-// NOT set, the attempt value passed to RetryDelay is unchanged from legacy
-// behavior (1-based: first retry passes 1, second passes 2, etc.).
-func TestLegacyRetryDelayAttemptValue(t *testing.T) {
+// TestRetryDelayAttemptValue verifies that the attempt value passed to
+// RetryDelay is the 1-based number of the attempt that failed: the first retry
+// passes 1, the second passes 2, etc. Custom retryers and backoffs rely on
+// this value.
+func TestRetryDelayAttemptValue(t *testing.T) {
 	restoreSleep := sdk.TestingUseNopSleep()
 	defer restoreSleep()
 
@@ -659,10 +736,9 @@ func TestLegacyRetryDelayAttemptValue(t *testing.T) {
 		t.Fatalf("unexpected error: %v", err)
 	}
 
-	// Legacy behavior: attemptNum is passed directly (1-based).
-	// After attempt 1 fails, RetryDelay is called with attemptNum=1.
-	// After attempt 2 fails, RetryDelay is called with attemptNum=2.
-	// After attempt 3 fails, RetryDelay is called with attemptNum=3.
+	// After attempt 1 fails, RetryDelay is called with attempt=1.
+	// After attempt 2 fails, RetryDelay is called with attempt=2.
+	// After attempt 3 fails, RetryDelay is called with attempt=3.
 	expected := []int{1, 2, 3}
 	if len(recordedAttempts) != len(expected) {
 		t.Fatalf("expected %d RetryDelay calls, got %d", len(expected), len(recordedAttempts))
@@ -687,4 +763,91 @@ func cmpDiff(e, a interface{}) string {
 		return fmt.Sprintf("%v != %v", e, a)
 	}
 	return ""
+}
+
+// TestAttemptMiddleware_adaptiveMode verifies that with the adaptive retryer
+// the client rate limiter is updated after every attempt, and that the retry
+// quota only gets the no-retry increment when the first attempt succeeds.
+func TestAttemptMiddleware_adaptiveMode(t *testing.T) {
+	throttleErr := func() error {
+		return newRetry2026Error(retryTestResponse{statusCode: 400, errorCode: "Throttling"})
+	}
+
+	cases := map[string]struct {
+		drainTokens   uint
+		responses     []error
+		expectUpdates int64
+		expectQuota   uint
+	}{
+		"throttle, throttle, success": {
+			responses:     []error{throttleErr(), throttleErr(), nil},
+			expectUpdates: 3,
+			// -5 -5, then the success refunds only the last retry token.
+			expectQuota: 495,
+		},
+		"first attempt success": {
+			drainTokens:   14,
+			responses:     []error{nil},
+			expectUpdates: 1,
+			// +1 for the first attempt success.
+			expectQuota: 487,
+		},
+	}
+
+	for name, c := range cases {
+		t.Run(name, func(t *testing.T) {
+			restoreSleep := sdk.TestingUseNopSleep()
+			defer restoreSleep()
+
+			rl := ratelimit.NewTokenRateLimit(500)
+			if c.drainTokens > 0 {
+				if _, err := rl.GetToken(context.Background(), c.drainTokens); err != nil {
+					t.Fatalf("expect no error, got %v", err)
+				}
+			}
+
+			var updates atomic.Int64
+			retryer := NewAdaptiveMode(func(o *AdaptiveModeOptions) {
+				// Count limiter updates. Reports unknown so the limiter
+				// does not start to rate limit the test's attempts.
+				o.Throttles = []IsErrorThrottle{
+					IsErrorThrottleFunc(func(error) aws.Ternary {
+						updates.Add(1)
+						return aws.UnknownTernary
+					}),
+				}
+				o.StandardOptions = append(o.StandardOptions, func(so *StandardOptions) {
+					so.RateLimiter = rl
+				})
+			})
+
+			am := NewAttemptMiddleware(retryer, func(i interface{}) interface{} {
+				return i
+			})
+
+			var num int
+			handler := middleware.FinalizeHandlerFunc(
+				func(ctx context.Context, in middleware.FinalizeInput) (
+					out middleware.FinalizeOutput, metadata middleware.Metadata, err error,
+				) {
+					err = c.responses[num]
+					num++
+					return out, metadata, err
+				})
+
+			_, _, err := am.HandleFinalize(context.Background(), middleware.FinalizeInput{}, handler)
+			if err != nil {
+				t.Fatalf("expect no error, got %v", err)
+			}
+			if e, a := len(c.responses), num; e != a {
+				t.Errorf("expect %v attempts, got %v", e, a)
+			}
+			if e, a := c.expectUpdates, updates.Load(); e != a {
+				t.Errorf("expect %v rate limiter updates, got %v", e, a)
+			}
+			if e, a := c.expectQuota, rl.Remaining(); e != a {
+				t.Errorf("expect %v remaining retry tokens, got %v", e, a)
+			}
+		})
+	}
 }

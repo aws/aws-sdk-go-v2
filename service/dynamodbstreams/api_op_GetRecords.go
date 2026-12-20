@@ -65,6 +65,11 @@ func (v *GetRecordsInput) SerializeMembers(s smithy.ShapeSerializer) {
 		s.WriteString(schemas.GetRecordsInput_ShardIterator, *v.ShardIterator)
 	}
 }
+func (in *GetRecordsInput) bindEndpointParams(p *EndpointParameters) {
+
+	p.ShardIterator = in.ShardIterator
+
+}
 
 // Represents the output of a GetRecords operation.
 type GetRecordsOutput struct {
@@ -94,7 +99,9 @@ func (v *GetRecordsOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.NextShardIterator != nil {
 		s.WriteString(schemas.GetRecordsOutput_NextShardIterator, *v.NextShardIterator)
 	}
-	serializeRecordList(s, schemas.GetRecordsOutput_Records, v.Records)
+	if v.Records != nil {
+		serializeRecordList(s, schemas.GetRecordsOutput_Records, v.Records)
+	}
 }
 func (v *GetRecordsOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GetRecordsOutput, func(s *smithy.Schema) error {
@@ -123,6 +130,9 @@ func (c *Client) addOperationGetRecordsMiddlewares(stack *middleware.Stack, opti
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentAccountIDEndpointMode(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

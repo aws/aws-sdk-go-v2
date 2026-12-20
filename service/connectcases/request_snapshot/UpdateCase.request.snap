@@ -1,5 +1,5 @@
-PUT /domains/__DomainId__/cases/__CaseId__
+PUT /domains/__DomainId__/cases/__CaseId__?identifierType=ID
 
 Content-Type: application/json
 
-{"fields":[{"id":"__Id__","value":{"stringValue":"__FieldValueUnionMemberStringValue__"}},{"id":"__Id__","value":{"stringValue":"__FieldValueUnionMemberStringValue__"}}],"performedBy":{"userArn":"__UserUnionMemberUserArn__"}}
+{"customerId":"__CustomerId__","fields":[{"id":"__Id__","name":"__Name__","value":{"stringValue":"__FieldValueUnionMemberStringValue__"}},{"id":"__Id__","name":"__Name__","value":{"stringValue":"__FieldValueUnionMemberStringValue__"}}],"performedBy":{"userArn":"__UserUnionMemberUserArn__"},"status":"__Status__","title":"__Title__"}

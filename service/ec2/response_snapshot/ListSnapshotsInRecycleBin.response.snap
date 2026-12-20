@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ListSnapshotsInRecycleBinResponse><nextToken>__NextToken__</nextToken><snapshotSet><item><description>__Description__</description><recycleBinEnterTime>2000-01-01T00:00:00Z</recycleBinEnterTime><recycleBinExitTime>2000-01-01T00:00:00Z</recycleBinExitTime><snapshotId>__SnapshotId__</snapshotId><volumeId>__VolumeId__</volumeId></item><item><description>__Description__</description><recycleBinEnterTime>2000-01-01T00:00:00Z</recycleBinEnterTime><recycleBinExitTime>2000-01-01T00:00:00Z</recycleBinExitTime><snapshotId>__SnapshotId__</snapshotId><volumeId>__VolumeId__</volumeId></item></snapshotSet></ListSnapshotsInRecycleBinResponse>

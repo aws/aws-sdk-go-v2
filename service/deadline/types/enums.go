@@ -11,6 +11,7 @@ const (
 	AcceleratorNameL4               AcceleratorName = "l4"
 	AcceleratorNameL40s             AcceleratorName = "l40s"
 	AcceleratorNameRtxProServer6000 AcceleratorName = "rtx-pro-server-6000"
+	AcceleratorNameRtxPro4500       AcceleratorName = "rtx-pro-4500"
 )
 
 // Values returns all known values for AcceleratorName. Note that this can be
@@ -24,6 +25,7 @@ func (AcceleratorName) Values() []AcceleratorName {
 		"l4",
 		"l40s",
 		"rtx-pro-server-6000",
+		"rtx-pro-4500",
 	}
 }
 
@@ -610,6 +612,23 @@ func (FileSystemLocationType) Values() []FileSystemLocationType {
 	}
 }
 
+type FleetSoftwareAddOnName string
+
+// Enum values for FleetSoftwareAddOnName
+const (
+	FleetSoftwareAddOnNameDocker FleetSoftwareAddOnName = "docker"
+)
+
+// Values returns all known values for FleetSoftwareAddOnName. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FleetSoftwareAddOnName) Values() []FleetSoftwareAddOnName {
+	return []FleetSoftwareAddOnName{
+		"docker",
+	}
+}
+
 type FleetStatus string
 
 // Enum values for FleetStatus
@@ -824,6 +843,29 @@ func (MembershipLevel) Values() []MembershipLevel {
 		"CONTRIBUTOR",
 		"OWNER",
 		"MANAGER",
+	}
+}
+
+type MembershipResourceType string
+
+// Enum values for MembershipResourceType
+const (
+	MembershipResourceTypeFarm  MembershipResourceType = "FARM"
+	MembershipResourceTypeQueue MembershipResourceType = "QUEUE"
+	MembershipResourceTypeFleet MembershipResourceType = "FLEET"
+	MembershipResourceTypeJob   MembershipResourceType = "JOB"
+)
+
+// Values returns all known values for MembershipResourceType. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (MembershipResourceType) Values() []MembershipResourceType {
+	return []MembershipResourceType{
+		"FARM",
+		"QUEUE",
+		"FLEET",
+		"JOB",
 	}
 }
 
@@ -1452,6 +1494,7 @@ const (
 	UsageGroupByFieldUsageType      UsageGroupByField = "USAGE_TYPE"
 	UsageGroupByFieldInstanceType   UsageGroupByField = "INSTANCE_TYPE"
 	UsageGroupByFieldLicenseProduct UsageGroupByField = "LICENSE_PRODUCT"
+	UsageGroupByFieldRegion         UsageGroupByField = "REGION"
 )
 
 // Values returns all known values for UsageGroupByField. Note that this can be
@@ -1467,6 +1510,7 @@ func (UsageGroupByField) Values() []UsageGroupByField {
 		"USAGE_TYPE",
 		"INSTANCE_TYPE",
 		"LICENSE_PRODUCT",
+		"REGION",
 	}
 }
 
@@ -1500,6 +1544,7 @@ const (
 	UsageTypeCompute          UsageType = "COMPUTE"
 	UsageTypeLicense          UsageType = "LICENSE"
 	UsageTypePersistentVolume UsageType = "PERSISTENT_VOLUME"
+	UsageTypeComputeIdle      UsageType = "COMPUTE_IDLE"
 )
 
 // Values returns all known values for UsageType. Note that this can be expanded
@@ -1511,6 +1556,7 @@ func (UsageType) Values() []UsageType {
 		"COMPUTE",
 		"LICENSE",
 		"PERSISTENT_VOLUME",
+		"COMPUTE_IDLE",
 	}
 }
 

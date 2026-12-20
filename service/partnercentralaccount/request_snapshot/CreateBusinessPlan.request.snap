@@ -1,0 +1,6 @@
+POST /
+
+Content-Type: application/x-amz-json-1.0
+X-Amz-Target: PartnerCentralAccount.CreateBusinessPlan
+
+{"AnalysisDocument":"__AnalysisDocument__","Catalog":"__Catalog__","ClientToken":"__ClientToken__","EndedAt":"2000-01-01T00:00:00Z","Location":"GLOBAL","Name":"__Name__","Tags":[{"Key":"__Key__","Value":"__Value__"},{"Key":"__Key__","Value":"__Value__"}]}

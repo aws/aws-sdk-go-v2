@@ -6,13 +6,18 @@ import (
 	"context"
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/service/bedrockagentcorecontrol/document"
+	"github.com/aws/aws-sdk-go-v2/service/bedrockagentcorecontrol/schemas"
+	"github.com/aws/aws-sdk-go-v2/service/bedrockagentcorecontrol/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
 //	Returns paginated examples from the dataset. The server embeds the resolved
 //
 // version in the pagination token. Once pagination begins, all subsequent pages
-// are pinned to that version regardless of concurrent mutations.
+// are pinned to that version regardless of concurrent mutations. A request with a
+// pagination token can omit datasetVersion . If it sets a version that differs
+// from the token's version, the request fails with a ValidationException .
 func (c *Client) ListDatasetExamples(ctx context.Context, params *ListDatasetExamplesInput, optFns ...func(*Options)) (*ListDatasetExamplesOutput, error) {
 	if params == nil {
 		params = &ListDatasetExamplesInput{}
@@ -35,10 +40,14 @@ type ListDatasetExamplesInput struct {
 	// This member is required.
 	DatasetId *string
 
-	//  Version to paginate: "DRAFT" or a version number. Defaults to DRAFT if absent.
-	// Only used on the first request; for subsequent pages, the version is extracted
-	// from the pagination token.
+	//  Version to paginate: "DRAFT" or a version number. Defaults to DRAFT if absent
+	// on the first request. With a pagination token, the version comes from the token:
+	// you can omit this member, and a value that differs from the token's version is
+	// rejected with a ValidationException .
 	DatasetVersion *string
+
+	//  A filter to apply to the examples.
+	Filter *types.ListDatasetExamplesFilter
 
 	//  Maximum number of examples to return per page.
 	MaxResults *int32
@@ -47,6 +56,32 @@ type ListDatasetExamplesInput struct {
 	NextToken *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *ListDatasetExamplesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListDatasetExamplesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListDatasetExamplesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DatasetId != nil {
+		s.WriteString(schemas.ListDatasetExamplesRequest_datasetId, *v.DatasetId)
+	}
+	if v.DatasetVersion != nil {
+		s.WriteString(schemas.ListDatasetExamplesRequest_datasetVersion, *v.DatasetVersion)
+	}
+	if v.Filter != nil {
+		s.WriteStruct(schemas.ListDatasetExamplesRequest_filter)
+		v.Filter.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.ListDatasetExamplesRequest_maxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListDatasetExamplesRequest_nextToken, *v.NextToken)
+	}
 }
 
 type ListDatasetExamplesOutput struct {
@@ -81,13 +116,55 @@ type ListDatasetExamplesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListDatasetExamplesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListDatasetExamplesResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListDatasetExamplesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DatasetArn != nil {
+		s.WriteString(schemas.ListDatasetExamplesResponse_datasetArn, *v.DatasetArn)
+	}
+	if v.DatasetId != nil {
+		s.WriteString(schemas.ListDatasetExamplesResponse_datasetId, *v.DatasetId)
+	}
+	if v.DatasetVersion != nil {
+		s.WriteString(schemas.ListDatasetExamplesResponse_datasetVersion, *v.DatasetVersion)
+	}
+	if v.Examples != nil {
+		serializeDatasetExampleList(s, schemas.ListDatasetExamplesResponse_examples, v.Examples)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.ListDatasetExamplesResponse_nextToken, *v.NextToken)
+	}
+}
+func (v *ListDatasetExamplesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListDatasetExamplesResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListDatasetExamplesResponse_datasetArn:
+			v.DatasetArn = new(string)
+			return d.ReadString(schemas.ListDatasetExamplesResponse_datasetArn, v.DatasetArn)
+		case schemas.ListDatasetExamplesResponse_datasetId:
+			v.DatasetId = new(string)
+			return d.ReadString(schemas.ListDatasetExamplesResponse_datasetId, v.DatasetId)
+		case schemas.ListDatasetExamplesResponse_datasetVersion:
+			v.DatasetVersion = new(string)
+			return d.ReadString(schemas.ListDatasetExamplesResponse_datasetVersion, v.DatasetVersion)
+		case schemas.ListDatasetExamplesResponse_examples:
+			return deserializeDatasetExampleList(d, schemas.ListDatasetExamplesResponse_examples, &v.Examples)
+		case schemas.ListDatasetExamplesResponse_nextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.ListDatasetExamplesResponse_nextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListDatasetExamplesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpListDatasetExamples{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListDatasetExamples, schemas.ListDatasetExamplesRequest, schemas.ListDatasetExamplesResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpListDatasetExamples{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListDatasetExamples, schemas.ListDatasetExamplesRequest, schemas.ListDatasetExamplesResponse), output: &ListDatasetExamplesOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

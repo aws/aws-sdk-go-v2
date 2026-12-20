@@ -234,6 +234,62 @@ func TestCheckResponseSnapshot_BatchGetCalculatedAttributeForProfile(t *testing.
 	}
 }
 
+func TestCheckResponseSnapshot_BatchGetIntentForProfile(t *testing.T) {
+	want := &BatchGetIntentForProfileOutput{
+		Intents: []types.IntentResult{
+			{
+				IntentType: types.IntentType("PRICE_SENSITIVITY"),
+				Summary:    ptr.String("__Summary__"),
+				Value:      ptr.String("__Value__"),
+			},
+			{
+				IntentType: types.IntentType("PRICE_SENSITIVITY"),
+				Summary:    ptr.String("__Summary__"),
+				Value:      ptr.String("__Value__"),
+			},
+		},
+		Errors: []types.IntentError{
+			{
+				IntentType: types.IntentType("PRICE_SENSITIVITY"),
+				Code:       types.IntentErrorCode("INSUFFICIENT_DATA"),
+				Message:    ptr.String("__Message__"),
+			},
+			{
+				IntentType: types.IntentType("PRICE_SENSITIVITY"),
+				Code:       types.IntentErrorCode("INSUFFICIENT_DATA"),
+				Message:    ptr.String("__Message__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("BatchGetIntentForProfile.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.BatchGetIntentForProfile(context.Background(), &BatchGetIntentForProfileInput{
+		DomainName:   ptr.String("__DomainName__"),
+		IntentDomain: types.IntentDomain("DEFAULT"),
+		Intents: []types.IntentType{
+			types.IntentType("PRICE_SENSITIVITY"),
+			types.IntentType("PRICE_SENSITIVITY"),
+		},
+		KeyName: ptr.String("__KeyName__"),
+		KeyValues: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "BatchGetIntentForProfile.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_BatchGetProfile(t *testing.T) {
 	want := &BatchGetProfileOutput{
 		Errors: []types.BatchGetProfileError{
@@ -1031,6 +1087,38 @@ func TestCheckResponseSnapshot_CreateDomainLayout(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_CreateDomainReplicaDefinition(t *testing.T) {
+	want := &CreateDomainReplicaDefinitionOutput{
+		DomainReplicaDefinition: &types.DomainReplicaDefinition{
+			Region:             ptr.String("__Region__"),
+			KmsKey:             ptr.String("__KmsKey__"),
+			DeadLetterQueueUrl: ptr.String("__DeadLetterQueueUrl__"),
+			CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LastUpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateDomainReplicaDefinition.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateDomainReplicaDefinition(context.Background(), &CreateDomainReplicaDefinitionInput{
+		DomainName:         ptr.String("__DomainName__"),
+		Region:             ptr.String("__Region__"),
+		KmsKey:             ptr.String("__KmsKey__"),
+		DeadLetterQueueUrl: ptr.String("__DeadLetterQueueUrl__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateDomainReplicaDefinition.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CreateEventStream(t *testing.T) {
 	want := &CreateEventStreamOutput{
 		EventStreamArn: ptr.String("__EventStreamArn__"),
@@ -1168,6 +1256,65 @@ func TestCheckResponseSnapshot_CreateEventTrigger(t *testing.T) {
 			},
 		},
 		SegmentFilter: ptr.String("__SegmentFilter__"),
+		IntentFilterDefinition: &types.IntentFilterDefinition{
+			Groups: []types.IntentFilterGroup{
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+			},
+			LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+		},
 		EventTriggerLimits: &types.EventTriggerLimits{
 			EventExpiration: ptr.Int64(1),
 			Periods: []types.Period{
@@ -1305,6 +1452,65 @@ func TestCheckResponseSnapshot_CreateEventTrigger(t *testing.T) {
 			},
 		},
 		SegmentFilter: ptr.String("__SegmentFilter__"),
+		IntentFilterDefinition: &types.IntentFilterDefinition{
+			Groups: []types.IntentFilterGroup{
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+			},
+			LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+		},
 		EventTriggerLimits: &types.EventTriggerLimits{
 			EventExpiration: ptr.Int64(1),
 			Periods: []types.Period{
@@ -4589,6 +4795,28 @@ func TestCheckResponseSnapshot_DeleteIntegration(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DeleteIntentDefinition(t *testing.T) {
+	want := &DeleteIntentDefinitionOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteIntentDefinition.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteIntentDefinition(context.Background(), &DeleteIntentDefinitionInput{
+		DomainName:   ptr.String("__DomainName__"),
+		IntentDomain: types.IntentDomain("DEFAULT"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteIntentDefinition.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DeleteProfile(t *testing.T) {
 	want := &DeleteProfileOutput{
 		Message: ptr.String("__Message__"),
@@ -5342,6 +5570,36 @@ func TestCheckResponseSnapshot_GetDomainObjectType(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetDomainReplicaDefinition(t *testing.T) {
+	want := &GetDomainReplicaDefinitionOutput{
+		DomainReplicaDefinition: &types.DomainReplicaDefinition{
+			Region:             ptr.String("__Region__"),
+			KmsKey:             ptr.String("__KmsKey__"),
+			DeadLetterQueueUrl: ptr.String("__DeadLetterQueueUrl__"),
+			CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LastUpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetDomainReplicaDefinition.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetDomainReplicaDefinition(context.Background(), &GetDomainReplicaDefinitionInput{
+		DomainName: ptr.String("__DomainName__"),
+		Region:     ptr.String("__Region__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetDomainReplicaDefinition.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetEventStream(t *testing.T) {
 	want := &GetEventStreamOutput{
 		DomainName:     ptr.String("__DomainName__"),
@@ -5485,6 +5743,65 @@ func TestCheckResponseSnapshot_GetEventTrigger(t *testing.T) {
 			},
 		},
 		SegmentFilter: ptr.String("__SegmentFilter__"),
+		IntentFilterDefinition: &types.IntentFilterDefinition{
+			Groups: []types.IntentFilterGroup{
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+			},
+			LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+		},
 		EventTriggerLimits: &types.EventTriggerLimits{
 			EventExpiration: ptr.Int64(1),
 			Periods: []types.Period{
@@ -5629,6 +5946,45 @@ func TestCheckResponseSnapshot_GetIntegration(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetIntegration.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetIntentDefinition(t *testing.T) {
+	want := &GetIntentDefinitionOutput{
+		DomainName:   ptr.String("__DomainName__"),
+		IntentDomain: types.IntentDomain("DEFAULT"),
+		Intents: []types.IntentConfig{
+			&types.IntentConfigMemberPriceSensitivityConfig{
+				Value: types.PriceSensitivityConfig{
+					Enabled: ptr.Bool(true),
+				},
+			},
+			&types.IntentConfigMemberPriceSensitivityConfig{
+				Value: types.PriceSensitivityConfig{
+					Enabled: ptr.Bool(true),
+				},
+			},
+		},
+		CreatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		LastUpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetIntentDefinition.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetIntentDefinition(context.Background(), &GetIntentDefinitionInput{
+		DomainName:   ptr.String("__DomainName__"),
+		IntentDomain: types.IntentDomain("DEFAULT"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetIntentDefinition.response", err)
 	}
 }
 
@@ -5818,9 +6174,12 @@ func TestCheckResponseSnapshot_GetProfileObjectType(t *testing.T) {
 
 func TestCheckResponseSnapshot_GetProfileObjectTypeTemplate(t *testing.T) {
 	want := &GetProfileObjectTypeTemplateOutput{
-		TemplateId:                       ptr.String("__TemplateId__"),
-		SourceName:                       ptr.String("__SourceName__"),
-		SourceObject:                     ptr.String("__SourceObject__"),
+		TemplateId:                   ptr.String("__TemplateId__"),
+		SourceName:                   ptr.String("__SourceName__"),
+		SourceObject:                 ptr.String("__SourceObject__"),
+		DefaultMaxProfileObjectCount: ptr.Int32(1),
+		DefaultMaxProfileObjectCountEffectiveAfter: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		StoreOnly:                        true,
 		AllowProfileCreation:             true,
 		SourceLastUpdatedTimestampFormat: ptr.String("__SourceLastUpdatedTimestampFormat__"),
 		Fields: map[string]types.ObjectTypeField{
@@ -8416,6 +8775,47 @@ func TestCheckResponseSnapshot_ListDomainObjectTypes(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListDomainReplicaDefinitions(t *testing.T) {
+	want := &ListDomainReplicaDefinitionsOutput{
+		DomainReplicaDefinitions: []types.DomainReplicaDefinition{
+			{
+				Region:             ptr.String("__Region__"),
+				KmsKey:             ptr.String("__KmsKey__"),
+				DeadLetterQueueUrl: ptr.String("__DeadLetterQueueUrl__"),
+				CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastUpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				Region:             ptr.String("__Region__"),
+				KmsKey:             ptr.String("__KmsKey__"),
+				DeadLetterQueueUrl: ptr.String("__DeadLetterQueueUrl__"),
+				CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastUpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListDomainReplicaDefinitions.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListDomainReplicaDefinitions(context.Background(), &ListDomainReplicaDefinitionsInput{
+		DomainName: ptr.String("__DomainName__"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListDomainReplicaDefinitions.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListDomains(t *testing.T) {
 	want := &ListDomainsOutput{
 		Items: []types.ListDomainItem{
@@ -8694,6 +9094,59 @@ func TestCheckResponseSnapshot_ListIntegrations(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListIntegrations.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListIntentTypes(t *testing.T) {
+	want := &ListIntentTypesOutput{
+		Items: []types.IntentTypeGroup{
+			{
+				IntentDomain: types.IntentDomain("DEFAULT"),
+				Types: []types.IntentTypeInfo{
+					{
+						IntentType:  types.IntentType("PRICE_SENSITIVITY"),
+						Description: ptr.String("__Description__"),
+					},
+					{
+						IntentType:  types.IntentType("PRICE_SENSITIVITY"),
+						Description: ptr.String("__Description__"),
+					},
+				},
+			},
+			{
+				IntentDomain: types.IntentDomain("DEFAULT"),
+				Types: []types.IntentTypeInfo{
+					{
+						IntentType:  types.IntentType("PRICE_SENSITIVITY"),
+						Description: ptr.String("__Description__"),
+					},
+					{
+						IntentType:  types.IntentType("PRICE_SENSITIVITY"),
+						Description: ptr.String("__Description__"),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListIntentTypes.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListIntentTypes(context.Background(), &ListIntentTypesInput{
+		IntentDomain: types.IntentDomain("DEFAULT"),
+		MaxResults:   ptr.Int32(1),
+		NextToken:    ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListIntentTypes.response", err)
 	}
 }
 
@@ -9868,6 +10321,64 @@ func TestCheckResponseSnapshot_PutIntegration(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_PutIntentDefinition(t *testing.T) {
+	want := &PutIntentDefinitionOutput{
+		DomainName:          ptr.String("__DomainName__"),
+		IntentDomain:        types.IntentDomain("DEFAULT"),
+		IntentDefinitionArn: ptr.String("__IntentDefinitionArn__"),
+		Intents: []types.IntentConfig{
+			&types.IntentConfigMemberPriceSensitivityConfig{
+				Value: types.PriceSensitivityConfig{
+					Enabled: ptr.Bool(true),
+				},
+			},
+			&types.IntentConfigMemberPriceSensitivityConfig{
+				Value: types.PriceSensitivityConfig{
+					Enabled: ptr.Bool(true),
+				},
+			},
+		},
+		CreatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		LastUpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("PutIntentDefinition.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.PutIntentDefinition(context.Background(), &PutIntentDefinitionInput{
+		DomainName:   ptr.String("__DomainName__"),
+		IntentDomain: types.IntentDomain("DEFAULT"),
+		Intents: []types.IntentConfig{
+			&types.IntentConfigMemberPriceSensitivityConfig{
+				Value: types.PriceSensitivityConfig{
+					Enabled: ptr.Bool(true),
+				},
+			},
+			&types.IntentConfigMemberPriceSensitivityConfig{
+				Value: types.PriceSensitivityConfig{
+					Enabled: ptr.Bool(true),
+				},
+			},
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "PutIntentDefinition.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_PutProfileObject(t *testing.T) {
 	want := &PutProfileObjectOutput{
 		ProfileObjectUniqueKey: ptr.String("__ProfileObjectUniqueKey__"),
@@ -10913,6 +11424,37 @@ func TestCheckResponseSnapshot_UpdateDomainLayout(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_UpdateDomainReplicaDefinition(t *testing.T) {
+	want := &UpdateDomainReplicaDefinitionOutput{
+		DomainReplicaDefinition: &types.DomainReplicaDefinition{
+			Region:             ptr.String("__Region__"),
+			KmsKey:             ptr.String("__KmsKey__"),
+			DeadLetterQueueUrl: ptr.String("__DeadLetterQueueUrl__"),
+			CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LastUpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateDomainReplicaDefinition.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateDomainReplicaDefinition(context.Background(), &UpdateDomainReplicaDefinitionInput{
+		DomainName:         ptr.String("__DomainName__"),
+		Region:             ptr.String("__Region__"),
+		DeadLetterQueueUrl: ptr.String("__DeadLetterQueueUrl__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateDomainReplicaDefinition.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_UpdateEventTrigger(t *testing.T) {
 	want := &UpdateEventTriggerOutput{
 		EventTriggerName: ptr.String("__EventTriggerName__"),
@@ -11019,6 +11561,65 @@ func TestCheckResponseSnapshot_UpdateEventTrigger(t *testing.T) {
 			},
 		},
 		SegmentFilter: ptr.String("__SegmentFilter__"),
+		IntentFilterDefinition: &types.IntentFilterDefinition{
+			Groups: []types.IntentFilterGroup{
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+			},
+			LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+		},
 		EventTriggerLimits: &types.EventTriggerLimits{
 			EventExpiration: ptr.Int64(1),
 			Periods: []types.Period{
@@ -11156,6 +11757,65 @@ func TestCheckResponseSnapshot_UpdateEventTrigger(t *testing.T) {
 			},
 		},
 		SegmentFilter: ptr.String("__SegmentFilter__"),
+		IntentFilterDefinition: &types.IntentFilterDefinition{
+			Groups: []types.IntentFilterGroup{
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+			},
+			LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+		},
 		EventTriggerLimits: &types.EventTriggerLimits{
 			EventExpiration: ptr.Int64(1),
 			Periods: []types.Period{
@@ -11441,6 +12101,38 @@ func TestCheckResponseSnapshot_Error_BadRequestException(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("error response snapshot mismatch for %s: %v", "BadRequestException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_ConflictException(t *testing.T) {
+	want := &types.ConflictException{
+		Message:      ptr.String("__Message__"),
+		ResourceId:   ptr.String("__ResourceId__"),
+		ResourceType: ptr.String("__ResourceType__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ConflictException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreateDomainReplicaDefinition(context.Background(), &CreateDomainReplicaDefinitionInput{
+		DomainName:         ptr.String("__DomainName__"),
+		Region:             ptr.String("__Region__"),
+		KmsKey:             ptr.String("__KmsKey__"),
+		DeadLetterQueueUrl: ptr.String("__DeadLetterQueueUrl__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.ConflictException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.ConflictException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "ConflictException.error", err)
 	}
 }
 

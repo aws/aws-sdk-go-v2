@@ -4,3689 +4,3112 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var BatchUpdateCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "BatchUpdateCluster",
-}, smithy.ShapeTypeOperation, 0)
-
-var CopySnapshot = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "CopySnapshot",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateACL = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "CreateACL",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "CreateCluster",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateMultiRegionCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "CreateMultiRegionCluster",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateParameterGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "CreateParameterGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateSnapshot = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "CreateSnapshot",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateSubnetGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "CreateSubnetGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "CreateUser",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteACL = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DeleteACL",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DeleteCluster",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteMultiRegionCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DeleteMultiRegionCluster",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteParameterGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DeleteParameterGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteSnapshot = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DeleteSnapshot",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteSubnetGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DeleteSubnetGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DeleteUser",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeACLs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeACLs",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeClusters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeClusters",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeEngineVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeEngineVersions",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeEvents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeEvents",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeMultiRegionClusters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeMultiRegionClusters",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeMultiRegionParameterGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeMultiRegionParameterGroups",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeMultiRegionParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeMultiRegionParameters",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeParameterGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeParameterGroups",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeParameters",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeReservedNodes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeReservedNodes",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeReservedNodesOfferings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeReservedNodesOfferings",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeServiceUpdates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeServiceUpdates",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeSnapshots = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeSnapshots",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeSubnetGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeSubnetGroups",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeUsers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeUsers",
-}, smithy.ShapeTypeOperation, 0)
-
-var FailoverShard = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "FailoverShard",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAllowedMultiRegionClusterUpdates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ListAllowedMultiRegionClusterUpdates",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAllowedNodeTypeUpdates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ListAllowedNodeTypeUpdates",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ListTags",
-}, smithy.ShapeTypeOperation, 0)
-
-var PurchaseReservedNodesOffering = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "PurchaseReservedNodesOffering",
-}, smithy.ShapeTypeOperation, 0)
-
-var ResetParameterGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ResetParameterGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateACL = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "UpdateACL",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "UpdateCluster",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateMultiRegionCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "UpdateMultiRegionCluster",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateParameterGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "UpdateParameterGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateSubnetGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "UpdateSubnetGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "UpdateUser",
-}, smithy.ShapeTypeOperation, 0)
-
-var _AmazonMemoryDB = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "AmazonMemoryDB",
-}, smithy.ShapeTypeService, 0, &smithytraits.XMLNamespace{URI: "http://memorydb.amazonaws.com/doc/2021-01-01/"})
-
-var AmazonMemoryDB = smithy.NewServiceSchema(_AmazonMemoryDB, "2021-01-01")
-
-var _AccessString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "AccessString",
-}, smithy.ShapeTypeString, 0)
-
-var ACL = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ACL",
-}, smithy.ShapeTypeStructure, 7)
-var ACL_Name *smithy.Schema
-
-var ACL_Status *smithy.Schema
-
-var ACL_UserNames *smithy.Schema
-
-var ACL_MinimumEngineVersion *smithy.Schema
-
-var ACL_PendingChanges *smithy.Schema
-
-var ACL_Clusters *smithy.Schema
-
-var ACL_ARN *smithy.Schema
-
-var ACLAlreadyExistsFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ACLAlreadyExistsFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "ACLAlreadyExists",
-		StatusCode: 400})
-var ACLAlreadyExistsFault_message *smithy.Schema
-
-var _ACLClusterNameList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ACLClusterNameList",
-}, smithy.ShapeTypeList, 1)
-var _ACLClusterNameList_member *smithy.Schema
-
-var _ACLList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ACLList",
-}, smithy.ShapeTypeList, 1)
-var _ACLList_member *smithy.Schema
-
-var _ACLName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ACLName",
-}, smithy.ShapeTypeString, 0)
-
-var _ACLNameList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ACLNameList",
-}, smithy.ShapeTypeList, 1)
-var _ACLNameList_member *smithy.Schema
-
-var ACLNotFoundFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ACLNotFoundFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404},
-	&smithytraits.AWSQueryError{ErrorCode: "ACLNotFound",
-		StatusCode: 404})
-var ACLNotFoundFault_message *smithy.Schema
-
-var ACLPendingChanges = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ACLPendingChanges",
-}, smithy.ShapeTypeStructure, 2)
-var ACLPendingChanges_UserNamesToRemove *smithy.Schema
-
-var ACLPendingChanges_UserNamesToAdd *smithy.Schema
-
-var ACLQuotaExceededFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ACLQuotaExceededFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "ACLQuotaExceeded",
-		StatusCode: 400})
-var ACLQuotaExceededFault_message *smithy.Schema
-
-var ACLsUpdateStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ACLsUpdateStatus",
-}, smithy.ShapeTypeStructure, 1)
-var ACLsUpdateStatus_ACLToApply *smithy.Schema
-
-var APICallRateForCustomerExceededFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "APICallRateForCustomerExceededFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "APICallRateForCustomerExceeded",
-		StatusCode: 400})
-var APICallRateForCustomerExceededFault_message *smithy.Schema
-
-var Authentication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "Authentication",
-}, smithy.ShapeTypeStructure, 2)
-var Authentication_Type *smithy.Schema
-
-var Authentication_PasswordCount *smithy.Schema
-
-var AuthenticationMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "AuthenticationMode",
-}, smithy.ShapeTypeStructure, 2)
-var AuthenticationMode_Type *smithy.Schema
-
-var AuthenticationMode_Passwords *smithy.Schema
-
-var AuthenticationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "AuthenticationType",
-}, smithy.ShapeTypeEnum, 3)
-var AuthenticationType_PASSWORD *smithy.Schema
-
-var AuthenticationType_NO_PASSWORD *smithy.Schema
-
-var AuthenticationType_IAM *smithy.Schema
-
-var AvailabilityZone = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "AvailabilityZone",
-}, smithy.ShapeTypeStructure, 1)
-var AvailabilityZone_Name *smithy.Schema
-
-var _AwsQueryErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "AwsQueryErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var AZStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "AZStatus",
-}, smithy.ShapeTypeEnum, 2)
-var AZStatus_SingleAZ *smithy.Schema
-
-var AZStatus_MultiAZ *smithy.Schema
-
-var _Boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "Boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _BooleanOptional = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "BooleanOptional",
-}, smithy.ShapeTypeBoolean, 0)
-
-var Cluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "Cluster",
-}, smithy.ShapeTypeStructure, 30)
-var Cluster_Name *smithy.Schema
-
-var Cluster_Description *smithy.Schema
-
-var Cluster_Status *smithy.Schema
-
-var Cluster_PendingUpdates *smithy.Schema
-
-var Cluster_MultiRegionClusterName *smithy.Schema
-
-var Cluster_NumberOfShards *smithy.Schema
-
-var Cluster_Shards *smithy.Schema
-
-var Cluster_AvailabilityMode *smithy.Schema
-
-var Cluster_ClusterEndpoint *smithy.Schema
-
-var Cluster_NodeType *smithy.Schema
-
-var Cluster_Engine *smithy.Schema
-
-var Cluster_EngineVersion *smithy.Schema
-
-var Cluster_EnginePatchVersion *smithy.Schema
-
-var Cluster_ParameterGroupName *smithy.Schema
-
-var Cluster_ParameterGroupStatus *smithy.Schema
-
-var Cluster_SecurityGroups *smithy.Schema
-
-var Cluster_SubnetGroupName *smithy.Schema
-
-var Cluster_TLSEnabled *smithy.Schema
-
-var Cluster_KmsKeyId *smithy.Schema
-
-var Cluster_ARN *smithy.Schema
-
-var Cluster_SnsTopicArn *smithy.Schema
-
-var Cluster_SnsTopicStatus *smithy.Schema
-
-var Cluster_SnapshotRetentionLimit *smithy.Schema
-
-var Cluster_MaintenanceWindow *smithy.Schema
-
-var Cluster_SnapshotWindow *smithy.Schema
-
-var Cluster_ACLName *smithy.Schema
-
-var Cluster_AutoMinorVersionUpgrade *smithy.Schema
-
-var Cluster_DataTiering *smithy.Schema
-
-var Cluster_NetworkType *smithy.Schema
-
-var Cluster_IpDiscovery *smithy.Schema
-
-var ClusterAlreadyExistsFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ClusterAlreadyExistsFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "ClusterAlreadyExists",
-		StatusCode: 400})
-var ClusterAlreadyExistsFault_message *smithy.Schema
-
-var ClusterConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ClusterConfiguration",
-}, smithy.ShapeTypeStructure, 17)
-var ClusterConfiguration_Name *smithy.Schema
-
-var ClusterConfiguration_Description *smithy.Schema
-
-var ClusterConfiguration_NodeType *smithy.Schema
-
-var ClusterConfiguration_Engine *smithy.Schema
-
-var ClusterConfiguration_EngineVersion *smithy.Schema
-
-var ClusterConfiguration_MaintenanceWindow *smithy.Schema
-
-var ClusterConfiguration_TopicArn *smithy.Schema
-
-var ClusterConfiguration_Port *smithy.Schema
-
-var ClusterConfiguration_ParameterGroupName *smithy.Schema
-
-var ClusterConfiguration_SubnetGroupName *smithy.Schema
-
-var ClusterConfiguration_VpcId *smithy.Schema
-
-var ClusterConfiguration_SnapshotRetentionLimit *smithy.Schema
-
-var ClusterConfiguration_SnapshotWindow *smithy.Schema
-
-var ClusterConfiguration_NumShards *smithy.Schema
-
-var ClusterConfiguration_Shards *smithy.Schema
-
-var ClusterConfiguration_MultiRegionParameterGroupName *smithy.Schema
-
-var ClusterConfiguration_MultiRegionClusterName *smithy.Schema
-
-var _ClusterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ClusterList",
-}, smithy.ShapeTypeList, 1)
-var _ClusterList_member *smithy.Schema
-
-var _ClusterNameList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ClusterNameList",
-}, smithy.ShapeTypeList, 1)
-var _ClusterNameList_member *smithy.Schema
-
-var ClusterNotFoundFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ClusterNotFoundFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404},
-	&smithytraits.AWSQueryError{ErrorCode: "ClusterNotFound",
-		StatusCode: 404})
-var ClusterNotFoundFault_message *smithy.Schema
-
-var ClusterPendingUpdates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ClusterPendingUpdates",
-}, smithy.ShapeTypeStructure, 3)
-var ClusterPendingUpdates_Resharding *smithy.Schema
-
-var ClusterPendingUpdates_ACLs *smithy.Schema
-
-var ClusterPendingUpdates_ServiceUpdates *smithy.Schema
-
-var ClusterQuotaForCustomerExceededFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ClusterQuotaForCustomerExceededFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "ClusterQuotaForCustomerExceeded",
-		StatusCode: 400})
-var ClusterQuotaForCustomerExceededFault_message *smithy.Schema
-
-var DataTieringStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DataTieringStatus",
-}, smithy.ShapeTypeEnum, 2)
-var DataTieringStatus_TRUE *smithy.Schema
-
-var DataTieringStatus_FALSE *smithy.Schema
-
-var DefaultUserRequired = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DefaultUserRequired",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "DefaultUserRequired",
-		StatusCode: 400})
-var DefaultUserRequired_message *smithy.Schema
-
-var _Double = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "Double",
-}, smithy.ShapeTypeDouble, 0)
-
-var DuplicateUserNameFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DuplicateUserNameFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "DuplicateUserName",
-		StatusCode: 400})
-var DuplicateUserNameFault_message *smithy.Schema
-
-var Endpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "Endpoint",
-}, smithy.ShapeTypeStructure, 2)
-var Endpoint_Address *smithy.Schema
-
-var Endpoint_Port *smithy.Schema
-
-var EngineVersionInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "EngineVersionInfo",
-}, smithy.ShapeTypeStructure, 4)
-var EngineVersionInfo_Engine *smithy.Schema
-
-var EngineVersionInfo_EngineVersion *smithy.Schema
-
-var EngineVersionInfo_EnginePatchVersion *smithy.Schema
-
-var EngineVersionInfo_ParameterGroupFamily *smithy.Schema
-
-var _EngineVersionInfoList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "EngineVersionInfoList",
-}, smithy.ShapeTypeList, 1)
-var _EngineVersionInfoList_member *smithy.Schema
-
-var Event = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "Event",
-}, smithy.ShapeTypeStructure, 4)
-var Event_SourceName *smithy.Schema
-
-var Event_SourceType *smithy.Schema
-
-var Event_Message *smithy.Schema
-
-var Event_Date *smithy.Schema
-
-var _EventList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "EventList",
-}, smithy.ShapeTypeList, 1)
-var _EventList_member *smithy.Schema
-
-var _ExceptionMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ExceptionMessage",
-}, smithy.ShapeTypeString, 0)
-
-var Filter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "Filter",
-}, smithy.ShapeTypeStructure, 2)
-var Filter_Name *smithy.Schema
-
-var Filter_Values *smithy.Schema
-
-var _FilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "FilterList",
-}, smithy.ShapeTypeList, 1)
-var _FilterList_member *smithy.Schema
-
-var _FilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "FilterName",
-}, smithy.ShapeTypeString, 0)
-
-var _FilterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "FilterValue",
-}, smithy.ShapeTypeString, 0)
-
-var _FilterValueList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "FilterValueList",
-}, smithy.ShapeTypeList, 1)
-var _FilterValueList_member *smithy.Schema
-
-var InputAuthenticationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "InputAuthenticationType",
-}, smithy.ShapeTypeEnum, 2)
-var InputAuthenticationType_PASSWORD *smithy.Schema
-
-var InputAuthenticationType_IAM *smithy.Schema
-
-var InsufficientClusterCapacityFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "InsufficientClusterCapacityFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "InsufficientClusterCapacity",
-		StatusCode: 400})
-var InsufficientClusterCapacityFault_message *smithy.Schema
-
-var _Integer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "Integer",
-}, smithy.ShapeTypeInteger, 0)
-
-var _IntegerOptional = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "IntegerOptional",
-}, smithy.ShapeTypeInteger, 0)
-
-var InvalidACLStateFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "InvalidACLStateFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidACLState",
-		StatusCode: 400})
-var InvalidACLStateFault_message *smithy.Schema
-
-var InvalidARNFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "InvalidARNFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidARN",
-		StatusCode: 400})
-var InvalidARNFault_message *smithy.Schema
-
-var InvalidClusterStateFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "InvalidClusterStateFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidClusterState",
-		StatusCode: 400})
-var InvalidClusterStateFault_message *smithy.Schema
-
-var InvalidCredentialsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "InvalidCredentialsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 408},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidCredentialsException",
-		StatusCode: 408})
-var InvalidCredentialsException_message *smithy.Schema
-
-var InvalidKMSKeyFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "InvalidKMSKeyFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidKMSKeyFault",
-		StatusCode: 400})
-var InvalidKMSKeyFault_message *smithy.Schema
-
-var InvalidMultiRegionClusterStateFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "InvalidMultiRegionClusterStateFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidMultiRegionClusterState",
-		StatusCode: 400})
-var InvalidMultiRegionClusterStateFault_message *smithy.Schema
-
-var InvalidNodeStateFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "InvalidNodeStateFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidNodeState",
-		StatusCode: 400})
-var InvalidNodeStateFault_message *smithy.Schema
-
-var InvalidParameterCombinationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "InvalidParameterCombinationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidParameterCombination",
-		StatusCode: 400})
-var InvalidParameterCombinationException_message *smithy.Schema
-
-var InvalidParameterGroupStateFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "InvalidParameterGroupStateFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidParameterGroupState",
-		StatusCode: 400})
-var InvalidParameterGroupStateFault_message *smithy.Schema
-
-var InvalidParameterValueException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "InvalidParameterValueException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidParameterValue",
-		StatusCode: 400})
-var InvalidParameterValueException_message *smithy.Schema
-
-var InvalidSnapshotStateFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "InvalidSnapshotStateFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidSnapshotState",
-		StatusCode: 400})
-var InvalidSnapshotStateFault_message *smithy.Schema
-
-var InvalidSubnet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "InvalidSubnet",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidSubnet",
-		StatusCode: 400})
-var InvalidSubnet_message *smithy.Schema
-
-var InvalidUserStateFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "InvalidUserStateFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidUserState",
-		StatusCode: 400})
-var InvalidUserStateFault_message *smithy.Schema
-
-var InvalidVPCNetworkStateFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "InvalidVPCNetworkStateFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "InvalidVPCNetworkStateFault",
-		StatusCode: 400})
-var InvalidVPCNetworkStateFault_message *smithy.Schema
-
-var IpDiscovery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "IpDiscovery",
-}, smithy.ShapeTypeEnum, 2)
-var IpDiscovery_IPV4 *smithy.Schema
-
-var IpDiscovery_IPV6 *smithy.Schema
-
-var _KeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "KeyList",
-}, smithy.ShapeTypeList, 1)
-var _KeyList_member *smithy.Schema
-
-var _KmsKeyId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "KmsKeyId",
-}, smithy.ShapeTypeString, 0)
-
-var MultiRegionCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "MultiRegionCluster",
-}, smithy.ShapeTypeStructure, 11)
-var MultiRegionCluster_MultiRegionClusterName *smithy.Schema
-
-var MultiRegionCluster_Description *smithy.Schema
-
-var MultiRegionCluster_Status *smithy.Schema
-
-var MultiRegionCluster_NodeType *smithy.Schema
-
-var MultiRegionCluster_Engine *smithy.Schema
-
-var MultiRegionCluster_EngineVersion *smithy.Schema
-
-var MultiRegionCluster_NumberOfShards *smithy.Schema
-
-var MultiRegionCluster_Clusters *smithy.Schema
-
-var MultiRegionCluster_MultiRegionParameterGroupName *smithy.Schema
-
-var MultiRegionCluster_TLSEnabled *smithy.Schema
-
-var MultiRegionCluster_ARN *smithy.Schema
-
-var MultiRegionClusterAlreadyExistsFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "MultiRegionClusterAlreadyExistsFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "MultiRegionClusterAlreadyExistsFault",
-		StatusCode: 400})
-var MultiRegionClusterAlreadyExistsFault_message *smithy.Schema
-
-var _MultiRegionClusterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "MultiRegionClusterList",
-}, smithy.ShapeTypeList, 1)
-var _MultiRegionClusterList_member *smithy.Schema
-
-var MultiRegionClusterNotFoundFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "MultiRegionClusterNotFoundFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404},
-	&smithytraits.AWSQueryError{ErrorCode: "MultiRegionClusterNotFound",
-		StatusCode: 404})
-var MultiRegionClusterNotFoundFault_message *smithy.Schema
-
-var MultiRegionParameter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "MultiRegionParameter",
-}, smithy.ShapeTypeStructure, 7)
-var MultiRegionParameter_Name *smithy.Schema
-
-var MultiRegionParameter_Value *smithy.Schema
-
-var MultiRegionParameter_Description *smithy.Schema
-
-var MultiRegionParameter_Source *smithy.Schema
-
-var MultiRegionParameter_DataType *smithy.Schema
-
-var MultiRegionParameter_AllowedValues *smithy.Schema
-
-var MultiRegionParameter_MinimumEngineVersion *smithy.Schema
-
-var MultiRegionParameterGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "MultiRegionParameterGroup",
-}, smithy.ShapeTypeStructure, 4)
-var MultiRegionParameterGroup_Name *smithy.Schema
-
-var MultiRegionParameterGroup_Family *smithy.Schema
-
-var MultiRegionParameterGroup_Description *smithy.Schema
-
-var MultiRegionParameterGroup_ARN *smithy.Schema
-
-var _MultiRegionParameterGroupList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "MultiRegionParameterGroupList",
-}, smithy.ShapeTypeList, 1)
-var _MultiRegionParameterGroupList_member *smithy.Schema
-
-var MultiRegionParameterGroupNotFoundFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "MultiRegionParameterGroupNotFoundFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404},
-	&smithytraits.AWSQueryError{ErrorCode: "MultiRegionParameterGroupNotFoundFault",
-		StatusCode: 404})
-var MultiRegionParameterGroupNotFoundFault_message *smithy.Schema
-
-var _MultiRegionParametersList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "MultiRegionParametersList",
-}, smithy.ShapeTypeList, 1)
-var _MultiRegionParametersList_member *smithy.Schema
-
-var NetworkType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "NetworkType",
-}, smithy.ShapeTypeEnum, 3)
-var NetworkType_IPV4 *smithy.Schema
-
-var NetworkType_IPV6 *smithy.Schema
-
-var NetworkType_DUAL_STACK *smithy.Schema
-
-var _NetworkTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "NetworkTypeList",
-}, smithy.ShapeTypeList, 1)
-var _NetworkTypeList_member *smithy.Schema
-
-var Node = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "Node",
-}, smithy.ShapeTypeStructure, 5)
-var Node_Name *smithy.Schema
-
-var Node_Status *smithy.Schema
-
-var Node_AvailabilityZone *smithy.Schema
-
-var Node_CreateTime *smithy.Schema
-
-var Node_Endpoint *smithy.Schema
-
-var _NodeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "NodeList",
-}, smithy.ShapeTypeList, 1)
-var _NodeList_member *smithy.Schema
-
-var NodeQuotaForClusterExceededFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "NodeQuotaForClusterExceededFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "NodeQuotaForClusterExceeded",
-		StatusCode: 400})
-var NodeQuotaForClusterExceededFault_message *smithy.Schema
-
-var NodeQuotaForCustomerExceededFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "NodeQuotaForCustomerExceededFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "NodeQuotaForCustomerExceeded",
-		StatusCode: 400})
-var NodeQuotaForCustomerExceededFault_message *smithy.Schema
-
-var _NodeTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "NodeTypeList",
-}, smithy.ShapeTypeList, 1)
-var _NodeTypeList_member *smithy.Schema
-
-var NoOperationFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "NoOperationFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "NoOperationFault",
-		StatusCode: 400})
-var NoOperationFault_message *smithy.Schema
-
-var Parameter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "Parameter",
-}, smithy.ShapeTypeStructure, 6)
-var Parameter_Name *smithy.Schema
-
-var Parameter_Value *smithy.Schema
-
-var Parameter_Description *smithy.Schema
-
-var Parameter_DataType *smithy.Schema
-
-var Parameter_AllowedValues *smithy.Schema
-
-var Parameter_MinimumEngineVersion *smithy.Schema
-
-var ParameterGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ParameterGroup",
-}, smithy.ShapeTypeStructure, 4)
-var ParameterGroup_Name *smithy.Schema
-
-var ParameterGroup_Family *smithy.Schema
-
-var ParameterGroup_Description *smithy.Schema
-
-var ParameterGroup_ARN *smithy.Schema
-
-var ParameterGroupAlreadyExistsFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ParameterGroupAlreadyExistsFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "ParameterGroupAlreadyExists",
-		StatusCode: 400})
-var ParameterGroupAlreadyExistsFault_message *smithy.Schema
-
-var _ParameterGroupList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ParameterGroupList",
-}, smithy.ShapeTypeList, 1)
-var _ParameterGroupList_member *smithy.Schema
-
-var ParameterGroupNotFoundFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ParameterGroupNotFoundFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404},
-	&smithytraits.AWSQueryError{ErrorCode: "ParameterGroupNotFound",
-		StatusCode: 404})
-var ParameterGroupNotFoundFault_message *smithy.Schema
-
-var ParameterGroupQuotaExceededFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ParameterGroupQuotaExceededFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "ParameterGroupQuotaExceeded",
-		StatusCode: 400})
-var ParameterGroupQuotaExceededFault_message *smithy.Schema
-
-var _ParameterNameList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ParameterNameList",
-}, smithy.ShapeTypeList, 1)
-var _ParameterNameList_member *smithy.Schema
-
-var ParameterNameValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ParameterNameValue",
-}, smithy.ShapeTypeStructure, 2)
-var ParameterNameValue_ParameterName *smithy.Schema
-
-var ParameterNameValue_ParameterValue *smithy.Schema
-
-var _ParameterNameValueList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ParameterNameValueList",
-}, smithy.ShapeTypeList, 1)
-var _ParameterNameValueList_member *smithy.Schema
-
-var _ParametersList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ParametersList",
-}, smithy.ShapeTypeList, 1)
-var _ParametersList_member *smithy.Schema
-
-var _PasswordListInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "PasswordListInput",
-}, smithy.ShapeTypeList, 1)
-var _PasswordListInput_member *smithy.Schema
-
-var PendingModifiedServiceUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "PendingModifiedServiceUpdate",
-}, smithy.ShapeTypeStructure, 2)
-var PendingModifiedServiceUpdate_ServiceUpdateName *smithy.Schema
-
-var PendingModifiedServiceUpdate_Status *smithy.Schema
-
-var _PendingModifiedServiceUpdateList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "PendingModifiedServiceUpdateList",
-}, smithy.ShapeTypeList, 1)
-var _PendingModifiedServiceUpdateList_member *smithy.Schema
-
-var RecurringCharge = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "RecurringCharge",
-}, smithy.ShapeTypeStructure, 2)
-var RecurringCharge_RecurringChargeAmount *smithy.Schema
-
-var RecurringCharge_RecurringChargeFrequency *smithy.Schema
-
-var _RecurringChargeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "RecurringChargeList",
-}, smithy.ShapeTypeList, 1)
-var _RecurringChargeList_member *smithy.Schema
-
-var RegionalCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "RegionalCluster",
-}, smithy.ShapeTypeStructure, 4)
-var RegionalCluster_ClusterName *smithy.Schema
-
-var RegionalCluster_Region *smithy.Schema
-
-var RegionalCluster_Status *smithy.Schema
-
-var RegionalCluster_ARN *smithy.Schema
-
-var _RegionalClusterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "RegionalClusterList",
-}, smithy.ShapeTypeList, 1)
-var _RegionalClusterList_member *smithy.Schema
-
-var ReplicaConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ReplicaConfigurationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ReplicaConfigurationRequest_ReplicaCount *smithy.Schema
-
-var ReservedNode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ReservedNode",
-}, smithy.ShapeTypeStructure, 11)
-var ReservedNode_ReservationId *smithy.Schema
-
-var ReservedNode_ReservedNodesOfferingId *smithy.Schema
-
-var ReservedNode_NodeType *smithy.Schema
-
-var ReservedNode_StartTime *smithy.Schema
-
-var ReservedNode_Duration *smithy.Schema
-
-var ReservedNode_FixedPrice *smithy.Schema
-
-var ReservedNode_NodeCount *smithy.Schema
-
-var ReservedNode_OfferingType *smithy.Schema
-
-var ReservedNode_State *smithy.Schema
-
-var ReservedNode_RecurringCharges *smithy.Schema
-
-var ReservedNode_ARN *smithy.Schema
-
-var ReservedNodeAlreadyExistsFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ReservedNodeAlreadyExistsFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404},
-	&smithytraits.AWSQueryError{ErrorCode: "ReservedNodeAlreadyExists",
-		StatusCode: 404})
-var ReservedNodeAlreadyExistsFault_message *smithy.Schema
-
-var _ReservedNodeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ReservedNodeList",
-}, smithy.ShapeTypeList, 1)
-var _ReservedNodeList_member *smithy.Schema
-
-var ReservedNodeNotFoundFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ReservedNodeNotFoundFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404},
-	&smithytraits.AWSQueryError{ErrorCode: "ReservedNodeNotFound",
-		StatusCode: 404})
-var ReservedNodeNotFoundFault_message *smithy.Schema
-
-var ReservedNodeQuotaExceededFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ReservedNodeQuotaExceededFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "ReservedNodeQuotaExceeded",
-		StatusCode: 400})
-var ReservedNodeQuotaExceededFault_message *smithy.Schema
-
-var ReservedNodesOffering = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ReservedNodesOffering",
-}, smithy.ShapeTypeStructure, 6)
-var ReservedNodesOffering_ReservedNodesOfferingId *smithy.Schema
-
-var ReservedNodesOffering_NodeType *smithy.Schema
-
-var ReservedNodesOffering_Duration *smithy.Schema
-
-var ReservedNodesOffering_FixedPrice *smithy.Schema
-
-var ReservedNodesOffering_OfferingType *smithy.Schema
-
-var ReservedNodesOffering_RecurringCharges *smithy.Schema
-
-var _ReservedNodesOfferingList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ReservedNodesOfferingList",
-}, smithy.ShapeTypeList, 1)
-var _ReservedNodesOfferingList_member *smithy.Schema
-
-var ReservedNodesOfferingNotFoundFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ReservedNodesOfferingNotFoundFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404},
-	&smithytraits.AWSQueryError{ErrorCode: "ReservedNodesOfferingNotFound",
-		StatusCode: 404})
-var ReservedNodesOfferingNotFoundFault_message *smithy.Schema
-
-var ReshardingStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ReshardingStatus",
-}, smithy.ShapeTypeStructure, 1)
-var ReshardingStatus_SlotMigration *smithy.Schema
-
-var _SecurityGroupIdsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "SecurityGroupIdsList",
-}, smithy.ShapeTypeList, 1)
-var _SecurityGroupIdsList_member *smithy.Schema
-
-var SecurityGroupMembership = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "SecurityGroupMembership",
-}, smithy.ShapeTypeStructure, 2)
-var SecurityGroupMembership_SecurityGroupId *smithy.Schema
-
-var SecurityGroupMembership_Status *smithy.Schema
-
-var _SecurityGroupMembershipList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "SecurityGroupMembershipList",
-}, smithy.ShapeTypeList, 1)
-var _SecurityGroupMembershipList_member *smithy.Schema
-
-var ServiceLinkedRoleNotFoundFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ServiceLinkedRoleNotFoundFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "ServiceLinkedRoleNotFoundFault",
-		StatusCode: 400})
-var ServiceLinkedRoleNotFoundFault_message *smithy.Schema
-
-var ServiceUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ServiceUpdate",
-}, smithy.ShapeTypeStructure, 9)
-var ServiceUpdate_ClusterName *smithy.Schema
-
-var ServiceUpdate_ServiceUpdateName *smithy.Schema
-
-var ServiceUpdate_ReleaseDate *smithy.Schema
-
-var ServiceUpdate_Description *smithy.Schema
-
-var ServiceUpdate_Status *smithy.Schema
-
-var ServiceUpdate_Type *smithy.Schema
-
-var ServiceUpdate_Engine *smithy.Schema
-
-var ServiceUpdate_NodesUpdated *smithy.Schema
-
-var ServiceUpdate_AutoUpdateStartDate *smithy.Schema
-
-var _ServiceUpdateList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ServiceUpdateList",
-}, smithy.ShapeTypeList, 1)
-var _ServiceUpdateList_member *smithy.Schema
-
-var ServiceUpdateNotFoundFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ServiceUpdateNotFoundFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404},
-	&smithytraits.AWSQueryError{ErrorCode: "ServiceUpdateNotFoundFault",
-		StatusCode: 404})
-var ServiceUpdateNotFoundFault_message *smithy.Schema
-
-var ServiceUpdateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ServiceUpdateRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ServiceUpdateRequest_ServiceUpdateNameToApply *smithy.Schema
-
-var ServiceUpdateStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ServiceUpdateStatus",
-}, smithy.ShapeTypeEnum, 4)
-var ServiceUpdateStatus_NOT_APPLIED *smithy.Schema
-
-var ServiceUpdateStatus_IN_PROGRESS *smithy.Schema
-
-var ServiceUpdateStatus_COMPLETE *smithy.Schema
-
-var ServiceUpdateStatus_SCHEDULED *smithy.Schema
-
-var _ServiceUpdateStatusList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ServiceUpdateStatusList",
-}, smithy.ShapeTypeList, 1)
-var _ServiceUpdateStatusList_member *smithy.Schema
-
-var ServiceUpdateType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ServiceUpdateType",
-}, smithy.ShapeTypeEnum, 1)
-var ServiceUpdateType_SECURITY_UPDATE *smithy.Schema
-
-var Shard = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "Shard",
-}, smithy.ShapeTypeStructure, 5)
-var Shard_Name *smithy.Schema
-
-var Shard_Status *smithy.Schema
-
-var Shard_Slots *smithy.Schema
-
-var Shard_Nodes *smithy.Schema
-
-var Shard_NumberOfNodes *smithy.Schema
-
-var ShardConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ShardConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var ShardConfiguration_Slots *smithy.Schema
-
-var ShardConfiguration_ReplicaCount *smithy.Schema
-
-var ShardConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ShardConfigurationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ShardConfigurationRequest_ShardCount *smithy.Schema
-
-var ShardDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ShardDetail",
-}, smithy.ShapeTypeStructure, 4)
-var ShardDetail_Name *smithy.Schema
-
-var ShardDetail_Configuration *smithy.Schema
-
-var ShardDetail_Size *smithy.Schema
-
-var ShardDetail_SnapshotCreationTime *smithy.Schema
-
-var _ShardDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ShardDetails",
-}, smithy.ShapeTypeList, 1)
-var _ShardDetails_member *smithy.Schema
-
-var _ShardList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ShardList",
-}, smithy.ShapeTypeList, 1)
-var _ShardList_member *smithy.Schema
-
-var ShardNotFoundFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ShardNotFoundFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404},
-	&smithytraits.AWSQueryError{ErrorCode: "ShardNotFoundFault",
-		StatusCode: 404})
-var ShardNotFoundFault_message *smithy.Schema
-
-var ShardsPerClusterQuotaExceededFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ShardsPerClusterQuotaExceededFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "ShardsPerClusterQuotaExceeded",
-		StatusCode: 400})
-var ShardsPerClusterQuotaExceededFault_message *smithy.Schema
-
-var SlotMigration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "SlotMigration",
-}, smithy.ShapeTypeStructure, 1)
-var SlotMigration_ProgressPercentage *smithy.Schema
-
-var Snapshot = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "Snapshot",
-}, smithy.ShapeTypeStructure, 7)
-var Snapshot_Name *smithy.Schema
-
-var Snapshot_Status *smithy.Schema
-
-var Snapshot_Source *smithy.Schema
-
-var Snapshot_KmsKeyId *smithy.Schema
-
-var Snapshot_ARN *smithy.Schema
-
-var Snapshot_ClusterConfiguration *smithy.Schema
-
-var Snapshot_DataTiering *smithy.Schema
-
-var SnapshotAlreadyExistsFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "SnapshotAlreadyExistsFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "SnapshotAlreadyExistsFault",
-		StatusCode: 400})
-var SnapshotAlreadyExistsFault_message *smithy.Schema
-
-var _SnapshotArnsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "SnapshotArnsList",
-}, smithy.ShapeTypeList, 1)
-var _SnapshotArnsList_member *smithy.Schema
-
-var _SnapshotList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "SnapshotList",
-}, smithy.ShapeTypeList, 1)
-var _SnapshotList_member *smithy.Schema
-
-var SnapshotNotFoundFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "SnapshotNotFoundFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404},
-	&smithytraits.AWSQueryError{ErrorCode: "SnapshotNotFoundFault",
-		StatusCode: 404})
-var SnapshotNotFoundFault_message *smithy.Schema
-
-var SnapshotQuotaExceededFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "SnapshotQuotaExceededFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "SnapshotQuotaExceededFault",
-		StatusCode: 400})
-var SnapshotQuotaExceededFault_message *smithy.Schema
-
-var SourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "SourceType",
-}, smithy.ShapeTypeEnum, 6)
-var SourceType_node *smithy.Schema
-
-var SourceType_parameter_group *smithy.Schema
-
-var SourceType_subnet_group *smithy.Schema
-
-var SourceType_cluster *smithy.Schema
-
-var SourceType_user *smithy.Schema
-
-var SourceType_acl *smithy.Schema
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var Subnet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "Subnet",
-}, smithy.ShapeTypeStructure, 3)
-var Subnet_Identifier *smithy.Schema
-
-var Subnet_AvailabilityZone *smithy.Schema
-
-var Subnet_SupportedNetworkTypes *smithy.Schema
-
-var SubnetGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "SubnetGroup",
-}, smithy.ShapeTypeStructure, 6)
-var SubnetGroup_Name *smithy.Schema
-
-var SubnetGroup_Description *smithy.Schema
-
-var SubnetGroup_VpcId *smithy.Schema
-
-var SubnetGroup_Subnets *smithy.Schema
-
-var SubnetGroup_ARN *smithy.Schema
-
-var SubnetGroup_SupportedNetworkTypes *smithy.Schema
-
-var SubnetGroupAlreadyExistsFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "SubnetGroupAlreadyExistsFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "SubnetGroupAlreadyExists",
-		StatusCode: 400})
-var SubnetGroupAlreadyExistsFault_message *smithy.Schema
-
-var SubnetGroupInUseFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "SubnetGroupInUseFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "SubnetGroupInUse",
-		StatusCode: 400})
-var SubnetGroupInUseFault_message *smithy.Schema
-
-var _SubnetGroupList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "SubnetGroupList",
-}, smithy.ShapeTypeList, 1)
-var _SubnetGroupList_member *smithy.Schema
-
-var SubnetGroupNotFoundFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "SubnetGroupNotFoundFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404},
-	&smithytraits.AWSQueryError{ErrorCode: "SubnetGroupNotFoundFault",
-		StatusCode: 404})
-var SubnetGroupNotFoundFault_message *smithy.Schema
-
-var SubnetGroupQuotaExceededFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "SubnetGroupQuotaExceededFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "SubnetGroupQuotaExceeded",
-		StatusCode: 400})
-var SubnetGroupQuotaExceededFault_message *smithy.Schema
-
-var _SubnetIdentifierList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "SubnetIdentifierList",
-}, smithy.ShapeTypeList, 1)
-var _SubnetIdentifierList_member *smithy.Schema
-
-var SubnetInUse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "SubnetInUse",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "SubnetInUse",
-		StatusCode: 400})
-var SubnetInUse_message *smithy.Schema
-
-var _SubnetList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "SubnetList",
-}, smithy.ShapeTypeList, 1)
-var _SubnetList_member *smithy.Schema
-
-var SubnetNotAllowedFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "SubnetNotAllowedFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "SubnetNotAllowedFault",
-		StatusCode: 400})
-var SubnetNotAllowedFault_message *smithy.Schema
-
-var SubnetQuotaExceededFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "SubnetQuotaExceededFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "SubnetQuotaExceededFault",
-		StatusCode: 400})
-var SubnetQuotaExceededFault_message *smithy.Schema
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var TagNotFoundFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "TagNotFoundFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404},
-	&smithytraits.AWSQueryError{ErrorCode: "TagNotFound",
-		StatusCode: 404})
-var TagNotFoundFault_message *smithy.Schema
-
-var TagQuotaPerResourceExceeded = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "TagQuotaPerResourceExceeded",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "TagQuotaPerResourceExceeded",
-		StatusCode: 400})
-var TagQuotaPerResourceExceeded_message *smithy.Schema
-
-var _TargetBucket = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "TargetBucket",
-}, smithy.ShapeTypeString, 0)
-
-var TestFailoverNotAvailableFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "TestFailoverNotAvailableFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "TestFailoverNotAvailableFault",
-		StatusCode: 400})
-var TestFailoverNotAvailableFault_message *smithy.Schema
-
-var _TStamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "TStamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var UnprocessedCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "UnprocessedCluster",
-}, smithy.ShapeTypeStructure, 3)
-var UnprocessedCluster_ClusterName *smithy.Schema
-
-var UnprocessedCluster_ErrorType *smithy.Schema
-
-var UnprocessedCluster_ErrorMessage *smithy.Schema
-
-var _UnprocessedClusterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "UnprocessedClusterList",
-}, smithy.ShapeTypeList, 1)
-var _UnprocessedClusterList_member *smithy.Schema
-
-var UpdateStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "UpdateStrategy",
-}, smithy.ShapeTypeEnum, 2)
-var UpdateStrategy_COORDINATED *smithy.Schema
-
-var UpdateStrategy_UNCOORDINATED *smithy.Schema
-
-var User = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "User",
-}, smithy.ShapeTypeStructure, 7)
-var User_Name *smithy.Schema
-
-var User_Status *smithy.Schema
-
-var User_AccessString *smithy.Schema
-
-var User_ACLNames *smithy.Schema
-
-var User_MinimumEngineVersion *smithy.Schema
-
-var User_Authentication *smithy.Schema
-
-var User_ARN *smithy.Schema
-
-var UserAlreadyExistsFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "UserAlreadyExistsFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "UserAlreadyExists",
-		StatusCode: 400})
-var UserAlreadyExistsFault_message *smithy.Schema
-
-var _UserList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "UserList",
-}, smithy.ShapeTypeList, 1)
-var _UserList_member *smithy.Schema
-
-var _UserName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "UserName",
-}, smithy.ShapeTypeString, 0)
-
-var _UserNameList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "UserNameList",
-}, smithy.ShapeTypeList, 1)
-var _UserNameList_member *smithy.Schema
-
-var _UserNameListInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "UserNameListInput",
-}, smithy.ShapeTypeList, 1)
-var _UserNameListInput_member *smithy.Schema
-
-var UserNotFoundFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "UserNotFoundFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404},
-	&smithytraits.AWSQueryError{ErrorCode: "UserNotFound",
-		StatusCode: 404})
-var UserNotFoundFault_message *smithy.Schema
-
-var UserQuotaExceededFault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "UserQuotaExceededFault",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400},
-	&smithytraits.AWSQueryError{ErrorCode: "UserQuotaExceeded",
-		StatusCode: 400})
-var UserQuotaExceededFault_message *smithy.Schema
-
-var BatchUpdateClusterRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "BatchUpdateClusterRequest",
-}, smithy.ShapeTypeStructure, 2)
-var BatchUpdateClusterRequest_ClusterNames *smithy.Schema
-
-var BatchUpdateClusterRequest_ServiceUpdate *smithy.Schema
-
-var BatchUpdateClusterResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "BatchUpdateClusterResponse",
-}, smithy.ShapeTypeStructure, 2)
-var BatchUpdateClusterResponse_ProcessedClusters *smithy.Schema
-
-var BatchUpdateClusterResponse_UnprocessedClusters *smithy.Schema
-
-var CopySnapshotRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "CopySnapshotRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CopySnapshotRequest_SourceSnapshotName *smithy.Schema
-
-var CopySnapshotRequest_TargetSnapshotName *smithy.Schema
-
-var CopySnapshotRequest_TargetBucket *smithy.Schema
-
-var CopySnapshotRequest_KmsKeyId *smithy.Schema
-
-var CopySnapshotRequest_Tags *smithy.Schema
-
-var CopySnapshotResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "CopySnapshotResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CopySnapshotResponse_Snapshot *smithy.Schema
-
-var CreateACLRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "CreateACLRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateACLRequest_ACLName *smithy.Schema
-
-var CreateACLRequest_UserNames *smithy.Schema
-
-var CreateACLRequest_Tags *smithy.Schema
-
-var CreateACLResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "CreateACLResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateACLResponse_ACL *smithy.Schema
-
-var CreateClusterRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "CreateClusterRequest",
-}, smithy.ShapeTypeStructure, 26)
-var CreateClusterRequest_ClusterName *smithy.Schema
-
-var CreateClusterRequest_NodeType *smithy.Schema
-
-var CreateClusterRequest_MultiRegionClusterName *smithy.Schema
-
-var CreateClusterRequest_ParameterGroupName *smithy.Schema
-
-var CreateClusterRequest_Description *smithy.Schema
-
-var CreateClusterRequest_NumShards *smithy.Schema
-
-var CreateClusterRequest_NumReplicasPerShard *smithy.Schema
-
-var CreateClusterRequest_SubnetGroupName *smithy.Schema
-
-var CreateClusterRequest_SecurityGroupIds *smithy.Schema
-
-var CreateClusterRequest_MaintenanceWindow *smithy.Schema
-
-var CreateClusterRequest_Port *smithy.Schema
-
-var CreateClusterRequest_SnsTopicArn *smithy.Schema
-
-var CreateClusterRequest_TLSEnabled *smithy.Schema
-
-var CreateClusterRequest_KmsKeyId *smithy.Schema
-
-var CreateClusterRequest_SnapshotArns *smithy.Schema
-
-var CreateClusterRequest_SnapshotName *smithy.Schema
-
-var CreateClusterRequest_SnapshotRetentionLimit *smithy.Schema
-
-var CreateClusterRequest_Tags *smithy.Schema
-
-var CreateClusterRequest_SnapshotWindow *smithy.Schema
-
-var CreateClusterRequest_ACLName *smithy.Schema
-
-var CreateClusterRequest_Engine *smithy.Schema
-
-var CreateClusterRequest_EngineVersion *smithy.Schema
-
-var CreateClusterRequest_AutoMinorVersionUpgrade *smithy.Schema
-
-var CreateClusterRequest_DataTiering *smithy.Schema
-
-var CreateClusterRequest_NetworkType *smithy.Schema
-
-var CreateClusterRequest_IpDiscovery *smithy.Schema
-
-var CreateClusterResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "CreateClusterResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateClusterResponse_Cluster *smithy.Schema
-
-var CreateMultiRegionClusterRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "CreateMultiRegionClusterRequest",
-}, smithy.ShapeTypeStructure, 9)
-var CreateMultiRegionClusterRequest_MultiRegionClusterNameSuffix *smithy.Schema
-
-var CreateMultiRegionClusterRequest_Description *smithy.Schema
-
-var CreateMultiRegionClusterRequest_Engine *smithy.Schema
-
-var CreateMultiRegionClusterRequest_EngineVersion *smithy.Schema
-
-var CreateMultiRegionClusterRequest_NodeType *smithy.Schema
-
-var CreateMultiRegionClusterRequest_MultiRegionParameterGroupName *smithy.Schema
-
-var CreateMultiRegionClusterRequest_NumShards *smithy.Schema
-
-var CreateMultiRegionClusterRequest_TLSEnabled *smithy.Schema
-
-var CreateMultiRegionClusterRequest_Tags *smithy.Schema
-
-var CreateMultiRegionClusterResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "CreateMultiRegionClusterResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateMultiRegionClusterResponse_MultiRegionCluster *smithy.Schema
-
-var CreateParameterGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "CreateParameterGroupRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateParameterGroupRequest_ParameterGroupName *smithy.Schema
-
-var CreateParameterGroupRequest_Family *smithy.Schema
-
-var CreateParameterGroupRequest_Description *smithy.Schema
-
-var CreateParameterGroupRequest_Tags *smithy.Schema
-
-var CreateParameterGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "CreateParameterGroupResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateParameterGroupResponse_ParameterGroup *smithy.Schema
-
-var CreateSnapshotRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "CreateSnapshotRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateSnapshotRequest_ClusterName *smithy.Schema
-
-var CreateSnapshotRequest_SnapshotName *smithy.Schema
-
-var CreateSnapshotRequest_KmsKeyId *smithy.Schema
-
-var CreateSnapshotRequest_Tags *smithy.Schema
-
-var CreateSnapshotResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "CreateSnapshotResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateSnapshotResponse_Snapshot *smithy.Schema
-
-var CreateSubnetGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "CreateSubnetGroupRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateSubnetGroupRequest_SubnetGroupName *smithy.Schema
-
-var CreateSubnetGroupRequest_Description *smithy.Schema
-
-var CreateSubnetGroupRequest_SubnetIds *smithy.Schema
-
-var CreateSubnetGroupRequest_Tags *smithy.Schema
-
-var CreateSubnetGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "CreateSubnetGroupResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateSubnetGroupResponse_SubnetGroup *smithy.Schema
-
-var CreateUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "CreateUserRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateUserRequest_UserName *smithy.Schema
-
-var CreateUserRequest_AuthenticationMode *smithy.Schema
-
-var CreateUserRequest_AccessString *smithy.Schema
-
-var CreateUserRequest_Tags *smithy.Schema
-
-var CreateUserResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "CreateUserResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateUserResponse_User *smithy.Schema
-
-var DeleteACLRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DeleteACLRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteACLRequest_ACLName *smithy.Schema
-
-var DeleteACLResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DeleteACLResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteACLResponse_ACL *smithy.Schema
-
-var DeleteClusterRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DeleteClusterRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteClusterRequest_ClusterName *smithy.Schema
-
-var DeleteClusterRequest_MultiRegionClusterName *smithy.Schema
-
-var DeleteClusterRequest_FinalSnapshotName *smithy.Schema
-
-var DeleteClusterResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DeleteClusterResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteClusterResponse_Cluster *smithy.Schema
-
-var DeleteMultiRegionClusterRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DeleteMultiRegionClusterRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteMultiRegionClusterRequest_MultiRegionClusterName *smithy.Schema
-
-var DeleteMultiRegionClusterResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DeleteMultiRegionClusterResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteMultiRegionClusterResponse_MultiRegionCluster *smithy.Schema
-
-var DeleteParameterGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DeleteParameterGroupRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteParameterGroupRequest_ParameterGroupName *smithy.Schema
-
-var DeleteParameterGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DeleteParameterGroupResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteParameterGroupResponse_ParameterGroup *smithy.Schema
-
-var DeleteSnapshotRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DeleteSnapshotRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteSnapshotRequest_SnapshotName *smithy.Schema
-
-var DeleteSnapshotResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DeleteSnapshotResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteSnapshotResponse_Snapshot *smithy.Schema
-
-var DeleteSubnetGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DeleteSubnetGroupRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteSubnetGroupRequest_SubnetGroupName *smithy.Schema
-
-var DeleteSubnetGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DeleteSubnetGroupResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteSubnetGroupResponse_SubnetGroup *smithy.Schema
-
-var DeleteUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DeleteUserRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteUserRequest_UserName *smithy.Schema
-
-var DeleteUserResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DeleteUserResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteUserResponse_User *smithy.Schema
-
-var DescribeACLsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeACLsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeACLsRequest_ACLName *smithy.Schema
-
-var DescribeACLsRequest_MaxResults *smithy.Schema
-
-var DescribeACLsRequest_NextToken *smithy.Schema
-
-var DescribeACLsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeACLsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeACLsResponse_ACLs *smithy.Schema
-
-var DescribeACLsResponse_NextToken *smithy.Schema
-
-var DescribeClustersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeClustersRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeClustersRequest_ClusterName *smithy.Schema
-
-var DescribeClustersRequest_MaxResults *smithy.Schema
-
-var DescribeClustersRequest_NextToken *smithy.Schema
-
-var DescribeClustersRequest_ShowShardDetails *smithy.Schema
-
-var DescribeClustersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeClustersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeClustersResponse_NextToken *smithy.Schema
-
-var DescribeClustersResponse_Clusters *smithy.Schema
-
-var DescribeEngineVersionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeEngineVersionsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var DescribeEngineVersionsRequest_Engine *smithy.Schema
-
-var DescribeEngineVersionsRequest_EngineVersion *smithy.Schema
-
-var DescribeEngineVersionsRequest_ParameterGroupFamily *smithy.Schema
-
-var DescribeEngineVersionsRequest_MaxResults *smithy.Schema
-
-var DescribeEngineVersionsRequest_NextToken *smithy.Schema
-
-var DescribeEngineVersionsRequest_DefaultOnly *smithy.Schema
-
-var DescribeEngineVersionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeEngineVersionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeEngineVersionsResponse_NextToken *smithy.Schema
-
-var DescribeEngineVersionsResponse_EngineVersions *smithy.Schema
-
-var DescribeEventsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeEventsRequest",
-}, smithy.ShapeTypeStructure, 7)
-var DescribeEventsRequest_SourceName *smithy.Schema
-
-var DescribeEventsRequest_SourceType *smithy.Schema
-
-var DescribeEventsRequest_StartTime *smithy.Schema
-
-var DescribeEventsRequest_EndTime *smithy.Schema
-
-var DescribeEventsRequest_Duration *smithy.Schema
-
-var DescribeEventsRequest_MaxResults *smithy.Schema
-
-var DescribeEventsRequest_NextToken *smithy.Schema
-
-var DescribeEventsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeEventsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeEventsResponse_NextToken *smithy.Schema
-
-var DescribeEventsResponse_Events *smithy.Schema
-
-var DescribeMultiRegionClustersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeMultiRegionClustersRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeMultiRegionClustersRequest_MultiRegionClusterName *smithy.Schema
-
-var DescribeMultiRegionClustersRequest_MaxResults *smithy.Schema
-
-var DescribeMultiRegionClustersRequest_NextToken *smithy.Schema
-
-var DescribeMultiRegionClustersRequest_ShowClusterDetails *smithy.Schema
-
-var DescribeMultiRegionClustersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeMultiRegionClustersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeMultiRegionClustersResponse_NextToken *smithy.Schema
-
-var DescribeMultiRegionClustersResponse_MultiRegionClusters *smithy.Schema
-
-var DescribeMultiRegionParameterGroupsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeMultiRegionParameterGroupsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeMultiRegionParameterGroupsRequest_MultiRegionParameterGroupName *smithy.Schema
-
-var DescribeMultiRegionParameterGroupsRequest_MaxResults *smithy.Schema
-
-var DescribeMultiRegionParameterGroupsRequest_NextToken *smithy.Schema
-
-var DescribeMultiRegionParameterGroupsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeMultiRegionParameterGroupsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeMultiRegionParameterGroupsResponse_NextToken *smithy.Schema
-
-var DescribeMultiRegionParameterGroupsResponse_MultiRegionParameterGroups *smithy.Schema
-
-var DescribeMultiRegionParametersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeMultiRegionParametersRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeMultiRegionParametersRequest_MultiRegionParameterGroupName *smithy.Schema
-
-var DescribeMultiRegionParametersRequest_Source *smithy.Schema
-
-var DescribeMultiRegionParametersRequest_MaxResults *smithy.Schema
-
-var DescribeMultiRegionParametersRequest_NextToken *smithy.Schema
-
-var DescribeMultiRegionParametersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeMultiRegionParametersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeMultiRegionParametersResponse_NextToken *smithy.Schema
-
-var DescribeMultiRegionParametersResponse_MultiRegionParameters *smithy.Schema
-
-var DescribeParameterGroupsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeParameterGroupsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeParameterGroupsRequest_ParameterGroupName *smithy.Schema
-
-var DescribeParameterGroupsRequest_MaxResults *smithy.Schema
-
-var DescribeParameterGroupsRequest_NextToken *smithy.Schema
-
-var DescribeParameterGroupsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeParameterGroupsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeParameterGroupsResponse_NextToken *smithy.Schema
-
-var DescribeParameterGroupsResponse_ParameterGroups *smithy.Schema
-
-var DescribeParametersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeParametersRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeParametersRequest_ParameterGroupName *smithy.Schema
-
-var DescribeParametersRequest_MaxResults *smithy.Schema
-
-var DescribeParametersRequest_NextToken *smithy.Schema
-
-var DescribeParametersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeParametersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeParametersResponse_NextToken *smithy.Schema
-
-var DescribeParametersResponse_Parameters *smithy.Schema
-
-var DescribeReservedNodesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeReservedNodesRequest",
-}, smithy.ShapeTypeStructure, 7)
-var DescribeReservedNodesRequest_ReservationId *smithy.Schema
-
-var DescribeReservedNodesRequest_ReservedNodesOfferingId *smithy.Schema
-
-var DescribeReservedNodesRequest_NodeType *smithy.Schema
-
-var DescribeReservedNodesRequest_Duration *smithy.Schema
-
-var DescribeReservedNodesRequest_OfferingType *smithy.Schema
-
-var DescribeReservedNodesRequest_MaxResults *smithy.Schema
-
-var DescribeReservedNodesRequest_NextToken *smithy.Schema
-
-var DescribeReservedNodesOfferingsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeReservedNodesOfferingsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var DescribeReservedNodesOfferingsRequest_ReservedNodesOfferingId *smithy.Schema
-
-var DescribeReservedNodesOfferingsRequest_NodeType *smithy.Schema
-
-var DescribeReservedNodesOfferingsRequest_Duration *smithy.Schema
-
-var DescribeReservedNodesOfferingsRequest_OfferingType *smithy.Schema
-
-var DescribeReservedNodesOfferingsRequest_MaxResults *smithy.Schema
-
-var DescribeReservedNodesOfferingsRequest_NextToken *smithy.Schema
-
-var DescribeReservedNodesOfferingsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeReservedNodesOfferingsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeReservedNodesOfferingsResponse_NextToken *smithy.Schema
-
-var DescribeReservedNodesOfferingsResponse_ReservedNodesOfferings *smithy.Schema
-
-var DescribeReservedNodesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeReservedNodesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeReservedNodesResponse_NextToken *smithy.Schema
-
-var DescribeReservedNodesResponse_ReservedNodes *smithy.Schema
-
-var DescribeServiceUpdatesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeServiceUpdatesRequest",
-}, smithy.ShapeTypeStructure, 5)
-var DescribeServiceUpdatesRequest_ServiceUpdateName *smithy.Schema
-
-var DescribeServiceUpdatesRequest_ClusterNames *smithy.Schema
-
-var DescribeServiceUpdatesRequest_Status *smithy.Schema
-
-var DescribeServiceUpdatesRequest_MaxResults *smithy.Schema
-
-var DescribeServiceUpdatesRequest_NextToken *smithy.Schema
-
-var DescribeServiceUpdatesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeServiceUpdatesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeServiceUpdatesResponse_NextToken *smithy.Schema
-
-var DescribeServiceUpdatesResponse_ServiceUpdates *smithy.Schema
-
-var DescribeSnapshotsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeSnapshotsRequest",
-}, smithy.ShapeTypeStructure, 6)
-var DescribeSnapshotsRequest_ClusterName *smithy.Schema
-
-var DescribeSnapshotsRequest_SnapshotName *smithy.Schema
-
-var DescribeSnapshotsRequest_Source *smithy.Schema
-
-var DescribeSnapshotsRequest_NextToken *smithy.Schema
-
-var DescribeSnapshotsRequest_MaxResults *smithy.Schema
-
-var DescribeSnapshotsRequest_ShowDetail *smithy.Schema
-
-var DescribeSnapshotsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeSnapshotsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeSnapshotsResponse_NextToken *smithy.Schema
-
-var DescribeSnapshotsResponse_Snapshots *smithy.Schema
-
-var DescribeSubnetGroupsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeSubnetGroupsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeSubnetGroupsRequest_SubnetGroupName *smithy.Schema
-
-var DescribeSubnetGroupsRequest_MaxResults *smithy.Schema
-
-var DescribeSubnetGroupsRequest_NextToken *smithy.Schema
-
-var DescribeSubnetGroupsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeSubnetGroupsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeSubnetGroupsResponse_NextToken *smithy.Schema
-
-var DescribeSubnetGroupsResponse_SubnetGroups *smithy.Schema
-
-var DescribeUsersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeUsersRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeUsersRequest_UserName *smithy.Schema
-
-var DescribeUsersRequest_Filters *smithy.Schema
-
-var DescribeUsersRequest_MaxResults *smithy.Schema
-
-var DescribeUsersRequest_NextToken *smithy.Schema
-
-var DescribeUsersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "DescribeUsersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeUsersResponse_Users *smithy.Schema
-
-var DescribeUsersResponse_NextToken *smithy.Schema
-
-var FailoverShardRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "FailoverShardRequest",
-}, smithy.ShapeTypeStructure, 2)
-var FailoverShardRequest_ClusterName *smithy.Schema
-
-var FailoverShardRequest_ShardName *smithy.Schema
-
-var FailoverShardResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "FailoverShardResponse",
-}, smithy.ShapeTypeStructure, 1)
-var FailoverShardResponse_Cluster *smithy.Schema
-
-var ListAllowedMultiRegionClusterUpdatesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ListAllowedMultiRegionClusterUpdatesRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListAllowedMultiRegionClusterUpdatesRequest_MultiRegionClusterName *smithy.Schema
-
-var ListAllowedMultiRegionClusterUpdatesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ListAllowedMultiRegionClusterUpdatesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAllowedMultiRegionClusterUpdatesResponse_ScaleUpNodeTypes *smithy.Schema
-
-var ListAllowedMultiRegionClusterUpdatesResponse_ScaleDownNodeTypes *smithy.Schema
-
-var ListAllowedNodeTypeUpdatesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ListAllowedNodeTypeUpdatesRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListAllowedNodeTypeUpdatesRequest_ClusterName *smithy.Schema
-
-var ListAllowedNodeTypeUpdatesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ListAllowedNodeTypeUpdatesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAllowedNodeTypeUpdatesResponse_ScaleUpNodeTypes *smithy.Schema
-
-var ListAllowedNodeTypeUpdatesResponse_ScaleDownNodeTypes *smithy.Schema
-
-var ListTagsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ListTagsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsRequest_ResourceArn *smithy.Schema
-
-var ListTagsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ListTagsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsResponse_TagList *smithy.Schema
-
-var PurchaseReservedNodesOfferingRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "PurchaseReservedNodesOfferingRequest",
-}, smithy.ShapeTypeStructure, 4)
-var PurchaseReservedNodesOfferingRequest_ReservedNodesOfferingId *smithy.Schema
-
-var PurchaseReservedNodesOfferingRequest_ReservationId *smithy.Schema
-
-var PurchaseReservedNodesOfferingRequest_NodeCount *smithy.Schema
-
-var PurchaseReservedNodesOfferingRequest_Tags *smithy.Schema
-
-var PurchaseReservedNodesOfferingResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "PurchaseReservedNodesOfferingResponse",
-}, smithy.ShapeTypeStructure, 1)
-var PurchaseReservedNodesOfferingResponse_ReservedNode *smithy.Schema
-
-var ResetParameterGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ResetParameterGroupRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ResetParameterGroupRequest_ParameterGroupName *smithy.Schema
-
-var ResetParameterGroupRequest_AllParameters *smithy.Schema
-
-var ResetParameterGroupRequest_ParameterNames *smithy.Schema
-
-var ResetParameterGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "ResetParameterGroupResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ResetParameterGroupResponse_ParameterGroup *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceArn *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var TagResourceResponse_TagList *smithy.Schema
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceArn *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UntagResourceResponse_TagList *smithy.Schema
-
-var UpdateACLRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "UpdateACLRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateACLRequest_ACLName *smithy.Schema
-
-var UpdateACLRequest_UserNamesToAdd *smithy.Schema
-
-var UpdateACLRequest_UserNamesToRemove *smithy.Schema
-
-var UpdateACLResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "UpdateACLResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateACLResponse_ACL *smithy.Schema
-
-var UpdateClusterRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "UpdateClusterRequest",
-}, smithy.ShapeTypeStructure, 16)
-var UpdateClusterRequest_ClusterName *smithy.Schema
-
-var UpdateClusterRequest_Description *smithy.Schema
-
-var UpdateClusterRequest_SecurityGroupIds *smithy.Schema
-
-var UpdateClusterRequest_MaintenanceWindow *smithy.Schema
-
-var UpdateClusterRequest_SnsTopicArn *smithy.Schema
-
-var UpdateClusterRequest_SnsTopicStatus *smithy.Schema
-
-var UpdateClusterRequest_ParameterGroupName *smithy.Schema
-
-var UpdateClusterRequest_SnapshotWindow *smithy.Schema
-
-var UpdateClusterRequest_SnapshotRetentionLimit *smithy.Schema
-
-var UpdateClusterRequest_NodeType *smithy.Schema
-
-var UpdateClusterRequest_Engine *smithy.Schema
-
-var UpdateClusterRequest_EngineVersion *smithy.Schema
-
-var UpdateClusterRequest_ReplicaConfiguration *smithy.Schema
-
-var UpdateClusterRequest_ShardConfiguration *smithy.Schema
-
-var UpdateClusterRequest_ACLName *smithy.Schema
-
-var UpdateClusterRequest_IpDiscovery *smithy.Schema
-
-var UpdateClusterResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "UpdateClusterResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateClusterResponse_Cluster *smithy.Schema
-
-var UpdateMultiRegionClusterRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "UpdateMultiRegionClusterRequest",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateMultiRegionClusterRequest_MultiRegionClusterName *smithy.Schema
-
-var UpdateMultiRegionClusterRequest_NodeType *smithy.Schema
-
-var UpdateMultiRegionClusterRequest_Description *smithy.Schema
-
-var UpdateMultiRegionClusterRequest_EngineVersion *smithy.Schema
-
-var UpdateMultiRegionClusterRequest_ShardConfiguration *smithy.Schema
-
-var UpdateMultiRegionClusterRequest_MultiRegionParameterGroupName *smithy.Schema
-
-var UpdateMultiRegionClusterRequest_UpdateStrategy *smithy.Schema
-
-var UpdateMultiRegionClusterResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "UpdateMultiRegionClusterResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateMultiRegionClusterResponse_MultiRegionCluster *smithy.Schema
-
-var UpdateParameterGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "UpdateParameterGroupRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateParameterGroupRequest_ParameterGroupName *smithy.Schema
-
-var UpdateParameterGroupRequest_ParameterNameValues *smithy.Schema
-
-var UpdateParameterGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "UpdateParameterGroupResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateParameterGroupResponse_ParameterGroup *smithy.Schema
-
-var UpdateSubnetGroupRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "UpdateSubnetGroupRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateSubnetGroupRequest_SubnetGroupName *smithy.Schema
-
-var UpdateSubnetGroupRequest_Description *smithy.Schema
-
-var UpdateSubnetGroupRequest_SubnetIds *smithy.Schema
-
-var UpdateSubnetGroupResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "UpdateSubnetGroupResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateSubnetGroupResponse_SubnetGroup *smithy.Schema
-
-var UpdateUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "UpdateUserRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateUserRequest_UserName *smithy.Schema
-
-var UpdateUserRequest_AuthenticationMode *smithy.Schema
-
-var UpdateUserRequest_AccessString *smithy.Schema
-
-var UpdateUserResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.memorydb",
-	Name:      "UpdateUserResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateUserResponse_User *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	_UserNameList_member = _UserNameList.AddMember("member", _UserName)
-
-	ACLPendingChanges_UserNamesToRemove = ACLPendingChanges.AddMember("UserNamesToRemove", _UserNameList)
-
-	ACLPendingChanges_UserNamesToAdd = ACLPendingChanges.AddMember("UserNamesToAdd", _UserNameList)
-
-	_ACLClusterNameList_member = _ACLClusterNameList.AddMember("member", _String)
-
-	ACL_Name = ACL.AddMember("Name", _String)
-
-	ACL_Status = ACL.AddMember("Status", _String)
-
-	ACL_UserNames = ACL.AddMember("UserNames", _UserNameList)
-
-	ACL_MinimumEngineVersion = ACL.AddMember("MinimumEngineVersion", _String)
-
-	ACL_PendingChanges = ACL.AddMember("PendingChanges", ACLPendingChanges)
-
-	ACL_Clusters = ACL.AddMember("Clusters", _ACLClusterNameList)
-
-	ACL_ARN = ACL.AddMember("ARN", _String)
-
-	ACLAlreadyExistsFault_message = ACLAlreadyExistsFault.AddMember("message", _ExceptionMessage)
-
-	_ACLList_member = _ACLList.AddMember("member", ACL)
-
-	_ACLNameList_member = _ACLNameList.AddMember("member", _ACLName)
-
-	ACLNotFoundFault_message = ACLNotFoundFault.AddMember("message", _ExceptionMessage)
-
-	ACLQuotaExceededFault_message = ACLQuotaExceededFault.AddMember("message", _ExceptionMessage)
-
-	ACLsUpdateStatus_ACLToApply = ACLsUpdateStatus.AddMember("ACLToApply", _ACLName)
-
-	APICallRateForCustomerExceededFault_message = APICallRateForCustomerExceededFault.AddMember("message", _ExceptionMessage)
-
-	AuthenticationType_PASSWORD = AuthenticationType.AddMember("PASSWORD", smithyprelude.Unit)
-
-	AuthenticationType_NO_PASSWORD = AuthenticationType.AddMember("NO_PASSWORD", smithyprelude.Unit)
-
-	AuthenticationType_IAM = AuthenticationType.AddMember("IAM", smithyprelude.Unit)
-
-	Authentication_Type = Authentication.AddMember("Type", AuthenticationType)
-
-	Authentication_PasswordCount = Authentication.AddMember("PasswordCount", _IntegerOptional)
-
-	InputAuthenticationType_PASSWORD = InputAuthenticationType.AddMember("PASSWORD", smithyprelude.Unit)
-
-	InputAuthenticationType_IAM = InputAuthenticationType.AddMember("IAM", smithyprelude.Unit)
-
-	_PasswordListInput_member = _PasswordListInput.AddMember("member", _String)
-
-	AuthenticationMode_Type = AuthenticationMode.AddMember("Type", InputAuthenticationType)
-
-	AuthenticationMode_Passwords = AuthenticationMode.AddMember("Passwords", _PasswordListInput)
-
-	AvailabilityZone_Name = AvailabilityZone.AddMember("Name", _String)
-
-	AZStatus_SingleAZ = AZStatus.AddMember("SingleAZ", smithyprelude.Unit)
-
-	AZStatus_MultiAZ = AZStatus.AddMember("MultiAZ", smithyprelude.Unit)
-
-	SlotMigration_ProgressPercentage = SlotMigration.AddMember("ProgressPercentage", _Double)
-
-	ReshardingStatus_SlotMigration = ReshardingStatus.AddMember("SlotMigration", SlotMigration)
-
-	ServiceUpdateStatus_NOT_APPLIED = ServiceUpdateStatus.AddMember("NOT_APPLIED", smithyprelude.Unit)
-
-	ServiceUpdateStatus_IN_PROGRESS = ServiceUpdateStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	ServiceUpdateStatus_COMPLETE = ServiceUpdateStatus.AddMember("COMPLETE", smithyprelude.Unit)
-
-	ServiceUpdateStatus_SCHEDULED = ServiceUpdateStatus.AddMember("SCHEDULED", smithyprelude.Unit)
-
-	PendingModifiedServiceUpdate_ServiceUpdateName = PendingModifiedServiceUpdate.AddMember("ServiceUpdateName", _String)
-
-	PendingModifiedServiceUpdate_Status = PendingModifiedServiceUpdate.AddMember("Status", ServiceUpdateStatus)
-
-	_PendingModifiedServiceUpdateList_member = _PendingModifiedServiceUpdateList.AddMember("member", PendingModifiedServiceUpdate, &smithytraits.XMLName{Name: "PendingModifiedServiceUpdate"})
-
-	ClusterPendingUpdates_Resharding = ClusterPendingUpdates.AddMember("Resharding", ReshardingStatus)
-
-	ClusterPendingUpdates_ACLs = ClusterPendingUpdates.AddMember("ACLs", ACLsUpdateStatus)
-
-	ClusterPendingUpdates_ServiceUpdates = ClusterPendingUpdates.AddMember("ServiceUpdates", _PendingModifiedServiceUpdateList)
-
-	Endpoint_Address = Endpoint.AddMember("Address", _String)
-
-	Endpoint_Port = Endpoint.AddMember("Port", _Integer)
-
-	Node_Name = Node.AddMember("Name", _String)
-
-	Node_Status = Node.AddMember("Status", _String)
-
-	Node_AvailabilityZone = Node.AddMember("AvailabilityZone", _String)
-
-	Node_CreateTime = Node.AddMember("CreateTime", _TStamp)
-
-	Node_Endpoint = Node.AddMember("Endpoint", Endpoint)
-
-	_NodeList_member = _NodeList.AddMember("member", Node, &smithytraits.XMLName{Name: "Node"})
-
-	Shard_Name = Shard.AddMember("Name", _String)
-
-	Shard_Status = Shard.AddMember("Status", _String)
-
-	Shard_Slots = Shard.AddMember("Slots", _String)
-
-	Shard_Nodes = Shard.AddMember("Nodes", _NodeList)
-
-	Shard_NumberOfNodes = Shard.AddMember("NumberOfNodes", _IntegerOptional)
-
-	_ShardList_member = _ShardList.AddMember("member", Shard, &smithytraits.XMLName{Name: "Shard"})
-
-	SecurityGroupMembership_SecurityGroupId = SecurityGroupMembership.AddMember("SecurityGroupId", _String)
-
-	SecurityGroupMembership_Status = SecurityGroupMembership.AddMember("Status", _String)
-
-	_SecurityGroupMembershipList_member = _SecurityGroupMembershipList.AddMember("member", SecurityGroupMembership)
-
-	DataTieringStatus_TRUE = DataTieringStatus.AddMember("TRUE", smithyprelude.Unit)
-
-	DataTieringStatus_FALSE = DataTieringStatus.AddMember("FALSE", smithyprelude.Unit)
-
-	NetworkType_IPV4 = NetworkType.AddMember("IPV4", smithyprelude.Unit)
-
-	NetworkType_IPV6 = NetworkType.AddMember("IPV6", smithyprelude.Unit)
-
-	NetworkType_DUAL_STACK = NetworkType.AddMember("DUAL_STACK", smithyprelude.Unit)
-
-	IpDiscovery_IPV4 = IpDiscovery.AddMember("IPV4", smithyprelude.Unit)
-
-	IpDiscovery_IPV6 = IpDiscovery.AddMember("IPV6", smithyprelude.Unit)
-
-	Cluster_Name = Cluster.AddMember("Name", _String)
-
-	Cluster_Description = Cluster.AddMember("Description", _String)
-
-	Cluster_Status = Cluster.AddMember("Status", _String)
-
-	Cluster_PendingUpdates = Cluster.AddMember("PendingUpdates", ClusterPendingUpdates)
-
-	Cluster_MultiRegionClusterName = Cluster.AddMember("MultiRegionClusterName", _String)
-
-	Cluster_NumberOfShards = Cluster.AddMember("NumberOfShards", _IntegerOptional)
-
-	Cluster_Shards = Cluster.AddMember("Shards", _ShardList)
-
-	Cluster_AvailabilityMode = Cluster.AddMember("AvailabilityMode", AZStatus)
-
-	Cluster_ClusterEndpoint = Cluster.AddMember("ClusterEndpoint", Endpoint)
-
-	Cluster_NodeType = Cluster.AddMember("NodeType", _String)
-
-	Cluster_Engine = Cluster.AddMember("Engine", _String)
-
-	Cluster_EngineVersion = Cluster.AddMember("EngineVersion", _String)
-
-	Cluster_EnginePatchVersion = Cluster.AddMember("EnginePatchVersion", _String)
-
-	Cluster_ParameterGroupName = Cluster.AddMember("ParameterGroupName", _String)
-
-	Cluster_ParameterGroupStatus = Cluster.AddMember("ParameterGroupStatus", _String)
-
-	Cluster_SecurityGroups = Cluster.AddMember("SecurityGroups", _SecurityGroupMembershipList)
-
-	Cluster_SubnetGroupName = Cluster.AddMember("SubnetGroupName", _String)
-
-	Cluster_TLSEnabled = Cluster.AddMember("TLSEnabled", _BooleanOptional)
-
-	Cluster_KmsKeyId = Cluster.AddMember("KmsKeyId", _String)
-
-	Cluster_ARN = Cluster.AddMember("ARN", _String)
-
-	Cluster_SnsTopicArn = Cluster.AddMember("SnsTopicArn", _String)
-
-	Cluster_SnsTopicStatus = Cluster.AddMember("SnsTopicStatus", _String)
-
-	Cluster_SnapshotRetentionLimit = Cluster.AddMember("SnapshotRetentionLimit", _IntegerOptional)
-
-	Cluster_MaintenanceWindow = Cluster.AddMember("MaintenanceWindow", _String)
-
-	Cluster_SnapshotWindow = Cluster.AddMember("SnapshotWindow", _String)
-
-	Cluster_ACLName = Cluster.AddMember("ACLName", _ACLName)
-
-	Cluster_AutoMinorVersionUpgrade = Cluster.AddMember("AutoMinorVersionUpgrade", _BooleanOptional)
-
-	Cluster_DataTiering = Cluster.AddMember("DataTiering", DataTieringStatus)
-
-	Cluster_NetworkType = Cluster.AddMember("NetworkType", NetworkType)
-
-	Cluster_IpDiscovery = Cluster.AddMember("IpDiscovery", IpDiscovery)
-
-	ClusterAlreadyExistsFault_message = ClusterAlreadyExistsFault.AddMember("message", _ExceptionMessage)
-
-	ShardConfiguration_Slots = ShardConfiguration.AddMember("Slots", _String)
-
-	ShardConfiguration_ReplicaCount = ShardConfiguration.AddMember("ReplicaCount", _IntegerOptional)
-
-	ShardDetail_Name = ShardDetail.AddMember("Name", _String)
-
-	ShardDetail_Configuration = ShardDetail.AddMember("Configuration", ShardConfiguration)
-
-	ShardDetail_Size = ShardDetail.AddMember("Size", _String)
-
-	ShardDetail_SnapshotCreationTime = ShardDetail.AddMember("SnapshotCreationTime", _TStamp)
-
-	_ShardDetails_member = _ShardDetails.AddMember("member", ShardDetail)
-
-	ClusterConfiguration_Name = ClusterConfiguration.AddMember("Name", _String)
-
-	ClusterConfiguration_Description = ClusterConfiguration.AddMember("Description", _String)
-
-	ClusterConfiguration_NodeType = ClusterConfiguration.AddMember("NodeType", _String)
-
-	ClusterConfiguration_Engine = ClusterConfiguration.AddMember("Engine", _String)
-
-	ClusterConfiguration_EngineVersion = ClusterConfiguration.AddMember("EngineVersion", _String)
-
-	ClusterConfiguration_MaintenanceWindow = ClusterConfiguration.AddMember("MaintenanceWindow", _String)
-
-	ClusterConfiguration_TopicArn = ClusterConfiguration.AddMember("TopicArn", _String)
-
-	ClusterConfiguration_Port = ClusterConfiguration.AddMember("Port", _IntegerOptional)
-
-	ClusterConfiguration_ParameterGroupName = ClusterConfiguration.AddMember("ParameterGroupName", _String)
-
-	ClusterConfiguration_SubnetGroupName = ClusterConfiguration.AddMember("SubnetGroupName", _String)
-
-	ClusterConfiguration_VpcId = ClusterConfiguration.AddMember("VpcId", _String)
-
-	ClusterConfiguration_SnapshotRetentionLimit = ClusterConfiguration.AddMember("SnapshotRetentionLimit", _IntegerOptional)
-
-	ClusterConfiguration_SnapshotWindow = ClusterConfiguration.AddMember("SnapshotWindow", _String)
-
-	ClusterConfiguration_NumShards = ClusterConfiguration.AddMember("NumShards", _IntegerOptional)
-
-	ClusterConfiguration_Shards = ClusterConfiguration.AddMember("Shards", _ShardDetails)
-
-	ClusterConfiguration_MultiRegionParameterGroupName = ClusterConfiguration.AddMember("MultiRegionParameterGroupName", _String)
-
-	ClusterConfiguration_MultiRegionClusterName = ClusterConfiguration.AddMember("MultiRegionClusterName", _String)
-
-	_ClusterList_member = _ClusterList.AddMember("member", Cluster, &smithytraits.XMLName{Name: "Cluster"})
-
-	_ClusterNameList_member = _ClusterNameList.AddMember("member", _String)
-
-	ClusterNotFoundFault_message = ClusterNotFoundFault.AddMember("message", _ExceptionMessage)
-
-	ClusterQuotaForCustomerExceededFault_message = ClusterQuotaForCustomerExceededFault.AddMember("message", _ExceptionMessage)
-
-	DefaultUserRequired_message = DefaultUserRequired.AddMember("message", _ExceptionMessage)
-
-	DuplicateUserNameFault_message = DuplicateUserNameFault.AddMember("message", _ExceptionMessage)
-
-	EngineVersionInfo_Engine = EngineVersionInfo.AddMember("Engine", _String)
-
-	EngineVersionInfo_EngineVersion = EngineVersionInfo.AddMember("EngineVersion", _String)
-
-	EngineVersionInfo_EnginePatchVersion = EngineVersionInfo.AddMember("EnginePatchVersion", _String)
-
-	EngineVersionInfo_ParameterGroupFamily = EngineVersionInfo.AddMember("ParameterGroupFamily", _String)
-
-	_EngineVersionInfoList_member = _EngineVersionInfoList.AddMember("member", EngineVersionInfo)
-
-	SourceType_node = SourceType.AddMember("node", smithyprelude.Unit)
-
-	SourceType_parameter_group = SourceType.AddMember("parameter_group", smithyprelude.Unit)
-
-	SourceType_subnet_group = SourceType.AddMember("subnet_group", smithyprelude.Unit)
-
-	SourceType_cluster = SourceType.AddMember("cluster", smithyprelude.Unit)
-
-	SourceType_user = SourceType.AddMember("user", smithyprelude.Unit)
-
-	SourceType_acl = SourceType.AddMember("acl", smithyprelude.Unit)
-
-	Event_SourceName = Event.AddMember("SourceName", _String)
-
-	Event_SourceType = Event.AddMember("SourceType", SourceType)
-
-	Event_Message = Event.AddMember("Message", _String)
-
-	Event_Date = Event.AddMember("Date", _TStamp)
-
-	_EventList_member = _EventList.AddMember("member", Event, &smithytraits.XMLName{Name: "Event"})
-
-	_FilterValueList_member = _FilterValueList.AddMember("member", _FilterValue)
-
-	Filter_Name = Filter.AddMember("Name", _FilterName)
-
-	Filter_Values = Filter.AddMember("Values", _FilterValueList)
-
-	_FilterList_member = _FilterList.AddMember("member", Filter)
-
-	InsufficientClusterCapacityFault_message = InsufficientClusterCapacityFault.AddMember("message", _ExceptionMessage)
-
-	InvalidACLStateFault_message = InvalidACLStateFault.AddMember("message", _ExceptionMessage)
-
-	InvalidARNFault_message = InvalidARNFault.AddMember("message", _ExceptionMessage)
-
-	InvalidClusterStateFault_message = InvalidClusterStateFault.AddMember("message", _ExceptionMessage)
-
-	InvalidCredentialsException_message = InvalidCredentialsException.AddMember("message", _ExceptionMessage)
-
-	InvalidKMSKeyFault_message = InvalidKMSKeyFault.AddMember("message", _ExceptionMessage)
-
-	InvalidMultiRegionClusterStateFault_message = InvalidMultiRegionClusterStateFault.AddMember("message", _ExceptionMessage)
-
-	InvalidNodeStateFault_message = InvalidNodeStateFault.AddMember("message", _ExceptionMessage)
-
-	InvalidParameterCombinationException_message = InvalidParameterCombinationException.AddMember("message", _AwsQueryErrorMessage)
-
-	InvalidParameterGroupStateFault_message = InvalidParameterGroupStateFault.AddMember("message", _ExceptionMessage)
-
-	InvalidParameterValueException_message = InvalidParameterValueException.AddMember("message", _AwsQueryErrorMessage)
-
-	InvalidSnapshotStateFault_message = InvalidSnapshotStateFault.AddMember("message", _ExceptionMessage)
-
-	InvalidSubnet_message = InvalidSubnet.AddMember("message", _ExceptionMessage)
-
-	InvalidUserStateFault_message = InvalidUserStateFault.AddMember("message", _ExceptionMessage)
-
-	InvalidVPCNetworkStateFault_message = InvalidVPCNetworkStateFault.AddMember("message", _ExceptionMessage)
-
-	_KeyList_member = _KeyList.AddMember("member", _String)
-
-	RegionalCluster_ClusterName = RegionalCluster.AddMember("ClusterName", _String)
-
-	RegionalCluster_Region = RegionalCluster.AddMember("Region", _String)
-
-	RegionalCluster_Status = RegionalCluster.AddMember("Status", _String)
-
-	RegionalCluster_ARN = RegionalCluster.AddMember("ARN", _String)
-
-	_RegionalClusterList_member = _RegionalClusterList.AddMember("member", RegionalCluster, &smithytraits.XMLName{Name: "RegionalCluster"})
-
-	MultiRegionCluster_MultiRegionClusterName = MultiRegionCluster.AddMember("MultiRegionClusterName", _String)
-
-	MultiRegionCluster_Description = MultiRegionCluster.AddMember("Description", _String)
-
-	MultiRegionCluster_Status = MultiRegionCluster.AddMember("Status", _String)
-
-	MultiRegionCluster_NodeType = MultiRegionCluster.AddMember("NodeType", _String)
-
-	MultiRegionCluster_Engine = MultiRegionCluster.AddMember("Engine", _String)
-
-	MultiRegionCluster_EngineVersion = MultiRegionCluster.AddMember("EngineVersion", _String)
-
-	MultiRegionCluster_NumberOfShards = MultiRegionCluster.AddMember("NumberOfShards", _IntegerOptional)
-
-	MultiRegionCluster_Clusters = MultiRegionCluster.AddMember("Clusters", _RegionalClusterList)
-
-	MultiRegionCluster_MultiRegionParameterGroupName = MultiRegionCluster.AddMember("MultiRegionParameterGroupName", _String)
-
-	MultiRegionCluster_TLSEnabled = MultiRegionCluster.AddMember("TLSEnabled", _BooleanOptional)
-
-	MultiRegionCluster_ARN = MultiRegionCluster.AddMember("ARN", _String)
-
-	MultiRegionClusterAlreadyExistsFault_message = MultiRegionClusterAlreadyExistsFault.AddMember("message", _ExceptionMessage)
-
-	_MultiRegionClusterList_member = _MultiRegionClusterList.AddMember("member", MultiRegionCluster)
-
-	MultiRegionClusterNotFoundFault_message = MultiRegionClusterNotFoundFault.AddMember("message", _ExceptionMessage)
-
-	MultiRegionParameter_Name = MultiRegionParameter.AddMember("Name", _String)
-
-	MultiRegionParameter_Value = MultiRegionParameter.AddMember("Value", _String)
-
-	MultiRegionParameter_Description = MultiRegionParameter.AddMember("Description", _String)
-
-	MultiRegionParameter_Source = MultiRegionParameter.AddMember("Source", _String)
-
-	MultiRegionParameter_DataType = MultiRegionParameter.AddMember("DataType", _String)
-
-	MultiRegionParameter_AllowedValues = MultiRegionParameter.AddMember("AllowedValues", _String)
-
-	MultiRegionParameter_MinimumEngineVersion = MultiRegionParameter.AddMember("MinimumEngineVersion", _String)
-
-	MultiRegionParameterGroup_Name = MultiRegionParameterGroup.AddMember("Name", _String)
-
-	MultiRegionParameterGroup_Family = MultiRegionParameterGroup.AddMember("Family", _String)
-
-	MultiRegionParameterGroup_Description = MultiRegionParameterGroup.AddMember("Description", _String)
-
-	MultiRegionParameterGroup_ARN = MultiRegionParameterGroup.AddMember("ARN", _String)
-
-	_MultiRegionParameterGroupList_member = _MultiRegionParameterGroupList.AddMember("member", MultiRegionParameterGroup, &smithytraits.XMLName{Name: "MultiRegionParameterGroup"})
-
-	MultiRegionParameterGroupNotFoundFault_message = MultiRegionParameterGroupNotFoundFault.AddMember("message", _ExceptionMessage)
-
-	_MultiRegionParametersList_member = _MultiRegionParametersList.AddMember("member", MultiRegionParameter, &smithytraits.XMLName{Name: "MultiRegionParameter"})
-
-	_NetworkTypeList_member = _NetworkTypeList.AddMember("member", NetworkType)
-
-	NodeQuotaForClusterExceededFault_message = NodeQuotaForClusterExceededFault.AddMember("message", _ExceptionMessage)
-
-	NodeQuotaForCustomerExceededFault_message = NodeQuotaForCustomerExceededFault.AddMember("message", _ExceptionMessage)
-
-	_NodeTypeList_member = _NodeTypeList.AddMember("member", _String)
-
-	NoOperationFault_message = NoOperationFault.AddMember("message", _ExceptionMessage)
-
-	Parameter_Name = Parameter.AddMember("Name", _String)
-
-	Parameter_Value = Parameter.AddMember("Value", _String)
-
-	Parameter_Description = Parameter.AddMember("Description", _String)
-
-	Parameter_DataType = Parameter.AddMember("DataType", _String)
-
-	Parameter_AllowedValues = Parameter.AddMember("AllowedValues", _String)
-
-	Parameter_MinimumEngineVersion = Parameter.AddMember("MinimumEngineVersion", _String)
-
-	ParameterGroup_Name = ParameterGroup.AddMember("Name", _String)
-
-	ParameterGroup_Family = ParameterGroup.AddMember("Family", _String)
-
-	ParameterGroup_Description = ParameterGroup.AddMember("Description", _String)
-
-	ParameterGroup_ARN = ParameterGroup.AddMember("ARN", _String)
-
-	ParameterGroupAlreadyExistsFault_message = ParameterGroupAlreadyExistsFault.AddMember("message", _ExceptionMessage)
-
-	_ParameterGroupList_member = _ParameterGroupList.AddMember("member", ParameterGroup, &smithytraits.XMLName{Name: "ParameterGroup"})
-
-	ParameterGroupNotFoundFault_message = ParameterGroupNotFoundFault.AddMember("message", _ExceptionMessage)
-
-	ParameterGroupQuotaExceededFault_message = ParameterGroupQuotaExceededFault.AddMember("message", _ExceptionMessage)
-
-	_ParameterNameList_member = _ParameterNameList.AddMember("member", _String)
-
-	ParameterNameValue_ParameterName = ParameterNameValue.AddMember("ParameterName", _String)
-
-	ParameterNameValue_ParameterValue = ParameterNameValue.AddMember("ParameterValue", _String)
-
-	_ParameterNameValueList_member = _ParameterNameValueList.AddMember("member", ParameterNameValue, &smithytraits.XMLName{Name: "ParameterNameValue"})
-
-	_ParametersList_member = _ParametersList.AddMember("member", Parameter, &smithytraits.XMLName{Name: "Parameter"})
-
-	RecurringCharge_RecurringChargeAmount = RecurringCharge.AddMember("RecurringChargeAmount", _Double)
-
-	RecurringCharge_RecurringChargeFrequency = RecurringCharge.AddMember("RecurringChargeFrequency", _String)
-
-	_RecurringChargeList_member = _RecurringChargeList.AddMember("member", RecurringCharge, &smithytraits.XMLName{Name: "RecurringCharge"})
-
-	ReplicaConfigurationRequest_ReplicaCount = ReplicaConfigurationRequest.AddMember("ReplicaCount", _Integer)
-
-	ReservedNode_ReservationId = ReservedNode.AddMember("ReservationId", _String)
-
-	ReservedNode_ReservedNodesOfferingId = ReservedNode.AddMember("ReservedNodesOfferingId", _String)
-
-	ReservedNode_NodeType = ReservedNode.AddMember("NodeType", _String)
-
-	ReservedNode_StartTime = ReservedNode.AddMember("StartTime", _TStamp)
-
-	ReservedNode_Duration = ReservedNode.AddMember("Duration", _Integer)
-
-	ReservedNode_FixedPrice = ReservedNode.AddMember("FixedPrice", _Double)
-
-	ReservedNode_NodeCount = ReservedNode.AddMember("NodeCount", _Integer)
-
-	ReservedNode_OfferingType = ReservedNode.AddMember("OfferingType", _String)
-
-	ReservedNode_State = ReservedNode.AddMember("State", _String)
-
-	ReservedNode_RecurringCharges = ReservedNode.AddMember("RecurringCharges", _RecurringChargeList)
-
-	ReservedNode_ARN = ReservedNode.AddMember("ARN", _String)
-
-	ReservedNodeAlreadyExistsFault_message = ReservedNodeAlreadyExistsFault.AddMember("message", _ExceptionMessage)
-
-	_ReservedNodeList_member = _ReservedNodeList.AddMember("member", ReservedNode, &smithytraits.XMLName{Name: "ReservedNode"})
-
-	ReservedNodeNotFoundFault_message = ReservedNodeNotFoundFault.AddMember("message", _ExceptionMessage)
-
-	ReservedNodeQuotaExceededFault_message = ReservedNodeQuotaExceededFault.AddMember("message", _ExceptionMessage)
-
-	ReservedNodesOffering_ReservedNodesOfferingId = ReservedNodesOffering.AddMember("ReservedNodesOfferingId", _String)
-
-	ReservedNodesOffering_NodeType = ReservedNodesOffering.AddMember("NodeType", _String)
-
-	ReservedNodesOffering_Duration = ReservedNodesOffering.AddMember("Duration", _Integer)
-
-	ReservedNodesOffering_FixedPrice = ReservedNodesOffering.AddMember("FixedPrice", _Double)
-
-	ReservedNodesOffering_OfferingType = ReservedNodesOffering.AddMember("OfferingType", _String)
-
-	ReservedNodesOffering_RecurringCharges = ReservedNodesOffering.AddMember("RecurringCharges", _RecurringChargeList)
-
-	_ReservedNodesOfferingList_member = _ReservedNodesOfferingList.AddMember("member", ReservedNodesOffering, &smithytraits.XMLName{Name: "ReservedNodesOffering"})
-
-	ReservedNodesOfferingNotFoundFault_message = ReservedNodesOfferingNotFoundFault.AddMember("message", _ExceptionMessage)
-
-	_SecurityGroupIdsList_member = _SecurityGroupIdsList.AddMember("member", _String, &smithytraits.XMLName{Name: "SecurityGroupId"})
-
-	ServiceLinkedRoleNotFoundFault_message = ServiceLinkedRoleNotFoundFault.AddMember("message", _ExceptionMessage)
-
-	ServiceUpdateType_SECURITY_UPDATE = ServiceUpdateType.AddMember("SECURITY_UPDATE", smithyprelude.Unit)
-
-	ServiceUpdate_ClusterName = ServiceUpdate.AddMember("ClusterName", _String)
-
-	ServiceUpdate_ServiceUpdateName = ServiceUpdate.AddMember("ServiceUpdateName", _String)
-
-	ServiceUpdate_ReleaseDate = ServiceUpdate.AddMember("ReleaseDate", _TStamp)
-
-	ServiceUpdate_Description = ServiceUpdate.AddMember("Description", _String)
-
-	ServiceUpdate_Status = ServiceUpdate.AddMember("Status", ServiceUpdateStatus)
-
-	ServiceUpdate_Type = ServiceUpdate.AddMember("Type", ServiceUpdateType)
-
-	ServiceUpdate_Engine = ServiceUpdate.AddMember("Engine", _String)
-
-	ServiceUpdate_NodesUpdated = ServiceUpdate.AddMember("NodesUpdated", _String)
-
-	ServiceUpdate_AutoUpdateStartDate = ServiceUpdate.AddMember("AutoUpdateStartDate", _TStamp)
-
-	_ServiceUpdateList_member = _ServiceUpdateList.AddMember("member", ServiceUpdate, &smithytraits.XMLName{Name: "ServiceUpdate"})
-
-	ServiceUpdateNotFoundFault_message = ServiceUpdateNotFoundFault.AddMember("message", _ExceptionMessage)
-
-	ServiceUpdateRequest_ServiceUpdateNameToApply = ServiceUpdateRequest.AddMember("ServiceUpdateNameToApply", _String)
-
-	_ServiceUpdateStatusList_member = _ServiceUpdateStatusList.AddMember("member", ServiceUpdateStatus)
-
-	ShardConfigurationRequest_ShardCount = ShardConfigurationRequest.AddMember("ShardCount", _Integer)
-
-	ShardNotFoundFault_message = ShardNotFoundFault.AddMember("message", _ExceptionMessage)
-
-	ShardsPerClusterQuotaExceededFault_message = ShardsPerClusterQuotaExceededFault.AddMember("message", _ExceptionMessage)
-
-	Snapshot_Name = Snapshot.AddMember("Name", _String)
-
-	Snapshot_Status = Snapshot.AddMember("Status", _String)
-
-	Snapshot_Source = Snapshot.AddMember("Source", _String)
-
-	Snapshot_KmsKeyId = Snapshot.AddMember("KmsKeyId", _String)
-
-	Snapshot_ARN = Snapshot.AddMember("ARN", _String)
-
-	Snapshot_ClusterConfiguration = Snapshot.AddMember("ClusterConfiguration", ClusterConfiguration)
-
-	Snapshot_DataTiering = Snapshot.AddMember("DataTiering", DataTieringStatus)
-
-	SnapshotAlreadyExistsFault_message = SnapshotAlreadyExistsFault.AddMember("message", _ExceptionMessage)
-
-	_SnapshotArnsList_member = _SnapshotArnsList.AddMember("member", _String, &smithytraits.XMLName{Name: "SnapshotArn"})
-
-	_SnapshotList_member = _SnapshotList.AddMember("member", Snapshot)
-
-	SnapshotNotFoundFault_message = SnapshotNotFoundFault.AddMember("message", _ExceptionMessage)
-
-	SnapshotQuotaExceededFault_message = SnapshotQuotaExceededFault.AddMember("message", _ExceptionMessage)
-
-	Subnet_Identifier = Subnet.AddMember("Identifier", _String)
-
-	Subnet_AvailabilityZone = Subnet.AddMember("AvailabilityZone", AvailabilityZone)
-
-	Subnet_SupportedNetworkTypes = Subnet.AddMember("SupportedNetworkTypes", _NetworkTypeList)
-
-	_SubnetList_member = _SubnetList.AddMember("member", Subnet, &smithytraits.XMLName{Name: "Subnet"})
-
-	SubnetGroup_Name = SubnetGroup.AddMember("Name", _String)
-
-	SubnetGroup_Description = SubnetGroup.AddMember("Description", _String)
-
-	SubnetGroup_VpcId = SubnetGroup.AddMember("VpcId", _String)
-
-	SubnetGroup_Subnets = SubnetGroup.AddMember("Subnets", _SubnetList)
-
-	SubnetGroup_ARN = SubnetGroup.AddMember("ARN", _String)
-
-	SubnetGroup_SupportedNetworkTypes = SubnetGroup.AddMember("SupportedNetworkTypes", _NetworkTypeList)
-
-	SubnetGroupAlreadyExistsFault_message = SubnetGroupAlreadyExistsFault.AddMember("message", _ExceptionMessage)
-
-	SubnetGroupInUseFault_message = SubnetGroupInUseFault.AddMember("message", _ExceptionMessage)
-
-	_SubnetGroupList_member = _SubnetGroupList.AddMember("member", SubnetGroup)
-
-	SubnetGroupNotFoundFault_message = SubnetGroupNotFoundFault.AddMember("message", _ExceptionMessage)
-
-	SubnetGroupQuotaExceededFault_message = SubnetGroupQuotaExceededFault.AddMember("message", _ExceptionMessage)
-
-	_SubnetIdentifierList_member = _SubnetIdentifierList.AddMember("member", _String, &smithytraits.XMLName{Name: "SubnetIdentifier"})
-
-	SubnetInUse_message = SubnetInUse.AddMember("message", _ExceptionMessage)
-
-	SubnetNotAllowedFault_message = SubnetNotAllowedFault.AddMember("message", _ExceptionMessage)
-
-	SubnetQuotaExceededFault_message = SubnetQuotaExceededFault.AddMember("message", _ExceptionMessage)
-
-	Tag_Key = Tag.AddMember("Key", _String)
-
-	Tag_Value = Tag.AddMember("Value", _String)
-
-	_TagList_member = _TagList.AddMember("member", Tag, &smithytraits.XMLName{Name: "Tag"})
-
-	TagNotFoundFault_message = TagNotFoundFault.AddMember("message", _ExceptionMessage)
-
-	TagQuotaPerResourceExceeded_message = TagQuotaPerResourceExceeded.AddMember("message", _ExceptionMessage)
-
-	TestFailoverNotAvailableFault_message = TestFailoverNotAvailableFault.AddMember("message", _ExceptionMessage)
-
-	UnprocessedCluster_ClusterName = UnprocessedCluster.AddMember("ClusterName", _String)
-
-	UnprocessedCluster_ErrorType = UnprocessedCluster.AddMember("ErrorType", _String)
-
-	UnprocessedCluster_ErrorMessage = UnprocessedCluster.AddMember("ErrorMessage", _String)
-
-	_UnprocessedClusterList_member = _UnprocessedClusterList.AddMember("member", UnprocessedCluster, &smithytraits.XMLName{Name: "UnprocessedCluster"})
-
-	UpdateStrategy_COORDINATED = UpdateStrategy.AddMember("COORDINATED", smithyprelude.Unit)
-
-	UpdateStrategy_UNCOORDINATED = UpdateStrategy.AddMember("UNCOORDINATED", smithyprelude.Unit)
-
-	User_Name = User.AddMember("Name", _String)
-
-	User_Status = User.AddMember("Status", _String)
-
-	User_AccessString = User.AddMember("AccessString", _String)
-
-	User_ACLNames = User.AddMember("ACLNames", _ACLNameList)
-
-	User_MinimumEngineVersion = User.AddMember("MinimumEngineVersion", _String)
-
-	User_Authentication = User.AddMember("Authentication", Authentication)
-
-	User_ARN = User.AddMember("ARN", _String)
-
-	UserAlreadyExistsFault_message = UserAlreadyExistsFault.AddMember("message", _ExceptionMessage)
-
-	_UserList_member = _UserList.AddMember("member", User)
-
-	_UserNameListInput_member = _UserNameListInput.AddMember("member", _UserName)
-
-	UserNotFoundFault_message = UserNotFoundFault.AddMember("message", _ExceptionMessage)
-
-	UserQuotaExceededFault_message = UserQuotaExceededFault.AddMember("message", _ExceptionMessage)
-
-	BatchUpdateClusterRequest_ClusterNames = BatchUpdateClusterRequest.AddMember("ClusterNames", _ClusterNameList)
-
-	BatchUpdateClusterRequest_ServiceUpdate = BatchUpdateClusterRequest.AddMember("ServiceUpdate", ServiceUpdateRequest)
-
-	BatchUpdateClusterResponse_ProcessedClusters = BatchUpdateClusterResponse.AddMember("ProcessedClusters", _ClusterList)
-
-	BatchUpdateClusterResponse_UnprocessedClusters = BatchUpdateClusterResponse.AddMember("UnprocessedClusters", _UnprocessedClusterList)
-
-	CopySnapshotRequest_SourceSnapshotName = CopySnapshotRequest.AddMember("SourceSnapshotName", _String)
-
-	CopySnapshotRequest_TargetSnapshotName = CopySnapshotRequest.AddMember("TargetSnapshotName", _String)
-
-	CopySnapshotRequest_TargetBucket = CopySnapshotRequest.AddMember("TargetBucket", _TargetBucket)
-
-	CopySnapshotRequest_KmsKeyId = CopySnapshotRequest.AddMember("KmsKeyId", _KmsKeyId)
-
-	CopySnapshotRequest_Tags = CopySnapshotRequest.AddMember("Tags", _TagList)
-
-	CopySnapshotResponse_Snapshot = CopySnapshotResponse.AddMember("Snapshot", Snapshot)
-
-	CreateACLRequest_ACLName = CreateACLRequest.AddMember("ACLName", _String)
-
-	CreateACLRequest_UserNames = CreateACLRequest.AddMember("UserNames", _UserNameListInput)
-
-	CreateACLRequest_Tags = CreateACLRequest.AddMember("Tags", _TagList)
-
-	CreateACLResponse_ACL = CreateACLResponse.AddMember("ACL", ACL)
-
-	CreateClusterRequest_ClusterName = CreateClusterRequest.AddMember("ClusterName", _String)
-
-	CreateClusterRequest_NodeType = CreateClusterRequest.AddMember("NodeType", _String)
-
-	CreateClusterRequest_MultiRegionClusterName = CreateClusterRequest.AddMember("MultiRegionClusterName", _String)
-
-	CreateClusterRequest_ParameterGroupName = CreateClusterRequest.AddMember("ParameterGroupName", _String)
-
-	CreateClusterRequest_Description = CreateClusterRequest.AddMember("Description", _String)
-
-	CreateClusterRequest_NumShards = CreateClusterRequest.AddMember("NumShards", _IntegerOptional)
-
-	CreateClusterRequest_NumReplicasPerShard = CreateClusterRequest.AddMember("NumReplicasPerShard", _IntegerOptional)
-
-	CreateClusterRequest_SubnetGroupName = CreateClusterRequest.AddMember("SubnetGroupName", _String)
-
-	CreateClusterRequest_SecurityGroupIds = CreateClusterRequest.AddMember("SecurityGroupIds", _SecurityGroupIdsList)
-
-	CreateClusterRequest_MaintenanceWindow = CreateClusterRequest.AddMember("MaintenanceWindow", _String)
-
-	CreateClusterRequest_Port = CreateClusterRequest.AddMember("Port", _IntegerOptional)
-
-	CreateClusterRequest_SnsTopicArn = CreateClusterRequest.AddMember("SnsTopicArn", _String)
-
-	CreateClusterRequest_TLSEnabled = CreateClusterRequest.AddMember("TLSEnabled", _BooleanOptional)
-
-	CreateClusterRequest_KmsKeyId = CreateClusterRequest.AddMember("KmsKeyId", _String)
-
-	CreateClusterRequest_SnapshotArns = CreateClusterRequest.AddMember("SnapshotArns", _SnapshotArnsList)
-
-	CreateClusterRequest_SnapshotName = CreateClusterRequest.AddMember("SnapshotName", _String)
-
-	CreateClusterRequest_SnapshotRetentionLimit = CreateClusterRequest.AddMember("SnapshotRetentionLimit", _IntegerOptional)
-
-	CreateClusterRequest_Tags = CreateClusterRequest.AddMember("Tags", _TagList)
-
-	CreateClusterRequest_SnapshotWindow = CreateClusterRequest.AddMember("SnapshotWindow", _String)
-
-	CreateClusterRequest_ACLName = CreateClusterRequest.AddMember("ACLName", _ACLName)
-
-	CreateClusterRequest_Engine = CreateClusterRequest.AddMember("Engine", _String)
-
-	CreateClusterRequest_EngineVersion = CreateClusterRequest.AddMember("EngineVersion", _String)
-
-	CreateClusterRequest_AutoMinorVersionUpgrade = CreateClusterRequest.AddMember("AutoMinorVersionUpgrade", _BooleanOptional)
-
-	CreateClusterRequest_DataTiering = CreateClusterRequest.AddMember("DataTiering", _BooleanOptional)
-
-	CreateClusterRequest_NetworkType = CreateClusterRequest.AddMember("NetworkType", NetworkType)
-
-	CreateClusterRequest_IpDiscovery = CreateClusterRequest.AddMember("IpDiscovery", IpDiscovery)
-
-	CreateClusterResponse_Cluster = CreateClusterResponse.AddMember("Cluster", Cluster)
-
-	CreateMultiRegionClusterRequest_MultiRegionClusterNameSuffix = CreateMultiRegionClusterRequest.AddMember("MultiRegionClusterNameSuffix", _String)
-
-	CreateMultiRegionClusterRequest_Description = CreateMultiRegionClusterRequest.AddMember("Description", _String)
-
-	CreateMultiRegionClusterRequest_Engine = CreateMultiRegionClusterRequest.AddMember("Engine", _String)
-
-	CreateMultiRegionClusterRequest_EngineVersion = CreateMultiRegionClusterRequest.AddMember("EngineVersion", _String)
-
-	CreateMultiRegionClusterRequest_NodeType = CreateMultiRegionClusterRequest.AddMember("NodeType", _String)
-
-	CreateMultiRegionClusterRequest_MultiRegionParameterGroupName = CreateMultiRegionClusterRequest.AddMember("MultiRegionParameterGroupName", _String)
-
-	CreateMultiRegionClusterRequest_NumShards = CreateMultiRegionClusterRequest.AddMember("NumShards", _IntegerOptional)
-
-	CreateMultiRegionClusterRequest_TLSEnabled = CreateMultiRegionClusterRequest.AddMember("TLSEnabled", _BooleanOptional)
-
-	CreateMultiRegionClusterRequest_Tags = CreateMultiRegionClusterRequest.AddMember("Tags", _TagList)
-
-	CreateMultiRegionClusterResponse_MultiRegionCluster = CreateMultiRegionClusterResponse.AddMember("MultiRegionCluster", MultiRegionCluster)
-
-	CreateParameterGroupRequest_ParameterGroupName = CreateParameterGroupRequest.AddMember("ParameterGroupName", _String)
-
-	CreateParameterGroupRequest_Family = CreateParameterGroupRequest.AddMember("Family", _String)
-
-	CreateParameterGroupRequest_Description = CreateParameterGroupRequest.AddMember("Description", _String)
-
-	CreateParameterGroupRequest_Tags = CreateParameterGroupRequest.AddMember("Tags", _TagList)
-
-	CreateParameterGroupResponse_ParameterGroup = CreateParameterGroupResponse.AddMember("ParameterGroup", ParameterGroup)
-
-	CreateSnapshotRequest_ClusterName = CreateSnapshotRequest.AddMember("ClusterName", _String)
-
-	CreateSnapshotRequest_SnapshotName = CreateSnapshotRequest.AddMember("SnapshotName", _String)
-
-	CreateSnapshotRequest_KmsKeyId = CreateSnapshotRequest.AddMember("KmsKeyId", _String)
-
-	CreateSnapshotRequest_Tags = CreateSnapshotRequest.AddMember("Tags", _TagList)
-
-	CreateSnapshotResponse_Snapshot = CreateSnapshotResponse.AddMember("Snapshot", Snapshot)
-
-	CreateSubnetGroupRequest_SubnetGroupName = CreateSubnetGroupRequest.AddMember("SubnetGroupName", _String)
-
-	CreateSubnetGroupRequest_Description = CreateSubnetGroupRequest.AddMember("Description", _String)
-
-	CreateSubnetGroupRequest_SubnetIds = CreateSubnetGroupRequest.AddMember("SubnetIds", _SubnetIdentifierList)
-
-	CreateSubnetGroupRequest_Tags = CreateSubnetGroupRequest.AddMember("Tags", _TagList)
-
-	CreateSubnetGroupResponse_SubnetGroup = CreateSubnetGroupResponse.AddMember("SubnetGroup", SubnetGroup)
-
-	CreateUserRequest_UserName = CreateUserRequest.AddMember("UserName", _UserName)
-
-	CreateUserRequest_AuthenticationMode = CreateUserRequest.AddMember("AuthenticationMode", AuthenticationMode)
-
-	CreateUserRequest_AccessString = CreateUserRequest.AddMember("AccessString", _AccessString)
-
-	CreateUserRequest_Tags = CreateUserRequest.AddMember("Tags", _TagList)
-
-	CreateUserResponse_User = CreateUserResponse.AddMember("User", User)
-
-	DeleteACLRequest_ACLName = DeleteACLRequest.AddMember("ACLName", _String)
-
-	DeleteACLResponse_ACL = DeleteACLResponse.AddMember("ACL", ACL)
-
-	DeleteClusterRequest_ClusterName = DeleteClusterRequest.AddMember("ClusterName", _String)
-
-	DeleteClusterRequest_MultiRegionClusterName = DeleteClusterRequest.AddMember("MultiRegionClusterName", _String)
-
-	DeleteClusterRequest_FinalSnapshotName = DeleteClusterRequest.AddMember("FinalSnapshotName", _String)
-
-	DeleteClusterResponse_Cluster = DeleteClusterResponse.AddMember("Cluster", Cluster)
-
-	DeleteMultiRegionClusterRequest_MultiRegionClusterName = DeleteMultiRegionClusterRequest.AddMember("MultiRegionClusterName", _String)
-
-	DeleteMultiRegionClusterResponse_MultiRegionCluster = DeleteMultiRegionClusterResponse.AddMember("MultiRegionCluster", MultiRegionCluster)
-
-	DeleteParameterGroupRequest_ParameterGroupName = DeleteParameterGroupRequest.AddMember("ParameterGroupName", _String)
-
-	DeleteParameterGroupResponse_ParameterGroup = DeleteParameterGroupResponse.AddMember("ParameterGroup", ParameterGroup)
-
-	DeleteSnapshotRequest_SnapshotName = DeleteSnapshotRequest.AddMember("SnapshotName", _String)
-
-	DeleteSnapshotResponse_Snapshot = DeleteSnapshotResponse.AddMember("Snapshot", Snapshot)
-
-	DeleteSubnetGroupRequest_SubnetGroupName = DeleteSubnetGroupRequest.AddMember("SubnetGroupName", _String)
-
-	DeleteSubnetGroupResponse_SubnetGroup = DeleteSubnetGroupResponse.AddMember("SubnetGroup", SubnetGroup)
-
-	DeleteUserRequest_UserName = DeleteUserRequest.AddMember("UserName", _UserName)
-
-	DeleteUserResponse_User = DeleteUserResponse.AddMember("User", User)
-
-	DescribeACLsRequest_ACLName = DescribeACLsRequest.AddMember("ACLName", _String)
-
-	DescribeACLsRequest_MaxResults = DescribeACLsRequest.AddMember("MaxResults", _IntegerOptional)
-
-	DescribeACLsRequest_NextToken = DescribeACLsRequest.AddMember("NextToken", _String)
-
-	DescribeACLsResponse_ACLs = DescribeACLsResponse.AddMember("ACLs", _ACLList)
-
-	DescribeACLsResponse_NextToken = DescribeACLsResponse.AddMember("NextToken", _String)
-
-	DescribeClustersRequest_ClusterName = DescribeClustersRequest.AddMember("ClusterName", _String)
-
-	DescribeClustersRequest_MaxResults = DescribeClustersRequest.AddMember("MaxResults", _IntegerOptional)
-
-	DescribeClustersRequest_NextToken = DescribeClustersRequest.AddMember("NextToken", _String)
-
-	DescribeClustersRequest_ShowShardDetails = DescribeClustersRequest.AddMember("ShowShardDetails", _BooleanOptional)
-
-	DescribeClustersResponse_NextToken = DescribeClustersResponse.AddMember("NextToken", _String)
-
-	DescribeClustersResponse_Clusters = DescribeClustersResponse.AddMember("Clusters", _ClusterList)
-
-	DescribeEngineVersionsRequest_Engine = DescribeEngineVersionsRequest.AddMember("Engine", _String)
-
-	DescribeEngineVersionsRequest_EngineVersion = DescribeEngineVersionsRequest.AddMember("EngineVersion", _String)
-
-	DescribeEngineVersionsRequest_ParameterGroupFamily = DescribeEngineVersionsRequest.AddMember("ParameterGroupFamily", _String)
-
-	DescribeEngineVersionsRequest_MaxResults = DescribeEngineVersionsRequest.AddMember("MaxResults", _IntegerOptional)
-
-	DescribeEngineVersionsRequest_NextToken = DescribeEngineVersionsRequest.AddMember("NextToken", _String)
-
-	DescribeEngineVersionsRequest_DefaultOnly = DescribeEngineVersionsRequest.AddMember("DefaultOnly", _Boolean)
-
-	DescribeEngineVersionsResponse_NextToken = DescribeEngineVersionsResponse.AddMember("NextToken", _String)
-
-	DescribeEngineVersionsResponse_EngineVersions = DescribeEngineVersionsResponse.AddMember("EngineVersions", _EngineVersionInfoList)
-
-	DescribeEventsRequest_SourceName = DescribeEventsRequest.AddMember("SourceName", _String)
-
-	DescribeEventsRequest_SourceType = DescribeEventsRequest.AddMember("SourceType", SourceType)
-
-	DescribeEventsRequest_StartTime = DescribeEventsRequest.AddMember("StartTime", _TStamp)
-
-	DescribeEventsRequest_EndTime = DescribeEventsRequest.AddMember("EndTime", _TStamp)
-
-	DescribeEventsRequest_Duration = DescribeEventsRequest.AddMember("Duration", _IntegerOptional)
-
-	DescribeEventsRequest_MaxResults = DescribeEventsRequest.AddMember("MaxResults", _IntegerOptional)
-
-	DescribeEventsRequest_NextToken = DescribeEventsRequest.AddMember("NextToken", _String)
-
-	DescribeEventsResponse_NextToken = DescribeEventsResponse.AddMember("NextToken", _String)
-
-	DescribeEventsResponse_Events = DescribeEventsResponse.AddMember("Events", _EventList)
-
-	DescribeMultiRegionClustersRequest_MultiRegionClusterName = DescribeMultiRegionClustersRequest.AddMember("MultiRegionClusterName", _String)
-
-	DescribeMultiRegionClustersRequest_MaxResults = DescribeMultiRegionClustersRequest.AddMember("MaxResults", _IntegerOptional)
-
-	DescribeMultiRegionClustersRequest_NextToken = DescribeMultiRegionClustersRequest.AddMember("NextToken", _String)
-
-	DescribeMultiRegionClustersRequest_ShowClusterDetails = DescribeMultiRegionClustersRequest.AddMember("ShowClusterDetails", _BooleanOptional)
-
-	DescribeMultiRegionClustersResponse_NextToken = DescribeMultiRegionClustersResponse.AddMember("NextToken", _String)
-
-	DescribeMultiRegionClustersResponse_MultiRegionClusters = DescribeMultiRegionClustersResponse.AddMember("MultiRegionClusters", _MultiRegionClusterList)
-
-	DescribeMultiRegionParameterGroupsRequest_MultiRegionParameterGroupName = DescribeMultiRegionParameterGroupsRequest.AddMember("MultiRegionParameterGroupName", _String)
-
-	DescribeMultiRegionParameterGroupsRequest_MaxResults = DescribeMultiRegionParameterGroupsRequest.AddMember("MaxResults", _IntegerOptional)
-
-	DescribeMultiRegionParameterGroupsRequest_NextToken = DescribeMultiRegionParameterGroupsRequest.AddMember("NextToken", _String)
-
-	DescribeMultiRegionParameterGroupsResponse_NextToken = DescribeMultiRegionParameterGroupsResponse.AddMember("NextToken", _String)
-
-	DescribeMultiRegionParameterGroupsResponse_MultiRegionParameterGroups = DescribeMultiRegionParameterGroupsResponse.AddMember("MultiRegionParameterGroups", _MultiRegionParameterGroupList)
-
-	DescribeMultiRegionParametersRequest_MultiRegionParameterGroupName = DescribeMultiRegionParametersRequest.AddMember("MultiRegionParameterGroupName", _String)
-
-	DescribeMultiRegionParametersRequest_Source = DescribeMultiRegionParametersRequest.AddMember("Source", _String)
-
-	DescribeMultiRegionParametersRequest_MaxResults = DescribeMultiRegionParametersRequest.AddMember("MaxResults", _IntegerOptional)
-
-	DescribeMultiRegionParametersRequest_NextToken = DescribeMultiRegionParametersRequest.AddMember("NextToken", _String)
-
-	DescribeMultiRegionParametersResponse_NextToken = DescribeMultiRegionParametersResponse.AddMember("NextToken", _String)
-
-	DescribeMultiRegionParametersResponse_MultiRegionParameters = DescribeMultiRegionParametersResponse.AddMember("MultiRegionParameters", _MultiRegionParametersList)
-
-	DescribeParameterGroupsRequest_ParameterGroupName = DescribeParameterGroupsRequest.AddMember("ParameterGroupName", _String)
-
-	DescribeParameterGroupsRequest_MaxResults = DescribeParameterGroupsRequest.AddMember("MaxResults", _IntegerOptional)
-
-	DescribeParameterGroupsRequest_NextToken = DescribeParameterGroupsRequest.AddMember("NextToken", _String)
-
-	DescribeParameterGroupsResponse_NextToken = DescribeParameterGroupsResponse.AddMember("NextToken", _String)
-
-	DescribeParameterGroupsResponse_ParameterGroups = DescribeParameterGroupsResponse.AddMember("ParameterGroups", _ParameterGroupList)
-
-	DescribeParametersRequest_ParameterGroupName = DescribeParametersRequest.AddMember("ParameterGroupName", _String)
-
-	DescribeParametersRequest_MaxResults = DescribeParametersRequest.AddMember("MaxResults", _IntegerOptional)
-
-	DescribeParametersRequest_NextToken = DescribeParametersRequest.AddMember("NextToken", _String)
-
-	DescribeParametersResponse_NextToken = DescribeParametersResponse.AddMember("NextToken", _String)
-
-	DescribeParametersResponse_Parameters = DescribeParametersResponse.AddMember("Parameters", _ParametersList)
-
-	DescribeReservedNodesRequest_ReservationId = DescribeReservedNodesRequest.AddMember("ReservationId", _String)
-
-	DescribeReservedNodesRequest_ReservedNodesOfferingId = DescribeReservedNodesRequest.AddMember("ReservedNodesOfferingId", _String)
-
-	DescribeReservedNodesRequest_NodeType = DescribeReservedNodesRequest.AddMember("NodeType", _String)
-
-	DescribeReservedNodesRequest_Duration = DescribeReservedNodesRequest.AddMember("Duration", _String)
-
-	DescribeReservedNodesRequest_OfferingType = DescribeReservedNodesRequest.AddMember("OfferingType", _String)
-
-	DescribeReservedNodesRequest_MaxResults = DescribeReservedNodesRequest.AddMember("MaxResults", _IntegerOptional)
-
-	DescribeReservedNodesRequest_NextToken = DescribeReservedNodesRequest.AddMember("NextToken", _String)
-
-	DescribeReservedNodesOfferingsRequest_ReservedNodesOfferingId = DescribeReservedNodesOfferingsRequest.AddMember("ReservedNodesOfferingId", _String)
-
-	DescribeReservedNodesOfferingsRequest_NodeType = DescribeReservedNodesOfferingsRequest.AddMember("NodeType", _String)
-
-	DescribeReservedNodesOfferingsRequest_Duration = DescribeReservedNodesOfferingsRequest.AddMember("Duration", _String)
-
-	DescribeReservedNodesOfferingsRequest_OfferingType = DescribeReservedNodesOfferingsRequest.AddMember("OfferingType", _String)
-
-	DescribeReservedNodesOfferingsRequest_MaxResults = DescribeReservedNodesOfferingsRequest.AddMember("MaxResults", _IntegerOptional)
-
-	DescribeReservedNodesOfferingsRequest_NextToken = DescribeReservedNodesOfferingsRequest.AddMember("NextToken", _String)
-
-	DescribeReservedNodesOfferingsResponse_NextToken = DescribeReservedNodesOfferingsResponse.AddMember("NextToken", _String)
-
-	DescribeReservedNodesOfferingsResponse_ReservedNodesOfferings = DescribeReservedNodesOfferingsResponse.AddMember("ReservedNodesOfferings", _ReservedNodesOfferingList)
-
-	DescribeReservedNodesResponse_NextToken = DescribeReservedNodesResponse.AddMember("NextToken", _String)
-
-	DescribeReservedNodesResponse_ReservedNodes = DescribeReservedNodesResponse.AddMember("ReservedNodes", _ReservedNodeList)
-
-	DescribeServiceUpdatesRequest_ServiceUpdateName = DescribeServiceUpdatesRequest.AddMember("ServiceUpdateName", _String)
-
-	DescribeServiceUpdatesRequest_ClusterNames = DescribeServiceUpdatesRequest.AddMember("ClusterNames", _ClusterNameList)
-
-	DescribeServiceUpdatesRequest_Status = DescribeServiceUpdatesRequest.AddMember("Status", _ServiceUpdateStatusList)
-
-	DescribeServiceUpdatesRequest_MaxResults = DescribeServiceUpdatesRequest.AddMember("MaxResults", _IntegerOptional)
-
-	DescribeServiceUpdatesRequest_NextToken = DescribeServiceUpdatesRequest.AddMember("NextToken", _String)
-
-	DescribeServiceUpdatesResponse_NextToken = DescribeServiceUpdatesResponse.AddMember("NextToken", _String)
-
-	DescribeServiceUpdatesResponse_ServiceUpdates = DescribeServiceUpdatesResponse.AddMember("ServiceUpdates", _ServiceUpdateList)
-
-	DescribeSnapshotsRequest_ClusterName = DescribeSnapshotsRequest.AddMember("ClusterName", _String)
-
-	DescribeSnapshotsRequest_SnapshotName = DescribeSnapshotsRequest.AddMember("SnapshotName", _String)
-
-	DescribeSnapshotsRequest_Source = DescribeSnapshotsRequest.AddMember("Source", _String)
-
-	DescribeSnapshotsRequest_NextToken = DescribeSnapshotsRequest.AddMember("NextToken", _String)
-
-	DescribeSnapshotsRequest_MaxResults = DescribeSnapshotsRequest.AddMember("MaxResults", _IntegerOptional)
-
-	DescribeSnapshotsRequest_ShowDetail = DescribeSnapshotsRequest.AddMember("ShowDetail", _BooleanOptional)
-
-	DescribeSnapshotsResponse_NextToken = DescribeSnapshotsResponse.AddMember("NextToken", _String)
-
-	DescribeSnapshotsResponse_Snapshots = DescribeSnapshotsResponse.AddMember("Snapshots", _SnapshotList)
-
-	DescribeSubnetGroupsRequest_SubnetGroupName = DescribeSubnetGroupsRequest.AddMember("SubnetGroupName", _String)
-
-	DescribeSubnetGroupsRequest_MaxResults = DescribeSubnetGroupsRequest.AddMember("MaxResults", _IntegerOptional)
-
-	DescribeSubnetGroupsRequest_NextToken = DescribeSubnetGroupsRequest.AddMember("NextToken", _String)
-
-	DescribeSubnetGroupsResponse_NextToken = DescribeSubnetGroupsResponse.AddMember("NextToken", _String)
-
-	DescribeSubnetGroupsResponse_SubnetGroups = DescribeSubnetGroupsResponse.AddMember("SubnetGroups", _SubnetGroupList)
-
-	DescribeUsersRequest_UserName = DescribeUsersRequest.AddMember("UserName", _UserName)
-
-	DescribeUsersRequest_Filters = DescribeUsersRequest.AddMember("Filters", _FilterList)
-
-	DescribeUsersRequest_MaxResults = DescribeUsersRequest.AddMember("MaxResults", _IntegerOptional)
-
-	DescribeUsersRequest_NextToken = DescribeUsersRequest.AddMember("NextToken", _String)
-
-	DescribeUsersResponse_Users = DescribeUsersResponse.AddMember("Users", _UserList)
-
-	DescribeUsersResponse_NextToken = DescribeUsersResponse.AddMember("NextToken", _String)
-
-	FailoverShardRequest_ClusterName = FailoverShardRequest.AddMember("ClusterName", _String)
-
-	FailoverShardRequest_ShardName = FailoverShardRequest.AddMember("ShardName", _String)
-
-	FailoverShardResponse_Cluster = FailoverShardResponse.AddMember("Cluster", Cluster)
-
-	ListAllowedMultiRegionClusterUpdatesRequest_MultiRegionClusterName = ListAllowedMultiRegionClusterUpdatesRequest.AddMember("MultiRegionClusterName", _String)
-
-	ListAllowedMultiRegionClusterUpdatesResponse_ScaleUpNodeTypes = ListAllowedMultiRegionClusterUpdatesResponse.AddMember("ScaleUpNodeTypes", _NodeTypeList)
-
-	ListAllowedMultiRegionClusterUpdatesResponse_ScaleDownNodeTypes = ListAllowedMultiRegionClusterUpdatesResponse.AddMember("ScaleDownNodeTypes", _NodeTypeList)
-
-	ListAllowedNodeTypeUpdatesRequest_ClusterName = ListAllowedNodeTypeUpdatesRequest.AddMember("ClusterName", _String)
-
-	ListAllowedNodeTypeUpdatesResponse_ScaleUpNodeTypes = ListAllowedNodeTypeUpdatesResponse.AddMember("ScaleUpNodeTypes", _NodeTypeList)
-
-	ListAllowedNodeTypeUpdatesResponse_ScaleDownNodeTypes = ListAllowedNodeTypeUpdatesResponse.AddMember("ScaleDownNodeTypes", _NodeTypeList)
-
-	ListTagsRequest_ResourceArn = ListTagsRequest.AddMember("ResourceArn", _String)
-
-	ListTagsResponse_TagList = ListTagsResponse.AddMember("TagList", _TagList)
-
-	PurchaseReservedNodesOfferingRequest_ReservedNodesOfferingId = PurchaseReservedNodesOfferingRequest.AddMember("ReservedNodesOfferingId", _String)
-
-	PurchaseReservedNodesOfferingRequest_ReservationId = PurchaseReservedNodesOfferingRequest.AddMember("ReservationId", _String)
-
-	PurchaseReservedNodesOfferingRequest_NodeCount = PurchaseReservedNodesOfferingRequest.AddMember("NodeCount", _IntegerOptional)
-
-	PurchaseReservedNodesOfferingRequest_Tags = PurchaseReservedNodesOfferingRequest.AddMember("Tags", _TagList)
-
-	PurchaseReservedNodesOfferingResponse_ReservedNode = PurchaseReservedNodesOfferingResponse.AddMember("ReservedNode", ReservedNode)
-
-	ResetParameterGroupRequest_ParameterGroupName = ResetParameterGroupRequest.AddMember("ParameterGroupName", _String)
-
-	ResetParameterGroupRequest_AllParameters = ResetParameterGroupRequest.AddMember("AllParameters", _Boolean)
-
-	ResetParameterGroupRequest_ParameterNames = ResetParameterGroupRequest.AddMember("ParameterNames", _ParameterNameList)
-
-	ResetParameterGroupResponse_ParameterGroup = ResetParameterGroupResponse.AddMember("ParameterGroup", ParameterGroup)
-
-	TagResourceRequest_ResourceArn = TagResourceRequest.AddMember("ResourceArn", _String)
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _TagList)
-
-	TagResourceResponse_TagList = TagResourceResponse.AddMember("TagList", _TagList)
-
-	UntagResourceRequest_ResourceArn = UntagResourceRequest.AddMember("ResourceArn", _String)
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _KeyList)
-
-	UntagResourceResponse_TagList = UntagResourceResponse.AddMember("TagList", _TagList)
-
-	UpdateACLRequest_ACLName = UpdateACLRequest.AddMember("ACLName", _String)
-
-	UpdateACLRequest_UserNamesToAdd = UpdateACLRequest.AddMember("UserNamesToAdd", _UserNameListInput)
-
-	UpdateACLRequest_UserNamesToRemove = UpdateACLRequest.AddMember("UserNamesToRemove", _UserNameListInput)
-
-	UpdateACLResponse_ACL = UpdateACLResponse.AddMember("ACL", ACL)
-
-	UpdateClusterRequest_ClusterName = UpdateClusterRequest.AddMember("ClusterName", _String)
-
-	UpdateClusterRequest_Description = UpdateClusterRequest.AddMember("Description", _String)
-
-	UpdateClusterRequest_SecurityGroupIds = UpdateClusterRequest.AddMember("SecurityGroupIds", _SecurityGroupIdsList)
-
-	UpdateClusterRequest_MaintenanceWindow = UpdateClusterRequest.AddMember("MaintenanceWindow", _String)
-
-	UpdateClusterRequest_SnsTopicArn = UpdateClusterRequest.AddMember("SnsTopicArn", _String)
-
-	UpdateClusterRequest_SnsTopicStatus = UpdateClusterRequest.AddMember("SnsTopicStatus", _String)
-
-	UpdateClusterRequest_ParameterGroupName = UpdateClusterRequest.AddMember("ParameterGroupName", _String)
-
-	UpdateClusterRequest_SnapshotWindow = UpdateClusterRequest.AddMember("SnapshotWindow", _String)
-
-	UpdateClusterRequest_SnapshotRetentionLimit = UpdateClusterRequest.AddMember("SnapshotRetentionLimit", _IntegerOptional)
-
-	UpdateClusterRequest_NodeType = UpdateClusterRequest.AddMember("NodeType", _String)
-
-	UpdateClusterRequest_Engine = UpdateClusterRequest.AddMember("Engine", _String)
-
-	UpdateClusterRequest_EngineVersion = UpdateClusterRequest.AddMember("EngineVersion", _String)
-
-	UpdateClusterRequest_ReplicaConfiguration = UpdateClusterRequest.AddMember("ReplicaConfiguration", ReplicaConfigurationRequest)
-
-	UpdateClusterRequest_ShardConfiguration = UpdateClusterRequest.AddMember("ShardConfiguration", ShardConfigurationRequest)
-
-	UpdateClusterRequest_ACLName = UpdateClusterRequest.AddMember("ACLName", _ACLName)
-
-	UpdateClusterRequest_IpDiscovery = UpdateClusterRequest.AddMember("IpDiscovery", IpDiscovery)
-
-	UpdateClusterResponse_Cluster = UpdateClusterResponse.AddMember("Cluster", Cluster)
-
-	UpdateMultiRegionClusterRequest_MultiRegionClusterName = UpdateMultiRegionClusterRequest.AddMember("MultiRegionClusterName", _String)
-
-	UpdateMultiRegionClusterRequest_NodeType = UpdateMultiRegionClusterRequest.AddMember("NodeType", _String)
-
-	UpdateMultiRegionClusterRequest_Description = UpdateMultiRegionClusterRequest.AddMember("Description", _String)
-
-	UpdateMultiRegionClusterRequest_EngineVersion = UpdateMultiRegionClusterRequest.AddMember("EngineVersion", _String)
-
-	UpdateMultiRegionClusterRequest_ShardConfiguration = UpdateMultiRegionClusterRequest.AddMember("ShardConfiguration", ShardConfigurationRequest)
-
-	UpdateMultiRegionClusterRequest_MultiRegionParameterGroupName = UpdateMultiRegionClusterRequest.AddMember("MultiRegionParameterGroupName", _String)
-
-	UpdateMultiRegionClusterRequest_UpdateStrategy = UpdateMultiRegionClusterRequest.AddMember("UpdateStrategy", UpdateStrategy)
-
-	UpdateMultiRegionClusterResponse_MultiRegionCluster = UpdateMultiRegionClusterResponse.AddMember("MultiRegionCluster", MultiRegionCluster)
-
-	UpdateParameterGroupRequest_ParameterGroupName = UpdateParameterGroupRequest.AddMember("ParameterGroupName", _String)
-
-	UpdateParameterGroupRequest_ParameterNameValues = UpdateParameterGroupRequest.AddMember("ParameterNameValues", _ParameterNameValueList)
-
-	UpdateParameterGroupResponse_ParameterGroup = UpdateParameterGroupResponse.AddMember("ParameterGroup", ParameterGroup)
-
-	UpdateSubnetGroupRequest_SubnetGroupName = UpdateSubnetGroupRequest.AddMember("SubnetGroupName", _String)
-
-	UpdateSubnetGroupRequest_Description = UpdateSubnetGroupRequest.AddMember("Description", _String)
-
-	UpdateSubnetGroupRequest_SubnetIds = UpdateSubnetGroupRequest.AddMember("SubnetIds", _SubnetIdentifierList)
-
-	UpdateSubnetGroupResponse_SubnetGroup = UpdateSubnetGroupResponse.AddMember("SubnetGroup", SubnetGroup)
-
-	UpdateUserRequest_UserName = UpdateUserRequest.AddMember("UserName", _UserName)
-
-	UpdateUserRequest_AuthenticationMode = UpdateUserRequest.AddMember("AuthenticationMode", AuthenticationMode)
-
-	UpdateUserRequest_AccessString = UpdateUserRequest.AddMember("AccessString", _AccessString)
-
-	UpdateUserResponse_User = UpdateUserResponse.AddMember("User", User)
-
+const ns = "com.amazonaws.memorydb"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eFsME,
+	edpBO,
+	e8Wkp,
+	ey86I,
+	eVryZ,
+	eWAyb,
+	eJjzZ,
+	eW2gR,
+	easjA,
+	eiXtf,
+	ei9AT,
+	eGvyW,
+	eqS6b,
+	e8VSY,
+	eMLkQ,
+	eP3Ut,
+	ege5Z,
+	e6Wg3,
+	eg35p,
+	eWtj3,
+	eV6n5,
+	eagMf,
+	e1cKM,
+	escwj,
+	evEzS,
+	e272Y,
+	eWRNL,
+	e45n2,
+	eEsFM,
+	eVhBx,
+	eB85N,
+	eEkHn,
+	eDv6k,
+	eO5eu,
+	eBNHD,
+	eKbED,
+	eXG54,
+	eTF9d,
+	edZFM,
+	e23GU,
+	eBCUA,
+	e0ZtL,
+	eRbn8,
+	eco52,
+	eI4rJ,
+	eh0jt,
+	e1bKn,
+	e8njW, eVhE3, eHmDL, eO3gd, etMl9, eKBkG, eOAil, eCtGi,
+	eXYYI, ex5KV,
+	eoaoM, e0eNh,
+	e2J3v, edrY4,
+	eepOD,
+	e3Ftc, eJgNQ,
+	e4PpV, e9Tf5,
+	eqLIP, euWNf, e5GRn,
+	egWWe, eZznG,
+	e5GNe, e6KBa,
+	ecYrE, elQ9I,
+	eZnZP, eOJgt, eqYdb,
+	eKkxt, ernyF, exOlL,
+	eqSaN, ekyiz, e38Jg, eMHac,
+	eOryw, e4dxD,
+	e6Nht,
+	e3ylI, edPER, egGEU,
+	eQ92R,
+	enNXF,
+	eHpqn, e4jVq, ejjRB, eXMEE, e16WF, eTvMO, ejieF, erMME, ePEXd, effHQ, epj10, e5C9i, eMvZq, e1M8a, e04LZ, exwFu, ehrE9, eXPT8, eYLLE, e5u7P, eRmSW, eLQG5, elTYG, e4J3F, eCkPo, ebPvF, eBVyw, e59oQ, edTMJ, euBEj, eX5JK,
+	elf6x, exrMF,
+	eDplq, e6JGO, eVsW2, efqE6, eFWKP, egPJu, e2vEX, eKPto, ehQL0, ewgli, ePV9c, egioW, ekbQ8, eEzPj, ePnfv, erEyz, eC2F8, e5qh3,
+	ejBpM, e2uNq,
+	exrRu, ewSu7,
+	e20CQ, e0vhR,
+	eDivZ, eyA7p, ewhkv, eLOai,
+	eGwPH, e4Iae,
+	eZARC, ejyve, eHEXE,
+	enX8V, eR42K,
+	ey7ad,
+	e1mK2, e11bb,
+	ei5Yq, eHDiy, eJUJ7,
+	eMaRE, e3F60, e2XHp, eLXnB, eBrx6,
+	e2sLO, ew9io,
+	eo44t, epoZf, elnjb, ePuJv, exUd5,
+	erinv, eBhAA,
+	e9iqi,
+	eq2Rq, eioYp, eezw1,
+	eWXeG, eYLE4,
+	eaAOg,
+	eRotc,
+	ePBpc, e4atd,
+	eR8o8, eekjg, eXaLX,
+	etok5, e1U8r,
+	eaffA,
+	eTNVW,
+	ewEK9, eTWI4,
+	eoYOA, eosWS,
+	euzm5, elb5s,
+	eKc67, eldh5,
+	e88Sn, ezR5v,
+	evtUu, eySO4,
+	eOG3Y, eKMiu,
+	ekXOq, eELPa,
+	eWmIq, eQfhH,
+	eKsSt, ebwJ7,
+	eyz5G, epx9W,
+	eIWRM, e8Tas,
+	eHJI7, ePzQc,
+	eeRIY, eJT01,
+	efRHW, eGdFo, eHzlN,
+	e7tu7, ejgF5,
+	eKbe2,
+	eoBEM, edeND, eP1eV, eFAGI, eLGNb, eDYJ8, e1ExH, eljYW, eBilY, ekZyi, eymRw, ecWzh,
+	eRGgo, e5eDd,
+	eRGqX, eJual,
+	ec0R6, ey9M6,
+	eK6Jx, efXkv, edPgc, eAguF, eudoX, eUEsn, eOLaE, emHkV,
+	eYTbU, ejVSI, eN9UO, eHw07, eoZLW,
+	eH0UF, eYvOr,
+	ed2dK, e9MnJ,
+	epyRf, eq5Y2,
+	eK960, eZAI1, ew53F, eqmZy,
+	eUrRg, eiRMZ,
+	ebhnx, eSwhb, ePrJH, eSbak, eJW6x, er9Hg,
+	evpk8, eaFtA,
+	ehrmU, e16Gi,
+	eQXoX, eni7y,
+	e07ac, eJJ7S,
+	e40mJ, eeDk5,
+	ev6mh, euwPo, eYHEo, eDf3G, efp8A, e4rsi, eD64F,
+	e5CHy, eH6Oz, ejhFJ, epjFh, eZP5M,
+	ehLXf, evqkg,
+	eDSp9, e4p6v,
+	ekngX, e8mvG,
+	eYlMX, enHEm,
+	ez91P, esuiA,
+	eN9UK, eFk2M, egPG9,
+	ePsvb, ef3Rm,
+	eT46e, e3skv,
+	eQbKP, eazow,
+	ev8JG, ewo86, eDP04,
+	esPM8, eDGlI,
+	eM3Ep, eSZLQ, eEj63,
+	e8i1e, ei6Jy,
+	eapjS, ed6gF, eZU6l, eQNlF, eutJF,
+	eRt4m, ezMoz,
+	eyu6N, e0RO8,
+	ez5eu, eZrp3, ePrvz, eH84t, eKcCu, ewbWQ, eAc4E, eJBvj, eZ334, errLD, e69Kl, eWx7p,
+	eLMHa, eD2UP,
+	eWnMx, eUx9m,
+	ecPrn, eDnLI,
+	euyqM, eOhW7,
+	e9fwr, ewXbV, eJl2p, enQI7, eaDgs, emtOH, eOXAw,
+	e07Ec, eUpto,
+	ecpTy, eTZvq,
+	eVDpa, eiN64,
+	e7Gqu, eTw7A,
+	ehUng, e8pC3, ei2fx,
+	eTnSP, e5Tos,
+	eVcVB, eZpVZ,
+	eGwF7, e3aH8, eXQBs, ei4Jl, eLyub, eEOIo, eDsyH, eGQJd, eeEMi, eYiv5,
+	evOIV, et5Gi,
+	eqFrt, eYbWo,
+	e9SJp, eLJWl,
+	e86dX, eiulI, eHstq, eyVgI, eqM4e,
+	e0qgz, eb9RL,
+	edzjo, eKJ1i,
+	eabN7, eNYFL, e0wh3, eLCia, eHINc, eAiJJ,
+	eCLyo, eKRjK, eFRYW,
+	eIhDg, ePiG3,
+	eLK5k, eAUm1, ef4Wz, eq7Hn, eWDmL,
+	eyK6B, eNxtS,
+	eLwTr, e2Hx2,
+	eBOV2, emxDz,
+	eWb6r, eI7vz,
+	eVz1B, eqOeV,
+	ea3JT, ewoGP, eiFlI, euthe, eWuxE, ePRIu, eKN2T, e4hvF,
+	eoWSd, etBbN,
+	eAsCm, epRhm,
+	eV247, eDeF7,
+	e20Wg, e4wcw,
+	esKbT, eCPGL,
+	ecspI, ewz04, ezvcS, eLla7, e0bXj, ecBB9, e5OAk,
+	eLdlk,
+	eqVrB, eGByv, ehKtR, eGEsc,
+	eiO9x, eWVvZ, ep8uk, eas3I, efXbh, e9Lf8, eA2hn,
+	eEshj, eJO0B,
+	ehWBr, ekIi8,
+	e7CeH, ex4Oy,
+	ehYrs, eY9v3,
+	eDfZj, ePaED,
+	e2MKg, eGkBH,
+	eevKs, eWUAe,
+	exUEK, ey9lW,
+	eDZWV, eI3EY,
+	eH0CB, e0h9t,
+	e40B7, etmIz, eevSQ,
+	evT8A, euvtv,
+	eHSdM, ekN6R,
+	eeY1k, eV1rY,
+	eibYR,
+	euN20, e3pdb,
+	esF5I,
+	e7gkL, evVNg, eOljD, e8vvS,
+	epmjT, exs21,
+	eIPUc, eu0oc, eUMwq,
+	ev4Z4, efGB1, eRrX7, eCyKx, eS9Gu, exYV7, eXp70, esqMp,
+	eetgi, ejtxv,
+	ePeUI, eqH6q,
+	ec8tB,
+	eDudx, e2lsz,
+	eiuPn, eQ9qm,
+	eRZtT, eD1AT,
+	ehTez, eP93H,
+	eqSxu, e8TKV, etcIz,
+	eLaEN, eAalS, exTB8,
+	emjFJ, ecMLP, eoAxo, exwhs, ejzwi, eHJNA,
+	e23dk, eg5mk,
+	ePBp1, ekPqt, eSnPR, eNk3i,
+	e9uLG, eMHiJ,
+	eHT4F, eY3bF, eRK40, epe9A, e51vU, eegBW, eyUaB, eLUVG, eWICz, e1hGi, e7nzy, ebwJn, e4QpM, e51jt, eqXAn, eQo0u, eegv1, ewikN, eLyKr, eibOG, eVU7Y, eLupx, evbGx, eCazJ, ewFkB, eswlK, eeulD,
+	eMhX0, eu8Tx,
+	ecymJ, eV3DG, eyrAQ, ezSKt, eGJJy, eP1wz, ePtDb, eOe5E, ePvDI, eE5v5,
+	e6Hub, eXE6I,
+	eZkds, eg6mn, e7P5S, eSGhQ, eEOVm,
+	eAelY, e5jYF,
+	ebSaV, eHMtK, eVXeo, eQqjX, emEpi,
+	eNqjd, e5lMW,
+	eijVf, eL8eo, ef69B, eE86e, exvxj,
+	e2ZSU, eskA6,
+	e76RU, eHkbW, ee0TE, e2Vzz, eyC9e,
+	exypG, ehHFH,
+	ev9qn, eGiQW,
+	echrp, ev78O,
+	eDwKL, eTkYl, eGM4P, eAYtw,
+	e7C1S, eosCg,
+	eO34s, ejA3x,
+	eneAA, ewmDv,
+	eVMdK, elgQE,
+	enFk1, eb4Bd,
+	eCIUq, eEpZ7,
+	eEmZM, e6vQa,
+	ecC3W, ekSrX,
+	epqHG, eNuYu,
+	eVr6d, eICw5,
+	eA8bG, eh7O8,
+	eNEHE, eKiM3, eSNN1, eYsC7,
+	eHROD, exAxC, ewbNK,
+	eKC20, eh7SI, e3uWY, eogUT, eLSB2,
+	eNHhX, esAHU, e4wRI,
+	eAWbJ, eTGrj, exNgd, eYVQz, eULU1, eM4y8, emGQ3,
+	ek8BV, e8UYE, eaM7I,
+	eeVeg, eSyd8, eYiPn, eKSoR, eb4pu, eZIhy, eNBt0, eqaoM,
+	eEFFy, eBSQu, eBipO,
+	ety0Y, eVTMX, ekI6w, eRlKC, e73AA,
+	eFu31, eBRKo, eBBj7,
+	eHHXg, eoMJa, eJUBn, epRGI,
+	eTpiS, euhX0, e7OJw,
+	eGVm3, etZyk, eGaal, evnp9, eXiWF,
+	exNgO, e5UvK, eEVC7,
+	eElCk, ezdVk, e1PU9, e5mdv,
+	etFLO, e3cHV, eJTrZ,
+	eCNVf, eyFcT, eFv7t, ekIax,
+	enNYm, eV7g8, e2mBV,
+	ez3dL, e1Xl2, eK5jq, ed4DN, emH5m, eN4sf, edFhX, eDNjw,
+	eGbMU, eIzIC, eR98x, eIe96, eq7N0, etamz, ezrXh,
+	eLr8x, e79Oj, eX5A0,
+	ewHli, e8jRr, eKzKA,
+	eS2BV, e0BWx, epfUP, eqx7v, eJz1Y, embOU,
+	eyVCa, eloxz, er05g,
+	eVMxS, eHChu, epU51, eKjFN, eUGWz, e6Ovj, eCS6v,
+	e64lv, etnBC, eNTha,
+	el6zP, eEjjU, eYdql, eD83X,
+	euIwW, eeDXJ, e38I9,
+	eBWVE, ew1Z3, eQeir, eX7YE, e08LY,
+	elQOg, elbOs, eVLtp,
+	eNoYB, ebxSW, eAbm7,
+	egiME, e0Z5R,
+	e2DEh, eVmb3,
+	e1SNK, eLQWy, ebvY3,
+	ea5rz, ezJZJ,
+	elhUf, ec1wv, ec2xX,
+	epODk, ezEI7,
+	exbUj, eDfDY,
+	eKan5, eHOa2, eS2tV, eiZSo, exroY,
+	ehEFp, emrnZ,
+	eqbxL, e7R4u, ePRMt, eaMmu,
+	ebeEk, exo7g,
+	eHpCO, eRXzc, eeLaW,
+	euaLD, ef26X,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi, e8mFB,
+	ecxMR, epSCS, e62sz, esPWz,
+	eHP3Z, elTV8,
+	epK94, eRTHW, eFOtI, e9QPX, ebjcn, eHn42, eUY1L, e5Aqi, e31TT, e1XWP, eYApc, eJouL, e9oez, eVt7S, eRdVH, ezO3T, evhXR,
+	e9i2C, ei2Uz,
+	elO3R, eOkmm, e0oTh, el2kE, eDtlN, enUSF, evfjq, eO0wn,
+	e4KsT, e2R7I,
+	e6YjH, ezbSW, en2Gb,
+	esDWa, eFK0Z,
+	ehO3M, ebyf5, e1vHh, esi0C,
+	e8h2E, eL0b3,
+	e5WOX, e2J80, etxho, e3APC,
+	efKX3, eog4N smithy.SchemaExtensions
+
+var iFsME = n("BatchUpdateCluster")
+var idpBO = n("CopySnapshot")
+var i8Wkp = n("CreateACL")
+var iy86I = n("CreateCluster")
+var iVryZ = n("CreateMultiRegionCluster")
+var iWAyb = n("CreateParameterGroup")
+var iJjzZ = n("CreateSnapshot")
+var iW2gR = n("CreateSubnetGroup")
+var iasjA = n("CreateUser")
+var iiXtf = n("DeleteACL")
+var ii9AT = n("DeleteCluster")
+var iGvyW = n("DeleteMultiRegionCluster")
+var iqS6b = n("DeleteParameterGroup")
+var i8VSY = n("DeleteSnapshot")
+var iMLkQ = n("DeleteSubnetGroup")
+var iP3Ut = n("DeleteUser")
+var ige5Z = n("DescribeACLs")
+var i6Wg3 = n("DescribeClusters")
+var ig35p = n("DescribeEngineVersions")
+var iWtj3 = n("DescribeEvents")
+var iV6n5 = n("DescribeMultiRegionClusters")
+var iagMf = n("DescribeMultiRegionParameterGroups")
+var i1cKM = n("DescribeMultiRegionParameters")
+var iscwj = n("DescribeParameterGroups")
+var ivEzS = n("DescribeParameters")
+var i272Y = n("DescribeReservedNodes")
+var iWRNL = n("DescribeReservedNodesOfferings")
+var i45n2 = n("DescribeServiceUpdates")
+var iEsFM = n("DescribeSnapshots")
+var iVhBx = n("DescribeSubnetGroups")
+var iB85N = n("DescribeUsers")
+var iEkHn = n("FailoverShard")
+var iDv6k = n("ListAllowedMultiRegionClusterUpdates")
+var iO5eu = n("ListAllowedNodeTypeUpdates")
+var iBNHD = n("ListTags")
+var iKbED = n("PurchaseReservedNodesOffering")
+var iXG54 = n("ResetParameterGroup")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i23GU = n("UpdateACL")
+var iBCUA = n("UpdateCluster")
+var i0ZtL = n("UpdateMultiRegionCluster")
+var iRbn8 = n("UpdateParameterGroup")
+var ico52 = n("UpdateSubnetGroup")
+var iI4rJ = n("UpdateUser")
+var ih0jt = n("AmazonMemoryDB")
+var i1bKn = n("AccessString")
+var i8njW = n("ACL")
+var iXYYI = n("ACLAlreadyExistsFault")
+var ioaoM = n("ACLClusterNameList")
+var i2J3v = n("ACLList")
+var iepOD = n("ACLName")
+var i3Ftc = n("ACLNameList")
+var i4PpV = n("ACLNotFoundFault")
+var iqLIP = n("ACLPendingChanges")
+var igWWe = n("ACLQuotaExceededFault")
+var i5GNe = n("ACLsUpdateStatus")
+var icYrE = n("APICallRateForCustomerExceededFault")
+var iZnZP = n("Authentication")
+var iKkxt = n("AuthenticationMode")
+var iqSaN = n("AuthenticationType")
+var iOryw = n("AvailabilityZone")
+var i6Nht = n("AwsQueryErrorMessage")
+var i3ylI = n("AZStatus")
+var iQ92R = n("Boolean")
+var inNXF = n("BooleanOptional")
+var iHpqn = n("Cluster")
+var ilf6x = n("ClusterAlreadyExistsFault")
+var iDplq = n("ClusterConfiguration")
+var ijBpM = n("ClusterList")
+var ixrRu = n("ClusterNameList")
+var i20CQ = n("ClusterNotFoundFault")
+var iDivZ = n("ClusterPendingUpdates")
+var iGwPH = n("ClusterQuotaForCustomerExceededFault")
+var iZARC = n("DataTieringStatus")
+var inX8V = n("DefaultUserRequired")
+var iy7ad = n("Double")
+var i1mK2 = n("DuplicateUserNameFault")
+var ii5Yq = n("Endpoint")
+var iMaRE = n("EngineVersionInfo")
+var i2sLO = n("EngineVersionInfoList")
+var io44t = n("Event")
+var irinv = n("EventList")
+var i9iqi = n("ExceptionMessage")
+var iq2Rq = n("Filter")
+var iWXeG = n("FilterList")
+var iaAOg = n("FilterName")
+var iRotc = n("FilterValue")
+var iPBpc = n("FilterValueList")
+var iR8o8 = n("InputAuthenticationType")
+var itok5 = n("InsufficientClusterCapacityFault")
+var iaffA = n("Integer")
+var iTNVW = n("IntegerOptional")
+var iwEK9 = n("InvalidACLStateFault")
+var ioYOA = n("InvalidARNFault")
+var iuzm5 = n("InvalidClusterStateFault")
+var iKc67 = n("InvalidCredentialsException")
+var i88Sn = n("InvalidKMSKeyFault")
+var ivtUu = n("InvalidMultiRegionClusterStateFault")
+var iOG3Y = n("InvalidNodeStateFault")
+var ikXOq = n("InvalidParameterCombinationException")
+var iWmIq = n("InvalidParameterGroupStateFault")
+var iKsSt = n("InvalidParameterValueException")
+var iyz5G = n("InvalidSnapshotStateFault")
+var iIWRM = n("InvalidSubnet")
+var iHJI7 = n("InvalidUserStateFault")
+var ieRIY = n("InvalidVPCNetworkStateFault")
+var ifRHW = n("IpDiscovery")
+var i7tu7 = n("KeyList")
+var iKbe2 = n("KmsKeyId")
+var ioBEM = n("MultiRegionCluster")
+var iRGgo = n("MultiRegionClusterAlreadyExistsFault")
+var iRGqX = n("MultiRegionClusterList")
+var ic0R6 = n("MultiRegionClusterNotFoundFault")
+var iK6Jx = n("MultiRegionParameter")
+var iYTbU = n("MultiRegionParameterGroup")
+var iH0UF = n("MultiRegionParameterGroupList")
+var id2dK = n("MultiRegionParameterGroupNotFoundFault")
+var ipyRf = n("MultiRegionParametersList")
+var iK960 = n("NetworkType")
+var iUrRg = n("NetworkTypeList")
+var ibhnx = n("Node")
+var ivpk8 = n("NodeList")
+var ihrmU = n("NodeQuotaForClusterExceededFault")
+var iQXoX = n("NodeQuotaForCustomerExceededFault")
+var i07ac = n("NodeTypeList")
+var i40mJ = n("NoOperationFault")
+var iv6mh = n("Parameter")
+var i5CHy = n("ParameterGroup")
+var ihLXf = n("ParameterGroupAlreadyExistsFault")
+var iDSp9 = n("ParameterGroupList")
+var ikngX = n("ParameterGroupNotFoundFault")
+var iYlMX = n("ParameterGroupQuotaExceededFault")
+var iz91P = n("ParameterNameList")
+var iN9UK = n("ParameterNameValue")
+var iPsvb = n("ParameterNameValueList")
+var iT46e = n("ParametersList")
+var iQbKP = n("PasswordListInput")
+var iv8JG = n("PendingModifiedServiceUpdate")
+var isPM8 = n("PendingModifiedServiceUpdateList")
+var iM3Ep = n("RecurringCharge")
+var i8i1e = n("RecurringChargeList")
+var iapjS = n("RegionalCluster")
+var iRt4m = n("RegionalClusterList")
+var iyu6N = n("ReplicaConfigurationRequest")
+var iz5eu = n("ReservedNode")
+var iLMHa = n("ReservedNodeAlreadyExistsFault")
+var iWnMx = n("ReservedNodeList")
+var icPrn = n("ReservedNodeNotFoundFault")
+var iuyqM = n("ReservedNodeQuotaExceededFault")
+var i9fwr = n("ReservedNodesOffering")
+var i07Ec = n("ReservedNodesOfferingList")
+var icpTy = n("ReservedNodesOfferingNotFoundFault")
+var iVDpa = n("ReshardingStatus")
+var i7Gqu = n("SecurityGroupIdsList")
+var ihUng = n("SecurityGroupMembership")
+var iTnSP = n("SecurityGroupMembershipList")
+var iVcVB = n("ServiceLinkedRoleNotFoundFault")
+var iGwF7 = n("ServiceUpdate")
+var ivOIV = n("ServiceUpdateList")
+var iqFrt = n("ServiceUpdateNotFoundFault")
+var i9SJp = n("ServiceUpdateRequest")
+var i86dX = n("ServiceUpdateStatus")
+var i0qgz = n("ServiceUpdateStatusList")
+var idzjo = n("ServiceUpdateType")
+var iabN7 = n("Shard")
+var iCLyo = n("ShardConfiguration")
+var iIhDg = n("ShardConfigurationRequest")
+var iLK5k = n("ShardDetail")
+var iyK6B = n("ShardDetails")
+var iLwTr = n("ShardList")
+var iBOV2 = n("ShardNotFoundFault")
+var iWb6r = n("ShardsPerClusterQuotaExceededFault")
+var iVz1B = n("SlotMigration")
+var ia3JT = n("Snapshot")
+var ioWSd = n("SnapshotAlreadyExistsFault")
+var iAsCm = n("SnapshotArnsList")
+var iV247 = n("SnapshotList")
+var i20Wg = n("SnapshotNotFoundFault")
+var isKbT = n("SnapshotQuotaExceededFault")
+var icspI = n("SourceType")
+var iLdlk = n("String")
+var iqVrB = n("Subnet")
+var iiO9x = n("SubnetGroup")
+var iEshj = n("SubnetGroupAlreadyExistsFault")
+var ihWBr = n("SubnetGroupInUseFault")
+var i7CeH = n("SubnetGroupList")
+var ihYrs = n("SubnetGroupNotFoundFault")
+var iDfZj = n("SubnetGroupQuotaExceededFault")
+var i2MKg = n("SubnetIdentifierList")
+var ievKs = n("SubnetInUse")
+var ixUEK = n("SubnetList")
+var iDZWV = n("SubnetNotAllowedFault")
+var iH0CB = n("SubnetQuotaExceededFault")
+var i40B7 = n("Tag")
+var ivT8A = n("TagList")
+var iHSdM = n("TagNotFoundFault")
+var ieY1k = n("TagQuotaPerResourceExceeded")
+var iibYR = n("TargetBucket")
+var iuN20 = n("TestFailoverNotAvailableFault")
+var isF5I = n("TStamp")
+var i7gkL = n("UnprocessedCluster")
+var ipmjT = n("UnprocessedClusterList")
+var iIPUc = n("UpdateStrategy")
+var iv4Z4 = n("User")
+var ietgi = n("UserAlreadyExistsFault")
+var iPeUI = n("UserList")
+var ic8tB = n("UserName")
+var iDudx = n("UserNameList")
+var iiuPn = n("UserNameListInput")
+var iRZtT = n("UserNotFoundFault")
+var ihTez = n("UserQuotaExceededFault")
+var iqSxu = n("BatchUpdateClusterRequest")
+var iLaEN = n("BatchUpdateClusterResponse")
+var imjFJ = n("CopySnapshotRequest")
+var i23dk = n("CopySnapshotResponse")
+var iPBp1 = n("CreateACLRequest")
+var i9uLG = n("CreateACLResponse")
+var iHT4F = n("CreateClusterRequest")
+var iMhX0 = n("CreateClusterResponse")
+var icymJ = n("CreateMultiRegionClusterRequest")
+var i6Hub = n("CreateMultiRegionClusterResponse")
+var iZkds = n("CreateParameterGroupRequest")
+var iAelY = n("CreateParameterGroupResponse")
+var ibSaV = n("CreateSnapshotRequest")
+var iNqjd = n("CreateSnapshotResponse")
+var iijVf = n("CreateSubnetGroupRequest")
+var i2ZSU = n("CreateSubnetGroupResponse")
+var i76RU = n("CreateUserRequest")
+var ixypG = n("CreateUserResponse")
+var iv9qn = n("DeleteACLRequest")
+var ichrp = n("DeleteACLResponse")
+var iDwKL = n("DeleteClusterRequest")
+var i7C1S = n("DeleteClusterResponse")
+var iO34s = n("DeleteMultiRegionClusterRequest")
+var ineAA = n("DeleteMultiRegionClusterResponse")
+var iVMdK = n("DeleteParameterGroupRequest")
+var inFk1 = n("DeleteParameterGroupResponse")
+var iCIUq = n("DeleteSnapshotRequest")
+var iEmZM = n("DeleteSnapshotResponse")
+var icC3W = n("DeleteSubnetGroupRequest")
+var ipqHG = n("DeleteSubnetGroupResponse")
+var iVr6d = n("DeleteUserRequest")
+var iA8bG = n("DeleteUserResponse")
+var iNEHE = n("DescribeACLsRequest")
+var iHROD = n("DescribeACLsResponse")
+var iKC20 = n("DescribeClustersRequest")
+var iNHhX = n("DescribeClustersResponse")
+var iAWbJ = n("DescribeEngineVersionsRequest")
+var ik8BV = n("DescribeEngineVersionsResponse")
+var ieVeg = n("DescribeEventsRequest")
+var iEFFy = n("DescribeEventsResponse")
+var ity0Y = n("DescribeMultiRegionClustersRequest")
+var iFu31 = n("DescribeMultiRegionClustersResponse")
+var iHHXg = n("DescribeMultiRegionParameterGroupsRequest")
+var iTpiS = n("DescribeMultiRegionParameterGroupsResponse")
+var iGVm3 = n("DescribeMultiRegionParametersRequest")
+var ixNgO = n("DescribeMultiRegionParametersResponse")
+var iElCk = n("DescribeParameterGroupsRequest")
+var itFLO = n("DescribeParameterGroupsResponse")
+var iCNVf = n("DescribeParametersRequest")
+var inNYm = n("DescribeParametersResponse")
+var iz3dL = n("DescribeReservedNodesRequest")
+var iGbMU = n("DescribeReservedNodesOfferingsRequest")
+var iLr8x = n("DescribeReservedNodesOfferingsResponse")
+var iwHli = n("DescribeReservedNodesResponse")
+var iS2BV = n("DescribeServiceUpdatesRequest")
+var iyVCa = n("DescribeServiceUpdatesResponse")
+var iVMxS = n("DescribeSnapshotsRequest")
+var i64lv = n("DescribeSnapshotsResponse")
+var il6zP = n("DescribeSubnetGroupsRequest")
+var iuIwW = n("DescribeSubnetGroupsResponse")
+var iBWVE = n("DescribeUsersRequest")
+var ilQOg = n("DescribeUsersResponse")
+var iNoYB = n("FailoverShardRequest")
+var igiME = n("FailoverShardResponse")
+var i2DEh = n("ListAllowedMultiRegionClusterUpdatesRequest")
+var i1SNK = n("ListAllowedMultiRegionClusterUpdatesResponse")
+var ia5rz = n("ListAllowedNodeTypeUpdatesRequest")
+var ilhUf = n("ListAllowedNodeTypeUpdatesResponse")
+var ipODk = n("ListTagsRequest")
+var ixbUj = n("ListTagsResponse")
+var iKan5 = n("PurchaseReservedNodesOfferingRequest")
+var ihEFp = n("PurchaseReservedNodesOfferingResponse")
+var iqbxL = n("ResetParameterGroupRequest")
+var ibeEk = n("ResetParameterGroupResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var icxMR = n("UpdateACLRequest")
+var iHP3Z = n("UpdateACLResponse")
+var ipK94 = n("UpdateClusterRequest")
+var i9i2C = n("UpdateClusterResponse")
+var ilO3R = n("UpdateMultiRegionClusterRequest")
+var i4KsT = n("UpdateMultiRegionClusterResponse")
+var i6YjH = n("UpdateParameterGroupRequest")
+var isDWa = n("UpdateParameterGroupResponse")
+var ihO3M = n("UpdateSubnetGroupRequest")
+var i8h2E = n("UpdateSubnetGroupResponse")
+var i5WOX = n("UpdateUserRequest")
+var ifKX3 = n("UpdateUserResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://memorydb.amazonaws.com/doc/2021-01-01/"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ACLAlreadyExists",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ACLNotFound",
+	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ACLQuotaExceeded",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "APICallRateForCustomerExceeded",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ClusterAlreadyExists",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "Cluster"}}, DirectMask: 0x8}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ClusterNotFound",
+	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ClusterQuotaForCustomerExceeded",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "DefaultUserRequired",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "DuplicateUserName",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "Event"}}, DirectMask: 0x8}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InsufficientClusterCapacity",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidACLState",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidARN",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidClusterState",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 408}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidCredentialsException",
+	StatusCode: 408}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidKMSKeyFault",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidMultiRegionClusterState",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidNodeState",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidParameterCombination",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidParameterGroupState",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidParameterValue",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidSnapshotState",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidSubnet",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidUserState",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "InvalidVPCNetworkStateFault",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "MultiRegionClusterAlreadyExistsFault",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "MultiRegionClusterNotFound",
+	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "MultiRegionParameterGroup"}}, DirectMask: 0x8}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "MultiRegionParameterGroupNotFoundFault",
+	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "MultiRegionParameter"}}, DirectMask: 0x8}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "Node"}}, DirectMask: 0x8}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "NodeQuotaForClusterExceeded",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "NodeQuotaForCustomerExceeded",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "NoOperationFault",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ParameterGroupAlreadyExists",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "ParameterGroup"}}, DirectMask: 0x8}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ParameterGroupNotFound",
+	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ParameterGroupQuotaExceeded",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "ParameterNameValue"}}, DirectMask: 0x8}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "Parameter"}}, DirectMask: 0x8}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "PendingModifiedServiceUpdate"}}, DirectMask: 0x8}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "RecurringCharge"}}, DirectMask: 0x8}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "RegionalCluster"}}, DirectMask: 0x8}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ReservedNodeAlreadyExists",
+	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "ReservedNode"}}, DirectMask: 0x8}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ReservedNodeNotFound",
+	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ReservedNodeQuotaExceeded",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "ReservedNodesOffering"}}, DirectMask: 0x8}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ReservedNodesOfferingNotFound",
+	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "SecurityGroupId"}}, DirectMask: 0x8}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ServiceLinkedRoleNotFoundFault",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "ServiceUpdate"}}, DirectMask: 0x8}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ServiceUpdateNotFoundFault",
+	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "Shard"}}, DirectMask: 0x8}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ShardNotFoundFault",
+	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ShardsPerClusterQuotaExceeded",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SnapshotAlreadyExistsFault",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "SnapshotArn"}}, DirectMask: 0x8}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SnapshotNotFoundFault",
+	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SnapshotQuotaExceededFault",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SubnetGroupAlreadyExists",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SubnetGroupInUse",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SubnetGroupNotFoundFault",
+	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SubnetGroupQuotaExceeded",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "SubnetIdentifier"}}, DirectMask: 0x8}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SubnetInUse",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "Subnet"}}, DirectMask: 0x8}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SubnetNotAllowedFault",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "SubnetQuotaExceededFault",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "Tag"}}, DirectMask: 0x8}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TagNotFound",
+	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TagQuotaPerResourceExceeded",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "TestFailoverNotAvailableFault",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, &smithytraits.XMLName{Name: "UnprocessedCluster"}}, DirectMask: 0x8}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "UserAlreadyExists",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "UserNotFound",
+	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "UserQuotaExceeded",
+	StatusCode: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+
+var m8njW = l(&sVhE3, &sHmDL, &sO3gd, &stMl9, &sKBkG, &sOAil, &sCtGi)
+var mXYYI = l(&sx5KV)
+var moaoM = l(&s0eNh)
+var m2J3v = l(&sdrY4)
+var m3Ftc = l(&sJgNQ)
+var m4PpV = l(&s9Tf5)
+var mqLIP = l(&suWNf, &s5GRn)
+var mgWWe = l(&sZznG)
+var m5GNe = l(&s6KBa)
+var mcYrE = l(&slQ9I)
+var mZnZP = l(&sOJgt, &sqYdb)
+var mKkxt = l(&srnyF, &sxOlL)
+var mqSaN = l(&skyiz, &s38Jg, &sMHac)
+var mOryw = l(&s4dxD)
+var m3ylI = l(&sdPER, &sgGEU)
+var mHpqn = lh(&hHpqn, &s4jVq, &sjjRB, &sXMEE, &s16WF, &sTvMO, &sjieF, &srMME, &sPEXd, &sffHQ, &spj10, &s5C9i, &sMvZq, &s1M8a, &s04LZ, &sxwFu, &shrE9, &sXPT8, &sYLLE, &s5u7P, &sRmSW, &sLQG5, &slTYG, &s4J3F, &sCkPo, &sbPvF, &sBVyw, &s59oQ, &sdTMJ, &suBEj, &sX5JK)
+var mlf6x = l(&sxrMF)
+var mDplq = lh(&hDplq, &s6JGO, &sVsW2, &sfqE6, &sFWKP, &sgPJu, &s2vEX, &sKPto, &shQL0, &swgli, &sPV9c, &sgioW, &skbQ8, &sEzPj, &sPnfv, &srEyz, &sC2F8, &s5qh3)
+var mjBpM = l(&s2uNq)
+var mxrRu = l(&swSu7)
+var m20CQ = l(&s0vhR)
+var mDivZ = l(&syA7p, &swhkv, &sLOai)
+var mGwPH = l(&s4Iae)
+var mZARC = l(&sjyve, &sHEXE)
+var mnX8V = l(&sR42K)
+var m1mK2 = l(&s11bb)
+var mi5Yq = l(&sHDiy, &sJUJ7)
+var mMaRE = l(&s3F60, &s2XHp, &sLXnB, &sBrx6)
+var m2sLO = l(&sw9io)
+var mo44t = l(&spoZf, &slnjb, &sPuJv, &sxUd5)
+var mrinv = l(&sBhAA)
+var mq2Rq = l(&sioYp, &sezw1)
+var mWXeG = l(&sYLE4)
+var mPBpc = l(&s4atd)
+var mR8o8 = l(&sekjg, &sXaLX)
+var mtok5 = l(&s1U8r)
+var mwEK9 = l(&sTWI4)
+var moYOA = l(&sosWS)
+var muzm5 = l(&slb5s)
+var mKc67 = l(&sldh5)
+var m88Sn = l(&szR5v)
+var mvtUu = l(&sySO4)
+var mOG3Y = l(&sKMiu)
+var mkXOq = l(&sELPa)
+var mWmIq = l(&sQfhH)
+var mKsSt = l(&sbwJ7)
+var myz5G = l(&spx9W)
+var mIWRM = l(&s8Tas)
+var mHJI7 = l(&sPzQc)
+var meRIY = l(&sJT01)
+var mfRHW = l(&sGdFo, &sHzlN)
+var m7tu7 = l(&sjgF5)
+var moBEM = lh(&hoBEM, &sdeND, &sP1eV, &sFAGI, &sLGNb, &sDYJ8, &s1ExH, &sljYW, &sBilY, &skZyi, &symRw, &scWzh)
+var mRGgo = l(&s5eDd)
+var mRGqX = l(&sJual)
+var mc0R6 = l(&sy9M6)
+var mK6Jx = l(&sfXkv, &sdPgc, &sAguF, &sudoX, &sUEsn, &sOLaE, &smHkV)
+var mYTbU = l(&sjVSI, &sN9UO, &sHw07, &soZLW)
+var mH0UF = l(&sYvOr)
+var md2dK = l(&s9MnJ)
+var mpyRf = l(&sq5Y2)
+var mK960 = l(&sZAI1, &sw53F, &sqmZy)
+var mUrRg = l(&siRMZ)
+var mbhnx = l(&sSwhb, &sPrJH, &sSbak, &sJW6x, &sr9Hg)
+var mvpk8 = l(&saFtA)
+var mhrmU = l(&s16Gi)
+var mQXoX = l(&sni7y)
+var m07ac = l(&sJJ7S)
+var m40mJ = l(&seDk5)
+var mv6mh = l(&suwPo, &sYHEo, &sDf3G, &sfp8A, &s4rsi, &sD64F)
+var m5CHy = l(&sH6Oz, &sjhFJ, &spjFh, &sZP5M)
+var mhLXf = l(&svqkg)
+var mDSp9 = l(&s4p6v)
+var mkngX = l(&s8mvG)
+var mYlMX = l(&snHEm)
+var mz91P = l(&ssuiA)
+var mN9UK = l(&sFk2M, &sgPG9)
+var mPsvb = l(&sf3Rm)
+var mT46e = l(&s3skv)
+var mQbKP = l(&sazow)
+var mv8JG = l(&swo86, &sDP04)
+var msPM8 = l(&sDGlI)
+var mM3Ep = l(&sSZLQ, &sEj63)
+var m8i1e = l(&si6Jy)
+var mapjS = l(&sd6gF, &sZU6l, &sQNlF, &sutJF)
+var mRt4m = l(&szMoz)
+var myu6N = l(&s0RO8)
+var mz5eu = lh(&hz5eu, &sZrp3, &sPrvz, &sH84t, &sKcCu, &swbWQ, &sAc4E, &sJBvj, &sZ334, &srrLD, &s69Kl, &sWx7p)
+var mLMHa = l(&sD2UP)
+var mWnMx = l(&sUx9m)
+var mcPrn = l(&sDnLI)
+var muyqM = l(&sOhW7)
+var m9fwr = l(&swXbV, &sJl2p, &snQI7, &saDgs, &smtOH, &sOXAw)
+var m07Ec = l(&sUpto)
+var mcpTy = l(&sTZvq)
+var mVDpa = l(&siN64)
+var m7Gqu = l(&sTw7A)
+var mhUng = l(&s8pC3, &si2fx)
+var mTnSP = l(&s5Tos)
+var mVcVB = l(&sZpVZ)
+var mGwF7 = lh(&hGwF7, &s3aH8, &sXQBs, &si4Jl, &sLyub, &sEOIo, &sDsyH, &sGQJd, &seEMi, &sYiv5)
+var mvOIV = l(&st5Gi)
+var mqFrt = l(&sYbWo)
+var m9SJp = l(&sLJWl)
+var m86dX = l(&siulI, &sHstq, &syVgI, &sqM4e)
+var m0qgz = l(&sb9RL)
+var mdzjo = l(&sKJ1i)
+var mabN7 = l(&sNYFL, &s0wh3, &sLCia, &sHINc, &sAiJJ)
+var mCLyo = l(&sKRjK, &sFRYW)
+var mIhDg = l(&sPiG3)
+var mLK5k = l(&sAUm1, &sf4Wz, &sq7Hn, &sWDmL)
+var myK6B = l(&sNxtS)
+var mLwTr = l(&s2Hx2)
+var mBOV2 = l(&smxDz)
+var mWb6r = l(&sI7vz)
+var mVz1B = l(&sqOeV)
+var ma3JT = l(&swoGP, &siFlI, &suthe, &sWuxE, &sPRIu, &sKN2T, &s4hvF)
+var moWSd = l(&stBbN)
+var mAsCm = l(&spRhm)
+var mV247 = l(&sDeF7)
+var m20Wg = l(&s4wcw)
+var msKbT = l(&sCPGL)
+var mcspI = l(&swz04, &szvcS, &sLla7, &s0bXj, &scBB9, &s5OAk)
+var mqVrB = l(&sGByv, &shKtR, &sGEsc)
+var miO9x = l(&sWVvZ, &sp8uk, &sas3I, &sfXbh, &s9Lf8, &sA2hn)
+var mEshj = l(&sJO0B)
+var mhWBr = l(&skIi8)
+var m7CeH = l(&sx4Oy)
+var mhYrs = l(&sY9v3)
+var mDfZj = l(&sPaED)
+var m2MKg = l(&sGkBH)
+var mevKs = l(&sWUAe)
+var mxUEK = l(&sy9lW)
+var mDZWV = l(&sI3EY)
+var mH0CB = l(&s0h9t)
+var m40B7 = l(&stmIz, &sevSQ)
+var mvT8A = l(&suvtv)
+var mHSdM = l(&skN6R)
+var meY1k = l(&sV1rY)
+var muN20 = l(&s3pdb)
+var m7gkL = l(&svVNg, &sOljD, &s8vvS)
+var mpmjT = l(&sxs21)
+var mIPUc = l(&su0oc, &sUMwq)
+var mv4Z4 = l(&sfGB1, &sRrX7, &sCyKx, &sS9Gu, &sxYV7, &sXp70, &ssqMp)
+var metgi = l(&sjtxv)
+var mPeUI = l(&sqH6q)
+var mDudx = l(&s2lsz)
+var miuPn = l(&sQ9qm)
+var mRZtT = l(&sD1AT)
+var mhTez = l(&sP93H)
+var mqSxu = l(&s8TKV, &stcIz)
+var mLaEN = l(&sAalS, &sxTB8)
+var mmjFJ = l(&scMLP, &soAxo, &sxwhs, &sjzwi, &sHJNA)
+var m23dk = l(&sg5mk)
+var mPBp1 = l(&skPqt, &sSnPR, &sNk3i)
+var m9uLG = l(&sMHiJ)
+var mHT4F = lh(&hHT4F, &sY3bF, &sRK40, &spe9A, &s51vU, &segBW, &syUaB, &sLUVG, &sWICz, &s1hGi, &s7nzy, &sbwJn, &s4QpM, &s51jt, &sqXAn, &sQo0u, &segv1, &swikN, &sLyKr, &sibOG, &sVU7Y, &sLupx, &svbGx, &sCazJ, &swFkB, &sswlK, &seulD)
+var mMhX0 = l(&su8Tx)
+var mcymJ = lh(&hcymJ, &sV3DG, &syrAQ, &szSKt, &sGJJy, &sP1wz, &sPtDb, &sOe5E, &sPvDI, &sE5v5)
+var m6Hub = l(&sXE6I)
+var mZkds = l(&sg6mn, &s7P5S, &sSGhQ, &sEOVm)
+var mAelY = l(&s5jYF)
+var mbSaV = l(&sHMtK, &sVXeo, &sQqjX, &smEpi)
+var mNqjd = l(&s5lMW)
+var mijVf = l(&sL8eo, &sf69B, &sE86e, &sxvxj)
+var m2ZSU = l(&sskA6)
+var m76RU = l(&sHkbW, &se0TE, &s2Vzz, &syC9e)
+var mxypG = l(&shHFH)
+var mv9qn = l(&sGiQW)
+var mchrp = l(&sv78O)
+var mDwKL = l(&sTkYl, &sGM4P, &sAYtw)
+var m7C1S = l(&sosCg)
+var mO34s = l(&sjA3x)
+var mneAA = l(&swmDv)
+var mVMdK = l(&slgQE)
+var mnFk1 = l(&sb4Bd)
+var mCIUq = l(&sEpZ7)
+var mEmZM = l(&s6vQa)
+var mcC3W = l(&skSrX)
+var mpqHG = l(&sNuYu)
+var mVr6d = l(&sICw5)
+var mA8bG = l(&sh7O8)
+var mNEHE = l(&sKiM3, &sSNN1, &sYsC7)
+var mHROD = l(&sxAxC, &swbNK)
+var mKC20 = l(&sh7SI, &s3uWY, &sogUT, &sLSB2)
+var mNHhX = l(&ssAHU, &s4wRI)
+var mAWbJ = l(&sTGrj, &sxNgd, &sYVQz, &sULU1, &sM4y8, &smGQ3)
+var mk8BV = l(&s8UYE, &saM7I)
+var meVeg = l(&sSyd8, &sYiPn, &sKSoR, &sb4pu, &sZIhy, &sNBt0, &sqaoM)
+var mEFFy = l(&sBSQu, &sBipO)
+var mty0Y = l(&sVTMX, &skI6w, &sRlKC, &s73AA)
+var mFu31 = l(&sBRKo, &sBBj7)
+var mHHXg = l(&soMJa, &sJUBn, &spRGI)
+var mTpiS = l(&suhX0, &s7OJw)
+var mGVm3 = l(&stZyk, &sGaal, &svnp9, &sXiWF)
+var mxNgO = l(&s5UvK, &sEVC7)
+var mElCk = l(&szdVk, &s1PU9, &s5mdv)
+var mtFLO = l(&s3cHV, &sJTrZ)
+var mCNVf = l(&syFcT, &sFv7t, &skIax)
+var mnNYm = l(&sV7g8, &s2mBV)
+var mz3dL = l(&s1Xl2, &sK5jq, &sd4DN, &smH5m, &sN4sf, &sdFhX, &sDNjw)
+var mGbMU = l(&sIzIC, &sR98x, &sIe96, &sq7N0, &stamz, &szrXh)
+var mLr8x = l(&s79Oj, &sX5A0)
+var mwHli = l(&s8jRr, &sKzKA)
+var mS2BV = l(&s0BWx, &spfUP, &sqx7v, &sJz1Y, &smbOU)
+var myVCa = l(&sloxz, &sr05g)
+var mVMxS = l(&sHChu, &spU51, &sKjFN, &sUGWz, &s6Ovj, &sCS6v)
+var m64lv = l(&stnBC, &sNTha)
+var ml6zP = l(&sEjjU, &sYdql, &sD83X)
+var muIwW = l(&seDXJ, &s38I9)
+var mBWVE = l(&sw1Z3, &sQeir, &sX7YE, &s08LY)
+var mlQOg = l(&slbOs, &sVLtp)
+var mNoYB = l(&sbxSW, &sAbm7)
+var mgiME = l(&s0Z5R)
+var m2DEh = l(&sVmb3)
+var m1SNK = l(&sLQWy, &sbvY3)
+var ma5rz = l(&szJZJ)
+var mlhUf = l(&sc1wv, &sc2xX)
+var mpODk = l(&szEI7)
+var mxbUj = l(&sDfDY)
+var mKan5 = l(&sHOa2, &sS2tV, &siZSo, &sxroY)
+var mhEFp = l(&smrnZ)
+var mqbxL = l(&s7R4u, &sPRMt, &saMmu)
+var mbeEk = l(&sxo7g)
+var mHpCO = l(&sRXzc, &seLaW)
+var muaLD = l(&sf26X)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mR4oi = l(&s8mFB)
+var mcxMR = l(&spSCS, &s62sz, &ssPWz)
+var mHP3Z = l(&slTV8)
+var mpK94 = lh(&hpK94, &sRTHW, &sFOtI, &s9QPX, &sbjcn, &sHn42, &sUY1L, &s5Aqi, &s31TT, &s1XWP, &sYApc, &sJouL, &s9oez, &sVt7S, &sRdVH, &szO3T, &svhXR)
+var m9i2C = l(&si2Uz)
+var mlO3R = l(&sOkmm, &s0oTh, &sl2kE, &sDtlN, &snUSF, &svfjq, &sO0wn)
+var m4KsT = l(&s2R7I)
+var m6YjH = l(&szbSW, &sn2Gb)
+var msDWa = l(&sFK0Z)
+var mhO3M = l(&sbyf5, &s1vHh, &ssi0C)
+var m8h2E = l(&sL0b3)
+var m5WOX = l(&s2J80, &stxho, &s3APC)
+var mfKX3 = l(&sog4N)
+
+var hHpqn = smithy.MemberHash{Seed: 7268, Slots: []uint16{
+	12, 4, 14, 0, 0, 23, 11, 21, 0, 16, 1, 0, 0, 0, 0, 24, 0, 0, 0, 7, 15, 22, 26, 0,
+	0, 0, 0, 0, 13, 0, 0, 29, 9, 0, 0, 0, 6, 18, 19, 30, 25, 0, 8, 0, 0, 10, 5, 0,
+	0, 0, 0, 20, 0, 0, 3, 17, 0, 0, 0, 0, 27, 0, 28, 2,
+}}
+var hDplq = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 3, 0, 0, 0, 2, 6, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4,
+	11, 15, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 16, 0, 17, 0, 0, 0, 0, 10, 1, 0,
+	0, 0, 0, 0, 0, 0, 0, 12, 14, 0, 0, 13, 8, 0, 0, 0,
+}}
+var hoBEM = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	4, 11, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 8, 0, 0, 0, 7, 0, 10, 5, 0, 0, 0, 9,
+	3, 6, 0, 0, 0, 0, 0, 0,
+}}
+var hz5eu = smithy.MemberHash{Seed: 14, Slots: []uint16{
+	0, 3, 11, 0, 0, 7, 5, 0, 0, 0, 10, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+	0, 4, 2, 9, 0, 0, 0, 6,
+}}
+var hGwF7 = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	1, 0, 8, 0, 0, 0, 0, 6, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 9, 0,
+	0, 0, 0, 2, 3, 5, 0, 0,
+}}
+var hHT4F = smithy.MemberHash{Seed: 504, Slots: []uint16{
+	15, 0, 0, 0, 20, 0, 0, 7, 6, 0, 0, 0, 19, 0, 0, 0, 0, 0, 10, 0, 17, 0, 0, 2,
+	0, 22, 0, 5, 23, 0, 0, 3, 0, 0, 16, 8, 24, 0, 0, 12, 0, 0, 9, 0, 25, 0, 26, 0,
+	0, 13, 0, 0, 1, 0, 0, 0, 4, 0, 0, 11, 0, 18, 14, 21,
+}}
+var hcymJ = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 9, 0, 8, 0, 0, 4, 6, 3, 0, 0, 0, 0, 0, 5, 0, 1, 0, 0, 0, 2, 0, 0, 0,
+	7, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hpK94 = smithy.MemberHash{Seed: 21, Slots: []uint16{
+	0, 10, 7, 0, 0, 1, 3, 6, 11, 0, 13, 0, 0, 8, 0, 12, 0, 0, 0, 0, 5, 0, 2, 0,
+	15, 9, 0, 0, 0, 16, 4, 14,
+}}
+
+var sFsME = s(&iFsME, nil, nil, kO, &eFsME)
+var sdpBO = s(&idpBO, nil, nil, kO, &edpBO)
+var s8Wkp = s(&i8Wkp, nil, nil, kO, &e8Wkp)
+var sy86I = s(&iy86I, nil, nil, kO, &ey86I)
+var sVryZ = s(&iVryZ, nil, nil, kO, &eVryZ)
+var sWAyb = s(&iWAyb, nil, nil, kO, &eWAyb)
+var sJjzZ = s(&iJjzZ, nil, nil, kO, &eJjzZ)
+var sW2gR = s(&iW2gR, nil, nil, kO, &eW2gR)
+var sasjA = s(&iasjA, nil, nil, kO, &easjA)
+var siXtf = s(&iiXtf, nil, nil, kO, &eiXtf)
+var si9AT = s(&ii9AT, nil, nil, kO, &ei9AT)
+var sGvyW = s(&iGvyW, nil, nil, kO, &eGvyW)
+var sqS6b = s(&iqS6b, nil, nil, kO, &eqS6b)
+var s8VSY = s(&i8VSY, nil, nil, kO, &e8VSY)
+var sMLkQ = s(&iMLkQ, nil, nil, kO, &eMLkQ)
+var sP3Ut = s(&iP3Ut, nil, nil, kO, &eP3Ut)
+var sge5Z = s(&ige5Z, nil, nil, kO, &ege5Z)
+var s6Wg3 = s(&i6Wg3, nil, nil, kO, &e6Wg3)
+var sg35p = s(&ig35p, nil, nil, kO, &eg35p)
+var sWtj3 = s(&iWtj3, nil, nil, kO, &eWtj3)
+var sV6n5 = s(&iV6n5, nil, nil, kO, &eV6n5)
+var sagMf = s(&iagMf, nil, nil, kO, &eagMf)
+var s1cKM = s(&i1cKM, nil, nil, kO, &e1cKM)
+var sscwj = s(&iscwj, nil, nil, kO, &escwj)
+var svEzS = s(&ivEzS, nil, nil, kO, &evEzS)
+var s272Y = s(&i272Y, nil, nil, kO, &e272Y)
+var sWRNL = s(&iWRNL, nil, nil, kO, &eWRNL)
+var s45n2 = s(&i45n2, nil, nil, kO, &e45n2)
+var sEsFM = s(&iEsFM, nil, nil, kO, &eEsFM)
+var sVhBx = s(&iVhBx, nil, nil, kO, &eVhBx)
+var sB85N = s(&iB85N, nil, nil, kO, &eB85N)
+var sEkHn = s(&iEkHn, nil, nil, kO, &eEkHn)
+var sDv6k = s(&iDv6k, nil, nil, kO, &eDv6k)
+var sO5eu = s(&iO5eu, nil, nil, kO, &eO5eu)
+var sBNHD = s(&iBNHD, nil, nil, kO, &eBNHD)
+var sKbED = s(&iKbED, nil, nil, kO, &eKbED)
+var sXG54 = s(&iXG54, nil, nil, kO, &eXG54)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var s23GU = s(&i23GU, nil, nil, kO, &e23GU)
+var sBCUA = s(&iBCUA, nil, nil, kO, &eBCUA)
+var s0ZtL = s(&i0ZtL, nil, nil, kO, &e0ZtL)
+var sRbn8 = s(&iRbn8, nil, nil, kO, &eRbn8)
+var sco52 = s(&ico52, nil, nil, kO, &eco52)
+var sI4rJ = s(&iI4rJ, nil, nil, kO, &eI4rJ)
+var sh0jt = s(&ih0jt, nil, &t1, kV, &eh0jt)
+var s1bKn = s(&i1bKn, nil, nil, ks, &e1bKn)
+var s8njW = s(&i8njW, &m8njW, nil, kT, &e8njW)
+var sVhE3 = f("Name", &iLdlk, nil, nil, ks, &eVhE3)
+var sHmDL = f("Status", &iLdlk, nil, nil, ks, &eHmDL)
+var sO3gd = f("UserNames", &iDudx, &mDudx, nil, kL, &eO3gd)
+var stMl9 = f("MinimumEngineVersion", &iLdlk, nil, nil, ks, &etMl9)
+var sKBkG = f("PendingChanges", &iqLIP, &mqLIP, nil, kT, &eKBkG)
+var sOAil = f("Clusters", &ioaoM, &moaoM, nil, kL, &eOAil)
+var sCtGi = f("ARN", &iLdlk, nil, nil, ks, &eCtGi)
+var sXYYI = s(&iXYYI, &mXYYI, &t2, kT, &eXYYI)
+var sx5KV = f("message", &i9iqi, nil, nil, ks, &ex5KV)
+var soaoM = s(&ioaoM, &moaoM, nil, kL, &eoaoM)
+var s0eNh = f("member", &iLdlk, nil, nil, ks, &e0eNh)
+var s2J3v = s(&i2J3v, &m2J3v, nil, kL, &e2J3v)
+var sdrY4 = f("member", &i8njW, &m8njW, nil, kT, &edrY4)
+var sepOD = s(&iepOD, nil, nil, ks, &eepOD)
+var s3Ftc = s(&i3Ftc, &m3Ftc, nil, kL, &e3Ftc)
+var sJgNQ = f("member", &iepOD, nil, nil, ks, &eJgNQ)
+var s4PpV = s(&i4PpV, &m4PpV, &t3, kT, &e4PpV)
+var s9Tf5 = f("message", &i9iqi, nil, nil, ks, &e9Tf5)
+var sqLIP = s(&iqLIP, &mqLIP, nil, kT, &eqLIP)
+var suWNf = f("UserNamesToRemove", &iDudx, &mDudx, nil, kL, &euWNf)
+var s5GRn = f("UserNamesToAdd", &iDudx, &mDudx, nil, kL, &e5GRn)
+var sgWWe = s(&igWWe, &mgWWe, &t4, kT, &egWWe)
+var sZznG = f("message", &i9iqi, nil, nil, ks, &eZznG)
+var s5GNe = s(&i5GNe, &m5GNe, nil, kT, &e5GNe)
+var s6KBa = f("ACLToApply", &iepOD, nil, nil, ks, &e6KBa)
+var scYrE = s(&icYrE, &mcYrE, &t5, kT, &ecYrE)
+var slQ9I = f("message", &i9iqi, nil, nil, ks, &elQ9I)
+var sZnZP = s(&iZnZP, &mZnZP, nil, kT, &eZnZP)
+var sOJgt = f("Type", &iqSaN, &mqSaN, nil, ke, &eOJgt)
+var sqYdb = f("PasswordCount", &iTNVW, nil, nil, ki, &eqYdb)
+var sKkxt = s(&iKkxt, &mKkxt, nil, kT, &eKkxt)
+var srnyF = f("Type", &iR8o8, &mR8o8, nil, ke, &ernyF)
+var sxOlL = f("Passwords", &iQbKP, &mQbKP, nil, kL, &exOlL)
+var sqSaN = s(&iqSaN, &mqSaN, nil, ke, &eqSaN)
+var skyiz = f("PASSWORD", &pUnit, nil, nil, kT, &ekyiz)
+var s38Jg = f("NO_PASSWORD", &pUnit, nil, nil, kT, &e38Jg)
+var sMHac = f("IAM", &pUnit, nil, nil, kT, &eMHac)
+var sOryw = s(&iOryw, &mOryw, nil, kT, &eOryw)
+var s4dxD = f("Name", &iLdlk, nil, nil, ks, &e4dxD)
+var s6Nht = s(&i6Nht, nil, nil, ks, &e6Nht)
+var s3ylI = s(&i3ylI, &m3ylI, nil, ke, &e3ylI)
+var sdPER = f("SingleAZ", &pUnit, nil, nil, kT, &edPER)
+var sgGEU = f("MultiAZ", &pUnit, nil, nil, kT, &egGEU)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var snNXF = s(&inNXF, nil, nil, kz, &enNXF)
+var sHpqn = s(&iHpqn, &mHpqn, nil, kT, &eHpqn)
+var s4jVq = f("Name", &iLdlk, nil, nil, ks, &e4jVq)
+var sjjRB = f("Description", &iLdlk, nil, nil, ks, &ejjRB)
+var sXMEE = f("Status", &iLdlk, nil, nil, ks, &eXMEE)
+var s16WF = f("PendingUpdates", &iDivZ, &mDivZ, nil, kT, &e16WF)
+var sTvMO = f("MultiRegionClusterName", &iLdlk, nil, nil, ks, &eTvMO)
+var sjieF = f("NumberOfShards", &iTNVW, nil, nil, ki, &ejieF)
+var srMME = f("Shards", &iLwTr, &mLwTr, nil, kL, &erMME)
+var sPEXd = f("AvailabilityMode", &i3ylI, &m3ylI, nil, ke, &ePEXd)
+var sffHQ = f("ClusterEndpoint", &ii5Yq, &mi5Yq, nil, kT, &effHQ)
+var spj10 = f("NodeType", &iLdlk, nil, nil, ks, &epj10)
+var s5C9i = f("Engine", &iLdlk, nil, nil, ks, &e5C9i)
+var sMvZq = f("EngineVersion", &iLdlk, nil, nil, ks, &eMvZq)
+var s1M8a = f("EnginePatchVersion", &iLdlk, nil, nil, ks, &e1M8a)
+var s04LZ = f("ParameterGroupName", &iLdlk, nil, nil, ks, &e04LZ)
+var sxwFu = f("ParameterGroupStatus", &iLdlk, nil, nil, ks, &exwFu)
+var shrE9 = f("SecurityGroups", &iTnSP, &mTnSP, nil, kL, &ehrE9)
+var sXPT8 = f("SubnetGroupName", &iLdlk, nil, nil, ks, &eXPT8)
+var sYLLE = f("TLSEnabled", &inNXF, nil, nil, kz, &eYLLE)
+var s5u7P = f("KmsKeyId", &iLdlk, nil, nil, ks, &e5u7P)
+var sRmSW = f("ARN", &iLdlk, nil, nil, ks, &eRmSW)
+var sLQG5 = f("SnsTopicArn", &iLdlk, nil, nil, ks, &eLQG5)
+var slTYG = f("SnsTopicStatus", &iLdlk, nil, nil, ks, &elTYG)
+var s4J3F = f("SnapshotRetentionLimit", &iTNVW, nil, nil, ki, &e4J3F)
+var sCkPo = f("MaintenanceWindow", &iLdlk, nil, nil, ks, &eCkPo)
+var sbPvF = f("SnapshotWindow", &iLdlk, nil, nil, ks, &ebPvF)
+var sBVyw = f("ACLName", &iepOD, nil, nil, ks, &eBVyw)
+var s59oQ = f("AutoMinorVersionUpgrade", &inNXF, nil, nil, kz, &e59oQ)
+var sdTMJ = f("DataTiering", &iZARC, &mZARC, nil, ke, &edTMJ)
+var suBEj = f("NetworkType", &iK960, &mK960, nil, ke, &euBEj)
+var sX5JK = f("IpDiscovery", &ifRHW, &mfRHW, nil, ke, &eX5JK)
+var slf6x = s(&ilf6x, &mlf6x, &t6, kT, &elf6x)
+var sxrMF = f("message", &i9iqi, nil, nil, ks, &exrMF)
+var sDplq = s(&iDplq, &mDplq, nil, kT, &eDplq)
+var s6JGO = f("Name", &iLdlk, nil, nil, ks, &e6JGO)
+var sVsW2 = f("Description", &iLdlk, nil, nil, ks, &eVsW2)
+var sfqE6 = f("NodeType", &iLdlk, nil, nil, ks, &efqE6)
+var sFWKP = f("Engine", &iLdlk, nil, nil, ks, &eFWKP)
+var sgPJu = f("EngineVersion", &iLdlk, nil, nil, ks, &egPJu)
+var s2vEX = f("MaintenanceWindow", &iLdlk, nil, nil, ks, &e2vEX)
+var sKPto = f("TopicArn", &iLdlk, nil, nil, ks, &eKPto)
+var shQL0 = f("Port", &iTNVW, nil, nil, ki, &ehQL0)
+var swgli = f("ParameterGroupName", &iLdlk, nil, nil, ks, &ewgli)
+var sPV9c = f("SubnetGroupName", &iLdlk, nil, nil, ks, &ePV9c)
+var sgioW = f("VpcId", &iLdlk, nil, nil, ks, &egioW)
+var skbQ8 = f("SnapshotRetentionLimit", &iTNVW, nil, nil, ki, &ekbQ8)
+var sEzPj = f("SnapshotWindow", &iLdlk, nil, nil, ks, &eEzPj)
+var sPnfv = f("NumShards", &iTNVW, nil, nil, ki, &ePnfv)
+var srEyz = f("Shards", &iyK6B, &myK6B, nil, kL, &erEyz)
+var sC2F8 = f("MultiRegionParameterGroupName", &iLdlk, nil, nil, ks, &eC2F8)
+var s5qh3 = f("MultiRegionClusterName", &iLdlk, nil, nil, ks, &e5qh3)
+var sjBpM = s(&ijBpM, &mjBpM, nil, kL, &ejBpM)
+var s2uNq = f("member", &iHpqn, &mHpqn, &t7, kT, &e2uNq)
+var sxrRu = s(&ixrRu, &mxrRu, nil, kL, &exrRu)
+var swSu7 = f("member", &iLdlk, nil, nil, ks, &ewSu7)
+var s20CQ = s(&i20CQ, &m20CQ, &t8, kT, &e20CQ)
+var s0vhR = f("message", &i9iqi, nil, nil, ks, &e0vhR)
+var sDivZ = s(&iDivZ, &mDivZ, nil, kT, &eDivZ)
+var syA7p = f("Resharding", &iVDpa, &mVDpa, nil, kT, &eyA7p)
+var swhkv = f("ACLs", &i5GNe, &m5GNe, nil, kT, &ewhkv)
+var sLOai = f("ServiceUpdates", &isPM8, &msPM8, nil, kL, &eLOai)
+var sGwPH = s(&iGwPH, &mGwPH, &t9, kT, &eGwPH)
+var s4Iae = f("message", &i9iqi, nil, nil, ks, &e4Iae)
+var sZARC = s(&iZARC, &mZARC, nil, ke, &eZARC)
+var sjyve = f("TRUE", &pUnit, nil, nil, kT, &ejyve)
+var sHEXE = f("FALSE", &pUnit, nil, nil, kT, &eHEXE)
+var snX8V = s(&inX8V, &mnX8V, &t10, kT, &enX8V)
+var sR42K = f("message", &i9iqi, nil, nil, ks, &eR42K)
+var sy7ad = s(&iy7ad, nil, nil, kx, &ey7ad)
+var s1mK2 = s(&i1mK2, &m1mK2, &t11, kT, &e1mK2)
+var s11bb = f("message", &i9iqi, nil, nil, ks, &e11bb)
+var si5Yq = s(&ii5Yq, &mi5Yq, nil, kT, &ei5Yq)
+var sHDiy = f("Address", &iLdlk, nil, nil, ks, &eHDiy)
+var sJUJ7 = f("Port", &iaffA, nil, nil, ki, &eJUJ7)
+var sMaRE = s(&iMaRE, &mMaRE, nil, kT, &eMaRE)
+var s3F60 = f("Engine", &iLdlk, nil, nil, ks, &e3F60)
+var s2XHp = f("EngineVersion", &iLdlk, nil, nil, ks, &e2XHp)
+var sLXnB = f("EnginePatchVersion", &iLdlk, nil, nil, ks, &eLXnB)
+var sBrx6 = f("ParameterGroupFamily", &iLdlk, nil, nil, ks, &eBrx6)
+var s2sLO = s(&i2sLO, &m2sLO, nil, kL, &e2sLO)
+var sw9io = f("member", &iMaRE, &mMaRE, nil, kT, &ew9io)
+var so44t = s(&io44t, &mo44t, nil, kT, &eo44t)
+var spoZf = f("SourceName", &iLdlk, nil, nil, ks, &epoZf)
+var slnjb = f("SourceType", &icspI, &mcspI, nil, ke, &elnjb)
+var sPuJv = f("Message", &iLdlk, nil, nil, ks, &ePuJv)
+var sxUd5 = f("Date", &isF5I, nil, nil, kt, &exUd5)
+var srinv = s(&irinv, &mrinv, nil, kL, &erinv)
+var sBhAA = f("member", &io44t, &mo44t, &t12, kT, &eBhAA)
+var s9iqi = s(&i9iqi, nil, nil, ks, &e9iqi)
+var sq2Rq = s(&iq2Rq, &mq2Rq, nil, kT, &eq2Rq)
+var sioYp = f("Name", &iaAOg, nil, nil, ks, &eioYp)
+var sezw1 = f("Values", &iPBpc, &mPBpc, nil, kL, &eezw1)
+var sWXeG = s(&iWXeG, &mWXeG, nil, kL, &eWXeG)
+var sYLE4 = f("member", &iq2Rq, &mq2Rq, nil, kT, &eYLE4)
+var saAOg = s(&iaAOg, nil, nil, ks, &eaAOg)
+var sRotc = s(&iRotc, nil, nil, ks, &eRotc)
+var sPBpc = s(&iPBpc, &mPBpc, nil, kL, &ePBpc)
+var s4atd = f("member", &iRotc, nil, nil, ks, &e4atd)
+var sR8o8 = s(&iR8o8, &mR8o8, nil, ke, &eR8o8)
+var sekjg = f("PASSWORD", &pUnit, nil, nil, kT, &eekjg)
+var sXaLX = f("IAM", &pUnit, nil, nil, kT, &eXaLX)
+var stok5 = s(&itok5, &mtok5, &t13, kT, &etok5)
+var s1U8r = f("message", &i9iqi, nil, nil, ks, &e1U8r)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sTNVW = s(&iTNVW, nil, nil, ki, &eTNVW)
+var swEK9 = s(&iwEK9, &mwEK9, &t14, kT, &ewEK9)
+var sTWI4 = f("message", &i9iqi, nil, nil, ks, &eTWI4)
+var soYOA = s(&ioYOA, &moYOA, &t15, kT, &eoYOA)
+var sosWS = f("message", &i9iqi, nil, nil, ks, &eosWS)
+var suzm5 = s(&iuzm5, &muzm5, &t16, kT, &euzm5)
+var slb5s = f("message", &i9iqi, nil, nil, ks, &elb5s)
+var sKc67 = s(&iKc67, &mKc67, &t17, kT, &eKc67)
+var sldh5 = f("message", &i9iqi, nil, nil, ks, &eldh5)
+var s88Sn = s(&i88Sn, &m88Sn, &t18, kT, &e88Sn)
+var szR5v = f("message", &i9iqi, nil, nil, ks, &ezR5v)
+var svtUu = s(&ivtUu, &mvtUu, &t19, kT, &evtUu)
+var sySO4 = f("message", &i9iqi, nil, nil, ks, &eySO4)
+var sOG3Y = s(&iOG3Y, &mOG3Y, &t20, kT, &eOG3Y)
+var sKMiu = f("message", &i9iqi, nil, nil, ks, &eKMiu)
+var skXOq = s(&ikXOq, &mkXOq, &t21, kT, &ekXOq)
+var sELPa = f("message", &i6Nht, nil, nil, ks, &eELPa)
+var sWmIq = s(&iWmIq, &mWmIq, &t22, kT, &eWmIq)
+var sQfhH = f("message", &i9iqi, nil, nil, ks, &eQfhH)
+var sKsSt = s(&iKsSt, &mKsSt, &t23, kT, &eKsSt)
+var sbwJ7 = f("message", &i6Nht, nil, nil, ks, &ebwJ7)
+var syz5G = s(&iyz5G, &myz5G, &t24, kT, &eyz5G)
+var spx9W = f("message", &i9iqi, nil, nil, ks, &epx9W)
+var sIWRM = s(&iIWRM, &mIWRM, &t25, kT, &eIWRM)
+var s8Tas = f("message", &i9iqi, nil, nil, ks, &e8Tas)
+var sHJI7 = s(&iHJI7, &mHJI7, &t26, kT, &eHJI7)
+var sPzQc = f("message", &i9iqi, nil, nil, ks, &ePzQc)
+var seRIY = s(&ieRIY, &meRIY, &t27, kT, &eeRIY)
+var sJT01 = f("message", &i9iqi, nil, nil, ks, &eJT01)
+var sfRHW = s(&ifRHW, &mfRHW, nil, ke, &efRHW)
+var sGdFo = f("IPV4", &pUnit, nil, nil, kT, &eGdFo)
+var sHzlN = f("IPV6", &pUnit, nil, nil, kT, &eHzlN)
+var s7tu7 = s(&i7tu7, &m7tu7, nil, kL, &e7tu7)
+var sjgF5 = f("member", &iLdlk, nil, nil, ks, &ejgF5)
+var sKbe2 = s(&iKbe2, nil, nil, ks, &eKbe2)
+var soBEM = s(&ioBEM, &moBEM, nil, kT, &eoBEM)
+var sdeND = f("MultiRegionClusterName", &iLdlk, nil, nil, ks, &edeND)
+var sP1eV = f("Description", &iLdlk, nil, nil, ks, &eP1eV)
+var sFAGI = f("Status", &iLdlk, nil, nil, ks, &eFAGI)
+var sLGNb = f("NodeType", &iLdlk, nil, nil, ks, &eLGNb)
+var sDYJ8 = f("Engine", &iLdlk, nil, nil, ks, &eDYJ8)
+var s1ExH = f("EngineVersion", &iLdlk, nil, nil, ks, &e1ExH)
+var sljYW = f("NumberOfShards", &iTNVW, nil, nil, ki, &eljYW)
+var sBilY = f("Clusters", &iRt4m, &mRt4m, nil, kL, &eBilY)
+var skZyi = f("MultiRegionParameterGroupName", &iLdlk, nil, nil, ks, &ekZyi)
+var symRw = f("TLSEnabled", &inNXF, nil, nil, kz, &eymRw)
+var scWzh = f("ARN", &iLdlk, nil, nil, ks, &ecWzh)
+var sRGgo = s(&iRGgo, &mRGgo, &t28, kT, &eRGgo)
+var s5eDd = f("message", &i9iqi, nil, nil, ks, &e5eDd)
+var sRGqX = s(&iRGqX, &mRGqX, nil, kL, &eRGqX)
+var sJual = f("member", &ioBEM, &moBEM, nil, kT, &eJual)
+var sc0R6 = s(&ic0R6, &mc0R6, &t29, kT, &ec0R6)
+var sy9M6 = f("message", &i9iqi, nil, nil, ks, &ey9M6)
+var sK6Jx = s(&iK6Jx, &mK6Jx, nil, kT, &eK6Jx)
+var sfXkv = f("Name", &iLdlk, nil, nil, ks, &efXkv)
+var sdPgc = f("Value", &iLdlk, nil, nil, ks, &edPgc)
+var sAguF = f("Description", &iLdlk, nil, nil, ks, &eAguF)
+var sudoX = f("Source", &iLdlk, nil, nil, ks, &eudoX)
+var sUEsn = f("DataType", &iLdlk, nil, nil, ks, &eUEsn)
+var sOLaE = f("AllowedValues", &iLdlk, nil, nil, ks, &eOLaE)
+var smHkV = f("MinimumEngineVersion", &iLdlk, nil, nil, ks, &emHkV)
+var sYTbU = s(&iYTbU, &mYTbU, nil, kT, &eYTbU)
+var sjVSI = f("Name", &iLdlk, nil, nil, ks, &ejVSI)
+var sN9UO = f("Family", &iLdlk, nil, nil, ks, &eN9UO)
+var sHw07 = f("Description", &iLdlk, nil, nil, ks, &eHw07)
+var soZLW = f("ARN", &iLdlk, nil, nil, ks, &eoZLW)
+var sH0UF = s(&iH0UF, &mH0UF, nil, kL, &eH0UF)
+var sYvOr = f("member", &iYTbU, &mYTbU, &t30, kT, &eYvOr)
+var sd2dK = s(&id2dK, &md2dK, &t31, kT, &ed2dK)
+var s9MnJ = f("message", &i9iqi, nil, nil, ks, &e9MnJ)
+var spyRf = s(&ipyRf, &mpyRf, nil, kL, &epyRf)
+var sq5Y2 = f("member", &iK6Jx, &mK6Jx, &t32, kT, &eq5Y2)
+var sK960 = s(&iK960, &mK960, nil, ke, &eK960)
+var sZAI1 = f("IPV4", &pUnit, nil, nil, kT, &eZAI1)
+var sw53F = f("IPV6", &pUnit, nil, nil, kT, &ew53F)
+var sqmZy = f("DUAL_STACK", &pUnit, nil, nil, kT, &eqmZy)
+var sUrRg = s(&iUrRg, &mUrRg, nil, kL, &eUrRg)
+var siRMZ = f("member", &iK960, &mK960, nil, ke, &eiRMZ)
+var sbhnx = s(&ibhnx, &mbhnx, nil, kT, &ebhnx)
+var sSwhb = f("Name", &iLdlk, nil, nil, ks, &eSwhb)
+var sPrJH = f("Status", &iLdlk, nil, nil, ks, &ePrJH)
+var sSbak = f("AvailabilityZone", &iLdlk, nil, nil, ks, &eSbak)
+var sJW6x = f("CreateTime", &isF5I, nil, nil, kt, &eJW6x)
+var sr9Hg = f("Endpoint", &ii5Yq, &mi5Yq, nil, kT, &er9Hg)
+var svpk8 = s(&ivpk8, &mvpk8, nil, kL, &evpk8)
+var saFtA = f("member", &ibhnx, &mbhnx, &t33, kT, &eaFtA)
+var shrmU = s(&ihrmU, &mhrmU, &t34, kT, &ehrmU)
+var s16Gi = f("message", &i9iqi, nil, nil, ks, &e16Gi)
+var sQXoX = s(&iQXoX, &mQXoX, &t35, kT, &eQXoX)
+var sni7y = f("message", &i9iqi, nil, nil, ks, &eni7y)
+var s07ac = s(&i07ac, &m07ac, nil, kL, &e07ac)
+var sJJ7S = f("member", &iLdlk, nil, nil, ks, &eJJ7S)
+var s40mJ = s(&i40mJ, &m40mJ, &t36, kT, &e40mJ)
+var seDk5 = f("message", &i9iqi, nil, nil, ks, &eeDk5)
+var sv6mh = s(&iv6mh, &mv6mh, nil, kT, &ev6mh)
+var suwPo = f("Name", &iLdlk, nil, nil, ks, &euwPo)
+var sYHEo = f("Value", &iLdlk, nil, nil, ks, &eYHEo)
+var sDf3G = f("Description", &iLdlk, nil, nil, ks, &eDf3G)
+var sfp8A = f("DataType", &iLdlk, nil, nil, ks, &efp8A)
+var s4rsi = f("AllowedValues", &iLdlk, nil, nil, ks, &e4rsi)
+var sD64F = f("MinimumEngineVersion", &iLdlk, nil, nil, ks, &eD64F)
+var s5CHy = s(&i5CHy, &m5CHy, nil, kT, &e5CHy)
+var sH6Oz = f("Name", &iLdlk, nil, nil, ks, &eH6Oz)
+var sjhFJ = f("Family", &iLdlk, nil, nil, ks, &ejhFJ)
+var spjFh = f("Description", &iLdlk, nil, nil, ks, &epjFh)
+var sZP5M = f("ARN", &iLdlk, nil, nil, ks, &eZP5M)
+var shLXf = s(&ihLXf, &mhLXf, &t37, kT, &ehLXf)
+var svqkg = f("message", &i9iqi, nil, nil, ks, &evqkg)
+var sDSp9 = s(&iDSp9, &mDSp9, nil, kL, &eDSp9)
+var s4p6v = f("member", &i5CHy, &m5CHy, &t38, kT, &e4p6v)
+var skngX = s(&ikngX, &mkngX, &t39, kT, &ekngX)
+var s8mvG = f("message", &i9iqi, nil, nil, ks, &e8mvG)
+var sYlMX = s(&iYlMX, &mYlMX, &t40, kT, &eYlMX)
+var snHEm = f("message", &i9iqi, nil, nil, ks, &enHEm)
+var sz91P = s(&iz91P, &mz91P, nil, kL, &ez91P)
+var ssuiA = f("member", &iLdlk, nil, nil, ks, &esuiA)
+var sN9UK = s(&iN9UK, &mN9UK, nil, kT, &eN9UK)
+var sFk2M = f("ParameterName", &iLdlk, nil, nil, ks, &eFk2M)
+var sgPG9 = f("ParameterValue", &iLdlk, nil, nil, ks, &egPG9)
+var sPsvb = s(&iPsvb, &mPsvb, nil, kL, &ePsvb)
+var sf3Rm = f("member", &iN9UK, &mN9UK, &t41, kT, &ef3Rm)
+var sT46e = s(&iT46e, &mT46e, nil, kL, &eT46e)
+var s3skv = f("member", &iv6mh, &mv6mh, &t42, kT, &e3skv)
+var sQbKP = s(&iQbKP, &mQbKP, nil, kL, &eQbKP)
+var sazow = f("member", &iLdlk, nil, nil, ks, &eazow)
+var sv8JG = s(&iv8JG, &mv8JG, nil, kT, &ev8JG)
+var swo86 = f("ServiceUpdateName", &iLdlk, nil, nil, ks, &ewo86)
+var sDP04 = f("Status", &i86dX, &m86dX, nil, ke, &eDP04)
+var ssPM8 = s(&isPM8, &msPM8, nil, kL, &esPM8)
+var sDGlI = f("member", &iv8JG, &mv8JG, &t43, kT, &eDGlI)
+var sM3Ep = s(&iM3Ep, &mM3Ep, nil, kT, &eM3Ep)
+var sSZLQ = f("RecurringChargeAmount", &iy7ad, nil, nil, kx, &eSZLQ)
+var sEj63 = f("RecurringChargeFrequency", &iLdlk, nil, nil, ks, &eEj63)
+var s8i1e = s(&i8i1e, &m8i1e, nil, kL, &e8i1e)
+var si6Jy = f("member", &iM3Ep, &mM3Ep, &t44, kT, &ei6Jy)
+var sapjS = s(&iapjS, &mapjS, nil, kT, &eapjS)
+var sd6gF = f("ClusterName", &iLdlk, nil, nil, ks, &ed6gF)
+var sZU6l = f("Region", &iLdlk, nil, nil, ks, &eZU6l)
+var sQNlF = f("Status", &iLdlk, nil, nil, ks, &eQNlF)
+var sutJF = f("ARN", &iLdlk, nil, nil, ks, &eutJF)
+var sRt4m = s(&iRt4m, &mRt4m, nil, kL, &eRt4m)
+var szMoz = f("member", &iapjS, &mapjS, &t45, kT, &ezMoz)
+var syu6N = s(&iyu6N, &myu6N, nil, kT, &eyu6N)
+var s0RO8 = f("ReplicaCount", &iaffA, nil, nil, ki, &e0RO8)
+var sz5eu = s(&iz5eu, &mz5eu, nil, kT, &ez5eu)
+var sZrp3 = f("ReservationId", &iLdlk, nil, nil, ks, &eZrp3)
+var sPrvz = f("ReservedNodesOfferingId", &iLdlk, nil, nil, ks, &ePrvz)
+var sH84t = f("NodeType", &iLdlk, nil, nil, ks, &eH84t)
+var sKcCu = f("StartTime", &isF5I, nil, nil, kt, &eKcCu)
+var swbWQ = f("Duration", &iaffA, nil, nil, ki, &ewbWQ)
+var sAc4E = f("FixedPrice", &iy7ad, nil, nil, kx, &eAc4E)
+var sJBvj = f("NodeCount", &iaffA, nil, nil, ki, &eJBvj)
+var sZ334 = f("OfferingType", &iLdlk, nil, nil, ks, &eZ334)
+var srrLD = f("State", &iLdlk, nil, nil, ks, &errLD)
+var s69Kl = f("RecurringCharges", &i8i1e, &m8i1e, nil, kL, &e69Kl)
+var sWx7p = f("ARN", &iLdlk, nil, nil, ks, &eWx7p)
+var sLMHa = s(&iLMHa, &mLMHa, &t46, kT, &eLMHa)
+var sD2UP = f("message", &i9iqi, nil, nil, ks, &eD2UP)
+var sWnMx = s(&iWnMx, &mWnMx, nil, kL, &eWnMx)
+var sUx9m = f("member", &iz5eu, &mz5eu, &t47, kT, &eUx9m)
+var scPrn = s(&icPrn, &mcPrn, &t48, kT, &ecPrn)
+var sDnLI = f("message", &i9iqi, nil, nil, ks, &eDnLI)
+var suyqM = s(&iuyqM, &muyqM, &t49, kT, &euyqM)
+var sOhW7 = f("message", &i9iqi, nil, nil, ks, &eOhW7)
+var s9fwr = s(&i9fwr, &m9fwr, nil, kT, &e9fwr)
+var swXbV = f("ReservedNodesOfferingId", &iLdlk, nil, nil, ks, &ewXbV)
+var sJl2p = f("NodeType", &iLdlk, nil, nil, ks, &eJl2p)
+var snQI7 = f("Duration", &iaffA, nil, nil, ki, &enQI7)
+var saDgs = f("FixedPrice", &iy7ad, nil, nil, kx, &eaDgs)
+var smtOH = f("OfferingType", &iLdlk, nil, nil, ks, &emtOH)
+var sOXAw = f("RecurringCharges", &i8i1e, &m8i1e, nil, kL, &eOXAw)
+var s07Ec = s(&i07Ec, &m07Ec, nil, kL, &e07Ec)
+var sUpto = f("member", &i9fwr, &m9fwr, &t50, kT, &eUpto)
+var scpTy = s(&icpTy, &mcpTy, &t51, kT, &ecpTy)
+var sTZvq = f("message", &i9iqi, nil, nil, ks, &eTZvq)
+var sVDpa = s(&iVDpa, &mVDpa, nil, kT, &eVDpa)
+var siN64 = f("SlotMigration", &iVz1B, &mVz1B, nil, kT, &eiN64)
+var s7Gqu = s(&i7Gqu, &m7Gqu, nil, kL, &e7Gqu)
+var sTw7A = f("member", &iLdlk, nil, &t52, ks, &eTw7A)
+var shUng = s(&ihUng, &mhUng, nil, kT, &ehUng)
+var s8pC3 = f("SecurityGroupId", &iLdlk, nil, nil, ks, &e8pC3)
+var si2fx = f("Status", &iLdlk, nil, nil, ks, &ei2fx)
+var sTnSP = s(&iTnSP, &mTnSP, nil, kL, &eTnSP)
+var s5Tos = f("member", &ihUng, &mhUng, nil, kT, &e5Tos)
+var sVcVB = s(&iVcVB, &mVcVB, &t53, kT, &eVcVB)
+var sZpVZ = f("message", &i9iqi, nil, nil, ks, &eZpVZ)
+var sGwF7 = s(&iGwF7, &mGwF7, nil, kT, &eGwF7)
+var s3aH8 = f("ClusterName", &iLdlk, nil, nil, ks, &e3aH8)
+var sXQBs = f("ServiceUpdateName", &iLdlk, nil, nil, ks, &eXQBs)
+var si4Jl = f("ReleaseDate", &isF5I, nil, nil, kt, &ei4Jl)
+var sLyub = f("Description", &iLdlk, nil, nil, ks, &eLyub)
+var sEOIo = f("Status", &i86dX, &m86dX, nil, ke, &eEOIo)
+var sDsyH = f("Type", &idzjo, &mdzjo, nil, ke, &eDsyH)
+var sGQJd = f("Engine", &iLdlk, nil, nil, ks, &eGQJd)
+var seEMi = f("NodesUpdated", &iLdlk, nil, nil, ks, &eeEMi)
+var sYiv5 = f("AutoUpdateStartDate", &isF5I, nil, nil, kt, &eYiv5)
+var svOIV = s(&ivOIV, &mvOIV, nil, kL, &evOIV)
+var st5Gi = f("member", &iGwF7, &mGwF7, &t54, kT, &et5Gi)
+var sqFrt = s(&iqFrt, &mqFrt, &t55, kT, &eqFrt)
+var sYbWo = f("message", &i9iqi, nil, nil, ks, &eYbWo)
+var s9SJp = s(&i9SJp, &m9SJp, nil, kT, &e9SJp)
+var sLJWl = f("ServiceUpdateNameToApply", &iLdlk, nil, nil, ks, &eLJWl)
+var s86dX = s(&i86dX, &m86dX, nil, ke, &e86dX)
+var siulI = f("NOT_APPLIED", &pUnit, nil, nil, kT, &eiulI)
+var sHstq = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eHstq)
+var syVgI = f("COMPLETE", &pUnit, nil, nil, kT, &eyVgI)
+var sqM4e = f("SCHEDULED", &pUnit, nil, nil, kT, &eqM4e)
+var s0qgz = s(&i0qgz, &m0qgz, nil, kL, &e0qgz)
+var sb9RL = f("member", &i86dX, &m86dX, nil, ke, &eb9RL)
+var sdzjo = s(&idzjo, &mdzjo, nil, ke, &edzjo)
+var sKJ1i = f("SECURITY_UPDATE", &pUnit, nil, nil, kT, &eKJ1i)
+var sabN7 = s(&iabN7, &mabN7, nil, kT, &eabN7)
+var sNYFL = f("Name", &iLdlk, nil, nil, ks, &eNYFL)
+var s0wh3 = f("Status", &iLdlk, nil, nil, ks, &e0wh3)
+var sLCia = f("Slots", &iLdlk, nil, nil, ks, &eLCia)
+var sHINc = f("Nodes", &ivpk8, &mvpk8, nil, kL, &eHINc)
+var sAiJJ = f("NumberOfNodes", &iTNVW, nil, nil, ki, &eAiJJ)
+var sCLyo = s(&iCLyo, &mCLyo, nil, kT, &eCLyo)
+var sKRjK = f("Slots", &iLdlk, nil, nil, ks, &eKRjK)
+var sFRYW = f("ReplicaCount", &iTNVW, nil, nil, ki, &eFRYW)
+var sIhDg = s(&iIhDg, &mIhDg, nil, kT, &eIhDg)
+var sPiG3 = f("ShardCount", &iaffA, nil, nil, ki, &ePiG3)
+var sLK5k = s(&iLK5k, &mLK5k, nil, kT, &eLK5k)
+var sAUm1 = f("Name", &iLdlk, nil, nil, ks, &eAUm1)
+var sf4Wz = f("Configuration", &iCLyo, &mCLyo, nil, kT, &ef4Wz)
+var sq7Hn = f("Size", &iLdlk, nil, nil, ks, &eq7Hn)
+var sWDmL = f("SnapshotCreationTime", &isF5I, nil, nil, kt, &eWDmL)
+var syK6B = s(&iyK6B, &myK6B, nil, kL, &eyK6B)
+var sNxtS = f("member", &iLK5k, &mLK5k, nil, kT, &eNxtS)
+var sLwTr = s(&iLwTr, &mLwTr, nil, kL, &eLwTr)
+var s2Hx2 = f("member", &iabN7, &mabN7, &t56, kT, &e2Hx2)
+var sBOV2 = s(&iBOV2, &mBOV2, &t57, kT, &eBOV2)
+var smxDz = f("message", &i9iqi, nil, nil, ks, &emxDz)
+var sWb6r = s(&iWb6r, &mWb6r, &t58, kT, &eWb6r)
+var sI7vz = f("message", &i9iqi, nil, nil, ks, &eI7vz)
+var sVz1B = s(&iVz1B, &mVz1B, nil, kT, &eVz1B)
+var sqOeV = f("ProgressPercentage", &iy7ad, nil, nil, kx, &eqOeV)
+var sa3JT = s(&ia3JT, &ma3JT, nil, kT, &ea3JT)
+var swoGP = f("Name", &iLdlk, nil, nil, ks, &ewoGP)
+var siFlI = f("Status", &iLdlk, nil, nil, ks, &eiFlI)
+var suthe = f("Source", &iLdlk, nil, nil, ks, &euthe)
+var sWuxE = f("KmsKeyId", &iLdlk, nil, nil, ks, &eWuxE)
+var sPRIu = f("ARN", &iLdlk, nil, nil, ks, &ePRIu)
+var sKN2T = f("ClusterConfiguration", &iDplq, &mDplq, nil, kT, &eKN2T)
+var s4hvF = f("DataTiering", &iZARC, &mZARC, nil, ke, &e4hvF)
+var soWSd = s(&ioWSd, &moWSd, &t59, kT, &eoWSd)
+var stBbN = f("message", &i9iqi, nil, nil, ks, &etBbN)
+var sAsCm = s(&iAsCm, &mAsCm, nil, kL, &eAsCm)
+var spRhm = f("member", &iLdlk, nil, &t60, ks, &epRhm)
+var sV247 = s(&iV247, &mV247, nil, kL, &eV247)
+var sDeF7 = f("member", &ia3JT, &ma3JT, nil, kT, &eDeF7)
+var s20Wg = s(&i20Wg, &m20Wg, &t61, kT, &e20Wg)
+var s4wcw = f("message", &i9iqi, nil, nil, ks, &e4wcw)
+var ssKbT = s(&isKbT, &msKbT, &t62, kT, &esKbT)
+var sCPGL = f("message", &i9iqi, nil, nil, ks, &eCPGL)
+var scspI = s(&icspI, &mcspI, nil, ke, &ecspI)
+var swz04 = f("node", &pUnit, nil, nil, kT, &ewz04)
+var szvcS = f("parameter_group", &pUnit, nil, nil, kT, &ezvcS)
+var sLla7 = f("subnet_group", &pUnit, nil, nil, kT, &eLla7)
+var s0bXj = f("cluster", &pUnit, nil, nil, kT, &e0bXj)
+var scBB9 = f("user", &pUnit, nil, nil, kT, &ecBB9)
+var s5OAk = f("acl", &pUnit, nil, nil, kT, &e5OAk)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var sqVrB = s(&iqVrB, &mqVrB, nil, kT, &eqVrB)
+var sGByv = f("Identifier", &iLdlk, nil, nil, ks, &eGByv)
+var shKtR = f("AvailabilityZone", &iOryw, &mOryw, nil, kT, &ehKtR)
+var sGEsc = f("SupportedNetworkTypes", &iUrRg, &mUrRg, nil, kL, &eGEsc)
+var siO9x = s(&iiO9x, &miO9x, nil, kT, &eiO9x)
+var sWVvZ = f("Name", &iLdlk, nil, nil, ks, &eWVvZ)
+var sp8uk = f("Description", &iLdlk, nil, nil, ks, &ep8uk)
+var sas3I = f("VpcId", &iLdlk, nil, nil, ks, &eas3I)
+var sfXbh = f("Subnets", &ixUEK, &mxUEK, nil, kL, &efXbh)
+var s9Lf8 = f("ARN", &iLdlk, nil, nil, ks, &e9Lf8)
+var sA2hn = f("SupportedNetworkTypes", &iUrRg, &mUrRg, nil, kL, &eA2hn)
+var sEshj = s(&iEshj, &mEshj, &t63, kT, &eEshj)
+var sJO0B = f("message", &i9iqi, nil, nil, ks, &eJO0B)
+var shWBr = s(&ihWBr, &mhWBr, &t64, kT, &ehWBr)
+var skIi8 = f("message", &i9iqi, nil, nil, ks, &ekIi8)
+var s7CeH = s(&i7CeH, &m7CeH, nil, kL, &e7CeH)
+var sx4Oy = f("member", &iiO9x, &miO9x, nil, kT, &ex4Oy)
+var shYrs = s(&ihYrs, &mhYrs, &t65, kT, &ehYrs)
+var sY9v3 = f("message", &i9iqi, nil, nil, ks, &eY9v3)
+var sDfZj = s(&iDfZj, &mDfZj, &t66, kT, &eDfZj)
+var sPaED = f("message", &i9iqi, nil, nil, ks, &ePaED)
+var s2MKg = s(&i2MKg, &m2MKg, nil, kL, &e2MKg)
+var sGkBH = f("member", &iLdlk, nil, &t67, ks, &eGkBH)
+var sevKs = s(&ievKs, &mevKs, &t68, kT, &eevKs)
+var sWUAe = f("message", &i9iqi, nil, nil, ks, &eWUAe)
+var sxUEK = s(&ixUEK, &mxUEK, nil, kL, &exUEK)
+var sy9lW = f("member", &iqVrB, &mqVrB, &t69, kT, &ey9lW)
+var sDZWV = s(&iDZWV, &mDZWV, &t70, kT, &eDZWV)
+var sI3EY = f("message", &i9iqi, nil, nil, ks, &eI3EY)
+var sH0CB = s(&iH0CB, &mH0CB, &t71, kT, &eH0CB)
+var s0h9t = f("message", &i9iqi, nil, nil, ks, &e0h9t)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &iLdlk, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iLdlk, nil, nil, ks, &eevSQ)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, &t72, kT, &euvtv)
+var sHSdM = s(&iHSdM, &mHSdM, &t73, kT, &eHSdM)
+var skN6R = f("message", &i9iqi, nil, nil, ks, &ekN6R)
+var seY1k = s(&ieY1k, &meY1k, &t74, kT, &eeY1k)
+var sV1rY = f("message", &i9iqi, nil, nil, ks, &eV1rY)
+var sibYR = s(&iibYR, nil, nil, ks, &eibYR)
+var suN20 = s(&iuN20, &muN20, &t75, kT, &euN20)
+var s3pdb = f("message", &i9iqi, nil, nil, ks, &e3pdb)
+var ssF5I = s(&isF5I, nil, nil, kt, &esF5I)
+var s7gkL = s(&i7gkL, &m7gkL, nil, kT, &e7gkL)
+var svVNg = f("ClusterName", &iLdlk, nil, nil, ks, &evVNg)
+var sOljD = f("ErrorType", &iLdlk, nil, nil, ks, &eOljD)
+var s8vvS = f("ErrorMessage", &iLdlk, nil, nil, ks, &e8vvS)
+var spmjT = s(&ipmjT, &mpmjT, nil, kL, &epmjT)
+var sxs21 = f("member", &i7gkL, &m7gkL, &t76, kT, &exs21)
+var sIPUc = s(&iIPUc, &mIPUc, nil, ke, &eIPUc)
+var su0oc = f("COORDINATED", &pUnit, nil, nil, kT, &eu0oc)
+var sUMwq = f("UNCOORDINATED", &pUnit, nil, nil, kT, &eUMwq)
+var sv4Z4 = s(&iv4Z4, &mv4Z4, nil, kT, &ev4Z4)
+var sfGB1 = f("Name", &iLdlk, nil, nil, ks, &efGB1)
+var sRrX7 = f("Status", &iLdlk, nil, nil, ks, &eRrX7)
+var sCyKx = f("AccessString", &iLdlk, nil, nil, ks, &eCyKx)
+var sS9Gu = f("ACLNames", &i3Ftc, &m3Ftc, nil, kL, &eS9Gu)
+var sxYV7 = f("MinimumEngineVersion", &iLdlk, nil, nil, ks, &exYV7)
+var sXp70 = f("Authentication", &iZnZP, &mZnZP, nil, kT, &eXp70)
+var ssqMp = f("ARN", &iLdlk, nil, nil, ks, &esqMp)
+var setgi = s(&ietgi, &metgi, &t77, kT, &eetgi)
+var sjtxv = f("message", &i9iqi, nil, nil, ks, &ejtxv)
+var sPeUI = s(&iPeUI, &mPeUI, nil, kL, &ePeUI)
+var sqH6q = f("member", &iv4Z4, &mv4Z4, nil, kT, &eqH6q)
+var sc8tB = s(&ic8tB, nil, nil, ks, &ec8tB)
+var sDudx = s(&iDudx, &mDudx, nil, kL, &eDudx)
+var s2lsz = f("member", &ic8tB, nil, nil, ks, &e2lsz)
+var siuPn = s(&iiuPn, &miuPn, nil, kL, &eiuPn)
+var sQ9qm = f("member", &ic8tB, nil, nil, ks, &eQ9qm)
+var sRZtT = s(&iRZtT, &mRZtT, &t78, kT, &eRZtT)
+var sD1AT = f("message", &i9iqi, nil, nil, ks, &eD1AT)
+var shTez = s(&ihTez, &mhTez, &t79, kT, &ehTez)
+var sP93H = f("message", &i9iqi, nil, nil, ks, &eP93H)
+var sqSxu = s(&iqSxu, &mqSxu, nil, kT, &eqSxu)
+var s8TKV = f("ClusterNames", &ixrRu, &mxrRu, nil, kL, &e8TKV)
+var stcIz = f("ServiceUpdate", &i9SJp, &m9SJp, nil, kT, &etcIz)
+var sLaEN = s(&iLaEN, &mLaEN, nil, kT, &eLaEN)
+var sAalS = f("ProcessedClusters", &ijBpM, &mjBpM, nil, kL, &eAalS)
+var sxTB8 = f("UnprocessedClusters", &ipmjT, &mpmjT, nil, kL, &exTB8)
+var smjFJ = s(&imjFJ, &mmjFJ, nil, kT, &emjFJ)
+var scMLP = f("SourceSnapshotName", &iLdlk, nil, nil, ks, &ecMLP)
+var soAxo = f("TargetSnapshotName", &iLdlk, nil, nil, ks, &eoAxo)
+var sxwhs = f("TargetBucket", &iibYR, nil, nil, ks, &exwhs)
+var sjzwi = f("KmsKeyId", &iKbe2, nil, nil, ks, &ejzwi)
+var sHJNA = f("Tags", &ivT8A, &mvT8A, nil, kL, &eHJNA)
+var s23dk = s(&i23dk, &m23dk, nil, kT, &e23dk)
+var sg5mk = f("Snapshot", &ia3JT, &ma3JT, nil, kT, &eg5mk)
+var sPBp1 = s(&iPBp1, &mPBp1, nil, kT, &ePBp1)
+var skPqt = f("ACLName", &iLdlk, nil, nil, ks, &ekPqt)
+var sSnPR = f("UserNames", &iiuPn, &miuPn, nil, kL, &eSnPR)
+var sNk3i = f("Tags", &ivT8A, &mvT8A, nil, kL, &eNk3i)
+var s9uLG = s(&i9uLG, &m9uLG, nil, kT, &e9uLG)
+var sMHiJ = f("ACL", &i8njW, &m8njW, nil, kT, &eMHiJ)
+var sHT4F = s(&iHT4F, &mHT4F, nil, kT, &eHT4F)
+var sY3bF = f("ClusterName", &iLdlk, nil, nil, ks, &eY3bF)
+var sRK40 = f("NodeType", &iLdlk, nil, nil, ks, &eRK40)
+var spe9A = f("MultiRegionClusterName", &iLdlk, nil, nil, ks, &epe9A)
+var s51vU = f("ParameterGroupName", &iLdlk, nil, nil, ks, &e51vU)
+var segBW = f("Description", &iLdlk, nil, nil, ks, &eegBW)
+var syUaB = f("NumShards", &iTNVW, nil, nil, ki, &eyUaB)
+var sLUVG = f("NumReplicasPerShard", &iTNVW, nil, nil, ki, &eLUVG)
+var sWICz = f("SubnetGroupName", &iLdlk, nil, nil, ks, &eWICz)
+var s1hGi = f("SecurityGroupIds", &i7Gqu, &m7Gqu, nil, kL, &e1hGi)
+var s7nzy = f("MaintenanceWindow", &iLdlk, nil, nil, ks, &e7nzy)
+var sbwJn = f("Port", &iTNVW, nil, nil, ki, &ebwJn)
+var s4QpM = f("SnsTopicArn", &iLdlk, nil, nil, ks, &e4QpM)
+var s51jt = f("TLSEnabled", &inNXF, nil, nil, kz, &e51jt)
+var sqXAn = f("KmsKeyId", &iLdlk, nil, nil, ks, &eqXAn)
+var sQo0u = f("SnapshotArns", &iAsCm, &mAsCm, nil, kL, &eQo0u)
+var segv1 = f("SnapshotName", &iLdlk, nil, nil, ks, &eegv1)
+var swikN = f("SnapshotRetentionLimit", &iTNVW, nil, nil, ki, &ewikN)
+var sLyKr = f("Tags", &ivT8A, &mvT8A, nil, kL, &eLyKr)
+var sibOG = f("SnapshotWindow", &iLdlk, nil, nil, ks, &eibOG)
+var sVU7Y = f("ACLName", &iepOD, nil, nil, ks, &eVU7Y)
+var sLupx = f("Engine", &iLdlk, nil, nil, ks, &eLupx)
+var svbGx = f("EngineVersion", &iLdlk, nil, nil, ks, &evbGx)
+var sCazJ = f("AutoMinorVersionUpgrade", &inNXF, nil, nil, kz, &eCazJ)
+var swFkB = f("DataTiering", &inNXF, nil, nil, kz, &ewFkB)
+var sswlK = f("NetworkType", &iK960, &mK960, nil, ke, &eswlK)
+var seulD = f("IpDiscovery", &ifRHW, &mfRHW, nil, ke, &eeulD)
+var sMhX0 = s(&iMhX0, &mMhX0, nil, kT, &eMhX0)
+var su8Tx = f("Cluster", &iHpqn, &mHpqn, nil, kT, &eu8Tx)
+var scymJ = s(&icymJ, &mcymJ, nil, kT, &ecymJ)
+var sV3DG = f("MultiRegionClusterNameSuffix", &iLdlk, nil, nil, ks, &eV3DG)
+var syrAQ = f("Description", &iLdlk, nil, nil, ks, &eyrAQ)
+var szSKt = f("Engine", &iLdlk, nil, nil, ks, &ezSKt)
+var sGJJy = f("EngineVersion", &iLdlk, nil, nil, ks, &eGJJy)
+var sP1wz = f("NodeType", &iLdlk, nil, nil, ks, &eP1wz)
+var sPtDb = f("MultiRegionParameterGroupName", &iLdlk, nil, nil, ks, &ePtDb)
+var sOe5E = f("NumShards", &iTNVW, nil, nil, ki, &eOe5E)
+var sPvDI = f("TLSEnabled", &inNXF, nil, nil, kz, &ePvDI)
+var sE5v5 = f("Tags", &ivT8A, &mvT8A, nil, kL, &eE5v5)
+var s6Hub = s(&i6Hub, &m6Hub, nil, kT, &e6Hub)
+var sXE6I = f("MultiRegionCluster", &ioBEM, &moBEM, nil, kT, &eXE6I)
+var sZkds = s(&iZkds, &mZkds, nil, kT, &eZkds)
+var sg6mn = f("ParameterGroupName", &iLdlk, nil, nil, ks, &eg6mn)
+var s7P5S = f("Family", &iLdlk, nil, nil, ks, &e7P5S)
+var sSGhQ = f("Description", &iLdlk, nil, nil, ks, &eSGhQ)
+var sEOVm = f("Tags", &ivT8A, &mvT8A, nil, kL, &eEOVm)
+var sAelY = s(&iAelY, &mAelY, nil, kT, &eAelY)
+var s5jYF = f("ParameterGroup", &i5CHy, &m5CHy, nil, kT, &e5jYF)
+var sbSaV = s(&ibSaV, &mbSaV, nil, kT, &ebSaV)
+var sHMtK = f("ClusterName", &iLdlk, nil, nil, ks, &eHMtK)
+var sVXeo = f("SnapshotName", &iLdlk, nil, nil, ks, &eVXeo)
+var sQqjX = f("KmsKeyId", &iLdlk, nil, nil, ks, &eQqjX)
+var smEpi = f("Tags", &ivT8A, &mvT8A, nil, kL, &emEpi)
+var sNqjd = s(&iNqjd, &mNqjd, nil, kT, &eNqjd)
+var s5lMW = f("Snapshot", &ia3JT, &ma3JT, nil, kT, &e5lMW)
+var sijVf = s(&iijVf, &mijVf, nil, kT, &eijVf)
+var sL8eo = f("SubnetGroupName", &iLdlk, nil, nil, ks, &eL8eo)
+var sf69B = f("Description", &iLdlk, nil, nil, ks, &ef69B)
+var sE86e = f("SubnetIds", &i2MKg, &m2MKg, nil, kL, &eE86e)
+var sxvxj = f("Tags", &ivT8A, &mvT8A, nil, kL, &exvxj)
+var s2ZSU = s(&i2ZSU, &m2ZSU, nil, kT, &e2ZSU)
+var sskA6 = f("SubnetGroup", &iiO9x, &miO9x, nil, kT, &eskA6)
+var s76RU = s(&i76RU, &m76RU, nil, kT, &e76RU)
+var sHkbW = f("UserName", &ic8tB, nil, nil, ks, &eHkbW)
+var se0TE = f("AuthenticationMode", &iKkxt, &mKkxt, nil, kT, &ee0TE)
+var s2Vzz = f("AccessString", &i1bKn, nil, nil, ks, &e2Vzz)
+var syC9e = f("Tags", &ivT8A, &mvT8A, nil, kL, &eyC9e)
+var sxypG = s(&ixypG, &mxypG, nil, kT, &exypG)
+var shHFH = f("User", &iv4Z4, &mv4Z4, nil, kT, &ehHFH)
+var sv9qn = s(&iv9qn, &mv9qn, nil, kT, &ev9qn)
+var sGiQW = f("ACLName", &iLdlk, nil, nil, ks, &eGiQW)
+var schrp = s(&ichrp, &mchrp, nil, kT, &echrp)
+var sv78O = f("ACL", &i8njW, &m8njW, nil, kT, &ev78O)
+var sDwKL = s(&iDwKL, &mDwKL, nil, kT, &eDwKL)
+var sTkYl = f("ClusterName", &iLdlk, nil, nil, ks, &eTkYl)
+var sGM4P = f("MultiRegionClusterName", &iLdlk, nil, nil, ks, &eGM4P)
+var sAYtw = f("FinalSnapshotName", &iLdlk, nil, nil, ks, &eAYtw)
+var s7C1S = s(&i7C1S, &m7C1S, nil, kT, &e7C1S)
+var sosCg = f("Cluster", &iHpqn, &mHpqn, nil, kT, &eosCg)
+var sO34s = s(&iO34s, &mO34s, nil, kT, &eO34s)
+var sjA3x = f("MultiRegionClusterName", &iLdlk, nil, nil, ks, &ejA3x)
+var sneAA = s(&ineAA, &mneAA, nil, kT, &eneAA)
+var swmDv = f("MultiRegionCluster", &ioBEM, &moBEM, nil, kT, &ewmDv)
+var sVMdK = s(&iVMdK, &mVMdK, nil, kT, &eVMdK)
+var slgQE = f("ParameterGroupName", &iLdlk, nil, nil, ks, &elgQE)
+var snFk1 = s(&inFk1, &mnFk1, nil, kT, &enFk1)
+var sb4Bd = f("ParameterGroup", &i5CHy, &m5CHy, nil, kT, &eb4Bd)
+var sCIUq = s(&iCIUq, &mCIUq, nil, kT, &eCIUq)
+var sEpZ7 = f("SnapshotName", &iLdlk, nil, nil, ks, &eEpZ7)
+var sEmZM = s(&iEmZM, &mEmZM, nil, kT, &eEmZM)
+var s6vQa = f("Snapshot", &ia3JT, &ma3JT, nil, kT, &e6vQa)
+var scC3W = s(&icC3W, &mcC3W, nil, kT, &ecC3W)
+var skSrX = f("SubnetGroupName", &iLdlk, nil, nil, ks, &ekSrX)
+var spqHG = s(&ipqHG, &mpqHG, nil, kT, &epqHG)
+var sNuYu = f("SubnetGroup", &iiO9x, &miO9x, nil, kT, &eNuYu)
+var sVr6d = s(&iVr6d, &mVr6d, nil, kT, &eVr6d)
+var sICw5 = f("UserName", &ic8tB, nil, nil, ks, &eICw5)
+var sA8bG = s(&iA8bG, &mA8bG, nil, kT, &eA8bG)
+var sh7O8 = f("User", &iv4Z4, &mv4Z4, nil, kT, &eh7O8)
+var sNEHE = s(&iNEHE, &mNEHE, nil, kT, &eNEHE)
+var sKiM3 = f("ACLName", &iLdlk, nil, nil, ks, &eKiM3)
+var sSNN1 = f("MaxResults", &iTNVW, nil, nil, ki, &eSNN1)
+var sYsC7 = f("NextToken", &iLdlk, nil, nil, ks, &eYsC7)
+var sHROD = s(&iHROD, &mHROD, nil, kT, &eHROD)
+var sxAxC = f("ACLs", &i2J3v, &m2J3v, nil, kL, &exAxC)
+var swbNK = f("NextToken", &iLdlk, nil, nil, ks, &ewbNK)
+var sKC20 = s(&iKC20, &mKC20, nil, kT, &eKC20)
+var sh7SI = f("ClusterName", &iLdlk, nil, nil, ks, &eh7SI)
+var s3uWY = f("MaxResults", &iTNVW, nil, nil, ki, &e3uWY)
+var sogUT = f("NextToken", &iLdlk, nil, nil, ks, &eogUT)
+var sLSB2 = f("ShowShardDetails", &inNXF, nil, nil, kz, &eLSB2)
+var sNHhX = s(&iNHhX, &mNHhX, nil, kT, &eNHhX)
+var ssAHU = f("NextToken", &iLdlk, nil, nil, ks, &esAHU)
+var s4wRI = f("Clusters", &ijBpM, &mjBpM, nil, kL, &e4wRI)
+var sAWbJ = s(&iAWbJ, &mAWbJ, nil, kT, &eAWbJ)
+var sTGrj = f("Engine", &iLdlk, nil, nil, ks, &eTGrj)
+var sxNgd = f("EngineVersion", &iLdlk, nil, nil, ks, &exNgd)
+var sYVQz = f("ParameterGroupFamily", &iLdlk, nil, nil, ks, &eYVQz)
+var sULU1 = f("MaxResults", &iTNVW, nil, nil, ki, &eULU1)
+var sM4y8 = f("NextToken", &iLdlk, nil, nil, ks, &eM4y8)
+var smGQ3 = f("DefaultOnly", &iQ92R, nil, nil, kz, &emGQ3)
+var sk8BV = s(&ik8BV, &mk8BV, nil, kT, &ek8BV)
+var s8UYE = f("NextToken", &iLdlk, nil, nil, ks, &e8UYE)
+var saM7I = f("EngineVersions", &i2sLO, &m2sLO, nil, kL, &eaM7I)
+var seVeg = s(&ieVeg, &meVeg, nil, kT, &eeVeg)
+var sSyd8 = f("SourceName", &iLdlk, nil, nil, ks, &eSyd8)
+var sYiPn = f("SourceType", &icspI, &mcspI, nil, ke, &eYiPn)
+var sKSoR = f("StartTime", &isF5I, nil, nil, kt, &eKSoR)
+var sb4pu = f("EndTime", &isF5I, nil, nil, kt, &eb4pu)
+var sZIhy = f("Duration", &iTNVW, nil, nil, ki, &eZIhy)
+var sNBt0 = f("MaxResults", &iTNVW, nil, nil, ki, &eNBt0)
+var sqaoM = f("NextToken", &iLdlk, nil, nil, ks, &eqaoM)
+var sEFFy = s(&iEFFy, &mEFFy, nil, kT, &eEFFy)
+var sBSQu = f("NextToken", &iLdlk, nil, nil, ks, &eBSQu)
+var sBipO = f("Events", &irinv, &mrinv, nil, kL, &eBipO)
+var sty0Y = s(&ity0Y, &mty0Y, nil, kT, &ety0Y)
+var sVTMX = f("MultiRegionClusterName", &iLdlk, nil, nil, ks, &eVTMX)
+var skI6w = f("MaxResults", &iTNVW, nil, nil, ki, &ekI6w)
+var sRlKC = f("NextToken", &iLdlk, nil, nil, ks, &eRlKC)
+var s73AA = f("ShowClusterDetails", &inNXF, nil, nil, kz, &e73AA)
+var sFu31 = s(&iFu31, &mFu31, nil, kT, &eFu31)
+var sBRKo = f("NextToken", &iLdlk, nil, nil, ks, &eBRKo)
+var sBBj7 = f("MultiRegionClusters", &iRGqX, &mRGqX, nil, kL, &eBBj7)
+var sHHXg = s(&iHHXg, &mHHXg, nil, kT, &eHHXg)
+var soMJa = f("MultiRegionParameterGroupName", &iLdlk, nil, nil, ks, &eoMJa)
+var sJUBn = f("MaxResults", &iTNVW, nil, nil, ki, &eJUBn)
+var spRGI = f("NextToken", &iLdlk, nil, nil, ks, &epRGI)
+var sTpiS = s(&iTpiS, &mTpiS, nil, kT, &eTpiS)
+var suhX0 = f("NextToken", &iLdlk, nil, nil, ks, &euhX0)
+var s7OJw = f("MultiRegionParameterGroups", &iH0UF, &mH0UF, nil, kL, &e7OJw)
+var sGVm3 = s(&iGVm3, &mGVm3, nil, kT, &eGVm3)
+var stZyk = f("MultiRegionParameterGroupName", &iLdlk, nil, nil, ks, &etZyk)
+var sGaal = f("Source", &iLdlk, nil, nil, ks, &eGaal)
+var svnp9 = f("MaxResults", &iTNVW, nil, nil, ki, &evnp9)
+var sXiWF = f("NextToken", &iLdlk, nil, nil, ks, &eXiWF)
+var sxNgO = s(&ixNgO, &mxNgO, nil, kT, &exNgO)
+var s5UvK = f("NextToken", &iLdlk, nil, nil, ks, &e5UvK)
+var sEVC7 = f("MultiRegionParameters", &ipyRf, &mpyRf, nil, kL, &eEVC7)
+var sElCk = s(&iElCk, &mElCk, nil, kT, &eElCk)
+var szdVk = f("ParameterGroupName", &iLdlk, nil, nil, ks, &ezdVk)
+var s1PU9 = f("MaxResults", &iTNVW, nil, nil, ki, &e1PU9)
+var s5mdv = f("NextToken", &iLdlk, nil, nil, ks, &e5mdv)
+var stFLO = s(&itFLO, &mtFLO, nil, kT, &etFLO)
+var s3cHV = f("NextToken", &iLdlk, nil, nil, ks, &e3cHV)
+var sJTrZ = f("ParameterGroups", &iDSp9, &mDSp9, nil, kL, &eJTrZ)
+var sCNVf = s(&iCNVf, &mCNVf, nil, kT, &eCNVf)
+var syFcT = f("ParameterGroupName", &iLdlk, nil, nil, ks, &eyFcT)
+var sFv7t = f("MaxResults", &iTNVW, nil, nil, ki, &eFv7t)
+var skIax = f("NextToken", &iLdlk, nil, nil, ks, &ekIax)
+var snNYm = s(&inNYm, &mnNYm, nil, kT, &enNYm)
+var sV7g8 = f("NextToken", &iLdlk, nil, nil, ks, &eV7g8)
+var s2mBV = f("Parameters", &iT46e, &mT46e, nil, kL, &e2mBV)
+var sz3dL = s(&iz3dL, &mz3dL, nil, kT, &ez3dL)
+var s1Xl2 = f("ReservationId", &iLdlk, nil, nil, ks, &e1Xl2)
+var sK5jq = f("ReservedNodesOfferingId", &iLdlk, nil, nil, ks, &eK5jq)
+var sd4DN = f("NodeType", &iLdlk, nil, nil, ks, &ed4DN)
+var smH5m = f("Duration", &iLdlk, nil, nil, ks, &emH5m)
+var sN4sf = f("OfferingType", &iLdlk, nil, nil, ks, &eN4sf)
+var sdFhX = f("MaxResults", &iTNVW, nil, nil, ki, &edFhX)
+var sDNjw = f("NextToken", &iLdlk, nil, nil, ks, &eDNjw)
+var sGbMU = s(&iGbMU, &mGbMU, nil, kT, &eGbMU)
+var sIzIC = f("ReservedNodesOfferingId", &iLdlk, nil, nil, ks, &eIzIC)
+var sR98x = f("NodeType", &iLdlk, nil, nil, ks, &eR98x)
+var sIe96 = f("Duration", &iLdlk, nil, nil, ks, &eIe96)
+var sq7N0 = f("OfferingType", &iLdlk, nil, nil, ks, &eq7N0)
+var stamz = f("MaxResults", &iTNVW, nil, nil, ki, &etamz)
+var szrXh = f("NextToken", &iLdlk, nil, nil, ks, &ezrXh)
+var sLr8x = s(&iLr8x, &mLr8x, nil, kT, &eLr8x)
+var s79Oj = f("NextToken", &iLdlk, nil, nil, ks, &e79Oj)
+var sX5A0 = f("ReservedNodesOfferings", &i07Ec, &m07Ec, nil, kL, &eX5A0)
+var swHli = s(&iwHli, &mwHli, nil, kT, &ewHli)
+var s8jRr = f("NextToken", &iLdlk, nil, nil, ks, &e8jRr)
+var sKzKA = f("ReservedNodes", &iWnMx, &mWnMx, nil, kL, &eKzKA)
+var sS2BV = s(&iS2BV, &mS2BV, nil, kT, &eS2BV)
+var s0BWx = f("ServiceUpdateName", &iLdlk, nil, nil, ks, &e0BWx)
+var spfUP = f("ClusterNames", &ixrRu, &mxrRu, nil, kL, &epfUP)
+var sqx7v = f("Status", &i0qgz, &m0qgz, nil, kL, &eqx7v)
+var sJz1Y = f("MaxResults", &iTNVW, nil, nil, ki, &eJz1Y)
+var smbOU = f("NextToken", &iLdlk, nil, nil, ks, &embOU)
+var syVCa = s(&iyVCa, &myVCa, nil, kT, &eyVCa)
+var sloxz = f("NextToken", &iLdlk, nil, nil, ks, &eloxz)
+var sr05g = f("ServiceUpdates", &ivOIV, &mvOIV, nil, kL, &er05g)
+var sVMxS = s(&iVMxS, &mVMxS, nil, kT, &eVMxS)
+var sHChu = f("ClusterName", &iLdlk, nil, nil, ks, &eHChu)
+var spU51 = f("SnapshotName", &iLdlk, nil, nil, ks, &epU51)
+var sKjFN = f("Source", &iLdlk, nil, nil, ks, &eKjFN)
+var sUGWz = f("NextToken", &iLdlk, nil, nil, ks, &eUGWz)
+var s6Ovj = f("MaxResults", &iTNVW, nil, nil, ki, &e6Ovj)
+var sCS6v = f("ShowDetail", &inNXF, nil, nil, kz, &eCS6v)
+var s64lv = s(&i64lv, &m64lv, nil, kT, &e64lv)
+var stnBC = f("NextToken", &iLdlk, nil, nil, ks, &etnBC)
+var sNTha = f("Snapshots", &iV247, &mV247, nil, kL, &eNTha)
+var sl6zP = s(&il6zP, &ml6zP, nil, kT, &el6zP)
+var sEjjU = f("SubnetGroupName", &iLdlk, nil, nil, ks, &eEjjU)
+var sYdql = f("MaxResults", &iTNVW, nil, nil, ki, &eYdql)
+var sD83X = f("NextToken", &iLdlk, nil, nil, ks, &eD83X)
+var suIwW = s(&iuIwW, &muIwW, nil, kT, &euIwW)
+var seDXJ = f("NextToken", &iLdlk, nil, nil, ks, &eeDXJ)
+var s38I9 = f("SubnetGroups", &i7CeH, &m7CeH, nil, kL, &e38I9)
+var sBWVE = s(&iBWVE, &mBWVE, nil, kT, &eBWVE)
+var sw1Z3 = f("UserName", &ic8tB, nil, nil, ks, &ew1Z3)
+var sQeir = f("Filters", &iWXeG, &mWXeG, nil, kL, &eQeir)
+var sX7YE = f("MaxResults", &iTNVW, nil, nil, ki, &eX7YE)
+var s08LY = f("NextToken", &iLdlk, nil, nil, ks, &e08LY)
+var slQOg = s(&ilQOg, &mlQOg, nil, kT, &elQOg)
+var slbOs = f("Users", &iPeUI, &mPeUI, nil, kL, &elbOs)
+var sVLtp = f("NextToken", &iLdlk, nil, nil, ks, &eVLtp)
+var sNoYB = s(&iNoYB, &mNoYB, nil, kT, &eNoYB)
+var sbxSW = f("ClusterName", &iLdlk, nil, nil, ks, &ebxSW)
+var sAbm7 = f("ShardName", &iLdlk, nil, nil, ks, &eAbm7)
+var sgiME = s(&igiME, &mgiME, nil, kT, &egiME)
+var s0Z5R = f("Cluster", &iHpqn, &mHpqn, nil, kT, &e0Z5R)
+var s2DEh = s(&i2DEh, &m2DEh, nil, kT, &e2DEh)
+var sVmb3 = f("MultiRegionClusterName", &iLdlk, nil, nil, ks, &eVmb3)
+var s1SNK = s(&i1SNK, &m1SNK, nil, kT, &e1SNK)
+var sLQWy = f("ScaleUpNodeTypes", &i07ac, &m07ac, nil, kL, &eLQWy)
+var sbvY3 = f("ScaleDownNodeTypes", &i07ac, &m07ac, nil, kL, &ebvY3)
+var sa5rz = s(&ia5rz, &ma5rz, nil, kT, &ea5rz)
+var szJZJ = f("ClusterName", &iLdlk, nil, nil, ks, &ezJZJ)
+var slhUf = s(&ilhUf, &mlhUf, nil, kT, &elhUf)
+var sc1wv = f("ScaleUpNodeTypes", &i07ac, &m07ac, nil, kL, &ec1wv)
+var sc2xX = f("ScaleDownNodeTypes", &i07ac, &m07ac, nil, kL, &ec2xX)
+var spODk = s(&ipODk, &mpODk, nil, kT, &epODk)
+var szEI7 = f("ResourceArn", &iLdlk, nil, nil, ks, &ezEI7)
+var sxbUj = s(&ixbUj, &mxbUj, nil, kT, &exbUj)
+var sDfDY = f("TagList", &ivT8A, &mvT8A, nil, kL, &eDfDY)
+var sKan5 = s(&iKan5, &mKan5, nil, kT, &eKan5)
+var sHOa2 = f("ReservedNodesOfferingId", &iLdlk, nil, nil, ks, &eHOa2)
+var sS2tV = f("ReservationId", &iLdlk, nil, nil, ks, &eS2tV)
+var siZSo = f("NodeCount", &iTNVW, nil, nil, ki, &eiZSo)
+var sxroY = f("Tags", &ivT8A, &mvT8A, nil, kL, &exroY)
+var shEFp = s(&ihEFp, &mhEFp, nil, kT, &ehEFp)
+var smrnZ = f("ReservedNode", &iz5eu, &mz5eu, nil, kT, &emrnZ)
+var sqbxL = s(&iqbxL, &mqbxL, nil, kT, &eqbxL)
+var s7R4u = f("ParameterGroupName", &iLdlk, nil, nil, ks, &e7R4u)
+var sPRMt = f("AllParameters", &iQ92R, nil, nil, kz, &ePRMt)
+var saMmu = f("ParameterNames", &iz91P, &mz91P, nil, kL, &eaMmu)
+var sbeEk = s(&ibeEk, &mbeEk, nil, kT, &ebeEk)
+var sxo7g = f("ParameterGroup", &i5CHy, &m5CHy, nil, kT, &exo7g)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &iLdlk, nil, nil, ks, &eRXzc)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, &muaLD, nil, kT, &euaLD)
+var sf26X = f("TagList", &ivT8A, &mvT8A, nil, kL, &ef26X)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &iLdlk, nil, nil, ks, &etqNI)
+var sK3Vp = f("TagKeys", &i7tu7, &m7tu7, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, &mR4oi, nil, kT, &eR4oi)
+var s8mFB = f("TagList", &ivT8A, &mvT8A, nil, kL, &e8mFB)
+var scxMR = s(&icxMR, &mcxMR, nil, kT, &ecxMR)
+var spSCS = f("ACLName", &iLdlk, nil, nil, ks, &epSCS)
+var s62sz = f("UserNamesToAdd", &iiuPn, &miuPn, nil, kL, &e62sz)
+var ssPWz = f("UserNamesToRemove", &iiuPn, &miuPn, nil, kL, &esPWz)
+var sHP3Z = s(&iHP3Z, &mHP3Z, nil, kT, &eHP3Z)
+var slTV8 = f("ACL", &i8njW, &m8njW, nil, kT, &elTV8)
+var spK94 = s(&ipK94, &mpK94, nil, kT, &epK94)
+var sRTHW = f("ClusterName", &iLdlk, nil, nil, ks, &eRTHW)
+var sFOtI = f("Description", &iLdlk, nil, nil, ks, &eFOtI)
+var s9QPX = f("SecurityGroupIds", &i7Gqu, &m7Gqu, nil, kL, &e9QPX)
+var sbjcn = f("MaintenanceWindow", &iLdlk, nil, nil, ks, &ebjcn)
+var sHn42 = f("SnsTopicArn", &iLdlk, nil, nil, ks, &eHn42)
+var sUY1L = f("SnsTopicStatus", &iLdlk, nil, nil, ks, &eUY1L)
+var s5Aqi = f("ParameterGroupName", &iLdlk, nil, nil, ks, &e5Aqi)
+var s31TT = f("SnapshotWindow", &iLdlk, nil, nil, ks, &e31TT)
+var s1XWP = f("SnapshotRetentionLimit", &iTNVW, nil, nil, ki, &e1XWP)
+var sYApc = f("NodeType", &iLdlk, nil, nil, ks, &eYApc)
+var sJouL = f("Engine", &iLdlk, nil, nil, ks, &eJouL)
+var s9oez = f("EngineVersion", &iLdlk, nil, nil, ks, &e9oez)
+var sVt7S = f("ReplicaConfiguration", &iyu6N, &myu6N, nil, kT, &eVt7S)
+var sRdVH = f("ShardConfiguration", &iIhDg, &mIhDg, nil, kT, &eRdVH)
+var szO3T = f("ACLName", &iepOD, nil, nil, ks, &ezO3T)
+var svhXR = f("IpDiscovery", &ifRHW, &mfRHW, nil, ke, &evhXR)
+var s9i2C = s(&i9i2C, &m9i2C, nil, kT, &e9i2C)
+var si2Uz = f("Cluster", &iHpqn, &mHpqn, nil, kT, &ei2Uz)
+var slO3R = s(&ilO3R, &mlO3R, nil, kT, &elO3R)
+var sOkmm = f("MultiRegionClusterName", &iLdlk, nil, nil, ks, &eOkmm)
+var s0oTh = f("NodeType", &iLdlk, nil, nil, ks, &e0oTh)
+var sl2kE = f("Description", &iLdlk, nil, nil, ks, &el2kE)
+var sDtlN = f("EngineVersion", &iLdlk, nil, nil, ks, &eDtlN)
+var snUSF = f("ShardConfiguration", &iIhDg, &mIhDg, nil, kT, &enUSF)
+var svfjq = f("MultiRegionParameterGroupName", &iLdlk, nil, nil, ks, &evfjq)
+var sO0wn = f("UpdateStrategy", &iIPUc, &mIPUc, nil, ke, &eO0wn)
+var s4KsT = s(&i4KsT, &m4KsT, nil, kT, &e4KsT)
+var s2R7I = f("MultiRegionCluster", &ioBEM, &moBEM, nil, kT, &e2R7I)
+var s6YjH = s(&i6YjH, &m6YjH, nil, kT, &e6YjH)
+var szbSW = f("ParameterGroupName", &iLdlk, nil, nil, ks, &ezbSW)
+var sn2Gb = f("ParameterNameValues", &iPsvb, &mPsvb, nil, kL, &en2Gb)
+var ssDWa = s(&isDWa, &msDWa, nil, kT, &esDWa)
+var sFK0Z = f("ParameterGroup", &i5CHy, &m5CHy, nil, kT, &eFK0Z)
+var shO3M = s(&ihO3M, &mhO3M, nil, kT, &ehO3M)
+var sbyf5 = f("SubnetGroupName", &iLdlk, nil, nil, ks, &ebyf5)
+var s1vHh = f("Description", &iLdlk, nil, nil, ks, &e1vHh)
+var ssi0C = f("SubnetIds", &i2MKg, &m2MKg, nil, kL, &esi0C)
+var s8h2E = s(&i8h2E, &m8h2E, nil, kT, &e8h2E)
+var sL0b3 = f("SubnetGroup", &iiO9x, &miO9x, nil, kT, &eL0b3)
+var s5WOX = s(&i5WOX, &m5WOX, nil, kT, &e5WOX)
+var s2J80 = f("UserName", &ic8tB, nil, nil, ks, &e2J80)
+var stxho = f("AuthenticationMode", &iKkxt, &mKkxt, nil, kT, &etxho)
+var s3APC = f("AccessString", &i1bKn, nil, nil, ks, &e3APC)
+var sfKX3 = s(&ifKX3, &mfKX3, nil, kT, &efKX3)
+var sog4N = f("User", &iv4Z4, &mv4Z4, nil, kT, &eog4N)
+
+var BatchUpdateCluster = &sFsME
+
+var CopySnapshot = &sdpBO
+
+var CreateACL = &s8Wkp
+
+var CreateCluster = &sy86I
+
+var CreateMultiRegionCluster = &sVryZ
+
+var CreateParameterGroup = &sWAyb
+
+var CreateSnapshot = &sJjzZ
+
+var CreateSubnetGroup = &sW2gR
+
+var CreateUser = &sasjA
+
+var DeleteACL = &siXtf
+
+var DeleteCluster = &si9AT
+
+var DeleteMultiRegionCluster = &sGvyW
+
+var DeleteParameterGroup = &sqS6b
+
+var DeleteSnapshot = &s8VSY
+
+var DeleteSubnetGroup = &sMLkQ
+
+var DeleteUser = &sP3Ut
+
+var DescribeACLs = &sge5Z
+
+var DescribeClusters = &s6Wg3
+
+var DescribeEngineVersions = &sg35p
+
+var DescribeEvents = &sWtj3
+
+var DescribeMultiRegionClusters = &sV6n5
+
+var DescribeMultiRegionParameterGroups = &sagMf
+
+var DescribeMultiRegionParameters = &s1cKM
+
+var DescribeParameterGroups = &sscwj
+
+var DescribeParameters = &svEzS
+
+var DescribeReservedNodes = &s272Y
+
+var DescribeReservedNodesOfferings = &sWRNL
+
+var DescribeServiceUpdates = &s45n2
+
+var DescribeSnapshots = &sEsFM
+
+var DescribeSubnetGroups = &sVhBx
+
+var DescribeUsers = &sB85N
+
+var FailoverShard = &sEkHn
+
+var ListAllowedMultiRegionClusterUpdates = &sDv6k
+
+var ListAllowedNodeTypeUpdates = &sO5eu
+
+var ListTags = &sBNHD
+
+var PurchaseReservedNodesOffering = &sKbED
+
+var ResetParameterGroup = &sXG54
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateACL = &s23GU
+
+var UpdateCluster = &sBCUA
+
+var UpdateMultiRegionCluster = &s0ZtL
+
+var UpdateParameterGroup = &sRbn8
+
+var UpdateSubnetGroup = &sco52
+
+var UpdateUser = &sI4rJ
+
+var _AmazonMemoryDB = &sh0jt
+
+var _AccessString = &s1bKn
+
+var ACL = &s8njW
+var ACL_Name = &sVhE3
+var ACL_Status = &sHmDL
+var ACL_UserNames = &sO3gd
+var ACL_MinimumEngineVersion = &stMl9
+var ACL_PendingChanges = &sKBkG
+var ACL_Clusters = &sOAil
+var ACL_ARN = &sCtGi
+
+var ACLAlreadyExistsFault = &sXYYI
+var ACLAlreadyExistsFault_message = &sx5KV
+
+var _ACLClusterNameList = &soaoM
+var _ACLClusterNameList_member = &s0eNh
+
+var _ACLList = &s2J3v
+var _ACLList_member = &sdrY4
+
+var _ACLName = &sepOD
+
+var _ACLNameList = &s3Ftc
+var _ACLNameList_member = &sJgNQ
+
+var ACLNotFoundFault = &s4PpV
+var ACLNotFoundFault_message = &s9Tf5
+
+var ACLPendingChanges = &sqLIP
+var ACLPendingChanges_UserNamesToRemove = &suWNf
+var ACLPendingChanges_UserNamesToAdd = &s5GRn
+
+var ACLQuotaExceededFault = &sgWWe
+var ACLQuotaExceededFault_message = &sZznG
+
+var ACLsUpdateStatus = &s5GNe
+var ACLsUpdateStatus_ACLToApply = &s6KBa
+
+var APICallRateForCustomerExceededFault = &scYrE
+var APICallRateForCustomerExceededFault_message = &slQ9I
+
+var Authentication = &sZnZP
+var Authentication_Type = &sOJgt
+var Authentication_PasswordCount = &sqYdb
+
+var AuthenticationMode = &sKkxt
+var AuthenticationMode_Type = &srnyF
+var AuthenticationMode_Passwords = &sxOlL
+
+var AuthenticationType = &sqSaN
+var AuthenticationType_PASSWORD = &skyiz
+var AuthenticationType_NO_PASSWORD = &s38Jg
+var AuthenticationType_IAM = &sMHac
+
+var AvailabilityZone = &sOryw
+var AvailabilityZone_Name = &s4dxD
+
+var _AwsQueryErrorMessage = &s6Nht
+
+var AZStatus = &s3ylI
+var AZStatus_SingleAZ = &sdPER
+var AZStatus_MultiAZ = &sgGEU
+
+var _Boolean = &sQ92R
+
+var _BooleanOptional = &snNXF
+
+var Cluster = &sHpqn
+var Cluster_Name = &s4jVq
+var Cluster_Description = &sjjRB
+var Cluster_Status = &sXMEE
+var Cluster_PendingUpdates = &s16WF
+var Cluster_MultiRegionClusterName = &sTvMO
+var Cluster_NumberOfShards = &sjieF
+var Cluster_Shards = &srMME
+var Cluster_AvailabilityMode = &sPEXd
+var Cluster_ClusterEndpoint = &sffHQ
+var Cluster_NodeType = &spj10
+var Cluster_Engine = &s5C9i
+var Cluster_EngineVersion = &sMvZq
+var Cluster_EnginePatchVersion = &s1M8a
+var Cluster_ParameterGroupName = &s04LZ
+var Cluster_ParameterGroupStatus = &sxwFu
+var Cluster_SecurityGroups = &shrE9
+var Cluster_SubnetGroupName = &sXPT8
+var Cluster_TLSEnabled = &sYLLE
+var Cluster_KmsKeyId = &s5u7P
+var Cluster_ARN = &sRmSW
+var Cluster_SnsTopicArn = &sLQG5
+var Cluster_SnsTopicStatus = &slTYG
+var Cluster_SnapshotRetentionLimit = &s4J3F
+var Cluster_MaintenanceWindow = &sCkPo
+var Cluster_SnapshotWindow = &sbPvF
+var Cluster_ACLName = &sBVyw
+var Cluster_AutoMinorVersionUpgrade = &s59oQ
+var Cluster_DataTiering = &sdTMJ
+var Cluster_NetworkType = &suBEj
+var Cluster_IpDiscovery = &sX5JK
+
+var ClusterAlreadyExistsFault = &slf6x
+var ClusterAlreadyExistsFault_message = &sxrMF
+
+var ClusterConfiguration = &sDplq
+var ClusterConfiguration_Name = &s6JGO
+var ClusterConfiguration_Description = &sVsW2
+var ClusterConfiguration_NodeType = &sfqE6
+var ClusterConfiguration_Engine = &sFWKP
+var ClusterConfiguration_EngineVersion = &sgPJu
+var ClusterConfiguration_MaintenanceWindow = &s2vEX
+var ClusterConfiguration_TopicArn = &sKPto
+var ClusterConfiguration_Port = &shQL0
+var ClusterConfiguration_ParameterGroupName = &swgli
+var ClusterConfiguration_SubnetGroupName = &sPV9c
+var ClusterConfiguration_VpcId = &sgioW
+var ClusterConfiguration_SnapshotRetentionLimit = &skbQ8
+var ClusterConfiguration_SnapshotWindow = &sEzPj
+var ClusterConfiguration_NumShards = &sPnfv
+var ClusterConfiguration_Shards = &srEyz
+var ClusterConfiguration_MultiRegionParameterGroupName = &sC2F8
+var ClusterConfiguration_MultiRegionClusterName = &s5qh3
+
+var _ClusterList = &sjBpM
+var _ClusterList_member = &s2uNq
+
+var _ClusterNameList = &sxrRu
+var _ClusterNameList_member = &swSu7
+
+var ClusterNotFoundFault = &s20CQ
+var ClusterNotFoundFault_message = &s0vhR
+
+var ClusterPendingUpdates = &sDivZ
+var ClusterPendingUpdates_Resharding = &syA7p
+var ClusterPendingUpdates_ACLs = &swhkv
+var ClusterPendingUpdates_ServiceUpdates = &sLOai
+
+var ClusterQuotaForCustomerExceededFault = &sGwPH
+var ClusterQuotaForCustomerExceededFault_message = &s4Iae
+
+var DataTieringStatus = &sZARC
+var DataTieringStatus_TRUE = &sjyve
+var DataTieringStatus_FALSE = &sHEXE
+
+var DefaultUserRequired = &snX8V
+var DefaultUserRequired_message = &sR42K
+
+var _Double = &sy7ad
+
+var DuplicateUserNameFault = &s1mK2
+var DuplicateUserNameFault_message = &s11bb
+
+var Endpoint = &si5Yq
+var Endpoint_Address = &sHDiy
+var Endpoint_Port = &sJUJ7
+
+var EngineVersionInfo = &sMaRE
+var EngineVersionInfo_Engine = &s3F60
+var EngineVersionInfo_EngineVersion = &s2XHp
+var EngineVersionInfo_EnginePatchVersion = &sLXnB
+var EngineVersionInfo_ParameterGroupFamily = &sBrx6
+
+var _EngineVersionInfoList = &s2sLO
+var _EngineVersionInfoList_member = &sw9io
+
+var Event = &so44t
+var Event_SourceName = &spoZf
+var Event_SourceType = &slnjb
+var Event_Message = &sPuJv
+var Event_Date = &sxUd5
+
+var _EventList = &srinv
+var _EventList_member = &sBhAA
+
+var _ExceptionMessage = &s9iqi
+
+var Filter = &sq2Rq
+var Filter_Name = &sioYp
+var Filter_Values = &sezw1
+
+var _FilterList = &sWXeG
+var _FilterList_member = &sYLE4
+
+var _FilterName = &saAOg
+
+var _FilterValue = &sRotc
+
+var _FilterValueList = &sPBpc
+var _FilterValueList_member = &s4atd
+
+var InputAuthenticationType = &sR8o8
+var InputAuthenticationType_PASSWORD = &sekjg
+var InputAuthenticationType_IAM = &sXaLX
+
+var InsufficientClusterCapacityFault = &stok5
+var InsufficientClusterCapacityFault_message = &s1U8r
+
+var _Integer = &saffA
+
+var _IntegerOptional = &sTNVW
+
+var InvalidACLStateFault = &swEK9
+var InvalidACLStateFault_message = &sTWI4
+
+var InvalidARNFault = &soYOA
+var InvalidARNFault_message = &sosWS
+
+var InvalidClusterStateFault = &suzm5
+var InvalidClusterStateFault_message = &slb5s
+
+var InvalidCredentialsException = &sKc67
+var InvalidCredentialsException_message = &sldh5
+
+var InvalidKMSKeyFault = &s88Sn
+var InvalidKMSKeyFault_message = &szR5v
+
+var InvalidMultiRegionClusterStateFault = &svtUu
+var InvalidMultiRegionClusterStateFault_message = &sySO4
+
+var InvalidNodeStateFault = &sOG3Y
+var InvalidNodeStateFault_message = &sKMiu
+
+var InvalidParameterCombinationException = &skXOq
+var InvalidParameterCombinationException_message = &sELPa
+
+var InvalidParameterGroupStateFault = &sWmIq
+var InvalidParameterGroupStateFault_message = &sQfhH
+
+var InvalidParameterValueException = &sKsSt
+var InvalidParameterValueException_message = &sbwJ7
+
+var InvalidSnapshotStateFault = &syz5G
+var InvalidSnapshotStateFault_message = &spx9W
+
+var InvalidSubnet = &sIWRM
+var InvalidSubnet_message = &s8Tas
+
+var InvalidUserStateFault = &sHJI7
+var InvalidUserStateFault_message = &sPzQc
+
+var InvalidVPCNetworkStateFault = &seRIY
+var InvalidVPCNetworkStateFault_message = &sJT01
+
+var IpDiscovery = &sfRHW
+var IpDiscovery_IPV4 = &sGdFo
+var IpDiscovery_IPV6 = &sHzlN
+
+var _KeyList = &s7tu7
+var _KeyList_member = &sjgF5
+
+var _KmsKeyId = &sKbe2
+
+var MultiRegionCluster = &soBEM
+var MultiRegionCluster_MultiRegionClusterName = &sdeND
+var MultiRegionCluster_Description = &sP1eV
+var MultiRegionCluster_Status = &sFAGI
+var MultiRegionCluster_NodeType = &sLGNb
+var MultiRegionCluster_Engine = &sDYJ8
+var MultiRegionCluster_EngineVersion = &s1ExH
+var MultiRegionCluster_NumberOfShards = &sljYW
+var MultiRegionCluster_Clusters = &sBilY
+var MultiRegionCluster_MultiRegionParameterGroupName = &skZyi
+var MultiRegionCluster_TLSEnabled = &symRw
+var MultiRegionCluster_ARN = &scWzh
+
+var MultiRegionClusterAlreadyExistsFault = &sRGgo
+var MultiRegionClusterAlreadyExistsFault_message = &s5eDd
+
+var _MultiRegionClusterList = &sRGqX
+var _MultiRegionClusterList_member = &sJual
+
+var MultiRegionClusterNotFoundFault = &sc0R6
+var MultiRegionClusterNotFoundFault_message = &sy9M6
+
+var MultiRegionParameter = &sK6Jx
+var MultiRegionParameter_Name = &sfXkv
+var MultiRegionParameter_Value = &sdPgc
+var MultiRegionParameter_Description = &sAguF
+var MultiRegionParameter_Source = &sudoX
+var MultiRegionParameter_DataType = &sUEsn
+var MultiRegionParameter_AllowedValues = &sOLaE
+var MultiRegionParameter_MinimumEngineVersion = &smHkV
+
+var MultiRegionParameterGroup = &sYTbU
+var MultiRegionParameterGroup_Name = &sjVSI
+var MultiRegionParameterGroup_Family = &sN9UO
+var MultiRegionParameterGroup_Description = &sHw07
+var MultiRegionParameterGroup_ARN = &soZLW
+
+var _MultiRegionParameterGroupList = &sH0UF
+var _MultiRegionParameterGroupList_member = &sYvOr
+
+var MultiRegionParameterGroupNotFoundFault = &sd2dK
+var MultiRegionParameterGroupNotFoundFault_message = &s9MnJ
+
+var _MultiRegionParametersList = &spyRf
+var _MultiRegionParametersList_member = &sq5Y2
+
+var NetworkType = &sK960
+var NetworkType_IPV4 = &sZAI1
+var NetworkType_IPV6 = &sw53F
+var NetworkType_DUAL_STACK = &sqmZy
+
+var _NetworkTypeList = &sUrRg
+var _NetworkTypeList_member = &siRMZ
+
+var Node = &sbhnx
+var Node_Name = &sSwhb
+var Node_Status = &sPrJH
+var Node_AvailabilityZone = &sSbak
+var Node_CreateTime = &sJW6x
+var Node_Endpoint = &sr9Hg
+
+var _NodeList = &svpk8
+var _NodeList_member = &saFtA
+
+var NodeQuotaForClusterExceededFault = &shrmU
+var NodeQuotaForClusterExceededFault_message = &s16Gi
+
+var NodeQuotaForCustomerExceededFault = &sQXoX
+var NodeQuotaForCustomerExceededFault_message = &sni7y
+
+var _NodeTypeList = &s07ac
+var _NodeTypeList_member = &sJJ7S
+
+var NoOperationFault = &s40mJ
+var NoOperationFault_message = &seDk5
+
+var Parameter = &sv6mh
+var Parameter_Name = &suwPo
+var Parameter_Value = &sYHEo
+var Parameter_Description = &sDf3G
+var Parameter_DataType = &sfp8A
+var Parameter_AllowedValues = &s4rsi
+var Parameter_MinimumEngineVersion = &sD64F
+
+var ParameterGroup = &s5CHy
+var ParameterGroup_Name = &sH6Oz
+var ParameterGroup_Family = &sjhFJ
+var ParameterGroup_Description = &spjFh
+var ParameterGroup_ARN = &sZP5M
+
+var ParameterGroupAlreadyExistsFault = &shLXf
+var ParameterGroupAlreadyExistsFault_message = &svqkg
+
+var _ParameterGroupList = &sDSp9
+var _ParameterGroupList_member = &s4p6v
+
+var ParameterGroupNotFoundFault = &skngX
+var ParameterGroupNotFoundFault_message = &s8mvG
+
+var ParameterGroupQuotaExceededFault = &sYlMX
+var ParameterGroupQuotaExceededFault_message = &snHEm
+
+var _ParameterNameList = &sz91P
+var _ParameterNameList_member = &ssuiA
+
+var ParameterNameValue = &sN9UK
+var ParameterNameValue_ParameterName = &sFk2M
+var ParameterNameValue_ParameterValue = &sgPG9
+
+var _ParameterNameValueList = &sPsvb
+var _ParameterNameValueList_member = &sf3Rm
+
+var _ParametersList = &sT46e
+var _ParametersList_member = &s3skv
+
+var _PasswordListInput = &sQbKP
+var _PasswordListInput_member = &sazow
+
+var PendingModifiedServiceUpdate = &sv8JG
+var PendingModifiedServiceUpdate_ServiceUpdateName = &swo86
+var PendingModifiedServiceUpdate_Status = &sDP04
+
+var _PendingModifiedServiceUpdateList = &ssPM8
+var _PendingModifiedServiceUpdateList_member = &sDGlI
+
+var RecurringCharge = &sM3Ep
+var RecurringCharge_RecurringChargeAmount = &sSZLQ
+var RecurringCharge_RecurringChargeFrequency = &sEj63
+
+var _RecurringChargeList = &s8i1e
+var _RecurringChargeList_member = &si6Jy
+
+var RegionalCluster = &sapjS
+var RegionalCluster_ClusterName = &sd6gF
+var RegionalCluster_Region = &sZU6l
+var RegionalCluster_Status = &sQNlF
+var RegionalCluster_ARN = &sutJF
+
+var _RegionalClusterList = &sRt4m
+var _RegionalClusterList_member = &szMoz
+
+var ReplicaConfigurationRequest = &syu6N
+var ReplicaConfigurationRequest_ReplicaCount = &s0RO8
+
+var ReservedNode = &sz5eu
+var ReservedNode_ReservationId = &sZrp3
+var ReservedNode_ReservedNodesOfferingId = &sPrvz
+var ReservedNode_NodeType = &sH84t
+var ReservedNode_StartTime = &sKcCu
+var ReservedNode_Duration = &swbWQ
+var ReservedNode_FixedPrice = &sAc4E
+var ReservedNode_NodeCount = &sJBvj
+var ReservedNode_OfferingType = &sZ334
+var ReservedNode_State = &srrLD
+var ReservedNode_RecurringCharges = &s69Kl
+var ReservedNode_ARN = &sWx7p
+
+var ReservedNodeAlreadyExistsFault = &sLMHa
+var ReservedNodeAlreadyExistsFault_message = &sD2UP
+
+var _ReservedNodeList = &sWnMx
+var _ReservedNodeList_member = &sUx9m
+
+var ReservedNodeNotFoundFault = &scPrn
+var ReservedNodeNotFoundFault_message = &sDnLI
+
+var ReservedNodeQuotaExceededFault = &suyqM
+var ReservedNodeQuotaExceededFault_message = &sOhW7
+
+var ReservedNodesOffering = &s9fwr
+var ReservedNodesOffering_ReservedNodesOfferingId = &swXbV
+var ReservedNodesOffering_NodeType = &sJl2p
+var ReservedNodesOffering_Duration = &snQI7
+var ReservedNodesOffering_FixedPrice = &saDgs
+var ReservedNodesOffering_OfferingType = &smtOH
+var ReservedNodesOffering_RecurringCharges = &sOXAw
+
+var _ReservedNodesOfferingList = &s07Ec
+var _ReservedNodesOfferingList_member = &sUpto
+
+var ReservedNodesOfferingNotFoundFault = &scpTy
+var ReservedNodesOfferingNotFoundFault_message = &sTZvq
+
+var ReshardingStatus = &sVDpa
+var ReshardingStatus_SlotMigration = &siN64
+
+var _SecurityGroupIdsList = &s7Gqu
+var _SecurityGroupIdsList_member = &sTw7A
+
+var SecurityGroupMembership = &shUng
+var SecurityGroupMembership_SecurityGroupId = &s8pC3
+var SecurityGroupMembership_Status = &si2fx
+
+var _SecurityGroupMembershipList = &sTnSP
+var _SecurityGroupMembershipList_member = &s5Tos
+
+var ServiceLinkedRoleNotFoundFault = &sVcVB
+var ServiceLinkedRoleNotFoundFault_message = &sZpVZ
+
+var ServiceUpdate = &sGwF7
+var ServiceUpdate_ClusterName = &s3aH8
+var ServiceUpdate_ServiceUpdateName = &sXQBs
+var ServiceUpdate_ReleaseDate = &si4Jl
+var ServiceUpdate_Description = &sLyub
+var ServiceUpdate_Status = &sEOIo
+var ServiceUpdate_Type = &sDsyH
+var ServiceUpdate_Engine = &sGQJd
+var ServiceUpdate_NodesUpdated = &seEMi
+var ServiceUpdate_AutoUpdateStartDate = &sYiv5
+
+var _ServiceUpdateList = &svOIV
+var _ServiceUpdateList_member = &st5Gi
+
+var ServiceUpdateNotFoundFault = &sqFrt
+var ServiceUpdateNotFoundFault_message = &sYbWo
+
+var ServiceUpdateRequest = &s9SJp
+var ServiceUpdateRequest_ServiceUpdateNameToApply = &sLJWl
+
+var ServiceUpdateStatus = &s86dX
+var ServiceUpdateStatus_NOT_APPLIED = &siulI
+var ServiceUpdateStatus_IN_PROGRESS = &sHstq
+var ServiceUpdateStatus_COMPLETE = &syVgI
+var ServiceUpdateStatus_SCHEDULED = &sqM4e
+
+var _ServiceUpdateStatusList = &s0qgz
+var _ServiceUpdateStatusList_member = &sb9RL
+
+var ServiceUpdateType = &sdzjo
+var ServiceUpdateType_SECURITY_UPDATE = &sKJ1i
+
+var Shard = &sabN7
+var Shard_Name = &sNYFL
+var Shard_Status = &s0wh3
+var Shard_Slots = &sLCia
+var Shard_Nodes = &sHINc
+var Shard_NumberOfNodes = &sAiJJ
+
+var ShardConfiguration = &sCLyo
+var ShardConfiguration_Slots = &sKRjK
+var ShardConfiguration_ReplicaCount = &sFRYW
+
+var ShardConfigurationRequest = &sIhDg
+var ShardConfigurationRequest_ShardCount = &sPiG3
+
+var ShardDetail = &sLK5k
+var ShardDetail_Name = &sAUm1
+var ShardDetail_Configuration = &sf4Wz
+var ShardDetail_Size = &sq7Hn
+var ShardDetail_SnapshotCreationTime = &sWDmL
+
+var _ShardDetails = &syK6B
+var _ShardDetails_member = &sNxtS
+
+var _ShardList = &sLwTr
+var _ShardList_member = &s2Hx2
+
+var ShardNotFoundFault = &sBOV2
+var ShardNotFoundFault_message = &smxDz
+
+var ShardsPerClusterQuotaExceededFault = &sWb6r
+var ShardsPerClusterQuotaExceededFault_message = &sI7vz
+
+var SlotMigration = &sVz1B
+var SlotMigration_ProgressPercentage = &sqOeV
+
+var Snapshot = &sa3JT
+var Snapshot_Name = &swoGP
+var Snapshot_Status = &siFlI
+var Snapshot_Source = &suthe
+var Snapshot_KmsKeyId = &sWuxE
+var Snapshot_ARN = &sPRIu
+var Snapshot_ClusterConfiguration = &sKN2T
+var Snapshot_DataTiering = &s4hvF
+
+var SnapshotAlreadyExistsFault = &soWSd
+var SnapshotAlreadyExistsFault_message = &stBbN
+
+var _SnapshotArnsList = &sAsCm
+var _SnapshotArnsList_member = &spRhm
+
+var _SnapshotList = &sV247
+var _SnapshotList_member = &sDeF7
+
+var SnapshotNotFoundFault = &s20Wg
+var SnapshotNotFoundFault_message = &s4wcw
+
+var SnapshotQuotaExceededFault = &ssKbT
+var SnapshotQuotaExceededFault_message = &sCPGL
+
+var SourceType = &scspI
+var SourceType_node = &swz04
+var SourceType_parameter_group = &szvcS
+var SourceType_subnet_group = &sLla7
+var SourceType_cluster = &s0bXj
+var SourceType_user = &scBB9
+var SourceType_acl = &s5OAk
+
+var _String = &sLdlk
+
+var Subnet = &sqVrB
+var Subnet_Identifier = &sGByv
+var Subnet_AvailabilityZone = &shKtR
+var Subnet_SupportedNetworkTypes = &sGEsc
+
+var SubnetGroup = &siO9x
+var SubnetGroup_Name = &sWVvZ
+var SubnetGroup_Description = &sp8uk
+var SubnetGroup_VpcId = &sas3I
+var SubnetGroup_Subnets = &sfXbh
+var SubnetGroup_ARN = &s9Lf8
+var SubnetGroup_SupportedNetworkTypes = &sA2hn
+
+var SubnetGroupAlreadyExistsFault = &sEshj
+var SubnetGroupAlreadyExistsFault_message = &sJO0B
+
+var SubnetGroupInUseFault = &shWBr
+var SubnetGroupInUseFault_message = &skIi8
+
+var _SubnetGroupList = &s7CeH
+var _SubnetGroupList_member = &sx4Oy
+
+var SubnetGroupNotFoundFault = &shYrs
+var SubnetGroupNotFoundFault_message = &sY9v3
+
+var SubnetGroupQuotaExceededFault = &sDfZj
+var SubnetGroupQuotaExceededFault_message = &sPaED
+
+var _SubnetIdentifierList = &s2MKg
+var _SubnetIdentifierList_member = &sGkBH
+
+var SubnetInUse = &sevKs
+var SubnetInUse_message = &sWUAe
+
+var _SubnetList = &sxUEK
+var _SubnetList_member = &sy9lW
+
+var SubnetNotAllowedFault = &sDZWV
+var SubnetNotAllowedFault_message = &sI3EY
+
+var SubnetQuotaExceededFault = &sH0CB
+var SubnetQuotaExceededFault_message = &s0h9t
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var TagNotFoundFault = &sHSdM
+var TagNotFoundFault_message = &skN6R
+
+var TagQuotaPerResourceExceeded = &seY1k
+var TagQuotaPerResourceExceeded_message = &sV1rY
+
+var _TargetBucket = &sibYR
+
+var TestFailoverNotAvailableFault = &suN20
+var TestFailoverNotAvailableFault_message = &s3pdb
+
+var _TStamp = &ssF5I
+
+var UnprocessedCluster = &s7gkL
+var UnprocessedCluster_ClusterName = &svVNg
+var UnprocessedCluster_ErrorType = &sOljD
+var UnprocessedCluster_ErrorMessage = &s8vvS
+
+var _UnprocessedClusterList = &spmjT
+var _UnprocessedClusterList_member = &sxs21
+
+var UpdateStrategy = &sIPUc
+var UpdateStrategy_COORDINATED = &su0oc
+var UpdateStrategy_UNCOORDINATED = &sUMwq
+
+var User = &sv4Z4
+var User_Name = &sfGB1
+var User_Status = &sRrX7
+var User_AccessString = &sCyKx
+var User_ACLNames = &sS9Gu
+var User_MinimumEngineVersion = &sxYV7
+var User_Authentication = &sXp70
+var User_ARN = &ssqMp
+
+var UserAlreadyExistsFault = &setgi
+var UserAlreadyExistsFault_message = &sjtxv
+
+var _UserList = &sPeUI
+var _UserList_member = &sqH6q
+
+var _UserName = &sc8tB
+
+var _UserNameList = &sDudx
+var _UserNameList_member = &s2lsz
+
+var _UserNameListInput = &siuPn
+var _UserNameListInput_member = &sQ9qm
+
+var UserNotFoundFault = &sRZtT
+var UserNotFoundFault_message = &sD1AT
+
+var UserQuotaExceededFault = &shTez
+var UserQuotaExceededFault_message = &sP93H
+
+var BatchUpdateClusterRequest = &sqSxu
+var BatchUpdateClusterRequest_ClusterNames = &s8TKV
+var BatchUpdateClusterRequest_ServiceUpdate = &stcIz
+
+var BatchUpdateClusterResponse = &sLaEN
+var BatchUpdateClusterResponse_ProcessedClusters = &sAalS
+var BatchUpdateClusterResponse_UnprocessedClusters = &sxTB8
+
+var CopySnapshotRequest = &smjFJ
+var CopySnapshotRequest_SourceSnapshotName = &scMLP
+var CopySnapshotRequest_TargetSnapshotName = &soAxo
+var CopySnapshotRequest_TargetBucket = &sxwhs
+var CopySnapshotRequest_KmsKeyId = &sjzwi
+var CopySnapshotRequest_Tags = &sHJNA
+
+var CopySnapshotResponse = &s23dk
+var CopySnapshotResponse_Snapshot = &sg5mk
+
+var CreateACLRequest = &sPBp1
+var CreateACLRequest_ACLName = &skPqt
+var CreateACLRequest_UserNames = &sSnPR
+var CreateACLRequest_Tags = &sNk3i
+
+var CreateACLResponse = &s9uLG
+var CreateACLResponse_ACL = &sMHiJ
+
+var CreateClusterRequest = &sHT4F
+var CreateClusterRequest_ClusterName = &sY3bF
+var CreateClusterRequest_NodeType = &sRK40
+var CreateClusterRequest_MultiRegionClusterName = &spe9A
+var CreateClusterRequest_ParameterGroupName = &s51vU
+var CreateClusterRequest_Description = &segBW
+var CreateClusterRequest_NumShards = &syUaB
+var CreateClusterRequest_NumReplicasPerShard = &sLUVG
+var CreateClusterRequest_SubnetGroupName = &sWICz
+var CreateClusterRequest_SecurityGroupIds = &s1hGi
+var CreateClusterRequest_MaintenanceWindow = &s7nzy
+var CreateClusterRequest_Port = &sbwJn
+var CreateClusterRequest_SnsTopicArn = &s4QpM
+var CreateClusterRequest_TLSEnabled = &s51jt
+var CreateClusterRequest_KmsKeyId = &sqXAn
+var CreateClusterRequest_SnapshotArns = &sQo0u
+var CreateClusterRequest_SnapshotName = &segv1
+var CreateClusterRequest_SnapshotRetentionLimit = &swikN
+var CreateClusterRequest_Tags = &sLyKr
+var CreateClusterRequest_SnapshotWindow = &sibOG
+var CreateClusterRequest_ACLName = &sVU7Y
+var CreateClusterRequest_Engine = &sLupx
+var CreateClusterRequest_EngineVersion = &svbGx
+var CreateClusterRequest_AutoMinorVersionUpgrade = &sCazJ
+var CreateClusterRequest_DataTiering = &swFkB
+var CreateClusterRequest_NetworkType = &sswlK
+var CreateClusterRequest_IpDiscovery = &seulD
+
+var CreateClusterResponse = &sMhX0
+var CreateClusterResponse_Cluster = &su8Tx
+
+var CreateMultiRegionClusterRequest = &scymJ
+var CreateMultiRegionClusterRequest_MultiRegionClusterNameSuffix = &sV3DG
+var CreateMultiRegionClusterRequest_Description = &syrAQ
+var CreateMultiRegionClusterRequest_Engine = &szSKt
+var CreateMultiRegionClusterRequest_EngineVersion = &sGJJy
+var CreateMultiRegionClusterRequest_NodeType = &sP1wz
+var CreateMultiRegionClusterRequest_MultiRegionParameterGroupName = &sPtDb
+var CreateMultiRegionClusterRequest_NumShards = &sOe5E
+var CreateMultiRegionClusterRequest_TLSEnabled = &sPvDI
+var CreateMultiRegionClusterRequest_Tags = &sE5v5
+
+var CreateMultiRegionClusterResponse = &s6Hub
+var CreateMultiRegionClusterResponse_MultiRegionCluster = &sXE6I
+
+var CreateParameterGroupRequest = &sZkds
+var CreateParameterGroupRequest_ParameterGroupName = &sg6mn
+var CreateParameterGroupRequest_Family = &s7P5S
+var CreateParameterGroupRequest_Description = &sSGhQ
+var CreateParameterGroupRequest_Tags = &sEOVm
+
+var CreateParameterGroupResponse = &sAelY
+var CreateParameterGroupResponse_ParameterGroup = &s5jYF
+
+var CreateSnapshotRequest = &sbSaV
+var CreateSnapshotRequest_ClusterName = &sHMtK
+var CreateSnapshotRequest_SnapshotName = &sVXeo
+var CreateSnapshotRequest_KmsKeyId = &sQqjX
+var CreateSnapshotRequest_Tags = &smEpi
+
+var CreateSnapshotResponse = &sNqjd
+var CreateSnapshotResponse_Snapshot = &s5lMW
+
+var CreateSubnetGroupRequest = &sijVf
+var CreateSubnetGroupRequest_SubnetGroupName = &sL8eo
+var CreateSubnetGroupRequest_Description = &sf69B
+var CreateSubnetGroupRequest_SubnetIds = &sE86e
+var CreateSubnetGroupRequest_Tags = &sxvxj
+
+var CreateSubnetGroupResponse = &s2ZSU
+var CreateSubnetGroupResponse_SubnetGroup = &sskA6
+
+var CreateUserRequest = &s76RU
+var CreateUserRequest_UserName = &sHkbW
+var CreateUserRequest_AuthenticationMode = &se0TE
+var CreateUserRequest_AccessString = &s2Vzz
+var CreateUserRequest_Tags = &syC9e
+
+var CreateUserResponse = &sxypG
+var CreateUserResponse_User = &shHFH
+
+var DeleteACLRequest = &sv9qn
+var DeleteACLRequest_ACLName = &sGiQW
+
+var DeleteACLResponse = &schrp
+var DeleteACLResponse_ACL = &sv78O
+
+var DeleteClusterRequest = &sDwKL
+var DeleteClusterRequest_ClusterName = &sTkYl
+var DeleteClusterRequest_MultiRegionClusterName = &sGM4P
+var DeleteClusterRequest_FinalSnapshotName = &sAYtw
+
+var DeleteClusterResponse = &s7C1S
+var DeleteClusterResponse_Cluster = &sosCg
+
+var DeleteMultiRegionClusterRequest = &sO34s
+var DeleteMultiRegionClusterRequest_MultiRegionClusterName = &sjA3x
+
+var DeleteMultiRegionClusterResponse = &sneAA
+var DeleteMultiRegionClusterResponse_MultiRegionCluster = &swmDv
+
+var DeleteParameterGroupRequest = &sVMdK
+var DeleteParameterGroupRequest_ParameterGroupName = &slgQE
+
+var DeleteParameterGroupResponse = &snFk1
+var DeleteParameterGroupResponse_ParameterGroup = &sb4Bd
+
+var DeleteSnapshotRequest = &sCIUq
+var DeleteSnapshotRequest_SnapshotName = &sEpZ7
+
+var DeleteSnapshotResponse = &sEmZM
+var DeleteSnapshotResponse_Snapshot = &s6vQa
+
+var DeleteSubnetGroupRequest = &scC3W
+var DeleteSubnetGroupRequest_SubnetGroupName = &skSrX
+
+var DeleteSubnetGroupResponse = &spqHG
+var DeleteSubnetGroupResponse_SubnetGroup = &sNuYu
+
+var DeleteUserRequest = &sVr6d
+var DeleteUserRequest_UserName = &sICw5
+
+var DeleteUserResponse = &sA8bG
+var DeleteUserResponse_User = &sh7O8
+
+var DescribeACLsRequest = &sNEHE
+var DescribeACLsRequest_ACLName = &sKiM3
+var DescribeACLsRequest_MaxResults = &sSNN1
+var DescribeACLsRequest_NextToken = &sYsC7
+
+var DescribeACLsResponse = &sHROD
+var DescribeACLsResponse_ACLs = &sxAxC
+var DescribeACLsResponse_NextToken = &swbNK
+
+var DescribeClustersRequest = &sKC20
+var DescribeClustersRequest_ClusterName = &sh7SI
+var DescribeClustersRequest_MaxResults = &s3uWY
+var DescribeClustersRequest_NextToken = &sogUT
+var DescribeClustersRequest_ShowShardDetails = &sLSB2
+
+var DescribeClustersResponse = &sNHhX
+var DescribeClustersResponse_NextToken = &ssAHU
+var DescribeClustersResponse_Clusters = &s4wRI
+
+var DescribeEngineVersionsRequest = &sAWbJ
+var DescribeEngineVersionsRequest_Engine = &sTGrj
+var DescribeEngineVersionsRequest_EngineVersion = &sxNgd
+var DescribeEngineVersionsRequest_ParameterGroupFamily = &sYVQz
+var DescribeEngineVersionsRequest_MaxResults = &sULU1
+var DescribeEngineVersionsRequest_NextToken = &sM4y8
+var DescribeEngineVersionsRequest_DefaultOnly = &smGQ3
+
+var DescribeEngineVersionsResponse = &sk8BV
+var DescribeEngineVersionsResponse_NextToken = &s8UYE
+var DescribeEngineVersionsResponse_EngineVersions = &saM7I
+
+var DescribeEventsRequest = &seVeg
+var DescribeEventsRequest_SourceName = &sSyd8
+var DescribeEventsRequest_SourceType = &sYiPn
+var DescribeEventsRequest_StartTime = &sKSoR
+var DescribeEventsRequest_EndTime = &sb4pu
+var DescribeEventsRequest_Duration = &sZIhy
+var DescribeEventsRequest_MaxResults = &sNBt0
+var DescribeEventsRequest_NextToken = &sqaoM
+
+var DescribeEventsResponse = &sEFFy
+var DescribeEventsResponse_NextToken = &sBSQu
+var DescribeEventsResponse_Events = &sBipO
+
+var DescribeMultiRegionClustersRequest = &sty0Y
+var DescribeMultiRegionClustersRequest_MultiRegionClusterName = &sVTMX
+var DescribeMultiRegionClustersRequest_MaxResults = &skI6w
+var DescribeMultiRegionClustersRequest_NextToken = &sRlKC
+var DescribeMultiRegionClustersRequest_ShowClusterDetails = &s73AA
+
+var DescribeMultiRegionClustersResponse = &sFu31
+var DescribeMultiRegionClustersResponse_NextToken = &sBRKo
+var DescribeMultiRegionClustersResponse_MultiRegionClusters = &sBBj7
+
+var DescribeMultiRegionParameterGroupsRequest = &sHHXg
+var DescribeMultiRegionParameterGroupsRequest_MultiRegionParameterGroupName = &soMJa
+var DescribeMultiRegionParameterGroupsRequest_MaxResults = &sJUBn
+var DescribeMultiRegionParameterGroupsRequest_NextToken = &spRGI
+
+var DescribeMultiRegionParameterGroupsResponse = &sTpiS
+var DescribeMultiRegionParameterGroupsResponse_NextToken = &suhX0
+var DescribeMultiRegionParameterGroupsResponse_MultiRegionParameterGroups = &s7OJw
+
+var DescribeMultiRegionParametersRequest = &sGVm3
+var DescribeMultiRegionParametersRequest_MultiRegionParameterGroupName = &stZyk
+var DescribeMultiRegionParametersRequest_Source = &sGaal
+var DescribeMultiRegionParametersRequest_MaxResults = &svnp9
+var DescribeMultiRegionParametersRequest_NextToken = &sXiWF
+
+var DescribeMultiRegionParametersResponse = &sxNgO
+var DescribeMultiRegionParametersResponse_NextToken = &s5UvK
+var DescribeMultiRegionParametersResponse_MultiRegionParameters = &sEVC7
+
+var DescribeParameterGroupsRequest = &sElCk
+var DescribeParameterGroupsRequest_ParameterGroupName = &szdVk
+var DescribeParameterGroupsRequest_MaxResults = &s1PU9
+var DescribeParameterGroupsRequest_NextToken = &s5mdv
+
+var DescribeParameterGroupsResponse = &stFLO
+var DescribeParameterGroupsResponse_NextToken = &s3cHV
+var DescribeParameterGroupsResponse_ParameterGroups = &sJTrZ
+
+var DescribeParametersRequest = &sCNVf
+var DescribeParametersRequest_ParameterGroupName = &syFcT
+var DescribeParametersRequest_MaxResults = &sFv7t
+var DescribeParametersRequest_NextToken = &skIax
+
+var DescribeParametersResponse = &snNYm
+var DescribeParametersResponse_NextToken = &sV7g8
+var DescribeParametersResponse_Parameters = &s2mBV
+
+var DescribeReservedNodesRequest = &sz3dL
+var DescribeReservedNodesRequest_ReservationId = &s1Xl2
+var DescribeReservedNodesRequest_ReservedNodesOfferingId = &sK5jq
+var DescribeReservedNodesRequest_NodeType = &sd4DN
+var DescribeReservedNodesRequest_Duration = &smH5m
+var DescribeReservedNodesRequest_OfferingType = &sN4sf
+var DescribeReservedNodesRequest_MaxResults = &sdFhX
+var DescribeReservedNodesRequest_NextToken = &sDNjw
+
+var DescribeReservedNodesOfferingsRequest = &sGbMU
+var DescribeReservedNodesOfferingsRequest_ReservedNodesOfferingId = &sIzIC
+var DescribeReservedNodesOfferingsRequest_NodeType = &sR98x
+var DescribeReservedNodesOfferingsRequest_Duration = &sIe96
+var DescribeReservedNodesOfferingsRequest_OfferingType = &sq7N0
+var DescribeReservedNodesOfferingsRequest_MaxResults = &stamz
+var DescribeReservedNodesOfferingsRequest_NextToken = &szrXh
+
+var DescribeReservedNodesOfferingsResponse = &sLr8x
+var DescribeReservedNodesOfferingsResponse_NextToken = &s79Oj
+var DescribeReservedNodesOfferingsResponse_ReservedNodesOfferings = &sX5A0
+
+var DescribeReservedNodesResponse = &swHli
+var DescribeReservedNodesResponse_NextToken = &s8jRr
+var DescribeReservedNodesResponse_ReservedNodes = &sKzKA
+
+var DescribeServiceUpdatesRequest = &sS2BV
+var DescribeServiceUpdatesRequest_ServiceUpdateName = &s0BWx
+var DescribeServiceUpdatesRequest_ClusterNames = &spfUP
+var DescribeServiceUpdatesRequest_Status = &sqx7v
+var DescribeServiceUpdatesRequest_MaxResults = &sJz1Y
+var DescribeServiceUpdatesRequest_NextToken = &smbOU
+
+var DescribeServiceUpdatesResponse = &syVCa
+var DescribeServiceUpdatesResponse_NextToken = &sloxz
+var DescribeServiceUpdatesResponse_ServiceUpdates = &sr05g
+
+var DescribeSnapshotsRequest = &sVMxS
+var DescribeSnapshotsRequest_ClusterName = &sHChu
+var DescribeSnapshotsRequest_SnapshotName = &spU51
+var DescribeSnapshotsRequest_Source = &sKjFN
+var DescribeSnapshotsRequest_NextToken = &sUGWz
+var DescribeSnapshotsRequest_MaxResults = &s6Ovj
+var DescribeSnapshotsRequest_ShowDetail = &sCS6v
+
+var DescribeSnapshotsResponse = &s64lv
+var DescribeSnapshotsResponse_NextToken = &stnBC
+var DescribeSnapshotsResponse_Snapshots = &sNTha
+
+var DescribeSubnetGroupsRequest = &sl6zP
+var DescribeSubnetGroupsRequest_SubnetGroupName = &sEjjU
+var DescribeSubnetGroupsRequest_MaxResults = &sYdql
+var DescribeSubnetGroupsRequest_NextToken = &sD83X
+
+var DescribeSubnetGroupsResponse = &suIwW
+var DescribeSubnetGroupsResponse_NextToken = &seDXJ
+var DescribeSubnetGroupsResponse_SubnetGroups = &s38I9
+
+var DescribeUsersRequest = &sBWVE
+var DescribeUsersRequest_UserName = &sw1Z3
+var DescribeUsersRequest_Filters = &sQeir
+var DescribeUsersRequest_MaxResults = &sX7YE
+var DescribeUsersRequest_NextToken = &s08LY
+
+var DescribeUsersResponse = &slQOg
+var DescribeUsersResponse_Users = &slbOs
+var DescribeUsersResponse_NextToken = &sVLtp
+
+var FailoverShardRequest = &sNoYB
+var FailoverShardRequest_ClusterName = &sbxSW
+var FailoverShardRequest_ShardName = &sAbm7
+
+var FailoverShardResponse = &sgiME
+var FailoverShardResponse_Cluster = &s0Z5R
+
+var ListAllowedMultiRegionClusterUpdatesRequest = &s2DEh
+var ListAllowedMultiRegionClusterUpdatesRequest_MultiRegionClusterName = &sVmb3
+
+var ListAllowedMultiRegionClusterUpdatesResponse = &s1SNK
+var ListAllowedMultiRegionClusterUpdatesResponse_ScaleUpNodeTypes = &sLQWy
+var ListAllowedMultiRegionClusterUpdatesResponse_ScaleDownNodeTypes = &sbvY3
+
+var ListAllowedNodeTypeUpdatesRequest = &sa5rz
+var ListAllowedNodeTypeUpdatesRequest_ClusterName = &szJZJ
+
+var ListAllowedNodeTypeUpdatesResponse = &slhUf
+var ListAllowedNodeTypeUpdatesResponse_ScaleUpNodeTypes = &sc1wv
+var ListAllowedNodeTypeUpdatesResponse_ScaleDownNodeTypes = &sc2xX
+
+var ListTagsRequest = &spODk
+var ListTagsRequest_ResourceArn = &szEI7
+
+var ListTagsResponse = &sxbUj
+var ListTagsResponse_TagList = &sDfDY
+
+var PurchaseReservedNodesOfferingRequest = &sKan5
+var PurchaseReservedNodesOfferingRequest_ReservedNodesOfferingId = &sHOa2
+var PurchaseReservedNodesOfferingRequest_ReservationId = &sS2tV
+var PurchaseReservedNodesOfferingRequest_NodeCount = &siZSo
+var PurchaseReservedNodesOfferingRequest_Tags = &sxroY
+
+var PurchaseReservedNodesOfferingResponse = &shEFp
+var PurchaseReservedNodesOfferingResponse_ReservedNode = &smrnZ
+
+var ResetParameterGroupRequest = &sqbxL
+var ResetParameterGroupRequest_ParameterGroupName = &s7R4u
+var ResetParameterGroupRequest_AllParameters = &sPRMt
+var ResetParameterGroupRequest_ParameterNames = &saMmu
+
+var ResetParameterGroupResponse = &sbeEk
+var ResetParameterGroupResponse_ParameterGroup = &sxo7g
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+var TagResourceResponse_TagList = &sf26X
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+var UntagResourceResponse_TagList = &s8mFB
+
+var UpdateACLRequest = &scxMR
+var UpdateACLRequest_ACLName = &spSCS
+var UpdateACLRequest_UserNamesToAdd = &s62sz
+var UpdateACLRequest_UserNamesToRemove = &ssPWz
+
+var UpdateACLResponse = &sHP3Z
+var UpdateACLResponse_ACL = &slTV8
+
+var UpdateClusterRequest = &spK94
+var UpdateClusterRequest_ClusterName = &sRTHW
+var UpdateClusterRequest_Description = &sFOtI
+var UpdateClusterRequest_SecurityGroupIds = &s9QPX
+var UpdateClusterRequest_MaintenanceWindow = &sbjcn
+var UpdateClusterRequest_SnsTopicArn = &sHn42
+var UpdateClusterRequest_SnsTopicStatus = &sUY1L
+var UpdateClusterRequest_ParameterGroupName = &s5Aqi
+var UpdateClusterRequest_SnapshotWindow = &s31TT
+var UpdateClusterRequest_SnapshotRetentionLimit = &s1XWP
+var UpdateClusterRequest_NodeType = &sYApc
+var UpdateClusterRequest_Engine = &sJouL
+var UpdateClusterRequest_EngineVersion = &s9oez
+var UpdateClusterRequest_ReplicaConfiguration = &sVt7S
+var UpdateClusterRequest_ShardConfiguration = &sRdVH
+var UpdateClusterRequest_ACLName = &szO3T
+var UpdateClusterRequest_IpDiscovery = &svhXR
+
+var UpdateClusterResponse = &s9i2C
+var UpdateClusterResponse_Cluster = &si2Uz
+
+var UpdateMultiRegionClusterRequest = &slO3R
+var UpdateMultiRegionClusterRequest_MultiRegionClusterName = &sOkmm
+var UpdateMultiRegionClusterRequest_NodeType = &s0oTh
+var UpdateMultiRegionClusterRequest_Description = &sl2kE
+var UpdateMultiRegionClusterRequest_EngineVersion = &sDtlN
+var UpdateMultiRegionClusterRequest_ShardConfiguration = &snUSF
+var UpdateMultiRegionClusterRequest_MultiRegionParameterGroupName = &svfjq
+var UpdateMultiRegionClusterRequest_UpdateStrategy = &sO0wn
+
+var UpdateMultiRegionClusterResponse = &s4KsT
+var UpdateMultiRegionClusterResponse_MultiRegionCluster = &s2R7I
+
+var UpdateParameterGroupRequest = &s6YjH
+var UpdateParameterGroupRequest_ParameterGroupName = &szbSW
+var UpdateParameterGroupRequest_ParameterNameValues = &sn2Gb
+
+var UpdateParameterGroupResponse = &ssDWa
+var UpdateParameterGroupResponse_ParameterGroup = &sFK0Z
+
+var UpdateSubnetGroupRequest = &shO3M
+var UpdateSubnetGroupRequest_SubnetGroupName = &sbyf5
+var UpdateSubnetGroupRequest_Description = &s1vHh
+var UpdateSubnetGroupRequest_SubnetIds = &ssi0C
+
+var UpdateSubnetGroupResponse = &s8h2E
+var UpdateSubnetGroupResponse_SubnetGroup = &sL0b3
+
+var UpdateUserRequest = &s5WOX
+var UpdateUserRequest_UserName = &s2J80
+var UpdateUserRequest_AuthenticationMode = &stxho
+var UpdateUserRequest_AccessString = &s3APC
+
+var UpdateUserResponse = &sfKX3
+var UpdateUserResponse_User = &sog4N
+
+var AmazonMemoryDB = &smithy.ServiceSchema{Schema: &sh0jt, Version: "2021-01-01"}

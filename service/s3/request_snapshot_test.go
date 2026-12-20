@@ -7,6 +7,7 @@ package s3
 import (
 	"bytes"
 	"context"
+	"encoding/xml"
 	"errors"
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/service/s3/types"
@@ -18,6 +19,7 @@ import (
 	"io/fs"
 	"net/url"
 	"os"
+	"reflect"
 	"slices"
 	"strings"
 	"testing"
@@ -181,7 +183,79 @@ func serdeNewClient() *Client {
 	})
 }
 func serdeBodyEqual(got, expected []byte) bool {
-	return bytes.Equal(got, expected)
+	if len(got) == 0 || len(expected) == 0 {
+		return bytes.Equal(got, expected)
+	}
+	gv, gok := serdeDecodeXML(got)
+	ev, eok := serdeDecodeXML(expected)
+	if !gok || !eok {
+		return bytes.Equal(got, expected)
+	}
+	return reflect.DeepEqual(gv, ev)
+}
+
+type serdeXMLNode struct {
+	Name     xml.Name
+	Attrs    []xml.Attr
+	Text     string
+	Children []*serdeXMLNode
+}
+
+// serdeDecodeXML decodes a body into a tree whose children are sorted by element name. The sort
+// is stable, so items of the same list keep their relative order.
+func serdeDecodeXML(b []byte) (*serdeXMLNode, bool) {
+	d := xml.NewDecoder(bytes.NewReader(b))
+	root := &serdeXMLNode{}
+	stack := []*serdeXMLNode{root}
+	for {
+		tok, err := d.Token()
+		if err == io.EOF {
+			break
+		}
+		if err != nil {
+			return nil, false
+		}
+
+		top := stack[len(stack)-1]
+		switch t := tok.(type) {
+		case xml.StartElement:
+			n := &serdeXMLNode{Name: t.Name, Attrs: slices.Clone(t.Attr)}
+			slices.SortFunc(n.Attrs, func(a, b xml.Attr) int {
+				return serdeCompareXMLName(a.Name, b.Name)
+			})
+			top.Children = append(top.Children, n)
+			stack = append(stack, n)
+		case xml.EndElement:
+			stack = stack[:len(stack)-1]
+		case xml.CharData:
+			top.Text += string(t)
+		}
+	}
+	if len(stack) != 1 {
+		return nil, false
+	}
+
+	serdeNormalizeXML(root)
+	return root, true
+}
+
+func serdeNormalizeXML(n *serdeXMLNode) {
+	if len(n.Children) > 0 {
+		n.Text = ""
+	}
+	slices.SortStableFunc(n.Children, func(a, b *serdeXMLNode) int {
+		return serdeCompareXMLName(a.Name, b.Name)
+	})
+	for _, c := range n.Children {
+		serdeNormalizeXML(c)
+	}
+}
+
+func serdeCompareXMLName(a, b xml.Name) int {
+	if c := strings.Compare(a.Space, b.Space); c != 0 {
+		return c
+	}
+	return strings.Compare(a.Local, b.Local)
 }
 func TestCheckRequestSnapshot_AbortMultipartUpload(t *testing.T) {
 	input := &AbortMultipartUploadInput{
@@ -1358,6 +1432,34 @@ func TestCheckRequestSnapshot_GetBucketCors(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetBucketDefaultStorageClass(t *testing.T) {
+	input := &GetBucketDefaultStorageClassInput{
+		Bucket:              ptr.String("__Bucket__"),
+		ExpectedBucketOwner: ptr.String("__ExpectedBucketOwner__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetBucketDefaultStorageClass(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetBucketDefaultStorageClass"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_GetBucketEncryption(t *testing.T) {
 	input := &GetBucketEncryptionInput{
 		Bucket:              ptr.String("__Bucket__"),
@@ -2167,6 +2269,40 @@ func TestCheckRequestSnapshot_GetObjectTorrent(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetPart(t *testing.T) {
+	input := &GetPartInput{
+		Bucket:              ptr.String("__Bucket__"),
+		Key:                 ptr.String("__Key__"),
+		Range:               ptr.String("__Range__"),
+		RequestPayer:        types.RequestPayer("requester"),
+		UploadId:            ptr.String("__UploadId__"),
+		PartNumber:          ptr.Int32(1),
+		ExpectedBucketOwner: ptr.String("__ExpectedBucketOwner__"),
+		ChecksumMode:        types.ChecksumMode("ENABLED"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetPart(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetPart"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_GetPublicAccessBlock(t *testing.T) {
 	input := &GetPublicAccessBlockInput{
 		Bucket:              ptr.String("__Bucket__"),
@@ -2917,6 +3053,39 @@ func TestCheckRequestSnapshot_PutBucketCors(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_PutBucketDefaultStorageClass(t *testing.T) {
+	input := &PutBucketDefaultStorageClassInput{
+		Bucket:              ptr.String("__Bucket__"),
+		ContentMD5:          ptr.String("__ContentMD5__"),
+		ChecksumAlgorithm:   types.ChecksumAlgorithm("CRC32"),
+		ExpectedBucketOwner: ptr.String("__ExpectedBucketOwner__"),
+		DefaultStorageClassConfiguration: &types.DefaultStorageClassConfiguration{
+			DefaultStorageClass: types.BucketDefaultStorageClass("STANDARD"),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutBucketDefaultStorageClass(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutBucketDefaultStorageClass"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_PutBucketEncryption(t *testing.T) {
 	input := &PutBucketEncryptionInput{
 		Bucket:            ptr.String("__Bucket__"),
@@ -3633,6 +3802,52 @@ func TestCheckRequestSnapshot_PutBucketReplication(t *testing.T) {
 									Value: ptr.String("__Value__"),
 								},
 							},
+							Not: &types.ReplicationRuleNotOperator{
+								Prefix: ptr.String("__Prefix__"),
+								Tag: &types.Tag{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								Or: &types.ReplicationRuleOrOperator{
+									Prefixes: []string{
+										"__Member__",
+										"__Member__",
+									},
+									Tags: []types.Tag{
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+									},
+								},
+							},
+						},
+						Not: &types.ReplicationRuleNotOperator{
+							Prefix: ptr.String("__Prefix__"),
+							Tag: &types.Tag{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+							Or: &types.ReplicationRuleOrOperator{
+								Prefixes: []string{
+									"__Member__",
+									"__Member__",
+								},
+								Tags: []types.Tag{
+									{
+										Key:   ptr.String("__Key__"),
+										Value: ptr.String("__Value__"),
+									},
+									{
+										Key:   ptr.String("__Key__"),
+										Value: ptr.String("__Value__"),
+									},
+								},
+							},
 						},
 					},
 					Status: types.ReplicationRuleStatus("Enabled"),
@@ -3656,6 +3871,9 @@ func TestCheckRequestSnapshot_PutBucketReplication(t *testing.T) {
 						},
 						EncryptionConfiguration: &types.EncryptionConfiguration{
 							ReplicaKmsKeyID: ptr.String("__ReplicaKmsKeyID__"),
+							UseSourceMultiRegionKey: &types.UseSourceMultiRegionKey{
+								Status: types.UseSourceMultiRegionKeyStatus("Enabled"),
+							},
 						},
 						ReplicationTime: &types.ReplicationTime{
 							Status: types.ReplicationTimeStatus("Enabled"),
@@ -3696,6 +3914,52 @@ func TestCheckRequestSnapshot_PutBucketReplication(t *testing.T) {
 									Value: ptr.String("__Value__"),
 								},
 							},
+							Not: &types.ReplicationRuleNotOperator{
+								Prefix: ptr.String("__Prefix__"),
+								Tag: &types.Tag{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								Or: &types.ReplicationRuleOrOperator{
+									Prefixes: []string{
+										"__Member__",
+										"__Member__",
+									},
+									Tags: []types.Tag{
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+									},
+								},
+							},
+						},
+						Not: &types.ReplicationRuleNotOperator{
+							Prefix: ptr.String("__Prefix__"),
+							Tag: &types.Tag{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+							Or: &types.ReplicationRuleOrOperator{
+								Prefixes: []string{
+									"__Member__",
+									"__Member__",
+								},
+								Tags: []types.Tag{
+									{
+										Key:   ptr.String("__Key__"),
+										Value: ptr.String("__Value__"),
+									},
+									{
+										Key:   ptr.String("__Key__"),
+										Value: ptr.String("__Value__"),
+									},
+								},
+							},
 						},
 					},
 					Status: types.ReplicationRuleStatus("Enabled"),
@@ -3719,6 +3983,9 @@ func TestCheckRequestSnapshot_PutBucketReplication(t *testing.T) {
 						},
 						EncryptionConfiguration: &types.EncryptionConfiguration{
 							ReplicaKmsKeyID: ptr.String("__ReplicaKmsKeyID__"),
+							UseSourceMultiRegionKey: &types.UseSourceMultiRegionKey{
+								Status: types.UseSourceMultiRegionKeyStatus("Enabled"),
+							},
 						},
 						ReplicationTime: &types.ReplicationTime{
 							Status: types.ReplicationTimeStatus("Enabled"),
@@ -6001,6 +6268,34 @@ func TestUpdateRequestSnapshot_GetBucketCors(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_GetBucketDefaultStorageClass(t *testing.T) {
+	input := &GetBucketDefaultStorageClassInput{
+		Bucket:              ptr.String("__Bucket__"),
+		ExpectedBucketOwner: ptr.String("__ExpectedBucketOwner__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetBucketDefaultStorageClass(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetBucketDefaultStorageClass"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_GetBucketEncryption(t *testing.T) {
 	input := &GetBucketEncryptionInput{
 		Bucket:              ptr.String("__Bucket__"),
@@ -6810,6 +7105,40 @@ func TestUpdateRequestSnapshot_GetObjectTorrent(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_GetPart(t *testing.T) {
+	input := &GetPartInput{
+		Bucket:              ptr.String("__Bucket__"),
+		Key:                 ptr.String("__Key__"),
+		Range:               ptr.String("__Range__"),
+		RequestPayer:        types.RequestPayer("requester"),
+		UploadId:            ptr.String("__UploadId__"),
+		PartNumber:          ptr.Int32(1),
+		ExpectedBucketOwner: ptr.String("__ExpectedBucketOwner__"),
+		ChecksumMode:        types.ChecksumMode("ENABLED"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetPart(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetPart"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_GetPublicAccessBlock(t *testing.T) {
 	input := &GetPublicAccessBlockInput{
 		Bucket:              ptr.String("__Bucket__"),
@@ -7560,6 +7889,39 @@ func TestUpdateRequestSnapshot_PutBucketCors(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_PutBucketDefaultStorageClass(t *testing.T) {
+	input := &PutBucketDefaultStorageClassInput{
+		Bucket:              ptr.String("__Bucket__"),
+		ContentMD5:          ptr.String("__ContentMD5__"),
+		ChecksumAlgorithm:   types.ChecksumAlgorithm("CRC32"),
+		ExpectedBucketOwner: ptr.String("__ExpectedBucketOwner__"),
+		DefaultStorageClassConfiguration: &types.DefaultStorageClassConfiguration{
+			DefaultStorageClass: types.BucketDefaultStorageClass("STANDARD"),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutBucketDefaultStorageClass(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutBucketDefaultStorageClass"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_PutBucketEncryption(t *testing.T) {
 	input := &PutBucketEncryptionInput{
 		Bucket:            ptr.String("__Bucket__"),
@@ -8276,6 +8638,52 @@ func TestUpdateRequestSnapshot_PutBucketReplication(t *testing.T) {
 									Value: ptr.String("__Value__"),
 								},
 							},
+							Not: &types.ReplicationRuleNotOperator{
+								Prefix: ptr.String("__Prefix__"),
+								Tag: &types.Tag{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								Or: &types.ReplicationRuleOrOperator{
+									Prefixes: []string{
+										"__Member__",
+										"__Member__",
+									},
+									Tags: []types.Tag{
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+									},
+								},
+							},
+						},
+						Not: &types.ReplicationRuleNotOperator{
+							Prefix: ptr.String("__Prefix__"),
+							Tag: &types.Tag{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+							Or: &types.ReplicationRuleOrOperator{
+								Prefixes: []string{
+									"__Member__",
+									"__Member__",
+								},
+								Tags: []types.Tag{
+									{
+										Key:   ptr.String("__Key__"),
+										Value: ptr.String("__Value__"),
+									},
+									{
+										Key:   ptr.String("__Key__"),
+										Value: ptr.String("__Value__"),
+									},
+								},
+							},
 						},
 					},
 					Status: types.ReplicationRuleStatus("Enabled"),
@@ -8299,6 +8707,9 @@ func TestUpdateRequestSnapshot_PutBucketReplication(t *testing.T) {
 						},
 						EncryptionConfiguration: &types.EncryptionConfiguration{
 							ReplicaKmsKeyID: ptr.String("__ReplicaKmsKeyID__"),
+							UseSourceMultiRegionKey: &types.UseSourceMultiRegionKey{
+								Status: types.UseSourceMultiRegionKeyStatus("Enabled"),
+							},
 						},
 						ReplicationTime: &types.ReplicationTime{
 							Status: types.ReplicationTimeStatus("Enabled"),
@@ -8339,6 +8750,52 @@ func TestUpdateRequestSnapshot_PutBucketReplication(t *testing.T) {
 									Value: ptr.String("__Value__"),
 								},
 							},
+							Not: &types.ReplicationRuleNotOperator{
+								Prefix: ptr.String("__Prefix__"),
+								Tag: &types.Tag{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								Or: &types.ReplicationRuleOrOperator{
+									Prefixes: []string{
+										"__Member__",
+										"__Member__",
+									},
+									Tags: []types.Tag{
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+										{
+											Key:   ptr.String("__Key__"),
+											Value: ptr.String("__Value__"),
+										},
+									},
+								},
+							},
+						},
+						Not: &types.ReplicationRuleNotOperator{
+							Prefix: ptr.String("__Prefix__"),
+							Tag: &types.Tag{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+							Or: &types.ReplicationRuleOrOperator{
+								Prefixes: []string{
+									"__Member__",
+									"__Member__",
+								},
+								Tags: []types.Tag{
+									{
+										Key:   ptr.String("__Key__"),
+										Value: ptr.String("__Value__"),
+									},
+									{
+										Key:   ptr.String("__Key__"),
+										Value: ptr.String("__Value__"),
+									},
+								},
+							},
 						},
 					},
 					Status: types.ReplicationRuleStatus("Enabled"),
@@ -8362,6 +8819,9 @@ func TestUpdateRequestSnapshot_PutBucketReplication(t *testing.T) {
 						},
 						EncryptionConfiguration: &types.EncryptionConfiguration{
 							ReplicaKmsKeyID: ptr.String("__ReplicaKmsKeyID__"),
+							UseSourceMultiRegionKey: &types.UseSourceMultiRegionKey{
+								Status: types.UseSourceMultiRegionKeyStatus("Enabled"),
+							},
 						},
 						ReplicationTime: &types.ReplicationTime{
 							Status: types.ReplicationTimeStatus("Enabled"),

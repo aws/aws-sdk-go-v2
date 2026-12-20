@@ -49,14 +49,15 @@ type ListAutomationRulePreviewInput struct {
 	Criteria *types.Criteria
 
 	// The maximum number of automation rule preview results to return in a single
-	// response. Valid range is 1-1000.
+	// response. If you don't specify a value, the default is 100.
 	MaxResults *int32
 
 	// A token used for pagination to retrieve the next set of results when the
 	// response is truncated.
 	NextToken *string
 
-	//  The organizational scope for the rule preview.
+	//  The organizational scope for the rule preview. This parameter is required when
+	// ruleType is OrganizationRule . Don't specify it when ruleType is AccountRule .
 	OrganizationScope *types.OrganizationScope
 
 	noSmithyDocumentSerde
@@ -85,7 +86,9 @@ func (v *ListAutomationRulePreviewInput) SerializeMembers(s smithy.ShapeSerializ
 		v.OrganizationScope.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeRecommendedActionTypeList(s, schemas.ListAutomationRulePreviewRequest_recommendedActionTypes, v.RecommendedActionTypes)
+	if v.RecommendedActionTypes != nil {
+		serializeRecommendedActionTypeList(s, schemas.ListAutomationRulePreviewRequest_recommendedActionTypes, v.RecommendedActionTypes)
+	}
 	if v.RuleType != "" {
 		s.WriteString(schemas.ListAutomationRulePreviewRequest_ruleType, string(v.RuleType))
 	}
@@ -116,7 +119,9 @@ func (v *ListAutomationRulePreviewOutput) SerializeMembers(s smithy.ShapeSeriali
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListAutomationRulePreviewResponse_nextToken, *v.NextToken)
 	}
-	serializePreviewResults(s, schemas.ListAutomationRulePreviewResponse_previewResults, v.PreviewResults)
+	if v.PreviewResults != nil {
+		serializePreviewResults(s, schemas.ListAutomationRulePreviewResponse_previewResults, v.PreviewResults)
+	}
 }
 func (v *ListAutomationRulePreviewOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ListAutomationRulePreviewResponse, func(s *smithy.Schema) error {
@@ -178,7 +183,7 @@ func (c *Client) addOperationListAutomationRulePreviewMiddlewares(stack *middlew
 // ListAutomationRulePreview
 type ListAutomationRulePreviewPaginatorOptions struct {
 	// The maximum number of automation rule preview results to return in a single
-	// response. Valid range is 1-1000.
+	// response. If you don't specify a value, the default is 100.
 	Limit int32
 
 	// Set to true if pagination should stop if the service returns a pagination token

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ModifyIpamPrefixListResolverTargetResponse><ipamPrefixListResolverTarget><desiredVersion>1</desiredVersion><ipamPrefixListResolverId>__IpamPrefixListResolverId__</ipamPrefixListResolverId><ipamPrefixListResolverTargetArn>__IpamPrefixListResolverTargetArn__</ipamPrefixListResolverTargetArn><ipamPrefixListResolverTargetId>__IpamPrefixListResolverTargetId__</ipamPrefixListResolverTargetId><lastSyncedVersion>1</lastSyncedVersion><ownerId>__OwnerId__</ownerId><prefixListId>__PrefixListId__</prefixListId><prefixListRegion>__PrefixListRegion__</prefixListRegion><state>create-in-progress</state><stateMessage>__StateMessage__</stateMessage><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet><trackLatestVersion>true</trackLatestVersion></ipamPrefixListResolverTarget></ModifyIpamPrefixListResolverTargetResponse>

@@ -53,12 +53,31 @@ type UpdateRouterOutputInput struct {
 	// The updated name for the router output.
 	Name *string
 
+	// The updated processor settings for the router output. When you update the
+	// processors, include every setting that you want to keep. MediaConnect resets the
+	// settings that you don't specify to their defaults.
+	Processors *types.RouterOutputProcessors
+
 	// Specifies whether the router output can take inputs that are in different
 	// Regions. REGIONAL (default) - can only take inputs from same Region. GLOBAL -
 	// can take inputs from any Region.
 	RoutingScope types.RoutingScope
 
-	// The updated tier level for the router output.
+	// The updated tier level for the router output. The tier sets the maximum
+	// bitrate, in Mbps, for the router output. Valid values include the following:
+	//
+	//   - OUTPUT_20 – 20 Mbps
+	//
+	//   - OUTPUT_50 – 50 Mbps
+	//
+	//   - OUTPUT_100 – 100 Mbps
+	//
+	//   - OUTPUT_250 – 250 Mbps
+	//
+	//   - OUTPUT_500 – 500 Mbps
+	//
+	// The 250 Mbps and 500 Mbps tiers are high-bitrate tiers that support TR-07 (JPEG
+	// XS) workflows.
 	Tier types.RouterOutputTier
 
 	noSmithyDocumentSerde
@@ -74,18 +93,27 @@ func (v *UpdateRouterOutputInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Arn != nil {
 		s.WriteString(schemas.UpdateRouterOutputRequest_Arn, *v.Arn)
 	}
-	serializeRouterOutputConfiguration(s, schemas.UpdateRouterOutputRequest_Configuration, v.Configuration)
+	if v.Configuration != nil {
+		serializeRouterOutputConfiguration(s, schemas.UpdateRouterOutputRequest_Configuration, v.Configuration)
+	}
 	if v.FabricConfiguration != nil {
 		s.WriteStruct(schemas.UpdateRouterOutputRequest_FabricConfiguration)
 		v.FabricConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeMaintenanceConfiguration(s, schemas.UpdateRouterOutputRequest_MaintenanceConfiguration, v.MaintenanceConfiguration)
+	if v.MaintenanceConfiguration != nil {
+		serializeMaintenanceConfiguration(s, schemas.UpdateRouterOutputRequest_MaintenanceConfiguration, v.MaintenanceConfiguration)
+	}
 	if v.MaximumBitrate != nil {
 		s.WriteInt64(schemas.UpdateRouterOutputRequest_MaximumBitrate, *v.MaximumBitrate)
 	}
 	if v.Name != nil {
 		s.WriteString(schemas.UpdateRouterOutputRequest_Name, *v.Name)
+	}
+	if v.Processors != nil {
+		s.WriteStruct(schemas.UpdateRouterOutputRequest_Processors)
+		v.Processors.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.RoutingScope != "" {
 		s.WriteString(schemas.UpdateRouterOutputRequest_RoutingScope, string(v.RoutingScope))

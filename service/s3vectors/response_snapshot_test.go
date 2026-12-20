@@ -132,6 +132,18 @@ func TestCheckResponseSnapshot_CreateIndex(t *testing.T) {
 				"__Member__",
 				"__Member__",
 			},
+			TextSearchConfigurations: []types.TextSearchConfiguration{
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+					Language:    types.LanguageCode("en"),
+					Status:      types.AnalyzerStatus("ACTIVE"),
+				},
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+					Language:    types.LanguageCode("en"),
+					Status:      types.AnalyzerStatus("ACTIVE"),
+				},
+			},
 		},
 		EncryptionConfiguration: &types.EncryptionConfiguration{
 			SseType:   types.SseType("AES256"),
@@ -288,11 +300,24 @@ func TestCheckResponseSnapshot_GetIndex(t *testing.T) {
 					"__Member__",
 					"__Member__",
 				},
+				TextSearchConfigurations: []types.TextSearchConfiguration{
+					{
+						MetadataKey: ptr.String("__MetadataKey__"),
+						Language:    types.LanguageCode("en"),
+						Status:      types.AnalyzerStatus("ACTIVE"),
+					},
+					{
+						MetadataKey: ptr.String("__MetadataKey__"),
+						Language:    types.LanguageCode("en"),
+						Status:      types.AnalyzerStatus("ACTIVE"),
+					},
+				},
 			},
 			EncryptionConfiguration: &types.EncryptionConfiguration{
 				SseType:   types.SseType("AES256"),
 				KmsKeyArn: ptr.String("__KmsKeyArn__"),
 			},
+			IndexMode: types.IndexMode("CLASSIC"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetIndex.response")
@@ -326,6 +351,7 @@ func TestCheckResponseSnapshot_GetVectorBucket(t *testing.T) {
 				SseType:   types.SseType("AES256"),
 				KmsKeyArn: ptr.String("__KmsKeyArn__"),
 			},
+			DefaultIndexMode: types.IndexMode("CLASSIC"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetVectorBucket.response")
@@ -345,6 +371,40 @@ func TestCheckResponseSnapshot_GetVectorBucket(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetVectorBucket.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetVectorBucketLogging(t *testing.T) {
+	want := &GetVectorBucketLoggingOutput{
+		VectorBucketLoggingStatus: &types.VectorBucketLoggingStatus{
+			LoggingEnabled: &types.LoggingEnabled{
+				TargetBucket: ptr.String("__TargetBucket__"),
+				TargetPrefix: ptr.String("__TargetPrefix__"),
+				TargetObjectKeyFormat: &types.TargetObjectKeyFormat{
+					PartitionedPrefix: &types.PartitionedPrefix{
+						PartitionDateSource: types.PartitionDateSource("EventTime"),
+					},
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetVectorBucketLogging.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetVectorBucketLogging(context.Background(), &GetVectorBucketLoggingInput{
+		VectorBucketName: ptr.String("__VectorBucketName__"),
+		VectorBucketArn:  ptr.String("__VectorBucketArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetVectorBucketLogging.response", err)
 	}
 }
 
@@ -580,6 +640,62 @@ func TestCheckResponseSnapshot_ListVectors(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_PutVectorBucketDefaultIndexMode(t *testing.T) {
+	want := &PutVectorBucketDefaultIndexModeOutput{}
+	status, header, body, err := serdeRespReadSnapshot("PutVectorBucketDefaultIndexMode.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.PutVectorBucketDefaultIndexMode(context.Background(), &PutVectorBucketDefaultIndexModeInput{
+		VectorBucketName: ptr.String("__VectorBucketName__"),
+		VectorBucketArn:  ptr.String("__VectorBucketArn__"),
+		DefaultIndexMode: types.IndexMode("CLASSIC"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "PutVectorBucketDefaultIndexMode.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_PutVectorBucketLogging(t *testing.T) {
+	want := &PutVectorBucketLoggingOutput{}
+	status, header, body, err := serdeRespReadSnapshot("PutVectorBucketLogging.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.PutVectorBucketLogging(context.Background(), &PutVectorBucketLoggingInput{
+		VectorBucketName: ptr.String("__VectorBucketName__"),
+		VectorBucketArn:  ptr.String("__VectorBucketArn__"),
+		VectorBucketLoggingStatus: &types.VectorBucketLoggingStatus{
+			LoggingEnabled: &types.LoggingEnabled{
+				TargetBucket: ptr.String("__TargetBucket__"),
+				TargetPrefix: ptr.String("__TargetPrefix__"),
+				TargetObjectKeyFormat: &types.TargetObjectKeyFormat{
+					PartitionedPrefix: &types.PartitionedPrefix{
+						PartitionDateSource: types.PartitionDateSource("EventTime"),
+					},
+				},
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "PutVectorBucketLogging.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_PutVectorBucketPolicy(t *testing.T) {
 	want := &PutVectorBucketPolicyOutput{}
 	status, header, body, err := serdeRespReadSnapshot("PutVectorBucketPolicy.response")
@@ -653,11 +769,39 @@ func TestCheckResponseSnapshot_QueryVectors(t *testing.T) {
 		Vectors: []types.QueryOutputVector{
 			{
 				Distance: ptr.Float32(1.0),
+				Scores: &types.QueryScores{
+					Fused: ptr.Float32(1.0),
+					Bm25Scores: []types.Bm25Score{
+						{
+							MetadataKey: ptr.String("__MetadataKey__"),
+							Score:       ptr.Float32(1.0),
+						},
+						{
+							MetadataKey: ptr.String("__MetadataKey__"),
+							Score:       ptr.Float32(1.0),
+						},
+					},
+					VectorDistance: ptr.Float32(1.0),
+				},
 				Key:      ptr.String("__Key__"),
 				Metadata: document.NewLazyDocument("__Document__"),
 			},
 			{
 				Distance: ptr.Float32(1.0),
+				Scores: &types.QueryScores{
+					Fused: ptr.Float32(1.0),
+					Bm25Scores: []types.Bm25Score{
+						{
+							MetadataKey: ptr.String("__MetadataKey__"),
+							Score:       ptr.Float32(1.0),
+						},
+						{
+							MetadataKey: ptr.String("__MetadataKey__"),
+							Score:       ptr.Float32(1.0),
+						},
+					},
+					VectorDistance: ptr.Float32(1.0),
+				},
 				Key:      ptr.String("__Key__"),
 				Metadata: document.NewLazyDocument("__Document__"),
 			},
@@ -685,9 +829,21 @@ func TestCheckResponseSnapshot_QueryVectors(t *testing.T) {
 			},
 		},
 		Filter:         document.NewLazyDocument("__Document__"),
+		QueryMode:      types.IndexMode("CLASSIC"),
 		ReturnMetadata: true,
 		ReturnDistance: true,
-		NextToken:      ptr.String("__NextToken__"),
+		QueryTexts: []types.QueryText{
+			{
+				Text:        ptr.String("__Text__"),
+				MetadataKey: ptr.String("__MetadataKey__"),
+			},
+			{
+				Text:        ptr.String("__Text__"),
+				MetadataKey: ptr.String("__MetadataKey__"),
+			},
+		},
+		ReturnScores: true,
+		NextToken:    ptr.String("__NextToken__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -746,6 +902,79 @@ func TestCheckResponseSnapshot_UntagResource(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_UpdateIndexMode(t *testing.T) {
+	want := &UpdateIndexModeOutput{}
+	status, header, body, err := serdeRespReadSnapshot("UpdateIndexMode.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateIndexMode(context.Background(), &UpdateIndexModeInput{
+		VectorBucketName: ptr.String("__VectorBucketName__"),
+		IndexName:        ptr.String("__IndexName__"),
+		IndexArn:         ptr.String("__IndexArn__"),
+		IndexMode:        types.IndexMode("CLASSIC"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateIndexMode.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateMetadataConfiguration(t *testing.T) {
+	want := &UpdateMetadataConfigurationOutput{
+		IndexArn: ptr.String("__IndexArn__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateMetadataConfiguration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateMetadataConfiguration(context.Background(), &UpdateMetadataConfigurationInput{
+		VectorBucketName: ptr.String("__VectorBucketName__"),
+		IndexName:        ptr.String("__IndexName__"),
+		IndexArn:         ptr.String("__IndexArn__"),
+		Add: &types.MetadataConfigurationAdd{
+			TextSearchConfigurations: []types.TextSearchConfiguration{
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+					Language:    types.LanguageCode("en"),
+					Status:      types.AnalyzerStatus("ACTIVE"),
+				},
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+					Language:    types.LanguageCode("en"),
+					Status:      types.AnalyzerStatus("ACTIVE"),
+				},
+			},
+		},
+		Delete: &types.MetadataConfigurationDelete{
+			TextSearchConfigurations: []types.TextSearchConfigurationKey{
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+				},
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+				},
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateMetadataConfiguration.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 	want := &types.AccessDeniedException{
 		Message: ptr.String("__Message__"),
@@ -769,6 +998,18 @@ func TestCheckResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 			NonFilterableMetadataKeys: []string{
 				"__Member__",
 				"__Member__",
+			},
+			TextSearchConfigurations: []types.TextSearchConfiguration{
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+					Language:    types.LanguageCode("en"),
+					Status:      types.AnalyzerStatus("ACTIVE"),
+				},
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+					Language:    types.LanguageCode("en"),
+					Status:      types.AnalyzerStatus("ACTIVE"),
+				},
 			},
 		},
 		EncryptionConfiguration: &types.EncryptionConfiguration{
@@ -815,6 +1056,18 @@ func TestCheckResponseSnapshot_Error_ConflictException(t *testing.T) {
 				"__Member__",
 				"__Member__",
 			},
+			TextSearchConfigurations: []types.TextSearchConfiguration{
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+					Language:    types.LanguageCode("en"),
+					Status:      types.AnalyzerStatus("ACTIVE"),
+				},
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+					Language:    types.LanguageCode("en"),
+					Status:      types.AnalyzerStatus("ACTIVE"),
+				},
+			},
 		},
 		EncryptionConfiguration: &types.EncryptionConfiguration{
 			SseType:   types.SseType("AES256"),
@@ -859,6 +1112,18 @@ func TestCheckResponseSnapshot_Error_InternalServerException(t *testing.T) {
 			NonFilterableMetadataKeys: []string{
 				"__Member__",
 				"__Member__",
+			},
+			TextSearchConfigurations: []types.TextSearchConfiguration{
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+					Language:    types.LanguageCode("en"),
+					Status:      types.AnalyzerStatus("ACTIVE"),
+				},
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+					Language:    types.LanguageCode("en"),
+					Status:      types.AnalyzerStatus("ACTIVE"),
+				},
 			},
 		},
 		EncryptionConfiguration: &types.EncryptionConfiguration{
@@ -1037,6 +1302,18 @@ func TestCheckResponseSnapshot_Error_NotFoundException(t *testing.T) {
 				"__Member__",
 				"__Member__",
 			},
+			TextSearchConfigurations: []types.TextSearchConfiguration{
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+					Language:    types.LanguageCode("en"),
+					Status:      types.AnalyzerStatus("ACTIVE"),
+				},
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+					Language:    types.LanguageCode("en"),
+					Status:      types.AnalyzerStatus("ACTIVE"),
+				},
+			},
 		},
 		EncryptionConfiguration: &types.EncryptionConfiguration{
 			SseType:   types.SseType("AES256"),
@@ -1081,6 +1358,18 @@ func TestCheckResponseSnapshot_Error_RequestTimeoutException(t *testing.T) {
 			NonFilterableMetadataKeys: []string{
 				"__Member__",
 				"__Member__",
+			},
+			TextSearchConfigurations: []types.TextSearchConfiguration{
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+					Language:    types.LanguageCode("en"),
+					Status:      types.AnalyzerStatus("ACTIVE"),
+				},
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+					Language:    types.LanguageCode("en"),
+					Status:      types.AnalyzerStatus("ACTIVE"),
+				},
 			},
 		},
 		EncryptionConfiguration: &types.EncryptionConfiguration{
@@ -1127,6 +1416,18 @@ func TestCheckResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T)
 				"__Member__",
 				"__Member__",
 			},
+			TextSearchConfigurations: []types.TextSearchConfiguration{
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+					Language:    types.LanguageCode("en"),
+					Status:      types.AnalyzerStatus("ACTIVE"),
+				},
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+					Language:    types.LanguageCode("en"),
+					Status:      types.AnalyzerStatus("ACTIVE"),
+				},
+			},
 		},
 		EncryptionConfiguration: &types.EncryptionConfiguration{
 			SseType:   types.SseType("AES256"),
@@ -1172,6 +1473,18 @@ func TestCheckResponseSnapshot_Error_ServiceUnavailableException(t *testing.T) {
 				"__Member__",
 				"__Member__",
 			},
+			TextSearchConfigurations: []types.TextSearchConfiguration{
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+					Language:    types.LanguageCode("en"),
+					Status:      types.AnalyzerStatus("ACTIVE"),
+				},
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+					Language:    types.LanguageCode("en"),
+					Status:      types.AnalyzerStatus("ACTIVE"),
+				},
+			},
 		},
 		EncryptionConfiguration: &types.EncryptionConfiguration{
 			SseType:   types.SseType("AES256"),
@@ -1216,6 +1529,18 @@ func TestCheckResponseSnapshot_Error_TooManyRequestsException(t *testing.T) {
 			NonFilterableMetadataKeys: []string{
 				"__Member__",
 				"__Member__",
+			},
+			TextSearchConfigurations: []types.TextSearchConfiguration{
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+					Language:    types.LanguageCode("en"),
+					Status:      types.AnalyzerStatus("ACTIVE"),
+				},
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+					Language:    types.LanguageCode("en"),
+					Status:      types.AnalyzerStatus("ACTIVE"),
+				},
 			},
 		},
 		EncryptionConfiguration: &types.EncryptionConfiguration{
@@ -1271,6 +1596,18 @@ func TestCheckResponseSnapshot_Error_ValidationException(t *testing.T) {
 			NonFilterableMetadataKeys: []string{
 				"__Member__",
 				"__Member__",
+			},
+			TextSearchConfigurations: []types.TextSearchConfiguration{
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+					Language:    types.LanguageCode("en"),
+					Status:      types.AnalyzerStatus("ACTIVE"),
+				},
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+					Language:    types.LanguageCode("en"),
+					Status:      types.AnalyzerStatus("ACTIVE"),
+				},
 			},
 		},
 		EncryptionConfiguration: &types.EncryptionConfiguration{

@@ -4,6 +4,7 @@ package types
 
 import (
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/s3control/schemas"
 	smithy "github.com/aws/smithy-go"
 )
 
@@ -31,6 +32,27 @@ func (e *BadRequestException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *BadRequestException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *BadRequestException) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BadRequestException)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BadRequestException) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.BadRequestException_Message, *v.Message)
+	}
+}
+func (v *BadRequestException) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BadRequestException, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BadRequestException_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.BadRequestException_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // The requested Outposts bucket name is not available. The bucket namespace is
 // shared by all users of the Outposts in this Region. Select a different name and
@@ -59,6 +81,21 @@ func (e *BucketAlreadyExists) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *BucketAlreadyExists) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *BucketAlreadyExists) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BucketAlreadyExists)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BucketAlreadyExists) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *BucketAlreadyExists) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BucketAlreadyExists, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 
 // The Outposts bucket you tried to create already exists, and you own it.
 type BucketAlreadyOwnedByYou struct {
@@ -85,6 +122,21 @@ func (e *BucketAlreadyOwnedByYou) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *BucketAlreadyOwnedByYou) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *BucketAlreadyOwnedByYou) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BucketAlreadyOwnedByYou)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BucketAlreadyOwnedByYou) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *BucketAlreadyOwnedByYou) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BucketAlreadyOwnedByYou, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
 
 type IdempotencyException struct {
 	Message *string
@@ -110,6 +162,27 @@ func (e *IdempotencyException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *IdempotencyException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *IdempotencyException) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IdempotencyException)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IdempotencyException) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.IdempotencyException_Message, *v.Message)
+	}
+}
+func (v *IdempotencyException) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IdempotencyException, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IdempotencyException_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.IdempotencyException_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 type InternalServiceException struct {
 	Message *string
@@ -135,6 +208,27 @@ func (e *InternalServiceException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InternalServiceException) ErrorFault() smithy.ErrorFault { return smithy.FaultServer }
+func (v *InternalServiceException) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InternalServiceException)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InternalServiceException) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InternalServiceException_Message, *v.Message)
+	}
+}
+func (v *InternalServiceException) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InternalServiceException, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InternalServiceException_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InternalServiceException_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 type InvalidNextTokenException struct {
 	Message *string
@@ -160,6 +254,27 @@ func (e *InvalidNextTokenException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidNextTokenException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InvalidNextTokenException) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidNextTokenException)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidNextTokenException) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidNextTokenException_Message, *v.Message)
+	}
+}
+func (v *InvalidNextTokenException) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidNextTokenException, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidNextTokenException_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidNextTokenException_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 type InvalidRequestException struct {
 	Message *string
@@ -185,6 +300,27 @@ func (e *InvalidRequestException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *InvalidRequestException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InvalidRequestException) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidRequestException)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidRequestException) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidRequestException_Message, *v.Message)
+	}
+}
+func (v *InvalidRequestException) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidRequestException, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidRequestException_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidRequestException_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 type JobStatusException struct {
 	Message *string
@@ -210,6 +346,27 @@ func (e *JobStatusException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *JobStatusException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *JobStatusException) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.JobStatusException)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *JobStatusException) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.JobStatusException_Message, *v.Message)
+	}
+}
+func (v *JobStatusException) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.JobStatusException, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.JobStatusException_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.JobStatusException_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // Amazon S3 throws this exception if you make a GetPublicAccessBlock request
 // against an account that doesn't have a PublicAccessBlockConfiguration set.
@@ -239,6 +396,27 @@ func (e *NoSuchPublicAccessBlockConfiguration) ErrorCode() string {
 func (e *NoSuchPublicAccessBlockConfiguration) ErrorFault() smithy.ErrorFault {
 	return smithy.FaultClient
 }
+func (v *NoSuchPublicAccessBlockConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NoSuchPublicAccessBlockConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NoSuchPublicAccessBlockConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.NoSuchPublicAccessBlockConfiguration_Message, *v.Message)
+	}
+}
+func (v *NoSuchPublicAccessBlockConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NoSuchPublicAccessBlockConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NoSuchPublicAccessBlockConfiguration_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.NoSuchPublicAccessBlockConfiguration_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 type NotFoundException struct {
 	Message *string
@@ -264,6 +442,27 @@ func (e *NotFoundException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *NotFoundException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *NotFoundException) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NotFoundException)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NotFoundException) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.NotFoundException_Message, *v.Message)
+	}
+}
+func (v *NotFoundException) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NotFoundException, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NotFoundException_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.NotFoundException_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 type TooManyRequestsException struct {
 	Message *string
@@ -289,6 +488,27 @@ func (e *TooManyRequestsException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooManyRequestsException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *TooManyRequestsException) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyRequestsException)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyRequestsException) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyRequestsException_Message, *v.Message)
+	}
+}
+func (v *TooManyRequestsException) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyRequestsException, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyRequestsException_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyRequestsException_Message, v.Message)
+		}
+		return nil
+	})
+}
 
 // Amazon S3 throws this exception if you have too many tags in your tag set.
 type TooManyTagsException struct {
@@ -315,3 +535,24 @@ func (e *TooManyTagsException) ErrorCode() string {
 	return *e.ErrorCodeOverride
 }
 func (e *TooManyTagsException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *TooManyTagsException) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TooManyTagsException)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TooManyTagsException) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TooManyTagsException_Message, *v.Message)
+	}
+}
+func (v *TooManyTagsException) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TooManyTagsException, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TooManyTagsException_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TooManyTagsException_Message, v.Message)
+		}
+		return nil
+	})
+}

@@ -4,2403 +4,2348 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreateBudget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "CreateBudget",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateBudgetAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "CreateBudgetAction",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateNotification = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "CreateNotification",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateSubscriber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "CreateSubscriber",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteBudget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DeleteBudget",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteBudgetAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DeleteBudgetAction",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteNotification = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DeleteNotification",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteSubscriber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DeleteSubscriber",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeBudget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DescribeBudget",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeBudgetAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DescribeBudgetAction",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeBudgetActionHistories = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DescribeBudgetActionHistories",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeBudgetActionsForAccount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DescribeBudgetActionsForAccount",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeBudgetActionsForBudget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DescribeBudgetActionsForBudget",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeBudgetNotificationsForAccount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DescribeBudgetNotificationsForAccount",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeBudgetPerformanceHistory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DescribeBudgetPerformanceHistory",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeBudgets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DescribeBudgets",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeNotificationsForBudget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DescribeNotificationsForBudget",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeSubscribersForNotification = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DescribeSubscribersForNotification",
-}, smithy.ShapeTypeOperation, 0)
-
-var ExecuteBudgetAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "ExecuteBudgetAction",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateBudget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "UpdateBudget",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateBudgetAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "UpdateBudgetAction",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateNotification = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "UpdateNotification",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateSubscriber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "UpdateSubscriber",
-}, smithy.ShapeTypeOperation, 0)
-
-var _AWSBudgetServiceGateway = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "AWSBudgetServiceGateway",
-}, smithy.ShapeTypeService, 0)
-
-var AWSBudgetServiceGateway = smithy.NewServiceSchema(_AWSBudgetServiceGateway, "2016-10-20")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_Message *smithy.Schema
-
-var _AccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "AccountId",
-}, smithy.ShapeTypeString, 0)
-
-var Action = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "Action",
-}, smithy.ShapeTypeStructure, 10)
-var Action_ActionId *smithy.Schema
-
-var Action_BudgetName *smithy.Schema
-
-var Action_NotificationType *smithy.Schema
-
-var Action_ActionType *smithy.Schema
-
-var Action_ActionThreshold *smithy.Schema
-
-var Action_Definition *smithy.Schema
-
-var Action_ExecutionRoleArn *smithy.Schema
-
-var Action_ApprovalModel *smithy.Schema
-
-var Action_Status *smithy.Schema
-
-var Action_Subscribers *smithy.Schema
-
-var _ActionHistories = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "ActionHistories",
-}, smithy.ShapeTypeList, 1)
-var _ActionHistories_member *smithy.Schema
-
-var ActionHistory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "ActionHistory",
-}, smithy.ShapeTypeStructure, 4)
-var ActionHistory_Timestamp *smithy.Schema
-
-var ActionHistory_Status *smithy.Schema
-
-var ActionHistory_EventType *smithy.Schema
-
-var ActionHistory_ActionHistoryDetails *smithy.Schema
-
-var ActionHistoryDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "ActionHistoryDetails",
-}, smithy.ShapeTypeStructure, 2)
-var ActionHistoryDetails_Message *smithy.Schema
-
-var ActionHistoryDetails_Action *smithy.Schema
-
-var _ActionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "ActionId",
-}, smithy.ShapeTypeString, 0)
-
-var _Actions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "Actions",
-}, smithy.ShapeTypeList, 1)
-var _Actions_member *smithy.Schema
-
-var ActionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "ActionStatus",
-}, smithy.ShapeTypeEnum, 10)
-var ActionStatus_Standby *smithy.Schema
-
-var ActionStatus_Pending *smithy.Schema
-
-var ActionStatus_Execution_In_Progress *smithy.Schema
-
-var ActionStatus_Execution_Success *smithy.Schema
-
-var ActionStatus_Execution_Failure *smithy.Schema
-
-var ActionStatus_Reverse_In_Progress *smithy.Schema
-
-var ActionStatus_Reverse_Success *smithy.Schema
-
-var ActionStatus_Reverse_Failure *smithy.Schema
-
-var ActionStatus_Reset_In_Progress *smithy.Schema
-
-var ActionStatus_Reset_Failure *smithy.Schema
-
-var ActionSubType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "ActionSubType",
-}, smithy.ShapeTypeEnum, 2)
-var ActionSubType_STOP_EC2 *smithy.Schema
-
-var ActionSubType_STOP_RDS *smithy.Schema
-
-var ActionThreshold = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "ActionThreshold",
-}, smithy.ShapeTypeStructure, 2)
-var ActionThreshold_ActionThresholdValue *smithy.Schema
-
-var ActionThreshold_ActionThresholdType *smithy.Schema
-
-var ActionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "ActionType",
-}, smithy.ShapeTypeEnum, 3)
-var ActionType_IAM *smithy.Schema
-
-var ActionType_SCP *smithy.Schema
-
-var ActionType_SSM *smithy.Schema
-
-var _AdjustmentPeriod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "AdjustmentPeriod",
-}, smithy.ShapeTypeInteger, 0)
-
-var _AmazonResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "AmazonResourceName",
-}, smithy.ShapeTypeString, 0)
-
-var ApprovalModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "ApprovalModel",
-}, smithy.ShapeTypeEnum, 2)
-var ApprovalModel_AUTO *smithy.Schema
-
-var ApprovalModel_MANUAL *smithy.Schema
-
-var AutoAdjustData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "AutoAdjustData",
-}, smithy.ShapeTypeStructure, 3)
-var AutoAdjustData_AutoAdjustType *smithy.Schema
-
-var AutoAdjustData_HistoricalOptions *smithy.Schema
-
-var AutoAdjustData_LastAutoAdjustTime *smithy.Schema
-
-var AutoAdjustType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "AutoAdjustType",
-}, smithy.ShapeTypeEnum, 2)
-var AutoAdjustType_HISTORICAL *smithy.Schema
-
-var AutoAdjustType_FORECAST *smithy.Schema
-
-var _BillingViewArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "BillingViewArn",
-}, smithy.ShapeTypeString, 0)
-
-var BillingViewHealthStatusException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "BillingViewHealthStatusException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var BillingViewHealthStatusException_Message *smithy.Schema
-
-var Budget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "Budget",
-}, smithy.ShapeTypeStructure, 15)
-var Budget_BudgetName *smithy.Schema
-
-var Budget_BudgetLimit *smithy.Schema
-
-var Budget_PlannedBudgetLimits *smithy.Schema
-
-var Budget_CostFilters *smithy.Schema
-
-var Budget_CostTypes *smithy.Schema
-
-var Budget_TimeUnit *smithy.Schema
-
-var Budget_TimePeriod *smithy.Schema
-
-var Budget_CalculatedSpend *smithy.Schema
-
-var Budget_BudgetType *smithy.Schema
-
-var Budget_LastUpdatedTime *smithy.Schema
-
-var Budget_AutoAdjustData *smithy.Schema
-
-var Budget_FilterExpression *smithy.Schema
-
-var Budget_Metrics *smithy.Schema
-
-var Budget_BillingViewArn *smithy.Schema
-
-var Budget_HealthStatus *smithy.Schema
-
-var BudgetedAndActualAmounts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "BudgetedAndActualAmounts",
-}, smithy.ShapeTypeStructure, 3)
-var BudgetedAndActualAmounts_BudgetedAmount *smithy.Schema
-
-var BudgetedAndActualAmounts_ActualAmount *smithy.Schema
-
-var BudgetedAndActualAmounts_TimePeriod *smithy.Schema
-
-var _BudgetedAndActualAmountsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "BudgetedAndActualAmountsList",
-}, smithy.ShapeTypeList, 1)
-var _BudgetedAndActualAmountsList_member *smithy.Schema
-
-var _BudgetName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "BudgetName",
-}, smithy.ShapeTypeString, 0)
-
-var BudgetNotificationsForAccount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "BudgetNotificationsForAccount",
-}, smithy.ShapeTypeStructure, 2)
-var BudgetNotificationsForAccount_Notifications *smithy.Schema
-
-var BudgetNotificationsForAccount_BudgetName *smithy.Schema
-
-var _BudgetNotificationsForAccountList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "BudgetNotificationsForAccountList",
-}, smithy.ShapeTypeList, 1)
-var _BudgetNotificationsForAccountList_member *smithy.Schema
-
-var BudgetPerformanceHistory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "BudgetPerformanceHistory",
-}, smithy.ShapeTypeStructure, 9)
-var BudgetPerformanceHistory_BudgetName *smithy.Schema
-
-var BudgetPerformanceHistory_BudgetType *smithy.Schema
-
-var BudgetPerformanceHistory_CostFilters *smithy.Schema
-
-var BudgetPerformanceHistory_CostTypes *smithy.Schema
-
-var BudgetPerformanceHistory_TimeUnit *smithy.Schema
-
-var BudgetPerformanceHistory_BillingViewArn *smithy.Schema
-
-var BudgetPerformanceHistory_BudgetedAndActualAmountsList *smithy.Schema
-
-var BudgetPerformanceHistory_FilterExpression *smithy.Schema
-
-var BudgetPerformanceHistory_Metrics *smithy.Schema
-
-var _Budgets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "Budgets",
-}, smithy.ShapeTypeList, 1)
-var _Budgets_member *smithy.Schema
-
-var BudgetType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "BudgetType",
-}, smithy.ShapeTypeEnum, 6)
-var BudgetType_Usage *smithy.Schema
-
-var BudgetType_Cost *smithy.Schema
-
-var BudgetType_RIUtilization *smithy.Schema
-
-var BudgetType_RICoverage *smithy.Schema
-
-var BudgetType_SPUtilization *smithy.Schema
-
-var BudgetType_SPCoverage *smithy.Schema
-
-var CalculatedSpend = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "CalculatedSpend",
-}, smithy.ShapeTypeStructure, 2)
-var CalculatedSpend_ActualSpend *smithy.Schema
-
-var CalculatedSpend_ForecastedSpend *smithy.Schema
-
-var ComparisonOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "ComparisonOperator",
-}, smithy.ShapeTypeEnum, 3)
-var ComparisonOperator_GREATER_THAN *smithy.Schema
-
-var ComparisonOperator_LESS_THAN *smithy.Schema
-
-var ComparisonOperator_EQUAL_TO *smithy.Schema
-
-var _CostCategoryName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "CostCategoryName",
-}, smithy.ShapeTypeString, 0)
-
-var CostCategoryValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "CostCategoryValues",
-}, smithy.ShapeTypeStructure, 3)
-var CostCategoryValues_Key *smithy.Schema
-
-var CostCategoryValues_Values *smithy.Schema
-
-var CostCategoryValues_MatchOptions *smithy.Schema
-
-var _CostFilters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "CostFilters",
-}, smithy.ShapeTypeMap, 2)
-var _CostFilters_key *smithy.Schema
-
-var _CostFilters_value *smithy.Schema
-
-var CostTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "CostTypes",
-}, smithy.ShapeTypeStructure, 11)
-var CostTypes_IncludeTax *smithy.Schema
-
-var CostTypes_IncludeSubscription *smithy.Schema
-
-var CostTypes_UseBlended *smithy.Schema
-
-var CostTypes_IncludeRefund *smithy.Schema
-
-var CostTypes_IncludeCredit *smithy.Schema
-
-var CostTypes_IncludeUpfront *smithy.Schema
-
-var CostTypes_IncludeRecurring *smithy.Schema
-
-var CostTypes_IncludeOtherSubscription *smithy.Schema
-
-var CostTypes_IncludeSupport *smithy.Schema
-
-var CostTypes_IncludeDiscount *smithy.Schema
-
-var CostTypes_UseAmortized *smithy.Schema
-
-var CreationLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "CreationLimitExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 405})
-var CreationLimitExceededException_Message *smithy.Schema
-
-var Definition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "Definition",
-}, smithy.ShapeTypeStructure, 3)
-var Definition_IamActionDefinition *smithy.Schema
-
-var Definition_ScpActionDefinition *smithy.Schema
-
-var Definition_SsmActionDefinition *smithy.Schema
-
-var Dimension = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "Dimension",
-}, smithy.ShapeTypeEnum, 33)
-var Dimension_AZ *smithy.Schema
-
-var Dimension_INSTANCE_TYPE *smithy.Schema
-
-var Dimension_LINKED_ACCOUNT *smithy.Schema
-
-var Dimension_LINKED_ACCOUNT_NAME *smithy.Schema
-
-var Dimension_OPERATION *smithy.Schema
-
-var Dimension_PURCHASE_TYPE *smithy.Schema
-
-var Dimension_REGION *smithy.Schema
-
-var Dimension_SERVICE *smithy.Schema
-
-var Dimension_SERVICE_CODE *smithy.Schema
-
-var Dimension_USAGE_TYPE *smithy.Schema
-
-var Dimension_USAGE_TYPE_GROUP *smithy.Schema
-
-var Dimension_RECORD_TYPE *smithy.Schema
-
-var Dimension_OPERATING_SYSTEM *smithy.Schema
-
-var Dimension_TENANCY *smithy.Schema
-
-var Dimension_SCOPE *smithy.Schema
-
-var Dimension_PLATFORM *smithy.Schema
-
-var Dimension_SUBSCRIPTION_ID *smithy.Schema
-
-var Dimension_LEGAL_ENTITY_NAME *smithy.Schema
-
-var Dimension_INVOICING_ENTITY *smithy.Schema
-
-var Dimension_DEPLOYMENT_OPTION *smithy.Schema
-
-var Dimension_DATABASE_ENGINE *smithy.Schema
-
-var Dimension_CACHE_ENGINE *smithy.Schema
-
-var Dimension_INSTANCE_TYPE_FAMILY *smithy.Schema
-
-var Dimension_BILLING_ENTITY *smithy.Schema
-
-var Dimension_RESERVATION_ID *smithy.Schema
-
-var Dimension_RESOURCE_ID *smithy.Schema
-
-var Dimension_RIGHTSIZING_TYPE *smithy.Schema
-
-var Dimension_SAVINGS_PLANS_TYPE *smithy.Schema
-
-var Dimension_SAVINGS_PLAN_ARN *smithy.Schema
-
-var Dimension_PAYMENT_OPTION *smithy.Schema
-
-var Dimension_RESERVATION_MODIFIED *smithy.Schema
-
-var Dimension_TAG_KEY *smithy.Schema
-
-var Dimension_COST_CATEGORY_NAME *smithy.Schema
-
-var _DimensionValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DimensionValue",
-}, smithy.ShapeTypeString, 0)
-
-var _DimensionValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DimensionValues",
-}, smithy.ShapeTypeList, 1)
-var _DimensionValues_member *smithy.Schema
-
-var DuplicateRecordException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DuplicateRecordException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var DuplicateRecordException_Message *smithy.Schema
-
-var _errorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "errorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var EventType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "EventType",
-}, smithy.ShapeTypeEnum, 5)
-var EventType_System *smithy.Schema
-
-var EventType_CreateAction *smithy.Schema
-
-var EventType_DeleteAction *smithy.Schema
-
-var EventType_UpdateAction *smithy.Schema
-
-var EventType_ExecuteAction *smithy.Schema
-
-var ExecutionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "ExecutionType",
-}, smithy.ShapeTypeEnum, 4)
-var ExecutionType_ApproveBudgetAction *smithy.Schema
-
-var ExecutionType_RetryBudgetAction *smithy.Schema
-
-var ExecutionType_ReverseBudgetAction *smithy.Schema
-
-var ExecutionType_ResetBudgetAction *smithy.Schema
-
-var ExpiredNextTokenException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "ExpiredNextTokenException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ExpiredNextTokenException_Message *smithy.Schema
-
-var Expression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "Expression",
-}, smithy.ShapeTypeStructure, 6)
-var Expression_Or *smithy.Schema
-
-var Expression_And *smithy.Schema
-
-var Expression_Not *smithy.Schema
-
-var Expression_Dimensions *smithy.Schema
-
-var Expression_Tags *smithy.Schema
-
-var Expression_CostCategories *smithy.Schema
-
-var ExpressionDimensionValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "ExpressionDimensionValues",
-}, smithy.ShapeTypeStructure, 3)
-var ExpressionDimensionValues_Key *smithy.Schema
-
-var ExpressionDimensionValues_Values *smithy.Schema
-
-var ExpressionDimensionValues_MatchOptions *smithy.Schema
-
-var _Expressions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "Expressions",
-}, smithy.ShapeTypeList, 1)
-var _Expressions_member *smithy.Schema
-
-var _GenericString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "GenericString",
-}, smithy.ShapeTypeString, 0)
-
-var _GenericTimestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "GenericTimestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _Group = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "Group",
-}, smithy.ShapeTypeString, 0)
-
-var _Groups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "Groups",
-}, smithy.ShapeTypeList, 1)
-var _Groups_member *smithy.Schema
-
-var HealthStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "HealthStatus",
-}, smithy.ShapeTypeStructure, 3)
-var HealthStatus_Status *smithy.Schema
-
-var HealthStatus_StatusReason *smithy.Schema
-
-var HealthStatus_LastUpdatedTime *smithy.Schema
-
-var HealthStatusReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "HealthStatusReason",
-}, smithy.ShapeTypeEnum, 4)
-var HealthStatusReason_BILLING_VIEW_NO_ACCESS *smithy.Schema
-
-var HealthStatusReason_BILLING_VIEW_UNHEALTHY *smithy.Schema
-
-var HealthStatusReason_FILTER_INVALID *smithy.Schema
-
-var HealthStatusReason_MULTI_YEAR_HISTORICAL_DATA_DISABLED *smithy.Schema
-
-var HealthStatusValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "HealthStatusValue",
-}, smithy.ShapeTypeEnum, 2)
-var HealthStatusValue_HEALTHY *smithy.Schema
-
-var HealthStatusValue_UNHEALTHY *smithy.Schema
-
-var HistoricalOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "HistoricalOptions",
-}, smithy.ShapeTypeStructure, 2)
-var HistoricalOptions_BudgetAdjustmentPeriod *smithy.Schema
-
-var HistoricalOptions_LookBackAvailablePeriods *smithy.Schema
-
-var IamActionDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "IamActionDefinition",
-}, smithy.ShapeTypeStructure, 4)
-var IamActionDefinition_PolicyArn *smithy.Schema
-
-var IamActionDefinition_Roles *smithy.Schema
-
-var IamActionDefinition_Groups *smithy.Schema
-
-var IamActionDefinition_Users *smithy.Schema
-
-var _InstanceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "InstanceId",
-}, smithy.ShapeTypeString, 0)
-
-var _InstanceIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "InstanceIds",
-}, smithy.ShapeTypeList, 1)
-var _InstanceIds_member *smithy.Schema
-
-var InternalErrorException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "InternalErrorException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalErrorException_Message *smithy.Schema
-
-var InvalidNextTokenException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "InvalidNextTokenException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidNextTokenException_Message *smithy.Schema
-
-var InvalidParameterException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "InvalidParameterException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidParameterException_Message *smithy.Schema
-
-var MatchOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "MatchOption",
-}, smithy.ShapeTypeEnum, 8)
-var MatchOption_EQUALS *smithy.Schema
-
-var MatchOption_ABSENT *smithy.Schema
-
-var MatchOption_STARTS_WITH *smithy.Schema
-
-var MatchOption_ENDS_WITH *smithy.Schema
-
-var MatchOption_CONTAINS *smithy.Schema
-
-var MatchOption_GREATER_THAN_OR_EQUAL *smithy.Schema
-
-var MatchOption_CASE_SENSITIVE *smithy.Schema
-
-var MatchOption_CASE_INSENSITIVE *smithy.Schema
-
-var _MatchOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "MatchOptions",
-}, smithy.ShapeTypeList, 1)
-var _MatchOptions_member *smithy.Schema
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxResultsBudgetNotifications = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "MaxResultsBudgetNotifications",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxResultsDescribeBudgets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "MaxResultsDescribeBudgets",
-}, smithy.ShapeTypeInteger, 0)
-
-var Metric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "Metric",
-}, smithy.ShapeTypeEnum, 8)
-var Metric_BLENDED_COST *smithy.Schema
-
-var Metric_UNBLENDED_COST *smithy.Schema
-
-var Metric_AMORTIZED_COST *smithy.Schema
-
-var Metric_NET_UNBLENDED_COST *smithy.Schema
-
-var Metric_NET_AMORTIZED_COST *smithy.Schema
-
-var Metric_USAGE_QUANTITY *smithy.Schema
-
-var Metric_NORMALIZED_USAGE_AMOUNT *smithy.Schema
-
-var Metric_HOURS *smithy.Schema
-
-var _Metrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "Metrics",
-}, smithy.ShapeTypeList, 1)
-var _Metrics_member *smithy.Schema
-
-var NotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "NotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var NotFoundException_Message *smithy.Schema
-
-var Notification = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "Notification",
-}, smithy.ShapeTypeStructure, 5)
-var Notification_NotificationType *smithy.Schema
-
-var Notification_ComparisonOperator *smithy.Schema
-
-var Notification_Threshold *smithy.Schema
-
-var Notification_ThresholdType *smithy.Schema
-
-var Notification_NotificationState *smithy.Schema
-
-var _Notifications = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "Notifications",
-}, smithy.ShapeTypeList, 1)
-var _Notifications_member *smithy.Schema
-
-var NotificationState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "NotificationState",
-}, smithy.ShapeTypeEnum, 2)
-var NotificationState_OK *smithy.Schema
-
-var NotificationState_ALARM *smithy.Schema
-
-var _NotificationThreshold = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "NotificationThreshold",
-}, smithy.ShapeTypeDouble, 0)
-
-var NotificationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "NotificationType",
-}, smithy.ShapeTypeEnum, 2)
-var NotificationType_ACTUAL *smithy.Schema
-
-var NotificationType_FORECASTED *smithy.Schema
-
-var NotificationWithSubscribers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "NotificationWithSubscribers",
-}, smithy.ShapeTypeStructure, 2)
-var NotificationWithSubscribers_Notification *smithy.Schema
-
-var NotificationWithSubscribers_Subscribers *smithy.Schema
-
-var _NotificationWithSubscribersList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "NotificationWithSubscribersList",
-}, smithy.ShapeTypeList, 1)
-var _NotificationWithSubscribersList_member *smithy.Schema
-
-var _NullableBoolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "NullableBoolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _NumericValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "NumericValue",
-}, smithy.ShapeTypeString, 0)
-
-var _PlannedBudgetLimits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "PlannedBudgetLimits",
-}, smithy.ShapeTypeMap, 2)
-var _PlannedBudgetLimits_key *smithy.Schema
-
-var _PlannedBudgetLimits_value *smithy.Schema
-
-var _PolicyArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "PolicyArn",
-}, smithy.ShapeTypeString, 0)
-
-var _PolicyId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "PolicyId",
-}, smithy.ShapeTypeString, 0)
-
-var _Region = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "Region",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceLockedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "ResourceLockedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 423})
-var ResourceLockedException_Message *smithy.Schema
-
-var ResourceTag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "ResourceTag",
-}, smithy.ShapeTypeStructure, 2)
-var ResourceTag_Key *smithy.Schema
-
-var ResourceTag_Value *smithy.Schema
-
-var _ResourceTagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "ResourceTagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceTagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "ResourceTagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceTagKeyList_member *smithy.Schema
-
-var _ResourceTagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "ResourceTagList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceTagList_member *smithy.Schema
-
-var _ResourceTagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "ResourceTagValue",
-}, smithy.ShapeTypeString, 0)
-
-var _Role = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "Role",
-}, smithy.ShapeTypeString, 0)
-
-var _RoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "RoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var _Roles = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "Roles",
-}, smithy.ShapeTypeList, 1)
-var _Roles_member *smithy.Schema
-
-var ScpActionDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "ScpActionDefinition",
-}, smithy.ShapeTypeStructure, 2)
-var ScpActionDefinition_PolicyId *smithy.Schema
-
-var ScpActionDefinition_TargetIds *smithy.Schema
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_Message *smithy.Schema
-
-var Spend = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "Spend",
-}, smithy.ShapeTypeStructure, 2)
-var Spend_Amount *smithy.Schema
-
-var Spend_Unit *smithy.Schema
-
-var SsmActionDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "SsmActionDefinition",
-}, smithy.ShapeTypeStructure, 3)
-var SsmActionDefinition_ActionSubType *smithy.Schema
-
-var SsmActionDefinition_Region *smithy.Schema
-
-var SsmActionDefinition_InstanceIds *smithy.Schema
-
-var Subscriber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "Subscriber",
-}, smithy.ShapeTypeStructure, 2)
-var Subscriber_SubscriptionType *smithy.Schema
-
-var Subscriber_Address *smithy.Schema
-
-var _SubscriberAddress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "SubscriberAddress",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _Subscribers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "Subscribers",
-}, smithy.ShapeTypeList, 1)
-var _Subscribers_member *smithy.Schema
-
-var SubscriptionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "SubscriptionType",
-}, smithy.ShapeTypeEnum, 2)
-var SubscriptionType_SNS *smithy.Schema
-
-var SubscriptionType_EMAIL *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var TagValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "TagValues",
-}, smithy.ShapeTypeStructure, 3)
-var TagValues_Key *smithy.Schema
-
-var TagValues_Values *smithy.Schema
-
-var TagValues_MatchOptions *smithy.Schema
-
-var _TargetId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "TargetId",
-}, smithy.ShapeTypeString, 0)
-
-var _TargetIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "TargetIds",
-}, smithy.ShapeTypeList, 1)
-var _TargetIds_member *smithy.Schema
-
-var ThresholdType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "ThresholdType",
-}, smithy.ShapeTypeEnum, 2)
-var ThresholdType_PERCENTAGE *smithy.Schema
-
-var ThresholdType_ABSOLUTE_VALUE *smithy.Schema
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ThrottlingException_Message *smithy.Schema
-
-var TimePeriod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "TimePeriod",
-}, smithy.ShapeTypeStructure, 2)
-var TimePeriod_Start *smithy.Schema
-
-var TimePeriod_End *smithy.Schema
-
-var TimeUnit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "TimeUnit",
-}, smithy.ShapeTypeEnum, 5)
-var TimeUnit_DAILY *smithy.Schema
-
-var TimeUnit_MONTHLY *smithy.Schema
-
-var TimeUnit_QUARTERLY *smithy.Schema
-
-var TimeUnit_ANNUALLY *smithy.Schema
-
-var TimeUnit_CUSTOM *smithy.Schema
-
-var _UnitValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "UnitValue",
-}, smithy.ShapeTypeString, 0)
-
-var _User = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "User",
-}, smithy.ShapeTypeString, 0)
-
-var _Users = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "Users",
-}, smithy.ShapeTypeList, 1)
-var _Users_member *smithy.Schema
-
-var _Value = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "Value",
-}, smithy.ShapeTypeString, 0)
-
-var _Values = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "Values",
-}, smithy.ShapeTypeList, 1)
-var _Values_member *smithy.Schema
-
-var CreateBudgetActionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "CreateBudgetActionRequest",
-}, smithy.ShapeTypeStructure, 10)
-var CreateBudgetActionRequest_AccountId *smithy.Schema
-
-var CreateBudgetActionRequest_BudgetName *smithy.Schema
-
-var CreateBudgetActionRequest_NotificationType *smithy.Schema
-
-var CreateBudgetActionRequest_ActionType *smithy.Schema
-
-var CreateBudgetActionRequest_ActionThreshold *smithy.Schema
-
-var CreateBudgetActionRequest_Definition *smithy.Schema
-
-var CreateBudgetActionRequest_ExecutionRoleArn *smithy.Schema
-
-var CreateBudgetActionRequest_ApprovalModel *smithy.Schema
-
-var CreateBudgetActionRequest_Subscribers *smithy.Schema
-
-var CreateBudgetActionRequest_ResourceTags *smithy.Schema
-
-var CreateBudgetActionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "CreateBudgetActionResponse",
-}, smithy.ShapeTypeStructure, 3)
-var CreateBudgetActionResponse_AccountId *smithy.Schema
-
-var CreateBudgetActionResponse_BudgetName *smithy.Schema
-
-var CreateBudgetActionResponse_ActionId *smithy.Schema
-
-var CreateBudgetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "CreateBudgetRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateBudgetRequest_AccountId *smithy.Schema
-
-var CreateBudgetRequest_Budget *smithy.Schema
-
-var CreateBudgetRequest_NotificationsWithSubscribers *smithy.Schema
-
-var CreateBudgetRequest_ResourceTags *smithy.Schema
-
-var CreateBudgetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "CreateBudgetResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var CreateNotificationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "CreateNotificationRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateNotificationRequest_AccountId *smithy.Schema
-
-var CreateNotificationRequest_BudgetName *smithy.Schema
-
-var CreateNotificationRequest_Notification *smithy.Schema
-
-var CreateNotificationRequest_Subscribers *smithy.Schema
-
-var CreateNotificationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "CreateNotificationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var CreateSubscriberRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "CreateSubscriberRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateSubscriberRequest_AccountId *smithy.Schema
-
-var CreateSubscriberRequest_BudgetName *smithy.Schema
-
-var CreateSubscriberRequest_Notification *smithy.Schema
-
-var CreateSubscriberRequest_Subscriber *smithy.Schema
-
-var CreateSubscriberResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "CreateSubscriberResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteBudgetActionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DeleteBudgetActionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteBudgetActionRequest_AccountId *smithy.Schema
-
-var DeleteBudgetActionRequest_BudgetName *smithy.Schema
-
-var DeleteBudgetActionRequest_ActionId *smithy.Schema
-
-var DeleteBudgetActionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DeleteBudgetActionResponse",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteBudgetActionResponse_AccountId *smithy.Schema
-
-var DeleteBudgetActionResponse_BudgetName *smithy.Schema
-
-var DeleteBudgetActionResponse_Action *smithy.Schema
-
-var DeleteBudgetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DeleteBudgetRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteBudgetRequest_AccountId *smithy.Schema
-
-var DeleteBudgetRequest_BudgetName *smithy.Schema
-
-var DeleteBudgetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DeleteBudgetResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteNotificationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DeleteNotificationRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteNotificationRequest_AccountId *smithy.Schema
-
-var DeleteNotificationRequest_BudgetName *smithy.Schema
-
-var DeleteNotificationRequest_Notification *smithy.Schema
-
-var DeleteNotificationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DeleteNotificationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteSubscriberRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DeleteSubscriberRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DeleteSubscriberRequest_AccountId *smithy.Schema
-
-var DeleteSubscriberRequest_BudgetName *smithy.Schema
-
-var DeleteSubscriberRequest_Notification *smithy.Schema
-
-var DeleteSubscriberRequest_Subscriber *smithy.Schema
-
-var DeleteSubscriberResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DeleteSubscriberResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DescribeBudgetActionHistoriesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DescribeBudgetActionHistoriesRequest",
-}, smithy.ShapeTypeStructure, 6)
-var DescribeBudgetActionHistoriesRequest_AccountId *smithy.Schema
-
-var DescribeBudgetActionHistoriesRequest_BudgetName *smithy.Schema
-
-var DescribeBudgetActionHistoriesRequest_ActionId *smithy.Schema
-
-var DescribeBudgetActionHistoriesRequest_TimePeriod *smithy.Schema
-
-var DescribeBudgetActionHistoriesRequest_MaxResults *smithy.Schema
-
-var DescribeBudgetActionHistoriesRequest_NextToken *smithy.Schema
-
-var DescribeBudgetActionHistoriesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DescribeBudgetActionHistoriesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeBudgetActionHistoriesResponse_ActionHistories *smithy.Schema
-
-var DescribeBudgetActionHistoriesResponse_NextToken *smithy.Schema
-
-var DescribeBudgetActionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DescribeBudgetActionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeBudgetActionRequest_AccountId *smithy.Schema
-
-var DescribeBudgetActionRequest_BudgetName *smithy.Schema
-
-var DescribeBudgetActionRequest_ActionId *smithy.Schema
-
-var DescribeBudgetActionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DescribeBudgetActionResponse",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeBudgetActionResponse_AccountId *smithy.Schema
-
-var DescribeBudgetActionResponse_BudgetName *smithy.Schema
-
-var DescribeBudgetActionResponse_Action *smithy.Schema
-
-var DescribeBudgetActionsForAccountRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DescribeBudgetActionsForAccountRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeBudgetActionsForAccountRequest_AccountId *smithy.Schema
-
-var DescribeBudgetActionsForAccountRequest_MaxResults *smithy.Schema
-
-var DescribeBudgetActionsForAccountRequest_NextToken *smithy.Schema
-
-var DescribeBudgetActionsForAccountResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DescribeBudgetActionsForAccountResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeBudgetActionsForAccountResponse_Actions *smithy.Schema
-
-var DescribeBudgetActionsForAccountResponse_NextToken *smithy.Schema
-
-var DescribeBudgetActionsForBudgetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DescribeBudgetActionsForBudgetRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeBudgetActionsForBudgetRequest_AccountId *smithy.Schema
-
-var DescribeBudgetActionsForBudgetRequest_BudgetName *smithy.Schema
-
-var DescribeBudgetActionsForBudgetRequest_MaxResults *smithy.Schema
-
-var DescribeBudgetActionsForBudgetRequest_NextToken *smithy.Schema
-
-var DescribeBudgetActionsForBudgetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DescribeBudgetActionsForBudgetResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeBudgetActionsForBudgetResponse_Actions *smithy.Schema
-
-var DescribeBudgetActionsForBudgetResponse_NextToken *smithy.Schema
-
-var DescribeBudgetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DescribeBudgetRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeBudgetRequest_AccountId *smithy.Schema
-
-var DescribeBudgetRequest_BudgetName *smithy.Schema
-
-var DescribeBudgetRequest_ShowFilterExpression *smithy.Schema
-
-var DescribeBudgetNotificationsForAccountRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DescribeBudgetNotificationsForAccountRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeBudgetNotificationsForAccountRequest_AccountId *smithy.Schema
-
-var DescribeBudgetNotificationsForAccountRequest_MaxResults *smithy.Schema
-
-var DescribeBudgetNotificationsForAccountRequest_NextToken *smithy.Schema
-
-var DescribeBudgetNotificationsForAccountResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DescribeBudgetNotificationsForAccountResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeBudgetNotificationsForAccountResponse_BudgetNotificationsForAccount *smithy.Schema
-
-var DescribeBudgetNotificationsForAccountResponse_NextToken *smithy.Schema
-
-var DescribeBudgetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DescribeBudgetResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeBudgetResponse_Budget *smithy.Schema
-
-var DescribeBudgetPerformanceHistoryRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DescribeBudgetPerformanceHistoryRequest",
-}, smithy.ShapeTypeStructure, 5)
-var DescribeBudgetPerformanceHistoryRequest_AccountId *smithy.Schema
-
-var DescribeBudgetPerformanceHistoryRequest_BudgetName *smithy.Schema
-
-var DescribeBudgetPerformanceHistoryRequest_TimePeriod *smithy.Schema
-
-var DescribeBudgetPerformanceHistoryRequest_MaxResults *smithy.Schema
-
-var DescribeBudgetPerformanceHistoryRequest_NextToken *smithy.Schema
-
-var DescribeBudgetPerformanceHistoryResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DescribeBudgetPerformanceHistoryResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeBudgetPerformanceHistoryResponse_BudgetPerformanceHistory *smithy.Schema
-
-var DescribeBudgetPerformanceHistoryResponse_NextToken *smithy.Schema
-
-var DescribeBudgetsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DescribeBudgetsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeBudgetsRequest_AccountId *smithy.Schema
-
-var DescribeBudgetsRequest_MaxResults *smithy.Schema
-
-var DescribeBudgetsRequest_NextToken *smithy.Schema
-
-var DescribeBudgetsRequest_ShowFilterExpression *smithy.Schema
-
-var DescribeBudgetsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DescribeBudgetsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeBudgetsResponse_Budgets *smithy.Schema
-
-var DescribeBudgetsResponse_NextToken *smithy.Schema
-
-var DescribeNotificationsForBudgetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DescribeNotificationsForBudgetRequest",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeNotificationsForBudgetRequest_AccountId *smithy.Schema
-
-var DescribeNotificationsForBudgetRequest_BudgetName *smithy.Schema
-
-var DescribeNotificationsForBudgetRequest_MaxResults *smithy.Schema
-
-var DescribeNotificationsForBudgetRequest_NextToken *smithy.Schema
-
-var DescribeNotificationsForBudgetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DescribeNotificationsForBudgetResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeNotificationsForBudgetResponse_Notifications *smithy.Schema
-
-var DescribeNotificationsForBudgetResponse_NextToken *smithy.Schema
-
-var DescribeSubscribersForNotificationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DescribeSubscribersForNotificationRequest",
-}, smithy.ShapeTypeStructure, 5)
-var DescribeSubscribersForNotificationRequest_AccountId *smithy.Schema
-
-var DescribeSubscribersForNotificationRequest_BudgetName *smithy.Schema
-
-var DescribeSubscribersForNotificationRequest_Notification *smithy.Schema
-
-var DescribeSubscribersForNotificationRequest_MaxResults *smithy.Schema
-
-var DescribeSubscribersForNotificationRequest_NextToken *smithy.Schema
-
-var DescribeSubscribersForNotificationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "DescribeSubscribersForNotificationResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeSubscribersForNotificationResponse_Subscribers *smithy.Schema
-
-var DescribeSubscribersForNotificationResponse_NextToken *smithy.Schema
-
-var ExecuteBudgetActionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "ExecuteBudgetActionRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ExecuteBudgetActionRequest_AccountId *smithy.Schema
-
-var ExecuteBudgetActionRequest_BudgetName *smithy.Schema
-
-var ExecuteBudgetActionRequest_ActionId *smithy.Schema
-
-var ExecuteBudgetActionRequest_ExecutionType *smithy.Schema
-
-var ExecuteBudgetActionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "ExecuteBudgetActionResponse",
-}, smithy.ShapeTypeStructure, 4)
-var ExecuteBudgetActionResponse_AccountId *smithy.Schema
-
-var ExecuteBudgetActionResponse_BudgetName *smithy.Schema
-
-var ExecuteBudgetActionResponse_ActionId *smithy.Schema
-
-var ExecuteBudgetActionResponse_ExecutionType *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceARN *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_ResourceTags *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceARN *smithy.Schema
-
-var TagResourceRequest_ResourceTags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceARN *smithy.Schema
-
-var UntagResourceRequest_ResourceTagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateBudgetActionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "UpdateBudgetActionRequest",
-}, smithy.ShapeTypeStructure, 9)
-var UpdateBudgetActionRequest_AccountId *smithy.Schema
-
-var UpdateBudgetActionRequest_BudgetName *smithy.Schema
-
-var UpdateBudgetActionRequest_ActionId *smithy.Schema
-
-var UpdateBudgetActionRequest_NotificationType *smithy.Schema
-
-var UpdateBudgetActionRequest_ActionThreshold *smithy.Schema
-
-var UpdateBudgetActionRequest_Definition *smithy.Schema
-
-var UpdateBudgetActionRequest_ExecutionRoleArn *smithy.Schema
-
-var UpdateBudgetActionRequest_ApprovalModel *smithy.Schema
-
-var UpdateBudgetActionRequest_Subscribers *smithy.Schema
-
-var UpdateBudgetActionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "UpdateBudgetActionResponse",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateBudgetActionResponse_AccountId *smithy.Schema
-
-var UpdateBudgetActionResponse_BudgetName *smithy.Schema
-
-var UpdateBudgetActionResponse_OldAction *smithy.Schema
-
-var UpdateBudgetActionResponse_NewAction *smithy.Schema
-
-var UpdateBudgetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "UpdateBudgetRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateBudgetRequest_AccountId *smithy.Schema
-
-var UpdateBudgetRequest_NewBudget *smithy.Schema
-
-var UpdateBudgetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "UpdateBudgetResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateNotificationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "UpdateNotificationRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateNotificationRequest_AccountId *smithy.Schema
-
-var UpdateNotificationRequest_BudgetName *smithy.Schema
-
-var UpdateNotificationRequest_OldNotification *smithy.Schema
-
-var UpdateNotificationRequest_NewNotification *smithy.Schema
-
-var UpdateNotificationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "UpdateNotificationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateSubscriberRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "UpdateSubscriberRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateSubscriberRequest_AccountId *smithy.Schema
-
-var UpdateSubscriberRequest_BudgetName *smithy.Schema
-
-var UpdateSubscriberRequest_Notification *smithy.Schema
-
-var UpdateSubscriberRequest_OldSubscriber *smithy.Schema
-
-var UpdateSubscriberRequest_NewSubscriber *smithy.Schema
-
-var UpdateSubscriberResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.budgets",
-	Name:      "UpdateSubscriberResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _errorMessage)
-
-	NotificationType_ACTUAL = NotificationType.AddMember("ACTUAL", smithyprelude.Unit)
-
-	NotificationType_FORECASTED = NotificationType.AddMember("FORECASTED", smithyprelude.Unit)
-
-	ActionType_IAM = ActionType.AddMember("IAM", smithyprelude.Unit)
-
-	ActionType_SCP = ActionType.AddMember("SCP", smithyprelude.Unit)
-
-	ActionType_SSM = ActionType.AddMember("SSM", smithyprelude.Unit)
-
-	ThresholdType_PERCENTAGE = ThresholdType.AddMember("PERCENTAGE", smithyprelude.Unit)
-
-	ThresholdType_ABSOLUTE_VALUE = ThresholdType.AddMember("ABSOLUTE_VALUE", smithyprelude.Unit)
-
-	ActionThreshold_ActionThresholdValue = ActionThreshold.AddMember("ActionThresholdValue", _NotificationThreshold)
-
-	ActionThreshold_ActionThresholdType = ActionThreshold.AddMember("ActionThresholdType", ThresholdType)
-
-	_Roles_member = _Roles.AddMember("member", _Role)
-
-	_Groups_member = _Groups.AddMember("member", _Group)
-
-	_Users_member = _Users.AddMember("member", _User)
-
-	IamActionDefinition_PolicyArn = IamActionDefinition.AddMember("PolicyArn", _PolicyArn)
-
-	IamActionDefinition_Roles = IamActionDefinition.AddMember("Roles", _Roles)
-
-	IamActionDefinition_Groups = IamActionDefinition.AddMember("Groups", _Groups)
-
-	IamActionDefinition_Users = IamActionDefinition.AddMember("Users", _Users)
-
-	_TargetIds_member = _TargetIds.AddMember("member", _TargetId)
-
-	ScpActionDefinition_PolicyId = ScpActionDefinition.AddMember("PolicyId", _PolicyId)
-
-	ScpActionDefinition_TargetIds = ScpActionDefinition.AddMember("TargetIds", _TargetIds)
-
-	ActionSubType_STOP_EC2 = ActionSubType.AddMember("STOP_EC2", smithyprelude.Unit)
-
-	ActionSubType_STOP_RDS = ActionSubType.AddMember("STOP_RDS", smithyprelude.Unit)
-
-	_InstanceIds_member = _InstanceIds.AddMember("member", _InstanceId)
-
-	SsmActionDefinition_ActionSubType = SsmActionDefinition.AddMember("ActionSubType", ActionSubType)
-
-	SsmActionDefinition_Region = SsmActionDefinition.AddMember("Region", _Region)
-
-	SsmActionDefinition_InstanceIds = SsmActionDefinition.AddMember("InstanceIds", _InstanceIds)
-
-	Definition_IamActionDefinition = Definition.AddMember("IamActionDefinition", IamActionDefinition)
-
-	Definition_ScpActionDefinition = Definition.AddMember("ScpActionDefinition", ScpActionDefinition)
-
-	Definition_SsmActionDefinition = Definition.AddMember("SsmActionDefinition", SsmActionDefinition)
-
-	ApprovalModel_AUTO = ApprovalModel.AddMember("AUTO", smithyprelude.Unit)
-
-	ApprovalModel_MANUAL = ApprovalModel.AddMember("MANUAL", smithyprelude.Unit)
-
-	ActionStatus_Standby = ActionStatus.AddMember("Standby", smithyprelude.Unit)
-
-	ActionStatus_Pending = ActionStatus.AddMember("Pending", smithyprelude.Unit)
-
-	ActionStatus_Execution_In_Progress = ActionStatus.AddMember("Execution_In_Progress", smithyprelude.Unit)
-
-	ActionStatus_Execution_Success = ActionStatus.AddMember("Execution_Success", smithyprelude.Unit)
-
-	ActionStatus_Execution_Failure = ActionStatus.AddMember("Execution_Failure", smithyprelude.Unit)
-
-	ActionStatus_Reverse_In_Progress = ActionStatus.AddMember("Reverse_In_Progress", smithyprelude.Unit)
-
-	ActionStatus_Reverse_Success = ActionStatus.AddMember("Reverse_Success", smithyprelude.Unit)
-
-	ActionStatus_Reverse_Failure = ActionStatus.AddMember("Reverse_Failure", smithyprelude.Unit)
-
-	ActionStatus_Reset_In_Progress = ActionStatus.AddMember("Reset_In_Progress", smithyprelude.Unit)
-
-	ActionStatus_Reset_Failure = ActionStatus.AddMember("Reset_Failure", smithyprelude.Unit)
-
-	SubscriptionType_SNS = SubscriptionType.AddMember("SNS", smithyprelude.Unit)
-
-	SubscriptionType_EMAIL = SubscriptionType.AddMember("EMAIL", smithyprelude.Unit)
-
-	Subscriber_SubscriptionType = Subscriber.AddMember("SubscriptionType", SubscriptionType)
-
-	Subscriber_Address = Subscriber.AddMember("Address", _SubscriberAddress)
-
-	_Subscribers_member = _Subscribers.AddMember("member", Subscriber)
-
-	Action_ActionId = Action.AddMember("ActionId", _ActionId)
-
-	Action_BudgetName = Action.AddMember("BudgetName", _BudgetName)
-
-	Action_NotificationType = Action.AddMember("NotificationType", NotificationType)
-
-	Action_ActionType = Action.AddMember("ActionType", ActionType)
-
-	Action_ActionThreshold = Action.AddMember("ActionThreshold", ActionThreshold)
-
-	Action_Definition = Action.AddMember("Definition", Definition)
-
-	Action_ExecutionRoleArn = Action.AddMember("ExecutionRoleArn", _RoleArn)
-
-	Action_ApprovalModel = Action.AddMember("ApprovalModel", ApprovalModel)
-
-	Action_Status = Action.AddMember("Status", ActionStatus)
-
-	Action_Subscribers = Action.AddMember("Subscribers", _Subscribers)
-
-	EventType_System = EventType.AddMember("System", smithyprelude.Unit)
-
-	EventType_CreateAction = EventType.AddMember("CreateAction", smithyprelude.Unit)
-
-	EventType_DeleteAction = EventType.AddMember("DeleteAction", smithyprelude.Unit)
-
-	EventType_UpdateAction = EventType.AddMember("UpdateAction", smithyprelude.Unit)
-
-	EventType_ExecuteAction = EventType.AddMember("ExecuteAction", smithyprelude.Unit)
-
-	ActionHistoryDetails_Message = ActionHistoryDetails.AddMember("Message", _GenericString)
-
-	ActionHistoryDetails_Action = ActionHistoryDetails.AddMember("Action", Action)
-
-	ActionHistory_Timestamp = ActionHistory.AddMember("Timestamp", _GenericTimestamp)
-
-	ActionHistory_Status = ActionHistory.AddMember("Status", ActionStatus)
-
-	ActionHistory_EventType = ActionHistory.AddMember("EventType", EventType)
-
-	ActionHistory_ActionHistoryDetails = ActionHistory.AddMember("ActionHistoryDetails", ActionHistoryDetails)
-
-	_ActionHistories_member = _ActionHistories.AddMember("member", ActionHistory)
-
-	_Actions_member = _Actions.AddMember("member", Action)
-
-	AutoAdjustType_HISTORICAL = AutoAdjustType.AddMember("HISTORICAL", smithyprelude.Unit)
-
-	AutoAdjustType_FORECAST = AutoAdjustType.AddMember("FORECAST", smithyprelude.Unit)
-
-	HistoricalOptions_BudgetAdjustmentPeriod = HistoricalOptions.AddMember("BudgetAdjustmentPeriod", _AdjustmentPeriod)
-
-	HistoricalOptions_LookBackAvailablePeriods = HistoricalOptions.AddMember("LookBackAvailablePeriods", _AdjustmentPeriod)
-
-	AutoAdjustData_AutoAdjustType = AutoAdjustData.AddMember("AutoAdjustType", AutoAdjustType)
-
-	AutoAdjustData_HistoricalOptions = AutoAdjustData.AddMember("HistoricalOptions", HistoricalOptions)
-
-	AutoAdjustData_LastAutoAdjustTime = AutoAdjustData.AddMember("LastAutoAdjustTime", _GenericTimestamp)
-
-	BillingViewHealthStatusException_Message = BillingViewHealthStatusException.AddMember("Message", _errorMessage)
-
-	Spend_Amount = Spend.AddMember("Amount", _NumericValue)
-
-	Spend_Unit = Spend.AddMember("Unit", _UnitValue)
-
-	_PlannedBudgetLimits_key = _PlannedBudgetLimits.AddMember("key", _GenericString)
-
-	_PlannedBudgetLimits_value = _PlannedBudgetLimits.AddMember("value", Spend)
-
-	_DimensionValues_member = _DimensionValues.AddMember("member", _DimensionValue)
-
-	_CostFilters_key = _CostFilters.AddMember("key", _GenericString)
-
-	_CostFilters_value = _CostFilters.AddMember("value", _DimensionValues)
-
-	CostTypes_IncludeTax = CostTypes.AddMember("IncludeTax", _NullableBoolean)
-
-	CostTypes_IncludeSubscription = CostTypes.AddMember("IncludeSubscription", _NullableBoolean)
-
-	CostTypes_UseBlended = CostTypes.AddMember("UseBlended", _NullableBoolean)
-
-	CostTypes_IncludeRefund = CostTypes.AddMember("IncludeRefund", _NullableBoolean)
-
-	CostTypes_IncludeCredit = CostTypes.AddMember("IncludeCredit", _NullableBoolean)
-
-	CostTypes_IncludeUpfront = CostTypes.AddMember("IncludeUpfront", _NullableBoolean)
-
-	CostTypes_IncludeRecurring = CostTypes.AddMember("IncludeRecurring", _NullableBoolean)
-
-	CostTypes_IncludeOtherSubscription = CostTypes.AddMember("IncludeOtherSubscription", _NullableBoolean)
-
-	CostTypes_IncludeSupport = CostTypes.AddMember("IncludeSupport", _NullableBoolean)
-
-	CostTypes_IncludeDiscount = CostTypes.AddMember("IncludeDiscount", _NullableBoolean)
-
-	CostTypes_UseAmortized = CostTypes.AddMember("UseAmortized", _NullableBoolean)
-
-	TimeUnit_DAILY = TimeUnit.AddMember("DAILY", smithyprelude.Unit)
-
-	TimeUnit_MONTHLY = TimeUnit.AddMember("MONTHLY", smithyprelude.Unit)
-
-	TimeUnit_QUARTERLY = TimeUnit.AddMember("QUARTERLY", smithyprelude.Unit)
-
-	TimeUnit_ANNUALLY = TimeUnit.AddMember("ANNUALLY", smithyprelude.Unit)
-
-	TimeUnit_CUSTOM = TimeUnit.AddMember("CUSTOM", smithyprelude.Unit)
-
-	TimePeriod_Start = TimePeriod.AddMember("Start", _GenericTimestamp)
-
-	TimePeriod_End = TimePeriod.AddMember("End", _GenericTimestamp)
-
-	CalculatedSpend_ActualSpend = CalculatedSpend.AddMember("ActualSpend", Spend)
-
-	CalculatedSpend_ForecastedSpend = CalculatedSpend.AddMember("ForecastedSpend", Spend)
-
-	BudgetType_Usage = BudgetType.AddMember("Usage", smithyprelude.Unit)
-
-	BudgetType_Cost = BudgetType.AddMember("Cost", smithyprelude.Unit)
-
-	BudgetType_RIUtilization = BudgetType.AddMember("RIUtilization", smithyprelude.Unit)
-
-	BudgetType_RICoverage = BudgetType.AddMember("RICoverage", smithyprelude.Unit)
-
-	BudgetType_SPUtilization = BudgetType.AddMember("SPUtilization", smithyprelude.Unit)
-
-	BudgetType_SPCoverage = BudgetType.AddMember("SPCoverage", smithyprelude.Unit)
-
-	_Expressions_member = _Expressions.AddMember("member", Expression)
-
-	Dimension_AZ = Dimension.AddMember("AZ", smithyprelude.Unit)
-
-	Dimension_INSTANCE_TYPE = Dimension.AddMember("INSTANCE_TYPE", smithyprelude.Unit)
-
-	Dimension_LINKED_ACCOUNT = Dimension.AddMember("LINKED_ACCOUNT", smithyprelude.Unit)
-
-	Dimension_LINKED_ACCOUNT_NAME = Dimension.AddMember("LINKED_ACCOUNT_NAME", smithyprelude.Unit)
-
-	Dimension_OPERATION = Dimension.AddMember("OPERATION", smithyprelude.Unit)
-
-	Dimension_PURCHASE_TYPE = Dimension.AddMember("PURCHASE_TYPE", smithyprelude.Unit)
-
-	Dimension_REGION = Dimension.AddMember("REGION", smithyprelude.Unit)
-
-	Dimension_SERVICE = Dimension.AddMember("SERVICE", smithyprelude.Unit)
-
-	Dimension_SERVICE_CODE = Dimension.AddMember("SERVICE_CODE", smithyprelude.Unit)
-
-	Dimension_USAGE_TYPE = Dimension.AddMember("USAGE_TYPE", smithyprelude.Unit)
-
-	Dimension_USAGE_TYPE_GROUP = Dimension.AddMember("USAGE_TYPE_GROUP", smithyprelude.Unit)
-
-	Dimension_RECORD_TYPE = Dimension.AddMember("RECORD_TYPE", smithyprelude.Unit)
-
-	Dimension_OPERATING_SYSTEM = Dimension.AddMember("OPERATING_SYSTEM", smithyprelude.Unit)
-
-	Dimension_TENANCY = Dimension.AddMember("TENANCY", smithyprelude.Unit)
-
-	Dimension_SCOPE = Dimension.AddMember("SCOPE", smithyprelude.Unit)
-
-	Dimension_PLATFORM = Dimension.AddMember("PLATFORM", smithyprelude.Unit)
-
-	Dimension_SUBSCRIPTION_ID = Dimension.AddMember("SUBSCRIPTION_ID", smithyprelude.Unit)
-
-	Dimension_LEGAL_ENTITY_NAME = Dimension.AddMember("LEGAL_ENTITY_NAME", smithyprelude.Unit)
-
-	Dimension_INVOICING_ENTITY = Dimension.AddMember("INVOICING_ENTITY", smithyprelude.Unit)
-
-	Dimension_DEPLOYMENT_OPTION = Dimension.AddMember("DEPLOYMENT_OPTION", smithyprelude.Unit)
-
-	Dimension_DATABASE_ENGINE = Dimension.AddMember("DATABASE_ENGINE", smithyprelude.Unit)
-
-	Dimension_CACHE_ENGINE = Dimension.AddMember("CACHE_ENGINE", smithyprelude.Unit)
-
-	Dimension_INSTANCE_TYPE_FAMILY = Dimension.AddMember("INSTANCE_TYPE_FAMILY", smithyprelude.Unit)
-
-	Dimension_BILLING_ENTITY = Dimension.AddMember("BILLING_ENTITY", smithyprelude.Unit)
-
-	Dimension_RESERVATION_ID = Dimension.AddMember("RESERVATION_ID", smithyprelude.Unit)
-
-	Dimension_RESOURCE_ID = Dimension.AddMember("RESOURCE_ID", smithyprelude.Unit)
-
-	Dimension_RIGHTSIZING_TYPE = Dimension.AddMember("RIGHTSIZING_TYPE", smithyprelude.Unit)
-
-	Dimension_SAVINGS_PLANS_TYPE = Dimension.AddMember("SAVINGS_PLANS_TYPE", smithyprelude.Unit)
-
-	Dimension_SAVINGS_PLAN_ARN = Dimension.AddMember("SAVINGS_PLAN_ARN", smithyprelude.Unit)
-
-	Dimension_PAYMENT_OPTION = Dimension.AddMember("PAYMENT_OPTION", smithyprelude.Unit)
-
-	Dimension_RESERVATION_MODIFIED = Dimension.AddMember("RESERVATION_MODIFIED", smithyprelude.Unit)
-
-	Dimension_TAG_KEY = Dimension.AddMember("TAG_KEY", smithyprelude.Unit)
-
-	Dimension_COST_CATEGORY_NAME = Dimension.AddMember("COST_CATEGORY_NAME", smithyprelude.Unit)
-
-	_Values_member = _Values.AddMember("member", _Value)
-
-	MatchOption_EQUALS = MatchOption.AddMember("EQUALS", smithyprelude.Unit)
-
-	MatchOption_ABSENT = MatchOption.AddMember("ABSENT", smithyprelude.Unit)
-
-	MatchOption_STARTS_WITH = MatchOption.AddMember("STARTS_WITH", smithyprelude.Unit)
-
-	MatchOption_ENDS_WITH = MatchOption.AddMember("ENDS_WITH", smithyprelude.Unit)
-
-	MatchOption_CONTAINS = MatchOption.AddMember("CONTAINS", smithyprelude.Unit)
-
-	MatchOption_GREATER_THAN_OR_EQUAL = MatchOption.AddMember("GREATER_THAN_OR_EQUAL", smithyprelude.Unit)
-
-	MatchOption_CASE_SENSITIVE = MatchOption.AddMember("CASE_SENSITIVE", smithyprelude.Unit)
-
-	MatchOption_CASE_INSENSITIVE = MatchOption.AddMember("CASE_INSENSITIVE", smithyprelude.Unit)
-
-	_MatchOptions_member = _MatchOptions.AddMember("member", MatchOption)
-
-	ExpressionDimensionValues_Key = ExpressionDimensionValues.AddMember("Key", Dimension)
-
-	ExpressionDimensionValues_Values = ExpressionDimensionValues.AddMember("Values", _Values)
-
-	ExpressionDimensionValues_MatchOptions = ExpressionDimensionValues.AddMember("MatchOptions", _MatchOptions)
-
-	TagValues_Key = TagValues.AddMember("Key", _TagKey)
-
-	TagValues_Values = TagValues.AddMember("Values", _Values)
-
-	TagValues_MatchOptions = TagValues.AddMember("MatchOptions", _MatchOptions)
-
-	CostCategoryValues_Key = CostCategoryValues.AddMember("Key", _CostCategoryName)
-
-	CostCategoryValues_Values = CostCategoryValues.AddMember("Values", _Values)
-
-	CostCategoryValues_MatchOptions = CostCategoryValues.AddMember("MatchOptions", _MatchOptions)
-
-	Expression_Or = Expression.AddMember("Or", _Expressions)
-
-	Expression_And = Expression.AddMember("And", _Expressions)
-
-	Expression_Not = Expression.AddMember("Not", Expression)
-
-	Expression_Dimensions = Expression.AddMember("Dimensions", ExpressionDimensionValues)
-
-	Expression_Tags = Expression.AddMember("Tags", TagValues)
-
-	Expression_CostCategories = Expression.AddMember("CostCategories", CostCategoryValues)
-
-	Metric_BLENDED_COST = Metric.AddMember("BLENDED_COST", smithyprelude.Unit)
-
-	Metric_UNBLENDED_COST = Metric.AddMember("UNBLENDED_COST", smithyprelude.Unit)
-
-	Metric_AMORTIZED_COST = Metric.AddMember("AMORTIZED_COST", smithyprelude.Unit)
-
-	Metric_NET_UNBLENDED_COST = Metric.AddMember("NET_UNBLENDED_COST", smithyprelude.Unit)
-
-	Metric_NET_AMORTIZED_COST = Metric.AddMember("NET_AMORTIZED_COST", smithyprelude.Unit)
-
-	Metric_USAGE_QUANTITY = Metric.AddMember("USAGE_QUANTITY", smithyprelude.Unit)
-
-	Metric_NORMALIZED_USAGE_AMOUNT = Metric.AddMember("NORMALIZED_USAGE_AMOUNT", smithyprelude.Unit)
-
-	Metric_HOURS = Metric.AddMember("HOURS", smithyprelude.Unit)
-
-	_Metrics_member = _Metrics.AddMember("member", Metric)
-
-	HealthStatusValue_HEALTHY = HealthStatusValue.AddMember("HEALTHY", smithyprelude.Unit)
-
-	HealthStatusValue_UNHEALTHY = HealthStatusValue.AddMember("UNHEALTHY", smithyprelude.Unit)
-
-	HealthStatusReason_BILLING_VIEW_NO_ACCESS = HealthStatusReason.AddMember("BILLING_VIEW_NO_ACCESS", smithyprelude.Unit)
-
-	HealthStatusReason_BILLING_VIEW_UNHEALTHY = HealthStatusReason.AddMember("BILLING_VIEW_UNHEALTHY", smithyprelude.Unit)
-
-	HealthStatusReason_FILTER_INVALID = HealthStatusReason.AddMember("FILTER_INVALID", smithyprelude.Unit)
-
-	HealthStatusReason_MULTI_YEAR_HISTORICAL_DATA_DISABLED = HealthStatusReason.AddMember("MULTI_YEAR_HISTORICAL_DATA_DISABLED", smithyprelude.Unit)
-
-	HealthStatus_Status = HealthStatus.AddMember("Status", HealthStatusValue)
-
-	HealthStatus_StatusReason = HealthStatus.AddMember("StatusReason", HealthStatusReason)
-
-	HealthStatus_LastUpdatedTime = HealthStatus.AddMember("LastUpdatedTime", _GenericTimestamp)
-
-	Budget_BudgetName = Budget.AddMember("BudgetName", _BudgetName)
-
-	Budget_BudgetLimit = Budget.AddMember("BudgetLimit", Spend)
-
-	Budget_PlannedBudgetLimits = Budget.AddMember("PlannedBudgetLimits", _PlannedBudgetLimits)
-
-	Budget_CostFilters = Budget.AddMember("CostFilters", _CostFilters)
-
-	Budget_CostTypes = Budget.AddMember("CostTypes", CostTypes)
-
-	Budget_TimeUnit = Budget.AddMember("TimeUnit", TimeUnit)
-
-	Budget_TimePeriod = Budget.AddMember("TimePeriod", TimePeriod)
-
-	Budget_CalculatedSpend = Budget.AddMember("CalculatedSpend", CalculatedSpend)
-
-	Budget_BudgetType = Budget.AddMember("BudgetType", BudgetType)
-
-	Budget_LastUpdatedTime = Budget.AddMember("LastUpdatedTime", _GenericTimestamp)
-
-	Budget_AutoAdjustData = Budget.AddMember("AutoAdjustData", AutoAdjustData)
-
-	Budget_FilterExpression = Budget.AddMember("FilterExpression", Expression)
-
-	Budget_Metrics = Budget.AddMember("Metrics", _Metrics)
-
-	Budget_BillingViewArn = Budget.AddMember("BillingViewArn", _BillingViewArn)
-
-	Budget_HealthStatus = Budget.AddMember("HealthStatus", HealthStatus)
-
-	BudgetedAndActualAmounts_BudgetedAmount = BudgetedAndActualAmounts.AddMember("BudgetedAmount", Spend)
-
-	BudgetedAndActualAmounts_ActualAmount = BudgetedAndActualAmounts.AddMember("ActualAmount", Spend)
-
-	BudgetedAndActualAmounts_TimePeriod = BudgetedAndActualAmounts.AddMember("TimePeriod", TimePeriod)
-
-	_BudgetedAndActualAmountsList_member = _BudgetedAndActualAmountsList.AddMember("member", BudgetedAndActualAmounts)
-
-	ComparisonOperator_GREATER_THAN = ComparisonOperator.AddMember("GREATER_THAN", smithyprelude.Unit)
-
-	ComparisonOperator_LESS_THAN = ComparisonOperator.AddMember("LESS_THAN", smithyprelude.Unit)
-
-	ComparisonOperator_EQUAL_TO = ComparisonOperator.AddMember("EQUAL_TO", smithyprelude.Unit)
-
-	NotificationState_OK = NotificationState.AddMember("OK", smithyprelude.Unit)
-
-	NotificationState_ALARM = NotificationState.AddMember("ALARM", smithyprelude.Unit)
-
-	Notification_NotificationType = Notification.AddMember("NotificationType", NotificationType)
-
-	Notification_ComparisonOperator = Notification.AddMember("ComparisonOperator", ComparisonOperator)
-
-	Notification_Threshold = Notification.AddMember("Threshold", _NotificationThreshold)
-
-	Notification_ThresholdType = Notification.AddMember("ThresholdType", ThresholdType)
-
-	Notification_NotificationState = Notification.AddMember("NotificationState", NotificationState)
-
-	_Notifications_member = _Notifications.AddMember("member", Notification)
-
-	BudgetNotificationsForAccount_Notifications = BudgetNotificationsForAccount.AddMember("Notifications", _Notifications)
-
-	BudgetNotificationsForAccount_BudgetName = BudgetNotificationsForAccount.AddMember("BudgetName", _BudgetName)
-
-	_BudgetNotificationsForAccountList_member = _BudgetNotificationsForAccountList.AddMember("member", BudgetNotificationsForAccount)
-
-	BudgetPerformanceHistory_BudgetName = BudgetPerformanceHistory.AddMember("BudgetName", _BudgetName)
-
-	BudgetPerformanceHistory_BudgetType = BudgetPerformanceHistory.AddMember("BudgetType", BudgetType)
-
-	BudgetPerformanceHistory_CostFilters = BudgetPerformanceHistory.AddMember("CostFilters", _CostFilters)
-
-	BudgetPerformanceHistory_CostTypes = BudgetPerformanceHistory.AddMember("CostTypes", CostTypes)
-
-	BudgetPerformanceHistory_TimeUnit = BudgetPerformanceHistory.AddMember("TimeUnit", TimeUnit)
-
-	BudgetPerformanceHistory_BillingViewArn = BudgetPerformanceHistory.AddMember("BillingViewArn", _BillingViewArn)
-
-	BudgetPerformanceHistory_BudgetedAndActualAmountsList = BudgetPerformanceHistory.AddMember("BudgetedAndActualAmountsList", _BudgetedAndActualAmountsList)
-
-	BudgetPerformanceHistory_FilterExpression = BudgetPerformanceHistory.AddMember("FilterExpression", Expression)
-
-	BudgetPerformanceHistory_Metrics = BudgetPerformanceHistory.AddMember("Metrics", _Metrics)
-
-	_Budgets_member = _Budgets.AddMember("member", Budget)
-
-	CreationLimitExceededException_Message = CreationLimitExceededException.AddMember("Message", _errorMessage)
-
-	DuplicateRecordException_Message = DuplicateRecordException.AddMember("Message", _errorMessage)
-
-	ExecutionType_ApproveBudgetAction = ExecutionType.AddMember("ApproveBudgetAction", smithyprelude.Unit)
-
-	ExecutionType_RetryBudgetAction = ExecutionType.AddMember("RetryBudgetAction", smithyprelude.Unit)
-
-	ExecutionType_ReverseBudgetAction = ExecutionType.AddMember("ReverseBudgetAction", smithyprelude.Unit)
-
-	ExecutionType_ResetBudgetAction = ExecutionType.AddMember("ResetBudgetAction", smithyprelude.Unit)
-
-	ExpiredNextTokenException_Message = ExpiredNextTokenException.AddMember("Message", _errorMessage)
-
-	InternalErrorException_Message = InternalErrorException.AddMember("Message", _errorMessage)
-
-	InvalidNextTokenException_Message = InvalidNextTokenException.AddMember("Message", _errorMessage)
-
-	InvalidParameterException_Message = InvalidParameterException.AddMember("Message", _errorMessage)
-
-	NotFoundException_Message = NotFoundException.AddMember("Message", _errorMessage)
-
-	NotificationWithSubscribers_Notification = NotificationWithSubscribers.AddMember("Notification", Notification)
-
-	NotificationWithSubscribers_Subscribers = NotificationWithSubscribers.AddMember("Subscribers", _Subscribers)
-
-	_NotificationWithSubscribersList_member = _NotificationWithSubscribersList.AddMember("member", NotificationWithSubscribers)
-
-	ResourceLockedException_Message = ResourceLockedException.AddMember("Message", _errorMessage)
-
-	ResourceTag_Key = ResourceTag.AddMember("Key", _ResourceTagKey)
-
-	ResourceTag_Value = ResourceTag.AddMember("Value", _ResourceTagValue)
-
-	_ResourceTagKeyList_member = _ResourceTagKeyList.AddMember("member", _ResourceTagKey)
-
-	_ResourceTagList_member = _ResourceTagList.AddMember("member", ResourceTag)
-
-	ServiceQuotaExceededException_Message = ServiceQuotaExceededException.AddMember("Message", _errorMessage)
-
-	ThrottlingException_Message = ThrottlingException.AddMember("Message", _errorMessage)
-
-	CreateBudgetActionRequest_AccountId = CreateBudgetActionRequest.AddMember("AccountId", _AccountId)
-
-	CreateBudgetActionRequest_BudgetName = CreateBudgetActionRequest.AddMember("BudgetName", _BudgetName)
-
-	CreateBudgetActionRequest_NotificationType = CreateBudgetActionRequest.AddMember("NotificationType", NotificationType)
-
-	CreateBudgetActionRequest_ActionType = CreateBudgetActionRequest.AddMember("ActionType", ActionType)
-
-	CreateBudgetActionRequest_ActionThreshold = CreateBudgetActionRequest.AddMember("ActionThreshold", ActionThreshold)
-
-	CreateBudgetActionRequest_Definition = CreateBudgetActionRequest.AddMember("Definition", Definition)
-
-	CreateBudgetActionRequest_ExecutionRoleArn = CreateBudgetActionRequest.AddMember("ExecutionRoleArn", _RoleArn)
-
-	CreateBudgetActionRequest_ApprovalModel = CreateBudgetActionRequest.AddMember("ApprovalModel", ApprovalModel)
-
-	CreateBudgetActionRequest_Subscribers = CreateBudgetActionRequest.AddMember("Subscribers", _Subscribers)
-
-	CreateBudgetActionRequest_ResourceTags = CreateBudgetActionRequest.AddMember("ResourceTags", _ResourceTagList)
-
-	CreateBudgetActionResponse_AccountId = CreateBudgetActionResponse.AddMember("AccountId", _AccountId)
-
-	CreateBudgetActionResponse_BudgetName = CreateBudgetActionResponse.AddMember("BudgetName", _BudgetName)
-
-	CreateBudgetActionResponse_ActionId = CreateBudgetActionResponse.AddMember("ActionId", _ActionId)
-
-	CreateBudgetRequest_AccountId = CreateBudgetRequest.AddMember("AccountId", _AccountId)
-
-	CreateBudgetRequest_Budget = CreateBudgetRequest.AddMember("Budget", Budget)
-
-	CreateBudgetRequest_NotificationsWithSubscribers = CreateBudgetRequest.AddMember("NotificationsWithSubscribers", _NotificationWithSubscribersList)
-
-	CreateBudgetRequest_ResourceTags = CreateBudgetRequest.AddMember("ResourceTags", _ResourceTagList)
-
-	CreateNotificationRequest_AccountId = CreateNotificationRequest.AddMember("AccountId", _AccountId)
-
-	CreateNotificationRequest_BudgetName = CreateNotificationRequest.AddMember("BudgetName", _BudgetName)
-
-	CreateNotificationRequest_Notification = CreateNotificationRequest.AddMember("Notification", Notification)
-
-	CreateNotificationRequest_Subscribers = CreateNotificationRequest.AddMember("Subscribers", _Subscribers)
-
-	CreateSubscriberRequest_AccountId = CreateSubscriberRequest.AddMember("AccountId", _AccountId)
-
-	CreateSubscriberRequest_BudgetName = CreateSubscriberRequest.AddMember("BudgetName", _BudgetName)
-
-	CreateSubscriberRequest_Notification = CreateSubscriberRequest.AddMember("Notification", Notification)
-
-	CreateSubscriberRequest_Subscriber = CreateSubscriberRequest.AddMember("Subscriber", Subscriber)
-
-	DeleteBudgetActionRequest_AccountId = DeleteBudgetActionRequest.AddMember("AccountId", _AccountId)
-
-	DeleteBudgetActionRequest_BudgetName = DeleteBudgetActionRequest.AddMember("BudgetName", _BudgetName)
-
-	DeleteBudgetActionRequest_ActionId = DeleteBudgetActionRequest.AddMember("ActionId", _ActionId)
-
-	DeleteBudgetActionResponse_AccountId = DeleteBudgetActionResponse.AddMember("AccountId", _AccountId)
-
-	DeleteBudgetActionResponse_BudgetName = DeleteBudgetActionResponse.AddMember("BudgetName", _BudgetName)
-
-	DeleteBudgetActionResponse_Action = DeleteBudgetActionResponse.AddMember("Action", Action)
-
-	DeleteBudgetRequest_AccountId = DeleteBudgetRequest.AddMember("AccountId", _AccountId)
-
-	DeleteBudgetRequest_BudgetName = DeleteBudgetRequest.AddMember("BudgetName", _BudgetName)
-
-	DeleteNotificationRequest_AccountId = DeleteNotificationRequest.AddMember("AccountId", _AccountId)
-
-	DeleteNotificationRequest_BudgetName = DeleteNotificationRequest.AddMember("BudgetName", _BudgetName)
-
-	DeleteNotificationRequest_Notification = DeleteNotificationRequest.AddMember("Notification", Notification)
-
-	DeleteSubscriberRequest_AccountId = DeleteSubscriberRequest.AddMember("AccountId", _AccountId)
-
-	DeleteSubscriberRequest_BudgetName = DeleteSubscriberRequest.AddMember("BudgetName", _BudgetName)
-
-	DeleteSubscriberRequest_Notification = DeleteSubscriberRequest.AddMember("Notification", Notification)
-
-	DeleteSubscriberRequest_Subscriber = DeleteSubscriberRequest.AddMember("Subscriber", Subscriber)
-
-	DescribeBudgetActionHistoriesRequest_AccountId = DescribeBudgetActionHistoriesRequest.AddMember("AccountId", _AccountId)
-
-	DescribeBudgetActionHistoriesRequest_BudgetName = DescribeBudgetActionHistoriesRequest.AddMember("BudgetName", _BudgetName)
-
-	DescribeBudgetActionHistoriesRequest_ActionId = DescribeBudgetActionHistoriesRequest.AddMember("ActionId", _ActionId)
-
-	DescribeBudgetActionHistoriesRequest_TimePeriod = DescribeBudgetActionHistoriesRequest.AddMember("TimePeriod", TimePeriod)
-
-	DescribeBudgetActionHistoriesRequest_MaxResults = DescribeBudgetActionHistoriesRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeBudgetActionHistoriesRequest_NextToken = DescribeBudgetActionHistoriesRequest.AddMember("NextToken", _GenericString)
-
-	DescribeBudgetActionHistoriesResponse_ActionHistories = DescribeBudgetActionHistoriesResponse.AddMember("ActionHistories", _ActionHistories)
-
-	DescribeBudgetActionHistoriesResponse_NextToken = DescribeBudgetActionHistoriesResponse.AddMember("NextToken", _GenericString)
-
-	DescribeBudgetActionRequest_AccountId = DescribeBudgetActionRequest.AddMember("AccountId", _AccountId)
-
-	DescribeBudgetActionRequest_BudgetName = DescribeBudgetActionRequest.AddMember("BudgetName", _BudgetName)
-
-	DescribeBudgetActionRequest_ActionId = DescribeBudgetActionRequest.AddMember("ActionId", _ActionId)
-
-	DescribeBudgetActionResponse_AccountId = DescribeBudgetActionResponse.AddMember("AccountId", _AccountId)
-
-	DescribeBudgetActionResponse_BudgetName = DescribeBudgetActionResponse.AddMember("BudgetName", _BudgetName)
-
-	DescribeBudgetActionResponse_Action = DescribeBudgetActionResponse.AddMember("Action", Action)
-
-	DescribeBudgetActionsForAccountRequest_AccountId = DescribeBudgetActionsForAccountRequest.AddMember("AccountId", _AccountId)
-
-	DescribeBudgetActionsForAccountRequest_MaxResults = DescribeBudgetActionsForAccountRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeBudgetActionsForAccountRequest_NextToken = DescribeBudgetActionsForAccountRequest.AddMember("NextToken", _GenericString)
-
-	DescribeBudgetActionsForAccountResponse_Actions = DescribeBudgetActionsForAccountResponse.AddMember("Actions", _Actions)
-
-	DescribeBudgetActionsForAccountResponse_NextToken = DescribeBudgetActionsForAccountResponse.AddMember("NextToken", _GenericString)
-
-	DescribeBudgetActionsForBudgetRequest_AccountId = DescribeBudgetActionsForBudgetRequest.AddMember("AccountId", _AccountId)
-
-	DescribeBudgetActionsForBudgetRequest_BudgetName = DescribeBudgetActionsForBudgetRequest.AddMember("BudgetName", _BudgetName)
-
-	DescribeBudgetActionsForBudgetRequest_MaxResults = DescribeBudgetActionsForBudgetRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeBudgetActionsForBudgetRequest_NextToken = DescribeBudgetActionsForBudgetRequest.AddMember("NextToken", _GenericString)
-
-	DescribeBudgetActionsForBudgetResponse_Actions = DescribeBudgetActionsForBudgetResponse.AddMember("Actions", _Actions)
-
-	DescribeBudgetActionsForBudgetResponse_NextToken = DescribeBudgetActionsForBudgetResponse.AddMember("NextToken", _GenericString)
-
-	DescribeBudgetRequest_AccountId = DescribeBudgetRequest.AddMember("AccountId", _AccountId)
-
-	DescribeBudgetRequest_BudgetName = DescribeBudgetRequest.AddMember("BudgetName", _BudgetName)
-
-	DescribeBudgetRequest_ShowFilterExpression = DescribeBudgetRequest.AddMember("ShowFilterExpression", _NullableBoolean)
-
-	DescribeBudgetNotificationsForAccountRequest_AccountId = DescribeBudgetNotificationsForAccountRequest.AddMember("AccountId", _AccountId)
-
-	DescribeBudgetNotificationsForAccountRequest_MaxResults = DescribeBudgetNotificationsForAccountRequest.AddMember("MaxResults", _MaxResultsBudgetNotifications)
-
-	DescribeBudgetNotificationsForAccountRequest_NextToken = DescribeBudgetNotificationsForAccountRequest.AddMember("NextToken", _GenericString)
-
-	DescribeBudgetNotificationsForAccountResponse_BudgetNotificationsForAccount = DescribeBudgetNotificationsForAccountResponse.AddMember("BudgetNotificationsForAccount", _BudgetNotificationsForAccountList)
-
-	DescribeBudgetNotificationsForAccountResponse_NextToken = DescribeBudgetNotificationsForAccountResponse.AddMember("NextToken", _GenericString)
-
-	DescribeBudgetResponse_Budget = DescribeBudgetResponse.AddMember("Budget", Budget)
-
-	DescribeBudgetPerformanceHistoryRequest_AccountId = DescribeBudgetPerformanceHistoryRequest.AddMember("AccountId", _AccountId)
-
-	DescribeBudgetPerformanceHistoryRequest_BudgetName = DescribeBudgetPerformanceHistoryRequest.AddMember("BudgetName", _BudgetName)
-
-	DescribeBudgetPerformanceHistoryRequest_TimePeriod = DescribeBudgetPerformanceHistoryRequest.AddMember("TimePeriod", TimePeriod)
-
-	DescribeBudgetPerformanceHistoryRequest_MaxResults = DescribeBudgetPerformanceHistoryRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeBudgetPerformanceHistoryRequest_NextToken = DescribeBudgetPerformanceHistoryRequest.AddMember("NextToken", _GenericString)
-
-	DescribeBudgetPerformanceHistoryResponse_BudgetPerformanceHistory = DescribeBudgetPerformanceHistoryResponse.AddMember("BudgetPerformanceHistory", BudgetPerformanceHistory)
-
-	DescribeBudgetPerformanceHistoryResponse_NextToken = DescribeBudgetPerformanceHistoryResponse.AddMember("NextToken", _GenericString)
-
-	DescribeBudgetsRequest_AccountId = DescribeBudgetsRequest.AddMember("AccountId", _AccountId)
-
-	DescribeBudgetsRequest_MaxResults = DescribeBudgetsRequest.AddMember("MaxResults", _MaxResultsDescribeBudgets)
-
-	DescribeBudgetsRequest_NextToken = DescribeBudgetsRequest.AddMember("NextToken", _GenericString)
-
-	DescribeBudgetsRequest_ShowFilterExpression = DescribeBudgetsRequest.AddMember("ShowFilterExpression", _NullableBoolean)
-
-	DescribeBudgetsResponse_Budgets = DescribeBudgetsResponse.AddMember("Budgets", _Budgets)
-
-	DescribeBudgetsResponse_NextToken = DescribeBudgetsResponse.AddMember("NextToken", _GenericString)
-
-	DescribeNotificationsForBudgetRequest_AccountId = DescribeNotificationsForBudgetRequest.AddMember("AccountId", _AccountId)
-
-	DescribeNotificationsForBudgetRequest_BudgetName = DescribeNotificationsForBudgetRequest.AddMember("BudgetName", _BudgetName)
-
-	DescribeNotificationsForBudgetRequest_MaxResults = DescribeNotificationsForBudgetRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeNotificationsForBudgetRequest_NextToken = DescribeNotificationsForBudgetRequest.AddMember("NextToken", _GenericString)
-
-	DescribeNotificationsForBudgetResponse_Notifications = DescribeNotificationsForBudgetResponse.AddMember("Notifications", _Notifications)
-
-	DescribeNotificationsForBudgetResponse_NextToken = DescribeNotificationsForBudgetResponse.AddMember("NextToken", _GenericString)
-
-	DescribeSubscribersForNotificationRequest_AccountId = DescribeSubscribersForNotificationRequest.AddMember("AccountId", _AccountId)
-
-	DescribeSubscribersForNotificationRequest_BudgetName = DescribeSubscribersForNotificationRequest.AddMember("BudgetName", _BudgetName)
-
-	DescribeSubscribersForNotificationRequest_Notification = DescribeSubscribersForNotificationRequest.AddMember("Notification", Notification)
-
-	DescribeSubscribersForNotificationRequest_MaxResults = DescribeSubscribersForNotificationRequest.AddMember("MaxResults", _MaxResults)
-
-	DescribeSubscribersForNotificationRequest_NextToken = DescribeSubscribersForNotificationRequest.AddMember("NextToken", _GenericString)
-
-	DescribeSubscribersForNotificationResponse_Subscribers = DescribeSubscribersForNotificationResponse.AddMember("Subscribers", _Subscribers)
-
-	DescribeSubscribersForNotificationResponse_NextToken = DescribeSubscribersForNotificationResponse.AddMember("NextToken", _GenericString)
-
-	ExecuteBudgetActionRequest_AccountId = ExecuteBudgetActionRequest.AddMember("AccountId", _AccountId)
-
-	ExecuteBudgetActionRequest_BudgetName = ExecuteBudgetActionRequest.AddMember("BudgetName", _BudgetName)
-
-	ExecuteBudgetActionRequest_ActionId = ExecuteBudgetActionRequest.AddMember("ActionId", _ActionId)
-
-	ExecuteBudgetActionRequest_ExecutionType = ExecuteBudgetActionRequest.AddMember("ExecutionType", ExecutionType)
-
-	ExecuteBudgetActionResponse_AccountId = ExecuteBudgetActionResponse.AddMember("AccountId", _AccountId)
-
-	ExecuteBudgetActionResponse_BudgetName = ExecuteBudgetActionResponse.AddMember("BudgetName", _BudgetName)
-
-	ExecuteBudgetActionResponse_ActionId = ExecuteBudgetActionResponse.AddMember("ActionId", _ActionId)
-
-	ExecuteBudgetActionResponse_ExecutionType = ExecuteBudgetActionResponse.AddMember("ExecutionType", ExecutionType)
-
-	ListTagsForResourceRequest_ResourceARN = ListTagsForResourceRequest.AddMember("ResourceARN", _AmazonResourceName)
-
-	ListTagsForResourceResponse_ResourceTags = ListTagsForResourceResponse.AddMember("ResourceTags", _ResourceTagList)
-
-	TagResourceRequest_ResourceARN = TagResourceRequest.AddMember("ResourceARN", _AmazonResourceName)
-
-	TagResourceRequest_ResourceTags = TagResourceRequest.AddMember("ResourceTags", _ResourceTagList)
-
-	UntagResourceRequest_ResourceARN = UntagResourceRequest.AddMember("ResourceARN", _AmazonResourceName)
-
-	UntagResourceRequest_ResourceTagKeys = UntagResourceRequest.AddMember("ResourceTagKeys", _ResourceTagKeyList)
-
-	UpdateBudgetActionRequest_AccountId = UpdateBudgetActionRequest.AddMember("AccountId", _AccountId)
-
-	UpdateBudgetActionRequest_BudgetName = UpdateBudgetActionRequest.AddMember("BudgetName", _BudgetName)
-
-	UpdateBudgetActionRequest_ActionId = UpdateBudgetActionRequest.AddMember("ActionId", _ActionId)
-
-	UpdateBudgetActionRequest_NotificationType = UpdateBudgetActionRequest.AddMember("NotificationType", NotificationType)
-
-	UpdateBudgetActionRequest_ActionThreshold = UpdateBudgetActionRequest.AddMember("ActionThreshold", ActionThreshold)
-
-	UpdateBudgetActionRequest_Definition = UpdateBudgetActionRequest.AddMember("Definition", Definition)
-
-	UpdateBudgetActionRequest_ExecutionRoleArn = UpdateBudgetActionRequest.AddMember("ExecutionRoleArn", _RoleArn)
-
-	UpdateBudgetActionRequest_ApprovalModel = UpdateBudgetActionRequest.AddMember("ApprovalModel", ApprovalModel)
-
-	UpdateBudgetActionRequest_Subscribers = UpdateBudgetActionRequest.AddMember("Subscribers", _Subscribers)
-
-	UpdateBudgetActionResponse_AccountId = UpdateBudgetActionResponse.AddMember("AccountId", _AccountId)
-
-	UpdateBudgetActionResponse_BudgetName = UpdateBudgetActionResponse.AddMember("BudgetName", _BudgetName)
-
-	UpdateBudgetActionResponse_OldAction = UpdateBudgetActionResponse.AddMember("OldAction", Action)
-
-	UpdateBudgetActionResponse_NewAction = UpdateBudgetActionResponse.AddMember("NewAction", Action)
-
-	UpdateBudgetRequest_AccountId = UpdateBudgetRequest.AddMember("AccountId", _AccountId)
-
-	UpdateBudgetRequest_NewBudget = UpdateBudgetRequest.AddMember("NewBudget", Budget)
-
-	UpdateNotificationRequest_AccountId = UpdateNotificationRequest.AddMember("AccountId", _AccountId)
-
-	UpdateNotificationRequest_BudgetName = UpdateNotificationRequest.AddMember("BudgetName", _BudgetName)
-
-	UpdateNotificationRequest_OldNotification = UpdateNotificationRequest.AddMember("OldNotification", Notification)
-
-	UpdateNotificationRequest_NewNotification = UpdateNotificationRequest.AddMember("NewNotification", Notification)
-
-	UpdateSubscriberRequest_AccountId = UpdateSubscriberRequest.AddMember("AccountId", _AccountId)
-
-	UpdateSubscriberRequest_BudgetName = UpdateSubscriberRequest.AddMember("BudgetName", _BudgetName)
-
-	UpdateSubscriberRequest_Notification = UpdateSubscriberRequest.AddMember("Notification", Notification)
-
-	UpdateSubscriberRequest_OldSubscriber = UpdateSubscriberRequest.AddMember("OldSubscriber", Subscriber)
-
-	UpdateSubscriberRequest_NewSubscriber = UpdateSubscriberRequest.AddMember("NewSubscriber", Subscriber)
-
+const ns = "com.amazonaws.budgets"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var euHAZ,
+	exRND,
+	e2OUH,
+	ePMNw,
+	e4OxO,
+	eGd7z,
+	efORX,
+	e9ciq,
+	e6d0K,
+	evmVJ,
+	epwAO,
+	eaEZZ,
+	e4WCj,
+	eCQDS,
+	eY5xI,
+	ewJs4,
+	eIDZ9,
+	euLoa,
+	eOJTo,
+	eaJnj,
+	euHr2,
+	eM9Sf,
+	eTF9d,
+	edZFM,
+	eRoPE,
+	eynrr,
+	e4wvf,
+	eVhKb,
+	e9MIB,
+	erhKV, exSnA,
+	eB6R6,
+	ewjkT, eWZEH, eOyoI, em3wd, e0Ld1, e87m4, eWV7U, eaqpO, elUin, edLak, e97as,
+	eAiuU, eqkuJ,
+	etmq5, eb3NZ, eRgPW, e0u2j, eut2a,
+	eepRq, eTYJJ, eWZwq,
+	eGcjd,
+	e8nBZ, eoGLT,
+	e9LU2, epYd5, eoNmO, eQra8, eDwbo, elmi9, e2nqb, e2c2m, eXtbZ, eMMKP, eloQX,
+	ecuN4, ehq25, enRpy,
+	evgZa, eyZPK, evAlY,
+	ei7lp, eIGwI, eFk8P, e1JK5, eWxED,
+	eVGdC,
+	e5dau,
+	eIkMR, eXEjF, eJTFU,
+	elJw7, e0t1e, eLjZg, eFQEJ,
+	eMNPg, eDuod, eY473,
+	eyscH,
+	eQhus, eVONW,
+	ezugn, ebd6r,
+	emKTN, euGsa,
+	es26z, eSsKQ, eoxNr, eC2fv, e6fYh, e4SpO, eFrwC, eRk2w, eVfAF, e2DKg, eIMHU, eouDH, eg6t4, ekEON, eqq7h, eBhcq, er8n9, eQtFn, eTGe6,
+	ei7aB, eSFbl, ecbuE, ekZGn,
+	eNMgA, eYqHJ,
+	eXqjh, e2MgP, e52EZ,
+	e0cK4,
+	eLB2d, egZUE,
+	ejtsf, eGq9w,
+	ej542,
+	egG8S, eHjez, elsZz,
+	eyFJZ, eMZaG,
+	e5F5N, eSWVK, eHPqQ, evcO3, eygXe, eo8p9, eJ8Ds, eZ6u7, e9ZO0, ervVG,
+	eDhXd, e69Fq,
+	eiwlO, e6LiC, eY7Do, eRwpO, eiNMj, eYrVd, eEvgg,
+	eHpqt, e3IfC, e7zBt,
+	ebUk0, eWMIJ, ewygN, eSZVJ,
+	e0dOL,
+	ewCWJ, emp5M, exra8, eOLqi,
+	euhNV, eknZR, efggK,
+	evDqi, ecTnZ, ec2te, euyx2, evfBY, en1Al, eDNuI, eYeu5, erStN, e2f44, ebLU4, eydT9,
+	ecXLl, eLWBC,
+	eHrpK, egiQd, eyzYB, e1uCr, eAv9n,
+	eDAGq, etby6, eQKbs, e37TU, e0Pl3, eauOX, e4Vpx, ex5mv, eRzqU, eh2Ii, edNqw, eWfQv, e6CPZ, eY6Gu, en9Rl, eSVeV, ep6PD, eQcKF, eCKDm, eVzzA, eaMIz, exAjl, eBPeE, esJ3d, eL2mc, ehPKd, eZ5nu, ezKMJ, eHPel, eF5z6, e89OF, ef2bh, e4J37, eEnAu, eWrLn, enRON, egq2C,
+	eFPtP,
+	erYsG, eQVDW,
+	ee7Hi, e8sdx,
+	elIeI,
+	eTc7z, eH37R, eMXzt, ewnKn, eGHXs, eZLin,
+	eqfhB, ejxn1, eQO1f, eFQGc, e3NOG,
+	emSwd, ea7AM,
+	eG1QZ, er9Ye, eLHzI, eblJy, eTOpf, eHN9m, eaix9, e64nL, eKXxo,
+	ezi5W, exnHC, eOn3s, e0Q9R,
+	ejoxt, ePClt,
+	eLQh6,
+	eH9xs,
+	eYQps,
+	eb71F, ewAJ9, eADfG,
+	eLw2t, eH9Wq,
+	eAnFy, eyUGr,
+	eHff5, e1Lxd, erChy, eQzei,
+	esfVK, ervvD, es1Fv, eeNwU, etstL, eyYbv,
+	euowt, e2AaX, eKzpf,
+	eHhuh, eQkOd, eKUFv,
+	eEX79, ea35X, eQnEn, erN9r, esOED,
+	eTyhg, ezVgs, ea8oy, e6PEf, e235w,
+	e9y7U,
+	eZTHA, egsYt,
+	ed36X, eDSqc, e12R4, e7sJz,
+	eYDAb,
+	eIBhK,
+	eKO98, eMGOT,
+	eTIPd, e0o43,
+	e5b4x, eWWNk,
+	eYGNY, elPnG,
+	ecIC5, eqh4i, eAmTG,
+	eiPEs, enk9B, egzs8, e302z, eFwVH, etvCT, eO1t0, edW6p, emiEY,
+	evdOE, e5J43,
+	eXYwW,
+	eulrj,
+	elgsm,
+	e2AH4, eYOpy, eI5uq, eSvjK, ej7ga, esbSu, ejiaS, e9ozT, efUP6, eWnay, eX3aT,
+	ePvNS, eV5P9,
+	eNG6O, eFkUY,
+	eoXX2, eXmQ2,
+	eauXq, exrd2, eE28W, eZKr9, evwub, ezlo8, eG1SL,
+	eWAI6, eABU1,
+	ea6bv, e3flk, ehtdm,
+	eY4ee,
+	eLGyN, ekqlV, ejrdE,
+	eIDM8, eH6eq, ejypf,
+	eMl5j, e4F6z,
+	eZMQT,
+	e0KpT,
+	ev02A, ePMCN, en3EI, eAg27, eiUrw, enBph, eazeT, e6fQ2, eCF5P, ex1Sm,
+	ehKkY, e8VAw,
+	eBHNR, eHNRl, eqRu0,
+	eE8uE,
+	eIkLb,
+	ecgPu,
+	eKo7u, ewghB, e59yH, eMThX,
+	esvEb,
+	eVmIC, ei0AD,
+	eNQTa, ezEVj, eGXvi,
+	exzWH,
+	e48pr, eMfZI,
+	e4ga3, eJsNj,
+	erQWS,
+	eNK8M,
+	eRsV6,
+	eDnbX, eGc9P,
+	ei0OH, ee4Tn, eRLWK,
+	e0a0b, eCqnO,
+	eUCRX, ek4Vv, e7yZM,
+	eMLKE, eBzQK, eNDlS,
+	eGGlc, e7kOH,
+	eZCdV, eaud8, eathv, ehMVW, eAj37,
+	eHVf1,
+	esaQy, e3BAl,
+	evD6V, ewanW,
+	erpB6,
+	eUzcf, eFWGi, ePk0j,
+	eWTbF,
+	eyELH,
+	eZt5q, em9zQ, euNhZ,
+	enT9g, ebBTT, eVwF0, eWRKm, evtwF,
+	ePVsJ, e9Jar, e8h9f, eCGtA,
+	e68UM, eDorF, elBBp,
+	e6WRH,
+	eCY49, epBMR,
+	eYUkC, eRgYI, eT70U,
+	enU9A,
+	eoot1, e4fzb, ehGYo, eSunS,
+	eIs3n,
+	eRTQR, eK6kG,
+	ezalp, enla7, e5rMP,
+	eOkKV, emGb8,
+	e3ku2, emlO4, eMxID,
+	eCt3N, eU7w7, exsLO, eIbis, eEvzE, eH0Vu, eVoht,
+	eknKt,
+	euvv6,
+	eTjwB, eeCTZ,
+	e6R8s,
+	eWvtT, e6rpK,
+	e83kF, eCFYt, esYEr, er8U3, eMnIT, em4Ib, eHZj9, eGRK0, elBhf, evRbF, e7U7W,
+	erAaI, eP075, elPXp, e9fnD,
+	eF9qV, ebojL, eUAYD, edPNr, e6BQ9,
+	eKcGB,
+	eTFyB, e3hch, eTcgQ, eKFmo, erUsO,
+	eXWMd,
+	es8hu, e0Uhl, etCZQ, eeB4U, eHzl3,
+	eYBH8,
+	eY0Tx, eMdQ6, eu7dV, eRDvd,
+	eG6qH, e5Kh1, e6M2U, ebmx8,
+	erEtV, eEWzP, eKdli,
+	eQfPV,
+	eBBX4, epq0W, eoGDE, eV7o4,
+	ealbz,
+	egxPB, eOYHr, eMRNk, eMWQE, exhl3,
+	e54am,
+	ermqT, eNV24, enx0r, eAx4k, eFxb7, ewUEZ, eW5QR,
+	elzYC, eCb21, es2h0,
+	e6m5j, eqiZJ, e9bVy, eLAo1,
+	eMlNt, ed4A4, etGTz, eY7VT,
+	elt9W, e9svh, eALyv, enLMy, ePpDq,
+	eLHwz, eoWCl, eSXXS,
+	envvs, eFeVI, e54Jr, er34a, e63Tn,
+	e7h6c, eF0bG, ef9Cr,
+	e8HYn, eSDjO, ejuop, ehtH5,
+	e3PKS, ePmge, eCLtE, exP46, entGT,
+	egDlj, exTKc, eQSdR,
+	eq3lS, eaYMd,
+	evyps, ewOgY, eUFYA, eNZVl, eCfea, eCkMl,
+	enrWk, ejTJl, encOs,
+	ejrz1, exuNW, eErtd, eFS4m, enTPs, e9ZV9,
+	eHdXI, edU0B, erTjW,
+	e0dIa, eUm09, ewImP, ekccY, etCqa,
+	eBzqq, eOoUU, eBnI4,
+	eVmSi, eJk08, el9HH, eI737, eki3D, eXWuo, eUmMf,
+	eZJHF, eUj9B, eBwQ5, e0I8S, eZxGe, e9UjS, eKvpo, eQXu4,
+	ec3qB, eLUoS, eWmzZ, egrgX, eSCqT,
+	erSYr, eRlWR, ebyfh,
+	egLiR, ezS3l, e92Gj, eRGy0, eu6UK, eqpHw,
+	eGnSg, eDPbh, eDcNQ,
+	eDfbE, eIQs8, eiPPm, eEit5, eQ7g7,
+	evseo, empqv, eZanE, e3DV8, eA8a4,
+	ehTxW, eDOAh,
+	eafXZ, eL5MV,
+	eHpCO, edysU, ecMf8,
+	euaLD,
+	eHL0K, eELzD, eqzq9,
+	eR4oi,
+	eWCD4, eNvNK, eC625, eHSu2, eTF75, e5CGc, enkxh, eUjud, etTCM, e0K0B,
+	eVf0v, eynV8, eG4XO, e1J6p, eFUea,
+	e925T, eGjn1, eFW1U,
+	esIZF,
+	erLF9, eBtB1, eFcGQ, e7i4a, erttj,
+	eG5Af,
+	eOCOr, e31ps, efstX, eso4s, eJYdK, eAfO5,
+	eBnTY smithy.SchemaExtensions
+
+var iuHAZ = n("CreateBudget")
+var ixRND = n("CreateBudgetAction")
+var i2OUH = n("CreateNotification")
+var iPMNw = n("CreateSubscriber")
+var i4OxO = n("DeleteBudget")
+var iGd7z = n("DeleteBudgetAction")
+var ifORX = n("DeleteNotification")
+var i9ciq = n("DeleteSubscriber")
+var i6d0K = n("DescribeBudget")
+var ivmVJ = n("DescribeBudgetAction")
+var ipwAO = n("DescribeBudgetActionHistories")
+var iaEZZ = n("DescribeBudgetActionsForAccount")
+var i4WCj = n("DescribeBudgetActionsForBudget")
+var iCQDS = n("DescribeBudgetNotificationsForAccount")
+var iY5xI = n("DescribeBudgetPerformanceHistory")
+var iwJs4 = n("DescribeBudgets")
+var iIDZ9 = n("DescribeBudgetSpend")
+var iuLoa = n("DescribeBudgetSpendForPrincipal")
+var iOJTo = n("DescribeNotificationsForBudget")
+var iaJnj = n("DescribeSubscribersForNotification")
+var iuHr2 = n("ExecuteBudgetAction")
+var iM9Sf = n("ListTagsForResource")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iRoPE = n("UpdateBudget")
+var iynrr = n("UpdateBudgetAction")
+var i4wvf = n("UpdateNotification")
+var iVhKb = n("UpdateSubscriber")
+var i9MIB = n("AWSBudgetServiceGateway")
+var irhKV = n("AccessDeniedException")
+var iB6R6 = n("AccountId")
+var iwjkT = n("Action")
+var iAiuU = n("ActionHistories")
+var itmq5 = n("ActionHistory")
+var iepRq = n("ActionHistoryDetails")
+var iGcjd = n("ActionId")
+var i8nBZ = n("Actions")
+var i9LU2 = n("ActionStatus")
+var icuN4 = n("ActionSubType")
+var ivgZa = n("ActionThreshold")
+var ii7lp = n("ActionType")
+var iVGdC = n("AdjustmentPeriod")
+var i5dau = n("AmazonResourceName")
+var iIkMR = n("ApprovalModel")
+var ilJw7 = n("AutoAdjustData")
+var iMNPg = n("AutoAdjustType")
+var iyscH = n("BillingViewArn")
+var iQhus = n("BillingViewHealthStatusException")
+var izugn = n("BlockedService")
+var imKTN = n("BlockServiceActionDefinition")
+var is26z = n("Budget")
+var ii7aB = n("BudgetedAndActualAmounts")
+var iNMgA = n("BudgetedAndActualAmountsList")
+var iXqjh = n("BudgetLimitDimension")
+var i0cK4 = n("BudgetLimitDimensionKey")
+var iLB2d = n("BudgetLimitDimensions")
+var ijtsf = n("BudgetLimitDimensionType")
+var ij542 = n("BudgetName")
+var igG8S = n("BudgetNotificationsForAccount")
+var iyFJZ = n("BudgetNotificationsForAccountList")
+var i5F5N = n("BudgetPerformanceHistory")
+var iDhXd = n("Budgets")
+var iiwlO = n("BudgetType")
+var iHpqt = n("CalculatedSpend")
+var ibUk0 = n("ComparisonOperator")
+var i0dOL = n("CostCategoryName")
+var iwCWJ = n("CostCategoryValues")
+var iuhNV = n("CostFilters")
+var ivDqi = n("CostTypes")
+var icXLl = n("CreationLimitExceededException")
+var iHrpK = n("Definition")
+var iDAGq = n("Dimension")
+var iFPtP = n("DimensionValue")
+var irYsG = n("DimensionValues")
+var ie7Hi = n("DuplicateRecordException")
+var ilIeI = n("errorMessage")
+var iTc7z = n("EventType")
+var iqfhB = n("ExecutionType")
+var imSwd = n("ExpiredNextTokenException")
+var iG1QZ = n("Expression")
+var izi5W = n("ExpressionDimensionValues")
+var ijoxt = n("Expressions")
+var iLQh6 = n("GenericString")
+var iH9xs = n("GenericTimestamp")
+var iYQps = n("Group")
+var ib71F = n("GroupDefinition")
+var iLw2t = n("GroupDefinitions")
+var iAnFy = n("Groups")
+var iHff5 = n("HealthStatus")
+var isfVK = n("HealthStatusReason")
+var iuowt = n("HealthStatusValue")
+var iHhuh = n("HistoricalOptions")
+var iEX79 = n("IamActionDefinition")
+var iTyhg = n("IdentityCenterAttributeName")
+var i9y7U = n("IdentityCenterAttributeValue")
+var iZTHA = n("IdentityCenterAttributeValueList")
+var id36X = n("IdentityCenterAttributeValues")
+var iYDAb = n("InAlarmCount")
+var iIBhK = n("InstanceId")
+var iKO98 = n("InstanceIds")
+var iTIPd = n("InternalErrorException")
+var i5b4x = n("InvalidNextTokenException")
+var iYGNY = n("InvalidParameterException")
+var icIC5 = n("LimitStatus")
+var iiPEs = n("MatchOption")
+var ivdOE = n("MatchOptions")
+var iXYwW = n("MaxResults")
+var iulrj = n("MaxResultsBudgetNotifications")
+var ilgsm = n("MaxResultsDescribeBudgets")
+var i2AH4 = n("Metric")
+var iPvNS = n("Metrics")
+var iNG6O = n("MetricsFilter")
+var ioXX2 = n("NotFoundException")
+var iauXq = n("Notification")
+var iWAI6 = n("Notifications")
+var ia6bv = n("NotificationState")
+var iY4ee = n("NotificationThreshold")
+var iLGyN = n("NotificationType")
+var iIDM8 = n("NotificationWithSubscribers")
+var iMl5j = n("NotificationWithSubscribersList")
+var iZMQT = n("NullableBoolean")
+var i0KpT = n("NumericValue")
+var iv02A = n("PerBudgetSpendItem")
+var ihKkY = n("PerBudgetSpendItemList")
+var iBHNR = n("PlannedBudgetLimits")
+var iE8uE = n("PolicyArn")
+var iIkLb = n("PolicyId")
+var icgPu = n("ProductAttributeName")
+var iKo7u = n("ProductAttributeValues")
+var isvEb = n("Region")
+var iVmIC = n("ResourceLockedException")
+var iNQTa = n("ResourceTag")
+var ixzWH = n("ResourceTagKey")
+var i48pr = n("ResourceTagKeyList")
+var i4ga3 = n("ResourceTagList")
+var irQWS = n("ResourceTagValue")
+var iNK8M = n("Role")
+var iRsV6 = n("RoleArn")
+var iDnbX = n("Roles")
+var ii0OH = n("ScpActionDefinition")
+var i0a0b = n("ServiceQuotaExceededException")
+var iUCRX = n("Spend")
+var iMLKE = n("SpendAttribution")
+var iGGlc = n("SpendAttributions")
+var iZCdV = n("SpendGroup")
+var iHVf1 = n("SpendGroupKey")
+var isaQy = n("SpendGroupKeys")
+var ivD6V = n("SpendGroupList")
+var irpB6 = n("SpendPaginationToken")
+var iUzcf = n("SpendPrincipal")
+var iWTbF = n("SpendPrincipalCount")
+var iyELH = n("SpendPrincipalInputId")
+var iZt5q = n("SpendPrincipalType")
+var inT9g = n("SpendSummary")
+var iPVsJ = n("SsmActionDefinition")
+var i68UM = n("Subscriber")
+var i6WRH = n("SubscriberAddress")
+var iCY49 = n("Subscribers")
+var iYUkC = n("SubscriptionType")
+var inU9A = n("TagKey")
+var ioot1 = n("TagValues")
+var iIs3n = n("TargetId")
+var iRTQR = n("TargetIds")
+var izalp = n("ThresholdType")
+var iOkKV = n("ThrottlingException")
+var i3ku2 = n("TimePeriod")
+var iCt3N = n("TimeUnit")
+var iknKt = n("UnitValue")
+var iuvv6 = n("User")
+var iTjwB = n("Users")
+var i6R8s = n("Value")
+var iWvtT = n("Values")
+var i83kF = n("CreateBudgetActionRequest")
+var irAaI = n("CreateBudgetActionResponse")
+var iF9qV = n("CreateBudgetRequest")
+var iKcGB = n("CreateBudgetResponse")
+var iTFyB = n("CreateNotificationRequest")
+var iXWMd = n("CreateNotificationResponse")
+var is8hu = n("CreateSubscriberRequest")
+var iYBH8 = n("CreateSubscriberResponse")
+var iY0Tx = n("DeleteBudgetActionRequest")
+var iG6qH = n("DeleteBudgetActionResponse")
+var irEtV = n("DeleteBudgetRequest")
+var iQfPV = n("DeleteBudgetResponse")
+var iBBX4 = n("DeleteNotificationRequest")
+var ialbz = n("DeleteNotificationResponse")
+var igxPB = n("DeleteSubscriberRequest")
+var i54am = n("DeleteSubscriberResponse")
+var irmqT = n("DescribeBudgetActionHistoriesRequest")
+var ilzYC = n("DescribeBudgetActionHistoriesResponse")
+var i6m5j = n("DescribeBudgetActionRequest")
+var iMlNt = n("DescribeBudgetActionResponse")
+var ilt9W = n("DescribeBudgetActionsForAccountRequest")
+var iLHwz = n("DescribeBudgetActionsForAccountResponse")
+var invvs = n("DescribeBudgetActionsForBudgetRequest")
+var i7h6c = n("DescribeBudgetActionsForBudgetResponse")
+var i8HYn = n("DescribeBudgetRequest")
+var i3PKS = n("DescribeBudgetNotificationsForAccountRequest")
+var igDlj = n("DescribeBudgetNotificationsForAccountResponse")
+var iq3lS = n("DescribeBudgetResponse")
+var ivyps = n("DescribeBudgetPerformanceHistoryRequest")
+var inrWk = n("DescribeBudgetPerformanceHistoryResponse")
+var ijrz1 = n("DescribeBudgetsRequest")
+var iHdXI = n("DescribeBudgetsResponse")
+var i0dIa = n("DescribeBudgetSpendForPrincipalRequest")
+var iBzqq = n("DescribeBudgetSpendForPrincipalResponse")
+var iVmSi = n("DescribeBudgetSpendRequest")
+var iZJHF = n("DescribeBudgetSpendResponse")
+var ic3qB = n("DescribeNotificationsForBudgetRequest")
+var irSYr = n("DescribeNotificationsForBudgetResponse")
+var igLiR = n("DescribeSubscribersForNotificationRequest")
+var iGnSg = n("DescribeSubscribersForNotificationResponse")
+var iDfbE = n("ExecuteBudgetActionRequest")
+var ivseo = n("ExecuteBudgetActionResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iWCD4 = n("UpdateBudgetActionRequest")
+var iVf0v = n("UpdateBudgetActionResponse")
+var i925T = n("UpdateBudgetRequest")
+var isIZF = n("UpdateBudgetResponse")
+var irLF9 = n("UpdateNotificationRequest")
+var iG5Af = n("UpdateNotificationResponse")
+var iOCOr = n("UpdateSubscriberRequest")
+var iBnTY = n("UpdateSubscriberResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 405}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 423}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mrhKV = l(&sxSnA)
+var mwjkT = lh(&hwjkT, &sWZEH, &sOyoI, &sm3wd, &s0Ld1, &s87m4, &sWV7U, &saqpO, &slUin, &sdLak, &s97as)
+var mAiuU = l(&sqkuJ)
+var mtmq5 = l(&sb3NZ, &sRgPW, &s0u2j, &sut2a)
+var mepRq = l(&sTYJJ, &sWZwq)
+var m8nBZ = l(&soGLT)
+var m9LU2 = lh(&h9LU2, &spYd5, &soNmO, &sQra8, &sDwbo, &slmi9, &s2nqb, &s2c2m, &sXtbZ, &sMMKP, &sloQX)
+var mcuN4 = l(&shq25, &snRpy)
+var mvgZa = l(&syZPK, &svAlY)
+var mi7lp = l(&sIGwI, &sFk8P, &s1JK5, &sWxED)
+var mIkMR = l(&sXEjF, &sJTFU)
+var mlJw7 = l(&s0t1e, &sLjZg, &sFQEJ)
+var mMNPg = l(&sDuod, &sY473)
+var mQhus = l(&sVONW)
+var mzugn = l(&sbd6r)
+var mmKTN = l(&suGsa)
+var ms26z = lh(&hs26z, &sSsKQ, &soxNr, &sC2fv, &s6fYh, &s4SpO, &sFrwC, &sRk2w, &sVfAF, &s2DKg, &sIMHU, &souDH, &sg6t4, &skEON, &sqq7h, &sBhcq, &sr8n9, &sQtFn, &sTGe6)
+var mi7aB = l(&sSFbl, &scbuE, &skZGn)
+var mNMgA = l(&sYqHJ)
+var mXqjh = l(&s2MgP, &s52EZ)
+var mLB2d = l(&sgZUE)
+var mjtsf = l(&sGq9w)
+var mgG8S = l(&sHjez, &slsZz)
+var myFJZ = l(&sMZaG)
+var m5F5N = lh(&h5F5N, &sSWVK, &sHPqQ, &svcO3, &sygXe, &so8p9, &sJ8Ds, &sZ6u7, &s9ZO0, &srvVG)
+var mDhXd = l(&s69Fq)
+var miwlO = l(&s6LiC, &sY7Do, &sRwpO, &siNMj, &sYrVd, &sEvgg)
+var mHpqt = l(&s3IfC, &s7zBt)
+var mbUk0 = l(&sWMIJ, &swygN, &sSZVJ)
+var mwCWJ = l(&smp5M, &sxra8, &sOLqi)
+var muhNV = l(&sknZR, &sfggK)
+var mvDqi = lh(&hvDqi, &scTnZ, &sc2te, &suyx2, &svfBY, &sn1Al, &sDNuI, &sYeu5, &srStN, &s2f44, &sbLU4, &sydT9)
+var mcXLl = l(&sLWBC)
+var mHrpK = l(&sgiQd, &syzYB, &s1uCr, &sAv9n)
+var mDAGq = lh(&hDAGq, &stby6, &sQKbs, &s37TU, &s0Pl3, &sauOX, &s4Vpx, &sx5mv, &sRzqU, &sh2Ii, &sdNqw, &sWfQv, &s6CPZ, &sY6Gu, &sn9Rl, &sSVeV, &sp6PD, &sQcKF, &sCKDm, &sVzzA, &saMIz, &sxAjl, &sBPeE, &ssJ3d, &sL2mc, &shPKd, &sZ5nu, &szKMJ, &sHPel, &sF5z6, &s89OF, &sf2bh, &s4J37, &sEnAu, &sWrLn, &snRON, &sgq2C)
+var mrYsG = l(&sQVDW)
+var me7Hi = l(&s8sdx)
+var mTc7z = l(&sH37R, &sMXzt, &swnKn, &sGHXs, &sZLin)
+var mqfhB = l(&sjxn1, &sQO1f, &sFQGc, &s3NOG)
+var mmSwd = l(&sa7AM)
+var mG1QZ = l(&sr9Ye, &sLHzI, &sblJy, &sTOpf, &sHN9m, &saix9, &s64nL, &sKXxo)
+var mzi5W = l(&sxnHC, &sOn3s, &s0Q9R)
+var mjoxt = l(&sPClt)
+var mb71F = l(&swAJ9, &sADfG)
+var mLw2t = l(&sH9Wq)
+var mAnFy = l(&syUGr)
+var mHff5 = l(&s1Lxd, &srChy, &sQzei)
+var msfVK = l(&srvvD, &ss1Fv, &seNwU, &ststL, &syYbv)
+var muowt = l(&s2AaX, &sKzpf)
+var mHhuh = l(&sQkOd, &sKUFv)
+var mEX79 = l(&sa35X, &sQnEn, &srN9r, &ssOED)
+var mTyhg = l(&szVgs, &sa8oy, &s6PEf, &s235w)
+var mZTHA = l(&sgsYt)
+var md36X = l(&sDSqc, &s12R4, &s7sJz)
+var mKO98 = l(&sMGOT)
+var mTIPd = l(&s0o43)
+var m5b4x = l(&sWWNk)
+var mYGNY = l(&slPnG)
+var mcIC5 = l(&sqh4i, &sAmTG)
+var miPEs = l(&snk9B, &sgzs8, &s302z, &sFwVH, &stvCT, &sO1t0, &sdW6p, &smiEY)
+var mvdOE = l(&s5J43)
+var m2AH4 = lh(&h2AH4, &sYOpy, &sI5uq, &sSvjK, &sj7ga, &ssbSu, &sjiaS, &s9ozT, &sfUP6, &sWnay, &sX3aT)
+var mPvNS = l(&sV5P9)
+var mNG6O = l(&sFkUY)
+var moXX2 = l(&sXmQ2)
+var mauXq = l(&sxrd2, &sE28W, &sZKr9, &svwub, &szlo8, &sG1SL)
+var mWAI6 = l(&sABU1)
+var ma6bv = l(&s3flk, &shtdm)
+var mLGyN = l(&skqlV, &sjrdE)
+var mIDM8 = l(&sH6eq, &sjypf)
+var mMl5j = l(&s4F6z)
+var mv02A = lh(&hv02A, &sPMCN, &sn3EI, &sAg27, &siUrw, &snBph, &sazeT, &s6fQ2, &sCF5P, &sx1Sm)
+var mhKkY = l(&s8VAw)
+var mBHNR = l(&sHNRl, &sqRu0)
+var mKo7u = l(&swghB, &s59yH, &sMThX)
+var mVmIC = l(&si0AD)
+var mNQTa = l(&szEVj, &sGXvi)
+var m48pr = l(&sMfZI)
+var m4ga3 = l(&sJsNj)
+var mDnbX = l(&sGc9P)
+var mi0OH = l(&se4Tn, &sRLWK)
+var m0a0b = l(&sCqnO)
+var mUCRX = l(&sk4Vv, &s7yZM)
+var mMLKE = l(&sBzQK, &sNDlS)
+var mGGlc = l(&s7kOH)
+var mZCdV = l(&saud8, &sathv, &shMVW, &sAj37)
+var msaQy = l(&s3BAl)
+var mvD6V = l(&swanW)
+var mUzcf = l(&sFWGi, &sPk0j)
+var mZt5q = l(&sm9zQ, &suNhZ)
+var mnT9g = l(&sbBTT, &sVwF0, &sWRKm, &svtwF)
+var mPVsJ = l(&s9Jar, &s8h9f, &sCGtA)
+var m68UM = l(&sDorF, &slBBp)
+var mCY49 = l(&spBMR)
+var mYUkC = l(&sRgYI, &sT70U)
+var moot1 = l(&s4fzb, &shGYo, &sSunS)
+var mRTQR = l(&sK6kG)
+var mzalp = l(&snla7, &s5rMP)
+var mOkKV = l(&smGb8)
+var m3ku2 = l(&smlO4, &sMxID)
+var mCt3N = l(&sU7w7, &sxsLO, &sIbis, &sEvzE, &sH0Vu, &sVoht)
+var mTjwB = l(&seCTZ)
+var mWvtT = l(&s6rpK)
+var m83kF = lh(&h83kF, &sCFYt, &ssYEr, &sr8U3, &sMnIT, &sm4Ib, &sHZj9, &sGRK0, &slBhf, &svRbF, &s7U7W)
+var mrAaI = l(&sP075, &slPXp, &s9fnD)
+var mF9qV = l(&sbojL, &sUAYD, &sdPNr, &s6BQ9)
+var mTFyB = l(&s3hch, &sTcgQ, &sKFmo, &srUsO)
+var ms8hu = l(&s0Uhl, &stCZQ, &seB4U, &sHzl3)
+var mY0Tx = l(&sMdQ6, &su7dV, &sRDvd)
+var mG6qH = l(&s5Kh1, &s6M2U, &sbmx8)
+var mrEtV = l(&sEWzP, &sKdli)
+var mBBX4 = l(&spq0W, &soGDE, &sV7o4)
+var mgxPB = l(&sOYHr, &sMRNk, &sMWQE, &sxhl3)
+var mrmqT = l(&sNV24, &snx0r, &sAx4k, &sFxb7, &swUEZ, &sW5QR)
+var mlzYC = l(&sCb21, &ss2h0)
+var m6m5j = l(&sqiZJ, &s9bVy, &sLAo1)
+var mMlNt = l(&sd4A4, &stGTz, &sY7VT)
+var mlt9W = l(&s9svh, &sALyv, &snLMy, &sPpDq)
+var mLHwz = l(&soWCl, &sSXXS)
+var mnvvs = l(&sFeVI, &s54Jr, &sr34a, &s63Tn)
+var m7h6c = l(&sF0bG, &sf9Cr)
+var m8HYn = l(&sSDjO, &sjuop, &shtH5)
+var m3PKS = l(&sPmge, &sCLtE, &sxP46, &sntGT)
+var mgDlj = l(&sxTKc, &sQSdR)
+var mq3lS = l(&saYMd)
+var mvyps = l(&swOgY, &sUFYA, &sNZVl, &sCfea, &sCkMl)
+var mnrWk = l(&sjTJl, &sncOs)
+var mjrz1 = l(&sxuNW, &sErtd, &sFS4m, &snTPs, &s9ZV9)
+var mHdXI = l(&sdU0B, &srTjW)
+var m0dIa = l(&sUm09, &swImP, &skccY, &stCqa)
+var mBzqq = l(&sOoUU, &sBnI4)
+var mVmSi = l(&sJk08, &sl9HH, &sI737, &ski3D, &sXWuo, &sUmMf)
+var mZJHF = l(&sUj9B, &sBwQ5, &s0I8S, &sZxGe, &s9UjS, &sKvpo, &sQXu4)
+var mc3qB = l(&sLUoS, &sWmzZ, &sgrgX, &sSCqT)
+var mrSYr = l(&sRlWR, &sbyfh)
+var mgLiR = l(&szS3l, &s92Gj, &sRGy0, &su6UK, &sqpHw)
+var mGnSg = l(&sDPbh, &sDcNQ)
+var mDfbE = l(&sIQs8, &siPPm, &sEit5, &sQ7g7)
+var mvseo = l(&smpqv, &sZanE, &s3DV8, &sA8a4)
+var mhTxW = l(&sDOAh)
+var mafXZ = l(&sL5MV)
+var mHpCO = l(&sdysU, &scMf8)
+var mHL0K = l(&sELzD, &sqzq9)
+var mWCD4 = lh(&hWCD4, &sNvNK, &sC625, &sHSu2, &sTF75, &s5CGc, &snkxh, &sUjud, &stTCM, &s0K0B)
+var mVf0v = l(&synV8, &sG4XO, &s1J6p, &sFUea)
+var m925T = l(&sGjn1, &sFW1U)
+var mrLF9 = l(&sBtB1, &sFcGQ, &s7i4a, &srttj)
+var mOCOr = l(&s31ps, &sfstX, &sso4s, &sJYdK, &sAfO5)
+
+var hwjkT = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 2, 5, 0, 10, 0, 0, 0, 4, 8, 0, 0, 0, 0, 0, 7, 0, 0,
+	9, 0, 1, 0, 0, 6, 0, 3,
+}}
+var h9LU2 = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 7, 6, 0, 10, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 5, 9, 0, 8, 1,
+	0, 0, 0, 3, 0, 0, 0, 0,
+}}
+var hs26z = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 7, 4, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0,
+	0, 15, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 1, 0, 0, 12, 10, 0, 0, 17,
+	13, 18, 0, 0, 11, 9, 0, 2, 6, 0, 0, 0, 5, 0, 0, 0,
+}}
+var h5F5N = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	6, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 4, 1, 0, 9, 3, 0, 0, 0, 7, 0, 0, 0,
+	5, 0, 0, 0, 0, 8, 0, 0,
+}}
+var hvDqi = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 7, 9, 6, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 11, 0, 3, 2,
+	0, 5, 0, 10, 0, 0, 8, 0,
+}}
+var hDAGq = smithy.MemberHash{Seed: 52, Slots: []uint16{
+	36, 3, 7, 34, 21, 0, 0, 0, 0, 9, 24, 0, 20, 0, 0, 0, 0, 0, 16, 0, 11, 0, 0, 0,
+	0, 12, 0, 0, 23, 0, 0, 0, 10, 0, 0, 0, 0, 1, 0, 32, 6, 0, 0, 0, 18, 0, 8, 0,
+	0, 0, 0, 0, 0, 17, 0, 0, 4, 29, 14, 0, 0, 22, 0, 0, 0, 0, 0, 0, 27, 0, 0, 2,
+	0, 0, 0, 0, 0, 0, 25, 0, 0, 0, 0, 0, 0, 33, 0, 0, 0, 0, 0, 13, 0, 0, 26, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 15, 0, 0, 19, 0, 0, 28, 0, 31, 0, 0, 0,
+	0, 0, 0, 30, 35, 0, 0, 0,
+}}
+var h2AH4 = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 6, 0, 0, 0, 4, 0, 0, 0, 10, 0, 2, 0, 1, 0, 5, 3, 8, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 7, 0, 0, 9,
+}}
+var hv02A = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 5, 3, 0, 0, 8, 0, 1, 0, 0, 0, 6, 0, 0, 9, 0, 0, 0, 0, 0, 0, 4, 0, 0,
+	0, 0, 0, 2, 7, 0, 0, 0,
+}}
+var h83kF = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	0, 8, 6, 0, 0, 0, 4, 0, 0, 0, 1, 0, 0, 0, 0, 10, 0, 0, 3, 0, 5, 0, 2, 0,
+	9, 0, 0, 7, 0, 0, 0, 0,
+}}
+var hWCD4 = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	1, 0, 0, 0, 0, 0, 0, 2, 5, 0, 9, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 7, 0, 0,
+	0, 0, 3, 0, 0, 6, 0, 4,
+}}
+
+var suHAZ = s(&iuHAZ, nil, nil, kO, &euHAZ)
+var sxRND = s(&ixRND, nil, nil, kO, &exRND)
+var s2OUH = s(&i2OUH, nil, nil, kO, &e2OUH)
+var sPMNw = s(&iPMNw, nil, nil, kO, &ePMNw)
+var s4OxO = s(&i4OxO, nil, nil, kO, &e4OxO)
+var sGd7z = s(&iGd7z, nil, nil, kO, &eGd7z)
+var sfORX = s(&ifORX, nil, nil, kO, &efORX)
+var s9ciq = s(&i9ciq, nil, nil, kO, &e9ciq)
+var s6d0K = s(&i6d0K, nil, nil, kO, &e6d0K)
+var svmVJ = s(&ivmVJ, nil, nil, kO, &evmVJ)
+var spwAO = s(&ipwAO, nil, nil, kO, &epwAO)
+var saEZZ = s(&iaEZZ, nil, nil, kO, &eaEZZ)
+var s4WCj = s(&i4WCj, nil, nil, kO, &e4WCj)
+var sCQDS = s(&iCQDS, nil, nil, kO, &eCQDS)
+var sY5xI = s(&iY5xI, nil, nil, kO, &eY5xI)
+var swJs4 = s(&iwJs4, nil, nil, kO, &ewJs4)
+var sIDZ9 = s(&iIDZ9, nil, nil, kO, &eIDZ9)
+var suLoa = s(&iuLoa, nil, nil, kO, &euLoa)
+var sOJTo = s(&iOJTo, nil, nil, kO, &eOJTo)
+var saJnj = s(&iaJnj, nil, nil, kO, &eaJnj)
+var suHr2 = s(&iuHr2, nil, nil, kO, &euHr2)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sRoPE = s(&iRoPE, nil, nil, kO, &eRoPE)
+var synrr = s(&iynrr, nil, nil, kO, &eynrr)
+var s4wvf = s(&i4wvf, nil, nil, kO, &e4wvf)
+var sVhKb = s(&iVhKb, nil, nil, kO, &eVhKb)
+var s9MIB = s(&i9MIB, nil, nil, kV, &e9MIB)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var sxSnA = f("Message", &ilIeI, nil, nil, ks, &exSnA)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var swjkT = s(&iwjkT, &mwjkT, nil, kT, &ewjkT)
+var sWZEH = f("ActionId", &iGcjd, nil, nil, ks, &eWZEH)
+var sOyoI = f("BudgetName", &ij542, nil, nil, ks, &eOyoI)
+var sm3wd = f("NotificationType", &iLGyN, &mLGyN, nil, ke, &em3wd)
+var s0Ld1 = f("ActionType", &ii7lp, &mi7lp, nil, ke, &e0Ld1)
+var s87m4 = f("ActionThreshold", &ivgZa, &mvgZa, nil, kT, &e87m4)
+var sWV7U = f("Definition", &iHrpK, &mHrpK, nil, kT, &eWV7U)
+var saqpO = f("ExecutionRoleArn", &iRsV6, nil, nil, ks, &eaqpO)
+var slUin = f("ApprovalModel", &iIkMR, &mIkMR, nil, ke, &elUin)
+var sdLak = f("Status", &i9LU2, &m9LU2, nil, ke, &edLak)
+var s97as = f("Subscribers", &iCY49, &mCY49, nil, kL, &e97as)
+var sAiuU = s(&iAiuU, &mAiuU, nil, kL, &eAiuU)
+var sqkuJ = f("member", &itmq5, &mtmq5, nil, kT, &eqkuJ)
+var stmq5 = s(&itmq5, &mtmq5, nil, kT, &etmq5)
+var sb3NZ = f("Timestamp", &iH9xs, nil, nil, kt, &eb3NZ)
+var sRgPW = f("Status", &i9LU2, &m9LU2, nil, ke, &eRgPW)
+var s0u2j = f("EventType", &iTc7z, &mTc7z, nil, ke, &e0u2j)
+var sut2a = f("ActionHistoryDetails", &iepRq, &mepRq, nil, kT, &eut2a)
+var sepRq = s(&iepRq, &mepRq, nil, kT, &eepRq)
+var sTYJJ = f("Message", &iLQh6, nil, nil, ks, &eTYJJ)
+var sWZwq = f("Action", &iwjkT, &mwjkT, nil, kT, &eWZwq)
+var sGcjd = s(&iGcjd, nil, nil, ks, &eGcjd)
+var s8nBZ = s(&i8nBZ, &m8nBZ, nil, kL, &e8nBZ)
+var soGLT = f("member", &iwjkT, &mwjkT, nil, kT, &eoGLT)
+var s9LU2 = s(&i9LU2, &m9LU2, nil, ke, &e9LU2)
+var spYd5 = f("Standby", &pUnit, nil, nil, kT, &epYd5)
+var soNmO = f("Pending", &pUnit, nil, nil, kT, &eoNmO)
+var sQra8 = f("Execution_In_Progress", &pUnit, nil, nil, kT, &eQra8)
+var sDwbo = f("Execution_Success", &pUnit, nil, nil, kT, &eDwbo)
+var slmi9 = f("Execution_Failure", &pUnit, nil, nil, kT, &elmi9)
+var s2nqb = f("Reverse_In_Progress", &pUnit, nil, nil, kT, &e2nqb)
+var s2c2m = f("Reverse_Success", &pUnit, nil, nil, kT, &e2c2m)
+var sXtbZ = f("Reverse_Failure", &pUnit, nil, nil, kT, &eXtbZ)
+var sMMKP = f("Reset_In_Progress", &pUnit, nil, nil, kT, &eMMKP)
+var sloQX = f("Reset_Failure", &pUnit, nil, nil, kT, &eloQX)
+var scuN4 = s(&icuN4, &mcuN4, nil, ke, &ecuN4)
+var shq25 = f("STOP_EC2", &pUnit, nil, nil, kT, &ehq25)
+var snRpy = f("STOP_RDS", &pUnit, nil, nil, kT, &enRpy)
+var svgZa = s(&ivgZa, &mvgZa, nil, kT, &evgZa)
+var syZPK = f("ActionThresholdValue", &iY4ee, nil, nil, kx, &eyZPK)
+var svAlY = f("ActionThresholdType", &izalp, &mzalp, nil, ke, &evAlY)
+var si7lp = s(&ii7lp, &mi7lp, nil, ke, &ei7lp)
+var sIGwI = f("IAM", &pUnit, nil, nil, kT, &eIGwI)
+var sFk8P = f("SCP", &pUnit, nil, nil, kT, &eFk8P)
+var s1JK5 = f("SSM", &pUnit, nil, nil, kT, &e1JK5)
+var sWxED = f("BlockService", &pUnit, nil, nil, kT, &eWxED)
+var sVGdC = s(&iVGdC, nil, nil, ki, &eVGdC)
+var s5dau = s(&i5dau, nil, nil, ks, &e5dau)
+var sIkMR = s(&iIkMR, &mIkMR, nil, ke, &eIkMR)
+var sXEjF = f("AUTO", &pUnit, nil, nil, kT, &eXEjF)
+var sJTFU = f("MANUAL", &pUnit, nil, nil, kT, &eJTFU)
+var slJw7 = s(&ilJw7, &mlJw7, nil, kT, &elJw7)
+var s0t1e = f("AutoAdjustType", &iMNPg, &mMNPg, nil, ke, &e0t1e)
+var sLjZg = f("HistoricalOptions", &iHhuh, &mHhuh, nil, kT, &eLjZg)
+var sFQEJ = f("LastAutoAdjustTime", &iH9xs, nil, nil, kt, &eFQEJ)
+var sMNPg = s(&iMNPg, &mMNPg, nil, ke, &eMNPg)
+var sDuod = f("HISTORICAL", &pUnit, nil, nil, kT, &eDuod)
+var sY473 = f("FORECAST", &pUnit, nil, nil, kT, &eY473)
+var syscH = s(&iyscH, nil, nil, ks, &eyscH)
+var sQhus = s(&iQhus, &mQhus, &t2, kT, &eQhus)
+var sVONW = f("Message", &ilIeI, nil, nil, ks, &eVONW)
+var szugn = s(&izugn, &mzugn, nil, ke, &ezugn)
+var sbd6r = f("BEDROCK", &pUnit, nil, nil, kT, &ebd6r)
+var smKTN = s(&imKTN, &mmKTN, nil, kT, &emKTN)
+var suGsa = f("Service", &izugn, &mzugn, nil, ke, &euGsa)
+var ss26z = s(&is26z, &ms26z, nil, kT, &es26z)
+var sSsKQ = f("BudgetName", &ij542, nil, nil, ks, &eSsKQ)
+var soxNr = f("BudgetLimit", &iUCRX, &mUCRX, nil, kT, &eoxNr)
+var sC2fv = f("BudgetLimitDimensions", &iLB2d, &mLB2d, nil, kL, &eC2fv)
+var s6fYh = f("SpendAttributions", &iGGlc, &mGGlc, nil, kL, &e6fYh)
+var s4SpO = f("PlannedBudgetLimits", &iBHNR, &mBHNR, nil, kM, &e4SpO)
+var sFrwC = f("CostFilters", &iuhNV, &muhNV, nil, kM, &eFrwC)
+var sRk2w = f("CostTypes", &ivDqi, &mvDqi, nil, kT, &eRk2w)
+var sVfAF = f("TimeUnit", &iCt3N, &mCt3N, nil, ke, &eVfAF)
+var s2DKg = f("TimePeriod", &i3ku2, &m3ku2, nil, kT, &e2DKg)
+var sIMHU = f("CalculatedSpend", &iHpqt, &mHpqt, nil, kT, &eIMHU)
+var souDH = f("BudgetType", &iiwlO, &miwlO, nil, ke, &eouDH)
+var sg6t4 = f("LastUpdatedTime", &iH9xs, nil, nil, kt, &eg6t4)
+var skEON = f("AutoAdjustData", &ilJw7, &mlJw7, nil, kT, &ekEON)
+var sqq7h = f("FilterExpression", &iG1QZ, &mG1QZ, nil, kT, &eqq7h)
+var sBhcq = f("Metrics", &iPvNS, &mPvNS, nil, kL, &eBhcq)
+var sr8n9 = f("BillingViewArn", &iyscH, nil, nil, ks, &er8n9)
+var sQtFn = f("HealthStatus", &iHff5, &mHff5, nil, kT, &eQtFn)
+var sTGe6 = f("SpendSummary", &inT9g, &mnT9g, nil, kT, &eTGe6)
+var si7aB = s(&ii7aB, &mi7aB, nil, kT, &ei7aB)
+var sSFbl = f("BudgetedAmount", &iUCRX, &mUCRX, nil, kT, &eSFbl)
+var scbuE = f("ActualAmount", &iUCRX, &mUCRX, nil, kT, &ecbuE)
+var skZGn = f("TimePeriod", &i3ku2, &m3ku2, nil, kT, &ekZGn)
+var sNMgA = s(&iNMgA, &mNMgA, nil, kL, &eNMgA)
+var sYqHJ = f("member", &ii7aB, &mi7aB, nil, kT, &eYqHJ)
+var sXqjh = s(&iXqjh, &mXqjh, nil, kT, &eXqjh)
+var s2MgP = f("Type", &ijtsf, &mjtsf, nil, ke, &e2MgP)
+var s52EZ = f("Key", &i0cK4, nil, nil, ks, &e52EZ)
+var s0cK4 = s(&i0cK4, nil, nil, ks, &e0cK4)
+var sLB2d = s(&iLB2d, &mLB2d, nil, kL, &eLB2d)
+var sgZUE = f("member", &iXqjh, &mXqjh, nil, kT, &egZUE)
+var sjtsf = s(&ijtsf, &mjtsf, nil, ke, &ejtsf)
+var sGq9w = f("DIMENSION", &pUnit, nil, nil, kT, &eGq9w)
+var sj542 = s(&ij542, nil, nil, ks, &ej542)
+var sgG8S = s(&igG8S, &mgG8S, nil, kT, &egG8S)
+var sHjez = f("Notifications", &iWAI6, &mWAI6, nil, kL, &eHjez)
+var slsZz = f("BudgetName", &ij542, nil, nil, ks, &elsZz)
+var syFJZ = s(&iyFJZ, &myFJZ, nil, kL, &eyFJZ)
+var sMZaG = f("member", &igG8S, &mgG8S, nil, kT, &eMZaG)
+var s5F5N = s(&i5F5N, &m5F5N, nil, kT, &e5F5N)
+var sSWVK = f("BudgetName", &ij542, nil, nil, ks, &eSWVK)
+var sHPqQ = f("BudgetType", &iiwlO, &miwlO, nil, ke, &eHPqQ)
+var svcO3 = f("CostFilters", &iuhNV, &muhNV, nil, kM, &evcO3)
+var sygXe = f("CostTypes", &ivDqi, &mvDqi, nil, kT, &eygXe)
+var so8p9 = f("TimeUnit", &iCt3N, &mCt3N, nil, ke, &eo8p9)
+var sJ8Ds = f("BillingViewArn", &iyscH, nil, nil, ks, &eJ8Ds)
+var sZ6u7 = f("BudgetedAndActualAmountsList", &iNMgA, &mNMgA, nil, kL, &eZ6u7)
+var s9ZO0 = f("FilterExpression", &iG1QZ, &mG1QZ, nil, kT, &e9ZO0)
+var srvVG = f("Metrics", &iPvNS, &mPvNS, nil, kL, &ervVG)
+var sDhXd = s(&iDhXd, &mDhXd, nil, kL, &eDhXd)
+var s69Fq = f("member", &is26z, &ms26z, nil, kT, &e69Fq)
+var siwlO = s(&iiwlO, &miwlO, nil, ke, &eiwlO)
+var s6LiC = f("Usage", &pUnit, nil, nil, kT, &e6LiC)
+var sY7Do = f("Cost", &pUnit, nil, nil, kT, &eY7Do)
+var sRwpO = f("RIUtilization", &pUnit, nil, nil, kT, &eRwpO)
+var siNMj = f("RICoverage", &pUnit, nil, nil, kT, &eiNMj)
+var sYrVd = f("SPUtilization", &pUnit, nil, nil, kT, &eYrVd)
+var sEvgg = f("SPCoverage", &pUnit, nil, nil, kT, &eEvgg)
+var sHpqt = s(&iHpqt, &mHpqt, nil, kT, &eHpqt)
+var s3IfC = f("ActualSpend", &iUCRX, &mUCRX, nil, kT, &e3IfC)
+var s7zBt = f("ForecastedSpend", &iUCRX, &mUCRX, nil, kT, &e7zBt)
+var sbUk0 = s(&ibUk0, &mbUk0, nil, ke, &ebUk0)
+var sWMIJ = f("GREATER_THAN", &pUnit, nil, nil, kT, &eWMIJ)
+var swygN = f("LESS_THAN", &pUnit, nil, nil, kT, &ewygN)
+var sSZVJ = f("EQUAL_TO", &pUnit, nil, nil, kT, &eSZVJ)
+var s0dOL = s(&i0dOL, nil, nil, ks, &e0dOL)
+var swCWJ = s(&iwCWJ, &mwCWJ, nil, kT, &ewCWJ)
+var smp5M = f("Key", &i0dOL, nil, nil, ks, &emp5M)
+var sxra8 = f("Values", &iWvtT, &mWvtT, nil, kL, &exra8)
+var sOLqi = f("MatchOptions", &ivdOE, &mvdOE, nil, kL, &eOLqi)
+var suhNV = s(&iuhNV, &muhNV, nil, kM, &euhNV)
+var sknZR = f("key", &iLQh6, nil, nil, ks, &eknZR)
+var sfggK = f("value", &irYsG, &mrYsG, nil, kL, &efggK)
+var svDqi = s(&ivDqi, &mvDqi, nil, kT, &evDqi)
+var scTnZ = f("IncludeTax", &iZMQT, nil, nil, kz, &ecTnZ)
+var sc2te = f("IncludeSubscription", &iZMQT, nil, nil, kz, &ec2te)
+var suyx2 = f("UseBlended", &iZMQT, nil, nil, kz, &euyx2)
+var svfBY = f("IncludeRefund", &iZMQT, nil, nil, kz, &evfBY)
+var sn1Al = f("IncludeCredit", &iZMQT, nil, nil, kz, &en1Al)
+var sDNuI = f("IncludeUpfront", &iZMQT, nil, nil, kz, &eDNuI)
+var sYeu5 = f("IncludeRecurring", &iZMQT, nil, nil, kz, &eYeu5)
+var srStN = f("IncludeOtherSubscription", &iZMQT, nil, nil, kz, &erStN)
+var s2f44 = f("IncludeSupport", &iZMQT, nil, nil, kz, &e2f44)
+var sbLU4 = f("IncludeDiscount", &iZMQT, nil, nil, kz, &ebLU4)
+var sydT9 = f("UseAmortized", &iZMQT, nil, nil, kz, &eydT9)
+var scXLl = s(&icXLl, &mcXLl, &t3, kT, &ecXLl)
+var sLWBC = f("Message", &ilIeI, nil, nil, ks, &eLWBC)
+var sHrpK = s(&iHrpK, &mHrpK, nil, kT, &eHrpK)
+var sgiQd = f("IamActionDefinition", &iEX79, &mEX79, nil, kT, &egiQd)
+var syzYB = f("ScpActionDefinition", &ii0OH, &mi0OH, nil, kT, &eyzYB)
+var s1uCr = f("SsmActionDefinition", &iPVsJ, &mPVsJ, nil, kT, &e1uCr)
+var sAv9n = f("BlockServiceActionDefinition", &imKTN, &mmKTN, nil, kT, &eAv9n)
+var sDAGq = s(&iDAGq, &mDAGq, nil, ke, &eDAGq)
+var stby6 = f("AZ", &pUnit, nil, nil, kT, &etby6)
+var sQKbs = f("INSTANCE_TYPE", &pUnit, nil, nil, kT, &eQKbs)
+var s37TU = f("LINKED_ACCOUNT", &pUnit, nil, nil, kT, &e37TU)
+var s0Pl3 = f("LINKED_ACCOUNT_NAME", &pUnit, nil, nil, kT, &e0Pl3)
+var sauOX = f("OPERATION", &pUnit, nil, nil, kT, &eauOX)
+var s4Vpx = f("PURCHASE_TYPE", &pUnit, nil, nil, kT, &e4Vpx)
+var sx5mv = f("REGION", &pUnit, nil, nil, kT, &ex5mv)
+var sRzqU = f("IDENTITY_CENTER_USER", &pUnit, nil, nil, kT, &eRzqU)
+var sh2Ii = f("IDENTITY_CENTER_GROUP", &pUnit, nil, nil, kT, &eh2Ii)
+var sdNqw = f("IAM_PRINCIPAL", &pUnit, nil, nil, kT, &edNqw)
+var sWfQv = f("SERVICE", &pUnit, nil, nil, kT, &eWfQv)
+var s6CPZ = f("SERVICE_CODE", &pUnit, nil, nil, kT, &e6CPZ)
+var sY6Gu = f("USAGE_TYPE", &pUnit, nil, nil, kT, &eY6Gu)
+var sn9Rl = f("USAGE_TYPE_GROUP", &pUnit, nil, nil, kT, &en9Rl)
+var sSVeV = f("RECORD_TYPE", &pUnit, nil, nil, kT, &eSVeV)
+var sp6PD = f("OPERATING_SYSTEM", &pUnit, nil, nil, kT, &ep6PD)
+var sQcKF = f("TENANCY", &pUnit, nil, nil, kT, &eQcKF)
+var sCKDm = f("SCOPE", &pUnit, nil, nil, kT, &eCKDm)
+var sVzzA = f("PLATFORM", &pUnit, nil, nil, kT, &eVzzA)
+var saMIz = f("SUBSCRIPTION_ID", &pUnit, nil, nil, kT, &eaMIz)
+var sxAjl = f("LEGAL_ENTITY_NAME", &pUnit, nil, nil, kT, &exAjl)
+var sBPeE = f("INVOICING_ENTITY", &pUnit, nil, nil, kT, &eBPeE)
+var ssJ3d = f("DEPLOYMENT_OPTION", &pUnit, nil, nil, kT, &esJ3d)
+var sL2mc = f("DATABASE_ENGINE", &pUnit, nil, nil, kT, &eL2mc)
+var shPKd = f("CACHE_ENGINE", &pUnit, nil, nil, kT, &ehPKd)
+var sZ5nu = f("INSTANCE_TYPE_FAMILY", &pUnit, nil, nil, kT, &eZ5nu)
+var szKMJ = f("BILLING_ENTITY", &pUnit, nil, nil, kT, &ezKMJ)
+var sHPel = f("RESERVATION_ID", &pUnit, nil, nil, kT, &eHPel)
+var sF5z6 = f("RESOURCE_ID", &pUnit, nil, nil, kT, &eF5z6)
+var s89OF = f("RIGHTSIZING_TYPE", &pUnit, nil, nil, kT, &e89OF)
+var sf2bh = f("SAVINGS_PLANS_TYPE", &pUnit, nil, nil, kT, &ef2bh)
+var s4J37 = f("SAVINGS_PLAN_ARN", &pUnit, nil, nil, kT, &e4J37)
+var sEnAu = f("PAYMENT_OPTION", &pUnit, nil, nil, kT, &eEnAu)
+var sWrLn = f("RESERVATION_MODIFIED", &pUnit, nil, nil, kT, &eWrLn)
+var snRON = f("TAG_KEY", &pUnit, nil, nil, kT, &enRON)
+var sgq2C = f("COST_CATEGORY_NAME", &pUnit, nil, nil, kT, &egq2C)
+var sFPtP = s(&iFPtP, nil, nil, ks, &eFPtP)
+var srYsG = s(&irYsG, &mrYsG, nil, kL, &erYsG)
+var sQVDW = f("member", &iFPtP, nil, nil, ks, &eQVDW)
+var se7Hi = s(&ie7Hi, &me7Hi, &t4, kT, &ee7Hi)
+var s8sdx = f("Message", &ilIeI, nil, nil, ks, &e8sdx)
+var slIeI = s(&ilIeI, nil, nil, ks, &elIeI)
+var sTc7z = s(&iTc7z, &mTc7z, nil, ke, &eTc7z)
+var sH37R = f("System", &pUnit, nil, nil, kT, &eH37R)
+var sMXzt = f("CreateAction", &pUnit, nil, nil, kT, &eMXzt)
+var swnKn = f("DeleteAction", &pUnit, nil, nil, kT, &ewnKn)
+var sGHXs = f("UpdateAction", &pUnit, nil, nil, kT, &eGHXs)
+var sZLin = f("ExecuteAction", &pUnit, nil, nil, kT, &eZLin)
+var sqfhB = s(&iqfhB, &mqfhB, nil, ke, &eqfhB)
+var sjxn1 = f("ApproveBudgetAction", &pUnit, nil, nil, kT, &ejxn1)
+var sQO1f = f("RetryBudgetAction", &pUnit, nil, nil, kT, &eQO1f)
+var sFQGc = f("ReverseBudgetAction", &pUnit, nil, nil, kT, &eFQGc)
+var s3NOG = f("ResetBudgetAction", &pUnit, nil, nil, kT, &e3NOG)
+var smSwd = s(&imSwd, &mmSwd, &t2, kT, &emSwd)
+var sa7AM = f("Message", &ilIeI, nil, nil, ks, &ea7AM)
+var sG1QZ = s(&iG1QZ, &mG1QZ, nil, kT, &eG1QZ)
+var sr9Ye = f("Or", &ijoxt, &mjoxt, nil, kL, &er9Ye)
+var sLHzI = f("And", &ijoxt, &mjoxt, nil, kL, &eLHzI)
+var sblJy = f("Not", &iG1QZ, nil, nil, kT, &eblJy)
+var sTOpf = f("Dimensions", &izi5W, &mzi5W, nil, kT, &eTOpf)
+var sHN9m = f("IdentityCenterAttributes", &id36X, &md36X, nil, kT, &eHN9m)
+var saix9 = f("Tags", &ioot1, &moot1, nil, kT, &eaix9)
+var s64nL = f("CostCategories", &iwCWJ, &mwCWJ, nil, kT, &e64nL)
+var sKXxo = f("ProductAttributes", &iKo7u, &mKo7u, nil, kT, &eKXxo)
+var szi5W = s(&izi5W, &mzi5W, nil, kT, &ezi5W)
+var sxnHC = f("Key", &iDAGq, &mDAGq, nil, ke, &exnHC)
+var sOn3s = f("Values", &iWvtT, &mWvtT, nil, kL, &eOn3s)
+var s0Q9R = f("MatchOptions", &ivdOE, &mvdOE, nil, kL, &e0Q9R)
+var sjoxt = s(&ijoxt, &mjoxt, nil, kL, &ejoxt)
+var sPClt = f("member", &iG1QZ, nil, nil, kT, &ePClt)
+var sLQh6 = s(&iLQh6, nil, nil, ks, &eLQh6)
+var sH9xs = s(&iH9xs, nil, nil, kt, &eH9xs)
+var sYQps = s(&iYQps, nil, nil, ks, &eYQps)
+var sb71F = s(&ib71F, &mb71F, nil, kT, &eb71F)
+var swAJ9 = f("Type", &ijtsf, &mjtsf, nil, ke, &ewAJ9)
+var sADfG = f("Key", &i0cK4, nil, nil, ks, &eADfG)
+var sLw2t = s(&iLw2t, &mLw2t, nil, kL, &eLw2t)
+var sH9Wq = f("member", &ib71F, &mb71F, nil, kT, &eH9Wq)
+var sAnFy = s(&iAnFy, &mAnFy, nil, kL, &eAnFy)
+var syUGr = f("member", &iYQps, nil, nil, ks, &eyUGr)
+var sHff5 = s(&iHff5, &mHff5, nil, kT, &eHff5)
+var s1Lxd = f("Status", &iuowt, &muowt, nil, ke, &e1Lxd)
+var srChy = f("StatusReason", &isfVK, &msfVK, nil, ke, &erChy)
+var sQzei = f("LastUpdatedTime", &iH9xs, nil, nil, kt, &eQzei)
+var ssfVK = s(&isfVK, &msfVK, nil, ke, &esfVK)
+var srvvD = f("BILLING_VIEW_NO_ACCESS", &pUnit, nil, nil, kT, &ervvD)
+var ss1Fv = f("BILLING_VIEW_UNHEALTHY", &pUnit, nil, nil, kT, &es1Fv)
+var seNwU = f("FILTER_INVALID", &pUnit, nil, nil, kT, &eeNwU)
+var ststL = f("MULTI_YEAR_HISTORICAL_DATA_DISABLED", &pUnit, nil, nil, kT, &etstL)
+var syYbv = f("IDENTITY_CENTER_PREFERENCE_CHANGED", &pUnit, nil, nil, kT, &eyYbv)
+var suowt = s(&iuowt, &muowt, nil, ke, &euowt)
+var s2AaX = f("HEALTHY", &pUnit, nil, nil, kT, &e2AaX)
+var sKzpf = f("UNHEALTHY", &pUnit, nil, nil, kT, &eKzpf)
+var sHhuh = s(&iHhuh, &mHhuh, nil, kT, &eHhuh)
+var sQkOd = f("BudgetAdjustmentPeriod", &iVGdC, nil, nil, ki, &eQkOd)
+var sKUFv = f("LookBackAvailablePeriods", &iVGdC, nil, nil, ki, &eKUFv)
+var sEX79 = s(&iEX79, &mEX79, nil, kT, &eEX79)
+var sa35X = f("PolicyArn", &iE8uE, nil, nil, ks, &ea35X)
+var sQnEn = f("Roles", &iDnbX, &mDnbX, nil, kL, &eQnEn)
+var srN9r = f("Groups", &iAnFy, &mAnFy, nil, kL, &erN9r)
+var ssOED = f("Users", &iTjwB, &mTjwB, nil, kL, &esOED)
+var sTyhg = s(&iTyhg, &mTyhg, nil, ke, &eTyhg)
+var szVgs = f("ORGANIZATION", &pUnit, nil, nil, kT, &ezVgs)
+var sa8oy = f("DIVISION", &pUnit, nil, nil, kT, &ea8oy)
+var s6PEf = f("DEPARTMENT", &pUnit, nil, nil, kT, &e6PEf)
+var s235w = f("COSTCENTER", &pUnit, nil, nil, kT, &e235w)
+var s9y7U = s(&i9y7U, nil, &t5, ks, &e9y7U)
+var sZTHA = s(&iZTHA, &mZTHA, &t5, kL, &eZTHA)
+var sgsYt = f("member", &i9y7U, nil, &t6, ks, &egsYt)
+var sd36X = s(&id36X, &md36X, nil, kT, &ed36X)
+var sDSqc = f("Key", &iTyhg, &mTyhg, nil, ke, &eDSqc)
+var s12R4 = f("Values", &iZTHA, &mZTHA, &t6, kL, &e12R4)
+var s7sJz = f("MatchOptions", &ivdOE, &mvdOE, nil, kL, &e7sJz)
+var sYDAb = s(&iYDAb, nil, nil, ki, &eYDAb)
+var sIBhK = s(&iIBhK, nil, nil, ks, &eIBhK)
+var sKO98 = s(&iKO98, &mKO98, nil, kL, &eKO98)
+var sMGOT = f("member", &iIBhK, nil, nil, ks, &eMGOT)
+var sTIPd = s(&iTIPd, &mTIPd, &t7, kT, &eTIPd)
+var s0o43 = f("Message", &ilIeI, nil, nil, ks, &e0o43)
+var s5b4x = s(&i5b4x, &m5b4x, &t2, kT, &e5b4x)
+var sWWNk = f("Message", &ilIeI, nil, nil, ks, &eWWNk)
+var sYGNY = s(&iYGNY, &mYGNY, &t2, kT, &eYGNY)
+var slPnG = f("Message", &ilIeI, nil, nil, ks, &elPnG)
+var scIC5 = s(&icIC5, &mcIC5, nil, ke, &ecIC5)
+var sqh4i = f("WITHIN_LIMIT", &pUnit, nil, nil, kT, &eqh4i)
+var sAmTG = f("LIMIT_REACHED", &pUnit, nil, nil, kT, &eAmTG)
+var siPEs = s(&iiPEs, &miPEs, nil, ke, &eiPEs)
+var snk9B = f("EQUALS", &pUnit, nil, nil, kT, &enk9B)
+var sgzs8 = f("ABSENT", &pUnit, nil, nil, kT, &egzs8)
+var s302z = f("STARTS_WITH", &pUnit, nil, nil, kT, &e302z)
+var sFwVH = f("ENDS_WITH", &pUnit, nil, nil, kT, &eFwVH)
+var stvCT = f("CONTAINS", &pUnit, nil, nil, kT, &etvCT)
+var sO1t0 = f("GREATER_THAN_OR_EQUAL", &pUnit, nil, nil, kT, &eO1t0)
+var sdW6p = f("CASE_SENSITIVE", &pUnit, nil, nil, kT, &edW6p)
+var smiEY = f("CASE_INSENSITIVE", &pUnit, nil, nil, kT, &emiEY)
+var svdOE = s(&ivdOE, &mvdOE, nil, kL, &evdOE)
+var s5J43 = f("member", &iiPEs, &miPEs, nil, ke, &e5J43)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sulrj = s(&iulrj, nil, nil, ki, &eulrj)
+var slgsm = s(&ilgsm, nil, nil, ki, &elgsm)
+var s2AH4 = s(&i2AH4, &m2AH4, nil, ke, &e2AH4)
+var sYOpy = f("BLENDED_COST", &pUnit, nil, nil, kT, &eYOpy)
+var sI5uq = f("UNBLENDED_COST", &pUnit, nil, nil, kT, &eI5uq)
+var sSvjK = f("AMORTIZED_COST", &pUnit, nil, nil, kT, &eSvjK)
+var sj7ga = f("NET_UNBLENDED_COST", &pUnit, nil, nil, kT, &ej7ga)
+var ssbSu = f("NET_AMORTIZED_COST", &pUnit, nil, nil, kT, &esbSu)
+var sjiaS = f("USAGE_QUANTITY", &pUnit, nil, nil, kT, &ejiaS)
+var s9ozT = f("NORMALIZED_USAGE_AMOUNT", &pUnit, nil, nil, kT, &e9ozT)
+var sfUP6 = f("HOURS", &pUnit, nil, nil, kT, &efUP6)
+var sWnay = f("PUBLIC_ON_DEMAND_COST", &pUnit, nil, nil, kT, &eWnay)
+var sX3aT = f("ESTIMATED_CONTRACTED_COST", &pUnit, nil, nil, kT, &eX3aT)
+var sPvNS = s(&iPvNS, &mPvNS, nil, kL, &ePvNS)
+var sV5P9 = f("member", &i2AH4, &m2AH4, nil, ke, &eV5P9)
+var sNG6O = s(&iNG6O, &mNG6O, nil, kL, &eNG6O)
+var sFkUY = f("member", &i2AH4, &m2AH4, nil, ke, &eFkUY)
+var soXX2 = s(&ioXX2, &moXX2, &t8, kT, &eoXX2)
+var sXmQ2 = f("Message", &ilIeI, nil, nil, ks, &eXmQ2)
+var sauXq = s(&iauXq, &mauXq, nil, kT, &eauXq)
+var sxrd2 = f("NotificationType", &iLGyN, &mLGyN, nil, ke, &exrd2)
+var sE28W = f("ComparisonOperator", &ibUk0, &mbUk0, nil, ke, &eE28W)
+var sZKr9 = f("Threshold", &iY4ee, nil, nil, kx, &eZKr9)
+var svwub = f("ThresholdType", &izalp, &mzalp, nil, ke, &evwub)
+var szlo8 = f("NotificationState", &ia6bv, &ma6bv, nil, ke, &ezlo8)
+var sG1SL = f("InAlarmCount", &iYDAb, nil, nil, ki, &eG1SL)
+var sWAI6 = s(&iWAI6, &mWAI6, nil, kL, &eWAI6)
+var sABU1 = f("member", &iauXq, &mauXq, nil, kT, &eABU1)
+var sa6bv = s(&ia6bv, &ma6bv, nil, ke, &ea6bv)
+var s3flk = f("OK", &pUnit, nil, nil, kT, &e3flk)
+var shtdm = f("ALARM", &pUnit, nil, nil, kT, &ehtdm)
+var sY4ee = s(&iY4ee, nil, nil, kx, &eY4ee)
+var sLGyN = s(&iLGyN, &mLGyN, nil, ke, &eLGyN)
+var skqlV = f("ACTUAL", &pUnit, nil, nil, kT, &ekqlV)
+var sjrdE = f("FORECASTED", &pUnit, nil, nil, kT, &ejrdE)
+var sIDM8 = s(&iIDM8, &mIDM8, nil, kT, &eIDM8)
+var sH6eq = f("Notification", &iauXq, &mauXq, nil, kT, &eH6eq)
+var sjypf = f("Subscribers", &iCY49, &mCY49, nil, kL, &ejypf)
+var sMl5j = s(&iMl5j, &mMl5j, nil, kL, &eMl5j)
+var s4F6z = f("member", &iIDM8, &mIDM8, nil, kT, &e4F6z)
+var sZMQT = s(&iZMQT, nil, nil, kz, &eZMQT)
+var s0KpT = s(&i0KpT, nil, nil, ks, &e0KpT)
+var sv02A = s(&iv02A, &mv02A, nil, kT, &ev02A)
+var sPMCN = f("BudgetName", &ij542, nil, nil, ks, &ePMCN)
+var sn3EI = f("BudgetLimit", &iUCRX, &mUCRX, nil, kT, &en3EI)
+var sAg27 = f("TimePeriod", &i3ku2, &m3ku2, nil, kT, &eAg27)
+var siUrw = f("Spend", &iUCRX, &mUCRX, nil, kT, &eiUrw)
+var snBph = f("LimitStatus", &icIC5, &mcIC5, nil, ke, &enBph)
+var sazeT = f("LastUsageTime", &iH9xs, nil, nil, kt, &eazeT)
+var s6fQ2 = f("BudgetLimitDimensions", &iLB2d, &mLB2d, nil, kL, &e6fQ2)
+var sCF5P = f("LastUpdatedTime", &iH9xs, nil, nil, kt, &eCF5P)
+var sx1Sm = f("Keys", &isaQy, &msaQy, &t6, kL, &ex1Sm)
+var shKkY = s(&ihKkY, &mhKkY, nil, kL, &ehKkY)
+var s8VAw = f("member", &iv02A, &mv02A, nil, kT, &e8VAw)
+var sBHNR = s(&iBHNR, &mBHNR, nil, kM, &eBHNR)
+var sHNRl = f("key", &iLQh6, nil, nil, ks, &eHNRl)
+var sqRu0 = f("value", &iUCRX, &mUCRX, nil, kT, &eqRu0)
+var sE8uE = s(&iE8uE, nil, nil, ks, &eE8uE)
+var sIkLb = s(&iIkLb, nil, nil, ks, &eIkLb)
+var scgPu = s(&icgPu, nil, nil, ks, &ecgPu)
+var sKo7u = s(&iKo7u, &mKo7u, nil, kT, &eKo7u)
+var swghB = f("Key", &icgPu, nil, nil, ks, &ewghB)
+var s59yH = f("Values", &iWvtT, &mWvtT, nil, kL, &e59yH)
+var sMThX = f("MatchOptions", &ivdOE, &mvdOE, nil, kL, &eMThX)
+var ssvEb = s(&isvEb, nil, nil, ks, &esvEb)
+var sVmIC = s(&iVmIC, &mVmIC, &t9, kT, &eVmIC)
+var si0AD = f("Message", &ilIeI, nil, nil, ks, &ei0AD)
+var sNQTa = s(&iNQTa, &mNQTa, nil, kT, &eNQTa)
+var szEVj = f("Key", &ixzWH, nil, nil, ks, &ezEVj)
+var sGXvi = f("Value", &irQWS, nil, nil, ks, &eGXvi)
+var sxzWH = s(&ixzWH, nil, nil, ks, &exzWH)
+var s48pr = s(&i48pr, &m48pr, nil, kL, &e48pr)
+var sMfZI = f("member", &ixzWH, nil, nil, ks, &eMfZI)
+var s4ga3 = s(&i4ga3, &m4ga3, nil, kL, &e4ga3)
+var sJsNj = f("member", &iNQTa, &mNQTa, nil, kT, &eJsNj)
+var srQWS = s(&irQWS, nil, nil, ks, &erQWS)
+var sNK8M = s(&iNK8M, nil, nil, ks, &eNK8M)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var sDnbX = s(&iDnbX, &mDnbX, nil, kL, &eDnbX)
+var sGc9P = f("member", &iNK8M, nil, nil, ks, &eGc9P)
+var si0OH = s(&ii0OH, &mi0OH, nil, kT, &ei0OH)
+var se4Tn = f("PolicyId", &iIkLb, nil, nil, ks, &ee4Tn)
+var sRLWK = f("TargetIds", &iRTQR, &mRTQR, nil, kL, &eRLWK)
+var s0a0b = s(&i0a0b, &m0a0b, &t10, kT, &e0a0b)
+var sCqnO = f("Message", &ilIeI, nil, nil, ks, &eCqnO)
+var sUCRX = s(&iUCRX, &mUCRX, nil, kT, &eUCRX)
+var sk4Vv = f("Amount", &i0KpT, nil, nil, ks, &ek4Vv)
+var s7yZM = f("Unit", &iknKt, nil, nil, ks, &e7yZM)
+var sMLKE = s(&iMLKE, &mMLKE, nil, ke, &eMLKE)
+var sBzQK = f("IDENTITY_CENTER_USER", &pUnit, nil, nil, kT, &eBzQK)
+var sNDlS = f("IAM_PRINCIPAL", &pUnit, nil, nil, kT, &eNDlS)
+var sGGlc = s(&iGGlc, &mGGlc, nil, kL, &eGGlc)
+var s7kOH = f("member", &iMLKE, &mMLKE, nil, ke, &e7kOH)
+var sZCdV = s(&iZCdV, &mZCdV, nil, kT, &eZCdV)
+var saud8 = f("Keys", &isaQy, &msaQy, &t6, kL, &eaud8)
+var sathv = f("Spend", &iUCRX, &mUCRX, nil, kT, &eathv)
+var shMVW = f("LimitStatus", &icIC5, &mcIC5, nil, ke, &ehMVW)
+var sAj37 = f("LastUsageTime", &iH9xs, nil, nil, kt, &eAj37)
+var sHVf1 = s(&iHVf1, nil, &t5, ks, &eHVf1)
+var ssaQy = s(&isaQy, &msaQy, &t5, kL, &esaQy)
+var s3BAl = f("member", &iHVf1, nil, &t6, ks, &e3BAl)
+var svD6V = s(&ivD6V, &mvD6V, nil, kL, &evD6V)
+var swanW = f("member", &iZCdV, &mZCdV, nil, kT, &ewanW)
+var srpB6 = s(&irpB6, nil, &t5, ks, &erpB6)
+var sUzcf = s(&iUzcf, &mUzcf, nil, kT, &eUzcf)
+var sFWGi = f("Type", &iZt5q, &mZt5q, nil, ke, &eFWGi)
+var sPk0j = f("Id", &iyELH, nil, &t6, ks, &ePk0j)
+var sWTbF = s(&iWTbF, nil, nil, ki, &eWTbF)
+var syELH = s(&iyELH, nil, &t5, ks, &eyELH)
+var sZt5q = s(&iZt5q, &mZt5q, nil, ke, &eZt5q)
+var sm9zQ = f("IDENTITY_CENTER_USER", &pUnit, nil, nil, kT, &em9zQ)
+var suNhZ = f("IAM_PRINCIPAL", &pUnit, nil, nil, kT, &euNhZ)
+var snT9g = s(&inT9g, &mnT9g, nil, kT, &enT9g)
+var sbBTT = f("PrincipalsWithSpend", &iWTbF, nil, nil, ki, &ebBTT)
+var sVwF0 = f("LimitsReached", &iWTbF, nil, nil, ki, &eVwF0)
+var sWRKm = f("TotalSpend", &iUCRX, &mUCRX, nil, kT, &eWRKm)
+var svtwF = f("LastUpdatedTime", &iH9xs, nil, nil, kt, &evtwF)
+var sPVsJ = s(&iPVsJ, &mPVsJ, nil, kT, &ePVsJ)
+var s9Jar = f("ActionSubType", &icuN4, &mcuN4, nil, ke, &e9Jar)
+var s8h9f = f("Region", &isvEb, nil, nil, ks, &e8h9f)
+var sCGtA = f("InstanceIds", &iKO98, &mKO98, nil, kL, &eCGtA)
+var s68UM = s(&i68UM, &m68UM, nil, kT, &e68UM)
+var sDorF = f("SubscriptionType", &iYUkC, &mYUkC, nil, ke, &eDorF)
+var slBBp = f("Address", &i6WRH, nil, &t6, ks, &elBBp)
+var s6WRH = s(&i6WRH, nil, &t5, ks, &e6WRH)
+var sCY49 = s(&iCY49, &mCY49, nil, kL, &eCY49)
+var spBMR = f("member", &i68UM, &m68UM, nil, kT, &epBMR)
+var sYUkC = s(&iYUkC, &mYUkC, nil, ke, &eYUkC)
+var sRgYI = f("SNS", &pUnit, nil, nil, kT, &eRgYI)
+var sT70U = f("EMAIL", &pUnit, nil, nil, kT, &eT70U)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var soot1 = s(&ioot1, &moot1, nil, kT, &eoot1)
+var s4fzb = f("Key", &inU9A, nil, nil, ks, &e4fzb)
+var shGYo = f("Values", &iWvtT, &mWvtT, nil, kL, &ehGYo)
+var sSunS = f("MatchOptions", &ivdOE, &mvdOE, nil, kL, &eSunS)
+var sIs3n = s(&iIs3n, nil, nil, ks, &eIs3n)
+var sRTQR = s(&iRTQR, &mRTQR, nil, kL, &eRTQR)
+var sK6kG = f("member", &iIs3n, nil, nil, ks, &eK6kG)
+var szalp = s(&izalp, &mzalp, nil, ke, &ezalp)
+var snla7 = f("PERCENTAGE", &pUnit, nil, nil, kT, &enla7)
+var s5rMP = f("ABSOLUTE_VALUE", &pUnit, nil, nil, kT, &e5rMP)
+var sOkKV = s(&iOkKV, &mOkKV, &t2, kT, &eOkKV)
+var smGb8 = f("Message", &ilIeI, nil, nil, ks, &emGb8)
+var s3ku2 = s(&i3ku2, &m3ku2, nil, kT, &e3ku2)
+var smlO4 = f("Start", &iH9xs, nil, nil, kt, &emlO4)
+var sMxID = f("End", &iH9xs, nil, nil, kt, &eMxID)
+var sCt3N = s(&iCt3N, &mCt3N, nil, ke, &eCt3N)
+var sU7w7 = f("DAILY", &pUnit, nil, nil, kT, &eU7w7)
+var sxsLO = f("WEEKLY", &pUnit, nil, nil, kT, &exsLO)
+var sIbis = f("MONTHLY", &pUnit, nil, nil, kT, &eIbis)
+var sEvzE = f("QUARTERLY", &pUnit, nil, nil, kT, &eEvzE)
+var sH0Vu = f("ANNUALLY", &pUnit, nil, nil, kT, &eH0Vu)
+var sVoht = f("CUSTOM", &pUnit, nil, nil, kT, &eVoht)
+var sknKt = s(&iknKt, nil, nil, ks, &eknKt)
+var suvv6 = s(&iuvv6, nil, nil, ks, &euvv6)
+var sTjwB = s(&iTjwB, &mTjwB, nil, kL, &eTjwB)
+var seCTZ = f("member", &iuvv6, nil, nil, ks, &eeCTZ)
+var s6R8s = s(&i6R8s, nil, nil, ks, &e6R8s)
+var sWvtT = s(&iWvtT, &mWvtT, nil, kL, &eWvtT)
+var s6rpK = f("member", &i6R8s, nil, nil, ks, &e6rpK)
+var s83kF = s(&i83kF, &m83kF, nil, kT, &e83kF)
+var sCFYt = f("AccountId", &iB6R6, nil, nil, ks, &eCFYt)
+var ssYEr = f("BudgetName", &ij542, nil, nil, ks, &esYEr)
+var sr8U3 = f("NotificationType", &iLGyN, &mLGyN, nil, ke, &er8U3)
+var sMnIT = f("ActionType", &ii7lp, &mi7lp, nil, ke, &eMnIT)
+var sm4Ib = f("ActionThreshold", &ivgZa, &mvgZa, nil, kT, &em4Ib)
+var sHZj9 = f("Definition", &iHrpK, &mHrpK, nil, kT, &eHZj9)
+var sGRK0 = f("ExecutionRoleArn", &iRsV6, nil, nil, ks, &eGRK0)
+var slBhf = f("ApprovalModel", &iIkMR, &mIkMR, nil, ke, &elBhf)
+var svRbF = f("Subscribers", &iCY49, &mCY49, nil, kL, &evRbF)
+var s7U7W = f("ResourceTags", &i4ga3, &m4ga3, nil, kL, &e7U7W)
+var srAaI = s(&irAaI, &mrAaI, nil, kT, &erAaI)
+var sP075 = f("AccountId", &iB6R6, nil, nil, ks, &eP075)
+var slPXp = f("BudgetName", &ij542, nil, nil, ks, &elPXp)
+var s9fnD = f("ActionId", &iGcjd, nil, nil, ks, &e9fnD)
+var sF9qV = s(&iF9qV, &mF9qV, nil, kT, &eF9qV)
+var sbojL = f("AccountId", &iB6R6, nil, nil, ks, &ebojL)
+var sUAYD = f("Budget", &is26z, &ms26z, nil, kT, &eUAYD)
+var sdPNr = f("NotificationsWithSubscribers", &iMl5j, &mMl5j, nil, kL, &edPNr)
+var s6BQ9 = f("ResourceTags", &i4ga3, &m4ga3, nil, kL, &e6BQ9)
+var sKcGB = s(&iKcGB, nil, nil, kT, &eKcGB)
+var sTFyB = s(&iTFyB, &mTFyB, nil, kT, &eTFyB)
+var s3hch = f("AccountId", &iB6R6, nil, nil, ks, &e3hch)
+var sTcgQ = f("BudgetName", &ij542, nil, nil, ks, &eTcgQ)
+var sKFmo = f("Notification", &iauXq, &mauXq, nil, kT, &eKFmo)
+var srUsO = f("Subscribers", &iCY49, &mCY49, nil, kL, &erUsO)
+var sXWMd = s(&iXWMd, nil, nil, kT, &eXWMd)
+var ss8hu = s(&is8hu, &ms8hu, nil, kT, &es8hu)
+var s0Uhl = f("AccountId", &iB6R6, nil, nil, ks, &e0Uhl)
+var stCZQ = f("BudgetName", &ij542, nil, nil, ks, &etCZQ)
+var seB4U = f("Notification", &iauXq, &mauXq, nil, kT, &eeB4U)
+var sHzl3 = f("Subscriber", &i68UM, &m68UM, nil, kT, &eHzl3)
+var sYBH8 = s(&iYBH8, nil, nil, kT, &eYBH8)
+var sY0Tx = s(&iY0Tx, &mY0Tx, nil, kT, &eY0Tx)
+var sMdQ6 = f("AccountId", &iB6R6, nil, nil, ks, &eMdQ6)
+var su7dV = f("BudgetName", &ij542, nil, nil, ks, &eu7dV)
+var sRDvd = f("ActionId", &iGcjd, nil, nil, ks, &eRDvd)
+var sG6qH = s(&iG6qH, &mG6qH, nil, kT, &eG6qH)
+var s5Kh1 = f("AccountId", &iB6R6, nil, nil, ks, &e5Kh1)
+var s6M2U = f("BudgetName", &ij542, nil, nil, ks, &e6M2U)
+var sbmx8 = f("Action", &iwjkT, &mwjkT, nil, kT, &ebmx8)
+var srEtV = s(&irEtV, &mrEtV, nil, kT, &erEtV)
+var sEWzP = f("AccountId", &iB6R6, nil, nil, ks, &eEWzP)
+var sKdli = f("BudgetName", &ij542, nil, nil, ks, &eKdli)
+var sQfPV = s(&iQfPV, nil, nil, kT, &eQfPV)
+var sBBX4 = s(&iBBX4, &mBBX4, nil, kT, &eBBX4)
+var spq0W = f("AccountId", &iB6R6, nil, nil, ks, &epq0W)
+var soGDE = f("BudgetName", &ij542, nil, nil, ks, &eoGDE)
+var sV7o4 = f("Notification", &iauXq, &mauXq, nil, kT, &eV7o4)
+var salbz = s(&ialbz, nil, nil, kT, &ealbz)
+var sgxPB = s(&igxPB, &mgxPB, nil, kT, &egxPB)
+var sOYHr = f("AccountId", &iB6R6, nil, nil, ks, &eOYHr)
+var sMRNk = f("BudgetName", &ij542, nil, nil, ks, &eMRNk)
+var sMWQE = f("Notification", &iauXq, &mauXq, nil, kT, &eMWQE)
+var sxhl3 = f("Subscriber", &i68UM, &m68UM, nil, kT, &exhl3)
+var s54am = s(&i54am, nil, nil, kT, &e54am)
+var srmqT = s(&irmqT, &mrmqT, nil, kT, &ermqT)
+var sNV24 = f("AccountId", &iB6R6, nil, nil, ks, &eNV24)
+var snx0r = f("BudgetName", &ij542, nil, nil, ks, &enx0r)
+var sAx4k = f("ActionId", &iGcjd, nil, nil, ks, &eAx4k)
+var sFxb7 = f("TimePeriod", &i3ku2, &m3ku2, nil, kT, &eFxb7)
+var swUEZ = f("MaxResults", &iXYwW, nil, nil, ki, &ewUEZ)
+var sW5QR = f("NextToken", &iLQh6, nil, nil, ks, &eW5QR)
+var slzYC = s(&ilzYC, &mlzYC, nil, kT, &elzYC)
+var sCb21 = f("ActionHistories", &iAiuU, &mAiuU, nil, kL, &eCb21)
+var ss2h0 = f("NextToken", &iLQh6, nil, nil, ks, &es2h0)
+var s6m5j = s(&i6m5j, &m6m5j, nil, kT, &e6m5j)
+var sqiZJ = f("AccountId", &iB6R6, nil, nil, ks, &eqiZJ)
+var s9bVy = f("BudgetName", &ij542, nil, nil, ks, &e9bVy)
+var sLAo1 = f("ActionId", &iGcjd, nil, nil, ks, &eLAo1)
+var sMlNt = s(&iMlNt, &mMlNt, nil, kT, &eMlNt)
+var sd4A4 = f("AccountId", &iB6R6, nil, nil, ks, &ed4A4)
+var stGTz = f("BudgetName", &ij542, nil, nil, ks, &etGTz)
+var sY7VT = f("Action", &iwjkT, &mwjkT, nil, kT, &eY7VT)
+var slt9W = s(&ilt9W, &mlt9W, nil, kT, &elt9W)
+var s9svh = f("AccountId", &iB6R6, nil, nil, ks, &e9svh)
+var sALyv = f("MaxResults", &iXYwW, nil, nil, ki, &eALyv)
+var snLMy = f("NextToken", &iLQh6, nil, nil, ks, &enLMy)
+var sPpDq = f("Metrics", &iNG6O, &mNG6O, nil, kL, &ePpDq)
+var sLHwz = s(&iLHwz, &mLHwz, nil, kT, &eLHwz)
+var soWCl = f("Actions", &i8nBZ, &m8nBZ, nil, kL, &eoWCl)
+var sSXXS = f("NextToken", &iLQh6, nil, nil, ks, &eSXXS)
+var snvvs = s(&invvs, &mnvvs, nil, kT, &envvs)
+var sFeVI = f("AccountId", &iB6R6, nil, nil, ks, &eFeVI)
+var s54Jr = f("BudgetName", &ij542, nil, nil, ks, &e54Jr)
+var sr34a = f("MaxResults", &iXYwW, nil, nil, ki, &er34a)
+var s63Tn = f("NextToken", &iLQh6, nil, nil, ks, &e63Tn)
+var s7h6c = s(&i7h6c, &m7h6c, nil, kT, &e7h6c)
+var sF0bG = f("Actions", &i8nBZ, &m8nBZ, nil, kL, &eF0bG)
+var sf9Cr = f("NextToken", &iLQh6, nil, nil, ks, &ef9Cr)
+var s8HYn = s(&i8HYn, &m8HYn, nil, kT, &e8HYn)
+var sSDjO = f("AccountId", &iB6R6, nil, nil, ks, &eSDjO)
+var sjuop = f("BudgetName", &ij542, nil, nil, ks, &ejuop)
+var shtH5 = f("ShowFilterExpression", &iZMQT, nil, nil, kz, &ehtH5)
+var s3PKS = s(&i3PKS, &m3PKS, nil, kT, &e3PKS)
+var sPmge = f("AccountId", &iB6R6, nil, nil, ks, &ePmge)
+var sCLtE = f("MaxResults", &iulrj, nil, nil, ki, &eCLtE)
+var sxP46 = f("NextToken", &iLQh6, nil, nil, ks, &exP46)
+var sntGT = f("Metrics", &iNG6O, &mNG6O, nil, kL, &entGT)
+var sgDlj = s(&igDlj, &mgDlj, nil, kT, &egDlj)
+var sxTKc = f("BudgetNotificationsForAccount", &iyFJZ, &myFJZ, nil, kL, &exTKc)
+var sQSdR = f("NextToken", &iLQh6, nil, nil, ks, &eQSdR)
+var sq3lS = s(&iq3lS, &mq3lS, nil, kT, &eq3lS)
+var saYMd = f("Budget", &is26z, &ms26z, nil, kT, &eaYMd)
+var svyps = s(&ivyps, &mvyps, nil, kT, &evyps)
+var swOgY = f("AccountId", &iB6R6, nil, nil, ks, &ewOgY)
+var sUFYA = f("BudgetName", &ij542, nil, nil, ks, &eUFYA)
+var sNZVl = f("TimePeriod", &i3ku2, &m3ku2, nil, kT, &eNZVl)
+var sCfea = f("MaxResults", &iXYwW, nil, nil, ki, &eCfea)
+var sCkMl = f("NextToken", &iLQh6, nil, nil, ks, &eCkMl)
+var snrWk = s(&inrWk, &mnrWk, nil, kT, &enrWk)
+var sjTJl = f("BudgetPerformanceHistory", &i5F5N, &m5F5N, nil, kT, &ejTJl)
+var sncOs = f("NextToken", &iLQh6, nil, nil, ks, &encOs)
+var sjrz1 = s(&ijrz1, &mjrz1, nil, kT, &ejrz1)
+var sxuNW = f("AccountId", &iB6R6, nil, nil, ks, &exuNW)
+var sErtd = f("MaxResults", &ilgsm, nil, nil, ki, &eErtd)
+var sFS4m = f("NextToken", &iLQh6, nil, nil, ks, &eFS4m)
+var snTPs = f("ShowFilterExpression", &iZMQT, nil, nil, kz, &enTPs)
+var s9ZV9 = f("Metrics", &iNG6O, &mNG6O, nil, kL, &e9ZV9)
+var sHdXI = s(&iHdXI, &mHdXI, nil, kT, &eHdXI)
+var sdU0B = f("Budgets", &iDhXd, &mDhXd, nil, kL, &edU0B)
+var srTjW = f("NextToken", &iLQh6, nil, nil, ks, &erTjW)
+var s0dIa = s(&i0dIa, &m0dIa, nil, kT, &e0dIa)
+var sUm09 = f("AccountId", &iB6R6, nil, nil, ks, &eUm09)
+var swImP = f("Principal", &iUzcf, &mUzcf, nil, kT, &ewImP)
+var skccY = f("MaxResults", &ilgsm, nil, nil, ki, &ekccY)
+var stCqa = f("NextToken", &irpB6, nil, &t6, ks, &etCqa)
+var sBzqq = s(&iBzqq, &mBzqq, nil, kT, &eBzqq)
+var sOoUU = f("SpendByBudget", &ihKkY, &mhKkY, nil, kL, &eOoUU)
+var sBnI4 = f("NextToken", &irpB6, nil, &t6, ks, &eBnI4)
+var sVmSi = s(&iVmSi, &mVmSi, nil, kT, &eVmSi)
+var sJk08 = f("AccountId", &iB6R6, nil, nil, ks, &eJk08)
+var sl9HH = f("BudgetName", &ij542, nil, nil, ks, &el9HH)
+var sI737 = f("GroupBy", &iLw2t, &mLw2t, nil, kL, &eI737)
+var ski3D = f("FilterExpression", &iG1QZ, &mG1QZ, nil, kT, &eki3D)
+var sXWuo = f("MaxResults", &ilgsm, nil, nil, ki, &eXWuo)
+var sUmMf = f("NextToken", &irpB6, nil, &t6, ks, &eUmMf)
+var sZJHF = s(&iZJHF, &mZJHF, nil, kT, &eZJHF)
+var sUj9B = f("BudgetLimit", &iUCRX, &mUCRX, nil, kT, &eUj9B)
+var sBwQ5 = f("BudgetLimitDimensions", &iLB2d, &mLB2d, nil, kL, &eBwQ5)
+var s0I8S = f("GroupDefinitions", &iLw2t, &mLw2t, nil, kL, &e0I8S)
+var sZxGe = f("SpendByGroup", &ivD6V, &mvD6V, nil, kL, &eZxGe)
+var s9UjS = f("TimePeriod", &i3ku2, &m3ku2, nil, kT, &e9UjS)
+var sKvpo = f("LastUpdatedTime", &iH9xs, nil, nil, kt, &eKvpo)
+var sQXu4 = f("NextToken", &irpB6, nil, &t6, ks, &eQXu4)
+var sc3qB = s(&ic3qB, &mc3qB, nil, kT, &ec3qB)
+var sLUoS = f("AccountId", &iB6R6, nil, nil, ks, &eLUoS)
+var sWmzZ = f("BudgetName", &ij542, nil, nil, ks, &eWmzZ)
+var sgrgX = f("MaxResults", &iXYwW, nil, nil, ki, &egrgX)
+var sSCqT = f("NextToken", &iLQh6, nil, nil, ks, &eSCqT)
+var srSYr = s(&irSYr, &mrSYr, nil, kT, &erSYr)
+var sRlWR = f("Notifications", &iWAI6, &mWAI6, nil, kL, &eRlWR)
+var sbyfh = f("NextToken", &iLQh6, nil, nil, ks, &ebyfh)
+var sgLiR = s(&igLiR, &mgLiR, nil, kT, &egLiR)
+var szS3l = f("AccountId", &iB6R6, nil, nil, ks, &ezS3l)
+var s92Gj = f("BudgetName", &ij542, nil, nil, ks, &e92Gj)
+var sRGy0 = f("Notification", &iauXq, &mauXq, nil, kT, &eRGy0)
+var su6UK = f("MaxResults", &iXYwW, nil, nil, ki, &eu6UK)
+var sqpHw = f("NextToken", &iLQh6, nil, nil, ks, &eqpHw)
+var sGnSg = s(&iGnSg, &mGnSg, nil, kT, &eGnSg)
+var sDPbh = f("Subscribers", &iCY49, &mCY49, nil, kL, &eDPbh)
+var sDcNQ = f("NextToken", &iLQh6, nil, nil, ks, &eDcNQ)
+var sDfbE = s(&iDfbE, &mDfbE, nil, kT, &eDfbE)
+var sIQs8 = f("AccountId", &iB6R6, nil, nil, ks, &eIQs8)
+var siPPm = f("BudgetName", &ij542, nil, nil, ks, &eiPPm)
+var sEit5 = f("ActionId", &iGcjd, nil, nil, ks, &eEit5)
+var sQ7g7 = f("ExecutionType", &iqfhB, &mqfhB, nil, ke, &eQ7g7)
+var svseo = s(&ivseo, &mvseo, nil, kT, &evseo)
+var smpqv = f("AccountId", &iB6R6, nil, nil, ks, &empqv)
+var sZanE = f("BudgetName", &ij542, nil, nil, ks, &eZanE)
+var s3DV8 = f("ActionId", &iGcjd, nil, nil, ks, &e3DV8)
+var sA8a4 = f("ExecutionType", &iqfhB, &mqfhB, nil, ke, &eA8a4)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sDOAh = f("ResourceARN", &i5dau, nil, nil, ks, &eDOAh)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sL5MV = f("ResourceTags", &i4ga3, &m4ga3, nil, kL, &eL5MV)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sdysU = f("ResourceARN", &i5dau, nil, nil, ks, &edysU)
+var scMf8 = f("ResourceTags", &i4ga3, &m4ga3, nil, kL, &ecMf8)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sELzD = f("ResourceARN", &i5dau, nil, nil, ks, &eELzD)
+var sqzq9 = f("ResourceTagKeys", &i48pr, &m48pr, nil, kL, &eqzq9)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sWCD4 = s(&iWCD4, &mWCD4, nil, kT, &eWCD4)
+var sNvNK = f("AccountId", &iB6R6, nil, nil, ks, &eNvNK)
+var sC625 = f("BudgetName", &ij542, nil, nil, ks, &eC625)
+var sHSu2 = f("ActionId", &iGcjd, nil, nil, ks, &eHSu2)
+var sTF75 = f("NotificationType", &iLGyN, &mLGyN, nil, ke, &eTF75)
+var s5CGc = f("ActionThreshold", &ivgZa, &mvgZa, nil, kT, &e5CGc)
+var snkxh = f("Definition", &iHrpK, &mHrpK, nil, kT, &enkxh)
+var sUjud = f("ExecutionRoleArn", &iRsV6, nil, nil, ks, &eUjud)
+var stTCM = f("ApprovalModel", &iIkMR, &mIkMR, nil, ke, &etTCM)
+var s0K0B = f("Subscribers", &iCY49, &mCY49, nil, kL, &e0K0B)
+var sVf0v = s(&iVf0v, &mVf0v, nil, kT, &eVf0v)
+var synV8 = f("AccountId", &iB6R6, nil, nil, ks, &eynV8)
+var sG4XO = f("BudgetName", &ij542, nil, nil, ks, &eG4XO)
+var s1J6p = f("OldAction", &iwjkT, &mwjkT, nil, kT, &e1J6p)
+var sFUea = f("NewAction", &iwjkT, &mwjkT, nil, kT, &eFUea)
+var s925T = s(&i925T, &m925T, nil, kT, &e925T)
+var sGjn1 = f("AccountId", &iB6R6, nil, nil, ks, &eGjn1)
+var sFW1U = f("NewBudget", &is26z, &ms26z, nil, kT, &eFW1U)
+var ssIZF = s(&isIZF, nil, nil, kT, &esIZF)
+var srLF9 = s(&irLF9, &mrLF9, nil, kT, &erLF9)
+var sBtB1 = f("AccountId", &iB6R6, nil, nil, ks, &eBtB1)
+var sFcGQ = f("BudgetName", &ij542, nil, nil, ks, &eFcGQ)
+var s7i4a = f("OldNotification", &iauXq, &mauXq, nil, kT, &e7i4a)
+var srttj = f("NewNotification", &iauXq, &mauXq, nil, kT, &erttj)
+var sG5Af = s(&iG5Af, nil, nil, kT, &eG5Af)
+var sOCOr = s(&iOCOr, &mOCOr, nil, kT, &eOCOr)
+var s31ps = f("AccountId", &iB6R6, nil, nil, ks, &e31ps)
+var sfstX = f("BudgetName", &ij542, nil, nil, ks, &efstX)
+var sso4s = f("Notification", &iauXq, &mauXq, nil, kT, &eso4s)
+var sJYdK = f("OldSubscriber", &i68UM, &m68UM, nil, kT, &eJYdK)
+var sAfO5 = f("NewSubscriber", &i68UM, &m68UM, nil, kT, &eAfO5)
+var sBnTY = s(&iBnTY, nil, nil, kT, &eBnTY)
+
+// Members of recursive shapes would make the variables' initializers refer to
+// each other in a cycle, which Go rejects, so they are completed here.
+func init() {
+	sblJy = f("Not", &iG1QZ, &mG1QZ, nil, kT, &eblJy)
+	sPClt = f("member", &iG1QZ, &mG1QZ, nil, kT, &ePClt)
+}
+
+var CreateBudget = &suHAZ
+
+var CreateBudgetAction = &sxRND
+
+var CreateNotification = &s2OUH
+
+var CreateSubscriber = &sPMNw
+
+var DeleteBudget = &s4OxO
+
+var DeleteBudgetAction = &sGd7z
+
+var DeleteNotification = &sfORX
+
+var DeleteSubscriber = &s9ciq
+
+var DescribeBudget = &s6d0K
+
+var DescribeBudgetAction = &svmVJ
+
+var DescribeBudgetActionHistories = &spwAO
+
+var DescribeBudgetActionsForAccount = &saEZZ
+
+var DescribeBudgetActionsForBudget = &s4WCj
+
+var DescribeBudgetNotificationsForAccount = &sCQDS
+
+var DescribeBudgetPerformanceHistory = &sY5xI
+
+var DescribeBudgets = &swJs4
+
+var DescribeBudgetSpend = &sIDZ9
+
+var DescribeBudgetSpendForPrincipal = &suLoa
+
+var DescribeNotificationsForBudget = &sOJTo
+
+var DescribeSubscribersForNotification = &saJnj
+
+var ExecuteBudgetAction = &suHr2
+
+var ListTagsForResource = &sM9Sf
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateBudget = &sRoPE
+
+var UpdateBudgetAction = &synrr
+
+var UpdateNotification = &s4wvf
+
+var UpdateSubscriber = &sVhKb
+
+var _AWSBudgetServiceGateway = &s9MIB
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var _AccountId = &sB6R6
+
+var Action = &swjkT
+var Action_ActionId = &sWZEH
+var Action_BudgetName = &sOyoI
+var Action_NotificationType = &sm3wd
+var Action_ActionType = &s0Ld1
+var Action_ActionThreshold = &s87m4
+var Action_Definition = &sWV7U
+var Action_ExecutionRoleArn = &saqpO
+var Action_ApprovalModel = &slUin
+var Action_Status = &sdLak
+var Action_Subscribers = &s97as
+
+var _ActionHistories = &sAiuU
+var _ActionHistories_member = &sqkuJ
+
+var ActionHistory = &stmq5
+var ActionHistory_Timestamp = &sb3NZ
+var ActionHistory_Status = &sRgPW
+var ActionHistory_EventType = &s0u2j
+var ActionHistory_ActionHistoryDetails = &sut2a
+
+var ActionHistoryDetails = &sepRq
+var ActionHistoryDetails_Message = &sTYJJ
+var ActionHistoryDetails_Action = &sWZwq
+
+var _ActionId = &sGcjd
+
+var _Actions = &s8nBZ
+var _Actions_member = &soGLT
+
+var ActionStatus = &s9LU2
+var ActionStatus_Standby = &spYd5
+var ActionStatus_Pending = &soNmO
+var ActionStatus_Execution_In_Progress = &sQra8
+var ActionStatus_Execution_Success = &sDwbo
+var ActionStatus_Execution_Failure = &slmi9
+var ActionStatus_Reverse_In_Progress = &s2nqb
+var ActionStatus_Reverse_Success = &s2c2m
+var ActionStatus_Reverse_Failure = &sXtbZ
+var ActionStatus_Reset_In_Progress = &sMMKP
+var ActionStatus_Reset_Failure = &sloQX
+
+var ActionSubType = &scuN4
+var ActionSubType_STOP_EC2 = &shq25
+var ActionSubType_STOP_RDS = &snRpy
+
+var ActionThreshold = &svgZa
+var ActionThreshold_ActionThresholdValue = &syZPK
+var ActionThreshold_ActionThresholdType = &svAlY
+
+var ActionType = &si7lp
+var ActionType_IAM = &sIGwI
+var ActionType_SCP = &sFk8P
+var ActionType_SSM = &s1JK5
+var ActionType_BlockService = &sWxED
+
+var _AdjustmentPeriod = &sVGdC
+
+var _AmazonResourceName = &s5dau
+
+var ApprovalModel = &sIkMR
+var ApprovalModel_AUTO = &sXEjF
+var ApprovalModel_MANUAL = &sJTFU
+
+var AutoAdjustData = &slJw7
+var AutoAdjustData_AutoAdjustType = &s0t1e
+var AutoAdjustData_HistoricalOptions = &sLjZg
+var AutoAdjustData_LastAutoAdjustTime = &sFQEJ
+
+var AutoAdjustType = &sMNPg
+var AutoAdjustType_HISTORICAL = &sDuod
+var AutoAdjustType_FORECAST = &sY473
+
+var _BillingViewArn = &syscH
+
+var BillingViewHealthStatusException = &sQhus
+var BillingViewHealthStatusException_Message = &sVONW
+
+var BlockedService = &szugn
+var BlockedService_BEDROCK = &sbd6r
+
+var BlockServiceActionDefinition = &smKTN
+var BlockServiceActionDefinition_Service = &suGsa
+
+var Budget = &ss26z
+var Budget_BudgetName = &sSsKQ
+var Budget_BudgetLimit = &soxNr
+var Budget_BudgetLimitDimensions = &sC2fv
+var Budget_SpendAttributions = &s6fYh
+var Budget_PlannedBudgetLimits = &s4SpO
+var Budget_CostFilters = &sFrwC
+var Budget_CostTypes = &sRk2w
+var Budget_TimeUnit = &sVfAF
+var Budget_TimePeriod = &s2DKg
+var Budget_CalculatedSpend = &sIMHU
+var Budget_BudgetType = &souDH
+var Budget_LastUpdatedTime = &sg6t4
+var Budget_AutoAdjustData = &skEON
+var Budget_FilterExpression = &sqq7h
+var Budget_Metrics = &sBhcq
+var Budget_BillingViewArn = &sr8n9
+var Budget_HealthStatus = &sQtFn
+var Budget_SpendSummary = &sTGe6
+
+var BudgetedAndActualAmounts = &si7aB
+var BudgetedAndActualAmounts_BudgetedAmount = &sSFbl
+var BudgetedAndActualAmounts_ActualAmount = &scbuE
+var BudgetedAndActualAmounts_TimePeriod = &skZGn
+
+var _BudgetedAndActualAmountsList = &sNMgA
+var _BudgetedAndActualAmountsList_member = &sYqHJ
+
+var BudgetLimitDimension = &sXqjh
+var BudgetLimitDimension_Type = &s2MgP
+var BudgetLimitDimension_Key = &s52EZ
+
+var _BudgetLimitDimensionKey = &s0cK4
+
+var _BudgetLimitDimensions = &sLB2d
+var _BudgetLimitDimensions_member = &sgZUE
+
+var BudgetLimitDimensionType = &sjtsf
+var BudgetLimitDimensionType_DIMENSION = &sGq9w
+
+var _BudgetName = &sj542
+
+var BudgetNotificationsForAccount = &sgG8S
+var BudgetNotificationsForAccount_Notifications = &sHjez
+var BudgetNotificationsForAccount_BudgetName = &slsZz
+
+var _BudgetNotificationsForAccountList = &syFJZ
+var _BudgetNotificationsForAccountList_member = &sMZaG
+
+var BudgetPerformanceHistory = &s5F5N
+var BudgetPerformanceHistory_BudgetName = &sSWVK
+var BudgetPerformanceHistory_BudgetType = &sHPqQ
+var BudgetPerformanceHistory_CostFilters = &svcO3
+var BudgetPerformanceHistory_CostTypes = &sygXe
+var BudgetPerformanceHistory_TimeUnit = &so8p9
+var BudgetPerformanceHistory_BillingViewArn = &sJ8Ds
+var BudgetPerformanceHistory_BudgetedAndActualAmountsList = &sZ6u7
+var BudgetPerformanceHistory_FilterExpression = &s9ZO0
+var BudgetPerformanceHistory_Metrics = &srvVG
+
+var _Budgets = &sDhXd
+var _Budgets_member = &s69Fq
+
+var BudgetType = &siwlO
+var BudgetType_Usage = &s6LiC
+var BudgetType_Cost = &sY7Do
+var BudgetType_RIUtilization = &sRwpO
+var BudgetType_RICoverage = &siNMj
+var BudgetType_SPUtilization = &sYrVd
+var BudgetType_SPCoverage = &sEvgg
+
+var CalculatedSpend = &sHpqt
+var CalculatedSpend_ActualSpend = &s3IfC
+var CalculatedSpend_ForecastedSpend = &s7zBt
+
+var ComparisonOperator = &sbUk0
+var ComparisonOperator_GREATER_THAN = &sWMIJ
+var ComparisonOperator_LESS_THAN = &swygN
+var ComparisonOperator_EQUAL_TO = &sSZVJ
+
+var _CostCategoryName = &s0dOL
+
+var CostCategoryValues = &swCWJ
+var CostCategoryValues_Key = &smp5M
+var CostCategoryValues_Values = &sxra8
+var CostCategoryValues_MatchOptions = &sOLqi
+
+var _CostFilters = &suhNV
+var _CostFilters_key = &sknZR
+var _CostFilters_value = &sfggK
+
+var CostTypes = &svDqi
+var CostTypes_IncludeTax = &scTnZ
+var CostTypes_IncludeSubscription = &sc2te
+var CostTypes_UseBlended = &suyx2
+var CostTypes_IncludeRefund = &svfBY
+var CostTypes_IncludeCredit = &sn1Al
+var CostTypes_IncludeUpfront = &sDNuI
+var CostTypes_IncludeRecurring = &sYeu5
+var CostTypes_IncludeOtherSubscription = &srStN
+var CostTypes_IncludeSupport = &s2f44
+var CostTypes_IncludeDiscount = &sbLU4
+var CostTypes_UseAmortized = &sydT9
+
+var CreationLimitExceededException = &scXLl
+var CreationLimitExceededException_Message = &sLWBC
+
+var Definition = &sHrpK
+var Definition_IamActionDefinition = &sgiQd
+var Definition_ScpActionDefinition = &syzYB
+var Definition_SsmActionDefinition = &s1uCr
+var Definition_BlockServiceActionDefinition = &sAv9n
+
+var Dimension = &sDAGq
+var Dimension_AZ = &stby6
+var Dimension_INSTANCE_TYPE = &sQKbs
+var Dimension_LINKED_ACCOUNT = &s37TU
+var Dimension_LINKED_ACCOUNT_NAME = &s0Pl3
+var Dimension_OPERATION = &sauOX
+var Dimension_PURCHASE_TYPE = &s4Vpx
+var Dimension_REGION = &sx5mv
+var Dimension_IDENTITY_CENTER_USER = &sRzqU
+var Dimension_IDENTITY_CENTER_GROUP = &sh2Ii
+var Dimension_IAM_PRINCIPAL = &sdNqw
+var Dimension_SERVICE = &sWfQv
+var Dimension_SERVICE_CODE = &s6CPZ
+var Dimension_USAGE_TYPE = &sY6Gu
+var Dimension_USAGE_TYPE_GROUP = &sn9Rl
+var Dimension_RECORD_TYPE = &sSVeV
+var Dimension_OPERATING_SYSTEM = &sp6PD
+var Dimension_TENANCY = &sQcKF
+var Dimension_SCOPE = &sCKDm
+var Dimension_PLATFORM = &sVzzA
+var Dimension_SUBSCRIPTION_ID = &saMIz
+var Dimension_LEGAL_ENTITY_NAME = &sxAjl
+var Dimension_INVOICING_ENTITY = &sBPeE
+var Dimension_DEPLOYMENT_OPTION = &ssJ3d
+var Dimension_DATABASE_ENGINE = &sL2mc
+var Dimension_CACHE_ENGINE = &shPKd
+var Dimension_INSTANCE_TYPE_FAMILY = &sZ5nu
+var Dimension_BILLING_ENTITY = &szKMJ
+var Dimension_RESERVATION_ID = &sHPel
+var Dimension_RESOURCE_ID = &sF5z6
+var Dimension_RIGHTSIZING_TYPE = &s89OF
+var Dimension_SAVINGS_PLANS_TYPE = &sf2bh
+var Dimension_SAVINGS_PLAN_ARN = &s4J37
+var Dimension_PAYMENT_OPTION = &sEnAu
+var Dimension_RESERVATION_MODIFIED = &sWrLn
+var Dimension_TAG_KEY = &snRON
+var Dimension_COST_CATEGORY_NAME = &sgq2C
+
+var _DimensionValue = &sFPtP
+
+var _DimensionValues = &srYsG
+var _DimensionValues_member = &sQVDW
+
+var DuplicateRecordException = &se7Hi
+var DuplicateRecordException_Message = &s8sdx
+
+var _errorMessage = &slIeI
+
+var EventType = &sTc7z
+var EventType_System = &sH37R
+var EventType_CreateAction = &sMXzt
+var EventType_DeleteAction = &swnKn
+var EventType_UpdateAction = &sGHXs
+var EventType_ExecuteAction = &sZLin
+
+var ExecutionType = &sqfhB
+var ExecutionType_ApproveBudgetAction = &sjxn1
+var ExecutionType_RetryBudgetAction = &sQO1f
+var ExecutionType_ReverseBudgetAction = &sFQGc
+var ExecutionType_ResetBudgetAction = &s3NOG
+
+var ExpiredNextTokenException = &smSwd
+var ExpiredNextTokenException_Message = &sa7AM
+
+var Expression = &sG1QZ
+var Expression_Or = &sr9Ye
+var Expression_And = &sLHzI
+var Expression_Not = &sblJy
+var Expression_Dimensions = &sTOpf
+var Expression_IdentityCenterAttributes = &sHN9m
+var Expression_Tags = &saix9
+var Expression_CostCategories = &s64nL
+var Expression_ProductAttributes = &sKXxo
+
+var ExpressionDimensionValues = &szi5W
+var ExpressionDimensionValues_Key = &sxnHC
+var ExpressionDimensionValues_Values = &sOn3s
+var ExpressionDimensionValues_MatchOptions = &s0Q9R
+
+var _Expressions = &sjoxt
+var _Expressions_member = &sPClt
+
+var _GenericString = &sLQh6
+
+var _GenericTimestamp = &sH9xs
+
+var _Group = &sYQps
+
+var GroupDefinition = &sb71F
+var GroupDefinition_Type = &swAJ9
+var GroupDefinition_Key = &sADfG
+
+var _GroupDefinitions = &sLw2t
+var _GroupDefinitions_member = &sH9Wq
+
+var _Groups = &sAnFy
+var _Groups_member = &syUGr
+
+var HealthStatus = &sHff5
+var HealthStatus_Status = &s1Lxd
+var HealthStatus_StatusReason = &srChy
+var HealthStatus_LastUpdatedTime = &sQzei
+
+var HealthStatusReason = &ssfVK
+var HealthStatusReason_BILLING_VIEW_NO_ACCESS = &srvvD
+var HealthStatusReason_BILLING_VIEW_UNHEALTHY = &ss1Fv
+var HealthStatusReason_FILTER_INVALID = &seNwU
+var HealthStatusReason_MULTI_YEAR_HISTORICAL_DATA_DISABLED = &ststL
+var HealthStatusReason_IDENTITY_CENTER_PREFERENCE_CHANGED = &syYbv
+
+var HealthStatusValue = &suowt
+var HealthStatusValue_HEALTHY = &s2AaX
+var HealthStatusValue_UNHEALTHY = &sKzpf
+
+var HistoricalOptions = &sHhuh
+var HistoricalOptions_BudgetAdjustmentPeriod = &sQkOd
+var HistoricalOptions_LookBackAvailablePeriods = &sKUFv
+
+var IamActionDefinition = &sEX79
+var IamActionDefinition_PolicyArn = &sa35X
+var IamActionDefinition_Roles = &sQnEn
+var IamActionDefinition_Groups = &srN9r
+var IamActionDefinition_Users = &ssOED
+
+var IdentityCenterAttributeName = &sTyhg
+var IdentityCenterAttributeName_ORGANIZATION = &szVgs
+var IdentityCenterAttributeName_DIVISION = &sa8oy
+var IdentityCenterAttributeName_DEPARTMENT = &s6PEf
+var IdentityCenterAttributeName_COSTCENTER = &s235w
+
+var _IdentityCenterAttributeValue = &s9y7U
+
+var _IdentityCenterAttributeValueList = &sZTHA
+var _IdentityCenterAttributeValueList_member = &sgsYt
+
+var IdentityCenterAttributeValues = &sd36X
+var IdentityCenterAttributeValues_Key = &sDSqc
+var IdentityCenterAttributeValues_Values = &s12R4
+var IdentityCenterAttributeValues_MatchOptions = &s7sJz
+
+var _InAlarmCount = &sYDAb
+
+var _InstanceId = &sIBhK
+
+var _InstanceIds = &sKO98
+var _InstanceIds_member = &sMGOT
+
+var InternalErrorException = &sTIPd
+var InternalErrorException_Message = &s0o43
+
+var InvalidNextTokenException = &s5b4x
+var InvalidNextTokenException_Message = &sWWNk
+
+var InvalidParameterException = &sYGNY
+var InvalidParameterException_Message = &slPnG
+
+var LimitStatus = &scIC5
+var LimitStatus_WITHIN_LIMIT = &sqh4i
+var LimitStatus_LIMIT_REACHED = &sAmTG
+
+var MatchOption = &siPEs
+var MatchOption_EQUALS = &snk9B
+var MatchOption_ABSENT = &sgzs8
+var MatchOption_STARTS_WITH = &s302z
+var MatchOption_ENDS_WITH = &sFwVH
+var MatchOption_CONTAINS = &stvCT
+var MatchOption_GREATER_THAN_OR_EQUAL = &sO1t0
+var MatchOption_CASE_SENSITIVE = &sdW6p
+var MatchOption_CASE_INSENSITIVE = &smiEY
+
+var _MatchOptions = &svdOE
+var _MatchOptions_member = &s5J43
+
+var _MaxResults = &sXYwW
+
+var _MaxResultsBudgetNotifications = &sulrj
+
+var _MaxResultsDescribeBudgets = &slgsm
+
+var Metric = &s2AH4
+var Metric_BLENDED_COST = &sYOpy
+var Metric_UNBLENDED_COST = &sI5uq
+var Metric_AMORTIZED_COST = &sSvjK
+var Metric_NET_UNBLENDED_COST = &sj7ga
+var Metric_NET_AMORTIZED_COST = &ssbSu
+var Metric_USAGE_QUANTITY = &sjiaS
+var Metric_NORMALIZED_USAGE_AMOUNT = &s9ozT
+var Metric_HOURS = &sfUP6
+var Metric_PUBLIC_ON_DEMAND_COST = &sWnay
+var Metric_ESTIMATED_CONTRACTED_COST = &sX3aT
+
+var _Metrics = &sPvNS
+var _Metrics_member = &sV5P9
+
+var _MetricsFilter = &sNG6O
+var _MetricsFilter_member = &sFkUY
+
+var NotFoundException = &soXX2
+var NotFoundException_Message = &sXmQ2
+
+var Notification = &sauXq
+var Notification_NotificationType = &sxrd2
+var Notification_ComparisonOperator = &sE28W
+var Notification_Threshold = &sZKr9
+var Notification_ThresholdType = &svwub
+var Notification_NotificationState = &szlo8
+var Notification_InAlarmCount = &sG1SL
+
+var _Notifications = &sWAI6
+var _Notifications_member = &sABU1
+
+var NotificationState = &sa6bv
+var NotificationState_OK = &s3flk
+var NotificationState_ALARM = &shtdm
+
+var _NotificationThreshold = &sY4ee
+
+var NotificationType = &sLGyN
+var NotificationType_ACTUAL = &skqlV
+var NotificationType_FORECASTED = &sjrdE
+
+var NotificationWithSubscribers = &sIDM8
+var NotificationWithSubscribers_Notification = &sH6eq
+var NotificationWithSubscribers_Subscribers = &sjypf
+
+var _NotificationWithSubscribersList = &sMl5j
+var _NotificationWithSubscribersList_member = &s4F6z
+
+var _NullableBoolean = &sZMQT
+
+var _NumericValue = &s0KpT
+
+var PerBudgetSpendItem = &sv02A
+var PerBudgetSpendItem_BudgetName = &sPMCN
+var PerBudgetSpendItem_BudgetLimit = &sn3EI
+var PerBudgetSpendItem_TimePeriod = &sAg27
+var PerBudgetSpendItem_Spend = &siUrw
+var PerBudgetSpendItem_LimitStatus = &snBph
+var PerBudgetSpendItem_LastUsageTime = &sazeT
+var PerBudgetSpendItem_BudgetLimitDimensions = &s6fQ2
+var PerBudgetSpendItem_LastUpdatedTime = &sCF5P
+var PerBudgetSpendItem_Keys = &sx1Sm
+
+var _PerBudgetSpendItemList = &shKkY
+var _PerBudgetSpendItemList_member = &s8VAw
+
+var _PlannedBudgetLimits = &sBHNR
+var _PlannedBudgetLimits_key = &sHNRl
+var _PlannedBudgetLimits_value = &sqRu0
+
+var _PolicyArn = &sE8uE
+
+var _PolicyId = &sIkLb
+
+var _ProductAttributeName = &scgPu
+
+var ProductAttributeValues = &sKo7u
+var ProductAttributeValues_Key = &swghB
+var ProductAttributeValues_Values = &s59yH
+var ProductAttributeValues_MatchOptions = &sMThX
+
+var _Region = &ssvEb
+
+var ResourceLockedException = &sVmIC
+var ResourceLockedException_Message = &si0AD
+
+var ResourceTag = &sNQTa
+var ResourceTag_Key = &szEVj
+var ResourceTag_Value = &sGXvi
+
+var _ResourceTagKey = &sxzWH
+
+var _ResourceTagKeyList = &s48pr
+var _ResourceTagKeyList_member = &sMfZI
+
+var _ResourceTagList = &s4ga3
+var _ResourceTagList_member = &sJsNj
+
+var _ResourceTagValue = &srQWS
+
+var _Role = &sNK8M
+
+var _RoleArn = &sRsV6
+
+var _Roles = &sDnbX
+var _Roles_member = &sGc9P
+
+var ScpActionDefinition = &si0OH
+var ScpActionDefinition_PolicyId = &se4Tn
+var ScpActionDefinition_TargetIds = &sRLWK
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+
+var Spend = &sUCRX
+var Spend_Amount = &sk4Vv
+var Spend_Unit = &s7yZM
+
+var SpendAttribution = &sMLKE
+var SpendAttribution_IDENTITY_CENTER_USER = &sBzQK
+var SpendAttribution_IAM_PRINCIPAL = &sNDlS
+
+var _SpendAttributions = &sGGlc
+var _SpendAttributions_member = &s7kOH
+
+var SpendGroup = &sZCdV
+var SpendGroup_Keys = &saud8
+var SpendGroup_Spend = &sathv
+var SpendGroup_LimitStatus = &shMVW
+var SpendGroup_LastUsageTime = &sAj37
+
+var _SpendGroupKey = &sHVf1
+
+var _SpendGroupKeys = &ssaQy
+var _SpendGroupKeys_member = &s3BAl
+
+var _SpendGroupList = &svD6V
+var _SpendGroupList_member = &swanW
+
+var _SpendPaginationToken = &srpB6
+
+var SpendPrincipal = &sUzcf
+var SpendPrincipal_Type = &sFWGi
+var SpendPrincipal_Id = &sPk0j
+
+var _SpendPrincipalCount = &sWTbF
+
+var _SpendPrincipalInputId = &syELH
+
+var SpendPrincipalType = &sZt5q
+var SpendPrincipalType_IDENTITY_CENTER_USER = &sm9zQ
+var SpendPrincipalType_IAM_PRINCIPAL = &suNhZ
+
+var SpendSummary = &snT9g
+var SpendSummary_PrincipalsWithSpend = &sbBTT
+var SpendSummary_LimitsReached = &sVwF0
+var SpendSummary_TotalSpend = &sWRKm
+var SpendSummary_LastUpdatedTime = &svtwF
+
+var SsmActionDefinition = &sPVsJ
+var SsmActionDefinition_ActionSubType = &s9Jar
+var SsmActionDefinition_Region = &s8h9f
+var SsmActionDefinition_InstanceIds = &sCGtA
+
+var Subscriber = &s68UM
+var Subscriber_SubscriptionType = &sDorF
+var Subscriber_Address = &slBBp
+
+var _SubscriberAddress = &s6WRH
+
+var _Subscribers = &sCY49
+var _Subscribers_member = &spBMR
+
+var SubscriptionType = &sYUkC
+var SubscriptionType_SNS = &sRgYI
+var SubscriptionType_EMAIL = &sT70U
+
+var _TagKey = &snU9A
+
+var TagValues = &soot1
+var TagValues_Key = &s4fzb
+var TagValues_Values = &shGYo
+var TagValues_MatchOptions = &sSunS
+
+var _TargetId = &sIs3n
+
+var _TargetIds = &sRTQR
+var _TargetIds_member = &sK6kG
+
+var ThresholdType = &szalp
+var ThresholdType_PERCENTAGE = &snla7
+var ThresholdType_ABSOLUTE_VALUE = &s5rMP
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var TimePeriod = &s3ku2
+var TimePeriod_Start = &smlO4
+var TimePeriod_End = &sMxID
+
+var TimeUnit = &sCt3N
+var TimeUnit_DAILY = &sU7w7
+var TimeUnit_WEEKLY = &sxsLO
+var TimeUnit_MONTHLY = &sIbis
+var TimeUnit_QUARTERLY = &sEvzE
+var TimeUnit_ANNUALLY = &sH0Vu
+var TimeUnit_CUSTOM = &sVoht
+
+var _UnitValue = &sknKt
+
+var _User = &suvv6
+
+var _Users = &sTjwB
+var _Users_member = &seCTZ
+
+var _Value = &s6R8s
+
+var _Values = &sWvtT
+var _Values_member = &s6rpK
+
+var CreateBudgetActionRequest = &s83kF
+var CreateBudgetActionRequest_AccountId = &sCFYt
+var CreateBudgetActionRequest_BudgetName = &ssYEr
+var CreateBudgetActionRequest_NotificationType = &sr8U3
+var CreateBudgetActionRequest_ActionType = &sMnIT
+var CreateBudgetActionRequest_ActionThreshold = &sm4Ib
+var CreateBudgetActionRequest_Definition = &sHZj9
+var CreateBudgetActionRequest_ExecutionRoleArn = &sGRK0
+var CreateBudgetActionRequest_ApprovalModel = &slBhf
+var CreateBudgetActionRequest_Subscribers = &svRbF
+var CreateBudgetActionRequest_ResourceTags = &s7U7W
+
+var CreateBudgetActionResponse = &srAaI
+var CreateBudgetActionResponse_AccountId = &sP075
+var CreateBudgetActionResponse_BudgetName = &slPXp
+var CreateBudgetActionResponse_ActionId = &s9fnD
+
+var CreateBudgetRequest = &sF9qV
+var CreateBudgetRequest_AccountId = &sbojL
+var CreateBudgetRequest_Budget = &sUAYD
+var CreateBudgetRequest_NotificationsWithSubscribers = &sdPNr
+var CreateBudgetRequest_ResourceTags = &s6BQ9
+
+var CreateBudgetResponse = &sKcGB
+
+var CreateNotificationRequest = &sTFyB
+var CreateNotificationRequest_AccountId = &s3hch
+var CreateNotificationRequest_BudgetName = &sTcgQ
+var CreateNotificationRequest_Notification = &sKFmo
+var CreateNotificationRequest_Subscribers = &srUsO
+
+var CreateNotificationResponse = &sXWMd
+
+var CreateSubscriberRequest = &ss8hu
+var CreateSubscriberRequest_AccountId = &s0Uhl
+var CreateSubscriberRequest_BudgetName = &stCZQ
+var CreateSubscriberRequest_Notification = &seB4U
+var CreateSubscriberRequest_Subscriber = &sHzl3
+
+var CreateSubscriberResponse = &sYBH8
+
+var DeleteBudgetActionRequest = &sY0Tx
+var DeleteBudgetActionRequest_AccountId = &sMdQ6
+var DeleteBudgetActionRequest_BudgetName = &su7dV
+var DeleteBudgetActionRequest_ActionId = &sRDvd
+
+var DeleteBudgetActionResponse = &sG6qH
+var DeleteBudgetActionResponse_AccountId = &s5Kh1
+var DeleteBudgetActionResponse_BudgetName = &s6M2U
+var DeleteBudgetActionResponse_Action = &sbmx8
+
+var DeleteBudgetRequest = &srEtV
+var DeleteBudgetRequest_AccountId = &sEWzP
+var DeleteBudgetRequest_BudgetName = &sKdli
+
+var DeleteBudgetResponse = &sQfPV
+
+var DeleteNotificationRequest = &sBBX4
+var DeleteNotificationRequest_AccountId = &spq0W
+var DeleteNotificationRequest_BudgetName = &soGDE
+var DeleteNotificationRequest_Notification = &sV7o4
+
+var DeleteNotificationResponse = &salbz
+
+var DeleteSubscriberRequest = &sgxPB
+var DeleteSubscriberRequest_AccountId = &sOYHr
+var DeleteSubscriberRequest_BudgetName = &sMRNk
+var DeleteSubscriberRequest_Notification = &sMWQE
+var DeleteSubscriberRequest_Subscriber = &sxhl3
+
+var DeleteSubscriberResponse = &s54am
+
+var DescribeBudgetActionHistoriesRequest = &srmqT
+var DescribeBudgetActionHistoriesRequest_AccountId = &sNV24
+var DescribeBudgetActionHistoriesRequest_BudgetName = &snx0r
+var DescribeBudgetActionHistoriesRequest_ActionId = &sAx4k
+var DescribeBudgetActionHistoriesRequest_TimePeriod = &sFxb7
+var DescribeBudgetActionHistoriesRequest_MaxResults = &swUEZ
+var DescribeBudgetActionHistoriesRequest_NextToken = &sW5QR
+
+var DescribeBudgetActionHistoriesResponse = &slzYC
+var DescribeBudgetActionHistoriesResponse_ActionHistories = &sCb21
+var DescribeBudgetActionHistoriesResponse_NextToken = &ss2h0
+
+var DescribeBudgetActionRequest = &s6m5j
+var DescribeBudgetActionRequest_AccountId = &sqiZJ
+var DescribeBudgetActionRequest_BudgetName = &s9bVy
+var DescribeBudgetActionRequest_ActionId = &sLAo1
+
+var DescribeBudgetActionResponse = &sMlNt
+var DescribeBudgetActionResponse_AccountId = &sd4A4
+var DescribeBudgetActionResponse_BudgetName = &stGTz
+var DescribeBudgetActionResponse_Action = &sY7VT
+
+var DescribeBudgetActionsForAccountRequest = &slt9W
+var DescribeBudgetActionsForAccountRequest_AccountId = &s9svh
+var DescribeBudgetActionsForAccountRequest_MaxResults = &sALyv
+var DescribeBudgetActionsForAccountRequest_NextToken = &snLMy
+var DescribeBudgetActionsForAccountRequest_Metrics = &sPpDq
+
+var DescribeBudgetActionsForAccountResponse = &sLHwz
+var DescribeBudgetActionsForAccountResponse_Actions = &soWCl
+var DescribeBudgetActionsForAccountResponse_NextToken = &sSXXS
+
+var DescribeBudgetActionsForBudgetRequest = &snvvs
+var DescribeBudgetActionsForBudgetRequest_AccountId = &sFeVI
+var DescribeBudgetActionsForBudgetRequest_BudgetName = &s54Jr
+var DescribeBudgetActionsForBudgetRequest_MaxResults = &sr34a
+var DescribeBudgetActionsForBudgetRequest_NextToken = &s63Tn
+
+var DescribeBudgetActionsForBudgetResponse = &s7h6c
+var DescribeBudgetActionsForBudgetResponse_Actions = &sF0bG
+var DescribeBudgetActionsForBudgetResponse_NextToken = &sf9Cr
+
+var DescribeBudgetRequest = &s8HYn
+var DescribeBudgetRequest_AccountId = &sSDjO
+var DescribeBudgetRequest_BudgetName = &sjuop
+var DescribeBudgetRequest_ShowFilterExpression = &shtH5
+
+var DescribeBudgetNotificationsForAccountRequest = &s3PKS
+var DescribeBudgetNotificationsForAccountRequest_AccountId = &sPmge
+var DescribeBudgetNotificationsForAccountRequest_MaxResults = &sCLtE
+var DescribeBudgetNotificationsForAccountRequest_NextToken = &sxP46
+var DescribeBudgetNotificationsForAccountRequest_Metrics = &sntGT
+
+var DescribeBudgetNotificationsForAccountResponse = &sgDlj
+var DescribeBudgetNotificationsForAccountResponse_BudgetNotificationsForAccount = &sxTKc
+var DescribeBudgetNotificationsForAccountResponse_NextToken = &sQSdR
+
+var DescribeBudgetResponse = &sq3lS
+var DescribeBudgetResponse_Budget = &saYMd
+
+var DescribeBudgetPerformanceHistoryRequest = &svyps
+var DescribeBudgetPerformanceHistoryRequest_AccountId = &swOgY
+var DescribeBudgetPerformanceHistoryRequest_BudgetName = &sUFYA
+var DescribeBudgetPerformanceHistoryRequest_TimePeriod = &sNZVl
+var DescribeBudgetPerformanceHistoryRequest_MaxResults = &sCfea
+var DescribeBudgetPerformanceHistoryRequest_NextToken = &sCkMl
+
+var DescribeBudgetPerformanceHistoryResponse = &snrWk
+var DescribeBudgetPerformanceHistoryResponse_BudgetPerformanceHistory = &sjTJl
+var DescribeBudgetPerformanceHistoryResponse_NextToken = &sncOs
+
+var DescribeBudgetsRequest = &sjrz1
+var DescribeBudgetsRequest_AccountId = &sxuNW
+var DescribeBudgetsRequest_MaxResults = &sErtd
+var DescribeBudgetsRequest_NextToken = &sFS4m
+var DescribeBudgetsRequest_ShowFilterExpression = &snTPs
+var DescribeBudgetsRequest_Metrics = &s9ZV9
+
+var DescribeBudgetsResponse = &sHdXI
+var DescribeBudgetsResponse_Budgets = &sdU0B
+var DescribeBudgetsResponse_NextToken = &srTjW
+
+var DescribeBudgetSpendForPrincipalRequest = &s0dIa
+var DescribeBudgetSpendForPrincipalRequest_AccountId = &sUm09
+var DescribeBudgetSpendForPrincipalRequest_Principal = &swImP
+var DescribeBudgetSpendForPrincipalRequest_MaxResults = &skccY
+var DescribeBudgetSpendForPrincipalRequest_NextToken = &stCqa
+
+var DescribeBudgetSpendForPrincipalResponse = &sBzqq
+var DescribeBudgetSpendForPrincipalResponse_SpendByBudget = &sOoUU
+var DescribeBudgetSpendForPrincipalResponse_NextToken = &sBnI4
+
+var DescribeBudgetSpendRequest = &sVmSi
+var DescribeBudgetSpendRequest_AccountId = &sJk08
+var DescribeBudgetSpendRequest_BudgetName = &sl9HH
+var DescribeBudgetSpendRequest_GroupBy = &sI737
+var DescribeBudgetSpendRequest_FilterExpression = &ski3D
+var DescribeBudgetSpendRequest_MaxResults = &sXWuo
+var DescribeBudgetSpendRequest_NextToken = &sUmMf
+
+var DescribeBudgetSpendResponse = &sZJHF
+var DescribeBudgetSpendResponse_BudgetLimit = &sUj9B
+var DescribeBudgetSpendResponse_BudgetLimitDimensions = &sBwQ5
+var DescribeBudgetSpendResponse_GroupDefinitions = &s0I8S
+var DescribeBudgetSpendResponse_SpendByGroup = &sZxGe
+var DescribeBudgetSpendResponse_TimePeriod = &s9UjS
+var DescribeBudgetSpendResponse_LastUpdatedTime = &sKvpo
+var DescribeBudgetSpendResponse_NextToken = &sQXu4
+
+var DescribeNotificationsForBudgetRequest = &sc3qB
+var DescribeNotificationsForBudgetRequest_AccountId = &sLUoS
+var DescribeNotificationsForBudgetRequest_BudgetName = &sWmzZ
+var DescribeNotificationsForBudgetRequest_MaxResults = &sgrgX
+var DescribeNotificationsForBudgetRequest_NextToken = &sSCqT
+
+var DescribeNotificationsForBudgetResponse = &srSYr
+var DescribeNotificationsForBudgetResponse_Notifications = &sRlWR
+var DescribeNotificationsForBudgetResponse_NextToken = &sbyfh
+
+var DescribeSubscribersForNotificationRequest = &sgLiR
+var DescribeSubscribersForNotificationRequest_AccountId = &szS3l
+var DescribeSubscribersForNotificationRequest_BudgetName = &s92Gj
+var DescribeSubscribersForNotificationRequest_Notification = &sRGy0
+var DescribeSubscribersForNotificationRequest_MaxResults = &su6UK
+var DescribeSubscribersForNotificationRequest_NextToken = &sqpHw
+
+var DescribeSubscribersForNotificationResponse = &sGnSg
+var DescribeSubscribersForNotificationResponse_Subscribers = &sDPbh
+var DescribeSubscribersForNotificationResponse_NextToken = &sDcNQ
+
+var ExecuteBudgetActionRequest = &sDfbE
+var ExecuteBudgetActionRequest_AccountId = &sIQs8
+var ExecuteBudgetActionRequest_BudgetName = &siPPm
+var ExecuteBudgetActionRequest_ActionId = &sEit5
+var ExecuteBudgetActionRequest_ExecutionType = &sQ7g7
+
+var ExecuteBudgetActionResponse = &svseo
+var ExecuteBudgetActionResponse_AccountId = &smpqv
+var ExecuteBudgetActionResponse_BudgetName = &sZanE
+var ExecuteBudgetActionResponse_ActionId = &s3DV8
+var ExecuteBudgetActionResponse_ExecutionType = &sA8a4
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceARN = &sDOAh
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_ResourceTags = &sL5MV
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceARN = &sdysU
+var TagResourceRequest_ResourceTags = &scMf8
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceARN = &sELzD
+var UntagResourceRequest_ResourceTagKeys = &sqzq9
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateBudgetActionRequest = &sWCD4
+var UpdateBudgetActionRequest_AccountId = &sNvNK
+var UpdateBudgetActionRequest_BudgetName = &sC625
+var UpdateBudgetActionRequest_ActionId = &sHSu2
+var UpdateBudgetActionRequest_NotificationType = &sTF75
+var UpdateBudgetActionRequest_ActionThreshold = &s5CGc
+var UpdateBudgetActionRequest_Definition = &snkxh
+var UpdateBudgetActionRequest_ExecutionRoleArn = &sUjud
+var UpdateBudgetActionRequest_ApprovalModel = &stTCM
+var UpdateBudgetActionRequest_Subscribers = &s0K0B
+
+var UpdateBudgetActionResponse = &sVf0v
+var UpdateBudgetActionResponse_AccountId = &synV8
+var UpdateBudgetActionResponse_BudgetName = &sG4XO
+var UpdateBudgetActionResponse_OldAction = &s1J6p
+var UpdateBudgetActionResponse_NewAction = &sFUea
+
+var UpdateBudgetRequest = &s925T
+var UpdateBudgetRequest_AccountId = &sGjn1
+var UpdateBudgetRequest_NewBudget = &sFW1U
+
+var UpdateBudgetResponse = &ssIZF
+
+var UpdateNotificationRequest = &srLF9
+var UpdateNotificationRequest_AccountId = &sBtB1
+var UpdateNotificationRequest_BudgetName = &sFcGQ
+var UpdateNotificationRequest_OldNotification = &s7i4a
+var UpdateNotificationRequest_NewNotification = &srttj
+
+var UpdateNotificationResponse = &sG5Af
+
+var UpdateSubscriberRequest = &sOCOr
+var UpdateSubscriberRequest_AccountId = &s31ps
+var UpdateSubscriberRequest_BudgetName = &sfstX
+var UpdateSubscriberRequest_Notification = &sso4s
+var UpdateSubscriberRequest_OldSubscriber = &sJYdK
+var UpdateSubscriberRequest_NewSubscriber = &sAfO5
+
+var UpdateSubscriberResponse = &sBnTY
+
+var AWSBudgetServiceGateway = &smithy.ServiceSchema{Schema: &s9MIB, Version: "2016-10-20"}

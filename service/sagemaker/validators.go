@@ -30,6 +30,46 @@ func (m *validateOpAddAssociation) HandleInitialize(ctx context.Context, in midd
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpAddCandidate struct {
+}
+
+func (*validateOpAddCandidate) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpAddCandidate) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*AddCandidateInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpAddCandidateInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpAddInferenceGateway struct {
+}
+
+func (*validateOpAddInferenceGateway) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpAddInferenceGateway) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*AddInferenceGatewayInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpAddInferenceGatewayInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpAddTags struct {
 }
 
@@ -410,6 +450,26 @@ func (m *validateOpCreateAutoMLJobV2) HandleInitialize(ctx context.Context, in m
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCreateClusterExtension struct {
+}
+
+func (*validateOpCreateClusterExtension) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateClusterExtension) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateClusterExtensionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateClusterExtensionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCreateCluster struct {
 }
 
@@ -750,6 +810,26 @@ func (m *validateOpCreateFlowDefinition) HandleInitialize(ctx context.Context, i
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCreateGlobalInferenceGateway struct {
+}
+
+func (*validateOpCreateGlobalInferenceGateway) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateGlobalInferenceGateway) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateGlobalInferenceGatewayInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateGlobalInferenceGatewayInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCreateHubContentPresignedUrls struct {
 }
 
@@ -950,6 +1030,26 @@ func (m *validateOpCreateInferenceRecommendationsJob) HandleInitialize(ctx conte
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCreateInferenceRouter struct {
+}
+
+func (*validateOpCreateInferenceRouter) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateInferenceRouter) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateInferenceRouterInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateInferenceRouterInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCreateJob struct {
 }
 
@@ -985,6 +1085,26 @@ func (m *validateOpCreateLabelingJob) HandleInitialize(ctx context.Context, in m
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpCreateLabelingJobInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateLeaderboard struct {
+}
+
+func (*validateOpCreateLeaderboard) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateLeaderboard) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateLeaderboardInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateLeaderboardInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1125,6 +1245,26 @@ func (m *validateOpCreateModel) HandleInitialize(ctx context.Context, in middlew
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpCreateModelInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateModelMonitorConfig struct {
+}
+
+func (*validateOpCreateModelMonitorConfig) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateModelMonitorConfig) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateModelMonitorConfigInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateModelMonitorConfigInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1530,6 +1670,26 @@ func (m *validateOpCreateTrainingPlan) HandleInitialize(ctx context.Context, in 
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCreateTrainingSession struct {
+}
+
+func (*validateOpCreateTrainingSession) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateTrainingSession) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateTrainingSessionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateTrainingSessionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCreateTransformJob struct {
 }
 
@@ -1830,6 +1990,46 @@ func (m *validateOpDeleteAssociation) HandleInitialize(ctx context.Context, in m
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDeleteCandidate struct {
+}
+
+func (*validateOpDeleteCandidate) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteCandidate) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteCandidateInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteCandidateInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteClusterExtension struct {
+}
+
+func (*validateOpDeleteClusterExtension) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteClusterExtension) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteClusterExtensionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteClusterExtensionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeleteCluster struct {
 }
 
@@ -2090,6 +2290,26 @@ func (m *validateOpDeleteEndpoint) HandleInitialize(ctx context.Context, in midd
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDeleteEndpointPolicy struct {
+}
+
+func (*validateOpDeleteEndpointPolicy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteEndpointPolicy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteEndpointPolicyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteEndpointPolicyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeleteExperiment struct {
 }
 
@@ -2145,6 +2365,26 @@ func (m *validateOpDeleteFlowDefinition) HandleInitialize(ctx context.Context, i
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDeleteFlowDefinitionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteGlobalInferenceGateway struct {
+}
+
+func (*validateOpDeleteGlobalInferenceGateway) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteGlobalInferenceGateway) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteGlobalInferenceGatewayInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteGlobalInferenceGatewayInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -2330,6 +2570,26 @@ func (m *validateOpDeleteInferenceExperiment) HandleInitialize(ctx context.Conte
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDeleteInferenceRouter struct {
+}
+
+func (*validateOpDeleteInferenceRouter) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteInferenceRouter) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteInferenceRouterInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteInferenceRouterInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeleteJob struct {
 }
 
@@ -2345,6 +2605,26 @@ func (m *validateOpDeleteJob) HandleInitialize(ctx context.Context, in middlewar
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDeleteJobInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteLeaderboard struct {
+}
+
+func (*validateOpDeleteLeaderboard) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteLeaderboard) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteLeaderboardInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteLeaderboardInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -2465,6 +2745,26 @@ func (m *validateOpDeleteModel) HandleInitialize(ctx context.Context, in middlew
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDeleteModelInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteModelMonitorConfig struct {
+}
+
+func (*validateOpDeleteModelMonitorConfig) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteModelMonitorConfig) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteModelMonitorConfigInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteModelMonitorConfigInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -2790,6 +3090,26 @@ func (m *validateOpDeleteTrainingJob) HandleInitialize(ctx context.Context, in m
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDeleteTrainingSession struct {
+}
+
+func (*validateOpDeleteTrainingSession) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteTrainingSession) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteTrainingSessionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteTrainingSessionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeleteTrialComponent struct {
 }
 
@@ -3110,6 +3430,26 @@ func (m *validateOpDescribeAutoMLJobV2) HandleInitialize(ctx context.Context, in
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDescribeCapacityReservation struct {
+}
+
+func (*validateOpDescribeCapacityReservation) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDescribeCapacityReservation) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DescribeCapacityReservationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDescribeCapacityReservationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDescribeClusterEvent struct {
 }
 
@@ -3125,6 +3465,26 @@ func (m *validateOpDescribeClusterEvent) HandleInitialize(ctx context.Context, i
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDescribeClusterEventInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDescribeClusterExtension struct {
+}
+
+func (*validateOpDescribeClusterExtension) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDescribeClusterExtension) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DescribeClusterExtensionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDescribeClusterExtensionInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -3165,6 +3525,26 @@ func (m *validateOpDescribeClusterNode) HandleInitialize(ctx context.Context, in
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDescribeClusterNodeInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDescribeClusterOperation struct {
+}
+
+func (*validateOpDescribeClusterOperation) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDescribeClusterOperation) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DescribeClusterOperationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDescribeClusterOperationInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -3510,6 +3890,26 @@ func (m *validateOpDescribeFlowDefinition) HandleInitialize(ctx context.Context,
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDescribeGlobalInferenceGateway struct {
+}
+
+func (*validateOpDescribeGlobalInferenceGateway) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDescribeGlobalInferenceGateway) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DescribeGlobalInferenceGatewayInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDescribeGlobalInferenceGatewayInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDescribeHubContent struct {
 }
 
@@ -3685,6 +4085,26 @@ func (m *validateOpDescribeInferenceRecommendationsJob) HandleInitialize(ctx con
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDescribeInferenceRecommendationsJobInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDescribeInferenceRouter struct {
+}
+
+func (*validateOpDescribeInferenceRouter) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDescribeInferenceRouter) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DescribeInferenceRouterInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDescribeInferenceRouterInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -4190,6 +4610,26 @@ func (m *validateOpDescribeReservedCapacity) HandleInitialize(ctx context.Contex
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDescribeResourceAssociations struct {
+}
+
+func (*validateOpDescribeResourceAssociations) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDescribeResourceAssociations) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DescribeResourceAssociationsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDescribeResourceAssociationsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDescribeSpace struct {
 }
 
@@ -4305,6 +4745,26 @@ func (m *validateOpDescribeTrainingPlan) HandleInitialize(ctx context.Context, i
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDescribeTrainingPlanInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDescribeTrainingSession struct {
+}
+
+func (*validateOpDescribeTrainingSession) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDescribeTrainingSession) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DescribeTrainingSessionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDescribeTrainingSessionInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -4490,6 +4950,46 @@ func (m *validateOpExtendTrainingPlan) HandleInitialize(ctx context.Context, in 
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetCandidate struct {
+}
+
+func (*validateOpGetCandidate) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetCandidate) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetCandidateInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetCandidateInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetCapacityReservationUsage struct {
+}
+
+func (*validateOpGetCapacityReservationUsage) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetCapacityReservationUsage) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetCapacityReservationUsageInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetCapacityReservationUsageInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetDeviceFleetReport struct {
 }
 
@@ -4510,6 +5010,46 @@ func (m *validateOpGetDeviceFleetReport) HandleInitialize(ctx context.Context, i
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetEndpointPolicy struct {
+}
+
+func (*validateOpGetEndpointPolicy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetEndpointPolicy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetEndpointPolicyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetEndpointPolicyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetLeaderboard struct {
+}
+
+func (*validateOpGetLeaderboard) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetLeaderboard) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetLeaderboardInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetLeaderboardInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetLineageGroupPolicy struct {
 }
 
@@ -4525,6 +5065,46 @@ func (m *validateOpGetLineageGroupPolicy) HandleInitialize(ctx context.Context, 
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpGetLineageGroupPolicyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetModelMonitorConfig struct {
+}
+
+func (*validateOpGetModelMonitorConfig) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetModelMonitorConfig) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetModelMonitorConfigInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetModelMonitorConfigInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetModelMonitorExecution struct {
+}
+
+func (*validateOpGetModelMonitorExecution) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetModelMonitorExecution) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetModelMonitorExecutionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetModelMonitorExecutionInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -4650,6 +5230,46 @@ func (m *validateOpListCandidatesForAutoMLJob) HandleInitialize(ctx context.Cont
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpListCandidates struct {
+}
+
+func (*validateOpListCandidates) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListCandidates) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListCandidatesInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListCandidatesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListCapacityReservations struct {
+}
+
+func (*validateOpListCapacityReservations) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListCapacityReservations) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListCapacityReservationsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListCapacityReservationsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpListClusterEvents struct {
 }
 
@@ -4670,6 +5290,46 @@ func (m *validateOpListClusterEvents) HandleInitialize(ctx context.Context, in m
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpListClusterExtensions struct {
+}
+
+func (*validateOpListClusterExtensions) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListClusterExtensions) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListClusterExtensionsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListClusterExtensionsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListClusterExtensionVersions struct {
+}
+
+func (*validateOpListClusterExtensionVersions) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListClusterExtensionVersions) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListClusterExtensionVersionsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListClusterExtensionVersionsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpListClusterNodes struct {
 }
 
@@ -4685,6 +5345,46 @@ func (m *validateOpListClusterNodes) HandleInitialize(ctx context.Context, in mi
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpListClusterNodesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListClusterOperations struct {
+}
+
+func (*validateOpListClusterOperations) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListClusterOperations) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListClusterOperationsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListClusterOperationsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListGlobalInferenceGateways struct {
+}
+
+func (*validateOpListGlobalInferenceGateways) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListGlobalInferenceGateways) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListGlobalInferenceGatewaysInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListGlobalInferenceGatewaysInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -4745,6 +5445,26 @@ func (m *validateOpListImageVersions) HandleInitialize(ctx context.Context, in m
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpListImageVersionsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListInferenceGateways struct {
+}
+
+func (*validateOpListInferenceGateways) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListInferenceGateways) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListInferenceGatewaysInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListInferenceGatewaysInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -4885,6 +5605,46 @@ func (m *validateOpListModelMetadata) HandleInitialize(ctx context.Context, in m
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpListModelMetadataInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListModelMonitorConfigs struct {
+}
+
+func (*validateOpListModelMonitorConfigs) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListModelMonitorConfigs) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListModelMonitorConfigsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListModelMonitorConfigsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListModelMonitorExecutions struct {
+}
+
+func (*validateOpListModelMonitorExecutions) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListModelMonitorExecutions) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListModelMonitorExecutionsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListModelMonitorExecutionsInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -5070,6 +5830,46 @@ func (m *validateOpListUltraServersByReservedCapacity) HandleInitialize(ctx cont
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpMoveClusterNodes struct {
+}
+
+func (*validateOpMoveClusterNodes) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpMoveClusterNodes) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*MoveClusterNodesInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpMoveClusterNodesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpPutEndpointPolicy struct {
+}
+
+func (*validateOpPutEndpointPolicy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpPutEndpointPolicy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*PutEndpointPolicyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpPutEndpointPolicyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpPutModelPackageGroupPolicy struct {
 }
 
@@ -5105,6 +5905,26 @@ func (m *validateOpRegisterDevices) HandleInitialize(ctx context.Context, in mid
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpRegisterDevicesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpRemoveInferenceGateway struct {
+}
+
+func (*validateOpRemoveInferenceGateway) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpRemoveInferenceGateway) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*RemoveInferenceGatewayInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpRemoveInferenceGatewayInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -5730,6 +6550,26 @@ func (m *validateOpStopTrainingJob) HandleInitialize(ctx context.Context, in mid
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpStopTrainingSession struct {
+}
+
+func (*validateOpStopTrainingSession) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpStopTrainingSession) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*StopTrainingSessionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpStopTrainingSessionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpStopTransformJob struct {
 }
 
@@ -5805,6 +6645,26 @@ func (m *validateOpUpdateArtifact) HandleInitialize(ctx context.Context, in midd
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpUpdateArtifactInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUpdateClusterExtension struct {
+}
+
+func (*validateOpUpdateClusterExtension) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateClusterExtension) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateClusterExtensionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateClusterExtensionInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -6090,6 +6950,26 @@ func (m *validateOpUpdateFeatureMetadata) HandleInitialize(ctx context.Context, 
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateGlobalInferenceGateway struct {
+}
+
+func (*validateOpUpdateGlobalInferenceGateway) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateGlobalInferenceGateway) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateGlobalInferenceGatewayInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateGlobalInferenceGatewayInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateHubContent struct {
 }
 
@@ -6250,6 +7130,26 @@ func (m *validateOpUpdateInferenceExperiment) HandleInitialize(ctx context.Conte
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateInferenceRouter struct {
+}
+
+func (*validateOpUpdateInferenceRouter) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateInferenceRouter) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateInferenceRouterInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateInferenceRouterInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateMlflowApp struct {
 }
 
@@ -6305,6 +7205,26 @@ func (m *validateOpUpdateModelCard) HandleInitialize(ctx context.Context, in mid
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpUpdateModelCardInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUpdateModelMonitorConfig struct {
+}
+
+func (*validateOpUpdateModelMonitorConfig) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateModelMonitorConfig) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateModelMonitorConfigInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateModelMonitorConfigInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -6550,6 +7470,26 @@ func (m *validateOpUpdateTrainingJob) HandleInitialize(ctx context.Context, in m
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateTrainingPlan struct {
+}
+
+func (*validateOpUpdateTrainingPlan) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateTrainingPlan) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateTrainingPlanInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateTrainingPlanInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateTrialComponent struct {
 }
 
@@ -6654,6 +7594,14 @@ func addOpAddAssociationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpAddAssociation{}, middleware.After)
 }
 
+func addOpAddCandidateValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpAddCandidate{}, middleware.After)
+}
+
+func addOpAddInferenceGatewayValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpAddInferenceGateway{}, middleware.After)
+}
+
 func addOpAddTagsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpAddTags{}, middleware.After)
 }
@@ -6730,6 +7678,10 @@ func addOpCreateAutoMLJobV2ValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateAutoMLJobV2{}, middleware.After)
 }
 
+func addOpCreateClusterExtensionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateClusterExtension{}, middleware.After)
+}
+
 func addOpCreateClusterValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateCluster{}, middleware.After)
 }
@@ -6798,6 +7750,10 @@ func addOpCreateFlowDefinitionValidationMiddleware(stack *middleware.Stack) erro
 	return stack.Initialize.Add(&validateOpCreateFlowDefinition{}, middleware.After)
 }
 
+func addOpCreateGlobalInferenceGatewayValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateGlobalInferenceGateway{}, middleware.After)
+}
+
 func addOpCreateHubContentPresignedUrlsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateHubContentPresignedUrls{}, middleware.After)
 }
@@ -6838,12 +7794,20 @@ func addOpCreateInferenceRecommendationsJobValidationMiddleware(stack *middlewar
 	return stack.Initialize.Add(&validateOpCreateInferenceRecommendationsJob{}, middleware.After)
 }
 
+func addOpCreateInferenceRouterValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateInferenceRouter{}, middleware.After)
+}
+
 func addOpCreateJobValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateJob{}, middleware.After)
 }
 
 func addOpCreateLabelingJobValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateLabelingJob{}, middleware.After)
+}
+
+func addOpCreateLeaderboardValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateLeaderboard{}, middleware.After)
 }
 
 func addOpCreateMlflowAppValidationMiddleware(stack *middleware.Stack) error {
@@ -6872,6 +7836,10 @@ func addOpCreateModelExplainabilityJobDefinitionValidationMiddleware(stack *midd
 
 func addOpCreateModelValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateModel{}, middleware.After)
+}
+
+func addOpCreateModelMonitorConfigValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateModelMonitorConfig{}, middleware.After)
 }
 
 func addOpCreateModelPackageGroupValidationMiddleware(stack *middleware.Stack) error {
@@ -6954,6 +7922,10 @@ func addOpCreateTrainingPlanValidationMiddleware(stack *middleware.Stack) error 
 	return stack.Initialize.Add(&validateOpCreateTrainingPlan{}, middleware.After)
 }
 
+func addOpCreateTrainingSessionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateTrainingSession{}, middleware.After)
+}
+
 func addOpCreateTransformJobValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateTransformJob{}, middleware.After)
 }
@@ -7014,6 +7986,14 @@ func addOpDeleteAssociationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteAssociation{}, middleware.After)
 }
 
+func addOpDeleteCandidateValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteCandidate{}, middleware.After)
+}
+
+func addOpDeleteClusterExtensionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteClusterExtension{}, middleware.After)
+}
+
 func addOpDeleteClusterValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteCluster{}, middleware.After)
 }
@@ -7066,6 +8046,10 @@ func addOpDeleteEndpointValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteEndpoint{}, middleware.After)
 }
 
+func addOpDeleteEndpointPolicyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteEndpointPolicy{}, middleware.After)
+}
+
 func addOpDeleteExperimentValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteExperiment{}, middleware.After)
 }
@@ -7076,6 +8060,10 @@ func addOpDeleteFeatureGroupValidationMiddleware(stack *middleware.Stack) error 
 
 func addOpDeleteFlowDefinitionValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteFlowDefinition{}, middleware.After)
+}
+
+func addOpDeleteGlobalInferenceGatewayValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteGlobalInferenceGateway{}, middleware.After)
 }
 
 func addOpDeleteHubContentValidationMiddleware(stack *middleware.Stack) error {
@@ -7114,8 +8102,16 @@ func addOpDeleteInferenceExperimentValidationMiddleware(stack *middleware.Stack)
 	return stack.Initialize.Add(&validateOpDeleteInferenceExperiment{}, middleware.After)
 }
 
+func addOpDeleteInferenceRouterValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteInferenceRouter{}, middleware.After)
+}
+
 func addOpDeleteJobValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteJob{}, middleware.After)
+}
+
+func addOpDeleteLeaderboardValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteLeaderboard{}, middleware.After)
 }
 
 func addOpDeleteMlflowAppValidationMiddleware(stack *middleware.Stack) error {
@@ -7140,6 +8136,10 @@ func addOpDeleteModelExplainabilityJobDefinitionValidationMiddleware(stack *midd
 
 func addOpDeleteModelValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteModel{}, middleware.After)
+}
+
+func addOpDeleteModelMonitorConfigValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteModelMonitorConfig{}, middleware.After)
 }
 
 func addOpDeleteModelPackageGroupValidationMiddleware(stack *middleware.Stack) error {
@@ -7206,6 +8206,10 @@ func addOpDeleteTrainingJobValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteTrainingJob{}, middleware.After)
 }
 
+func addOpDeleteTrainingSessionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteTrainingSession{}, middleware.After)
+}
+
 func addOpDeleteTrialComponentValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteTrialComponent{}, middleware.After)
 }
@@ -7270,8 +8274,16 @@ func addOpDescribeAutoMLJobV2ValidationMiddleware(stack *middleware.Stack) error
 	return stack.Initialize.Add(&validateOpDescribeAutoMLJobV2{}, middleware.After)
 }
 
+func addOpDescribeCapacityReservationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDescribeCapacityReservation{}, middleware.After)
+}
+
 func addOpDescribeClusterEventValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDescribeClusterEvent{}, middleware.After)
+}
+
+func addOpDescribeClusterExtensionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDescribeClusterExtension{}, middleware.After)
 }
 
 func addOpDescribeClusterValidationMiddleware(stack *middleware.Stack) error {
@@ -7280,6 +8292,10 @@ func addOpDescribeClusterValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpDescribeClusterNodeValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDescribeClusterNode{}, middleware.After)
+}
+
+func addOpDescribeClusterOperationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDescribeClusterOperation{}, middleware.After)
 }
 
 func addOpDescribeClusterSchedulerConfigValidationMiddleware(stack *middleware.Stack) error {
@@ -7350,6 +8366,10 @@ func addOpDescribeFlowDefinitionValidationMiddleware(stack *middleware.Stack) er
 	return stack.Initialize.Add(&validateOpDescribeFlowDefinition{}, middleware.After)
 }
 
+func addOpDescribeGlobalInferenceGatewayValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDescribeGlobalInferenceGateway{}, middleware.After)
+}
+
 func addOpDescribeHubContentValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDescribeHubContent{}, middleware.After)
 }
@@ -7384,6 +8404,10 @@ func addOpDescribeInferenceExperimentValidationMiddleware(stack *middleware.Stac
 
 func addOpDescribeInferenceRecommendationsJobValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDescribeInferenceRecommendationsJob{}, middleware.After)
+}
+
+func addOpDescribeInferenceRouterValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDescribeInferenceRouter{}, middleware.After)
 }
 
 func addOpDescribeJobValidationMiddleware(stack *middleware.Stack) error {
@@ -7486,6 +8510,10 @@ func addOpDescribeReservedCapacityValidationMiddleware(stack *middleware.Stack) 
 	return stack.Initialize.Add(&validateOpDescribeReservedCapacity{}, middleware.After)
 }
 
+func addOpDescribeResourceAssociationsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDescribeResourceAssociations{}, middleware.After)
+}
+
 func addOpDescribeSpaceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDescribeSpace{}, middleware.After)
 }
@@ -7508,6 +8536,10 @@ func addOpDescribeTrainingPlanExtensionHistoryValidationMiddleware(stack *middle
 
 func addOpDescribeTrainingPlanValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDescribeTrainingPlan{}, middleware.After)
+}
+
+func addOpDescribeTrainingSessionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDescribeTrainingSession{}, middleware.After)
 }
 
 func addOpDescribeTransformJobValidationMiddleware(stack *middleware.Stack) error {
@@ -7546,12 +8578,36 @@ func addOpExtendTrainingPlanValidationMiddleware(stack *middleware.Stack) error 
 	return stack.Initialize.Add(&validateOpExtendTrainingPlan{}, middleware.After)
 }
 
+func addOpGetCandidateValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetCandidate{}, middleware.After)
+}
+
+func addOpGetCapacityReservationUsageValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetCapacityReservationUsage{}, middleware.After)
+}
+
 func addOpGetDeviceFleetReportValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetDeviceFleetReport{}, middleware.After)
 }
 
+func addOpGetEndpointPolicyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetEndpointPolicy{}, middleware.After)
+}
+
+func addOpGetLeaderboardValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetLeaderboard{}, middleware.After)
+}
+
 func addOpGetLineageGroupPolicyValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetLineageGroupPolicy{}, middleware.After)
+}
+
+func addOpGetModelMonitorConfigValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetModelMonitorConfig{}, middleware.After)
+}
+
+func addOpGetModelMonitorExecutionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetModelMonitorExecution{}, middleware.After)
 }
 
 func addOpGetModelPackageGroupPolicyValidationMiddleware(stack *middleware.Stack) error {
@@ -7578,12 +8634,36 @@ func addOpListCandidatesForAutoMLJobValidationMiddleware(stack *middleware.Stack
 	return stack.Initialize.Add(&validateOpListCandidatesForAutoMLJob{}, middleware.After)
 }
 
+func addOpListCandidatesValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListCandidates{}, middleware.After)
+}
+
+func addOpListCapacityReservationsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListCapacityReservations{}, middleware.After)
+}
+
 func addOpListClusterEventsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListClusterEvents{}, middleware.After)
 }
 
+func addOpListClusterExtensionsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListClusterExtensions{}, middleware.After)
+}
+
+func addOpListClusterExtensionVersionsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListClusterExtensionVersions{}, middleware.After)
+}
+
 func addOpListClusterNodesValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListClusterNodes{}, middleware.After)
+}
+
+func addOpListClusterOperationsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListClusterOperations{}, middleware.After)
+}
+
+func addOpListGlobalInferenceGatewaysValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListGlobalInferenceGateways{}, middleware.After)
 }
 
 func addOpListHubContentsValidationMiddleware(stack *middleware.Stack) error {
@@ -7596,6 +8676,10 @@ func addOpListHubContentVersionsValidationMiddleware(stack *middleware.Stack) er
 
 func addOpListImageVersionsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListImageVersions{}, middleware.After)
+}
+
+func addOpListInferenceGatewaysValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListInferenceGateways{}, middleware.After)
 }
 
 func addOpListInferenceRecommendationsJobStepsValidationMiddleware(stack *middleware.Stack) error {
@@ -7624,6 +8708,14 @@ func addOpListModelCardVersionsValidationMiddleware(stack *middleware.Stack) err
 
 func addOpListModelMetadataValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListModelMetadata{}, middleware.After)
+}
+
+func addOpListModelMonitorConfigsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListModelMonitorConfigs{}, middleware.After)
+}
+
+func addOpListModelMonitorExecutionsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListModelMonitorExecutions{}, middleware.After)
 }
 
 func addOpListMonitoringAlertsValidationMiddleware(stack *middleware.Stack) error {
@@ -7662,12 +8754,24 @@ func addOpListUltraServersByReservedCapacityValidationMiddleware(stack *middlewa
 	return stack.Initialize.Add(&validateOpListUltraServersByReservedCapacity{}, middleware.After)
 }
 
+func addOpMoveClusterNodesValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpMoveClusterNodes{}, middleware.After)
+}
+
+func addOpPutEndpointPolicyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpPutEndpointPolicy{}, middleware.After)
+}
+
 func addOpPutModelPackageGroupPolicyValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpPutModelPackageGroupPolicy{}, middleware.After)
 }
 
 func addOpRegisterDevicesValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpRegisterDevices{}, middleware.After)
+}
+
+func addOpRemoveInferenceGatewayValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpRemoveInferenceGateway{}, middleware.After)
 }
 
 func addOpRenderUiTemplateValidationMiddleware(stack *middleware.Stack) error {
@@ -7794,6 +8898,10 @@ func addOpStopTrainingJobValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpStopTrainingJob{}, middleware.After)
 }
 
+func addOpStopTrainingSessionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpStopTrainingSession{}, middleware.After)
+}
+
 func addOpStopTransformJobValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpStopTransformJob{}, middleware.After)
 }
@@ -7808,6 +8916,10 @@ func addOpUpdateAppImageConfigValidationMiddleware(stack *middleware.Stack) erro
 
 func addOpUpdateArtifactValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateArtifact{}, middleware.After)
+}
+
+func addOpUpdateClusterExtensionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateClusterExtension{}, middleware.After)
 }
 
 func addOpUpdateClusterValidationMiddleware(stack *middleware.Stack) error {
@@ -7866,6 +8978,10 @@ func addOpUpdateFeatureMetadataValidationMiddleware(stack *middleware.Stack) err
 	return stack.Initialize.Add(&validateOpUpdateFeatureMetadata{}, middleware.After)
 }
 
+func addOpUpdateGlobalInferenceGatewayValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateGlobalInferenceGateway{}, middleware.After)
+}
+
 func addOpUpdateHubContentValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateHubContent{}, middleware.After)
 }
@@ -7898,6 +9014,10 @@ func addOpUpdateInferenceExperimentValidationMiddleware(stack *middleware.Stack)
 	return stack.Initialize.Add(&validateOpUpdateInferenceExperiment{}, middleware.After)
 }
 
+func addOpUpdateInferenceRouterValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateInferenceRouter{}, middleware.After)
+}
+
 func addOpUpdateMlflowAppValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateMlflowApp{}, middleware.After)
 }
@@ -7908,6 +9028,10 @@ func addOpUpdateMlflowTrackingServerValidationMiddleware(stack *middleware.Stack
 
 func addOpUpdateModelCardValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateModelCard{}, middleware.After)
+}
+
+func addOpUpdateModelMonitorConfigValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateModelMonitorConfig{}, middleware.After)
 }
 
 func addOpUpdateModelPackageValidationMiddleware(stack *middleware.Stack) error {
@@ -7956,6 +9080,10 @@ func addOpUpdateSpaceValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpUpdateTrainingJobValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateTrainingJob{}, middleware.After)
+}
+
+func addOpUpdateTrainingPlanValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateTrainingPlan{}, middleware.After)
 }
 
 func addOpUpdateTrialComponentValidationMiddleware(stack *middleware.Stack) error {
@@ -8395,6 +9523,111 @@ func validateAIMlflowConfig(v *types.AIMlflowConfig) error {
 	}
 }
 
+func validateAIRecommendationAcceleratorLimit(v *types.AIRecommendationAcceleratorLimit) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AIRecommendationAcceleratorLimit"}
+	if v.Selector == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Selector"))
+	} else if v.Selector != nil {
+		if err := validateAIRecommendationNodeSelector(v.Selector); err != nil {
+			invalidParams.AddNested("Selector", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.MaxAcceleratorDevices == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("MaxAcceleratorDevices"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAIRecommendationAcceleratorLimitList(v []types.AIRecommendationAcceleratorLimit) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AIRecommendationAcceleratorLimitList"}
+	for i := range v {
+		if err := validateAIRecommendationAcceleratorLimit(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAIRecommendationClusterConfig(v *types.AIRecommendationClusterConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AIRecommendationClusterConfig"}
+	if v.ClusterArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ClusterArn"))
+	}
+	if v.Namespace == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Namespace"))
+	}
+	if v.ComputeAllowance == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ComputeAllowance"))
+	} else if v.ComputeAllowance != nil {
+		if err := validateAIRecommendationComputeAllowance(v.ComputeAllowance); err != nil {
+			invalidParams.AddNested("ComputeAllowance", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAIRecommendationComputeAllowance(v *types.AIRecommendationComputeAllowance) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AIRecommendationComputeAllowance"}
+	if v.NodeLimits == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("NodeLimits"))
+	} else if v.NodeLimits != nil {
+		if err := validateAIRecommendationNodeLimitList(v.NodeLimits); err != nil {
+			invalidParams.AddNested("NodeLimits", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAIRecommendationComputeSpec(v *types.AIRecommendationComputeSpec) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AIRecommendationComputeSpec"}
+	if v.ClusterConfig != nil {
+		if err := validateAIRecommendationClusterConfig(v.ClusterConfig); err != nil {
+			invalidParams.AddNested("ClusterConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.ResourceLimits != nil {
+		if err := validateAIRecommendationResourceLimits(v.ResourceLimits); err != nil {
+			invalidParams.AddNested("ResourceLimits", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateAIRecommendationConstraint(v *types.AIRecommendationConstraint) error {
 	if v == nil {
 		return nil
@@ -8419,6 +9652,60 @@ func validateAIRecommendationConstraintList(v []types.AIRecommendationConstraint
 		if err := validateAIRecommendationConstraint(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAIRecommendationNodeLimit(v *types.AIRecommendationNodeLimit) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AIRecommendationNodeLimit"}
+	if v.Selector == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Selector"))
+	} else if v.Selector != nil {
+		if err := validateAIRecommendationNodeSelector(v.Selector); err != nil {
+			invalidParams.AddNested("Selector", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.MaxNodes == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("MaxNodes"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAIRecommendationNodeLimitList(v []types.AIRecommendationNodeLimit) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AIRecommendationNodeLimitList"}
+	for i := range v {
+		if err := validateAIRecommendationNodeLimit(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAIRecommendationNodeSelector(v *types.AIRecommendationNodeSelector) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AIRecommendationNodeSelector"}
+	if len(v.InstanceType) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("InstanceType"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -8454,6 +9741,23 @@ func validateAIRecommendationPerformanceTarget(v *types.AIRecommendationPerforma
 	} else if v.Constraints != nil {
 		if err := validateAIRecommendationConstraintList(v.Constraints); err != nil {
 			invalidParams.AddNested("Constraints", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAIRecommendationResourceLimits(v *types.AIRecommendationResourceLimits) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AIRecommendationResourceLimits"}
+	if v.AcceleratorLimits != nil {
+		if err := validateAIRecommendationAcceleratorLimitList(v.AcceleratorLimits); err != nil {
+			invalidParams.AddNested("AcceleratorLimits", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -9162,6 +10466,21 @@ func validateBatchTransformInput(v *types.BatchTransformInput) error {
 	}
 }
 
+func validateBedrockModelSource(v *types.BedrockModelSource) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BedrockModelSource"}
+	if v.ModelId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ModelId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateBias(v *types.Bias) error {
 	if v == nil {
 		return nil
@@ -9216,6 +10535,41 @@ func validateCandidateGenerationConfig(v *types.CandidateGenerationConfig) error
 	if v.AlgorithmsConfig != nil {
 		if err := validateAutoMLAlgorithmsConfig(v.AlgorithmsConfig); err != nil {
 			invalidParams.AddNested("AlgorithmsConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateCapacityReservationFilter(v *types.CapacityReservationFilter) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CapacityReservationFilter"}
+	if len(v.Name) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.Values == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Values"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateCapacityReservationFilters(v []types.CapacityReservationFilter) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CapacityReservationFilters"}
+	for i := range v {
+		if err := validateCapacityReservationFilter(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -9625,6 +10979,24 @@ func validateClarifyTextConfig(v *types.ClarifyTextConfig) error {
 	}
 }
 
+func validateClusterAccountingDatabase(v *types.ClusterAccountingDatabase) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ClusterAccountingDatabase"}
+	if v.Endpoint == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Endpoint"))
+	}
+	if v.SecretArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SecretArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateClusterAutoPatchConfig(v *types.ClusterAutoPatchConfig) error {
 	if v == nil {
 		return nil
@@ -9884,6 +11256,11 @@ func validateClusterOrchestrator(v *types.ClusterOrchestrator) error {
 			invalidParams.AddNested("Eks", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.Slurm != nil {
+		if err := validateClusterOrchestratorSlurmConfig(v.Slurm); err != nil {
+			invalidParams.AddNested("Slurm", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -9898,6 +11275,23 @@ func validateClusterOrchestratorEksConfig(v *types.ClusterOrchestratorEksConfig)
 	invalidParams := smithy.InvalidParamsError{Context: "ClusterOrchestratorEksConfig"}
 	if v.ClusterArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ClusterArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateClusterOrchestratorSlurmConfig(v *types.ClusterOrchestratorSlurmConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ClusterOrchestratorSlurmConfig"}
+	if v.AccountingDatabase != nil {
+		if err := validateClusterAccountingDatabase(v.AccountingDatabase); err != nil {
+			invalidParams.AddNested("AccountingDatabase", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -10030,6 +11424,21 @@ func validateClusterTieredStorageConfig(v *types.ClusterTieredStorageConfig) err
 	invalidParams := smithy.InvalidParamsError{Context: "ClusterTieredStorageConfig"}
 	if len(v.Mode) == 0 {
 		invalidParams.Add(smithy.NewErrParamRequired("Mode"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateCodeCommitConfig(v *types.CodeCommitConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CodeCommitConfig"}
+	if v.RepositoryName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RepositoryName"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -10390,6 +11799,24 @@ func validateCreateTemplateProviderList(v []types.CreateTemplateProvider) error 
 	}
 }
 
+func validateCrossRegionTrafficConfig(v *types.CrossRegionTrafficConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CrossRegionTrafficConfig"}
+	if v.MaxInvocationsPerSecondPerInstance == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("MaxInvocationsPerSecondPerInstance"))
+	}
+	if v.MaxCrossRegionPercentPerEndpoint == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("MaxCrossRegionPercentPerEndpoint"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateCustomFileSystem(v types.CustomFileSystem) error {
 	if v == nil {
 		return nil
@@ -10682,6 +12109,21 @@ func validateDataSource(v *types.DataSource) error {
 	}
 }
 
+func validateDcgmMetrics(v *types.DcgmMetrics) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DcgmMetrics"}
+	if len(v.MetricLevel) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("MetricLevel"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateDebugHookConfig(v *types.DebugHookConfig) error {
 	if v == nil {
 		return nil
@@ -10937,6 +12379,70 @@ func validateDesiredWeightAndCapacityList(v []types.DesiredWeightAndCapacity) er
 	for i := range v {
 		if err := validateDesiredWeightAndCapacity(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateDestination(v *types.Destination) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "Destination"}
+	if v.ResourceArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ResourceArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateDestinationList(v []types.Destination) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DestinationList"}
+	for i := range v {
+		if err := validateDestination(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateDetailedObservabilityConfig(v *types.DetailedObservabilityConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DetailedObservabilityConfig"}
+	if v.DcgmMetrics != nil {
+		if err := validateDcgmMetrics(v.DcgmMetrics); err != nil {
+			invalidParams.AddNested("DcgmMetrics", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.HostMetrics != nil {
+		if err := validateHostMetrics(v.HostMetrics); err != nil {
+			invalidParams.AddNested("HostMetrics", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.NcclMetrics != nil {
+		if err := validateNcclMetrics(v.NcclMetrics); err != nil {
+			invalidParams.AddNested("NcclMetrics", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.NetworkMetrics != nil {
+		if err := validateNetworkMetrics(v.NetworkMetrics); err != nil {
+			invalidParams.AddNested("NetworkMetrics", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -11378,6 +12884,69 @@ func validateEnvironmentParameterRanges(v *types.EnvironmentParameterRanges) err
 	}
 }
 
+func validateEvalCriteriaConfig(v *types.EvalCriteriaConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "EvalCriteriaConfig"}
+	if v.EvalCriteriaArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EvalCriteriaArn"))
+	}
+	if v.Sampling == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Sampling"))
+	} else if v.Sampling != nil {
+		if err := validateModelMonitorSampling(v.Sampling); err != nil {
+			invalidParams.AddNested("Sampling", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateEvalCriteriaConfigList(v []types.EvalCriteriaConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "EvalCriteriaConfigList"}
+	for i := range v {
+		if err := validateEvalCriteriaConfig(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateEvaluationConfig(v types.EvaluationConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "EvaluationConfig"}
+	switch uv := v.(type) {
+	case *types.EvaluationConfigMemberEvalCriteria:
+		if err := validateEvalCriteriaConfig(&uv.Value); err != nil {
+			invalidParams.AddNested("[EvalCriteria]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.EvaluationConfigMemberEvalCriteriaList:
+		if err := validateEvalCriteriaConfigList(uv.Value); err != nil {
+			invalidParams.AddNested("[EvalCriteriaList]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateExplainability(v *types.Explainability) error {
 	if v == nil {
 		return nil
@@ -11610,6 +13179,144 @@ func validateGitConfig(v *types.GitConfig) error {
 	invalidParams := smithy.InvalidParamsError{Context: "GitConfig"}
 	if v.RepositoryUrl == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("RepositoryUrl"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateGlobalInferenceGatewayFilter(v *types.GlobalInferenceGatewayFilter) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GlobalInferenceGatewayFilter"}
+	if len(v.Name) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.Value == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Value"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateGlobalInferenceGatewayFilters(v []types.GlobalInferenceGatewayFilter) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GlobalInferenceGatewayFilters"}
+	for i := range v {
+		if err := validateGlobalInferenceGatewayFilter(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateGlobalInferenceGatewayMember(v *types.GlobalInferenceGatewayMember) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GlobalInferenceGatewayMember"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.Namespace == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Namespace"))
+	}
+	if v.ClusterArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ClusterArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateGlobalInferenceGatewayMemberFilter(v *types.GlobalInferenceGatewayMemberFilter) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GlobalInferenceGatewayMemberFilter"}
+	if len(v.Name) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.Value == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Value"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateGlobalInferenceGatewayMemberFilters(v []types.GlobalInferenceGatewayMemberFilter) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GlobalInferenceGatewayMemberFilters"}
+	for i := range v {
+		if err := validateGlobalInferenceGatewayMemberFilter(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateGlobalInferenceGatewayMembers(v []types.GlobalInferenceGatewayMember) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GlobalInferenceGatewayMembers"}
+	for i := range v {
+		if err := validateGlobalInferenceGatewayMember(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateGlobalInferenceGatewayRouting(v *types.GlobalInferenceGatewayRouting) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GlobalInferenceGatewayRouting"}
+	if v.Weights == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Weights"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateHostMetrics(v *types.HostMetrics) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "HostMetrics"}
+	if len(v.MetricLevel) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("MetricLevel"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -12818,6 +14525,190 @@ func validateLabelingJobSnsDataSource(v *types.LabelingJobSnsDataSource) error {
 	}
 }
 
+func validateLeaderboardCandidateConfig(v *types.LeaderboardCandidateConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "LeaderboardCandidateConfig"}
+	if v.CustomerModelConfig != nil {
+		if err := validateLeaderboardCustomerModelConfig(v.CustomerModelConfig); err != nil {
+			invalidParams.AddNested("CustomerModelConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateLeaderboardCandidateDimension(v *types.LeaderboardCandidateDimension) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "LeaderboardCandidateDimension"}
+	if v.Key == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Key"))
+	}
+	if v.Value == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Value"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateLeaderboardCandidateDimensionList(v []types.LeaderboardCandidateDimension) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "LeaderboardCandidateDimensionList"}
+	for i := range v {
+		if err := validateLeaderboardCandidateDimension(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateLeaderboardCustomerModelConfig(v *types.LeaderboardCustomerModelConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "LeaderboardCustomerModelConfig"}
+	if v.ModelRef == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ModelRef"))
+	}
+	if v.EvalCriteriaArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EvalCriteriaArn"))
+	}
+	if v.Dimensions != nil {
+		if err := validateLeaderboardCandidateDimensionList(v.Dimensions); err != nil {
+			invalidParams.AddNested("Dimensions", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateLeaderboardEvaluationResult(v *types.LeaderboardEvaluationResult) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "LeaderboardEvaluationResult"}
+	if v.CriterionName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CriterionName"))
+	}
+	if v.Metrics == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Metrics"))
+	}
+	if v.RecordedAt == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RecordedAt"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateLeaderboardEvaluationResultList(v []types.LeaderboardEvaluationResult) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "LeaderboardEvaluationResultList"}
+	for i := range v {
+		if err := validateLeaderboardEvaluationResult(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateLeaderboardRequiredMetric(v *types.LeaderboardRequiredMetric) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "LeaderboardRequiredMetric"}
+	if v.CriterionName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CriterionName"))
+	}
+	if v.MetricNames == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("MetricNames"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateLeaderboardRequiredMetricList(v []types.LeaderboardRequiredMetric) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "LeaderboardRequiredMetricList"}
+	for i := range v {
+		if err := validateLeaderboardRequiredMetric(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateLeaderboardSortMetric(v *types.LeaderboardSortMetric) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "LeaderboardSortMetric"}
+	if v.CriterionName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CriterionName"))
+	}
+	if v.MetricName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("MetricName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateLoraConfig(v *types.LoraConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "LoraConfig"}
+	if v.Rank == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Rank"))
+	}
+	if v.Alpha == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Alpha"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateMemberDefinition(v *types.MemberDefinition) error {
 	if v == nil {
 		return nil
@@ -13235,6 +15126,36 @@ func validateModelMetrics(v *types.ModelMetrics) error {
 		if err := validateExplainability(v.Explainability); err != nil {
 			invalidParams.AddNested("Explainability", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateModelMonitorSampling(v *types.ModelMonitorSampling) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ModelMonitorSampling"}
+	if v.SamplingPercentage == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SamplingPercentage"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateModelMonitorScheduleConfig(v *types.ModelMonitorScheduleConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ModelMonitorScheduleConfig"}
+	if v.ScheduleExpression == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ScheduleExpression"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -13784,6 +15705,30 @@ func validateMonitoringScheduleConfig(v *types.MonitoringScheduleConfig) error {
 	}
 }
 
+func validateMonitoringSource(v types.MonitoringSource) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MonitoringSource"}
+	switch uv := v.(type) {
+	case *types.MonitoringSourceMemberBedrockModel:
+		if err := validateBedrockModelSource(&uv.Value); err != nil {
+			invalidParams.AddNested("[BedrockModel]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.MonitoringSourceMemberSageMakerEndpoint:
+		if err := validateSageMakerEndpointSource(&uv.Value); err != nil {
+			invalidParams.AddNested("[SageMakerEndpoint]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateMonitoringStoppingCondition(v *types.MonitoringStoppingCondition) error {
 	if v == nil {
 		return nil
@@ -13791,6 +15736,21 @@ func validateMonitoringStoppingCondition(v *types.MonitoringStoppingCondition) e
 	invalidParams := smithy.InvalidParamsError{Context: "MonitoringStoppingCondition"}
 	if v.MaxRuntimeInSeconds == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("MaxRuntimeInSeconds"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateNcclMetrics(v *types.NcclMetrics) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "NcclMetrics"}
+	if len(v.MetricLevel) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("MetricLevel"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -13865,6 +15825,21 @@ func validateNetworkConfig(v *types.NetworkConfig) error {
 		if err := validateVpcConfig(v.VpcConfig); err != nil {
 			invalidParams.AddNested("VpcConfig", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateNetworkMetrics(v *types.NetworkMetrics) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "NetworkMetrics"}
+	if len(v.MetricLevel) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("MetricLevel"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -14254,6 +16229,26 @@ func validatePartnerAppConfig(v *types.PartnerAppConfig) error {
 		if err := validateRoleGroupAssignmentsList(v.RoleGroupAssignments); err != nil {
 			invalidParams.AddNested("RoleGroupAssignments", err.(smithy.InvalidParamsError))
 		}
+	}
+	if v.EventBridgeConfiguration != nil {
+		if err := validatePartnerAppEventBridgeConfiguration(v.EventBridgeConfiguration); err != nil {
+			invalidParams.AddNested("EventBridgeConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePartnerAppEventBridgeConfiguration(v *types.PartnerAppEventBridgeConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PartnerAppEventBridgeConfiguration"}
+	if v.EventBusName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EventBusName"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -14759,6 +16754,23 @@ func validateProfilerRuleConfigurations(v []types.ProfilerRuleConfiguration) err
 	}
 }
 
+func validateProjectConfig(v *types.ProjectConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ProjectConfig"}
+	if v.RepositoryConfig != nil {
+		if err := validateRepositoryConfig(v.RepositoryConfig); err != nil {
+			invalidParams.AddNested("RepositoryConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validatePropertyNameQuery(v *types.PropertyNameQuery) error {
 	if v == nil {
 		return nil
@@ -14887,6 +16899,23 @@ func validateRepositoryAuthConfig(v *types.RepositoryAuthConfig) error {
 	invalidParams := smithy.InvalidParamsError{Context: "RepositoryAuthConfig"}
 	if v.RepositoryCredentialsProviderArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("RepositoryCredentialsProviderArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateRepositoryConfig(v *types.RepositoryConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RepositoryConfig"}
+	if v.CodeCommitConfig != nil {
+		if err := validateCodeCommitConfig(v.CodeCommitConfig); err != nil {
+			invalidParams.AddNested("CodeCommitConfig", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -15073,6 +17102,87 @@ func validateRollingUpdatePolicy(v *types.RollingUpdatePolicy) error {
 	}
 }
 
+func validateRoutingTarget(v *types.RoutingTarget) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RoutingTarget"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.Destinations == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Destinations"))
+	} else if v.Destinations != nil {
+		if err := validateDestinationList(v.Destinations); err != nil {
+			invalidParams.AddNested("Destinations", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.AsyncInferenceConfig != nil {
+		if err := validateRoutingTargetAsyncInferenceConfig(v.AsyncInferenceConfig); err != nil {
+			invalidParams.AddNested("AsyncInferenceConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateRoutingTargetAsyncInferenceConfig(v *types.RoutingTargetAsyncInferenceConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RoutingTargetAsyncInferenceConfig"}
+	if v.OutputConfig == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("OutputConfig"))
+	} else if v.OutputConfig != nil {
+		if err := validateRoutingTargetAsyncInferenceOutputConfig(v.OutputConfig); err != nil {
+			invalidParams.AddNested("OutputConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateRoutingTargetAsyncInferenceOutputConfig(v *types.RoutingTargetAsyncInferenceOutputConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RoutingTargetAsyncInferenceOutputConfig"}
+	if v.S3OutputPath == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("S3OutputPath"))
+	}
+	if v.S3FailurePath == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("S3FailurePath"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateRoutingTargetList(v []types.RoutingTarget) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RoutingTargetList"}
+	for i := range v {
+		if err := validateRoutingTarget(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateRSessionAppSettings(v *types.RSessionAppSettings) error {
 	if v == nil {
 		return nil
@@ -15216,6 +17326,21 @@ func validateS3StorageConfig(v *types.S3StorageConfig) error {
 	invalidParams := smithy.InvalidParamsError{Context: "S3StorageConfig"}
 	if v.S3Uri == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("S3Uri"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSageMakerEndpointSource(v *types.SageMakerEndpointSource) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SageMakerEndpointSource"}
+	if v.EndpointName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EndpointName"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -15839,6 +17964,24 @@ func validateTimeSeriesForecastingJobConfig(v *types.TimeSeriesForecastingJobCon
 	}
 }
 
+func validateTracingConfig(v *types.TracingConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "TracingConfig"}
+	if v.EnableTracing == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EnableTracing"))
+	}
+	if v.InitialSamplingPercentage == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InitialSamplingPercentage"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateTrafficRoutingConfig(v *types.TrafficRoutingConfig) error {
 	if v == nil {
 		return nil
@@ -15968,6 +18111,55 @@ func validateTrainingRepositoryAuthConfig(v *types.TrainingRepositoryAuthConfig)
 	invalidParams := smithy.InvalidParamsError{Context: "TrainingRepositoryAuthConfig"}
 	if v.TrainingRepositoryCredentialsProviderArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("TrainingRepositoryCredentialsProviderArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateTrainingSessionModelConfig(v *types.TrainingSessionModelConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "TrainingSessionModelConfig"}
+	if v.BaseModelArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("BaseModelArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateTrainingSessionOutputConfig(v *types.TrainingSessionOutputConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "TrainingSessionOutputConfig"}
+	if v.S3Location == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("S3Location"))
+	} else if v.S3Location != nil {
+		if err := validateTrainingSessionS3Location(v.S3Location); err != nil {
+			invalidParams.AddNested("S3Location", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateTrainingSessionS3Location(v *types.TrainingSessionS3Location) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "TrainingSessionS3Location"}
+	if v.Path == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Path"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -16407,6 +18599,59 @@ func validateOpAddAssociationInput(v *AddAssociationInput) error {
 	}
 }
 
+func validateOpAddCandidateInput(v *AddCandidateInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AddCandidateInput"}
+	if v.LeaderboardArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("LeaderboardArn"))
+	}
+	if v.CandidateConfig == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CandidateConfig"))
+	} else if v.CandidateConfig != nil {
+		if err := validateLeaderboardCandidateConfig(v.CandidateConfig); err != nil {
+			invalidParams.AddNested("CandidateConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.EvaluationResults == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EvaluationResults"))
+	} else if v.EvaluationResults != nil {
+		if err := validateLeaderboardEvaluationResultList(v.EvaluationResults); err != nil {
+			invalidParams.AddNested("EvaluationResults", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpAddInferenceGatewayInput(v *AddInferenceGatewayInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AddInferenceGatewayInput"}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
+	}
+	if v.ClusterArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ClusterArn"))
+	}
+	if v.Namespace == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Namespace"))
+	}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpAddTagsInput(v *AddTagsInput) error {
 	if v == nil {
 		return nil
@@ -16677,6 +18922,11 @@ func validateOpCreateAIRecommendationJobInput(v *CreateAIRecommendationJobInput)
 	if v.RoleArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("RoleArn"))
 	}
+	if v.ComputeSpec != nil {
+		if err := validateAIRecommendationComputeSpec(v.ComputeSpec); err != nil {
+			invalidParams.AddNested("ComputeSpec", err.(smithy.InvalidParamsError))
+		}
+	}
 	if v.AdapterSource != nil {
 		if err := validateAIAdapterSource(v.AdapterSource); err != nil {
 			invalidParams.AddNested("AdapterSource", err.(smithy.InvalidParamsError))
@@ -16936,6 +19186,29 @@ func validateOpCreateAutoMLJobV2Input(v *CreateAutoMLJobV2Input) error {
 	if v.AutoMLComputeConfig != nil {
 		if err := validateAutoMLComputeConfig(v.AutoMLComputeConfig); err != nil {
 			invalidParams.AddNested("AutoMLComputeConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateClusterExtensionInput(v *CreateClusterExtensionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateClusterExtensionInput"}
+	if v.ClusterArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ClusterArn"))
+	}
+	if v.ExtensionName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ExtensionName"))
+	}
+	if v.Tags != nil {
+		if err := validateTagList(v.Tags); err != nil {
+			invalidParams.AddNested("Tags", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -17436,6 +19709,16 @@ func validateOpCreateEndpointConfigInput(v *CreateEndpointConfigInput) error {
 			invalidParams.AddNested("VpcConfig", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.TracingConfig != nil {
+		if err := validateTracingConfig(v.TracingConfig); err != nil {
+			invalidParams.AddNested("TracingConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.CrossRegionTrafficConfig != nil {
+		if err := validateCrossRegionTrafficConfig(v.CrossRegionTrafficConfig); err != nil {
+			invalidParams.AddNested("CrossRegionTrafficConfig", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -17566,6 +19849,41 @@ func validateOpCreateFlowDefinitionInput(v *CreateFlowDefinitionInput) error {
 	}
 	if v.RoleArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("RoleArn"))
+	}
+	if v.Tags != nil {
+		if err := validateTagList(v.Tags); err != nil {
+			invalidParams.AddNested("Tags", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateGlobalInferenceGatewayInput(v *CreateGlobalInferenceGatewayInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateGlobalInferenceGatewayInput"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.Routing != nil {
+		if err := validateGlobalInferenceGatewayRouting(v.Routing); err != nil {
+			invalidParams.AddNested("Routing", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.ExecutionRoleArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ExecutionRoleArn"))
+	}
+	if v.Gateways == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Gateways"))
+	} else if v.Gateways != nil {
+		if err := validateGlobalInferenceGatewayMembers(v.Gateways); err != nil {
+			invalidParams.AddNested("Gateways", err.(smithy.InvalidParamsError))
+		}
 	}
 	if v.Tags != nil {
 		if err := validateTagList(v.Tags); err != nil {
@@ -17883,6 +20201,33 @@ func validateOpCreateInferenceRecommendationsJobInput(v *CreateInferenceRecommen
 	}
 }
 
+func validateOpCreateInferenceRouterInput(v *CreateInferenceRouterInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateInferenceRouterInput"}
+	if v.InferenceRouterName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InferenceRouterName"))
+	}
+	if v.RoutingTargets == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RoutingTargets"))
+	} else if v.RoutingTargets != nil {
+		if err := validateRoutingTargetList(v.RoutingTargets); err != nil {
+			invalidParams.AddNested("RoutingTargets", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Tags != nil {
+		if err := validateTagList(v.Tags); err != nil {
+			invalidParams.AddNested("Tags", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpCreateJobInput(v *CreateJobInput) error {
 	if v == nil {
 		return nil
@@ -17953,6 +20298,34 @@ func validateOpCreateLabelingJobInput(v *CreateLabelingJobInput) error {
 	} else if v.HumanTaskConfig != nil {
 		if err := validateHumanTaskConfig(v.HumanTaskConfig); err != nil {
 			invalidParams.AddNested("HumanTaskConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Tags != nil {
+		if err := validateTagList(v.Tags); err != nil {
+			invalidParams.AddNested("Tags", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateLeaderboardInput(v *CreateLeaderboardInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateLeaderboardInput"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if len(v.Type) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Type"))
+	}
+	if v.RequiredMetrics != nil {
+		if err := validateLeaderboardRequiredMetricList(v.RequiredMetrics); err != nil {
+			invalidParams.AddNested("RequiredMetrics", err.(smithy.InvalidParamsError))
 		}
 	}
 	if v.Tags != nil {
@@ -18223,6 +20596,48 @@ func validateOpCreateModelInput(v *CreateModelInput) error {
 	if v.VpcConfig != nil {
 		if err := validateVpcConfig(v.VpcConfig); err != nil {
 			invalidParams.AddNested("VpcConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateModelMonitorConfigInput(v *CreateModelMonitorConfigInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateModelMonitorConfigInput"}
+	if v.ModelMonitorConfigName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ModelMonitorConfigName"))
+	}
+	if v.MonitoringSource == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("MonitoringSource"))
+	} else if v.MonitoringSource != nil {
+		if err := validateMonitoringSource(v.MonitoringSource); err != nil {
+			invalidParams.AddNested("MonitoringSource", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.EvaluationConfig != nil {
+		if err := validateEvaluationConfig(v.EvaluationConfig); err != nil {
+			invalidParams.AddNested("EvaluationConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.ScheduleConfig == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ScheduleConfig"))
+	} else if v.ScheduleConfig != nil {
+		if err := validateModelMonitorScheduleConfig(v.ScheduleConfig); err != nil {
+			invalidParams.AddNested("ScheduleConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.RoleArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RoleArn"))
+	}
+	if v.Tags != nil {
+		if err := validateTagList(v.Tags); err != nil {
+			invalidParams.AddNested("Tags", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -18739,6 +21154,11 @@ func validateOpCreateProjectInput(v *CreateProjectInput) error {
 			invalidParams.AddNested("TemplateProviders", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.ProjectConfig != nil {
+		if err := validateProjectConfig(v.ProjectConfig); err != nil {
+			invalidParams.AddNested("ProjectConfig", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -18898,6 +21318,11 @@ func validateOpCreateTrainingJobInput(v *CreateTrainingJobInput) error {
 			invalidParams.AddNested("ModelPackageConfig", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.DetailedObservabilityConfig != nil {
+		if err := validateDetailedObservabilityConfig(v.DetailedObservabilityConfig); err != nil {
+			invalidParams.AddNested("DetailedObservabilityConfig", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -18915,6 +21340,55 @@ func validateOpCreateTrainingPlanInput(v *CreateTrainingPlanInput) error {
 	}
 	if v.TrainingPlanOfferingId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("TrainingPlanOfferingId"))
+	}
+	if v.Tags != nil {
+		if err := validateTagList(v.Tags); err != nil {
+			invalidParams.AddNested("Tags", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateTrainingSessionInput(v *CreateTrainingSessionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateTrainingSessionInput"}
+	if v.TrainingSessionName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TrainingSessionName"))
+	}
+	if v.LoraConfig == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("LoraConfig"))
+	} else if v.LoraConfig != nil {
+		if err := validateLoraConfig(v.LoraConfig); err != nil {
+			invalidParams.AddNested("LoraConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.RoleArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RoleArn"))
+	}
+	if v.VpcConfig != nil {
+		if err := validateVpcConfig(v.VpcConfig); err != nil {
+			invalidParams.AddNested("VpcConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.ModelConfig == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ModelConfig"))
+	} else if v.ModelConfig != nil {
+		if err := validateTrainingSessionModelConfig(v.ModelConfig); err != nil {
+			invalidParams.AddNested("ModelConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.OutputConfig == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("OutputConfig"))
+	} else if v.OutputConfig != nil {
+		if err := validateTrainingSessionOutputConfig(v.OutputConfig); err != nil {
+			invalidParams.AddNested("OutputConfig", err.(smithy.InvalidParamsError))
+		}
 	}
 	if v.Tags != nil {
 		if err := validateTagList(v.Tags); err != nil {
@@ -19269,6 +21743,42 @@ func validateOpDeleteAssociationInput(v *DeleteAssociationInput) error {
 	}
 }
 
+func validateOpDeleteCandidateInput(v *DeleteCandidateInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteCandidateInput"}
+	if v.LeaderboardArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("LeaderboardArn"))
+	}
+	if v.CandidateId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CandidateId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteClusterExtensionInput(v *DeleteClusterExtensionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteClusterExtensionInput"}
+	if v.ClusterArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ClusterArn"))
+	}
+	if v.ExtensionArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ExtensionArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDeleteClusterInput(v *DeleteClusterInput) error {
 	if v == nil {
 		return nil
@@ -19467,6 +21977,21 @@ func validateOpDeleteEndpointInput(v *DeleteEndpointInput) error {
 	}
 }
 
+func validateOpDeleteEndpointPolicyInput(v *DeleteEndpointPolicyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteEndpointPolicyInput"}
+	if v.EndpointName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EndpointName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDeleteExperimentInput(v *DeleteExperimentInput) error {
 	if v == nil {
 		return nil
@@ -19504,6 +22029,21 @@ func validateOpDeleteFlowDefinitionInput(v *DeleteFlowDefinitionInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "DeleteFlowDefinitionInput"}
 	if v.FlowDefinitionName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("FlowDefinitionName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteGlobalInferenceGatewayInput(v *DeleteGlobalInferenceGatewayInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteGlobalInferenceGatewayInput"}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -19662,6 +22202,21 @@ func validateOpDeleteInferenceExperimentInput(v *DeleteInferenceExperimentInput)
 	}
 }
 
+func validateOpDeleteInferenceRouterInput(v *DeleteInferenceRouterInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteInferenceRouterInput"}
+	if v.InferenceRouterName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InferenceRouterName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDeleteJobInput(v *DeleteJobInput) error {
 	if v == nil {
 		return nil
@@ -19672,6 +22227,21 @@ func validateOpDeleteJobInput(v *DeleteJobInput) error {
 	}
 	if len(v.JobCategory) == 0 {
 		invalidParams.Add(smithy.NewErrParamRequired("JobCategory"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteLeaderboardInput(v *DeleteLeaderboardInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteLeaderboardInput"}
+	if v.Arn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Arn"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -19762,6 +22332,21 @@ func validateOpDeleteModelInput(v *DeleteModelInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "DeleteModelInput"}
 	if v.ModelName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ModelName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteModelMonitorConfigInput(v *DeleteModelMonitorConfigInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteModelMonitorConfigInput"}
+	if v.ModelMonitorConfigNameOrArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ModelMonitorConfigNameOrArn"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -20011,6 +22596,21 @@ func validateOpDeleteTrainingJobInput(v *DeleteTrainingJobInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "DeleteTrainingJobInput"}
 	if v.TrainingJobName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("TrainingJobName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteTrainingSessionInput(v *DeleteTrainingSessionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteTrainingSessionInput"}
+	if v.TrainingSessionName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TrainingSessionName"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -20271,6 +22871,21 @@ func validateOpDescribeAutoMLJobV2Input(v *DescribeAutoMLJobV2Input) error {
 	}
 }
 
+func validateOpDescribeCapacityReservationInput(v *DescribeCapacityReservationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DescribeCapacityReservationInput"}
+	if v.SMCapacityReservationArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SMCapacityReservationArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDescribeClusterEventInput(v *DescribeClusterEventInput) error {
 	if v == nil {
 		return nil
@@ -20281,6 +22896,24 @@ func validateOpDescribeClusterEventInput(v *DescribeClusterEventInput) error {
 	}
 	if v.ClusterName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ClusterName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDescribeClusterExtensionInput(v *DescribeClusterExtensionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DescribeClusterExtensionInput"}
+	if v.ClusterArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ClusterArn"))
+	}
+	if v.ExtensionArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ExtensionArn"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -20311,6 +22944,24 @@ func validateOpDescribeClusterNodeInput(v *DescribeClusterNodeInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "DescribeClusterNodeInput"}
 	if v.ClusterName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ClusterName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDescribeClusterOperationInput(v *DescribeClusterOperationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DescribeClusterOperationInput"}
+	if v.ClusterName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ClusterName"))
+	}
+	if v.OperationId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("OperationId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -20580,6 +23231,21 @@ func validateOpDescribeFlowDefinitionInput(v *DescribeFlowDefinitionInput) error
 	}
 }
 
+func validateOpDescribeGlobalInferenceGatewayInput(v *DescribeGlobalInferenceGatewayInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DescribeGlobalInferenceGatewayInput"}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDescribeHubContentInput(v *DescribeHubContentInput) error {
 	if v == nil {
 		return nil
@@ -20713,6 +23379,21 @@ func validateOpDescribeInferenceRecommendationsJobInput(v *DescribeInferenceReco
 	invalidParams := smithy.InvalidParamsError{Context: "DescribeInferenceRecommendationsJobInput"}
 	if v.JobName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("JobName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDescribeInferenceRouterInput(v *DescribeInferenceRouterInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DescribeInferenceRouterInput"}
+	if v.InferenceRouterName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InferenceRouterName"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -21099,6 +23780,21 @@ func validateOpDescribeReservedCapacityInput(v *DescribeReservedCapacityInput) e
 	}
 }
 
+func validateOpDescribeResourceAssociationsInput(v *DescribeResourceAssociationsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DescribeResourceAssociationsInput"}
+	if v.SMCapacityReservationArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SMCapacityReservationArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDescribeSpaceInput(v *DescribeSpaceInput) error {
 	if v == nil {
 		return nil
@@ -21184,6 +23880,21 @@ func validateOpDescribeTrainingPlanInput(v *DescribeTrainingPlanInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "DescribeTrainingPlanInput"}
 	if v.TrainingPlanName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("TrainingPlanName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDescribeTrainingSessionInput(v *DescribeTrainingSessionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DescribeTrainingSessionInput"}
+	if v.TrainingSessionName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TrainingSessionName"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -21339,6 +24050,39 @@ func validateOpExtendTrainingPlanInput(v *ExtendTrainingPlanInput) error {
 	}
 }
 
+func validateOpGetCandidateInput(v *GetCandidateInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetCandidateInput"}
+	if v.LeaderboardArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("LeaderboardArn"))
+	}
+	if v.CandidateId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CandidateId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetCapacityReservationUsageInput(v *GetCapacityReservationUsageInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetCapacityReservationUsageInput"}
+	if v.SMCapacityReservationArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SMCapacityReservationArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpGetDeviceFleetReportInput(v *GetDeviceFleetReportInput) error {
 	if v == nil {
 		return nil
@@ -21354,6 +24098,36 @@ func validateOpGetDeviceFleetReportInput(v *GetDeviceFleetReportInput) error {
 	}
 }
 
+func validateOpGetEndpointPolicyInput(v *GetEndpointPolicyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetEndpointPolicyInput"}
+	if v.EndpointName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EndpointName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetLeaderboardInput(v *GetLeaderboardInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetLeaderboardInput"}
+	if v.Arn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Arn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpGetLineageGroupPolicyInput(v *GetLineageGroupPolicyInput) error {
 	if v == nil {
 		return nil
@@ -21361,6 +24135,39 @@ func validateOpGetLineageGroupPolicyInput(v *GetLineageGroupPolicyInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "GetLineageGroupPolicyInput"}
 	if v.LineageGroupName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("LineageGroupName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetModelMonitorConfigInput(v *GetModelMonitorConfigInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetModelMonitorConfigInput"}
+	if v.ModelMonitorConfigNameOrArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ModelMonitorConfigNameOrArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetModelMonitorExecutionInput(v *GetModelMonitorExecutionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetModelMonitorExecutionInput"}
+	if v.ModelMonitorConfigNameOrArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ModelMonitorConfigNameOrArn"))
+	}
+	if v.ScheduledAt == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ScheduledAt"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -21481,6 +24288,43 @@ func validateOpListCandidatesForAutoMLJobInput(v *ListCandidatesForAutoMLJobInpu
 	}
 }
 
+func validateOpListCandidatesInput(v *ListCandidatesInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListCandidatesInput"}
+	if v.LeaderboardArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("LeaderboardArn"))
+	}
+	if v.SortMetric != nil {
+		if err := validateLeaderboardSortMetric(v.SortMetric); err != nil {
+			invalidParams.AddNested("SortMetric", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListCapacityReservationsInput(v *ListCapacityReservationsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListCapacityReservationsInput"}
+	if v.Filters != nil {
+		if err := validateCapacityReservationFilters(v.Filters); err != nil {
+			invalidParams.AddNested("Filters", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpListClusterEventsInput(v *ListClusterEventsInput) error {
 	if v == nil {
 		return nil
@@ -21496,6 +24340,36 @@ func validateOpListClusterEventsInput(v *ListClusterEventsInput) error {
 	}
 }
 
+func validateOpListClusterExtensionsInput(v *ListClusterExtensionsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListClusterExtensionsInput"}
+	if v.ClusterArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ClusterArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListClusterExtensionVersionsInput(v *ListClusterExtensionVersionsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListClusterExtensionVersionsInput"}
+	if v.ExtensionName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ExtensionName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpListClusterNodesInput(v *ListClusterNodesInput) error {
 	if v == nil {
 		return nil
@@ -21503,6 +24377,38 @@ func validateOpListClusterNodesInput(v *ListClusterNodesInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "ListClusterNodesInput"}
 	if v.ClusterName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ClusterName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListClusterOperationsInput(v *ListClusterOperationsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListClusterOperationsInput"}
+	if v.ClusterName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ClusterName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListGlobalInferenceGatewaysInput(v *ListGlobalInferenceGatewaysInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListGlobalInferenceGatewaysInput"}
+	if v.Filters != nil {
+		if err := validateGlobalInferenceGatewayFilters(v.Filters); err != nil {
+			invalidParams.AddNested("Filters", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -21557,6 +24463,26 @@ func validateOpListImageVersionsInput(v *ListImageVersionsInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "ListImageVersionsInput"}
 	if v.ImageName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ImageName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListInferenceGatewaysInput(v *ListInferenceGatewaysInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListInferenceGatewaysInput"}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
+	}
+	if v.Filters != nil {
+		if err := validateGlobalInferenceGatewayMemberFilters(v.Filters); err != nil {
+			invalidParams.AddNested("Filters", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -21664,6 +24590,39 @@ func validateOpListModelMetadataInput(v *ListModelMetadataInput) error {
 		if err := validateModelMetadataSearchExpression(v.SearchExpression); err != nil {
 			invalidParams.AddNested("SearchExpression", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListModelMonitorConfigsInput(v *ListModelMonitorConfigsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListModelMonitorConfigsInput"}
+	if len(v.TargetType) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("TargetType"))
+	}
+	if v.TargetName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TargetName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListModelMonitorExecutionsInput(v *ListModelMonitorExecutionsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListModelMonitorExecutionsInput"}
+	if v.ModelMonitorConfigNameOrArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ModelMonitorConfigNameOrArn"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -21812,6 +24771,48 @@ func validateOpListUltraServersByReservedCapacityInput(v *ListUltraServersByRese
 	}
 }
 
+func validateOpMoveClusterNodesInput(v *MoveClusterNodesInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MoveClusterNodesInput"}
+	if v.SourceClusterArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SourceClusterArn"))
+	}
+	if v.SourceInstanceGroupName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SourceInstanceGroupName"))
+	}
+	if v.TargetClusterArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TargetClusterArn"))
+	}
+	if v.TargetInstanceGroupName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TargetInstanceGroupName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpPutEndpointPolicyInput(v *PutEndpointPolicyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PutEndpointPolicyInput"}
+	if v.EndpointName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EndpointName"))
+	}
+	if v.ResourcePolicy == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ResourcePolicy"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpPutModelPackageGroupPolicyInput(v *PutModelPackageGroupPolicyInput) error {
 	if v == nil {
 		return nil
@@ -21849,6 +24850,30 @@ func validateOpRegisterDevicesInput(v *RegisterDevicesInput) error {
 		if err := validateTagList(v.Tags); err != nil {
 			invalidParams.AddNested("Tags", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpRemoveInferenceGatewayInput(v *RemoveInferenceGatewayInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RemoveInferenceGatewayInput"}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
+	}
+	if v.ClusterArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ClusterArn"))
+	}
+	if v.Namespace == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Namespace"))
+	}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -22397,6 +25422,21 @@ func validateOpStopTrainingJobInput(v *StopTrainingJobInput) error {
 	}
 }
 
+func validateOpStopTrainingSessionInput(v *StopTrainingSessionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "StopTrainingSessionInput"}
+	if v.TrainingSessionName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TrainingSessionName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpStopTransformJobInput(v *StopTransformJobInput) error {
 	if v == nil {
 		return nil
@@ -22454,6 +25494,24 @@ func validateOpUpdateArtifactInput(v *UpdateArtifactInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "UpdateArtifactInput"}
 	if v.ArtifactArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ArtifactArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateClusterExtensionInput(v *UpdateClusterExtensionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateClusterExtensionInput"}
+	if v.ClusterArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ClusterArn"))
+	}
+	if v.ExtensionArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ExtensionArn"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -22790,6 +25848,28 @@ func validateOpUpdateFeatureMetadataInput(v *UpdateFeatureMetadataInput) error {
 	}
 }
 
+func validateOpUpdateGlobalInferenceGatewayInput(v *UpdateGlobalInferenceGatewayInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateGlobalInferenceGatewayInput"}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
+	}
+	if v.Routing == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Routing"))
+	} else if v.Routing != nil {
+		if err := validateGlobalInferenceGatewayRouting(v.Routing); err != nil {
+			invalidParams.AddNested("Routing", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpUpdateHubContentInput(v *UpdateHubContentInput) error {
 	if v == nil {
 		return nil
@@ -22967,6 +26047,28 @@ func validateOpUpdateInferenceExperimentInput(v *UpdateInferenceExperimentInput)
 	}
 }
 
+func validateOpUpdateInferenceRouterInput(v *UpdateInferenceRouterInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateInferenceRouterInput"}
+	if v.InferenceRouterName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InferenceRouterName"))
+	}
+	if v.RoutingTargets == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RoutingTargets"))
+	} else if v.RoutingTargets != nil {
+		if err := validateRoutingTargetList(v.RoutingTargets); err != nil {
+			invalidParams.AddNested("RoutingTargets", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpUpdateMlflowAppInput(v *UpdateMlflowAppInput) error {
 	if v == nil {
 		return nil
@@ -23004,6 +26106,31 @@ func validateOpUpdateModelCardInput(v *UpdateModelCardInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "UpdateModelCardInput"}
 	if v.ModelCardName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ModelCardName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateModelMonitorConfigInput(v *UpdateModelMonitorConfigInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateModelMonitorConfigInput"}
+	if v.ModelMonitorConfigNameOrArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ModelMonitorConfigNameOrArn"))
+	}
+	if v.EvaluationConfig != nil {
+		if err := validateEvaluationConfig(v.EvaluationConfig); err != nil {
+			invalidParams.AddNested("EvaluationConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.ScheduleConfig != nil {
+		if err := validateModelMonitorScheduleConfig(v.ScheduleConfig); err != nil {
+			invalidParams.AddNested("ScheduleConfig", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -23281,6 +26408,24 @@ func validateOpUpdateTrainingJobInput(v *UpdateTrainingJobInput) error {
 		if err := validateResourceConfigForUpdate(v.ResourceConfig); err != nil {
 			invalidParams.AddNested("ResourceConfig", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateTrainingPlanInput(v *UpdateTrainingPlanInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateTrainingPlanInput"}
+	if v.TrainingPlanArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TrainingPlanArn"))
+	}
+	if v.TargetResources == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TargetResources"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

@@ -3860,6 +3860,38 @@ func TestCheckRequestSnapshot_BatchDeleteKnowledgeBase(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_BatchDeletePolicyAssignmentByPolicy(t *testing.T) {
+	input := &BatchDeletePolicyAssignmentByPolicyInput{
+		AccountId: ptr.String("__AccountId__"),
+		PolicyArn: ptr.String("__PolicyArn__"),
+		PrincipalArns: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.BatchDeletePolicyAssignmentByPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchDeletePolicyAssignmentByPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_BatchDeleteTopicReviewedAnswer(t *testing.T) {
 	input := &BatchDeleteTopicReviewedAnswerInput{
 		AwsAccountId: ptr.String("__AwsAccountId__"),
@@ -3933,6 +3965,46 @@ func TestCheckRequestSnapshot_BatchDescribeUserLimits(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_BatchPutPolicyAssignmentByPolicy(t *testing.T) {
+	input := &BatchPutPolicyAssignmentByPolicyInput{
+		AccountId: ptr.String("__AccountId__"),
+		PolicyArn: ptr.String("__PolicyArn__"),
+		Assignments: []types.PutAssignmentEntry{
+			{
+				PrincipalArn:      ptr.String("__PrincipalArn__"),
+				ExistingPolicyArn: ptr.String("__ExistingPolicyArn__"),
+				Revision:          ptr.Int64(1),
+			},
+			{
+				PrincipalArn:      ptr.String("__PrincipalArn__"),
+				ExistingPolicyArn: ptr.String("__ExistingPolicyArn__"),
+				Revision:          ptr.Int64(1),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.BatchPutPolicyAssignmentByPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchPutPolicyAssignmentByPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_CancelIngestion(t *testing.T) {
 	input := &CancelIngestionInput{
 		AwsAccountId: ptr.String("__AwsAccountId__"),
@@ -3958,6 +4030,110 @@ func TestCheckRequestSnapshot_CancelIngestion(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CancelIngestion"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateAccessControlApplication(t *testing.T) {
+	input := &CreateAccessControlApplicationInput{
+		AwsAccountId:       ptr.String("__AwsAccountId__"),
+		ApplicationId:      ptr.String("__ApplicationId__"),
+		Name:               ptr.String("__Name__"),
+		Description:        ptr.String("__Description__"),
+		Namespace:          ptr.String("__Namespace__"),
+		AuthenticationType: types.AccessControlApplicationAuthenticationType("OIDC"),
+		IdpAuthorizingConfiguration: &types.IdpAuthorizingConfigInput{
+			IdpAuthorizingType: types.IdpAuthorizingType("EXTERNAL_IDP_PUBLIC_AUTH_CODE"),
+			IdpAuthorizingConfigurationDetailInput: &types.IdpAuthorizingConfigurationDetailInputMemberExternalIdpPublicAuthCode{
+				Value: types.ExternalIdpPublicAuthCodeAuthorizingConfig{
+					ClientId:  ptr.String("__ClientId__"),
+					IssuerUrl: ptr.String("__IssuerUrl__"),
+				},
+			},
+			IdcTrustedTokenIssuerConfiguration: &types.IdcTrustedTokenIssuerConfig{
+				IdcTrustedTokenIssuerArn: ptr.String("__IdcTrustedTokenIssuerArn__"),
+			},
+		},
+		QuickAuthenticationConfiguration: &types.QuickAuthenticationConfigInput{
+			QuickAuthenticationType: types.QuickAuthenticationType("QUICK_MANAGED_PUBLIC_AUTH_CODE"),
+			QuickAuthenticationConfigurationDetailInput: &types.QuickAuthenticationConfigurationDetailInputMemberQuickManagedPublicAuthCode{
+				Value: types.QuickManagedAuthCodeQuickAuthenticationConfigInput{
+					RedirectUris: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+		},
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateAccessControlApplication(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateAccessControlApplication"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateAccessControlApplicationSecret(t *testing.T) {
+	input := &CreateAccessControlApplicationSecretInput{
+		AwsAccountId:  ptr.String("__AwsAccountId__"),
+		ApplicationId: ptr.String("__ApplicationId__"),
+		Description:   ptr.String("__Description__"),
+		ClientSecretConfiguration: &types.ClientSecretConfiguration{
+			ClientSecretSourceType: types.ClientSecretSourceType("IDP_PROVIDED"),
+			ClientSecretConfigurationDetail: &types.ClientSecretConfigurationDetailMemberIdp{
+				Value: types.IdpClientSecretInput{
+					RegionalSecretManagerArns: map[string]string{
+						"key0": "__Value__",
+					},
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateAccessControlApplicationSecret(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateAccessControlApplicationSecret"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -5577,6 +5753,189 @@ func TestCheckRequestSnapshot_CreateAnalysis(t *testing.T) {
 									},
 								},
 							},
+							HierarchyList: &types.HierarchyFilterListControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterListControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+									SearchOptions: &types.HierarchyFilterListControlSearchOptions{
+										Visibility: types.Visibility("HIDDEN"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
+							HierarchyDropdown: &types.HierarchyFilterDropDownControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterDropDownControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
 						},
 						{
 							DateTimePicker: &types.FilterDateTimePickerControl{
@@ -6021,6 +6380,189 @@ func TestCheckRequestSnapshot_CreateAnalysis(t *testing.T) {
 									},
 								},
 							},
+							HierarchyList: &types.HierarchyFilterListControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterListControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+									SearchOptions: &types.HierarchyFilterListControlSearchOptions{
+										Visibility: types.Visibility("HIDDEN"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
+							HierarchyDropdown: &types.HierarchyFilterDropDownControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterDropDownControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
 						},
 					},
 					Visuals: []types.Visual{
@@ -6373,397 +6915,665 @@ func TestCheckRequestSnapshot_CreateCustomPermissions(t *testing.T) {
 		AwsAccountId:          ptr.String("__AwsAccountId__"),
 		CustomPermissionsName: ptr.String("__CustomPermissionsName__"),
 		Capabilities: &types.Capabilities{
-			ExportToCsv:                                types.CapabilityState("DENY"),
-			ExportToExcel:                              types.CapabilityState("DENY"),
-			ExportToPdf:                                types.CapabilityState("DENY"),
-			PrintReports:                               types.CapabilityState("DENY"),
-			CreateAndUpdateThemes:                      types.CapabilityState("DENY"),
-			AddOrRunAnomalyDetectionForAnalyses:        types.CapabilityState("DENY"),
-			ShareAnalyses:                              types.CapabilityState("DENY"),
-			CreateAndUpdateDatasets:                    types.CapabilityState("DENY"),
-			ShareDatasets:                              types.CapabilityState("DENY"),
-			SubscribeDashboardEmailReports:             types.CapabilityState("DENY"),
-			CreateAndUpdateDashboardEmailReports:       types.CapabilityState("DENY"),
-			ShareDashboards:                            types.CapabilityState("DENY"),
-			CreateAndUpdateThresholdAlerts:             types.CapabilityState("DENY"),
-			RenameSharedFolders:                        types.CapabilityState("DENY"),
-			CreateSharedFolders:                        types.CapabilityState("DENY"),
-			CreateAndUpdateDataSources:                 types.CapabilityState("DENY"),
-			ShareDataSources:                           types.CapabilityState("DENY"),
-			ViewAccountSPICECapacity:                   types.CapabilityState("DENY"),
-			CreateSPICEDataset:                         types.CapabilityState("DENY"),
-			ExportToPdfInScheduledReports:              types.CapabilityState("DENY"),
-			ExportToCsvInScheduledReports:              types.CapabilityState("DENY"),
-			ExportToExcelInScheduledReports:            types.CapabilityState("DENY"),
-			IncludeContentInScheduledReportsEmail:      types.CapabilityState("DENY"),
-			Dashboard:                                  types.CapabilityState("DENY"),
-			Analysis:                                   types.CapabilityState("DENY"),
-			Automate:                                   types.CapabilityState("DENY"),
-			Flow:                                       types.CapabilityState("DENY"),
-			Apps:                                       types.CapabilityState("DENY"),
-			CreateAndUpdateApps:                        types.CapabilityState("DENY"),
-			ShareApps:                                  types.CapabilityState("DENY"),
-			InvokeAppsAIInference:                      types.CapabilityState("DENY"),
-			AccessAppsNativeDataStore:                  types.CapabilityState("DENY"),
-			PublishWithoutApproval:                     types.CapabilityState("DENY"),
-			UseBedrockModels:                           types.CapabilityState("DENY"),
-			PerformFlowUiTask:                          types.CapabilityState("DENY"),
-			ApproveFlowShareRequests:                   types.CapabilityState("DENY"),
-			UseAgentWebSearch:                          types.CapabilityState("DENY"),
-			KnowledgeBase:                              types.CapabilityState("DENY"),
-			CreateAndUpdateKnowledgeBases:              types.CapabilityState("DENY"),
-			ShareKnowledgeBases:                        types.CapabilityState("DENY"),
-			SharePointKnowledgeBase:                    types.CapabilityState("DENY"),
-			CreateAndUpdateSharePointKnowledgeBase:     types.CapabilityState("DENY"),
-			ShareSharePointKnowledgeBase:               types.CapabilityState("DENY"),
-			UseSharePointKnowledgeBase:                 types.CapabilityState("DENY"),
-			GoogleDriveKnowledgeBase:                   types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleDriveKnowledgeBase:    types.CapabilityState("DENY"),
-			ShareGoogleDriveKnowledgeBase:              types.CapabilityState("DENY"),
-			UseGoogleDriveKnowledgeBase:                types.CapabilityState("DENY"),
-			WebCrawlerKnowledgeBase:                    types.CapabilityState("DENY"),
-			CreateAndUpdateWebCrawlerKnowledgeBase:     types.CapabilityState("DENY"),
-			ShareWebCrawlerKnowledgeBase:               types.CapabilityState("DENY"),
-			UseWebCrawlerKnowledgeBase:                 types.CapabilityState("DENY"),
-			S3KnowledgeBase:                            types.CapabilityState("DENY"),
-			CreateAndUpdateS3KnowledgeBase:             types.CapabilityState("DENY"),
-			ShareS3KnowledgeBase:                       types.CapabilityState("DENY"),
-			UseS3KnowledgeBase:                         types.CapabilityState("DENY"),
-			ConfluenceKnowledgeBase:                    types.CapabilityState("DENY"),
-			CreateAndUpdateConfluenceKnowledgeBase:     types.CapabilityState("DENY"),
-			ShareConfluenceKnowledgeBase:               types.CapabilityState("DENY"),
-			UseConfluenceKnowledgeBase:                 types.CapabilityState("DENY"),
-			OneDriveKnowledgeBase:                      types.CapabilityState("DENY"),
-			CreateAndUpdateOneDriveKnowledgeBase:       types.CapabilityState("DENY"),
-			ShareOneDriveKnowledgeBase:                 types.CapabilityState("DENY"),
-			UseOneDriveKnowledgeBase:                   types.CapabilityState("DENY"),
-			QBusinessKnowledgeBase:                     types.CapabilityState("DENY"),
-			CreateAndUpdateQBusinessKnowledgeBase:      types.CapabilityState("DENY"),
-			ShareQBusinessKnowledgeBase:                types.CapabilityState("DENY"),
-			UseQBusinessKnowledgeBase:                  types.CapabilityState("DENY"),
-			BedrockManagedKnowledgeBase:                types.CapabilityState("DENY"),
-			CreateAndUpdateBedrockManagedKnowledgeBase: types.CapabilityState("DENY"),
-			ShareBedrockManagedKnowledgeBase:           types.CapabilityState("DENY"),
-			UseBedrockManagedKnowledgeBase:             types.CapabilityState("DENY"),
-			BoxKnowledgeBase:                           types.CapabilityState("DENY"),
-			CreateAndUpdateBoxKnowledgeBase:            types.CapabilityState("DENY"),
-			ShareBoxKnowledgeBase:                      types.CapabilityState("DENY"),
-			UseBoxKnowledgeBase:                        types.CapabilityState("DENY"),
-			IDCKnowledgeBase:                           types.CapabilityState("DENY"),
-			CreateAndUpdateIDCKnowledgeBase:            types.CapabilityState("DENY"),
-			ShareIDCKnowledgeBase:                      types.CapabilityState("DENY"),
-			UseIDCKnowledgeBase:                        types.CapabilityState("DENY"),
-			Action:                                     types.CapabilityState("DENY"),
-			GenericHTTPAction:                          types.CapabilityState("DENY"),
-			CreateAndUpdateGenericHTTPAction:           types.CapabilityState("DENY"),
-			ShareGenericHTTPAction:                     types.CapabilityState("DENY"),
-			UseGenericHTTPAction:                       types.CapabilityState("DENY"),
-			AsanaAction:                                types.CapabilityState("DENY"),
-			CreateAndUpdateAsanaAction:                 types.CapabilityState("DENY"),
-			ShareAsanaAction:                           types.CapabilityState("DENY"),
-			UseAsanaAction:                             types.CapabilityState("DENY"),
-			SlackAction:                                types.CapabilityState("DENY"),
-			CreateAndUpdateSlackAction:                 types.CapabilityState("DENY"),
-			ShareSlackAction:                           types.CapabilityState("DENY"),
-			UseSlackAction:                             types.CapabilityState("DENY"),
-			ServiceNowAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateServiceNowAction:            types.CapabilityState("DENY"),
-			ShareServiceNowAction:                      types.CapabilityState("DENY"),
-			UseServiceNowAction:                        types.CapabilityState("DENY"),
-			SalesforceAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateSalesforceAction:            types.CapabilityState("DENY"),
-			ShareSalesforceAction:                      types.CapabilityState("DENY"),
-			UseSalesforceAction:                        types.CapabilityState("DENY"),
-			MSExchangeAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateMSExchangeAction:            types.CapabilityState("DENY"),
-			ShareMSExchangeAction:                      types.CapabilityState("DENY"),
-			UseMSExchangeAction:                        types.CapabilityState("DENY"),
-			PagerDutyAction:                            types.CapabilityState("DENY"),
-			CreateAndUpdatePagerDutyAction:             types.CapabilityState("DENY"),
-			SharePagerDutyAction:                       types.CapabilityState("DENY"),
-			UsePagerDutyAction:                         types.CapabilityState("DENY"),
-			JiraAction:                                 types.CapabilityState("DENY"),
-			CreateAndUpdateJiraAction:                  types.CapabilityState("DENY"),
-			ShareJiraAction:                            types.CapabilityState("DENY"),
-			UseJiraAction:                              types.CapabilityState("DENY"),
-			ConfluenceAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateConfluenceAction:            types.CapabilityState("DENY"),
-			ShareConfluenceAction:                      types.CapabilityState("DENY"),
-			UseConfluenceAction:                        types.CapabilityState("DENY"),
-			OneDriveAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateOneDriveAction:              types.CapabilityState("DENY"),
-			ShareOneDriveAction:                        types.CapabilityState("DENY"),
-			UseOneDriveAction:                          types.CapabilityState("DENY"),
-			SharePointAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateSharePointAction:            types.CapabilityState("DENY"),
-			ShareSharePointAction:                      types.CapabilityState("DENY"),
-			UseSharePointAction:                        types.CapabilityState("DENY"),
-			MSTeamsAction:                              types.CapabilityState("DENY"),
-			CreateAndUpdateMSTeamsAction:               types.CapabilityState("DENY"),
-			ShareMSTeamsAction:                         types.CapabilityState("DENY"),
-			UseMSTeamsAction:                           types.CapabilityState("DENY"),
-			GoogleCalendarAction:                       types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleCalendarAction:        types.CapabilityState("DENY"),
-			ShareGoogleCalendarAction:                  types.CapabilityState("DENY"),
-			UseGoogleCalendarAction:                    types.CapabilityState("DENY"),
-			ZendeskAction:                              types.CapabilityState("DENY"),
-			CreateAndUpdateZendeskAction:               types.CapabilityState("DENY"),
-			ShareZendeskAction:                         types.CapabilityState("DENY"),
-			UseZendeskAction:                           types.CapabilityState("DENY"),
-			SmartsheetAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateSmartsheetAction:            types.CapabilityState("DENY"),
-			ShareSmartsheetAction:                      types.CapabilityState("DENY"),
-			UseSmartsheetAction:                        types.CapabilityState("DENY"),
-			SAPBusinessPartnerAction:                   types.CapabilityState("DENY"),
-			CreateAndUpdateSAPBusinessPartnerAction:    types.CapabilityState("DENY"),
-			ShareSAPBusinessPartnerAction:              types.CapabilityState("DENY"),
-			UseSAPBusinessPartnerAction:                types.CapabilityState("DENY"),
-			SAPProductMasterDataAction:                 types.CapabilityState("DENY"),
-			CreateAndUpdateSAPProductMasterDataAction:  types.CapabilityState("DENY"),
-			ShareSAPProductMasterDataAction:            types.CapabilityState("DENY"),
-			UseSAPProductMasterDataAction:              types.CapabilityState("DENY"),
-			SAPPhysicalInventoryAction:                 types.CapabilityState("DENY"),
-			CreateAndUpdateSAPPhysicalInventoryAction:  types.CapabilityState("DENY"),
-			ShareSAPPhysicalInventoryAction:            types.CapabilityState("DENY"),
-			UseSAPPhysicalInventoryAction:              types.CapabilityState("DENY"),
-			SAPBillOfMaterialAction:                    types.CapabilityState("DENY"),
-			CreateAndUpdateSAPBillOfMaterialAction:     types.CapabilityState("DENY"),
-			ShareSAPBillOfMaterialAction:               types.CapabilityState("DENY"),
-			UseSAPBillOfMaterialAction:                 types.CapabilityState("DENY"),
-			SAPMaterialStockAction:                     types.CapabilityState("DENY"),
-			CreateAndUpdateSAPMaterialStockAction:      types.CapabilityState("DENY"),
-			ShareSAPMaterialStockAction:                types.CapabilityState("DENY"),
-			UseSAPMaterialStockAction:                  types.CapabilityState("DENY"),
-			FactSetAction:                              types.CapabilityState("DENY"),
-			CreateAndUpdateFactSetAction:               types.CapabilityState("DENY"),
-			ShareFactSetAction:                         types.CapabilityState("DENY"),
-			UseFactSetAction:                           types.CapabilityState("DENY"),
-			AmazonSThreeAction:                         types.CapabilityState("DENY"),
-			CreateAndUpdateAmazonSThreeAction:          types.CapabilityState("DENY"),
-			ShareAmazonSThreeAction:                    types.CapabilityState("DENY"),
-			UseAmazonSThreeAction:                      types.CapabilityState("DENY"),
-			TextractAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateTextractAction:              types.CapabilityState("DENY"),
-			ShareTextractAction:                        types.CapabilityState("DENY"),
-			UseTextractAction:                          types.CapabilityState("DENY"),
-			ComprehendAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateComprehendAction:            types.CapabilityState("DENY"),
-			ShareComprehendAction:                      types.CapabilityState("DENY"),
-			UseComprehendAction:                        types.CapabilityState("DENY"),
-			ComprehendMedicalAction:                    types.CapabilityState("DENY"),
-			CreateAndUpdateComprehendMedicalAction:     types.CapabilityState("DENY"),
-			ShareComprehendMedicalAction:               types.CapabilityState("DENY"),
-			UseComprehendMedicalAction:                 types.CapabilityState("DENY"),
-			AmazonBedrockARSAction:                     types.CapabilityState("DENY"),
-			CreateAndUpdateAmazonBedrockARSAction:      types.CapabilityState("DENY"),
-			ShareAmazonBedrockARSAction:                types.CapabilityState("DENY"),
-			UseAmazonBedrockARSAction:                  types.CapabilityState("DENY"),
-			AmazonBedrockFSAction:                      types.CapabilityState("DENY"),
-			CreateAndUpdateAmazonBedrockFSAction:       types.CapabilityState("DENY"),
-			ShareAmazonBedrockFSAction:                 types.CapabilityState("DENY"),
-			UseAmazonBedrockFSAction:                   types.CapabilityState("DENY"),
-			AmazonBedrockKRSAction:                     types.CapabilityState("DENY"),
-			CreateAndUpdateAmazonBedrockKRSAction:      types.CapabilityState("DENY"),
-			ShareAmazonBedrockKRSAction:                types.CapabilityState("DENY"),
-			UseAmazonBedrockKRSAction:                  types.CapabilityState("DENY"),
-			MCPAction:                                  types.CapabilityState("DENY"),
-			CreateAndUpdateMCPAction:                   types.CapabilityState("DENY"),
-			ShareMCPAction:                             types.CapabilityState("DENY"),
-			UseMCPAction:                               types.CapabilityState("DENY"),
-			OpenAPIAction:                              types.CapabilityState("DENY"),
-			CreateAndUpdateOpenAPIAction:               types.CapabilityState("DENY"),
-			ShareOpenAPIAction:                         types.CapabilityState("DENY"),
-			UseOpenAPIAction:                           types.CapabilityState("DENY"),
-			SandPGMIAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateSandPGMIAction:              types.CapabilityState("DENY"),
-			ShareSandPGMIAction:                        types.CapabilityState("DENY"),
-			UseSandPGMIAction:                          types.CapabilityState("DENY"),
-			SandPGlobalEnergyAction:                    types.CapabilityState("DENY"),
-			CreateAndUpdateSandPGlobalEnergyAction:     types.CapabilityState("DENY"),
-			ShareSandPGlobalEnergyAction:               types.CapabilityState("DENY"),
-			UseSandPGlobalEnergyAction:                 types.CapabilityState("DENY"),
-			BambooHRAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateBambooHRAction:              types.CapabilityState("DENY"),
-			ShareBambooHRAction:                        types.CapabilityState("DENY"),
-			UseBambooHRAction:                          types.CapabilityState("DENY"),
-			BoxAgentAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateBoxAgentAction:              types.CapabilityState("DENY"),
-			ShareBoxAgentAction:                        types.CapabilityState("DENY"),
-			UseBoxAgentAction:                          types.CapabilityState("DENY"),
-			CanvaAgentAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateCanvaAgentAction:            types.CapabilityState("DENY"),
-			ShareCanvaAgentAction:                      types.CapabilityState("DENY"),
-			UseCanvaAgentAction:                        types.CapabilityState("DENY"),
-			GithubAction:                               types.CapabilityState("DENY"),
-			CreateAndUpdateGithubAction:                types.CapabilityState("DENY"),
-			ShareGithubAction:                          types.CapabilityState("DENY"),
-			UseGithubAction:                            types.CapabilityState("DENY"),
-			NotionAction:                               types.CapabilityState("DENY"),
-			CreateAndUpdateNotionAction:                types.CapabilityState("DENY"),
-			ShareNotionAction:                          types.CapabilityState("DENY"),
-			UseNotionAction:                            types.CapabilityState("DENY"),
-			LinearAction:                               types.CapabilityState("DENY"),
-			CreateAndUpdateLinearAction:                types.CapabilityState("DENY"),
-			ShareLinearAction:                          types.CapabilityState("DENY"),
-			UseLinearAction:                            types.CapabilityState("DENY"),
-			HuggingFaceAction:                          types.CapabilityState("DENY"),
-			CreateAndUpdateHuggingFaceAction:           types.CapabilityState("DENY"),
-			ShareHuggingFaceAction:                     types.CapabilityState("DENY"),
-			UseHuggingFaceAction:                       types.CapabilityState("DENY"),
-			MondayAction:                               types.CapabilityState("DENY"),
-			CreateAndUpdateMondayAction:                types.CapabilityState("DENY"),
-			ShareMondayAction:                          types.CapabilityState("DENY"),
-			UseMondayAction:                            types.CapabilityState("DENY"),
-			HubspotAction:                              types.CapabilityState("DENY"),
-			CreateAndUpdateHubspotAction:               types.CapabilityState("DENY"),
-			ShareHubspotAction:                         types.CapabilityState("DENY"),
-			UseHubspotAction:                           types.CapabilityState("DENY"),
-			IntercomAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateIntercomAction:              types.CapabilityState("DENY"),
-			ShareIntercomAction:                        types.CapabilityState("DENY"),
-			UseIntercomAction:                          types.CapabilityState("DENY"),
-			NewRelicAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateNewRelicAction:              types.CapabilityState("DENY"),
-			ShareNewRelicAction:                        types.CapabilityState("DENY"),
-			UseNewRelicAction:                          types.CapabilityState("DENY"),
-			PagerDutyAgentAction:                       types.CapabilityState("DENY"),
-			CreateAndUpdatePagerDutyAgentAction:        types.CapabilityState("DENY"),
-			SharePagerDutyAgentAction:                  types.CapabilityState("DENY"),
-			UsePagerDutyAgentAction:                    types.CapabilityState("DENY"),
-			VisierAgentAction:                          types.CapabilityState("DENY"),
-			CreateAndUpdateVisierAgentAction:           types.CapabilityState("DENY"),
-			ShareVisierAgentAction:                     types.CapabilityState("DENY"),
-			UseVisierAgentAction:                       types.CapabilityState("DENY"),
-			ZoomAction:                                 types.CapabilityState("DENY"),
-			CreateAndUpdateZoomAction:                  types.CapabilityState("DENY"),
-			ShareZoomAction:                            types.CapabilityState("DENY"),
-			UseZoomAction:                              types.CapabilityState("DENY"),
-			SnowFlakeAction:                            types.CapabilityState("DENY"),
-			CreateAndUpdateSnowFlakeAction:             types.CapabilityState("DENY"),
-			ShareSnowFlakeAction:                       types.CapabilityState("DENY"),
-			UseSnowFlakeAction:                         types.CapabilityState("DENY"),
-			ZapierAction:                               types.CapabilityState("DENY"),
-			CreateAndUpdateZapierAction:                types.CapabilityState("DENY"),
-			ShareZapierAction:                          types.CapabilityState("DENY"),
-			UseZapierAction:                            types.CapabilityState("DENY"),
-			AirtableAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateAirtableAction:              types.CapabilityState("DENY"),
-			ShareAirtableAction:                        types.CapabilityState("DENY"),
-			UseAirtableAction:                          types.CapabilityState("DENY"),
-			DropboxAction:                              types.CapabilityState("DENY"),
-			CreateAndUpdateDropboxAction:               types.CapabilityState("DENY"),
-			ShareDropboxAction:                         types.CapabilityState("DENY"),
-			UseDropboxAction:                           types.CapabilityState("DENY"),
-			GmailAction:                                types.CapabilityState("DENY"),
-			CreateAndUpdateGmailAction:                 types.CapabilityState("DENY"),
-			ShareGmailAction:                           types.CapabilityState("DENY"),
-			UseGmailAction:                             types.CapabilityState("DENY"),
-			GoogleAnalyticsAction:                      types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleAnalyticsAction:       types.CapabilityState("DENY"),
-			ShareGoogleAnalyticsAction:                 types.CapabilityState("DENY"),
-			UseGoogleAnalyticsAction:                   types.CapabilityState("DENY"),
-			GoogleDocsAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleDocsAction:            types.CapabilityState("DENY"),
-			ShareGoogleDocsAction:                      types.CapabilityState("DENY"),
-			UseGoogleDocsAction:                        types.CapabilityState("DENY"),
-			GoogleDriveAction:                          types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleDriveAction:           types.CapabilityState("DENY"),
-			ShareGoogleDriveAction:                     types.CapabilityState("DENY"),
-			UseGoogleDriveAction:                       types.CapabilityState("DENY"),
-			GoogleMeetAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleMeetAction:            types.CapabilityState("DENY"),
-			ShareGoogleMeetAction:                      types.CapabilityState("DENY"),
-			UseGoogleMeetAction:                        types.CapabilityState("DENY"),
-			GoogleSheetsAction:                         types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleSheetsAction:          types.CapabilityState("DENY"),
-			ShareGoogleSheetsAction:                    types.CapabilityState("DENY"),
-			UseGoogleSheetsAction:                      types.CapabilityState("DENY"),
-			GoogleSlidesAction:                         types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleSlidesAction:          types.CapabilityState("DENY"),
-			ShareGoogleSlidesAction:                    types.CapabilityState("DENY"),
-			UseGoogleSlidesAction:                      types.CapabilityState("DENY"),
-			QuickBooksAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateQuickBooksAction:            types.CapabilityState("DENY"),
-			ShareQuickBooksAction:                      types.CapabilityState("DENY"),
-			UseQuickBooksAction:                        types.CapabilityState("DENY"),
-			FigmaAction:                                types.CapabilityState("DENY"),
-			CreateAndUpdateFigmaAction:                 types.CapabilityState("DENY"),
-			ShareFigmaAction:                           types.CapabilityState("DENY"),
-			UseFigmaAction:                             types.CapabilityState("DENY"),
-			WhatsAppAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateWhatsAppAction:              types.CapabilityState("DENY"),
-			ShareWhatsAppAction:                        types.CapabilityState("DENY"),
-			UseWhatsAppAction:                          types.CapabilityState("DENY"),
-			GoogleChatAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleChatAction:            types.CapabilityState("DENY"),
-			ShareGoogleChatAction:                      types.CapabilityState("DENY"),
-			UseGoogleChatAction:                        types.CapabilityState("DENY"),
-			OneNoteAction:                              types.CapabilityState("DENY"),
-			CreateAndUpdateOneNoteAction:               types.CapabilityState("DENY"),
-			ShareOneNoteAction:                         types.CapabilityState("DENY"),
-			UseOneNoteAction:                           types.CapabilityState("DENY"),
-			ShopifyAction:                              types.CapabilityState("DENY"),
-			CreateAndUpdateShopifyAction:               types.CapabilityState("DENY"),
-			ShareShopifyAction:                         types.CapabilityState("DENY"),
-			UseShopifyAction:                           types.CapabilityState("DENY"),
-			AdobeAction:                                types.CapabilityState("DENY"),
-			CreateAndUpdateAdobeAction:                 types.CapabilityState("DENY"),
-			ShareAdobeAction:                           types.CapabilityState("DENY"),
-			UseAdobeAction:                             types.CapabilityState("DENY"),
-			CiscoWebexVidcastAction:                    types.CapabilityState("DENY"),
-			CreateAndUpdateCiscoWebexVidcastAction:     types.CapabilityState("DENY"),
-			ShareCiscoWebexVidcastAction:               types.CapabilityState("DENY"),
-			UseCiscoWebexVidcastAction:                 types.CapabilityState("DENY"),
-			CiscoWebexMeetingsAction:                   types.CapabilityState("DENY"),
-			CreateAndUpdateCiscoWebexMeetingsAction:    types.CapabilityState("DENY"),
-			ShareCiscoWebexMeetingsAction:              types.CapabilityState("DENY"),
-			UseCiscoWebexMeetingsAction:                types.CapabilityState("DENY"),
-			DunAndBradstreetAction:                     types.CapabilityState("DENY"),
-			CreateAndUpdateDunAndBradstreetAction:      types.CapabilityState("DENY"),
-			ShareDunAndBradstreetAction:                types.CapabilityState("DENY"),
-			UseDunAndBradstreetAction:                  types.CapabilityState("DENY"),
-			HGInsightsAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateHGInsightsAction:            types.CapabilityState("DENY"),
-			ShareHGInsightsAction:                      types.CapabilityState("DENY"),
-			UseHGInsightsAction:                        types.CapabilityState("DENY"),
-			ZoomInfoAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateZoomInfoAction:              types.CapabilityState("DENY"),
-			ShareZoomInfoAction:                        types.CapabilityState("DENY"),
-			UseZoomInfoAction:                          types.CapabilityState("DENY"),
-			MoodysAction:                               types.CapabilityState("DENY"),
-			CreateAndUpdateMoodysAction:                types.CapabilityState("DENY"),
-			ShareMoodysAction:                          types.CapabilityState("DENY"),
-			UseMoodysAction:                            types.CapabilityState("DENY"),
-			BeeAction:                                  types.CapabilityState("DENY"),
-			CreateAndUpdateBeeAction:                   types.CapabilityState("DENY"),
-			ShareBeeAction:                             types.CapabilityState("DENY"),
-			UseBeeAction:                               types.CapabilityState("DENY"),
-			Topic:                                      types.CapabilityState("DENY"),
-			EditVisualWithQ:                            types.CapabilityState("DENY"),
-			BuildCalculatedFieldWithQ:                  types.CapabilityState("DENY"),
-			CreateDashboardExecutiveSummaryWithQ:       types.CapabilityState("DENY"),
-			Space:                                      types.CapabilityState("DENY"),
-			CreateSpaces:                               types.CapabilityState("DENY"),
-			ShareSpaces:                                types.CapabilityState("DENY"),
-			ChatAgent:                                  types.CapabilityState("DENY"),
-			CreateChatAgents:                           types.CapabilityState("DENY"),
-			ShareChatAgents:                            types.CapabilityState("DENY"),
-			Research:                                   types.CapabilityState("DENY"),
-			SelfUpgradeUserRole:                        types.CapabilityState("DENY"),
-			Extension:                                  types.CapabilityState("DENY"),
-			UseBrowserExtension:                        types.CapabilityState("DENY"),
-			UseWordAddInExtension:                      types.CapabilityState("DENY"),
-			UseOutlookAddInExtension:                   types.CapabilityState("DENY"),
-			UseExcelAddInExtension:                     types.CapabilityState("DENY"),
-			UsePowerpointAddInExtension:                types.CapabilityState("DENY"),
-			ManageSharedFolders:                        types.CapabilityState("DENY"),
-			GenerateAnalyses:                           types.CapabilityState("DENY"),
-			Story:                                      types.CapabilityState("DENY"),
-			Scenario:                                   types.CapabilityState("DENY"),
-			Trigger:                                    types.CapabilityState("DENY"),
-			ScheduleTrigger:                            types.CapabilityState("DENY"),
-			InboundEmailTrigger:                        types.CapabilityState("DENY"),
-			QuickEventTrigger:                          types.CapabilityState("DENY"),
+			ExportToCsv:                                      types.CapabilityState("DENY"),
+			ExportToExcel:                                    types.CapabilityState("DENY"),
+			ExportToPdf:                                      types.CapabilityState("DENY"),
+			PrintReports:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateThemes:                            types.CapabilityState("DENY"),
+			AddOrRunAnomalyDetectionForAnalyses:              types.CapabilityState("DENY"),
+			ShareAnalyses:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateDatasets:                          types.CapabilityState("DENY"),
+			ShareDatasets:                                    types.CapabilityState("DENY"),
+			SubscribeDashboardEmailReports:                   types.CapabilityState("DENY"),
+			CreateAndUpdateDashboardEmailReports:             types.CapabilityState("DENY"),
+			ShareDashboards:                                  types.CapabilityState("DENY"),
+			CreateAndUpdateThresholdAlerts:                   types.CapabilityState("DENY"),
+			RenameSharedFolders:                              types.CapabilityState("DENY"),
+			CreateSharedFolders:                              types.CapabilityState("DENY"),
+			CreateAndUpdateDataSources:                       types.CapabilityState("DENY"),
+			ShareDataSources:                                 types.CapabilityState("DENY"),
+			ViewAccountSPICECapacity:                         types.CapabilityState("DENY"),
+			CreateSPICEDataset:                               types.CapabilityState("DENY"),
+			ExportToPdfInScheduledReports:                    types.CapabilityState("DENY"),
+			ExportToCsvInScheduledReports:                    types.CapabilityState("DENY"),
+			ExportToExcelInScheduledReports:                  types.CapabilityState("DENY"),
+			IncludeContentInScheduledReportsEmail:            types.CapabilityState("DENY"),
+			Dashboard:                                        types.CapabilityState("DENY"),
+			Analysis:                                         types.CapabilityState("DENY"),
+			Automate:                                         types.CapabilityState("DENY"),
+			Flow:                                             types.CapabilityState("DENY"),
+			Apps:                                             types.CapabilityState("DENY"),
+			CreateAndUpdateApps:                              types.CapabilityState("DENY"),
+			ShareApps:                                        types.CapabilityState("DENY"),
+			InvokeAppsAIInference:                            types.CapabilityState("DENY"),
+			AccessAppsNativeDataStore:                        types.CapabilityState("DENY"),
+			PublishWithoutApproval:                           types.CapabilityState("DENY"),
+			UseBedrockModels:                                 types.CapabilityState("DENY"),
+			PerformFlowUiTask:                                types.CapabilityState("DENY"),
+			ApproveFlowShareRequests:                         types.CapabilityState("DENY"),
+			UseAgentWebSearch:                                types.CapabilityState("DENY"),
+			KnowledgeBase:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateKnowledgeBases:                    types.CapabilityState("DENY"),
+			ShareKnowledgeBases:                              types.CapabilityState("DENY"),
+			SharePointKnowledgeBase:                          types.CapabilityState("DENY"),
+			CreateAndUpdateSharePointKnowledgeBase:           types.CapabilityState("DENY"),
+			ShareSharePointKnowledgeBase:                     types.CapabilityState("DENY"),
+			UseSharePointKnowledgeBase:                       types.CapabilityState("DENY"),
+			GoogleDriveKnowledgeBase:                         types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleDriveKnowledgeBase:          types.CapabilityState("DENY"),
+			ShareGoogleDriveKnowledgeBase:                    types.CapabilityState("DENY"),
+			UseGoogleDriveKnowledgeBase:                      types.CapabilityState("DENY"),
+			WebCrawlerKnowledgeBase:                          types.CapabilityState("DENY"),
+			CreateAndUpdateWebCrawlerKnowledgeBase:           types.CapabilityState("DENY"),
+			ShareWebCrawlerKnowledgeBase:                     types.CapabilityState("DENY"),
+			UseWebCrawlerKnowledgeBase:                       types.CapabilityState("DENY"),
+			S3KnowledgeBase:                                  types.CapabilityState("DENY"),
+			CreateAndUpdateS3KnowledgeBase:                   types.CapabilityState("DENY"),
+			ShareS3KnowledgeBase:                             types.CapabilityState("DENY"),
+			UseS3KnowledgeBase:                               types.CapabilityState("DENY"),
+			ConfluenceKnowledgeBase:                          types.CapabilityState("DENY"),
+			CreateAndUpdateConfluenceKnowledgeBase:           types.CapabilityState("DENY"),
+			ShareConfluenceKnowledgeBase:                     types.CapabilityState("DENY"),
+			UseConfluenceKnowledgeBase:                       types.CapabilityState("DENY"),
+			OneDriveKnowledgeBase:                            types.CapabilityState("DENY"),
+			CreateAndUpdateOneDriveKnowledgeBase:             types.CapabilityState("DENY"),
+			ShareOneDriveKnowledgeBase:                       types.CapabilityState("DENY"),
+			UseOneDriveKnowledgeBase:                         types.CapabilityState("DENY"),
+			QBusinessKnowledgeBase:                           types.CapabilityState("DENY"),
+			CreateAndUpdateQBusinessKnowledgeBase:            types.CapabilityState("DENY"),
+			ShareQBusinessKnowledgeBase:                      types.CapabilityState("DENY"),
+			UseQBusinessKnowledgeBase:                        types.CapabilityState("DENY"),
+			BedrockManagedKnowledgeBase:                      types.CapabilityState("DENY"),
+			CreateAndUpdateBedrockManagedKnowledgeBase:       types.CapabilityState("DENY"),
+			ShareBedrockManagedKnowledgeBase:                 types.CapabilityState("DENY"),
+			UseBedrockManagedKnowledgeBase:                   types.CapabilityState("DENY"),
+			BoxKnowledgeBase:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateBoxKnowledgeBase:                  types.CapabilityState("DENY"),
+			ShareBoxKnowledgeBase:                            types.CapabilityState("DENY"),
+			UseBoxKnowledgeBase:                              types.CapabilityState("DENY"),
+			IDCKnowledgeBase:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateIDCKnowledgeBase:                  types.CapabilityState("DENY"),
+			ShareIDCKnowledgeBase:                            types.CapabilityState("DENY"),
+			UseIDCKnowledgeBase:                              types.CapabilityState("DENY"),
+			Action:                                           types.CapabilityState("DENY"),
+			GenericHTTPAction:                                types.CapabilityState("DENY"),
+			CreateAndUpdateGenericHTTPAction:                 types.CapabilityState("DENY"),
+			ShareGenericHTTPAction:                           types.CapabilityState("DENY"),
+			UseGenericHTTPAction:                             types.CapabilityState("DENY"),
+			AsanaAction:                                      types.CapabilityState("DENY"),
+			CreateAndUpdateAsanaAction:                       types.CapabilityState("DENY"),
+			ShareAsanaAction:                                 types.CapabilityState("DENY"),
+			UseAsanaAction:                                   types.CapabilityState("DENY"),
+			SlackAction:                                      types.CapabilityState("DENY"),
+			CreateAndUpdateSlackAction:                       types.CapabilityState("DENY"),
+			ShareSlackAction:                                 types.CapabilityState("DENY"),
+			UseSlackAction:                                   types.CapabilityState("DENY"),
+			ServiceNowAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateServiceNowAction:                  types.CapabilityState("DENY"),
+			ShareServiceNowAction:                            types.CapabilityState("DENY"),
+			UseServiceNowAction:                              types.CapabilityState("DENY"),
+			SalesforceAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateSalesforceAction:                  types.CapabilityState("DENY"),
+			ShareSalesforceAction:                            types.CapabilityState("DENY"),
+			UseSalesforceAction:                              types.CapabilityState("DENY"),
+			MSExchangeAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateMSExchangeAction:                  types.CapabilityState("DENY"),
+			ShareMSExchangeAction:                            types.CapabilityState("DENY"),
+			UseMSExchangeAction:                              types.CapabilityState("DENY"),
+			PagerDutyAction:                                  types.CapabilityState("DENY"),
+			CreateAndUpdatePagerDutyAction:                   types.CapabilityState("DENY"),
+			SharePagerDutyAction:                             types.CapabilityState("DENY"),
+			UsePagerDutyAction:                               types.CapabilityState("DENY"),
+			JiraAction:                                       types.CapabilityState("DENY"),
+			CreateAndUpdateJiraAction:                        types.CapabilityState("DENY"),
+			ShareJiraAction:                                  types.CapabilityState("DENY"),
+			UseJiraAction:                                    types.CapabilityState("DENY"),
+			ConfluenceAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateConfluenceAction:                  types.CapabilityState("DENY"),
+			ShareConfluenceAction:                            types.CapabilityState("DENY"),
+			UseConfluenceAction:                              types.CapabilityState("DENY"),
+			OneDriveAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateOneDriveAction:                    types.CapabilityState("DENY"),
+			ShareOneDriveAction:                              types.CapabilityState("DENY"),
+			UseOneDriveAction:                                types.CapabilityState("DENY"),
+			SharePointAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateSharePointAction:                  types.CapabilityState("DENY"),
+			ShareSharePointAction:                            types.CapabilityState("DENY"),
+			UseSharePointAction:                              types.CapabilityState("DENY"),
+			MSTeamsAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateMSTeamsAction:                     types.CapabilityState("DENY"),
+			ShareMSTeamsAction:                               types.CapabilityState("DENY"),
+			UseMSTeamsAction:                                 types.CapabilityState("DENY"),
+			GoogleCalendarAction:                             types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleCalendarAction:              types.CapabilityState("DENY"),
+			ShareGoogleCalendarAction:                        types.CapabilityState("DENY"),
+			UseGoogleCalendarAction:                          types.CapabilityState("DENY"),
+			ZendeskAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateZendeskAction:                     types.CapabilityState("DENY"),
+			ShareZendeskAction:                               types.CapabilityState("DENY"),
+			UseZendeskAction:                                 types.CapabilityState("DENY"),
+			SmartsheetAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateSmartsheetAction:                  types.CapabilityState("DENY"),
+			ShareSmartsheetAction:                            types.CapabilityState("DENY"),
+			UseSmartsheetAction:                              types.CapabilityState("DENY"),
+			SAPBusinessPartnerAction:                         types.CapabilityState("DENY"),
+			CreateAndUpdateSAPBusinessPartnerAction:          types.CapabilityState("DENY"),
+			ShareSAPBusinessPartnerAction:                    types.CapabilityState("DENY"),
+			UseSAPBusinessPartnerAction:                      types.CapabilityState("DENY"),
+			SAPProductMasterDataAction:                       types.CapabilityState("DENY"),
+			CreateAndUpdateSAPProductMasterDataAction:        types.CapabilityState("DENY"),
+			ShareSAPProductMasterDataAction:                  types.CapabilityState("DENY"),
+			UseSAPProductMasterDataAction:                    types.CapabilityState("DENY"),
+			SAPPhysicalInventoryAction:                       types.CapabilityState("DENY"),
+			CreateAndUpdateSAPPhysicalInventoryAction:        types.CapabilityState("DENY"),
+			ShareSAPPhysicalInventoryAction:                  types.CapabilityState("DENY"),
+			UseSAPPhysicalInventoryAction:                    types.CapabilityState("DENY"),
+			SAPBillOfMaterialAction:                          types.CapabilityState("DENY"),
+			CreateAndUpdateSAPBillOfMaterialAction:           types.CapabilityState("DENY"),
+			ShareSAPBillOfMaterialAction:                     types.CapabilityState("DENY"),
+			UseSAPBillOfMaterialAction:                       types.CapabilityState("DENY"),
+			SAPMaterialStockAction:                           types.CapabilityState("DENY"),
+			CreateAndUpdateSAPMaterialStockAction:            types.CapabilityState("DENY"),
+			ShareSAPMaterialStockAction:                      types.CapabilityState("DENY"),
+			UseSAPMaterialStockAction:                        types.CapabilityState("DENY"),
+			FactSetAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateFactSetAction:                     types.CapabilityState("DENY"),
+			ShareFactSetAction:                               types.CapabilityState("DENY"),
+			UseFactSetAction:                                 types.CapabilityState("DENY"),
+			AmazonSThreeAction:                               types.CapabilityState("DENY"),
+			CreateAndUpdateAmazonSThreeAction:                types.CapabilityState("DENY"),
+			ShareAmazonSThreeAction:                          types.CapabilityState("DENY"),
+			UseAmazonSThreeAction:                            types.CapabilityState("DENY"),
+			TextractAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateTextractAction:                    types.CapabilityState("DENY"),
+			ShareTextractAction:                              types.CapabilityState("DENY"),
+			UseTextractAction:                                types.CapabilityState("DENY"),
+			ComprehendAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateComprehendAction:                  types.CapabilityState("DENY"),
+			ShareComprehendAction:                            types.CapabilityState("DENY"),
+			UseComprehendAction:                              types.CapabilityState("DENY"),
+			ComprehendMedicalAction:                          types.CapabilityState("DENY"),
+			CreateAndUpdateComprehendMedicalAction:           types.CapabilityState("DENY"),
+			ShareComprehendMedicalAction:                     types.CapabilityState("DENY"),
+			UseComprehendMedicalAction:                       types.CapabilityState("DENY"),
+			AmazonBedrockARSAction:                           types.CapabilityState("DENY"),
+			CreateAndUpdateAmazonBedrockARSAction:            types.CapabilityState("DENY"),
+			ShareAmazonBedrockARSAction:                      types.CapabilityState("DENY"),
+			UseAmazonBedrockARSAction:                        types.CapabilityState("DENY"),
+			AmazonBedrockFSAction:                            types.CapabilityState("DENY"),
+			CreateAndUpdateAmazonBedrockFSAction:             types.CapabilityState("DENY"),
+			ShareAmazonBedrockFSAction:                       types.CapabilityState("DENY"),
+			UseAmazonBedrockFSAction:                         types.CapabilityState("DENY"),
+			AmazonBedrockKRSAction:                           types.CapabilityState("DENY"),
+			CreateAndUpdateAmazonBedrockKRSAction:            types.CapabilityState("DENY"),
+			ShareAmazonBedrockKRSAction:                      types.CapabilityState("DENY"),
+			UseAmazonBedrockKRSAction:                        types.CapabilityState("DENY"),
+			MCPAction:                                        types.CapabilityState("DENY"),
+			CreateAndUpdateMCPAction:                         types.CapabilityState("DENY"),
+			ShareMCPAction:                                   types.CapabilityState("DENY"),
+			UseMCPAction:                                     types.CapabilityState("DENY"),
+			LocalMCPAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateLocalMCPAction:                    types.CapabilityState("DENY"),
+			UseLocalMCPAction:                                types.CapabilityState("DENY"),
+			OpenAPIAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateOpenAPIAction:                     types.CapabilityState("DENY"),
+			ShareOpenAPIAction:                               types.CapabilityState("DENY"),
+			UseOpenAPIAction:                                 types.CapabilityState("DENY"),
+			SandPGMIAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateSandPGMIAction:                    types.CapabilityState("DENY"),
+			ShareSandPGMIAction:                              types.CapabilityState("DENY"),
+			UseSandPGMIAction:                                types.CapabilityState("DENY"),
+			SandPGlobalEnergyAction:                          types.CapabilityState("DENY"),
+			CreateAndUpdateSandPGlobalEnergyAction:           types.CapabilityState("DENY"),
+			ShareSandPGlobalEnergyAction:                     types.CapabilityState("DENY"),
+			UseSandPGlobalEnergyAction:                       types.CapabilityState("DENY"),
+			BambooHRAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateBambooHRAction:                    types.CapabilityState("DENY"),
+			ShareBambooHRAction:                              types.CapabilityState("DENY"),
+			UseBambooHRAction:                                types.CapabilityState("DENY"),
+			BoxAgentAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateBoxAgentAction:                    types.CapabilityState("DENY"),
+			ShareBoxAgentAction:                              types.CapabilityState("DENY"),
+			UseBoxAgentAction:                                types.CapabilityState("DENY"),
+			CanvaAgentAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateCanvaAgentAction:                  types.CapabilityState("DENY"),
+			ShareCanvaAgentAction:                            types.CapabilityState("DENY"),
+			UseCanvaAgentAction:                              types.CapabilityState("DENY"),
+			GithubAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateGithubAction:                      types.CapabilityState("DENY"),
+			ShareGithubAction:                                types.CapabilityState("DENY"),
+			UseGithubAction:                                  types.CapabilityState("DENY"),
+			NotionAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateNotionAction:                      types.CapabilityState("DENY"),
+			ShareNotionAction:                                types.CapabilityState("DENY"),
+			UseNotionAction:                                  types.CapabilityState("DENY"),
+			LinearAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateLinearAction:                      types.CapabilityState("DENY"),
+			ShareLinearAction:                                types.CapabilityState("DENY"),
+			UseLinearAction:                                  types.CapabilityState("DENY"),
+			HuggingFaceAction:                                types.CapabilityState("DENY"),
+			CreateAndUpdateHuggingFaceAction:                 types.CapabilityState("DENY"),
+			ShareHuggingFaceAction:                           types.CapabilityState("DENY"),
+			UseHuggingFaceAction:                             types.CapabilityState("DENY"),
+			MondayAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateMondayAction:                      types.CapabilityState("DENY"),
+			ShareMondayAction:                                types.CapabilityState("DENY"),
+			UseMondayAction:                                  types.CapabilityState("DENY"),
+			HubspotAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateHubspotAction:                     types.CapabilityState("DENY"),
+			ShareHubspotAction:                               types.CapabilityState("DENY"),
+			UseHubspotAction:                                 types.CapabilityState("DENY"),
+			IntercomAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateIntercomAction:                    types.CapabilityState("DENY"),
+			ShareIntercomAction:                              types.CapabilityState("DENY"),
+			UseIntercomAction:                                types.CapabilityState("DENY"),
+			NewRelicAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateNewRelicAction:                    types.CapabilityState("DENY"),
+			ShareNewRelicAction:                              types.CapabilityState("DENY"),
+			UseNewRelicAction:                                types.CapabilityState("DENY"),
+			PagerDutyAgentAction:                             types.CapabilityState("DENY"),
+			CreateAndUpdatePagerDutyAgentAction:              types.CapabilityState("DENY"),
+			SharePagerDutyAgentAction:                        types.CapabilityState("DENY"),
+			UsePagerDutyAgentAction:                          types.CapabilityState("DENY"),
+			VisierAgentAction:                                types.CapabilityState("DENY"),
+			CreateAndUpdateVisierAgentAction:                 types.CapabilityState("DENY"),
+			ShareVisierAgentAction:                           types.CapabilityState("DENY"),
+			UseVisierAgentAction:                             types.CapabilityState("DENY"),
+			ZoomAction:                                       types.CapabilityState("DENY"),
+			CreateAndUpdateZoomAction:                        types.CapabilityState("DENY"),
+			ShareZoomAction:                                  types.CapabilityState("DENY"),
+			UseZoomAction:                                    types.CapabilityState("DENY"),
+			SnowFlakeAction:                                  types.CapabilityState("DENY"),
+			CreateAndUpdateSnowFlakeAction:                   types.CapabilityState("DENY"),
+			ShareSnowFlakeAction:                             types.CapabilityState("DENY"),
+			UseSnowFlakeAction:                               types.CapabilityState("DENY"),
+			ZapierAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateZapierAction:                      types.CapabilityState("DENY"),
+			ShareZapierAction:                                types.CapabilityState("DENY"),
+			UseZapierAction:                                  types.CapabilityState("DENY"),
+			AirtableAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateAirtableAction:                    types.CapabilityState("DENY"),
+			ShareAirtableAction:                              types.CapabilityState("DENY"),
+			UseAirtableAction:                                types.CapabilityState("DENY"),
+			DropboxAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateDropboxAction:                     types.CapabilityState("DENY"),
+			ShareDropboxAction:                               types.CapabilityState("DENY"),
+			UseDropboxAction:                                 types.CapabilityState("DENY"),
+			GmailAction:                                      types.CapabilityState("DENY"),
+			CreateAndUpdateGmailAction:                       types.CapabilityState("DENY"),
+			ShareGmailAction:                                 types.CapabilityState("DENY"),
+			UseGmailAction:                                   types.CapabilityState("DENY"),
+			GoogleAnalyticsAction:                            types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleAnalyticsAction:             types.CapabilityState("DENY"),
+			ShareGoogleAnalyticsAction:                       types.CapabilityState("DENY"),
+			UseGoogleAnalyticsAction:                         types.CapabilityState("DENY"),
+			GoogleDocsAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleDocsAction:                  types.CapabilityState("DENY"),
+			ShareGoogleDocsAction:                            types.CapabilityState("DENY"),
+			UseGoogleDocsAction:                              types.CapabilityState("DENY"),
+			GoogleDriveAction:                                types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleDriveAction:                 types.CapabilityState("DENY"),
+			ShareGoogleDriveAction:                           types.CapabilityState("DENY"),
+			UseGoogleDriveAction:                             types.CapabilityState("DENY"),
+			GoogleMeetAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleMeetAction:                  types.CapabilityState("DENY"),
+			ShareGoogleMeetAction:                            types.CapabilityState("DENY"),
+			UseGoogleMeetAction:                              types.CapabilityState("DENY"),
+			GoogleSheetsAction:                               types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleSheetsAction:                types.CapabilityState("DENY"),
+			ShareGoogleSheetsAction:                          types.CapabilityState("DENY"),
+			UseGoogleSheetsAction:                            types.CapabilityState("DENY"),
+			GoogleSlidesAction:                               types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleSlidesAction:                types.CapabilityState("DENY"),
+			ShareGoogleSlidesAction:                          types.CapabilityState("DENY"),
+			UseGoogleSlidesAction:                            types.CapabilityState("DENY"),
+			QuickBooksAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateQuickBooksAction:                  types.CapabilityState("DENY"),
+			ShareQuickBooksAction:                            types.CapabilityState("DENY"),
+			UseQuickBooksAction:                              types.CapabilityState("DENY"),
+			FigmaAction:                                      types.CapabilityState("DENY"),
+			CreateAndUpdateFigmaAction:                       types.CapabilityState("DENY"),
+			ShareFigmaAction:                                 types.CapabilityState("DENY"),
+			UseFigmaAction:                                   types.CapabilityState("DENY"),
+			WhatsAppAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateWhatsAppAction:                    types.CapabilityState("DENY"),
+			ShareWhatsAppAction:                              types.CapabilityState("DENY"),
+			UseWhatsAppAction:                                types.CapabilityState("DENY"),
+			GoogleChatAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleChatAction:                  types.CapabilityState("DENY"),
+			ShareGoogleChatAction:                            types.CapabilityState("DENY"),
+			UseGoogleChatAction:                              types.CapabilityState("DENY"),
+			OneNoteAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateOneNoteAction:                     types.CapabilityState("DENY"),
+			ShareOneNoteAction:                               types.CapabilityState("DENY"),
+			UseOneNoteAction:                                 types.CapabilityState("DENY"),
+			ShopifyAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateShopifyAction:                     types.CapabilityState("DENY"),
+			ShareShopifyAction:                               types.CapabilityState("DENY"),
+			UseShopifyAction:                                 types.CapabilityState("DENY"),
+			AdobeAction:                                      types.CapabilityState("DENY"),
+			CreateAndUpdateAdobeAction:                       types.CapabilityState("DENY"),
+			ShareAdobeAction:                                 types.CapabilityState("DENY"),
+			UseAdobeAction:                                   types.CapabilityState("DENY"),
+			CiscoWebexVidcastAction:                          types.CapabilityState("DENY"),
+			CreateAndUpdateCiscoWebexVidcastAction:           types.CapabilityState("DENY"),
+			ShareCiscoWebexVidcastAction:                     types.CapabilityState("DENY"),
+			UseCiscoWebexVidcastAction:                       types.CapabilityState("DENY"),
+			CiscoWebexMeetingsAction:                         types.CapabilityState("DENY"),
+			CreateAndUpdateCiscoWebexMeetingsAction:          types.CapabilityState("DENY"),
+			ShareCiscoWebexMeetingsAction:                    types.CapabilityState("DENY"),
+			UseCiscoWebexMeetingsAction:                      types.CapabilityState("DENY"),
+			DunAndBradstreetAction:                           types.CapabilityState("DENY"),
+			CreateAndUpdateDunAndBradstreetAction:            types.CapabilityState("DENY"),
+			ShareDunAndBradstreetAction:                      types.CapabilityState("DENY"),
+			UseDunAndBradstreetAction:                        types.CapabilityState("DENY"),
+			HGInsightsAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateHGInsightsAction:                  types.CapabilityState("DENY"),
+			ShareHGInsightsAction:                            types.CapabilityState("DENY"),
+			UseHGInsightsAction:                              types.CapabilityState("DENY"),
+			ZoomInfoAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateZoomInfoAction:                    types.CapabilityState("DENY"),
+			ShareZoomInfoAction:                              types.CapabilityState("DENY"),
+			UseZoomInfoAction:                                types.CapabilityState("DENY"),
+			MoodysAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateMoodysAction:                      types.CapabilityState("DENY"),
+			ShareMoodysAction:                                types.CapabilityState("DENY"),
+			UseMoodysAction:                                  types.CapabilityState("DENY"),
+			BeeAction:                                        types.CapabilityState("DENY"),
+			CreateAndUpdateBeeAction:                         types.CapabilityState("DENY"),
+			ShareBeeAction:                                   types.CapabilityState("DENY"),
+			UseBeeAction:                                     types.CapabilityState("DENY"),
+			GongAction:                                       types.CapabilityState("DENY"),
+			CreateAndUpdateGongAction:                        types.CapabilityState("DENY"),
+			ShareGongAction:                                  types.CapabilityState("DENY"),
+			UseGongAction:                                    types.CapabilityState("DENY"),
+			AmplitudeAction:                                  types.CapabilityState("DENY"),
+			CreateAndUpdateAmplitudeAction:                   types.CapabilityState("DENY"),
+			ShareAmplitudeAction:                             types.CapabilityState("DENY"),
+			UseAmplitudeAction:                               types.CapabilityState("DENY"),
+			AmazonSellingPartnerAction:                       types.CapabilityState("DENY"),
+			CreateAndUpdateAmazonSellingPartnerAction:        types.CapabilityState("DENY"),
+			ShareAmazonSellingPartnerAction:                  types.CapabilityState("DENY"),
+			UseAmazonSellingPartnerAction:                    types.CapabilityState("DENY"),
+			DocusignAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateDocusignAction:                    types.CapabilityState("DENY"),
+			ShareDocusignAction:                              types.CapabilityState("DENY"),
+			UseDocusignAction:                                types.CapabilityState("DENY"),
+			EpiqAIAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateEpiqAIAction:                      types.CapabilityState("DENY"),
+			ShareEpiqAIAction:                                types.CapabilityState("DENY"),
+			UseEpiqAIAction:                                  types.CapabilityState("DENY"),
+			InformaticaCatalogDiscoveryAction:                types.CapabilityState("DENY"),
+			CreateAndUpdateInformaticaCatalogDiscoveryAction: types.CapabilityState("DENY"),
+			ShareInformaticaCatalogDiscoveryAction:           types.CapabilityState("DENY"),
+			UseInformaticaCatalogDiscoveryAction:             types.CapabilityState("DENY"),
+			InformaticaDataExplorerAction:                    types.CapabilityState("DENY"),
+			CreateAndUpdateInformaticaDataExplorerAction:     types.CapabilityState("DENY"),
+			ShareInformaticaDataExplorerAction:               types.CapabilityState("DENY"),
+			UseInformaticaDataExplorerAction:                 types.CapabilityState("DENY"),
+			NetDocumentsAction:                               types.CapabilityState("DENY"),
+			CreateAndUpdateNetDocumentsAction:                types.CapabilityState("DENY"),
+			ShareNetDocumentsAction:                          types.CapabilityState("DENY"),
+			UseNetDocumentsAction:                            types.CapabilityState("DENY"),
+			VeriskAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateVeriskAction:                      types.CapabilityState("DENY"),
+			ShareVeriskAction:                                types.CapabilityState("DENY"),
+			UseVeriskAction:                                  types.CapabilityState("DENY"),
+			HarveyLegalAIAction:                              types.CapabilityState("DENY"),
+			CreateAndUpdateHarveyLegalAIAction:               types.CapabilityState("DENY"),
+			ShareHarveyLegalAIAction:                         types.CapabilityState("DENY"),
+			UseHarveyLegalAIAction:                           types.CapabilityState("DENY"),
+			AWSEventsCentralAction:                           types.CapabilityState("DENY"),
+			CreateAndUpdateAWSEventsCentralAction:            types.CapabilityState("DENY"),
+			ShareAWSEventsCentralAction:                      types.CapabilityState("DENY"),
+			UseAWSEventsCentralAction:                        types.CapabilityState("DENY"),
+			TableauAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateTableauAction:                     types.CapabilityState("DENY"),
+			ShareTableauAction:                               types.CapabilityState("DENY"),
+			UseTableauAction:                                 types.CapabilityState("DENY"),
+			ClioAction:                                       types.CapabilityState("DENY"),
+			CreateAndUpdateClioAction:                        types.CapabilityState("DENY"),
+			ShareClioAction:                                  types.CapabilityState("DENY"),
+			UseClioAction:                                    types.CapabilityState("DENY"),
+			LegoraAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateLegoraAction:                      types.CapabilityState("DENY"),
+			ShareLegoraAction:                                types.CapabilityState("DENY"),
+			UseLegoraAction:                                  types.CapabilityState("DENY"),
+			MetaAdsAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateMetaAdsAction:                     types.CapabilityState("DENY"),
+			ShareMetaAdsAction:                               types.CapabilityState("DENY"),
+			UseMetaAdsAction:                                 types.CapabilityState("DENY"),
+			Topic:                                            types.CapabilityState("DENY"),
+			EditVisualWithQ:                                  types.CapabilityState("DENY"),
+			BuildCalculatedFieldWithQ:                        types.CapabilityState("DENY"),
+			CreateDashboardExecutiveSummaryWithQ:             types.CapabilityState("DENY"),
+			Space:                                            types.CapabilityState("DENY"),
+			CreateSpaces:                                     types.CapabilityState("DENY"),
+			ShareSpaces:                                      types.CapabilityState("DENY"),
+			ChatAgent:                                        types.CapabilityState("DENY"),
+			CreateChatAgents:                                 types.CapabilityState("DENY"),
+			ShareChatAgents:                                  types.CapabilityState("DENY"),
+			Research:                                         types.CapabilityState("DENY"),
+			SelfUpgradeUserRole:                              types.CapabilityState("DENY"),
+			Extension:                                        types.CapabilityState("DENY"),
+			UseBrowserExtension:                              types.CapabilityState("DENY"),
+			UseWordAddInExtension:                            types.CapabilityState("DENY"),
+			UseOutlookAddInExtension:                         types.CapabilityState("DENY"),
+			UseExcelAddInExtension:                           types.CapabilityState("DENY"),
+			UsePowerpointAddInExtension:                      types.CapabilityState("DENY"),
+			ManageSharedFolders:                              types.CapabilityState("DENY"),
+			GenerateAnalyses:                                 types.CapabilityState("DENY"),
+			Story:                                            types.CapabilityState("DENY"),
+			Scenario:                                         types.CapabilityState("DENY"),
+			Trigger:                                          types.CapabilityState("DENY"),
+			ScheduleTrigger:                                  types.CapabilityState("DENY"),
+			InboundEmailTrigger:                              types.CapabilityState("DENY"),
+			QuickEventTrigger:                                types.CapabilityState("DENY"),
+			FileDataSource:                                   types.CapabilityState("DENY"),
+			CreateFileDataSource:                             types.CapabilityState("DENY"),
+			UpdateFileDataSource:                             types.CapabilityState("DENY"),
+			ShareFileDataSource:                              types.CapabilityState("DENY"),
+			S3DataSource:                                     types.CapabilityState("DENY"),
+			CreateS3DataSource:                               types.CapabilityState("DENY"),
+			UpdateS3DataSource:                               types.CapabilityState("DENY"),
+			ShareS3DataSource:                                types.CapabilityState("DENY"),
+			S3AnalyticsDataSource:                            types.CapabilityState("DENY"),
+			CreateS3AnalyticsDataSource:                      types.CapabilityState("DENY"),
+			UpdateS3AnalyticsDataSource:                      types.CapabilityState("DENY"),
+			ShareS3AnalyticsDataSource:                       types.CapabilityState("DENY"),
+			S3TablesDataSource:                               types.CapabilityState("DENY"),
+			CreateS3TablesDataSource:                         types.CapabilityState("DENY"),
+			UpdateS3TablesDataSource:                         types.CapabilityState("DENY"),
+			ShareS3TablesDataSource:                          types.CapabilityState("DENY"),
+			AthenaDataSource:                                 types.CapabilityState("DENY"),
+			CreateAthenaDataSource:                           types.CapabilityState("DENY"),
+			UpdateAthenaDataSource:                           types.CapabilityState("DENY"),
+			ShareAthenaDataSource:                            types.CapabilityState("DENY"),
+			RdsDataSource:                                    types.CapabilityState("DENY"),
+			CreateRdsDataSource:                              types.CapabilityState("DENY"),
+			UpdateRdsDataSource:                              types.CapabilityState("DENY"),
+			ShareRdsDataSource:                               types.CapabilityState("DENY"),
+			RedshiftAutoDiscoveredDataSource:                 types.CapabilityState("DENY"),
+			CreateRedshiftAutoDiscoveredDataSource:           types.CapabilityState("DENY"),
+			UpdateRedshiftAutoDiscoveredDataSource:           types.CapabilityState("DENY"),
+			ShareRedshiftAutoDiscoveredDataSource:            types.CapabilityState("DENY"),
+			RedshiftManualDataSource:                         types.CapabilityState("DENY"),
+			CreateRedshiftManualDataSource:                   types.CapabilityState("DENY"),
+			UpdateRedshiftManualDataSource:                   types.CapabilityState("DENY"),
+			ShareRedshiftManualDataSource:                    types.CapabilityState("DENY"),
+			OpenSearchDataSource:                             types.CapabilityState("DENY"),
+			CreateOpenSearchDataSource:                       types.CapabilityState("DENY"),
+			UpdateOpenSearchDataSource:                       types.CapabilityState("DENY"),
+			ShareOpenSearchDataSource:                        types.CapabilityState("DENY"),
+			TimestreamDataSource:                             types.CapabilityState("DENY"),
+			CreateTimestreamDataSource:                       types.CapabilityState("DENY"),
+			UpdateTimestreamDataSource:                       types.CapabilityState("DENY"),
+			ShareTimestreamDataSource:                        types.CapabilityState("DENY"),
+			AuroraDataSource:                                 types.CapabilityState("DENY"),
+			CreateAuroraDataSource:                           types.CapabilityState("DENY"),
+			UpdateAuroraDataSource:                           types.CapabilityState("DENY"),
+			ShareAuroraDataSource:                            types.CapabilityState("DENY"),
+			MySqlDataSource:                                  types.CapabilityState("DENY"),
+			CreateMySqlDataSource:                            types.CapabilityState("DENY"),
+			UpdateMySqlDataSource:                            types.CapabilityState("DENY"),
+			ShareMySqlDataSource:                             types.CapabilityState("DENY"),
+			PostgreSqlDataSource:                             types.CapabilityState("DENY"),
+			CreatePostgreSqlDataSource:                       types.CapabilityState("DENY"),
+			UpdatePostgreSqlDataSource:                       types.CapabilityState("DENY"),
+			SharePostgreSqlDataSource:                        types.CapabilityState("DENY"),
+			OracleDataSource:                                 types.CapabilityState("DENY"),
+			CreateOracleDataSource:                           types.CapabilityState("DENY"),
+			UpdateOracleDataSource:                           types.CapabilityState("DENY"),
+			ShareOracleDataSource:                            types.CapabilityState("DENY"),
+			SqlServerDataSource:                              types.CapabilityState("DENY"),
+			CreateSqlServerDataSource:                        types.CapabilityState("DENY"),
+			UpdateSqlServerDataSource:                        types.CapabilityState("DENY"),
+			ShareSqlServerDataSource:                         types.CapabilityState("DENY"),
+			MariaDbDataSource:                                types.CapabilityState("DENY"),
+			CreateMariaDbDataSource:                          types.CapabilityState("DENY"),
+			UpdateMariaDbDataSource:                          types.CapabilityState("DENY"),
+			ShareMariaDbDataSource:                           types.CapabilityState("DENY"),
+			SnowflakeDataSource:                              types.CapabilityState("DENY"),
+			CreateSnowflakeDataSource:                        types.CapabilityState("DENY"),
+			UpdateSnowflakeDataSource:                        types.CapabilityState("DENY"),
+			ShareSnowflakeDataSource:                         types.CapabilityState("DENY"),
+			GoogleBigQueryDataSource:                         types.CapabilityState("DENY"),
+			CreateGoogleBigQueryDataSource:                   types.CapabilityState("DENY"),
+			UpdateGoogleBigQueryDataSource:                   types.CapabilityState("DENY"),
+			ShareGoogleBigQueryDataSource:                    types.CapabilityState("DENY"),
+			DatabricksDataSource:                             types.CapabilityState("DENY"),
+			CreateDatabricksDataSource:                       types.CapabilityState("DENY"),
+			UpdateDatabricksDataSource:                       types.CapabilityState("DENY"),
+			ShareDatabricksDataSource:                        types.CapabilityState("DENY"),
+			StarburstDataSource:                              types.CapabilityState("DENY"),
+			CreateStarburstDataSource:                        types.CapabilityState("DENY"),
+			UpdateStarburstDataSource:                        types.CapabilityState("DENY"),
+			ShareStarburstDataSource:                         types.CapabilityState("DENY"),
+			TrinoDataSource:                                  types.CapabilityState("DENY"),
+			CreateTrinoDataSource:                            types.CapabilityState("DENY"),
+			UpdateTrinoDataSource:                            types.CapabilityState("DENY"),
+			ShareTrinoDataSource:                             types.CapabilityState("DENY"),
+			ImpalaDataSource:                                 types.CapabilityState("DENY"),
+			CreateImpalaDataSource:                           types.CapabilityState("DENY"),
+			UpdateImpalaDataSource:                           types.CapabilityState("DENY"),
+			ShareImpalaDataSource:                            types.CapabilityState("DENY"),
+			TeradataDataSource:                               types.CapabilityState("DENY"),
+			CreateTeradataDataSource:                         types.CapabilityState("DENY"),
+			UpdateTeradataDataSource:                         types.CapabilityState("DENY"),
+			ShareTeradataDataSource:                          types.CapabilityState("DENY"),
+			PrestoDataSource:                                 types.CapabilityState("DENY"),
+			CreatePrestoDataSource:                           types.CapabilityState("DENY"),
+			UpdatePrestoDataSource:                           types.CapabilityState("DENY"),
+			SharePrestoDataSource:                            types.CapabilityState("DENY"),
+			SparkDataSource:                                  types.CapabilityState("DENY"),
+			CreateSparkDataSource:                            types.CapabilityState("DENY"),
+			UpdateSparkDataSource:                            types.CapabilityState("DENY"),
+			ShareSparkDataSource:                             types.CapabilityState("DENY"),
+			ExasolDataSource:                                 types.CapabilityState("DENY"),
+			CreateExasolDataSource:                           types.CapabilityState("DENY"),
+			UpdateExasolDataSource:                           types.CapabilityState("DENY"),
+			ShareExasolDataSource:                            types.CapabilityState("DENY"),
+			Db2DataSource:                                    types.CapabilityState("DENY"),
+			CreateDb2DataSource:                              types.CapabilityState("DENY"),
+			UpdateDb2DataSource:                              types.CapabilityState("DENY"),
+			ShareDb2DataSource:                               types.CapabilityState("DENY"),
+			SapHanaDataSource:                                types.CapabilityState("DENY"),
+			CreateSapHanaDataSource:                          types.CapabilityState("DENY"),
+			UpdateSapHanaDataSource:                          types.CapabilityState("DENY"),
+			ShareSapHanaDataSource:                           types.CapabilityState("DENY"),
+			DenodoDataSource:                                 types.CapabilityState("DENY"),
+			CreateDenodoDataSource:                           types.CapabilityState("DENY"),
+			UpdateDenodoDataSource:                           types.CapabilityState("DENY"),
+			ShareDenodoDataSource:                            types.CapabilityState("DENY"),
+			DremioDataSource:                                 types.CapabilityState("DENY"),
+			CreateDremioDataSource:                           types.CapabilityState("DENY"),
+			UpdateDremioDataSource:                           types.CapabilityState("DENY"),
+			ShareDremioDataSource:                            types.CapabilityState("DENY"),
+			SalesforceDataSource:                             types.CapabilityState("DENY"),
+			CreateSalesforceDataSource:                       types.CapabilityState("DENY"),
+			UpdateSalesforceDataSource:                       types.CapabilityState("DENY"),
+			ShareSalesforceDataSource:                        types.CapabilityState("DENY"),
+			RadiantDataSource:                                types.CapabilityState("DENY"),
+			CreateRadiantDataSource:                          types.CapabilityState("DENY"),
+			UpdateRadiantDataSource:                          types.CapabilityState("DENY"),
+			ShareRadiantDataSource:                           types.CapabilityState("DENY"),
+			PayPalDataSource:                                 types.CapabilityState("DENY"),
+			CreatePayPalDataSource:                           types.CapabilityState("DENY"),
+			UpdatePayPalDataSource:                           types.CapabilityState("DENY"),
+			SharePayPalDataSource:                            types.CapabilityState("DENY"),
+			SquareDataSource:                                 types.CapabilityState("DENY"),
+			CreateSquareDataSource:                           types.CapabilityState("DENY"),
+			UpdateSquareDataSource:                           types.CapabilityState("DENY"),
+			ShareSquareDataSource:                            types.CapabilityState("DENY"),
+			GitHubDataSource:                                 types.CapabilityState("DENY"),
+			CreateGitHubDataSource:                           types.CapabilityState("DENY"),
+			UpdateGitHubDataSource:                           types.CapabilityState("DENY"),
+			ShareGitHubDataSource:                            types.CapabilityState("DENY"),
+			TwitterDataSource:                                types.CapabilityState("DENY"),
+			CreateTwitterDataSource:                          types.CapabilityState("DENY"),
+			UpdateTwitterDataSource:                          types.CapabilityState("DENY"),
+			ShareTwitterDataSource:                           types.CapabilityState("DENY"),
+			JiraDataSource:                                   types.CapabilityState("DENY"),
+			CreateJiraDataSource:                             types.CapabilityState("DENY"),
+			UpdateJiraDataSource:                             types.CapabilityState("DENY"),
+			ShareJiraDataSource:                              types.CapabilityState("DENY"),
+			ServiceNowDataSource:                             types.CapabilityState("DENY"),
+			CreateServiceNowDataSource:                       types.CapabilityState("DENY"),
+			UpdateServiceNowDataSource:                       types.CapabilityState("DENY"),
+			ShareServiceNowDataSource:                        types.CapabilityState("DENY"),
+			AdobeAnalyticsDataSource:                         types.CapabilityState("DENY"),
+			CreateAdobeAnalyticsDataSource:                   types.CapabilityState("DENY"),
+			UpdateAdobeAnalyticsDataSource:                   types.CapabilityState("DENY"),
+			ShareAdobeAnalyticsDataSource:                    types.CapabilityState("DENY"),
+			GoogleAnalyticsDataSource:                        types.CapabilityState("DENY"),
+			CreateGoogleAnalyticsDataSource:                  types.CapabilityState("DENY"),
+			UpdateGoogleAnalyticsDataSource:                  types.CapabilityState("DENY"),
+			ShareGoogleAnalyticsDataSource:                   types.CapabilityState("DENY"),
+			GoogleSheetsDataSource:                           types.CapabilityState("DENY"),
+			CreateGoogleSheetsDataSource:                     types.CapabilityState("DENY"),
+			UpdateGoogleSheetsDataSource:                     types.CapabilityState("DENY"),
+			ShareGoogleSheetsDataSource:                      types.CapabilityState("DENY"),
+			DocumentDbDataSource:                             types.CapabilityState("DENY"),
+			CreateDocumentDbDataSource:                       types.CapabilityState("DENY"),
+			UpdateDocumentDbDataSource:                       types.CapabilityState("DENY"),
+			ShareDocumentDbDataSource:                        types.CapabilityState("DENY"),
+			MongoDbDataSource:                                types.CapabilityState("DENY"),
+			CreateMongoDbDataSource:                          types.CapabilityState("DENY"),
+			UpdateMongoDbDataSource:                          types.CapabilityState("DENY"),
+			ShareMongoDbDataSource:                           types.CapabilityState("DENY"),
+			MongoAtlasDataSource:                             types.CapabilityState("DENY"),
+			CreateMongoAtlasDataSource:                       types.CapabilityState("DENY"),
+			UpdateMongoAtlasDataSource:                       types.CapabilityState("DENY"),
+			ShareMongoAtlasDataSource:                        types.CapabilityState("DENY"),
+			DynamoDbDataSource:                               types.CapabilityState("DENY"),
+			CreateDynamoDbDataSource:                         types.CapabilityState("DENY"),
+			UpdateDynamoDbDataSource:                         types.CapabilityState("DENY"),
+			ShareDynamoDbDataSource:                          types.CapabilityState("DENY"),
+			RemoteManagedBrowserAutomation:                   types.CapabilityState("DENY"),
+			BrowserAutomation:                                types.CapabilityState("DENY"),
+			EngramBuilder:                                    types.CapabilityState("DENY"),
+			KnowledgeMemory:                                  types.CapabilityState("DENY"),
+			CreateAndUpdateBrandKit:                          types.CapabilityState("DENY"),
+			CodeExecution:                                    types.CapabilityState("DENY"),
+			ShareFlows:                                       types.CapabilityState("DENY"),
+			ShareFlowsWithNamespace:                          types.CapabilityState("DENY"),
+			ImageGeneration:                                  types.CapabilityState("DENY"),
+			TaskManagement:                                   types.CapabilityState("DENY"),
+			QuickDesktop:                                     types.CapabilityState("DENY"),
+			ChatNotifications:                                types.CapabilityState("DENY"),
+			Skill:                                            types.CapabilityState("DENY"),
+			ShareSkill:                                       types.CapabilityState("DENY"),
+			ShareSkillWithNamespace:                          types.CapabilityState("DENY"),
+			Plugin:                                           types.CapabilityState("DENY"),
+			SharePlugin:                                      types.CapabilityState("DENY"),
+			UseSmartApprovals:                                types.CapabilityState("DENY"),
+			UseVoiceMode:                                     types.CapabilityState("DENY"),
+			ManageTriggers:                                   types.CapabilityState("DENY"),
+			Briefing:                                         types.CapabilityState("DENY"),
+			ACPAgents:                                        types.CapabilityState("DENY"),
+			SetSkillDefaultInstall:                           types.CapabilityState("DENY"),
+			SetSkillDefaultInstallForNamespace:               types.CapabilityState("DENY"),
+			SetChatAgentDefaultInstall:                       types.CapabilityState("DENY"),
 		},
 		Governance: &types.Governance{
 			DefaultCategoryEffects: map[string]types.DefaultCategoryEffect{
@@ -8236,6 +9046,189 @@ func TestCheckRequestSnapshot_CreateDashboard(t *testing.T) {
 									},
 								},
 							},
+							HierarchyList: &types.HierarchyFilterListControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterListControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+									SearchOptions: &types.HierarchyFilterListControlSearchOptions{
+										Visibility: types.Visibility("HIDDEN"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
+							HierarchyDropdown: &types.HierarchyFilterDropDownControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterDropDownControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
 						},
 						{
 							DateTimePicker: &types.FilterDateTimePickerControl{
@@ -8678,6 +9671,189 @@ func TestCheckRequestSnapshot_CreateDashboard(t *testing.T) {
 											},
 										},
 									},
+								},
+							},
+							HierarchyList: &types.HierarchyFilterListControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterListControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+									SearchOptions: &types.HierarchyFilterListControlSearchOptions{
+										Visibility: types.Visibility("HIDDEN"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
+							HierarchyDropdown: &types.HierarchyFilterDropDownControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterDropDownControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
 								},
 							},
 						},
@@ -9855,6 +11031,22 @@ func TestCheckRequestSnapshot_CreateDataSet(t *testing.T) {
 				},
 			},
 		},
+		UnmaterializedCalculatedColumns: []types.UnmaterializedCalculatedColumn{
+			{
+				ColumnId:   ptr.String("__ColumnId__"),
+				ColumnName: ptr.String("__ColumnName__"),
+				Expression: ptr.String("__Expression__"),
+				Type:       types.ColumnDataType("STRING"),
+				SubType:    types.ColumnDataSubType("FLOAT"),
+			},
+			{
+				ColumnId:   ptr.String("__ColumnId__"),
+				ColumnName: ptr.String("__ColumnName__"),
+				Expression: ptr.String("__Expression__"),
+				Type:       types.ColumnDataType("STRING"),
+				SubType:    types.ColumnDataSubType("FLOAT"),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -9922,6 +11114,19 @@ func TestCheckRequestSnapshot_CreateDataSource(t *testing.T) {
 				ClientId:     ptr.String("__ClientId__"),
 				ClientSecret: ptr.String("__ClientSecret__"),
 				Username:     ptr.String("__Username__"),
+			},
+			ServiceAccountCredentials: &types.ServiceAccountCredentials{
+				AdminAccountEmail:        ptr.String("__AdminAccountEmail__"),
+				ServiceAccountPrivateKey: ptr.String("__ServiceAccountPrivateKey__"),
+				ClientEmail:              ptr.String("__ClientEmail__"),
+			},
+			SharePointClientCredentials: &types.SharePointClientCredentials{
+				KmsKeyArn:      ptr.String("__KmsKeyArn__"),
+				CertThumbprint: ptr.String("__CertThumbprint__"),
+			},
+			OneDriveClientCredentials: &types.OneDriveClientCredentials{
+				KmsKeyArn:      ptr.String("__KmsKeyArn__"),
+				CertThumbprint: ptr.String("__CertThumbprint__"),
 			},
 		},
 		Permissions: []types.ResourcePermission{
@@ -10278,6 +11483,49 @@ func TestCheckRequestSnapshot_CreateIAMPolicyAssignment(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_CreateInboundConnector(t *testing.T) {
+	input := &CreateInboundConnectorInput{
+		AwsAccountId:       ptr.String("__AwsAccountId__"),
+		InboundConnectorId: ptr.String("__InboundConnectorId__"),
+		Name:               ptr.String("__Name__"),
+		Description:        ptr.String("__Description__"),
+		InboundConnectorConfiguration: &types.InboundConnectorConfig{
+			InboundConnectorType: types.InboundConnectorType("QUICK_DESKTOP"),
+		},
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateInboundConnector(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateInboundConnector"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_CreateIngestion(t *testing.T) {
 	input := &CreateIngestionInput{
 		DataSetId:     ptr.String("__DataSetId__"),
@@ -10382,6 +11630,44 @@ func TestCheckRequestSnapshot_CreateKnowledgeBase(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateKnowledgeBase"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateKnowledgeBaseRefreshSchedule(t *testing.T) {
+	input := &CreateKnowledgeBaseRefreshScheduleInput{
+		AwsAccountId:    ptr.String("__AwsAccountId__"),
+		KnowledgeBaseId: ptr.String("__KnowledgeBaseId__"),
+		ScheduleId:      ptr.String("__ScheduleId__"),
+		ScheduleFrequency: &types.KnowledgeBaseRefreshFrequency{
+			Interval: types.KbRefreshInterval("DAILY"),
+			RefreshOnDay: &types.KnowledgeBaseScheduleRefreshOnEntity{
+				DayOfWeek:  types.KbDayOfWeek("SUNDAY"),
+				DayOfMonth: ptr.String("__DayOfMonth__"),
+			},
+		},
+		StartTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		State:     types.ScheduleState("ENABLED"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateKnowledgeBaseRefreshSchedule(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateKnowledgeBaseRefreshSchedule"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -12080,6 +13366,189 @@ func TestCheckRequestSnapshot_CreateTemplate(t *testing.T) {
 									},
 								},
 							},
+							HierarchyList: &types.HierarchyFilterListControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterListControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+									SearchOptions: &types.HierarchyFilterListControlSearchOptions{
+										Visibility: types.Visibility("HIDDEN"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
+							HierarchyDropdown: &types.HierarchyFilterDropDownControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterDropDownControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
 						},
 						{
 							DateTimePicker: &types.FilterDateTimePickerControl{
@@ -12522,6 +13991,189 @@ func TestCheckRequestSnapshot_CreateTemplate(t *testing.T) {
 											},
 										},
 									},
+								},
+							},
+							HierarchyList: &types.HierarchyFilterListControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterListControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+									SearchOptions: &types.HierarchyFilterListControlSearchOptions{
+										Visibility: types.Visibility("HIDDEN"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
+							HierarchyDropdown: &types.HierarchyFilterDropDownControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterDropDownControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
 								},
 							},
 						},
@@ -14481,6 +16133,64 @@ func TestCheckRequestSnapshot_CreateVPCConnection(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DeleteAccessControlApplication(t *testing.T) {
+	input := &DeleteAccessControlApplicationInput{
+		AwsAccountId:      ptr.String("__AwsAccountId__"),
+		ApplicationId:     ptr.String("__ApplicationId__"),
+		IdcApplicationArn: ptr.String("__IdcApplicationArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteAccessControlApplication(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteAccessControlApplication"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteAccessControlApplicationSecret(t *testing.T) {
+	input := &DeleteAccessControlApplicationSecretInput{
+		AwsAccountId:   ptr.String("__AwsAccountId__"),
+		ApplicationId:  ptr.String("__ApplicationId__"),
+		ClientSecretId: ptr.String("__ClientSecretId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteAccessControlApplicationSecret(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteAccessControlApplicationSecret"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DeleteAccountCustomization(t *testing.T) {
 	input := &DeleteAccountCustomizationInput{
 		AwsAccountId: ptr.String("__AwsAccountId__"),
@@ -15158,6 +16868,34 @@ func TestCheckRequestSnapshot_DeleteIdentityPropagationConfig(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DeleteInboundConnector(t *testing.T) {
+	input := &DeleteInboundConnectorInput{
+		AwsAccountId:       ptr.String("__AwsAccountId__"),
+		InboundConnectorId: ptr.String("__InboundConnectorId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteInboundConnector(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteInboundConnector"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DeleteKnowledgeBase(t *testing.T) {
 	input := &DeleteKnowledgeBaseInput{
 		AwsAccountId:    ptr.String("__AwsAccountId__"),
@@ -15182,6 +16920,35 @@ func TestCheckRequestSnapshot_DeleteKnowledgeBase(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteKnowledgeBase"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteKnowledgeBaseRefreshSchedule(t *testing.T) {
+	input := &DeleteKnowledgeBaseRefreshScheduleInput{
+		AwsAccountId:    ptr.String("__AwsAccountId__"),
+		KnowledgeBaseId: ptr.String("__KnowledgeBaseId__"),
+		ScheduleId:      ptr.String("__ScheduleId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteKnowledgeBaseRefreshSchedule(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteKnowledgeBaseRefreshSchedule"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -15266,6 +17033,36 @@ func TestCheckRequestSnapshot_DeleteOAuthClientApplication(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteOAuthClientApplication"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeletePolicyAssignment(t *testing.T) {
+	input := &DeletePolicyAssignmentInput{
+		AccountId:    ptr.String("__AccountId__"),
+		PolicyArn:    ptr.String("__PolicyArn__"),
+		PrincipalArn: ptr.String("__PrincipalArn__"),
+		Revision:     ptr.Int64(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeletePolicyAssignment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeletePolicyAssignment"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -15698,6 +17495,34 @@ func TestCheckRequestSnapshot_DeleteVPCConnection(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteVPCConnection"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeAccessControlApplication(t *testing.T) {
+	input := &DescribeAccessControlApplicationInput{
+		AwsAccountId:  ptr.String("__AwsAccountId__"),
+		ApplicationId: ptr.String("__ApplicationId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeAccessControlApplication(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeAccessControlApplication"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -16867,6 +18692,34 @@ func TestCheckRequestSnapshot_DescribeIAMPolicyAssignment(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DescribeInboundConnector(t *testing.T) {
+	input := &DescribeInboundConnectorInput{
+		AwsAccountId:       ptr.String("__AwsAccountId__"),
+		InboundConnectorId: ptr.String("__InboundConnectorId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeInboundConnector(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeInboundConnector"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DescribeIngestion(t *testing.T) {
 	input := &DescribeIngestionInput{
 		AwsAccountId: ptr.String("__AwsAccountId__"),
@@ -17003,6 +18856,35 @@ func TestCheckRequestSnapshot_DescribeKnowledgeBasePermissions(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeKnowledgeBasePermissions"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeKnowledgeBaseRefreshSchedule(t *testing.T) {
+	input := &DescribeKnowledgeBaseRefreshScheduleInput{
+		AwsAccountId:    ptr.String("__AwsAccountId__"),
+		KnowledgeBaseId: ptr.String("__KnowledgeBaseId__"),
+		ScheduleId:      ptr.String("__ScheduleId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeKnowledgeBaseRefreshSchedule(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeKnowledgeBaseRefreshSchedule"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -17170,6 +19052,33 @@ func TestCheckRequestSnapshot_DescribeRefreshSchedule(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeRefreshSchedule"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeResourcePermissions(t *testing.T) {
+	input := &DescribeResourcePermissionsInput{
+		AwsAccountId: ptr.String("__AwsAccountId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeResourcePermissions(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeResourcePermissions"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -18158,6 +20067,35 @@ func TestCheckRequestSnapshot_GetIdentityContext(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetPolicyAssignment(t *testing.T) {
+	input := &GetPolicyAssignmentInput{
+		AccountId:    ptr.String("__AccountId__"),
+		PolicyType:   types.PolicyType("LIMITS_PROFILE"),
+		PrincipalArn: ptr.String("__PrincipalArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetPolicyAssignment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetPolicyAssignment"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_GetSessionEmbedUrl(t *testing.T) {
 	input := &GetSessionEmbedUrlInput{
 		AwsAccountId:             ptr.String("__AwsAccountId__"),
@@ -18184,6 +20122,36 @@ func TestCheckRequestSnapshot_GetSessionEmbedUrl(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetSessionEmbedUrl"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListAccessControlApplications(t *testing.T) {
+	input := &ListAccessControlApplicationsInput{
+		AwsAccountId: ptr.String("__AwsAccountId__"),
+		Namespace:    ptr.String("__Namespace__"),
+		MaxResults:   ptr.Int32(1),
+		NextToken:    ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListAccessControlApplications(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListAccessControlApplications"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -18864,6 +20832,69 @@ func TestCheckRequestSnapshot_ListIdentityPropagationConfigs(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ListInboundConnectorApplicationAssociations(t *testing.T) {
+	input := &ListInboundConnectorApplicationAssociationsInput{
+		AwsAccountId:       ptr.String("__AwsAccountId__"),
+		InboundConnectorId: ptr.String("__InboundConnectorId__"),
+		MaxResults:         ptr.Int32(1),
+		NextToken:          ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListInboundConnectorApplicationAssociations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListInboundConnectorApplicationAssociations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListInboundConnectors(t *testing.T) {
+	input := &ListInboundConnectorsInput{
+		AwsAccountId: ptr.String("__AwsAccountId__"),
+		MaxResults:   ptr.Int32(1),
+		NextToken:    ptr.String("__NextToken__"),
+		Type: []types.InboundConnectorType{
+			types.InboundConnectorType("QUICK_DESKTOP"),
+			types.InboundConnectorType("QUICK_DESKTOP"),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListInboundConnectors(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListInboundConnectors"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ListIngestions(t *testing.T) {
 	input := &ListIngestionsInput{
 		DataSetId:    ptr.String("__DataSetId__"),
@@ -18890,6 +20921,36 @@ func TestCheckRequestSnapshot_ListIngestions(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListIngestions"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListKnowledgeBaseRefreshSchedules(t *testing.T) {
+	input := &ListKnowledgeBaseRefreshSchedulesInput{
+		AwsAccountId:    ptr.String("__AwsAccountId__"),
+		KnowledgeBaseId: ptr.String("__KnowledgeBaseId__"),
+		NextToken:       ptr.String("__NextToken__"),
+		MaxResults:      ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListKnowledgeBaseRefreshSchedules(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListKnowledgeBaseRefreshSchedules"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -19007,6 +21068,37 @@ func TestCheckRequestSnapshot_ListOAuthClientApplications(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListOAuthClientApplications"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListPrincipalsForPolicy(t *testing.T) {
+	input := &ListPrincipalsForPolicyInput{
+		AccountId:     ptr.String("__AccountId__"),
+		PolicyArn:     ptr.String("__PolicyArn__"),
+		PrincipalType: types.PrincipalType("USER"),
+		MaxResults:    ptr.Int32(1),
+		NextToken:     ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListPrincipalsForPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListPrincipalsForPolicy"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -19682,6 +21774,37 @@ func TestCheckRequestSnapshot_PutDataSetRefreshProperties(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutDataSetRefreshProperties"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_PutPolicyAssignment(t *testing.T) {
+	input := &PutPolicyAssignmentInput{
+		AccountId:         ptr.String("__AccountId__"),
+		PolicyArn:         ptr.String("__PolicyArn__"),
+		PrincipalArn:      ptr.String("__PrincipalArn__"),
+		ExistingPolicyArn: ptr.String("__ExistingPolicyArn__"),
+		Revision:          ptr.Int64(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutPolicyAssignment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutPolicyAssignment"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -21665,6 +23788,96 @@ func TestCheckRequestSnapshot_UntagResource(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_UpdateAccessControlApplication(t *testing.T) {
+	input := &UpdateAccessControlApplicationInput{
+		AwsAccountId:  ptr.String("__AwsAccountId__"),
+		ApplicationId: ptr.String("__ApplicationId__"),
+		Name:          ptr.String("__Name__"),
+		Description:   ptr.String("__Description__"),
+		IdpAuthorizingConfiguration: &types.IdpAuthorizingConfigUpdateInput{
+			IdpAuthorizingType: types.IdpAuthorizingType("EXTERNAL_IDP_PUBLIC_AUTH_CODE"),
+			IdpAuthorizingConfigurationDetailInput: &types.IdpAuthorizingConfigurationDetailUpdateInputMemberExternalIdpPublicAuthCode{
+				Value: types.ExternalIdpPublicAuthCodeAuthorizingConfig{
+					ClientId:  ptr.String("__ClientId__"),
+					IssuerUrl: ptr.String("__IssuerUrl__"),
+				},
+			},
+			IdcTrustedTokenIssuerConfiguration: &types.IdcTrustedTokenIssuerConfig{
+				IdcTrustedTokenIssuerArn: ptr.String("__IdcTrustedTokenIssuerArn__"),
+			},
+		},
+		QuickAuthenticationConfiguration: &types.QuickAuthenticationConfigInput{
+			QuickAuthenticationType: types.QuickAuthenticationType("QUICK_MANAGED_PUBLIC_AUTH_CODE"),
+			QuickAuthenticationConfigurationDetailInput: &types.QuickAuthenticationConfigurationDetailInputMemberQuickManagedPublicAuthCode{
+				Value: types.QuickManagedAuthCodeQuickAuthenticationConfigInput{
+					RedirectUris: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+		},
+		Status: types.AccessControlApplicationStatus("ENABLED"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateAccessControlApplication(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateAccessControlApplication"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_UpdateAccessControlApplicationSecret(t *testing.T) {
+	input := &UpdateAccessControlApplicationSecretInput{
+		AwsAccountId:   ptr.String("__AwsAccountId__"),
+		ApplicationId:  ptr.String("__ApplicationId__"),
+		ClientSecretId: ptr.String("__ClientSecretId__"),
+		UpdateRegionalSecretManagerArns: map[string]string{
+			"key0": "__Value__",
+		},
+		RemoveRegionalSecretManagerArns: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateAccessControlApplicationSecret(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateAccessControlApplicationSecret"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_UpdateAccountCustomization(t *testing.T) {
 	input := &UpdateAccountCustomizationInput{
 		AwsAccountId: ptr.String("__AwsAccountId__"),
@@ -23339,6 +25552,189 @@ func TestCheckRequestSnapshot_UpdateAnalysis(t *testing.T) {
 									},
 								},
 							},
+							HierarchyList: &types.HierarchyFilterListControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterListControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+									SearchOptions: &types.HierarchyFilterListControlSearchOptions{
+										Visibility: types.Visibility("HIDDEN"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
+							HierarchyDropdown: &types.HierarchyFilterDropDownControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterDropDownControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
 						},
 						{
 							DateTimePicker: &types.FilterDateTimePickerControl{
@@ -23781,6 +26177,189 @@ func TestCheckRequestSnapshot_UpdateAnalysis(t *testing.T) {
 											},
 										},
 									},
+								},
+							},
+							HierarchyList: &types.HierarchyFilterListControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterListControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+									SearchOptions: &types.HierarchyFilterListControlSearchOptions{
+										Visibility: types.Visibility("HIDDEN"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
+							HierarchyDropdown: &types.HierarchyFilterDropDownControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterDropDownControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
 								},
 							},
 						},
@@ -24327,397 +26906,665 @@ func TestCheckRequestSnapshot_UpdateCustomPermissions(t *testing.T) {
 		AwsAccountId:          ptr.String("__AwsAccountId__"),
 		CustomPermissionsName: ptr.String("__CustomPermissionsName__"),
 		Capabilities: &types.Capabilities{
-			ExportToCsv:                                types.CapabilityState("DENY"),
-			ExportToExcel:                              types.CapabilityState("DENY"),
-			ExportToPdf:                                types.CapabilityState("DENY"),
-			PrintReports:                               types.CapabilityState("DENY"),
-			CreateAndUpdateThemes:                      types.CapabilityState("DENY"),
-			AddOrRunAnomalyDetectionForAnalyses:        types.CapabilityState("DENY"),
-			ShareAnalyses:                              types.CapabilityState("DENY"),
-			CreateAndUpdateDatasets:                    types.CapabilityState("DENY"),
-			ShareDatasets:                              types.CapabilityState("DENY"),
-			SubscribeDashboardEmailReports:             types.CapabilityState("DENY"),
-			CreateAndUpdateDashboardEmailReports:       types.CapabilityState("DENY"),
-			ShareDashboards:                            types.CapabilityState("DENY"),
-			CreateAndUpdateThresholdAlerts:             types.CapabilityState("DENY"),
-			RenameSharedFolders:                        types.CapabilityState("DENY"),
-			CreateSharedFolders:                        types.CapabilityState("DENY"),
-			CreateAndUpdateDataSources:                 types.CapabilityState("DENY"),
-			ShareDataSources:                           types.CapabilityState("DENY"),
-			ViewAccountSPICECapacity:                   types.CapabilityState("DENY"),
-			CreateSPICEDataset:                         types.CapabilityState("DENY"),
-			ExportToPdfInScheduledReports:              types.CapabilityState("DENY"),
-			ExportToCsvInScheduledReports:              types.CapabilityState("DENY"),
-			ExportToExcelInScheduledReports:            types.CapabilityState("DENY"),
-			IncludeContentInScheduledReportsEmail:      types.CapabilityState("DENY"),
-			Dashboard:                                  types.CapabilityState("DENY"),
-			Analysis:                                   types.CapabilityState("DENY"),
-			Automate:                                   types.CapabilityState("DENY"),
-			Flow:                                       types.CapabilityState("DENY"),
-			Apps:                                       types.CapabilityState("DENY"),
-			CreateAndUpdateApps:                        types.CapabilityState("DENY"),
-			ShareApps:                                  types.CapabilityState("DENY"),
-			InvokeAppsAIInference:                      types.CapabilityState("DENY"),
-			AccessAppsNativeDataStore:                  types.CapabilityState("DENY"),
-			PublishWithoutApproval:                     types.CapabilityState("DENY"),
-			UseBedrockModels:                           types.CapabilityState("DENY"),
-			PerformFlowUiTask:                          types.CapabilityState("DENY"),
-			ApproveFlowShareRequests:                   types.CapabilityState("DENY"),
-			UseAgentWebSearch:                          types.CapabilityState("DENY"),
-			KnowledgeBase:                              types.CapabilityState("DENY"),
-			CreateAndUpdateKnowledgeBases:              types.CapabilityState("DENY"),
-			ShareKnowledgeBases:                        types.CapabilityState("DENY"),
-			SharePointKnowledgeBase:                    types.CapabilityState("DENY"),
-			CreateAndUpdateSharePointKnowledgeBase:     types.CapabilityState("DENY"),
-			ShareSharePointKnowledgeBase:               types.CapabilityState("DENY"),
-			UseSharePointKnowledgeBase:                 types.CapabilityState("DENY"),
-			GoogleDriveKnowledgeBase:                   types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleDriveKnowledgeBase:    types.CapabilityState("DENY"),
-			ShareGoogleDriveKnowledgeBase:              types.CapabilityState("DENY"),
-			UseGoogleDriveKnowledgeBase:                types.CapabilityState("DENY"),
-			WebCrawlerKnowledgeBase:                    types.CapabilityState("DENY"),
-			CreateAndUpdateWebCrawlerKnowledgeBase:     types.CapabilityState("DENY"),
-			ShareWebCrawlerKnowledgeBase:               types.CapabilityState("DENY"),
-			UseWebCrawlerKnowledgeBase:                 types.CapabilityState("DENY"),
-			S3KnowledgeBase:                            types.CapabilityState("DENY"),
-			CreateAndUpdateS3KnowledgeBase:             types.CapabilityState("DENY"),
-			ShareS3KnowledgeBase:                       types.CapabilityState("DENY"),
-			UseS3KnowledgeBase:                         types.CapabilityState("DENY"),
-			ConfluenceKnowledgeBase:                    types.CapabilityState("DENY"),
-			CreateAndUpdateConfluenceKnowledgeBase:     types.CapabilityState("DENY"),
-			ShareConfluenceKnowledgeBase:               types.CapabilityState("DENY"),
-			UseConfluenceKnowledgeBase:                 types.CapabilityState("DENY"),
-			OneDriveKnowledgeBase:                      types.CapabilityState("DENY"),
-			CreateAndUpdateOneDriveKnowledgeBase:       types.CapabilityState("DENY"),
-			ShareOneDriveKnowledgeBase:                 types.CapabilityState("DENY"),
-			UseOneDriveKnowledgeBase:                   types.CapabilityState("DENY"),
-			QBusinessKnowledgeBase:                     types.CapabilityState("DENY"),
-			CreateAndUpdateQBusinessKnowledgeBase:      types.CapabilityState("DENY"),
-			ShareQBusinessKnowledgeBase:                types.CapabilityState("DENY"),
-			UseQBusinessKnowledgeBase:                  types.CapabilityState("DENY"),
-			BedrockManagedKnowledgeBase:                types.CapabilityState("DENY"),
-			CreateAndUpdateBedrockManagedKnowledgeBase: types.CapabilityState("DENY"),
-			ShareBedrockManagedKnowledgeBase:           types.CapabilityState("DENY"),
-			UseBedrockManagedKnowledgeBase:             types.CapabilityState("DENY"),
-			BoxKnowledgeBase:                           types.CapabilityState("DENY"),
-			CreateAndUpdateBoxKnowledgeBase:            types.CapabilityState("DENY"),
-			ShareBoxKnowledgeBase:                      types.CapabilityState("DENY"),
-			UseBoxKnowledgeBase:                        types.CapabilityState("DENY"),
-			IDCKnowledgeBase:                           types.CapabilityState("DENY"),
-			CreateAndUpdateIDCKnowledgeBase:            types.CapabilityState("DENY"),
-			ShareIDCKnowledgeBase:                      types.CapabilityState("DENY"),
-			UseIDCKnowledgeBase:                        types.CapabilityState("DENY"),
-			Action:                                     types.CapabilityState("DENY"),
-			GenericHTTPAction:                          types.CapabilityState("DENY"),
-			CreateAndUpdateGenericHTTPAction:           types.CapabilityState("DENY"),
-			ShareGenericHTTPAction:                     types.CapabilityState("DENY"),
-			UseGenericHTTPAction:                       types.CapabilityState("DENY"),
-			AsanaAction:                                types.CapabilityState("DENY"),
-			CreateAndUpdateAsanaAction:                 types.CapabilityState("DENY"),
-			ShareAsanaAction:                           types.CapabilityState("DENY"),
-			UseAsanaAction:                             types.CapabilityState("DENY"),
-			SlackAction:                                types.CapabilityState("DENY"),
-			CreateAndUpdateSlackAction:                 types.CapabilityState("DENY"),
-			ShareSlackAction:                           types.CapabilityState("DENY"),
-			UseSlackAction:                             types.CapabilityState("DENY"),
-			ServiceNowAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateServiceNowAction:            types.CapabilityState("DENY"),
-			ShareServiceNowAction:                      types.CapabilityState("DENY"),
-			UseServiceNowAction:                        types.CapabilityState("DENY"),
-			SalesforceAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateSalesforceAction:            types.CapabilityState("DENY"),
-			ShareSalesforceAction:                      types.CapabilityState("DENY"),
-			UseSalesforceAction:                        types.CapabilityState("DENY"),
-			MSExchangeAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateMSExchangeAction:            types.CapabilityState("DENY"),
-			ShareMSExchangeAction:                      types.CapabilityState("DENY"),
-			UseMSExchangeAction:                        types.CapabilityState("DENY"),
-			PagerDutyAction:                            types.CapabilityState("DENY"),
-			CreateAndUpdatePagerDutyAction:             types.CapabilityState("DENY"),
-			SharePagerDutyAction:                       types.CapabilityState("DENY"),
-			UsePagerDutyAction:                         types.CapabilityState("DENY"),
-			JiraAction:                                 types.CapabilityState("DENY"),
-			CreateAndUpdateJiraAction:                  types.CapabilityState("DENY"),
-			ShareJiraAction:                            types.CapabilityState("DENY"),
-			UseJiraAction:                              types.CapabilityState("DENY"),
-			ConfluenceAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateConfluenceAction:            types.CapabilityState("DENY"),
-			ShareConfluenceAction:                      types.CapabilityState("DENY"),
-			UseConfluenceAction:                        types.CapabilityState("DENY"),
-			OneDriveAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateOneDriveAction:              types.CapabilityState("DENY"),
-			ShareOneDriveAction:                        types.CapabilityState("DENY"),
-			UseOneDriveAction:                          types.CapabilityState("DENY"),
-			SharePointAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateSharePointAction:            types.CapabilityState("DENY"),
-			ShareSharePointAction:                      types.CapabilityState("DENY"),
-			UseSharePointAction:                        types.CapabilityState("DENY"),
-			MSTeamsAction:                              types.CapabilityState("DENY"),
-			CreateAndUpdateMSTeamsAction:               types.CapabilityState("DENY"),
-			ShareMSTeamsAction:                         types.CapabilityState("DENY"),
-			UseMSTeamsAction:                           types.CapabilityState("DENY"),
-			GoogleCalendarAction:                       types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleCalendarAction:        types.CapabilityState("DENY"),
-			ShareGoogleCalendarAction:                  types.CapabilityState("DENY"),
-			UseGoogleCalendarAction:                    types.CapabilityState("DENY"),
-			ZendeskAction:                              types.CapabilityState("DENY"),
-			CreateAndUpdateZendeskAction:               types.CapabilityState("DENY"),
-			ShareZendeskAction:                         types.CapabilityState("DENY"),
-			UseZendeskAction:                           types.CapabilityState("DENY"),
-			SmartsheetAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateSmartsheetAction:            types.CapabilityState("DENY"),
-			ShareSmartsheetAction:                      types.CapabilityState("DENY"),
-			UseSmartsheetAction:                        types.CapabilityState("DENY"),
-			SAPBusinessPartnerAction:                   types.CapabilityState("DENY"),
-			CreateAndUpdateSAPBusinessPartnerAction:    types.CapabilityState("DENY"),
-			ShareSAPBusinessPartnerAction:              types.CapabilityState("DENY"),
-			UseSAPBusinessPartnerAction:                types.CapabilityState("DENY"),
-			SAPProductMasterDataAction:                 types.CapabilityState("DENY"),
-			CreateAndUpdateSAPProductMasterDataAction:  types.CapabilityState("DENY"),
-			ShareSAPProductMasterDataAction:            types.CapabilityState("DENY"),
-			UseSAPProductMasterDataAction:              types.CapabilityState("DENY"),
-			SAPPhysicalInventoryAction:                 types.CapabilityState("DENY"),
-			CreateAndUpdateSAPPhysicalInventoryAction:  types.CapabilityState("DENY"),
-			ShareSAPPhysicalInventoryAction:            types.CapabilityState("DENY"),
-			UseSAPPhysicalInventoryAction:              types.CapabilityState("DENY"),
-			SAPBillOfMaterialAction:                    types.CapabilityState("DENY"),
-			CreateAndUpdateSAPBillOfMaterialAction:     types.CapabilityState("DENY"),
-			ShareSAPBillOfMaterialAction:               types.CapabilityState("DENY"),
-			UseSAPBillOfMaterialAction:                 types.CapabilityState("DENY"),
-			SAPMaterialStockAction:                     types.CapabilityState("DENY"),
-			CreateAndUpdateSAPMaterialStockAction:      types.CapabilityState("DENY"),
-			ShareSAPMaterialStockAction:                types.CapabilityState("DENY"),
-			UseSAPMaterialStockAction:                  types.CapabilityState("DENY"),
-			FactSetAction:                              types.CapabilityState("DENY"),
-			CreateAndUpdateFactSetAction:               types.CapabilityState("DENY"),
-			ShareFactSetAction:                         types.CapabilityState("DENY"),
-			UseFactSetAction:                           types.CapabilityState("DENY"),
-			AmazonSThreeAction:                         types.CapabilityState("DENY"),
-			CreateAndUpdateAmazonSThreeAction:          types.CapabilityState("DENY"),
-			ShareAmazonSThreeAction:                    types.CapabilityState("DENY"),
-			UseAmazonSThreeAction:                      types.CapabilityState("DENY"),
-			TextractAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateTextractAction:              types.CapabilityState("DENY"),
-			ShareTextractAction:                        types.CapabilityState("DENY"),
-			UseTextractAction:                          types.CapabilityState("DENY"),
-			ComprehendAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateComprehendAction:            types.CapabilityState("DENY"),
-			ShareComprehendAction:                      types.CapabilityState("DENY"),
-			UseComprehendAction:                        types.CapabilityState("DENY"),
-			ComprehendMedicalAction:                    types.CapabilityState("DENY"),
-			CreateAndUpdateComprehendMedicalAction:     types.CapabilityState("DENY"),
-			ShareComprehendMedicalAction:               types.CapabilityState("DENY"),
-			UseComprehendMedicalAction:                 types.CapabilityState("DENY"),
-			AmazonBedrockARSAction:                     types.CapabilityState("DENY"),
-			CreateAndUpdateAmazonBedrockARSAction:      types.CapabilityState("DENY"),
-			ShareAmazonBedrockARSAction:                types.CapabilityState("DENY"),
-			UseAmazonBedrockARSAction:                  types.CapabilityState("DENY"),
-			AmazonBedrockFSAction:                      types.CapabilityState("DENY"),
-			CreateAndUpdateAmazonBedrockFSAction:       types.CapabilityState("DENY"),
-			ShareAmazonBedrockFSAction:                 types.CapabilityState("DENY"),
-			UseAmazonBedrockFSAction:                   types.CapabilityState("DENY"),
-			AmazonBedrockKRSAction:                     types.CapabilityState("DENY"),
-			CreateAndUpdateAmazonBedrockKRSAction:      types.CapabilityState("DENY"),
-			ShareAmazonBedrockKRSAction:                types.CapabilityState("DENY"),
-			UseAmazonBedrockKRSAction:                  types.CapabilityState("DENY"),
-			MCPAction:                                  types.CapabilityState("DENY"),
-			CreateAndUpdateMCPAction:                   types.CapabilityState("DENY"),
-			ShareMCPAction:                             types.CapabilityState("DENY"),
-			UseMCPAction:                               types.CapabilityState("DENY"),
-			OpenAPIAction:                              types.CapabilityState("DENY"),
-			CreateAndUpdateOpenAPIAction:               types.CapabilityState("DENY"),
-			ShareOpenAPIAction:                         types.CapabilityState("DENY"),
-			UseOpenAPIAction:                           types.CapabilityState("DENY"),
-			SandPGMIAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateSandPGMIAction:              types.CapabilityState("DENY"),
-			ShareSandPGMIAction:                        types.CapabilityState("DENY"),
-			UseSandPGMIAction:                          types.CapabilityState("DENY"),
-			SandPGlobalEnergyAction:                    types.CapabilityState("DENY"),
-			CreateAndUpdateSandPGlobalEnergyAction:     types.CapabilityState("DENY"),
-			ShareSandPGlobalEnergyAction:               types.CapabilityState("DENY"),
-			UseSandPGlobalEnergyAction:                 types.CapabilityState("DENY"),
-			BambooHRAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateBambooHRAction:              types.CapabilityState("DENY"),
-			ShareBambooHRAction:                        types.CapabilityState("DENY"),
-			UseBambooHRAction:                          types.CapabilityState("DENY"),
-			BoxAgentAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateBoxAgentAction:              types.CapabilityState("DENY"),
-			ShareBoxAgentAction:                        types.CapabilityState("DENY"),
-			UseBoxAgentAction:                          types.CapabilityState("DENY"),
-			CanvaAgentAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateCanvaAgentAction:            types.CapabilityState("DENY"),
-			ShareCanvaAgentAction:                      types.CapabilityState("DENY"),
-			UseCanvaAgentAction:                        types.CapabilityState("DENY"),
-			GithubAction:                               types.CapabilityState("DENY"),
-			CreateAndUpdateGithubAction:                types.CapabilityState("DENY"),
-			ShareGithubAction:                          types.CapabilityState("DENY"),
-			UseGithubAction:                            types.CapabilityState("DENY"),
-			NotionAction:                               types.CapabilityState("DENY"),
-			CreateAndUpdateNotionAction:                types.CapabilityState("DENY"),
-			ShareNotionAction:                          types.CapabilityState("DENY"),
-			UseNotionAction:                            types.CapabilityState("DENY"),
-			LinearAction:                               types.CapabilityState("DENY"),
-			CreateAndUpdateLinearAction:                types.CapabilityState("DENY"),
-			ShareLinearAction:                          types.CapabilityState("DENY"),
-			UseLinearAction:                            types.CapabilityState("DENY"),
-			HuggingFaceAction:                          types.CapabilityState("DENY"),
-			CreateAndUpdateHuggingFaceAction:           types.CapabilityState("DENY"),
-			ShareHuggingFaceAction:                     types.CapabilityState("DENY"),
-			UseHuggingFaceAction:                       types.CapabilityState("DENY"),
-			MondayAction:                               types.CapabilityState("DENY"),
-			CreateAndUpdateMondayAction:                types.CapabilityState("DENY"),
-			ShareMondayAction:                          types.CapabilityState("DENY"),
-			UseMondayAction:                            types.CapabilityState("DENY"),
-			HubspotAction:                              types.CapabilityState("DENY"),
-			CreateAndUpdateHubspotAction:               types.CapabilityState("DENY"),
-			ShareHubspotAction:                         types.CapabilityState("DENY"),
-			UseHubspotAction:                           types.CapabilityState("DENY"),
-			IntercomAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateIntercomAction:              types.CapabilityState("DENY"),
-			ShareIntercomAction:                        types.CapabilityState("DENY"),
-			UseIntercomAction:                          types.CapabilityState("DENY"),
-			NewRelicAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateNewRelicAction:              types.CapabilityState("DENY"),
-			ShareNewRelicAction:                        types.CapabilityState("DENY"),
-			UseNewRelicAction:                          types.CapabilityState("DENY"),
-			PagerDutyAgentAction:                       types.CapabilityState("DENY"),
-			CreateAndUpdatePagerDutyAgentAction:        types.CapabilityState("DENY"),
-			SharePagerDutyAgentAction:                  types.CapabilityState("DENY"),
-			UsePagerDutyAgentAction:                    types.CapabilityState("DENY"),
-			VisierAgentAction:                          types.CapabilityState("DENY"),
-			CreateAndUpdateVisierAgentAction:           types.CapabilityState("DENY"),
-			ShareVisierAgentAction:                     types.CapabilityState("DENY"),
-			UseVisierAgentAction:                       types.CapabilityState("DENY"),
-			ZoomAction:                                 types.CapabilityState("DENY"),
-			CreateAndUpdateZoomAction:                  types.CapabilityState("DENY"),
-			ShareZoomAction:                            types.CapabilityState("DENY"),
-			UseZoomAction:                              types.CapabilityState("DENY"),
-			SnowFlakeAction:                            types.CapabilityState("DENY"),
-			CreateAndUpdateSnowFlakeAction:             types.CapabilityState("DENY"),
-			ShareSnowFlakeAction:                       types.CapabilityState("DENY"),
-			UseSnowFlakeAction:                         types.CapabilityState("DENY"),
-			ZapierAction:                               types.CapabilityState("DENY"),
-			CreateAndUpdateZapierAction:                types.CapabilityState("DENY"),
-			ShareZapierAction:                          types.CapabilityState("DENY"),
-			UseZapierAction:                            types.CapabilityState("DENY"),
-			AirtableAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateAirtableAction:              types.CapabilityState("DENY"),
-			ShareAirtableAction:                        types.CapabilityState("DENY"),
-			UseAirtableAction:                          types.CapabilityState("DENY"),
-			DropboxAction:                              types.CapabilityState("DENY"),
-			CreateAndUpdateDropboxAction:               types.CapabilityState("DENY"),
-			ShareDropboxAction:                         types.CapabilityState("DENY"),
-			UseDropboxAction:                           types.CapabilityState("DENY"),
-			GmailAction:                                types.CapabilityState("DENY"),
-			CreateAndUpdateGmailAction:                 types.CapabilityState("DENY"),
-			ShareGmailAction:                           types.CapabilityState("DENY"),
-			UseGmailAction:                             types.CapabilityState("DENY"),
-			GoogleAnalyticsAction:                      types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleAnalyticsAction:       types.CapabilityState("DENY"),
-			ShareGoogleAnalyticsAction:                 types.CapabilityState("DENY"),
-			UseGoogleAnalyticsAction:                   types.CapabilityState("DENY"),
-			GoogleDocsAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleDocsAction:            types.CapabilityState("DENY"),
-			ShareGoogleDocsAction:                      types.CapabilityState("DENY"),
-			UseGoogleDocsAction:                        types.CapabilityState("DENY"),
-			GoogleDriveAction:                          types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleDriveAction:           types.CapabilityState("DENY"),
-			ShareGoogleDriveAction:                     types.CapabilityState("DENY"),
-			UseGoogleDriveAction:                       types.CapabilityState("DENY"),
-			GoogleMeetAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleMeetAction:            types.CapabilityState("DENY"),
-			ShareGoogleMeetAction:                      types.CapabilityState("DENY"),
-			UseGoogleMeetAction:                        types.CapabilityState("DENY"),
-			GoogleSheetsAction:                         types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleSheetsAction:          types.CapabilityState("DENY"),
-			ShareGoogleSheetsAction:                    types.CapabilityState("DENY"),
-			UseGoogleSheetsAction:                      types.CapabilityState("DENY"),
-			GoogleSlidesAction:                         types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleSlidesAction:          types.CapabilityState("DENY"),
-			ShareGoogleSlidesAction:                    types.CapabilityState("DENY"),
-			UseGoogleSlidesAction:                      types.CapabilityState("DENY"),
-			QuickBooksAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateQuickBooksAction:            types.CapabilityState("DENY"),
-			ShareQuickBooksAction:                      types.CapabilityState("DENY"),
-			UseQuickBooksAction:                        types.CapabilityState("DENY"),
-			FigmaAction:                                types.CapabilityState("DENY"),
-			CreateAndUpdateFigmaAction:                 types.CapabilityState("DENY"),
-			ShareFigmaAction:                           types.CapabilityState("DENY"),
-			UseFigmaAction:                             types.CapabilityState("DENY"),
-			WhatsAppAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateWhatsAppAction:              types.CapabilityState("DENY"),
-			ShareWhatsAppAction:                        types.CapabilityState("DENY"),
-			UseWhatsAppAction:                          types.CapabilityState("DENY"),
-			GoogleChatAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleChatAction:            types.CapabilityState("DENY"),
-			ShareGoogleChatAction:                      types.CapabilityState("DENY"),
-			UseGoogleChatAction:                        types.CapabilityState("DENY"),
-			OneNoteAction:                              types.CapabilityState("DENY"),
-			CreateAndUpdateOneNoteAction:               types.CapabilityState("DENY"),
-			ShareOneNoteAction:                         types.CapabilityState("DENY"),
-			UseOneNoteAction:                           types.CapabilityState("DENY"),
-			ShopifyAction:                              types.CapabilityState("DENY"),
-			CreateAndUpdateShopifyAction:               types.CapabilityState("DENY"),
-			ShareShopifyAction:                         types.CapabilityState("DENY"),
-			UseShopifyAction:                           types.CapabilityState("DENY"),
-			AdobeAction:                                types.CapabilityState("DENY"),
-			CreateAndUpdateAdobeAction:                 types.CapabilityState("DENY"),
-			ShareAdobeAction:                           types.CapabilityState("DENY"),
-			UseAdobeAction:                             types.CapabilityState("DENY"),
-			CiscoWebexVidcastAction:                    types.CapabilityState("DENY"),
-			CreateAndUpdateCiscoWebexVidcastAction:     types.CapabilityState("DENY"),
-			ShareCiscoWebexVidcastAction:               types.CapabilityState("DENY"),
-			UseCiscoWebexVidcastAction:                 types.CapabilityState("DENY"),
-			CiscoWebexMeetingsAction:                   types.CapabilityState("DENY"),
-			CreateAndUpdateCiscoWebexMeetingsAction:    types.CapabilityState("DENY"),
-			ShareCiscoWebexMeetingsAction:              types.CapabilityState("DENY"),
-			UseCiscoWebexMeetingsAction:                types.CapabilityState("DENY"),
-			DunAndBradstreetAction:                     types.CapabilityState("DENY"),
-			CreateAndUpdateDunAndBradstreetAction:      types.CapabilityState("DENY"),
-			ShareDunAndBradstreetAction:                types.CapabilityState("DENY"),
-			UseDunAndBradstreetAction:                  types.CapabilityState("DENY"),
-			HGInsightsAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateHGInsightsAction:            types.CapabilityState("DENY"),
-			ShareHGInsightsAction:                      types.CapabilityState("DENY"),
-			UseHGInsightsAction:                        types.CapabilityState("DENY"),
-			ZoomInfoAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateZoomInfoAction:              types.CapabilityState("DENY"),
-			ShareZoomInfoAction:                        types.CapabilityState("DENY"),
-			UseZoomInfoAction:                          types.CapabilityState("DENY"),
-			MoodysAction:                               types.CapabilityState("DENY"),
-			CreateAndUpdateMoodysAction:                types.CapabilityState("DENY"),
-			ShareMoodysAction:                          types.CapabilityState("DENY"),
-			UseMoodysAction:                            types.CapabilityState("DENY"),
-			BeeAction:                                  types.CapabilityState("DENY"),
-			CreateAndUpdateBeeAction:                   types.CapabilityState("DENY"),
-			ShareBeeAction:                             types.CapabilityState("DENY"),
-			UseBeeAction:                               types.CapabilityState("DENY"),
-			Topic:                                      types.CapabilityState("DENY"),
-			EditVisualWithQ:                            types.CapabilityState("DENY"),
-			BuildCalculatedFieldWithQ:                  types.CapabilityState("DENY"),
-			CreateDashboardExecutiveSummaryWithQ:       types.CapabilityState("DENY"),
-			Space:                                      types.CapabilityState("DENY"),
-			CreateSpaces:                               types.CapabilityState("DENY"),
-			ShareSpaces:                                types.CapabilityState("DENY"),
-			ChatAgent:                                  types.CapabilityState("DENY"),
-			CreateChatAgents:                           types.CapabilityState("DENY"),
-			ShareChatAgents:                            types.CapabilityState("DENY"),
-			Research:                                   types.CapabilityState("DENY"),
-			SelfUpgradeUserRole:                        types.CapabilityState("DENY"),
-			Extension:                                  types.CapabilityState("DENY"),
-			UseBrowserExtension:                        types.CapabilityState("DENY"),
-			UseWordAddInExtension:                      types.CapabilityState("DENY"),
-			UseOutlookAddInExtension:                   types.CapabilityState("DENY"),
-			UseExcelAddInExtension:                     types.CapabilityState("DENY"),
-			UsePowerpointAddInExtension:                types.CapabilityState("DENY"),
-			ManageSharedFolders:                        types.CapabilityState("DENY"),
-			GenerateAnalyses:                           types.CapabilityState("DENY"),
-			Story:                                      types.CapabilityState("DENY"),
-			Scenario:                                   types.CapabilityState("DENY"),
-			Trigger:                                    types.CapabilityState("DENY"),
-			ScheduleTrigger:                            types.CapabilityState("DENY"),
-			InboundEmailTrigger:                        types.CapabilityState("DENY"),
-			QuickEventTrigger:                          types.CapabilityState("DENY"),
+			ExportToCsv:                                      types.CapabilityState("DENY"),
+			ExportToExcel:                                    types.CapabilityState("DENY"),
+			ExportToPdf:                                      types.CapabilityState("DENY"),
+			PrintReports:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateThemes:                            types.CapabilityState("DENY"),
+			AddOrRunAnomalyDetectionForAnalyses:              types.CapabilityState("DENY"),
+			ShareAnalyses:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateDatasets:                          types.CapabilityState("DENY"),
+			ShareDatasets:                                    types.CapabilityState("DENY"),
+			SubscribeDashboardEmailReports:                   types.CapabilityState("DENY"),
+			CreateAndUpdateDashboardEmailReports:             types.CapabilityState("DENY"),
+			ShareDashboards:                                  types.CapabilityState("DENY"),
+			CreateAndUpdateThresholdAlerts:                   types.CapabilityState("DENY"),
+			RenameSharedFolders:                              types.CapabilityState("DENY"),
+			CreateSharedFolders:                              types.CapabilityState("DENY"),
+			CreateAndUpdateDataSources:                       types.CapabilityState("DENY"),
+			ShareDataSources:                                 types.CapabilityState("DENY"),
+			ViewAccountSPICECapacity:                         types.CapabilityState("DENY"),
+			CreateSPICEDataset:                               types.CapabilityState("DENY"),
+			ExportToPdfInScheduledReports:                    types.CapabilityState("DENY"),
+			ExportToCsvInScheduledReports:                    types.CapabilityState("DENY"),
+			ExportToExcelInScheduledReports:                  types.CapabilityState("DENY"),
+			IncludeContentInScheduledReportsEmail:            types.CapabilityState("DENY"),
+			Dashboard:                                        types.CapabilityState("DENY"),
+			Analysis:                                         types.CapabilityState("DENY"),
+			Automate:                                         types.CapabilityState("DENY"),
+			Flow:                                             types.CapabilityState("DENY"),
+			Apps:                                             types.CapabilityState("DENY"),
+			CreateAndUpdateApps:                              types.CapabilityState("DENY"),
+			ShareApps:                                        types.CapabilityState("DENY"),
+			InvokeAppsAIInference:                            types.CapabilityState("DENY"),
+			AccessAppsNativeDataStore:                        types.CapabilityState("DENY"),
+			PublishWithoutApproval:                           types.CapabilityState("DENY"),
+			UseBedrockModels:                                 types.CapabilityState("DENY"),
+			PerformFlowUiTask:                                types.CapabilityState("DENY"),
+			ApproveFlowShareRequests:                         types.CapabilityState("DENY"),
+			UseAgentWebSearch:                                types.CapabilityState("DENY"),
+			KnowledgeBase:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateKnowledgeBases:                    types.CapabilityState("DENY"),
+			ShareKnowledgeBases:                              types.CapabilityState("DENY"),
+			SharePointKnowledgeBase:                          types.CapabilityState("DENY"),
+			CreateAndUpdateSharePointKnowledgeBase:           types.CapabilityState("DENY"),
+			ShareSharePointKnowledgeBase:                     types.CapabilityState("DENY"),
+			UseSharePointKnowledgeBase:                       types.CapabilityState("DENY"),
+			GoogleDriveKnowledgeBase:                         types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleDriveKnowledgeBase:          types.CapabilityState("DENY"),
+			ShareGoogleDriveKnowledgeBase:                    types.CapabilityState("DENY"),
+			UseGoogleDriveKnowledgeBase:                      types.CapabilityState("DENY"),
+			WebCrawlerKnowledgeBase:                          types.CapabilityState("DENY"),
+			CreateAndUpdateWebCrawlerKnowledgeBase:           types.CapabilityState("DENY"),
+			ShareWebCrawlerKnowledgeBase:                     types.CapabilityState("DENY"),
+			UseWebCrawlerKnowledgeBase:                       types.CapabilityState("DENY"),
+			S3KnowledgeBase:                                  types.CapabilityState("DENY"),
+			CreateAndUpdateS3KnowledgeBase:                   types.CapabilityState("DENY"),
+			ShareS3KnowledgeBase:                             types.CapabilityState("DENY"),
+			UseS3KnowledgeBase:                               types.CapabilityState("DENY"),
+			ConfluenceKnowledgeBase:                          types.CapabilityState("DENY"),
+			CreateAndUpdateConfluenceKnowledgeBase:           types.CapabilityState("DENY"),
+			ShareConfluenceKnowledgeBase:                     types.CapabilityState("DENY"),
+			UseConfluenceKnowledgeBase:                       types.CapabilityState("DENY"),
+			OneDriveKnowledgeBase:                            types.CapabilityState("DENY"),
+			CreateAndUpdateOneDriveKnowledgeBase:             types.CapabilityState("DENY"),
+			ShareOneDriveKnowledgeBase:                       types.CapabilityState("DENY"),
+			UseOneDriveKnowledgeBase:                         types.CapabilityState("DENY"),
+			QBusinessKnowledgeBase:                           types.CapabilityState("DENY"),
+			CreateAndUpdateQBusinessKnowledgeBase:            types.CapabilityState("DENY"),
+			ShareQBusinessKnowledgeBase:                      types.CapabilityState("DENY"),
+			UseQBusinessKnowledgeBase:                        types.CapabilityState("DENY"),
+			BedrockManagedKnowledgeBase:                      types.CapabilityState("DENY"),
+			CreateAndUpdateBedrockManagedKnowledgeBase:       types.CapabilityState("DENY"),
+			ShareBedrockManagedKnowledgeBase:                 types.CapabilityState("DENY"),
+			UseBedrockManagedKnowledgeBase:                   types.CapabilityState("DENY"),
+			BoxKnowledgeBase:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateBoxKnowledgeBase:                  types.CapabilityState("DENY"),
+			ShareBoxKnowledgeBase:                            types.CapabilityState("DENY"),
+			UseBoxKnowledgeBase:                              types.CapabilityState("DENY"),
+			IDCKnowledgeBase:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateIDCKnowledgeBase:                  types.CapabilityState("DENY"),
+			ShareIDCKnowledgeBase:                            types.CapabilityState("DENY"),
+			UseIDCKnowledgeBase:                              types.CapabilityState("DENY"),
+			Action:                                           types.CapabilityState("DENY"),
+			GenericHTTPAction:                                types.CapabilityState("DENY"),
+			CreateAndUpdateGenericHTTPAction:                 types.CapabilityState("DENY"),
+			ShareGenericHTTPAction:                           types.CapabilityState("DENY"),
+			UseGenericHTTPAction:                             types.CapabilityState("DENY"),
+			AsanaAction:                                      types.CapabilityState("DENY"),
+			CreateAndUpdateAsanaAction:                       types.CapabilityState("DENY"),
+			ShareAsanaAction:                                 types.CapabilityState("DENY"),
+			UseAsanaAction:                                   types.CapabilityState("DENY"),
+			SlackAction:                                      types.CapabilityState("DENY"),
+			CreateAndUpdateSlackAction:                       types.CapabilityState("DENY"),
+			ShareSlackAction:                                 types.CapabilityState("DENY"),
+			UseSlackAction:                                   types.CapabilityState("DENY"),
+			ServiceNowAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateServiceNowAction:                  types.CapabilityState("DENY"),
+			ShareServiceNowAction:                            types.CapabilityState("DENY"),
+			UseServiceNowAction:                              types.CapabilityState("DENY"),
+			SalesforceAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateSalesforceAction:                  types.CapabilityState("DENY"),
+			ShareSalesforceAction:                            types.CapabilityState("DENY"),
+			UseSalesforceAction:                              types.CapabilityState("DENY"),
+			MSExchangeAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateMSExchangeAction:                  types.CapabilityState("DENY"),
+			ShareMSExchangeAction:                            types.CapabilityState("DENY"),
+			UseMSExchangeAction:                              types.CapabilityState("DENY"),
+			PagerDutyAction:                                  types.CapabilityState("DENY"),
+			CreateAndUpdatePagerDutyAction:                   types.CapabilityState("DENY"),
+			SharePagerDutyAction:                             types.CapabilityState("DENY"),
+			UsePagerDutyAction:                               types.CapabilityState("DENY"),
+			JiraAction:                                       types.CapabilityState("DENY"),
+			CreateAndUpdateJiraAction:                        types.CapabilityState("DENY"),
+			ShareJiraAction:                                  types.CapabilityState("DENY"),
+			UseJiraAction:                                    types.CapabilityState("DENY"),
+			ConfluenceAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateConfluenceAction:                  types.CapabilityState("DENY"),
+			ShareConfluenceAction:                            types.CapabilityState("DENY"),
+			UseConfluenceAction:                              types.CapabilityState("DENY"),
+			OneDriveAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateOneDriveAction:                    types.CapabilityState("DENY"),
+			ShareOneDriveAction:                              types.CapabilityState("DENY"),
+			UseOneDriveAction:                                types.CapabilityState("DENY"),
+			SharePointAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateSharePointAction:                  types.CapabilityState("DENY"),
+			ShareSharePointAction:                            types.CapabilityState("DENY"),
+			UseSharePointAction:                              types.CapabilityState("DENY"),
+			MSTeamsAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateMSTeamsAction:                     types.CapabilityState("DENY"),
+			ShareMSTeamsAction:                               types.CapabilityState("DENY"),
+			UseMSTeamsAction:                                 types.CapabilityState("DENY"),
+			GoogleCalendarAction:                             types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleCalendarAction:              types.CapabilityState("DENY"),
+			ShareGoogleCalendarAction:                        types.CapabilityState("DENY"),
+			UseGoogleCalendarAction:                          types.CapabilityState("DENY"),
+			ZendeskAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateZendeskAction:                     types.CapabilityState("DENY"),
+			ShareZendeskAction:                               types.CapabilityState("DENY"),
+			UseZendeskAction:                                 types.CapabilityState("DENY"),
+			SmartsheetAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateSmartsheetAction:                  types.CapabilityState("DENY"),
+			ShareSmartsheetAction:                            types.CapabilityState("DENY"),
+			UseSmartsheetAction:                              types.CapabilityState("DENY"),
+			SAPBusinessPartnerAction:                         types.CapabilityState("DENY"),
+			CreateAndUpdateSAPBusinessPartnerAction:          types.CapabilityState("DENY"),
+			ShareSAPBusinessPartnerAction:                    types.CapabilityState("DENY"),
+			UseSAPBusinessPartnerAction:                      types.CapabilityState("DENY"),
+			SAPProductMasterDataAction:                       types.CapabilityState("DENY"),
+			CreateAndUpdateSAPProductMasterDataAction:        types.CapabilityState("DENY"),
+			ShareSAPProductMasterDataAction:                  types.CapabilityState("DENY"),
+			UseSAPProductMasterDataAction:                    types.CapabilityState("DENY"),
+			SAPPhysicalInventoryAction:                       types.CapabilityState("DENY"),
+			CreateAndUpdateSAPPhysicalInventoryAction:        types.CapabilityState("DENY"),
+			ShareSAPPhysicalInventoryAction:                  types.CapabilityState("DENY"),
+			UseSAPPhysicalInventoryAction:                    types.CapabilityState("DENY"),
+			SAPBillOfMaterialAction:                          types.CapabilityState("DENY"),
+			CreateAndUpdateSAPBillOfMaterialAction:           types.CapabilityState("DENY"),
+			ShareSAPBillOfMaterialAction:                     types.CapabilityState("DENY"),
+			UseSAPBillOfMaterialAction:                       types.CapabilityState("DENY"),
+			SAPMaterialStockAction:                           types.CapabilityState("DENY"),
+			CreateAndUpdateSAPMaterialStockAction:            types.CapabilityState("DENY"),
+			ShareSAPMaterialStockAction:                      types.CapabilityState("DENY"),
+			UseSAPMaterialStockAction:                        types.CapabilityState("DENY"),
+			FactSetAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateFactSetAction:                     types.CapabilityState("DENY"),
+			ShareFactSetAction:                               types.CapabilityState("DENY"),
+			UseFactSetAction:                                 types.CapabilityState("DENY"),
+			AmazonSThreeAction:                               types.CapabilityState("DENY"),
+			CreateAndUpdateAmazonSThreeAction:                types.CapabilityState("DENY"),
+			ShareAmazonSThreeAction:                          types.CapabilityState("DENY"),
+			UseAmazonSThreeAction:                            types.CapabilityState("DENY"),
+			TextractAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateTextractAction:                    types.CapabilityState("DENY"),
+			ShareTextractAction:                              types.CapabilityState("DENY"),
+			UseTextractAction:                                types.CapabilityState("DENY"),
+			ComprehendAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateComprehendAction:                  types.CapabilityState("DENY"),
+			ShareComprehendAction:                            types.CapabilityState("DENY"),
+			UseComprehendAction:                              types.CapabilityState("DENY"),
+			ComprehendMedicalAction:                          types.CapabilityState("DENY"),
+			CreateAndUpdateComprehendMedicalAction:           types.CapabilityState("DENY"),
+			ShareComprehendMedicalAction:                     types.CapabilityState("DENY"),
+			UseComprehendMedicalAction:                       types.CapabilityState("DENY"),
+			AmazonBedrockARSAction:                           types.CapabilityState("DENY"),
+			CreateAndUpdateAmazonBedrockARSAction:            types.CapabilityState("DENY"),
+			ShareAmazonBedrockARSAction:                      types.CapabilityState("DENY"),
+			UseAmazonBedrockARSAction:                        types.CapabilityState("DENY"),
+			AmazonBedrockFSAction:                            types.CapabilityState("DENY"),
+			CreateAndUpdateAmazonBedrockFSAction:             types.CapabilityState("DENY"),
+			ShareAmazonBedrockFSAction:                       types.CapabilityState("DENY"),
+			UseAmazonBedrockFSAction:                         types.CapabilityState("DENY"),
+			AmazonBedrockKRSAction:                           types.CapabilityState("DENY"),
+			CreateAndUpdateAmazonBedrockKRSAction:            types.CapabilityState("DENY"),
+			ShareAmazonBedrockKRSAction:                      types.CapabilityState("DENY"),
+			UseAmazonBedrockKRSAction:                        types.CapabilityState("DENY"),
+			MCPAction:                                        types.CapabilityState("DENY"),
+			CreateAndUpdateMCPAction:                         types.CapabilityState("DENY"),
+			ShareMCPAction:                                   types.CapabilityState("DENY"),
+			UseMCPAction:                                     types.CapabilityState("DENY"),
+			LocalMCPAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateLocalMCPAction:                    types.CapabilityState("DENY"),
+			UseLocalMCPAction:                                types.CapabilityState("DENY"),
+			OpenAPIAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateOpenAPIAction:                     types.CapabilityState("DENY"),
+			ShareOpenAPIAction:                               types.CapabilityState("DENY"),
+			UseOpenAPIAction:                                 types.CapabilityState("DENY"),
+			SandPGMIAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateSandPGMIAction:                    types.CapabilityState("DENY"),
+			ShareSandPGMIAction:                              types.CapabilityState("DENY"),
+			UseSandPGMIAction:                                types.CapabilityState("DENY"),
+			SandPGlobalEnergyAction:                          types.CapabilityState("DENY"),
+			CreateAndUpdateSandPGlobalEnergyAction:           types.CapabilityState("DENY"),
+			ShareSandPGlobalEnergyAction:                     types.CapabilityState("DENY"),
+			UseSandPGlobalEnergyAction:                       types.CapabilityState("DENY"),
+			BambooHRAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateBambooHRAction:                    types.CapabilityState("DENY"),
+			ShareBambooHRAction:                              types.CapabilityState("DENY"),
+			UseBambooHRAction:                                types.CapabilityState("DENY"),
+			BoxAgentAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateBoxAgentAction:                    types.CapabilityState("DENY"),
+			ShareBoxAgentAction:                              types.CapabilityState("DENY"),
+			UseBoxAgentAction:                                types.CapabilityState("DENY"),
+			CanvaAgentAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateCanvaAgentAction:                  types.CapabilityState("DENY"),
+			ShareCanvaAgentAction:                            types.CapabilityState("DENY"),
+			UseCanvaAgentAction:                              types.CapabilityState("DENY"),
+			GithubAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateGithubAction:                      types.CapabilityState("DENY"),
+			ShareGithubAction:                                types.CapabilityState("DENY"),
+			UseGithubAction:                                  types.CapabilityState("DENY"),
+			NotionAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateNotionAction:                      types.CapabilityState("DENY"),
+			ShareNotionAction:                                types.CapabilityState("DENY"),
+			UseNotionAction:                                  types.CapabilityState("DENY"),
+			LinearAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateLinearAction:                      types.CapabilityState("DENY"),
+			ShareLinearAction:                                types.CapabilityState("DENY"),
+			UseLinearAction:                                  types.CapabilityState("DENY"),
+			HuggingFaceAction:                                types.CapabilityState("DENY"),
+			CreateAndUpdateHuggingFaceAction:                 types.CapabilityState("DENY"),
+			ShareHuggingFaceAction:                           types.CapabilityState("DENY"),
+			UseHuggingFaceAction:                             types.CapabilityState("DENY"),
+			MondayAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateMondayAction:                      types.CapabilityState("DENY"),
+			ShareMondayAction:                                types.CapabilityState("DENY"),
+			UseMondayAction:                                  types.CapabilityState("DENY"),
+			HubspotAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateHubspotAction:                     types.CapabilityState("DENY"),
+			ShareHubspotAction:                               types.CapabilityState("DENY"),
+			UseHubspotAction:                                 types.CapabilityState("DENY"),
+			IntercomAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateIntercomAction:                    types.CapabilityState("DENY"),
+			ShareIntercomAction:                              types.CapabilityState("DENY"),
+			UseIntercomAction:                                types.CapabilityState("DENY"),
+			NewRelicAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateNewRelicAction:                    types.CapabilityState("DENY"),
+			ShareNewRelicAction:                              types.CapabilityState("DENY"),
+			UseNewRelicAction:                                types.CapabilityState("DENY"),
+			PagerDutyAgentAction:                             types.CapabilityState("DENY"),
+			CreateAndUpdatePagerDutyAgentAction:              types.CapabilityState("DENY"),
+			SharePagerDutyAgentAction:                        types.CapabilityState("DENY"),
+			UsePagerDutyAgentAction:                          types.CapabilityState("DENY"),
+			VisierAgentAction:                                types.CapabilityState("DENY"),
+			CreateAndUpdateVisierAgentAction:                 types.CapabilityState("DENY"),
+			ShareVisierAgentAction:                           types.CapabilityState("DENY"),
+			UseVisierAgentAction:                             types.CapabilityState("DENY"),
+			ZoomAction:                                       types.CapabilityState("DENY"),
+			CreateAndUpdateZoomAction:                        types.CapabilityState("DENY"),
+			ShareZoomAction:                                  types.CapabilityState("DENY"),
+			UseZoomAction:                                    types.CapabilityState("DENY"),
+			SnowFlakeAction:                                  types.CapabilityState("DENY"),
+			CreateAndUpdateSnowFlakeAction:                   types.CapabilityState("DENY"),
+			ShareSnowFlakeAction:                             types.CapabilityState("DENY"),
+			UseSnowFlakeAction:                               types.CapabilityState("DENY"),
+			ZapierAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateZapierAction:                      types.CapabilityState("DENY"),
+			ShareZapierAction:                                types.CapabilityState("DENY"),
+			UseZapierAction:                                  types.CapabilityState("DENY"),
+			AirtableAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateAirtableAction:                    types.CapabilityState("DENY"),
+			ShareAirtableAction:                              types.CapabilityState("DENY"),
+			UseAirtableAction:                                types.CapabilityState("DENY"),
+			DropboxAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateDropboxAction:                     types.CapabilityState("DENY"),
+			ShareDropboxAction:                               types.CapabilityState("DENY"),
+			UseDropboxAction:                                 types.CapabilityState("DENY"),
+			GmailAction:                                      types.CapabilityState("DENY"),
+			CreateAndUpdateGmailAction:                       types.CapabilityState("DENY"),
+			ShareGmailAction:                                 types.CapabilityState("DENY"),
+			UseGmailAction:                                   types.CapabilityState("DENY"),
+			GoogleAnalyticsAction:                            types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleAnalyticsAction:             types.CapabilityState("DENY"),
+			ShareGoogleAnalyticsAction:                       types.CapabilityState("DENY"),
+			UseGoogleAnalyticsAction:                         types.CapabilityState("DENY"),
+			GoogleDocsAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleDocsAction:                  types.CapabilityState("DENY"),
+			ShareGoogleDocsAction:                            types.CapabilityState("DENY"),
+			UseGoogleDocsAction:                              types.CapabilityState("DENY"),
+			GoogleDriveAction:                                types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleDriveAction:                 types.CapabilityState("DENY"),
+			ShareGoogleDriveAction:                           types.CapabilityState("DENY"),
+			UseGoogleDriveAction:                             types.CapabilityState("DENY"),
+			GoogleMeetAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleMeetAction:                  types.CapabilityState("DENY"),
+			ShareGoogleMeetAction:                            types.CapabilityState("DENY"),
+			UseGoogleMeetAction:                              types.CapabilityState("DENY"),
+			GoogleSheetsAction:                               types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleSheetsAction:                types.CapabilityState("DENY"),
+			ShareGoogleSheetsAction:                          types.CapabilityState("DENY"),
+			UseGoogleSheetsAction:                            types.CapabilityState("DENY"),
+			GoogleSlidesAction:                               types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleSlidesAction:                types.CapabilityState("DENY"),
+			ShareGoogleSlidesAction:                          types.CapabilityState("DENY"),
+			UseGoogleSlidesAction:                            types.CapabilityState("DENY"),
+			QuickBooksAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateQuickBooksAction:                  types.CapabilityState("DENY"),
+			ShareQuickBooksAction:                            types.CapabilityState("DENY"),
+			UseQuickBooksAction:                              types.CapabilityState("DENY"),
+			FigmaAction:                                      types.CapabilityState("DENY"),
+			CreateAndUpdateFigmaAction:                       types.CapabilityState("DENY"),
+			ShareFigmaAction:                                 types.CapabilityState("DENY"),
+			UseFigmaAction:                                   types.CapabilityState("DENY"),
+			WhatsAppAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateWhatsAppAction:                    types.CapabilityState("DENY"),
+			ShareWhatsAppAction:                              types.CapabilityState("DENY"),
+			UseWhatsAppAction:                                types.CapabilityState("DENY"),
+			GoogleChatAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleChatAction:                  types.CapabilityState("DENY"),
+			ShareGoogleChatAction:                            types.CapabilityState("DENY"),
+			UseGoogleChatAction:                              types.CapabilityState("DENY"),
+			OneNoteAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateOneNoteAction:                     types.CapabilityState("DENY"),
+			ShareOneNoteAction:                               types.CapabilityState("DENY"),
+			UseOneNoteAction:                                 types.CapabilityState("DENY"),
+			ShopifyAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateShopifyAction:                     types.CapabilityState("DENY"),
+			ShareShopifyAction:                               types.CapabilityState("DENY"),
+			UseShopifyAction:                                 types.CapabilityState("DENY"),
+			AdobeAction:                                      types.CapabilityState("DENY"),
+			CreateAndUpdateAdobeAction:                       types.CapabilityState("DENY"),
+			ShareAdobeAction:                                 types.CapabilityState("DENY"),
+			UseAdobeAction:                                   types.CapabilityState("DENY"),
+			CiscoWebexVidcastAction:                          types.CapabilityState("DENY"),
+			CreateAndUpdateCiscoWebexVidcastAction:           types.CapabilityState("DENY"),
+			ShareCiscoWebexVidcastAction:                     types.CapabilityState("DENY"),
+			UseCiscoWebexVidcastAction:                       types.CapabilityState("DENY"),
+			CiscoWebexMeetingsAction:                         types.CapabilityState("DENY"),
+			CreateAndUpdateCiscoWebexMeetingsAction:          types.CapabilityState("DENY"),
+			ShareCiscoWebexMeetingsAction:                    types.CapabilityState("DENY"),
+			UseCiscoWebexMeetingsAction:                      types.CapabilityState("DENY"),
+			DunAndBradstreetAction:                           types.CapabilityState("DENY"),
+			CreateAndUpdateDunAndBradstreetAction:            types.CapabilityState("DENY"),
+			ShareDunAndBradstreetAction:                      types.CapabilityState("DENY"),
+			UseDunAndBradstreetAction:                        types.CapabilityState("DENY"),
+			HGInsightsAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateHGInsightsAction:                  types.CapabilityState("DENY"),
+			ShareHGInsightsAction:                            types.CapabilityState("DENY"),
+			UseHGInsightsAction:                              types.CapabilityState("DENY"),
+			ZoomInfoAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateZoomInfoAction:                    types.CapabilityState("DENY"),
+			ShareZoomInfoAction:                              types.CapabilityState("DENY"),
+			UseZoomInfoAction:                                types.CapabilityState("DENY"),
+			MoodysAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateMoodysAction:                      types.CapabilityState("DENY"),
+			ShareMoodysAction:                                types.CapabilityState("DENY"),
+			UseMoodysAction:                                  types.CapabilityState("DENY"),
+			BeeAction:                                        types.CapabilityState("DENY"),
+			CreateAndUpdateBeeAction:                         types.CapabilityState("DENY"),
+			ShareBeeAction:                                   types.CapabilityState("DENY"),
+			UseBeeAction:                                     types.CapabilityState("DENY"),
+			GongAction:                                       types.CapabilityState("DENY"),
+			CreateAndUpdateGongAction:                        types.CapabilityState("DENY"),
+			ShareGongAction:                                  types.CapabilityState("DENY"),
+			UseGongAction:                                    types.CapabilityState("DENY"),
+			AmplitudeAction:                                  types.CapabilityState("DENY"),
+			CreateAndUpdateAmplitudeAction:                   types.CapabilityState("DENY"),
+			ShareAmplitudeAction:                             types.CapabilityState("DENY"),
+			UseAmplitudeAction:                               types.CapabilityState("DENY"),
+			AmazonSellingPartnerAction:                       types.CapabilityState("DENY"),
+			CreateAndUpdateAmazonSellingPartnerAction:        types.CapabilityState("DENY"),
+			ShareAmazonSellingPartnerAction:                  types.CapabilityState("DENY"),
+			UseAmazonSellingPartnerAction:                    types.CapabilityState("DENY"),
+			DocusignAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateDocusignAction:                    types.CapabilityState("DENY"),
+			ShareDocusignAction:                              types.CapabilityState("DENY"),
+			UseDocusignAction:                                types.CapabilityState("DENY"),
+			EpiqAIAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateEpiqAIAction:                      types.CapabilityState("DENY"),
+			ShareEpiqAIAction:                                types.CapabilityState("DENY"),
+			UseEpiqAIAction:                                  types.CapabilityState("DENY"),
+			InformaticaCatalogDiscoveryAction:                types.CapabilityState("DENY"),
+			CreateAndUpdateInformaticaCatalogDiscoveryAction: types.CapabilityState("DENY"),
+			ShareInformaticaCatalogDiscoveryAction:           types.CapabilityState("DENY"),
+			UseInformaticaCatalogDiscoveryAction:             types.CapabilityState("DENY"),
+			InformaticaDataExplorerAction:                    types.CapabilityState("DENY"),
+			CreateAndUpdateInformaticaDataExplorerAction:     types.CapabilityState("DENY"),
+			ShareInformaticaDataExplorerAction:               types.CapabilityState("DENY"),
+			UseInformaticaDataExplorerAction:                 types.CapabilityState("DENY"),
+			NetDocumentsAction:                               types.CapabilityState("DENY"),
+			CreateAndUpdateNetDocumentsAction:                types.CapabilityState("DENY"),
+			ShareNetDocumentsAction:                          types.CapabilityState("DENY"),
+			UseNetDocumentsAction:                            types.CapabilityState("DENY"),
+			VeriskAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateVeriskAction:                      types.CapabilityState("DENY"),
+			ShareVeriskAction:                                types.CapabilityState("DENY"),
+			UseVeriskAction:                                  types.CapabilityState("DENY"),
+			HarveyLegalAIAction:                              types.CapabilityState("DENY"),
+			CreateAndUpdateHarveyLegalAIAction:               types.CapabilityState("DENY"),
+			ShareHarveyLegalAIAction:                         types.CapabilityState("DENY"),
+			UseHarveyLegalAIAction:                           types.CapabilityState("DENY"),
+			AWSEventsCentralAction:                           types.CapabilityState("DENY"),
+			CreateAndUpdateAWSEventsCentralAction:            types.CapabilityState("DENY"),
+			ShareAWSEventsCentralAction:                      types.CapabilityState("DENY"),
+			UseAWSEventsCentralAction:                        types.CapabilityState("DENY"),
+			TableauAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateTableauAction:                     types.CapabilityState("DENY"),
+			ShareTableauAction:                               types.CapabilityState("DENY"),
+			UseTableauAction:                                 types.CapabilityState("DENY"),
+			ClioAction:                                       types.CapabilityState("DENY"),
+			CreateAndUpdateClioAction:                        types.CapabilityState("DENY"),
+			ShareClioAction:                                  types.CapabilityState("DENY"),
+			UseClioAction:                                    types.CapabilityState("DENY"),
+			LegoraAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateLegoraAction:                      types.CapabilityState("DENY"),
+			ShareLegoraAction:                                types.CapabilityState("DENY"),
+			UseLegoraAction:                                  types.CapabilityState("DENY"),
+			MetaAdsAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateMetaAdsAction:                     types.CapabilityState("DENY"),
+			ShareMetaAdsAction:                               types.CapabilityState("DENY"),
+			UseMetaAdsAction:                                 types.CapabilityState("DENY"),
+			Topic:                                            types.CapabilityState("DENY"),
+			EditVisualWithQ:                                  types.CapabilityState("DENY"),
+			BuildCalculatedFieldWithQ:                        types.CapabilityState("DENY"),
+			CreateDashboardExecutiveSummaryWithQ:             types.CapabilityState("DENY"),
+			Space:                                            types.CapabilityState("DENY"),
+			CreateSpaces:                                     types.CapabilityState("DENY"),
+			ShareSpaces:                                      types.CapabilityState("DENY"),
+			ChatAgent:                                        types.CapabilityState("DENY"),
+			CreateChatAgents:                                 types.CapabilityState("DENY"),
+			ShareChatAgents:                                  types.CapabilityState("DENY"),
+			Research:                                         types.CapabilityState("DENY"),
+			SelfUpgradeUserRole:                              types.CapabilityState("DENY"),
+			Extension:                                        types.CapabilityState("DENY"),
+			UseBrowserExtension:                              types.CapabilityState("DENY"),
+			UseWordAddInExtension:                            types.CapabilityState("DENY"),
+			UseOutlookAddInExtension:                         types.CapabilityState("DENY"),
+			UseExcelAddInExtension:                           types.CapabilityState("DENY"),
+			UsePowerpointAddInExtension:                      types.CapabilityState("DENY"),
+			ManageSharedFolders:                              types.CapabilityState("DENY"),
+			GenerateAnalyses:                                 types.CapabilityState("DENY"),
+			Story:                                            types.CapabilityState("DENY"),
+			Scenario:                                         types.CapabilityState("DENY"),
+			Trigger:                                          types.CapabilityState("DENY"),
+			ScheduleTrigger:                                  types.CapabilityState("DENY"),
+			InboundEmailTrigger:                              types.CapabilityState("DENY"),
+			QuickEventTrigger:                                types.CapabilityState("DENY"),
+			FileDataSource:                                   types.CapabilityState("DENY"),
+			CreateFileDataSource:                             types.CapabilityState("DENY"),
+			UpdateFileDataSource:                             types.CapabilityState("DENY"),
+			ShareFileDataSource:                              types.CapabilityState("DENY"),
+			S3DataSource:                                     types.CapabilityState("DENY"),
+			CreateS3DataSource:                               types.CapabilityState("DENY"),
+			UpdateS3DataSource:                               types.CapabilityState("DENY"),
+			ShareS3DataSource:                                types.CapabilityState("DENY"),
+			S3AnalyticsDataSource:                            types.CapabilityState("DENY"),
+			CreateS3AnalyticsDataSource:                      types.CapabilityState("DENY"),
+			UpdateS3AnalyticsDataSource:                      types.CapabilityState("DENY"),
+			ShareS3AnalyticsDataSource:                       types.CapabilityState("DENY"),
+			S3TablesDataSource:                               types.CapabilityState("DENY"),
+			CreateS3TablesDataSource:                         types.CapabilityState("DENY"),
+			UpdateS3TablesDataSource:                         types.CapabilityState("DENY"),
+			ShareS3TablesDataSource:                          types.CapabilityState("DENY"),
+			AthenaDataSource:                                 types.CapabilityState("DENY"),
+			CreateAthenaDataSource:                           types.CapabilityState("DENY"),
+			UpdateAthenaDataSource:                           types.CapabilityState("DENY"),
+			ShareAthenaDataSource:                            types.CapabilityState("DENY"),
+			RdsDataSource:                                    types.CapabilityState("DENY"),
+			CreateRdsDataSource:                              types.CapabilityState("DENY"),
+			UpdateRdsDataSource:                              types.CapabilityState("DENY"),
+			ShareRdsDataSource:                               types.CapabilityState("DENY"),
+			RedshiftAutoDiscoveredDataSource:                 types.CapabilityState("DENY"),
+			CreateRedshiftAutoDiscoveredDataSource:           types.CapabilityState("DENY"),
+			UpdateRedshiftAutoDiscoveredDataSource:           types.CapabilityState("DENY"),
+			ShareRedshiftAutoDiscoveredDataSource:            types.CapabilityState("DENY"),
+			RedshiftManualDataSource:                         types.CapabilityState("DENY"),
+			CreateRedshiftManualDataSource:                   types.CapabilityState("DENY"),
+			UpdateRedshiftManualDataSource:                   types.CapabilityState("DENY"),
+			ShareRedshiftManualDataSource:                    types.CapabilityState("DENY"),
+			OpenSearchDataSource:                             types.CapabilityState("DENY"),
+			CreateOpenSearchDataSource:                       types.CapabilityState("DENY"),
+			UpdateOpenSearchDataSource:                       types.CapabilityState("DENY"),
+			ShareOpenSearchDataSource:                        types.CapabilityState("DENY"),
+			TimestreamDataSource:                             types.CapabilityState("DENY"),
+			CreateTimestreamDataSource:                       types.CapabilityState("DENY"),
+			UpdateTimestreamDataSource:                       types.CapabilityState("DENY"),
+			ShareTimestreamDataSource:                        types.CapabilityState("DENY"),
+			AuroraDataSource:                                 types.CapabilityState("DENY"),
+			CreateAuroraDataSource:                           types.CapabilityState("DENY"),
+			UpdateAuroraDataSource:                           types.CapabilityState("DENY"),
+			ShareAuroraDataSource:                            types.CapabilityState("DENY"),
+			MySqlDataSource:                                  types.CapabilityState("DENY"),
+			CreateMySqlDataSource:                            types.CapabilityState("DENY"),
+			UpdateMySqlDataSource:                            types.CapabilityState("DENY"),
+			ShareMySqlDataSource:                             types.CapabilityState("DENY"),
+			PostgreSqlDataSource:                             types.CapabilityState("DENY"),
+			CreatePostgreSqlDataSource:                       types.CapabilityState("DENY"),
+			UpdatePostgreSqlDataSource:                       types.CapabilityState("DENY"),
+			SharePostgreSqlDataSource:                        types.CapabilityState("DENY"),
+			OracleDataSource:                                 types.CapabilityState("DENY"),
+			CreateOracleDataSource:                           types.CapabilityState("DENY"),
+			UpdateOracleDataSource:                           types.CapabilityState("DENY"),
+			ShareOracleDataSource:                            types.CapabilityState("DENY"),
+			SqlServerDataSource:                              types.CapabilityState("DENY"),
+			CreateSqlServerDataSource:                        types.CapabilityState("DENY"),
+			UpdateSqlServerDataSource:                        types.CapabilityState("DENY"),
+			ShareSqlServerDataSource:                         types.CapabilityState("DENY"),
+			MariaDbDataSource:                                types.CapabilityState("DENY"),
+			CreateMariaDbDataSource:                          types.CapabilityState("DENY"),
+			UpdateMariaDbDataSource:                          types.CapabilityState("DENY"),
+			ShareMariaDbDataSource:                           types.CapabilityState("DENY"),
+			SnowflakeDataSource:                              types.CapabilityState("DENY"),
+			CreateSnowflakeDataSource:                        types.CapabilityState("DENY"),
+			UpdateSnowflakeDataSource:                        types.CapabilityState("DENY"),
+			ShareSnowflakeDataSource:                         types.CapabilityState("DENY"),
+			GoogleBigQueryDataSource:                         types.CapabilityState("DENY"),
+			CreateGoogleBigQueryDataSource:                   types.CapabilityState("DENY"),
+			UpdateGoogleBigQueryDataSource:                   types.CapabilityState("DENY"),
+			ShareGoogleBigQueryDataSource:                    types.CapabilityState("DENY"),
+			DatabricksDataSource:                             types.CapabilityState("DENY"),
+			CreateDatabricksDataSource:                       types.CapabilityState("DENY"),
+			UpdateDatabricksDataSource:                       types.CapabilityState("DENY"),
+			ShareDatabricksDataSource:                        types.CapabilityState("DENY"),
+			StarburstDataSource:                              types.CapabilityState("DENY"),
+			CreateStarburstDataSource:                        types.CapabilityState("DENY"),
+			UpdateStarburstDataSource:                        types.CapabilityState("DENY"),
+			ShareStarburstDataSource:                         types.CapabilityState("DENY"),
+			TrinoDataSource:                                  types.CapabilityState("DENY"),
+			CreateTrinoDataSource:                            types.CapabilityState("DENY"),
+			UpdateTrinoDataSource:                            types.CapabilityState("DENY"),
+			ShareTrinoDataSource:                             types.CapabilityState("DENY"),
+			ImpalaDataSource:                                 types.CapabilityState("DENY"),
+			CreateImpalaDataSource:                           types.CapabilityState("DENY"),
+			UpdateImpalaDataSource:                           types.CapabilityState("DENY"),
+			ShareImpalaDataSource:                            types.CapabilityState("DENY"),
+			TeradataDataSource:                               types.CapabilityState("DENY"),
+			CreateTeradataDataSource:                         types.CapabilityState("DENY"),
+			UpdateTeradataDataSource:                         types.CapabilityState("DENY"),
+			ShareTeradataDataSource:                          types.CapabilityState("DENY"),
+			PrestoDataSource:                                 types.CapabilityState("DENY"),
+			CreatePrestoDataSource:                           types.CapabilityState("DENY"),
+			UpdatePrestoDataSource:                           types.CapabilityState("DENY"),
+			SharePrestoDataSource:                            types.CapabilityState("DENY"),
+			SparkDataSource:                                  types.CapabilityState("DENY"),
+			CreateSparkDataSource:                            types.CapabilityState("DENY"),
+			UpdateSparkDataSource:                            types.CapabilityState("DENY"),
+			ShareSparkDataSource:                             types.CapabilityState("DENY"),
+			ExasolDataSource:                                 types.CapabilityState("DENY"),
+			CreateExasolDataSource:                           types.CapabilityState("DENY"),
+			UpdateExasolDataSource:                           types.CapabilityState("DENY"),
+			ShareExasolDataSource:                            types.CapabilityState("DENY"),
+			Db2DataSource:                                    types.CapabilityState("DENY"),
+			CreateDb2DataSource:                              types.CapabilityState("DENY"),
+			UpdateDb2DataSource:                              types.CapabilityState("DENY"),
+			ShareDb2DataSource:                               types.CapabilityState("DENY"),
+			SapHanaDataSource:                                types.CapabilityState("DENY"),
+			CreateSapHanaDataSource:                          types.CapabilityState("DENY"),
+			UpdateSapHanaDataSource:                          types.CapabilityState("DENY"),
+			ShareSapHanaDataSource:                           types.CapabilityState("DENY"),
+			DenodoDataSource:                                 types.CapabilityState("DENY"),
+			CreateDenodoDataSource:                           types.CapabilityState("DENY"),
+			UpdateDenodoDataSource:                           types.CapabilityState("DENY"),
+			ShareDenodoDataSource:                            types.CapabilityState("DENY"),
+			DremioDataSource:                                 types.CapabilityState("DENY"),
+			CreateDremioDataSource:                           types.CapabilityState("DENY"),
+			UpdateDremioDataSource:                           types.CapabilityState("DENY"),
+			ShareDremioDataSource:                            types.CapabilityState("DENY"),
+			SalesforceDataSource:                             types.CapabilityState("DENY"),
+			CreateSalesforceDataSource:                       types.CapabilityState("DENY"),
+			UpdateSalesforceDataSource:                       types.CapabilityState("DENY"),
+			ShareSalesforceDataSource:                        types.CapabilityState("DENY"),
+			RadiantDataSource:                                types.CapabilityState("DENY"),
+			CreateRadiantDataSource:                          types.CapabilityState("DENY"),
+			UpdateRadiantDataSource:                          types.CapabilityState("DENY"),
+			ShareRadiantDataSource:                           types.CapabilityState("DENY"),
+			PayPalDataSource:                                 types.CapabilityState("DENY"),
+			CreatePayPalDataSource:                           types.CapabilityState("DENY"),
+			UpdatePayPalDataSource:                           types.CapabilityState("DENY"),
+			SharePayPalDataSource:                            types.CapabilityState("DENY"),
+			SquareDataSource:                                 types.CapabilityState("DENY"),
+			CreateSquareDataSource:                           types.CapabilityState("DENY"),
+			UpdateSquareDataSource:                           types.CapabilityState("DENY"),
+			ShareSquareDataSource:                            types.CapabilityState("DENY"),
+			GitHubDataSource:                                 types.CapabilityState("DENY"),
+			CreateGitHubDataSource:                           types.CapabilityState("DENY"),
+			UpdateGitHubDataSource:                           types.CapabilityState("DENY"),
+			ShareGitHubDataSource:                            types.CapabilityState("DENY"),
+			TwitterDataSource:                                types.CapabilityState("DENY"),
+			CreateTwitterDataSource:                          types.CapabilityState("DENY"),
+			UpdateTwitterDataSource:                          types.CapabilityState("DENY"),
+			ShareTwitterDataSource:                           types.CapabilityState("DENY"),
+			JiraDataSource:                                   types.CapabilityState("DENY"),
+			CreateJiraDataSource:                             types.CapabilityState("DENY"),
+			UpdateJiraDataSource:                             types.CapabilityState("DENY"),
+			ShareJiraDataSource:                              types.CapabilityState("DENY"),
+			ServiceNowDataSource:                             types.CapabilityState("DENY"),
+			CreateServiceNowDataSource:                       types.CapabilityState("DENY"),
+			UpdateServiceNowDataSource:                       types.CapabilityState("DENY"),
+			ShareServiceNowDataSource:                        types.CapabilityState("DENY"),
+			AdobeAnalyticsDataSource:                         types.CapabilityState("DENY"),
+			CreateAdobeAnalyticsDataSource:                   types.CapabilityState("DENY"),
+			UpdateAdobeAnalyticsDataSource:                   types.CapabilityState("DENY"),
+			ShareAdobeAnalyticsDataSource:                    types.CapabilityState("DENY"),
+			GoogleAnalyticsDataSource:                        types.CapabilityState("DENY"),
+			CreateGoogleAnalyticsDataSource:                  types.CapabilityState("DENY"),
+			UpdateGoogleAnalyticsDataSource:                  types.CapabilityState("DENY"),
+			ShareGoogleAnalyticsDataSource:                   types.CapabilityState("DENY"),
+			GoogleSheetsDataSource:                           types.CapabilityState("DENY"),
+			CreateGoogleSheetsDataSource:                     types.CapabilityState("DENY"),
+			UpdateGoogleSheetsDataSource:                     types.CapabilityState("DENY"),
+			ShareGoogleSheetsDataSource:                      types.CapabilityState("DENY"),
+			DocumentDbDataSource:                             types.CapabilityState("DENY"),
+			CreateDocumentDbDataSource:                       types.CapabilityState("DENY"),
+			UpdateDocumentDbDataSource:                       types.CapabilityState("DENY"),
+			ShareDocumentDbDataSource:                        types.CapabilityState("DENY"),
+			MongoDbDataSource:                                types.CapabilityState("DENY"),
+			CreateMongoDbDataSource:                          types.CapabilityState("DENY"),
+			UpdateMongoDbDataSource:                          types.CapabilityState("DENY"),
+			ShareMongoDbDataSource:                           types.CapabilityState("DENY"),
+			MongoAtlasDataSource:                             types.CapabilityState("DENY"),
+			CreateMongoAtlasDataSource:                       types.CapabilityState("DENY"),
+			UpdateMongoAtlasDataSource:                       types.CapabilityState("DENY"),
+			ShareMongoAtlasDataSource:                        types.CapabilityState("DENY"),
+			DynamoDbDataSource:                               types.CapabilityState("DENY"),
+			CreateDynamoDbDataSource:                         types.CapabilityState("DENY"),
+			UpdateDynamoDbDataSource:                         types.CapabilityState("DENY"),
+			ShareDynamoDbDataSource:                          types.CapabilityState("DENY"),
+			RemoteManagedBrowserAutomation:                   types.CapabilityState("DENY"),
+			BrowserAutomation:                                types.CapabilityState("DENY"),
+			EngramBuilder:                                    types.CapabilityState("DENY"),
+			KnowledgeMemory:                                  types.CapabilityState("DENY"),
+			CreateAndUpdateBrandKit:                          types.CapabilityState("DENY"),
+			CodeExecution:                                    types.CapabilityState("DENY"),
+			ShareFlows:                                       types.CapabilityState("DENY"),
+			ShareFlowsWithNamespace:                          types.CapabilityState("DENY"),
+			ImageGeneration:                                  types.CapabilityState("DENY"),
+			TaskManagement:                                   types.CapabilityState("DENY"),
+			QuickDesktop:                                     types.CapabilityState("DENY"),
+			ChatNotifications:                                types.CapabilityState("DENY"),
+			Skill:                                            types.CapabilityState("DENY"),
+			ShareSkill:                                       types.CapabilityState("DENY"),
+			ShareSkillWithNamespace:                          types.CapabilityState("DENY"),
+			Plugin:                                           types.CapabilityState("DENY"),
+			SharePlugin:                                      types.CapabilityState("DENY"),
+			UseSmartApprovals:                                types.CapabilityState("DENY"),
+			UseVoiceMode:                                     types.CapabilityState("DENY"),
+			ManageTriggers:                                   types.CapabilityState("DENY"),
+			Briefing:                                         types.CapabilityState("DENY"),
+			ACPAgents:                                        types.CapabilityState("DENY"),
+			SetSkillDefaultInstall:                           types.CapabilityState("DENY"),
+			SetSkillDefaultInstallForNamespace:               types.CapabilityState("DENY"),
+			SetChatAgentDefaultInstall:                       types.CapabilityState("DENY"),
 		},
 		Governance: &types.Governance{
 			DefaultCategoryEffects: map[string]types.DefaultCategoryEffect{
@@ -26154,6 +29001,189 @@ func TestCheckRequestSnapshot_UpdateDashboard(t *testing.T) {
 									},
 								},
 							},
+							HierarchyList: &types.HierarchyFilterListControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterListControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+									SearchOptions: &types.HierarchyFilterListControlSearchOptions{
+										Visibility: types.Visibility("HIDDEN"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
+							HierarchyDropdown: &types.HierarchyFilterDropDownControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterDropDownControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
 						},
 						{
 							DateTimePicker: &types.FilterDateTimePickerControl{
@@ -26596,6 +29626,189 @@ func TestCheckRequestSnapshot_UpdateDashboard(t *testing.T) {
 											},
 										},
 									},
+								},
+							},
+							HierarchyList: &types.HierarchyFilterListControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterListControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+									SearchOptions: &types.HierarchyFilterListControlSearchOptions{
+										Visibility: types.Visibility("HIDDEN"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
+							HierarchyDropdown: &types.HierarchyFilterDropDownControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterDropDownControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
 								},
 							},
 						},
@@ -27914,6 +31127,22 @@ func TestCheckRequestSnapshot_UpdateDataSet(t *testing.T) {
 				},
 			},
 		},
+		UnmaterializedCalculatedColumns: []types.UnmaterializedCalculatedColumn{
+			{
+				ColumnId:   ptr.String("__ColumnId__"),
+				ColumnName: ptr.String("__ColumnName__"),
+				Expression: ptr.String("__Expression__"),
+				Type:       types.ColumnDataType("STRING"),
+				SubType:    types.ColumnDataSubType("FLOAT"),
+			},
+			{
+				ColumnId:   ptr.String("__ColumnId__"),
+				ColumnName: ptr.String("__ColumnName__"),
+				Expression: ptr.String("__Expression__"),
+				Type:       types.ColumnDataType("STRING"),
+				SubType:    types.ColumnDataSubType("FLOAT"),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -28040,6 +31269,19 @@ func TestCheckRequestSnapshot_UpdateDataSource(t *testing.T) {
 				ClientId:     ptr.String("__ClientId__"),
 				ClientSecret: ptr.String("__ClientSecret__"),
 				Username:     ptr.String("__Username__"),
+			},
+			ServiceAccountCredentials: &types.ServiceAccountCredentials{
+				AdminAccountEmail:        ptr.String("__AdminAccountEmail__"),
+				ServiceAccountPrivateKey: ptr.String("__ServiceAccountPrivateKey__"),
+				ClientEmail:              ptr.String("__ClientEmail__"),
+			},
+			SharePointClientCredentials: &types.SharePointClientCredentials{
+				KmsKeyArn:      ptr.String("__KmsKeyArn__"),
+				CertThumbprint: ptr.String("__CertThumbprint__"),
+			},
+			OneDriveClientCredentials: &types.OneDriveClientCredentials{
+				KmsKeyArn:      ptr.String("__KmsKeyArn__"),
+				CertThumbprint: ptr.String("__CertThumbprint__"),
 			},
 		},
 		VpcConnectionProperties: &types.VpcConnectionProperties{
@@ -28493,6 +31735,76 @@ func TestCheckRequestSnapshot_UpdateIdentityPropagationConfig(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_UpdateInboundConnector(t *testing.T) {
+	input := &UpdateInboundConnectorInput{
+		AwsAccountId:       ptr.String("__AwsAccountId__"),
+		InboundConnectorId: ptr.String("__InboundConnectorId__"),
+		Name:               ptr.String("__Name__"),
+		Description:        ptr.String("__Description__"),
+		InboundConnectorConfiguration: &types.InboundConnectorConfig{
+			InboundConnectorType: types.InboundConnectorType("QUICK_DESKTOP"),
+		},
+		InboundConnectorStatus: types.InboundConnectorStatus("ENABLED"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateInboundConnector(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateInboundConnector"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_UpdateInboundConnectorApplicationAssociations(t *testing.T) {
+	input := &UpdateInboundConnectorApplicationAssociationsInput{
+		AwsAccountId:       ptr.String("__AwsAccountId__"),
+		InboundConnectorId: ptr.String("__InboundConnectorId__"),
+		AssociateAccessControlApplications: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DisassociateAccessControlApplications: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateInboundConnectorApplicationAssociations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateInboundConnectorApplicationAssociations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_UpdateIpRestriction(t *testing.T) {
 	input := &UpdateIpRestrictionInput{
 		AwsAccountId: ptr.String("__AwsAccountId__"),
@@ -28674,6 +31986,44 @@ func TestCheckRequestSnapshot_UpdateKnowledgeBasePermissions(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateKnowledgeBasePermissions"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_UpdateKnowledgeBaseRefreshSchedule(t *testing.T) {
+	input := &UpdateKnowledgeBaseRefreshScheduleInput{
+		AwsAccountId:    ptr.String("__AwsAccountId__"),
+		KnowledgeBaseId: ptr.String("__KnowledgeBaseId__"),
+		ScheduleId:      ptr.String("__ScheduleId__"),
+		ScheduleFrequency: &types.KnowledgeBaseRefreshFrequency{
+			Interval: types.KbRefreshInterval("DAILY"),
+			RefreshOnDay: &types.KnowledgeBaseScheduleRefreshOnEntity{
+				DayOfWeek:  types.KbDayOfWeek("SUNDAY"),
+				DayOfMonth: ptr.String("__DayOfMonth__"),
+			},
+		},
+		StartTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		State:     types.ScheduleState("ENABLED"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateKnowledgeBaseRefreshSchedule(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateKnowledgeBaseRefreshSchedule"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -28875,6 +32225,35 @@ func TestCheckRequestSnapshot_UpdateRefreshSchedule(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateRefreshSchedule"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_UpdateResourcePermissions(t *testing.T) {
+	input := &UpdateResourcePermissionsInput{
+		AwsAccountId:           ptr.String("__AwsAccountId__"),
+		RoleType:               types.ServiceRoleType("QUICKSIGHT_MANAGED"),
+		CustomerManagedRoleArn: ptr.String("__CustomerManagedRoleArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateResourcePermissions(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateResourcePermissions"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -30583,6 +33962,189 @@ func TestCheckRequestSnapshot_UpdateTemplate(t *testing.T) {
 									},
 								},
 							},
+							HierarchyList: &types.HierarchyFilterListControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterListControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+									SearchOptions: &types.HierarchyFilterListControlSearchOptions{
+										Visibility: types.Visibility("HIDDEN"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
+							HierarchyDropdown: &types.HierarchyFilterDropDownControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterDropDownControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
 						},
 						{
 							DateTimePicker: &types.FilterDateTimePickerControl{
@@ -31025,6 +34587,189 @@ func TestCheckRequestSnapshot_UpdateTemplate(t *testing.T) {
 											},
 										},
 									},
+								},
+							},
+							HierarchyList: &types.HierarchyFilterListControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterListControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+									SearchOptions: &types.HierarchyFilterListControlSearchOptions{
+										Visibility: types.Visibility("HIDDEN"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
+							HierarchyDropdown: &types.HierarchyFilterDropDownControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterDropDownControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
 								},
 							},
 						},
@@ -36878,6 +40623,38 @@ func TestUpdateRequestSnapshot_BatchDeleteKnowledgeBase(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_BatchDeletePolicyAssignmentByPolicy(t *testing.T) {
+	input := &BatchDeletePolicyAssignmentByPolicyInput{
+		AccountId: ptr.String("__AccountId__"),
+		PolicyArn: ptr.String("__PolicyArn__"),
+		PrincipalArns: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.BatchDeletePolicyAssignmentByPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchDeletePolicyAssignmentByPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_BatchDeleteTopicReviewedAnswer(t *testing.T) {
 	input := &BatchDeleteTopicReviewedAnswerInput{
 		AwsAccountId: ptr.String("__AwsAccountId__"),
@@ -36951,6 +40728,46 @@ func TestUpdateRequestSnapshot_BatchDescribeUserLimits(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_BatchPutPolicyAssignmentByPolicy(t *testing.T) {
+	input := &BatchPutPolicyAssignmentByPolicyInput{
+		AccountId: ptr.String("__AccountId__"),
+		PolicyArn: ptr.String("__PolicyArn__"),
+		Assignments: []types.PutAssignmentEntry{
+			{
+				PrincipalArn:      ptr.String("__PrincipalArn__"),
+				ExistingPolicyArn: ptr.String("__ExistingPolicyArn__"),
+				Revision:          ptr.Int64(1),
+			},
+			{
+				PrincipalArn:      ptr.String("__PrincipalArn__"),
+				ExistingPolicyArn: ptr.String("__ExistingPolicyArn__"),
+				Revision:          ptr.Int64(1),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.BatchPutPolicyAssignmentByPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchPutPolicyAssignmentByPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_CancelIngestion(t *testing.T) {
 	input := &CancelIngestionInput{
 		AwsAccountId: ptr.String("__AwsAccountId__"),
@@ -36976,6 +40793,110 @@ func TestUpdateRequestSnapshot_CancelIngestion(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CancelIngestion"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateAccessControlApplication(t *testing.T) {
+	input := &CreateAccessControlApplicationInput{
+		AwsAccountId:       ptr.String("__AwsAccountId__"),
+		ApplicationId:      ptr.String("__ApplicationId__"),
+		Name:               ptr.String("__Name__"),
+		Description:        ptr.String("__Description__"),
+		Namespace:          ptr.String("__Namespace__"),
+		AuthenticationType: types.AccessControlApplicationAuthenticationType("OIDC"),
+		IdpAuthorizingConfiguration: &types.IdpAuthorizingConfigInput{
+			IdpAuthorizingType: types.IdpAuthorizingType("EXTERNAL_IDP_PUBLIC_AUTH_CODE"),
+			IdpAuthorizingConfigurationDetailInput: &types.IdpAuthorizingConfigurationDetailInputMemberExternalIdpPublicAuthCode{
+				Value: types.ExternalIdpPublicAuthCodeAuthorizingConfig{
+					ClientId:  ptr.String("__ClientId__"),
+					IssuerUrl: ptr.String("__IssuerUrl__"),
+				},
+			},
+			IdcTrustedTokenIssuerConfiguration: &types.IdcTrustedTokenIssuerConfig{
+				IdcTrustedTokenIssuerArn: ptr.String("__IdcTrustedTokenIssuerArn__"),
+			},
+		},
+		QuickAuthenticationConfiguration: &types.QuickAuthenticationConfigInput{
+			QuickAuthenticationType: types.QuickAuthenticationType("QUICK_MANAGED_PUBLIC_AUTH_CODE"),
+			QuickAuthenticationConfigurationDetailInput: &types.QuickAuthenticationConfigurationDetailInputMemberQuickManagedPublicAuthCode{
+				Value: types.QuickManagedAuthCodeQuickAuthenticationConfigInput{
+					RedirectUris: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+		},
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateAccessControlApplication(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateAccessControlApplication"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateAccessControlApplicationSecret(t *testing.T) {
+	input := &CreateAccessControlApplicationSecretInput{
+		AwsAccountId:  ptr.String("__AwsAccountId__"),
+		ApplicationId: ptr.String("__ApplicationId__"),
+		Description:   ptr.String("__Description__"),
+		ClientSecretConfiguration: &types.ClientSecretConfiguration{
+			ClientSecretSourceType: types.ClientSecretSourceType("IDP_PROVIDED"),
+			ClientSecretConfigurationDetail: &types.ClientSecretConfigurationDetailMemberIdp{
+				Value: types.IdpClientSecretInput{
+					RegionalSecretManagerArns: map[string]string{
+						"key0": "__Value__",
+					},
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateAccessControlApplicationSecret(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateAccessControlApplicationSecret"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -38595,6 +42516,189 @@ func TestUpdateRequestSnapshot_CreateAnalysis(t *testing.T) {
 									},
 								},
 							},
+							HierarchyList: &types.HierarchyFilterListControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterListControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+									SearchOptions: &types.HierarchyFilterListControlSearchOptions{
+										Visibility: types.Visibility("HIDDEN"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
+							HierarchyDropdown: &types.HierarchyFilterDropDownControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterDropDownControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
 						},
 						{
 							DateTimePicker: &types.FilterDateTimePickerControl{
@@ -39039,6 +43143,189 @@ func TestUpdateRequestSnapshot_CreateAnalysis(t *testing.T) {
 									},
 								},
 							},
+							HierarchyList: &types.HierarchyFilterListControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterListControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+									SearchOptions: &types.HierarchyFilterListControlSearchOptions{
+										Visibility: types.Visibility("HIDDEN"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
+							HierarchyDropdown: &types.HierarchyFilterDropDownControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterDropDownControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
 						},
 					},
 					Visuals: []types.Visual{
@@ -39391,397 +43678,665 @@ func TestUpdateRequestSnapshot_CreateCustomPermissions(t *testing.T) {
 		AwsAccountId:          ptr.String("__AwsAccountId__"),
 		CustomPermissionsName: ptr.String("__CustomPermissionsName__"),
 		Capabilities: &types.Capabilities{
-			ExportToCsv:                                types.CapabilityState("DENY"),
-			ExportToExcel:                              types.CapabilityState("DENY"),
-			ExportToPdf:                                types.CapabilityState("DENY"),
-			PrintReports:                               types.CapabilityState("DENY"),
-			CreateAndUpdateThemes:                      types.CapabilityState("DENY"),
-			AddOrRunAnomalyDetectionForAnalyses:        types.CapabilityState("DENY"),
-			ShareAnalyses:                              types.CapabilityState("DENY"),
-			CreateAndUpdateDatasets:                    types.CapabilityState("DENY"),
-			ShareDatasets:                              types.CapabilityState("DENY"),
-			SubscribeDashboardEmailReports:             types.CapabilityState("DENY"),
-			CreateAndUpdateDashboardEmailReports:       types.CapabilityState("DENY"),
-			ShareDashboards:                            types.CapabilityState("DENY"),
-			CreateAndUpdateThresholdAlerts:             types.CapabilityState("DENY"),
-			RenameSharedFolders:                        types.CapabilityState("DENY"),
-			CreateSharedFolders:                        types.CapabilityState("DENY"),
-			CreateAndUpdateDataSources:                 types.CapabilityState("DENY"),
-			ShareDataSources:                           types.CapabilityState("DENY"),
-			ViewAccountSPICECapacity:                   types.CapabilityState("DENY"),
-			CreateSPICEDataset:                         types.CapabilityState("DENY"),
-			ExportToPdfInScheduledReports:              types.CapabilityState("DENY"),
-			ExportToCsvInScheduledReports:              types.CapabilityState("DENY"),
-			ExportToExcelInScheduledReports:            types.CapabilityState("DENY"),
-			IncludeContentInScheduledReportsEmail:      types.CapabilityState("DENY"),
-			Dashboard:                                  types.CapabilityState("DENY"),
-			Analysis:                                   types.CapabilityState("DENY"),
-			Automate:                                   types.CapabilityState("DENY"),
-			Flow:                                       types.CapabilityState("DENY"),
-			Apps:                                       types.CapabilityState("DENY"),
-			CreateAndUpdateApps:                        types.CapabilityState("DENY"),
-			ShareApps:                                  types.CapabilityState("DENY"),
-			InvokeAppsAIInference:                      types.CapabilityState("DENY"),
-			AccessAppsNativeDataStore:                  types.CapabilityState("DENY"),
-			PublishWithoutApproval:                     types.CapabilityState("DENY"),
-			UseBedrockModels:                           types.CapabilityState("DENY"),
-			PerformFlowUiTask:                          types.CapabilityState("DENY"),
-			ApproveFlowShareRequests:                   types.CapabilityState("DENY"),
-			UseAgentWebSearch:                          types.CapabilityState("DENY"),
-			KnowledgeBase:                              types.CapabilityState("DENY"),
-			CreateAndUpdateKnowledgeBases:              types.CapabilityState("DENY"),
-			ShareKnowledgeBases:                        types.CapabilityState("DENY"),
-			SharePointKnowledgeBase:                    types.CapabilityState("DENY"),
-			CreateAndUpdateSharePointKnowledgeBase:     types.CapabilityState("DENY"),
-			ShareSharePointKnowledgeBase:               types.CapabilityState("DENY"),
-			UseSharePointKnowledgeBase:                 types.CapabilityState("DENY"),
-			GoogleDriveKnowledgeBase:                   types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleDriveKnowledgeBase:    types.CapabilityState("DENY"),
-			ShareGoogleDriveKnowledgeBase:              types.CapabilityState("DENY"),
-			UseGoogleDriveKnowledgeBase:                types.CapabilityState("DENY"),
-			WebCrawlerKnowledgeBase:                    types.CapabilityState("DENY"),
-			CreateAndUpdateWebCrawlerKnowledgeBase:     types.CapabilityState("DENY"),
-			ShareWebCrawlerKnowledgeBase:               types.CapabilityState("DENY"),
-			UseWebCrawlerKnowledgeBase:                 types.CapabilityState("DENY"),
-			S3KnowledgeBase:                            types.CapabilityState("DENY"),
-			CreateAndUpdateS3KnowledgeBase:             types.CapabilityState("DENY"),
-			ShareS3KnowledgeBase:                       types.CapabilityState("DENY"),
-			UseS3KnowledgeBase:                         types.CapabilityState("DENY"),
-			ConfluenceKnowledgeBase:                    types.CapabilityState("DENY"),
-			CreateAndUpdateConfluenceKnowledgeBase:     types.CapabilityState("DENY"),
-			ShareConfluenceKnowledgeBase:               types.CapabilityState("DENY"),
-			UseConfluenceKnowledgeBase:                 types.CapabilityState("DENY"),
-			OneDriveKnowledgeBase:                      types.CapabilityState("DENY"),
-			CreateAndUpdateOneDriveKnowledgeBase:       types.CapabilityState("DENY"),
-			ShareOneDriveKnowledgeBase:                 types.CapabilityState("DENY"),
-			UseOneDriveKnowledgeBase:                   types.CapabilityState("DENY"),
-			QBusinessKnowledgeBase:                     types.CapabilityState("DENY"),
-			CreateAndUpdateQBusinessKnowledgeBase:      types.CapabilityState("DENY"),
-			ShareQBusinessKnowledgeBase:                types.CapabilityState("DENY"),
-			UseQBusinessKnowledgeBase:                  types.CapabilityState("DENY"),
-			BedrockManagedKnowledgeBase:                types.CapabilityState("DENY"),
-			CreateAndUpdateBedrockManagedKnowledgeBase: types.CapabilityState("DENY"),
-			ShareBedrockManagedKnowledgeBase:           types.CapabilityState("DENY"),
-			UseBedrockManagedKnowledgeBase:             types.CapabilityState("DENY"),
-			BoxKnowledgeBase:                           types.CapabilityState("DENY"),
-			CreateAndUpdateBoxKnowledgeBase:            types.CapabilityState("DENY"),
-			ShareBoxKnowledgeBase:                      types.CapabilityState("DENY"),
-			UseBoxKnowledgeBase:                        types.CapabilityState("DENY"),
-			IDCKnowledgeBase:                           types.CapabilityState("DENY"),
-			CreateAndUpdateIDCKnowledgeBase:            types.CapabilityState("DENY"),
-			ShareIDCKnowledgeBase:                      types.CapabilityState("DENY"),
-			UseIDCKnowledgeBase:                        types.CapabilityState("DENY"),
-			Action:                                     types.CapabilityState("DENY"),
-			GenericHTTPAction:                          types.CapabilityState("DENY"),
-			CreateAndUpdateGenericHTTPAction:           types.CapabilityState("DENY"),
-			ShareGenericHTTPAction:                     types.CapabilityState("DENY"),
-			UseGenericHTTPAction:                       types.CapabilityState("DENY"),
-			AsanaAction:                                types.CapabilityState("DENY"),
-			CreateAndUpdateAsanaAction:                 types.CapabilityState("DENY"),
-			ShareAsanaAction:                           types.CapabilityState("DENY"),
-			UseAsanaAction:                             types.CapabilityState("DENY"),
-			SlackAction:                                types.CapabilityState("DENY"),
-			CreateAndUpdateSlackAction:                 types.CapabilityState("DENY"),
-			ShareSlackAction:                           types.CapabilityState("DENY"),
-			UseSlackAction:                             types.CapabilityState("DENY"),
-			ServiceNowAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateServiceNowAction:            types.CapabilityState("DENY"),
-			ShareServiceNowAction:                      types.CapabilityState("DENY"),
-			UseServiceNowAction:                        types.CapabilityState("DENY"),
-			SalesforceAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateSalesforceAction:            types.CapabilityState("DENY"),
-			ShareSalesforceAction:                      types.CapabilityState("DENY"),
-			UseSalesforceAction:                        types.CapabilityState("DENY"),
-			MSExchangeAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateMSExchangeAction:            types.CapabilityState("DENY"),
-			ShareMSExchangeAction:                      types.CapabilityState("DENY"),
-			UseMSExchangeAction:                        types.CapabilityState("DENY"),
-			PagerDutyAction:                            types.CapabilityState("DENY"),
-			CreateAndUpdatePagerDutyAction:             types.CapabilityState("DENY"),
-			SharePagerDutyAction:                       types.CapabilityState("DENY"),
-			UsePagerDutyAction:                         types.CapabilityState("DENY"),
-			JiraAction:                                 types.CapabilityState("DENY"),
-			CreateAndUpdateJiraAction:                  types.CapabilityState("DENY"),
-			ShareJiraAction:                            types.CapabilityState("DENY"),
-			UseJiraAction:                              types.CapabilityState("DENY"),
-			ConfluenceAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateConfluenceAction:            types.CapabilityState("DENY"),
-			ShareConfluenceAction:                      types.CapabilityState("DENY"),
-			UseConfluenceAction:                        types.CapabilityState("DENY"),
-			OneDriveAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateOneDriveAction:              types.CapabilityState("DENY"),
-			ShareOneDriveAction:                        types.CapabilityState("DENY"),
-			UseOneDriveAction:                          types.CapabilityState("DENY"),
-			SharePointAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateSharePointAction:            types.CapabilityState("DENY"),
-			ShareSharePointAction:                      types.CapabilityState("DENY"),
-			UseSharePointAction:                        types.CapabilityState("DENY"),
-			MSTeamsAction:                              types.CapabilityState("DENY"),
-			CreateAndUpdateMSTeamsAction:               types.CapabilityState("DENY"),
-			ShareMSTeamsAction:                         types.CapabilityState("DENY"),
-			UseMSTeamsAction:                           types.CapabilityState("DENY"),
-			GoogleCalendarAction:                       types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleCalendarAction:        types.CapabilityState("DENY"),
-			ShareGoogleCalendarAction:                  types.CapabilityState("DENY"),
-			UseGoogleCalendarAction:                    types.CapabilityState("DENY"),
-			ZendeskAction:                              types.CapabilityState("DENY"),
-			CreateAndUpdateZendeskAction:               types.CapabilityState("DENY"),
-			ShareZendeskAction:                         types.CapabilityState("DENY"),
-			UseZendeskAction:                           types.CapabilityState("DENY"),
-			SmartsheetAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateSmartsheetAction:            types.CapabilityState("DENY"),
-			ShareSmartsheetAction:                      types.CapabilityState("DENY"),
-			UseSmartsheetAction:                        types.CapabilityState("DENY"),
-			SAPBusinessPartnerAction:                   types.CapabilityState("DENY"),
-			CreateAndUpdateSAPBusinessPartnerAction:    types.CapabilityState("DENY"),
-			ShareSAPBusinessPartnerAction:              types.CapabilityState("DENY"),
-			UseSAPBusinessPartnerAction:                types.CapabilityState("DENY"),
-			SAPProductMasterDataAction:                 types.CapabilityState("DENY"),
-			CreateAndUpdateSAPProductMasterDataAction:  types.CapabilityState("DENY"),
-			ShareSAPProductMasterDataAction:            types.CapabilityState("DENY"),
-			UseSAPProductMasterDataAction:              types.CapabilityState("DENY"),
-			SAPPhysicalInventoryAction:                 types.CapabilityState("DENY"),
-			CreateAndUpdateSAPPhysicalInventoryAction:  types.CapabilityState("DENY"),
-			ShareSAPPhysicalInventoryAction:            types.CapabilityState("DENY"),
-			UseSAPPhysicalInventoryAction:              types.CapabilityState("DENY"),
-			SAPBillOfMaterialAction:                    types.CapabilityState("DENY"),
-			CreateAndUpdateSAPBillOfMaterialAction:     types.CapabilityState("DENY"),
-			ShareSAPBillOfMaterialAction:               types.CapabilityState("DENY"),
-			UseSAPBillOfMaterialAction:                 types.CapabilityState("DENY"),
-			SAPMaterialStockAction:                     types.CapabilityState("DENY"),
-			CreateAndUpdateSAPMaterialStockAction:      types.CapabilityState("DENY"),
-			ShareSAPMaterialStockAction:                types.CapabilityState("DENY"),
-			UseSAPMaterialStockAction:                  types.CapabilityState("DENY"),
-			FactSetAction:                              types.CapabilityState("DENY"),
-			CreateAndUpdateFactSetAction:               types.CapabilityState("DENY"),
-			ShareFactSetAction:                         types.CapabilityState("DENY"),
-			UseFactSetAction:                           types.CapabilityState("DENY"),
-			AmazonSThreeAction:                         types.CapabilityState("DENY"),
-			CreateAndUpdateAmazonSThreeAction:          types.CapabilityState("DENY"),
-			ShareAmazonSThreeAction:                    types.CapabilityState("DENY"),
-			UseAmazonSThreeAction:                      types.CapabilityState("DENY"),
-			TextractAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateTextractAction:              types.CapabilityState("DENY"),
-			ShareTextractAction:                        types.CapabilityState("DENY"),
-			UseTextractAction:                          types.CapabilityState("DENY"),
-			ComprehendAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateComprehendAction:            types.CapabilityState("DENY"),
-			ShareComprehendAction:                      types.CapabilityState("DENY"),
-			UseComprehendAction:                        types.CapabilityState("DENY"),
-			ComprehendMedicalAction:                    types.CapabilityState("DENY"),
-			CreateAndUpdateComprehendMedicalAction:     types.CapabilityState("DENY"),
-			ShareComprehendMedicalAction:               types.CapabilityState("DENY"),
-			UseComprehendMedicalAction:                 types.CapabilityState("DENY"),
-			AmazonBedrockARSAction:                     types.CapabilityState("DENY"),
-			CreateAndUpdateAmazonBedrockARSAction:      types.CapabilityState("DENY"),
-			ShareAmazonBedrockARSAction:                types.CapabilityState("DENY"),
-			UseAmazonBedrockARSAction:                  types.CapabilityState("DENY"),
-			AmazonBedrockFSAction:                      types.CapabilityState("DENY"),
-			CreateAndUpdateAmazonBedrockFSAction:       types.CapabilityState("DENY"),
-			ShareAmazonBedrockFSAction:                 types.CapabilityState("DENY"),
-			UseAmazonBedrockFSAction:                   types.CapabilityState("DENY"),
-			AmazonBedrockKRSAction:                     types.CapabilityState("DENY"),
-			CreateAndUpdateAmazonBedrockKRSAction:      types.CapabilityState("DENY"),
-			ShareAmazonBedrockKRSAction:                types.CapabilityState("DENY"),
-			UseAmazonBedrockKRSAction:                  types.CapabilityState("DENY"),
-			MCPAction:                                  types.CapabilityState("DENY"),
-			CreateAndUpdateMCPAction:                   types.CapabilityState("DENY"),
-			ShareMCPAction:                             types.CapabilityState("DENY"),
-			UseMCPAction:                               types.CapabilityState("DENY"),
-			OpenAPIAction:                              types.CapabilityState("DENY"),
-			CreateAndUpdateOpenAPIAction:               types.CapabilityState("DENY"),
-			ShareOpenAPIAction:                         types.CapabilityState("DENY"),
-			UseOpenAPIAction:                           types.CapabilityState("DENY"),
-			SandPGMIAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateSandPGMIAction:              types.CapabilityState("DENY"),
-			ShareSandPGMIAction:                        types.CapabilityState("DENY"),
-			UseSandPGMIAction:                          types.CapabilityState("DENY"),
-			SandPGlobalEnergyAction:                    types.CapabilityState("DENY"),
-			CreateAndUpdateSandPGlobalEnergyAction:     types.CapabilityState("DENY"),
-			ShareSandPGlobalEnergyAction:               types.CapabilityState("DENY"),
-			UseSandPGlobalEnergyAction:                 types.CapabilityState("DENY"),
-			BambooHRAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateBambooHRAction:              types.CapabilityState("DENY"),
-			ShareBambooHRAction:                        types.CapabilityState("DENY"),
-			UseBambooHRAction:                          types.CapabilityState("DENY"),
-			BoxAgentAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateBoxAgentAction:              types.CapabilityState("DENY"),
-			ShareBoxAgentAction:                        types.CapabilityState("DENY"),
-			UseBoxAgentAction:                          types.CapabilityState("DENY"),
-			CanvaAgentAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateCanvaAgentAction:            types.CapabilityState("DENY"),
-			ShareCanvaAgentAction:                      types.CapabilityState("DENY"),
-			UseCanvaAgentAction:                        types.CapabilityState("DENY"),
-			GithubAction:                               types.CapabilityState("DENY"),
-			CreateAndUpdateGithubAction:                types.CapabilityState("DENY"),
-			ShareGithubAction:                          types.CapabilityState("DENY"),
-			UseGithubAction:                            types.CapabilityState("DENY"),
-			NotionAction:                               types.CapabilityState("DENY"),
-			CreateAndUpdateNotionAction:                types.CapabilityState("DENY"),
-			ShareNotionAction:                          types.CapabilityState("DENY"),
-			UseNotionAction:                            types.CapabilityState("DENY"),
-			LinearAction:                               types.CapabilityState("DENY"),
-			CreateAndUpdateLinearAction:                types.CapabilityState("DENY"),
-			ShareLinearAction:                          types.CapabilityState("DENY"),
-			UseLinearAction:                            types.CapabilityState("DENY"),
-			HuggingFaceAction:                          types.CapabilityState("DENY"),
-			CreateAndUpdateHuggingFaceAction:           types.CapabilityState("DENY"),
-			ShareHuggingFaceAction:                     types.CapabilityState("DENY"),
-			UseHuggingFaceAction:                       types.CapabilityState("DENY"),
-			MondayAction:                               types.CapabilityState("DENY"),
-			CreateAndUpdateMondayAction:                types.CapabilityState("DENY"),
-			ShareMondayAction:                          types.CapabilityState("DENY"),
-			UseMondayAction:                            types.CapabilityState("DENY"),
-			HubspotAction:                              types.CapabilityState("DENY"),
-			CreateAndUpdateHubspotAction:               types.CapabilityState("DENY"),
-			ShareHubspotAction:                         types.CapabilityState("DENY"),
-			UseHubspotAction:                           types.CapabilityState("DENY"),
-			IntercomAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateIntercomAction:              types.CapabilityState("DENY"),
-			ShareIntercomAction:                        types.CapabilityState("DENY"),
-			UseIntercomAction:                          types.CapabilityState("DENY"),
-			NewRelicAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateNewRelicAction:              types.CapabilityState("DENY"),
-			ShareNewRelicAction:                        types.CapabilityState("DENY"),
-			UseNewRelicAction:                          types.CapabilityState("DENY"),
-			PagerDutyAgentAction:                       types.CapabilityState("DENY"),
-			CreateAndUpdatePagerDutyAgentAction:        types.CapabilityState("DENY"),
-			SharePagerDutyAgentAction:                  types.CapabilityState("DENY"),
-			UsePagerDutyAgentAction:                    types.CapabilityState("DENY"),
-			VisierAgentAction:                          types.CapabilityState("DENY"),
-			CreateAndUpdateVisierAgentAction:           types.CapabilityState("DENY"),
-			ShareVisierAgentAction:                     types.CapabilityState("DENY"),
-			UseVisierAgentAction:                       types.CapabilityState("DENY"),
-			ZoomAction:                                 types.CapabilityState("DENY"),
-			CreateAndUpdateZoomAction:                  types.CapabilityState("DENY"),
-			ShareZoomAction:                            types.CapabilityState("DENY"),
-			UseZoomAction:                              types.CapabilityState("DENY"),
-			SnowFlakeAction:                            types.CapabilityState("DENY"),
-			CreateAndUpdateSnowFlakeAction:             types.CapabilityState("DENY"),
-			ShareSnowFlakeAction:                       types.CapabilityState("DENY"),
-			UseSnowFlakeAction:                         types.CapabilityState("DENY"),
-			ZapierAction:                               types.CapabilityState("DENY"),
-			CreateAndUpdateZapierAction:                types.CapabilityState("DENY"),
-			ShareZapierAction:                          types.CapabilityState("DENY"),
-			UseZapierAction:                            types.CapabilityState("DENY"),
-			AirtableAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateAirtableAction:              types.CapabilityState("DENY"),
-			ShareAirtableAction:                        types.CapabilityState("DENY"),
-			UseAirtableAction:                          types.CapabilityState("DENY"),
-			DropboxAction:                              types.CapabilityState("DENY"),
-			CreateAndUpdateDropboxAction:               types.CapabilityState("DENY"),
-			ShareDropboxAction:                         types.CapabilityState("DENY"),
-			UseDropboxAction:                           types.CapabilityState("DENY"),
-			GmailAction:                                types.CapabilityState("DENY"),
-			CreateAndUpdateGmailAction:                 types.CapabilityState("DENY"),
-			ShareGmailAction:                           types.CapabilityState("DENY"),
-			UseGmailAction:                             types.CapabilityState("DENY"),
-			GoogleAnalyticsAction:                      types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleAnalyticsAction:       types.CapabilityState("DENY"),
-			ShareGoogleAnalyticsAction:                 types.CapabilityState("DENY"),
-			UseGoogleAnalyticsAction:                   types.CapabilityState("DENY"),
-			GoogleDocsAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleDocsAction:            types.CapabilityState("DENY"),
-			ShareGoogleDocsAction:                      types.CapabilityState("DENY"),
-			UseGoogleDocsAction:                        types.CapabilityState("DENY"),
-			GoogleDriveAction:                          types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleDriveAction:           types.CapabilityState("DENY"),
-			ShareGoogleDriveAction:                     types.CapabilityState("DENY"),
-			UseGoogleDriveAction:                       types.CapabilityState("DENY"),
-			GoogleMeetAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleMeetAction:            types.CapabilityState("DENY"),
-			ShareGoogleMeetAction:                      types.CapabilityState("DENY"),
-			UseGoogleMeetAction:                        types.CapabilityState("DENY"),
-			GoogleSheetsAction:                         types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleSheetsAction:          types.CapabilityState("DENY"),
-			ShareGoogleSheetsAction:                    types.CapabilityState("DENY"),
-			UseGoogleSheetsAction:                      types.CapabilityState("DENY"),
-			GoogleSlidesAction:                         types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleSlidesAction:          types.CapabilityState("DENY"),
-			ShareGoogleSlidesAction:                    types.CapabilityState("DENY"),
-			UseGoogleSlidesAction:                      types.CapabilityState("DENY"),
-			QuickBooksAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateQuickBooksAction:            types.CapabilityState("DENY"),
-			ShareQuickBooksAction:                      types.CapabilityState("DENY"),
-			UseQuickBooksAction:                        types.CapabilityState("DENY"),
-			FigmaAction:                                types.CapabilityState("DENY"),
-			CreateAndUpdateFigmaAction:                 types.CapabilityState("DENY"),
-			ShareFigmaAction:                           types.CapabilityState("DENY"),
-			UseFigmaAction:                             types.CapabilityState("DENY"),
-			WhatsAppAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateWhatsAppAction:              types.CapabilityState("DENY"),
-			ShareWhatsAppAction:                        types.CapabilityState("DENY"),
-			UseWhatsAppAction:                          types.CapabilityState("DENY"),
-			GoogleChatAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleChatAction:            types.CapabilityState("DENY"),
-			ShareGoogleChatAction:                      types.CapabilityState("DENY"),
-			UseGoogleChatAction:                        types.CapabilityState("DENY"),
-			OneNoteAction:                              types.CapabilityState("DENY"),
-			CreateAndUpdateOneNoteAction:               types.CapabilityState("DENY"),
-			ShareOneNoteAction:                         types.CapabilityState("DENY"),
-			UseOneNoteAction:                           types.CapabilityState("DENY"),
-			ShopifyAction:                              types.CapabilityState("DENY"),
-			CreateAndUpdateShopifyAction:               types.CapabilityState("DENY"),
-			ShareShopifyAction:                         types.CapabilityState("DENY"),
-			UseShopifyAction:                           types.CapabilityState("DENY"),
-			AdobeAction:                                types.CapabilityState("DENY"),
-			CreateAndUpdateAdobeAction:                 types.CapabilityState("DENY"),
-			ShareAdobeAction:                           types.CapabilityState("DENY"),
-			UseAdobeAction:                             types.CapabilityState("DENY"),
-			CiscoWebexVidcastAction:                    types.CapabilityState("DENY"),
-			CreateAndUpdateCiscoWebexVidcastAction:     types.CapabilityState("DENY"),
-			ShareCiscoWebexVidcastAction:               types.CapabilityState("DENY"),
-			UseCiscoWebexVidcastAction:                 types.CapabilityState("DENY"),
-			CiscoWebexMeetingsAction:                   types.CapabilityState("DENY"),
-			CreateAndUpdateCiscoWebexMeetingsAction:    types.CapabilityState("DENY"),
-			ShareCiscoWebexMeetingsAction:              types.CapabilityState("DENY"),
-			UseCiscoWebexMeetingsAction:                types.CapabilityState("DENY"),
-			DunAndBradstreetAction:                     types.CapabilityState("DENY"),
-			CreateAndUpdateDunAndBradstreetAction:      types.CapabilityState("DENY"),
-			ShareDunAndBradstreetAction:                types.CapabilityState("DENY"),
-			UseDunAndBradstreetAction:                  types.CapabilityState("DENY"),
-			HGInsightsAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateHGInsightsAction:            types.CapabilityState("DENY"),
-			ShareHGInsightsAction:                      types.CapabilityState("DENY"),
-			UseHGInsightsAction:                        types.CapabilityState("DENY"),
-			ZoomInfoAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateZoomInfoAction:              types.CapabilityState("DENY"),
-			ShareZoomInfoAction:                        types.CapabilityState("DENY"),
-			UseZoomInfoAction:                          types.CapabilityState("DENY"),
-			MoodysAction:                               types.CapabilityState("DENY"),
-			CreateAndUpdateMoodysAction:                types.CapabilityState("DENY"),
-			ShareMoodysAction:                          types.CapabilityState("DENY"),
-			UseMoodysAction:                            types.CapabilityState("DENY"),
-			BeeAction:                                  types.CapabilityState("DENY"),
-			CreateAndUpdateBeeAction:                   types.CapabilityState("DENY"),
-			ShareBeeAction:                             types.CapabilityState("DENY"),
-			UseBeeAction:                               types.CapabilityState("DENY"),
-			Topic:                                      types.CapabilityState("DENY"),
-			EditVisualWithQ:                            types.CapabilityState("DENY"),
-			BuildCalculatedFieldWithQ:                  types.CapabilityState("DENY"),
-			CreateDashboardExecutiveSummaryWithQ:       types.CapabilityState("DENY"),
-			Space:                                      types.CapabilityState("DENY"),
-			CreateSpaces:                               types.CapabilityState("DENY"),
-			ShareSpaces:                                types.CapabilityState("DENY"),
-			ChatAgent:                                  types.CapabilityState("DENY"),
-			CreateChatAgents:                           types.CapabilityState("DENY"),
-			ShareChatAgents:                            types.CapabilityState("DENY"),
-			Research:                                   types.CapabilityState("DENY"),
-			SelfUpgradeUserRole:                        types.CapabilityState("DENY"),
-			Extension:                                  types.CapabilityState("DENY"),
-			UseBrowserExtension:                        types.CapabilityState("DENY"),
-			UseWordAddInExtension:                      types.CapabilityState("DENY"),
-			UseOutlookAddInExtension:                   types.CapabilityState("DENY"),
-			UseExcelAddInExtension:                     types.CapabilityState("DENY"),
-			UsePowerpointAddInExtension:                types.CapabilityState("DENY"),
-			ManageSharedFolders:                        types.CapabilityState("DENY"),
-			GenerateAnalyses:                           types.CapabilityState("DENY"),
-			Story:                                      types.CapabilityState("DENY"),
-			Scenario:                                   types.CapabilityState("DENY"),
-			Trigger:                                    types.CapabilityState("DENY"),
-			ScheduleTrigger:                            types.CapabilityState("DENY"),
-			InboundEmailTrigger:                        types.CapabilityState("DENY"),
-			QuickEventTrigger:                          types.CapabilityState("DENY"),
+			ExportToCsv:                                      types.CapabilityState("DENY"),
+			ExportToExcel:                                    types.CapabilityState("DENY"),
+			ExportToPdf:                                      types.CapabilityState("DENY"),
+			PrintReports:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateThemes:                            types.CapabilityState("DENY"),
+			AddOrRunAnomalyDetectionForAnalyses:              types.CapabilityState("DENY"),
+			ShareAnalyses:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateDatasets:                          types.CapabilityState("DENY"),
+			ShareDatasets:                                    types.CapabilityState("DENY"),
+			SubscribeDashboardEmailReports:                   types.CapabilityState("DENY"),
+			CreateAndUpdateDashboardEmailReports:             types.CapabilityState("DENY"),
+			ShareDashboards:                                  types.CapabilityState("DENY"),
+			CreateAndUpdateThresholdAlerts:                   types.CapabilityState("DENY"),
+			RenameSharedFolders:                              types.CapabilityState("DENY"),
+			CreateSharedFolders:                              types.CapabilityState("DENY"),
+			CreateAndUpdateDataSources:                       types.CapabilityState("DENY"),
+			ShareDataSources:                                 types.CapabilityState("DENY"),
+			ViewAccountSPICECapacity:                         types.CapabilityState("DENY"),
+			CreateSPICEDataset:                               types.CapabilityState("DENY"),
+			ExportToPdfInScheduledReports:                    types.CapabilityState("DENY"),
+			ExportToCsvInScheduledReports:                    types.CapabilityState("DENY"),
+			ExportToExcelInScheduledReports:                  types.CapabilityState("DENY"),
+			IncludeContentInScheduledReportsEmail:            types.CapabilityState("DENY"),
+			Dashboard:                                        types.CapabilityState("DENY"),
+			Analysis:                                         types.CapabilityState("DENY"),
+			Automate:                                         types.CapabilityState("DENY"),
+			Flow:                                             types.CapabilityState("DENY"),
+			Apps:                                             types.CapabilityState("DENY"),
+			CreateAndUpdateApps:                              types.CapabilityState("DENY"),
+			ShareApps:                                        types.CapabilityState("DENY"),
+			InvokeAppsAIInference:                            types.CapabilityState("DENY"),
+			AccessAppsNativeDataStore:                        types.CapabilityState("DENY"),
+			PublishWithoutApproval:                           types.CapabilityState("DENY"),
+			UseBedrockModels:                                 types.CapabilityState("DENY"),
+			PerformFlowUiTask:                                types.CapabilityState("DENY"),
+			ApproveFlowShareRequests:                         types.CapabilityState("DENY"),
+			UseAgentWebSearch:                                types.CapabilityState("DENY"),
+			KnowledgeBase:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateKnowledgeBases:                    types.CapabilityState("DENY"),
+			ShareKnowledgeBases:                              types.CapabilityState("DENY"),
+			SharePointKnowledgeBase:                          types.CapabilityState("DENY"),
+			CreateAndUpdateSharePointKnowledgeBase:           types.CapabilityState("DENY"),
+			ShareSharePointKnowledgeBase:                     types.CapabilityState("DENY"),
+			UseSharePointKnowledgeBase:                       types.CapabilityState("DENY"),
+			GoogleDriveKnowledgeBase:                         types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleDriveKnowledgeBase:          types.CapabilityState("DENY"),
+			ShareGoogleDriveKnowledgeBase:                    types.CapabilityState("DENY"),
+			UseGoogleDriveKnowledgeBase:                      types.CapabilityState("DENY"),
+			WebCrawlerKnowledgeBase:                          types.CapabilityState("DENY"),
+			CreateAndUpdateWebCrawlerKnowledgeBase:           types.CapabilityState("DENY"),
+			ShareWebCrawlerKnowledgeBase:                     types.CapabilityState("DENY"),
+			UseWebCrawlerKnowledgeBase:                       types.CapabilityState("DENY"),
+			S3KnowledgeBase:                                  types.CapabilityState("DENY"),
+			CreateAndUpdateS3KnowledgeBase:                   types.CapabilityState("DENY"),
+			ShareS3KnowledgeBase:                             types.CapabilityState("DENY"),
+			UseS3KnowledgeBase:                               types.CapabilityState("DENY"),
+			ConfluenceKnowledgeBase:                          types.CapabilityState("DENY"),
+			CreateAndUpdateConfluenceKnowledgeBase:           types.CapabilityState("DENY"),
+			ShareConfluenceKnowledgeBase:                     types.CapabilityState("DENY"),
+			UseConfluenceKnowledgeBase:                       types.CapabilityState("DENY"),
+			OneDriveKnowledgeBase:                            types.CapabilityState("DENY"),
+			CreateAndUpdateOneDriveKnowledgeBase:             types.CapabilityState("DENY"),
+			ShareOneDriveKnowledgeBase:                       types.CapabilityState("DENY"),
+			UseOneDriveKnowledgeBase:                         types.CapabilityState("DENY"),
+			QBusinessKnowledgeBase:                           types.CapabilityState("DENY"),
+			CreateAndUpdateQBusinessKnowledgeBase:            types.CapabilityState("DENY"),
+			ShareQBusinessKnowledgeBase:                      types.CapabilityState("DENY"),
+			UseQBusinessKnowledgeBase:                        types.CapabilityState("DENY"),
+			BedrockManagedKnowledgeBase:                      types.CapabilityState("DENY"),
+			CreateAndUpdateBedrockManagedKnowledgeBase:       types.CapabilityState("DENY"),
+			ShareBedrockManagedKnowledgeBase:                 types.CapabilityState("DENY"),
+			UseBedrockManagedKnowledgeBase:                   types.CapabilityState("DENY"),
+			BoxKnowledgeBase:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateBoxKnowledgeBase:                  types.CapabilityState("DENY"),
+			ShareBoxKnowledgeBase:                            types.CapabilityState("DENY"),
+			UseBoxKnowledgeBase:                              types.CapabilityState("DENY"),
+			IDCKnowledgeBase:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateIDCKnowledgeBase:                  types.CapabilityState("DENY"),
+			ShareIDCKnowledgeBase:                            types.CapabilityState("DENY"),
+			UseIDCKnowledgeBase:                              types.CapabilityState("DENY"),
+			Action:                                           types.CapabilityState("DENY"),
+			GenericHTTPAction:                                types.CapabilityState("DENY"),
+			CreateAndUpdateGenericHTTPAction:                 types.CapabilityState("DENY"),
+			ShareGenericHTTPAction:                           types.CapabilityState("DENY"),
+			UseGenericHTTPAction:                             types.CapabilityState("DENY"),
+			AsanaAction:                                      types.CapabilityState("DENY"),
+			CreateAndUpdateAsanaAction:                       types.CapabilityState("DENY"),
+			ShareAsanaAction:                                 types.CapabilityState("DENY"),
+			UseAsanaAction:                                   types.CapabilityState("DENY"),
+			SlackAction:                                      types.CapabilityState("DENY"),
+			CreateAndUpdateSlackAction:                       types.CapabilityState("DENY"),
+			ShareSlackAction:                                 types.CapabilityState("DENY"),
+			UseSlackAction:                                   types.CapabilityState("DENY"),
+			ServiceNowAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateServiceNowAction:                  types.CapabilityState("DENY"),
+			ShareServiceNowAction:                            types.CapabilityState("DENY"),
+			UseServiceNowAction:                              types.CapabilityState("DENY"),
+			SalesforceAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateSalesforceAction:                  types.CapabilityState("DENY"),
+			ShareSalesforceAction:                            types.CapabilityState("DENY"),
+			UseSalesforceAction:                              types.CapabilityState("DENY"),
+			MSExchangeAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateMSExchangeAction:                  types.CapabilityState("DENY"),
+			ShareMSExchangeAction:                            types.CapabilityState("DENY"),
+			UseMSExchangeAction:                              types.CapabilityState("DENY"),
+			PagerDutyAction:                                  types.CapabilityState("DENY"),
+			CreateAndUpdatePagerDutyAction:                   types.CapabilityState("DENY"),
+			SharePagerDutyAction:                             types.CapabilityState("DENY"),
+			UsePagerDutyAction:                               types.CapabilityState("DENY"),
+			JiraAction:                                       types.CapabilityState("DENY"),
+			CreateAndUpdateJiraAction:                        types.CapabilityState("DENY"),
+			ShareJiraAction:                                  types.CapabilityState("DENY"),
+			UseJiraAction:                                    types.CapabilityState("DENY"),
+			ConfluenceAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateConfluenceAction:                  types.CapabilityState("DENY"),
+			ShareConfluenceAction:                            types.CapabilityState("DENY"),
+			UseConfluenceAction:                              types.CapabilityState("DENY"),
+			OneDriveAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateOneDriveAction:                    types.CapabilityState("DENY"),
+			ShareOneDriveAction:                              types.CapabilityState("DENY"),
+			UseOneDriveAction:                                types.CapabilityState("DENY"),
+			SharePointAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateSharePointAction:                  types.CapabilityState("DENY"),
+			ShareSharePointAction:                            types.CapabilityState("DENY"),
+			UseSharePointAction:                              types.CapabilityState("DENY"),
+			MSTeamsAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateMSTeamsAction:                     types.CapabilityState("DENY"),
+			ShareMSTeamsAction:                               types.CapabilityState("DENY"),
+			UseMSTeamsAction:                                 types.CapabilityState("DENY"),
+			GoogleCalendarAction:                             types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleCalendarAction:              types.CapabilityState("DENY"),
+			ShareGoogleCalendarAction:                        types.CapabilityState("DENY"),
+			UseGoogleCalendarAction:                          types.CapabilityState("DENY"),
+			ZendeskAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateZendeskAction:                     types.CapabilityState("DENY"),
+			ShareZendeskAction:                               types.CapabilityState("DENY"),
+			UseZendeskAction:                                 types.CapabilityState("DENY"),
+			SmartsheetAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateSmartsheetAction:                  types.CapabilityState("DENY"),
+			ShareSmartsheetAction:                            types.CapabilityState("DENY"),
+			UseSmartsheetAction:                              types.CapabilityState("DENY"),
+			SAPBusinessPartnerAction:                         types.CapabilityState("DENY"),
+			CreateAndUpdateSAPBusinessPartnerAction:          types.CapabilityState("DENY"),
+			ShareSAPBusinessPartnerAction:                    types.CapabilityState("DENY"),
+			UseSAPBusinessPartnerAction:                      types.CapabilityState("DENY"),
+			SAPProductMasterDataAction:                       types.CapabilityState("DENY"),
+			CreateAndUpdateSAPProductMasterDataAction:        types.CapabilityState("DENY"),
+			ShareSAPProductMasterDataAction:                  types.CapabilityState("DENY"),
+			UseSAPProductMasterDataAction:                    types.CapabilityState("DENY"),
+			SAPPhysicalInventoryAction:                       types.CapabilityState("DENY"),
+			CreateAndUpdateSAPPhysicalInventoryAction:        types.CapabilityState("DENY"),
+			ShareSAPPhysicalInventoryAction:                  types.CapabilityState("DENY"),
+			UseSAPPhysicalInventoryAction:                    types.CapabilityState("DENY"),
+			SAPBillOfMaterialAction:                          types.CapabilityState("DENY"),
+			CreateAndUpdateSAPBillOfMaterialAction:           types.CapabilityState("DENY"),
+			ShareSAPBillOfMaterialAction:                     types.CapabilityState("DENY"),
+			UseSAPBillOfMaterialAction:                       types.CapabilityState("DENY"),
+			SAPMaterialStockAction:                           types.CapabilityState("DENY"),
+			CreateAndUpdateSAPMaterialStockAction:            types.CapabilityState("DENY"),
+			ShareSAPMaterialStockAction:                      types.CapabilityState("DENY"),
+			UseSAPMaterialStockAction:                        types.CapabilityState("DENY"),
+			FactSetAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateFactSetAction:                     types.CapabilityState("DENY"),
+			ShareFactSetAction:                               types.CapabilityState("DENY"),
+			UseFactSetAction:                                 types.CapabilityState("DENY"),
+			AmazonSThreeAction:                               types.CapabilityState("DENY"),
+			CreateAndUpdateAmazonSThreeAction:                types.CapabilityState("DENY"),
+			ShareAmazonSThreeAction:                          types.CapabilityState("DENY"),
+			UseAmazonSThreeAction:                            types.CapabilityState("DENY"),
+			TextractAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateTextractAction:                    types.CapabilityState("DENY"),
+			ShareTextractAction:                              types.CapabilityState("DENY"),
+			UseTextractAction:                                types.CapabilityState("DENY"),
+			ComprehendAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateComprehendAction:                  types.CapabilityState("DENY"),
+			ShareComprehendAction:                            types.CapabilityState("DENY"),
+			UseComprehendAction:                              types.CapabilityState("DENY"),
+			ComprehendMedicalAction:                          types.CapabilityState("DENY"),
+			CreateAndUpdateComprehendMedicalAction:           types.CapabilityState("DENY"),
+			ShareComprehendMedicalAction:                     types.CapabilityState("DENY"),
+			UseComprehendMedicalAction:                       types.CapabilityState("DENY"),
+			AmazonBedrockARSAction:                           types.CapabilityState("DENY"),
+			CreateAndUpdateAmazonBedrockARSAction:            types.CapabilityState("DENY"),
+			ShareAmazonBedrockARSAction:                      types.CapabilityState("DENY"),
+			UseAmazonBedrockARSAction:                        types.CapabilityState("DENY"),
+			AmazonBedrockFSAction:                            types.CapabilityState("DENY"),
+			CreateAndUpdateAmazonBedrockFSAction:             types.CapabilityState("DENY"),
+			ShareAmazonBedrockFSAction:                       types.CapabilityState("DENY"),
+			UseAmazonBedrockFSAction:                         types.CapabilityState("DENY"),
+			AmazonBedrockKRSAction:                           types.CapabilityState("DENY"),
+			CreateAndUpdateAmazonBedrockKRSAction:            types.CapabilityState("DENY"),
+			ShareAmazonBedrockKRSAction:                      types.CapabilityState("DENY"),
+			UseAmazonBedrockKRSAction:                        types.CapabilityState("DENY"),
+			MCPAction:                                        types.CapabilityState("DENY"),
+			CreateAndUpdateMCPAction:                         types.CapabilityState("DENY"),
+			ShareMCPAction:                                   types.CapabilityState("DENY"),
+			UseMCPAction:                                     types.CapabilityState("DENY"),
+			LocalMCPAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateLocalMCPAction:                    types.CapabilityState("DENY"),
+			UseLocalMCPAction:                                types.CapabilityState("DENY"),
+			OpenAPIAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateOpenAPIAction:                     types.CapabilityState("DENY"),
+			ShareOpenAPIAction:                               types.CapabilityState("DENY"),
+			UseOpenAPIAction:                                 types.CapabilityState("DENY"),
+			SandPGMIAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateSandPGMIAction:                    types.CapabilityState("DENY"),
+			ShareSandPGMIAction:                              types.CapabilityState("DENY"),
+			UseSandPGMIAction:                                types.CapabilityState("DENY"),
+			SandPGlobalEnergyAction:                          types.CapabilityState("DENY"),
+			CreateAndUpdateSandPGlobalEnergyAction:           types.CapabilityState("DENY"),
+			ShareSandPGlobalEnergyAction:                     types.CapabilityState("DENY"),
+			UseSandPGlobalEnergyAction:                       types.CapabilityState("DENY"),
+			BambooHRAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateBambooHRAction:                    types.CapabilityState("DENY"),
+			ShareBambooHRAction:                              types.CapabilityState("DENY"),
+			UseBambooHRAction:                                types.CapabilityState("DENY"),
+			BoxAgentAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateBoxAgentAction:                    types.CapabilityState("DENY"),
+			ShareBoxAgentAction:                              types.CapabilityState("DENY"),
+			UseBoxAgentAction:                                types.CapabilityState("DENY"),
+			CanvaAgentAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateCanvaAgentAction:                  types.CapabilityState("DENY"),
+			ShareCanvaAgentAction:                            types.CapabilityState("DENY"),
+			UseCanvaAgentAction:                              types.CapabilityState("DENY"),
+			GithubAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateGithubAction:                      types.CapabilityState("DENY"),
+			ShareGithubAction:                                types.CapabilityState("DENY"),
+			UseGithubAction:                                  types.CapabilityState("DENY"),
+			NotionAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateNotionAction:                      types.CapabilityState("DENY"),
+			ShareNotionAction:                                types.CapabilityState("DENY"),
+			UseNotionAction:                                  types.CapabilityState("DENY"),
+			LinearAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateLinearAction:                      types.CapabilityState("DENY"),
+			ShareLinearAction:                                types.CapabilityState("DENY"),
+			UseLinearAction:                                  types.CapabilityState("DENY"),
+			HuggingFaceAction:                                types.CapabilityState("DENY"),
+			CreateAndUpdateHuggingFaceAction:                 types.CapabilityState("DENY"),
+			ShareHuggingFaceAction:                           types.CapabilityState("DENY"),
+			UseHuggingFaceAction:                             types.CapabilityState("DENY"),
+			MondayAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateMondayAction:                      types.CapabilityState("DENY"),
+			ShareMondayAction:                                types.CapabilityState("DENY"),
+			UseMondayAction:                                  types.CapabilityState("DENY"),
+			HubspotAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateHubspotAction:                     types.CapabilityState("DENY"),
+			ShareHubspotAction:                               types.CapabilityState("DENY"),
+			UseHubspotAction:                                 types.CapabilityState("DENY"),
+			IntercomAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateIntercomAction:                    types.CapabilityState("DENY"),
+			ShareIntercomAction:                              types.CapabilityState("DENY"),
+			UseIntercomAction:                                types.CapabilityState("DENY"),
+			NewRelicAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateNewRelicAction:                    types.CapabilityState("DENY"),
+			ShareNewRelicAction:                              types.CapabilityState("DENY"),
+			UseNewRelicAction:                                types.CapabilityState("DENY"),
+			PagerDutyAgentAction:                             types.CapabilityState("DENY"),
+			CreateAndUpdatePagerDutyAgentAction:              types.CapabilityState("DENY"),
+			SharePagerDutyAgentAction:                        types.CapabilityState("DENY"),
+			UsePagerDutyAgentAction:                          types.CapabilityState("DENY"),
+			VisierAgentAction:                                types.CapabilityState("DENY"),
+			CreateAndUpdateVisierAgentAction:                 types.CapabilityState("DENY"),
+			ShareVisierAgentAction:                           types.CapabilityState("DENY"),
+			UseVisierAgentAction:                             types.CapabilityState("DENY"),
+			ZoomAction:                                       types.CapabilityState("DENY"),
+			CreateAndUpdateZoomAction:                        types.CapabilityState("DENY"),
+			ShareZoomAction:                                  types.CapabilityState("DENY"),
+			UseZoomAction:                                    types.CapabilityState("DENY"),
+			SnowFlakeAction:                                  types.CapabilityState("DENY"),
+			CreateAndUpdateSnowFlakeAction:                   types.CapabilityState("DENY"),
+			ShareSnowFlakeAction:                             types.CapabilityState("DENY"),
+			UseSnowFlakeAction:                               types.CapabilityState("DENY"),
+			ZapierAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateZapierAction:                      types.CapabilityState("DENY"),
+			ShareZapierAction:                                types.CapabilityState("DENY"),
+			UseZapierAction:                                  types.CapabilityState("DENY"),
+			AirtableAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateAirtableAction:                    types.CapabilityState("DENY"),
+			ShareAirtableAction:                              types.CapabilityState("DENY"),
+			UseAirtableAction:                                types.CapabilityState("DENY"),
+			DropboxAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateDropboxAction:                     types.CapabilityState("DENY"),
+			ShareDropboxAction:                               types.CapabilityState("DENY"),
+			UseDropboxAction:                                 types.CapabilityState("DENY"),
+			GmailAction:                                      types.CapabilityState("DENY"),
+			CreateAndUpdateGmailAction:                       types.CapabilityState("DENY"),
+			ShareGmailAction:                                 types.CapabilityState("DENY"),
+			UseGmailAction:                                   types.CapabilityState("DENY"),
+			GoogleAnalyticsAction:                            types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleAnalyticsAction:             types.CapabilityState("DENY"),
+			ShareGoogleAnalyticsAction:                       types.CapabilityState("DENY"),
+			UseGoogleAnalyticsAction:                         types.CapabilityState("DENY"),
+			GoogleDocsAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleDocsAction:                  types.CapabilityState("DENY"),
+			ShareGoogleDocsAction:                            types.CapabilityState("DENY"),
+			UseGoogleDocsAction:                              types.CapabilityState("DENY"),
+			GoogleDriveAction:                                types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleDriveAction:                 types.CapabilityState("DENY"),
+			ShareGoogleDriveAction:                           types.CapabilityState("DENY"),
+			UseGoogleDriveAction:                             types.CapabilityState("DENY"),
+			GoogleMeetAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleMeetAction:                  types.CapabilityState("DENY"),
+			ShareGoogleMeetAction:                            types.CapabilityState("DENY"),
+			UseGoogleMeetAction:                              types.CapabilityState("DENY"),
+			GoogleSheetsAction:                               types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleSheetsAction:                types.CapabilityState("DENY"),
+			ShareGoogleSheetsAction:                          types.CapabilityState("DENY"),
+			UseGoogleSheetsAction:                            types.CapabilityState("DENY"),
+			GoogleSlidesAction:                               types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleSlidesAction:                types.CapabilityState("DENY"),
+			ShareGoogleSlidesAction:                          types.CapabilityState("DENY"),
+			UseGoogleSlidesAction:                            types.CapabilityState("DENY"),
+			QuickBooksAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateQuickBooksAction:                  types.CapabilityState("DENY"),
+			ShareQuickBooksAction:                            types.CapabilityState("DENY"),
+			UseQuickBooksAction:                              types.CapabilityState("DENY"),
+			FigmaAction:                                      types.CapabilityState("DENY"),
+			CreateAndUpdateFigmaAction:                       types.CapabilityState("DENY"),
+			ShareFigmaAction:                                 types.CapabilityState("DENY"),
+			UseFigmaAction:                                   types.CapabilityState("DENY"),
+			WhatsAppAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateWhatsAppAction:                    types.CapabilityState("DENY"),
+			ShareWhatsAppAction:                              types.CapabilityState("DENY"),
+			UseWhatsAppAction:                                types.CapabilityState("DENY"),
+			GoogleChatAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleChatAction:                  types.CapabilityState("DENY"),
+			ShareGoogleChatAction:                            types.CapabilityState("DENY"),
+			UseGoogleChatAction:                              types.CapabilityState("DENY"),
+			OneNoteAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateOneNoteAction:                     types.CapabilityState("DENY"),
+			ShareOneNoteAction:                               types.CapabilityState("DENY"),
+			UseOneNoteAction:                                 types.CapabilityState("DENY"),
+			ShopifyAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateShopifyAction:                     types.CapabilityState("DENY"),
+			ShareShopifyAction:                               types.CapabilityState("DENY"),
+			UseShopifyAction:                                 types.CapabilityState("DENY"),
+			AdobeAction:                                      types.CapabilityState("DENY"),
+			CreateAndUpdateAdobeAction:                       types.CapabilityState("DENY"),
+			ShareAdobeAction:                                 types.CapabilityState("DENY"),
+			UseAdobeAction:                                   types.CapabilityState("DENY"),
+			CiscoWebexVidcastAction:                          types.CapabilityState("DENY"),
+			CreateAndUpdateCiscoWebexVidcastAction:           types.CapabilityState("DENY"),
+			ShareCiscoWebexVidcastAction:                     types.CapabilityState("DENY"),
+			UseCiscoWebexVidcastAction:                       types.CapabilityState("DENY"),
+			CiscoWebexMeetingsAction:                         types.CapabilityState("DENY"),
+			CreateAndUpdateCiscoWebexMeetingsAction:          types.CapabilityState("DENY"),
+			ShareCiscoWebexMeetingsAction:                    types.CapabilityState("DENY"),
+			UseCiscoWebexMeetingsAction:                      types.CapabilityState("DENY"),
+			DunAndBradstreetAction:                           types.CapabilityState("DENY"),
+			CreateAndUpdateDunAndBradstreetAction:            types.CapabilityState("DENY"),
+			ShareDunAndBradstreetAction:                      types.CapabilityState("DENY"),
+			UseDunAndBradstreetAction:                        types.CapabilityState("DENY"),
+			HGInsightsAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateHGInsightsAction:                  types.CapabilityState("DENY"),
+			ShareHGInsightsAction:                            types.CapabilityState("DENY"),
+			UseHGInsightsAction:                              types.CapabilityState("DENY"),
+			ZoomInfoAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateZoomInfoAction:                    types.CapabilityState("DENY"),
+			ShareZoomInfoAction:                              types.CapabilityState("DENY"),
+			UseZoomInfoAction:                                types.CapabilityState("DENY"),
+			MoodysAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateMoodysAction:                      types.CapabilityState("DENY"),
+			ShareMoodysAction:                                types.CapabilityState("DENY"),
+			UseMoodysAction:                                  types.CapabilityState("DENY"),
+			BeeAction:                                        types.CapabilityState("DENY"),
+			CreateAndUpdateBeeAction:                         types.CapabilityState("DENY"),
+			ShareBeeAction:                                   types.CapabilityState("DENY"),
+			UseBeeAction:                                     types.CapabilityState("DENY"),
+			GongAction:                                       types.CapabilityState("DENY"),
+			CreateAndUpdateGongAction:                        types.CapabilityState("DENY"),
+			ShareGongAction:                                  types.CapabilityState("DENY"),
+			UseGongAction:                                    types.CapabilityState("DENY"),
+			AmplitudeAction:                                  types.CapabilityState("DENY"),
+			CreateAndUpdateAmplitudeAction:                   types.CapabilityState("DENY"),
+			ShareAmplitudeAction:                             types.CapabilityState("DENY"),
+			UseAmplitudeAction:                               types.CapabilityState("DENY"),
+			AmazonSellingPartnerAction:                       types.CapabilityState("DENY"),
+			CreateAndUpdateAmazonSellingPartnerAction:        types.CapabilityState("DENY"),
+			ShareAmazonSellingPartnerAction:                  types.CapabilityState("DENY"),
+			UseAmazonSellingPartnerAction:                    types.CapabilityState("DENY"),
+			DocusignAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateDocusignAction:                    types.CapabilityState("DENY"),
+			ShareDocusignAction:                              types.CapabilityState("DENY"),
+			UseDocusignAction:                                types.CapabilityState("DENY"),
+			EpiqAIAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateEpiqAIAction:                      types.CapabilityState("DENY"),
+			ShareEpiqAIAction:                                types.CapabilityState("DENY"),
+			UseEpiqAIAction:                                  types.CapabilityState("DENY"),
+			InformaticaCatalogDiscoveryAction:                types.CapabilityState("DENY"),
+			CreateAndUpdateInformaticaCatalogDiscoveryAction: types.CapabilityState("DENY"),
+			ShareInformaticaCatalogDiscoveryAction:           types.CapabilityState("DENY"),
+			UseInformaticaCatalogDiscoveryAction:             types.CapabilityState("DENY"),
+			InformaticaDataExplorerAction:                    types.CapabilityState("DENY"),
+			CreateAndUpdateInformaticaDataExplorerAction:     types.CapabilityState("DENY"),
+			ShareInformaticaDataExplorerAction:               types.CapabilityState("DENY"),
+			UseInformaticaDataExplorerAction:                 types.CapabilityState("DENY"),
+			NetDocumentsAction:                               types.CapabilityState("DENY"),
+			CreateAndUpdateNetDocumentsAction:                types.CapabilityState("DENY"),
+			ShareNetDocumentsAction:                          types.CapabilityState("DENY"),
+			UseNetDocumentsAction:                            types.CapabilityState("DENY"),
+			VeriskAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateVeriskAction:                      types.CapabilityState("DENY"),
+			ShareVeriskAction:                                types.CapabilityState("DENY"),
+			UseVeriskAction:                                  types.CapabilityState("DENY"),
+			HarveyLegalAIAction:                              types.CapabilityState("DENY"),
+			CreateAndUpdateHarveyLegalAIAction:               types.CapabilityState("DENY"),
+			ShareHarveyLegalAIAction:                         types.CapabilityState("DENY"),
+			UseHarveyLegalAIAction:                           types.CapabilityState("DENY"),
+			AWSEventsCentralAction:                           types.CapabilityState("DENY"),
+			CreateAndUpdateAWSEventsCentralAction:            types.CapabilityState("DENY"),
+			ShareAWSEventsCentralAction:                      types.CapabilityState("DENY"),
+			UseAWSEventsCentralAction:                        types.CapabilityState("DENY"),
+			TableauAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateTableauAction:                     types.CapabilityState("DENY"),
+			ShareTableauAction:                               types.CapabilityState("DENY"),
+			UseTableauAction:                                 types.CapabilityState("DENY"),
+			ClioAction:                                       types.CapabilityState("DENY"),
+			CreateAndUpdateClioAction:                        types.CapabilityState("DENY"),
+			ShareClioAction:                                  types.CapabilityState("DENY"),
+			UseClioAction:                                    types.CapabilityState("DENY"),
+			LegoraAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateLegoraAction:                      types.CapabilityState("DENY"),
+			ShareLegoraAction:                                types.CapabilityState("DENY"),
+			UseLegoraAction:                                  types.CapabilityState("DENY"),
+			MetaAdsAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateMetaAdsAction:                     types.CapabilityState("DENY"),
+			ShareMetaAdsAction:                               types.CapabilityState("DENY"),
+			UseMetaAdsAction:                                 types.CapabilityState("DENY"),
+			Topic:                                            types.CapabilityState("DENY"),
+			EditVisualWithQ:                                  types.CapabilityState("DENY"),
+			BuildCalculatedFieldWithQ:                        types.CapabilityState("DENY"),
+			CreateDashboardExecutiveSummaryWithQ:             types.CapabilityState("DENY"),
+			Space:                                            types.CapabilityState("DENY"),
+			CreateSpaces:                                     types.CapabilityState("DENY"),
+			ShareSpaces:                                      types.CapabilityState("DENY"),
+			ChatAgent:                                        types.CapabilityState("DENY"),
+			CreateChatAgents:                                 types.CapabilityState("DENY"),
+			ShareChatAgents:                                  types.CapabilityState("DENY"),
+			Research:                                         types.CapabilityState("DENY"),
+			SelfUpgradeUserRole:                              types.CapabilityState("DENY"),
+			Extension:                                        types.CapabilityState("DENY"),
+			UseBrowserExtension:                              types.CapabilityState("DENY"),
+			UseWordAddInExtension:                            types.CapabilityState("DENY"),
+			UseOutlookAddInExtension:                         types.CapabilityState("DENY"),
+			UseExcelAddInExtension:                           types.CapabilityState("DENY"),
+			UsePowerpointAddInExtension:                      types.CapabilityState("DENY"),
+			ManageSharedFolders:                              types.CapabilityState("DENY"),
+			GenerateAnalyses:                                 types.CapabilityState("DENY"),
+			Story:                                            types.CapabilityState("DENY"),
+			Scenario:                                         types.CapabilityState("DENY"),
+			Trigger:                                          types.CapabilityState("DENY"),
+			ScheduleTrigger:                                  types.CapabilityState("DENY"),
+			InboundEmailTrigger:                              types.CapabilityState("DENY"),
+			QuickEventTrigger:                                types.CapabilityState("DENY"),
+			FileDataSource:                                   types.CapabilityState("DENY"),
+			CreateFileDataSource:                             types.CapabilityState("DENY"),
+			UpdateFileDataSource:                             types.CapabilityState("DENY"),
+			ShareFileDataSource:                              types.CapabilityState("DENY"),
+			S3DataSource:                                     types.CapabilityState("DENY"),
+			CreateS3DataSource:                               types.CapabilityState("DENY"),
+			UpdateS3DataSource:                               types.CapabilityState("DENY"),
+			ShareS3DataSource:                                types.CapabilityState("DENY"),
+			S3AnalyticsDataSource:                            types.CapabilityState("DENY"),
+			CreateS3AnalyticsDataSource:                      types.CapabilityState("DENY"),
+			UpdateS3AnalyticsDataSource:                      types.CapabilityState("DENY"),
+			ShareS3AnalyticsDataSource:                       types.CapabilityState("DENY"),
+			S3TablesDataSource:                               types.CapabilityState("DENY"),
+			CreateS3TablesDataSource:                         types.CapabilityState("DENY"),
+			UpdateS3TablesDataSource:                         types.CapabilityState("DENY"),
+			ShareS3TablesDataSource:                          types.CapabilityState("DENY"),
+			AthenaDataSource:                                 types.CapabilityState("DENY"),
+			CreateAthenaDataSource:                           types.CapabilityState("DENY"),
+			UpdateAthenaDataSource:                           types.CapabilityState("DENY"),
+			ShareAthenaDataSource:                            types.CapabilityState("DENY"),
+			RdsDataSource:                                    types.CapabilityState("DENY"),
+			CreateRdsDataSource:                              types.CapabilityState("DENY"),
+			UpdateRdsDataSource:                              types.CapabilityState("DENY"),
+			ShareRdsDataSource:                               types.CapabilityState("DENY"),
+			RedshiftAutoDiscoveredDataSource:                 types.CapabilityState("DENY"),
+			CreateRedshiftAutoDiscoveredDataSource:           types.CapabilityState("DENY"),
+			UpdateRedshiftAutoDiscoveredDataSource:           types.CapabilityState("DENY"),
+			ShareRedshiftAutoDiscoveredDataSource:            types.CapabilityState("DENY"),
+			RedshiftManualDataSource:                         types.CapabilityState("DENY"),
+			CreateRedshiftManualDataSource:                   types.CapabilityState("DENY"),
+			UpdateRedshiftManualDataSource:                   types.CapabilityState("DENY"),
+			ShareRedshiftManualDataSource:                    types.CapabilityState("DENY"),
+			OpenSearchDataSource:                             types.CapabilityState("DENY"),
+			CreateOpenSearchDataSource:                       types.CapabilityState("DENY"),
+			UpdateOpenSearchDataSource:                       types.CapabilityState("DENY"),
+			ShareOpenSearchDataSource:                        types.CapabilityState("DENY"),
+			TimestreamDataSource:                             types.CapabilityState("DENY"),
+			CreateTimestreamDataSource:                       types.CapabilityState("DENY"),
+			UpdateTimestreamDataSource:                       types.CapabilityState("DENY"),
+			ShareTimestreamDataSource:                        types.CapabilityState("DENY"),
+			AuroraDataSource:                                 types.CapabilityState("DENY"),
+			CreateAuroraDataSource:                           types.CapabilityState("DENY"),
+			UpdateAuroraDataSource:                           types.CapabilityState("DENY"),
+			ShareAuroraDataSource:                            types.CapabilityState("DENY"),
+			MySqlDataSource:                                  types.CapabilityState("DENY"),
+			CreateMySqlDataSource:                            types.CapabilityState("DENY"),
+			UpdateMySqlDataSource:                            types.CapabilityState("DENY"),
+			ShareMySqlDataSource:                             types.CapabilityState("DENY"),
+			PostgreSqlDataSource:                             types.CapabilityState("DENY"),
+			CreatePostgreSqlDataSource:                       types.CapabilityState("DENY"),
+			UpdatePostgreSqlDataSource:                       types.CapabilityState("DENY"),
+			SharePostgreSqlDataSource:                        types.CapabilityState("DENY"),
+			OracleDataSource:                                 types.CapabilityState("DENY"),
+			CreateOracleDataSource:                           types.CapabilityState("DENY"),
+			UpdateOracleDataSource:                           types.CapabilityState("DENY"),
+			ShareOracleDataSource:                            types.CapabilityState("DENY"),
+			SqlServerDataSource:                              types.CapabilityState("DENY"),
+			CreateSqlServerDataSource:                        types.CapabilityState("DENY"),
+			UpdateSqlServerDataSource:                        types.CapabilityState("DENY"),
+			ShareSqlServerDataSource:                         types.CapabilityState("DENY"),
+			MariaDbDataSource:                                types.CapabilityState("DENY"),
+			CreateMariaDbDataSource:                          types.CapabilityState("DENY"),
+			UpdateMariaDbDataSource:                          types.CapabilityState("DENY"),
+			ShareMariaDbDataSource:                           types.CapabilityState("DENY"),
+			SnowflakeDataSource:                              types.CapabilityState("DENY"),
+			CreateSnowflakeDataSource:                        types.CapabilityState("DENY"),
+			UpdateSnowflakeDataSource:                        types.CapabilityState("DENY"),
+			ShareSnowflakeDataSource:                         types.CapabilityState("DENY"),
+			GoogleBigQueryDataSource:                         types.CapabilityState("DENY"),
+			CreateGoogleBigQueryDataSource:                   types.CapabilityState("DENY"),
+			UpdateGoogleBigQueryDataSource:                   types.CapabilityState("DENY"),
+			ShareGoogleBigQueryDataSource:                    types.CapabilityState("DENY"),
+			DatabricksDataSource:                             types.CapabilityState("DENY"),
+			CreateDatabricksDataSource:                       types.CapabilityState("DENY"),
+			UpdateDatabricksDataSource:                       types.CapabilityState("DENY"),
+			ShareDatabricksDataSource:                        types.CapabilityState("DENY"),
+			StarburstDataSource:                              types.CapabilityState("DENY"),
+			CreateStarburstDataSource:                        types.CapabilityState("DENY"),
+			UpdateStarburstDataSource:                        types.CapabilityState("DENY"),
+			ShareStarburstDataSource:                         types.CapabilityState("DENY"),
+			TrinoDataSource:                                  types.CapabilityState("DENY"),
+			CreateTrinoDataSource:                            types.CapabilityState("DENY"),
+			UpdateTrinoDataSource:                            types.CapabilityState("DENY"),
+			ShareTrinoDataSource:                             types.CapabilityState("DENY"),
+			ImpalaDataSource:                                 types.CapabilityState("DENY"),
+			CreateImpalaDataSource:                           types.CapabilityState("DENY"),
+			UpdateImpalaDataSource:                           types.CapabilityState("DENY"),
+			ShareImpalaDataSource:                            types.CapabilityState("DENY"),
+			TeradataDataSource:                               types.CapabilityState("DENY"),
+			CreateTeradataDataSource:                         types.CapabilityState("DENY"),
+			UpdateTeradataDataSource:                         types.CapabilityState("DENY"),
+			ShareTeradataDataSource:                          types.CapabilityState("DENY"),
+			PrestoDataSource:                                 types.CapabilityState("DENY"),
+			CreatePrestoDataSource:                           types.CapabilityState("DENY"),
+			UpdatePrestoDataSource:                           types.CapabilityState("DENY"),
+			SharePrestoDataSource:                            types.CapabilityState("DENY"),
+			SparkDataSource:                                  types.CapabilityState("DENY"),
+			CreateSparkDataSource:                            types.CapabilityState("DENY"),
+			UpdateSparkDataSource:                            types.CapabilityState("DENY"),
+			ShareSparkDataSource:                             types.CapabilityState("DENY"),
+			ExasolDataSource:                                 types.CapabilityState("DENY"),
+			CreateExasolDataSource:                           types.CapabilityState("DENY"),
+			UpdateExasolDataSource:                           types.CapabilityState("DENY"),
+			ShareExasolDataSource:                            types.CapabilityState("DENY"),
+			Db2DataSource:                                    types.CapabilityState("DENY"),
+			CreateDb2DataSource:                              types.CapabilityState("DENY"),
+			UpdateDb2DataSource:                              types.CapabilityState("DENY"),
+			ShareDb2DataSource:                               types.CapabilityState("DENY"),
+			SapHanaDataSource:                                types.CapabilityState("DENY"),
+			CreateSapHanaDataSource:                          types.CapabilityState("DENY"),
+			UpdateSapHanaDataSource:                          types.CapabilityState("DENY"),
+			ShareSapHanaDataSource:                           types.CapabilityState("DENY"),
+			DenodoDataSource:                                 types.CapabilityState("DENY"),
+			CreateDenodoDataSource:                           types.CapabilityState("DENY"),
+			UpdateDenodoDataSource:                           types.CapabilityState("DENY"),
+			ShareDenodoDataSource:                            types.CapabilityState("DENY"),
+			DremioDataSource:                                 types.CapabilityState("DENY"),
+			CreateDremioDataSource:                           types.CapabilityState("DENY"),
+			UpdateDremioDataSource:                           types.CapabilityState("DENY"),
+			ShareDremioDataSource:                            types.CapabilityState("DENY"),
+			SalesforceDataSource:                             types.CapabilityState("DENY"),
+			CreateSalesforceDataSource:                       types.CapabilityState("DENY"),
+			UpdateSalesforceDataSource:                       types.CapabilityState("DENY"),
+			ShareSalesforceDataSource:                        types.CapabilityState("DENY"),
+			RadiantDataSource:                                types.CapabilityState("DENY"),
+			CreateRadiantDataSource:                          types.CapabilityState("DENY"),
+			UpdateRadiantDataSource:                          types.CapabilityState("DENY"),
+			ShareRadiantDataSource:                           types.CapabilityState("DENY"),
+			PayPalDataSource:                                 types.CapabilityState("DENY"),
+			CreatePayPalDataSource:                           types.CapabilityState("DENY"),
+			UpdatePayPalDataSource:                           types.CapabilityState("DENY"),
+			SharePayPalDataSource:                            types.CapabilityState("DENY"),
+			SquareDataSource:                                 types.CapabilityState("DENY"),
+			CreateSquareDataSource:                           types.CapabilityState("DENY"),
+			UpdateSquareDataSource:                           types.CapabilityState("DENY"),
+			ShareSquareDataSource:                            types.CapabilityState("DENY"),
+			GitHubDataSource:                                 types.CapabilityState("DENY"),
+			CreateGitHubDataSource:                           types.CapabilityState("DENY"),
+			UpdateGitHubDataSource:                           types.CapabilityState("DENY"),
+			ShareGitHubDataSource:                            types.CapabilityState("DENY"),
+			TwitterDataSource:                                types.CapabilityState("DENY"),
+			CreateTwitterDataSource:                          types.CapabilityState("DENY"),
+			UpdateTwitterDataSource:                          types.CapabilityState("DENY"),
+			ShareTwitterDataSource:                           types.CapabilityState("DENY"),
+			JiraDataSource:                                   types.CapabilityState("DENY"),
+			CreateJiraDataSource:                             types.CapabilityState("DENY"),
+			UpdateJiraDataSource:                             types.CapabilityState("DENY"),
+			ShareJiraDataSource:                              types.CapabilityState("DENY"),
+			ServiceNowDataSource:                             types.CapabilityState("DENY"),
+			CreateServiceNowDataSource:                       types.CapabilityState("DENY"),
+			UpdateServiceNowDataSource:                       types.CapabilityState("DENY"),
+			ShareServiceNowDataSource:                        types.CapabilityState("DENY"),
+			AdobeAnalyticsDataSource:                         types.CapabilityState("DENY"),
+			CreateAdobeAnalyticsDataSource:                   types.CapabilityState("DENY"),
+			UpdateAdobeAnalyticsDataSource:                   types.CapabilityState("DENY"),
+			ShareAdobeAnalyticsDataSource:                    types.CapabilityState("DENY"),
+			GoogleAnalyticsDataSource:                        types.CapabilityState("DENY"),
+			CreateGoogleAnalyticsDataSource:                  types.CapabilityState("DENY"),
+			UpdateGoogleAnalyticsDataSource:                  types.CapabilityState("DENY"),
+			ShareGoogleAnalyticsDataSource:                   types.CapabilityState("DENY"),
+			GoogleSheetsDataSource:                           types.CapabilityState("DENY"),
+			CreateGoogleSheetsDataSource:                     types.CapabilityState("DENY"),
+			UpdateGoogleSheetsDataSource:                     types.CapabilityState("DENY"),
+			ShareGoogleSheetsDataSource:                      types.CapabilityState("DENY"),
+			DocumentDbDataSource:                             types.CapabilityState("DENY"),
+			CreateDocumentDbDataSource:                       types.CapabilityState("DENY"),
+			UpdateDocumentDbDataSource:                       types.CapabilityState("DENY"),
+			ShareDocumentDbDataSource:                        types.CapabilityState("DENY"),
+			MongoDbDataSource:                                types.CapabilityState("DENY"),
+			CreateMongoDbDataSource:                          types.CapabilityState("DENY"),
+			UpdateMongoDbDataSource:                          types.CapabilityState("DENY"),
+			ShareMongoDbDataSource:                           types.CapabilityState("DENY"),
+			MongoAtlasDataSource:                             types.CapabilityState("DENY"),
+			CreateMongoAtlasDataSource:                       types.CapabilityState("DENY"),
+			UpdateMongoAtlasDataSource:                       types.CapabilityState("DENY"),
+			ShareMongoAtlasDataSource:                        types.CapabilityState("DENY"),
+			DynamoDbDataSource:                               types.CapabilityState("DENY"),
+			CreateDynamoDbDataSource:                         types.CapabilityState("DENY"),
+			UpdateDynamoDbDataSource:                         types.CapabilityState("DENY"),
+			ShareDynamoDbDataSource:                          types.CapabilityState("DENY"),
+			RemoteManagedBrowserAutomation:                   types.CapabilityState("DENY"),
+			BrowserAutomation:                                types.CapabilityState("DENY"),
+			EngramBuilder:                                    types.CapabilityState("DENY"),
+			KnowledgeMemory:                                  types.CapabilityState("DENY"),
+			CreateAndUpdateBrandKit:                          types.CapabilityState("DENY"),
+			CodeExecution:                                    types.CapabilityState("DENY"),
+			ShareFlows:                                       types.CapabilityState("DENY"),
+			ShareFlowsWithNamespace:                          types.CapabilityState("DENY"),
+			ImageGeneration:                                  types.CapabilityState("DENY"),
+			TaskManagement:                                   types.CapabilityState("DENY"),
+			QuickDesktop:                                     types.CapabilityState("DENY"),
+			ChatNotifications:                                types.CapabilityState("DENY"),
+			Skill:                                            types.CapabilityState("DENY"),
+			ShareSkill:                                       types.CapabilityState("DENY"),
+			ShareSkillWithNamespace:                          types.CapabilityState("DENY"),
+			Plugin:                                           types.CapabilityState("DENY"),
+			SharePlugin:                                      types.CapabilityState("DENY"),
+			UseSmartApprovals:                                types.CapabilityState("DENY"),
+			UseVoiceMode:                                     types.CapabilityState("DENY"),
+			ManageTriggers:                                   types.CapabilityState("DENY"),
+			Briefing:                                         types.CapabilityState("DENY"),
+			ACPAgents:                                        types.CapabilityState("DENY"),
+			SetSkillDefaultInstall:                           types.CapabilityState("DENY"),
+			SetSkillDefaultInstallForNamespace:               types.CapabilityState("DENY"),
+			SetChatAgentDefaultInstall:                       types.CapabilityState("DENY"),
 		},
 		Governance: &types.Governance{
 			DefaultCategoryEffects: map[string]types.DefaultCategoryEffect{
@@ -41254,6 +45809,189 @@ func TestUpdateRequestSnapshot_CreateDashboard(t *testing.T) {
 									},
 								},
 							},
+							HierarchyList: &types.HierarchyFilterListControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterListControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+									SearchOptions: &types.HierarchyFilterListControlSearchOptions{
+										Visibility: types.Visibility("HIDDEN"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
+							HierarchyDropdown: &types.HierarchyFilterDropDownControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterDropDownControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
 						},
 						{
 							DateTimePicker: &types.FilterDateTimePickerControl{
@@ -41696,6 +46434,189 @@ func TestUpdateRequestSnapshot_CreateDashboard(t *testing.T) {
 											},
 										},
 									},
+								},
+							},
+							HierarchyList: &types.HierarchyFilterListControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterListControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+									SearchOptions: &types.HierarchyFilterListControlSearchOptions{
+										Visibility: types.Visibility("HIDDEN"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
+							HierarchyDropdown: &types.HierarchyFilterDropDownControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterDropDownControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
 								},
 							},
 						},
@@ -42873,6 +47794,22 @@ func TestUpdateRequestSnapshot_CreateDataSet(t *testing.T) {
 				},
 			},
 		},
+		UnmaterializedCalculatedColumns: []types.UnmaterializedCalculatedColumn{
+			{
+				ColumnId:   ptr.String("__ColumnId__"),
+				ColumnName: ptr.String("__ColumnName__"),
+				Expression: ptr.String("__Expression__"),
+				Type:       types.ColumnDataType("STRING"),
+				SubType:    types.ColumnDataSubType("FLOAT"),
+			},
+			{
+				ColumnId:   ptr.String("__ColumnId__"),
+				ColumnName: ptr.String("__ColumnName__"),
+				Expression: ptr.String("__Expression__"),
+				Type:       types.ColumnDataType("STRING"),
+				SubType:    types.ColumnDataSubType("FLOAT"),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -42940,6 +47877,19 @@ func TestUpdateRequestSnapshot_CreateDataSource(t *testing.T) {
 				ClientId:     ptr.String("__ClientId__"),
 				ClientSecret: ptr.String("__ClientSecret__"),
 				Username:     ptr.String("__Username__"),
+			},
+			ServiceAccountCredentials: &types.ServiceAccountCredentials{
+				AdminAccountEmail:        ptr.String("__AdminAccountEmail__"),
+				ServiceAccountPrivateKey: ptr.String("__ServiceAccountPrivateKey__"),
+				ClientEmail:              ptr.String("__ClientEmail__"),
+			},
+			SharePointClientCredentials: &types.SharePointClientCredentials{
+				KmsKeyArn:      ptr.String("__KmsKeyArn__"),
+				CertThumbprint: ptr.String("__CertThumbprint__"),
+			},
+			OneDriveClientCredentials: &types.OneDriveClientCredentials{
+				KmsKeyArn:      ptr.String("__KmsKeyArn__"),
+				CertThumbprint: ptr.String("__CertThumbprint__"),
 			},
 		},
 		Permissions: []types.ResourcePermission{
@@ -43296,6 +48246,49 @@ func TestUpdateRequestSnapshot_CreateIAMPolicyAssignment(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_CreateInboundConnector(t *testing.T) {
+	input := &CreateInboundConnectorInput{
+		AwsAccountId:       ptr.String("__AwsAccountId__"),
+		InboundConnectorId: ptr.String("__InboundConnectorId__"),
+		Name:               ptr.String("__Name__"),
+		Description:        ptr.String("__Description__"),
+		InboundConnectorConfiguration: &types.InboundConnectorConfig{
+			InboundConnectorType: types.InboundConnectorType("QUICK_DESKTOP"),
+		},
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateInboundConnector(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateInboundConnector"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_CreateIngestion(t *testing.T) {
 	input := &CreateIngestionInput{
 		DataSetId:     ptr.String("__DataSetId__"),
@@ -43400,6 +48393,44 @@ func TestUpdateRequestSnapshot_CreateKnowledgeBase(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateKnowledgeBase"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateKnowledgeBaseRefreshSchedule(t *testing.T) {
+	input := &CreateKnowledgeBaseRefreshScheduleInput{
+		AwsAccountId:    ptr.String("__AwsAccountId__"),
+		KnowledgeBaseId: ptr.String("__KnowledgeBaseId__"),
+		ScheduleId:      ptr.String("__ScheduleId__"),
+		ScheduleFrequency: &types.KnowledgeBaseRefreshFrequency{
+			Interval: types.KbRefreshInterval("DAILY"),
+			RefreshOnDay: &types.KnowledgeBaseScheduleRefreshOnEntity{
+				DayOfWeek:  types.KbDayOfWeek("SUNDAY"),
+				DayOfMonth: ptr.String("__DayOfMonth__"),
+			},
+		},
+		StartTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		State:     types.ScheduleState("ENABLED"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateKnowledgeBaseRefreshSchedule(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateKnowledgeBaseRefreshSchedule"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -45098,6 +50129,189 @@ func TestUpdateRequestSnapshot_CreateTemplate(t *testing.T) {
 									},
 								},
 							},
+							HierarchyList: &types.HierarchyFilterListControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterListControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+									SearchOptions: &types.HierarchyFilterListControlSearchOptions{
+										Visibility: types.Visibility("HIDDEN"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
+							HierarchyDropdown: &types.HierarchyFilterDropDownControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterDropDownControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
 						},
 						{
 							DateTimePicker: &types.FilterDateTimePickerControl{
@@ -45540,6 +50754,189 @@ func TestUpdateRequestSnapshot_CreateTemplate(t *testing.T) {
 											},
 										},
 									},
+								},
+							},
+							HierarchyList: &types.HierarchyFilterListControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterListControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+									SearchOptions: &types.HierarchyFilterListControlSearchOptions{
+										Visibility: types.Visibility("HIDDEN"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
+							HierarchyDropdown: &types.HierarchyFilterDropDownControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterDropDownControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
 								},
 							},
 						},
@@ -47499,6 +52896,64 @@ func TestUpdateRequestSnapshot_CreateVPCConnection(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DeleteAccessControlApplication(t *testing.T) {
+	input := &DeleteAccessControlApplicationInput{
+		AwsAccountId:      ptr.String("__AwsAccountId__"),
+		ApplicationId:     ptr.String("__ApplicationId__"),
+		IdcApplicationArn: ptr.String("__IdcApplicationArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteAccessControlApplication(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteAccessControlApplication"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteAccessControlApplicationSecret(t *testing.T) {
+	input := &DeleteAccessControlApplicationSecretInput{
+		AwsAccountId:   ptr.String("__AwsAccountId__"),
+		ApplicationId:  ptr.String("__ApplicationId__"),
+		ClientSecretId: ptr.String("__ClientSecretId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteAccessControlApplicationSecret(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteAccessControlApplicationSecret"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DeleteAccountCustomization(t *testing.T) {
 	input := &DeleteAccountCustomizationInput{
 		AwsAccountId: ptr.String("__AwsAccountId__"),
@@ -48176,6 +53631,34 @@ func TestUpdateRequestSnapshot_DeleteIdentityPropagationConfig(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DeleteInboundConnector(t *testing.T) {
+	input := &DeleteInboundConnectorInput{
+		AwsAccountId:       ptr.String("__AwsAccountId__"),
+		InboundConnectorId: ptr.String("__InboundConnectorId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteInboundConnector(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteInboundConnector"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DeleteKnowledgeBase(t *testing.T) {
 	input := &DeleteKnowledgeBaseInput{
 		AwsAccountId:    ptr.String("__AwsAccountId__"),
@@ -48200,6 +53683,35 @@ func TestUpdateRequestSnapshot_DeleteKnowledgeBase(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteKnowledgeBase"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteKnowledgeBaseRefreshSchedule(t *testing.T) {
+	input := &DeleteKnowledgeBaseRefreshScheduleInput{
+		AwsAccountId:    ptr.String("__AwsAccountId__"),
+		KnowledgeBaseId: ptr.String("__KnowledgeBaseId__"),
+		ScheduleId:      ptr.String("__ScheduleId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteKnowledgeBaseRefreshSchedule(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteKnowledgeBaseRefreshSchedule"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -48284,6 +53796,36 @@ func TestUpdateRequestSnapshot_DeleteOAuthClientApplication(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteOAuthClientApplication"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeletePolicyAssignment(t *testing.T) {
+	input := &DeletePolicyAssignmentInput{
+		AccountId:    ptr.String("__AccountId__"),
+		PolicyArn:    ptr.String("__PolicyArn__"),
+		PrincipalArn: ptr.String("__PrincipalArn__"),
+		Revision:     ptr.Int64(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeletePolicyAssignment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeletePolicyAssignment"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -48716,6 +54258,34 @@ func TestUpdateRequestSnapshot_DeleteVPCConnection(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteVPCConnection"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeAccessControlApplication(t *testing.T) {
+	input := &DescribeAccessControlApplicationInput{
+		AwsAccountId:  ptr.String("__AwsAccountId__"),
+		ApplicationId: ptr.String("__ApplicationId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeAccessControlApplication(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeAccessControlApplication"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -49885,6 +55455,34 @@ func TestUpdateRequestSnapshot_DescribeIAMPolicyAssignment(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DescribeInboundConnector(t *testing.T) {
+	input := &DescribeInboundConnectorInput{
+		AwsAccountId:       ptr.String("__AwsAccountId__"),
+		InboundConnectorId: ptr.String("__InboundConnectorId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeInboundConnector(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeInboundConnector"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DescribeIngestion(t *testing.T) {
 	input := &DescribeIngestionInput{
 		AwsAccountId: ptr.String("__AwsAccountId__"),
@@ -50021,6 +55619,35 @@ func TestUpdateRequestSnapshot_DescribeKnowledgeBasePermissions(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeKnowledgeBasePermissions"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeKnowledgeBaseRefreshSchedule(t *testing.T) {
+	input := &DescribeKnowledgeBaseRefreshScheduleInput{
+		AwsAccountId:    ptr.String("__AwsAccountId__"),
+		KnowledgeBaseId: ptr.String("__KnowledgeBaseId__"),
+		ScheduleId:      ptr.String("__ScheduleId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeKnowledgeBaseRefreshSchedule(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeKnowledgeBaseRefreshSchedule"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -50188,6 +55815,33 @@ func TestUpdateRequestSnapshot_DescribeRefreshSchedule(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeRefreshSchedule"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeResourcePermissions(t *testing.T) {
+	input := &DescribeResourcePermissionsInput{
+		AwsAccountId: ptr.String("__AwsAccountId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeResourcePermissions(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeResourcePermissions"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -51176,6 +56830,35 @@ func TestUpdateRequestSnapshot_GetIdentityContext(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_GetPolicyAssignment(t *testing.T) {
+	input := &GetPolicyAssignmentInput{
+		AccountId:    ptr.String("__AccountId__"),
+		PolicyType:   types.PolicyType("LIMITS_PROFILE"),
+		PrincipalArn: ptr.String("__PrincipalArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetPolicyAssignment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetPolicyAssignment"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_GetSessionEmbedUrl(t *testing.T) {
 	input := &GetSessionEmbedUrlInput{
 		AwsAccountId:             ptr.String("__AwsAccountId__"),
@@ -51202,6 +56885,36 @@ func TestUpdateRequestSnapshot_GetSessionEmbedUrl(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetSessionEmbedUrl"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListAccessControlApplications(t *testing.T) {
+	input := &ListAccessControlApplicationsInput{
+		AwsAccountId: ptr.String("__AwsAccountId__"),
+		Namespace:    ptr.String("__Namespace__"),
+		MaxResults:   ptr.Int32(1),
+		NextToken:    ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListAccessControlApplications(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListAccessControlApplications"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -51882,6 +57595,69 @@ func TestUpdateRequestSnapshot_ListIdentityPropagationConfigs(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_ListInboundConnectorApplicationAssociations(t *testing.T) {
+	input := &ListInboundConnectorApplicationAssociationsInput{
+		AwsAccountId:       ptr.String("__AwsAccountId__"),
+		InboundConnectorId: ptr.String("__InboundConnectorId__"),
+		MaxResults:         ptr.Int32(1),
+		NextToken:          ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListInboundConnectorApplicationAssociations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListInboundConnectorApplicationAssociations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListInboundConnectors(t *testing.T) {
+	input := &ListInboundConnectorsInput{
+		AwsAccountId: ptr.String("__AwsAccountId__"),
+		MaxResults:   ptr.Int32(1),
+		NextToken:    ptr.String("__NextToken__"),
+		Type: []types.InboundConnectorType{
+			types.InboundConnectorType("QUICK_DESKTOP"),
+			types.InboundConnectorType("QUICK_DESKTOP"),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListInboundConnectors(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListInboundConnectors"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ListIngestions(t *testing.T) {
 	input := &ListIngestionsInput{
 		DataSetId:    ptr.String("__DataSetId__"),
@@ -51908,6 +57684,36 @@ func TestUpdateRequestSnapshot_ListIngestions(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListIngestions"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListKnowledgeBaseRefreshSchedules(t *testing.T) {
+	input := &ListKnowledgeBaseRefreshSchedulesInput{
+		AwsAccountId:    ptr.String("__AwsAccountId__"),
+		KnowledgeBaseId: ptr.String("__KnowledgeBaseId__"),
+		NextToken:       ptr.String("__NextToken__"),
+		MaxResults:      ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListKnowledgeBaseRefreshSchedules(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListKnowledgeBaseRefreshSchedules"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -52025,6 +57831,37 @@ func TestUpdateRequestSnapshot_ListOAuthClientApplications(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListOAuthClientApplications"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListPrincipalsForPolicy(t *testing.T) {
+	input := &ListPrincipalsForPolicyInput{
+		AccountId:     ptr.String("__AccountId__"),
+		PolicyArn:     ptr.String("__PolicyArn__"),
+		PrincipalType: types.PrincipalType("USER"),
+		MaxResults:    ptr.Int32(1),
+		NextToken:     ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListPrincipalsForPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListPrincipalsForPolicy"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -52700,6 +58537,37 @@ func TestUpdateRequestSnapshot_PutDataSetRefreshProperties(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutDataSetRefreshProperties"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_PutPolicyAssignment(t *testing.T) {
+	input := &PutPolicyAssignmentInput{
+		AccountId:         ptr.String("__AccountId__"),
+		PolicyArn:         ptr.String("__PolicyArn__"),
+		PrincipalArn:      ptr.String("__PrincipalArn__"),
+		ExistingPolicyArn: ptr.String("__ExistingPolicyArn__"),
+		Revision:          ptr.Int64(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutPolicyAssignment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutPolicyAssignment"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -54683,6 +60551,96 @@ func TestUpdateRequestSnapshot_UntagResource(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_UpdateAccessControlApplication(t *testing.T) {
+	input := &UpdateAccessControlApplicationInput{
+		AwsAccountId:  ptr.String("__AwsAccountId__"),
+		ApplicationId: ptr.String("__ApplicationId__"),
+		Name:          ptr.String("__Name__"),
+		Description:   ptr.String("__Description__"),
+		IdpAuthorizingConfiguration: &types.IdpAuthorizingConfigUpdateInput{
+			IdpAuthorizingType: types.IdpAuthorizingType("EXTERNAL_IDP_PUBLIC_AUTH_CODE"),
+			IdpAuthorizingConfigurationDetailInput: &types.IdpAuthorizingConfigurationDetailUpdateInputMemberExternalIdpPublicAuthCode{
+				Value: types.ExternalIdpPublicAuthCodeAuthorizingConfig{
+					ClientId:  ptr.String("__ClientId__"),
+					IssuerUrl: ptr.String("__IssuerUrl__"),
+				},
+			},
+			IdcTrustedTokenIssuerConfiguration: &types.IdcTrustedTokenIssuerConfig{
+				IdcTrustedTokenIssuerArn: ptr.String("__IdcTrustedTokenIssuerArn__"),
+			},
+		},
+		QuickAuthenticationConfiguration: &types.QuickAuthenticationConfigInput{
+			QuickAuthenticationType: types.QuickAuthenticationType("QUICK_MANAGED_PUBLIC_AUTH_CODE"),
+			QuickAuthenticationConfigurationDetailInput: &types.QuickAuthenticationConfigurationDetailInputMemberQuickManagedPublicAuthCode{
+				Value: types.QuickManagedAuthCodeQuickAuthenticationConfigInput{
+					RedirectUris: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+		},
+		Status: types.AccessControlApplicationStatus("ENABLED"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateAccessControlApplication(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateAccessControlApplication"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateAccessControlApplicationSecret(t *testing.T) {
+	input := &UpdateAccessControlApplicationSecretInput{
+		AwsAccountId:   ptr.String("__AwsAccountId__"),
+		ApplicationId:  ptr.String("__ApplicationId__"),
+		ClientSecretId: ptr.String("__ClientSecretId__"),
+		UpdateRegionalSecretManagerArns: map[string]string{
+			"key0": "__Value__",
+		},
+		RemoveRegionalSecretManagerArns: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateAccessControlApplicationSecret(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateAccessControlApplicationSecret"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_UpdateAccountCustomization(t *testing.T) {
 	input := &UpdateAccountCustomizationInput{
 		AwsAccountId: ptr.String("__AwsAccountId__"),
@@ -56357,6 +62315,189 @@ func TestUpdateRequestSnapshot_UpdateAnalysis(t *testing.T) {
 									},
 								},
 							},
+							HierarchyList: &types.HierarchyFilterListControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterListControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+									SearchOptions: &types.HierarchyFilterListControlSearchOptions{
+										Visibility: types.Visibility("HIDDEN"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
+							HierarchyDropdown: &types.HierarchyFilterDropDownControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterDropDownControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
 						},
 						{
 							DateTimePicker: &types.FilterDateTimePickerControl{
@@ -56799,6 +62940,189 @@ func TestUpdateRequestSnapshot_UpdateAnalysis(t *testing.T) {
 											},
 										},
 									},
+								},
+							},
+							HierarchyList: &types.HierarchyFilterListControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterListControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+									SearchOptions: &types.HierarchyFilterListControlSearchOptions{
+										Visibility: types.Visibility("HIDDEN"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
+							HierarchyDropdown: &types.HierarchyFilterDropDownControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterDropDownControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
 								},
 							},
 						},
@@ -57345,397 +63669,665 @@ func TestUpdateRequestSnapshot_UpdateCustomPermissions(t *testing.T) {
 		AwsAccountId:          ptr.String("__AwsAccountId__"),
 		CustomPermissionsName: ptr.String("__CustomPermissionsName__"),
 		Capabilities: &types.Capabilities{
-			ExportToCsv:                                types.CapabilityState("DENY"),
-			ExportToExcel:                              types.CapabilityState("DENY"),
-			ExportToPdf:                                types.CapabilityState("DENY"),
-			PrintReports:                               types.CapabilityState("DENY"),
-			CreateAndUpdateThemes:                      types.CapabilityState("DENY"),
-			AddOrRunAnomalyDetectionForAnalyses:        types.CapabilityState("DENY"),
-			ShareAnalyses:                              types.CapabilityState("DENY"),
-			CreateAndUpdateDatasets:                    types.CapabilityState("DENY"),
-			ShareDatasets:                              types.CapabilityState("DENY"),
-			SubscribeDashboardEmailReports:             types.CapabilityState("DENY"),
-			CreateAndUpdateDashboardEmailReports:       types.CapabilityState("DENY"),
-			ShareDashboards:                            types.CapabilityState("DENY"),
-			CreateAndUpdateThresholdAlerts:             types.CapabilityState("DENY"),
-			RenameSharedFolders:                        types.CapabilityState("DENY"),
-			CreateSharedFolders:                        types.CapabilityState("DENY"),
-			CreateAndUpdateDataSources:                 types.CapabilityState("DENY"),
-			ShareDataSources:                           types.CapabilityState("DENY"),
-			ViewAccountSPICECapacity:                   types.CapabilityState("DENY"),
-			CreateSPICEDataset:                         types.CapabilityState("DENY"),
-			ExportToPdfInScheduledReports:              types.CapabilityState("DENY"),
-			ExportToCsvInScheduledReports:              types.CapabilityState("DENY"),
-			ExportToExcelInScheduledReports:            types.CapabilityState("DENY"),
-			IncludeContentInScheduledReportsEmail:      types.CapabilityState("DENY"),
-			Dashboard:                                  types.CapabilityState("DENY"),
-			Analysis:                                   types.CapabilityState("DENY"),
-			Automate:                                   types.CapabilityState("DENY"),
-			Flow:                                       types.CapabilityState("DENY"),
-			Apps:                                       types.CapabilityState("DENY"),
-			CreateAndUpdateApps:                        types.CapabilityState("DENY"),
-			ShareApps:                                  types.CapabilityState("DENY"),
-			InvokeAppsAIInference:                      types.CapabilityState("DENY"),
-			AccessAppsNativeDataStore:                  types.CapabilityState("DENY"),
-			PublishWithoutApproval:                     types.CapabilityState("DENY"),
-			UseBedrockModels:                           types.CapabilityState("DENY"),
-			PerformFlowUiTask:                          types.CapabilityState("DENY"),
-			ApproveFlowShareRequests:                   types.CapabilityState("DENY"),
-			UseAgentWebSearch:                          types.CapabilityState("DENY"),
-			KnowledgeBase:                              types.CapabilityState("DENY"),
-			CreateAndUpdateKnowledgeBases:              types.CapabilityState("DENY"),
-			ShareKnowledgeBases:                        types.CapabilityState("DENY"),
-			SharePointKnowledgeBase:                    types.CapabilityState("DENY"),
-			CreateAndUpdateSharePointKnowledgeBase:     types.CapabilityState("DENY"),
-			ShareSharePointKnowledgeBase:               types.CapabilityState("DENY"),
-			UseSharePointKnowledgeBase:                 types.CapabilityState("DENY"),
-			GoogleDriveKnowledgeBase:                   types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleDriveKnowledgeBase:    types.CapabilityState("DENY"),
-			ShareGoogleDriveKnowledgeBase:              types.CapabilityState("DENY"),
-			UseGoogleDriveKnowledgeBase:                types.CapabilityState("DENY"),
-			WebCrawlerKnowledgeBase:                    types.CapabilityState("DENY"),
-			CreateAndUpdateWebCrawlerKnowledgeBase:     types.CapabilityState("DENY"),
-			ShareWebCrawlerKnowledgeBase:               types.CapabilityState("DENY"),
-			UseWebCrawlerKnowledgeBase:                 types.CapabilityState("DENY"),
-			S3KnowledgeBase:                            types.CapabilityState("DENY"),
-			CreateAndUpdateS3KnowledgeBase:             types.CapabilityState("DENY"),
-			ShareS3KnowledgeBase:                       types.CapabilityState("DENY"),
-			UseS3KnowledgeBase:                         types.CapabilityState("DENY"),
-			ConfluenceKnowledgeBase:                    types.CapabilityState("DENY"),
-			CreateAndUpdateConfluenceKnowledgeBase:     types.CapabilityState("DENY"),
-			ShareConfluenceKnowledgeBase:               types.CapabilityState("DENY"),
-			UseConfluenceKnowledgeBase:                 types.CapabilityState("DENY"),
-			OneDriveKnowledgeBase:                      types.CapabilityState("DENY"),
-			CreateAndUpdateOneDriveKnowledgeBase:       types.CapabilityState("DENY"),
-			ShareOneDriveKnowledgeBase:                 types.CapabilityState("DENY"),
-			UseOneDriveKnowledgeBase:                   types.CapabilityState("DENY"),
-			QBusinessKnowledgeBase:                     types.CapabilityState("DENY"),
-			CreateAndUpdateQBusinessKnowledgeBase:      types.CapabilityState("DENY"),
-			ShareQBusinessKnowledgeBase:                types.CapabilityState("DENY"),
-			UseQBusinessKnowledgeBase:                  types.CapabilityState("DENY"),
-			BedrockManagedKnowledgeBase:                types.CapabilityState("DENY"),
-			CreateAndUpdateBedrockManagedKnowledgeBase: types.CapabilityState("DENY"),
-			ShareBedrockManagedKnowledgeBase:           types.CapabilityState("DENY"),
-			UseBedrockManagedKnowledgeBase:             types.CapabilityState("DENY"),
-			BoxKnowledgeBase:                           types.CapabilityState("DENY"),
-			CreateAndUpdateBoxKnowledgeBase:            types.CapabilityState("DENY"),
-			ShareBoxKnowledgeBase:                      types.CapabilityState("DENY"),
-			UseBoxKnowledgeBase:                        types.CapabilityState("DENY"),
-			IDCKnowledgeBase:                           types.CapabilityState("DENY"),
-			CreateAndUpdateIDCKnowledgeBase:            types.CapabilityState("DENY"),
-			ShareIDCKnowledgeBase:                      types.CapabilityState("DENY"),
-			UseIDCKnowledgeBase:                        types.CapabilityState("DENY"),
-			Action:                                     types.CapabilityState("DENY"),
-			GenericHTTPAction:                          types.CapabilityState("DENY"),
-			CreateAndUpdateGenericHTTPAction:           types.CapabilityState("DENY"),
-			ShareGenericHTTPAction:                     types.CapabilityState("DENY"),
-			UseGenericHTTPAction:                       types.CapabilityState("DENY"),
-			AsanaAction:                                types.CapabilityState("DENY"),
-			CreateAndUpdateAsanaAction:                 types.CapabilityState("DENY"),
-			ShareAsanaAction:                           types.CapabilityState("DENY"),
-			UseAsanaAction:                             types.CapabilityState("DENY"),
-			SlackAction:                                types.CapabilityState("DENY"),
-			CreateAndUpdateSlackAction:                 types.CapabilityState("DENY"),
-			ShareSlackAction:                           types.CapabilityState("DENY"),
-			UseSlackAction:                             types.CapabilityState("DENY"),
-			ServiceNowAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateServiceNowAction:            types.CapabilityState("DENY"),
-			ShareServiceNowAction:                      types.CapabilityState("DENY"),
-			UseServiceNowAction:                        types.CapabilityState("DENY"),
-			SalesforceAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateSalesforceAction:            types.CapabilityState("DENY"),
-			ShareSalesforceAction:                      types.CapabilityState("DENY"),
-			UseSalesforceAction:                        types.CapabilityState("DENY"),
-			MSExchangeAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateMSExchangeAction:            types.CapabilityState("DENY"),
-			ShareMSExchangeAction:                      types.CapabilityState("DENY"),
-			UseMSExchangeAction:                        types.CapabilityState("DENY"),
-			PagerDutyAction:                            types.CapabilityState("DENY"),
-			CreateAndUpdatePagerDutyAction:             types.CapabilityState("DENY"),
-			SharePagerDutyAction:                       types.CapabilityState("DENY"),
-			UsePagerDutyAction:                         types.CapabilityState("DENY"),
-			JiraAction:                                 types.CapabilityState("DENY"),
-			CreateAndUpdateJiraAction:                  types.CapabilityState("DENY"),
-			ShareJiraAction:                            types.CapabilityState("DENY"),
-			UseJiraAction:                              types.CapabilityState("DENY"),
-			ConfluenceAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateConfluenceAction:            types.CapabilityState("DENY"),
-			ShareConfluenceAction:                      types.CapabilityState("DENY"),
-			UseConfluenceAction:                        types.CapabilityState("DENY"),
-			OneDriveAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateOneDriveAction:              types.CapabilityState("DENY"),
-			ShareOneDriveAction:                        types.CapabilityState("DENY"),
-			UseOneDriveAction:                          types.CapabilityState("DENY"),
-			SharePointAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateSharePointAction:            types.CapabilityState("DENY"),
-			ShareSharePointAction:                      types.CapabilityState("DENY"),
-			UseSharePointAction:                        types.CapabilityState("DENY"),
-			MSTeamsAction:                              types.CapabilityState("DENY"),
-			CreateAndUpdateMSTeamsAction:               types.CapabilityState("DENY"),
-			ShareMSTeamsAction:                         types.CapabilityState("DENY"),
-			UseMSTeamsAction:                           types.CapabilityState("DENY"),
-			GoogleCalendarAction:                       types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleCalendarAction:        types.CapabilityState("DENY"),
-			ShareGoogleCalendarAction:                  types.CapabilityState("DENY"),
-			UseGoogleCalendarAction:                    types.CapabilityState("DENY"),
-			ZendeskAction:                              types.CapabilityState("DENY"),
-			CreateAndUpdateZendeskAction:               types.CapabilityState("DENY"),
-			ShareZendeskAction:                         types.CapabilityState("DENY"),
-			UseZendeskAction:                           types.CapabilityState("DENY"),
-			SmartsheetAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateSmartsheetAction:            types.CapabilityState("DENY"),
-			ShareSmartsheetAction:                      types.CapabilityState("DENY"),
-			UseSmartsheetAction:                        types.CapabilityState("DENY"),
-			SAPBusinessPartnerAction:                   types.CapabilityState("DENY"),
-			CreateAndUpdateSAPBusinessPartnerAction:    types.CapabilityState("DENY"),
-			ShareSAPBusinessPartnerAction:              types.CapabilityState("DENY"),
-			UseSAPBusinessPartnerAction:                types.CapabilityState("DENY"),
-			SAPProductMasterDataAction:                 types.CapabilityState("DENY"),
-			CreateAndUpdateSAPProductMasterDataAction:  types.CapabilityState("DENY"),
-			ShareSAPProductMasterDataAction:            types.CapabilityState("DENY"),
-			UseSAPProductMasterDataAction:              types.CapabilityState("DENY"),
-			SAPPhysicalInventoryAction:                 types.CapabilityState("DENY"),
-			CreateAndUpdateSAPPhysicalInventoryAction:  types.CapabilityState("DENY"),
-			ShareSAPPhysicalInventoryAction:            types.CapabilityState("DENY"),
-			UseSAPPhysicalInventoryAction:              types.CapabilityState("DENY"),
-			SAPBillOfMaterialAction:                    types.CapabilityState("DENY"),
-			CreateAndUpdateSAPBillOfMaterialAction:     types.CapabilityState("DENY"),
-			ShareSAPBillOfMaterialAction:               types.CapabilityState("DENY"),
-			UseSAPBillOfMaterialAction:                 types.CapabilityState("DENY"),
-			SAPMaterialStockAction:                     types.CapabilityState("DENY"),
-			CreateAndUpdateSAPMaterialStockAction:      types.CapabilityState("DENY"),
-			ShareSAPMaterialStockAction:                types.CapabilityState("DENY"),
-			UseSAPMaterialStockAction:                  types.CapabilityState("DENY"),
-			FactSetAction:                              types.CapabilityState("DENY"),
-			CreateAndUpdateFactSetAction:               types.CapabilityState("DENY"),
-			ShareFactSetAction:                         types.CapabilityState("DENY"),
-			UseFactSetAction:                           types.CapabilityState("DENY"),
-			AmazonSThreeAction:                         types.CapabilityState("DENY"),
-			CreateAndUpdateAmazonSThreeAction:          types.CapabilityState("DENY"),
-			ShareAmazonSThreeAction:                    types.CapabilityState("DENY"),
-			UseAmazonSThreeAction:                      types.CapabilityState("DENY"),
-			TextractAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateTextractAction:              types.CapabilityState("DENY"),
-			ShareTextractAction:                        types.CapabilityState("DENY"),
-			UseTextractAction:                          types.CapabilityState("DENY"),
-			ComprehendAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateComprehendAction:            types.CapabilityState("DENY"),
-			ShareComprehendAction:                      types.CapabilityState("DENY"),
-			UseComprehendAction:                        types.CapabilityState("DENY"),
-			ComprehendMedicalAction:                    types.CapabilityState("DENY"),
-			CreateAndUpdateComprehendMedicalAction:     types.CapabilityState("DENY"),
-			ShareComprehendMedicalAction:               types.CapabilityState("DENY"),
-			UseComprehendMedicalAction:                 types.CapabilityState("DENY"),
-			AmazonBedrockARSAction:                     types.CapabilityState("DENY"),
-			CreateAndUpdateAmazonBedrockARSAction:      types.CapabilityState("DENY"),
-			ShareAmazonBedrockARSAction:                types.CapabilityState("DENY"),
-			UseAmazonBedrockARSAction:                  types.CapabilityState("DENY"),
-			AmazonBedrockFSAction:                      types.CapabilityState("DENY"),
-			CreateAndUpdateAmazonBedrockFSAction:       types.CapabilityState("DENY"),
-			ShareAmazonBedrockFSAction:                 types.CapabilityState("DENY"),
-			UseAmazonBedrockFSAction:                   types.CapabilityState("DENY"),
-			AmazonBedrockKRSAction:                     types.CapabilityState("DENY"),
-			CreateAndUpdateAmazonBedrockKRSAction:      types.CapabilityState("DENY"),
-			ShareAmazonBedrockKRSAction:                types.CapabilityState("DENY"),
-			UseAmazonBedrockKRSAction:                  types.CapabilityState("DENY"),
-			MCPAction:                                  types.CapabilityState("DENY"),
-			CreateAndUpdateMCPAction:                   types.CapabilityState("DENY"),
-			ShareMCPAction:                             types.CapabilityState("DENY"),
-			UseMCPAction:                               types.CapabilityState("DENY"),
-			OpenAPIAction:                              types.CapabilityState("DENY"),
-			CreateAndUpdateOpenAPIAction:               types.CapabilityState("DENY"),
-			ShareOpenAPIAction:                         types.CapabilityState("DENY"),
-			UseOpenAPIAction:                           types.CapabilityState("DENY"),
-			SandPGMIAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateSandPGMIAction:              types.CapabilityState("DENY"),
-			ShareSandPGMIAction:                        types.CapabilityState("DENY"),
-			UseSandPGMIAction:                          types.CapabilityState("DENY"),
-			SandPGlobalEnergyAction:                    types.CapabilityState("DENY"),
-			CreateAndUpdateSandPGlobalEnergyAction:     types.CapabilityState("DENY"),
-			ShareSandPGlobalEnergyAction:               types.CapabilityState("DENY"),
-			UseSandPGlobalEnergyAction:                 types.CapabilityState("DENY"),
-			BambooHRAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateBambooHRAction:              types.CapabilityState("DENY"),
-			ShareBambooHRAction:                        types.CapabilityState("DENY"),
-			UseBambooHRAction:                          types.CapabilityState("DENY"),
-			BoxAgentAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateBoxAgentAction:              types.CapabilityState("DENY"),
-			ShareBoxAgentAction:                        types.CapabilityState("DENY"),
-			UseBoxAgentAction:                          types.CapabilityState("DENY"),
-			CanvaAgentAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateCanvaAgentAction:            types.CapabilityState("DENY"),
-			ShareCanvaAgentAction:                      types.CapabilityState("DENY"),
-			UseCanvaAgentAction:                        types.CapabilityState("DENY"),
-			GithubAction:                               types.CapabilityState("DENY"),
-			CreateAndUpdateGithubAction:                types.CapabilityState("DENY"),
-			ShareGithubAction:                          types.CapabilityState("DENY"),
-			UseGithubAction:                            types.CapabilityState("DENY"),
-			NotionAction:                               types.CapabilityState("DENY"),
-			CreateAndUpdateNotionAction:                types.CapabilityState("DENY"),
-			ShareNotionAction:                          types.CapabilityState("DENY"),
-			UseNotionAction:                            types.CapabilityState("DENY"),
-			LinearAction:                               types.CapabilityState("DENY"),
-			CreateAndUpdateLinearAction:                types.CapabilityState("DENY"),
-			ShareLinearAction:                          types.CapabilityState("DENY"),
-			UseLinearAction:                            types.CapabilityState("DENY"),
-			HuggingFaceAction:                          types.CapabilityState("DENY"),
-			CreateAndUpdateHuggingFaceAction:           types.CapabilityState("DENY"),
-			ShareHuggingFaceAction:                     types.CapabilityState("DENY"),
-			UseHuggingFaceAction:                       types.CapabilityState("DENY"),
-			MondayAction:                               types.CapabilityState("DENY"),
-			CreateAndUpdateMondayAction:                types.CapabilityState("DENY"),
-			ShareMondayAction:                          types.CapabilityState("DENY"),
-			UseMondayAction:                            types.CapabilityState("DENY"),
-			HubspotAction:                              types.CapabilityState("DENY"),
-			CreateAndUpdateHubspotAction:               types.CapabilityState("DENY"),
-			ShareHubspotAction:                         types.CapabilityState("DENY"),
-			UseHubspotAction:                           types.CapabilityState("DENY"),
-			IntercomAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateIntercomAction:              types.CapabilityState("DENY"),
-			ShareIntercomAction:                        types.CapabilityState("DENY"),
-			UseIntercomAction:                          types.CapabilityState("DENY"),
-			NewRelicAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateNewRelicAction:              types.CapabilityState("DENY"),
-			ShareNewRelicAction:                        types.CapabilityState("DENY"),
-			UseNewRelicAction:                          types.CapabilityState("DENY"),
-			PagerDutyAgentAction:                       types.CapabilityState("DENY"),
-			CreateAndUpdatePagerDutyAgentAction:        types.CapabilityState("DENY"),
-			SharePagerDutyAgentAction:                  types.CapabilityState("DENY"),
-			UsePagerDutyAgentAction:                    types.CapabilityState("DENY"),
-			VisierAgentAction:                          types.CapabilityState("DENY"),
-			CreateAndUpdateVisierAgentAction:           types.CapabilityState("DENY"),
-			ShareVisierAgentAction:                     types.CapabilityState("DENY"),
-			UseVisierAgentAction:                       types.CapabilityState("DENY"),
-			ZoomAction:                                 types.CapabilityState("DENY"),
-			CreateAndUpdateZoomAction:                  types.CapabilityState("DENY"),
-			ShareZoomAction:                            types.CapabilityState("DENY"),
-			UseZoomAction:                              types.CapabilityState("DENY"),
-			SnowFlakeAction:                            types.CapabilityState("DENY"),
-			CreateAndUpdateSnowFlakeAction:             types.CapabilityState("DENY"),
-			ShareSnowFlakeAction:                       types.CapabilityState("DENY"),
-			UseSnowFlakeAction:                         types.CapabilityState("DENY"),
-			ZapierAction:                               types.CapabilityState("DENY"),
-			CreateAndUpdateZapierAction:                types.CapabilityState("DENY"),
-			ShareZapierAction:                          types.CapabilityState("DENY"),
-			UseZapierAction:                            types.CapabilityState("DENY"),
-			AirtableAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateAirtableAction:              types.CapabilityState("DENY"),
-			ShareAirtableAction:                        types.CapabilityState("DENY"),
-			UseAirtableAction:                          types.CapabilityState("DENY"),
-			DropboxAction:                              types.CapabilityState("DENY"),
-			CreateAndUpdateDropboxAction:               types.CapabilityState("DENY"),
-			ShareDropboxAction:                         types.CapabilityState("DENY"),
-			UseDropboxAction:                           types.CapabilityState("DENY"),
-			GmailAction:                                types.CapabilityState("DENY"),
-			CreateAndUpdateGmailAction:                 types.CapabilityState("DENY"),
-			ShareGmailAction:                           types.CapabilityState("DENY"),
-			UseGmailAction:                             types.CapabilityState("DENY"),
-			GoogleAnalyticsAction:                      types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleAnalyticsAction:       types.CapabilityState("DENY"),
-			ShareGoogleAnalyticsAction:                 types.CapabilityState("DENY"),
-			UseGoogleAnalyticsAction:                   types.CapabilityState("DENY"),
-			GoogleDocsAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleDocsAction:            types.CapabilityState("DENY"),
-			ShareGoogleDocsAction:                      types.CapabilityState("DENY"),
-			UseGoogleDocsAction:                        types.CapabilityState("DENY"),
-			GoogleDriveAction:                          types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleDriveAction:           types.CapabilityState("DENY"),
-			ShareGoogleDriveAction:                     types.CapabilityState("DENY"),
-			UseGoogleDriveAction:                       types.CapabilityState("DENY"),
-			GoogleMeetAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleMeetAction:            types.CapabilityState("DENY"),
-			ShareGoogleMeetAction:                      types.CapabilityState("DENY"),
-			UseGoogleMeetAction:                        types.CapabilityState("DENY"),
-			GoogleSheetsAction:                         types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleSheetsAction:          types.CapabilityState("DENY"),
-			ShareGoogleSheetsAction:                    types.CapabilityState("DENY"),
-			UseGoogleSheetsAction:                      types.CapabilityState("DENY"),
-			GoogleSlidesAction:                         types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleSlidesAction:          types.CapabilityState("DENY"),
-			ShareGoogleSlidesAction:                    types.CapabilityState("DENY"),
-			UseGoogleSlidesAction:                      types.CapabilityState("DENY"),
-			QuickBooksAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateQuickBooksAction:            types.CapabilityState("DENY"),
-			ShareQuickBooksAction:                      types.CapabilityState("DENY"),
-			UseQuickBooksAction:                        types.CapabilityState("DENY"),
-			FigmaAction:                                types.CapabilityState("DENY"),
-			CreateAndUpdateFigmaAction:                 types.CapabilityState("DENY"),
-			ShareFigmaAction:                           types.CapabilityState("DENY"),
-			UseFigmaAction:                             types.CapabilityState("DENY"),
-			WhatsAppAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateWhatsAppAction:              types.CapabilityState("DENY"),
-			ShareWhatsAppAction:                        types.CapabilityState("DENY"),
-			UseWhatsAppAction:                          types.CapabilityState("DENY"),
-			GoogleChatAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateGoogleChatAction:            types.CapabilityState("DENY"),
-			ShareGoogleChatAction:                      types.CapabilityState("DENY"),
-			UseGoogleChatAction:                        types.CapabilityState("DENY"),
-			OneNoteAction:                              types.CapabilityState("DENY"),
-			CreateAndUpdateOneNoteAction:               types.CapabilityState("DENY"),
-			ShareOneNoteAction:                         types.CapabilityState("DENY"),
-			UseOneNoteAction:                           types.CapabilityState("DENY"),
-			ShopifyAction:                              types.CapabilityState("DENY"),
-			CreateAndUpdateShopifyAction:               types.CapabilityState("DENY"),
-			ShareShopifyAction:                         types.CapabilityState("DENY"),
-			UseShopifyAction:                           types.CapabilityState("DENY"),
-			AdobeAction:                                types.CapabilityState("DENY"),
-			CreateAndUpdateAdobeAction:                 types.CapabilityState("DENY"),
-			ShareAdobeAction:                           types.CapabilityState("DENY"),
-			UseAdobeAction:                             types.CapabilityState("DENY"),
-			CiscoWebexVidcastAction:                    types.CapabilityState("DENY"),
-			CreateAndUpdateCiscoWebexVidcastAction:     types.CapabilityState("DENY"),
-			ShareCiscoWebexVidcastAction:               types.CapabilityState("DENY"),
-			UseCiscoWebexVidcastAction:                 types.CapabilityState("DENY"),
-			CiscoWebexMeetingsAction:                   types.CapabilityState("DENY"),
-			CreateAndUpdateCiscoWebexMeetingsAction:    types.CapabilityState("DENY"),
-			ShareCiscoWebexMeetingsAction:              types.CapabilityState("DENY"),
-			UseCiscoWebexMeetingsAction:                types.CapabilityState("DENY"),
-			DunAndBradstreetAction:                     types.CapabilityState("DENY"),
-			CreateAndUpdateDunAndBradstreetAction:      types.CapabilityState("DENY"),
-			ShareDunAndBradstreetAction:                types.CapabilityState("DENY"),
-			UseDunAndBradstreetAction:                  types.CapabilityState("DENY"),
-			HGInsightsAction:                           types.CapabilityState("DENY"),
-			CreateAndUpdateHGInsightsAction:            types.CapabilityState("DENY"),
-			ShareHGInsightsAction:                      types.CapabilityState("DENY"),
-			UseHGInsightsAction:                        types.CapabilityState("DENY"),
-			ZoomInfoAction:                             types.CapabilityState("DENY"),
-			CreateAndUpdateZoomInfoAction:              types.CapabilityState("DENY"),
-			ShareZoomInfoAction:                        types.CapabilityState("DENY"),
-			UseZoomInfoAction:                          types.CapabilityState("DENY"),
-			MoodysAction:                               types.CapabilityState("DENY"),
-			CreateAndUpdateMoodysAction:                types.CapabilityState("DENY"),
-			ShareMoodysAction:                          types.CapabilityState("DENY"),
-			UseMoodysAction:                            types.CapabilityState("DENY"),
-			BeeAction:                                  types.CapabilityState("DENY"),
-			CreateAndUpdateBeeAction:                   types.CapabilityState("DENY"),
-			ShareBeeAction:                             types.CapabilityState("DENY"),
-			UseBeeAction:                               types.CapabilityState("DENY"),
-			Topic:                                      types.CapabilityState("DENY"),
-			EditVisualWithQ:                            types.CapabilityState("DENY"),
-			BuildCalculatedFieldWithQ:                  types.CapabilityState("DENY"),
-			CreateDashboardExecutiveSummaryWithQ:       types.CapabilityState("DENY"),
-			Space:                                      types.CapabilityState("DENY"),
-			CreateSpaces:                               types.CapabilityState("DENY"),
-			ShareSpaces:                                types.CapabilityState("DENY"),
-			ChatAgent:                                  types.CapabilityState("DENY"),
-			CreateChatAgents:                           types.CapabilityState("DENY"),
-			ShareChatAgents:                            types.CapabilityState("DENY"),
-			Research:                                   types.CapabilityState("DENY"),
-			SelfUpgradeUserRole:                        types.CapabilityState("DENY"),
-			Extension:                                  types.CapabilityState("DENY"),
-			UseBrowserExtension:                        types.CapabilityState("DENY"),
-			UseWordAddInExtension:                      types.CapabilityState("DENY"),
-			UseOutlookAddInExtension:                   types.CapabilityState("DENY"),
-			UseExcelAddInExtension:                     types.CapabilityState("DENY"),
-			UsePowerpointAddInExtension:                types.CapabilityState("DENY"),
-			ManageSharedFolders:                        types.CapabilityState("DENY"),
-			GenerateAnalyses:                           types.CapabilityState("DENY"),
-			Story:                                      types.CapabilityState("DENY"),
-			Scenario:                                   types.CapabilityState("DENY"),
-			Trigger:                                    types.CapabilityState("DENY"),
-			ScheduleTrigger:                            types.CapabilityState("DENY"),
-			InboundEmailTrigger:                        types.CapabilityState("DENY"),
-			QuickEventTrigger:                          types.CapabilityState("DENY"),
+			ExportToCsv:                                      types.CapabilityState("DENY"),
+			ExportToExcel:                                    types.CapabilityState("DENY"),
+			ExportToPdf:                                      types.CapabilityState("DENY"),
+			PrintReports:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateThemes:                            types.CapabilityState("DENY"),
+			AddOrRunAnomalyDetectionForAnalyses:              types.CapabilityState("DENY"),
+			ShareAnalyses:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateDatasets:                          types.CapabilityState("DENY"),
+			ShareDatasets:                                    types.CapabilityState("DENY"),
+			SubscribeDashboardEmailReports:                   types.CapabilityState("DENY"),
+			CreateAndUpdateDashboardEmailReports:             types.CapabilityState("DENY"),
+			ShareDashboards:                                  types.CapabilityState("DENY"),
+			CreateAndUpdateThresholdAlerts:                   types.CapabilityState("DENY"),
+			RenameSharedFolders:                              types.CapabilityState("DENY"),
+			CreateSharedFolders:                              types.CapabilityState("DENY"),
+			CreateAndUpdateDataSources:                       types.CapabilityState("DENY"),
+			ShareDataSources:                                 types.CapabilityState("DENY"),
+			ViewAccountSPICECapacity:                         types.CapabilityState("DENY"),
+			CreateSPICEDataset:                               types.CapabilityState("DENY"),
+			ExportToPdfInScheduledReports:                    types.CapabilityState("DENY"),
+			ExportToCsvInScheduledReports:                    types.CapabilityState("DENY"),
+			ExportToExcelInScheduledReports:                  types.CapabilityState("DENY"),
+			IncludeContentInScheduledReportsEmail:            types.CapabilityState("DENY"),
+			Dashboard:                                        types.CapabilityState("DENY"),
+			Analysis:                                         types.CapabilityState("DENY"),
+			Automate:                                         types.CapabilityState("DENY"),
+			Flow:                                             types.CapabilityState("DENY"),
+			Apps:                                             types.CapabilityState("DENY"),
+			CreateAndUpdateApps:                              types.CapabilityState("DENY"),
+			ShareApps:                                        types.CapabilityState("DENY"),
+			InvokeAppsAIInference:                            types.CapabilityState("DENY"),
+			AccessAppsNativeDataStore:                        types.CapabilityState("DENY"),
+			PublishWithoutApproval:                           types.CapabilityState("DENY"),
+			UseBedrockModels:                                 types.CapabilityState("DENY"),
+			PerformFlowUiTask:                                types.CapabilityState("DENY"),
+			ApproveFlowShareRequests:                         types.CapabilityState("DENY"),
+			UseAgentWebSearch:                                types.CapabilityState("DENY"),
+			KnowledgeBase:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateKnowledgeBases:                    types.CapabilityState("DENY"),
+			ShareKnowledgeBases:                              types.CapabilityState("DENY"),
+			SharePointKnowledgeBase:                          types.CapabilityState("DENY"),
+			CreateAndUpdateSharePointKnowledgeBase:           types.CapabilityState("DENY"),
+			ShareSharePointKnowledgeBase:                     types.CapabilityState("DENY"),
+			UseSharePointKnowledgeBase:                       types.CapabilityState("DENY"),
+			GoogleDriveKnowledgeBase:                         types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleDriveKnowledgeBase:          types.CapabilityState("DENY"),
+			ShareGoogleDriveKnowledgeBase:                    types.CapabilityState("DENY"),
+			UseGoogleDriveKnowledgeBase:                      types.CapabilityState("DENY"),
+			WebCrawlerKnowledgeBase:                          types.CapabilityState("DENY"),
+			CreateAndUpdateWebCrawlerKnowledgeBase:           types.CapabilityState("DENY"),
+			ShareWebCrawlerKnowledgeBase:                     types.CapabilityState("DENY"),
+			UseWebCrawlerKnowledgeBase:                       types.CapabilityState("DENY"),
+			S3KnowledgeBase:                                  types.CapabilityState("DENY"),
+			CreateAndUpdateS3KnowledgeBase:                   types.CapabilityState("DENY"),
+			ShareS3KnowledgeBase:                             types.CapabilityState("DENY"),
+			UseS3KnowledgeBase:                               types.CapabilityState("DENY"),
+			ConfluenceKnowledgeBase:                          types.CapabilityState("DENY"),
+			CreateAndUpdateConfluenceKnowledgeBase:           types.CapabilityState("DENY"),
+			ShareConfluenceKnowledgeBase:                     types.CapabilityState("DENY"),
+			UseConfluenceKnowledgeBase:                       types.CapabilityState("DENY"),
+			OneDriveKnowledgeBase:                            types.CapabilityState("DENY"),
+			CreateAndUpdateOneDriveKnowledgeBase:             types.CapabilityState("DENY"),
+			ShareOneDriveKnowledgeBase:                       types.CapabilityState("DENY"),
+			UseOneDriveKnowledgeBase:                         types.CapabilityState("DENY"),
+			QBusinessKnowledgeBase:                           types.CapabilityState("DENY"),
+			CreateAndUpdateQBusinessKnowledgeBase:            types.CapabilityState("DENY"),
+			ShareQBusinessKnowledgeBase:                      types.CapabilityState("DENY"),
+			UseQBusinessKnowledgeBase:                        types.CapabilityState("DENY"),
+			BedrockManagedKnowledgeBase:                      types.CapabilityState("DENY"),
+			CreateAndUpdateBedrockManagedKnowledgeBase:       types.CapabilityState("DENY"),
+			ShareBedrockManagedKnowledgeBase:                 types.CapabilityState("DENY"),
+			UseBedrockManagedKnowledgeBase:                   types.CapabilityState("DENY"),
+			BoxKnowledgeBase:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateBoxKnowledgeBase:                  types.CapabilityState("DENY"),
+			ShareBoxKnowledgeBase:                            types.CapabilityState("DENY"),
+			UseBoxKnowledgeBase:                              types.CapabilityState("DENY"),
+			IDCKnowledgeBase:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateIDCKnowledgeBase:                  types.CapabilityState("DENY"),
+			ShareIDCKnowledgeBase:                            types.CapabilityState("DENY"),
+			UseIDCKnowledgeBase:                              types.CapabilityState("DENY"),
+			Action:                                           types.CapabilityState("DENY"),
+			GenericHTTPAction:                                types.CapabilityState("DENY"),
+			CreateAndUpdateGenericHTTPAction:                 types.CapabilityState("DENY"),
+			ShareGenericHTTPAction:                           types.CapabilityState("DENY"),
+			UseGenericHTTPAction:                             types.CapabilityState("DENY"),
+			AsanaAction:                                      types.CapabilityState("DENY"),
+			CreateAndUpdateAsanaAction:                       types.CapabilityState("DENY"),
+			ShareAsanaAction:                                 types.CapabilityState("DENY"),
+			UseAsanaAction:                                   types.CapabilityState("DENY"),
+			SlackAction:                                      types.CapabilityState("DENY"),
+			CreateAndUpdateSlackAction:                       types.CapabilityState("DENY"),
+			ShareSlackAction:                                 types.CapabilityState("DENY"),
+			UseSlackAction:                                   types.CapabilityState("DENY"),
+			ServiceNowAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateServiceNowAction:                  types.CapabilityState("DENY"),
+			ShareServiceNowAction:                            types.CapabilityState("DENY"),
+			UseServiceNowAction:                              types.CapabilityState("DENY"),
+			SalesforceAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateSalesforceAction:                  types.CapabilityState("DENY"),
+			ShareSalesforceAction:                            types.CapabilityState("DENY"),
+			UseSalesforceAction:                              types.CapabilityState("DENY"),
+			MSExchangeAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateMSExchangeAction:                  types.CapabilityState("DENY"),
+			ShareMSExchangeAction:                            types.CapabilityState("DENY"),
+			UseMSExchangeAction:                              types.CapabilityState("DENY"),
+			PagerDutyAction:                                  types.CapabilityState("DENY"),
+			CreateAndUpdatePagerDutyAction:                   types.CapabilityState("DENY"),
+			SharePagerDutyAction:                             types.CapabilityState("DENY"),
+			UsePagerDutyAction:                               types.CapabilityState("DENY"),
+			JiraAction:                                       types.CapabilityState("DENY"),
+			CreateAndUpdateJiraAction:                        types.CapabilityState("DENY"),
+			ShareJiraAction:                                  types.CapabilityState("DENY"),
+			UseJiraAction:                                    types.CapabilityState("DENY"),
+			ConfluenceAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateConfluenceAction:                  types.CapabilityState("DENY"),
+			ShareConfluenceAction:                            types.CapabilityState("DENY"),
+			UseConfluenceAction:                              types.CapabilityState("DENY"),
+			OneDriveAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateOneDriveAction:                    types.CapabilityState("DENY"),
+			ShareOneDriveAction:                              types.CapabilityState("DENY"),
+			UseOneDriveAction:                                types.CapabilityState("DENY"),
+			SharePointAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateSharePointAction:                  types.CapabilityState("DENY"),
+			ShareSharePointAction:                            types.CapabilityState("DENY"),
+			UseSharePointAction:                              types.CapabilityState("DENY"),
+			MSTeamsAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateMSTeamsAction:                     types.CapabilityState("DENY"),
+			ShareMSTeamsAction:                               types.CapabilityState("DENY"),
+			UseMSTeamsAction:                                 types.CapabilityState("DENY"),
+			GoogleCalendarAction:                             types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleCalendarAction:              types.CapabilityState("DENY"),
+			ShareGoogleCalendarAction:                        types.CapabilityState("DENY"),
+			UseGoogleCalendarAction:                          types.CapabilityState("DENY"),
+			ZendeskAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateZendeskAction:                     types.CapabilityState("DENY"),
+			ShareZendeskAction:                               types.CapabilityState("DENY"),
+			UseZendeskAction:                                 types.CapabilityState("DENY"),
+			SmartsheetAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateSmartsheetAction:                  types.CapabilityState("DENY"),
+			ShareSmartsheetAction:                            types.CapabilityState("DENY"),
+			UseSmartsheetAction:                              types.CapabilityState("DENY"),
+			SAPBusinessPartnerAction:                         types.CapabilityState("DENY"),
+			CreateAndUpdateSAPBusinessPartnerAction:          types.CapabilityState("DENY"),
+			ShareSAPBusinessPartnerAction:                    types.CapabilityState("DENY"),
+			UseSAPBusinessPartnerAction:                      types.CapabilityState("DENY"),
+			SAPProductMasterDataAction:                       types.CapabilityState("DENY"),
+			CreateAndUpdateSAPProductMasterDataAction:        types.CapabilityState("DENY"),
+			ShareSAPProductMasterDataAction:                  types.CapabilityState("DENY"),
+			UseSAPProductMasterDataAction:                    types.CapabilityState("DENY"),
+			SAPPhysicalInventoryAction:                       types.CapabilityState("DENY"),
+			CreateAndUpdateSAPPhysicalInventoryAction:        types.CapabilityState("DENY"),
+			ShareSAPPhysicalInventoryAction:                  types.CapabilityState("DENY"),
+			UseSAPPhysicalInventoryAction:                    types.CapabilityState("DENY"),
+			SAPBillOfMaterialAction:                          types.CapabilityState("DENY"),
+			CreateAndUpdateSAPBillOfMaterialAction:           types.CapabilityState("DENY"),
+			ShareSAPBillOfMaterialAction:                     types.CapabilityState("DENY"),
+			UseSAPBillOfMaterialAction:                       types.CapabilityState("DENY"),
+			SAPMaterialStockAction:                           types.CapabilityState("DENY"),
+			CreateAndUpdateSAPMaterialStockAction:            types.CapabilityState("DENY"),
+			ShareSAPMaterialStockAction:                      types.CapabilityState("DENY"),
+			UseSAPMaterialStockAction:                        types.CapabilityState("DENY"),
+			FactSetAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateFactSetAction:                     types.CapabilityState("DENY"),
+			ShareFactSetAction:                               types.CapabilityState("DENY"),
+			UseFactSetAction:                                 types.CapabilityState("DENY"),
+			AmazonSThreeAction:                               types.CapabilityState("DENY"),
+			CreateAndUpdateAmazonSThreeAction:                types.CapabilityState("DENY"),
+			ShareAmazonSThreeAction:                          types.CapabilityState("DENY"),
+			UseAmazonSThreeAction:                            types.CapabilityState("DENY"),
+			TextractAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateTextractAction:                    types.CapabilityState("DENY"),
+			ShareTextractAction:                              types.CapabilityState("DENY"),
+			UseTextractAction:                                types.CapabilityState("DENY"),
+			ComprehendAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateComprehendAction:                  types.CapabilityState("DENY"),
+			ShareComprehendAction:                            types.CapabilityState("DENY"),
+			UseComprehendAction:                              types.CapabilityState("DENY"),
+			ComprehendMedicalAction:                          types.CapabilityState("DENY"),
+			CreateAndUpdateComprehendMedicalAction:           types.CapabilityState("DENY"),
+			ShareComprehendMedicalAction:                     types.CapabilityState("DENY"),
+			UseComprehendMedicalAction:                       types.CapabilityState("DENY"),
+			AmazonBedrockARSAction:                           types.CapabilityState("DENY"),
+			CreateAndUpdateAmazonBedrockARSAction:            types.CapabilityState("DENY"),
+			ShareAmazonBedrockARSAction:                      types.CapabilityState("DENY"),
+			UseAmazonBedrockARSAction:                        types.CapabilityState("DENY"),
+			AmazonBedrockFSAction:                            types.CapabilityState("DENY"),
+			CreateAndUpdateAmazonBedrockFSAction:             types.CapabilityState("DENY"),
+			ShareAmazonBedrockFSAction:                       types.CapabilityState("DENY"),
+			UseAmazonBedrockFSAction:                         types.CapabilityState("DENY"),
+			AmazonBedrockKRSAction:                           types.CapabilityState("DENY"),
+			CreateAndUpdateAmazonBedrockKRSAction:            types.CapabilityState("DENY"),
+			ShareAmazonBedrockKRSAction:                      types.CapabilityState("DENY"),
+			UseAmazonBedrockKRSAction:                        types.CapabilityState("DENY"),
+			MCPAction:                                        types.CapabilityState("DENY"),
+			CreateAndUpdateMCPAction:                         types.CapabilityState("DENY"),
+			ShareMCPAction:                                   types.CapabilityState("DENY"),
+			UseMCPAction:                                     types.CapabilityState("DENY"),
+			LocalMCPAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateLocalMCPAction:                    types.CapabilityState("DENY"),
+			UseLocalMCPAction:                                types.CapabilityState("DENY"),
+			OpenAPIAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateOpenAPIAction:                     types.CapabilityState("DENY"),
+			ShareOpenAPIAction:                               types.CapabilityState("DENY"),
+			UseOpenAPIAction:                                 types.CapabilityState("DENY"),
+			SandPGMIAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateSandPGMIAction:                    types.CapabilityState("DENY"),
+			ShareSandPGMIAction:                              types.CapabilityState("DENY"),
+			UseSandPGMIAction:                                types.CapabilityState("DENY"),
+			SandPGlobalEnergyAction:                          types.CapabilityState("DENY"),
+			CreateAndUpdateSandPGlobalEnergyAction:           types.CapabilityState("DENY"),
+			ShareSandPGlobalEnergyAction:                     types.CapabilityState("DENY"),
+			UseSandPGlobalEnergyAction:                       types.CapabilityState("DENY"),
+			BambooHRAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateBambooHRAction:                    types.CapabilityState("DENY"),
+			ShareBambooHRAction:                              types.CapabilityState("DENY"),
+			UseBambooHRAction:                                types.CapabilityState("DENY"),
+			BoxAgentAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateBoxAgentAction:                    types.CapabilityState("DENY"),
+			ShareBoxAgentAction:                              types.CapabilityState("DENY"),
+			UseBoxAgentAction:                                types.CapabilityState("DENY"),
+			CanvaAgentAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateCanvaAgentAction:                  types.CapabilityState("DENY"),
+			ShareCanvaAgentAction:                            types.CapabilityState("DENY"),
+			UseCanvaAgentAction:                              types.CapabilityState("DENY"),
+			GithubAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateGithubAction:                      types.CapabilityState("DENY"),
+			ShareGithubAction:                                types.CapabilityState("DENY"),
+			UseGithubAction:                                  types.CapabilityState("DENY"),
+			NotionAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateNotionAction:                      types.CapabilityState("DENY"),
+			ShareNotionAction:                                types.CapabilityState("DENY"),
+			UseNotionAction:                                  types.CapabilityState("DENY"),
+			LinearAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateLinearAction:                      types.CapabilityState("DENY"),
+			ShareLinearAction:                                types.CapabilityState("DENY"),
+			UseLinearAction:                                  types.CapabilityState("DENY"),
+			HuggingFaceAction:                                types.CapabilityState("DENY"),
+			CreateAndUpdateHuggingFaceAction:                 types.CapabilityState("DENY"),
+			ShareHuggingFaceAction:                           types.CapabilityState("DENY"),
+			UseHuggingFaceAction:                             types.CapabilityState("DENY"),
+			MondayAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateMondayAction:                      types.CapabilityState("DENY"),
+			ShareMondayAction:                                types.CapabilityState("DENY"),
+			UseMondayAction:                                  types.CapabilityState("DENY"),
+			HubspotAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateHubspotAction:                     types.CapabilityState("DENY"),
+			ShareHubspotAction:                               types.CapabilityState("DENY"),
+			UseHubspotAction:                                 types.CapabilityState("DENY"),
+			IntercomAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateIntercomAction:                    types.CapabilityState("DENY"),
+			ShareIntercomAction:                              types.CapabilityState("DENY"),
+			UseIntercomAction:                                types.CapabilityState("DENY"),
+			NewRelicAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateNewRelicAction:                    types.CapabilityState("DENY"),
+			ShareNewRelicAction:                              types.CapabilityState("DENY"),
+			UseNewRelicAction:                                types.CapabilityState("DENY"),
+			PagerDutyAgentAction:                             types.CapabilityState("DENY"),
+			CreateAndUpdatePagerDutyAgentAction:              types.CapabilityState("DENY"),
+			SharePagerDutyAgentAction:                        types.CapabilityState("DENY"),
+			UsePagerDutyAgentAction:                          types.CapabilityState("DENY"),
+			VisierAgentAction:                                types.CapabilityState("DENY"),
+			CreateAndUpdateVisierAgentAction:                 types.CapabilityState("DENY"),
+			ShareVisierAgentAction:                           types.CapabilityState("DENY"),
+			UseVisierAgentAction:                             types.CapabilityState("DENY"),
+			ZoomAction:                                       types.CapabilityState("DENY"),
+			CreateAndUpdateZoomAction:                        types.CapabilityState("DENY"),
+			ShareZoomAction:                                  types.CapabilityState("DENY"),
+			UseZoomAction:                                    types.CapabilityState("DENY"),
+			SnowFlakeAction:                                  types.CapabilityState("DENY"),
+			CreateAndUpdateSnowFlakeAction:                   types.CapabilityState("DENY"),
+			ShareSnowFlakeAction:                             types.CapabilityState("DENY"),
+			UseSnowFlakeAction:                               types.CapabilityState("DENY"),
+			ZapierAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateZapierAction:                      types.CapabilityState("DENY"),
+			ShareZapierAction:                                types.CapabilityState("DENY"),
+			UseZapierAction:                                  types.CapabilityState("DENY"),
+			AirtableAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateAirtableAction:                    types.CapabilityState("DENY"),
+			ShareAirtableAction:                              types.CapabilityState("DENY"),
+			UseAirtableAction:                                types.CapabilityState("DENY"),
+			DropboxAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateDropboxAction:                     types.CapabilityState("DENY"),
+			ShareDropboxAction:                               types.CapabilityState("DENY"),
+			UseDropboxAction:                                 types.CapabilityState("DENY"),
+			GmailAction:                                      types.CapabilityState("DENY"),
+			CreateAndUpdateGmailAction:                       types.CapabilityState("DENY"),
+			ShareGmailAction:                                 types.CapabilityState("DENY"),
+			UseGmailAction:                                   types.CapabilityState("DENY"),
+			GoogleAnalyticsAction:                            types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleAnalyticsAction:             types.CapabilityState("DENY"),
+			ShareGoogleAnalyticsAction:                       types.CapabilityState("DENY"),
+			UseGoogleAnalyticsAction:                         types.CapabilityState("DENY"),
+			GoogleDocsAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleDocsAction:                  types.CapabilityState("DENY"),
+			ShareGoogleDocsAction:                            types.CapabilityState("DENY"),
+			UseGoogleDocsAction:                              types.CapabilityState("DENY"),
+			GoogleDriveAction:                                types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleDriveAction:                 types.CapabilityState("DENY"),
+			ShareGoogleDriveAction:                           types.CapabilityState("DENY"),
+			UseGoogleDriveAction:                             types.CapabilityState("DENY"),
+			GoogleMeetAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleMeetAction:                  types.CapabilityState("DENY"),
+			ShareGoogleMeetAction:                            types.CapabilityState("DENY"),
+			UseGoogleMeetAction:                              types.CapabilityState("DENY"),
+			GoogleSheetsAction:                               types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleSheetsAction:                types.CapabilityState("DENY"),
+			ShareGoogleSheetsAction:                          types.CapabilityState("DENY"),
+			UseGoogleSheetsAction:                            types.CapabilityState("DENY"),
+			GoogleSlidesAction:                               types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleSlidesAction:                types.CapabilityState("DENY"),
+			ShareGoogleSlidesAction:                          types.CapabilityState("DENY"),
+			UseGoogleSlidesAction:                            types.CapabilityState("DENY"),
+			QuickBooksAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateQuickBooksAction:                  types.CapabilityState("DENY"),
+			ShareQuickBooksAction:                            types.CapabilityState("DENY"),
+			UseQuickBooksAction:                              types.CapabilityState("DENY"),
+			FigmaAction:                                      types.CapabilityState("DENY"),
+			CreateAndUpdateFigmaAction:                       types.CapabilityState("DENY"),
+			ShareFigmaAction:                                 types.CapabilityState("DENY"),
+			UseFigmaAction:                                   types.CapabilityState("DENY"),
+			WhatsAppAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateWhatsAppAction:                    types.CapabilityState("DENY"),
+			ShareWhatsAppAction:                              types.CapabilityState("DENY"),
+			UseWhatsAppAction:                                types.CapabilityState("DENY"),
+			GoogleChatAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateGoogleChatAction:                  types.CapabilityState("DENY"),
+			ShareGoogleChatAction:                            types.CapabilityState("DENY"),
+			UseGoogleChatAction:                              types.CapabilityState("DENY"),
+			OneNoteAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateOneNoteAction:                     types.CapabilityState("DENY"),
+			ShareOneNoteAction:                               types.CapabilityState("DENY"),
+			UseOneNoteAction:                                 types.CapabilityState("DENY"),
+			ShopifyAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateShopifyAction:                     types.CapabilityState("DENY"),
+			ShareShopifyAction:                               types.CapabilityState("DENY"),
+			UseShopifyAction:                                 types.CapabilityState("DENY"),
+			AdobeAction:                                      types.CapabilityState("DENY"),
+			CreateAndUpdateAdobeAction:                       types.CapabilityState("DENY"),
+			ShareAdobeAction:                                 types.CapabilityState("DENY"),
+			UseAdobeAction:                                   types.CapabilityState("DENY"),
+			CiscoWebexVidcastAction:                          types.CapabilityState("DENY"),
+			CreateAndUpdateCiscoWebexVidcastAction:           types.CapabilityState("DENY"),
+			ShareCiscoWebexVidcastAction:                     types.CapabilityState("DENY"),
+			UseCiscoWebexVidcastAction:                       types.CapabilityState("DENY"),
+			CiscoWebexMeetingsAction:                         types.CapabilityState("DENY"),
+			CreateAndUpdateCiscoWebexMeetingsAction:          types.CapabilityState("DENY"),
+			ShareCiscoWebexMeetingsAction:                    types.CapabilityState("DENY"),
+			UseCiscoWebexMeetingsAction:                      types.CapabilityState("DENY"),
+			DunAndBradstreetAction:                           types.CapabilityState("DENY"),
+			CreateAndUpdateDunAndBradstreetAction:            types.CapabilityState("DENY"),
+			ShareDunAndBradstreetAction:                      types.CapabilityState("DENY"),
+			UseDunAndBradstreetAction:                        types.CapabilityState("DENY"),
+			HGInsightsAction:                                 types.CapabilityState("DENY"),
+			CreateAndUpdateHGInsightsAction:                  types.CapabilityState("DENY"),
+			ShareHGInsightsAction:                            types.CapabilityState("DENY"),
+			UseHGInsightsAction:                              types.CapabilityState("DENY"),
+			ZoomInfoAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateZoomInfoAction:                    types.CapabilityState("DENY"),
+			ShareZoomInfoAction:                              types.CapabilityState("DENY"),
+			UseZoomInfoAction:                                types.CapabilityState("DENY"),
+			MoodysAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateMoodysAction:                      types.CapabilityState("DENY"),
+			ShareMoodysAction:                                types.CapabilityState("DENY"),
+			UseMoodysAction:                                  types.CapabilityState("DENY"),
+			BeeAction:                                        types.CapabilityState("DENY"),
+			CreateAndUpdateBeeAction:                         types.CapabilityState("DENY"),
+			ShareBeeAction:                                   types.CapabilityState("DENY"),
+			UseBeeAction:                                     types.CapabilityState("DENY"),
+			GongAction:                                       types.CapabilityState("DENY"),
+			CreateAndUpdateGongAction:                        types.CapabilityState("DENY"),
+			ShareGongAction:                                  types.CapabilityState("DENY"),
+			UseGongAction:                                    types.CapabilityState("DENY"),
+			AmplitudeAction:                                  types.CapabilityState("DENY"),
+			CreateAndUpdateAmplitudeAction:                   types.CapabilityState("DENY"),
+			ShareAmplitudeAction:                             types.CapabilityState("DENY"),
+			UseAmplitudeAction:                               types.CapabilityState("DENY"),
+			AmazonSellingPartnerAction:                       types.CapabilityState("DENY"),
+			CreateAndUpdateAmazonSellingPartnerAction:        types.CapabilityState("DENY"),
+			ShareAmazonSellingPartnerAction:                  types.CapabilityState("DENY"),
+			UseAmazonSellingPartnerAction:                    types.CapabilityState("DENY"),
+			DocusignAction:                                   types.CapabilityState("DENY"),
+			CreateAndUpdateDocusignAction:                    types.CapabilityState("DENY"),
+			ShareDocusignAction:                              types.CapabilityState("DENY"),
+			UseDocusignAction:                                types.CapabilityState("DENY"),
+			EpiqAIAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateEpiqAIAction:                      types.CapabilityState("DENY"),
+			ShareEpiqAIAction:                                types.CapabilityState("DENY"),
+			UseEpiqAIAction:                                  types.CapabilityState("DENY"),
+			InformaticaCatalogDiscoveryAction:                types.CapabilityState("DENY"),
+			CreateAndUpdateInformaticaCatalogDiscoveryAction: types.CapabilityState("DENY"),
+			ShareInformaticaCatalogDiscoveryAction:           types.CapabilityState("DENY"),
+			UseInformaticaCatalogDiscoveryAction:             types.CapabilityState("DENY"),
+			InformaticaDataExplorerAction:                    types.CapabilityState("DENY"),
+			CreateAndUpdateInformaticaDataExplorerAction:     types.CapabilityState("DENY"),
+			ShareInformaticaDataExplorerAction:               types.CapabilityState("DENY"),
+			UseInformaticaDataExplorerAction:                 types.CapabilityState("DENY"),
+			NetDocumentsAction:                               types.CapabilityState("DENY"),
+			CreateAndUpdateNetDocumentsAction:                types.CapabilityState("DENY"),
+			ShareNetDocumentsAction:                          types.CapabilityState("DENY"),
+			UseNetDocumentsAction:                            types.CapabilityState("DENY"),
+			VeriskAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateVeriskAction:                      types.CapabilityState("DENY"),
+			ShareVeriskAction:                                types.CapabilityState("DENY"),
+			UseVeriskAction:                                  types.CapabilityState("DENY"),
+			HarveyLegalAIAction:                              types.CapabilityState("DENY"),
+			CreateAndUpdateHarveyLegalAIAction:               types.CapabilityState("DENY"),
+			ShareHarveyLegalAIAction:                         types.CapabilityState("DENY"),
+			UseHarveyLegalAIAction:                           types.CapabilityState("DENY"),
+			AWSEventsCentralAction:                           types.CapabilityState("DENY"),
+			CreateAndUpdateAWSEventsCentralAction:            types.CapabilityState("DENY"),
+			ShareAWSEventsCentralAction:                      types.CapabilityState("DENY"),
+			UseAWSEventsCentralAction:                        types.CapabilityState("DENY"),
+			TableauAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateTableauAction:                     types.CapabilityState("DENY"),
+			ShareTableauAction:                               types.CapabilityState("DENY"),
+			UseTableauAction:                                 types.CapabilityState("DENY"),
+			ClioAction:                                       types.CapabilityState("DENY"),
+			CreateAndUpdateClioAction:                        types.CapabilityState("DENY"),
+			ShareClioAction:                                  types.CapabilityState("DENY"),
+			UseClioAction:                                    types.CapabilityState("DENY"),
+			LegoraAction:                                     types.CapabilityState("DENY"),
+			CreateAndUpdateLegoraAction:                      types.CapabilityState("DENY"),
+			ShareLegoraAction:                                types.CapabilityState("DENY"),
+			UseLegoraAction:                                  types.CapabilityState("DENY"),
+			MetaAdsAction:                                    types.CapabilityState("DENY"),
+			CreateAndUpdateMetaAdsAction:                     types.CapabilityState("DENY"),
+			ShareMetaAdsAction:                               types.CapabilityState("DENY"),
+			UseMetaAdsAction:                                 types.CapabilityState("DENY"),
+			Topic:                                            types.CapabilityState("DENY"),
+			EditVisualWithQ:                                  types.CapabilityState("DENY"),
+			BuildCalculatedFieldWithQ:                        types.CapabilityState("DENY"),
+			CreateDashboardExecutiveSummaryWithQ:             types.CapabilityState("DENY"),
+			Space:                                            types.CapabilityState("DENY"),
+			CreateSpaces:                                     types.CapabilityState("DENY"),
+			ShareSpaces:                                      types.CapabilityState("DENY"),
+			ChatAgent:                                        types.CapabilityState("DENY"),
+			CreateChatAgents:                                 types.CapabilityState("DENY"),
+			ShareChatAgents:                                  types.CapabilityState("DENY"),
+			Research:                                         types.CapabilityState("DENY"),
+			SelfUpgradeUserRole:                              types.CapabilityState("DENY"),
+			Extension:                                        types.CapabilityState("DENY"),
+			UseBrowserExtension:                              types.CapabilityState("DENY"),
+			UseWordAddInExtension:                            types.CapabilityState("DENY"),
+			UseOutlookAddInExtension:                         types.CapabilityState("DENY"),
+			UseExcelAddInExtension:                           types.CapabilityState("DENY"),
+			UsePowerpointAddInExtension:                      types.CapabilityState("DENY"),
+			ManageSharedFolders:                              types.CapabilityState("DENY"),
+			GenerateAnalyses:                                 types.CapabilityState("DENY"),
+			Story:                                            types.CapabilityState("DENY"),
+			Scenario:                                         types.CapabilityState("DENY"),
+			Trigger:                                          types.CapabilityState("DENY"),
+			ScheduleTrigger:                                  types.CapabilityState("DENY"),
+			InboundEmailTrigger:                              types.CapabilityState("DENY"),
+			QuickEventTrigger:                                types.CapabilityState("DENY"),
+			FileDataSource:                                   types.CapabilityState("DENY"),
+			CreateFileDataSource:                             types.CapabilityState("DENY"),
+			UpdateFileDataSource:                             types.CapabilityState("DENY"),
+			ShareFileDataSource:                              types.CapabilityState("DENY"),
+			S3DataSource:                                     types.CapabilityState("DENY"),
+			CreateS3DataSource:                               types.CapabilityState("DENY"),
+			UpdateS3DataSource:                               types.CapabilityState("DENY"),
+			ShareS3DataSource:                                types.CapabilityState("DENY"),
+			S3AnalyticsDataSource:                            types.CapabilityState("DENY"),
+			CreateS3AnalyticsDataSource:                      types.CapabilityState("DENY"),
+			UpdateS3AnalyticsDataSource:                      types.CapabilityState("DENY"),
+			ShareS3AnalyticsDataSource:                       types.CapabilityState("DENY"),
+			S3TablesDataSource:                               types.CapabilityState("DENY"),
+			CreateS3TablesDataSource:                         types.CapabilityState("DENY"),
+			UpdateS3TablesDataSource:                         types.CapabilityState("DENY"),
+			ShareS3TablesDataSource:                          types.CapabilityState("DENY"),
+			AthenaDataSource:                                 types.CapabilityState("DENY"),
+			CreateAthenaDataSource:                           types.CapabilityState("DENY"),
+			UpdateAthenaDataSource:                           types.CapabilityState("DENY"),
+			ShareAthenaDataSource:                            types.CapabilityState("DENY"),
+			RdsDataSource:                                    types.CapabilityState("DENY"),
+			CreateRdsDataSource:                              types.CapabilityState("DENY"),
+			UpdateRdsDataSource:                              types.CapabilityState("DENY"),
+			ShareRdsDataSource:                               types.CapabilityState("DENY"),
+			RedshiftAutoDiscoveredDataSource:                 types.CapabilityState("DENY"),
+			CreateRedshiftAutoDiscoveredDataSource:           types.CapabilityState("DENY"),
+			UpdateRedshiftAutoDiscoveredDataSource:           types.CapabilityState("DENY"),
+			ShareRedshiftAutoDiscoveredDataSource:            types.CapabilityState("DENY"),
+			RedshiftManualDataSource:                         types.CapabilityState("DENY"),
+			CreateRedshiftManualDataSource:                   types.CapabilityState("DENY"),
+			UpdateRedshiftManualDataSource:                   types.CapabilityState("DENY"),
+			ShareRedshiftManualDataSource:                    types.CapabilityState("DENY"),
+			OpenSearchDataSource:                             types.CapabilityState("DENY"),
+			CreateOpenSearchDataSource:                       types.CapabilityState("DENY"),
+			UpdateOpenSearchDataSource:                       types.CapabilityState("DENY"),
+			ShareOpenSearchDataSource:                        types.CapabilityState("DENY"),
+			TimestreamDataSource:                             types.CapabilityState("DENY"),
+			CreateTimestreamDataSource:                       types.CapabilityState("DENY"),
+			UpdateTimestreamDataSource:                       types.CapabilityState("DENY"),
+			ShareTimestreamDataSource:                        types.CapabilityState("DENY"),
+			AuroraDataSource:                                 types.CapabilityState("DENY"),
+			CreateAuroraDataSource:                           types.CapabilityState("DENY"),
+			UpdateAuroraDataSource:                           types.CapabilityState("DENY"),
+			ShareAuroraDataSource:                            types.CapabilityState("DENY"),
+			MySqlDataSource:                                  types.CapabilityState("DENY"),
+			CreateMySqlDataSource:                            types.CapabilityState("DENY"),
+			UpdateMySqlDataSource:                            types.CapabilityState("DENY"),
+			ShareMySqlDataSource:                             types.CapabilityState("DENY"),
+			PostgreSqlDataSource:                             types.CapabilityState("DENY"),
+			CreatePostgreSqlDataSource:                       types.CapabilityState("DENY"),
+			UpdatePostgreSqlDataSource:                       types.CapabilityState("DENY"),
+			SharePostgreSqlDataSource:                        types.CapabilityState("DENY"),
+			OracleDataSource:                                 types.CapabilityState("DENY"),
+			CreateOracleDataSource:                           types.CapabilityState("DENY"),
+			UpdateOracleDataSource:                           types.CapabilityState("DENY"),
+			ShareOracleDataSource:                            types.CapabilityState("DENY"),
+			SqlServerDataSource:                              types.CapabilityState("DENY"),
+			CreateSqlServerDataSource:                        types.CapabilityState("DENY"),
+			UpdateSqlServerDataSource:                        types.CapabilityState("DENY"),
+			ShareSqlServerDataSource:                         types.CapabilityState("DENY"),
+			MariaDbDataSource:                                types.CapabilityState("DENY"),
+			CreateMariaDbDataSource:                          types.CapabilityState("DENY"),
+			UpdateMariaDbDataSource:                          types.CapabilityState("DENY"),
+			ShareMariaDbDataSource:                           types.CapabilityState("DENY"),
+			SnowflakeDataSource:                              types.CapabilityState("DENY"),
+			CreateSnowflakeDataSource:                        types.CapabilityState("DENY"),
+			UpdateSnowflakeDataSource:                        types.CapabilityState("DENY"),
+			ShareSnowflakeDataSource:                         types.CapabilityState("DENY"),
+			GoogleBigQueryDataSource:                         types.CapabilityState("DENY"),
+			CreateGoogleBigQueryDataSource:                   types.CapabilityState("DENY"),
+			UpdateGoogleBigQueryDataSource:                   types.CapabilityState("DENY"),
+			ShareGoogleBigQueryDataSource:                    types.CapabilityState("DENY"),
+			DatabricksDataSource:                             types.CapabilityState("DENY"),
+			CreateDatabricksDataSource:                       types.CapabilityState("DENY"),
+			UpdateDatabricksDataSource:                       types.CapabilityState("DENY"),
+			ShareDatabricksDataSource:                        types.CapabilityState("DENY"),
+			StarburstDataSource:                              types.CapabilityState("DENY"),
+			CreateStarburstDataSource:                        types.CapabilityState("DENY"),
+			UpdateStarburstDataSource:                        types.CapabilityState("DENY"),
+			ShareStarburstDataSource:                         types.CapabilityState("DENY"),
+			TrinoDataSource:                                  types.CapabilityState("DENY"),
+			CreateTrinoDataSource:                            types.CapabilityState("DENY"),
+			UpdateTrinoDataSource:                            types.CapabilityState("DENY"),
+			ShareTrinoDataSource:                             types.CapabilityState("DENY"),
+			ImpalaDataSource:                                 types.CapabilityState("DENY"),
+			CreateImpalaDataSource:                           types.CapabilityState("DENY"),
+			UpdateImpalaDataSource:                           types.CapabilityState("DENY"),
+			ShareImpalaDataSource:                            types.CapabilityState("DENY"),
+			TeradataDataSource:                               types.CapabilityState("DENY"),
+			CreateTeradataDataSource:                         types.CapabilityState("DENY"),
+			UpdateTeradataDataSource:                         types.CapabilityState("DENY"),
+			ShareTeradataDataSource:                          types.CapabilityState("DENY"),
+			PrestoDataSource:                                 types.CapabilityState("DENY"),
+			CreatePrestoDataSource:                           types.CapabilityState("DENY"),
+			UpdatePrestoDataSource:                           types.CapabilityState("DENY"),
+			SharePrestoDataSource:                            types.CapabilityState("DENY"),
+			SparkDataSource:                                  types.CapabilityState("DENY"),
+			CreateSparkDataSource:                            types.CapabilityState("DENY"),
+			UpdateSparkDataSource:                            types.CapabilityState("DENY"),
+			ShareSparkDataSource:                             types.CapabilityState("DENY"),
+			ExasolDataSource:                                 types.CapabilityState("DENY"),
+			CreateExasolDataSource:                           types.CapabilityState("DENY"),
+			UpdateExasolDataSource:                           types.CapabilityState("DENY"),
+			ShareExasolDataSource:                            types.CapabilityState("DENY"),
+			Db2DataSource:                                    types.CapabilityState("DENY"),
+			CreateDb2DataSource:                              types.CapabilityState("DENY"),
+			UpdateDb2DataSource:                              types.CapabilityState("DENY"),
+			ShareDb2DataSource:                               types.CapabilityState("DENY"),
+			SapHanaDataSource:                                types.CapabilityState("DENY"),
+			CreateSapHanaDataSource:                          types.CapabilityState("DENY"),
+			UpdateSapHanaDataSource:                          types.CapabilityState("DENY"),
+			ShareSapHanaDataSource:                           types.CapabilityState("DENY"),
+			DenodoDataSource:                                 types.CapabilityState("DENY"),
+			CreateDenodoDataSource:                           types.CapabilityState("DENY"),
+			UpdateDenodoDataSource:                           types.CapabilityState("DENY"),
+			ShareDenodoDataSource:                            types.CapabilityState("DENY"),
+			DremioDataSource:                                 types.CapabilityState("DENY"),
+			CreateDremioDataSource:                           types.CapabilityState("DENY"),
+			UpdateDremioDataSource:                           types.CapabilityState("DENY"),
+			ShareDremioDataSource:                            types.CapabilityState("DENY"),
+			SalesforceDataSource:                             types.CapabilityState("DENY"),
+			CreateSalesforceDataSource:                       types.CapabilityState("DENY"),
+			UpdateSalesforceDataSource:                       types.CapabilityState("DENY"),
+			ShareSalesforceDataSource:                        types.CapabilityState("DENY"),
+			RadiantDataSource:                                types.CapabilityState("DENY"),
+			CreateRadiantDataSource:                          types.CapabilityState("DENY"),
+			UpdateRadiantDataSource:                          types.CapabilityState("DENY"),
+			ShareRadiantDataSource:                           types.CapabilityState("DENY"),
+			PayPalDataSource:                                 types.CapabilityState("DENY"),
+			CreatePayPalDataSource:                           types.CapabilityState("DENY"),
+			UpdatePayPalDataSource:                           types.CapabilityState("DENY"),
+			SharePayPalDataSource:                            types.CapabilityState("DENY"),
+			SquareDataSource:                                 types.CapabilityState("DENY"),
+			CreateSquareDataSource:                           types.CapabilityState("DENY"),
+			UpdateSquareDataSource:                           types.CapabilityState("DENY"),
+			ShareSquareDataSource:                            types.CapabilityState("DENY"),
+			GitHubDataSource:                                 types.CapabilityState("DENY"),
+			CreateGitHubDataSource:                           types.CapabilityState("DENY"),
+			UpdateGitHubDataSource:                           types.CapabilityState("DENY"),
+			ShareGitHubDataSource:                            types.CapabilityState("DENY"),
+			TwitterDataSource:                                types.CapabilityState("DENY"),
+			CreateTwitterDataSource:                          types.CapabilityState("DENY"),
+			UpdateTwitterDataSource:                          types.CapabilityState("DENY"),
+			ShareTwitterDataSource:                           types.CapabilityState("DENY"),
+			JiraDataSource:                                   types.CapabilityState("DENY"),
+			CreateJiraDataSource:                             types.CapabilityState("DENY"),
+			UpdateJiraDataSource:                             types.CapabilityState("DENY"),
+			ShareJiraDataSource:                              types.CapabilityState("DENY"),
+			ServiceNowDataSource:                             types.CapabilityState("DENY"),
+			CreateServiceNowDataSource:                       types.CapabilityState("DENY"),
+			UpdateServiceNowDataSource:                       types.CapabilityState("DENY"),
+			ShareServiceNowDataSource:                        types.CapabilityState("DENY"),
+			AdobeAnalyticsDataSource:                         types.CapabilityState("DENY"),
+			CreateAdobeAnalyticsDataSource:                   types.CapabilityState("DENY"),
+			UpdateAdobeAnalyticsDataSource:                   types.CapabilityState("DENY"),
+			ShareAdobeAnalyticsDataSource:                    types.CapabilityState("DENY"),
+			GoogleAnalyticsDataSource:                        types.CapabilityState("DENY"),
+			CreateGoogleAnalyticsDataSource:                  types.CapabilityState("DENY"),
+			UpdateGoogleAnalyticsDataSource:                  types.CapabilityState("DENY"),
+			ShareGoogleAnalyticsDataSource:                   types.CapabilityState("DENY"),
+			GoogleSheetsDataSource:                           types.CapabilityState("DENY"),
+			CreateGoogleSheetsDataSource:                     types.CapabilityState("DENY"),
+			UpdateGoogleSheetsDataSource:                     types.CapabilityState("DENY"),
+			ShareGoogleSheetsDataSource:                      types.CapabilityState("DENY"),
+			DocumentDbDataSource:                             types.CapabilityState("DENY"),
+			CreateDocumentDbDataSource:                       types.CapabilityState("DENY"),
+			UpdateDocumentDbDataSource:                       types.CapabilityState("DENY"),
+			ShareDocumentDbDataSource:                        types.CapabilityState("DENY"),
+			MongoDbDataSource:                                types.CapabilityState("DENY"),
+			CreateMongoDbDataSource:                          types.CapabilityState("DENY"),
+			UpdateMongoDbDataSource:                          types.CapabilityState("DENY"),
+			ShareMongoDbDataSource:                           types.CapabilityState("DENY"),
+			MongoAtlasDataSource:                             types.CapabilityState("DENY"),
+			CreateMongoAtlasDataSource:                       types.CapabilityState("DENY"),
+			UpdateMongoAtlasDataSource:                       types.CapabilityState("DENY"),
+			ShareMongoAtlasDataSource:                        types.CapabilityState("DENY"),
+			DynamoDbDataSource:                               types.CapabilityState("DENY"),
+			CreateDynamoDbDataSource:                         types.CapabilityState("DENY"),
+			UpdateDynamoDbDataSource:                         types.CapabilityState("DENY"),
+			ShareDynamoDbDataSource:                          types.CapabilityState("DENY"),
+			RemoteManagedBrowserAutomation:                   types.CapabilityState("DENY"),
+			BrowserAutomation:                                types.CapabilityState("DENY"),
+			EngramBuilder:                                    types.CapabilityState("DENY"),
+			KnowledgeMemory:                                  types.CapabilityState("DENY"),
+			CreateAndUpdateBrandKit:                          types.CapabilityState("DENY"),
+			CodeExecution:                                    types.CapabilityState("DENY"),
+			ShareFlows:                                       types.CapabilityState("DENY"),
+			ShareFlowsWithNamespace:                          types.CapabilityState("DENY"),
+			ImageGeneration:                                  types.CapabilityState("DENY"),
+			TaskManagement:                                   types.CapabilityState("DENY"),
+			QuickDesktop:                                     types.CapabilityState("DENY"),
+			ChatNotifications:                                types.CapabilityState("DENY"),
+			Skill:                                            types.CapabilityState("DENY"),
+			ShareSkill:                                       types.CapabilityState("DENY"),
+			ShareSkillWithNamespace:                          types.CapabilityState("DENY"),
+			Plugin:                                           types.CapabilityState("DENY"),
+			SharePlugin:                                      types.CapabilityState("DENY"),
+			UseSmartApprovals:                                types.CapabilityState("DENY"),
+			UseVoiceMode:                                     types.CapabilityState("DENY"),
+			ManageTriggers:                                   types.CapabilityState("DENY"),
+			Briefing:                                         types.CapabilityState("DENY"),
+			ACPAgents:                                        types.CapabilityState("DENY"),
+			SetSkillDefaultInstall:                           types.CapabilityState("DENY"),
+			SetSkillDefaultInstallForNamespace:               types.CapabilityState("DENY"),
+			SetChatAgentDefaultInstall:                       types.CapabilityState("DENY"),
 		},
 		Governance: &types.Governance{
 			DefaultCategoryEffects: map[string]types.DefaultCategoryEffect{
@@ -59172,6 +65764,189 @@ func TestUpdateRequestSnapshot_UpdateDashboard(t *testing.T) {
 									},
 								},
 							},
+							HierarchyList: &types.HierarchyFilterListControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterListControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+									SearchOptions: &types.HierarchyFilterListControlSearchOptions{
+										Visibility: types.Visibility("HIDDEN"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
+							HierarchyDropdown: &types.HierarchyFilterDropDownControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterDropDownControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
 						},
 						{
 							DateTimePicker: &types.FilterDateTimePickerControl{
@@ -59614,6 +66389,189 @@ func TestUpdateRequestSnapshot_UpdateDashboard(t *testing.T) {
 											},
 										},
 									},
+								},
+							},
+							HierarchyList: &types.HierarchyFilterListControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterListControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+									SearchOptions: &types.HierarchyFilterListControlSearchOptions{
+										Visibility: types.Visibility("HIDDEN"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
+							HierarchyDropdown: &types.HierarchyFilterDropDownControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterDropDownControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
 								},
 							},
 						},
@@ -60932,6 +67890,22 @@ func TestUpdateRequestSnapshot_UpdateDataSet(t *testing.T) {
 				},
 			},
 		},
+		UnmaterializedCalculatedColumns: []types.UnmaterializedCalculatedColumn{
+			{
+				ColumnId:   ptr.String("__ColumnId__"),
+				ColumnName: ptr.String("__ColumnName__"),
+				Expression: ptr.String("__Expression__"),
+				Type:       types.ColumnDataType("STRING"),
+				SubType:    types.ColumnDataSubType("FLOAT"),
+			},
+			{
+				ColumnId:   ptr.String("__ColumnId__"),
+				ColumnName: ptr.String("__ColumnName__"),
+				Expression: ptr.String("__Expression__"),
+				Type:       types.ColumnDataType("STRING"),
+				SubType:    types.ColumnDataSubType("FLOAT"),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -61058,6 +68032,19 @@ func TestUpdateRequestSnapshot_UpdateDataSource(t *testing.T) {
 				ClientId:     ptr.String("__ClientId__"),
 				ClientSecret: ptr.String("__ClientSecret__"),
 				Username:     ptr.String("__Username__"),
+			},
+			ServiceAccountCredentials: &types.ServiceAccountCredentials{
+				AdminAccountEmail:        ptr.String("__AdminAccountEmail__"),
+				ServiceAccountPrivateKey: ptr.String("__ServiceAccountPrivateKey__"),
+				ClientEmail:              ptr.String("__ClientEmail__"),
+			},
+			SharePointClientCredentials: &types.SharePointClientCredentials{
+				KmsKeyArn:      ptr.String("__KmsKeyArn__"),
+				CertThumbprint: ptr.String("__CertThumbprint__"),
+			},
+			OneDriveClientCredentials: &types.OneDriveClientCredentials{
+				KmsKeyArn:      ptr.String("__KmsKeyArn__"),
+				CertThumbprint: ptr.String("__CertThumbprint__"),
 			},
 		},
 		VpcConnectionProperties: &types.VpcConnectionProperties{
@@ -61511,6 +68498,76 @@ func TestUpdateRequestSnapshot_UpdateIdentityPropagationConfig(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_UpdateInboundConnector(t *testing.T) {
+	input := &UpdateInboundConnectorInput{
+		AwsAccountId:       ptr.String("__AwsAccountId__"),
+		InboundConnectorId: ptr.String("__InboundConnectorId__"),
+		Name:               ptr.String("__Name__"),
+		Description:        ptr.String("__Description__"),
+		InboundConnectorConfiguration: &types.InboundConnectorConfig{
+			InboundConnectorType: types.InboundConnectorType("QUICK_DESKTOP"),
+		},
+		InboundConnectorStatus: types.InboundConnectorStatus("ENABLED"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateInboundConnector(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateInboundConnector"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateInboundConnectorApplicationAssociations(t *testing.T) {
+	input := &UpdateInboundConnectorApplicationAssociationsInput{
+		AwsAccountId:       ptr.String("__AwsAccountId__"),
+		InboundConnectorId: ptr.String("__InboundConnectorId__"),
+		AssociateAccessControlApplications: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DisassociateAccessControlApplications: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateInboundConnectorApplicationAssociations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateInboundConnectorApplicationAssociations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_UpdateIpRestriction(t *testing.T) {
 	input := &UpdateIpRestrictionInput{
 		AwsAccountId: ptr.String("__AwsAccountId__"),
@@ -61692,6 +68749,44 @@ func TestUpdateRequestSnapshot_UpdateKnowledgeBasePermissions(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateKnowledgeBasePermissions"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateKnowledgeBaseRefreshSchedule(t *testing.T) {
+	input := &UpdateKnowledgeBaseRefreshScheduleInput{
+		AwsAccountId:    ptr.String("__AwsAccountId__"),
+		KnowledgeBaseId: ptr.String("__KnowledgeBaseId__"),
+		ScheduleId:      ptr.String("__ScheduleId__"),
+		ScheduleFrequency: &types.KnowledgeBaseRefreshFrequency{
+			Interval: types.KbRefreshInterval("DAILY"),
+			RefreshOnDay: &types.KnowledgeBaseScheduleRefreshOnEntity{
+				DayOfWeek:  types.KbDayOfWeek("SUNDAY"),
+				DayOfMonth: ptr.String("__DayOfMonth__"),
+			},
+		},
+		StartTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		State:     types.ScheduleState("ENABLED"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateKnowledgeBaseRefreshSchedule(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateKnowledgeBaseRefreshSchedule"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -61893,6 +68988,35 @@ func TestUpdateRequestSnapshot_UpdateRefreshSchedule(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateRefreshSchedule"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateResourcePermissions(t *testing.T) {
+	input := &UpdateResourcePermissionsInput{
+		AwsAccountId:           ptr.String("__AwsAccountId__"),
+		RoleType:               types.ServiceRoleType("QUICKSIGHT_MANAGED"),
+		CustomerManagedRoleArn: ptr.String("__CustomerManagedRoleArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateResourcePermissions(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateResourcePermissions"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -63601,6 +70725,189 @@ func TestUpdateRequestSnapshot_UpdateTemplate(t *testing.T) {
 									},
 								},
 							},
+							HierarchyList: &types.HierarchyFilterListControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterListControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+									SearchOptions: &types.HierarchyFilterListControlSearchOptions{
+										Visibility: types.Visibility("HIDDEN"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
+							HierarchyDropdown: &types.HierarchyFilterDropDownControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterDropDownControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
 						},
 						{
 							DateTimePicker: &types.FilterDateTimePickerControl{
@@ -64043,6 +71350,189 @@ func TestUpdateRequestSnapshot_UpdateTemplate(t *testing.T) {
 											},
 										},
 									},
+								},
+							},
+							HierarchyList: &types.HierarchyFilterListControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterListControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+									SearchOptions: &types.HierarchyFilterListControlSearchOptions{
+										Visibility: types.Visibility("HIDDEN"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
+								},
+							},
+							HierarchyDropdown: &types.HierarchyFilterDropDownControl{
+								FilterControlId: ptr.String("__FilterControlId__"),
+								SourceFilterId:  ptr.String("__SourceFilterId__"),
+								Title:           ptr.String("__Title__"),
+								DisplayOptions: &types.HierarchyFilterDropDownControlDisplayOptions{
+									TitleOptions: &types.LabelOptions{
+										Visibility: types.Visibility("HIDDEN"),
+										FontConfiguration: &types.FontConfiguration{
+											FontSize: &types.FontSize{
+												Relative: types.RelativeFontSize("EXTRA_SMALL"),
+												Absolute: ptr.String("__Absolute__"),
+											},
+											FontDecoration: types.FontDecoration("UNDERLINE"),
+											FontColor:      ptr.String("__FontColor__"),
+											FontWeight: &types.FontWeight{
+												Name: types.FontWeightName("NORMAL"),
+											},
+											FontStyle:  types.FontStyle("NORMAL"),
+											FontFamily: ptr.String("__FontFamily__"),
+										},
+										CustomLabel: ptr.String("__CustomLabel__"),
+									},
+									InfoIconLabelOptions: &types.SheetControlInfoIconLabelOptions{
+										Visibility:   types.Visibility("HIDDEN"),
+										InfoIconText: ptr.String("__InfoIconText__"),
+									},
+								},
+								Type:       types.SheetControlListType("MULTI_SELECT"),
+								CommitMode: types.CommitMode("AUTO"),
+								ControlSortConfigurations: []types.ControlSortConfiguration{
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+									{
+										SelectableValuesSort: &types.SelectableValuesSort{
+											Direction: types.ControlSortDirection("ASC"),
+										},
+										ControlColumnSort: &types.AggregationSortConfiguration{
+											Column: &types.ColumnIdentifier{
+												DataSetIdentifier: ptr.String("__DataSetIdentifier__"),
+												TopicIdentifier:   ptr.String("__TopicIdentifier__"),
+												ColumnName:        ptr.String("__ColumnName__"),
+											},
+											SortDirection: types.SortDirection("ASC"),
+											AggregationFunction: &types.AggregationFunction{
+												NumericalAggregationFunction: &types.NumericalAggregationFunction{
+													SimpleNumericalAggregation: types.SimpleNumericalAggregationFunction("SUM"),
+													PercentileAggregation: &types.PercentileAggregation{
+														PercentileValue: ptr.Float64(1.0),
+													},
+												},
+												CategoricalAggregationFunction: types.CategoricalAggregationFunction("COUNT"),
+												DateAggregationFunction:        types.DateAggregationFunction("COUNT"),
+												AttributeAggregationFunction: &types.AttributeAggregationFunction{
+													SimpleAttributeAggregation: types.SimpleAttributeAggregationFunction("UNIQUE_VALUE"),
+													ValueForMultipleValues:     ptr.String("__ValueForMultipleValues__"),
+												},
+											},
+										},
+									},
+								},
+								ControlTitleFormatText: &types.ControlTitleFormatText{
+									PlainText: ptr.String("__PlainText__"),
+									RichText:  ptr.String("__RichText__"),
 								},
 							},
 						},

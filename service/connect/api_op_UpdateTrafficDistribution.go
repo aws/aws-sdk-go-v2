@@ -59,6 +59,18 @@ type UpdateTrafficDistributionInput struct {
 	// The distribution of agents between the instance and its replica(s).
 	AgentConfig *types.AgentConfig
 
+	// Specifies the distribution of every channel, including queued callbacks, in one
+	// request. If you also include TelephonyConfig , AgentConfig , or SignInConfig ,
+	// Amazon Connect uses that distribution for its channel and applies ChannelsConfig
+	// to the remaining channels.
+	//
+	// Use ChannelsConfig to shift customer first callbacks between Regions. It
+	// doesn't affect agent first callbacks. You can use it only on a default
+	// TrafficDistributionGroup . If you call UpdateTrafficDistribution with
+	// ChannelsConfig on a non-default TrafficDistributionGroup , you get an
+	// InvalidRequestException .
+	ChannelsConfig *types.ChannelsConfig
+
 	// The distribution that determines which Amazon Web Services Regions should be
 	// used to sign in agents in to both the instance and its replica(s).
 	SignInConfig *types.SignInConfig
@@ -79,6 +91,11 @@ func (v *UpdateTrafficDistributionInput) SerializeMembers(s smithy.ShapeSerializ
 	if v.AgentConfig != nil {
 		s.WriteStruct(schemas.UpdateTrafficDistributionRequest_AgentConfig)
 		v.AgentConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ChannelsConfig != nil {
+		s.WriteStruct(schemas.UpdateTrafficDistributionRequest_ChannelsConfig)
+		v.ChannelsConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
 	if v.Id != nil {

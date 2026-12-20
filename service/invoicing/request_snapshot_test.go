@@ -292,6 +292,7 @@ func TestCheckRequestSnapshot_CreateProcurementPortalPreference(t *testing.T) {
 		ProcurementPortalName: types.ProcurementPortalName("SAP_BUSINESS_NETWORK"),
 		BuyerDomain:           types.BuyerDomain("NetworkID"),
 		BuyerIdentifier:       ptr.String("__BuyerIdentifier__"),
+		EinvoiceDeliveryEmail: ptr.String("__EinvoiceDeliveryEmail__"),
 		SupplierDomain:        types.SupplierDomain("NetworkID"),
 		SupplierIdentifier:    ptr.String("__SupplierIdentifier__"),
 		Selector: &types.ProcurementPortalPreferenceSelector{
@@ -313,6 +314,7 @@ func TestCheckRequestSnapshot_CreateProcurementPortalPreference(t *testing.T) {
 			SupplierIdentifier:                ptr.String("__SupplierIdentifier__"),
 			ProcurementPortalSharedSecret:     ptr.String("__ProcurementPortalSharedSecret__"),
 			ProcurementPortalInstanceEndpoint: ptr.String("__ProcurementPortalInstanceEndpoint__"),
+			EinvoiceDeliveryEmail:             ptr.String("__EinvoiceDeliveryEmail__"),
 		},
 		EinvoiceDeliveryEnabled: ptr.Bool(true),
 		EinvoiceDeliveryPreference: &types.EinvoiceDeliveryPreference{
@@ -339,6 +341,10 @@ func TestCheckRequestSnapshot_CreateProcurementPortalPreference(t *testing.T) {
 			EinvoiceDeliveryActivationDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		},
 		PurchaseOrderRetrievalEnabled: ptr.Bool(true),
+		MarketplacePunchOutEnabled:    ptr.Bool(true),
+		MarketplacePunchOutPreference: &types.MarketplacePunchOutPreference{
+			ApprovalRequestRedirectUrl: ptr.String("__ApprovalRequestRedirectUrl__"),
+		},
 		Contacts: []types.Contact{
 			{
 				Name:  ptr.String("__Name__"),
@@ -436,6 +442,34 @@ func TestCheckRequestSnapshot_DeleteProcurementPortalPreference(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteProcurementPortalPreference"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetEinvoiceDocument(t *testing.T) {
+	input := &GetEinvoiceDocumentInput{
+		EinvoiceId:     ptr.String("__EinvoiceId__"),
+		DocumentFormat: types.DocumentFormat("UBL_2_1"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetEinvoiceDocument(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetEinvoiceDocument"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -747,6 +781,7 @@ func TestCheckRequestSnapshot_PutProcurementPortalPreference(t *testing.T) {
 			SupplierIdentifier:                ptr.String("__SupplierIdentifier__"),
 			ProcurementPortalSharedSecret:     ptr.String("__ProcurementPortalSharedSecret__"),
 			ProcurementPortalInstanceEndpoint: ptr.String("__ProcurementPortalInstanceEndpoint__"),
+			EinvoiceDeliveryEmail:             ptr.String("__EinvoiceDeliveryEmail__"),
 		},
 		EinvoiceDeliveryEnabled: ptr.Bool(true),
 		EinvoiceDeliveryPreference: &types.EinvoiceDeliveryPreference{
@@ -773,6 +808,10 @@ func TestCheckRequestSnapshot_PutProcurementPortalPreference(t *testing.T) {
 			EinvoiceDeliveryActivationDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		},
 		PurchaseOrderRetrievalEnabled: ptr.Bool(true),
+		MarketplacePunchOutEnabled:    ptr.Bool(true),
+		MarketplacePunchOutPreference: &types.MarketplacePunchOutPreference{
+			ApprovalRequestRedirectUrl: ptr.String("__ApprovalRequestRedirectUrl__"),
+		},
 		Contacts: []types.Contact{
 			{
 				Name:  ptr.String("__Name__"),
@@ -1090,6 +1129,7 @@ func TestUpdateRequestSnapshot_CreateProcurementPortalPreference(t *testing.T) {
 		ProcurementPortalName: types.ProcurementPortalName("SAP_BUSINESS_NETWORK"),
 		BuyerDomain:           types.BuyerDomain("NetworkID"),
 		BuyerIdentifier:       ptr.String("__BuyerIdentifier__"),
+		EinvoiceDeliveryEmail: ptr.String("__EinvoiceDeliveryEmail__"),
 		SupplierDomain:        types.SupplierDomain("NetworkID"),
 		SupplierIdentifier:    ptr.String("__SupplierIdentifier__"),
 		Selector: &types.ProcurementPortalPreferenceSelector{
@@ -1111,6 +1151,7 @@ func TestUpdateRequestSnapshot_CreateProcurementPortalPreference(t *testing.T) {
 			SupplierIdentifier:                ptr.String("__SupplierIdentifier__"),
 			ProcurementPortalSharedSecret:     ptr.String("__ProcurementPortalSharedSecret__"),
 			ProcurementPortalInstanceEndpoint: ptr.String("__ProcurementPortalInstanceEndpoint__"),
+			EinvoiceDeliveryEmail:             ptr.String("__EinvoiceDeliveryEmail__"),
 		},
 		EinvoiceDeliveryEnabled: ptr.Bool(true),
 		EinvoiceDeliveryPreference: &types.EinvoiceDeliveryPreference{
@@ -1137,6 +1178,10 @@ func TestUpdateRequestSnapshot_CreateProcurementPortalPreference(t *testing.T) {
 			EinvoiceDeliveryActivationDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		},
 		PurchaseOrderRetrievalEnabled: ptr.Bool(true),
+		MarketplacePunchOutEnabled:    ptr.Bool(true),
+		MarketplacePunchOutPreference: &types.MarketplacePunchOutPreference{
+			ApprovalRequestRedirectUrl: ptr.String("__ApprovalRequestRedirectUrl__"),
+		},
 		Contacts: []types.Contact{
 			{
 				Name:  ptr.String("__Name__"),
@@ -1234,6 +1279,34 @@ func TestUpdateRequestSnapshot_DeleteProcurementPortalPreference(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteProcurementPortalPreference"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetEinvoiceDocument(t *testing.T) {
+	input := &GetEinvoiceDocumentInput{
+		EinvoiceId:     ptr.String("__EinvoiceId__"),
+		DocumentFormat: types.DocumentFormat("UBL_2_1"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetEinvoiceDocument(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetEinvoiceDocument"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1545,6 +1618,7 @@ func TestUpdateRequestSnapshot_PutProcurementPortalPreference(t *testing.T) {
 			SupplierIdentifier:                ptr.String("__SupplierIdentifier__"),
 			ProcurementPortalSharedSecret:     ptr.String("__ProcurementPortalSharedSecret__"),
 			ProcurementPortalInstanceEndpoint: ptr.String("__ProcurementPortalInstanceEndpoint__"),
+			EinvoiceDeliveryEmail:             ptr.String("__EinvoiceDeliveryEmail__"),
 		},
 		EinvoiceDeliveryEnabled: ptr.Bool(true),
 		EinvoiceDeliveryPreference: &types.EinvoiceDeliveryPreference{
@@ -1571,6 +1645,10 @@ func TestUpdateRequestSnapshot_PutProcurementPortalPreference(t *testing.T) {
 			EinvoiceDeliveryActivationDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		},
 		PurchaseOrderRetrievalEnabled: ptr.Bool(true),
+		MarketplacePunchOutEnabled:    ptr.Bool(true),
+		MarketplacePunchOutPreference: &types.MarketplacePunchOutPreference{
+			ApprovalRequestRedirectUrl: ptr.String("__ApprovalRequestRedirectUrl__"),
+		},
 		Contacts: []types.Contact{
 			{
 				Name:  ptr.String("__Name__"),

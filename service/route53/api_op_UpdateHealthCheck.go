@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -173,6 +175,15 @@ type UpdateHealthCheckInput struct {
 	// Type is TCP , Route 53 doesn't pass a Host header.
 	FullyQualifiedDomainName *string
 
+	// The ID of the health check source from which Route 53 sends requests to the
+	// endpoint. Applies only to health checks that have an EndpointType of PRIVATE .
+	// The health check source must be in the same account and have a status of
+	// CREATE_COMPLETED .
+	//
+	// Each health check source supports a limited number of active health checks. If
+	// you reach that limit, specify a different health check source.
+	HealthCheckSourceId *string
+
 	// A sequential counter that Amazon Route 53 sets to 1 when you create a health
 	// check and increments by 1 each time you update settings for the health check.
 	//
@@ -221,10 +232,11 @@ type UpdateHealthCheckInput struct {
 	//   shorten IPv6 addresses as described in RFC 5952, for example,
 	//   2001:db8:85a3::abcd:1:2345 .
 	//
-	// If the endpoint is an EC2 instance, we recommend that you create an Elastic IP
-	// address, associate it with your EC2 instance, and specify the Elastic IP address
-	// for IPAddress . This ensures that the IP address of your instance never changes.
-	// For more information, see the applicable documentation:
+	// For a public health check, if the endpoint is an EC2 instance, we recommend
+	// that you create an Elastic IP address, associate it with your EC2 instance, and
+	// specify the Elastic IP address for IPAddress . This ensures that the IP address
+	// of your instance never changes. For more information, see the applicable
+	// documentation:
 	//
 	//   - Linux: [Elastic IP Addresses (EIP)]in the Amazon EC2 User Guide for Linux Instances
 	//
@@ -236,16 +248,22 @@ type UpdateHealthCheckInput struct {
 	//
 	// For more information, see [FullyQualifiedDomainName].
 	//
-	// Constraints: Route 53 can't check the health of endpoints for which the IP
-	// address is in local, private, non-routable, or multicast ranges. For more
-	// information about IP addresses for which you can't create health checks, see the
-	// following documents:
+	// Constraints: For a public health check ( EndpointType of PUBLIC , the default),
+	// Route 53 can't check the health of endpoints for which the IP address is in
+	// local, private, non-routable, or multicast ranges. For more information about IP
+	// addresses for which you can't create public health checks, see the following
+	// documents:
 	//
 	// [RFC 5735, Special Use IPv4 Addresses]
 	//
 	// [RFC 6598, IANA-Reserved IPv4 Prefix for Shared Address Space]
 	//
 	// [RFC 5156, Special-Use IPv6 Addresses]
+	//
+	// For a private endpoint health check ( EndpointType of PRIVATE ), if you specify
+	// IPAddress , it must be a private IPv4 or IPv6 address. Route 53 sends health
+	// checks to it from the health check source that you specify in
+	// HealthCheckSourceId .
 	//
 	// [RFC 5735, Special Use IPv4 Addresses]: https://tools.ietf.org/html/rfc5735
 	// [FullyQualifiedDomainName]: https://docs.aws.amazon.com/Route53/latest/APIReference/API_UpdateHealthCheck.html#Route53-UpdateHealthCheck-request-FullyQualifiedDomainName
@@ -320,6 +338,71 @@ type UpdateHealthCheckInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateHealthCheckInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateHealthCheckRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateHealthCheckInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AlarmIdentifier != nil {
+		s.WriteStruct(schemas.UpdateHealthCheckRequest_AlarmIdentifier)
+		v.AlarmIdentifier.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ChildHealthChecks != nil {
+		serializeChildHealthCheckList(s, schemas.UpdateHealthCheckRequest_ChildHealthChecks, v.ChildHealthChecks)
+	}
+	if v.Disabled != nil {
+		s.WriteBool(schemas.UpdateHealthCheckRequest_Disabled, *v.Disabled)
+	}
+	if v.EnableSNI != nil {
+		s.WriteBool(schemas.UpdateHealthCheckRequest_EnableSNI, *v.EnableSNI)
+	}
+	if v.FailureThreshold != nil {
+		s.WriteInt32(schemas.UpdateHealthCheckRequest_FailureThreshold, *v.FailureThreshold)
+	}
+	if v.FullyQualifiedDomainName != nil {
+		s.WriteString(schemas.UpdateHealthCheckRequest_FullyQualifiedDomainName, *v.FullyQualifiedDomainName)
+	}
+	if v.HealthCheckId != nil {
+		s.WriteString(schemas.UpdateHealthCheckRequest_HealthCheckId, *v.HealthCheckId)
+	}
+	if v.HealthCheckSourceId != nil {
+		s.WriteString(schemas.UpdateHealthCheckRequest_HealthCheckSourceId, *v.HealthCheckSourceId)
+	}
+	if v.HealthCheckVersion != nil {
+		s.WriteInt64(schemas.UpdateHealthCheckRequest_HealthCheckVersion, *v.HealthCheckVersion)
+	}
+	if v.HealthThreshold != nil {
+		s.WriteInt32(schemas.UpdateHealthCheckRequest_HealthThreshold, *v.HealthThreshold)
+	}
+	if v.IPAddress != nil {
+		s.WriteString(schemas.UpdateHealthCheckRequest_IPAddress, *v.IPAddress)
+	}
+	if v.InsufficientDataHealthStatus != "" {
+		s.WriteString(schemas.UpdateHealthCheckRequest_InsufficientDataHealthStatus, string(v.InsufficientDataHealthStatus))
+	}
+	if v.Inverted != nil {
+		s.WriteBool(schemas.UpdateHealthCheckRequest_Inverted, *v.Inverted)
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.UpdateHealthCheckRequest_Port, *v.Port)
+	}
+	if v.Regions != nil {
+		serializeHealthCheckRegionList(s, schemas.UpdateHealthCheckRequest_Regions, v.Regions)
+	}
+	if v.ResetElements != nil {
+		serializeResettableElementNameList(s, schemas.UpdateHealthCheckRequest_ResetElements, v.ResetElements)
+	}
+	if v.ResourcePath != nil {
+		s.WriteString(schemas.UpdateHealthCheckRequest_ResourcePath, *v.ResourcePath)
+	}
+	if v.SearchString != nil {
+		s.WriteString(schemas.UpdateHealthCheckRequest_SearchString, *v.SearchString)
+	}
+}
+
 // A complex type that contains the response to the UpdateHealthCheck request.
 type UpdateHealthCheckOutput struct {
 
@@ -334,13 +417,34 @@ type UpdateHealthCheckOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateHealthCheckOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateHealthCheckResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateHealthCheckOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HealthCheck != nil {
+		s.WriteStruct(schemas.UpdateHealthCheckResponse_HealthCheck)
+		v.HealthCheck.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *UpdateHealthCheckOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateHealthCheckResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateHealthCheckResponse_HealthCheck:
+			v.HealthCheck = &types.HealthCheck{}
+			return v.HealthCheck.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateHealthCheckMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpUpdateHealthCheck{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateHealthCheck, schemas.UpdateHealthCheckRequest, schemas.UpdateHealthCheckResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpUpdateHealthCheck{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateHealthCheck, schemas.UpdateHealthCheckRequest, schemas.UpdateHealthCheckResponse), output: &UpdateHealthCheckOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

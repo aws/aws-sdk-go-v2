@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetImageAncestryResponse><imageAncestryEntrySet><item><creationDate>2000-01-01T00:00:00Z</creationDate><imageId>__ImageId__</imageId><imageOwnerAlias>__ImageOwnerAlias__</imageOwnerAlias><sourceImageId>__SourceImageId__</sourceImageId><sourceImageRegion>__SourceImageRegion__</sourceImageRegion></item><item><creationDate>2000-01-01T00:00:00Z</creationDate><imageId>__ImageId__</imageId><imageOwnerAlias>__ImageOwnerAlias__</imageOwnerAlias><sourceImageId>__SourceImageId__</sourceImageId><sourceImageRegion>__SourceImageRegion__</sourceImageRegion></item></imageAncestryEntrySet></GetImageAncestryResponse>

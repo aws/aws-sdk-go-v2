@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"decision":"ALLOW","metrics":[{"includedQuantity":1,"metricId":"__MetricId__","remainingQuantity":1,"usedQuantity":1},{"includedQuantity":1,"metricId":"__MetricId__","remainingQuantity":1,"usedQuantity":1}],"planId":"__PlanId__","reason":{"category":"CAPABILITY","code":"ALLOWED"}}

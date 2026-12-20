@@ -28,6 +28,7 @@
         "api_op_PutRawEvents.go",
         "api_op_PutResourcePolicy.go",
         "api_op_RevokeResource.go",
+        "api_op_RotateWebhookCredentials.go",
         "api_op_TagResource.go",
         "api_op_UntagResource.go",
         "api_op_UpdateEventBus.go",
@@ -57,7 +58,7 @@
         "types/types_exported_test.go",
         "validators.go"
     ],
-    "go": "1.24",
+    "go": "1.25",
     "module": "github.com/aws/aws-sdk-go-v2/service/eventbridgev2",
     "unstable": false
 }

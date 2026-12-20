@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<UnassignIpv6AddressesResponse><networkInterfaceId>__NetworkInterfaceId__</networkInterfaceId><unassignedIpv6Addresses><item>__Member__</item><item>__Member__</item></unassignedIpv6Addresses><unassignedIpv6PrefixSet><item>__Member__</item><item>__Member__</item></unassignedIpv6PrefixSet></UnassignIpv6AddressesResponse>

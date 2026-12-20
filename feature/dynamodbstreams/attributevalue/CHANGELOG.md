@@ -1,3 +1,121 @@
+# v1.20.32 (2026-12-17)
+
+* **Bug Fix**: Fix a panic in `Marshal` when encoding a slice or array whose element type is a named byte type, such as `type myByte byte`.
+* **Bug Fix**: Fix a panic when unmarshaling a binary attribute into a fixed-size byte array whose length differs from the value's. The bytes that fit are now copied and the rest of the array is zeroed.
+* **Dependency Update**: Bump minimum Go version to 1.25.
+* **Dependency Update**: Update to smithy-go v1.31.2.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.20.31 (2026-12-15)
+
+* **Dependency Update**: Update to smithy-go v1.31.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.20.30 (2026-12-14)
+
+* **Dependency Update**: Update to smithy-go v1.30.0.
+* **Dependency Update**: Update to smithy-go v1.30.1.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.20.29 (2026-12-10)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.20.28 (2026-12-09)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.20.27 (2026-12-08)
+
+* **Dependency Update**: Update to smithy-go v1.29.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.20.26 (2026-12-01)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.20.25 (2026-11-27)
+
+* **Dependency Update**: Update smithy-go to v1.28.11
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.20.24 (2026-11-25)
+
+* **Dependency Update**: Update to smithy-go v1.28.10.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.20.23 (2026-11-17)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.20.22 (2026-11-16)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.20.21 (2026-11-10)
+
+* **Bug Fix**: Fix a panic in `Marshal` and `MarshalMap` when a typed nil pointer with a pointer-receiver `Marshaler` is held in an interface or is the inner pointer of a double pointer. These values are encoded as `AttributeValueMemberNULL` again.
+* **Dependency Update**: Update to smithy-go v1.28.9.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.20.20 (2026-11-06)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.20.19 (2026-11-05)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.20.18 (2026-11-04)
+
+* **Dependency Update**: Update to smithy-go v1.28.8.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.20.17 (2026-10-30)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.20.16 (2026-10-27)
+
+* **Dependency Update**: Update to smithy-go v1.28.7.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.20.15 (2026-10-22)
+
+* **Bug Fix**: Update smithy-go to v1.28.6
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.20.14 (2026-10-20)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.20.13 (2026-10-19)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.20.12 (2026-10-14)
+
+* **Bug Fix**: attributevalue marshal to AttributeValueMemberNULL with double pointer when outer pointer is not nil
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.20.11 (2026-10-09.2)
+
+* **Dependency Update**: Update to smithy-go v1.28.5.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.20.10 (2026-10-08)
+
+* **Dependency Update**: Update to smithy-go v1.28.4.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.20.9 (2026-10-06)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
+# v1.20.8 (2026-09-30)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.20.7 (2026-09-24)
 
 * **Dependency Update**: Updated to the latest SDK module versions

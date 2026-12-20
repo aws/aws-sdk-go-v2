@@ -7,35 +7,50 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var GetItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "GetItem",
-}, smithy.ShapeTypeOperation, 0)
+const ns = "smithy.protocoltests.rpcv2Cbor"
 
-var _RpcV2CborQueryCompatible = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "RpcV2CborQueryCompatible",
-}, smithy.ShapeTypeService, 0, &smithytraits.AWSQueryCompatible{})
+const (
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	kT = smithy.ShapeTypeStructure
+)
 
-var RpcV2CborQueryCompatible = smithy.NewServiceSchema(_RpcV2CborQueryCompatible, "2099-01-01")
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
 
-var GetItemInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "GetItemInput",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetItemOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "GetItemOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var ItemNotFound = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "ItemNotFound",
-}, smithy.ShapeTypeStructure, 0, &smithytraits.AWSQueryError{ErrorCode: "aws.protocolstests.json#ItemNotFound",
-	StatusCode: 404})
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+var e9wAJ,
+	eHpEu,
+	euooE,
+	eFKOB,
+	eMVrs smithy.SchemaExtensions
+
+var i9wAJ = n("GetItem")
+var iHpEu = n("RpcV2CborQueryCompatible")
+var iuooE = n("GetItemInput")
+var iFKOB = n("GetItemOutput")
+var iMVrs = n("ItemNotFound")
+
+var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.AWSQueryCompatible{}}}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "aws.protocolstests.json#ItemNotFound",
+	StatusCode: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x200}
+
+var s9wAJ = s(&i9wAJ, nil, nil, kO, &e9wAJ)
+var sHpEu = s(&iHpEu, nil, &t1, kV, &eHpEu)
+var suooE = s(&iuooE, nil, nil, kT, &euooE)
+var sFKOB = s(&iFKOB, nil, nil, kT, &eFKOB)
+var sMVrs = s(&iMVrs, nil, &t2, kT, &eMVrs)
+
+var GetItem = &s9wAJ
+
+var _RpcV2CborQueryCompatible = &sHpEu
+
+var GetItemInput = &suooE
+
+var GetItemOutput = &sFKOB
+
+var ItemNotFound = &sMVrs
+
+var RpcV2CborQueryCompatible = &smithy.ServiceSchema{Schema: &sHpEu, Version: "2099-01-01"}

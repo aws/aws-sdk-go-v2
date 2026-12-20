@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ModifyAccountAttributesResponse><ModifyAccountAttributesResult><IdentityConfiguration><IdentityFederation><Mode>DEFAULT</Mode></IdentityFederation><SystemRolesFederation><Roles><SystemRoleName>__Member__</SystemRoleName><SystemRoleName>__Member__</SystemRoleName></Roles></SystemRolesFederation></IdentityConfiguration></ModifyAccountAttributesResult></ModifyAccountAttributesResponse>

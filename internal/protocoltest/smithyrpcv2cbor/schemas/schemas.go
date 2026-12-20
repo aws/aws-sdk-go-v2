@@ -4,938 +4,811 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var EmptyInputOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "EmptyInputOutput",
-}, smithy.ShapeTypeOperation, 0)
-
-var Float16 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "Float16",
-}, smithy.ShapeTypeOperation, 0)
-
-var FractionalSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "FractionalSeconds",
-}, smithy.ShapeTypeOperation, 0)
-
-var GreetingWithErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "GreetingWithErrors",
-}, smithy.ShapeTypeOperation, 0)
-
-var NoInputOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "NoInputOutput",
-}, smithy.ShapeTypeOperation, 0)
-
-var OperationWithDefaults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "OperationWithDefaults",
-}, smithy.ShapeTypeOperation, 0)
-
-var OptionalInputOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "OptionalInputOutput",
-}, smithy.ShapeTypeOperation, 0)
-
-var RecursiveShapes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "RecursiveShapes",
-}, smithy.ShapeTypeOperation, 0)
-
-var RpcV2CborDenseMaps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "RpcV2CborDenseMaps",
-}, smithy.ShapeTypeOperation, 0)
-
-var RpcV2CborLists = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "RpcV2CborLists",
-}, smithy.ShapeTypeOperation, 0)
-
-var RpcV2CborSparseMaps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "RpcV2CborSparseMaps",
-}, smithy.ShapeTypeOperation, 0)
-
-var RpcV2CborUnions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "RpcV2CborUnions",
-}, smithy.ShapeTypeOperation, 0)
-
-var SimpleScalarProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "SimpleScalarProperties",
-}, smithy.ShapeTypeOperation, 0)
-
-var SparseNullsOperation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "SparseNullsOperation",
-}, smithy.ShapeTypeOperation, 0)
-
-var _RpcV2Protocol = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "RpcV2Protocol",
-}, smithy.ShapeTypeService, 0)
-
-var RpcV2Protocol = smithy.NewServiceSchema(_RpcV2Protocol, "2020-07-14")
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.framework",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 2)
-var ValidationException_message *smithy.Schema
-
-var ValidationException_fieldList *smithy.Schema
-
-var ValidationExceptionField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.framework",
-	Name:      "ValidationExceptionField",
-}, smithy.ShapeTypeStructure, 2)
-var ValidationExceptionField_path *smithy.Schema
-
-var ValidationExceptionField_message *smithy.Schema
-
-var _ValidationExceptionFieldList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.framework",
-	Name:      "ValidationExceptionFieldList",
-}, smithy.ShapeTypeList, 1)
-var _ValidationExceptionFieldList_member *smithy.Schema
-
-var EmptyStructure = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "EmptyStructure",
-}, smithy.ShapeTypeStructure, 0)
-
-var Float16Output = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "Float16Output",
-}, smithy.ShapeTypeStructure, 1)
-var Float16Output_value *smithy.Schema
-
-var FractionalSecondsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "FractionalSecondsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var FractionalSecondsOutput_datetime *smithy.Schema
-
-var GreetingWithErrorsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "GreetingWithErrorsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GreetingWithErrorsOutput_greeting *smithy.Schema
-
-var OperationWithDefaultsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "OperationWithDefaultsInput",
-}, smithy.ShapeTypeStructure, 4)
-var OperationWithDefaultsInput_defaults *smithy.Schema
-
-var OperationWithDefaultsInput_clientOptionalDefaults *smithy.Schema
-
-var OperationWithDefaultsInput_topLevelDefault *smithy.Schema
-
-var OperationWithDefaultsInput_otherTopLevelDefault *smithy.Schema
-
-var OperationWithDefaultsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "OperationWithDefaultsOutput",
-}, smithy.ShapeTypeStructure, 23)
-var OperationWithDefaultsOutput_defaultString *smithy.Schema
-
-var OperationWithDefaultsOutput_defaultBoolean *smithy.Schema
-
-var OperationWithDefaultsOutput_defaultList *smithy.Schema
-
-var OperationWithDefaultsOutput_defaultTimestamp *smithy.Schema
-
-var OperationWithDefaultsOutput_defaultBlob *smithy.Schema
-
-var OperationWithDefaultsOutput_defaultByte *smithy.Schema
-
-var OperationWithDefaultsOutput_defaultShort *smithy.Schema
-
-var OperationWithDefaultsOutput_defaultInteger *smithy.Schema
-
-var OperationWithDefaultsOutput_defaultLong *smithy.Schema
-
-var OperationWithDefaultsOutput_defaultFloat *smithy.Schema
-
-var OperationWithDefaultsOutput_defaultDouble *smithy.Schema
-
-var OperationWithDefaultsOutput_defaultMap *smithy.Schema
-
-var OperationWithDefaultsOutput_defaultEnum *smithy.Schema
-
-var OperationWithDefaultsOutput_defaultIntEnum *smithy.Schema
-
-var OperationWithDefaultsOutput_emptyString *smithy.Schema
-
-var OperationWithDefaultsOutput_falseBoolean *smithy.Schema
-
-var OperationWithDefaultsOutput_emptyBlob *smithy.Schema
-
-var OperationWithDefaultsOutput_zeroByte *smithy.Schema
-
-var OperationWithDefaultsOutput_zeroShort *smithy.Schema
-
-var OperationWithDefaultsOutput_zeroInteger *smithy.Schema
-
-var OperationWithDefaultsOutput_zeroLong *smithy.Schema
-
-var OperationWithDefaultsOutput_zeroFloat *smithy.Schema
-
-var OperationWithDefaultsOutput_zeroDouble *smithy.Schema
-
-var SimpleStructure = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "SimpleStructure",
-}, smithy.ShapeTypeStructure, 1)
-var SimpleStructure_value *smithy.Schema
-
-var RecursiveShapesInputOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "RecursiveShapesInputOutput",
-}, smithy.ShapeTypeStructure, 1)
-var RecursiveShapesInputOutput_nested *smithy.Schema
-
-var RpcV2CborDenseMapsInputOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "RpcV2CborDenseMapsInputOutput",
-}, smithy.ShapeTypeStructure, 5)
-var RpcV2CborDenseMapsInputOutput_denseStructMap *smithy.Schema
-
-var RpcV2CborDenseMapsInputOutput_denseNumberMap *smithy.Schema
-
-var RpcV2CborDenseMapsInputOutput_denseBooleanMap *smithy.Schema
-
-var RpcV2CborDenseMapsInputOutput_denseStringMap *smithy.Schema
-
-var RpcV2CborDenseMapsInputOutput_denseSetMap *smithy.Schema
-
-var RpcV2CborListInputOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "RpcV2CborListInputOutput",
-}, smithy.ShapeTypeStructure, 10)
-var RpcV2CborListInputOutput_stringList *smithy.Schema
-
-var RpcV2CborListInputOutput_stringSet *smithy.Schema
-
-var RpcV2CborListInputOutput_integerList *smithy.Schema
-
-var RpcV2CborListInputOutput_booleanList *smithy.Schema
-
-var RpcV2CborListInputOutput_timestampList *smithy.Schema
-
-var RpcV2CborListInputOutput_enumList *smithy.Schema
-
-var RpcV2CborListInputOutput_intEnumList *smithy.Schema
-
-var RpcV2CborListInputOutput_nestedStringList *smithy.Schema
-
-var RpcV2CborListInputOutput_structureList *smithy.Schema
-
-var RpcV2CborListInputOutput_blobList *smithy.Schema
-
-var RpcV2CborSparseMapsInputOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "RpcV2CborSparseMapsInputOutput",
-}, smithy.ShapeTypeStructure, 5)
-var RpcV2CborSparseMapsInputOutput_sparseStructMap *smithy.Schema
-
-var RpcV2CborSparseMapsInputOutput_sparseNumberMap *smithy.Schema
-
-var RpcV2CborSparseMapsInputOutput_sparseBooleanMap *smithy.Schema
-
-var RpcV2CborSparseMapsInputOutput_sparseStringMap *smithy.Schema
-
-var RpcV2CborSparseMapsInputOutput_sparseSetMap *smithy.Schema
-
-var RpcV2CborUnionInputOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "RpcV2CborUnionInputOutput",
-}, smithy.ShapeTypeStructure, 2)
-var RpcV2CborUnionInputOutput_contents *smithy.Schema
-
-var RpcV2CborUnionInputOutput_otherValue *smithy.Schema
-
-var SimpleScalarStructure = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "SimpleScalarStructure",
-}, smithy.ShapeTypeStructure, 10)
-var SimpleScalarStructure_trueBooleanValue *smithy.Schema
-
-var SimpleScalarStructure_falseBooleanValue *smithy.Schema
-
-var SimpleScalarStructure_byteValue *smithy.Schema
-
-var SimpleScalarStructure_doubleValue *smithy.Schema
-
-var SimpleScalarStructure_floatValue *smithy.Schema
-
-var SimpleScalarStructure_integerValue *smithy.Schema
-
-var SimpleScalarStructure_longValue *smithy.Schema
-
-var SimpleScalarStructure_shortValue *smithy.Schema
-
-var SimpleScalarStructure_stringValue *smithy.Schema
-
-var SimpleScalarStructure_blobValue *smithy.Schema
-
-var SparseNullsOperationInputOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "SparseNullsOperationInputOutput",
-}, smithy.ShapeTypeStructure, 2)
-var SparseNullsOperationInputOutput_sparseStringList *smithy.Schema
-
-var SparseNullsOperationInputOutput_sparseStringMap *smithy.Schema
-
-var ClientOptionalDefaults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "ClientOptionalDefaults",
-}, smithy.ShapeTypeStructure, 1)
-var ClientOptionalDefaults_member *smithy.Schema
-
-var ComplexError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "ComplexError",
-}, smithy.ShapeTypeStructure, 2)
-var ComplexError_TopLevel *smithy.Schema
-
-var ComplexError_Nested *smithy.Schema
-
-var ComplexNestedErrorData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "ComplexNestedErrorData",
-}, smithy.ShapeTypeStructure, 1)
-var ComplexNestedErrorData_Foo *smithy.Schema
-
-var Defaults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "Defaults",
-}, smithy.ShapeTypeStructure, 23)
-var Defaults_defaultString *smithy.Schema
-
-var Defaults_defaultBoolean *smithy.Schema
-
-var Defaults_defaultList *smithy.Schema
-
-var Defaults_defaultTimestamp *smithy.Schema
-
-var Defaults_defaultBlob *smithy.Schema
-
-var Defaults_defaultByte *smithy.Schema
-
-var Defaults_defaultShort *smithy.Schema
-
-var Defaults_defaultInteger *smithy.Schema
-
-var Defaults_defaultLong *smithy.Schema
-
-var Defaults_defaultFloat *smithy.Schema
-
-var Defaults_defaultDouble *smithy.Schema
-
-var Defaults_defaultMap *smithy.Schema
-
-var Defaults_defaultEnum *smithy.Schema
-
-var Defaults_defaultIntEnum *smithy.Schema
-
-var Defaults_emptyString *smithy.Schema
-
-var Defaults_falseBoolean *smithy.Schema
-
-var Defaults_emptyBlob *smithy.Schema
-
-var Defaults_zeroByte *smithy.Schema
-
-var Defaults_zeroShort *smithy.Schema
-
-var Defaults_zeroInteger *smithy.Schema
-
-var Defaults_zeroLong *smithy.Schema
-
-var Defaults_zeroFloat *smithy.Schema
-
-var Defaults_zeroDouble *smithy.Schema
-
-var _DenseBooleanMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "DenseBooleanMap",
-}, smithy.ShapeTypeMap, 2)
-var _DenseBooleanMap_key *smithy.Schema
-
-var _DenseBooleanMap_value *smithy.Schema
-
-var _DenseNumberMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "DenseNumberMap",
-}, smithy.ShapeTypeMap, 2)
-var _DenseNumberMap_key *smithy.Schema
-
-var _DenseNumberMap_value *smithy.Schema
-
-var _DenseSetMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "DenseSetMap",
-}, smithy.ShapeTypeMap, 2)
-var _DenseSetMap_key *smithy.Schema
-
-var _DenseSetMap_value *smithy.Schema
-
-var _DenseStringMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "DenseStringMap",
-}, smithy.ShapeTypeMap, 2)
-var _DenseStringMap_key *smithy.Schema
-
-var _DenseStringMap_value *smithy.Schema
-
-var _DenseStructMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "DenseStructMap",
-}, smithy.ShapeTypeMap, 2)
-var _DenseStructMap_key *smithy.Schema
-
-var _DenseStructMap_value *smithy.Schema
-
-var InvalidGreeting = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "InvalidGreeting",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidGreeting_Message *smithy.Schema
-
-var RecursiveShapesInputOutputNested1 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "RecursiveShapesInputOutputNested1",
-}, smithy.ShapeTypeStructure, 2)
-var RecursiveShapesInputOutputNested1_foo *smithy.Schema
-
-var RecursiveShapesInputOutputNested1_nested *smithy.Schema
-
-var RecursiveShapesInputOutputNested2 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "RecursiveShapesInputOutputNested2",
-}, smithy.ShapeTypeStructure, 2)
-var RecursiveShapesInputOutputNested2_bar *smithy.Schema
-
-var RecursiveShapesInputOutputNested2_recursiveMember *smithy.Schema
-
-var RpcV2CborNestedUnion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "RpcV2CborNestedUnion",
-}, smithy.ShapeTypeUnion, 1)
-var RpcV2CborNestedUnion_stringValue *smithy.Schema
-
-var RpcV2CborUnion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "RpcV2CborUnion",
-}, smithy.ShapeTypeUnion, 2)
-var RpcV2CborUnion_stringValue *smithy.Schema
-
-var RpcV2CborUnion_unionValue *smithy.Schema
-
-var _SparseBooleanMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "SparseBooleanMap",
-}, smithy.ShapeTypeMap, 2)
-var _SparseBooleanMap_key *smithy.Schema
-
-var _SparseBooleanMap_value *smithy.Schema
-
-var _SparseNumberMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "SparseNumberMap",
-}, smithy.ShapeTypeMap, 2)
-var _SparseNumberMap_key *smithy.Schema
-
-var _SparseNumberMap_value *smithy.Schema
-
-var _SparseSetMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "SparseSetMap",
-}, smithy.ShapeTypeMap, 2)
-var _SparseSetMap_key *smithy.Schema
-
-var _SparseSetMap_value *smithy.Schema
-
-var _SparseStructMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "SparseStructMap",
-}, smithy.ShapeTypeMap, 2)
-var _SparseStructMap_key *smithy.Schema
-
-var _SparseStructMap_value *smithy.Schema
-
-var _StructureList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "StructureList",
-}, smithy.ShapeTypeList, 1)
-var _StructureList_member *smithy.Schema
-
-var StructureListMember = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "StructureListMember",
-}, smithy.ShapeTypeStructure, 2)
-var StructureListMember_a *smithy.Schema
-
-var StructureListMember_b *smithy.Schema
-
-var TestEnum = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "TestEnum",
-}, smithy.ShapeTypeEnum, 3)
-var TestEnum_FOO *smithy.Schema
-
-var TestEnum_BAR *smithy.Schema
-
-var TestEnum_BAZ *smithy.Schema
-
-var _TestIntEnum = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "TestIntEnum",
-}, smithy.ShapeTypeIntEnum, 2)
-var _TestIntEnum_ONE *smithy.Schema
-
-var _TestIntEnum_TWO *smithy.Schema
-
-var _TestStringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "TestStringList",
-}, smithy.ShapeTypeList, 1)
-var _TestStringList_member *smithy.Schema
-
-var _TestStringMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.rpcv2Cbor",
-	Name:      "TestStringMap",
-}, smithy.ShapeTypeMap, 2)
-var _TestStringMap_key *smithy.Schema
-
-var _TestStringMap_value *smithy.Schema
-
-var _BlobList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.shared",
-	Name:      "BlobList",
-}, smithy.ShapeTypeList, 1)
-var _BlobList_member *smithy.Schema
-
-var _BooleanList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.shared",
-	Name:      "BooleanList",
-}, smithy.ShapeTypeList, 1)
-var _BooleanList_member *smithy.Schema
-
-var _DateTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.shared",
-	Name:      "DateTime",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var FooEnum = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.shared",
-	Name:      "FooEnum",
-}, smithy.ShapeTypeEnum, 5)
-var FooEnum_FOO *smithy.Schema
-
-var FooEnum_BAZ *smithy.Schema
-
-var FooEnum_BAR *smithy.Schema
-
-var FooEnum_ONE *smithy.Schema
-
-var FooEnum_ZERO *smithy.Schema
-
-var _FooEnumList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.shared",
-	Name:      "FooEnumList",
-}, smithy.ShapeTypeList, 1)
-var _FooEnumList_member *smithy.Schema
-
-var GreetingStruct = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.shared",
-	Name:      "GreetingStruct",
-}, smithy.ShapeTypeStructure, 1)
-var GreetingStruct_hi *smithy.Schema
-
-var _IntegerEnum = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.shared",
-	Name:      "IntegerEnum",
-}, smithy.ShapeTypeIntEnum, 3)
-var _IntegerEnum_A *smithy.Schema
-
-var _IntegerEnum_B *smithy.Schema
-
-var _IntegerEnum_C *smithy.Schema
-
-var _IntegerEnumList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.shared",
-	Name:      "IntegerEnumList",
-}, smithy.ShapeTypeList, 1)
-var _IntegerEnumList_member *smithy.Schema
-
-var _IntegerList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.shared",
-	Name:      "IntegerList",
-}, smithy.ShapeTypeList, 1)
-var _IntegerList_member *smithy.Schema
-
-var _NestedStringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.shared",
-	Name:      "NestedStringList",
-}, smithy.ShapeTypeList, 1)
-var _NestedStringList_member *smithy.Schema
-
-var _SparseStringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.shared",
-	Name:      "SparseStringList",
-}, smithy.ShapeTypeList, 1)
-var _SparseStringList_member *smithy.Schema
-
-var _SparseStringMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.shared",
-	Name:      "SparseStringMap",
-}, smithy.ShapeTypeMap, 2)
-var _SparseStringMap_key *smithy.Schema
-
-var _SparseStringMap_value *smithy.Schema
-
-var _StringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.shared",
-	Name:      "StringList",
-}, smithy.ShapeTypeList, 1)
-var _StringList_member *smithy.Schema
-
-var _StringSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.shared",
-	Name:      "StringSet",
-}, smithy.ShapeTypeList, 1)
-var _StringSet_member *smithy.Schema
-
-var _TimestampList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "smithy.protocoltests.shared",
-	Name:      "TimestampList",
-}, smithy.ShapeTypeList, 1)
-var _TimestampList_member *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	ValidationExceptionField_path = ValidationExceptionField.AddMember("path", smithyprelude.String)
-
-	ValidationExceptionField_message = ValidationExceptionField.AddMember("message", smithyprelude.String)
-
-	_ValidationExceptionFieldList_member = _ValidationExceptionFieldList.AddMember("member", ValidationExceptionField)
-
-	ValidationException_message = ValidationException.AddMember("message", smithyprelude.String)
-
-	ValidationException_fieldList = ValidationException.AddMember("fieldList", _ValidationExceptionFieldList)
-
-	Float16Output_value = Float16Output.AddMember("value", smithyprelude.Double)
-
-	FractionalSecondsOutput_datetime = FractionalSecondsOutput.AddMember("datetime", _DateTime)
-
-	GreetingWithErrorsOutput_greeting = GreetingWithErrorsOutput.AddMember("greeting", smithyprelude.String)
-
-	_TestStringList_member = _TestStringList.AddMember("member", smithyprelude.String)
-
-	_TestStringMap_key = _TestStringMap.AddMember("key", smithyprelude.String)
-
-	_TestStringMap_value = _TestStringMap.AddMember("value", smithyprelude.String)
-
-	TestEnum_FOO = TestEnum.AddMember("FOO", smithyprelude.Unit)
-
-	TestEnum_BAR = TestEnum.AddMember("BAR", smithyprelude.Unit)
-
-	TestEnum_BAZ = TestEnum.AddMember("BAZ", smithyprelude.Unit)
-
-	_TestIntEnum_ONE = _TestIntEnum.AddMember("ONE", smithyprelude.Unit)
-
-	_TestIntEnum_TWO = _TestIntEnum.AddMember("TWO", smithyprelude.Unit)
-
-	Defaults_defaultString = Defaults.AddMember("defaultString", smithyprelude.String)
-
-	Defaults_defaultBoolean = Defaults.AddMember("defaultBoolean", smithyprelude.Boolean)
-
-	Defaults_defaultList = Defaults.AddMember("defaultList", _TestStringList)
-
-	Defaults_defaultTimestamp = Defaults.AddMember("defaultTimestamp", smithyprelude.Timestamp)
-
-	Defaults_defaultBlob = Defaults.AddMember("defaultBlob", smithyprelude.Blob)
-
-	Defaults_defaultByte = Defaults.AddMember("defaultByte", smithyprelude.Byte)
-
-	Defaults_defaultShort = Defaults.AddMember("defaultShort", smithyprelude.Short)
-
-	Defaults_defaultInteger = Defaults.AddMember("defaultInteger", smithyprelude.Integer)
-
-	Defaults_defaultLong = Defaults.AddMember("defaultLong", smithyprelude.Long)
-
-	Defaults_defaultFloat = Defaults.AddMember("defaultFloat", smithyprelude.Float)
-
-	Defaults_defaultDouble = Defaults.AddMember("defaultDouble", smithyprelude.Double)
-
-	Defaults_defaultMap = Defaults.AddMember("defaultMap", _TestStringMap)
-
-	Defaults_defaultEnum = Defaults.AddMember("defaultEnum", TestEnum)
-
-	Defaults_defaultIntEnum = Defaults.AddMember("defaultIntEnum", _TestIntEnum)
-
-	Defaults_emptyString = Defaults.AddMember("emptyString", smithyprelude.String)
-
-	Defaults_falseBoolean = Defaults.AddMember("falseBoolean", smithyprelude.Boolean)
-
-	Defaults_emptyBlob = Defaults.AddMember("emptyBlob", smithyprelude.Blob)
-
-	Defaults_zeroByte = Defaults.AddMember("zeroByte", smithyprelude.Byte)
-
-	Defaults_zeroShort = Defaults.AddMember("zeroShort", smithyprelude.Short)
-
-	Defaults_zeroInteger = Defaults.AddMember("zeroInteger", smithyprelude.Integer)
-
-	Defaults_zeroLong = Defaults.AddMember("zeroLong", smithyprelude.Long)
-
-	Defaults_zeroFloat = Defaults.AddMember("zeroFloat", smithyprelude.Float)
-
-	Defaults_zeroDouble = Defaults.AddMember("zeroDouble", smithyprelude.Double)
-
-	ClientOptionalDefaults_member = ClientOptionalDefaults.AddMember("member", smithyprelude.Integer)
-
-	OperationWithDefaultsInput_defaults = OperationWithDefaultsInput.AddMember("defaults", Defaults)
-
-	OperationWithDefaultsInput_clientOptionalDefaults = OperationWithDefaultsInput.AddMember("clientOptionalDefaults", ClientOptionalDefaults)
-
-	OperationWithDefaultsInput_topLevelDefault = OperationWithDefaultsInput.AddMember("topLevelDefault", smithyprelude.String)
-
-	OperationWithDefaultsInput_otherTopLevelDefault = OperationWithDefaultsInput.AddMember("otherTopLevelDefault", smithyprelude.Integer)
-
-	OperationWithDefaultsOutput_defaultString = OperationWithDefaultsOutput.AddMember("defaultString", smithyprelude.String)
-
-	OperationWithDefaultsOutput_defaultBoolean = OperationWithDefaultsOutput.AddMember("defaultBoolean", smithyprelude.Boolean)
-
-	OperationWithDefaultsOutput_defaultList = OperationWithDefaultsOutput.AddMember("defaultList", _TestStringList)
-
-	OperationWithDefaultsOutput_defaultTimestamp = OperationWithDefaultsOutput.AddMember("defaultTimestamp", smithyprelude.Timestamp)
-
-	OperationWithDefaultsOutput_defaultBlob = OperationWithDefaultsOutput.AddMember("defaultBlob", smithyprelude.Blob)
-
-	OperationWithDefaultsOutput_defaultByte = OperationWithDefaultsOutput.AddMember("defaultByte", smithyprelude.Byte)
-
-	OperationWithDefaultsOutput_defaultShort = OperationWithDefaultsOutput.AddMember("defaultShort", smithyprelude.Short)
-
-	OperationWithDefaultsOutput_defaultInteger = OperationWithDefaultsOutput.AddMember("defaultInteger", smithyprelude.Integer)
-
-	OperationWithDefaultsOutput_defaultLong = OperationWithDefaultsOutput.AddMember("defaultLong", smithyprelude.Long)
-
-	OperationWithDefaultsOutput_defaultFloat = OperationWithDefaultsOutput.AddMember("defaultFloat", smithyprelude.Float)
-
-	OperationWithDefaultsOutput_defaultDouble = OperationWithDefaultsOutput.AddMember("defaultDouble", smithyprelude.Double)
-
-	OperationWithDefaultsOutput_defaultMap = OperationWithDefaultsOutput.AddMember("defaultMap", _TestStringMap)
-
-	OperationWithDefaultsOutput_defaultEnum = OperationWithDefaultsOutput.AddMember("defaultEnum", TestEnum)
-
-	OperationWithDefaultsOutput_defaultIntEnum = OperationWithDefaultsOutput.AddMember("defaultIntEnum", _TestIntEnum)
-
-	OperationWithDefaultsOutput_emptyString = OperationWithDefaultsOutput.AddMember("emptyString", smithyprelude.String)
-
-	OperationWithDefaultsOutput_falseBoolean = OperationWithDefaultsOutput.AddMember("falseBoolean", smithyprelude.Boolean)
-
-	OperationWithDefaultsOutput_emptyBlob = OperationWithDefaultsOutput.AddMember("emptyBlob", smithyprelude.Blob)
-
-	OperationWithDefaultsOutput_zeroByte = OperationWithDefaultsOutput.AddMember("zeroByte", smithyprelude.Byte)
-
-	OperationWithDefaultsOutput_zeroShort = OperationWithDefaultsOutput.AddMember("zeroShort", smithyprelude.Short)
-
-	OperationWithDefaultsOutput_zeroInteger = OperationWithDefaultsOutput.AddMember("zeroInteger", smithyprelude.Integer)
-
-	OperationWithDefaultsOutput_zeroLong = OperationWithDefaultsOutput.AddMember("zeroLong", smithyprelude.Long)
-
-	OperationWithDefaultsOutput_zeroFloat = OperationWithDefaultsOutput.AddMember("zeroFloat", smithyprelude.Float)
-
-	OperationWithDefaultsOutput_zeroDouble = OperationWithDefaultsOutput.AddMember("zeroDouble", smithyprelude.Double)
-
-	SimpleStructure_value = SimpleStructure.AddMember("value", smithyprelude.String)
-
-	RecursiveShapesInputOutputNested2_bar = RecursiveShapesInputOutputNested2.AddMember("bar", smithyprelude.String)
-
-	RecursiveShapesInputOutputNested2_recursiveMember = RecursiveShapesInputOutputNested2.AddMember("recursiveMember", RecursiveShapesInputOutputNested1)
-
-	RecursiveShapesInputOutputNested1_foo = RecursiveShapesInputOutputNested1.AddMember("foo", smithyprelude.String)
-
-	RecursiveShapesInputOutputNested1_nested = RecursiveShapesInputOutputNested1.AddMember("nested", RecursiveShapesInputOutputNested2)
-
-	RecursiveShapesInputOutput_nested = RecursiveShapesInputOutput.AddMember("nested", RecursiveShapesInputOutputNested1)
-
-	GreetingStruct_hi = GreetingStruct.AddMember("hi", smithyprelude.String)
-
-	_DenseStructMap_key = _DenseStructMap.AddMember("key", smithyprelude.String)
-
-	_DenseStructMap_value = _DenseStructMap.AddMember("value", GreetingStruct)
-
-	_DenseNumberMap_key = _DenseNumberMap.AddMember("key", smithyprelude.String)
-
-	_DenseNumberMap_value = _DenseNumberMap.AddMember("value", smithyprelude.Integer)
-
-	_DenseBooleanMap_key = _DenseBooleanMap.AddMember("key", smithyprelude.String)
-
-	_DenseBooleanMap_value = _DenseBooleanMap.AddMember("value", smithyprelude.Boolean)
-
-	_DenseStringMap_key = _DenseStringMap.AddMember("key", smithyprelude.String)
-
-	_DenseStringMap_value = _DenseStringMap.AddMember("value", smithyprelude.String)
-
-	_StringSet_member = _StringSet.AddMember("member", smithyprelude.String)
-
-	_DenseSetMap_key = _DenseSetMap.AddMember("key", smithyprelude.String)
-
-	_DenseSetMap_value = _DenseSetMap.AddMember("value", _StringSet)
-
-	RpcV2CborDenseMapsInputOutput_denseStructMap = RpcV2CborDenseMapsInputOutput.AddMember("denseStructMap", _DenseStructMap)
-
-	RpcV2CborDenseMapsInputOutput_denseNumberMap = RpcV2CborDenseMapsInputOutput.AddMember("denseNumberMap", _DenseNumberMap)
-
-	RpcV2CborDenseMapsInputOutput_denseBooleanMap = RpcV2CborDenseMapsInputOutput.AddMember("denseBooleanMap", _DenseBooleanMap)
-
-	RpcV2CborDenseMapsInputOutput_denseStringMap = RpcV2CborDenseMapsInputOutput.AddMember("denseStringMap", _DenseStringMap)
-
-	RpcV2CborDenseMapsInputOutput_denseSetMap = RpcV2CborDenseMapsInputOutput.AddMember("denseSetMap", _DenseSetMap)
-
-	_StringList_member = _StringList.AddMember("member", smithyprelude.String)
-
-	_IntegerList_member = _IntegerList.AddMember("member", smithyprelude.Integer)
-
-	_BooleanList_member = _BooleanList.AddMember("member", smithyprelude.Boolean)
-
-	_TimestampList_member = _TimestampList.AddMember("member", smithyprelude.Timestamp)
-
-	FooEnum_FOO = FooEnum.AddMember("FOO", smithyprelude.Unit)
-
-	FooEnum_BAZ = FooEnum.AddMember("BAZ", smithyprelude.Unit)
-
-	FooEnum_BAR = FooEnum.AddMember("BAR", smithyprelude.Unit)
-
-	FooEnum_ONE = FooEnum.AddMember("ONE", smithyprelude.Unit)
-
-	FooEnum_ZERO = FooEnum.AddMember("ZERO", smithyprelude.Unit)
-
-	_FooEnumList_member = _FooEnumList.AddMember("member", FooEnum)
-
-	_IntegerEnum_A = _IntegerEnum.AddMember("A", smithyprelude.Unit)
-
-	_IntegerEnum_B = _IntegerEnum.AddMember("B", smithyprelude.Unit)
-
-	_IntegerEnum_C = _IntegerEnum.AddMember("C", smithyprelude.Unit)
-
-	_IntegerEnumList_member = _IntegerEnumList.AddMember("member", _IntegerEnum)
-
-	_NestedStringList_member = _NestedStringList.AddMember("member", _StringList)
-
-	StructureListMember_a = StructureListMember.AddMember("a", smithyprelude.String)
-
-	StructureListMember_b = StructureListMember.AddMember("b", smithyprelude.String)
-
-	_StructureList_member = _StructureList.AddMember("member", StructureListMember)
-
-	_BlobList_member = _BlobList.AddMember("member", smithyprelude.Blob)
-
-	RpcV2CborListInputOutput_stringList = RpcV2CborListInputOutput.AddMember("stringList", _StringList)
-
-	RpcV2CborListInputOutput_stringSet = RpcV2CborListInputOutput.AddMember("stringSet", _StringSet)
-
-	RpcV2CborListInputOutput_integerList = RpcV2CborListInputOutput.AddMember("integerList", _IntegerList)
-
-	RpcV2CborListInputOutput_booleanList = RpcV2CborListInputOutput.AddMember("booleanList", _BooleanList)
-
-	RpcV2CborListInputOutput_timestampList = RpcV2CborListInputOutput.AddMember("timestampList", _TimestampList)
-
-	RpcV2CborListInputOutput_enumList = RpcV2CborListInputOutput.AddMember("enumList", _FooEnumList)
-
-	RpcV2CborListInputOutput_intEnumList = RpcV2CborListInputOutput.AddMember("intEnumList", _IntegerEnumList)
-
-	RpcV2CborListInputOutput_nestedStringList = RpcV2CborListInputOutput.AddMember("nestedStringList", _NestedStringList)
-
-	RpcV2CborListInputOutput_structureList = RpcV2CborListInputOutput.AddMember("structureList", _StructureList)
-
-	RpcV2CborListInputOutput_blobList = RpcV2CborListInputOutput.AddMember("blobList", _BlobList)
-
-	_SparseStructMap_key = _SparseStructMap.AddMember("key", smithyprelude.String)
-
-	_SparseStructMap_value = _SparseStructMap.AddMember("value", GreetingStruct)
-
-	_SparseNumberMap_key = _SparseNumberMap.AddMember("key", smithyprelude.String)
-
-	_SparseNumberMap_value = _SparseNumberMap.AddMember("value", smithyprelude.Integer)
-
-	_SparseBooleanMap_key = _SparseBooleanMap.AddMember("key", smithyprelude.String)
-
-	_SparseBooleanMap_value = _SparseBooleanMap.AddMember("value", smithyprelude.Boolean)
-
-	_SparseStringMap_key = _SparseStringMap.AddMember("key", smithyprelude.String)
-
-	_SparseStringMap_value = _SparseStringMap.AddMember("value", smithyprelude.String)
-
-	_SparseSetMap_key = _SparseSetMap.AddMember("key", smithyprelude.String)
-
-	_SparseSetMap_value = _SparseSetMap.AddMember("value", _StringSet)
-
-	RpcV2CborSparseMapsInputOutput_sparseStructMap = RpcV2CborSparseMapsInputOutput.AddMember("sparseStructMap", _SparseStructMap)
-
-	RpcV2CborSparseMapsInputOutput_sparseNumberMap = RpcV2CborSparseMapsInputOutput.AddMember("sparseNumberMap", _SparseNumberMap)
-
-	RpcV2CborSparseMapsInputOutput_sparseBooleanMap = RpcV2CborSparseMapsInputOutput.AddMember("sparseBooleanMap", _SparseBooleanMap)
-
-	RpcV2CborSparseMapsInputOutput_sparseStringMap = RpcV2CborSparseMapsInputOutput.AddMember("sparseStringMap", _SparseStringMap)
-
-	RpcV2CborSparseMapsInputOutput_sparseSetMap = RpcV2CborSparseMapsInputOutput.AddMember("sparseSetMap", _SparseSetMap)
-
-	RpcV2CborNestedUnion_stringValue = RpcV2CborNestedUnion.AddMember("stringValue", smithyprelude.String)
-
-	RpcV2CborUnion_stringValue = RpcV2CborUnion.AddMember("stringValue", smithyprelude.String)
-
-	RpcV2CborUnion_unionValue = RpcV2CborUnion.AddMember("unionValue", RpcV2CborNestedUnion)
-
-	RpcV2CborUnionInputOutput_contents = RpcV2CborUnionInputOutput.AddMember("contents", RpcV2CborUnion)
-
-	RpcV2CborUnionInputOutput_otherValue = RpcV2CborUnionInputOutput.AddMember("otherValue", smithyprelude.String)
-
-	SimpleScalarStructure_trueBooleanValue = SimpleScalarStructure.AddMember("trueBooleanValue", smithyprelude.Boolean)
-
-	SimpleScalarStructure_falseBooleanValue = SimpleScalarStructure.AddMember("falseBooleanValue", smithyprelude.Boolean)
-
-	SimpleScalarStructure_byteValue = SimpleScalarStructure.AddMember("byteValue", smithyprelude.Byte)
-
-	SimpleScalarStructure_doubleValue = SimpleScalarStructure.AddMember("doubleValue", smithyprelude.Double)
-
-	SimpleScalarStructure_floatValue = SimpleScalarStructure.AddMember("floatValue", smithyprelude.Float)
-
-	SimpleScalarStructure_integerValue = SimpleScalarStructure.AddMember("integerValue", smithyprelude.Integer)
-
-	SimpleScalarStructure_longValue = SimpleScalarStructure.AddMember("longValue", smithyprelude.Long)
-
-	SimpleScalarStructure_shortValue = SimpleScalarStructure.AddMember("shortValue", smithyprelude.Short)
-
-	SimpleScalarStructure_stringValue = SimpleScalarStructure.AddMember("stringValue", smithyprelude.String)
-
-	SimpleScalarStructure_blobValue = SimpleScalarStructure.AddMember("blobValue", smithyprelude.Blob)
-
-	_SparseStringList_member = _SparseStringList.AddMember("member", smithyprelude.String)
-
-	SparseNullsOperationInputOutput_sparseStringList = SparseNullsOperationInputOutput.AddMember("sparseStringList", _SparseStringList)
-
-	SparseNullsOperationInputOutput_sparseStringMap = SparseNullsOperationInputOutput.AddMember("sparseStringMap", _SparseStringMap)
-
-	ComplexNestedErrorData_Foo = ComplexNestedErrorData.AddMember("Foo", smithyprelude.String)
-
-	ComplexError_TopLevel = ComplexError.AddMember("TopLevel", smithyprelude.String)
-
-	ComplexError_Nested = ComplexError.AddMember("Nested", ComplexNestedErrorData)
-
-	InvalidGreeting_Message = InvalidGreeting.AddMember("Message", smithyprelude.String)
-
+const ns = "smithy.protocoltests.rpcv2Cbor"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	ky = smithy.ShapeTypeByte
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	kn = smithy.ShapeTypeIntEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	kh = smithy.ShapeTypeShort
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var erl24,
+	eEbLw,
+	e5ymn,
+	esYn0,
+	egIkB,
+	e18nk,
+	e8zaS,
+	eceMr,
+	eyU9p,
+	eSH7Z,
+	elwRc,
+	eatev,
+	e5Ejt,
+	eg8By,
+	e3j5z,
+	eOfYK, eCVAt, egzqr,
+	eaupK, eOi8Z, efV2R,
+	ein10, efRly,
+	eZwgZ,
+	e2JFu, ebG3H,
+	eRJ2h, eGYK9,
+	el7Z1, eLFdX,
+	eAg0E, eosPq, enRkw, e1Ggg, eTLcA,
+	eXabP, efTPI, ePHj5, ek5GS, eMWJS, e4kCT, eRcun, ehLRE, eBhkR, esPKN, egUGq, eV1m6, erkY1, e5afP, e3wnl, e2HlS, eZsGI, eygWZ, e0unx, eXayS, el2dH, eitpy, e4ks2, eL5o2,
+	e5gde, eP9K5,
+	e6iQF, e1AeC,
+	eFYfP, eg2dT, eq8Fc, e5Ij7, e8tIK, ets1T,
+	eYEHW, eFW3U, e7gxF, eGtcL, erXPP, eiLq1, eo829, ebSNp, eDiMt, eqZck, ebhck,
+	erMMO, eoUFE, enXTM, erIJv, eSHH6, eBsuV,
+	elsku, eADDv, ez9m5,
+	edbCn, ezxSZ, eVUBN, eWzpE, emXan, eNTcM, eWTrt, e48HT, epYUy, e8CYM, eo6pG,
+	eyYyh, eaIO9, eOLsE,
+	e80Qj, eYxXi,
+	e6mmy, eCKSw, elpvQ,
+	ea16B, eZpul,
+	eX7JR, e14rA, e9FzZ, ea7Gv, exGzA, ewNTX, egjyu, eI8RU, ejyPz, eIQAs, eXIzQ, er4Hd, emWYY, eYKnf, eTj8p, eUHG9, ezxCR, ekgnX, eInYc, eQJzt, ezALZ, erptH, ea30B, eeQlh,
+	eFBaK, egoRS, eAoP8,
+	ehHGf, ed9io, ehAvt,
+	eJFaX, ebucQ, eoZ8F,
+	eYzdv, eI6VM, eCDmB,
+	eBo2v, edcxK, eHr7Z,
+	eJDsd, evRHC,
+	eZ2zY, eY9Jl, ePhCz,
+	e3cD7, eM1mC, ev5EH,
+	eLo1E, eDty7,
+	eahD9, ehUvT, epYzZ,
+	eXkIv, eN0rF, eahfU,
+	eP01d, ejx59, eCj0J,
+	erfMk, e7GI7, eVSRa,
+	eOiQa, eXXdt, eMGEu,
+	ebct0, e7K4c,
+	eGKfM, edWiA, eXw2Y,
+	elySq, ejUjW, eTD25, e8MXt,
+	eBDd6, eHzJ0, e33NC,
+	eJSTQ, eTr4D,
+	eC9jJ, eTv8O, etAQ5,
+	eCGY1, eJlZa,
+	eHaAD, eezOg,
+	eQBxG,
+	eSXlI, eY1Lv, e68IA, eSICO, eacPN, e0L1Z,
+	e1Ca5, esxz5,
+	emeJC, ehcqu,
+	eoQc3, e6oA8, ekq2P, eMW15,
+	elvp2, epphX,
+	eXs6v, eZgJy,
+	een4E, eCqlW,
+	e9JtW, exzJ7,
+	el1tB, eecsO, exHjg,
+	e8AwC, eC1Gl,
+	eSrqp, ekzro,
+	el0CP, ekBhj smithy.SchemaExtensions
+
+var irl24 = n("EmptyInputOutput")
+var iEbLw = n("Float16")
+var i5ymn = n("FractionalSeconds")
+var isYn0 = n("GreetingWithErrors")
+var igIkB = n("NoInputOutput")
+var i18nk = n("OperationWithDefaults")
+var i8zaS = n("OptionalInputOutput")
+var iceMr = n("RecursiveShapes")
+var iyU9p = n("RpcV2CborDenseMaps")
+var iSH7Z = n("RpcV2CborLists")
+var ilwRc = n("RpcV2CborSparseMaps")
+var iatev = n("RpcV2CborUnions")
+var i5Ejt = n("SimpleScalarProperties")
+var ig8By = n("SparseNullsOperation")
+var i3j5z = n("RpcV2Protocol")
+var iOfYK = smithy.ShapeName{Namespace: "smithy.framework", Name: "ValidationException"}
+var iaupK = smithy.ShapeName{Namespace: "smithy.framework", Name: "ValidationExceptionField"}
+var iin10 = smithy.ShapeName{Namespace: "smithy.framework", Name: "ValidationExceptionFieldList"}
+var iZwgZ = n("EmptyStructure")
+var i2JFu = n("Float16Output")
+var iRJ2h = n("FractionalSecondsOutput")
+var il7Z1 = n("GreetingWithErrorsOutput")
+var iAg0E = n("OperationWithDefaultsInput")
+var iXabP = n("OperationWithDefaultsOutput")
+var i5gde = n("SimpleStructure")
+var i6iQF = n("RecursiveShapesInputOutput")
+var iFYfP = n("RpcV2CborDenseMapsInputOutput")
+var iYEHW = n("RpcV2CborListInputOutput")
+var irMMO = n("RpcV2CborSparseMapsInputOutput")
+var ilsku = n("RpcV2CborUnionInputOutput")
+var idbCn = n("SimpleScalarStructure")
+var iyYyh = n("SparseNullsOperationInputOutput")
+var i80Qj = n("ClientOptionalDefaults")
+var i6mmy = n("ComplexError")
+var ia16B = n("ComplexNestedErrorData")
+var iX7JR = n("Defaults")
+var iFBaK = n("DenseBooleanMap")
+var ihHGf = n("DenseNumberMap")
+var iJFaX = n("DenseSetMap")
+var iYzdv = n("DenseStringMap")
+var iBo2v = n("DenseStructMap")
+var iJDsd = n("InvalidGreeting")
+var iZ2zY = n("RecursiveShapesInputOutputNested1")
+var i3cD7 = n("RecursiveShapesInputOutputNested2")
+var iLo1E = n("RpcV2CborNestedUnion")
+var iahD9 = n("RpcV2CborUnion")
+var iXkIv = n("SparseBooleanMap")
+var iP01d = n("SparseNumberMap")
+var irfMk = n("SparseSetMap")
+var iOiQa = n("SparseStructMap")
+var ibct0 = n("StructureList")
+var iGKfM = n("StructureListMember")
+var ilySq = n("TestEnum")
+var iBDd6 = n("TestIntEnum")
+var iJSTQ = n("TestStringList")
+var iC9jJ = n("TestStringMap")
+var iCGY1 = smithy.ShapeName{Namespace: "smithy.protocoltests.shared", Name: "BlobList"}
+var iHaAD = smithy.ShapeName{Namespace: "smithy.protocoltests.shared", Name: "BooleanList"}
+var iQBxG = smithy.ShapeName{Namespace: "smithy.protocoltests.shared", Name: "DateTime"}
+var iSXlI = smithy.ShapeName{Namespace: "smithy.protocoltests.shared", Name: "FooEnum"}
+var i1Ca5 = smithy.ShapeName{Namespace: "smithy.protocoltests.shared", Name: "FooEnumList"}
+var imeJC = smithy.ShapeName{Namespace: "smithy.protocoltests.shared", Name: "GreetingStruct"}
+var ioQc3 = smithy.ShapeName{Namespace: "smithy.protocoltests.shared", Name: "IntegerEnum"}
+var ilvp2 = smithy.ShapeName{Namespace: "smithy.protocoltests.shared", Name: "IntegerEnumList"}
+var iXs6v = smithy.ShapeName{Namespace: "smithy.protocoltests.shared", Name: "IntegerList"}
+var ien4E = smithy.ShapeName{Namespace: "smithy.protocoltests.shared", Name: "NestedStringList"}
+var i9JtW = smithy.ShapeName{Namespace: "smithy.protocoltests.shared", Name: "SparseStringList"}
+var il1tB = smithy.ShapeName{Namespace: "smithy.protocoltests.shared", Name: "SparseStringMap"}
+var i8AwC = smithy.ShapeName{Namespace: "smithy.protocoltests.shared", Name: "StringList"}
+var iSrqp = smithy.ShapeName{Namespace: "smithy.protocoltests.shared", Name: "StringSet"}
+var il0CP = smithy.ShapeName{Namespace: "smithy.protocoltests.shared", Name: "TimestampList"}
+var pString = p("String")
+var pDouble = p("Double")
+var pInteger = p("Integer")
+var pBoolean = p("Boolean")
+var pTimestamp = p("Timestamp")
+var pBlob = p("Blob")
+var pByte = p("Byte")
+var pShort = p("Short")
+var pLong = p("Long")
+var pFloat = p("Float")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+
+var mOfYK = l(&sCVAt, &sgzqr)
+var maupK = l(&sOi8Z, &sfV2R)
+var min10 = l(&sfRly)
+var m2JFu = l(&sbG3H)
+var mRJ2h = l(&sGYK9)
+var ml7Z1 = l(&sLFdX)
+var mAg0E = l(&sosPq, &snRkw, &s1Ggg, &sTLcA)
+var mXabP = lh(&hXabP, &sfTPI, &sPHj5, &sk5GS, &sMWJS, &s4kCT, &sRcun, &shLRE, &sBhkR, &ssPKN, &sgUGq, &sV1m6, &srkY1, &s5afP, &s3wnl, &s2HlS, &sZsGI, &sygWZ, &s0unx, &sXayS, &sl2dH, &sitpy, &s4ks2, &sL5o2)
+var m5gde = l(&sP9K5)
+var m6iQF = l(&s1AeC)
+var mFYfP = l(&sg2dT, &sq8Fc, &s5Ij7, &s8tIK, &sts1T)
+var mYEHW = lh(&hYEHW, &sFW3U, &s7gxF, &sGtcL, &srXPP, &siLq1, &so829, &sbSNp, &sDiMt, &sqZck, &sbhck)
+var mrMMO = l(&soUFE, &snXTM, &srIJv, &sSHH6, &sBsuV)
+var mlsku = l(&sADDv, &sz9m5)
+var mdbCn = lh(&hdbCn, &szxSZ, &sVUBN, &sWzpE, &smXan, &sNTcM, &sWTrt, &s48HT, &spYUy, &s8CYM, &so6pG)
+var myYyh = l(&saIO9, &sOLsE)
+var m80Qj = l(&sYxXi)
+var m6mmy = l(&sCKSw, &slpvQ)
+var ma16B = l(&sZpul)
+var mX7JR = lh(&hX7JR, &s14rA, &s9FzZ, &sa7Gv, &sxGzA, &swNTX, &sgjyu, &sI8RU, &sjyPz, &sIQAs, &sXIzQ, &sr4Hd, &smWYY, &sYKnf, &sTj8p, &sUHG9, &szxCR, &skgnX, &sInYc, &sQJzt, &szALZ, &srptH, &sa30B, &seQlh)
+var mFBaK = l(&sgoRS, &sAoP8)
+var mhHGf = l(&sd9io, &shAvt)
+var mJFaX = l(&sbucQ, &soZ8F)
+var mYzdv = l(&sI6VM, &sCDmB)
+var mBo2v = l(&sdcxK, &sHr7Z)
+var mJDsd = l(&svRHC)
+var mZ2zY = l(&sY9Jl, &sPhCz)
+var m3cD7 = l(&sM1mC, &sv5EH)
+var mLo1E = l(&sDty7)
+var mahD9 = l(&shUvT, &spYzZ)
+var mXkIv = l(&sN0rF, &sahfU)
+var mP01d = l(&sjx59, &sCj0J)
+var mrfMk = l(&s7GI7, &sVSRa)
+var mOiQa = l(&sXXdt, &sMGEu)
+var mbct0 = l(&s7K4c)
+var mGKfM = l(&sdWiA, &sXw2Y)
+var mlySq = l(&sjUjW, &sTD25, &s8MXt)
+var mBDd6 = l(&sHzJ0, &s33NC)
+var mJSTQ = l(&sTr4D)
+var mC9jJ = l(&sTv8O, &stAQ5)
+var mCGY1 = l(&sJlZa)
+var mHaAD = l(&sezOg)
+var mSXlI = l(&sY1Lv, &s68IA, &sSICO, &sacPN, &s0L1Z)
+var m1Ca5 = l(&ssxz5)
+var mmeJC = l(&shcqu)
+var moQc3 = l(&s6oA8, &skq2P, &sMW15)
+var mlvp2 = l(&spphX)
+var mXs6v = l(&sZgJy)
+var men4E = l(&sCqlW)
+var m9JtW = l(&sxzJ7)
+var ml1tB = l(&secsO, &sxHjg)
+var m8AwC = l(&sC1Gl)
+var mSrqp = l(&skzro)
+var ml0CP = l(&skBhj)
+
+var hXabP = smithy.MemberHash{Seed: 203, Slots: []uint16{
+	0, 17, 0, 18, 0, 0, 3, 14, 0, 0, 0, 0, 0, 16, 2, 10, 0, 7, 0, 0, 0, 0, 19, 13,
+	0, 21, 0, 0, 0, 0, 4, 0, 11, 0, 0, 1, 12, 0, 0, 22, 0, 15, 9, 8, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 23, 6, 5, 0, 0, 0, 0, 20, 0, 0,
+}}
+var hYEHW = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	9, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 8, 0, 3, 1, 10,
+	0, 4, 2, 6, 0, 0, 0, 0,
+}}
+var hdbCn = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 3, 0, 7, 0, 1, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 4, 0, 0,
+	0, 0, 6, 8, 0, 10, 9, 0,
+}}
+var hX7JR = smithy.MemberHash{Seed: 203, Slots: []uint16{
+	0, 17, 0, 18, 0, 0, 3, 14, 0, 0, 0, 0, 0, 16, 2, 10, 0, 7, 0, 0, 0, 0, 19, 13,
+	0, 21, 0, 0, 0, 0, 4, 0, 11, 0, 0, 1, 12, 0, 0, 22, 0, 15, 9, 8, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 23, 6, 5, 0, 0, 0, 0, 20, 0, 0,
+}}
+
+var srl24 = s(&irl24, nil, nil, kO, &erl24)
+var sEbLw = s(&iEbLw, nil, nil, kO, &eEbLw)
+var s5ymn = s(&i5ymn, nil, nil, kO, &e5ymn)
+var ssYn0 = s(&isYn0, nil, nil, kO, &esYn0)
+var sgIkB = s(&igIkB, nil, nil, kO, &egIkB)
+var s18nk = s(&i18nk, nil, nil, kO, &e18nk)
+var s8zaS = s(&i8zaS, nil, nil, kO, &e8zaS)
+var sceMr = s(&iceMr, nil, nil, kO, &eceMr)
+var syU9p = s(&iyU9p, nil, nil, kO, &eyU9p)
+var sSH7Z = s(&iSH7Z, nil, nil, kO, &eSH7Z)
+var slwRc = s(&ilwRc, nil, nil, kO, &elwRc)
+var satev = s(&iatev, nil, nil, kO, &eatev)
+var s5Ejt = s(&i5Ejt, nil, nil, kO, &e5Ejt)
+var sg8By = s(&ig8By, nil, nil, kO, &eg8By)
+var s3j5z = s(&i3j5z, nil, nil, kV, &e3j5z)
+var sOfYK = s(&iOfYK, &mOfYK, &t1, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sOi8Z = f("path", &pString, nil, nil, ks, &eOi8Z)
+var sfV2R = f("message", &pString, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sZwgZ = s(&iZwgZ, nil, nil, kT, &eZwgZ)
+var s2JFu = s(&i2JFu, &m2JFu, nil, kT, &e2JFu)
+var sbG3H = f("value", &pDouble, nil, nil, kx, &ebG3H)
+var sRJ2h = s(&iRJ2h, &mRJ2h, nil, kT, &eRJ2h)
+var sGYK9 = f("datetime", &iQBxG, nil, &t2, kt, &eGYK9)
+var sl7Z1 = s(&il7Z1, &ml7Z1, nil, kT, &el7Z1)
+var sLFdX = f("greeting", &pString, nil, nil, ks, &eLFdX)
+var sAg0E = s(&iAg0E, &mAg0E, nil, kT, &eAg0E)
+var sosPq = f("defaults", &iX7JR, &mX7JR, nil, kT, &eosPq)
+var snRkw = f("clientOptionalDefaults", &i80Qj, &m80Qj, nil, kT, &enRkw)
+var s1Ggg = f("topLevelDefault", &pString, nil, nil, ks, &e1Ggg)
+var sTLcA = f("otherTopLevelDefault", &pInteger, nil, nil, ki, &eTLcA)
+var sXabP = s(&iXabP, &mXabP, nil, kT, &eXabP)
+var sfTPI = f("defaultString", &pString, nil, nil, ks, &efTPI)
+var sPHj5 = f("defaultBoolean", &pBoolean, nil, nil, kz, &ePHj5)
+var sk5GS = f("defaultList", &iJSTQ, &mJSTQ, nil, kL, &ek5GS)
+var sMWJS = f("defaultTimestamp", &pTimestamp, nil, nil, kt, &eMWJS)
+var s4kCT = f("defaultBlob", &pBlob, nil, nil, kb, &e4kCT)
+var sRcun = f("defaultByte", &pByte, nil, nil, ky, &eRcun)
+var shLRE = f("defaultShort", &pShort, nil, nil, kh, &ehLRE)
+var sBhkR = f("defaultInteger", &pInteger, nil, nil, ki, &eBhkR)
+var ssPKN = f("defaultLong", &pLong, nil, nil, kl, &esPKN)
+var sgUGq = f("defaultFloat", &pFloat, nil, nil, kf, &egUGq)
+var sV1m6 = f("defaultDouble", &pDouble, nil, nil, kx, &eV1m6)
+var srkY1 = f("defaultMap", &iC9jJ, &mC9jJ, nil, kM, &erkY1)
+var s5afP = f("defaultEnum", &ilySq, &mlySq, nil, ke, &e5afP)
+var s3wnl = f("defaultIntEnum", &iBDd6, &mBDd6, nil, kn, &e3wnl)
+var s2HlS = f("emptyString", &pString, nil, nil, ks, &e2HlS)
+var sZsGI = f("falseBoolean", &pBoolean, nil, nil, kz, &eZsGI)
+var sygWZ = f("emptyBlob", &pBlob, nil, nil, kb, &eygWZ)
+var s0unx = f("zeroByte", &pByte, nil, nil, ky, &e0unx)
+var sXayS = f("zeroShort", &pShort, nil, nil, kh, &eXayS)
+var sl2dH = f("zeroInteger", &pInteger, nil, nil, ki, &el2dH)
+var sitpy = f("zeroLong", &pLong, nil, nil, kl, &eitpy)
+var s4ks2 = f("zeroFloat", &pFloat, nil, nil, kf, &e4ks2)
+var sL5o2 = f("zeroDouble", &pDouble, nil, nil, kx, &eL5o2)
+var s5gde = s(&i5gde, &m5gde, nil, kT, &e5gde)
+var sP9K5 = f("value", &pString, nil, nil, ks, &eP9K5)
+var s6iQF = s(&i6iQF, &m6iQF, nil, kT, &e6iQF)
+var s1AeC = f("nested", &iZ2zY, &mZ2zY, nil, kT, &e1AeC)
+var sFYfP = s(&iFYfP, &mFYfP, nil, kT, &eFYfP)
+var sg2dT = f("denseStructMap", &iBo2v, &mBo2v, nil, kM, &eg2dT)
+var sq8Fc = f("denseNumberMap", &ihHGf, &mhHGf, nil, kM, &eq8Fc)
+var s5Ij7 = f("denseBooleanMap", &iFBaK, &mFBaK, nil, kM, &e5Ij7)
+var s8tIK = f("denseStringMap", &iYzdv, &mYzdv, nil, kM, &e8tIK)
+var sts1T = f("denseSetMap", &iJFaX, &mJFaX, nil, kM, &ets1T)
+var sYEHW = s(&iYEHW, &mYEHW, nil, kT, &eYEHW)
+var sFW3U = f("stringList", &i8AwC, &m8AwC, nil, kL, &eFW3U)
+var s7gxF = f("stringSet", &iSrqp, &mSrqp, nil, kL, &e7gxF)
+var sGtcL = f("integerList", &iXs6v, &mXs6v, nil, kL, &eGtcL)
+var srXPP = f("booleanList", &iHaAD, &mHaAD, nil, kL, &erXPP)
+var siLq1 = f("timestampList", &il0CP, &ml0CP, nil, kL, &eiLq1)
+var so829 = f("enumList", &i1Ca5, &m1Ca5, nil, kL, &eo829)
+var sbSNp = f("intEnumList", &ilvp2, &mlvp2, nil, kL, &ebSNp)
+var sDiMt = f("nestedStringList", &ien4E, &men4E, nil, kL, &eDiMt)
+var sqZck = f("structureList", &ibct0, &mbct0, nil, kL, &eqZck)
+var sbhck = f("blobList", &iCGY1, &mCGY1, nil, kL, &ebhck)
+var srMMO = s(&irMMO, &mrMMO, nil, kT, &erMMO)
+var soUFE = f("sparseStructMap", &iOiQa, &mOiQa, nil, kM, &eoUFE)
+var snXTM = f("sparseNumberMap", &iP01d, &mP01d, nil, kM, &enXTM)
+var srIJv = f("sparseBooleanMap", &iXkIv, &mXkIv, nil, kM, &erIJv)
+var sSHH6 = f("sparseStringMap", &il1tB, &ml1tB, nil, kM, &eSHH6)
+var sBsuV = f("sparseSetMap", &irfMk, &mrfMk, nil, kM, &eBsuV)
+var slsku = s(&ilsku, &mlsku, nil, kT, &elsku)
+var sADDv = f("contents", &iahD9, &mahD9, nil, kU, &eADDv)
+var sz9m5 = f("otherValue", &pString, nil, nil, ks, &ez9m5)
+var sdbCn = s(&idbCn, &mdbCn, nil, kT, &edbCn)
+var szxSZ = f("trueBooleanValue", &pBoolean, nil, nil, kz, &ezxSZ)
+var sVUBN = f("falseBooleanValue", &pBoolean, nil, nil, kz, &eVUBN)
+var sWzpE = f("byteValue", &pByte, nil, nil, ky, &eWzpE)
+var smXan = f("doubleValue", &pDouble, nil, nil, kx, &emXan)
+var sNTcM = f("floatValue", &pFloat, nil, nil, kf, &eNTcM)
+var sWTrt = f("integerValue", &pInteger, nil, nil, ki, &eWTrt)
+var s48HT = f("longValue", &pLong, nil, nil, kl, &e48HT)
+var spYUy = f("shortValue", &pShort, nil, nil, kh, &epYUy)
+var s8CYM = f("stringValue", &pString, nil, nil, ks, &e8CYM)
+var so6pG = f("blobValue", &pBlob, nil, nil, kb, &eo6pG)
+var syYyh = s(&iyYyh, &myYyh, nil, kT, &eyYyh)
+var saIO9 = f("sparseStringList", &i9JtW, &m9JtW, nil, kL, &eaIO9)
+var sOLsE = f("sparseStringMap", &il1tB, &ml1tB, nil, kM, &eOLsE)
+var s80Qj = s(&i80Qj, &m80Qj, nil, kT, &e80Qj)
+var sYxXi = f("member", &pInteger, nil, nil, ki, &eYxXi)
+var s6mmy = s(&i6mmy, &m6mmy, &t1, kT, &e6mmy)
+var sCKSw = f("TopLevel", &pString, nil, nil, ks, &eCKSw)
+var slpvQ = f("Nested", &ia16B, &ma16B, nil, kT, &elpvQ)
+var sa16B = s(&ia16B, &ma16B, nil, kT, &ea16B)
+var sZpul = f("Foo", &pString, nil, nil, ks, &eZpul)
+var sX7JR = s(&iX7JR, &mX7JR, nil, kT, &eX7JR)
+var s14rA = f("defaultString", &pString, nil, nil, ks, &e14rA)
+var s9FzZ = f("defaultBoolean", &pBoolean, nil, nil, kz, &e9FzZ)
+var sa7Gv = f("defaultList", &iJSTQ, &mJSTQ, nil, kL, &ea7Gv)
+var sxGzA = f("defaultTimestamp", &pTimestamp, nil, nil, kt, &exGzA)
+var swNTX = f("defaultBlob", &pBlob, nil, nil, kb, &ewNTX)
+var sgjyu = f("defaultByte", &pByte, nil, nil, ky, &egjyu)
+var sI8RU = f("defaultShort", &pShort, nil, nil, kh, &eI8RU)
+var sjyPz = f("defaultInteger", &pInteger, nil, nil, ki, &ejyPz)
+var sIQAs = f("defaultLong", &pLong, nil, nil, kl, &eIQAs)
+var sXIzQ = f("defaultFloat", &pFloat, nil, nil, kf, &eXIzQ)
+var sr4Hd = f("defaultDouble", &pDouble, nil, nil, kx, &er4Hd)
+var smWYY = f("defaultMap", &iC9jJ, &mC9jJ, nil, kM, &emWYY)
+var sYKnf = f("defaultEnum", &ilySq, &mlySq, nil, ke, &eYKnf)
+var sTj8p = f("defaultIntEnum", &iBDd6, &mBDd6, nil, kn, &eTj8p)
+var sUHG9 = f("emptyString", &pString, nil, nil, ks, &eUHG9)
+var szxCR = f("falseBoolean", &pBoolean, nil, nil, kz, &ezxCR)
+var skgnX = f("emptyBlob", &pBlob, nil, nil, kb, &ekgnX)
+var sInYc = f("zeroByte", &pByte, nil, nil, ky, &eInYc)
+var sQJzt = f("zeroShort", &pShort, nil, nil, kh, &eQJzt)
+var szALZ = f("zeroInteger", &pInteger, nil, nil, ki, &ezALZ)
+var srptH = f("zeroLong", &pLong, nil, nil, kl, &erptH)
+var sa30B = f("zeroFloat", &pFloat, nil, nil, kf, &ea30B)
+var seQlh = f("zeroDouble", &pDouble, nil, nil, kx, &eeQlh)
+var sFBaK = s(&iFBaK, &mFBaK, nil, kM, &eFBaK)
+var sgoRS = f("key", &pString, nil, nil, ks, &egoRS)
+var sAoP8 = f("value", &pBoolean, nil, nil, kz, &eAoP8)
+var shHGf = s(&ihHGf, &mhHGf, nil, kM, &ehHGf)
+var sd9io = f("key", &pString, nil, nil, ks, &ed9io)
+var shAvt = f("value", &pInteger, nil, nil, ki, &ehAvt)
+var sJFaX = s(&iJFaX, &mJFaX, nil, kM, &eJFaX)
+var sbucQ = f("key", &pString, nil, nil, ks, &ebucQ)
+var soZ8F = f("value", &iSrqp, &mSrqp, nil, kL, &eoZ8F)
+var sYzdv = s(&iYzdv, &mYzdv, nil, kM, &eYzdv)
+var sI6VM = f("key", &pString, nil, nil, ks, &eI6VM)
+var sCDmB = f("value", &pString, nil, nil, ks, &eCDmB)
+var sBo2v = s(&iBo2v, &mBo2v, nil, kM, &eBo2v)
+var sdcxK = f("key", &pString, nil, nil, ks, &edcxK)
+var sHr7Z = f("value", &imeJC, &mmeJC, nil, kT, &eHr7Z)
+var sJDsd = s(&iJDsd, &mJDsd, &t1, kT, &eJDsd)
+var svRHC = f("Message", &pString, nil, nil, ks, &evRHC)
+var sZ2zY = s(&iZ2zY, &mZ2zY, nil, kT, &eZ2zY)
+var sY9Jl = f("foo", &pString, nil, nil, ks, &eY9Jl)
+var sPhCz = f("nested", &i3cD7, &m3cD7, nil, kT, &ePhCz)
+var s3cD7 = s(&i3cD7, &m3cD7, nil, kT, &e3cD7)
+var sM1mC = f("bar", &pString, nil, nil, ks, &eM1mC)
+var sv5EH = f("recursiveMember", &iZ2zY, nil, nil, kT, &ev5EH)
+var sLo1E = s(&iLo1E, &mLo1E, nil, kU, &eLo1E)
+var sDty7 = f("stringValue", &pString, nil, nil, ks, &eDty7)
+var sahD9 = s(&iahD9, &mahD9, nil, kU, &eahD9)
+var shUvT = f("stringValue", &pString, nil, nil, ks, &ehUvT)
+var spYzZ = f("unionValue", &iLo1E, &mLo1E, nil, kU, &epYzZ)
+var sXkIv = s(&iXkIv, &mXkIv, nil, kM, &eXkIv)
+var sN0rF = f("key", &pString, nil, nil, ks, &eN0rF)
+var sahfU = f("value", &pBoolean, nil, nil, kz, &eahfU)
+var sP01d = s(&iP01d, &mP01d, nil, kM, &eP01d)
+var sjx59 = f("key", &pString, nil, nil, ks, &ejx59)
+var sCj0J = f("value", &pInteger, nil, nil, ki, &eCj0J)
+var srfMk = s(&irfMk, &mrfMk, nil, kM, &erfMk)
+var s7GI7 = f("key", &pString, nil, nil, ks, &e7GI7)
+var sVSRa = f("value", &iSrqp, &mSrqp, nil, kL, &eVSRa)
+var sOiQa = s(&iOiQa, &mOiQa, nil, kM, &eOiQa)
+var sXXdt = f("key", &pString, nil, nil, ks, &eXXdt)
+var sMGEu = f("value", &imeJC, &mmeJC, nil, kT, &eMGEu)
+var sbct0 = s(&ibct0, &mbct0, nil, kL, &ebct0)
+var s7K4c = f("member", &iGKfM, &mGKfM, nil, kT, &e7K4c)
+var sGKfM = s(&iGKfM, &mGKfM, nil, kT, &eGKfM)
+var sdWiA = f("a", &pString, nil, nil, ks, &edWiA)
+var sXw2Y = f("b", &pString, nil, nil, ks, &eXw2Y)
+var slySq = s(&ilySq, &mlySq, nil, ke, &elySq)
+var sjUjW = f("FOO", &pUnit, nil, nil, kT, &ejUjW)
+var sTD25 = f("BAR", &pUnit, nil, nil, kT, &eTD25)
+var s8MXt = f("BAZ", &pUnit, nil, nil, kT, &e8MXt)
+var sBDd6 = s(&iBDd6, &mBDd6, nil, kn, &eBDd6)
+var sHzJ0 = f("ONE", &pUnit, nil, nil, kT, &eHzJ0)
+var s33NC = f("TWO", &pUnit, nil, nil, kT, &e33NC)
+var sJSTQ = s(&iJSTQ, &mJSTQ, nil, kL, &eJSTQ)
+var sTr4D = f("member", &pString, nil, nil, ks, &eTr4D)
+var sC9jJ = s(&iC9jJ, &mC9jJ, nil, kM, &eC9jJ)
+var sTv8O = f("key", &pString, nil, nil, ks, &eTv8O)
+var stAQ5 = f("value", &pString, nil, nil, ks, &etAQ5)
+var sCGY1 = s(&iCGY1, &mCGY1, nil, kL, &eCGY1)
+var sJlZa = f("member", &pBlob, nil, nil, kb, &eJlZa)
+var sHaAD = s(&iHaAD, &mHaAD, nil, kL, &eHaAD)
+var sezOg = f("member", &pBoolean, nil, nil, kz, &eezOg)
+var sQBxG = s(&iQBxG, nil, &t3, kt, &eQBxG)
+var sSXlI = s(&iSXlI, &mSXlI, nil, ke, &eSXlI)
+var sY1Lv = f("FOO", &pUnit, nil, nil, kT, &eY1Lv)
+var s68IA = f("BAZ", &pUnit, nil, nil, kT, &e68IA)
+var sSICO = f("BAR", &pUnit, nil, nil, kT, &eSICO)
+var sacPN = f("ONE", &pUnit, nil, nil, kT, &eacPN)
+var s0L1Z = f("ZERO", &pUnit, nil, nil, kT, &e0L1Z)
+var s1Ca5 = s(&i1Ca5, &m1Ca5, nil, kL, &e1Ca5)
+var ssxz5 = f("member", &iSXlI, &mSXlI, nil, ke, &esxz5)
+var smeJC = s(&imeJC, &mmeJC, nil, kT, &emeJC)
+var shcqu = f("hi", &pString, nil, nil, ks, &ehcqu)
+var soQc3 = s(&ioQc3, &moQc3, nil, kn, &eoQc3)
+var s6oA8 = f("A", &pUnit, nil, nil, kT, &e6oA8)
+var skq2P = f("B", &pUnit, nil, nil, kT, &ekq2P)
+var sMW15 = f("C", &pUnit, nil, nil, kT, &eMW15)
+var slvp2 = s(&ilvp2, &mlvp2, nil, kL, &elvp2)
+var spphX = f("member", &ioQc3, &moQc3, nil, kn, &epphX)
+var sXs6v = s(&iXs6v, &mXs6v, nil, kL, &eXs6v)
+var sZgJy = f("member", &pInteger, nil, nil, ki, &eZgJy)
+var sen4E = s(&ien4E, &men4E, nil, kL, &een4E)
+var sCqlW = f("member", &i8AwC, &m8AwC, nil, kL, &eCqlW)
+var s9JtW = s(&i9JtW, &m9JtW, nil, kL, &e9JtW)
+var sxzJ7 = f("member", &pString, nil, nil, ks, &exzJ7)
+var sl1tB = s(&il1tB, &ml1tB, nil, kM, &el1tB)
+var secsO = f("key", &pString, nil, nil, ks, &eecsO)
+var sxHjg = f("value", &pString, nil, nil, ks, &exHjg)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &pString, nil, nil, ks, &eC1Gl)
+var sSrqp = s(&iSrqp, &mSrqp, nil, kL, &eSrqp)
+var skzro = f("member", &pString, nil, nil, ks, &ekzro)
+var sl0CP = s(&il0CP, &ml0CP, nil, kL, &el0CP)
+var skBhj = f("member", &pTimestamp, nil, nil, kt, &ekBhj)
+
+// Members of recursive shapes would make the variables' initializers refer to
+// each other in a cycle, which Go rejects, so they are completed here.
+func init() {
+	sv5EH = f("recursiveMember", &iZ2zY, &mZ2zY, nil, kT, &ev5EH)
+}
+
+var EmptyInputOutput = &srl24
+
+var Float16 = &sEbLw
+
+var FractionalSeconds = &s5ymn
+
+var GreetingWithErrors = &ssYn0
+
+var NoInputOutput = &sgIkB
+
+var OperationWithDefaults = &s18nk
+
+var OptionalInputOutput = &s8zaS
+
+var RecursiveShapes = &sceMr
+
+var RpcV2CborDenseMaps = &syU9p
+
+var RpcV2CborLists = &sSH7Z
+
+var RpcV2CborSparseMaps = &slwRc
+
+var RpcV2CborUnions = &satev
+
+var SimpleScalarProperties = &s5Ejt
+
+var SparseNullsOperation = &sg8By
+
+var _RpcV2Protocol = &s3j5z
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_fieldList = &sgzqr
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_path = &sOi8Z
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var EmptyStructure = &sZwgZ
+
+var Float16Output = &s2JFu
+var Float16Output_value = &sbG3H
+
+var FractionalSecondsOutput = &sRJ2h
+var FractionalSecondsOutput_datetime = &sGYK9
+
+var GreetingWithErrorsOutput = &sl7Z1
+var GreetingWithErrorsOutput_greeting = &sLFdX
+
+var OperationWithDefaultsInput = &sAg0E
+var OperationWithDefaultsInput_defaults = &sosPq
+var OperationWithDefaultsInput_clientOptionalDefaults = &snRkw
+var OperationWithDefaultsInput_topLevelDefault = &s1Ggg
+var OperationWithDefaultsInput_otherTopLevelDefault = &sTLcA
+
+var OperationWithDefaultsOutput = &sXabP
+var OperationWithDefaultsOutput_defaultString = &sfTPI
+var OperationWithDefaultsOutput_defaultBoolean = &sPHj5
+var OperationWithDefaultsOutput_defaultList = &sk5GS
+var OperationWithDefaultsOutput_defaultTimestamp = &sMWJS
+var OperationWithDefaultsOutput_defaultBlob = &s4kCT
+var OperationWithDefaultsOutput_defaultByte = &sRcun
+var OperationWithDefaultsOutput_defaultShort = &shLRE
+var OperationWithDefaultsOutput_defaultInteger = &sBhkR
+var OperationWithDefaultsOutput_defaultLong = &ssPKN
+var OperationWithDefaultsOutput_defaultFloat = &sgUGq
+var OperationWithDefaultsOutput_defaultDouble = &sV1m6
+var OperationWithDefaultsOutput_defaultMap = &srkY1
+var OperationWithDefaultsOutput_defaultEnum = &s5afP
+var OperationWithDefaultsOutput_defaultIntEnum = &s3wnl
+var OperationWithDefaultsOutput_emptyString = &s2HlS
+var OperationWithDefaultsOutput_falseBoolean = &sZsGI
+var OperationWithDefaultsOutput_emptyBlob = &sygWZ
+var OperationWithDefaultsOutput_zeroByte = &s0unx
+var OperationWithDefaultsOutput_zeroShort = &sXayS
+var OperationWithDefaultsOutput_zeroInteger = &sl2dH
+var OperationWithDefaultsOutput_zeroLong = &sitpy
+var OperationWithDefaultsOutput_zeroFloat = &s4ks2
+var OperationWithDefaultsOutput_zeroDouble = &sL5o2
+
+var SimpleStructure = &s5gde
+var SimpleStructure_value = &sP9K5
+
+var RecursiveShapesInputOutput = &s6iQF
+var RecursiveShapesInputOutput_nested = &s1AeC
+
+var RpcV2CborDenseMapsInputOutput = &sFYfP
+var RpcV2CborDenseMapsInputOutput_denseStructMap = &sg2dT
+var RpcV2CborDenseMapsInputOutput_denseNumberMap = &sq8Fc
+var RpcV2CborDenseMapsInputOutput_denseBooleanMap = &s5Ij7
+var RpcV2CborDenseMapsInputOutput_denseStringMap = &s8tIK
+var RpcV2CborDenseMapsInputOutput_denseSetMap = &sts1T
+
+var RpcV2CborListInputOutput = &sYEHW
+var RpcV2CborListInputOutput_stringList = &sFW3U
+var RpcV2CborListInputOutput_stringSet = &s7gxF
+var RpcV2CborListInputOutput_integerList = &sGtcL
+var RpcV2CborListInputOutput_booleanList = &srXPP
+var RpcV2CborListInputOutput_timestampList = &siLq1
+var RpcV2CborListInputOutput_enumList = &so829
+var RpcV2CborListInputOutput_intEnumList = &sbSNp
+var RpcV2CborListInputOutput_nestedStringList = &sDiMt
+var RpcV2CborListInputOutput_structureList = &sqZck
+var RpcV2CborListInputOutput_blobList = &sbhck
+
+var RpcV2CborSparseMapsInputOutput = &srMMO
+var RpcV2CborSparseMapsInputOutput_sparseStructMap = &soUFE
+var RpcV2CborSparseMapsInputOutput_sparseNumberMap = &snXTM
+var RpcV2CborSparseMapsInputOutput_sparseBooleanMap = &srIJv
+var RpcV2CborSparseMapsInputOutput_sparseStringMap = &sSHH6
+var RpcV2CborSparseMapsInputOutput_sparseSetMap = &sBsuV
+
+var RpcV2CborUnionInputOutput = &slsku
+var RpcV2CborUnionInputOutput_contents = &sADDv
+var RpcV2CborUnionInputOutput_otherValue = &sz9m5
+
+var SimpleScalarStructure = &sdbCn
+var SimpleScalarStructure_trueBooleanValue = &szxSZ
+var SimpleScalarStructure_falseBooleanValue = &sVUBN
+var SimpleScalarStructure_byteValue = &sWzpE
+var SimpleScalarStructure_doubleValue = &smXan
+var SimpleScalarStructure_floatValue = &sNTcM
+var SimpleScalarStructure_integerValue = &sWTrt
+var SimpleScalarStructure_longValue = &s48HT
+var SimpleScalarStructure_shortValue = &spYUy
+var SimpleScalarStructure_stringValue = &s8CYM
+var SimpleScalarStructure_blobValue = &so6pG
+
+var SparseNullsOperationInputOutput = &syYyh
+var SparseNullsOperationInputOutput_sparseStringList = &saIO9
+var SparseNullsOperationInputOutput_sparseStringMap = &sOLsE
+
+var ClientOptionalDefaults = &s80Qj
+var ClientOptionalDefaults_member = &sYxXi
+
+var ComplexError = &s6mmy
+var ComplexError_TopLevel = &sCKSw
+var ComplexError_Nested = &slpvQ
+
+var ComplexNestedErrorData = &sa16B
+var ComplexNestedErrorData_Foo = &sZpul
+
+var Defaults = &sX7JR
+var Defaults_defaultString = &s14rA
+var Defaults_defaultBoolean = &s9FzZ
+var Defaults_defaultList = &sa7Gv
+var Defaults_defaultTimestamp = &sxGzA
+var Defaults_defaultBlob = &swNTX
+var Defaults_defaultByte = &sgjyu
+var Defaults_defaultShort = &sI8RU
+var Defaults_defaultInteger = &sjyPz
+var Defaults_defaultLong = &sIQAs
+var Defaults_defaultFloat = &sXIzQ
+var Defaults_defaultDouble = &sr4Hd
+var Defaults_defaultMap = &smWYY
+var Defaults_defaultEnum = &sYKnf
+var Defaults_defaultIntEnum = &sTj8p
+var Defaults_emptyString = &sUHG9
+var Defaults_falseBoolean = &szxCR
+var Defaults_emptyBlob = &skgnX
+var Defaults_zeroByte = &sInYc
+var Defaults_zeroShort = &sQJzt
+var Defaults_zeroInteger = &szALZ
+var Defaults_zeroLong = &srptH
+var Defaults_zeroFloat = &sa30B
+var Defaults_zeroDouble = &seQlh
+
+var _DenseBooleanMap = &sFBaK
+var _DenseBooleanMap_key = &sgoRS
+var _DenseBooleanMap_value = &sAoP8
+
+var _DenseNumberMap = &shHGf
+var _DenseNumberMap_key = &sd9io
+var _DenseNumberMap_value = &shAvt
+
+var _DenseSetMap = &sJFaX
+var _DenseSetMap_key = &sbucQ
+var _DenseSetMap_value = &soZ8F
+
+var _DenseStringMap = &sYzdv
+var _DenseStringMap_key = &sI6VM
+var _DenseStringMap_value = &sCDmB
+
+var _DenseStructMap = &sBo2v
+var _DenseStructMap_key = &sdcxK
+var _DenseStructMap_value = &sHr7Z
+
+var InvalidGreeting = &sJDsd
+var InvalidGreeting_Message = &svRHC
+
+var RecursiveShapesInputOutputNested1 = &sZ2zY
+var RecursiveShapesInputOutputNested1_foo = &sY9Jl
+var RecursiveShapesInputOutputNested1_nested = &sPhCz
+
+var RecursiveShapesInputOutputNested2 = &s3cD7
+var RecursiveShapesInputOutputNested2_bar = &sM1mC
+var RecursiveShapesInputOutputNested2_recursiveMember = &sv5EH
+
+var RpcV2CborNestedUnion = &sLo1E
+var RpcV2CborNestedUnion_stringValue = &sDty7
+
+var RpcV2CborUnion = &sahD9
+var RpcV2CborUnion_stringValue = &shUvT
+var RpcV2CborUnion_unionValue = &spYzZ
+
+var _SparseBooleanMap = &sXkIv
+var _SparseBooleanMap_key = &sN0rF
+var _SparseBooleanMap_value = &sahfU
+
+var _SparseNumberMap = &sP01d
+var _SparseNumberMap_key = &sjx59
+var _SparseNumberMap_value = &sCj0J
+
+var _SparseSetMap = &srfMk
+var _SparseSetMap_key = &s7GI7
+var _SparseSetMap_value = &sVSRa
+
+var _SparseStructMap = &sOiQa
+var _SparseStructMap_key = &sXXdt
+var _SparseStructMap_value = &sMGEu
+
+var _StructureList = &sbct0
+var _StructureList_member = &s7K4c
+
+var StructureListMember = &sGKfM
+var StructureListMember_a = &sdWiA
+var StructureListMember_b = &sXw2Y
+
+var TestEnum = &slySq
+var TestEnum_FOO = &sjUjW
+var TestEnum_BAR = &sTD25
+var TestEnum_BAZ = &s8MXt
+
+var _TestIntEnum = &sBDd6
+var _TestIntEnum_ONE = &sHzJ0
+var _TestIntEnum_TWO = &s33NC
+
+var _TestStringList = &sJSTQ
+var _TestStringList_member = &sTr4D
+
+var _TestStringMap = &sC9jJ
+var _TestStringMap_key = &sTv8O
+var _TestStringMap_value = &stAQ5
+
+var _BlobList = &sCGY1
+var _BlobList_member = &sJlZa
+
+var _BooleanList = &sHaAD
+var _BooleanList_member = &sezOg
+
+var _DateTime = &sQBxG
+
+var FooEnum = &sSXlI
+var FooEnum_FOO = &sY1Lv
+var FooEnum_BAZ = &s68IA
+var FooEnum_BAR = &sSICO
+var FooEnum_ONE = &sacPN
+var FooEnum_ZERO = &s0L1Z
+
+var _FooEnumList = &s1Ca5
+var _FooEnumList_member = &ssxz5
+
+var GreetingStruct = &smeJC
+var GreetingStruct_hi = &shcqu
+
+var _IntegerEnum = &soQc3
+var _IntegerEnum_A = &s6oA8
+var _IntegerEnum_B = &skq2P
+var _IntegerEnum_C = &sMW15
+
+var _IntegerEnumList = &slvp2
+var _IntegerEnumList_member = &spphX
+
+var _IntegerList = &sXs6v
+var _IntegerList_member = &sZgJy
+
+var _NestedStringList = &sen4E
+var _NestedStringList_member = &sCqlW
+
+var _SparseStringList = &s9JtW
+var _SparseStringList_member = &sxzJ7
+
+var _SparseStringMap = &sl1tB
+var _SparseStringMap_key = &secsO
+var _SparseStringMap_value = &sxHjg
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var _StringSet = &sSrqp
+var _StringSet_member = &skzro
+
+var _TimestampList = &sl0CP
+var _TimestampList_member = &skBhj
+
+var RpcV2Protocol = &smithy.ServiceSchema{Schema: &s3j5z, Version: "2020-07-14"}

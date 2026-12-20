@@ -39,6 +39,10 @@ type GetLayoutInput struct {
 	// This member is required.
 	LayoutId *string
 
+	// Specifies how to read layoutId . To identify the layout by its name, set this to
+	// NAME . The default is ID .
+	IdentifierType types.IdentifierType
+
 	noSmithyDocumentSerde
 }
 
@@ -52,6 +56,9 @@ func (v *GetLayoutInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DomainId != nil {
 		s.WriteString(schemas.GetLayoutRequest_domainId, *v.DomainId)
 	}
+	if v.IdentifierType != "" {
+		s.WriteString(schemas.GetLayoutRequest_identifierType, string(v.IdentifierType))
+	}
 	if v.LayoutId != nil {
 		s.WriteString(schemas.GetLayoutRequest_layoutId, *v.LayoutId)
 	}
@@ -62,6 +69,13 @@ func (v *GetLayoutInput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GetLayoutRequest_domainId:
 			v.DomainId = new(string)
 			return d.ReadString(schemas.GetLayoutRequest_domainId, v.DomainId)
+		case schemas.GetLayoutRequest_identifierType:
+			var ev string
+			if err := d.ReadString(schemas.GetLayoutRequest_identifierType, &ev); err != nil {
+				return err
+			}
+			v.IdentifierType = types.IdentifierType(ev)
+			return nil
 		case schemas.GetLayoutRequest_layoutId:
 			v.LayoutId = new(string)
 			return d.ReadString(schemas.GetLayoutRequest_layoutId, v.LayoutId)
@@ -102,7 +116,7 @@ type GetLayoutOutput struct {
 	// Timestamp at which the resource was created or last modified.
 	LastModifiedTime *time.Time
 
-	// A map of of key-value pairs that represent tags on a resource. Tags are used to
+	// A map of key-value pairs that represent tags on a resource. Tags are used to
 	// organize, track, or control access for this resource.
 	Tags map[string]*string
 
@@ -119,7 +133,9 @@ func (v *GetLayoutOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *GetLayoutOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeLayoutContent(s, schemas.GetLayoutResponse_content, v.Content)
+	if v.Content != nil {
+		serializeLayoutContent(s, schemas.GetLayoutResponse_content, v.Content)
+	}
 	if v.CreatedTime != nil {
 		s.WriteTime(schemas.GetLayoutResponse_createdTime, *v.CreatedTime)
 	}
@@ -138,7 +154,9 @@ func (v *GetLayoutOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.GetLayoutResponse_name, *v.Name)
 	}
-	serializeTags(s, schemas.GetLayoutResponse_tags, v.Tags)
+	if v.Tags != nil {
+		serializeTags(s, schemas.GetLayoutResponse_tags, v.Tags)
+	}
 }
 func (v *GetLayoutOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GetLayoutResponse, func(s *smithy.Schema) error {

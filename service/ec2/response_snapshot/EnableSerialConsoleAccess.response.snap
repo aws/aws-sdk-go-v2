@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<EnableSerialConsoleAccessResponse><serialConsoleAccessEnabled>true</serialConsoleAccessEnabled></EnableSerialConsoleAccessResponse>

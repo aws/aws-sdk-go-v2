@@ -85,6 +85,19 @@ type UpdateUserPoolInput struct {
 	// SMS is preferred through email.
 	AccountRecoverySetting *types.AccountRecoverySettingType
 
+	// The custom names for the authentication context class reference (ACR) levels in
+	// your user pool. This configuration has the same behavior as it does when you
+	// create a user pool: you customize only the URI name that Amazon Cognito reports
+	// for each of the four fixed ACR levels, and any level that you don't specify
+	// keeps its default name. Each name must be unique across all four levels,
+	// including default names.
+	//
+	// Configuring custom ACR level names requires the Essentials or Plus feature
+	// plan. To activate this setting, your user pool must be in the [Essentials tier]or higher.
+	//
+	// [Essentials tier]: https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-essentials.html
+	AcrConfiguration map[string]types.AcrLevelConfigType
+
 	// The configuration for administrative creation of users. Includes the template
 	// for the invitation message for new users, the duration of temporary passwords,
 	// and permitting self-service sign-up.
@@ -95,6 +108,22 @@ type UpdateUserPoolInput struct {
 	//
 	// [Verifying contact information at sign-up]: https://docs.aws.amazon.com/cognito/latest/developerguide/signing-up-users-in-your-app.html#allowing-users-to-sign-up-and-confirm-themselves
 	AutoVerifiedAttributes []types.VerifiedAttributeType
+
+	// The dynamic client registration configuration for the user pool. With dynamic
+	// client registration, applications can register their own app clients at runtime
+	// through the registration endpoint of your user pool domain. To activate this
+	// setting, your user pool must be in the [Essentials tier]or higher.
+	//
+	// If you omit this parameter, Amazon Cognito keeps the existing configuration. If
+	// you include it, Amazon Cognito replaces the existing configuration with the one
+	// that you provide. Members that you omit revert to their default values, and an
+	// omitted EnableStatus turns dynamic client registration on.
+	//
+	// To change the feature plan of the user pool to Lite, you must also set
+	// EnableStatus to Disabled .
+	//
+	// [Essentials tier]: https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-essentials.html
+	DcrConfiguration *types.DcrConfigurationType
 
 	// When active, DeletionProtection prevents accidental deletion of your user pool.
 	// Before you can delete a user pool that you have protected against deletion, you
@@ -239,12 +268,22 @@ func (v *UpdateUserPoolInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.AccountRecoverySetting.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.AcrConfiguration != nil {
+		serializeAcrConfigurationType(s, schemas.UpdateUserPoolRequest_AcrConfiguration, v.AcrConfiguration)
+	}
 	if v.AdminCreateUserConfig != nil {
 		s.WriteStruct(schemas.UpdateUserPoolRequest_AdminCreateUserConfig)
 		v.AdminCreateUserConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeVerifiedAttributesListType(s, schemas.UpdateUserPoolRequest_AutoVerifiedAttributes, v.AutoVerifiedAttributes)
+	if v.AutoVerifiedAttributes != nil {
+		serializeVerifiedAttributesListType(s, schemas.UpdateUserPoolRequest_AutoVerifiedAttributes, v.AutoVerifiedAttributes)
+	}
+	if v.DcrConfiguration != nil {
+		s.WriteStruct(schemas.UpdateUserPoolRequest_DcrConfiguration)
+		v.DcrConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.DeletionProtection != "" {
 		s.WriteString(schemas.UpdateUserPoolRequest_DeletionProtection, string(v.DeletionProtection))
 	}
@@ -314,7 +353,9 @@ func (v *UpdateUserPoolInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.UserPoolId != nil {
 		s.WriteString(schemas.UpdateUserPoolRequest_UserPoolId, *v.UserPoolId)
 	}
-	serializeUserPoolTagsType(s, schemas.UpdateUserPoolRequest_UserPoolTags, v.UserPoolTags)
+	if v.UserPoolTags != nil {
+		serializeUserPoolTagsType(s, schemas.UpdateUserPoolRequest_UserPoolTags, v.UserPoolTags)
+	}
 	if v.UserPoolTier != "" {
 		s.WriteString(schemas.UpdateUserPoolRequest_UserPoolTier, string(v.UserPoolTier))
 	}

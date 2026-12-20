@@ -8,6 +8,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/connect/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
+	"time"
 )
 
 // Retrieves the current traffic distribution for a given traffic distribution
@@ -59,10 +60,19 @@ type GetTrafficDistributionOutput struct {
 	// The Amazon Resource Name (ARN) of the traffic distribution group.
 	Arn *string
 
+	// The Amazon Web Services Regions that are enabled for all channels, including
+	// queued callbacks.
+	ChannelsConfig *types.ChannelsConfig
+
 	// The identifier of the traffic distribution group. This can be the ID or the ARN
 	// if the API is being called in the Region where the traffic distribution group
 	// was created. The ARN must be provided if the call is from the replicated Region.
 	Id *string
+
+	// The timestamp of the most recent failover for the traffic distribution group.
+	// This value is updated each time UpdateTrafficDistribution is called to change
+	// the traffic distribution.
+	LastFailoverTime *time.Time
 
 	// The distribution that determines which Amazon Web Services Regions should be
 	// used to sign in agents in to both the instance and its replica(s).
@@ -92,8 +102,16 @@ func (v *GetTrafficDistributionOutput) SerializeMembers(s smithy.ShapeSerializer
 	if v.Arn != nil {
 		s.WriteString(schemas.GetTrafficDistributionResponse_Arn, *v.Arn)
 	}
+	if v.ChannelsConfig != nil {
+		s.WriteStruct(schemas.GetTrafficDistributionResponse_ChannelsConfig)
+		v.ChannelsConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.Id != nil {
 		s.WriteString(schemas.GetTrafficDistributionResponse_Id, *v.Id)
+	}
+	if v.LastFailoverTime != nil {
+		s.WriteTime(schemas.GetTrafficDistributionResponse_LastFailoverTime, *v.LastFailoverTime)
 	}
 	if v.SignInConfig != nil {
 		s.WriteStruct(schemas.GetTrafficDistributionResponse_SignInConfig)
@@ -115,9 +133,15 @@ func (v *GetTrafficDistributionOutput) Deserialize(d smithy.ShapeDeserializer) e
 		case schemas.GetTrafficDistributionResponse_Arn:
 			v.Arn = new(string)
 			return d.ReadString(schemas.GetTrafficDistributionResponse_Arn, v.Arn)
+		case schemas.GetTrafficDistributionResponse_ChannelsConfig:
+			v.ChannelsConfig = &types.ChannelsConfig{}
+			return v.ChannelsConfig.Deserialize(d)
 		case schemas.GetTrafficDistributionResponse_Id:
 			v.Id = new(string)
 			return d.ReadString(schemas.GetTrafficDistributionResponse_Id, v.Id)
+		case schemas.GetTrafficDistributionResponse_LastFailoverTime:
+			v.LastFailoverTime = new(time.Time)
+			return d.ReadTime(schemas.GetTrafficDistributionResponse_LastFailoverTime, v.LastFailoverTime)
 		case schemas.GetTrafficDistributionResponse_SignInConfig:
 			v.SignInConfig = &types.SignInConfig{}
 			return v.SignInConfig.Deserialize(d)

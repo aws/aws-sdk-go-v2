@@ -33,8 +33,13 @@ func (c *Client) ListRecommendations(ctx context.Context, params *ListRecommenda
 // Represents a request to list the existing recommendations for your account.
 type ListRecommendationsInput struct {
 
-	// Filters applied when retrieving recommendations. Can eiter be an individual
-	// filter, or combinations of STATUS and IMPACT or STATUS and TYPE
+	// Use a single filter, or combine STATUS with IMPACT or TYPE . See
+	// ListRecommendationsFilterKey for the filter keys and their values.
+	//
+	// Eligible accounts can combine the listed filter keys and use comma-separated
+	// STATUS values to match any of the specified statuses. The filter
+	// {"VITAL":"DELIVERY","STATUS":"OPEN,PENDING_REVIEW"} matches delivery
+	// recommendations with either status.
 	Filter map[string]string
 
 	// A token returned from a previous call to ListRecommendations to indicate the
@@ -59,7 +64,9 @@ func (v *ListRecommendationsInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ListRecommendationsInput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeListRecommendationsFilter(s, schemas.ListRecommendationsRequest_Filter, v.Filter)
+	if v.Filter != nil {
+		serializeListRecommendationsFilter(s, schemas.ListRecommendationsRequest_Filter, v.Filter)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListRecommendationsRequest_NextToken, *v.NextToken)
 	}
@@ -97,7 +104,9 @@ func (v *ListRecommendationsOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListRecommendationsResponse_NextToken, *v.NextToken)
 	}
-	serializeRecommendationsList(s, schemas.ListRecommendationsResponse_Recommendations, v.Recommendations)
+	if v.Recommendations != nil {
+		serializeRecommendationsList(s, schemas.ListRecommendationsResponse_Recommendations, v.Recommendations)
+	}
 }
 func (v *ListRecommendationsOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ListRecommendationsResponse, func(s *smithy.Schema) error {

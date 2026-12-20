@@ -4,2211 +4,1872 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreateAccessor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "CreateAccessor",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/accessors",
-	Code: 200})
-
-var CreateMember = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "CreateMember",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/networks/{NetworkId}/members",
-	Code: 200})
-
-var CreateNetwork = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "CreateNetwork",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/networks",
-	Code: 200})
-
-var CreateNode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "CreateNode",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/networks/{NetworkId}/nodes",
-	Code: 200})
-
-var CreateProposal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "CreateProposal",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/networks/{NetworkId}/proposals",
-	Code: 200})
-
-var DeleteAccessor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "DeleteAccessor",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/accessors/{AccessorId}",
-	Code: 200})
-
-var DeleteMember = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "DeleteMember",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/networks/{NetworkId}/members/{MemberId}",
-	Code: 200})
-
-var DeleteNode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "DeleteNode",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/networks/{NetworkId}/nodes/{NodeId}",
-	Code: 200})
-
-var GetAccessor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "GetAccessor",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/accessors/{AccessorId}",
-	Code: 200})
-
-var GetMember = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "GetMember",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/networks/{NetworkId}/members/{MemberId}",
-	Code: 200})
-
-var GetNetwork = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "GetNetwork",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/networks/{NetworkId}",
-	Code: 200})
-
-var GetNode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "GetNode",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/networks/{NetworkId}/nodes/{NodeId}",
-	Code: 200})
-
-var GetProposal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "GetProposal",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/networks/{NetworkId}/proposals/{ProposalId}",
-	Code: 200})
-
-var ListAccessors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ListAccessors",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/accessors",
-	Code: 200})
-
-var ListInvitations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ListInvitations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/invitations",
-	Code: 200})
-
-var ListMembers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ListMembers",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/networks/{NetworkId}/members",
-	Code: 200})
-
-var ListNetworks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ListNetworks",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/networks",
-	Code: 200})
-
-var ListNodes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ListNodes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/networks/{NetworkId}/nodes",
-	Code: 200})
-
-var ListProposals = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ListProposals",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/networks/{NetworkId}/proposals",
-	Code: 200})
-
-var ListProposalVotes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ListProposalVotes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/networks/{NetworkId}/proposals/{ProposalId}/votes",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200})
-
-var RejectInvitation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "RejectInvitation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/invitations/{InvitationId}",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200})
-
-var UpdateMember = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "UpdateMember",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/networks/{NetworkId}/members/{MemberId}",
-	Code: 200})
-
-var UpdateNode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "UpdateNode",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/networks/{NetworkId}/nodes/{NodeId}",
-	Code: 200})
-
-var VoteOnProposal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "VoteOnProposal",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/networks/{NetworkId}/proposals/{ProposalId}/votes",
-	Code: 200})
-
-var _TaigaWebService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "TaigaWebService",
-}, smithy.ShapeTypeService, 0)
-
-var TaigaWebService = smithy.NewServiceSchema(_TaigaWebService, "2018-09-24")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_Message *smithy.Schema
-
-var Accessor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "Accessor",
-}, smithy.ShapeTypeStructure, 8)
-var Accessor_Id *smithy.Schema
-
-var Accessor_Type *smithy.Schema
-
-var Accessor_BillingToken *smithy.Schema
-
-var Accessor_Status *smithy.Schema
-
-var Accessor_CreationDate *smithy.Schema
-
-var Accessor_Arn *smithy.Schema
-
-var Accessor_Tags *smithy.Schema
-
-var Accessor_NetworkType *smithy.Schema
-
-var _AccessorBillingTokenString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "AccessorBillingTokenString",
-}, smithy.ShapeTypeString, 0)
-
-var _AccessorListMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "AccessorListMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var AccessorNetworkType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "AccessorNetworkType",
-}, smithy.ShapeTypeEnum, 5)
-var AccessorNetworkType_ETHEREUM_GOERLI *smithy.Schema
-
-var AccessorNetworkType_ETHEREUM_MAINNET *smithy.Schema
-
-var AccessorNetworkType_ETHEREUM_MAINNET_AND_GOERLI *smithy.Schema
-
-var AccessorNetworkType_POLYGON_MAINNET *smithy.Schema
-
-var AccessorNetworkType_POLYGON_MUMBAI *smithy.Schema
-
-var AccessorStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "AccessorStatus",
-}, smithy.ShapeTypeEnum, 3)
-var AccessorStatus_AVAILABLE *smithy.Schema
-
-var AccessorStatus_PENDING_DELETION *smithy.Schema
-
-var AccessorStatus_DELETED *smithy.Schema
-
-var AccessorSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "AccessorSummary",
-}, smithy.ShapeTypeStructure, 6)
-var AccessorSummary_Id *smithy.Schema
-
-var AccessorSummary_Type *smithy.Schema
-
-var AccessorSummary_Status *smithy.Schema
-
-var AccessorSummary_CreationDate *smithy.Schema
-
-var AccessorSummary_Arn *smithy.Schema
-
-var AccessorSummary_NetworkType *smithy.Schema
-
-var _AccessorSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "AccessorSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _AccessorSummaryList_member *smithy.Schema
-
-var AccessorType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "AccessorType",
-}, smithy.ShapeTypeEnum, 1)
-var AccessorType_BILLING_TOKEN *smithy.Schema
-
-var ApprovalThresholdPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ApprovalThresholdPolicy",
-}, smithy.ShapeTypeStructure, 3)
-var ApprovalThresholdPolicy_ThresholdPercentage *smithy.Schema
-
-var ApprovalThresholdPolicy_ProposalDurationInHours *smithy.Schema
-
-var ApprovalThresholdPolicy_ThresholdComparator *smithy.Schema
-
-var _ArnString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ArnString",
-}, smithy.ShapeTypeString, 0)
-
-var _AvailabilityZoneString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "AvailabilityZoneString",
-}, smithy.ShapeTypeString, 0)
-
-var _ClientRequestTokenString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ClientRequestTokenString",
-}, smithy.ShapeTypeString, 0)
-
-var _DescriptionString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "DescriptionString",
-}, smithy.ShapeTypeString, 0)
-
-var Edition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "Edition",
-}, smithy.ShapeTypeEnum, 2)
-var Edition_STARTER *smithy.Schema
-
-var Edition_STANDARD *smithy.Schema
-
-var _Enabled = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "Enabled",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _ExceptionMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ExceptionMessage",
-}, smithy.ShapeTypeString, 0)
-
-var Framework = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "Framework",
-}, smithy.ShapeTypeEnum, 2)
-var Framework_HYPERLEDGER_FABRIC *smithy.Schema
-
-var Framework_ETHEREUM *smithy.Schema
-
-var _FrameworkVersionString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "FrameworkVersionString",
-}, smithy.ShapeTypeString, 0)
-
-var IllegalActionException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "IllegalActionException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var IllegalActionException_Message *smithy.Schema
-
-var _InputTagMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "InputTagMap",
-}, smithy.ShapeTypeMap, 2)
-var _InputTagMap_key *smithy.Schema
-
-var _InputTagMap_value *smithy.Schema
-
-var _InstanceTypeString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "InstanceTypeString",
-}, smithy.ShapeTypeString, 0)
-
-var InternalServiceErrorException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "InternalServiceErrorException",
-}, smithy.ShapeTypeStructure, 0, &smithytraits.HTTPError{Code: 500})
-
-var InvalidRequestException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "InvalidRequestException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidRequestException_Message *smithy.Schema
-
-var Invitation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "Invitation",
-}, smithy.ShapeTypeStructure, 6)
-var Invitation_InvitationId *smithy.Schema
-
-var Invitation_CreationDate *smithy.Schema
-
-var Invitation_ExpirationDate *smithy.Schema
-
-var Invitation_Status *smithy.Schema
-
-var Invitation_NetworkSummary *smithy.Schema
-
-var Invitation_Arn *smithy.Schema
-
-var _InvitationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "InvitationList",
-}, smithy.ShapeTypeList, 1)
-var _InvitationList_member *smithy.Schema
-
-var InvitationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "InvitationStatus",
-}, smithy.ShapeTypeEnum, 5)
-var InvitationStatus_PENDING *smithy.Schema
-
-var InvitationStatus_ACCEPTED *smithy.Schema
-
-var InvitationStatus_ACCEPTING *smithy.Schema
-
-var InvitationStatus_REJECTED *smithy.Schema
-
-var InvitationStatus_EXPIRED *smithy.Schema
-
-var InviteAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "InviteAction",
-}, smithy.ShapeTypeStructure, 1)
-var InviteAction_Principal *smithy.Schema
-
-var _InviteActionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "InviteActionList",
-}, smithy.ShapeTypeList, 1)
-var _InviteActionList_member *smithy.Schema
-
-var _IsOwned = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "IsOwned",
-}, smithy.ShapeTypeBoolean, 0)
-
-var LogConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "LogConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var LogConfiguration_Enabled *smithy.Schema
-
-var LogConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "LogConfigurations",
-}, smithy.ShapeTypeStructure, 1)
-var LogConfigurations_Cloudwatch *smithy.Schema
-
-var Member = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "Member",
-}, smithy.ShapeTypeStructure, 11)
-var Member_NetworkId *smithy.Schema
-
-var Member_Id *smithy.Schema
-
-var Member_Name *smithy.Schema
-
-var Member_Description *smithy.Schema
-
-var Member_FrameworkAttributes *smithy.Schema
-
-var Member_LogPublishingConfiguration *smithy.Schema
-
-var Member_Status *smithy.Schema
-
-var Member_CreationDate *smithy.Schema
-
-var Member_Tags *smithy.Schema
-
-var Member_Arn *smithy.Schema
-
-var Member_KmsKeyArn *smithy.Schema
-
-var MemberConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "MemberConfiguration",
-}, smithy.ShapeTypeStructure, 6)
-var MemberConfiguration_Name *smithy.Schema
-
-var MemberConfiguration_Description *smithy.Schema
-
-var MemberConfiguration_FrameworkConfiguration *smithy.Schema
-
-var MemberConfiguration_LogPublishingConfiguration *smithy.Schema
-
-var MemberConfiguration_Tags *smithy.Schema
-
-var MemberConfiguration_KmsKeyArn *smithy.Schema
-
-var MemberFabricAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "MemberFabricAttributes",
-}, smithy.ShapeTypeStructure, 2)
-var MemberFabricAttributes_AdminUsername *smithy.Schema
-
-var MemberFabricAttributes_CaEndpoint *smithy.Schema
-
-var MemberFabricConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "MemberFabricConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var MemberFabricConfiguration_AdminUsername *smithy.Schema
-
-var MemberFabricConfiguration_AdminPassword *smithy.Schema
-
-var MemberFabricLogPublishingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "MemberFabricLogPublishingConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var MemberFabricLogPublishingConfiguration_CaLogs *smithy.Schema
-
-var MemberFrameworkAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "MemberFrameworkAttributes",
-}, smithy.ShapeTypeStructure, 1)
-var MemberFrameworkAttributes_Fabric *smithy.Schema
-
-var MemberFrameworkConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "MemberFrameworkConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var MemberFrameworkConfiguration_Fabric *smithy.Schema
-
-var _MemberListMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "MemberListMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var MemberLogPublishingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "MemberLogPublishingConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var MemberLogPublishingConfiguration_Fabric *smithy.Schema
-
-var MemberStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "MemberStatus",
-}, smithy.ShapeTypeEnum, 7)
-var MemberStatus_CREATING *smithy.Schema
-
-var MemberStatus_AVAILABLE *smithy.Schema
-
-var MemberStatus_CREATE_FAILED *smithy.Schema
-
-var MemberStatus_UPDATING *smithy.Schema
-
-var MemberStatus_DELETING *smithy.Schema
-
-var MemberStatus_DELETED *smithy.Schema
-
-var MemberStatus_INACCESSIBLE_ENCRYPTION_KEY *smithy.Schema
-
-var MemberSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "MemberSummary",
-}, smithy.ShapeTypeStructure, 7)
-var MemberSummary_Id *smithy.Schema
-
-var MemberSummary_Name *smithy.Schema
-
-var MemberSummary_Description *smithy.Schema
-
-var MemberSummary_Status *smithy.Schema
-
-var MemberSummary_CreationDate *smithy.Schema
-
-var MemberSummary_IsOwned *smithy.Schema
-
-var MemberSummary_Arn *smithy.Schema
-
-var _MemberSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "MemberSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _MemberSummaryList_member *smithy.Schema
-
-var _NameString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "NameString",
-}, smithy.ShapeTypeString, 0)
-
-var Network = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "Network",
-}, smithy.ShapeTypeStructure, 12)
-var Network_Id *smithy.Schema
-
-var Network_Name *smithy.Schema
-
-var Network_Description *smithy.Schema
-
-var Network_Framework *smithy.Schema
-
-var Network_FrameworkVersion *smithy.Schema
-
-var Network_FrameworkAttributes *smithy.Schema
-
-var Network_VpcEndpointServiceName *smithy.Schema
-
-var Network_VotingPolicy *smithy.Schema
-
-var Network_Status *smithy.Schema
-
-var Network_CreationDate *smithy.Schema
-
-var Network_Tags *smithy.Schema
-
-var Network_Arn *smithy.Schema
-
-var NetworkEthereumAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "NetworkEthereumAttributes",
-}, smithy.ShapeTypeStructure, 1)
-var NetworkEthereumAttributes_ChainId *smithy.Schema
-
-var NetworkFabricAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "NetworkFabricAttributes",
-}, smithy.ShapeTypeStructure, 2)
-var NetworkFabricAttributes_OrderingServiceEndpoint *smithy.Schema
-
-var NetworkFabricAttributes_Edition *smithy.Schema
-
-var NetworkFabricConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "NetworkFabricConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var NetworkFabricConfiguration_Edition *smithy.Schema
-
-var NetworkFrameworkAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "NetworkFrameworkAttributes",
-}, smithy.ShapeTypeStructure, 2)
-var NetworkFrameworkAttributes_Fabric *smithy.Schema
-
-var NetworkFrameworkAttributes_Ethereum *smithy.Schema
-
-var NetworkFrameworkConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "NetworkFrameworkConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var NetworkFrameworkConfiguration_Fabric *smithy.Schema
-
-var _NetworkListMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "NetworkListMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _NetworkMemberNameString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "NetworkMemberNameString",
-}, smithy.ShapeTypeString, 0)
-
-var NetworkStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "NetworkStatus",
-}, smithy.ShapeTypeEnum, 5)
-var NetworkStatus_CREATING *smithy.Schema
-
-var NetworkStatus_AVAILABLE *smithy.Schema
-
-var NetworkStatus_CREATE_FAILED *smithy.Schema
-
-var NetworkStatus_DELETING *smithy.Schema
-
-var NetworkStatus_DELETED *smithy.Schema
-
-var NetworkSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "NetworkSummary",
-}, smithy.ShapeTypeStructure, 8)
-var NetworkSummary_Id *smithy.Schema
-
-var NetworkSummary_Name *smithy.Schema
-
-var NetworkSummary_Description *smithy.Schema
-
-var NetworkSummary_Framework *smithy.Schema
-
-var NetworkSummary_FrameworkVersion *smithy.Schema
-
-var NetworkSummary_Status *smithy.Schema
-
-var NetworkSummary_CreationDate *smithy.Schema
-
-var NetworkSummary_Arn *smithy.Schema
-
-var _NetworkSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "NetworkSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _NetworkSummaryList_member *smithy.Schema
-
-var Node = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "Node",
-}, smithy.ShapeTypeStructure, 13)
-var Node_NetworkId *smithy.Schema
-
-var Node_MemberId *smithy.Schema
-
-var Node_Id *smithy.Schema
-
-var Node_InstanceType *smithy.Schema
-
-var Node_AvailabilityZone *smithy.Schema
-
-var Node_FrameworkAttributes *smithy.Schema
-
-var Node_LogPublishingConfiguration *smithy.Schema
-
-var Node_StateDB *smithy.Schema
-
-var Node_Status *smithy.Schema
-
-var Node_CreationDate *smithy.Schema
-
-var Node_Tags *smithy.Schema
-
-var Node_Arn *smithy.Schema
-
-var Node_KmsKeyArn *smithy.Schema
-
-var NodeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "NodeConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var NodeConfiguration_InstanceType *smithy.Schema
-
-var NodeConfiguration_AvailabilityZone *smithy.Schema
-
-var NodeConfiguration_LogPublishingConfiguration *smithy.Schema
-
-var NodeConfiguration_StateDB *smithy.Schema
-
-var NodeEthereumAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "NodeEthereumAttributes",
-}, smithy.ShapeTypeStructure, 2)
-var NodeEthereumAttributes_HttpEndpoint *smithy.Schema
-
-var NodeEthereumAttributes_WebSocketEndpoint *smithy.Schema
-
-var NodeFabricAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "NodeFabricAttributes",
-}, smithy.ShapeTypeStructure, 2)
-var NodeFabricAttributes_PeerEndpoint *smithy.Schema
-
-var NodeFabricAttributes_PeerEventEndpoint *smithy.Schema
-
-var NodeFabricLogPublishingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "NodeFabricLogPublishingConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var NodeFabricLogPublishingConfiguration_ChaincodeLogs *smithy.Schema
-
-var NodeFabricLogPublishingConfiguration_PeerLogs *smithy.Schema
-
-var NodeFrameworkAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "NodeFrameworkAttributes",
-}, smithy.ShapeTypeStructure, 2)
-var NodeFrameworkAttributes_Fabric *smithy.Schema
-
-var NodeFrameworkAttributes_Ethereum *smithy.Schema
-
-var _NodeListMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "NodeListMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var NodeLogPublishingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "NodeLogPublishingConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var NodeLogPublishingConfiguration_Fabric *smithy.Schema
-
-var NodeStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "NodeStatus",
-}, smithy.ShapeTypeEnum, 9)
-var NodeStatus_CREATING *smithy.Schema
-
-var NodeStatus_AVAILABLE *smithy.Schema
-
-var NodeStatus_UNHEALTHY *smithy.Schema
-
-var NodeStatus_CREATE_FAILED *smithy.Schema
-
-var NodeStatus_UPDATING *smithy.Schema
-
-var NodeStatus_DELETING *smithy.Schema
-
-var NodeStatus_DELETED *smithy.Schema
-
-var NodeStatus_FAILED *smithy.Schema
-
-var NodeStatus_INACCESSIBLE_ENCRYPTION_KEY *smithy.Schema
-
-var NodeSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "NodeSummary",
-}, smithy.ShapeTypeStructure, 6)
-var NodeSummary_Id *smithy.Schema
-
-var NodeSummary_Status *smithy.Schema
-
-var NodeSummary_CreationDate *smithy.Schema
-
-var NodeSummary_AvailabilityZone *smithy.Schema
-
-var NodeSummary_InstanceType *smithy.Schema
-
-var NodeSummary_Arn *smithy.Schema
-
-var _NodeSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "NodeSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _NodeSummaryList_member *smithy.Schema
-
-var _OutputTagMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "OutputTagMap",
-}, smithy.ShapeTypeMap, 2)
-var _OutputTagMap_key *smithy.Schema
-
-var _OutputTagMap_value *smithy.Schema
-
-var _PaginationToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "PaginationToken",
-}, smithy.ShapeTypeString, 0)
-
-var _PasswordString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "PasswordString",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _PrincipalString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "PrincipalString",
-}, smithy.ShapeTypeString, 0)
-
-var Proposal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "Proposal",
-}, smithy.ShapeTypeStructure, 14)
-var Proposal_ProposalId *smithy.Schema
-
-var Proposal_NetworkId *smithy.Schema
-
-var Proposal_Description *smithy.Schema
-
-var Proposal_Actions *smithy.Schema
-
-var Proposal_ProposedByMemberId *smithy.Schema
-
-var Proposal_ProposedByMemberName *smithy.Schema
-
-var Proposal_Status *smithy.Schema
-
-var Proposal_CreationDate *smithy.Schema
-
-var Proposal_ExpirationDate *smithy.Schema
-
-var Proposal_YesVoteCount *smithy.Schema
-
-var Proposal_NoVoteCount *smithy.Schema
-
-var Proposal_OutstandingVoteCount *smithy.Schema
-
-var Proposal_Tags *smithy.Schema
-
-var Proposal_Arn *smithy.Schema
-
-var ProposalActions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ProposalActions",
-}, smithy.ShapeTypeStructure, 2)
-var ProposalActions_Invitations *smithy.Schema
-
-var ProposalActions_Removals *smithy.Schema
-
-var _ProposalDurationInt = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ProposalDurationInt",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ProposalListMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ProposalListMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var ProposalStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ProposalStatus",
-}, smithy.ShapeTypeEnum, 5)
-var ProposalStatus_IN_PROGRESS *smithy.Schema
-
-var ProposalStatus_APPROVED *smithy.Schema
-
-var ProposalStatus_REJECTED *smithy.Schema
-
-var ProposalStatus_EXPIRED *smithy.Schema
-
-var ProposalStatus_ACTION_FAILED *smithy.Schema
-
-var ProposalSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ProposalSummary",
-}, smithy.ShapeTypeStructure, 8)
-var ProposalSummary_ProposalId *smithy.Schema
-
-var ProposalSummary_Description *smithy.Schema
-
-var ProposalSummary_ProposedByMemberId *smithy.Schema
-
-var ProposalSummary_ProposedByMemberName *smithy.Schema
-
-var ProposalSummary_Status *smithy.Schema
-
-var ProposalSummary_CreationDate *smithy.Schema
-
-var ProposalSummary_ExpirationDate *smithy.Schema
-
-var ProposalSummary_Arn *smithy.Schema
-
-var _ProposalSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ProposalSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ProposalSummaryList_member *smithy.Schema
-
-var _ProposalVoteList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ProposalVoteList",
-}, smithy.ShapeTypeList, 1)
-var _ProposalVoteList_member *smithy.Schema
-
-var RemoveAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "RemoveAction",
-}, smithy.ShapeTypeStructure, 1)
-var RemoveAction_MemberId *smithy.Schema
-
-var _RemoveActionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "RemoveActionList",
-}, smithy.ShapeTypeList, 1)
-var _RemoveActionList_member *smithy.Schema
-
-var ResourceAlreadyExistsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ResourceAlreadyExistsException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ResourceAlreadyExistsException_Message *smithy.Schema
-
-var _ResourceIdString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ResourceIdString",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ResourceLimitExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var ResourceLimitExceededException_Message *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_Message *smithy.Schema
-
-var ResourceNotFoundException_ResourceName *smithy.Schema
-
-var ResourceNotReadyException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ResourceNotReadyException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ResourceNotReadyException_Message *smithy.Schema
-
-var StateDBType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "StateDBType",
-}, smithy.ShapeTypeEnum, 2)
-var StateDBType_LevelDB *smithy.Schema
-
-var StateDBType_CouchDB *smithy.Schema
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var ThresholdComparator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ThresholdComparator",
-}, smithy.ShapeTypeEnum, 2)
-var ThresholdComparator_GREATER_THAN *smithy.Schema
-
-var ThresholdComparator_GREATER_THAN_OR_EQUAL_TO *smithy.Schema
-
-var _ThresholdPercentageInt = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ThresholdPercentageInt",
-}, smithy.ShapeTypeInteger, 0)
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 0, &smithytraits.HTTPError{Code: 429})
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var TooManyTagsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "TooManyTagsException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 400})
-var TooManyTagsException_Message *smithy.Schema
-
-var TooManyTagsException_ResourceName *smithy.Schema
-
-var _UsernameString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "UsernameString",
-}, smithy.ShapeTypeString, 0)
-
-var _VoteCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "VoteCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var VoteSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "VoteSummary",
-}, smithy.ShapeTypeStructure, 3)
-var VoteSummary_Vote *smithy.Schema
-
-var VoteSummary_MemberName *smithy.Schema
-
-var VoteSummary_MemberId *smithy.Schema
-
-var VoteValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "VoteValue",
-}, smithy.ShapeTypeEnum, 2)
-var VoteValue_YES *smithy.Schema
-
-var VoteValue_NO *smithy.Schema
-
-var VotingPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "VotingPolicy",
-}, smithy.ShapeTypeStructure, 1)
-var VotingPolicy_ApprovalThresholdPolicy *smithy.Schema
-
-var CreateAccessorInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "CreateAccessorInput",
-}, smithy.ShapeTypeStructure, 4)
-var CreateAccessorInput_ClientRequestToken *smithy.Schema
-
-var CreateAccessorInput_AccessorType *smithy.Schema
-
-var CreateAccessorInput_Tags *smithy.Schema
-
-var CreateAccessorInput_NetworkType *smithy.Schema
-
-var CreateAccessorOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "CreateAccessorOutput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateAccessorOutput_AccessorId *smithy.Schema
-
-var CreateAccessorOutput_BillingToken *smithy.Schema
-
-var CreateAccessorOutput_NetworkType *smithy.Schema
-
-var CreateMemberInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "CreateMemberInput",
-}, smithy.ShapeTypeStructure, 4)
-var CreateMemberInput_ClientRequestToken *smithy.Schema
-
-var CreateMemberInput_InvitationId *smithy.Schema
-
-var CreateMemberInput_NetworkId *smithy.Schema
-
-var CreateMemberInput_MemberConfiguration *smithy.Schema
-
-var CreateMemberOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "CreateMemberOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateMemberOutput_MemberId *smithy.Schema
-
-var CreateNetworkInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "CreateNetworkInput",
-}, smithy.ShapeTypeStructure, 9)
-var CreateNetworkInput_ClientRequestToken *smithy.Schema
-
-var CreateNetworkInput_Name *smithy.Schema
-
-var CreateNetworkInput_Description *smithy.Schema
-
-var CreateNetworkInput_Framework *smithy.Schema
-
-var CreateNetworkInput_FrameworkVersion *smithy.Schema
-
-var CreateNetworkInput_FrameworkConfiguration *smithy.Schema
-
-var CreateNetworkInput_VotingPolicy *smithy.Schema
-
-var CreateNetworkInput_MemberConfiguration *smithy.Schema
-
-var CreateNetworkInput_Tags *smithy.Schema
-
-var CreateNetworkOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "CreateNetworkOutput",
-}, smithy.ShapeTypeStructure, 2)
-var CreateNetworkOutput_NetworkId *smithy.Schema
-
-var CreateNetworkOutput_MemberId *smithy.Schema
-
-var CreateNodeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "CreateNodeInput",
-}, smithy.ShapeTypeStructure, 5)
-var CreateNodeInput_ClientRequestToken *smithy.Schema
-
-var CreateNodeInput_NetworkId *smithy.Schema
-
-var CreateNodeInput_MemberId *smithy.Schema
-
-var CreateNodeInput_NodeConfiguration *smithy.Schema
-
-var CreateNodeInput_Tags *smithy.Schema
-
-var CreateNodeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "CreateNodeOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateNodeOutput_NodeId *smithy.Schema
-
-var CreateProposalInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "CreateProposalInput",
-}, smithy.ShapeTypeStructure, 6)
-var CreateProposalInput_ClientRequestToken *smithy.Schema
-
-var CreateProposalInput_NetworkId *smithy.Schema
-
-var CreateProposalInput_MemberId *smithy.Schema
-
-var CreateProposalInput_Actions *smithy.Schema
-
-var CreateProposalInput_Description *smithy.Schema
-
-var CreateProposalInput_Tags *smithy.Schema
-
-var CreateProposalOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "CreateProposalOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateProposalOutput_ProposalId *smithy.Schema
-
-var DeleteAccessorInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "DeleteAccessorInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteAccessorInput_AccessorId *smithy.Schema
-
-var DeleteAccessorOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "DeleteAccessorOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteMemberInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "DeleteMemberInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteMemberInput_NetworkId *smithy.Schema
-
-var DeleteMemberInput_MemberId *smithy.Schema
-
-var DeleteMemberOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "DeleteMemberOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteNodeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "DeleteNodeInput",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteNodeInput_NetworkId *smithy.Schema
-
-var DeleteNodeInput_MemberId *smithy.Schema
-
-var DeleteNodeInput_NodeId *smithy.Schema
-
-var DeleteNodeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "DeleteNodeOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetAccessorInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "GetAccessorInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetAccessorInput_AccessorId *smithy.Schema
-
-var GetAccessorOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "GetAccessorOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetAccessorOutput_Accessor *smithy.Schema
-
-var GetMemberInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "GetMemberInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetMemberInput_NetworkId *smithy.Schema
-
-var GetMemberInput_MemberId *smithy.Schema
-
-var GetMemberOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "GetMemberOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetMemberOutput_Member *smithy.Schema
-
-var GetNetworkInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "GetNetworkInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetNetworkInput_NetworkId *smithy.Schema
-
-var GetNetworkOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "GetNetworkOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetNetworkOutput_Network *smithy.Schema
-
-var GetNodeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "GetNodeInput",
-}, smithy.ShapeTypeStructure, 3)
-var GetNodeInput_NetworkId *smithy.Schema
-
-var GetNodeInput_MemberId *smithy.Schema
-
-var GetNodeInput_NodeId *smithy.Schema
-
-var GetNodeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "GetNodeOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetNodeOutput_Node *smithy.Schema
-
-var GetProposalInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "GetProposalInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetProposalInput_NetworkId *smithy.Schema
-
-var GetProposalInput_ProposalId *smithy.Schema
-
-var GetProposalOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "GetProposalOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetProposalOutput_Proposal *smithy.Schema
-
-var ListAccessorsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ListAccessorsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListAccessorsInput_MaxResults *smithy.Schema
-
-var ListAccessorsInput_NextToken *smithy.Schema
-
-var ListAccessorsInput_NetworkType *smithy.Schema
-
-var ListAccessorsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ListAccessorsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListAccessorsOutput_Accessors *smithy.Schema
-
-var ListAccessorsOutput_NextToken *smithy.Schema
-
-var ListInvitationsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ListInvitationsInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListInvitationsInput_MaxResults *smithy.Schema
-
-var ListInvitationsInput_NextToken *smithy.Schema
-
-var ListInvitationsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ListInvitationsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListInvitationsOutput_Invitations *smithy.Schema
-
-var ListInvitationsOutput_NextToken *smithy.Schema
-
-var ListMembersInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ListMembersInput",
-}, smithy.ShapeTypeStructure, 6)
-var ListMembersInput_NetworkId *smithy.Schema
-
-var ListMembersInput_Name *smithy.Schema
-
-var ListMembersInput_Status *smithy.Schema
-
-var ListMembersInput_IsOwned *smithy.Schema
-
-var ListMembersInput_MaxResults *smithy.Schema
-
-var ListMembersInput_NextToken *smithy.Schema
-
-var ListMembersOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ListMembersOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListMembersOutput_Members *smithy.Schema
-
-var ListMembersOutput_NextToken *smithy.Schema
-
-var ListNetworksInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ListNetworksInput",
-}, smithy.ShapeTypeStructure, 5)
-var ListNetworksInput_Name *smithy.Schema
-
-var ListNetworksInput_Framework *smithy.Schema
-
-var ListNetworksInput_Status *smithy.Schema
-
-var ListNetworksInput_MaxResults *smithy.Schema
-
-var ListNetworksInput_NextToken *smithy.Schema
-
-var ListNetworksOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ListNetworksOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListNetworksOutput_Networks *smithy.Schema
-
-var ListNetworksOutput_NextToken *smithy.Schema
-
-var ListNodesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ListNodesInput",
-}, smithy.ShapeTypeStructure, 5)
-var ListNodesInput_NetworkId *smithy.Schema
-
-var ListNodesInput_MemberId *smithy.Schema
-
-var ListNodesInput_Status *smithy.Schema
-
-var ListNodesInput_MaxResults *smithy.Schema
-
-var ListNodesInput_NextToken *smithy.Schema
-
-var ListNodesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ListNodesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListNodesOutput_Nodes *smithy.Schema
-
-var ListNodesOutput_NextToken *smithy.Schema
-
-var ListProposalsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ListProposalsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListProposalsInput_NetworkId *smithy.Schema
-
-var ListProposalsInput_MaxResults *smithy.Schema
-
-var ListProposalsInput_NextToken *smithy.Schema
-
-var ListProposalsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ListProposalsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListProposalsOutput_Proposals *smithy.Schema
-
-var ListProposalsOutput_NextToken *smithy.Schema
-
-var ListProposalVotesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ListProposalVotesInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListProposalVotesInput_NetworkId *smithy.Schema
-
-var ListProposalVotesInput_ProposalId *smithy.Schema
-
-var ListProposalVotesInput_MaxResults *smithy.Schema
-
-var ListProposalVotesInput_NextToken *smithy.Schema
-
-var ListProposalVotesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ListProposalVotesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListProposalVotesOutput_ProposalVotes *smithy.Schema
-
-var ListProposalVotesOutput_NextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var RejectInvitationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "RejectInvitationInput",
-}, smithy.ShapeTypeStructure, 1)
-var RejectInvitationInput_InvitationId *smithy.Schema
-
-var RejectInvitationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "RejectInvitationOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceArn *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceArn *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateMemberInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "UpdateMemberInput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateMemberInput_NetworkId *smithy.Schema
-
-var UpdateMemberInput_MemberId *smithy.Schema
-
-var UpdateMemberInput_LogPublishingConfiguration *smithy.Schema
-
-var UpdateMemberOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "UpdateMemberOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateNodeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "UpdateNodeInput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateNodeInput_NetworkId *smithy.Schema
-
-var UpdateNodeInput_MemberId *smithy.Schema
-
-var UpdateNodeInput_NodeId *smithy.Schema
-
-var UpdateNodeInput_LogPublishingConfiguration *smithy.Schema
-
-var UpdateNodeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "UpdateNodeOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var VoteOnProposalInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "VoteOnProposalInput",
-}, smithy.ShapeTypeStructure, 4)
-var VoteOnProposalInput_NetworkId *smithy.Schema
-
-var VoteOnProposalInput_ProposalId *smithy.Schema
-
-var VoteOnProposalInput_VoterMemberId *smithy.Schema
-
-var VoteOnProposalInput_Vote *smithy.Schema
-
-var VoteOnProposalOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.managedblockchain",
-	Name:      "VoteOnProposalOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _String)
-
-	AccessorType_BILLING_TOKEN = AccessorType.AddMember("BILLING_TOKEN", smithyprelude.Unit)
-
-	AccessorStatus_AVAILABLE = AccessorStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	AccessorStatus_PENDING_DELETION = AccessorStatus.AddMember("PENDING_DELETION", smithyprelude.Unit)
-
-	AccessorStatus_DELETED = AccessorStatus.AddMember("DELETED", smithyprelude.Unit)
-
-	_OutputTagMap_key = _OutputTagMap.AddMember("key", _TagKey)
-
-	_OutputTagMap_value = _OutputTagMap.AddMember("value", _TagValue)
-
-	AccessorNetworkType_ETHEREUM_GOERLI = AccessorNetworkType.AddMember("ETHEREUM_GOERLI", smithyprelude.Unit)
-
-	AccessorNetworkType_ETHEREUM_MAINNET = AccessorNetworkType.AddMember("ETHEREUM_MAINNET", smithyprelude.Unit)
-
-	AccessorNetworkType_ETHEREUM_MAINNET_AND_GOERLI = AccessorNetworkType.AddMember("ETHEREUM_MAINNET_AND_GOERLI", smithyprelude.Unit)
-
-	AccessorNetworkType_POLYGON_MAINNET = AccessorNetworkType.AddMember("POLYGON_MAINNET", smithyprelude.Unit)
-
-	AccessorNetworkType_POLYGON_MUMBAI = AccessorNetworkType.AddMember("POLYGON_MUMBAI", smithyprelude.Unit)
-
-	Accessor_Id = Accessor.AddMember("Id", _ResourceIdString)
-
-	Accessor_Type = Accessor.AddMember("Type", AccessorType)
-
-	Accessor_BillingToken = Accessor.AddMember("BillingToken", _AccessorBillingTokenString)
-
-	Accessor_Status = Accessor.AddMember("Status", AccessorStatus)
-
-	Accessor_CreationDate = Accessor.AddMember("CreationDate", _Timestamp)
-
-	Accessor_Arn = Accessor.AddMember("Arn", _ArnString)
-
-	Accessor_Tags = Accessor.AddMember("Tags", _OutputTagMap)
-
-	Accessor_NetworkType = Accessor.AddMember("NetworkType", AccessorNetworkType)
-
-	AccessorSummary_Id = AccessorSummary.AddMember("Id", _ResourceIdString)
-
-	AccessorSummary_Type = AccessorSummary.AddMember("Type", AccessorType)
-
-	AccessorSummary_Status = AccessorSummary.AddMember("Status", AccessorStatus)
-
-	AccessorSummary_CreationDate = AccessorSummary.AddMember("CreationDate", _Timestamp)
-
-	AccessorSummary_Arn = AccessorSummary.AddMember("Arn", _ArnString)
-
-	AccessorSummary_NetworkType = AccessorSummary.AddMember("NetworkType", AccessorNetworkType)
-
-	_AccessorSummaryList_member = _AccessorSummaryList.AddMember("member", AccessorSummary)
-
-	ThresholdComparator_GREATER_THAN = ThresholdComparator.AddMember("GREATER_THAN", smithyprelude.Unit)
-
-	ThresholdComparator_GREATER_THAN_OR_EQUAL_TO = ThresholdComparator.AddMember("GREATER_THAN_OR_EQUAL_TO", smithyprelude.Unit)
-
-	ApprovalThresholdPolicy_ThresholdPercentage = ApprovalThresholdPolicy.AddMember("ThresholdPercentage", _ThresholdPercentageInt)
-
-	ApprovalThresholdPolicy_ProposalDurationInHours = ApprovalThresholdPolicy.AddMember("ProposalDurationInHours", _ProposalDurationInt)
-
-	ApprovalThresholdPolicy_ThresholdComparator = ApprovalThresholdPolicy.AddMember("ThresholdComparator", ThresholdComparator)
-
-	Edition_STARTER = Edition.AddMember("STARTER", smithyprelude.Unit)
-
-	Edition_STANDARD = Edition.AddMember("STANDARD", smithyprelude.Unit)
-
-	Framework_HYPERLEDGER_FABRIC = Framework.AddMember("HYPERLEDGER_FABRIC", smithyprelude.Unit)
-
-	Framework_ETHEREUM = Framework.AddMember("ETHEREUM", smithyprelude.Unit)
-
-	IllegalActionException_Message = IllegalActionException.AddMember("Message", _String)
-
-	_InputTagMap_key = _InputTagMap.AddMember("key", _TagKey)
-
-	_InputTagMap_value = _InputTagMap.AddMember("value", _TagValue)
-
-	InvalidRequestException_Message = InvalidRequestException.AddMember("Message", _String)
-
-	InvitationStatus_PENDING = InvitationStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	InvitationStatus_ACCEPTED = InvitationStatus.AddMember("ACCEPTED", smithyprelude.Unit)
-
-	InvitationStatus_ACCEPTING = InvitationStatus.AddMember("ACCEPTING", smithyprelude.Unit)
-
-	InvitationStatus_REJECTED = InvitationStatus.AddMember("REJECTED", smithyprelude.Unit)
-
-	InvitationStatus_EXPIRED = InvitationStatus.AddMember("EXPIRED", smithyprelude.Unit)
-
-	NetworkStatus_CREATING = NetworkStatus.AddMember("CREATING", smithyprelude.Unit)
-
-	NetworkStatus_AVAILABLE = NetworkStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	NetworkStatus_CREATE_FAILED = NetworkStatus.AddMember("CREATE_FAILED", smithyprelude.Unit)
-
-	NetworkStatus_DELETING = NetworkStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	NetworkStatus_DELETED = NetworkStatus.AddMember("DELETED", smithyprelude.Unit)
-
-	NetworkSummary_Id = NetworkSummary.AddMember("Id", _ResourceIdString)
-
-	NetworkSummary_Name = NetworkSummary.AddMember("Name", _NameString)
-
-	NetworkSummary_Description = NetworkSummary.AddMember("Description", _DescriptionString)
-
-	NetworkSummary_Framework = NetworkSummary.AddMember("Framework", Framework)
-
-	NetworkSummary_FrameworkVersion = NetworkSummary.AddMember("FrameworkVersion", _FrameworkVersionString)
-
-	NetworkSummary_Status = NetworkSummary.AddMember("Status", NetworkStatus)
-
-	NetworkSummary_CreationDate = NetworkSummary.AddMember("CreationDate", _Timestamp)
-
-	NetworkSummary_Arn = NetworkSummary.AddMember("Arn", _ArnString)
-
-	Invitation_InvitationId = Invitation.AddMember("InvitationId", _ResourceIdString)
-
-	Invitation_CreationDate = Invitation.AddMember("CreationDate", _Timestamp)
-
-	Invitation_ExpirationDate = Invitation.AddMember("ExpirationDate", _Timestamp)
-
-	Invitation_Status = Invitation.AddMember("Status", InvitationStatus)
-
-	Invitation_NetworkSummary = Invitation.AddMember("NetworkSummary", NetworkSummary)
-
-	Invitation_Arn = Invitation.AddMember("Arn", _ArnString)
-
-	_InvitationList_member = _InvitationList.AddMember("member", Invitation)
-
-	InviteAction_Principal = InviteAction.AddMember("Principal", _PrincipalString)
-
-	_InviteActionList_member = _InviteActionList.AddMember("member", InviteAction)
-
-	LogConfiguration_Enabled = LogConfiguration.AddMember("Enabled", _Enabled)
-
-	LogConfigurations_Cloudwatch = LogConfigurations.AddMember("Cloudwatch", LogConfiguration)
-
-	MemberFabricAttributes_AdminUsername = MemberFabricAttributes.AddMember("AdminUsername", _UsernameString)
-
-	MemberFabricAttributes_CaEndpoint = MemberFabricAttributes.AddMember("CaEndpoint", _String)
-
-	MemberFrameworkAttributes_Fabric = MemberFrameworkAttributes.AddMember("Fabric", MemberFabricAttributes)
-
-	MemberFabricLogPublishingConfiguration_CaLogs = MemberFabricLogPublishingConfiguration.AddMember("CaLogs", LogConfigurations)
-
-	MemberLogPublishingConfiguration_Fabric = MemberLogPublishingConfiguration.AddMember("Fabric", MemberFabricLogPublishingConfiguration)
-
-	MemberStatus_CREATING = MemberStatus.AddMember("CREATING", smithyprelude.Unit)
-
-	MemberStatus_AVAILABLE = MemberStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	MemberStatus_CREATE_FAILED = MemberStatus.AddMember("CREATE_FAILED", smithyprelude.Unit)
-
-	MemberStatus_UPDATING = MemberStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	MemberStatus_DELETING = MemberStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	MemberStatus_DELETED = MemberStatus.AddMember("DELETED", smithyprelude.Unit)
-
-	MemberStatus_INACCESSIBLE_ENCRYPTION_KEY = MemberStatus.AddMember("INACCESSIBLE_ENCRYPTION_KEY", smithyprelude.Unit)
-
-	Member_NetworkId = Member.AddMember("NetworkId", _ResourceIdString)
-
-	Member_Id = Member.AddMember("Id", _ResourceIdString)
-
-	Member_Name = Member.AddMember("Name", _NetworkMemberNameString)
-
-	Member_Description = Member.AddMember("Description", _DescriptionString)
-
-	Member_FrameworkAttributes = Member.AddMember("FrameworkAttributes", MemberFrameworkAttributes)
-
-	Member_LogPublishingConfiguration = Member.AddMember("LogPublishingConfiguration", MemberLogPublishingConfiguration)
-
-	Member_Status = Member.AddMember("Status", MemberStatus)
-
-	Member_CreationDate = Member.AddMember("CreationDate", _Timestamp)
-
-	Member_Tags = Member.AddMember("Tags", _OutputTagMap)
-
-	Member_Arn = Member.AddMember("Arn", _ArnString)
-
-	Member_KmsKeyArn = Member.AddMember("KmsKeyArn", _String)
-
-	MemberFabricConfiguration_AdminUsername = MemberFabricConfiguration.AddMember("AdminUsername", _UsernameString)
-
-	MemberFabricConfiguration_AdminPassword = MemberFabricConfiguration.AddMember("AdminPassword", _PasswordString)
-
-	MemberFrameworkConfiguration_Fabric = MemberFrameworkConfiguration.AddMember("Fabric", MemberFabricConfiguration)
-
-	MemberConfiguration_Name = MemberConfiguration.AddMember("Name", _NetworkMemberNameString)
-
-	MemberConfiguration_Description = MemberConfiguration.AddMember("Description", _DescriptionString)
-
-	MemberConfiguration_FrameworkConfiguration = MemberConfiguration.AddMember("FrameworkConfiguration", MemberFrameworkConfiguration)
-
-	MemberConfiguration_LogPublishingConfiguration = MemberConfiguration.AddMember("LogPublishingConfiguration", MemberLogPublishingConfiguration)
-
-	MemberConfiguration_Tags = MemberConfiguration.AddMember("Tags", _InputTagMap)
-
-	MemberConfiguration_KmsKeyArn = MemberConfiguration.AddMember("KmsKeyArn", _ArnString)
-
-	MemberSummary_Id = MemberSummary.AddMember("Id", _ResourceIdString)
-
-	MemberSummary_Name = MemberSummary.AddMember("Name", _NetworkMemberNameString)
-
-	MemberSummary_Description = MemberSummary.AddMember("Description", _DescriptionString)
-
-	MemberSummary_Status = MemberSummary.AddMember("Status", MemberStatus)
-
-	MemberSummary_CreationDate = MemberSummary.AddMember("CreationDate", _Timestamp)
-
-	MemberSummary_IsOwned = MemberSummary.AddMember("IsOwned", _IsOwned)
-
-	MemberSummary_Arn = MemberSummary.AddMember("Arn", _ArnString)
-
-	_MemberSummaryList_member = _MemberSummaryList.AddMember("member", MemberSummary)
-
-	NetworkFabricAttributes_OrderingServiceEndpoint = NetworkFabricAttributes.AddMember("OrderingServiceEndpoint", _String)
-
-	NetworkFabricAttributes_Edition = NetworkFabricAttributes.AddMember("Edition", Edition)
-
-	NetworkEthereumAttributes_ChainId = NetworkEthereumAttributes.AddMember("ChainId", _String)
-
-	NetworkFrameworkAttributes_Fabric = NetworkFrameworkAttributes.AddMember("Fabric", NetworkFabricAttributes)
-
-	NetworkFrameworkAttributes_Ethereum = NetworkFrameworkAttributes.AddMember("Ethereum", NetworkEthereumAttributes)
-
-	VotingPolicy_ApprovalThresholdPolicy = VotingPolicy.AddMember("ApprovalThresholdPolicy", ApprovalThresholdPolicy)
-
-	Network_Id = Network.AddMember("Id", _ResourceIdString)
-
-	Network_Name = Network.AddMember("Name", _NameString)
-
-	Network_Description = Network.AddMember("Description", _DescriptionString)
-
-	Network_Framework = Network.AddMember("Framework", Framework)
-
-	Network_FrameworkVersion = Network.AddMember("FrameworkVersion", _FrameworkVersionString)
-
-	Network_FrameworkAttributes = Network.AddMember("FrameworkAttributes", NetworkFrameworkAttributes)
-
-	Network_VpcEndpointServiceName = Network.AddMember("VpcEndpointServiceName", _String)
-
-	Network_VotingPolicy = Network.AddMember("VotingPolicy", VotingPolicy)
-
-	Network_Status = Network.AddMember("Status", NetworkStatus)
-
-	Network_CreationDate = Network.AddMember("CreationDate", _Timestamp)
-
-	Network_Tags = Network.AddMember("Tags", _OutputTagMap)
-
-	Network_Arn = Network.AddMember("Arn", _ArnString)
-
-	NetworkFabricConfiguration_Edition = NetworkFabricConfiguration.AddMember("Edition", Edition)
-
-	NetworkFrameworkConfiguration_Fabric = NetworkFrameworkConfiguration.AddMember("Fabric", NetworkFabricConfiguration)
-
-	_NetworkSummaryList_member = _NetworkSummaryList.AddMember("member", NetworkSummary)
-
-	NodeFabricAttributes_PeerEndpoint = NodeFabricAttributes.AddMember("PeerEndpoint", _String)
-
-	NodeFabricAttributes_PeerEventEndpoint = NodeFabricAttributes.AddMember("PeerEventEndpoint", _String)
-
-	NodeEthereumAttributes_HttpEndpoint = NodeEthereumAttributes.AddMember("HttpEndpoint", _String)
-
-	NodeEthereumAttributes_WebSocketEndpoint = NodeEthereumAttributes.AddMember("WebSocketEndpoint", _String)
-
-	NodeFrameworkAttributes_Fabric = NodeFrameworkAttributes.AddMember("Fabric", NodeFabricAttributes)
-
-	NodeFrameworkAttributes_Ethereum = NodeFrameworkAttributes.AddMember("Ethereum", NodeEthereumAttributes)
-
-	NodeFabricLogPublishingConfiguration_ChaincodeLogs = NodeFabricLogPublishingConfiguration.AddMember("ChaincodeLogs", LogConfigurations)
-
-	NodeFabricLogPublishingConfiguration_PeerLogs = NodeFabricLogPublishingConfiguration.AddMember("PeerLogs", LogConfigurations)
-
-	NodeLogPublishingConfiguration_Fabric = NodeLogPublishingConfiguration.AddMember("Fabric", NodeFabricLogPublishingConfiguration)
-
-	StateDBType_LevelDB = StateDBType.AddMember("LevelDB", smithyprelude.Unit)
-
-	StateDBType_CouchDB = StateDBType.AddMember("CouchDB", smithyprelude.Unit)
-
-	NodeStatus_CREATING = NodeStatus.AddMember("CREATING", smithyprelude.Unit)
-
-	NodeStatus_AVAILABLE = NodeStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	NodeStatus_UNHEALTHY = NodeStatus.AddMember("UNHEALTHY", smithyprelude.Unit)
-
-	NodeStatus_CREATE_FAILED = NodeStatus.AddMember("CREATE_FAILED", smithyprelude.Unit)
-
-	NodeStatus_UPDATING = NodeStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	NodeStatus_DELETING = NodeStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	NodeStatus_DELETED = NodeStatus.AddMember("DELETED", smithyprelude.Unit)
-
-	NodeStatus_FAILED = NodeStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	NodeStatus_INACCESSIBLE_ENCRYPTION_KEY = NodeStatus.AddMember("INACCESSIBLE_ENCRYPTION_KEY", smithyprelude.Unit)
-
-	Node_NetworkId = Node.AddMember("NetworkId", _ResourceIdString)
-
-	Node_MemberId = Node.AddMember("MemberId", _ResourceIdString)
-
-	Node_Id = Node.AddMember("Id", _ResourceIdString)
-
-	Node_InstanceType = Node.AddMember("InstanceType", _InstanceTypeString)
-
-	Node_AvailabilityZone = Node.AddMember("AvailabilityZone", _AvailabilityZoneString)
-
-	Node_FrameworkAttributes = Node.AddMember("FrameworkAttributes", NodeFrameworkAttributes)
-
-	Node_LogPublishingConfiguration = Node.AddMember("LogPublishingConfiguration", NodeLogPublishingConfiguration)
-
-	Node_StateDB = Node.AddMember("StateDB", StateDBType)
-
-	Node_Status = Node.AddMember("Status", NodeStatus)
-
-	Node_CreationDate = Node.AddMember("CreationDate", _Timestamp)
-
-	Node_Tags = Node.AddMember("Tags", _OutputTagMap)
-
-	Node_Arn = Node.AddMember("Arn", _ArnString)
-
-	Node_KmsKeyArn = Node.AddMember("KmsKeyArn", _String)
-
-	NodeConfiguration_InstanceType = NodeConfiguration.AddMember("InstanceType", _InstanceTypeString)
-
-	NodeConfiguration_AvailabilityZone = NodeConfiguration.AddMember("AvailabilityZone", _AvailabilityZoneString)
-
-	NodeConfiguration_LogPublishingConfiguration = NodeConfiguration.AddMember("LogPublishingConfiguration", NodeLogPublishingConfiguration)
-
-	NodeConfiguration_StateDB = NodeConfiguration.AddMember("StateDB", StateDBType)
-
-	NodeSummary_Id = NodeSummary.AddMember("Id", _ResourceIdString)
-
-	NodeSummary_Status = NodeSummary.AddMember("Status", NodeStatus)
-
-	NodeSummary_CreationDate = NodeSummary.AddMember("CreationDate", _Timestamp)
-
-	NodeSummary_AvailabilityZone = NodeSummary.AddMember("AvailabilityZone", _AvailabilityZoneString)
-
-	NodeSummary_InstanceType = NodeSummary.AddMember("InstanceType", _InstanceTypeString)
-
-	NodeSummary_Arn = NodeSummary.AddMember("Arn", _ArnString)
-
-	_NodeSummaryList_member = _NodeSummaryList.AddMember("member", NodeSummary)
-
-	RemoveAction_MemberId = RemoveAction.AddMember("MemberId", _ResourceIdString)
-
-	_RemoveActionList_member = _RemoveActionList.AddMember("member", RemoveAction)
-
-	ProposalActions_Invitations = ProposalActions.AddMember("Invitations", _InviteActionList)
-
-	ProposalActions_Removals = ProposalActions.AddMember("Removals", _RemoveActionList)
-
-	ProposalStatus_IN_PROGRESS = ProposalStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	ProposalStatus_APPROVED = ProposalStatus.AddMember("APPROVED", smithyprelude.Unit)
-
-	ProposalStatus_REJECTED = ProposalStatus.AddMember("REJECTED", smithyprelude.Unit)
-
-	ProposalStatus_EXPIRED = ProposalStatus.AddMember("EXPIRED", smithyprelude.Unit)
-
-	ProposalStatus_ACTION_FAILED = ProposalStatus.AddMember("ACTION_FAILED", smithyprelude.Unit)
-
-	Proposal_ProposalId = Proposal.AddMember("ProposalId", _ResourceIdString)
-
-	Proposal_NetworkId = Proposal.AddMember("NetworkId", _ResourceIdString)
-
-	Proposal_Description = Proposal.AddMember("Description", _DescriptionString)
-
-	Proposal_Actions = Proposal.AddMember("Actions", ProposalActions)
-
-	Proposal_ProposedByMemberId = Proposal.AddMember("ProposedByMemberId", _ResourceIdString)
-
-	Proposal_ProposedByMemberName = Proposal.AddMember("ProposedByMemberName", _NetworkMemberNameString)
-
-	Proposal_Status = Proposal.AddMember("Status", ProposalStatus)
-
-	Proposal_CreationDate = Proposal.AddMember("CreationDate", _Timestamp)
-
-	Proposal_ExpirationDate = Proposal.AddMember("ExpirationDate", _Timestamp)
-
-	Proposal_YesVoteCount = Proposal.AddMember("YesVoteCount", _VoteCount)
-
-	Proposal_NoVoteCount = Proposal.AddMember("NoVoteCount", _VoteCount)
-
-	Proposal_OutstandingVoteCount = Proposal.AddMember("OutstandingVoteCount", _VoteCount)
-
-	Proposal_Tags = Proposal.AddMember("Tags", _OutputTagMap)
-
-	Proposal_Arn = Proposal.AddMember("Arn", _ArnString)
-
-	ProposalSummary_ProposalId = ProposalSummary.AddMember("ProposalId", _ResourceIdString)
-
-	ProposalSummary_Description = ProposalSummary.AddMember("Description", _DescriptionString)
-
-	ProposalSummary_ProposedByMemberId = ProposalSummary.AddMember("ProposedByMemberId", _ResourceIdString)
-
-	ProposalSummary_ProposedByMemberName = ProposalSummary.AddMember("ProposedByMemberName", _NetworkMemberNameString)
-
-	ProposalSummary_Status = ProposalSummary.AddMember("Status", ProposalStatus)
-
-	ProposalSummary_CreationDate = ProposalSummary.AddMember("CreationDate", _Timestamp)
-
-	ProposalSummary_ExpirationDate = ProposalSummary.AddMember("ExpirationDate", _Timestamp)
-
-	ProposalSummary_Arn = ProposalSummary.AddMember("Arn", _ArnString)
-
-	_ProposalSummaryList_member = _ProposalSummaryList.AddMember("member", ProposalSummary)
-
-	VoteValue_YES = VoteValue.AddMember("YES", smithyprelude.Unit)
-
-	VoteValue_NO = VoteValue.AddMember("NO", smithyprelude.Unit)
-
-	VoteSummary_Vote = VoteSummary.AddMember("Vote", VoteValue)
-
-	VoteSummary_MemberName = VoteSummary.AddMember("MemberName", _NetworkMemberNameString)
-
-	VoteSummary_MemberId = VoteSummary.AddMember("MemberId", _ResourceIdString)
-
-	_ProposalVoteList_member = _ProposalVoteList.AddMember("member", VoteSummary)
-
-	ResourceAlreadyExistsException_Message = ResourceAlreadyExistsException.AddMember("Message", _String)
-
-	ResourceLimitExceededException_Message = ResourceLimitExceededException.AddMember("Message", _String)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _String)
-
-	ResourceNotFoundException_ResourceName = ResourceNotFoundException.AddMember("ResourceName", _ArnString)
-
-	ResourceNotReadyException_Message = ResourceNotReadyException.AddMember("Message", _String)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	TooManyTagsException_Message = TooManyTagsException.AddMember("Message", _ExceptionMessage)
-
-	TooManyTagsException_ResourceName = TooManyTagsException.AddMember("ResourceName", _ArnString)
-
-	CreateAccessorInput_ClientRequestToken = CreateAccessorInput.AddMember("ClientRequestToken", _ClientRequestTokenString)
-
-	CreateAccessorInput_AccessorType = CreateAccessorInput.AddMember("AccessorType", AccessorType)
-
-	CreateAccessorInput_Tags = CreateAccessorInput.AddMember("Tags", _InputTagMap)
-
-	CreateAccessorInput_NetworkType = CreateAccessorInput.AddMember("NetworkType", AccessorNetworkType)
-
-	CreateAccessorOutput_AccessorId = CreateAccessorOutput.AddMember("AccessorId", _ResourceIdString)
-
-	CreateAccessorOutput_BillingToken = CreateAccessorOutput.AddMember("BillingToken", _AccessorBillingTokenString)
-
-	CreateAccessorOutput_NetworkType = CreateAccessorOutput.AddMember("NetworkType", AccessorNetworkType)
-
-	CreateMemberInput_ClientRequestToken = CreateMemberInput.AddMember("ClientRequestToken", _ClientRequestTokenString)
-
-	CreateMemberInput_InvitationId = CreateMemberInput.AddMember("InvitationId", _ResourceIdString)
-
-	CreateMemberInput_NetworkId = CreateMemberInput.AddMember("NetworkId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	CreateMemberInput_MemberConfiguration = CreateMemberInput.AddMember("MemberConfiguration", MemberConfiguration)
-
-	CreateMemberOutput_MemberId = CreateMemberOutput.AddMember("MemberId", _ResourceIdString)
-
-	CreateNetworkInput_ClientRequestToken = CreateNetworkInput.AddMember("ClientRequestToken", _ClientRequestTokenString)
-
-	CreateNetworkInput_Name = CreateNetworkInput.AddMember("Name", _NameString)
-
-	CreateNetworkInput_Description = CreateNetworkInput.AddMember("Description", _DescriptionString)
-
-	CreateNetworkInput_Framework = CreateNetworkInput.AddMember("Framework", Framework)
-
-	CreateNetworkInput_FrameworkVersion = CreateNetworkInput.AddMember("FrameworkVersion", _FrameworkVersionString)
-
-	CreateNetworkInput_FrameworkConfiguration = CreateNetworkInput.AddMember("FrameworkConfiguration", NetworkFrameworkConfiguration)
-
-	CreateNetworkInput_VotingPolicy = CreateNetworkInput.AddMember("VotingPolicy", VotingPolicy)
-
-	CreateNetworkInput_MemberConfiguration = CreateNetworkInput.AddMember("MemberConfiguration", MemberConfiguration)
-
-	CreateNetworkInput_Tags = CreateNetworkInput.AddMember("Tags", _InputTagMap)
-
-	CreateNetworkOutput_NetworkId = CreateNetworkOutput.AddMember("NetworkId", _ResourceIdString)
-
-	CreateNetworkOutput_MemberId = CreateNetworkOutput.AddMember("MemberId", _ResourceIdString)
-
-	CreateNodeInput_ClientRequestToken = CreateNodeInput.AddMember("ClientRequestToken", _ClientRequestTokenString)
-
-	CreateNodeInput_NetworkId = CreateNodeInput.AddMember("NetworkId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	CreateNodeInput_MemberId = CreateNodeInput.AddMember("MemberId", _ResourceIdString)
-
-	CreateNodeInput_NodeConfiguration = CreateNodeInput.AddMember("NodeConfiguration", NodeConfiguration)
-
-	CreateNodeInput_Tags = CreateNodeInput.AddMember("Tags", _InputTagMap)
-
-	CreateNodeOutput_NodeId = CreateNodeOutput.AddMember("NodeId", _ResourceIdString)
-
-	CreateProposalInput_ClientRequestToken = CreateProposalInput.AddMember("ClientRequestToken", _ClientRequestTokenString)
-
-	CreateProposalInput_NetworkId = CreateProposalInput.AddMember("NetworkId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	CreateProposalInput_MemberId = CreateProposalInput.AddMember("MemberId", _ResourceIdString)
-
-	CreateProposalInput_Actions = CreateProposalInput.AddMember("Actions", ProposalActions)
-
-	CreateProposalInput_Description = CreateProposalInput.AddMember("Description", _DescriptionString)
-
-	CreateProposalInput_Tags = CreateProposalInput.AddMember("Tags", _InputTagMap)
-
-	CreateProposalOutput_ProposalId = CreateProposalOutput.AddMember("ProposalId", _ResourceIdString)
-
-	DeleteAccessorInput_AccessorId = DeleteAccessorInput.AddMember("AccessorId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	DeleteMemberInput_NetworkId = DeleteMemberInput.AddMember("NetworkId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	DeleteMemberInput_MemberId = DeleteMemberInput.AddMember("MemberId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	DeleteNodeInput_NetworkId = DeleteNodeInput.AddMember("NetworkId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	DeleteNodeInput_MemberId = DeleteNodeInput.AddMember("MemberId", _ResourceIdString, &smithytraits.HTTPQuery{Name: "memberId"})
-
-	DeleteNodeInput_NodeId = DeleteNodeInput.AddMember("NodeId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	GetAccessorInput_AccessorId = GetAccessorInput.AddMember("AccessorId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	GetAccessorOutput_Accessor = GetAccessorOutput.AddMember("Accessor", Accessor)
-
-	GetMemberInput_NetworkId = GetMemberInput.AddMember("NetworkId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	GetMemberInput_MemberId = GetMemberInput.AddMember("MemberId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	GetMemberOutput_Member = GetMemberOutput.AddMember("Member", Member)
-
-	GetNetworkInput_NetworkId = GetNetworkInput.AddMember("NetworkId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	GetNetworkOutput_Network = GetNetworkOutput.AddMember("Network", Network)
-
-	GetNodeInput_NetworkId = GetNodeInput.AddMember("NetworkId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	GetNodeInput_MemberId = GetNodeInput.AddMember("MemberId", _ResourceIdString, &smithytraits.HTTPQuery{Name: "memberId"})
-
-	GetNodeInput_NodeId = GetNodeInput.AddMember("NodeId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	GetNodeOutput_Node = GetNodeOutput.AddMember("Node", Node)
-
-	GetProposalInput_NetworkId = GetProposalInput.AddMember("NetworkId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	GetProposalInput_ProposalId = GetProposalInput.AddMember("ProposalId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	GetProposalOutput_Proposal = GetProposalOutput.AddMember("Proposal", Proposal)
-
-	ListAccessorsInput_MaxResults = ListAccessorsInput.AddMember("MaxResults", _AccessorListMaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListAccessorsInput_NextToken = ListAccessorsInput.AddMember("NextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListAccessorsInput_NetworkType = ListAccessorsInput.AddMember("NetworkType", AccessorNetworkType, &smithytraits.HTTPQuery{Name: "networkType"})
-
-	ListAccessorsOutput_Accessors = ListAccessorsOutput.AddMember("Accessors", _AccessorSummaryList)
-
-	ListAccessorsOutput_NextToken = ListAccessorsOutput.AddMember("NextToken", _PaginationToken)
-
-	ListInvitationsInput_MaxResults = ListInvitationsInput.AddMember("MaxResults", _ProposalListMaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListInvitationsInput_NextToken = ListInvitationsInput.AddMember("NextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListInvitationsOutput_Invitations = ListInvitationsOutput.AddMember("Invitations", _InvitationList)
-
-	ListInvitationsOutput_NextToken = ListInvitationsOutput.AddMember("NextToken", _PaginationToken)
-
-	ListMembersInput_NetworkId = ListMembersInput.AddMember("NetworkId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	ListMembersInput_Name = ListMembersInput.AddMember("Name", _String, &smithytraits.HTTPQuery{Name: "name"})
-
-	ListMembersInput_Status = ListMembersInput.AddMember("Status", MemberStatus, &smithytraits.HTTPQuery{Name: "status"})
-
-	ListMembersInput_IsOwned = ListMembersInput.AddMember("IsOwned", _IsOwned, &smithytraits.HTTPQuery{Name: "isOwned"})
-
-	ListMembersInput_MaxResults = ListMembersInput.AddMember("MaxResults", _MemberListMaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListMembersInput_NextToken = ListMembersInput.AddMember("NextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListMembersOutput_Members = ListMembersOutput.AddMember("Members", _MemberSummaryList)
-
-	ListMembersOutput_NextToken = ListMembersOutput.AddMember("NextToken", _PaginationToken)
-
-	ListNetworksInput_Name = ListNetworksInput.AddMember("Name", _String, &smithytraits.HTTPQuery{Name: "name"})
-
-	ListNetworksInput_Framework = ListNetworksInput.AddMember("Framework", Framework, &smithytraits.HTTPQuery{Name: "framework"})
-
-	ListNetworksInput_Status = ListNetworksInput.AddMember("Status", NetworkStatus, &smithytraits.HTTPQuery{Name: "status"})
-
-	ListNetworksInput_MaxResults = ListNetworksInput.AddMember("MaxResults", _NetworkListMaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListNetworksInput_NextToken = ListNetworksInput.AddMember("NextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListNetworksOutput_Networks = ListNetworksOutput.AddMember("Networks", _NetworkSummaryList)
-
-	ListNetworksOutput_NextToken = ListNetworksOutput.AddMember("NextToken", _PaginationToken)
-
-	ListNodesInput_NetworkId = ListNodesInput.AddMember("NetworkId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	ListNodesInput_MemberId = ListNodesInput.AddMember("MemberId", _ResourceIdString, &smithytraits.HTTPQuery{Name: "memberId"})
-
-	ListNodesInput_Status = ListNodesInput.AddMember("Status", NodeStatus, &smithytraits.HTTPQuery{Name: "status"})
-
-	ListNodesInput_MaxResults = ListNodesInput.AddMember("MaxResults", _NodeListMaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListNodesInput_NextToken = ListNodesInput.AddMember("NextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListNodesOutput_Nodes = ListNodesOutput.AddMember("Nodes", _NodeSummaryList)
-
-	ListNodesOutput_NextToken = ListNodesOutput.AddMember("NextToken", _PaginationToken)
-
-	ListProposalsInput_NetworkId = ListProposalsInput.AddMember("NetworkId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	ListProposalsInput_MaxResults = ListProposalsInput.AddMember("MaxResults", _ProposalListMaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListProposalsInput_NextToken = ListProposalsInput.AddMember("NextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListProposalsOutput_Proposals = ListProposalsOutput.AddMember("Proposals", _ProposalSummaryList)
-
-	ListProposalsOutput_NextToken = ListProposalsOutput.AddMember("NextToken", _PaginationToken)
-
-	ListProposalVotesInput_NetworkId = ListProposalVotesInput.AddMember("NetworkId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	ListProposalVotesInput_ProposalId = ListProposalVotesInput.AddMember("ProposalId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	ListProposalVotesInput_MaxResults = ListProposalVotesInput.AddMember("MaxResults", _ProposalListMaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListProposalVotesInput_NextToken = ListProposalVotesInput.AddMember("NextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListProposalVotesOutput_ProposalVotes = ListProposalVotesOutput.AddMember("ProposalVotes", _ProposalVoteList)
-
-	ListProposalVotesOutput_NextToken = ListProposalVotesOutput.AddMember("NextToken", _PaginationToken)
-
-	ListTagsForResourceRequest_ResourceArn = ListTagsForResourceRequest.AddMember("ResourceArn", _ArnString, &smithytraits.HTTPLabel{})
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _OutputTagMap)
-
-	RejectInvitationInput_InvitationId = RejectInvitationInput.AddMember("InvitationId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	TagResourceRequest_ResourceArn = TagResourceRequest.AddMember("ResourceArn", _ArnString, &smithytraits.HTTPLabel{})
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _InputTagMap)
-
-	UntagResourceRequest_ResourceArn = UntagResourceRequest.AddMember("ResourceArn", _ArnString, &smithytraits.HTTPLabel{})
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyList, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdateMemberInput_NetworkId = UpdateMemberInput.AddMember("NetworkId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	UpdateMemberInput_MemberId = UpdateMemberInput.AddMember("MemberId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	UpdateMemberInput_LogPublishingConfiguration = UpdateMemberInput.AddMember("LogPublishingConfiguration", MemberLogPublishingConfiguration)
-
-	UpdateNodeInput_NetworkId = UpdateNodeInput.AddMember("NetworkId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	UpdateNodeInput_MemberId = UpdateNodeInput.AddMember("MemberId", _ResourceIdString)
-
-	UpdateNodeInput_NodeId = UpdateNodeInput.AddMember("NodeId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	UpdateNodeInput_LogPublishingConfiguration = UpdateNodeInput.AddMember("LogPublishingConfiguration", NodeLogPublishingConfiguration)
-
-	VoteOnProposalInput_NetworkId = VoteOnProposalInput.AddMember("NetworkId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	VoteOnProposalInput_ProposalId = VoteOnProposalInput.AddMember("ProposalId", _ResourceIdString, &smithytraits.HTTPLabel{})
-
-	VoteOnProposalInput_VoterMemberId = VoteOnProposalInput.AddMember("VoterMemberId", _ResourceIdString)
-
-	VoteOnProposalInput_Vote = VoteOnProposalInput.AddMember("Vote", VoteValue)
-
+const ns = "com.amazonaws.managedblockchain"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eGaaK,
+	e6WIS,
+	eHlg8,
+	eNuFG,
+	enjT2,
+	eLXyj,
+	eNQki,
+	e48WC,
+	eVnJ1,
+	emTjk,
+	eT2FR,
+	eP2tZ,
+	emeXv,
+	eGSbd,
+	eJQzi,
+	e9les,
+	e5LCW,
+	e45gc,
+	edDnL,
+	en2p4,
+	eM9Sf,
+	eVjNq,
+	eTF9d,
+	edZFM,
+	eytgR,
+	eVE0z,
+	eyeBr,
+	eKbsZ,
+	erhKV, exSnA,
+	etl6o, eSK5d, e14GV, emOyp, e22go, eqgPn, efJa5, e0mRB, ea6sx,
+	emySL,
+	eWhgI,
+	eOKjH, eL6hl, et4BN, eRb7Q, e4kQn, eqiq7,
+	eoCG0, eOOIW, eIvoh, eFHKl,
+	eSfHb, eun3k, eRnWx, epAk9, eW6gb, eBAal, eOYZz,
+	eBszd, eQqCW,
+	ea11Y, eVox7,
+	eV9Ht, e7XR9, eJY42, eO4Er,
+	eK7Pb,
+	ex698,
+	eogNV,
+	e3uUt,
+	e3KfM, e8v4L, eqjVP,
+	eQWC1,
+	e9iqi,
+	eUdr4, edgPH, e08eB,
+	e215d,
+	ejltN, eao8n,
+	eq4iD, endka, eloE4,
+	epyjj,
+	eoRfl,
+	eZR0K, eiqIo,
+	eXhuq, e9Azg, e28Mn, eneUY, e0zO2, eWzvY, e7QhR,
+	eZhHr, eZJAS,
+	eQL4U, eFW7M, epg1g, ewq4G, e7CWW, e01Qn,
+	eAKKe, ez7bg,
+	e1NFo, ePkwV,
+	eABvZ,
+	eNHzv, eljT7,
+	eJ76j, eeV3e,
+	eXYLH, e09yo, e413L, eizJu, eAg7F, ew0zz, e7TcH, eU3eu, e1q3W, emOBV, eydJC, evh9A,
+	eGZML, ejeF5, eN6pb, eFOHG, eXu7L, ec9kM, eeeZr,
+	esnq3, exvpe, ejo8g,
+	eRvZk, eUzXj, eDdfc,
+	e9rNg, eJcUY,
+	eMLCJ, eVd7E,
+	eQKm0, ew4oC,
+	edvjn,
+	egu09, eXc9j,
+	ehjSS, eQVDA, e5ANH, eHRka, eqfSV, ehNYj, eEmUU, exE4L,
+	eIuvq, e3SAP, e04Io, eRrNP, e7nnI, eod9e, e80Bb, eWu2j,
+	eD6Nb, eD2ao,
+	eOt6l,
+	ehVTB, eQz5A, eQn9t, e07xe, eRwQs, eoPZq, ejmDh, eehgP, e2nep, emwPY, eyxK6, eg9Tf, eMSJX,
+	evbnc, elja6,
+	eubYb, e2Vbw, eqihT,
+	eVwzz, eR0gZ,
+	epsaw, eUZdE, efZu0,
+	e67xJ, eErh0,
+	eFcmv,
+	eQ2rA,
+	eqerJ, eqHhv, ezF1L, egkKH, ekBws, eQzQr,
+	epFfS, e8Y1f, e0CNe, eVjic, eJHU9, eZEXL, ebAYC, ec20L, e5GlF,
+	eypPi, eByMX,
+	ebhnx, egUuB, eo5jQ, ey6SD, eere6, eSbak, evkqh, egBvU, edmcA, ePrJH, eiTL2, eSlet, eRGA9, ezDbS,
+	eGU8X, eHIZs, ebu7b, e652p, eaTlY,
+	enmtk, eJyOF, eaClV,
+	eKvUd, eiElL, e1XzQ,
+	erVUe, eF86c, e1bd7,
+	ey2IE, edKxS, eVy0u,
+	eeqNA,
+	es9Lk, eA24d,
+	eB8Gf, eJFtS, eYpDc, eWWzy, erRQ2, eI4oF, e0pQ6, euOdP, evNIM, erbya,
+	eAdbt, e0VJW, eGEvN, eKftO, eJvSL, eEigI, ekLUu,
+	eQVbz, e0RKd,
+	eg9ss, eeoaR, esTSP,
+	eMfLZ,
+	erpeq,
+	er1tG,
+	eGhGs, ezvjP, edKUu, emcbF, eEub4, eHRjs, ej4PP, eXJv4, eNrvh, eZotS, eIzfl, eTZd3, eI1ao, egBpo, eVOIr,
+	e3xa7, eLFQT, eUkqO,
+	efQcc,
+	e7rHR,
+	ea1YU, e1CFt, eBU9z, e9Mc0, eVyYx, ecEjW,
+	ehYRi, eVNLb, eAbcD, eFhOb, ejIbT, eyj6L, egDgB, emwpf, eogU5,
+	e7HB1, e0a8Z,
+	esFXd, eQpBg,
+	ejEDi, eqif4,
+	eu1At, eDXiJ,
+	emHkZ, er4tv,
+	edZFA,
+	ervnm, eEM4s,
+	evunP, eYgrR, eke6S,
+	el4MQ, eqrfU,
+	ekOtL, egvxS, ernFj,
+	eLdlk,
+	enU9A,
+	eB7IJ, euv5f,
+	eH8rv,
+	e7G57, epI0I, em46K,
+	erotr,
+	eOkKV,
+	enIVj,
+	eMPOC, e6tpU, e2GQJ,
+	e5CRF,
+	e13Jr,
+	emg8I, eYyrg, e3ZAt, eBwgU,
+	ejCYY, eouPE, e6BV1,
+	estjb, eTGYs,
+	eWxER, eG0XJ, e5snq, e3HNi, eES0U,
+	egqnJ, eS1VP, e6JZP, eBKuI,
+	edHqd, ePjDB, eoXEU, elW58, e2h3a,
+	eyzDw, ewVNv,
+	epgZF, eAAx7, eMJOZ, eWiUT, ewcP0, enb1o, eTxs0, euE9d, etRFE, eOAWa,
+	epopH, e9bMi, egGIo,
+	eF63S, epoZ0, eVU1X, eQUIp, elW8a, eZTsz,
+	edkQI, eeliA,
+	efV8S, eWIeg, exn15, eiIu4, eAeVY, eMB73, elEVW,
+	ey13a, ee0u9,
+	erwoV, eoBFk,
+	eILVa,
+	eDAsz, e7oa5, ekpAY,
+	euQrj,
+	eht2J, eupvK, ea2Z1, eleT1,
+	elVoP,
+	eNit1, erlb1,
+	eFDTi, eLeYT,
+	eGlN4, emNdd, eFzmv,
+	e3aL1, earfE,
+	eF80E, ebY46,
+	eYPMj, e7NMz,
+	ecaA5, eKyfR, ezhQn, ezzwk,
+	ebgY5, e8FOe,
+	eZgpA, eOD6H, eNg0c,
+	eAlab, eIIPX,
+	eSCvA, e2YSR, ehCEd, eDQF2,
+	edyZs, etu7G, eWr2b,
+	eoRge, eJfyS, e5gyt,
+	eXDhd, eCs41, eQaF5,
+	eGEuW, ehXfA, e4MKZ, e4omP, e7wS2, ezF7J, eDk9s,
+	e0EDD, es4E1, eNtHr,
+	eFAgv, eDacB, ef4w8, ezfpM, euKuD, eK2LM,
+	eRibN, emvww, eYWEm,
+	er5gO, ei1Xs, ez0si, efywK, eVTCl, esaVu,
+	eYScp, eBAga, edfGX,
+	eExSW, eWF4c, e0Cxm, e01Q7,
+	el2Ub, eVfUK, ejoKA,
+	epd0D, ep13A, ew4YB, exX8c, eTzZ5,
+	e2tmu, eS6Bx, e5r0x,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	eE4bH, eiWrw,
+	ethsg,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	eWDPc, eJEBS, e3rIK, eTOnb,
+	eSl9z,
+	eCKIR, eY3wO, eVs7Q, eKf8f, eO2H8,
+	etUZ7,
+	eSTOm, e9Aai, eqRxh, e147V, eFXSP,
+	ewjwy smithy.SchemaExtensions
+
+var iGaaK = n("CreateAccessor")
+var i6WIS = n("CreateMember")
+var iHlg8 = n("CreateNetwork")
+var iNuFG = n("CreateNode")
+var injT2 = n("CreateProposal")
+var iLXyj = n("DeleteAccessor")
+var iNQki = n("DeleteMember")
+var i48WC = n("DeleteNode")
+var iVnJ1 = n("GetAccessor")
+var imTjk = n("GetMember")
+var iT2FR = n("GetNetwork")
+var iP2tZ = n("GetNode")
+var imeXv = n("GetProposal")
+var iGSbd = n("ListAccessors")
+var iJQzi = n("ListInvitations")
+var i9les = n("ListMembers")
+var i5LCW = n("ListNetworks")
+var i45gc = n("ListNodes")
+var idDnL = n("ListProposals")
+var in2p4 = n("ListProposalVotes")
+var iM9Sf = n("ListTagsForResource")
+var iVjNq = n("RejectInvitation")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iytgR = n("UpdateMember")
+var iVE0z = n("UpdateNode")
+var iyeBr = n("VoteOnProposal")
+var iKbsZ = n("TaigaWebService")
+var irhKV = n("AccessDeniedException")
+var itl6o = n("Accessor")
+var imySL = n("AccessorBillingTokenString")
+var iWhgI = n("AccessorListMaxResults")
+var iOKjH = n("AccessorNetworkType")
+var ioCG0 = n("AccessorStatus")
+var iSfHb = n("AccessorSummary")
+var iBszd = n("AccessorSummaryList")
+var ia11Y = n("AccessorType")
+var iV9Ht = n("ApprovalThresholdPolicy")
+var iK7Pb = n("ArnString")
+var ix698 = n("AvailabilityZoneString")
+var iogNV = n("ClientRequestTokenString")
+var i3uUt = n("DescriptionString")
+var i3KfM = n("Edition")
+var iQWC1 = n("Enabled")
+var i9iqi = n("ExceptionMessage")
+var iUdr4 = n("Framework")
+var i215d = n("FrameworkVersionString")
+var ijltN = n("IllegalActionException")
+var iq4iD = n("InputTagMap")
+var ipyjj = n("InstanceTypeString")
+var ioRfl = n("InternalServiceErrorException")
+var iZR0K = n("InvalidRequestException")
+var iXhuq = n("Invitation")
+var iZhHr = n("InvitationList")
+var iQL4U = n("InvitationStatus")
+var iAKKe = n("InviteAction")
+var i1NFo = n("InviteActionList")
+var iABvZ = n("IsOwned")
+var iNHzv = n("LogConfiguration")
+var iJ76j = n("LogConfigurations")
+var iXYLH = n("Member")
+var iGZML = n("MemberConfiguration")
+var isnq3 = n("MemberFabricAttributes")
+var iRvZk = n("MemberFabricConfiguration")
+var i9rNg = n("MemberFabricLogPublishingConfiguration")
+var iMLCJ = n("MemberFrameworkAttributes")
+var iQKm0 = n("MemberFrameworkConfiguration")
+var idvjn = n("MemberListMaxResults")
+var igu09 = n("MemberLogPublishingConfiguration")
+var ihjSS = n("MemberStatus")
+var iIuvq = n("MemberSummary")
+var iD6Nb = n("MemberSummaryList")
+var iOt6l = n("NameString")
+var ihVTB = n("Network")
+var ivbnc = n("NetworkEthereumAttributes")
+var iubYb = n("NetworkFabricAttributes")
+var iVwzz = n("NetworkFabricConfiguration")
+var ipsaw = n("NetworkFrameworkAttributes")
+var i67xJ = n("NetworkFrameworkConfiguration")
+var iFcmv = n("NetworkListMaxResults")
+var iQ2rA = n("NetworkMemberNameString")
+var iqerJ = n("NetworkStatus")
+var ipFfS = n("NetworkSummary")
+var iypPi = n("NetworkSummaryList")
+var ibhnx = n("Node")
+var iGU8X = n("NodeConfiguration")
+var inmtk = n("NodeEthereumAttributes")
+var iKvUd = n("NodeFabricAttributes")
+var irVUe = n("NodeFabricLogPublishingConfiguration")
+var iy2IE = n("NodeFrameworkAttributes")
+var ieqNA = n("NodeListMaxResults")
+var is9Lk = n("NodeLogPublishingConfiguration")
+var iB8Gf = n("NodeStatus")
+var iAdbt = n("NodeSummary")
+var iQVbz = n("NodeSummaryList")
+var ig9ss = n("OutputTagMap")
+var iMfLZ = n("PaginationToken")
+var irpeq = n("PasswordString")
+var ir1tG = n("PrincipalString")
+var iGhGs = n("Proposal")
+var i3xa7 = n("ProposalActions")
+var ifQcc = n("ProposalDurationInt")
+var i7rHR = n("ProposalListMaxResults")
+var ia1YU = n("ProposalStatus")
+var ihYRi = n("ProposalSummary")
+var i7HB1 = n("ProposalSummaryList")
+var isFXd = n("ProposalVoteList")
+var ijEDi = n("RemoveAction")
+var iu1At = n("RemoveActionList")
+var imHkZ = n("ResourceAlreadyExistsException")
+var idZFA = n("ResourceIdString")
+var irvnm = n("ResourceLimitExceededException")
+var ivunP = n("ResourceNotFoundException")
+var il4MQ = n("ResourceNotReadyException")
+var ikOtL = n("StateDBType")
+var iLdlk = n("String")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var iH8rv = n("TagValue")
+var i7G57 = n("ThresholdComparator")
+var irotr = n("ThresholdPercentageInt")
+var iOkKV = n("ThrottlingException")
+var inIVj = n("Timestamp")
+var iMPOC = n("TooManyTagsException")
+var i5CRF = n("UsernameString")
+var i13Jr = n("VoteCount")
+var img8I = n("VoteSummary")
+var ijCYY = n("VoteValue")
+var istjb = n("VotingPolicy")
+var iWxER = n("CreateAccessorInput")
+var igqnJ = n("CreateAccessorOutput")
+var idHqd = n("CreateMemberInput")
+var iyzDw = n("CreateMemberOutput")
+var ipgZF = n("CreateNetworkInput")
+var ipopH = n("CreateNetworkOutput")
+var iF63S = n("CreateNodeInput")
+var idkQI = n("CreateNodeOutput")
+var ifV8S = n("CreateProposalInput")
+var iy13a = n("CreateProposalOutput")
+var irwoV = n("DeleteAccessorInput")
+var iILVa = n("DeleteAccessorOutput")
+var iDAsz = n("DeleteMemberInput")
+var iuQrj = n("DeleteMemberOutput")
+var iht2J = n("DeleteNodeInput")
+var ilVoP = n("DeleteNodeOutput")
+var iNit1 = n("GetAccessorInput")
+var iFDTi = n("GetAccessorOutput")
+var iGlN4 = n("GetMemberInput")
+var i3aL1 = n("GetMemberOutput")
+var iF80E = n("GetNetworkInput")
+var iYPMj = n("GetNetworkOutput")
+var icaA5 = n("GetNodeInput")
+var ibgY5 = n("GetNodeOutput")
+var iZgpA = n("GetProposalInput")
+var iAlab = n("GetProposalOutput")
+var iSCvA = n("ListAccessorsInput")
+var idyZs = n("ListAccessorsOutput")
+var ioRge = n("ListInvitationsInput")
+var iXDhd = n("ListInvitationsOutput")
+var iGEuW = n("ListMembersInput")
+var i0EDD = n("ListMembersOutput")
+var iFAgv = n("ListNetworksInput")
+var iRibN = n("ListNetworksOutput")
+var ir5gO = n("ListNodesInput")
+var iYScp = n("ListNodesOutput")
+var iExSW = n("ListProposalsInput")
+var il2Ub = n("ListProposalsOutput")
+var ipd0D = n("ListProposalVotesInput")
+var i2tmu = n("ListProposalVotesOutput")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iE4bH = n("RejectInvitationInput")
+var ithsg = n("RejectInvitationOutput")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iWDPc = n("UpdateMemberInput")
+var iSl9z = n("UpdateMemberOutput")
+var iCKIR = n("UpdateNodeInput")
+var itUZ7 = n("UpdateNodeOutput")
+var iSTOm = n("VoteOnProposalInput")
+var iwjwy = n("VoteOnProposalOutput")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/accessors",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/networks/{NetworkId}/members",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/networks",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/networks/{NetworkId}/nodes",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/networks/{NetworkId}/proposals",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/accessors/{AccessorId}",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/networks/{NetworkId}/members/{MemberId}",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/networks/{NetworkId}/nodes/{NodeId}",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/accessors/{AccessorId}",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/networks/{NetworkId}/members/{MemberId}",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/networks/{NetworkId}",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/networks/{NetworkId}/nodes/{NodeId}",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/networks/{NetworkId}/proposals/{ProposalId}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/accessors",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/invitations",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/networks/{NetworkId}/members",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/networks",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/networks/{NetworkId}/nodes",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/networks/{NetworkId}/proposals",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/networks/{NetworkId}/proposals/{ProposalId}/votes",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/invitations/{InvitationId}",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/networks/{NetworkId}/members/{MemberId}",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/networks/{NetworkId}/nodes/{NodeId}",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/networks/{NetworkId}/proposals/{ProposalId}/votes",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "memberId"}}, DirectMask: 0x10}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "networkType"}}, DirectMask: 0x10}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "name"}}, DirectMask: 0x10}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "isOwned"}}, DirectMask: 0x10}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "framework"}}, DirectMask: 0x10}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var mrhKV = l(&sxSnA)
+var mtl6o = l(&sSK5d, &s14GV, &smOyp, &s22go, &sqgPn, &sfJa5, &s0mRB, &sa6sx)
+var mOKjH = l(&sL6hl, &st4BN, &sRb7Q, &s4kQn, &sqiq7)
+var moCG0 = l(&sOOIW, &sIvoh, &sFHKl)
+var mSfHb = l(&sun3k, &sRnWx, &spAk9, &sW6gb, &sBAal, &sOYZz)
+var mBszd = l(&sQqCW)
+var ma11Y = l(&sVox7)
+var mV9Ht = l(&s7XR9, &sJY42, &sO4Er)
+var m3KfM = l(&s8v4L, &sqjVP)
+var mUdr4 = l(&sdgPH, &s08eB)
+var mjltN = l(&sao8n)
+var mq4iD = l(&sndka, &sloE4)
+var mZR0K = l(&siqIo)
+var mXhuq = l(&s9Azg, &s28Mn, &sneUY, &s0zO2, &sWzvY, &s7QhR)
+var mZhHr = l(&sZJAS)
+var mQL4U = l(&sFW7M, &spg1g, &swq4G, &s7CWW, &s01Qn)
+var mAKKe = l(&sz7bg)
+var m1NFo = l(&sPkwV)
+var mNHzv = l(&sljT7)
+var mJ76j = l(&seV3e)
+var mXYLH = lh(&hXYLH, &s09yo, &s413L, &sizJu, &sAg7F, &sw0zz, &s7TcH, &sU3eu, &s1q3W, &smOBV, &sydJC, &svh9A)
+var mGZML = l(&sjeF5, &sN6pb, &sFOHG, &sXu7L, &sc9kM, &seeZr)
+var msnq3 = l(&sxvpe, &sjo8g)
+var mRvZk = l(&sUzXj, &sDdfc)
+var m9rNg = l(&sJcUY)
+var mMLCJ = l(&sVd7E)
+var mQKm0 = l(&sw4oC)
+var mgu09 = l(&sXc9j)
+var mhjSS = l(&sQVDA, &s5ANH, &sHRka, &sqfSV, &shNYj, &sEmUU, &sxE4L)
+var mIuvq = l(&s3SAP, &s04Io, &sRrNP, &s7nnI, &sod9e, &s80Bb, &sWu2j)
+var mD6Nb = l(&sD2ao)
+var mhVTB = lh(&hhVTB, &sQz5A, &sQn9t, &s07xe, &sRwQs, &soPZq, &sjmDh, &sehgP, &s2nep, &smwPY, &syxK6, &sg9Tf, &sMSJX)
+var mvbnc = l(&slja6)
+var mubYb = l(&s2Vbw, &sqihT)
+var mVwzz = l(&sR0gZ)
+var mpsaw = l(&sUZdE, &sfZu0)
+var m67xJ = l(&sErh0)
+var mqerJ = l(&sqHhv, &szF1L, &sgkKH, &skBws, &sQzQr)
+var mpFfS = l(&s8Y1f, &s0CNe, &sVjic, &sJHU9, &sZEXL, &sbAYC, &sc20L, &s5GlF)
+var mypPi = l(&sByMX)
+var mbhnx = lh(&hbhnx, &sgUuB, &so5jQ, &sy6SD, &sere6, &sSbak, &svkqh, &sgBvU, &sdmcA, &sPrJH, &siTL2, &sSlet, &sRGA9, &szDbS)
+var mGU8X = l(&sHIZs, &sbu7b, &s652p, &saTlY)
+var mnmtk = l(&sJyOF, &saClV)
+var mKvUd = l(&siElL, &s1XzQ)
+var mrVUe = l(&sF86c, &s1bd7)
+var my2IE = l(&sdKxS, &sVy0u)
+var ms9Lk = l(&sA24d)
+var mB8Gf = lh(&hB8Gf, &sJFtS, &sYpDc, &sWWzy, &srRQ2, &sI4oF, &s0pQ6, &suOdP, &svNIM, &srbya)
+var mAdbt = l(&s0VJW, &sGEvN, &sKftO, &sJvSL, &sEigI, &skLUu)
+var mQVbz = l(&s0RKd)
+var mg9ss = l(&seoaR, &ssTSP)
+var mGhGs = lh(&hGhGs, &szvjP, &sdKUu, &smcbF, &sEub4, &sHRjs, &sj4PP, &sXJv4, &sNrvh, &sZotS, &sIzfl, &sTZd3, &sI1ao, &sgBpo, &sVOIr)
+var m3xa7 = l(&sLFQT, &sUkqO)
+var ma1YU = l(&s1CFt, &sBU9z, &s9Mc0, &sVyYx, &scEjW)
+var mhYRi = l(&sVNLb, &sAbcD, &sFhOb, &sjIbT, &syj6L, &sgDgB, &smwpf, &sogU5)
+var m7HB1 = l(&s0a8Z)
+var msFXd = l(&sQpBg)
+var mjEDi = l(&sqif4)
+var mu1At = l(&sDXiJ)
+var mmHkZ = l(&sr4tv)
+var mrvnm = l(&sEM4s)
+var mvunP = l(&sYgrR, &ske6S)
+var ml4MQ = l(&sqrfU)
+var mkOtL = l(&sgvxS, &srnFj)
+var mB7IJ = l(&suv5f)
+var m7G57 = l(&spI0I, &sm46K)
+var mMPOC = l(&s6tpU, &s2GQJ)
+var mmg8I = l(&sYyrg, &s3ZAt, &sBwgU)
+var mjCYY = l(&souPE, &s6BV1)
+var mstjb = l(&sTGYs)
+var mWxER = l(&sG0XJ, &s5snq, &s3HNi, &sES0U)
+var mgqnJ = l(&sS1VP, &s6JZP, &sBKuI)
+var mdHqd = l(&sPjDB, &soXEU, &slW58, &s2h3a)
+var myzDw = l(&swVNv)
+var mpgZF = lh(&hpgZF, &sAAx7, &sMJOZ, &sWiUT, &swcP0, &snb1o, &sTxs0, &suE9d, &stRFE, &sOAWa)
+var mpopH = l(&s9bMi, &sgGIo)
+var mF63S = l(&spoZ0, &sVU1X, &sQUIp, &slW8a, &sZTsz)
+var mdkQI = l(&seliA)
+var mfV8S = l(&sWIeg, &sxn15, &siIu4, &sAeVY, &sMB73, &slEVW)
+var my13a = l(&se0u9)
+var mrwoV = l(&soBFk)
+var mDAsz = l(&s7oa5, &skpAY)
+var mht2J = l(&supvK, &sa2Z1, &sleT1)
+var mNit1 = l(&srlb1)
+var mFDTi = l(&sLeYT)
+var mGlN4 = l(&smNdd, &sFzmv)
+var m3aL1 = l(&sarfE)
+var mF80E = l(&sbY46)
+var mYPMj = l(&s7NMz)
+var mcaA5 = l(&sKyfR, &szhQn, &szzwk)
+var mbgY5 = l(&s8FOe)
+var mZgpA = l(&sOD6H, &sNg0c)
+var mAlab = l(&sIIPX)
+var mSCvA = l(&s2YSR, &shCEd, &sDQF2)
+var mdyZs = l(&stu7G, &sWr2b)
+var moRge = l(&sJfyS, &s5gyt)
+var mXDhd = l(&sCs41, &sQaF5)
+var mGEuW = l(&shXfA, &s4MKZ, &s4omP, &s7wS2, &szF7J, &sDk9s)
+var m0EDD = l(&ss4E1, &sNtHr)
+var mFAgv = l(&sDacB, &sf4w8, &szfpM, &suKuD, &sK2LM)
+var mRibN = l(&smvww, &sYWEm)
+var mr5gO = l(&si1Xs, &sz0si, &sfywK, &sVTCl, &ssaVu)
+var mYScp = l(&sBAga, &sdfGX)
+var mExSW = l(&sWF4c, &s0Cxm, &s01Q7)
+var ml2Ub = l(&sVfUK, &sjoKA)
+var mpd0D = l(&sp13A, &sw4YB, &sxX8c, &sTzZ5)
+var m2tmu = l(&sS6Bx, &s5r0x)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var mE4bH = l(&siWrw)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mWDPc = l(&sJEBS, &s3rIK, &sTOnb)
+var mCKIR = l(&sY3wO, &sVs7Q, &sKf8f, &sO2H8)
+var mSTOm = l(&s9Aai, &sqRxh, &s147V, &sFXSP)
+
+var hXYLH = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	4, 1, 0, 9, 0, 8, 0, 3, 0, 0, 6, 0, 0, 0, 0, 0, 10, 7, 5, 0, 11, 0, 0, 2,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hhVTB = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 0, 0, 0, 0, 2, 0, 0, 6, 0, 0, 4, 0, 0, 9, 0, 0, 12, 0, 1, 8, 0, 3, 0,
+	0, 10, 0, 0, 5, 0, 7, 11,
+}}
+var hbhnx = smithy.MemberHash{Seed: 47, Slots: []uint16{
+	9, 8, 11, 1, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 10, 2, 0, 0, 13, 0, 0,
+	4, 0, 7, 0, 5, 6, 0, 12,
+}}
+var hB8Gf = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 0, 4, 0, 6, 0, 8, 0, 2, 3, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0,
+	0, 9, 1, 0, 0, 0, 0, 7,
+}}
+var hGhGs = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	2, 4, 11, 1, 0, 8, 0, 13, 10, 0, 9, 0, 0, 3, 0, 0, 14, 6, 0, 0, 0, 7, 0, 0,
+	0, 0, 0, 5, 12, 0, 0, 0,
+}}
+var hpgZF = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 8, 0, 0, 0, 2, 0, 0, 0, 0, 0, 4, 1, 0, 0, 0, 0, 0, 0, 0, 7, 0, 3, 0,
+	0, 0, 0, 6, 5, 0, 0, 9,
+}}
+
+var sGaaK = s(&iGaaK, nil, &t1, kO, &eGaaK)
+var s6WIS = s(&i6WIS, nil, &t2, kO, &e6WIS)
+var sHlg8 = s(&iHlg8, nil, &t3, kO, &eHlg8)
+var sNuFG = s(&iNuFG, nil, &t4, kO, &eNuFG)
+var snjT2 = s(&injT2, nil, &t5, kO, &enjT2)
+var sLXyj = s(&iLXyj, nil, &t6, kO, &eLXyj)
+var sNQki = s(&iNQki, nil, &t7, kO, &eNQki)
+var s48WC = s(&i48WC, nil, &t8, kO, &e48WC)
+var sVnJ1 = s(&iVnJ1, nil, &t9, kO, &eVnJ1)
+var smTjk = s(&imTjk, nil, &t10, kO, &emTjk)
+var sT2FR = s(&iT2FR, nil, &t11, kO, &eT2FR)
+var sP2tZ = s(&iP2tZ, nil, &t12, kO, &eP2tZ)
+var smeXv = s(&imeXv, nil, &t13, kO, &emeXv)
+var sGSbd = s(&iGSbd, nil, &t14, kO, &eGSbd)
+var sJQzi = s(&iJQzi, nil, &t15, kO, &eJQzi)
+var s9les = s(&i9les, nil, &t16, kO, &e9les)
+var s5LCW = s(&i5LCW, nil, &t17, kO, &e5LCW)
+var s45gc = s(&i45gc, nil, &t18, kO, &e45gc)
+var sdDnL = s(&idDnL, nil, &t19, kO, &edDnL)
+var sn2p4 = s(&in2p4, nil, &t20, kO, &en2p4)
+var sM9Sf = s(&iM9Sf, nil, &t21, kO, &eM9Sf)
+var sVjNq = s(&iVjNq, nil, &t22, kO, &eVjNq)
+var sTF9d = s(&iTF9d, nil, &t23, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t24, kO, &edZFM)
+var sytgR = s(&iytgR, nil, &t25, kO, &eytgR)
+var sVE0z = s(&iVE0z, nil, &t26, kO, &eVE0z)
+var syeBr = s(&iyeBr, nil, &t27, kO, &eyeBr)
+var sKbsZ = s(&iKbsZ, nil, nil, kV, &eKbsZ)
+var srhKV = s(&irhKV, &mrhKV, &t28, kT, &erhKV)
+var sxSnA = f("Message", &iLdlk, nil, nil, ks, &exSnA)
+var stl6o = s(&itl6o, &mtl6o, nil, kT, &etl6o)
+var sSK5d = f("Id", &idZFA, nil, nil, ks, &eSK5d)
+var s14GV = f("Type", &ia11Y, &ma11Y, nil, ke, &e14GV)
+var smOyp = f("BillingToken", &imySL, nil, nil, ks, &emOyp)
+var s22go = f("Status", &ioCG0, &moCG0, nil, ke, &e22go)
+var sqgPn = f("CreationDate", &inIVj, nil, &t29, kt, &eqgPn)
+var sfJa5 = f("Arn", &iK7Pb, nil, nil, ks, &efJa5)
+var s0mRB = f("Tags", &ig9ss, &mg9ss, nil, kM, &e0mRB)
+var sa6sx = f("NetworkType", &iOKjH, &mOKjH, nil, ke, &ea6sx)
+var smySL = s(&imySL, nil, nil, ks, &emySL)
+var sWhgI = s(&iWhgI, nil, nil, ki, &eWhgI)
+var sOKjH = s(&iOKjH, &mOKjH, nil, ke, &eOKjH)
+var sL6hl = f("ETHEREUM_GOERLI", &pUnit, nil, nil, kT, &eL6hl)
+var st4BN = f("ETHEREUM_MAINNET", &pUnit, nil, nil, kT, &et4BN)
+var sRb7Q = f("ETHEREUM_MAINNET_AND_GOERLI", &pUnit, nil, nil, kT, &eRb7Q)
+var s4kQn = f("POLYGON_MAINNET", &pUnit, nil, nil, kT, &e4kQn)
+var sqiq7 = f("POLYGON_MUMBAI", &pUnit, nil, nil, kT, &eqiq7)
+var soCG0 = s(&ioCG0, &moCG0, nil, ke, &eoCG0)
+var sOOIW = f("AVAILABLE", &pUnit, nil, nil, kT, &eOOIW)
+var sIvoh = f("PENDING_DELETION", &pUnit, nil, nil, kT, &eIvoh)
+var sFHKl = f("DELETED", &pUnit, nil, nil, kT, &eFHKl)
+var sSfHb = s(&iSfHb, &mSfHb, nil, kT, &eSfHb)
+var sun3k = f("Id", &idZFA, nil, nil, ks, &eun3k)
+var sRnWx = f("Type", &ia11Y, &ma11Y, nil, ke, &eRnWx)
+var spAk9 = f("Status", &ioCG0, &moCG0, nil, ke, &epAk9)
+var sW6gb = f("CreationDate", &inIVj, nil, &t29, kt, &eW6gb)
+var sBAal = f("Arn", &iK7Pb, nil, nil, ks, &eBAal)
+var sOYZz = f("NetworkType", &iOKjH, &mOKjH, nil, ke, &eOYZz)
+var sBszd = s(&iBszd, &mBszd, nil, kL, &eBszd)
+var sQqCW = f("member", &iSfHb, &mSfHb, nil, kT, &eQqCW)
+var sa11Y = s(&ia11Y, &ma11Y, nil, ke, &ea11Y)
+var sVox7 = f("BILLING_TOKEN", &pUnit, nil, nil, kT, &eVox7)
+var sV9Ht = s(&iV9Ht, &mV9Ht, nil, kT, &eV9Ht)
+var s7XR9 = f("ThresholdPercentage", &irotr, nil, nil, ki, &e7XR9)
+var sJY42 = f("ProposalDurationInHours", &ifQcc, nil, nil, ki, &eJY42)
+var sO4Er = f("ThresholdComparator", &i7G57, &m7G57, nil, ke, &eO4Er)
+var sK7Pb = s(&iK7Pb, nil, nil, ks, &eK7Pb)
+var sx698 = s(&ix698, nil, nil, ks, &ex698)
+var sogNV = s(&iogNV, nil, nil, ks, &eogNV)
+var s3uUt = s(&i3uUt, nil, nil, ks, &e3uUt)
+var s3KfM = s(&i3KfM, &m3KfM, nil, ke, &e3KfM)
+var s8v4L = f("STARTER", &pUnit, nil, nil, kT, &e8v4L)
+var sqjVP = f("STANDARD", &pUnit, nil, nil, kT, &eqjVP)
+var sQWC1 = s(&iQWC1, nil, nil, kz, &eQWC1)
+var s9iqi = s(&i9iqi, nil, nil, ks, &e9iqi)
+var sUdr4 = s(&iUdr4, &mUdr4, nil, ke, &eUdr4)
+var sdgPH = f("HYPERLEDGER_FABRIC", &pUnit, nil, nil, kT, &edgPH)
+var s08eB = f("ETHEREUM", &pUnit, nil, nil, kT, &e08eB)
+var s215d = s(&i215d, nil, nil, ks, &e215d)
+var sjltN = s(&ijltN, &mjltN, &t30, kT, &ejltN)
+var sao8n = f("Message", &iLdlk, nil, nil, ks, &eao8n)
+var sq4iD = s(&iq4iD, &mq4iD, nil, kM, &eq4iD)
+var sndka = f("key", &inU9A, nil, nil, ks, &endka)
+var sloE4 = f("value", &iH8rv, nil, nil, ks, &eloE4)
+var spyjj = s(&ipyjj, nil, nil, ks, &epyjj)
+var soRfl = s(&ioRfl, nil, &t31, kT, &eoRfl)
+var sZR0K = s(&iZR0K, &mZR0K, &t30, kT, &eZR0K)
+var siqIo = f("Message", &iLdlk, nil, nil, ks, &eiqIo)
+var sXhuq = s(&iXhuq, &mXhuq, nil, kT, &eXhuq)
+var s9Azg = f("InvitationId", &idZFA, nil, nil, ks, &e9Azg)
+var s28Mn = f("CreationDate", &inIVj, nil, &t29, kt, &e28Mn)
+var sneUY = f("ExpirationDate", &inIVj, nil, &t29, kt, &eneUY)
+var s0zO2 = f("Status", &iQL4U, &mQL4U, nil, ke, &e0zO2)
+var sWzvY = f("NetworkSummary", &ipFfS, &mpFfS, nil, kT, &eWzvY)
+var s7QhR = f("Arn", &iK7Pb, nil, nil, ks, &e7QhR)
+var sZhHr = s(&iZhHr, &mZhHr, nil, kL, &eZhHr)
+var sZJAS = f("member", &iXhuq, &mXhuq, nil, kT, &eZJAS)
+var sQL4U = s(&iQL4U, &mQL4U, nil, ke, &eQL4U)
+var sFW7M = f("PENDING", &pUnit, nil, nil, kT, &eFW7M)
+var spg1g = f("ACCEPTED", &pUnit, nil, nil, kT, &epg1g)
+var swq4G = f("ACCEPTING", &pUnit, nil, nil, kT, &ewq4G)
+var s7CWW = f("REJECTED", &pUnit, nil, nil, kT, &e7CWW)
+var s01Qn = f("EXPIRED", &pUnit, nil, nil, kT, &e01Qn)
+var sAKKe = s(&iAKKe, &mAKKe, nil, kT, &eAKKe)
+var sz7bg = f("Principal", &ir1tG, nil, nil, ks, &ez7bg)
+var s1NFo = s(&i1NFo, &m1NFo, nil, kL, &e1NFo)
+var sPkwV = f("member", &iAKKe, &mAKKe, nil, kT, &ePkwV)
+var sABvZ = s(&iABvZ, nil, nil, kz, &eABvZ)
+var sNHzv = s(&iNHzv, &mNHzv, nil, kT, &eNHzv)
+var sljT7 = f("Enabled", &iQWC1, nil, nil, kz, &eljT7)
+var sJ76j = s(&iJ76j, &mJ76j, nil, kT, &eJ76j)
+var seV3e = f("Cloudwatch", &iNHzv, &mNHzv, nil, kT, &eeV3e)
+var sXYLH = s(&iXYLH, &mXYLH, nil, kT, &eXYLH)
+var s09yo = f("NetworkId", &idZFA, nil, nil, ks, &e09yo)
+var s413L = f("Id", &idZFA, nil, nil, ks, &e413L)
+var sizJu = f("Name", &iQ2rA, nil, nil, ks, &eizJu)
+var sAg7F = f("Description", &i3uUt, nil, nil, ks, &eAg7F)
+var sw0zz = f("FrameworkAttributes", &iMLCJ, &mMLCJ, nil, kT, &ew0zz)
+var s7TcH = f("LogPublishingConfiguration", &igu09, &mgu09, nil, kT, &e7TcH)
+var sU3eu = f("Status", &ihjSS, &mhjSS, nil, ke, &eU3eu)
+var s1q3W = f("CreationDate", &inIVj, nil, &t29, kt, &e1q3W)
+var smOBV = f("Tags", &ig9ss, &mg9ss, nil, kM, &emOBV)
+var sydJC = f("Arn", &iK7Pb, nil, nil, ks, &eydJC)
+var svh9A = f("KmsKeyArn", &iLdlk, nil, nil, ks, &evh9A)
+var sGZML = s(&iGZML, &mGZML, nil, kT, &eGZML)
+var sjeF5 = f("Name", &iQ2rA, nil, nil, ks, &ejeF5)
+var sN6pb = f("Description", &i3uUt, nil, nil, ks, &eN6pb)
+var sFOHG = f("FrameworkConfiguration", &iQKm0, &mQKm0, nil, kT, &eFOHG)
+var sXu7L = f("LogPublishingConfiguration", &igu09, &mgu09, nil, kT, &eXu7L)
+var sc9kM = f("Tags", &iq4iD, &mq4iD, nil, kM, &ec9kM)
+var seeZr = f("KmsKeyArn", &iK7Pb, nil, nil, ks, &eeeZr)
+var ssnq3 = s(&isnq3, &msnq3, nil, kT, &esnq3)
+var sxvpe = f("AdminUsername", &i5CRF, nil, nil, ks, &exvpe)
+var sjo8g = f("CaEndpoint", &iLdlk, nil, nil, ks, &ejo8g)
+var sRvZk = s(&iRvZk, &mRvZk, nil, kT, &eRvZk)
+var sUzXj = f("AdminUsername", &i5CRF, nil, nil, ks, &eUzXj)
+var sDdfc = f("AdminPassword", &irpeq, nil, &t32, ks, &eDdfc)
+var s9rNg = s(&i9rNg, &m9rNg, nil, kT, &e9rNg)
+var sJcUY = f("CaLogs", &iJ76j, &mJ76j, nil, kT, &eJcUY)
+var sMLCJ = s(&iMLCJ, &mMLCJ, nil, kT, &eMLCJ)
+var sVd7E = f("Fabric", &isnq3, &msnq3, nil, kT, &eVd7E)
+var sQKm0 = s(&iQKm0, &mQKm0, nil, kT, &eQKm0)
+var sw4oC = f("Fabric", &iRvZk, &mRvZk, nil, kT, &ew4oC)
+var sdvjn = s(&idvjn, nil, nil, ki, &edvjn)
+var sgu09 = s(&igu09, &mgu09, nil, kT, &egu09)
+var sXc9j = f("Fabric", &i9rNg, &m9rNg, nil, kT, &eXc9j)
+var shjSS = s(&ihjSS, &mhjSS, nil, ke, &ehjSS)
+var sQVDA = f("CREATING", &pUnit, nil, nil, kT, &eQVDA)
+var s5ANH = f("AVAILABLE", &pUnit, nil, nil, kT, &e5ANH)
+var sHRka = f("CREATE_FAILED", &pUnit, nil, nil, kT, &eHRka)
+var sqfSV = f("UPDATING", &pUnit, nil, nil, kT, &eqfSV)
+var shNYj = f("DELETING", &pUnit, nil, nil, kT, &ehNYj)
+var sEmUU = f("DELETED", &pUnit, nil, nil, kT, &eEmUU)
+var sxE4L = f("INACCESSIBLE_ENCRYPTION_KEY", &pUnit, nil, nil, kT, &exE4L)
+var sIuvq = s(&iIuvq, &mIuvq, nil, kT, &eIuvq)
+var s3SAP = f("Id", &idZFA, nil, nil, ks, &e3SAP)
+var s04Io = f("Name", &iQ2rA, nil, nil, ks, &e04Io)
+var sRrNP = f("Description", &i3uUt, nil, nil, ks, &eRrNP)
+var s7nnI = f("Status", &ihjSS, &mhjSS, nil, ke, &e7nnI)
+var sod9e = f("CreationDate", &inIVj, nil, &t29, kt, &eod9e)
+var s80Bb = f("IsOwned", &iABvZ, nil, nil, kz, &e80Bb)
+var sWu2j = f("Arn", &iK7Pb, nil, nil, ks, &eWu2j)
+var sD6Nb = s(&iD6Nb, &mD6Nb, nil, kL, &eD6Nb)
+var sD2ao = f("member", &iIuvq, &mIuvq, nil, kT, &eD2ao)
+var sOt6l = s(&iOt6l, nil, nil, ks, &eOt6l)
+var shVTB = s(&ihVTB, &mhVTB, nil, kT, &ehVTB)
+var sQz5A = f("Id", &idZFA, nil, nil, ks, &eQz5A)
+var sQn9t = f("Name", &iOt6l, nil, nil, ks, &eQn9t)
+var s07xe = f("Description", &i3uUt, nil, nil, ks, &e07xe)
+var sRwQs = f("Framework", &iUdr4, &mUdr4, nil, ke, &eRwQs)
+var soPZq = f("FrameworkVersion", &i215d, nil, nil, ks, &eoPZq)
+var sjmDh = f("FrameworkAttributes", &ipsaw, &mpsaw, nil, kT, &ejmDh)
+var sehgP = f("VpcEndpointServiceName", &iLdlk, nil, nil, ks, &eehgP)
+var s2nep = f("VotingPolicy", &istjb, &mstjb, nil, kT, &e2nep)
+var smwPY = f("Status", &iqerJ, &mqerJ, nil, ke, &emwPY)
+var syxK6 = f("CreationDate", &inIVj, nil, &t29, kt, &eyxK6)
+var sg9Tf = f("Tags", &ig9ss, &mg9ss, nil, kM, &eg9Tf)
+var sMSJX = f("Arn", &iK7Pb, nil, nil, ks, &eMSJX)
+var svbnc = s(&ivbnc, &mvbnc, nil, kT, &evbnc)
+var slja6 = f("ChainId", &iLdlk, nil, nil, ks, &elja6)
+var subYb = s(&iubYb, &mubYb, nil, kT, &eubYb)
+var s2Vbw = f("OrderingServiceEndpoint", &iLdlk, nil, nil, ks, &e2Vbw)
+var sqihT = f("Edition", &i3KfM, &m3KfM, nil, ke, &eqihT)
+var sVwzz = s(&iVwzz, &mVwzz, nil, kT, &eVwzz)
+var sR0gZ = f("Edition", &i3KfM, &m3KfM, nil, ke, &eR0gZ)
+var spsaw = s(&ipsaw, &mpsaw, nil, kT, &epsaw)
+var sUZdE = f("Fabric", &iubYb, &mubYb, nil, kT, &eUZdE)
+var sfZu0 = f("Ethereum", &ivbnc, &mvbnc, nil, kT, &efZu0)
+var s67xJ = s(&i67xJ, &m67xJ, nil, kT, &e67xJ)
+var sErh0 = f("Fabric", &iVwzz, &mVwzz, nil, kT, &eErh0)
+var sFcmv = s(&iFcmv, nil, nil, ki, &eFcmv)
+var sQ2rA = s(&iQ2rA, nil, nil, ks, &eQ2rA)
+var sqerJ = s(&iqerJ, &mqerJ, nil, ke, &eqerJ)
+var sqHhv = f("CREATING", &pUnit, nil, nil, kT, &eqHhv)
+var szF1L = f("AVAILABLE", &pUnit, nil, nil, kT, &ezF1L)
+var sgkKH = f("CREATE_FAILED", &pUnit, nil, nil, kT, &egkKH)
+var skBws = f("DELETING", &pUnit, nil, nil, kT, &ekBws)
+var sQzQr = f("DELETED", &pUnit, nil, nil, kT, &eQzQr)
+var spFfS = s(&ipFfS, &mpFfS, nil, kT, &epFfS)
+var s8Y1f = f("Id", &idZFA, nil, nil, ks, &e8Y1f)
+var s0CNe = f("Name", &iOt6l, nil, nil, ks, &e0CNe)
+var sVjic = f("Description", &i3uUt, nil, nil, ks, &eVjic)
+var sJHU9 = f("Framework", &iUdr4, &mUdr4, nil, ke, &eJHU9)
+var sZEXL = f("FrameworkVersion", &i215d, nil, nil, ks, &eZEXL)
+var sbAYC = f("Status", &iqerJ, &mqerJ, nil, ke, &ebAYC)
+var sc20L = f("CreationDate", &inIVj, nil, &t29, kt, &ec20L)
+var s5GlF = f("Arn", &iK7Pb, nil, nil, ks, &e5GlF)
+var sypPi = s(&iypPi, &mypPi, nil, kL, &eypPi)
+var sByMX = f("member", &ipFfS, &mpFfS, nil, kT, &eByMX)
+var sbhnx = s(&ibhnx, &mbhnx, nil, kT, &ebhnx)
+var sgUuB = f("NetworkId", &idZFA, nil, nil, ks, &egUuB)
+var so5jQ = f("MemberId", &idZFA, nil, nil, ks, &eo5jQ)
+var sy6SD = f("Id", &idZFA, nil, nil, ks, &ey6SD)
+var sere6 = f("InstanceType", &ipyjj, nil, nil, ks, &eere6)
+var sSbak = f("AvailabilityZone", &ix698, nil, nil, ks, &eSbak)
+var svkqh = f("FrameworkAttributes", &iy2IE, &my2IE, nil, kT, &evkqh)
+var sgBvU = f("LogPublishingConfiguration", &is9Lk, &ms9Lk, nil, kT, &egBvU)
+var sdmcA = f("StateDB", &ikOtL, &mkOtL, nil, ke, &edmcA)
+var sPrJH = f("Status", &iB8Gf, &mB8Gf, nil, ke, &ePrJH)
+var siTL2 = f("CreationDate", &inIVj, nil, &t29, kt, &eiTL2)
+var sSlet = f("Tags", &ig9ss, &mg9ss, nil, kM, &eSlet)
+var sRGA9 = f("Arn", &iK7Pb, nil, nil, ks, &eRGA9)
+var szDbS = f("KmsKeyArn", &iLdlk, nil, nil, ks, &ezDbS)
+var sGU8X = s(&iGU8X, &mGU8X, nil, kT, &eGU8X)
+var sHIZs = f("InstanceType", &ipyjj, nil, nil, ks, &eHIZs)
+var sbu7b = f("AvailabilityZone", &ix698, nil, nil, ks, &ebu7b)
+var s652p = f("LogPublishingConfiguration", &is9Lk, &ms9Lk, nil, kT, &e652p)
+var saTlY = f("StateDB", &ikOtL, &mkOtL, nil, ke, &eaTlY)
+var snmtk = s(&inmtk, &mnmtk, nil, kT, &enmtk)
+var sJyOF = f("HttpEndpoint", &iLdlk, nil, nil, ks, &eJyOF)
+var saClV = f("WebSocketEndpoint", &iLdlk, nil, nil, ks, &eaClV)
+var sKvUd = s(&iKvUd, &mKvUd, nil, kT, &eKvUd)
+var siElL = f("PeerEndpoint", &iLdlk, nil, nil, ks, &eiElL)
+var s1XzQ = f("PeerEventEndpoint", &iLdlk, nil, nil, ks, &e1XzQ)
+var srVUe = s(&irVUe, &mrVUe, nil, kT, &erVUe)
+var sF86c = f("ChaincodeLogs", &iJ76j, &mJ76j, nil, kT, &eF86c)
+var s1bd7 = f("PeerLogs", &iJ76j, &mJ76j, nil, kT, &e1bd7)
+var sy2IE = s(&iy2IE, &my2IE, nil, kT, &ey2IE)
+var sdKxS = f("Fabric", &iKvUd, &mKvUd, nil, kT, &edKxS)
+var sVy0u = f("Ethereum", &inmtk, &mnmtk, nil, kT, &eVy0u)
+var seqNA = s(&ieqNA, nil, nil, ki, &eeqNA)
+var ss9Lk = s(&is9Lk, &ms9Lk, nil, kT, &es9Lk)
+var sA24d = f("Fabric", &irVUe, &mrVUe, nil, kT, &eA24d)
+var sB8Gf = s(&iB8Gf, &mB8Gf, nil, ke, &eB8Gf)
+var sJFtS = f("CREATING", &pUnit, nil, nil, kT, &eJFtS)
+var sYpDc = f("AVAILABLE", &pUnit, nil, nil, kT, &eYpDc)
+var sWWzy = f("UNHEALTHY", &pUnit, nil, nil, kT, &eWWzy)
+var srRQ2 = f("CREATE_FAILED", &pUnit, nil, nil, kT, &erRQ2)
+var sI4oF = f("UPDATING", &pUnit, nil, nil, kT, &eI4oF)
+var s0pQ6 = f("DELETING", &pUnit, nil, nil, kT, &e0pQ6)
+var suOdP = f("DELETED", &pUnit, nil, nil, kT, &euOdP)
+var svNIM = f("FAILED", &pUnit, nil, nil, kT, &evNIM)
+var srbya = f("INACCESSIBLE_ENCRYPTION_KEY", &pUnit, nil, nil, kT, &erbya)
+var sAdbt = s(&iAdbt, &mAdbt, nil, kT, &eAdbt)
+var s0VJW = f("Id", &idZFA, nil, nil, ks, &e0VJW)
+var sGEvN = f("Status", &iB8Gf, &mB8Gf, nil, ke, &eGEvN)
+var sKftO = f("CreationDate", &inIVj, nil, &t29, kt, &eKftO)
+var sJvSL = f("AvailabilityZone", &ix698, nil, nil, ks, &eJvSL)
+var sEigI = f("InstanceType", &ipyjj, nil, nil, ks, &eEigI)
+var skLUu = f("Arn", &iK7Pb, nil, nil, ks, &ekLUu)
+var sQVbz = s(&iQVbz, &mQVbz, nil, kL, &eQVbz)
+var s0RKd = f("member", &iAdbt, &mAdbt, nil, kT, &e0RKd)
+var sg9ss = s(&ig9ss, &mg9ss, nil, kM, &eg9ss)
+var seoaR = f("key", &inU9A, nil, nil, ks, &eeoaR)
+var ssTSP = f("value", &iH8rv, nil, nil, ks, &esTSP)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var srpeq = s(&irpeq, nil, &t33, ks, &erpeq)
+var sr1tG = s(&ir1tG, nil, nil, ks, &er1tG)
+var sGhGs = s(&iGhGs, &mGhGs, nil, kT, &eGhGs)
+var szvjP = f("ProposalId", &idZFA, nil, nil, ks, &ezvjP)
+var sdKUu = f("NetworkId", &idZFA, nil, nil, ks, &edKUu)
+var smcbF = f("Description", &i3uUt, nil, nil, ks, &emcbF)
+var sEub4 = f("Actions", &i3xa7, &m3xa7, nil, kT, &eEub4)
+var sHRjs = f("ProposedByMemberId", &idZFA, nil, nil, ks, &eHRjs)
+var sj4PP = f("ProposedByMemberName", &iQ2rA, nil, nil, ks, &ej4PP)
+var sXJv4 = f("Status", &ia1YU, &ma1YU, nil, ke, &eXJv4)
+var sNrvh = f("CreationDate", &inIVj, nil, &t29, kt, &eNrvh)
+var sZotS = f("ExpirationDate", &inIVj, nil, &t29, kt, &eZotS)
+var sIzfl = f("YesVoteCount", &i13Jr, nil, nil, ki, &eIzfl)
+var sTZd3 = f("NoVoteCount", &i13Jr, nil, nil, ki, &eTZd3)
+var sI1ao = f("OutstandingVoteCount", &i13Jr, nil, nil, ki, &eI1ao)
+var sgBpo = f("Tags", &ig9ss, &mg9ss, nil, kM, &egBpo)
+var sVOIr = f("Arn", &iK7Pb, nil, nil, ks, &eVOIr)
+var s3xa7 = s(&i3xa7, &m3xa7, nil, kT, &e3xa7)
+var sLFQT = f("Invitations", &i1NFo, &m1NFo, nil, kL, &eLFQT)
+var sUkqO = f("Removals", &iu1At, &mu1At, nil, kL, &eUkqO)
+var sfQcc = s(&ifQcc, nil, nil, ki, &efQcc)
+var s7rHR = s(&i7rHR, nil, nil, ki, &e7rHR)
+var sa1YU = s(&ia1YU, &ma1YU, nil, ke, &ea1YU)
+var s1CFt = f("IN_PROGRESS", &pUnit, nil, nil, kT, &e1CFt)
+var sBU9z = f("APPROVED", &pUnit, nil, nil, kT, &eBU9z)
+var s9Mc0 = f("REJECTED", &pUnit, nil, nil, kT, &e9Mc0)
+var sVyYx = f("EXPIRED", &pUnit, nil, nil, kT, &eVyYx)
+var scEjW = f("ACTION_FAILED", &pUnit, nil, nil, kT, &ecEjW)
+var shYRi = s(&ihYRi, &mhYRi, nil, kT, &ehYRi)
+var sVNLb = f("ProposalId", &idZFA, nil, nil, ks, &eVNLb)
+var sAbcD = f("Description", &i3uUt, nil, nil, ks, &eAbcD)
+var sFhOb = f("ProposedByMemberId", &idZFA, nil, nil, ks, &eFhOb)
+var sjIbT = f("ProposedByMemberName", &iQ2rA, nil, nil, ks, &ejIbT)
+var syj6L = f("Status", &ia1YU, &ma1YU, nil, ke, &eyj6L)
+var sgDgB = f("CreationDate", &inIVj, nil, &t29, kt, &egDgB)
+var smwpf = f("ExpirationDate", &inIVj, nil, &t29, kt, &emwpf)
+var sogU5 = f("Arn", &iK7Pb, nil, nil, ks, &eogU5)
+var s7HB1 = s(&i7HB1, &m7HB1, nil, kL, &e7HB1)
+var s0a8Z = f("member", &ihYRi, &mhYRi, nil, kT, &e0a8Z)
+var ssFXd = s(&isFXd, &msFXd, nil, kL, &esFXd)
+var sQpBg = f("member", &img8I, &mmg8I, nil, kT, &eQpBg)
+var sjEDi = s(&ijEDi, &mjEDi, nil, kT, &ejEDi)
+var sqif4 = f("MemberId", &idZFA, nil, nil, ks, &eqif4)
+var su1At = s(&iu1At, &mu1At, nil, kL, &eu1At)
+var sDXiJ = f("member", &ijEDi, &mjEDi, nil, kT, &eDXiJ)
+var smHkZ = s(&imHkZ, &mmHkZ, &t34, kT, &emHkZ)
+var sr4tv = f("Message", &iLdlk, nil, nil, ks, &er4tv)
+var sdZFA = s(&idZFA, nil, nil, ks, &edZFA)
+var srvnm = s(&irvnm, &mrvnm, &t35, kT, &ervnm)
+var sEM4s = f("Message", &iLdlk, nil, nil, ks, &eEM4s)
+var svunP = s(&ivunP, &mvunP, &t36, kT, &evunP)
+var sYgrR = f("Message", &iLdlk, nil, nil, ks, &eYgrR)
+var ske6S = f("ResourceName", &iK7Pb, nil, nil, ks, &eke6S)
+var sl4MQ = s(&il4MQ, &ml4MQ, &t34, kT, &el4MQ)
+var sqrfU = f("Message", &iLdlk, nil, nil, ks, &eqrfU)
+var skOtL = s(&ikOtL, &mkOtL, nil, ke, &ekOtL)
+var sgvxS = f("LevelDB", &pUnit, nil, nil, kT, &egvxS)
+var srnFj = f("CouchDB", &pUnit, nil, nil, kT, &ernFj)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var s7G57 = s(&i7G57, &m7G57, nil, ke, &e7G57)
+var spI0I = f("GREATER_THAN", &pUnit, nil, nil, kT, &epI0I)
+var sm46K = f("GREATER_THAN_OR_EQUAL_TO", &pUnit, nil, nil, kT, &em46K)
+var srotr = s(&irotr, nil, nil, ki, &erotr)
+var sOkKV = s(&iOkKV, nil, &t35, kT, &eOkKV)
+var snIVj = s(&inIVj, nil, &t37, kt, &enIVj)
+var sMPOC = s(&iMPOC, &mMPOC, &t30, kT, &eMPOC)
+var s6tpU = f("Message", &i9iqi, nil, nil, ks, &e6tpU)
+var s2GQJ = f("ResourceName", &iK7Pb, nil, nil, ks, &e2GQJ)
+var s5CRF = s(&i5CRF, nil, nil, ks, &e5CRF)
+var s13Jr = s(&i13Jr, nil, nil, ki, &e13Jr)
+var smg8I = s(&img8I, &mmg8I, nil, kT, &emg8I)
+var sYyrg = f("Vote", &ijCYY, &mjCYY, nil, ke, &eYyrg)
+var s3ZAt = f("MemberName", &iQ2rA, nil, nil, ks, &e3ZAt)
+var sBwgU = f("MemberId", &idZFA, nil, nil, ks, &eBwgU)
+var sjCYY = s(&ijCYY, &mjCYY, nil, ke, &ejCYY)
+var souPE = f("YES", &pUnit, nil, nil, kT, &eouPE)
+var s6BV1 = f("NO", &pUnit, nil, nil, kT, &e6BV1)
+var sstjb = s(&istjb, &mstjb, nil, kT, &estjb)
+var sTGYs = f("ApprovalThresholdPolicy", &iV9Ht, &mV9Ht, nil, kT, &eTGYs)
+var sWxER = s(&iWxER, &mWxER, nil, kT, &eWxER)
+var sG0XJ = f("ClientRequestToken", &iogNV, nil, nil, ks, &eG0XJ)
+var s5snq = f("AccessorType", &ia11Y, &ma11Y, nil, ke, &e5snq)
+var s3HNi = f("Tags", &iq4iD, &mq4iD, nil, kM, &e3HNi)
+var sES0U = f("NetworkType", &iOKjH, &mOKjH, nil, ke, &eES0U)
+var sgqnJ = s(&igqnJ, &mgqnJ, nil, kT, &egqnJ)
+var sS1VP = f("AccessorId", &idZFA, nil, nil, ks, &eS1VP)
+var s6JZP = f("BillingToken", &imySL, nil, nil, ks, &e6JZP)
+var sBKuI = f("NetworkType", &iOKjH, &mOKjH, nil, ke, &eBKuI)
+var sdHqd = s(&idHqd, &mdHqd, nil, kT, &edHqd)
+var sPjDB = f("ClientRequestToken", &iogNV, nil, nil, ks, &ePjDB)
+var soXEU = f("InvitationId", &idZFA, nil, nil, ks, &eoXEU)
+var slW58 = f("NetworkId", &idZFA, nil, &t38, ks, &elW58)
+var s2h3a = f("MemberConfiguration", &iGZML, &mGZML, nil, kT, &e2h3a)
+var syzDw = s(&iyzDw, &myzDw, nil, kT, &eyzDw)
+var swVNv = f("MemberId", &idZFA, nil, nil, ks, &ewVNv)
+var spgZF = s(&ipgZF, &mpgZF, nil, kT, &epgZF)
+var sAAx7 = f("ClientRequestToken", &iogNV, nil, nil, ks, &eAAx7)
+var sMJOZ = f("Name", &iOt6l, nil, nil, ks, &eMJOZ)
+var sWiUT = f("Description", &i3uUt, nil, nil, ks, &eWiUT)
+var swcP0 = f("Framework", &iUdr4, &mUdr4, nil, ke, &ewcP0)
+var snb1o = f("FrameworkVersion", &i215d, nil, nil, ks, &enb1o)
+var sTxs0 = f("FrameworkConfiguration", &i67xJ, &m67xJ, nil, kT, &eTxs0)
+var suE9d = f("VotingPolicy", &istjb, &mstjb, nil, kT, &euE9d)
+var stRFE = f("MemberConfiguration", &iGZML, &mGZML, nil, kT, &etRFE)
+var sOAWa = f("Tags", &iq4iD, &mq4iD, nil, kM, &eOAWa)
+var spopH = s(&ipopH, &mpopH, nil, kT, &epopH)
+var s9bMi = f("NetworkId", &idZFA, nil, nil, ks, &e9bMi)
+var sgGIo = f("MemberId", &idZFA, nil, nil, ks, &egGIo)
+var sF63S = s(&iF63S, &mF63S, nil, kT, &eF63S)
+var spoZ0 = f("ClientRequestToken", &iogNV, nil, nil, ks, &epoZ0)
+var sVU1X = f("NetworkId", &idZFA, nil, &t38, ks, &eVU1X)
+var sQUIp = f("MemberId", &idZFA, nil, nil, ks, &eQUIp)
+var slW8a = f("NodeConfiguration", &iGU8X, &mGU8X, nil, kT, &elW8a)
+var sZTsz = f("Tags", &iq4iD, &mq4iD, nil, kM, &eZTsz)
+var sdkQI = s(&idkQI, &mdkQI, nil, kT, &edkQI)
+var seliA = f("NodeId", &idZFA, nil, nil, ks, &eeliA)
+var sfV8S = s(&ifV8S, &mfV8S, nil, kT, &efV8S)
+var sWIeg = f("ClientRequestToken", &iogNV, nil, nil, ks, &eWIeg)
+var sxn15 = f("NetworkId", &idZFA, nil, &t38, ks, &exn15)
+var siIu4 = f("MemberId", &idZFA, nil, nil, ks, &eiIu4)
+var sAeVY = f("Actions", &i3xa7, &m3xa7, nil, kT, &eAeVY)
+var sMB73 = f("Description", &i3uUt, nil, nil, ks, &eMB73)
+var slEVW = f("Tags", &iq4iD, &mq4iD, nil, kM, &elEVW)
+var sy13a = s(&iy13a, &my13a, nil, kT, &ey13a)
+var se0u9 = f("ProposalId", &idZFA, nil, nil, ks, &ee0u9)
+var srwoV = s(&irwoV, &mrwoV, nil, kT, &erwoV)
+var soBFk = f("AccessorId", &idZFA, nil, &t38, ks, &eoBFk)
+var sILVa = s(&iILVa, nil, nil, kT, &eILVa)
+var sDAsz = s(&iDAsz, &mDAsz, nil, kT, &eDAsz)
+var s7oa5 = f("NetworkId", &idZFA, nil, &t38, ks, &e7oa5)
+var skpAY = f("MemberId", &idZFA, nil, &t38, ks, &ekpAY)
+var suQrj = s(&iuQrj, nil, nil, kT, &euQrj)
+var sht2J = s(&iht2J, &mht2J, nil, kT, &eht2J)
+var supvK = f("NetworkId", &idZFA, nil, &t38, ks, &eupvK)
+var sa2Z1 = f("MemberId", &idZFA, nil, &t39, ks, &ea2Z1)
+var sleT1 = f("NodeId", &idZFA, nil, &t38, ks, &eleT1)
+var slVoP = s(&ilVoP, nil, nil, kT, &elVoP)
+var sNit1 = s(&iNit1, &mNit1, nil, kT, &eNit1)
+var srlb1 = f("AccessorId", &idZFA, nil, &t38, ks, &erlb1)
+var sFDTi = s(&iFDTi, &mFDTi, nil, kT, &eFDTi)
+var sLeYT = f("Accessor", &itl6o, &mtl6o, nil, kT, &eLeYT)
+var sGlN4 = s(&iGlN4, &mGlN4, nil, kT, &eGlN4)
+var smNdd = f("NetworkId", &idZFA, nil, &t38, ks, &emNdd)
+var sFzmv = f("MemberId", &idZFA, nil, &t38, ks, &eFzmv)
+var s3aL1 = s(&i3aL1, &m3aL1, nil, kT, &e3aL1)
+var sarfE = f("Member", &iXYLH, &mXYLH, nil, kT, &earfE)
+var sF80E = s(&iF80E, &mF80E, nil, kT, &eF80E)
+var sbY46 = f("NetworkId", &idZFA, nil, &t38, ks, &ebY46)
+var sYPMj = s(&iYPMj, &mYPMj, nil, kT, &eYPMj)
+var s7NMz = f("Network", &ihVTB, &mhVTB, nil, kT, &e7NMz)
+var scaA5 = s(&icaA5, &mcaA5, nil, kT, &ecaA5)
+var sKyfR = f("NetworkId", &idZFA, nil, &t38, ks, &eKyfR)
+var szhQn = f("MemberId", &idZFA, nil, &t39, ks, &ezhQn)
+var szzwk = f("NodeId", &idZFA, nil, &t38, ks, &ezzwk)
+var sbgY5 = s(&ibgY5, &mbgY5, nil, kT, &ebgY5)
+var s8FOe = f("Node", &ibhnx, &mbhnx, nil, kT, &e8FOe)
+var sZgpA = s(&iZgpA, &mZgpA, nil, kT, &eZgpA)
+var sOD6H = f("NetworkId", &idZFA, nil, &t38, ks, &eOD6H)
+var sNg0c = f("ProposalId", &idZFA, nil, &t38, ks, &eNg0c)
+var sAlab = s(&iAlab, &mAlab, nil, kT, &eAlab)
+var sIIPX = f("Proposal", &iGhGs, &mGhGs, nil, kT, &eIIPX)
+var sSCvA = s(&iSCvA, &mSCvA, nil, kT, &eSCvA)
+var s2YSR = f("MaxResults", &iWhgI, nil, &t40, ki, &e2YSR)
+var shCEd = f("NextToken", &iMfLZ, nil, &t41, ks, &ehCEd)
+var sDQF2 = f("NetworkType", &iOKjH, &mOKjH, &t42, ke, &eDQF2)
+var sdyZs = s(&idyZs, &mdyZs, nil, kT, &edyZs)
+var stu7G = f("Accessors", &iBszd, &mBszd, nil, kL, &etu7G)
+var sWr2b = f("NextToken", &iMfLZ, nil, nil, ks, &eWr2b)
+var soRge = s(&ioRge, &moRge, nil, kT, &eoRge)
+var sJfyS = f("MaxResults", &i7rHR, nil, &t40, ki, &eJfyS)
+var s5gyt = f("NextToken", &iMfLZ, nil, &t41, ks, &e5gyt)
+var sXDhd = s(&iXDhd, &mXDhd, nil, kT, &eXDhd)
+var sCs41 = f("Invitations", &iZhHr, &mZhHr, nil, kL, &eCs41)
+var sQaF5 = f("NextToken", &iMfLZ, nil, nil, ks, &eQaF5)
+var sGEuW = s(&iGEuW, &mGEuW, nil, kT, &eGEuW)
+var shXfA = f("NetworkId", &idZFA, nil, &t38, ks, &ehXfA)
+var s4MKZ = f("Name", &iLdlk, nil, &t43, ks, &e4MKZ)
+var s4omP = f("Status", &ihjSS, &mhjSS, &t44, ke, &e4omP)
+var s7wS2 = f("IsOwned", &iABvZ, nil, &t45, kz, &e7wS2)
+var szF7J = f("MaxResults", &idvjn, nil, &t40, ki, &ezF7J)
+var sDk9s = f("NextToken", &iMfLZ, nil, &t41, ks, &eDk9s)
+var s0EDD = s(&i0EDD, &m0EDD, nil, kT, &e0EDD)
+var ss4E1 = f("Members", &iD6Nb, &mD6Nb, nil, kL, &es4E1)
+var sNtHr = f("NextToken", &iMfLZ, nil, nil, ks, &eNtHr)
+var sFAgv = s(&iFAgv, &mFAgv, nil, kT, &eFAgv)
+var sDacB = f("Name", &iLdlk, nil, &t43, ks, &eDacB)
+var sf4w8 = f("Framework", &iUdr4, &mUdr4, &t46, ke, &ef4w8)
+var szfpM = f("Status", &iqerJ, &mqerJ, &t44, ke, &ezfpM)
+var suKuD = f("MaxResults", &iFcmv, nil, &t40, ki, &euKuD)
+var sK2LM = f("NextToken", &iMfLZ, nil, &t41, ks, &eK2LM)
+var sRibN = s(&iRibN, &mRibN, nil, kT, &eRibN)
+var smvww = f("Networks", &iypPi, &mypPi, nil, kL, &emvww)
+var sYWEm = f("NextToken", &iMfLZ, nil, nil, ks, &eYWEm)
+var sr5gO = s(&ir5gO, &mr5gO, nil, kT, &er5gO)
+var si1Xs = f("NetworkId", &idZFA, nil, &t38, ks, &ei1Xs)
+var sz0si = f("MemberId", &idZFA, nil, &t39, ks, &ez0si)
+var sfywK = f("Status", &iB8Gf, &mB8Gf, &t44, ke, &efywK)
+var sVTCl = f("MaxResults", &ieqNA, nil, &t40, ki, &eVTCl)
+var ssaVu = f("NextToken", &iMfLZ, nil, &t41, ks, &esaVu)
+var sYScp = s(&iYScp, &mYScp, nil, kT, &eYScp)
+var sBAga = f("Nodes", &iQVbz, &mQVbz, nil, kL, &eBAga)
+var sdfGX = f("NextToken", &iMfLZ, nil, nil, ks, &edfGX)
+var sExSW = s(&iExSW, &mExSW, nil, kT, &eExSW)
+var sWF4c = f("NetworkId", &idZFA, nil, &t38, ks, &eWF4c)
+var s0Cxm = f("MaxResults", &i7rHR, nil, &t40, ki, &e0Cxm)
+var s01Q7 = f("NextToken", &iMfLZ, nil, &t41, ks, &e01Q7)
+var sl2Ub = s(&il2Ub, &ml2Ub, nil, kT, &el2Ub)
+var sVfUK = f("Proposals", &i7HB1, &m7HB1, nil, kL, &eVfUK)
+var sjoKA = f("NextToken", &iMfLZ, nil, nil, ks, &ejoKA)
+var spd0D = s(&ipd0D, &mpd0D, nil, kT, &epd0D)
+var sp13A = f("NetworkId", &idZFA, nil, &t38, ks, &ep13A)
+var sw4YB = f("ProposalId", &idZFA, nil, &t38, ks, &ew4YB)
+var sxX8c = f("MaxResults", &i7rHR, nil, &t40, ki, &exX8c)
+var sTzZ5 = f("NextToken", &iMfLZ, nil, &t41, ks, &eTzZ5)
+var s2tmu = s(&i2tmu, &m2tmu, nil, kT, &e2tmu)
+var sS6Bx = f("ProposalVotes", &isFXd, &msFXd, nil, kL, &eS6Bx)
+var s5r0x = f("NextToken", &iMfLZ, nil, nil, ks, &e5r0x)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &iK7Pb, nil, &t38, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ig9ss, &mg9ss, nil, kM, &eXaSM)
+var sE4bH = s(&iE4bH, &mE4bH, nil, kT, &eE4bH)
+var siWrw = f("InvitationId", &idZFA, nil, &t38, ks, &eiWrw)
+var sthsg = s(&ithsg, nil, nil, kT, &ethsg)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &iK7Pb, nil, &t38, ks, &eRXzc)
+var seLaW = f("Tags", &iq4iD, &mq4iD, nil, kM, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &iK7Pb, nil, &t38, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, &t47, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sWDPc = s(&iWDPc, &mWDPc, nil, kT, &eWDPc)
+var sJEBS = f("NetworkId", &idZFA, nil, &t38, ks, &eJEBS)
+var s3rIK = f("MemberId", &idZFA, nil, &t38, ks, &e3rIK)
+var sTOnb = f("LogPublishingConfiguration", &igu09, &mgu09, nil, kT, &eTOnb)
+var sSl9z = s(&iSl9z, nil, nil, kT, &eSl9z)
+var sCKIR = s(&iCKIR, &mCKIR, nil, kT, &eCKIR)
+var sY3wO = f("NetworkId", &idZFA, nil, &t38, ks, &eY3wO)
+var sVs7Q = f("MemberId", &idZFA, nil, nil, ks, &eVs7Q)
+var sKf8f = f("NodeId", &idZFA, nil, &t38, ks, &eKf8f)
+var sO2H8 = f("LogPublishingConfiguration", &is9Lk, &ms9Lk, nil, kT, &eO2H8)
+var stUZ7 = s(&itUZ7, nil, nil, kT, &etUZ7)
+var sSTOm = s(&iSTOm, &mSTOm, nil, kT, &eSTOm)
+var s9Aai = f("NetworkId", &idZFA, nil, &t38, ks, &e9Aai)
+var sqRxh = f("ProposalId", &idZFA, nil, &t38, ks, &eqRxh)
+var s147V = f("VoterMemberId", &idZFA, nil, nil, ks, &e147V)
+var sFXSP = f("Vote", &ijCYY, &mjCYY, nil, ke, &eFXSP)
+var swjwy = s(&iwjwy, nil, nil, kT, &ewjwy)
+
+var CreateAccessor = &sGaaK
+
+var CreateMember = &s6WIS
+
+var CreateNetwork = &sHlg8
+
+var CreateNode = &sNuFG
+
+var CreateProposal = &snjT2
+
+var DeleteAccessor = &sLXyj
+
+var DeleteMember = &sNQki
+
+var DeleteNode = &s48WC
+
+var GetAccessor = &sVnJ1
+
+var GetMember = &smTjk
+
+var GetNetwork = &sT2FR
+
+var GetNode = &sP2tZ
+
+var GetProposal = &smeXv
+
+var ListAccessors = &sGSbd
+
+var ListInvitations = &sJQzi
+
+var ListMembers = &s9les
+
+var ListNetworks = &s5LCW
+
+var ListNodes = &s45gc
+
+var ListProposals = &sdDnL
+
+var ListProposalVotes = &sn2p4
+
+var ListTagsForResource = &sM9Sf
+
+var RejectInvitation = &sVjNq
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateMember = &sytgR
+
+var UpdateNode = &sVE0z
+
+var VoteOnProposal = &syeBr
+
+var _TaigaWebService = &sKbsZ
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var Accessor = &stl6o
+var Accessor_Id = &sSK5d
+var Accessor_Type = &s14GV
+var Accessor_BillingToken = &smOyp
+var Accessor_Status = &s22go
+var Accessor_CreationDate = &sqgPn
+var Accessor_Arn = &sfJa5
+var Accessor_Tags = &s0mRB
+var Accessor_NetworkType = &sa6sx
+
+var _AccessorBillingTokenString = &smySL
+
+var _AccessorListMaxResults = &sWhgI
+
+var AccessorNetworkType = &sOKjH
+var AccessorNetworkType_ETHEREUM_GOERLI = &sL6hl
+var AccessorNetworkType_ETHEREUM_MAINNET = &st4BN
+var AccessorNetworkType_ETHEREUM_MAINNET_AND_GOERLI = &sRb7Q
+var AccessorNetworkType_POLYGON_MAINNET = &s4kQn
+var AccessorNetworkType_POLYGON_MUMBAI = &sqiq7
+
+var AccessorStatus = &soCG0
+var AccessorStatus_AVAILABLE = &sOOIW
+var AccessorStatus_PENDING_DELETION = &sIvoh
+var AccessorStatus_DELETED = &sFHKl
+
+var AccessorSummary = &sSfHb
+var AccessorSummary_Id = &sun3k
+var AccessorSummary_Type = &sRnWx
+var AccessorSummary_Status = &spAk9
+var AccessorSummary_CreationDate = &sW6gb
+var AccessorSummary_Arn = &sBAal
+var AccessorSummary_NetworkType = &sOYZz
+
+var _AccessorSummaryList = &sBszd
+var _AccessorSummaryList_member = &sQqCW
+
+var AccessorType = &sa11Y
+var AccessorType_BILLING_TOKEN = &sVox7
+
+var ApprovalThresholdPolicy = &sV9Ht
+var ApprovalThresholdPolicy_ThresholdPercentage = &s7XR9
+var ApprovalThresholdPolicy_ProposalDurationInHours = &sJY42
+var ApprovalThresholdPolicy_ThresholdComparator = &sO4Er
+
+var _ArnString = &sK7Pb
+
+var _AvailabilityZoneString = &sx698
+
+var _ClientRequestTokenString = &sogNV
+
+var _DescriptionString = &s3uUt
+
+var Edition = &s3KfM
+var Edition_STARTER = &s8v4L
+var Edition_STANDARD = &sqjVP
+
+var _Enabled = &sQWC1
+
+var _ExceptionMessage = &s9iqi
+
+var Framework = &sUdr4
+var Framework_HYPERLEDGER_FABRIC = &sdgPH
+var Framework_ETHEREUM = &s08eB
+
+var _FrameworkVersionString = &s215d
+
+var IllegalActionException = &sjltN
+var IllegalActionException_Message = &sao8n
+
+var _InputTagMap = &sq4iD
+var _InputTagMap_key = &sndka
+var _InputTagMap_value = &sloE4
+
+var _InstanceTypeString = &spyjj
+
+var InternalServiceErrorException = &soRfl
+
+var InvalidRequestException = &sZR0K
+var InvalidRequestException_Message = &siqIo
+
+var Invitation = &sXhuq
+var Invitation_InvitationId = &s9Azg
+var Invitation_CreationDate = &s28Mn
+var Invitation_ExpirationDate = &sneUY
+var Invitation_Status = &s0zO2
+var Invitation_NetworkSummary = &sWzvY
+var Invitation_Arn = &s7QhR
+
+var _InvitationList = &sZhHr
+var _InvitationList_member = &sZJAS
+
+var InvitationStatus = &sQL4U
+var InvitationStatus_PENDING = &sFW7M
+var InvitationStatus_ACCEPTED = &spg1g
+var InvitationStatus_ACCEPTING = &swq4G
+var InvitationStatus_REJECTED = &s7CWW
+var InvitationStatus_EXPIRED = &s01Qn
+
+var InviteAction = &sAKKe
+var InviteAction_Principal = &sz7bg
+
+var _InviteActionList = &s1NFo
+var _InviteActionList_member = &sPkwV
+
+var _IsOwned = &sABvZ
+
+var LogConfiguration = &sNHzv
+var LogConfiguration_Enabled = &sljT7
+
+var LogConfigurations = &sJ76j
+var LogConfigurations_Cloudwatch = &seV3e
+
+var Member = &sXYLH
+var Member_NetworkId = &s09yo
+var Member_Id = &s413L
+var Member_Name = &sizJu
+var Member_Description = &sAg7F
+var Member_FrameworkAttributes = &sw0zz
+var Member_LogPublishingConfiguration = &s7TcH
+var Member_Status = &sU3eu
+var Member_CreationDate = &s1q3W
+var Member_Tags = &smOBV
+var Member_Arn = &sydJC
+var Member_KmsKeyArn = &svh9A
+
+var MemberConfiguration = &sGZML
+var MemberConfiguration_Name = &sjeF5
+var MemberConfiguration_Description = &sN6pb
+var MemberConfiguration_FrameworkConfiguration = &sFOHG
+var MemberConfiguration_LogPublishingConfiguration = &sXu7L
+var MemberConfiguration_Tags = &sc9kM
+var MemberConfiguration_KmsKeyArn = &seeZr
+
+var MemberFabricAttributes = &ssnq3
+var MemberFabricAttributes_AdminUsername = &sxvpe
+var MemberFabricAttributes_CaEndpoint = &sjo8g
+
+var MemberFabricConfiguration = &sRvZk
+var MemberFabricConfiguration_AdminUsername = &sUzXj
+var MemberFabricConfiguration_AdminPassword = &sDdfc
+
+var MemberFabricLogPublishingConfiguration = &s9rNg
+var MemberFabricLogPublishingConfiguration_CaLogs = &sJcUY
+
+var MemberFrameworkAttributes = &sMLCJ
+var MemberFrameworkAttributes_Fabric = &sVd7E
+
+var MemberFrameworkConfiguration = &sQKm0
+var MemberFrameworkConfiguration_Fabric = &sw4oC
+
+var _MemberListMaxResults = &sdvjn
+
+var MemberLogPublishingConfiguration = &sgu09
+var MemberLogPublishingConfiguration_Fabric = &sXc9j
+
+var MemberStatus = &shjSS
+var MemberStatus_CREATING = &sQVDA
+var MemberStatus_AVAILABLE = &s5ANH
+var MemberStatus_CREATE_FAILED = &sHRka
+var MemberStatus_UPDATING = &sqfSV
+var MemberStatus_DELETING = &shNYj
+var MemberStatus_DELETED = &sEmUU
+var MemberStatus_INACCESSIBLE_ENCRYPTION_KEY = &sxE4L
+
+var MemberSummary = &sIuvq
+var MemberSummary_Id = &s3SAP
+var MemberSummary_Name = &s04Io
+var MemberSummary_Description = &sRrNP
+var MemberSummary_Status = &s7nnI
+var MemberSummary_CreationDate = &sod9e
+var MemberSummary_IsOwned = &s80Bb
+var MemberSummary_Arn = &sWu2j
+
+var _MemberSummaryList = &sD6Nb
+var _MemberSummaryList_member = &sD2ao
+
+var _NameString = &sOt6l
+
+var Network = &shVTB
+var Network_Id = &sQz5A
+var Network_Name = &sQn9t
+var Network_Description = &s07xe
+var Network_Framework = &sRwQs
+var Network_FrameworkVersion = &soPZq
+var Network_FrameworkAttributes = &sjmDh
+var Network_VpcEndpointServiceName = &sehgP
+var Network_VotingPolicy = &s2nep
+var Network_Status = &smwPY
+var Network_CreationDate = &syxK6
+var Network_Tags = &sg9Tf
+var Network_Arn = &sMSJX
+
+var NetworkEthereumAttributes = &svbnc
+var NetworkEthereumAttributes_ChainId = &slja6
+
+var NetworkFabricAttributes = &subYb
+var NetworkFabricAttributes_OrderingServiceEndpoint = &s2Vbw
+var NetworkFabricAttributes_Edition = &sqihT
+
+var NetworkFabricConfiguration = &sVwzz
+var NetworkFabricConfiguration_Edition = &sR0gZ
+
+var NetworkFrameworkAttributes = &spsaw
+var NetworkFrameworkAttributes_Fabric = &sUZdE
+var NetworkFrameworkAttributes_Ethereum = &sfZu0
+
+var NetworkFrameworkConfiguration = &s67xJ
+var NetworkFrameworkConfiguration_Fabric = &sErh0
+
+var _NetworkListMaxResults = &sFcmv
+
+var _NetworkMemberNameString = &sQ2rA
+
+var NetworkStatus = &sqerJ
+var NetworkStatus_CREATING = &sqHhv
+var NetworkStatus_AVAILABLE = &szF1L
+var NetworkStatus_CREATE_FAILED = &sgkKH
+var NetworkStatus_DELETING = &skBws
+var NetworkStatus_DELETED = &sQzQr
+
+var NetworkSummary = &spFfS
+var NetworkSummary_Id = &s8Y1f
+var NetworkSummary_Name = &s0CNe
+var NetworkSummary_Description = &sVjic
+var NetworkSummary_Framework = &sJHU9
+var NetworkSummary_FrameworkVersion = &sZEXL
+var NetworkSummary_Status = &sbAYC
+var NetworkSummary_CreationDate = &sc20L
+var NetworkSummary_Arn = &s5GlF
+
+var _NetworkSummaryList = &sypPi
+var _NetworkSummaryList_member = &sByMX
+
+var Node = &sbhnx
+var Node_NetworkId = &sgUuB
+var Node_MemberId = &so5jQ
+var Node_Id = &sy6SD
+var Node_InstanceType = &sere6
+var Node_AvailabilityZone = &sSbak
+var Node_FrameworkAttributes = &svkqh
+var Node_LogPublishingConfiguration = &sgBvU
+var Node_StateDB = &sdmcA
+var Node_Status = &sPrJH
+var Node_CreationDate = &siTL2
+var Node_Tags = &sSlet
+var Node_Arn = &sRGA9
+var Node_KmsKeyArn = &szDbS
+
+var NodeConfiguration = &sGU8X
+var NodeConfiguration_InstanceType = &sHIZs
+var NodeConfiguration_AvailabilityZone = &sbu7b
+var NodeConfiguration_LogPublishingConfiguration = &s652p
+var NodeConfiguration_StateDB = &saTlY
+
+var NodeEthereumAttributes = &snmtk
+var NodeEthereumAttributes_HttpEndpoint = &sJyOF
+var NodeEthereumAttributes_WebSocketEndpoint = &saClV
+
+var NodeFabricAttributes = &sKvUd
+var NodeFabricAttributes_PeerEndpoint = &siElL
+var NodeFabricAttributes_PeerEventEndpoint = &s1XzQ
+
+var NodeFabricLogPublishingConfiguration = &srVUe
+var NodeFabricLogPublishingConfiguration_ChaincodeLogs = &sF86c
+var NodeFabricLogPublishingConfiguration_PeerLogs = &s1bd7
+
+var NodeFrameworkAttributes = &sy2IE
+var NodeFrameworkAttributes_Fabric = &sdKxS
+var NodeFrameworkAttributes_Ethereum = &sVy0u
+
+var _NodeListMaxResults = &seqNA
+
+var NodeLogPublishingConfiguration = &ss9Lk
+var NodeLogPublishingConfiguration_Fabric = &sA24d
+
+var NodeStatus = &sB8Gf
+var NodeStatus_CREATING = &sJFtS
+var NodeStatus_AVAILABLE = &sYpDc
+var NodeStatus_UNHEALTHY = &sWWzy
+var NodeStatus_CREATE_FAILED = &srRQ2
+var NodeStatus_UPDATING = &sI4oF
+var NodeStatus_DELETING = &s0pQ6
+var NodeStatus_DELETED = &suOdP
+var NodeStatus_FAILED = &svNIM
+var NodeStatus_INACCESSIBLE_ENCRYPTION_KEY = &srbya
+
+var NodeSummary = &sAdbt
+var NodeSummary_Id = &s0VJW
+var NodeSummary_Status = &sGEvN
+var NodeSummary_CreationDate = &sKftO
+var NodeSummary_AvailabilityZone = &sJvSL
+var NodeSummary_InstanceType = &sEigI
+var NodeSummary_Arn = &skLUu
+
+var _NodeSummaryList = &sQVbz
+var _NodeSummaryList_member = &s0RKd
+
+var _OutputTagMap = &sg9ss
+var _OutputTagMap_key = &seoaR
+var _OutputTagMap_value = &ssTSP
+
+var _PaginationToken = &sMfLZ
+
+var _PasswordString = &srpeq
+
+var _PrincipalString = &sr1tG
+
+var Proposal = &sGhGs
+var Proposal_ProposalId = &szvjP
+var Proposal_NetworkId = &sdKUu
+var Proposal_Description = &smcbF
+var Proposal_Actions = &sEub4
+var Proposal_ProposedByMemberId = &sHRjs
+var Proposal_ProposedByMemberName = &sj4PP
+var Proposal_Status = &sXJv4
+var Proposal_CreationDate = &sNrvh
+var Proposal_ExpirationDate = &sZotS
+var Proposal_YesVoteCount = &sIzfl
+var Proposal_NoVoteCount = &sTZd3
+var Proposal_OutstandingVoteCount = &sI1ao
+var Proposal_Tags = &sgBpo
+var Proposal_Arn = &sVOIr
+
+var ProposalActions = &s3xa7
+var ProposalActions_Invitations = &sLFQT
+var ProposalActions_Removals = &sUkqO
+
+var _ProposalDurationInt = &sfQcc
+
+var _ProposalListMaxResults = &s7rHR
+
+var ProposalStatus = &sa1YU
+var ProposalStatus_IN_PROGRESS = &s1CFt
+var ProposalStatus_APPROVED = &sBU9z
+var ProposalStatus_REJECTED = &s9Mc0
+var ProposalStatus_EXPIRED = &sVyYx
+var ProposalStatus_ACTION_FAILED = &scEjW
+
+var ProposalSummary = &shYRi
+var ProposalSummary_ProposalId = &sVNLb
+var ProposalSummary_Description = &sAbcD
+var ProposalSummary_ProposedByMemberId = &sFhOb
+var ProposalSummary_ProposedByMemberName = &sjIbT
+var ProposalSummary_Status = &syj6L
+var ProposalSummary_CreationDate = &sgDgB
+var ProposalSummary_ExpirationDate = &smwpf
+var ProposalSummary_Arn = &sogU5
+
+var _ProposalSummaryList = &s7HB1
+var _ProposalSummaryList_member = &s0a8Z
+
+var _ProposalVoteList = &ssFXd
+var _ProposalVoteList_member = &sQpBg
+
+var RemoveAction = &sjEDi
+var RemoveAction_MemberId = &sqif4
+
+var _RemoveActionList = &su1At
+var _RemoveActionList_member = &sDXiJ
+
+var ResourceAlreadyExistsException = &smHkZ
+var ResourceAlreadyExistsException_Message = &sr4tv
+
+var _ResourceIdString = &sdZFA
+
+var ResourceLimitExceededException = &srvnm
+var ResourceLimitExceededException_Message = &sEM4s
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_ResourceName = &ske6S
+
+var ResourceNotReadyException = &sl4MQ
+var ResourceNotReadyException_Message = &sqrfU
+
+var StateDBType = &skOtL
+var StateDBType_LevelDB = &sgvxS
+var StateDBType_CouchDB = &srnFj
+
+var _String = &sLdlk
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagValue = &sH8rv
+
+var ThresholdComparator = &s7G57
+var ThresholdComparator_GREATER_THAN = &spI0I
+var ThresholdComparator_GREATER_THAN_OR_EQUAL_TO = &sm46K
+
+var _ThresholdPercentageInt = &srotr
+
+var ThrottlingException = &sOkKV
+
+var _Timestamp = &snIVj
+
+var TooManyTagsException = &sMPOC
+var TooManyTagsException_Message = &s6tpU
+var TooManyTagsException_ResourceName = &s2GQJ
+
+var _UsernameString = &s5CRF
+
+var _VoteCount = &s13Jr
+
+var VoteSummary = &smg8I
+var VoteSummary_Vote = &sYyrg
+var VoteSummary_MemberName = &s3ZAt
+var VoteSummary_MemberId = &sBwgU
+
+var VoteValue = &sjCYY
+var VoteValue_YES = &souPE
+var VoteValue_NO = &s6BV1
+
+var VotingPolicy = &sstjb
+var VotingPolicy_ApprovalThresholdPolicy = &sTGYs
+
+var CreateAccessorInput = &sWxER
+var CreateAccessorInput_ClientRequestToken = &sG0XJ
+var CreateAccessorInput_AccessorType = &s5snq
+var CreateAccessorInput_Tags = &s3HNi
+var CreateAccessorInput_NetworkType = &sES0U
+
+var CreateAccessorOutput = &sgqnJ
+var CreateAccessorOutput_AccessorId = &sS1VP
+var CreateAccessorOutput_BillingToken = &s6JZP
+var CreateAccessorOutput_NetworkType = &sBKuI
+
+var CreateMemberInput = &sdHqd
+var CreateMemberInput_ClientRequestToken = &sPjDB
+var CreateMemberInput_InvitationId = &soXEU
+var CreateMemberInput_NetworkId = &slW58
+var CreateMemberInput_MemberConfiguration = &s2h3a
+
+var CreateMemberOutput = &syzDw
+var CreateMemberOutput_MemberId = &swVNv
+
+var CreateNetworkInput = &spgZF
+var CreateNetworkInput_ClientRequestToken = &sAAx7
+var CreateNetworkInput_Name = &sMJOZ
+var CreateNetworkInput_Description = &sWiUT
+var CreateNetworkInput_Framework = &swcP0
+var CreateNetworkInput_FrameworkVersion = &snb1o
+var CreateNetworkInput_FrameworkConfiguration = &sTxs0
+var CreateNetworkInput_VotingPolicy = &suE9d
+var CreateNetworkInput_MemberConfiguration = &stRFE
+var CreateNetworkInput_Tags = &sOAWa
+
+var CreateNetworkOutput = &spopH
+var CreateNetworkOutput_NetworkId = &s9bMi
+var CreateNetworkOutput_MemberId = &sgGIo
+
+var CreateNodeInput = &sF63S
+var CreateNodeInput_ClientRequestToken = &spoZ0
+var CreateNodeInput_NetworkId = &sVU1X
+var CreateNodeInput_MemberId = &sQUIp
+var CreateNodeInput_NodeConfiguration = &slW8a
+var CreateNodeInput_Tags = &sZTsz
+
+var CreateNodeOutput = &sdkQI
+var CreateNodeOutput_NodeId = &seliA
+
+var CreateProposalInput = &sfV8S
+var CreateProposalInput_ClientRequestToken = &sWIeg
+var CreateProposalInput_NetworkId = &sxn15
+var CreateProposalInput_MemberId = &siIu4
+var CreateProposalInput_Actions = &sAeVY
+var CreateProposalInput_Description = &sMB73
+var CreateProposalInput_Tags = &slEVW
+
+var CreateProposalOutput = &sy13a
+var CreateProposalOutput_ProposalId = &se0u9
+
+var DeleteAccessorInput = &srwoV
+var DeleteAccessorInput_AccessorId = &soBFk
+
+var DeleteAccessorOutput = &sILVa
+
+var DeleteMemberInput = &sDAsz
+var DeleteMemberInput_NetworkId = &s7oa5
+var DeleteMemberInput_MemberId = &skpAY
+
+var DeleteMemberOutput = &suQrj
+
+var DeleteNodeInput = &sht2J
+var DeleteNodeInput_NetworkId = &supvK
+var DeleteNodeInput_MemberId = &sa2Z1
+var DeleteNodeInput_NodeId = &sleT1
+
+var DeleteNodeOutput = &slVoP
+
+var GetAccessorInput = &sNit1
+var GetAccessorInput_AccessorId = &srlb1
+
+var GetAccessorOutput = &sFDTi
+var GetAccessorOutput_Accessor = &sLeYT
+
+var GetMemberInput = &sGlN4
+var GetMemberInput_NetworkId = &smNdd
+var GetMemberInput_MemberId = &sFzmv
+
+var GetMemberOutput = &s3aL1
+var GetMemberOutput_Member = &sarfE
+
+var GetNetworkInput = &sF80E
+var GetNetworkInput_NetworkId = &sbY46
+
+var GetNetworkOutput = &sYPMj
+var GetNetworkOutput_Network = &s7NMz
+
+var GetNodeInput = &scaA5
+var GetNodeInput_NetworkId = &sKyfR
+var GetNodeInput_MemberId = &szhQn
+var GetNodeInput_NodeId = &szzwk
+
+var GetNodeOutput = &sbgY5
+var GetNodeOutput_Node = &s8FOe
+
+var GetProposalInput = &sZgpA
+var GetProposalInput_NetworkId = &sOD6H
+var GetProposalInput_ProposalId = &sNg0c
+
+var GetProposalOutput = &sAlab
+var GetProposalOutput_Proposal = &sIIPX
+
+var ListAccessorsInput = &sSCvA
+var ListAccessorsInput_MaxResults = &s2YSR
+var ListAccessorsInput_NextToken = &shCEd
+var ListAccessorsInput_NetworkType = &sDQF2
+
+var ListAccessorsOutput = &sdyZs
+var ListAccessorsOutput_Accessors = &stu7G
+var ListAccessorsOutput_NextToken = &sWr2b
+
+var ListInvitationsInput = &soRge
+var ListInvitationsInput_MaxResults = &sJfyS
+var ListInvitationsInput_NextToken = &s5gyt
+
+var ListInvitationsOutput = &sXDhd
+var ListInvitationsOutput_Invitations = &sCs41
+var ListInvitationsOutput_NextToken = &sQaF5
+
+var ListMembersInput = &sGEuW
+var ListMembersInput_NetworkId = &shXfA
+var ListMembersInput_Name = &s4MKZ
+var ListMembersInput_Status = &s4omP
+var ListMembersInput_IsOwned = &s7wS2
+var ListMembersInput_MaxResults = &szF7J
+var ListMembersInput_NextToken = &sDk9s
+
+var ListMembersOutput = &s0EDD
+var ListMembersOutput_Members = &ss4E1
+var ListMembersOutput_NextToken = &sNtHr
+
+var ListNetworksInput = &sFAgv
+var ListNetworksInput_Name = &sDacB
+var ListNetworksInput_Framework = &sf4w8
+var ListNetworksInput_Status = &szfpM
+var ListNetworksInput_MaxResults = &suKuD
+var ListNetworksInput_NextToken = &sK2LM
+
+var ListNetworksOutput = &sRibN
+var ListNetworksOutput_Networks = &smvww
+var ListNetworksOutput_NextToken = &sYWEm
+
+var ListNodesInput = &sr5gO
+var ListNodesInput_NetworkId = &si1Xs
+var ListNodesInput_MemberId = &sz0si
+var ListNodesInput_Status = &sfywK
+var ListNodesInput_MaxResults = &sVTCl
+var ListNodesInput_NextToken = &ssaVu
+
+var ListNodesOutput = &sYScp
+var ListNodesOutput_Nodes = &sBAga
+var ListNodesOutput_NextToken = &sdfGX
+
+var ListProposalsInput = &sExSW
+var ListProposalsInput_NetworkId = &sWF4c
+var ListProposalsInput_MaxResults = &s0Cxm
+var ListProposalsInput_NextToken = &s01Q7
+
+var ListProposalsOutput = &sl2Ub
+var ListProposalsOutput_Proposals = &sVfUK
+var ListProposalsOutput_NextToken = &sjoKA
+
+var ListProposalVotesInput = &spd0D
+var ListProposalVotesInput_NetworkId = &sp13A
+var ListProposalVotesInput_ProposalId = &sw4YB
+var ListProposalVotesInput_MaxResults = &sxX8c
+var ListProposalVotesInput_NextToken = &sTzZ5
+
+var ListProposalVotesOutput = &s2tmu
+var ListProposalVotesOutput_ProposalVotes = &sS6Bx
+var ListProposalVotesOutput_NextToken = &s5r0x
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var RejectInvitationInput = &sE4bH
+var RejectInvitationInput_InvitationId = &siWrw
+
+var RejectInvitationOutput = &sthsg
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateMemberInput = &sWDPc
+var UpdateMemberInput_NetworkId = &sJEBS
+var UpdateMemberInput_MemberId = &s3rIK
+var UpdateMemberInput_LogPublishingConfiguration = &sTOnb
+
+var UpdateMemberOutput = &sSl9z
+
+var UpdateNodeInput = &sCKIR
+var UpdateNodeInput_NetworkId = &sY3wO
+var UpdateNodeInput_MemberId = &sVs7Q
+var UpdateNodeInput_NodeId = &sKf8f
+var UpdateNodeInput_LogPublishingConfiguration = &sO2H8
+
+var UpdateNodeOutput = &stUZ7
+
+var VoteOnProposalInput = &sSTOm
+var VoteOnProposalInput_NetworkId = &s9Aai
+var VoteOnProposalInput_ProposalId = &sqRxh
+var VoteOnProposalInput_VoterMemberId = &s147V
+var VoteOnProposalInput_Vote = &sFXSP
+
+var VoteOnProposalOutput = &swjwy
+
+var TaigaWebService = &smithy.ServiceSchema{Schema: &sKbsZ, Version: "2018-09-24"}

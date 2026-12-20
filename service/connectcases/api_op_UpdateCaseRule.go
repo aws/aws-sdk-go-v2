@@ -10,9 +10,9 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Updates a case rule. In the Amazon Connect admin website, case rules are known
-// as case field conditions. For more information about case field conditions, see [Add case field conditions to a case template]
-// .
+// Updates a case rule. In the Connect Customer admin website, case rules are
+// known as case field conditions. For more information about case field
+// conditions, see [Add case field conditions to a case template].
 //
 // [Add case field conditions to a case template]: https://docs.aws.amazon.com/connect/latest/adminguide/case-field-conditions.html
 func (c *Client) UpdateCaseRule(ctx context.Context, params *UpdateCaseRuleInput, optFns ...func(*Options)) (*UpdateCaseRuleOutput, error) {
@@ -45,6 +45,10 @@ type UpdateCaseRuleInput struct {
 	// Description of a case rule.
 	Description *string
 
+	// Specifies how to read caseRuleId . To identify the case rule by its name, set
+	// this to NAME . The default is ID .
+	IdentifierType types.IdentifierType
+
 	// Name of the case rule.
 	Name *string
 
@@ -70,10 +74,15 @@ func (v *UpdateCaseRuleInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DomainId != nil {
 		s.WriteString(schemas.UpdateCaseRuleRequest_domainId, *v.DomainId)
 	}
+	if v.IdentifierType != "" {
+		s.WriteString(schemas.UpdateCaseRuleRequest_identifierType, string(v.IdentifierType))
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.UpdateCaseRuleRequest_name, *v.Name)
 	}
-	serializeCaseRuleDetails(s, schemas.UpdateCaseRuleRequest_rule, v.Rule)
+	if v.Rule != nil {
+		serializeCaseRuleDetails(s, schemas.UpdateCaseRuleRequest_rule, v.Rule)
+	}
 }
 
 type UpdateCaseRuleOutput struct {

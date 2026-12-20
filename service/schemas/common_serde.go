@@ -8,9 +8,6 @@ import (
 )
 
 func serialize__listOf__string(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -19,9 +16,6 @@ func serialize__listOf__string(s smithy.ShapeSerializer, schema *smithy.Schema, 
 }
 
 func serialize__listOfDiscovererSummary(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.DiscovererSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -32,9 +26,6 @@ func serialize__listOfDiscovererSummary(s smithy.ShapeSerializer, schema *smithy
 }
 
 func serialize__listOfGetDiscoveredSchemaVersionItemInput(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -43,9 +34,6 @@ func serialize__listOfGetDiscoveredSchemaVersionItemInput(s smithy.ShapeSerializ
 }
 
 func serialize__listOfRegistrySummary(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.RegistrySummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -56,9 +44,6 @@ func serialize__listOfRegistrySummary(s smithy.ShapeSerializer, schema *smithy.S
 }
 
 func serialize__listOfSchemaSummary(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.SchemaSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -69,9 +54,6 @@ func serialize__listOfSchemaSummary(s smithy.ShapeSerializer, schema *smithy.Sch
 }
 
 func serialize__listOfSchemaVersionSummary(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.SchemaVersionSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -82,9 +64,6 @@ func serialize__listOfSchemaVersionSummary(s smithy.ShapeSerializer, schema *smi
 }
 
 func serialize__listOfSearchSchemaSummary(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.SearchSchemaSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -95,9 +74,6 @@ func serialize__listOfSearchSchemaSummary(s smithy.ShapeSerializer, schema *smit
 }
 
 func serialize__listOfSearchSchemaVersionSummary(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.SearchSchemaVersionSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -111,6 +87,13 @@ func deserialize__listOf__string(d smithy.ShapeDeserializer, s *smithy.Schema, v
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -125,6 +108,14 @@ func deserialize__listOfDiscovererSummary(d smithy.ShapeDeserializer, s *smithy.
 	*v = make([]types.DiscovererSummary, 0)
 	var vv types.DiscovererSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.DiscovererSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.DiscovererSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -139,6 +130,13 @@ func deserialize__listOfGetDiscoveredSchemaVersionItemInput(d smithy.ShapeDeseri
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -153,6 +151,14 @@ func deserialize__listOfRegistrySummary(d smithy.ShapeDeserializer, s *smithy.Sc
 	*v = make([]types.RegistrySummary, 0)
 	var vv types.RegistrySummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.RegistrySummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.RegistrySummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -167,6 +173,14 @@ func deserialize__listOfSchemaSummary(d smithy.ShapeDeserializer, s *smithy.Sche
 	*v = make([]types.SchemaSummary, 0)
 	var vv types.SchemaSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.SchemaSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.SchemaSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -181,6 +195,14 @@ func deserialize__listOfSchemaVersionSummary(d smithy.ShapeDeserializer, s *smit
 	*v = make([]types.SchemaVersionSummary, 0)
 	var vv types.SchemaVersionSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.SchemaVersionSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.SchemaVersionSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -195,6 +217,14 @@ func deserialize__listOfSearchSchemaSummary(d smithy.ShapeDeserializer, s *smith
 	*v = make([]types.SearchSchemaSummary, 0)
 	var vv types.SearchSchemaSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.SearchSchemaSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.SearchSchemaSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -209,6 +239,14 @@ func deserialize__listOfSearchSchemaVersionSummary(d smithy.ShapeDeserializer, s
 	*v = make([]types.SearchSchemaVersionSummary, 0)
 	var vv types.SearchSchemaVersionSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.SearchSchemaVersionSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.SearchSchemaVersionSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -220,9 +258,6 @@ func deserialize__listOfSearchSchemaVersionSummary(d smithy.ShapeDeserializer, s
 }
 
 func serializeTags(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
-	if v == nil {
-		return
-	}
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -235,6 +270,13 @@ func deserializeTags(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string
 	*v = make(map[string]string)
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			(*v)[k] = zero
+			return nil
+		}
 
 		if err := d.ReadString(s.MapValue(), &vv); err != nil {
 			return err

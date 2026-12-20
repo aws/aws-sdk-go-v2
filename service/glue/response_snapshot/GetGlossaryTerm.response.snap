@@ -2,4 +2,4 @@
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSGlue.GetGlossaryTerm
 
-{"GlossaryId":"__GlossaryId__","Id":"__Id__","LongDescription":"__LongDescription__","Name":"__Name__","ShortDescription":"__ShortDescription__"}
+{"CreatedAt":946684800,"GlossaryId":"__GlossaryId__","Id":"__Id__","LongDescription":"__LongDescription__","Name":"__Name__","ShortDescription":"__ShortDescription__","UpdatedAt":946684800}

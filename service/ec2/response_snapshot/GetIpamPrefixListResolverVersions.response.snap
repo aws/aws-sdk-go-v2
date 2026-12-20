@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetIpamPrefixListResolverVersionsResponse><ipamPrefixListResolverVersionSet><item><version>1</version></item><item><version>1</version></item></ipamPrefixListResolverVersionSet><nextToken>__NextToken__</nextToken></GetIpamPrefixListResolverVersionsResponse>

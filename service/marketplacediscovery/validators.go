@@ -10,6 +10,46 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
+type validateOpBatchGetOffer struct {
+}
+
+func (*validateOpBatchGetOffer) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpBatchGetOffer) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*BatchGetOfferInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpBatchGetOfferInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpBatchGetProduct struct {
+}
+
+func (*validateOpBatchGetProduct) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpBatchGetProduct) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*BatchGetProductInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpBatchGetProductInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetListing struct {
 }
 
@@ -90,6 +130,46 @@ func (m *validateOpGetOfferTerms) HandleInitialize(ctx context.Context, in middl
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetPrincipalOffer struct {
+}
+
+func (*validateOpGetPrincipalOffer) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetPrincipalOffer) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetPrincipalOfferInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetPrincipalOfferInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetPrincipalOfferTerms struct {
+}
+
+func (*validateOpGetPrincipalOfferTerms) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetPrincipalOfferTerms) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetPrincipalOfferTermsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetPrincipalOfferTermsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetProduct struct {
 }
 
@@ -125,6 +205,26 @@ func (m *validateOpListFulfillmentOptions) HandleInitialize(ctx context.Context,
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpListFulfillmentOptionsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListListingAttributes struct {
+}
+
+func (*validateOpListListingAttributes) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListListingAttributes) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListListingAttributesInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListListingAttributesInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -190,6 +290,14 @@ func (m *validateOpSearchListings) HandleInitialize(ctx context.Context, in midd
 	return next.HandleInitialize(ctx, in)
 }
 
+func addOpBatchGetOfferValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpBatchGetOffer{}, middleware.After)
+}
+
+func addOpBatchGetProductValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpBatchGetProduct{}, middleware.After)
+}
+
 func addOpGetListingValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetListing{}, middleware.After)
 }
@@ -206,12 +314,24 @@ func addOpGetOfferTermsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetOfferTerms{}, middleware.After)
 }
 
+func addOpGetPrincipalOfferValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetPrincipalOffer{}, middleware.After)
+}
+
+func addOpGetPrincipalOfferTermsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetPrincipalOfferTerms{}, middleware.After)
+}
+
 func addOpGetProductValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetProduct{}, middleware.After)
 }
 
 func addOpListFulfillmentOptionsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListFulfillmentOptions{}, middleware.After)
+}
+
+func addOpListListingAttributesValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListListingAttributes{}, middleware.After)
 }
 
 func addOpListPurchaseOptionsValidationMiddleware(stack *middleware.Stack) error {
@@ -224,6 +344,70 @@ func addOpSearchFacetsValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpSearchListingsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpSearchListings{}, middleware.After)
+}
+
+func validateBatchGetOfferRequestEntry(v *types.BatchGetOfferRequestEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchGetOfferRequestEntry"}
+	if v.OfferId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("OfferId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateBatchGetOfferRequestEntryList(v []types.BatchGetOfferRequestEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchGetOfferRequestEntryList"}
+	for i := range v {
+		if err := validateBatchGetOfferRequestEntry(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateBatchGetProductRequestEntry(v *types.BatchGetProductRequestEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchGetProductRequestEntry"}
+	if v.ProductId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ProductId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateBatchGetProductRequestEntryList(v []types.BatchGetProductRequestEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchGetProductRequestEntryList"}
+	for i := range v {
+		if err := validateBatchGetProductRequestEntry(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
 }
 
 func validatePurchaseOptionFilter(v *types.PurchaseOptionFilter) error {
@@ -296,6 +480,44 @@ func validateSearchFilterList(v []types.SearchFilter) error {
 	}
 }
 
+func validateOpBatchGetOfferInput(v *BatchGetOfferInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchGetOfferInput"}
+	if v.Requests == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Requests"))
+	} else if v.Requests != nil {
+		if err := validateBatchGetOfferRequestEntryList(v.Requests); err != nil {
+			invalidParams.AddNested("Requests", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpBatchGetProductInput(v *BatchGetProductInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchGetProductInput"}
+	if v.Requests == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Requests"))
+	} else if v.Requests != nil {
+		if err := validateBatchGetProductRequestEntryList(v.Requests); err != nil {
+			invalidParams.AddNested("Requests", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpGetListingInput(v *GetListingInput) error {
 	if v == nil {
 		return nil
@@ -356,6 +578,36 @@ func validateOpGetOfferTermsInput(v *GetOfferTermsInput) error {
 	}
 }
 
+func validateOpGetPrincipalOfferInput(v *GetPrincipalOfferInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetPrincipalOfferInput"}
+	if v.PrincipalOfferId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PrincipalOfferId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetPrincipalOfferTermsInput(v *GetPrincipalOfferTermsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetPrincipalOfferTermsInput"}
+	if v.PrincipalOfferId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PrincipalOfferId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpGetProductInput(v *GetProductInput) error {
 	if v == nil {
 		return nil
@@ -378,6 +630,24 @@ func validateOpListFulfillmentOptionsInput(v *ListFulfillmentOptionsInput) error
 	invalidParams := smithy.InvalidParamsError{Context: "ListFulfillmentOptionsInput"}
 	if v.ProductId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ProductId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListListingAttributesInput(v *ListListingAttributesInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListListingAttributesInput"}
+	if v.ListingId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ListingId"))
+	}
+	if v.AttributeTypes == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AttributeTypes"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

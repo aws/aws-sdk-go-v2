@@ -21,6 +21,7 @@ import software.amazon.smithy.aws.go.codegen.customization.AwsCustomGoDependency
 import software.amazon.smithy.codegen.core.SymbolProvider;
 import software.amazon.smithy.go.codegen.GoDelegator;
 import software.amazon.smithy.go.codegen.GoSettings;
+import software.amazon.smithy.go.codegen.GoCodegenContext;
 import software.amazon.smithy.go.codegen.GoWriter;
 import software.amazon.smithy.go.codegen.ChainWritable;
 import software.amazon.smithy.go.codegen.Writable;
@@ -29,7 +30,6 @@ import software.amazon.smithy.go.codegen.integration.AuthSchemeDefinition;
 import software.amazon.smithy.go.codegen.integration.ConfigField;
 import software.amazon.smithy.go.codegen.integration.ConfigFieldResolver;
 import software.amazon.smithy.go.codegen.integration.GoIntegration;
-import software.amazon.smithy.go.codegen.integration.ProtocolGenerator;
 import software.amazon.smithy.go.codegen.integration.RuntimeClientPlugin;
 import software.amazon.smithy.go.codegen.SmithyGoDependency;
 import software.amazon.smithy.model.Model;
@@ -131,12 +131,12 @@ public class S3ExpressAuthScheme implements GoIntegration {
 
     private static class SigV4S3Express implements AuthSchemeDefinition {
         @Override
-        public Writable generateServiceOption(ProtocolGenerator.GenerationContext context, ServiceShape service) {
+        public Writable generateServiceOption(GoCodegenContext context, ServiceShape service) {
             return emptyGoTemplate(); // not modeled
         }
 
         @Override
-        public Writable generateOperationOption(ProtocolGenerator.GenerationContext context, OperationShape operation) {
+        public Writable generateOperationOption(GoCodegenContext context, OperationShape operation) {
             return emptyGoTemplate(); // not modeled
         }
 

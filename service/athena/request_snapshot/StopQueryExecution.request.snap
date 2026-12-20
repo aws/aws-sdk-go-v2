@@ -1,6 +1,3 @@
-POST /
+POST /query-executions/__QueryExecutionId__/stop
 
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.StopQueryExecution
 
-{"QueryExecutionId":"__QueryExecutionId__"}

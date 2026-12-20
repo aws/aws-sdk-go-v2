@@ -51,7 +51,9 @@ func (v *AcceptAgreementRequestInput) SerializeMembers(s smithy.ShapeSerializer)
 	if v.AgreementRequestId != nil {
 		s.WriteString(schemas.AcceptAgreementRequestInput_agreementRequestId, *v.AgreementRequestId)
 	}
-	serializePurchaseOrders(s, schemas.AcceptAgreementRequestInput_purchaseOrders, v.PurchaseOrders)
+	if v.PurchaseOrders != nil {
+		serializePurchaseOrders(s, schemas.AcceptAgreementRequestInput_purchaseOrders, v.PurchaseOrders)
+	}
 }
 
 type AcceptAgreementRequestOutput struct {
@@ -102,6 +104,9 @@ func (c *Client) addOperationAcceptAgreementRequestMiddlewares(stack *middleware
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

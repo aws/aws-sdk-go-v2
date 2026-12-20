@@ -4,7 +4,9 @@ package cloudfront
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/cloudfront/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/cloudfront/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -40,6 +42,24 @@ type ListDistributionsByVpcOriginIdInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListDistributionsByVpcOriginIdInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListDistributionsByVpcOriginIdRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListDistributionsByVpcOriginIdInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Marker != nil {
+		s.WriteString(schemas.ListDistributionsByVpcOriginIdRequest_Marker, *v.Marker)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListDistributionsByVpcOriginIdRequest_MaxItems, *v.MaxItems)
+	}
+	if v.VpcOriginId != nil {
+		s.WriteString(schemas.ListDistributionsByVpcOriginIdRequest_VpcOriginId, *v.VpcOriginId)
+	}
+}
+
 type ListDistributionsByVpcOriginIdOutput struct {
 
 	// A list of distribution IDs.
@@ -51,13 +71,34 @@ type ListDistributionsByVpcOriginIdOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListDistributionsByVpcOriginIdOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListDistributionsByVpcOriginIdResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListDistributionsByVpcOriginIdOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DistributionIdList != nil {
+		s.WriteStruct(schemas.ListDistributionsByVpcOriginIdResult_DistributionIdList)
+		v.DistributionIdList.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ListDistributionsByVpcOriginIdOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListDistributionsByVpcOriginIdResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListDistributionsByVpcOriginIdResult_DistributionIdList:
+			v.DistributionIdList = &types.DistributionIdList{}
+			return v.DistributionIdList.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListDistributionsByVpcOriginIdMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListDistributionsByVpcOriginId{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListDistributionsByVpcOriginId, schemas.ListDistributionsByVpcOriginIdRequest, schemas.ListDistributionsByVpcOriginIdResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListDistributionsByVpcOriginId{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListDistributionsByVpcOriginId, schemas.ListDistributionsByVpcOriginIdRequest, schemas.ListDistributionsByVpcOriginIdResult), output: &ListDistributionsByVpcOriginIdOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

@@ -12,8 +12,8 @@ import (
 	"sync"
 )
 
-// Configure your Lambda functions to stream response payloads back to clients.
-// For more information, see [Configuring a Lambda function to stream responses].
+// Configure your Lambda Event Functions to stream response payloads back to
+// clients. For more information, see [Configuring a Lambda function to stream responses].
 //
 // This operation requires permission for the [lambda:InvokeFunction] action. For details on how to set
 // up permissions for cross-account invocations, see [Granting function access to other accounts].
@@ -56,6 +56,8 @@ type InvokeWithResponseStreamInput struct {
 
 	// Up to 3,583 bytes of base64-encoded data about the invoking client to pass to
 	// the function in the context object.
+	//
+	// ClientContext is logged to CloudTrail if you turn on data events.
 	ClientContext *string
 
 	// Use one of the following options:

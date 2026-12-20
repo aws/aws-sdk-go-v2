@@ -78,6 +78,15 @@ type CreateEndpointConfigInput struct {
 	// [InvokeEndpointAsync]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_runtime_InvokeEndpointAsync.html
 	AsyncInferenceConfig *types.AsyncInferenceConfig
 
+	// The cross-Region traffic cap for the endpoint. The cap limits the requests per
+	// second that the endpoint accepts from inference routers in other Amazon Web
+	// Services Regions. If you don't specify it, these requests aren't limited. You
+	// can't specify it with serverless variants or with AsyncInferenceConfig . For
+	// information about the cross-Region traffic cap, see [Limit requests from other Regions].
+	//
+	// [Limit requests from other Regions]: https://docs.aws.amazon.com/sagemaker/latest/dg/inference-router.html#inference-router-cross-region-limit
+	CrossRegionTrafficConfig *types.CrossRegionTrafficConfig
+
 	// Configuration to control how SageMaker AI captures inference data.
 	DataCaptureConfig *types.DataCaptureConfig
 
@@ -149,6 +158,9 @@ type CreateEndpointConfigInput struct {
 	// [Tagging Amazon Web Services Resources]: https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html
 	Tags []types.Tag
 
+	// The configuration for tracing the inference requests that the endpoint receives.
+	TracingConfig *types.TracingConfig
+
 	// Specifies an Amazon Virtual Private Cloud (VPC) that your SageMaker jobs,
 	// hosted models, and compute resources have access to. You can control access to
 	// and from your resources by configuring a VPC. For more information, see [Give SageMaker Access to Resources in your Amazon VPC].
@@ -169,6 +181,11 @@ func (v *CreateEndpointConfigInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AsyncInferenceConfig != nil {
 		s.WriteStruct(schemas.CreateEndpointConfigInput_AsyncInferenceConfig)
 		v.AsyncInferenceConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CrossRegionTrafficConfig != nil {
+		s.WriteStruct(schemas.CreateEndpointConfigInput_CrossRegionTrafficConfig)
+		v.CrossRegionTrafficConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
 	if v.DataCaptureConfig != nil {
@@ -198,9 +215,20 @@ func (v *CreateEndpointConfigInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.MetricsConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeProductionVariantList(s, schemas.CreateEndpointConfigInput_ProductionVariants, v.ProductionVariants)
-	serializeProductionVariantList(s, schemas.CreateEndpointConfigInput_ShadowProductionVariants, v.ShadowProductionVariants)
-	serializeTagList(s, schemas.CreateEndpointConfigInput_Tags, v.Tags)
+	if v.ProductionVariants != nil {
+		serializeProductionVariantList(s, schemas.CreateEndpointConfigInput_ProductionVariants, v.ProductionVariants)
+	}
+	if v.ShadowProductionVariants != nil {
+		serializeProductionVariantList(s, schemas.CreateEndpointConfigInput_ShadowProductionVariants, v.ShadowProductionVariants)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateEndpointConfigInput_Tags, v.Tags)
+	}
+	if v.TracingConfig != nil {
+		s.WriteStruct(schemas.CreateEndpointConfigInput_TracingConfig)
+		v.TracingConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.VpcConfig != nil {
 		s.WriteStruct(schemas.CreateEndpointConfigInput_VpcConfig)
 		v.VpcConfig.SerializeMembers(s)

@@ -22,6 +22,7 @@
         "api_op_EnableDomainTransferLock.go",
         "api_op_GetContactReachabilityStatus.go",
         "api_op_GetDomainDetail.go",
+        "api_op_GetDomainPrices.go",
         "api_op_GetDomainSuggestions.go",
         "api_op_GetOperationDetail.go",
         "api_op_ListDomains.go",
@@ -34,6 +35,7 @@
         "api_op_RenewDomain.go",
         "api_op_ResendContactReachabilityEmail.go",
         "api_op_ResendOperationAuthorization.go",
+        "api_op_RestoreDomain.go",
         "api_op_RetrieveDomainAuthCode.go",
         "api_op_TransferDomain.go",
         "api_op_TransferDomainToAnotherAwsAccount.go",
@@ -65,7 +67,7 @@
         "types/types.go",
         "validators.go"
     ],
-    "go": "1.24",
+    "go": "1.25",
     "module": "github.com/aws/aws-sdk-go-v2/service/route53domains",
     "unstable": false
 }

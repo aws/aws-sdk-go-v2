@@ -4,3394 +4,2849 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreateEncoderConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "CreateEncoderConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/CreateEncoderConfiguration",
-	Code: 200})
-
-var CreateIngestConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "CreateIngestConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/CreateIngestConfiguration",
-	Code: 200})
-
-var CreateParticipantToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "CreateParticipantToken",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/CreateParticipantToken",
-	Code: 200})
-
-var CreateStage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "CreateStage",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/CreateStage",
-	Code: 200})
-
-var CreateStorageConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "CreateStorageConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/CreateStorageConfiguration",
-	Code: 200})
-
-var DeleteEncoderConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "DeleteEncoderConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/DeleteEncoderConfiguration",
-	Code: 200})
-
-var DeleteIngestConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "DeleteIngestConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/DeleteIngestConfiguration",
-	Code: 200})
-
-var DeletePublicKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "DeletePublicKey",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/DeletePublicKey",
-	Code: 200})
-
-var DeleteStage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "DeleteStage",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/DeleteStage",
-	Code: 200})
-
-var DeleteStorageConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "DeleteStorageConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/DeleteStorageConfiguration",
-	Code: 200})
-
-var DisconnectParticipant = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "DisconnectParticipant",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/DisconnectParticipant",
-	Code: 200})
-
-var GetComposition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "GetComposition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/GetComposition",
-	Code: 200})
-
-var GetEncoderConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "GetEncoderConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/GetEncoderConfiguration",
-	Code: 200})
-
-var GetIngestConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "GetIngestConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/GetIngestConfiguration",
-	Code: 200})
-
-var GetParticipant = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "GetParticipant",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/GetParticipant",
-	Code: 200})
-
-var GetPublicKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "GetPublicKey",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/GetPublicKey",
-	Code: 200})
-
-var GetStage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "GetStage",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/GetStage",
-	Code: 200})
-
-var GetStageSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "GetStageSession",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/GetStageSession",
-	Code: 200})
-
-var GetStorageConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "GetStorageConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/GetStorageConfiguration",
-	Code: 200})
-
-var ImportPublicKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ImportPublicKey",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/ImportPublicKey",
-	Code: 200})
-
-var ListCompositions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListCompositions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/ListCompositions",
-	Code: 200})
-
-var ListEncoderConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListEncoderConfigurations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/ListEncoderConfigurations",
-	Code: 200})
-
-var ListIngestConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListIngestConfigurations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/ListIngestConfigurations",
-	Code: 200})
-
-var ListParticipantEvents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListParticipantEvents",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/ListParticipantEvents",
-	Code: 200})
-
-var ListParticipantReplicas = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListParticipantReplicas",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/ListParticipantReplicas",
-	Code: 200})
-
-var ListParticipants = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListParticipants",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/ListParticipants",
-	Code: 200})
-
-var ListPublicKeys = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListPublicKeys",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/ListPublicKeys",
-	Code: 200})
-
-var ListStages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListStages",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/ListStages",
-	Code: 200})
-
-var ListStageSessions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListStageSessions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/ListStageSessions",
-	Code: 200})
-
-var ListStorageConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListStorageConfigurations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/ListStorageConfigurations",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var StartComposition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "StartComposition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/StartComposition",
-	Code: 200})
-
-var StartParticipantReplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "StartParticipantReplication",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/StartParticipantReplication",
-	Code: 200})
-
-var StopComposition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "StopComposition",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/StopComposition",
-	Code: 200})
-
-var StopParticipantReplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "StopParticipantReplication",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/StopParticipantReplication",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var UpdateIngestConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "UpdateIngestConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/UpdateIngestConfiguration",
-	Code: 200})
-
-var UpdateStage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "UpdateStage",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/UpdateStage",
-	Code: 200})
-
-var _AmazonInteractiveVideoServiceRealTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "AmazonInteractiveVideoServiceRealTime",
-}, smithy.ShapeTypeService, 0)
-
-var AmazonInteractiveVideoServiceRealTime = smithy.NewServiceSchema(_AmazonInteractiveVideoServiceRealTime, "2020-07-14")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 9, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_accessControlAllowOrigin *smithy.Schema
-
-var AccessDeniedException_accessControlExposeHeaders *smithy.Schema
-
-var AccessDeniedException_cacheControl *smithy.Schema
-
-var AccessDeniedException_contentSecurityPolicy *smithy.Schema
-
-var AccessDeniedException_strictTransportSecurity *smithy.Schema
-
-var AccessDeniedException_xContentTypeOptions *smithy.Schema
-
-var AccessDeniedException_xFrameOptions *smithy.Schema
-
-var AccessDeniedException_xAmznErrorType *smithy.Schema
-
-var AccessDeniedException_exceptionMessage *smithy.Schema
-
-var _AttributeKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "AttributeKey",
-}, smithy.ShapeTypeString, 0)
-
-var AutoParticipantRecordingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "AutoParticipantRecordingConfiguration",
-}, smithy.ShapeTypeStructure, 6)
-var AutoParticipantRecordingConfiguration_storageConfigurationArn *smithy.Schema
-
-var AutoParticipantRecordingConfiguration_mediaTypes *smithy.Schema
-
-var AutoParticipantRecordingConfiguration_thumbnailConfiguration *smithy.Schema
-
-var AutoParticipantRecordingConfiguration_recordingReconnectWindowSeconds *smithy.Schema
-
-var AutoParticipantRecordingConfiguration_hlsConfiguration *smithy.Schema
-
-var AutoParticipantRecordingConfiguration_recordParticipantReplicas *smithy.Schema
-
-var _AutoParticipantRecordingStorageConfigurationArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "AutoParticipantRecordingStorageConfigurationArn",
-}, smithy.ShapeTypeString, 0)
-
-var _Bitrate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "Bitrate",
-}, smithy.ShapeTypeInteger, 0)
-
-var _Boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "Boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _ChannelArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ChannelArn",
-}, smithy.ShapeTypeString, 0)
-
-var ChannelDestinationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ChannelDestinationConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var ChannelDestinationConfiguration_channelArn *smithy.Schema
-
-var ChannelDestinationConfiguration_encoderConfigurationArn *smithy.Schema
-
-var Composition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "Composition",
-}, smithy.ShapeTypeStructure, 8)
-var Composition_arn *smithy.Schema
-
-var Composition_stageArn *smithy.Schema
-
-var Composition_state *smithy.Schema
-
-var Composition_layout *smithy.Schema
-
-var Composition_destinations *smithy.Schema
-
-var Composition_tags *smithy.Schema
-
-var Composition_startTime *smithy.Schema
-
-var Composition_endTime *smithy.Schema
-
-var _CompositionArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "CompositionArn",
-}, smithy.ShapeTypeString, 0)
-
-var _CompositionClientToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "CompositionClientToken",
-}, smithy.ShapeTypeString, 0)
-
-var CompositionRecordingHlsConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "CompositionRecordingHlsConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var CompositionRecordingHlsConfiguration_targetSegmentDurationSeconds *smithy.Schema
-
-var _CompositionRecordingTargetSegmentDurationSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "CompositionRecordingTargetSegmentDurationSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var _CompositionState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "CompositionState",
-}, smithy.ShapeTypeString, 0)
-
-var CompositionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "CompositionSummary",
-}, smithy.ShapeTypeStructure, 7)
-var CompositionSummary_arn *smithy.Schema
-
-var CompositionSummary_stageArn *smithy.Schema
-
-var CompositionSummary_destinations *smithy.Schema
-
-var CompositionSummary_state *smithy.Schema
-
-var CompositionSummary_tags *smithy.Schema
-
-var CompositionSummary_startTime *smithy.Schema
-
-var CompositionSummary_endTime *smithy.Schema
-
-var _CompositionSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "CompositionSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _CompositionSummaryList_member *smithy.Schema
-
-var CompositionThumbnailConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "CompositionThumbnailConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var CompositionThumbnailConfiguration_targetIntervalSeconds *smithy.Schema
-
-var CompositionThumbnailConfiguration_storage *smithy.Schema
-
-var _CompositionThumbnailConfigurationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "CompositionThumbnailConfigurationList",
-}, smithy.ShapeTypeList, 1)
-var _CompositionThumbnailConfigurationList_member *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 9, &smithytraits.HTTPError{Code: 409})
-var ConflictException_accessControlAllowOrigin *smithy.Schema
-
-var ConflictException_accessControlExposeHeaders *smithy.Schema
-
-var ConflictException_cacheControl *smithy.Schema
-
-var ConflictException_contentSecurityPolicy *smithy.Schema
-
-var ConflictException_strictTransportSecurity *smithy.Schema
-
-var ConflictException_xContentTypeOptions *smithy.Schema
-
-var ConflictException_xFrameOptions *smithy.Schema
-
-var ConflictException_xAmznErrorType *smithy.Schema
-
-var ConflictException_exceptionMessage *smithy.Schema
-
-var Destination = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "Destination",
-}, smithy.ShapeTypeStructure, 6)
-var Destination_id *smithy.Schema
-
-var Destination_state *smithy.Schema
-
-var Destination_startTime *smithy.Schema
-
-var Destination_endTime *smithy.Schema
-
-var Destination_configuration *smithy.Schema
-
-var Destination_detail *smithy.Schema
-
-var DestinationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "DestinationConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var DestinationConfiguration_name *smithy.Schema
-
-var DestinationConfiguration_channel *smithy.Schema
-
-var DestinationConfiguration_s3 *smithy.Schema
-
-var _DestinationConfigurationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "DestinationConfigurationList",
-}, smithy.ShapeTypeList, 1)
-var _DestinationConfigurationList_member *smithy.Schema
-
-var _DestinationConfigurationName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "DestinationConfigurationName",
-}, smithy.ShapeTypeString, 0)
-
-var DestinationDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "DestinationDetail",
-}, smithy.ShapeTypeStructure, 1)
-var DestinationDetail_s3 *smithy.Schema
-
-var _DestinationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "DestinationList",
-}, smithy.ShapeTypeList, 1)
-var _DestinationList_member *smithy.Schema
-
-var _DestinationState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "DestinationState",
-}, smithy.ShapeTypeString, 0)
-
-var DestinationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "DestinationSummary",
-}, smithy.ShapeTypeStructure, 4)
-var DestinationSummary_id *smithy.Schema
-
-var DestinationSummary_state *smithy.Schema
-
-var DestinationSummary_startTime *smithy.Schema
-
-var DestinationSummary_endTime *smithy.Schema
-
-var _DestinationSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "DestinationSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _DestinationSummaryList_member *smithy.Schema
-
-var _DisconnectParticipantReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "DisconnectParticipantReason",
-}, smithy.ShapeTypeString, 0)
-
-var EncoderConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "EncoderConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var EncoderConfiguration_arn *smithy.Schema
-
-var EncoderConfiguration_name *smithy.Schema
-
-var EncoderConfiguration_video *smithy.Schema
-
-var EncoderConfiguration_tags *smithy.Schema
-
-var _EncoderConfigurationArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "EncoderConfigurationArn",
-}, smithy.ShapeTypeString, 0)
-
-var _EncoderConfigurationArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "EncoderConfigurationArnList",
-}, smithy.ShapeTypeList, 1)
-var _EncoderConfigurationArnList_member *smithy.Schema
-
-var _EncoderConfigurationName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "EncoderConfigurationName",
-}, smithy.ShapeTypeString, 0)
-
-var EncoderConfigurationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "EncoderConfigurationSummary",
-}, smithy.ShapeTypeStructure, 3)
-var EncoderConfigurationSummary_arn *smithy.Schema
-
-var EncoderConfigurationSummary_name *smithy.Schema
-
-var EncoderConfigurationSummary_tags *smithy.Schema
-
-var _EncoderConfigurationSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "EncoderConfigurationSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _EncoderConfigurationSummaryList_member *smithy.Schema
-
-var _errorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "errorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var Event = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "Event",
-}, smithy.ShapeTypeStructure, 10)
-var Event_name *smithy.Schema
-
-var Event_participantId *smithy.Schema
-
-var Event_eventTime *smithy.Schema
-
-var Event_remoteParticipantId *smithy.Schema
-
-var Event_errorCode *smithy.Schema
-
-var Event_destinationStageArn *smithy.Schema
-
-var Event_destinationSessionId *smithy.Schema
-
-var Event_replica *smithy.Schema
-
-var Event_previousToken *smithy.Schema
-
-var Event_newToken *smithy.Schema
-
-var EventErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "EventErrorCode",
-}, smithy.ShapeTypeEnum, 14)
-var EventErrorCode_INSUFFICIENT_CAPABILITIES *smithy.Schema
-
-var EventErrorCode_QUOTA_EXCEEDED *smithy.Schema
-
-var EventErrorCode_PUBLISHER_NOT_FOUND *smithy.Schema
-
-var EventErrorCode_BITRATE_EXCEEDED *smithy.Schema
-
-var EventErrorCode_RESOLUTION_EXCEEDED *smithy.Schema
-
-var EventErrorCode_STREAM_DURATION_EXCEEDED *smithy.Schema
-
-var EventErrorCode_INVALID_AUDIO_CODEC *smithy.Schema
-
-var EventErrorCode_INVALID_VIDEO_CODEC *smithy.Schema
-
-var EventErrorCode_INVALID_PROTOCOL *smithy.Schema
-
-var EventErrorCode_INVALID_STREAM_KEY *smithy.Schema
-
-var EventErrorCode_REUSE_OF_STREAM_KEY *smithy.Schema
-
-var EventErrorCode_B_FRAME_PRESENT *smithy.Schema
-
-var EventErrorCode_INVALID_INPUT *smithy.Schema
-
-var EventErrorCode_INTERNAL_SERVER_EXCEPTION *smithy.Schema
-
-var _EventList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "EventList",
-}, smithy.ShapeTypeList, 1)
-var _EventList_member *smithy.Schema
-
-var _EventName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "EventName",
-}, smithy.ShapeTypeString, 0)
-
-var ExchangedParticipantToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ExchangedParticipantToken",
-}, smithy.ShapeTypeStructure, 4)
-var ExchangedParticipantToken_capabilities *smithy.Schema
-
-var ExchangedParticipantToken_attributes *smithy.Schema
-
-var ExchangedParticipantToken_userId *smithy.Schema
-
-var ExchangedParticipantToken_expirationTime *smithy.Schema
-
-var _Framerate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "Framerate",
-}, smithy.ShapeTypeFloat, 0)
-
-var GridConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "GridConfiguration",
-}, smithy.ShapeTypeStructure, 6)
-var GridConfiguration_featuredParticipantAttribute *smithy.Schema
-
-var GridConfiguration_omitStoppedVideo *smithy.Schema
-
-var GridConfiguration_videoAspectRatio *smithy.Schema
-
-var GridConfiguration_videoFillMode *smithy.Schema
-
-var GridConfiguration_gridGap *smithy.Schema
-
-var GridConfiguration_participantOrderAttribute *smithy.Schema
-
-var _GridGap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "GridGap",
-}, smithy.ShapeTypeInteger, 0)
-
-var _Height = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "Height",
-}, smithy.ShapeTypeInteger, 0)
-
-var IngestConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "IngestConfiguration",
-}, smithy.ShapeTypeStructure, 12)
-var IngestConfiguration_name *smithy.Schema
-
-var IngestConfiguration_arn *smithy.Schema
-
-var IngestConfiguration_ingestProtocol *smithy.Schema
-
-var IngestConfiguration_streamKey *smithy.Schema
-
-var IngestConfiguration_stageArn *smithy.Schema
-
-var IngestConfiguration_participantId *smithy.Schema
-
-var IngestConfiguration_state *smithy.Schema
-
-var IngestConfiguration_userId *smithy.Schema
-
-var IngestConfiguration_redundantIngest *smithy.Schema
-
-var IngestConfiguration_redundantIngestCredentials *smithy.Schema
-
-var IngestConfiguration_attributes *smithy.Schema
-
-var IngestConfiguration_tags *smithy.Schema
-
-var _IngestConfigurationArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "IngestConfigurationArn",
-}, smithy.ShapeTypeString, 0)
-
-var _IngestConfigurationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "IngestConfigurationList",
-}, smithy.ShapeTypeList, 1)
-var _IngestConfigurationList_member *smithy.Schema
-
-var _IngestConfigurationName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "IngestConfigurationName",
-}, smithy.ShapeTypeString, 0)
-
-var _IngestConfigurationStageArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "IngestConfigurationStageArn",
-}, smithy.ShapeTypeString, 0)
-
-var _IngestConfigurationState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "IngestConfigurationState",
-}, smithy.ShapeTypeString, 0)
-
-var IngestConfigurationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "IngestConfigurationSummary",
-}, smithy.ShapeTypeStructure, 8)
-var IngestConfigurationSummary_name *smithy.Schema
-
-var IngestConfigurationSummary_arn *smithy.Schema
-
-var IngestConfigurationSummary_ingestProtocol *smithy.Schema
-
-var IngestConfigurationSummary_stageArn *smithy.Schema
-
-var IngestConfigurationSummary_participantId *smithy.Schema
-
-var IngestConfigurationSummary_state *smithy.Schema
-
-var IngestConfigurationSummary_userId *smithy.Schema
-
-var IngestConfigurationSummary_redundantIngest *smithy.Schema
-
-var IngestProtocol = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "IngestProtocol",
-}, smithy.ShapeTypeEnum, 2)
-var IngestProtocol_RTMP *smithy.Schema
-
-var IngestProtocol_RTMPS *smithy.Schema
-
-var _InsecureIngest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "InsecureIngest",
-}, smithy.ShapeTypeBoolean, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 9, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_accessControlAllowOrigin *smithy.Schema
-
-var InternalServerException_accessControlExposeHeaders *smithy.Schema
-
-var InternalServerException_cacheControl *smithy.Schema
-
-var InternalServerException_contentSecurityPolicy *smithy.Schema
-
-var InternalServerException_strictTransportSecurity *smithy.Schema
-
-var InternalServerException_xContentTypeOptions *smithy.Schema
-
-var InternalServerException_xFrameOptions *smithy.Schema
-
-var InternalServerException_xAmznErrorType *smithy.Schema
-
-var InternalServerException_exceptionMessage *smithy.Schema
-
-var LayoutConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "LayoutConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var LayoutConfiguration_grid *smithy.Schema
-
-var LayoutConfiguration_pip *smithy.Schema
-
-var _MaxCompositionResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "MaxCompositionResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxEncoderConfigurationResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "MaxEncoderConfigurationResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxIngestConfigurationResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "MaxIngestConfigurationResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxParticipantEventResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "MaxParticipantEventResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxParticipantReplicaResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "MaxParticipantReplicaResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxParticipantResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "MaxParticipantResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxPublicKeyResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "MaxPublicKeyResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxStageResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "MaxStageResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxStageSessionResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "MaxStageSessionResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxStorageConfigurationResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "MaxStorageConfigurationResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _OmitStoppedVideo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "OmitStoppedVideo",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _PaginationToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "PaginationToken",
-}, smithy.ShapeTypeString, 0)
-
-var Participant = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "Participant",
-}, smithy.ShapeTypeStructure, 22)
-var Participant_participantId *smithy.Schema
-
-var Participant_userId *smithy.Schema
-
-var Participant_state *smithy.Schema
-
-var Participant_firstJoinTime *smithy.Schema
-
-var Participant_attributes *smithy.Schema
-
-var Participant_published *smithy.Schema
-
-var Participant_ispName *smithy.Schema
-
-var Participant_osName *smithy.Schema
-
-var Participant_osVersion *smithy.Schema
-
-var Participant_browserName *smithy.Schema
-
-var Participant_browserVersion *smithy.Schema
-
-var Participant_sdkVersion *smithy.Schema
-
-var Participant_recordingS3BucketName *smithy.Schema
-
-var Participant_recordingS3Prefix *smithy.Schema
-
-var Participant_recordingState *smithy.Schema
-
-var Participant_protocol *smithy.Schema
-
-var Participant_replicationType *smithy.Schema
-
-var Participant_replicationState *smithy.Schema
-
-var Participant_sourceStageArn *smithy.Schema
-
-var Participant_sourceSessionId *smithy.Schema
-
-var Participant_redundantIngest *smithy.Schema
-
-var Participant_ingestConfigurationArn *smithy.Schema
-
-var _ParticipantAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ParticipantAttributes",
-}, smithy.ShapeTypeMap, 2)
-var _ParticipantAttributes_key *smithy.Schema
-
-var _ParticipantAttributes_value *smithy.Schema
-
-var _ParticipantClientAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ParticipantClientAttribute",
-}, smithy.ShapeTypeString, 0)
-
-var _ParticipantId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ParticipantId",
-}, smithy.ShapeTypeString, 0)
-
-var _ParticipantList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ParticipantList",
-}, smithy.ShapeTypeList, 1)
-var _ParticipantList_member *smithy.Schema
-
-var ParticipantProtocol = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ParticipantProtocol",
-}, smithy.ShapeTypeEnum, 4)
-var ParticipantProtocol_UNKNOWN *smithy.Schema
-
-var ParticipantProtocol_WHIP *smithy.Schema
-
-var ParticipantProtocol_RTMP *smithy.Schema
-
-var ParticipantProtocol_RTMPS *smithy.Schema
-
-var _ParticipantRecordingFilterByRecordingState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ParticipantRecordingFilterByRecordingState",
-}, smithy.ShapeTypeString, 0)
-
-var ParticipantRecordingHlsConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ParticipantRecordingHlsConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var ParticipantRecordingHlsConfiguration_targetSegmentDurationSeconds *smithy.Schema
-
-var ParticipantRecordingMediaType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ParticipantRecordingMediaType",
-}, smithy.ShapeTypeEnum, 3)
-var ParticipantRecordingMediaType_AUDIO_VIDEO *smithy.Schema
-
-var ParticipantRecordingMediaType_AUDIO_ONLY *smithy.Schema
-
-var ParticipantRecordingMediaType_NONE *smithy.Schema
-
-var _ParticipantRecordingMediaTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ParticipantRecordingMediaTypeList",
-}, smithy.ShapeTypeList, 1)
-var _ParticipantRecordingMediaTypeList_member *smithy.Schema
-
-var _ParticipantRecordingReconnectWindowSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ParticipantRecordingReconnectWindowSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ParticipantRecordingS3BucketName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ParticipantRecordingS3BucketName",
-}, smithy.ShapeTypeString, 0)
-
-var _ParticipantRecordingS3Prefix = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ParticipantRecordingS3Prefix",
-}, smithy.ShapeTypeString, 0)
-
-var _ParticipantRecordingState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ParticipantRecordingState",
-}, smithy.ShapeTypeString, 0)
-
-var _ParticipantRecordingTargetSegmentDurationSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ParticipantRecordingTargetSegmentDurationSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var ParticipantReplica = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ParticipantReplica",
-}, smithy.ShapeTypeStructure, 6)
-var ParticipantReplica_sourceStageArn *smithy.Schema
-
-var ParticipantReplica_participantId *smithy.Schema
-
-var ParticipantReplica_sourceSessionId *smithy.Schema
-
-var ParticipantReplica_destinationStageArn *smithy.Schema
-
-var ParticipantReplica_destinationSessionId *smithy.Schema
-
-var ParticipantReplica_replicationState *smithy.Schema
-
-var _ParticipantReplicaList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ParticipantReplicaList",
-}, smithy.ShapeTypeList, 1)
-var _ParticipantReplicaList_member *smithy.Schema
-
-var _ParticipantState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ParticipantState",
-}, smithy.ShapeTypeString, 0)
-
-var ParticipantSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ParticipantSummary",
-}, smithy.ShapeTypeStructure, 12)
-var ParticipantSummary_participantId *smithy.Schema
-
-var ParticipantSummary_userId *smithy.Schema
-
-var ParticipantSummary_state *smithy.Schema
-
-var ParticipantSummary_firstJoinTime *smithy.Schema
-
-var ParticipantSummary_published *smithy.Schema
-
-var ParticipantSummary_recordingState *smithy.Schema
-
-var ParticipantSummary_replicationType *smithy.Schema
-
-var ParticipantSummary_replicationState *smithy.Schema
-
-var ParticipantSummary_sourceStageArn *smithy.Schema
-
-var ParticipantSummary_sourceSessionId *smithy.Schema
-
-var ParticipantSummary_redundantIngest *smithy.Schema
-
-var ParticipantSummary_ingestConfigurationArn *smithy.Schema
-
-var ParticipantThumbnailConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ParticipantThumbnailConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var ParticipantThumbnailConfiguration_targetIntervalSeconds *smithy.Schema
-
-var ParticipantThumbnailConfiguration_storage *smithy.Schema
-
-var ParticipantThumbnailConfiguration_recordingMode *smithy.Schema
-
-var ParticipantToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ParticipantToken",
-}, smithy.ShapeTypeStructure, 7)
-var ParticipantToken_participantId *smithy.Schema
-
-var ParticipantToken_token *smithy.Schema
-
-var ParticipantToken_userId *smithy.Schema
-
-var ParticipantToken_attributes *smithy.Schema
-
-var ParticipantToken_duration *smithy.Schema
-
-var ParticipantToken_capabilities *smithy.Schema
-
-var ParticipantToken_expirationTime *smithy.Schema
-
-var _ParticipantTokenAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ParticipantTokenAttributes",
-}, smithy.ShapeTypeMap, 2)
-var _ParticipantTokenAttributes_key *smithy.Schema
-
-var _ParticipantTokenAttributes_value *smithy.Schema
-
-var _ParticipantTokenCapabilities = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ParticipantTokenCapabilities",
-}, smithy.ShapeTypeList, 1)
-var _ParticipantTokenCapabilities_member *smithy.Schema
-
-var _ParticipantTokenCapability = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ParticipantTokenCapability",
-}, smithy.ShapeTypeString, 0)
-
-var ParticipantTokenConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ParticipantTokenConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var ParticipantTokenConfiguration_duration *smithy.Schema
-
-var ParticipantTokenConfiguration_userId *smithy.Schema
-
-var ParticipantTokenConfiguration_attributes *smithy.Schema
-
-var ParticipantTokenConfiguration_capabilities *smithy.Schema
-
-var _ParticipantTokenConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ParticipantTokenConfigurations",
-}, smithy.ShapeTypeList, 1)
-var _ParticipantTokenConfigurations_member *smithy.Schema
-
-var _ParticipantTokenDurationMinutes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ParticipantTokenDurationMinutes",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ParticipantTokenExpirationTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ParticipantTokenExpirationTime",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var _ParticipantTokenId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ParticipantTokenId",
-}, smithy.ShapeTypeString, 0)
-
-var _ParticipantTokenList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ParticipantTokenList",
-}, smithy.ShapeTypeList, 1)
-var _ParticipantTokenList_member *smithy.Schema
-
-var _ParticipantTokenString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ParticipantTokenString",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _ParticipantTokenUserId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ParticipantTokenUserId",
-}, smithy.ShapeTypeString, 0)
-
-var PendingVerification = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "PendingVerification",
-}, smithy.ShapeTypeStructure, 9, &smithytraits.HTTPError{Code: 403})
-var PendingVerification_accessControlAllowOrigin *smithy.Schema
-
-var PendingVerification_accessControlExposeHeaders *smithy.Schema
-
-var PendingVerification_cacheControl *smithy.Schema
-
-var PendingVerification_contentSecurityPolicy *smithy.Schema
-
-var PendingVerification_strictTransportSecurity *smithy.Schema
-
-var PendingVerification_xContentTypeOptions *smithy.Schema
-
-var PendingVerification_xFrameOptions *smithy.Schema
-
-var PendingVerification_xAmznErrorType *smithy.Schema
-
-var PendingVerification_exceptionMessage *smithy.Schema
-
-var PipBehavior = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "PipBehavior",
-}, smithy.ShapeTypeEnum, 2)
-var PipBehavior_STATIC *smithy.Schema
-
-var PipBehavior_DYNAMIC *smithy.Schema
-
-var PipConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "PipConfiguration",
-}, smithy.ShapeTypeStructure, 11)
-var PipConfiguration_featuredParticipantAttribute *smithy.Schema
-
-var PipConfiguration_omitStoppedVideo *smithy.Schema
-
-var PipConfiguration_videoFillMode *smithy.Schema
-
-var PipConfiguration_gridGap *smithy.Schema
-
-var PipConfiguration_pipParticipantAttribute *smithy.Schema
-
-var PipConfiguration_pipBehavior *smithy.Schema
-
-var PipConfiguration_pipOffset *smithy.Schema
-
-var PipConfiguration_pipPosition *smithy.Schema
-
-var PipConfiguration_pipWidth *smithy.Schema
-
-var PipConfiguration_pipHeight *smithy.Schema
-
-var PipConfiguration_participantOrderAttribute *smithy.Schema
-
-var _PipHeight = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "PipHeight",
-}, smithy.ShapeTypeInteger, 0)
-
-var _PipOffset = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "PipOffset",
-}, smithy.ShapeTypeInteger, 0)
-
-var PipPosition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "PipPosition",
-}, smithy.ShapeTypeEnum, 4)
-var PipPosition_TOP_LEFT *smithy.Schema
-
-var PipPosition_TOP_RIGHT *smithy.Schema
-
-var PipPosition_BOTTOM_LEFT *smithy.Schema
-
-var PipPosition_BOTTOM_RIGHT *smithy.Schema
-
-var _PipWidth = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "PipWidth",
-}, smithy.ShapeTypeInteger, 0)
-
-var PublicKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "PublicKey",
-}, smithy.ShapeTypeStructure, 5)
-var PublicKey_arn *smithy.Schema
-
-var PublicKey_name *smithy.Schema
-
-var PublicKey_publicKeyMaterial *smithy.Schema
-
-var PublicKey_fingerprint *smithy.Schema
-
-var PublicKey_tags *smithy.Schema
-
-var _PublicKeyArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "PublicKeyArn",
-}, smithy.ShapeTypeString, 0)
-
-var _PublicKeyFingerprint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "PublicKeyFingerprint",
-}, smithy.ShapeTypeString, 0)
-
-var _PublicKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "PublicKeyList",
-}, smithy.ShapeTypeList, 1)
-var _PublicKeyList_member *smithy.Schema
-
-var _PublicKeyMaterial = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "PublicKeyMaterial",
-}, smithy.ShapeTypeString, 0)
-
-var _PublicKeyName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "PublicKeyName",
-}, smithy.ShapeTypeString, 0)
-
-var PublicKeySummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "PublicKeySummary",
-}, smithy.ShapeTypeStructure, 3)
-var PublicKeySummary_arn *smithy.Schema
-
-var PublicKeySummary_name *smithy.Schema
-
-var PublicKeySummary_tags *smithy.Schema
-
-var _Published = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "Published",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _ReconnectWindowSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ReconnectWindowSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var RecordingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "RecordingConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var RecordingConfiguration_hlsConfiguration *smithy.Schema
-
-var RecordingConfiguration_format *smithy.Schema
-
-var _RecordingConfigurationFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "RecordingConfigurationFormat",
-}, smithy.ShapeTypeString, 0)
-
-var _RecordParticipantReplicas = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "RecordParticipantReplicas",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _RedundantIngest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "RedundantIngest",
-}, smithy.ShapeTypeBoolean, 0)
-
-var RedundantIngestCredential = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "RedundantIngestCredential",
-}, smithy.ShapeTypeStructure, 2)
-var RedundantIngestCredential_participantId *smithy.Schema
-
-var RedundantIngestCredential_streamKey *smithy.Schema
-
-var _RedundantIngestCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "RedundantIngestCredentials",
-}, smithy.ShapeTypeList, 1)
-var _RedundantIngestCredentials_member *smithy.Schema
-
-var _Replica = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "Replica",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _ReplicationState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ReplicationState",
-}, smithy.ShapeTypeString, 0)
-
-var _ReplicationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ReplicationType",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ResourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 9, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_accessControlAllowOrigin *smithy.Schema
-
-var ResourceNotFoundException_accessControlExposeHeaders *smithy.Schema
-
-var ResourceNotFoundException_cacheControl *smithy.Schema
-
-var ResourceNotFoundException_contentSecurityPolicy *smithy.Schema
-
-var ResourceNotFoundException_strictTransportSecurity *smithy.Schema
-
-var ResourceNotFoundException_xContentTypeOptions *smithy.Schema
-
-var ResourceNotFoundException_xFrameOptions *smithy.Schema
-
-var ResourceNotFoundException_xAmznErrorType *smithy.Schema
-
-var ResourceNotFoundException_exceptionMessage *smithy.Schema
-
-var _S3BucketName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "S3BucketName",
-}, smithy.ShapeTypeString, 0)
-
-var S3DestinationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "S3DestinationConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var S3DestinationConfiguration_storageConfigurationArn *smithy.Schema
-
-var S3DestinationConfiguration_encoderConfigurationArns *smithy.Schema
-
-var S3DestinationConfiguration_recordingConfiguration *smithy.Schema
-
-var S3DestinationConfiguration_thumbnailConfigurations *smithy.Schema
-
-var S3Detail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "S3Detail",
-}, smithy.ShapeTypeStructure, 1)
-var S3Detail_recordingPrefix *smithy.Schema
-
-var S3StorageConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "S3StorageConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var S3StorageConfiguration_bucketName *smithy.Schema
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 9, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_accessControlAllowOrigin *smithy.Schema
-
-var ServiceQuotaExceededException_accessControlExposeHeaders *smithy.Schema
-
-var ServiceQuotaExceededException_cacheControl *smithy.Schema
-
-var ServiceQuotaExceededException_contentSecurityPolicy *smithy.Schema
-
-var ServiceQuotaExceededException_strictTransportSecurity *smithy.Schema
-
-var ServiceQuotaExceededException_xContentTypeOptions *smithy.Schema
-
-var ServiceQuotaExceededException_xFrameOptions *smithy.Schema
-
-var ServiceQuotaExceededException_xAmznErrorType *smithy.Schema
-
-var ServiceQuotaExceededException_exceptionMessage *smithy.Schema
-
-var Stage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "Stage",
-}, smithy.ShapeTypeStructure, 6)
-var Stage_arn *smithy.Schema
-
-var Stage_name *smithy.Schema
-
-var Stage_activeSessionId *smithy.Schema
-
-var Stage_tags *smithy.Schema
-
-var Stage_autoParticipantRecordingConfiguration *smithy.Schema
-
-var Stage_endpoints *smithy.Schema
-
-var _StageArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "StageArn",
-}, smithy.ShapeTypeString, 0)
-
-var _StageEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "StageEndpoint",
-}, smithy.ShapeTypeString, 0)
-
-var StageEndpoints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "StageEndpoints",
-}, smithy.ShapeTypeStructure, 4)
-var StageEndpoints_events *smithy.Schema
-
-var StageEndpoints_whip *smithy.Schema
-
-var StageEndpoints_rtmp *smithy.Schema
-
-var StageEndpoints_rtmps *smithy.Schema
-
-var _StageName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "StageName",
-}, smithy.ShapeTypeString, 0)
-
-var StageSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "StageSession",
-}, smithy.ShapeTypeStructure, 3)
-var StageSession_sessionId *smithy.Schema
-
-var StageSession_startTime *smithy.Schema
-
-var StageSession_endTime *smithy.Schema
-
-var _StageSessionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "StageSessionId",
-}, smithy.ShapeTypeString, 0)
-
-var _StageSessionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "StageSessionList",
-}, smithy.ShapeTypeList, 1)
-var _StageSessionList_member *smithy.Schema
-
-var StageSessionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "StageSessionSummary",
-}, smithy.ShapeTypeStructure, 3)
-var StageSessionSummary_sessionId *smithy.Schema
-
-var StageSessionSummary_startTime *smithy.Schema
-
-var StageSessionSummary_endTime *smithy.Schema
-
-var StageSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "StageSummary",
-}, smithy.ShapeTypeStructure, 4)
-var StageSummary_arn *smithy.Schema
-
-var StageSummary_name *smithy.Schema
-
-var StageSummary_activeSessionId *smithy.Schema
-
-var StageSummary_tags *smithy.Schema
-
-var _StageSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "StageSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _StageSummaryList_member *smithy.Schema
-
-var StorageConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "StorageConfiguration",
-}, smithy.ShapeTypeStructure, 4)
-var StorageConfiguration_arn *smithy.Schema
-
-var StorageConfiguration_name *smithy.Schema
-
-var StorageConfiguration_s3 *smithy.Schema
-
-var StorageConfiguration_tags *smithy.Schema
-
-var _StorageConfigurationArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "StorageConfigurationArn",
-}, smithy.ShapeTypeString, 0)
-
-var _StorageConfigurationName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "StorageConfigurationName",
-}, smithy.ShapeTypeString, 0)
-
-var StorageConfigurationSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "StorageConfigurationSummary",
-}, smithy.ShapeTypeStructure, 4)
-var StorageConfigurationSummary_arn *smithy.Schema
-
-var StorageConfigurationSummary_name *smithy.Schema
-
-var StorageConfigurationSummary_s3 *smithy.Schema
-
-var StorageConfigurationSummary_tags *smithy.Schema
-
-var _StorageConfigurationSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "StorageConfigurationSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _StorageConfigurationSummaryList_member *smithy.Schema
-
-var _StreamKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "StreamKey",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _Tags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "Tags",
-}, smithy.ShapeTypeMap, 2)
-var _Tags_key *smithy.Schema
-
-var _Tags_value *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var _ThumbnailIntervalSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ThumbnailIntervalSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var ThumbnailRecordingMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ThumbnailRecordingMode",
-}, smithy.ShapeTypeEnum, 2)
-var ThumbnailRecordingMode_INTERVAL *smithy.Schema
-
-var ThumbnailRecordingMode_DISABLED *smithy.Schema
-
-var ThumbnailStorageType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ThumbnailStorageType",
-}, smithy.ShapeTypeEnum, 2)
-var ThumbnailStorageType_SEQUENTIAL *smithy.Schema
-
-var ThumbnailStorageType_LATEST *smithy.Schema
-
-var _ThumbnailStorageTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ThumbnailStorageTypeList",
-}, smithy.ShapeTypeList, 1)
-var _ThumbnailStorageTypeList_member *smithy.Schema
-
-var _Time = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "Time",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var _UserId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "UserId",
-}, smithy.ShapeTypeString, 0)
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 9, &smithytraits.HTTPError{Code: 400})
-var ValidationException_accessControlAllowOrigin *smithy.Schema
-
-var ValidationException_accessControlExposeHeaders *smithy.Schema
-
-var ValidationException_cacheControl *smithy.Schema
-
-var ValidationException_contentSecurityPolicy *smithy.Schema
-
-var ValidationException_strictTransportSecurity *smithy.Schema
-
-var ValidationException_xContentTypeOptions *smithy.Schema
-
-var ValidationException_xFrameOptions *smithy.Schema
-
-var ValidationException_xAmznErrorType *smithy.Schema
-
-var ValidationException_exceptionMessage *smithy.Schema
-
-var Video = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "Video",
-}, smithy.ShapeTypeStructure, 4)
-var Video_width *smithy.Schema
-
-var Video_height *smithy.Schema
-
-var Video_framerate *smithy.Schema
-
-var Video_bitrate *smithy.Schema
-
-var VideoAspectRatio = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "VideoAspectRatio",
-}, smithy.ShapeTypeEnum, 4)
-var VideoAspectRatio_AUTO *smithy.Schema
-
-var VideoAspectRatio_VIDEO *smithy.Schema
-
-var VideoAspectRatio_SQUARE *smithy.Schema
-
-var VideoAspectRatio_PORTRAIT *smithy.Schema
-
-var VideoFillMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "VideoFillMode",
-}, smithy.ShapeTypeEnum, 3)
-var VideoFillMode_FILL *smithy.Schema
-
-var VideoFillMode_COVER *smithy.Schema
-
-var VideoFillMode_CONTAIN *smithy.Schema
-
-var _Width = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "Width",
-}, smithy.ShapeTypeInteger, 0)
-
-var CreateEncoderConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "CreateEncoderConfigurationRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateEncoderConfigurationRequest_name *smithy.Schema
-
-var CreateEncoderConfigurationRequest_video *smithy.Schema
-
-var CreateEncoderConfigurationRequest_tags *smithy.Schema
-
-var CreateEncoderConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "CreateEncoderConfigurationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateEncoderConfigurationResponse_encoderConfiguration *smithy.Schema
-
-var CreateIngestConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "CreateIngestConfigurationRequest",
-}, smithy.ShapeTypeStructure, 8)
-var CreateIngestConfigurationRequest_name *smithy.Schema
-
-var CreateIngestConfigurationRequest_stageArn *smithy.Schema
-
-var CreateIngestConfigurationRequest_userId *smithy.Schema
-
-var CreateIngestConfigurationRequest_attributes *smithy.Schema
-
-var CreateIngestConfigurationRequest_ingestProtocol *smithy.Schema
-
-var CreateIngestConfigurationRequest_insecureIngest *smithy.Schema
-
-var CreateIngestConfigurationRequest_redundantIngest *smithy.Schema
-
-var CreateIngestConfigurationRequest_tags *smithy.Schema
-
-var CreateIngestConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "CreateIngestConfigurationResponse",
-}, smithy.ShapeTypeStructure, 8)
-var CreateIngestConfigurationResponse_accessControlAllowOrigin *smithy.Schema
-
-var CreateIngestConfigurationResponse_accessControlExposeHeaders *smithy.Schema
-
-var CreateIngestConfigurationResponse_cacheControl *smithy.Schema
-
-var CreateIngestConfigurationResponse_contentSecurityPolicy *smithy.Schema
-
-var CreateIngestConfigurationResponse_strictTransportSecurity *smithy.Schema
-
-var CreateIngestConfigurationResponse_xContentTypeOptions *smithy.Schema
-
-var CreateIngestConfigurationResponse_xFrameOptions *smithy.Schema
-
-var CreateIngestConfigurationResponse_ingestConfiguration *smithy.Schema
-
-var CreateParticipantTokenRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "CreateParticipantTokenRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateParticipantTokenRequest_stageArn *smithy.Schema
-
-var CreateParticipantTokenRequest_duration *smithy.Schema
-
-var CreateParticipantTokenRequest_userId *smithy.Schema
-
-var CreateParticipantTokenRequest_attributes *smithy.Schema
-
-var CreateParticipantTokenRequest_capabilities *smithy.Schema
-
-var CreateParticipantTokenResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "CreateParticipantTokenResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateParticipantTokenResponse_participantToken *smithy.Schema
-
-var CreateStageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "CreateStageRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateStageRequest_name *smithy.Schema
-
-var CreateStageRequest_participantTokenConfigurations *smithy.Schema
-
-var CreateStageRequest_tags *smithy.Schema
-
-var CreateStageRequest_autoParticipantRecordingConfiguration *smithy.Schema
-
-var CreateStageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "CreateStageResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateStageResponse_stage *smithy.Schema
-
-var CreateStageResponse_participantTokens *smithy.Schema
-
-var CreateStorageConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "CreateStorageConfigurationRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateStorageConfigurationRequest_name *smithy.Schema
-
-var CreateStorageConfigurationRequest_s3 *smithy.Schema
-
-var CreateStorageConfigurationRequest_tags *smithy.Schema
-
-var CreateStorageConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "CreateStorageConfigurationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateStorageConfigurationResponse_storageConfiguration *smithy.Schema
-
-var DeleteEncoderConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "DeleteEncoderConfigurationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteEncoderConfigurationRequest_arn *smithy.Schema
-
-var DeleteEncoderConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "DeleteEncoderConfigurationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteIngestConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "DeleteIngestConfigurationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteIngestConfigurationRequest_arn *smithy.Schema
-
-var DeleteIngestConfigurationRequest_force *smithy.Schema
-
-var DeleteIngestConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "DeleteIngestConfigurationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeletePublicKeyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "DeletePublicKeyRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeletePublicKeyRequest_arn *smithy.Schema
-
-var DeletePublicKeyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "DeletePublicKeyResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteStageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "DeleteStageRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteStageRequest_arn *smithy.Schema
-
-var DeleteStageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "DeleteStageResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteStorageConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "DeleteStorageConfigurationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteStorageConfigurationRequest_arn *smithy.Schema
-
-var DeleteStorageConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "DeleteStorageConfigurationResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DisconnectParticipantRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "DisconnectParticipantRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DisconnectParticipantRequest_stageArn *smithy.Schema
-
-var DisconnectParticipantRequest_participantId *smithy.Schema
-
-var DisconnectParticipantRequest_reason *smithy.Schema
-
-var DisconnectParticipantResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "DisconnectParticipantResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetCompositionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "GetCompositionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetCompositionRequest_arn *smithy.Schema
-
-var GetCompositionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "GetCompositionResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetCompositionResponse_composition *smithy.Schema
-
-var GetEncoderConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "GetEncoderConfigurationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetEncoderConfigurationRequest_arn *smithy.Schema
-
-var GetEncoderConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "GetEncoderConfigurationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetEncoderConfigurationResponse_encoderConfiguration *smithy.Schema
-
-var GetIngestConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "GetIngestConfigurationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetIngestConfigurationRequest_arn *smithy.Schema
-
-var GetIngestConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "GetIngestConfigurationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetIngestConfigurationResponse_ingestConfiguration *smithy.Schema
-
-var GetParticipantRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "GetParticipantRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetParticipantRequest_stageArn *smithy.Schema
-
-var GetParticipantRequest_sessionId *smithy.Schema
-
-var GetParticipantRequest_participantId *smithy.Schema
-
-var GetParticipantResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "GetParticipantResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetParticipantResponse_participant *smithy.Schema
-
-var GetPublicKeyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "GetPublicKeyRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetPublicKeyRequest_arn *smithy.Schema
-
-var GetPublicKeyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "GetPublicKeyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetPublicKeyResponse_publicKey *smithy.Schema
-
-var GetStageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "GetStageRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetStageRequest_arn *smithy.Schema
-
-var GetStageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "GetStageResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetStageResponse_stage *smithy.Schema
-
-var GetStageSessionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "GetStageSessionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetStageSessionRequest_stageArn *smithy.Schema
-
-var GetStageSessionRequest_sessionId *smithy.Schema
-
-var GetStageSessionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "GetStageSessionResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetStageSessionResponse_stageSession *smithy.Schema
-
-var GetStorageConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "GetStorageConfigurationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetStorageConfigurationRequest_arn *smithy.Schema
-
-var GetStorageConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "GetStorageConfigurationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetStorageConfigurationResponse_storageConfiguration *smithy.Schema
-
-var ImportPublicKeyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ImportPublicKeyRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ImportPublicKeyRequest_publicKeyMaterial *smithy.Schema
-
-var ImportPublicKeyRequest_name *smithy.Schema
-
-var ImportPublicKeyRequest_tags *smithy.Schema
-
-var ImportPublicKeyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ImportPublicKeyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ImportPublicKeyResponse_publicKey *smithy.Schema
-
-var ListCompositionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListCompositionsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListCompositionsRequest_filterByStageArn *smithy.Schema
-
-var ListCompositionsRequest_filterByEncoderConfigurationArn *smithy.Schema
-
-var ListCompositionsRequest_nextToken *smithy.Schema
-
-var ListCompositionsRequest_maxResults *smithy.Schema
-
-var ListCompositionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListCompositionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListCompositionsResponse_compositions *smithy.Schema
-
-var ListCompositionsResponse_nextToken *smithy.Schema
-
-var ListEncoderConfigurationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListEncoderConfigurationsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListEncoderConfigurationsRequest_nextToken *smithy.Schema
-
-var ListEncoderConfigurationsRequest_maxResults *smithy.Schema
-
-var ListEncoderConfigurationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListEncoderConfigurationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListEncoderConfigurationsResponse_encoderConfigurations *smithy.Schema
-
-var ListEncoderConfigurationsResponse_nextToken *smithy.Schema
-
-var ListIngestConfigurationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListIngestConfigurationsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListIngestConfigurationsRequest_filterByStageArn *smithy.Schema
-
-var ListIngestConfigurationsRequest_filterByState *smithy.Schema
-
-var ListIngestConfigurationsRequest_nextToken *smithy.Schema
-
-var ListIngestConfigurationsRequest_maxResults *smithy.Schema
-
-var ListIngestConfigurationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListIngestConfigurationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListIngestConfigurationsResponse_ingestConfigurations *smithy.Schema
-
-var ListIngestConfigurationsResponse_nextToken *smithy.Schema
-
-var ListParticipantEventsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListParticipantEventsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListParticipantEventsRequest_stageArn *smithy.Schema
-
-var ListParticipantEventsRequest_sessionId *smithy.Schema
-
-var ListParticipantEventsRequest_participantId *smithy.Schema
-
-var ListParticipantEventsRequest_nextToken *smithy.Schema
-
-var ListParticipantEventsRequest_maxResults *smithy.Schema
-
-var ListParticipantEventsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListParticipantEventsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListParticipantEventsResponse_events *smithy.Schema
-
-var ListParticipantEventsResponse_nextToken *smithy.Schema
-
-var ListParticipantReplicasRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListParticipantReplicasRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListParticipantReplicasRequest_sourceStageArn *smithy.Schema
-
-var ListParticipantReplicasRequest_participantId *smithy.Schema
-
-var ListParticipantReplicasRequest_nextToken *smithy.Schema
-
-var ListParticipantReplicasRequest_maxResults *smithy.Schema
-
-var ListParticipantReplicasResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListParticipantReplicasResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListParticipantReplicasResponse_replicas *smithy.Schema
-
-var ListParticipantReplicasResponse_nextToken *smithy.Schema
-
-var ListParticipantsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListParticipantsRequest",
-}, smithy.ShapeTypeStructure, 8)
-var ListParticipantsRequest_stageArn *smithy.Schema
-
-var ListParticipantsRequest_sessionId *smithy.Schema
-
-var ListParticipantsRequest_filterByUserId *smithy.Schema
-
-var ListParticipantsRequest_filterByPublished *smithy.Schema
-
-var ListParticipantsRequest_filterByState *smithy.Schema
-
-var ListParticipantsRequest_nextToken *smithy.Schema
-
-var ListParticipantsRequest_maxResults *smithy.Schema
-
-var ListParticipantsRequest_filterByRecordingState *smithy.Schema
-
-var ListParticipantsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListParticipantsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListParticipantsResponse_participants *smithy.Schema
-
-var ListParticipantsResponse_nextToken *smithy.Schema
-
-var ListPublicKeysRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListPublicKeysRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListPublicKeysRequest_nextToken *smithy.Schema
-
-var ListPublicKeysRequest_maxResults *smithy.Schema
-
-var ListPublicKeysResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListPublicKeysResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListPublicKeysResponse_publicKeys *smithy.Schema
-
-var ListPublicKeysResponse_nextToken *smithy.Schema
-
-var ListStageSessionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListStageSessionsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListStageSessionsRequest_stageArn *smithy.Schema
-
-var ListStageSessionsRequest_nextToken *smithy.Schema
-
-var ListStageSessionsRequest_maxResults *smithy.Schema
-
-var ListStageSessionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListStageSessionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListStageSessionsResponse_stageSessions *smithy.Schema
-
-var ListStageSessionsResponse_nextToken *smithy.Schema
-
-var ListStagesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListStagesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListStagesRequest_nextToken *smithy.Schema
-
-var ListStagesRequest_maxResults *smithy.Schema
-
-var ListStagesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListStagesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListStagesResponse_stages *smithy.Schema
-
-var ListStagesResponse_nextToken *smithy.Schema
-
-var ListStorageConfigurationsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListStorageConfigurationsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListStorageConfigurationsRequest_nextToken *smithy.Schema
-
-var ListStorageConfigurationsRequest_maxResults *smithy.Schema
-
-var ListStorageConfigurationsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListStorageConfigurationsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListStorageConfigurationsResponse_storageConfigurations *smithy.Schema
-
-var ListStorageConfigurationsResponse_nextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_resourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_tags *smithy.Schema
-
-var StartCompositionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "StartCompositionRequest",
-}, smithy.ShapeTypeStructure, 5)
-var StartCompositionRequest_stageArn *smithy.Schema
-
-var StartCompositionRequest_idempotencyToken *smithy.Schema
-
-var StartCompositionRequest_layout *smithy.Schema
-
-var StartCompositionRequest_destinations *smithy.Schema
-
-var StartCompositionRequest_tags *smithy.Schema
-
-var StartCompositionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "StartCompositionResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartCompositionResponse_composition *smithy.Schema
-
-var StartParticipantReplicationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "StartParticipantReplicationRequest",
-}, smithy.ShapeTypeStructure, 5)
-var StartParticipantReplicationRequest_sourceStageArn *smithy.Schema
-
-var StartParticipantReplicationRequest_destinationStageArn *smithy.Schema
-
-var StartParticipantReplicationRequest_participantId *smithy.Schema
-
-var StartParticipantReplicationRequest_reconnectWindowSeconds *smithy.Schema
-
-var StartParticipantReplicationRequest_attributes *smithy.Schema
-
-var StartParticipantReplicationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "StartParticipantReplicationResponse",
-}, smithy.ShapeTypeStructure, 7)
-var StartParticipantReplicationResponse_accessControlAllowOrigin *smithy.Schema
-
-var StartParticipantReplicationResponse_accessControlExposeHeaders *smithy.Schema
-
-var StartParticipantReplicationResponse_cacheControl *smithy.Schema
-
-var StartParticipantReplicationResponse_contentSecurityPolicy *smithy.Schema
-
-var StartParticipantReplicationResponse_strictTransportSecurity *smithy.Schema
-
-var StartParticipantReplicationResponse_xContentTypeOptions *smithy.Schema
-
-var StartParticipantReplicationResponse_xFrameOptions *smithy.Schema
-
-var StopCompositionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "StopCompositionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopCompositionRequest_arn *smithy.Schema
-
-var StopCompositionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "StopCompositionResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var StopParticipantReplicationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "StopParticipantReplicationRequest",
-}, smithy.ShapeTypeStructure, 3)
-var StopParticipantReplicationRequest_sourceStageArn *smithy.Schema
-
-var StopParticipantReplicationRequest_destinationStageArn *smithy.Schema
-
-var StopParticipantReplicationRequest_participantId *smithy.Schema
-
-var StopParticipantReplicationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "StopParticipantReplicationResponse",
-}, smithy.ShapeTypeStructure, 7)
-var StopParticipantReplicationResponse_accessControlAllowOrigin *smithy.Schema
-
-var StopParticipantReplicationResponse_accessControlExposeHeaders *smithy.Schema
-
-var StopParticipantReplicationResponse_cacheControl *smithy.Schema
-
-var StopParticipantReplicationResponse_contentSecurityPolicy *smithy.Schema
-
-var StopParticipantReplicationResponse_strictTransportSecurity *smithy.Schema
-
-var StopParticipantReplicationResponse_xContentTypeOptions *smithy.Schema
-
-var StopParticipantReplicationResponse_xFrameOptions *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_resourceArn *smithy.Schema
-
-var TagResourceRequest_tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_resourceArn *smithy.Schema
-
-var UntagResourceRequest_tagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateIngestConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "UpdateIngestConfigurationRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateIngestConfigurationRequest_arn *smithy.Schema
-
-var UpdateIngestConfigurationRequest_stageArn *smithy.Schema
-
-var UpdateIngestConfigurationRequest_redundantIngest *smithy.Schema
-
-var UpdateIngestConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "UpdateIngestConfigurationResponse",
-}, smithy.ShapeTypeStructure, 8)
-var UpdateIngestConfigurationResponse_accessControlAllowOrigin *smithy.Schema
-
-var UpdateIngestConfigurationResponse_accessControlExposeHeaders *smithy.Schema
-
-var UpdateIngestConfigurationResponse_cacheControl *smithy.Schema
-
-var UpdateIngestConfigurationResponse_contentSecurityPolicy *smithy.Schema
-
-var UpdateIngestConfigurationResponse_strictTransportSecurity *smithy.Schema
-
-var UpdateIngestConfigurationResponse_xContentTypeOptions *smithy.Schema
-
-var UpdateIngestConfigurationResponse_xFrameOptions *smithy.Schema
-
-var UpdateIngestConfigurationResponse_ingestConfiguration *smithy.Schema
-
-var UpdateStageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "UpdateStageRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateStageRequest_arn *smithy.Schema
-
-var UpdateStageRequest_name *smithy.Schema
-
-var UpdateStageRequest_autoParticipantRecordingConfiguration *smithy.Schema
-
-var UpdateStageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.ivsrealtime",
-	Name:      "UpdateStageResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateStageResponse_stage *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_accessControlAllowOrigin = AccessDeniedException.AddMember("accessControlAllowOrigin", _String, &smithytraits.HTTPHeader{Name: "Access-Control-Allow-Origin"})
-
-	AccessDeniedException_accessControlExposeHeaders = AccessDeniedException.AddMember("accessControlExposeHeaders", _String, &smithytraits.HTTPHeader{Name: "Access-Control-Expose-Headers"})
-
-	AccessDeniedException_cacheControl = AccessDeniedException.AddMember("cacheControl", _String, &smithytraits.HTTPHeader{Name: "Cache-Control"})
-
-	AccessDeniedException_contentSecurityPolicy = AccessDeniedException.AddMember("contentSecurityPolicy", _String, &smithytraits.HTTPHeader{Name: "Content-Security-Policy"})
-
-	AccessDeniedException_strictTransportSecurity = AccessDeniedException.AddMember("strictTransportSecurity", _String, &smithytraits.HTTPHeader{Name: "Strict-Transport-Security"})
-
-	AccessDeniedException_xContentTypeOptions = AccessDeniedException.AddMember("xContentTypeOptions", _String, &smithytraits.HTTPHeader{Name: "X-Content-Type-Options"})
-
-	AccessDeniedException_xFrameOptions = AccessDeniedException.AddMember("xFrameOptions", _String, &smithytraits.HTTPHeader{Name: "X-Frame-Options"})
-
-	AccessDeniedException_xAmznErrorType = AccessDeniedException.AddMember("xAmznErrorType", _String, &smithytraits.HTTPHeader{Name: "x-amzn-ErrorType"})
-
-	AccessDeniedException_exceptionMessage = AccessDeniedException.AddMember("exceptionMessage", _errorMessage)
-
-	ParticipantRecordingMediaType_AUDIO_VIDEO = ParticipantRecordingMediaType.AddMember("AUDIO_VIDEO", smithyprelude.Unit)
-
-	ParticipantRecordingMediaType_AUDIO_ONLY = ParticipantRecordingMediaType.AddMember("AUDIO_ONLY", smithyprelude.Unit)
-
-	ParticipantRecordingMediaType_NONE = ParticipantRecordingMediaType.AddMember("NONE", smithyprelude.Unit)
-
-	_ParticipantRecordingMediaTypeList_member = _ParticipantRecordingMediaTypeList.AddMember("member", ParticipantRecordingMediaType)
-
-	ThumbnailStorageType_SEQUENTIAL = ThumbnailStorageType.AddMember("SEQUENTIAL", smithyprelude.Unit)
-
-	ThumbnailStorageType_LATEST = ThumbnailStorageType.AddMember("LATEST", smithyprelude.Unit)
-
-	_ThumbnailStorageTypeList_member = _ThumbnailStorageTypeList.AddMember("member", ThumbnailStorageType)
-
-	ThumbnailRecordingMode_INTERVAL = ThumbnailRecordingMode.AddMember("INTERVAL", smithyprelude.Unit)
-
-	ThumbnailRecordingMode_DISABLED = ThumbnailRecordingMode.AddMember("DISABLED", smithyprelude.Unit)
-
-	ParticipantThumbnailConfiguration_targetIntervalSeconds = ParticipantThumbnailConfiguration.AddMember("targetIntervalSeconds", _ThumbnailIntervalSeconds)
-
-	ParticipantThumbnailConfiguration_storage = ParticipantThumbnailConfiguration.AddMember("storage", _ThumbnailStorageTypeList)
-
-	ParticipantThumbnailConfiguration_recordingMode = ParticipantThumbnailConfiguration.AddMember("recordingMode", ThumbnailRecordingMode)
-
-	ParticipantRecordingHlsConfiguration_targetSegmentDurationSeconds = ParticipantRecordingHlsConfiguration.AddMember("targetSegmentDurationSeconds", _ParticipantRecordingTargetSegmentDurationSeconds)
-
-	AutoParticipantRecordingConfiguration_storageConfigurationArn = AutoParticipantRecordingConfiguration.AddMember("storageConfigurationArn", _AutoParticipantRecordingStorageConfigurationArn)
-
-	AutoParticipantRecordingConfiguration_mediaTypes = AutoParticipantRecordingConfiguration.AddMember("mediaTypes", _ParticipantRecordingMediaTypeList)
-
-	AutoParticipantRecordingConfiguration_thumbnailConfiguration = AutoParticipantRecordingConfiguration.AddMember("thumbnailConfiguration", ParticipantThumbnailConfiguration)
-
-	AutoParticipantRecordingConfiguration_recordingReconnectWindowSeconds = AutoParticipantRecordingConfiguration.AddMember("recordingReconnectWindowSeconds", _ParticipantRecordingReconnectWindowSeconds)
-
-	AutoParticipantRecordingConfiguration_hlsConfiguration = AutoParticipantRecordingConfiguration.AddMember("hlsConfiguration", ParticipantRecordingHlsConfiguration)
-
-	AutoParticipantRecordingConfiguration_recordParticipantReplicas = AutoParticipantRecordingConfiguration.AddMember("recordParticipantReplicas", _RecordParticipantReplicas)
-
-	ChannelDestinationConfiguration_channelArn = ChannelDestinationConfiguration.AddMember("channelArn", _ChannelArn)
-
-	ChannelDestinationConfiguration_encoderConfigurationArn = ChannelDestinationConfiguration.AddMember("encoderConfigurationArn", _EncoderConfigurationArn)
-
-	VideoAspectRatio_AUTO = VideoAspectRatio.AddMember("AUTO", smithyprelude.Unit)
-
-	VideoAspectRatio_VIDEO = VideoAspectRatio.AddMember("VIDEO", smithyprelude.Unit)
-
-	VideoAspectRatio_SQUARE = VideoAspectRatio.AddMember("SQUARE", smithyprelude.Unit)
-
-	VideoAspectRatio_PORTRAIT = VideoAspectRatio.AddMember("PORTRAIT", smithyprelude.Unit)
-
-	VideoFillMode_FILL = VideoFillMode.AddMember("FILL", smithyprelude.Unit)
-
-	VideoFillMode_COVER = VideoFillMode.AddMember("COVER", smithyprelude.Unit)
-
-	VideoFillMode_CONTAIN = VideoFillMode.AddMember("CONTAIN", smithyprelude.Unit)
-
-	GridConfiguration_featuredParticipantAttribute = GridConfiguration.AddMember("featuredParticipantAttribute", _AttributeKey)
-
-	GridConfiguration_omitStoppedVideo = GridConfiguration.AddMember("omitStoppedVideo", _OmitStoppedVideo)
-
-	GridConfiguration_videoAspectRatio = GridConfiguration.AddMember("videoAspectRatio", VideoAspectRatio)
-
-	GridConfiguration_videoFillMode = GridConfiguration.AddMember("videoFillMode", VideoFillMode)
-
-	GridConfiguration_gridGap = GridConfiguration.AddMember("gridGap", _GridGap)
-
-	GridConfiguration_participantOrderAttribute = GridConfiguration.AddMember("participantOrderAttribute", _AttributeKey)
-
-	PipBehavior_STATIC = PipBehavior.AddMember("STATIC", smithyprelude.Unit)
-
-	PipBehavior_DYNAMIC = PipBehavior.AddMember("DYNAMIC", smithyprelude.Unit)
-
-	PipPosition_TOP_LEFT = PipPosition.AddMember("TOP_LEFT", smithyprelude.Unit)
-
-	PipPosition_TOP_RIGHT = PipPosition.AddMember("TOP_RIGHT", smithyprelude.Unit)
-
-	PipPosition_BOTTOM_LEFT = PipPosition.AddMember("BOTTOM_LEFT", smithyprelude.Unit)
-
-	PipPosition_BOTTOM_RIGHT = PipPosition.AddMember("BOTTOM_RIGHT", smithyprelude.Unit)
-
-	PipConfiguration_featuredParticipantAttribute = PipConfiguration.AddMember("featuredParticipantAttribute", _AttributeKey)
-
-	PipConfiguration_omitStoppedVideo = PipConfiguration.AddMember("omitStoppedVideo", _OmitStoppedVideo)
-
-	PipConfiguration_videoFillMode = PipConfiguration.AddMember("videoFillMode", VideoFillMode)
-
-	PipConfiguration_gridGap = PipConfiguration.AddMember("gridGap", _GridGap)
-
-	PipConfiguration_pipParticipantAttribute = PipConfiguration.AddMember("pipParticipantAttribute", _AttributeKey)
-
-	PipConfiguration_pipBehavior = PipConfiguration.AddMember("pipBehavior", PipBehavior)
-
-	PipConfiguration_pipOffset = PipConfiguration.AddMember("pipOffset", _PipOffset)
-
-	PipConfiguration_pipPosition = PipConfiguration.AddMember("pipPosition", PipPosition)
-
-	PipConfiguration_pipWidth = PipConfiguration.AddMember("pipWidth", _PipWidth)
-
-	PipConfiguration_pipHeight = PipConfiguration.AddMember("pipHeight", _PipHeight)
-
-	PipConfiguration_participantOrderAttribute = PipConfiguration.AddMember("participantOrderAttribute", _AttributeKey)
-
-	LayoutConfiguration_grid = LayoutConfiguration.AddMember("grid", GridConfiguration)
-
-	LayoutConfiguration_pip = LayoutConfiguration.AddMember("pip", PipConfiguration)
-
-	_EncoderConfigurationArnList_member = _EncoderConfigurationArnList.AddMember("member", _EncoderConfigurationArn)
-
-	CompositionRecordingHlsConfiguration_targetSegmentDurationSeconds = CompositionRecordingHlsConfiguration.AddMember("targetSegmentDurationSeconds", _CompositionRecordingTargetSegmentDurationSeconds)
-
-	RecordingConfiguration_hlsConfiguration = RecordingConfiguration.AddMember("hlsConfiguration", CompositionRecordingHlsConfiguration)
-
-	RecordingConfiguration_format = RecordingConfiguration.AddMember("format", _RecordingConfigurationFormat)
-
-	CompositionThumbnailConfiguration_targetIntervalSeconds = CompositionThumbnailConfiguration.AddMember("targetIntervalSeconds", _ThumbnailIntervalSeconds)
-
-	CompositionThumbnailConfiguration_storage = CompositionThumbnailConfiguration.AddMember("storage", _ThumbnailStorageTypeList)
-
-	_CompositionThumbnailConfigurationList_member = _CompositionThumbnailConfigurationList.AddMember("member", CompositionThumbnailConfiguration)
-
-	S3DestinationConfiguration_storageConfigurationArn = S3DestinationConfiguration.AddMember("storageConfigurationArn", _StorageConfigurationArn)
-
-	S3DestinationConfiguration_encoderConfigurationArns = S3DestinationConfiguration.AddMember("encoderConfigurationArns", _EncoderConfigurationArnList)
-
-	S3DestinationConfiguration_recordingConfiguration = S3DestinationConfiguration.AddMember("recordingConfiguration", RecordingConfiguration)
-
-	S3DestinationConfiguration_thumbnailConfigurations = S3DestinationConfiguration.AddMember("thumbnailConfigurations", _CompositionThumbnailConfigurationList)
-
-	DestinationConfiguration_name = DestinationConfiguration.AddMember("name", _DestinationConfigurationName)
-
-	DestinationConfiguration_channel = DestinationConfiguration.AddMember("channel", ChannelDestinationConfiguration)
-
-	DestinationConfiguration_s3 = DestinationConfiguration.AddMember("s3", S3DestinationConfiguration)
-
-	S3Detail_recordingPrefix = S3Detail.AddMember("recordingPrefix", _String)
-
-	DestinationDetail_s3 = DestinationDetail.AddMember("s3", S3Detail)
-
-	Destination_id = Destination.AddMember("id", _String)
-
-	Destination_state = Destination.AddMember("state", _DestinationState)
-
-	Destination_startTime = Destination.AddMember("startTime", _Time)
-
-	Destination_endTime = Destination.AddMember("endTime", _Time)
-
-	Destination_configuration = Destination.AddMember("configuration", DestinationConfiguration)
-
-	Destination_detail = Destination.AddMember("detail", DestinationDetail)
-
-	_DestinationList_member = _DestinationList.AddMember("member", Destination)
-
-	_Tags_key = _Tags.AddMember("key", _TagKey)
-
-	_Tags_value = _Tags.AddMember("value", _TagValue)
-
-	Composition_arn = Composition.AddMember("arn", _CompositionArn)
-
-	Composition_stageArn = Composition.AddMember("stageArn", _StageArn)
-
-	Composition_state = Composition.AddMember("state", _CompositionState)
-
-	Composition_layout = Composition.AddMember("layout", LayoutConfiguration)
-
-	Composition_destinations = Composition.AddMember("destinations", _DestinationList)
-
-	Composition_tags = Composition.AddMember("tags", _Tags)
-
-	Composition_startTime = Composition.AddMember("startTime", _Time)
-
-	Composition_endTime = Composition.AddMember("endTime", _Time)
-
-	DestinationSummary_id = DestinationSummary.AddMember("id", _String)
-
-	DestinationSummary_state = DestinationSummary.AddMember("state", _DestinationState)
-
-	DestinationSummary_startTime = DestinationSummary.AddMember("startTime", _Time)
-
-	DestinationSummary_endTime = DestinationSummary.AddMember("endTime", _Time)
-
-	_DestinationSummaryList_member = _DestinationSummaryList.AddMember("member", DestinationSummary)
-
-	CompositionSummary_arn = CompositionSummary.AddMember("arn", _CompositionArn)
-
-	CompositionSummary_stageArn = CompositionSummary.AddMember("stageArn", _StageArn)
-
-	CompositionSummary_destinations = CompositionSummary.AddMember("destinations", _DestinationSummaryList)
-
-	CompositionSummary_state = CompositionSummary.AddMember("state", _CompositionState)
-
-	CompositionSummary_tags = CompositionSummary.AddMember("tags", _Tags)
-
-	CompositionSummary_startTime = CompositionSummary.AddMember("startTime", _Time)
-
-	CompositionSummary_endTime = CompositionSummary.AddMember("endTime", _Time)
-
-	_CompositionSummaryList_member = _CompositionSummaryList.AddMember("member", CompositionSummary)
-
-	ConflictException_accessControlAllowOrigin = ConflictException.AddMember("accessControlAllowOrigin", _String, &smithytraits.HTTPHeader{Name: "Access-Control-Allow-Origin"})
-
-	ConflictException_accessControlExposeHeaders = ConflictException.AddMember("accessControlExposeHeaders", _String, &smithytraits.HTTPHeader{Name: "Access-Control-Expose-Headers"})
-
-	ConflictException_cacheControl = ConflictException.AddMember("cacheControl", _String, &smithytraits.HTTPHeader{Name: "Cache-Control"})
-
-	ConflictException_contentSecurityPolicy = ConflictException.AddMember("contentSecurityPolicy", _String, &smithytraits.HTTPHeader{Name: "Content-Security-Policy"})
-
-	ConflictException_strictTransportSecurity = ConflictException.AddMember("strictTransportSecurity", _String, &smithytraits.HTTPHeader{Name: "Strict-Transport-Security"})
-
-	ConflictException_xContentTypeOptions = ConflictException.AddMember("xContentTypeOptions", _String, &smithytraits.HTTPHeader{Name: "X-Content-Type-Options"})
-
-	ConflictException_xFrameOptions = ConflictException.AddMember("xFrameOptions", _String, &smithytraits.HTTPHeader{Name: "X-Frame-Options"})
-
-	ConflictException_xAmznErrorType = ConflictException.AddMember("xAmznErrorType", _String, &smithytraits.HTTPHeader{Name: "x-amzn-ErrorType"})
-
-	ConflictException_exceptionMessage = ConflictException.AddMember("exceptionMessage", _errorMessage)
-
-	_DestinationConfigurationList_member = _DestinationConfigurationList.AddMember("member", DestinationConfiguration)
-
-	Video_width = Video.AddMember("width", _Width)
-
-	Video_height = Video.AddMember("height", _Height)
-
-	Video_framerate = Video.AddMember("framerate", _Framerate)
-
-	Video_bitrate = Video.AddMember("bitrate", _Bitrate)
-
-	EncoderConfiguration_arn = EncoderConfiguration.AddMember("arn", _EncoderConfigurationArn)
-
-	EncoderConfiguration_name = EncoderConfiguration.AddMember("name", _EncoderConfigurationName)
-
-	EncoderConfiguration_video = EncoderConfiguration.AddMember("video", Video)
-
-	EncoderConfiguration_tags = EncoderConfiguration.AddMember("tags", _Tags)
-
-	EncoderConfigurationSummary_arn = EncoderConfigurationSummary.AddMember("arn", _EncoderConfigurationArn)
-
-	EncoderConfigurationSummary_name = EncoderConfigurationSummary.AddMember("name", _EncoderConfigurationName)
-
-	EncoderConfigurationSummary_tags = EncoderConfigurationSummary.AddMember("tags", _Tags)
-
-	_EncoderConfigurationSummaryList_member = _EncoderConfigurationSummaryList.AddMember("member", EncoderConfigurationSummary)
-
-	EventErrorCode_INSUFFICIENT_CAPABILITIES = EventErrorCode.AddMember("INSUFFICIENT_CAPABILITIES", smithyprelude.Unit)
-
-	EventErrorCode_QUOTA_EXCEEDED = EventErrorCode.AddMember("QUOTA_EXCEEDED", smithyprelude.Unit)
-
-	EventErrorCode_PUBLISHER_NOT_FOUND = EventErrorCode.AddMember("PUBLISHER_NOT_FOUND", smithyprelude.Unit)
-
-	EventErrorCode_BITRATE_EXCEEDED = EventErrorCode.AddMember("BITRATE_EXCEEDED", smithyprelude.Unit)
-
-	EventErrorCode_RESOLUTION_EXCEEDED = EventErrorCode.AddMember("RESOLUTION_EXCEEDED", smithyprelude.Unit)
-
-	EventErrorCode_STREAM_DURATION_EXCEEDED = EventErrorCode.AddMember("STREAM_DURATION_EXCEEDED", smithyprelude.Unit)
-
-	EventErrorCode_INVALID_AUDIO_CODEC = EventErrorCode.AddMember("INVALID_AUDIO_CODEC", smithyprelude.Unit)
-
-	EventErrorCode_INVALID_VIDEO_CODEC = EventErrorCode.AddMember("INVALID_VIDEO_CODEC", smithyprelude.Unit)
-
-	EventErrorCode_INVALID_PROTOCOL = EventErrorCode.AddMember("INVALID_PROTOCOL", smithyprelude.Unit)
-
-	EventErrorCode_INVALID_STREAM_KEY = EventErrorCode.AddMember("INVALID_STREAM_KEY", smithyprelude.Unit)
-
-	EventErrorCode_REUSE_OF_STREAM_KEY = EventErrorCode.AddMember("REUSE_OF_STREAM_KEY", smithyprelude.Unit)
-
-	EventErrorCode_B_FRAME_PRESENT = EventErrorCode.AddMember("B_FRAME_PRESENT", smithyprelude.Unit)
-
-	EventErrorCode_INVALID_INPUT = EventErrorCode.AddMember("INVALID_INPUT", smithyprelude.Unit)
-
-	EventErrorCode_INTERNAL_SERVER_EXCEPTION = EventErrorCode.AddMember("INTERNAL_SERVER_EXCEPTION", smithyprelude.Unit)
-
-	_ParticipantTokenCapabilities_member = _ParticipantTokenCapabilities.AddMember("member", _ParticipantTokenCapability)
-
-	_ParticipantTokenAttributes_key = _ParticipantTokenAttributes.AddMember("key", _String)
-
-	_ParticipantTokenAttributes_value = _ParticipantTokenAttributes.AddMember("value", _String)
-
-	ExchangedParticipantToken_capabilities = ExchangedParticipantToken.AddMember("capabilities", _ParticipantTokenCapabilities)
-
-	ExchangedParticipantToken_attributes = ExchangedParticipantToken.AddMember("attributes", _ParticipantTokenAttributes)
-
-	ExchangedParticipantToken_userId = ExchangedParticipantToken.AddMember("userId", _ParticipantTokenUserId)
-
-	ExchangedParticipantToken_expirationTime = ExchangedParticipantToken.AddMember("expirationTime", _ParticipantTokenExpirationTime)
-
-	Event_name = Event.AddMember("name", _EventName)
-
-	Event_participantId = Event.AddMember("participantId", _ParticipantId)
-
-	Event_eventTime = Event.AddMember("eventTime", _Time)
-
-	Event_remoteParticipantId = Event.AddMember("remoteParticipantId", _ParticipantId)
-
-	Event_errorCode = Event.AddMember("errorCode", EventErrorCode)
-
-	Event_destinationStageArn = Event.AddMember("destinationStageArn", _StageArn)
-
-	Event_destinationSessionId = Event.AddMember("destinationSessionId", _StageSessionId)
-
-	Event_replica = Event.AddMember("replica", _Replica)
-
-	Event_previousToken = Event.AddMember("previousToken", ExchangedParticipantToken)
-
-	Event_newToken = Event.AddMember("newToken", ExchangedParticipantToken)
-
-	_EventList_member = _EventList.AddMember("member", Event)
-
-	IngestProtocol_RTMP = IngestProtocol.AddMember("RTMP", smithyprelude.Unit)
-
-	IngestProtocol_RTMPS = IngestProtocol.AddMember("RTMPS", smithyprelude.Unit)
-
-	RedundantIngestCredential_participantId = RedundantIngestCredential.AddMember("participantId", _ParticipantId)
-
-	RedundantIngestCredential_streamKey = RedundantIngestCredential.AddMember("streamKey", _StreamKey)
-
-	_RedundantIngestCredentials_member = _RedundantIngestCredentials.AddMember("member", RedundantIngestCredential)
-
-	_ParticipantAttributes_key = _ParticipantAttributes.AddMember("key", _String)
-
-	_ParticipantAttributes_value = _ParticipantAttributes.AddMember("value", _String)
-
-	IngestConfiguration_name = IngestConfiguration.AddMember("name", _IngestConfigurationName)
-
-	IngestConfiguration_arn = IngestConfiguration.AddMember("arn", _IngestConfigurationArn)
-
-	IngestConfiguration_ingestProtocol = IngestConfiguration.AddMember("ingestProtocol", IngestProtocol)
-
-	IngestConfiguration_streamKey = IngestConfiguration.AddMember("streamKey", _StreamKey)
-
-	IngestConfiguration_stageArn = IngestConfiguration.AddMember("stageArn", _IngestConfigurationStageArn)
-
-	IngestConfiguration_participantId = IngestConfiguration.AddMember("participantId", _ParticipantId)
-
-	IngestConfiguration_state = IngestConfiguration.AddMember("state", _IngestConfigurationState)
-
-	IngestConfiguration_userId = IngestConfiguration.AddMember("userId", _UserId)
-
-	IngestConfiguration_redundantIngest = IngestConfiguration.AddMember("redundantIngest", _RedundantIngest)
-
-	IngestConfiguration_redundantIngestCredentials = IngestConfiguration.AddMember("redundantIngestCredentials", _RedundantIngestCredentials)
-
-	IngestConfiguration_attributes = IngestConfiguration.AddMember("attributes", _ParticipantAttributes)
-
-	IngestConfiguration_tags = IngestConfiguration.AddMember("tags", _Tags)
-
-	IngestConfigurationSummary_name = IngestConfigurationSummary.AddMember("name", _IngestConfigurationName)
-
-	IngestConfigurationSummary_arn = IngestConfigurationSummary.AddMember("arn", _IngestConfigurationArn)
-
-	IngestConfigurationSummary_ingestProtocol = IngestConfigurationSummary.AddMember("ingestProtocol", IngestProtocol)
-
-	IngestConfigurationSummary_stageArn = IngestConfigurationSummary.AddMember("stageArn", _IngestConfigurationStageArn)
-
-	IngestConfigurationSummary_participantId = IngestConfigurationSummary.AddMember("participantId", _ParticipantId)
-
-	IngestConfigurationSummary_state = IngestConfigurationSummary.AddMember("state", _IngestConfigurationState)
-
-	IngestConfigurationSummary_userId = IngestConfigurationSummary.AddMember("userId", _UserId)
-
-	IngestConfigurationSummary_redundantIngest = IngestConfigurationSummary.AddMember("redundantIngest", _RedundantIngest)
-
-	_IngestConfigurationList_member = _IngestConfigurationList.AddMember("member", IngestConfigurationSummary)
-
-	InternalServerException_accessControlAllowOrigin = InternalServerException.AddMember("accessControlAllowOrigin", _String, &smithytraits.HTTPHeader{Name: "Access-Control-Allow-Origin"})
-
-	InternalServerException_accessControlExposeHeaders = InternalServerException.AddMember("accessControlExposeHeaders", _String, &smithytraits.HTTPHeader{Name: "Access-Control-Expose-Headers"})
-
-	InternalServerException_cacheControl = InternalServerException.AddMember("cacheControl", _String, &smithytraits.HTTPHeader{Name: "Cache-Control"})
-
-	InternalServerException_contentSecurityPolicy = InternalServerException.AddMember("contentSecurityPolicy", _String, &smithytraits.HTTPHeader{Name: "Content-Security-Policy"})
-
-	InternalServerException_strictTransportSecurity = InternalServerException.AddMember("strictTransportSecurity", _String, &smithytraits.HTTPHeader{Name: "Strict-Transport-Security"})
-
-	InternalServerException_xContentTypeOptions = InternalServerException.AddMember("xContentTypeOptions", _String, &smithytraits.HTTPHeader{Name: "X-Content-Type-Options"})
-
-	InternalServerException_xFrameOptions = InternalServerException.AddMember("xFrameOptions", _String, &smithytraits.HTTPHeader{Name: "X-Frame-Options"})
-
-	InternalServerException_xAmznErrorType = InternalServerException.AddMember("xAmznErrorType", _String, &smithytraits.HTTPHeader{Name: "x-amzn-ErrorType"})
-
-	InternalServerException_exceptionMessage = InternalServerException.AddMember("exceptionMessage", _errorMessage)
-
-	ParticipantProtocol_UNKNOWN = ParticipantProtocol.AddMember("UNKNOWN", smithyprelude.Unit)
-
-	ParticipantProtocol_WHIP = ParticipantProtocol.AddMember("WHIP", smithyprelude.Unit)
-
-	ParticipantProtocol_RTMP = ParticipantProtocol.AddMember("RTMP", smithyprelude.Unit)
-
-	ParticipantProtocol_RTMPS = ParticipantProtocol.AddMember("RTMPS", smithyprelude.Unit)
-
-	Participant_participantId = Participant.AddMember("participantId", _ParticipantId)
-
-	Participant_userId = Participant.AddMember("userId", _UserId)
-
-	Participant_state = Participant.AddMember("state", _ParticipantState)
-
-	Participant_firstJoinTime = Participant.AddMember("firstJoinTime", _Time)
-
-	Participant_attributes = Participant.AddMember("attributes", _ParticipantAttributes)
-
-	Participant_published = Participant.AddMember("published", _Published)
-
-	Participant_ispName = Participant.AddMember("ispName", _ParticipantClientAttribute)
-
-	Participant_osName = Participant.AddMember("osName", _ParticipantClientAttribute)
-
-	Participant_osVersion = Participant.AddMember("osVersion", _ParticipantClientAttribute)
-
-	Participant_browserName = Participant.AddMember("browserName", _ParticipantClientAttribute)
-
-	Participant_browserVersion = Participant.AddMember("browserVersion", _ParticipantClientAttribute)
-
-	Participant_sdkVersion = Participant.AddMember("sdkVersion", _ParticipantClientAttribute)
-
-	Participant_recordingS3BucketName = Participant.AddMember("recordingS3BucketName", _ParticipantRecordingS3BucketName)
-
-	Participant_recordingS3Prefix = Participant.AddMember("recordingS3Prefix", _ParticipantRecordingS3Prefix)
-
-	Participant_recordingState = Participant.AddMember("recordingState", _ParticipantRecordingState)
-
-	Participant_protocol = Participant.AddMember("protocol", ParticipantProtocol)
-
-	Participant_replicationType = Participant.AddMember("replicationType", _ReplicationType)
-
-	Participant_replicationState = Participant.AddMember("replicationState", _ReplicationState)
-
-	Participant_sourceStageArn = Participant.AddMember("sourceStageArn", _StageArn)
-
-	Participant_sourceSessionId = Participant.AddMember("sourceSessionId", _StageSessionId)
-
-	Participant_redundantIngest = Participant.AddMember("redundantIngest", _RedundantIngest)
-
-	Participant_ingestConfigurationArn = Participant.AddMember("ingestConfigurationArn", _IngestConfigurationArn)
-
-	ParticipantSummary_participantId = ParticipantSummary.AddMember("participantId", _ParticipantId)
-
-	ParticipantSummary_userId = ParticipantSummary.AddMember("userId", _UserId)
-
-	ParticipantSummary_state = ParticipantSummary.AddMember("state", _ParticipantState)
-
-	ParticipantSummary_firstJoinTime = ParticipantSummary.AddMember("firstJoinTime", _Time)
-
-	ParticipantSummary_published = ParticipantSummary.AddMember("published", _Published)
-
-	ParticipantSummary_recordingState = ParticipantSummary.AddMember("recordingState", _ParticipantRecordingState)
-
-	ParticipantSummary_replicationType = ParticipantSummary.AddMember("replicationType", _ReplicationType)
-
-	ParticipantSummary_replicationState = ParticipantSummary.AddMember("replicationState", _ReplicationState)
-
-	ParticipantSummary_sourceStageArn = ParticipantSummary.AddMember("sourceStageArn", _StageArn)
-
-	ParticipantSummary_sourceSessionId = ParticipantSummary.AddMember("sourceSessionId", _StageSessionId)
-
-	ParticipantSummary_redundantIngest = ParticipantSummary.AddMember("redundantIngest", _RedundantIngest)
-
-	ParticipantSummary_ingestConfigurationArn = ParticipantSummary.AddMember("ingestConfigurationArn", _IngestConfigurationArn)
-
-	_ParticipantList_member = _ParticipantList.AddMember("member", ParticipantSummary)
-
-	ParticipantReplica_sourceStageArn = ParticipantReplica.AddMember("sourceStageArn", _StageArn)
-
-	ParticipantReplica_participantId = ParticipantReplica.AddMember("participantId", _ParticipantId)
-
-	ParticipantReplica_sourceSessionId = ParticipantReplica.AddMember("sourceSessionId", _StageSessionId)
-
-	ParticipantReplica_destinationStageArn = ParticipantReplica.AddMember("destinationStageArn", _StageArn)
-
-	ParticipantReplica_destinationSessionId = ParticipantReplica.AddMember("destinationSessionId", _StageSessionId)
-
-	ParticipantReplica_replicationState = ParticipantReplica.AddMember("replicationState", _ReplicationState)
-
-	_ParticipantReplicaList_member = _ParticipantReplicaList.AddMember("member", ParticipantReplica)
-
-	ParticipantToken_participantId = ParticipantToken.AddMember("participantId", _ParticipantTokenId)
-
-	ParticipantToken_token = ParticipantToken.AddMember("token", _ParticipantTokenString)
-
-	ParticipantToken_userId = ParticipantToken.AddMember("userId", _ParticipantTokenUserId)
-
-	ParticipantToken_attributes = ParticipantToken.AddMember("attributes", _ParticipantTokenAttributes)
-
-	ParticipantToken_duration = ParticipantToken.AddMember("duration", _ParticipantTokenDurationMinutes)
-
-	ParticipantToken_capabilities = ParticipantToken.AddMember("capabilities", _ParticipantTokenCapabilities)
-
-	ParticipantToken_expirationTime = ParticipantToken.AddMember("expirationTime", _ParticipantTokenExpirationTime)
-
-	ParticipantTokenConfiguration_duration = ParticipantTokenConfiguration.AddMember("duration", _ParticipantTokenDurationMinutes)
-
-	ParticipantTokenConfiguration_userId = ParticipantTokenConfiguration.AddMember("userId", _ParticipantTokenUserId)
-
-	ParticipantTokenConfiguration_attributes = ParticipantTokenConfiguration.AddMember("attributes", _ParticipantTokenAttributes)
-
-	ParticipantTokenConfiguration_capabilities = ParticipantTokenConfiguration.AddMember("capabilities", _ParticipantTokenCapabilities)
-
-	_ParticipantTokenConfigurations_member = _ParticipantTokenConfigurations.AddMember("member", ParticipantTokenConfiguration)
-
-	_ParticipantTokenList_member = _ParticipantTokenList.AddMember("member", ParticipantToken)
-
-	PendingVerification_accessControlAllowOrigin = PendingVerification.AddMember("accessControlAllowOrigin", _String, &smithytraits.HTTPHeader{Name: "Access-Control-Allow-Origin"})
-
-	PendingVerification_accessControlExposeHeaders = PendingVerification.AddMember("accessControlExposeHeaders", _String, &smithytraits.HTTPHeader{Name: "Access-Control-Expose-Headers"})
-
-	PendingVerification_cacheControl = PendingVerification.AddMember("cacheControl", _String, &smithytraits.HTTPHeader{Name: "Cache-Control"})
-
-	PendingVerification_contentSecurityPolicy = PendingVerification.AddMember("contentSecurityPolicy", _String, &smithytraits.HTTPHeader{Name: "Content-Security-Policy"})
-
-	PendingVerification_strictTransportSecurity = PendingVerification.AddMember("strictTransportSecurity", _String, &smithytraits.HTTPHeader{Name: "Strict-Transport-Security"})
-
-	PendingVerification_xContentTypeOptions = PendingVerification.AddMember("xContentTypeOptions", _String, &smithytraits.HTTPHeader{Name: "X-Content-Type-Options"})
-
-	PendingVerification_xFrameOptions = PendingVerification.AddMember("xFrameOptions", _String, &smithytraits.HTTPHeader{Name: "X-Frame-Options"})
-
-	PendingVerification_xAmznErrorType = PendingVerification.AddMember("xAmznErrorType", _String, &smithytraits.HTTPHeader{Name: "x-amzn-ErrorType"})
-
-	PendingVerification_exceptionMessage = PendingVerification.AddMember("exceptionMessage", _errorMessage)
-
-	PublicKey_arn = PublicKey.AddMember("arn", _PublicKeyArn)
-
-	PublicKey_name = PublicKey.AddMember("name", _PublicKeyName)
-
-	PublicKey_publicKeyMaterial = PublicKey.AddMember("publicKeyMaterial", _PublicKeyMaterial)
-
-	PublicKey_fingerprint = PublicKey.AddMember("fingerprint", _PublicKeyFingerprint)
-
-	PublicKey_tags = PublicKey.AddMember("tags", _Tags)
-
-	PublicKeySummary_arn = PublicKeySummary.AddMember("arn", _PublicKeyArn)
-
-	PublicKeySummary_name = PublicKeySummary.AddMember("name", _PublicKeyName)
-
-	PublicKeySummary_tags = PublicKeySummary.AddMember("tags", _Tags)
-
-	_PublicKeyList_member = _PublicKeyList.AddMember("member", PublicKeySummary)
-
-	ResourceNotFoundException_accessControlAllowOrigin = ResourceNotFoundException.AddMember("accessControlAllowOrigin", _String, &smithytraits.HTTPHeader{Name: "Access-Control-Allow-Origin"})
-
-	ResourceNotFoundException_accessControlExposeHeaders = ResourceNotFoundException.AddMember("accessControlExposeHeaders", _String, &smithytraits.HTTPHeader{Name: "Access-Control-Expose-Headers"})
-
-	ResourceNotFoundException_cacheControl = ResourceNotFoundException.AddMember("cacheControl", _String, &smithytraits.HTTPHeader{Name: "Cache-Control"})
-
-	ResourceNotFoundException_contentSecurityPolicy = ResourceNotFoundException.AddMember("contentSecurityPolicy", _String, &smithytraits.HTTPHeader{Name: "Content-Security-Policy"})
-
-	ResourceNotFoundException_strictTransportSecurity = ResourceNotFoundException.AddMember("strictTransportSecurity", _String, &smithytraits.HTTPHeader{Name: "Strict-Transport-Security"})
-
-	ResourceNotFoundException_xContentTypeOptions = ResourceNotFoundException.AddMember("xContentTypeOptions", _String, &smithytraits.HTTPHeader{Name: "X-Content-Type-Options"})
-
-	ResourceNotFoundException_xFrameOptions = ResourceNotFoundException.AddMember("xFrameOptions", _String, &smithytraits.HTTPHeader{Name: "X-Frame-Options"})
-
-	ResourceNotFoundException_xAmznErrorType = ResourceNotFoundException.AddMember("xAmznErrorType", _String, &smithytraits.HTTPHeader{Name: "x-amzn-ErrorType"})
-
-	ResourceNotFoundException_exceptionMessage = ResourceNotFoundException.AddMember("exceptionMessage", _errorMessage)
-
-	S3StorageConfiguration_bucketName = S3StorageConfiguration.AddMember("bucketName", _S3BucketName)
-
-	ServiceQuotaExceededException_accessControlAllowOrigin = ServiceQuotaExceededException.AddMember("accessControlAllowOrigin", _String, &smithytraits.HTTPHeader{Name: "Access-Control-Allow-Origin"})
-
-	ServiceQuotaExceededException_accessControlExposeHeaders = ServiceQuotaExceededException.AddMember("accessControlExposeHeaders", _String, &smithytraits.HTTPHeader{Name: "Access-Control-Expose-Headers"})
-
-	ServiceQuotaExceededException_cacheControl = ServiceQuotaExceededException.AddMember("cacheControl", _String, &smithytraits.HTTPHeader{Name: "Cache-Control"})
-
-	ServiceQuotaExceededException_contentSecurityPolicy = ServiceQuotaExceededException.AddMember("contentSecurityPolicy", _String, &smithytraits.HTTPHeader{Name: "Content-Security-Policy"})
-
-	ServiceQuotaExceededException_strictTransportSecurity = ServiceQuotaExceededException.AddMember("strictTransportSecurity", _String, &smithytraits.HTTPHeader{Name: "Strict-Transport-Security"})
-
-	ServiceQuotaExceededException_xContentTypeOptions = ServiceQuotaExceededException.AddMember("xContentTypeOptions", _String, &smithytraits.HTTPHeader{Name: "X-Content-Type-Options"})
-
-	ServiceQuotaExceededException_xFrameOptions = ServiceQuotaExceededException.AddMember("xFrameOptions", _String, &smithytraits.HTTPHeader{Name: "X-Frame-Options"})
-
-	ServiceQuotaExceededException_xAmznErrorType = ServiceQuotaExceededException.AddMember("xAmznErrorType", _String, &smithytraits.HTTPHeader{Name: "x-amzn-ErrorType"})
-
-	ServiceQuotaExceededException_exceptionMessage = ServiceQuotaExceededException.AddMember("exceptionMessage", _errorMessage)
-
-	StageEndpoints_events = StageEndpoints.AddMember("events", _StageEndpoint)
-
-	StageEndpoints_whip = StageEndpoints.AddMember("whip", _StageEndpoint)
-
-	StageEndpoints_rtmp = StageEndpoints.AddMember("rtmp", _StageEndpoint)
-
-	StageEndpoints_rtmps = StageEndpoints.AddMember("rtmps", _StageEndpoint)
-
-	Stage_arn = Stage.AddMember("arn", _StageArn)
-
-	Stage_name = Stage.AddMember("name", _StageName)
-
-	Stage_activeSessionId = Stage.AddMember("activeSessionId", _StageSessionId)
-
-	Stage_tags = Stage.AddMember("tags", _Tags)
-
-	Stage_autoParticipantRecordingConfiguration = Stage.AddMember("autoParticipantRecordingConfiguration", AutoParticipantRecordingConfiguration)
-
-	Stage_endpoints = Stage.AddMember("endpoints", StageEndpoints)
-
-	StageSession_sessionId = StageSession.AddMember("sessionId", _StageSessionId)
-
-	StageSession_startTime = StageSession.AddMember("startTime", _Time)
-
-	StageSession_endTime = StageSession.AddMember("endTime", _Time)
-
-	StageSessionSummary_sessionId = StageSessionSummary.AddMember("sessionId", _StageSessionId)
-
-	StageSessionSummary_startTime = StageSessionSummary.AddMember("startTime", _Time)
-
-	StageSessionSummary_endTime = StageSessionSummary.AddMember("endTime", _Time)
-
-	_StageSessionList_member = _StageSessionList.AddMember("member", StageSessionSummary)
-
-	StageSummary_arn = StageSummary.AddMember("arn", _StageArn)
-
-	StageSummary_name = StageSummary.AddMember("name", _StageName)
-
-	StageSummary_activeSessionId = StageSummary.AddMember("activeSessionId", _StageSessionId)
-
-	StageSummary_tags = StageSummary.AddMember("tags", _Tags)
-
-	_StageSummaryList_member = _StageSummaryList.AddMember("member", StageSummary)
-
-	StorageConfiguration_arn = StorageConfiguration.AddMember("arn", _StorageConfigurationArn)
-
-	StorageConfiguration_name = StorageConfiguration.AddMember("name", _StorageConfigurationName)
-
-	StorageConfiguration_s3 = StorageConfiguration.AddMember("s3", S3StorageConfiguration)
-
-	StorageConfiguration_tags = StorageConfiguration.AddMember("tags", _Tags)
-
-	StorageConfigurationSummary_arn = StorageConfigurationSummary.AddMember("arn", _StorageConfigurationArn)
-
-	StorageConfigurationSummary_name = StorageConfigurationSummary.AddMember("name", _StorageConfigurationName)
-
-	StorageConfigurationSummary_s3 = StorageConfigurationSummary.AddMember("s3", S3StorageConfiguration)
-
-	StorageConfigurationSummary_tags = StorageConfigurationSummary.AddMember("tags", _Tags)
-
-	_StorageConfigurationSummaryList_member = _StorageConfigurationSummaryList.AddMember("member", StorageConfigurationSummary)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	ValidationException_accessControlAllowOrigin = ValidationException.AddMember("accessControlAllowOrigin", _String, &smithytraits.HTTPHeader{Name: "Access-Control-Allow-Origin"})
-
-	ValidationException_accessControlExposeHeaders = ValidationException.AddMember("accessControlExposeHeaders", _String, &smithytraits.HTTPHeader{Name: "Access-Control-Expose-Headers"})
-
-	ValidationException_cacheControl = ValidationException.AddMember("cacheControl", _String, &smithytraits.HTTPHeader{Name: "Cache-Control"})
-
-	ValidationException_contentSecurityPolicy = ValidationException.AddMember("contentSecurityPolicy", _String, &smithytraits.HTTPHeader{Name: "Content-Security-Policy"})
-
-	ValidationException_strictTransportSecurity = ValidationException.AddMember("strictTransportSecurity", _String, &smithytraits.HTTPHeader{Name: "Strict-Transport-Security"})
-
-	ValidationException_xContentTypeOptions = ValidationException.AddMember("xContentTypeOptions", _String, &smithytraits.HTTPHeader{Name: "X-Content-Type-Options"})
-
-	ValidationException_xFrameOptions = ValidationException.AddMember("xFrameOptions", _String, &smithytraits.HTTPHeader{Name: "X-Frame-Options"})
-
-	ValidationException_xAmznErrorType = ValidationException.AddMember("xAmznErrorType", _String, &smithytraits.HTTPHeader{Name: "x-amzn-ErrorType"})
-
-	ValidationException_exceptionMessage = ValidationException.AddMember("exceptionMessage", _errorMessage)
-
-	CreateEncoderConfigurationRequest_name = CreateEncoderConfigurationRequest.AddMember("name", _EncoderConfigurationName)
-
-	CreateEncoderConfigurationRequest_video = CreateEncoderConfigurationRequest.AddMember("video", Video)
-
-	CreateEncoderConfigurationRequest_tags = CreateEncoderConfigurationRequest.AddMember("tags", _Tags)
-
-	CreateEncoderConfigurationResponse_encoderConfiguration = CreateEncoderConfigurationResponse.AddMember("encoderConfiguration", EncoderConfiguration)
-
-	CreateIngestConfigurationRequest_name = CreateIngestConfigurationRequest.AddMember("name", _IngestConfigurationName)
-
-	CreateIngestConfigurationRequest_stageArn = CreateIngestConfigurationRequest.AddMember("stageArn", _IngestConfigurationStageArn)
-
-	CreateIngestConfigurationRequest_userId = CreateIngestConfigurationRequest.AddMember("userId", _UserId)
-
-	CreateIngestConfigurationRequest_attributes = CreateIngestConfigurationRequest.AddMember("attributes", _ParticipantAttributes)
-
-	CreateIngestConfigurationRequest_ingestProtocol = CreateIngestConfigurationRequest.AddMember("ingestProtocol", IngestProtocol)
-
-	CreateIngestConfigurationRequest_insecureIngest = CreateIngestConfigurationRequest.AddMember("insecureIngest", _InsecureIngest)
-
-	CreateIngestConfigurationRequest_redundantIngest = CreateIngestConfigurationRequest.AddMember("redundantIngest", _RedundantIngest)
-
-	CreateIngestConfigurationRequest_tags = CreateIngestConfigurationRequest.AddMember("tags", _Tags)
-
-	CreateIngestConfigurationResponse_accessControlAllowOrigin = CreateIngestConfigurationResponse.AddMember("accessControlAllowOrigin", _String, &smithytraits.HTTPHeader{Name: "Access-Control-Allow-Origin"})
-
-	CreateIngestConfigurationResponse_accessControlExposeHeaders = CreateIngestConfigurationResponse.AddMember("accessControlExposeHeaders", _String, &smithytraits.HTTPHeader{Name: "Access-Control-Expose-Headers"})
-
-	CreateIngestConfigurationResponse_cacheControl = CreateIngestConfigurationResponse.AddMember("cacheControl", _String, &smithytraits.HTTPHeader{Name: "Cache-Control"})
-
-	CreateIngestConfigurationResponse_contentSecurityPolicy = CreateIngestConfigurationResponse.AddMember("contentSecurityPolicy", _String, &smithytraits.HTTPHeader{Name: "Content-Security-Policy"})
-
-	CreateIngestConfigurationResponse_strictTransportSecurity = CreateIngestConfigurationResponse.AddMember("strictTransportSecurity", _String, &smithytraits.HTTPHeader{Name: "Strict-Transport-Security"})
-
-	CreateIngestConfigurationResponse_xContentTypeOptions = CreateIngestConfigurationResponse.AddMember("xContentTypeOptions", _String, &smithytraits.HTTPHeader{Name: "X-Content-Type-Options"})
-
-	CreateIngestConfigurationResponse_xFrameOptions = CreateIngestConfigurationResponse.AddMember("xFrameOptions", _String, &smithytraits.HTTPHeader{Name: "X-Frame-Options"})
-
-	CreateIngestConfigurationResponse_ingestConfiguration = CreateIngestConfigurationResponse.AddMember("ingestConfiguration", IngestConfiguration)
-
-	CreateParticipantTokenRequest_stageArn = CreateParticipantTokenRequest.AddMember("stageArn", _StageArn)
-
-	CreateParticipantTokenRequest_duration = CreateParticipantTokenRequest.AddMember("duration", _ParticipantTokenDurationMinutes)
-
-	CreateParticipantTokenRequest_userId = CreateParticipantTokenRequest.AddMember("userId", _ParticipantTokenUserId)
-
-	CreateParticipantTokenRequest_attributes = CreateParticipantTokenRequest.AddMember("attributes", _ParticipantTokenAttributes)
-
-	CreateParticipantTokenRequest_capabilities = CreateParticipantTokenRequest.AddMember("capabilities", _ParticipantTokenCapabilities)
-
-	CreateParticipantTokenResponse_participantToken = CreateParticipantTokenResponse.AddMember("participantToken", ParticipantToken)
-
-	CreateStageRequest_name = CreateStageRequest.AddMember("name", _StageName)
-
-	CreateStageRequest_participantTokenConfigurations = CreateStageRequest.AddMember("participantTokenConfigurations", _ParticipantTokenConfigurations)
-
-	CreateStageRequest_tags = CreateStageRequest.AddMember("tags", _Tags)
-
-	CreateStageRequest_autoParticipantRecordingConfiguration = CreateStageRequest.AddMember("autoParticipantRecordingConfiguration", AutoParticipantRecordingConfiguration)
-
-	CreateStageResponse_stage = CreateStageResponse.AddMember("stage", Stage)
-
-	CreateStageResponse_participantTokens = CreateStageResponse.AddMember("participantTokens", _ParticipantTokenList)
-
-	CreateStorageConfigurationRequest_name = CreateStorageConfigurationRequest.AddMember("name", _StorageConfigurationName)
-
-	CreateStorageConfigurationRequest_s3 = CreateStorageConfigurationRequest.AddMember("s3", S3StorageConfiguration)
-
-	CreateStorageConfigurationRequest_tags = CreateStorageConfigurationRequest.AddMember("tags", _Tags)
-
-	CreateStorageConfigurationResponse_storageConfiguration = CreateStorageConfigurationResponse.AddMember("storageConfiguration", StorageConfiguration)
-
-	DeleteEncoderConfigurationRequest_arn = DeleteEncoderConfigurationRequest.AddMember("arn", _EncoderConfigurationArn)
-
-	DeleteIngestConfigurationRequest_arn = DeleteIngestConfigurationRequest.AddMember("arn", _IngestConfigurationArn)
-
-	DeleteIngestConfigurationRequest_force = DeleteIngestConfigurationRequest.AddMember("force", _Boolean)
-
-	DeletePublicKeyRequest_arn = DeletePublicKeyRequest.AddMember("arn", _PublicKeyArn)
-
-	DeleteStageRequest_arn = DeleteStageRequest.AddMember("arn", _StageArn)
-
-	DeleteStorageConfigurationRequest_arn = DeleteStorageConfigurationRequest.AddMember("arn", _StorageConfigurationArn)
-
-	DisconnectParticipantRequest_stageArn = DisconnectParticipantRequest.AddMember("stageArn", _StageArn)
-
-	DisconnectParticipantRequest_participantId = DisconnectParticipantRequest.AddMember("participantId", _ParticipantTokenId)
-
-	DisconnectParticipantRequest_reason = DisconnectParticipantRequest.AddMember("reason", _DisconnectParticipantReason)
-
-	GetCompositionRequest_arn = GetCompositionRequest.AddMember("arn", _CompositionArn)
-
-	GetCompositionResponse_composition = GetCompositionResponse.AddMember("composition", Composition)
-
-	GetEncoderConfigurationRequest_arn = GetEncoderConfigurationRequest.AddMember("arn", _EncoderConfigurationArn)
-
-	GetEncoderConfigurationResponse_encoderConfiguration = GetEncoderConfigurationResponse.AddMember("encoderConfiguration", EncoderConfiguration)
-
-	GetIngestConfigurationRequest_arn = GetIngestConfigurationRequest.AddMember("arn", _IngestConfigurationArn)
-
-	GetIngestConfigurationResponse_ingestConfiguration = GetIngestConfigurationResponse.AddMember("ingestConfiguration", IngestConfiguration)
-
-	GetParticipantRequest_stageArn = GetParticipantRequest.AddMember("stageArn", _StageArn)
-
-	GetParticipantRequest_sessionId = GetParticipantRequest.AddMember("sessionId", _StageSessionId)
-
-	GetParticipantRequest_participantId = GetParticipantRequest.AddMember("participantId", _ParticipantId)
-
-	GetParticipantResponse_participant = GetParticipantResponse.AddMember("participant", Participant)
-
-	GetPublicKeyRequest_arn = GetPublicKeyRequest.AddMember("arn", _PublicKeyArn)
-
-	GetPublicKeyResponse_publicKey = GetPublicKeyResponse.AddMember("publicKey", PublicKey)
-
-	GetStageRequest_arn = GetStageRequest.AddMember("arn", _StageArn)
-
-	GetStageResponse_stage = GetStageResponse.AddMember("stage", Stage)
-
-	GetStageSessionRequest_stageArn = GetStageSessionRequest.AddMember("stageArn", _StageArn)
-
-	GetStageSessionRequest_sessionId = GetStageSessionRequest.AddMember("sessionId", _StageSessionId)
-
-	GetStageSessionResponse_stageSession = GetStageSessionResponse.AddMember("stageSession", StageSession)
-
-	GetStorageConfigurationRequest_arn = GetStorageConfigurationRequest.AddMember("arn", _StorageConfigurationArn)
-
-	GetStorageConfigurationResponse_storageConfiguration = GetStorageConfigurationResponse.AddMember("storageConfiguration", StorageConfiguration)
-
-	ImportPublicKeyRequest_publicKeyMaterial = ImportPublicKeyRequest.AddMember("publicKeyMaterial", _PublicKeyMaterial)
-
-	ImportPublicKeyRequest_name = ImportPublicKeyRequest.AddMember("name", _PublicKeyName)
-
-	ImportPublicKeyRequest_tags = ImportPublicKeyRequest.AddMember("tags", _Tags)
-
-	ImportPublicKeyResponse_publicKey = ImportPublicKeyResponse.AddMember("publicKey", PublicKey)
-
-	ListCompositionsRequest_filterByStageArn = ListCompositionsRequest.AddMember("filterByStageArn", _StageArn)
-
-	ListCompositionsRequest_filterByEncoderConfigurationArn = ListCompositionsRequest.AddMember("filterByEncoderConfigurationArn", _EncoderConfigurationArn)
-
-	ListCompositionsRequest_nextToken = ListCompositionsRequest.AddMember("nextToken", _PaginationToken)
-
-	ListCompositionsRequest_maxResults = ListCompositionsRequest.AddMember("maxResults", _MaxCompositionResults)
-
-	ListCompositionsResponse_compositions = ListCompositionsResponse.AddMember("compositions", _CompositionSummaryList)
-
-	ListCompositionsResponse_nextToken = ListCompositionsResponse.AddMember("nextToken", _PaginationToken)
-
-	ListEncoderConfigurationsRequest_nextToken = ListEncoderConfigurationsRequest.AddMember("nextToken", _PaginationToken)
-
-	ListEncoderConfigurationsRequest_maxResults = ListEncoderConfigurationsRequest.AddMember("maxResults", _MaxEncoderConfigurationResults)
-
-	ListEncoderConfigurationsResponse_encoderConfigurations = ListEncoderConfigurationsResponse.AddMember("encoderConfigurations", _EncoderConfigurationSummaryList)
-
-	ListEncoderConfigurationsResponse_nextToken = ListEncoderConfigurationsResponse.AddMember("nextToken", _PaginationToken)
-
-	ListIngestConfigurationsRequest_filterByStageArn = ListIngestConfigurationsRequest.AddMember("filterByStageArn", _StageArn)
-
-	ListIngestConfigurationsRequest_filterByState = ListIngestConfigurationsRequest.AddMember("filterByState", _IngestConfigurationState)
-
-	ListIngestConfigurationsRequest_nextToken = ListIngestConfigurationsRequest.AddMember("nextToken", _PaginationToken)
-
-	ListIngestConfigurationsRequest_maxResults = ListIngestConfigurationsRequest.AddMember("maxResults", _MaxIngestConfigurationResults)
-
-	ListIngestConfigurationsResponse_ingestConfigurations = ListIngestConfigurationsResponse.AddMember("ingestConfigurations", _IngestConfigurationList)
-
-	ListIngestConfigurationsResponse_nextToken = ListIngestConfigurationsResponse.AddMember("nextToken", _PaginationToken)
-
-	ListParticipantEventsRequest_stageArn = ListParticipantEventsRequest.AddMember("stageArn", _StageArn)
-
-	ListParticipantEventsRequest_sessionId = ListParticipantEventsRequest.AddMember("sessionId", _StageSessionId)
-
-	ListParticipantEventsRequest_participantId = ListParticipantEventsRequest.AddMember("participantId", _ParticipantId)
-
-	ListParticipantEventsRequest_nextToken = ListParticipantEventsRequest.AddMember("nextToken", _PaginationToken)
-
-	ListParticipantEventsRequest_maxResults = ListParticipantEventsRequest.AddMember("maxResults", _MaxParticipantEventResults)
-
-	ListParticipantEventsResponse_events = ListParticipantEventsResponse.AddMember("events", _EventList)
-
-	ListParticipantEventsResponse_nextToken = ListParticipantEventsResponse.AddMember("nextToken", _PaginationToken)
-
-	ListParticipantReplicasRequest_sourceStageArn = ListParticipantReplicasRequest.AddMember("sourceStageArn", _StageArn)
-
-	ListParticipantReplicasRequest_participantId = ListParticipantReplicasRequest.AddMember("participantId", _ParticipantId)
-
-	ListParticipantReplicasRequest_nextToken = ListParticipantReplicasRequest.AddMember("nextToken", _PaginationToken)
-
-	ListParticipantReplicasRequest_maxResults = ListParticipantReplicasRequest.AddMember("maxResults", _MaxParticipantReplicaResults)
-
-	ListParticipantReplicasResponse_replicas = ListParticipantReplicasResponse.AddMember("replicas", _ParticipantReplicaList)
-
-	ListParticipantReplicasResponse_nextToken = ListParticipantReplicasResponse.AddMember("nextToken", _PaginationToken)
-
-	ListParticipantsRequest_stageArn = ListParticipantsRequest.AddMember("stageArn", _StageArn)
-
-	ListParticipantsRequest_sessionId = ListParticipantsRequest.AddMember("sessionId", _StageSessionId)
-
-	ListParticipantsRequest_filterByUserId = ListParticipantsRequest.AddMember("filterByUserId", _UserId)
-
-	ListParticipantsRequest_filterByPublished = ListParticipantsRequest.AddMember("filterByPublished", _Published)
-
-	ListParticipantsRequest_filterByState = ListParticipantsRequest.AddMember("filterByState", _ParticipantState)
-
-	ListParticipantsRequest_nextToken = ListParticipantsRequest.AddMember("nextToken", _PaginationToken)
-
-	ListParticipantsRequest_maxResults = ListParticipantsRequest.AddMember("maxResults", _MaxParticipantResults)
-
-	ListParticipantsRequest_filterByRecordingState = ListParticipantsRequest.AddMember("filterByRecordingState", _ParticipantRecordingFilterByRecordingState)
-
-	ListParticipantsResponse_participants = ListParticipantsResponse.AddMember("participants", _ParticipantList)
-
-	ListParticipantsResponse_nextToken = ListParticipantsResponse.AddMember("nextToken", _PaginationToken)
-
-	ListPublicKeysRequest_nextToken = ListPublicKeysRequest.AddMember("nextToken", _PaginationToken)
-
-	ListPublicKeysRequest_maxResults = ListPublicKeysRequest.AddMember("maxResults", _MaxPublicKeyResults)
-
-	ListPublicKeysResponse_publicKeys = ListPublicKeysResponse.AddMember("publicKeys", _PublicKeyList)
-
-	ListPublicKeysResponse_nextToken = ListPublicKeysResponse.AddMember("nextToken", _PaginationToken)
-
-	ListStageSessionsRequest_stageArn = ListStageSessionsRequest.AddMember("stageArn", _StageArn)
-
-	ListStageSessionsRequest_nextToken = ListStageSessionsRequest.AddMember("nextToken", _PaginationToken)
-
-	ListStageSessionsRequest_maxResults = ListStageSessionsRequest.AddMember("maxResults", _MaxStageSessionResults)
-
-	ListStageSessionsResponse_stageSessions = ListStageSessionsResponse.AddMember("stageSessions", _StageSessionList)
-
-	ListStageSessionsResponse_nextToken = ListStageSessionsResponse.AddMember("nextToken", _PaginationToken)
-
-	ListStagesRequest_nextToken = ListStagesRequest.AddMember("nextToken", _PaginationToken)
-
-	ListStagesRequest_maxResults = ListStagesRequest.AddMember("maxResults", _MaxStageResults)
-
-	ListStagesResponse_stages = ListStagesResponse.AddMember("stages", _StageSummaryList)
-
-	ListStagesResponse_nextToken = ListStagesResponse.AddMember("nextToken", _PaginationToken)
-
-	ListStorageConfigurationsRequest_nextToken = ListStorageConfigurationsRequest.AddMember("nextToken", _PaginationToken)
-
-	ListStorageConfigurationsRequest_maxResults = ListStorageConfigurationsRequest.AddMember("maxResults", _MaxStorageConfigurationResults)
-
-	ListStorageConfigurationsResponse_storageConfigurations = ListStorageConfigurationsResponse.AddMember("storageConfigurations", _StorageConfigurationSummaryList)
-
-	ListStorageConfigurationsResponse_nextToken = ListStorageConfigurationsResponse.AddMember("nextToken", _PaginationToken)
-
-	ListTagsForResourceRequest_resourceArn = ListTagsForResourceRequest.AddMember("resourceArn", _ResourceArn, &smithytraits.HTTPLabel{})
-
-	ListTagsForResourceResponse_tags = ListTagsForResourceResponse.AddMember("tags", _Tags)
-
-	StartCompositionRequest_stageArn = StartCompositionRequest.AddMember("stageArn", _StageArn)
-
-	StartCompositionRequest_idempotencyToken = StartCompositionRequest.AddMember("idempotencyToken", _CompositionClientToken)
-
-	StartCompositionRequest_layout = StartCompositionRequest.AddMember("layout", LayoutConfiguration)
-
-	StartCompositionRequest_destinations = StartCompositionRequest.AddMember("destinations", _DestinationConfigurationList)
-
-	StartCompositionRequest_tags = StartCompositionRequest.AddMember("tags", _Tags)
-
-	StartCompositionResponse_composition = StartCompositionResponse.AddMember("composition", Composition)
-
-	StartParticipantReplicationRequest_sourceStageArn = StartParticipantReplicationRequest.AddMember("sourceStageArn", _StageArn)
-
-	StartParticipantReplicationRequest_destinationStageArn = StartParticipantReplicationRequest.AddMember("destinationStageArn", _StageArn)
-
-	StartParticipantReplicationRequest_participantId = StartParticipantReplicationRequest.AddMember("participantId", _ParticipantId)
-
-	StartParticipantReplicationRequest_reconnectWindowSeconds = StartParticipantReplicationRequest.AddMember("reconnectWindowSeconds", _ReconnectWindowSeconds)
-
-	StartParticipantReplicationRequest_attributes = StartParticipantReplicationRequest.AddMember("attributes", _ParticipantAttributes)
-
-	StartParticipantReplicationResponse_accessControlAllowOrigin = StartParticipantReplicationResponse.AddMember("accessControlAllowOrigin", _String, &smithytraits.HTTPHeader{Name: "Access-Control-Allow-Origin"})
-
-	StartParticipantReplicationResponse_accessControlExposeHeaders = StartParticipantReplicationResponse.AddMember("accessControlExposeHeaders", _String, &smithytraits.HTTPHeader{Name: "Access-Control-Expose-Headers"})
-
-	StartParticipantReplicationResponse_cacheControl = StartParticipantReplicationResponse.AddMember("cacheControl", _String, &smithytraits.HTTPHeader{Name: "Cache-Control"})
-
-	StartParticipantReplicationResponse_contentSecurityPolicy = StartParticipantReplicationResponse.AddMember("contentSecurityPolicy", _String, &smithytraits.HTTPHeader{Name: "Content-Security-Policy"})
-
-	StartParticipantReplicationResponse_strictTransportSecurity = StartParticipantReplicationResponse.AddMember("strictTransportSecurity", _String, &smithytraits.HTTPHeader{Name: "Strict-Transport-Security"})
-
-	StartParticipantReplicationResponse_xContentTypeOptions = StartParticipantReplicationResponse.AddMember("xContentTypeOptions", _String, &smithytraits.HTTPHeader{Name: "X-Content-Type-Options"})
-
-	StartParticipantReplicationResponse_xFrameOptions = StartParticipantReplicationResponse.AddMember("xFrameOptions", _String, &smithytraits.HTTPHeader{Name: "X-Frame-Options"})
-
-	StopCompositionRequest_arn = StopCompositionRequest.AddMember("arn", _CompositionArn)
-
-	StopParticipantReplicationRequest_sourceStageArn = StopParticipantReplicationRequest.AddMember("sourceStageArn", _StageArn)
-
-	StopParticipantReplicationRequest_destinationStageArn = StopParticipantReplicationRequest.AddMember("destinationStageArn", _StageArn)
-
-	StopParticipantReplicationRequest_participantId = StopParticipantReplicationRequest.AddMember("participantId", _ParticipantId)
-
-	StopParticipantReplicationResponse_accessControlAllowOrigin = StopParticipantReplicationResponse.AddMember("accessControlAllowOrigin", _String, &smithytraits.HTTPHeader{Name: "Access-Control-Allow-Origin"})
-
-	StopParticipantReplicationResponse_accessControlExposeHeaders = StopParticipantReplicationResponse.AddMember("accessControlExposeHeaders", _String, &smithytraits.HTTPHeader{Name: "Access-Control-Expose-Headers"})
-
-	StopParticipantReplicationResponse_cacheControl = StopParticipantReplicationResponse.AddMember("cacheControl", _String, &smithytraits.HTTPHeader{Name: "Cache-Control"})
-
-	StopParticipantReplicationResponse_contentSecurityPolicy = StopParticipantReplicationResponse.AddMember("contentSecurityPolicy", _String, &smithytraits.HTTPHeader{Name: "Content-Security-Policy"})
-
-	StopParticipantReplicationResponse_strictTransportSecurity = StopParticipantReplicationResponse.AddMember("strictTransportSecurity", _String, &smithytraits.HTTPHeader{Name: "Strict-Transport-Security"})
-
-	StopParticipantReplicationResponse_xContentTypeOptions = StopParticipantReplicationResponse.AddMember("xContentTypeOptions", _String, &smithytraits.HTTPHeader{Name: "X-Content-Type-Options"})
-
-	StopParticipantReplicationResponse_xFrameOptions = StopParticipantReplicationResponse.AddMember("xFrameOptions", _String, &smithytraits.HTTPHeader{Name: "X-Frame-Options"})
-
-	TagResourceRequest_resourceArn = TagResourceRequest.AddMember("resourceArn", _ResourceArn, &smithytraits.HTTPLabel{})
-
-	TagResourceRequest_tags = TagResourceRequest.AddMember("tags", _Tags)
-
-	UntagResourceRequest_resourceArn = UntagResourceRequest.AddMember("resourceArn", _ResourceArn, &smithytraits.HTTPLabel{})
-
-	UntagResourceRequest_tagKeys = UntagResourceRequest.AddMember("tagKeys", _TagKeyList, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdateIngestConfigurationRequest_arn = UpdateIngestConfigurationRequest.AddMember("arn", _IngestConfigurationArn)
-
-	UpdateIngestConfigurationRequest_stageArn = UpdateIngestConfigurationRequest.AddMember("stageArn", _IngestConfigurationStageArn)
-
-	UpdateIngestConfigurationRequest_redundantIngest = UpdateIngestConfigurationRequest.AddMember("redundantIngest", _RedundantIngest)
-
-	UpdateIngestConfigurationResponse_accessControlAllowOrigin = UpdateIngestConfigurationResponse.AddMember("accessControlAllowOrigin", _String, &smithytraits.HTTPHeader{Name: "Access-Control-Allow-Origin"})
-
-	UpdateIngestConfigurationResponse_accessControlExposeHeaders = UpdateIngestConfigurationResponse.AddMember("accessControlExposeHeaders", _String, &smithytraits.HTTPHeader{Name: "Access-Control-Expose-Headers"})
-
-	UpdateIngestConfigurationResponse_cacheControl = UpdateIngestConfigurationResponse.AddMember("cacheControl", _String, &smithytraits.HTTPHeader{Name: "Cache-Control"})
-
-	UpdateIngestConfigurationResponse_contentSecurityPolicy = UpdateIngestConfigurationResponse.AddMember("contentSecurityPolicy", _String, &smithytraits.HTTPHeader{Name: "Content-Security-Policy"})
-
-	UpdateIngestConfigurationResponse_strictTransportSecurity = UpdateIngestConfigurationResponse.AddMember("strictTransportSecurity", _String, &smithytraits.HTTPHeader{Name: "Strict-Transport-Security"})
-
-	UpdateIngestConfigurationResponse_xContentTypeOptions = UpdateIngestConfigurationResponse.AddMember("xContentTypeOptions", _String, &smithytraits.HTTPHeader{Name: "X-Content-Type-Options"})
-
-	UpdateIngestConfigurationResponse_xFrameOptions = UpdateIngestConfigurationResponse.AddMember("xFrameOptions", _String, &smithytraits.HTTPHeader{Name: "X-Frame-Options"})
-
-	UpdateIngestConfigurationResponse_ingestConfiguration = UpdateIngestConfigurationResponse.AddMember("ingestConfiguration", IngestConfiguration)
-
-	UpdateStageRequest_arn = UpdateStageRequest.AddMember("arn", _StageArn)
-
-	UpdateStageRequest_name = UpdateStageRequest.AddMember("name", _StageName)
-
-	UpdateStageRequest_autoParticipantRecordingConfiguration = UpdateStageRequest.AddMember("autoParticipantRecordingConfiguration", AutoParticipantRecordingConfiguration)
-
-	UpdateStageResponse_stage = UpdateStageResponse.AddMember("stage", Stage)
-
+const ns = "com.amazonaws.ivsrealtime"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	kf = smithy.ShapeTypeFloat
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var ec5MN,
+	exiS5,
+	e6cSw,
+	euZG8,
+	e8Se6,
+	eERxr,
+	e61Fb,
+	e9Bxb,
+	eVAwX,
+	eipZe,
+	ejzJL,
+	eOAxV,
+	eoQbn,
+	ePKOu,
+	erNxr,
+	exk0E,
+	eM3bT,
+	eLW0q,
+	eEISV,
+	en1Qy,
+	esI2X,
+	e6De5,
+	eWNGf,
+	eN1RR,
+	eiIuD,
+	ePELc,
+	eYX9s,
+	earFB,
+	e8rtN,
+	eYBS5,
+	eM9Sf,
+	e0W5a,
+	ezOky,
+	erv6e,
+	euoPE,
+	eyDBc,
+	eTF9d,
+	edZFM,
+	emtfy,
+	eS852,
+	e5Yce,
+	erhKV, eImiq, er1Om, e7eCi, eBfAQ, e3pci, eZSWT, ebVHl, ei8b6, eWb3J,
+	eLhWu,
+	e0eZZ, el7Zv, e8df8, eIoef, eIFnz, eOBoa, eJrQW,
+	ebLcs,
+	eeoeL,
+	eQ92R,
+	ejmCI,
+	e0VfF, eqjUC, eO0ek,
+	epVOJ, eB83q, ebSRG, eEybo, el7iR, eBC8d, eyB1p, etp7S, ebC4z,
+	eb4Cb,
+	e6EPZ,
+	euJKQ, eufTD,
+	eCcDI,
+	e24Mw,
+	eKFnI, eY5WR, eaYo4, eLz7d, ez8xn, ejlJI, eRti0, ete1j,
+	erssM, e1SXN,
+	e6mIA, epTde, enkzU,
+	e2kQT, e0nb7,
+	erXRE, esaTu, eYaAy, erRCY, eM8Zv, eX0py, eKGU6, eH7Sq, exTXM, eYMsC,
+	eRpzK,
+	eQg6S, eR2E7, e5zEi, e6EyB, eQjt6, eYsFe, ev2y7,
+	ebQK4, efkFA, etcGw, eIQ4e,
+	eCkj2, e6cG4,
+	eUtzj,
+	eOJgt, eBG1V,
+	ehUsB, eFBmb,
+	eJqSO,
+	esuUV, e8Lj2, eJKyP, efxht, eBbY7,
+	e6van, eHng8,
+	eqSOO,
+	eKbik, eouwN, e8xvO, ecQWK, e3KyU,
+	e4Z6Y,
+	eIlC8, eAe7D,
+	ePLsT,
+	eAO7d, edDem, eY9Ez, e7W2S,
+	ejNjx, e3PW6,
+	elIeI,
+	eo44t, exxiw, eUYhj, ewY6w, eD8GY, eCB3t, ex4fY, e8VF2, e9pX6, eP6dG, e4tBg,
+	eexWY, ehmVK, e2FrM, eeE9m, eWFp3, eG4zd, eMGfv, eCm7L, eASGI, eyJP9, eRnAr, eYHUu, epyrd, esjMp, eClq6,
+	erinv, eBhAA,
+	e4AmB,
+	eokgB, epNzR, e0e68, ejINw, exOhy,
+	edFlk,
+	eLmHo, eQqi0, eG1Fa, evwBt, ebly5, ePQWh, ez58u,
+	epchx,
+	eGPCX,
+	eWYjB, elKSR, e83hh, eIb3Y, eq73m, eCpGc, eREA7, eKjmA, efptm, emnUm, eItes, eMYTL, ePPty,
+	eqY10,
+	eGktf, e8m8Z,
+	e9AtN,
+	e3hG0,
+	e6FtB,
+	eAAlj, eakox, eGYcV, eZUZ7, eHgk4, ea3wX, el2Pz, e4iad, e6fa0,
+	edFTT, ez58K, eIZLB,
+	egM92,
+	ew1MU, exJ9U, escST, eBQe3, ezrDR, eYcsQ, eaOUD, e31sY, ernjm, eGcYM,
+	eyHkj, eQNA3, eMHFu,
+	eKlgb,
+	ecURU,
+	e4hiE,
+	euSB7,
+	eHhGd,
+	eR79s,
+	eACSC,
+	eP5tN,
+	eIOqV,
+	e16wR,
+	e2mYY,
+	eMfLZ,
+	eoWpd, emKc7, eOf5e, eyNuz, eFSd5, eNbrd, e68Ky, eMjyf, eBpPt, eKASZ, exG3u, ekJmg, eJpOi, eZKkV, eaFw5, eufCV, eK6zT, eQCXv, eMjDL, epwKy, eXw52, e5LWd, egLmq,
+	ekrJi, e5mn4, eG4LC,
+	eNNAT,
+	e6D9j,
+	eLfRk, ehf1C,
+	eg6vS, eBhbG, eYQeC, eNRs9, e6Z7Y,
+	eDHAE,
+	e7t7K, eDZdG,
+	eiJvs, esacj, eTdvl, exsdy,
+	efZyX, eCRLh,
+	eNu7T,
+	eHA04,
+	edGkZ,
+	ezaY8,
+	eT40E,
+	eQxgN, eta6A, eljDI, egnqK, eDSk7, eghXZ, e56ev,
+	ejXJe, e7ZXu,
+	eue5M,
+	eBVZs, eE2w3, eijgG, eawG3, e8OYY, ejua1, eII79, etBR6, eLskc, epd3t, e2qo0, eqqsn, eU0fW,
+	eyKFk, e6q0q, e04nw, eIWir,
+	eLSNG, eiQQi, et9XJ, eIACG, eGprz, eXdbw, eboIq, eCUBa,
+	eABh9, eII4k, eRqyQ,
+	eAhgj, eyTv5,
+	e13Pz,
+	egse3, e63YS, ei2rO, e8oIA, e0609,
+	ehbVT, eCPzc,
+	emN5V,
+	eH5KL,
+	eiooi,
+	evoK3, epiuT,
+	eI0S1,
+	ePkZi,
+	eCioX, e3D6w, eN3i0, egxt2, e8NVN, eu6iQ, eMt4k, eDk9u, eErti, eiMvP,
+	eTJI5, eHIjq, eRTzf,
+	ePzAD, e4ey2, esHrw, edRlV, e0p5q, eqAIZ, epLJ3, evU0B, evuwK, eGBuF, e79hB, e2jSt,
+	ePNdr,
+	ei2aH,
+	eNewI, exV86, ekZ4S, e8U3h, eXSbl,
+	ecNT7,
+	ensC8, eG0G4, eoIvZ, eaIqY, ejSL9, eFWxd,
+	ec1zC,
+	eovwe,
+	eKcy9, erTaK,
+	euL6N,
+	epYEM,
+	es0y5, e6jOl, ePMrP, eXDEQ,
+	erZxc,
+	es1uG,
+	enW7H, e20JA, e9eiW,
+	ehX7g,
+	egWr7,
+	elB7m,
+	eVzGO, e9EEZ, eGD1m,
+	e8aWf, eO5dl,
+	euH2S,
+	e1ggb,
+	etnWl,
+	eL3Ec,
+	evunP, eCQyP, eVleM, eWSyO, eFSQe, eHjYk, ezhOb, e2VAB, eelsr, eQLTC,
+	eoY9E,
+	exPup, ez0pQ, eVX7Q, eyqbh, ewH43,
+	e0jiN, e6NBd,
+	e6s0l, e0lz8,
+	e0a0b, ezrlk, eNB9T, ewrZy, eNhFS, eoiLD, e74h5, ekKYN, etIqu, e1xMW,
+	ewlS6, eZyhh, e7Q90, eYro7, es2hU, e8v4Q, eh8Qi,
+	eXrpM,
+	eWqVR,
+	eahfu, eF6Xu, eBTTi, e6atS, eHHjE,
+	eZtfx,
+	ednGZ, e64l7, ezmwX, e3hKN,
+	ebGeP,
+	eXJlt, eSE4J,
+	eRKiT, e9ipd, eCLXX, eBtbN,
+	eDEd4, eO6bB, e3viu, ePg0Q, e8jqa,
+	eQSr9, eM7cE,
+	etZrR, e6aVt, e3OWL, ea9BX, e6DQH,
+	eeGYf,
+	enCmi,
+	eYBzQ, e71h7, e8Yad, eMqkQ, ejy6w,
+	e3ttd, eMDpG,
+	ePDOr,
+	eLdlk,
+	enU9A,
+	eB7IJ, euv5f,
+	eoKcR, eprvF, edVqP,
+	eH8rv,
+	eqSon,
+	ey0Oj, eJjbj, ef4ZZ,
+	ernNM, eoMA0, exKyh,
+	eOGkE, eOfnd,
+	elmv1,
+	eS4SE,
+	eOfYK, edWqR, eup1J, e0tfA, e0LHj, en2PE, eV34X, ej2k0, eZQqo, eVXn0,
+	ecJEn, eXZAr, epvKT, eGJwY, ehm5b,
+	eckIa, eouN6, eRco3, ewdeq, eGPfH,
+	evEfq, ei7Hn, eHfnH, e13nE,
+	enjJD,
+	epZQK, em86I, eS0Fy, e9ETC,
+	e60bZ, e6VTa,
+	eJKr8, eSZyn, e6mZg, eaL9c, ecLsh, eHqFH, eH0Tq, eANga, e1q94,
+	eTXNj, exZWs, ekjls, e4Own, e5AZe, eVJNQ, e7eTN, eoxdJ, eNFRx,
+	em6in, efGcF, eXK8k, el5Ad, e15T4, exD6y,
+	eNMaZ, eKZz3,
+	eavZA, eBvR5, eFGYB, eN9xJ, eCB9P,
+	eZxmk, e6Quk, eBU8k,
+	eYJeO, eKRQ2, eLZA5, e1P7c,
+	e7rRo, emVhL,
+	emuNo, eujG5,
+	eUnhS,
+	epStx, eEHLW, evpPX,
+	ebIZp,
+	ePeW4, e444f,
+	emd9w,
+	eZdmA, ewFlt,
+	enT2Y,
+	ejjFO, eh6gl,
+	ePvqS,
+	e9GHA, eUZMn, eGj3P, eZCg7,
+	eK4S7,
+	eUvD3, e9Ch6,
+	edodq, eCAEr,
+	eo2m5, eZX4K,
+	epZSj, eQz3V,
+	eABlC, e3WRu,
+	ec024, ezBQf,
+	eUTpi, ehIiP, emKMT, eeuH0,
+	ems4w, euH4i,
+	e0WxJ, e1dx4,
+	e4T6d, eQn4y,
+	ehUF1, eloGR,
+	eRCFY, elGLQ,
+	eRcXP, eLHeE, eUpZw,
+	ee1de, eTD4i,
+	eBOwl, eL6Yg,
+	eGZZT, e9zW9,
+	ermgv, eOH5s, eC5QE, eQoeI,
+	e3FUJ, eIUTN,
+	eLnxy, es3NB, eJTQb, ekLns, e9lDI,
+	eLZLn, eJrE0, e1zAY,
+	ejJ8P, e0hVK, eCqha,
+	e7jyN, e3CzC, etdAE,
+	eg6aZ, eXHjV, eqSOQ, eDttN, ekXVr,
+	eoETs, eoFS4, eNcFE,
+	e9MsO, eykxq, e4NTk, eHEKf, eZMa1, elnAn,
+	eXWVY, eqWtu, enmRf,
+	em39r, eE4k2, etCe3, ezItk, egZ0J,
+	eqgww, e0d70, eP6vO,
+	eEr68, enHbU, eR9Ub, ew3wG, ejJsO, e0yq3, eixi4, eSZNc, ewMBE,
+	e9mhh, eGdSH, euODA,
+	eJrnl, eeKB0, eKcpk,
+	ecVdT, eA4sM, elEfQ,
+	eur55, eeaze, ebG3m, evuHR,
+	eh380, ewT6s, e1IyS,
+	eviSM, eReNZ, euoan,
+	eelIN, efW33, eYZSD,
+	enYlb, eVmar, eq8yD,
+	eqK81, e7Tmx, eeKrv,
+	ehTxW, er9js,
+	eafXZ, eHWdi,
+	eMtBt, eCOkm,
+	eWtm8,
+	eD6WY, e3867, ensTR, efJlG, e5H2u, elHOf,
+	e14D0, e5Yvx,
+	eAOgs, eX7hM, eXFTi, ewLLW, eINtV, epIhE,
+	eZQfb, efPZk, eIXiH, eRNrR, e3KoJ, eDkrm, eJSuS, e6nkC,
+	enMpv, eyTum,
+	eXAry,
+	e0Q5v, elpdn, e9Xxu, e40fU,
+	er7FC, eHANy, e04l9, e6IRp, e4HOc, e99sd, e7RhR, ePdVs,
+	eHpCO, eyYnI, eTwZT,
+	euaLD,
+	eHL0K, e0qZ7, e38Ee,
+	eR4oi,
+	e7KfZ, enjfE, erP3E, ezj2y,
+	ezB2G, esv7U, el7M1, e5vy0, e7FSJ, eA4W1, eCD36, ezGDw, eWMlJ,
+	eIwtP, eSvgL, eMyqj, eqy3O,
+	eSQlM, eG3ov smithy.SchemaExtensions
+
+var ic5MN = n("CreateEncoderConfiguration")
+var ixiS5 = n("CreateIngestConfiguration")
+var i6cSw = n("CreateParticipantToken")
+var iuZG8 = n("CreateStage")
+var i8Se6 = n("CreateStorageConfiguration")
+var iERxr = n("DeleteEncoderConfiguration")
+var i61Fb = n("DeleteIngestConfiguration")
+var i9Bxb = n("DeletePublicKey")
+var iVAwX = n("DeleteStage")
+var iipZe = n("DeleteStorageConfiguration")
+var ijzJL = n("DisconnectParticipant")
+var iOAxV = n("GetComposition")
+var ioQbn = n("GetEncoderConfiguration")
+var iPKOu = n("GetIngestConfiguration")
+var irNxr = n("GetParticipant")
+var ixk0E = n("GetPublicKey")
+var iM3bT = n("GetStage")
+var iLW0q = n("GetStageSession")
+var iEISV = n("GetStorageConfiguration")
+var in1Qy = n("ImportPublicKey")
+var isI2X = n("ListCompositions")
+var i6De5 = n("ListEncoderConfigurations")
+var iWNGf = n("ListIngestConfigurations")
+var iN1RR = n("ListParticipantEvents")
+var iiIuD = n("ListParticipantReplicas")
+var iPELc = n("ListParticipants")
+var iYX9s = n("ListPublicKeys")
+var iarFB = n("ListStages")
+var i8rtN = n("ListStageSessions")
+var iYBS5 = n("ListStorageConfigurations")
+var iM9Sf = n("ListTagsForResource")
+var i0W5a = n("RevokeConnectionToken")
+var izOky = n("StartComposition")
+var irv6e = n("StartParticipantReplication")
+var iuoPE = n("StopComposition")
+var iyDBc = n("StopParticipantReplication")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var imtfy = n("UpdateIngestConfiguration")
+var iS852 = n("UpdateStage")
+var i5Yce = n("AmazonInteractiveVideoServiceRealTime")
+var irhKV = n("AccessDeniedException")
+var iLhWu = n("AttributeKey")
+var i0eZZ = n("AutoParticipantRecordingConfiguration")
+var ibLcs = n("AutoParticipantRecordingStorageConfigurationArn")
+var ieoeL = n("Bitrate")
+var iQ92R = n("Boolean")
+var ijmCI = n("ChannelArn")
+var i0VfF = n("ChannelDestinationConfiguration")
+var ipVOJ = n("Composition")
+var ib4Cb = n("CompositionArn")
+var i6EPZ = n("CompositionClientToken")
+var iuJKQ = n("CompositionRecordingHlsConfiguration")
+var iCcDI = n("CompositionRecordingTargetSegmentDurationSeconds")
+var i24Mw = n("CompositionState")
+var iKFnI = n("CompositionSummary")
+var irssM = n("CompositionSummaryList")
+var i6mIA = n("CompositionThumbnailConfiguration")
+var i2kQT = n("CompositionThumbnailConfigurationList")
+var irXRE = n("ConflictException")
+var iRpzK = n("ConnectionTokenId")
+var iQg6S = n("Destination")
+var ibQK4 = n("DestinationConfiguration")
+var iCkj2 = n("DestinationConfigurationList")
+var iUtzj = n("DestinationConfigurationName")
+var iOJgt = n("DestinationDetail")
+var ihUsB = n("DestinationList")
+var iJqSO = n("DestinationState")
+var isuUV = n("DestinationSummary")
+var i6van = n("DestinationSummaryList")
+var iqSOO = n("DisconnectParticipantReason")
+var iKbik = n("EncoderConfiguration")
+var i4Z6Y = n("EncoderConfigurationArn")
+var iIlC8 = n("EncoderConfigurationArnList")
+var iPLsT = n("EncoderConfigurationName")
+var iAO7d = n("EncoderConfigurationSummary")
+var ijNjx = n("EncoderConfigurationSummaryList")
+var ilIeI = n("errorMessage")
+var io44t = n("Event")
+var iexWY = n("EventErrorCode")
+var irinv = n("EventList")
+var i4AmB = n("EventName")
+var iokgB = n("ExchangedParticipantToken")
+var idFlk = n("Framerate")
+var iLmHo = n("GridConfiguration")
+var ipchx = n("GridGap")
+var iGPCX = n("Height")
+var iWYjB = n("IngestConfiguration")
+var iqY10 = n("IngestConfigurationArn")
+var iGktf = n("IngestConfigurationList")
+var i9AtN = n("IngestConfigurationName")
+var i3hG0 = n("IngestConfigurationStageArn")
+var i6FtB = n("IngestConfigurationState")
+var iAAlj = n("IngestConfigurationSummary")
+var idFTT = n("IngestProtocol")
+var igM92 = n("InsecureIngest")
+var iw1MU = n("InternalServerException")
+var iyHkj = n("LayoutConfiguration")
+var iKlgb = n("MaxCompositionResults")
+var icURU = n("MaxEncoderConfigurationResults")
+var i4hiE = n("MaxIngestConfigurationResults")
+var iuSB7 = n("MaxParticipantEventResults")
+var iHhGd = n("MaxParticipantReplicaResults")
+var iR79s = n("MaxParticipantResults")
+var iACSC = n("MaxPublicKeyResults")
+var iP5tN = n("MaxStageResults")
+var iIOqV = n("MaxStageSessionResults")
+var i16wR = n("MaxStorageConfigurationResults")
+var i2mYY = n("OmitStoppedVideo")
+var iMfLZ = n("PaginationToken")
+var ioWpd = n("Participant")
+var ikrJi = n("ParticipantAttributes")
+var iNNAT = n("ParticipantClientAttribute")
+var i6D9j = n("ParticipantId")
+var iLfRk = n("ParticipantList")
+var ig6vS = n("ParticipantProtocol")
+var iDHAE = n("ParticipantRecordingFilterByRecordingState")
+var i7t7K = n("ParticipantRecordingHlsConfiguration")
+var iiJvs = n("ParticipantRecordingMediaType")
+var ifZyX = n("ParticipantRecordingMediaTypeList")
+var iNu7T = n("ParticipantRecordingReconnectWindowSeconds")
+var iHA04 = n("ParticipantRecordingS3BucketName")
+var idGkZ = n("ParticipantRecordingS3Prefix")
+var izaY8 = n("ParticipantRecordingState")
+var iT40E = n("ParticipantRecordingTargetSegmentDurationSeconds")
+var iQxgN = n("ParticipantReplica")
+var ijXJe = n("ParticipantReplicaList")
+var iue5M = n("ParticipantState")
+var iBVZs = n("ParticipantSummary")
+var iyKFk = n("ParticipantThumbnailConfiguration")
+var iLSNG = n("ParticipantToken")
+var iABh9 = n("ParticipantTokenAttributes")
+var iAhgj = n("ParticipantTokenCapabilities")
+var i13Pz = n("ParticipantTokenCapability")
+var igse3 = n("ParticipantTokenConfiguration")
+var ihbVT = n("ParticipantTokenConfigurations")
+var imN5V = n("ParticipantTokenDurationMinutes")
+var iH5KL = n("ParticipantTokenExpirationTime")
+var iiooi = n("ParticipantTokenId")
+var ivoK3 = n("ParticipantTokenList")
+var iI0S1 = n("ParticipantTokenString")
+var iPkZi = n("ParticipantTokenUserId")
+var iCioX = n("PendingVerification")
+var iTJI5 = n("PipBehavior")
+var iPzAD = n("PipConfiguration")
+var iPNdr = n("PipHeight")
+var ii2aH = n("PipOffset")
+var iNewI = n("PipPosition")
+var icNT7 = n("PipWidth")
+var insC8 = n("PublicKey")
+var ic1zC = n("PublicKeyArn")
+var iovwe = n("PublicKeyFingerprint")
+var iKcy9 = n("PublicKeyList")
+var iuL6N = n("PublicKeyMaterial")
+var ipYEM = n("PublicKeyName")
+var is0y5 = n("PublicKeySummary")
+var irZxc = n("Published")
+var is1uG = n("ReconnectWindowSeconds")
+var inW7H = n("RecordingConfiguration")
+var ihX7g = n("RecordingConfigurationFormat")
+var igWr7 = n("RecordParticipantReplicas")
+var ilB7m = n("RedundantIngest")
+var iVzGO = n("RedundantIngestCredential")
+var i8aWf = n("RedundantIngestCredentials")
+var iuH2S = n("Replica")
+var i1ggb = n("ReplicationState")
+var itnWl = n("ReplicationType")
+var iL3Ec = n("ResourceArn")
+var ivunP = n("ResourceNotFoundException")
+var ioY9E = n("S3BucketName")
+var ixPup = n("S3DestinationConfiguration")
+var i0jiN = n("S3Detail")
+var i6s0l = n("S3StorageConfiguration")
+var i0a0b = n("ServiceQuotaExceededException")
+var iwlS6 = n("Stage")
+var iXrpM = n("StageArn")
+var iWqVR = n("StageEndpoint")
+var iahfu = n("StageEndpoints")
+var iZtfx = n("StageName")
+var idnGZ = n("StageSession")
+var ibGeP = n("StageSessionId")
+var iXJlt = n("StageSessionList")
+var iRKiT = n("StageSessionSummary")
+var iDEd4 = n("StageSummary")
+var iQSr9 = n("StageSummaryList")
+var itZrR = n("StorageConfiguration")
+var ieGYf = n("StorageConfigurationArn")
+var inCmi = n("StorageConfigurationName")
+var iYBzQ = n("StorageConfigurationSummary")
+var i3ttd = n("StorageConfigurationSummaryList")
+var iPDOr = n("StreamKey")
+var iLdlk = n("String")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var iqSon = n("ThumbnailIntervalSeconds")
+var iy0Oj = n("ThumbnailRecordingMode")
+var irnNM = n("ThumbnailStorageType")
+var iOGkE = n("ThumbnailStorageTypeList")
+var ilmv1 = n("Time")
+var iS4SE = n("UserId")
+var iOfYK = n("ValidationException")
+var icJEn = n("Video")
+var ickIa = n("VideoAspectRatio")
+var ivEfq = n("VideoFillMode")
+var injJD = n("Width")
+var ipZQK = n("CreateEncoderConfigurationRequest")
+var i60bZ = n("CreateEncoderConfigurationResponse")
+var iJKr8 = n("CreateIngestConfigurationRequest")
+var iTXNj = n("CreateIngestConfigurationResponse")
+var im6in = n("CreateParticipantTokenRequest")
+var iNMaZ = n("CreateParticipantTokenResponse")
+var iavZA = n("CreateStageRequest")
+var iZxmk = n("CreateStageResponse")
+var iYJeO = n("CreateStorageConfigurationRequest")
+var i7rRo = n("CreateStorageConfigurationResponse")
+var imuNo = n("DeleteEncoderConfigurationRequest")
+var iUnhS = n("DeleteEncoderConfigurationResponse")
+var ipStx = n("DeleteIngestConfigurationRequest")
+var ibIZp = n("DeleteIngestConfigurationResponse")
+var iPeW4 = n("DeletePublicKeyRequest")
+var imd9w = n("DeletePublicKeyResponse")
+var iZdmA = n("DeleteStageRequest")
+var inT2Y = n("DeleteStageResponse")
+var ijjFO = n("DeleteStorageConfigurationRequest")
+var iPvqS = n("DeleteStorageConfigurationResponse")
+var i9GHA = n("DisconnectParticipantRequest")
+var iK4S7 = n("DisconnectParticipantResponse")
+var iUvD3 = n("GetCompositionRequest")
+var idodq = n("GetCompositionResponse")
+var io2m5 = n("GetEncoderConfigurationRequest")
+var ipZSj = n("GetEncoderConfigurationResponse")
+var iABlC = n("GetIngestConfigurationRequest")
+var ic024 = n("GetIngestConfigurationResponse")
+var iUTpi = n("GetParticipantRequest")
+var ims4w = n("GetParticipantResponse")
+var i0WxJ = n("GetPublicKeyRequest")
+var i4T6d = n("GetPublicKeyResponse")
+var ihUF1 = n("GetStageRequest")
+var iRCFY = n("GetStageResponse")
+var iRcXP = n("GetStageSessionRequest")
+var ie1de = n("GetStageSessionResponse")
+var iBOwl = n("GetStorageConfigurationRequest")
+var iGZZT = n("GetStorageConfigurationResponse")
+var irmgv = n("ImportPublicKeyRequest")
+var i3FUJ = n("ImportPublicKeyResponse")
+var iLnxy = n("ListCompositionsRequest")
+var iLZLn = n("ListCompositionsResponse")
+var ijJ8P = n("ListEncoderConfigurationsRequest")
+var i7jyN = n("ListEncoderConfigurationsResponse")
+var ig6aZ = n("ListIngestConfigurationsRequest")
+var ioETs = n("ListIngestConfigurationsResponse")
+var i9MsO = n("ListParticipantEventsRequest")
+var iXWVY = n("ListParticipantEventsResponse")
+var im39r = n("ListParticipantReplicasRequest")
+var iqgww = n("ListParticipantReplicasResponse")
+var iEr68 = n("ListParticipantsRequest")
+var i9mhh = n("ListParticipantsResponse")
+var iJrnl = n("ListPublicKeysRequest")
+var icVdT = n("ListPublicKeysResponse")
+var iur55 = n("ListStageSessionsRequest")
+var ih380 = n("ListStageSessionsResponse")
+var iviSM = n("ListStagesRequest")
+var ielIN = n("ListStagesResponse")
+var inYlb = n("ListStorageConfigurationsRequest")
+var iqK81 = n("ListStorageConfigurationsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iMtBt = n("RevokeConnectionTokenRequest")
+var iWtm8 = n("RevokeConnectionTokenResponse")
+var iD6WY = n("StartCompositionRequest")
+var i14D0 = n("StartCompositionResponse")
+var iAOgs = n("StartParticipantReplicationRequest")
+var iZQfb = n("StartParticipantReplicationResponse")
+var inMpv = n("StopCompositionRequest")
+var iXAry = n("StopCompositionResponse")
+var i0Q5v = n("StopParticipantReplicationRequest")
+var ir7FC = n("StopParticipantReplicationResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var i7KfZ = n("UpdateIngestConfigurationRequest")
+var izB2G = n("UpdateIngestConfigurationResponse")
+var iIwtP = n("UpdateStageRequest")
+var iSQlM = n("UpdateStageResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/CreateEncoderConfiguration",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/CreateIngestConfiguration",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/CreateParticipantToken",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/CreateStage",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/CreateStorageConfiguration",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/DeleteEncoderConfiguration",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/DeleteIngestConfiguration",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/DeletePublicKey",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/DeleteStage",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/DeleteStorageConfiguration",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/DisconnectParticipant",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/GetComposition",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/GetEncoderConfiguration",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/GetIngestConfiguration",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/GetParticipant",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/GetPublicKey",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/GetStage",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/GetStageSession",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/GetStorageConfiguration",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/ImportPublicKey",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/ListCompositions",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/ListEncoderConfigurations",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/ListIngestConfigurations",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/ListParticipantEvents",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/ListParticipantReplicas",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/ListParticipants",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/ListPublicKeys",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/ListStages",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/ListStageSessions",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/ListStorageConfigurations",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/RevokeConnectionToken",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/StartComposition",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/StartParticipantReplication",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/StopComposition",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/StopParticipantReplication",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/UpdateIngestConfiguration",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/UpdateStage",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Access-Control-Allow-Origin"}}, DirectMask: 0x80}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Access-Control-Expose-Headers"}}, DirectMask: 0x80}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Cache-Control"}}, DirectMask: 0x80}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Security-Policy"}}, DirectMask: 0x80}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Strict-Transport-Security"}}, DirectMask: 0x80}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Content-Type-Options"}}, DirectMask: 0x80}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Frame-Options"}}, DirectMask: 0x80}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-ErrorType"}}, DirectMask: 0x80}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var mrhKV = lh(&hrhKV, &sImiq, &sr1Om, &s7eCi, &sBfAQ, &s3pci, &sZSWT, &sbVHl, &si8b6, &sWb3J)
+var m0eZZ = l(&sl7Zv, &s8df8, &sIoef, &sIFnz, &sOBoa, &sJrQW)
+var m0VfF = l(&sqjUC, &sO0ek)
+var mpVOJ = l(&sB83q, &sbSRG, &sEybo, &sl7iR, &sBC8d, &syB1p, &stp7S, &sbC4z)
+var muJKQ = l(&sufTD)
+var mKFnI = l(&sY5WR, &saYo4, &sLz7d, &sz8xn, &sjlJI, &sRti0, &ste1j)
+var mrssM = l(&s1SXN)
+var m6mIA = l(&spTde, &snkzU)
+var m2kQT = l(&s0nb7)
+var mrXRE = lh(&hrXRE, &ssaTu, &sYaAy, &srRCY, &sM8Zv, &sX0py, &sKGU6, &sH7Sq, &sxTXM, &sYMsC)
+var mQg6S = l(&sR2E7, &s5zEi, &s6EyB, &sQjt6, &sYsFe, &sv2y7)
+var mbQK4 = l(&sfkFA, &stcGw, &sIQ4e)
+var mCkj2 = l(&s6cG4)
+var mOJgt = l(&sBG1V)
+var mhUsB = l(&sFBmb)
+var msuUV = l(&s8Lj2, &sJKyP, &sfxht, &sBbY7)
+var m6van = l(&sHng8)
+var mKbik = l(&souwN, &s8xvO, &scQWK, &s3KyU)
+var mIlC8 = l(&sAe7D)
+var mAO7d = l(&sdDem, &sY9Ez, &s7W2S)
+var mjNjx = l(&s3PW6)
+var mo44t = lh(&ho44t, &sxxiw, &sUYhj, &swY6w, &sD8GY, &sCB3t, &sx4fY, &s8VF2, &s9pX6, &sP6dG, &s4tBg)
+var mexWY = lh(&hexWY, &shmVK, &s2FrM, &seE9m, &sWFp3, &sG4zd, &sMGfv, &sCm7L, &sASGI, &syJP9, &sRnAr, &sYHUu, &spyrd, &ssjMp, &sClq6)
+var mrinv = l(&sBhAA)
+var mokgB = l(&spNzR, &s0e68, &sjINw, &sxOhy)
+var mLmHo = l(&sQqi0, &sG1Fa, &svwBt, &sbly5, &sPQWh, &sz58u)
+var mWYjB = lh(&hWYjB, &slKSR, &s83hh, &sIb3Y, &sq73m, &sCpGc, &sREA7, &sKjmA, &sfptm, &smnUm, &sItes, &sMYTL, &sPPty)
+var mGktf = l(&s8m8Z)
+var mAAlj = l(&sakox, &sGYcV, &sZUZ7, &sHgk4, &sa3wX, &sl2Pz, &s4iad, &s6fa0)
+var mdFTT = l(&sz58K, &sIZLB)
+var mw1MU = lh(&hw1MU, &sxJ9U, &sscST, &sBQe3, &szrDR, &sYcsQ, &saOUD, &s31sY, &srnjm, &sGcYM)
+var myHkj = l(&sQNA3, &sMHFu)
+var moWpd = lh(&hoWpd, &smKc7, &sOf5e, &syNuz, &sFSd5, &sNbrd, &s68Ky, &sMjyf, &sBpPt, &sKASZ, &sxG3u, &skJmg, &sJpOi, &sZKkV, &saFw5, &sufCV, &sK6zT, &sQCXv, &sMjDL, &spwKy, &sXw52, &s5LWd, &sgLmq)
+var mkrJi = l(&s5mn4, &sG4LC)
+var mLfRk = l(&shf1C)
+var mg6vS = l(&sBhbG, &sYQeC, &sNRs9, &s6Z7Y)
+var m7t7K = l(&sDZdG)
+var miJvs = l(&ssacj, &sTdvl, &sxsdy)
+var mfZyX = l(&sCRLh)
+var mQxgN = l(&sta6A, &sljDI, &sgnqK, &sDSk7, &sghXZ, &s56ev)
+var mjXJe = l(&s7ZXu)
+var mBVZs = lh(&hBVZs, &sE2w3, &sijgG, &sawG3, &s8OYY, &sjua1, &sII79, &stBR6, &sLskc, &spd3t, &s2qo0, &sqqsn, &sU0fW)
+var myKFk = l(&s6q0q, &s04nw, &sIWir)
+var mLSNG = l(&siQQi, &st9XJ, &sIACG, &sGprz, &sXdbw, &sboIq, &sCUBa)
+var mABh9 = l(&sII4k, &sRqyQ)
+var mAhgj = l(&syTv5)
+var mgse3 = l(&s63YS, &si2rO, &s8oIA, &s0609)
+var mhbVT = l(&sCPzc)
+var mvoK3 = l(&spiuT)
+var mCioX = lh(&hCioX, &s3D6w, &sN3i0, &sgxt2, &s8NVN, &su6iQ, &sMt4k, &sDk9u, &sErti, &siMvP)
+var mTJI5 = l(&sHIjq, &sRTzf)
+var mPzAD = lh(&hPzAD, &s4ey2, &ssHrw, &sdRlV, &s0p5q, &sqAIZ, &spLJ3, &svU0B, &svuwK, &sGBuF, &s79hB, &s2jSt)
+var mNewI = l(&sxV86, &skZ4S, &s8U3h, &sXSbl)
+var mnsC8 = l(&sG0G4, &soIvZ, &saIqY, &sjSL9, &sFWxd)
+var mKcy9 = l(&srTaK)
+var ms0y5 = l(&s6jOl, &sPMrP, &sXDEQ)
+var mnW7H = l(&s20JA, &s9eiW)
+var mVzGO = l(&s9EEZ, &sGD1m)
+var m8aWf = l(&sO5dl)
+var mvunP = lh(&hvunP, &sCQyP, &sVleM, &sWSyO, &sFSQe, &sHjYk, &szhOb, &s2VAB, &selsr, &sQLTC)
+var mxPup = l(&sz0pQ, &sVX7Q, &syqbh, &swH43)
+var m0jiN = l(&s6NBd)
+var m6s0l = l(&s0lz8)
+var m0a0b = lh(&h0a0b, &szrlk, &sNB9T, &swrZy, &sNhFS, &soiLD, &s74h5, &skKYN, &stIqu, &s1xMW)
+var mwlS6 = l(&sZyhh, &s7Q90, &sYro7, &ss2hU, &s8v4Q, &sh8Qi)
+var mahfu = l(&sF6Xu, &sBTTi, &s6atS, &sHHjE)
+var mdnGZ = l(&s64l7, &szmwX, &s3hKN)
+var mXJlt = l(&sSE4J)
+var mRKiT = l(&s9ipd, &sCLXX, &sBtbN)
+var mDEd4 = l(&sO6bB, &s3viu, &sPg0Q, &s8jqa)
+var mQSr9 = l(&sM7cE)
+var mtZrR = l(&s6aVt, &s3OWL, &sa9BX, &s6DQH)
+var mYBzQ = l(&s71h7, &s8Yad, &sMqkQ, &sjy6w)
+var m3ttd = l(&sMDpG)
+var mB7IJ = l(&suv5f)
+var moKcR = l(&sprvF, &sdVqP)
+var my0Oj = l(&sJjbj, &sf4ZZ)
+var mrnNM = l(&soMA0, &sxKyh)
+var mOGkE = l(&sOfnd)
+var mOfYK = lh(&hOfYK, &sdWqR, &sup1J, &s0tfA, &s0LHj, &sn2PE, &sV34X, &sj2k0, &sZQqo, &sVXn0)
+var mcJEn = l(&sXZAr, &spvKT, &sGJwY, &shm5b)
+var mckIa = l(&souN6, &sRco3, &swdeq, &sGPfH)
+var mvEfq = l(&si7Hn, &sHfnH, &s13nE)
+var mpZQK = l(&sm86I, &sS0Fy, &s9ETC)
+var m60bZ = l(&s6VTa)
+var mJKr8 = l(&sSZyn, &s6mZg, &saL9c, &scLsh, &sHqFH, &sH0Tq, &sANga, &s1q94)
+var mTXNj = l(&sxZWs, &skjls, &s4Own, &s5AZe, &sVJNQ, &s7eTN, &soxdJ, &sNFRx)
+var mm6in = l(&sfGcF, &sXK8k, &sl5Ad, &s15T4, &sxD6y)
+var mNMaZ = l(&sKZz3)
+var mavZA = l(&sBvR5, &sFGYB, &sN9xJ, &sCB9P)
+var mZxmk = l(&s6Quk, &sBU8k)
+var mYJeO = l(&sKRQ2, &sLZA5, &s1P7c)
+var m7rRo = l(&smVhL)
+var mmuNo = l(&sujG5)
+var mpStx = l(&sEHLW, &svpPX)
+var mPeW4 = l(&s444f)
+var mZdmA = l(&swFlt)
+var mjjFO = l(&sh6gl)
+var m9GHA = l(&sUZMn, &sGj3P, &sZCg7)
+var mUvD3 = l(&s9Ch6)
+var mdodq = l(&sCAEr)
+var mo2m5 = l(&sZX4K)
+var mpZSj = l(&sQz3V)
+var mABlC = l(&s3WRu)
+var mc024 = l(&szBQf)
+var mUTpi = l(&shIiP, &smKMT, &seuH0)
+var mms4w = l(&suH4i)
+var m0WxJ = l(&s1dx4)
+var m4T6d = l(&sQn4y)
+var mhUF1 = l(&sloGR)
+var mRCFY = l(&slGLQ)
+var mRcXP = l(&sLHeE, &sUpZw)
+var me1de = l(&sTD4i)
+var mBOwl = l(&sL6Yg)
+var mGZZT = l(&s9zW9)
+var mrmgv = l(&sOH5s, &sC5QE, &sQoeI)
+var m3FUJ = l(&sIUTN)
+var mLnxy = l(&ss3NB, &sJTQb, &skLns, &s9lDI)
+var mLZLn = l(&sJrE0, &s1zAY)
+var mjJ8P = l(&s0hVK, &sCqha)
+var m7jyN = l(&s3CzC, &stdAE)
+var mg6aZ = l(&sXHjV, &sqSOQ, &sDttN, &skXVr)
+var moETs = l(&soFS4, &sNcFE)
+var m9MsO = l(&sykxq, &s4NTk, &sHEKf, &sZMa1, &slnAn)
+var mXWVY = l(&sqWtu, &snmRf)
+var mm39r = l(&sE4k2, &stCe3, &szItk, &sgZ0J)
+var mqgww = l(&s0d70, &sP6vO)
+var mEr68 = l(&snHbU, &sR9Ub, &sw3wG, &sjJsO, &s0yq3, &sixi4, &sSZNc, &swMBE)
+var m9mhh = l(&sGdSH, &suODA)
+var mJrnl = l(&seKB0, &sKcpk)
+var mcVdT = l(&sA4sM, &slEfQ)
+var mur55 = l(&seaze, &sbG3m, &svuHR)
+var mh380 = l(&swT6s, &s1IyS)
+var mviSM = l(&sReNZ, &suoan)
+var melIN = l(&sfW33, &sYZSD)
+var mnYlb = l(&sVmar, &sq8yD)
+var mqK81 = l(&s7Tmx, &seKrv)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&sHWdi)
+var mMtBt = l(&sCOkm)
+var mD6WY = l(&s3867, &snsTR, &sfJlG, &s5H2u, &slHOf)
+var m14D0 = l(&s5Yvx)
+var mAOgs = l(&sX7hM, &sXFTi, &swLLW, &sINtV, &spIhE)
+var mZQfb = l(&sfPZk, &sIXiH, &sRNrR, &s3KoJ, &sDkrm, &sJSuS, &s6nkC)
+var mnMpv = l(&syTum)
+var m0Q5v = l(&slpdn, &s9Xxu, &s40fU)
+var mr7FC = l(&sHANy, &s04l9, &s6IRp, &s4HOc, &s99sd, &s7RhR, &sPdVs)
+var mHpCO = l(&syYnI, &sTwZT)
+var mHL0K = l(&s0qZ7, &s38Ee)
+var m7KfZ = l(&snjfE, &srP3E, &szj2y)
+var mzB2G = l(&ssv7U, &sl7M1, &s5vy0, &s7FSJ, &sA4W1, &sCD36, &szGDw, &sWMlJ)
+var mIwtP = l(&sSvgL, &sMyqj, &sqy3O)
+var mSQlM = l(&sG3ov)
+
+var hrhKV = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	3, 0, 0, 9, 0, 2, 0, 0, 0, 0, 0, 7, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+	6, 0, 0, 0, 4, 5, 8, 0,
+}}
+var hrXRE = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	3, 0, 0, 9, 0, 2, 0, 0, 0, 0, 0, 7, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+	6, 0, 0, 0, 4, 5, 8, 0,
+}}
+var ho44t = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 5, 0, 0, 9, 1, 8, 0, 2, 7, 10, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0,
+	0, 0, 0, 0, 0, 4, 0, 0,
+}}
+var hexWY = smithy.MemberHash{Seed: 24, Slots: []uint16{
+	0, 11, 7, 9, 0, 0, 1, 0, 0, 12, 0, 0, 0, 0, 13, 2, 0, 6, 3, 0, 4, 10, 0, 0,
+	8, 0, 14, 0, 0, 0, 5, 0,
+}}
+var hWYjB = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	2, 0, 7, 0, 12, 6, 1, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 11, 0, 0, 0, 0, 0,
+	0, 0, 10, 9, 8, 4, 3, 0,
+}}
+var hw1MU = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	3, 0, 0, 9, 0, 2, 0, 0, 0, 0, 0, 7, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+	6, 0, 0, 0, 4, 5, 8, 0,
+}}
+var hoWpd = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 0, 11, 4, 0, 1, 0, 20, 13, 0, 0, 0, 0, 0, 0, 0, 0, 15, 10, 0, 0, 0, 0, 9,
+	0, 21, 16, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 17, 2, 22, 5, 0, 12, 0, 0, 0,
+	0, 7, 0, 18, 0, 0, 0, 0, 0, 0, 0, 0, 6, 14, 19, 0,
+}}
+var hBVZs = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	7, 8, 0, 0, 0, 1, 0, 9, 0, 4, 0, 0, 11, 0, 0, 3, 0, 0, 0, 0, 0, 0, 2, 6,
+	0, 0, 12, 0, 0, 10, 5, 0,
+}}
+var hCioX = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	3, 0, 0, 9, 0, 2, 0, 0, 0, 0, 0, 7, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+	6, 0, 0, 0, 4, 5, 8, 0,
+}}
+var hPzAD = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	3, 0, 0, 0, 11, 7, 6, 0, 0, 0, 0, 0, 9, 10, 0, 0, 0, 0, 0, 8, 1, 4, 0, 0,
+	5, 2, 0, 0, 0, 0, 0, 0,
+}}
+var hvunP = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	3, 0, 0, 9, 0, 2, 0, 0, 0, 0, 0, 7, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+	6, 0, 0, 0, 4, 5, 8, 0,
+}}
+var h0a0b = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	3, 0, 0, 9, 0, 2, 0, 0, 0, 0, 0, 7, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+	6, 0, 0, 0, 4, 5, 8, 0,
+}}
+var hOfYK = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	3, 0, 0, 9, 0, 2, 0, 0, 0, 0, 0, 7, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+	6, 0, 0, 0, 4, 5, 8, 0,
+}}
+
+var sc5MN = s(&ic5MN, nil, &t1, kO, &ec5MN)
+var sxiS5 = s(&ixiS5, nil, &t2, kO, &exiS5)
+var s6cSw = s(&i6cSw, nil, &t3, kO, &e6cSw)
+var suZG8 = s(&iuZG8, nil, &t4, kO, &euZG8)
+var s8Se6 = s(&i8Se6, nil, &t5, kO, &e8Se6)
+var sERxr = s(&iERxr, nil, &t6, kO, &eERxr)
+var s61Fb = s(&i61Fb, nil, &t7, kO, &e61Fb)
+var s9Bxb = s(&i9Bxb, nil, &t8, kO, &e9Bxb)
+var sVAwX = s(&iVAwX, nil, &t9, kO, &eVAwX)
+var sipZe = s(&iipZe, nil, &t10, kO, &eipZe)
+var sjzJL = s(&ijzJL, nil, &t11, kO, &ejzJL)
+var sOAxV = s(&iOAxV, nil, &t12, kO, &eOAxV)
+var soQbn = s(&ioQbn, nil, &t13, kO, &eoQbn)
+var sPKOu = s(&iPKOu, nil, &t14, kO, &ePKOu)
+var srNxr = s(&irNxr, nil, &t15, kO, &erNxr)
+var sxk0E = s(&ixk0E, nil, &t16, kO, &exk0E)
+var sM3bT = s(&iM3bT, nil, &t17, kO, &eM3bT)
+var sLW0q = s(&iLW0q, nil, &t18, kO, &eLW0q)
+var sEISV = s(&iEISV, nil, &t19, kO, &eEISV)
+var sn1Qy = s(&in1Qy, nil, &t20, kO, &en1Qy)
+var ssI2X = s(&isI2X, nil, &t21, kO, &esI2X)
+var s6De5 = s(&i6De5, nil, &t22, kO, &e6De5)
+var sWNGf = s(&iWNGf, nil, &t23, kO, &eWNGf)
+var sN1RR = s(&iN1RR, nil, &t24, kO, &eN1RR)
+var siIuD = s(&iiIuD, nil, &t25, kO, &eiIuD)
+var sPELc = s(&iPELc, nil, &t26, kO, &ePELc)
+var sYX9s = s(&iYX9s, nil, &t27, kO, &eYX9s)
+var sarFB = s(&iarFB, nil, &t28, kO, &earFB)
+var s8rtN = s(&i8rtN, nil, &t29, kO, &e8rtN)
+var sYBS5 = s(&iYBS5, nil, &t30, kO, &eYBS5)
+var sM9Sf = s(&iM9Sf, nil, &t31, kO, &eM9Sf)
+var s0W5a = s(&i0W5a, nil, &t32, kO, &e0W5a)
+var szOky = s(&izOky, nil, &t33, kO, &ezOky)
+var srv6e = s(&irv6e, nil, &t34, kO, &erv6e)
+var suoPE = s(&iuoPE, nil, &t35, kO, &euoPE)
+var syDBc = s(&iyDBc, nil, &t36, kO, &eyDBc)
+var sTF9d = s(&iTF9d, nil, &t37, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t38, kO, &edZFM)
+var smtfy = s(&imtfy, nil, &t39, kO, &emtfy)
+var sS852 = s(&iS852, nil, &t40, kO, &eS852)
+var s5Yce = s(&i5Yce, nil, nil, kV, &e5Yce)
+var srhKV = s(&irhKV, &mrhKV, &t41, kT, &erhKV)
+var sImiq = f("accessControlAllowOrigin", &iLdlk, nil, &t42, ks, &eImiq)
+var sr1Om = f("accessControlExposeHeaders", &iLdlk, nil, &t43, ks, &er1Om)
+var s7eCi = f("cacheControl", &iLdlk, nil, &t44, ks, &e7eCi)
+var sBfAQ = f("contentSecurityPolicy", &iLdlk, nil, &t45, ks, &eBfAQ)
+var s3pci = f("strictTransportSecurity", &iLdlk, nil, &t46, ks, &e3pci)
+var sZSWT = f("xContentTypeOptions", &iLdlk, nil, &t47, ks, &eZSWT)
+var sbVHl = f("xFrameOptions", &iLdlk, nil, &t48, ks, &ebVHl)
+var si8b6 = f("xAmznErrorType", &iLdlk, nil, &t49, ks, &ei8b6)
+var sWb3J = f("exceptionMessage", &ilIeI, nil, nil, ks, &eWb3J)
+var sLhWu = s(&iLhWu, nil, nil, ks, &eLhWu)
+var s0eZZ = s(&i0eZZ, &m0eZZ, nil, kT, &e0eZZ)
+var sl7Zv = f("storageConfigurationArn", &ibLcs, nil, nil, ks, &el7Zv)
+var s8df8 = f("mediaTypes", &ifZyX, &mfZyX, nil, kL, &e8df8)
+var sIoef = f("thumbnailConfiguration", &iyKFk, &myKFk, nil, kT, &eIoef)
+var sIFnz = f("recordingReconnectWindowSeconds", &iNu7T, nil, nil, ki, &eIFnz)
+var sOBoa = f("hlsConfiguration", &i7t7K, &m7t7K, nil, kT, &eOBoa)
+var sJrQW = f("recordParticipantReplicas", &igWr7, nil, nil, kz, &eJrQW)
+var sbLcs = s(&ibLcs, nil, nil, ks, &ebLcs)
+var seoeL = s(&ieoeL, nil, nil, ki, &eeoeL)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sjmCI = s(&ijmCI, nil, nil, ks, &ejmCI)
+var s0VfF = s(&i0VfF, &m0VfF, nil, kT, &e0VfF)
+var sqjUC = f("channelArn", &ijmCI, nil, nil, ks, &eqjUC)
+var sO0ek = f("encoderConfigurationArn", &i4Z6Y, nil, nil, ks, &eO0ek)
+var spVOJ = s(&ipVOJ, &mpVOJ, nil, kT, &epVOJ)
+var sB83q = f("arn", &ib4Cb, nil, nil, ks, &eB83q)
+var sbSRG = f("stageArn", &iXrpM, nil, nil, ks, &ebSRG)
+var sEybo = f("state", &i24Mw, nil, nil, ks, &eEybo)
+var sl7iR = f("layout", &iyHkj, &myHkj, nil, kT, &el7iR)
+var sBC8d = f("destinations", &ihUsB, &mhUsB, nil, kL, &eBC8d)
+var syB1p = f("tags", &ioKcR, &moKcR, nil, kM, &eyB1p)
+var stp7S = f("startTime", &ilmv1, nil, &t50, kt, &etp7S)
+var sbC4z = f("endTime", &ilmv1, nil, &t50, kt, &ebC4z)
+var sb4Cb = s(&ib4Cb, nil, nil, ks, &eb4Cb)
+var s6EPZ = s(&i6EPZ, nil, nil, ks, &e6EPZ)
+var suJKQ = s(&iuJKQ, &muJKQ, nil, kT, &euJKQ)
+var sufTD = f("targetSegmentDurationSeconds", &iCcDI, nil, nil, ki, &eufTD)
+var sCcDI = s(&iCcDI, nil, nil, ki, &eCcDI)
+var s24Mw = s(&i24Mw, nil, nil, ks, &e24Mw)
+var sKFnI = s(&iKFnI, &mKFnI, nil, kT, &eKFnI)
+var sY5WR = f("arn", &ib4Cb, nil, nil, ks, &eY5WR)
+var saYo4 = f("stageArn", &iXrpM, nil, nil, ks, &eaYo4)
+var sLz7d = f("destinations", &i6van, &m6van, nil, kL, &eLz7d)
+var sz8xn = f("state", &i24Mw, nil, nil, ks, &ez8xn)
+var sjlJI = f("tags", &ioKcR, &moKcR, nil, kM, &ejlJI)
+var sRti0 = f("startTime", &ilmv1, nil, &t50, kt, &eRti0)
+var ste1j = f("endTime", &ilmv1, nil, &t50, kt, &ete1j)
+var srssM = s(&irssM, &mrssM, nil, kL, &erssM)
+var s1SXN = f("member", &iKFnI, &mKFnI, nil, kT, &e1SXN)
+var s6mIA = s(&i6mIA, &m6mIA, nil, kT, &e6mIA)
+var spTde = f("targetIntervalSeconds", &iqSon, nil, nil, ki, &epTde)
+var snkzU = f("storage", &iOGkE, &mOGkE, nil, kL, &enkzU)
+var s2kQT = s(&i2kQT, &m2kQT, nil, kL, &e2kQT)
+var s0nb7 = f("member", &i6mIA, &m6mIA, nil, kT, &e0nb7)
+var srXRE = s(&irXRE, &mrXRE, &t51, kT, &erXRE)
+var ssaTu = f("accessControlAllowOrigin", &iLdlk, nil, &t42, ks, &esaTu)
+var sYaAy = f("accessControlExposeHeaders", &iLdlk, nil, &t43, ks, &eYaAy)
+var srRCY = f("cacheControl", &iLdlk, nil, &t44, ks, &erRCY)
+var sM8Zv = f("contentSecurityPolicy", &iLdlk, nil, &t45, ks, &eM8Zv)
+var sX0py = f("strictTransportSecurity", &iLdlk, nil, &t46, ks, &eX0py)
+var sKGU6 = f("xContentTypeOptions", &iLdlk, nil, &t47, ks, &eKGU6)
+var sH7Sq = f("xFrameOptions", &iLdlk, nil, &t48, ks, &eH7Sq)
+var sxTXM = f("xAmznErrorType", &iLdlk, nil, &t49, ks, &exTXM)
+var sYMsC = f("exceptionMessage", &ilIeI, nil, nil, ks, &eYMsC)
+var sRpzK = s(&iRpzK, nil, nil, ks, &eRpzK)
+var sQg6S = s(&iQg6S, &mQg6S, nil, kT, &eQg6S)
+var sR2E7 = f("id", &iLdlk, nil, nil, ks, &eR2E7)
+var s5zEi = f("state", &iJqSO, nil, nil, ks, &e5zEi)
+var s6EyB = f("startTime", &ilmv1, nil, &t50, kt, &e6EyB)
+var sQjt6 = f("endTime", &ilmv1, nil, &t50, kt, &eQjt6)
+var sYsFe = f("configuration", &ibQK4, &mbQK4, nil, kT, &eYsFe)
+var sv2y7 = f("detail", &iOJgt, &mOJgt, nil, kT, &ev2y7)
+var sbQK4 = s(&ibQK4, &mbQK4, nil, kT, &ebQK4)
+var sfkFA = f("name", &iUtzj, nil, nil, ks, &efkFA)
+var stcGw = f("channel", &i0VfF, &m0VfF, nil, kT, &etcGw)
+var sIQ4e = f("s3", &ixPup, &mxPup, nil, kT, &eIQ4e)
+var sCkj2 = s(&iCkj2, &mCkj2, nil, kL, &eCkj2)
+var s6cG4 = f("member", &ibQK4, &mbQK4, nil, kT, &e6cG4)
+var sUtzj = s(&iUtzj, nil, nil, ks, &eUtzj)
+var sOJgt = s(&iOJgt, &mOJgt, nil, kT, &eOJgt)
+var sBG1V = f("s3", &i0jiN, &m0jiN, nil, kT, &eBG1V)
+var shUsB = s(&ihUsB, &mhUsB, nil, kL, &ehUsB)
+var sFBmb = f("member", &iQg6S, &mQg6S, nil, kT, &eFBmb)
+var sJqSO = s(&iJqSO, nil, nil, ks, &eJqSO)
+var ssuUV = s(&isuUV, &msuUV, nil, kT, &esuUV)
+var s8Lj2 = f("id", &iLdlk, nil, nil, ks, &e8Lj2)
+var sJKyP = f("state", &iJqSO, nil, nil, ks, &eJKyP)
+var sfxht = f("startTime", &ilmv1, nil, &t50, kt, &efxht)
+var sBbY7 = f("endTime", &ilmv1, nil, &t50, kt, &eBbY7)
+var s6van = s(&i6van, &m6van, nil, kL, &e6van)
+var sHng8 = f("member", &isuUV, &msuUV, nil, kT, &eHng8)
+var sqSOO = s(&iqSOO, nil, nil, ks, &eqSOO)
+var sKbik = s(&iKbik, &mKbik, nil, kT, &eKbik)
+var souwN = f("arn", &i4Z6Y, nil, nil, ks, &eouwN)
+var s8xvO = f("name", &iPLsT, nil, nil, ks, &e8xvO)
+var scQWK = f("video", &icJEn, &mcJEn, nil, kT, &ecQWK)
+var s3KyU = f("tags", &ioKcR, &moKcR, nil, kM, &e3KyU)
+var s4Z6Y = s(&i4Z6Y, nil, nil, ks, &e4Z6Y)
+var sIlC8 = s(&iIlC8, &mIlC8, nil, kL, &eIlC8)
+var sAe7D = f("member", &i4Z6Y, nil, nil, ks, &eAe7D)
+var sPLsT = s(&iPLsT, nil, nil, ks, &ePLsT)
+var sAO7d = s(&iAO7d, &mAO7d, nil, kT, &eAO7d)
+var sdDem = f("arn", &i4Z6Y, nil, nil, ks, &edDem)
+var sY9Ez = f("name", &iPLsT, nil, nil, ks, &eY9Ez)
+var s7W2S = f("tags", &ioKcR, &moKcR, nil, kM, &e7W2S)
+var sjNjx = s(&ijNjx, &mjNjx, nil, kL, &ejNjx)
+var s3PW6 = f("member", &iAO7d, &mAO7d, nil, kT, &e3PW6)
+var slIeI = s(&ilIeI, nil, nil, ks, &elIeI)
+var so44t = s(&io44t, &mo44t, nil, kT, &eo44t)
+var sxxiw = f("name", &i4AmB, nil, nil, ks, &exxiw)
+var sUYhj = f("participantId", &i6D9j, nil, nil, ks, &eUYhj)
+var swY6w = f("eventTime", &ilmv1, nil, &t50, kt, &ewY6w)
+var sD8GY = f("remoteParticipantId", &i6D9j, nil, nil, ks, &eD8GY)
+var sCB3t = f("errorCode", &iexWY, &mexWY, nil, ke, &eCB3t)
+var sx4fY = f("destinationStageArn", &iXrpM, nil, nil, ks, &ex4fY)
+var s8VF2 = f("destinationSessionId", &ibGeP, nil, nil, ks, &e8VF2)
+var s9pX6 = f("replica", &iuH2S, nil, nil, kz, &e9pX6)
+var sP6dG = f("previousToken", &iokgB, &mokgB, nil, kT, &eP6dG)
+var s4tBg = f("newToken", &iokgB, &mokgB, nil, kT, &e4tBg)
+var sexWY = s(&iexWY, &mexWY, nil, ke, &eexWY)
+var shmVK = f("INSUFFICIENT_CAPABILITIES", &pUnit, nil, nil, kT, &ehmVK)
+var s2FrM = f("QUOTA_EXCEEDED", &pUnit, nil, nil, kT, &e2FrM)
+var seE9m = f("PUBLISHER_NOT_FOUND", &pUnit, nil, nil, kT, &eeE9m)
+var sWFp3 = f("BITRATE_EXCEEDED", &pUnit, nil, nil, kT, &eWFp3)
+var sG4zd = f("RESOLUTION_EXCEEDED", &pUnit, nil, nil, kT, &eG4zd)
+var sMGfv = f("STREAM_DURATION_EXCEEDED", &pUnit, nil, nil, kT, &eMGfv)
+var sCm7L = f("INVALID_AUDIO_CODEC", &pUnit, nil, nil, kT, &eCm7L)
+var sASGI = f("INVALID_VIDEO_CODEC", &pUnit, nil, nil, kT, &eASGI)
+var syJP9 = f("INVALID_PROTOCOL", &pUnit, nil, nil, kT, &eyJP9)
+var sRnAr = f("INVALID_STREAM_KEY", &pUnit, nil, nil, kT, &eRnAr)
+var sYHUu = f("REUSE_OF_STREAM_KEY", &pUnit, nil, nil, kT, &eYHUu)
+var spyrd = f("B_FRAME_PRESENT", &pUnit, nil, nil, kT, &epyrd)
+var ssjMp = f("INVALID_INPUT", &pUnit, nil, nil, kT, &esjMp)
+var sClq6 = f("INTERNAL_SERVER_EXCEPTION", &pUnit, nil, nil, kT, &eClq6)
+var srinv = s(&irinv, &mrinv, nil, kL, &erinv)
+var sBhAA = f("member", &io44t, &mo44t, nil, kT, &eBhAA)
+var s4AmB = s(&i4AmB, nil, nil, ks, &e4AmB)
+var sokgB = s(&iokgB, &mokgB, nil, kT, &eokgB)
+var spNzR = f("capabilities", &iAhgj, &mAhgj, nil, kL, &epNzR)
+var s0e68 = f("attributes", &iABh9, &mABh9, nil, kM, &e0e68)
+var sjINw = f("userId", &iPkZi, nil, nil, ks, &ejINw)
+var sxOhy = f("expirationTime", &iH5KL, nil, &t50, kt, &exOhy)
+var sdFlk = s(&idFlk, nil, nil, kf, &edFlk)
+var sLmHo = s(&iLmHo, &mLmHo, nil, kT, &eLmHo)
+var sQqi0 = f("featuredParticipantAttribute", &iLhWu, nil, nil, ks, &eQqi0)
+var sG1Fa = f("omitStoppedVideo", &i2mYY, nil, nil, kz, &eG1Fa)
+var svwBt = f("videoAspectRatio", &ickIa, &mckIa, nil, ke, &evwBt)
+var sbly5 = f("videoFillMode", &ivEfq, &mvEfq, nil, ke, &ebly5)
+var sPQWh = f("gridGap", &ipchx, nil, nil, ki, &ePQWh)
+var sz58u = f("participantOrderAttribute", &iLhWu, nil, nil, ks, &ez58u)
+var spchx = s(&ipchx, nil, nil, ki, &epchx)
+var sGPCX = s(&iGPCX, nil, nil, ki, &eGPCX)
+var sWYjB = s(&iWYjB, &mWYjB, nil, kT, &eWYjB)
+var slKSR = f("name", &i9AtN, nil, nil, ks, &elKSR)
+var s83hh = f("arn", &iqY10, nil, nil, ks, &e83hh)
+var sIb3Y = f("ingestProtocol", &idFTT, &mdFTT, nil, ke, &eIb3Y)
+var sq73m = f("streamKey", &iPDOr, nil, &t52, ks, &eq73m)
+var sCpGc = f("stageArn", &i3hG0, nil, nil, ks, &eCpGc)
+var sREA7 = f("participantId", &i6D9j, nil, nil, ks, &eREA7)
+var sKjmA = f("state", &i6FtB, nil, nil, ks, &eKjmA)
+var sfptm = f("userId", &iS4SE, nil, nil, ks, &efptm)
+var smnUm = f("redundantIngest", &ilB7m, nil, nil, kz, &emnUm)
+var sItes = f("redundantIngestCredentials", &i8aWf, &m8aWf, nil, kL, &eItes)
+var sMYTL = f("attributes", &ikrJi, &mkrJi, nil, kM, &eMYTL)
+var sPPty = f("tags", &ioKcR, &moKcR, nil, kM, &ePPty)
+var sqY10 = s(&iqY10, nil, nil, ks, &eqY10)
+var sGktf = s(&iGktf, &mGktf, nil, kL, &eGktf)
+var s8m8Z = f("member", &iAAlj, &mAAlj, nil, kT, &e8m8Z)
+var s9AtN = s(&i9AtN, nil, nil, ks, &e9AtN)
+var s3hG0 = s(&i3hG0, nil, nil, ks, &e3hG0)
+var s6FtB = s(&i6FtB, nil, nil, ks, &e6FtB)
+var sAAlj = s(&iAAlj, &mAAlj, nil, kT, &eAAlj)
+var sakox = f("name", &i9AtN, nil, nil, ks, &eakox)
+var sGYcV = f("arn", &iqY10, nil, nil, ks, &eGYcV)
+var sZUZ7 = f("ingestProtocol", &idFTT, &mdFTT, nil, ke, &eZUZ7)
+var sHgk4 = f("stageArn", &i3hG0, nil, nil, ks, &eHgk4)
+var sa3wX = f("participantId", &i6D9j, nil, nil, ks, &ea3wX)
+var sl2Pz = f("state", &i6FtB, nil, nil, ks, &el2Pz)
+var s4iad = f("userId", &iS4SE, nil, nil, ks, &e4iad)
+var s6fa0 = f("redundantIngest", &ilB7m, nil, nil, kz, &e6fa0)
+var sdFTT = s(&idFTT, &mdFTT, nil, ke, &edFTT)
+var sz58K = f("RTMP", &pUnit, nil, nil, kT, &ez58K)
+var sIZLB = f("RTMPS", &pUnit, nil, nil, kT, &eIZLB)
+var sgM92 = s(&igM92, nil, nil, kz, &egM92)
+var sw1MU = s(&iw1MU, &mw1MU, &t53, kT, &ew1MU)
+var sxJ9U = f("accessControlAllowOrigin", &iLdlk, nil, &t42, ks, &exJ9U)
+var sscST = f("accessControlExposeHeaders", &iLdlk, nil, &t43, ks, &escST)
+var sBQe3 = f("cacheControl", &iLdlk, nil, &t44, ks, &eBQe3)
+var szrDR = f("contentSecurityPolicy", &iLdlk, nil, &t45, ks, &ezrDR)
+var sYcsQ = f("strictTransportSecurity", &iLdlk, nil, &t46, ks, &eYcsQ)
+var saOUD = f("xContentTypeOptions", &iLdlk, nil, &t47, ks, &eaOUD)
+var s31sY = f("xFrameOptions", &iLdlk, nil, &t48, ks, &e31sY)
+var srnjm = f("xAmznErrorType", &iLdlk, nil, &t49, ks, &ernjm)
+var sGcYM = f("exceptionMessage", &ilIeI, nil, nil, ks, &eGcYM)
+var syHkj = s(&iyHkj, &myHkj, nil, kT, &eyHkj)
+var sQNA3 = f("grid", &iLmHo, &mLmHo, nil, kT, &eQNA3)
+var sMHFu = f("pip", &iPzAD, &mPzAD, nil, kT, &eMHFu)
+var sKlgb = s(&iKlgb, nil, nil, ki, &eKlgb)
+var scURU = s(&icURU, nil, nil, ki, &ecURU)
+var s4hiE = s(&i4hiE, nil, nil, ki, &e4hiE)
+var suSB7 = s(&iuSB7, nil, nil, ki, &euSB7)
+var sHhGd = s(&iHhGd, nil, nil, ki, &eHhGd)
+var sR79s = s(&iR79s, nil, nil, ki, &eR79s)
+var sACSC = s(&iACSC, nil, nil, ki, &eACSC)
+var sP5tN = s(&iP5tN, nil, nil, ki, &eP5tN)
+var sIOqV = s(&iIOqV, nil, nil, ki, &eIOqV)
+var s16wR = s(&i16wR, nil, nil, ki, &e16wR)
+var s2mYY = s(&i2mYY, nil, nil, kz, &e2mYY)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var soWpd = s(&ioWpd, &moWpd, nil, kT, &eoWpd)
+var smKc7 = f("participantId", &i6D9j, nil, nil, ks, &emKc7)
+var sOf5e = f("userId", &iS4SE, nil, nil, ks, &eOf5e)
+var syNuz = f("state", &iue5M, nil, nil, ks, &eyNuz)
+var sFSd5 = f("firstJoinTime", &ilmv1, nil, &t50, kt, &eFSd5)
+var sNbrd = f("attributes", &ikrJi, &mkrJi, nil, kM, &eNbrd)
+var s68Ky = f("published", &irZxc, nil, nil, kz, &e68Ky)
+var sMjyf = f("ispName", &iNNAT, nil, nil, ks, &eMjyf)
+var sBpPt = f("osName", &iNNAT, nil, nil, ks, &eBpPt)
+var sKASZ = f("osVersion", &iNNAT, nil, nil, ks, &eKASZ)
+var sxG3u = f("browserName", &iNNAT, nil, nil, ks, &exG3u)
+var skJmg = f("browserVersion", &iNNAT, nil, nil, ks, &ekJmg)
+var sJpOi = f("sdkVersion", &iNNAT, nil, nil, ks, &eJpOi)
+var sZKkV = f("recordingS3BucketName", &iHA04, nil, nil, ks, &eZKkV)
+var saFw5 = f("recordingS3Prefix", &idGkZ, nil, nil, ks, &eaFw5)
+var sufCV = f("recordingState", &izaY8, nil, nil, ks, &eufCV)
+var sK6zT = f("protocol", &ig6vS, &mg6vS, nil, ke, &eK6zT)
+var sQCXv = f("replicationType", &itnWl, nil, nil, ks, &eQCXv)
+var sMjDL = f("replicationState", &i1ggb, nil, nil, ks, &eMjDL)
+var spwKy = f("sourceStageArn", &iXrpM, nil, nil, ks, &epwKy)
+var sXw52 = f("sourceSessionId", &ibGeP, nil, nil, ks, &eXw52)
+var s5LWd = f("redundantIngest", &ilB7m, nil, nil, kz, &e5LWd)
+var sgLmq = f("ingestConfigurationArn", &iqY10, nil, nil, ks, &egLmq)
+var skrJi = s(&ikrJi, &mkrJi, nil, kM, &ekrJi)
+var s5mn4 = f("key", &iLdlk, nil, nil, ks, &e5mn4)
+var sG4LC = f("value", &iLdlk, nil, nil, ks, &eG4LC)
+var sNNAT = s(&iNNAT, nil, nil, ks, &eNNAT)
+var s6D9j = s(&i6D9j, nil, nil, ks, &e6D9j)
+var sLfRk = s(&iLfRk, &mLfRk, nil, kL, &eLfRk)
+var shf1C = f("member", &iBVZs, &mBVZs, nil, kT, &ehf1C)
+var sg6vS = s(&ig6vS, &mg6vS, nil, ke, &eg6vS)
+var sBhbG = f("UNKNOWN", &pUnit, nil, nil, kT, &eBhbG)
+var sYQeC = f("WHIP", &pUnit, nil, nil, kT, &eYQeC)
+var sNRs9 = f("RTMP", &pUnit, nil, nil, kT, &eNRs9)
+var s6Z7Y = f("RTMPS", &pUnit, nil, nil, kT, &e6Z7Y)
+var sDHAE = s(&iDHAE, nil, nil, ks, &eDHAE)
+var s7t7K = s(&i7t7K, &m7t7K, nil, kT, &e7t7K)
+var sDZdG = f("targetSegmentDurationSeconds", &iT40E, nil, nil, ki, &eDZdG)
+var siJvs = s(&iiJvs, &miJvs, nil, ke, &eiJvs)
+var ssacj = f("AUDIO_VIDEO", &pUnit, nil, nil, kT, &esacj)
+var sTdvl = f("AUDIO_ONLY", &pUnit, nil, nil, kT, &eTdvl)
+var sxsdy = f("NONE", &pUnit, nil, nil, kT, &exsdy)
+var sfZyX = s(&ifZyX, &mfZyX, nil, kL, &efZyX)
+var sCRLh = f("member", &iiJvs, &miJvs, nil, ke, &eCRLh)
+var sNu7T = s(&iNu7T, nil, nil, ki, &eNu7T)
+var sHA04 = s(&iHA04, nil, nil, ks, &eHA04)
+var sdGkZ = s(&idGkZ, nil, nil, ks, &edGkZ)
+var szaY8 = s(&izaY8, nil, nil, ks, &ezaY8)
+var sT40E = s(&iT40E, nil, nil, ki, &eT40E)
+var sQxgN = s(&iQxgN, &mQxgN, nil, kT, &eQxgN)
+var sta6A = f("sourceStageArn", &iXrpM, nil, nil, ks, &eta6A)
+var sljDI = f("participantId", &i6D9j, nil, nil, ks, &eljDI)
+var sgnqK = f("sourceSessionId", &ibGeP, nil, nil, ks, &egnqK)
+var sDSk7 = f("destinationStageArn", &iXrpM, nil, nil, ks, &eDSk7)
+var sghXZ = f("destinationSessionId", &ibGeP, nil, nil, ks, &eghXZ)
+var s56ev = f("replicationState", &i1ggb, nil, nil, ks, &e56ev)
+var sjXJe = s(&ijXJe, &mjXJe, nil, kL, &ejXJe)
+var s7ZXu = f("member", &iQxgN, &mQxgN, nil, kT, &e7ZXu)
+var sue5M = s(&iue5M, nil, nil, ks, &eue5M)
+var sBVZs = s(&iBVZs, &mBVZs, nil, kT, &eBVZs)
+var sE2w3 = f("participantId", &i6D9j, nil, nil, ks, &eE2w3)
+var sijgG = f("userId", &iS4SE, nil, nil, ks, &eijgG)
+var sawG3 = f("state", &iue5M, nil, nil, ks, &eawG3)
+var s8OYY = f("firstJoinTime", &ilmv1, nil, &t50, kt, &e8OYY)
+var sjua1 = f("published", &irZxc, nil, nil, kz, &ejua1)
+var sII79 = f("recordingState", &izaY8, nil, nil, ks, &eII79)
+var stBR6 = f("replicationType", &itnWl, nil, nil, ks, &etBR6)
+var sLskc = f("replicationState", &i1ggb, nil, nil, ks, &eLskc)
+var spd3t = f("sourceStageArn", &iXrpM, nil, nil, ks, &epd3t)
+var s2qo0 = f("sourceSessionId", &ibGeP, nil, nil, ks, &e2qo0)
+var sqqsn = f("redundantIngest", &ilB7m, nil, nil, kz, &eqqsn)
+var sU0fW = f("ingestConfigurationArn", &iqY10, nil, nil, ks, &eU0fW)
+var syKFk = s(&iyKFk, &myKFk, nil, kT, &eyKFk)
+var s6q0q = f("targetIntervalSeconds", &iqSon, nil, nil, ki, &e6q0q)
+var s04nw = f("storage", &iOGkE, &mOGkE, nil, kL, &e04nw)
+var sIWir = f("recordingMode", &iy0Oj, &my0Oj, nil, ke, &eIWir)
+var sLSNG = s(&iLSNG, &mLSNG, nil, kT, &eLSNG)
+var siQQi = f("participantId", &iiooi, nil, nil, ks, &eiQQi)
+var st9XJ = f("token", &iI0S1, nil, &t52, ks, &et9XJ)
+var sIACG = f("userId", &iPkZi, nil, nil, ks, &eIACG)
+var sGprz = f("attributes", &iABh9, &mABh9, nil, kM, &eGprz)
+var sXdbw = f("duration", &imN5V, nil, nil, ki, &eXdbw)
+var sboIq = f("capabilities", &iAhgj, &mAhgj, nil, kL, &eboIq)
+var sCUBa = f("expirationTime", &iH5KL, nil, &t50, kt, &eCUBa)
+var sABh9 = s(&iABh9, &mABh9, nil, kM, &eABh9)
+var sII4k = f("key", &iLdlk, nil, nil, ks, &eII4k)
+var sRqyQ = f("value", &iLdlk, nil, nil, ks, &eRqyQ)
+var sAhgj = s(&iAhgj, &mAhgj, nil, kL, &eAhgj)
+var syTv5 = f("member", &i13Pz, nil, nil, ks, &eyTv5)
+var s13Pz = s(&i13Pz, nil, nil, ks, &e13Pz)
+var sgse3 = s(&igse3, &mgse3, nil, kT, &egse3)
+var s63YS = f("duration", &imN5V, nil, nil, ki, &e63YS)
+var si2rO = f("userId", &iPkZi, nil, nil, ks, &ei2rO)
+var s8oIA = f("attributes", &iABh9, &mABh9, nil, kM, &e8oIA)
+var s0609 = f("capabilities", &iAhgj, &mAhgj, nil, kL, &e0609)
+var shbVT = s(&ihbVT, &mhbVT, nil, kL, &ehbVT)
+var sCPzc = f("member", &igse3, &mgse3, nil, kT, &eCPzc)
+var smN5V = s(&imN5V, nil, nil, ki, &emN5V)
+var sH5KL = s(&iH5KL, nil, &t54, kt, &eH5KL)
+var siooi = s(&iiooi, nil, nil, ks, &eiooi)
+var svoK3 = s(&ivoK3, &mvoK3, nil, kL, &evoK3)
+var spiuT = f("member", &iLSNG, &mLSNG, nil, kT, &epiuT)
+var sI0S1 = s(&iI0S1, nil, &t55, ks, &eI0S1)
+var sPkZi = s(&iPkZi, nil, nil, ks, &ePkZi)
+var sCioX = s(&iCioX, &mCioX, &t41, kT, &eCioX)
+var s3D6w = f("accessControlAllowOrigin", &iLdlk, nil, &t42, ks, &e3D6w)
+var sN3i0 = f("accessControlExposeHeaders", &iLdlk, nil, &t43, ks, &eN3i0)
+var sgxt2 = f("cacheControl", &iLdlk, nil, &t44, ks, &egxt2)
+var s8NVN = f("contentSecurityPolicy", &iLdlk, nil, &t45, ks, &e8NVN)
+var su6iQ = f("strictTransportSecurity", &iLdlk, nil, &t46, ks, &eu6iQ)
+var sMt4k = f("xContentTypeOptions", &iLdlk, nil, &t47, ks, &eMt4k)
+var sDk9u = f("xFrameOptions", &iLdlk, nil, &t48, ks, &eDk9u)
+var sErti = f("xAmznErrorType", &iLdlk, nil, &t49, ks, &eErti)
+var siMvP = f("exceptionMessage", &ilIeI, nil, nil, ks, &eiMvP)
+var sTJI5 = s(&iTJI5, &mTJI5, nil, ke, &eTJI5)
+var sHIjq = f("STATIC", &pUnit, nil, nil, kT, &eHIjq)
+var sRTzf = f("DYNAMIC", &pUnit, nil, nil, kT, &eRTzf)
+var sPzAD = s(&iPzAD, &mPzAD, nil, kT, &ePzAD)
+var s4ey2 = f("featuredParticipantAttribute", &iLhWu, nil, nil, ks, &e4ey2)
+var ssHrw = f("omitStoppedVideo", &i2mYY, nil, nil, kz, &esHrw)
+var sdRlV = f("videoFillMode", &ivEfq, &mvEfq, nil, ke, &edRlV)
+var s0p5q = f("gridGap", &ipchx, nil, nil, ki, &e0p5q)
+var sqAIZ = f("pipParticipantAttribute", &iLhWu, nil, nil, ks, &eqAIZ)
+var spLJ3 = f("pipBehavior", &iTJI5, &mTJI5, nil, ke, &epLJ3)
+var svU0B = f("pipOffset", &ii2aH, nil, nil, ki, &evU0B)
+var svuwK = f("pipPosition", &iNewI, &mNewI, nil, ke, &evuwK)
+var sGBuF = f("pipWidth", &icNT7, nil, nil, ki, &eGBuF)
+var s79hB = f("pipHeight", &iPNdr, nil, nil, ki, &e79hB)
+var s2jSt = f("participantOrderAttribute", &iLhWu, nil, nil, ks, &e2jSt)
+var sPNdr = s(&iPNdr, nil, nil, ki, &ePNdr)
+var si2aH = s(&ii2aH, nil, nil, ki, &ei2aH)
+var sNewI = s(&iNewI, &mNewI, nil, ke, &eNewI)
+var sxV86 = f("TOP_LEFT", &pUnit, nil, nil, kT, &exV86)
+var skZ4S = f("TOP_RIGHT", &pUnit, nil, nil, kT, &ekZ4S)
+var s8U3h = f("BOTTOM_LEFT", &pUnit, nil, nil, kT, &e8U3h)
+var sXSbl = f("BOTTOM_RIGHT", &pUnit, nil, nil, kT, &eXSbl)
+var scNT7 = s(&icNT7, nil, nil, ki, &ecNT7)
+var snsC8 = s(&insC8, &mnsC8, nil, kT, &ensC8)
+var sG0G4 = f("arn", &ic1zC, nil, nil, ks, &eG0G4)
+var soIvZ = f("name", &ipYEM, nil, nil, ks, &eoIvZ)
+var saIqY = f("publicKeyMaterial", &iuL6N, nil, nil, ks, &eaIqY)
+var sjSL9 = f("fingerprint", &iovwe, nil, nil, ks, &ejSL9)
+var sFWxd = f("tags", &ioKcR, &moKcR, nil, kM, &eFWxd)
+var sc1zC = s(&ic1zC, nil, nil, ks, &ec1zC)
+var sovwe = s(&iovwe, nil, nil, ks, &eovwe)
+var sKcy9 = s(&iKcy9, &mKcy9, nil, kL, &eKcy9)
+var srTaK = f("member", &is0y5, &ms0y5, nil, kT, &erTaK)
+var suL6N = s(&iuL6N, nil, nil, ks, &euL6N)
+var spYEM = s(&ipYEM, nil, nil, ks, &epYEM)
+var ss0y5 = s(&is0y5, &ms0y5, nil, kT, &es0y5)
+var s6jOl = f("arn", &ic1zC, nil, nil, ks, &e6jOl)
+var sPMrP = f("name", &ipYEM, nil, nil, ks, &ePMrP)
+var sXDEQ = f("tags", &ioKcR, &moKcR, nil, kM, &eXDEQ)
+var srZxc = s(&irZxc, nil, nil, kz, &erZxc)
+var ss1uG = s(&is1uG, nil, nil, ki, &es1uG)
+var snW7H = s(&inW7H, &mnW7H, nil, kT, &enW7H)
+var s20JA = f("hlsConfiguration", &iuJKQ, &muJKQ, nil, kT, &e20JA)
+var s9eiW = f("format", &ihX7g, nil, nil, ks, &e9eiW)
+var shX7g = s(&ihX7g, nil, nil, ks, &ehX7g)
+var sgWr7 = s(&igWr7, nil, nil, kz, &egWr7)
+var slB7m = s(&ilB7m, nil, nil, kz, &elB7m)
+var sVzGO = s(&iVzGO, &mVzGO, nil, kT, &eVzGO)
+var s9EEZ = f("participantId", &i6D9j, nil, nil, ks, &e9EEZ)
+var sGD1m = f("streamKey", &iPDOr, nil, &t52, ks, &eGD1m)
+var s8aWf = s(&i8aWf, &m8aWf, nil, kL, &e8aWf)
+var sO5dl = f("member", &iVzGO, &mVzGO, nil, kT, &eO5dl)
+var suH2S = s(&iuH2S, nil, nil, kz, &euH2S)
+var s1ggb = s(&i1ggb, nil, nil, ks, &e1ggb)
+var stnWl = s(&itnWl, nil, nil, ks, &etnWl)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var svunP = s(&ivunP, &mvunP, &t56, kT, &evunP)
+var sCQyP = f("accessControlAllowOrigin", &iLdlk, nil, &t42, ks, &eCQyP)
+var sVleM = f("accessControlExposeHeaders", &iLdlk, nil, &t43, ks, &eVleM)
+var sWSyO = f("cacheControl", &iLdlk, nil, &t44, ks, &eWSyO)
+var sFSQe = f("contentSecurityPolicy", &iLdlk, nil, &t45, ks, &eFSQe)
+var sHjYk = f("strictTransportSecurity", &iLdlk, nil, &t46, ks, &eHjYk)
+var szhOb = f("xContentTypeOptions", &iLdlk, nil, &t47, ks, &ezhOb)
+var s2VAB = f("xFrameOptions", &iLdlk, nil, &t48, ks, &e2VAB)
+var selsr = f("xAmznErrorType", &iLdlk, nil, &t49, ks, &eelsr)
+var sQLTC = f("exceptionMessage", &ilIeI, nil, nil, ks, &eQLTC)
+var soY9E = s(&ioY9E, nil, nil, ks, &eoY9E)
+var sxPup = s(&ixPup, &mxPup, nil, kT, &exPup)
+var sz0pQ = f("storageConfigurationArn", &ieGYf, nil, nil, ks, &ez0pQ)
+var sVX7Q = f("encoderConfigurationArns", &iIlC8, &mIlC8, nil, kL, &eVX7Q)
+var syqbh = f("recordingConfiguration", &inW7H, &mnW7H, nil, kT, &eyqbh)
+var swH43 = f("thumbnailConfigurations", &i2kQT, &m2kQT, nil, kL, &ewH43)
+var s0jiN = s(&i0jiN, &m0jiN, nil, kT, &e0jiN)
+var s6NBd = f("recordingPrefix", &iLdlk, nil, nil, ks, &e6NBd)
+var s6s0l = s(&i6s0l, &m6s0l, nil, kT, &e6s0l)
+var s0lz8 = f("bucketName", &ioY9E, nil, nil, ks, &e0lz8)
+var s0a0b = s(&i0a0b, &m0a0b, &t57, kT, &e0a0b)
+var szrlk = f("accessControlAllowOrigin", &iLdlk, nil, &t42, ks, &ezrlk)
+var sNB9T = f("accessControlExposeHeaders", &iLdlk, nil, &t43, ks, &eNB9T)
+var swrZy = f("cacheControl", &iLdlk, nil, &t44, ks, &ewrZy)
+var sNhFS = f("contentSecurityPolicy", &iLdlk, nil, &t45, ks, &eNhFS)
+var soiLD = f("strictTransportSecurity", &iLdlk, nil, &t46, ks, &eoiLD)
+var s74h5 = f("xContentTypeOptions", &iLdlk, nil, &t47, ks, &e74h5)
+var skKYN = f("xFrameOptions", &iLdlk, nil, &t48, ks, &ekKYN)
+var stIqu = f("xAmznErrorType", &iLdlk, nil, &t49, ks, &etIqu)
+var s1xMW = f("exceptionMessage", &ilIeI, nil, nil, ks, &e1xMW)
+var swlS6 = s(&iwlS6, &mwlS6, nil, kT, &ewlS6)
+var sZyhh = f("arn", &iXrpM, nil, nil, ks, &eZyhh)
+var s7Q90 = f("name", &iZtfx, nil, nil, ks, &e7Q90)
+var sYro7 = f("activeSessionId", &ibGeP, nil, nil, ks, &eYro7)
+var ss2hU = f("tags", &ioKcR, &moKcR, nil, kM, &es2hU)
+var s8v4Q = f("autoParticipantRecordingConfiguration", &i0eZZ, &m0eZZ, nil, kT, &e8v4Q)
+var sh8Qi = f("endpoints", &iahfu, &mahfu, nil, kT, &eh8Qi)
+var sXrpM = s(&iXrpM, nil, nil, ks, &eXrpM)
+var sWqVR = s(&iWqVR, nil, nil, ks, &eWqVR)
+var sahfu = s(&iahfu, &mahfu, nil, kT, &eahfu)
+var sF6Xu = f("events", &iWqVR, nil, nil, ks, &eF6Xu)
+var sBTTi = f("whip", &iWqVR, nil, nil, ks, &eBTTi)
+var s6atS = f("rtmp", &iWqVR, nil, nil, ks, &e6atS)
+var sHHjE = f("rtmps", &iWqVR, nil, nil, ks, &eHHjE)
+var sZtfx = s(&iZtfx, nil, nil, ks, &eZtfx)
+var sdnGZ = s(&idnGZ, &mdnGZ, nil, kT, &ednGZ)
+var s64l7 = f("sessionId", &ibGeP, nil, nil, ks, &e64l7)
+var szmwX = f("startTime", &ilmv1, nil, &t50, kt, &ezmwX)
+var s3hKN = f("endTime", &ilmv1, nil, &t50, kt, &e3hKN)
+var sbGeP = s(&ibGeP, nil, nil, ks, &ebGeP)
+var sXJlt = s(&iXJlt, &mXJlt, nil, kL, &eXJlt)
+var sSE4J = f("member", &iRKiT, &mRKiT, nil, kT, &eSE4J)
+var sRKiT = s(&iRKiT, &mRKiT, nil, kT, &eRKiT)
+var s9ipd = f("sessionId", &ibGeP, nil, nil, ks, &e9ipd)
+var sCLXX = f("startTime", &ilmv1, nil, &t50, kt, &eCLXX)
+var sBtbN = f("endTime", &ilmv1, nil, &t50, kt, &eBtbN)
+var sDEd4 = s(&iDEd4, &mDEd4, nil, kT, &eDEd4)
+var sO6bB = f("arn", &iXrpM, nil, nil, ks, &eO6bB)
+var s3viu = f("name", &iZtfx, nil, nil, ks, &e3viu)
+var sPg0Q = f("activeSessionId", &ibGeP, nil, nil, ks, &ePg0Q)
+var s8jqa = f("tags", &ioKcR, &moKcR, nil, kM, &e8jqa)
+var sQSr9 = s(&iQSr9, &mQSr9, nil, kL, &eQSr9)
+var sM7cE = f("member", &iDEd4, &mDEd4, nil, kT, &eM7cE)
+var stZrR = s(&itZrR, &mtZrR, nil, kT, &etZrR)
+var s6aVt = f("arn", &ieGYf, nil, nil, ks, &e6aVt)
+var s3OWL = f("name", &inCmi, nil, nil, ks, &e3OWL)
+var sa9BX = f("s3", &i6s0l, &m6s0l, nil, kT, &ea9BX)
+var s6DQH = f("tags", &ioKcR, &moKcR, nil, kM, &e6DQH)
+var seGYf = s(&ieGYf, nil, nil, ks, &eeGYf)
+var snCmi = s(&inCmi, nil, nil, ks, &enCmi)
+var sYBzQ = s(&iYBzQ, &mYBzQ, nil, kT, &eYBzQ)
+var s71h7 = f("arn", &ieGYf, nil, nil, ks, &e71h7)
+var s8Yad = f("name", &inCmi, nil, nil, ks, &e8Yad)
+var sMqkQ = f("s3", &i6s0l, &m6s0l, nil, kT, &eMqkQ)
+var sjy6w = f("tags", &ioKcR, &moKcR, nil, kM, &ejy6w)
+var s3ttd = s(&i3ttd, &m3ttd, nil, kL, &e3ttd)
+var sMDpG = f("member", &iYBzQ, &mYBzQ, nil, kT, &eMDpG)
+var sPDOr = s(&iPDOr, nil, &t55, ks, &ePDOr)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var soKcR = s(&ioKcR, &moKcR, nil, kM, &eoKcR)
+var sprvF = f("key", &inU9A, nil, nil, ks, &eprvF)
+var sdVqP = f("value", &iH8rv, nil, nil, ks, &edVqP)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sqSon = s(&iqSon, nil, nil, ki, &eqSon)
+var sy0Oj = s(&iy0Oj, &my0Oj, nil, ke, &ey0Oj)
+var sJjbj = f("INTERVAL", &pUnit, nil, nil, kT, &eJjbj)
+var sf4ZZ = f("DISABLED", &pUnit, nil, nil, kT, &ef4ZZ)
+var srnNM = s(&irnNM, &mrnNM, nil, ke, &ernNM)
+var soMA0 = f("SEQUENTIAL", &pUnit, nil, nil, kT, &eoMA0)
+var sxKyh = f("LATEST", &pUnit, nil, nil, kT, &exKyh)
+var sOGkE = s(&iOGkE, &mOGkE, nil, kL, &eOGkE)
+var sOfnd = f("member", &irnNM, &mrnNM, nil, ke, &eOfnd)
+var slmv1 = s(&ilmv1, nil, &t54, kt, &elmv1)
+var sS4SE = s(&iS4SE, nil, nil, ks, &eS4SE)
+var sOfYK = s(&iOfYK, &mOfYK, &t58, kT, &eOfYK)
+var sdWqR = f("accessControlAllowOrigin", &iLdlk, nil, &t42, ks, &edWqR)
+var sup1J = f("accessControlExposeHeaders", &iLdlk, nil, &t43, ks, &eup1J)
+var s0tfA = f("cacheControl", &iLdlk, nil, &t44, ks, &e0tfA)
+var s0LHj = f("contentSecurityPolicy", &iLdlk, nil, &t45, ks, &e0LHj)
+var sn2PE = f("strictTransportSecurity", &iLdlk, nil, &t46, ks, &en2PE)
+var sV34X = f("xContentTypeOptions", &iLdlk, nil, &t47, ks, &eV34X)
+var sj2k0 = f("xFrameOptions", &iLdlk, nil, &t48, ks, &ej2k0)
+var sZQqo = f("xAmznErrorType", &iLdlk, nil, &t49, ks, &eZQqo)
+var sVXn0 = f("exceptionMessage", &ilIeI, nil, nil, ks, &eVXn0)
+var scJEn = s(&icJEn, &mcJEn, nil, kT, &ecJEn)
+var sXZAr = f("width", &injJD, nil, nil, ki, &eXZAr)
+var spvKT = f("height", &iGPCX, nil, nil, ki, &epvKT)
+var sGJwY = f("framerate", &idFlk, nil, nil, kf, &eGJwY)
+var shm5b = f("bitrate", &ieoeL, nil, nil, ki, &ehm5b)
+var sckIa = s(&ickIa, &mckIa, nil, ke, &eckIa)
+var souN6 = f("AUTO", &pUnit, nil, nil, kT, &eouN6)
+var sRco3 = f("VIDEO", &pUnit, nil, nil, kT, &eRco3)
+var swdeq = f("SQUARE", &pUnit, nil, nil, kT, &ewdeq)
+var sGPfH = f("PORTRAIT", &pUnit, nil, nil, kT, &eGPfH)
+var svEfq = s(&ivEfq, &mvEfq, nil, ke, &evEfq)
+var si7Hn = f("FILL", &pUnit, nil, nil, kT, &ei7Hn)
+var sHfnH = f("COVER", &pUnit, nil, nil, kT, &eHfnH)
+var s13nE = f("CONTAIN", &pUnit, nil, nil, kT, &e13nE)
+var snjJD = s(&injJD, nil, nil, ki, &enjJD)
+var spZQK = s(&ipZQK, &mpZQK, nil, kT, &epZQK)
+var sm86I = f("name", &iPLsT, nil, nil, ks, &em86I)
+var sS0Fy = f("video", &icJEn, &mcJEn, nil, kT, &eS0Fy)
+var s9ETC = f("tags", &ioKcR, &moKcR, nil, kM, &e9ETC)
+var s60bZ = s(&i60bZ, &m60bZ, nil, kT, &e60bZ)
+var s6VTa = f("encoderConfiguration", &iKbik, &mKbik, nil, kT, &e6VTa)
+var sJKr8 = s(&iJKr8, &mJKr8, nil, kT, &eJKr8)
+var sSZyn = f("name", &i9AtN, nil, nil, ks, &eSZyn)
+var s6mZg = f("stageArn", &i3hG0, nil, nil, ks, &e6mZg)
+var saL9c = f("userId", &iS4SE, nil, nil, ks, &eaL9c)
+var scLsh = f("attributes", &ikrJi, &mkrJi, nil, kM, &ecLsh)
+var sHqFH = f("ingestProtocol", &idFTT, &mdFTT, nil, ke, &eHqFH)
+var sH0Tq = f("insecureIngest", &igM92, nil, nil, kz, &eH0Tq)
+var sANga = f("redundantIngest", &ilB7m, nil, nil, kz, &eANga)
+var s1q94 = f("tags", &ioKcR, &moKcR, nil, kM, &e1q94)
+var sTXNj = s(&iTXNj, &mTXNj, nil, kT, &eTXNj)
+var sxZWs = f("accessControlAllowOrigin", &iLdlk, nil, &t42, ks, &exZWs)
+var skjls = f("accessControlExposeHeaders", &iLdlk, nil, &t43, ks, &ekjls)
+var s4Own = f("cacheControl", &iLdlk, nil, &t44, ks, &e4Own)
+var s5AZe = f("contentSecurityPolicy", &iLdlk, nil, &t45, ks, &e5AZe)
+var sVJNQ = f("strictTransportSecurity", &iLdlk, nil, &t46, ks, &eVJNQ)
+var s7eTN = f("xContentTypeOptions", &iLdlk, nil, &t47, ks, &e7eTN)
+var soxdJ = f("xFrameOptions", &iLdlk, nil, &t48, ks, &eoxdJ)
+var sNFRx = f("ingestConfiguration", &iWYjB, &mWYjB, nil, kT, &eNFRx)
+var sm6in = s(&im6in, &mm6in, nil, kT, &em6in)
+var sfGcF = f("stageArn", &iXrpM, nil, nil, ks, &efGcF)
+var sXK8k = f("duration", &imN5V, nil, nil, ki, &eXK8k)
+var sl5Ad = f("userId", &iPkZi, nil, nil, ks, &el5Ad)
+var s15T4 = f("attributes", &iABh9, &mABh9, nil, kM, &e15T4)
+var sxD6y = f("capabilities", &iAhgj, &mAhgj, nil, kL, &exD6y)
+var sNMaZ = s(&iNMaZ, &mNMaZ, nil, kT, &eNMaZ)
+var sKZz3 = f("participantToken", &iLSNG, &mLSNG, nil, kT, &eKZz3)
+var savZA = s(&iavZA, &mavZA, nil, kT, &eavZA)
+var sBvR5 = f("name", &iZtfx, nil, nil, ks, &eBvR5)
+var sFGYB = f("participantTokenConfigurations", &ihbVT, &mhbVT, nil, kL, &eFGYB)
+var sN9xJ = f("tags", &ioKcR, &moKcR, nil, kM, &eN9xJ)
+var sCB9P = f("autoParticipantRecordingConfiguration", &i0eZZ, &m0eZZ, nil, kT, &eCB9P)
+var sZxmk = s(&iZxmk, &mZxmk, nil, kT, &eZxmk)
+var s6Quk = f("stage", &iwlS6, &mwlS6, nil, kT, &e6Quk)
+var sBU8k = f("participantTokens", &ivoK3, &mvoK3, nil, kL, &eBU8k)
+var sYJeO = s(&iYJeO, &mYJeO, nil, kT, &eYJeO)
+var sKRQ2 = f("name", &inCmi, nil, nil, ks, &eKRQ2)
+var sLZA5 = f("s3", &i6s0l, &m6s0l, nil, kT, &eLZA5)
+var s1P7c = f("tags", &ioKcR, &moKcR, nil, kM, &e1P7c)
+var s7rRo = s(&i7rRo, &m7rRo, nil, kT, &e7rRo)
+var smVhL = f("storageConfiguration", &itZrR, &mtZrR, nil, kT, &emVhL)
+var smuNo = s(&imuNo, &mmuNo, nil, kT, &emuNo)
+var sujG5 = f("arn", &i4Z6Y, nil, nil, ks, &eujG5)
+var sUnhS = s(&iUnhS, nil, nil, kT, &eUnhS)
+var spStx = s(&ipStx, &mpStx, nil, kT, &epStx)
+var sEHLW = f("arn", &iqY10, nil, nil, ks, &eEHLW)
+var svpPX = f("force", &iQ92R, nil, nil, kz, &evpPX)
+var sbIZp = s(&ibIZp, nil, nil, kT, &ebIZp)
+var sPeW4 = s(&iPeW4, &mPeW4, nil, kT, &ePeW4)
+var s444f = f("arn", &ic1zC, nil, nil, ks, &e444f)
+var smd9w = s(&imd9w, nil, nil, kT, &emd9w)
+var sZdmA = s(&iZdmA, &mZdmA, nil, kT, &eZdmA)
+var swFlt = f("arn", &iXrpM, nil, nil, ks, &ewFlt)
+var snT2Y = s(&inT2Y, nil, nil, kT, &enT2Y)
+var sjjFO = s(&ijjFO, &mjjFO, nil, kT, &ejjFO)
+var sh6gl = f("arn", &ieGYf, nil, nil, ks, &eh6gl)
+var sPvqS = s(&iPvqS, nil, nil, kT, &ePvqS)
+var s9GHA = s(&i9GHA, &m9GHA, nil, kT, &e9GHA)
+var sUZMn = f("stageArn", &iXrpM, nil, nil, ks, &eUZMn)
+var sGj3P = f("participantId", &iiooi, nil, nil, ks, &eGj3P)
+var sZCg7 = f("reason", &iqSOO, nil, nil, ks, &eZCg7)
+var sK4S7 = s(&iK4S7, nil, nil, kT, &eK4S7)
+var sUvD3 = s(&iUvD3, &mUvD3, nil, kT, &eUvD3)
+var s9Ch6 = f("arn", &ib4Cb, nil, nil, ks, &e9Ch6)
+var sdodq = s(&idodq, &mdodq, nil, kT, &edodq)
+var sCAEr = f("composition", &ipVOJ, &mpVOJ, nil, kT, &eCAEr)
+var so2m5 = s(&io2m5, &mo2m5, nil, kT, &eo2m5)
+var sZX4K = f("arn", &i4Z6Y, nil, nil, ks, &eZX4K)
+var spZSj = s(&ipZSj, &mpZSj, nil, kT, &epZSj)
+var sQz3V = f("encoderConfiguration", &iKbik, &mKbik, nil, kT, &eQz3V)
+var sABlC = s(&iABlC, &mABlC, nil, kT, &eABlC)
+var s3WRu = f("arn", &iqY10, nil, nil, ks, &e3WRu)
+var sc024 = s(&ic024, &mc024, nil, kT, &ec024)
+var szBQf = f("ingestConfiguration", &iWYjB, &mWYjB, nil, kT, &ezBQf)
+var sUTpi = s(&iUTpi, &mUTpi, nil, kT, &eUTpi)
+var shIiP = f("stageArn", &iXrpM, nil, nil, ks, &ehIiP)
+var smKMT = f("sessionId", &ibGeP, nil, nil, ks, &emKMT)
+var seuH0 = f("participantId", &i6D9j, nil, nil, ks, &eeuH0)
+var sms4w = s(&ims4w, &mms4w, nil, kT, &ems4w)
+var suH4i = f("participant", &ioWpd, &moWpd, nil, kT, &euH4i)
+var s0WxJ = s(&i0WxJ, &m0WxJ, nil, kT, &e0WxJ)
+var s1dx4 = f("arn", &ic1zC, nil, nil, ks, &e1dx4)
+var s4T6d = s(&i4T6d, &m4T6d, nil, kT, &e4T6d)
+var sQn4y = f("publicKey", &insC8, &mnsC8, nil, kT, &eQn4y)
+var shUF1 = s(&ihUF1, &mhUF1, nil, kT, &ehUF1)
+var sloGR = f("arn", &iXrpM, nil, nil, ks, &eloGR)
+var sRCFY = s(&iRCFY, &mRCFY, nil, kT, &eRCFY)
+var slGLQ = f("stage", &iwlS6, &mwlS6, nil, kT, &elGLQ)
+var sRcXP = s(&iRcXP, &mRcXP, nil, kT, &eRcXP)
+var sLHeE = f("stageArn", &iXrpM, nil, nil, ks, &eLHeE)
+var sUpZw = f("sessionId", &ibGeP, nil, nil, ks, &eUpZw)
+var se1de = s(&ie1de, &me1de, nil, kT, &ee1de)
+var sTD4i = f("stageSession", &idnGZ, &mdnGZ, nil, kT, &eTD4i)
+var sBOwl = s(&iBOwl, &mBOwl, nil, kT, &eBOwl)
+var sL6Yg = f("arn", &ieGYf, nil, nil, ks, &eL6Yg)
+var sGZZT = s(&iGZZT, &mGZZT, nil, kT, &eGZZT)
+var s9zW9 = f("storageConfiguration", &itZrR, &mtZrR, nil, kT, &e9zW9)
+var srmgv = s(&irmgv, &mrmgv, nil, kT, &ermgv)
+var sOH5s = f("publicKeyMaterial", &iuL6N, nil, nil, ks, &eOH5s)
+var sC5QE = f("name", &ipYEM, nil, nil, ks, &eC5QE)
+var sQoeI = f("tags", &ioKcR, &moKcR, nil, kM, &eQoeI)
+var s3FUJ = s(&i3FUJ, &m3FUJ, nil, kT, &e3FUJ)
+var sIUTN = f("publicKey", &insC8, &mnsC8, nil, kT, &eIUTN)
+var sLnxy = s(&iLnxy, &mLnxy, nil, kT, &eLnxy)
+var ss3NB = f("filterByStageArn", &iXrpM, nil, nil, ks, &es3NB)
+var sJTQb = f("filterByEncoderConfigurationArn", &i4Z6Y, nil, nil, ks, &eJTQb)
+var skLns = f("nextToken", &iMfLZ, nil, nil, ks, &ekLns)
+var s9lDI = f("maxResults", &iKlgb, nil, nil, ki, &e9lDI)
+var sLZLn = s(&iLZLn, &mLZLn, nil, kT, &eLZLn)
+var sJrE0 = f("compositions", &irssM, &mrssM, nil, kL, &eJrE0)
+var s1zAY = f("nextToken", &iMfLZ, nil, nil, ks, &e1zAY)
+var sjJ8P = s(&ijJ8P, &mjJ8P, nil, kT, &ejJ8P)
+var s0hVK = f("nextToken", &iMfLZ, nil, nil, ks, &e0hVK)
+var sCqha = f("maxResults", &icURU, nil, nil, ki, &eCqha)
+var s7jyN = s(&i7jyN, &m7jyN, nil, kT, &e7jyN)
+var s3CzC = f("encoderConfigurations", &ijNjx, &mjNjx, nil, kL, &e3CzC)
+var stdAE = f("nextToken", &iMfLZ, nil, nil, ks, &etdAE)
+var sg6aZ = s(&ig6aZ, &mg6aZ, nil, kT, &eg6aZ)
+var sXHjV = f("filterByStageArn", &iXrpM, nil, nil, ks, &eXHjV)
+var sqSOQ = f("filterByState", &i6FtB, nil, nil, ks, &eqSOQ)
+var sDttN = f("nextToken", &iMfLZ, nil, nil, ks, &eDttN)
+var skXVr = f("maxResults", &i4hiE, nil, nil, ki, &ekXVr)
+var soETs = s(&ioETs, &moETs, nil, kT, &eoETs)
+var soFS4 = f("ingestConfigurations", &iGktf, &mGktf, nil, kL, &eoFS4)
+var sNcFE = f("nextToken", &iMfLZ, nil, nil, ks, &eNcFE)
+var s9MsO = s(&i9MsO, &m9MsO, nil, kT, &e9MsO)
+var sykxq = f("stageArn", &iXrpM, nil, nil, ks, &eykxq)
+var s4NTk = f("sessionId", &ibGeP, nil, nil, ks, &e4NTk)
+var sHEKf = f("participantId", &i6D9j, nil, nil, ks, &eHEKf)
+var sZMa1 = f("nextToken", &iMfLZ, nil, nil, ks, &eZMa1)
+var slnAn = f("maxResults", &iuSB7, nil, nil, ki, &elnAn)
+var sXWVY = s(&iXWVY, &mXWVY, nil, kT, &eXWVY)
+var sqWtu = f("events", &irinv, &mrinv, nil, kL, &eqWtu)
+var snmRf = f("nextToken", &iMfLZ, nil, nil, ks, &enmRf)
+var sm39r = s(&im39r, &mm39r, nil, kT, &em39r)
+var sE4k2 = f("sourceStageArn", &iXrpM, nil, nil, ks, &eE4k2)
+var stCe3 = f("participantId", &i6D9j, nil, nil, ks, &etCe3)
+var szItk = f("nextToken", &iMfLZ, nil, nil, ks, &ezItk)
+var sgZ0J = f("maxResults", &iHhGd, nil, nil, ki, &egZ0J)
+var sqgww = s(&iqgww, &mqgww, nil, kT, &eqgww)
+var s0d70 = f("replicas", &ijXJe, &mjXJe, nil, kL, &e0d70)
+var sP6vO = f("nextToken", &iMfLZ, nil, nil, ks, &eP6vO)
+var sEr68 = s(&iEr68, &mEr68, nil, kT, &eEr68)
+var snHbU = f("stageArn", &iXrpM, nil, nil, ks, &enHbU)
+var sR9Ub = f("sessionId", &ibGeP, nil, nil, ks, &eR9Ub)
+var sw3wG = f("filterByUserId", &iS4SE, nil, nil, ks, &ew3wG)
+var sjJsO = f("filterByPublished", &irZxc, nil, nil, kz, &ejJsO)
+var s0yq3 = f("filterByState", &iue5M, nil, nil, ks, &e0yq3)
+var sixi4 = f("nextToken", &iMfLZ, nil, nil, ks, &eixi4)
+var sSZNc = f("maxResults", &iR79s, nil, nil, ki, &eSZNc)
+var swMBE = f("filterByRecordingState", &iDHAE, nil, nil, ks, &ewMBE)
+var s9mhh = s(&i9mhh, &m9mhh, nil, kT, &e9mhh)
+var sGdSH = f("participants", &iLfRk, &mLfRk, nil, kL, &eGdSH)
+var suODA = f("nextToken", &iMfLZ, nil, nil, ks, &euODA)
+var sJrnl = s(&iJrnl, &mJrnl, nil, kT, &eJrnl)
+var seKB0 = f("nextToken", &iMfLZ, nil, nil, ks, &eeKB0)
+var sKcpk = f("maxResults", &iACSC, nil, nil, ki, &eKcpk)
+var scVdT = s(&icVdT, &mcVdT, nil, kT, &ecVdT)
+var sA4sM = f("publicKeys", &iKcy9, &mKcy9, nil, kL, &eA4sM)
+var slEfQ = f("nextToken", &iMfLZ, nil, nil, ks, &elEfQ)
+var sur55 = s(&iur55, &mur55, nil, kT, &eur55)
+var seaze = f("stageArn", &iXrpM, nil, nil, ks, &eeaze)
+var sbG3m = f("nextToken", &iMfLZ, nil, nil, ks, &ebG3m)
+var svuHR = f("maxResults", &iIOqV, nil, nil, ki, &evuHR)
+var sh380 = s(&ih380, &mh380, nil, kT, &eh380)
+var swT6s = f("stageSessions", &iXJlt, &mXJlt, nil, kL, &ewT6s)
+var s1IyS = f("nextToken", &iMfLZ, nil, nil, ks, &e1IyS)
+var sviSM = s(&iviSM, &mviSM, nil, kT, &eviSM)
+var sReNZ = f("nextToken", &iMfLZ, nil, nil, ks, &eReNZ)
+var suoan = f("maxResults", &iP5tN, nil, nil, ki, &euoan)
+var selIN = s(&ielIN, &melIN, nil, kT, &eelIN)
+var sfW33 = f("stages", &iQSr9, &mQSr9, nil, kL, &efW33)
+var sYZSD = f("nextToken", &iMfLZ, nil, nil, ks, &eYZSD)
+var snYlb = s(&inYlb, &mnYlb, nil, kT, &enYlb)
+var sVmar = f("nextToken", &iMfLZ, nil, nil, ks, &eVmar)
+var sq8yD = f("maxResults", &i16wR, nil, nil, ki, &eq8yD)
+var sqK81 = s(&iqK81, &mqK81, nil, kT, &eqK81)
+var s7Tmx = f("storageConfigurations", &i3ttd, &m3ttd, nil, kL, &e7Tmx)
+var seKrv = f("nextToken", &iMfLZ, nil, nil, ks, &eeKrv)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &iL3Ec, nil, &t59, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sHWdi = f("tags", &ioKcR, &moKcR, nil, kM, &eHWdi)
+var sMtBt = s(&iMtBt, &mMtBt, nil, kT, &eMtBt)
+var sCOkm = f("tokenId", &iRpzK, nil, nil, ks, &eCOkm)
+var sWtm8 = s(&iWtm8, nil, nil, kT, &eWtm8)
+var sD6WY = s(&iD6WY, &mD6WY, nil, kT, &eD6WY)
+var s3867 = f("stageArn", &iXrpM, nil, nil, ks, &e3867)
+var snsTR = f("idempotencyToken", &i6EPZ, nil, nil, ks, &ensTR)
+var sfJlG = f("layout", &iyHkj, &myHkj, nil, kT, &efJlG)
+var s5H2u = f("destinations", &iCkj2, &mCkj2, nil, kL, &e5H2u)
+var slHOf = f("tags", &ioKcR, &moKcR, nil, kM, &elHOf)
+var s14D0 = s(&i14D0, &m14D0, nil, kT, &e14D0)
+var s5Yvx = f("composition", &ipVOJ, &mpVOJ, nil, kT, &e5Yvx)
+var sAOgs = s(&iAOgs, &mAOgs, nil, kT, &eAOgs)
+var sX7hM = f("sourceStageArn", &iXrpM, nil, nil, ks, &eX7hM)
+var sXFTi = f("destinationStageArn", &iXrpM, nil, nil, ks, &eXFTi)
+var swLLW = f("participantId", &i6D9j, nil, nil, ks, &ewLLW)
+var sINtV = f("reconnectWindowSeconds", &is1uG, nil, nil, ki, &eINtV)
+var spIhE = f("attributes", &ikrJi, &mkrJi, nil, kM, &epIhE)
+var sZQfb = s(&iZQfb, &mZQfb, nil, kT, &eZQfb)
+var sfPZk = f("accessControlAllowOrigin", &iLdlk, nil, &t42, ks, &efPZk)
+var sIXiH = f("accessControlExposeHeaders", &iLdlk, nil, &t43, ks, &eIXiH)
+var sRNrR = f("cacheControl", &iLdlk, nil, &t44, ks, &eRNrR)
+var s3KoJ = f("contentSecurityPolicy", &iLdlk, nil, &t45, ks, &e3KoJ)
+var sDkrm = f("strictTransportSecurity", &iLdlk, nil, &t46, ks, &eDkrm)
+var sJSuS = f("xContentTypeOptions", &iLdlk, nil, &t47, ks, &eJSuS)
+var s6nkC = f("xFrameOptions", &iLdlk, nil, &t48, ks, &e6nkC)
+var snMpv = s(&inMpv, &mnMpv, nil, kT, &enMpv)
+var syTum = f("arn", &ib4Cb, nil, nil, ks, &eyTum)
+var sXAry = s(&iXAry, nil, nil, kT, &eXAry)
+var s0Q5v = s(&i0Q5v, &m0Q5v, nil, kT, &e0Q5v)
+var slpdn = f("sourceStageArn", &iXrpM, nil, nil, ks, &elpdn)
+var s9Xxu = f("destinationStageArn", &iXrpM, nil, nil, ks, &e9Xxu)
+var s40fU = f("participantId", &i6D9j, nil, nil, ks, &e40fU)
+var sr7FC = s(&ir7FC, &mr7FC, nil, kT, &er7FC)
+var sHANy = f("accessControlAllowOrigin", &iLdlk, nil, &t42, ks, &eHANy)
+var s04l9 = f("accessControlExposeHeaders", &iLdlk, nil, &t43, ks, &e04l9)
+var s6IRp = f("cacheControl", &iLdlk, nil, &t44, ks, &e6IRp)
+var s4HOc = f("contentSecurityPolicy", &iLdlk, nil, &t45, ks, &e4HOc)
+var s99sd = f("strictTransportSecurity", &iLdlk, nil, &t46, ks, &e99sd)
+var s7RhR = f("xContentTypeOptions", &iLdlk, nil, &t47, ks, &e7RhR)
+var sPdVs = f("xFrameOptions", &iLdlk, nil, &t48, ks, &ePdVs)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &iL3Ec, nil, &t59, ks, &eyYnI)
+var sTwZT = f("tags", &ioKcR, &moKcR, nil, kM, &eTwZT)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &iL3Ec, nil, &t59, ks, &e0qZ7)
+var s38Ee = f("tagKeys", &iB7IJ, &mB7IJ, &t60, kL, &e38Ee)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var s7KfZ = s(&i7KfZ, &m7KfZ, nil, kT, &e7KfZ)
+var snjfE = f("arn", &iqY10, nil, nil, ks, &enjfE)
+var srP3E = f("stageArn", &i3hG0, nil, nil, ks, &erP3E)
+var szj2y = f("redundantIngest", &ilB7m, nil, nil, kz, &ezj2y)
+var szB2G = s(&izB2G, &mzB2G, nil, kT, &ezB2G)
+var ssv7U = f("accessControlAllowOrigin", &iLdlk, nil, &t42, ks, &esv7U)
+var sl7M1 = f("accessControlExposeHeaders", &iLdlk, nil, &t43, ks, &el7M1)
+var s5vy0 = f("cacheControl", &iLdlk, nil, &t44, ks, &e5vy0)
+var s7FSJ = f("contentSecurityPolicy", &iLdlk, nil, &t45, ks, &e7FSJ)
+var sA4W1 = f("strictTransportSecurity", &iLdlk, nil, &t46, ks, &eA4W1)
+var sCD36 = f("xContentTypeOptions", &iLdlk, nil, &t47, ks, &eCD36)
+var szGDw = f("xFrameOptions", &iLdlk, nil, &t48, ks, &ezGDw)
+var sWMlJ = f("ingestConfiguration", &iWYjB, &mWYjB, nil, kT, &eWMlJ)
+var sIwtP = s(&iIwtP, &mIwtP, nil, kT, &eIwtP)
+var sSvgL = f("arn", &iXrpM, nil, nil, ks, &eSvgL)
+var sMyqj = f("name", &iZtfx, nil, nil, ks, &eMyqj)
+var sqy3O = f("autoParticipantRecordingConfiguration", &i0eZZ, &m0eZZ, nil, kT, &eqy3O)
+var sSQlM = s(&iSQlM, &mSQlM, nil, kT, &eSQlM)
+var sG3ov = f("stage", &iwlS6, &mwlS6, nil, kT, &eG3ov)
+
+var CreateEncoderConfiguration = &sc5MN
+
+var CreateIngestConfiguration = &sxiS5
+
+var CreateParticipantToken = &s6cSw
+
+var CreateStage = &suZG8
+
+var CreateStorageConfiguration = &s8Se6
+
+var DeleteEncoderConfiguration = &sERxr
+
+var DeleteIngestConfiguration = &s61Fb
+
+var DeletePublicKey = &s9Bxb
+
+var DeleteStage = &sVAwX
+
+var DeleteStorageConfiguration = &sipZe
+
+var DisconnectParticipant = &sjzJL
+
+var GetComposition = &sOAxV
+
+var GetEncoderConfiguration = &soQbn
+
+var GetIngestConfiguration = &sPKOu
+
+var GetParticipant = &srNxr
+
+var GetPublicKey = &sxk0E
+
+var GetStage = &sM3bT
+
+var GetStageSession = &sLW0q
+
+var GetStorageConfiguration = &sEISV
+
+var ImportPublicKey = &sn1Qy
+
+var ListCompositions = &ssI2X
+
+var ListEncoderConfigurations = &s6De5
+
+var ListIngestConfigurations = &sWNGf
+
+var ListParticipantEvents = &sN1RR
+
+var ListParticipantReplicas = &siIuD
+
+var ListParticipants = &sPELc
+
+var ListPublicKeys = &sYX9s
+
+var ListStages = &sarFB
+
+var ListStageSessions = &s8rtN
+
+var ListStorageConfigurations = &sYBS5
+
+var ListTagsForResource = &sM9Sf
+
+var RevokeConnectionToken = &s0W5a
+
+var StartComposition = &szOky
+
+var StartParticipantReplication = &srv6e
+
+var StopComposition = &suoPE
+
+var StopParticipantReplication = &syDBc
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateIngestConfiguration = &smtfy
+
+var UpdateStage = &sS852
+
+var _AmazonInteractiveVideoServiceRealTime = &s5Yce
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_accessControlAllowOrigin = &sImiq
+var AccessDeniedException_accessControlExposeHeaders = &sr1Om
+var AccessDeniedException_cacheControl = &s7eCi
+var AccessDeniedException_contentSecurityPolicy = &sBfAQ
+var AccessDeniedException_strictTransportSecurity = &s3pci
+var AccessDeniedException_xContentTypeOptions = &sZSWT
+var AccessDeniedException_xFrameOptions = &sbVHl
+var AccessDeniedException_xAmznErrorType = &si8b6
+var AccessDeniedException_exceptionMessage = &sWb3J
+
+var _AttributeKey = &sLhWu
+
+var AutoParticipantRecordingConfiguration = &s0eZZ
+var AutoParticipantRecordingConfiguration_storageConfigurationArn = &sl7Zv
+var AutoParticipantRecordingConfiguration_mediaTypes = &s8df8
+var AutoParticipantRecordingConfiguration_thumbnailConfiguration = &sIoef
+var AutoParticipantRecordingConfiguration_recordingReconnectWindowSeconds = &sIFnz
+var AutoParticipantRecordingConfiguration_hlsConfiguration = &sOBoa
+var AutoParticipantRecordingConfiguration_recordParticipantReplicas = &sJrQW
+
+var _AutoParticipantRecordingStorageConfigurationArn = &sbLcs
+
+var _Bitrate = &seoeL
+
+var _Boolean = &sQ92R
+
+var _ChannelArn = &sjmCI
+
+var ChannelDestinationConfiguration = &s0VfF
+var ChannelDestinationConfiguration_channelArn = &sqjUC
+var ChannelDestinationConfiguration_encoderConfigurationArn = &sO0ek
+
+var Composition = &spVOJ
+var Composition_arn = &sB83q
+var Composition_stageArn = &sbSRG
+var Composition_state = &sEybo
+var Composition_layout = &sl7iR
+var Composition_destinations = &sBC8d
+var Composition_tags = &syB1p
+var Composition_startTime = &stp7S
+var Composition_endTime = &sbC4z
+
+var _CompositionArn = &sb4Cb
+
+var _CompositionClientToken = &s6EPZ
+
+var CompositionRecordingHlsConfiguration = &suJKQ
+var CompositionRecordingHlsConfiguration_targetSegmentDurationSeconds = &sufTD
+
+var _CompositionRecordingTargetSegmentDurationSeconds = &sCcDI
+
+var _CompositionState = &s24Mw
+
+var CompositionSummary = &sKFnI
+var CompositionSummary_arn = &sY5WR
+var CompositionSummary_stageArn = &saYo4
+var CompositionSummary_destinations = &sLz7d
+var CompositionSummary_state = &sz8xn
+var CompositionSummary_tags = &sjlJI
+var CompositionSummary_startTime = &sRti0
+var CompositionSummary_endTime = &ste1j
+
+var _CompositionSummaryList = &srssM
+var _CompositionSummaryList_member = &s1SXN
+
+var CompositionThumbnailConfiguration = &s6mIA
+var CompositionThumbnailConfiguration_targetIntervalSeconds = &spTde
+var CompositionThumbnailConfiguration_storage = &snkzU
+
+var _CompositionThumbnailConfigurationList = &s2kQT
+var _CompositionThumbnailConfigurationList_member = &s0nb7
+
+var ConflictException = &srXRE
+var ConflictException_accessControlAllowOrigin = &ssaTu
+var ConflictException_accessControlExposeHeaders = &sYaAy
+var ConflictException_cacheControl = &srRCY
+var ConflictException_contentSecurityPolicy = &sM8Zv
+var ConflictException_strictTransportSecurity = &sX0py
+var ConflictException_xContentTypeOptions = &sKGU6
+var ConflictException_xFrameOptions = &sH7Sq
+var ConflictException_xAmznErrorType = &sxTXM
+var ConflictException_exceptionMessage = &sYMsC
+
+var _ConnectionTokenId = &sRpzK
+
+var Destination = &sQg6S
+var Destination_id = &sR2E7
+var Destination_state = &s5zEi
+var Destination_startTime = &s6EyB
+var Destination_endTime = &sQjt6
+var Destination_configuration = &sYsFe
+var Destination_detail = &sv2y7
+
+var DestinationConfiguration = &sbQK4
+var DestinationConfiguration_name = &sfkFA
+var DestinationConfiguration_channel = &stcGw
+var DestinationConfiguration_s3 = &sIQ4e
+
+var _DestinationConfigurationList = &sCkj2
+var _DestinationConfigurationList_member = &s6cG4
+
+var _DestinationConfigurationName = &sUtzj
+
+var DestinationDetail = &sOJgt
+var DestinationDetail_s3 = &sBG1V
+
+var _DestinationList = &shUsB
+var _DestinationList_member = &sFBmb
+
+var _DestinationState = &sJqSO
+
+var DestinationSummary = &ssuUV
+var DestinationSummary_id = &s8Lj2
+var DestinationSummary_state = &sJKyP
+var DestinationSummary_startTime = &sfxht
+var DestinationSummary_endTime = &sBbY7
+
+var _DestinationSummaryList = &s6van
+var _DestinationSummaryList_member = &sHng8
+
+var _DisconnectParticipantReason = &sqSOO
+
+var EncoderConfiguration = &sKbik
+var EncoderConfiguration_arn = &souwN
+var EncoderConfiguration_name = &s8xvO
+var EncoderConfiguration_video = &scQWK
+var EncoderConfiguration_tags = &s3KyU
+
+var _EncoderConfigurationArn = &s4Z6Y
+
+var _EncoderConfigurationArnList = &sIlC8
+var _EncoderConfigurationArnList_member = &sAe7D
+
+var _EncoderConfigurationName = &sPLsT
+
+var EncoderConfigurationSummary = &sAO7d
+var EncoderConfigurationSummary_arn = &sdDem
+var EncoderConfigurationSummary_name = &sY9Ez
+var EncoderConfigurationSummary_tags = &s7W2S
+
+var _EncoderConfigurationSummaryList = &sjNjx
+var _EncoderConfigurationSummaryList_member = &s3PW6
+
+var _errorMessage = &slIeI
+
+var Event = &so44t
+var Event_name = &sxxiw
+var Event_participantId = &sUYhj
+var Event_eventTime = &swY6w
+var Event_remoteParticipantId = &sD8GY
+var Event_errorCode = &sCB3t
+var Event_destinationStageArn = &sx4fY
+var Event_destinationSessionId = &s8VF2
+var Event_replica = &s9pX6
+var Event_previousToken = &sP6dG
+var Event_newToken = &s4tBg
+
+var EventErrorCode = &sexWY
+var EventErrorCode_INSUFFICIENT_CAPABILITIES = &shmVK
+var EventErrorCode_QUOTA_EXCEEDED = &s2FrM
+var EventErrorCode_PUBLISHER_NOT_FOUND = &seE9m
+var EventErrorCode_BITRATE_EXCEEDED = &sWFp3
+var EventErrorCode_RESOLUTION_EXCEEDED = &sG4zd
+var EventErrorCode_STREAM_DURATION_EXCEEDED = &sMGfv
+var EventErrorCode_INVALID_AUDIO_CODEC = &sCm7L
+var EventErrorCode_INVALID_VIDEO_CODEC = &sASGI
+var EventErrorCode_INVALID_PROTOCOL = &syJP9
+var EventErrorCode_INVALID_STREAM_KEY = &sRnAr
+var EventErrorCode_REUSE_OF_STREAM_KEY = &sYHUu
+var EventErrorCode_B_FRAME_PRESENT = &spyrd
+var EventErrorCode_INVALID_INPUT = &ssjMp
+var EventErrorCode_INTERNAL_SERVER_EXCEPTION = &sClq6
+
+var _EventList = &srinv
+var _EventList_member = &sBhAA
+
+var _EventName = &s4AmB
+
+var ExchangedParticipantToken = &sokgB
+var ExchangedParticipantToken_capabilities = &spNzR
+var ExchangedParticipantToken_attributes = &s0e68
+var ExchangedParticipantToken_userId = &sjINw
+var ExchangedParticipantToken_expirationTime = &sxOhy
+
+var _Framerate = &sdFlk
+
+var GridConfiguration = &sLmHo
+var GridConfiguration_featuredParticipantAttribute = &sQqi0
+var GridConfiguration_omitStoppedVideo = &sG1Fa
+var GridConfiguration_videoAspectRatio = &svwBt
+var GridConfiguration_videoFillMode = &sbly5
+var GridConfiguration_gridGap = &sPQWh
+var GridConfiguration_participantOrderAttribute = &sz58u
+
+var _GridGap = &spchx
+
+var _Height = &sGPCX
+
+var IngestConfiguration = &sWYjB
+var IngestConfiguration_name = &slKSR
+var IngestConfiguration_arn = &s83hh
+var IngestConfiguration_ingestProtocol = &sIb3Y
+var IngestConfiguration_streamKey = &sq73m
+var IngestConfiguration_stageArn = &sCpGc
+var IngestConfiguration_participantId = &sREA7
+var IngestConfiguration_state = &sKjmA
+var IngestConfiguration_userId = &sfptm
+var IngestConfiguration_redundantIngest = &smnUm
+var IngestConfiguration_redundantIngestCredentials = &sItes
+var IngestConfiguration_attributes = &sMYTL
+var IngestConfiguration_tags = &sPPty
+
+var _IngestConfigurationArn = &sqY10
+
+var _IngestConfigurationList = &sGktf
+var _IngestConfigurationList_member = &s8m8Z
+
+var _IngestConfigurationName = &s9AtN
+
+var _IngestConfigurationStageArn = &s3hG0
+
+var _IngestConfigurationState = &s6FtB
+
+var IngestConfigurationSummary = &sAAlj
+var IngestConfigurationSummary_name = &sakox
+var IngestConfigurationSummary_arn = &sGYcV
+var IngestConfigurationSummary_ingestProtocol = &sZUZ7
+var IngestConfigurationSummary_stageArn = &sHgk4
+var IngestConfigurationSummary_participantId = &sa3wX
+var IngestConfigurationSummary_state = &sl2Pz
+var IngestConfigurationSummary_userId = &s4iad
+var IngestConfigurationSummary_redundantIngest = &s6fa0
+
+var IngestProtocol = &sdFTT
+var IngestProtocol_RTMP = &sz58K
+var IngestProtocol_RTMPS = &sIZLB
+
+var _InsecureIngest = &sgM92
+
+var InternalServerException = &sw1MU
+var InternalServerException_accessControlAllowOrigin = &sxJ9U
+var InternalServerException_accessControlExposeHeaders = &sscST
+var InternalServerException_cacheControl = &sBQe3
+var InternalServerException_contentSecurityPolicy = &szrDR
+var InternalServerException_strictTransportSecurity = &sYcsQ
+var InternalServerException_xContentTypeOptions = &saOUD
+var InternalServerException_xFrameOptions = &s31sY
+var InternalServerException_xAmznErrorType = &srnjm
+var InternalServerException_exceptionMessage = &sGcYM
+
+var LayoutConfiguration = &syHkj
+var LayoutConfiguration_grid = &sQNA3
+var LayoutConfiguration_pip = &sMHFu
+
+var _MaxCompositionResults = &sKlgb
+
+var _MaxEncoderConfigurationResults = &scURU
+
+var _MaxIngestConfigurationResults = &s4hiE
+
+var _MaxParticipantEventResults = &suSB7
+
+var _MaxParticipantReplicaResults = &sHhGd
+
+var _MaxParticipantResults = &sR79s
+
+var _MaxPublicKeyResults = &sACSC
+
+var _MaxStageResults = &sP5tN
+
+var _MaxStageSessionResults = &sIOqV
+
+var _MaxStorageConfigurationResults = &s16wR
+
+var _OmitStoppedVideo = &s2mYY
+
+var _PaginationToken = &sMfLZ
+
+var Participant = &soWpd
+var Participant_participantId = &smKc7
+var Participant_userId = &sOf5e
+var Participant_state = &syNuz
+var Participant_firstJoinTime = &sFSd5
+var Participant_attributes = &sNbrd
+var Participant_published = &s68Ky
+var Participant_ispName = &sMjyf
+var Participant_osName = &sBpPt
+var Participant_osVersion = &sKASZ
+var Participant_browserName = &sxG3u
+var Participant_browserVersion = &skJmg
+var Participant_sdkVersion = &sJpOi
+var Participant_recordingS3BucketName = &sZKkV
+var Participant_recordingS3Prefix = &saFw5
+var Participant_recordingState = &sufCV
+var Participant_protocol = &sK6zT
+var Participant_replicationType = &sQCXv
+var Participant_replicationState = &sMjDL
+var Participant_sourceStageArn = &spwKy
+var Participant_sourceSessionId = &sXw52
+var Participant_redundantIngest = &s5LWd
+var Participant_ingestConfigurationArn = &sgLmq
+
+var _ParticipantAttributes = &skrJi
+var _ParticipantAttributes_key = &s5mn4
+var _ParticipantAttributes_value = &sG4LC
+
+var _ParticipantClientAttribute = &sNNAT
+
+var _ParticipantId = &s6D9j
+
+var _ParticipantList = &sLfRk
+var _ParticipantList_member = &shf1C
+
+var ParticipantProtocol = &sg6vS
+var ParticipantProtocol_UNKNOWN = &sBhbG
+var ParticipantProtocol_WHIP = &sYQeC
+var ParticipantProtocol_RTMP = &sNRs9
+var ParticipantProtocol_RTMPS = &s6Z7Y
+
+var _ParticipantRecordingFilterByRecordingState = &sDHAE
+
+var ParticipantRecordingHlsConfiguration = &s7t7K
+var ParticipantRecordingHlsConfiguration_targetSegmentDurationSeconds = &sDZdG
+
+var ParticipantRecordingMediaType = &siJvs
+var ParticipantRecordingMediaType_AUDIO_VIDEO = &ssacj
+var ParticipantRecordingMediaType_AUDIO_ONLY = &sTdvl
+var ParticipantRecordingMediaType_NONE = &sxsdy
+
+var _ParticipantRecordingMediaTypeList = &sfZyX
+var _ParticipantRecordingMediaTypeList_member = &sCRLh
+
+var _ParticipantRecordingReconnectWindowSeconds = &sNu7T
+
+var _ParticipantRecordingS3BucketName = &sHA04
+
+var _ParticipantRecordingS3Prefix = &sdGkZ
+
+var _ParticipantRecordingState = &szaY8
+
+var _ParticipantRecordingTargetSegmentDurationSeconds = &sT40E
+
+var ParticipantReplica = &sQxgN
+var ParticipantReplica_sourceStageArn = &sta6A
+var ParticipantReplica_participantId = &sljDI
+var ParticipantReplica_sourceSessionId = &sgnqK
+var ParticipantReplica_destinationStageArn = &sDSk7
+var ParticipantReplica_destinationSessionId = &sghXZ
+var ParticipantReplica_replicationState = &s56ev
+
+var _ParticipantReplicaList = &sjXJe
+var _ParticipantReplicaList_member = &s7ZXu
+
+var _ParticipantState = &sue5M
+
+var ParticipantSummary = &sBVZs
+var ParticipantSummary_participantId = &sE2w3
+var ParticipantSummary_userId = &sijgG
+var ParticipantSummary_state = &sawG3
+var ParticipantSummary_firstJoinTime = &s8OYY
+var ParticipantSummary_published = &sjua1
+var ParticipantSummary_recordingState = &sII79
+var ParticipantSummary_replicationType = &stBR6
+var ParticipantSummary_replicationState = &sLskc
+var ParticipantSummary_sourceStageArn = &spd3t
+var ParticipantSummary_sourceSessionId = &s2qo0
+var ParticipantSummary_redundantIngest = &sqqsn
+var ParticipantSummary_ingestConfigurationArn = &sU0fW
+
+var ParticipantThumbnailConfiguration = &syKFk
+var ParticipantThumbnailConfiguration_targetIntervalSeconds = &s6q0q
+var ParticipantThumbnailConfiguration_storage = &s04nw
+var ParticipantThumbnailConfiguration_recordingMode = &sIWir
+
+var ParticipantToken = &sLSNG
+var ParticipantToken_participantId = &siQQi
+var ParticipantToken_token = &st9XJ
+var ParticipantToken_userId = &sIACG
+var ParticipantToken_attributes = &sGprz
+var ParticipantToken_duration = &sXdbw
+var ParticipantToken_capabilities = &sboIq
+var ParticipantToken_expirationTime = &sCUBa
+
+var _ParticipantTokenAttributes = &sABh9
+var _ParticipantTokenAttributes_key = &sII4k
+var _ParticipantTokenAttributes_value = &sRqyQ
+
+var _ParticipantTokenCapabilities = &sAhgj
+var _ParticipantTokenCapabilities_member = &syTv5
+
+var _ParticipantTokenCapability = &s13Pz
+
+var ParticipantTokenConfiguration = &sgse3
+var ParticipantTokenConfiguration_duration = &s63YS
+var ParticipantTokenConfiguration_userId = &si2rO
+var ParticipantTokenConfiguration_attributes = &s8oIA
+var ParticipantTokenConfiguration_capabilities = &s0609
+
+var _ParticipantTokenConfigurations = &shbVT
+var _ParticipantTokenConfigurations_member = &sCPzc
+
+var _ParticipantTokenDurationMinutes = &smN5V
+
+var _ParticipantTokenExpirationTime = &sH5KL
+
+var _ParticipantTokenId = &siooi
+
+var _ParticipantTokenList = &svoK3
+var _ParticipantTokenList_member = &spiuT
+
+var _ParticipantTokenString = &sI0S1
+
+var _ParticipantTokenUserId = &sPkZi
+
+var PendingVerification = &sCioX
+var PendingVerification_accessControlAllowOrigin = &s3D6w
+var PendingVerification_accessControlExposeHeaders = &sN3i0
+var PendingVerification_cacheControl = &sgxt2
+var PendingVerification_contentSecurityPolicy = &s8NVN
+var PendingVerification_strictTransportSecurity = &su6iQ
+var PendingVerification_xContentTypeOptions = &sMt4k
+var PendingVerification_xFrameOptions = &sDk9u
+var PendingVerification_xAmznErrorType = &sErti
+var PendingVerification_exceptionMessage = &siMvP
+
+var PipBehavior = &sTJI5
+var PipBehavior_STATIC = &sHIjq
+var PipBehavior_DYNAMIC = &sRTzf
+
+var PipConfiguration = &sPzAD
+var PipConfiguration_featuredParticipantAttribute = &s4ey2
+var PipConfiguration_omitStoppedVideo = &ssHrw
+var PipConfiguration_videoFillMode = &sdRlV
+var PipConfiguration_gridGap = &s0p5q
+var PipConfiguration_pipParticipantAttribute = &sqAIZ
+var PipConfiguration_pipBehavior = &spLJ3
+var PipConfiguration_pipOffset = &svU0B
+var PipConfiguration_pipPosition = &svuwK
+var PipConfiguration_pipWidth = &sGBuF
+var PipConfiguration_pipHeight = &s79hB
+var PipConfiguration_participantOrderAttribute = &s2jSt
+
+var _PipHeight = &sPNdr
+
+var _PipOffset = &si2aH
+
+var PipPosition = &sNewI
+var PipPosition_TOP_LEFT = &sxV86
+var PipPosition_TOP_RIGHT = &skZ4S
+var PipPosition_BOTTOM_LEFT = &s8U3h
+var PipPosition_BOTTOM_RIGHT = &sXSbl
+
+var _PipWidth = &scNT7
+
+var PublicKey = &snsC8
+var PublicKey_arn = &sG0G4
+var PublicKey_name = &soIvZ
+var PublicKey_publicKeyMaterial = &saIqY
+var PublicKey_fingerprint = &sjSL9
+var PublicKey_tags = &sFWxd
+
+var _PublicKeyArn = &sc1zC
+
+var _PublicKeyFingerprint = &sovwe
+
+var _PublicKeyList = &sKcy9
+var _PublicKeyList_member = &srTaK
+
+var _PublicKeyMaterial = &suL6N
+
+var _PublicKeyName = &spYEM
+
+var PublicKeySummary = &ss0y5
+var PublicKeySummary_arn = &s6jOl
+var PublicKeySummary_name = &sPMrP
+var PublicKeySummary_tags = &sXDEQ
+
+var _Published = &srZxc
+
+var _ReconnectWindowSeconds = &ss1uG
+
+var RecordingConfiguration = &snW7H
+var RecordingConfiguration_hlsConfiguration = &s20JA
+var RecordingConfiguration_format = &s9eiW
+
+var _RecordingConfigurationFormat = &shX7g
+
+var _RecordParticipantReplicas = &sgWr7
+
+var _RedundantIngest = &slB7m
+
+var RedundantIngestCredential = &sVzGO
+var RedundantIngestCredential_participantId = &s9EEZ
+var RedundantIngestCredential_streamKey = &sGD1m
+
+var _RedundantIngestCredentials = &s8aWf
+var _RedundantIngestCredentials_member = &sO5dl
+
+var _Replica = &suH2S
+
+var _ReplicationState = &s1ggb
+
+var _ReplicationType = &stnWl
+
+var _ResourceArn = &sL3Ec
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_accessControlAllowOrigin = &sCQyP
+var ResourceNotFoundException_accessControlExposeHeaders = &sVleM
+var ResourceNotFoundException_cacheControl = &sWSyO
+var ResourceNotFoundException_contentSecurityPolicy = &sFSQe
+var ResourceNotFoundException_strictTransportSecurity = &sHjYk
+var ResourceNotFoundException_xContentTypeOptions = &szhOb
+var ResourceNotFoundException_xFrameOptions = &s2VAB
+var ResourceNotFoundException_xAmznErrorType = &selsr
+var ResourceNotFoundException_exceptionMessage = &sQLTC
+
+var _S3BucketName = &soY9E
+
+var S3DestinationConfiguration = &sxPup
+var S3DestinationConfiguration_storageConfigurationArn = &sz0pQ
+var S3DestinationConfiguration_encoderConfigurationArns = &sVX7Q
+var S3DestinationConfiguration_recordingConfiguration = &syqbh
+var S3DestinationConfiguration_thumbnailConfigurations = &swH43
+
+var S3Detail = &s0jiN
+var S3Detail_recordingPrefix = &s6NBd
+
+var S3StorageConfiguration = &s6s0l
+var S3StorageConfiguration_bucketName = &s0lz8
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_accessControlAllowOrigin = &szrlk
+var ServiceQuotaExceededException_accessControlExposeHeaders = &sNB9T
+var ServiceQuotaExceededException_cacheControl = &swrZy
+var ServiceQuotaExceededException_contentSecurityPolicy = &sNhFS
+var ServiceQuotaExceededException_strictTransportSecurity = &soiLD
+var ServiceQuotaExceededException_xContentTypeOptions = &s74h5
+var ServiceQuotaExceededException_xFrameOptions = &skKYN
+var ServiceQuotaExceededException_xAmznErrorType = &stIqu
+var ServiceQuotaExceededException_exceptionMessage = &s1xMW
+
+var Stage = &swlS6
+var Stage_arn = &sZyhh
+var Stage_name = &s7Q90
+var Stage_activeSessionId = &sYro7
+var Stage_tags = &ss2hU
+var Stage_autoParticipantRecordingConfiguration = &s8v4Q
+var Stage_endpoints = &sh8Qi
+
+var _StageArn = &sXrpM
+
+var _StageEndpoint = &sWqVR
+
+var StageEndpoints = &sahfu
+var StageEndpoints_events = &sF6Xu
+var StageEndpoints_whip = &sBTTi
+var StageEndpoints_rtmp = &s6atS
+var StageEndpoints_rtmps = &sHHjE
+
+var _StageName = &sZtfx
+
+var StageSession = &sdnGZ
+var StageSession_sessionId = &s64l7
+var StageSession_startTime = &szmwX
+var StageSession_endTime = &s3hKN
+
+var _StageSessionId = &sbGeP
+
+var _StageSessionList = &sXJlt
+var _StageSessionList_member = &sSE4J
+
+var StageSessionSummary = &sRKiT
+var StageSessionSummary_sessionId = &s9ipd
+var StageSessionSummary_startTime = &sCLXX
+var StageSessionSummary_endTime = &sBtbN
+
+var StageSummary = &sDEd4
+var StageSummary_arn = &sO6bB
+var StageSummary_name = &s3viu
+var StageSummary_activeSessionId = &sPg0Q
+var StageSummary_tags = &s8jqa
+
+var _StageSummaryList = &sQSr9
+var _StageSummaryList_member = &sM7cE
+
+var StorageConfiguration = &stZrR
+var StorageConfiguration_arn = &s6aVt
+var StorageConfiguration_name = &s3OWL
+var StorageConfiguration_s3 = &sa9BX
+var StorageConfiguration_tags = &s6DQH
+
+var _StorageConfigurationArn = &seGYf
+
+var _StorageConfigurationName = &snCmi
+
+var StorageConfigurationSummary = &sYBzQ
+var StorageConfigurationSummary_arn = &s71h7
+var StorageConfigurationSummary_name = &s8Yad
+var StorageConfigurationSummary_s3 = &sMqkQ
+var StorageConfigurationSummary_tags = &sjy6w
+
+var _StorageConfigurationSummaryList = &s3ttd
+var _StorageConfigurationSummaryList_member = &sMDpG
+
+var _StreamKey = &sPDOr
+
+var _String = &sLdlk
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _Tags = &soKcR
+var _Tags_key = &sprvF
+var _Tags_value = &sdVqP
+
+var _TagValue = &sH8rv
+
+var _ThumbnailIntervalSeconds = &sqSon
+
+var ThumbnailRecordingMode = &sy0Oj
+var ThumbnailRecordingMode_INTERVAL = &sJjbj
+var ThumbnailRecordingMode_DISABLED = &sf4ZZ
+
+var ThumbnailStorageType = &srnNM
+var ThumbnailStorageType_SEQUENTIAL = &soMA0
+var ThumbnailStorageType_LATEST = &sxKyh
+
+var _ThumbnailStorageTypeList = &sOGkE
+var _ThumbnailStorageTypeList_member = &sOfnd
+
+var _Time = &slmv1
+
+var _UserId = &sS4SE
+
+var ValidationException = &sOfYK
+var ValidationException_accessControlAllowOrigin = &sdWqR
+var ValidationException_accessControlExposeHeaders = &sup1J
+var ValidationException_cacheControl = &s0tfA
+var ValidationException_contentSecurityPolicy = &s0LHj
+var ValidationException_strictTransportSecurity = &sn2PE
+var ValidationException_xContentTypeOptions = &sV34X
+var ValidationException_xFrameOptions = &sj2k0
+var ValidationException_xAmznErrorType = &sZQqo
+var ValidationException_exceptionMessage = &sVXn0
+
+var Video = &scJEn
+var Video_width = &sXZAr
+var Video_height = &spvKT
+var Video_framerate = &sGJwY
+var Video_bitrate = &shm5b
+
+var VideoAspectRatio = &sckIa
+var VideoAspectRatio_AUTO = &souN6
+var VideoAspectRatio_VIDEO = &sRco3
+var VideoAspectRatio_SQUARE = &swdeq
+var VideoAspectRatio_PORTRAIT = &sGPfH
+
+var VideoFillMode = &svEfq
+var VideoFillMode_FILL = &si7Hn
+var VideoFillMode_COVER = &sHfnH
+var VideoFillMode_CONTAIN = &s13nE
+
+var _Width = &snjJD
+
+var CreateEncoderConfigurationRequest = &spZQK
+var CreateEncoderConfigurationRequest_name = &sm86I
+var CreateEncoderConfigurationRequest_video = &sS0Fy
+var CreateEncoderConfigurationRequest_tags = &s9ETC
+
+var CreateEncoderConfigurationResponse = &s60bZ
+var CreateEncoderConfigurationResponse_encoderConfiguration = &s6VTa
+
+var CreateIngestConfigurationRequest = &sJKr8
+var CreateIngestConfigurationRequest_name = &sSZyn
+var CreateIngestConfigurationRequest_stageArn = &s6mZg
+var CreateIngestConfigurationRequest_userId = &saL9c
+var CreateIngestConfigurationRequest_attributes = &scLsh
+var CreateIngestConfigurationRequest_ingestProtocol = &sHqFH
+var CreateIngestConfigurationRequest_insecureIngest = &sH0Tq
+var CreateIngestConfigurationRequest_redundantIngest = &sANga
+var CreateIngestConfigurationRequest_tags = &s1q94
+
+var CreateIngestConfigurationResponse = &sTXNj
+var CreateIngestConfigurationResponse_accessControlAllowOrigin = &sxZWs
+var CreateIngestConfigurationResponse_accessControlExposeHeaders = &skjls
+var CreateIngestConfigurationResponse_cacheControl = &s4Own
+var CreateIngestConfigurationResponse_contentSecurityPolicy = &s5AZe
+var CreateIngestConfigurationResponse_strictTransportSecurity = &sVJNQ
+var CreateIngestConfigurationResponse_xContentTypeOptions = &s7eTN
+var CreateIngestConfigurationResponse_xFrameOptions = &soxdJ
+var CreateIngestConfigurationResponse_ingestConfiguration = &sNFRx
+
+var CreateParticipantTokenRequest = &sm6in
+var CreateParticipantTokenRequest_stageArn = &sfGcF
+var CreateParticipantTokenRequest_duration = &sXK8k
+var CreateParticipantTokenRequest_userId = &sl5Ad
+var CreateParticipantTokenRequest_attributes = &s15T4
+var CreateParticipantTokenRequest_capabilities = &sxD6y
+
+var CreateParticipantTokenResponse = &sNMaZ
+var CreateParticipantTokenResponse_participantToken = &sKZz3
+
+var CreateStageRequest = &savZA
+var CreateStageRequest_name = &sBvR5
+var CreateStageRequest_participantTokenConfigurations = &sFGYB
+var CreateStageRequest_tags = &sN9xJ
+var CreateStageRequest_autoParticipantRecordingConfiguration = &sCB9P
+
+var CreateStageResponse = &sZxmk
+var CreateStageResponse_stage = &s6Quk
+var CreateStageResponse_participantTokens = &sBU8k
+
+var CreateStorageConfigurationRequest = &sYJeO
+var CreateStorageConfigurationRequest_name = &sKRQ2
+var CreateStorageConfigurationRequest_s3 = &sLZA5
+var CreateStorageConfigurationRequest_tags = &s1P7c
+
+var CreateStorageConfigurationResponse = &s7rRo
+var CreateStorageConfigurationResponse_storageConfiguration = &smVhL
+
+var DeleteEncoderConfigurationRequest = &smuNo
+var DeleteEncoderConfigurationRequest_arn = &sujG5
+
+var DeleteEncoderConfigurationResponse = &sUnhS
+
+var DeleteIngestConfigurationRequest = &spStx
+var DeleteIngestConfigurationRequest_arn = &sEHLW
+var DeleteIngestConfigurationRequest_force = &svpPX
+
+var DeleteIngestConfigurationResponse = &sbIZp
+
+var DeletePublicKeyRequest = &sPeW4
+var DeletePublicKeyRequest_arn = &s444f
+
+var DeletePublicKeyResponse = &smd9w
+
+var DeleteStageRequest = &sZdmA
+var DeleteStageRequest_arn = &swFlt
+
+var DeleteStageResponse = &snT2Y
+
+var DeleteStorageConfigurationRequest = &sjjFO
+var DeleteStorageConfigurationRequest_arn = &sh6gl
+
+var DeleteStorageConfigurationResponse = &sPvqS
+
+var DisconnectParticipantRequest = &s9GHA
+var DisconnectParticipantRequest_stageArn = &sUZMn
+var DisconnectParticipantRequest_participantId = &sGj3P
+var DisconnectParticipantRequest_reason = &sZCg7
+
+var DisconnectParticipantResponse = &sK4S7
+
+var GetCompositionRequest = &sUvD3
+var GetCompositionRequest_arn = &s9Ch6
+
+var GetCompositionResponse = &sdodq
+var GetCompositionResponse_composition = &sCAEr
+
+var GetEncoderConfigurationRequest = &so2m5
+var GetEncoderConfigurationRequest_arn = &sZX4K
+
+var GetEncoderConfigurationResponse = &spZSj
+var GetEncoderConfigurationResponse_encoderConfiguration = &sQz3V
+
+var GetIngestConfigurationRequest = &sABlC
+var GetIngestConfigurationRequest_arn = &s3WRu
+
+var GetIngestConfigurationResponse = &sc024
+var GetIngestConfigurationResponse_ingestConfiguration = &szBQf
+
+var GetParticipantRequest = &sUTpi
+var GetParticipantRequest_stageArn = &shIiP
+var GetParticipantRequest_sessionId = &smKMT
+var GetParticipantRequest_participantId = &seuH0
+
+var GetParticipantResponse = &sms4w
+var GetParticipantResponse_participant = &suH4i
+
+var GetPublicKeyRequest = &s0WxJ
+var GetPublicKeyRequest_arn = &s1dx4
+
+var GetPublicKeyResponse = &s4T6d
+var GetPublicKeyResponse_publicKey = &sQn4y
+
+var GetStageRequest = &shUF1
+var GetStageRequest_arn = &sloGR
+
+var GetStageResponse = &sRCFY
+var GetStageResponse_stage = &slGLQ
+
+var GetStageSessionRequest = &sRcXP
+var GetStageSessionRequest_stageArn = &sLHeE
+var GetStageSessionRequest_sessionId = &sUpZw
+
+var GetStageSessionResponse = &se1de
+var GetStageSessionResponse_stageSession = &sTD4i
+
+var GetStorageConfigurationRequest = &sBOwl
+var GetStorageConfigurationRequest_arn = &sL6Yg
+
+var GetStorageConfigurationResponse = &sGZZT
+var GetStorageConfigurationResponse_storageConfiguration = &s9zW9
+
+var ImportPublicKeyRequest = &srmgv
+var ImportPublicKeyRequest_publicKeyMaterial = &sOH5s
+var ImportPublicKeyRequest_name = &sC5QE
+var ImportPublicKeyRequest_tags = &sQoeI
+
+var ImportPublicKeyResponse = &s3FUJ
+var ImportPublicKeyResponse_publicKey = &sIUTN
+
+var ListCompositionsRequest = &sLnxy
+var ListCompositionsRequest_filterByStageArn = &ss3NB
+var ListCompositionsRequest_filterByEncoderConfigurationArn = &sJTQb
+var ListCompositionsRequest_nextToken = &skLns
+var ListCompositionsRequest_maxResults = &s9lDI
+
+var ListCompositionsResponse = &sLZLn
+var ListCompositionsResponse_compositions = &sJrE0
+var ListCompositionsResponse_nextToken = &s1zAY
+
+var ListEncoderConfigurationsRequest = &sjJ8P
+var ListEncoderConfigurationsRequest_nextToken = &s0hVK
+var ListEncoderConfigurationsRequest_maxResults = &sCqha
+
+var ListEncoderConfigurationsResponse = &s7jyN
+var ListEncoderConfigurationsResponse_encoderConfigurations = &s3CzC
+var ListEncoderConfigurationsResponse_nextToken = &stdAE
+
+var ListIngestConfigurationsRequest = &sg6aZ
+var ListIngestConfigurationsRequest_filterByStageArn = &sXHjV
+var ListIngestConfigurationsRequest_filterByState = &sqSOQ
+var ListIngestConfigurationsRequest_nextToken = &sDttN
+var ListIngestConfigurationsRequest_maxResults = &skXVr
+
+var ListIngestConfigurationsResponse = &soETs
+var ListIngestConfigurationsResponse_ingestConfigurations = &soFS4
+var ListIngestConfigurationsResponse_nextToken = &sNcFE
+
+var ListParticipantEventsRequest = &s9MsO
+var ListParticipantEventsRequest_stageArn = &sykxq
+var ListParticipantEventsRequest_sessionId = &s4NTk
+var ListParticipantEventsRequest_participantId = &sHEKf
+var ListParticipantEventsRequest_nextToken = &sZMa1
+var ListParticipantEventsRequest_maxResults = &slnAn
+
+var ListParticipantEventsResponse = &sXWVY
+var ListParticipantEventsResponse_events = &sqWtu
+var ListParticipantEventsResponse_nextToken = &snmRf
+
+var ListParticipantReplicasRequest = &sm39r
+var ListParticipantReplicasRequest_sourceStageArn = &sE4k2
+var ListParticipantReplicasRequest_participantId = &stCe3
+var ListParticipantReplicasRequest_nextToken = &szItk
+var ListParticipantReplicasRequest_maxResults = &sgZ0J
+
+var ListParticipantReplicasResponse = &sqgww
+var ListParticipantReplicasResponse_replicas = &s0d70
+var ListParticipantReplicasResponse_nextToken = &sP6vO
+
+var ListParticipantsRequest = &sEr68
+var ListParticipantsRequest_stageArn = &snHbU
+var ListParticipantsRequest_sessionId = &sR9Ub
+var ListParticipantsRequest_filterByUserId = &sw3wG
+var ListParticipantsRequest_filterByPublished = &sjJsO
+var ListParticipantsRequest_filterByState = &s0yq3
+var ListParticipantsRequest_nextToken = &sixi4
+var ListParticipantsRequest_maxResults = &sSZNc
+var ListParticipantsRequest_filterByRecordingState = &swMBE
+
+var ListParticipantsResponse = &s9mhh
+var ListParticipantsResponse_participants = &sGdSH
+var ListParticipantsResponse_nextToken = &suODA
+
+var ListPublicKeysRequest = &sJrnl
+var ListPublicKeysRequest_nextToken = &seKB0
+var ListPublicKeysRequest_maxResults = &sKcpk
+
+var ListPublicKeysResponse = &scVdT
+var ListPublicKeysResponse_publicKeys = &sA4sM
+var ListPublicKeysResponse_nextToken = &slEfQ
+
+var ListStageSessionsRequest = &sur55
+var ListStageSessionsRequest_stageArn = &seaze
+var ListStageSessionsRequest_nextToken = &sbG3m
+var ListStageSessionsRequest_maxResults = &svuHR
+
+var ListStageSessionsResponse = &sh380
+var ListStageSessionsResponse_stageSessions = &swT6s
+var ListStageSessionsResponse_nextToken = &s1IyS
+
+var ListStagesRequest = &sviSM
+var ListStagesRequest_nextToken = &sReNZ
+var ListStagesRequest_maxResults = &suoan
+
+var ListStagesResponse = &selIN
+var ListStagesResponse_stages = &sfW33
+var ListStagesResponse_nextToken = &sYZSD
+
+var ListStorageConfigurationsRequest = &snYlb
+var ListStorageConfigurationsRequest_nextToken = &sVmar
+var ListStorageConfigurationsRequest_maxResults = &sq8yD
+
+var ListStorageConfigurationsResponse = &sqK81
+var ListStorageConfigurationsResponse_storageConfigurations = &s7Tmx
+var ListStorageConfigurationsResponse_nextToken = &seKrv
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_tags = &sHWdi
+
+var RevokeConnectionTokenRequest = &sMtBt
+var RevokeConnectionTokenRequest_tokenId = &sCOkm
+
+var RevokeConnectionTokenResponse = &sWtm8
+
+var StartCompositionRequest = &sD6WY
+var StartCompositionRequest_stageArn = &s3867
+var StartCompositionRequest_idempotencyToken = &snsTR
+var StartCompositionRequest_layout = &sfJlG
+var StartCompositionRequest_destinations = &s5H2u
+var StartCompositionRequest_tags = &slHOf
+
+var StartCompositionResponse = &s14D0
+var StartCompositionResponse_composition = &s5Yvx
+
+var StartParticipantReplicationRequest = &sAOgs
+var StartParticipantReplicationRequest_sourceStageArn = &sX7hM
+var StartParticipantReplicationRequest_destinationStageArn = &sXFTi
+var StartParticipantReplicationRequest_participantId = &swLLW
+var StartParticipantReplicationRequest_reconnectWindowSeconds = &sINtV
+var StartParticipantReplicationRequest_attributes = &spIhE
+
+var StartParticipantReplicationResponse = &sZQfb
+var StartParticipantReplicationResponse_accessControlAllowOrigin = &sfPZk
+var StartParticipantReplicationResponse_accessControlExposeHeaders = &sIXiH
+var StartParticipantReplicationResponse_cacheControl = &sRNrR
+var StartParticipantReplicationResponse_contentSecurityPolicy = &s3KoJ
+var StartParticipantReplicationResponse_strictTransportSecurity = &sDkrm
+var StartParticipantReplicationResponse_xContentTypeOptions = &sJSuS
+var StartParticipantReplicationResponse_xFrameOptions = &s6nkC
+
+var StopCompositionRequest = &snMpv
+var StopCompositionRequest_arn = &syTum
+
+var StopCompositionResponse = &sXAry
+
+var StopParticipantReplicationRequest = &s0Q5v
+var StopParticipantReplicationRequest_sourceStageArn = &slpdn
+var StopParticipantReplicationRequest_destinationStageArn = &s9Xxu
+var StopParticipantReplicationRequest_participantId = &s40fU
+
+var StopParticipantReplicationResponse = &sr7FC
+var StopParticipantReplicationResponse_accessControlAllowOrigin = &sHANy
+var StopParticipantReplicationResponse_accessControlExposeHeaders = &s04l9
+var StopParticipantReplicationResponse_cacheControl = &s6IRp
+var StopParticipantReplicationResponse_contentSecurityPolicy = &s4HOc
+var StopParticipantReplicationResponse_strictTransportSecurity = &s99sd
+var StopParticipantReplicationResponse_xContentTypeOptions = &s7RhR
+var StopParticipantReplicationResponse_xFrameOptions = &sPdVs
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_tags = &sTwZT
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_tagKeys = &s38Ee
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateIngestConfigurationRequest = &s7KfZ
+var UpdateIngestConfigurationRequest_arn = &snjfE
+var UpdateIngestConfigurationRequest_stageArn = &srP3E
+var UpdateIngestConfigurationRequest_redundantIngest = &szj2y
+
+var UpdateIngestConfigurationResponse = &szB2G
+var UpdateIngestConfigurationResponse_accessControlAllowOrigin = &ssv7U
+var UpdateIngestConfigurationResponse_accessControlExposeHeaders = &sl7M1
+var UpdateIngestConfigurationResponse_cacheControl = &s5vy0
+var UpdateIngestConfigurationResponse_contentSecurityPolicy = &s7FSJ
+var UpdateIngestConfigurationResponse_strictTransportSecurity = &sA4W1
+var UpdateIngestConfigurationResponse_xContentTypeOptions = &sCD36
+var UpdateIngestConfigurationResponse_xFrameOptions = &szGDw
+var UpdateIngestConfigurationResponse_ingestConfiguration = &sWMlJ
+
+var UpdateStageRequest = &sIwtP
+var UpdateStageRequest_arn = &sSvgL
+var UpdateStageRequest_name = &sMyqj
+var UpdateStageRequest_autoParticipantRecordingConfiguration = &sqy3O
+
+var UpdateStageResponse = &sSQlM
+var UpdateStageResponse_stage = &sG3ov
+
+var AmazonInteractiveVideoServiceRealTime = &smithy.ServiceSchema{Schema: &s5Yce, Version: "2020-07-14"}

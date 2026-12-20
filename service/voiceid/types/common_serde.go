@@ -7,9 +7,6 @@ import (
 )
 
 func serializeDomainSummaries(s smithy.ShapeSerializer, schema *smithy.Schema, v []DomainSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -20,9 +17,6 @@ func serializeDomainSummaries(s smithy.ShapeSerializer, schema *smithy.Schema, v
 }
 
 func serializeEnrollmentJobFraudDetectionConfigWatchlistIds(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -31,9 +25,6 @@ func serializeEnrollmentJobFraudDetectionConfigWatchlistIds(s smithy.ShapeSerial
 }
 
 func serializeFraudDetectionReasons(s smithy.ShapeSerializer, schema *smithy.Schema, v []FraudDetectionReason) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -42,9 +33,6 @@ func serializeFraudDetectionReasons(s smithy.ShapeSerializer, schema *smithy.Sch
 }
 
 func serializeFraudsterRegistrationJobSummaries(s smithy.ShapeSerializer, schema *smithy.Schema, v []FraudsterRegistrationJobSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -55,9 +43,6 @@ func serializeFraudsterRegistrationJobSummaries(s smithy.ShapeSerializer, schema
 }
 
 func serializeFraudsterSummaries(s smithy.ShapeSerializer, schema *smithy.Schema, v []FraudsterSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -68,9 +53,6 @@ func serializeFraudsterSummaries(s smithy.ShapeSerializer, schema *smithy.Schema
 }
 
 func serializeRegistrationConfigWatchlistIds(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -79,9 +61,6 @@ func serializeRegistrationConfigWatchlistIds(s smithy.ShapeSerializer, schema *s
 }
 
 func serializeResponseWatchlistIds(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -90,9 +69,6 @@ func serializeResponseWatchlistIds(s smithy.ShapeSerializer, schema *smithy.Sche
 }
 
 func serializeSpeakerEnrollmentJobSummaries(s smithy.ShapeSerializer, schema *smithy.Schema, v []SpeakerEnrollmentJobSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -103,9 +79,6 @@ func serializeSpeakerEnrollmentJobSummaries(s smithy.ShapeSerializer, schema *sm
 }
 
 func serializeSpeakerSummaries(s smithy.ShapeSerializer, schema *smithy.Schema, v []SpeakerSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -116,9 +89,6 @@ func serializeSpeakerSummaries(s smithy.ShapeSerializer, schema *smithy.Schema, 
 }
 
 func serializeTagKeyList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -127,9 +97,6 @@ func serializeTagKeyList(s smithy.ShapeSerializer, schema *smithy.Schema, v []st
 }
 
 func serializeTagList(s smithy.ShapeSerializer, schema *smithy.Schema, v []Tag) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -140,9 +107,6 @@ func serializeTagList(s smithy.ShapeSerializer, schema *smithy.Schema, v []Tag) 
 }
 
 func serializeWatchlistSummaries(s smithy.ShapeSerializer, schema *smithy.Schema, v []WatchlistSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -156,6 +120,14 @@ func deserializeDomainSummaries(d smithy.ShapeDeserializer, s *smithy.Schema, v 
 	*v = make([]DomainSummary, 0)
 	var vv DomainSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DomainSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = DomainSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -170,6 +142,13 @@ func deserializeEnrollmentJobFraudDetectionConfigWatchlistIds(d smithy.ShapeDese
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -184,6 +163,13 @@ func deserializeFraudDetectionReasons(d smithy.ShapeDeserializer, s *smithy.Sche
 	*v = make([]FraudDetectionReason, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero FraudDetectionReason
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -198,6 +184,14 @@ func deserializeFraudsterRegistrationJobSummaries(d smithy.ShapeDeserializer, s 
 	*v = make([]FraudsterRegistrationJobSummary, 0)
 	var vv FraudsterRegistrationJobSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero FraudsterRegistrationJobSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = FraudsterRegistrationJobSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -212,6 +206,14 @@ func deserializeFraudsterSummaries(d smithy.ShapeDeserializer, s *smithy.Schema,
 	*v = make([]FraudsterSummary, 0)
 	var vv FraudsterSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero FraudsterSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = FraudsterSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -226,6 +228,13 @@ func deserializeRegistrationConfigWatchlistIds(d smithy.ShapeDeserializer, s *sm
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -240,6 +249,13 @@ func deserializeResponseWatchlistIds(d smithy.ShapeDeserializer, s *smithy.Schem
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -254,6 +270,14 @@ func deserializeSpeakerEnrollmentJobSummaries(d smithy.ShapeDeserializer, s *smi
 	*v = make([]SpeakerEnrollmentJobSummary, 0)
 	var vv SpeakerEnrollmentJobSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero SpeakerEnrollmentJobSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = SpeakerEnrollmentJobSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -268,6 +292,14 @@ func deserializeSpeakerSummaries(d smithy.ShapeDeserializer, s *smithy.Schema, v
 	*v = make([]SpeakerSummary, 0)
 	var vv SpeakerSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero SpeakerSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = SpeakerSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -282,6 +314,13 @@ func deserializeTagKeyList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]st
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -296,6 +335,14 @@ func deserializeTagList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]Tag) 
 	*v = make([]Tag, 0)
 	var vv Tag
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Tag
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = Tag{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -310,6 +357,14 @@ func deserializeWatchlistSummaries(d smithy.ShapeDeserializer, s *smithy.Schema,
 	*v = make([]WatchlistSummary, 0)
 	var vv WatchlistSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero WatchlistSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = WatchlistSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err

@@ -2,4 +2,4 @@ PUT /table-bucket-replication?tableBucketARN=__TableBucketARN__&versionToken=__V
 
 Content-Type: application/json
 
-{"configuration":{"role":"__Role__","rules":[{"destinations":[{"destinationTableBucketARN":"__DestinationTableBucketARN__"},{"destinationTableBucketARN":"__DestinationTableBucketARN__"}]},{"destinations":[{"destinationTableBucketARN":"__DestinationTableBucketARN__"},{"destinationTableBucketARN":"__DestinationTableBucketARN__"}]}]}}
+{"configuration":{"role":"__Role__","rules":[{"destinations":[{"destinationTableBucketARN":"__DestinationTableBucketARN__","metrics":{"status":"enabled"}},{"destinationTableBucketARN":"__DestinationTableBucketARN__","metrics":{"status":"enabled"}}]},{"destinations":[{"destinationTableBucketARN":"__DestinationTableBucketARN__","metrics":{"status":"enabled"}},{"destinationTableBucketARN":"__DestinationTableBucketARN__","metrics":{"status":"enabled"}}]}]}}

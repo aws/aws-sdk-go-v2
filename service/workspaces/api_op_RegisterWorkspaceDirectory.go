@@ -80,6 +80,10 @@ type RegisterWorkspaceDirectoryInput struct {
 	// The name of the directory to register.
 	WorkspaceDirectoryName *string
 
+	// Indicates how users are set up on the WorkSpace operating system. To use local
+	// users with an AWS IAM Identity Center directory, specify LOCAL_USER .
+	WorkspaceOsUserMode types.WorkspaceOSUserMode
+
 	// Indicates whether the directory's WorkSpace type is personal or pools.
 	WorkspaceType types.WorkspaceType
 
@@ -112,8 +116,12 @@ func (v *RegisterWorkspaceDirectoryInput) SerializeMembers(s smithy.ShapeSeriali
 		v.MicrosoftEntraConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeSubnetIds(s, schemas.RegisterWorkspaceDirectoryRequest_SubnetIds, v.SubnetIds)
-	serializeTagList(s, schemas.RegisterWorkspaceDirectoryRequest_Tags, v.Tags)
+	if v.SubnetIds != nil {
+		serializeSubnetIds(s, schemas.RegisterWorkspaceDirectoryRequest_SubnetIds, v.SubnetIds)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.RegisterWorkspaceDirectoryRequest_Tags, v.Tags)
+	}
 	if v.Tenancy != "" {
 		s.WriteString(schemas.RegisterWorkspaceDirectoryRequest_Tenancy, string(v.Tenancy))
 	}
@@ -125,6 +133,9 @@ func (v *RegisterWorkspaceDirectoryInput) SerializeMembers(s smithy.ShapeSeriali
 	}
 	if v.WorkspaceDirectoryName != nil {
 		s.WriteString(schemas.RegisterWorkspaceDirectoryRequest_WorkspaceDirectoryName, *v.WorkspaceDirectoryName)
+	}
+	if v.WorkspaceOsUserMode != "" {
+		s.WriteString(schemas.RegisterWorkspaceDirectoryRequest_WorkspaceOsUserMode, string(v.WorkspaceOsUserMode))
 	}
 	if v.WorkspaceType != "" {
 		s.WriteString(schemas.RegisterWorkspaceDirectoryRequest_WorkspaceType, string(v.WorkspaceType))
@@ -191,6 +202,9 @@ func (c *Client) addOperationRegisterWorkspaceDirectoryMiddlewares(stack *middle
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

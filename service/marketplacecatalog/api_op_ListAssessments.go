@@ -53,6 +53,7 @@ type ListAssessmentsInput struct {
 
 	// The unique identifier of a framework. When specified, only assessments
 	// performed against this framework are returned. For example, AMISecurity .
+	// Required when you use EntityIds in AssessmentTargetFilter .
 	FrameworkId *string
 
 	// Specifies the upper limit of the elements on a single page. If a value isn't
@@ -80,7 +81,9 @@ func (v *ListAssessmentsInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Catalog != nil {
 		s.WriteString(schemas.ListAssessmentsRequest_Catalog, *v.Catalog)
 	}
-	serializeFrameworkFilters(s, schemas.ListAssessmentsRequest_FrameworkFilters, v.FrameworkFilters)
+	if v.FrameworkFilters != nil {
+		serializeFrameworkFilters(s, schemas.ListAssessmentsRequest_FrameworkFilters, v.FrameworkFilters)
+	}
 	if v.FrameworkId != nil {
 		s.WriteString(schemas.ListAssessmentsRequest_FrameworkId, *v.FrameworkId)
 	}
@@ -113,7 +116,9 @@ func (v *ListAssessmentsOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ListAssessmentsOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAssessmentSummaryList(s, schemas.ListAssessmentsResponse_AssessmentSummaryList, v.AssessmentSummaryList)
+	if v.AssessmentSummaryList != nil {
+		serializeAssessmentSummaryList(s, schemas.ListAssessmentsResponse_AssessmentSummaryList, v.AssessmentSummaryList)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListAssessmentsResponse_NextToken, *v.NextToken)
 	}

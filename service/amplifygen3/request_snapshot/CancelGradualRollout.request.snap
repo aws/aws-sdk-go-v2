@@ -1,0 +1,3 @@
+POST /apps/__AppName__/environments/__EnvironmentName__/aliases/__AliasName__/rollout/cancel
+
+

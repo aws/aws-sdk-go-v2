@@ -40,6 +40,9 @@ type UpdateNetworkMigrationDefinitionInput struct {
 	// vpcProvisioningStrategy is set to USE_EXISTING .
 	CidrMappings []types.CidrMapping
 
+	// The updated type of the network migration definition.
+	DefinitionType types.DefinitionType
+
 	// The updated description of the network migration definition.
 	Description *string
 
@@ -76,7 +79,12 @@ func (v *UpdateNetworkMigrationDefinitionInput) Serialize(s smithy.ShapeSerializ
 }
 
 func (v *UpdateNetworkMigrationDefinitionInput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCidrMappingsList(s, schemas.UpdateNetworkMigrationDefinitionRequest_cidrMappings, v.CidrMappings)
+	if v.CidrMappings != nil {
+		serializeCidrMappingsList(s, schemas.UpdateNetworkMigrationDefinitionRequest_cidrMappings, v.CidrMappings)
+	}
+	if v.DefinitionType != "" {
+		s.WriteString(schemas.UpdateNetworkMigrationDefinitionRequest_definitionType, string(v.DefinitionType))
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.UpdateNetworkMigrationDefinitionRequest_description, *v.Description)
 	}
@@ -86,8 +94,12 @@ func (v *UpdateNetworkMigrationDefinitionInput) SerializeMembers(s smithy.ShapeS
 	if v.NetworkMigrationDefinitionID != nil {
 		s.WriteString(schemas.UpdateNetworkMigrationDefinitionRequest_networkMigrationDefinitionID, *v.NetworkMigrationDefinitionID)
 	}
-	serializeScopeTagsMap(s, schemas.UpdateNetworkMigrationDefinitionRequest_scopeTags, v.ScopeTags)
-	serializeSourceConfigurationList(s, schemas.UpdateNetworkMigrationDefinitionRequest_sourceConfigurations, v.SourceConfigurations)
+	if v.ScopeTags != nil {
+		serializeScopeTagsMap(s, schemas.UpdateNetworkMigrationDefinitionRequest_scopeTags, v.ScopeTags)
+	}
+	if v.SourceConfigurations != nil {
+		serializeSourceConfigurationList(s, schemas.UpdateNetworkMigrationDefinitionRequest_sourceConfigurations, v.SourceConfigurations)
+	}
 	if v.TargetDeployment != "" {
 		s.WriteString(schemas.UpdateNetworkMigrationDefinitionRequest_targetDeployment, string(v.TargetDeployment))
 	}
@@ -118,6 +130,10 @@ type UpdateNetworkMigrationDefinitionOutput struct {
 
 	// The timestamp when the network migration definition was created.
 	CreatedAt *time.Time
+
+	// Specifies the type of the definition. MIGRATION migrates an existing network.
+	// NEW_NETWORK designs a new network.
+	DefinitionType types.DefinitionType
 
 	// A description of the network migration definition.
 	Description *string
@@ -170,9 +186,14 @@ func (v *UpdateNetworkMigrationDefinitionOutput) SerializeMembers(s smithy.Shape
 	if v.Arn != nil {
 		s.WriteString(schemas.NetworkMigrationDefinition_arn, *v.Arn)
 	}
-	serializeCidrMappingsList(s, schemas.NetworkMigrationDefinition_cidrMappings, v.CidrMappings)
+	if v.CidrMappings != nil {
+		serializeCidrMappingsList(s, schemas.NetworkMigrationDefinition_cidrMappings, v.CidrMappings)
+	}
 	if v.CreatedAt != nil {
 		s.WriteTime(schemas.NetworkMigrationDefinition_createdAt, *v.CreatedAt)
+	}
+	if v.DefinitionType != "" {
+		s.WriteString(schemas.NetworkMigrationDefinition_definitionType, string(v.DefinitionType))
 	}
 	if v.Description != nil {
 		s.WriteString(schemas.NetworkMigrationDefinition_description, *v.Description)
@@ -183,9 +204,15 @@ func (v *UpdateNetworkMigrationDefinitionOutput) SerializeMembers(s smithy.Shape
 	if v.NetworkMigrationDefinitionID != nil {
 		s.WriteString(schemas.NetworkMigrationDefinition_networkMigrationDefinitionID, *v.NetworkMigrationDefinitionID)
 	}
-	serializeScopeTagsMap(s, schemas.NetworkMigrationDefinition_scopeTags, v.ScopeTags)
-	serializeSourceConfigurationList(s, schemas.NetworkMigrationDefinition_sourceConfigurations, v.SourceConfigurations)
-	serializeTagsMap(s, schemas.NetworkMigrationDefinition_tags, v.Tags)
+	if v.ScopeTags != nil {
+		serializeScopeTagsMap(s, schemas.NetworkMigrationDefinition_scopeTags, v.ScopeTags)
+	}
+	if v.SourceConfigurations != nil {
+		serializeSourceConfigurationList(s, schemas.NetworkMigrationDefinition_sourceConfigurations, v.SourceConfigurations)
+	}
+	if v.Tags != nil {
+		serializeTagsMap(s, schemas.NetworkMigrationDefinition_tags, v.Tags)
+	}
 	if v.TargetDeployment != "" {
 		s.WriteString(schemas.NetworkMigrationDefinition_targetDeployment, string(v.TargetDeployment))
 	}
@@ -217,6 +244,13 @@ func (v *UpdateNetworkMigrationDefinitionOutput) Deserialize(d smithy.ShapeDeser
 		case schemas.NetworkMigrationDefinition_createdAt:
 			v.CreatedAt = new(time.Time)
 			return d.ReadTime(schemas.NetworkMigrationDefinition_createdAt, v.CreatedAt)
+		case schemas.NetworkMigrationDefinition_definitionType:
+			var ev string
+			if err := d.ReadString(schemas.NetworkMigrationDefinition_definitionType, &ev); err != nil {
+				return err
+			}
+			v.DefinitionType = types.DefinitionType(ev)
+			return nil
 		case schemas.NetworkMigrationDefinition_description:
 			v.Description = new(string)
 			return d.ReadString(schemas.NetworkMigrationDefinition_description, v.Description)

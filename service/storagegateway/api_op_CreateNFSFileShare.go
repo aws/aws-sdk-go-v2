@@ -158,10 +158,10 @@ type CreateNFSFileShareInput struct {
 	// Deprecated: KMSEncrypted is deprecated, use EncryptionType instead.
 	KMSEncrypted *bool
 
-	// Optional. The Amazon Resource Name (ARN) of a symmetric customer master key
-	// (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not
-	// support asymmetric CMKs. This value must be set if KMSEncrypted is true , or if
-	// EncryptionType is SseKms or DsseKms .
+	// Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon
+	// S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys.
+	// This value must be set if KMSEncrypted is true , or if EncryptionType is SseKms
+	// or DsseKms .
 	KMSKey *string
 
 	// File share default values. Optional.
@@ -263,7 +263,9 @@ func (v *CreateNFSFileShareInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.CacheAttributes.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeFileShareClientList(s, schemas.CreateNFSFileShareInput_ClientList, v.ClientList)
+	if v.ClientList != nil {
+		serializeFileShareClientList(s, schemas.CreateNFSFileShareInput_ClientList, v.ClientList)
+	}
 	if v.ClientToken != nil {
 		s.WriteString(schemas.CreateNFSFileShareInput_ClientToken, *v.ClientToken)
 	}
@@ -314,7 +316,9 @@ func (v *CreateNFSFileShareInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Squash != nil {
 		s.WriteString(schemas.CreateNFSFileShareInput_Squash, *v.Squash)
 	}
-	serializeTags(s, schemas.CreateNFSFileShareInput_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTags(s, schemas.CreateNFSFileShareInput_Tags, v.Tags)
+	}
 	if v.VPCEndpointDNSName != nil {
 		s.WriteString(schemas.CreateNFSFileShareInput_VPCEndpointDNSName, *v.VPCEndpointDNSName)
 	}

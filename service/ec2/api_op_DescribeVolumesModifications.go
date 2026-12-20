@@ -5,7 +5,9 @@ package ec2
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -48,7 +50,7 @@ type DescribeVolumesModificationsInput struct {
 	//   - original-size - The original size of the volume, in GiB.
 	//
 	//   - original-volume-type - The original volume type of the volume (standard |
-	//   io1 | io2 | gp2 | sc1 | st1).
+	//   io1 | io2 | io2a | gp2 | gp3 | gp3a | sc1 | st1).
 	//
 	//   - originalMultiAttachEnabled - Indicates whether Multi-Attach support was
 	//   enabled (true | false).
@@ -60,7 +62,7 @@ type DescribeVolumesModificationsInput struct {
 	//   - target-size - The target size of the volume, in GiB.
 	//
 	//   - target-volume-type - The target volume type of the volume (standard | io1 |
-	//   io2 | gp2 | sc1 | st1).
+	//   io2 | io2a | gp2 | gp3 | gp3a | sc1 | st1).
 	//
 	//   - targetMultiAttachEnabled - Indicates whether Multi-Attach support is to be
 	//   enabled (true | false).
@@ -89,6 +91,33 @@ type DescribeVolumesModificationsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeVolumesModificationsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeVolumesModificationsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeVolumesModificationsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.DescribeVolumesModificationsRequest_DryRun, *v.DryRun)
+	}
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.DescribeVolumesModificationsRequest_Filters, v.Filters)
+	}
+	if v.IncludeManagedResources != nil {
+		s.WriteBool(schemas.DescribeVolumesModificationsRequest_IncludeManagedResources, *v.IncludeManagedResources)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.DescribeVolumesModificationsRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeVolumesModificationsRequest_NextToken, *v.NextToken)
+	}
+	if v.VolumeIds != nil {
+		serializeVolumeIdStringList(s, schemas.DescribeVolumesModificationsRequest_VolumeIds, v.VolumeIds)
+	}
+}
+
 type DescribeVolumesModificationsOutput struct {
 
 	// The token to include in another request to get the next page of items. This
@@ -104,13 +133,37 @@ type DescribeVolumesModificationsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeVolumesModificationsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeVolumesModificationsResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeVolumesModificationsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeVolumesModificationsResult_NextToken, *v.NextToken)
+	}
+	if v.VolumesModifications != nil {
+		serializeVolumeModificationList(s, schemas.DescribeVolumesModificationsResult_VolumesModifications, v.VolumesModifications)
+	}
+}
+func (v *DescribeVolumesModificationsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeVolumesModificationsResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeVolumesModificationsResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeVolumesModificationsResult_NextToken, v.NextToken)
+		case schemas.DescribeVolumesModificationsResult_VolumesModifications:
+			return deserializeVolumeModificationList(d, schemas.DescribeVolumesModificationsResult_VolumesModifications, &v.VolumesModifications)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeVolumesModificationsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDescribeVolumesModifications{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeVolumesModifications, schemas.DescribeVolumesModificationsRequest, schemas.DescribeVolumesModificationsResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDescribeVolumesModifications{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeVolumesModifications, schemas.DescribeVolumesModificationsRequest, schemas.DescribeVolumesModificationsResult), output: &DescribeVolumesModificationsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

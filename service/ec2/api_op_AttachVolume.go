@@ -4,7 +4,9 @@ package ec2
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	"time"
 )
@@ -84,6 +86,30 @@ type AttachVolumeInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AttachVolumeInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AttachVolumeRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AttachVolumeInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Device != nil {
+		s.WriteString(schemas.AttachVolumeRequest_Device, *v.Device)
+	}
+	if v.DryRun != nil {
+		s.WriteBool(schemas.AttachVolumeRequest_DryRun, *v.DryRun)
+	}
+	if v.EbsCardIndex != nil {
+		s.WriteInt32(schemas.AttachVolumeRequest_EbsCardIndex, *v.EbsCardIndex)
+	}
+	if v.InstanceId != nil {
+		s.WriteString(schemas.AttachVolumeRequest_InstanceId, *v.InstanceId)
+	}
+	if v.VolumeId != nil {
+		s.WriteString(schemas.AttachVolumeRequest_VolumeId, *v.VolumeId)
+	}
+}
+
 // Describes volume attachment details.
 type AttachVolumeOutput struct {
 
@@ -93,6 +119,20 @@ type AttachVolumeOutput struct {
 
 	// The time stamp when the attachment initiated.
 	AttachTime *time.Time
+
+	// The name of the Availability Zone of the attachment. For a Multi-Availability
+	// Zone volume, compare this value with the volume's AvailabilityZone (the active
+	// Availability Zone) and the standby Availability Zone in its
+	// MultiAvailabilityZoneConfiguration to determine whether the instance is in the
+	// active or the standby Availability Zone.
+	AvailabilityZone *string
+
+	// The ID of the Availability Zone of the attachment. For a Multi-Availability
+	// Zone volume, compare this value with the volume's AvailabilityZoneId (the
+	// active Availability Zone) and the standby Availability Zone ID in its
+	// MultiAvailabilityZoneConfiguration to determine whether the instance is in the
+	// active or the standby Availability Zone.
+	AvailabilityZoneId *string
 
 	// Indicates whether the EBS volume is deleted on instance termination.
 	DeleteOnTermination *bool
@@ -123,6 +163,21 @@ type AttachVolumeOutput struct {
 	// The attachment state of the volume.
 	State types.VolumeAttachmentState
 
+	// A read-only value that indicates whether the volume is reporting TRIM support
+	// to the operating system for this attachment. Amazon EBS sets this value from the
+	// volume's TrimOnAttach setting when the volume attaches, and the value doesn't
+	// change for the life of the attachment. You can't set TrimState directly. To
+	// change it, modify TrimOnAttach , then detach and reattach the volume. For
+	// volumes with Multi-Attach enabled, each attachment has its own TrimState . This
+	// value isn't returned for unattached volumes.
+	//
+	// Valid values:
+	//
+	//   - enabled : The volume reports TRIM support to the operating system.
+	//
+	//   - disabled : The volume does not report TRIM support to the operating system.
+	TrimState types.TrimState
+
 	// The ID of the volume.
 	VolumeId *string
 
@@ -132,13 +187,106 @@ type AttachVolumeOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *AttachVolumeOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VolumeAttachment)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AttachVolumeOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssociatedResource != nil {
+		s.WriteString(schemas.VolumeAttachment_AssociatedResource, *v.AssociatedResource)
+	}
+	if v.AttachTime != nil {
+		s.WriteTime(schemas.VolumeAttachment_AttachTime, *v.AttachTime)
+	}
+	if v.AvailabilityZone != nil {
+		s.WriteString(schemas.VolumeAttachment_AvailabilityZone, *v.AvailabilityZone)
+	}
+	if v.AvailabilityZoneId != nil {
+		s.WriteString(schemas.VolumeAttachment_AvailabilityZoneId, *v.AvailabilityZoneId)
+	}
+	if v.DeleteOnTermination != nil {
+		s.WriteBool(schemas.VolumeAttachment_DeleteOnTermination, *v.DeleteOnTermination)
+	}
+	if v.Device != nil {
+		s.WriteString(schemas.VolumeAttachment_Device, *v.Device)
+	}
+	if v.EbsCardIndex != nil {
+		s.WriteInt32(schemas.VolumeAttachment_EbsCardIndex, *v.EbsCardIndex)
+	}
+	if v.InstanceId != nil {
+		s.WriteString(schemas.VolumeAttachment_InstanceId, *v.InstanceId)
+	}
+	if v.InstanceOwningService != nil {
+		s.WriteString(schemas.VolumeAttachment_InstanceOwningService, *v.InstanceOwningService)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.VolumeAttachment_State, string(v.State))
+	}
+	if v.TrimState != "" {
+		s.WriteString(schemas.VolumeAttachment_TrimState, string(v.TrimState))
+	}
+	if v.VolumeId != nil {
+		s.WriteString(schemas.VolumeAttachment_VolumeId, *v.VolumeId)
+	}
+}
+func (v *AttachVolumeOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VolumeAttachment, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VolumeAttachment_AssociatedResource:
+			v.AssociatedResource = new(string)
+			return d.ReadString(schemas.VolumeAttachment_AssociatedResource, v.AssociatedResource)
+		case schemas.VolumeAttachment_AttachTime:
+			v.AttachTime = new(time.Time)
+			return d.ReadTime(schemas.VolumeAttachment_AttachTime, v.AttachTime)
+		case schemas.VolumeAttachment_AvailabilityZone:
+			v.AvailabilityZone = new(string)
+			return d.ReadString(schemas.VolumeAttachment_AvailabilityZone, v.AvailabilityZone)
+		case schemas.VolumeAttachment_AvailabilityZoneId:
+			v.AvailabilityZoneId = new(string)
+			return d.ReadString(schemas.VolumeAttachment_AvailabilityZoneId, v.AvailabilityZoneId)
+		case schemas.VolumeAttachment_DeleteOnTermination:
+			v.DeleteOnTermination = new(bool)
+			return d.ReadBool(schemas.VolumeAttachment_DeleteOnTermination, v.DeleteOnTermination)
+		case schemas.VolumeAttachment_Device:
+			v.Device = new(string)
+			return d.ReadString(schemas.VolumeAttachment_Device, v.Device)
+		case schemas.VolumeAttachment_EbsCardIndex:
+			v.EbsCardIndex = new(int32)
+			return d.ReadInt32(schemas.VolumeAttachment_EbsCardIndex, v.EbsCardIndex)
+		case schemas.VolumeAttachment_InstanceId:
+			v.InstanceId = new(string)
+			return d.ReadString(schemas.VolumeAttachment_InstanceId, v.InstanceId)
+		case schemas.VolumeAttachment_InstanceOwningService:
+			v.InstanceOwningService = new(string)
+			return d.ReadString(schemas.VolumeAttachment_InstanceOwningService, v.InstanceOwningService)
+		case schemas.VolumeAttachment_State:
+			var ev string
+			if err := d.ReadString(schemas.VolumeAttachment_State, &ev); err != nil {
+				return err
+			}
+			v.State = types.VolumeAttachmentState(ev)
+			return nil
+		case schemas.VolumeAttachment_TrimState:
+			var ev string
+			if err := d.ReadString(schemas.VolumeAttachment_TrimState, &ev); err != nil {
+				return err
+			}
+			v.TrimState = types.TrimState(ev)
+			return nil
+		case schemas.VolumeAttachment_VolumeId:
+			v.VolumeId = new(string)
+			return d.ReadString(schemas.VolumeAttachment_VolumeId, v.VolumeId)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationAttachVolumeMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsEc2query_serializeOpAttachVolume{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AttachVolume, schemas.AttachVolumeRequest, schemas.VolumeAttachment)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpAttachVolume{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.AttachVolume, schemas.AttachVolumeRequest, schemas.VolumeAttachment), output: &AttachVolumeOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

@@ -5,13 +5,16 @@ package marketplacediscovery
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/marketplacediscovery/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/marketplacediscovery/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Returns the terms attached to an offer, such as pricing terms (usage-based,
-// contract, BYOL, free trial), legal terms, payment schedules, validity terms,
-// support terms, and renewal terms.
+// Retrieves the terms attached to an offer, such as pricing terms (usage-based,
+// contract, Bring Your Own License (BYOL), free trial), legal terms, payment
+// schedules, validity terms, support terms, and renewal terms. The operation
+// returns results in pages. Use nextToken to retrieve the next page.
 func (c *Client) GetOfferTerms(ctx context.Context, params *GetOfferTermsInput, optFns ...func(*Options)) (*GetOfferTermsOutput, error) {
 	if params == nil {
 		params = &GetOfferTermsInput{}
@@ -34,21 +37,45 @@ type GetOfferTermsInput struct {
 	// This member is required.
 	OfferId *string
 
-	// A BCP 47 language tag or comma-separated priority list specifying the preferred
-	// locale for response content. See Locale for supported values, constraints,
-	// fallback behavior, and the default locale. If omitted, the service returns
-	// content in the default locale.
+	// The preferred locale for response content, as a Best Current Practice 47 (BCP
+	// 47) language tag or a comma-separated priority list of language tags. See Locale
+	// for supported values, constraints, fallback behavior, and the default locale. If
+	// you omit this field, the service returns content in the default locale.
 	Locale *string
 
-	// The maximum number of results that are returned per call. You can use nextToken
-	// to get more results.
+	// The maximum number of terms to return in each call. If you omit this field, the
+	// default is 10. Use nextToken to retrieve the next page.
 	MaxResults *int32
 
-	// If nextToken is returned, there are more results available. Make the call again
-	// using the returned token to retrieve the next page.
+	// If the service returns nextToken , more results are available. The value of
+	// nextToken is a unique pagination token for each page. Make the call again with
+	// the returned token to retrieve the next page. Keep all other arguments
+	// unchanged. Each pagination token expires after 24 hours. An expired pagination
+	// token returns a ValidationException .
 	NextToken *string
 
 	noSmithyDocumentSerde
+}
+
+func (v *GetOfferTermsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetOfferTermsInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetOfferTermsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Locale != nil {
+		s.WriteString(schemas.GetOfferTermsInput_locale, *v.Locale)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.GetOfferTermsInput_maxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetOfferTermsInput_nextToken, *v.NextToken)
+	}
+	if v.OfferId != nil {
+		s.WriteString(schemas.GetOfferTermsInput_offerId, *v.OfferId)
+	}
 }
 
 type GetOfferTermsOutput struct {
@@ -58,13 +85,16 @@ type GetOfferTermsOutput struct {
 	// This member is required.
 	OfferTerms []types.OfferTerm
 
-	// The locale of the returned content. Indicates whether the response contains
-	// content in the requested locale, or fell back to the default locale. See Locale
-	// for details.
+	// The locale of the returned content. This value indicates whether the response
+	// contains content in the requested locale or fell back to the default locale. See
+	// Locale for details.
 	Locale *string
 
-	// If nextToken is returned, there are more results available. Make the call again
-	// using the returned token to retrieve the next page.
+	// If the service returns nextToken , more results are available. The value of
+	// nextToken is a unique pagination token for each page. Make the call again with
+	// the returned token to retrieve the next page. Keep all other arguments
+	// unchanged. Each pagination token expires after 24 hours. An expired pagination
+	// token returns a ValidationException .
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.
@@ -73,13 +103,43 @@ type GetOfferTermsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetOfferTermsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetOfferTermsOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetOfferTermsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Locale != nil {
+		s.WriteString(schemas.GetOfferTermsOutput_locale, *v.Locale)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.GetOfferTermsOutput_nextToken, *v.NextToken)
+	}
+	if v.OfferTerms != nil {
+		serializeOfferTermsList(s, schemas.GetOfferTermsOutput_offerTerms, v.OfferTerms)
+	}
+}
+func (v *GetOfferTermsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetOfferTermsOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetOfferTermsOutput_locale:
+			v.Locale = new(string)
+			return d.ReadString(schemas.GetOfferTermsOutput_locale, v.Locale)
+		case schemas.GetOfferTermsOutput_nextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.GetOfferTermsOutput_nextToken, v.NextToken)
+		case schemas.GetOfferTermsOutput_offerTerms:
+			return deserializeOfferTermsList(d, schemas.GetOfferTermsOutput_offerTerms, &v.OfferTerms)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetOfferTermsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpGetOfferTerms{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetOfferTerms, schemas.GetOfferTermsInput, schemas.GetOfferTermsOutput)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpGetOfferTerms{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetOfferTerms, schemas.GetOfferTermsInput, schemas.GetOfferTermsOutput), output: &GetOfferTermsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 
@@ -118,8 +178,8 @@ func (c *Client) addOperationGetOfferTermsMiddlewares(stack *middleware.Stack, o
 
 // GetOfferTermsPaginatorOptions is the paginator options for GetOfferTerms
 type GetOfferTermsPaginatorOptions struct {
-	// The maximum number of results that are returned per call. You can use nextToken
-	// to get more results.
+	// The maximum number of terms to return in each call. If you omit this field, the
+	// default is 10. Use nextToken to retrieve the next page.
 	Limit int32
 
 	// Set to true if pagination should stop if the service returns a pagination token

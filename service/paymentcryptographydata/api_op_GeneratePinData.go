@@ -104,6 +104,11 @@ type GeneratePinDataInput struct {
 
 	// The Primary Account Number (PAN), a unique identifier for a payment credit or
 	// debit card that associates the card with a specific account holder.
+	//
+	// For the PAN field of ISO_FORMAT_0 and ISO_FORMAT_3 PIN blocks, Amazon Web
+	// Services Payment Cryptography assumes that a PAN of exactly 12 digits does not
+	// include a check digit, and uses all 12 digits. ISO_FORMAT_4 PIN blocks use the
+	// full PAN.
 	PrimaryAccountNumber *string
 
 	noSmithyDocumentSerde
@@ -124,7 +129,9 @@ func (v *GeneratePinDataInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.EncryptionWrappedKey.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializePinGenerationAttributes(s, schemas.GeneratePinDataInput_GenerationAttributes, v.GenerationAttributes)
+	if v.GenerationAttributes != nil {
+		serializePinGenerationAttributes(s, schemas.GeneratePinDataInput_GenerationAttributes, v.GenerationAttributes)
+	}
 	if v.GenerationKeyIdentifier != nil {
 		s.WriteString(schemas.GeneratePinDataInput_GenerationKeyIdentifier, *v.GenerationKeyIdentifier)
 	}
@@ -216,7 +223,9 @@ func (v *GeneratePinDataOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.GenerationKeyCheckValue != nil {
 		s.WriteString(schemas.GeneratePinDataOutput_GenerationKeyCheckValue, *v.GenerationKeyCheckValue)
 	}
-	serializePinData(s, schemas.GeneratePinDataOutput_PinData, v.PinData)
+	if v.PinData != nil {
+		serializePinData(s, schemas.GeneratePinDataOutput_PinData, v.PinData)
+	}
 }
 func (v *GeneratePinDataOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GeneratePinDataOutput, func(s *smithy.Schema) error {

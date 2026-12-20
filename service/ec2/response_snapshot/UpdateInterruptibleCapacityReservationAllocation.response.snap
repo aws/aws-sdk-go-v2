@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<UpdateInterruptibleCapacityReservationAllocationResponse><instanceCount>1</instanceCount><interruptibleCapacityReservationId>__InterruptibleCapacityReservationId__</interruptibleCapacityReservationId><interruptionType>adhoc</interruptionType><sourceCapacityReservationId>__SourceCapacityReservationId__</sourceCapacityReservationId><status>pending</status><targetInstanceCount>1</targetInstanceCount></UpdateInterruptibleCapacityReservationAllocationResponse>

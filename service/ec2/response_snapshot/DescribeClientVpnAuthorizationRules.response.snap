@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeClientVpnAuthorizationRulesResponse><authorizationRule><item><accessAll>true</accessAll><clientVpnEndpointId>__ClientVpnEndpointId__</clientVpnEndpointId><description>__Description__</description><destinationCidr>__DestinationCidr__</destinationCidr><groupId>__GroupId__</groupId><status><code>authorizing</code><message>__Message__</message></status></item><item><accessAll>true</accessAll><clientVpnEndpointId>__ClientVpnEndpointId__</clientVpnEndpointId><description>__Description__</description><destinationCidr>__DestinationCidr__</destinationCidr><groupId>__GroupId__</groupId><status><code>authorizing</code><message>__Message__</message></status></item></authorizationRule><nextToken>__NextToken__</nextToken></DescribeClientVpnAuthorizationRulesResponse>

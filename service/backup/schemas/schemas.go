@@ -4,8726 +4,6970 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AssociateBackupVaultMpaApprovalTeam = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "AssociateBackupVaultMpaApprovalTeam",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/backup-vaults/{BackupVaultName}/mpaApprovalTeam",
-	Code: 204})
-
-var CancelLegalHold = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CancelLegalHold",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/legal-holds/{LegalHoldId}",
-	Code: 201})
-
-var CreateBackupAccessPoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateBackupAccessPoint",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/backup-access-point/create",
-	Code: 201})
-
-var CreateBackupPlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateBackupPlan",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/backup/plans",
-	Code: 200})
-
-var CreateBackupSelection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateBackupSelection",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/backup/plans/{BackupPlanId}/selections",
-	Code: 200})
-
-var CreateBackupVault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateBackupVault",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/backup-vaults/{BackupVaultName}",
-	Code: 200})
-
-var CreateFramework = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateFramework",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/audit/frameworks",
-	Code: 200})
-
-var CreateLegalHold = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateLegalHold",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/legal-holds",
-	Code: 200})
-
-var CreateLogicallyAirGappedBackupVault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateLogicallyAirGappedBackupVault",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/logically-air-gapped-backup-vaults/{BackupVaultName}",
-	Code: 200})
-
-var CreateReportPlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateReportPlan",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/audit/report-plans",
-	Code: 200})
-
-var CreateRestoreAccessBackupVault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateRestoreAccessBackupVault",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/restore-access-backup-vaults",
-	Code: 200})
-
-var CreateRestoreTestingPlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateRestoreTestingPlan",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/restore-testing/plans",
-	Code: 201})
-
-var CreateRestoreTestingSelection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateRestoreTestingSelection",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/restore-testing/plans/{RestoreTestingPlanName}/selections",
-	Code: 201})
-
-var CreateTieringConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateTieringConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/tiering-configurations",
-	Code: 200})
-
-var DeleteBackupAccessPoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DeleteBackupAccessPoint",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/backup-access-point/delete/{AccessPointArn}",
-	Code: 204})
-
-var DeleteBackupPlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DeleteBackupPlan",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/backup/plans/{BackupPlanId}",
-	Code: 200})
-
-var DeleteBackupSelection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DeleteBackupSelection",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/backup/plans/{BackupPlanId}/selections/{SelectionId}",
-	Code: 200})
-
-var DeleteBackupVault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DeleteBackupVault",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/backup-vaults/{BackupVaultName}",
-	Code: 200})
-
-var DeleteBackupVaultAccessPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DeleteBackupVaultAccessPolicy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/backup-vaults/{BackupVaultName}/access-policy",
-	Code: 200})
-
-var DeleteBackupVaultLockConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DeleteBackupVaultLockConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/backup-vaults/{BackupVaultName}/vault-lock",
-	Code: 200})
-
-var DeleteBackupVaultNotifications = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DeleteBackupVaultNotifications",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/backup-vaults/{BackupVaultName}/notification-configuration",
-	Code: 200})
-
-var DeleteFramework = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DeleteFramework",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/audit/frameworks/{FrameworkName}",
-	Code: 200})
-
-var DeleteRecoveryPoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DeleteRecoveryPoint",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}",
-	Code: 200})
-
-var DeleteReportPlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DeleteReportPlan",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/audit/report-plans/{ReportPlanName}",
-	Code: 200})
-
-var DeleteRestoreTestingPlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DeleteRestoreTestingPlan",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/restore-testing/plans/{RestoreTestingPlanName}",
-	Code: 204})
-
-var DeleteRestoreTestingSelection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DeleteRestoreTestingSelection",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/restore-testing/plans/{RestoreTestingPlanName}/selections/{RestoreTestingSelectionName}",
-	Code: 204})
-
-var DeleteTieringConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DeleteTieringConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tiering-configurations/{TieringConfigurationName}",
-	Code: 200})
-
-var DescribeBackupAccessPoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeBackupAccessPoint",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/backup-access-point/{AccessPointArn}",
-	Code: 200})
-
-var DescribeBackupJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeBackupJob",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/backup-jobs/{BackupJobId}",
-	Code: 200})
-
-var DescribeBackupVault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeBackupVault",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/backup-vaults/{BackupVaultName}",
-	Code: 200})
-
-var DescribeCopyJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeCopyJob",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/copy-jobs/{CopyJobId}",
-	Code: 200})
-
-var DescribeFramework = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeFramework",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/audit/frameworks/{FrameworkName}",
-	Code: 200})
-
-var DescribeGlobalSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeGlobalSettings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/global-settings",
-	Code: 200})
-
-var DescribeProtectedResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeProtectedResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/resources/{ResourceArn}",
-	Code: 200})
-
-var DescribeRecoveryPoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeRecoveryPoint",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}",
-	Code: 200})
-
-var DescribeRegionSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeRegionSettings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/account-settings",
-	Code: 200})
-
-var DescribeReportJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeReportJob",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/audit/report-jobs/{ReportJobId}",
-	Code: 200})
-
-var DescribeReportPlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeReportPlan",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/audit/report-plans/{ReportPlanName}",
-	Code: 200})
-
-var DescribeRestoreJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeRestoreJob",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/restore-jobs/{RestoreJobId}",
-	Code: 200})
-
-var DescribeScanJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeScanJob",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/scan/jobs/{ScanJobId}",
-	Code: 200})
-
-var DisassociateBackupVaultMpaApprovalTeam = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DisassociateBackupVaultMpaApprovalTeam",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/backup-vaults/{BackupVaultName}/mpaApprovalTeam?delete",
-	Code: 204})
-
-var DisassociateRecoveryPoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DisassociateRecoveryPoint",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}/disassociate",
-	Code: 200})
-
-var DisassociateRecoveryPointFromParent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DisassociateRecoveryPointFromParent",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}/parentAssociation",
-	Code: 204})
-
-var ExportBackupPlanTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ExportBackupPlanTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/backup/plans/{BackupPlanId}/toTemplate",
-	Code: 200})
-
-var GetBackupPlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetBackupPlan",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/backup/plans/{BackupPlanId}",
-	Code: 200})
-
-var GetBackupPlanFromJSON = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetBackupPlanFromJSON",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/backup/template/json/toPlan",
-	Code: 200})
-
-var GetBackupPlanFromTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetBackupPlanFromTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/backup/template/plans/{BackupPlanTemplateId}/toPlan",
-	Code: 200})
-
-var GetBackupSelection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetBackupSelection",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/backup/plans/{BackupPlanId}/selections/{SelectionId}",
-	Code: 200})
-
-var GetBackupVaultAccessPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetBackupVaultAccessPolicy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/backup-vaults/{BackupVaultName}/access-policy",
-	Code: 200})
-
-var GetBackupVaultNotifications = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetBackupVaultNotifications",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/backup-vaults/{BackupVaultName}/notification-configuration",
-	Code: 200})
-
-var GetLegalHold = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetLegalHold",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/legal-holds/{LegalHoldId}",
-	Code: 200})
-
-var GetPITRMalwareScanResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetPITRMalwareScanResults",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/scan/pitr-malware-scan-results",
-	Code: 200})
-
-var GetRecoveryPointIndexDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetRecoveryPointIndexDetails",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}/index",
-	Code: 200})
-
-var GetRecoveryPointRestoreMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetRecoveryPointRestoreMetadata",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}/restore-metadata",
-	Code: 200})
-
-var GetRestoreJobMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetRestoreJobMetadata",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/restore-jobs/{RestoreJobId}/metadata",
-	Code: 200})
-
-var GetRestoreTestingInferredMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetRestoreTestingInferredMetadata",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/restore-testing/inferred-metadata",
-	Code: 200})
-
-var GetRestoreTestingPlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetRestoreTestingPlan",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/restore-testing/plans/{RestoreTestingPlanName}",
-	Code: 200})
-
-var GetRestoreTestingSelection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetRestoreTestingSelection",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/restore-testing/plans/{RestoreTestingPlanName}/selections/{RestoreTestingSelectionName}",
-	Code: 200})
-
-var GetSupportedResourceTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetSupportedResourceTypes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/supported-resource-types",
-	Code: 200})
-
-var GetTieringConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetTieringConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tiering-configurations/{TieringConfigurationName}",
-	Code: 200})
-
-var ListBackupAccessPoints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupAccessPoints",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/backup-access-point",
-	Code: 200})
-
-var ListBackupAccessPointsByRecoveryPoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupAccessPointsByRecoveryPoint",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/backup-access-point/recovery-point/{RecoveryPointArn}",
-	Code: 200})
-
-var ListBackupAccessPointsByResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupAccessPointsByResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/backup-access-point/resource/{ResourceArn}",
-	Code: 200})
-
-var ListBackupJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupJobs",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/backup-jobs",
-	Code: 200})
-
-var ListBackupJobSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupJobSummaries",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/audit/backup-job-summaries",
-	Code: 200})
-
-var ListBackupPlans = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupPlans",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/backup/plans",
-	Code: 200})
-
-var ListBackupPlanTemplates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupPlanTemplates",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/backup/template/plans",
-	Code: 200})
-
-var ListBackupPlanVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupPlanVersions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/backup/plans/{BackupPlanId}/versions",
-	Code: 200})
-
-var ListBackupSelections = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupSelections",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/backup/plans/{BackupPlanId}/selections",
-	Code: 200})
-
-var ListBackupVaults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupVaults",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/backup-vaults",
-	Code: 200})
-
-var ListCopyJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListCopyJobs",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/copy-jobs",
-	Code: 200})
-
-var ListCopyJobSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListCopyJobSummaries",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/audit/copy-job-summaries",
-	Code: 200})
-
-var ListFrameworks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListFrameworks",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/audit/frameworks",
-	Code: 200})
-
-var ListIndexedRecoveryPoints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListIndexedRecoveryPoints",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/indexes/recovery-point",
-	Code: 200})
-
-var ListLegalHolds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListLegalHolds",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/legal-holds",
-	Code: 200})
-
-var ListProtectedResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListProtectedResources",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/resources",
-	Code: 200})
-
-var ListProtectedResourcesByBackupVault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListProtectedResourcesByBackupVault",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/backup-vaults/{BackupVaultName}/resources",
-	Code: 200})
-
-var ListRecoveryPointsByBackupVault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListRecoveryPointsByBackupVault",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/backup-vaults/{BackupVaultName}/recovery-points",
-	Code: 200})
-
-var ListRecoveryPointsByLegalHold = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListRecoveryPointsByLegalHold",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/legal-holds/{LegalHoldId}/recovery-points",
-	Code: 200})
-
-var ListRecoveryPointsByResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListRecoveryPointsByResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/resources/{ResourceArn}/recovery-points",
-	Code: 200})
-
-var ListReportJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListReportJobs",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/audit/report-jobs",
-	Code: 200})
-
-var ListReportPlans = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListReportPlans",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/audit/report-plans",
-	Code: 200})
-
-var ListRestoreAccessBackupVaults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListRestoreAccessBackupVaults",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/logically-air-gapped-backup-vaults/{BackupVaultName}/restore-access-backup-vaults",
-	Code: 200})
-
-var ListRestoreJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListRestoreJobs",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/restore-jobs",
-	Code: 200})
-
-var ListRestoreJobsByProtectedResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListRestoreJobsByProtectedResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/resources/{ResourceArn}/restore-jobs",
-	Code: 200})
-
-var ListRestoreJobSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListRestoreJobSummaries",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/audit/restore-job-summaries",
-	Code: 200})
-
-var ListRestoreTestingPlans = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListRestoreTestingPlans",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/restore-testing/plans",
-	Code: 200})
-
-var ListRestoreTestingSelections = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListRestoreTestingSelections",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/restore-testing/plans/{RestoreTestingPlanName}/selections",
-	Code: 200})
-
-var ListScanJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListScanJobs",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/scan/jobs",
-	Code: 200})
-
-var ListScanJobSummaries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListScanJobSummaries",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/audit/scan-job-summaries",
-	Code: 200})
-
-var ListTags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListTags",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200})
-
-var ListTieringConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListTieringConfigurations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tiering-configurations",
-	Code: 200})
-
-var PutBackupVaultAccessPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "PutBackupVaultAccessPolicy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/backup-vaults/{BackupVaultName}/access-policy",
-	Code: 200})
-
-var PutBackupVaultLockConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "PutBackupVaultLockConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/backup-vaults/{BackupVaultName}/vault-lock",
-	Code: 200})
-
-var PutBackupVaultNotifications = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "PutBackupVaultNotifications",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/backup-vaults/{BackupVaultName}/notification-configuration",
-	Code: 200})
-
-var PutRestoreValidationResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "PutRestoreValidationResult",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/restore-jobs/{RestoreJobId}/validations",
-	Code: 204})
-
-var RevokeRestoreAccessBackupVault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RevokeRestoreAccessBackupVault",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/logically-air-gapped-backup-vaults/{BackupVaultName}/restore-access-backup-vaults/{RestoreAccessBackupVaultArn}",
-	Code: 200})
-
-var StartBackupJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "StartBackupJob",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/backup-jobs",
-	Code: 200})
-
-var StartCopyJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "StartCopyJob",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/copy-jobs",
-	Code: 200})
-
-var StartReportJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "StartReportJob",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/audit/report-jobs/{ReportPlanName}",
-	Code: 200})
-
-var StartRestoreJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "StartRestoreJob",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/restore-jobs",
-	Code: 200})
-
-var StartScanJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "StartScanJob",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/scan/job",
-	Code: 201})
-
-var StopBackupJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "StopBackupJob",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/backup-jobs/{BackupJobId}",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{ResourceArn}",
-	Code: 200})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/untag/{ResourceArn}",
-	Code: 200})
-
-var UpdateBackupPlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "UpdateBackupPlan",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/backup/plans/{BackupPlanId}",
-	Code: 200})
-
-var UpdateFramework = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "UpdateFramework",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/audit/frameworks/{FrameworkName}",
-	Code: 200})
-
-var UpdateGlobalSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "UpdateGlobalSettings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/global-settings",
-	Code: 200})
-
-var UpdateRecoveryPointIndexSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "UpdateRecoveryPointIndexSettings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}/index",
-	Code: 200})
-
-var UpdateRecoveryPointLifecycle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "UpdateRecoveryPointLifecycle",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}",
-	Code: 200})
-
-var UpdateRegionSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "UpdateRegionSettings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/account-settings",
-	Code: 200})
-
-var UpdateReportPlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "UpdateReportPlan",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/audit/report-plans/{ReportPlanName}",
-	Code: 200})
-
-var UpdateRestoreTestingPlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "UpdateRestoreTestingPlan",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/restore-testing/plans/{RestoreTestingPlanName}",
-	Code: 200})
-
-var UpdateRestoreTestingSelection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "UpdateRestoreTestingSelection",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/restore-testing/plans/{RestoreTestingPlanName}/selections/{RestoreTestingSelectionName}",
-	Code: 200})
-
-var UpdateTieringConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "UpdateTieringConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/tiering-configurations/{TieringConfigurationName}",
-	Code: 200})
-
-var _CryoControllerUserManager = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CryoControllerUserManager",
-}, smithy.ShapeTypeService, 0)
-
-var CryoControllerUserManager = smithy.NewServiceSchema(_CryoControllerUserManager, "2018-11-15")
-
-var _AccessPointArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "AccessPointArn",
-}, smithy.ShapeTypeString, 0)
-
-var _AccessPointMetadataMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "AccessPointMetadataMap",
-}, smithy.ShapeTypeMap, 2, &smithytraits.Sensitive{})
-var _AccessPointMetadataMap_key *smithy.Schema
-
-var _AccessPointMetadataMap_value *smithy.Schema
-
-var _AccessPointMetadataMapKeyString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "AccessPointMetadataMapKeyString",
-}, smithy.ShapeTypeString, 0)
-
-var _AccessPointMetadataMapValueString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "AccessPointMetadataMapValueString",
-}, smithy.ShapeTypeString, 0)
-
-var _AccessPointName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "AccessPointName",
-}, smithy.ShapeTypeString, 0)
-
-var _AccessPointPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "AccessPointPolicy",
-}, smithy.ShapeTypeString, 0)
-
-var AccessPointStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "AccessPointStatus",
-}, smithy.ShapeTypeEnum, 7)
-var AccessPointStatus_AVAILABLE *smithy.Schema
-
-var AccessPointStatus_CREATING *smithy.Schema
-
-var AccessPointStatus_DELETING *smithy.Schema
-
-var AccessPointStatus_DISASSOCIATED *smithy.Schema
-
-var AccessPointStatus_DISASSOCIATING *smithy.Schema
-
-var AccessPointStatus_EXPIRED *smithy.Schema
-
-var AccessPointStatus_FAILED *smithy.Schema
-
-var _AccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "AccountId",
-}, smithy.ShapeTypeString, 0)
-
-var AdvancedBackupSetting = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "AdvancedBackupSetting",
-}, smithy.ShapeTypeStructure, 2)
-var AdvancedBackupSetting_ResourceType *smithy.Schema
-
-var AdvancedBackupSetting_BackupOptions *smithy.Schema
-
-var _AdvancedBackupSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "AdvancedBackupSettings",
-}, smithy.ShapeTypeList, 1)
-var _AdvancedBackupSettings_member *smithy.Schema
-
-var AggregatedScanResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "AggregatedScanResult",
-}, smithy.ShapeTypeStructure, 3)
-var AggregatedScanResult_FailedScan *smithy.Schema
-
-var AggregatedScanResult_Findings *smithy.Schema
-
-var AggregatedScanResult_LastComputed *smithy.Schema
-
-var AggregationPeriod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "AggregationPeriod",
-}, smithy.ShapeTypeEnum, 3)
-var AggregationPeriod_ONE_DAY *smithy.Schema
-
-var AggregationPeriod_SEVEN_DAYS *smithy.Schema
-
-var AggregationPeriod_FOURTEEN_DAYS *smithy.Schema
-
-var AlreadyExistsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "AlreadyExistsException",
-}, smithy.ShapeTypeStructure, 6)
-var AlreadyExistsException_Code *smithy.Schema
-
-var AlreadyExistsException_Message *smithy.Schema
-
-var AlreadyExistsException_CreatorRequestId *smithy.Schema
-
-var AlreadyExistsException_Arn *smithy.Schema
-
-var AlreadyExistsException_Type *smithy.Schema
-
-var AlreadyExistsException_Context *smithy.Schema
-
-var _ARN = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ARN",
-}, smithy.ShapeTypeString, 0)
-
-var _BackupAccessPoints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupAccessPoints",
-}, smithy.ShapeTypeList, 1)
-var _BackupAccessPoints_member *smithy.Schema
-
-var BackupJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupJob",
-}, smithy.ShapeTypeStructure, 30)
-var BackupJob_AccountId *smithy.Schema
-
-var BackupJob_BackupJobId *smithy.Schema
-
-var BackupJob_BackupVaultName *smithy.Schema
-
-var BackupJob_BackupVaultArn *smithy.Schema
-
-var BackupJob_VaultType *smithy.Schema
-
-var BackupJob_VaultLockState *smithy.Schema
-
-var BackupJob_RecoveryPointArn *smithy.Schema
-
-var BackupJob_RecoveryPointLifecycle *smithy.Schema
-
-var BackupJob_EncryptionKeyArn *smithy.Schema
-
-var BackupJob_IsEncrypted *smithy.Schema
-
-var BackupJob_ResourceArn *smithy.Schema
-
-var BackupJob_CreationDate *smithy.Schema
-
-var BackupJob_CompletionDate *smithy.Schema
-
-var BackupJob_State *smithy.Schema
-
-var BackupJob_StatusMessage *smithy.Schema
-
-var BackupJob_PercentDone *smithy.Schema
-
-var BackupJob_BackupSizeInBytes *smithy.Schema
-
-var BackupJob_IamRoleArn *smithy.Schema
-
-var BackupJob_CreatedBy *smithy.Schema
-
-var BackupJob_ExpectedCompletionDate *smithy.Schema
-
-var BackupJob_StartBy *smithy.Schema
-
-var BackupJob_ResourceType *smithy.Schema
-
-var BackupJob_BytesTransferred *smithy.Schema
-
-var BackupJob_BackupOptions *smithy.Schema
-
-var BackupJob_BackupType *smithy.Schema
-
-var BackupJob_ParentJobId *smithy.Schema
-
-var BackupJob_IsParent *smithy.Schema
-
-var BackupJob_ResourceName *smithy.Schema
-
-var BackupJob_InitiationDate *smithy.Schema
-
-var BackupJob_MessageCategory *smithy.Schema
-
-var _BackupJobChildJobsInState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupJobChildJobsInState",
-}, smithy.ShapeTypeMap, 2)
-var _BackupJobChildJobsInState_key *smithy.Schema
-
-var _BackupJobChildJobsInState_value *smithy.Schema
-
-var _BackupJobsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupJobsList",
-}, smithy.ShapeTypeList, 1)
-var _BackupJobsList_member *smithy.Schema
-
-var BackupJobState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupJobState",
-}, smithy.ShapeTypeEnum, 9)
-var BackupJobState_CREATED *smithy.Schema
-
-var BackupJobState_PENDING *smithy.Schema
-
-var BackupJobState_RUNNING *smithy.Schema
-
-var BackupJobState_ABORTING *smithy.Schema
-
-var BackupJobState_ABORTED *smithy.Schema
-
-var BackupJobState_COMPLETED *smithy.Schema
-
-var BackupJobState_FAILED *smithy.Schema
-
-var BackupJobState_EXPIRED *smithy.Schema
-
-var BackupJobState_PARTIAL *smithy.Schema
-
-var BackupJobStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupJobStatus",
-}, smithy.ShapeTypeEnum, 11)
-var BackupJobStatus_CREATED *smithy.Schema
-
-var BackupJobStatus_PENDING *smithy.Schema
-
-var BackupJobStatus_RUNNING *smithy.Schema
-
-var BackupJobStatus_ABORTING *smithy.Schema
-
-var BackupJobStatus_ABORTED *smithy.Schema
-
-var BackupJobStatus_COMPLETED *smithy.Schema
-
-var BackupJobStatus_FAILED *smithy.Schema
-
-var BackupJobStatus_EXPIRED *smithy.Schema
-
-var BackupJobStatus_PARTIAL *smithy.Schema
-
-var BackupJobStatus_AGGREGATE_ALL *smithy.Schema
-
-var BackupJobStatus_ANY *smithy.Schema
-
-var BackupJobSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupJobSummary",
-}, smithy.ShapeTypeStructure, 8)
-var BackupJobSummary_Region *smithy.Schema
-
-var BackupJobSummary_AccountId *smithy.Schema
-
-var BackupJobSummary_State *smithy.Schema
-
-var BackupJobSummary_ResourceType *smithy.Schema
-
-var BackupJobSummary_MessageCategory *smithy.Schema
-
-var BackupJobSummary_Count *smithy.Schema
-
-var BackupJobSummary_StartTime *smithy.Schema
-
-var BackupJobSummary_EndTime *smithy.Schema
-
-var _BackupJobSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupJobSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _BackupJobSummaryList_member *smithy.Schema
-
-var _BackupOptionKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupOptionKey",
-}, smithy.ShapeTypeString, 0)
-
-var _BackupOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupOptions",
-}, smithy.ShapeTypeMap, 2)
-var _BackupOptions_key *smithy.Schema
-
-var _BackupOptions_value *smithy.Schema
-
-var _BackupOptionValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupOptionValue",
-}, smithy.ShapeTypeString, 0)
-
-var BackupPlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupPlan",
-}, smithy.ShapeTypeStructure, 4)
-var BackupPlan_BackupPlanName *smithy.Schema
-
-var BackupPlan_Rules *smithy.Schema
-
-var BackupPlan_AdvancedBackupSettings *smithy.Schema
-
-var BackupPlan_ScanSettings *smithy.Schema
-
-var BackupPlanInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupPlanInput",
-}, smithy.ShapeTypeStructure, 4)
-var BackupPlanInput_BackupPlanName *smithy.Schema
-
-var BackupPlanInput_Rules *smithy.Schema
-
-var BackupPlanInput_AdvancedBackupSettings *smithy.Schema
-
-var BackupPlanInput_ScanSettings *smithy.Schema
-
-var _BackupPlanName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupPlanName",
-}, smithy.ShapeTypeString, 0)
-
-var _BackupPlansList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupPlansList",
-}, smithy.ShapeTypeList, 1)
-var _BackupPlansList_member *smithy.Schema
-
-var BackupPlansListMember = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupPlansListMember",
-}, smithy.ShapeTypeStructure, 9)
-var BackupPlansListMember_BackupPlanArn *smithy.Schema
-
-var BackupPlansListMember_BackupPlanId *smithy.Schema
-
-var BackupPlansListMember_CreationDate *smithy.Schema
-
-var BackupPlansListMember_DeletionDate *smithy.Schema
-
-var BackupPlansListMember_VersionId *smithy.Schema
-
-var BackupPlansListMember_BackupPlanName *smithy.Schema
-
-var BackupPlansListMember_CreatorRequestId *smithy.Schema
-
-var BackupPlansListMember_LastExecutionDate *smithy.Schema
-
-var BackupPlansListMember_AdvancedBackupSettings *smithy.Schema
-
-var _BackupPlanTemplatesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupPlanTemplatesList",
-}, smithy.ShapeTypeList, 1)
-var _BackupPlanTemplatesList_member *smithy.Schema
-
-var BackupPlanTemplatesListMember = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupPlanTemplatesListMember",
-}, smithy.ShapeTypeStructure, 2)
-var BackupPlanTemplatesListMember_BackupPlanTemplateId *smithy.Schema
-
-var BackupPlanTemplatesListMember_BackupPlanTemplateName *smithy.Schema
-
-var _BackupPlanVersionsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupPlanVersionsList",
-}, smithy.ShapeTypeList, 1)
-var _BackupPlanVersionsList_member *smithy.Schema
-
-var BackupRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupRule",
-}, smithy.ShapeTypeStructure, 14)
-var BackupRule_RuleName *smithy.Schema
-
-var BackupRule_TargetBackupVaultName *smithy.Schema
-
-var BackupRule_TargetLogicallyAirGappedBackupVaultArn *smithy.Schema
-
-var BackupRule_ScheduleExpression *smithy.Schema
-
-var BackupRule_StartWindowMinutes *smithy.Schema
-
-var BackupRule_CompletionWindowMinutes *smithy.Schema
-
-var BackupRule_Lifecycle *smithy.Schema
-
-var BackupRule_RecoveryPointTags *smithy.Schema
-
-var BackupRule_RuleId *smithy.Schema
-
-var BackupRule_CopyActions *smithy.Schema
-
-var BackupRule_EnableContinuousBackup *smithy.Schema
-
-var BackupRule_ScheduleExpressionTimezone *smithy.Schema
-
-var BackupRule_IndexActions *smithy.Schema
-
-var BackupRule_ScanActions *smithy.Schema
-
-var BackupRuleInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupRuleInput",
-}, smithy.ShapeTypeStructure, 13)
-var BackupRuleInput_RuleName *smithy.Schema
-
-var BackupRuleInput_TargetBackupVaultName *smithy.Schema
-
-var BackupRuleInput_TargetLogicallyAirGappedBackupVaultArn *smithy.Schema
-
-var BackupRuleInput_ScheduleExpression *smithy.Schema
-
-var BackupRuleInput_StartWindowMinutes *smithy.Schema
-
-var BackupRuleInput_CompletionWindowMinutes *smithy.Schema
-
-var BackupRuleInput_Lifecycle *smithy.Schema
-
-var BackupRuleInput_RecoveryPointTags *smithy.Schema
-
-var BackupRuleInput_CopyActions *smithy.Schema
-
-var BackupRuleInput_EnableContinuousBackup *smithy.Schema
-
-var BackupRuleInput_ScheduleExpressionTimezone *smithy.Schema
-
-var BackupRuleInput_IndexActions *smithy.Schema
-
-var BackupRuleInput_ScanActions *smithy.Schema
-
-var _BackupRuleName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupRuleName",
-}, smithy.ShapeTypeString, 0)
-
-var _BackupRules = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupRules",
-}, smithy.ShapeTypeList, 1)
-var _BackupRules_member *smithy.Schema
-
-var _BackupRulesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupRulesInput",
-}, smithy.ShapeTypeList, 1)
-var _BackupRulesInput_member *smithy.Schema
-
-var BackupSelection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupSelection",
-}, smithy.ShapeTypeStructure, 6)
-var BackupSelection_SelectionName *smithy.Schema
-
-var BackupSelection_IamRoleArn *smithy.Schema
-
-var BackupSelection_Resources *smithy.Schema
-
-var BackupSelection_ListOfTags *smithy.Schema
-
-var BackupSelection_NotResources *smithy.Schema
-
-var BackupSelection_Conditions *smithy.Schema
-
-var _BackupSelectionName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupSelectionName",
-}, smithy.ShapeTypeString, 0)
-
-var _BackupSelectionsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupSelectionsList",
-}, smithy.ShapeTypeList, 1)
-var _BackupSelectionsList_member *smithy.Schema
-
-var BackupSelectionsListMember = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupSelectionsListMember",
-}, smithy.ShapeTypeStructure, 6)
-var BackupSelectionsListMember_SelectionId *smithy.Schema
-
-var BackupSelectionsListMember_SelectionName *smithy.Schema
-
-var BackupSelectionsListMember_BackupPlanId *smithy.Schema
-
-var BackupSelectionsListMember_CreationDate *smithy.Schema
-
-var BackupSelectionsListMember_CreatorRequestId *smithy.Schema
-
-var BackupSelectionsListMember_IamRoleArn *smithy.Schema
-
-var _BackupVaultArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupVaultArn",
-}, smithy.ShapeTypeString, 0)
-
-var BackupVaultEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupVaultEvent",
-}, smithy.ShapeTypeEnum, 30)
-var BackupVaultEvent_BACKUP_JOB_STARTED *smithy.Schema
-
-var BackupVaultEvent_BACKUP_JOB_COMPLETED *smithy.Schema
-
-var BackupVaultEvent_BACKUP_JOB_SUCCESSFUL *smithy.Schema
-
-var BackupVaultEvent_BACKUP_JOB_FAILED *smithy.Schema
-
-var BackupVaultEvent_BACKUP_JOB_EXPIRED *smithy.Schema
-
-var BackupVaultEvent_RESTORE_JOB_STARTED *smithy.Schema
-
-var BackupVaultEvent_RESTORE_JOB_COMPLETED *smithy.Schema
-
-var BackupVaultEvent_RESTORE_JOB_SUCCESSFUL *smithy.Schema
-
-var BackupVaultEvent_RESTORE_JOB_FAILED *smithy.Schema
-
-var BackupVaultEvent_COPY_JOB_STARTED *smithy.Schema
-
-var BackupVaultEvent_COPY_JOB_SUCCESSFUL *smithy.Schema
-
-var BackupVaultEvent_COPY_JOB_FAILED *smithy.Schema
-
-var BackupVaultEvent_RECOVERY_POINT_MODIFIED *smithy.Schema
-
-var BackupVaultEvent_BACKUP_PLAN_CREATED *smithy.Schema
-
-var BackupVaultEvent_BACKUP_PLAN_MODIFIED *smithy.Schema
-
-var BackupVaultEvent_S3_BACKUP_OBJECT_FAILED *smithy.Schema
-
-var BackupVaultEvent_S3_RESTORE_OBJECT_FAILED *smithy.Schema
-
-var BackupVaultEvent_CONTINUOUS_BACKUP_INTERRUPTED *smithy.Schema
-
-var BackupVaultEvent_RECOVERY_POINT_INDEX_COMPLETED *smithy.Schema
-
-var BackupVaultEvent_RECOVERY_POINT_INDEX_DELETED *smithy.Schema
-
-var BackupVaultEvent_RECOVERY_POINT_INDEXING_FAILED *smithy.Schema
-
-var BackupVaultEvent_EKS_RESTORE_OBJECT_FAILED *smithy.Schema
-
-var BackupVaultEvent_EKS_RESTORE_OBJECT_SKIPPED *smithy.Schema
-
-var BackupVaultEvent_EKS_BACKUP_OBJECT_FAILED *smithy.Schema
-
-var BackupVaultEvent_ACCESS_POINT_AVAILABLE *smithy.Schema
-
-var BackupVaultEvent_ACCESS_POINT_CREATION_FAILED *smithy.Schema
-
-var BackupVaultEvent_ACCESS_POINT_DELETED *smithy.Schema
-
-var BackupVaultEvent_ACCESS_POINT_DELETION_FAILED *smithy.Schema
-
-var BackupVaultEvent_ACCESS_POINT_EXPIRED *smithy.Schema
-
-var BackupVaultEvent_ACCESS_POINT_DISASSOCIATED *smithy.Schema
-
-var _BackupVaultEvents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupVaultEvents",
-}, smithy.ShapeTypeList, 1)
-var _BackupVaultEvents_member *smithy.Schema
-
-var _BackupVaultList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupVaultList",
-}, smithy.ShapeTypeList, 1)
-var _BackupVaultList_member *smithy.Schema
-
-var BackupVaultListMember = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupVaultListMember",
-}, smithy.ShapeTypeStructure, 13)
-var BackupVaultListMember_BackupVaultName *smithy.Schema
-
-var BackupVaultListMember_BackupVaultArn *smithy.Schema
-
-var BackupVaultListMember_VaultType *smithy.Schema
-
-var BackupVaultListMember_VaultState *smithy.Schema
-
-var BackupVaultListMember_CreationDate *smithy.Schema
-
-var BackupVaultListMember_EncryptionKeyArn *smithy.Schema
-
-var BackupVaultListMember_CreatorRequestId *smithy.Schema
-
-var BackupVaultListMember_NumberOfRecoveryPoints *smithy.Schema
-
-var BackupVaultListMember_Locked *smithy.Schema
-
-var BackupVaultListMember_MinRetentionDays *smithy.Schema
-
-var BackupVaultListMember_MaxRetentionDays *smithy.Schema
-
-var BackupVaultListMember_LockDate *smithy.Schema
-
-var BackupVaultListMember_EncryptionKeyType *smithy.Schema
-
-var _BackupVaultName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupVaultName",
-}, smithy.ShapeTypeString, 0)
-
-var _BackupVaultNameOrWildcard = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "BackupVaultNameOrWildcard",
-}, smithy.ShapeTypeString, 0)
-
-var _Boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "Boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _Boolean2 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "Boolean2",
-}, smithy.ShapeTypeBoolean, 0)
-
-var CalculatedLifecycle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CalculatedLifecycle",
-}, smithy.ShapeTypeStructure, 2)
-var CalculatedLifecycle_MoveToColdStorageAt *smithy.Schema
-
-var CalculatedLifecycle_DeleteAt *smithy.Schema
-
-var _ComplianceResourceIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ComplianceResourceIdList",
-}, smithy.ShapeTypeList, 1)
-var _ComplianceResourceIdList_member *smithy.Schema
-
-var Condition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "Condition",
-}, smithy.ShapeTypeStructure, 3)
-var Condition_ConditionType *smithy.Schema
-
-var Condition_ConditionKey *smithy.Schema
-
-var Condition_ConditionValue *smithy.Schema
-
-var _ConditionKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ConditionKey",
-}, smithy.ShapeTypeString, 0)
-
-var ConditionParameter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ConditionParameter",
-}, smithy.ShapeTypeStructure, 2)
-var ConditionParameter_ConditionKey *smithy.Schema
-
-var ConditionParameter_ConditionValue *smithy.Schema
-
-var _ConditionParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ConditionParameters",
-}, smithy.ShapeTypeList, 1)
-var _ConditionParameters_member *smithy.Schema
-
-var Conditions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "Conditions",
-}, smithy.ShapeTypeStructure, 4)
-var Conditions_StringEquals *smithy.Schema
-
-var Conditions_StringNotEquals *smithy.Schema
-
-var Conditions_StringLike *smithy.Schema
-
-var Conditions_StringNotLike *smithy.Schema
-
-var ConditionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ConditionType",
-}, smithy.ShapeTypeEnum, 1)
-var ConditionType_STRINGEQUALS *smithy.Schema
-
-var _ConditionValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ConditionValue",
-}, smithy.ShapeTypeString, 0)
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.HTTPError{Code: 409},
-	&smithytraits.AWSQueryError{ErrorCode: "ConflictException",
-		StatusCode: 409})
-var ConflictException_Code *smithy.Schema
-
-var ConflictException_Message *smithy.Schema
-
-var ConflictException_Type *smithy.Schema
-
-var ConflictException_Context *smithy.Schema
-
-var ControlInputParameter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ControlInputParameter",
-}, smithy.ShapeTypeStructure, 2)
-var ControlInputParameter_ParameterName *smithy.Schema
-
-var ControlInputParameter_ParameterValue *smithy.Schema
-
-var _ControlInputParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ControlInputParameters",
-}, smithy.ShapeTypeList, 1)
-var _ControlInputParameters_member *smithy.Schema
-
-var _ControlName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ControlName",
-}, smithy.ShapeTypeString, 0)
-
-var ControlScope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ControlScope",
-}, smithy.ShapeTypeStructure, 3)
-var ControlScope_ComplianceResourceIds *smithy.Schema
-
-var ControlScope_ComplianceResourceTypes *smithy.Schema
-
-var ControlScope_Tags *smithy.Schema
-
-var CopyAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CopyAction",
-}, smithy.ShapeTypeStructure, 2)
-var CopyAction_Lifecycle *smithy.Schema
-
-var CopyAction_DestinationBackupVaultArn *smithy.Schema
-
-var _CopyActions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CopyActions",
-}, smithy.ShapeTypeList, 1)
-var _CopyActions_member *smithy.Schema
-
-var CopyJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CopyJob",
-}, smithy.ShapeTypeStructure, 27)
-var CopyJob_AccountId *smithy.Schema
-
-var CopyJob_CopyJobId *smithy.Schema
-
-var CopyJob_SourceBackupVaultArn *smithy.Schema
-
-var CopyJob_SourceRecoveryPointArn *smithy.Schema
-
-var CopyJob_DestinationBackupVaultArn *smithy.Schema
-
-var CopyJob_DestinationVaultType *smithy.Schema
-
-var CopyJob_DestinationVaultLockState *smithy.Schema
-
-var CopyJob_DestinationRecoveryPointArn *smithy.Schema
-
-var CopyJob_DestinationEncryptionKeyArn *smithy.Schema
-
-var CopyJob_DestinationRecoveryPointLifecycle *smithy.Schema
-
-var CopyJob_ResourceArn *smithy.Schema
-
-var CopyJob_CreationDate *smithy.Schema
-
-var CopyJob_CompletionDate *smithy.Schema
-
-var CopyJob_State *smithy.Schema
-
-var CopyJob_StatusMessage *smithy.Schema
-
-var CopyJob_BackupSizeInBytes *smithy.Schema
-
-var CopyJob_IamRoleArn *smithy.Schema
-
-var CopyJob_CreatedBy *smithy.Schema
-
-var CopyJob_CreatedByBackupJobId *smithy.Schema
-
-var CopyJob_ResourceType *smithy.Schema
-
-var CopyJob_ParentJobId *smithy.Schema
-
-var CopyJob_IsParent *smithy.Schema
-
-var CopyJob_CompositeMemberIdentifier *smithy.Schema
-
-var CopyJob_NumberOfChildJobs *smithy.Schema
-
-var CopyJob_ChildJobsInState *smithy.Schema
-
-var CopyJob_ResourceName *smithy.Schema
-
-var CopyJob_MessageCategory *smithy.Schema
-
-var _CopyJobChildJobsInState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CopyJobChildJobsInState",
-}, smithy.ShapeTypeMap, 2)
-var _CopyJobChildJobsInState_key *smithy.Schema
-
-var _CopyJobChildJobsInState_value *smithy.Schema
-
-var _CopyJobsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CopyJobsList",
-}, smithy.ShapeTypeList, 1)
-var _CopyJobsList_member *smithy.Schema
-
-var CopyJobState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CopyJobState",
-}, smithy.ShapeTypeEnum, 5)
-var CopyJobState_CREATED *smithy.Schema
-
-var CopyJobState_RUNNING *smithy.Schema
-
-var CopyJobState_COMPLETED *smithy.Schema
-
-var CopyJobState_FAILED *smithy.Schema
-
-var CopyJobState_PARTIAL *smithy.Schema
-
-var CopyJobStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CopyJobStatus",
-}, smithy.ShapeTypeEnum, 11)
-var CopyJobStatus_CREATED *smithy.Schema
-
-var CopyJobStatus_RUNNING *smithy.Schema
-
-var CopyJobStatus_ABORTING *smithy.Schema
-
-var CopyJobStatus_ABORTED *smithy.Schema
-
-var CopyJobStatus_COMPLETING *smithy.Schema
-
-var CopyJobStatus_COMPLETED *smithy.Schema
-
-var CopyJobStatus_FAILING *smithy.Schema
-
-var CopyJobStatus_FAILED *smithy.Schema
-
-var CopyJobStatus_PARTIAL *smithy.Schema
-
-var CopyJobStatus_AGGREGATE_ALL *smithy.Schema
-
-var CopyJobStatus_ANY *smithy.Schema
-
-var CopyJobSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CopyJobSummary",
-}, smithy.ShapeTypeStructure, 8)
-var CopyJobSummary_Region *smithy.Schema
-
-var CopyJobSummary_AccountId *smithy.Schema
-
-var CopyJobSummary_State *smithy.Schema
-
-var CopyJobSummary_ResourceType *smithy.Schema
-
-var CopyJobSummary_MessageCategory *smithy.Schema
-
-var CopyJobSummary_Count *smithy.Schema
-
-var CopyJobSummary_StartTime *smithy.Schema
-
-var CopyJobSummary_EndTime *smithy.Schema
-
-var _CopyJobSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CopyJobSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _CopyJobSummaryList_member *smithy.Schema
-
-var _CreatorRequestId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreatorRequestId",
-}, smithy.ShapeTypeString, 0)
-
-var _CronExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CronExpression",
-}, smithy.ShapeTypeString, 0)
-
-var DateRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DateRange",
-}, smithy.ShapeTypeStructure, 2)
-var DateRange_FromDate *smithy.Schema
-
-var DateRange_ToDate *smithy.Schema
-
-var DependencyFailureException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DependencyFailureException",
-}, smithy.ShapeTypeStructure, 4)
-var DependencyFailureException_Code *smithy.Schema
-
-var DependencyFailureException_Message *smithy.Schema
-
-var DependencyFailureException_Type *smithy.Schema
-
-var DependencyFailureException_Context *smithy.Schema
-
-var EncryptionKeyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "EncryptionKeyType",
-}, smithy.ShapeTypeEnum, 2)
-var EncryptionKeyType_AWS_OWNED_KMS_KEY *smithy.Schema
-
-var EncryptionKeyType_CUSTOMER_MANAGED_KMS_KEY *smithy.Schema
-
-var _FormatList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "FormatList",
-}, smithy.ShapeTypeList, 1)
-var _FormatList_member *smithy.Schema
-
-var Framework = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "Framework",
-}, smithy.ShapeTypeStructure, 6)
-var Framework_FrameworkName *smithy.Schema
-
-var Framework_FrameworkArn *smithy.Schema
-
-var Framework_FrameworkDescription *smithy.Schema
-
-var Framework_NumberOfControls *smithy.Schema
-
-var Framework_CreationTime *smithy.Schema
-
-var Framework_DeploymentStatus *smithy.Schema
-
-var FrameworkControl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "FrameworkControl",
-}, smithy.ShapeTypeStructure, 3)
-var FrameworkControl_ControlName *smithy.Schema
-
-var FrameworkControl_ControlInputParameters *smithy.Schema
-
-var FrameworkControl_ControlScope *smithy.Schema
-
-var _FrameworkControls = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "FrameworkControls",
-}, smithy.ShapeTypeList, 1)
-var _FrameworkControls_member *smithy.Schema
-
-var _FrameworkDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "FrameworkDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _FrameworkList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "FrameworkList",
-}, smithy.ShapeTypeList, 1)
-var _FrameworkList_member *smithy.Schema
-
-var _FrameworkName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "FrameworkName",
-}, smithy.ShapeTypeString, 0)
-
-var _GlobalSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GlobalSettings",
-}, smithy.ShapeTypeMap, 2)
-var _GlobalSettings_key *smithy.Schema
-
-var _GlobalSettings_value *smithy.Schema
-
-var _GlobalSettingsName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GlobalSettingsName",
-}, smithy.ShapeTypeString, 0)
-
-var _GlobalSettingsValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GlobalSettingsValue",
-}, smithy.ShapeTypeString, 0)
-
-var _IAMPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "IAMPolicy",
-}, smithy.ShapeTypeString, 0)
-
-var _IAMRoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "IAMRoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var Index = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "Index",
-}, smithy.ShapeTypeEnum, 2)
-var Index_ENABLED *smithy.Schema
-
-var Index_DISABLED *smithy.Schema
-
-var IndexAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "IndexAction",
-}, smithy.ShapeTypeStructure, 1)
-var IndexAction_ResourceTypes *smithy.Schema
-
-var _IndexActions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "IndexActions",
-}, smithy.ShapeTypeList, 1)
-var _IndexActions_member *smithy.Schema
-
-var IndexedRecoveryPoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "IndexedRecoveryPoint",
-}, smithy.ShapeTypeStructure, 9)
-var IndexedRecoveryPoint_RecoveryPointArn *smithy.Schema
-
-var IndexedRecoveryPoint_SourceResourceArn *smithy.Schema
-
-var IndexedRecoveryPoint_IamRoleArn *smithy.Schema
-
-var IndexedRecoveryPoint_BackupCreationDate *smithy.Schema
-
-var IndexedRecoveryPoint_ResourceType *smithy.Schema
-
-var IndexedRecoveryPoint_IndexCreationDate *smithy.Schema
-
-var IndexedRecoveryPoint_IndexStatus *smithy.Schema
-
-var IndexedRecoveryPoint_IndexStatusMessage *smithy.Schema
-
-var IndexedRecoveryPoint_BackupVaultArn *smithy.Schema
-
-var _IndexedRecoveryPointList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "IndexedRecoveryPointList",
-}, smithy.ShapeTypeList, 1)
-var _IndexedRecoveryPointList_member *smithy.Schema
-
-var IndexStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "IndexStatus",
-}, smithy.ShapeTypeEnum, 4)
-var IndexStatus_PENDING *smithy.Schema
-
-var IndexStatus_ACTIVE *smithy.Schema
-
-var IndexStatus_FAILED *smithy.Schema
-
-var IndexStatus_DELETING *smithy.Schema
-
-var _integer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "integer",
-}, smithy.ShapeTypeInteger, 0)
-
-var InvalidParameterValueException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "InvalidParameterValueException",
-}, smithy.ShapeTypeStructure, 4)
-var InvalidParameterValueException_Code *smithy.Schema
-
-var InvalidParameterValueException_Message *smithy.Schema
-
-var InvalidParameterValueException_Type *smithy.Schema
-
-var InvalidParameterValueException_Context *smithy.Schema
-
-var InvalidRequestException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "InvalidRequestException",
-}, smithy.ShapeTypeStructure, 4)
-var InvalidRequestException_Code *smithy.Schema
-
-var InvalidRequestException_Message *smithy.Schema
-
-var InvalidRequestException_Type *smithy.Schema
-
-var InvalidRequestException_Context *smithy.Schema
-
-var InvalidResourceStateException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "InvalidResourceStateException",
-}, smithy.ShapeTypeStructure, 4)
-var InvalidResourceStateException_Code *smithy.Schema
-
-var InvalidResourceStateException_Message *smithy.Schema
-
-var InvalidResourceStateException_Type *smithy.Schema
-
-var InvalidResourceStateException_Context *smithy.Schema
-
-var _IsEnabled = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "IsEnabled",
-}, smithy.ShapeTypeBoolean, 0)
-
-var KeyValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "KeyValue",
-}, smithy.ShapeTypeStructure, 2)
-var KeyValue_Key *smithy.Schema
-
-var KeyValue_Value *smithy.Schema
-
-var _KeyValueList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "KeyValueList",
-}, smithy.ShapeTypeList, 1)
-var _KeyValueList_member *smithy.Schema
-
-var LatestMpaApprovalTeamUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "LatestMpaApprovalTeamUpdate",
-}, smithy.ShapeTypeStructure, 5)
-var LatestMpaApprovalTeamUpdate_MpaSessionArn *smithy.Schema
-
-var LatestMpaApprovalTeamUpdate_Status *smithy.Schema
-
-var LatestMpaApprovalTeamUpdate_StatusMessage *smithy.Schema
-
-var LatestMpaApprovalTeamUpdate_InitiationDate *smithy.Schema
-
-var LatestMpaApprovalTeamUpdate_ExpiryDate *smithy.Schema
-
-var LatestRevokeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "LatestRevokeRequest",
-}, smithy.ShapeTypeStructure, 5)
-var LatestRevokeRequest_MpaSessionArn *smithy.Schema
-
-var LatestRevokeRequest_Status *smithy.Schema
-
-var LatestRevokeRequest_StatusMessage *smithy.Schema
-
-var LatestRevokeRequest_InitiationDate *smithy.Schema
-
-var LatestRevokeRequest_ExpiryDate *smithy.Schema
-
-var LegalHold = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "LegalHold",
-}, smithy.ShapeTypeStructure, 7)
-var LegalHold_Title *smithy.Schema
-
-var LegalHold_Status *smithy.Schema
-
-var LegalHold_Description *smithy.Schema
-
-var LegalHold_LegalHoldId *smithy.Schema
-
-var LegalHold_LegalHoldArn *smithy.Schema
-
-var LegalHold_CreationDate *smithy.Schema
-
-var LegalHold_CancellationDate *smithy.Schema
-
-var _LegalHoldsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "LegalHoldsList",
-}, smithy.ShapeTypeList, 1)
-var _LegalHoldsList_member *smithy.Schema
-
-var LegalHoldStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "LegalHoldStatus",
-}, smithy.ShapeTypeEnum, 4)
-var LegalHoldStatus_CREATING *smithy.Schema
-
-var LegalHoldStatus_ACTIVE *smithy.Schema
-
-var LegalHoldStatus_CANCELING *smithy.Schema
-
-var LegalHoldStatus_CANCELED *smithy.Schema
-
-var Lifecycle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "Lifecycle",
-}, smithy.ShapeTypeStructure, 4)
-var Lifecycle_MoveToColdStorageAfterDays *smithy.Schema
-
-var Lifecycle_DeleteAfterDays *smithy.Schema
-
-var Lifecycle_OptInToArchiveForSupportedResources *smithy.Schema
-
-var Lifecycle_DeleteAfterEvent *smithy.Schema
-
-var LifecycleDeleteAfterEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "LifecycleDeleteAfterEvent",
-}, smithy.ShapeTypeEnum, 1)
-var LifecycleDeleteAfterEvent_DELETE_AFTER_COPY *smithy.Schema
-
-var LimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "LimitExceededException",
-}, smithy.ShapeTypeStructure, 4)
-var LimitExceededException_Code *smithy.Schema
-
-var LimitExceededException_Message *smithy.Schema
-
-var LimitExceededException_Type *smithy.Schema
-
-var LimitExceededException_Context *smithy.Schema
-
-var ListAccessPointsMember = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListAccessPointsMember",
-}, smithy.ShapeTypeStructure, 11)
-var ListAccessPointsMember_AccessPointArn *smithy.Schema
-
-var ListAccessPointsMember_AccessPointMetadata *smithy.Schema
-
-var ListAccessPointsMember_BackupVaultArn *smithy.Schema
-
-var ListAccessPointsMember_BackupVaultName *smithy.Schema
-
-var ListAccessPointsMember_CreationTime *smithy.Schema
-
-var ListAccessPointsMember_Name *smithy.Schema
-
-var ListAccessPointsMember_RecoveryPointArn *smithy.Schema
-
-var ListAccessPointsMember_ResourceArn *smithy.Schema
-
-var ListAccessPointsMember_ResourceType *smithy.Schema
-
-var ListAccessPointsMember_Status *smithy.Schema
-
-var ListAccessPointsMember_StatusMessage *smithy.Schema
-
-var _ListBackupAccessPointsByRecoveryPointRequestMaxResultsInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupAccessPointsByRecoveryPointRequestMaxResultsInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListBackupAccessPointsByResourceRequestMaxResultsInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupAccessPointsByResourceRequestMaxResultsInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListBackupAccessPointsRequestMaxResultsInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupAccessPointsRequestMaxResultsInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListOfTags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListOfTags",
-}, smithy.ShapeTypeList, 1)
-var _ListOfTags_member *smithy.Schema
-
-var _ListRestoreTestingPlansInputMaxResultsInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListRestoreTestingPlansInputMaxResultsInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListRestoreTestingSelectionsInputMaxResultsInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListRestoreTestingSelectionsInputMaxResultsInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListScanJobsInputMaxResultsInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListScanJobsInputMaxResultsInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var _Long = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "Long",
-}, smithy.ShapeTypeLong, 0)
-
-var _Long2 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "Long2",
-}, smithy.ShapeTypeLong, 0)
-
-var MalwareScanner = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "MalwareScanner",
-}, smithy.ShapeTypeEnum, 1)
-var MalwareScanner_GUARDDUTY *smithy.Schema
-
-var _MaxFrameworkInputs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "MaxFrameworkInputs",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxScheduledRunsPreview = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "MaxScheduledRunsPreview",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MessageCategory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "MessageCategory",
-}, smithy.ShapeTypeString, 0)
-
-var _Metadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "Metadata",
-}, smithy.ShapeTypeMap, 2, &smithytraits.Sensitive{})
-var _Metadata_key *smithy.Schema
-
-var _Metadata_value *smithy.Schema
-
-var _MetadataKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "MetadataKey",
-}, smithy.ShapeTypeString, 0)
-
-var _MetadataValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "MetadataValue",
-}, smithy.ShapeTypeString, 0)
-
-var MissingParameterValueException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "MissingParameterValueException",
-}, smithy.ShapeTypeStructure, 4)
-var MissingParameterValueException_Code *smithy.Schema
-
-var MissingParameterValueException_Message *smithy.Schema
-
-var MissingParameterValueException_Type *smithy.Schema
-
-var MissingParameterValueException_Context *smithy.Schema
-
-var MpaRevokeSessionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "MpaRevokeSessionStatus",
-}, smithy.ShapeTypeEnum, 2)
-var MpaRevokeSessionStatus_PENDING *smithy.Schema
-
-var MpaRevokeSessionStatus_FAILED *smithy.Schema
-
-var MpaSessionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "MpaSessionStatus",
-}, smithy.ShapeTypeEnum, 3)
-var MpaSessionStatus_PENDING *smithy.Schema
-
-var MpaSessionStatus_APPROVED *smithy.Schema
-
-var MpaSessionStatus_FAILED *smithy.Schema
-
-var _ParameterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ParameterName",
-}, smithy.ShapeTypeString, 0)
-
-var _ParameterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ParameterValue",
-}, smithy.ShapeTypeString, 0)
-
-var ProtectedResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ProtectedResource",
-}, smithy.ShapeTypeStructure, 6)
-var ProtectedResource_ResourceArn *smithy.Schema
-
-var ProtectedResource_ResourceType *smithy.Schema
-
-var ProtectedResource_LastBackupTime *smithy.Schema
-
-var ProtectedResource_ResourceName *smithy.Schema
-
-var ProtectedResource_LastBackupVaultArn *smithy.Schema
-
-var ProtectedResource_LastRecoveryPointArn *smithy.Schema
-
-var ProtectedResourceConditions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ProtectedResourceConditions",
-}, smithy.ShapeTypeStructure, 2)
-var ProtectedResourceConditions_StringEquals *smithy.Schema
-
-var ProtectedResourceConditions_StringNotEquals *smithy.Schema
-
-var _ProtectedResourcesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ProtectedResourcesList",
-}, smithy.ShapeTypeList, 1)
-var _ProtectedResourcesList_member *smithy.Schema
-
-var _RecoveryPointArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RecoveryPointArn",
-}, smithy.ShapeTypeString, 0)
-
-var RecoveryPointByBackupVault = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RecoveryPointByBackupVault",
-}, smithy.ShapeTypeStructure, 28)
-var RecoveryPointByBackupVault_RecoveryPointArn *smithy.Schema
-
-var RecoveryPointByBackupVault_BackupVaultName *smithy.Schema
-
-var RecoveryPointByBackupVault_BackupVaultArn *smithy.Schema
-
-var RecoveryPointByBackupVault_SourceBackupVaultArn *smithy.Schema
-
-var RecoveryPointByBackupVault_ResourceArn *smithy.Schema
-
-var RecoveryPointByBackupVault_ResourceType *smithy.Schema
-
-var RecoveryPointByBackupVault_CreatedBy *smithy.Schema
-
-var RecoveryPointByBackupVault_IamRoleArn *smithy.Schema
-
-var RecoveryPointByBackupVault_Status *smithy.Schema
-
-var RecoveryPointByBackupVault_StatusMessage *smithy.Schema
-
-var RecoveryPointByBackupVault_CreationDate *smithy.Schema
-
-var RecoveryPointByBackupVault_InitiationDate *smithy.Schema
-
-var RecoveryPointByBackupVault_CompletionDate *smithy.Schema
-
-var RecoveryPointByBackupVault_BackupSizeInBytes *smithy.Schema
-
-var RecoveryPointByBackupVault_CalculatedLifecycle *smithy.Schema
-
-var RecoveryPointByBackupVault_Lifecycle *smithy.Schema
-
-var RecoveryPointByBackupVault_EncryptionKeyArn *smithy.Schema
-
-var RecoveryPointByBackupVault_IsEncrypted *smithy.Schema
-
-var RecoveryPointByBackupVault_LastRestoreTime *smithy.Schema
-
-var RecoveryPointByBackupVault_ParentRecoveryPointArn *smithy.Schema
-
-var RecoveryPointByBackupVault_CompositeMemberIdentifier *smithy.Schema
-
-var RecoveryPointByBackupVault_IsParent *smithy.Schema
-
-var RecoveryPointByBackupVault_ResourceName *smithy.Schema
-
-var RecoveryPointByBackupVault_VaultType *smithy.Schema
-
-var RecoveryPointByBackupVault_IndexStatus *smithy.Schema
-
-var RecoveryPointByBackupVault_IndexStatusMessage *smithy.Schema
-
-var RecoveryPointByBackupVault_EncryptionKeyType *smithy.Schema
-
-var RecoveryPointByBackupVault_AggregatedScanResult *smithy.Schema
-
-var _RecoveryPointByBackupVaultList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RecoveryPointByBackupVaultList",
-}, smithy.ShapeTypeList, 1)
-var _RecoveryPointByBackupVaultList_member *smithy.Schema
-
-var RecoveryPointByResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RecoveryPointByResource",
-}, smithy.ShapeTypeStructure, 15)
-var RecoveryPointByResource_RecoveryPointArn *smithy.Schema
-
-var RecoveryPointByResource_CreationDate *smithy.Schema
-
-var RecoveryPointByResource_Status *smithy.Schema
-
-var RecoveryPointByResource_StatusMessage *smithy.Schema
-
-var RecoveryPointByResource_EncryptionKeyArn *smithy.Schema
-
-var RecoveryPointByResource_BackupSizeBytes *smithy.Schema
-
-var RecoveryPointByResource_BackupVaultName *smithy.Schema
-
-var RecoveryPointByResource_IsParent *smithy.Schema
-
-var RecoveryPointByResource_ParentRecoveryPointArn *smithy.Schema
-
-var RecoveryPointByResource_ResourceName *smithy.Schema
-
-var RecoveryPointByResource_VaultType *smithy.Schema
-
-var RecoveryPointByResource_IndexStatus *smithy.Schema
-
-var RecoveryPointByResource_IndexStatusMessage *smithy.Schema
-
-var RecoveryPointByResource_EncryptionKeyType *smithy.Schema
-
-var RecoveryPointByResource_AggregatedScanResult *smithy.Schema
-
-var _RecoveryPointByResourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RecoveryPointByResourceList",
-}, smithy.ShapeTypeList, 1)
-var _RecoveryPointByResourceList_member *smithy.Schema
-
-var RecoveryPointCreator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RecoveryPointCreator",
-}, smithy.ShapeTypeStructure, 8)
-var RecoveryPointCreator_BackupPlanId *smithy.Schema
-
-var RecoveryPointCreator_BackupPlanArn *smithy.Schema
-
-var RecoveryPointCreator_BackupPlanName *smithy.Schema
-
-var RecoveryPointCreator_BackupPlanVersion *smithy.Schema
-
-var RecoveryPointCreator_BackupRuleId *smithy.Schema
-
-var RecoveryPointCreator_BackupRuleName *smithy.Schema
-
-var RecoveryPointCreator_BackupRuleCron *smithy.Schema
-
-var RecoveryPointCreator_BackupRuleTimezone *smithy.Schema
-
-var RecoveryPointMember = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RecoveryPointMember",
-}, smithy.ShapeTypeStructure, 4)
-var RecoveryPointMember_RecoveryPointArn *smithy.Schema
-
-var RecoveryPointMember_ResourceArn *smithy.Schema
-
-var RecoveryPointMember_ResourceType *smithy.Schema
-
-var RecoveryPointMember_BackupVaultName *smithy.Schema
-
-var RecoveryPointSelection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RecoveryPointSelection",
-}, smithy.ShapeTypeStructure, 3)
-var RecoveryPointSelection_VaultNames *smithy.Schema
-
-var RecoveryPointSelection_ResourceIdentifiers *smithy.Schema
-
-var RecoveryPointSelection_DateRange *smithy.Schema
-
-var _RecoveryPointsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RecoveryPointsList",
-}, smithy.ShapeTypeList, 1)
-var _RecoveryPointsList_member *smithy.Schema
-
-var RecoveryPointStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RecoveryPointStatus",
-}, smithy.ShapeTypeEnum, 7)
-var RecoveryPointStatus_COMPLETED *smithy.Schema
-
-var RecoveryPointStatus_PARTIAL *smithy.Schema
-
-var RecoveryPointStatus_DELETING *smithy.Schema
-
-var RecoveryPointStatus_EXPIRED *smithy.Schema
-
-var RecoveryPointStatus_AVAILABLE *smithy.Schema
-
-var RecoveryPointStatus_STOPPED *smithy.Schema
-
-var RecoveryPointStatus_CREATING *smithy.Schema
-
-var _Region = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "Region",
-}, smithy.ShapeTypeString, 0)
-
-var ReportDeliveryChannel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ReportDeliveryChannel",
-}, smithy.ShapeTypeStructure, 3)
-var ReportDeliveryChannel_S3BucketName *smithy.Schema
-
-var ReportDeliveryChannel_S3KeyPrefix *smithy.Schema
-
-var ReportDeliveryChannel_Formats *smithy.Schema
-
-var ReportDestination = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ReportDestination",
-}, smithy.ShapeTypeStructure, 2)
-var ReportDestination_S3BucketName *smithy.Schema
-
-var ReportDestination_S3Keys *smithy.Schema
-
-var ReportJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ReportJob",
-}, smithy.ShapeTypeStructure, 8)
-var ReportJob_ReportJobId *smithy.Schema
-
-var ReportJob_ReportPlanArn *smithy.Schema
-
-var ReportJob_ReportTemplate *smithy.Schema
-
-var ReportJob_CreationTime *smithy.Schema
-
-var ReportJob_CompletionTime *smithy.Schema
-
-var ReportJob_Status *smithy.Schema
-
-var ReportJob_StatusMessage *smithy.Schema
-
-var ReportJob_ReportDestination *smithy.Schema
-
-var _ReportJobId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ReportJobId",
-}, smithy.ShapeTypeString, 0)
-
-var _ReportJobList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ReportJobList",
-}, smithy.ShapeTypeList, 1)
-var _ReportJobList_member *smithy.Schema
-
-var ReportPlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ReportPlan",
-}, smithy.ShapeTypeStructure, 9)
-var ReportPlan_ReportPlanArn *smithy.Schema
-
-var ReportPlan_ReportPlanName *smithy.Schema
-
-var ReportPlan_ReportPlanDescription *smithy.Schema
-
-var ReportPlan_ReportSetting *smithy.Schema
-
-var ReportPlan_ReportDeliveryChannel *smithy.Schema
-
-var ReportPlan_DeploymentStatus *smithy.Schema
-
-var ReportPlan_CreationTime *smithy.Schema
-
-var ReportPlan_LastAttemptedExecutionTime *smithy.Schema
-
-var ReportPlan_LastSuccessfulExecutionTime *smithy.Schema
-
-var _ReportPlanDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ReportPlanDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _ReportPlanList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ReportPlanList",
-}, smithy.ShapeTypeList, 1)
-var _ReportPlanList_member *smithy.Schema
-
-var _ReportPlanName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ReportPlanName",
-}, smithy.ShapeTypeString, 0)
-
-var ReportSetting = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ReportSetting",
-}, smithy.ShapeTypeStructure, 6)
-var ReportSetting_ReportTemplate *smithy.Schema
-
-var ReportSetting_FrameworkArns *smithy.Schema
-
-var ReportSetting_NumberOfFrameworks *smithy.Schema
-
-var ReportSetting_Accounts *smithy.Schema
-
-var ReportSetting_OrganizationUnits *smithy.Schema
-
-var ReportSetting_Regions *smithy.Schema
-
-var _RequesterComment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RequesterComment",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _ResourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ResourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceArns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ResourceArns",
-}, smithy.ShapeTypeList, 1)
-var _ResourceArns_member *smithy.Schema
-
-var _ResourceIdentifiers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ResourceIdentifiers",
-}, smithy.ShapeTypeList, 1)
-var _ResourceIdentifiers_member *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 4)
-var ResourceNotFoundException_Code *smithy.Schema
-
-var ResourceNotFoundException_Message *smithy.Schema
-
-var ResourceNotFoundException_Type *smithy.Schema
-
-var ResourceNotFoundException_Context *smithy.Schema
-
-var ResourceSelection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ResourceSelection",
-}, smithy.ShapeTypeStructure, 3)
-var ResourceSelection_Resources *smithy.Schema
-
-var ResourceSelection_TieringDownSettingsInDays *smithy.Schema
-
-var ResourceSelection_ResourceType *smithy.Schema
-
-var _ResourceSelections = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ResourceSelections",
-}, smithy.ShapeTypeList, 1)
-var _ResourceSelections_member *smithy.Schema
-
-var _ResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ResourceType",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ResourceTypeList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceTypeList_member *smithy.Schema
-
-var _ResourceTypeManagementPreference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ResourceTypeManagementPreference",
-}, smithy.ShapeTypeMap, 2)
-var _ResourceTypeManagementPreference_key *smithy.Schema
-
-var _ResourceTypeManagementPreference_value *smithy.Schema
-
-var _ResourceTypeOptInPreference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ResourceTypeOptInPreference",
-}, smithy.ShapeTypeMap, 2)
-var _ResourceTypeOptInPreference_key *smithy.Schema
-
-var _ResourceTypeOptInPreference_value *smithy.Schema
-
-var _ResourceTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ResourceTypes",
-}, smithy.ShapeTypeList, 1)
-var _ResourceTypes_member *smithy.Schema
-
-var _RestoreAccessBackupVaultList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RestoreAccessBackupVaultList",
-}, smithy.ShapeTypeList, 1)
-var _RestoreAccessBackupVaultList_member *smithy.Schema
-
-var RestoreAccessBackupVaultListMember = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RestoreAccessBackupVaultListMember",
-}, smithy.ShapeTypeStructure, 5)
-var RestoreAccessBackupVaultListMember_RestoreAccessBackupVaultArn *smithy.Schema
-
-var RestoreAccessBackupVaultListMember_CreationDate *smithy.Schema
-
-var RestoreAccessBackupVaultListMember_ApprovalDate *smithy.Schema
-
-var RestoreAccessBackupVaultListMember_VaultState *smithy.Schema
-
-var RestoreAccessBackupVaultListMember_LatestRevokeRequest *smithy.Schema
-
-var RestoreDeletionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RestoreDeletionStatus",
-}, smithy.ShapeTypeEnum, 3)
-var RestoreDeletionStatus_DELETING *smithy.Schema
-
-var RestoreDeletionStatus_FAILED *smithy.Schema
-
-var RestoreDeletionStatus_SUCCESSFUL *smithy.Schema
-
-var RestoreJobCreator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RestoreJobCreator",
-}, smithy.ShapeTypeStructure, 1)
-var RestoreJobCreator_RestoreTestingPlanArn *smithy.Schema
-
-var _RestoreJobId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RestoreJobId",
-}, smithy.ShapeTypeString, 0)
-
-var _RestoreJobsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RestoreJobsList",
-}, smithy.ShapeTypeList, 1)
-var _RestoreJobsList_member *smithy.Schema
-
-var RestoreJobsListMember = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RestoreJobsListMember",
-}, smithy.ShapeTypeStructure, 23)
-var RestoreJobsListMember_AccountId *smithy.Schema
-
-var RestoreJobsListMember_RestoreJobId *smithy.Schema
-
-var RestoreJobsListMember_RecoveryPointArn *smithy.Schema
-
-var RestoreJobsListMember_SourceResourceArn *smithy.Schema
-
-var RestoreJobsListMember_BackupVaultArn *smithy.Schema
-
-var RestoreJobsListMember_CreationDate *smithy.Schema
-
-var RestoreJobsListMember_CompletionDate *smithy.Schema
-
-var RestoreJobsListMember_Status *smithy.Schema
-
-var RestoreJobsListMember_StatusMessage *smithy.Schema
-
-var RestoreJobsListMember_PercentDone *smithy.Schema
-
-var RestoreJobsListMember_BackupSizeInBytes *smithy.Schema
-
-var RestoreJobsListMember_IamRoleArn *smithy.Schema
-
-var RestoreJobsListMember_ExpectedCompletionTimeMinutes *smithy.Schema
-
-var RestoreJobsListMember_CreatedResourceArn *smithy.Schema
-
-var RestoreJobsListMember_ResourceType *smithy.Schema
-
-var RestoreJobsListMember_RecoveryPointCreationDate *smithy.Schema
-
-var RestoreJobsListMember_IsParent *smithy.Schema
-
-var RestoreJobsListMember_ParentJobId *smithy.Schema
-
-var RestoreJobsListMember_CreatedBy *smithy.Schema
-
-var RestoreJobsListMember_ValidationStatus *smithy.Schema
-
-var RestoreJobsListMember_ValidationStatusMessage *smithy.Schema
-
-var RestoreJobsListMember_DeletionStatus *smithy.Schema
-
-var RestoreJobsListMember_DeletionStatusMessage *smithy.Schema
-
-var RestoreJobState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RestoreJobState",
-}, smithy.ShapeTypeEnum, 8)
-var RestoreJobState_CREATED *smithy.Schema
-
-var RestoreJobState_PENDING *smithy.Schema
-
-var RestoreJobState_RUNNING *smithy.Schema
-
-var RestoreJobState_ABORTED *smithy.Schema
-
-var RestoreJobState_COMPLETED *smithy.Schema
-
-var RestoreJobState_FAILED *smithy.Schema
-
-var RestoreJobState_AGGREGATE_ALL *smithy.Schema
-
-var RestoreJobState_ANY *smithy.Schema
-
-var RestoreJobStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RestoreJobStatus",
-}, smithy.ShapeTypeEnum, 5)
-var RestoreJobStatus_PENDING *smithy.Schema
-
-var RestoreJobStatus_RUNNING *smithy.Schema
-
-var RestoreJobStatus_COMPLETED *smithy.Schema
-
-var RestoreJobStatus_ABORTED *smithy.Schema
-
-var RestoreJobStatus_FAILED *smithy.Schema
-
-var RestoreJobSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RestoreJobSummary",
-}, smithy.ShapeTypeStructure, 7)
-var RestoreJobSummary_Region *smithy.Schema
-
-var RestoreJobSummary_AccountId *smithy.Schema
-
-var RestoreJobSummary_State *smithy.Schema
-
-var RestoreJobSummary_ResourceType *smithy.Schema
-
-var RestoreJobSummary_Count *smithy.Schema
-
-var RestoreJobSummary_StartTime *smithy.Schema
-
-var RestoreJobSummary_EndTime *smithy.Schema
-
-var _RestoreJobSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RestoreJobSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _RestoreJobSummaryList_member *smithy.Schema
-
-var RestoreTestingPlanForCreate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RestoreTestingPlanForCreate",
-}, smithy.ShapeTypeStructure, 5)
-var RestoreTestingPlanForCreate_RecoveryPointSelection *smithy.Schema
-
-var RestoreTestingPlanForCreate_RestoreTestingPlanName *smithy.Schema
-
-var RestoreTestingPlanForCreate_ScheduleExpression *smithy.Schema
-
-var RestoreTestingPlanForCreate_ScheduleExpressionTimezone *smithy.Schema
-
-var RestoreTestingPlanForCreate_StartWindowHours *smithy.Schema
-
-var RestoreTestingPlanForGet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RestoreTestingPlanForGet",
-}, smithy.ShapeTypeStructure, 10)
-var RestoreTestingPlanForGet_CreationTime *smithy.Schema
-
-var RestoreTestingPlanForGet_CreatorRequestId *smithy.Schema
-
-var RestoreTestingPlanForGet_LastExecutionTime *smithy.Schema
-
-var RestoreTestingPlanForGet_LastUpdateTime *smithy.Schema
-
-var RestoreTestingPlanForGet_RecoveryPointSelection *smithy.Schema
-
-var RestoreTestingPlanForGet_RestoreTestingPlanArn *smithy.Schema
-
-var RestoreTestingPlanForGet_RestoreTestingPlanName *smithy.Schema
-
-var RestoreTestingPlanForGet_ScheduleExpression *smithy.Schema
-
-var RestoreTestingPlanForGet_ScheduleExpressionTimezone *smithy.Schema
-
-var RestoreTestingPlanForGet_StartWindowHours *smithy.Schema
-
-var RestoreTestingPlanForList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RestoreTestingPlanForList",
-}, smithy.ShapeTypeStructure, 8)
-var RestoreTestingPlanForList_CreationTime *smithy.Schema
-
-var RestoreTestingPlanForList_LastExecutionTime *smithy.Schema
-
-var RestoreTestingPlanForList_LastUpdateTime *smithy.Schema
-
-var RestoreTestingPlanForList_RestoreTestingPlanArn *smithy.Schema
-
-var RestoreTestingPlanForList_RestoreTestingPlanName *smithy.Schema
-
-var RestoreTestingPlanForList_ScheduleExpression *smithy.Schema
-
-var RestoreTestingPlanForList_ScheduleExpressionTimezone *smithy.Schema
-
-var RestoreTestingPlanForList_StartWindowHours *smithy.Schema
-
-var RestoreTestingPlanForUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RestoreTestingPlanForUpdate",
-}, smithy.ShapeTypeStructure, 4)
-var RestoreTestingPlanForUpdate_RecoveryPointSelection *smithy.Schema
-
-var RestoreTestingPlanForUpdate_ScheduleExpression *smithy.Schema
-
-var RestoreTestingPlanForUpdate_ScheduleExpressionTimezone *smithy.Schema
-
-var RestoreTestingPlanForUpdate_StartWindowHours *smithy.Schema
-
-var _RestoreTestingPlans = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RestoreTestingPlans",
-}, smithy.ShapeTypeList, 1)
-var _RestoreTestingPlans_member *smithy.Schema
-
-var RestoreTestingRecoveryPointSelection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RestoreTestingRecoveryPointSelection",
-}, smithy.ShapeTypeStructure, 5)
-var RestoreTestingRecoveryPointSelection_Algorithm *smithy.Schema
-
-var RestoreTestingRecoveryPointSelection_ExcludeVaults *smithy.Schema
-
-var RestoreTestingRecoveryPointSelection_IncludeVaults *smithy.Schema
-
-var RestoreTestingRecoveryPointSelection_RecoveryPointTypes *smithy.Schema
-
-var RestoreTestingRecoveryPointSelection_SelectionWindowDays *smithy.Schema
-
-var RestoreTestingRecoveryPointSelectionAlgorithm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RestoreTestingRecoveryPointSelectionAlgorithm",
-}, smithy.ShapeTypeEnum, 2)
-var RestoreTestingRecoveryPointSelectionAlgorithm_LATEST_WITHIN_WINDOW *smithy.Schema
-
-var RestoreTestingRecoveryPointSelectionAlgorithm_RANDOM_WITHIN_WINDOW *smithy.Schema
-
-var RestoreTestingRecoveryPointType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RestoreTestingRecoveryPointType",
-}, smithy.ShapeTypeEnum, 2)
-var RestoreTestingRecoveryPointType_CONTINUOUS *smithy.Schema
-
-var RestoreTestingRecoveryPointType_SNAPSHOT *smithy.Schema
-
-var _RestoreTestingRecoveryPointTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RestoreTestingRecoveryPointTypeList",
-}, smithy.ShapeTypeList, 1)
-var _RestoreTestingRecoveryPointTypeList_member *smithy.Schema
-
-var RestoreTestingSelectionForCreate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RestoreTestingSelectionForCreate",
-}, smithy.ShapeTypeStructure, 7)
-var RestoreTestingSelectionForCreate_IamRoleArn *smithy.Schema
-
-var RestoreTestingSelectionForCreate_ProtectedResourceArns *smithy.Schema
-
-var RestoreTestingSelectionForCreate_ProtectedResourceConditions *smithy.Schema
-
-var RestoreTestingSelectionForCreate_ProtectedResourceType *smithy.Schema
-
-var RestoreTestingSelectionForCreate_RestoreMetadataOverrides *smithy.Schema
-
-var RestoreTestingSelectionForCreate_RestoreTestingSelectionName *smithy.Schema
-
-var RestoreTestingSelectionForCreate_ValidationWindowHours *smithy.Schema
-
-var RestoreTestingSelectionForGet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RestoreTestingSelectionForGet",
-}, smithy.ShapeTypeStructure, 10)
-var RestoreTestingSelectionForGet_CreationTime *smithy.Schema
-
-var RestoreTestingSelectionForGet_CreatorRequestId *smithy.Schema
-
-var RestoreTestingSelectionForGet_IamRoleArn *smithy.Schema
-
-var RestoreTestingSelectionForGet_ProtectedResourceArns *smithy.Schema
-
-var RestoreTestingSelectionForGet_ProtectedResourceConditions *smithy.Schema
-
-var RestoreTestingSelectionForGet_ProtectedResourceType *smithy.Schema
-
-var RestoreTestingSelectionForGet_RestoreMetadataOverrides *smithy.Schema
-
-var RestoreTestingSelectionForGet_RestoreTestingPlanName *smithy.Schema
-
-var RestoreTestingSelectionForGet_RestoreTestingSelectionName *smithy.Schema
-
-var RestoreTestingSelectionForGet_ValidationWindowHours *smithy.Schema
-
-var RestoreTestingSelectionForList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RestoreTestingSelectionForList",
-}, smithy.ShapeTypeStructure, 6)
-var RestoreTestingSelectionForList_CreationTime *smithy.Schema
-
-var RestoreTestingSelectionForList_IamRoleArn *smithy.Schema
-
-var RestoreTestingSelectionForList_ProtectedResourceType *smithy.Schema
-
-var RestoreTestingSelectionForList_RestoreTestingPlanName *smithy.Schema
-
-var RestoreTestingSelectionForList_RestoreTestingSelectionName *smithy.Schema
-
-var RestoreTestingSelectionForList_ValidationWindowHours *smithy.Schema
-
-var RestoreTestingSelectionForUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RestoreTestingSelectionForUpdate",
-}, smithy.ShapeTypeStructure, 5)
-var RestoreTestingSelectionForUpdate_IamRoleArn *smithy.Schema
-
-var RestoreTestingSelectionForUpdate_ProtectedResourceArns *smithy.Schema
-
-var RestoreTestingSelectionForUpdate_ProtectedResourceConditions *smithy.Schema
-
-var RestoreTestingSelectionForUpdate_RestoreMetadataOverrides *smithy.Schema
-
-var RestoreTestingSelectionForUpdate_ValidationWindowHours *smithy.Schema
-
-var _RestoreTestingSelections = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RestoreTestingSelections",
-}, smithy.ShapeTypeList, 1)
-var _RestoreTestingSelections_member *smithy.Schema
-
-var RestoreValidationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RestoreValidationStatus",
-}, smithy.ShapeTypeEnum, 4)
-var RestoreValidationStatus_FAILED *smithy.Schema
-
-var RestoreValidationStatus_SUCCESSFUL *smithy.Schema
-
-var RestoreValidationStatus_TIMED_OUT *smithy.Schema
-
-var RestoreValidationStatus_VALIDATING *smithy.Schema
-
-var RuleExecutionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RuleExecutionType",
-}, smithy.ShapeTypeEnum, 3)
-var RuleExecutionType_CONTINUOUS *smithy.Schema
-
-var RuleExecutionType_SNAPSHOTS *smithy.Schema
-
-var RuleExecutionType_CONTINUOUS_AND_SNAPSHOTS *smithy.Schema
-
-var ScanAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ScanAction",
-}, smithy.ShapeTypeStructure, 2)
-var ScanAction_MalwareScanner *smithy.Schema
-
-var ScanAction_ScanMode *smithy.Schema
-
-var _ScanActions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ScanActions",
-}, smithy.ShapeTypeList, 1)
-var _ScanActions_member *smithy.Schema
-
-var ScanFinding = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ScanFinding",
-}, smithy.ShapeTypeEnum, 1)
-var ScanFinding_MALWARE *smithy.Schema
-
-var _ScanFindings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ScanFindings",
-}, smithy.ShapeTypeList, 1)
-var _ScanFindings_member *smithy.Schema
-
-var ScanJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ScanJob",
-}, smithy.ShapeTypeStructure, 22)
-var ScanJob_AccountId *smithy.Schema
-
-var ScanJob_BackupVaultArn *smithy.Schema
-
-var ScanJob_BackupVaultName *smithy.Schema
-
-var ScanJob_CompletionDate *smithy.Schema
-
-var ScanJob_ContinuousScanEndTime *smithy.Schema
-
-var ScanJob_ContinuousScanStartTime *smithy.Schema
-
-var ScanJob_CreatedBy *smithy.Schema
-
-var ScanJob_CreationDate *smithy.Schema
-
-var ScanJob_IamRoleArn *smithy.Schema
-
-var ScanJob_MalwareScanner *smithy.Schema
-
-var ScanJob_RecoveryPointArn *smithy.Schema
-
-var ScanJob_ResourceArn *smithy.Schema
-
-var ScanJob_ResourceName *smithy.Schema
-
-var ScanJob_ResourceType *smithy.Schema
-
-var ScanJob_ScanBaseRecoveryPointArn *smithy.Schema
-
-var ScanJob_ScanId *smithy.Schema
-
-var ScanJob_ScanJobId *smithy.Schema
-
-var ScanJob_ScanMode *smithy.Schema
-
-var ScanJob_ScanResult *smithy.Schema
-
-var ScanJob_ScannerRoleArn *smithy.Schema
-
-var ScanJob_State *smithy.Schema
-
-var ScanJob_StatusMessage *smithy.Schema
-
-var ScanJobCreator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ScanJobCreator",
-}, smithy.ShapeTypeStructure, 4)
-var ScanJobCreator_BackupPlanArn *smithy.Schema
-
-var ScanJobCreator_BackupPlanId *smithy.Schema
-
-var ScanJobCreator_BackupPlanVersion *smithy.Schema
-
-var ScanJobCreator_BackupRuleId *smithy.Schema
-
-var _ScanJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ScanJobs",
-}, smithy.ShapeTypeList, 1)
-var _ScanJobs_member *smithy.Schema
-
-var ScanJobState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ScanJobState",
-}, smithy.ShapeTypeEnum, 4)
-var ScanJobState_COMPLETED *smithy.Schema
-
-var ScanJobState_COMPLETED_WITH_ISSUES *smithy.Schema
-
-var ScanJobState_FAILED *smithy.Schema
-
-var ScanJobState_CANCELED *smithy.Schema
-
-var ScanJobStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ScanJobStatus",
-}, smithy.ShapeTypeEnum, 8)
-var ScanJobStatus_CREATED *smithy.Schema
-
-var ScanJobStatus_COMPLETED *smithy.Schema
-
-var ScanJobStatus_COMPLETED_WITH_ISSUES *smithy.Schema
-
-var ScanJobStatus_RUNNING *smithy.Schema
-
-var ScanJobStatus_FAILED *smithy.Schema
-
-var ScanJobStatus_CANCELED *smithy.Schema
-
-var ScanJobStatus_AGGREGATE_ALL *smithy.Schema
-
-var ScanJobStatus_ANY *smithy.Schema
-
-var ScanJobSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ScanJobSummary",
-}, smithy.ShapeTypeStructure, 9)
-var ScanJobSummary_Region *smithy.Schema
-
-var ScanJobSummary_AccountId *smithy.Schema
-
-var ScanJobSummary_State *smithy.Schema
-
-var ScanJobSummary_ResourceType *smithy.Schema
-
-var ScanJobSummary_Count *smithy.Schema
-
-var ScanJobSummary_StartTime *smithy.Schema
-
-var ScanJobSummary_EndTime *smithy.Schema
-
-var ScanJobSummary_MalwareScanner *smithy.Schema
-
-var ScanJobSummary_ScanResultStatus *smithy.Schema
-
-var _ScanJobSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ScanJobSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ScanJobSummaryList_member *smithy.Schema
-
-var ScanMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ScanMode",
-}, smithy.ShapeTypeEnum, 2)
-var ScanMode_FULL_SCAN *smithy.Schema
-
-var ScanMode_INCREMENTAL_SCAN *smithy.Schema
-
-var ScanResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ScanResourceType",
-}, smithy.ShapeTypeEnum, 3)
-var ScanResourceType_EBS *smithy.Schema
-
-var ScanResourceType_EC2 *smithy.Schema
-
-var ScanResourceType_S3 *smithy.Schema
-
-var ScanResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ScanResult",
-}, smithy.ShapeTypeStructure, 4)
-var ScanResult_MalwareScanner *smithy.Schema
-
-var ScanResult_ScanJobState *smithy.Schema
-
-var ScanResult_LastScanTimestamp *smithy.Schema
-
-var ScanResult_Findings *smithy.Schema
-
-var ScanResultInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ScanResultInfo",
-}, smithy.ShapeTypeStructure, 1)
-var ScanResultInfo_ScanResultStatus *smithy.Schema
-
-var _ScanResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ScanResults",
-}, smithy.ShapeTypeList, 1)
-var _ScanResults_member *smithy.Schema
-
-var ScanResultStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ScanResultStatus",
-}, smithy.ShapeTypeEnum, 3)
-var ScanResultStatus_NO_THREATS_FOUND *smithy.Schema
-
-var ScanResultStatus_THREATS_FOUND *smithy.Schema
-
-var ScanResultStatus_UNKNOWN *smithy.Schema
-
-var ScanSetting = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ScanSetting",
-}, smithy.ShapeTypeStructure, 3)
-var ScanSetting_MalwareScanner *smithy.Schema
-
-var ScanSetting_ResourceTypes *smithy.Schema
-
-var ScanSetting_ScannerRoleArn *smithy.Schema
-
-var _ScanSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ScanSettings",
-}, smithy.ShapeTypeList, 1)
-var _ScanSettings_member *smithy.Schema
-
-var ScanState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ScanState",
-}, smithy.ShapeTypeEnum, 6)
-var ScanState_CANCELED *smithy.Schema
-
-var ScanState_COMPLETED *smithy.Schema
-
-var ScanState_COMPLETED_WITH_ISSUES *smithy.Schema
-
-var ScanState_CREATED *smithy.Schema
-
-var ScanState_FAILED *smithy.Schema
-
-var ScanState_RUNNING *smithy.Schema
-
-var ScheduledPlanExecutionMember = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ScheduledPlanExecutionMember",
-}, smithy.ShapeTypeStructure, 3)
-var ScheduledPlanExecutionMember_ExecutionTime *smithy.Schema
-
-var ScheduledPlanExecutionMember_RuleId *smithy.Schema
-
-var ScheduledPlanExecutionMember_RuleExecutionType *smithy.Schema
-
-var _ScheduledRunsPreview = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ScheduledRunsPreview",
-}, smithy.ShapeTypeList, 1)
-var _ScheduledRunsPreview_member *smithy.Schema
-
-var _SensitiveStringMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "SensitiveStringMap",
-}, smithy.ShapeTypeMap, 2, &smithytraits.Sensitive{})
-var _SensitiveStringMap_key *smithy.Schema
-
-var _SensitiveStringMap_value *smithy.Schema
-
-var ServiceUnavailableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ServiceUnavailableException",
-}, smithy.ShapeTypeStructure, 4)
-var ServiceUnavailableException_Code *smithy.Schema
-
-var ServiceUnavailableException_Message *smithy.Schema
-
-var ServiceUnavailableException_Type *smithy.Schema
-
-var ServiceUnavailableException_Context *smithy.Schema
-
-var StorageClass = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "StorageClass",
-}, smithy.ShapeTypeEnum, 3)
-var StorageClass_WARM *smithy.Schema
-
-var StorageClass_COLD *smithy.Schema
-
-var StorageClass_DELETED *smithy.Schema
-
-var _string = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "string",
-}, smithy.ShapeTypeString, 0)
-
-var _stringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "stringList",
-}, smithy.ShapeTypeList, 1)
-var _stringList_member *smithy.Schema
-
-var _stringMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "stringMap",
-}, smithy.ShapeTypeMap, 2)
-var _stringMap_key *smithy.Schema
-
-var _stringMap_value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
-var _TagKeyList_member *smithy.Schema
-
-var _TagMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "TagMap",
-}, smithy.ShapeTypeMap, 2, &smithytraits.Sensitive{})
-var _TagMap_key *smithy.Schema
-
-var _TagMap_value *smithy.Schema
-
-var _TagMapKeyString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "TagMapKeyString",
-}, smithy.ShapeTypeString, 0)
-
-var _TagMapValueString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "TagMapValueString",
-}, smithy.ShapeTypeString, 0)
-
-var _Tags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "Tags",
-}, smithy.ShapeTypeMap, 2, &smithytraits.Sensitive{})
-var _Tags_key *smithy.Schema
-
-var _Tags_value *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var TieringConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "TieringConfiguration",
-}, smithy.ShapeTypeStructure, 7)
-var TieringConfiguration_TieringConfigurationName *smithy.Schema
-
-var TieringConfiguration_TieringConfigurationArn *smithy.Schema
-
-var TieringConfiguration_BackupVaultName *smithy.Schema
-
-var TieringConfiguration_ResourceSelection *smithy.Schema
-
-var TieringConfiguration_CreatorRequestId *smithy.Schema
-
-var TieringConfiguration_CreationTime *smithy.Schema
-
-var TieringConfiguration_LastUpdatedTime *smithy.Schema
-
-var TieringConfigurationInputForCreate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "TieringConfigurationInputForCreate",
-}, smithy.ShapeTypeStructure, 3)
-var TieringConfigurationInputForCreate_TieringConfigurationName *smithy.Schema
-
-var TieringConfigurationInputForCreate_BackupVaultName *smithy.Schema
-
-var TieringConfigurationInputForCreate_ResourceSelection *smithy.Schema
-
-var TieringConfigurationInputForUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "TieringConfigurationInputForUpdate",
-}, smithy.ShapeTypeStructure, 2)
-var TieringConfigurationInputForUpdate_ResourceSelection *smithy.Schema
-
-var TieringConfigurationInputForUpdate_BackupVaultName *smithy.Schema
-
-var _TieringConfigurationName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "TieringConfigurationName",
-}, smithy.ShapeTypeString, 0)
-
-var _TieringConfigurationsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "TieringConfigurationsList",
-}, smithy.ShapeTypeList, 1)
-var _TieringConfigurationsList_member *smithy.Schema
-
-var TieringConfigurationsListMember = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "TieringConfigurationsListMember",
-}, smithy.ShapeTypeStructure, 5)
-var TieringConfigurationsListMember_TieringConfigurationArn *smithy.Schema
-
-var TieringConfigurationsListMember_TieringConfigurationName *smithy.Schema
-
-var TieringConfigurationsListMember_BackupVaultName *smithy.Schema
-
-var TieringConfigurationsListMember_CreationTime *smithy.Schema
-
-var TieringConfigurationsListMember_LastUpdatedTime *smithy.Schema
-
-var _TieringDownSettingsInDays = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "TieringDownSettingsInDays",
-}, smithy.ShapeTypeInteger, 0)
-
-var _timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _Timezone = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "Timezone",
-}, smithy.ShapeTypeString, 0)
-
-var _VaultNames = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "VaultNames",
-}, smithy.ShapeTypeList, 1)
-var _VaultNames_member *smithy.Schema
-
-var VaultState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "VaultState",
-}, smithy.ShapeTypeEnum, 3)
-var VaultState_CREATING *smithy.Schema
-
-var VaultState_AVAILABLE *smithy.Schema
-
-var VaultState_FAILED *smithy.Schema
-
-var VaultType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "VaultType",
-}, smithy.ShapeTypeEnum, 3)
-var VaultType_BACKUP_VAULT *smithy.Schema
-
-var VaultType_LOGICALLY_AIR_GAPPED_BACKUP_VAULT *smithy.Schema
-
-var VaultType_RESTORE_ACCESS_BACKUP_VAULT *smithy.Schema
-
-var _WindowMinutes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "WindowMinutes",
-}, smithy.ShapeTypeLong, 0)
-
-var AssociateBackupVaultMpaApprovalTeamInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "AssociateBackupVaultMpaApprovalTeamInput",
-}, smithy.ShapeTypeStructure, 3)
-var AssociateBackupVaultMpaApprovalTeamInput_BackupVaultName *smithy.Schema
-
-var AssociateBackupVaultMpaApprovalTeamInput_MpaApprovalTeamArn *smithy.Schema
-
-var AssociateBackupVaultMpaApprovalTeamInput_RequesterComment *smithy.Schema
-
-var CancelLegalHoldInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CancelLegalHoldInput",
-}, smithy.ShapeTypeStructure, 3)
-var CancelLegalHoldInput_LegalHoldId *smithy.Schema
-
-var CancelLegalHoldInput_CancelDescription *smithy.Schema
-
-var CancelLegalHoldInput_RetainRecordInDays *smithy.Schema
-
-var CancelLegalHoldOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CancelLegalHoldOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var CreateBackupAccessPointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateBackupAccessPointRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateBackupAccessPointRequest_AccessPointMetadata *smithy.Schema
-
-var CreateBackupAccessPointRequest_AccessPointPolicy *smithy.Schema
-
-var CreateBackupAccessPointRequest_Name *smithy.Schema
-
-var CreateBackupAccessPointRequest_RecoveryPointArn *smithy.Schema
-
-var CreateBackupAccessPointRequest_Tags *smithy.Schema
-
-var CreateBackupAccessPointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateBackupAccessPointResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateBackupAccessPointResponse_AccessPointArn *smithy.Schema
-
-var CreateBackupAccessPointResponse_Status *smithy.Schema
-
-var CreateBackupPlanInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateBackupPlanInput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateBackupPlanInput_BackupPlan *smithy.Schema
-
-var CreateBackupPlanInput_BackupPlanTags *smithy.Schema
-
-var CreateBackupPlanInput_CreatorRequestId *smithy.Schema
-
-var CreateBackupPlanOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateBackupPlanOutput",
-}, smithy.ShapeTypeStructure, 5)
-var CreateBackupPlanOutput_BackupPlanId *smithy.Schema
-
-var CreateBackupPlanOutput_BackupPlanArn *smithy.Schema
-
-var CreateBackupPlanOutput_CreationDate *smithy.Schema
-
-var CreateBackupPlanOutput_VersionId *smithy.Schema
-
-var CreateBackupPlanOutput_AdvancedBackupSettings *smithy.Schema
-
-var CreateBackupSelectionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateBackupSelectionInput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateBackupSelectionInput_BackupPlanId *smithy.Schema
-
-var CreateBackupSelectionInput_BackupSelection *smithy.Schema
-
-var CreateBackupSelectionInput_CreatorRequestId *smithy.Schema
-
-var CreateBackupSelectionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateBackupSelectionOutput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateBackupSelectionOutput_SelectionId *smithy.Schema
-
-var CreateBackupSelectionOutput_BackupPlanId *smithy.Schema
-
-var CreateBackupSelectionOutput_CreationDate *smithy.Schema
-
-var CreateBackupVaultInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateBackupVaultInput",
-}, smithy.ShapeTypeStructure, 4)
-var CreateBackupVaultInput_BackupVaultName *smithy.Schema
-
-var CreateBackupVaultInput_BackupVaultTags *smithy.Schema
-
-var CreateBackupVaultInput_EncryptionKeyArn *smithy.Schema
-
-var CreateBackupVaultInput_CreatorRequestId *smithy.Schema
-
-var CreateBackupVaultOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateBackupVaultOutput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateBackupVaultOutput_BackupVaultName *smithy.Schema
-
-var CreateBackupVaultOutput_BackupVaultArn *smithy.Schema
-
-var CreateBackupVaultOutput_CreationDate *smithy.Schema
-
-var CreateFrameworkInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateFrameworkInput",
-}, smithy.ShapeTypeStructure, 5)
-var CreateFrameworkInput_FrameworkName *smithy.Schema
-
-var CreateFrameworkInput_FrameworkDescription *smithy.Schema
-
-var CreateFrameworkInput_FrameworkControls *smithy.Schema
-
-var CreateFrameworkInput_IdempotencyToken *smithy.Schema
-
-var CreateFrameworkInput_FrameworkTags *smithy.Schema
-
-var CreateFrameworkOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateFrameworkOutput",
-}, smithy.ShapeTypeStructure, 2)
-var CreateFrameworkOutput_FrameworkName *smithy.Schema
-
-var CreateFrameworkOutput_FrameworkArn *smithy.Schema
-
-var CreateLegalHoldInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateLegalHoldInput",
-}, smithy.ShapeTypeStructure, 5)
-var CreateLegalHoldInput_Title *smithy.Schema
-
-var CreateLegalHoldInput_Description *smithy.Schema
-
-var CreateLegalHoldInput_IdempotencyToken *smithy.Schema
-
-var CreateLegalHoldInput_RecoveryPointSelection *smithy.Schema
-
-var CreateLegalHoldInput_Tags *smithy.Schema
-
-var CreateLegalHoldOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateLegalHoldOutput",
-}, smithy.ShapeTypeStructure, 7)
-var CreateLegalHoldOutput_Title *smithy.Schema
-
-var CreateLegalHoldOutput_Status *smithy.Schema
-
-var CreateLegalHoldOutput_Description *smithy.Schema
-
-var CreateLegalHoldOutput_LegalHoldId *smithy.Schema
-
-var CreateLegalHoldOutput_LegalHoldArn *smithy.Schema
-
-var CreateLegalHoldOutput_CreationDate *smithy.Schema
-
-var CreateLegalHoldOutput_RecoveryPointSelection *smithy.Schema
-
-var CreateLogicallyAirGappedBackupVaultInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateLogicallyAirGappedBackupVaultInput",
-}, smithy.ShapeTypeStructure, 6)
-var CreateLogicallyAirGappedBackupVaultInput_BackupVaultName *smithy.Schema
-
-var CreateLogicallyAirGappedBackupVaultInput_BackupVaultTags *smithy.Schema
-
-var CreateLogicallyAirGappedBackupVaultInput_CreatorRequestId *smithy.Schema
-
-var CreateLogicallyAirGappedBackupVaultInput_MinRetentionDays *smithy.Schema
-
-var CreateLogicallyAirGappedBackupVaultInput_MaxRetentionDays *smithy.Schema
-
-var CreateLogicallyAirGappedBackupVaultInput_EncryptionKeyArn *smithy.Schema
-
-var CreateLogicallyAirGappedBackupVaultOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateLogicallyAirGappedBackupVaultOutput",
-}, smithy.ShapeTypeStructure, 4)
-var CreateLogicallyAirGappedBackupVaultOutput_BackupVaultName *smithy.Schema
-
-var CreateLogicallyAirGappedBackupVaultOutput_BackupVaultArn *smithy.Schema
-
-var CreateLogicallyAirGappedBackupVaultOutput_CreationDate *smithy.Schema
-
-var CreateLogicallyAirGappedBackupVaultOutput_VaultState *smithy.Schema
-
-var CreateReportPlanInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateReportPlanInput",
-}, smithy.ShapeTypeStructure, 6)
-var CreateReportPlanInput_ReportPlanName *smithy.Schema
-
-var CreateReportPlanInput_ReportPlanDescription *smithy.Schema
-
-var CreateReportPlanInput_ReportDeliveryChannel *smithy.Schema
-
-var CreateReportPlanInput_ReportSetting *smithy.Schema
-
-var CreateReportPlanInput_ReportPlanTags *smithy.Schema
-
-var CreateReportPlanInput_IdempotencyToken *smithy.Schema
-
-var CreateReportPlanOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateReportPlanOutput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateReportPlanOutput_ReportPlanName *smithy.Schema
-
-var CreateReportPlanOutput_ReportPlanArn *smithy.Schema
-
-var CreateReportPlanOutput_CreationTime *smithy.Schema
-
-var CreateRestoreAccessBackupVaultInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateRestoreAccessBackupVaultInput",
-}, smithy.ShapeTypeStructure, 5)
-var CreateRestoreAccessBackupVaultInput_SourceBackupVaultArn *smithy.Schema
-
-var CreateRestoreAccessBackupVaultInput_BackupVaultName *smithy.Schema
-
-var CreateRestoreAccessBackupVaultInput_BackupVaultTags *smithy.Schema
-
-var CreateRestoreAccessBackupVaultInput_CreatorRequestId *smithy.Schema
-
-var CreateRestoreAccessBackupVaultInput_RequesterComment *smithy.Schema
-
-var CreateRestoreAccessBackupVaultOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateRestoreAccessBackupVaultOutput",
-}, smithy.ShapeTypeStructure, 4)
-var CreateRestoreAccessBackupVaultOutput_RestoreAccessBackupVaultArn *smithy.Schema
-
-var CreateRestoreAccessBackupVaultOutput_VaultState *smithy.Schema
-
-var CreateRestoreAccessBackupVaultOutput_RestoreAccessBackupVaultName *smithy.Schema
-
-var CreateRestoreAccessBackupVaultOutput_CreationDate *smithy.Schema
-
-var CreateRestoreTestingPlanInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateRestoreTestingPlanInput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateRestoreTestingPlanInput_CreatorRequestId *smithy.Schema
-
-var CreateRestoreTestingPlanInput_RestoreTestingPlan *smithy.Schema
-
-var CreateRestoreTestingPlanInput_Tags *smithy.Schema
-
-var CreateRestoreTestingPlanOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateRestoreTestingPlanOutput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateRestoreTestingPlanOutput_CreationTime *smithy.Schema
-
-var CreateRestoreTestingPlanOutput_RestoreTestingPlanArn *smithy.Schema
-
-var CreateRestoreTestingPlanOutput_RestoreTestingPlanName *smithy.Schema
-
-var CreateRestoreTestingSelectionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateRestoreTestingSelectionInput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateRestoreTestingSelectionInput_CreatorRequestId *smithy.Schema
-
-var CreateRestoreTestingSelectionInput_RestoreTestingPlanName *smithy.Schema
-
-var CreateRestoreTestingSelectionInput_RestoreTestingSelection *smithy.Schema
-
-var CreateRestoreTestingSelectionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateRestoreTestingSelectionOutput",
-}, smithy.ShapeTypeStructure, 4)
-var CreateRestoreTestingSelectionOutput_CreationTime *smithy.Schema
-
-var CreateRestoreTestingSelectionOutput_RestoreTestingPlanArn *smithy.Schema
-
-var CreateRestoreTestingSelectionOutput_RestoreTestingPlanName *smithy.Schema
-
-var CreateRestoreTestingSelectionOutput_RestoreTestingSelectionName *smithy.Schema
-
-var CreateTieringConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateTieringConfigurationInput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateTieringConfigurationInput_TieringConfiguration *smithy.Schema
-
-var CreateTieringConfigurationInput_TieringConfigurationTags *smithy.Schema
-
-var CreateTieringConfigurationInput_CreatorRequestId *smithy.Schema
-
-var CreateTieringConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "CreateTieringConfigurationOutput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateTieringConfigurationOutput_TieringConfigurationArn *smithy.Schema
-
-var CreateTieringConfigurationOutput_TieringConfigurationName *smithy.Schema
-
-var CreateTieringConfigurationOutput_CreationTime *smithy.Schema
-
-var DeleteBackupAccessPointInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DeleteBackupAccessPointInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteBackupAccessPointInput_AccessPointArn *smithy.Schema
-
-var DeleteBackupPlanInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DeleteBackupPlanInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteBackupPlanInput_BackupPlanId *smithy.Schema
-
-var DeleteBackupPlanOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DeleteBackupPlanOutput",
-}, smithy.ShapeTypeStructure, 4)
-var DeleteBackupPlanOutput_BackupPlanId *smithy.Schema
-
-var DeleteBackupPlanOutput_BackupPlanArn *smithy.Schema
-
-var DeleteBackupPlanOutput_DeletionDate *smithy.Schema
-
-var DeleteBackupPlanOutput_VersionId *smithy.Schema
-
-var DeleteBackupSelectionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DeleteBackupSelectionInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteBackupSelectionInput_BackupPlanId *smithy.Schema
-
-var DeleteBackupSelectionInput_SelectionId *smithy.Schema
-
-var DeleteBackupVaultAccessPolicyInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DeleteBackupVaultAccessPolicyInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteBackupVaultAccessPolicyInput_BackupVaultName *smithy.Schema
-
-var DeleteBackupVaultInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DeleteBackupVaultInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteBackupVaultInput_BackupVaultName *smithy.Schema
-
-var DeleteBackupVaultLockConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DeleteBackupVaultLockConfigurationInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteBackupVaultLockConfigurationInput_BackupVaultName *smithy.Schema
-
-var DeleteBackupVaultNotificationsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DeleteBackupVaultNotificationsInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteBackupVaultNotificationsInput_BackupVaultName *smithy.Schema
-
-var DeleteFrameworkInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DeleteFrameworkInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteFrameworkInput_FrameworkName *smithy.Schema
-
-var DeleteRecoveryPointInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DeleteRecoveryPointInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteRecoveryPointInput_BackupVaultName *smithy.Schema
-
-var DeleteRecoveryPointInput_RecoveryPointArn *smithy.Schema
-
-var DeleteReportPlanInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DeleteReportPlanInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteReportPlanInput_ReportPlanName *smithy.Schema
-
-var DeleteRestoreTestingPlanInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DeleteRestoreTestingPlanInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteRestoreTestingPlanInput_RestoreTestingPlanName *smithy.Schema
-
-var DeleteRestoreTestingSelectionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DeleteRestoreTestingSelectionInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteRestoreTestingSelectionInput_RestoreTestingPlanName *smithy.Schema
-
-var DeleteRestoreTestingSelectionInput_RestoreTestingSelectionName *smithy.Schema
-
-var DeleteTieringConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DeleteTieringConfigurationInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteTieringConfigurationInput_TieringConfigurationName *smithy.Schema
-
-var DeleteTieringConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DeleteTieringConfigurationOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DescribeBackupAccessPointInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeBackupAccessPointInput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeBackupAccessPointInput_AccessPointArn *smithy.Schema
-
-var DescribeBackupAccessPointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeBackupAccessPointResponse",
-}, smithy.ShapeTypeStructure, 11)
-var DescribeBackupAccessPointResponse_AccessPointArn *smithy.Schema
-
-var DescribeBackupAccessPointResponse_AccessPointMetadata *smithy.Schema
-
-var DescribeBackupAccessPointResponse_BackupVaultArn *smithy.Schema
-
-var DescribeBackupAccessPointResponse_BackupVaultName *smithy.Schema
-
-var DescribeBackupAccessPointResponse_CreationTime *smithy.Schema
-
-var DescribeBackupAccessPointResponse_Name *smithy.Schema
-
-var DescribeBackupAccessPointResponse_RecoveryPointArn *smithy.Schema
-
-var DescribeBackupAccessPointResponse_ResourceArn *smithy.Schema
-
-var DescribeBackupAccessPointResponse_ResourceType *smithy.Schema
-
-var DescribeBackupAccessPointResponse_Status *smithy.Schema
-
-var DescribeBackupAccessPointResponse_StatusMessage *smithy.Schema
-
-var DescribeBackupJobInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeBackupJobInput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeBackupJobInput_BackupJobId *smithy.Schema
-
-var DescribeBackupJobOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeBackupJobOutput",
-}, smithy.ShapeTypeStructure, 32)
-var DescribeBackupJobOutput_AccountId *smithy.Schema
-
-var DescribeBackupJobOutput_BackupJobId *smithy.Schema
-
-var DescribeBackupJobOutput_BackupVaultName *smithy.Schema
-
-var DescribeBackupJobOutput_RecoveryPointLifecycle *smithy.Schema
-
-var DescribeBackupJobOutput_BackupVaultArn *smithy.Schema
-
-var DescribeBackupJobOutput_VaultType *smithy.Schema
-
-var DescribeBackupJobOutput_VaultLockState *smithy.Schema
-
-var DescribeBackupJobOutput_RecoveryPointArn *smithy.Schema
-
-var DescribeBackupJobOutput_EncryptionKeyArn *smithy.Schema
-
-var DescribeBackupJobOutput_IsEncrypted *smithy.Schema
-
-var DescribeBackupJobOutput_ResourceArn *smithy.Schema
-
-var DescribeBackupJobOutput_CreationDate *smithy.Schema
-
-var DescribeBackupJobOutput_CompletionDate *smithy.Schema
-
-var DescribeBackupJobOutput_State *smithy.Schema
-
-var DescribeBackupJobOutput_StatusMessage *smithy.Schema
-
-var DescribeBackupJobOutput_PercentDone *smithy.Schema
-
-var DescribeBackupJobOutput_BackupSizeInBytes *smithy.Schema
-
-var DescribeBackupJobOutput_IamRoleArn *smithy.Schema
-
-var DescribeBackupJobOutput_CreatedBy *smithy.Schema
-
-var DescribeBackupJobOutput_ResourceType *smithy.Schema
-
-var DescribeBackupJobOutput_BytesTransferred *smithy.Schema
-
-var DescribeBackupJobOutput_ExpectedCompletionDate *smithy.Schema
-
-var DescribeBackupJobOutput_StartBy *smithy.Schema
-
-var DescribeBackupJobOutput_BackupOptions *smithy.Schema
-
-var DescribeBackupJobOutput_BackupType *smithy.Schema
-
-var DescribeBackupJobOutput_ParentJobId *smithy.Schema
-
-var DescribeBackupJobOutput_IsParent *smithy.Schema
-
-var DescribeBackupJobOutput_NumberOfChildJobs *smithy.Schema
-
-var DescribeBackupJobOutput_ChildJobsInState *smithy.Schema
-
-var DescribeBackupJobOutput_ResourceName *smithy.Schema
-
-var DescribeBackupJobOutput_InitiationDate *smithy.Schema
-
-var DescribeBackupJobOutput_MessageCategory *smithy.Schema
-
-var DescribeBackupVaultInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeBackupVaultInput",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeBackupVaultInput_BackupVaultName *smithy.Schema
-
-var DescribeBackupVaultInput_BackupVaultAccountId *smithy.Schema
-
-var DescribeBackupVaultOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeBackupVaultOutput",
-}, smithy.ShapeTypeStructure, 17)
-var DescribeBackupVaultOutput_BackupVaultName *smithy.Schema
-
-var DescribeBackupVaultOutput_BackupVaultArn *smithy.Schema
-
-var DescribeBackupVaultOutput_VaultType *smithy.Schema
-
-var DescribeBackupVaultOutput_VaultState *smithy.Schema
-
-var DescribeBackupVaultOutput_EncryptionKeyArn *smithy.Schema
-
-var DescribeBackupVaultOutput_CreationDate *smithy.Schema
-
-var DescribeBackupVaultOutput_CreatorRequestId *smithy.Schema
-
-var DescribeBackupVaultOutput_NumberOfRecoveryPoints *smithy.Schema
-
-var DescribeBackupVaultOutput_Locked *smithy.Schema
-
-var DescribeBackupVaultOutput_MinRetentionDays *smithy.Schema
-
-var DescribeBackupVaultOutput_MaxRetentionDays *smithy.Schema
-
-var DescribeBackupVaultOutput_LockDate *smithy.Schema
-
-var DescribeBackupVaultOutput_SourceBackupVaultArn *smithy.Schema
-
-var DescribeBackupVaultOutput_MpaApprovalTeamArn *smithy.Schema
-
-var DescribeBackupVaultOutput_MpaSessionArn *smithy.Schema
-
-var DescribeBackupVaultOutput_LatestMpaApprovalTeamUpdate *smithy.Schema
-
-var DescribeBackupVaultOutput_EncryptionKeyType *smithy.Schema
-
-var DescribeCopyJobInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeCopyJobInput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeCopyJobInput_CopyJobId *smithy.Schema
-
-var DescribeCopyJobOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeCopyJobOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeCopyJobOutput_CopyJob *smithy.Schema
-
-var DescribeFrameworkInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeFrameworkInput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeFrameworkInput_FrameworkName *smithy.Schema
-
-var DescribeFrameworkOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeFrameworkOutput",
-}, smithy.ShapeTypeStructure, 8)
-var DescribeFrameworkOutput_FrameworkName *smithy.Schema
-
-var DescribeFrameworkOutput_FrameworkArn *smithy.Schema
-
-var DescribeFrameworkOutput_FrameworkDescription *smithy.Schema
-
-var DescribeFrameworkOutput_FrameworkControls *smithy.Schema
-
-var DescribeFrameworkOutput_CreationTime *smithy.Schema
-
-var DescribeFrameworkOutput_DeploymentStatus *smithy.Schema
-
-var DescribeFrameworkOutput_FrameworkStatus *smithy.Schema
-
-var DescribeFrameworkOutput_IdempotencyToken *smithy.Schema
-
-var DescribeGlobalSettingsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeGlobalSettingsInput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DescribeGlobalSettingsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeGlobalSettingsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeGlobalSettingsOutput_GlobalSettings *smithy.Schema
-
-var DescribeGlobalSettingsOutput_LastUpdateTime *smithy.Schema
-
-var DescribeProtectedResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeProtectedResourceInput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeProtectedResourceInput_ResourceArn *smithy.Schema
-
-var DescribeProtectedResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeProtectedResourceOutput",
-}, smithy.ShapeTypeStructure, 9)
-var DescribeProtectedResourceOutput_ResourceArn *smithy.Schema
-
-var DescribeProtectedResourceOutput_ResourceType *smithy.Schema
-
-var DescribeProtectedResourceOutput_LastBackupTime *smithy.Schema
-
-var DescribeProtectedResourceOutput_ResourceName *smithy.Schema
-
-var DescribeProtectedResourceOutput_LastBackupVaultArn *smithy.Schema
-
-var DescribeProtectedResourceOutput_LastRecoveryPointArn *smithy.Schema
-
-var DescribeProtectedResourceOutput_LatestRestoreExecutionTimeMinutes *smithy.Schema
-
-var DescribeProtectedResourceOutput_LatestRestoreJobCreationDate *smithy.Schema
-
-var DescribeProtectedResourceOutput_LatestRestoreRecoveryPointCreationDate *smithy.Schema
-
-var DescribeRecoveryPointInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeRecoveryPointInput",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeRecoveryPointInput_BackupVaultName *smithy.Schema
-
-var DescribeRecoveryPointInput_RecoveryPointArn *smithy.Schema
-
-var DescribeRecoveryPointInput_BackupVaultAccountId *smithy.Schema
-
-var DescribeRecoveryPointOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeRecoveryPointOutput",
-}, smithy.ShapeTypeStructure, 29)
-var DescribeRecoveryPointOutput_RecoveryPointArn *smithy.Schema
-
-var DescribeRecoveryPointOutput_BackupVaultName *smithy.Schema
-
-var DescribeRecoveryPointOutput_BackupVaultArn *smithy.Schema
-
-var DescribeRecoveryPointOutput_SourceBackupVaultArn *smithy.Schema
-
-var DescribeRecoveryPointOutput_ResourceArn *smithy.Schema
-
-var DescribeRecoveryPointOutput_ResourceType *smithy.Schema
-
-var DescribeRecoveryPointOutput_CreatedBy *smithy.Schema
-
-var DescribeRecoveryPointOutput_IamRoleArn *smithy.Schema
-
-var DescribeRecoveryPointOutput_Status *smithy.Schema
-
-var DescribeRecoveryPointOutput_StatusMessage *smithy.Schema
-
-var DescribeRecoveryPointOutput_CreationDate *smithy.Schema
-
-var DescribeRecoveryPointOutput_InitiationDate *smithy.Schema
-
-var DescribeRecoveryPointOutput_CompletionDate *smithy.Schema
-
-var DescribeRecoveryPointOutput_BackupSizeInBytes *smithy.Schema
-
-var DescribeRecoveryPointOutput_CalculatedLifecycle *smithy.Schema
-
-var DescribeRecoveryPointOutput_Lifecycle *smithy.Schema
-
-var DescribeRecoveryPointOutput_EncryptionKeyArn *smithy.Schema
-
-var DescribeRecoveryPointOutput_IsEncrypted *smithy.Schema
-
-var DescribeRecoveryPointOutput_StorageClass *smithy.Schema
-
-var DescribeRecoveryPointOutput_LastRestoreTime *smithy.Schema
-
-var DescribeRecoveryPointOutput_ParentRecoveryPointArn *smithy.Schema
-
-var DescribeRecoveryPointOutput_CompositeMemberIdentifier *smithy.Schema
-
-var DescribeRecoveryPointOutput_IsParent *smithy.Schema
-
-var DescribeRecoveryPointOutput_ResourceName *smithy.Schema
-
-var DescribeRecoveryPointOutput_VaultType *smithy.Schema
-
-var DescribeRecoveryPointOutput_IndexStatus *smithy.Schema
-
-var DescribeRecoveryPointOutput_IndexStatusMessage *smithy.Schema
-
-var DescribeRecoveryPointOutput_EncryptionKeyType *smithy.Schema
-
-var DescribeRecoveryPointOutput_ScanResults *smithy.Schema
-
-var DescribeRegionSettingsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeRegionSettingsInput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DescribeRegionSettingsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeRegionSettingsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeRegionSettingsOutput_ResourceTypeOptInPreference *smithy.Schema
-
-var DescribeRegionSettingsOutput_ResourceTypeManagementPreference *smithy.Schema
-
-var DescribeReportJobInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeReportJobInput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeReportJobInput_ReportJobId *smithy.Schema
-
-var DescribeReportJobOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeReportJobOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeReportJobOutput_ReportJob *smithy.Schema
-
-var DescribeReportPlanInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeReportPlanInput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeReportPlanInput_ReportPlanName *smithy.Schema
-
-var DescribeReportPlanOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeReportPlanOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeReportPlanOutput_ReportPlan *smithy.Schema
-
-var DescribeRestoreJobInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeRestoreJobInput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeRestoreJobInput_RestoreJobId *smithy.Schema
-
-var DescribeRestoreJobOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeRestoreJobOutput",
-}, smithy.ShapeTypeStructure, 23)
-var DescribeRestoreJobOutput_AccountId *smithy.Schema
-
-var DescribeRestoreJobOutput_RestoreJobId *smithy.Schema
-
-var DescribeRestoreJobOutput_RecoveryPointArn *smithy.Schema
-
-var DescribeRestoreJobOutput_SourceResourceArn *smithy.Schema
-
-var DescribeRestoreJobOutput_BackupVaultArn *smithy.Schema
-
-var DescribeRestoreJobOutput_CreationDate *smithy.Schema
-
-var DescribeRestoreJobOutput_CompletionDate *smithy.Schema
-
-var DescribeRestoreJobOutput_Status *smithy.Schema
-
-var DescribeRestoreJobOutput_StatusMessage *smithy.Schema
-
-var DescribeRestoreJobOutput_PercentDone *smithy.Schema
-
-var DescribeRestoreJobOutput_BackupSizeInBytes *smithy.Schema
-
-var DescribeRestoreJobOutput_IamRoleArn *smithy.Schema
-
-var DescribeRestoreJobOutput_ExpectedCompletionTimeMinutes *smithy.Schema
-
-var DescribeRestoreJobOutput_CreatedResourceArn *smithy.Schema
-
-var DescribeRestoreJobOutput_ResourceType *smithy.Schema
-
-var DescribeRestoreJobOutput_RecoveryPointCreationDate *smithy.Schema
-
-var DescribeRestoreJobOutput_CreatedBy *smithy.Schema
-
-var DescribeRestoreJobOutput_ValidationStatus *smithy.Schema
-
-var DescribeRestoreJobOutput_ValidationStatusMessage *smithy.Schema
-
-var DescribeRestoreJobOutput_DeletionStatus *smithy.Schema
-
-var DescribeRestoreJobOutput_DeletionStatusMessage *smithy.Schema
-
-var DescribeRestoreJobOutput_IsParent *smithy.Schema
-
-var DescribeRestoreJobOutput_ParentJobId *smithy.Schema
-
-var DescribeScanJobInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeScanJobInput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeScanJobInput_ScanJobId *smithy.Schema
-
-var DescribeScanJobOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DescribeScanJobOutput",
-}, smithy.ShapeTypeStructure, 22)
-var DescribeScanJobOutput_AccountId *smithy.Schema
-
-var DescribeScanJobOutput_BackupVaultArn *smithy.Schema
-
-var DescribeScanJobOutput_BackupVaultName *smithy.Schema
-
-var DescribeScanJobOutput_CompletionDate *smithy.Schema
-
-var DescribeScanJobOutput_ContinuousScanEndTime *smithy.Schema
-
-var DescribeScanJobOutput_ContinuousScanStartTime *smithy.Schema
-
-var DescribeScanJobOutput_CreatedBy *smithy.Schema
-
-var DescribeScanJobOutput_CreationDate *smithy.Schema
-
-var DescribeScanJobOutput_IamRoleArn *smithy.Schema
-
-var DescribeScanJobOutput_MalwareScanner *smithy.Schema
-
-var DescribeScanJobOutput_RecoveryPointArn *smithy.Schema
-
-var DescribeScanJobOutput_ResourceArn *smithy.Schema
-
-var DescribeScanJobOutput_ResourceName *smithy.Schema
-
-var DescribeScanJobOutput_ResourceType *smithy.Schema
-
-var DescribeScanJobOutput_ScanBaseRecoveryPointArn *smithy.Schema
-
-var DescribeScanJobOutput_ScanId *smithy.Schema
-
-var DescribeScanJobOutput_ScanJobId *smithy.Schema
-
-var DescribeScanJobOutput_ScanMode *smithy.Schema
-
-var DescribeScanJobOutput_ScanResult *smithy.Schema
-
-var DescribeScanJobOutput_ScannerRoleArn *smithy.Schema
-
-var DescribeScanJobOutput_State *smithy.Schema
-
-var DescribeScanJobOutput_StatusMessage *smithy.Schema
-
-var DisassociateBackupVaultMpaApprovalTeamInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DisassociateBackupVaultMpaApprovalTeamInput",
-}, smithy.ShapeTypeStructure, 2)
-var DisassociateBackupVaultMpaApprovalTeamInput_BackupVaultName *smithy.Schema
-
-var DisassociateBackupVaultMpaApprovalTeamInput_RequesterComment *smithy.Schema
-
-var DisassociateRecoveryPointFromParentInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DisassociateRecoveryPointFromParentInput",
-}, smithy.ShapeTypeStructure, 2)
-var DisassociateRecoveryPointFromParentInput_BackupVaultName *smithy.Schema
-
-var DisassociateRecoveryPointFromParentInput_RecoveryPointArn *smithy.Schema
-
-var DisassociateRecoveryPointInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "DisassociateRecoveryPointInput",
-}, smithy.ShapeTypeStructure, 2)
-var DisassociateRecoveryPointInput_BackupVaultName *smithy.Schema
-
-var DisassociateRecoveryPointInput_RecoveryPointArn *smithy.Schema
-
-var ExportBackupPlanTemplateInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ExportBackupPlanTemplateInput",
-}, smithy.ShapeTypeStructure, 1)
-var ExportBackupPlanTemplateInput_BackupPlanId *smithy.Schema
-
-var ExportBackupPlanTemplateOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ExportBackupPlanTemplateOutput",
-}, smithy.ShapeTypeStructure, 1)
-var ExportBackupPlanTemplateOutput_BackupPlanTemplateJson *smithy.Schema
-
-var GetBackupPlanFromJSONInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetBackupPlanFromJSONInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetBackupPlanFromJSONInput_BackupPlanTemplateJson *smithy.Schema
-
-var GetBackupPlanFromJSONOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetBackupPlanFromJSONOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetBackupPlanFromJSONOutput_BackupPlan *smithy.Schema
-
-var GetBackupPlanFromTemplateInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetBackupPlanFromTemplateInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetBackupPlanFromTemplateInput_BackupPlanTemplateId *smithy.Schema
-
-var GetBackupPlanFromTemplateOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetBackupPlanFromTemplateOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetBackupPlanFromTemplateOutput_BackupPlanDocument *smithy.Schema
-
-var GetBackupPlanInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetBackupPlanInput",
-}, smithy.ShapeTypeStructure, 3)
-var GetBackupPlanInput_BackupPlanId *smithy.Schema
-
-var GetBackupPlanInput_VersionId *smithy.Schema
-
-var GetBackupPlanInput_MaxScheduledRunsPreview *smithy.Schema
-
-var GetBackupPlanOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetBackupPlanOutput",
-}, smithy.ShapeTypeStructure, 10)
-var GetBackupPlanOutput_BackupPlan *smithy.Schema
-
-var GetBackupPlanOutput_BackupPlanId *smithy.Schema
-
-var GetBackupPlanOutput_BackupPlanArn *smithy.Schema
-
-var GetBackupPlanOutput_VersionId *smithy.Schema
-
-var GetBackupPlanOutput_CreatorRequestId *smithy.Schema
-
-var GetBackupPlanOutput_CreationDate *smithy.Schema
-
-var GetBackupPlanOutput_DeletionDate *smithy.Schema
-
-var GetBackupPlanOutput_LastExecutionDate *smithy.Schema
-
-var GetBackupPlanOutput_AdvancedBackupSettings *smithy.Schema
-
-var GetBackupPlanOutput_ScheduledRunsPreview *smithy.Schema
-
-var GetBackupSelectionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetBackupSelectionInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetBackupSelectionInput_BackupPlanId *smithy.Schema
-
-var GetBackupSelectionInput_SelectionId *smithy.Schema
-
-var GetBackupSelectionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetBackupSelectionOutput",
-}, smithy.ShapeTypeStructure, 5)
-var GetBackupSelectionOutput_BackupSelection *smithy.Schema
-
-var GetBackupSelectionOutput_SelectionId *smithy.Schema
-
-var GetBackupSelectionOutput_BackupPlanId *smithy.Schema
-
-var GetBackupSelectionOutput_CreationDate *smithy.Schema
-
-var GetBackupSelectionOutput_CreatorRequestId *smithy.Schema
-
-var GetBackupVaultAccessPolicyInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetBackupVaultAccessPolicyInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetBackupVaultAccessPolicyInput_BackupVaultName *smithy.Schema
-
-var GetBackupVaultAccessPolicyOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetBackupVaultAccessPolicyOutput",
-}, smithy.ShapeTypeStructure, 3)
-var GetBackupVaultAccessPolicyOutput_BackupVaultName *smithy.Schema
-
-var GetBackupVaultAccessPolicyOutput_BackupVaultArn *smithy.Schema
-
-var GetBackupVaultAccessPolicyOutput_Policy *smithy.Schema
-
-var GetBackupVaultNotificationsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetBackupVaultNotificationsInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetBackupVaultNotificationsInput_BackupVaultName *smithy.Schema
-
-var GetBackupVaultNotificationsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetBackupVaultNotificationsOutput",
-}, smithy.ShapeTypeStructure, 4)
-var GetBackupVaultNotificationsOutput_BackupVaultName *smithy.Schema
-
-var GetBackupVaultNotificationsOutput_BackupVaultArn *smithy.Schema
-
-var GetBackupVaultNotificationsOutput_SNSTopicArn *smithy.Schema
-
-var GetBackupVaultNotificationsOutput_BackupVaultEvents *smithy.Schema
-
-var GetLegalHoldInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetLegalHoldInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetLegalHoldInput_LegalHoldId *smithy.Schema
-
-var GetLegalHoldOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetLegalHoldOutput",
-}, smithy.ShapeTypeStructure, 10)
-var GetLegalHoldOutput_Title *smithy.Schema
-
-var GetLegalHoldOutput_Status *smithy.Schema
-
-var GetLegalHoldOutput_Description *smithy.Schema
-
-var GetLegalHoldOutput_CancelDescription *smithy.Schema
-
-var GetLegalHoldOutput_LegalHoldId *smithy.Schema
-
-var GetLegalHoldOutput_LegalHoldArn *smithy.Schema
-
-var GetLegalHoldOutput_CreationDate *smithy.Schema
-
-var GetLegalHoldOutput_CancellationDate *smithy.Schema
-
-var GetLegalHoldOutput_RetainRecordUntil *smithy.Schema
-
-var GetLegalHoldOutput_RecoveryPointSelection *smithy.Schema
-
-var GetPITRMalwareScanResultsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetPITRMalwareScanResultsInput",
-}, smithy.ShapeTypeStructure, 4)
-var GetPITRMalwareScanResultsInput_RecoveryPointArn *smithy.Schema
-
-var GetPITRMalwareScanResultsInput_BackupVaultName *smithy.Schema
-
-var GetPITRMalwareScanResultsInput_ScanEndTime *smithy.Schema
-
-var GetPITRMalwareScanResultsInput_MalwareScanner *smithy.Schema
-
-var GetPITRMalwareScanResultsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetPITRMalwareScanResultsOutput",
-}, smithy.ShapeTypeStructure, 5)
-var GetPITRMalwareScanResultsOutput_ScanEndTime *smithy.Schema
-
-var GetPITRMalwareScanResultsOutput_ScanResult *smithy.Schema
-
-var GetPITRMalwareScanResultsOutput_LastScanJobTime *smithy.Schema
-
-var GetPITRMalwareScanResultsOutput_ScanId *smithy.Schema
-
-var GetPITRMalwareScanResultsOutput_ScanMode *smithy.Schema
-
-var GetRecoveryPointIndexDetailsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetRecoveryPointIndexDetailsInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetRecoveryPointIndexDetailsInput_BackupVaultName *smithy.Schema
-
-var GetRecoveryPointIndexDetailsInput_RecoveryPointArn *smithy.Schema
-
-var GetRecoveryPointIndexDetailsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetRecoveryPointIndexDetailsOutput",
-}, smithy.ShapeTypeStructure, 9)
-var GetRecoveryPointIndexDetailsOutput_RecoveryPointArn *smithy.Schema
-
-var GetRecoveryPointIndexDetailsOutput_BackupVaultArn *smithy.Schema
-
-var GetRecoveryPointIndexDetailsOutput_SourceResourceArn *smithy.Schema
-
-var GetRecoveryPointIndexDetailsOutput_IndexCreationDate *smithy.Schema
-
-var GetRecoveryPointIndexDetailsOutput_IndexDeletionDate *smithy.Schema
-
-var GetRecoveryPointIndexDetailsOutput_IndexCompletionDate *smithy.Schema
-
-var GetRecoveryPointIndexDetailsOutput_IndexStatus *smithy.Schema
-
-var GetRecoveryPointIndexDetailsOutput_IndexStatusMessage *smithy.Schema
-
-var GetRecoveryPointIndexDetailsOutput_TotalItemsIndexed *smithy.Schema
-
-var GetRecoveryPointRestoreMetadataInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetRecoveryPointRestoreMetadataInput",
-}, smithy.ShapeTypeStructure, 3)
-var GetRecoveryPointRestoreMetadataInput_BackupVaultName *smithy.Schema
-
-var GetRecoveryPointRestoreMetadataInput_RecoveryPointArn *smithy.Schema
-
-var GetRecoveryPointRestoreMetadataInput_BackupVaultAccountId *smithy.Schema
-
-var GetRecoveryPointRestoreMetadataOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetRecoveryPointRestoreMetadataOutput",
-}, smithy.ShapeTypeStructure, 4)
-var GetRecoveryPointRestoreMetadataOutput_BackupVaultArn *smithy.Schema
-
-var GetRecoveryPointRestoreMetadataOutput_RecoveryPointArn *smithy.Schema
-
-var GetRecoveryPointRestoreMetadataOutput_RestoreMetadata *smithy.Schema
-
-var GetRecoveryPointRestoreMetadataOutput_ResourceType *smithy.Schema
-
-var GetRestoreJobMetadataInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetRestoreJobMetadataInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetRestoreJobMetadataInput_RestoreJobId *smithy.Schema
-
-var GetRestoreJobMetadataOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetRestoreJobMetadataOutput",
-}, smithy.ShapeTypeStructure, 2)
-var GetRestoreJobMetadataOutput_RestoreJobId *smithy.Schema
-
-var GetRestoreJobMetadataOutput_Metadata *smithy.Schema
-
-var GetRestoreTestingInferredMetadataInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetRestoreTestingInferredMetadataInput",
-}, smithy.ShapeTypeStructure, 3)
-var GetRestoreTestingInferredMetadataInput_BackupVaultAccountId *smithy.Schema
-
-var GetRestoreTestingInferredMetadataInput_BackupVaultName *smithy.Schema
-
-var GetRestoreTestingInferredMetadataInput_RecoveryPointArn *smithy.Schema
-
-var GetRestoreTestingInferredMetadataOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetRestoreTestingInferredMetadataOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetRestoreTestingInferredMetadataOutput_InferredMetadata *smithy.Schema
-
-var GetRestoreTestingPlanInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetRestoreTestingPlanInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetRestoreTestingPlanInput_RestoreTestingPlanName *smithy.Schema
-
-var GetRestoreTestingPlanOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetRestoreTestingPlanOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetRestoreTestingPlanOutput_RestoreTestingPlan *smithy.Schema
-
-var GetRestoreTestingSelectionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetRestoreTestingSelectionInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetRestoreTestingSelectionInput_RestoreTestingPlanName *smithy.Schema
-
-var GetRestoreTestingSelectionInput_RestoreTestingSelectionName *smithy.Schema
-
-var GetRestoreTestingSelectionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetRestoreTestingSelectionOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetRestoreTestingSelectionOutput_RestoreTestingSelection *smithy.Schema
-
-var GetSupportedResourceTypesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetSupportedResourceTypesOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetSupportedResourceTypesOutput_ResourceTypes *smithy.Schema
-
-var GetTieringConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetTieringConfigurationInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetTieringConfigurationInput_TieringConfigurationName *smithy.Schema
-
-var GetTieringConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "GetTieringConfigurationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetTieringConfigurationOutput_TieringConfiguration *smithy.Schema
-
-var ListBackupAccessPointsByRecoveryPointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupAccessPointsByRecoveryPointRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListBackupAccessPointsByRecoveryPointRequest_MaxResults *smithy.Schema
-
-var ListBackupAccessPointsByRecoveryPointRequest_NextToken *smithy.Schema
-
-var ListBackupAccessPointsByRecoveryPointRequest_RecoveryPointArn *smithy.Schema
-
-var ListBackupAccessPointsByRecoveryPointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupAccessPointsByRecoveryPointResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListBackupAccessPointsByRecoveryPointResponse_BackupAccessPoints *smithy.Schema
-
-var ListBackupAccessPointsByRecoveryPointResponse_NextToken *smithy.Schema
-
-var ListBackupAccessPointsByResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupAccessPointsByResourceRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListBackupAccessPointsByResourceRequest_MaxResults *smithy.Schema
-
-var ListBackupAccessPointsByResourceRequest_NextToken *smithy.Schema
-
-var ListBackupAccessPointsByResourceRequest_ResourceArn *smithy.Schema
-
-var ListBackupAccessPointsByResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupAccessPointsByResourceResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListBackupAccessPointsByResourceResponse_BackupAccessPoints *smithy.Schema
-
-var ListBackupAccessPointsByResourceResponse_NextToken *smithy.Schema
-
-var ListBackupAccessPointsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupAccessPointsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListBackupAccessPointsRequest_MaxResults *smithy.Schema
-
-var ListBackupAccessPointsRequest_NextToken *smithy.Schema
-
-var ListBackupAccessPointsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupAccessPointsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListBackupAccessPointsResponse_BackupAccessPoints *smithy.Schema
-
-var ListBackupAccessPointsResponse_NextToken *smithy.Schema
-
-var ListBackupJobsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupJobsInput",
-}, smithy.ShapeTypeStructure, 13)
-var ListBackupJobsInput_NextToken *smithy.Schema
-
-var ListBackupJobsInput_MaxResults *smithy.Schema
-
-var ListBackupJobsInput_ByResourceArn *smithy.Schema
-
-var ListBackupJobsInput_ByState *smithy.Schema
-
-var ListBackupJobsInput_ByBackupVaultName *smithy.Schema
-
-var ListBackupJobsInput_ByCreatedBefore *smithy.Schema
-
-var ListBackupJobsInput_ByCreatedAfter *smithy.Schema
-
-var ListBackupJobsInput_ByResourceType *smithy.Schema
-
-var ListBackupJobsInput_ByAccountId *smithy.Schema
-
-var ListBackupJobsInput_ByCompleteAfter *smithy.Schema
-
-var ListBackupJobsInput_ByCompleteBefore *smithy.Schema
-
-var ListBackupJobsInput_ByParentJobId *smithy.Schema
-
-var ListBackupJobsInput_ByMessageCategory *smithy.Schema
-
-var ListBackupJobsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupJobsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListBackupJobsOutput_BackupJobs *smithy.Schema
-
-var ListBackupJobsOutput_NextToken *smithy.Schema
-
-var ListBackupJobSummariesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupJobSummariesInput",
-}, smithy.ShapeTypeStructure, 7)
-var ListBackupJobSummariesInput_AccountId *smithy.Schema
-
-var ListBackupJobSummariesInput_State *smithy.Schema
-
-var ListBackupJobSummariesInput_ResourceType *smithy.Schema
-
-var ListBackupJobSummariesInput_MessageCategory *smithy.Schema
-
-var ListBackupJobSummariesInput_AggregationPeriod *smithy.Schema
-
-var ListBackupJobSummariesInput_MaxResults *smithy.Schema
-
-var ListBackupJobSummariesInput_NextToken *smithy.Schema
-
-var ListBackupJobSummariesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupJobSummariesOutput",
-}, smithy.ShapeTypeStructure, 3)
-var ListBackupJobSummariesOutput_BackupJobSummaries *smithy.Schema
-
-var ListBackupJobSummariesOutput_AggregationPeriod *smithy.Schema
-
-var ListBackupJobSummariesOutput_NextToken *smithy.Schema
-
-var ListBackupPlansInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupPlansInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListBackupPlansInput_NextToken *smithy.Schema
-
-var ListBackupPlansInput_MaxResults *smithy.Schema
-
-var ListBackupPlansInput_IncludeDeleted *smithy.Schema
-
-var ListBackupPlansOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupPlansOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListBackupPlansOutput_NextToken *smithy.Schema
-
-var ListBackupPlansOutput_BackupPlansList *smithy.Schema
-
-var ListBackupPlanTemplatesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupPlanTemplatesInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListBackupPlanTemplatesInput_NextToken *smithy.Schema
-
-var ListBackupPlanTemplatesInput_MaxResults *smithy.Schema
-
-var ListBackupPlanTemplatesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupPlanTemplatesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListBackupPlanTemplatesOutput_NextToken *smithy.Schema
-
-var ListBackupPlanTemplatesOutput_BackupPlanTemplatesList *smithy.Schema
-
-var ListBackupPlanVersionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupPlanVersionsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListBackupPlanVersionsInput_BackupPlanId *smithy.Schema
-
-var ListBackupPlanVersionsInput_NextToken *smithy.Schema
-
-var ListBackupPlanVersionsInput_MaxResults *smithy.Schema
-
-var ListBackupPlanVersionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupPlanVersionsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListBackupPlanVersionsOutput_NextToken *smithy.Schema
-
-var ListBackupPlanVersionsOutput_BackupPlanVersionsList *smithy.Schema
-
-var ListBackupSelectionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupSelectionsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListBackupSelectionsInput_BackupPlanId *smithy.Schema
-
-var ListBackupSelectionsInput_NextToken *smithy.Schema
-
-var ListBackupSelectionsInput_MaxResults *smithy.Schema
-
-var ListBackupSelectionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupSelectionsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListBackupSelectionsOutput_NextToken *smithy.Schema
-
-var ListBackupSelectionsOutput_BackupSelectionsList *smithy.Schema
-
-var ListBackupVaultsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupVaultsInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListBackupVaultsInput_ByVaultType *smithy.Schema
-
-var ListBackupVaultsInput_ByShared *smithy.Schema
-
-var ListBackupVaultsInput_NextToken *smithy.Schema
-
-var ListBackupVaultsInput_MaxResults *smithy.Schema
-
-var ListBackupVaultsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListBackupVaultsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListBackupVaultsOutput_BackupVaultList *smithy.Schema
-
-var ListBackupVaultsOutput_NextToken *smithy.Schema
-
-var ListCopyJobsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListCopyJobsInput",
-}, smithy.ShapeTypeStructure, 14)
-var ListCopyJobsInput_NextToken *smithy.Schema
-
-var ListCopyJobsInput_MaxResults *smithy.Schema
-
-var ListCopyJobsInput_ByResourceArn *smithy.Schema
-
-var ListCopyJobsInput_ByState *smithy.Schema
-
-var ListCopyJobsInput_ByCreatedBefore *smithy.Schema
-
-var ListCopyJobsInput_ByCreatedAfter *smithy.Schema
-
-var ListCopyJobsInput_ByResourceType *smithy.Schema
-
-var ListCopyJobsInput_ByDestinationVaultArn *smithy.Schema
-
-var ListCopyJobsInput_ByAccountId *smithy.Schema
-
-var ListCopyJobsInput_ByCompleteBefore *smithy.Schema
-
-var ListCopyJobsInput_ByCompleteAfter *smithy.Schema
-
-var ListCopyJobsInput_ByParentJobId *smithy.Schema
-
-var ListCopyJobsInput_ByMessageCategory *smithy.Schema
-
-var ListCopyJobsInput_BySourceRecoveryPointArn *smithy.Schema
-
-var ListCopyJobsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListCopyJobsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListCopyJobsOutput_CopyJobs *smithy.Schema
-
-var ListCopyJobsOutput_NextToken *smithy.Schema
-
-var ListCopyJobSummariesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListCopyJobSummariesInput",
-}, smithy.ShapeTypeStructure, 7)
-var ListCopyJobSummariesInput_AccountId *smithy.Schema
-
-var ListCopyJobSummariesInput_State *smithy.Schema
-
-var ListCopyJobSummariesInput_ResourceType *smithy.Schema
-
-var ListCopyJobSummariesInput_MessageCategory *smithy.Schema
-
-var ListCopyJobSummariesInput_AggregationPeriod *smithy.Schema
-
-var ListCopyJobSummariesInput_MaxResults *smithy.Schema
-
-var ListCopyJobSummariesInput_NextToken *smithy.Schema
-
-var ListCopyJobSummariesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListCopyJobSummariesOutput",
-}, smithy.ShapeTypeStructure, 3)
-var ListCopyJobSummariesOutput_CopyJobSummaries *smithy.Schema
-
-var ListCopyJobSummariesOutput_AggregationPeriod *smithy.Schema
-
-var ListCopyJobSummariesOutput_NextToken *smithy.Schema
-
-var ListFrameworksInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListFrameworksInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListFrameworksInput_MaxResults *smithy.Schema
-
-var ListFrameworksInput_NextToken *smithy.Schema
-
-var ListFrameworksOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListFrameworksOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListFrameworksOutput_Frameworks *smithy.Schema
-
-var ListFrameworksOutput_NextToken *smithy.Schema
-
-var ListIndexedRecoveryPointsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListIndexedRecoveryPointsInput",
-}, smithy.ShapeTypeStructure, 7)
-var ListIndexedRecoveryPointsInput_NextToken *smithy.Schema
-
-var ListIndexedRecoveryPointsInput_MaxResults *smithy.Schema
-
-var ListIndexedRecoveryPointsInput_SourceResourceArn *smithy.Schema
-
-var ListIndexedRecoveryPointsInput_CreatedBefore *smithy.Schema
-
-var ListIndexedRecoveryPointsInput_CreatedAfter *smithy.Schema
-
-var ListIndexedRecoveryPointsInput_ResourceType *smithy.Schema
-
-var ListIndexedRecoveryPointsInput_IndexStatus *smithy.Schema
-
-var ListIndexedRecoveryPointsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListIndexedRecoveryPointsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListIndexedRecoveryPointsOutput_IndexedRecoveryPoints *smithy.Schema
-
-var ListIndexedRecoveryPointsOutput_NextToken *smithy.Schema
-
-var ListLegalHoldsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListLegalHoldsInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListLegalHoldsInput_NextToken *smithy.Schema
-
-var ListLegalHoldsInput_MaxResults *smithy.Schema
-
-var ListLegalHoldsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListLegalHoldsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListLegalHoldsOutput_NextToken *smithy.Schema
-
-var ListLegalHoldsOutput_LegalHolds *smithy.Schema
-
-var ListProtectedResourcesByBackupVaultInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListProtectedResourcesByBackupVaultInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListProtectedResourcesByBackupVaultInput_BackupVaultName *smithy.Schema
-
-var ListProtectedResourcesByBackupVaultInput_BackupVaultAccountId *smithy.Schema
-
-var ListProtectedResourcesByBackupVaultInput_NextToken *smithy.Schema
-
-var ListProtectedResourcesByBackupVaultInput_MaxResults *smithy.Schema
-
-var ListProtectedResourcesByBackupVaultOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListProtectedResourcesByBackupVaultOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListProtectedResourcesByBackupVaultOutput_Results *smithy.Schema
-
-var ListProtectedResourcesByBackupVaultOutput_NextToken *smithy.Schema
-
-var ListProtectedResourcesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListProtectedResourcesInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListProtectedResourcesInput_NextToken *smithy.Schema
-
-var ListProtectedResourcesInput_MaxResults *smithy.Schema
-
-var ListProtectedResourcesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListProtectedResourcesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListProtectedResourcesOutput_Results *smithy.Schema
-
-var ListProtectedResourcesOutput_NextToken *smithy.Schema
-
-var ListRecoveryPointsByBackupVaultInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListRecoveryPointsByBackupVaultInput",
-}, smithy.ShapeTypeStructure, 10)
-var ListRecoveryPointsByBackupVaultInput_BackupVaultName *smithy.Schema
-
-var ListRecoveryPointsByBackupVaultInput_BackupVaultAccountId *smithy.Schema
-
-var ListRecoveryPointsByBackupVaultInput_NextToken *smithy.Schema
-
-var ListRecoveryPointsByBackupVaultInput_MaxResults *smithy.Schema
-
-var ListRecoveryPointsByBackupVaultInput_ByResourceArn *smithy.Schema
-
-var ListRecoveryPointsByBackupVaultInput_ByResourceType *smithy.Schema
-
-var ListRecoveryPointsByBackupVaultInput_ByBackupPlanId *smithy.Schema
-
-var ListRecoveryPointsByBackupVaultInput_ByCreatedBefore *smithy.Schema
-
-var ListRecoveryPointsByBackupVaultInput_ByCreatedAfter *smithy.Schema
-
-var ListRecoveryPointsByBackupVaultInput_ByParentRecoveryPointArn *smithy.Schema
-
-var ListRecoveryPointsByBackupVaultOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListRecoveryPointsByBackupVaultOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListRecoveryPointsByBackupVaultOutput_NextToken *smithy.Schema
-
-var ListRecoveryPointsByBackupVaultOutput_RecoveryPoints *smithy.Schema
-
-var ListRecoveryPointsByLegalHoldInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListRecoveryPointsByLegalHoldInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListRecoveryPointsByLegalHoldInput_LegalHoldId *smithy.Schema
-
-var ListRecoveryPointsByLegalHoldInput_NextToken *smithy.Schema
-
-var ListRecoveryPointsByLegalHoldInput_MaxResults *smithy.Schema
-
-var ListRecoveryPointsByLegalHoldOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListRecoveryPointsByLegalHoldOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListRecoveryPointsByLegalHoldOutput_RecoveryPoints *smithy.Schema
-
-var ListRecoveryPointsByLegalHoldOutput_NextToken *smithy.Schema
-
-var ListRecoveryPointsByResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListRecoveryPointsByResourceInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListRecoveryPointsByResourceInput_ResourceArn *smithy.Schema
-
-var ListRecoveryPointsByResourceInput_NextToken *smithy.Schema
-
-var ListRecoveryPointsByResourceInput_MaxResults *smithy.Schema
-
-var ListRecoveryPointsByResourceInput_ManagedByAWSBackupOnly *smithy.Schema
-
-var ListRecoveryPointsByResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListRecoveryPointsByResourceOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListRecoveryPointsByResourceOutput_NextToken *smithy.Schema
-
-var ListRecoveryPointsByResourceOutput_RecoveryPoints *smithy.Schema
-
-var ListReportJobsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListReportJobsInput",
-}, smithy.ShapeTypeStructure, 6)
-var ListReportJobsInput_ByReportPlanName *smithy.Schema
-
-var ListReportJobsInput_ByCreationBefore *smithy.Schema
-
-var ListReportJobsInput_ByCreationAfter *smithy.Schema
-
-var ListReportJobsInput_ByStatus *smithy.Schema
-
-var ListReportJobsInput_MaxResults *smithy.Schema
-
-var ListReportJobsInput_NextToken *smithy.Schema
-
-var ListReportJobsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListReportJobsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListReportJobsOutput_ReportJobs *smithy.Schema
-
-var ListReportJobsOutput_NextToken *smithy.Schema
-
-var ListReportPlansInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListReportPlansInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListReportPlansInput_MaxResults *smithy.Schema
-
-var ListReportPlansInput_NextToken *smithy.Schema
-
-var ListReportPlansOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListReportPlansOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListReportPlansOutput_ReportPlans *smithy.Schema
-
-var ListReportPlansOutput_NextToken *smithy.Schema
-
-var ListRestoreAccessBackupVaultsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListRestoreAccessBackupVaultsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListRestoreAccessBackupVaultsInput_BackupVaultName *smithy.Schema
-
-var ListRestoreAccessBackupVaultsInput_NextToken *smithy.Schema
-
-var ListRestoreAccessBackupVaultsInput_MaxResults *smithy.Schema
-
-var ListRestoreAccessBackupVaultsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListRestoreAccessBackupVaultsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListRestoreAccessBackupVaultsOutput_NextToken *smithy.Schema
-
-var ListRestoreAccessBackupVaultsOutput_RestoreAccessBackupVaults *smithy.Schema
-
-var ListRestoreJobsByProtectedResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListRestoreJobsByProtectedResourceInput",
-}, smithy.ShapeTypeStructure, 6)
-var ListRestoreJobsByProtectedResourceInput_ResourceArn *smithy.Schema
-
-var ListRestoreJobsByProtectedResourceInput_ByStatus *smithy.Schema
-
-var ListRestoreJobsByProtectedResourceInput_ByRecoveryPointCreationDateAfter *smithy.Schema
-
-var ListRestoreJobsByProtectedResourceInput_ByRecoveryPointCreationDateBefore *smithy.Schema
-
-var ListRestoreJobsByProtectedResourceInput_NextToken *smithy.Schema
-
-var ListRestoreJobsByProtectedResourceInput_MaxResults *smithy.Schema
-
-var ListRestoreJobsByProtectedResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListRestoreJobsByProtectedResourceOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListRestoreJobsByProtectedResourceOutput_RestoreJobs *smithy.Schema
-
-var ListRestoreJobsByProtectedResourceOutput_NextToken *smithy.Schema
-
-var ListRestoreJobsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListRestoreJobsInput",
-}, smithy.ShapeTypeStructure, 11)
-var ListRestoreJobsInput_NextToken *smithy.Schema
-
-var ListRestoreJobsInput_MaxResults *smithy.Schema
-
-var ListRestoreJobsInput_ByAccountId *smithy.Schema
-
-var ListRestoreJobsInput_ByResourceType *smithy.Schema
-
-var ListRestoreJobsInput_ByCreatedBefore *smithy.Schema
-
-var ListRestoreJobsInput_ByCreatedAfter *smithy.Schema
-
-var ListRestoreJobsInput_ByStatus *smithy.Schema
-
-var ListRestoreJobsInput_ByCompleteBefore *smithy.Schema
-
-var ListRestoreJobsInput_ByCompleteAfter *smithy.Schema
-
-var ListRestoreJobsInput_ByRestoreTestingPlanArn *smithy.Schema
-
-var ListRestoreJobsInput_ByParentJobId *smithy.Schema
-
-var ListRestoreJobsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListRestoreJobsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListRestoreJobsOutput_RestoreJobs *smithy.Schema
-
-var ListRestoreJobsOutput_NextToken *smithy.Schema
-
-var ListRestoreJobSummariesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListRestoreJobSummariesInput",
-}, smithy.ShapeTypeStructure, 6)
-var ListRestoreJobSummariesInput_AccountId *smithy.Schema
-
-var ListRestoreJobSummariesInput_State *smithy.Schema
-
-var ListRestoreJobSummariesInput_ResourceType *smithy.Schema
-
-var ListRestoreJobSummariesInput_AggregationPeriod *smithy.Schema
-
-var ListRestoreJobSummariesInput_MaxResults *smithy.Schema
-
-var ListRestoreJobSummariesInput_NextToken *smithy.Schema
-
-var ListRestoreJobSummariesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListRestoreJobSummariesOutput",
-}, smithy.ShapeTypeStructure, 3)
-var ListRestoreJobSummariesOutput_RestoreJobSummaries *smithy.Schema
-
-var ListRestoreJobSummariesOutput_AggregationPeriod *smithy.Schema
-
-var ListRestoreJobSummariesOutput_NextToken *smithy.Schema
-
-var ListRestoreTestingPlansInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListRestoreTestingPlansInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListRestoreTestingPlansInput_MaxResults *smithy.Schema
-
-var ListRestoreTestingPlansInput_NextToken *smithy.Schema
-
-var ListRestoreTestingPlansOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListRestoreTestingPlansOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListRestoreTestingPlansOutput_NextToken *smithy.Schema
-
-var ListRestoreTestingPlansOutput_RestoreTestingPlans *smithy.Schema
-
-var ListRestoreTestingSelectionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListRestoreTestingSelectionsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListRestoreTestingSelectionsInput_MaxResults *smithy.Schema
-
-var ListRestoreTestingSelectionsInput_NextToken *smithy.Schema
-
-var ListRestoreTestingSelectionsInput_RestoreTestingPlanName *smithy.Schema
-
-var ListRestoreTestingSelectionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListRestoreTestingSelectionsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListRestoreTestingSelectionsOutput_NextToken *smithy.Schema
-
-var ListRestoreTestingSelectionsOutput_RestoreTestingSelections *smithy.Schema
-
-var ListScanJobsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListScanJobsInput",
-}, smithy.ShapeTypeStructure, 12)
-var ListScanJobsInput_ByAccountId *smithy.Schema
-
-var ListScanJobsInput_ByBackupVaultName *smithy.Schema
-
-var ListScanJobsInput_ByCompleteAfter *smithy.Schema
-
-var ListScanJobsInput_ByCompleteBefore *smithy.Schema
-
-var ListScanJobsInput_ByMalwareScanner *smithy.Schema
-
-var ListScanJobsInput_ByRecoveryPointArn *smithy.Schema
-
-var ListScanJobsInput_ByResourceArn *smithy.Schema
-
-var ListScanJobsInput_ByResourceType *smithy.Schema
-
-var ListScanJobsInput_ByScanResultStatus *smithy.Schema
-
-var ListScanJobsInput_ByState *smithy.Schema
-
-var ListScanJobsInput_MaxResults *smithy.Schema
-
-var ListScanJobsInput_NextToken *smithy.Schema
-
-var ListScanJobsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListScanJobsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListScanJobsOutput_NextToken *smithy.Schema
-
-var ListScanJobsOutput_ScanJobs *smithy.Schema
-
-var ListScanJobSummariesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListScanJobSummariesInput",
-}, smithy.ShapeTypeStructure, 8)
-var ListScanJobSummariesInput_AccountId *smithy.Schema
-
-var ListScanJobSummariesInput_ResourceType *smithy.Schema
-
-var ListScanJobSummariesInput_MalwareScanner *smithy.Schema
-
-var ListScanJobSummariesInput_ScanResultStatus *smithy.Schema
-
-var ListScanJobSummariesInput_State *smithy.Schema
-
-var ListScanJobSummariesInput_AggregationPeriod *smithy.Schema
-
-var ListScanJobSummariesInput_MaxResults *smithy.Schema
-
-var ListScanJobSummariesInput_NextToken *smithy.Schema
-
-var ListScanJobSummariesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListScanJobSummariesOutput",
-}, smithy.ShapeTypeStructure, 3)
-var ListScanJobSummariesOutput_ScanJobSummaries *smithy.Schema
-
-var ListScanJobSummariesOutput_AggregationPeriod *smithy.Schema
-
-var ListScanJobSummariesOutput_NextToken *smithy.Schema
-
-var ListTagsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListTagsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListTagsInput_ResourceArn *smithy.Schema
-
-var ListTagsInput_NextToken *smithy.Schema
-
-var ListTagsInput_MaxResults *smithy.Schema
-
-var ListTagsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListTagsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListTagsOutput_NextToken *smithy.Schema
-
-var ListTagsOutput_Tags *smithy.Schema
-
-var ListTieringConfigurationsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListTieringConfigurationsInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListTieringConfigurationsInput_MaxResults *smithy.Schema
-
-var ListTieringConfigurationsInput_NextToken *smithy.Schema
-
-var ListTieringConfigurationsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "ListTieringConfigurationsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListTieringConfigurationsOutput_TieringConfigurations *smithy.Schema
-
-var ListTieringConfigurationsOutput_NextToken *smithy.Schema
-
-var PutBackupVaultAccessPolicyInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "PutBackupVaultAccessPolicyInput",
-}, smithy.ShapeTypeStructure, 2)
-var PutBackupVaultAccessPolicyInput_BackupVaultName *smithy.Schema
-
-var PutBackupVaultAccessPolicyInput_Policy *smithy.Schema
-
-var PutBackupVaultLockConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "PutBackupVaultLockConfigurationInput",
-}, smithy.ShapeTypeStructure, 4)
-var PutBackupVaultLockConfigurationInput_BackupVaultName *smithy.Schema
-
-var PutBackupVaultLockConfigurationInput_MinRetentionDays *smithy.Schema
-
-var PutBackupVaultLockConfigurationInput_MaxRetentionDays *smithy.Schema
-
-var PutBackupVaultLockConfigurationInput_ChangeableForDays *smithy.Schema
-
-var PutBackupVaultNotificationsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "PutBackupVaultNotificationsInput",
-}, smithy.ShapeTypeStructure, 3)
-var PutBackupVaultNotificationsInput_BackupVaultName *smithy.Schema
-
-var PutBackupVaultNotificationsInput_SNSTopicArn *smithy.Schema
-
-var PutBackupVaultNotificationsInput_BackupVaultEvents *smithy.Schema
-
-var PutRestoreValidationResultInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "PutRestoreValidationResultInput",
-}, smithy.ShapeTypeStructure, 3)
-var PutRestoreValidationResultInput_RestoreJobId *smithy.Schema
-
-var PutRestoreValidationResultInput_ValidationStatus *smithy.Schema
-
-var PutRestoreValidationResultInput_ValidationStatusMessage *smithy.Schema
-
-var RevokeRestoreAccessBackupVaultInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "RevokeRestoreAccessBackupVaultInput",
-}, smithy.ShapeTypeStructure, 3)
-var RevokeRestoreAccessBackupVaultInput_BackupVaultName *smithy.Schema
-
-var RevokeRestoreAccessBackupVaultInput_RestoreAccessBackupVaultArn *smithy.Schema
-
-var RevokeRestoreAccessBackupVaultInput_RequesterComment *smithy.Schema
-
-var StartBackupJobInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "StartBackupJobInput",
-}, smithy.ShapeTypeStructure, 11)
-var StartBackupJobInput_BackupVaultName *smithy.Schema
-
-var StartBackupJobInput_LogicallyAirGappedBackupVaultArn *smithy.Schema
-
-var StartBackupJobInput_ResourceArn *smithy.Schema
-
-var StartBackupJobInput_IamRoleArn *smithy.Schema
-
-var StartBackupJobInput_IdempotencyToken *smithy.Schema
-
-var StartBackupJobInput_StartWindowMinutes *smithy.Schema
-
-var StartBackupJobInput_CompleteWindowMinutes *smithy.Schema
-
-var StartBackupJobInput_Lifecycle *smithy.Schema
-
-var StartBackupJobInput_RecoveryPointTags *smithy.Schema
-
-var StartBackupJobInput_BackupOptions *smithy.Schema
-
-var StartBackupJobInput_Index *smithy.Schema
-
-var StartBackupJobOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "StartBackupJobOutput",
-}, smithy.ShapeTypeStructure, 4)
-var StartBackupJobOutput_BackupJobId *smithy.Schema
-
-var StartBackupJobOutput_RecoveryPointArn *smithy.Schema
-
-var StartBackupJobOutput_CreationDate *smithy.Schema
-
-var StartBackupJobOutput_IsParent *smithy.Schema
-
-var StartCopyJobInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "StartCopyJobInput",
-}, smithy.ShapeTypeStructure, 6)
-var StartCopyJobInput_RecoveryPointArn *smithy.Schema
-
-var StartCopyJobInput_SourceBackupVaultName *smithy.Schema
-
-var StartCopyJobInput_DestinationBackupVaultArn *smithy.Schema
-
-var StartCopyJobInput_IamRoleArn *smithy.Schema
-
-var StartCopyJobInput_IdempotencyToken *smithy.Schema
-
-var StartCopyJobInput_Lifecycle *smithy.Schema
-
-var StartCopyJobOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "StartCopyJobOutput",
-}, smithy.ShapeTypeStructure, 3)
-var StartCopyJobOutput_CopyJobId *smithy.Schema
-
-var StartCopyJobOutput_CreationDate *smithy.Schema
-
-var StartCopyJobOutput_IsParent *smithy.Schema
-
-var StartReportJobInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "StartReportJobInput",
-}, smithy.ShapeTypeStructure, 2)
-var StartReportJobInput_ReportPlanName *smithy.Schema
-
-var StartReportJobInput_IdempotencyToken *smithy.Schema
-
-var StartReportJobOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "StartReportJobOutput",
-}, smithy.ShapeTypeStructure, 1)
-var StartReportJobOutput_ReportJobId *smithy.Schema
-
-var StartRestoreJobInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "StartRestoreJobInput",
-}, smithy.ShapeTypeStructure, 6)
-var StartRestoreJobInput_RecoveryPointArn *smithy.Schema
-
-var StartRestoreJobInput_Metadata *smithy.Schema
-
-var StartRestoreJobInput_IamRoleArn *smithy.Schema
-
-var StartRestoreJobInput_IdempotencyToken *smithy.Schema
-
-var StartRestoreJobInput_ResourceType *smithy.Schema
-
-var StartRestoreJobInput_CopySourceTagsToRestoredResource *smithy.Schema
-
-var StartRestoreJobOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "StartRestoreJobOutput",
-}, smithy.ShapeTypeStructure, 1)
-var StartRestoreJobOutput_RestoreJobId *smithy.Schema
-
-var StartScanJobInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "StartScanJobInput",
-}, smithy.ShapeTypeStructure, 9)
-var StartScanJobInput_BackupVaultName *smithy.Schema
-
-var StartScanJobInput_ContinuousScanEndTime *smithy.Schema
-
-var StartScanJobInput_IamRoleArn *smithy.Schema
-
-var StartScanJobInput_IdempotencyToken *smithy.Schema
-
-var StartScanJobInput_MalwareScanner *smithy.Schema
-
-var StartScanJobInput_RecoveryPointArn *smithy.Schema
-
-var StartScanJobInput_ScanBaseRecoveryPointArn *smithy.Schema
-
-var StartScanJobInput_ScanMode *smithy.Schema
-
-var StartScanJobInput_ScannerRoleArn *smithy.Schema
-
-var StartScanJobOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "StartScanJobOutput",
-}, smithy.ShapeTypeStructure, 2)
-var StartScanJobOutput_CreationDate *smithy.Schema
-
-var StartScanJobOutput_ScanJobId *smithy.Schema
-
-var StopBackupJobInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "StopBackupJobInput",
-}, smithy.ShapeTypeStructure, 1)
-var StopBackupJobInput_BackupJobId *smithy.Schema
-
-var TagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "TagResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceInput_ResourceArn *smithy.Schema
-
-var TagResourceInput_Tags *smithy.Schema
-
-var UntagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "UntagResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceInput_ResourceArn *smithy.Schema
-
-var UntagResourceInput_TagKeyList *smithy.Schema
-
-var UpdateBackupPlanInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "UpdateBackupPlanInput",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateBackupPlanInput_BackupPlanId *smithy.Schema
-
-var UpdateBackupPlanInput_BackupPlan *smithy.Schema
-
-var UpdateBackupPlanOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "UpdateBackupPlanOutput",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateBackupPlanOutput_BackupPlanId *smithy.Schema
-
-var UpdateBackupPlanOutput_BackupPlanArn *smithy.Schema
-
-var UpdateBackupPlanOutput_CreationDate *smithy.Schema
-
-var UpdateBackupPlanOutput_VersionId *smithy.Schema
-
-var UpdateBackupPlanOutput_AdvancedBackupSettings *smithy.Schema
-
-var UpdateBackupPlanOutput_ScanSettings *smithy.Schema
-
-var UpdateFrameworkInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "UpdateFrameworkInput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateFrameworkInput_FrameworkName *smithy.Schema
-
-var UpdateFrameworkInput_FrameworkDescription *smithy.Schema
-
-var UpdateFrameworkInput_FrameworkControls *smithy.Schema
-
-var UpdateFrameworkInput_IdempotencyToken *smithy.Schema
-
-var UpdateFrameworkOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "UpdateFrameworkOutput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateFrameworkOutput_FrameworkName *smithy.Schema
-
-var UpdateFrameworkOutput_FrameworkArn *smithy.Schema
-
-var UpdateFrameworkOutput_CreationTime *smithy.Schema
-
-var UpdateGlobalSettingsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "UpdateGlobalSettingsInput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateGlobalSettingsInput_GlobalSettings *smithy.Schema
-
-var UpdateRecoveryPointIndexSettingsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "UpdateRecoveryPointIndexSettingsInput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateRecoveryPointIndexSettingsInput_BackupVaultName *smithy.Schema
-
-var UpdateRecoveryPointIndexSettingsInput_RecoveryPointArn *smithy.Schema
-
-var UpdateRecoveryPointIndexSettingsInput_IamRoleArn *smithy.Schema
-
-var UpdateRecoveryPointIndexSettingsInput_Index *smithy.Schema
-
-var UpdateRecoveryPointIndexSettingsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "UpdateRecoveryPointIndexSettingsOutput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateRecoveryPointIndexSettingsOutput_BackupVaultName *smithy.Schema
-
-var UpdateRecoveryPointIndexSettingsOutput_RecoveryPointArn *smithy.Schema
-
-var UpdateRecoveryPointIndexSettingsOutput_IndexStatus *smithy.Schema
-
-var UpdateRecoveryPointIndexSettingsOutput_Index *smithy.Schema
-
-var UpdateRecoveryPointLifecycleInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "UpdateRecoveryPointLifecycleInput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateRecoveryPointLifecycleInput_BackupVaultName *smithy.Schema
-
-var UpdateRecoveryPointLifecycleInput_RecoveryPointArn *smithy.Schema
-
-var UpdateRecoveryPointLifecycleInput_Lifecycle *smithy.Schema
-
-var UpdateRecoveryPointLifecycleOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "UpdateRecoveryPointLifecycleOutput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateRecoveryPointLifecycleOutput_BackupVaultArn *smithy.Schema
-
-var UpdateRecoveryPointLifecycleOutput_RecoveryPointArn *smithy.Schema
-
-var UpdateRecoveryPointLifecycleOutput_Lifecycle *smithy.Schema
-
-var UpdateRecoveryPointLifecycleOutput_CalculatedLifecycle *smithy.Schema
-
-var UpdateRegionSettingsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "UpdateRegionSettingsInput",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateRegionSettingsInput_ResourceTypeOptInPreference *smithy.Schema
-
-var UpdateRegionSettingsInput_ResourceTypeManagementPreference *smithy.Schema
-
-var UpdateReportPlanInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "UpdateReportPlanInput",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateReportPlanInput_ReportPlanName *smithy.Schema
-
-var UpdateReportPlanInput_ReportPlanDescription *smithy.Schema
-
-var UpdateReportPlanInput_ReportDeliveryChannel *smithy.Schema
-
-var UpdateReportPlanInput_ReportSetting *smithy.Schema
-
-var UpdateReportPlanInput_IdempotencyToken *smithy.Schema
-
-var UpdateReportPlanOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "UpdateReportPlanOutput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateReportPlanOutput_ReportPlanName *smithy.Schema
-
-var UpdateReportPlanOutput_ReportPlanArn *smithy.Schema
-
-var UpdateReportPlanOutput_CreationTime *smithy.Schema
-
-var UpdateRestoreTestingPlanInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "UpdateRestoreTestingPlanInput",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateRestoreTestingPlanInput_RestoreTestingPlan *smithy.Schema
-
-var UpdateRestoreTestingPlanInput_RestoreTestingPlanName *smithy.Schema
-
-var UpdateRestoreTestingPlanOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "UpdateRestoreTestingPlanOutput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateRestoreTestingPlanOutput_CreationTime *smithy.Schema
-
-var UpdateRestoreTestingPlanOutput_RestoreTestingPlanArn *smithy.Schema
-
-var UpdateRestoreTestingPlanOutput_RestoreTestingPlanName *smithy.Schema
-
-var UpdateRestoreTestingPlanOutput_UpdateTime *smithy.Schema
-
-var UpdateRestoreTestingSelectionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "UpdateRestoreTestingSelectionInput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateRestoreTestingSelectionInput_RestoreTestingPlanName *smithy.Schema
-
-var UpdateRestoreTestingSelectionInput_RestoreTestingSelection *smithy.Schema
-
-var UpdateRestoreTestingSelectionInput_RestoreTestingSelectionName *smithy.Schema
-
-var UpdateRestoreTestingSelectionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "UpdateRestoreTestingSelectionOutput",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateRestoreTestingSelectionOutput_CreationTime *smithy.Schema
-
-var UpdateRestoreTestingSelectionOutput_RestoreTestingPlanArn *smithy.Schema
-
-var UpdateRestoreTestingSelectionOutput_RestoreTestingPlanName *smithy.Schema
-
-var UpdateRestoreTestingSelectionOutput_RestoreTestingSelectionName *smithy.Schema
-
-var UpdateRestoreTestingSelectionOutput_UpdateTime *smithy.Schema
-
-var UpdateTieringConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "UpdateTieringConfigurationInput",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateTieringConfigurationInput_TieringConfigurationName *smithy.Schema
-
-var UpdateTieringConfigurationInput_TieringConfiguration *smithy.Schema
-
-var UpdateTieringConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backup",
-	Name:      "UpdateTieringConfigurationOutput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateTieringConfigurationOutput_TieringConfigurationArn *smithy.Schema
-
-var UpdateTieringConfigurationOutput_TieringConfigurationName *smithy.Schema
-
-var UpdateTieringConfigurationOutput_CreationTime *smithy.Schema
-
-var UpdateTieringConfigurationOutput_LastUpdatedTime *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	_AccessPointMetadataMap_key = _AccessPointMetadataMap.AddMember("key", _AccessPointMetadataMapKeyString)
-
-	_AccessPointMetadataMap_value = _AccessPointMetadataMap.AddMember("value", _AccessPointMetadataMapValueString)
-
-	AccessPointStatus_AVAILABLE = AccessPointStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	AccessPointStatus_CREATING = AccessPointStatus.AddMember("CREATING", smithyprelude.Unit)
-
-	AccessPointStatus_DELETING = AccessPointStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	AccessPointStatus_DISASSOCIATED = AccessPointStatus.AddMember("DISASSOCIATED", smithyprelude.Unit)
-
-	AccessPointStatus_DISASSOCIATING = AccessPointStatus.AddMember("DISASSOCIATING", smithyprelude.Unit)
-
-	AccessPointStatus_EXPIRED = AccessPointStatus.AddMember("EXPIRED", smithyprelude.Unit)
-
-	AccessPointStatus_FAILED = AccessPointStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	_BackupOptions_key = _BackupOptions.AddMember("key", _BackupOptionKey)
-
-	_BackupOptions_value = _BackupOptions.AddMember("value", _BackupOptionValue)
-
-	AdvancedBackupSetting_ResourceType = AdvancedBackupSetting.AddMember("ResourceType", _ResourceType)
-
-	AdvancedBackupSetting_BackupOptions = AdvancedBackupSetting.AddMember("BackupOptions", _BackupOptions)
-
-	_AdvancedBackupSettings_member = _AdvancedBackupSettings.AddMember("member", AdvancedBackupSetting)
-
-	ScanFinding_MALWARE = ScanFinding.AddMember("MALWARE", smithyprelude.Unit)
-
-	_ScanFindings_member = _ScanFindings.AddMember("member", ScanFinding)
-
-	AggregatedScanResult_FailedScan = AggregatedScanResult.AddMember("FailedScan", _Boolean)
-
-	AggregatedScanResult_Findings = AggregatedScanResult.AddMember("Findings", _ScanFindings)
-
-	AggregatedScanResult_LastComputed = AggregatedScanResult.AddMember("LastComputed", _timestamp)
-
-	AggregationPeriod_ONE_DAY = AggregationPeriod.AddMember("ONE_DAY", smithyprelude.Unit)
-
-	AggregationPeriod_SEVEN_DAYS = AggregationPeriod.AddMember("SEVEN_DAYS", smithyprelude.Unit)
-
-	AggregationPeriod_FOURTEEN_DAYS = AggregationPeriod.AddMember("FOURTEEN_DAYS", smithyprelude.Unit)
-
-	AlreadyExistsException_Code = AlreadyExistsException.AddMember("Code", _string)
-
-	AlreadyExistsException_Message = AlreadyExistsException.AddMember("Message", _string)
-
-	AlreadyExistsException_CreatorRequestId = AlreadyExistsException.AddMember("CreatorRequestId", _string)
-
-	AlreadyExistsException_Arn = AlreadyExistsException.AddMember("Arn", _string)
-
-	AlreadyExistsException_Type = AlreadyExistsException.AddMember("Type", _string)
-
-	AlreadyExistsException_Context = AlreadyExistsException.AddMember("Context", _string)
-
-	ListAccessPointsMember_AccessPointArn = ListAccessPointsMember.AddMember("AccessPointArn", _AccessPointArn)
-
-	ListAccessPointsMember_AccessPointMetadata = ListAccessPointsMember.AddMember("AccessPointMetadata", _AccessPointMetadataMap)
-
-	ListAccessPointsMember_BackupVaultArn = ListAccessPointsMember.AddMember("BackupVaultArn", _BackupVaultArn)
-
-	ListAccessPointsMember_BackupVaultName = ListAccessPointsMember.AddMember("BackupVaultName", _BackupVaultName)
-
-	ListAccessPointsMember_CreationTime = ListAccessPointsMember.AddMember("CreationTime", smithyprelude.Timestamp)
-
-	ListAccessPointsMember_Name = ListAccessPointsMember.AddMember("Name", _AccessPointName)
-
-	ListAccessPointsMember_RecoveryPointArn = ListAccessPointsMember.AddMember("RecoveryPointArn", _RecoveryPointArn)
-
-	ListAccessPointsMember_ResourceArn = ListAccessPointsMember.AddMember("ResourceArn", _ResourceArn)
-
-	ListAccessPointsMember_ResourceType = ListAccessPointsMember.AddMember("ResourceType", smithyprelude.String)
-
-	ListAccessPointsMember_Status = ListAccessPointsMember.AddMember("Status", AccessPointStatus)
-
-	ListAccessPointsMember_StatusMessage = ListAccessPointsMember.AddMember("StatusMessage", smithyprelude.String)
-
-	_BackupAccessPoints_member = _BackupAccessPoints.AddMember("member", ListAccessPointsMember)
-
-	LifecycleDeleteAfterEvent_DELETE_AFTER_COPY = LifecycleDeleteAfterEvent.AddMember("DELETE_AFTER_COPY", smithyprelude.Unit)
-
-	Lifecycle_MoveToColdStorageAfterDays = Lifecycle.AddMember("MoveToColdStorageAfterDays", _Long)
-
-	Lifecycle_DeleteAfterDays = Lifecycle.AddMember("DeleteAfterDays", _Long)
-
-	Lifecycle_OptInToArchiveForSupportedResources = Lifecycle.AddMember("OptInToArchiveForSupportedResources", _Boolean)
-
-	Lifecycle_DeleteAfterEvent = Lifecycle.AddMember("DeleteAfterEvent", LifecycleDeleteAfterEvent)
-
-	BackupJobState_CREATED = BackupJobState.AddMember("CREATED", smithyprelude.Unit)
-
-	BackupJobState_PENDING = BackupJobState.AddMember("PENDING", smithyprelude.Unit)
-
-	BackupJobState_RUNNING = BackupJobState.AddMember("RUNNING", smithyprelude.Unit)
-
-	BackupJobState_ABORTING = BackupJobState.AddMember("ABORTING", smithyprelude.Unit)
-
-	BackupJobState_ABORTED = BackupJobState.AddMember("ABORTED", smithyprelude.Unit)
-
-	BackupJobState_COMPLETED = BackupJobState.AddMember("COMPLETED", smithyprelude.Unit)
-
-	BackupJobState_FAILED = BackupJobState.AddMember("FAILED", smithyprelude.Unit)
-
-	BackupJobState_EXPIRED = BackupJobState.AddMember("EXPIRED", smithyprelude.Unit)
-
-	BackupJobState_PARTIAL = BackupJobState.AddMember("PARTIAL", smithyprelude.Unit)
-
-	RecoveryPointCreator_BackupPlanId = RecoveryPointCreator.AddMember("BackupPlanId", _string)
-
-	RecoveryPointCreator_BackupPlanArn = RecoveryPointCreator.AddMember("BackupPlanArn", _ARN)
-
-	RecoveryPointCreator_BackupPlanName = RecoveryPointCreator.AddMember("BackupPlanName", _string)
-
-	RecoveryPointCreator_BackupPlanVersion = RecoveryPointCreator.AddMember("BackupPlanVersion", _string)
-
-	RecoveryPointCreator_BackupRuleId = RecoveryPointCreator.AddMember("BackupRuleId", _string)
-
-	RecoveryPointCreator_BackupRuleName = RecoveryPointCreator.AddMember("BackupRuleName", _string)
-
-	RecoveryPointCreator_BackupRuleCron = RecoveryPointCreator.AddMember("BackupRuleCron", _string)
-
-	RecoveryPointCreator_BackupRuleTimezone = RecoveryPointCreator.AddMember("BackupRuleTimezone", _string)
-
-	BackupJob_AccountId = BackupJob.AddMember("AccountId", _AccountId)
-
-	BackupJob_BackupJobId = BackupJob.AddMember("BackupJobId", _string)
-
-	BackupJob_BackupVaultName = BackupJob.AddMember("BackupVaultName", _BackupVaultName)
-
-	BackupJob_BackupVaultArn = BackupJob.AddMember("BackupVaultArn", _ARN)
-
-	BackupJob_VaultType = BackupJob.AddMember("VaultType", _string)
-
-	BackupJob_VaultLockState = BackupJob.AddMember("VaultLockState", _string)
-
-	BackupJob_RecoveryPointArn = BackupJob.AddMember("RecoveryPointArn", _ARN)
-
-	BackupJob_RecoveryPointLifecycle = BackupJob.AddMember("RecoveryPointLifecycle", Lifecycle)
-
-	BackupJob_EncryptionKeyArn = BackupJob.AddMember("EncryptionKeyArn", _ARN)
-
-	BackupJob_IsEncrypted = BackupJob.AddMember("IsEncrypted", _Boolean2)
-
-	BackupJob_ResourceArn = BackupJob.AddMember("ResourceArn", _ARN)
-
-	BackupJob_CreationDate = BackupJob.AddMember("CreationDate", _timestamp)
-
-	BackupJob_CompletionDate = BackupJob.AddMember("CompletionDate", _timestamp)
-
-	BackupJob_State = BackupJob.AddMember("State", BackupJobState)
-
-	BackupJob_StatusMessage = BackupJob.AddMember("StatusMessage", _string)
-
-	BackupJob_PercentDone = BackupJob.AddMember("PercentDone", _string)
-
-	BackupJob_BackupSizeInBytes = BackupJob.AddMember("BackupSizeInBytes", _Long)
-
-	BackupJob_IamRoleArn = BackupJob.AddMember("IamRoleArn", _IAMRoleArn)
-
-	BackupJob_CreatedBy = BackupJob.AddMember("CreatedBy", RecoveryPointCreator)
-
-	BackupJob_ExpectedCompletionDate = BackupJob.AddMember("ExpectedCompletionDate", _timestamp)
-
-	BackupJob_StartBy = BackupJob.AddMember("StartBy", _timestamp)
-
-	BackupJob_ResourceType = BackupJob.AddMember("ResourceType", _ResourceType)
-
-	BackupJob_BytesTransferred = BackupJob.AddMember("BytesTransferred", _Long)
-
-	BackupJob_BackupOptions = BackupJob.AddMember("BackupOptions", _BackupOptions)
-
-	BackupJob_BackupType = BackupJob.AddMember("BackupType", _string)
-
-	BackupJob_ParentJobId = BackupJob.AddMember("ParentJobId", _string)
-
-	BackupJob_IsParent = BackupJob.AddMember("IsParent", _Boolean2)
-
-	BackupJob_ResourceName = BackupJob.AddMember("ResourceName", _string)
-
-	BackupJob_InitiationDate = BackupJob.AddMember("InitiationDate", _timestamp)
-
-	BackupJob_MessageCategory = BackupJob.AddMember("MessageCategory", _string)
-
-	_BackupJobChildJobsInState_key = _BackupJobChildJobsInState.AddMember("key", BackupJobState)
-
-	_BackupJobChildJobsInState_value = _BackupJobChildJobsInState.AddMember("value", _Long)
-
-	_BackupJobsList_member = _BackupJobsList.AddMember("member", BackupJob)
-
-	BackupJobStatus_CREATED = BackupJobStatus.AddMember("CREATED", smithyprelude.Unit)
-
-	BackupJobStatus_PENDING = BackupJobStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	BackupJobStatus_RUNNING = BackupJobStatus.AddMember("RUNNING", smithyprelude.Unit)
-
-	BackupJobStatus_ABORTING = BackupJobStatus.AddMember("ABORTING", smithyprelude.Unit)
-
-	BackupJobStatus_ABORTED = BackupJobStatus.AddMember("ABORTED", smithyprelude.Unit)
-
-	BackupJobStatus_COMPLETED = BackupJobStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	BackupJobStatus_FAILED = BackupJobStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	BackupJobStatus_EXPIRED = BackupJobStatus.AddMember("EXPIRED", smithyprelude.Unit)
-
-	BackupJobStatus_PARTIAL = BackupJobStatus.AddMember("PARTIAL", smithyprelude.Unit)
-
-	BackupJobStatus_AGGREGATE_ALL = BackupJobStatus.AddMember("AGGREGATE_ALL", smithyprelude.Unit)
-
-	BackupJobStatus_ANY = BackupJobStatus.AddMember("ANY", smithyprelude.Unit)
-
-	BackupJobSummary_Region = BackupJobSummary.AddMember("Region", _Region)
-
-	BackupJobSummary_AccountId = BackupJobSummary.AddMember("AccountId", _AccountId)
-
-	BackupJobSummary_State = BackupJobSummary.AddMember("State", BackupJobStatus)
-
-	BackupJobSummary_ResourceType = BackupJobSummary.AddMember("ResourceType", _ResourceType)
-
-	BackupJobSummary_MessageCategory = BackupJobSummary.AddMember("MessageCategory", _MessageCategory)
-
-	BackupJobSummary_Count = BackupJobSummary.AddMember("Count", _integer)
-
-	BackupJobSummary_StartTime = BackupJobSummary.AddMember("StartTime", _timestamp)
-
-	BackupJobSummary_EndTime = BackupJobSummary.AddMember("EndTime", _timestamp)
-
-	_BackupJobSummaryList_member = _BackupJobSummaryList.AddMember("member", BackupJobSummary)
-
-	_Tags_key = _Tags.AddMember("key", _TagKey)
-
-	_Tags_value = _Tags.AddMember("value", _TagValue)
-
-	CopyAction_Lifecycle = CopyAction.AddMember("Lifecycle", Lifecycle)
-
-	CopyAction_DestinationBackupVaultArn = CopyAction.AddMember("DestinationBackupVaultArn", _ARN)
-
-	_CopyActions_member = _CopyActions.AddMember("member", CopyAction)
-
-	_ResourceTypes_member = _ResourceTypes.AddMember("member", _ResourceType)
-
-	IndexAction_ResourceTypes = IndexAction.AddMember("ResourceTypes", _ResourceTypes)
-
-	_IndexActions_member = _IndexActions.AddMember("member", IndexAction)
-
-	MalwareScanner_GUARDDUTY = MalwareScanner.AddMember("GUARDDUTY", smithyprelude.Unit)
-
-	ScanMode_FULL_SCAN = ScanMode.AddMember("FULL_SCAN", smithyprelude.Unit)
-
-	ScanMode_INCREMENTAL_SCAN = ScanMode.AddMember("INCREMENTAL_SCAN", smithyprelude.Unit)
-
-	ScanAction_MalwareScanner = ScanAction.AddMember("MalwareScanner", MalwareScanner)
-
-	ScanAction_ScanMode = ScanAction.AddMember("ScanMode", ScanMode)
-
-	_ScanActions_member = _ScanActions.AddMember("member", ScanAction)
-
-	BackupRule_RuleName = BackupRule.AddMember("RuleName", _BackupRuleName)
-
-	BackupRule_TargetBackupVaultName = BackupRule.AddMember("TargetBackupVaultName", _BackupVaultName)
-
-	BackupRule_TargetLogicallyAirGappedBackupVaultArn = BackupRule.AddMember("TargetLogicallyAirGappedBackupVaultArn", _ARN)
-
-	BackupRule_ScheduleExpression = BackupRule.AddMember("ScheduleExpression", _CronExpression)
-
-	BackupRule_StartWindowMinutes = BackupRule.AddMember("StartWindowMinutes", _WindowMinutes)
-
-	BackupRule_CompletionWindowMinutes = BackupRule.AddMember("CompletionWindowMinutes", _WindowMinutes)
-
-	BackupRule_Lifecycle = BackupRule.AddMember("Lifecycle", Lifecycle)
-
-	BackupRule_RecoveryPointTags = BackupRule.AddMember("RecoveryPointTags", _Tags)
-
-	BackupRule_RuleId = BackupRule.AddMember("RuleId", _string)
-
-	BackupRule_CopyActions = BackupRule.AddMember("CopyActions", _CopyActions)
-
-	BackupRule_EnableContinuousBackup = BackupRule.AddMember("EnableContinuousBackup", _Boolean)
-
-	BackupRule_ScheduleExpressionTimezone = BackupRule.AddMember("ScheduleExpressionTimezone", _Timezone)
-
-	BackupRule_IndexActions = BackupRule.AddMember("IndexActions", _IndexActions)
-
-	BackupRule_ScanActions = BackupRule.AddMember("ScanActions", _ScanActions)
-
-	_BackupRules_member = _BackupRules.AddMember("member", BackupRule)
-
-	ScanSetting_MalwareScanner = ScanSetting.AddMember("MalwareScanner", MalwareScanner)
-
-	ScanSetting_ResourceTypes = ScanSetting.AddMember("ResourceTypes", _ResourceTypes)
-
-	ScanSetting_ScannerRoleArn = ScanSetting.AddMember("ScannerRoleArn", _IAMRoleArn)
-
-	_ScanSettings_member = _ScanSettings.AddMember("member", ScanSetting)
-
-	BackupPlan_BackupPlanName = BackupPlan.AddMember("BackupPlanName", _BackupPlanName)
-
-	BackupPlan_Rules = BackupPlan.AddMember("Rules", _BackupRules)
-
-	BackupPlan_AdvancedBackupSettings = BackupPlan.AddMember("AdvancedBackupSettings", _AdvancedBackupSettings)
-
-	BackupPlan_ScanSettings = BackupPlan.AddMember("ScanSettings", _ScanSettings)
-
-	BackupRuleInput_RuleName = BackupRuleInput.AddMember("RuleName", _BackupRuleName)
-
-	BackupRuleInput_TargetBackupVaultName = BackupRuleInput.AddMember("TargetBackupVaultName", _BackupVaultName)
-
-	BackupRuleInput_TargetLogicallyAirGappedBackupVaultArn = BackupRuleInput.AddMember("TargetLogicallyAirGappedBackupVaultArn", _ARN)
-
-	BackupRuleInput_ScheduleExpression = BackupRuleInput.AddMember("ScheduleExpression", _CronExpression)
-
-	BackupRuleInput_StartWindowMinutes = BackupRuleInput.AddMember("StartWindowMinutes", _WindowMinutes)
-
-	BackupRuleInput_CompletionWindowMinutes = BackupRuleInput.AddMember("CompletionWindowMinutes", _WindowMinutes)
-
-	BackupRuleInput_Lifecycle = BackupRuleInput.AddMember("Lifecycle", Lifecycle)
-
-	BackupRuleInput_RecoveryPointTags = BackupRuleInput.AddMember("RecoveryPointTags", _Tags)
-
-	BackupRuleInput_CopyActions = BackupRuleInput.AddMember("CopyActions", _CopyActions)
-
-	BackupRuleInput_EnableContinuousBackup = BackupRuleInput.AddMember("EnableContinuousBackup", _Boolean)
-
-	BackupRuleInput_ScheduleExpressionTimezone = BackupRuleInput.AddMember("ScheduleExpressionTimezone", _Timezone)
-
-	BackupRuleInput_IndexActions = BackupRuleInput.AddMember("IndexActions", _IndexActions)
-
-	BackupRuleInput_ScanActions = BackupRuleInput.AddMember("ScanActions", _ScanActions)
-
-	_BackupRulesInput_member = _BackupRulesInput.AddMember("member", BackupRuleInput)
-
-	BackupPlanInput_BackupPlanName = BackupPlanInput.AddMember("BackupPlanName", _BackupPlanName)
-
-	BackupPlanInput_Rules = BackupPlanInput.AddMember("Rules", _BackupRulesInput)
-
-	BackupPlanInput_AdvancedBackupSettings = BackupPlanInput.AddMember("AdvancedBackupSettings", _AdvancedBackupSettings)
-
-	BackupPlanInput_ScanSettings = BackupPlanInput.AddMember("ScanSettings", _ScanSettings)
-
-	BackupPlansListMember_BackupPlanArn = BackupPlansListMember.AddMember("BackupPlanArn", _ARN)
-
-	BackupPlansListMember_BackupPlanId = BackupPlansListMember.AddMember("BackupPlanId", _string)
-
-	BackupPlansListMember_CreationDate = BackupPlansListMember.AddMember("CreationDate", _timestamp)
-
-	BackupPlansListMember_DeletionDate = BackupPlansListMember.AddMember("DeletionDate", _timestamp)
-
-	BackupPlansListMember_VersionId = BackupPlansListMember.AddMember("VersionId", _string)
-
-	BackupPlansListMember_BackupPlanName = BackupPlansListMember.AddMember("BackupPlanName", _BackupPlanName)
-
-	BackupPlansListMember_CreatorRequestId = BackupPlansListMember.AddMember("CreatorRequestId", _string)
-
-	BackupPlansListMember_LastExecutionDate = BackupPlansListMember.AddMember("LastExecutionDate", _timestamp)
-
-	BackupPlansListMember_AdvancedBackupSettings = BackupPlansListMember.AddMember("AdvancedBackupSettings", _AdvancedBackupSettings)
-
-	_BackupPlansList_member = _BackupPlansList.AddMember("member", BackupPlansListMember)
-
-	BackupPlanTemplatesListMember_BackupPlanTemplateId = BackupPlanTemplatesListMember.AddMember("BackupPlanTemplateId", _string)
-
-	BackupPlanTemplatesListMember_BackupPlanTemplateName = BackupPlanTemplatesListMember.AddMember("BackupPlanTemplateName", _string)
-
-	_BackupPlanTemplatesList_member = _BackupPlanTemplatesList.AddMember("member", BackupPlanTemplatesListMember)
-
-	_BackupPlanVersionsList_member = _BackupPlanVersionsList.AddMember("member", BackupPlansListMember)
-
-	_ResourceArns_member = _ResourceArns.AddMember("member", _ARN)
-
-	ConditionType_STRINGEQUALS = ConditionType.AddMember("STRINGEQUALS", smithyprelude.Unit)
-
-	Condition_ConditionType = Condition.AddMember("ConditionType", ConditionType)
-
-	Condition_ConditionKey = Condition.AddMember("ConditionKey", _ConditionKey)
-
-	Condition_ConditionValue = Condition.AddMember("ConditionValue", _ConditionValue)
-
-	_ListOfTags_member = _ListOfTags.AddMember("member", Condition)
-
-	ConditionParameter_ConditionKey = ConditionParameter.AddMember("ConditionKey", _ConditionKey)
-
-	ConditionParameter_ConditionValue = ConditionParameter.AddMember("ConditionValue", _ConditionValue)
-
-	_ConditionParameters_member = _ConditionParameters.AddMember("member", ConditionParameter)
-
-	Conditions_StringEquals = Conditions.AddMember("StringEquals", _ConditionParameters)
-
-	Conditions_StringNotEquals = Conditions.AddMember("StringNotEquals", _ConditionParameters)
-
-	Conditions_StringLike = Conditions.AddMember("StringLike", _ConditionParameters)
-
-	Conditions_StringNotLike = Conditions.AddMember("StringNotLike", _ConditionParameters)
-
-	BackupSelection_SelectionName = BackupSelection.AddMember("SelectionName", _BackupSelectionName)
-
-	BackupSelection_IamRoleArn = BackupSelection.AddMember("IamRoleArn", _IAMRoleArn)
-
-	BackupSelection_Resources = BackupSelection.AddMember("Resources", _ResourceArns)
-
-	BackupSelection_ListOfTags = BackupSelection.AddMember("ListOfTags", _ListOfTags)
-
-	BackupSelection_NotResources = BackupSelection.AddMember("NotResources", _ResourceArns)
-
-	BackupSelection_Conditions = BackupSelection.AddMember("Conditions", Conditions)
-
-	BackupSelectionsListMember_SelectionId = BackupSelectionsListMember.AddMember("SelectionId", _string)
-
-	BackupSelectionsListMember_SelectionName = BackupSelectionsListMember.AddMember("SelectionName", _BackupSelectionName)
-
-	BackupSelectionsListMember_BackupPlanId = BackupSelectionsListMember.AddMember("BackupPlanId", _string)
-
-	BackupSelectionsListMember_CreationDate = BackupSelectionsListMember.AddMember("CreationDate", _timestamp)
-
-	BackupSelectionsListMember_CreatorRequestId = BackupSelectionsListMember.AddMember("CreatorRequestId", _string)
-
-	BackupSelectionsListMember_IamRoleArn = BackupSelectionsListMember.AddMember("IamRoleArn", _IAMRoleArn)
-
-	_BackupSelectionsList_member = _BackupSelectionsList.AddMember("member", BackupSelectionsListMember)
-
-	BackupVaultEvent_BACKUP_JOB_STARTED = BackupVaultEvent.AddMember("BACKUP_JOB_STARTED", smithyprelude.Unit)
-
-	BackupVaultEvent_BACKUP_JOB_COMPLETED = BackupVaultEvent.AddMember("BACKUP_JOB_COMPLETED", smithyprelude.Unit)
-
-	BackupVaultEvent_BACKUP_JOB_SUCCESSFUL = BackupVaultEvent.AddMember("BACKUP_JOB_SUCCESSFUL", smithyprelude.Unit)
-
-	BackupVaultEvent_BACKUP_JOB_FAILED = BackupVaultEvent.AddMember("BACKUP_JOB_FAILED", smithyprelude.Unit)
-
-	BackupVaultEvent_BACKUP_JOB_EXPIRED = BackupVaultEvent.AddMember("BACKUP_JOB_EXPIRED", smithyprelude.Unit)
-
-	BackupVaultEvent_RESTORE_JOB_STARTED = BackupVaultEvent.AddMember("RESTORE_JOB_STARTED", smithyprelude.Unit)
-
-	BackupVaultEvent_RESTORE_JOB_COMPLETED = BackupVaultEvent.AddMember("RESTORE_JOB_COMPLETED", smithyprelude.Unit)
-
-	BackupVaultEvent_RESTORE_JOB_SUCCESSFUL = BackupVaultEvent.AddMember("RESTORE_JOB_SUCCESSFUL", smithyprelude.Unit)
-
-	BackupVaultEvent_RESTORE_JOB_FAILED = BackupVaultEvent.AddMember("RESTORE_JOB_FAILED", smithyprelude.Unit)
-
-	BackupVaultEvent_COPY_JOB_STARTED = BackupVaultEvent.AddMember("COPY_JOB_STARTED", smithyprelude.Unit)
-
-	BackupVaultEvent_COPY_JOB_SUCCESSFUL = BackupVaultEvent.AddMember("COPY_JOB_SUCCESSFUL", smithyprelude.Unit)
-
-	BackupVaultEvent_COPY_JOB_FAILED = BackupVaultEvent.AddMember("COPY_JOB_FAILED", smithyprelude.Unit)
-
-	BackupVaultEvent_RECOVERY_POINT_MODIFIED = BackupVaultEvent.AddMember("RECOVERY_POINT_MODIFIED", smithyprelude.Unit)
-
-	BackupVaultEvent_BACKUP_PLAN_CREATED = BackupVaultEvent.AddMember("BACKUP_PLAN_CREATED", smithyprelude.Unit)
-
-	BackupVaultEvent_BACKUP_PLAN_MODIFIED = BackupVaultEvent.AddMember("BACKUP_PLAN_MODIFIED", smithyprelude.Unit)
-
-	BackupVaultEvent_S3_BACKUP_OBJECT_FAILED = BackupVaultEvent.AddMember("S3_BACKUP_OBJECT_FAILED", smithyprelude.Unit)
-
-	BackupVaultEvent_S3_RESTORE_OBJECT_FAILED = BackupVaultEvent.AddMember("S3_RESTORE_OBJECT_FAILED", smithyprelude.Unit)
-
-	BackupVaultEvent_CONTINUOUS_BACKUP_INTERRUPTED = BackupVaultEvent.AddMember("CONTINUOUS_BACKUP_INTERRUPTED", smithyprelude.Unit)
-
-	BackupVaultEvent_RECOVERY_POINT_INDEX_COMPLETED = BackupVaultEvent.AddMember("RECOVERY_POINT_INDEX_COMPLETED", smithyprelude.Unit)
-
-	BackupVaultEvent_RECOVERY_POINT_INDEX_DELETED = BackupVaultEvent.AddMember("RECOVERY_POINT_INDEX_DELETED", smithyprelude.Unit)
-
-	BackupVaultEvent_RECOVERY_POINT_INDEXING_FAILED = BackupVaultEvent.AddMember("RECOVERY_POINT_INDEXING_FAILED", smithyprelude.Unit)
-
-	BackupVaultEvent_EKS_RESTORE_OBJECT_FAILED = BackupVaultEvent.AddMember("EKS_RESTORE_OBJECT_FAILED", smithyprelude.Unit)
-
-	BackupVaultEvent_EKS_RESTORE_OBJECT_SKIPPED = BackupVaultEvent.AddMember("EKS_RESTORE_OBJECT_SKIPPED", smithyprelude.Unit)
-
-	BackupVaultEvent_EKS_BACKUP_OBJECT_FAILED = BackupVaultEvent.AddMember("EKS_BACKUP_OBJECT_FAILED", smithyprelude.Unit)
-
-	BackupVaultEvent_ACCESS_POINT_AVAILABLE = BackupVaultEvent.AddMember("ACCESS_POINT_AVAILABLE", smithyprelude.Unit)
-
-	BackupVaultEvent_ACCESS_POINT_CREATION_FAILED = BackupVaultEvent.AddMember("ACCESS_POINT_CREATION_FAILED", smithyprelude.Unit)
-
-	BackupVaultEvent_ACCESS_POINT_DELETED = BackupVaultEvent.AddMember("ACCESS_POINT_DELETED", smithyprelude.Unit)
-
-	BackupVaultEvent_ACCESS_POINT_DELETION_FAILED = BackupVaultEvent.AddMember("ACCESS_POINT_DELETION_FAILED", smithyprelude.Unit)
-
-	BackupVaultEvent_ACCESS_POINT_EXPIRED = BackupVaultEvent.AddMember("ACCESS_POINT_EXPIRED", smithyprelude.Unit)
-
-	BackupVaultEvent_ACCESS_POINT_DISASSOCIATED = BackupVaultEvent.AddMember("ACCESS_POINT_DISASSOCIATED", smithyprelude.Unit)
-
-	_BackupVaultEvents_member = _BackupVaultEvents.AddMember("member", BackupVaultEvent)
-
-	VaultType_BACKUP_VAULT = VaultType.AddMember("BACKUP_VAULT", smithyprelude.Unit)
-
-	VaultType_LOGICALLY_AIR_GAPPED_BACKUP_VAULT = VaultType.AddMember("LOGICALLY_AIR_GAPPED_BACKUP_VAULT", smithyprelude.Unit)
-
-	VaultType_RESTORE_ACCESS_BACKUP_VAULT = VaultType.AddMember("RESTORE_ACCESS_BACKUP_VAULT", smithyprelude.Unit)
-
-	VaultState_CREATING = VaultState.AddMember("CREATING", smithyprelude.Unit)
-
-	VaultState_AVAILABLE = VaultState.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	VaultState_FAILED = VaultState.AddMember("FAILED", smithyprelude.Unit)
-
-	EncryptionKeyType_AWS_OWNED_KMS_KEY = EncryptionKeyType.AddMember("AWS_OWNED_KMS_KEY", smithyprelude.Unit)
-
-	EncryptionKeyType_CUSTOMER_MANAGED_KMS_KEY = EncryptionKeyType.AddMember("CUSTOMER_MANAGED_KMS_KEY", smithyprelude.Unit)
-
-	BackupVaultListMember_BackupVaultName = BackupVaultListMember.AddMember("BackupVaultName", _BackupVaultName)
-
-	BackupVaultListMember_BackupVaultArn = BackupVaultListMember.AddMember("BackupVaultArn", _ARN)
-
-	BackupVaultListMember_VaultType = BackupVaultListMember.AddMember("VaultType", VaultType)
-
-	BackupVaultListMember_VaultState = BackupVaultListMember.AddMember("VaultState", VaultState)
-
-	BackupVaultListMember_CreationDate = BackupVaultListMember.AddMember("CreationDate", _timestamp)
-
-	BackupVaultListMember_EncryptionKeyArn = BackupVaultListMember.AddMember("EncryptionKeyArn", _ARN)
-
-	BackupVaultListMember_CreatorRequestId = BackupVaultListMember.AddMember("CreatorRequestId", _string)
-
-	BackupVaultListMember_NumberOfRecoveryPoints = BackupVaultListMember.AddMember("NumberOfRecoveryPoints", _Long2)
-
-	BackupVaultListMember_Locked = BackupVaultListMember.AddMember("Locked", _Boolean)
-
-	BackupVaultListMember_MinRetentionDays = BackupVaultListMember.AddMember("MinRetentionDays", _Long)
-
-	BackupVaultListMember_MaxRetentionDays = BackupVaultListMember.AddMember("MaxRetentionDays", _Long)
-
-	BackupVaultListMember_LockDate = BackupVaultListMember.AddMember("LockDate", _timestamp)
-
-	BackupVaultListMember_EncryptionKeyType = BackupVaultListMember.AddMember("EncryptionKeyType", EncryptionKeyType)
-
-	_BackupVaultList_member = _BackupVaultList.AddMember("member", BackupVaultListMember)
-
-	CalculatedLifecycle_MoveToColdStorageAt = CalculatedLifecycle.AddMember("MoveToColdStorageAt", _timestamp)
-
-	CalculatedLifecycle_DeleteAt = CalculatedLifecycle.AddMember("DeleteAt", _timestamp)
-
-	_ComplianceResourceIdList_member = _ComplianceResourceIdList.AddMember("member", _string)
-
-	ConflictException_Code = ConflictException.AddMember("Code", _string)
-
-	ConflictException_Message = ConflictException.AddMember("Message", _string)
-
-	ConflictException_Type = ConflictException.AddMember("Type", _string)
-
-	ConflictException_Context = ConflictException.AddMember("Context", _string)
-
-	ControlInputParameter_ParameterName = ControlInputParameter.AddMember("ParameterName", _ParameterName)
-
-	ControlInputParameter_ParameterValue = ControlInputParameter.AddMember("ParameterValue", _ParameterValue)
-
-	_ControlInputParameters_member = _ControlInputParameters.AddMember("member", ControlInputParameter)
-
-	_ResourceTypeList_member = _ResourceTypeList.AddMember("member", _ARN)
-
-	_stringMap_key = _stringMap.AddMember("key", _string)
-
-	_stringMap_value = _stringMap.AddMember("value", _string)
-
-	ControlScope_ComplianceResourceIds = ControlScope.AddMember("ComplianceResourceIds", _ComplianceResourceIdList)
-
-	ControlScope_ComplianceResourceTypes = ControlScope.AddMember("ComplianceResourceTypes", _ResourceTypeList)
-
-	ControlScope_Tags = ControlScope.AddMember("Tags", _stringMap)
-
-	CopyJobState_CREATED = CopyJobState.AddMember("CREATED", smithyprelude.Unit)
-
-	CopyJobState_RUNNING = CopyJobState.AddMember("RUNNING", smithyprelude.Unit)
-
-	CopyJobState_COMPLETED = CopyJobState.AddMember("COMPLETED", smithyprelude.Unit)
-
-	CopyJobState_FAILED = CopyJobState.AddMember("FAILED", smithyprelude.Unit)
-
-	CopyJobState_PARTIAL = CopyJobState.AddMember("PARTIAL", smithyprelude.Unit)
-
-	_CopyJobChildJobsInState_key = _CopyJobChildJobsInState.AddMember("key", CopyJobState)
-
-	_CopyJobChildJobsInState_value = _CopyJobChildJobsInState.AddMember("value", _Long)
-
-	CopyJob_AccountId = CopyJob.AddMember("AccountId", _AccountId)
-
-	CopyJob_CopyJobId = CopyJob.AddMember("CopyJobId", _string)
-
-	CopyJob_SourceBackupVaultArn = CopyJob.AddMember("SourceBackupVaultArn", _ARN)
-
-	CopyJob_SourceRecoveryPointArn = CopyJob.AddMember("SourceRecoveryPointArn", _ARN)
-
-	CopyJob_DestinationBackupVaultArn = CopyJob.AddMember("DestinationBackupVaultArn", _ARN)
-
-	CopyJob_DestinationVaultType = CopyJob.AddMember("DestinationVaultType", _string)
-
-	CopyJob_DestinationVaultLockState = CopyJob.AddMember("DestinationVaultLockState", _string)
-
-	CopyJob_DestinationRecoveryPointArn = CopyJob.AddMember("DestinationRecoveryPointArn", _ARN)
-
-	CopyJob_DestinationEncryptionKeyArn = CopyJob.AddMember("DestinationEncryptionKeyArn", _ARN)
-
-	CopyJob_DestinationRecoveryPointLifecycle = CopyJob.AddMember("DestinationRecoveryPointLifecycle", Lifecycle)
-
-	CopyJob_ResourceArn = CopyJob.AddMember("ResourceArn", _ARN)
-
-	CopyJob_CreationDate = CopyJob.AddMember("CreationDate", _timestamp)
-
-	CopyJob_CompletionDate = CopyJob.AddMember("CompletionDate", _timestamp)
-
-	CopyJob_State = CopyJob.AddMember("State", CopyJobState)
-
-	CopyJob_StatusMessage = CopyJob.AddMember("StatusMessage", _string)
-
-	CopyJob_BackupSizeInBytes = CopyJob.AddMember("BackupSizeInBytes", _Long)
-
-	CopyJob_IamRoleArn = CopyJob.AddMember("IamRoleArn", _IAMRoleArn)
-
-	CopyJob_CreatedBy = CopyJob.AddMember("CreatedBy", RecoveryPointCreator)
-
-	CopyJob_CreatedByBackupJobId = CopyJob.AddMember("CreatedByBackupJobId", _string)
-
-	CopyJob_ResourceType = CopyJob.AddMember("ResourceType", _ResourceType)
-
-	CopyJob_ParentJobId = CopyJob.AddMember("ParentJobId", _string)
-
-	CopyJob_IsParent = CopyJob.AddMember("IsParent", _Boolean2)
-
-	CopyJob_CompositeMemberIdentifier = CopyJob.AddMember("CompositeMemberIdentifier", _string)
-
-	CopyJob_NumberOfChildJobs = CopyJob.AddMember("NumberOfChildJobs", _Long)
-
-	CopyJob_ChildJobsInState = CopyJob.AddMember("ChildJobsInState", _CopyJobChildJobsInState)
-
-	CopyJob_ResourceName = CopyJob.AddMember("ResourceName", _string)
-
-	CopyJob_MessageCategory = CopyJob.AddMember("MessageCategory", _string)
-
-	_CopyJobsList_member = _CopyJobsList.AddMember("member", CopyJob)
-
-	CopyJobStatus_CREATED = CopyJobStatus.AddMember("CREATED", smithyprelude.Unit)
-
-	CopyJobStatus_RUNNING = CopyJobStatus.AddMember("RUNNING", smithyprelude.Unit)
-
-	CopyJobStatus_ABORTING = CopyJobStatus.AddMember("ABORTING", smithyprelude.Unit)
-
-	CopyJobStatus_ABORTED = CopyJobStatus.AddMember("ABORTED", smithyprelude.Unit)
-
-	CopyJobStatus_COMPLETING = CopyJobStatus.AddMember("COMPLETING", smithyprelude.Unit)
-
-	CopyJobStatus_COMPLETED = CopyJobStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	CopyJobStatus_FAILING = CopyJobStatus.AddMember("FAILING", smithyprelude.Unit)
-
-	CopyJobStatus_FAILED = CopyJobStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	CopyJobStatus_PARTIAL = CopyJobStatus.AddMember("PARTIAL", smithyprelude.Unit)
-
-	CopyJobStatus_AGGREGATE_ALL = CopyJobStatus.AddMember("AGGREGATE_ALL", smithyprelude.Unit)
-
-	CopyJobStatus_ANY = CopyJobStatus.AddMember("ANY", smithyprelude.Unit)
-
-	CopyJobSummary_Region = CopyJobSummary.AddMember("Region", _Region)
-
-	CopyJobSummary_AccountId = CopyJobSummary.AddMember("AccountId", _AccountId)
-
-	CopyJobSummary_State = CopyJobSummary.AddMember("State", CopyJobStatus)
-
-	CopyJobSummary_ResourceType = CopyJobSummary.AddMember("ResourceType", _ResourceType)
-
-	CopyJobSummary_MessageCategory = CopyJobSummary.AddMember("MessageCategory", _MessageCategory)
-
-	CopyJobSummary_Count = CopyJobSummary.AddMember("Count", _integer)
-
-	CopyJobSummary_StartTime = CopyJobSummary.AddMember("StartTime", _timestamp)
-
-	CopyJobSummary_EndTime = CopyJobSummary.AddMember("EndTime", _timestamp)
-
-	_CopyJobSummaryList_member = _CopyJobSummaryList.AddMember("member", CopyJobSummary)
-
-	DateRange_FromDate = DateRange.AddMember("FromDate", _timestamp)
-
-	DateRange_ToDate = DateRange.AddMember("ToDate", _timestamp)
-
-	DependencyFailureException_Code = DependencyFailureException.AddMember("Code", _string)
-
-	DependencyFailureException_Message = DependencyFailureException.AddMember("Message", _string)
-
-	DependencyFailureException_Type = DependencyFailureException.AddMember("Type", _string)
-
-	DependencyFailureException_Context = DependencyFailureException.AddMember("Context", _string)
-
-	_FormatList_member = _FormatList.AddMember("member", _string)
-
-	Framework_FrameworkName = Framework.AddMember("FrameworkName", _FrameworkName)
-
-	Framework_FrameworkArn = Framework.AddMember("FrameworkArn", _ARN)
-
-	Framework_FrameworkDescription = Framework.AddMember("FrameworkDescription", _FrameworkDescription)
-
-	Framework_NumberOfControls = Framework.AddMember("NumberOfControls", _integer)
-
-	Framework_CreationTime = Framework.AddMember("CreationTime", _timestamp)
-
-	Framework_DeploymentStatus = Framework.AddMember("DeploymentStatus", _string)
-
-	FrameworkControl_ControlName = FrameworkControl.AddMember("ControlName", _ControlName)
-
-	FrameworkControl_ControlInputParameters = FrameworkControl.AddMember("ControlInputParameters", _ControlInputParameters)
-
-	FrameworkControl_ControlScope = FrameworkControl.AddMember("ControlScope", ControlScope)
-
-	_FrameworkControls_member = _FrameworkControls.AddMember("member", FrameworkControl)
-
-	_FrameworkList_member = _FrameworkList.AddMember("member", Framework)
-
-	_GlobalSettings_key = _GlobalSettings.AddMember("key", _GlobalSettingsName)
-
-	_GlobalSettings_value = _GlobalSettings.AddMember("value", _GlobalSettingsValue)
-
-	Index_ENABLED = Index.AddMember("ENABLED", smithyprelude.Unit)
-
-	Index_DISABLED = Index.AddMember("DISABLED", smithyprelude.Unit)
-
-	IndexStatus_PENDING = IndexStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	IndexStatus_ACTIVE = IndexStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	IndexStatus_FAILED = IndexStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	IndexStatus_DELETING = IndexStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	IndexedRecoveryPoint_RecoveryPointArn = IndexedRecoveryPoint.AddMember("RecoveryPointArn", _ARN)
-
-	IndexedRecoveryPoint_SourceResourceArn = IndexedRecoveryPoint.AddMember("SourceResourceArn", _ARN)
-
-	IndexedRecoveryPoint_IamRoleArn = IndexedRecoveryPoint.AddMember("IamRoleArn", _ARN)
-
-	IndexedRecoveryPoint_BackupCreationDate = IndexedRecoveryPoint.AddMember("BackupCreationDate", _timestamp)
-
-	IndexedRecoveryPoint_ResourceType = IndexedRecoveryPoint.AddMember("ResourceType", _ResourceType)
-
-	IndexedRecoveryPoint_IndexCreationDate = IndexedRecoveryPoint.AddMember("IndexCreationDate", _timestamp)
-
-	IndexedRecoveryPoint_IndexStatus = IndexedRecoveryPoint.AddMember("IndexStatus", IndexStatus)
-
-	IndexedRecoveryPoint_IndexStatusMessage = IndexedRecoveryPoint.AddMember("IndexStatusMessage", _string)
-
-	IndexedRecoveryPoint_BackupVaultArn = IndexedRecoveryPoint.AddMember("BackupVaultArn", _ARN)
-
-	_IndexedRecoveryPointList_member = _IndexedRecoveryPointList.AddMember("member", IndexedRecoveryPoint)
-
-	InvalidParameterValueException_Code = InvalidParameterValueException.AddMember("Code", _string)
-
-	InvalidParameterValueException_Message = InvalidParameterValueException.AddMember("Message", _string)
-
-	InvalidParameterValueException_Type = InvalidParameterValueException.AddMember("Type", _string)
-
-	InvalidParameterValueException_Context = InvalidParameterValueException.AddMember("Context", _string)
-
-	InvalidRequestException_Code = InvalidRequestException.AddMember("Code", _string)
-
-	InvalidRequestException_Message = InvalidRequestException.AddMember("Message", _string)
-
-	InvalidRequestException_Type = InvalidRequestException.AddMember("Type", _string)
-
-	InvalidRequestException_Context = InvalidRequestException.AddMember("Context", _string)
-
-	InvalidResourceStateException_Code = InvalidResourceStateException.AddMember("Code", _string)
-
-	InvalidResourceStateException_Message = InvalidResourceStateException.AddMember("Message", _string)
-
-	InvalidResourceStateException_Type = InvalidResourceStateException.AddMember("Type", _string)
-
-	InvalidResourceStateException_Context = InvalidResourceStateException.AddMember("Context", _string)
-
-	KeyValue_Key = KeyValue.AddMember("Key", smithyprelude.String)
-
-	KeyValue_Value = KeyValue.AddMember("Value", smithyprelude.String)
-
-	_KeyValueList_member = _KeyValueList.AddMember("member", KeyValue)
-
-	MpaSessionStatus_PENDING = MpaSessionStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	MpaSessionStatus_APPROVED = MpaSessionStatus.AddMember("APPROVED", smithyprelude.Unit)
-
-	MpaSessionStatus_FAILED = MpaSessionStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	LatestMpaApprovalTeamUpdate_MpaSessionArn = LatestMpaApprovalTeamUpdate.AddMember("MpaSessionArn", _ARN)
-
-	LatestMpaApprovalTeamUpdate_Status = LatestMpaApprovalTeamUpdate.AddMember("Status", MpaSessionStatus)
-
-	LatestMpaApprovalTeamUpdate_StatusMessage = LatestMpaApprovalTeamUpdate.AddMember("StatusMessage", _string)
-
-	LatestMpaApprovalTeamUpdate_InitiationDate = LatestMpaApprovalTeamUpdate.AddMember("InitiationDate", _timestamp)
-
-	LatestMpaApprovalTeamUpdate_ExpiryDate = LatestMpaApprovalTeamUpdate.AddMember("ExpiryDate", _timestamp)
-
-	MpaRevokeSessionStatus_PENDING = MpaRevokeSessionStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	MpaRevokeSessionStatus_FAILED = MpaRevokeSessionStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	LatestRevokeRequest_MpaSessionArn = LatestRevokeRequest.AddMember("MpaSessionArn", _string)
-
-	LatestRevokeRequest_Status = LatestRevokeRequest.AddMember("Status", MpaRevokeSessionStatus)
-
-	LatestRevokeRequest_StatusMessage = LatestRevokeRequest.AddMember("StatusMessage", _string)
-
-	LatestRevokeRequest_InitiationDate = LatestRevokeRequest.AddMember("InitiationDate", _timestamp)
-
-	LatestRevokeRequest_ExpiryDate = LatestRevokeRequest.AddMember("ExpiryDate", _timestamp)
-
-	LegalHoldStatus_CREATING = LegalHoldStatus.AddMember("CREATING", smithyprelude.Unit)
-
-	LegalHoldStatus_ACTIVE = LegalHoldStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	LegalHoldStatus_CANCELING = LegalHoldStatus.AddMember("CANCELING", smithyprelude.Unit)
-
-	LegalHoldStatus_CANCELED = LegalHoldStatus.AddMember("CANCELED", smithyprelude.Unit)
-
-	LegalHold_Title = LegalHold.AddMember("Title", _string)
-
-	LegalHold_Status = LegalHold.AddMember("Status", LegalHoldStatus)
-
-	LegalHold_Description = LegalHold.AddMember("Description", _string)
-
-	LegalHold_LegalHoldId = LegalHold.AddMember("LegalHoldId", _string)
-
-	LegalHold_LegalHoldArn = LegalHold.AddMember("LegalHoldArn", _ARN)
-
-	LegalHold_CreationDate = LegalHold.AddMember("CreationDate", _timestamp)
-
-	LegalHold_CancellationDate = LegalHold.AddMember("CancellationDate", _timestamp)
-
-	_LegalHoldsList_member = _LegalHoldsList.AddMember("member", LegalHold)
-
-	LimitExceededException_Code = LimitExceededException.AddMember("Code", _string)
-
-	LimitExceededException_Message = LimitExceededException.AddMember("Message", _string)
-
-	LimitExceededException_Type = LimitExceededException.AddMember("Type", _string)
-
-	LimitExceededException_Context = LimitExceededException.AddMember("Context", _string)
-
-	_Metadata_key = _Metadata.AddMember("key", _MetadataKey)
-
-	_Metadata_value = _Metadata.AddMember("value", _MetadataValue)
-
-	MissingParameterValueException_Code = MissingParameterValueException.AddMember("Code", _string)
-
-	MissingParameterValueException_Message = MissingParameterValueException.AddMember("Message", _string)
-
-	MissingParameterValueException_Type = MissingParameterValueException.AddMember("Type", _string)
-
-	MissingParameterValueException_Context = MissingParameterValueException.AddMember("Context", _string)
-
-	ProtectedResource_ResourceArn = ProtectedResource.AddMember("ResourceArn", _ARN)
-
-	ProtectedResource_ResourceType = ProtectedResource.AddMember("ResourceType", _ResourceType)
-
-	ProtectedResource_LastBackupTime = ProtectedResource.AddMember("LastBackupTime", _timestamp)
-
-	ProtectedResource_ResourceName = ProtectedResource.AddMember("ResourceName", _string)
-
-	ProtectedResource_LastBackupVaultArn = ProtectedResource.AddMember("LastBackupVaultArn", _ARN)
-
-	ProtectedResource_LastRecoveryPointArn = ProtectedResource.AddMember("LastRecoveryPointArn", _ARN)
-
-	ProtectedResourceConditions_StringEquals = ProtectedResourceConditions.AddMember("StringEquals", _KeyValueList)
-
-	ProtectedResourceConditions_StringNotEquals = ProtectedResourceConditions.AddMember("StringNotEquals", _KeyValueList)
-
-	_ProtectedResourcesList_member = _ProtectedResourcesList.AddMember("member", ProtectedResource)
-
-	RecoveryPointStatus_COMPLETED = RecoveryPointStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	RecoveryPointStatus_PARTIAL = RecoveryPointStatus.AddMember("PARTIAL", smithyprelude.Unit)
-
-	RecoveryPointStatus_DELETING = RecoveryPointStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	RecoveryPointStatus_EXPIRED = RecoveryPointStatus.AddMember("EXPIRED", smithyprelude.Unit)
-
-	RecoveryPointStatus_AVAILABLE = RecoveryPointStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	RecoveryPointStatus_STOPPED = RecoveryPointStatus.AddMember("STOPPED", smithyprelude.Unit)
-
-	RecoveryPointStatus_CREATING = RecoveryPointStatus.AddMember("CREATING", smithyprelude.Unit)
-
-	RecoveryPointByBackupVault_RecoveryPointArn = RecoveryPointByBackupVault.AddMember("RecoveryPointArn", _ARN)
-
-	RecoveryPointByBackupVault_BackupVaultName = RecoveryPointByBackupVault.AddMember("BackupVaultName", _BackupVaultName)
-
-	RecoveryPointByBackupVault_BackupVaultArn = RecoveryPointByBackupVault.AddMember("BackupVaultArn", _ARN)
-
-	RecoveryPointByBackupVault_SourceBackupVaultArn = RecoveryPointByBackupVault.AddMember("SourceBackupVaultArn", _ARN)
-
-	RecoveryPointByBackupVault_ResourceArn = RecoveryPointByBackupVault.AddMember("ResourceArn", _ARN)
-
-	RecoveryPointByBackupVault_ResourceType = RecoveryPointByBackupVault.AddMember("ResourceType", _ResourceType)
-
-	RecoveryPointByBackupVault_CreatedBy = RecoveryPointByBackupVault.AddMember("CreatedBy", RecoveryPointCreator)
-
-	RecoveryPointByBackupVault_IamRoleArn = RecoveryPointByBackupVault.AddMember("IamRoleArn", _IAMRoleArn)
-
-	RecoveryPointByBackupVault_Status = RecoveryPointByBackupVault.AddMember("Status", RecoveryPointStatus)
-
-	RecoveryPointByBackupVault_StatusMessage = RecoveryPointByBackupVault.AddMember("StatusMessage", _string)
-
-	RecoveryPointByBackupVault_CreationDate = RecoveryPointByBackupVault.AddMember("CreationDate", _timestamp)
-
-	RecoveryPointByBackupVault_InitiationDate = RecoveryPointByBackupVault.AddMember("InitiationDate", _timestamp)
-
-	RecoveryPointByBackupVault_CompletionDate = RecoveryPointByBackupVault.AddMember("CompletionDate", _timestamp)
-
-	RecoveryPointByBackupVault_BackupSizeInBytes = RecoveryPointByBackupVault.AddMember("BackupSizeInBytes", _Long)
-
-	RecoveryPointByBackupVault_CalculatedLifecycle = RecoveryPointByBackupVault.AddMember("CalculatedLifecycle", CalculatedLifecycle)
-
-	RecoveryPointByBackupVault_Lifecycle = RecoveryPointByBackupVault.AddMember("Lifecycle", Lifecycle)
-
-	RecoveryPointByBackupVault_EncryptionKeyArn = RecoveryPointByBackupVault.AddMember("EncryptionKeyArn", _ARN)
-
-	RecoveryPointByBackupVault_IsEncrypted = RecoveryPointByBackupVault.AddMember("IsEncrypted", _Boolean2)
-
-	RecoveryPointByBackupVault_LastRestoreTime = RecoveryPointByBackupVault.AddMember("LastRestoreTime", _timestamp)
-
-	RecoveryPointByBackupVault_ParentRecoveryPointArn = RecoveryPointByBackupVault.AddMember("ParentRecoveryPointArn", _ARN)
-
-	RecoveryPointByBackupVault_CompositeMemberIdentifier = RecoveryPointByBackupVault.AddMember("CompositeMemberIdentifier", _string)
-
-	RecoveryPointByBackupVault_IsParent = RecoveryPointByBackupVault.AddMember("IsParent", _Boolean2)
-
-	RecoveryPointByBackupVault_ResourceName = RecoveryPointByBackupVault.AddMember("ResourceName", _string)
-
-	RecoveryPointByBackupVault_VaultType = RecoveryPointByBackupVault.AddMember("VaultType", VaultType)
-
-	RecoveryPointByBackupVault_IndexStatus = RecoveryPointByBackupVault.AddMember("IndexStatus", IndexStatus)
-
-	RecoveryPointByBackupVault_IndexStatusMessage = RecoveryPointByBackupVault.AddMember("IndexStatusMessage", _string)
-
-	RecoveryPointByBackupVault_EncryptionKeyType = RecoveryPointByBackupVault.AddMember("EncryptionKeyType", EncryptionKeyType)
-
-	RecoveryPointByBackupVault_AggregatedScanResult = RecoveryPointByBackupVault.AddMember("AggregatedScanResult", AggregatedScanResult)
-
-	_RecoveryPointByBackupVaultList_member = _RecoveryPointByBackupVaultList.AddMember("member", RecoveryPointByBackupVault)
-
-	RecoveryPointByResource_RecoveryPointArn = RecoveryPointByResource.AddMember("RecoveryPointArn", _ARN)
-
-	RecoveryPointByResource_CreationDate = RecoveryPointByResource.AddMember("CreationDate", _timestamp)
-
-	RecoveryPointByResource_Status = RecoveryPointByResource.AddMember("Status", RecoveryPointStatus)
-
-	RecoveryPointByResource_StatusMessage = RecoveryPointByResource.AddMember("StatusMessage", _string)
-
-	RecoveryPointByResource_EncryptionKeyArn = RecoveryPointByResource.AddMember("EncryptionKeyArn", _ARN)
-
-	RecoveryPointByResource_BackupSizeBytes = RecoveryPointByResource.AddMember("BackupSizeBytes", _Long)
-
-	RecoveryPointByResource_BackupVaultName = RecoveryPointByResource.AddMember("BackupVaultName", _BackupVaultName)
-
-	RecoveryPointByResource_IsParent = RecoveryPointByResource.AddMember("IsParent", _Boolean2)
-
-	RecoveryPointByResource_ParentRecoveryPointArn = RecoveryPointByResource.AddMember("ParentRecoveryPointArn", _ARN)
-
-	RecoveryPointByResource_ResourceName = RecoveryPointByResource.AddMember("ResourceName", _string)
-
-	RecoveryPointByResource_VaultType = RecoveryPointByResource.AddMember("VaultType", VaultType)
-
-	RecoveryPointByResource_IndexStatus = RecoveryPointByResource.AddMember("IndexStatus", IndexStatus)
-
-	RecoveryPointByResource_IndexStatusMessage = RecoveryPointByResource.AddMember("IndexStatusMessage", _string)
-
-	RecoveryPointByResource_EncryptionKeyType = RecoveryPointByResource.AddMember("EncryptionKeyType", EncryptionKeyType)
-
-	RecoveryPointByResource_AggregatedScanResult = RecoveryPointByResource.AddMember("AggregatedScanResult", AggregatedScanResult)
-
-	_RecoveryPointByResourceList_member = _RecoveryPointByResourceList.AddMember("member", RecoveryPointByResource)
-
-	RecoveryPointMember_RecoveryPointArn = RecoveryPointMember.AddMember("RecoveryPointArn", _ARN)
-
-	RecoveryPointMember_ResourceArn = RecoveryPointMember.AddMember("ResourceArn", _ARN)
-
-	RecoveryPointMember_ResourceType = RecoveryPointMember.AddMember("ResourceType", _ResourceType)
-
-	RecoveryPointMember_BackupVaultName = RecoveryPointMember.AddMember("BackupVaultName", _BackupVaultName)
-
-	_VaultNames_member = _VaultNames.AddMember("member", _string)
-
-	_ResourceIdentifiers_member = _ResourceIdentifiers.AddMember("member", _string)
-
-	RecoveryPointSelection_VaultNames = RecoveryPointSelection.AddMember("VaultNames", _VaultNames)
-
-	RecoveryPointSelection_ResourceIdentifiers = RecoveryPointSelection.AddMember("ResourceIdentifiers", _ResourceIdentifiers)
-
-	RecoveryPointSelection_DateRange = RecoveryPointSelection.AddMember("DateRange", DateRange)
-
-	_RecoveryPointsList_member = _RecoveryPointsList.AddMember("member", RecoveryPointMember)
-
-	ReportDeliveryChannel_S3BucketName = ReportDeliveryChannel.AddMember("S3BucketName", _string)
-
-	ReportDeliveryChannel_S3KeyPrefix = ReportDeliveryChannel.AddMember("S3KeyPrefix", _string)
-
-	ReportDeliveryChannel_Formats = ReportDeliveryChannel.AddMember("Formats", _FormatList)
-
-	_stringList_member = _stringList.AddMember("member", _string)
-
-	ReportDestination_S3BucketName = ReportDestination.AddMember("S3BucketName", _string)
-
-	ReportDestination_S3Keys = ReportDestination.AddMember("S3Keys", _stringList)
-
-	ReportJob_ReportJobId = ReportJob.AddMember("ReportJobId", _ReportJobId)
-
-	ReportJob_ReportPlanArn = ReportJob.AddMember("ReportPlanArn", _ARN)
-
-	ReportJob_ReportTemplate = ReportJob.AddMember("ReportTemplate", _string)
-
-	ReportJob_CreationTime = ReportJob.AddMember("CreationTime", _timestamp)
-
-	ReportJob_CompletionTime = ReportJob.AddMember("CompletionTime", _timestamp)
-
-	ReportJob_Status = ReportJob.AddMember("Status", _string)
-
-	ReportJob_StatusMessage = ReportJob.AddMember("StatusMessage", _string)
-
-	ReportJob_ReportDestination = ReportJob.AddMember("ReportDestination", ReportDestination)
-
-	_ReportJobList_member = _ReportJobList.AddMember("member", ReportJob)
-
-	ReportSetting_ReportTemplate = ReportSetting.AddMember("ReportTemplate", _string)
-
-	ReportSetting_FrameworkArns = ReportSetting.AddMember("FrameworkArns", _stringList)
-
-	ReportSetting_NumberOfFrameworks = ReportSetting.AddMember("NumberOfFrameworks", _integer)
-
-	ReportSetting_Accounts = ReportSetting.AddMember("Accounts", _stringList)
-
-	ReportSetting_OrganizationUnits = ReportSetting.AddMember("OrganizationUnits", _stringList)
-
-	ReportSetting_Regions = ReportSetting.AddMember("Regions", _stringList)
-
-	ReportPlan_ReportPlanArn = ReportPlan.AddMember("ReportPlanArn", _ARN)
-
-	ReportPlan_ReportPlanName = ReportPlan.AddMember("ReportPlanName", _ReportPlanName)
-
-	ReportPlan_ReportPlanDescription = ReportPlan.AddMember("ReportPlanDescription", _ReportPlanDescription)
-
-	ReportPlan_ReportSetting = ReportPlan.AddMember("ReportSetting", ReportSetting)
-
-	ReportPlan_ReportDeliveryChannel = ReportPlan.AddMember("ReportDeliveryChannel", ReportDeliveryChannel)
-
-	ReportPlan_DeploymentStatus = ReportPlan.AddMember("DeploymentStatus", _string)
-
-	ReportPlan_CreationTime = ReportPlan.AddMember("CreationTime", _timestamp)
-
-	ReportPlan_LastAttemptedExecutionTime = ReportPlan.AddMember("LastAttemptedExecutionTime", _timestamp)
-
-	ReportPlan_LastSuccessfulExecutionTime = ReportPlan.AddMember("LastSuccessfulExecutionTime", _timestamp)
-
-	_ReportPlanList_member = _ReportPlanList.AddMember("member", ReportPlan)
-
-	ResourceNotFoundException_Code = ResourceNotFoundException.AddMember("Code", _string)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _string)
-
-	ResourceNotFoundException_Type = ResourceNotFoundException.AddMember("Type", _string)
-
-	ResourceNotFoundException_Context = ResourceNotFoundException.AddMember("Context", _string)
-
-	ResourceSelection_Resources = ResourceSelection.AddMember("Resources", _ResourceArns)
-
-	ResourceSelection_TieringDownSettingsInDays = ResourceSelection.AddMember("TieringDownSettingsInDays", _TieringDownSettingsInDays)
-
-	ResourceSelection_ResourceType = ResourceSelection.AddMember("ResourceType", _ResourceType)
-
-	_ResourceSelections_member = _ResourceSelections.AddMember("member", ResourceSelection)
-
-	_ResourceTypeManagementPreference_key = _ResourceTypeManagementPreference.AddMember("key", _ResourceType)
-
-	_ResourceTypeManagementPreference_value = _ResourceTypeManagementPreference.AddMember("value", _IsEnabled)
-
-	_ResourceTypeOptInPreference_key = _ResourceTypeOptInPreference.AddMember("key", _ResourceType)
-
-	_ResourceTypeOptInPreference_value = _ResourceTypeOptInPreference.AddMember("value", _IsEnabled)
-
-	RestoreAccessBackupVaultListMember_RestoreAccessBackupVaultArn = RestoreAccessBackupVaultListMember.AddMember("RestoreAccessBackupVaultArn", _ARN)
-
-	RestoreAccessBackupVaultListMember_CreationDate = RestoreAccessBackupVaultListMember.AddMember("CreationDate", _timestamp)
-
-	RestoreAccessBackupVaultListMember_ApprovalDate = RestoreAccessBackupVaultListMember.AddMember("ApprovalDate", _timestamp)
-
-	RestoreAccessBackupVaultListMember_VaultState = RestoreAccessBackupVaultListMember.AddMember("VaultState", VaultState)
-
-	RestoreAccessBackupVaultListMember_LatestRevokeRequest = RestoreAccessBackupVaultListMember.AddMember("LatestRevokeRequest", LatestRevokeRequest)
-
-	_RestoreAccessBackupVaultList_member = _RestoreAccessBackupVaultList.AddMember("member", RestoreAccessBackupVaultListMember)
-
-	RestoreDeletionStatus_DELETING = RestoreDeletionStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	RestoreDeletionStatus_FAILED = RestoreDeletionStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	RestoreDeletionStatus_SUCCESSFUL = RestoreDeletionStatus.AddMember("SUCCESSFUL", smithyprelude.Unit)
-
-	RestoreJobCreator_RestoreTestingPlanArn = RestoreJobCreator.AddMember("RestoreTestingPlanArn", _ARN)
-
-	RestoreJobStatus_PENDING = RestoreJobStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	RestoreJobStatus_RUNNING = RestoreJobStatus.AddMember("RUNNING", smithyprelude.Unit)
-
-	RestoreJobStatus_COMPLETED = RestoreJobStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	RestoreJobStatus_ABORTED = RestoreJobStatus.AddMember("ABORTED", smithyprelude.Unit)
-
-	RestoreJobStatus_FAILED = RestoreJobStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	RestoreValidationStatus_FAILED = RestoreValidationStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	RestoreValidationStatus_SUCCESSFUL = RestoreValidationStatus.AddMember("SUCCESSFUL", smithyprelude.Unit)
-
-	RestoreValidationStatus_TIMED_OUT = RestoreValidationStatus.AddMember("TIMED_OUT", smithyprelude.Unit)
-
-	RestoreValidationStatus_VALIDATING = RestoreValidationStatus.AddMember("VALIDATING", smithyprelude.Unit)
-
-	RestoreJobsListMember_AccountId = RestoreJobsListMember.AddMember("AccountId", _AccountId)
-
-	RestoreJobsListMember_RestoreJobId = RestoreJobsListMember.AddMember("RestoreJobId", _string)
-
-	RestoreJobsListMember_RecoveryPointArn = RestoreJobsListMember.AddMember("RecoveryPointArn", _ARN)
-
-	RestoreJobsListMember_SourceResourceArn = RestoreJobsListMember.AddMember("SourceResourceArn", _ARN)
-
-	RestoreJobsListMember_BackupVaultArn = RestoreJobsListMember.AddMember("BackupVaultArn", _ARN)
-
-	RestoreJobsListMember_CreationDate = RestoreJobsListMember.AddMember("CreationDate", _timestamp)
-
-	RestoreJobsListMember_CompletionDate = RestoreJobsListMember.AddMember("CompletionDate", _timestamp)
-
-	RestoreJobsListMember_Status = RestoreJobsListMember.AddMember("Status", RestoreJobStatus)
-
-	RestoreJobsListMember_StatusMessage = RestoreJobsListMember.AddMember("StatusMessage", _string)
-
-	RestoreJobsListMember_PercentDone = RestoreJobsListMember.AddMember("PercentDone", _string)
-
-	RestoreJobsListMember_BackupSizeInBytes = RestoreJobsListMember.AddMember("BackupSizeInBytes", _Long)
-
-	RestoreJobsListMember_IamRoleArn = RestoreJobsListMember.AddMember("IamRoleArn", _IAMRoleArn)
-
-	RestoreJobsListMember_ExpectedCompletionTimeMinutes = RestoreJobsListMember.AddMember("ExpectedCompletionTimeMinutes", _Long)
-
-	RestoreJobsListMember_CreatedResourceArn = RestoreJobsListMember.AddMember("CreatedResourceArn", _ARN)
-
-	RestoreJobsListMember_ResourceType = RestoreJobsListMember.AddMember("ResourceType", _ResourceType)
-
-	RestoreJobsListMember_RecoveryPointCreationDate = RestoreJobsListMember.AddMember("RecoveryPointCreationDate", _timestamp)
-
-	RestoreJobsListMember_IsParent = RestoreJobsListMember.AddMember("IsParent", _Boolean2)
-
-	RestoreJobsListMember_ParentJobId = RestoreJobsListMember.AddMember("ParentJobId", _string)
-
-	RestoreJobsListMember_CreatedBy = RestoreJobsListMember.AddMember("CreatedBy", RestoreJobCreator)
-
-	RestoreJobsListMember_ValidationStatus = RestoreJobsListMember.AddMember("ValidationStatus", RestoreValidationStatus)
-
-	RestoreJobsListMember_ValidationStatusMessage = RestoreJobsListMember.AddMember("ValidationStatusMessage", _string)
-
-	RestoreJobsListMember_DeletionStatus = RestoreJobsListMember.AddMember("DeletionStatus", RestoreDeletionStatus)
-
-	RestoreJobsListMember_DeletionStatusMessage = RestoreJobsListMember.AddMember("DeletionStatusMessage", _string)
-
-	_RestoreJobsList_member = _RestoreJobsList.AddMember("member", RestoreJobsListMember)
-
-	RestoreJobState_CREATED = RestoreJobState.AddMember("CREATED", smithyprelude.Unit)
-
-	RestoreJobState_PENDING = RestoreJobState.AddMember("PENDING", smithyprelude.Unit)
-
-	RestoreJobState_RUNNING = RestoreJobState.AddMember("RUNNING", smithyprelude.Unit)
-
-	RestoreJobState_ABORTED = RestoreJobState.AddMember("ABORTED", smithyprelude.Unit)
-
-	RestoreJobState_COMPLETED = RestoreJobState.AddMember("COMPLETED", smithyprelude.Unit)
-
-	RestoreJobState_FAILED = RestoreJobState.AddMember("FAILED", smithyprelude.Unit)
-
-	RestoreJobState_AGGREGATE_ALL = RestoreJobState.AddMember("AGGREGATE_ALL", smithyprelude.Unit)
-
-	RestoreJobState_ANY = RestoreJobState.AddMember("ANY", smithyprelude.Unit)
-
-	RestoreJobSummary_Region = RestoreJobSummary.AddMember("Region", _Region)
-
-	RestoreJobSummary_AccountId = RestoreJobSummary.AddMember("AccountId", _AccountId)
-
-	RestoreJobSummary_State = RestoreJobSummary.AddMember("State", RestoreJobState)
-
-	RestoreJobSummary_ResourceType = RestoreJobSummary.AddMember("ResourceType", _ResourceType)
-
-	RestoreJobSummary_Count = RestoreJobSummary.AddMember("Count", _integer)
-
-	RestoreJobSummary_StartTime = RestoreJobSummary.AddMember("StartTime", _timestamp)
-
-	RestoreJobSummary_EndTime = RestoreJobSummary.AddMember("EndTime", _timestamp)
-
-	_RestoreJobSummaryList_member = _RestoreJobSummaryList.AddMember("member", RestoreJobSummary)
-
-	RestoreTestingRecoveryPointSelectionAlgorithm_LATEST_WITHIN_WINDOW = RestoreTestingRecoveryPointSelectionAlgorithm.AddMember("LATEST_WITHIN_WINDOW", smithyprelude.Unit)
-
-	RestoreTestingRecoveryPointSelectionAlgorithm_RANDOM_WITHIN_WINDOW = RestoreTestingRecoveryPointSelectionAlgorithm.AddMember("RANDOM_WITHIN_WINDOW", smithyprelude.Unit)
-
-	RestoreTestingRecoveryPointType_CONTINUOUS = RestoreTestingRecoveryPointType.AddMember("CONTINUOUS", smithyprelude.Unit)
-
-	RestoreTestingRecoveryPointType_SNAPSHOT = RestoreTestingRecoveryPointType.AddMember("SNAPSHOT", smithyprelude.Unit)
-
-	_RestoreTestingRecoveryPointTypeList_member = _RestoreTestingRecoveryPointTypeList.AddMember("member", RestoreTestingRecoveryPointType)
-
-	RestoreTestingRecoveryPointSelection_Algorithm = RestoreTestingRecoveryPointSelection.AddMember("Algorithm", RestoreTestingRecoveryPointSelectionAlgorithm)
-
-	RestoreTestingRecoveryPointSelection_ExcludeVaults = RestoreTestingRecoveryPointSelection.AddMember("ExcludeVaults", _stringList)
-
-	RestoreTestingRecoveryPointSelection_IncludeVaults = RestoreTestingRecoveryPointSelection.AddMember("IncludeVaults", _stringList)
-
-	RestoreTestingRecoveryPointSelection_RecoveryPointTypes = RestoreTestingRecoveryPointSelection.AddMember("RecoveryPointTypes", _RestoreTestingRecoveryPointTypeList)
-
-	RestoreTestingRecoveryPointSelection_SelectionWindowDays = RestoreTestingRecoveryPointSelection.AddMember("SelectionWindowDays", _integer)
-
-	RestoreTestingPlanForCreate_RecoveryPointSelection = RestoreTestingPlanForCreate.AddMember("RecoveryPointSelection", RestoreTestingRecoveryPointSelection)
-
-	RestoreTestingPlanForCreate_RestoreTestingPlanName = RestoreTestingPlanForCreate.AddMember("RestoreTestingPlanName", smithyprelude.String)
-
-	RestoreTestingPlanForCreate_ScheduleExpression = RestoreTestingPlanForCreate.AddMember("ScheduleExpression", smithyprelude.String)
-
-	RestoreTestingPlanForCreate_ScheduleExpressionTimezone = RestoreTestingPlanForCreate.AddMember("ScheduleExpressionTimezone", smithyprelude.String)
-
-	RestoreTestingPlanForCreate_StartWindowHours = RestoreTestingPlanForCreate.AddMember("StartWindowHours", _integer)
-
-	RestoreTestingPlanForGet_CreationTime = RestoreTestingPlanForGet.AddMember("CreationTime", smithyprelude.Timestamp)
-
-	RestoreTestingPlanForGet_CreatorRequestId = RestoreTestingPlanForGet.AddMember("CreatorRequestId", smithyprelude.String)
-
-	RestoreTestingPlanForGet_LastExecutionTime = RestoreTestingPlanForGet.AddMember("LastExecutionTime", smithyprelude.Timestamp)
-
-	RestoreTestingPlanForGet_LastUpdateTime = RestoreTestingPlanForGet.AddMember("LastUpdateTime", smithyprelude.Timestamp)
-
-	RestoreTestingPlanForGet_RecoveryPointSelection = RestoreTestingPlanForGet.AddMember("RecoveryPointSelection", RestoreTestingRecoveryPointSelection)
-
-	RestoreTestingPlanForGet_RestoreTestingPlanArn = RestoreTestingPlanForGet.AddMember("RestoreTestingPlanArn", smithyprelude.String)
-
-	RestoreTestingPlanForGet_RestoreTestingPlanName = RestoreTestingPlanForGet.AddMember("RestoreTestingPlanName", smithyprelude.String)
-
-	RestoreTestingPlanForGet_ScheduleExpression = RestoreTestingPlanForGet.AddMember("ScheduleExpression", smithyprelude.String)
-
-	RestoreTestingPlanForGet_ScheduleExpressionTimezone = RestoreTestingPlanForGet.AddMember("ScheduleExpressionTimezone", smithyprelude.String)
-
-	RestoreTestingPlanForGet_StartWindowHours = RestoreTestingPlanForGet.AddMember("StartWindowHours", _integer)
-
-	RestoreTestingPlanForList_CreationTime = RestoreTestingPlanForList.AddMember("CreationTime", smithyprelude.Timestamp)
-
-	RestoreTestingPlanForList_LastExecutionTime = RestoreTestingPlanForList.AddMember("LastExecutionTime", smithyprelude.Timestamp)
-
-	RestoreTestingPlanForList_LastUpdateTime = RestoreTestingPlanForList.AddMember("LastUpdateTime", smithyprelude.Timestamp)
-
-	RestoreTestingPlanForList_RestoreTestingPlanArn = RestoreTestingPlanForList.AddMember("RestoreTestingPlanArn", smithyprelude.String)
-
-	RestoreTestingPlanForList_RestoreTestingPlanName = RestoreTestingPlanForList.AddMember("RestoreTestingPlanName", smithyprelude.String)
-
-	RestoreTestingPlanForList_ScheduleExpression = RestoreTestingPlanForList.AddMember("ScheduleExpression", smithyprelude.String)
-
-	RestoreTestingPlanForList_ScheduleExpressionTimezone = RestoreTestingPlanForList.AddMember("ScheduleExpressionTimezone", smithyprelude.String)
-
-	RestoreTestingPlanForList_StartWindowHours = RestoreTestingPlanForList.AddMember("StartWindowHours", _integer)
-
-	RestoreTestingPlanForUpdate_RecoveryPointSelection = RestoreTestingPlanForUpdate.AddMember("RecoveryPointSelection", RestoreTestingRecoveryPointSelection)
-
-	RestoreTestingPlanForUpdate_ScheduleExpression = RestoreTestingPlanForUpdate.AddMember("ScheduleExpression", smithyprelude.String)
-
-	RestoreTestingPlanForUpdate_ScheduleExpressionTimezone = RestoreTestingPlanForUpdate.AddMember("ScheduleExpressionTimezone", smithyprelude.String)
-
-	RestoreTestingPlanForUpdate_StartWindowHours = RestoreTestingPlanForUpdate.AddMember("StartWindowHours", _integer)
-
-	_RestoreTestingPlans_member = _RestoreTestingPlans.AddMember("member", RestoreTestingPlanForList)
-
-	_SensitiveStringMap_key = _SensitiveStringMap.AddMember("key", smithyprelude.String)
-
-	_SensitiveStringMap_value = _SensitiveStringMap.AddMember("value", smithyprelude.String)
-
-	RestoreTestingSelectionForCreate_IamRoleArn = RestoreTestingSelectionForCreate.AddMember("IamRoleArn", smithyprelude.String)
-
-	RestoreTestingSelectionForCreate_ProtectedResourceArns = RestoreTestingSelectionForCreate.AddMember("ProtectedResourceArns", _stringList)
-
-	RestoreTestingSelectionForCreate_ProtectedResourceConditions = RestoreTestingSelectionForCreate.AddMember("ProtectedResourceConditions", ProtectedResourceConditions)
-
-	RestoreTestingSelectionForCreate_ProtectedResourceType = RestoreTestingSelectionForCreate.AddMember("ProtectedResourceType", smithyprelude.String)
-
-	RestoreTestingSelectionForCreate_RestoreMetadataOverrides = RestoreTestingSelectionForCreate.AddMember("RestoreMetadataOverrides", _SensitiveStringMap)
-
-	RestoreTestingSelectionForCreate_RestoreTestingSelectionName = RestoreTestingSelectionForCreate.AddMember("RestoreTestingSelectionName", smithyprelude.String)
-
-	RestoreTestingSelectionForCreate_ValidationWindowHours = RestoreTestingSelectionForCreate.AddMember("ValidationWindowHours", _integer)
-
-	RestoreTestingSelectionForGet_CreationTime = RestoreTestingSelectionForGet.AddMember("CreationTime", smithyprelude.Timestamp)
-
-	RestoreTestingSelectionForGet_CreatorRequestId = RestoreTestingSelectionForGet.AddMember("CreatorRequestId", smithyprelude.String)
-
-	RestoreTestingSelectionForGet_IamRoleArn = RestoreTestingSelectionForGet.AddMember("IamRoleArn", smithyprelude.String)
-
-	RestoreTestingSelectionForGet_ProtectedResourceArns = RestoreTestingSelectionForGet.AddMember("ProtectedResourceArns", _stringList)
-
-	RestoreTestingSelectionForGet_ProtectedResourceConditions = RestoreTestingSelectionForGet.AddMember("ProtectedResourceConditions", ProtectedResourceConditions)
-
-	RestoreTestingSelectionForGet_ProtectedResourceType = RestoreTestingSelectionForGet.AddMember("ProtectedResourceType", smithyprelude.String)
-
-	RestoreTestingSelectionForGet_RestoreMetadataOverrides = RestoreTestingSelectionForGet.AddMember("RestoreMetadataOverrides", _SensitiveStringMap)
-
-	RestoreTestingSelectionForGet_RestoreTestingPlanName = RestoreTestingSelectionForGet.AddMember("RestoreTestingPlanName", smithyprelude.String)
-
-	RestoreTestingSelectionForGet_RestoreTestingSelectionName = RestoreTestingSelectionForGet.AddMember("RestoreTestingSelectionName", smithyprelude.String)
-
-	RestoreTestingSelectionForGet_ValidationWindowHours = RestoreTestingSelectionForGet.AddMember("ValidationWindowHours", _integer)
-
-	RestoreTestingSelectionForList_CreationTime = RestoreTestingSelectionForList.AddMember("CreationTime", smithyprelude.Timestamp)
-
-	RestoreTestingSelectionForList_IamRoleArn = RestoreTestingSelectionForList.AddMember("IamRoleArn", smithyprelude.String)
-
-	RestoreTestingSelectionForList_ProtectedResourceType = RestoreTestingSelectionForList.AddMember("ProtectedResourceType", smithyprelude.String)
-
-	RestoreTestingSelectionForList_RestoreTestingPlanName = RestoreTestingSelectionForList.AddMember("RestoreTestingPlanName", smithyprelude.String)
-
-	RestoreTestingSelectionForList_RestoreTestingSelectionName = RestoreTestingSelectionForList.AddMember("RestoreTestingSelectionName", smithyprelude.String)
-
-	RestoreTestingSelectionForList_ValidationWindowHours = RestoreTestingSelectionForList.AddMember("ValidationWindowHours", _integer)
-
-	RestoreTestingSelectionForUpdate_IamRoleArn = RestoreTestingSelectionForUpdate.AddMember("IamRoleArn", smithyprelude.String)
-
-	RestoreTestingSelectionForUpdate_ProtectedResourceArns = RestoreTestingSelectionForUpdate.AddMember("ProtectedResourceArns", _stringList)
-
-	RestoreTestingSelectionForUpdate_ProtectedResourceConditions = RestoreTestingSelectionForUpdate.AddMember("ProtectedResourceConditions", ProtectedResourceConditions)
-
-	RestoreTestingSelectionForUpdate_RestoreMetadataOverrides = RestoreTestingSelectionForUpdate.AddMember("RestoreMetadataOverrides", _SensitiveStringMap)
-
-	RestoreTestingSelectionForUpdate_ValidationWindowHours = RestoreTestingSelectionForUpdate.AddMember("ValidationWindowHours", _integer)
-
-	_RestoreTestingSelections_member = _RestoreTestingSelections.AddMember("member", RestoreTestingSelectionForList)
-
-	RuleExecutionType_CONTINUOUS = RuleExecutionType.AddMember("CONTINUOUS", smithyprelude.Unit)
-
-	RuleExecutionType_SNAPSHOTS = RuleExecutionType.AddMember("SNAPSHOTS", smithyprelude.Unit)
-
-	RuleExecutionType_CONTINUOUS_AND_SNAPSHOTS = RuleExecutionType.AddMember("CONTINUOUS_AND_SNAPSHOTS", smithyprelude.Unit)
-
-	ScanJobCreator_BackupPlanArn = ScanJobCreator.AddMember("BackupPlanArn", smithyprelude.String)
-
-	ScanJobCreator_BackupPlanId = ScanJobCreator.AddMember("BackupPlanId", smithyprelude.String)
-
-	ScanJobCreator_BackupPlanVersion = ScanJobCreator.AddMember("BackupPlanVersion", smithyprelude.String)
-
-	ScanJobCreator_BackupRuleId = ScanJobCreator.AddMember("BackupRuleId", smithyprelude.String)
-
-	ScanResourceType_EBS = ScanResourceType.AddMember("EBS", smithyprelude.Unit)
-
-	ScanResourceType_EC2 = ScanResourceType.AddMember("EC2", smithyprelude.Unit)
-
-	ScanResourceType_S3 = ScanResourceType.AddMember("S3", smithyprelude.Unit)
-
-	ScanResultStatus_NO_THREATS_FOUND = ScanResultStatus.AddMember("NO_THREATS_FOUND", smithyprelude.Unit)
-
-	ScanResultStatus_THREATS_FOUND = ScanResultStatus.AddMember("THREATS_FOUND", smithyprelude.Unit)
-
-	ScanResultStatus_UNKNOWN = ScanResultStatus.AddMember("UNKNOWN", smithyprelude.Unit)
-
-	ScanResultInfo_ScanResultStatus = ScanResultInfo.AddMember("ScanResultStatus", ScanResultStatus)
-
-	ScanState_CANCELED = ScanState.AddMember("CANCELED", smithyprelude.Unit)
-
-	ScanState_COMPLETED = ScanState.AddMember("COMPLETED", smithyprelude.Unit)
-
-	ScanState_COMPLETED_WITH_ISSUES = ScanState.AddMember("COMPLETED_WITH_ISSUES", smithyprelude.Unit)
-
-	ScanState_CREATED = ScanState.AddMember("CREATED", smithyprelude.Unit)
-
-	ScanState_FAILED = ScanState.AddMember("FAILED", smithyprelude.Unit)
-
-	ScanState_RUNNING = ScanState.AddMember("RUNNING", smithyprelude.Unit)
-
-	ScanJob_AccountId = ScanJob.AddMember("AccountId", smithyprelude.String)
-
-	ScanJob_BackupVaultArn = ScanJob.AddMember("BackupVaultArn", smithyprelude.String)
-
-	ScanJob_BackupVaultName = ScanJob.AddMember("BackupVaultName", smithyprelude.String)
-
-	ScanJob_CompletionDate = ScanJob.AddMember("CompletionDate", smithyprelude.Timestamp)
-
-	ScanJob_ContinuousScanEndTime = ScanJob.AddMember("ContinuousScanEndTime", smithyprelude.Timestamp)
-
-	ScanJob_ContinuousScanStartTime = ScanJob.AddMember("ContinuousScanStartTime", smithyprelude.Timestamp)
-
-	ScanJob_CreatedBy = ScanJob.AddMember("CreatedBy", ScanJobCreator)
-
-	ScanJob_CreationDate = ScanJob.AddMember("CreationDate", smithyprelude.Timestamp)
-
-	ScanJob_IamRoleArn = ScanJob.AddMember("IamRoleArn", smithyprelude.String)
-
-	ScanJob_MalwareScanner = ScanJob.AddMember("MalwareScanner", MalwareScanner)
-
-	ScanJob_RecoveryPointArn = ScanJob.AddMember("RecoveryPointArn", smithyprelude.String)
-
-	ScanJob_ResourceArn = ScanJob.AddMember("ResourceArn", smithyprelude.String)
-
-	ScanJob_ResourceName = ScanJob.AddMember("ResourceName", smithyprelude.String)
-
-	ScanJob_ResourceType = ScanJob.AddMember("ResourceType", ScanResourceType)
-
-	ScanJob_ScanBaseRecoveryPointArn = ScanJob.AddMember("ScanBaseRecoveryPointArn", smithyprelude.String)
-
-	ScanJob_ScanId = ScanJob.AddMember("ScanId", smithyprelude.String)
-
-	ScanJob_ScanJobId = ScanJob.AddMember("ScanJobId", smithyprelude.String)
-
-	ScanJob_ScanMode = ScanJob.AddMember("ScanMode", ScanMode)
-
-	ScanJob_ScanResult = ScanJob.AddMember("ScanResult", ScanResultInfo)
-
-	ScanJob_ScannerRoleArn = ScanJob.AddMember("ScannerRoleArn", smithyprelude.String)
-
-	ScanJob_State = ScanJob.AddMember("State", ScanState)
-
-	ScanJob_StatusMessage = ScanJob.AddMember("StatusMessage", smithyprelude.String)
-
-	_ScanJobs_member = _ScanJobs.AddMember("member", ScanJob)
-
-	ScanJobState_COMPLETED = ScanJobState.AddMember("COMPLETED", smithyprelude.Unit)
-
-	ScanJobState_COMPLETED_WITH_ISSUES = ScanJobState.AddMember("COMPLETED_WITH_ISSUES", smithyprelude.Unit)
-
-	ScanJobState_FAILED = ScanJobState.AddMember("FAILED", smithyprelude.Unit)
-
-	ScanJobState_CANCELED = ScanJobState.AddMember("CANCELED", smithyprelude.Unit)
-
-	ScanJobStatus_CREATED = ScanJobStatus.AddMember("CREATED", smithyprelude.Unit)
-
-	ScanJobStatus_COMPLETED = ScanJobStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	ScanJobStatus_COMPLETED_WITH_ISSUES = ScanJobStatus.AddMember("COMPLETED_WITH_ISSUES", smithyprelude.Unit)
-
-	ScanJobStatus_RUNNING = ScanJobStatus.AddMember("RUNNING", smithyprelude.Unit)
-
-	ScanJobStatus_FAILED = ScanJobStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	ScanJobStatus_CANCELED = ScanJobStatus.AddMember("CANCELED", smithyprelude.Unit)
-
-	ScanJobStatus_AGGREGATE_ALL = ScanJobStatus.AddMember("AGGREGATE_ALL", smithyprelude.Unit)
-
-	ScanJobStatus_ANY = ScanJobStatus.AddMember("ANY", smithyprelude.Unit)
-
-	ScanJobSummary_Region = ScanJobSummary.AddMember("Region", _Region)
-
-	ScanJobSummary_AccountId = ScanJobSummary.AddMember("AccountId", _AccountId)
-
-	ScanJobSummary_State = ScanJobSummary.AddMember("State", ScanJobStatus)
-
-	ScanJobSummary_ResourceType = ScanJobSummary.AddMember("ResourceType", _ResourceType)
-
-	ScanJobSummary_Count = ScanJobSummary.AddMember("Count", _integer)
-
-	ScanJobSummary_StartTime = ScanJobSummary.AddMember("StartTime", _timestamp)
-
-	ScanJobSummary_EndTime = ScanJobSummary.AddMember("EndTime", _timestamp)
-
-	ScanJobSummary_MalwareScanner = ScanJobSummary.AddMember("MalwareScanner", MalwareScanner)
-
-	ScanJobSummary_ScanResultStatus = ScanJobSummary.AddMember("ScanResultStatus", ScanResultStatus)
-
-	_ScanJobSummaryList_member = _ScanJobSummaryList.AddMember("member", ScanJobSummary)
-
-	ScanResult_MalwareScanner = ScanResult.AddMember("MalwareScanner", MalwareScanner)
-
-	ScanResult_ScanJobState = ScanResult.AddMember("ScanJobState", ScanJobState)
-
-	ScanResult_LastScanTimestamp = ScanResult.AddMember("LastScanTimestamp", _timestamp)
-
-	ScanResult_Findings = ScanResult.AddMember("Findings", _ScanFindings)
-
-	_ScanResults_member = _ScanResults.AddMember("member", ScanResult)
-
-	ScheduledPlanExecutionMember_ExecutionTime = ScheduledPlanExecutionMember.AddMember("ExecutionTime", _timestamp)
-
-	ScheduledPlanExecutionMember_RuleId = ScheduledPlanExecutionMember.AddMember("RuleId", _string)
-
-	ScheduledPlanExecutionMember_RuleExecutionType = ScheduledPlanExecutionMember.AddMember("RuleExecutionType", RuleExecutionType)
-
-	_ScheduledRunsPreview_member = _ScheduledRunsPreview.AddMember("member", ScheduledPlanExecutionMember)
-
-	ServiceUnavailableException_Code = ServiceUnavailableException.AddMember("Code", _string)
-
-	ServiceUnavailableException_Message = ServiceUnavailableException.AddMember("Message", _string)
-
-	ServiceUnavailableException_Type = ServiceUnavailableException.AddMember("Type", _string)
-
-	ServiceUnavailableException_Context = ServiceUnavailableException.AddMember("Context", _string)
-
-	StorageClass_WARM = StorageClass.AddMember("WARM", smithyprelude.Unit)
-
-	StorageClass_COLD = StorageClass.AddMember("COLD", smithyprelude.Unit)
-
-	StorageClass_DELETED = StorageClass.AddMember("DELETED", smithyprelude.Unit)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _string)
-
-	_TagMap_key = _TagMap.AddMember("key", _TagMapKeyString)
-
-	_TagMap_value = _TagMap.AddMember("value", _TagMapValueString)
-
-	TieringConfiguration_TieringConfigurationName = TieringConfiguration.AddMember("TieringConfigurationName", _TieringConfigurationName)
-
-	TieringConfiguration_TieringConfigurationArn = TieringConfiguration.AddMember("TieringConfigurationArn", _ARN)
-
-	TieringConfiguration_BackupVaultName = TieringConfiguration.AddMember("BackupVaultName", _BackupVaultNameOrWildcard)
-
-	TieringConfiguration_ResourceSelection = TieringConfiguration.AddMember("ResourceSelection", _ResourceSelections)
-
-	TieringConfiguration_CreatorRequestId = TieringConfiguration.AddMember("CreatorRequestId", _CreatorRequestId)
-
-	TieringConfiguration_CreationTime = TieringConfiguration.AddMember("CreationTime", _timestamp)
-
-	TieringConfiguration_LastUpdatedTime = TieringConfiguration.AddMember("LastUpdatedTime", _timestamp)
-
-	TieringConfigurationInputForCreate_TieringConfigurationName = TieringConfigurationInputForCreate.AddMember("TieringConfigurationName", _TieringConfigurationName)
-
-	TieringConfigurationInputForCreate_BackupVaultName = TieringConfigurationInputForCreate.AddMember("BackupVaultName", _BackupVaultNameOrWildcard)
-
-	TieringConfigurationInputForCreate_ResourceSelection = TieringConfigurationInputForCreate.AddMember("ResourceSelection", _ResourceSelections)
-
-	TieringConfigurationInputForUpdate_ResourceSelection = TieringConfigurationInputForUpdate.AddMember("ResourceSelection", _ResourceSelections)
-
-	TieringConfigurationInputForUpdate_BackupVaultName = TieringConfigurationInputForUpdate.AddMember("BackupVaultName", _BackupVaultNameOrWildcard)
-
-	TieringConfigurationsListMember_TieringConfigurationArn = TieringConfigurationsListMember.AddMember("TieringConfigurationArn", _ARN)
-
-	TieringConfigurationsListMember_TieringConfigurationName = TieringConfigurationsListMember.AddMember("TieringConfigurationName", _TieringConfigurationName)
-
-	TieringConfigurationsListMember_BackupVaultName = TieringConfigurationsListMember.AddMember("BackupVaultName", _BackupVaultNameOrWildcard)
-
-	TieringConfigurationsListMember_CreationTime = TieringConfigurationsListMember.AddMember("CreationTime", _timestamp)
-
-	TieringConfigurationsListMember_LastUpdatedTime = TieringConfigurationsListMember.AddMember("LastUpdatedTime", _timestamp)
-
-	_TieringConfigurationsList_member = _TieringConfigurationsList.AddMember("member", TieringConfigurationsListMember)
-
-	AssociateBackupVaultMpaApprovalTeamInput_BackupVaultName = AssociateBackupVaultMpaApprovalTeamInput.AddMember("BackupVaultName", _BackupVaultName, &smithytraits.HTTPLabel{})
-
-	AssociateBackupVaultMpaApprovalTeamInput_MpaApprovalTeamArn = AssociateBackupVaultMpaApprovalTeamInput.AddMember("MpaApprovalTeamArn", _ARN)
-
-	AssociateBackupVaultMpaApprovalTeamInput_RequesterComment = AssociateBackupVaultMpaApprovalTeamInput.AddMember("RequesterComment", _RequesterComment)
-
-	CancelLegalHoldInput_LegalHoldId = CancelLegalHoldInput.AddMember("LegalHoldId", _string, &smithytraits.HTTPLabel{})
-
-	CancelLegalHoldInput_CancelDescription = CancelLegalHoldInput.AddMember("CancelDescription", _string, &smithytraits.HTTPQuery{Name: "cancelDescription"})
-
-	CancelLegalHoldInput_RetainRecordInDays = CancelLegalHoldInput.AddMember("RetainRecordInDays", _Long, &smithytraits.HTTPQuery{Name: "retainRecordInDays"})
-
-	CreateBackupAccessPointRequest_AccessPointMetadata = CreateBackupAccessPointRequest.AddMember("AccessPointMetadata", _AccessPointMetadataMap)
-
-	CreateBackupAccessPointRequest_AccessPointPolicy = CreateBackupAccessPointRequest.AddMember("AccessPointPolicy", _AccessPointPolicy)
-
-	CreateBackupAccessPointRequest_Name = CreateBackupAccessPointRequest.AddMember("Name", _AccessPointName)
-
-	CreateBackupAccessPointRequest_RecoveryPointArn = CreateBackupAccessPointRequest.AddMember("RecoveryPointArn", _RecoveryPointArn)
-
-	CreateBackupAccessPointRequest_Tags = CreateBackupAccessPointRequest.AddMember("Tags", _TagMap)
-
-	CreateBackupAccessPointResponse_AccessPointArn = CreateBackupAccessPointResponse.AddMember("AccessPointArn", _AccessPointArn)
-
-	CreateBackupAccessPointResponse_Status = CreateBackupAccessPointResponse.AddMember("Status", AccessPointStatus)
-
-	CreateBackupPlanInput_BackupPlan = CreateBackupPlanInput.AddMember("BackupPlan", BackupPlanInput)
-
-	CreateBackupPlanInput_BackupPlanTags = CreateBackupPlanInput.AddMember("BackupPlanTags", _Tags)
-
-	CreateBackupPlanInput_CreatorRequestId = CreateBackupPlanInput.AddMember("CreatorRequestId", _string)
-
-	CreateBackupPlanOutput_BackupPlanId = CreateBackupPlanOutput.AddMember("BackupPlanId", _string)
-
-	CreateBackupPlanOutput_BackupPlanArn = CreateBackupPlanOutput.AddMember("BackupPlanArn", _ARN)
-
-	CreateBackupPlanOutput_CreationDate = CreateBackupPlanOutput.AddMember("CreationDate", _timestamp)
-
-	CreateBackupPlanOutput_VersionId = CreateBackupPlanOutput.AddMember("VersionId", _string)
-
-	CreateBackupPlanOutput_AdvancedBackupSettings = CreateBackupPlanOutput.AddMember("AdvancedBackupSettings", _AdvancedBackupSettings)
-
-	CreateBackupSelectionInput_BackupPlanId = CreateBackupSelectionInput.AddMember("BackupPlanId", _string, &smithytraits.HTTPLabel{})
-
-	CreateBackupSelectionInput_BackupSelection = CreateBackupSelectionInput.AddMember("BackupSelection", BackupSelection)
-
-	CreateBackupSelectionInput_CreatorRequestId = CreateBackupSelectionInput.AddMember("CreatorRequestId", _string)
-
-	CreateBackupSelectionOutput_SelectionId = CreateBackupSelectionOutput.AddMember("SelectionId", _string)
-
-	CreateBackupSelectionOutput_BackupPlanId = CreateBackupSelectionOutput.AddMember("BackupPlanId", _string)
-
-	CreateBackupSelectionOutput_CreationDate = CreateBackupSelectionOutput.AddMember("CreationDate", _timestamp)
-
-	CreateBackupVaultInput_BackupVaultName = CreateBackupVaultInput.AddMember("BackupVaultName", _BackupVaultName, &smithytraits.HTTPLabel{})
-
-	CreateBackupVaultInput_BackupVaultTags = CreateBackupVaultInput.AddMember("BackupVaultTags", _Tags)
-
-	CreateBackupVaultInput_EncryptionKeyArn = CreateBackupVaultInput.AddMember("EncryptionKeyArn", _ARN)
-
-	CreateBackupVaultInput_CreatorRequestId = CreateBackupVaultInput.AddMember("CreatorRequestId", _string)
-
-	CreateBackupVaultOutput_BackupVaultName = CreateBackupVaultOutput.AddMember("BackupVaultName", _BackupVaultName)
-
-	CreateBackupVaultOutput_BackupVaultArn = CreateBackupVaultOutput.AddMember("BackupVaultArn", _ARN)
-
-	CreateBackupVaultOutput_CreationDate = CreateBackupVaultOutput.AddMember("CreationDate", _timestamp)
-
-	CreateFrameworkInput_FrameworkName = CreateFrameworkInput.AddMember("FrameworkName", _FrameworkName)
-
-	CreateFrameworkInput_FrameworkDescription = CreateFrameworkInput.AddMember("FrameworkDescription", _FrameworkDescription)
-
-	CreateFrameworkInput_FrameworkControls = CreateFrameworkInput.AddMember("FrameworkControls", _FrameworkControls)
-
-	CreateFrameworkInput_IdempotencyToken = CreateFrameworkInput.AddMember("IdempotencyToken", _string)
-
-	CreateFrameworkInput_FrameworkTags = CreateFrameworkInput.AddMember("FrameworkTags", _stringMap)
-
-	CreateFrameworkOutput_FrameworkName = CreateFrameworkOutput.AddMember("FrameworkName", _FrameworkName)
-
-	CreateFrameworkOutput_FrameworkArn = CreateFrameworkOutput.AddMember("FrameworkArn", _ARN)
-
-	CreateLegalHoldInput_Title = CreateLegalHoldInput.AddMember("Title", _string)
-
-	CreateLegalHoldInput_Description = CreateLegalHoldInput.AddMember("Description", _string)
-
-	CreateLegalHoldInput_IdempotencyToken = CreateLegalHoldInput.AddMember("IdempotencyToken", _string)
-
-	CreateLegalHoldInput_RecoveryPointSelection = CreateLegalHoldInput.AddMember("RecoveryPointSelection", RecoveryPointSelection)
-
-	CreateLegalHoldInput_Tags = CreateLegalHoldInput.AddMember("Tags", _Tags)
-
-	CreateLegalHoldOutput_Title = CreateLegalHoldOutput.AddMember("Title", _string)
-
-	CreateLegalHoldOutput_Status = CreateLegalHoldOutput.AddMember("Status", LegalHoldStatus)
-
-	CreateLegalHoldOutput_Description = CreateLegalHoldOutput.AddMember("Description", _string)
-
-	CreateLegalHoldOutput_LegalHoldId = CreateLegalHoldOutput.AddMember("LegalHoldId", _string)
-
-	CreateLegalHoldOutput_LegalHoldArn = CreateLegalHoldOutput.AddMember("LegalHoldArn", _ARN)
-
-	CreateLegalHoldOutput_CreationDate = CreateLegalHoldOutput.AddMember("CreationDate", _timestamp)
-
-	CreateLegalHoldOutput_RecoveryPointSelection = CreateLegalHoldOutput.AddMember("RecoveryPointSelection", RecoveryPointSelection)
-
-	CreateLogicallyAirGappedBackupVaultInput_BackupVaultName = CreateLogicallyAirGappedBackupVaultInput.AddMember("BackupVaultName", _BackupVaultName, &smithytraits.HTTPLabel{})
-
-	CreateLogicallyAirGappedBackupVaultInput_BackupVaultTags = CreateLogicallyAirGappedBackupVaultInput.AddMember("BackupVaultTags", _Tags)
-
-	CreateLogicallyAirGappedBackupVaultInput_CreatorRequestId = CreateLogicallyAirGappedBackupVaultInput.AddMember("CreatorRequestId", _string)
-
-	CreateLogicallyAirGappedBackupVaultInput_MinRetentionDays = CreateLogicallyAirGappedBackupVaultInput.AddMember("MinRetentionDays", _Long)
-
-	CreateLogicallyAirGappedBackupVaultInput_MaxRetentionDays = CreateLogicallyAirGappedBackupVaultInput.AddMember("MaxRetentionDays", _Long)
-
-	CreateLogicallyAirGappedBackupVaultInput_EncryptionKeyArn = CreateLogicallyAirGappedBackupVaultInput.AddMember("EncryptionKeyArn", _ARN)
-
-	CreateLogicallyAirGappedBackupVaultOutput_BackupVaultName = CreateLogicallyAirGappedBackupVaultOutput.AddMember("BackupVaultName", _BackupVaultName)
-
-	CreateLogicallyAirGappedBackupVaultOutput_BackupVaultArn = CreateLogicallyAirGappedBackupVaultOutput.AddMember("BackupVaultArn", _ARN)
-
-	CreateLogicallyAirGappedBackupVaultOutput_CreationDate = CreateLogicallyAirGappedBackupVaultOutput.AddMember("CreationDate", _timestamp)
-
-	CreateLogicallyAirGappedBackupVaultOutput_VaultState = CreateLogicallyAirGappedBackupVaultOutput.AddMember("VaultState", VaultState)
-
-	CreateReportPlanInput_ReportPlanName = CreateReportPlanInput.AddMember("ReportPlanName", _ReportPlanName)
-
-	CreateReportPlanInput_ReportPlanDescription = CreateReportPlanInput.AddMember("ReportPlanDescription", _ReportPlanDescription)
-
-	CreateReportPlanInput_ReportDeliveryChannel = CreateReportPlanInput.AddMember("ReportDeliveryChannel", ReportDeliveryChannel)
-
-	CreateReportPlanInput_ReportSetting = CreateReportPlanInput.AddMember("ReportSetting", ReportSetting)
-
-	CreateReportPlanInput_ReportPlanTags = CreateReportPlanInput.AddMember("ReportPlanTags", _stringMap)
-
-	CreateReportPlanInput_IdempotencyToken = CreateReportPlanInput.AddMember("IdempotencyToken", _string)
-
-	CreateReportPlanOutput_ReportPlanName = CreateReportPlanOutput.AddMember("ReportPlanName", _ReportPlanName)
-
-	CreateReportPlanOutput_ReportPlanArn = CreateReportPlanOutput.AddMember("ReportPlanArn", _ARN)
-
-	CreateReportPlanOutput_CreationTime = CreateReportPlanOutput.AddMember("CreationTime", _timestamp)
-
-	CreateRestoreAccessBackupVaultInput_SourceBackupVaultArn = CreateRestoreAccessBackupVaultInput.AddMember("SourceBackupVaultArn", _ARN)
-
-	CreateRestoreAccessBackupVaultInput_BackupVaultName = CreateRestoreAccessBackupVaultInput.AddMember("BackupVaultName", _BackupVaultName)
-
-	CreateRestoreAccessBackupVaultInput_BackupVaultTags = CreateRestoreAccessBackupVaultInput.AddMember("BackupVaultTags", _Tags)
-
-	CreateRestoreAccessBackupVaultInput_CreatorRequestId = CreateRestoreAccessBackupVaultInput.AddMember("CreatorRequestId", _string)
-
-	CreateRestoreAccessBackupVaultInput_RequesterComment = CreateRestoreAccessBackupVaultInput.AddMember("RequesterComment", _RequesterComment)
-
-	CreateRestoreAccessBackupVaultOutput_RestoreAccessBackupVaultArn = CreateRestoreAccessBackupVaultOutput.AddMember("RestoreAccessBackupVaultArn", _ARN)
-
-	CreateRestoreAccessBackupVaultOutput_VaultState = CreateRestoreAccessBackupVaultOutput.AddMember("VaultState", VaultState)
-
-	CreateRestoreAccessBackupVaultOutput_RestoreAccessBackupVaultName = CreateRestoreAccessBackupVaultOutput.AddMember("RestoreAccessBackupVaultName", _BackupVaultName)
-
-	CreateRestoreAccessBackupVaultOutput_CreationDate = CreateRestoreAccessBackupVaultOutput.AddMember("CreationDate", _timestamp)
-
-	CreateRestoreTestingPlanInput_CreatorRequestId = CreateRestoreTestingPlanInput.AddMember("CreatorRequestId", smithyprelude.String)
-
-	CreateRestoreTestingPlanInput_RestoreTestingPlan = CreateRestoreTestingPlanInput.AddMember("RestoreTestingPlan", RestoreTestingPlanForCreate)
-
-	CreateRestoreTestingPlanInput_Tags = CreateRestoreTestingPlanInput.AddMember("Tags", _SensitiveStringMap)
-
-	CreateRestoreTestingPlanOutput_CreationTime = CreateRestoreTestingPlanOutput.AddMember("CreationTime", smithyprelude.Timestamp)
-
-	CreateRestoreTestingPlanOutput_RestoreTestingPlanArn = CreateRestoreTestingPlanOutput.AddMember("RestoreTestingPlanArn", smithyprelude.String)
-
-	CreateRestoreTestingPlanOutput_RestoreTestingPlanName = CreateRestoreTestingPlanOutput.AddMember("RestoreTestingPlanName", smithyprelude.String)
-
-	CreateRestoreTestingSelectionInput_CreatorRequestId = CreateRestoreTestingSelectionInput.AddMember("CreatorRequestId", smithyprelude.String)
-
-	CreateRestoreTestingSelectionInput_RestoreTestingPlanName = CreateRestoreTestingSelectionInput.AddMember("RestoreTestingPlanName", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	CreateRestoreTestingSelectionInput_RestoreTestingSelection = CreateRestoreTestingSelectionInput.AddMember("RestoreTestingSelection", RestoreTestingSelectionForCreate)
-
-	CreateRestoreTestingSelectionOutput_CreationTime = CreateRestoreTestingSelectionOutput.AddMember("CreationTime", smithyprelude.Timestamp)
-
-	CreateRestoreTestingSelectionOutput_RestoreTestingPlanArn = CreateRestoreTestingSelectionOutput.AddMember("RestoreTestingPlanArn", smithyprelude.String)
-
-	CreateRestoreTestingSelectionOutput_RestoreTestingPlanName = CreateRestoreTestingSelectionOutput.AddMember("RestoreTestingPlanName", smithyprelude.String)
-
-	CreateRestoreTestingSelectionOutput_RestoreTestingSelectionName = CreateRestoreTestingSelectionOutput.AddMember("RestoreTestingSelectionName", smithyprelude.String)
-
-	CreateTieringConfigurationInput_TieringConfiguration = CreateTieringConfigurationInput.AddMember("TieringConfiguration", TieringConfigurationInputForCreate)
-
-	CreateTieringConfigurationInput_TieringConfigurationTags = CreateTieringConfigurationInput.AddMember("TieringConfigurationTags", _Tags)
-
-	CreateTieringConfigurationInput_CreatorRequestId = CreateTieringConfigurationInput.AddMember("CreatorRequestId", _CreatorRequestId)
-
-	CreateTieringConfigurationOutput_TieringConfigurationArn = CreateTieringConfigurationOutput.AddMember("TieringConfigurationArn", _ARN)
-
-	CreateTieringConfigurationOutput_TieringConfigurationName = CreateTieringConfigurationOutput.AddMember("TieringConfigurationName", _string)
-
-	CreateTieringConfigurationOutput_CreationTime = CreateTieringConfigurationOutput.AddMember("CreationTime", _timestamp)
-
-	DeleteBackupAccessPointInput_AccessPointArn = DeleteBackupAccessPointInput.AddMember("AccessPointArn", _AccessPointArn, &smithytraits.HTTPLabel{})
-
-	DeleteBackupPlanInput_BackupPlanId = DeleteBackupPlanInput.AddMember("BackupPlanId", _string, &smithytraits.HTTPLabel{})
-
-	DeleteBackupPlanOutput_BackupPlanId = DeleteBackupPlanOutput.AddMember("BackupPlanId", _string)
-
-	DeleteBackupPlanOutput_BackupPlanArn = DeleteBackupPlanOutput.AddMember("BackupPlanArn", _ARN)
-
-	DeleteBackupPlanOutput_DeletionDate = DeleteBackupPlanOutput.AddMember("DeletionDate", _timestamp)
-
-	DeleteBackupPlanOutput_VersionId = DeleteBackupPlanOutput.AddMember("VersionId", _string)
-
-	DeleteBackupSelectionInput_BackupPlanId = DeleteBackupSelectionInput.AddMember("BackupPlanId", _string, &smithytraits.HTTPLabel{})
-
-	DeleteBackupSelectionInput_SelectionId = DeleteBackupSelectionInput.AddMember("SelectionId", _string, &smithytraits.HTTPLabel{})
-
-	DeleteBackupVaultAccessPolicyInput_BackupVaultName = DeleteBackupVaultAccessPolicyInput.AddMember("BackupVaultName", _BackupVaultName, &smithytraits.HTTPLabel{})
-
-	DeleteBackupVaultInput_BackupVaultName = DeleteBackupVaultInput.AddMember("BackupVaultName", _string, &smithytraits.HTTPLabel{})
-
-	DeleteBackupVaultLockConfigurationInput_BackupVaultName = DeleteBackupVaultLockConfigurationInput.AddMember("BackupVaultName", _BackupVaultName, &smithytraits.HTTPLabel{})
-
-	DeleteBackupVaultNotificationsInput_BackupVaultName = DeleteBackupVaultNotificationsInput.AddMember("BackupVaultName", _BackupVaultName, &smithytraits.HTTPLabel{})
-
-	DeleteFrameworkInput_FrameworkName = DeleteFrameworkInput.AddMember("FrameworkName", _FrameworkName, &smithytraits.HTTPLabel{})
-
-	DeleteRecoveryPointInput_BackupVaultName = DeleteRecoveryPointInput.AddMember("BackupVaultName", _BackupVaultName, &smithytraits.HTTPLabel{})
-
-	DeleteRecoveryPointInput_RecoveryPointArn = DeleteRecoveryPointInput.AddMember("RecoveryPointArn", _ARN, &smithytraits.HTTPLabel{})
-
-	DeleteReportPlanInput_ReportPlanName = DeleteReportPlanInput.AddMember("ReportPlanName", _ReportPlanName, &smithytraits.HTTPLabel{})
-
-	DeleteRestoreTestingPlanInput_RestoreTestingPlanName = DeleteRestoreTestingPlanInput.AddMember("RestoreTestingPlanName", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	DeleteRestoreTestingSelectionInput_RestoreTestingPlanName = DeleteRestoreTestingSelectionInput.AddMember("RestoreTestingPlanName", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	DeleteRestoreTestingSelectionInput_RestoreTestingSelectionName = DeleteRestoreTestingSelectionInput.AddMember("RestoreTestingSelectionName", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	DeleteTieringConfigurationInput_TieringConfigurationName = DeleteTieringConfigurationInput.AddMember("TieringConfigurationName", _TieringConfigurationName, &smithytraits.HTTPLabel{})
-
-	DescribeBackupAccessPointInput_AccessPointArn = DescribeBackupAccessPointInput.AddMember("AccessPointArn", _AccessPointArn, &smithytraits.HTTPLabel{})
-
-	DescribeBackupAccessPointResponse_AccessPointArn = DescribeBackupAccessPointResponse.AddMember("AccessPointArn", _AccessPointArn)
-
-	DescribeBackupAccessPointResponse_AccessPointMetadata = DescribeBackupAccessPointResponse.AddMember("AccessPointMetadata", _AccessPointMetadataMap)
-
-	DescribeBackupAccessPointResponse_BackupVaultArn = DescribeBackupAccessPointResponse.AddMember("BackupVaultArn", _BackupVaultArn)
-
-	DescribeBackupAccessPointResponse_BackupVaultName = DescribeBackupAccessPointResponse.AddMember("BackupVaultName", _BackupVaultName)
-
-	DescribeBackupAccessPointResponse_CreationTime = DescribeBackupAccessPointResponse.AddMember("CreationTime", smithyprelude.Timestamp)
-
-	DescribeBackupAccessPointResponse_Name = DescribeBackupAccessPointResponse.AddMember("Name", _AccessPointName)
-
-	DescribeBackupAccessPointResponse_RecoveryPointArn = DescribeBackupAccessPointResponse.AddMember("RecoveryPointArn", _RecoveryPointArn)
-
-	DescribeBackupAccessPointResponse_ResourceArn = DescribeBackupAccessPointResponse.AddMember("ResourceArn", _ResourceArn)
-
-	DescribeBackupAccessPointResponse_ResourceType = DescribeBackupAccessPointResponse.AddMember("ResourceType", smithyprelude.String)
-
-	DescribeBackupAccessPointResponse_Status = DescribeBackupAccessPointResponse.AddMember("Status", AccessPointStatus)
-
-	DescribeBackupAccessPointResponse_StatusMessage = DescribeBackupAccessPointResponse.AddMember("StatusMessage", smithyprelude.String)
-
-	DescribeBackupJobInput_BackupJobId = DescribeBackupJobInput.AddMember("BackupJobId", _string, &smithytraits.HTTPLabel{})
-
-	DescribeBackupJobOutput_AccountId = DescribeBackupJobOutput.AddMember("AccountId", _AccountId)
-
-	DescribeBackupJobOutput_BackupJobId = DescribeBackupJobOutput.AddMember("BackupJobId", _string)
-
-	DescribeBackupJobOutput_BackupVaultName = DescribeBackupJobOutput.AddMember("BackupVaultName", _BackupVaultName)
-
-	DescribeBackupJobOutput_RecoveryPointLifecycle = DescribeBackupJobOutput.AddMember("RecoveryPointLifecycle", Lifecycle)
-
-	DescribeBackupJobOutput_BackupVaultArn = DescribeBackupJobOutput.AddMember("BackupVaultArn", _ARN)
-
-	DescribeBackupJobOutput_VaultType = DescribeBackupJobOutput.AddMember("VaultType", _string)
-
-	DescribeBackupJobOutput_VaultLockState = DescribeBackupJobOutput.AddMember("VaultLockState", _string)
-
-	DescribeBackupJobOutput_RecoveryPointArn = DescribeBackupJobOutput.AddMember("RecoveryPointArn", _ARN)
-
-	DescribeBackupJobOutput_EncryptionKeyArn = DescribeBackupJobOutput.AddMember("EncryptionKeyArn", _ARN)
-
-	DescribeBackupJobOutput_IsEncrypted = DescribeBackupJobOutput.AddMember("IsEncrypted", _Boolean2)
-
-	DescribeBackupJobOutput_ResourceArn = DescribeBackupJobOutput.AddMember("ResourceArn", _ARN)
-
-	DescribeBackupJobOutput_CreationDate = DescribeBackupJobOutput.AddMember("CreationDate", _timestamp)
-
-	DescribeBackupJobOutput_CompletionDate = DescribeBackupJobOutput.AddMember("CompletionDate", _timestamp)
-
-	DescribeBackupJobOutput_State = DescribeBackupJobOutput.AddMember("State", BackupJobState)
-
-	DescribeBackupJobOutput_StatusMessage = DescribeBackupJobOutput.AddMember("StatusMessage", _string)
-
-	DescribeBackupJobOutput_PercentDone = DescribeBackupJobOutput.AddMember("PercentDone", _string)
-
-	DescribeBackupJobOutput_BackupSizeInBytes = DescribeBackupJobOutput.AddMember("BackupSizeInBytes", _Long)
-
-	DescribeBackupJobOutput_IamRoleArn = DescribeBackupJobOutput.AddMember("IamRoleArn", _IAMRoleArn)
-
-	DescribeBackupJobOutput_CreatedBy = DescribeBackupJobOutput.AddMember("CreatedBy", RecoveryPointCreator)
-
-	DescribeBackupJobOutput_ResourceType = DescribeBackupJobOutput.AddMember("ResourceType", _ResourceType)
-
-	DescribeBackupJobOutput_BytesTransferred = DescribeBackupJobOutput.AddMember("BytesTransferred", _Long)
-
-	DescribeBackupJobOutput_ExpectedCompletionDate = DescribeBackupJobOutput.AddMember("ExpectedCompletionDate", _timestamp)
-
-	DescribeBackupJobOutput_StartBy = DescribeBackupJobOutput.AddMember("StartBy", _timestamp)
-
-	DescribeBackupJobOutput_BackupOptions = DescribeBackupJobOutput.AddMember("BackupOptions", _BackupOptions)
-
-	DescribeBackupJobOutput_BackupType = DescribeBackupJobOutput.AddMember("BackupType", _string)
-
-	DescribeBackupJobOutput_ParentJobId = DescribeBackupJobOutput.AddMember("ParentJobId", _string)
-
-	DescribeBackupJobOutput_IsParent = DescribeBackupJobOutput.AddMember("IsParent", _Boolean2)
-
-	DescribeBackupJobOutput_NumberOfChildJobs = DescribeBackupJobOutput.AddMember("NumberOfChildJobs", _Long)
-
-	DescribeBackupJobOutput_ChildJobsInState = DescribeBackupJobOutput.AddMember("ChildJobsInState", _BackupJobChildJobsInState)
-
-	DescribeBackupJobOutput_ResourceName = DescribeBackupJobOutput.AddMember("ResourceName", _string)
-
-	DescribeBackupJobOutput_InitiationDate = DescribeBackupJobOutput.AddMember("InitiationDate", _timestamp)
-
-	DescribeBackupJobOutput_MessageCategory = DescribeBackupJobOutput.AddMember("MessageCategory", _string)
-
-	DescribeBackupVaultInput_BackupVaultName = DescribeBackupVaultInput.AddMember("BackupVaultName", _string, &smithytraits.HTTPLabel{})
-
-	DescribeBackupVaultInput_BackupVaultAccountId = DescribeBackupVaultInput.AddMember("BackupVaultAccountId", _string, &smithytraits.HTTPQuery{Name: "backupVaultAccountId"})
-
-	DescribeBackupVaultOutput_BackupVaultName = DescribeBackupVaultOutput.AddMember("BackupVaultName", _string)
-
-	DescribeBackupVaultOutput_BackupVaultArn = DescribeBackupVaultOutput.AddMember("BackupVaultArn", _ARN)
-
-	DescribeBackupVaultOutput_VaultType = DescribeBackupVaultOutput.AddMember("VaultType", VaultType)
-
-	DescribeBackupVaultOutput_VaultState = DescribeBackupVaultOutput.AddMember("VaultState", VaultState)
-
-	DescribeBackupVaultOutput_EncryptionKeyArn = DescribeBackupVaultOutput.AddMember("EncryptionKeyArn", _ARN)
-
-	DescribeBackupVaultOutput_CreationDate = DescribeBackupVaultOutput.AddMember("CreationDate", _timestamp)
-
-	DescribeBackupVaultOutput_CreatorRequestId = DescribeBackupVaultOutput.AddMember("CreatorRequestId", _string)
-
-	DescribeBackupVaultOutput_NumberOfRecoveryPoints = DescribeBackupVaultOutput.AddMember("NumberOfRecoveryPoints", _Long2)
-
-	DescribeBackupVaultOutput_Locked = DescribeBackupVaultOutput.AddMember("Locked", _Boolean)
-
-	DescribeBackupVaultOutput_MinRetentionDays = DescribeBackupVaultOutput.AddMember("MinRetentionDays", _Long)
-
-	DescribeBackupVaultOutput_MaxRetentionDays = DescribeBackupVaultOutput.AddMember("MaxRetentionDays", _Long)
-
-	DescribeBackupVaultOutput_LockDate = DescribeBackupVaultOutput.AddMember("LockDate", _timestamp)
-
-	DescribeBackupVaultOutput_SourceBackupVaultArn = DescribeBackupVaultOutput.AddMember("SourceBackupVaultArn", _ARN)
-
-	DescribeBackupVaultOutput_MpaApprovalTeamArn = DescribeBackupVaultOutput.AddMember("MpaApprovalTeamArn", _ARN)
-
-	DescribeBackupVaultOutput_MpaSessionArn = DescribeBackupVaultOutput.AddMember("MpaSessionArn", _ARN)
-
-	DescribeBackupVaultOutput_LatestMpaApprovalTeamUpdate = DescribeBackupVaultOutput.AddMember("LatestMpaApprovalTeamUpdate", LatestMpaApprovalTeamUpdate)
-
-	DescribeBackupVaultOutput_EncryptionKeyType = DescribeBackupVaultOutput.AddMember("EncryptionKeyType", EncryptionKeyType)
-
-	DescribeCopyJobInput_CopyJobId = DescribeCopyJobInput.AddMember("CopyJobId", _string, &smithytraits.HTTPLabel{})
-
-	DescribeCopyJobOutput_CopyJob = DescribeCopyJobOutput.AddMember("CopyJob", CopyJob)
-
-	DescribeFrameworkInput_FrameworkName = DescribeFrameworkInput.AddMember("FrameworkName", _FrameworkName, &smithytraits.HTTPLabel{})
-
-	DescribeFrameworkOutput_FrameworkName = DescribeFrameworkOutput.AddMember("FrameworkName", _FrameworkName)
-
-	DescribeFrameworkOutput_FrameworkArn = DescribeFrameworkOutput.AddMember("FrameworkArn", _ARN)
-
-	DescribeFrameworkOutput_FrameworkDescription = DescribeFrameworkOutput.AddMember("FrameworkDescription", _FrameworkDescription)
-
-	DescribeFrameworkOutput_FrameworkControls = DescribeFrameworkOutput.AddMember("FrameworkControls", _FrameworkControls)
-
-	DescribeFrameworkOutput_CreationTime = DescribeFrameworkOutput.AddMember("CreationTime", _timestamp)
-
-	DescribeFrameworkOutput_DeploymentStatus = DescribeFrameworkOutput.AddMember("DeploymentStatus", _string)
-
-	DescribeFrameworkOutput_FrameworkStatus = DescribeFrameworkOutput.AddMember("FrameworkStatus", _string)
-
-	DescribeFrameworkOutput_IdempotencyToken = DescribeFrameworkOutput.AddMember("IdempotencyToken", _string)
-
-	DescribeGlobalSettingsOutput_GlobalSettings = DescribeGlobalSettingsOutput.AddMember("GlobalSettings", _GlobalSettings)
-
-	DescribeGlobalSettingsOutput_LastUpdateTime = DescribeGlobalSettingsOutput.AddMember("LastUpdateTime", _timestamp)
-
-	DescribeProtectedResourceInput_ResourceArn = DescribeProtectedResourceInput.AddMember("ResourceArn", _ARN, &smithytraits.HTTPLabel{})
-
-	DescribeProtectedResourceOutput_ResourceArn = DescribeProtectedResourceOutput.AddMember("ResourceArn", _ARN)
-
-	DescribeProtectedResourceOutput_ResourceType = DescribeProtectedResourceOutput.AddMember("ResourceType", _ResourceType)
-
-	DescribeProtectedResourceOutput_LastBackupTime = DescribeProtectedResourceOutput.AddMember("LastBackupTime", _timestamp)
-
-	DescribeProtectedResourceOutput_ResourceName = DescribeProtectedResourceOutput.AddMember("ResourceName", _string)
-
-	DescribeProtectedResourceOutput_LastBackupVaultArn = DescribeProtectedResourceOutput.AddMember("LastBackupVaultArn", _ARN)
-
-	DescribeProtectedResourceOutput_LastRecoveryPointArn = DescribeProtectedResourceOutput.AddMember("LastRecoveryPointArn", _ARN)
-
-	DescribeProtectedResourceOutput_LatestRestoreExecutionTimeMinutes = DescribeProtectedResourceOutput.AddMember("LatestRestoreExecutionTimeMinutes", _Long)
-
-	DescribeProtectedResourceOutput_LatestRestoreJobCreationDate = DescribeProtectedResourceOutput.AddMember("LatestRestoreJobCreationDate", _timestamp)
-
-	DescribeProtectedResourceOutput_LatestRestoreRecoveryPointCreationDate = DescribeProtectedResourceOutput.AddMember("LatestRestoreRecoveryPointCreationDate", _timestamp)
-
-	DescribeRecoveryPointInput_BackupVaultName = DescribeRecoveryPointInput.AddMember("BackupVaultName", _BackupVaultName, &smithytraits.HTTPLabel{})
-
-	DescribeRecoveryPointInput_RecoveryPointArn = DescribeRecoveryPointInput.AddMember("RecoveryPointArn", _ARN, &smithytraits.HTTPLabel{})
-
-	DescribeRecoveryPointInput_BackupVaultAccountId = DescribeRecoveryPointInput.AddMember("BackupVaultAccountId", _AccountId, &smithytraits.HTTPQuery{Name: "backupVaultAccountId"})
-
-	DescribeRecoveryPointOutput_RecoveryPointArn = DescribeRecoveryPointOutput.AddMember("RecoveryPointArn", _ARN)
-
-	DescribeRecoveryPointOutput_BackupVaultName = DescribeRecoveryPointOutput.AddMember("BackupVaultName", _BackupVaultName)
-
-	DescribeRecoveryPointOutput_BackupVaultArn = DescribeRecoveryPointOutput.AddMember("BackupVaultArn", _ARN)
-
-	DescribeRecoveryPointOutput_SourceBackupVaultArn = DescribeRecoveryPointOutput.AddMember("SourceBackupVaultArn", _ARN)
-
-	DescribeRecoveryPointOutput_ResourceArn = DescribeRecoveryPointOutput.AddMember("ResourceArn", _ARN)
-
-	DescribeRecoveryPointOutput_ResourceType = DescribeRecoveryPointOutput.AddMember("ResourceType", _ResourceType)
-
-	DescribeRecoveryPointOutput_CreatedBy = DescribeRecoveryPointOutput.AddMember("CreatedBy", RecoveryPointCreator)
-
-	DescribeRecoveryPointOutput_IamRoleArn = DescribeRecoveryPointOutput.AddMember("IamRoleArn", _IAMRoleArn)
-
-	DescribeRecoveryPointOutput_Status = DescribeRecoveryPointOutput.AddMember("Status", RecoveryPointStatus)
-
-	DescribeRecoveryPointOutput_StatusMessage = DescribeRecoveryPointOutput.AddMember("StatusMessage", _string)
-
-	DescribeRecoveryPointOutput_CreationDate = DescribeRecoveryPointOutput.AddMember("CreationDate", _timestamp)
-
-	DescribeRecoveryPointOutput_InitiationDate = DescribeRecoveryPointOutput.AddMember("InitiationDate", _timestamp)
-
-	DescribeRecoveryPointOutput_CompletionDate = DescribeRecoveryPointOutput.AddMember("CompletionDate", _timestamp)
-
-	DescribeRecoveryPointOutput_BackupSizeInBytes = DescribeRecoveryPointOutput.AddMember("BackupSizeInBytes", _Long)
-
-	DescribeRecoveryPointOutput_CalculatedLifecycle = DescribeRecoveryPointOutput.AddMember("CalculatedLifecycle", CalculatedLifecycle)
-
-	DescribeRecoveryPointOutput_Lifecycle = DescribeRecoveryPointOutput.AddMember("Lifecycle", Lifecycle)
-
-	DescribeRecoveryPointOutput_EncryptionKeyArn = DescribeRecoveryPointOutput.AddMember("EncryptionKeyArn", _ARN)
-
-	DescribeRecoveryPointOutput_IsEncrypted = DescribeRecoveryPointOutput.AddMember("IsEncrypted", _Boolean2)
-
-	DescribeRecoveryPointOutput_StorageClass = DescribeRecoveryPointOutput.AddMember("StorageClass", StorageClass)
-
-	DescribeRecoveryPointOutput_LastRestoreTime = DescribeRecoveryPointOutput.AddMember("LastRestoreTime", _timestamp)
-
-	DescribeRecoveryPointOutput_ParentRecoveryPointArn = DescribeRecoveryPointOutput.AddMember("ParentRecoveryPointArn", _ARN)
-
-	DescribeRecoveryPointOutput_CompositeMemberIdentifier = DescribeRecoveryPointOutput.AddMember("CompositeMemberIdentifier", _string)
-
-	DescribeRecoveryPointOutput_IsParent = DescribeRecoveryPointOutput.AddMember("IsParent", _Boolean2)
-
-	DescribeRecoveryPointOutput_ResourceName = DescribeRecoveryPointOutput.AddMember("ResourceName", _string)
-
-	DescribeRecoveryPointOutput_VaultType = DescribeRecoveryPointOutput.AddMember("VaultType", VaultType)
-
-	DescribeRecoveryPointOutput_IndexStatus = DescribeRecoveryPointOutput.AddMember("IndexStatus", IndexStatus)
-
-	DescribeRecoveryPointOutput_IndexStatusMessage = DescribeRecoveryPointOutput.AddMember("IndexStatusMessage", _string)
-
-	DescribeRecoveryPointOutput_EncryptionKeyType = DescribeRecoveryPointOutput.AddMember("EncryptionKeyType", EncryptionKeyType)
-
-	DescribeRecoveryPointOutput_ScanResults = DescribeRecoveryPointOutput.AddMember("ScanResults", _ScanResults)
-
-	DescribeRegionSettingsOutput_ResourceTypeOptInPreference = DescribeRegionSettingsOutput.AddMember("ResourceTypeOptInPreference", _ResourceTypeOptInPreference)
-
-	DescribeRegionSettingsOutput_ResourceTypeManagementPreference = DescribeRegionSettingsOutput.AddMember("ResourceTypeManagementPreference", _ResourceTypeManagementPreference)
-
-	DescribeReportJobInput_ReportJobId = DescribeReportJobInput.AddMember("ReportJobId", _ReportJobId, &smithytraits.HTTPLabel{})
-
-	DescribeReportJobOutput_ReportJob = DescribeReportJobOutput.AddMember("ReportJob", ReportJob)
-
-	DescribeReportPlanInput_ReportPlanName = DescribeReportPlanInput.AddMember("ReportPlanName", _ReportPlanName, &smithytraits.HTTPLabel{})
-
-	DescribeReportPlanOutput_ReportPlan = DescribeReportPlanOutput.AddMember("ReportPlan", ReportPlan)
-
-	DescribeRestoreJobInput_RestoreJobId = DescribeRestoreJobInput.AddMember("RestoreJobId", _RestoreJobId, &smithytraits.HTTPLabel{})
-
-	DescribeRestoreJobOutput_AccountId = DescribeRestoreJobOutput.AddMember("AccountId", _AccountId)
-
-	DescribeRestoreJobOutput_RestoreJobId = DescribeRestoreJobOutput.AddMember("RestoreJobId", _string)
-
-	DescribeRestoreJobOutput_RecoveryPointArn = DescribeRestoreJobOutput.AddMember("RecoveryPointArn", _ARN)
-
-	DescribeRestoreJobOutput_SourceResourceArn = DescribeRestoreJobOutput.AddMember("SourceResourceArn", _ARN)
-
-	DescribeRestoreJobOutput_BackupVaultArn = DescribeRestoreJobOutput.AddMember("BackupVaultArn", _ARN)
-
-	DescribeRestoreJobOutput_CreationDate = DescribeRestoreJobOutput.AddMember("CreationDate", _timestamp)
-
-	DescribeRestoreJobOutput_CompletionDate = DescribeRestoreJobOutput.AddMember("CompletionDate", _timestamp)
-
-	DescribeRestoreJobOutput_Status = DescribeRestoreJobOutput.AddMember("Status", RestoreJobStatus)
-
-	DescribeRestoreJobOutput_StatusMessage = DescribeRestoreJobOutput.AddMember("StatusMessage", _string)
-
-	DescribeRestoreJobOutput_PercentDone = DescribeRestoreJobOutput.AddMember("PercentDone", _string)
-
-	DescribeRestoreJobOutput_BackupSizeInBytes = DescribeRestoreJobOutput.AddMember("BackupSizeInBytes", _Long)
-
-	DescribeRestoreJobOutput_IamRoleArn = DescribeRestoreJobOutput.AddMember("IamRoleArn", _IAMRoleArn)
-
-	DescribeRestoreJobOutput_ExpectedCompletionTimeMinutes = DescribeRestoreJobOutput.AddMember("ExpectedCompletionTimeMinutes", _Long)
-
-	DescribeRestoreJobOutput_CreatedResourceArn = DescribeRestoreJobOutput.AddMember("CreatedResourceArn", _ARN)
-
-	DescribeRestoreJobOutput_ResourceType = DescribeRestoreJobOutput.AddMember("ResourceType", _ResourceType)
-
-	DescribeRestoreJobOutput_RecoveryPointCreationDate = DescribeRestoreJobOutput.AddMember("RecoveryPointCreationDate", _timestamp)
-
-	DescribeRestoreJobOutput_CreatedBy = DescribeRestoreJobOutput.AddMember("CreatedBy", RestoreJobCreator)
-
-	DescribeRestoreJobOutput_ValidationStatus = DescribeRestoreJobOutput.AddMember("ValidationStatus", RestoreValidationStatus)
-
-	DescribeRestoreJobOutput_ValidationStatusMessage = DescribeRestoreJobOutput.AddMember("ValidationStatusMessage", _string)
-
-	DescribeRestoreJobOutput_DeletionStatus = DescribeRestoreJobOutput.AddMember("DeletionStatus", RestoreDeletionStatus)
-
-	DescribeRestoreJobOutput_DeletionStatusMessage = DescribeRestoreJobOutput.AddMember("DeletionStatusMessage", _string)
-
-	DescribeRestoreJobOutput_IsParent = DescribeRestoreJobOutput.AddMember("IsParent", _Boolean2)
-
-	DescribeRestoreJobOutput_ParentJobId = DescribeRestoreJobOutput.AddMember("ParentJobId", _string)
-
-	DescribeScanJobInput_ScanJobId = DescribeScanJobInput.AddMember("ScanJobId", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	DescribeScanJobOutput_AccountId = DescribeScanJobOutput.AddMember("AccountId", smithyprelude.String)
-
-	DescribeScanJobOutput_BackupVaultArn = DescribeScanJobOutput.AddMember("BackupVaultArn", smithyprelude.String)
-
-	DescribeScanJobOutput_BackupVaultName = DescribeScanJobOutput.AddMember("BackupVaultName", smithyprelude.String)
-
-	DescribeScanJobOutput_CompletionDate = DescribeScanJobOutput.AddMember("CompletionDate", smithyprelude.Timestamp)
-
-	DescribeScanJobOutput_ContinuousScanEndTime = DescribeScanJobOutput.AddMember("ContinuousScanEndTime", smithyprelude.Timestamp)
-
-	DescribeScanJobOutput_ContinuousScanStartTime = DescribeScanJobOutput.AddMember("ContinuousScanStartTime", smithyprelude.Timestamp)
-
-	DescribeScanJobOutput_CreatedBy = DescribeScanJobOutput.AddMember("CreatedBy", ScanJobCreator)
-
-	DescribeScanJobOutput_CreationDate = DescribeScanJobOutput.AddMember("CreationDate", smithyprelude.Timestamp)
-
-	DescribeScanJobOutput_IamRoleArn = DescribeScanJobOutput.AddMember("IamRoleArn", smithyprelude.String)
-
-	DescribeScanJobOutput_MalwareScanner = DescribeScanJobOutput.AddMember("MalwareScanner", MalwareScanner)
-
-	DescribeScanJobOutput_RecoveryPointArn = DescribeScanJobOutput.AddMember("RecoveryPointArn", smithyprelude.String)
-
-	DescribeScanJobOutput_ResourceArn = DescribeScanJobOutput.AddMember("ResourceArn", smithyprelude.String)
-
-	DescribeScanJobOutput_ResourceName = DescribeScanJobOutput.AddMember("ResourceName", smithyprelude.String)
-
-	DescribeScanJobOutput_ResourceType = DescribeScanJobOutput.AddMember("ResourceType", ScanResourceType)
-
-	DescribeScanJobOutput_ScanBaseRecoveryPointArn = DescribeScanJobOutput.AddMember("ScanBaseRecoveryPointArn", smithyprelude.String)
-
-	DescribeScanJobOutput_ScanId = DescribeScanJobOutput.AddMember("ScanId", smithyprelude.String)
-
-	DescribeScanJobOutput_ScanJobId = DescribeScanJobOutput.AddMember("ScanJobId", smithyprelude.String)
-
-	DescribeScanJobOutput_ScanMode = DescribeScanJobOutput.AddMember("ScanMode", ScanMode)
-
-	DescribeScanJobOutput_ScanResult = DescribeScanJobOutput.AddMember("ScanResult", ScanResultInfo)
-
-	DescribeScanJobOutput_ScannerRoleArn = DescribeScanJobOutput.AddMember("ScannerRoleArn", smithyprelude.String)
-
-	DescribeScanJobOutput_State = DescribeScanJobOutput.AddMember("State", ScanState)
-
-	DescribeScanJobOutput_StatusMessage = DescribeScanJobOutput.AddMember("StatusMessage", smithyprelude.String)
-
-	DisassociateBackupVaultMpaApprovalTeamInput_BackupVaultName = DisassociateBackupVaultMpaApprovalTeamInput.AddMember("BackupVaultName", _BackupVaultName, &smithytraits.HTTPLabel{})
-
-	DisassociateBackupVaultMpaApprovalTeamInput_RequesterComment = DisassociateBackupVaultMpaApprovalTeamInput.AddMember("RequesterComment", _RequesterComment)
-
-	DisassociateRecoveryPointFromParentInput_BackupVaultName = DisassociateRecoveryPointFromParentInput.AddMember("BackupVaultName", _BackupVaultName, &smithytraits.HTTPLabel{})
-
-	DisassociateRecoveryPointFromParentInput_RecoveryPointArn = DisassociateRecoveryPointFromParentInput.AddMember("RecoveryPointArn", _ARN, &smithytraits.HTTPLabel{})
-
-	DisassociateRecoveryPointInput_BackupVaultName = DisassociateRecoveryPointInput.AddMember("BackupVaultName", _BackupVaultName, &smithytraits.HTTPLabel{})
-
-	DisassociateRecoveryPointInput_RecoveryPointArn = DisassociateRecoveryPointInput.AddMember("RecoveryPointArn", _ARN, &smithytraits.HTTPLabel{})
-
-	ExportBackupPlanTemplateInput_BackupPlanId = ExportBackupPlanTemplateInput.AddMember("BackupPlanId", _string, &smithytraits.HTTPLabel{})
-
-	ExportBackupPlanTemplateOutput_BackupPlanTemplateJson = ExportBackupPlanTemplateOutput.AddMember("BackupPlanTemplateJson", _string)
-
-	GetBackupPlanFromJSONInput_BackupPlanTemplateJson = GetBackupPlanFromJSONInput.AddMember("BackupPlanTemplateJson", _string)
-
-	GetBackupPlanFromJSONOutput_BackupPlan = GetBackupPlanFromJSONOutput.AddMember("BackupPlan", BackupPlan)
-
-	GetBackupPlanFromTemplateInput_BackupPlanTemplateId = GetBackupPlanFromTemplateInput.AddMember("BackupPlanTemplateId", _string, &smithytraits.HTTPLabel{})
-
-	GetBackupPlanFromTemplateOutput_BackupPlanDocument = GetBackupPlanFromTemplateOutput.AddMember("BackupPlanDocument", BackupPlan)
-
-	GetBackupPlanInput_BackupPlanId = GetBackupPlanInput.AddMember("BackupPlanId", _string, &smithytraits.HTTPLabel{})
-
-	GetBackupPlanInput_VersionId = GetBackupPlanInput.AddMember("VersionId", _string, &smithytraits.HTTPQuery{Name: "versionId"})
-
-	GetBackupPlanInput_MaxScheduledRunsPreview = GetBackupPlanInput.AddMember("MaxScheduledRunsPreview", _MaxScheduledRunsPreview, &smithytraits.HTTPQuery{Name: "MaxScheduledRunsPreview"})
-
-	GetBackupPlanOutput_BackupPlan = GetBackupPlanOutput.AddMember("BackupPlan", BackupPlan)
-
-	GetBackupPlanOutput_BackupPlanId = GetBackupPlanOutput.AddMember("BackupPlanId", _string)
-
-	GetBackupPlanOutput_BackupPlanArn = GetBackupPlanOutput.AddMember("BackupPlanArn", _ARN)
-
-	GetBackupPlanOutput_VersionId = GetBackupPlanOutput.AddMember("VersionId", _string)
-
-	GetBackupPlanOutput_CreatorRequestId = GetBackupPlanOutput.AddMember("CreatorRequestId", _string)
-
-	GetBackupPlanOutput_CreationDate = GetBackupPlanOutput.AddMember("CreationDate", _timestamp)
-
-	GetBackupPlanOutput_DeletionDate = GetBackupPlanOutput.AddMember("DeletionDate", _timestamp)
-
-	GetBackupPlanOutput_LastExecutionDate = GetBackupPlanOutput.AddMember("LastExecutionDate", _timestamp)
-
-	GetBackupPlanOutput_AdvancedBackupSettings = GetBackupPlanOutput.AddMember("AdvancedBackupSettings", _AdvancedBackupSettings)
-
-	GetBackupPlanOutput_ScheduledRunsPreview = GetBackupPlanOutput.AddMember("ScheduledRunsPreview", _ScheduledRunsPreview)
-
-	GetBackupSelectionInput_BackupPlanId = GetBackupSelectionInput.AddMember("BackupPlanId", _string, &smithytraits.HTTPLabel{})
-
-	GetBackupSelectionInput_SelectionId = GetBackupSelectionInput.AddMember("SelectionId", _string, &smithytraits.HTTPLabel{})
-
-	GetBackupSelectionOutput_BackupSelection = GetBackupSelectionOutput.AddMember("BackupSelection", BackupSelection)
-
-	GetBackupSelectionOutput_SelectionId = GetBackupSelectionOutput.AddMember("SelectionId", _string)
-
-	GetBackupSelectionOutput_BackupPlanId = GetBackupSelectionOutput.AddMember("BackupPlanId", _string)
-
-	GetBackupSelectionOutput_CreationDate = GetBackupSelectionOutput.AddMember("CreationDate", _timestamp)
-
-	GetBackupSelectionOutput_CreatorRequestId = GetBackupSelectionOutput.AddMember("CreatorRequestId", _string)
-
-	GetBackupVaultAccessPolicyInput_BackupVaultName = GetBackupVaultAccessPolicyInput.AddMember("BackupVaultName", _BackupVaultName, &smithytraits.HTTPLabel{})
-
-	GetBackupVaultAccessPolicyOutput_BackupVaultName = GetBackupVaultAccessPolicyOutput.AddMember("BackupVaultName", _BackupVaultName)
-
-	GetBackupVaultAccessPolicyOutput_BackupVaultArn = GetBackupVaultAccessPolicyOutput.AddMember("BackupVaultArn", _ARN)
-
-	GetBackupVaultAccessPolicyOutput_Policy = GetBackupVaultAccessPolicyOutput.AddMember("Policy", _IAMPolicy)
-
-	GetBackupVaultNotificationsInput_BackupVaultName = GetBackupVaultNotificationsInput.AddMember("BackupVaultName", _BackupVaultName, &smithytraits.HTTPLabel{})
-
-	GetBackupVaultNotificationsOutput_BackupVaultName = GetBackupVaultNotificationsOutput.AddMember("BackupVaultName", _BackupVaultName)
-
-	GetBackupVaultNotificationsOutput_BackupVaultArn = GetBackupVaultNotificationsOutput.AddMember("BackupVaultArn", _ARN)
-
-	GetBackupVaultNotificationsOutput_SNSTopicArn = GetBackupVaultNotificationsOutput.AddMember("SNSTopicArn", _ARN)
-
-	GetBackupVaultNotificationsOutput_BackupVaultEvents = GetBackupVaultNotificationsOutput.AddMember("BackupVaultEvents", _BackupVaultEvents)
-
-	GetLegalHoldInput_LegalHoldId = GetLegalHoldInput.AddMember("LegalHoldId", _string, &smithytraits.HTTPLabel{})
-
-	GetLegalHoldOutput_Title = GetLegalHoldOutput.AddMember("Title", _string)
-
-	GetLegalHoldOutput_Status = GetLegalHoldOutput.AddMember("Status", LegalHoldStatus)
-
-	GetLegalHoldOutput_Description = GetLegalHoldOutput.AddMember("Description", _string)
-
-	GetLegalHoldOutput_CancelDescription = GetLegalHoldOutput.AddMember("CancelDescription", _string)
-
-	GetLegalHoldOutput_LegalHoldId = GetLegalHoldOutput.AddMember("LegalHoldId", _string)
-
-	GetLegalHoldOutput_LegalHoldArn = GetLegalHoldOutput.AddMember("LegalHoldArn", _ARN)
-
-	GetLegalHoldOutput_CreationDate = GetLegalHoldOutput.AddMember("CreationDate", _timestamp)
-
-	GetLegalHoldOutput_CancellationDate = GetLegalHoldOutput.AddMember("CancellationDate", _timestamp)
-
-	GetLegalHoldOutput_RetainRecordUntil = GetLegalHoldOutput.AddMember("RetainRecordUntil", _timestamp)
-
-	GetLegalHoldOutput_RecoveryPointSelection = GetLegalHoldOutput.AddMember("RecoveryPointSelection", RecoveryPointSelection)
-
-	GetPITRMalwareScanResultsInput_RecoveryPointArn = GetPITRMalwareScanResultsInput.AddMember("RecoveryPointArn", smithyprelude.String, &smithytraits.HTTPQuery{Name: "RecoveryPointArn"})
-
-	GetPITRMalwareScanResultsInput_BackupVaultName = GetPITRMalwareScanResultsInput.AddMember("BackupVaultName", smithyprelude.String, &smithytraits.HTTPQuery{Name: "BackupVaultName"})
-
-	GetPITRMalwareScanResultsInput_ScanEndTime = GetPITRMalwareScanResultsInput.AddMember("ScanEndTime", smithyprelude.Timestamp, &smithytraits.HTTPQuery{Name: "ScanEndTime"})
-
-	GetPITRMalwareScanResultsInput_MalwareScanner = GetPITRMalwareScanResultsInput.AddMember("MalwareScanner", MalwareScanner, &smithytraits.HTTPQuery{Name: "MalwareScanner"})
-
-	GetPITRMalwareScanResultsOutput_ScanEndTime = GetPITRMalwareScanResultsOutput.AddMember("ScanEndTime", smithyprelude.Timestamp)
-
-	GetPITRMalwareScanResultsOutput_ScanResult = GetPITRMalwareScanResultsOutput.AddMember("ScanResult", ScanResultInfo)
-
-	GetPITRMalwareScanResultsOutput_LastScanJobTime = GetPITRMalwareScanResultsOutput.AddMember("LastScanJobTime", smithyprelude.Timestamp)
-
-	GetPITRMalwareScanResultsOutput_ScanId = GetPITRMalwareScanResultsOutput.AddMember("ScanId", smithyprelude.String)
-
-	GetPITRMalwareScanResultsOutput_ScanMode = GetPITRMalwareScanResultsOutput.AddMember("ScanMode", ScanMode)
-
-	GetRecoveryPointIndexDetailsInput_BackupVaultName = GetRecoveryPointIndexDetailsInput.AddMember("BackupVaultName", _BackupVaultName, &smithytraits.HTTPLabel{})
-
-	GetRecoveryPointIndexDetailsInput_RecoveryPointArn = GetRecoveryPointIndexDetailsInput.AddMember("RecoveryPointArn", _ARN, &smithytraits.HTTPLabel{})
-
-	GetRecoveryPointIndexDetailsOutput_RecoveryPointArn = GetRecoveryPointIndexDetailsOutput.AddMember("RecoveryPointArn", _ARN)
-
-	GetRecoveryPointIndexDetailsOutput_BackupVaultArn = GetRecoveryPointIndexDetailsOutput.AddMember("BackupVaultArn", _ARN)
-
-	GetRecoveryPointIndexDetailsOutput_SourceResourceArn = GetRecoveryPointIndexDetailsOutput.AddMember("SourceResourceArn", _ARN)
-
-	GetRecoveryPointIndexDetailsOutput_IndexCreationDate = GetRecoveryPointIndexDetailsOutput.AddMember("IndexCreationDate", _timestamp)
-
-	GetRecoveryPointIndexDetailsOutput_IndexDeletionDate = GetRecoveryPointIndexDetailsOutput.AddMember("IndexDeletionDate", _timestamp)
-
-	GetRecoveryPointIndexDetailsOutput_IndexCompletionDate = GetRecoveryPointIndexDetailsOutput.AddMember("IndexCompletionDate", _timestamp)
-
-	GetRecoveryPointIndexDetailsOutput_IndexStatus = GetRecoveryPointIndexDetailsOutput.AddMember("IndexStatus", IndexStatus)
-
-	GetRecoveryPointIndexDetailsOutput_IndexStatusMessage = GetRecoveryPointIndexDetailsOutput.AddMember("IndexStatusMessage", _string)
-
-	GetRecoveryPointIndexDetailsOutput_TotalItemsIndexed = GetRecoveryPointIndexDetailsOutput.AddMember("TotalItemsIndexed", _Long)
-
-	GetRecoveryPointRestoreMetadataInput_BackupVaultName = GetRecoveryPointRestoreMetadataInput.AddMember("BackupVaultName", _BackupVaultName, &smithytraits.HTTPLabel{})
-
-	GetRecoveryPointRestoreMetadataInput_RecoveryPointArn = GetRecoveryPointRestoreMetadataInput.AddMember("RecoveryPointArn", _ARN, &smithytraits.HTTPLabel{})
-
-	GetRecoveryPointRestoreMetadataInput_BackupVaultAccountId = GetRecoveryPointRestoreMetadataInput.AddMember("BackupVaultAccountId", _AccountId, &smithytraits.HTTPQuery{Name: "backupVaultAccountId"})
-
-	GetRecoveryPointRestoreMetadataOutput_BackupVaultArn = GetRecoveryPointRestoreMetadataOutput.AddMember("BackupVaultArn", _ARN)
-
-	GetRecoveryPointRestoreMetadataOutput_RecoveryPointArn = GetRecoveryPointRestoreMetadataOutput.AddMember("RecoveryPointArn", _ARN)
-
-	GetRecoveryPointRestoreMetadataOutput_RestoreMetadata = GetRecoveryPointRestoreMetadataOutput.AddMember("RestoreMetadata", _Metadata)
-
-	GetRecoveryPointRestoreMetadataOutput_ResourceType = GetRecoveryPointRestoreMetadataOutput.AddMember("ResourceType", _ResourceType)
-
-	GetRestoreJobMetadataInput_RestoreJobId = GetRestoreJobMetadataInput.AddMember("RestoreJobId", _RestoreJobId, &smithytraits.HTTPLabel{})
-
-	GetRestoreJobMetadataOutput_RestoreJobId = GetRestoreJobMetadataOutput.AddMember("RestoreJobId", _RestoreJobId)
-
-	GetRestoreJobMetadataOutput_Metadata = GetRestoreJobMetadataOutput.AddMember("Metadata", _Metadata)
-
-	GetRestoreTestingInferredMetadataInput_BackupVaultAccountId = GetRestoreTestingInferredMetadataInput.AddMember("BackupVaultAccountId", smithyprelude.String, &smithytraits.HTTPQuery{Name: "BackupVaultAccountId"})
-
-	GetRestoreTestingInferredMetadataInput_BackupVaultName = GetRestoreTestingInferredMetadataInput.AddMember("BackupVaultName", smithyprelude.String, &smithytraits.HTTPQuery{Name: "BackupVaultName"})
-
-	GetRestoreTestingInferredMetadataInput_RecoveryPointArn = GetRestoreTestingInferredMetadataInput.AddMember("RecoveryPointArn", smithyprelude.String, &smithytraits.HTTPQuery{Name: "RecoveryPointArn"})
-
-	GetRestoreTestingInferredMetadataOutput_InferredMetadata = GetRestoreTestingInferredMetadataOutput.AddMember("InferredMetadata", _stringMap)
-
-	GetRestoreTestingPlanInput_RestoreTestingPlanName = GetRestoreTestingPlanInput.AddMember("RestoreTestingPlanName", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	GetRestoreTestingPlanOutput_RestoreTestingPlan = GetRestoreTestingPlanOutput.AddMember("RestoreTestingPlan", RestoreTestingPlanForGet)
-
-	GetRestoreTestingSelectionInput_RestoreTestingPlanName = GetRestoreTestingSelectionInput.AddMember("RestoreTestingPlanName", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	GetRestoreTestingSelectionInput_RestoreTestingSelectionName = GetRestoreTestingSelectionInput.AddMember("RestoreTestingSelectionName", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	GetRestoreTestingSelectionOutput_RestoreTestingSelection = GetRestoreTestingSelectionOutput.AddMember("RestoreTestingSelection", RestoreTestingSelectionForGet)
-
-	GetSupportedResourceTypesOutput_ResourceTypes = GetSupportedResourceTypesOutput.AddMember("ResourceTypes", _ResourceTypes)
-
-	GetTieringConfigurationInput_TieringConfigurationName = GetTieringConfigurationInput.AddMember("TieringConfigurationName", _TieringConfigurationName, &smithytraits.HTTPLabel{})
-
-	GetTieringConfigurationOutput_TieringConfiguration = GetTieringConfigurationOutput.AddMember("TieringConfiguration", TieringConfiguration)
-
-	ListBackupAccessPointsByRecoveryPointRequest_MaxResults = ListBackupAccessPointsByRecoveryPointRequest.AddMember("MaxResults", _ListBackupAccessPointsByRecoveryPointRequestMaxResultsInteger, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListBackupAccessPointsByRecoveryPointRequest_NextToken = ListBackupAccessPointsByRecoveryPointRequest.AddMember("NextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListBackupAccessPointsByRecoveryPointRequest_RecoveryPointArn = ListBackupAccessPointsByRecoveryPointRequest.AddMember("RecoveryPointArn", _RecoveryPointArn, &smithytraits.HTTPLabel{})
-
-	ListBackupAccessPointsByRecoveryPointResponse_BackupAccessPoints = ListBackupAccessPointsByRecoveryPointResponse.AddMember("BackupAccessPoints", _BackupAccessPoints)
-
-	ListBackupAccessPointsByRecoveryPointResponse_NextToken = ListBackupAccessPointsByRecoveryPointResponse.AddMember("NextToken", smithyprelude.String)
-
-	ListBackupAccessPointsByResourceRequest_MaxResults = ListBackupAccessPointsByResourceRequest.AddMember("MaxResults", _ListBackupAccessPointsByResourceRequestMaxResultsInteger, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListBackupAccessPointsByResourceRequest_NextToken = ListBackupAccessPointsByResourceRequest.AddMember("NextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListBackupAccessPointsByResourceRequest_ResourceArn = ListBackupAccessPointsByResourceRequest.AddMember("ResourceArn", _ResourceArn, &smithytraits.HTTPLabel{})
-
-	ListBackupAccessPointsByResourceResponse_BackupAccessPoints = ListBackupAccessPointsByResourceResponse.AddMember("BackupAccessPoints", _BackupAccessPoints)
-
-	ListBackupAccessPointsByResourceResponse_NextToken = ListBackupAccessPointsByResourceResponse.AddMember("NextToken", smithyprelude.String)
-
-	ListBackupAccessPointsRequest_MaxResults = ListBackupAccessPointsRequest.AddMember("MaxResults", _ListBackupAccessPointsRequestMaxResultsInteger, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListBackupAccessPointsRequest_NextToken = ListBackupAccessPointsRequest.AddMember("NextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListBackupAccessPointsResponse_BackupAccessPoints = ListBackupAccessPointsResponse.AddMember("BackupAccessPoints", _BackupAccessPoints)
-
-	ListBackupAccessPointsResponse_NextToken = ListBackupAccessPointsResponse.AddMember("NextToken", smithyprelude.String)
-
-	ListBackupJobsInput_NextToken = ListBackupJobsInput.AddMember("NextToken", _string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListBackupJobsInput_MaxResults = ListBackupJobsInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListBackupJobsInput_ByResourceArn = ListBackupJobsInput.AddMember("ByResourceArn", _ARN, &smithytraits.HTTPQuery{Name: "resourceArn"})
-
-	ListBackupJobsInput_ByState = ListBackupJobsInput.AddMember("ByState", BackupJobState, &smithytraits.HTTPQuery{Name: "state"})
-
-	ListBackupJobsInput_ByBackupVaultName = ListBackupJobsInput.AddMember("ByBackupVaultName", _BackupVaultName, &smithytraits.HTTPQuery{Name: "backupVaultName"})
-
-	ListBackupJobsInput_ByCreatedBefore = ListBackupJobsInput.AddMember("ByCreatedBefore", _timestamp, &smithytraits.HTTPQuery{Name: "createdBefore"})
-
-	ListBackupJobsInput_ByCreatedAfter = ListBackupJobsInput.AddMember("ByCreatedAfter", _timestamp, &smithytraits.HTTPQuery{Name: "createdAfter"})
-
-	ListBackupJobsInput_ByResourceType = ListBackupJobsInput.AddMember("ByResourceType", _ResourceType, &smithytraits.HTTPQuery{Name: "resourceType"})
-
-	ListBackupJobsInput_ByAccountId = ListBackupJobsInput.AddMember("ByAccountId", _AccountId, &smithytraits.HTTPQuery{Name: "accountId"})
-
-	ListBackupJobsInput_ByCompleteAfter = ListBackupJobsInput.AddMember("ByCompleteAfter", _timestamp, &smithytraits.HTTPQuery{Name: "completeAfter"})
-
-	ListBackupJobsInput_ByCompleteBefore = ListBackupJobsInput.AddMember("ByCompleteBefore", _timestamp, &smithytraits.HTTPQuery{Name: "completeBefore"})
-
-	ListBackupJobsInput_ByParentJobId = ListBackupJobsInput.AddMember("ByParentJobId", _string, &smithytraits.HTTPQuery{Name: "parentJobId"})
-
-	ListBackupJobsInput_ByMessageCategory = ListBackupJobsInput.AddMember("ByMessageCategory", _string, &smithytraits.HTTPQuery{Name: "messageCategory"})
-
-	ListBackupJobsOutput_BackupJobs = ListBackupJobsOutput.AddMember("BackupJobs", _BackupJobsList)
-
-	ListBackupJobsOutput_NextToken = ListBackupJobsOutput.AddMember("NextToken", _string)
-
-	ListBackupJobSummariesInput_AccountId = ListBackupJobSummariesInput.AddMember("AccountId", _AccountId, &smithytraits.HTTPQuery{Name: "AccountId"})
-
-	ListBackupJobSummariesInput_State = ListBackupJobSummariesInput.AddMember("State", BackupJobStatus, &smithytraits.HTTPQuery{Name: "State"})
-
-	ListBackupJobSummariesInput_ResourceType = ListBackupJobSummariesInput.AddMember("ResourceType", _ResourceType, &smithytraits.HTTPQuery{Name: "ResourceType"})
-
-	ListBackupJobSummariesInput_MessageCategory = ListBackupJobSummariesInput.AddMember("MessageCategory", _MessageCategory, &smithytraits.HTTPQuery{Name: "MessageCategory"})
-
-	ListBackupJobSummariesInput_AggregationPeriod = ListBackupJobSummariesInput.AddMember("AggregationPeriod", AggregationPeriod, &smithytraits.HTTPQuery{Name: "AggregationPeriod"})
-
-	ListBackupJobSummariesInput_MaxResults = ListBackupJobSummariesInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListBackupJobSummariesInput_NextToken = ListBackupJobSummariesInput.AddMember("NextToken", _string, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListBackupJobSummariesOutput_BackupJobSummaries = ListBackupJobSummariesOutput.AddMember("BackupJobSummaries", _BackupJobSummaryList)
-
-	ListBackupJobSummariesOutput_AggregationPeriod = ListBackupJobSummariesOutput.AddMember("AggregationPeriod", _string)
-
-	ListBackupJobSummariesOutput_NextToken = ListBackupJobSummariesOutput.AddMember("NextToken", _string)
-
-	ListBackupPlansInput_NextToken = ListBackupPlansInput.AddMember("NextToken", _string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListBackupPlansInput_MaxResults = ListBackupPlansInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListBackupPlansInput_IncludeDeleted = ListBackupPlansInput.AddMember("IncludeDeleted", _Boolean, &smithytraits.HTTPQuery{Name: "includeDeleted"})
-
-	ListBackupPlansOutput_NextToken = ListBackupPlansOutput.AddMember("NextToken", _string)
-
-	ListBackupPlansOutput_BackupPlansList = ListBackupPlansOutput.AddMember("BackupPlansList", _BackupPlansList)
-
-	ListBackupPlanTemplatesInput_NextToken = ListBackupPlanTemplatesInput.AddMember("NextToken", _string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListBackupPlanTemplatesInput_MaxResults = ListBackupPlanTemplatesInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListBackupPlanTemplatesOutput_NextToken = ListBackupPlanTemplatesOutput.AddMember("NextToken", _string)
-
-	ListBackupPlanTemplatesOutput_BackupPlanTemplatesList = ListBackupPlanTemplatesOutput.AddMember("BackupPlanTemplatesList", _BackupPlanTemplatesList)
-
-	ListBackupPlanVersionsInput_BackupPlanId = ListBackupPlanVersionsInput.AddMember("BackupPlanId", _string, &smithytraits.HTTPLabel{})
-
-	ListBackupPlanVersionsInput_NextToken = ListBackupPlanVersionsInput.AddMember("NextToken", _string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListBackupPlanVersionsInput_MaxResults = ListBackupPlanVersionsInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListBackupPlanVersionsOutput_NextToken = ListBackupPlanVersionsOutput.AddMember("NextToken", _string)
-
-	ListBackupPlanVersionsOutput_BackupPlanVersionsList = ListBackupPlanVersionsOutput.AddMember("BackupPlanVersionsList", _BackupPlanVersionsList)
-
-	ListBackupSelectionsInput_BackupPlanId = ListBackupSelectionsInput.AddMember("BackupPlanId", _string, &smithytraits.HTTPLabel{})
-
-	ListBackupSelectionsInput_NextToken = ListBackupSelectionsInput.AddMember("NextToken", _string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListBackupSelectionsInput_MaxResults = ListBackupSelectionsInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListBackupSelectionsOutput_NextToken = ListBackupSelectionsOutput.AddMember("NextToken", _string)
-
-	ListBackupSelectionsOutput_BackupSelectionsList = ListBackupSelectionsOutput.AddMember("BackupSelectionsList", _BackupSelectionsList)
-
-	ListBackupVaultsInput_ByVaultType = ListBackupVaultsInput.AddMember("ByVaultType", VaultType, &smithytraits.HTTPQuery{Name: "vaultType"})
-
-	ListBackupVaultsInput_ByShared = ListBackupVaultsInput.AddMember("ByShared", _Boolean2, &smithytraits.HTTPQuery{Name: "shared"})
-
-	ListBackupVaultsInput_NextToken = ListBackupVaultsInput.AddMember("NextToken", _string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListBackupVaultsInput_MaxResults = ListBackupVaultsInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListBackupVaultsOutput_BackupVaultList = ListBackupVaultsOutput.AddMember("BackupVaultList", _BackupVaultList)
-
-	ListBackupVaultsOutput_NextToken = ListBackupVaultsOutput.AddMember("NextToken", _string)
-
-	ListCopyJobsInput_NextToken = ListCopyJobsInput.AddMember("NextToken", _string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListCopyJobsInput_MaxResults = ListCopyJobsInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListCopyJobsInput_ByResourceArn = ListCopyJobsInput.AddMember("ByResourceArn", _ARN, &smithytraits.HTTPQuery{Name: "resourceArn"})
-
-	ListCopyJobsInput_ByState = ListCopyJobsInput.AddMember("ByState", CopyJobState, &smithytraits.HTTPQuery{Name: "state"})
-
-	ListCopyJobsInput_ByCreatedBefore = ListCopyJobsInput.AddMember("ByCreatedBefore", _timestamp, &smithytraits.HTTPQuery{Name: "createdBefore"})
-
-	ListCopyJobsInput_ByCreatedAfter = ListCopyJobsInput.AddMember("ByCreatedAfter", _timestamp, &smithytraits.HTTPQuery{Name: "createdAfter"})
-
-	ListCopyJobsInput_ByResourceType = ListCopyJobsInput.AddMember("ByResourceType", _ResourceType, &smithytraits.HTTPQuery{Name: "resourceType"})
-
-	ListCopyJobsInput_ByDestinationVaultArn = ListCopyJobsInput.AddMember("ByDestinationVaultArn", _string, &smithytraits.HTTPQuery{Name: "destinationVaultArn"})
-
-	ListCopyJobsInput_ByAccountId = ListCopyJobsInput.AddMember("ByAccountId", _AccountId, &smithytraits.HTTPQuery{Name: "accountId"})
-
-	ListCopyJobsInput_ByCompleteBefore = ListCopyJobsInput.AddMember("ByCompleteBefore", _timestamp, &smithytraits.HTTPQuery{Name: "completeBefore"})
-
-	ListCopyJobsInput_ByCompleteAfter = ListCopyJobsInput.AddMember("ByCompleteAfter", _timestamp, &smithytraits.HTTPQuery{Name: "completeAfter"})
-
-	ListCopyJobsInput_ByParentJobId = ListCopyJobsInput.AddMember("ByParentJobId", _string, &smithytraits.HTTPQuery{Name: "parentJobId"})
-
-	ListCopyJobsInput_ByMessageCategory = ListCopyJobsInput.AddMember("ByMessageCategory", _string, &smithytraits.HTTPQuery{Name: "messageCategory"})
-
-	ListCopyJobsInput_BySourceRecoveryPointArn = ListCopyJobsInput.AddMember("BySourceRecoveryPointArn", _string, &smithytraits.HTTPQuery{Name: "sourceRecoveryPointArn"})
-
-	ListCopyJobsOutput_CopyJobs = ListCopyJobsOutput.AddMember("CopyJobs", _CopyJobsList)
-
-	ListCopyJobsOutput_NextToken = ListCopyJobsOutput.AddMember("NextToken", _string)
-
-	ListCopyJobSummariesInput_AccountId = ListCopyJobSummariesInput.AddMember("AccountId", _AccountId, &smithytraits.HTTPQuery{Name: "AccountId"})
-
-	ListCopyJobSummariesInput_State = ListCopyJobSummariesInput.AddMember("State", CopyJobStatus, &smithytraits.HTTPQuery{Name: "State"})
-
-	ListCopyJobSummariesInput_ResourceType = ListCopyJobSummariesInput.AddMember("ResourceType", _ResourceType, &smithytraits.HTTPQuery{Name: "ResourceType"})
-
-	ListCopyJobSummariesInput_MessageCategory = ListCopyJobSummariesInput.AddMember("MessageCategory", _MessageCategory, &smithytraits.HTTPQuery{Name: "MessageCategory"})
-
-	ListCopyJobSummariesInput_AggregationPeriod = ListCopyJobSummariesInput.AddMember("AggregationPeriod", AggregationPeriod, &smithytraits.HTTPQuery{Name: "AggregationPeriod"})
-
-	ListCopyJobSummariesInput_MaxResults = ListCopyJobSummariesInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListCopyJobSummariesInput_NextToken = ListCopyJobSummariesInput.AddMember("NextToken", _string, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListCopyJobSummariesOutput_CopyJobSummaries = ListCopyJobSummariesOutput.AddMember("CopyJobSummaries", _CopyJobSummaryList)
-
-	ListCopyJobSummariesOutput_AggregationPeriod = ListCopyJobSummariesOutput.AddMember("AggregationPeriod", _string)
-
-	ListCopyJobSummariesOutput_NextToken = ListCopyJobSummariesOutput.AddMember("NextToken", _string)
-
-	ListFrameworksInput_MaxResults = ListFrameworksInput.AddMember("MaxResults", _MaxFrameworkInputs, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListFrameworksInput_NextToken = ListFrameworksInput.AddMember("NextToken", _string, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListFrameworksOutput_Frameworks = ListFrameworksOutput.AddMember("Frameworks", _FrameworkList)
-
-	ListFrameworksOutput_NextToken = ListFrameworksOutput.AddMember("NextToken", _string)
-
-	ListIndexedRecoveryPointsInput_NextToken = ListIndexedRecoveryPointsInput.AddMember("NextToken", _string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListIndexedRecoveryPointsInput_MaxResults = ListIndexedRecoveryPointsInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListIndexedRecoveryPointsInput_SourceResourceArn = ListIndexedRecoveryPointsInput.AddMember("SourceResourceArn", _ARN, &smithytraits.HTTPQuery{Name: "sourceResourceArn"})
-
-	ListIndexedRecoveryPointsInput_CreatedBefore = ListIndexedRecoveryPointsInput.AddMember("CreatedBefore", _timestamp, &smithytraits.HTTPQuery{Name: "createdBefore"})
-
-	ListIndexedRecoveryPointsInput_CreatedAfter = ListIndexedRecoveryPointsInput.AddMember("CreatedAfter", _timestamp, &smithytraits.HTTPQuery{Name: "createdAfter"})
-
-	ListIndexedRecoveryPointsInput_ResourceType = ListIndexedRecoveryPointsInput.AddMember("ResourceType", _ResourceType, &smithytraits.HTTPQuery{Name: "resourceType"})
-
-	ListIndexedRecoveryPointsInput_IndexStatus = ListIndexedRecoveryPointsInput.AddMember("IndexStatus", IndexStatus, &smithytraits.HTTPQuery{Name: "indexStatus"})
-
-	ListIndexedRecoveryPointsOutput_IndexedRecoveryPoints = ListIndexedRecoveryPointsOutput.AddMember("IndexedRecoveryPoints", _IndexedRecoveryPointList)
-
-	ListIndexedRecoveryPointsOutput_NextToken = ListIndexedRecoveryPointsOutput.AddMember("NextToken", _string)
-
-	ListLegalHoldsInput_NextToken = ListLegalHoldsInput.AddMember("NextToken", _string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListLegalHoldsInput_MaxResults = ListLegalHoldsInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListLegalHoldsOutput_NextToken = ListLegalHoldsOutput.AddMember("NextToken", _string)
-
-	ListLegalHoldsOutput_LegalHolds = ListLegalHoldsOutput.AddMember("LegalHolds", _LegalHoldsList)
-
-	ListProtectedResourcesByBackupVaultInput_BackupVaultName = ListProtectedResourcesByBackupVaultInput.AddMember("BackupVaultName", _BackupVaultName, &smithytraits.HTTPLabel{})
-
-	ListProtectedResourcesByBackupVaultInput_BackupVaultAccountId = ListProtectedResourcesByBackupVaultInput.AddMember("BackupVaultAccountId", _AccountId, &smithytraits.HTTPQuery{Name: "backupVaultAccountId"})
-
-	ListProtectedResourcesByBackupVaultInput_NextToken = ListProtectedResourcesByBackupVaultInput.AddMember("NextToken", _string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListProtectedResourcesByBackupVaultInput_MaxResults = ListProtectedResourcesByBackupVaultInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListProtectedResourcesByBackupVaultOutput_Results = ListProtectedResourcesByBackupVaultOutput.AddMember("Results", _ProtectedResourcesList)
-
-	ListProtectedResourcesByBackupVaultOutput_NextToken = ListProtectedResourcesByBackupVaultOutput.AddMember("NextToken", _string)
-
-	ListProtectedResourcesInput_NextToken = ListProtectedResourcesInput.AddMember("NextToken", _string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListProtectedResourcesInput_MaxResults = ListProtectedResourcesInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListProtectedResourcesOutput_Results = ListProtectedResourcesOutput.AddMember("Results", _ProtectedResourcesList)
-
-	ListProtectedResourcesOutput_NextToken = ListProtectedResourcesOutput.AddMember("NextToken", _string)
-
-	ListRecoveryPointsByBackupVaultInput_BackupVaultName = ListRecoveryPointsByBackupVaultInput.AddMember("BackupVaultName", _BackupVaultName, &smithytraits.HTTPLabel{})
-
-	ListRecoveryPointsByBackupVaultInput_BackupVaultAccountId = ListRecoveryPointsByBackupVaultInput.AddMember("BackupVaultAccountId", _AccountId, &smithytraits.HTTPQuery{Name: "backupVaultAccountId"})
-
-	ListRecoveryPointsByBackupVaultInput_NextToken = ListRecoveryPointsByBackupVaultInput.AddMember("NextToken", _string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListRecoveryPointsByBackupVaultInput_MaxResults = ListRecoveryPointsByBackupVaultInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListRecoveryPointsByBackupVaultInput_ByResourceArn = ListRecoveryPointsByBackupVaultInput.AddMember("ByResourceArn", _ARN, &smithytraits.HTTPQuery{Name: "resourceArn"})
-
-	ListRecoveryPointsByBackupVaultInput_ByResourceType = ListRecoveryPointsByBackupVaultInput.AddMember("ByResourceType", _ResourceType, &smithytraits.HTTPQuery{Name: "resourceType"})
-
-	ListRecoveryPointsByBackupVaultInput_ByBackupPlanId = ListRecoveryPointsByBackupVaultInput.AddMember("ByBackupPlanId", _string, &smithytraits.HTTPQuery{Name: "backupPlanId"})
-
-	ListRecoveryPointsByBackupVaultInput_ByCreatedBefore = ListRecoveryPointsByBackupVaultInput.AddMember("ByCreatedBefore", _timestamp, &smithytraits.HTTPQuery{Name: "createdBefore"})
-
-	ListRecoveryPointsByBackupVaultInput_ByCreatedAfter = ListRecoveryPointsByBackupVaultInput.AddMember("ByCreatedAfter", _timestamp, &smithytraits.HTTPQuery{Name: "createdAfter"})
-
-	ListRecoveryPointsByBackupVaultInput_ByParentRecoveryPointArn = ListRecoveryPointsByBackupVaultInput.AddMember("ByParentRecoveryPointArn", _ARN, &smithytraits.HTTPQuery{Name: "parentRecoveryPointArn"})
-
-	ListRecoveryPointsByBackupVaultOutput_NextToken = ListRecoveryPointsByBackupVaultOutput.AddMember("NextToken", _string)
-
-	ListRecoveryPointsByBackupVaultOutput_RecoveryPoints = ListRecoveryPointsByBackupVaultOutput.AddMember("RecoveryPoints", _RecoveryPointByBackupVaultList)
-
-	ListRecoveryPointsByLegalHoldInput_LegalHoldId = ListRecoveryPointsByLegalHoldInput.AddMember("LegalHoldId", _string, &smithytraits.HTTPLabel{})
-
-	ListRecoveryPointsByLegalHoldInput_NextToken = ListRecoveryPointsByLegalHoldInput.AddMember("NextToken", _string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListRecoveryPointsByLegalHoldInput_MaxResults = ListRecoveryPointsByLegalHoldInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListRecoveryPointsByLegalHoldOutput_RecoveryPoints = ListRecoveryPointsByLegalHoldOutput.AddMember("RecoveryPoints", _RecoveryPointsList)
-
-	ListRecoveryPointsByLegalHoldOutput_NextToken = ListRecoveryPointsByLegalHoldOutput.AddMember("NextToken", _string)
-
-	ListRecoveryPointsByResourceInput_ResourceArn = ListRecoveryPointsByResourceInput.AddMember("ResourceArn", _ARN, &smithytraits.HTTPLabel{})
-
-	ListRecoveryPointsByResourceInput_NextToken = ListRecoveryPointsByResourceInput.AddMember("NextToken", _string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListRecoveryPointsByResourceInput_MaxResults = ListRecoveryPointsByResourceInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListRecoveryPointsByResourceInput_ManagedByAWSBackupOnly = ListRecoveryPointsByResourceInput.AddMember("ManagedByAWSBackupOnly", _Boolean2, &smithytraits.HTTPQuery{Name: "managedByAWSBackupOnly"})
-
-	ListRecoveryPointsByResourceOutput_NextToken = ListRecoveryPointsByResourceOutput.AddMember("NextToken", _string)
-
-	ListRecoveryPointsByResourceOutput_RecoveryPoints = ListRecoveryPointsByResourceOutput.AddMember("RecoveryPoints", _RecoveryPointByResourceList)
-
-	ListReportJobsInput_ByReportPlanName = ListReportJobsInput.AddMember("ByReportPlanName", _ReportPlanName, &smithytraits.HTTPQuery{Name: "ReportPlanName"})
-
-	ListReportJobsInput_ByCreationBefore = ListReportJobsInput.AddMember("ByCreationBefore", _timestamp, &smithytraits.HTTPQuery{Name: "CreationBefore"})
-
-	ListReportJobsInput_ByCreationAfter = ListReportJobsInput.AddMember("ByCreationAfter", _timestamp, &smithytraits.HTTPQuery{Name: "CreationAfter"})
-
-	ListReportJobsInput_ByStatus = ListReportJobsInput.AddMember("ByStatus", _string, &smithytraits.HTTPQuery{Name: "Status"})
-
-	ListReportJobsInput_MaxResults = ListReportJobsInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListReportJobsInput_NextToken = ListReportJobsInput.AddMember("NextToken", _string, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListReportJobsOutput_ReportJobs = ListReportJobsOutput.AddMember("ReportJobs", _ReportJobList)
-
-	ListReportJobsOutput_NextToken = ListReportJobsOutput.AddMember("NextToken", _string)
-
-	ListReportPlansInput_MaxResults = ListReportPlansInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListReportPlansInput_NextToken = ListReportPlansInput.AddMember("NextToken", _string, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListReportPlansOutput_ReportPlans = ListReportPlansOutput.AddMember("ReportPlans", _ReportPlanList)
-
-	ListReportPlansOutput_NextToken = ListReportPlansOutput.AddMember("NextToken", _string)
-
-	ListRestoreAccessBackupVaultsInput_BackupVaultName = ListRestoreAccessBackupVaultsInput.AddMember("BackupVaultName", _BackupVaultName, &smithytraits.HTTPLabel{})
-
-	ListRestoreAccessBackupVaultsInput_NextToken = ListRestoreAccessBackupVaultsInput.AddMember("NextToken", _string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListRestoreAccessBackupVaultsInput_MaxResults = ListRestoreAccessBackupVaultsInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListRestoreAccessBackupVaultsOutput_NextToken = ListRestoreAccessBackupVaultsOutput.AddMember("NextToken", _string)
-
-	ListRestoreAccessBackupVaultsOutput_RestoreAccessBackupVaults = ListRestoreAccessBackupVaultsOutput.AddMember("RestoreAccessBackupVaults", _RestoreAccessBackupVaultList)
-
-	ListRestoreJobsByProtectedResourceInput_ResourceArn = ListRestoreJobsByProtectedResourceInput.AddMember("ResourceArn", _ARN, &smithytraits.HTTPLabel{})
-
-	ListRestoreJobsByProtectedResourceInput_ByStatus = ListRestoreJobsByProtectedResourceInput.AddMember("ByStatus", RestoreJobStatus, &smithytraits.HTTPQuery{Name: "status"})
-
-	ListRestoreJobsByProtectedResourceInput_ByRecoveryPointCreationDateAfter = ListRestoreJobsByProtectedResourceInput.AddMember("ByRecoveryPointCreationDateAfter", _timestamp, &smithytraits.HTTPQuery{Name: "recoveryPointCreationDateAfter"})
-
-	ListRestoreJobsByProtectedResourceInput_ByRecoveryPointCreationDateBefore = ListRestoreJobsByProtectedResourceInput.AddMember("ByRecoveryPointCreationDateBefore", _timestamp, &smithytraits.HTTPQuery{Name: "recoveryPointCreationDateBefore"})
-
-	ListRestoreJobsByProtectedResourceInput_NextToken = ListRestoreJobsByProtectedResourceInput.AddMember("NextToken", _string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListRestoreJobsByProtectedResourceInput_MaxResults = ListRestoreJobsByProtectedResourceInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListRestoreJobsByProtectedResourceOutput_RestoreJobs = ListRestoreJobsByProtectedResourceOutput.AddMember("RestoreJobs", _RestoreJobsList)
-
-	ListRestoreJobsByProtectedResourceOutput_NextToken = ListRestoreJobsByProtectedResourceOutput.AddMember("NextToken", _string)
-
-	ListRestoreJobsInput_NextToken = ListRestoreJobsInput.AddMember("NextToken", _string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListRestoreJobsInput_MaxResults = ListRestoreJobsInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListRestoreJobsInput_ByAccountId = ListRestoreJobsInput.AddMember("ByAccountId", _AccountId, &smithytraits.HTTPQuery{Name: "accountId"})
-
-	ListRestoreJobsInput_ByResourceType = ListRestoreJobsInput.AddMember("ByResourceType", _ResourceType, &smithytraits.HTTPQuery{Name: "resourceType"})
-
-	ListRestoreJobsInput_ByCreatedBefore = ListRestoreJobsInput.AddMember("ByCreatedBefore", _timestamp, &smithytraits.HTTPQuery{Name: "createdBefore"})
-
-	ListRestoreJobsInput_ByCreatedAfter = ListRestoreJobsInput.AddMember("ByCreatedAfter", _timestamp, &smithytraits.HTTPQuery{Name: "createdAfter"})
-
-	ListRestoreJobsInput_ByStatus = ListRestoreJobsInput.AddMember("ByStatus", RestoreJobStatus, &smithytraits.HTTPQuery{Name: "status"})
-
-	ListRestoreJobsInput_ByCompleteBefore = ListRestoreJobsInput.AddMember("ByCompleteBefore", _timestamp, &smithytraits.HTTPQuery{Name: "completeBefore"})
-
-	ListRestoreJobsInput_ByCompleteAfter = ListRestoreJobsInput.AddMember("ByCompleteAfter", _timestamp, &smithytraits.HTTPQuery{Name: "completeAfter"})
-
-	ListRestoreJobsInput_ByRestoreTestingPlanArn = ListRestoreJobsInput.AddMember("ByRestoreTestingPlanArn", _ARN, &smithytraits.HTTPQuery{Name: "restoreTestingPlanArn"})
-
-	ListRestoreJobsInput_ByParentJobId = ListRestoreJobsInput.AddMember("ByParentJobId", _string, &smithytraits.HTTPQuery{Name: "parentJobId"})
-
-	ListRestoreJobsOutput_RestoreJobs = ListRestoreJobsOutput.AddMember("RestoreJobs", _RestoreJobsList)
-
-	ListRestoreJobsOutput_NextToken = ListRestoreJobsOutput.AddMember("NextToken", _string)
-
-	ListRestoreJobSummariesInput_AccountId = ListRestoreJobSummariesInput.AddMember("AccountId", _AccountId, &smithytraits.HTTPQuery{Name: "AccountId"})
-
-	ListRestoreJobSummariesInput_State = ListRestoreJobSummariesInput.AddMember("State", RestoreJobState, &smithytraits.HTTPQuery{Name: "State"})
-
-	ListRestoreJobSummariesInput_ResourceType = ListRestoreJobSummariesInput.AddMember("ResourceType", _ResourceType, &smithytraits.HTTPQuery{Name: "ResourceType"})
-
-	ListRestoreJobSummariesInput_AggregationPeriod = ListRestoreJobSummariesInput.AddMember("AggregationPeriod", AggregationPeriod, &smithytraits.HTTPQuery{Name: "AggregationPeriod"})
-
-	ListRestoreJobSummariesInput_MaxResults = ListRestoreJobSummariesInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListRestoreJobSummariesInput_NextToken = ListRestoreJobSummariesInput.AddMember("NextToken", _string, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListRestoreJobSummariesOutput_RestoreJobSummaries = ListRestoreJobSummariesOutput.AddMember("RestoreJobSummaries", _RestoreJobSummaryList)
-
-	ListRestoreJobSummariesOutput_AggregationPeriod = ListRestoreJobSummariesOutput.AddMember("AggregationPeriod", _string)
-
-	ListRestoreJobSummariesOutput_NextToken = ListRestoreJobSummariesOutput.AddMember("NextToken", _string)
-
-	ListRestoreTestingPlansInput_MaxResults = ListRestoreTestingPlansInput.AddMember("MaxResults", _ListRestoreTestingPlansInputMaxResultsInteger, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListRestoreTestingPlansInput_NextToken = ListRestoreTestingPlansInput.AddMember("NextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListRestoreTestingPlansOutput_NextToken = ListRestoreTestingPlansOutput.AddMember("NextToken", smithyprelude.String)
-
-	ListRestoreTestingPlansOutput_RestoreTestingPlans = ListRestoreTestingPlansOutput.AddMember("RestoreTestingPlans", _RestoreTestingPlans)
-
-	ListRestoreTestingSelectionsInput_MaxResults = ListRestoreTestingSelectionsInput.AddMember("MaxResults", _ListRestoreTestingSelectionsInputMaxResultsInteger, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListRestoreTestingSelectionsInput_NextToken = ListRestoreTestingSelectionsInput.AddMember("NextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListRestoreTestingSelectionsInput_RestoreTestingPlanName = ListRestoreTestingSelectionsInput.AddMember("RestoreTestingPlanName", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	ListRestoreTestingSelectionsOutput_NextToken = ListRestoreTestingSelectionsOutput.AddMember("NextToken", smithyprelude.String)
-
-	ListRestoreTestingSelectionsOutput_RestoreTestingSelections = ListRestoreTestingSelectionsOutput.AddMember("RestoreTestingSelections", _RestoreTestingSelections)
-
-	ListScanJobsInput_ByAccountId = ListScanJobsInput.AddMember("ByAccountId", smithyprelude.String, &smithytraits.HTTPQuery{Name: "ByAccountId"})
-
-	ListScanJobsInput_ByBackupVaultName = ListScanJobsInput.AddMember("ByBackupVaultName", smithyprelude.String, &smithytraits.HTTPQuery{Name: "ByBackupVaultName"})
-
-	ListScanJobsInput_ByCompleteAfter = ListScanJobsInput.AddMember("ByCompleteAfter", smithyprelude.Timestamp, &smithytraits.HTTPQuery{Name: "ByCompleteAfter"})
-
-	ListScanJobsInput_ByCompleteBefore = ListScanJobsInput.AddMember("ByCompleteBefore", smithyprelude.Timestamp, &smithytraits.HTTPQuery{Name: "ByCompleteBefore"})
-
-	ListScanJobsInput_ByMalwareScanner = ListScanJobsInput.AddMember("ByMalwareScanner", MalwareScanner, &smithytraits.HTTPQuery{Name: "ByMalwareScanner"})
-
-	ListScanJobsInput_ByRecoveryPointArn = ListScanJobsInput.AddMember("ByRecoveryPointArn", smithyprelude.String, &smithytraits.HTTPQuery{Name: "ByRecoveryPointArn"})
-
-	ListScanJobsInput_ByResourceArn = ListScanJobsInput.AddMember("ByResourceArn", smithyprelude.String, &smithytraits.HTTPQuery{Name: "ByResourceArn"})
-
-	ListScanJobsInput_ByResourceType = ListScanJobsInput.AddMember("ByResourceType", ScanResourceType, &smithytraits.HTTPQuery{Name: "ByResourceType"})
-
-	ListScanJobsInput_ByScanResultStatus = ListScanJobsInput.AddMember("ByScanResultStatus", ScanResultStatus, &smithytraits.HTTPQuery{Name: "ByScanResultStatus"})
-
-	ListScanJobsInput_ByState = ListScanJobsInput.AddMember("ByState", ScanState, &smithytraits.HTTPQuery{Name: "ByState"})
-
-	ListScanJobsInput_MaxResults = ListScanJobsInput.AddMember("MaxResults", _ListScanJobsInputMaxResultsInteger, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListScanJobsInput_NextToken = ListScanJobsInput.AddMember("NextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListScanJobsOutput_NextToken = ListScanJobsOutput.AddMember("NextToken", smithyprelude.String)
-
-	ListScanJobsOutput_ScanJobs = ListScanJobsOutput.AddMember("ScanJobs", _ScanJobs)
-
-	ListScanJobSummariesInput_AccountId = ListScanJobSummariesInput.AddMember("AccountId", _AccountId, &smithytraits.HTTPQuery{Name: "AccountId"})
-
-	ListScanJobSummariesInput_ResourceType = ListScanJobSummariesInput.AddMember("ResourceType", _ResourceType, &smithytraits.HTTPQuery{Name: "ResourceType"})
-
-	ListScanJobSummariesInput_MalwareScanner = ListScanJobSummariesInput.AddMember("MalwareScanner", MalwareScanner, &smithytraits.HTTPQuery{Name: "MalwareScanner"})
-
-	ListScanJobSummariesInput_ScanResultStatus = ListScanJobSummariesInput.AddMember("ScanResultStatus", ScanResultStatus, &smithytraits.HTTPQuery{Name: "ScanResultStatus"})
-
-	ListScanJobSummariesInput_State = ListScanJobSummariesInput.AddMember("State", ScanJobStatus, &smithytraits.HTTPQuery{Name: "State"})
-
-	ListScanJobSummariesInput_AggregationPeriod = ListScanJobSummariesInput.AddMember("AggregationPeriod", AggregationPeriod, &smithytraits.HTTPQuery{Name: "AggregationPeriod"})
-
-	ListScanJobSummariesInput_MaxResults = ListScanJobSummariesInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
-
-	ListScanJobSummariesInput_NextToken = ListScanJobSummariesInput.AddMember("NextToken", _string, &smithytraits.HTTPQuery{Name: "NextToken"})
-
-	ListScanJobSummariesOutput_ScanJobSummaries = ListScanJobSummariesOutput.AddMember("ScanJobSummaries", _ScanJobSummaryList)
-
-	ListScanJobSummariesOutput_AggregationPeriod = ListScanJobSummariesOutput.AddMember("AggregationPeriod", _string)
-
-	ListScanJobSummariesOutput_NextToken = ListScanJobSummariesOutput.AddMember("NextToken", _string)
-
-	ListTagsInput_ResourceArn = ListTagsInput.AddMember("ResourceArn", _ARN, &smithytraits.HTTPLabel{})
-
-	ListTagsInput_NextToken = ListTagsInput.AddMember("NextToken", _string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListTagsInput_MaxResults = ListTagsInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListTagsOutput_NextToken = ListTagsOutput.AddMember("NextToken", _string)
-
-	ListTagsOutput_Tags = ListTagsOutput.AddMember("Tags", _Tags)
-
-	ListTieringConfigurationsInput_MaxResults = ListTieringConfigurationsInput.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListTieringConfigurationsInput_NextToken = ListTieringConfigurationsInput.AddMember("NextToken", _string, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListTieringConfigurationsOutput_TieringConfigurations = ListTieringConfigurationsOutput.AddMember("TieringConfigurations", _TieringConfigurationsList)
-
-	ListTieringConfigurationsOutput_NextToken = ListTieringConfigurationsOutput.AddMember("NextToken", _string)
-
-	PutBackupVaultAccessPolicyInput_BackupVaultName = PutBackupVaultAccessPolicyInput.AddMember("BackupVaultName", _BackupVaultName, &smithytraits.HTTPLabel{})
-
-	PutBackupVaultAccessPolicyInput_Policy = PutBackupVaultAccessPolicyInput.AddMember("Policy", _IAMPolicy)
-
-	PutBackupVaultLockConfigurationInput_BackupVaultName = PutBackupVaultLockConfigurationInput.AddMember("BackupVaultName", _BackupVaultName, &smithytraits.HTTPLabel{})
-
-	PutBackupVaultLockConfigurationInput_MinRetentionDays = PutBackupVaultLockConfigurationInput.AddMember("MinRetentionDays", _Long)
-
-	PutBackupVaultLockConfigurationInput_MaxRetentionDays = PutBackupVaultLockConfigurationInput.AddMember("MaxRetentionDays", _Long)
-
-	PutBackupVaultLockConfigurationInput_ChangeableForDays = PutBackupVaultLockConfigurationInput.AddMember("ChangeableForDays", _Long)
-
-	PutBackupVaultNotificationsInput_BackupVaultName = PutBackupVaultNotificationsInput.AddMember("BackupVaultName", _BackupVaultName, &smithytraits.HTTPLabel{})
-
-	PutBackupVaultNotificationsInput_SNSTopicArn = PutBackupVaultNotificationsInput.AddMember("SNSTopicArn", _ARN)
-
-	PutBackupVaultNotificationsInput_BackupVaultEvents = PutBackupVaultNotificationsInput.AddMember("BackupVaultEvents", _BackupVaultEvents)
-
-	PutRestoreValidationResultInput_RestoreJobId = PutRestoreValidationResultInput.AddMember("RestoreJobId", _RestoreJobId, &smithytraits.HTTPLabel{})
-
-	PutRestoreValidationResultInput_ValidationStatus = PutRestoreValidationResultInput.AddMember("ValidationStatus", RestoreValidationStatus)
-
-	PutRestoreValidationResultInput_ValidationStatusMessage = PutRestoreValidationResultInput.AddMember("ValidationStatusMessage", _string)
-
-	RevokeRestoreAccessBackupVaultInput_BackupVaultName = RevokeRestoreAccessBackupVaultInput.AddMember("BackupVaultName", _BackupVaultName, &smithytraits.HTTPLabel{})
-
-	RevokeRestoreAccessBackupVaultInput_RestoreAccessBackupVaultArn = RevokeRestoreAccessBackupVaultInput.AddMember("RestoreAccessBackupVaultArn", _ARN, &smithytraits.HTTPLabel{})
-
-	RevokeRestoreAccessBackupVaultInput_RequesterComment = RevokeRestoreAccessBackupVaultInput.AddMember("RequesterComment", _RequesterComment, &smithytraits.HTTPQuery{Name: "requesterComment"})
-
-	StartBackupJobInput_BackupVaultName = StartBackupJobInput.AddMember("BackupVaultName", _BackupVaultName)
-
-	StartBackupJobInput_LogicallyAirGappedBackupVaultArn = StartBackupJobInput.AddMember("LogicallyAirGappedBackupVaultArn", _ARN)
-
-	StartBackupJobInput_ResourceArn = StartBackupJobInput.AddMember("ResourceArn", _ARN)
-
-	StartBackupJobInput_IamRoleArn = StartBackupJobInput.AddMember("IamRoleArn", _IAMRoleArn)
-
-	StartBackupJobInput_IdempotencyToken = StartBackupJobInput.AddMember("IdempotencyToken", _string)
-
-	StartBackupJobInput_StartWindowMinutes = StartBackupJobInput.AddMember("StartWindowMinutes", _WindowMinutes)
-
-	StartBackupJobInput_CompleteWindowMinutes = StartBackupJobInput.AddMember("CompleteWindowMinutes", _WindowMinutes)
-
-	StartBackupJobInput_Lifecycle = StartBackupJobInput.AddMember("Lifecycle", Lifecycle)
-
-	StartBackupJobInput_RecoveryPointTags = StartBackupJobInput.AddMember("RecoveryPointTags", _Tags)
-
-	StartBackupJobInput_BackupOptions = StartBackupJobInput.AddMember("BackupOptions", _BackupOptions)
-
-	StartBackupJobInput_Index = StartBackupJobInput.AddMember("Index", Index)
-
-	StartBackupJobOutput_BackupJobId = StartBackupJobOutput.AddMember("BackupJobId", _string)
-
-	StartBackupJobOutput_RecoveryPointArn = StartBackupJobOutput.AddMember("RecoveryPointArn", _ARN)
-
-	StartBackupJobOutput_CreationDate = StartBackupJobOutput.AddMember("CreationDate", _timestamp)
-
-	StartBackupJobOutput_IsParent = StartBackupJobOutput.AddMember("IsParent", _Boolean2)
-
-	StartCopyJobInput_RecoveryPointArn = StartCopyJobInput.AddMember("RecoveryPointArn", _ARN)
-
-	StartCopyJobInput_SourceBackupVaultName = StartCopyJobInput.AddMember("SourceBackupVaultName", _BackupVaultName)
-
-	StartCopyJobInput_DestinationBackupVaultArn = StartCopyJobInput.AddMember("DestinationBackupVaultArn", _ARN)
-
-	StartCopyJobInput_IamRoleArn = StartCopyJobInput.AddMember("IamRoleArn", _IAMRoleArn)
-
-	StartCopyJobInput_IdempotencyToken = StartCopyJobInput.AddMember("IdempotencyToken", _string)
-
-	StartCopyJobInput_Lifecycle = StartCopyJobInput.AddMember("Lifecycle", Lifecycle)
-
-	StartCopyJobOutput_CopyJobId = StartCopyJobOutput.AddMember("CopyJobId", _string)
-
-	StartCopyJobOutput_CreationDate = StartCopyJobOutput.AddMember("CreationDate", _timestamp)
-
-	StartCopyJobOutput_IsParent = StartCopyJobOutput.AddMember("IsParent", _Boolean2)
-
-	StartReportJobInput_ReportPlanName = StartReportJobInput.AddMember("ReportPlanName", _ReportPlanName, &smithytraits.HTTPLabel{})
-
-	StartReportJobInput_IdempotencyToken = StartReportJobInput.AddMember("IdempotencyToken", _string)
-
-	StartReportJobOutput_ReportJobId = StartReportJobOutput.AddMember("ReportJobId", _ReportJobId)
-
-	StartRestoreJobInput_RecoveryPointArn = StartRestoreJobInput.AddMember("RecoveryPointArn", _ARN)
-
-	StartRestoreJobInput_Metadata = StartRestoreJobInput.AddMember("Metadata", _Metadata)
-
-	StartRestoreJobInput_IamRoleArn = StartRestoreJobInput.AddMember("IamRoleArn", _IAMRoleArn)
-
-	StartRestoreJobInput_IdempotencyToken = StartRestoreJobInput.AddMember("IdempotencyToken", _string)
-
-	StartRestoreJobInput_ResourceType = StartRestoreJobInput.AddMember("ResourceType", _ResourceType)
-
-	StartRestoreJobInput_CopySourceTagsToRestoredResource = StartRestoreJobInput.AddMember("CopySourceTagsToRestoredResource", _Boolean2)
-
-	StartRestoreJobOutput_RestoreJobId = StartRestoreJobOutput.AddMember("RestoreJobId", _RestoreJobId)
-
-	StartScanJobInput_BackupVaultName = StartScanJobInput.AddMember("BackupVaultName", smithyprelude.String)
-
-	StartScanJobInput_ContinuousScanEndTime = StartScanJobInput.AddMember("ContinuousScanEndTime", smithyprelude.Timestamp)
-
-	StartScanJobInput_IamRoleArn = StartScanJobInput.AddMember("IamRoleArn", smithyprelude.String)
-
-	StartScanJobInput_IdempotencyToken = StartScanJobInput.AddMember("IdempotencyToken", smithyprelude.String)
-
-	StartScanJobInput_MalwareScanner = StartScanJobInput.AddMember("MalwareScanner", MalwareScanner)
-
-	StartScanJobInput_RecoveryPointArn = StartScanJobInput.AddMember("RecoveryPointArn", smithyprelude.String)
-
-	StartScanJobInput_ScanBaseRecoveryPointArn = StartScanJobInput.AddMember("ScanBaseRecoveryPointArn", smithyprelude.String)
-
-	StartScanJobInput_ScanMode = StartScanJobInput.AddMember("ScanMode", ScanMode)
-
-	StartScanJobInput_ScannerRoleArn = StartScanJobInput.AddMember("ScannerRoleArn", smithyprelude.String)
-
-	StartScanJobOutput_CreationDate = StartScanJobOutput.AddMember("CreationDate", smithyprelude.Timestamp)
-
-	StartScanJobOutput_ScanJobId = StartScanJobOutput.AddMember("ScanJobId", smithyprelude.String)
-
-	StopBackupJobInput_BackupJobId = StopBackupJobInput.AddMember("BackupJobId", _string, &smithytraits.HTTPLabel{})
-
-	TagResourceInput_ResourceArn = TagResourceInput.AddMember("ResourceArn", _ARN, &smithytraits.HTTPLabel{})
-
-	TagResourceInput_Tags = TagResourceInput.AddMember("Tags", _Tags)
-
-	UntagResourceInput_ResourceArn = UntagResourceInput.AddMember("ResourceArn", _ARN, &smithytraits.HTTPLabel{})
-
-	UntagResourceInput_TagKeyList = UntagResourceInput.AddMember("TagKeyList", _TagKeyList)
-
-	UpdateBackupPlanInput_BackupPlanId = UpdateBackupPlanInput.AddMember("BackupPlanId", _string, &smithytraits.HTTPLabel{})
-
-	UpdateBackupPlanInput_BackupPlan = UpdateBackupPlanInput.AddMember("BackupPlan", BackupPlanInput)
-
-	UpdateBackupPlanOutput_BackupPlanId = UpdateBackupPlanOutput.AddMember("BackupPlanId", _string)
-
-	UpdateBackupPlanOutput_BackupPlanArn = UpdateBackupPlanOutput.AddMember("BackupPlanArn", _ARN)
-
-	UpdateBackupPlanOutput_CreationDate = UpdateBackupPlanOutput.AddMember("CreationDate", _timestamp)
-
-	UpdateBackupPlanOutput_VersionId = UpdateBackupPlanOutput.AddMember("VersionId", _string)
-
-	UpdateBackupPlanOutput_AdvancedBackupSettings = UpdateBackupPlanOutput.AddMember("AdvancedBackupSettings", _AdvancedBackupSettings)
-
-	UpdateBackupPlanOutput_ScanSettings = UpdateBackupPlanOutput.AddMember("ScanSettings", _ScanSettings)
-
-	UpdateFrameworkInput_FrameworkName = UpdateFrameworkInput.AddMember("FrameworkName", _FrameworkName, &smithytraits.HTTPLabel{})
-
-	UpdateFrameworkInput_FrameworkDescription = UpdateFrameworkInput.AddMember("FrameworkDescription", _FrameworkDescription)
-
-	UpdateFrameworkInput_FrameworkControls = UpdateFrameworkInput.AddMember("FrameworkControls", _FrameworkControls)
-
-	UpdateFrameworkInput_IdempotencyToken = UpdateFrameworkInput.AddMember("IdempotencyToken", _string)
-
-	UpdateFrameworkOutput_FrameworkName = UpdateFrameworkOutput.AddMember("FrameworkName", _FrameworkName)
-
-	UpdateFrameworkOutput_FrameworkArn = UpdateFrameworkOutput.AddMember("FrameworkArn", _ARN)
-
-	UpdateFrameworkOutput_CreationTime = UpdateFrameworkOutput.AddMember("CreationTime", _timestamp)
-
-	UpdateGlobalSettingsInput_GlobalSettings = UpdateGlobalSettingsInput.AddMember("GlobalSettings", _GlobalSettings)
-
-	UpdateRecoveryPointIndexSettingsInput_BackupVaultName = UpdateRecoveryPointIndexSettingsInput.AddMember("BackupVaultName", _BackupVaultName, &smithytraits.HTTPLabel{})
-
-	UpdateRecoveryPointIndexSettingsInput_RecoveryPointArn = UpdateRecoveryPointIndexSettingsInput.AddMember("RecoveryPointArn", _ARN, &smithytraits.HTTPLabel{})
-
-	UpdateRecoveryPointIndexSettingsInput_IamRoleArn = UpdateRecoveryPointIndexSettingsInput.AddMember("IamRoleArn", _IAMRoleArn)
-
-	UpdateRecoveryPointIndexSettingsInput_Index = UpdateRecoveryPointIndexSettingsInput.AddMember("Index", Index)
-
-	UpdateRecoveryPointIndexSettingsOutput_BackupVaultName = UpdateRecoveryPointIndexSettingsOutput.AddMember("BackupVaultName", _BackupVaultName)
-
-	UpdateRecoveryPointIndexSettingsOutput_RecoveryPointArn = UpdateRecoveryPointIndexSettingsOutput.AddMember("RecoveryPointArn", _ARN)
-
-	UpdateRecoveryPointIndexSettingsOutput_IndexStatus = UpdateRecoveryPointIndexSettingsOutput.AddMember("IndexStatus", IndexStatus)
-
-	UpdateRecoveryPointIndexSettingsOutput_Index = UpdateRecoveryPointIndexSettingsOutput.AddMember("Index", Index)
-
-	UpdateRecoveryPointLifecycleInput_BackupVaultName = UpdateRecoveryPointLifecycleInput.AddMember("BackupVaultName", _BackupVaultName, &smithytraits.HTTPLabel{})
-
-	UpdateRecoveryPointLifecycleInput_RecoveryPointArn = UpdateRecoveryPointLifecycleInput.AddMember("RecoveryPointArn", _ARN, &smithytraits.HTTPLabel{})
-
-	UpdateRecoveryPointLifecycleInput_Lifecycle = UpdateRecoveryPointLifecycleInput.AddMember("Lifecycle", Lifecycle)
-
-	UpdateRecoveryPointLifecycleOutput_BackupVaultArn = UpdateRecoveryPointLifecycleOutput.AddMember("BackupVaultArn", _ARN)
-
-	UpdateRecoveryPointLifecycleOutput_RecoveryPointArn = UpdateRecoveryPointLifecycleOutput.AddMember("RecoveryPointArn", _ARN)
-
-	UpdateRecoveryPointLifecycleOutput_Lifecycle = UpdateRecoveryPointLifecycleOutput.AddMember("Lifecycle", Lifecycle)
-
-	UpdateRecoveryPointLifecycleOutput_CalculatedLifecycle = UpdateRecoveryPointLifecycleOutput.AddMember("CalculatedLifecycle", CalculatedLifecycle)
-
-	UpdateRegionSettingsInput_ResourceTypeOptInPreference = UpdateRegionSettingsInput.AddMember("ResourceTypeOptInPreference", _ResourceTypeOptInPreference)
-
-	UpdateRegionSettingsInput_ResourceTypeManagementPreference = UpdateRegionSettingsInput.AddMember("ResourceTypeManagementPreference", _ResourceTypeManagementPreference)
-
-	UpdateReportPlanInput_ReportPlanName = UpdateReportPlanInput.AddMember("ReportPlanName", _ReportPlanName, &smithytraits.HTTPLabel{})
-
-	UpdateReportPlanInput_ReportPlanDescription = UpdateReportPlanInput.AddMember("ReportPlanDescription", _ReportPlanDescription)
-
-	UpdateReportPlanInput_ReportDeliveryChannel = UpdateReportPlanInput.AddMember("ReportDeliveryChannel", ReportDeliveryChannel)
-
-	UpdateReportPlanInput_ReportSetting = UpdateReportPlanInput.AddMember("ReportSetting", ReportSetting)
-
-	UpdateReportPlanInput_IdempotencyToken = UpdateReportPlanInput.AddMember("IdempotencyToken", _string)
-
-	UpdateReportPlanOutput_ReportPlanName = UpdateReportPlanOutput.AddMember("ReportPlanName", _ReportPlanName)
-
-	UpdateReportPlanOutput_ReportPlanArn = UpdateReportPlanOutput.AddMember("ReportPlanArn", _ARN)
-
-	UpdateReportPlanOutput_CreationTime = UpdateReportPlanOutput.AddMember("CreationTime", _timestamp)
-
-	UpdateRestoreTestingPlanInput_RestoreTestingPlan = UpdateRestoreTestingPlanInput.AddMember("RestoreTestingPlan", RestoreTestingPlanForUpdate)
-
-	UpdateRestoreTestingPlanInput_RestoreTestingPlanName = UpdateRestoreTestingPlanInput.AddMember("RestoreTestingPlanName", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	UpdateRestoreTestingPlanOutput_CreationTime = UpdateRestoreTestingPlanOutput.AddMember("CreationTime", smithyprelude.Timestamp)
-
-	UpdateRestoreTestingPlanOutput_RestoreTestingPlanArn = UpdateRestoreTestingPlanOutput.AddMember("RestoreTestingPlanArn", smithyprelude.String)
-
-	UpdateRestoreTestingPlanOutput_RestoreTestingPlanName = UpdateRestoreTestingPlanOutput.AddMember("RestoreTestingPlanName", smithyprelude.String)
-
-	UpdateRestoreTestingPlanOutput_UpdateTime = UpdateRestoreTestingPlanOutput.AddMember("UpdateTime", smithyprelude.Timestamp)
-
-	UpdateRestoreTestingSelectionInput_RestoreTestingPlanName = UpdateRestoreTestingSelectionInput.AddMember("RestoreTestingPlanName", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	UpdateRestoreTestingSelectionInput_RestoreTestingSelection = UpdateRestoreTestingSelectionInput.AddMember("RestoreTestingSelection", RestoreTestingSelectionForUpdate)
-
-	UpdateRestoreTestingSelectionInput_RestoreTestingSelectionName = UpdateRestoreTestingSelectionInput.AddMember("RestoreTestingSelectionName", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	UpdateRestoreTestingSelectionOutput_CreationTime = UpdateRestoreTestingSelectionOutput.AddMember("CreationTime", smithyprelude.Timestamp)
-
-	UpdateRestoreTestingSelectionOutput_RestoreTestingPlanArn = UpdateRestoreTestingSelectionOutput.AddMember("RestoreTestingPlanArn", smithyprelude.String)
-
-	UpdateRestoreTestingSelectionOutput_RestoreTestingPlanName = UpdateRestoreTestingSelectionOutput.AddMember("RestoreTestingPlanName", smithyprelude.String)
-
-	UpdateRestoreTestingSelectionOutput_RestoreTestingSelectionName = UpdateRestoreTestingSelectionOutput.AddMember("RestoreTestingSelectionName", smithyprelude.String)
-
-	UpdateRestoreTestingSelectionOutput_UpdateTime = UpdateRestoreTestingSelectionOutput.AddMember("UpdateTime", smithyprelude.Timestamp)
-
-	UpdateTieringConfigurationInput_TieringConfigurationName = UpdateTieringConfigurationInput.AddMember("TieringConfigurationName", _TieringConfigurationName, &smithytraits.HTTPLabel{})
-
-	UpdateTieringConfigurationInput_TieringConfiguration = UpdateTieringConfigurationInput.AddMember("TieringConfiguration", TieringConfigurationInputForUpdate)
-
-	UpdateTieringConfigurationOutput_TieringConfigurationArn = UpdateTieringConfigurationOutput.AddMember("TieringConfigurationArn", _ARN)
-
-	UpdateTieringConfigurationOutput_TieringConfigurationName = UpdateTieringConfigurationOutput.AddMember("TieringConfigurationName", _TieringConfigurationName)
-
-	UpdateTieringConfigurationOutput_CreationTime = UpdateTieringConfigurationOutput.AddMember("CreationTime", _timestamp)
-
-	UpdateTieringConfigurationOutput_LastUpdatedTime = UpdateTieringConfigurationOutput.AddMember("LastUpdatedTime", _timestamp)
-
+const ns = "com.amazonaws.backup"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eYfYz,
+	elSXj,
+	ey3VM,
+	evlTc,
+	ePDK8,
+	e1lll,
+	ejkxB,
+	ejDg3,
+	ej1bj,
+	ezCba,
+	eKBtQ,
+	eX5lt,
+	eMtk0,
+	eLBoG,
+	eUf7W,
+	eFbR4,
+	eXuou,
+	e6FKn,
+	e8R2M,
+	eNLfs,
+	eW8pk,
+	e1huk,
+	erEHk,
+	eHMdb,
+	eev5x,
+	eHYTe,
+	eDEyz,
+	e9Uen,
+	e0bU3,
+	eUDDl,
+	erd0u,
+	ewcMS,
+	eUF77,
+	eEKT1,
+	eCGDs,
+	eHtTM,
+	emWP4,
+	eYTG3,
+	eLpID,
+	eRV7U,
+	emLRE,
+	eBDl7,
+	eQHOx,
+	e5Ohh,
+	eu612,
+	enPrT,
+	ehp57,
+	eERJa,
+	eV3pV,
+	eqYDw,
+	eJGmP,
+	e34IT,
+	e3bjb,
+	eff8C,
+	edDhy,
+	eq8Ak,
+	eKDpJ,
+	ebvVw,
+	eRGUY,
+	eIyQj,
+	eiRs3,
+	ec3a1,
+	eSuC3,
+	eHB9I,
+	eGQwS,
+	e6pVo,
+	eCzGV,
+	edP4l,
+	e20GD,
+	eM6rZ,
+	eJqzh,
+	eF5uL,
+	eGFco,
+	eRKqU,
+	eSTuO,
+	ek7hy,
+	e5P04,
+	eAfs6,
+	e8UfF,
+	eqX1y,
+	esVTg,
+	eSJJn,
+	eAZ95,
+	eRZ7C,
+	eUanQ,
+	e7oaO,
+	e1NR2,
+	e3gXV,
+	eh7oR,
+	eSc4v,
+	eVH46,
+	eBNHD,
+	eCQtg,
+	em9RF,
+	eVHzF,
+	evbiu,
+	exCeJ,
+	etX1F,
+	eDpaH,
+	eOpbh,
+	eH5Ke,
+	eAsMf,
+	eGsbO,
+	eDsGR,
+	eTF9d,
+	edZFM,
+	edzNy,
+	eeZSq,
+	erYJH,
+	eVWQo,
+	eCwPK,
+	etjOE,
+	exgVb,
+	ebxRb,
+	eICqR,
+	ec2kl,
+	eL967,
+	ehnfE,
+	esExL, eTS9n, eqqBd,
+	ejXtU,
+	edoNC,
+	ejpwh,
+	eIyn2,
+	eLlWG, ee7Hg, e12SO, evQNU, evhUY, ejifa, e2Y0N, eN3Uq,
+	eB6R6,
+	etatG, e53cE, eWfsG,
+	eMo4n, eVNmD,
+	eZ4ha, e94ay, eoWT2, e0dxb,
+	eJr30, emw19, ecjwi, e7X3i,
+	ev1yG, eHkzl, ebcPK, efxj6, e3BG5, elhkB, eP0Q1,
+	ev8pW,
+	eqkhu, e1b2m,
+	ef7oE, e0FDx, eAwN9, ehsuX, eSTt6, emC2t, e2RUz, ecb4g, eD5Do, eFNUr, eKYyQ, eHo2i, eKnyh, eAvzH, euqVW, eOmQW, eYbEg, ebdEU, e4BCk, eborH, eNIUz, eSUQd, eL8M6, en8Rq, e7Zog, edbrm, ei6SA, e7yYR, eBYSb, e6OVd, e5bc9,
+	eWpC8, eIvL1, eEL5r,
+	ecOdO, eB9sY,
+	ed4Ae, eElOL, epkbz, esfwv, eGcDc, eLEyW, eravk, eFyCX, eeP7V, eu1I9,
+	exVL7, eGiL6, eqz1O, etJ73, eUsCB, eKxp6, eyj3B, e2B1e, ezy32, eGwTE, eBrxq, enTaD,
+	edMia, ebamP, eg9B3, euMIa, egQk5, eLXwa, ekbsy, e4rKM, eqj1t,
+	eV6Ho, emSLw,
+	efxcq,
+	erWyc, eVYJj, e4wUE,
+	eUBWi,
+	e9n3A, ee073, eVuUh, e8N40, evVBk,
+	eE3fH, eITTa, ef8P0, ehEUL, enTaA,
+	egVpT,
+	evcbN, eVgyc,
+	eJ0ib, eUH66, eSeLh, eNRMY, eRoOi, e0e6f, etbwz, exS9A, eNhG6, exfLz,
+	eURsV, exuIp,
+	eooay, eWx9M, ebIA6,
+	escnF, eGek0,
+	esUtA, ej12P, embi9, edYFZ, elh41, eNOjk, eAvHe, e4adF, eXiMH, e3mGs, eGFJJ, eFJaf, esiZG, exjzJ, ewqWZ, e3IQs,
+	eVJCh, eXQmN, eP0Y9, eqVhL, esEhA, evKqR, eiMWW, eXTvB, eHueu, eAWXZ, eJ9HN, eHwKD, ewG72, exK0i, e4E8A,
+	emGLI,
+	e9nGB, e4gNM,
+	egVej, etfUo,
+	eW3g3, e0Ip6, eHtGa, ehM7W, eDoVV, eUidA, eOu6g,
+	eUgTi,
+	e57AA, eIGff,
+	epBjC, ewqaO, efFBh, e47lv, eJGd1, eEbDJ, e1AgU,
+	eSdaS,
+	ewGpo, exVCP, eFYNJ, eiPh5, eYuWY, eqi8A, eRTVN, eyxXi, etpgP, e9ogI, eNgWh, etsiQ, eRUpY, eIcjU, eXUSa, eLp2G, e1l41, eThNn, ee86V, erPlI, eePQj, e7uar, eBKHZ, eLNa0, ekV4w, eVd94, eaCOf, eysNr, eM9WY, erdDZ, eJG4I, eWfX5, ePJux, eFjkH, e2DcK, e9s8N, ezPyY, e8RU7,
+	e837u, eTHYb,
+	eGrGn, eyytE,
+	ewYB6, eeJyf, eq2TA, e01Rv, e78UM, ezryR, eEDUN, eeKWx, eWIdk, efPwI, epIx3, ehgYA, ecSIQ, eEcfe, e5K8B,
+	esRxw,
+	e34b7,
+	eQ92R,
+	e55Js,
+	e5WZN, eZmqQ, el81m,
+	eOhbw, e7apd,
+	erMfe, eXbHP, eVavs, efUDD,
+	eXxWM,
+	e5NyI, eo6JK, e4pc9,
+	eZBFB, eNj49,
+	eOjwb, eoVOW, eWtH0, eekJx, ev9HD,
+	e4nsQ, epY6Z,
+	evFwt,
+	erXRE, ec5iI, eNc7w, eKBFA, eCT2L,
+	eX9rO, efCHB, ebYPL,
+	egcsK, eWf0t,
+	eMimy,
+	eqOCB, eja9y, eqySx, ekeMX,
+	eWkfO, e2GdP, eMTHf,
+	eQB44, evB0l,
+	eLcij, e9X25, eif5d, elbP7, erSad, eA4Dy, eeheV, egX1J, e77R3, eJ8AA, etZmD, egSuE, ep7Cq, eFJez, e6qrd, eXfFv, eZvse, eNgYz, e1CHe, ehw4D, eOJ3T, eVego, eORdA, eRDpY, eqhLO, eUwRp, esUzA, eGSQp,
+	eSv81, ePoYz, ecOFO,
+	emcie, ekA9V,
+	e7D95, eklJA, e4Gin, ed1Ay, eIM5r, eAuwk,
+	ecrz6, egn9Y, eBHDl, eCi3H, eeNiv, eaY93, eGrpX, ebm3u, epLZ7, eMcSK, e7Qpi, e6M9k,
+	ezMpx, esnaf, eM57C, eEdwQ, eamKL, eE7tx, eMNyy, eou1G, e2cl4,
+	eEJqn, eAhyp,
+	e1x0x,
+	ezfvY,
+	eDLkf, etjk5, eB0An,
+	eVgEv, eIFn3, ejvGI, esGIb, eUgnc,
+	eeP2r, ehwJT, eFfVt,
+	eLB7i, eqZsp,
+	eUdr4, eZVSL, ehESO, e2XHB, eiZ1J, eE3qY, e415U,
+	eczJm, eKdJJ, eWuDl, eOM7o,
+	eU2C9, eZ9i9,
+	e9xNi,
+	elFVY, ex4g7,
+	eqWUn,
+	eJvkO, eCgtT, eMDI4,
+	eS6Vi,
+	eUrE6,
+	ebKMl,
+	eMBZB,
+	eftNR, eVFFw, eTMYY,
+	eRH8f, euXBk,
+	em2Ul, eIJWp,
+	ejY7n, eqKMF, eFzNM, e5wik, emtZj, eeavf, eL0M2, eCaFJ, eNvYK, euXCX,
+	eJogP, ePFca,
+	e3VvC, eYJj4, eADn6, elKL7, eYEqO,
+	eEd6S,
+	eKsSt, eZVNu, epcHR, eEUYk, eQM8Y,
+	eZR0K, evxAd, eiqIo, ep9Fj, eKCxU,
+	ewoc1, eWAzW, enS9u, eY1wh, ehYOR,
+	eAptU,
+	eFxAN, eKIKz, eqZCp,
+	e6LPT, exmT7,
+	eGmsc, eTL3w, e6MRC, ezL3l, eGNDL, eBCd5,
+	eWHVU, eGN8C, et8rA, eGOzy, eajer, eTBjh,
+	eW25V, enjTh, eouU8, easrf, eLxfG, e47H4, elcY7, eJEcU,
+	erdiL, esv8y,
+	exUzo, ePhaN, elYLs, e20FS, ewKKr,
+	eksqu, ea3p9, eEsDB, e487d, eXl4H,
+	ejcrT, e73Lg, eRnwy,
+	eeC8n, erXKc, eSrIW, enVr9, e5nyE,
+	ezmCN, eHDrJ, eIgIX, e2ZbE, elZin, eBcoc, eNT34, eaKHe, euMKt, elGpa, eRUA9, egbCX,
+	eB8th,
+	ewpdh,
+	e7haU,
+	eDSNk, e8uJf,
+	eMzEI,
+	eZoMT,
+	eMztD,
+	eneQO, e2bNp, eJ7Kd, e4lBX,
+	ehAv0,
+	eUp9P,
+	eWgqj, eDLXK,
+	e1kWs,
+	eXYwW,
+	e8P1L,
+	eRgdr,
+	eAobr, erDg5, emqdo,
+	eTL6s,
+	eGVF2,
+	eYnqx, eUzxv, eGY2G, ex4kH, evC7M,
+	exkb6, ejQMH, eZbxW,
+	eNPu5, efcYZ, epi3W, eEuTx,
+	e7vPC,
+	eKiVK,
+	eyDnR, ecHXq, e0Hf0, epeWP, eL40I, eHy60, eGkzZ,
+	eteNL, ejwpw, eRXX5,
+	e3B5P, eTmwu,
+	el2I7,
+	e1uB9, eJPTO, eYKrq, e7UlA, eBhnd, ecIEm, eqBZF, eYqZ9, eNrt9, eEUdW, eQveP, ewqIe, eDz1n, egSLj, eEW5P, eIGnT, eYhjf, esiKP, eUP7X, elYu6, enc62, e5kak, eXxca, eLLdw, eHbi4, eViJQ, ef0qZ, eo5BR, evjcM,
+	esjzj, egcjc,
+	eEfo6, ebhUc, ej7gw, eKAUT, eyVAI, e8X7C, ev5K6, eeUHT, epRlR, ejSL7, eTEE8, eqkhg, edl6D, eVqVs, ecIqg, eKePn,
+	elfLM, e49CX,
+	e0nWf, eUL7B, edV17, ecOOw, etVvt, e1nvO, efVKH, eZUoF, ehLlW,
+	emxzp, egJfx, evcSY, ekGoo, euVvA,
+	evTWF, e8e3v, esDqM, ejUxL,
+	eM0GW, ePgc7,
+	ebIhx, e2oEy, eWYyk, ezI31, eXwES, eflwE, eyYyJ, eaS4c,
+	esvEb,
+	eG8Ou, ezueg, e2j4Y, eaZQX,
+	enLVh, eY2sO, eHSyH,
+	exzj7, etXDk, eyZEo, eBO6D, el4ZH, eV7qc, eNTPn, eJ6Np, eyz9s,
+	e6JpF,
+	eAO9M, ecqQ9,
+	eD8EA, exOPL, eaclJ, e3VXh, eml7F, eXQeQ, ekbQc, eU8CX, eOMof, e7vJm,
+	ekBDb,
+	eV6qo, ecKt7,
+	ezZS5,
+	eViP2, et3of, evJSR, ekWWc, eC82S, efTet, eOWqL,
+	elDoq, ejxG8, eo2bo, e1DjX, esWrH,
+	eop70,
+	eL3Ec,
+	eCmua, ekE7L,
+	epBnT, e6e1t,
+	evunP, e40ow, eYgrR, ekDB3, eOazh,
+	esXYQ, eeKrU, eN3T5, evJfG,
+	eziBD, eCPwT,
+	egfo9,
+	exM32, enu4E,
+	eiPsL, enAjp, e6yle,
+	eVgOe, eZ42f, eSJJy,
+	ercz1, egtNU, eh4U2,
+	eI62q, eOoS1,
+	ea0ju, eNiyi,
+	eN1kr, eQfzx, eZHvW, eqYnj, eWtRX, e0eSp,
+	eOt75, eyoah, eVhAt, eHsN2,
+	e62hD, eARrO,
+	e95ZP,
+	eTOxd, e3WIc,
+	ehPKe, ejFUh, eBRdm, e3mzE, eRmnN, eoGl4, eUBTC, eTaPO, eZ6VT, eaYbu, eW8N1, eFiDO, e1doT, eEZJ6, ey85j, e3d5b, evKHv, eUkTF, eLUXL, ebHqE, ejTYS, eyNjq, e1eLg, eMV0m,
+	eZxIy, eIWEP, e50LK, eCFRo, eK31h, eQuOT, eEAwY, ebHIe, ewGbN,
+	e3A4O, eD1Bt, eTqyr, eDtX3, eRzig, enkMp,
+	e8wPT, ekx7c, eeQRs, eESn5, eRuvL, e5yh5, e5gT7, eNK8g,
+	exA54, epN6G,
+	ejXrm, eRQry, eHHf8, et7C8, ejiAn, eeMSB,
+	eAUiT, eDusB, eewQI, eQX9O, e7uav, eqgqZ, eKdZ6, eNTfd, engKn, eNiwt, eayza,
+	ebhHR, e3DdA, esND6, eogfk, e82DC, ekBar, eysS7, eX8lJ, eKM2z,
+	e6koJ, emkWQ, e3oPe, ex2wi, eilDI,
+	e3fI7, eld6s,
+	eCo5Y, e8AC6, edrtP, eddo9, eptSc, eb0tG,
+	ejyXw, e1yRX, eAutZ,
+	evVbU, e9kwi, emfRh,
+	e5qXc, ecTXN,
+	eDOZC, eNZWL, eBdcY, eNQfG, eC2E1, elr89, eZ71G, ehrFR,
+	enLiO, eOQ5l, e9q7q, edyOj, eHIEf, eXgtJ, eEDs9, eJSvb, eJOdS, e2p6F, eyqYD,
+	eVpJC, ebJaW, etvPZ, eIJSN, eFgdk, eLNaY, eyqh8,
+	ep7r6, el6fp, ehTsG, eqzx2, eW068, eS93u,
+	eSl4D, eWItd,
+	etbli, enLLr, e6ibT, eGgCB, eZUb6,
+	eAQ4e, eS33A, eOS7F, eL62C,
+	eoY9E,
+	eM5VI,
+	eCr2s, eAIlC, eeEIJ,
+	eDPnE, ecR6D,
+	efPeM, eOHix,
+	eg7DV, ekFEx,
+	eUI38, eaXcg, eSKmk, eGBLM, eUl5x, eoaJq, eXits, ewkWy, ezKf8, eQrNN, eLvBB, emD3I, e3Bly, e3tjI, eZzf8, etoWU, eVheY, e6qPb, eeFYu, eaSPS, eo5eN, eCE1D, ebxNQ,
+	eVpvv, eMXLh, epBpq, e8knc, ejQ0Y,
+	e6kns, ePGNk,
+	egq5o, eJtTm, eEgkr, eXv2y, eF4m1,
+	ecU39, e0Kyz, eS61p, erqaV, eESET, epQNE, e8f7s, en5sd, eyHx3,
+	eAy7p, eWExn, eZOqn, ebDmK, eAPgP, eouvW, eJBy9, eUQxG, ej1JA, etzKZ,
+	eJTir, eCcsp,
+	evQbf, ehrrH, eXqXZ,
+	eIcLV, eSZ3E, eoAQQ, ehvpj,
+	eQluy, efrZz, es9kD, eUWW3, eGFI4,
+	euZQz, eTTcq,
+	evfAl, ejbFQ,
+	eOjiv, eSE1L, e4f7E, eFjhA,
+	eDkyS, eHKaz, ewnx2, ehYPA,
+	eT18i, edcp2,
+	eIemS, e95jX, ebS7j, eb1Cw, ejCCn, eAhB5, eHLEg,
+	e6axI, ez3wd, eeyW9, erwXb,
+	eox92, e8z42,
+	evlfn, e0pJP, e787Q,
+	eywKk, eiIOT, edz7I, eirGD, eSnbm,
+	eYOWC, eerPn, e5LDo, eXQdx,
+	e3cUl,
+	epFSO, edH3A,
+	emrbc, e72Zr, ehHRh,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	e6JwG,
+	eoDVh,
+	eoKcR, eprvF, edVqP,
+	eH8rv,
+	eVQS1, eTe5e, enTlv, exr4o, es1xs, eV1zC, eWFuV, evQRJ,
+	e7sKt, esQ5j, er8BK, ehnRp,
+	eftIo, eXHgU, eJHXv,
+	e1Jx6,
+	eYT9c, eERjz,
+	eJtd2, eNBer, et1Nd, eTqRJ, eoBg7, enuXN,
+	eiP6h,
+	eZrIO,
+	eYBYL,
+	eKZYL, eyoXm,
+	eAbAX, eUDu8, eaqbY, eLaXw,
+	eqMZA, e4uBN, e5WMt, eSmzf, edL5q,
+	eaRRT,
+	eCRQM, eACEJ, eUub2, eUWm2,
+	ebx41, eDuYx, ejLld, e1jLc,
+	eGPvx,
+	eW0Xe, eEuu2, eZ6Av, ewmkp, eeFB5, eI47j,
+	e93NR, eu9KC, efcR4,
+	eMSOP, eAJnu, e1aXq, ezQjC,
+	eWtr2, esiss, eJ4ht, e52zQ, eL8ww, eiuSO,
+	eJG0C, eOBjH, eVXcq, eFmns,
+	e4TpO, eSFeN, exbeG, edGQx,
+	e2NOo, egi0L, eOD3S, euqnf, ezBkT,
+	eF6Lt, elhkJ, eF6WC, eSNxD,
+	eK8bH, eaOXa, e8lOY, ehCBM, e1wTS, eoL3d,
+	eLC3l, eBp1w, erWNJ,
+	eXIAP, e0Ic9, eEoke, ePjxs, ej7IW, ec4uI,
+	ePZal, ePb3a, eXsV7, eKgl1, e3sGz, eOwKj, eBqsM, ecoEW,
+	ezI8M, eGUhI, eY9FP, eOWS6, eoF40, enEDL,
+	ed4tG, e4sEZ, egdJa, eSx3e,
+	eo7qB, ez4ax, ebZon, eeQ1c, ehQoe, ebzSa, enIW5,
+	eQST2, exSQi, eCwpp, emAv2, ecdVt,
+	eNvy8, emwyA, eIvEg, e4xBU, ejHoN, erb4e, e6DQ0,
+	exhK1, efaSy, eTeMK, eOkfs,
+	eLxFR, ewP2G, etXvx, ejc1c, eEQa9, efxGS,
+	e0a83, euYuo, evCWL, ekHDf, eZRPe,
+	eDIbz, eILLZ, eRVB0, eCGks,
+	eFvia, e4g0J, ewhMA, ejvSM,
+	eHkGp, e5I75, eteZe, eRALA,
+	eJYLn, e4zTA, epgjZ, e7eMg, ecK4e,
+	eSUfN, elKpK, eNggn, e3cCE,
+	eVIa4, ev44e, egOCZ, eKHfH,
+	eFBwX, ew9xg,
+	eB3EC, ejqCW,
+	eULdj, ek7yP, ehNlC, eYUSO, eMZpU,
+	eCv1A, eNyP2, e8I2x,
+	eAmIb, ecXdD,
+	em06b, e5uCq,
+	eMSiM, ec1ED,
+	ewbhO, eqf2I,
+	eazTi, eWA6w,
+	e8J5H, eGi96, eftXp,
+	eDQIe, e5aZd,
+	e1rhM, eE9co,
+	eQUG1, etaJF, ePBpt,
+	esogp, eUwi9,
+	ewUVp,
+	eFIKx, e2m3B,
+	evwHT, eakvW, eM8xn, e4rSB, ecxaO, eoPJY, eyrvQ, ep4Pk, eD63v, eOK2B, ewZ8Y, e5URL,
+	eIMQ2, eL5x1,
+	es0eW, e6IaQ, etzR4, esE64, eHI0O, elJec, egt5z, etx5N, eZhED, ei3pb, e0sPO, evxCB, eygqD, e00Rp, ehlVm, ewhdG, eliWz, ec3OZ, eNeJ4, epXNn, eL0o1, e2YM6, elOxE, ebEsp, elDfT, ez8mE, eP1Ce, eKzDK, eqgpS, eRhxM, ekOuF, eUwgq, eaPq2, e1bMB,
+	eJPgr, e6Yrk, evLHE,
+	eK7hm, eLNAc, ev0ju, eDTTq, eSCyQ, eBSxn, eZtOV, etfgP, epFTE, eeuKS, e73gc, el0yz, eCcRT, e8YDc, eKK6R, exJeX, enkVg, ec24F, eHa0j,
+	eXawV, ef59u,
+	eMce3, eEaWF,
+	eBd0a, e8AHh,
+	eWirJ, eTP9X, eOi5k, eJ8XK, exP4w, eR1Vj, eNLM3, eY4ik, eIccp,
+	eRlww,
+	eykyC, eRuAZ, eb1oR,
+	egb68, eGtub,
+	e9Q8U, e4KVW, e5Iky, ezumk, esOQG, ecUGf, e9AKg, e4pot, etEjG, e1zsC,
+	eI00Y, evttJ, eRrM4, ew9n6,
+	eFNy9, e7wCy, ejXs9, eiLQE, ekKJK, ebUOA, eiN7U, ec7dV, eFmXm, eAouh, exwvQ, eXj6d, eUzXE, eNQJY, eAFMv, eYUiB, etjVG, eciY7, eZlq0, e3Qu9, ecJIR, et8gg, e5vKG, eddsR, eivJW, ekJvO, euRXF, e3ZRS, eUJC4, eLuDP,
+	eyo7q,
+	e5wFt, eEMST, eF0mz, exzcB,
+	eYJlC, e0Dy4,
+	e6RU1, eU9bk,
+	edR3x, eCnFn,
+	elL4t, eTf2U,
+	eaYPg, eaw0V,
+	e6jS9, eXv1L, eGxCz, eQn8l, e0dFc, e8N2A, eEk7N, emmC9, eCBaD, e5x2a, ejVg8, eLm9U, eLj30, e5F29, eFE2Y, eTFuG, eBMAO, e2Jb7, eDYh0, ejOcy, eR6xu, eGRqd, eqQM1, e5XLz,
+	eCzBj, eAIYu,
+	eLjal, eOyQW, eevEU, eNJIY, epEYf, efemb, elHUV, eEh1A, ehUUd, ewnuM, eI0UP, e9G57, eX4Gz, e5xd8, evFfd, em01m, eReuX, eBnf2, eZaDP, e7ytt, eWAaY, e820L, ePqlo,
+	ehnEY, eya8n, e6iA3,
+	eeXa5, ePiGa, ef3LI,
+	eUufQ, eRbzc, eXSPe,
+	eBKaU, ec0Np,
+	el93u, eYFn2,
+	eJMUW, eYwq1,
+	eLfjH, eGdxO,
+	ejpch, ezmJH,
+	eUz7p, eG9DA,
+	eY21s, eiGLB, e1yhk, eU5LC,
+	e0auQ, eqfH1, exmZx, efjXI, eXUQR, eV509, eK6ML, eTdxw, eCebO, eIwlX, epdny,
+	eap3b, eZdo5, eZgrX,
+	evCzk, ePWGf, eAj6q, erESg, eAlcC, ez1at,
+	ewKwu, e4yAH,
+	eJJJe, endd1, elvay, ettA4,
+	e95QF, eqMKj,
+	ePwfR, eaBAv, efLbR, eEyAK, e8XiU, eKFdb,
+	eoKCz, e8MfC,
+	eHDas, e0q9g, eaPq8, e3mSj, eW48J, eFOAo, ed85E, et5WG, e5IqW, eJWKY, eDEh1,
+	eil9r, eHVEv, eL63z, ehKsQ, eYDR6,
+	ei48B, eDG5G, en1cO, eeBQK, eDkGW, eCy2j,
+	eDRUR, eEQdz, eB8wm,
+	e4Vdh, ePxww, e37J4, eFYBz, eSeLn, eiaZe, ebWGV, eM9oP, eSJxJ, egmrp,
+	ec2po, el3Bw, ecu2d, eKEDN,
+	e51b8, ehWY9, ecCEV, eNiwS, eXYuG,
+	es3Az, eURrN,
+	eq3TF, eTxM8, eFl3u,
+	eaXe5, eN6QO, eej1u, e96zS,
+	e0oYz, eJsDw,
+	eekBM, eFC5V,
+	eyCv5, ey1yY,
+	eTmUa, eKK67, ehWV4,
+	eGL9G, euW4U,
+	etAvB, e6WGm,
+	eeyRd, eDuKL,
+	eLIn9, e16Do,
+	evI9u, eTDYz, efVEp, ehvyU,
+	eVQSi, evle0, eTiyB,
+	eVjaN, epvkp, ea6XX, ecbk4,
+	eA8xq, e2ALl, eDGTr,
+	evCMC, eyhRD, eWmZB,
+	e0LId, eBdE1, eLQ65,
+	ebxSv, ezYvW, eNxbu, eySRb, eGlpz, eiYMD, em21b, el32a, eWvMG, eusMa, exwQB, ep4dO, eTN6b, eqG9w,
+	erLby, etqxs, efq0L,
+	eygJO, eQy17, elP52, elnyH, e27Jw, exxYu, eePYZ, euBgU,
+	eDwK8, eb4Bl, eiGNT, e7VUE,
+	e9QEK, eU6su, eg2hh, e4nEY,
+	eUzK2, eO8L9, ezaWz,
+	ednjM, e2QYR, emuRK,
+	eAT4s, ecSqC, ehBti,
+	eGHhW, eDFZc, eG9hY, eeApQ,
+	e3Vru, eL4vr, eUSBs,
+	ea8It, ebQcC, e72fE, e6uXd,
+	eGXSk, eoJFp, eaO6t,
+	e9bgy, eTRNy, eDB50, ezDVZ, em4Ax,
+	efNry, ezj7s, eDfdL,
+	eXXuy, eB6pC, eMqm8, eco62, e8aZB, eh46G, eueVa, e6K8U, eNHkp, eA86A, e25ob, egdL8, eq7Ef, e27ZC, e3YLf,
+	e5PpU, ePTD1, eKfrN,
+	eudTV, erkYw, etTO2, exVhE, eWnmd, ejGuH, ey89r, eEeNX,
+	elm3g, eQSrr, ePK0r, e139z,
+	elDoI, eMCfy, ej7Kg,
+	eMYkq, e4AP3, eubSn,
+	eh4oC, eOoLN, elaPJ, eIG9v, ecCpY, eALvn, e6M2M, e8Yb2,
+	eVf9G, eJFW1, eKPRw,
+	eHAuS, ezRIg, e9uz1,
+	eXYzg, esYNe, efQOr,
+	eg1Go, eFoZg, eBMMx, eukdk, ewYBn,
+	e8lNv, eFJwm, eSPrU,
+	en8CZ, eSO2r, ejvIU,
+	eBhRV, eCbXI, eYIuj,
+	e25tR, ehnZ6, egsDT, ebzUC, eUEh9, eN7V0, e7Fps, eZ6W3, eIOQD, epAgZ, ePCVp,
+	eDlYF, eWxcw, eRyu9,
+	eRlzB, e46N2, ef2Mq, eLAKK,
+	ena1L, eeEAM, e3xVm,
+	e8F1G, ewo8v, eL9aW, eE7ZE, e7vKp,
+	es8Tr, eCrTW, eRMEr,
+	ejAVl, ezRG2, e0Qsr, ejWW4, ebeNx, e4teO, eReP9,
+	eNBTQ, eg729, eHeJQ,
+	ePbNb, eGWvR, ehaAY,
+	eripd, emjcl, eqsdR,
+	eIiDF, eMa27, eaiyN, eukyF,
+	eie5V, eHk6R, eAeon,
+	erLJa, eZ7jw, eNgnp, eqzV3, exxsH, eroDd, eNPEy,
+	erXy2, e0i1H, ei7gI,
+	eXMmD, ewd49, eTlFg, eYU11, eN6IO, e8dEd, ePiix, eByUD, eT1xH, e7LKk, eCHH5, epmT2,
+	eaQDA, eZ7wf, eTbxx,
+	ecnpy, eICyF, eCGb6, e2ohs, ecBLM, eLVPH, eWc5r,
+	e4Cfs, epX8L, eUZKN, enA4b,
+	eTSqw, epnqv, e4pnn,
+	eJmQU, eQhV3, egyHh,
+	eMFfB, eni0m, eHLHE, eHPA0,
+	ewikp, eUQu1, eOLZX,
+	eXLqM, eCuZa, ekLpE, eZaqE, eNw5Y, eO9Bs, eksz5, eXWO7, eLyru, eDKzN, eYVvs, e8Lt5, eocm4,
+	eCvly, ep3yg, eygYr,
+	ewDuw, eyPZQ, eMrNF, eDAeE, eHA6v, eLuAg, eUVH4, elIDf, e7Y4x,
+	elIcL, edgcI, eQIX7, e1uZB,
+	eTe7C, eVj6S, eAUGh, eu72T,
+	eDuZn, elH6N, e6MMc,
+	efc8t, eKwhR, e1jxf,
+	eMZSW, eku0r, ePxzH,
+	ey1z1, eO8Fp, eUMw6,
+	e13Vn, ewLHi, eu2sH, eO97b, e2d8d,
+	eonNI, ehKc2, eHQk7, ektzS, eP8li,
+	eQNSs, elvVF, eOufq, eqmfv,
+	eBE9r, ecMos, emqO8, euIbN,
+	eifDO, eh8vU, ePxnC, ebjJk, eZWsv, e2tsI, eH1nO, etGhU, enHWY, eyCs7, eQtHe, euTbF,
+	efN4s, edKeM, eLEPb, eJKG5, eg2bH,
+	eGyWm, exRiA, evNgQ, ehgiB, eiPxZ, eabx1, e62wl,
+	ebAgQ, eTUqG, eUmyk, eP0gM,
+	eF0pI, eF7nH, eJkSf,
+	e6RUp, euYcm,
+	e9vVI, ef6oB, eFbMO, e85G7, ei2X2, eWc6U, e68cj,
+	eNKQa, ezNe3,
+	eFl8f, e5NCa, eK2IM, efd6M, eW6Cg, e31wj, ewQfv, emD2p, enrg4, eVgt3,
+	eJoSq, eXrUJ, eRo6K,
+	eSPNu, e39e9,
+	eC116, e1qS3, eKSNS,
+	esgWv, esuQ9, ePsCV,
+	etGfa, eNTUP, edKcb,
+	ebttA, eqplP, eQcPj, ezpX4, enwqg, eMA1R, eS8J0,
+	eQHXE, ekigo, eYyrV, ewFqE, eFC6R,
+	eo5XF, ep6js, eto06, eEcIl,
+	eqIaW, eMQ02,
+	eVksb, eu5Qy, eqodE, e6TiE, esKUh,
+	eBOqo, eWlhV, ec2in, eq5Ku, e712I,
+	eAfzo, eBhpg, ecGW2, eK0Ct,
+	eucb3, egdE6, eGCy8, eiKUL, esVRf,
+	e0MAe, evXa3, eCNLC, ei2Co,
+	erjmf, eh9sF, ezcVR, e48bY, eQjOv, efiUj,
+	ehito, eKR6p, ektjk, e2hOy,
+	eTkV2, exG9m, e8fM7,
+	eQVzu, ek0I3, e8qvd, eMfun, er1u3,
+	e9PSx, e1JuT, eIRru, elmh0,
+	es6Vf, esgTd, eYnyP, eu8JV, eZcxo, ep01b,
+	eqY4J, ejyv0, e46VN,
+	emhqa, erKI8, e9YPK, es6Kw, e4nQw smithy.SchemaExtensions
+
+var iYfYz = n("AssociateBackupVaultMpaApprovalTeam")
+var ilSXj = n("CancelLegalHold")
+var iy3VM = n("CreateBackupAccessPoint")
+var ivlTc = n("CreateBackupPlan")
+var iPDK8 = n("CreateBackupSelection")
+var i1lll = n("CreateBackupVault")
+var ijkxB = n("CreateFramework")
+var ijDg3 = n("CreateLegalHold")
+var ij1bj = n("CreateLocalBackupVault")
+var izCba = n("CreateLogicallyAirGappedBackupVault")
+var iKBtQ = n("CreateReportPlan")
+var iX5lt = n("CreateRestoreAccessBackupVault")
+var iMtk0 = n("CreateRestoreTestingPlan")
+var iLBoG = n("CreateRestoreTestingSelection")
+var iUf7W = n("CreateTieringConfiguration")
+var iFbR4 = n("DeleteBackupAccessPoint")
+var iXuou = n("DeleteBackupPlan")
+var i6FKn = n("DeleteBackupSelection")
+var i8R2M = n("DeleteBackupVault")
+var iNLfs = n("DeleteBackupVaultAccessPolicy")
+var iW8pk = n("DeleteBackupVaultLockConfiguration")
+var i1huk = n("DeleteBackupVaultNotifications")
+var irEHk = n("DeleteFramework")
+var iHMdb = n("DeleteRecoveryPoint")
+var iev5x = n("DeleteReportPlan")
+var iHYTe = n("DeleteRestoreTestingPlan")
+var iDEyz = n("DeleteRestoreTestingSelection")
+var i9Uen = n("DeleteTieringConfiguration")
+var i0bU3 = n("DescribeBackupAccessPoint")
+var iUDDl = n("DescribeBackupJob")
+var ird0u = n("DescribeBackupVault")
+var iwcMS = n("DescribeCopyJob")
+var iUF77 = n("DescribeFramework")
+var iEKT1 = n("DescribeGlobalSettings")
+var iCGDs = n("DescribeProtectedResource")
+var iHtTM = n("DescribeRecoveryPoint")
+var imWP4 = n("DescribeRegionSettings")
+var iYTG3 = n("DescribeReportJob")
+var iLpID = n("DescribeReportPlan")
+var iRV7U = n("DescribeRestoreJob")
+var imLRE = n("DescribeScanJob")
+var iBDl7 = n("DisassociateBackupVaultMpaApprovalTeam")
+var iQHOx = n("DisassociateRecoveryPoint")
+var i5Ohh = n("DisassociateRecoveryPointFromParent")
+var iu612 = n("ExportBackupPlanTemplate")
+var inPrT = n("GetBackupPlan")
+var ihp57 = n("GetBackupPlanFromJSON")
+var iERJa = n("GetBackupPlanFromTemplate")
+var iV3pV = n("GetBackupSelection")
+var iqYDw = n("GetBackupVaultAccessPolicy")
+var iJGmP = n("GetBackupVaultNotifications")
+var i34IT = n("GetLegalHold")
+var i3bjb = n("GetPITRMalwareScanResults")
+var iff8C = n("GetRecoveryPointIndexDetails")
+var idDhy = n("GetRecoveryPointRestoreMetadata")
+var iq8Ak = n("GetRestoreJobMetadata")
+var iKDpJ = n("GetRestoreTestingInferredMetadata")
+var ibvVw = n("GetRestoreTestingPlan")
+var iRGUY = n("GetRestoreTestingSelection")
+var iIyQj = n("GetSupportedResourceTypes")
+var iiRs3 = n("GetTieringConfiguration")
+var ic3a1 = n("ListBackupAccessPoints")
+var iSuC3 = n("ListBackupAccessPointsByRecoveryPoint")
+var iHB9I = n("ListBackupAccessPointsByResource")
+var iGQwS = n("ListBackupJobs")
+var i6pVo = n("ListBackupJobSummaries")
+var iCzGV = n("ListBackupPlans")
+var idP4l = n("ListBackupPlanTemplates")
+var i20GD = n("ListBackupPlanVersions")
+var iM6rZ = n("ListBackupSelections")
+var iJqzh = n("ListBackupVaults")
+var iF5uL = n("ListCopyJobs")
+var iGFco = n("ListCopyJobSummaries")
+var iRKqU = n("ListFrameworks")
+var iSTuO = n("ListIndexedRecoveryPoints")
+var ik7hy = n("ListLegalHolds")
+var i5P04 = n("ListProtectedResources")
+var iAfs6 = n("ListProtectedResourcesByBackupVault")
+var i8UfF = n("ListRecoveryPointsByBackupVault")
+var iqX1y = n("ListRecoveryPointsByLegalHold")
+var isVTg = n("ListRecoveryPointsByResource")
+var iSJJn = n("ListReportJobs")
+var iAZ95 = n("ListReportPlans")
+var iRZ7C = n("ListRestoreAccessBackupVaults")
+var iUanQ = n("ListRestoreJobs")
+var i7oaO = n("ListRestoreJobsByProtectedResource")
+var i1NR2 = n("ListRestoreJobSummaries")
+var i3gXV = n("ListRestoreTestingPlans")
+var ih7oR = n("ListRestoreTestingSelections")
+var iSc4v = n("ListScanJobs")
+var iVH46 = n("ListScanJobSummaries")
+var iBNHD = n("ListTags")
+var iCQtg = n("ListTieringConfigurations")
+var im9RF = n("PutBackupVaultAccessPolicy")
+var iVHzF = n("PutBackupVaultLockConfiguration")
+var ivbiu = n("PutBackupVaultNotifications")
+var ixCeJ = n("PutRestoreValidationResult")
+var itX1F = n("RevokeRestoreAccessBackupVault")
+var iDpaH = n("StartBackupJob")
+var iOpbh = n("StartCopyJob")
+var iH5Ke = n("StartReportJob")
+var iAsMf = n("StartRestoreJob")
+var iGsbO = n("StartScanJob")
+var iDsGR = n("StopBackupJob")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var idzNy = n("UpdateBackupPlan")
+var ieZSq = n("UpdateFramework")
+var irYJH = n("UpdateGlobalSettings")
+var iVWQo = n("UpdateRecoveryPointIndexSettings")
+var iCwPK = n("UpdateRecoveryPointLifecycle")
+var itjOE = n("UpdateRegionSettings")
+var ixgVb = n("UpdateReportPlan")
+var ibxRb = n("UpdateRestoreTestingPlan")
+var iICqR = n("UpdateRestoreTestingSelection")
+var ic2kl = n("UpdateTieringConfiguration")
+var iL967 = n("CryoControllerUserManager")
+var ihnfE = n("AccessPointArn")
+var isExL = n("AccessPointMetadataMap")
+var ijXtU = n("AccessPointMetadataMapKeyString")
+var idoNC = n("AccessPointMetadataMapValueString")
+var ijpwh = n("AccessPointName")
+var iIyn2 = n("AccessPointPolicy")
+var iLlWG = n("AccessPointStatus")
+var iB6R6 = n("AccountId")
+var itatG = n("AdvancedBackupSetting")
+var iMo4n = n("AdvancedBackupSettings")
+var iZ4ha = n("AggregatedScanResult")
+var iJr30 = n("AggregationPeriod")
+var iv1yG = n("AlreadyExistsException")
+var iv8pW = n("ARN")
+var iqkhu = n("BackupAccessPoints")
+var if7oE = n("BackupJob")
+var iWpC8 = n("BackupJobChildJobsInState")
+var icOdO = n("BackupJobsList")
+var id4Ae = n("BackupJobState")
+var ixVL7 = n("BackupJobStatus")
+var idMia = n("BackupJobSummary")
+var iV6Ho = n("BackupJobSummaryList")
+var ifxcq = n("BackupOptionKey")
+var irWyc = n("BackupOptions")
+var iUBWi = n("BackupOptionValue")
+var i9n3A = n("BackupPlan")
+var iE3fH = n("BackupPlanInput")
+var igVpT = n("BackupPlanName")
+var ivcbN = n("BackupPlansList")
+var iJ0ib = n("BackupPlansListMember")
+var iURsV = n("BackupPlanTemplatesList")
+var iooay = n("BackupPlanTemplatesListMember")
+var iscnF = n("BackupPlanVersionsList")
+var isUtA = n("BackupRule")
+var iVJCh = n("BackupRuleInput")
+var imGLI = n("BackupRuleName")
+var i9nGB = n("BackupRules")
+var igVej = n("BackupRulesInput")
+var iW3g3 = n("BackupSelection")
+var iUgTi = n("BackupSelectionName")
+var i57AA = n("BackupSelectionsList")
+var ipBjC = n("BackupSelectionsListMember")
+var iSdaS = n("BackupVaultArn")
+var iwGpo = n("BackupVaultEvent")
+var i837u = n("BackupVaultEvents")
+var iGrGn = n("BackupVaultList")
+var iwYB6 = n("BackupVaultListMember")
+var isRxw = n("BackupVaultName")
+var i34b7 = n("BackupVaultNameOrWildcard")
+var iQ92R = n("Boolean")
+var i55Js = n("Boolean2")
+var i5WZN = n("CalculatedLifecycle")
+var iOhbw = n("ComplianceResourceIdList")
+var irMfe = n("Condition")
+var iXxWM = n("ConditionKey")
+var i5NyI = n("ConditionParameter")
+var iZBFB = n("ConditionParameters")
+var iOjwb = n("Conditions")
+var i4nsQ = n("ConditionType")
+var ivFwt = n("ConditionValue")
+var irXRE = n("ConflictException")
+var iX9rO = n("ControlInputParameter")
+var igcsK = n("ControlInputParameters")
+var iMimy = n("ControlName")
+var iqOCB = n("ControlScope")
+var iWkfO = n("CopyAction")
+var iQB44 = n("CopyActions")
+var iLcij = n("CopyJob")
+var iSv81 = n("CopyJobChildJobsInState")
+var imcie = n("CopyJobsList")
+var i7D95 = n("CopyJobState")
+var icrz6 = n("CopyJobStatus")
+var izMpx = n("CopyJobSummary")
+var iEJqn = n("CopyJobSummaryList")
+var i1x0x = n("CreatorRequestId")
+var izfvY = n("CronExpression")
+var iDLkf = n("DateRange")
+var iVgEv = n("DependencyFailureException")
+var ieP2r = n("EncryptionKeyType")
+var iLB7i = n("FormatList")
+var iUdr4 = n("Framework")
+var iczJm = n("FrameworkControl")
+var iU2C9 = n("FrameworkControls")
+var i9xNi = n("FrameworkDescription")
+var ilFVY = n("FrameworkList")
+var iqWUn = n("FrameworkName")
+var iJvkO = n("GlobalSettings")
+var iS6Vi = n("GlobalSettingsName")
+var iUrE6 = n("GlobalSettingsValue")
+var ibKMl = n("IAMPolicy")
+var iMBZB = n("IAMRoleArn")
+var iftNR = n("Index")
+var iRH8f = n("IndexAction")
+var im2Ul = n("IndexActions")
+var ijY7n = n("IndexedRecoveryPoint")
+var iJogP = n("IndexedRecoveryPointList")
+var i3VvC = n("IndexStatus")
+var iEd6S = n("integer")
+var iKsSt = n("InvalidParameterValueException")
+var iZR0K = n("InvalidRequestException")
+var iwoc1 = n("InvalidResourceStateException")
+var iAptU = n("IsEnabled")
+var iFxAN = n("KeyValue")
+var i6LPT = n("KeyValueList")
+var iGmsc = n("LatestMpaApprovalTeamUpdate")
+var iWHVU = n("LatestRevokeRequest")
+var iW25V = n("LegalHold")
+var irdiL = n("LegalHoldsList")
+var ixUzo = n("LegalHoldStatus")
+var iksqu = n("Lifecycle")
+var ijcrT = n("LifecycleDeleteAfterEvent")
+var ieC8n = n("LimitExceededException")
+var izmCN = n("ListAccessPointsMember")
+var iB8th = n("ListBackupAccessPointsByRecoveryPointRequestMaxResultsInteger")
+var iwpdh = n("ListBackupAccessPointsByResourceRequestMaxResultsInteger")
+var i7haU = n("ListBackupAccessPointsRequestMaxResultsInteger")
+var iDSNk = n("ListOfTags")
+var iMzEI = n("ListRestoreTestingPlansInputMaxResultsInteger")
+var iZoMT = n("ListRestoreTestingSelectionsInputMaxResultsInteger")
+var iMztD = n("ListScanJobsInputMaxResultsInteger")
+var ineQO = n("LocalBackupConfiguration")
+var ihAv0 = n("Long")
+var iUp9P = n("Long2")
+var iWgqj = n("MalwareScanner")
+var i1kWs = n("MaxFrameworkInputs")
+var iXYwW = n("MaxResults")
+var i8P1L = n("MaxScheduledRunsPreview")
+var iRgdr = n("MessageCategory")
+var iAobr = n("Metadata")
+var iTL6s = n("MetadataKey")
+var iGVF2 = n("MetadataValue")
+var iYnqx = n("MissingParameterValueException")
+var ixkb6 = n("MpaRevokeSessionStatus")
+var iNPu5 = n("MpaSessionStatus")
+var i7vPC = n("ParameterName")
+var iKiVK = n("ParameterValue")
+var iyDnR = n("ProtectedResource")
+var iteNL = n("ProtectedResourceConditions")
+var i3B5P = n("ProtectedResourcesList")
+var il2I7 = n("RecoveryPointArn")
+var i1uB9 = n("RecoveryPointByBackupVault")
+var isjzj = n("RecoveryPointByBackupVaultList")
+var iEfo6 = n("RecoveryPointByResource")
+var ilfLM = n("RecoveryPointByResourceList")
+var i0nWf = n("RecoveryPointCreator")
+var imxzp = n("RecoveryPointMember")
+var ivTWF = n("RecoveryPointSelection")
+var iM0GW = n("RecoveryPointsList")
+var ibIhx = n("RecoveryPointStatus")
+var isvEb = n("Region")
+var iG8Ou = n("ReportDeliveryChannel")
+var inLVh = n("ReportDestination")
+var ixzj7 = n("ReportJob")
+var i6JpF = n("ReportJobId")
+var iAO9M = n("ReportJobList")
+var iD8EA = n("ReportPlan")
+var ikBDb = n("ReportPlanDescription")
+var iV6qo = n("ReportPlanList")
+var izZS5 = n("ReportPlanName")
+var iViP2 = n("ReportSetting")
+var ilDoq = n("ReportsInS3Configuration")
+var iop70 = n("RequesterComment")
+var iL3Ec = n("ResourceArn")
+var iCmua = n("ResourceArns")
+var ipBnT = n("ResourceIdentifiers")
+var ivunP = n("ResourceNotFoundException")
+var isXYQ = n("ResourceSelection")
+var iziBD = n("ResourceSelections")
+var igfo9 = n("ResourceType")
+var ixM32 = n("ResourceTypeList")
+var iiPsL = n("ResourceTypeManagementPreference")
+var iVgOe = n("ResourceTypeOptInIncremental")
+var ircz1 = n("ResourceTypeOptInPreference")
+var iI62q = n("ResourceTypes")
+var ia0ju = n("RestoreAccessBackupVaultList")
+var iN1kr = n("RestoreAccessBackupVaultListMember")
+var iOt75 = n("RestoreDeletionStatus")
+var i62hD = n("RestoreJobCreator")
+var i95ZP = n("RestoreJobId")
+var iTOxd = n("RestoreJobsList")
+var ihPKe = n("RestoreJobsListMember")
+var iZxIy = n("RestoreJobState")
+var i3A4O = n("RestoreJobStatus")
+var i8wPT = n("RestoreJobSummary")
+var ixA54 = n("RestoreJobSummaryList")
+var ijXrm = n("RestoreTestingPlanForCreate")
+var iAUiT = n("RestoreTestingPlanForGet")
+var ibhHR = n("RestoreTestingPlanForList")
+var i6koJ = n("RestoreTestingPlanForUpdate")
+var i3fI7 = n("RestoreTestingPlans")
+var iCo5Y = n("RestoreTestingRecoveryPointSelection")
+var ijyXw = n("RestoreTestingRecoveryPointSelectionAlgorithm")
+var ivVbU = n("RestoreTestingRecoveryPointType")
+var i5qXc = n("RestoreTestingRecoveryPointTypeList")
+var iDOZC = n("RestoreTestingSelectionForCreate")
+var inLiO = n("RestoreTestingSelectionForGet")
+var iVpJC = n("RestoreTestingSelectionForList")
+var ip7r6 = n("RestoreTestingSelectionForUpdate")
+var iSl4D = n("RestoreTestingSelections")
+var itbli = n("RestoreValidationStatus")
+var iAQ4e = n("RuleExecutionType")
+var ioY9E = n("S3BucketName")
+var iM5VI = n("S3KeyPrefix")
+var iCr2s = n("ScanAction")
+var iDPnE = n("ScanActions")
+var ifPeM = n("ScanFinding")
+var ig7DV = n("ScanFindings")
+var iUI38 = n("ScanJob")
+var iVpvv = n("ScanJobCreator")
+var i6kns = n("ScanJobs")
+var igq5o = n("ScanJobState")
+var icU39 = n("ScanJobStatus")
+var iAy7p = n("ScanJobSummary")
+var iJTir = n("ScanJobSummaryList")
+var ivQbf = n("ScanMode")
+var iIcLV = n("ScanResourceType")
+var iQluy = n("ScanResult")
+var iuZQz = n("ScanResultInfo")
+var ivfAl = n("ScanResults")
+var iOjiv = n("ScanResultStatus")
+var iDkyS = n("ScanSetting")
+var iT18i = n("ScanSettings")
+var iIemS = n("ScanState")
+var i6axI = n("ScheduledPlanExecutionMember")
+var iox92 = n("ScheduledRunsPreview")
+var ivlfn = n("SensitiveStringMap")
+var iywKk = n("ServiceUnavailableException")
+var iYOWC = n("StorageClass")
+var i3cUl = n("string")
+var ipFSO = n("stringList")
+var imrbc = n("stringMap")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var i6JwG = n("TagMapKeyString")
+var ioDVh = n("TagMapValueString")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var iVQS1 = n("TieringConfiguration")
+var i7sKt = n("TieringConfigurationInputForCreate")
+var iftIo = n("TieringConfigurationInputForUpdate")
+var i1Jx6 = n("TieringConfigurationName")
+var iYT9c = n("TieringConfigurationsList")
+var iJtd2 = n("TieringConfigurationsListMember")
+var iiP6h = n("TieringDownSettingsInDays")
+var iZrIO = n("timestamp")
+var iYBYL = n("Timezone")
+var iKZYL = n("VaultNames")
+var iAbAX = n("VaultState")
+var iqMZA = n("VaultType")
+var iaRRT = n("WindowMinutes")
+var iCRQM = n("AssociateBackupVaultMpaApprovalTeamInput")
+var ibx41 = n("CancelLegalHoldInput")
+var iGPvx = n("CancelLegalHoldOutput")
+var iW0Xe = n("CreateBackupAccessPointRequest")
+var i93NR = n("CreateBackupAccessPointResponse")
+var iMSOP = n("CreateBackupPlanInput")
+var iWtr2 = n("CreateBackupPlanOutput")
+var iJG0C = n("CreateBackupSelectionInput")
+var i4TpO = n("CreateBackupSelectionOutput")
+var i2NOo = n("CreateBackupVaultInput")
+var iF6Lt = n("CreateBackupVaultOutput")
+var iK8bH = n("CreateFrameworkInput")
+var iLC3l = n("CreateFrameworkOutput")
+var iXIAP = n("CreateLegalHoldInput")
+var iPZal = n("CreateLegalHoldOutput")
+var izI8M = n("CreateLocalBackupVaultInput")
+var id4tG = n("CreateLocalBackupVaultOutput")
+var io7qB = n("CreateLogicallyAirGappedBackupVaultInput")
+var iQST2 = n("CreateLogicallyAirGappedBackupVaultOutput")
+var iNvy8 = n("CreateReportPlanInput")
+var ixhK1 = n("CreateReportPlanOutput")
+var iLxFR = n("CreateRestoreAccessBackupVaultInput")
+var i0a83 = n("CreateRestoreAccessBackupVaultOutput")
+var iDIbz = n("CreateRestoreTestingPlanInput")
+var iFvia = n("CreateRestoreTestingPlanOutput")
+var iHkGp = n("CreateRestoreTestingSelectionInput")
+var iJYLn = n("CreateRestoreTestingSelectionOutput")
+var iSUfN = n("CreateTieringConfigurationInput")
+var iVIa4 = n("CreateTieringConfigurationOutput")
+var iFBwX = n("DeleteBackupAccessPointInput")
+var iB3EC = n("DeleteBackupPlanInput")
+var iULdj = n("DeleteBackupPlanOutput")
+var iCv1A = n("DeleteBackupSelectionInput")
+var iAmIb = n("DeleteBackupVaultAccessPolicyInput")
+var im06b = n("DeleteBackupVaultInput")
+var iMSiM = n("DeleteBackupVaultLockConfigurationInput")
+var iwbhO = n("DeleteBackupVaultNotificationsInput")
+var iazTi = n("DeleteFrameworkInput")
+var i8J5H = n("DeleteRecoveryPointInput")
+var iDQIe = n("DeleteReportPlanInput")
+var i1rhM = n("DeleteRestoreTestingPlanInput")
+var iQUG1 = n("DeleteRestoreTestingSelectionInput")
+var isogp = n("DeleteTieringConfigurationInput")
+var iwUVp = n("DeleteTieringConfigurationOutput")
+var iFIKx = n("DescribeBackupAccessPointInput")
+var ivwHT = n("DescribeBackupAccessPointResponse")
+var iIMQ2 = n("DescribeBackupJobInput")
+var is0eW = n("DescribeBackupJobOutput")
+var iJPgr = n("DescribeBackupVaultInput")
+var iK7hm = n("DescribeBackupVaultOutput")
+var iXawV = n("DescribeCopyJobInput")
+var iMce3 = n("DescribeCopyJobOutput")
+var iBd0a = n("DescribeFrameworkInput")
+var iWirJ = n("DescribeFrameworkOutput")
+var iRlww = n("DescribeGlobalSettingsInput")
+var iykyC = n("DescribeGlobalSettingsOutput")
+var igb68 = n("DescribeProtectedResourceInput")
+var i9Q8U = n("DescribeProtectedResourceOutput")
+var iI00Y = n("DescribeRecoveryPointInput")
+var iFNy9 = n("DescribeRecoveryPointOutput")
+var iyo7q = n("DescribeRegionSettingsInput")
+var i5wFt = n("DescribeRegionSettingsOutput")
+var iYJlC = n("DescribeReportJobInput")
+var i6RU1 = n("DescribeReportJobOutput")
+var idR3x = n("DescribeReportPlanInput")
+var ilL4t = n("DescribeReportPlanOutput")
+var iaYPg = n("DescribeRestoreJobInput")
+var i6jS9 = n("DescribeRestoreJobOutput")
+var iCzBj = n("DescribeScanJobInput")
+var iLjal = n("DescribeScanJobOutput")
+var ihnEY = n("DisassociateBackupVaultMpaApprovalTeamInput")
+var ieXa5 = n("DisassociateRecoveryPointFromParentInput")
+var iUufQ = n("DisassociateRecoveryPointInput")
+var iBKaU = n("ExportBackupPlanTemplateInput")
+var il93u = n("ExportBackupPlanTemplateOutput")
+var iJMUW = n("GetBackupPlanFromJSONInput")
+var iLfjH = n("GetBackupPlanFromJSONOutput")
+var ijpch = n("GetBackupPlanFromTemplateInput")
+var iUz7p = n("GetBackupPlanFromTemplateOutput")
+var iY21s = n("GetBackupPlanInput")
+var i0auQ = n("GetBackupPlanOutput")
+var iap3b = n("GetBackupSelectionInput")
+var ivCzk = n("GetBackupSelectionOutput")
+var iwKwu = n("GetBackupVaultAccessPolicyInput")
+var iJJJe = n("GetBackupVaultAccessPolicyOutput")
+var i95QF = n("GetBackupVaultNotificationsInput")
+var iPwfR = n("GetBackupVaultNotificationsOutput")
+var ioKCz = n("GetLegalHoldInput")
+var iHDas = n("GetLegalHoldOutput")
+var iil9r = n("GetPITRMalwareScanResultsInput")
+var ii48B = n("GetPITRMalwareScanResultsOutput")
+var iDRUR = n("GetRecoveryPointIndexDetailsInput")
+var i4Vdh = n("GetRecoveryPointIndexDetailsOutput")
+var ic2po = n("GetRecoveryPointRestoreMetadataInput")
+var i51b8 = n("GetRecoveryPointRestoreMetadataOutput")
+var is3Az = n("GetRestoreJobMetadataInput")
+var iq3TF = n("GetRestoreJobMetadataOutput")
+var iaXe5 = n("GetRestoreTestingInferredMetadataInput")
+var i0oYz = n("GetRestoreTestingInferredMetadataOutput")
+var iekBM = n("GetRestoreTestingPlanInput")
+var iyCv5 = n("GetRestoreTestingPlanOutput")
+var iTmUa = n("GetRestoreTestingSelectionInput")
+var iGL9G = n("GetRestoreTestingSelectionOutput")
+var itAvB = n("GetSupportedResourceTypesOutput")
+var ieyRd = n("GetTieringConfigurationInput")
+var iLIn9 = n("GetTieringConfigurationOutput")
+var ivI9u = n("ListBackupAccessPointsByRecoveryPointRequest")
+var iVQSi = n("ListBackupAccessPointsByRecoveryPointResponse")
+var iVjaN = n("ListBackupAccessPointsByResourceRequest")
+var iA8xq = n("ListBackupAccessPointsByResourceResponse")
+var ivCMC = n("ListBackupAccessPointsRequest")
+var i0LId = n("ListBackupAccessPointsResponse")
+var ibxSv = n("ListBackupJobsInput")
+var irLby = n("ListBackupJobsOutput")
+var iygJO = n("ListBackupJobSummariesInput")
+var iDwK8 = n("ListBackupJobSummariesOutput")
+var i9QEK = n("ListBackupPlansInput")
+var iUzK2 = n("ListBackupPlansOutput")
+var idnjM = n("ListBackupPlanTemplatesInput")
+var iAT4s = n("ListBackupPlanTemplatesOutput")
+var iGHhW = n("ListBackupPlanVersionsInput")
+var i3Vru = n("ListBackupPlanVersionsOutput")
+var ia8It = n("ListBackupSelectionsInput")
+var iGXSk = n("ListBackupSelectionsOutput")
+var i9bgy = n("ListBackupVaultsInput")
+var ifNry = n("ListBackupVaultsOutput")
+var iXXuy = n("ListCopyJobsInput")
+var i5PpU = n("ListCopyJobsOutput")
+var iudTV = n("ListCopyJobSummariesInput")
+var ilm3g = n("ListCopyJobSummariesOutput")
+var ilDoI = n("ListFrameworksInput")
+var iMYkq = n("ListFrameworksOutput")
+var ih4oC = n("ListIndexedRecoveryPointsInput")
+var iVf9G = n("ListIndexedRecoveryPointsOutput")
+var iHAuS = n("ListLegalHoldsInput")
+var iXYzg = n("ListLegalHoldsOutput")
+var ig1Go = n("ListProtectedResourcesByBackupVaultInput")
+var i8lNv = n("ListProtectedResourcesByBackupVaultOutput")
+var in8CZ = n("ListProtectedResourcesInput")
+var iBhRV = n("ListProtectedResourcesOutput")
+var i25tR = n("ListRecoveryPointsByBackupVaultInput")
+var iDlYF = n("ListRecoveryPointsByBackupVaultOutput")
+var iRlzB = n("ListRecoveryPointsByLegalHoldInput")
+var ina1L = n("ListRecoveryPointsByLegalHoldOutput")
+var i8F1G = n("ListRecoveryPointsByResourceInput")
+var is8Tr = n("ListRecoveryPointsByResourceOutput")
+var ijAVl = n("ListReportJobsInput")
+var iNBTQ = n("ListReportJobsOutput")
+var iPbNb = n("ListReportPlansInput")
+var iripd = n("ListReportPlansOutput")
+var iIiDF = n("ListRestoreAccessBackupVaultsInput")
+var iie5V = n("ListRestoreAccessBackupVaultsOutput")
+var irLJa = n("ListRestoreJobsByProtectedResourceInput")
+var irXy2 = n("ListRestoreJobsByProtectedResourceOutput")
+var iXMmD = n("ListRestoreJobsInput")
+var iaQDA = n("ListRestoreJobsOutput")
+var icnpy = n("ListRestoreJobSummariesInput")
+var i4Cfs = n("ListRestoreJobSummariesOutput")
+var iTSqw = n("ListRestoreTestingPlansInput")
+var iJmQU = n("ListRestoreTestingPlansOutput")
+var iMFfB = n("ListRestoreTestingSelectionsInput")
+var iwikp = n("ListRestoreTestingSelectionsOutput")
+var iXLqM = n("ListScanJobsInput")
+var iCvly = n("ListScanJobsOutput")
+var iwDuw = n("ListScanJobSummariesInput")
+var ilIcL = n("ListScanJobSummariesOutput")
+var iTe7C = n("ListTagsInput")
+var iDuZn = n("ListTagsOutput")
+var ifc8t = n("ListTieringConfigurationsInput")
+var iMZSW = n("ListTieringConfigurationsOutput")
+var iy1z1 = n("PutBackupVaultAccessPolicyInput")
+var i13Vn = n("PutBackupVaultLockConfigurationInput")
+var ionNI = n("PutBackupVaultNotificationsInput")
+var iQNSs = n("PutRestoreValidationResultInput")
+var iBE9r = n("RevokeRestoreAccessBackupVaultInput")
+var iifDO = n("StartBackupJobInput")
+var ifN4s = n("StartBackupJobOutput")
+var iGyWm = n("StartCopyJobInput")
+var ibAgQ = n("StartCopyJobOutput")
+var iF0pI = n("StartReportJobInput")
+var i6RUp = n("StartReportJobOutput")
+var i9vVI = n("StartRestoreJobInput")
+var iNKQa = n("StartRestoreJobOutput")
+var iFl8f = n("StartScanJobInput")
+var iJoSq = n("StartScanJobOutput")
+var iSPNu = n("StopBackupJobInput")
+var iC116 = n("TagResourceInput")
+var isgWv = n("UntagResourceInput")
+var itGfa = n("UpdateBackupPlanInput")
+var ibttA = n("UpdateBackupPlanOutput")
+var iQHXE = n("UpdateFrameworkInput")
+var io5XF = n("UpdateFrameworkOutput")
+var iqIaW = n("UpdateGlobalSettingsInput")
+var iVksb = n("UpdateRecoveryPointIndexSettingsInput")
+var iBOqo = n("UpdateRecoveryPointIndexSettingsOutput")
+var iAfzo = n("UpdateRecoveryPointLifecycleInput")
+var iucb3 = n("UpdateRecoveryPointLifecycleOutput")
+var i0MAe = n("UpdateRegionSettingsInput")
+var irjmf = n("UpdateReportPlanInput")
+var ihito = n("UpdateReportPlanOutput")
+var iTkV2 = n("UpdateRestoreTestingPlanInput")
+var iQVzu = n("UpdateRestoreTestingPlanOutput")
+var i9PSx = n("UpdateRestoreTestingSelectionInput")
+var is6Vf = n("UpdateRestoreTestingSelectionOutput")
+var iqY4J = n("UpdateTieringConfigurationInput")
+var imhqa = n("UpdateTieringConfigurationOutput")
+var pUnit = p("Unit")
+var pString = p("String")
+var pTimestamp = p("Timestamp")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/backup-vaults/{BackupVaultName}/mpaApprovalTeam",
+	Code: 204}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/legal-holds/{LegalHoldId}",
+	Code: 201}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/backup-access-point/create",
+	Code: 201}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/backup/plans",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/backup/plans/{BackupPlanId}/selections",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/backup-vaults/{BackupVaultName}",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/audit/frameworks",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/legal-holds",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/local-backup-vaults/{BackupVaultName}",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/logically-air-gapped-backup-vaults/{BackupVaultName}",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/audit/report-plans",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/restore-access-backup-vaults",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/restore-testing/plans",
+	Code: 201}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/restore-testing/plans/{RestoreTestingPlanName}/selections",
+	Code: 201}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/tiering-configurations",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/backup-access-point/delete/{AccessPointArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/backup/plans/{BackupPlanId}",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/backup/plans/{BackupPlanId}/selections/{SelectionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/backup-vaults/{BackupVaultName}",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/backup-vaults/{BackupVaultName}/access-policy",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/backup-vaults/{BackupVaultName}/vault-lock",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/backup-vaults/{BackupVaultName}/notification-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/audit/frameworks/{FrameworkName}",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/audit/report-plans/{ReportPlanName}",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/restore-testing/plans/{RestoreTestingPlanName}",
+	Code: 204}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/restore-testing/plans/{RestoreTestingPlanName}/selections/{RestoreTestingSelectionName}",
+	Code: 204}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tiering-configurations/{TieringConfigurationName}",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/backup-access-point/{AccessPointArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/backup-jobs/{BackupJobId}",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/backup-vaults/{BackupVaultName}",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/copy-jobs/{CopyJobId}",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/audit/frameworks/{FrameworkName}",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/global-settings",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/resources/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/account-settings",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/audit/report-jobs/{ReportJobId}",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/audit/report-plans/{ReportPlanName}",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/restore-jobs/{RestoreJobId}",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/scan/jobs/{ScanJobId}",
+	Code: 200}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/backup-vaults/{BackupVaultName}/mpaApprovalTeam?delete",
+	Code: 204}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}/disassociate",
+	Code: 200}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}/parentAssociation",
+	Code: 204}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/backup/plans/{BackupPlanId}/toTemplate",
+	Code: 200}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/backup/plans/{BackupPlanId}",
+	Code: 200}}, DirectMask: 0x2}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/backup/template/json/toPlan",
+	Code: 200}}, DirectMask: 0x2}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/backup/template/plans/{BackupPlanTemplateId}/toPlan",
+	Code: 200}}, DirectMask: 0x2}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/backup/plans/{BackupPlanId}/selections/{SelectionId}",
+	Code: 200}}, DirectMask: 0x2}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/backup-vaults/{BackupVaultName}/access-policy",
+	Code: 200}}, DirectMask: 0x2}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/backup-vaults/{BackupVaultName}/notification-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/legal-holds/{LegalHoldId}",
+	Code: 200}}, DirectMask: 0x2}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/scan/pitr-malware-scan-results",
+	Code: 200}}, DirectMask: 0x2}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}/index",
+	Code: 200}}, DirectMask: 0x2}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}/restore-metadata",
+	Code: 200}}, DirectMask: 0x2}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/restore-jobs/{RestoreJobId}/metadata",
+	Code: 200}}, DirectMask: 0x2}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/restore-testing/inferred-metadata",
+	Code: 200}}, DirectMask: 0x2}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/restore-testing/plans/{RestoreTestingPlanName}",
+	Code: 200}}, DirectMask: 0x2}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/restore-testing/plans/{RestoreTestingPlanName}/selections/{RestoreTestingSelectionName}",
+	Code: 200}}, DirectMask: 0x2}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/supported-resource-types",
+	Code: 200}}, DirectMask: 0x2}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tiering-configurations/{TieringConfigurationName}",
+	Code: 200}}, DirectMask: 0x2}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/backup-access-point",
+	Code: 200}}, DirectMask: 0x2}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/backup-access-point/recovery-point/{RecoveryPointArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/backup-access-point/resource/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/backup-jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/audit/backup-job-summaries",
+	Code: 200}}, DirectMask: 0x2}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/backup/plans",
+	Code: 200}}, DirectMask: 0x2}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/backup/template/plans",
+	Code: 200}}, DirectMask: 0x2}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/backup/plans/{BackupPlanId}/versions",
+	Code: 200}}, DirectMask: 0x2}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/backup/plans/{BackupPlanId}/selections",
+	Code: 200}}, DirectMask: 0x2}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/backup-vaults",
+	Code: 200}}, DirectMask: 0x2}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/copy-jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/audit/copy-job-summaries",
+	Code: 200}}, DirectMask: 0x2}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/audit/frameworks",
+	Code: 200}}, DirectMask: 0x2}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/indexes/recovery-point",
+	Code: 200}}, DirectMask: 0x2}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/legal-holds",
+	Code: 200}}, DirectMask: 0x2}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/resources",
+	Code: 200}}, DirectMask: 0x2}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/backup-vaults/{BackupVaultName}/resources",
+	Code: 200}}, DirectMask: 0x2}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/backup-vaults/{BackupVaultName}/recovery-points",
+	Code: 200}}, DirectMask: 0x2}
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/legal-holds/{LegalHoldId}/recovery-points",
+	Code: 200}}, DirectMask: 0x2}
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/resources/{ResourceArn}/recovery-points",
+	Code: 200}}, DirectMask: 0x2}
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/audit/report-jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/audit/report-plans",
+	Code: 200}}, DirectMask: 0x2}
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/logically-air-gapped-backup-vaults/{BackupVaultName}/restore-access-backup-vaults",
+	Code: 200}}, DirectMask: 0x2}
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/restore-jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/resources/{ResourceArn}/restore-jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/audit/restore-job-summaries",
+	Code: 200}}, DirectMask: 0x2}
+var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/restore-testing/plans",
+	Code: 200}}, DirectMask: 0x2}
+var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/restore-testing/plans/{RestoreTestingPlanName}/selections",
+	Code: 200}}, DirectMask: 0x2}
+var t90 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/scan/jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t91 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/audit/scan-job-summaries",
+	Code: 200}}, DirectMask: 0x2}
+var t92 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t93 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tiering-configurations",
+	Code: 200}}, DirectMask: 0x2}
+var t94 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/backup-vaults/{BackupVaultName}/access-policy",
+	Code: 200}}, DirectMask: 0x2}
+var t95 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/backup-vaults/{BackupVaultName}/vault-lock",
+	Code: 200}}, DirectMask: 0x2}
+var t96 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/backup-vaults/{BackupVaultName}/notification-configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t97 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/restore-jobs/{RestoreJobId}/validations",
+	Code: 204}}, DirectMask: 0x2}
+var t98 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/logically-air-gapped-backup-vaults/{BackupVaultName}/restore-access-backup-vaults/{RestoreAccessBackupVaultArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t99 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/backup-jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t100 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/copy-jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t101 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/audit/report-jobs/{ReportPlanName}",
+	Code: 200}}, DirectMask: 0x2}
+var t102 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/restore-jobs",
+	Code: 200}}, DirectMask: 0x2}
+var t103 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/scan/job",
+	Code: 201}}, DirectMask: 0x2}
+var t104 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/backup-jobs/{BackupJobId}",
+	Code: 200}}, DirectMask: 0x2}
+var t105 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t106 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/untag/{ResourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t107 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/backup/plans/{BackupPlanId}",
+	Code: 200}}, DirectMask: 0x2}
+var t108 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/audit/frameworks/{FrameworkName}",
+	Code: 200}}, DirectMask: 0x2}
+var t109 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/global-settings",
+	Code: 200}}, DirectMask: 0x2}
+var t110 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}/index",
+	Code: 200}}, DirectMask: 0x2}
+var t111 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/backup-vaults/{BackupVaultName}/recovery-points/{RecoveryPointArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t112 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/account-settings",
+	Code: 200}}, DirectMask: 0x2}
+var t113 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/audit/report-plans/{ReportPlanName}",
+	Code: 200}}, DirectMask: 0x2}
+var t114 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/restore-testing/plans/{RestoreTestingPlanName}",
+	Code: 200}}, DirectMask: 0x2}
+var t115 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/restore-testing/plans/{RestoreTestingPlanName}/selections/{RestoreTestingSelectionName}",
+	Code: 200}}, DirectMask: 0x2}
+var t116 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/tiering-configurations/{TieringConfigurationName}",
+	Code: 200}}, DirectMask: 0x2}
+var t117 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t118 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t119 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t120 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ConflictException",
+	StatusCode: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t121 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t122 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t123 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "cancelDescription"}}, DirectMask: 0x10}
+var t124 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "retainRecordInDays"}}, DirectMask: 0x10}
+var t125 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "backupVaultAccountId"}}, DirectMask: 0x10}
+var t126 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "versionId"}}, DirectMask: 0x10}
+var t127 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxScheduledRunsPreview"}}, DirectMask: 0x10}
+var t128 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "RecoveryPointArn"}}, DirectMask: 0x10}
+var t129 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "BackupVaultName"}}, DirectMask: 0x10}
+var t130 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ScanEndTime"}}, DirectMask: 0x10}
+var t131 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MalwareScanner"}}, DirectMask: 0x10}
+var t132 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "BackupVaultAccountId"}}, DirectMask: 0x10}
+var t133 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxResults"}}, DirectMask: 0x10}
+var t134 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "NextToken"}}, DirectMask: 0x10}
+var t135 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t136 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t137 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceArn"}}, DirectMask: 0x10}
+var t138 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "state"}}, DirectMask: 0x10}
+var t139 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "backupVaultName"}}, DirectMask: 0x10}
+var t140 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "createdBefore"}}, DirectMask: 0x10}
+var t141 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "createdAfter"}}, DirectMask: 0x10}
+var t142 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceType"}}, DirectMask: 0x10}
+var t143 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "accountId"}}, DirectMask: 0x10}
+var t144 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "completeAfter"}}, DirectMask: 0x10}
+var t145 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "completeBefore"}}, DirectMask: 0x10}
+var t146 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "parentJobId"}}, DirectMask: 0x10}
+var t147 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "messageCategory"}}, DirectMask: 0x10}
+var t148 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "AccountId"}}, DirectMask: 0x10}
+var t149 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "State"}}, DirectMask: 0x10}
+var t150 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ResourceType"}}, DirectMask: 0x10}
+var t151 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MessageCategory"}}, DirectMask: 0x10}
+var t152 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "AggregationPeriod"}}, DirectMask: 0x10}
+var t153 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "includeDeleted"}}, DirectMask: 0x10}
+var t154 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "vaultType"}}, DirectMask: 0x10}
+var t155 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "shared"}}, DirectMask: 0x10}
+var t156 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "destinationVaultArn"}}, DirectMask: 0x10}
+var t157 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sourceRecoveryPointArn"}}, DirectMask: 0x10}
+var t158 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sourceResourceArn"}}, DirectMask: 0x10}
+var t159 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "indexStatus"}}, DirectMask: 0x10}
+var t160 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "backupPlanId"}}, DirectMask: 0x10}
+var t161 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "parentRecoveryPointArn"}}, DirectMask: 0x10}
+var t162 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "managedByAWSBackupOnly"}}, DirectMask: 0x10}
+var t163 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ReportPlanName"}}, DirectMask: 0x10}
+var t164 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "CreationBefore"}}, DirectMask: 0x10}
+var t165 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "CreationAfter"}}, DirectMask: 0x10}
+var t166 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Status"}}, DirectMask: 0x10}
+var t167 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
+var t168 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "recoveryPointCreationDateAfter"}}, DirectMask: 0x10}
+var t169 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "recoveryPointCreationDateBefore"}}, DirectMask: 0x10}
+var t170 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "restoreTestingPlanArn"}}, DirectMask: 0x10}
+var t171 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ByAccountId"}}, DirectMask: 0x10}
+var t172 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ByBackupVaultName"}}, DirectMask: 0x10}
+var t173 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ByCompleteAfter"}}, DirectMask: 0x10}
+var t174 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ByCompleteBefore"}}, DirectMask: 0x10}
+var t175 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ByMalwareScanner"}}, DirectMask: 0x10}
+var t176 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ByRecoveryPointArn"}}, DirectMask: 0x10}
+var t177 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ByResourceArn"}}, DirectMask: 0x10}
+var t178 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ByResourceType"}}, DirectMask: 0x10}
+var t179 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ByScanResultStatus"}}, DirectMask: 0x10}
+var t180 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ByState"}}, DirectMask: 0x10}
+var t181 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ScanResultStatus"}}, DirectMask: 0x10}
+var t182 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "requesterComment"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+
+var msExL = l(&sTS9n, &sqqBd)
+var mLlWG = l(&se7Hg, &s12SO, &svQNU, &svhUY, &sjifa, &s2Y0N, &sN3Uq)
+var mtatG = l(&s53cE, &sWfsG)
+var mMo4n = l(&sVNmD)
+var mZ4ha = l(&s94ay, &soWT2, &s0dxb)
+var mJr30 = l(&smw19, &scjwi, &s7X3i)
+var mv1yG = l(&sHkzl, &sbcPK, &sfxj6, &s3BG5, &slhkB, &sP0Q1)
+var mqkhu = l(&s1b2m)
+var mf7oE = lh(&hf7oE, &s0FDx, &sAwN9, &shsuX, &sSTt6, &smC2t, &s2RUz, &scb4g, &sD5Do, &sFNUr, &sKYyQ, &sHo2i, &sKnyh, &sAvzH, &suqVW, &sOmQW, &sYbEg, &sbdEU, &s4BCk, &sborH, &sNIUz, &sSUQd, &sL8M6, &sn8Rq, &s7Zog, &sdbrm, &si6SA, &s7yYR, &sBYSb, &s6OVd, &s5bc9)
+var mWpC8 = l(&sIvL1, &sEL5r)
+var mcOdO = l(&sB9sY)
+var md4Ae = lh(&hd4Ae, &sElOL, &spkbz, &ssfwv, &sGcDc, &sLEyW, &sravk, &sFyCX, &seP7V, &su1I9)
+var mxVL7 = lh(&hxVL7, &sGiL6, &sqz1O, &stJ73, &sUsCB, &sKxp6, &syj3B, &s2B1e, &szy32, &sGwTE, &sBrxq, &snTaD)
+var mdMia = l(&sbamP, &sg9B3, &suMIa, &sgQk5, &sLXwa, &skbsy, &s4rKM, &sqj1t)
+var mV6Ho = l(&smSLw)
+var mrWyc = l(&sVYJj, &s4wUE)
+var m9n3A = l(&se073, &sVuUh, &s8N40, &svVBk)
+var mE3fH = l(&sITTa, &sf8P0, &shEUL, &snTaA)
+var mvcbN = l(&sVgyc)
+var mJ0ib = lh(&hJ0ib, &sUH66, &sSeLh, &sNRMY, &sRoOi, &s0e6f, &stbwz, &sxS9A, &sNhG6, &sxfLz)
+var mURsV = l(&sxuIp)
+var mooay = l(&sWx9M, &sbIA6)
+var mscnF = l(&sGek0)
+var msUtA = lh(&hsUtA, &sj12P, &smbi9, &sdYFZ, &slh41, &sNOjk, &sAvHe, &s4adF, &sXiMH, &s3mGs, &sGFJJ, &sFJaf, &ssiZG, &sxjzJ, &swqWZ, &s3IQs)
+var mVJCh = lh(&hVJCh, &sXQmN, &sP0Y9, &sqVhL, &ssEhA, &svKqR, &siMWW, &sXTvB, &sHueu, &sAWXZ, &sJ9HN, &sHwKD, &swG72, &sxK0i, &s4E8A)
+var m9nGB = l(&s4gNM)
+var mgVej = l(&stfUo)
+var mW3g3 = l(&s0Ip6, &sHtGa, &shM7W, &sDoVV, &sUidA, &sOu6g)
+var m57AA = l(&sIGff)
+var mpBjC = l(&swqaO, &sfFBh, &s47lv, &sJGd1, &sEbDJ, &s1AgU)
+var mwGpo = lh(&hwGpo, &sxVCP, &sFYNJ, &siPh5, &sYuWY, &sqi8A, &sRTVN, &syxXi, &stpgP, &s9ogI, &sNgWh, &stsiQ, &sRUpY, &sIcjU, &sXUSa, &sLp2G, &s1l41, &sThNn, &se86V, &srPlI, &sePQj, &s7uar, &sBKHZ, &sLNa0, &skV4w, &sVd94, &saCOf, &sysNr, &sM9WY, &srdDZ, &sJG4I, &sWfX5, &sPJux, &sFjkH, &s2DcK, &s9s8N, &szPyY, &s8RU7)
+var m837u = l(&sTHYb)
+var mGrGn = l(&syytE)
+var mwYB6 = lh(&hwYB6, &seJyf, &sq2TA, &s01Rv, &s78UM, &szryR, &sEDUN, &seKWx, &sWIdk, &sfPwI, &spIx3, &shgYA, &scSIQ, &sEcfe, &s5K8B)
+var m5WZN = l(&sZmqQ, &sl81m)
+var mOhbw = l(&s7apd)
+var mrMfe = l(&sXbHP, &sVavs, &sfUDD)
+var m5NyI = l(&so6JK, &s4pc9)
+var mZBFB = l(&sNj49)
+var mOjwb = l(&soVOW, &sWtH0, &sekJx, &sv9HD)
+var m4nsQ = l(&spY6Z)
+var mrXRE = l(&sc5iI, &sNc7w, &sKBFA, &sCT2L)
+var mX9rO = l(&sfCHB, &sbYPL)
+var mgcsK = l(&sWf0t)
+var mqOCB = l(&sja9y, &sqySx, &skeMX)
+var mWkfO = l(&s2GdP, &sMTHf)
+var mQB44 = l(&svB0l)
+var mLcij = lh(&hLcij, &s9X25, &sif5d, &slbP7, &srSad, &sA4Dy, &seheV, &sgX1J, &s77R3, &sJ8AA, &stZmD, &sgSuE, &sp7Cq, &sFJez, &s6qrd, &sXfFv, &sZvse, &sNgYz, &s1CHe, &shw4D, &sOJ3T, &sVego, &sORdA, &sRDpY, &sqhLO, &sUwRp, &ssUzA, &sGSQp)
+var mSv81 = l(&sPoYz, &scOFO)
+var mmcie = l(&skA9V)
+var m7D95 = l(&sklJA, &s4Gin, &sd1Ay, &sIM5r, &sAuwk)
+var mcrz6 = lh(&hcrz6, &sgn9Y, &sBHDl, &sCi3H, &seNiv, &saY93, &sGrpX, &sbm3u, &spLZ7, &sMcSK, &s7Qpi, &s6M9k)
+var mzMpx = l(&ssnaf, &sM57C, &sEdwQ, &samKL, &sE7tx, &sMNyy, &sou1G, &s2cl4)
+var mEJqn = l(&sAhyp)
+var mDLkf = l(&stjk5, &sB0An)
+var mVgEv = l(&sIFn3, &sjvGI, &ssGIb, &sUgnc)
+var meP2r = l(&shwJT, &sFfVt)
+var mLB7i = l(&sqZsp)
+var mUdr4 = l(&sZVSL, &shESO, &s2XHB, &siZ1J, &sE3qY, &s415U)
+var mczJm = l(&sKdJJ, &sWuDl, &sOM7o)
+var mU2C9 = l(&sZ9i9)
+var mlFVY = l(&sx4g7)
+var mJvkO = l(&sCgtT, &sMDI4)
+var mftNR = l(&sVFFw, &sTMYY)
+var mRH8f = l(&suXBk)
+var mm2Ul = l(&sIJWp)
+var mjY7n = lh(&hjY7n, &sqKMF, &sFzNM, &s5wik, &smtZj, &seavf, &sL0M2, &sCaFJ, &sNvYK, &suXCX)
+var mJogP = l(&sPFca)
+var m3VvC = l(&sYJj4, &sADn6, &slKL7, &sYEqO)
+var mKsSt = l(&sZVNu, &spcHR, &sEUYk, &sQM8Y)
+var mZR0K = l(&svxAd, &siqIo, &sp9Fj, &sKCxU)
+var mwoc1 = l(&sWAzW, &snS9u, &sY1wh, &shYOR)
+var mFxAN = l(&sKIKz, &sqZCp)
+var m6LPT = l(&sxmT7)
+var mGmsc = l(&sTL3w, &s6MRC, &szL3l, &sGNDL, &sBCd5)
+var mWHVU = l(&sGN8C, &st8rA, &sGOzy, &sajer, &sTBjh)
+var mW25V = l(&snjTh, &souU8, &sasrf, &sLxfG, &s47H4, &slcY7, &sJEcU)
+var mrdiL = l(&ssv8y)
+var mxUzo = l(&sPhaN, &slYLs, &s20FS, &swKKr)
+var mksqu = l(&sa3p9, &sEsDB, &s487d, &sXl4H)
+var mjcrT = l(&s73Lg, &sRnwy)
+var meC8n = l(&srXKc, &sSrIW, &snVr9, &s5nyE)
+var mzmCN = lh(&hzmCN, &sHDrJ, &sIgIX, &s2ZbE, &slZin, &sBcoc, &sNT34, &saKHe, &suMKt, &slGpa, &sRUA9, &sgbCX)
+var mDSNk = l(&s8uJf)
+var mneQO = l(&s2bNp, &sJ7Kd, &s4lBX)
+var mWgqj = l(&sDLXK)
+var mAobr = l(&srDg5, &smqdo)
+var mYnqx = l(&sUzxv, &sGY2G, &sx4kH, &svC7M)
+var mxkb6 = l(&sjQMH, &sZbxW)
+var mNPu5 = l(&sfcYZ, &spi3W, &sEuTx)
+var myDnR = l(&scHXq, &s0Hf0, &speWP, &sL40I, &sHy60, &sGkzZ)
+var mteNL = l(&sjwpw, &sRXX5)
+var m3B5P = l(&sTmwu)
+var m1uB9 = lh(&h1uB9, &sJPTO, &sYKrq, &s7UlA, &sBhnd, &scIEm, &sqBZF, &sYqZ9, &sNrt9, &sEUdW, &sQveP, &swqIe, &sDz1n, &sgSLj, &sEW5P, &sIGnT, &sYhjf, &ssiKP, &sUP7X, &slYu6, &snc62, &s5kak, &sXxca, &sLLdw, &sHbi4, &sViJQ, &sf0qZ, &so5BR, &svjcM)
+var msjzj = l(&sgcjc)
+var mEfo6 = lh(&hEfo6, &sbhUc, &sj7gw, &sKAUT, &syVAI, &s8X7C, &sv5K6, &seUHT, &spRlR, &sjSL7, &sTEE8, &sqkhg, &sdl6D, &sVqVs, &scIqg, &sKePn)
+var mlfLM = l(&s49CX)
+var m0nWf = l(&sUL7B, &sdV17, &scOOw, &stVvt, &s1nvO, &sfVKH, &sZUoF, &shLlW)
+var mmxzp = l(&sgJfx, &svcSY, &skGoo, &suVvA)
+var mvTWF = l(&s8e3v, &ssDqM, &sjUxL)
+var mM0GW = l(&sPgc7)
+var mbIhx = l(&s2oEy, &sWYyk, &szI31, &sXwES, &sflwE, &syYyJ, &saS4c)
+var mG8Ou = l(&szueg, &s2j4Y, &saZQX)
+var mnLVh = l(&sY2sO, &sHSyH)
+var mxzj7 = l(&stXDk, &syZEo, &sBO6D, &sl4ZH, &sV7qc, &sNTPn, &sJ6Np, &syz9s)
+var mAO9M = l(&scqQ9)
+var mD8EA = lh(&hD8EA, &sxOPL, &saclJ, &s3VXh, &sml7F, &sXQeQ, &skbQc, &sU8CX, &sOMof, &s7vJm)
+var mV6qo = l(&scKt7)
+var mViP2 = l(&st3of, &svJSR, &skWWc, &sC82S, &sfTet, &sOWqL)
+var mlDoq = l(&sjxG8, &so2bo, &s1DjX, &ssWrH)
+var mCmua = l(&skE7L)
+var mpBnT = l(&s6e1t)
+var mvunP = l(&s40ow, &sYgrR, &skDB3, &sOazh)
+var msXYQ = l(&seKrU, &sN3T5, &svJfG)
+var mziBD = l(&sCPwT)
+var mxM32 = l(&snu4E)
+var miPsL = l(&snAjp, &s6yle)
+var mVgOe = l(&sZ42f, &sSJJy)
+var mrcz1 = l(&sgtNU, &sh4U2)
+var mI62q = l(&sOoS1)
+var ma0ju = l(&sNiyi)
+var mN1kr = l(&sQfzx, &sZHvW, &sqYnj, &sWtRX, &s0eSp)
+var mOt75 = l(&syoah, &sVhAt, &sHsN2)
+var m62hD = l(&sARrO)
+var mTOxd = l(&s3WIc)
+var mhPKe = lh(&hhPKe, &sjFUh, &sBRdm, &s3mzE, &sRmnN, &soGl4, &sUBTC, &sTaPO, &sZ6VT, &saYbu, &sW8N1, &sFiDO, &s1doT, &sEZJ6, &sy85j, &s3d5b, &svKHv, &sUkTF, &sLUXL, &sbHqE, &sjTYS, &syNjq, &s1eLg, &sMV0m)
+var mZxIy = l(&sIWEP, &s50LK, &sCFRo, &sK31h, &sQuOT, &sEAwY, &sbHIe, &swGbN)
+var m3A4O = l(&sD1Bt, &sTqyr, &sDtX3, &sRzig, &snkMp)
+var m8wPT = l(&skx7c, &seQRs, &sESn5, &sRuvL, &s5yh5, &s5gT7, &sNK8g)
+var mxA54 = l(&spN6G)
+var mjXrm = l(&sRQry, &sHHf8, &st7C8, &sjiAn, &seMSB)
+var mAUiT = lh(&hAUiT, &sDusB, &sewQI, &sQX9O, &s7uav, &sqgqZ, &sKdZ6, &sNTfd, &sngKn, &sNiwt, &sayza)
+var mbhHR = l(&s3DdA, &ssND6, &sogfk, &s82DC, &skBar, &sysS7, &sX8lJ, &sKM2z)
+var m6koJ = l(&smkWQ, &s3oPe, &sx2wi, &silDI)
+var m3fI7 = l(&sld6s)
+var mCo5Y = l(&s8AC6, &sdrtP, &sddo9, &sptSc, &sb0tG)
+var mjyXw = l(&s1yRX, &sAutZ)
+var mvVbU = l(&s9kwi, &smfRh)
+var m5qXc = l(&scTXN)
+var mDOZC = l(&sNZWL, &sBdcY, &sNQfG, &sC2E1, &slr89, &sZ71G, &shrFR)
+var mnLiO = lh(&hnLiO, &sOQ5l, &s9q7q, &sdyOj, &sHIEf, &sXgtJ, &sEDs9, &sJSvb, &sJOdS, &s2p6F, &syqYD)
+var mVpJC = l(&sbJaW, &stvPZ, &sIJSN, &sFgdk, &sLNaY, &syqh8)
+var mp7r6 = l(&sl6fp, &shTsG, &sqzx2, &sW068, &sS93u)
+var mSl4D = l(&sWItd)
+var mtbli = l(&snLLr, &s6ibT, &sGgCB, &sZUb6)
+var mAQ4e = l(&sS33A, &sOS7F, &sL62C)
+var mCr2s = l(&sAIlC, &seEIJ)
+var mDPnE = l(&scR6D)
+var mfPeM = l(&sOHix)
+var mg7DV = l(&skFEx)
+var mUI38 = lh(&hUI38, &saXcg, &sSKmk, &sGBLM, &sUl5x, &soaJq, &sXits, &swkWy, &szKf8, &sQrNN, &sLvBB, &smD3I, &s3Bly, &s3tjI, &sZzf8, &stoWU, &sVheY, &s6qPb, &seFYu, &saSPS, &so5eN, &sCE1D, &sbxNQ)
+var mVpvv = l(&sMXLh, &spBpq, &s8knc, &sjQ0Y)
+var m6kns = l(&sPGNk)
+var mgq5o = l(&sJtTm, &sEgkr, &sXv2y, &sF4m1)
+var mcU39 = l(&s0Kyz, &sS61p, &srqaV, &sESET, &spQNE, &s8f7s, &sn5sd, &syHx3)
+var mAy7p = lh(&hAy7p, &sWExn, &sZOqn, &sbDmK, &sAPgP, &souvW, &sJBy9, &sUQxG, &sj1JA, &stzKZ)
+var mJTir = l(&sCcsp)
+var mvQbf = l(&shrrH, &sXqXZ)
+var mIcLV = l(&sSZ3E, &soAQQ, &shvpj)
+var mQluy = l(&sfrZz, &ss9kD, &sUWW3, &sGFI4)
+var muZQz = l(&sTTcq)
+var mvfAl = l(&sjbFQ)
+var mOjiv = l(&sSE1L, &s4f7E, &sFjhA)
+var mDkyS = l(&sHKaz, &swnx2, &shYPA)
+var mT18i = l(&sdcp2)
+var mIemS = l(&s95jX, &sbS7j, &sb1Cw, &sjCCn, &sAhB5, &sHLEg)
+var m6axI = l(&sz3wd, &seyW9, &srwXb)
+var mox92 = l(&s8z42)
+var mvlfn = l(&s0pJP, &s787Q)
+var mywKk = l(&siIOT, &sdz7I, &sirGD, &sSnbm)
+var mYOWC = l(&serPn, &s5LDo, &sXQdx)
+var mpFSO = l(&sdH3A)
+var mmrbc = l(&s72Zr, &shHRh)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var moKcR = l(&sprvF, &sdVqP)
+var mVQS1 = l(&sTe5e, &snTlv, &sxr4o, &ss1xs, &sV1zC, &sWFuV, &svQRJ)
+var m7sKt = l(&ssQ5j, &sr8BK, &shnRp)
+var mftIo = l(&sXHgU, &sJHXv)
+var mYT9c = l(&sERjz)
+var mJtd2 = l(&sNBer, &st1Nd, &sTqRJ, &soBg7, &snuXN)
+var mKZYL = l(&syoXm)
+var mAbAX = l(&sUDu8, &saqbY, &sLaXw)
+var mqMZA = l(&s4uBN, &s5WMt, &sSmzf, &sdL5q)
+var mCRQM = l(&sACEJ, &sUub2, &sUWm2)
+var mbx41 = l(&sDuYx, &sjLld, &s1jLc)
+var mW0Xe = l(&sEuu2, &sZ6Av, &swmkp, &seFB5, &sI47j)
+var m93NR = l(&su9KC, &sfcR4)
+var mMSOP = l(&sAJnu, &s1aXq, &szQjC)
+var mWtr2 = l(&ssiss, &sJ4ht, &s52zQ, &sL8ww, &siuSO)
+var mJG0C = l(&sOBjH, &sVXcq, &sFmns)
+var m4TpO = l(&sSFeN, &sxbeG, &sdGQx)
+var m2NOo = l(&sgi0L, &sOD3S, &suqnf, &szBkT)
+var mF6Lt = l(&slhkJ, &sF6WC, &sSNxD)
+var mK8bH = l(&saOXa, &s8lOY, &shCBM, &s1wTS, &soL3d)
+var mLC3l = l(&sBp1w, &srWNJ)
+var mXIAP = l(&s0Ic9, &sEoke, &sPjxs, &sj7IW, &sc4uI)
+var mPZal = l(&sPb3a, &sXsV7, &sKgl1, &s3sGz, &sOwKj, &sBqsM, &scoEW)
+var mzI8M = l(&sGUhI, &sY9FP, &sOWS6, &soF40, &snEDL)
+var md4tG = l(&s4sEZ, &sgdJa, &sSx3e)
+var mo7qB = l(&sz4ax, &sbZon, &seQ1c, &shQoe, &sbzSa, &snIW5)
+var mQST2 = l(&sxSQi, &sCwpp, &smAv2, &scdVt)
+var mNvy8 = l(&smwyA, &sIvEg, &s4xBU, &sjHoN, &srb4e, &s6DQ0)
+var mxhK1 = l(&sfaSy, &sTeMK, &sOkfs)
+var mLxFR = l(&swP2G, &stXvx, &sjc1c, &sEQa9, &sfxGS)
+var m0a83 = l(&suYuo, &svCWL, &skHDf, &sZRPe)
+var mDIbz = l(&sILLZ, &sRVB0, &sCGks)
+var mFvia = l(&s4g0J, &swhMA, &sjvSM)
+var mHkGp = l(&s5I75, &steZe, &sRALA)
+var mJYLn = l(&s4zTA, &spgjZ, &s7eMg, &scK4e)
+var mSUfN = l(&slKpK, &sNggn, &s3cCE)
+var mVIa4 = l(&sv44e, &sgOCZ, &sKHfH)
+var mFBwX = l(&sw9xg)
+var mB3EC = l(&sjqCW)
+var mULdj = l(&sk7yP, &shNlC, &sYUSO, &sMZpU)
+var mCv1A = l(&sNyP2, &s8I2x)
+var mAmIb = l(&scXdD)
+var mm06b = l(&s5uCq)
+var mMSiM = l(&sc1ED)
+var mwbhO = l(&sqf2I)
+var mazTi = l(&sWA6w)
+var m8J5H = l(&sGi96, &sftXp)
+var mDQIe = l(&s5aZd)
+var m1rhM = l(&sE9co)
+var mQUG1 = l(&staJF, &sPBpt)
+var msogp = l(&sUwi9)
+var mFIKx = l(&s2m3B)
+var mvwHT = lh(&hvwHT, &sakvW, &sM8xn, &s4rSB, &scxaO, &soPJY, &syrvQ, &sp4Pk, &sD63v, &sOK2B, &swZ8Y, &s5URL)
+var mIMQ2 = l(&sL5x1)
+var ms0eW = lh(&hs0eW, &s6IaQ, &stzR4, &ssE64, &sHI0O, &slJec, &sgt5z, &stx5N, &sZhED, &si3pb, &s0sPO, &svxCB, &sygqD, &s00Rp, &shlVm, &swhdG, &sliWz, &sc3OZ, &sNeJ4, &spXNn, &sL0o1, &s2YM6, &slOxE, &sbEsp, &slDfT, &sz8mE, &sP1Ce, &sKzDK, &sqgpS, &sRhxM, &skOuF, &sUwgq, &saPq2, &s1bMB)
+var mJPgr = l(&s6Yrk, &svLHE)
+var mK7hm = lh(&hK7hm, &sLNAc, &sv0ju, &sDTTq, &sSCyQ, &sBSxn, &sZtOV, &stfgP, &spFTE, &seuKS, &s73gc, &sl0yz, &sCcRT, &s8YDc, &sKK6R, &sxJeX, &snkVg, &sc24F, &sHa0j)
+var mXawV = l(&sf59u)
+var mMce3 = l(&sEaWF)
+var mBd0a = l(&s8AHh)
+var mWirJ = l(&sTP9X, &sOi5k, &sJ8XK, &sxP4w, &sR1Vj, &sNLM3, &sY4ik, &sIccp)
+var mykyC = l(&sRuAZ, &sb1oR)
+var mgb68 = l(&sGtub)
+var m9Q8U = lh(&h9Q8U, &s4KVW, &s5Iky, &szumk, &ssOQG, &scUGf, &s9AKg, &s4pot, &stEjG, &s1zsC)
+var mI00Y = l(&svttJ, &sRrM4, &sw9n6)
+var mFNy9 = lh(&hFNy9, &s7wCy, &sjXs9, &siLQE, &skKJK, &sbUOA, &siN7U, &sc7dV, &sFmXm, &sAouh, &sxwvQ, &sXj6d, &sUzXE, &sNQJY, &sAFMv, &sYUiB, &stjVG, &sciY7, &sZlq0, &s3Qu9, &scJIR, &st8gg, &s5vKG, &sddsR, &sivJW, &skJvO, &suRXF, &s3ZRS, &sUJC4, &sLuDP)
+var m5wFt = l(&sEMST, &sF0mz, &sxzcB)
+var mYJlC = l(&s0Dy4)
+var m6RU1 = l(&sU9bk)
+var mdR3x = l(&sCnFn)
+var mlL4t = l(&sTf2U)
+var maYPg = l(&saw0V)
+var m6jS9 = lh(&h6jS9, &sXv1L, &sGxCz, &sQn8l, &s0dFc, &s8N2A, &sEk7N, &smmC9, &sCBaD, &s5x2a, &sjVg8, &sLm9U, &sLj30, &s5F29, &sFE2Y, &sTFuG, &sBMAO, &s2Jb7, &sDYh0, &sjOcy, &sR6xu, &sGRqd, &sqQM1, &s5XLz)
+var mCzBj = l(&sAIYu)
+var mLjal = lh(&hLjal, &sOyQW, &sevEU, &sNJIY, &spEYf, &sfemb, &slHUV, &sEh1A, &shUUd, &swnuM, &sI0UP, &s9G57, &sX4Gz, &s5xd8, &svFfd, &sm01m, &sReuX, &sBnf2, &sZaDP, &s7ytt, &sWAaY, &s820L, &sPqlo)
+var mhnEY = l(&sya8n, &s6iA3)
+var meXa5 = l(&sPiGa, &sf3LI)
+var mUufQ = l(&sRbzc, &sXSPe)
+var mBKaU = l(&sc0Np)
+var ml93u = l(&sYFn2)
+var mJMUW = l(&sYwq1)
+var mLfjH = l(&sGdxO)
+var mjpch = l(&szmJH)
+var mUz7p = l(&sG9DA)
+var mY21s = l(&siGLB, &s1yhk, &sU5LC)
+var m0auQ = lh(&h0auQ, &sqfH1, &sxmZx, &sfjXI, &sXUQR, &sV509, &sK6ML, &sTdxw, &sCebO, &sIwlX, &spdny)
+var map3b = l(&sZdo5, &sZgrX)
+var mvCzk = l(&sPWGf, &sAj6q, &srESg, &sAlcC, &sz1at)
+var mwKwu = l(&s4yAH)
+var mJJJe = l(&sndd1, &slvay, &sttA4)
+var m95QF = l(&sqMKj)
+var mPwfR = l(&saBAv, &sfLbR, &sEyAK, &s8XiU, &sKFdb)
+var moKCz = l(&s8MfC)
+var mHDas = lh(&hHDas, &s0q9g, &saPq8, &s3mSj, &sW48J, &sFOAo, &sd85E, &st5WG, &s5IqW, &sJWKY, &sDEh1)
+var mil9r = l(&sHVEv, &sL63z, &shKsQ, &sYDR6)
+var mi48B = l(&sDG5G, &sn1cO, &seBQK, &sDkGW, &sCy2j)
+var mDRUR = l(&sEQdz, &sB8wm)
+var m4Vdh = lh(&h4Vdh, &sPxww, &s37J4, &sFYBz, &sSeLn, &siaZe, &sbWGV, &sM9oP, &sSJxJ, &sgmrp)
+var mc2po = l(&sl3Bw, &scu2d, &sKEDN)
+var m51b8 = l(&shWY9, &scCEV, &sNiwS, &sXYuG)
+var ms3Az = l(&sURrN)
+var mq3TF = l(&sTxM8, &sFl3u)
+var maXe5 = l(&sN6QO, &sej1u, &s96zS)
+var m0oYz = l(&sJsDw)
+var mekBM = l(&sFC5V)
+var myCv5 = l(&sy1yY)
+var mTmUa = l(&sKK67, &shWV4)
+var mGL9G = l(&suW4U)
+var mtAvB = l(&s6WGm)
+var meyRd = l(&sDuKL)
+var mLIn9 = l(&s16Do)
+var mvI9u = l(&sTDYz, &sfVEp, &shvyU)
+var mVQSi = l(&svle0, &sTiyB)
+var mVjaN = l(&spvkp, &sa6XX, &scbk4)
+var mA8xq = l(&s2ALl, &sDGTr)
+var mvCMC = l(&syhRD, &sWmZB)
+var m0LId = l(&sBdE1, &sLQ65)
+var mbxSv = lh(&hbxSv, &szYvW, &sNxbu, &sySRb, &sGlpz, &siYMD, &sm21b, &sl32a, &sWvMG, &susMa, &sxwQB, &sp4dO, &sTN6b, &sqG9w)
+var mrLby = l(&stqxs, &sfq0L)
+var mygJO = l(&sQy17, &slP52, &slnyH, &s27Jw, &sxxYu, &sePYZ, &suBgU)
+var mDwK8 = l(&sb4Bl, &siGNT, &s7VUE)
+var m9QEK = l(&sU6su, &sg2hh, &s4nEY)
+var mUzK2 = l(&sO8L9, &szaWz)
+var mdnjM = l(&s2QYR, &smuRK)
+var mAT4s = l(&scSqC, &shBti)
+var mGHhW = l(&sDFZc, &sG9hY, &seApQ)
+var m3Vru = l(&sL4vr, &sUSBs)
+var ma8It = l(&sbQcC, &s72fE, &s6uXd)
+var mGXSk = l(&soJFp, &saO6t)
+var m9bgy = l(&sTRNy, &sDB50, &szDVZ, &sm4Ax)
+var mfNry = l(&szj7s, &sDfdL)
+var mXXuy = lh(&hXXuy, &sB6pC, &sMqm8, &sco62, &s8aZB, &sh46G, &sueVa, &s6K8U, &sNHkp, &sA86A, &s25ob, &sgdL8, &sq7Ef, &s27ZC, &s3YLf)
+var m5PpU = l(&sPTD1, &sKfrN)
+var mudTV = l(&srkYw, &stTO2, &sxVhE, &sWnmd, &sjGuH, &sy89r, &sEeNX)
+var mlm3g = l(&sQSrr, &sPK0r, &s139z)
+var mlDoI = l(&sMCfy, &sj7Kg)
+var mMYkq = l(&s4AP3, &subSn)
+var mh4oC = l(&sOoLN, &slaPJ, &sIG9v, &scCpY, &sALvn, &s6M2M, &s8Yb2)
+var mVf9G = l(&sJFW1, &sKPRw)
+var mHAuS = l(&szRIg, &s9uz1)
+var mXYzg = l(&ssYNe, &sfQOr)
+var mg1Go = l(&sFoZg, &sBMMx, &sukdk, &swYBn)
+var m8lNv = l(&sFJwm, &sSPrU)
+var mn8CZ = l(&sSO2r, &sjvIU)
+var mBhRV = l(&sCbXI, &sYIuj)
+var m25tR = lh(&h25tR, &shnZ6, &sgsDT, &sbzUC, &sUEh9, &sN7V0, &s7Fps, &sZ6W3, &sIOQD, &spAgZ, &sPCVp)
+var mDlYF = l(&sWxcw, &sRyu9)
+var mRlzB = l(&s46N2, &sf2Mq, &sLAKK)
+var mna1L = l(&seEAM, &s3xVm)
+var m8F1G = l(&swo8v, &sL9aW, &sE7ZE, &s7vKp)
+var ms8Tr = l(&sCrTW, &sRMEr)
+var mjAVl = l(&szRG2, &s0Qsr, &sjWW4, &sbeNx, &s4teO, &sReP9)
+var mNBTQ = l(&sg729, &sHeJQ)
+var mPbNb = l(&sGWvR, &shaAY)
+var mripd = l(&smjcl, &sqsdR)
+var mIiDF = l(&sMa27, &saiyN, &sukyF)
+var mie5V = l(&sHk6R, &sAeon)
+var mrLJa = l(&sZ7jw, &sNgnp, &sqzV3, &sxxsH, &sroDd, &sNPEy)
+var mrXy2 = l(&s0i1H, &si7gI)
+var mXMmD = lh(&hXMmD, &swd49, &sTlFg, &sYU11, &sN6IO, &s8dEd, &sPiix, &sByUD, &sT1xH, &s7LKk, &sCHH5, &spmT2)
+var maQDA = l(&sZ7wf, &sTbxx)
+var mcnpy = l(&sICyF, &sCGb6, &s2ohs, &scBLM, &sLVPH, &sWc5r)
+var m4Cfs = l(&spX8L, &sUZKN, &snA4b)
+var mTSqw = l(&spnqv, &s4pnn)
+var mJmQU = l(&sQhV3, &sgyHh)
+var mMFfB = l(&sni0m, &sHLHE, &sHPA0)
+var mwikp = l(&sUQu1, &sOLZX)
+var mXLqM = lh(&hXLqM, &sCuZa, &skLpE, &sZaqE, &sNw5Y, &sO9Bs, &sksz5, &sXWO7, &sLyru, &sDKzN, &sYVvs, &s8Lt5, &socm4)
+var mCvly = l(&sp3yg, &sygYr)
+var mwDuw = l(&syPZQ, &sMrNF, &sDAeE, &sHA6v, &sLuAg, &sUVH4, &slIDf, &s7Y4x)
+var mlIcL = l(&sdgcI, &sQIX7, &s1uZB)
+var mTe7C = l(&sVj6S, &sAUGh, &su72T)
+var mDuZn = l(&slH6N, &s6MMc)
+var mfc8t = l(&sKwhR, &s1jxf)
+var mMZSW = l(&sku0r, &sPxzH)
+var my1z1 = l(&sO8Fp, &sUMw6)
+var m13Vn = l(&swLHi, &su2sH, &sO97b, &s2d8d)
+var monNI = l(&shKc2, &sHQk7, &sktzS, &sP8li)
+var mQNSs = l(&slvVF, &sOufq, &sqmfv)
+var mBE9r = l(&scMos, &smqO8, &suIbN)
+var mifDO = lh(&hifDO, &sh8vU, &sPxnC, &sbjJk, &sZWsv, &s2tsI, &sH1nO, &stGhU, &snHWY, &syCs7, &sQtHe, &suTbF)
+var mfN4s = l(&sdKeM, &sLEPb, &sJKG5, &sg2bH)
+var mGyWm = l(&sxRiA, &svNgQ, &shgiB, &siPxZ, &sabx1, &s62wl)
+var mbAgQ = l(&sTUqG, &sUmyk, &sP0gM)
+var mF0pI = l(&sF7nH, &sJkSf)
+var m6RUp = l(&suYcm)
+var m9vVI = l(&sf6oB, &sFbMO, &s85G7, &si2X2, &sWc6U, &s68cj)
+var mNKQa = l(&szNe3)
+var mFl8f = lh(&hFl8f, &s5NCa, &sK2IM, &sfd6M, &sW6Cg, &s31wj, &swQfv, &smD2p, &snrg4, &sVgt3)
+var mJoSq = l(&sXrUJ, &sRo6K)
+var mSPNu = l(&s39e9)
+var mC116 = l(&s1qS3, &sKSNS)
+var msgWv = l(&ssuQ9, &sPsCV)
+var mtGfa = l(&sNTUP, &sdKcb)
+var mbttA = l(&sqplP, &sQcPj, &szpX4, &snwqg, &sMA1R, &sS8J0)
+var mQHXE = l(&skigo, &sYyrV, &swFqE, &sFC6R)
+var mo5XF = l(&sp6js, &sto06, &sEcIl)
+var mqIaW = l(&sMQ02)
+var mVksb = l(&su5Qy, &sqodE, &s6TiE, &ssKUh)
+var mBOqo = l(&sWlhV, &sc2in, &sq5Ku, &s712I)
+var mAfzo = l(&sBhpg, &scGW2, &sK0Ct)
+var mucb3 = l(&sgdE6, &sGCy8, &siKUL, &ssVRf)
+var m0MAe = l(&svXa3, &sCNLC, &si2Co)
+var mrjmf = l(&sh9sF, &szcVR, &s48bY, &sQjOv, &sfiUj)
+var mhito = l(&sKR6p, &sktjk, &s2hOy)
+var mTkV2 = l(&sxG9m, &s8fM7)
+var mQVzu = l(&sk0I3, &s8qvd, &sMfun, &sr1u3)
+var m9PSx = l(&s1JuT, &sIRru, &slmh0)
+var ms6Vf = l(&ssgTd, &sYnyP, &su8JV, &sZcxo, &sp01b)
+var mqY4J = l(&sjyv0, &s46VN)
+var mmhqa = l(&srKI8, &s9YPK, &ss6Kw, &s4nQw)
+
+var hf7oE = smithy.MemberHash{Seed: 229, Slots: []uint16{
+	0, 0, 0, 0, 10, 0, 0, 0, 0, 0, 12, 0, 0, 7, 0, 1, 0, 0, 23, 0, 0, 0, 28, 0,
+	0, 11, 0, 0, 30, 0, 2, 5, 16, 0, 25, 4, 6, 15, 18, 0, 0, 22, 20, 17, 27, 0, 0, 24,
+	0, 0, 13, 0, 19, 9, 0, 29, 21, 8, 0, 0, 3, 26, 0, 14,
+}}
+var hd4Ae = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 9, 0, 0, 0, 0, 0, 6, 0, 3, 0, 0, 0, 0, 2, 0, 0, 0, 0, 8, 0, 4, 0, 1,
+	0, 0, 5, 0, 7, 0, 0, 0,
+}}
+var hxVL7 = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 0, 7, 0, 0, 0, 9, 0, 0, 5, 0, 10, 0, 2, 0, 1, 0, 8, 0, 0, 0, 0, 0, 11,
+	4, 6, 0, 0, 0, 0, 3, 0,
+}}
+var hJ0ib = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	0, 0, 0, 0, 0, 3, 5, 8, 0, 6, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9,
+	0, 2, 0, 1, 0, 0, 0, 4,
+}}
+var hsUtA = smithy.MemberHash{Seed: 71, Slots: []uint16{
+	0, 13, 5, 3, 0, 10, 14, 0, 7, 0, 12, 9, 0, 0, 0, 8, 0, 0, 11, 0, 0, 0, 0, 0,
+	0, 4, 0, 2, 6, 0, 1, 15,
+}}
+var hVJCh = smithy.MemberHash{Seed: 59, Slots: []uint16{
+	13, 0, 0, 4, 0, 0, 0, 1, 0, 5, 12, 11, 0, 2, 0, 0, 0, 6, 0, 14, 0, 0, 7, 0,
+	3, 10, 8, 0, 0, 9, 0, 0,
+}}
+var hwGpo = smithy.MemberHash{Seed: 167, Slots: []uint16{
+	19, 0, 0, 0, 6, 0, 4, 0, 0, 0, 12, 0, 0, 0, 0, 8, 0, 22, 7, 13, 0, 0, 0, 35,
+	0, 11, 0, 0, 0, 0, 0, 0, 37, 18, 21, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 28, 29, 23,
+	26, 0, 30, 0, 0, 0, 0, 0, 0, 3, 17, 0, 0, 0, 0, 0, 0, 2, 15, 25, 34, 0, 0, 0,
+	0, 0, 27, 0, 0, 0, 0, 0, 0, 0, 33, 36, 0, 0, 9, 32, 0, 0, 1, 0, 0, 24, 0, 0,
+	0, 0, 0, 0, 16, 0, 0, 31, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 20, 0, 14, 0, 0, 0, 0,
+}}
+var hwYB6 = smithy.MemberHash{Seed: 51, Slots: []uint16{
+	13, 7, 11, 0, 0, 9, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 10, 5, 0, 2, 4, 3, 8, 6,
+	0, 12, 0, 1, 0, 0, 0, 0,
+}}
+var hLcij = smithy.MemberHash{Seed: 1107, Slots: []uint16{
+	8, 0, 0, 0, 0, 6, 24, 25, 0, 0, 7, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 23, 0, 0,
+	0, 21, 0, 0, 0, 0, 16, 0, 0, 26, 27, 12, 19, 0, 11, 10, 15, 18, 1, 4, 3, 0, 0, 0,
+	0, 0, 0, 0, 9, 2, 17, 13, 0, 22, 14, 0, 5, 0, 0, 0,
+}}
+var hcrz6 = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	7, 0, 0, 0, 6, 9, 0, 3, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 2, 1, 0, 0, 0, 4,
+	0, 0, 5, 0, 10, 0, 11, 0,
+}}
+var hjY7n = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 8, 2, 1, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0,
+	0, 4, 0, 7, 0, 9, 0, 3,
+}}
+var hzmCN = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 9, 6, 0, 0, 7, 0, 0, 0, 3, 2, 0, 0, 5, 0, 0, 11, 0, 8, 0, 0, 0, 1,
+	0, 0, 0, 0, 4, 10, 0, 0,
+}}
+var h1uB9 = smithy.MemberHash{Seed: 683, Slots: []uint16{
+	13, 0, 8, 0, 20, 0, 1, 26, 6, 0, 2, 15, 0, 0, 0, 0, 0, 0, 0, 11, 4, 12, 0, 0,
+	0, 0, 0, 28, 0, 14, 27, 0, 17, 0, 10, 0, 9, 0, 5, 0, 0, 0, 0, 0, 0, 25, 19, 0,
+	0, 0, 0, 7, 16, 0, 3, 0, 0, 21, 22, 0, 18, 23, 0, 24,
+}}
+var hEfo6 = smithy.MemberHash{Seed: 14, Slots: []uint16{
+	0, 0, 2, 0, 0, 14, 5, 0, 11, 0, 0, 0, 12, 8, 0, 9, 1, 3, 15, 6, 10, 0, 0, 0,
+	0, 0, 7, 13, 4, 0, 0, 0,
+}}
+var hD8EA = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 5, 0, 0, 0, 0, 0, 0, 4, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 9, 1, 0, 6,
+	8, 0, 0, 7, 3, 0, 0, 0,
+}}
+var hhPKe = smithy.MemberHash{Seed: 23, Slots: []uint16{
+	0, 10, 0, 0, 11, 19, 0, 8, 0, 1, 6, 0, 0, 0, 12, 0, 0, 2, 0, 0, 0, 3, 0, 4,
+	0, 0, 0, 0, 22, 15, 0, 9, 0, 0, 18, 23, 0, 0, 0, 20, 14, 0, 0, 21, 0, 0, 0, 0,
+	0, 7, 0, 0, 5, 0, 0, 0, 0, 17, 0, 0, 0, 0, 16, 13,
+}}
+var hAUiT = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	4, 0, 0, 0, 0, 6, 0, 0, 0, 0, 7, 0, 0, 0, 1, 0, 2, 0, 0, 0, 0, 0, 0, 5,
+	9, 0, 0, 8, 0, 0, 10, 3,
+}}
+var hnLiO = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	5, 0, 7, 0, 0, 2, 3, 0, 6, 0, 0, 0, 9, 0, 1, 0, 0, 0, 0, 4, 0, 0, 0, 8,
+	0, 0, 10, 0, 0, 0, 0, 0,
+}}
+var hUI38 = smithy.MemberHash{Seed: 70, Slots: []uint16{
+	6, 0, 0, 0, 0, 22, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 10, 0, 0, 7, 5, 0, 0, 0,
+	3, 0, 0, 0, 0, 0, 15, 0, 20, 0, 0, 0, 0, 13, 0, 0, 21, 0, 0, 0, 8, 0, 0, 0,
+	9, 0, 14, 0, 2, 16, 4, 18, 0, 0, 1, 11, 0, 12, 0, 19,
+}}
+var hAy7p = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 4, 0, 0, 3, 0, 0, 0, 0, 5, 1, 9, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0,
+	0, 2, 0, 0, 0, 6, 0, 7,
+}}
+var hvwHT = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 9, 6, 0, 0, 7, 0, 0, 0, 3, 2, 0, 0, 5, 0, 0, 11, 0, 8, 0, 0, 0, 1,
+	0, 0, 0, 0, 4, 10, 0, 0,
+}}
+var hs0eW = smithy.MemberHash{Seed: 68, Slots: []uint16{
+	1, 0, 0, 0, 27, 18, 0, 17, 0, 0, 7, 0, 29, 0, 0, 24, 2, 0, 0, 12, 16, 0, 33, 0,
+	0, 0, 0, 0, 0, 0, 15, 0, 8, 0, 0, 6, 0, 0, 4, 14, 0, 0, 22, 0, 0, 5, 0, 0,
+	0, 0, 0, 0, 0, 10, 0, 0, 0, 20, 0, 28, 0, 0, 0, 0, 13, 23, 0, 0, 0, 19, 0, 0,
+	32, 9, 0, 26, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 21, 0, 0, 0, 31, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 30, 0, 0, 0, 0, 0, 0, 3, 0, 11, 0, 0,
+	0, 0, 0, 0, 0, 0, 25, 0,
+}}
+var hK7hm = smithy.MemberHash{Seed: 35, Slots: []uint16{
+	0, 0, 0, 0, 5, 0, 0, 0, 3, 0, 0, 0, 6, 0, 8, 0, 7, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 10, 0, 0, 0, 9, 0, 0, 13, 0, 0, 16, 0, 17, 0, 0, 0, 0,
+	4, 11, 0, 0, 14, 0, 15, 2, 0, 0, 12, 0, 18, 0, 0, 1,
+}}
+var h9Q8U = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	0, 0, 0, 5, 3, 0, 0, 8, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 7, 0,
+	0, 2, 0, 0, 9, 0, 0, 6,
+}}
+var hFNy9 = smithy.MemberHash{Seed: 1131, Slots: []uint16{
+	0, 0, 0, 24, 0, 3, 0, 0, 23, 11, 0, 13, 0, 21, 14, 0, 26, 8, 19, 0, 0, 2, 0, 0,
+	5, 9, 15, 0, 0, 0, 6, 0, 18, 0, 22, 0, 0, 29, 0, 0, 12, 10, 25, 0, 17, 27, 1, 0,
+	7, 0, 0, 0, 0, 0, 0, 20, 16, 0, 4, 0, 28, 0, 0, 0,
+}}
+var h6jS9 = smithy.MemberHash{Seed: 23, Slots: []uint16{
+	0, 10, 0, 0, 11, 17, 0, 8, 0, 1, 6, 0, 0, 0, 12, 0, 0, 2, 0, 0, 0, 3, 0, 4,
+	0, 0, 0, 0, 20, 15, 0, 9, 0, 0, 23, 21, 0, 0, 0, 18, 14, 0, 0, 19, 0, 0, 0, 0,
+	0, 7, 0, 0, 5, 0, 0, 0, 0, 22, 0, 0, 0, 0, 16, 13,
+}}
+var hLjal = smithy.MemberHash{Seed: 70, Slots: []uint16{
+	6, 0, 0, 0, 0, 22, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 10, 0, 0, 7, 5, 0, 0, 0,
+	3, 0, 0, 0, 0, 0, 15, 0, 20, 0, 0, 0, 0, 13, 0, 0, 21, 0, 0, 0, 8, 0, 0, 0,
+	9, 0, 14, 0, 2, 16, 4, 18, 0, 0, 1, 11, 0, 12, 0, 19,
+}}
+var h0auQ = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 9, 4, 0, 0, 0, 2, 0, 0, 1, 0, 0, 10, 0, 0, 0, 0, 0, 7, 0, 3, 0, 0,
+	8, 0, 0, 0, 0, 0, 5, 6,
+}}
+var hHDas = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	0, 0, 0, 0, 0, 3, 9, 6, 0, 10, 0, 0, 8, 0, 4, 0, 0, 0, 1, 0, 0, 7, 2, 0,
+	0, 5, 0, 0, 0, 0, 0, 0,
+}}
+var h4Vdh = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 5, 8, 0, 0, 1, 0, 9, 0, 0, 2, 0, 0, 0, 6, 0, 0, 0, 0,
+	3, 0, 7, 0, 0, 0, 0, 4,
+}}
+var hbxSv = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	10, 0, 0, 0, 13, 0, 6, 0, 4, 7, 11, 0, 0, 0, 0, 0, 0, 0, 5, 12, 2, 0, 9, 8,
+	0, 0, 0, 0, 1, 0, 0, 3,
+}}
+var hXXuy = smithy.MemberHash{Seed: 33, Slots: []uint16{
+	13, 3, 0, 8, 2, 11, 0, 0, 0, 9, 14, 0, 0, 0, 1, 5, 12, 0, 6, 0, 7, 0, 0, 0,
+	10, 0, 0, 4, 0, 0, 0, 0,
+}}
+var h25tR = smithy.MemberHash{Seed: 14, Slots: []uint16{
+	0, 7, 0, 0, 0, 0, 0, 0, 8, 0, 3, 0, 0, 0, 4, 0, 5, 0, 0, 0, 6, 0, 10, 2,
+	0, 0, 1, 0, 0, 0, 0, 9,
+}}
+var hXMmD = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 0, 10, 0, 0, 1, 0, 0, 11, 0, 0, 9, 4, 3, 7, 0, 0, 8, 0, 0, 0, 5,
+	0, 0, 0, 6, 0, 2, 0, 0,
+}}
+var hXLqM = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	11, 0, 0, 0, 0, 0, 6, 12, 1, 3, 0, 4, 0, 10, 0, 0, 0, 5, 2, 0, 8, 0, 0, 0,
+	9, 0, 0, 7, 0, 0, 0, 0,
+}}
+var hifDO = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	1, 0, 11, 10, 3, 0, 0, 5, 0, 7, 0, 0, 9, 4, 6, 0, 0, 0, 8, 0, 0, 0, 0, 0,
+	0, 2, 0, 0, 0, 0, 0, 0,
+}}
+var hFl8f = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 1, 8, 0, 6, 0, 0, 0, 0, 2, 0, 0, 5, 4, 0, 0, 0, 7,
+	3, 0, 0, 0, 0, 9, 0, 0,
+}}
+
+var sYfYz = s(&iYfYz, nil, &t1, kO, &eYfYz)
+var slSXj = s(&ilSXj, nil, &t2, kO, &elSXj)
+var sy3VM = s(&iy3VM, nil, &t3, kO, &ey3VM)
+var svlTc = s(&ivlTc, nil, &t4, kO, &evlTc)
+var sPDK8 = s(&iPDK8, nil, &t5, kO, &ePDK8)
+var s1lll = s(&i1lll, nil, &t6, kO, &e1lll)
+var sjkxB = s(&ijkxB, nil, &t7, kO, &ejkxB)
+var sjDg3 = s(&ijDg3, nil, &t8, kO, &ejDg3)
+var sj1bj = s(&ij1bj, nil, &t9, kO, &ej1bj)
+var szCba = s(&izCba, nil, &t10, kO, &ezCba)
+var sKBtQ = s(&iKBtQ, nil, &t11, kO, &eKBtQ)
+var sX5lt = s(&iX5lt, nil, &t12, kO, &eX5lt)
+var sMtk0 = s(&iMtk0, nil, &t13, kO, &eMtk0)
+var sLBoG = s(&iLBoG, nil, &t14, kO, &eLBoG)
+var sUf7W = s(&iUf7W, nil, &t15, kO, &eUf7W)
+var sFbR4 = s(&iFbR4, nil, &t16, kO, &eFbR4)
+var sXuou = s(&iXuou, nil, &t17, kO, &eXuou)
+var s6FKn = s(&i6FKn, nil, &t18, kO, &e6FKn)
+var s8R2M = s(&i8R2M, nil, &t19, kO, &e8R2M)
+var sNLfs = s(&iNLfs, nil, &t20, kO, &eNLfs)
+var sW8pk = s(&iW8pk, nil, &t21, kO, &eW8pk)
+var s1huk = s(&i1huk, nil, &t22, kO, &e1huk)
+var srEHk = s(&irEHk, nil, &t23, kO, &erEHk)
+var sHMdb = s(&iHMdb, nil, &t24, kO, &eHMdb)
+var sev5x = s(&iev5x, nil, &t25, kO, &eev5x)
+var sHYTe = s(&iHYTe, nil, &t26, kO, &eHYTe)
+var sDEyz = s(&iDEyz, nil, &t27, kO, &eDEyz)
+var s9Uen = s(&i9Uen, nil, &t28, kO, &e9Uen)
+var s0bU3 = s(&i0bU3, nil, &t29, kO, &e0bU3)
+var sUDDl = s(&iUDDl, nil, &t30, kO, &eUDDl)
+var srd0u = s(&ird0u, nil, &t31, kO, &erd0u)
+var swcMS = s(&iwcMS, nil, &t32, kO, &ewcMS)
+var sUF77 = s(&iUF77, nil, &t33, kO, &eUF77)
+var sEKT1 = s(&iEKT1, nil, &t34, kO, &eEKT1)
+var sCGDs = s(&iCGDs, nil, &t35, kO, &eCGDs)
+var sHtTM = s(&iHtTM, nil, &t36, kO, &eHtTM)
+var smWP4 = s(&imWP4, nil, &t37, kO, &emWP4)
+var sYTG3 = s(&iYTG3, nil, &t38, kO, &eYTG3)
+var sLpID = s(&iLpID, nil, &t39, kO, &eLpID)
+var sRV7U = s(&iRV7U, nil, &t40, kO, &eRV7U)
+var smLRE = s(&imLRE, nil, &t41, kO, &emLRE)
+var sBDl7 = s(&iBDl7, nil, &t42, kO, &eBDl7)
+var sQHOx = s(&iQHOx, nil, &t43, kO, &eQHOx)
+var s5Ohh = s(&i5Ohh, nil, &t44, kO, &e5Ohh)
+var su612 = s(&iu612, nil, &t45, kO, &eu612)
+var snPrT = s(&inPrT, nil, &t46, kO, &enPrT)
+var shp57 = s(&ihp57, nil, &t47, kO, &ehp57)
+var sERJa = s(&iERJa, nil, &t48, kO, &eERJa)
+var sV3pV = s(&iV3pV, nil, &t49, kO, &eV3pV)
+var sqYDw = s(&iqYDw, nil, &t50, kO, &eqYDw)
+var sJGmP = s(&iJGmP, nil, &t51, kO, &eJGmP)
+var s34IT = s(&i34IT, nil, &t52, kO, &e34IT)
+var s3bjb = s(&i3bjb, nil, &t53, kO, &e3bjb)
+var sff8C = s(&iff8C, nil, &t54, kO, &eff8C)
+var sdDhy = s(&idDhy, nil, &t55, kO, &edDhy)
+var sq8Ak = s(&iq8Ak, nil, &t56, kO, &eq8Ak)
+var sKDpJ = s(&iKDpJ, nil, &t57, kO, &eKDpJ)
+var sbvVw = s(&ibvVw, nil, &t58, kO, &ebvVw)
+var sRGUY = s(&iRGUY, nil, &t59, kO, &eRGUY)
+var sIyQj = s(&iIyQj, nil, &t60, kO, &eIyQj)
+var siRs3 = s(&iiRs3, nil, &t61, kO, &eiRs3)
+var sc3a1 = s(&ic3a1, nil, &t62, kO, &ec3a1)
+var sSuC3 = s(&iSuC3, nil, &t63, kO, &eSuC3)
+var sHB9I = s(&iHB9I, nil, &t64, kO, &eHB9I)
+var sGQwS = s(&iGQwS, nil, &t65, kO, &eGQwS)
+var s6pVo = s(&i6pVo, nil, &t66, kO, &e6pVo)
+var sCzGV = s(&iCzGV, nil, &t67, kO, &eCzGV)
+var sdP4l = s(&idP4l, nil, &t68, kO, &edP4l)
+var s20GD = s(&i20GD, nil, &t69, kO, &e20GD)
+var sM6rZ = s(&iM6rZ, nil, &t70, kO, &eM6rZ)
+var sJqzh = s(&iJqzh, nil, &t71, kO, &eJqzh)
+var sF5uL = s(&iF5uL, nil, &t72, kO, &eF5uL)
+var sGFco = s(&iGFco, nil, &t73, kO, &eGFco)
+var sRKqU = s(&iRKqU, nil, &t74, kO, &eRKqU)
+var sSTuO = s(&iSTuO, nil, &t75, kO, &eSTuO)
+var sk7hy = s(&ik7hy, nil, &t76, kO, &ek7hy)
+var s5P04 = s(&i5P04, nil, &t77, kO, &e5P04)
+var sAfs6 = s(&iAfs6, nil, &t78, kO, &eAfs6)
+var s8UfF = s(&i8UfF, nil, &t79, kO, &e8UfF)
+var sqX1y = s(&iqX1y, nil, &t80, kO, &eqX1y)
+var ssVTg = s(&isVTg, nil, &t81, kO, &esVTg)
+var sSJJn = s(&iSJJn, nil, &t82, kO, &eSJJn)
+var sAZ95 = s(&iAZ95, nil, &t83, kO, &eAZ95)
+var sRZ7C = s(&iRZ7C, nil, &t84, kO, &eRZ7C)
+var sUanQ = s(&iUanQ, nil, &t85, kO, &eUanQ)
+var s7oaO = s(&i7oaO, nil, &t86, kO, &e7oaO)
+var s1NR2 = s(&i1NR2, nil, &t87, kO, &e1NR2)
+var s3gXV = s(&i3gXV, nil, &t88, kO, &e3gXV)
+var sh7oR = s(&ih7oR, nil, &t89, kO, &eh7oR)
+var sSc4v = s(&iSc4v, nil, &t90, kO, &eSc4v)
+var sVH46 = s(&iVH46, nil, &t91, kO, &eVH46)
+var sBNHD = s(&iBNHD, nil, &t92, kO, &eBNHD)
+var sCQtg = s(&iCQtg, nil, &t93, kO, &eCQtg)
+var sm9RF = s(&im9RF, nil, &t94, kO, &em9RF)
+var sVHzF = s(&iVHzF, nil, &t95, kO, &eVHzF)
+var svbiu = s(&ivbiu, nil, &t96, kO, &evbiu)
+var sxCeJ = s(&ixCeJ, nil, &t97, kO, &exCeJ)
+var stX1F = s(&itX1F, nil, &t98, kO, &etX1F)
+var sDpaH = s(&iDpaH, nil, &t99, kO, &eDpaH)
+var sOpbh = s(&iOpbh, nil, &t100, kO, &eOpbh)
+var sH5Ke = s(&iH5Ke, nil, &t101, kO, &eH5Ke)
+var sAsMf = s(&iAsMf, nil, &t102, kO, &eAsMf)
+var sGsbO = s(&iGsbO, nil, &t103, kO, &eGsbO)
+var sDsGR = s(&iDsGR, nil, &t104, kO, &eDsGR)
+var sTF9d = s(&iTF9d, nil, &t105, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t106, kO, &edZFM)
+var sdzNy = s(&idzNy, nil, &t107, kO, &edzNy)
+var seZSq = s(&ieZSq, nil, &t108, kO, &eeZSq)
+var srYJH = s(&irYJH, nil, &t109, kO, &erYJH)
+var sVWQo = s(&iVWQo, nil, &t110, kO, &eVWQo)
+var sCwPK = s(&iCwPK, nil, &t111, kO, &eCwPK)
+var stjOE = s(&itjOE, nil, &t112, kO, &etjOE)
+var sxgVb = s(&ixgVb, nil, &t113, kO, &exgVb)
+var sbxRb = s(&ibxRb, nil, &t114, kO, &ebxRb)
+var sICqR = s(&iICqR, nil, &t115, kO, &eICqR)
+var sc2kl = s(&ic2kl, nil, &t116, kO, &ec2kl)
+var sL967 = s(&iL967, nil, nil, kV, &eL967)
+var shnfE = s(&ihnfE, nil, nil, ks, &ehnfE)
+var ssExL = s(&isExL, &msExL, &t117, kM, &esExL)
+var sTS9n = f("key", &ijXtU, nil, nil, ks, &eTS9n)
+var sqqBd = f("value", &idoNC, nil, nil, ks, &eqqBd)
+var sjXtU = s(&ijXtU, nil, nil, ks, &ejXtU)
+var sdoNC = s(&idoNC, nil, nil, ks, &edoNC)
+var sjpwh = s(&ijpwh, nil, nil, ks, &ejpwh)
+var sIyn2 = s(&iIyn2, nil, nil, ks, &eIyn2)
+var sLlWG = s(&iLlWG, &mLlWG, nil, ke, &eLlWG)
+var se7Hg = f("AVAILABLE", &pUnit, nil, nil, kT, &ee7Hg)
+var s12SO = f("CREATING", &pUnit, nil, nil, kT, &e12SO)
+var svQNU = f("DELETING", &pUnit, nil, nil, kT, &evQNU)
+var svhUY = f("DISASSOCIATED", &pUnit, nil, nil, kT, &evhUY)
+var sjifa = f("DISASSOCIATING", &pUnit, nil, nil, kT, &ejifa)
+var s2Y0N = f("EXPIRED", &pUnit, nil, nil, kT, &e2Y0N)
+var sN3Uq = f("FAILED", &pUnit, nil, nil, kT, &eN3Uq)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var statG = s(&itatG, &mtatG, nil, kT, &etatG)
+var s53cE = f("ResourceType", &igfo9, nil, nil, ks, &e53cE)
+var sWfsG = f("BackupOptions", &irWyc, &mrWyc, nil, kM, &eWfsG)
+var sMo4n = s(&iMo4n, &mMo4n, nil, kL, &eMo4n)
+var sVNmD = f("member", &itatG, &mtatG, nil, kT, &eVNmD)
+var sZ4ha = s(&iZ4ha, &mZ4ha, nil, kT, &eZ4ha)
+var s94ay = f("FailedScan", &iQ92R, nil, nil, kz, &e94ay)
+var soWT2 = f("Findings", &ig7DV, &mg7DV, nil, kL, &eoWT2)
+var s0dxb = f("LastComputed", &iZrIO, nil, nil, kt, &e0dxb)
+var sJr30 = s(&iJr30, &mJr30, nil, ke, &eJr30)
+var smw19 = f("ONE_DAY", &pUnit, nil, nil, kT, &emw19)
+var scjwi = f("SEVEN_DAYS", &pUnit, nil, nil, kT, &ecjwi)
+var s7X3i = f("FOURTEEN_DAYS", &pUnit, nil, nil, kT, &e7X3i)
+var sv1yG = s(&iv1yG, &mv1yG, &t118, kT, &ev1yG)
+var sHkzl = f("Code", &i3cUl, nil, nil, ks, &eHkzl)
+var sbcPK = f("Message", &i3cUl, nil, nil, ks, &ebcPK)
+var sfxj6 = f("CreatorRequestId", &i3cUl, nil, nil, ks, &efxj6)
+var s3BG5 = f("Arn", &i3cUl, nil, nil, ks, &e3BG5)
+var slhkB = f("Type", &i3cUl, nil, nil, ks, &elhkB)
+var sP0Q1 = f("Context", &i3cUl, nil, nil, ks, &eP0Q1)
+var sv8pW = s(&iv8pW, nil, nil, ks, &ev8pW)
+var sqkhu = s(&iqkhu, &mqkhu, nil, kL, &eqkhu)
+var s1b2m = f("member", &izmCN, &mzmCN, nil, kT, &e1b2m)
+var sf7oE = s(&if7oE, &mf7oE, nil, kT, &ef7oE)
+var s0FDx = f("AccountId", &iB6R6, nil, nil, ks, &e0FDx)
+var sAwN9 = f("BackupJobId", &i3cUl, nil, nil, ks, &eAwN9)
+var shsuX = f("BackupVaultName", &isRxw, nil, nil, ks, &ehsuX)
+var sSTt6 = f("BackupVaultArn", &iv8pW, nil, nil, ks, &eSTt6)
+var smC2t = f("VaultType", &i3cUl, nil, nil, ks, &emC2t)
+var s2RUz = f("VaultLockState", &i3cUl, nil, nil, ks, &e2RUz)
+var scb4g = f("RecoveryPointArn", &iv8pW, nil, nil, ks, &ecb4g)
+var sD5Do = f("RecoveryPointLifecycle", &iksqu, &mksqu, nil, kT, &eD5Do)
+var sFNUr = f("EncryptionKeyArn", &iv8pW, nil, nil, ks, &eFNUr)
+var sKYyQ = f("IsEncrypted", &i55Js, nil, nil, kz, &eKYyQ)
+var sHo2i = f("ResourceArn", &iv8pW, nil, nil, ks, &eHo2i)
+var sKnyh = f("CreationDate", &iZrIO, nil, nil, kt, &eKnyh)
+var sAvzH = f("CompletionDate", &iZrIO, nil, nil, kt, &eAvzH)
+var suqVW = f("State", &id4Ae, &md4Ae, nil, ke, &euqVW)
+var sOmQW = f("StatusMessage", &i3cUl, nil, nil, ks, &eOmQW)
+var sYbEg = f("PercentDone", &i3cUl, nil, nil, ks, &eYbEg)
+var sbdEU = f("BackupSizeInBytes", &ihAv0, nil, nil, kl, &ebdEU)
+var s4BCk = f("IamRoleArn", &iMBZB, nil, nil, ks, &e4BCk)
+var sborH = f("CreatedBy", &i0nWf, &m0nWf, nil, kT, &eborH)
+var sNIUz = f("ExpectedCompletionDate", &iZrIO, nil, nil, kt, &eNIUz)
+var sSUQd = f("StartBy", &iZrIO, nil, nil, kt, &eSUQd)
+var sL8M6 = f("ResourceType", &igfo9, nil, nil, ks, &eL8M6)
+var sn8Rq = f("BytesTransferred", &ihAv0, nil, nil, kl, &en8Rq)
+var s7Zog = f("BackupOptions", &irWyc, &mrWyc, nil, kM, &e7Zog)
+var sdbrm = f("BackupType", &i3cUl, nil, nil, ks, &edbrm)
+var si6SA = f("ParentJobId", &i3cUl, nil, nil, ks, &ei6SA)
+var s7yYR = f("IsParent", &i55Js, nil, nil, kz, &e7yYR)
+var sBYSb = f("ResourceName", &i3cUl, nil, nil, ks, &eBYSb)
+var s6OVd = f("InitiationDate", &iZrIO, nil, nil, kt, &e6OVd)
+var s5bc9 = f("MessageCategory", &i3cUl, nil, nil, ks, &e5bc9)
+var sWpC8 = s(&iWpC8, &mWpC8, nil, kM, &eWpC8)
+var sIvL1 = f("key", &id4Ae, &md4Ae, nil, ke, &eIvL1)
+var sEL5r = f("value", &ihAv0, nil, nil, kl, &eEL5r)
+var scOdO = s(&icOdO, &mcOdO, nil, kL, &ecOdO)
+var sB9sY = f("member", &if7oE, &mf7oE, nil, kT, &eB9sY)
+var sd4Ae = s(&id4Ae, &md4Ae, nil, ke, &ed4Ae)
+var sElOL = f("CREATED", &pUnit, nil, nil, kT, &eElOL)
+var spkbz = f("PENDING", &pUnit, nil, nil, kT, &epkbz)
+var ssfwv = f("RUNNING", &pUnit, nil, nil, kT, &esfwv)
+var sGcDc = f("ABORTING", &pUnit, nil, nil, kT, &eGcDc)
+var sLEyW = f("ABORTED", &pUnit, nil, nil, kT, &eLEyW)
+var sravk = f("COMPLETED", &pUnit, nil, nil, kT, &eravk)
+var sFyCX = f("FAILED", &pUnit, nil, nil, kT, &eFyCX)
+var seP7V = f("EXPIRED", &pUnit, nil, nil, kT, &eeP7V)
+var su1I9 = f("PARTIAL", &pUnit, nil, nil, kT, &eu1I9)
+var sxVL7 = s(&ixVL7, &mxVL7, nil, ke, &exVL7)
+var sGiL6 = f("CREATED", &pUnit, nil, nil, kT, &eGiL6)
+var sqz1O = f("PENDING", &pUnit, nil, nil, kT, &eqz1O)
+var stJ73 = f("RUNNING", &pUnit, nil, nil, kT, &etJ73)
+var sUsCB = f("ABORTING", &pUnit, nil, nil, kT, &eUsCB)
+var sKxp6 = f("ABORTED", &pUnit, nil, nil, kT, &eKxp6)
+var syj3B = f("COMPLETED", &pUnit, nil, nil, kT, &eyj3B)
+var s2B1e = f("FAILED", &pUnit, nil, nil, kT, &e2B1e)
+var szy32 = f("EXPIRED", &pUnit, nil, nil, kT, &ezy32)
+var sGwTE = f("PARTIAL", &pUnit, nil, nil, kT, &eGwTE)
+var sBrxq = f("AGGREGATE_ALL", &pUnit, nil, nil, kT, &eBrxq)
+var snTaD = f("ANY", &pUnit, nil, nil, kT, &enTaD)
+var sdMia = s(&idMia, &mdMia, nil, kT, &edMia)
+var sbamP = f("Region", &isvEb, nil, nil, ks, &ebamP)
+var sg9B3 = f("AccountId", &iB6R6, nil, nil, ks, &eg9B3)
+var suMIa = f("State", &ixVL7, &mxVL7, nil, ke, &euMIa)
+var sgQk5 = f("ResourceType", &igfo9, nil, nil, ks, &egQk5)
+var sLXwa = f("MessageCategory", &iRgdr, nil, nil, ks, &eLXwa)
+var skbsy = f("Count", &iEd6S, nil, nil, ki, &ekbsy)
+var s4rKM = f("StartTime", &iZrIO, nil, nil, kt, &e4rKM)
+var sqj1t = f("EndTime", &iZrIO, nil, nil, kt, &eqj1t)
+var sV6Ho = s(&iV6Ho, &mV6Ho, nil, kL, &eV6Ho)
+var smSLw = f("member", &idMia, &mdMia, nil, kT, &emSLw)
+var sfxcq = s(&ifxcq, nil, nil, ks, &efxcq)
+var srWyc = s(&irWyc, &mrWyc, nil, kM, &erWyc)
+var sVYJj = f("key", &ifxcq, nil, nil, ks, &eVYJj)
+var s4wUE = f("value", &iUBWi, nil, nil, ks, &e4wUE)
+var sUBWi = s(&iUBWi, nil, nil, ks, &eUBWi)
+var s9n3A = s(&i9n3A, &m9n3A, nil, kT, &e9n3A)
+var se073 = f("BackupPlanName", &igVpT, nil, nil, ks, &ee073)
+var sVuUh = f("Rules", &i9nGB, &m9nGB, nil, kL, &eVuUh)
+var s8N40 = f("AdvancedBackupSettings", &iMo4n, &mMo4n, nil, kL, &e8N40)
+var svVBk = f("ScanSettings", &iT18i, &mT18i, nil, kL, &evVBk)
+var sE3fH = s(&iE3fH, &mE3fH, nil, kT, &eE3fH)
+var sITTa = f("BackupPlanName", &igVpT, nil, nil, ks, &eITTa)
+var sf8P0 = f("Rules", &igVej, &mgVej, nil, kL, &ef8P0)
+var shEUL = f("AdvancedBackupSettings", &iMo4n, &mMo4n, nil, kL, &ehEUL)
+var snTaA = f("ScanSettings", &iT18i, &mT18i, nil, kL, &enTaA)
+var sgVpT = s(&igVpT, nil, nil, ks, &egVpT)
+var svcbN = s(&ivcbN, &mvcbN, nil, kL, &evcbN)
+var sVgyc = f("member", &iJ0ib, &mJ0ib, nil, kT, &eVgyc)
+var sJ0ib = s(&iJ0ib, &mJ0ib, nil, kT, &eJ0ib)
+var sUH66 = f("BackupPlanArn", &iv8pW, nil, nil, ks, &eUH66)
+var sSeLh = f("BackupPlanId", &i3cUl, nil, nil, ks, &eSeLh)
+var sNRMY = f("CreationDate", &iZrIO, nil, nil, kt, &eNRMY)
+var sRoOi = f("DeletionDate", &iZrIO, nil, nil, kt, &eRoOi)
+var s0e6f = f("VersionId", &i3cUl, nil, nil, ks, &e0e6f)
+var stbwz = f("BackupPlanName", &igVpT, nil, nil, ks, &etbwz)
+var sxS9A = f("CreatorRequestId", &i3cUl, nil, nil, ks, &exS9A)
+var sNhG6 = f("LastExecutionDate", &iZrIO, nil, nil, kt, &eNhG6)
+var sxfLz = f("AdvancedBackupSettings", &iMo4n, &mMo4n, nil, kL, &exfLz)
+var sURsV = s(&iURsV, &mURsV, nil, kL, &eURsV)
+var sxuIp = f("member", &iooay, &mooay, nil, kT, &exuIp)
+var sooay = s(&iooay, &mooay, nil, kT, &eooay)
+var sWx9M = f("BackupPlanTemplateId", &i3cUl, nil, nil, ks, &eWx9M)
+var sbIA6 = f("BackupPlanTemplateName", &i3cUl, nil, nil, ks, &ebIA6)
+var sscnF = s(&iscnF, &mscnF, nil, kL, &escnF)
+var sGek0 = f("member", &iJ0ib, &mJ0ib, nil, kT, &eGek0)
+var ssUtA = s(&isUtA, &msUtA, nil, kT, &esUtA)
+var sj12P = f("RuleName", &imGLI, nil, nil, ks, &ej12P)
+var smbi9 = f("TargetBackupVaultName", &isRxw, nil, nil, ks, &embi9)
+var sdYFZ = f("TargetLogicallyAirGappedBackupVaultArn", &iv8pW, nil, nil, ks, &edYFZ)
+var slh41 = f("ScheduleExpression", &izfvY, nil, nil, ks, &elh41)
+var sNOjk = f("StartWindowMinutes", &iaRRT, nil, nil, kl, &eNOjk)
+var sAvHe = f("CompletionWindowMinutes", &iaRRT, nil, nil, kl, &eAvHe)
+var s4adF = f("Lifecycle", &iksqu, &mksqu, nil, kT, &e4adF)
+var sXiMH = f("RecoveryPointTags", &ioKcR, &moKcR, &t119, kM, &eXiMH)
+var s3mGs = f("RuleId", &i3cUl, nil, nil, ks, &e3mGs)
+var sGFJJ = f("CopyActions", &iQB44, &mQB44, nil, kL, &eGFJJ)
+var sFJaf = f("EnableContinuousBackup", &iQ92R, nil, nil, kz, &eFJaf)
+var ssiZG = f("ScheduleExpressionTimezone", &iYBYL, nil, nil, ks, &esiZG)
+var sxjzJ = f("IndexActions", &im2Ul, &mm2Ul, nil, kL, &exjzJ)
+var swqWZ = f("ScanActions", &iDPnE, &mDPnE, nil, kL, &ewqWZ)
+var s3IQs = f("LocalBackupConfiguration", &ineQO, &mneQO, nil, kT, &e3IQs)
+var sVJCh = s(&iVJCh, &mVJCh, nil, kT, &eVJCh)
+var sXQmN = f("RuleName", &imGLI, nil, nil, ks, &eXQmN)
+var sP0Y9 = f("TargetBackupVaultName", &isRxw, nil, nil, ks, &eP0Y9)
+var sqVhL = f("TargetLogicallyAirGappedBackupVaultArn", &iv8pW, nil, nil, ks, &eqVhL)
+var ssEhA = f("ScheduleExpression", &izfvY, nil, nil, ks, &esEhA)
+var svKqR = f("StartWindowMinutes", &iaRRT, nil, nil, kl, &evKqR)
+var siMWW = f("CompletionWindowMinutes", &iaRRT, nil, nil, kl, &eiMWW)
+var sXTvB = f("Lifecycle", &iksqu, &mksqu, nil, kT, &eXTvB)
+var sHueu = f("RecoveryPointTags", &ioKcR, &moKcR, &t119, kM, &eHueu)
+var sAWXZ = f("CopyActions", &iQB44, &mQB44, nil, kL, &eAWXZ)
+var sJ9HN = f("EnableContinuousBackup", &iQ92R, nil, nil, kz, &eJ9HN)
+var sHwKD = f("ScheduleExpressionTimezone", &iYBYL, nil, nil, ks, &eHwKD)
+var swG72 = f("IndexActions", &im2Ul, &mm2Ul, nil, kL, &ewG72)
+var sxK0i = f("ScanActions", &iDPnE, &mDPnE, nil, kL, &exK0i)
+var s4E8A = f("LocalBackupConfiguration", &ineQO, &mneQO, nil, kT, &e4E8A)
+var smGLI = s(&imGLI, nil, nil, ks, &emGLI)
+var s9nGB = s(&i9nGB, &m9nGB, nil, kL, &e9nGB)
+var s4gNM = f("member", &isUtA, &msUtA, nil, kT, &e4gNM)
+var sgVej = s(&igVej, &mgVej, nil, kL, &egVej)
+var stfUo = f("member", &iVJCh, &mVJCh, nil, kT, &etfUo)
+var sW3g3 = s(&iW3g3, &mW3g3, nil, kT, &eW3g3)
+var s0Ip6 = f("SelectionName", &iUgTi, nil, nil, ks, &e0Ip6)
+var sHtGa = f("IamRoleArn", &iMBZB, nil, nil, ks, &eHtGa)
+var shM7W = f("Resources", &iCmua, &mCmua, nil, kL, &ehM7W)
+var sDoVV = f("ListOfTags", &iDSNk, &mDSNk, nil, kL, &eDoVV)
+var sUidA = f("NotResources", &iCmua, &mCmua, nil, kL, &eUidA)
+var sOu6g = f("Conditions", &iOjwb, &mOjwb, nil, kT, &eOu6g)
+var sUgTi = s(&iUgTi, nil, nil, ks, &eUgTi)
+var s57AA = s(&i57AA, &m57AA, nil, kL, &e57AA)
+var sIGff = f("member", &ipBjC, &mpBjC, nil, kT, &eIGff)
+var spBjC = s(&ipBjC, &mpBjC, nil, kT, &epBjC)
+var swqaO = f("SelectionId", &i3cUl, nil, nil, ks, &ewqaO)
+var sfFBh = f("SelectionName", &iUgTi, nil, nil, ks, &efFBh)
+var s47lv = f("BackupPlanId", &i3cUl, nil, nil, ks, &e47lv)
+var sJGd1 = f("CreationDate", &iZrIO, nil, nil, kt, &eJGd1)
+var sEbDJ = f("CreatorRequestId", &i3cUl, nil, nil, ks, &eEbDJ)
+var s1AgU = f("IamRoleArn", &iMBZB, nil, nil, ks, &e1AgU)
+var sSdaS = s(&iSdaS, nil, nil, ks, &eSdaS)
+var swGpo = s(&iwGpo, &mwGpo, nil, ke, &ewGpo)
+var sxVCP = f("BACKUP_JOB_STARTED", &pUnit, nil, nil, kT, &exVCP)
+var sFYNJ = f("BACKUP_JOB_COMPLETED", &pUnit, nil, nil, kT, &eFYNJ)
+var siPh5 = f("BACKUP_JOB_SUCCESSFUL", &pUnit, nil, nil, kT, &eiPh5)
+var sYuWY = f("BACKUP_JOB_FAILED", &pUnit, nil, nil, kT, &eYuWY)
+var sqi8A = f("BACKUP_JOB_EXPIRED", &pUnit, nil, nil, kT, &eqi8A)
+var sRTVN = f("RESTORE_JOB_STARTED", &pUnit, nil, nil, kT, &eRTVN)
+var syxXi = f("RESTORE_JOB_COMPLETED", &pUnit, nil, nil, kT, &eyxXi)
+var stpgP = f("RESTORE_JOB_SUCCESSFUL", &pUnit, nil, nil, kT, &etpgP)
+var s9ogI = f("RESTORE_JOB_FAILED", &pUnit, nil, nil, kT, &e9ogI)
+var sNgWh = f("COPY_JOB_STARTED", &pUnit, nil, nil, kT, &eNgWh)
+var stsiQ = f("COPY_JOB_SUCCESSFUL", &pUnit, nil, nil, kT, &etsiQ)
+var sRUpY = f("COPY_JOB_FAILED", &pUnit, nil, nil, kT, &eRUpY)
+var sIcjU = f("RECOVERY_POINT_MODIFIED", &pUnit, nil, nil, kT, &eIcjU)
+var sXUSa = f("BACKUP_PLAN_CREATED", &pUnit, nil, nil, kT, &eXUSa)
+var sLp2G = f("BACKUP_PLAN_MODIFIED", &pUnit, nil, nil, kT, &eLp2G)
+var s1l41 = f("S3_BACKUP_OBJECT_FAILED", &pUnit, nil, nil, kT, &e1l41)
+var sThNn = f("S3_RESTORE_OBJECT_FAILED", &pUnit, nil, nil, kT, &eThNn)
+var se86V = f("CONTINUOUS_BACKUP_INTERRUPTED", &pUnit, nil, nil, kT, &ee86V)
+var srPlI = f("RECOVERY_POINT_INDEX_COMPLETED", &pUnit, nil, nil, kT, &erPlI)
+var sePQj = f("RECOVERY_POINT_INDEX_DELETED", &pUnit, nil, nil, kT, &eePQj)
+var s7uar = f("RECOVERY_POINT_INDEXING_FAILED", &pUnit, nil, nil, kT, &e7uar)
+var sBKHZ = f("EKS_RESTORE_OBJECT_FAILED", &pUnit, nil, nil, kT, &eBKHZ)
+var sLNa0 = f("EKS_RESTORE_OBJECT_SKIPPED", &pUnit, nil, nil, kT, &eLNa0)
+var skV4w = f("EKS_BACKUP_OBJECT_FAILED", &pUnit, nil, nil, kT, &ekV4w)
+var sVd94 = f("EKS_RESTORE_MODIFICATION_SUCCESS", &pUnit, nil, nil, kT, &eVd94)
+var saCOf = f("EKS_RESTORE_MODIFICATION_FAILED", &pUnit, nil, nil, kT, &eaCOf)
+var sysNr = f("LOG_BACKUP_PENDING", &pUnit, nil, nil, kT, &eysNr)
+var sM9WY = f("LOG_BACKUP_CAPTURING", &pUnit, nil, nil, kT, &eM9WY)
+var srdDZ = f("LOG_BACKUP_NOT_CAPTURING", &pUnit, nil, nil, kT, &erdDZ)
+var sJG4I = f("LOG_BACKUP_UNKNOWN", &pUnit, nil, nil, kT, &eJG4I)
+var sWfX5 = f("LOG_BACKUP_RANGE_BREAK", &pUnit, nil, nil, kT, &eWfX5)
+var sPJux = f("ACCESS_POINT_AVAILABLE", &pUnit, nil, nil, kT, &ePJux)
+var sFjkH = f("ACCESS_POINT_CREATION_FAILED", &pUnit, nil, nil, kT, &eFjkH)
+var s2DcK = f("ACCESS_POINT_DELETED", &pUnit, nil, nil, kT, &e2DcK)
+var s9s8N = f("ACCESS_POINT_DELETION_FAILED", &pUnit, nil, nil, kT, &e9s8N)
+var szPyY = f("ACCESS_POINT_EXPIRED", &pUnit, nil, nil, kT, &ezPyY)
+var s8RU7 = f("ACCESS_POINT_DISASSOCIATED", &pUnit, nil, nil, kT, &e8RU7)
+var s837u = s(&i837u, &m837u, nil, kL, &e837u)
+var sTHYb = f("member", &iwGpo, &mwGpo, nil, ke, &eTHYb)
+var sGrGn = s(&iGrGn, &mGrGn, nil, kL, &eGrGn)
+var syytE = f("member", &iwYB6, &mwYB6, nil, kT, &eyytE)
+var swYB6 = s(&iwYB6, &mwYB6, nil, kT, &ewYB6)
+var seJyf = f("BackupVaultName", &isRxw, nil, nil, ks, &eeJyf)
+var sq2TA = f("BackupVaultArn", &iv8pW, nil, nil, ks, &eq2TA)
+var s01Rv = f("VaultType", &iqMZA, &mqMZA, nil, ke, &e01Rv)
+var s78UM = f("VaultState", &iAbAX, &mAbAX, nil, ke, &e78UM)
+var szryR = f("CreationDate", &iZrIO, nil, nil, kt, &ezryR)
+var sEDUN = f("EncryptionKeyArn", &iv8pW, nil, nil, ks, &eEDUN)
+var seKWx = f("CreatorRequestId", &i3cUl, nil, nil, ks, &eeKWx)
+var sWIdk = f("NumberOfRecoveryPoints", &iUp9P, nil, nil, kl, &eWIdk)
+var sfPwI = f("Locked", &iQ92R, nil, nil, kz, &efPwI)
+var spIx3 = f("MinRetentionDays", &ihAv0, nil, nil, kl, &epIx3)
+var shgYA = f("MaxRetentionDays", &ihAv0, nil, nil, kl, &ehgYA)
+var scSIQ = f("LockDate", &iZrIO, nil, nil, kt, &ecSIQ)
+var sEcfe = f("EncryptionKeyType", &ieP2r, &meP2r, nil, ke, &eEcfe)
+var s5K8B = f("ApplianceArn", &iv8pW, nil, nil, ks, &e5K8B)
+var ssRxw = s(&isRxw, nil, nil, ks, &esRxw)
+var s34b7 = s(&i34b7, nil, nil, ks, &e34b7)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var s55Js = s(&i55Js, nil, nil, kz, &e55Js)
+var s5WZN = s(&i5WZN, &m5WZN, nil, kT, &e5WZN)
+var sZmqQ = f("MoveToColdStorageAt", &iZrIO, nil, nil, kt, &eZmqQ)
+var sl81m = f("DeleteAt", &iZrIO, nil, nil, kt, &el81m)
+var sOhbw = s(&iOhbw, &mOhbw, nil, kL, &eOhbw)
+var s7apd = f("member", &i3cUl, nil, nil, ks, &e7apd)
+var srMfe = s(&irMfe, &mrMfe, nil, kT, &erMfe)
+var sXbHP = f("ConditionType", &i4nsQ, &m4nsQ, nil, ke, &eXbHP)
+var sVavs = f("ConditionKey", &iXxWM, nil, nil, ks, &eVavs)
+var sfUDD = f("ConditionValue", &ivFwt, nil, nil, ks, &efUDD)
+var sXxWM = s(&iXxWM, nil, nil, ks, &eXxWM)
+var s5NyI = s(&i5NyI, &m5NyI, nil, kT, &e5NyI)
+var so6JK = f("ConditionKey", &iXxWM, nil, nil, ks, &eo6JK)
+var s4pc9 = f("ConditionValue", &ivFwt, nil, nil, ks, &e4pc9)
+var sZBFB = s(&iZBFB, &mZBFB, nil, kL, &eZBFB)
+var sNj49 = f("member", &i5NyI, &m5NyI, nil, kT, &eNj49)
+var sOjwb = s(&iOjwb, &mOjwb, nil, kT, &eOjwb)
+var soVOW = f("StringEquals", &iZBFB, &mZBFB, nil, kL, &eoVOW)
+var sWtH0 = f("StringNotEquals", &iZBFB, &mZBFB, nil, kL, &eWtH0)
+var sekJx = f("StringLike", &iZBFB, &mZBFB, nil, kL, &eekJx)
+var sv9HD = f("StringNotLike", &iZBFB, &mZBFB, nil, kL, &ev9HD)
+var s4nsQ = s(&i4nsQ, &m4nsQ, nil, ke, &e4nsQ)
+var spY6Z = f("STRINGEQUALS", &pUnit, nil, nil, kT, &epY6Z)
+var svFwt = s(&ivFwt, nil, nil, ks, &evFwt)
+var srXRE = s(&irXRE, &mrXRE, &t120, kT, &erXRE)
+var sc5iI = f("Code", &i3cUl, nil, nil, ks, &ec5iI)
+var sNc7w = f("Message", &i3cUl, nil, nil, ks, &eNc7w)
+var sKBFA = f("Type", &i3cUl, nil, nil, ks, &eKBFA)
+var sCT2L = f("Context", &i3cUl, nil, nil, ks, &eCT2L)
+var sX9rO = s(&iX9rO, &mX9rO, nil, kT, &eX9rO)
+var sfCHB = f("ParameterName", &i7vPC, nil, nil, ks, &efCHB)
+var sbYPL = f("ParameterValue", &iKiVK, nil, nil, ks, &ebYPL)
+var sgcsK = s(&igcsK, &mgcsK, nil, kL, &egcsK)
+var sWf0t = f("member", &iX9rO, &mX9rO, nil, kT, &eWf0t)
+var sMimy = s(&iMimy, nil, nil, ks, &eMimy)
+var sqOCB = s(&iqOCB, &mqOCB, nil, kT, &eqOCB)
+var sja9y = f("ComplianceResourceIds", &iOhbw, &mOhbw, nil, kL, &eja9y)
+var sqySx = f("ComplianceResourceTypes", &ixM32, &mxM32, nil, kL, &eqySx)
+var skeMX = f("Tags", &imrbc, &mmrbc, nil, kM, &ekeMX)
+var sWkfO = s(&iWkfO, &mWkfO, nil, kT, &eWkfO)
+var s2GdP = f("Lifecycle", &iksqu, &mksqu, nil, kT, &e2GdP)
+var sMTHf = f("DestinationBackupVaultArn", &iv8pW, nil, nil, ks, &eMTHf)
+var sQB44 = s(&iQB44, &mQB44, nil, kL, &eQB44)
+var svB0l = f("member", &iWkfO, &mWkfO, nil, kT, &evB0l)
+var sLcij = s(&iLcij, &mLcij, nil, kT, &eLcij)
+var s9X25 = f("AccountId", &iB6R6, nil, nil, ks, &e9X25)
+var sif5d = f("CopyJobId", &i3cUl, nil, nil, ks, &eif5d)
+var slbP7 = f("SourceBackupVaultArn", &iv8pW, nil, nil, ks, &elbP7)
+var srSad = f("SourceRecoveryPointArn", &iv8pW, nil, nil, ks, &erSad)
+var sA4Dy = f("DestinationBackupVaultArn", &iv8pW, nil, nil, ks, &eA4Dy)
+var seheV = f("DestinationVaultType", &i3cUl, nil, nil, ks, &eeheV)
+var sgX1J = f("DestinationVaultLockState", &i3cUl, nil, nil, ks, &egX1J)
+var s77R3 = f("DestinationRecoveryPointArn", &iv8pW, nil, nil, ks, &e77R3)
+var sJ8AA = f("DestinationEncryptionKeyArn", &iv8pW, nil, nil, ks, &eJ8AA)
+var stZmD = f("DestinationRecoveryPointLifecycle", &iksqu, &mksqu, nil, kT, &etZmD)
+var sgSuE = f("ResourceArn", &iv8pW, nil, nil, ks, &egSuE)
+var sp7Cq = f("CreationDate", &iZrIO, nil, nil, kt, &ep7Cq)
+var sFJez = f("CompletionDate", &iZrIO, nil, nil, kt, &eFJez)
+var s6qrd = f("State", &i7D95, &m7D95, nil, ke, &e6qrd)
+var sXfFv = f("StatusMessage", &i3cUl, nil, nil, ks, &eXfFv)
+var sZvse = f("BackupSizeInBytes", &ihAv0, nil, nil, kl, &eZvse)
+var sNgYz = f("IamRoleArn", &iMBZB, nil, nil, ks, &eNgYz)
+var s1CHe = f("CreatedBy", &i0nWf, &m0nWf, nil, kT, &e1CHe)
+var shw4D = f("CreatedByBackupJobId", &i3cUl, nil, nil, ks, &ehw4D)
+var sOJ3T = f("ResourceType", &igfo9, nil, nil, ks, &eOJ3T)
+var sVego = f("ParentJobId", &i3cUl, nil, nil, ks, &eVego)
+var sORdA = f("IsParent", &i55Js, nil, nil, kz, &eORdA)
+var sRDpY = f("CompositeMemberIdentifier", &i3cUl, nil, nil, ks, &eRDpY)
+var sqhLO = f("NumberOfChildJobs", &ihAv0, nil, nil, kl, &eqhLO)
+var sUwRp = f("ChildJobsInState", &iSv81, &mSv81, nil, kM, &eUwRp)
+var ssUzA = f("ResourceName", &i3cUl, nil, nil, ks, &esUzA)
+var sGSQp = f("MessageCategory", &i3cUl, nil, nil, ks, &eGSQp)
+var sSv81 = s(&iSv81, &mSv81, nil, kM, &eSv81)
+var sPoYz = f("key", &i7D95, &m7D95, nil, ke, &ePoYz)
+var scOFO = f("value", &ihAv0, nil, nil, kl, &ecOFO)
+var smcie = s(&imcie, &mmcie, nil, kL, &emcie)
+var skA9V = f("member", &iLcij, &mLcij, nil, kT, &ekA9V)
+var s7D95 = s(&i7D95, &m7D95, nil, ke, &e7D95)
+var sklJA = f("CREATED", &pUnit, nil, nil, kT, &eklJA)
+var s4Gin = f("RUNNING", &pUnit, nil, nil, kT, &e4Gin)
+var sd1Ay = f("COMPLETED", &pUnit, nil, nil, kT, &ed1Ay)
+var sIM5r = f("FAILED", &pUnit, nil, nil, kT, &eIM5r)
+var sAuwk = f("PARTIAL", &pUnit, nil, nil, kT, &eAuwk)
+var scrz6 = s(&icrz6, &mcrz6, nil, ke, &ecrz6)
+var sgn9Y = f("CREATED", &pUnit, nil, nil, kT, &egn9Y)
+var sBHDl = f("RUNNING", &pUnit, nil, nil, kT, &eBHDl)
+var sCi3H = f("ABORTING", &pUnit, nil, nil, kT, &eCi3H)
+var seNiv = f("ABORTED", &pUnit, nil, nil, kT, &eeNiv)
+var saY93 = f("COMPLETING", &pUnit, nil, nil, kT, &eaY93)
+var sGrpX = f("COMPLETED", &pUnit, nil, nil, kT, &eGrpX)
+var sbm3u = f("FAILING", &pUnit, nil, nil, kT, &ebm3u)
+var spLZ7 = f("FAILED", &pUnit, nil, nil, kT, &epLZ7)
+var sMcSK = f("PARTIAL", &pUnit, nil, nil, kT, &eMcSK)
+var s7Qpi = f("AGGREGATE_ALL", &pUnit, nil, nil, kT, &e7Qpi)
+var s6M9k = f("ANY", &pUnit, nil, nil, kT, &e6M9k)
+var szMpx = s(&izMpx, &mzMpx, nil, kT, &ezMpx)
+var ssnaf = f("Region", &isvEb, nil, nil, ks, &esnaf)
+var sM57C = f("AccountId", &iB6R6, nil, nil, ks, &eM57C)
+var sEdwQ = f("State", &icrz6, &mcrz6, nil, ke, &eEdwQ)
+var samKL = f("ResourceType", &igfo9, nil, nil, ks, &eamKL)
+var sE7tx = f("MessageCategory", &iRgdr, nil, nil, ks, &eE7tx)
+var sMNyy = f("Count", &iEd6S, nil, nil, ki, &eMNyy)
+var sou1G = f("StartTime", &iZrIO, nil, nil, kt, &eou1G)
+var s2cl4 = f("EndTime", &iZrIO, nil, nil, kt, &e2cl4)
+var sEJqn = s(&iEJqn, &mEJqn, nil, kL, &eEJqn)
+var sAhyp = f("member", &izMpx, &mzMpx, nil, kT, &eAhyp)
+var s1x0x = s(&i1x0x, nil, nil, ks, &e1x0x)
+var szfvY = s(&izfvY, nil, nil, ks, &ezfvY)
+var sDLkf = s(&iDLkf, &mDLkf, nil, kT, &eDLkf)
+var stjk5 = f("FromDate", &iZrIO, nil, nil, kt, &etjk5)
+var sB0An = f("ToDate", &iZrIO, nil, nil, kt, &eB0An)
+var sVgEv = s(&iVgEv, &mVgEv, &t121, kT, &eVgEv)
+var sIFn3 = f("Code", &i3cUl, nil, nil, ks, &eIFn3)
+var sjvGI = f("Message", &i3cUl, nil, nil, ks, &ejvGI)
+var ssGIb = f("Type", &i3cUl, nil, nil, ks, &esGIb)
+var sUgnc = f("Context", &i3cUl, nil, nil, ks, &eUgnc)
+var seP2r = s(&ieP2r, &meP2r, nil, ke, &eeP2r)
+var shwJT = f("AWS_OWNED_KMS_KEY", &pUnit, nil, nil, kT, &ehwJT)
+var sFfVt = f("CUSTOMER_MANAGED_KMS_KEY", &pUnit, nil, nil, kT, &eFfVt)
+var sLB7i = s(&iLB7i, &mLB7i, nil, kL, &eLB7i)
+var sqZsp = f("member", &i3cUl, nil, nil, ks, &eqZsp)
+var sUdr4 = s(&iUdr4, &mUdr4, nil, kT, &eUdr4)
+var sZVSL = f("FrameworkName", &iqWUn, nil, nil, ks, &eZVSL)
+var shESO = f("FrameworkArn", &iv8pW, nil, nil, ks, &ehESO)
+var s2XHB = f("FrameworkDescription", &i9xNi, nil, nil, ks, &e2XHB)
+var siZ1J = f("NumberOfControls", &iEd6S, nil, nil, ki, &eiZ1J)
+var sE3qY = f("CreationTime", &iZrIO, nil, nil, kt, &eE3qY)
+var s415U = f("DeploymentStatus", &i3cUl, nil, nil, ks, &e415U)
+var sczJm = s(&iczJm, &mczJm, nil, kT, &eczJm)
+var sKdJJ = f("ControlName", &iMimy, nil, nil, ks, &eKdJJ)
+var sWuDl = f("ControlInputParameters", &igcsK, &mgcsK, nil, kL, &eWuDl)
+var sOM7o = f("ControlScope", &iqOCB, &mqOCB, nil, kT, &eOM7o)
+var sU2C9 = s(&iU2C9, &mU2C9, nil, kL, &eU2C9)
+var sZ9i9 = f("member", &iczJm, &mczJm, nil, kT, &eZ9i9)
+var s9xNi = s(&i9xNi, nil, nil, ks, &e9xNi)
+var slFVY = s(&ilFVY, &mlFVY, nil, kL, &elFVY)
+var sx4g7 = f("member", &iUdr4, &mUdr4, nil, kT, &ex4g7)
+var sqWUn = s(&iqWUn, nil, nil, ks, &eqWUn)
+var sJvkO = s(&iJvkO, &mJvkO, nil, kM, &eJvkO)
+var sCgtT = f("key", &iS6Vi, nil, nil, ks, &eCgtT)
+var sMDI4 = f("value", &iUrE6, nil, nil, ks, &eMDI4)
+var sS6Vi = s(&iS6Vi, nil, nil, ks, &eS6Vi)
+var sUrE6 = s(&iUrE6, nil, nil, ks, &eUrE6)
+var sbKMl = s(&ibKMl, nil, nil, ks, &ebKMl)
+var sMBZB = s(&iMBZB, nil, nil, ks, &eMBZB)
+var sftNR = s(&iftNR, &mftNR, nil, ke, &eftNR)
+var sVFFw = f("ENABLED", &pUnit, nil, nil, kT, &eVFFw)
+var sTMYY = f("DISABLED", &pUnit, nil, nil, kT, &eTMYY)
+var sRH8f = s(&iRH8f, &mRH8f, nil, kT, &eRH8f)
+var suXBk = f("ResourceTypes", &iI62q, &mI62q, nil, kL, &euXBk)
+var sm2Ul = s(&im2Ul, &mm2Ul, nil, kL, &em2Ul)
+var sIJWp = f("member", &iRH8f, &mRH8f, nil, kT, &eIJWp)
+var sjY7n = s(&ijY7n, &mjY7n, nil, kT, &ejY7n)
+var sqKMF = f("RecoveryPointArn", &iv8pW, nil, nil, ks, &eqKMF)
+var sFzNM = f("SourceResourceArn", &iv8pW, nil, nil, ks, &eFzNM)
+var s5wik = f("IamRoleArn", &iv8pW, nil, nil, ks, &e5wik)
+var smtZj = f("BackupCreationDate", &iZrIO, nil, nil, kt, &emtZj)
+var seavf = f("ResourceType", &igfo9, nil, nil, ks, &eeavf)
+var sL0M2 = f("IndexCreationDate", &iZrIO, nil, nil, kt, &eL0M2)
+var sCaFJ = f("IndexStatus", &i3VvC, &m3VvC, nil, ke, &eCaFJ)
+var sNvYK = f("IndexStatusMessage", &i3cUl, nil, nil, ks, &eNvYK)
+var suXCX = f("BackupVaultArn", &iv8pW, nil, nil, ks, &euXCX)
+var sJogP = s(&iJogP, &mJogP, nil, kL, &eJogP)
+var sPFca = f("member", &ijY7n, &mjY7n, nil, kT, &ePFca)
+var s3VvC = s(&i3VvC, &m3VvC, nil, ke, &e3VvC)
+var sYJj4 = f("PENDING", &pUnit, nil, nil, kT, &eYJj4)
+var sADn6 = f("ACTIVE", &pUnit, nil, nil, kT, &eADn6)
+var slKL7 = f("FAILED", &pUnit, nil, nil, kT, &elKL7)
+var sYEqO = f("DELETING", &pUnit, nil, nil, kT, &eYEqO)
+var sEd6S = s(&iEd6S, nil, nil, ki, &eEd6S)
+var sKsSt = s(&iKsSt, &mKsSt, &t118, kT, &eKsSt)
+var sZVNu = f("Code", &i3cUl, nil, nil, ks, &eZVNu)
+var spcHR = f("Message", &i3cUl, nil, nil, ks, &epcHR)
+var sEUYk = f("Type", &i3cUl, nil, nil, ks, &eEUYk)
+var sQM8Y = f("Context", &i3cUl, nil, nil, ks, &eQM8Y)
+var sZR0K = s(&iZR0K, &mZR0K, &t118, kT, &eZR0K)
+var svxAd = f("Code", &i3cUl, nil, nil, ks, &evxAd)
+var siqIo = f("Message", &i3cUl, nil, nil, ks, &eiqIo)
+var sp9Fj = f("Type", &i3cUl, nil, nil, ks, &ep9Fj)
+var sKCxU = f("Context", &i3cUl, nil, nil, ks, &eKCxU)
+var swoc1 = s(&iwoc1, &mwoc1, &t118, kT, &ewoc1)
+var sWAzW = f("Code", &i3cUl, nil, nil, ks, &eWAzW)
+var snS9u = f("Message", &i3cUl, nil, nil, ks, &enS9u)
+var sY1wh = f("Type", &i3cUl, nil, nil, ks, &eY1wh)
+var shYOR = f("Context", &i3cUl, nil, nil, ks, &ehYOR)
+var sAptU = s(&iAptU, nil, nil, kz, &eAptU)
+var sFxAN = s(&iFxAN, &mFxAN, nil, kT, &eFxAN)
+var sKIKz = f("Key", &pString, nil, nil, ks, &eKIKz)
+var sqZCp = f("Value", &pString, nil, nil, ks, &eqZCp)
+var s6LPT = s(&i6LPT, &m6LPT, nil, kL, &e6LPT)
+var sxmT7 = f("member", &iFxAN, &mFxAN, nil, kT, &exmT7)
+var sGmsc = s(&iGmsc, &mGmsc, nil, kT, &eGmsc)
+var sTL3w = f("MpaSessionArn", &iv8pW, nil, nil, ks, &eTL3w)
+var s6MRC = f("Status", &iNPu5, &mNPu5, nil, ke, &e6MRC)
+var szL3l = f("StatusMessage", &i3cUl, nil, nil, ks, &ezL3l)
+var sGNDL = f("InitiationDate", &iZrIO, nil, nil, kt, &eGNDL)
+var sBCd5 = f("ExpiryDate", &iZrIO, nil, nil, kt, &eBCd5)
+var sWHVU = s(&iWHVU, &mWHVU, nil, kT, &eWHVU)
+var sGN8C = f("MpaSessionArn", &i3cUl, nil, nil, ks, &eGN8C)
+var st8rA = f("Status", &ixkb6, &mxkb6, nil, ke, &et8rA)
+var sGOzy = f("StatusMessage", &i3cUl, nil, nil, ks, &eGOzy)
+var sajer = f("InitiationDate", &iZrIO, nil, nil, kt, &eajer)
+var sTBjh = f("ExpiryDate", &iZrIO, nil, nil, kt, &eTBjh)
+var sW25V = s(&iW25V, &mW25V, nil, kT, &eW25V)
+var snjTh = f("Title", &i3cUl, nil, nil, ks, &enjTh)
+var souU8 = f("Status", &ixUzo, &mxUzo, nil, ke, &eouU8)
+var sasrf = f("Description", &i3cUl, nil, nil, ks, &easrf)
+var sLxfG = f("LegalHoldId", &i3cUl, nil, nil, ks, &eLxfG)
+var s47H4 = f("LegalHoldArn", &iv8pW, nil, nil, ks, &e47H4)
+var slcY7 = f("CreationDate", &iZrIO, nil, nil, kt, &elcY7)
+var sJEcU = f("CancellationDate", &iZrIO, nil, nil, kt, &eJEcU)
+var srdiL = s(&irdiL, &mrdiL, nil, kL, &erdiL)
+var ssv8y = f("member", &iW25V, &mW25V, nil, kT, &esv8y)
+var sxUzo = s(&ixUzo, &mxUzo, nil, ke, &exUzo)
+var sPhaN = f("CREATING", &pUnit, nil, nil, kT, &ePhaN)
+var slYLs = f("ACTIVE", &pUnit, nil, nil, kT, &elYLs)
+var s20FS = f("CANCELING", &pUnit, nil, nil, kT, &e20FS)
+var swKKr = f("CANCELED", &pUnit, nil, nil, kT, &ewKKr)
+var sksqu = s(&iksqu, &mksqu, nil, kT, &eksqu)
+var sa3p9 = f("MoveToColdStorageAfterDays", &ihAv0, nil, nil, kl, &ea3p9)
+var sEsDB = f("DeleteAfterDays", &ihAv0, nil, nil, kl, &eEsDB)
+var s487d = f("OptInToArchiveForSupportedResources", &iQ92R, nil, nil, kz, &e487d)
+var sXl4H = f("DeleteAfterEvent", &ijcrT, &mjcrT, nil, ke, &eXl4H)
+var sjcrT = s(&ijcrT, &mjcrT, nil, ke, &ejcrT)
+var s73Lg = f("DELETE_AFTER_COPY", &pUnit, nil, nil, kT, &e73Lg)
+var sRnwy = f("DELETE_AFTER_NEXT_BACKUP", &pUnit, nil, nil, kT, &eRnwy)
+var seC8n = s(&ieC8n, &meC8n, &t118, kT, &eeC8n)
+var srXKc = f("Code", &i3cUl, nil, nil, ks, &erXKc)
+var sSrIW = f("Message", &i3cUl, nil, nil, ks, &eSrIW)
+var snVr9 = f("Type", &i3cUl, nil, nil, ks, &enVr9)
+var s5nyE = f("Context", &i3cUl, nil, nil, ks, &e5nyE)
+var szmCN = s(&izmCN, &mzmCN, nil, kT, &ezmCN)
+var sHDrJ = f("AccessPointArn", &ihnfE, nil, nil, ks, &eHDrJ)
+var sIgIX = f("AccessPointMetadata", &isExL, &msExL, &t119, kM, &eIgIX)
+var s2ZbE = f("BackupVaultArn", &iSdaS, nil, nil, ks, &e2ZbE)
+var slZin = f("BackupVaultName", &isRxw, nil, nil, ks, &elZin)
+var sBcoc = f("CreationTime", &pTimestamp, nil, nil, kt, &eBcoc)
+var sNT34 = f("Name", &ijpwh, nil, nil, ks, &eNT34)
+var saKHe = f("RecoveryPointArn", &il2I7, nil, nil, ks, &eaKHe)
+var suMKt = f("ResourceArn", &iL3Ec, nil, nil, ks, &euMKt)
+var slGpa = f("ResourceType", &pString, nil, nil, ks, &elGpa)
+var sRUA9 = f("Status", &iLlWG, &mLlWG, nil, ke, &eRUA9)
+var sgbCX = f("StatusMessage", &pString, nil, nil, ks, &egbCX)
+var sB8th = s(&iB8th, nil, nil, ki, &eB8th)
+var swpdh = s(&iwpdh, nil, nil, ki, &ewpdh)
+var s7haU = s(&i7haU, nil, nil, ki, &e7haU)
+var sDSNk = s(&iDSNk, &mDSNk, nil, kL, &eDSNk)
+var s8uJf = f("member", &irMfe, &mrMfe, nil, kT, &e8uJf)
+var sMzEI = s(&iMzEI, nil, nil, ki, &eMzEI)
+var sZoMT = s(&iZoMT, nil, nil, ki, &eZoMT)
+var sMztD = s(&iMztD, nil, nil, ki, &eMztD)
+var sneQO = s(&ineQO, &mneQO, nil, kT, &eneQO)
+var s2bNp = f("BackupToLocalVaultOnly", &iQ92R, nil, nil, kz, &e2bNp)
+var sJ7Kd = f("DeleteAfterDays", &ihAv0, nil, nil, kl, &eJ7Kd)
+var s4lBX = f("DeleteAfterNextBackup", &iQ92R, nil, nil, kz, &e4lBX)
+var shAv0 = s(&ihAv0, nil, nil, kl, &ehAv0)
+var sUp9P = s(&iUp9P, nil, nil, kl, &eUp9P)
+var sWgqj = s(&iWgqj, &mWgqj, nil, ke, &eWgqj)
+var sDLXK = f("GUARDDUTY", &pUnit, nil, nil, kT, &eDLXK)
+var s1kWs = s(&i1kWs, nil, nil, ki, &e1kWs)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var s8P1L = s(&i8P1L, nil, nil, ki, &e8P1L)
+var sRgdr = s(&iRgdr, nil, nil, ks, &eRgdr)
+var sAobr = s(&iAobr, &mAobr, &t117, kM, &eAobr)
+var srDg5 = f("key", &iTL6s, nil, nil, ks, &erDg5)
+var smqdo = f("value", &iGVF2, nil, nil, ks, &emqdo)
+var sTL6s = s(&iTL6s, nil, nil, ks, &eTL6s)
+var sGVF2 = s(&iGVF2, nil, nil, ks, &eGVF2)
+var sYnqx = s(&iYnqx, &mYnqx, &t118, kT, &eYnqx)
+var sUzxv = f("Code", &i3cUl, nil, nil, ks, &eUzxv)
+var sGY2G = f("Message", &i3cUl, nil, nil, ks, &eGY2G)
+var sx4kH = f("Type", &i3cUl, nil, nil, ks, &ex4kH)
+var svC7M = f("Context", &i3cUl, nil, nil, ks, &evC7M)
+var sxkb6 = s(&ixkb6, &mxkb6, nil, ke, &exkb6)
+var sjQMH = f("PENDING", &pUnit, nil, nil, kT, &ejQMH)
+var sZbxW = f("FAILED", &pUnit, nil, nil, kT, &eZbxW)
+var sNPu5 = s(&iNPu5, &mNPu5, nil, ke, &eNPu5)
+var sfcYZ = f("PENDING", &pUnit, nil, nil, kT, &efcYZ)
+var spi3W = f("APPROVED", &pUnit, nil, nil, kT, &epi3W)
+var sEuTx = f("FAILED", &pUnit, nil, nil, kT, &eEuTx)
+var s7vPC = s(&i7vPC, nil, nil, ks, &e7vPC)
+var sKiVK = s(&iKiVK, nil, nil, ks, &eKiVK)
+var syDnR = s(&iyDnR, &myDnR, nil, kT, &eyDnR)
+var scHXq = f("ResourceArn", &iv8pW, nil, nil, ks, &ecHXq)
+var s0Hf0 = f("ResourceType", &igfo9, nil, nil, ks, &e0Hf0)
+var speWP = f("LastBackupTime", &iZrIO, nil, nil, kt, &epeWP)
+var sL40I = f("ResourceName", &i3cUl, nil, nil, ks, &eL40I)
+var sHy60 = f("LastBackupVaultArn", &iv8pW, nil, nil, ks, &eHy60)
+var sGkzZ = f("LastRecoveryPointArn", &iv8pW, nil, nil, ks, &eGkzZ)
+var steNL = s(&iteNL, &mteNL, nil, kT, &eteNL)
+var sjwpw = f("StringEquals", &i6LPT, &m6LPT, nil, kL, &ejwpw)
+var sRXX5 = f("StringNotEquals", &i6LPT, &m6LPT, nil, kL, &eRXX5)
+var s3B5P = s(&i3B5P, &m3B5P, nil, kL, &e3B5P)
+var sTmwu = f("member", &iyDnR, &myDnR, nil, kT, &eTmwu)
+var sl2I7 = s(&il2I7, nil, nil, ks, &el2I7)
+var s1uB9 = s(&i1uB9, &m1uB9, nil, kT, &e1uB9)
+var sJPTO = f("RecoveryPointArn", &iv8pW, nil, nil, ks, &eJPTO)
+var sYKrq = f("BackupVaultName", &isRxw, nil, nil, ks, &eYKrq)
+var s7UlA = f("BackupVaultArn", &iv8pW, nil, nil, ks, &e7UlA)
+var sBhnd = f("SourceBackupVaultArn", &iv8pW, nil, nil, ks, &eBhnd)
+var scIEm = f("ResourceArn", &iv8pW, nil, nil, ks, &ecIEm)
+var sqBZF = f("ResourceType", &igfo9, nil, nil, ks, &eqBZF)
+var sYqZ9 = f("CreatedBy", &i0nWf, &m0nWf, nil, kT, &eYqZ9)
+var sNrt9 = f("IamRoleArn", &iMBZB, nil, nil, ks, &eNrt9)
+var sEUdW = f("Status", &ibIhx, &mbIhx, nil, ke, &eEUdW)
+var sQveP = f("StatusMessage", &i3cUl, nil, nil, ks, &eQveP)
+var swqIe = f("CreationDate", &iZrIO, nil, nil, kt, &ewqIe)
+var sDz1n = f("InitiationDate", &iZrIO, nil, nil, kt, &eDz1n)
+var sgSLj = f("CompletionDate", &iZrIO, nil, nil, kt, &egSLj)
+var sEW5P = f("BackupSizeInBytes", &ihAv0, nil, nil, kl, &eEW5P)
+var sIGnT = f("CalculatedLifecycle", &i5WZN, &m5WZN, nil, kT, &eIGnT)
+var sYhjf = f("Lifecycle", &iksqu, &mksqu, nil, kT, &eYhjf)
+var ssiKP = f("EncryptionKeyArn", &iv8pW, nil, nil, ks, &esiKP)
+var sUP7X = f("IsEncrypted", &i55Js, nil, nil, kz, &eUP7X)
+var slYu6 = f("LastRestoreTime", &iZrIO, nil, nil, kt, &elYu6)
+var snc62 = f("ParentRecoveryPointArn", &iv8pW, nil, nil, ks, &enc62)
+var s5kak = f("CompositeMemberIdentifier", &i3cUl, nil, nil, ks, &e5kak)
+var sXxca = f("IsParent", &i55Js, nil, nil, kz, &eXxca)
+var sLLdw = f("ResourceName", &i3cUl, nil, nil, ks, &eLLdw)
+var sHbi4 = f("VaultType", &iqMZA, &mqMZA, nil, ke, &eHbi4)
+var sViJQ = f("IndexStatus", &i3VvC, &m3VvC, nil, ke, &eViJQ)
+var sf0qZ = f("IndexStatusMessage", &i3cUl, nil, nil, ks, &ef0qZ)
+var so5BR = f("EncryptionKeyType", &ieP2r, &meP2r, nil, ke, &eo5BR)
+var svjcM = f("AggregatedScanResult", &iZ4ha, &mZ4ha, nil, kT, &evjcM)
+var ssjzj = s(&isjzj, &msjzj, nil, kL, &esjzj)
+var sgcjc = f("member", &i1uB9, &m1uB9, nil, kT, &egcjc)
+var sEfo6 = s(&iEfo6, &mEfo6, nil, kT, &eEfo6)
+var sbhUc = f("RecoveryPointArn", &iv8pW, nil, nil, ks, &ebhUc)
+var sj7gw = f("CreationDate", &iZrIO, nil, nil, kt, &ej7gw)
+var sKAUT = f("Status", &ibIhx, &mbIhx, nil, ke, &eKAUT)
+var syVAI = f("StatusMessage", &i3cUl, nil, nil, ks, &eyVAI)
+var s8X7C = f("EncryptionKeyArn", &iv8pW, nil, nil, ks, &e8X7C)
+var sv5K6 = f("BackupSizeBytes", &ihAv0, nil, nil, kl, &ev5K6)
+var seUHT = f("BackupVaultName", &isRxw, nil, nil, ks, &eeUHT)
+var spRlR = f("IsParent", &i55Js, nil, nil, kz, &epRlR)
+var sjSL7 = f("ParentRecoveryPointArn", &iv8pW, nil, nil, ks, &ejSL7)
+var sTEE8 = f("ResourceName", &i3cUl, nil, nil, ks, &eTEE8)
+var sqkhg = f("VaultType", &iqMZA, &mqMZA, nil, ke, &eqkhg)
+var sdl6D = f("IndexStatus", &i3VvC, &m3VvC, nil, ke, &edl6D)
+var sVqVs = f("IndexStatusMessage", &i3cUl, nil, nil, ks, &eVqVs)
+var scIqg = f("EncryptionKeyType", &ieP2r, &meP2r, nil, ke, &ecIqg)
+var sKePn = f("AggregatedScanResult", &iZ4ha, &mZ4ha, nil, kT, &eKePn)
+var slfLM = s(&ilfLM, &mlfLM, nil, kL, &elfLM)
+var s49CX = f("member", &iEfo6, &mEfo6, nil, kT, &e49CX)
+var s0nWf = s(&i0nWf, &m0nWf, nil, kT, &e0nWf)
+var sUL7B = f("BackupPlanId", &i3cUl, nil, nil, ks, &eUL7B)
+var sdV17 = f("BackupPlanArn", &iv8pW, nil, nil, ks, &edV17)
+var scOOw = f("BackupPlanName", &i3cUl, nil, nil, ks, &ecOOw)
+var stVvt = f("BackupPlanVersion", &i3cUl, nil, nil, ks, &etVvt)
+var s1nvO = f("BackupRuleId", &i3cUl, nil, nil, ks, &e1nvO)
+var sfVKH = f("BackupRuleName", &i3cUl, nil, nil, ks, &efVKH)
+var sZUoF = f("BackupRuleCron", &i3cUl, nil, nil, ks, &eZUoF)
+var shLlW = f("BackupRuleTimezone", &i3cUl, nil, nil, ks, &ehLlW)
+var smxzp = s(&imxzp, &mmxzp, nil, kT, &emxzp)
+var sgJfx = f("RecoveryPointArn", &iv8pW, nil, nil, ks, &egJfx)
+var svcSY = f("ResourceArn", &iv8pW, nil, nil, ks, &evcSY)
+var skGoo = f("ResourceType", &igfo9, nil, nil, ks, &ekGoo)
+var suVvA = f("BackupVaultName", &isRxw, nil, nil, ks, &euVvA)
+var svTWF = s(&ivTWF, &mvTWF, nil, kT, &evTWF)
+var s8e3v = f("VaultNames", &iKZYL, &mKZYL, nil, kL, &e8e3v)
+var ssDqM = f("ResourceIdentifiers", &ipBnT, &mpBnT, nil, kL, &esDqM)
+var sjUxL = f("DateRange", &iDLkf, &mDLkf, nil, kT, &ejUxL)
+var sM0GW = s(&iM0GW, &mM0GW, nil, kL, &eM0GW)
+var sPgc7 = f("member", &imxzp, &mmxzp, nil, kT, &ePgc7)
+var sbIhx = s(&ibIhx, &mbIhx, nil, ke, &ebIhx)
+var s2oEy = f("COMPLETED", &pUnit, nil, nil, kT, &e2oEy)
+var sWYyk = f("PARTIAL", &pUnit, nil, nil, kT, &eWYyk)
+var szI31 = f("DELETING", &pUnit, nil, nil, kT, &ezI31)
+var sXwES = f("EXPIRED", &pUnit, nil, nil, kT, &eXwES)
+var sflwE = f("AVAILABLE", &pUnit, nil, nil, kT, &eflwE)
+var syYyJ = f("STOPPED", &pUnit, nil, nil, kT, &eyYyJ)
+var saS4c = f("CREATING", &pUnit, nil, nil, kT, &eaS4c)
+var ssvEb = s(&isvEb, nil, nil, ks, &esvEb)
+var sG8Ou = s(&iG8Ou, &mG8Ou, nil, kT, &eG8Ou)
+var szueg = f("S3BucketName", &i3cUl, nil, nil, ks, &ezueg)
+var s2j4Y = f("S3KeyPrefix", &i3cUl, nil, nil, ks, &e2j4Y)
+var saZQX = f("Formats", &iLB7i, &mLB7i, nil, kL, &eaZQX)
+var snLVh = s(&inLVh, &mnLVh, nil, kT, &enLVh)
+var sY2sO = f("S3BucketName", &i3cUl, nil, nil, ks, &eY2sO)
+var sHSyH = f("S3Keys", &ipFSO, &mpFSO, nil, kL, &eHSyH)
+var sxzj7 = s(&ixzj7, &mxzj7, nil, kT, &exzj7)
+var stXDk = f("ReportJobId", &i6JpF, nil, nil, ks, &etXDk)
+var syZEo = f("ReportPlanArn", &iv8pW, nil, nil, ks, &eyZEo)
+var sBO6D = f("ReportTemplate", &i3cUl, nil, nil, ks, &eBO6D)
+var sl4ZH = f("CreationTime", &iZrIO, nil, nil, kt, &el4ZH)
+var sV7qc = f("CompletionTime", &iZrIO, nil, nil, kt, &eV7qc)
+var sNTPn = f("Status", &i3cUl, nil, nil, ks, &eNTPn)
+var sJ6Np = f("StatusMessage", &i3cUl, nil, nil, ks, &eJ6Np)
+var syz9s = f("ReportDestination", &inLVh, &mnLVh, nil, kT, &eyz9s)
+var s6JpF = s(&i6JpF, nil, nil, ks, &e6JpF)
+var sAO9M = s(&iAO9M, &mAO9M, nil, kL, &eAO9M)
+var scqQ9 = f("member", &ixzj7, &mxzj7, nil, kT, &ecqQ9)
+var sD8EA = s(&iD8EA, &mD8EA, nil, kT, &eD8EA)
+var sxOPL = f("ReportPlanArn", &iv8pW, nil, nil, ks, &exOPL)
+var saclJ = f("ReportPlanName", &izZS5, nil, nil, ks, &eaclJ)
+var s3VXh = f("ReportPlanDescription", &ikBDb, nil, nil, ks, &e3VXh)
+var sml7F = f("ReportSetting", &iViP2, &mViP2, nil, kT, &eml7F)
+var sXQeQ = f("ReportDeliveryChannel", &iG8Ou, &mG8Ou, nil, kT, &eXQeQ)
+var skbQc = f("DeploymentStatus", &i3cUl, nil, nil, ks, &ekbQc)
+var sU8CX = f("CreationTime", &iZrIO, nil, nil, kt, &eU8CX)
+var sOMof = f("LastAttemptedExecutionTime", &iZrIO, nil, nil, kt, &eOMof)
+var s7vJm = f("LastSuccessfulExecutionTime", &iZrIO, nil, nil, kt, &e7vJm)
+var skBDb = s(&ikBDb, nil, nil, ks, &ekBDb)
+var sV6qo = s(&iV6qo, &mV6qo, nil, kL, &eV6qo)
+var scKt7 = f("member", &iD8EA, &mD8EA, nil, kT, &ecKt7)
+var szZS5 = s(&izZS5, nil, nil, ks, &ezZS5)
+var sViP2 = s(&iViP2, &mViP2, nil, kT, &eViP2)
+var st3of = f("ReportTemplate", &i3cUl, nil, nil, ks, &et3of)
+var svJSR = f("FrameworkArns", &ipFSO, &mpFSO, nil, kL, &evJSR)
+var skWWc = f("NumberOfFrameworks", &iEd6S, nil, nil, ki, &ekWWc)
+var sC82S = f("Accounts", &ipFSO, &mpFSO, nil, kL, &eC82S)
+var sfTet = f("OrganizationUnits", &ipFSO, &mpFSO, nil, kL, &efTet)
+var sOWqL = f("Regions", &ipFSO, &mpFSO, nil, kL, &eOWqL)
+var slDoq = s(&ilDoq, &mlDoq, nil, kT, &elDoq)
+var sjxG8 = f("BucketName", &ioY9E, nil, nil, ks, &ejxG8)
+var so2bo = f("KeyPrefix", &iM5VI, nil, nil, ks, &eo2bo)
+var s1DjX = f("ExpectedBucketOwner", &iB6R6, nil, nil, ks, &e1DjX)
+var ssWrH = f("ResourceTypes", &iI62q, &mI62q, nil, kL, &esWrH)
+var sop70 = s(&iop70, nil, &t117, ks, &eop70)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var sCmua = s(&iCmua, &mCmua, nil, kL, &eCmua)
+var skE7L = f("member", &iv8pW, nil, nil, ks, &ekE7L)
+var spBnT = s(&ipBnT, &mpBnT, nil, kL, &epBnT)
+var s6e1t = f("member", &i3cUl, nil, nil, ks, &e6e1t)
+var svunP = s(&ivunP, &mvunP, &t118, kT, &evunP)
+var s40ow = f("Code", &i3cUl, nil, nil, ks, &e40ow)
+var sYgrR = f("Message", &i3cUl, nil, nil, ks, &eYgrR)
+var skDB3 = f("Type", &i3cUl, nil, nil, ks, &ekDB3)
+var sOazh = f("Context", &i3cUl, nil, nil, ks, &eOazh)
+var ssXYQ = s(&isXYQ, &msXYQ, nil, kT, &esXYQ)
+var seKrU = f("Resources", &iCmua, &mCmua, nil, kL, &eeKrU)
+var sN3T5 = f("TieringDownSettingsInDays", &iiP6h, nil, nil, ki, &eN3T5)
+var svJfG = f("ResourceType", &igfo9, nil, nil, ks, &evJfG)
+var sziBD = s(&iziBD, &mziBD, nil, kL, &eziBD)
+var sCPwT = f("member", &isXYQ, &msXYQ, nil, kT, &eCPwT)
+var sgfo9 = s(&igfo9, nil, nil, ks, &egfo9)
+var sxM32 = s(&ixM32, &mxM32, nil, kL, &exM32)
+var snu4E = f("member", &iv8pW, nil, nil, ks, &enu4E)
+var siPsL = s(&iiPsL, &miPsL, nil, kM, &eiPsL)
+var snAjp = f("key", &igfo9, nil, nil, ks, &enAjp)
+var s6yle = f("value", &iAptU, nil, nil, kz, &e6yle)
+var sVgOe = s(&iVgOe, &mVgOe, nil, kM, &eVgOe)
+var sZ42f = f("key", &igfo9, nil, nil, ks, &eZ42f)
+var sSJJy = f("value", &iAptU, nil, nil, kz, &eSJJy)
+var srcz1 = s(&ircz1, &mrcz1, nil, kM, &ercz1)
+var sgtNU = f("key", &igfo9, nil, nil, ks, &egtNU)
+var sh4U2 = f("value", &iAptU, nil, nil, kz, &eh4U2)
+var sI62q = s(&iI62q, &mI62q, nil, kL, &eI62q)
+var sOoS1 = f("member", &igfo9, nil, nil, ks, &eOoS1)
+var sa0ju = s(&ia0ju, &ma0ju, nil, kL, &ea0ju)
+var sNiyi = f("member", &iN1kr, &mN1kr, nil, kT, &eNiyi)
+var sN1kr = s(&iN1kr, &mN1kr, nil, kT, &eN1kr)
+var sQfzx = f("RestoreAccessBackupVaultArn", &iv8pW, nil, nil, ks, &eQfzx)
+var sZHvW = f("CreationDate", &iZrIO, nil, nil, kt, &eZHvW)
+var sqYnj = f("ApprovalDate", &iZrIO, nil, nil, kt, &eqYnj)
+var sWtRX = f("VaultState", &iAbAX, &mAbAX, nil, ke, &eWtRX)
+var s0eSp = f("LatestRevokeRequest", &iWHVU, &mWHVU, nil, kT, &e0eSp)
+var sOt75 = s(&iOt75, &mOt75, nil, ke, &eOt75)
+var syoah = f("DELETING", &pUnit, nil, nil, kT, &eyoah)
+var sVhAt = f("FAILED", &pUnit, nil, nil, kT, &eVhAt)
+var sHsN2 = f("SUCCESSFUL", &pUnit, nil, nil, kT, &eHsN2)
+var s62hD = s(&i62hD, &m62hD, nil, kT, &e62hD)
+var sARrO = f("RestoreTestingPlanArn", &iv8pW, nil, nil, ks, &eARrO)
+var s95ZP = s(&i95ZP, nil, nil, ks, &e95ZP)
+var sTOxd = s(&iTOxd, &mTOxd, nil, kL, &eTOxd)
+var s3WIc = f("member", &ihPKe, &mhPKe, nil, kT, &e3WIc)
+var shPKe = s(&ihPKe, &mhPKe, nil, kT, &ehPKe)
+var sjFUh = f("AccountId", &iB6R6, nil, nil, ks, &ejFUh)
+var sBRdm = f("RestoreJobId", &i3cUl, nil, nil, ks, &eBRdm)
+var s3mzE = f("RecoveryPointArn", &iv8pW, nil, nil, ks, &e3mzE)
+var sRmnN = f("SourceResourceArn", &iv8pW, nil, nil, ks, &eRmnN)
+var soGl4 = f("BackupVaultArn", &iv8pW, nil, nil, ks, &eoGl4)
+var sUBTC = f("CreationDate", &iZrIO, nil, nil, kt, &eUBTC)
+var sTaPO = f("CompletionDate", &iZrIO, nil, nil, kt, &eTaPO)
+var sZ6VT = f("Status", &i3A4O, &m3A4O, nil, ke, &eZ6VT)
+var saYbu = f("StatusMessage", &i3cUl, nil, nil, ks, &eaYbu)
+var sW8N1 = f("PercentDone", &i3cUl, nil, nil, ks, &eW8N1)
+var sFiDO = f("BackupSizeInBytes", &ihAv0, nil, nil, kl, &eFiDO)
+var s1doT = f("IamRoleArn", &iMBZB, nil, nil, ks, &e1doT)
+var sEZJ6 = f("ExpectedCompletionTimeMinutes", &ihAv0, nil, nil, kl, &eEZJ6)
+var sy85j = f("CreatedResourceArn", &iv8pW, nil, nil, ks, &ey85j)
+var s3d5b = f("ResourceType", &igfo9, nil, nil, ks, &e3d5b)
+var svKHv = f("RecoveryPointCreationDate", &iZrIO, nil, nil, kt, &evKHv)
+var sUkTF = f("IsParent", &i55Js, nil, nil, kz, &eUkTF)
+var sLUXL = f("ParentJobId", &i3cUl, nil, nil, ks, &eLUXL)
+var sbHqE = f("CreatedBy", &i62hD, &m62hD, nil, kT, &ebHqE)
+var sjTYS = f("ValidationStatus", &itbli, &mtbli, nil, ke, &ejTYS)
+var syNjq = f("ValidationStatusMessage", &i3cUl, nil, nil, ks, &eyNjq)
+var s1eLg = f("DeletionStatus", &iOt75, &mOt75, nil, ke, &e1eLg)
+var sMV0m = f("DeletionStatusMessage", &i3cUl, nil, nil, ks, &eMV0m)
+var sZxIy = s(&iZxIy, &mZxIy, nil, ke, &eZxIy)
+var sIWEP = f("CREATED", &pUnit, nil, nil, kT, &eIWEP)
+var s50LK = f("PENDING", &pUnit, nil, nil, kT, &e50LK)
+var sCFRo = f("RUNNING", &pUnit, nil, nil, kT, &eCFRo)
+var sK31h = f("ABORTED", &pUnit, nil, nil, kT, &eK31h)
+var sQuOT = f("COMPLETED", &pUnit, nil, nil, kT, &eQuOT)
+var sEAwY = f("FAILED", &pUnit, nil, nil, kT, &eEAwY)
+var sbHIe = f("AGGREGATE_ALL", &pUnit, nil, nil, kT, &ebHIe)
+var swGbN = f("ANY", &pUnit, nil, nil, kT, &ewGbN)
+var s3A4O = s(&i3A4O, &m3A4O, nil, ke, &e3A4O)
+var sD1Bt = f("PENDING", &pUnit, nil, nil, kT, &eD1Bt)
+var sTqyr = f("RUNNING", &pUnit, nil, nil, kT, &eTqyr)
+var sDtX3 = f("COMPLETED", &pUnit, nil, nil, kT, &eDtX3)
+var sRzig = f("ABORTED", &pUnit, nil, nil, kT, &eRzig)
+var snkMp = f("FAILED", &pUnit, nil, nil, kT, &enkMp)
+var s8wPT = s(&i8wPT, &m8wPT, nil, kT, &e8wPT)
+var skx7c = f("Region", &isvEb, nil, nil, ks, &ekx7c)
+var seQRs = f("AccountId", &iB6R6, nil, nil, ks, &eeQRs)
+var sESn5 = f("State", &iZxIy, &mZxIy, nil, ke, &eESn5)
+var sRuvL = f("ResourceType", &igfo9, nil, nil, ks, &eRuvL)
+var s5yh5 = f("Count", &iEd6S, nil, nil, ki, &e5yh5)
+var s5gT7 = f("StartTime", &iZrIO, nil, nil, kt, &e5gT7)
+var sNK8g = f("EndTime", &iZrIO, nil, nil, kt, &eNK8g)
+var sxA54 = s(&ixA54, &mxA54, nil, kL, &exA54)
+var spN6G = f("member", &i8wPT, &m8wPT, nil, kT, &epN6G)
+var sjXrm = s(&ijXrm, &mjXrm, nil, kT, &ejXrm)
+var sRQry = f("RecoveryPointSelection", &iCo5Y, &mCo5Y, nil, kT, &eRQry)
+var sHHf8 = f("RestoreTestingPlanName", &pString, nil, nil, ks, &eHHf8)
+var st7C8 = f("ScheduleExpression", &pString, nil, nil, ks, &et7C8)
+var sjiAn = f("ScheduleExpressionTimezone", &pString, nil, nil, ks, &ejiAn)
+var seMSB = f("StartWindowHours", &iEd6S, nil, nil, ki, &eeMSB)
+var sAUiT = s(&iAUiT, &mAUiT, nil, kT, &eAUiT)
+var sDusB = f("CreationTime", &pTimestamp, nil, nil, kt, &eDusB)
+var sewQI = f("CreatorRequestId", &pString, nil, nil, ks, &eewQI)
+var sQX9O = f("LastExecutionTime", &pTimestamp, nil, nil, kt, &eQX9O)
+var s7uav = f("LastUpdateTime", &pTimestamp, nil, nil, kt, &e7uav)
+var sqgqZ = f("RecoveryPointSelection", &iCo5Y, &mCo5Y, nil, kT, &eqgqZ)
+var sKdZ6 = f("RestoreTestingPlanArn", &pString, nil, nil, ks, &eKdZ6)
+var sNTfd = f("RestoreTestingPlanName", &pString, nil, nil, ks, &eNTfd)
+var sngKn = f("ScheduleExpression", &pString, nil, nil, ks, &engKn)
+var sNiwt = f("ScheduleExpressionTimezone", &pString, nil, nil, ks, &eNiwt)
+var sayza = f("StartWindowHours", &iEd6S, nil, nil, ki, &eayza)
+var sbhHR = s(&ibhHR, &mbhHR, nil, kT, &ebhHR)
+var s3DdA = f("CreationTime", &pTimestamp, nil, nil, kt, &e3DdA)
+var ssND6 = f("LastExecutionTime", &pTimestamp, nil, nil, kt, &esND6)
+var sogfk = f("LastUpdateTime", &pTimestamp, nil, nil, kt, &eogfk)
+var s82DC = f("RestoreTestingPlanArn", &pString, nil, nil, ks, &e82DC)
+var skBar = f("RestoreTestingPlanName", &pString, nil, nil, ks, &ekBar)
+var sysS7 = f("ScheduleExpression", &pString, nil, nil, ks, &eysS7)
+var sX8lJ = f("ScheduleExpressionTimezone", &pString, nil, nil, ks, &eX8lJ)
+var sKM2z = f("StartWindowHours", &iEd6S, nil, nil, ki, &eKM2z)
+var s6koJ = s(&i6koJ, &m6koJ, nil, kT, &e6koJ)
+var smkWQ = f("RecoveryPointSelection", &iCo5Y, &mCo5Y, nil, kT, &emkWQ)
+var s3oPe = f("ScheduleExpression", &pString, nil, nil, ks, &e3oPe)
+var sx2wi = f("ScheduleExpressionTimezone", &pString, nil, nil, ks, &ex2wi)
+var silDI = f("StartWindowHours", &iEd6S, nil, nil, ki, &eilDI)
+var s3fI7 = s(&i3fI7, &m3fI7, nil, kL, &e3fI7)
+var sld6s = f("member", &ibhHR, &mbhHR, nil, kT, &eld6s)
+var sCo5Y = s(&iCo5Y, &mCo5Y, nil, kT, &eCo5Y)
+var s8AC6 = f("Algorithm", &ijyXw, &mjyXw, nil, ke, &e8AC6)
+var sdrtP = f("ExcludeVaults", &ipFSO, &mpFSO, nil, kL, &edrtP)
+var sddo9 = f("IncludeVaults", &ipFSO, &mpFSO, nil, kL, &eddo9)
+var sptSc = f("RecoveryPointTypes", &i5qXc, &m5qXc, nil, kL, &eptSc)
+var sb0tG = f("SelectionWindowDays", &iEd6S, nil, nil, ki, &eb0tG)
+var sjyXw = s(&ijyXw, &mjyXw, nil, ke, &ejyXw)
+var s1yRX = f("LATEST_WITHIN_WINDOW", &pUnit, nil, nil, kT, &e1yRX)
+var sAutZ = f("RANDOM_WITHIN_WINDOW", &pUnit, nil, nil, kT, &eAutZ)
+var svVbU = s(&ivVbU, &mvVbU, nil, ke, &evVbU)
+var s9kwi = f("CONTINUOUS", &pUnit, nil, nil, kT, &e9kwi)
+var smfRh = f("SNAPSHOT", &pUnit, nil, nil, kT, &emfRh)
+var s5qXc = s(&i5qXc, &m5qXc, nil, kL, &e5qXc)
+var scTXN = f("member", &ivVbU, &mvVbU, nil, ke, &ecTXN)
+var sDOZC = s(&iDOZC, &mDOZC, nil, kT, &eDOZC)
+var sNZWL = f("IamRoleArn", &pString, nil, nil, ks, &eNZWL)
+var sBdcY = f("ProtectedResourceArns", &ipFSO, &mpFSO, nil, kL, &eBdcY)
+var sNQfG = f("ProtectedResourceConditions", &iteNL, &mteNL, nil, kT, &eNQfG)
+var sC2E1 = f("ProtectedResourceType", &pString, nil, nil, ks, &eC2E1)
+var slr89 = f("RestoreMetadataOverrides", &ivlfn, &mvlfn, &t119, kM, &elr89)
+var sZ71G = f("RestoreTestingSelectionName", &pString, nil, nil, ks, &eZ71G)
+var shrFR = f("ValidationWindowHours", &iEd6S, nil, nil, ki, &ehrFR)
+var snLiO = s(&inLiO, &mnLiO, nil, kT, &enLiO)
+var sOQ5l = f("CreationTime", &pTimestamp, nil, nil, kt, &eOQ5l)
+var s9q7q = f("CreatorRequestId", &pString, nil, nil, ks, &e9q7q)
+var sdyOj = f("IamRoleArn", &pString, nil, nil, ks, &edyOj)
+var sHIEf = f("ProtectedResourceArns", &ipFSO, &mpFSO, nil, kL, &eHIEf)
+var sXgtJ = f("ProtectedResourceConditions", &iteNL, &mteNL, nil, kT, &eXgtJ)
+var sEDs9 = f("ProtectedResourceType", &pString, nil, nil, ks, &eEDs9)
+var sJSvb = f("RestoreMetadataOverrides", &ivlfn, &mvlfn, &t119, kM, &eJSvb)
+var sJOdS = f("RestoreTestingPlanName", &pString, nil, nil, ks, &eJOdS)
+var s2p6F = f("RestoreTestingSelectionName", &pString, nil, nil, ks, &e2p6F)
+var syqYD = f("ValidationWindowHours", &iEd6S, nil, nil, ki, &eyqYD)
+var sVpJC = s(&iVpJC, &mVpJC, nil, kT, &eVpJC)
+var sbJaW = f("CreationTime", &pTimestamp, nil, nil, kt, &ebJaW)
+var stvPZ = f("IamRoleArn", &pString, nil, nil, ks, &etvPZ)
+var sIJSN = f("ProtectedResourceType", &pString, nil, nil, ks, &eIJSN)
+var sFgdk = f("RestoreTestingPlanName", &pString, nil, nil, ks, &eFgdk)
+var sLNaY = f("RestoreTestingSelectionName", &pString, nil, nil, ks, &eLNaY)
+var syqh8 = f("ValidationWindowHours", &iEd6S, nil, nil, ki, &eyqh8)
+var sp7r6 = s(&ip7r6, &mp7r6, nil, kT, &ep7r6)
+var sl6fp = f("IamRoleArn", &pString, nil, nil, ks, &el6fp)
+var shTsG = f("ProtectedResourceArns", &ipFSO, &mpFSO, nil, kL, &ehTsG)
+var sqzx2 = f("ProtectedResourceConditions", &iteNL, &mteNL, nil, kT, &eqzx2)
+var sW068 = f("RestoreMetadataOverrides", &ivlfn, &mvlfn, &t119, kM, &eW068)
+var sS93u = f("ValidationWindowHours", &iEd6S, nil, nil, ki, &eS93u)
+var sSl4D = s(&iSl4D, &mSl4D, nil, kL, &eSl4D)
+var sWItd = f("member", &iVpJC, &mVpJC, nil, kT, &eWItd)
+var stbli = s(&itbli, &mtbli, nil, ke, &etbli)
+var snLLr = f("FAILED", &pUnit, nil, nil, kT, &enLLr)
+var s6ibT = f("SUCCESSFUL", &pUnit, nil, nil, kT, &e6ibT)
+var sGgCB = f("TIMED_OUT", &pUnit, nil, nil, kT, &eGgCB)
+var sZUb6 = f("VALIDATING", &pUnit, nil, nil, kT, &eZUb6)
+var sAQ4e = s(&iAQ4e, &mAQ4e, nil, ke, &eAQ4e)
+var sS33A = f("CONTINUOUS", &pUnit, nil, nil, kT, &eS33A)
+var sOS7F = f("SNAPSHOTS", &pUnit, nil, nil, kT, &eOS7F)
+var sL62C = f("CONTINUOUS_AND_SNAPSHOTS", &pUnit, nil, nil, kT, &eL62C)
+var soY9E = s(&ioY9E, nil, nil, ks, &eoY9E)
+var sM5VI = s(&iM5VI, nil, nil, ks, &eM5VI)
+var sCr2s = s(&iCr2s, &mCr2s, nil, kT, &eCr2s)
+var sAIlC = f("MalwareScanner", &iWgqj, &mWgqj, nil, ke, &eAIlC)
+var seEIJ = f("ScanMode", &ivQbf, &mvQbf, nil, ke, &eeEIJ)
+var sDPnE = s(&iDPnE, &mDPnE, nil, kL, &eDPnE)
+var scR6D = f("member", &iCr2s, &mCr2s, nil, kT, &ecR6D)
+var sfPeM = s(&ifPeM, &mfPeM, nil, ke, &efPeM)
+var sOHix = f("MALWARE", &pUnit, nil, nil, kT, &eOHix)
+var sg7DV = s(&ig7DV, &mg7DV, nil, kL, &eg7DV)
+var skFEx = f("member", &ifPeM, &mfPeM, nil, ke, &ekFEx)
+var sUI38 = s(&iUI38, &mUI38, nil, kT, &eUI38)
+var saXcg = f("AccountId", &pString, nil, nil, ks, &eaXcg)
+var sSKmk = f("BackupVaultArn", &pString, nil, nil, ks, &eSKmk)
+var sGBLM = f("BackupVaultName", &pString, nil, nil, ks, &eGBLM)
+var sUl5x = f("CompletionDate", &pTimestamp, nil, nil, kt, &eUl5x)
+var soaJq = f("ContinuousScanEndTime", &pTimestamp, nil, nil, kt, &eoaJq)
+var sXits = f("ContinuousScanStartTime", &pTimestamp, nil, nil, kt, &eXits)
+var swkWy = f("CreatedBy", &iVpvv, &mVpvv, nil, kT, &ewkWy)
+var szKf8 = f("CreationDate", &pTimestamp, nil, nil, kt, &ezKf8)
+var sQrNN = f("IamRoleArn", &pString, nil, nil, ks, &eQrNN)
+var sLvBB = f("MalwareScanner", &iWgqj, &mWgqj, nil, ke, &eLvBB)
+var smD3I = f("RecoveryPointArn", &pString, nil, nil, ks, &emD3I)
+var s3Bly = f("ResourceArn", &pString, nil, nil, ks, &e3Bly)
+var s3tjI = f("ResourceName", &pString, nil, nil, ks, &e3tjI)
+var sZzf8 = f("ResourceType", &iIcLV, &mIcLV, nil, ke, &eZzf8)
+var stoWU = f("ScanBaseRecoveryPointArn", &pString, nil, nil, ks, &etoWU)
+var sVheY = f("ScanId", &pString, nil, nil, ks, &eVheY)
+var s6qPb = f("ScanJobId", &pString, nil, nil, ks, &e6qPb)
+var seFYu = f("ScanMode", &ivQbf, &mvQbf, nil, ke, &eeFYu)
+var saSPS = f("ScanResult", &iuZQz, &muZQz, nil, kT, &eaSPS)
+var so5eN = f("ScannerRoleArn", &pString, nil, nil, ks, &eo5eN)
+var sCE1D = f("State", &iIemS, &mIemS, nil, ke, &eCE1D)
+var sbxNQ = f("StatusMessage", &pString, nil, nil, ks, &ebxNQ)
+var sVpvv = s(&iVpvv, &mVpvv, nil, kT, &eVpvv)
+var sMXLh = f("BackupPlanArn", &pString, nil, nil, ks, &eMXLh)
+var spBpq = f("BackupPlanId", &pString, nil, nil, ks, &epBpq)
+var s8knc = f("BackupPlanVersion", &pString, nil, nil, ks, &e8knc)
+var sjQ0Y = f("BackupRuleId", &pString, nil, nil, ks, &ejQ0Y)
+var s6kns = s(&i6kns, &m6kns, nil, kL, &e6kns)
+var sPGNk = f("member", &iUI38, &mUI38, nil, kT, &ePGNk)
+var sgq5o = s(&igq5o, &mgq5o, nil, ke, &egq5o)
+var sJtTm = f("COMPLETED", &pUnit, nil, nil, kT, &eJtTm)
+var sEgkr = f("COMPLETED_WITH_ISSUES", &pUnit, nil, nil, kT, &eEgkr)
+var sXv2y = f("FAILED", &pUnit, nil, nil, kT, &eXv2y)
+var sF4m1 = f("CANCELED", &pUnit, nil, nil, kT, &eF4m1)
+var scU39 = s(&icU39, &mcU39, nil, ke, &ecU39)
+var s0Kyz = f("CREATED", &pUnit, nil, nil, kT, &e0Kyz)
+var sS61p = f("COMPLETED", &pUnit, nil, nil, kT, &eS61p)
+var srqaV = f("COMPLETED_WITH_ISSUES", &pUnit, nil, nil, kT, &erqaV)
+var sESET = f("RUNNING", &pUnit, nil, nil, kT, &eESET)
+var spQNE = f("FAILED", &pUnit, nil, nil, kT, &epQNE)
+var s8f7s = f("CANCELED", &pUnit, nil, nil, kT, &e8f7s)
+var sn5sd = f("AGGREGATE_ALL", &pUnit, nil, nil, kT, &en5sd)
+var syHx3 = f("ANY", &pUnit, nil, nil, kT, &eyHx3)
+var sAy7p = s(&iAy7p, &mAy7p, nil, kT, &eAy7p)
+var sWExn = f("Region", &isvEb, nil, nil, ks, &eWExn)
+var sZOqn = f("AccountId", &iB6R6, nil, nil, ks, &eZOqn)
+var sbDmK = f("State", &icU39, &mcU39, nil, ke, &ebDmK)
+var sAPgP = f("ResourceType", &igfo9, nil, nil, ks, &eAPgP)
+var souvW = f("Count", &iEd6S, nil, nil, ki, &eouvW)
+var sJBy9 = f("StartTime", &iZrIO, nil, nil, kt, &eJBy9)
+var sUQxG = f("EndTime", &iZrIO, nil, nil, kt, &eUQxG)
+var sj1JA = f("MalwareScanner", &iWgqj, &mWgqj, nil, ke, &ej1JA)
+var stzKZ = f("ScanResultStatus", &iOjiv, &mOjiv, nil, ke, &etzKZ)
+var sJTir = s(&iJTir, &mJTir, nil, kL, &eJTir)
+var sCcsp = f("member", &iAy7p, &mAy7p, nil, kT, &eCcsp)
+var svQbf = s(&ivQbf, &mvQbf, nil, ke, &evQbf)
+var shrrH = f("FULL_SCAN", &pUnit, nil, nil, kT, &ehrrH)
+var sXqXZ = f("INCREMENTAL_SCAN", &pUnit, nil, nil, kT, &eXqXZ)
+var sIcLV = s(&iIcLV, &mIcLV, nil, ke, &eIcLV)
+var sSZ3E = f("EBS", &pUnit, nil, nil, kT, &eSZ3E)
+var soAQQ = f("EC2", &pUnit, nil, nil, kT, &eoAQQ)
+var shvpj = f("S3", &pUnit, nil, nil, kT, &ehvpj)
+var sQluy = s(&iQluy, &mQluy, nil, kT, &eQluy)
+var sfrZz = f("MalwareScanner", &iWgqj, &mWgqj, nil, ke, &efrZz)
+var ss9kD = f("ScanJobState", &igq5o, &mgq5o, nil, ke, &es9kD)
+var sUWW3 = f("LastScanTimestamp", &iZrIO, nil, nil, kt, &eUWW3)
+var sGFI4 = f("Findings", &ig7DV, &mg7DV, nil, kL, &eGFI4)
+var suZQz = s(&iuZQz, &muZQz, nil, kT, &euZQz)
+var sTTcq = f("ScanResultStatus", &iOjiv, &mOjiv, nil, ke, &eTTcq)
+var svfAl = s(&ivfAl, &mvfAl, nil, kL, &evfAl)
+var sjbFQ = f("member", &iQluy, &mQluy, nil, kT, &ejbFQ)
+var sOjiv = s(&iOjiv, &mOjiv, nil, ke, &eOjiv)
+var sSE1L = f("NO_THREATS_FOUND", &pUnit, nil, nil, kT, &eSE1L)
+var s4f7E = f("THREATS_FOUND", &pUnit, nil, nil, kT, &e4f7E)
+var sFjhA = f("UNKNOWN", &pUnit, nil, nil, kT, &eFjhA)
+var sDkyS = s(&iDkyS, &mDkyS, nil, kT, &eDkyS)
+var sHKaz = f("MalwareScanner", &iWgqj, &mWgqj, nil, ke, &eHKaz)
+var swnx2 = f("ResourceTypes", &iI62q, &mI62q, nil, kL, &ewnx2)
+var shYPA = f("ScannerRoleArn", &iMBZB, nil, nil, ks, &ehYPA)
+var sT18i = s(&iT18i, &mT18i, nil, kL, &eT18i)
+var sdcp2 = f("member", &iDkyS, &mDkyS, nil, kT, &edcp2)
+var sIemS = s(&iIemS, &mIemS, nil, ke, &eIemS)
+var s95jX = f("CANCELED", &pUnit, nil, nil, kT, &e95jX)
+var sbS7j = f("COMPLETED", &pUnit, nil, nil, kT, &ebS7j)
+var sb1Cw = f("COMPLETED_WITH_ISSUES", &pUnit, nil, nil, kT, &eb1Cw)
+var sjCCn = f("CREATED", &pUnit, nil, nil, kT, &ejCCn)
+var sAhB5 = f("FAILED", &pUnit, nil, nil, kT, &eAhB5)
+var sHLEg = f("RUNNING", &pUnit, nil, nil, kT, &eHLEg)
+var s6axI = s(&i6axI, &m6axI, nil, kT, &e6axI)
+var sz3wd = f("ExecutionTime", &iZrIO, nil, nil, kt, &ez3wd)
+var seyW9 = f("RuleId", &i3cUl, nil, nil, ks, &eeyW9)
+var srwXb = f("RuleExecutionType", &iAQ4e, &mAQ4e, nil, ke, &erwXb)
+var sox92 = s(&iox92, &mox92, nil, kL, &eox92)
+var s8z42 = f("member", &i6axI, &m6axI, nil, kT, &e8z42)
+var svlfn = s(&ivlfn, &mvlfn, &t117, kM, &evlfn)
+var s0pJP = f("key", &pString, nil, nil, ks, &e0pJP)
+var s787Q = f("value", &pString, nil, nil, ks, &e787Q)
+var sywKk = s(&iywKk, &mywKk, &t121, kT, &eywKk)
+var siIOT = f("Code", &i3cUl, nil, nil, ks, &eiIOT)
+var sdz7I = f("Message", &i3cUl, nil, nil, ks, &edz7I)
+var sirGD = f("Type", &i3cUl, nil, nil, ks, &eirGD)
+var sSnbm = f("Context", &i3cUl, nil, nil, ks, &eSnbm)
+var sYOWC = s(&iYOWC, &mYOWC, nil, ke, &eYOWC)
+var serPn = f("WARM", &pUnit, nil, nil, kT, &eerPn)
+var s5LDo = f("COLD", &pUnit, nil, nil, kT, &e5LDo)
+var sXQdx = f("DELETED", &pUnit, nil, nil, kT, &eXQdx)
+var s3cUl = s(&i3cUl, nil, nil, ks, &e3cUl)
+var spFSO = s(&ipFSO, &mpFSO, nil, kL, &epFSO)
+var sdH3A = f("member", &i3cUl, nil, nil, ks, &edH3A)
+var smrbc = s(&imrbc, &mmrbc, nil, kM, &emrbc)
+var s72Zr = f("key", &i3cUl, nil, nil, ks, &e72Zr)
+var shHRh = f("value", &i3cUl, nil, nil, ks, &ehHRh)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, &t117, kL, &eB7IJ)
+var suv5f = f("member", &i3cUl, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, &t117, kM, &e3suJ)
+var sKVhH = f("key", &i6JwG, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &ioDVh, nil, nil, ks, &eC7qN)
+var s6JwG = s(&i6JwG, nil, nil, ks, &e6JwG)
+var soDVh = s(&ioDVh, nil, nil, ks, &eoDVh)
+var soKcR = s(&ioKcR, &moKcR, &t117, kM, &eoKcR)
+var sprvF = f("key", &inU9A, nil, nil, ks, &eprvF)
+var sdVqP = f("value", &iH8rv, nil, nil, ks, &edVqP)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sVQS1 = s(&iVQS1, &mVQS1, nil, kT, &eVQS1)
+var sTe5e = f("TieringConfigurationName", &i1Jx6, nil, nil, ks, &eTe5e)
+var snTlv = f("TieringConfigurationArn", &iv8pW, nil, nil, ks, &enTlv)
+var sxr4o = f("BackupVaultName", &i34b7, nil, nil, ks, &exr4o)
+var ss1xs = f("ResourceSelection", &iziBD, &mziBD, nil, kL, &es1xs)
+var sV1zC = f("CreatorRequestId", &i1x0x, nil, nil, ks, &eV1zC)
+var sWFuV = f("CreationTime", &iZrIO, nil, nil, kt, &eWFuV)
+var svQRJ = f("LastUpdatedTime", &iZrIO, nil, nil, kt, &evQRJ)
+var s7sKt = s(&i7sKt, &m7sKt, nil, kT, &e7sKt)
+var ssQ5j = f("TieringConfigurationName", &i1Jx6, nil, nil, ks, &esQ5j)
+var sr8BK = f("BackupVaultName", &i34b7, nil, nil, ks, &er8BK)
+var shnRp = f("ResourceSelection", &iziBD, &mziBD, nil, kL, &ehnRp)
+var sftIo = s(&iftIo, &mftIo, nil, kT, &eftIo)
+var sXHgU = f("ResourceSelection", &iziBD, &mziBD, nil, kL, &eXHgU)
+var sJHXv = f("BackupVaultName", &i34b7, nil, nil, ks, &eJHXv)
+var s1Jx6 = s(&i1Jx6, nil, nil, ks, &e1Jx6)
+var sYT9c = s(&iYT9c, &mYT9c, nil, kL, &eYT9c)
+var sERjz = f("member", &iJtd2, &mJtd2, nil, kT, &eERjz)
+var sJtd2 = s(&iJtd2, &mJtd2, nil, kT, &eJtd2)
+var sNBer = f("TieringConfigurationArn", &iv8pW, nil, nil, ks, &eNBer)
+var st1Nd = f("TieringConfigurationName", &i1Jx6, nil, nil, ks, &et1Nd)
+var sTqRJ = f("BackupVaultName", &i34b7, nil, nil, ks, &eTqRJ)
+var soBg7 = f("CreationTime", &iZrIO, nil, nil, kt, &eoBg7)
+var snuXN = f("LastUpdatedTime", &iZrIO, nil, nil, kt, &enuXN)
+var siP6h = s(&iiP6h, nil, nil, ki, &eiP6h)
+var sZrIO = s(&iZrIO, nil, nil, kt, &eZrIO)
+var sYBYL = s(&iYBYL, nil, nil, ks, &eYBYL)
+var sKZYL = s(&iKZYL, &mKZYL, nil, kL, &eKZYL)
+var syoXm = f("member", &i3cUl, nil, nil, ks, &eyoXm)
+var sAbAX = s(&iAbAX, &mAbAX, nil, ke, &eAbAX)
+var sUDu8 = f("CREATING", &pUnit, nil, nil, kT, &eUDu8)
+var saqbY = f("AVAILABLE", &pUnit, nil, nil, kT, &eaqbY)
+var sLaXw = f("FAILED", &pUnit, nil, nil, kT, &eLaXw)
+var sqMZA = s(&iqMZA, &mqMZA, nil, ke, &eqMZA)
+var s4uBN = f("BACKUP_VAULT", &pUnit, nil, nil, kT, &e4uBN)
+var s5WMt = f("LOGICALLY_AIR_GAPPED_BACKUP_VAULT", &pUnit, nil, nil, kT, &e5WMt)
+var sSmzf = f("RESTORE_ACCESS_BACKUP_VAULT", &pUnit, nil, nil, kT, &eSmzf)
+var sdL5q = f("LOCAL_BACKUP_VAULT", &pUnit, nil, nil, kT, &edL5q)
+var saRRT = s(&iaRRT, nil, nil, kl, &eaRRT)
+var sCRQM = s(&iCRQM, &mCRQM, nil, kT, &eCRQM)
+var sACEJ = f("BackupVaultName", &isRxw, nil, &t122, ks, &eACEJ)
+var sUub2 = f("MpaApprovalTeamArn", &iv8pW, nil, nil, ks, &eUub2)
+var sUWm2 = f("RequesterComment", &iop70, nil, &t119, ks, &eUWm2)
+var sbx41 = s(&ibx41, &mbx41, nil, kT, &ebx41)
+var sDuYx = f("LegalHoldId", &i3cUl, nil, &t122, ks, &eDuYx)
+var sjLld = f("CancelDescription", &i3cUl, nil, &t123, ks, &ejLld)
+var s1jLc = f("RetainRecordInDays", &ihAv0, nil, &t124, kl, &e1jLc)
+var sGPvx = s(&iGPvx, nil, nil, kT, &eGPvx)
+var sW0Xe = s(&iW0Xe, &mW0Xe, nil, kT, &eW0Xe)
+var sEuu2 = f("AccessPointMetadata", &isExL, &msExL, &t119, kM, &eEuu2)
+var sZ6Av = f("AccessPointPolicy", &iIyn2, nil, nil, ks, &eZ6Av)
+var swmkp = f("Name", &ijpwh, nil, nil, ks, &ewmkp)
+var seFB5 = f("RecoveryPointArn", &il2I7, nil, nil, ks, &eeFB5)
+var sI47j = f("Tags", &i3suJ, &m3suJ, &t119, kM, &eI47j)
+var s93NR = s(&i93NR, &m93NR, nil, kT, &e93NR)
+var su9KC = f("AccessPointArn", &ihnfE, nil, nil, ks, &eu9KC)
+var sfcR4 = f("Status", &iLlWG, &mLlWG, nil, ke, &efcR4)
+var sMSOP = s(&iMSOP, &mMSOP, nil, kT, &eMSOP)
+var sAJnu = f("BackupPlan", &iE3fH, &mE3fH, nil, kT, &eAJnu)
+var s1aXq = f("BackupPlanTags", &ioKcR, &moKcR, &t119, kM, &e1aXq)
+var szQjC = f("CreatorRequestId", &i3cUl, nil, nil, ks, &ezQjC)
+var sWtr2 = s(&iWtr2, &mWtr2, nil, kT, &eWtr2)
+var ssiss = f("BackupPlanId", &i3cUl, nil, nil, ks, &esiss)
+var sJ4ht = f("BackupPlanArn", &iv8pW, nil, nil, ks, &eJ4ht)
+var s52zQ = f("CreationDate", &iZrIO, nil, nil, kt, &e52zQ)
+var sL8ww = f("VersionId", &i3cUl, nil, nil, ks, &eL8ww)
+var siuSO = f("AdvancedBackupSettings", &iMo4n, &mMo4n, nil, kL, &eiuSO)
+var sJG0C = s(&iJG0C, &mJG0C, nil, kT, &eJG0C)
+var sOBjH = f("BackupPlanId", &i3cUl, nil, &t122, ks, &eOBjH)
+var sVXcq = f("BackupSelection", &iW3g3, &mW3g3, nil, kT, &eVXcq)
+var sFmns = f("CreatorRequestId", &i3cUl, nil, nil, ks, &eFmns)
+var s4TpO = s(&i4TpO, &m4TpO, nil, kT, &e4TpO)
+var sSFeN = f("SelectionId", &i3cUl, nil, nil, ks, &eSFeN)
+var sxbeG = f("BackupPlanId", &i3cUl, nil, nil, ks, &exbeG)
+var sdGQx = f("CreationDate", &iZrIO, nil, nil, kt, &edGQx)
+var s2NOo = s(&i2NOo, &m2NOo, nil, kT, &e2NOo)
+var sgi0L = f("BackupVaultName", &isRxw, nil, &t122, ks, &egi0L)
+var sOD3S = f("BackupVaultTags", &ioKcR, &moKcR, &t119, kM, &eOD3S)
+var suqnf = f("EncryptionKeyArn", &iv8pW, nil, nil, ks, &euqnf)
+var szBkT = f("CreatorRequestId", &i3cUl, nil, nil, ks, &ezBkT)
+var sF6Lt = s(&iF6Lt, &mF6Lt, nil, kT, &eF6Lt)
+var slhkJ = f("BackupVaultName", &isRxw, nil, nil, ks, &elhkJ)
+var sF6WC = f("BackupVaultArn", &iv8pW, nil, nil, ks, &eF6WC)
+var sSNxD = f("CreationDate", &iZrIO, nil, nil, kt, &eSNxD)
+var sK8bH = s(&iK8bH, &mK8bH, nil, kT, &eK8bH)
+var saOXa = f("FrameworkName", &iqWUn, nil, nil, ks, &eaOXa)
+var s8lOY = f("FrameworkDescription", &i9xNi, nil, nil, ks, &e8lOY)
+var shCBM = f("FrameworkControls", &iU2C9, &mU2C9, nil, kL, &ehCBM)
+var s1wTS = f("IdempotencyToken", &i3cUl, nil, nil, ks, &e1wTS)
+var soL3d = f("FrameworkTags", &imrbc, &mmrbc, nil, kM, &eoL3d)
+var sLC3l = s(&iLC3l, &mLC3l, nil, kT, &eLC3l)
+var sBp1w = f("FrameworkName", &iqWUn, nil, nil, ks, &eBp1w)
+var srWNJ = f("FrameworkArn", &iv8pW, nil, nil, ks, &erWNJ)
+var sXIAP = s(&iXIAP, &mXIAP, nil, kT, &eXIAP)
+var s0Ic9 = f("Title", &i3cUl, nil, nil, ks, &e0Ic9)
+var sEoke = f("Description", &i3cUl, nil, nil, ks, &eEoke)
+var sPjxs = f("IdempotencyToken", &i3cUl, nil, nil, ks, &ePjxs)
+var sj7IW = f("RecoveryPointSelection", &ivTWF, &mvTWF, nil, kT, &ej7IW)
+var sc4uI = f("Tags", &ioKcR, &moKcR, &t119, kM, &ec4uI)
+var sPZal = s(&iPZal, &mPZal, nil, kT, &ePZal)
+var sPb3a = f("Title", &i3cUl, nil, nil, ks, &ePb3a)
+var sXsV7 = f("Status", &ixUzo, &mxUzo, nil, ke, &eXsV7)
+var sKgl1 = f("Description", &i3cUl, nil, nil, ks, &eKgl1)
+var s3sGz = f("LegalHoldId", &i3cUl, nil, nil, ks, &e3sGz)
+var sOwKj = f("LegalHoldArn", &iv8pW, nil, nil, ks, &eOwKj)
+var sBqsM = f("CreationDate", &iZrIO, nil, nil, kt, &eBqsM)
+var scoEW = f("RecoveryPointSelection", &ivTWF, &mvTWF, nil, kT, &ecoEW)
+var szI8M = s(&izI8M, &mzI8M, nil, kT, &ezI8M)
+var sGUhI = f("ApplianceArn", &i3cUl, nil, nil, ks, &eGUhI)
+var sY9FP = f("BackupVaultName", &isRxw, nil, &t122, ks, &eY9FP)
+var sOWS6 = f("BackupVaultTags", &ioKcR, &moKcR, &t119, kM, &eOWS6)
+var soF40 = f("EncryptionKeyArn", &iv8pW, nil, nil, ks, &eoF40)
+var snEDL = f("CreatorRequestId", &i3cUl, nil, nil, ks, &enEDL)
+var sd4tG = s(&id4tG, &md4tG, nil, kT, &ed4tG)
+var s4sEZ = f("BackupVaultName", &isRxw, nil, nil, ks, &e4sEZ)
+var sgdJa = f("BackupVaultArn", &iv8pW, nil, nil, ks, &egdJa)
+var sSx3e = f("CreationDate", &iZrIO, nil, nil, kt, &eSx3e)
+var so7qB = s(&io7qB, &mo7qB, nil, kT, &eo7qB)
+var sz4ax = f("BackupVaultName", &isRxw, nil, &t122, ks, &ez4ax)
+var sbZon = f("BackupVaultTags", &ioKcR, &moKcR, &t119, kM, &ebZon)
+var seQ1c = f("CreatorRequestId", &i3cUl, nil, nil, ks, &eeQ1c)
+var shQoe = f("MinRetentionDays", &ihAv0, nil, nil, kl, &ehQoe)
+var sbzSa = f("MaxRetentionDays", &ihAv0, nil, nil, kl, &ebzSa)
+var snIW5 = f("EncryptionKeyArn", &iv8pW, nil, nil, ks, &enIW5)
+var sQST2 = s(&iQST2, &mQST2, nil, kT, &eQST2)
+var sxSQi = f("BackupVaultName", &isRxw, nil, nil, ks, &exSQi)
+var sCwpp = f("BackupVaultArn", &iv8pW, nil, nil, ks, &eCwpp)
+var smAv2 = f("CreationDate", &iZrIO, nil, nil, kt, &emAv2)
+var scdVt = f("VaultState", &iAbAX, &mAbAX, nil, ke, &ecdVt)
+var sNvy8 = s(&iNvy8, &mNvy8, nil, kT, &eNvy8)
+var smwyA = f("ReportPlanName", &izZS5, nil, nil, ks, &emwyA)
+var sIvEg = f("ReportPlanDescription", &ikBDb, nil, nil, ks, &eIvEg)
+var s4xBU = f("ReportDeliveryChannel", &iG8Ou, &mG8Ou, nil, kT, &e4xBU)
+var sjHoN = f("ReportSetting", &iViP2, &mViP2, nil, kT, &ejHoN)
+var srb4e = f("ReportPlanTags", &imrbc, &mmrbc, nil, kM, &erb4e)
+var s6DQ0 = f("IdempotencyToken", &i3cUl, nil, nil, ks, &e6DQ0)
+var sxhK1 = s(&ixhK1, &mxhK1, nil, kT, &exhK1)
+var sfaSy = f("ReportPlanName", &izZS5, nil, nil, ks, &efaSy)
+var sTeMK = f("ReportPlanArn", &iv8pW, nil, nil, ks, &eTeMK)
+var sOkfs = f("CreationTime", &iZrIO, nil, nil, kt, &eOkfs)
+var sLxFR = s(&iLxFR, &mLxFR, nil, kT, &eLxFR)
+var swP2G = f("SourceBackupVaultArn", &iv8pW, nil, nil, ks, &ewP2G)
+var stXvx = f("BackupVaultName", &isRxw, nil, nil, ks, &etXvx)
+var sjc1c = f("BackupVaultTags", &ioKcR, &moKcR, &t119, kM, &ejc1c)
+var sEQa9 = f("CreatorRequestId", &i3cUl, nil, nil, ks, &eEQa9)
+var sfxGS = f("RequesterComment", &iop70, nil, &t119, ks, &efxGS)
+var s0a83 = s(&i0a83, &m0a83, nil, kT, &e0a83)
+var suYuo = f("RestoreAccessBackupVaultArn", &iv8pW, nil, nil, ks, &euYuo)
+var svCWL = f("VaultState", &iAbAX, &mAbAX, nil, ke, &evCWL)
+var skHDf = f("RestoreAccessBackupVaultName", &isRxw, nil, nil, ks, &ekHDf)
+var sZRPe = f("CreationDate", &iZrIO, nil, nil, kt, &eZRPe)
+var sDIbz = s(&iDIbz, &mDIbz, nil, kT, &eDIbz)
+var sILLZ = f("CreatorRequestId", &pString, nil, nil, ks, &eILLZ)
+var sRVB0 = f("RestoreTestingPlan", &ijXrm, &mjXrm, nil, kT, &eRVB0)
+var sCGks = f("Tags", &ivlfn, &mvlfn, &t119, kM, &eCGks)
+var sFvia = s(&iFvia, &mFvia, nil, kT, &eFvia)
+var s4g0J = f("CreationTime", &pTimestamp, nil, nil, kt, &e4g0J)
+var swhMA = f("RestoreTestingPlanArn", &pString, nil, nil, ks, &ewhMA)
+var sjvSM = f("RestoreTestingPlanName", &pString, nil, nil, ks, &ejvSM)
+var sHkGp = s(&iHkGp, &mHkGp, nil, kT, &eHkGp)
+var s5I75 = f("CreatorRequestId", &pString, nil, nil, ks, &e5I75)
+var steZe = f("RestoreTestingPlanName", &pString, nil, &t122, ks, &eteZe)
+var sRALA = f("RestoreTestingSelection", &iDOZC, &mDOZC, nil, kT, &eRALA)
+var sJYLn = s(&iJYLn, &mJYLn, nil, kT, &eJYLn)
+var s4zTA = f("CreationTime", &pTimestamp, nil, nil, kt, &e4zTA)
+var spgjZ = f("RestoreTestingPlanArn", &pString, nil, nil, ks, &epgjZ)
+var s7eMg = f("RestoreTestingPlanName", &pString, nil, nil, ks, &e7eMg)
+var scK4e = f("RestoreTestingSelectionName", &pString, nil, nil, ks, &ecK4e)
+var sSUfN = s(&iSUfN, &mSUfN, nil, kT, &eSUfN)
+var slKpK = f("TieringConfiguration", &i7sKt, &m7sKt, nil, kT, &elKpK)
+var sNggn = f("TieringConfigurationTags", &ioKcR, &moKcR, &t119, kM, &eNggn)
+var s3cCE = f("CreatorRequestId", &i1x0x, nil, nil, ks, &e3cCE)
+var sVIa4 = s(&iVIa4, &mVIa4, nil, kT, &eVIa4)
+var sv44e = f("TieringConfigurationArn", &iv8pW, nil, nil, ks, &ev44e)
+var sgOCZ = f("TieringConfigurationName", &i3cUl, nil, nil, ks, &egOCZ)
+var sKHfH = f("CreationTime", &iZrIO, nil, nil, kt, &eKHfH)
+var sFBwX = s(&iFBwX, &mFBwX, nil, kT, &eFBwX)
+var sw9xg = f("AccessPointArn", &ihnfE, nil, &t122, ks, &ew9xg)
+var sB3EC = s(&iB3EC, &mB3EC, nil, kT, &eB3EC)
+var sjqCW = f("BackupPlanId", &i3cUl, nil, &t122, ks, &ejqCW)
+var sULdj = s(&iULdj, &mULdj, nil, kT, &eULdj)
+var sk7yP = f("BackupPlanId", &i3cUl, nil, nil, ks, &ek7yP)
+var shNlC = f("BackupPlanArn", &iv8pW, nil, nil, ks, &ehNlC)
+var sYUSO = f("DeletionDate", &iZrIO, nil, nil, kt, &eYUSO)
+var sMZpU = f("VersionId", &i3cUl, nil, nil, ks, &eMZpU)
+var sCv1A = s(&iCv1A, &mCv1A, nil, kT, &eCv1A)
+var sNyP2 = f("BackupPlanId", &i3cUl, nil, &t122, ks, &eNyP2)
+var s8I2x = f("SelectionId", &i3cUl, nil, &t122, ks, &e8I2x)
+var sAmIb = s(&iAmIb, &mAmIb, nil, kT, &eAmIb)
+var scXdD = f("BackupVaultName", &isRxw, nil, &t122, ks, &ecXdD)
+var sm06b = s(&im06b, &mm06b, nil, kT, &em06b)
+var s5uCq = f("BackupVaultName", &i3cUl, nil, &t122, ks, &e5uCq)
+var sMSiM = s(&iMSiM, &mMSiM, nil, kT, &eMSiM)
+var sc1ED = f("BackupVaultName", &isRxw, nil, &t122, ks, &ec1ED)
+var swbhO = s(&iwbhO, &mwbhO, nil, kT, &ewbhO)
+var sqf2I = f("BackupVaultName", &isRxw, nil, &t122, ks, &eqf2I)
+var sazTi = s(&iazTi, &mazTi, nil, kT, &eazTi)
+var sWA6w = f("FrameworkName", &iqWUn, nil, &t122, ks, &eWA6w)
+var s8J5H = s(&i8J5H, &m8J5H, nil, kT, &e8J5H)
+var sGi96 = f("BackupVaultName", &isRxw, nil, &t122, ks, &eGi96)
+var sftXp = f("RecoveryPointArn", &iv8pW, nil, &t122, ks, &eftXp)
+var sDQIe = s(&iDQIe, &mDQIe, nil, kT, &eDQIe)
+var s5aZd = f("ReportPlanName", &izZS5, nil, &t122, ks, &e5aZd)
+var s1rhM = s(&i1rhM, &m1rhM, nil, kT, &e1rhM)
+var sE9co = f("RestoreTestingPlanName", &pString, nil, &t122, ks, &eE9co)
+var sQUG1 = s(&iQUG1, &mQUG1, nil, kT, &eQUG1)
+var staJF = f("RestoreTestingPlanName", &pString, nil, &t122, ks, &etaJF)
+var sPBpt = f("RestoreTestingSelectionName", &pString, nil, &t122, ks, &ePBpt)
+var ssogp = s(&isogp, &msogp, nil, kT, &esogp)
+var sUwi9 = f("TieringConfigurationName", &i1Jx6, nil, &t122, ks, &eUwi9)
+var swUVp = s(&iwUVp, nil, nil, kT, &ewUVp)
+var sFIKx = s(&iFIKx, &mFIKx, nil, kT, &eFIKx)
+var s2m3B = f("AccessPointArn", &ihnfE, nil, &t122, ks, &e2m3B)
+var svwHT = s(&ivwHT, &mvwHT, nil, kT, &evwHT)
+var sakvW = f("AccessPointArn", &ihnfE, nil, nil, ks, &eakvW)
+var sM8xn = f("AccessPointMetadata", &isExL, &msExL, &t119, kM, &eM8xn)
+var s4rSB = f("BackupVaultArn", &iSdaS, nil, nil, ks, &e4rSB)
+var scxaO = f("BackupVaultName", &isRxw, nil, nil, ks, &ecxaO)
+var soPJY = f("CreationTime", &pTimestamp, nil, nil, kt, &eoPJY)
+var syrvQ = f("Name", &ijpwh, nil, nil, ks, &eyrvQ)
+var sp4Pk = f("RecoveryPointArn", &il2I7, nil, nil, ks, &ep4Pk)
+var sD63v = f("ResourceArn", &iL3Ec, nil, nil, ks, &eD63v)
+var sOK2B = f("ResourceType", &pString, nil, nil, ks, &eOK2B)
+var swZ8Y = f("Status", &iLlWG, &mLlWG, nil, ke, &ewZ8Y)
+var s5URL = f("StatusMessage", &pString, nil, nil, ks, &e5URL)
+var sIMQ2 = s(&iIMQ2, &mIMQ2, nil, kT, &eIMQ2)
+var sL5x1 = f("BackupJobId", &i3cUl, nil, &t122, ks, &eL5x1)
+var ss0eW = s(&is0eW, &ms0eW, nil, kT, &es0eW)
+var s6IaQ = f("AccountId", &iB6R6, nil, nil, ks, &e6IaQ)
+var stzR4 = f("BackupJobId", &i3cUl, nil, nil, ks, &etzR4)
+var ssE64 = f("BackupVaultName", &isRxw, nil, nil, ks, &esE64)
+var sHI0O = f("RecoveryPointLifecycle", &iksqu, &mksqu, nil, kT, &eHI0O)
+var slJec = f("BackupVaultArn", &iv8pW, nil, nil, ks, &elJec)
+var sgt5z = f("VaultType", &i3cUl, nil, nil, ks, &egt5z)
+var stx5N = f("VaultLockState", &i3cUl, nil, nil, ks, &etx5N)
+var sZhED = f("RecoveryPointArn", &iv8pW, nil, nil, ks, &eZhED)
+var si3pb = f("EncryptionKeyArn", &iv8pW, nil, nil, ks, &ei3pb)
+var s0sPO = f("IsEncrypted", &i55Js, nil, nil, kz, &e0sPO)
+var svxCB = f("ResourceArn", &iv8pW, nil, nil, ks, &evxCB)
+var sygqD = f("CreationDate", &iZrIO, nil, nil, kt, &eygqD)
+var s00Rp = f("CompletionDate", &iZrIO, nil, nil, kt, &e00Rp)
+var shlVm = f("State", &id4Ae, &md4Ae, nil, ke, &ehlVm)
+var swhdG = f("StatusMessage", &i3cUl, nil, nil, ks, &ewhdG)
+var sliWz = f("PercentDone", &i3cUl, nil, nil, ks, &eliWz)
+var sc3OZ = f("BackupSizeInBytes", &ihAv0, nil, nil, kl, &ec3OZ)
+var sNeJ4 = f("IamRoleArn", &iMBZB, nil, nil, ks, &eNeJ4)
+var spXNn = f("CreatedBy", &i0nWf, &m0nWf, nil, kT, &epXNn)
+var sL0o1 = f("ResourceType", &igfo9, nil, nil, ks, &eL0o1)
+var s2YM6 = f("BytesTransferred", &ihAv0, nil, nil, kl, &e2YM6)
+var slOxE = f("ExpectedCompletionDate", &iZrIO, nil, nil, kt, &elOxE)
+var sbEsp = f("StartBy", &iZrIO, nil, nil, kt, &ebEsp)
+var slDfT = f("BackupOptions", &irWyc, &mrWyc, nil, kM, &elDfT)
+var sz8mE = f("BackupType", &i3cUl, nil, nil, ks, &ez8mE)
+var sP1Ce = f("ParentJobId", &i3cUl, nil, nil, ks, &eP1Ce)
+var sKzDK = f("IsParent", &i55Js, nil, nil, kz, &eKzDK)
+var sqgpS = f("NumberOfChildJobs", &ihAv0, nil, nil, kl, &eqgpS)
+var sRhxM = f("ChildJobsInState", &iWpC8, &mWpC8, nil, kM, &eRhxM)
+var skOuF = f("ResourceName", &i3cUl, nil, nil, ks, &ekOuF)
+var sUwgq = f("InitiationDate", &iZrIO, nil, nil, kt, &eUwgq)
+var saPq2 = f("MessageCategory", &i3cUl, nil, nil, ks, &eaPq2)
+var s1bMB = f("JobStatusCode", &i3cUl, nil, nil, ks, &e1bMB)
+var sJPgr = s(&iJPgr, &mJPgr, nil, kT, &eJPgr)
+var s6Yrk = f("BackupVaultName", &i3cUl, nil, &t122, ks, &e6Yrk)
+var svLHE = f("BackupVaultAccountId", &i3cUl, nil, &t125, ks, &evLHE)
+var sK7hm = s(&iK7hm, &mK7hm, nil, kT, &eK7hm)
+var sLNAc = f("BackupVaultName", &i3cUl, nil, nil, ks, &eLNAc)
+var sv0ju = f("BackupVaultArn", &iv8pW, nil, nil, ks, &ev0ju)
+var sDTTq = f("VaultType", &iqMZA, &mqMZA, nil, ke, &eDTTq)
+var sSCyQ = f("VaultState", &iAbAX, &mAbAX, nil, ke, &eSCyQ)
+var sBSxn = f("EncryptionKeyArn", &iv8pW, nil, nil, ks, &eBSxn)
+var sZtOV = f("CreationDate", &iZrIO, nil, nil, kt, &eZtOV)
+var stfgP = f("CreatorRequestId", &i3cUl, nil, nil, ks, &etfgP)
+var spFTE = f("NumberOfRecoveryPoints", &iUp9P, nil, nil, kl, &epFTE)
+var seuKS = f("Locked", &iQ92R, nil, nil, kz, &eeuKS)
+var s73gc = f("MinRetentionDays", &ihAv0, nil, nil, kl, &e73gc)
+var sl0yz = f("MaxRetentionDays", &ihAv0, nil, nil, kl, &el0yz)
+var sCcRT = f("LockDate", &iZrIO, nil, nil, kt, &eCcRT)
+var s8YDc = f("SourceBackupVaultArn", &iv8pW, nil, nil, ks, &e8YDc)
+var sKK6R = f("MpaApprovalTeamArn", &iv8pW, nil, nil, ks, &eKK6R)
+var sxJeX = f("MpaSessionArn", &iv8pW, nil, nil, ks, &exJeX)
+var snkVg = f("LatestMpaApprovalTeamUpdate", &iGmsc, &mGmsc, nil, kT, &enkVg)
+var sc24F = f("EncryptionKeyType", &ieP2r, &meP2r, nil, ke, &ec24F)
+var sHa0j = f("ApplianceArn", &iv8pW, nil, nil, ks, &eHa0j)
+var sXawV = s(&iXawV, &mXawV, nil, kT, &eXawV)
+var sf59u = f("CopyJobId", &i3cUl, nil, &t122, ks, &ef59u)
+var sMce3 = s(&iMce3, &mMce3, nil, kT, &eMce3)
+var sEaWF = f("CopyJob", &iLcij, &mLcij, nil, kT, &eEaWF)
+var sBd0a = s(&iBd0a, &mBd0a, nil, kT, &eBd0a)
+var s8AHh = f("FrameworkName", &iqWUn, nil, &t122, ks, &e8AHh)
+var sWirJ = s(&iWirJ, &mWirJ, nil, kT, &eWirJ)
+var sTP9X = f("FrameworkName", &iqWUn, nil, nil, ks, &eTP9X)
+var sOi5k = f("FrameworkArn", &iv8pW, nil, nil, ks, &eOi5k)
+var sJ8XK = f("FrameworkDescription", &i9xNi, nil, nil, ks, &eJ8XK)
+var sxP4w = f("FrameworkControls", &iU2C9, &mU2C9, nil, kL, &exP4w)
+var sR1Vj = f("CreationTime", &iZrIO, nil, nil, kt, &eR1Vj)
+var sNLM3 = f("DeploymentStatus", &i3cUl, nil, nil, ks, &eNLM3)
+var sY4ik = f("FrameworkStatus", &i3cUl, nil, nil, ks, &eY4ik)
+var sIccp = f("IdempotencyToken", &i3cUl, nil, nil, ks, &eIccp)
+var sRlww = s(&iRlww, nil, nil, kT, &eRlww)
+var sykyC = s(&iykyC, &mykyC, nil, kT, &eykyC)
+var sRuAZ = f("GlobalSettings", &iJvkO, &mJvkO, nil, kM, &eRuAZ)
+var sb1oR = f("LastUpdateTime", &iZrIO, nil, nil, kt, &eb1oR)
+var sgb68 = s(&igb68, &mgb68, nil, kT, &egb68)
+var sGtub = f("ResourceArn", &iv8pW, nil, &t122, ks, &eGtub)
+var s9Q8U = s(&i9Q8U, &m9Q8U, nil, kT, &e9Q8U)
+var s4KVW = f("ResourceArn", &iv8pW, nil, nil, ks, &e4KVW)
+var s5Iky = f("ResourceType", &igfo9, nil, nil, ks, &e5Iky)
+var szumk = f("LastBackupTime", &iZrIO, nil, nil, kt, &ezumk)
+var ssOQG = f("ResourceName", &i3cUl, nil, nil, ks, &esOQG)
+var scUGf = f("LastBackupVaultArn", &iv8pW, nil, nil, ks, &ecUGf)
+var s9AKg = f("LastRecoveryPointArn", &iv8pW, nil, nil, ks, &e9AKg)
+var s4pot = f("LatestRestoreExecutionTimeMinutes", &ihAv0, nil, nil, kl, &e4pot)
+var stEjG = f("LatestRestoreJobCreationDate", &iZrIO, nil, nil, kt, &etEjG)
+var s1zsC = f("LatestRestoreRecoveryPointCreationDate", &iZrIO, nil, nil, kt, &e1zsC)
+var sI00Y = s(&iI00Y, &mI00Y, nil, kT, &eI00Y)
+var svttJ = f("BackupVaultName", &isRxw, nil, &t122, ks, &evttJ)
+var sRrM4 = f("RecoveryPointArn", &iv8pW, nil, &t122, ks, &eRrM4)
+var sw9n6 = f("BackupVaultAccountId", &iB6R6, nil, &t125, ks, &ew9n6)
+var sFNy9 = s(&iFNy9, &mFNy9, nil, kT, &eFNy9)
+var s7wCy = f("RecoveryPointArn", &iv8pW, nil, nil, ks, &e7wCy)
+var sjXs9 = f("BackupVaultName", &isRxw, nil, nil, ks, &ejXs9)
+var siLQE = f("BackupVaultArn", &iv8pW, nil, nil, ks, &eiLQE)
+var skKJK = f("SourceBackupVaultArn", &iv8pW, nil, nil, ks, &ekKJK)
+var sbUOA = f("ResourceArn", &iv8pW, nil, nil, ks, &ebUOA)
+var siN7U = f("ResourceType", &igfo9, nil, nil, ks, &eiN7U)
+var sc7dV = f("CreatedBy", &i0nWf, &m0nWf, nil, kT, &ec7dV)
+var sFmXm = f("IamRoleArn", &iMBZB, nil, nil, ks, &eFmXm)
+var sAouh = f("Status", &ibIhx, &mbIhx, nil, ke, &eAouh)
+var sxwvQ = f("StatusMessage", &i3cUl, nil, nil, ks, &exwvQ)
+var sXj6d = f("CreationDate", &iZrIO, nil, nil, kt, &eXj6d)
+var sUzXE = f("InitiationDate", &iZrIO, nil, nil, kt, &eUzXE)
+var sNQJY = f("CompletionDate", &iZrIO, nil, nil, kt, &eNQJY)
+var sAFMv = f("BackupSizeInBytes", &ihAv0, nil, nil, kl, &eAFMv)
+var sYUiB = f("CalculatedLifecycle", &i5WZN, &m5WZN, nil, kT, &eYUiB)
+var stjVG = f("Lifecycle", &iksqu, &mksqu, nil, kT, &etjVG)
+var sciY7 = f("EncryptionKeyArn", &iv8pW, nil, nil, ks, &eciY7)
+var sZlq0 = f("IsEncrypted", &i55Js, nil, nil, kz, &eZlq0)
+var s3Qu9 = f("StorageClass", &iYOWC, &mYOWC, nil, ke, &e3Qu9)
+var scJIR = f("LastRestoreTime", &iZrIO, nil, nil, kt, &ecJIR)
+var st8gg = f("ParentRecoveryPointArn", &iv8pW, nil, nil, ks, &et8gg)
+var s5vKG = f("CompositeMemberIdentifier", &i3cUl, nil, nil, ks, &e5vKG)
+var sddsR = f("IsParent", &i55Js, nil, nil, kz, &eddsR)
+var sivJW = f("ResourceName", &i3cUl, nil, nil, ks, &eivJW)
+var skJvO = f("VaultType", &iqMZA, &mqMZA, nil, ke, &ekJvO)
+var suRXF = f("IndexStatus", &i3VvC, &m3VvC, nil, ke, &euRXF)
+var s3ZRS = f("IndexStatusMessage", &i3cUl, nil, nil, ks, &e3ZRS)
+var sUJC4 = f("EncryptionKeyType", &ieP2r, &meP2r, nil, ke, &eUJC4)
+var sLuDP = f("ScanResults", &ivfAl, &mvfAl, nil, kL, &eLuDP)
+var syo7q = s(&iyo7q, nil, nil, kT, &eyo7q)
+var s5wFt = s(&i5wFt, &m5wFt, nil, kT, &e5wFt)
+var sEMST = f("ResourceTypeOptInPreference", &ircz1, &mrcz1, nil, kM, &eEMST)
+var sF0mz = f("ResourceTypeManagementPreference", &iiPsL, &miPsL, nil, kM, &eF0mz)
+var sxzcB = f("ResourceTypeOptInIncremental", &iVgOe, &mVgOe, nil, kM, &exzcB)
+var sYJlC = s(&iYJlC, &mYJlC, nil, kT, &eYJlC)
+var s0Dy4 = f("ReportJobId", &i6JpF, nil, &t122, ks, &e0Dy4)
+var s6RU1 = s(&i6RU1, &m6RU1, nil, kT, &e6RU1)
+var sU9bk = f("ReportJob", &ixzj7, &mxzj7, nil, kT, &eU9bk)
+var sdR3x = s(&idR3x, &mdR3x, nil, kT, &edR3x)
+var sCnFn = f("ReportPlanName", &izZS5, nil, &t122, ks, &eCnFn)
+var slL4t = s(&ilL4t, &mlL4t, nil, kT, &elL4t)
+var sTf2U = f("ReportPlan", &iD8EA, &mD8EA, nil, kT, &eTf2U)
+var saYPg = s(&iaYPg, &maYPg, nil, kT, &eaYPg)
+var saw0V = f("RestoreJobId", &i95ZP, nil, &t122, ks, &eaw0V)
+var s6jS9 = s(&i6jS9, &m6jS9, nil, kT, &e6jS9)
+var sXv1L = f("AccountId", &iB6R6, nil, nil, ks, &eXv1L)
+var sGxCz = f("RestoreJobId", &i3cUl, nil, nil, ks, &eGxCz)
+var sQn8l = f("RecoveryPointArn", &iv8pW, nil, nil, ks, &eQn8l)
+var s0dFc = f("SourceResourceArn", &iv8pW, nil, nil, ks, &e0dFc)
+var s8N2A = f("BackupVaultArn", &iv8pW, nil, nil, ks, &e8N2A)
+var sEk7N = f("CreationDate", &iZrIO, nil, nil, kt, &eEk7N)
+var smmC9 = f("CompletionDate", &iZrIO, nil, nil, kt, &emmC9)
+var sCBaD = f("Status", &i3A4O, &m3A4O, nil, ke, &eCBaD)
+var s5x2a = f("StatusMessage", &i3cUl, nil, nil, ks, &e5x2a)
+var sjVg8 = f("PercentDone", &i3cUl, nil, nil, ks, &ejVg8)
+var sLm9U = f("BackupSizeInBytes", &ihAv0, nil, nil, kl, &eLm9U)
+var sLj30 = f("IamRoleArn", &iMBZB, nil, nil, ks, &eLj30)
+var s5F29 = f("ExpectedCompletionTimeMinutes", &ihAv0, nil, nil, kl, &e5F29)
+var sFE2Y = f("CreatedResourceArn", &iv8pW, nil, nil, ks, &eFE2Y)
+var sTFuG = f("ResourceType", &igfo9, nil, nil, ks, &eTFuG)
+var sBMAO = f("RecoveryPointCreationDate", &iZrIO, nil, nil, kt, &eBMAO)
+var s2Jb7 = f("CreatedBy", &i62hD, &m62hD, nil, kT, &e2Jb7)
+var sDYh0 = f("ValidationStatus", &itbli, &mtbli, nil, ke, &eDYh0)
+var sjOcy = f("ValidationStatusMessage", &i3cUl, nil, nil, ks, &ejOcy)
+var sR6xu = f("DeletionStatus", &iOt75, &mOt75, nil, ke, &eR6xu)
+var sGRqd = f("DeletionStatusMessage", &i3cUl, nil, nil, ks, &eGRqd)
+var sqQM1 = f("IsParent", &i55Js, nil, nil, kz, &eqQM1)
+var s5XLz = f("ParentJobId", &i3cUl, nil, nil, ks, &e5XLz)
+var sCzBj = s(&iCzBj, &mCzBj, nil, kT, &eCzBj)
+var sAIYu = f("ScanJobId", &pString, nil, &t122, ks, &eAIYu)
+var sLjal = s(&iLjal, &mLjal, nil, kT, &eLjal)
+var sOyQW = f("AccountId", &pString, nil, nil, ks, &eOyQW)
+var sevEU = f("BackupVaultArn", &pString, nil, nil, ks, &eevEU)
+var sNJIY = f("BackupVaultName", &pString, nil, nil, ks, &eNJIY)
+var spEYf = f("CompletionDate", &pTimestamp, nil, nil, kt, &epEYf)
+var sfemb = f("ContinuousScanEndTime", &pTimestamp, nil, nil, kt, &efemb)
+var slHUV = f("ContinuousScanStartTime", &pTimestamp, nil, nil, kt, &elHUV)
+var sEh1A = f("CreatedBy", &iVpvv, &mVpvv, nil, kT, &eEh1A)
+var shUUd = f("CreationDate", &pTimestamp, nil, nil, kt, &ehUUd)
+var swnuM = f("IamRoleArn", &pString, nil, nil, ks, &ewnuM)
+var sI0UP = f("MalwareScanner", &iWgqj, &mWgqj, nil, ke, &eI0UP)
+var s9G57 = f("RecoveryPointArn", &pString, nil, nil, ks, &e9G57)
+var sX4Gz = f("ResourceArn", &pString, nil, nil, ks, &eX4Gz)
+var s5xd8 = f("ResourceName", &pString, nil, nil, ks, &e5xd8)
+var svFfd = f("ResourceType", &iIcLV, &mIcLV, nil, ke, &evFfd)
+var sm01m = f("ScanBaseRecoveryPointArn", &pString, nil, nil, ks, &em01m)
+var sReuX = f("ScanId", &pString, nil, nil, ks, &eReuX)
+var sBnf2 = f("ScanJobId", &pString, nil, nil, ks, &eBnf2)
+var sZaDP = f("ScanMode", &ivQbf, &mvQbf, nil, ke, &eZaDP)
+var s7ytt = f("ScanResult", &iuZQz, &muZQz, nil, kT, &e7ytt)
+var sWAaY = f("ScannerRoleArn", &pString, nil, nil, ks, &eWAaY)
+var s820L = f("State", &iIemS, &mIemS, nil, ke, &e820L)
+var sPqlo = f("StatusMessage", &pString, nil, nil, ks, &ePqlo)
+var shnEY = s(&ihnEY, &mhnEY, nil, kT, &ehnEY)
+var sya8n = f("BackupVaultName", &isRxw, nil, &t122, ks, &eya8n)
+var s6iA3 = f("RequesterComment", &iop70, nil, &t119, ks, &e6iA3)
+var seXa5 = s(&ieXa5, &meXa5, nil, kT, &eeXa5)
+var sPiGa = f("BackupVaultName", &isRxw, nil, &t122, ks, &ePiGa)
+var sf3LI = f("RecoveryPointArn", &iv8pW, nil, &t122, ks, &ef3LI)
+var sUufQ = s(&iUufQ, &mUufQ, nil, kT, &eUufQ)
+var sRbzc = f("BackupVaultName", &isRxw, nil, &t122, ks, &eRbzc)
+var sXSPe = f("RecoveryPointArn", &iv8pW, nil, &t122, ks, &eXSPe)
+var sBKaU = s(&iBKaU, &mBKaU, nil, kT, &eBKaU)
+var sc0Np = f("BackupPlanId", &i3cUl, nil, &t122, ks, &ec0Np)
+var sl93u = s(&il93u, &ml93u, nil, kT, &el93u)
+var sYFn2 = f("BackupPlanTemplateJson", &i3cUl, nil, nil, ks, &eYFn2)
+var sJMUW = s(&iJMUW, &mJMUW, nil, kT, &eJMUW)
+var sYwq1 = f("BackupPlanTemplateJson", &i3cUl, nil, nil, ks, &eYwq1)
+var sLfjH = s(&iLfjH, &mLfjH, nil, kT, &eLfjH)
+var sGdxO = f("BackupPlan", &i9n3A, &m9n3A, nil, kT, &eGdxO)
+var sjpch = s(&ijpch, &mjpch, nil, kT, &ejpch)
+var szmJH = f("BackupPlanTemplateId", &i3cUl, nil, &t122, ks, &ezmJH)
+var sUz7p = s(&iUz7p, &mUz7p, nil, kT, &eUz7p)
+var sG9DA = f("BackupPlanDocument", &i9n3A, &m9n3A, nil, kT, &eG9DA)
+var sY21s = s(&iY21s, &mY21s, nil, kT, &eY21s)
+var siGLB = f("BackupPlanId", &i3cUl, nil, &t122, ks, &eiGLB)
+var s1yhk = f("VersionId", &i3cUl, nil, &t126, ks, &e1yhk)
+var sU5LC = f("MaxScheduledRunsPreview", &i8P1L, nil, &t127, ki, &eU5LC)
+var s0auQ = s(&i0auQ, &m0auQ, nil, kT, &e0auQ)
+var sqfH1 = f("BackupPlan", &i9n3A, &m9n3A, nil, kT, &eqfH1)
+var sxmZx = f("BackupPlanId", &i3cUl, nil, nil, ks, &exmZx)
+var sfjXI = f("BackupPlanArn", &iv8pW, nil, nil, ks, &efjXI)
+var sXUQR = f("VersionId", &i3cUl, nil, nil, ks, &eXUQR)
+var sV509 = f("CreatorRequestId", &i3cUl, nil, nil, ks, &eV509)
+var sK6ML = f("CreationDate", &iZrIO, nil, nil, kt, &eK6ML)
+var sTdxw = f("DeletionDate", &iZrIO, nil, nil, kt, &eTdxw)
+var sCebO = f("LastExecutionDate", &iZrIO, nil, nil, kt, &eCebO)
+var sIwlX = f("AdvancedBackupSettings", &iMo4n, &mMo4n, nil, kL, &eIwlX)
+var spdny = f("ScheduledRunsPreview", &iox92, &mox92, nil, kL, &epdny)
+var sap3b = s(&iap3b, &map3b, nil, kT, &eap3b)
+var sZdo5 = f("BackupPlanId", &i3cUl, nil, &t122, ks, &eZdo5)
+var sZgrX = f("SelectionId", &i3cUl, nil, &t122, ks, &eZgrX)
+var svCzk = s(&ivCzk, &mvCzk, nil, kT, &evCzk)
+var sPWGf = f("BackupSelection", &iW3g3, &mW3g3, nil, kT, &ePWGf)
+var sAj6q = f("SelectionId", &i3cUl, nil, nil, ks, &eAj6q)
+var srESg = f("BackupPlanId", &i3cUl, nil, nil, ks, &erESg)
+var sAlcC = f("CreationDate", &iZrIO, nil, nil, kt, &eAlcC)
+var sz1at = f("CreatorRequestId", &i3cUl, nil, nil, ks, &ez1at)
+var swKwu = s(&iwKwu, &mwKwu, nil, kT, &ewKwu)
+var s4yAH = f("BackupVaultName", &isRxw, nil, &t122, ks, &e4yAH)
+var sJJJe = s(&iJJJe, &mJJJe, nil, kT, &eJJJe)
+var sndd1 = f("BackupVaultName", &isRxw, nil, nil, ks, &endd1)
+var slvay = f("BackupVaultArn", &iv8pW, nil, nil, ks, &elvay)
+var sttA4 = f("Policy", &ibKMl, nil, nil, ks, &ettA4)
+var s95QF = s(&i95QF, &m95QF, nil, kT, &e95QF)
+var sqMKj = f("BackupVaultName", &isRxw, nil, &t122, ks, &eqMKj)
+var sPwfR = s(&iPwfR, &mPwfR, nil, kT, &ePwfR)
+var saBAv = f("BackupVaultName", &isRxw, nil, nil, ks, &eaBAv)
+var sfLbR = f("BackupVaultArn", &iv8pW, nil, nil, ks, &efLbR)
+var sEyAK = f("SNSTopicArn", &iv8pW, nil, nil, ks, &eEyAK)
+var s8XiU = f("BackupVaultEvents", &i837u, &m837u, nil, kL, &e8XiU)
+var sKFdb = f("ReportsInS3", &ilDoq, &mlDoq, nil, kT, &eKFdb)
+var soKCz = s(&ioKCz, &moKCz, nil, kT, &eoKCz)
+var s8MfC = f("LegalHoldId", &i3cUl, nil, &t122, ks, &e8MfC)
+var sHDas = s(&iHDas, &mHDas, nil, kT, &eHDas)
+var s0q9g = f("Title", &i3cUl, nil, nil, ks, &e0q9g)
+var saPq8 = f("Status", &ixUzo, &mxUzo, nil, ke, &eaPq8)
+var s3mSj = f("Description", &i3cUl, nil, nil, ks, &e3mSj)
+var sW48J = f("CancelDescription", &i3cUl, nil, nil, ks, &eW48J)
+var sFOAo = f("LegalHoldId", &i3cUl, nil, nil, ks, &eFOAo)
+var sd85E = f("LegalHoldArn", &iv8pW, nil, nil, ks, &ed85E)
+var st5WG = f("CreationDate", &iZrIO, nil, nil, kt, &et5WG)
+var s5IqW = f("CancellationDate", &iZrIO, nil, nil, kt, &e5IqW)
+var sJWKY = f("RetainRecordUntil", &iZrIO, nil, nil, kt, &eJWKY)
+var sDEh1 = f("RecoveryPointSelection", &ivTWF, &mvTWF, nil, kT, &eDEh1)
+var sil9r = s(&iil9r, &mil9r, nil, kT, &eil9r)
+var sHVEv = f("RecoveryPointArn", &pString, nil, &t128, ks, &eHVEv)
+var sL63z = f("BackupVaultName", &pString, nil, &t129, ks, &eL63z)
+var shKsQ = f("ScanEndTime", &pTimestamp, nil, &t130, kt, &ehKsQ)
+var sYDR6 = f("MalwareScanner", &iWgqj, &mWgqj, &t131, ke, &eYDR6)
+var si48B = s(&ii48B, &mi48B, nil, kT, &ei48B)
+var sDG5G = f("ScanEndTime", &pTimestamp, nil, nil, kt, &eDG5G)
+var sn1cO = f("ScanResult", &iuZQz, &muZQz, nil, kT, &en1cO)
+var seBQK = f("LastScanJobTime", &pTimestamp, nil, nil, kt, &eeBQK)
+var sDkGW = f("ScanId", &pString, nil, nil, ks, &eDkGW)
+var sCy2j = f("ScanMode", &ivQbf, &mvQbf, nil, ke, &eCy2j)
+var sDRUR = s(&iDRUR, &mDRUR, nil, kT, &eDRUR)
+var sEQdz = f("BackupVaultName", &isRxw, nil, &t122, ks, &eEQdz)
+var sB8wm = f("RecoveryPointArn", &iv8pW, nil, &t122, ks, &eB8wm)
+var s4Vdh = s(&i4Vdh, &m4Vdh, nil, kT, &e4Vdh)
+var sPxww = f("RecoveryPointArn", &iv8pW, nil, nil, ks, &ePxww)
+var s37J4 = f("BackupVaultArn", &iv8pW, nil, nil, ks, &e37J4)
+var sFYBz = f("SourceResourceArn", &iv8pW, nil, nil, ks, &eFYBz)
+var sSeLn = f("IndexCreationDate", &iZrIO, nil, nil, kt, &eSeLn)
+var siaZe = f("IndexDeletionDate", &iZrIO, nil, nil, kt, &eiaZe)
+var sbWGV = f("IndexCompletionDate", &iZrIO, nil, nil, kt, &ebWGV)
+var sM9oP = f("IndexStatus", &i3VvC, &m3VvC, nil, ke, &eM9oP)
+var sSJxJ = f("IndexStatusMessage", &i3cUl, nil, nil, ks, &eSJxJ)
+var sgmrp = f("TotalItemsIndexed", &ihAv0, nil, nil, kl, &egmrp)
+var sc2po = s(&ic2po, &mc2po, nil, kT, &ec2po)
+var sl3Bw = f("BackupVaultName", &isRxw, nil, &t122, ks, &el3Bw)
+var scu2d = f("RecoveryPointArn", &iv8pW, nil, &t122, ks, &ecu2d)
+var sKEDN = f("BackupVaultAccountId", &iB6R6, nil, &t125, ks, &eKEDN)
+var s51b8 = s(&i51b8, &m51b8, nil, kT, &e51b8)
+var shWY9 = f("BackupVaultArn", &iv8pW, nil, nil, ks, &ehWY9)
+var scCEV = f("RecoveryPointArn", &iv8pW, nil, nil, ks, &ecCEV)
+var sNiwS = f("RestoreMetadata", &iAobr, &mAobr, &t119, kM, &eNiwS)
+var sXYuG = f("ResourceType", &igfo9, nil, nil, ks, &eXYuG)
+var ss3Az = s(&is3Az, &ms3Az, nil, kT, &es3Az)
+var sURrN = f("RestoreJobId", &i95ZP, nil, &t122, ks, &eURrN)
+var sq3TF = s(&iq3TF, &mq3TF, nil, kT, &eq3TF)
+var sTxM8 = f("RestoreJobId", &i95ZP, nil, nil, ks, &eTxM8)
+var sFl3u = f("Metadata", &iAobr, &mAobr, &t119, kM, &eFl3u)
+var saXe5 = s(&iaXe5, &maXe5, nil, kT, &eaXe5)
+var sN6QO = f("BackupVaultAccountId", &pString, nil, &t132, ks, &eN6QO)
+var sej1u = f("BackupVaultName", &pString, nil, &t129, ks, &eej1u)
+var s96zS = f("RecoveryPointArn", &pString, nil, &t128, ks, &e96zS)
+var s0oYz = s(&i0oYz, &m0oYz, nil, kT, &e0oYz)
+var sJsDw = f("InferredMetadata", &imrbc, &mmrbc, nil, kM, &eJsDw)
+var sekBM = s(&iekBM, &mekBM, nil, kT, &eekBM)
+var sFC5V = f("RestoreTestingPlanName", &pString, nil, &t122, ks, &eFC5V)
+var syCv5 = s(&iyCv5, &myCv5, nil, kT, &eyCv5)
+var sy1yY = f("RestoreTestingPlan", &iAUiT, &mAUiT, nil, kT, &ey1yY)
+var sTmUa = s(&iTmUa, &mTmUa, nil, kT, &eTmUa)
+var sKK67 = f("RestoreTestingPlanName", &pString, nil, &t122, ks, &eKK67)
+var shWV4 = f("RestoreTestingSelectionName", &pString, nil, &t122, ks, &ehWV4)
+var sGL9G = s(&iGL9G, &mGL9G, nil, kT, &eGL9G)
+var suW4U = f("RestoreTestingSelection", &inLiO, &mnLiO, nil, kT, &euW4U)
+var stAvB = s(&itAvB, &mtAvB, nil, kT, &etAvB)
+var s6WGm = f("ResourceTypes", &iI62q, &mI62q, nil, kL, &e6WGm)
+var seyRd = s(&ieyRd, &meyRd, nil, kT, &eeyRd)
+var sDuKL = f("TieringConfigurationName", &i1Jx6, nil, &t122, ks, &eDuKL)
+var sLIn9 = s(&iLIn9, &mLIn9, nil, kT, &eLIn9)
+var s16Do = f("TieringConfiguration", &iVQS1, &mVQS1, nil, kT, &e16Do)
+var svI9u = s(&ivI9u, &mvI9u, nil, kT, &evI9u)
+var sTDYz = f("MaxResults", &iB8th, nil, &t133, ki, &eTDYz)
+var sfVEp = f("NextToken", &pString, nil, &t134, ks, &efVEp)
+var shvyU = f("RecoveryPointArn", &il2I7, nil, &t122, ks, &ehvyU)
+var sVQSi = s(&iVQSi, &mVQSi, nil, kT, &eVQSi)
+var svle0 = f("BackupAccessPoints", &iqkhu, &mqkhu, nil, kL, &evle0)
+var sTiyB = f("NextToken", &pString, nil, nil, ks, &eTiyB)
+var sVjaN = s(&iVjaN, &mVjaN, nil, kT, &eVjaN)
+var spvkp = f("MaxResults", &iwpdh, nil, &t133, ki, &epvkp)
+var sa6XX = f("NextToken", &pString, nil, &t134, ks, &ea6XX)
+var scbk4 = f("ResourceArn", &iL3Ec, nil, &t122, ks, &ecbk4)
+var sA8xq = s(&iA8xq, &mA8xq, nil, kT, &eA8xq)
+var s2ALl = f("BackupAccessPoints", &iqkhu, &mqkhu, nil, kL, &e2ALl)
+var sDGTr = f("NextToken", &pString, nil, nil, ks, &eDGTr)
+var svCMC = s(&ivCMC, &mvCMC, nil, kT, &evCMC)
+var syhRD = f("MaxResults", &i7haU, nil, &t133, ki, &eyhRD)
+var sWmZB = f("NextToken", &pString, nil, &t134, ks, &eWmZB)
+var s0LId = s(&i0LId, &m0LId, nil, kT, &e0LId)
+var sBdE1 = f("BackupAccessPoints", &iqkhu, &mqkhu, nil, kL, &eBdE1)
+var sLQ65 = f("NextToken", &pString, nil, nil, ks, &eLQ65)
+var sbxSv = s(&ibxSv, &mbxSv, nil, kT, &ebxSv)
+var szYvW = f("NextToken", &i3cUl, nil, &t135, ks, &ezYvW)
+var sNxbu = f("MaxResults", &iXYwW, nil, &t136, ki, &eNxbu)
+var sySRb = f("ByResourceArn", &iv8pW, nil, &t137, ks, &eySRb)
+var sGlpz = f("ByState", &id4Ae, &md4Ae, &t138, ke, &eGlpz)
+var siYMD = f("ByBackupVaultName", &isRxw, nil, &t139, ks, &eiYMD)
+var sm21b = f("ByCreatedBefore", &iZrIO, nil, &t140, kt, &em21b)
+var sl32a = f("ByCreatedAfter", &iZrIO, nil, &t141, kt, &el32a)
+var sWvMG = f("ByResourceType", &igfo9, nil, &t142, ks, &eWvMG)
+var susMa = f("ByAccountId", &iB6R6, nil, &t143, ks, &eusMa)
+var sxwQB = f("ByCompleteAfter", &iZrIO, nil, &t144, kt, &exwQB)
+var sp4dO = f("ByCompleteBefore", &iZrIO, nil, &t145, kt, &ep4dO)
+var sTN6b = f("ByParentJobId", &i3cUl, nil, &t146, ks, &eTN6b)
+var sqG9w = f("ByMessageCategory", &i3cUl, nil, &t147, ks, &eqG9w)
+var srLby = s(&irLby, &mrLby, nil, kT, &erLby)
+var stqxs = f("BackupJobs", &icOdO, &mcOdO, nil, kL, &etqxs)
+var sfq0L = f("NextToken", &i3cUl, nil, nil, ks, &efq0L)
+var sygJO = s(&iygJO, &mygJO, nil, kT, &eygJO)
+var sQy17 = f("AccountId", &iB6R6, nil, &t148, ks, &eQy17)
+var slP52 = f("State", &ixVL7, &mxVL7, &t149, ke, &elP52)
+var slnyH = f("ResourceType", &igfo9, nil, &t150, ks, &elnyH)
+var s27Jw = f("MessageCategory", &iRgdr, nil, &t151, ks, &e27Jw)
+var sxxYu = f("AggregationPeriod", &iJr30, &mJr30, &t152, ke, &exxYu)
+var sePYZ = f("MaxResults", &iXYwW, nil, &t133, ki, &eePYZ)
+var suBgU = f("NextToken", &i3cUl, nil, &t134, ks, &euBgU)
+var sDwK8 = s(&iDwK8, &mDwK8, nil, kT, &eDwK8)
+var sb4Bl = f("BackupJobSummaries", &iV6Ho, &mV6Ho, nil, kL, &eb4Bl)
+var siGNT = f("AggregationPeriod", &i3cUl, nil, nil, ks, &eiGNT)
+var s7VUE = f("NextToken", &i3cUl, nil, nil, ks, &e7VUE)
+var s9QEK = s(&i9QEK, &m9QEK, nil, kT, &e9QEK)
+var sU6su = f("NextToken", &i3cUl, nil, &t135, ks, &eU6su)
+var sg2hh = f("MaxResults", &iXYwW, nil, &t136, ki, &eg2hh)
+var s4nEY = f("IncludeDeleted", &iQ92R, nil, &t153, kz, &e4nEY)
+var sUzK2 = s(&iUzK2, &mUzK2, nil, kT, &eUzK2)
+var sO8L9 = f("NextToken", &i3cUl, nil, nil, ks, &eO8L9)
+var szaWz = f("BackupPlansList", &ivcbN, &mvcbN, nil, kL, &ezaWz)
+var sdnjM = s(&idnjM, &mdnjM, nil, kT, &ednjM)
+var s2QYR = f("NextToken", &i3cUl, nil, &t135, ks, &e2QYR)
+var smuRK = f("MaxResults", &iXYwW, nil, &t136, ki, &emuRK)
+var sAT4s = s(&iAT4s, &mAT4s, nil, kT, &eAT4s)
+var scSqC = f("NextToken", &i3cUl, nil, nil, ks, &ecSqC)
+var shBti = f("BackupPlanTemplatesList", &iURsV, &mURsV, nil, kL, &ehBti)
+var sGHhW = s(&iGHhW, &mGHhW, nil, kT, &eGHhW)
+var sDFZc = f("BackupPlanId", &i3cUl, nil, &t122, ks, &eDFZc)
+var sG9hY = f("NextToken", &i3cUl, nil, &t135, ks, &eG9hY)
+var seApQ = f("MaxResults", &iXYwW, nil, &t136, ki, &eeApQ)
+var s3Vru = s(&i3Vru, &m3Vru, nil, kT, &e3Vru)
+var sL4vr = f("NextToken", &i3cUl, nil, nil, ks, &eL4vr)
+var sUSBs = f("BackupPlanVersionsList", &iscnF, &mscnF, nil, kL, &eUSBs)
+var sa8It = s(&ia8It, &ma8It, nil, kT, &ea8It)
+var sbQcC = f("BackupPlanId", &i3cUl, nil, &t122, ks, &ebQcC)
+var s72fE = f("NextToken", &i3cUl, nil, &t135, ks, &e72fE)
+var s6uXd = f("MaxResults", &iXYwW, nil, &t136, ki, &e6uXd)
+var sGXSk = s(&iGXSk, &mGXSk, nil, kT, &eGXSk)
+var soJFp = f("NextToken", &i3cUl, nil, nil, ks, &eoJFp)
+var saO6t = f("BackupSelectionsList", &i57AA, &m57AA, nil, kL, &eaO6t)
+var s9bgy = s(&i9bgy, &m9bgy, nil, kT, &e9bgy)
+var sTRNy = f("ByVaultType", &iqMZA, &mqMZA, &t154, ke, &eTRNy)
+var sDB50 = f("ByShared", &i55Js, nil, &t155, kz, &eDB50)
+var szDVZ = f("NextToken", &i3cUl, nil, &t135, ks, &ezDVZ)
+var sm4Ax = f("MaxResults", &iXYwW, nil, &t136, ki, &em4Ax)
+var sfNry = s(&ifNry, &mfNry, nil, kT, &efNry)
+var szj7s = f("BackupVaultList", &iGrGn, &mGrGn, nil, kL, &ezj7s)
+var sDfdL = f("NextToken", &i3cUl, nil, nil, ks, &eDfdL)
+var sXXuy = s(&iXXuy, &mXXuy, nil, kT, &eXXuy)
+var sB6pC = f("NextToken", &i3cUl, nil, &t135, ks, &eB6pC)
+var sMqm8 = f("MaxResults", &iXYwW, nil, &t136, ki, &eMqm8)
+var sco62 = f("ByResourceArn", &iv8pW, nil, &t137, ks, &eco62)
+var s8aZB = f("ByState", &i7D95, &m7D95, &t138, ke, &e8aZB)
+var sh46G = f("ByCreatedBefore", &iZrIO, nil, &t140, kt, &eh46G)
+var sueVa = f("ByCreatedAfter", &iZrIO, nil, &t141, kt, &eueVa)
+var s6K8U = f("ByResourceType", &igfo9, nil, &t142, ks, &e6K8U)
+var sNHkp = f("ByDestinationVaultArn", &i3cUl, nil, &t156, ks, &eNHkp)
+var sA86A = f("ByAccountId", &iB6R6, nil, &t143, ks, &eA86A)
+var s25ob = f("ByCompleteBefore", &iZrIO, nil, &t145, kt, &e25ob)
+var sgdL8 = f("ByCompleteAfter", &iZrIO, nil, &t144, kt, &egdL8)
+var sq7Ef = f("ByParentJobId", &i3cUl, nil, &t146, ks, &eq7Ef)
+var s27ZC = f("ByMessageCategory", &i3cUl, nil, &t147, ks, &e27ZC)
+var s3YLf = f("BySourceRecoveryPointArn", &i3cUl, nil, &t157, ks, &e3YLf)
+var s5PpU = s(&i5PpU, &m5PpU, nil, kT, &e5PpU)
+var sPTD1 = f("CopyJobs", &imcie, &mmcie, nil, kL, &ePTD1)
+var sKfrN = f("NextToken", &i3cUl, nil, nil, ks, &eKfrN)
+var sudTV = s(&iudTV, &mudTV, nil, kT, &eudTV)
+var srkYw = f("AccountId", &iB6R6, nil, &t148, ks, &erkYw)
+var stTO2 = f("State", &icrz6, &mcrz6, &t149, ke, &etTO2)
+var sxVhE = f("ResourceType", &igfo9, nil, &t150, ks, &exVhE)
+var sWnmd = f("MessageCategory", &iRgdr, nil, &t151, ks, &eWnmd)
+var sjGuH = f("AggregationPeriod", &iJr30, &mJr30, &t152, ke, &ejGuH)
+var sy89r = f("MaxResults", &iXYwW, nil, &t133, ki, &ey89r)
+var sEeNX = f("NextToken", &i3cUl, nil, &t134, ks, &eEeNX)
+var slm3g = s(&ilm3g, &mlm3g, nil, kT, &elm3g)
+var sQSrr = f("CopyJobSummaries", &iEJqn, &mEJqn, nil, kL, &eQSrr)
+var sPK0r = f("AggregationPeriod", &i3cUl, nil, nil, ks, &ePK0r)
+var s139z = f("NextToken", &i3cUl, nil, nil, ks, &e139z)
+var slDoI = s(&ilDoI, &mlDoI, nil, kT, &elDoI)
+var sMCfy = f("MaxResults", &i1kWs, nil, &t133, ki, &eMCfy)
+var sj7Kg = f("NextToken", &i3cUl, nil, &t134, ks, &ej7Kg)
+var sMYkq = s(&iMYkq, &mMYkq, nil, kT, &eMYkq)
+var s4AP3 = f("Frameworks", &ilFVY, &mlFVY, nil, kL, &e4AP3)
+var subSn = f("NextToken", &i3cUl, nil, nil, ks, &eubSn)
+var sh4oC = s(&ih4oC, &mh4oC, nil, kT, &eh4oC)
+var sOoLN = f("NextToken", &i3cUl, nil, &t135, ks, &eOoLN)
+var slaPJ = f("MaxResults", &iXYwW, nil, &t136, ki, &elaPJ)
+var sIG9v = f("SourceResourceArn", &iv8pW, nil, &t158, ks, &eIG9v)
+var scCpY = f("CreatedBefore", &iZrIO, nil, &t140, kt, &ecCpY)
+var sALvn = f("CreatedAfter", &iZrIO, nil, &t141, kt, &eALvn)
+var s6M2M = f("ResourceType", &igfo9, nil, &t142, ks, &e6M2M)
+var s8Yb2 = f("IndexStatus", &i3VvC, &m3VvC, &t159, ke, &e8Yb2)
+var sVf9G = s(&iVf9G, &mVf9G, nil, kT, &eVf9G)
+var sJFW1 = f("IndexedRecoveryPoints", &iJogP, &mJogP, nil, kL, &eJFW1)
+var sKPRw = f("NextToken", &i3cUl, nil, nil, ks, &eKPRw)
+var sHAuS = s(&iHAuS, &mHAuS, nil, kT, &eHAuS)
+var szRIg = f("NextToken", &i3cUl, nil, &t135, ks, &ezRIg)
+var s9uz1 = f("MaxResults", &iXYwW, nil, &t136, ki, &e9uz1)
+var sXYzg = s(&iXYzg, &mXYzg, nil, kT, &eXYzg)
+var ssYNe = f("NextToken", &i3cUl, nil, nil, ks, &esYNe)
+var sfQOr = f("LegalHolds", &irdiL, &mrdiL, nil, kL, &efQOr)
+var sg1Go = s(&ig1Go, &mg1Go, nil, kT, &eg1Go)
+var sFoZg = f("BackupVaultName", &isRxw, nil, &t122, ks, &eFoZg)
+var sBMMx = f("BackupVaultAccountId", &iB6R6, nil, &t125, ks, &eBMMx)
+var sukdk = f("NextToken", &i3cUl, nil, &t135, ks, &eukdk)
+var swYBn = f("MaxResults", &iXYwW, nil, &t136, ki, &ewYBn)
+var s8lNv = s(&i8lNv, &m8lNv, nil, kT, &e8lNv)
+var sFJwm = f("Results", &i3B5P, &m3B5P, nil, kL, &eFJwm)
+var sSPrU = f("NextToken", &i3cUl, nil, nil, ks, &eSPrU)
+var sn8CZ = s(&in8CZ, &mn8CZ, nil, kT, &en8CZ)
+var sSO2r = f("NextToken", &i3cUl, nil, &t135, ks, &eSO2r)
+var sjvIU = f("MaxResults", &iXYwW, nil, &t136, ki, &ejvIU)
+var sBhRV = s(&iBhRV, &mBhRV, nil, kT, &eBhRV)
+var sCbXI = f("Results", &i3B5P, &m3B5P, nil, kL, &eCbXI)
+var sYIuj = f("NextToken", &i3cUl, nil, nil, ks, &eYIuj)
+var s25tR = s(&i25tR, &m25tR, nil, kT, &e25tR)
+var shnZ6 = f("BackupVaultName", &isRxw, nil, &t122, ks, &ehnZ6)
+var sgsDT = f("BackupVaultAccountId", &iB6R6, nil, &t125, ks, &egsDT)
+var sbzUC = f("NextToken", &i3cUl, nil, &t135, ks, &ebzUC)
+var sUEh9 = f("MaxResults", &iXYwW, nil, &t136, ki, &eUEh9)
+var sN7V0 = f("ByResourceArn", &iv8pW, nil, &t137, ks, &eN7V0)
+var s7Fps = f("ByResourceType", &igfo9, nil, &t142, ks, &e7Fps)
+var sZ6W3 = f("ByBackupPlanId", &i3cUl, nil, &t160, ks, &eZ6W3)
+var sIOQD = f("ByCreatedBefore", &iZrIO, nil, &t140, kt, &eIOQD)
+var spAgZ = f("ByCreatedAfter", &iZrIO, nil, &t141, kt, &epAgZ)
+var sPCVp = f("ByParentRecoveryPointArn", &iv8pW, nil, &t161, ks, &ePCVp)
+var sDlYF = s(&iDlYF, &mDlYF, nil, kT, &eDlYF)
+var sWxcw = f("NextToken", &i3cUl, nil, nil, ks, &eWxcw)
+var sRyu9 = f("RecoveryPoints", &isjzj, &msjzj, nil, kL, &eRyu9)
+var sRlzB = s(&iRlzB, &mRlzB, nil, kT, &eRlzB)
+var s46N2 = f("LegalHoldId", &i3cUl, nil, &t122, ks, &e46N2)
+var sf2Mq = f("NextToken", &i3cUl, nil, &t135, ks, &ef2Mq)
+var sLAKK = f("MaxResults", &iXYwW, nil, &t136, ki, &eLAKK)
+var sna1L = s(&ina1L, &mna1L, nil, kT, &ena1L)
+var seEAM = f("RecoveryPoints", &iM0GW, &mM0GW, nil, kL, &eeEAM)
+var s3xVm = f("NextToken", &i3cUl, nil, nil, ks, &e3xVm)
+var s8F1G = s(&i8F1G, &m8F1G, nil, kT, &e8F1G)
+var swo8v = f("ResourceArn", &iv8pW, nil, &t122, ks, &ewo8v)
+var sL9aW = f("NextToken", &i3cUl, nil, &t135, ks, &eL9aW)
+var sE7ZE = f("MaxResults", &iXYwW, nil, &t136, ki, &eE7ZE)
+var s7vKp = f("ManagedByAWSBackupOnly", &i55Js, nil, &t162, kz, &e7vKp)
+var ss8Tr = s(&is8Tr, &ms8Tr, nil, kT, &es8Tr)
+var sCrTW = f("NextToken", &i3cUl, nil, nil, ks, &eCrTW)
+var sRMEr = f("RecoveryPoints", &ilfLM, &mlfLM, nil, kL, &eRMEr)
+var sjAVl = s(&ijAVl, &mjAVl, nil, kT, &ejAVl)
+var szRG2 = f("ByReportPlanName", &izZS5, nil, &t163, ks, &ezRG2)
+var s0Qsr = f("ByCreationBefore", &iZrIO, nil, &t164, kt, &e0Qsr)
+var sjWW4 = f("ByCreationAfter", &iZrIO, nil, &t165, kt, &ejWW4)
+var sbeNx = f("ByStatus", &i3cUl, nil, &t166, ks, &ebeNx)
+var s4teO = f("MaxResults", &iXYwW, nil, &t133, ki, &e4teO)
+var sReP9 = f("NextToken", &i3cUl, nil, &t134, ks, &eReP9)
+var sNBTQ = s(&iNBTQ, &mNBTQ, nil, kT, &eNBTQ)
+var sg729 = f("ReportJobs", &iAO9M, &mAO9M, nil, kL, &eg729)
+var sHeJQ = f("NextToken", &i3cUl, nil, nil, ks, &eHeJQ)
+var sPbNb = s(&iPbNb, &mPbNb, nil, kT, &ePbNb)
+var sGWvR = f("MaxResults", &iXYwW, nil, &t133, ki, &eGWvR)
+var shaAY = f("NextToken", &i3cUl, nil, &t134, ks, &ehaAY)
+var sripd = s(&iripd, &mripd, nil, kT, &eripd)
+var smjcl = f("ReportPlans", &iV6qo, &mV6qo, nil, kL, &emjcl)
+var sqsdR = f("NextToken", &i3cUl, nil, nil, ks, &eqsdR)
+var sIiDF = s(&iIiDF, &mIiDF, nil, kT, &eIiDF)
+var sMa27 = f("BackupVaultName", &isRxw, nil, &t122, ks, &eMa27)
+var saiyN = f("NextToken", &i3cUl, nil, &t135, ks, &eaiyN)
+var sukyF = f("MaxResults", &iXYwW, nil, &t136, ki, &eukyF)
+var sie5V = s(&iie5V, &mie5V, nil, kT, &eie5V)
+var sHk6R = f("NextToken", &i3cUl, nil, nil, ks, &eHk6R)
+var sAeon = f("RestoreAccessBackupVaults", &ia0ju, &ma0ju, nil, kL, &eAeon)
+var srLJa = s(&irLJa, &mrLJa, nil, kT, &erLJa)
+var sZ7jw = f("ResourceArn", &iv8pW, nil, &t122, ks, &eZ7jw)
+var sNgnp = f("ByStatus", &i3A4O, &m3A4O, &t167, ke, &eNgnp)
+var sqzV3 = f("ByRecoveryPointCreationDateAfter", &iZrIO, nil, &t168, kt, &eqzV3)
+var sxxsH = f("ByRecoveryPointCreationDateBefore", &iZrIO, nil, &t169, kt, &exxsH)
+var sroDd = f("NextToken", &i3cUl, nil, &t135, ks, &eroDd)
+var sNPEy = f("MaxResults", &iXYwW, nil, &t136, ki, &eNPEy)
+var srXy2 = s(&irXy2, &mrXy2, nil, kT, &erXy2)
+var s0i1H = f("RestoreJobs", &iTOxd, &mTOxd, nil, kL, &e0i1H)
+var si7gI = f("NextToken", &i3cUl, nil, nil, ks, &ei7gI)
+var sXMmD = s(&iXMmD, &mXMmD, nil, kT, &eXMmD)
+var swd49 = f("NextToken", &i3cUl, nil, &t135, ks, &ewd49)
+var sTlFg = f("MaxResults", &iXYwW, nil, &t136, ki, &eTlFg)
+var sYU11 = f("ByAccountId", &iB6R6, nil, &t143, ks, &eYU11)
+var sN6IO = f("ByResourceType", &igfo9, nil, &t142, ks, &eN6IO)
+var s8dEd = f("ByCreatedBefore", &iZrIO, nil, &t140, kt, &e8dEd)
+var sPiix = f("ByCreatedAfter", &iZrIO, nil, &t141, kt, &ePiix)
+var sByUD = f("ByStatus", &i3A4O, &m3A4O, &t167, ke, &eByUD)
+var sT1xH = f("ByCompleteBefore", &iZrIO, nil, &t145, kt, &eT1xH)
+var s7LKk = f("ByCompleteAfter", &iZrIO, nil, &t144, kt, &e7LKk)
+var sCHH5 = f("ByRestoreTestingPlanArn", &iv8pW, nil, &t170, ks, &eCHH5)
+var spmT2 = f("ByParentJobId", &i3cUl, nil, &t146, ks, &epmT2)
+var saQDA = s(&iaQDA, &maQDA, nil, kT, &eaQDA)
+var sZ7wf = f("RestoreJobs", &iTOxd, &mTOxd, nil, kL, &eZ7wf)
+var sTbxx = f("NextToken", &i3cUl, nil, nil, ks, &eTbxx)
+var scnpy = s(&icnpy, &mcnpy, nil, kT, &ecnpy)
+var sICyF = f("AccountId", &iB6R6, nil, &t148, ks, &eICyF)
+var sCGb6 = f("State", &iZxIy, &mZxIy, &t149, ke, &eCGb6)
+var s2ohs = f("ResourceType", &igfo9, nil, &t150, ks, &e2ohs)
+var scBLM = f("AggregationPeriod", &iJr30, &mJr30, &t152, ke, &ecBLM)
+var sLVPH = f("MaxResults", &iXYwW, nil, &t133, ki, &eLVPH)
+var sWc5r = f("NextToken", &i3cUl, nil, &t134, ks, &eWc5r)
+var s4Cfs = s(&i4Cfs, &m4Cfs, nil, kT, &e4Cfs)
+var spX8L = f("RestoreJobSummaries", &ixA54, &mxA54, nil, kL, &epX8L)
+var sUZKN = f("AggregationPeriod", &i3cUl, nil, nil, ks, &eUZKN)
+var snA4b = f("NextToken", &i3cUl, nil, nil, ks, &enA4b)
+var sTSqw = s(&iTSqw, &mTSqw, nil, kT, &eTSqw)
+var spnqv = f("MaxResults", &iMzEI, nil, &t133, ki, &epnqv)
+var s4pnn = f("NextToken", &pString, nil, &t134, ks, &e4pnn)
+var sJmQU = s(&iJmQU, &mJmQU, nil, kT, &eJmQU)
+var sQhV3 = f("NextToken", &pString, nil, nil, ks, &eQhV3)
+var sgyHh = f("RestoreTestingPlans", &i3fI7, &m3fI7, nil, kL, &egyHh)
+var sMFfB = s(&iMFfB, &mMFfB, nil, kT, &eMFfB)
+var sni0m = f("MaxResults", &iZoMT, nil, &t133, ki, &eni0m)
+var sHLHE = f("NextToken", &pString, nil, &t134, ks, &eHLHE)
+var sHPA0 = f("RestoreTestingPlanName", &pString, nil, &t122, ks, &eHPA0)
+var swikp = s(&iwikp, &mwikp, nil, kT, &ewikp)
+var sUQu1 = f("NextToken", &pString, nil, nil, ks, &eUQu1)
+var sOLZX = f("RestoreTestingSelections", &iSl4D, &mSl4D, nil, kL, &eOLZX)
+var sXLqM = s(&iXLqM, &mXLqM, nil, kT, &eXLqM)
+var sCuZa = f("ByAccountId", &pString, nil, &t171, ks, &eCuZa)
+var skLpE = f("ByBackupVaultName", &pString, nil, &t172, ks, &ekLpE)
+var sZaqE = f("ByCompleteAfter", &pTimestamp, nil, &t173, kt, &eZaqE)
+var sNw5Y = f("ByCompleteBefore", &pTimestamp, nil, &t174, kt, &eNw5Y)
+var sO9Bs = f("ByMalwareScanner", &iWgqj, &mWgqj, &t175, ke, &eO9Bs)
+var sksz5 = f("ByRecoveryPointArn", &pString, nil, &t176, ks, &eksz5)
+var sXWO7 = f("ByResourceArn", &pString, nil, &t177, ks, &eXWO7)
+var sLyru = f("ByResourceType", &iIcLV, &mIcLV, &t178, ke, &eLyru)
+var sDKzN = f("ByScanResultStatus", &iOjiv, &mOjiv, &t179, ke, &eDKzN)
+var sYVvs = f("ByState", &iIemS, &mIemS, &t180, ke, &eYVvs)
+var s8Lt5 = f("MaxResults", &iMztD, nil, &t133, ki, &e8Lt5)
+var socm4 = f("NextToken", &pString, nil, &t134, ks, &eocm4)
+var sCvly = s(&iCvly, &mCvly, nil, kT, &eCvly)
+var sp3yg = f("NextToken", &pString, nil, nil, ks, &ep3yg)
+var sygYr = f("ScanJobs", &i6kns, &m6kns, nil, kL, &eygYr)
+var swDuw = s(&iwDuw, &mwDuw, nil, kT, &ewDuw)
+var syPZQ = f("AccountId", &iB6R6, nil, &t148, ks, &eyPZQ)
+var sMrNF = f("ResourceType", &igfo9, nil, &t150, ks, &eMrNF)
+var sDAeE = f("MalwareScanner", &iWgqj, &mWgqj, &t131, ke, &eDAeE)
+var sHA6v = f("ScanResultStatus", &iOjiv, &mOjiv, &t181, ke, &eHA6v)
+var sLuAg = f("State", &icU39, &mcU39, &t149, ke, &eLuAg)
+var sUVH4 = f("AggregationPeriod", &iJr30, &mJr30, &t152, ke, &eUVH4)
+var slIDf = f("MaxResults", &iXYwW, nil, &t133, ki, &elIDf)
+var s7Y4x = f("NextToken", &i3cUl, nil, &t134, ks, &e7Y4x)
+var slIcL = s(&ilIcL, &mlIcL, nil, kT, &elIcL)
+var sdgcI = f("ScanJobSummaries", &iJTir, &mJTir, nil, kL, &edgcI)
+var sQIX7 = f("AggregationPeriod", &i3cUl, nil, nil, ks, &eQIX7)
+var s1uZB = f("NextToken", &i3cUl, nil, nil, ks, &e1uZB)
+var sTe7C = s(&iTe7C, &mTe7C, nil, kT, &eTe7C)
+var sVj6S = f("ResourceArn", &iv8pW, nil, &t122, ks, &eVj6S)
+var sAUGh = f("NextToken", &i3cUl, nil, &t135, ks, &eAUGh)
+var su72T = f("MaxResults", &iXYwW, nil, &t136, ki, &eu72T)
+var sDuZn = s(&iDuZn, &mDuZn, nil, kT, &eDuZn)
+var slH6N = f("NextToken", &i3cUl, nil, nil, ks, &elH6N)
+var s6MMc = f("Tags", &ioKcR, &moKcR, &t119, kM, &e6MMc)
+var sfc8t = s(&ifc8t, &mfc8t, nil, kT, &efc8t)
+var sKwhR = f("MaxResults", &iXYwW, nil, &t136, ki, &eKwhR)
+var s1jxf = f("NextToken", &i3cUl, nil, &t135, ks, &e1jxf)
+var sMZSW = s(&iMZSW, &mMZSW, nil, kT, &eMZSW)
+var sku0r = f("TieringConfigurations", &iYT9c, &mYT9c, nil, kL, &eku0r)
+var sPxzH = f("NextToken", &i3cUl, nil, nil, ks, &ePxzH)
+var sy1z1 = s(&iy1z1, &my1z1, nil, kT, &ey1z1)
+var sO8Fp = f("BackupVaultName", &isRxw, nil, &t122, ks, &eO8Fp)
+var sUMw6 = f("Policy", &ibKMl, nil, nil, ks, &eUMw6)
+var s13Vn = s(&i13Vn, &m13Vn, nil, kT, &e13Vn)
+var swLHi = f("BackupVaultName", &isRxw, nil, &t122, ks, &ewLHi)
+var su2sH = f("MinRetentionDays", &ihAv0, nil, nil, kl, &eu2sH)
+var sO97b = f("MaxRetentionDays", &ihAv0, nil, nil, kl, &eO97b)
+var s2d8d = f("ChangeableForDays", &ihAv0, nil, nil, kl, &e2d8d)
+var sonNI = s(&ionNI, &monNI, nil, kT, &eonNI)
+var shKc2 = f("BackupVaultName", &isRxw, nil, &t122, ks, &ehKc2)
+var sHQk7 = f("SNSTopicArn", &iv8pW, nil, nil, ks, &eHQk7)
+var sktzS = f("BackupVaultEvents", &i837u, &m837u, nil, kL, &ektzS)
+var sP8li = f("ReportsInS3", &ilDoq, &mlDoq, nil, kT, &eP8li)
+var sQNSs = s(&iQNSs, &mQNSs, nil, kT, &eQNSs)
+var slvVF = f("RestoreJobId", &i95ZP, nil, &t122, ks, &elvVF)
+var sOufq = f("ValidationStatus", &itbli, &mtbli, nil, ke, &eOufq)
+var sqmfv = f("ValidationStatusMessage", &i3cUl, nil, nil, ks, &eqmfv)
+var sBE9r = s(&iBE9r, &mBE9r, nil, kT, &eBE9r)
+var scMos = f("BackupVaultName", &isRxw, nil, &t122, ks, &ecMos)
+var smqO8 = f("RestoreAccessBackupVaultArn", &iv8pW, nil, &t122, ks, &emqO8)
+var suIbN = f("RequesterComment", &iop70, nil, &t182, ks, &euIbN)
+var sifDO = s(&iifDO, &mifDO, nil, kT, &eifDO)
+var sh8vU = f("BackupVaultName", &isRxw, nil, nil, ks, &eh8vU)
+var sPxnC = f("LogicallyAirGappedBackupVaultArn", &iv8pW, nil, nil, ks, &ePxnC)
+var sbjJk = f("ResourceArn", &iv8pW, nil, nil, ks, &ebjJk)
+var sZWsv = f("IamRoleArn", &iMBZB, nil, nil, ks, &eZWsv)
+var s2tsI = f("IdempotencyToken", &i3cUl, nil, nil, ks, &e2tsI)
+var sH1nO = f("StartWindowMinutes", &iaRRT, nil, nil, kl, &eH1nO)
+var stGhU = f("CompleteWindowMinutes", &iaRRT, nil, nil, kl, &etGhU)
+var snHWY = f("Lifecycle", &iksqu, &mksqu, nil, kT, &enHWY)
+var syCs7 = f("RecoveryPointTags", &ioKcR, &moKcR, &t119, kM, &eyCs7)
+var sQtHe = f("BackupOptions", &irWyc, &mrWyc, nil, kM, &eQtHe)
+var suTbF = f("Index", &iftNR, &mftNR, nil, ke, &euTbF)
+var sfN4s = s(&ifN4s, &mfN4s, nil, kT, &efN4s)
+var sdKeM = f("BackupJobId", &i3cUl, nil, nil, ks, &edKeM)
+var sLEPb = f("RecoveryPointArn", &iv8pW, nil, nil, ks, &eLEPb)
+var sJKG5 = f("CreationDate", &iZrIO, nil, nil, kt, &eJKG5)
+var sg2bH = f("IsParent", &i55Js, nil, nil, kz, &eg2bH)
+var sGyWm = s(&iGyWm, &mGyWm, nil, kT, &eGyWm)
+var sxRiA = f("RecoveryPointArn", &iv8pW, nil, nil, ks, &exRiA)
+var svNgQ = f("SourceBackupVaultName", &isRxw, nil, nil, ks, &evNgQ)
+var shgiB = f("DestinationBackupVaultArn", &iv8pW, nil, nil, ks, &ehgiB)
+var siPxZ = f("IamRoleArn", &iMBZB, nil, nil, ks, &eiPxZ)
+var sabx1 = f("IdempotencyToken", &i3cUl, nil, nil, ks, &eabx1)
+var s62wl = f("Lifecycle", &iksqu, &mksqu, nil, kT, &e62wl)
+var sbAgQ = s(&ibAgQ, &mbAgQ, nil, kT, &ebAgQ)
+var sTUqG = f("CopyJobId", &i3cUl, nil, nil, ks, &eTUqG)
+var sUmyk = f("CreationDate", &iZrIO, nil, nil, kt, &eUmyk)
+var sP0gM = f("IsParent", &i55Js, nil, nil, kz, &eP0gM)
+var sF0pI = s(&iF0pI, &mF0pI, nil, kT, &eF0pI)
+var sF7nH = f("ReportPlanName", &izZS5, nil, &t122, ks, &eF7nH)
+var sJkSf = f("IdempotencyToken", &i3cUl, nil, nil, ks, &eJkSf)
+var s6RUp = s(&i6RUp, &m6RUp, nil, kT, &e6RUp)
+var suYcm = f("ReportJobId", &i6JpF, nil, nil, ks, &euYcm)
+var s9vVI = s(&i9vVI, &m9vVI, nil, kT, &e9vVI)
+var sf6oB = f("RecoveryPointArn", &iv8pW, nil, nil, ks, &ef6oB)
+var sFbMO = f("Metadata", &iAobr, &mAobr, &t119, kM, &eFbMO)
+var s85G7 = f("IamRoleArn", &iMBZB, nil, nil, ks, &e85G7)
+var si2X2 = f("IdempotencyToken", &i3cUl, nil, nil, ks, &ei2X2)
+var sWc6U = f("ResourceType", &igfo9, nil, nil, ks, &eWc6U)
+var s68cj = f("CopySourceTagsToRestoredResource", &i55Js, nil, nil, kz, &e68cj)
+var sNKQa = s(&iNKQa, &mNKQa, nil, kT, &eNKQa)
+var szNe3 = f("RestoreJobId", &i95ZP, nil, nil, ks, &ezNe3)
+var sFl8f = s(&iFl8f, &mFl8f, nil, kT, &eFl8f)
+var s5NCa = f("BackupVaultName", &pString, nil, nil, ks, &e5NCa)
+var sK2IM = f("ContinuousScanEndTime", &pTimestamp, nil, nil, kt, &eK2IM)
+var sfd6M = f("IamRoleArn", &pString, nil, nil, ks, &efd6M)
+var sW6Cg = f("IdempotencyToken", &pString, nil, nil, ks, &eW6Cg)
+var s31wj = f("MalwareScanner", &iWgqj, &mWgqj, nil, ke, &e31wj)
+var swQfv = f("RecoveryPointArn", &pString, nil, nil, ks, &ewQfv)
+var smD2p = f("ScanBaseRecoveryPointArn", &pString, nil, nil, ks, &emD2p)
+var snrg4 = f("ScanMode", &ivQbf, &mvQbf, nil, ke, &enrg4)
+var sVgt3 = f("ScannerRoleArn", &pString, nil, nil, ks, &eVgt3)
+var sJoSq = s(&iJoSq, &mJoSq, nil, kT, &eJoSq)
+var sXrUJ = f("CreationDate", &pTimestamp, nil, nil, kt, &eXrUJ)
+var sRo6K = f("ScanJobId", &pString, nil, nil, ks, &eRo6K)
+var sSPNu = s(&iSPNu, &mSPNu, nil, kT, &eSPNu)
+var s39e9 = f("BackupJobId", &i3cUl, nil, &t122, ks, &e39e9)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var s1qS3 = f("ResourceArn", &iv8pW, nil, &t122, ks, &e1qS3)
+var sKSNS = f("Tags", &ioKcR, &moKcR, &t119, kM, &eKSNS)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var ssuQ9 = f("ResourceArn", &iv8pW, nil, &t122, ks, &esuQ9)
+var sPsCV = f("TagKeyList", &iB7IJ, &mB7IJ, &t119, kL, &ePsCV)
+var stGfa = s(&itGfa, &mtGfa, nil, kT, &etGfa)
+var sNTUP = f("BackupPlanId", &i3cUl, nil, &t122, ks, &eNTUP)
+var sdKcb = f("BackupPlan", &iE3fH, &mE3fH, nil, kT, &edKcb)
+var sbttA = s(&ibttA, &mbttA, nil, kT, &ebttA)
+var sqplP = f("BackupPlanId", &i3cUl, nil, nil, ks, &eqplP)
+var sQcPj = f("BackupPlanArn", &iv8pW, nil, nil, ks, &eQcPj)
+var szpX4 = f("CreationDate", &iZrIO, nil, nil, kt, &ezpX4)
+var snwqg = f("VersionId", &i3cUl, nil, nil, ks, &enwqg)
+var sMA1R = f("AdvancedBackupSettings", &iMo4n, &mMo4n, nil, kL, &eMA1R)
+var sS8J0 = f("ScanSettings", &iT18i, &mT18i, nil, kL, &eS8J0)
+var sQHXE = s(&iQHXE, &mQHXE, nil, kT, &eQHXE)
+var skigo = f("FrameworkName", &iqWUn, nil, &t122, ks, &ekigo)
+var sYyrV = f("FrameworkDescription", &i9xNi, nil, nil, ks, &eYyrV)
+var swFqE = f("FrameworkControls", &iU2C9, &mU2C9, nil, kL, &ewFqE)
+var sFC6R = f("IdempotencyToken", &i3cUl, nil, nil, ks, &eFC6R)
+var so5XF = s(&io5XF, &mo5XF, nil, kT, &eo5XF)
+var sp6js = f("FrameworkName", &iqWUn, nil, nil, ks, &ep6js)
+var sto06 = f("FrameworkArn", &iv8pW, nil, nil, ks, &eto06)
+var sEcIl = f("CreationTime", &iZrIO, nil, nil, kt, &eEcIl)
+var sqIaW = s(&iqIaW, &mqIaW, nil, kT, &eqIaW)
+var sMQ02 = f("GlobalSettings", &iJvkO, &mJvkO, nil, kM, &eMQ02)
+var sVksb = s(&iVksb, &mVksb, nil, kT, &eVksb)
+var su5Qy = f("BackupVaultName", &isRxw, nil, &t122, ks, &eu5Qy)
+var sqodE = f("RecoveryPointArn", &iv8pW, nil, &t122, ks, &eqodE)
+var s6TiE = f("IamRoleArn", &iMBZB, nil, nil, ks, &e6TiE)
+var ssKUh = f("Index", &iftNR, &mftNR, nil, ke, &esKUh)
+var sBOqo = s(&iBOqo, &mBOqo, nil, kT, &eBOqo)
+var sWlhV = f("BackupVaultName", &isRxw, nil, nil, ks, &eWlhV)
+var sc2in = f("RecoveryPointArn", &iv8pW, nil, nil, ks, &ec2in)
+var sq5Ku = f("IndexStatus", &i3VvC, &m3VvC, nil, ke, &eq5Ku)
+var s712I = f("Index", &iftNR, &mftNR, nil, ke, &e712I)
+var sAfzo = s(&iAfzo, &mAfzo, nil, kT, &eAfzo)
+var sBhpg = f("BackupVaultName", &isRxw, nil, &t122, ks, &eBhpg)
+var scGW2 = f("RecoveryPointArn", &iv8pW, nil, &t122, ks, &ecGW2)
+var sK0Ct = f("Lifecycle", &iksqu, &mksqu, nil, kT, &eK0Ct)
+var sucb3 = s(&iucb3, &mucb3, nil, kT, &eucb3)
+var sgdE6 = f("BackupVaultArn", &iv8pW, nil, nil, ks, &egdE6)
+var sGCy8 = f("RecoveryPointArn", &iv8pW, nil, nil, ks, &eGCy8)
+var siKUL = f("Lifecycle", &iksqu, &mksqu, nil, kT, &eiKUL)
+var ssVRf = f("CalculatedLifecycle", &i5WZN, &m5WZN, nil, kT, &esVRf)
+var s0MAe = s(&i0MAe, &m0MAe, nil, kT, &e0MAe)
+var svXa3 = f("ResourceTypeOptInPreference", &ircz1, &mrcz1, nil, kM, &evXa3)
+var sCNLC = f("ResourceTypeManagementPreference", &iiPsL, &miPsL, nil, kM, &eCNLC)
+var si2Co = f("ResourceTypeOptInIncremental", &iVgOe, &mVgOe, nil, kM, &ei2Co)
+var srjmf = s(&irjmf, &mrjmf, nil, kT, &erjmf)
+var sh9sF = f("ReportPlanName", &izZS5, nil, &t122, ks, &eh9sF)
+var szcVR = f("ReportPlanDescription", &ikBDb, nil, nil, ks, &ezcVR)
+var s48bY = f("ReportDeliveryChannel", &iG8Ou, &mG8Ou, nil, kT, &e48bY)
+var sQjOv = f("ReportSetting", &iViP2, &mViP2, nil, kT, &eQjOv)
+var sfiUj = f("IdempotencyToken", &i3cUl, nil, nil, ks, &efiUj)
+var shito = s(&ihito, &mhito, nil, kT, &ehito)
+var sKR6p = f("ReportPlanName", &izZS5, nil, nil, ks, &eKR6p)
+var sktjk = f("ReportPlanArn", &iv8pW, nil, nil, ks, &ektjk)
+var s2hOy = f("CreationTime", &iZrIO, nil, nil, kt, &e2hOy)
+var sTkV2 = s(&iTkV2, &mTkV2, nil, kT, &eTkV2)
+var sxG9m = f("RestoreTestingPlan", &i6koJ, &m6koJ, nil, kT, &exG9m)
+var s8fM7 = f("RestoreTestingPlanName", &pString, nil, &t122, ks, &e8fM7)
+var sQVzu = s(&iQVzu, &mQVzu, nil, kT, &eQVzu)
+var sk0I3 = f("CreationTime", &pTimestamp, nil, nil, kt, &ek0I3)
+var s8qvd = f("RestoreTestingPlanArn", &pString, nil, nil, ks, &e8qvd)
+var sMfun = f("RestoreTestingPlanName", &pString, nil, nil, ks, &eMfun)
+var sr1u3 = f("UpdateTime", &pTimestamp, nil, nil, kt, &er1u3)
+var s9PSx = s(&i9PSx, &m9PSx, nil, kT, &e9PSx)
+var s1JuT = f("RestoreTestingPlanName", &pString, nil, &t122, ks, &e1JuT)
+var sIRru = f("RestoreTestingSelection", &ip7r6, &mp7r6, nil, kT, &eIRru)
+var slmh0 = f("RestoreTestingSelectionName", &pString, nil, &t122, ks, &elmh0)
+var ss6Vf = s(&is6Vf, &ms6Vf, nil, kT, &es6Vf)
+var ssgTd = f("CreationTime", &pTimestamp, nil, nil, kt, &esgTd)
+var sYnyP = f("RestoreTestingPlanArn", &pString, nil, nil, ks, &eYnyP)
+var su8JV = f("RestoreTestingPlanName", &pString, nil, nil, ks, &eu8JV)
+var sZcxo = f("RestoreTestingSelectionName", &pString, nil, nil, ks, &eZcxo)
+var sp01b = f("UpdateTime", &pTimestamp, nil, nil, kt, &ep01b)
+var sqY4J = s(&iqY4J, &mqY4J, nil, kT, &eqY4J)
+var sjyv0 = f("TieringConfigurationName", &i1Jx6, nil, &t122, ks, &ejyv0)
+var s46VN = f("TieringConfiguration", &iftIo, &mftIo, nil, kT, &e46VN)
+var smhqa = s(&imhqa, &mmhqa, nil, kT, &emhqa)
+var srKI8 = f("TieringConfigurationArn", &iv8pW, nil, nil, ks, &erKI8)
+var s9YPK = f("TieringConfigurationName", &i1Jx6, nil, nil, ks, &e9YPK)
+var ss6Kw = f("CreationTime", &iZrIO, nil, nil, kt, &es6Kw)
+var s4nQw = f("LastUpdatedTime", &iZrIO, nil, nil, kt, &e4nQw)
+
+var AssociateBackupVaultMpaApprovalTeam = &sYfYz
+
+var CancelLegalHold = &slSXj
+
+var CreateBackupAccessPoint = &sy3VM
+
+var CreateBackupPlan = &svlTc
+
+var CreateBackupSelection = &sPDK8
+
+var CreateBackupVault = &s1lll
+
+var CreateFramework = &sjkxB
+
+var CreateLegalHold = &sjDg3
+
+var CreateLocalBackupVault = &sj1bj
+
+var CreateLogicallyAirGappedBackupVault = &szCba
+
+var CreateReportPlan = &sKBtQ
+
+var CreateRestoreAccessBackupVault = &sX5lt
+
+var CreateRestoreTestingPlan = &sMtk0
+
+var CreateRestoreTestingSelection = &sLBoG
+
+var CreateTieringConfiguration = &sUf7W
+
+var DeleteBackupAccessPoint = &sFbR4
+
+var DeleteBackupPlan = &sXuou
+
+var DeleteBackupSelection = &s6FKn
+
+var DeleteBackupVault = &s8R2M
+
+var DeleteBackupVaultAccessPolicy = &sNLfs
+
+var DeleteBackupVaultLockConfiguration = &sW8pk
+
+var DeleteBackupVaultNotifications = &s1huk
+
+var DeleteFramework = &srEHk
+
+var DeleteRecoveryPoint = &sHMdb
+
+var DeleteReportPlan = &sev5x
+
+var DeleteRestoreTestingPlan = &sHYTe
+
+var DeleteRestoreTestingSelection = &sDEyz
+
+var DeleteTieringConfiguration = &s9Uen
+
+var DescribeBackupAccessPoint = &s0bU3
+
+var DescribeBackupJob = &sUDDl
+
+var DescribeBackupVault = &srd0u
+
+var DescribeCopyJob = &swcMS
+
+var DescribeFramework = &sUF77
+
+var DescribeGlobalSettings = &sEKT1
+
+var DescribeProtectedResource = &sCGDs
+
+var DescribeRecoveryPoint = &sHtTM
+
+var DescribeRegionSettings = &smWP4
+
+var DescribeReportJob = &sYTG3
+
+var DescribeReportPlan = &sLpID
+
+var DescribeRestoreJob = &sRV7U
+
+var DescribeScanJob = &smLRE
+
+var DisassociateBackupVaultMpaApprovalTeam = &sBDl7
+
+var DisassociateRecoveryPoint = &sQHOx
+
+var DisassociateRecoveryPointFromParent = &s5Ohh
+
+var ExportBackupPlanTemplate = &su612
+
+var GetBackupPlan = &snPrT
+
+var GetBackupPlanFromJSON = &shp57
+
+var GetBackupPlanFromTemplate = &sERJa
+
+var GetBackupSelection = &sV3pV
+
+var GetBackupVaultAccessPolicy = &sqYDw
+
+var GetBackupVaultNotifications = &sJGmP
+
+var GetLegalHold = &s34IT
+
+var GetPITRMalwareScanResults = &s3bjb
+
+var GetRecoveryPointIndexDetails = &sff8C
+
+var GetRecoveryPointRestoreMetadata = &sdDhy
+
+var GetRestoreJobMetadata = &sq8Ak
+
+var GetRestoreTestingInferredMetadata = &sKDpJ
+
+var GetRestoreTestingPlan = &sbvVw
+
+var GetRestoreTestingSelection = &sRGUY
+
+var GetSupportedResourceTypes = &sIyQj
+
+var GetTieringConfiguration = &siRs3
+
+var ListBackupAccessPoints = &sc3a1
+
+var ListBackupAccessPointsByRecoveryPoint = &sSuC3
+
+var ListBackupAccessPointsByResource = &sHB9I
+
+var ListBackupJobs = &sGQwS
+
+var ListBackupJobSummaries = &s6pVo
+
+var ListBackupPlans = &sCzGV
+
+var ListBackupPlanTemplates = &sdP4l
+
+var ListBackupPlanVersions = &s20GD
+
+var ListBackupSelections = &sM6rZ
+
+var ListBackupVaults = &sJqzh
+
+var ListCopyJobs = &sF5uL
+
+var ListCopyJobSummaries = &sGFco
+
+var ListFrameworks = &sRKqU
+
+var ListIndexedRecoveryPoints = &sSTuO
+
+var ListLegalHolds = &sk7hy
+
+var ListProtectedResources = &s5P04
+
+var ListProtectedResourcesByBackupVault = &sAfs6
+
+var ListRecoveryPointsByBackupVault = &s8UfF
+
+var ListRecoveryPointsByLegalHold = &sqX1y
+
+var ListRecoveryPointsByResource = &ssVTg
+
+var ListReportJobs = &sSJJn
+
+var ListReportPlans = &sAZ95
+
+var ListRestoreAccessBackupVaults = &sRZ7C
+
+var ListRestoreJobs = &sUanQ
+
+var ListRestoreJobsByProtectedResource = &s7oaO
+
+var ListRestoreJobSummaries = &s1NR2
+
+var ListRestoreTestingPlans = &s3gXV
+
+var ListRestoreTestingSelections = &sh7oR
+
+var ListScanJobs = &sSc4v
+
+var ListScanJobSummaries = &sVH46
+
+var ListTags = &sBNHD
+
+var ListTieringConfigurations = &sCQtg
+
+var PutBackupVaultAccessPolicy = &sm9RF
+
+var PutBackupVaultLockConfiguration = &sVHzF
+
+var PutBackupVaultNotifications = &svbiu
+
+var PutRestoreValidationResult = &sxCeJ
+
+var RevokeRestoreAccessBackupVault = &stX1F
+
+var StartBackupJob = &sDpaH
+
+var StartCopyJob = &sOpbh
+
+var StartReportJob = &sH5Ke
+
+var StartRestoreJob = &sAsMf
+
+var StartScanJob = &sGsbO
+
+var StopBackupJob = &sDsGR
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateBackupPlan = &sdzNy
+
+var UpdateFramework = &seZSq
+
+var UpdateGlobalSettings = &srYJH
+
+var UpdateRecoveryPointIndexSettings = &sVWQo
+
+var UpdateRecoveryPointLifecycle = &sCwPK
+
+var UpdateRegionSettings = &stjOE
+
+var UpdateReportPlan = &sxgVb
+
+var UpdateRestoreTestingPlan = &sbxRb
+
+var UpdateRestoreTestingSelection = &sICqR
+
+var UpdateTieringConfiguration = &sc2kl
+
+var _CryoControllerUserManager = &sL967
+
+var _AccessPointArn = &shnfE
+
+var _AccessPointMetadataMap = &ssExL
+var _AccessPointMetadataMap_key = &sTS9n
+var _AccessPointMetadataMap_value = &sqqBd
+
+var _AccessPointMetadataMapKeyString = &sjXtU
+
+var _AccessPointMetadataMapValueString = &sdoNC
+
+var _AccessPointName = &sjpwh
+
+var _AccessPointPolicy = &sIyn2
+
+var AccessPointStatus = &sLlWG
+var AccessPointStatus_AVAILABLE = &se7Hg
+var AccessPointStatus_CREATING = &s12SO
+var AccessPointStatus_DELETING = &svQNU
+var AccessPointStatus_DISASSOCIATED = &svhUY
+var AccessPointStatus_DISASSOCIATING = &sjifa
+var AccessPointStatus_EXPIRED = &s2Y0N
+var AccessPointStatus_FAILED = &sN3Uq
+
+var _AccountId = &sB6R6
+
+var AdvancedBackupSetting = &statG
+var AdvancedBackupSetting_ResourceType = &s53cE
+var AdvancedBackupSetting_BackupOptions = &sWfsG
+
+var _AdvancedBackupSettings = &sMo4n
+var _AdvancedBackupSettings_member = &sVNmD
+
+var AggregatedScanResult = &sZ4ha
+var AggregatedScanResult_FailedScan = &s94ay
+var AggregatedScanResult_Findings = &soWT2
+var AggregatedScanResult_LastComputed = &s0dxb
+
+var AggregationPeriod = &sJr30
+var AggregationPeriod_ONE_DAY = &smw19
+var AggregationPeriod_SEVEN_DAYS = &scjwi
+var AggregationPeriod_FOURTEEN_DAYS = &s7X3i
+
+var AlreadyExistsException = &sv1yG
+var AlreadyExistsException_Code = &sHkzl
+var AlreadyExistsException_Message = &sbcPK
+var AlreadyExistsException_CreatorRequestId = &sfxj6
+var AlreadyExistsException_Arn = &s3BG5
+var AlreadyExistsException_Type = &slhkB
+var AlreadyExistsException_Context = &sP0Q1
+
+var _ARN = &sv8pW
+
+var _BackupAccessPoints = &sqkhu
+var _BackupAccessPoints_member = &s1b2m
+
+var BackupJob = &sf7oE
+var BackupJob_AccountId = &s0FDx
+var BackupJob_BackupJobId = &sAwN9
+var BackupJob_BackupVaultName = &shsuX
+var BackupJob_BackupVaultArn = &sSTt6
+var BackupJob_VaultType = &smC2t
+var BackupJob_VaultLockState = &s2RUz
+var BackupJob_RecoveryPointArn = &scb4g
+var BackupJob_RecoveryPointLifecycle = &sD5Do
+var BackupJob_EncryptionKeyArn = &sFNUr
+var BackupJob_IsEncrypted = &sKYyQ
+var BackupJob_ResourceArn = &sHo2i
+var BackupJob_CreationDate = &sKnyh
+var BackupJob_CompletionDate = &sAvzH
+var BackupJob_State = &suqVW
+var BackupJob_StatusMessage = &sOmQW
+var BackupJob_PercentDone = &sYbEg
+var BackupJob_BackupSizeInBytes = &sbdEU
+var BackupJob_IamRoleArn = &s4BCk
+var BackupJob_CreatedBy = &sborH
+var BackupJob_ExpectedCompletionDate = &sNIUz
+var BackupJob_StartBy = &sSUQd
+var BackupJob_ResourceType = &sL8M6
+var BackupJob_BytesTransferred = &sn8Rq
+var BackupJob_BackupOptions = &s7Zog
+var BackupJob_BackupType = &sdbrm
+var BackupJob_ParentJobId = &si6SA
+var BackupJob_IsParent = &s7yYR
+var BackupJob_ResourceName = &sBYSb
+var BackupJob_InitiationDate = &s6OVd
+var BackupJob_MessageCategory = &s5bc9
+
+var _BackupJobChildJobsInState = &sWpC8
+var _BackupJobChildJobsInState_key = &sIvL1
+var _BackupJobChildJobsInState_value = &sEL5r
+
+var _BackupJobsList = &scOdO
+var _BackupJobsList_member = &sB9sY
+
+var BackupJobState = &sd4Ae
+var BackupJobState_CREATED = &sElOL
+var BackupJobState_PENDING = &spkbz
+var BackupJobState_RUNNING = &ssfwv
+var BackupJobState_ABORTING = &sGcDc
+var BackupJobState_ABORTED = &sLEyW
+var BackupJobState_COMPLETED = &sravk
+var BackupJobState_FAILED = &sFyCX
+var BackupJobState_EXPIRED = &seP7V
+var BackupJobState_PARTIAL = &su1I9
+
+var BackupJobStatus = &sxVL7
+var BackupJobStatus_CREATED = &sGiL6
+var BackupJobStatus_PENDING = &sqz1O
+var BackupJobStatus_RUNNING = &stJ73
+var BackupJobStatus_ABORTING = &sUsCB
+var BackupJobStatus_ABORTED = &sKxp6
+var BackupJobStatus_COMPLETED = &syj3B
+var BackupJobStatus_FAILED = &s2B1e
+var BackupJobStatus_EXPIRED = &szy32
+var BackupJobStatus_PARTIAL = &sGwTE
+var BackupJobStatus_AGGREGATE_ALL = &sBrxq
+var BackupJobStatus_ANY = &snTaD
+
+var BackupJobSummary = &sdMia
+var BackupJobSummary_Region = &sbamP
+var BackupJobSummary_AccountId = &sg9B3
+var BackupJobSummary_State = &suMIa
+var BackupJobSummary_ResourceType = &sgQk5
+var BackupJobSummary_MessageCategory = &sLXwa
+var BackupJobSummary_Count = &skbsy
+var BackupJobSummary_StartTime = &s4rKM
+var BackupJobSummary_EndTime = &sqj1t
+
+var _BackupJobSummaryList = &sV6Ho
+var _BackupJobSummaryList_member = &smSLw
+
+var _BackupOptionKey = &sfxcq
+
+var _BackupOptions = &srWyc
+var _BackupOptions_key = &sVYJj
+var _BackupOptions_value = &s4wUE
+
+var _BackupOptionValue = &sUBWi
+
+var BackupPlan = &s9n3A
+var BackupPlan_BackupPlanName = &se073
+var BackupPlan_Rules = &sVuUh
+var BackupPlan_AdvancedBackupSettings = &s8N40
+var BackupPlan_ScanSettings = &svVBk
+
+var BackupPlanInput = &sE3fH
+var BackupPlanInput_BackupPlanName = &sITTa
+var BackupPlanInput_Rules = &sf8P0
+var BackupPlanInput_AdvancedBackupSettings = &shEUL
+var BackupPlanInput_ScanSettings = &snTaA
+
+var _BackupPlanName = &sgVpT
+
+var _BackupPlansList = &svcbN
+var _BackupPlansList_member = &sVgyc
+
+var BackupPlansListMember = &sJ0ib
+var BackupPlansListMember_BackupPlanArn = &sUH66
+var BackupPlansListMember_BackupPlanId = &sSeLh
+var BackupPlansListMember_CreationDate = &sNRMY
+var BackupPlansListMember_DeletionDate = &sRoOi
+var BackupPlansListMember_VersionId = &s0e6f
+var BackupPlansListMember_BackupPlanName = &stbwz
+var BackupPlansListMember_CreatorRequestId = &sxS9A
+var BackupPlansListMember_LastExecutionDate = &sNhG6
+var BackupPlansListMember_AdvancedBackupSettings = &sxfLz
+
+var _BackupPlanTemplatesList = &sURsV
+var _BackupPlanTemplatesList_member = &sxuIp
+
+var BackupPlanTemplatesListMember = &sooay
+var BackupPlanTemplatesListMember_BackupPlanTemplateId = &sWx9M
+var BackupPlanTemplatesListMember_BackupPlanTemplateName = &sbIA6
+
+var _BackupPlanVersionsList = &sscnF
+var _BackupPlanVersionsList_member = &sGek0
+
+var BackupRule = &ssUtA
+var BackupRule_RuleName = &sj12P
+var BackupRule_TargetBackupVaultName = &smbi9
+var BackupRule_TargetLogicallyAirGappedBackupVaultArn = &sdYFZ
+var BackupRule_ScheduleExpression = &slh41
+var BackupRule_StartWindowMinutes = &sNOjk
+var BackupRule_CompletionWindowMinutes = &sAvHe
+var BackupRule_Lifecycle = &s4adF
+var BackupRule_RecoveryPointTags = &sXiMH
+var BackupRule_RuleId = &s3mGs
+var BackupRule_CopyActions = &sGFJJ
+var BackupRule_EnableContinuousBackup = &sFJaf
+var BackupRule_ScheduleExpressionTimezone = &ssiZG
+var BackupRule_IndexActions = &sxjzJ
+var BackupRule_ScanActions = &swqWZ
+var BackupRule_LocalBackupConfiguration = &s3IQs
+
+var BackupRuleInput = &sVJCh
+var BackupRuleInput_RuleName = &sXQmN
+var BackupRuleInput_TargetBackupVaultName = &sP0Y9
+var BackupRuleInput_TargetLogicallyAirGappedBackupVaultArn = &sqVhL
+var BackupRuleInput_ScheduleExpression = &ssEhA
+var BackupRuleInput_StartWindowMinutes = &svKqR
+var BackupRuleInput_CompletionWindowMinutes = &siMWW
+var BackupRuleInput_Lifecycle = &sXTvB
+var BackupRuleInput_RecoveryPointTags = &sHueu
+var BackupRuleInput_CopyActions = &sAWXZ
+var BackupRuleInput_EnableContinuousBackup = &sJ9HN
+var BackupRuleInput_ScheduleExpressionTimezone = &sHwKD
+var BackupRuleInput_IndexActions = &swG72
+var BackupRuleInput_ScanActions = &sxK0i
+var BackupRuleInput_LocalBackupConfiguration = &s4E8A
+
+var _BackupRuleName = &smGLI
+
+var _BackupRules = &s9nGB
+var _BackupRules_member = &s4gNM
+
+var _BackupRulesInput = &sgVej
+var _BackupRulesInput_member = &stfUo
+
+var BackupSelection = &sW3g3
+var BackupSelection_SelectionName = &s0Ip6
+var BackupSelection_IamRoleArn = &sHtGa
+var BackupSelection_Resources = &shM7W
+var BackupSelection_ListOfTags = &sDoVV
+var BackupSelection_NotResources = &sUidA
+var BackupSelection_Conditions = &sOu6g
+
+var _BackupSelectionName = &sUgTi
+
+var _BackupSelectionsList = &s57AA
+var _BackupSelectionsList_member = &sIGff
+
+var BackupSelectionsListMember = &spBjC
+var BackupSelectionsListMember_SelectionId = &swqaO
+var BackupSelectionsListMember_SelectionName = &sfFBh
+var BackupSelectionsListMember_BackupPlanId = &s47lv
+var BackupSelectionsListMember_CreationDate = &sJGd1
+var BackupSelectionsListMember_CreatorRequestId = &sEbDJ
+var BackupSelectionsListMember_IamRoleArn = &s1AgU
+
+var _BackupVaultArn = &sSdaS
+
+var BackupVaultEvent = &swGpo
+var BackupVaultEvent_BACKUP_JOB_STARTED = &sxVCP
+var BackupVaultEvent_BACKUP_JOB_COMPLETED = &sFYNJ
+var BackupVaultEvent_BACKUP_JOB_SUCCESSFUL = &siPh5
+var BackupVaultEvent_BACKUP_JOB_FAILED = &sYuWY
+var BackupVaultEvent_BACKUP_JOB_EXPIRED = &sqi8A
+var BackupVaultEvent_RESTORE_JOB_STARTED = &sRTVN
+var BackupVaultEvent_RESTORE_JOB_COMPLETED = &syxXi
+var BackupVaultEvent_RESTORE_JOB_SUCCESSFUL = &stpgP
+var BackupVaultEvent_RESTORE_JOB_FAILED = &s9ogI
+var BackupVaultEvent_COPY_JOB_STARTED = &sNgWh
+var BackupVaultEvent_COPY_JOB_SUCCESSFUL = &stsiQ
+var BackupVaultEvent_COPY_JOB_FAILED = &sRUpY
+var BackupVaultEvent_RECOVERY_POINT_MODIFIED = &sIcjU
+var BackupVaultEvent_BACKUP_PLAN_CREATED = &sXUSa
+var BackupVaultEvent_BACKUP_PLAN_MODIFIED = &sLp2G
+var BackupVaultEvent_S3_BACKUP_OBJECT_FAILED = &s1l41
+var BackupVaultEvent_S3_RESTORE_OBJECT_FAILED = &sThNn
+var BackupVaultEvent_CONTINUOUS_BACKUP_INTERRUPTED = &se86V
+var BackupVaultEvent_RECOVERY_POINT_INDEX_COMPLETED = &srPlI
+var BackupVaultEvent_RECOVERY_POINT_INDEX_DELETED = &sePQj
+var BackupVaultEvent_RECOVERY_POINT_INDEXING_FAILED = &s7uar
+var BackupVaultEvent_EKS_RESTORE_OBJECT_FAILED = &sBKHZ
+var BackupVaultEvent_EKS_RESTORE_OBJECT_SKIPPED = &sLNa0
+var BackupVaultEvent_EKS_BACKUP_OBJECT_FAILED = &skV4w
+var BackupVaultEvent_EKS_RESTORE_MODIFICATION_SUCCESS = &sVd94
+var BackupVaultEvent_EKS_RESTORE_MODIFICATION_FAILED = &saCOf
+var BackupVaultEvent_LOG_BACKUP_PENDING = &sysNr
+var BackupVaultEvent_LOG_BACKUP_CAPTURING = &sM9WY
+var BackupVaultEvent_LOG_BACKUP_NOT_CAPTURING = &srdDZ
+var BackupVaultEvent_LOG_BACKUP_UNKNOWN = &sJG4I
+var BackupVaultEvent_LOG_BACKUP_RANGE_BREAK = &sWfX5
+var BackupVaultEvent_ACCESS_POINT_AVAILABLE = &sPJux
+var BackupVaultEvent_ACCESS_POINT_CREATION_FAILED = &sFjkH
+var BackupVaultEvent_ACCESS_POINT_DELETED = &s2DcK
+var BackupVaultEvent_ACCESS_POINT_DELETION_FAILED = &s9s8N
+var BackupVaultEvent_ACCESS_POINT_EXPIRED = &szPyY
+var BackupVaultEvent_ACCESS_POINT_DISASSOCIATED = &s8RU7
+
+var _BackupVaultEvents = &s837u
+var _BackupVaultEvents_member = &sTHYb
+
+var _BackupVaultList = &sGrGn
+var _BackupVaultList_member = &syytE
+
+var BackupVaultListMember = &swYB6
+var BackupVaultListMember_BackupVaultName = &seJyf
+var BackupVaultListMember_BackupVaultArn = &sq2TA
+var BackupVaultListMember_VaultType = &s01Rv
+var BackupVaultListMember_VaultState = &s78UM
+var BackupVaultListMember_CreationDate = &szryR
+var BackupVaultListMember_EncryptionKeyArn = &sEDUN
+var BackupVaultListMember_CreatorRequestId = &seKWx
+var BackupVaultListMember_NumberOfRecoveryPoints = &sWIdk
+var BackupVaultListMember_Locked = &sfPwI
+var BackupVaultListMember_MinRetentionDays = &spIx3
+var BackupVaultListMember_MaxRetentionDays = &shgYA
+var BackupVaultListMember_LockDate = &scSIQ
+var BackupVaultListMember_EncryptionKeyType = &sEcfe
+var BackupVaultListMember_ApplianceArn = &s5K8B
+
+var _BackupVaultName = &ssRxw
+
+var _BackupVaultNameOrWildcard = &s34b7
+
+var _Boolean = &sQ92R
+
+var _Boolean2 = &s55Js
+
+var CalculatedLifecycle = &s5WZN
+var CalculatedLifecycle_MoveToColdStorageAt = &sZmqQ
+var CalculatedLifecycle_DeleteAt = &sl81m
+
+var _ComplianceResourceIdList = &sOhbw
+var _ComplianceResourceIdList_member = &s7apd
+
+var Condition = &srMfe
+var Condition_ConditionType = &sXbHP
+var Condition_ConditionKey = &sVavs
+var Condition_ConditionValue = &sfUDD
+
+var _ConditionKey = &sXxWM
+
+var ConditionParameter = &s5NyI
+var ConditionParameter_ConditionKey = &so6JK
+var ConditionParameter_ConditionValue = &s4pc9
+
+var _ConditionParameters = &sZBFB
+var _ConditionParameters_member = &sNj49
+
+var Conditions = &sOjwb
+var Conditions_StringEquals = &soVOW
+var Conditions_StringNotEquals = &sWtH0
+var Conditions_StringLike = &sekJx
+var Conditions_StringNotLike = &sv9HD
+
+var ConditionType = &s4nsQ
+var ConditionType_STRINGEQUALS = &spY6Z
+
+var _ConditionValue = &svFwt
+
+var ConflictException = &srXRE
+var ConflictException_Code = &sc5iI
+var ConflictException_Message = &sNc7w
+var ConflictException_Type = &sKBFA
+var ConflictException_Context = &sCT2L
+
+var ControlInputParameter = &sX9rO
+var ControlInputParameter_ParameterName = &sfCHB
+var ControlInputParameter_ParameterValue = &sbYPL
+
+var _ControlInputParameters = &sgcsK
+var _ControlInputParameters_member = &sWf0t
+
+var _ControlName = &sMimy
+
+var ControlScope = &sqOCB
+var ControlScope_ComplianceResourceIds = &sja9y
+var ControlScope_ComplianceResourceTypes = &sqySx
+var ControlScope_Tags = &skeMX
+
+var CopyAction = &sWkfO
+var CopyAction_Lifecycle = &s2GdP
+var CopyAction_DestinationBackupVaultArn = &sMTHf
+
+var _CopyActions = &sQB44
+var _CopyActions_member = &svB0l
+
+var CopyJob = &sLcij
+var CopyJob_AccountId = &s9X25
+var CopyJob_CopyJobId = &sif5d
+var CopyJob_SourceBackupVaultArn = &slbP7
+var CopyJob_SourceRecoveryPointArn = &srSad
+var CopyJob_DestinationBackupVaultArn = &sA4Dy
+var CopyJob_DestinationVaultType = &seheV
+var CopyJob_DestinationVaultLockState = &sgX1J
+var CopyJob_DestinationRecoveryPointArn = &s77R3
+var CopyJob_DestinationEncryptionKeyArn = &sJ8AA
+var CopyJob_DestinationRecoveryPointLifecycle = &stZmD
+var CopyJob_ResourceArn = &sgSuE
+var CopyJob_CreationDate = &sp7Cq
+var CopyJob_CompletionDate = &sFJez
+var CopyJob_State = &s6qrd
+var CopyJob_StatusMessage = &sXfFv
+var CopyJob_BackupSizeInBytes = &sZvse
+var CopyJob_IamRoleArn = &sNgYz
+var CopyJob_CreatedBy = &s1CHe
+var CopyJob_CreatedByBackupJobId = &shw4D
+var CopyJob_ResourceType = &sOJ3T
+var CopyJob_ParentJobId = &sVego
+var CopyJob_IsParent = &sORdA
+var CopyJob_CompositeMemberIdentifier = &sRDpY
+var CopyJob_NumberOfChildJobs = &sqhLO
+var CopyJob_ChildJobsInState = &sUwRp
+var CopyJob_ResourceName = &ssUzA
+var CopyJob_MessageCategory = &sGSQp
+
+var _CopyJobChildJobsInState = &sSv81
+var _CopyJobChildJobsInState_key = &sPoYz
+var _CopyJobChildJobsInState_value = &scOFO
+
+var _CopyJobsList = &smcie
+var _CopyJobsList_member = &skA9V
+
+var CopyJobState = &s7D95
+var CopyJobState_CREATED = &sklJA
+var CopyJobState_RUNNING = &s4Gin
+var CopyJobState_COMPLETED = &sd1Ay
+var CopyJobState_FAILED = &sIM5r
+var CopyJobState_PARTIAL = &sAuwk
+
+var CopyJobStatus = &scrz6
+var CopyJobStatus_CREATED = &sgn9Y
+var CopyJobStatus_RUNNING = &sBHDl
+var CopyJobStatus_ABORTING = &sCi3H
+var CopyJobStatus_ABORTED = &seNiv
+var CopyJobStatus_COMPLETING = &saY93
+var CopyJobStatus_COMPLETED = &sGrpX
+var CopyJobStatus_FAILING = &sbm3u
+var CopyJobStatus_FAILED = &spLZ7
+var CopyJobStatus_PARTIAL = &sMcSK
+var CopyJobStatus_AGGREGATE_ALL = &s7Qpi
+var CopyJobStatus_ANY = &s6M9k
+
+var CopyJobSummary = &szMpx
+var CopyJobSummary_Region = &ssnaf
+var CopyJobSummary_AccountId = &sM57C
+var CopyJobSummary_State = &sEdwQ
+var CopyJobSummary_ResourceType = &samKL
+var CopyJobSummary_MessageCategory = &sE7tx
+var CopyJobSummary_Count = &sMNyy
+var CopyJobSummary_StartTime = &sou1G
+var CopyJobSummary_EndTime = &s2cl4
+
+var _CopyJobSummaryList = &sEJqn
+var _CopyJobSummaryList_member = &sAhyp
+
+var _CreatorRequestId = &s1x0x
+
+var _CronExpression = &szfvY
+
+var DateRange = &sDLkf
+var DateRange_FromDate = &stjk5
+var DateRange_ToDate = &sB0An
+
+var DependencyFailureException = &sVgEv
+var DependencyFailureException_Code = &sIFn3
+var DependencyFailureException_Message = &sjvGI
+var DependencyFailureException_Type = &ssGIb
+var DependencyFailureException_Context = &sUgnc
+
+var EncryptionKeyType = &seP2r
+var EncryptionKeyType_AWS_OWNED_KMS_KEY = &shwJT
+var EncryptionKeyType_CUSTOMER_MANAGED_KMS_KEY = &sFfVt
+
+var _FormatList = &sLB7i
+var _FormatList_member = &sqZsp
+
+var Framework = &sUdr4
+var Framework_FrameworkName = &sZVSL
+var Framework_FrameworkArn = &shESO
+var Framework_FrameworkDescription = &s2XHB
+var Framework_NumberOfControls = &siZ1J
+var Framework_CreationTime = &sE3qY
+var Framework_DeploymentStatus = &s415U
+
+var FrameworkControl = &sczJm
+var FrameworkControl_ControlName = &sKdJJ
+var FrameworkControl_ControlInputParameters = &sWuDl
+var FrameworkControl_ControlScope = &sOM7o
+
+var _FrameworkControls = &sU2C9
+var _FrameworkControls_member = &sZ9i9
+
+var _FrameworkDescription = &s9xNi
+
+var _FrameworkList = &slFVY
+var _FrameworkList_member = &sx4g7
+
+var _FrameworkName = &sqWUn
+
+var _GlobalSettings = &sJvkO
+var _GlobalSettings_key = &sCgtT
+var _GlobalSettings_value = &sMDI4
+
+var _GlobalSettingsName = &sS6Vi
+
+var _GlobalSettingsValue = &sUrE6
+
+var _IAMPolicy = &sbKMl
+
+var _IAMRoleArn = &sMBZB
+
+var Index = &sftNR
+var Index_ENABLED = &sVFFw
+var Index_DISABLED = &sTMYY
+
+var IndexAction = &sRH8f
+var IndexAction_ResourceTypes = &suXBk
+
+var _IndexActions = &sm2Ul
+var _IndexActions_member = &sIJWp
+
+var IndexedRecoveryPoint = &sjY7n
+var IndexedRecoveryPoint_RecoveryPointArn = &sqKMF
+var IndexedRecoveryPoint_SourceResourceArn = &sFzNM
+var IndexedRecoveryPoint_IamRoleArn = &s5wik
+var IndexedRecoveryPoint_BackupCreationDate = &smtZj
+var IndexedRecoveryPoint_ResourceType = &seavf
+var IndexedRecoveryPoint_IndexCreationDate = &sL0M2
+var IndexedRecoveryPoint_IndexStatus = &sCaFJ
+var IndexedRecoveryPoint_IndexStatusMessage = &sNvYK
+var IndexedRecoveryPoint_BackupVaultArn = &suXCX
+
+var _IndexedRecoveryPointList = &sJogP
+var _IndexedRecoveryPointList_member = &sPFca
+
+var IndexStatus = &s3VvC
+var IndexStatus_PENDING = &sYJj4
+var IndexStatus_ACTIVE = &sADn6
+var IndexStatus_FAILED = &slKL7
+var IndexStatus_DELETING = &sYEqO
+
+var _integer = &sEd6S
+
+var InvalidParameterValueException = &sKsSt
+var InvalidParameterValueException_Code = &sZVNu
+var InvalidParameterValueException_Message = &spcHR
+var InvalidParameterValueException_Type = &sEUYk
+var InvalidParameterValueException_Context = &sQM8Y
+
+var InvalidRequestException = &sZR0K
+var InvalidRequestException_Code = &svxAd
+var InvalidRequestException_Message = &siqIo
+var InvalidRequestException_Type = &sp9Fj
+var InvalidRequestException_Context = &sKCxU
+
+var InvalidResourceStateException = &swoc1
+var InvalidResourceStateException_Code = &sWAzW
+var InvalidResourceStateException_Message = &snS9u
+var InvalidResourceStateException_Type = &sY1wh
+var InvalidResourceStateException_Context = &shYOR
+
+var _IsEnabled = &sAptU
+
+var KeyValue = &sFxAN
+var KeyValue_Key = &sKIKz
+var KeyValue_Value = &sqZCp
+
+var _KeyValueList = &s6LPT
+var _KeyValueList_member = &sxmT7
+
+var LatestMpaApprovalTeamUpdate = &sGmsc
+var LatestMpaApprovalTeamUpdate_MpaSessionArn = &sTL3w
+var LatestMpaApprovalTeamUpdate_Status = &s6MRC
+var LatestMpaApprovalTeamUpdate_StatusMessage = &szL3l
+var LatestMpaApprovalTeamUpdate_InitiationDate = &sGNDL
+var LatestMpaApprovalTeamUpdate_ExpiryDate = &sBCd5
+
+var LatestRevokeRequest = &sWHVU
+var LatestRevokeRequest_MpaSessionArn = &sGN8C
+var LatestRevokeRequest_Status = &st8rA
+var LatestRevokeRequest_StatusMessage = &sGOzy
+var LatestRevokeRequest_InitiationDate = &sajer
+var LatestRevokeRequest_ExpiryDate = &sTBjh
+
+var LegalHold = &sW25V
+var LegalHold_Title = &snjTh
+var LegalHold_Status = &souU8
+var LegalHold_Description = &sasrf
+var LegalHold_LegalHoldId = &sLxfG
+var LegalHold_LegalHoldArn = &s47H4
+var LegalHold_CreationDate = &slcY7
+var LegalHold_CancellationDate = &sJEcU
+
+var _LegalHoldsList = &srdiL
+var _LegalHoldsList_member = &ssv8y
+
+var LegalHoldStatus = &sxUzo
+var LegalHoldStatus_CREATING = &sPhaN
+var LegalHoldStatus_ACTIVE = &slYLs
+var LegalHoldStatus_CANCELING = &s20FS
+var LegalHoldStatus_CANCELED = &swKKr
+
+var Lifecycle = &sksqu
+var Lifecycle_MoveToColdStorageAfterDays = &sa3p9
+var Lifecycle_DeleteAfterDays = &sEsDB
+var Lifecycle_OptInToArchiveForSupportedResources = &s487d
+var Lifecycle_DeleteAfterEvent = &sXl4H
+
+var LifecycleDeleteAfterEvent = &sjcrT
+var LifecycleDeleteAfterEvent_DELETE_AFTER_COPY = &s73Lg
+var LifecycleDeleteAfterEvent_DELETE_AFTER_NEXT_BACKUP = &sRnwy
+
+var LimitExceededException = &seC8n
+var LimitExceededException_Code = &srXKc
+var LimitExceededException_Message = &sSrIW
+var LimitExceededException_Type = &snVr9
+var LimitExceededException_Context = &s5nyE
+
+var ListAccessPointsMember = &szmCN
+var ListAccessPointsMember_AccessPointArn = &sHDrJ
+var ListAccessPointsMember_AccessPointMetadata = &sIgIX
+var ListAccessPointsMember_BackupVaultArn = &s2ZbE
+var ListAccessPointsMember_BackupVaultName = &slZin
+var ListAccessPointsMember_CreationTime = &sBcoc
+var ListAccessPointsMember_Name = &sNT34
+var ListAccessPointsMember_RecoveryPointArn = &saKHe
+var ListAccessPointsMember_ResourceArn = &suMKt
+var ListAccessPointsMember_ResourceType = &slGpa
+var ListAccessPointsMember_Status = &sRUA9
+var ListAccessPointsMember_StatusMessage = &sgbCX
+
+var _ListBackupAccessPointsByRecoveryPointRequestMaxResultsInteger = &sB8th
+
+var _ListBackupAccessPointsByResourceRequestMaxResultsInteger = &swpdh
+
+var _ListBackupAccessPointsRequestMaxResultsInteger = &s7haU
+
+var _ListOfTags = &sDSNk
+var _ListOfTags_member = &s8uJf
+
+var _ListRestoreTestingPlansInputMaxResultsInteger = &sMzEI
+
+var _ListRestoreTestingSelectionsInputMaxResultsInteger = &sZoMT
+
+var _ListScanJobsInputMaxResultsInteger = &sMztD
+
+var LocalBackupConfiguration = &sneQO
+var LocalBackupConfiguration_BackupToLocalVaultOnly = &s2bNp
+var LocalBackupConfiguration_DeleteAfterDays = &sJ7Kd
+var LocalBackupConfiguration_DeleteAfterNextBackup = &s4lBX
+
+var _Long = &shAv0
+
+var _Long2 = &sUp9P
+
+var MalwareScanner = &sWgqj
+var MalwareScanner_GUARDDUTY = &sDLXK
+
+var _MaxFrameworkInputs = &s1kWs
+
+var _MaxResults = &sXYwW
+
+var _MaxScheduledRunsPreview = &s8P1L
+
+var _MessageCategory = &sRgdr
+
+var _Metadata = &sAobr
+var _Metadata_key = &srDg5
+var _Metadata_value = &smqdo
+
+var _MetadataKey = &sTL6s
+
+var _MetadataValue = &sGVF2
+
+var MissingParameterValueException = &sYnqx
+var MissingParameterValueException_Code = &sUzxv
+var MissingParameterValueException_Message = &sGY2G
+var MissingParameterValueException_Type = &sx4kH
+var MissingParameterValueException_Context = &svC7M
+
+var MpaRevokeSessionStatus = &sxkb6
+var MpaRevokeSessionStatus_PENDING = &sjQMH
+var MpaRevokeSessionStatus_FAILED = &sZbxW
+
+var MpaSessionStatus = &sNPu5
+var MpaSessionStatus_PENDING = &sfcYZ
+var MpaSessionStatus_APPROVED = &spi3W
+var MpaSessionStatus_FAILED = &sEuTx
+
+var _ParameterName = &s7vPC
+
+var _ParameterValue = &sKiVK
+
+var ProtectedResource = &syDnR
+var ProtectedResource_ResourceArn = &scHXq
+var ProtectedResource_ResourceType = &s0Hf0
+var ProtectedResource_LastBackupTime = &speWP
+var ProtectedResource_ResourceName = &sL40I
+var ProtectedResource_LastBackupVaultArn = &sHy60
+var ProtectedResource_LastRecoveryPointArn = &sGkzZ
+
+var ProtectedResourceConditions = &steNL
+var ProtectedResourceConditions_StringEquals = &sjwpw
+var ProtectedResourceConditions_StringNotEquals = &sRXX5
+
+var _ProtectedResourcesList = &s3B5P
+var _ProtectedResourcesList_member = &sTmwu
+
+var _RecoveryPointArn = &sl2I7
+
+var RecoveryPointByBackupVault = &s1uB9
+var RecoveryPointByBackupVault_RecoveryPointArn = &sJPTO
+var RecoveryPointByBackupVault_BackupVaultName = &sYKrq
+var RecoveryPointByBackupVault_BackupVaultArn = &s7UlA
+var RecoveryPointByBackupVault_SourceBackupVaultArn = &sBhnd
+var RecoveryPointByBackupVault_ResourceArn = &scIEm
+var RecoveryPointByBackupVault_ResourceType = &sqBZF
+var RecoveryPointByBackupVault_CreatedBy = &sYqZ9
+var RecoveryPointByBackupVault_IamRoleArn = &sNrt9
+var RecoveryPointByBackupVault_Status = &sEUdW
+var RecoveryPointByBackupVault_StatusMessage = &sQveP
+var RecoveryPointByBackupVault_CreationDate = &swqIe
+var RecoveryPointByBackupVault_InitiationDate = &sDz1n
+var RecoveryPointByBackupVault_CompletionDate = &sgSLj
+var RecoveryPointByBackupVault_BackupSizeInBytes = &sEW5P
+var RecoveryPointByBackupVault_CalculatedLifecycle = &sIGnT
+var RecoveryPointByBackupVault_Lifecycle = &sYhjf
+var RecoveryPointByBackupVault_EncryptionKeyArn = &ssiKP
+var RecoveryPointByBackupVault_IsEncrypted = &sUP7X
+var RecoveryPointByBackupVault_LastRestoreTime = &slYu6
+var RecoveryPointByBackupVault_ParentRecoveryPointArn = &snc62
+var RecoveryPointByBackupVault_CompositeMemberIdentifier = &s5kak
+var RecoveryPointByBackupVault_IsParent = &sXxca
+var RecoveryPointByBackupVault_ResourceName = &sLLdw
+var RecoveryPointByBackupVault_VaultType = &sHbi4
+var RecoveryPointByBackupVault_IndexStatus = &sViJQ
+var RecoveryPointByBackupVault_IndexStatusMessage = &sf0qZ
+var RecoveryPointByBackupVault_EncryptionKeyType = &so5BR
+var RecoveryPointByBackupVault_AggregatedScanResult = &svjcM
+
+var _RecoveryPointByBackupVaultList = &ssjzj
+var _RecoveryPointByBackupVaultList_member = &sgcjc
+
+var RecoveryPointByResource = &sEfo6
+var RecoveryPointByResource_RecoveryPointArn = &sbhUc
+var RecoveryPointByResource_CreationDate = &sj7gw
+var RecoveryPointByResource_Status = &sKAUT
+var RecoveryPointByResource_StatusMessage = &syVAI
+var RecoveryPointByResource_EncryptionKeyArn = &s8X7C
+var RecoveryPointByResource_BackupSizeBytes = &sv5K6
+var RecoveryPointByResource_BackupVaultName = &seUHT
+var RecoveryPointByResource_IsParent = &spRlR
+var RecoveryPointByResource_ParentRecoveryPointArn = &sjSL7
+var RecoveryPointByResource_ResourceName = &sTEE8
+var RecoveryPointByResource_VaultType = &sqkhg
+var RecoveryPointByResource_IndexStatus = &sdl6D
+var RecoveryPointByResource_IndexStatusMessage = &sVqVs
+var RecoveryPointByResource_EncryptionKeyType = &scIqg
+var RecoveryPointByResource_AggregatedScanResult = &sKePn
+
+var _RecoveryPointByResourceList = &slfLM
+var _RecoveryPointByResourceList_member = &s49CX
+
+var RecoveryPointCreator = &s0nWf
+var RecoveryPointCreator_BackupPlanId = &sUL7B
+var RecoveryPointCreator_BackupPlanArn = &sdV17
+var RecoveryPointCreator_BackupPlanName = &scOOw
+var RecoveryPointCreator_BackupPlanVersion = &stVvt
+var RecoveryPointCreator_BackupRuleId = &s1nvO
+var RecoveryPointCreator_BackupRuleName = &sfVKH
+var RecoveryPointCreator_BackupRuleCron = &sZUoF
+var RecoveryPointCreator_BackupRuleTimezone = &shLlW
+
+var RecoveryPointMember = &smxzp
+var RecoveryPointMember_RecoveryPointArn = &sgJfx
+var RecoveryPointMember_ResourceArn = &svcSY
+var RecoveryPointMember_ResourceType = &skGoo
+var RecoveryPointMember_BackupVaultName = &suVvA
+
+var RecoveryPointSelection = &svTWF
+var RecoveryPointSelection_VaultNames = &s8e3v
+var RecoveryPointSelection_ResourceIdentifiers = &ssDqM
+var RecoveryPointSelection_DateRange = &sjUxL
+
+var _RecoveryPointsList = &sM0GW
+var _RecoveryPointsList_member = &sPgc7
+
+var RecoveryPointStatus = &sbIhx
+var RecoveryPointStatus_COMPLETED = &s2oEy
+var RecoveryPointStatus_PARTIAL = &sWYyk
+var RecoveryPointStatus_DELETING = &szI31
+var RecoveryPointStatus_EXPIRED = &sXwES
+var RecoveryPointStatus_AVAILABLE = &sflwE
+var RecoveryPointStatus_STOPPED = &syYyJ
+var RecoveryPointStatus_CREATING = &saS4c
+
+var _Region = &ssvEb
+
+var ReportDeliveryChannel = &sG8Ou
+var ReportDeliveryChannel_S3BucketName = &szueg
+var ReportDeliveryChannel_S3KeyPrefix = &s2j4Y
+var ReportDeliveryChannel_Formats = &saZQX
+
+var ReportDestination = &snLVh
+var ReportDestination_S3BucketName = &sY2sO
+var ReportDestination_S3Keys = &sHSyH
+
+var ReportJob = &sxzj7
+var ReportJob_ReportJobId = &stXDk
+var ReportJob_ReportPlanArn = &syZEo
+var ReportJob_ReportTemplate = &sBO6D
+var ReportJob_CreationTime = &sl4ZH
+var ReportJob_CompletionTime = &sV7qc
+var ReportJob_Status = &sNTPn
+var ReportJob_StatusMessage = &sJ6Np
+var ReportJob_ReportDestination = &syz9s
+
+var _ReportJobId = &s6JpF
+
+var _ReportJobList = &sAO9M
+var _ReportJobList_member = &scqQ9
+
+var ReportPlan = &sD8EA
+var ReportPlan_ReportPlanArn = &sxOPL
+var ReportPlan_ReportPlanName = &saclJ
+var ReportPlan_ReportPlanDescription = &s3VXh
+var ReportPlan_ReportSetting = &sml7F
+var ReportPlan_ReportDeliveryChannel = &sXQeQ
+var ReportPlan_DeploymentStatus = &skbQc
+var ReportPlan_CreationTime = &sU8CX
+var ReportPlan_LastAttemptedExecutionTime = &sOMof
+var ReportPlan_LastSuccessfulExecutionTime = &s7vJm
+
+var _ReportPlanDescription = &skBDb
+
+var _ReportPlanList = &sV6qo
+var _ReportPlanList_member = &scKt7
+
+var _ReportPlanName = &szZS5
+
+var ReportSetting = &sViP2
+var ReportSetting_ReportTemplate = &st3of
+var ReportSetting_FrameworkArns = &svJSR
+var ReportSetting_NumberOfFrameworks = &skWWc
+var ReportSetting_Accounts = &sC82S
+var ReportSetting_OrganizationUnits = &sfTet
+var ReportSetting_Regions = &sOWqL
+
+var ReportsInS3Configuration = &slDoq
+var ReportsInS3Configuration_BucketName = &sjxG8
+var ReportsInS3Configuration_KeyPrefix = &so2bo
+var ReportsInS3Configuration_ExpectedBucketOwner = &s1DjX
+var ReportsInS3Configuration_ResourceTypes = &ssWrH
+
+var _RequesterComment = &sop70
+
+var _ResourceArn = &sL3Ec
+
+var _ResourceArns = &sCmua
+var _ResourceArns_member = &skE7L
+
+var _ResourceIdentifiers = &spBnT
+var _ResourceIdentifiers_member = &s6e1t
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Code = &s40ow
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_Type = &skDB3
+var ResourceNotFoundException_Context = &sOazh
+
+var ResourceSelection = &ssXYQ
+var ResourceSelection_Resources = &seKrU
+var ResourceSelection_TieringDownSettingsInDays = &sN3T5
+var ResourceSelection_ResourceType = &svJfG
+
+var _ResourceSelections = &sziBD
+var _ResourceSelections_member = &sCPwT
+
+var _ResourceType = &sgfo9
+
+var _ResourceTypeList = &sxM32
+var _ResourceTypeList_member = &snu4E
+
+var _ResourceTypeManagementPreference = &siPsL
+var _ResourceTypeManagementPreference_key = &snAjp
+var _ResourceTypeManagementPreference_value = &s6yle
+
+var _ResourceTypeOptInIncremental = &sVgOe
+var _ResourceTypeOptInIncremental_key = &sZ42f
+var _ResourceTypeOptInIncremental_value = &sSJJy
+
+var _ResourceTypeOptInPreference = &srcz1
+var _ResourceTypeOptInPreference_key = &sgtNU
+var _ResourceTypeOptInPreference_value = &sh4U2
+
+var _ResourceTypes = &sI62q
+var _ResourceTypes_member = &sOoS1
+
+var _RestoreAccessBackupVaultList = &sa0ju
+var _RestoreAccessBackupVaultList_member = &sNiyi
+
+var RestoreAccessBackupVaultListMember = &sN1kr
+var RestoreAccessBackupVaultListMember_RestoreAccessBackupVaultArn = &sQfzx
+var RestoreAccessBackupVaultListMember_CreationDate = &sZHvW
+var RestoreAccessBackupVaultListMember_ApprovalDate = &sqYnj
+var RestoreAccessBackupVaultListMember_VaultState = &sWtRX
+var RestoreAccessBackupVaultListMember_LatestRevokeRequest = &s0eSp
+
+var RestoreDeletionStatus = &sOt75
+var RestoreDeletionStatus_DELETING = &syoah
+var RestoreDeletionStatus_FAILED = &sVhAt
+var RestoreDeletionStatus_SUCCESSFUL = &sHsN2
+
+var RestoreJobCreator = &s62hD
+var RestoreJobCreator_RestoreTestingPlanArn = &sARrO
+
+var _RestoreJobId = &s95ZP
+
+var _RestoreJobsList = &sTOxd
+var _RestoreJobsList_member = &s3WIc
+
+var RestoreJobsListMember = &shPKe
+var RestoreJobsListMember_AccountId = &sjFUh
+var RestoreJobsListMember_RestoreJobId = &sBRdm
+var RestoreJobsListMember_RecoveryPointArn = &s3mzE
+var RestoreJobsListMember_SourceResourceArn = &sRmnN
+var RestoreJobsListMember_BackupVaultArn = &soGl4
+var RestoreJobsListMember_CreationDate = &sUBTC
+var RestoreJobsListMember_CompletionDate = &sTaPO
+var RestoreJobsListMember_Status = &sZ6VT
+var RestoreJobsListMember_StatusMessage = &saYbu
+var RestoreJobsListMember_PercentDone = &sW8N1
+var RestoreJobsListMember_BackupSizeInBytes = &sFiDO
+var RestoreJobsListMember_IamRoleArn = &s1doT
+var RestoreJobsListMember_ExpectedCompletionTimeMinutes = &sEZJ6
+var RestoreJobsListMember_CreatedResourceArn = &sy85j
+var RestoreJobsListMember_ResourceType = &s3d5b
+var RestoreJobsListMember_RecoveryPointCreationDate = &svKHv
+var RestoreJobsListMember_IsParent = &sUkTF
+var RestoreJobsListMember_ParentJobId = &sLUXL
+var RestoreJobsListMember_CreatedBy = &sbHqE
+var RestoreJobsListMember_ValidationStatus = &sjTYS
+var RestoreJobsListMember_ValidationStatusMessage = &syNjq
+var RestoreJobsListMember_DeletionStatus = &s1eLg
+var RestoreJobsListMember_DeletionStatusMessage = &sMV0m
+
+var RestoreJobState = &sZxIy
+var RestoreJobState_CREATED = &sIWEP
+var RestoreJobState_PENDING = &s50LK
+var RestoreJobState_RUNNING = &sCFRo
+var RestoreJobState_ABORTED = &sK31h
+var RestoreJobState_COMPLETED = &sQuOT
+var RestoreJobState_FAILED = &sEAwY
+var RestoreJobState_AGGREGATE_ALL = &sbHIe
+var RestoreJobState_ANY = &swGbN
+
+var RestoreJobStatus = &s3A4O
+var RestoreJobStatus_PENDING = &sD1Bt
+var RestoreJobStatus_RUNNING = &sTqyr
+var RestoreJobStatus_COMPLETED = &sDtX3
+var RestoreJobStatus_ABORTED = &sRzig
+var RestoreJobStatus_FAILED = &snkMp
+
+var RestoreJobSummary = &s8wPT
+var RestoreJobSummary_Region = &skx7c
+var RestoreJobSummary_AccountId = &seQRs
+var RestoreJobSummary_State = &sESn5
+var RestoreJobSummary_ResourceType = &sRuvL
+var RestoreJobSummary_Count = &s5yh5
+var RestoreJobSummary_StartTime = &s5gT7
+var RestoreJobSummary_EndTime = &sNK8g
+
+var _RestoreJobSummaryList = &sxA54
+var _RestoreJobSummaryList_member = &spN6G
+
+var RestoreTestingPlanForCreate = &sjXrm
+var RestoreTestingPlanForCreate_RecoveryPointSelection = &sRQry
+var RestoreTestingPlanForCreate_RestoreTestingPlanName = &sHHf8
+var RestoreTestingPlanForCreate_ScheduleExpression = &st7C8
+var RestoreTestingPlanForCreate_ScheduleExpressionTimezone = &sjiAn
+var RestoreTestingPlanForCreate_StartWindowHours = &seMSB
+
+var RestoreTestingPlanForGet = &sAUiT
+var RestoreTestingPlanForGet_CreationTime = &sDusB
+var RestoreTestingPlanForGet_CreatorRequestId = &sewQI
+var RestoreTestingPlanForGet_LastExecutionTime = &sQX9O
+var RestoreTestingPlanForGet_LastUpdateTime = &s7uav
+var RestoreTestingPlanForGet_RecoveryPointSelection = &sqgqZ
+var RestoreTestingPlanForGet_RestoreTestingPlanArn = &sKdZ6
+var RestoreTestingPlanForGet_RestoreTestingPlanName = &sNTfd
+var RestoreTestingPlanForGet_ScheduleExpression = &sngKn
+var RestoreTestingPlanForGet_ScheduleExpressionTimezone = &sNiwt
+var RestoreTestingPlanForGet_StartWindowHours = &sayza
+
+var RestoreTestingPlanForList = &sbhHR
+var RestoreTestingPlanForList_CreationTime = &s3DdA
+var RestoreTestingPlanForList_LastExecutionTime = &ssND6
+var RestoreTestingPlanForList_LastUpdateTime = &sogfk
+var RestoreTestingPlanForList_RestoreTestingPlanArn = &s82DC
+var RestoreTestingPlanForList_RestoreTestingPlanName = &skBar
+var RestoreTestingPlanForList_ScheduleExpression = &sysS7
+var RestoreTestingPlanForList_ScheduleExpressionTimezone = &sX8lJ
+var RestoreTestingPlanForList_StartWindowHours = &sKM2z
+
+var RestoreTestingPlanForUpdate = &s6koJ
+var RestoreTestingPlanForUpdate_RecoveryPointSelection = &smkWQ
+var RestoreTestingPlanForUpdate_ScheduleExpression = &s3oPe
+var RestoreTestingPlanForUpdate_ScheduleExpressionTimezone = &sx2wi
+var RestoreTestingPlanForUpdate_StartWindowHours = &silDI
+
+var _RestoreTestingPlans = &s3fI7
+var _RestoreTestingPlans_member = &sld6s
+
+var RestoreTestingRecoveryPointSelection = &sCo5Y
+var RestoreTestingRecoveryPointSelection_Algorithm = &s8AC6
+var RestoreTestingRecoveryPointSelection_ExcludeVaults = &sdrtP
+var RestoreTestingRecoveryPointSelection_IncludeVaults = &sddo9
+var RestoreTestingRecoveryPointSelection_RecoveryPointTypes = &sptSc
+var RestoreTestingRecoveryPointSelection_SelectionWindowDays = &sb0tG
+
+var RestoreTestingRecoveryPointSelectionAlgorithm = &sjyXw
+var RestoreTestingRecoveryPointSelectionAlgorithm_LATEST_WITHIN_WINDOW = &s1yRX
+var RestoreTestingRecoveryPointSelectionAlgorithm_RANDOM_WITHIN_WINDOW = &sAutZ
+
+var RestoreTestingRecoveryPointType = &svVbU
+var RestoreTestingRecoveryPointType_CONTINUOUS = &s9kwi
+var RestoreTestingRecoveryPointType_SNAPSHOT = &smfRh
+
+var _RestoreTestingRecoveryPointTypeList = &s5qXc
+var _RestoreTestingRecoveryPointTypeList_member = &scTXN
+
+var RestoreTestingSelectionForCreate = &sDOZC
+var RestoreTestingSelectionForCreate_IamRoleArn = &sNZWL
+var RestoreTestingSelectionForCreate_ProtectedResourceArns = &sBdcY
+var RestoreTestingSelectionForCreate_ProtectedResourceConditions = &sNQfG
+var RestoreTestingSelectionForCreate_ProtectedResourceType = &sC2E1
+var RestoreTestingSelectionForCreate_RestoreMetadataOverrides = &slr89
+var RestoreTestingSelectionForCreate_RestoreTestingSelectionName = &sZ71G
+var RestoreTestingSelectionForCreate_ValidationWindowHours = &shrFR
+
+var RestoreTestingSelectionForGet = &snLiO
+var RestoreTestingSelectionForGet_CreationTime = &sOQ5l
+var RestoreTestingSelectionForGet_CreatorRequestId = &s9q7q
+var RestoreTestingSelectionForGet_IamRoleArn = &sdyOj
+var RestoreTestingSelectionForGet_ProtectedResourceArns = &sHIEf
+var RestoreTestingSelectionForGet_ProtectedResourceConditions = &sXgtJ
+var RestoreTestingSelectionForGet_ProtectedResourceType = &sEDs9
+var RestoreTestingSelectionForGet_RestoreMetadataOverrides = &sJSvb
+var RestoreTestingSelectionForGet_RestoreTestingPlanName = &sJOdS
+var RestoreTestingSelectionForGet_RestoreTestingSelectionName = &s2p6F
+var RestoreTestingSelectionForGet_ValidationWindowHours = &syqYD
+
+var RestoreTestingSelectionForList = &sVpJC
+var RestoreTestingSelectionForList_CreationTime = &sbJaW
+var RestoreTestingSelectionForList_IamRoleArn = &stvPZ
+var RestoreTestingSelectionForList_ProtectedResourceType = &sIJSN
+var RestoreTestingSelectionForList_RestoreTestingPlanName = &sFgdk
+var RestoreTestingSelectionForList_RestoreTestingSelectionName = &sLNaY
+var RestoreTestingSelectionForList_ValidationWindowHours = &syqh8
+
+var RestoreTestingSelectionForUpdate = &sp7r6
+var RestoreTestingSelectionForUpdate_IamRoleArn = &sl6fp
+var RestoreTestingSelectionForUpdate_ProtectedResourceArns = &shTsG
+var RestoreTestingSelectionForUpdate_ProtectedResourceConditions = &sqzx2
+var RestoreTestingSelectionForUpdate_RestoreMetadataOverrides = &sW068
+var RestoreTestingSelectionForUpdate_ValidationWindowHours = &sS93u
+
+var _RestoreTestingSelections = &sSl4D
+var _RestoreTestingSelections_member = &sWItd
+
+var RestoreValidationStatus = &stbli
+var RestoreValidationStatus_FAILED = &snLLr
+var RestoreValidationStatus_SUCCESSFUL = &s6ibT
+var RestoreValidationStatus_TIMED_OUT = &sGgCB
+var RestoreValidationStatus_VALIDATING = &sZUb6
+
+var RuleExecutionType = &sAQ4e
+var RuleExecutionType_CONTINUOUS = &sS33A
+var RuleExecutionType_SNAPSHOTS = &sOS7F
+var RuleExecutionType_CONTINUOUS_AND_SNAPSHOTS = &sL62C
+
+var _S3BucketName = &soY9E
+
+var _S3KeyPrefix = &sM5VI
+
+var ScanAction = &sCr2s
+var ScanAction_MalwareScanner = &sAIlC
+var ScanAction_ScanMode = &seEIJ
+
+var _ScanActions = &sDPnE
+var _ScanActions_member = &scR6D
+
+var ScanFinding = &sfPeM
+var ScanFinding_MALWARE = &sOHix
+
+var _ScanFindings = &sg7DV
+var _ScanFindings_member = &skFEx
+
+var ScanJob = &sUI38
+var ScanJob_AccountId = &saXcg
+var ScanJob_BackupVaultArn = &sSKmk
+var ScanJob_BackupVaultName = &sGBLM
+var ScanJob_CompletionDate = &sUl5x
+var ScanJob_ContinuousScanEndTime = &soaJq
+var ScanJob_ContinuousScanStartTime = &sXits
+var ScanJob_CreatedBy = &swkWy
+var ScanJob_CreationDate = &szKf8
+var ScanJob_IamRoleArn = &sQrNN
+var ScanJob_MalwareScanner = &sLvBB
+var ScanJob_RecoveryPointArn = &smD3I
+var ScanJob_ResourceArn = &s3Bly
+var ScanJob_ResourceName = &s3tjI
+var ScanJob_ResourceType = &sZzf8
+var ScanJob_ScanBaseRecoveryPointArn = &stoWU
+var ScanJob_ScanId = &sVheY
+var ScanJob_ScanJobId = &s6qPb
+var ScanJob_ScanMode = &seFYu
+var ScanJob_ScanResult = &saSPS
+var ScanJob_ScannerRoleArn = &so5eN
+var ScanJob_State = &sCE1D
+var ScanJob_StatusMessage = &sbxNQ
+
+var ScanJobCreator = &sVpvv
+var ScanJobCreator_BackupPlanArn = &sMXLh
+var ScanJobCreator_BackupPlanId = &spBpq
+var ScanJobCreator_BackupPlanVersion = &s8knc
+var ScanJobCreator_BackupRuleId = &sjQ0Y
+
+var _ScanJobs = &s6kns
+var _ScanJobs_member = &sPGNk
+
+var ScanJobState = &sgq5o
+var ScanJobState_COMPLETED = &sJtTm
+var ScanJobState_COMPLETED_WITH_ISSUES = &sEgkr
+var ScanJobState_FAILED = &sXv2y
+var ScanJobState_CANCELED = &sF4m1
+
+var ScanJobStatus = &scU39
+var ScanJobStatus_CREATED = &s0Kyz
+var ScanJobStatus_COMPLETED = &sS61p
+var ScanJobStatus_COMPLETED_WITH_ISSUES = &srqaV
+var ScanJobStatus_RUNNING = &sESET
+var ScanJobStatus_FAILED = &spQNE
+var ScanJobStatus_CANCELED = &s8f7s
+var ScanJobStatus_AGGREGATE_ALL = &sn5sd
+var ScanJobStatus_ANY = &syHx3
+
+var ScanJobSummary = &sAy7p
+var ScanJobSummary_Region = &sWExn
+var ScanJobSummary_AccountId = &sZOqn
+var ScanJobSummary_State = &sbDmK
+var ScanJobSummary_ResourceType = &sAPgP
+var ScanJobSummary_Count = &souvW
+var ScanJobSummary_StartTime = &sJBy9
+var ScanJobSummary_EndTime = &sUQxG
+var ScanJobSummary_MalwareScanner = &sj1JA
+var ScanJobSummary_ScanResultStatus = &stzKZ
+
+var _ScanJobSummaryList = &sJTir
+var _ScanJobSummaryList_member = &sCcsp
+
+var ScanMode = &svQbf
+var ScanMode_FULL_SCAN = &shrrH
+var ScanMode_INCREMENTAL_SCAN = &sXqXZ
+
+var ScanResourceType = &sIcLV
+var ScanResourceType_EBS = &sSZ3E
+var ScanResourceType_EC2 = &soAQQ
+var ScanResourceType_S3 = &shvpj
+
+var ScanResult = &sQluy
+var ScanResult_MalwareScanner = &sfrZz
+var ScanResult_ScanJobState = &ss9kD
+var ScanResult_LastScanTimestamp = &sUWW3
+var ScanResult_Findings = &sGFI4
+
+var ScanResultInfo = &suZQz
+var ScanResultInfo_ScanResultStatus = &sTTcq
+
+var _ScanResults = &svfAl
+var _ScanResults_member = &sjbFQ
+
+var ScanResultStatus = &sOjiv
+var ScanResultStatus_NO_THREATS_FOUND = &sSE1L
+var ScanResultStatus_THREATS_FOUND = &s4f7E
+var ScanResultStatus_UNKNOWN = &sFjhA
+
+var ScanSetting = &sDkyS
+var ScanSetting_MalwareScanner = &sHKaz
+var ScanSetting_ResourceTypes = &swnx2
+var ScanSetting_ScannerRoleArn = &shYPA
+
+var _ScanSettings = &sT18i
+var _ScanSettings_member = &sdcp2
+
+var ScanState = &sIemS
+var ScanState_CANCELED = &s95jX
+var ScanState_COMPLETED = &sbS7j
+var ScanState_COMPLETED_WITH_ISSUES = &sb1Cw
+var ScanState_CREATED = &sjCCn
+var ScanState_FAILED = &sAhB5
+var ScanState_RUNNING = &sHLEg
+
+var ScheduledPlanExecutionMember = &s6axI
+var ScheduledPlanExecutionMember_ExecutionTime = &sz3wd
+var ScheduledPlanExecutionMember_RuleId = &seyW9
+var ScheduledPlanExecutionMember_RuleExecutionType = &srwXb
+
+var _ScheduledRunsPreview = &sox92
+var _ScheduledRunsPreview_member = &s8z42
+
+var _SensitiveStringMap = &svlfn
+var _SensitiveStringMap_key = &s0pJP
+var _SensitiveStringMap_value = &s787Q
+
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_Code = &siIOT
+var ServiceUnavailableException_Message = &sdz7I
+var ServiceUnavailableException_Type = &sirGD
+var ServiceUnavailableException_Context = &sSnbm
+
+var StorageClass = &sYOWC
+var StorageClass_WARM = &serPn
+var StorageClass_COLD = &s5LDo
+var StorageClass_DELETED = &sXQdx
+
+var _string = &s3cUl
+
+var _stringList = &spFSO
+var _stringList_member = &sdH3A
+
+var _stringMap = &smrbc
+var _stringMap_key = &s72Zr
+var _stringMap_value = &shHRh
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagMapKeyString = &s6JwG
+
+var _TagMapValueString = &soDVh
+
+var _Tags = &soKcR
+var _Tags_key = &sprvF
+var _Tags_value = &sdVqP
+
+var _TagValue = &sH8rv
+
+var TieringConfiguration = &sVQS1
+var TieringConfiguration_TieringConfigurationName = &sTe5e
+var TieringConfiguration_TieringConfigurationArn = &snTlv
+var TieringConfiguration_BackupVaultName = &sxr4o
+var TieringConfiguration_ResourceSelection = &ss1xs
+var TieringConfiguration_CreatorRequestId = &sV1zC
+var TieringConfiguration_CreationTime = &sWFuV
+var TieringConfiguration_LastUpdatedTime = &svQRJ
+
+var TieringConfigurationInputForCreate = &s7sKt
+var TieringConfigurationInputForCreate_TieringConfigurationName = &ssQ5j
+var TieringConfigurationInputForCreate_BackupVaultName = &sr8BK
+var TieringConfigurationInputForCreate_ResourceSelection = &shnRp
+
+var TieringConfigurationInputForUpdate = &sftIo
+var TieringConfigurationInputForUpdate_ResourceSelection = &sXHgU
+var TieringConfigurationInputForUpdate_BackupVaultName = &sJHXv
+
+var _TieringConfigurationName = &s1Jx6
+
+var _TieringConfigurationsList = &sYT9c
+var _TieringConfigurationsList_member = &sERjz
+
+var TieringConfigurationsListMember = &sJtd2
+var TieringConfigurationsListMember_TieringConfigurationArn = &sNBer
+var TieringConfigurationsListMember_TieringConfigurationName = &st1Nd
+var TieringConfigurationsListMember_BackupVaultName = &sTqRJ
+var TieringConfigurationsListMember_CreationTime = &soBg7
+var TieringConfigurationsListMember_LastUpdatedTime = &snuXN
+
+var _TieringDownSettingsInDays = &siP6h
+
+var _timestamp = &sZrIO
+
+var _Timezone = &sYBYL
+
+var _VaultNames = &sKZYL
+var _VaultNames_member = &syoXm
+
+var VaultState = &sAbAX
+var VaultState_CREATING = &sUDu8
+var VaultState_AVAILABLE = &saqbY
+var VaultState_FAILED = &sLaXw
+
+var VaultType = &sqMZA
+var VaultType_BACKUP_VAULT = &s4uBN
+var VaultType_LOGICALLY_AIR_GAPPED_BACKUP_VAULT = &s5WMt
+var VaultType_RESTORE_ACCESS_BACKUP_VAULT = &sSmzf
+var VaultType_LOCAL_BACKUP_VAULT = &sdL5q
+
+var _WindowMinutes = &saRRT
+
+var AssociateBackupVaultMpaApprovalTeamInput = &sCRQM
+var AssociateBackupVaultMpaApprovalTeamInput_BackupVaultName = &sACEJ
+var AssociateBackupVaultMpaApprovalTeamInput_MpaApprovalTeamArn = &sUub2
+var AssociateBackupVaultMpaApprovalTeamInput_RequesterComment = &sUWm2
+
+var CancelLegalHoldInput = &sbx41
+var CancelLegalHoldInput_LegalHoldId = &sDuYx
+var CancelLegalHoldInput_CancelDescription = &sjLld
+var CancelLegalHoldInput_RetainRecordInDays = &s1jLc
+
+var CancelLegalHoldOutput = &sGPvx
+
+var CreateBackupAccessPointRequest = &sW0Xe
+var CreateBackupAccessPointRequest_AccessPointMetadata = &sEuu2
+var CreateBackupAccessPointRequest_AccessPointPolicy = &sZ6Av
+var CreateBackupAccessPointRequest_Name = &swmkp
+var CreateBackupAccessPointRequest_RecoveryPointArn = &seFB5
+var CreateBackupAccessPointRequest_Tags = &sI47j
+
+var CreateBackupAccessPointResponse = &s93NR
+var CreateBackupAccessPointResponse_AccessPointArn = &su9KC
+var CreateBackupAccessPointResponse_Status = &sfcR4
+
+var CreateBackupPlanInput = &sMSOP
+var CreateBackupPlanInput_BackupPlan = &sAJnu
+var CreateBackupPlanInput_BackupPlanTags = &s1aXq
+var CreateBackupPlanInput_CreatorRequestId = &szQjC
+
+var CreateBackupPlanOutput = &sWtr2
+var CreateBackupPlanOutput_BackupPlanId = &ssiss
+var CreateBackupPlanOutput_BackupPlanArn = &sJ4ht
+var CreateBackupPlanOutput_CreationDate = &s52zQ
+var CreateBackupPlanOutput_VersionId = &sL8ww
+var CreateBackupPlanOutput_AdvancedBackupSettings = &siuSO
+
+var CreateBackupSelectionInput = &sJG0C
+var CreateBackupSelectionInput_BackupPlanId = &sOBjH
+var CreateBackupSelectionInput_BackupSelection = &sVXcq
+var CreateBackupSelectionInput_CreatorRequestId = &sFmns
+
+var CreateBackupSelectionOutput = &s4TpO
+var CreateBackupSelectionOutput_SelectionId = &sSFeN
+var CreateBackupSelectionOutput_BackupPlanId = &sxbeG
+var CreateBackupSelectionOutput_CreationDate = &sdGQx
+
+var CreateBackupVaultInput = &s2NOo
+var CreateBackupVaultInput_BackupVaultName = &sgi0L
+var CreateBackupVaultInput_BackupVaultTags = &sOD3S
+var CreateBackupVaultInput_EncryptionKeyArn = &suqnf
+var CreateBackupVaultInput_CreatorRequestId = &szBkT
+
+var CreateBackupVaultOutput = &sF6Lt
+var CreateBackupVaultOutput_BackupVaultName = &slhkJ
+var CreateBackupVaultOutput_BackupVaultArn = &sF6WC
+var CreateBackupVaultOutput_CreationDate = &sSNxD
+
+var CreateFrameworkInput = &sK8bH
+var CreateFrameworkInput_FrameworkName = &saOXa
+var CreateFrameworkInput_FrameworkDescription = &s8lOY
+var CreateFrameworkInput_FrameworkControls = &shCBM
+var CreateFrameworkInput_IdempotencyToken = &s1wTS
+var CreateFrameworkInput_FrameworkTags = &soL3d
+
+var CreateFrameworkOutput = &sLC3l
+var CreateFrameworkOutput_FrameworkName = &sBp1w
+var CreateFrameworkOutput_FrameworkArn = &srWNJ
+
+var CreateLegalHoldInput = &sXIAP
+var CreateLegalHoldInput_Title = &s0Ic9
+var CreateLegalHoldInput_Description = &sEoke
+var CreateLegalHoldInput_IdempotencyToken = &sPjxs
+var CreateLegalHoldInput_RecoveryPointSelection = &sj7IW
+var CreateLegalHoldInput_Tags = &sc4uI
+
+var CreateLegalHoldOutput = &sPZal
+var CreateLegalHoldOutput_Title = &sPb3a
+var CreateLegalHoldOutput_Status = &sXsV7
+var CreateLegalHoldOutput_Description = &sKgl1
+var CreateLegalHoldOutput_LegalHoldId = &s3sGz
+var CreateLegalHoldOutput_LegalHoldArn = &sOwKj
+var CreateLegalHoldOutput_CreationDate = &sBqsM
+var CreateLegalHoldOutput_RecoveryPointSelection = &scoEW
+
+var CreateLocalBackupVaultInput = &szI8M
+var CreateLocalBackupVaultInput_ApplianceArn = &sGUhI
+var CreateLocalBackupVaultInput_BackupVaultName = &sY9FP
+var CreateLocalBackupVaultInput_BackupVaultTags = &sOWS6
+var CreateLocalBackupVaultInput_EncryptionKeyArn = &soF40
+var CreateLocalBackupVaultInput_CreatorRequestId = &snEDL
+
+var CreateLocalBackupVaultOutput = &sd4tG
+var CreateLocalBackupVaultOutput_BackupVaultName = &s4sEZ
+var CreateLocalBackupVaultOutput_BackupVaultArn = &sgdJa
+var CreateLocalBackupVaultOutput_CreationDate = &sSx3e
+
+var CreateLogicallyAirGappedBackupVaultInput = &so7qB
+var CreateLogicallyAirGappedBackupVaultInput_BackupVaultName = &sz4ax
+var CreateLogicallyAirGappedBackupVaultInput_BackupVaultTags = &sbZon
+var CreateLogicallyAirGappedBackupVaultInput_CreatorRequestId = &seQ1c
+var CreateLogicallyAirGappedBackupVaultInput_MinRetentionDays = &shQoe
+var CreateLogicallyAirGappedBackupVaultInput_MaxRetentionDays = &sbzSa
+var CreateLogicallyAirGappedBackupVaultInput_EncryptionKeyArn = &snIW5
+
+var CreateLogicallyAirGappedBackupVaultOutput = &sQST2
+var CreateLogicallyAirGappedBackupVaultOutput_BackupVaultName = &sxSQi
+var CreateLogicallyAirGappedBackupVaultOutput_BackupVaultArn = &sCwpp
+var CreateLogicallyAirGappedBackupVaultOutput_CreationDate = &smAv2
+var CreateLogicallyAirGappedBackupVaultOutput_VaultState = &scdVt
+
+var CreateReportPlanInput = &sNvy8
+var CreateReportPlanInput_ReportPlanName = &smwyA
+var CreateReportPlanInput_ReportPlanDescription = &sIvEg
+var CreateReportPlanInput_ReportDeliveryChannel = &s4xBU
+var CreateReportPlanInput_ReportSetting = &sjHoN
+var CreateReportPlanInput_ReportPlanTags = &srb4e
+var CreateReportPlanInput_IdempotencyToken = &s6DQ0
+
+var CreateReportPlanOutput = &sxhK1
+var CreateReportPlanOutput_ReportPlanName = &sfaSy
+var CreateReportPlanOutput_ReportPlanArn = &sTeMK
+var CreateReportPlanOutput_CreationTime = &sOkfs
+
+var CreateRestoreAccessBackupVaultInput = &sLxFR
+var CreateRestoreAccessBackupVaultInput_SourceBackupVaultArn = &swP2G
+var CreateRestoreAccessBackupVaultInput_BackupVaultName = &stXvx
+var CreateRestoreAccessBackupVaultInput_BackupVaultTags = &sjc1c
+var CreateRestoreAccessBackupVaultInput_CreatorRequestId = &sEQa9
+var CreateRestoreAccessBackupVaultInput_RequesterComment = &sfxGS
+
+var CreateRestoreAccessBackupVaultOutput = &s0a83
+var CreateRestoreAccessBackupVaultOutput_RestoreAccessBackupVaultArn = &suYuo
+var CreateRestoreAccessBackupVaultOutput_VaultState = &svCWL
+var CreateRestoreAccessBackupVaultOutput_RestoreAccessBackupVaultName = &skHDf
+var CreateRestoreAccessBackupVaultOutput_CreationDate = &sZRPe
+
+var CreateRestoreTestingPlanInput = &sDIbz
+var CreateRestoreTestingPlanInput_CreatorRequestId = &sILLZ
+var CreateRestoreTestingPlanInput_RestoreTestingPlan = &sRVB0
+var CreateRestoreTestingPlanInput_Tags = &sCGks
+
+var CreateRestoreTestingPlanOutput = &sFvia
+var CreateRestoreTestingPlanOutput_CreationTime = &s4g0J
+var CreateRestoreTestingPlanOutput_RestoreTestingPlanArn = &swhMA
+var CreateRestoreTestingPlanOutput_RestoreTestingPlanName = &sjvSM
+
+var CreateRestoreTestingSelectionInput = &sHkGp
+var CreateRestoreTestingSelectionInput_CreatorRequestId = &s5I75
+var CreateRestoreTestingSelectionInput_RestoreTestingPlanName = &steZe
+var CreateRestoreTestingSelectionInput_RestoreTestingSelection = &sRALA
+
+var CreateRestoreTestingSelectionOutput = &sJYLn
+var CreateRestoreTestingSelectionOutput_CreationTime = &s4zTA
+var CreateRestoreTestingSelectionOutput_RestoreTestingPlanArn = &spgjZ
+var CreateRestoreTestingSelectionOutput_RestoreTestingPlanName = &s7eMg
+var CreateRestoreTestingSelectionOutput_RestoreTestingSelectionName = &scK4e
+
+var CreateTieringConfigurationInput = &sSUfN
+var CreateTieringConfigurationInput_TieringConfiguration = &slKpK
+var CreateTieringConfigurationInput_TieringConfigurationTags = &sNggn
+var CreateTieringConfigurationInput_CreatorRequestId = &s3cCE
+
+var CreateTieringConfigurationOutput = &sVIa4
+var CreateTieringConfigurationOutput_TieringConfigurationArn = &sv44e
+var CreateTieringConfigurationOutput_TieringConfigurationName = &sgOCZ
+var CreateTieringConfigurationOutput_CreationTime = &sKHfH
+
+var DeleteBackupAccessPointInput = &sFBwX
+var DeleteBackupAccessPointInput_AccessPointArn = &sw9xg
+
+var DeleteBackupPlanInput = &sB3EC
+var DeleteBackupPlanInput_BackupPlanId = &sjqCW
+
+var DeleteBackupPlanOutput = &sULdj
+var DeleteBackupPlanOutput_BackupPlanId = &sk7yP
+var DeleteBackupPlanOutput_BackupPlanArn = &shNlC
+var DeleteBackupPlanOutput_DeletionDate = &sYUSO
+var DeleteBackupPlanOutput_VersionId = &sMZpU
+
+var DeleteBackupSelectionInput = &sCv1A
+var DeleteBackupSelectionInput_BackupPlanId = &sNyP2
+var DeleteBackupSelectionInput_SelectionId = &s8I2x
+
+var DeleteBackupVaultAccessPolicyInput = &sAmIb
+var DeleteBackupVaultAccessPolicyInput_BackupVaultName = &scXdD
+
+var DeleteBackupVaultInput = &sm06b
+var DeleteBackupVaultInput_BackupVaultName = &s5uCq
+
+var DeleteBackupVaultLockConfigurationInput = &sMSiM
+var DeleteBackupVaultLockConfigurationInput_BackupVaultName = &sc1ED
+
+var DeleteBackupVaultNotificationsInput = &swbhO
+var DeleteBackupVaultNotificationsInput_BackupVaultName = &sqf2I
+
+var DeleteFrameworkInput = &sazTi
+var DeleteFrameworkInput_FrameworkName = &sWA6w
+
+var DeleteRecoveryPointInput = &s8J5H
+var DeleteRecoveryPointInput_BackupVaultName = &sGi96
+var DeleteRecoveryPointInput_RecoveryPointArn = &sftXp
+
+var DeleteReportPlanInput = &sDQIe
+var DeleteReportPlanInput_ReportPlanName = &s5aZd
+
+var DeleteRestoreTestingPlanInput = &s1rhM
+var DeleteRestoreTestingPlanInput_RestoreTestingPlanName = &sE9co
+
+var DeleteRestoreTestingSelectionInput = &sQUG1
+var DeleteRestoreTestingSelectionInput_RestoreTestingPlanName = &staJF
+var DeleteRestoreTestingSelectionInput_RestoreTestingSelectionName = &sPBpt
+
+var DeleteTieringConfigurationInput = &ssogp
+var DeleteTieringConfigurationInput_TieringConfigurationName = &sUwi9
+
+var DeleteTieringConfigurationOutput = &swUVp
+
+var DescribeBackupAccessPointInput = &sFIKx
+var DescribeBackupAccessPointInput_AccessPointArn = &s2m3B
+
+var DescribeBackupAccessPointResponse = &svwHT
+var DescribeBackupAccessPointResponse_AccessPointArn = &sakvW
+var DescribeBackupAccessPointResponse_AccessPointMetadata = &sM8xn
+var DescribeBackupAccessPointResponse_BackupVaultArn = &s4rSB
+var DescribeBackupAccessPointResponse_BackupVaultName = &scxaO
+var DescribeBackupAccessPointResponse_CreationTime = &soPJY
+var DescribeBackupAccessPointResponse_Name = &syrvQ
+var DescribeBackupAccessPointResponse_RecoveryPointArn = &sp4Pk
+var DescribeBackupAccessPointResponse_ResourceArn = &sD63v
+var DescribeBackupAccessPointResponse_ResourceType = &sOK2B
+var DescribeBackupAccessPointResponse_Status = &swZ8Y
+var DescribeBackupAccessPointResponse_StatusMessage = &s5URL
+
+var DescribeBackupJobInput = &sIMQ2
+var DescribeBackupJobInput_BackupJobId = &sL5x1
+
+var DescribeBackupJobOutput = &ss0eW
+var DescribeBackupJobOutput_AccountId = &s6IaQ
+var DescribeBackupJobOutput_BackupJobId = &stzR4
+var DescribeBackupJobOutput_BackupVaultName = &ssE64
+var DescribeBackupJobOutput_RecoveryPointLifecycle = &sHI0O
+var DescribeBackupJobOutput_BackupVaultArn = &slJec
+var DescribeBackupJobOutput_VaultType = &sgt5z
+var DescribeBackupJobOutput_VaultLockState = &stx5N
+var DescribeBackupJobOutput_RecoveryPointArn = &sZhED
+var DescribeBackupJobOutput_EncryptionKeyArn = &si3pb
+var DescribeBackupJobOutput_IsEncrypted = &s0sPO
+var DescribeBackupJobOutput_ResourceArn = &svxCB
+var DescribeBackupJobOutput_CreationDate = &sygqD
+var DescribeBackupJobOutput_CompletionDate = &s00Rp
+var DescribeBackupJobOutput_State = &shlVm
+var DescribeBackupJobOutput_StatusMessage = &swhdG
+var DescribeBackupJobOutput_PercentDone = &sliWz
+var DescribeBackupJobOutput_BackupSizeInBytes = &sc3OZ
+var DescribeBackupJobOutput_IamRoleArn = &sNeJ4
+var DescribeBackupJobOutput_CreatedBy = &spXNn
+var DescribeBackupJobOutput_ResourceType = &sL0o1
+var DescribeBackupJobOutput_BytesTransferred = &s2YM6
+var DescribeBackupJobOutput_ExpectedCompletionDate = &slOxE
+var DescribeBackupJobOutput_StartBy = &sbEsp
+var DescribeBackupJobOutput_BackupOptions = &slDfT
+var DescribeBackupJobOutput_BackupType = &sz8mE
+var DescribeBackupJobOutput_ParentJobId = &sP1Ce
+var DescribeBackupJobOutput_IsParent = &sKzDK
+var DescribeBackupJobOutput_NumberOfChildJobs = &sqgpS
+var DescribeBackupJobOutput_ChildJobsInState = &sRhxM
+var DescribeBackupJobOutput_ResourceName = &skOuF
+var DescribeBackupJobOutput_InitiationDate = &sUwgq
+var DescribeBackupJobOutput_MessageCategory = &saPq2
+var DescribeBackupJobOutput_JobStatusCode = &s1bMB
+
+var DescribeBackupVaultInput = &sJPgr
+var DescribeBackupVaultInput_BackupVaultName = &s6Yrk
+var DescribeBackupVaultInput_BackupVaultAccountId = &svLHE
+
+var DescribeBackupVaultOutput = &sK7hm
+var DescribeBackupVaultOutput_BackupVaultName = &sLNAc
+var DescribeBackupVaultOutput_BackupVaultArn = &sv0ju
+var DescribeBackupVaultOutput_VaultType = &sDTTq
+var DescribeBackupVaultOutput_VaultState = &sSCyQ
+var DescribeBackupVaultOutput_EncryptionKeyArn = &sBSxn
+var DescribeBackupVaultOutput_CreationDate = &sZtOV
+var DescribeBackupVaultOutput_CreatorRequestId = &stfgP
+var DescribeBackupVaultOutput_NumberOfRecoveryPoints = &spFTE
+var DescribeBackupVaultOutput_Locked = &seuKS
+var DescribeBackupVaultOutput_MinRetentionDays = &s73gc
+var DescribeBackupVaultOutput_MaxRetentionDays = &sl0yz
+var DescribeBackupVaultOutput_LockDate = &sCcRT
+var DescribeBackupVaultOutput_SourceBackupVaultArn = &s8YDc
+var DescribeBackupVaultOutput_MpaApprovalTeamArn = &sKK6R
+var DescribeBackupVaultOutput_MpaSessionArn = &sxJeX
+var DescribeBackupVaultOutput_LatestMpaApprovalTeamUpdate = &snkVg
+var DescribeBackupVaultOutput_EncryptionKeyType = &sc24F
+var DescribeBackupVaultOutput_ApplianceArn = &sHa0j
+
+var DescribeCopyJobInput = &sXawV
+var DescribeCopyJobInput_CopyJobId = &sf59u
+
+var DescribeCopyJobOutput = &sMce3
+var DescribeCopyJobOutput_CopyJob = &sEaWF
+
+var DescribeFrameworkInput = &sBd0a
+var DescribeFrameworkInput_FrameworkName = &s8AHh
+
+var DescribeFrameworkOutput = &sWirJ
+var DescribeFrameworkOutput_FrameworkName = &sTP9X
+var DescribeFrameworkOutput_FrameworkArn = &sOi5k
+var DescribeFrameworkOutput_FrameworkDescription = &sJ8XK
+var DescribeFrameworkOutput_FrameworkControls = &sxP4w
+var DescribeFrameworkOutput_CreationTime = &sR1Vj
+var DescribeFrameworkOutput_DeploymentStatus = &sNLM3
+var DescribeFrameworkOutput_FrameworkStatus = &sY4ik
+var DescribeFrameworkOutput_IdempotencyToken = &sIccp
+
+var DescribeGlobalSettingsInput = &sRlww
+
+var DescribeGlobalSettingsOutput = &sykyC
+var DescribeGlobalSettingsOutput_GlobalSettings = &sRuAZ
+var DescribeGlobalSettingsOutput_LastUpdateTime = &sb1oR
+
+var DescribeProtectedResourceInput = &sgb68
+var DescribeProtectedResourceInput_ResourceArn = &sGtub
+
+var DescribeProtectedResourceOutput = &s9Q8U
+var DescribeProtectedResourceOutput_ResourceArn = &s4KVW
+var DescribeProtectedResourceOutput_ResourceType = &s5Iky
+var DescribeProtectedResourceOutput_LastBackupTime = &szumk
+var DescribeProtectedResourceOutput_ResourceName = &ssOQG
+var DescribeProtectedResourceOutput_LastBackupVaultArn = &scUGf
+var DescribeProtectedResourceOutput_LastRecoveryPointArn = &s9AKg
+var DescribeProtectedResourceOutput_LatestRestoreExecutionTimeMinutes = &s4pot
+var DescribeProtectedResourceOutput_LatestRestoreJobCreationDate = &stEjG
+var DescribeProtectedResourceOutput_LatestRestoreRecoveryPointCreationDate = &s1zsC
+
+var DescribeRecoveryPointInput = &sI00Y
+var DescribeRecoveryPointInput_BackupVaultName = &svttJ
+var DescribeRecoveryPointInput_RecoveryPointArn = &sRrM4
+var DescribeRecoveryPointInput_BackupVaultAccountId = &sw9n6
+
+var DescribeRecoveryPointOutput = &sFNy9
+var DescribeRecoveryPointOutput_RecoveryPointArn = &s7wCy
+var DescribeRecoveryPointOutput_BackupVaultName = &sjXs9
+var DescribeRecoveryPointOutput_BackupVaultArn = &siLQE
+var DescribeRecoveryPointOutput_SourceBackupVaultArn = &skKJK
+var DescribeRecoveryPointOutput_ResourceArn = &sbUOA
+var DescribeRecoveryPointOutput_ResourceType = &siN7U
+var DescribeRecoveryPointOutput_CreatedBy = &sc7dV
+var DescribeRecoveryPointOutput_IamRoleArn = &sFmXm
+var DescribeRecoveryPointOutput_Status = &sAouh
+var DescribeRecoveryPointOutput_StatusMessage = &sxwvQ
+var DescribeRecoveryPointOutput_CreationDate = &sXj6d
+var DescribeRecoveryPointOutput_InitiationDate = &sUzXE
+var DescribeRecoveryPointOutput_CompletionDate = &sNQJY
+var DescribeRecoveryPointOutput_BackupSizeInBytes = &sAFMv
+var DescribeRecoveryPointOutput_CalculatedLifecycle = &sYUiB
+var DescribeRecoveryPointOutput_Lifecycle = &stjVG
+var DescribeRecoveryPointOutput_EncryptionKeyArn = &sciY7
+var DescribeRecoveryPointOutput_IsEncrypted = &sZlq0
+var DescribeRecoveryPointOutput_StorageClass = &s3Qu9
+var DescribeRecoveryPointOutput_LastRestoreTime = &scJIR
+var DescribeRecoveryPointOutput_ParentRecoveryPointArn = &st8gg
+var DescribeRecoveryPointOutput_CompositeMemberIdentifier = &s5vKG
+var DescribeRecoveryPointOutput_IsParent = &sddsR
+var DescribeRecoveryPointOutput_ResourceName = &sivJW
+var DescribeRecoveryPointOutput_VaultType = &skJvO
+var DescribeRecoveryPointOutput_IndexStatus = &suRXF
+var DescribeRecoveryPointOutput_IndexStatusMessage = &s3ZRS
+var DescribeRecoveryPointOutput_EncryptionKeyType = &sUJC4
+var DescribeRecoveryPointOutput_ScanResults = &sLuDP
+
+var DescribeRegionSettingsInput = &syo7q
+
+var DescribeRegionSettingsOutput = &s5wFt
+var DescribeRegionSettingsOutput_ResourceTypeOptInPreference = &sEMST
+var DescribeRegionSettingsOutput_ResourceTypeManagementPreference = &sF0mz
+var DescribeRegionSettingsOutput_ResourceTypeOptInIncremental = &sxzcB
+
+var DescribeReportJobInput = &sYJlC
+var DescribeReportJobInput_ReportJobId = &s0Dy4
+
+var DescribeReportJobOutput = &s6RU1
+var DescribeReportJobOutput_ReportJob = &sU9bk
+
+var DescribeReportPlanInput = &sdR3x
+var DescribeReportPlanInput_ReportPlanName = &sCnFn
+
+var DescribeReportPlanOutput = &slL4t
+var DescribeReportPlanOutput_ReportPlan = &sTf2U
+
+var DescribeRestoreJobInput = &saYPg
+var DescribeRestoreJobInput_RestoreJobId = &saw0V
+
+var DescribeRestoreJobOutput = &s6jS9
+var DescribeRestoreJobOutput_AccountId = &sXv1L
+var DescribeRestoreJobOutput_RestoreJobId = &sGxCz
+var DescribeRestoreJobOutput_RecoveryPointArn = &sQn8l
+var DescribeRestoreJobOutput_SourceResourceArn = &s0dFc
+var DescribeRestoreJobOutput_BackupVaultArn = &s8N2A
+var DescribeRestoreJobOutput_CreationDate = &sEk7N
+var DescribeRestoreJobOutput_CompletionDate = &smmC9
+var DescribeRestoreJobOutput_Status = &sCBaD
+var DescribeRestoreJobOutput_StatusMessage = &s5x2a
+var DescribeRestoreJobOutput_PercentDone = &sjVg8
+var DescribeRestoreJobOutput_BackupSizeInBytes = &sLm9U
+var DescribeRestoreJobOutput_IamRoleArn = &sLj30
+var DescribeRestoreJobOutput_ExpectedCompletionTimeMinutes = &s5F29
+var DescribeRestoreJobOutput_CreatedResourceArn = &sFE2Y
+var DescribeRestoreJobOutput_ResourceType = &sTFuG
+var DescribeRestoreJobOutput_RecoveryPointCreationDate = &sBMAO
+var DescribeRestoreJobOutput_CreatedBy = &s2Jb7
+var DescribeRestoreJobOutput_ValidationStatus = &sDYh0
+var DescribeRestoreJobOutput_ValidationStatusMessage = &sjOcy
+var DescribeRestoreJobOutput_DeletionStatus = &sR6xu
+var DescribeRestoreJobOutput_DeletionStatusMessage = &sGRqd
+var DescribeRestoreJobOutput_IsParent = &sqQM1
+var DescribeRestoreJobOutput_ParentJobId = &s5XLz
+
+var DescribeScanJobInput = &sCzBj
+var DescribeScanJobInput_ScanJobId = &sAIYu
+
+var DescribeScanJobOutput = &sLjal
+var DescribeScanJobOutput_AccountId = &sOyQW
+var DescribeScanJobOutput_BackupVaultArn = &sevEU
+var DescribeScanJobOutput_BackupVaultName = &sNJIY
+var DescribeScanJobOutput_CompletionDate = &spEYf
+var DescribeScanJobOutput_ContinuousScanEndTime = &sfemb
+var DescribeScanJobOutput_ContinuousScanStartTime = &slHUV
+var DescribeScanJobOutput_CreatedBy = &sEh1A
+var DescribeScanJobOutput_CreationDate = &shUUd
+var DescribeScanJobOutput_IamRoleArn = &swnuM
+var DescribeScanJobOutput_MalwareScanner = &sI0UP
+var DescribeScanJobOutput_RecoveryPointArn = &s9G57
+var DescribeScanJobOutput_ResourceArn = &sX4Gz
+var DescribeScanJobOutput_ResourceName = &s5xd8
+var DescribeScanJobOutput_ResourceType = &svFfd
+var DescribeScanJobOutput_ScanBaseRecoveryPointArn = &sm01m
+var DescribeScanJobOutput_ScanId = &sReuX
+var DescribeScanJobOutput_ScanJobId = &sBnf2
+var DescribeScanJobOutput_ScanMode = &sZaDP
+var DescribeScanJobOutput_ScanResult = &s7ytt
+var DescribeScanJobOutput_ScannerRoleArn = &sWAaY
+var DescribeScanJobOutput_State = &s820L
+var DescribeScanJobOutput_StatusMessage = &sPqlo
+
+var DisassociateBackupVaultMpaApprovalTeamInput = &shnEY
+var DisassociateBackupVaultMpaApprovalTeamInput_BackupVaultName = &sya8n
+var DisassociateBackupVaultMpaApprovalTeamInput_RequesterComment = &s6iA3
+
+var DisassociateRecoveryPointFromParentInput = &seXa5
+var DisassociateRecoveryPointFromParentInput_BackupVaultName = &sPiGa
+var DisassociateRecoveryPointFromParentInput_RecoveryPointArn = &sf3LI
+
+var DisassociateRecoveryPointInput = &sUufQ
+var DisassociateRecoveryPointInput_BackupVaultName = &sRbzc
+var DisassociateRecoveryPointInput_RecoveryPointArn = &sXSPe
+
+var ExportBackupPlanTemplateInput = &sBKaU
+var ExportBackupPlanTemplateInput_BackupPlanId = &sc0Np
+
+var ExportBackupPlanTemplateOutput = &sl93u
+var ExportBackupPlanTemplateOutput_BackupPlanTemplateJson = &sYFn2
+
+var GetBackupPlanFromJSONInput = &sJMUW
+var GetBackupPlanFromJSONInput_BackupPlanTemplateJson = &sYwq1
+
+var GetBackupPlanFromJSONOutput = &sLfjH
+var GetBackupPlanFromJSONOutput_BackupPlan = &sGdxO
+
+var GetBackupPlanFromTemplateInput = &sjpch
+var GetBackupPlanFromTemplateInput_BackupPlanTemplateId = &szmJH
+
+var GetBackupPlanFromTemplateOutput = &sUz7p
+var GetBackupPlanFromTemplateOutput_BackupPlanDocument = &sG9DA
+
+var GetBackupPlanInput = &sY21s
+var GetBackupPlanInput_BackupPlanId = &siGLB
+var GetBackupPlanInput_VersionId = &s1yhk
+var GetBackupPlanInput_MaxScheduledRunsPreview = &sU5LC
+
+var GetBackupPlanOutput = &s0auQ
+var GetBackupPlanOutput_BackupPlan = &sqfH1
+var GetBackupPlanOutput_BackupPlanId = &sxmZx
+var GetBackupPlanOutput_BackupPlanArn = &sfjXI
+var GetBackupPlanOutput_VersionId = &sXUQR
+var GetBackupPlanOutput_CreatorRequestId = &sV509
+var GetBackupPlanOutput_CreationDate = &sK6ML
+var GetBackupPlanOutput_DeletionDate = &sTdxw
+var GetBackupPlanOutput_LastExecutionDate = &sCebO
+var GetBackupPlanOutput_AdvancedBackupSettings = &sIwlX
+var GetBackupPlanOutput_ScheduledRunsPreview = &spdny
+
+var GetBackupSelectionInput = &sap3b
+var GetBackupSelectionInput_BackupPlanId = &sZdo5
+var GetBackupSelectionInput_SelectionId = &sZgrX
+
+var GetBackupSelectionOutput = &svCzk
+var GetBackupSelectionOutput_BackupSelection = &sPWGf
+var GetBackupSelectionOutput_SelectionId = &sAj6q
+var GetBackupSelectionOutput_BackupPlanId = &srESg
+var GetBackupSelectionOutput_CreationDate = &sAlcC
+var GetBackupSelectionOutput_CreatorRequestId = &sz1at
+
+var GetBackupVaultAccessPolicyInput = &swKwu
+var GetBackupVaultAccessPolicyInput_BackupVaultName = &s4yAH
+
+var GetBackupVaultAccessPolicyOutput = &sJJJe
+var GetBackupVaultAccessPolicyOutput_BackupVaultName = &sndd1
+var GetBackupVaultAccessPolicyOutput_BackupVaultArn = &slvay
+var GetBackupVaultAccessPolicyOutput_Policy = &sttA4
+
+var GetBackupVaultNotificationsInput = &s95QF
+var GetBackupVaultNotificationsInput_BackupVaultName = &sqMKj
+
+var GetBackupVaultNotificationsOutput = &sPwfR
+var GetBackupVaultNotificationsOutput_BackupVaultName = &saBAv
+var GetBackupVaultNotificationsOutput_BackupVaultArn = &sfLbR
+var GetBackupVaultNotificationsOutput_SNSTopicArn = &sEyAK
+var GetBackupVaultNotificationsOutput_BackupVaultEvents = &s8XiU
+var GetBackupVaultNotificationsOutput_ReportsInS3 = &sKFdb
+
+var GetLegalHoldInput = &soKCz
+var GetLegalHoldInput_LegalHoldId = &s8MfC
+
+var GetLegalHoldOutput = &sHDas
+var GetLegalHoldOutput_Title = &s0q9g
+var GetLegalHoldOutput_Status = &saPq8
+var GetLegalHoldOutput_Description = &s3mSj
+var GetLegalHoldOutput_CancelDescription = &sW48J
+var GetLegalHoldOutput_LegalHoldId = &sFOAo
+var GetLegalHoldOutput_LegalHoldArn = &sd85E
+var GetLegalHoldOutput_CreationDate = &st5WG
+var GetLegalHoldOutput_CancellationDate = &s5IqW
+var GetLegalHoldOutput_RetainRecordUntil = &sJWKY
+var GetLegalHoldOutput_RecoveryPointSelection = &sDEh1
+
+var GetPITRMalwareScanResultsInput = &sil9r
+var GetPITRMalwareScanResultsInput_RecoveryPointArn = &sHVEv
+var GetPITRMalwareScanResultsInput_BackupVaultName = &sL63z
+var GetPITRMalwareScanResultsInput_ScanEndTime = &shKsQ
+var GetPITRMalwareScanResultsInput_MalwareScanner = &sYDR6
+
+var GetPITRMalwareScanResultsOutput = &si48B
+var GetPITRMalwareScanResultsOutput_ScanEndTime = &sDG5G
+var GetPITRMalwareScanResultsOutput_ScanResult = &sn1cO
+var GetPITRMalwareScanResultsOutput_LastScanJobTime = &seBQK
+var GetPITRMalwareScanResultsOutput_ScanId = &sDkGW
+var GetPITRMalwareScanResultsOutput_ScanMode = &sCy2j
+
+var GetRecoveryPointIndexDetailsInput = &sDRUR
+var GetRecoveryPointIndexDetailsInput_BackupVaultName = &sEQdz
+var GetRecoveryPointIndexDetailsInput_RecoveryPointArn = &sB8wm
+
+var GetRecoveryPointIndexDetailsOutput = &s4Vdh
+var GetRecoveryPointIndexDetailsOutput_RecoveryPointArn = &sPxww
+var GetRecoveryPointIndexDetailsOutput_BackupVaultArn = &s37J4
+var GetRecoveryPointIndexDetailsOutput_SourceResourceArn = &sFYBz
+var GetRecoveryPointIndexDetailsOutput_IndexCreationDate = &sSeLn
+var GetRecoveryPointIndexDetailsOutput_IndexDeletionDate = &siaZe
+var GetRecoveryPointIndexDetailsOutput_IndexCompletionDate = &sbWGV
+var GetRecoveryPointIndexDetailsOutput_IndexStatus = &sM9oP
+var GetRecoveryPointIndexDetailsOutput_IndexStatusMessage = &sSJxJ
+var GetRecoveryPointIndexDetailsOutput_TotalItemsIndexed = &sgmrp
+
+var GetRecoveryPointRestoreMetadataInput = &sc2po
+var GetRecoveryPointRestoreMetadataInput_BackupVaultName = &sl3Bw
+var GetRecoveryPointRestoreMetadataInput_RecoveryPointArn = &scu2d
+var GetRecoveryPointRestoreMetadataInput_BackupVaultAccountId = &sKEDN
+
+var GetRecoveryPointRestoreMetadataOutput = &s51b8
+var GetRecoveryPointRestoreMetadataOutput_BackupVaultArn = &shWY9
+var GetRecoveryPointRestoreMetadataOutput_RecoveryPointArn = &scCEV
+var GetRecoveryPointRestoreMetadataOutput_RestoreMetadata = &sNiwS
+var GetRecoveryPointRestoreMetadataOutput_ResourceType = &sXYuG
+
+var GetRestoreJobMetadataInput = &ss3Az
+var GetRestoreJobMetadataInput_RestoreJobId = &sURrN
+
+var GetRestoreJobMetadataOutput = &sq3TF
+var GetRestoreJobMetadataOutput_RestoreJobId = &sTxM8
+var GetRestoreJobMetadataOutput_Metadata = &sFl3u
+
+var GetRestoreTestingInferredMetadataInput = &saXe5
+var GetRestoreTestingInferredMetadataInput_BackupVaultAccountId = &sN6QO
+var GetRestoreTestingInferredMetadataInput_BackupVaultName = &sej1u
+var GetRestoreTestingInferredMetadataInput_RecoveryPointArn = &s96zS
+
+var GetRestoreTestingInferredMetadataOutput = &s0oYz
+var GetRestoreTestingInferredMetadataOutput_InferredMetadata = &sJsDw
+
+var GetRestoreTestingPlanInput = &sekBM
+var GetRestoreTestingPlanInput_RestoreTestingPlanName = &sFC5V
+
+var GetRestoreTestingPlanOutput = &syCv5
+var GetRestoreTestingPlanOutput_RestoreTestingPlan = &sy1yY
+
+var GetRestoreTestingSelectionInput = &sTmUa
+var GetRestoreTestingSelectionInput_RestoreTestingPlanName = &sKK67
+var GetRestoreTestingSelectionInput_RestoreTestingSelectionName = &shWV4
+
+var GetRestoreTestingSelectionOutput = &sGL9G
+var GetRestoreTestingSelectionOutput_RestoreTestingSelection = &suW4U
+
+var GetSupportedResourceTypesOutput = &stAvB
+var GetSupportedResourceTypesOutput_ResourceTypes = &s6WGm
+
+var GetTieringConfigurationInput = &seyRd
+var GetTieringConfigurationInput_TieringConfigurationName = &sDuKL
+
+var GetTieringConfigurationOutput = &sLIn9
+var GetTieringConfigurationOutput_TieringConfiguration = &s16Do
+
+var ListBackupAccessPointsByRecoveryPointRequest = &svI9u
+var ListBackupAccessPointsByRecoveryPointRequest_MaxResults = &sTDYz
+var ListBackupAccessPointsByRecoveryPointRequest_NextToken = &sfVEp
+var ListBackupAccessPointsByRecoveryPointRequest_RecoveryPointArn = &shvyU
+
+var ListBackupAccessPointsByRecoveryPointResponse = &sVQSi
+var ListBackupAccessPointsByRecoveryPointResponse_BackupAccessPoints = &svle0
+var ListBackupAccessPointsByRecoveryPointResponse_NextToken = &sTiyB
+
+var ListBackupAccessPointsByResourceRequest = &sVjaN
+var ListBackupAccessPointsByResourceRequest_MaxResults = &spvkp
+var ListBackupAccessPointsByResourceRequest_NextToken = &sa6XX
+var ListBackupAccessPointsByResourceRequest_ResourceArn = &scbk4
+
+var ListBackupAccessPointsByResourceResponse = &sA8xq
+var ListBackupAccessPointsByResourceResponse_BackupAccessPoints = &s2ALl
+var ListBackupAccessPointsByResourceResponse_NextToken = &sDGTr
+
+var ListBackupAccessPointsRequest = &svCMC
+var ListBackupAccessPointsRequest_MaxResults = &syhRD
+var ListBackupAccessPointsRequest_NextToken = &sWmZB
+
+var ListBackupAccessPointsResponse = &s0LId
+var ListBackupAccessPointsResponse_BackupAccessPoints = &sBdE1
+var ListBackupAccessPointsResponse_NextToken = &sLQ65
+
+var ListBackupJobsInput = &sbxSv
+var ListBackupJobsInput_NextToken = &szYvW
+var ListBackupJobsInput_MaxResults = &sNxbu
+var ListBackupJobsInput_ByResourceArn = &sySRb
+var ListBackupJobsInput_ByState = &sGlpz
+var ListBackupJobsInput_ByBackupVaultName = &siYMD
+var ListBackupJobsInput_ByCreatedBefore = &sm21b
+var ListBackupJobsInput_ByCreatedAfter = &sl32a
+var ListBackupJobsInput_ByResourceType = &sWvMG
+var ListBackupJobsInput_ByAccountId = &susMa
+var ListBackupJobsInput_ByCompleteAfter = &sxwQB
+var ListBackupJobsInput_ByCompleteBefore = &sp4dO
+var ListBackupJobsInput_ByParentJobId = &sTN6b
+var ListBackupJobsInput_ByMessageCategory = &sqG9w
+
+var ListBackupJobsOutput = &srLby
+var ListBackupJobsOutput_BackupJobs = &stqxs
+var ListBackupJobsOutput_NextToken = &sfq0L
+
+var ListBackupJobSummariesInput = &sygJO
+var ListBackupJobSummariesInput_AccountId = &sQy17
+var ListBackupJobSummariesInput_State = &slP52
+var ListBackupJobSummariesInput_ResourceType = &slnyH
+var ListBackupJobSummariesInput_MessageCategory = &s27Jw
+var ListBackupJobSummariesInput_AggregationPeriod = &sxxYu
+var ListBackupJobSummariesInput_MaxResults = &sePYZ
+var ListBackupJobSummariesInput_NextToken = &suBgU
+
+var ListBackupJobSummariesOutput = &sDwK8
+var ListBackupJobSummariesOutput_BackupJobSummaries = &sb4Bl
+var ListBackupJobSummariesOutput_AggregationPeriod = &siGNT
+var ListBackupJobSummariesOutput_NextToken = &s7VUE
+
+var ListBackupPlansInput = &s9QEK
+var ListBackupPlansInput_NextToken = &sU6su
+var ListBackupPlansInput_MaxResults = &sg2hh
+var ListBackupPlansInput_IncludeDeleted = &s4nEY
+
+var ListBackupPlansOutput = &sUzK2
+var ListBackupPlansOutput_NextToken = &sO8L9
+var ListBackupPlansOutput_BackupPlansList = &szaWz
+
+var ListBackupPlanTemplatesInput = &sdnjM
+var ListBackupPlanTemplatesInput_NextToken = &s2QYR
+var ListBackupPlanTemplatesInput_MaxResults = &smuRK
+
+var ListBackupPlanTemplatesOutput = &sAT4s
+var ListBackupPlanTemplatesOutput_NextToken = &scSqC
+var ListBackupPlanTemplatesOutput_BackupPlanTemplatesList = &shBti
+
+var ListBackupPlanVersionsInput = &sGHhW
+var ListBackupPlanVersionsInput_BackupPlanId = &sDFZc
+var ListBackupPlanVersionsInput_NextToken = &sG9hY
+var ListBackupPlanVersionsInput_MaxResults = &seApQ
+
+var ListBackupPlanVersionsOutput = &s3Vru
+var ListBackupPlanVersionsOutput_NextToken = &sL4vr
+var ListBackupPlanVersionsOutput_BackupPlanVersionsList = &sUSBs
+
+var ListBackupSelectionsInput = &sa8It
+var ListBackupSelectionsInput_BackupPlanId = &sbQcC
+var ListBackupSelectionsInput_NextToken = &s72fE
+var ListBackupSelectionsInput_MaxResults = &s6uXd
+
+var ListBackupSelectionsOutput = &sGXSk
+var ListBackupSelectionsOutput_NextToken = &soJFp
+var ListBackupSelectionsOutput_BackupSelectionsList = &saO6t
+
+var ListBackupVaultsInput = &s9bgy
+var ListBackupVaultsInput_ByVaultType = &sTRNy
+var ListBackupVaultsInput_ByShared = &sDB50
+var ListBackupVaultsInput_NextToken = &szDVZ
+var ListBackupVaultsInput_MaxResults = &sm4Ax
+
+var ListBackupVaultsOutput = &sfNry
+var ListBackupVaultsOutput_BackupVaultList = &szj7s
+var ListBackupVaultsOutput_NextToken = &sDfdL
+
+var ListCopyJobsInput = &sXXuy
+var ListCopyJobsInput_NextToken = &sB6pC
+var ListCopyJobsInput_MaxResults = &sMqm8
+var ListCopyJobsInput_ByResourceArn = &sco62
+var ListCopyJobsInput_ByState = &s8aZB
+var ListCopyJobsInput_ByCreatedBefore = &sh46G
+var ListCopyJobsInput_ByCreatedAfter = &sueVa
+var ListCopyJobsInput_ByResourceType = &s6K8U
+var ListCopyJobsInput_ByDestinationVaultArn = &sNHkp
+var ListCopyJobsInput_ByAccountId = &sA86A
+var ListCopyJobsInput_ByCompleteBefore = &s25ob
+var ListCopyJobsInput_ByCompleteAfter = &sgdL8
+var ListCopyJobsInput_ByParentJobId = &sq7Ef
+var ListCopyJobsInput_ByMessageCategory = &s27ZC
+var ListCopyJobsInput_BySourceRecoveryPointArn = &s3YLf
+
+var ListCopyJobsOutput = &s5PpU
+var ListCopyJobsOutput_CopyJobs = &sPTD1
+var ListCopyJobsOutput_NextToken = &sKfrN
+
+var ListCopyJobSummariesInput = &sudTV
+var ListCopyJobSummariesInput_AccountId = &srkYw
+var ListCopyJobSummariesInput_State = &stTO2
+var ListCopyJobSummariesInput_ResourceType = &sxVhE
+var ListCopyJobSummariesInput_MessageCategory = &sWnmd
+var ListCopyJobSummariesInput_AggregationPeriod = &sjGuH
+var ListCopyJobSummariesInput_MaxResults = &sy89r
+var ListCopyJobSummariesInput_NextToken = &sEeNX
+
+var ListCopyJobSummariesOutput = &slm3g
+var ListCopyJobSummariesOutput_CopyJobSummaries = &sQSrr
+var ListCopyJobSummariesOutput_AggregationPeriod = &sPK0r
+var ListCopyJobSummariesOutput_NextToken = &s139z
+
+var ListFrameworksInput = &slDoI
+var ListFrameworksInput_MaxResults = &sMCfy
+var ListFrameworksInput_NextToken = &sj7Kg
+
+var ListFrameworksOutput = &sMYkq
+var ListFrameworksOutput_Frameworks = &s4AP3
+var ListFrameworksOutput_NextToken = &subSn
+
+var ListIndexedRecoveryPointsInput = &sh4oC
+var ListIndexedRecoveryPointsInput_NextToken = &sOoLN
+var ListIndexedRecoveryPointsInput_MaxResults = &slaPJ
+var ListIndexedRecoveryPointsInput_SourceResourceArn = &sIG9v
+var ListIndexedRecoveryPointsInput_CreatedBefore = &scCpY
+var ListIndexedRecoveryPointsInput_CreatedAfter = &sALvn
+var ListIndexedRecoveryPointsInput_ResourceType = &s6M2M
+var ListIndexedRecoveryPointsInput_IndexStatus = &s8Yb2
+
+var ListIndexedRecoveryPointsOutput = &sVf9G
+var ListIndexedRecoveryPointsOutput_IndexedRecoveryPoints = &sJFW1
+var ListIndexedRecoveryPointsOutput_NextToken = &sKPRw
+
+var ListLegalHoldsInput = &sHAuS
+var ListLegalHoldsInput_NextToken = &szRIg
+var ListLegalHoldsInput_MaxResults = &s9uz1
+
+var ListLegalHoldsOutput = &sXYzg
+var ListLegalHoldsOutput_NextToken = &ssYNe
+var ListLegalHoldsOutput_LegalHolds = &sfQOr
+
+var ListProtectedResourcesByBackupVaultInput = &sg1Go
+var ListProtectedResourcesByBackupVaultInput_BackupVaultName = &sFoZg
+var ListProtectedResourcesByBackupVaultInput_BackupVaultAccountId = &sBMMx
+var ListProtectedResourcesByBackupVaultInput_NextToken = &sukdk
+var ListProtectedResourcesByBackupVaultInput_MaxResults = &swYBn
+
+var ListProtectedResourcesByBackupVaultOutput = &s8lNv
+var ListProtectedResourcesByBackupVaultOutput_Results = &sFJwm
+var ListProtectedResourcesByBackupVaultOutput_NextToken = &sSPrU
+
+var ListProtectedResourcesInput = &sn8CZ
+var ListProtectedResourcesInput_NextToken = &sSO2r
+var ListProtectedResourcesInput_MaxResults = &sjvIU
+
+var ListProtectedResourcesOutput = &sBhRV
+var ListProtectedResourcesOutput_Results = &sCbXI
+var ListProtectedResourcesOutput_NextToken = &sYIuj
+
+var ListRecoveryPointsByBackupVaultInput = &s25tR
+var ListRecoveryPointsByBackupVaultInput_BackupVaultName = &shnZ6
+var ListRecoveryPointsByBackupVaultInput_BackupVaultAccountId = &sgsDT
+var ListRecoveryPointsByBackupVaultInput_NextToken = &sbzUC
+var ListRecoveryPointsByBackupVaultInput_MaxResults = &sUEh9
+var ListRecoveryPointsByBackupVaultInput_ByResourceArn = &sN7V0
+var ListRecoveryPointsByBackupVaultInput_ByResourceType = &s7Fps
+var ListRecoveryPointsByBackupVaultInput_ByBackupPlanId = &sZ6W3
+var ListRecoveryPointsByBackupVaultInput_ByCreatedBefore = &sIOQD
+var ListRecoveryPointsByBackupVaultInput_ByCreatedAfter = &spAgZ
+var ListRecoveryPointsByBackupVaultInput_ByParentRecoveryPointArn = &sPCVp
+
+var ListRecoveryPointsByBackupVaultOutput = &sDlYF
+var ListRecoveryPointsByBackupVaultOutput_NextToken = &sWxcw
+var ListRecoveryPointsByBackupVaultOutput_RecoveryPoints = &sRyu9
+
+var ListRecoveryPointsByLegalHoldInput = &sRlzB
+var ListRecoveryPointsByLegalHoldInput_LegalHoldId = &s46N2
+var ListRecoveryPointsByLegalHoldInput_NextToken = &sf2Mq
+var ListRecoveryPointsByLegalHoldInput_MaxResults = &sLAKK
+
+var ListRecoveryPointsByLegalHoldOutput = &sna1L
+var ListRecoveryPointsByLegalHoldOutput_RecoveryPoints = &seEAM
+var ListRecoveryPointsByLegalHoldOutput_NextToken = &s3xVm
+
+var ListRecoveryPointsByResourceInput = &s8F1G
+var ListRecoveryPointsByResourceInput_ResourceArn = &swo8v
+var ListRecoveryPointsByResourceInput_NextToken = &sL9aW
+var ListRecoveryPointsByResourceInput_MaxResults = &sE7ZE
+var ListRecoveryPointsByResourceInput_ManagedByAWSBackupOnly = &s7vKp
+
+var ListRecoveryPointsByResourceOutput = &ss8Tr
+var ListRecoveryPointsByResourceOutput_NextToken = &sCrTW
+var ListRecoveryPointsByResourceOutput_RecoveryPoints = &sRMEr
+
+var ListReportJobsInput = &sjAVl
+var ListReportJobsInput_ByReportPlanName = &szRG2
+var ListReportJobsInput_ByCreationBefore = &s0Qsr
+var ListReportJobsInput_ByCreationAfter = &sjWW4
+var ListReportJobsInput_ByStatus = &sbeNx
+var ListReportJobsInput_MaxResults = &s4teO
+var ListReportJobsInput_NextToken = &sReP9
+
+var ListReportJobsOutput = &sNBTQ
+var ListReportJobsOutput_ReportJobs = &sg729
+var ListReportJobsOutput_NextToken = &sHeJQ
+
+var ListReportPlansInput = &sPbNb
+var ListReportPlansInput_MaxResults = &sGWvR
+var ListReportPlansInput_NextToken = &shaAY
+
+var ListReportPlansOutput = &sripd
+var ListReportPlansOutput_ReportPlans = &smjcl
+var ListReportPlansOutput_NextToken = &sqsdR
+
+var ListRestoreAccessBackupVaultsInput = &sIiDF
+var ListRestoreAccessBackupVaultsInput_BackupVaultName = &sMa27
+var ListRestoreAccessBackupVaultsInput_NextToken = &saiyN
+var ListRestoreAccessBackupVaultsInput_MaxResults = &sukyF
+
+var ListRestoreAccessBackupVaultsOutput = &sie5V
+var ListRestoreAccessBackupVaultsOutput_NextToken = &sHk6R
+var ListRestoreAccessBackupVaultsOutput_RestoreAccessBackupVaults = &sAeon
+
+var ListRestoreJobsByProtectedResourceInput = &srLJa
+var ListRestoreJobsByProtectedResourceInput_ResourceArn = &sZ7jw
+var ListRestoreJobsByProtectedResourceInput_ByStatus = &sNgnp
+var ListRestoreJobsByProtectedResourceInput_ByRecoveryPointCreationDateAfter = &sqzV3
+var ListRestoreJobsByProtectedResourceInput_ByRecoveryPointCreationDateBefore = &sxxsH
+var ListRestoreJobsByProtectedResourceInput_NextToken = &sroDd
+var ListRestoreJobsByProtectedResourceInput_MaxResults = &sNPEy
+
+var ListRestoreJobsByProtectedResourceOutput = &srXy2
+var ListRestoreJobsByProtectedResourceOutput_RestoreJobs = &s0i1H
+var ListRestoreJobsByProtectedResourceOutput_NextToken = &si7gI
+
+var ListRestoreJobsInput = &sXMmD
+var ListRestoreJobsInput_NextToken = &swd49
+var ListRestoreJobsInput_MaxResults = &sTlFg
+var ListRestoreJobsInput_ByAccountId = &sYU11
+var ListRestoreJobsInput_ByResourceType = &sN6IO
+var ListRestoreJobsInput_ByCreatedBefore = &s8dEd
+var ListRestoreJobsInput_ByCreatedAfter = &sPiix
+var ListRestoreJobsInput_ByStatus = &sByUD
+var ListRestoreJobsInput_ByCompleteBefore = &sT1xH
+var ListRestoreJobsInput_ByCompleteAfter = &s7LKk
+var ListRestoreJobsInput_ByRestoreTestingPlanArn = &sCHH5
+var ListRestoreJobsInput_ByParentJobId = &spmT2
+
+var ListRestoreJobsOutput = &saQDA
+var ListRestoreJobsOutput_RestoreJobs = &sZ7wf
+var ListRestoreJobsOutput_NextToken = &sTbxx
+
+var ListRestoreJobSummariesInput = &scnpy
+var ListRestoreJobSummariesInput_AccountId = &sICyF
+var ListRestoreJobSummariesInput_State = &sCGb6
+var ListRestoreJobSummariesInput_ResourceType = &s2ohs
+var ListRestoreJobSummariesInput_AggregationPeriod = &scBLM
+var ListRestoreJobSummariesInput_MaxResults = &sLVPH
+var ListRestoreJobSummariesInput_NextToken = &sWc5r
+
+var ListRestoreJobSummariesOutput = &s4Cfs
+var ListRestoreJobSummariesOutput_RestoreJobSummaries = &spX8L
+var ListRestoreJobSummariesOutput_AggregationPeriod = &sUZKN
+var ListRestoreJobSummariesOutput_NextToken = &snA4b
+
+var ListRestoreTestingPlansInput = &sTSqw
+var ListRestoreTestingPlansInput_MaxResults = &spnqv
+var ListRestoreTestingPlansInput_NextToken = &s4pnn
+
+var ListRestoreTestingPlansOutput = &sJmQU
+var ListRestoreTestingPlansOutput_NextToken = &sQhV3
+var ListRestoreTestingPlansOutput_RestoreTestingPlans = &sgyHh
+
+var ListRestoreTestingSelectionsInput = &sMFfB
+var ListRestoreTestingSelectionsInput_MaxResults = &sni0m
+var ListRestoreTestingSelectionsInput_NextToken = &sHLHE
+var ListRestoreTestingSelectionsInput_RestoreTestingPlanName = &sHPA0
+
+var ListRestoreTestingSelectionsOutput = &swikp
+var ListRestoreTestingSelectionsOutput_NextToken = &sUQu1
+var ListRestoreTestingSelectionsOutput_RestoreTestingSelections = &sOLZX
+
+var ListScanJobsInput = &sXLqM
+var ListScanJobsInput_ByAccountId = &sCuZa
+var ListScanJobsInput_ByBackupVaultName = &skLpE
+var ListScanJobsInput_ByCompleteAfter = &sZaqE
+var ListScanJobsInput_ByCompleteBefore = &sNw5Y
+var ListScanJobsInput_ByMalwareScanner = &sO9Bs
+var ListScanJobsInput_ByRecoveryPointArn = &sksz5
+var ListScanJobsInput_ByResourceArn = &sXWO7
+var ListScanJobsInput_ByResourceType = &sLyru
+var ListScanJobsInput_ByScanResultStatus = &sDKzN
+var ListScanJobsInput_ByState = &sYVvs
+var ListScanJobsInput_MaxResults = &s8Lt5
+var ListScanJobsInput_NextToken = &socm4
+
+var ListScanJobsOutput = &sCvly
+var ListScanJobsOutput_NextToken = &sp3yg
+var ListScanJobsOutput_ScanJobs = &sygYr
+
+var ListScanJobSummariesInput = &swDuw
+var ListScanJobSummariesInput_AccountId = &syPZQ
+var ListScanJobSummariesInput_ResourceType = &sMrNF
+var ListScanJobSummariesInput_MalwareScanner = &sDAeE
+var ListScanJobSummariesInput_ScanResultStatus = &sHA6v
+var ListScanJobSummariesInput_State = &sLuAg
+var ListScanJobSummariesInput_AggregationPeriod = &sUVH4
+var ListScanJobSummariesInput_MaxResults = &slIDf
+var ListScanJobSummariesInput_NextToken = &s7Y4x
+
+var ListScanJobSummariesOutput = &slIcL
+var ListScanJobSummariesOutput_ScanJobSummaries = &sdgcI
+var ListScanJobSummariesOutput_AggregationPeriod = &sQIX7
+var ListScanJobSummariesOutput_NextToken = &s1uZB
+
+var ListTagsInput = &sTe7C
+var ListTagsInput_ResourceArn = &sVj6S
+var ListTagsInput_NextToken = &sAUGh
+var ListTagsInput_MaxResults = &su72T
+
+var ListTagsOutput = &sDuZn
+var ListTagsOutput_NextToken = &slH6N
+var ListTagsOutput_Tags = &s6MMc
+
+var ListTieringConfigurationsInput = &sfc8t
+var ListTieringConfigurationsInput_MaxResults = &sKwhR
+var ListTieringConfigurationsInput_NextToken = &s1jxf
+
+var ListTieringConfigurationsOutput = &sMZSW
+var ListTieringConfigurationsOutput_TieringConfigurations = &sku0r
+var ListTieringConfigurationsOutput_NextToken = &sPxzH
+
+var PutBackupVaultAccessPolicyInput = &sy1z1
+var PutBackupVaultAccessPolicyInput_BackupVaultName = &sO8Fp
+var PutBackupVaultAccessPolicyInput_Policy = &sUMw6
+
+var PutBackupVaultLockConfigurationInput = &s13Vn
+var PutBackupVaultLockConfigurationInput_BackupVaultName = &swLHi
+var PutBackupVaultLockConfigurationInput_MinRetentionDays = &su2sH
+var PutBackupVaultLockConfigurationInput_MaxRetentionDays = &sO97b
+var PutBackupVaultLockConfigurationInput_ChangeableForDays = &s2d8d
+
+var PutBackupVaultNotificationsInput = &sonNI
+var PutBackupVaultNotificationsInput_BackupVaultName = &shKc2
+var PutBackupVaultNotificationsInput_SNSTopicArn = &sHQk7
+var PutBackupVaultNotificationsInput_BackupVaultEvents = &sktzS
+var PutBackupVaultNotificationsInput_ReportsInS3 = &sP8li
+
+var PutRestoreValidationResultInput = &sQNSs
+var PutRestoreValidationResultInput_RestoreJobId = &slvVF
+var PutRestoreValidationResultInput_ValidationStatus = &sOufq
+var PutRestoreValidationResultInput_ValidationStatusMessage = &sqmfv
+
+var RevokeRestoreAccessBackupVaultInput = &sBE9r
+var RevokeRestoreAccessBackupVaultInput_BackupVaultName = &scMos
+var RevokeRestoreAccessBackupVaultInput_RestoreAccessBackupVaultArn = &smqO8
+var RevokeRestoreAccessBackupVaultInput_RequesterComment = &suIbN
+
+var StartBackupJobInput = &sifDO
+var StartBackupJobInput_BackupVaultName = &sh8vU
+var StartBackupJobInput_LogicallyAirGappedBackupVaultArn = &sPxnC
+var StartBackupJobInput_ResourceArn = &sbjJk
+var StartBackupJobInput_IamRoleArn = &sZWsv
+var StartBackupJobInput_IdempotencyToken = &s2tsI
+var StartBackupJobInput_StartWindowMinutes = &sH1nO
+var StartBackupJobInput_CompleteWindowMinutes = &stGhU
+var StartBackupJobInput_Lifecycle = &snHWY
+var StartBackupJobInput_RecoveryPointTags = &syCs7
+var StartBackupJobInput_BackupOptions = &sQtHe
+var StartBackupJobInput_Index = &suTbF
+
+var StartBackupJobOutput = &sfN4s
+var StartBackupJobOutput_BackupJobId = &sdKeM
+var StartBackupJobOutput_RecoveryPointArn = &sLEPb
+var StartBackupJobOutput_CreationDate = &sJKG5
+var StartBackupJobOutput_IsParent = &sg2bH
+
+var StartCopyJobInput = &sGyWm
+var StartCopyJobInput_RecoveryPointArn = &sxRiA
+var StartCopyJobInput_SourceBackupVaultName = &svNgQ
+var StartCopyJobInput_DestinationBackupVaultArn = &shgiB
+var StartCopyJobInput_IamRoleArn = &siPxZ
+var StartCopyJobInput_IdempotencyToken = &sabx1
+var StartCopyJobInput_Lifecycle = &s62wl
+
+var StartCopyJobOutput = &sbAgQ
+var StartCopyJobOutput_CopyJobId = &sTUqG
+var StartCopyJobOutput_CreationDate = &sUmyk
+var StartCopyJobOutput_IsParent = &sP0gM
+
+var StartReportJobInput = &sF0pI
+var StartReportJobInput_ReportPlanName = &sF7nH
+var StartReportJobInput_IdempotencyToken = &sJkSf
+
+var StartReportJobOutput = &s6RUp
+var StartReportJobOutput_ReportJobId = &suYcm
+
+var StartRestoreJobInput = &s9vVI
+var StartRestoreJobInput_RecoveryPointArn = &sf6oB
+var StartRestoreJobInput_Metadata = &sFbMO
+var StartRestoreJobInput_IamRoleArn = &s85G7
+var StartRestoreJobInput_IdempotencyToken = &si2X2
+var StartRestoreJobInput_ResourceType = &sWc6U
+var StartRestoreJobInput_CopySourceTagsToRestoredResource = &s68cj
+
+var StartRestoreJobOutput = &sNKQa
+var StartRestoreJobOutput_RestoreJobId = &szNe3
+
+var StartScanJobInput = &sFl8f
+var StartScanJobInput_BackupVaultName = &s5NCa
+var StartScanJobInput_ContinuousScanEndTime = &sK2IM
+var StartScanJobInput_IamRoleArn = &sfd6M
+var StartScanJobInput_IdempotencyToken = &sW6Cg
+var StartScanJobInput_MalwareScanner = &s31wj
+var StartScanJobInput_RecoveryPointArn = &swQfv
+var StartScanJobInput_ScanBaseRecoveryPointArn = &smD2p
+var StartScanJobInput_ScanMode = &snrg4
+var StartScanJobInput_ScannerRoleArn = &sVgt3
+
+var StartScanJobOutput = &sJoSq
+var StartScanJobOutput_CreationDate = &sXrUJ
+var StartScanJobOutput_ScanJobId = &sRo6K
+
+var StopBackupJobInput = &sSPNu
+var StopBackupJobInput_BackupJobId = &s39e9
+
+var TagResourceInput = &sC116
+var TagResourceInput_ResourceArn = &s1qS3
+var TagResourceInput_Tags = &sKSNS
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_ResourceArn = &ssuQ9
+var UntagResourceInput_TagKeyList = &sPsCV
+
+var UpdateBackupPlanInput = &stGfa
+var UpdateBackupPlanInput_BackupPlanId = &sNTUP
+var UpdateBackupPlanInput_BackupPlan = &sdKcb
+
+var UpdateBackupPlanOutput = &sbttA
+var UpdateBackupPlanOutput_BackupPlanId = &sqplP
+var UpdateBackupPlanOutput_BackupPlanArn = &sQcPj
+var UpdateBackupPlanOutput_CreationDate = &szpX4
+var UpdateBackupPlanOutput_VersionId = &snwqg
+var UpdateBackupPlanOutput_AdvancedBackupSettings = &sMA1R
+var UpdateBackupPlanOutput_ScanSettings = &sS8J0
+
+var UpdateFrameworkInput = &sQHXE
+var UpdateFrameworkInput_FrameworkName = &skigo
+var UpdateFrameworkInput_FrameworkDescription = &sYyrV
+var UpdateFrameworkInput_FrameworkControls = &swFqE
+var UpdateFrameworkInput_IdempotencyToken = &sFC6R
+
+var UpdateFrameworkOutput = &so5XF
+var UpdateFrameworkOutput_FrameworkName = &sp6js
+var UpdateFrameworkOutput_FrameworkArn = &sto06
+var UpdateFrameworkOutput_CreationTime = &sEcIl
+
+var UpdateGlobalSettingsInput = &sqIaW
+var UpdateGlobalSettingsInput_GlobalSettings = &sMQ02
+
+var UpdateRecoveryPointIndexSettingsInput = &sVksb
+var UpdateRecoveryPointIndexSettingsInput_BackupVaultName = &su5Qy
+var UpdateRecoveryPointIndexSettingsInput_RecoveryPointArn = &sqodE
+var UpdateRecoveryPointIndexSettingsInput_IamRoleArn = &s6TiE
+var UpdateRecoveryPointIndexSettingsInput_Index = &ssKUh
+
+var UpdateRecoveryPointIndexSettingsOutput = &sBOqo
+var UpdateRecoveryPointIndexSettingsOutput_BackupVaultName = &sWlhV
+var UpdateRecoveryPointIndexSettingsOutput_RecoveryPointArn = &sc2in
+var UpdateRecoveryPointIndexSettingsOutput_IndexStatus = &sq5Ku
+var UpdateRecoveryPointIndexSettingsOutput_Index = &s712I
+
+var UpdateRecoveryPointLifecycleInput = &sAfzo
+var UpdateRecoveryPointLifecycleInput_BackupVaultName = &sBhpg
+var UpdateRecoveryPointLifecycleInput_RecoveryPointArn = &scGW2
+var UpdateRecoveryPointLifecycleInput_Lifecycle = &sK0Ct
+
+var UpdateRecoveryPointLifecycleOutput = &sucb3
+var UpdateRecoveryPointLifecycleOutput_BackupVaultArn = &sgdE6
+var UpdateRecoveryPointLifecycleOutput_RecoveryPointArn = &sGCy8
+var UpdateRecoveryPointLifecycleOutput_Lifecycle = &siKUL
+var UpdateRecoveryPointLifecycleOutput_CalculatedLifecycle = &ssVRf
+
+var UpdateRegionSettingsInput = &s0MAe
+var UpdateRegionSettingsInput_ResourceTypeOptInPreference = &svXa3
+var UpdateRegionSettingsInput_ResourceTypeManagementPreference = &sCNLC
+var UpdateRegionSettingsInput_ResourceTypeOptInIncremental = &si2Co
+
+var UpdateReportPlanInput = &srjmf
+var UpdateReportPlanInput_ReportPlanName = &sh9sF
+var UpdateReportPlanInput_ReportPlanDescription = &szcVR
+var UpdateReportPlanInput_ReportDeliveryChannel = &s48bY
+var UpdateReportPlanInput_ReportSetting = &sQjOv
+var UpdateReportPlanInput_IdempotencyToken = &sfiUj
+
+var UpdateReportPlanOutput = &shito
+var UpdateReportPlanOutput_ReportPlanName = &sKR6p
+var UpdateReportPlanOutput_ReportPlanArn = &sktjk
+var UpdateReportPlanOutput_CreationTime = &s2hOy
+
+var UpdateRestoreTestingPlanInput = &sTkV2
+var UpdateRestoreTestingPlanInput_RestoreTestingPlan = &sxG9m
+var UpdateRestoreTestingPlanInput_RestoreTestingPlanName = &s8fM7
+
+var UpdateRestoreTestingPlanOutput = &sQVzu
+var UpdateRestoreTestingPlanOutput_CreationTime = &sk0I3
+var UpdateRestoreTestingPlanOutput_RestoreTestingPlanArn = &s8qvd
+var UpdateRestoreTestingPlanOutput_RestoreTestingPlanName = &sMfun
+var UpdateRestoreTestingPlanOutput_UpdateTime = &sr1u3
+
+var UpdateRestoreTestingSelectionInput = &s9PSx
+var UpdateRestoreTestingSelectionInput_RestoreTestingPlanName = &s1JuT
+var UpdateRestoreTestingSelectionInput_RestoreTestingSelection = &sIRru
+var UpdateRestoreTestingSelectionInput_RestoreTestingSelectionName = &slmh0
+
+var UpdateRestoreTestingSelectionOutput = &ss6Vf
+var UpdateRestoreTestingSelectionOutput_CreationTime = &ssgTd
+var UpdateRestoreTestingSelectionOutput_RestoreTestingPlanArn = &sYnyP
+var UpdateRestoreTestingSelectionOutput_RestoreTestingPlanName = &su8JV
+var UpdateRestoreTestingSelectionOutput_RestoreTestingSelectionName = &sZcxo
+var UpdateRestoreTestingSelectionOutput_UpdateTime = &sp01b
+
+var UpdateTieringConfigurationInput = &sqY4J
+var UpdateTieringConfigurationInput_TieringConfigurationName = &sjyv0
+var UpdateTieringConfigurationInput_TieringConfiguration = &s46VN
+
+var UpdateTieringConfigurationOutput = &smhqa
+var UpdateTieringConfigurationOutput_TieringConfigurationArn = &srKI8
+var UpdateTieringConfigurationOutput_TieringConfigurationName = &s9YPK
+var UpdateTieringConfigurationOutput_CreationTime = &ss6Kw
+var UpdateTieringConfigurationOutput_LastUpdatedTime = &s4nQw
+
+var CryoControllerUserManager = &smithy.ServiceSchema{Schema: &sL967, Version: "2018-11-15"}

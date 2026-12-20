@@ -4,881 +4,725 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var GetItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "GetItem",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/GetItem",
-	Code: 200})
-
-var GetMetricData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "GetMetricData",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/GetMetricData",
-	Code: 200})
-
-var Healthcheck = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "Healthcheck",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/Healthcheck",
-	Code: 200})
-
-var PutItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "PutItem",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/PutItem",
-	Code: 200})
-
-var PutMetricData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "PutMetricData",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/PutMetricData",
-	Code: 200})
-
-var _SmithyRpcV2CborDataPlane = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "SmithyRpcV2CborDataPlane",
-}, smithy.ShapeTypeService, 0)
-
-var SmithyRpcV2CborDataPlane = smithy.NewServiceSchema(_SmithyRpcV2CborDataPlane, "1999-12-31")
-
-var _AttributeNameList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "AttributeNameList",
-}, smithy.ShapeTypeList, 1)
-var _AttributeNameList_member *smithy.Schema
-
-var AttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "AttributeValue",
-}, smithy.ShapeTypeUnion, 10)
-var AttributeValue_S *smithy.Schema
-
-var AttributeValue_N *smithy.Schema
-
-var AttributeValue_B *smithy.Schema
-
-var AttributeValue_SS *smithy.Schema
-
-var AttributeValue_NS *smithy.Schema
-
-var AttributeValue_BS *smithy.Schema
-
-var AttributeValue_M *smithy.Schema
-
-var AttributeValue_L *smithy.Schema
-
-var AttributeValue_NULL *smithy.Schema
-
-var AttributeValue_BOOL *smithy.Schema
-
-var _AttributeValueList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "AttributeValueList",
-}, smithy.ShapeTypeList, 1)
-var _AttributeValueList_member *smithy.Schema
-
-var _AttributeValueMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "AttributeValueMap",
-}, smithy.ShapeTypeMap, 2)
-var _AttributeValueMap_key *smithy.Schema
-
-var _AttributeValueMap_value *smithy.Schema
-
-var _BinarySet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "BinarySet",
-}, smithy.ShapeTypeList, 1)
-var _BinarySet_member *smithy.Schema
-
-var ConsumedCapacity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "ConsumedCapacity",
-}, smithy.ShapeTypeStructure, 4)
-var ConsumedCapacity_TableName *smithy.Schema
-
-var ConsumedCapacity_CapacityUnits *smithy.Schema
-
-var ConsumedCapacity_ReadCapacityUnits *smithy.Schema
-
-var ConsumedCapacity_WriteCapacityUnits *smithy.Schema
-
-var _Counts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "Counts",
-}, smithy.ShapeTypeList, 1)
-var _Counts_member *smithy.Schema
-
-var Dimension = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "Dimension",
-}, smithy.ShapeTypeStructure, 2)
-var Dimension_Name *smithy.Schema
-
-var Dimension_Value *smithy.Schema
-
-var _Dimensions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "Dimensions",
-}, smithy.ShapeTypeList, 1)
-var _Dimensions_member *smithy.Schema
-
-var Entity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "Entity",
-}, smithy.ShapeTypeStructure, 2)
-var Entity_KeyAttributes *smithy.Schema
-
-var Entity_Attributes *smithy.Schema
-
-var _EntityAttributesMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "EntityAttributesMap",
-}, smithy.ShapeTypeMap, 2)
-var _EntityAttributesMap_key *smithy.Schema
-
-var _EntityAttributesMap_value *smithy.Schema
-
-var _EntityKeyAttributesMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "EntityKeyAttributesMap",
-}, smithy.ShapeTypeMap, 2)
-var _EntityKeyAttributesMap_key *smithy.Schema
-
-var _EntityKeyAttributesMap_value *smithy.Schema
-
-var _EntityMetricDataList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "EntityMetricDataList",
-}, smithy.ShapeTypeList, 1)
-var _EntityMetricDataList_member *smithy.Schema
-
-var EntityMetricDatum = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "EntityMetricDatum",
-}, smithy.ShapeTypeStructure, 2)
-var EntityMetricDatum_Entity *smithy.Schema
-
-var EntityMetricDatum_MetricData *smithy.Schema
-
-var _ExpectedAttributeMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "ExpectedAttributeMap",
-}, smithy.ShapeTypeMap, 2)
-var _ExpectedAttributeMap_key *smithy.Schema
-
-var _ExpectedAttributeMap_value *smithy.Schema
-
-var ExpectedAttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "ExpectedAttributeValue",
-}, smithy.ShapeTypeStructure, 4)
-var ExpectedAttributeValue_Value *smithy.Schema
-
-var ExpectedAttributeValue_Exists *smithy.Schema
-
-var ExpectedAttributeValue_ComparisonOperator *smithy.Schema
-
-var ExpectedAttributeValue_AttributeValueList *smithy.Schema
-
-var _ExpressionAttributeNameMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "ExpressionAttributeNameMap",
-}, smithy.ShapeTypeMap, 2)
-var _ExpressionAttributeNameMap_key *smithy.Schema
-
-var _ExpressionAttributeNameMap_value *smithy.Schema
-
-var _ExpressionAttributeValueMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "ExpressionAttributeValueMap",
-}, smithy.ShapeTypeMap, 2)
-var _ExpressionAttributeValueMap_key *smithy.Schema
-
-var _ExpressionAttributeValueMap_value *smithy.Schema
-
-var ItemCollectionMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "ItemCollectionMetrics",
-}, smithy.ShapeTypeStructure, 2)
-var ItemCollectionMetrics_ItemCollectionKey *smithy.Schema
-
-var ItemCollectionMetrics_SizeEstimateRangeGB *smithy.Schema
-
-var LabelOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "LabelOptions",
-}, smithy.ShapeTypeStructure, 1)
-var LabelOptions_Timezone *smithy.Schema
-
-var MessageData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "MessageData",
-}, smithy.ShapeTypeStructure, 2)
-var MessageData_Code *smithy.Schema
-
-var MessageData_Value *smithy.Schema
-
-var Metric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "Metric",
-}, smithy.ShapeTypeStructure, 3)
-var Metric_Namespace *smithy.Schema
-
-var Metric_MetricName *smithy.Schema
-
-var Metric_Dimensions *smithy.Schema
-
-var _MetricData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "MetricData",
-}, smithy.ShapeTypeList, 1)
-var _MetricData_member *smithy.Schema
-
-var _MetricDataQueries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "MetricDataQueries",
-}, smithy.ShapeTypeList, 1)
-var _MetricDataQueries_member *smithy.Schema
-
-var MetricDataQuery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "MetricDataQuery",
-}, smithy.ShapeTypeStructure, 7)
-var MetricDataQuery_Id *smithy.Schema
-
-var MetricDataQuery_MetricStat *smithy.Schema
-
-var MetricDataQuery_Expression *smithy.Schema
-
-var MetricDataQuery_Label *smithy.Schema
-
-var MetricDataQuery_ReturnData *smithy.Schema
-
-var MetricDataQuery_Period *smithy.Schema
-
-var MetricDataQuery_AccountId *smithy.Schema
-
-var MetricDataResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "MetricDataResult",
-}, smithy.ShapeTypeStructure, 6)
-var MetricDataResult_Id *smithy.Schema
-
-var MetricDataResult_Label *smithy.Schema
-
-var MetricDataResult_Timestamps *smithy.Schema
-
-var MetricDataResult_Values *smithy.Schema
-
-var MetricDataResult_StatusCode *smithy.Schema
-
-var MetricDataResult_Messages *smithy.Schema
-
-var _MetricDataResultMessages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "MetricDataResultMessages",
-}, smithy.ShapeTypeList, 1)
-var _MetricDataResultMessages_member *smithy.Schema
-
-var _MetricDataResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "MetricDataResults",
-}, smithy.ShapeTypeList, 1)
-var _MetricDataResults_member *smithy.Schema
-
-var MetricDatum = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "MetricDatum",
-}, smithy.ShapeTypeStructure, 9)
-var MetricDatum_MetricName *smithy.Schema
-
-var MetricDatum_Dimensions *smithy.Schema
-
-var MetricDatum_Timestamp *smithy.Schema
-
-var MetricDatum_Value *smithy.Schema
-
-var MetricDatum_StatisticValues *smithy.Schema
-
-var MetricDatum_Values *smithy.Schema
-
-var MetricDatum_Counts *smithy.Schema
-
-var MetricDatum_Unit *smithy.Schema
-
-var MetricDatum_StorageResolution *smithy.Schema
-
-var MetricStat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "MetricStat",
-}, smithy.ShapeTypeStructure, 4)
-var MetricStat_Metric *smithy.Schema
-
-var MetricStat_Period *smithy.Schema
-
-var MetricStat_Stat *smithy.Schema
-
-var MetricStat_Unit *smithy.Schema
-
-var _NumberSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "NumberSet",
-}, smithy.ShapeTypeList, 1)
-var _NumberSet_member *smithy.Schema
-
-var ScanBy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "ScanBy",
-}, smithy.ShapeTypeEnum, 2)
-var ScanBy_TIMESTAMP_DESCENDING *smithy.Schema
-
-var ScanBy_TIMESTAMP_ASCENDING *smithy.Schema
-
-var _SizeEstimateRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "SizeEstimateRange",
-}, smithy.ShapeTypeList, 1)
-var _SizeEstimateRange_member *smithy.Schema
-
-var StandardUnit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "StandardUnit",
-}, smithy.ShapeTypeEnum, 27)
-var StandardUnit_SECONDS *smithy.Schema
-
-var StandardUnit_MICROSECONDS *smithy.Schema
-
-var StandardUnit_MILLISECONDS *smithy.Schema
-
-var StandardUnit_BYTES *smithy.Schema
-
-var StandardUnit_KILOBYTES *smithy.Schema
-
-var StandardUnit_MEGABYTES *smithy.Schema
-
-var StandardUnit_GIGABYTES *smithy.Schema
-
-var StandardUnit_TERABYTES *smithy.Schema
-
-var StandardUnit_BITS *smithy.Schema
-
-var StandardUnit_KILOBITS *smithy.Schema
-
-var StandardUnit_MEGABITS *smithy.Schema
-
-var StandardUnit_GIGABITS *smithy.Schema
-
-var StandardUnit_TERABITS *smithy.Schema
-
-var StandardUnit_PERCENT *smithy.Schema
-
-var StandardUnit_COUNT *smithy.Schema
-
-var StandardUnit_BYTES_SECOND *smithy.Schema
-
-var StandardUnit_KILOBYTES_SECOND *smithy.Schema
-
-var StandardUnit_MEGABYTES_SECOND *smithy.Schema
-
-var StandardUnit_GIGABYTES_SECOND *smithy.Schema
-
-var StandardUnit_TERABYTES_SECOND *smithy.Schema
-
-var StandardUnit_BITS_SECOND *smithy.Schema
-
-var StandardUnit_KILOBITS_SECOND *smithy.Schema
-
-var StandardUnit_MEGABITS_SECOND *smithy.Schema
-
-var StandardUnit_GIGABITS_SECOND *smithy.Schema
-
-var StandardUnit_TERABITS_SECOND *smithy.Schema
-
-var StandardUnit_COUNT_SECOND *smithy.Schema
-
-var StandardUnit_NONE *smithy.Schema
-
-var StatisticSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "StatisticSet",
-}, smithy.ShapeTypeStructure, 4)
-var StatisticSet_SampleCount *smithy.Schema
-
-var StatisticSet_Sum *smithy.Schema
-
-var StatisticSet_Minimum *smithy.Schema
-
-var StatisticSet_Maximum *smithy.Schema
-
-var StatusCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "StatusCode",
-}, smithy.ShapeTypeEnum, 4)
-var StatusCode_COMPLETE *smithy.Schema
-
-var StatusCode_INTERNAL_ERROR *smithy.Schema
-
-var StatusCode_PARTIAL_DATA *smithy.Schema
-
-var StatusCode_FORBIDDEN *smithy.Schema
-
-var _StringSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "StringSet",
-}, smithy.ShapeTypeList, 1)
-var _StringSet_member *smithy.Schema
-
-var _Timestamps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "Timestamps",
-}, smithy.ShapeTypeList, 1)
-var _Timestamps_member *smithy.Schema
-
-var _Values = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "Values",
-}, smithy.ShapeTypeList, 1)
-var _Values_member *smithy.Schema
-
-var GetItemInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "GetItemInput",
-}, smithy.ShapeTypeStructure, 7)
-var GetItemInput_TableName *smithy.Schema
-
-var GetItemInput_Key *smithy.Schema
-
-var GetItemInput_AttributesToGet *smithy.Schema
-
-var GetItemInput_ConsistentRead *smithy.Schema
-
-var GetItemInput_ReturnConsumedCapacity *smithy.Schema
-
-var GetItemInput_ProjectionExpression *smithy.Schema
-
-var GetItemInput_ExpressionAttributeNames *smithy.Schema
-
-var GetItemOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "GetItemOutput",
-}, smithy.ShapeTypeStructure, 2)
-var GetItemOutput_Item *smithy.Schema
-
-var GetItemOutput_ConsumedCapacity *smithy.Schema
-
-var GetMetricDataInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "GetMetricDataInput",
-}, smithy.ShapeTypeStructure, 7)
-var GetMetricDataInput_MetricDataQueries *smithy.Schema
-
-var GetMetricDataInput_StartTime *smithy.Schema
-
-var GetMetricDataInput_EndTime *smithy.Schema
-
-var GetMetricDataInput_NextToken *smithy.Schema
-
-var GetMetricDataInput_ScanBy *smithy.Schema
-
-var GetMetricDataInput_MaxDatapoints *smithy.Schema
-
-var GetMetricDataInput_LabelOptions *smithy.Schema
-
-var GetMetricDataOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "GetMetricDataOutput",
-}, smithy.ShapeTypeStructure, 3)
-var GetMetricDataOutput_MetricDataResults *smithy.Schema
-
-var GetMetricDataOutput_NextToken *smithy.Schema
-
-var GetMetricDataOutput_Messages *smithy.Schema
-
-var HealthcheckOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "HealthcheckOutput",
-}, smithy.ShapeTypeStructure, 1)
-var HealthcheckOutput_ok *smithy.Schema
-
-var PutItemInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "PutItemInput",
-}, smithy.ShapeTypeStructure, 11)
-var PutItemInput_TableName *smithy.Schema
-
-var PutItemInput_Item *smithy.Schema
-
-var PutItemInput_Expected *smithy.Schema
-
-var PutItemInput_ReturnValues *smithy.Schema
-
-var PutItemInput_ReturnConsumedCapacity *smithy.Schema
-
-var PutItemInput_ReturnItemCollectionMetrics *smithy.Schema
-
-var PutItemInput_ConditionalOperator *smithy.Schema
-
-var PutItemInput_ConditionExpression *smithy.Schema
-
-var PutItemInput_ExpressionAttributeNames *smithy.Schema
-
-var PutItemInput_ExpressionAttributeValues *smithy.Schema
-
-var PutItemInput_ReturnValuesOnConditionCheckFailure *smithy.Schema
-
-var PutItemOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "PutItemOutput",
-}, smithy.ShapeTypeStructure, 3)
-var PutItemOutput_Attributes *smithy.Schema
-
-var PutItemOutput_ConsumedCapacity *smithy.Schema
-
-var PutItemOutput_ItemCollectionMetrics *smithy.Schema
-
-var PutMetricDataInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "PutMetricDataInput",
-}, smithy.ShapeTypeStructure, 4)
-var PutMetricDataInput_Namespace *smithy.Schema
-
-var PutMetricDataInput_MetricData *smithy.Schema
-
-var PutMetricDataInput_EntityMetricData *smithy.Schema
-
-var PutMetricDataInput_StrictEntityValidation *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	_AttributeNameList_member = _AttributeNameList.AddMember("member", smithyprelude.String)
-
-	_StringSet_member = _StringSet.AddMember("member", smithyprelude.String)
-
-	_NumberSet_member = _NumberSet.AddMember("member", smithyprelude.String)
-
-	_BinarySet_member = _BinarySet.AddMember("member", smithyprelude.Blob)
-
-	_AttributeValueMap_key = _AttributeValueMap.AddMember("key", smithyprelude.String)
-
-	_AttributeValueMap_value = _AttributeValueMap.AddMember("value", AttributeValue)
-
-	_AttributeValueList_member = _AttributeValueList.AddMember("member", AttributeValue)
-
-	AttributeValue_S = AttributeValue.AddMember("S", smithyprelude.String)
-
-	AttributeValue_N = AttributeValue.AddMember("N", smithyprelude.String)
-
-	AttributeValue_B = AttributeValue.AddMember("B", smithyprelude.Blob)
-
-	AttributeValue_SS = AttributeValue.AddMember("SS", _StringSet)
-
-	AttributeValue_NS = AttributeValue.AddMember("NS", _NumberSet)
-
-	AttributeValue_BS = AttributeValue.AddMember("BS", _BinarySet)
-
-	AttributeValue_M = AttributeValue.AddMember("M", _AttributeValueMap)
-
-	AttributeValue_L = AttributeValue.AddMember("L", _AttributeValueList)
-
-	AttributeValue_NULL = AttributeValue.AddMember("NULL", smithyprelude.Boolean)
-
-	AttributeValue_BOOL = AttributeValue.AddMember("BOOL", smithyprelude.Boolean)
-
-	ConsumedCapacity_TableName = ConsumedCapacity.AddMember("TableName", smithyprelude.String)
-
-	ConsumedCapacity_CapacityUnits = ConsumedCapacity.AddMember("CapacityUnits", smithyprelude.Double)
-
-	ConsumedCapacity_ReadCapacityUnits = ConsumedCapacity.AddMember("ReadCapacityUnits", smithyprelude.Double)
-
-	ConsumedCapacity_WriteCapacityUnits = ConsumedCapacity.AddMember("WriteCapacityUnits", smithyprelude.Double)
-
-	_Counts_member = _Counts.AddMember("member", smithyprelude.Double)
-
-	Dimension_Name = Dimension.AddMember("Name", smithyprelude.String)
-
-	Dimension_Value = Dimension.AddMember("Value", smithyprelude.String)
-
-	_Dimensions_member = _Dimensions.AddMember("member", Dimension)
-
-	_EntityKeyAttributesMap_key = _EntityKeyAttributesMap.AddMember("key", smithyprelude.String)
-
-	_EntityKeyAttributesMap_value = _EntityKeyAttributesMap.AddMember("value", smithyprelude.String)
-
-	_EntityAttributesMap_key = _EntityAttributesMap.AddMember("key", smithyprelude.String)
-
-	_EntityAttributesMap_value = _EntityAttributesMap.AddMember("value", smithyprelude.String)
-
-	Entity_KeyAttributes = Entity.AddMember("KeyAttributes", _EntityKeyAttributesMap)
-
-	Entity_Attributes = Entity.AddMember("Attributes", _EntityAttributesMap)
-
-	StatisticSet_SampleCount = StatisticSet.AddMember("SampleCount", smithyprelude.Double)
-
-	StatisticSet_Sum = StatisticSet.AddMember("Sum", smithyprelude.Double)
-
-	StatisticSet_Minimum = StatisticSet.AddMember("Minimum", smithyprelude.Double)
-
-	StatisticSet_Maximum = StatisticSet.AddMember("Maximum", smithyprelude.Double)
-
-	_Values_member = _Values.AddMember("member", smithyprelude.Double)
-
-	StandardUnit_SECONDS = StandardUnit.AddMember("SECONDS", smithyprelude.Unit)
-
-	StandardUnit_MICROSECONDS = StandardUnit.AddMember("MICROSECONDS", smithyprelude.Unit)
-
-	StandardUnit_MILLISECONDS = StandardUnit.AddMember("MILLISECONDS", smithyprelude.Unit)
-
-	StandardUnit_BYTES = StandardUnit.AddMember("BYTES", smithyprelude.Unit)
-
-	StandardUnit_KILOBYTES = StandardUnit.AddMember("KILOBYTES", smithyprelude.Unit)
-
-	StandardUnit_MEGABYTES = StandardUnit.AddMember("MEGABYTES", smithyprelude.Unit)
-
-	StandardUnit_GIGABYTES = StandardUnit.AddMember("GIGABYTES", smithyprelude.Unit)
-
-	StandardUnit_TERABYTES = StandardUnit.AddMember("TERABYTES", smithyprelude.Unit)
-
-	StandardUnit_BITS = StandardUnit.AddMember("BITS", smithyprelude.Unit)
-
-	StandardUnit_KILOBITS = StandardUnit.AddMember("KILOBITS", smithyprelude.Unit)
-
-	StandardUnit_MEGABITS = StandardUnit.AddMember("MEGABITS", smithyprelude.Unit)
-
-	StandardUnit_GIGABITS = StandardUnit.AddMember("GIGABITS", smithyprelude.Unit)
-
-	StandardUnit_TERABITS = StandardUnit.AddMember("TERABITS", smithyprelude.Unit)
-
-	StandardUnit_PERCENT = StandardUnit.AddMember("PERCENT", smithyprelude.Unit)
-
-	StandardUnit_COUNT = StandardUnit.AddMember("COUNT", smithyprelude.Unit)
-
-	StandardUnit_BYTES_SECOND = StandardUnit.AddMember("BYTES_SECOND", smithyprelude.Unit)
-
-	StandardUnit_KILOBYTES_SECOND = StandardUnit.AddMember("KILOBYTES_SECOND", smithyprelude.Unit)
-
-	StandardUnit_MEGABYTES_SECOND = StandardUnit.AddMember("MEGABYTES_SECOND", smithyprelude.Unit)
-
-	StandardUnit_GIGABYTES_SECOND = StandardUnit.AddMember("GIGABYTES_SECOND", smithyprelude.Unit)
-
-	StandardUnit_TERABYTES_SECOND = StandardUnit.AddMember("TERABYTES_SECOND", smithyprelude.Unit)
-
-	StandardUnit_BITS_SECOND = StandardUnit.AddMember("BITS_SECOND", smithyprelude.Unit)
-
-	StandardUnit_KILOBITS_SECOND = StandardUnit.AddMember("KILOBITS_SECOND", smithyprelude.Unit)
-
-	StandardUnit_MEGABITS_SECOND = StandardUnit.AddMember("MEGABITS_SECOND", smithyprelude.Unit)
-
-	StandardUnit_GIGABITS_SECOND = StandardUnit.AddMember("GIGABITS_SECOND", smithyprelude.Unit)
-
-	StandardUnit_TERABITS_SECOND = StandardUnit.AddMember("TERABITS_SECOND", smithyprelude.Unit)
-
-	StandardUnit_COUNT_SECOND = StandardUnit.AddMember("COUNT_SECOND", smithyprelude.Unit)
-
-	StandardUnit_NONE = StandardUnit.AddMember("NONE", smithyprelude.Unit)
-
-	MetricDatum_MetricName = MetricDatum.AddMember("MetricName", smithyprelude.String)
-
-	MetricDatum_Dimensions = MetricDatum.AddMember("Dimensions", _Dimensions)
-
-	MetricDatum_Timestamp = MetricDatum.AddMember("Timestamp", smithyprelude.Timestamp)
-
-	MetricDatum_Value = MetricDatum.AddMember("Value", smithyprelude.Double)
-
-	MetricDatum_StatisticValues = MetricDatum.AddMember("StatisticValues", StatisticSet)
-
-	MetricDatum_Values = MetricDatum.AddMember("Values", _Values)
-
-	MetricDatum_Counts = MetricDatum.AddMember("Counts", _Counts)
-
-	MetricDatum_Unit = MetricDatum.AddMember("Unit", StandardUnit)
-
-	MetricDatum_StorageResolution = MetricDatum.AddMember("StorageResolution", smithyprelude.Integer)
-
-	_MetricData_member = _MetricData.AddMember("member", MetricDatum)
-
-	EntityMetricDatum_Entity = EntityMetricDatum.AddMember("Entity", Entity)
-
-	EntityMetricDatum_MetricData = EntityMetricDatum.AddMember("MetricData", _MetricData)
-
-	_EntityMetricDataList_member = _EntityMetricDataList.AddMember("member", EntityMetricDatum)
-
-	ExpectedAttributeValue_Value = ExpectedAttributeValue.AddMember("Value", AttributeValue)
-
-	ExpectedAttributeValue_Exists = ExpectedAttributeValue.AddMember("Exists", smithyprelude.Boolean)
-
-	ExpectedAttributeValue_ComparisonOperator = ExpectedAttributeValue.AddMember("ComparisonOperator", smithyprelude.String)
-
-	ExpectedAttributeValue_AttributeValueList = ExpectedAttributeValue.AddMember("AttributeValueList", _AttributeValueList)
-
-	_ExpectedAttributeMap_key = _ExpectedAttributeMap.AddMember("key", smithyprelude.String)
-
-	_ExpectedAttributeMap_value = _ExpectedAttributeMap.AddMember("value", ExpectedAttributeValue)
-
-	_ExpressionAttributeNameMap_key = _ExpressionAttributeNameMap.AddMember("key", smithyprelude.String)
-
-	_ExpressionAttributeNameMap_value = _ExpressionAttributeNameMap.AddMember("value", smithyprelude.String)
-
-	_ExpressionAttributeValueMap_key = _ExpressionAttributeValueMap.AddMember("key", smithyprelude.String)
-
-	_ExpressionAttributeValueMap_value = _ExpressionAttributeValueMap.AddMember("value", AttributeValue)
-
-	_SizeEstimateRange_member = _SizeEstimateRange.AddMember("member", smithyprelude.Double)
-
-	ItemCollectionMetrics_ItemCollectionKey = ItemCollectionMetrics.AddMember("ItemCollectionKey", _AttributeValueMap)
-
-	ItemCollectionMetrics_SizeEstimateRangeGB = ItemCollectionMetrics.AddMember("SizeEstimateRangeGB", _SizeEstimateRange)
-
-	LabelOptions_Timezone = LabelOptions.AddMember("Timezone", smithyprelude.String)
-
-	MessageData_Code = MessageData.AddMember("Code", smithyprelude.String)
-
-	MessageData_Value = MessageData.AddMember("Value", smithyprelude.String)
-
-	Metric_Namespace = Metric.AddMember("Namespace", smithyprelude.String)
-
-	Metric_MetricName = Metric.AddMember("MetricName", smithyprelude.String)
-
-	Metric_Dimensions = Metric.AddMember("Dimensions", _Dimensions)
-
-	MetricStat_Metric = MetricStat.AddMember("Metric", Metric)
-
-	MetricStat_Period = MetricStat.AddMember("Period", smithyprelude.Integer)
-
-	MetricStat_Stat = MetricStat.AddMember("Stat", smithyprelude.String)
-
-	MetricStat_Unit = MetricStat.AddMember("Unit", StandardUnit)
-
-	MetricDataQuery_Id = MetricDataQuery.AddMember("Id", smithyprelude.String)
-
-	MetricDataQuery_MetricStat = MetricDataQuery.AddMember("MetricStat", MetricStat)
-
-	MetricDataQuery_Expression = MetricDataQuery.AddMember("Expression", smithyprelude.String)
-
-	MetricDataQuery_Label = MetricDataQuery.AddMember("Label", smithyprelude.String)
-
-	MetricDataQuery_ReturnData = MetricDataQuery.AddMember("ReturnData", smithyprelude.Boolean)
-
-	MetricDataQuery_Period = MetricDataQuery.AddMember("Period", smithyprelude.Integer)
-
-	MetricDataQuery_AccountId = MetricDataQuery.AddMember("AccountId", smithyprelude.String)
-
-	_MetricDataQueries_member = _MetricDataQueries.AddMember("member", MetricDataQuery)
-
-	_Timestamps_member = _Timestamps.AddMember("member", smithyprelude.Timestamp)
-
-	StatusCode_COMPLETE = StatusCode.AddMember("COMPLETE", smithyprelude.Unit)
-
-	StatusCode_INTERNAL_ERROR = StatusCode.AddMember("INTERNAL_ERROR", smithyprelude.Unit)
-
-	StatusCode_PARTIAL_DATA = StatusCode.AddMember("PARTIAL_DATA", smithyprelude.Unit)
-
-	StatusCode_FORBIDDEN = StatusCode.AddMember("FORBIDDEN", smithyprelude.Unit)
-
-	_MetricDataResultMessages_member = _MetricDataResultMessages.AddMember("member", MessageData)
-
-	MetricDataResult_Id = MetricDataResult.AddMember("Id", smithyprelude.String)
-
-	MetricDataResult_Label = MetricDataResult.AddMember("Label", smithyprelude.String)
-
-	MetricDataResult_Timestamps = MetricDataResult.AddMember("Timestamps", _Timestamps)
-
-	MetricDataResult_Values = MetricDataResult.AddMember("Values", _Values)
-
-	MetricDataResult_StatusCode = MetricDataResult.AddMember("StatusCode", StatusCode)
-
-	MetricDataResult_Messages = MetricDataResult.AddMember("Messages", _MetricDataResultMessages)
-
-	_MetricDataResults_member = _MetricDataResults.AddMember("member", MetricDataResult)
-
-	ScanBy_TIMESTAMP_DESCENDING = ScanBy.AddMember("TIMESTAMP_DESCENDING", smithyprelude.Unit)
-
-	ScanBy_TIMESTAMP_ASCENDING = ScanBy.AddMember("TIMESTAMP_ASCENDING", smithyprelude.Unit)
-
-	GetItemInput_TableName = GetItemInput.AddMember("TableName", smithyprelude.String)
-
-	GetItemInput_Key = GetItemInput.AddMember("Key", _AttributeValueMap)
-
-	GetItemInput_AttributesToGet = GetItemInput.AddMember("AttributesToGet", _AttributeNameList)
-
-	GetItemInput_ConsistentRead = GetItemInput.AddMember("ConsistentRead", smithyprelude.Boolean)
-
-	GetItemInput_ReturnConsumedCapacity = GetItemInput.AddMember("ReturnConsumedCapacity", smithyprelude.String)
-
-	GetItemInput_ProjectionExpression = GetItemInput.AddMember("ProjectionExpression", smithyprelude.String)
-
-	GetItemInput_ExpressionAttributeNames = GetItemInput.AddMember("ExpressionAttributeNames", _ExpressionAttributeNameMap)
-
-	GetItemOutput_Item = GetItemOutput.AddMember("Item", _AttributeValueMap)
-
-	GetItemOutput_ConsumedCapacity = GetItemOutput.AddMember("ConsumedCapacity", ConsumedCapacity)
-
-	GetMetricDataInput_MetricDataQueries = GetMetricDataInput.AddMember("MetricDataQueries", _MetricDataQueries)
-
-	GetMetricDataInput_StartTime = GetMetricDataInput.AddMember("StartTime", smithyprelude.Timestamp)
-
-	GetMetricDataInput_EndTime = GetMetricDataInput.AddMember("EndTime", smithyprelude.Timestamp)
-
-	GetMetricDataInput_NextToken = GetMetricDataInput.AddMember("NextToken", smithyprelude.String)
-
-	GetMetricDataInput_ScanBy = GetMetricDataInput.AddMember("ScanBy", ScanBy)
-
-	GetMetricDataInput_MaxDatapoints = GetMetricDataInput.AddMember("MaxDatapoints", smithyprelude.Integer)
-
-	GetMetricDataInput_LabelOptions = GetMetricDataInput.AddMember("LabelOptions", LabelOptions)
-
-	GetMetricDataOutput_MetricDataResults = GetMetricDataOutput.AddMember("MetricDataResults", _MetricDataResults)
-
-	GetMetricDataOutput_NextToken = GetMetricDataOutput.AddMember("NextToken", smithyprelude.String)
-
-	GetMetricDataOutput_Messages = GetMetricDataOutput.AddMember("Messages", _MetricDataResultMessages)
-
-	HealthcheckOutput_ok = HealthcheckOutput.AddMember("ok", smithyprelude.String)
-
-	PutItemInput_TableName = PutItemInput.AddMember("TableName", smithyprelude.String)
-
-	PutItemInput_Item = PutItemInput.AddMember("Item", _AttributeValueMap)
-
-	PutItemInput_Expected = PutItemInput.AddMember("Expected", _ExpectedAttributeMap)
-
-	PutItemInput_ReturnValues = PutItemInput.AddMember("ReturnValues", smithyprelude.String)
-
-	PutItemInput_ReturnConsumedCapacity = PutItemInput.AddMember("ReturnConsumedCapacity", smithyprelude.String)
-
-	PutItemInput_ReturnItemCollectionMetrics = PutItemInput.AddMember("ReturnItemCollectionMetrics", smithyprelude.String)
-
-	PutItemInput_ConditionalOperator = PutItemInput.AddMember("ConditionalOperator", smithyprelude.String)
-
-	PutItemInput_ConditionExpression = PutItemInput.AddMember("ConditionExpression", smithyprelude.String)
-
-	PutItemInput_ExpressionAttributeNames = PutItemInput.AddMember("ExpressionAttributeNames", _ExpressionAttributeNameMap)
-
-	PutItemInput_ExpressionAttributeValues = PutItemInput.AddMember("ExpressionAttributeValues", _ExpressionAttributeValueMap)
-
-	PutItemInput_ReturnValuesOnConditionCheckFailure = PutItemInput.AddMember("ReturnValuesOnConditionCheckFailure", smithyprelude.String)
-
-	PutItemOutput_Attributes = PutItemOutput.AddMember("Attributes", _AttributeValueMap)
-
-	PutItemOutput_ConsumedCapacity = PutItemOutput.AddMember("ConsumedCapacity", ConsumedCapacity)
-
-	PutItemOutput_ItemCollectionMetrics = PutItemOutput.AddMember("ItemCollectionMetrics", ItemCollectionMetrics)
-
-	PutMetricDataInput_Namespace = PutMetricDataInput.AddMember("Namespace", smithyprelude.String)
-
-	PutMetricDataInput_MetricData = PutMetricDataInput.AddMember("MetricData", _MetricData)
-
-	PutMetricDataInput_EntityMetricData = PutMetricDataInput.AddMember("EntityMetricData", _EntityMetricDataList)
-
-	PutMetricDataInput_StrictEntityValidation = PutMetricDataInput.AddMember("StrictEntityValidation", smithyprelude.Boolean)
-
+const ns = "com.amazonaws.sdk.benchmark"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e9wAJ,
+	e007x,
+	ew7Ip,
+	eZqAp,
+	eoA99,
+	eoCM2,
+	ecLaM, eUqyg,
+	eVNik, eZ7HO, eC0q3, eeXLm, e45t4, edM2A, eKtkA, eIvSf, ep5Et, eKDKZ, e2kyu,
+	eGfZW, eqrOT,
+	e0ehw, e6mRu, ePUpI,
+	ewbSb, eJUmw,
+	eMD7F, e4i2w, epn3I, eSbMo, eWDvZ,
+	e4sHz, evxX8,
+	eDAGq, e8SUs, eUMkd,
+	e9lHz, eDVtb,
+	eanCn, e3lDe, eO3Oy,
+	eBPIq, ehGfV, eDkQJ,
+	eWMuv, enpg5, eiKIL,
+	eWChV, eIdXO,
+	e0Xk4, exI5h, eJ5vW,
+	e3MAe, e6tjN, ecrTo,
+	eoqOA, eoH2u, eFUuT, eOcOp, eNxW5,
+	eRckj, edNQU, ewFjP,
+	e2xcR, enhOz, edwlX,
+	eBD4r, etEVb, exHZG,
+	eirBl, evxBG,
+	em02K, eRXBQ, e4V3r,
+	e2AH4, e9agV, eOvrH, eMUKj,
+	elOxO, e5CR3,
+	eS1pJ, ezXdA,
+	e8chm, e1BWA, eROko, eqidf, edTUp, eGymP, epP1p, ev2eL,
+	eLehc, eyzBO, eV2dY, eDYQr, eCXQT, exlQL, eGUV3,
+	epJZF, eE0pE,
+	eE6Fg, el1nX,
+	ePP8U, eCwk8, eAdI4, eSIvs, eTy8p, eTX1L, eG2WN, eJdXZ, eH6ae, e5xm1,
+	ewhf3, eF6FJ, e5Mzt, eqjqk, emK7L,
+	eunSO, e5MiG,
+	eVaGB, egGRI, eMrwv,
+	eYnXp, eaJC5,
+	ekBsB, eLPU2, e9V1d, ekp70, egMZ1, esEeP, egHtt, eEKzf, edMNY, exVoz, edkXP, ed7zY, eSS1h, ef4fi, eUBWx, e3hw6, ePLT4, exQ2U, egbfT, e4leo, enKN3, e9rox, eQsjb, eRpy7, efiUP, eb98I, eL8oh, e2yYg,
+	etYMX, eZSnP, eLsFU, e1Nd7, em1Qx,
+	enoDz, eunKT, eNv7y, eSx5M, e3W3M,
+	eSrqp, ekzro,
+	etfZq, eFicw,
+	eWvtT, e6rpK,
+	euooE, eBisA, egFv2, ebet2, eqJPl, eapp8, eBB0o, e3z1D,
+	eFKOB, e64MG, eJ2QC,
+	eO0xT, eurD5, ek98h, e6AkV, emZLM, eJ7ed, ekJga, eVHMG,
+	ep6GD, eSHVv, eA2lr, ezFST,
+	eegGN, eapZz,
+	eoVR6, ev0L4, eOw0p, eL666, ed5rU, egSE4, erSna, eKeBM, eWxMX, e8wrW, ecHYo, eVZWN,
+	eC6MB, eNHar, erjNV, eqgat,
+	ezXzq, e9nHx, er3RV, ePvuu, eVSZe smithy.SchemaExtensions
+
+var i9wAJ = n("GetItem")
+var i007x = n("GetMetricData")
+var iw7Ip = n("Healthcheck")
+var iZqAp = n("PutItem")
+var ioA99 = n("PutMetricData")
+var ioCM2 = n("SmithyRpcV2CborDataPlane")
+var icLaM = n("AttributeNameList")
+var iVNik = n("AttributeValue")
+var iGfZW = n("AttributeValueList")
+var i0ehw = n("AttributeValueMap")
+var iwbSb = n("BinarySet")
+var iMD7F = n("ConsumedCapacity")
+var i4sHz = n("Counts")
+var iDAGq = n("Dimension")
+var i9lHz = n("Dimensions")
+var ianCn = n("Entity")
+var iBPIq = n("EntityAttributesMap")
+var iWMuv = n("EntityKeyAttributesMap")
+var iWChV = n("EntityMetricDataList")
+var i0Xk4 = n("EntityMetricDatum")
+var i3MAe = n("ExpectedAttributeMap")
+var ioqOA = n("ExpectedAttributeValue")
+var iRckj = n("ExpressionAttributeNameMap")
+var i2xcR = n("ExpressionAttributeValueMap")
+var iBD4r = n("ItemCollectionMetrics")
+var iirBl = n("LabelOptions")
+var im02K = n("MessageData")
+var i2AH4 = n("Metric")
+var ilOxO = n("MetricData")
+var iS1pJ = n("MetricDataQueries")
+var i8chm = n("MetricDataQuery")
+var iLehc = n("MetricDataResult")
+var ipJZF = n("MetricDataResultMessages")
+var iE6Fg = n("MetricDataResults")
+var iPP8U = n("MetricDatum")
+var iwhf3 = n("MetricStat")
+var iunSO = n("NumberSet")
+var iVaGB = n("ScanBy")
+var iYnXp = n("SizeEstimateRange")
+var ikBsB = n("StandardUnit")
+var itYMX = n("StatisticSet")
+var inoDz = n("StatusCode")
+var iSrqp = n("StringSet")
+var itfZq = n("Timestamps")
+var iWvtT = n("Values")
+var iuooE = n("GetItemInput")
+var iFKOB = n("GetItemOutput")
+var iO0xT = n("GetMetricDataInput")
+var ip6GD = n("GetMetricDataOutput")
+var iegGN = n("HealthcheckOutput")
+var ioVR6 = n("PutItemInput")
+var iC6MB = n("PutItemOutput")
+var izXzq = n("PutMetricDataInput")
+var pString = p("String")
+var pBlob = p("Blob")
+var pBoolean = p("Boolean")
+var pDouble = p("Double")
+var pInteger = p("Integer")
+var pTimestamp = p("Timestamp")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/GetItem",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/GetMetricData",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/Healthcheck",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/PutItem",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/PutMetricData",
+	Code: 200}}, DirectMask: 0x2}
+
+var mcLaM = l(&sUqyg)
+var mVNik = lh(&hVNik, &sZ7HO, &sC0q3, &seXLm, &s45t4, &sdM2A, &sKtkA, &sIvSf, &sp5Et, &sKDKZ, &s2kyu)
+var mGfZW = l(&sqrOT)
+var m0ehw = l(&s6mRu, &sPUpI)
+var mwbSb = l(&sJUmw)
+var mMD7F = l(&s4i2w, &spn3I, &sSbMo, &sWDvZ)
+var m4sHz = l(&svxX8)
+var mDAGq = l(&s8SUs, &sUMkd)
+var m9lHz = l(&sDVtb)
+var manCn = l(&s3lDe, &sO3Oy)
+var mBPIq = l(&shGfV, &sDkQJ)
+var mWMuv = l(&snpg5, &siKIL)
+var mWChV = l(&sIdXO)
+var m0Xk4 = l(&sxI5h, &sJ5vW)
+var m3MAe = l(&s6tjN, &scrTo)
+var moqOA = l(&soH2u, &sFUuT, &sOcOp, &sNxW5)
+var mRckj = l(&sdNQU, &swFjP)
+var m2xcR = l(&snhOz, &sdwlX)
+var mBD4r = l(&stEVb, &sxHZG)
+var mirBl = l(&svxBG)
+var mm02K = l(&sRXBQ, &s4V3r)
+var m2AH4 = l(&s9agV, &sOvrH, &sMUKj)
+var mlOxO = l(&s5CR3)
+var mS1pJ = l(&szXdA)
+var m8chm = l(&s1BWA, &sROko, &sqidf, &sdTUp, &sGymP, &spP1p, &sv2eL)
+var mLehc = l(&syzBO, &sV2dY, &sDYQr, &sCXQT, &sxlQL, &sGUV3)
+var mpJZF = l(&sE0pE)
+var mE6Fg = l(&sl1nX)
+var mPP8U = lh(&hPP8U, &sCwk8, &sAdI4, &sSIvs, &sTy8p, &sTX1L, &sG2WN, &sJdXZ, &sH6ae, &s5xm1)
+var mwhf3 = l(&sF6FJ, &s5Mzt, &sqjqk, &smK7L)
+var munSO = l(&s5MiG)
+var mVaGB = l(&sgGRI, &sMrwv)
+var mYnXp = l(&saJC5)
+var mkBsB = lh(&hkBsB, &sLPU2, &s9V1d, &skp70, &sgMZ1, &ssEeP, &sgHtt, &sEKzf, &sdMNY, &sxVoz, &sdkXP, &sd7zY, &sSS1h, &sf4fi, &sUBWx, &s3hw6, &sPLT4, &sxQ2U, &sgbfT, &s4leo, &snKN3, &s9rox, &sQsjb, &sRpy7, &sfiUP, &sb98I, &sL8oh, &s2yYg)
+var mtYMX = l(&sZSnP, &sLsFU, &s1Nd7, &sm1Qx)
+var mnoDz = l(&sunKT, &sNv7y, &sSx5M, &s3W3M)
+var mSrqp = l(&skzro)
+var mtfZq = l(&sFicw)
+var mWvtT = l(&s6rpK)
+var muooE = l(&sBisA, &sgFv2, &sbet2, &sqJPl, &sapp8, &sBB0o, &s3z1D)
+var mFKOB = l(&s64MG, &sJ2QC)
+var mO0xT = l(&surD5, &sk98h, &s6AkV, &smZLM, &sJ7ed, &skJga, &sVHMG)
+var mp6GD = l(&sSHVv, &sA2lr, &szFST)
+var megGN = l(&sapZz)
+var moVR6 = lh(&hoVR6, &sv0L4, &sOw0p, &sL666, &sd5rU, &sgSE4, &srSna, &sKeBM, &sWxMX, &s8wrW, &scHYo, &sVZWN)
+var mC6MB = l(&sNHar, &srjNV, &sqgat)
+var mzXzq = l(&s9nHx, &sr3RV, &sPvuu, &sVSZe)
+
+var hVNik = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	9, 6, 10, 4, 0, 0, 8, 7, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0,
+	0, 0, 2, 0, 0, 0, 3, 0,
+}}
+var hPP8U = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 6, 7, 0, 0, 0, 1, 0, 4, 0, 5, 0, 0, 0, 0, 0, 0, 0, 9,
+	3, 0, 2, 0, 0, 8, 0, 0,
+}}
+var hkBsB = smithy.MemberHash{Seed: 282, Slots: []uint16{
+	16, 7, 25, 18, 19, 0, 23, 11, 0, 5, 21, 12, 2, 6, 0, 0, 0, 0, 0, 27, 4, 10, 0, 0,
+	22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 8, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 15, 0, 17, 9, 0, 1, 3, 0, 13, 0, 0, 26, 0, 0, 24,
+}}
+var hoVR6 = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 0, 6, 0, 4, 0, 0, 0, 0, 0, 0, 2, 10, 8, 0, 0, 11, 0, 0, 0, 1, 7,
+	3, 0, 0, 0, 9, 0, 0, 5,
+}}
+
+var s9wAJ = s(&i9wAJ, nil, &t1, kO, &e9wAJ)
+var s007x = s(&i007x, nil, &t2, kO, &e007x)
+var sw7Ip = s(&iw7Ip, nil, &t3, kO, &ew7Ip)
+var sZqAp = s(&iZqAp, nil, &t4, kO, &eZqAp)
+var soA99 = s(&ioA99, nil, &t5, kO, &eoA99)
+var soCM2 = s(&ioCM2, nil, nil, kV, &eoCM2)
+var scLaM = s(&icLaM, &mcLaM, nil, kL, &ecLaM)
+var sUqyg = f("member", &pString, nil, nil, ks, &eUqyg)
+var sVNik = s(&iVNik, &mVNik, nil, kU, &eVNik)
+var sZ7HO = f("S", &pString, nil, nil, ks, &eZ7HO)
+var sC0q3 = f("N", &pString, nil, nil, ks, &eC0q3)
+var seXLm = f("B", &pBlob, nil, nil, kb, &eeXLm)
+var s45t4 = f("SS", &iSrqp, &mSrqp, nil, kL, &e45t4)
+var sdM2A = f("NS", &iunSO, &munSO, nil, kL, &edM2A)
+var sKtkA = f("BS", &iwbSb, &mwbSb, nil, kL, &eKtkA)
+var sIvSf = f("M", &i0ehw, &m0ehw, nil, kM, &eIvSf)
+var sp5Et = f("L", &iGfZW, &mGfZW, nil, kL, &ep5Et)
+var sKDKZ = f("NULL", &pBoolean, nil, nil, kz, &eKDKZ)
+var s2kyu = f("BOOL", &pBoolean, nil, nil, kz, &e2kyu)
+var sGfZW = s(&iGfZW, &mGfZW, nil, kL, &eGfZW)
+var sqrOT = f("member", &iVNik, nil, nil, kU, &eqrOT)
+var s0ehw = s(&i0ehw, &m0ehw, nil, kM, &e0ehw)
+var s6mRu = f("key", &pString, nil, nil, ks, &e6mRu)
+var sPUpI = f("value", &iVNik, nil, nil, kU, &ePUpI)
+var swbSb = s(&iwbSb, &mwbSb, nil, kL, &ewbSb)
+var sJUmw = f("member", &pBlob, nil, nil, kb, &eJUmw)
+var sMD7F = s(&iMD7F, &mMD7F, nil, kT, &eMD7F)
+var s4i2w = f("TableName", &pString, nil, nil, ks, &e4i2w)
+var spn3I = f("CapacityUnits", &pDouble, nil, nil, kx, &epn3I)
+var sSbMo = f("ReadCapacityUnits", &pDouble, nil, nil, kx, &eSbMo)
+var sWDvZ = f("WriteCapacityUnits", &pDouble, nil, nil, kx, &eWDvZ)
+var s4sHz = s(&i4sHz, &m4sHz, nil, kL, &e4sHz)
+var svxX8 = f("member", &pDouble, nil, nil, kx, &evxX8)
+var sDAGq = s(&iDAGq, &mDAGq, nil, kT, &eDAGq)
+var s8SUs = f("Name", &pString, nil, nil, ks, &e8SUs)
+var sUMkd = f("Value", &pString, nil, nil, ks, &eUMkd)
+var s9lHz = s(&i9lHz, &m9lHz, nil, kL, &e9lHz)
+var sDVtb = f("member", &iDAGq, &mDAGq, nil, kT, &eDVtb)
+var sanCn = s(&ianCn, &manCn, nil, kT, &eanCn)
+var s3lDe = f("KeyAttributes", &iWMuv, &mWMuv, nil, kM, &e3lDe)
+var sO3Oy = f("Attributes", &iBPIq, &mBPIq, nil, kM, &eO3Oy)
+var sBPIq = s(&iBPIq, &mBPIq, nil, kM, &eBPIq)
+var shGfV = f("key", &pString, nil, nil, ks, &ehGfV)
+var sDkQJ = f("value", &pString, nil, nil, ks, &eDkQJ)
+var sWMuv = s(&iWMuv, &mWMuv, nil, kM, &eWMuv)
+var snpg5 = f("key", &pString, nil, nil, ks, &enpg5)
+var siKIL = f("value", &pString, nil, nil, ks, &eiKIL)
+var sWChV = s(&iWChV, &mWChV, nil, kL, &eWChV)
+var sIdXO = f("member", &i0Xk4, &m0Xk4, nil, kT, &eIdXO)
+var s0Xk4 = s(&i0Xk4, &m0Xk4, nil, kT, &e0Xk4)
+var sxI5h = f("Entity", &ianCn, &manCn, nil, kT, &exI5h)
+var sJ5vW = f("MetricData", &ilOxO, &mlOxO, nil, kL, &eJ5vW)
+var s3MAe = s(&i3MAe, &m3MAe, nil, kM, &e3MAe)
+var s6tjN = f("key", &pString, nil, nil, ks, &e6tjN)
+var scrTo = f("value", &ioqOA, &moqOA, nil, kT, &ecrTo)
+var soqOA = s(&ioqOA, &moqOA, nil, kT, &eoqOA)
+var soH2u = f("Value", &iVNik, &mVNik, nil, kU, &eoH2u)
+var sFUuT = f("Exists", &pBoolean, nil, nil, kz, &eFUuT)
+var sOcOp = f("ComparisonOperator", &pString, nil, nil, ks, &eOcOp)
+var sNxW5 = f("AttributeValueList", &iGfZW, &mGfZW, nil, kL, &eNxW5)
+var sRckj = s(&iRckj, &mRckj, nil, kM, &eRckj)
+var sdNQU = f("key", &pString, nil, nil, ks, &edNQU)
+var swFjP = f("value", &pString, nil, nil, ks, &ewFjP)
+var s2xcR = s(&i2xcR, &m2xcR, nil, kM, &e2xcR)
+var snhOz = f("key", &pString, nil, nil, ks, &enhOz)
+var sdwlX = f("value", &iVNik, &mVNik, nil, kU, &edwlX)
+var sBD4r = s(&iBD4r, &mBD4r, nil, kT, &eBD4r)
+var stEVb = f("ItemCollectionKey", &i0ehw, &m0ehw, nil, kM, &etEVb)
+var sxHZG = f("SizeEstimateRangeGB", &iYnXp, &mYnXp, nil, kL, &exHZG)
+var sirBl = s(&iirBl, &mirBl, nil, kT, &eirBl)
+var svxBG = f("Timezone", &pString, nil, nil, ks, &evxBG)
+var sm02K = s(&im02K, &mm02K, nil, kT, &em02K)
+var sRXBQ = f("Code", &pString, nil, nil, ks, &eRXBQ)
+var s4V3r = f("Value", &pString, nil, nil, ks, &e4V3r)
+var s2AH4 = s(&i2AH4, &m2AH4, nil, kT, &e2AH4)
+var s9agV = f("Namespace", &pString, nil, nil, ks, &e9agV)
+var sOvrH = f("MetricName", &pString, nil, nil, ks, &eOvrH)
+var sMUKj = f("Dimensions", &i9lHz, &m9lHz, nil, kL, &eMUKj)
+var slOxO = s(&ilOxO, &mlOxO, nil, kL, &elOxO)
+var s5CR3 = f("member", &iPP8U, &mPP8U, nil, kT, &e5CR3)
+var sS1pJ = s(&iS1pJ, &mS1pJ, nil, kL, &eS1pJ)
+var szXdA = f("member", &i8chm, &m8chm, nil, kT, &ezXdA)
+var s8chm = s(&i8chm, &m8chm, nil, kT, &e8chm)
+var s1BWA = f("Id", &pString, nil, nil, ks, &e1BWA)
+var sROko = f("MetricStat", &iwhf3, &mwhf3, nil, kT, &eROko)
+var sqidf = f("Expression", &pString, nil, nil, ks, &eqidf)
+var sdTUp = f("Label", &pString, nil, nil, ks, &edTUp)
+var sGymP = f("ReturnData", &pBoolean, nil, nil, kz, &eGymP)
+var spP1p = f("Period", &pInteger, nil, nil, ki, &epP1p)
+var sv2eL = f("AccountId", &pString, nil, nil, ks, &ev2eL)
+var sLehc = s(&iLehc, &mLehc, nil, kT, &eLehc)
+var syzBO = f("Id", &pString, nil, nil, ks, &eyzBO)
+var sV2dY = f("Label", &pString, nil, nil, ks, &eV2dY)
+var sDYQr = f("Timestamps", &itfZq, &mtfZq, nil, kL, &eDYQr)
+var sCXQT = f("Values", &iWvtT, &mWvtT, nil, kL, &eCXQT)
+var sxlQL = f("StatusCode", &inoDz, &mnoDz, nil, ke, &exlQL)
+var sGUV3 = f("Messages", &ipJZF, &mpJZF, nil, kL, &eGUV3)
+var spJZF = s(&ipJZF, &mpJZF, nil, kL, &epJZF)
+var sE0pE = f("member", &im02K, &mm02K, nil, kT, &eE0pE)
+var sE6Fg = s(&iE6Fg, &mE6Fg, nil, kL, &eE6Fg)
+var sl1nX = f("member", &iLehc, &mLehc, nil, kT, &el1nX)
+var sPP8U = s(&iPP8U, &mPP8U, nil, kT, &ePP8U)
+var sCwk8 = f("MetricName", &pString, nil, nil, ks, &eCwk8)
+var sAdI4 = f("Dimensions", &i9lHz, &m9lHz, nil, kL, &eAdI4)
+var sSIvs = f("Timestamp", &pTimestamp, nil, nil, kt, &eSIvs)
+var sTy8p = f("Value", &pDouble, nil, nil, kx, &eTy8p)
+var sTX1L = f("StatisticValues", &itYMX, &mtYMX, nil, kT, &eTX1L)
+var sG2WN = f("Values", &iWvtT, &mWvtT, nil, kL, &eG2WN)
+var sJdXZ = f("Counts", &i4sHz, &m4sHz, nil, kL, &eJdXZ)
+var sH6ae = f("Unit", &ikBsB, &mkBsB, nil, ke, &eH6ae)
+var s5xm1 = f("StorageResolution", &pInteger, nil, nil, ki, &e5xm1)
+var swhf3 = s(&iwhf3, &mwhf3, nil, kT, &ewhf3)
+var sF6FJ = f("Metric", &i2AH4, &m2AH4, nil, kT, &eF6FJ)
+var s5Mzt = f("Period", &pInteger, nil, nil, ki, &e5Mzt)
+var sqjqk = f("Stat", &pString, nil, nil, ks, &eqjqk)
+var smK7L = f("Unit", &ikBsB, &mkBsB, nil, ke, &emK7L)
+var sunSO = s(&iunSO, &munSO, nil, kL, &eunSO)
+var s5MiG = f("member", &pString, nil, nil, ks, &e5MiG)
+var sVaGB = s(&iVaGB, &mVaGB, nil, ke, &eVaGB)
+var sgGRI = f("TIMESTAMP_DESCENDING", &pUnit, nil, nil, kT, &egGRI)
+var sMrwv = f("TIMESTAMP_ASCENDING", &pUnit, nil, nil, kT, &eMrwv)
+var sYnXp = s(&iYnXp, &mYnXp, nil, kL, &eYnXp)
+var saJC5 = f("member", &pDouble, nil, nil, kx, &eaJC5)
+var skBsB = s(&ikBsB, &mkBsB, nil, ke, &ekBsB)
+var sLPU2 = f("SECONDS", &pUnit, nil, nil, kT, &eLPU2)
+var s9V1d = f("MICROSECONDS", &pUnit, nil, nil, kT, &e9V1d)
+var skp70 = f("MILLISECONDS", &pUnit, nil, nil, kT, &ekp70)
+var sgMZ1 = f("BYTES", &pUnit, nil, nil, kT, &egMZ1)
+var ssEeP = f("KILOBYTES", &pUnit, nil, nil, kT, &esEeP)
+var sgHtt = f("MEGABYTES", &pUnit, nil, nil, kT, &egHtt)
+var sEKzf = f("GIGABYTES", &pUnit, nil, nil, kT, &eEKzf)
+var sdMNY = f("TERABYTES", &pUnit, nil, nil, kT, &edMNY)
+var sxVoz = f("BITS", &pUnit, nil, nil, kT, &exVoz)
+var sdkXP = f("KILOBITS", &pUnit, nil, nil, kT, &edkXP)
+var sd7zY = f("MEGABITS", &pUnit, nil, nil, kT, &ed7zY)
+var sSS1h = f("GIGABITS", &pUnit, nil, nil, kT, &eSS1h)
+var sf4fi = f("TERABITS", &pUnit, nil, nil, kT, &ef4fi)
+var sUBWx = f("PERCENT", &pUnit, nil, nil, kT, &eUBWx)
+var s3hw6 = f("COUNT", &pUnit, nil, nil, kT, &e3hw6)
+var sPLT4 = f("BYTES_SECOND", &pUnit, nil, nil, kT, &ePLT4)
+var sxQ2U = f("KILOBYTES_SECOND", &pUnit, nil, nil, kT, &exQ2U)
+var sgbfT = f("MEGABYTES_SECOND", &pUnit, nil, nil, kT, &egbfT)
+var s4leo = f("GIGABYTES_SECOND", &pUnit, nil, nil, kT, &e4leo)
+var snKN3 = f("TERABYTES_SECOND", &pUnit, nil, nil, kT, &enKN3)
+var s9rox = f("BITS_SECOND", &pUnit, nil, nil, kT, &e9rox)
+var sQsjb = f("KILOBITS_SECOND", &pUnit, nil, nil, kT, &eQsjb)
+var sRpy7 = f("MEGABITS_SECOND", &pUnit, nil, nil, kT, &eRpy7)
+var sfiUP = f("GIGABITS_SECOND", &pUnit, nil, nil, kT, &efiUP)
+var sb98I = f("TERABITS_SECOND", &pUnit, nil, nil, kT, &eb98I)
+var sL8oh = f("COUNT_SECOND", &pUnit, nil, nil, kT, &eL8oh)
+var s2yYg = f("NONE", &pUnit, nil, nil, kT, &e2yYg)
+var stYMX = s(&itYMX, &mtYMX, nil, kT, &etYMX)
+var sZSnP = f("SampleCount", &pDouble, nil, nil, kx, &eZSnP)
+var sLsFU = f("Sum", &pDouble, nil, nil, kx, &eLsFU)
+var s1Nd7 = f("Minimum", &pDouble, nil, nil, kx, &e1Nd7)
+var sm1Qx = f("Maximum", &pDouble, nil, nil, kx, &em1Qx)
+var snoDz = s(&inoDz, &mnoDz, nil, ke, &enoDz)
+var sunKT = f("COMPLETE", &pUnit, nil, nil, kT, &eunKT)
+var sNv7y = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &eNv7y)
+var sSx5M = f("PARTIAL_DATA", &pUnit, nil, nil, kT, &eSx5M)
+var s3W3M = f("FORBIDDEN", &pUnit, nil, nil, kT, &e3W3M)
+var sSrqp = s(&iSrqp, &mSrqp, nil, kL, &eSrqp)
+var skzro = f("member", &pString, nil, nil, ks, &ekzro)
+var stfZq = s(&itfZq, &mtfZq, nil, kL, &etfZq)
+var sFicw = f("member", &pTimestamp, nil, nil, kt, &eFicw)
+var sWvtT = s(&iWvtT, &mWvtT, nil, kL, &eWvtT)
+var s6rpK = f("member", &pDouble, nil, nil, kx, &e6rpK)
+var suooE = s(&iuooE, &muooE, nil, kT, &euooE)
+var sBisA = f("TableName", &pString, nil, nil, ks, &eBisA)
+var sgFv2 = f("Key", &i0ehw, &m0ehw, nil, kM, &egFv2)
+var sbet2 = f("AttributesToGet", &icLaM, &mcLaM, nil, kL, &ebet2)
+var sqJPl = f("ConsistentRead", &pBoolean, nil, nil, kz, &eqJPl)
+var sapp8 = f("ReturnConsumedCapacity", &pString, nil, nil, ks, &eapp8)
+var sBB0o = f("ProjectionExpression", &pString, nil, nil, ks, &eBB0o)
+var s3z1D = f("ExpressionAttributeNames", &iRckj, &mRckj, nil, kM, &e3z1D)
+var sFKOB = s(&iFKOB, &mFKOB, nil, kT, &eFKOB)
+var s64MG = f("Item", &i0ehw, &m0ehw, nil, kM, &e64MG)
+var sJ2QC = f("ConsumedCapacity", &iMD7F, &mMD7F, nil, kT, &eJ2QC)
+var sO0xT = s(&iO0xT, &mO0xT, nil, kT, &eO0xT)
+var surD5 = f("MetricDataQueries", &iS1pJ, &mS1pJ, nil, kL, &eurD5)
+var sk98h = f("StartTime", &pTimestamp, nil, nil, kt, &ek98h)
+var s6AkV = f("EndTime", &pTimestamp, nil, nil, kt, &e6AkV)
+var smZLM = f("NextToken", &pString, nil, nil, ks, &emZLM)
+var sJ7ed = f("ScanBy", &iVaGB, &mVaGB, nil, ke, &eJ7ed)
+var skJga = f("MaxDatapoints", &pInteger, nil, nil, ki, &ekJga)
+var sVHMG = f("LabelOptions", &iirBl, &mirBl, nil, kT, &eVHMG)
+var sp6GD = s(&ip6GD, &mp6GD, nil, kT, &ep6GD)
+var sSHVv = f("MetricDataResults", &iE6Fg, &mE6Fg, nil, kL, &eSHVv)
+var sA2lr = f("NextToken", &pString, nil, nil, ks, &eA2lr)
+var szFST = f("Messages", &ipJZF, &mpJZF, nil, kL, &ezFST)
+var segGN = s(&iegGN, &megGN, nil, kT, &eegGN)
+var sapZz = f("ok", &pString, nil, nil, ks, &eapZz)
+var soVR6 = s(&ioVR6, &moVR6, nil, kT, &eoVR6)
+var sv0L4 = f("TableName", &pString, nil, nil, ks, &ev0L4)
+var sOw0p = f("Item", &i0ehw, &m0ehw, nil, kM, &eOw0p)
+var sL666 = f("Expected", &i3MAe, &m3MAe, nil, kM, &eL666)
+var sd5rU = f("ReturnValues", &pString, nil, nil, ks, &ed5rU)
+var sgSE4 = f("ReturnConsumedCapacity", &pString, nil, nil, ks, &egSE4)
+var srSna = f("ReturnItemCollectionMetrics", &pString, nil, nil, ks, &erSna)
+var sKeBM = f("ConditionalOperator", &pString, nil, nil, ks, &eKeBM)
+var sWxMX = f("ConditionExpression", &pString, nil, nil, ks, &eWxMX)
+var s8wrW = f("ExpressionAttributeNames", &iRckj, &mRckj, nil, kM, &e8wrW)
+var scHYo = f("ExpressionAttributeValues", &i2xcR, &m2xcR, nil, kM, &ecHYo)
+var sVZWN = f("ReturnValuesOnConditionCheckFailure", &pString, nil, nil, ks, &eVZWN)
+var sC6MB = s(&iC6MB, &mC6MB, nil, kT, &eC6MB)
+var sNHar = f("Attributes", &i0ehw, &m0ehw, nil, kM, &eNHar)
+var srjNV = f("ConsumedCapacity", &iMD7F, &mMD7F, nil, kT, &erjNV)
+var sqgat = f("ItemCollectionMetrics", &iBD4r, &mBD4r, nil, kT, &eqgat)
+var szXzq = s(&izXzq, &mzXzq, nil, kT, &ezXzq)
+var s9nHx = f("Namespace", &pString, nil, nil, ks, &e9nHx)
+var sr3RV = f("MetricData", &ilOxO, &mlOxO, nil, kL, &er3RV)
+var sPvuu = f("EntityMetricData", &iWChV, &mWChV, nil, kL, &ePvuu)
+var sVSZe = f("StrictEntityValidation", &pBoolean, nil, nil, kz, &eVSZe)
+
+// Members of recursive shapes would make the variables' initializers refer to
+// each other in a cycle, which Go rejects, so they are completed here.
+func init() {
+	sqrOT = f("member", &iVNik, &mVNik, nil, kU, &eqrOT)
+	sPUpI = f("value", &iVNik, &mVNik, nil, kU, &ePUpI)
+}
+
+var GetItem = &s9wAJ
+
+var GetMetricData = &s007x
+
+var Healthcheck = &sw7Ip
+
+var PutItem = &sZqAp
+
+var PutMetricData = &soA99
+
+var _SmithyRpcV2CborDataPlane = &soCM2
+
+var _AttributeNameList = &scLaM
+var _AttributeNameList_member = &sUqyg
+
+var AttributeValue = &sVNik
+var AttributeValue_S = &sZ7HO
+var AttributeValue_N = &sC0q3
+var AttributeValue_B = &seXLm
+var AttributeValue_SS = &s45t4
+var AttributeValue_NS = &sdM2A
+var AttributeValue_BS = &sKtkA
+var AttributeValue_M = &sIvSf
+var AttributeValue_L = &sp5Et
+var AttributeValue_NULL = &sKDKZ
+var AttributeValue_BOOL = &s2kyu
+
+var _AttributeValueList = &sGfZW
+var _AttributeValueList_member = &sqrOT
+
+var _AttributeValueMap = &s0ehw
+var _AttributeValueMap_key = &s6mRu
+var _AttributeValueMap_value = &sPUpI
+
+var _BinarySet = &swbSb
+var _BinarySet_member = &sJUmw
+
+var ConsumedCapacity = &sMD7F
+var ConsumedCapacity_TableName = &s4i2w
+var ConsumedCapacity_CapacityUnits = &spn3I
+var ConsumedCapacity_ReadCapacityUnits = &sSbMo
+var ConsumedCapacity_WriteCapacityUnits = &sWDvZ
+
+var _Counts = &s4sHz
+var _Counts_member = &svxX8
+
+var Dimension = &sDAGq
+var Dimension_Name = &s8SUs
+var Dimension_Value = &sUMkd
+
+var _Dimensions = &s9lHz
+var _Dimensions_member = &sDVtb
+
+var Entity = &sanCn
+var Entity_KeyAttributes = &s3lDe
+var Entity_Attributes = &sO3Oy
+
+var _EntityAttributesMap = &sBPIq
+var _EntityAttributesMap_key = &shGfV
+var _EntityAttributesMap_value = &sDkQJ
+
+var _EntityKeyAttributesMap = &sWMuv
+var _EntityKeyAttributesMap_key = &snpg5
+var _EntityKeyAttributesMap_value = &siKIL
+
+var _EntityMetricDataList = &sWChV
+var _EntityMetricDataList_member = &sIdXO
+
+var EntityMetricDatum = &s0Xk4
+var EntityMetricDatum_Entity = &sxI5h
+var EntityMetricDatum_MetricData = &sJ5vW
+
+var _ExpectedAttributeMap = &s3MAe
+var _ExpectedAttributeMap_key = &s6tjN
+var _ExpectedAttributeMap_value = &scrTo
+
+var ExpectedAttributeValue = &soqOA
+var ExpectedAttributeValue_Value = &soH2u
+var ExpectedAttributeValue_Exists = &sFUuT
+var ExpectedAttributeValue_ComparisonOperator = &sOcOp
+var ExpectedAttributeValue_AttributeValueList = &sNxW5
+
+var _ExpressionAttributeNameMap = &sRckj
+var _ExpressionAttributeNameMap_key = &sdNQU
+var _ExpressionAttributeNameMap_value = &swFjP
+
+var _ExpressionAttributeValueMap = &s2xcR
+var _ExpressionAttributeValueMap_key = &snhOz
+var _ExpressionAttributeValueMap_value = &sdwlX
+
+var ItemCollectionMetrics = &sBD4r
+var ItemCollectionMetrics_ItemCollectionKey = &stEVb
+var ItemCollectionMetrics_SizeEstimateRangeGB = &sxHZG
+
+var LabelOptions = &sirBl
+var LabelOptions_Timezone = &svxBG
+
+var MessageData = &sm02K
+var MessageData_Code = &sRXBQ
+var MessageData_Value = &s4V3r
+
+var Metric = &s2AH4
+var Metric_Namespace = &s9agV
+var Metric_MetricName = &sOvrH
+var Metric_Dimensions = &sMUKj
+
+var _MetricData = &slOxO
+var _MetricData_member = &s5CR3
+
+var _MetricDataQueries = &sS1pJ
+var _MetricDataQueries_member = &szXdA
+
+var MetricDataQuery = &s8chm
+var MetricDataQuery_Id = &s1BWA
+var MetricDataQuery_MetricStat = &sROko
+var MetricDataQuery_Expression = &sqidf
+var MetricDataQuery_Label = &sdTUp
+var MetricDataQuery_ReturnData = &sGymP
+var MetricDataQuery_Period = &spP1p
+var MetricDataQuery_AccountId = &sv2eL
+
+var MetricDataResult = &sLehc
+var MetricDataResult_Id = &syzBO
+var MetricDataResult_Label = &sV2dY
+var MetricDataResult_Timestamps = &sDYQr
+var MetricDataResult_Values = &sCXQT
+var MetricDataResult_StatusCode = &sxlQL
+var MetricDataResult_Messages = &sGUV3
+
+var _MetricDataResultMessages = &spJZF
+var _MetricDataResultMessages_member = &sE0pE
+
+var _MetricDataResults = &sE6Fg
+var _MetricDataResults_member = &sl1nX
+
+var MetricDatum = &sPP8U
+var MetricDatum_MetricName = &sCwk8
+var MetricDatum_Dimensions = &sAdI4
+var MetricDatum_Timestamp = &sSIvs
+var MetricDatum_Value = &sTy8p
+var MetricDatum_StatisticValues = &sTX1L
+var MetricDatum_Values = &sG2WN
+var MetricDatum_Counts = &sJdXZ
+var MetricDatum_Unit = &sH6ae
+var MetricDatum_StorageResolution = &s5xm1
+
+var MetricStat = &swhf3
+var MetricStat_Metric = &sF6FJ
+var MetricStat_Period = &s5Mzt
+var MetricStat_Stat = &sqjqk
+var MetricStat_Unit = &smK7L
+
+var _NumberSet = &sunSO
+var _NumberSet_member = &s5MiG
+
+var ScanBy = &sVaGB
+var ScanBy_TIMESTAMP_DESCENDING = &sgGRI
+var ScanBy_TIMESTAMP_ASCENDING = &sMrwv
+
+var _SizeEstimateRange = &sYnXp
+var _SizeEstimateRange_member = &saJC5
+
+var StandardUnit = &skBsB
+var StandardUnit_SECONDS = &sLPU2
+var StandardUnit_MICROSECONDS = &s9V1d
+var StandardUnit_MILLISECONDS = &skp70
+var StandardUnit_BYTES = &sgMZ1
+var StandardUnit_KILOBYTES = &ssEeP
+var StandardUnit_MEGABYTES = &sgHtt
+var StandardUnit_GIGABYTES = &sEKzf
+var StandardUnit_TERABYTES = &sdMNY
+var StandardUnit_BITS = &sxVoz
+var StandardUnit_KILOBITS = &sdkXP
+var StandardUnit_MEGABITS = &sd7zY
+var StandardUnit_GIGABITS = &sSS1h
+var StandardUnit_TERABITS = &sf4fi
+var StandardUnit_PERCENT = &sUBWx
+var StandardUnit_COUNT = &s3hw6
+var StandardUnit_BYTES_SECOND = &sPLT4
+var StandardUnit_KILOBYTES_SECOND = &sxQ2U
+var StandardUnit_MEGABYTES_SECOND = &sgbfT
+var StandardUnit_GIGABYTES_SECOND = &s4leo
+var StandardUnit_TERABYTES_SECOND = &snKN3
+var StandardUnit_BITS_SECOND = &s9rox
+var StandardUnit_KILOBITS_SECOND = &sQsjb
+var StandardUnit_MEGABITS_SECOND = &sRpy7
+var StandardUnit_GIGABITS_SECOND = &sfiUP
+var StandardUnit_TERABITS_SECOND = &sb98I
+var StandardUnit_COUNT_SECOND = &sL8oh
+var StandardUnit_NONE = &s2yYg
+
+var StatisticSet = &stYMX
+var StatisticSet_SampleCount = &sZSnP
+var StatisticSet_Sum = &sLsFU
+var StatisticSet_Minimum = &s1Nd7
+var StatisticSet_Maximum = &sm1Qx
+
+var StatusCode = &snoDz
+var StatusCode_COMPLETE = &sunKT
+var StatusCode_INTERNAL_ERROR = &sNv7y
+var StatusCode_PARTIAL_DATA = &sSx5M
+var StatusCode_FORBIDDEN = &s3W3M
+
+var _StringSet = &sSrqp
+var _StringSet_member = &skzro
+
+var _Timestamps = &stfZq
+var _Timestamps_member = &sFicw
+
+var _Values = &sWvtT
+var _Values_member = &s6rpK
+
+var GetItemInput = &suooE
+var GetItemInput_TableName = &sBisA
+var GetItemInput_Key = &sgFv2
+var GetItemInput_AttributesToGet = &sbet2
+var GetItemInput_ConsistentRead = &sqJPl
+var GetItemInput_ReturnConsumedCapacity = &sapp8
+var GetItemInput_ProjectionExpression = &sBB0o
+var GetItemInput_ExpressionAttributeNames = &s3z1D
+
+var GetItemOutput = &sFKOB
+var GetItemOutput_Item = &s64MG
+var GetItemOutput_ConsumedCapacity = &sJ2QC
+
+var GetMetricDataInput = &sO0xT
+var GetMetricDataInput_MetricDataQueries = &surD5
+var GetMetricDataInput_StartTime = &sk98h
+var GetMetricDataInput_EndTime = &s6AkV
+var GetMetricDataInput_NextToken = &smZLM
+var GetMetricDataInput_ScanBy = &sJ7ed
+var GetMetricDataInput_MaxDatapoints = &skJga
+var GetMetricDataInput_LabelOptions = &sVHMG
+
+var GetMetricDataOutput = &sp6GD
+var GetMetricDataOutput_MetricDataResults = &sSHVv
+var GetMetricDataOutput_NextToken = &sA2lr
+var GetMetricDataOutput_Messages = &szFST
+
+var HealthcheckOutput = &segGN
+var HealthcheckOutput_ok = &sapZz
+
+var PutItemInput = &soVR6
+var PutItemInput_TableName = &sv0L4
+var PutItemInput_Item = &sOw0p
+var PutItemInput_Expected = &sL666
+var PutItemInput_ReturnValues = &sd5rU
+var PutItemInput_ReturnConsumedCapacity = &sgSE4
+var PutItemInput_ReturnItemCollectionMetrics = &srSna
+var PutItemInput_ConditionalOperator = &sKeBM
+var PutItemInput_ConditionExpression = &sWxMX
+var PutItemInput_ExpressionAttributeNames = &s8wrW
+var PutItemInput_ExpressionAttributeValues = &scHYo
+var PutItemInput_ReturnValuesOnConditionCheckFailure = &sVZWN
+
+var PutItemOutput = &sC6MB
+var PutItemOutput_Attributes = &sNHar
+var PutItemOutput_ConsumedCapacity = &srjNV
+var PutItemOutput_ItemCollectionMetrics = &sqgat
+
+var PutMetricDataInput = &szXzq
+var PutMetricDataInput_Namespace = &s9nHx
+var PutMetricDataInput_MetricData = &sr3RV
+var PutMetricDataInput_EntityMetricData = &sPvuu
+var PutMetricDataInput_StrictEntityValidation = &sVSZe
+
+var SmithyRpcV2CborDataPlane = &smithy.ServiceSchema{Schema: &soCM2, Version: "1999-12-31"}

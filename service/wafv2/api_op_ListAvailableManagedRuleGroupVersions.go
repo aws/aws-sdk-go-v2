@@ -35,7 +35,8 @@ type ListAvailableManagedRuleGroupVersionsInput struct {
 	Name *string
 
 	// Specifies whether this is for a global resource type, such as a Amazon
-	// CloudFront distribution. For an Amplify application, use CLOUDFRONT .
+	// CloudFront distribution. For an Amplify or Amazon Web Services Amplify Gen 3
+	// application, use CLOUDFRONT .
 	//
 	// To work with CloudFront, you must also specify the Region US East (N. Virginia)
 	// as follows:
@@ -126,7 +127,9 @@ func (v *ListAvailableManagedRuleGroupVersionsOutput) SerializeMembers(s smithy.
 	if v.NextMarker != nil {
 		s.WriteString(schemas.ListAvailableManagedRuleGroupVersionsResponse_NextMarker, *v.NextMarker)
 	}
-	serializeManagedRuleGroupVersions(s, schemas.ListAvailableManagedRuleGroupVersionsResponse_Versions, v.Versions)
+	if v.Versions != nil {
+		serializeManagedRuleGroupVersions(s, schemas.ListAvailableManagedRuleGroupVersionsResponse_Versions, v.Versions)
+	}
 }
 func (v *ListAvailableManagedRuleGroupVersionsOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ListAvailableManagedRuleGroupVersionsResponse, func(s *smithy.Schema) error {

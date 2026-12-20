@@ -10,6 +10,8 @@ import (
 )
 
 // Removes tags from the specified resource.
+//
+// Currently this only supports Connection resources.
 func (c *Client) UntagResource(ctx context.Context, params *UntagResourceInput, optFns ...func(*Options)) (*UntagResourceOutput, error) {
 	if params == nil {
 		params = &UntagResourceInput{}
@@ -28,6 +30,8 @@ func (c *Client) UntagResource(ctx context.Context, params *UntagResourceInput, 
 type UntagResourceInput struct {
 
 	// The ARN of the resource from which the specified tags should be removed.
+	//
+	// Currently this must be an ARN for a Connection resource.
 	//
 	// This member is required.
 	Arn *string
@@ -50,7 +54,9 @@ func (v *UntagResourceInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Arn != nil {
 		s.WriteString(schemas.UntagResourceRequest_arn, *v.Arn)
 	}
-	serializeTagKeyList(s, schemas.UntagResourceRequest_tagKeys, v.TagKeys)
+	if v.TagKeys != nil {
+		serializeTagKeyList(s, schemas.UntagResourceRequest_tagKeys, v.TagKeys)
+	}
 }
 
 type UntagResourceOutput struct {

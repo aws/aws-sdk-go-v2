@@ -5,7 +5,9 @@ package ec2
 import (
 	"context"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -33,46 +35,55 @@ type DescribeSecondaryInterfacesInput struct {
 	// UnauthorizedOperation .
 	DryRun *bool
 
-	// The filters.
+	// The filters. The following are the possible values:
 	//
-	//   - attachment.attachment-id - The ID of the secondary interface attachment.
+	//   - attachment.attachment-id – The ID of the secondary interface attachment.
 	//
-	//   - attachment.instance-id - The ID of the instance to which the secondary
-	//   interface is attached.
-	//
-	//   - attachment.instance-owner-id - The ID of the Amazon Web Services account
-	//   that owns the instance to which the secondary interface is attached.
-	//
-	//   - attachment.status - The attachment status ( attaching | attached | detaching
-	//   | detached ).
-	//
-	//   - private-ipv4-addresses.private-ip-address - The private IPv4 address
-	//   associated with the secondary interface.
-	//
-	//   - owner-id - The ID of the Amazon Web Services account that owns the secondary
+	//   - attachment.ena-queue-count – The number of ENA queues for the secondary
 	//   interface.
 	//
-	//   - secondary-interface-arn - The ARN of the secondary interface.
+	//   - attachment.instance-id – The ID of the instance to which the secondary
+	//   interface is attached.
 	//
-	//   - secondary-interface-id - The ID of the secondary interface.
+	//   - attachment.instance-owner-id – The ID of the Amazon Web Services account
+	//   that owns the instance to which the secondary interface is attached.
 	//
-	//   - secondary-interface-type - The type of secondary interface ( secondary ).
+	//   - attachment.status – The attachment status ( attaching | attached | detaching
+	//   | detached ).
 	//
-	//   - secondary-network-id - The ID of the secondary network.
+	//   - ipv6-addresses.ipv6-address – An IPv6 address associated with the secondary
+	//   interface.
 	//
-	//   - secondary-network-type - The type of the secondary network ( rdma ).
+	//   - private-ipv4-addresses.private-ip-address – The private IPv4 address
+	//   associated with the secondary interface.
 	//
-	//   - secondary-subnet-id - The ID of the secondary subnet.
+	//   - owner-id – The ID of the Amazon Web Services account that owns the secondary
+	//   interface.
 	//
-	//   - status - The status of the secondary interface ( available | in-use ).
+	//   - secondary-interface-arn – The ARN of the secondary interface.
+	//
+	//   - secondary-interface-id – The ID of the secondary interface.
+	//
+	//   - secondary-interface-type – The type of secondary interface ( secondary ).
+	//
+	//   - secondary-network-id – The ID of the secondary network.
+	//
+	//   - secondary-network-type – The type of the secondary network ( rdma |
+	//   virtual-edge ).
+	//
+	//   - secondary-subnet-id – The ID of the secondary subnet.
+	//
+	//   - status – The status of the secondary interface ( available | in-use ).
 	//
 	//   - tag : - The key/value combination of a tag assigned to the resource. Use the
 	//   tag key in the filter name and the tag value as the filter value. For example,
 	//   to find all resources that have a tag with the key Owner and the value TeamA ,
 	//   specify tag:Owner for the filter name and TeamA for the filter value.
 	//
-	//   - tag-key - The key of a tag assigned to the resource. Use this filter to find
+	//   - tag-key – The key of a tag assigned to the resource. Use this filter to find
 	//   all resources assigned a tag with a specific key, regardless of the tag value.
+	//
+	//   - vlan-mode – The VLAN mode of the secondary interface ( access ).
 	Filters []types.Filter
 
 	// The maximum number of results to return with a single call. To retrieve the
@@ -86,6 +97,30 @@ type DescribeSecondaryInterfacesInput struct {
 	SecondaryInterfaceIds []string
 
 	noSmithyDocumentSerde
+}
+
+func (v *DescribeSecondaryInterfacesInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeSecondaryInterfacesRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeSecondaryInterfacesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.DescribeSecondaryInterfacesRequest_DryRun, *v.DryRun)
+	}
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.DescribeSecondaryInterfacesRequest_Filters, v.Filters)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.DescribeSecondaryInterfacesRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeSecondaryInterfacesRequest_NextToken, *v.NextToken)
+	}
+	if v.SecondaryInterfaceIds != nil {
+		serializeSecondaryInterfaceIdList(s, schemas.DescribeSecondaryInterfacesRequest_SecondaryInterfaceIds, v.SecondaryInterfaceIds)
+	}
 }
 
 type DescribeSecondaryInterfacesOutput struct {
@@ -103,13 +138,37 @@ type DescribeSecondaryInterfacesOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeSecondaryInterfacesOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeSecondaryInterfacesResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeSecondaryInterfacesOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeSecondaryInterfacesResult_NextToken, *v.NextToken)
+	}
+	if v.SecondaryInterfaces != nil {
+		serializeSecondaryInterfaceList(s, schemas.DescribeSecondaryInterfacesResult_SecondaryInterfaces, v.SecondaryInterfaces)
+	}
+}
+func (v *DescribeSecondaryInterfacesOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeSecondaryInterfacesResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeSecondaryInterfacesResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeSecondaryInterfacesResult_NextToken, v.NextToken)
+		case schemas.DescribeSecondaryInterfacesResult_SecondaryInterfaces:
+			return deserializeSecondaryInterfaceList(d, schemas.DescribeSecondaryInterfacesResult_SecondaryInterfaces, &v.SecondaryInterfaces)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeSecondaryInterfacesMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDescribeSecondaryInterfaces{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeSecondaryInterfaces, schemas.DescribeSecondaryInterfacesRequest, schemas.DescribeSecondaryInterfacesResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDescribeSecondaryInterfaces{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeSecondaryInterfaces, schemas.DescribeSecondaryInterfacesRequest, schemas.DescribeSecondaryInterfacesResult), output: &DescribeSecondaryInterfacesOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

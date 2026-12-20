@@ -1,4 +1,4 @@
 200
 Content-Type: application/json
 
-{"testTemplates":[{"description":"__Description__","name":"__Name__","testTemplateArn":"__TestTemplateArn__"},{"description":"__Description__","name":"__Name__","testTemplateArn":"__TestTemplateArn__"}]}
+{"nextToken":"__NextToken__","testTemplates":[{"createdAt":946684800,"description":"__Description__","latestVersion":"__LatestVersion__","name":"__Name__","organizationId":"__OrganizationId__","sharingEnabled":true,"source":"AWS","testBoundary":"MULTI_REGION","testTemplateArn":"__TestTemplateArn__"},{"createdAt":946684800,"description":"__Description__","latestVersion":"__LatestVersion__","name":"__Name__","organizationId":"__OrganizationId__","sharingEnabled":true,"source":"AWS","testBoundary":"MULTI_REGION","testTemplateArn":"__TestTemplateArn__"}]}

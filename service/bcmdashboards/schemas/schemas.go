@@ -4,1558 +4,1286 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreateDashboard = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "CreateDashboard",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateScheduledReport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "CreateScheduledReport",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteDashboard = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "DeleteDashboard",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteScheduledReport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "DeleteScheduledReport",
-}, smithy.ShapeTypeOperation, 0)
-
-var ExecuteScheduledReport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ExecuteScheduledReport",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetDashboard = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "GetDashboard",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetResourcePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "GetResourcePolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetScheduledReport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "GetScheduledReport",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListDashboards = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ListDashboards",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListScheduledReports = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ListScheduledReports",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateDashboard = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "UpdateDashboard",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateScheduledReport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "UpdateScheduledReport",
-}, smithy.ShapeTypeOperation, 0)
-
-var _AWSBCMDashboardsService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "AWSBCMDashboardsService",
-}, smithy.ShapeTypeService, 0)
-
-var AWSBCMDashboardsService = smithy.NewServiceSchema(_AWSBCMDashboardsService, "2025-08-18")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_message *smithy.Schema
-
-var _ClientToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ClientToken",
-}, smithy.ShapeTypeString, 0)
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConflictException_message *smithy.Schema
-
-var CostAndUsageQuery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "CostAndUsageQuery",
-}, smithy.ShapeTypeStructure, 5)
-var CostAndUsageQuery_metrics *smithy.Schema
-
-var CostAndUsageQuery_timeRange *smithy.Schema
-
-var CostAndUsageQuery_granularity *smithy.Schema
-
-var CostAndUsageQuery_groupBy *smithy.Schema
-
-var CostAndUsageQuery_filter *smithy.Schema
-
-var CostCategoryValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "CostCategoryValues",
-}, smithy.ShapeTypeStructure, 3)
-var CostCategoryValues_key *smithy.Schema
-
-var CostCategoryValues_values *smithy.Schema
-
-var CostCategoryValues_matchOptions *smithy.Schema
-
-var _DashboardArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "DashboardArn",
-}, smithy.ShapeTypeString, 0)
-
-var _DashboardName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "DashboardName",
-}, smithy.ShapeTypeString, 0)
-
-var DashboardReference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "DashboardReference",
-}, smithy.ShapeTypeStructure, 6)
-var DashboardReference_arn *smithy.Schema
-
-var DashboardReference_name *smithy.Schema
-
-var DashboardReference_description *smithy.Schema
-
-var DashboardReference_type *smithy.Schema
-
-var DashboardReference_createdAt *smithy.Schema
-
-var DashboardReference_updatedAt *smithy.Schema
-
-var _DashboardReferenceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "DashboardReferenceList",
-}, smithy.ShapeTypeList, 1)
-var _DashboardReferenceList_member *smithy.Schema
-
-var DashboardType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "DashboardType",
-}, smithy.ShapeTypeEnum, 1)
-var DashboardType_CUSTOM *smithy.Schema
-
-var DateTimeRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "DateTimeRange",
-}, smithy.ShapeTypeStructure, 2)
-var DateTimeRange_startTime *smithy.Schema
-
-var DateTimeRange_endTime *smithy.Schema
-
-var DateTimeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "DateTimeType",
-}, smithy.ShapeTypeEnum, 2)
-var DateTimeType_ABSOLUTE *smithy.Schema
-
-var DateTimeType_RELATIVE *smithy.Schema
-
-var DateTimeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "DateTimeValue",
-}, smithy.ShapeTypeStructure, 2)
-var DateTimeValue_type *smithy.Schema
-
-var DateTimeValue_value *smithy.Schema
-
-var _Description = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "Description",
-}, smithy.ShapeTypeString, 0)
-
-var Dimension = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "Dimension",
-}, smithy.ShapeTypeEnum, 26)
-var Dimension_AZ *smithy.Schema
-
-var Dimension_INSTANCE_TYPE *smithy.Schema
-
-var Dimension_LINKED_ACCOUNT *smithy.Schema
-
-var Dimension_OPERATION *smithy.Schema
-
-var Dimension_PURCHASE_TYPE *smithy.Schema
-
-var Dimension_REGION *smithy.Schema
-
-var Dimension_SERVICE *smithy.Schema
-
-var Dimension_USAGE_TYPE *smithy.Schema
-
-var Dimension_USAGE_TYPE_GROUP *smithy.Schema
-
-var Dimension_RECORD_TYPE *smithy.Schema
-
-var Dimension_RESOURCE_ID *smithy.Schema
-
-var Dimension_SUBSCRIPTION_ID *smithy.Schema
-
-var Dimension_TAG_KEY *smithy.Schema
-
-var Dimension_OPERATING_SYSTEM *smithy.Schema
-
-var Dimension_TENANCY *smithy.Schema
-
-var Dimension_BILLING_ENTITY *smithy.Schema
-
-var Dimension_RESERVATION_ID *smithy.Schema
-
-var Dimension_COST_CATEGORY_NAME *smithy.Schema
-
-var Dimension_DATABASE_ENGINE *smithy.Schema
-
-var Dimension_LEGAL_ENTITY_NAME *smithy.Schema
-
-var Dimension_SAVINGS_PLANS_TYPE *smithy.Schema
-
-var Dimension_INSTANCE_TYPE_FAMILY *smithy.Schema
-
-var Dimension_CACHE_ENGINE *smithy.Schema
-
-var Dimension_DEPLOYMENT_OPTION *smithy.Schema
-
-var Dimension_SCOPE *smithy.Schema
-
-var Dimension_PLATFORM *smithy.Schema
-
-var DimensionValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "DimensionValues",
-}, smithy.ShapeTypeStructure, 3)
-var DimensionValues_key *smithy.Schema
-
-var DimensionValues_values *smithy.Schema
-
-var DimensionValues_matchOptions *smithy.Schema
-
-var DisplayConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "DisplayConfig",
-}, smithy.ShapeTypeUnion, 2)
-var DisplayConfig_graph *smithy.Schema
-
-var DisplayConfig_table *smithy.Schema
-
-var Expression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "Expression",
-}, smithy.ShapeTypeStructure, 6)
-var Expression_or *smithy.Schema
-
-var Expression_and *smithy.Schema
-
-var Expression_not *smithy.Schema
-
-var Expression_dimensions *smithy.Schema
-
-var Expression_tags *smithy.Schema
-
-var Expression_costCategories *smithy.Schema
-
-var _Expressions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "Expressions",
-}, smithy.ShapeTypeList, 1)
-var _Expressions_member *smithy.Schema
-
-var _GenericString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "GenericString",
-}, smithy.ShapeTypeString, 0)
-
-var _GenericTimeStamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "GenericTimeStamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var Granularity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "Granularity",
-}, smithy.ShapeTypeEnum, 3)
-var Granularity_HOURLY *smithy.Schema
-
-var Granularity_DAILY *smithy.Schema
-
-var Granularity_MONTHLY *smithy.Schema
-
-var GraphDisplayConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "GraphDisplayConfig",
-}, smithy.ShapeTypeStructure, 1)
-var GraphDisplayConfig_visualType *smithy.Schema
-
-var _GraphDisplayConfigMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "GraphDisplayConfigMap",
-}, smithy.ShapeTypeMap, 2)
-var _GraphDisplayConfigMap_key *smithy.Schema
-
-var _GraphDisplayConfigMap_value *smithy.Schema
-
-var GroupDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "GroupDefinition",
-}, smithy.ShapeTypeStructure, 2)
-var GroupDefinition_key *smithy.Schema
-
-var GroupDefinition_type *smithy.Schema
-
-var _GroupDefinitions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "GroupDefinitions",
-}, smithy.ShapeTypeList, 1)
-var _GroupDefinitions_member *smithy.Schema
-
-var GroupDefinitionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "GroupDefinitionType",
-}, smithy.ShapeTypeEnum, 3)
-var GroupDefinitionType_DIMENSION *smithy.Schema
-
-var GroupDefinitionType_TAG *smithy.Schema
-
-var GroupDefinitionType_COST_CATEGORY *smithy.Schema
-
-var HealthStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "HealthStatus",
-}, smithy.ShapeTypeStructure, 3)
-var HealthStatus_statusCode *smithy.Schema
-
-var HealthStatus_lastRefreshedAt *smithy.Schema
-
-var HealthStatus_statusReasons *smithy.Schema
-
-var HealthStatusCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "HealthStatusCode",
-}, smithy.ShapeTypeEnum, 2)
-var HealthStatusCode_HEALTHY *smithy.Schema
-
-var HealthStatusCode_UNHEALTHY *smithy.Schema
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_message *smithy.Schema
-
-var MatchOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "MatchOption",
-}, smithy.ShapeTypeEnum, 8)
-var MatchOption_EQUALS *smithy.Schema
-
-var MatchOption_ABSENT *smithy.Schema
-
-var MatchOption_STARTS_WITH *smithy.Schema
-
-var MatchOption_ENDS_WITH *smithy.Schema
-
-var MatchOption_CONTAINS *smithy.Schema
-
-var MatchOption_GREATER_THAN_OR_EQUAL *smithy.Schema
-
-var MatchOption_CASE_SENSITIVE *smithy.Schema
-
-var MatchOption_CASE_INSENSITIVE *smithy.Schema
-
-var _MatchOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "MatchOptions",
-}, smithy.ShapeTypeList, 1)
-var _MatchOptions_member *smithy.Schema
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var MetricName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "MetricName",
-}, smithy.ShapeTypeEnum, 11)
-var MetricName_AmortizedCost *smithy.Schema
-
-var MetricName_BlendedCost *smithy.Schema
-
-var MetricName_NetAmortizedCost *smithy.Schema
-
-var MetricName_NetUnblendedCost *smithy.Schema
-
-var MetricName_NormalizedUsageAmount *smithy.Schema
-
-var MetricName_UnblendedCost *smithy.Schema
-
-var MetricName_UsageQuantity *smithy.Schema
-
-var MetricName_SpendCoveredBySavingsPlans *smithy.Schema
-
-var MetricName_Hour *smithy.Schema
-
-var MetricName_Unit *smithy.Schema
-
-var MetricName_Cost *smithy.Schema
-
-var _MetricNames = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "MetricNames",
-}, smithy.ShapeTypeList, 1)
-var _MetricNames_member *smithy.Schema
-
-var _NextPageToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "NextPageToken",
-}, smithy.ShapeTypeString, 0)
-
-var QueryParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "QueryParameters",
-}, smithy.ShapeTypeUnion, 5)
-var QueryParameters_costAndUsage *smithy.Schema
-
-var QueryParameters_savingsPlansCoverage *smithy.Schema
-
-var QueryParameters_savingsPlansUtilization *smithy.Schema
-
-var QueryParameters_reservationCoverage *smithy.Schema
-
-var QueryParameters_reservationUtilization *smithy.Schema
-
-var ReservationCoverageQuery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ReservationCoverageQuery",
-}, smithy.ShapeTypeStructure, 5)
-var ReservationCoverageQuery_timeRange *smithy.Schema
-
-var ReservationCoverageQuery_groupBy *smithy.Schema
-
-var ReservationCoverageQuery_granularity *smithy.Schema
-
-var ReservationCoverageQuery_filter *smithy.Schema
-
-var ReservationCoverageQuery_metrics *smithy.Schema
-
-var ReservationUtilizationQuery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ReservationUtilizationQuery",
-}, smithy.ShapeTypeStructure, 4)
-var ReservationUtilizationQuery_timeRange *smithy.Schema
-
-var ReservationUtilizationQuery_groupBy *smithy.Schema
-
-var ReservationUtilizationQuery_granularity *smithy.Schema
-
-var ReservationUtilizationQuery_filter *smithy.Schema
-
-var _ResourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ResourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var ResourceTag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ResourceTag",
-}, smithy.ShapeTypeStructure, 2)
-var ResourceTag_key *smithy.Schema
-
-var ResourceTag_value *smithy.Schema
-
-var _ResourceTagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ResourceTagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceTagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ResourceTagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceTagKeyList_member *smithy.Schema
-
-var _ResourceTagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ResourceTagList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceTagList_member *smithy.Schema
-
-var _ResourceTagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ResourceTagValue",
-}, smithy.ShapeTypeString, 0)
-
-var SavingsPlansCoverageQuery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "SavingsPlansCoverageQuery",
-}, smithy.ShapeTypeStructure, 5)
-var SavingsPlansCoverageQuery_timeRange *smithy.Schema
-
-var SavingsPlansCoverageQuery_metrics *smithy.Schema
-
-var SavingsPlansCoverageQuery_granularity *smithy.Schema
-
-var SavingsPlansCoverageQuery_groupBy *smithy.Schema
-
-var SavingsPlansCoverageQuery_filter *smithy.Schema
-
-var SavingsPlansUtilizationQuery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "SavingsPlansUtilizationQuery",
-}, smithy.ShapeTypeStructure, 3)
-var SavingsPlansUtilizationQuery_timeRange *smithy.Schema
-
-var SavingsPlansUtilizationQuery_granularity *smithy.Schema
-
-var SavingsPlansUtilizationQuery_filter *smithy.Schema
-
-var ScheduleConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ScheduleConfig",
-}, smithy.ShapeTypeStructure, 4)
-var ScheduleConfig_scheduleExpression *smithy.Schema
-
-var ScheduleConfig_scheduleExpressionTimeZone *smithy.Schema
-
-var ScheduleConfig_schedulePeriod *smithy.Schema
-
-var ScheduleConfig_state *smithy.Schema
-
-var ScheduledReport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ScheduledReport",
-}, smithy.ShapeTypeStructure, 12)
-var ScheduledReport_arn *smithy.Schema
-
-var ScheduledReport_name *smithy.Schema
-
-var ScheduledReport_dashboardArn *smithy.Schema
-
-var ScheduledReport_scheduledReportExecutionRoleArn *smithy.Schema
-
-var ScheduledReport_scheduleConfig *smithy.Schema
-
-var ScheduledReport_description *smithy.Schema
-
-var ScheduledReport_widgetIds *smithy.Schema
-
-var ScheduledReport_widgetDateRangeOverride *smithy.Schema
-
-var ScheduledReport_createdAt *smithy.Schema
-
-var ScheduledReport_updatedAt *smithy.Schema
-
-var ScheduledReport_lastExecutionAt *smithy.Schema
-
-var ScheduledReport_healthStatus *smithy.Schema
-
-var _ScheduledReportArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ScheduledReportArn",
-}, smithy.ShapeTypeString, 0)
-
-var ScheduledReportInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ScheduledReportInput",
-}, smithy.ShapeTypeStructure, 7)
-var ScheduledReportInput_name *smithy.Schema
-
-var ScheduledReportInput_dashboardArn *smithy.Schema
-
-var ScheduledReportInput_scheduledReportExecutionRoleArn *smithy.Schema
-
-var ScheduledReportInput_scheduleConfig *smithy.Schema
-
-var ScheduledReportInput_description *smithy.Schema
-
-var ScheduledReportInput_widgetIds *smithy.Schema
-
-var ScheduledReportInput_widgetDateRangeOverride *smithy.Schema
-
-var _ScheduledReportName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ScheduledReportName",
-}, smithy.ShapeTypeString, 0)
-
-var ScheduledReportSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ScheduledReportSummary",
-}, smithy.ShapeTypeStructure, 8)
-var ScheduledReportSummary_arn *smithy.Schema
-
-var ScheduledReportSummary_name *smithy.Schema
-
-var ScheduledReportSummary_dashboardArn *smithy.Schema
-
-var ScheduledReportSummary_scheduleExpression *smithy.Schema
-
-var ScheduledReportSummary_state *smithy.Schema
-
-var ScheduledReportSummary_healthStatus *smithy.Schema
-
-var ScheduledReportSummary_scheduleExpressionTimeZone *smithy.Schema
-
-var ScheduledReportSummary_widgetIds *smithy.Schema
-
-var _ScheduledReportSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ScheduledReportSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ScheduledReportSummaryList_member *smithy.Schema
-
-var SchedulePeriod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "SchedulePeriod",
-}, smithy.ShapeTypeStructure, 2)
-var SchedulePeriod_startTime *smithy.Schema
-
-var SchedulePeriod_endTime *smithy.Schema
-
-var ScheduleState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ScheduleState",
-}, smithy.ShapeTypeEnum, 2)
-var ScheduleState_ENABLED *smithy.Schema
-
-var ScheduleState_DISABLED *smithy.Schema
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_message *smithy.Schema
-
-var _ServiceRoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ServiceRoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var StatusReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "StatusReason",
-}, smithy.ShapeTypeEnum, 7)
-var StatusReason_DATA_SOURCE_ACCESS_DENIED *smithy.Schema
-
-var StatusReason_EXECUTION_ROLE_ASSUME_FAILED *smithy.Schema
-
-var StatusReason_EXECUTION_ROLE_INSUFFICIENT_PERMISSIONS *smithy.Schema
-
-var StatusReason_DASHBOARD_NOT_FOUND *smithy.Schema
-
-var StatusReason_DASHBOARD_ACCESS_DENIED *smithy.Schema
-
-var StatusReason_INTERNAL_FAILURE *smithy.Schema
-
-var StatusReason_WIDGET_ID_NOT_FOUND *smithy.Schema
-
-var _StatusReasonList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "StatusReasonList",
-}, smithy.ShapeTypeList, 1)
-var _StatusReasonList_member *smithy.Schema
-
-var _StringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "StringList",
-}, smithy.ShapeTypeList, 1)
-var _StringList_member *smithy.Schema
-
-var TableDisplayConfigStruct = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "TableDisplayConfigStruct",
-}, smithy.ShapeTypeStructure, 0)
-
-var TagValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "TagValues",
-}, smithy.ShapeTypeStructure, 3)
-var TagValues_key *smithy.Schema
-
-var TagValues_values *smithy.Schema
-
-var TagValues_matchOptions *smithy.Schema
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_message *smithy.Schema
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ValidationException_message *smithy.Schema
-
-var VisualType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "VisualType",
-}, smithy.ShapeTypeEnum, 3)
-var VisualType_LINE *smithy.Schema
-
-var VisualType_BAR *smithy.Schema
-
-var VisualType_STACK *smithy.Schema
-
-var Widget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "Widget",
-}, smithy.ShapeTypeStructure, 7)
-var Widget_id *smithy.Schema
-
-var Widget_title *smithy.Schema
-
-var Widget_description *smithy.Schema
-
-var Widget_width *smithy.Schema
-
-var Widget_height *smithy.Schema
-
-var Widget_horizontalOffset *smithy.Schema
-
-var Widget_configs *smithy.Schema
-
-var WidgetConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "WidgetConfig",
-}, smithy.ShapeTypeStructure, 2)
-var WidgetConfig_queryParameters *smithy.Schema
-
-var WidgetConfig_displayConfig *smithy.Schema
-
-var _WidgetConfigList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "WidgetConfigList",
-}, smithy.ShapeTypeList, 1)
-var _WidgetConfigList_member *smithy.Schema
-
-var _WidgetHeight = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "WidgetHeight",
-}, smithy.ShapeTypeInteger, 0)
-
-var _WidgetId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "WidgetId",
-}, smithy.ShapeTypeString, 0)
-
-var _WidgetIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "WidgetIdList",
-}, smithy.ShapeTypeList, 1)
-var _WidgetIdList_member *smithy.Schema
-
-var _WidgetList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "WidgetList",
-}, smithy.ShapeTypeList, 1)
-var _WidgetList_member *smithy.Schema
-
-var _WidgetTitle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "WidgetTitle",
-}, smithy.ShapeTypeString, 0)
-
-var _WidgetWidth = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "WidgetWidth",
-}, smithy.ShapeTypeInteger, 0)
-
-var CreateDashboardRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "CreateDashboardRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateDashboardRequest_name *smithy.Schema
-
-var CreateDashboardRequest_description *smithy.Schema
-
-var CreateDashboardRequest_widgets *smithy.Schema
-
-var CreateDashboardRequest_resourceTags *smithy.Schema
-
-var CreateDashboardResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "CreateDashboardResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateDashboardResponse_arn *smithy.Schema
-
-var CreateScheduledReportRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "CreateScheduledReportRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateScheduledReportRequest_scheduledReport *smithy.Schema
-
-var CreateScheduledReportRequest_resourceTags *smithy.Schema
-
-var CreateScheduledReportRequest_clientToken *smithy.Schema
-
-var CreateScheduledReportResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "CreateScheduledReportResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateScheduledReportResponse_arn *smithy.Schema
-
-var DeleteDashboardRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "DeleteDashboardRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteDashboardRequest_arn *smithy.Schema
-
-var DeleteDashboardResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "DeleteDashboardResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteDashboardResponse_arn *smithy.Schema
-
-var DeleteScheduledReportRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "DeleteScheduledReportRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteScheduledReportRequest_arn *smithy.Schema
-
-var DeleteScheduledReportResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "DeleteScheduledReportResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteScheduledReportResponse_arn *smithy.Schema
-
-var ExecuteScheduledReportRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ExecuteScheduledReportRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ExecuteScheduledReportRequest_arn *smithy.Schema
-
-var ExecuteScheduledReportRequest_clientToken *smithy.Schema
-
-var ExecuteScheduledReportRequest_dryRun *smithy.Schema
-
-var ExecuteScheduledReportResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ExecuteScheduledReportResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ExecuteScheduledReportResponse_healthStatus *smithy.Schema
-
-var ExecuteScheduledReportResponse_executionTriggered *smithy.Schema
-
-var GetDashboardRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "GetDashboardRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetDashboardRequest_arn *smithy.Schema
-
-var GetDashboardResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "GetDashboardResponse",
-}, smithy.ShapeTypeStructure, 7)
-var GetDashboardResponse_arn *smithy.Schema
-
-var GetDashboardResponse_name *smithy.Schema
-
-var GetDashboardResponse_description *smithy.Schema
-
-var GetDashboardResponse_type *smithy.Schema
-
-var GetDashboardResponse_widgets *smithy.Schema
-
-var GetDashboardResponse_createdAt *smithy.Schema
-
-var GetDashboardResponse_updatedAt *smithy.Schema
-
-var GetResourcePolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "GetResourcePolicyRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetResourcePolicyRequest_resourceArn *smithy.Schema
-
-var GetResourcePolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "GetResourcePolicyResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetResourcePolicyResponse_resourceArn *smithy.Schema
-
-var GetResourcePolicyResponse_policyDocument *smithy.Schema
-
-var GetScheduledReportRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "GetScheduledReportRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetScheduledReportRequest_arn *smithy.Schema
-
-var GetScheduledReportResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "GetScheduledReportResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetScheduledReportResponse_scheduledReport *smithy.Schema
-
-var ListDashboardsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ListDashboardsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListDashboardsRequest_maxResults *smithy.Schema
-
-var ListDashboardsRequest_nextToken *smithy.Schema
-
-var ListDashboardsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ListDashboardsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListDashboardsResponse_dashboards *smithy.Schema
-
-var ListDashboardsResponse_nextToken *smithy.Schema
-
-var ListScheduledReportsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ListScheduledReportsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListScheduledReportsRequest_nextToken *smithy.Schema
-
-var ListScheduledReportsRequest_maxResults *smithy.Schema
-
-var ListScheduledReportsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ListScheduledReportsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListScheduledReportsResponse_scheduledReports *smithy.Schema
-
-var ListScheduledReportsResponse_nextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_resourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_resourceTags *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_resourceArn *smithy.Schema
-
-var TagResourceRequest_resourceTags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_resourceArn *smithy.Schema
-
-var UntagResourceRequest_resourceTagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateDashboardRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "UpdateDashboardRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateDashboardRequest_arn *smithy.Schema
-
-var UpdateDashboardRequest_name *smithy.Schema
-
-var UpdateDashboardRequest_description *smithy.Schema
-
-var UpdateDashboardRequest_widgets *smithy.Schema
-
-var UpdateDashboardResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "UpdateDashboardResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateDashboardResponse_arn *smithy.Schema
-
-var UpdateScheduledReportRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "UpdateScheduledReportRequest",
-}, smithy.ShapeTypeStructure, 10)
-var UpdateScheduledReportRequest_arn *smithy.Schema
-
-var UpdateScheduledReportRequest_name *smithy.Schema
-
-var UpdateScheduledReportRequest_description *smithy.Schema
-
-var UpdateScheduledReportRequest_dashboardArn *smithy.Schema
-
-var UpdateScheduledReportRequest_scheduledReportExecutionRoleArn *smithy.Schema
-
-var UpdateScheduledReportRequest_scheduleConfig *smithy.Schema
-
-var UpdateScheduledReportRequest_widgetIds *smithy.Schema
-
-var UpdateScheduledReportRequest_widgetDateRangeOverride *smithy.Schema
-
-var UpdateScheduledReportRequest_clearWidgetIds *smithy.Schema
-
-var UpdateScheduledReportRequest_clearWidgetDateRangeOverride *smithy.Schema
-
-var UpdateScheduledReportResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.bcmdashboards",
-	Name:      "UpdateScheduledReportResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateScheduledReportResponse_arn *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_message = AccessDeniedException.AddMember("message", _GenericString)
-
-	ConflictException_message = ConflictException.AddMember("message", _GenericString)
-
-	MetricName_AmortizedCost = MetricName.AddMember("AmortizedCost", smithyprelude.Unit)
-
-	MetricName_BlendedCost = MetricName.AddMember("BlendedCost", smithyprelude.Unit)
-
-	MetricName_NetAmortizedCost = MetricName.AddMember("NetAmortizedCost", smithyprelude.Unit)
-
-	MetricName_NetUnblendedCost = MetricName.AddMember("NetUnblendedCost", smithyprelude.Unit)
-
-	MetricName_NormalizedUsageAmount = MetricName.AddMember("NormalizedUsageAmount", smithyprelude.Unit)
-
-	MetricName_UnblendedCost = MetricName.AddMember("UnblendedCost", smithyprelude.Unit)
-
-	MetricName_UsageQuantity = MetricName.AddMember("UsageQuantity", smithyprelude.Unit)
-
-	MetricName_SpendCoveredBySavingsPlans = MetricName.AddMember("SpendCoveredBySavingsPlans", smithyprelude.Unit)
-
-	MetricName_Hour = MetricName.AddMember("Hour", smithyprelude.Unit)
-
-	MetricName_Unit = MetricName.AddMember("Unit", smithyprelude.Unit)
-
-	MetricName_Cost = MetricName.AddMember("Cost", smithyprelude.Unit)
-
-	_MetricNames_member = _MetricNames.AddMember("member", MetricName)
-
-	DateTimeType_ABSOLUTE = DateTimeType.AddMember("ABSOLUTE", smithyprelude.Unit)
-
-	DateTimeType_RELATIVE = DateTimeType.AddMember("RELATIVE", smithyprelude.Unit)
-
-	DateTimeValue_type = DateTimeValue.AddMember("type", DateTimeType)
-
-	DateTimeValue_value = DateTimeValue.AddMember("value", _GenericString)
-
-	DateTimeRange_startTime = DateTimeRange.AddMember("startTime", DateTimeValue)
-
-	DateTimeRange_endTime = DateTimeRange.AddMember("endTime", DateTimeValue)
-
-	Granularity_HOURLY = Granularity.AddMember("HOURLY", smithyprelude.Unit)
-
-	Granularity_DAILY = Granularity.AddMember("DAILY", smithyprelude.Unit)
-
-	Granularity_MONTHLY = Granularity.AddMember("MONTHLY", smithyprelude.Unit)
-
-	GroupDefinitionType_DIMENSION = GroupDefinitionType.AddMember("DIMENSION", smithyprelude.Unit)
-
-	GroupDefinitionType_TAG = GroupDefinitionType.AddMember("TAG", smithyprelude.Unit)
-
-	GroupDefinitionType_COST_CATEGORY = GroupDefinitionType.AddMember("COST_CATEGORY", smithyprelude.Unit)
-
-	GroupDefinition_key = GroupDefinition.AddMember("key", smithyprelude.String)
-
-	GroupDefinition_type = GroupDefinition.AddMember("type", GroupDefinitionType)
-
-	_GroupDefinitions_member = _GroupDefinitions.AddMember("member", GroupDefinition)
-
-	_Expressions_member = _Expressions.AddMember("member", Expression)
-
-	Dimension_AZ = Dimension.AddMember("AZ", smithyprelude.Unit)
-
-	Dimension_INSTANCE_TYPE = Dimension.AddMember("INSTANCE_TYPE", smithyprelude.Unit)
-
-	Dimension_LINKED_ACCOUNT = Dimension.AddMember("LINKED_ACCOUNT", smithyprelude.Unit)
-
-	Dimension_OPERATION = Dimension.AddMember("OPERATION", smithyprelude.Unit)
-
-	Dimension_PURCHASE_TYPE = Dimension.AddMember("PURCHASE_TYPE", smithyprelude.Unit)
-
-	Dimension_REGION = Dimension.AddMember("REGION", smithyprelude.Unit)
-
-	Dimension_SERVICE = Dimension.AddMember("SERVICE", smithyprelude.Unit)
-
-	Dimension_USAGE_TYPE = Dimension.AddMember("USAGE_TYPE", smithyprelude.Unit)
-
-	Dimension_USAGE_TYPE_GROUP = Dimension.AddMember("USAGE_TYPE_GROUP", smithyprelude.Unit)
-
-	Dimension_RECORD_TYPE = Dimension.AddMember("RECORD_TYPE", smithyprelude.Unit)
-
-	Dimension_RESOURCE_ID = Dimension.AddMember("RESOURCE_ID", smithyprelude.Unit)
-
-	Dimension_SUBSCRIPTION_ID = Dimension.AddMember("SUBSCRIPTION_ID", smithyprelude.Unit)
-
-	Dimension_TAG_KEY = Dimension.AddMember("TAG_KEY", smithyprelude.Unit)
-
-	Dimension_OPERATING_SYSTEM = Dimension.AddMember("OPERATING_SYSTEM", smithyprelude.Unit)
-
-	Dimension_TENANCY = Dimension.AddMember("TENANCY", smithyprelude.Unit)
-
-	Dimension_BILLING_ENTITY = Dimension.AddMember("BILLING_ENTITY", smithyprelude.Unit)
-
-	Dimension_RESERVATION_ID = Dimension.AddMember("RESERVATION_ID", smithyprelude.Unit)
-
-	Dimension_COST_CATEGORY_NAME = Dimension.AddMember("COST_CATEGORY_NAME", smithyprelude.Unit)
-
-	Dimension_DATABASE_ENGINE = Dimension.AddMember("DATABASE_ENGINE", smithyprelude.Unit)
-
-	Dimension_LEGAL_ENTITY_NAME = Dimension.AddMember("LEGAL_ENTITY_NAME", smithyprelude.Unit)
-
-	Dimension_SAVINGS_PLANS_TYPE = Dimension.AddMember("SAVINGS_PLANS_TYPE", smithyprelude.Unit)
-
-	Dimension_INSTANCE_TYPE_FAMILY = Dimension.AddMember("INSTANCE_TYPE_FAMILY", smithyprelude.Unit)
-
-	Dimension_CACHE_ENGINE = Dimension.AddMember("CACHE_ENGINE", smithyprelude.Unit)
-
-	Dimension_DEPLOYMENT_OPTION = Dimension.AddMember("DEPLOYMENT_OPTION", smithyprelude.Unit)
-
-	Dimension_SCOPE = Dimension.AddMember("SCOPE", smithyprelude.Unit)
-
-	Dimension_PLATFORM = Dimension.AddMember("PLATFORM", smithyprelude.Unit)
-
-	_StringList_member = _StringList.AddMember("member", smithyprelude.String)
-
-	MatchOption_EQUALS = MatchOption.AddMember("EQUALS", smithyprelude.Unit)
-
-	MatchOption_ABSENT = MatchOption.AddMember("ABSENT", smithyprelude.Unit)
-
-	MatchOption_STARTS_WITH = MatchOption.AddMember("STARTS_WITH", smithyprelude.Unit)
-
-	MatchOption_ENDS_WITH = MatchOption.AddMember("ENDS_WITH", smithyprelude.Unit)
-
-	MatchOption_CONTAINS = MatchOption.AddMember("CONTAINS", smithyprelude.Unit)
-
-	MatchOption_GREATER_THAN_OR_EQUAL = MatchOption.AddMember("GREATER_THAN_OR_EQUAL", smithyprelude.Unit)
-
-	MatchOption_CASE_SENSITIVE = MatchOption.AddMember("CASE_SENSITIVE", smithyprelude.Unit)
-
-	MatchOption_CASE_INSENSITIVE = MatchOption.AddMember("CASE_INSENSITIVE", smithyprelude.Unit)
-
-	_MatchOptions_member = _MatchOptions.AddMember("member", MatchOption)
-
-	DimensionValues_key = DimensionValues.AddMember("key", Dimension)
-
-	DimensionValues_values = DimensionValues.AddMember("values", _StringList)
-
-	DimensionValues_matchOptions = DimensionValues.AddMember("matchOptions", _MatchOptions)
-
-	TagValues_key = TagValues.AddMember("key", smithyprelude.String)
-
-	TagValues_values = TagValues.AddMember("values", _StringList)
-
-	TagValues_matchOptions = TagValues.AddMember("matchOptions", _MatchOptions)
-
-	CostCategoryValues_key = CostCategoryValues.AddMember("key", smithyprelude.String)
-
-	CostCategoryValues_values = CostCategoryValues.AddMember("values", _StringList)
-
-	CostCategoryValues_matchOptions = CostCategoryValues.AddMember("matchOptions", _MatchOptions)
-
-	Expression_or = Expression.AddMember("or", _Expressions)
-
-	Expression_and = Expression.AddMember("and", _Expressions)
-
-	Expression_not = Expression.AddMember("not", Expression)
-
-	Expression_dimensions = Expression.AddMember("dimensions", DimensionValues)
-
-	Expression_tags = Expression.AddMember("tags", TagValues)
-
-	Expression_costCategories = Expression.AddMember("costCategories", CostCategoryValues)
-
-	CostAndUsageQuery_metrics = CostAndUsageQuery.AddMember("metrics", _MetricNames)
-
-	CostAndUsageQuery_timeRange = CostAndUsageQuery.AddMember("timeRange", DateTimeRange)
-
-	CostAndUsageQuery_granularity = CostAndUsageQuery.AddMember("granularity", Granularity)
-
-	CostAndUsageQuery_groupBy = CostAndUsageQuery.AddMember("groupBy", _GroupDefinitions)
-
-	CostAndUsageQuery_filter = CostAndUsageQuery.AddMember("filter", Expression)
-
-	DashboardType_CUSTOM = DashboardType.AddMember("CUSTOM", smithyprelude.Unit)
-
-	DashboardReference_arn = DashboardReference.AddMember("arn", _DashboardArn)
-
-	DashboardReference_name = DashboardReference.AddMember("name", _DashboardName)
-
-	DashboardReference_description = DashboardReference.AddMember("description", _Description)
-
-	DashboardReference_type = DashboardReference.AddMember("type", DashboardType)
-
-	DashboardReference_createdAt = DashboardReference.AddMember("createdAt", _GenericTimeStamp)
-
-	DashboardReference_updatedAt = DashboardReference.AddMember("updatedAt", _GenericTimeStamp)
-
-	_DashboardReferenceList_member = _DashboardReferenceList.AddMember("member", DashboardReference)
-
-	VisualType_LINE = VisualType.AddMember("LINE", smithyprelude.Unit)
-
-	VisualType_BAR = VisualType.AddMember("BAR", smithyprelude.Unit)
-
-	VisualType_STACK = VisualType.AddMember("STACK", smithyprelude.Unit)
-
-	GraphDisplayConfig_visualType = GraphDisplayConfig.AddMember("visualType", VisualType)
-
-	_GraphDisplayConfigMap_key = _GraphDisplayConfigMap.AddMember("key", _GenericString)
-
-	_GraphDisplayConfigMap_value = _GraphDisplayConfigMap.AddMember("value", GraphDisplayConfig)
-
-	DisplayConfig_graph = DisplayConfig.AddMember("graph", _GraphDisplayConfigMap)
-
-	DisplayConfig_table = DisplayConfig.AddMember("table", TableDisplayConfigStruct)
-
-	HealthStatusCode_HEALTHY = HealthStatusCode.AddMember("HEALTHY", smithyprelude.Unit)
-
-	HealthStatusCode_UNHEALTHY = HealthStatusCode.AddMember("UNHEALTHY", smithyprelude.Unit)
-
-	StatusReason_DATA_SOURCE_ACCESS_DENIED = StatusReason.AddMember("DATA_SOURCE_ACCESS_DENIED", smithyprelude.Unit)
-
-	StatusReason_EXECUTION_ROLE_ASSUME_FAILED = StatusReason.AddMember("EXECUTION_ROLE_ASSUME_FAILED", smithyprelude.Unit)
-
-	StatusReason_EXECUTION_ROLE_INSUFFICIENT_PERMISSIONS = StatusReason.AddMember("EXECUTION_ROLE_INSUFFICIENT_PERMISSIONS", smithyprelude.Unit)
-
-	StatusReason_DASHBOARD_NOT_FOUND = StatusReason.AddMember("DASHBOARD_NOT_FOUND", smithyprelude.Unit)
-
-	StatusReason_DASHBOARD_ACCESS_DENIED = StatusReason.AddMember("DASHBOARD_ACCESS_DENIED", smithyprelude.Unit)
-
-	StatusReason_INTERNAL_FAILURE = StatusReason.AddMember("INTERNAL_FAILURE", smithyprelude.Unit)
-
-	StatusReason_WIDGET_ID_NOT_FOUND = StatusReason.AddMember("WIDGET_ID_NOT_FOUND", smithyprelude.Unit)
-
-	_StatusReasonList_member = _StatusReasonList.AddMember("member", StatusReason)
-
-	HealthStatus_statusCode = HealthStatus.AddMember("statusCode", HealthStatusCode)
-
-	HealthStatus_lastRefreshedAt = HealthStatus.AddMember("lastRefreshedAt", _GenericTimeStamp)
-
-	HealthStatus_statusReasons = HealthStatus.AddMember("statusReasons", _StatusReasonList)
-
-	InternalServerException_message = InternalServerException.AddMember("message", _GenericString)
-
-	SavingsPlansCoverageQuery_timeRange = SavingsPlansCoverageQuery.AddMember("timeRange", DateTimeRange)
-
-	SavingsPlansCoverageQuery_metrics = SavingsPlansCoverageQuery.AddMember("metrics", _MetricNames)
-
-	SavingsPlansCoverageQuery_granularity = SavingsPlansCoverageQuery.AddMember("granularity", Granularity)
-
-	SavingsPlansCoverageQuery_groupBy = SavingsPlansCoverageQuery.AddMember("groupBy", _GroupDefinitions)
-
-	SavingsPlansCoverageQuery_filter = SavingsPlansCoverageQuery.AddMember("filter", Expression)
-
-	SavingsPlansUtilizationQuery_timeRange = SavingsPlansUtilizationQuery.AddMember("timeRange", DateTimeRange)
-
-	SavingsPlansUtilizationQuery_granularity = SavingsPlansUtilizationQuery.AddMember("granularity", Granularity)
-
-	SavingsPlansUtilizationQuery_filter = SavingsPlansUtilizationQuery.AddMember("filter", Expression)
-
-	ReservationCoverageQuery_timeRange = ReservationCoverageQuery.AddMember("timeRange", DateTimeRange)
-
-	ReservationCoverageQuery_groupBy = ReservationCoverageQuery.AddMember("groupBy", _GroupDefinitions)
-
-	ReservationCoverageQuery_granularity = ReservationCoverageQuery.AddMember("granularity", Granularity)
-
-	ReservationCoverageQuery_filter = ReservationCoverageQuery.AddMember("filter", Expression)
-
-	ReservationCoverageQuery_metrics = ReservationCoverageQuery.AddMember("metrics", _MetricNames)
-
-	ReservationUtilizationQuery_timeRange = ReservationUtilizationQuery.AddMember("timeRange", DateTimeRange)
-
-	ReservationUtilizationQuery_groupBy = ReservationUtilizationQuery.AddMember("groupBy", _GroupDefinitions)
-
-	ReservationUtilizationQuery_granularity = ReservationUtilizationQuery.AddMember("granularity", Granularity)
-
-	ReservationUtilizationQuery_filter = ReservationUtilizationQuery.AddMember("filter", Expression)
-
-	QueryParameters_costAndUsage = QueryParameters.AddMember("costAndUsage", CostAndUsageQuery)
-
-	QueryParameters_savingsPlansCoverage = QueryParameters.AddMember("savingsPlansCoverage", SavingsPlansCoverageQuery)
-
-	QueryParameters_savingsPlansUtilization = QueryParameters.AddMember("savingsPlansUtilization", SavingsPlansUtilizationQuery)
-
-	QueryParameters_reservationCoverage = QueryParameters.AddMember("reservationCoverage", ReservationCoverageQuery)
-
-	QueryParameters_reservationUtilization = QueryParameters.AddMember("reservationUtilization", ReservationUtilizationQuery)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", _GenericString)
-
-	ResourceTag_key = ResourceTag.AddMember("key", _ResourceTagKey)
-
-	ResourceTag_value = ResourceTag.AddMember("value", _ResourceTagValue)
-
-	_ResourceTagKeyList_member = _ResourceTagKeyList.AddMember("member", _ResourceTagKey)
-
-	_ResourceTagList_member = _ResourceTagList.AddMember("member", ResourceTag)
-
-	SchedulePeriod_startTime = SchedulePeriod.AddMember("startTime", _GenericTimeStamp)
-
-	SchedulePeriod_endTime = SchedulePeriod.AddMember("endTime", _GenericTimeStamp)
-
-	ScheduleState_ENABLED = ScheduleState.AddMember("ENABLED", smithyprelude.Unit)
-
-	ScheduleState_DISABLED = ScheduleState.AddMember("DISABLED", smithyprelude.Unit)
-
-	ScheduleConfig_scheduleExpression = ScheduleConfig.AddMember("scheduleExpression", _GenericString)
-
-	ScheduleConfig_scheduleExpressionTimeZone = ScheduleConfig.AddMember("scheduleExpressionTimeZone", _GenericString)
-
-	ScheduleConfig_schedulePeriod = ScheduleConfig.AddMember("schedulePeriod", SchedulePeriod)
-
-	ScheduleConfig_state = ScheduleConfig.AddMember("state", ScheduleState)
-
-	_WidgetIdList_member = _WidgetIdList.AddMember("member", smithyprelude.String)
-
-	ScheduledReport_arn = ScheduledReport.AddMember("arn", _ScheduledReportArn)
-
-	ScheduledReport_name = ScheduledReport.AddMember("name", _ScheduledReportName)
-
-	ScheduledReport_dashboardArn = ScheduledReport.AddMember("dashboardArn", _DashboardArn)
-
-	ScheduledReport_scheduledReportExecutionRoleArn = ScheduledReport.AddMember("scheduledReportExecutionRoleArn", _ServiceRoleArn)
-
-	ScheduledReport_scheduleConfig = ScheduledReport.AddMember("scheduleConfig", ScheduleConfig)
-
-	ScheduledReport_description = ScheduledReport.AddMember("description", _Description)
-
-	ScheduledReport_widgetIds = ScheduledReport.AddMember("widgetIds", _WidgetIdList)
-
-	ScheduledReport_widgetDateRangeOverride = ScheduledReport.AddMember("widgetDateRangeOverride", DateTimeRange)
-
-	ScheduledReport_createdAt = ScheduledReport.AddMember("createdAt", _GenericTimeStamp)
-
-	ScheduledReport_updatedAt = ScheduledReport.AddMember("updatedAt", _GenericTimeStamp)
-
-	ScheduledReport_lastExecutionAt = ScheduledReport.AddMember("lastExecutionAt", _GenericTimeStamp)
-
-	ScheduledReport_healthStatus = ScheduledReport.AddMember("healthStatus", HealthStatus)
-
-	ScheduledReportInput_name = ScheduledReportInput.AddMember("name", _ScheduledReportName)
-
-	ScheduledReportInput_dashboardArn = ScheduledReportInput.AddMember("dashboardArn", _DashboardArn)
-
-	ScheduledReportInput_scheduledReportExecutionRoleArn = ScheduledReportInput.AddMember("scheduledReportExecutionRoleArn", _ServiceRoleArn)
-
-	ScheduledReportInput_scheduleConfig = ScheduledReportInput.AddMember("scheduleConfig", ScheduleConfig)
-
-	ScheduledReportInput_description = ScheduledReportInput.AddMember("description", _Description)
-
-	ScheduledReportInput_widgetIds = ScheduledReportInput.AddMember("widgetIds", _WidgetIdList)
-
-	ScheduledReportInput_widgetDateRangeOverride = ScheduledReportInput.AddMember("widgetDateRangeOverride", DateTimeRange)
-
-	ScheduledReportSummary_arn = ScheduledReportSummary.AddMember("arn", _ScheduledReportArn)
-
-	ScheduledReportSummary_name = ScheduledReportSummary.AddMember("name", _ScheduledReportName)
-
-	ScheduledReportSummary_dashboardArn = ScheduledReportSummary.AddMember("dashboardArn", _DashboardArn)
-
-	ScheduledReportSummary_scheduleExpression = ScheduledReportSummary.AddMember("scheduleExpression", _GenericString)
-
-	ScheduledReportSummary_state = ScheduledReportSummary.AddMember("state", ScheduleState)
-
-	ScheduledReportSummary_healthStatus = ScheduledReportSummary.AddMember("healthStatus", HealthStatus)
-
-	ScheduledReportSummary_scheduleExpressionTimeZone = ScheduledReportSummary.AddMember("scheduleExpressionTimeZone", _GenericString)
-
-	ScheduledReportSummary_widgetIds = ScheduledReportSummary.AddMember("widgetIds", _WidgetIdList)
-
-	_ScheduledReportSummaryList_member = _ScheduledReportSummaryList.AddMember("member", ScheduledReportSummary)
-
-	ServiceQuotaExceededException_message = ServiceQuotaExceededException.AddMember("message", _GenericString)
-
-	ThrottlingException_message = ThrottlingException.AddMember("message", _GenericString)
-
-	ValidationException_message = ValidationException.AddMember("message", _GenericString)
-
-	WidgetConfig_queryParameters = WidgetConfig.AddMember("queryParameters", QueryParameters)
-
-	WidgetConfig_displayConfig = WidgetConfig.AddMember("displayConfig", DisplayConfig)
-
-	_WidgetConfigList_member = _WidgetConfigList.AddMember("member", WidgetConfig)
-
-	Widget_id = Widget.AddMember("id", _WidgetId)
-
-	Widget_title = Widget.AddMember("title", _WidgetTitle)
-
-	Widget_description = Widget.AddMember("description", _Description)
-
-	Widget_width = Widget.AddMember("width", _WidgetWidth)
-
-	Widget_height = Widget.AddMember("height", _WidgetHeight)
-
-	Widget_horizontalOffset = Widget.AddMember("horizontalOffset", smithyprelude.Integer)
-
-	Widget_configs = Widget.AddMember("configs", _WidgetConfigList)
-
-	_WidgetList_member = _WidgetList.AddMember("member", Widget)
-
-	CreateDashboardRequest_name = CreateDashboardRequest.AddMember("name", _DashboardName)
-
-	CreateDashboardRequest_description = CreateDashboardRequest.AddMember("description", _Description)
-
-	CreateDashboardRequest_widgets = CreateDashboardRequest.AddMember("widgets", _WidgetList)
-
-	CreateDashboardRequest_resourceTags = CreateDashboardRequest.AddMember("resourceTags", _ResourceTagList)
-
-	CreateDashboardResponse_arn = CreateDashboardResponse.AddMember("arn", _DashboardArn)
-
-	CreateScheduledReportRequest_scheduledReport = CreateScheduledReportRequest.AddMember("scheduledReport", ScheduledReportInput)
-
-	CreateScheduledReportRequest_resourceTags = CreateScheduledReportRequest.AddMember("resourceTags", _ResourceTagList)
-
-	CreateScheduledReportRequest_clientToken = CreateScheduledReportRequest.AddMember("clientToken", _ClientToken, &smithytraits.HTTPHeader{Name: "X-Amzn-Client-Token"})
-
-	CreateScheduledReportResponse_arn = CreateScheduledReportResponse.AddMember("arn", _ScheduledReportArn)
-
-	DeleteDashboardRequest_arn = DeleteDashboardRequest.AddMember("arn", _DashboardArn)
-
-	DeleteDashboardResponse_arn = DeleteDashboardResponse.AddMember("arn", _DashboardArn)
-
-	DeleteScheduledReportRequest_arn = DeleteScheduledReportRequest.AddMember("arn", _ScheduledReportArn)
-
-	DeleteScheduledReportResponse_arn = DeleteScheduledReportResponse.AddMember("arn", _ScheduledReportArn)
-
-	ExecuteScheduledReportRequest_arn = ExecuteScheduledReportRequest.AddMember("arn", _ScheduledReportArn)
-
-	ExecuteScheduledReportRequest_clientToken = ExecuteScheduledReportRequest.AddMember("clientToken", _ClientToken, &smithytraits.HTTPHeader{Name: "X-Amzn-Client-Token"})
-
-	ExecuteScheduledReportRequest_dryRun = ExecuteScheduledReportRequest.AddMember("dryRun", smithyprelude.Boolean)
-
-	ExecuteScheduledReportResponse_healthStatus = ExecuteScheduledReportResponse.AddMember("healthStatus", HealthStatus)
-
-	ExecuteScheduledReportResponse_executionTriggered = ExecuteScheduledReportResponse.AddMember("executionTriggered", smithyprelude.Boolean)
-
-	GetDashboardRequest_arn = GetDashboardRequest.AddMember("arn", _DashboardArn)
-
-	GetDashboardResponse_arn = GetDashboardResponse.AddMember("arn", _DashboardArn)
-
-	GetDashboardResponse_name = GetDashboardResponse.AddMember("name", _DashboardName)
-
-	GetDashboardResponse_description = GetDashboardResponse.AddMember("description", _Description)
-
-	GetDashboardResponse_type = GetDashboardResponse.AddMember("type", DashboardType)
-
-	GetDashboardResponse_widgets = GetDashboardResponse.AddMember("widgets", _WidgetList)
-
-	GetDashboardResponse_createdAt = GetDashboardResponse.AddMember("createdAt", _GenericTimeStamp)
-
-	GetDashboardResponse_updatedAt = GetDashboardResponse.AddMember("updatedAt", _GenericTimeStamp)
-
-	GetResourcePolicyRequest_resourceArn = GetResourcePolicyRequest.AddMember("resourceArn", _DashboardArn)
-
-	GetResourcePolicyResponse_resourceArn = GetResourcePolicyResponse.AddMember("resourceArn", _DashboardArn)
-
-	GetResourcePolicyResponse_policyDocument = GetResourcePolicyResponse.AddMember("policyDocument", _GenericString)
-
-	GetScheduledReportRequest_arn = GetScheduledReportRequest.AddMember("arn", _ScheduledReportArn)
-
-	GetScheduledReportResponse_scheduledReport = GetScheduledReportResponse.AddMember("scheduledReport", ScheduledReport)
-
-	ListDashboardsRequest_maxResults = ListDashboardsRequest.AddMember("maxResults", _MaxResults)
-
-	ListDashboardsRequest_nextToken = ListDashboardsRequest.AddMember("nextToken", _NextPageToken)
-
-	ListDashboardsResponse_dashboards = ListDashboardsResponse.AddMember("dashboards", _DashboardReferenceList)
-
-	ListDashboardsResponse_nextToken = ListDashboardsResponse.AddMember("nextToken", _NextPageToken)
-
-	ListScheduledReportsRequest_nextToken = ListScheduledReportsRequest.AddMember("nextToken", _NextPageToken)
-
-	ListScheduledReportsRequest_maxResults = ListScheduledReportsRequest.AddMember("maxResults", _MaxResults)
-
-	ListScheduledReportsResponse_scheduledReports = ListScheduledReportsResponse.AddMember("scheduledReports", _ScheduledReportSummaryList)
-
-	ListScheduledReportsResponse_nextToken = ListScheduledReportsResponse.AddMember("nextToken", _NextPageToken)
-
-	ListTagsForResourceRequest_resourceArn = ListTagsForResourceRequest.AddMember("resourceArn", _ResourceArn)
-
-	ListTagsForResourceResponse_resourceTags = ListTagsForResourceResponse.AddMember("resourceTags", _ResourceTagList)
-
-	TagResourceRequest_resourceArn = TagResourceRequest.AddMember("resourceArn", _ResourceArn)
-
-	TagResourceRequest_resourceTags = TagResourceRequest.AddMember("resourceTags", _ResourceTagList)
-
-	UntagResourceRequest_resourceArn = UntagResourceRequest.AddMember("resourceArn", _ResourceArn)
-
-	UntagResourceRequest_resourceTagKeys = UntagResourceRequest.AddMember("resourceTagKeys", _ResourceTagKeyList)
-
-	UpdateDashboardRequest_arn = UpdateDashboardRequest.AddMember("arn", _DashboardArn)
-
-	UpdateDashboardRequest_name = UpdateDashboardRequest.AddMember("name", _DashboardName)
-
-	UpdateDashboardRequest_description = UpdateDashboardRequest.AddMember("description", _Description)
-
-	UpdateDashboardRequest_widgets = UpdateDashboardRequest.AddMember("widgets", _WidgetList)
-
-	UpdateDashboardResponse_arn = UpdateDashboardResponse.AddMember("arn", _DashboardArn)
-
-	UpdateScheduledReportRequest_arn = UpdateScheduledReportRequest.AddMember("arn", _ScheduledReportArn)
-
-	UpdateScheduledReportRequest_name = UpdateScheduledReportRequest.AddMember("name", _ScheduledReportName)
-
-	UpdateScheduledReportRequest_description = UpdateScheduledReportRequest.AddMember("description", _Description)
-
-	UpdateScheduledReportRequest_dashboardArn = UpdateScheduledReportRequest.AddMember("dashboardArn", _DashboardArn)
-
-	UpdateScheduledReportRequest_scheduledReportExecutionRoleArn = UpdateScheduledReportRequest.AddMember("scheduledReportExecutionRoleArn", _ServiceRoleArn)
-
-	UpdateScheduledReportRequest_scheduleConfig = UpdateScheduledReportRequest.AddMember("scheduleConfig", ScheduleConfig)
-
-	UpdateScheduledReportRequest_widgetIds = UpdateScheduledReportRequest.AddMember("widgetIds", _WidgetIdList)
-
-	UpdateScheduledReportRequest_widgetDateRangeOverride = UpdateScheduledReportRequest.AddMember("widgetDateRangeOverride", DateTimeRange)
-
-	UpdateScheduledReportRequest_clearWidgetIds = UpdateScheduledReportRequest.AddMember("clearWidgetIds", smithyprelude.Boolean)
-
-	UpdateScheduledReportRequest_clearWidgetDateRangeOverride = UpdateScheduledReportRequest.AddMember("clearWidgetDateRangeOverride", smithyprelude.Boolean)
-
-	UpdateScheduledReportResponse_arn = UpdateScheduledReportResponse.AddMember("arn", _ScheduledReportArn)
-
+const ns = "com.amazonaws.bcmdashboards"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e6Auh,
+	ec2is,
+	eqBH1,
+	eqAQk,
+	etyZK,
+	eVX27,
+	ebnaL,
+	eLfZx,
+	efz6Z,
+	e88NO,
+	eM9Sf,
+	eTF9d,
+	edZFM,
+	e3WbB,
+	egfgn,
+	eQ59v,
+	erhKV, eeVOu,
+	eMQq9,
+	erXRE, eXdI4,
+	etdYz, ejVab, egBuF, el3Oo, eA48b, e5MZM,
+	ewCWJ, enZ96, eFoiK, eAPDh,
+	eEbHK,
+	eaKsE,
+	enTwe, eCinJ, eIQvN, e4kJS, epvgk, eL3EU, e7zBo,
+	e0pxX, eVZtn,
+	elq15, et60n,
+	eN6Y0, eoVY7, euuT6,
+	eT2j3, eS0EP, e3FmG,
+	eY0UL, ekK5z, eBVdz,
+	eaKgY,
+	eDAGq, etby6, eQKbs, e37TU, eauOX, e4Vpx, ex5mv, eWfQv, eY6Gu, en9Rl, eSVeV, eF5z6, eaMIz, enRON, ep6PD, eQcKF, ezKMJ, eHPel, egq2C, eL2mc, exAjl, ef2bh, eZ5nu, ehPKd, esJ3d, eCKDm, eVzzA,
+	ewZfm, etwPe, ewAbm, ebpZY,
+	eN1Z0, eRkEY, eQXch,
+	eG1QZ, eP6sP, ecCPS, eE2kc, ekA7p, eNwGA, elIBC,
+	ejoxt, ePClt,
+	eLQh6,
+	eqsew,
+	eqpO1, ewcKr, eMgmw, eyghQ,
+	ehDrz, epV7e,
+	edDUX, eUkX4, ekLfG,
+	eb71F, eJKGa, eGUiy,
+	eLw2t, eH9Wq,
+	eouwe, eqM9l, eltlt, eHVyy,
+	eHff5, e2cMu, eUtvC, echgB,
+	egSIS, eVOJx, ez68w,
+	ew1MU, eFXmQ,
+	eiPEs, enk9B, egzs8, e302z, eFwVH, etvCT, eO1t0, edW6p, emiEY,
+	evdOE, e5J43,
+	eXYwW,
+	erBCY, ezLvR, elDi3, eZqZi, ed7Wf, earOG, evNTT, eDyzK, egzcL, eDJq7, e5bXz, expEf,
+	e7bd4, ePSNL,
+	eMsow,
+	eSc2I, eY3SE, emGzC, eWOMH, eEg3c, eg5DW,
+	edfR3, eaOoD, ekUTC, eIoLE, eVphA, eRavb,
+	eCy9W, ebB9C, e0O50, ehCFD, eQBPG,
+	eL3Ec,
+	evunP, ezfzD,
+	eNQTa, eWl3V, efgbV,
+	exzWH,
+	e48pr, eMfZI,
+	e4ga3, eJsNj,
+	erQWS,
+	eCBBU, evDZs, e52gd, ehP9Y, e8jTA, eeVKh,
+	eFM08, ePKjg, ehsQE, esNND,
+	eu5KO, e0sQR, ejHL3, eFJHM, eWkeS,
+	eXE4Q, eFfN5, ejkg7, eSO5H, eqK5k, epb2O, e8oRG, eHYZb, epOfR, elWmO, eBdxE, eHhYH, eAEiC,
+	eg4Vc,
+	e90nq, e6Map, ekStL, ejNiY, ese0D, efmYa, eYLD7, eQftb,
+	ecsDe,
+	eFOz2, eWYYH, ecyP7, emSbG, eslbq, eflOL, e99Rl, egLHi, eNnXY,
+	eqbO5, e5ujw,
+	efeai, e1H57, eKs9O,
+	eheC8, eD6bS, eRzaP,
+	e0a0b, eqpX5,
+	eydOL,
+	e6WvQ, eCshe, eTiBg, eUb9H, e1ZsY, eMfRF, ejF9w, e5p72,
+	eO7BN, e5TVV,
+	e8AwC, eC1Gl,
+	e9WX5,
+	eoot1, eaTyz, eUET3, eFwCB,
+	eOkKV, eJb8b,
+	eOfYK, eCVAt,
+	eJtqi, eWLqi, eAjwS, eOtDH,
+	eZ4w0, eCs7N, e6wMt, er67V, egg8D, eNG5G, eCzdD, eW30H,
+	ek47Y, eqno2, ey8OV,
+	eK746, ecJBg,
+	eCRpX,
+	esYI9,
+	epbfv, eunww,
+	eyGHP, etEKv,
+	eYYL6,
+	eldUs,
+	eaYGQ, euXkG, eD3VG, e5wBc, eg4oO,
+	eAT5h, eIkIq,
+	ezvlL, eq0ZU, eS3G9, eQ3DB,
+	ehQm2, eeu9J,
+	eXoUg, ekTkl,
+	eQ2lP, elsNv,
+	e6baY, eTyhk,
+	eIKRt, eJJfM,
+	eiKFs, eEHZH, e4bDT, eHQDt,
+	evIuq, eImZQ, eAszg,
+	eaH0L, e79Wq,
+	evmNN, eVnEt, eJsvR, eJYYD, e6Eju, eKyNK, eOtM4, e0qSL,
+	eibBv, eIDZi,
+	ePhhM, es2Pq, ewWJc,
+	e4tCY, eWB0t,
+	eLBba, eJt8h,
+	eOizm, evxDR, e3nqI,
+	etE2c, eHjSu, eDylb,
+	e1EHg, eEBNd, eI4UD,
+	eG9V3, eDOok, eJgga,
+	ehTxW, er9js,
+	eafXZ, e6hp1,
+	eHpCO, eyYnI, e7w11,
+	euaLD,
+	eHL0K, e0qZ7, eKM15,
+	eR4oi,
+	eJwdr, eFeio, eehFr, eAlyE, e7fpw,
+	eC6th, eHQPG,
+	eyhi0, eBUxh, ejmM2, ezgfW, estTK, eRkNL, eciCE, e7icL, eZ7ml, e46Nw, eq31e,
+	eoZOQ, e5c20 smithy.SchemaExtensions
+
+var i6Auh = n("CreateDashboard")
+var ic2is = n("CreateScheduledReport")
+var iqBH1 = n("DeleteDashboard")
+var iqAQk = n("DeleteScheduledReport")
+var ityZK = n("ExecuteScheduledReport")
+var iVX27 = n("GetDashboard")
+var ibnaL = n("GetResourcePolicy")
+var iLfZx = n("GetScheduledReport")
+var ifz6Z = n("ListDashboards")
+var i88NO = n("ListScheduledReports")
+var iM9Sf = n("ListTagsForResource")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var i3WbB = n("UpdateDashboard")
+var igfgn = n("UpdateScheduledReport")
+var iQ59v = n("AWSBCMDashboardsService")
+var irhKV = n("AccessDeniedException")
+var iMQq9 = n("ClientToken")
+var irXRE = n("ConflictException")
+var itdYz = n("CostAndUsageQuery")
+var iwCWJ = n("CostCategoryValues")
+var iEbHK = n("DashboardArn")
+var iaKsE = n("DashboardName")
+var inTwe = n("DashboardReference")
+var i0pxX = n("DashboardReferenceList")
+var ilq15 = n("DashboardType")
+var iN6Y0 = n("DateTimeRange")
+var iT2j3 = n("DateTimeType")
+var iY0UL = n("DateTimeValue")
+var iaKgY = n("Description")
+var iDAGq = n("Dimension")
+var iwZfm = n("DimensionValues")
+var iN1Z0 = n("DisplayConfig")
+var iG1QZ = n("Expression")
+var ijoxt = n("Expressions")
+var iLQh6 = n("GenericString")
+var iqsew = n("GenericTimeStamp")
+var iqpO1 = n("Granularity")
+var ihDrz = n("GraphDisplayConfig")
+var idDUX = n("GraphDisplayConfigMap")
+var ib71F = n("GroupDefinition")
+var iLw2t = n("GroupDefinitions")
+var iouwe = n("GroupDefinitionType")
+var iHff5 = n("HealthStatus")
+var igSIS = n("HealthStatusCode")
+var iw1MU = n("InternalServerException")
+var iiPEs = n("MatchOption")
+var ivdOE = n("MatchOptions")
+var iXYwW = n("MaxResults")
+var irBCY = n("MetricName")
+var i7bd4 = n("MetricNames")
+var iMsow = n("NextPageToken")
+var iSc2I = n("QueryParameters")
+var idfR3 = n("ReservationCoverageQuery")
+var iCy9W = n("ReservationUtilizationQuery")
+var iL3Ec = n("ResourceArn")
+var ivunP = n("ResourceNotFoundException")
+var iNQTa = n("ResourceTag")
+var ixzWH = n("ResourceTagKey")
+var i48pr = n("ResourceTagKeyList")
+var i4ga3 = n("ResourceTagList")
+var irQWS = n("ResourceTagValue")
+var iCBBU = n("SavingsPlansCoverageQuery")
+var iFM08 = n("SavingsPlansUtilizationQuery")
+var iu5KO = n("ScheduleConfig")
+var iXE4Q = n("ScheduledReport")
+var ig4Vc = n("ScheduledReportArn")
+var i90nq = n("ScheduledReportInput")
+var icsDe = n("ScheduledReportName")
+var iFOz2 = n("ScheduledReportSummary")
+var iqbO5 = n("ScheduledReportSummaryList")
+var ifeai = n("SchedulePeriod")
+var iheC8 = n("ScheduleState")
+var i0a0b = n("ServiceQuotaExceededException")
+var iydOL = n("ServiceRoleArn")
+var i6WvQ = n("StatusReason")
+var iO7BN = n("StatusReasonList")
+var i8AwC = n("StringList")
+var i9WX5 = n("TableDisplayConfigStruct")
+var ioot1 = n("TagValues")
+var iOkKV = n("ThrottlingException")
+var iOfYK = n("ValidationException")
+var iJtqi = n("VisualType")
+var iZ4w0 = n("Widget")
+var ik47Y = n("WidgetConfig")
+var iK746 = n("WidgetConfigList")
+var iCRpX = n("WidgetHeight")
+var isYI9 = n("WidgetId")
+var ipbfv = n("WidgetIdList")
+var iyGHP = n("WidgetList")
+var iYYL6 = n("WidgetTitle")
+var ildUs = n("WidgetWidth")
+var iaYGQ = n("CreateDashboardRequest")
+var iAT5h = n("CreateDashboardResponse")
+var izvlL = n("CreateScheduledReportRequest")
+var ihQm2 = n("CreateScheduledReportResponse")
+var iXoUg = n("DeleteDashboardRequest")
+var iQ2lP = n("DeleteDashboardResponse")
+var i6baY = n("DeleteScheduledReportRequest")
+var iIKRt = n("DeleteScheduledReportResponse")
+var iiKFs = n("ExecuteScheduledReportRequest")
+var ivIuq = n("ExecuteScheduledReportResponse")
+var iaH0L = n("GetDashboardRequest")
+var ivmNN = n("GetDashboardResponse")
+var iibBv = n("GetResourcePolicyRequest")
+var iPhhM = n("GetResourcePolicyResponse")
+var i4tCY = n("GetScheduledReportRequest")
+var iLBba = n("GetScheduledReportResponse")
+var iOizm = n("ListDashboardsRequest")
+var itE2c = n("ListDashboardsResponse")
+var i1EHg = n("ListScheduledReportsRequest")
+var iG9V3 = n("ListScheduledReportsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iJwdr = n("UpdateDashboardRequest")
+var iC6th = n("UpdateDashboardResponse")
+var iyhi0 = n("UpdateScheduledReportRequest")
+var ioZOQ = n("UpdateScheduledReportResponse")
+var pString = p("String")
+var pUnit = p("Unit")
+var pInteger = p("Integer")
+var pBoolean = p("Boolean")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-Client-Token"}}, DirectMask: 0x80}
+
+var mrhKV = l(&seVOu)
+var mrXRE = l(&sXdI4)
+var mtdYz = l(&sjVab, &sgBuF, &sl3Oo, &sA48b, &s5MZM)
+var mwCWJ = l(&snZ96, &sFoiK, &sAPDh)
+var mnTwe = l(&sCinJ, &sIQvN, &s4kJS, &spvgk, &sL3EU, &s7zBo)
+var m0pxX = l(&sVZtn)
+var mlq15 = l(&st60n)
+var mN6Y0 = l(&soVY7, &suuT6)
+var mT2j3 = l(&sS0EP, &s3FmG)
+var mY0UL = l(&skK5z, &sBVdz)
+var mDAGq = lh(&hDAGq, &stby6, &sQKbs, &s37TU, &sauOX, &s4Vpx, &sx5mv, &sWfQv, &sY6Gu, &sn9Rl, &sSVeV, &sF5z6, &saMIz, &snRON, &sp6PD, &sQcKF, &szKMJ, &sHPel, &sgq2C, &sL2mc, &sxAjl, &sf2bh, &sZ5nu, &shPKd, &ssJ3d, &sCKDm, &sVzzA)
+var mwZfm = l(&stwPe, &swAbm, &sbpZY)
+var mN1Z0 = l(&sRkEY, &sQXch)
+var mG1QZ = l(&sP6sP, &scCPS, &sE2kc, &skA7p, &sNwGA, &slIBC)
+var mjoxt = l(&sPClt)
+var mqpO1 = l(&swcKr, &sMgmw, &syghQ)
+var mhDrz = l(&spV7e)
+var mdDUX = l(&sUkX4, &skLfG)
+var mb71F = l(&sJKGa, &sGUiy)
+var mLw2t = l(&sH9Wq)
+var mouwe = l(&sqM9l, &sltlt, &sHVyy)
+var mHff5 = l(&s2cMu, &sUtvC, &schgB)
+var mgSIS = l(&sVOJx, &sz68w)
+var mw1MU = l(&sFXmQ)
+var miPEs = l(&snk9B, &sgzs8, &s302z, &sFwVH, &stvCT, &sO1t0, &sdW6p, &smiEY)
+var mvdOE = l(&s5J43)
+var mrBCY = lh(&hrBCY, &szLvR, &slDi3, &sZqZi, &sd7Wf, &sarOG, &svNTT, &sDyzK, &sgzcL, &sDJq7, &s5bXz, &sxpEf)
+var m7bd4 = l(&sPSNL)
+var mSc2I = l(&sY3SE, &smGzC, &sWOMH, &sEg3c, &sg5DW)
+var mdfR3 = l(&saOoD, &skUTC, &sIoLE, &sVphA, &sRavb)
+var mCy9W = l(&sbB9C, &s0O50, &shCFD, &sQBPG)
+var mvunP = l(&szfzD)
+var mNQTa = l(&sWl3V, &sfgbV)
+var m48pr = l(&sMfZI)
+var m4ga3 = l(&sJsNj)
+var mCBBU = l(&svDZs, &s52gd, &shP9Y, &s8jTA, &seVKh)
+var mFM08 = l(&sPKjg, &shsQE, &ssNND)
+var mu5KO = l(&s0sQR, &sjHL3, &sFJHM, &sWkeS)
+var mXE4Q = lh(&hXE4Q, &sFfN5, &sjkg7, &sSO5H, &sqK5k, &spb2O, &s8oRG, &sHYZb, &spOfR, &slWmO, &sBdxE, &sHhYH, &sAEiC)
+var m90nq = l(&s6Map, &skStL, &sjNiY, &sse0D, &sfmYa, &sYLD7, &sQftb)
+var mFOz2 = l(&sWYYH, &scyP7, &smSbG, &sslbq, &sflOL, &s99Rl, &sgLHi, &sNnXY)
+var mqbO5 = l(&s5ujw)
+var mfeai = l(&s1H57, &sKs9O)
+var mheC8 = l(&sD6bS, &sRzaP)
+var m0a0b = l(&sqpX5)
+var m6WvQ = l(&sCshe, &sTiBg, &sUb9H, &s1ZsY, &sMfRF, &sjF9w, &s5p72)
+var mO7BN = l(&s5TVV)
+var m8AwC = l(&sC1Gl)
+var moot1 = l(&saTyz, &sUET3, &sFwCB)
+var mOkKV = l(&sJb8b)
+var mOfYK = l(&sCVAt)
+var mJtqi = l(&sWLqi, &sAjwS, &sOtDH)
+var mZ4w0 = l(&sCs7N, &s6wMt, &sr67V, &sgg8D, &sNG5G, &sCzdD, &sW30H)
+var mk47Y = l(&sqno2, &sy8OV)
+var mK746 = l(&scJBg)
+var mpbfv = l(&sunww)
+var myGHP = l(&stEKv)
+var maYGQ = l(&suXkG, &sD3VG, &s5wBc, &sg4oO)
+var mAT5h = l(&sIkIq)
+var mzvlL = l(&sq0ZU, &sS3G9, &sQ3DB)
+var mhQm2 = l(&seu9J)
+var mXoUg = l(&skTkl)
+var mQ2lP = l(&slsNv)
+var m6baY = l(&sTyhk)
+var mIKRt = l(&sJJfM)
+var miKFs = l(&sEHZH, &s4bDT, &sHQDt)
+var mvIuq = l(&sImZQ, &sAszg)
+var maH0L = l(&s79Wq)
+var mvmNN = l(&sVnEt, &sJsvR, &sJYYD, &s6Eju, &sKyNK, &sOtM4, &s0qSL)
+var mibBv = l(&sIDZi)
+var mPhhM = l(&ss2Pq, &swWJc)
+var m4tCY = l(&sWB0t)
+var mLBba = l(&sJt8h)
+var mOizm = l(&svxDR, &s3nqI)
+var mtE2c = l(&sHjSu, &sDylb)
+var m1EHg = l(&sEBNd, &sI4UD)
+var mG9V3 = l(&sDOok, &sJgga)
+var mhTxW = l(&sr9js)
+var mafXZ = l(&s6hp1)
+var mHpCO = l(&syYnI, &s7w11)
+var mHL0K = l(&s0qZ7, &sKM15)
+var mJwdr = l(&sFeio, &sehFr, &sAlyE, &s7fpw)
+var mC6th = l(&sHQPG)
+var myhi0 = lh(&hyhi0, &sBUxh, &sjmM2, &szgfW, &sstTK, &sRkNL, &sciCE, &s7icL, &sZ7ml, &s46Nw, &sq31e)
+var moZOQ = l(&s5c20)
+
+var hDAGq = smithy.MemberHash{Seed: 18, Slots: []uint16{
+	3, 0, 0, 0, 0, 9, 0, 20, 18, 0, 0, 0, 0, 0, 4, 10, 24, 6, 8, 0, 25, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 15, 0, 26, 11, 0, 2, 16, 0, 19, 5, 13, 23, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 21, 0, 14, 17, 0, 0, 0, 1, 7, 12, 22, 0,
+}}
+var hrBCY = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	0, 0, 0, 0, 0, 2, 0, 0, 0, 8, 0, 5, 0, 0, 0, 11, 0, 0, 9, 0, 0, 1, 10, 0,
+	0, 6, 7, 0, 4, 0, 0, 3,
+}}
+var hXE4Q = smithy.MemberHash{Seed: 12, Slots: []uint16{
+	0, 4, 0, 0, 1, 5, 9, 11, 0, 6, 0, 0, 2, 12, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0,
+	0, 0, 0, 0, 3, 10, 0, 8,
+}}
+var hyhi0 = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 1, 0, 0, 0, 2, 0, 5, 8, 0, 0, 0, 9, 10, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0,
+	0, 0, 7, 0, 4, 3, 0, 0,
+}}
+
+var s6Auh = s(&i6Auh, nil, nil, kO, &e6Auh)
+var sc2is = s(&ic2is, nil, nil, kO, &ec2is)
+var sqBH1 = s(&iqBH1, nil, nil, kO, &eqBH1)
+var sqAQk = s(&iqAQk, nil, nil, kO, &eqAQk)
+var styZK = s(&ityZK, nil, nil, kO, &etyZK)
+var sVX27 = s(&iVX27, nil, nil, kO, &eVX27)
+var sbnaL = s(&ibnaL, nil, nil, kO, &ebnaL)
+var sLfZx = s(&iLfZx, nil, nil, kO, &eLfZx)
+var sfz6Z = s(&ifz6Z, nil, nil, kO, &efz6Z)
+var s88NO = s(&i88NO, nil, nil, kO, &e88NO)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var s3WbB = s(&i3WbB, nil, nil, kO, &e3WbB)
+var sgfgn = s(&igfgn, nil, nil, kO, &egfgn)
+var sQ59v = s(&iQ59v, nil, nil, kV, &eQ59v)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var seVOu = f("message", &iLQh6, nil, nil, ks, &eeVOu)
+var sMQq9 = s(&iMQq9, nil, nil, ks, &eMQq9)
+var srXRE = s(&irXRE, &mrXRE, &t2, kT, &erXRE)
+var sXdI4 = f("message", &iLQh6, nil, nil, ks, &eXdI4)
+var stdYz = s(&itdYz, &mtdYz, nil, kT, &etdYz)
+var sjVab = f("metrics", &i7bd4, &m7bd4, nil, kL, &ejVab)
+var sgBuF = f("timeRange", &iN6Y0, &mN6Y0, nil, kT, &egBuF)
+var sl3Oo = f("granularity", &iqpO1, &mqpO1, nil, ke, &el3Oo)
+var sA48b = f("groupBy", &iLw2t, &mLw2t, nil, kL, &eA48b)
+var s5MZM = f("filter", &iG1QZ, &mG1QZ, nil, kT, &e5MZM)
+var swCWJ = s(&iwCWJ, &mwCWJ, nil, kT, &ewCWJ)
+var snZ96 = f("key", &pString, nil, nil, ks, &enZ96)
+var sFoiK = f("values", &i8AwC, &m8AwC, nil, kL, &eFoiK)
+var sAPDh = f("matchOptions", &ivdOE, &mvdOE, nil, kL, &eAPDh)
+var sEbHK = s(&iEbHK, nil, nil, ks, &eEbHK)
+var saKsE = s(&iaKsE, nil, nil, ks, &eaKsE)
+var snTwe = s(&inTwe, &mnTwe, nil, kT, &enTwe)
+var sCinJ = f("arn", &iEbHK, nil, nil, ks, &eCinJ)
+var sIQvN = f("name", &iaKsE, nil, nil, ks, &eIQvN)
+var s4kJS = f("description", &iaKgY, nil, nil, ks, &e4kJS)
+var spvgk = f("type", &ilq15, &mlq15, nil, ke, &epvgk)
+var sL3EU = f("createdAt", &iqsew, nil, nil, kt, &eL3EU)
+var s7zBo = f("updatedAt", &iqsew, nil, nil, kt, &e7zBo)
+var s0pxX = s(&i0pxX, &m0pxX, nil, kL, &e0pxX)
+var sVZtn = f("member", &inTwe, &mnTwe, nil, kT, &eVZtn)
+var slq15 = s(&ilq15, &mlq15, nil, ke, &elq15)
+var st60n = f("CUSTOM", &pUnit, nil, nil, kT, &et60n)
+var sN6Y0 = s(&iN6Y0, &mN6Y0, nil, kT, &eN6Y0)
+var soVY7 = f("startTime", &iY0UL, &mY0UL, nil, kT, &eoVY7)
+var suuT6 = f("endTime", &iY0UL, &mY0UL, nil, kT, &euuT6)
+var sT2j3 = s(&iT2j3, &mT2j3, nil, ke, &eT2j3)
+var sS0EP = f("ABSOLUTE", &pUnit, nil, nil, kT, &eS0EP)
+var s3FmG = f("RELATIVE", &pUnit, nil, nil, kT, &e3FmG)
+var sY0UL = s(&iY0UL, &mY0UL, nil, kT, &eY0UL)
+var skK5z = f("type", &iT2j3, &mT2j3, nil, ke, &ekK5z)
+var sBVdz = f("value", &iLQh6, nil, nil, ks, &eBVdz)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var sDAGq = s(&iDAGq, &mDAGq, nil, ke, &eDAGq)
+var stby6 = f("AZ", &pUnit, nil, nil, kT, &etby6)
+var sQKbs = f("INSTANCE_TYPE", &pUnit, nil, nil, kT, &eQKbs)
+var s37TU = f("LINKED_ACCOUNT", &pUnit, nil, nil, kT, &e37TU)
+var sauOX = f("OPERATION", &pUnit, nil, nil, kT, &eauOX)
+var s4Vpx = f("PURCHASE_TYPE", &pUnit, nil, nil, kT, &e4Vpx)
+var sx5mv = f("REGION", &pUnit, nil, nil, kT, &ex5mv)
+var sWfQv = f("SERVICE", &pUnit, nil, nil, kT, &eWfQv)
+var sY6Gu = f("USAGE_TYPE", &pUnit, nil, nil, kT, &eY6Gu)
+var sn9Rl = f("USAGE_TYPE_GROUP", &pUnit, nil, nil, kT, &en9Rl)
+var sSVeV = f("RECORD_TYPE", &pUnit, nil, nil, kT, &eSVeV)
+var sF5z6 = f("RESOURCE_ID", &pUnit, nil, nil, kT, &eF5z6)
+var saMIz = f("SUBSCRIPTION_ID", &pUnit, nil, nil, kT, &eaMIz)
+var snRON = f("TAG_KEY", &pUnit, nil, nil, kT, &enRON)
+var sp6PD = f("OPERATING_SYSTEM", &pUnit, nil, nil, kT, &ep6PD)
+var sQcKF = f("TENANCY", &pUnit, nil, nil, kT, &eQcKF)
+var szKMJ = f("BILLING_ENTITY", &pUnit, nil, nil, kT, &ezKMJ)
+var sHPel = f("RESERVATION_ID", &pUnit, nil, nil, kT, &eHPel)
+var sgq2C = f("COST_CATEGORY_NAME", &pUnit, nil, nil, kT, &egq2C)
+var sL2mc = f("DATABASE_ENGINE", &pUnit, nil, nil, kT, &eL2mc)
+var sxAjl = f("LEGAL_ENTITY_NAME", &pUnit, nil, nil, kT, &exAjl)
+var sf2bh = f("SAVINGS_PLANS_TYPE", &pUnit, nil, nil, kT, &ef2bh)
+var sZ5nu = f("INSTANCE_TYPE_FAMILY", &pUnit, nil, nil, kT, &eZ5nu)
+var shPKd = f("CACHE_ENGINE", &pUnit, nil, nil, kT, &ehPKd)
+var ssJ3d = f("DEPLOYMENT_OPTION", &pUnit, nil, nil, kT, &esJ3d)
+var sCKDm = f("SCOPE", &pUnit, nil, nil, kT, &eCKDm)
+var sVzzA = f("PLATFORM", &pUnit, nil, nil, kT, &eVzzA)
+var swZfm = s(&iwZfm, &mwZfm, nil, kT, &ewZfm)
+var stwPe = f("key", &iDAGq, &mDAGq, nil, ke, &etwPe)
+var swAbm = f("values", &i8AwC, &m8AwC, nil, kL, &ewAbm)
+var sbpZY = f("matchOptions", &ivdOE, &mvdOE, nil, kL, &ebpZY)
+var sN1Z0 = s(&iN1Z0, &mN1Z0, nil, kU, &eN1Z0)
+var sRkEY = f("graph", &idDUX, &mdDUX, nil, kM, &eRkEY)
+var sQXch = f("table", &i9WX5, nil, nil, kT, &eQXch)
+var sG1QZ = s(&iG1QZ, &mG1QZ, nil, kT, &eG1QZ)
+var sP6sP = f("or", &ijoxt, &mjoxt, nil, kL, &eP6sP)
+var scCPS = f("and", &ijoxt, &mjoxt, nil, kL, &ecCPS)
+var sE2kc = f("not", &iG1QZ, nil, nil, kT, &eE2kc)
+var skA7p = f("dimensions", &iwZfm, &mwZfm, nil, kT, &ekA7p)
+var sNwGA = f("tags", &ioot1, &moot1, nil, kT, &eNwGA)
+var slIBC = f("costCategories", &iwCWJ, &mwCWJ, nil, kT, &elIBC)
+var sjoxt = s(&ijoxt, &mjoxt, nil, kL, &ejoxt)
+var sPClt = f("member", &iG1QZ, nil, nil, kT, &ePClt)
+var sLQh6 = s(&iLQh6, nil, nil, ks, &eLQh6)
+var sqsew = s(&iqsew, nil, nil, kt, &eqsew)
+var sqpO1 = s(&iqpO1, &mqpO1, nil, ke, &eqpO1)
+var swcKr = f("HOURLY", &pUnit, nil, nil, kT, &ewcKr)
+var sMgmw = f("DAILY", &pUnit, nil, nil, kT, &eMgmw)
+var syghQ = f("MONTHLY", &pUnit, nil, nil, kT, &eyghQ)
+var shDrz = s(&ihDrz, &mhDrz, nil, kT, &ehDrz)
+var spV7e = f("visualType", &iJtqi, &mJtqi, nil, ke, &epV7e)
+var sdDUX = s(&idDUX, &mdDUX, nil, kM, &edDUX)
+var sUkX4 = f("key", &iLQh6, nil, nil, ks, &eUkX4)
+var skLfG = f("value", &ihDrz, &mhDrz, nil, kT, &ekLfG)
+var sb71F = s(&ib71F, &mb71F, nil, kT, &eb71F)
+var sJKGa = f("key", &pString, nil, nil, ks, &eJKGa)
+var sGUiy = f("type", &iouwe, &mouwe, nil, ke, &eGUiy)
+var sLw2t = s(&iLw2t, &mLw2t, nil, kL, &eLw2t)
+var sH9Wq = f("member", &ib71F, &mb71F, nil, kT, &eH9Wq)
+var souwe = s(&iouwe, &mouwe, nil, ke, &eouwe)
+var sqM9l = f("DIMENSION", &pUnit, nil, nil, kT, &eqM9l)
+var sltlt = f("TAG", &pUnit, nil, nil, kT, &eltlt)
+var sHVyy = f("COST_CATEGORY", &pUnit, nil, nil, kT, &eHVyy)
+var sHff5 = s(&iHff5, &mHff5, nil, kT, &eHff5)
+var s2cMu = f("statusCode", &igSIS, &mgSIS, nil, ke, &e2cMu)
+var sUtvC = f("lastRefreshedAt", &iqsew, nil, nil, kt, &eUtvC)
+var schgB = f("statusReasons", &iO7BN, &mO7BN, nil, kL, &echgB)
+var sgSIS = s(&igSIS, &mgSIS, nil, ke, &egSIS)
+var sVOJx = f("HEALTHY", &pUnit, nil, nil, kT, &eVOJx)
+var sz68w = f("UNHEALTHY", &pUnit, nil, nil, kT, &ez68w)
+var sw1MU = s(&iw1MU, &mw1MU, &t3, kT, &ew1MU)
+var sFXmQ = f("message", &iLQh6, nil, nil, ks, &eFXmQ)
+var siPEs = s(&iiPEs, &miPEs, nil, ke, &eiPEs)
+var snk9B = f("EQUALS", &pUnit, nil, nil, kT, &enk9B)
+var sgzs8 = f("ABSENT", &pUnit, nil, nil, kT, &egzs8)
+var s302z = f("STARTS_WITH", &pUnit, nil, nil, kT, &e302z)
+var sFwVH = f("ENDS_WITH", &pUnit, nil, nil, kT, &eFwVH)
+var stvCT = f("CONTAINS", &pUnit, nil, nil, kT, &etvCT)
+var sO1t0 = f("GREATER_THAN_OR_EQUAL", &pUnit, nil, nil, kT, &eO1t0)
+var sdW6p = f("CASE_SENSITIVE", &pUnit, nil, nil, kT, &edW6p)
+var smiEY = f("CASE_INSENSITIVE", &pUnit, nil, nil, kT, &emiEY)
+var svdOE = s(&ivdOE, &mvdOE, nil, kL, &evdOE)
+var s5J43 = f("member", &iiPEs, &miPEs, nil, ke, &e5J43)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var srBCY = s(&irBCY, &mrBCY, nil, ke, &erBCY)
+var szLvR = f("AmortizedCost", &pUnit, nil, nil, kT, &ezLvR)
+var slDi3 = f("BlendedCost", &pUnit, nil, nil, kT, &elDi3)
+var sZqZi = f("NetAmortizedCost", &pUnit, nil, nil, kT, &eZqZi)
+var sd7Wf = f("NetUnblendedCost", &pUnit, nil, nil, kT, &ed7Wf)
+var sarOG = f("NormalizedUsageAmount", &pUnit, nil, nil, kT, &earOG)
+var svNTT = f("UnblendedCost", &pUnit, nil, nil, kT, &evNTT)
+var sDyzK = f("UsageQuantity", &pUnit, nil, nil, kT, &eDyzK)
+var sgzcL = f("SpendCoveredBySavingsPlans", &pUnit, nil, nil, kT, &egzcL)
+var sDJq7 = f("Hour", &pUnit, nil, nil, kT, &eDJq7)
+var s5bXz = f("Unit", &pUnit, nil, nil, kT, &e5bXz)
+var sxpEf = f("Cost", &pUnit, nil, nil, kT, &expEf)
+var s7bd4 = s(&i7bd4, &m7bd4, nil, kL, &e7bd4)
+var sPSNL = f("member", &irBCY, &mrBCY, nil, ke, &ePSNL)
+var sMsow = s(&iMsow, nil, nil, ks, &eMsow)
+var sSc2I = s(&iSc2I, &mSc2I, nil, kU, &eSc2I)
+var sY3SE = f("costAndUsage", &itdYz, &mtdYz, nil, kT, &eY3SE)
+var smGzC = f("savingsPlansCoverage", &iCBBU, &mCBBU, nil, kT, &emGzC)
+var sWOMH = f("savingsPlansUtilization", &iFM08, &mFM08, nil, kT, &eWOMH)
+var sEg3c = f("reservationCoverage", &idfR3, &mdfR3, nil, kT, &eEg3c)
+var sg5DW = f("reservationUtilization", &iCy9W, &mCy9W, nil, kT, &eg5DW)
+var sdfR3 = s(&idfR3, &mdfR3, nil, kT, &edfR3)
+var saOoD = f("timeRange", &iN6Y0, &mN6Y0, nil, kT, &eaOoD)
+var skUTC = f("groupBy", &iLw2t, &mLw2t, nil, kL, &ekUTC)
+var sIoLE = f("granularity", &iqpO1, &mqpO1, nil, ke, &eIoLE)
+var sVphA = f("filter", &iG1QZ, &mG1QZ, nil, kT, &eVphA)
+var sRavb = f("metrics", &i7bd4, &m7bd4, nil, kL, &eRavb)
+var sCy9W = s(&iCy9W, &mCy9W, nil, kT, &eCy9W)
+var sbB9C = f("timeRange", &iN6Y0, &mN6Y0, nil, kT, &ebB9C)
+var s0O50 = f("groupBy", &iLw2t, &mLw2t, nil, kL, &e0O50)
+var shCFD = f("granularity", &iqpO1, &mqpO1, nil, ke, &ehCFD)
+var sQBPG = f("filter", &iG1QZ, &mG1QZ, nil, kT, &eQBPG)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var svunP = s(&ivunP, &mvunP, &t4, kT, &evunP)
+var szfzD = f("message", &iLQh6, nil, nil, ks, &ezfzD)
+var sNQTa = s(&iNQTa, &mNQTa, nil, kT, &eNQTa)
+var sWl3V = f("key", &ixzWH, nil, nil, ks, &eWl3V)
+var sfgbV = f("value", &irQWS, nil, nil, ks, &efgbV)
+var sxzWH = s(&ixzWH, nil, nil, ks, &exzWH)
+var s48pr = s(&i48pr, &m48pr, nil, kL, &e48pr)
+var sMfZI = f("member", &ixzWH, nil, nil, ks, &eMfZI)
+var s4ga3 = s(&i4ga3, &m4ga3, nil, kL, &e4ga3)
+var sJsNj = f("member", &iNQTa, &mNQTa, nil, kT, &eJsNj)
+var srQWS = s(&irQWS, nil, nil, ks, &erQWS)
+var sCBBU = s(&iCBBU, &mCBBU, nil, kT, &eCBBU)
+var svDZs = f("timeRange", &iN6Y0, &mN6Y0, nil, kT, &evDZs)
+var s52gd = f("metrics", &i7bd4, &m7bd4, nil, kL, &e52gd)
+var shP9Y = f("granularity", &iqpO1, &mqpO1, nil, ke, &ehP9Y)
+var s8jTA = f("groupBy", &iLw2t, &mLw2t, nil, kL, &e8jTA)
+var seVKh = f("filter", &iG1QZ, &mG1QZ, nil, kT, &eeVKh)
+var sFM08 = s(&iFM08, &mFM08, nil, kT, &eFM08)
+var sPKjg = f("timeRange", &iN6Y0, &mN6Y0, nil, kT, &ePKjg)
+var shsQE = f("granularity", &iqpO1, &mqpO1, nil, ke, &ehsQE)
+var ssNND = f("filter", &iG1QZ, &mG1QZ, nil, kT, &esNND)
+var su5KO = s(&iu5KO, &mu5KO, nil, kT, &eu5KO)
+var s0sQR = f("scheduleExpression", &iLQh6, nil, nil, ks, &e0sQR)
+var sjHL3 = f("scheduleExpressionTimeZone", &iLQh6, nil, nil, ks, &ejHL3)
+var sFJHM = f("schedulePeriod", &ifeai, &mfeai, nil, kT, &eFJHM)
+var sWkeS = f("state", &iheC8, &mheC8, nil, ke, &eWkeS)
+var sXE4Q = s(&iXE4Q, &mXE4Q, nil, kT, &eXE4Q)
+var sFfN5 = f("arn", &ig4Vc, nil, nil, ks, &eFfN5)
+var sjkg7 = f("name", &icsDe, nil, nil, ks, &ejkg7)
+var sSO5H = f("dashboardArn", &iEbHK, nil, nil, ks, &eSO5H)
+var sqK5k = f("scheduledReportExecutionRoleArn", &iydOL, nil, nil, ks, &eqK5k)
+var spb2O = f("scheduleConfig", &iu5KO, &mu5KO, nil, kT, &epb2O)
+var s8oRG = f("description", &iaKgY, nil, nil, ks, &e8oRG)
+var sHYZb = f("widgetIds", &ipbfv, &mpbfv, nil, kL, &eHYZb)
+var spOfR = f("widgetDateRangeOverride", &iN6Y0, &mN6Y0, nil, kT, &epOfR)
+var slWmO = f("createdAt", &iqsew, nil, nil, kt, &elWmO)
+var sBdxE = f("updatedAt", &iqsew, nil, nil, kt, &eBdxE)
+var sHhYH = f("lastExecutionAt", &iqsew, nil, nil, kt, &eHhYH)
+var sAEiC = f("healthStatus", &iHff5, &mHff5, nil, kT, &eAEiC)
+var sg4Vc = s(&ig4Vc, nil, nil, ks, &eg4Vc)
+var s90nq = s(&i90nq, &m90nq, nil, kT, &e90nq)
+var s6Map = f("name", &icsDe, nil, nil, ks, &e6Map)
+var skStL = f("dashboardArn", &iEbHK, nil, nil, ks, &ekStL)
+var sjNiY = f("scheduledReportExecutionRoleArn", &iydOL, nil, nil, ks, &ejNiY)
+var sse0D = f("scheduleConfig", &iu5KO, &mu5KO, nil, kT, &ese0D)
+var sfmYa = f("description", &iaKgY, nil, nil, ks, &efmYa)
+var sYLD7 = f("widgetIds", &ipbfv, &mpbfv, nil, kL, &eYLD7)
+var sQftb = f("widgetDateRangeOverride", &iN6Y0, &mN6Y0, nil, kT, &eQftb)
+var scsDe = s(&icsDe, nil, nil, ks, &ecsDe)
+var sFOz2 = s(&iFOz2, &mFOz2, nil, kT, &eFOz2)
+var sWYYH = f("arn", &ig4Vc, nil, nil, ks, &eWYYH)
+var scyP7 = f("name", &icsDe, nil, nil, ks, &ecyP7)
+var smSbG = f("dashboardArn", &iEbHK, nil, nil, ks, &emSbG)
+var sslbq = f("scheduleExpression", &iLQh6, nil, nil, ks, &eslbq)
+var sflOL = f("state", &iheC8, &mheC8, nil, ke, &eflOL)
+var s99Rl = f("healthStatus", &iHff5, &mHff5, nil, kT, &e99Rl)
+var sgLHi = f("scheduleExpressionTimeZone", &iLQh6, nil, nil, ks, &egLHi)
+var sNnXY = f("widgetIds", &ipbfv, &mpbfv, nil, kL, &eNnXY)
+var sqbO5 = s(&iqbO5, &mqbO5, nil, kL, &eqbO5)
+var s5ujw = f("member", &iFOz2, &mFOz2, nil, kT, &e5ujw)
+var sfeai = s(&ifeai, &mfeai, nil, kT, &efeai)
+var s1H57 = f("startTime", &iqsew, nil, nil, kt, &e1H57)
+var sKs9O = f("endTime", &iqsew, nil, nil, kt, &eKs9O)
+var sheC8 = s(&iheC8, &mheC8, nil, ke, &eheC8)
+var sD6bS = f("ENABLED", &pUnit, nil, nil, kT, &eD6bS)
+var sRzaP = f("DISABLED", &pUnit, nil, nil, kT, &eRzaP)
+var s0a0b = s(&i0a0b, &m0a0b, &t5, kT, &e0a0b)
+var sqpX5 = f("message", &iLQh6, nil, nil, ks, &eqpX5)
+var sydOL = s(&iydOL, nil, nil, ks, &eydOL)
+var s6WvQ = s(&i6WvQ, &m6WvQ, nil, ke, &e6WvQ)
+var sCshe = f("DATA_SOURCE_ACCESS_DENIED", &pUnit, nil, nil, kT, &eCshe)
+var sTiBg = f("EXECUTION_ROLE_ASSUME_FAILED", &pUnit, nil, nil, kT, &eTiBg)
+var sUb9H = f("EXECUTION_ROLE_INSUFFICIENT_PERMISSIONS", &pUnit, nil, nil, kT, &eUb9H)
+var s1ZsY = f("DASHBOARD_NOT_FOUND", &pUnit, nil, nil, kT, &e1ZsY)
+var sMfRF = f("DASHBOARD_ACCESS_DENIED", &pUnit, nil, nil, kT, &eMfRF)
+var sjF9w = f("INTERNAL_FAILURE", &pUnit, nil, nil, kT, &ejF9w)
+var s5p72 = f("WIDGET_ID_NOT_FOUND", &pUnit, nil, nil, kT, &e5p72)
+var sO7BN = s(&iO7BN, &mO7BN, nil, kL, &eO7BN)
+var s5TVV = f("member", &i6WvQ, &m6WvQ, nil, ke, &e5TVV)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &pString, nil, nil, ks, &eC1Gl)
+var s9WX5 = s(&i9WX5, nil, nil, kT, &e9WX5)
+var soot1 = s(&ioot1, &moot1, nil, kT, &eoot1)
+var saTyz = f("key", &pString, nil, nil, ks, &eaTyz)
+var sUET3 = f("values", &i8AwC, &m8AwC, nil, kL, &eUET3)
+var sFwCB = f("matchOptions", &ivdOE, &mvdOE, nil, kL, &eFwCB)
+var sOkKV = s(&iOkKV, &mOkKV, &t6, kT, &eOkKV)
+var sJb8b = f("message", &iLQh6, nil, nil, ks, &eJb8b)
+var sOfYK = s(&iOfYK, &mOfYK, &t7, kT, &eOfYK)
+var sCVAt = f("message", &iLQh6, nil, nil, ks, &eCVAt)
+var sJtqi = s(&iJtqi, &mJtqi, nil, ke, &eJtqi)
+var sWLqi = f("LINE", &pUnit, nil, nil, kT, &eWLqi)
+var sAjwS = f("BAR", &pUnit, nil, nil, kT, &eAjwS)
+var sOtDH = f("STACK", &pUnit, nil, nil, kT, &eOtDH)
+var sZ4w0 = s(&iZ4w0, &mZ4w0, nil, kT, &eZ4w0)
+var sCs7N = f("id", &isYI9, nil, nil, ks, &eCs7N)
+var s6wMt = f("title", &iYYL6, nil, nil, ks, &e6wMt)
+var sr67V = f("description", &iaKgY, nil, nil, ks, &er67V)
+var sgg8D = f("width", &ildUs, nil, nil, ki, &egg8D)
+var sNG5G = f("height", &iCRpX, nil, nil, ki, &eNG5G)
+var sCzdD = f("horizontalOffset", &pInteger, nil, nil, ki, &eCzdD)
+var sW30H = f("configs", &iK746, &mK746, nil, kL, &eW30H)
+var sk47Y = s(&ik47Y, &mk47Y, nil, kT, &ek47Y)
+var sqno2 = f("queryParameters", &iSc2I, &mSc2I, nil, kU, &eqno2)
+var sy8OV = f("displayConfig", &iN1Z0, &mN1Z0, nil, kU, &ey8OV)
+var sK746 = s(&iK746, &mK746, nil, kL, &eK746)
+var scJBg = f("member", &ik47Y, &mk47Y, nil, kT, &ecJBg)
+var sCRpX = s(&iCRpX, nil, nil, ki, &eCRpX)
+var ssYI9 = s(&isYI9, nil, nil, ks, &esYI9)
+var spbfv = s(&ipbfv, &mpbfv, nil, kL, &epbfv)
+var sunww = f("member", &pString, nil, nil, ks, &eunww)
+var syGHP = s(&iyGHP, &myGHP, nil, kL, &eyGHP)
+var stEKv = f("member", &iZ4w0, &mZ4w0, nil, kT, &etEKv)
+var sYYL6 = s(&iYYL6, nil, nil, ks, &eYYL6)
+var sldUs = s(&ildUs, nil, nil, ki, &eldUs)
+var saYGQ = s(&iaYGQ, &maYGQ, nil, kT, &eaYGQ)
+var suXkG = f("name", &iaKsE, nil, nil, ks, &euXkG)
+var sD3VG = f("description", &iaKgY, nil, nil, ks, &eD3VG)
+var s5wBc = f("widgets", &iyGHP, &myGHP, nil, kL, &e5wBc)
+var sg4oO = f("resourceTags", &i4ga3, &m4ga3, nil, kL, &eg4oO)
+var sAT5h = s(&iAT5h, &mAT5h, nil, kT, &eAT5h)
+var sIkIq = f("arn", &iEbHK, nil, nil, ks, &eIkIq)
+var szvlL = s(&izvlL, &mzvlL, nil, kT, &ezvlL)
+var sq0ZU = f("scheduledReport", &i90nq, &m90nq, nil, kT, &eq0ZU)
+var sS3G9 = f("resourceTags", &i4ga3, &m4ga3, nil, kL, &eS3G9)
+var sQ3DB = f("clientToken", &iMQq9, nil, &t8, ks, &eQ3DB)
+var shQm2 = s(&ihQm2, &mhQm2, nil, kT, &ehQm2)
+var seu9J = f("arn", &ig4Vc, nil, nil, ks, &eeu9J)
+var sXoUg = s(&iXoUg, &mXoUg, nil, kT, &eXoUg)
+var skTkl = f("arn", &iEbHK, nil, nil, ks, &ekTkl)
+var sQ2lP = s(&iQ2lP, &mQ2lP, nil, kT, &eQ2lP)
+var slsNv = f("arn", &iEbHK, nil, nil, ks, &elsNv)
+var s6baY = s(&i6baY, &m6baY, nil, kT, &e6baY)
+var sTyhk = f("arn", &ig4Vc, nil, nil, ks, &eTyhk)
+var sIKRt = s(&iIKRt, &mIKRt, nil, kT, &eIKRt)
+var sJJfM = f("arn", &ig4Vc, nil, nil, ks, &eJJfM)
+var siKFs = s(&iiKFs, &miKFs, nil, kT, &eiKFs)
+var sEHZH = f("arn", &ig4Vc, nil, nil, ks, &eEHZH)
+var s4bDT = f("clientToken", &iMQq9, nil, &t8, ks, &e4bDT)
+var sHQDt = f("dryRun", &pBoolean, nil, nil, kz, &eHQDt)
+var svIuq = s(&ivIuq, &mvIuq, nil, kT, &evIuq)
+var sImZQ = f("healthStatus", &iHff5, &mHff5, nil, kT, &eImZQ)
+var sAszg = f("executionTriggered", &pBoolean, nil, nil, kz, &eAszg)
+var saH0L = s(&iaH0L, &maH0L, nil, kT, &eaH0L)
+var s79Wq = f("arn", &iEbHK, nil, nil, ks, &e79Wq)
+var svmNN = s(&ivmNN, &mvmNN, nil, kT, &evmNN)
+var sVnEt = f("arn", &iEbHK, nil, nil, ks, &eVnEt)
+var sJsvR = f("name", &iaKsE, nil, nil, ks, &eJsvR)
+var sJYYD = f("description", &iaKgY, nil, nil, ks, &eJYYD)
+var s6Eju = f("type", &ilq15, &mlq15, nil, ke, &e6Eju)
+var sKyNK = f("widgets", &iyGHP, &myGHP, nil, kL, &eKyNK)
+var sOtM4 = f("createdAt", &iqsew, nil, nil, kt, &eOtM4)
+var s0qSL = f("updatedAt", &iqsew, nil, nil, kt, &e0qSL)
+var sibBv = s(&iibBv, &mibBv, nil, kT, &eibBv)
+var sIDZi = f("resourceArn", &iEbHK, nil, nil, ks, &eIDZi)
+var sPhhM = s(&iPhhM, &mPhhM, nil, kT, &ePhhM)
+var ss2Pq = f("resourceArn", &iEbHK, nil, nil, ks, &es2Pq)
+var swWJc = f("policyDocument", &iLQh6, nil, nil, ks, &ewWJc)
+var s4tCY = s(&i4tCY, &m4tCY, nil, kT, &e4tCY)
+var sWB0t = f("arn", &ig4Vc, nil, nil, ks, &eWB0t)
+var sLBba = s(&iLBba, &mLBba, nil, kT, &eLBba)
+var sJt8h = f("scheduledReport", &iXE4Q, &mXE4Q, nil, kT, &eJt8h)
+var sOizm = s(&iOizm, &mOizm, nil, kT, &eOizm)
+var svxDR = f("maxResults", &iXYwW, nil, nil, ki, &evxDR)
+var s3nqI = f("nextToken", &iMsow, nil, nil, ks, &e3nqI)
+var stE2c = s(&itE2c, &mtE2c, nil, kT, &etE2c)
+var sHjSu = f("dashboards", &i0pxX, &m0pxX, nil, kL, &eHjSu)
+var sDylb = f("nextToken", &iMsow, nil, nil, ks, &eDylb)
+var s1EHg = s(&i1EHg, &m1EHg, nil, kT, &e1EHg)
+var sEBNd = f("nextToken", &iMsow, nil, nil, ks, &eEBNd)
+var sI4UD = f("maxResults", &iXYwW, nil, nil, ki, &eI4UD)
+var sG9V3 = s(&iG9V3, &mG9V3, nil, kT, &eG9V3)
+var sDOok = f("scheduledReports", &iqbO5, &mqbO5, nil, kL, &eDOok)
+var sJgga = f("nextToken", &iMsow, nil, nil, ks, &eJgga)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var sr9js = f("resourceArn", &iL3Ec, nil, nil, ks, &er9js)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var s6hp1 = f("resourceTags", &i4ga3, &m4ga3, nil, kL, &e6hp1)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var syYnI = f("resourceArn", &iL3Ec, nil, nil, ks, &eyYnI)
+var s7w11 = f("resourceTags", &i4ga3, &m4ga3, nil, kL, &e7w11)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var s0qZ7 = f("resourceArn", &iL3Ec, nil, nil, ks, &e0qZ7)
+var sKM15 = f("resourceTagKeys", &i48pr, &m48pr, nil, kL, &eKM15)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sJwdr = s(&iJwdr, &mJwdr, nil, kT, &eJwdr)
+var sFeio = f("arn", &iEbHK, nil, nil, ks, &eFeio)
+var sehFr = f("name", &iaKsE, nil, nil, ks, &eehFr)
+var sAlyE = f("description", &iaKgY, nil, nil, ks, &eAlyE)
+var s7fpw = f("widgets", &iyGHP, &myGHP, nil, kL, &e7fpw)
+var sC6th = s(&iC6th, &mC6th, nil, kT, &eC6th)
+var sHQPG = f("arn", &iEbHK, nil, nil, ks, &eHQPG)
+var syhi0 = s(&iyhi0, &myhi0, nil, kT, &eyhi0)
+var sBUxh = f("arn", &ig4Vc, nil, nil, ks, &eBUxh)
+var sjmM2 = f("name", &icsDe, nil, nil, ks, &ejmM2)
+var szgfW = f("description", &iaKgY, nil, nil, ks, &ezgfW)
+var sstTK = f("dashboardArn", &iEbHK, nil, nil, ks, &estTK)
+var sRkNL = f("scheduledReportExecutionRoleArn", &iydOL, nil, nil, ks, &eRkNL)
+var sciCE = f("scheduleConfig", &iu5KO, &mu5KO, nil, kT, &eciCE)
+var s7icL = f("widgetIds", &ipbfv, &mpbfv, nil, kL, &e7icL)
+var sZ7ml = f("widgetDateRangeOverride", &iN6Y0, &mN6Y0, nil, kT, &eZ7ml)
+var s46Nw = f("clearWidgetIds", &pBoolean, nil, nil, kz, &e46Nw)
+var sq31e = f("clearWidgetDateRangeOverride", &pBoolean, nil, nil, kz, &eq31e)
+var soZOQ = s(&ioZOQ, &moZOQ, nil, kT, &eoZOQ)
+var s5c20 = f("arn", &ig4Vc, nil, nil, ks, &e5c20)
+
+// Members of recursive shapes would make the variables' initializers refer to
+// each other in a cycle, which Go rejects, so they are completed here.
+func init() {
+	sE2kc = f("not", &iG1QZ, &mG1QZ, nil, kT, &eE2kc)
+	sPClt = f("member", &iG1QZ, &mG1QZ, nil, kT, &ePClt)
+}
+
+var CreateDashboard = &s6Auh
+
+var CreateScheduledReport = &sc2is
+
+var DeleteDashboard = &sqBH1
+
+var DeleteScheduledReport = &sqAQk
+
+var ExecuteScheduledReport = &styZK
+
+var GetDashboard = &sVX27
+
+var GetResourcePolicy = &sbnaL
+
+var GetScheduledReport = &sLfZx
+
+var ListDashboards = &sfz6Z
+
+var ListScheduledReports = &s88NO
+
+var ListTagsForResource = &sM9Sf
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateDashboard = &s3WbB
+
+var UpdateScheduledReport = &sgfgn
+
+var _AWSBCMDashboardsService = &sQ59v
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _ClientToken = &sMQq9
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+
+var CostAndUsageQuery = &stdYz
+var CostAndUsageQuery_metrics = &sjVab
+var CostAndUsageQuery_timeRange = &sgBuF
+var CostAndUsageQuery_granularity = &sl3Oo
+var CostAndUsageQuery_groupBy = &sA48b
+var CostAndUsageQuery_filter = &s5MZM
+
+var CostCategoryValues = &swCWJ
+var CostCategoryValues_key = &snZ96
+var CostCategoryValues_values = &sFoiK
+var CostCategoryValues_matchOptions = &sAPDh
+
+var _DashboardArn = &sEbHK
+
+var _DashboardName = &saKsE
+
+var DashboardReference = &snTwe
+var DashboardReference_arn = &sCinJ
+var DashboardReference_name = &sIQvN
+var DashboardReference_description = &s4kJS
+var DashboardReference_type = &spvgk
+var DashboardReference_createdAt = &sL3EU
+var DashboardReference_updatedAt = &s7zBo
+
+var _DashboardReferenceList = &s0pxX
+var _DashboardReferenceList_member = &sVZtn
+
+var DashboardType = &slq15
+var DashboardType_CUSTOM = &st60n
+
+var DateTimeRange = &sN6Y0
+var DateTimeRange_startTime = &soVY7
+var DateTimeRange_endTime = &suuT6
+
+var DateTimeType = &sT2j3
+var DateTimeType_ABSOLUTE = &sS0EP
+var DateTimeType_RELATIVE = &s3FmG
+
+var DateTimeValue = &sY0UL
+var DateTimeValue_type = &skK5z
+var DateTimeValue_value = &sBVdz
+
+var _Description = &saKgY
+
+var Dimension = &sDAGq
+var Dimension_AZ = &stby6
+var Dimension_INSTANCE_TYPE = &sQKbs
+var Dimension_LINKED_ACCOUNT = &s37TU
+var Dimension_OPERATION = &sauOX
+var Dimension_PURCHASE_TYPE = &s4Vpx
+var Dimension_REGION = &sx5mv
+var Dimension_SERVICE = &sWfQv
+var Dimension_USAGE_TYPE = &sY6Gu
+var Dimension_USAGE_TYPE_GROUP = &sn9Rl
+var Dimension_RECORD_TYPE = &sSVeV
+var Dimension_RESOURCE_ID = &sF5z6
+var Dimension_SUBSCRIPTION_ID = &saMIz
+var Dimension_TAG_KEY = &snRON
+var Dimension_OPERATING_SYSTEM = &sp6PD
+var Dimension_TENANCY = &sQcKF
+var Dimension_BILLING_ENTITY = &szKMJ
+var Dimension_RESERVATION_ID = &sHPel
+var Dimension_COST_CATEGORY_NAME = &sgq2C
+var Dimension_DATABASE_ENGINE = &sL2mc
+var Dimension_LEGAL_ENTITY_NAME = &sxAjl
+var Dimension_SAVINGS_PLANS_TYPE = &sf2bh
+var Dimension_INSTANCE_TYPE_FAMILY = &sZ5nu
+var Dimension_CACHE_ENGINE = &shPKd
+var Dimension_DEPLOYMENT_OPTION = &ssJ3d
+var Dimension_SCOPE = &sCKDm
+var Dimension_PLATFORM = &sVzzA
+
+var DimensionValues = &swZfm
+var DimensionValues_key = &stwPe
+var DimensionValues_values = &swAbm
+var DimensionValues_matchOptions = &sbpZY
+
+var DisplayConfig = &sN1Z0
+var DisplayConfig_graph = &sRkEY
+var DisplayConfig_table = &sQXch
+
+var Expression = &sG1QZ
+var Expression_or = &sP6sP
+var Expression_and = &scCPS
+var Expression_not = &sE2kc
+var Expression_dimensions = &skA7p
+var Expression_tags = &sNwGA
+var Expression_costCategories = &slIBC
+
+var _Expressions = &sjoxt
+var _Expressions_member = &sPClt
+
+var _GenericString = &sLQh6
+
+var _GenericTimeStamp = &sqsew
+
+var Granularity = &sqpO1
+var Granularity_HOURLY = &swcKr
+var Granularity_DAILY = &sMgmw
+var Granularity_MONTHLY = &syghQ
+
+var GraphDisplayConfig = &shDrz
+var GraphDisplayConfig_visualType = &spV7e
+
+var _GraphDisplayConfigMap = &sdDUX
+var _GraphDisplayConfigMap_key = &sUkX4
+var _GraphDisplayConfigMap_value = &skLfG
+
+var GroupDefinition = &sb71F
+var GroupDefinition_key = &sJKGa
+var GroupDefinition_type = &sGUiy
+
+var _GroupDefinitions = &sLw2t
+var _GroupDefinitions_member = &sH9Wq
+
+var GroupDefinitionType = &souwe
+var GroupDefinitionType_DIMENSION = &sqM9l
+var GroupDefinitionType_TAG = &sltlt
+var GroupDefinitionType_COST_CATEGORY = &sHVyy
+
+var HealthStatus = &sHff5
+var HealthStatus_statusCode = &s2cMu
+var HealthStatus_lastRefreshedAt = &sUtvC
+var HealthStatus_statusReasons = &schgB
+
+var HealthStatusCode = &sgSIS
+var HealthStatusCode_HEALTHY = &sVOJx
+var HealthStatusCode_UNHEALTHY = &sz68w
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var MatchOption = &siPEs
+var MatchOption_EQUALS = &snk9B
+var MatchOption_ABSENT = &sgzs8
+var MatchOption_STARTS_WITH = &s302z
+var MatchOption_ENDS_WITH = &sFwVH
+var MatchOption_CONTAINS = &stvCT
+var MatchOption_GREATER_THAN_OR_EQUAL = &sO1t0
+var MatchOption_CASE_SENSITIVE = &sdW6p
+var MatchOption_CASE_INSENSITIVE = &smiEY
+
+var _MatchOptions = &svdOE
+var _MatchOptions_member = &s5J43
+
+var _MaxResults = &sXYwW
+
+var MetricName = &srBCY
+var MetricName_AmortizedCost = &szLvR
+var MetricName_BlendedCost = &slDi3
+var MetricName_NetAmortizedCost = &sZqZi
+var MetricName_NetUnblendedCost = &sd7Wf
+var MetricName_NormalizedUsageAmount = &sarOG
+var MetricName_UnblendedCost = &svNTT
+var MetricName_UsageQuantity = &sDyzK
+var MetricName_SpendCoveredBySavingsPlans = &sgzcL
+var MetricName_Hour = &sDJq7
+var MetricName_Unit = &s5bXz
+var MetricName_Cost = &sxpEf
+
+var _MetricNames = &s7bd4
+var _MetricNames_member = &sPSNL
+
+var _NextPageToken = &sMsow
+
+var QueryParameters = &sSc2I
+var QueryParameters_costAndUsage = &sY3SE
+var QueryParameters_savingsPlansCoverage = &smGzC
+var QueryParameters_savingsPlansUtilization = &sWOMH
+var QueryParameters_reservationCoverage = &sEg3c
+var QueryParameters_reservationUtilization = &sg5DW
+
+var ReservationCoverageQuery = &sdfR3
+var ReservationCoverageQuery_timeRange = &saOoD
+var ReservationCoverageQuery_groupBy = &skUTC
+var ReservationCoverageQuery_granularity = &sIoLE
+var ReservationCoverageQuery_filter = &sVphA
+var ReservationCoverageQuery_metrics = &sRavb
+
+var ReservationUtilizationQuery = &sCy9W
+var ReservationUtilizationQuery_timeRange = &sbB9C
+var ReservationUtilizationQuery_groupBy = &s0O50
+var ReservationUtilizationQuery_granularity = &shCFD
+var ReservationUtilizationQuery_filter = &sQBPG
+
+var _ResourceArn = &sL3Ec
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var ResourceTag = &sNQTa
+var ResourceTag_key = &sWl3V
+var ResourceTag_value = &sfgbV
+
+var _ResourceTagKey = &sxzWH
+
+var _ResourceTagKeyList = &s48pr
+var _ResourceTagKeyList_member = &sMfZI
+
+var _ResourceTagList = &s4ga3
+var _ResourceTagList_member = &sJsNj
+
+var _ResourceTagValue = &srQWS
+
+var SavingsPlansCoverageQuery = &sCBBU
+var SavingsPlansCoverageQuery_timeRange = &svDZs
+var SavingsPlansCoverageQuery_metrics = &s52gd
+var SavingsPlansCoverageQuery_granularity = &shP9Y
+var SavingsPlansCoverageQuery_groupBy = &s8jTA
+var SavingsPlansCoverageQuery_filter = &seVKh
+
+var SavingsPlansUtilizationQuery = &sFM08
+var SavingsPlansUtilizationQuery_timeRange = &sPKjg
+var SavingsPlansUtilizationQuery_granularity = &shsQE
+var SavingsPlansUtilizationQuery_filter = &ssNND
+
+var ScheduleConfig = &su5KO
+var ScheduleConfig_scheduleExpression = &s0sQR
+var ScheduleConfig_scheduleExpressionTimeZone = &sjHL3
+var ScheduleConfig_schedulePeriod = &sFJHM
+var ScheduleConfig_state = &sWkeS
+
+var ScheduledReport = &sXE4Q
+var ScheduledReport_arn = &sFfN5
+var ScheduledReport_name = &sjkg7
+var ScheduledReport_dashboardArn = &sSO5H
+var ScheduledReport_scheduledReportExecutionRoleArn = &sqK5k
+var ScheduledReport_scheduleConfig = &spb2O
+var ScheduledReport_description = &s8oRG
+var ScheduledReport_widgetIds = &sHYZb
+var ScheduledReport_widgetDateRangeOverride = &spOfR
+var ScheduledReport_createdAt = &slWmO
+var ScheduledReport_updatedAt = &sBdxE
+var ScheduledReport_lastExecutionAt = &sHhYH
+var ScheduledReport_healthStatus = &sAEiC
+
+var _ScheduledReportArn = &sg4Vc
+
+var ScheduledReportInput = &s90nq
+var ScheduledReportInput_name = &s6Map
+var ScheduledReportInput_dashboardArn = &skStL
+var ScheduledReportInput_scheduledReportExecutionRoleArn = &sjNiY
+var ScheduledReportInput_scheduleConfig = &sse0D
+var ScheduledReportInput_description = &sfmYa
+var ScheduledReportInput_widgetIds = &sYLD7
+var ScheduledReportInput_widgetDateRangeOverride = &sQftb
+
+var _ScheduledReportName = &scsDe
+
+var ScheduledReportSummary = &sFOz2
+var ScheduledReportSummary_arn = &sWYYH
+var ScheduledReportSummary_name = &scyP7
+var ScheduledReportSummary_dashboardArn = &smSbG
+var ScheduledReportSummary_scheduleExpression = &sslbq
+var ScheduledReportSummary_state = &sflOL
+var ScheduledReportSummary_healthStatus = &s99Rl
+var ScheduledReportSummary_scheduleExpressionTimeZone = &sgLHi
+var ScheduledReportSummary_widgetIds = &sNnXY
+
+var _ScheduledReportSummaryList = &sqbO5
+var _ScheduledReportSummaryList_member = &s5ujw
+
+var SchedulePeriod = &sfeai
+var SchedulePeriod_startTime = &s1H57
+var SchedulePeriod_endTime = &sKs9O
+
+var ScheduleState = &sheC8
+var ScheduleState_ENABLED = &sD6bS
+var ScheduleState_DISABLED = &sRzaP
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var _ServiceRoleArn = &sydOL
+
+var StatusReason = &s6WvQ
+var StatusReason_DATA_SOURCE_ACCESS_DENIED = &sCshe
+var StatusReason_EXECUTION_ROLE_ASSUME_FAILED = &sTiBg
+var StatusReason_EXECUTION_ROLE_INSUFFICIENT_PERMISSIONS = &sUb9H
+var StatusReason_DASHBOARD_NOT_FOUND = &s1ZsY
+var StatusReason_DASHBOARD_ACCESS_DENIED = &sMfRF
+var StatusReason_INTERNAL_FAILURE = &sjF9w
+var StatusReason_WIDGET_ID_NOT_FOUND = &s5p72
+
+var _StatusReasonList = &sO7BN
+var _StatusReasonList_member = &s5TVV
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var TableDisplayConfigStruct = &s9WX5
+
+var TagValues = &soot1
+var TagValues_key = &saTyz
+var TagValues_values = &sUET3
+var TagValues_matchOptions = &sFwCB
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var VisualType = &sJtqi
+var VisualType_LINE = &sWLqi
+var VisualType_BAR = &sAjwS
+var VisualType_STACK = &sOtDH
+
+var Widget = &sZ4w0
+var Widget_id = &sCs7N
+var Widget_title = &s6wMt
+var Widget_description = &sr67V
+var Widget_width = &sgg8D
+var Widget_height = &sNG5G
+var Widget_horizontalOffset = &sCzdD
+var Widget_configs = &sW30H
+
+var WidgetConfig = &sk47Y
+var WidgetConfig_queryParameters = &sqno2
+var WidgetConfig_displayConfig = &sy8OV
+
+var _WidgetConfigList = &sK746
+var _WidgetConfigList_member = &scJBg
+
+var _WidgetHeight = &sCRpX
+
+var _WidgetId = &ssYI9
+
+var _WidgetIdList = &spbfv
+var _WidgetIdList_member = &sunww
+
+var _WidgetList = &syGHP
+var _WidgetList_member = &stEKv
+
+var _WidgetTitle = &sYYL6
+
+var _WidgetWidth = &sldUs
+
+var CreateDashboardRequest = &saYGQ
+var CreateDashboardRequest_name = &suXkG
+var CreateDashboardRequest_description = &sD3VG
+var CreateDashboardRequest_widgets = &s5wBc
+var CreateDashboardRequest_resourceTags = &sg4oO
+
+var CreateDashboardResponse = &sAT5h
+var CreateDashboardResponse_arn = &sIkIq
+
+var CreateScheduledReportRequest = &szvlL
+var CreateScheduledReportRequest_scheduledReport = &sq0ZU
+var CreateScheduledReportRequest_resourceTags = &sS3G9
+var CreateScheduledReportRequest_clientToken = &sQ3DB
+
+var CreateScheduledReportResponse = &shQm2
+var CreateScheduledReportResponse_arn = &seu9J
+
+var DeleteDashboardRequest = &sXoUg
+var DeleteDashboardRequest_arn = &skTkl
+
+var DeleteDashboardResponse = &sQ2lP
+var DeleteDashboardResponse_arn = &slsNv
+
+var DeleteScheduledReportRequest = &s6baY
+var DeleteScheduledReportRequest_arn = &sTyhk
+
+var DeleteScheduledReportResponse = &sIKRt
+var DeleteScheduledReportResponse_arn = &sJJfM
+
+var ExecuteScheduledReportRequest = &siKFs
+var ExecuteScheduledReportRequest_arn = &sEHZH
+var ExecuteScheduledReportRequest_clientToken = &s4bDT
+var ExecuteScheduledReportRequest_dryRun = &sHQDt
+
+var ExecuteScheduledReportResponse = &svIuq
+var ExecuteScheduledReportResponse_healthStatus = &sImZQ
+var ExecuteScheduledReportResponse_executionTriggered = &sAszg
+
+var GetDashboardRequest = &saH0L
+var GetDashboardRequest_arn = &s79Wq
+
+var GetDashboardResponse = &svmNN
+var GetDashboardResponse_arn = &sVnEt
+var GetDashboardResponse_name = &sJsvR
+var GetDashboardResponse_description = &sJYYD
+var GetDashboardResponse_type = &s6Eju
+var GetDashboardResponse_widgets = &sKyNK
+var GetDashboardResponse_createdAt = &sOtM4
+var GetDashboardResponse_updatedAt = &s0qSL
+
+var GetResourcePolicyRequest = &sibBv
+var GetResourcePolicyRequest_resourceArn = &sIDZi
+
+var GetResourcePolicyResponse = &sPhhM
+var GetResourcePolicyResponse_resourceArn = &ss2Pq
+var GetResourcePolicyResponse_policyDocument = &swWJc
+
+var GetScheduledReportRequest = &s4tCY
+var GetScheduledReportRequest_arn = &sWB0t
+
+var GetScheduledReportResponse = &sLBba
+var GetScheduledReportResponse_scheduledReport = &sJt8h
+
+var ListDashboardsRequest = &sOizm
+var ListDashboardsRequest_maxResults = &svxDR
+var ListDashboardsRequest_nextToken = &s3nqI
+
+var ListDashboardsResponse = &stE2c
+var ListDashboardsResponse_dashboards = &sHjSu
+var ListDashboardsResponse_nextToken = &sDylb
+
+var ListScheduledReportsRequest = &s1EHg
+var ListScheduledReportsRequest_nextToken = &sEBNd
+var ListScheduledReportsRequest_maxResults = &sI4UD
+
+var ListScheduledReportsResponse = &sG9V3
+var ListScheduledReportsResponse_scheduledReports = &sDOok
+var ListScheduledReportsResponse_nextToken = &sJgga
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_resourceArn = &sr9js
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_resourceTags = &s6hp1
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_resourceArn = &syYnI
+var TagResourceRequest_resourceTags = &s7w11
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_resourceArn = &s0qZ7
+var UntagResourceRequest_resourceTagKeys = &sKM15
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateDashboardRequest = &sJwdr
+var UpdateDashboardRequest_arn = &sFeio
+var UpdateDashboardRequest_name = &sehFr
+var UpdateDashboardRequest_description = &sAlyE
+var UpdateDashboardRequest_widgets = &s7fpw
+
+var UpdateDashboardResponse = &sC6th
+var UpdateDashboardResponse_arn = &sHQPG
+
+var UpdateScheduledReportRequest = &syhi0
+var UpdateScheduledReportRequest_arn = &sBUxh
+var UpdateScheduledReportRequest_name = &sjmM2
+var UpdateScheduledReportRequest_description = &szgfW
+var UpdateScheduledReportRequest_dashboardArn = &sstTK
+var UpdateScheduledReportRequest_scheduledReportExecutionRoleArn = &sRkNL
+var UpdateScheduledReportRequest_scheduleConfig = &sciCE
+var UpdateScheduledReportRequest_widgetIds = &s7icL
+var UpdateScheduledReportRequest_widgetDateRangeOverride = &sZ7ml
+var UpdateScheduledReportRequest_clearWidgetIds = &s46Nw
+var UpdateScheduledReportRequest_clearWidgetDateRangeOverride = &sq31e
+
+var UpdateScheduledReportResponse = &soZOQ
+var UpdateScheduledReportResponse_arn = &s5c20
+
+var AWSBCMDashboardsService = &smithy.ServiceSchema{Schema: &sQ59v, Version: "2025-08-18"}

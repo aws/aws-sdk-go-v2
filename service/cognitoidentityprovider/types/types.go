@@ -32,7 +32,9 @@ func (v *AccountRecoverySettingType) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AccountRecoverySettingType) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeRecoveryMechanismsType(s, schemas.AccountRecoverySettingType_RecoveryMechanisms, v.RecoveryMechanisms)
+	if v.RecoveryMechanisms != nil {
+		serializeRecoveryMechanismsType(s, schemas.AccountRecoverySettingType_RecoveryMechanisms, v.RecoveryMechanisms)
+	}
 }
 func (v *AccountRecoverySettingType) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AccountRecoverySettingType, func(s *smithy.Schema) error {
@@ -209,6 +211,45 @@ func (v *AccountTakeoverRiskConfigurationType) Deserialize(d smithy.ShapeDeseria
 		case schemas.AccountTakeoverRiskConfigurationType_NotifyConfiguration:
 			v.NotifyConfiguration = &NotifyConfigurationType{}
 			return v.NotifyConfiguration.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The configuration for a single authentication context class reference (ACR)
+// level in a user pool. Each entry in an AcrConfiguration map associates a level (
+// Level1 through Level4 ) with this configuration, which provides the custom name
+// that Amazon Cognito reports for that level in the acr token claim.
+type AcrLevelConfigType struct {
+
+	// The custom name for this authentication context class reference (ACR) level.
+	// This value is the URI that Amazon Cognito reports in the acr token claim when a
+	// user meets this level. The name must be unique across all levels in the user
+	// pool, including default names.
+	//
+	// This member is required.
+	AcrValue *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AcrLevelConfigType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AcrLevelConfigType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AcrLevelConfigType) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AcrValue != nil {
+		s.WriteString(schemas.AcrLevelConfigType_AcrValue, *v.AcrValue)
+	}
+}
+func (v *AcrLevelConfigType) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AcrLevelConfigType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AcrLevelConfigType_AcrValue:
+			v.AcrValue = new(string)
+			return d.ReadString(schemas.AcrLevelConfigType_AcrValue, v.AcrValue)
 		}
 		return nil
 	})
@@ -710,7 +751,9 @@ func (v *AuthEventType) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AuthEventType) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeChallengeResponseListType(s, schemas.AuthEventType_ChallengeResponses, v.ChallengeResponses)
+	if v.ChallengeResponses != nil {
+		serializeChallengeResponseListType(s, schemas.AuthEventType_ChallengeResponses, v.ChallengeResponses)
+	}
 	if v.CreationDate != nil {
 		s.WriteTime(schemas.AuthEventType_CreationDate, *v.CreationDate)
 	}
@@ -934,6 +977,189 @@ func (v *ChallengeResponseType) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// A summary of a Client ID Metadata Document (CIMD) policy, returned by .
+type CIMDPolicySummaryType struct {
+
+	// The ID of the CIMD policy.
+	//
+	// This member is required.
+	CIMDPolicyId *string
+
+	// The friendly name of the CIMD policy.
+	//
+	// This member is required.
+	PolicyName *string
+
+	// The length of time, in seconds, that Amazon Cognito caches a client metadata
+	// document that it retrieved from a URL that matches the policy.
+	CacheDuration *int32
+
+	// The ID of the app client that the CIMD policy is associated with. Amazon
+	// Cognito omits this value when the app client no longer exists.
+	ClientId *string
+
+	// The date and time when the CIMD policy was created.
+	CreationDate *time.Time
+
+	// The date and time when the CIMD policy was last modified.
+	LastModifiedDate *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *CIMDPolicySummaryType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CIMDPolicySummaryType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CIMDPolicySummaryType) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CIMDPolicyId != nil {
+		s.WriteString(schemas.CIMDPolicySummaryType_CIMDPolicyId, *v.CIMDPolicyId)
+	}
+	if v.CacheDuration != nil {
+		s.WriteInt32(schemas.CIMDPolicySummaryType_CacheDuration, *v.CacheDuration)
+	}
+	if v.ClientId != nil {
+		s.WriteString(schemas.CIMDPolicySummaryType_ClientId, *v.ClientId)
+	}
+	if v.CreationDate != nil {
+		s.WriteTime(schemas.CIMDPolicySummaryType_CreationDate, *v.CreationDate)
+	}
+	if v.LastModifiedDate != nil {
+		s.WriteTime(schemas.CIMDPolicySummaryType_LastModifiedDate, *v.LastModifiedDate)
+	}
+	if v.PolicyName != nil {
+		s.WriteString(schemas.CIMDPolicySummaryType_PolicyName, *v.PolicyName)
+	}
+}
+func (v *CIMDPolicySummaryType) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CIMDPolicySummaryType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CIMDPolicySummaryType_CIMDPolicyId:
+			v.CIMDPolicyId = new(string)
+			return d.ReadString(schemas.CIMDPolicySummaryType_CIMDPolicyId, v.CIMDPolicyId)
+		case schemas.CIMDPolicySummaryType_CacheDuration:
+			v.CacheDuration = new(int32)
+			return d.ReadInt32(schemas.CIMDPolicySummaryType_CacheDuration, v.CacheDuration)
+		case schemas.CIMDPolicySummaryType_ClientId:
+			v.ClientId = new(string)
+			return d.ReadString(schemas.CIMDPolicySummaryType_ClientId, v.ClientId)
+		case schemas.CIMDPolicySummaryType_CreationDate:
+			v.CreationDate = new(time.Time)
+			return d.ReadTime(schemas.CIMDPolicySummaryType_CreationDate, v.CreationDate)
+		case schemas.CIMDPolicySummaryType_LastModifiedDate:
+			v.LastModifiedDate = new(time.Time)
+			return d.ReadTime(schemas.CIMDPolicySummaryType_LastModifiedDate, v.LastModifiedDate)
+		case schemas.CIMDPolicySummaryType_PolicyName:
+			v.PolicyName = new(string)
+			return d.ReadString(schemas.CIMDPolicySummaryType_PolicyName, v.PolicyName)
+		}
+		return nil
+	})
+}
+
+// The configuration of a Client ID Metadata Document (CIMD) policy.
+type CIMDPolicyType struct {
+
+	// The ID of the CIMD policy.
+	//
+	// This member is required.
+	CIMDPolicyId *string
+
+	// The friendly name of the CIMD policy.
+	//
+	// This member is required.
+	PolicyName *string
+
+	// The ID of the user pool that contains the CIMD policy.
+	//
+	// This member is required.
+	UserPoolId *string
+
+	// The length of time, in seconds, that Amazon Cognito caches a client metadata
+	// document that it retrieved from a URL that matches the policy.
+	CacheDuration *int32
+
+	// The ID of the app client that the CIMD policy is associated with. Amazon
+	// Cognito omits this value when the app client no longer exists.
+	ClientId *string
+
+	// The date and time when the CIMD policy was created.
+	CreationDate *time.Time
+
+	// The date and time when the CIMD policy was last modified.
+	LastModifiedDate *time.Time
+
+	// The HTTPS URL patterns that a client ID metadata document URL must match.
+	URLPatterns []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *CIMDPolicyType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CIMDPolicyType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CIMDPolicyType) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CIMDPolicyId != nil {
+		s.WriteString(schemas.CIMDPolicyType_CIMDPolicyId, *v.CIMDPolicyId)
+	}
+	if v.CacheDuration != nil {
+		s.WriteInt32(schemas.CIMDPolicyType_CacheDuration, *v.CacheDuration)
+	}
+	if v.ClientId != nil {
+		s.WriteString(schemas.CIMDPolicyType_ClientId, *v.ClientId)
+	}
+	if v.CreationDate != nil {
+		s.WriteTime(schemas.CIMDPolicyType_CreationDate, *v.CreationDate)
+	}
+	if v.LastModifiedDate != nil {
+		s.WriteTime(schemas.CIMDPolicyType_LastModifiedDate, *v.LastModifiedDate)
+	}
+	if v.PolicyName != nil {
+		s.WriteString(schemas.CIMDPolicyType_PolicyName, *v.PolicyName)
+	}
+	if v.URLPatterns != nil {
+		serializeURLPatternListType(s, schemas.CIMDPolicyType_URLPatterns, v.URLPatterns)
+	}
+	if v.UserPoolId != nil {
+		s.WriteString(schemas.CIMDPolicyType_UserPoolId, *v.UserPoolId)
+	}
+}
+func (v *CIMDPolicyType) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CIMDPolicyType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CIMDPolicyType_CIMDPolicyId:
+			v.CIMDPolicyId = new(string)
+			return d.ReadString(schemas.CIMDPolicyType_CIMDPolicyId, v.CIMDPolicyId)
+		case schemas.CIMDPolicyType_CacheDuration:
+			v.CacheDuration = new(int32)
+			return d.ReadInt32(schemas.CIMDPolicyType_CacheDuration, v.CacheDuration)
+		case schemas.CIMDPolicyType_ClientId:
+			v.ClientId = new(string)
+			return d.ReadString(schemas.CIMDPolicyType_ClientId, v.ClientId)
+		case schemas.CIMDPolicyType_CreationDate:
+			v.CreationDate = new(time.Time)
+			return d.ReadTime(schemas.CIMDPolicyType_CreationDate, v.CreationDate)
+		case schemas.CIMDPolicyType_LastModifiedDate:
+			v.LastModifiedDate = new(time.Time)
+			return d.ReadTime(schemas.CIMDPolicyType_LastModifiedDate, v.LastModifiedDate)
+		case schemas.CIMDPolicyType_PolicyName:
+			v.PolicyName = new(string)
+			return d.ReadString(schemas.CIMDPolicyType_PolicyName, v.PolicyName)
+		case schemas.CIMDPolicyType_URLPatterns:
+			return deserializeURLPatternListType(d, schemas.CIMDPolicyType_URLPatterns, &v.URLPatterns)
+		case schemas.CIMDPolicyType_UserPoolId:
+			v.UserPoolId = new(string)
+			return d.ReadString(schemas.CIMDPolicyType_UserPoolId, v.UserPoolId)
+		}
+		return nil
+	})
+}
+
 // The access token and its metadata from a machine-to-machine (M2M) client
 // credentials grant.
 type ClientAuthenticationResultType struct {
@@ -979,6 +1205,59 @@ func (v *ClientAuthenticationResultType) Deserialize(d smithy.ShapeDeserializer)
 		case schemas.ClientAuthenticationResultType_TokenType:
 			v.TokenType = new(string)
 			return d.ReadString(schemas.ClientAuthenticationResultType_TokenType, v.TokenType)
+		}
+		return nil
+	})
+}
+
+// A client metadata document URL that Amazon Cognito has received for a Client ID
+// Metadata Document (CIMD) policy, with its cache state.
+type ClientMetadataURLType struct {
+
+	// The client metadata document URL.
+	//
+	// This member is required.
+	URL *string
+
+	// The date and time when Amazon Cognito cached the client metadata document from
+	// this URL.
+	CachedDate *time.Time
+
+	// The date and time when the cached client metadata document expires.
+	ExpirationDate *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *ClientMetadataURLType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ClientMetadataURLType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ClientMetadataURLType) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CachedDate != nil {
+		s.WriteTime(schemas.ClientMetadataURLType_CachedDate, *v.CachedDate)
+	}
+	if v.ExpirationDate != nil {
+		s.WriteTime(schemas.ClientMetadataURLType_ExpirationDate, *v.ExpirationDate)
+	}
+	if v.URL != nil {
+		s.WriteString(schemas.ClientMetadataURLType_URL, *v.URL)
+	}
+}
+func (v *ClientMetadataURLType) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ClientMetadataURLType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ClientMetadataURLType_CachedDate:
+			v.CachedDate = new(time.Time)
+			return d.ReadTime(schemas.ClientMetadataURLType_CachedDate, v.CachedDate)
+		case schemas.ClientMetadataURLType_ExpirationDate:
+			v.ExpirationDate = new(time.Time)
+			return d.ReadTime(schemas.ClientMetadataURLType_ExpirationDate, v.ExpirationDate)
+		case schemas.ClientMetadataURLType_URL:
+			v.URL = new(string)
+			return d.ReadString(schemas.ClientMetadataURLType_URL, v.URL)
 		}
 		return nil
 	})
@@ -1032,6 +1311,46 @@ func (v *ClientSecretDescriptorType) Deserialize(d smithy.ShapeDeserializer) err
 		case schemas.ClientSecretDescriptorType_ClientSecretValue:
 			v.ClientSecretValue = new(string)
 			return d.ReadString(schemas.ClientSecretDescriptorType_ClientSecretValue, v.ClientSecretValue)
+		}
+		return nil
+	})
+}
+
+// The SSO session settings for a user pool app client.
+type ClientSSOSessionConfigType struct {
+
+	// The maximum amount of time, in minutes, that this app client silently reuses an
+	// existing SSO session, returning a new set of tokens without requiring the user
+	// to re-authenticate, measured from the user's last fresh authentication. The
+	// minimum value is 0 and the maximum value is 129600 (90 days). The default is 60
+	// . A value of 0 means that this app client never silently reuses the SSO session
+	// and always re-authenticates the user. The SSO session record and its cookie are
+	// still created regardless of this value, and other app clients in the same user
+	// pool can still reuse the session.
+	//
+	// This member is required.
+	MaxValidityMinutes *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *ClientSSOSessionConfigType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ClientSSOSessionConfigType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ClientSSOSessionConfigType) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxValidityMinutes != nil {
+		s.WriteInt32(schemas.ClientSSOSessionConfigType_MaxValidityMinutes, *v.MaxValidityMinutes)
+	}
+}
+func (v *ClientSSOSessionConfigType) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ClientSSOSessionConfigType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ClientSSOSessionConfigType_MaxValidityMinutes:
+			v.MaxValidityMinutes = new(int32)
+			return d.ReadInt32(schemas.ClientSSOSessionConfigType_MaxValidityMinutes, v.MaxValidityMinutes)
 		}
 		return nil
 	})
@@ -1199,7 +1518,9 @@ func (v *CompromisedCredentialsRiskConfigurationType) SerializeMembers(s smithy.
 		v.Actions.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeEventFiltersType(s, schemas.CompromisedCredentialsRiskConfigurationType_EventFilter, v.EventFilter)
+	if v.EventFilter != nil {
+		serializeEventFiltersType(s, schemas.CompromisedCredentialsRiskConfigurationType_EventFilter, v.EventFilter)
+	}
 }
 func (v *CompromisedCredentialsRiskConfigurationType) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CompromisedCredentialsRiskConfigurationType, func(s *smithy.Schema) error {
@@ -1257,7 +1578,9 @@ func (v *ContextDataType) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.EncodedData != nil {
 		s.WriteString(schemas.ContextDataType_EncodedData, *v.EncodedData)
 	}
-	serializeHttpHeaderList(s, schemas.ContextDataType_HttpHeaders, v.HttpHeaders)
+	if v.HttpHeaders != nil {
+		serializeHttpHeaderList(s, schemas.ContextDataType_HttpHeaders, v.HttpHeaders)
+	}
 	if v.IpAddress != nil {
 		s.WriteString(schemas.ContextDataType_IpAddress, *v.IpAddress)
 	}
@@ -1463,6 +1786,124 @@ func (v *CustomSMSLambdaVersionConfigType) Deserialize(d smithy.ShapeDeserialize
 	})
 }
 
+// The dynamic client registration configuration for a user pool. Dynamic client
+// registration lets applications register their own app clients at runtime through
+// the registration endpoint of your user pool domain. To activate this setting,
+// your user pool must be in the [Essentials tier]or higher.
+//
+// Applications register app clients at the /oauth2/register endpoint of your user
+// pool domain. In authenticated registration, the application sends an access
+// token from your user pool that has the aws.cognito/dcr/register scope. In open
+// registration, the application doesn't send a token.
+//
+// When you include this configuration in an UpdateUserPool request, Amazon
+// Cognito replaces the existing configuration with the one that you provide.
+//
+// [Essentials tier]: https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-essentials.html
+type DcrConfigurationType struct {
+
+	// The scopes that an app client created through dynamic client registration can
+	// request, in addition to the standard OpenID Connect (OIDC) scopes. You can
+	// include custom scopes from your resource servers and
+	// aws.cognito.signin.user.admin . Registered app clients can request the OIDC
+	// scopes openid , email , phone , and profile without listing them here. If you
+	// don't set this value, registered app clients can request only the OIDC scopes. A
+	// registered app client can't request the aws.cognito/dcr/register scope, even if
+	// you include it in this list.
+	AllowedScopes []string
+
+	// The OAuth grant types that an app client created through authenticated
+	// registration can request. If you don't set this value, authenticated
+	// registration permits the code and client_credentials grant types. If you set an
+	// empty list, Amazon Cognito rejects authenticated registration requests. Dynamic
+	// client registration supports the following values. Amazon Cognito accepts
+	// implicit in this list but ignores it.
+	//
+	// code Use a code grant flow, which provides an authorization code as the
+	// response. This code can be exchanged for access tokens with the /oauth2/token
+	// endpoint.
+	//
+	// client_credentials Issue the access token from the /oauth2/token endpoint
+	// directly to a non-person user using a combination of the client ID and client
+	// secret.
+	AuthenticatedGrantTypes []OAuthFlowType
+
+	// Specifies whether dynamic client registration is turned on for the user pool.
+	// If you provide a dynamic client registration configuration without this value,
+	// Amazon Cognito turns dynamic client registration on.
+	EnableStatus StatusType
+
+	// Specifies whether open registration is turned on. When open registration is on,
+	// applications can register app clients without an initial access token. The
+	// default value is false .
+	OpenDcrEnabled bool
+
+	// The OAuth grant types that an app client created through open registration can
+	// request. If you don't set this value, open registration permits only the code
+	// grant type. If you set an empty list, Amazon Cognito rejects open registration
+	// requests. If you add client_credentials , anyone can register an app client that
+	// requests machine-to-machine (M2M) access tokens, and you pay for the M2M token
+	// requests that those app clients make. Dynamic client registration supports the
+	// following values. Amazon Cognito accepts implicit in this list but ignores it.
+	//
+	// code Use a code grant flow, which provides an authorization code as the
+	// response. This code can be exchanged for access tokens with the /oauth2/token
+	// endpoint.
+	//
+	// client_credentials Issue the access token from the /oauth2/token endpoint
+	// directly to a non-person user using a combination of the client ID and client
+	// secret.
+	OpenDcrGrantTypes []OAuthFlowType
+
+	noSmithyDocumentSerde
+}
+
+func (v *DcrConfigurationType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DcrConfigurationType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DcrConfigurationType) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AllowedScopes != nil {
+		serializeScopeListType(s, schemas.DcrConfigurationType_AllowedScopes, v.AllowedScopes)
+	}
+	if v.AuthenticatedGrantTypes != nil {
+		serializeOAuthFlowsType(s, schemas.DcrConfigurationType_AuthenticatedGrantTypes, v.AuthenticatedGrantTypes)
+	}
+	if v.EnableStatus != "" {
+		s.WriteString(schemas.DcrConfigurationType_EnableStatus, string(v.EnableStatus))
+	}
+	if v.OpenDcrEnabled != false {
+		s.WriteBool(schemas.DcrConfigurationType_OpenDcrEnabled, v.OpenDcrEnabled)
+	}
+	if v.OpenDcrGrantTypes != nil {
+		serializeOAuthFlowsType(s, schemas.DcrConfigurationType_OpenDcrGrantTypes, v.OpenDcrGrantTypes)
+	}
+}
+func (v *DcrConfigurationType) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DcrConfigurationType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DcrConfigurationType_AllowedScopes:
+			return deserializeScopeListType(d, schemas.DcrConfigurationType_AllowedScopes, &v.AllowedScopes)
+		case schemas.DcrConfigurationType_AuthenticatedGrantTypes:
+			return deserializeOAuthFlowsType(d, schemas.DcrConfigurationType_AuthenticatedGrantTypes, &v.AuthenticatedGrantTypes)
+		case schemas.DcrConfigurationType_EnableStatus:
+			var ev string
+			if err := d.ReadString(schemas.DcrConfigurationType_EnableStatus, &ev); err != nil {
+				return err
+			}
+			v.EnableStatus = StatusType(ev)
+			return nil
+		case schemas.DcrConfigurationType_OpenDcrEnabled:
+			return d.ReadBool(schemas.DcrConfigurationType_OpenDcrEnabled, &v.OpenDcrEnabled)
+		case schemas.DcrConfigurationType_OpenDcrGrantTypes:
+			return deserializeOAuthFlowsType(d, schemas.DcrConfigurationType_OpenDcrGrantTypes, &v.OpenDcrGrantTypes)
+		}
+		return nil
+	})
+}
+
 // The device-remembering configuration for a user pool.
 //
 // When you provide a value for any property of DeviceConfiguration , you activate
@@ -1595,7 +2036,9 @@ func (v *DeviceType) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DeviceType) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAttributeListType(s, schemas.DeviceType_DeviceAttributes, v.DeviceAttributes)
+	if v.DeviceAttributes != nil {
+		serializeAttributeListType(s, schemas.DeviceType_DeviceAttributes, v.DeviceAttributes)
+	}
 	if v.DeviceCreateDate != nil {
 		s.WriteTime(schemas.DeviceType_DeviceCreateDate, *v.DeviceCreateDate)
 	}
@@ -2566,6 +3009,13 @@ func (v *HttpHeader) Deserialize(d smithy.ShapeDeserializer) error {
 // trust relationship between the IdP and your user pool.
 type IdentityProviderType struct {
 
+	// A mapping between the authentication context class reference (ACR) levels of
+	// your user pool and the ACR values of the external OpenID Connect (OIDC) identity
+	// provider (IdP), so that your application gets a consistent step-up experience
+	// regardless of which IdP authenticated the user. The map is keyed by level, from
+	// Level1 through Level4 .
+	AcrMapping map[string]string
+
 	// A mapping of IdP attributes to standard and custom user pool attributes.
 	AttributeMapping map[string]string
 
@@ -2702,15 +3152,24 @@ func (v *IdentityProviderType) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *IdentityProviderType) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAttributeMappingType(s, schemas.IdentityProviderType_AttributeMapping, v.AttributeMapping)
+	if v.AcrMapping != nil {
+		serializeAcrMappingType(s, schemas.IdentityProviderType_AcrMapping, v.AcrMapping)
+	}
+	if v.AttributeMapping != nil {
+		serializeAttributeMappingType(s, schemas.IdentityProviderType_AttributeMapping, v.AttributeMapping)
+	}
 	if v.CreationDate != nil {
 		s.WriteTime(schemas.IdentityProviderType_CreationDate, *v.CreationDate)
 	}
-	serializeIdpIdentifiersListType(s, schemas.IdentityProviderType_IdpIdentifiers, v.IdpIdentifiers)
+	if v.IdpIdentifiers != nil {
+		serializeIdpIdentifiersListType(s, schemas.IdentityProviderType_IdpIdentifiers, v.IdpIdentifiers)
+	}
 	if v.LastModifiedDate != nil {
 		s.WriteTime(schemas.IdentityProviderType_LastModifiedDate, *v.LastModifiedDate)
 	}
-	serializeProviderDetailsType(s, schemas.IdentityProviderType_ProviderDetails, v.ProviderDetails)
+	if v.ProviderDetails != nil {
+		serializeProviderDetailsType(s, schemas.IdentityProviderType_ProviderDetails, v.ProviderDetails)
+	}
 	if v.ProviderName != nil {
 		s.WriteString(schemas.IdentityProviderType_ProviderName, *v.ProviderName)
 	}
@@ -2724,6 +3183,8 @@ func (v *IdentityProviderType) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *IdentityProviderType) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.IdentityProviderType, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.IdentityProviderType_AcrMapping:
+			return deserializeAcrMappingType(d, schemas.IdentityProviderType_AcrMapping, &v.AcrMapping)
 		case schemas.IdentityProviderType_AttributeMapping:
 			return deserializeAttributeMappingType(d, schemas.IdentityProviderType_AttributeMapping, &v.AttributeMapping)
 		case schemas.IdentityProviderType_CreationDate:
@@ -3151,7 +3612,9 @@ func (v *LimitDefinitionType) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *LimitDefinitionType) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeStringToStringMapType(s, schemas.LimitDefinitionType_Attributes, v.Attributes)
+	if v.Attributes != nil {
+		serializeStringToStringMapType(s, schemas.LimitDefinitionType_Attributes, v.Attributes)
+	}
 	if v.LimitClass != "" {
 		s.WriteString(schemas.LimitDefinitionType_LimitClass, string(v.LimitClass))
 	}
@@ -3353,7 +3816,9 @@ func (v *LogDeliveryConfigurationType) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *LogDeliveryConfigurationType) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeLogConfigurationListType(s, schemas.LogDeliveryConfigurationType_LogConfigurations, v.LogConfigurations)
+	if v.LogConfigurations != nil {
+		serializeLogConfigurationListType(s, schemas.LogDeliveryConfigurationType_LogConfigurations, v.LogConfigurations)
+	}
 	if v.UserPoolId != nil {
 		s.WriteString(schemas.LogDeliveryConfigurationType_UserPoolId, *v.UserPoolId)
 	}
@@ -3430,7 +3895,9 @@ func (v *ManagedLoginBrandingType) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ManagedLoginBrandingType) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAssetListType(s, schemas.ManagedLoginBrandingType_Assets, v.Assets)
+	if v.Assets != nil {
+		serializeAssetListType(s, schemas.ManagedLoginBrandingType_Assets, v.Assets)
+	}
 	if v.CreationDate != nil {
 		s.WriteTime(schemas.ManagedLoginBrandingType_CreationDate, *v.CreationDate)
 	}
@@ -4262,6 +4729,10 @@ type ResourceServerType struct {
 	// the size of your access tokens.
 	Identifier *string
 
+	// This value is reserved for resource servers that Amazon Cognito manages.
+	// Resource servers that you create don't have this value.
+	ManagedBy ResourceServerManagedByType
+
 	// The name of the resource server.
 	Name *string
 
@@ -4284,10 +4755,15 @@ func (v *ResourceServerType) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Identifier != nil {
 		s.WriteString(schemas.ResourceServerType_Identifier, *v.Identifier)
 	}
+	if v.ManagedBy != "" {
+		s.WriteString(schemas.ResourceServerType_ManagedBy, string(v.ManagedBy))
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.ResourceServerType_Name, *v.Name)
 	}
-	serializeResourceServerScopeListType(s, schemas.ResourceServerType_Scopes, v.Scopes)
+	if v.Scopes != nil {
+		serializeResourceServerScopeListType(s, schemas.ResourceServerType_Scopes, v.Scopes)
+	}
 	if v.UserPoolId != nil {
 		s.WriteString(schemas.ResourceServerType_UserPoolId, *v.UserPoolId)
 	}
@@ -4298,6 +4774,13 @@ func (v *ResourceServerType) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.ResourceServerType_Identifier:
 			v.Identifier = new(string)
 			return d.ReadString(schemas.ResourceServerType_Identifier, v.Identifier)
+		case schemas.ResourceServerType_ManagedBy:
+			var ev string
+			if err := d.ReadString(schemas.ResourceServerType_ManagedBy, &ev); err != nil {
+				return err
+			}
+			v.ManagedBy = ResourceServerManagedByType(ev)
+			return nil
 		case schemas.ResourceServerType_Name:
 			v.Name = new(string)
 			return d.ReadString(schemas.ResourceServerType_Name, v.Name)
@@ -4306,6 +4789,239 @@ func (v *ResourceServerType) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.ResourceServerType_UserPoolId:
 			v.UserPoolId = new(string)
 			return d.ReadString(schemas.ResourceServerType_UserPoolId, v.UserPoolId)
+		}
+		return nil
+	})
+}
+
+// A summary of a point-in-time recovery of a user pool.
+type RestorationDescriptionType struct {
+
+	// The ID of the recovery.
+	RestoreId *string
+
+	// The status of the recovery. For a description of each status, see the
+	// RestoreStatus parameter of RestorationType .
+	RestoreStatus RestoreStatusType
+
+	// The point in time that the recovery restores the user pool to.
+	RestoreTimestamp *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *RestorationDescriptionType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RestorationDescriptionType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RestorationDescriptionType) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RestoreId != nil {
+		s.WriteString(schemas.RestorationDescriptionType_RestoreId, *v.RestoreId)
+	}
+	if v.RestoreStatus != "" {
+		s.WriteString(schemas.RestorationDescriptionType_RestoreStatus, string(v.RestoreStatus))
+	}
+	if v.RestoreTimestamp != nil {
+		s.WriteTime(schemas.RestorationDescriptionType_RestoreTimestamp, *v.RestoreTimestamp)
+	}
+}
+func (v *RestorationDescriptionType) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RestorationDescriptionType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RestorationDescriptionType_RestoreId:
+			v.RestoreId = new(string)
+			return d.ReadString(schemas.RestorationDescriptionType_RestoreId, v.RestoreId)
+		case schemas.RestorationDescriptionType_RestoreStatus:
+			var ev string
+			if err := d.ReadString(schemas.RestorationDescriptionType_RestoreStatus, &ev); err != nil {
+				return err
+			}
+			v.RestoreStatus = RestoreStatusType(ev)
+			return nil
+		case schemas.RestorationDescriptionType_RestoreTimestamp:
+			v.RestoreTimestamp = new(time.Time)
+			return d.ReadTime(schemas.RestorationDescriptionType_RestoreTimestamp, v.RestoreTimestamp)
+		}
+		return nil
+	})
+}
+
+// The details of a point-in-time recovery of a user pool.
+type RestorationType struct {
+
+	// The ID of the recovery. Use this ID in requests to describe, start, or cancel
+	// the recovery.
+	RestoreId *string
+
+	// The recovery preview. For each type of entity, the preview shows the number of
+	// entities that the recovery creates, updates, and deletes. The preview doesn't
+	// include user data. Amazon Cognito returns the preview when it's available.
+	RestorePreview []RestorePreviewType
+
+	// The status of the recovery. Can be one of the following values.
+	//
+	// PREVIEW_GENERATING Amazon Cognito is generating the recovery preview, which
+	// might not be available immediately. Write operations in the user pool are
+	// paused.
+	//
+	// PREVIEW_GENERATED The recovery preview is ready for review. Write operations in
+	// the user pool are paused. Within 24 hours after you initiate the recovery, apply
+	// it with a StartPointInTimeRecovery request or discard it with a
+	// CancelPointInTimeRecovery request.
+	//
+	// PREVIEW_CANCELLED You canceled the recovery. Amazon Cognito resumed write
+	// operations and didn't change your user pool data.
+	//
+	// PREVIEW_GENERATION_FAILED Amazon Cognito couldn't generate the recovery
+	// preview. Amazon Cognito resumed write operations and didn't change your user
+	// pool data. You can initiate a new recovery.
+	//
+	// PREVIEW_EXPIRED You didn't start or cancel the recovery within 24 hours after
+	// you initiated it. Amazon Cognito resumed write operations and didn't change your
+	// user pool data.
+	//
+	// RESTORING Amazon Cognito is restoring user data in the user pool to its state
+	// at the recovery point. Write operations in the user pool are paused.
+	//
+	// RESTORE_COMPLETED Amazon Cognito restored your user pool to its state at the
+	// recovery point and resumed write operations.
+	//
+	// TEMPORARY_INTERNAL_ERROR_SEE_SUPPORT_CASE The recovery encountered an internal
+	// error. Write operations in the user pool remain paused. Amazon Web Services
+	// Support contacts you through a support case to resolve the issue.
+	//
+	// AWS_ABORTED Amazon Cognito stopped the recovery because of an internal failure.
+	// Write operations in the user pool remain paused, and you can't cancel or retry
+	// the recovery. Amazon Web Services Support contacts you through a support case to
+	// resolve the issue.
+	RestoreStatus RestoreStatusType
+
+	// The point in time that the recovery restores the user pool to.
+	RestoreTimestamp *time.Time
+
+	// The end of the period of changes that the recovery reverts. This time is
+	// shortly after the time that you initiated the recovery. The recovery reverts
+	// changes to user data that occurred between RestoreTimestamp and TriggerTimestamp
+	// .
+	TriggerTimestamp *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *RestorationType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RestorationType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RestorationType) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RestoreId != nil {
+		s.WriteString(schemas.RestorationType_RestoreId, *v.RestoreId)
+	}
+	if v.RestorePreview != nil {
+		serializeRestorePreviewListType(s, schemas.RestorationType_RestorePreview, v.RestorePreview)
+	}
+	if v.RestoreStatus != "" {
+		s.WriteString(schemas.RestorationType_RestoreStatus, string(v.RestoreStatus))
+	}
+	if v.RestoreTimestamp != nil {
+		s.WriteTime(schemas.RestorationType_RestoreTimestamp, *v.RestoreTimestamp)
+	}
+	if v.TriggerTimestamp != nil {
+		s.WriteTime(schemas.RestorationType_TriggerTimestamp, *v.TriggerTimestamp)
+	}
+}
+func (v *RestorationType) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RestorationType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RestorationType_RestoreId:
+			v.RestoreId = new(string)
+			return d.ReadString(schemas.RestorationType_RestoreId, v.RestoreId)
+		case schemas.RestorationType_RestorePreview:
+			return deserializeRestorePreviewListType(d, schemas.RestorationType_RestorePreview, &v.RestorePreview)
+		case schemas.RestorationType_RestoreStatus:
+			var ev string
+			if err := d.ReadString(schemas.RestorationType_RestoreStatus, &ev); err != nil {
+				return err
+			}
+			v.RestoreStatus = RestoreStatusType(ev)
+			return nil
+		case schemas.RestorationType_RestoreTimestamp:
+			v.RestoreTimestamp = new(time.Time)
+			return d.ReadTime(schemas.RestorationType_RestoreTimestamp, v.RestoreTimestamp)
+		case schemas.RestorationType_TriggerTimestamp:
+			v.TriggerTimestamp = new(time.Time)
+			return d.ReadTime(schemas.RestorationType_TriggerTimestamp, v.TriggerTimestamp)
+		}
+		return nil
+	})
+}
+
+// The number of entities of one type that a point-in-time recovery creates,
+// updates, and deletes.
+type RestorePreviewType struct {
+
+	// The number of entities of this type that the recovery creates. These entities
+	// existed at the recovery point and were deleted after it.
+	CreateCount int64
+
+	// The number of entities of this type that the recovery deletes. These entities
+	// were created after the recovery point.
+	DeleteCount int64
+
+	// The type of user pool entity that the recovery changes. Can be one of the
+	// following values.
+	//
+	// Users User profiles, including their attributes.
+	//
+	// Groups User pool groups.
+	//
+	// User MFAs The MFA settings of users.
+	//
+	// Passkeys The passkeys that users registered.
+	Entity *string
+
+	// The number of entities of this type that the recovery reverts to their state at
+	// the recovery point. These entities were modified after the recovery point.
+	UpdateCount int64
+
+	noSmithyDocumentSerde
+}
+
+func (v *RestorePreviewType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RestorePreviewType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RestorePreviewType) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreateCount != 0 {
+		s.WriteInt64(schemas.RestorePreviewType_CreateCount, v.CreateCount)
+	}
+	if v.DeleteCount != 0 {
+		s.WriteInt64(schemas.RestorePreviewType_DeleteCount, v.DeleteCount)
+	}
+	if v.Entity != nil {
+		s.WriteString(schemas.RestorePreviewType_Entity, *v.Entity)
+	}
+	if v.UpdateCount != 0 {
+		s.WriteInt64(schemas.RestorePreviewType_UpdateCount, v.UpdateCount)
+	}
+}
+func (v *RestorePreviewType) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RestorePreviewType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RestorePreviewType_CreateCount:
+			return d.ReadInt64(schemas.RestorePreviewType_CreateCount, &v.CreateCount)
+		case schemas.RestorePreviewType_DeleteCount:
+			return d.ReadInt64(schemas.RestorePreviewType_DeleteCount, &v.DeleteCount)
+		case schemas.RestorePreviewType_Entity:
+			v.Entity = new(string)
+			return d.ReadString(schemas.RestorePreviewType_Entity, v.Entity)
+		case schemas.RestorePreviewType_UpdateCount:
+			return d.ReadInt64(schemas.RestorePreviewType_UpdateCount, &v.UpdateCount)
 		}
 		return nil
 	})
@@ -4424,8 +5140,12 @@ func (v *RiskExceptionConfigurationType) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *RiskExceptionConfigurationType) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeBlockedIPRangeListType(s, schemas.RiskExceptionConfigurationType_BlockedIPRangeList, v.BlockedIPRangeList)
-	serializeSkippedIPRangeListType(s, schemas.RiskExceptionConfigurationType_SkippedIPRangeList, v.SkippedIPRangeList)
+	if v.BlockedIPRangeList != nil {
+		serializeBlockedIPRangeListType(s, schemas.RiskExceptionConfigurationType_BlockedIPRangeList, v.BlockedIPRangeList)
+	}
+	if v.SkippedIPRangeList != nil {
+		serializeSkippedIPRangeListType(s, schemas.RiskExceptionConfigurationType_SkippedIPRangeList, v.SkippedIPRangeList)
+	}
 }
 func (v *RiskExceptionConfigurationType) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.RiskExceptionConfigurationType, func(s *smithy.Schema) error {
@@ -4637,6 +5357,188 @@ func (v *SchemaAttributeType) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Describes an active user session. Amazon Cognito returns this type in the
+// responses of ListUserSessions and AdminListUserSessions , for both token
+// sessions and SSO sessions.
+type SessionDescriptionType struct {
+
+	// The ID of the app client that the session belongs to.
+	ClientId *string
+
+	// The date and time when the session was created.
+	CreateDate *time.Time
+
+	// A description of the device associated with the most recent activity on the
+	// session, derived from the parsed user agent (operating system and browser or
+	// app). Amazon Cognito overwrites this value on each sign-in, refresh, and
+	// rotation. The value can be unknown . The maximum length is 1,024 characters.
+	DeviceType *string
+
+	// Specifies whether this session matches the access token supplied in the
+	// request. This value is always false for the AdminListUserSessions operation,
+	// which doesn't take an access token.
+	IsCurrentSession *bool
+
+	// The date and time of the most recent activity on the session. For a token
+	// session, this is the most recent token refresh or rotation; a new authentication
+	// creates a new token session rather than updating an existing one. For an SSO
+	// session, this is the most recent authentication, token grant, or token rotation.
+	LastActiveDate *time.Time
+
+	// The IP address associated with the most recent activity on the session. Amazon
+	// Cognito overwrites this value on each refresh and rotation. The maximum length
+	// is 128 characters.
+	LastIPAddress *string
+
+	// The geographic location of the most recent activity on the session, derived
+	// from the IP address.
+	LastLocation *SessionLocationType
+
+	// For a token session, the ID of the SSO session that the token session
+	// originated from. This value is null for sessions that were initiated through the
+	// API and didn't come through an SSO session. Amazon Cognito returns this value
+	// for token sessions only.
+	OriginSessionId *string
+
+	// The unique identifier for the session. This is a 28-character string of
+	// lowercase letters and digits, prefixed with tkn for a token session or sso for
+	// an SSO session.
+	SessionId *string
+
+	// The type of the session. Valid values are TOKEN and SSO .
+	SessionType SessionTypeType
+
+	noSmithyDocumentSerde
+}
+
+func (v *SessionDescriptionType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SessionDescriptionType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SessionDescriptionType) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientId != nil {
+		s.WriteString(schemas.SessionDescriptionType_ClientId, *v.ClientId)
+	}
+	if v.CreateDate != nil {
+		s.WriteTime(schemas.SessionDescriptionType_CreateDate, *v.CreateDate)
+	}
+	if v.DeviceType != nil {
+		s.WriteString(schemas.SessionDescriptionType_DeviceType, *v.DeviceType)
+	}
+	if v.IsCurrentSession != nil {
+		s.WriteBool(schemas.SessionDescriptionType_IsCurrentSession, *v.IsCurrentSession)
+	}
+	if v.LastActiveDate != nil {
+		s.WriteTime(schemas.SessionDescriptionType_LastActiveDate, *v.LastActiveDate)
+	}
+	if v.LastIPAddress != nil {
+		s.WriteString(schemas.SessionDescriptionType_LastIPAddress, *v.LastIPAddress)
+	}
+	if v.LastLocation != nil {
+		s.WriteStruct(schemas.SessionDescriptionType_LastLocation)
+		v.LastLocation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.OriginSessionId != nil {
+		s.WriteString(schemas.SessionDescriptionType_OriginSessionId, *v.OriginSessionId)
+	}
+	if v.SessionId != nil {
+		s.WriteString(schemas.SessionDescriptionType_SessionId, *v.SessionId)
+	}
+	if v.SessionType != "" {
+		s.WriteString(schemas.SessionDescriptionType_SessionType, string(v.SessionType))
+	}
+}
+func (v *SessionDescriptionType) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SessionDescriptionType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SessionDescriptionType_ClientId:
+			v.ClientId = new(string)
+			return d.ReadString(schemas.SessionDescriptionType_ClientId, v.ClientId)
+		case schemas.SessionDescriptionType_CreateDate:
+			v.CreateDate = new(time.Time)
+			return d.ReadTime(schemas.SessionDescriptionType_CreateDate, v.CreateDate)
+		case schemas.SessionDescriptionType_DeviceType:
+			v.DeviceType = new(string)
+			return d.ReadString(schemas.SessionDescriptionType_DeviceType, v.DeviceType)
+		case schemas.SessionDescriptionType_IsCurrentSession:
+			v.IsCurrentSession = new(bool)
+			return d.ReadBool(schemas.SessionDescriptionType_IsCurrentSession, v.IsCurrentSession)
+		case schemas.SessionDescriptionType_LastActiveDate:
+			v.LastActiveDate = new(time.Time)
+			return d.ReadTime(schemas.SessionDescriptionType_LastActiveDate, v.LastActiveDate)
+		case schemas.SessionDescriptionType_LastIPAddress:
+			v.LastIPAddress = new(string)
+			return d.ReadString(schemas.SessionDescriptionType_LastIPAddress, v.LastIPAddress)
+		case schemas.SessionDescriptionType_LastLocation:
+			v.LastLocation = &SessionLocationType{}
+			return v.LastLocation.Deserialize(d)
+		case schemas.SessionDescriptionType_OriginSessionId:
+			v.OriginSessionId = new(string)
+			return d.ReadString(schemas.SessionDescriptionType_OriginSessionId, v.OriginSessionId)
+		case schemas.SessionDescriptionType_SessionId:
+			v.SessionId = new(string)
+			return d.ReadString(schemas.SessionDescriptionType_SessionId, v.SessionId)
+		case schemas.SessionDescriptionType_SessionType:
+			var ev string
+			if err := d.ReadString(schemas.SessionDescriptionType_SessionType, &ev); err != nil {
+				return err
+			}
+			v.SessionType = SessionTypeType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The geographic location of the most recent activity on a session, derived from
+// the IP address.
+type SessionLocationType struct {
+
+	// The city of the most recent activity on the session, derived from the IP
+	// address. This value can be null if geo-IP resolution fails. The maximum length
+	// is 256 characters.
+	City *string
+
+	// The country of the most recent activity on the session, derived from the IP
+	// address and returned in English (for example, United States ). This is a country
+	// name as returned by the geo-IP database, not an ISO country code, and can be
+	// unknown if geo-IP resolution fails.
+	Country *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SessionLocationType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SessionLocationType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SessionLocationType) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.City != nil {
+		s.WriteString(schemas.SessionLocationType_City, *v.City)
+	}
+	if v.Country != nil {
+		s.WriteString(schemas.SessionLocationType_Country, *v.Country)
+	}
+}
+func (v *SessionLocationType) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SessionLocationType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SessionLocationType_City:
+			v.City = new(string)
+			return d.ReadString(schemas.SessionLocationType_City, v.City)
+		case schemas.SessionLocationType_Country:
+			v.Country = new(string)
+			return d.ReadString(schemas.SessionLocationType_Country, v.Country)
+		}
+		return nil
+	})
+}
+
 // The policy for allowed types of authentication in a user pool. To activate this
 // setting, your user pool must be in the [Essentials tier]or higher.
 //
@@ -4661,7 +5563,9 @@ func (v *SignInPolicyType) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *SignInPolicyType) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAllowedFirstAuthFactorsListType(s, schemas.SignInPolicyType_AllowedFirstAuthFactors, v.AllowedFirstAuthFactors)
+	if v.AllowedFirstAuthFactors != nil {
+		serializeAllowedFirstAuthFactorsListType(s, schemas.SignInPolicyType_AllowedFirstAuthFactors, v.AllowedFirstAuthFactors)
+	}
 }
 func (v *SignInPolicyType) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SignInPolicyType, func(s *smithy.Schema) error {
@@ -5147,7 +6051,9 @@ func (v *TermsType) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LastModifiedDate != nil {
 		s.WriteTime(schemas.TermsType_LastModifiedDate, *v.LastModifiedDate)
 	}
-	serializeLinksType(s, schemas.TermsType_Links, v.Links)
+	if v.Links != nil {
+		serializeLinksType(s, schemas.TermsType_Links, v.Links)
+	}
 	if v.TermsId != nil {
 		s.WriteString(schemas.TermsType_TermsId, *v.TermsId)
 	}
@@ -5397,7 +6303,9 @@ func (v *UserAttributeUpdateSettingsType) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *UserAttributeUpdateSettingsType) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAttributesRequireVerificationBeforeUpdateType(s, schemas.UserAttributeUpdateSettingsType_AttributesRequireVerificationBeforeUpdate, v.AttributesRequireVerificationBeforeUpdate)
+	if v.AttributesRequireVerificationBeforeUpdate != nil {
+		serializeAttributesRequireVerificationBeforeUpdateType(s, schemas.UserAttributeUpdateSettingsType_AttributesRequireVerificationBeforeUpdate, v.AttributesRequireVerificationBeforeUpdate)
+	}
 }
 func (v *UserAttributeUpdateSettingsType) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.UserAttributeUpdateSettingsType, func(s *smithy.Schema) error {
@@ -5900,6 +6808,28 @@ type UserPoolClientType struct {
 	// The app client secret.
 	ClientSecret *string
 
+	// The Amazon Resource Name (ARN) of the [Amazon Web Services Secrets Manager] secret that stores this app client's
+	// secret, when Amazon Cognito manages the secret in Secrets Manager. Retrieve the
+	// secret from Secrets Manager by this ARN. The SecretString value is a JSON
+	// object with userPoolId , userPoolClientId , and clientSecretValue fields. Use
+	// clientSecretValue as the app client secret. Amazon Cognito returns this ARN
+	// instead of ClientSecret for app clients whose secret it manages in Secrets
+	// Manager.
+	//
+	// [Amazon Web Services Secrets Manager]: https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+	ClientSecretArn *string
+
+	// How the app client was created.
+	//
+	// REGULAR The app client wasn't created through dynamic client registration. For
+	// example, you created it with CreateUserPoolClient .
+	//
+	// DCR An application registered the app client through dynamic client
+	// registration. These app clients don't support client secret operations such as
+	// AddUserPoolClientSecret , and they can't hold the aws.cognito/dcr/register
+	// scope.
+	ClientType ClientTypeType
+
 	// The date and time when the item was created. Amazon Cognito returns this
 	// timestamp in UNIX epoch time format. Your SDK might render the output in a
 	// human-readable format like ISO 8601 or a Java Date object.
@@ -5986,6 +6916,14 @@ type UserPoolClientType struct {
 	//   - ALLOW_USER_SRP_AUTH : Enable SRP-based authentication.
 	//
 	//   - ALLOW_REFRESH_TOKEN_AUTH : Enable authflow to refresh tokens.
+	//
+	//   - ALLOW_TOKEN_EXCHANGE_IMPERSONATION – Use this flow to request
+	//   GetDerivedToken token exchanges without an ActorToken . The issued token
+	//   represents the subject user directly.
+	//
+	//   - ALLOW_TOKEN_EXCHANGE_DELEGATION – Use this flow to request GetDerivedToken
+	//   token exchanges that include an ActorToken . The issued token carries an act
+	//   claim that identifies the intermediary acting on the behalf of the subject.
 	//
 	// In some environments, you will see the values ADMIN_NO_SRP_AUTH ,
 	// CUSTOM_AUTH_FLOW_ONLY , or USER_PASSWORD_AUTH . You can't assign these legacy
@@ -6125,11 +7063,15 @@ func (v *UserPoolClientType) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AccessTokenValidity != nil {
 		s.WriteInt32(schemas.UserPoolClientType_AccessTokenValidity, *v.AccessTokenValidity)
 	}
-	serializeOAuthFlowsType(s, schemas.UserPoolClientType_AllowedOAuthFlows, v.AllowedOAuthFlows)
+	if v.AllowedOAuthFlows != nil {
+		serializeOAuthFlowsType(s, schemas.UserPoolClientType_AllowedOAuthFlows, v.AllowedOAuthFlows)
+	}
 	if v.AllowedOAuthFlowsUserPoolClient != nil {
 		s.WriteBool(schemas.UserPoolClientType_AllowedOAuthFlowsUserPoolClient, *v.AllowedOAuthFlowsUserPoolClient)
 	}
-	serializeScopeListType(s, schemas.UserPoolClientType_AllowedOAuthScopes, v.AllowedOAuthScopes)
+	if v.AllowedOAuthScopes != nil {
+		serializeScopeListType(s, schemas.UserPoolClientType_AllowedOAuthScopes, v.AllowedOAuthScopes)
+	}
 	if v.AnalyticsConfiguration != nil {
 		s.WriteStruct(schemas.UserPoolClientType_AnalyticsConfiguration)
 		v.AnalyticsConfiguration.SerializeMembers(s)
@@ -6138,7 +7080,9 @@ func (v *UserPoolClientType) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AuthSessionValidity != nil {
 		s.WriteInt32(schemas.UserPoolClientType_AuthSessionValidity, *v.AuthSessionValidity)
 	}
-	serializeCallbackURLsListType(s, schemas.UserPoolClientType_CallbackURLs, v.CallbackURLs)
+	if v.CallbackURLs != nil {
+		serializeCallbackURLsListType(s, schemas.UserPoolClientType_CallbackURLs, v.CallbackURLs)
+	}
 	if v.ClientId != nil {
 		s.WriteString(schemas.UserPoolClientType_ClientId, *v.ClientId)
 	}
@@ -6147,6 +7091,12 @@ func (v *UserPoolClientType) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.ClientSecret != nil {
 		s.WriteString(schemas.UserPoolClientType_ClientSecret, *v.ClientSecret)
+	}
+	if v.ClientSecretArn != nil {
+		s.WriteString(schemas.UserPoolClientType_ClientSecretArn, *v.ClientSecretArn)
+	}
+	if v.ClientType != "" {
+		s.WriteString(schemas.UserPoolClientType_ClientType, string(v.ClientType))
 	}
 	if v.CreationDate != nil {
 		s.WriteTime(schemas.UserPoolClientType_CreationDate, *v.CreationDate)
@@ -6160,18 +7110,24 @@ func (v *UserPoolClientType) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.EnableTokenRevocation != nil {
 		s.WriteBool(schemas.UserPoolClientType_EnableTokenRevocation, *v.EnableTokenRevocation)
 	}
-	serializeExplicitAuthFlowsListType(s, schemas.UserPoolClientType_ExplicitAuthFlows, v.ExplicitAuthFlows)
+	if v.ExplicitAuthFlows != nil {
+		serializeExplicitAuthFlowsListType(s, schemas.UserPoolClientType_ExplicitAuthFlows, v.ExplicitAuthFlows)
+	}
 	if v.IdTokenValidity != nil {
 		s.WriteInt32(schemas.UserPoolClientType_IdTokenValidity, *v.IdTokenValidity)
 	}
 	if v.LastModifiedDate != nil {
 		s.WriteTime(schemas.UserPoolClientType_LastModifiedDate, *v.LastModifiedDate)
 	}
-	serializeLogoutURLsListType(s, schemas.UserPoolClientType_LogoutURLs, v.LogoutURLs)
+	if v.LogoutURLs != nil {
+		serializeLogoutURLsListType(s, schemas.UserPoolClientType_LogoutURLs, v.LogoutURLs)
+	}
 	if v.PreventUserExistenceErrors != "" {
 		s.WriteString(schemas.UserPoolClientType_PreventUserExistenceErrors, string(v.PreventUserExistenceErrors))
 	}
-	serializeClientPermissionListType(s, schemas.UserPoolClientType_ReadAttributes, v.ReadAttributes)
+	if v.ReadAttributes != nil {
+		serializeClientPermissionListType(s, schemas.UserPoolClientType_ReadAttributes, v.ReadAttributes)
+	}
 	if v.RefreshTokenRotation != nil {
 		s.WriteStruct(schemas.UserPoolClientType_RefreshTokenRotation)
 		v.RefreshTokenRotation.SerializeMembers(s)
@@ -6180,7 +7136,9 @@ func (v *UserPoolClientType) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.RefreshTokenValidity != 0 {
 		s.WriteInt32(schemas.UserPoolClientType_RefreshTokenValidity, v.RefreshTokenValidity)
 	}
-	serializeSupportedIdentityProvidersListType(s, schemas.UserPoolClientType_SupportedIdentityProviders, v.SupportedIdentityProviders)
+	if v.SupportedIdentityProviders != nil {
+		serializeSupportedIdentityProvidersListType(s, schemas.UserPoolClientType_SupportedIdentityProviders, v.SupportedIdentityProviders)
+	}
 	if v.TokenValidityUnits != nil {
 		s.WriteStruct(schemas.UserPoolClientType_TokenValidityUnits)
 		v.TokenValidityUnits.SerializeMembers(s)
@@ -6189,7 +7147,9 @@ func (v *UserPoolClientType) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.UserPoolId != nil {
 		s.WriteString(schemas.UserPoolClientType_UserPoolId, *v.UserPoolId)
 	}
-	serializeClientPermissionListType(s, schemas.UserPoolClientType_WriteAttributes, v.WriteAttributes)
+	if v.WriteAttributes != nil {
+		serializeClientPermissionListType(s, schemas.UserPoolClientType_WriteAttributes, v.WriteAttributes)
+	}
 }
 func (v *UserPoolClientType) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.UserPoolClientType, func(s *smithy.Schema) error {
@@ -6221,6 +7181,16 @@ func (v *UserPoolClientType) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.UserPoolClientType_ClientSecret:
 			v.ClientSecret = new(string)
 			return d.ReadString(schemas.UserPoolClientType_ClientSecret, v.ClientSecret)
+		case schemas.UserPoolClientType_ClientSecretArn:
+			v.ClientSecretArn = new(string)
+			return d.ReadString(schemas.UserPoolClientType_ClientSecretArn, v.ClientSecretArn)
+		case schemas.UserPoolClientType_ClientType:
+			var ev string
+			if err := d.ReadString(schemas.UserPoolClientType_ClientType, &ev); err != nil {
+				return err
+			}
+			v.ClientType = ClientTypeType(ev)
+			return nil
 		case schemas.UserPoolClientType_CreationDate:
 			v.CreationDate = new(time.Time)
 			return d.ReadTime(schemas.UserPoolClientType_CreationDate, v.CreationDate)
@@ -6331,7 +7301,9 @@ func (v *UserPoolDescriptionType) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.UserPoolDescriptionType_Name, *v.Name)
 	}
-	serializeReplicaRegionsType(s, schemas.UserPoolDescriptionType_ReplicaRegions, v.ReplicaRegions)
+	if v.ReplicaRegions != nil {
+		serializeReplicaRegionsType(s, schemas.UserPoolDescriptionType_ReplicaRegions, v.ReplicaRegions)
+	}
 	if v.Status != "" {
 		s.WriteString(schemas.UserPoolDescriptionType_Status, string(v.Status))
 	}
@@ -6498,6 +7470,44 @@ func (v *UserPoolReplicaType) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The pool-wide token session settings for a user pool.
+type UserPoolTokenSessionConfigType struct {
+
+	// The maximum number of active token sessions that a user can have across the
+	// user pool. The minimum value is 1 and the maximum value is 100 . The default is
+	// 20 . When a user reaches this limit, the next successful authentication
+	// automatically evicts that user's least recently used token session before it
+	// creates the new session. Lowering this value doesn't evict existing sessions on
+	// its own; the user is brought back within the limit on their next sign-in.
+	//
+	// This member is required.
+	MaxPerUser *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *UserPoolTokenSessionConfigType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UserPoolTokenSessionConfigType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UserPoolTokenSessionConfigType) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxPerUser != nil {
+		s.WriteInt32(schemas.UserPoolTokenSessionConfigType_MaxPerUser, *v.MaxPerUser)
+	}
+}
+func (v *UserPoolTokenSessionConfigType) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UserPoolTokenSessionConfigType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UserPoolTokenSessionConfigType_MaxPerUser:
+			v.MaxPerUser = new(int32)
+			return d.ReadInt32(schemas.UserPoolTokenSessionConfigType_MaxPerUser, v.MaxPerUser)
+		}
+		return nil
+	})
+}
+
 // The configuration of a user pool.
 type UserPoolType struct {
 
@@ -6509,6 +7519,16 @@ type UserPoolType struct {
 	// Amazon Cognito uses the legacy behavior to determine the recovery method where
 	// SMS is preferred through email.
 	AccountRecoverySetting *AccountRecoverySettingType
+
+	// The names of the authentication context class reference (ACR) levels for the
+	// user pool. Amazon Cognito always returns the effective configuration, with
+	// default names merged in for any level that you haven't customized.
+	//
+	// Configuring custom ACR level names requires the Essentials or Plus feature
+	// plan. To activate this setting, your user pool must be in the [Essentials tier]or higher.
+	//
+	// [Essentials tier]: https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-essentials.html
+	AcrConfiguration map[string]AcrLevelConfigType
 
 	// The configuration for AdminCreateUser requests.
 	AdminCreateUserConfig *AdminCreateUserConfigType
@@ -6537,6 +7557,14 @@ type UserPoolType struct {
 	//
 	// [Using Your Own Domain for the Hosted UI]: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-add-custom-domain.html
 	CustomDomain *string
+
+	// The dynamic client registration configuration for the user pool. With dynamic
+	// client registration, applications can register their own app clients at runtime
+	// through the registration endpoint of your user pool domain. To activate this
+	// setting, your user pool must be in the [Essentials tier]or higher.
+	//
+	// [Essentials tier]: https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-essentials.html
+	DcrConfiguration *DcrConfigurationType
 
 	// When active, DeletionProtection prevents accidental deletion of your user pool.
 	// Before you can delete a user pool that you have protected against deletion, you
@@ -6726,21 +7754,33 @@ func (v *UserPoolType) SerializeMembers(s smithy.ShapeSerializer) {
 		v.AccountRecoverySetting.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.AcrConfiguration != nil {
+		serializeAcrConfigurationType(s, schemas.UserPoolType_AcrConfiguration, v.AcrConfiguration)
+	}
 	if v.AdminCreateUserConfig != nil {
 		s.WriteStruct(schemas.UserPoolType_AdminCreateUserConfig)
 		v.AdminCreateUserConfig.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeAliasAttributesListType(s, schemas.UserPoolType_AliasAttributes, v.AliasAttributes)
+	if v.AliasAttributes != nil {
+		serializeAliasAttributesListType(s, schemas.UserPoolType_AliasAttributes, v.AliasAttributes)
+	}
 	if v.Arn != nil {
 		s.WriteString(schemas.UserPoolType_Arn, *v.Arn)
 	}
-	serializeVerifiedAttributesListType(s, schemas.UserPoolType_AutoVerifiedAttributes, v.AutoVerifiedAttributes)
+	if v.AutoVerifiedAttributes != nil {
+		serializeVerifiedAttributesListType(s, schemas.UserPoolType_AutoVerifiedAttributes, v.AutoVerifiedAttributes)
+	}
 	if v.CreationDate != nil {
 		s.WriteTime(schemas.UserPoolType_CreationDate, *v.CreationDate)
 	}
 	if v.CustomDomain != nil {
 		s.WriteString(schemas.UserPoolType_CustomDomain, *v.CustomDomain)
+	}
+	if v.DcrConfiguration != nil {
+		s.WriteStruct(schemas.UserPoolType_DcrConfiguration)
+		v.DcrConfiguration.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.DeletionProtection != "" {
 		s.WriteString(schemas.UserPoolType_DeletionProtection, string(v.DeletionProtection))
@@ -6802,7 +7842,9 @@ func (v *UserPoolType) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Policies.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeSchemaAttributesListType(s, schemas.UserPoolType_SchemaAttributes, v.SchemaAttributes)
+	if v.SchemaAttributes != nil {
+		serializeSchemaAttributesListType(s, schemas.UserPoolType_SchemaAttributes, v.SchemaAttributes)
+	}
 	if v.SmsAuthenticationMessage != nil {
 		s.WriteString(schemas.UserPoolType_SmsAuthenticationMessage, *v.SmsAuthenticationMessage)
 	}
@@ -6830,11 +7872,15 @@ func (v *UserPoolType) SerializeMembers(s smithy.ShapeSerializer) {
 		v.UserPoolAddOns.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeUserPoolTagsType(s, schemas.UserPoolType_UserPoolTags, v.UserPoolTags)
+	if v.UserPoolTags != nil {
+		serializeUserPoolTagsType(s, schemas.UserPoolType_UserPoolTags, v.UserPoolTags)
+	}
 	if v.UserPoolTier != "" {
 		s.WriteString(schemas.UserPoolType_UserPoolTier, string(v.UserPoolTier))
 	}
-	serializeUsernameAttributesListType(s, schemas.UserPoolType_UsernameAttributes, v.UsernameAttributes)
+	if v.UsernameAttributes != nil {
+		serializeUsernameAttributesListType(s, schemas.UserPoolType_UsernameAttributes, v.UsernameAttributes)
+	}
 	if v.UsernameConfiguration != nil {
 		s.WriteStruct(schemas.UserPoolType_UsernameConfiguration)
 		v.UsernameConfiguration.SerializeMembers(s)
@@ -6852,6 +7898,8 @@ func (v *UserPoolType) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.UserPoolType_AccountRecoverySetting:
 			v.AccountRecoverySetting = &AccountRecoverySettingType{}
 			return v.AccountRecoverySetting.Deserialize(d)
+		case schemas.UserPoolType_AcrConfiguration:
+			return deserializeAcrConfigurationType(d, schemas.UserPoolType_AcrConfiguration, &v.AcrConfiguration)
 		case schemas.UserPoolType_AdminCreateUserConfig:
 			v.AdminCreateUserConfig = &AdminCreateUserConfigType{}
 			return v.AdminCreateUserConfig.Deserialize(d)
@@ -6868,6 +7916,9 @@ func (v *UserPoolType) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.UserPoolType_CustomDomain:
 			v.CustomDomain = new(string)
 			return d.ReadString(schemas.UserPoolType_CustomDomain, v.CustomDomain)
+		case schemas.UserPoolType_DcrConfiguration:
+			v.DcrConfiguration = &DcrConfigurationType{}
+			return v.DcrConfiguration.Deserialize(d)
 		case schemas.UserPoolType_DeletionProtection:
 			var ev string
 			if err := d.ReadString(schemas.UserPoolType_DeletionProtection, &ev); err != nil {
@@ -7025,11 +8076,15 @@ func (v *UserType) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *UserType) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAttributeListType(s, schemas.UserType_Attributes, v.Attributes)
+	if v.Attributes != nil {
+		serializeAttributeListType(s, schemas.UserType_Attributes, v.Attributes)
+	}
 	if v.Enabled != false {
 		s.WriteBool(schemas.UserType_Enabled, v.Enabled)
 	}
-	serializeMFAOptionListType(s, schemas.UserType_MFAOptions, v.MFAOptions)
+	if v.MFAOptions != nil {
+		serializeMFAOptionListType(s, schemas.UserType_MFAOptions, v.MFAOptions)
+	}
 	if v.UserCreateDate != nil {
 		s.WriteTime(schemas.UserType_UserCreateDate, *v.UserCreateDate)
 	}
@@ -7316,7 +8371,9 @@ func (v *WebAuthnCredentialDescription) SerializeMembers(s smithy.ShapeSerialize
 	if v.AuthenticatorAttachment != nil {
 		s.WriteString(schemas.WebAuthnCredentialDescription_AuthenticatorAttachment, *v.AuthenticatorAttachment)
 	}
-	serializeWebAuthnAuthenticatorTransportsList(s, schemas.WebAuthnCredentialDescription_AuthenticatorTransports, v.AuthenticatorTransports)
+	if v.AuthenticatorTransports != nil {
+		serializeWebAuthnAuthenticatorTransportsList(s, schemas.WebAuthnCredentialDescription_AuthenticatorTransports, v.AuthenticatorTransports)
+	}
 	if v.CreatedAt != nil {
 		s.WriteTime(schemas.WebAuthnCredentialDescription_CreatedAt, *v.CreatedAt)
 	}

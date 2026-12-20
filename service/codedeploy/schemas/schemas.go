@@ -4,4852 +4,4205 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AddTagsToOnPremisesInstances = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "AddTagsToOnPremisesInstances",
-}, smithy.ShapeTypeOperation, 0)
-
-var BatchGetApplicationRevisions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "BatchGetApplicationRevisions",
-}, smithy.ShapeTypeOperation, 0)
-
-var BatchGetApplications = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "BatchGetApplications",
-}, smithy.ShapeTypeOperation, 0)
-
-var BatchGetDeploymentGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "BatchGetDeploymentGroups",
-}, smithy.ShapeTypeOperation, 0)
-
-var BatchGetDeploymentInstances = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "BatchGetDeploymentInstances",
-}, smithy.ShapeTypeOperation, 0)
-
-var BatchGetDeployments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "BatchGetDeployments",
-}, smithy.ShapeTypeOperation, 0)
-
-var BatchGetDeploymentTargets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "BatchGetDeploymentTargets",
-}, smithy.ShapeTypeOperation, 0)
-
-var BatchGetOnPremisesInstances = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "BatchGetOnPremisesInstances",
-}, smithy.ShapeTypeOperation, 0)
-
-var ContinueDeployment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ContinueDeployment",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "CreateApplication",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateDeployment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "CreateDeployment",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateDeploymentConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "CreateDeploymentConfig",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateDeploymentGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "CreateDeploymentGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeleteApplication",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteDeploymentConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeleteDeploymentConfig",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteDeploymentGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeleteDeploymentGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteGitHubAccountToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeleteGitHubAccountToken",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteResourcesByExternalId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeleteResourcesByExternalId",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeregisterOnPremisesInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeregisterOnPremisesInstance",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "GetApplication",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetApplicationRevision = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "GetApplicationRevision",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetDeployment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "GetDeployment",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetDeploymentConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "GetDeploymentConfig",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetDeploymentGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "GetDeploymentGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetDeploymentInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "GetDeploymentInstance",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetDeploymentTarget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "GetDeploymentTarget",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetOnPremisesInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "GetOnPremisesInstance",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListApplicationRevisions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListApplicationRevisions",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListApplications = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListApplications",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListDeploymentConfigs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListDeploymentConfigs",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListDeploymentGroups = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListDeploymentGroups",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListDeploymentInstances = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListDeploymentInstances",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListDeployments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListDeployments",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListDeploymentTargets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListDeploymentTargets",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListGitHubAccountTokenNames = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListGitHubAccountTokenNames",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListOnPremisesInstances = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListOnPremisesInstances",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutLifecycleEventHookExecutionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "PutLifecycleEventHookExecutionStatus",
-}, smithy.ShapeTypeOperation, 0)
-
-var RegisterApplicationRevision = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "RegisterApplicationRevision",
-}, smithy.ShapeTypeOperation, 0)
-
-var RegisterOnPremisesInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "RegisterOnPremisesInstance",
-}, smithy.ShapeTypeOperation, 0)
-
-var RemoveTagsFromOnPremisesInstances = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "RemoveTagsFromOnPremisesInstances",
-}, smithy.ShapeTypeOperation, 0)
-
-var SkipWaitTimeForInstanceTermination = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "SkipWaitTimeForInstanceTermination",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopDeployment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "StopDeployment",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateApplication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "UpdateApplication",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateDeploymentGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "UpdateDeploymentGroup",
-}, smithy.ShapeTypeOperation, 0)
-
-var _CodeDeploy_20141006 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "CodeDeploy_20141006",
-}, smithy.ShapeTypeService, 0, &smithytraits.XMLNamespace{URI: "http://codedeploy.amazonaws.com/doc/2014-10-06/"})
-
-var CodeDeploy_20141006 = smithy.NewServiceSchema(_CodeDeploy_20141006, "2014-10-06")
-
-var _AdditionalDeploymentStatusInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "AdditionalDeploymentStatusInfo",
-}, smithy.ShapeTypeString, 0)
-
-var Alarm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "Alarm",
-}, smithy.ShapeTypeStructure, 1)
-var Alarm_name *smithy.Schema
-
-var AlarmConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "AlarmConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var AlarmConfiguration_enabled *smithy.Schema
-
-var AlarmConfiguration_ignorePollAlarmFailure *smithy.Schema
-
-var AlarmConfiguration_alarms *smithy.Schema
-
-var _AlarmList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "AlarmList",
-}, smithy.ShapeTypeList, 1)
-var _AlarmList_member *smithy.Schema
-
-var _AlarmName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "AlarmName",
-}, smithy.ShapeTypeString, 0)
-
-var AlarmsLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "AlarmsLimitExceededException",
-}, smithy.ShapeTypeStructure, 1)
-var AlarmsLimitExceededException_message *smithy.Schema
-
-var ApplicationAlreadyExistsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ApplicationAlreadyExistsException",
-}, smithy.ShapeTypeStructure, 1)
-var ApplicationAlreadyExistsException_message *smithy.Schema
-
-var ApplicationDoesNotExistException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ApplicationDoesNotExistException",
-}, smithy.ShapeTypeStructure, 1)
-var ApplicationDoesNotExistException_message *smithy.Schema
-
-var _ApplicationId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ApplicationId",
-}, smithy.ShapeTypeString, 0)
-
-var ApplicationInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ApplicationInfo",
-}, smithy.ShapeTypeStructure, 6)
-var ApplicationInfo_applicationId *smithy.Schema
-
-var ApplicationInfo_applicationName *smithy.Schema
-
-var ApplicationInfo_createTime *smithy.Schema
-
-var ApplicationInfo_linkedToGitHub *smithy.Schema
-
-var ApplicationInfo_gitHubAccountName *smithy.Schema
-
-var ApplicationInfo_computePlatform *smithy.Schema
-
-var ApplicationLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ApplicationLimitExceededException",
-}, smithy.ShapeTypeStructure, 1)
-var ApplicationLimitExceededException_message *smithy.Schema
-
-var _ApplicationName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ApplicationName",
-}, smithy.ShapeTypeString, 0)
-
-var ApplicationNameRequiredException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ApplicationNameRequiredException",
-}, smithy.ShapeTypeStructure, 1)
-var ApplicationNameRequiredException_message *smithy.Schema
-
-var ApplicationRevisionSortBy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ApplicationRevisionSortBy",
-}, smithy.ShapeTypeEnum, 3)
-var ApplicationRevisionSortBy_RegisterTime *smithy.Schema
-
-var ApplicationRevisionSortBy_FirstUsedTime *smithy.Schema
-
-var ApplicationRevisionSortBy_LastUsedTime *smithy.Schema
-
-var _ApplicationsInfoList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ApplicationsInfoList",
-}, smithy.ShapeTypeList, 1)
-var _ApplicationsInfoList_member *smithy.Schema
-
-var _ApplicationsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ApplicationsList",
-}, smithy.ShapeTypeList, 1)
-var _ApplicationsList_member *smithy.Schema
-
-var AppSpecContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "AppSpecContent",
-}, smithy.ShapeTypeStructure, 2)
-var AppSpecContent_content *smithy.Schema
-
-var AppSpecContent_sha256 *smithy.Schema
-
-var _Arn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "Arn",
-}, smithy.ShapeTypeString, 0)
-
-var ArnNotSupportedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ArnNotSupportedException",
-}, smithy.ShapeTypeStructure, 1)
-var ArnNotSupportedException_message *smithy.Schema
-
-var AutoRollbackConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "AutoRollbackConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var AutoRollbackConfiguration_enabled *smithy.Schema
-
-var AutoRollbackConfiguration_events *smithy.Schema
-
-var AutoRollbackEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "AutoRollbackEvent",
-}, smithy.ShapeTypeEnum, 3)
-var AutoRollbackEvent_DEPLOYMENT_FAILURE *smithy.Schema
-
-var AutoRollbackEvent_DEPLOYMENT_STOP_ON_ALARM *smithy.Schema
-
-var AutoRollbackEvent_DEPLOYMENT_STOP_ON_REQUEST *smithy.Schema
-
-var _AutoRollbackEventsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "AutoRollbackEventsList",
-}, smithy.ShapeTypeList, 1)
-var _AutoRollbackEventsList_member *smithy.Schema
-
-var AutoScalingGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "AutoScalingGroup",
-}, smithy.ShapeTypeStructure, 3)
-var AutoScalingGroup_name *smithy.Schema
-
-var AutoScalingGroup_hook *smithy.Schema
-
-var AutoScalingGroup_terminationHook *smithy.Schema
-
-var _AutoScalingGroupHook = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "AutoScalingGroupHook",
-}, smithy.ShapeTypeString, 0)
-
-var _AutoScalingGroupList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "AutoScalingGroupList",
-}, smithy.ShapeTypeList, 1)
-var _AutoScalingGroupList_member *smithy.Schema
-
-var _AutoScalingGroupName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "AutoScalingGroupName",
-}, smithy.ShapeTypeString, 0)
-
-var _AutoScalingGroupNameList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "AutoScalingGroupNameList",
-}, smithy.ShapeTypeList, 1)
-var _AutoScalingGroupNameList_member *smithy.Schema
-
-var BatchLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "BatchLimitExceededException",
-}, smithy.ShapeTypeStructure, 1)
-var BatchLimitExceededException_message *smithy.Schema
-
-var BlueGreenDeploymentConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "BlueGreenDeploymentConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var BlueGreenDeploymentConfiguration_terminateBlueInstancesOnDeploymentSuccess *smithy.Schema
-
-var BlueGreenDeploymentConfiguration_deploymentReadyOption *smithy.Schema
-
-var BlueGreenDeploymentConfiguration_greenFleetProvisioningOption *smithy.Schema
-
-var BlueInstanceTerminationOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "BlueInstanceTerminationOption",
-}, smithy.ShapeTypeStructure, 2)
-var BlueInstanceTerminationOption_action *smithy.Schema
-
-var BlueInstanceTerminationOption_terminationWaitTimeInMinutes *smithy.Schema
-
-var _Boolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "Boolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var BucketNameFilterRequiredException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "BucketNameFilterRequiredException",
-}, smithy.ShapeTypeStructure, 1)
-var BucketNameFilterRequiredException_message *smithy.Schema
-
-var BundleType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "BundleType",
-}, smithy.ShapeTypeEnum, 5)
-var BundleType_Tar *smithy.Schema
-
-var BundleType_TarGZip *smithy.Schema
-
-var BundleType_Zip *smithy.Schema
-
-var BundleType_YAML *smithy.Schema
-
-var BundleType_JSON *smithy.Schema
-
-var _CloudFormationResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "CloudFormationResourceType",
-}, smithy.ShapeTypeString, 0)
-
-var CloudFormationTarget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "CloudFormationTarget",
-}, smithy.ShapeTypeStructure, 7)
-var CloudFormationTarget_deploymentId *smithy.Schema
-
-var CloudFormationTarget_targetId *smithy.Schema
-
-var CloudFormationTarget_lastUpdatedAt *smithy.Schema
-
-var CloudFormationTarget_lifecycleEvents *smithy.Schema
-
-var CloudFormationTarget_status *smithy.Schema
-
-var CloudFormationTarget_resourceType *smithy.Schema
-
-var CloudFormationTarget_targetVersionWeight *smithy.Schema
-
-var _CommitId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "CommitId",
-}, smithy.ShapeTypeString, 0)
-
-var ComputePlatform = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ComputePlatform",
-}, smithy.ShapeTypeEnum, 3)
-var ComputePlatform_SERVER *smithy.Schema
-
-var ComputePlatform_LAMBDA *smithy.Schema
-
-var ComputePlatform_ECS *smithy.Schema
-
-var DeploymentAlreadyCompletedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentAlreadyCompletedException",
-}, smithy.ShapeTypeStructure, 1)
-var DeploymentAlreadyCompletedException_message *smithy.Schema
-
-var DeploymentConfigAlreadyExistsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentConfigAlreadyExistsException",
-}, smithy.ShapeTypeStructure, 1)
-var DeploymentConfigAlreadyExistsException_message *smithy.Schema
-
-var DeploymentConfigDoesNotExistException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentConfigDoesNotExistException",
-}, smithy.ShapeTypeStructure, 1)
-var DeploymentConfigDoesNotExistException_message *smithy.Schema
-
-var _DeploymentConfigId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentConfigId",
-}, smithy.ShapeTypeString, 0)
-
-var DeploymentConfigInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentConfigInfo",
-}, smithy.ShapeTypeStructure, 7)
-var DeploymentConfigInfo_deploymentConfigId *smithy.Schema
-
-var DeploymentConfigInfo_deploymentConfigName *smithy.Schema
-
-var DeploymentConfigInfo_minimumHealthyHosts *smithy.Schema
-
-var DeploymentConfigInfo_createTime *smithy.Schema
-
-var DeploymentConfigInfo_computePlatform *smithy.Schema
-
-var DeploymentConfigInfo_trafficRoutingConfig *smithy.Schema
-
-var DeploymentConfigInfo_zonalConfig *smithy.Schema
-
-var DeploymentConfigInUseException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentConfigInUseException",
-}, smithy.ShapeTypeStructure, 1)
-var DeploymentConfigInUseException_message *smithy.Schema
-
-var DeploymentConfigLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentConfigLimitExceededException",
-}, smithy.ShapeTypeStructure, 1)
-var DeploymentConfigLimitExceededException_message *smithy.Schema
-
-var _DeploymentConfigName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentConfigName",
-}, smithy.ShapeTypeString, 0)
-
-var DeploymentConfigNameRequiredException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentConfigNameRequiredException",
-}, smithy.ShapeTypeStructure, 1)
-var DeploymentConfigNameRequiredException_message *smithy.Schema
-
-var _DeploymentConfigsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentConfigsList",
-}, smithy.ShapeTypeList, 1)
-var _DeploymentConfigsList_member *smithy.Schema
-
-var DeploymentCreator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentCreator",
-}, smithy.ShapeTypeEnum, 8)
-var DeploymentCreator_User *smithy.Schema
-
-var DeploymentCreator_Autoscaling *smithy.Schema
-
-var DeploymentCreator_CodeDeployRollback *smithy.Schema
-
-var DeploymentCreator_CodeDeploy *smithy.Schema
-
-var DeploymentCreator_CodeDeployAutoUpdate *smithy.Schema
-
-var DeploymentCreator_CloudFormation *smithy.Schema
-
-var DeploymentCreator_CloudFormationRollback *smithy.Schema
-
-var DeploymentCreator_AutoscalingTermination *smithy.Schema
-
-var DeploymentDoesNotExistException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentDoesNotExistException",
-}, smithy.ShapeTypeStructure, 1)
-var DeploymentDoesNotExistException_message *smithy.Schema
-
-var DeploymentGroupAlreadyExistsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentGroupAlreadyExistsException",
-}, smithy.ShapeTypeStructure, 1)
-var DeploymentGroupAlreadyExistsException_message *smithy.Schema
-
-var DeploymentGroupDoesNotExistException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentGroupDoesNotExistException",
-}, smithy.ShapeTypeStructure, 1)
-var DeploymentGroupDoesNotExistException_message *smithy.Schema
-
-var _DeploymentGroupId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentGroupId",
-}, smithy.ShapeTypeString, 0)
-
-var DeploymentGroupInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentGroupInfo",
-}, smithy.ShapeTypeStructure, 23)
-var DeploymentGroupInfo_applicationName *smithy.Schema
-
-var DeploymentGroupInfo_deploymentGroupId *smithy.Schema
-
-var DeploymentGroupInfo_deploymentGroupName *smithy.Schema
-
-var DeploymentGroupInfo_deploymentConfigName *smithy.Schema
-
-var DeploymentGroupInfo_ec2TagFilters *smithy.Schema
-
-var DeploymentGroupInfo_onPremisesInstanceTagFilters *smithy.Schema
-
-var DeploymentGroupInfo_autoScalingGroups *smithy.Schema
-
-var DeploymentGroupInfo_serviceRoleArn *smithy.Schema
-
-var DeploymentGroupInfo_targetRevision *smithy.Schema
-
-var DeploymentGroupInfo_triggerConfigurations *smithy.Schema
-
-var DeploymentGroupInfo_alarmConfiguration *smithy.Schema
-
-var DeploymentGroupInfo_autoRollbackConfiguration *smithy.Schema
-
-var DeploymentGroupInfo_deploymentStyle *smithy.Schema
-
-var DeploymentGroupInfo_outdatedInstancesStrategy *smithy.Schema
-
-var DeploymentGroupInfo_blueGreenDeploymentConfiguration *smithy.Schema
-
-var DeploymentGroupInfo_loadBalancerInfo *smithy.Schema
-
-var DeploymentGroupInfo_lastSuccessfulDeployment *smithy.Schema
-
-var DeploymentGroupInfo_lastAttemptedDeployment *smithy.Schema
-
-var DeploymentGroupInfo_ec2TagSet *smithy.Schema
-
-var DeploymentGroupInfo_onPremisesTagSet *smithy.Schema
-
-var DeploymentGroupInfo_computePlatform *smithy.Schema
-
-var DeploymentGroupInfo_ecsServices *smithy.Schema
-
-var DeploymentGroupInfo_terminationHookEnabled *smithy.Schema
-
-var _DeploymentGroupInfoList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentGroupInfoList",
-}, smithy.ShapeTypeList, 1)
-var _DeploymentGroupInfoList_member *smithy.Schema
-
-var DeploymentGroupLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentGroupLimitExceededException",
-}, smithy.ShapeTypeStructure, 1)
-var DeploymentGroupLimitExceededException_message *smithy.Schema
-
-var _DeploymentGroupName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentGroupName",
-}, smithy.ShapeTypeString, 0)
-
-var DeploymentGroupNameRequiredException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentGroupNameRequiredException",
-}, smithy.ShapeTypeStructure, 1)
-var DeploymentGroupNameRequiredException_message *smithy.Schema
-
-var _DeploymentGroupsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentGroupsList",
-}, smithy.ShapeTypeList, 1)
-var _DeploymentGroupsList_member *smithy.Schema
-
-var _DeploymentId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentId",
-}, smithy.ShapeTypeString, 0)
-
-var DeploymentIdRequiredException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentIdRequiredException",
-}, smithy.ShapeTypeStructure, 1)
-var DeploymentIdRequiredException_message *smithy.Schema
-
-var DeploymentInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentInfo",
-}, smithy.ShapeTypeStructure, 31)
-var DeploymentInfo_applicationName *smithy.Schema
-
-var DeploymentInfo_deploymentGroupName *smithy.Schema
-
-var DeploymentInfo_deploymentConfigName *smithy.Schema
-
-var DeploymentInfo_deploymentId *smithy.Schema
-
-var DeploymentInfo_previousRevision *smithy.Schema
-
-var DeploymentInfo_revision *smithy.Schema
-
-var DeploymentInfo_status *smithy.Schema
-
-var DeploymentInfo_errorInformation *smithy.Schema
-
-var DeploymentInfo_createTime *smithy.Schema
-
-var DeploymentInfo_startTime *smithy.Schema
-
-var DeploymentInfo_completeTime *smithy.Schema
-
-var DeploymentInfo_deploymentOverview *smithy.Schema
-
-var DeploymentInfo_description *smithy.Schema
-
-var DeploymentInfo_creator *smithy.Schema
-
-var DeploymentInfo_ignoreApplicationStopFailures *smithy.Schema
-
-var DeploymentInfo_autoRollbackConfiguration *smithy.Schema
-
-var DeploymentInfo_updateOutdatedInstancesOnly *smithy.Schema
-
-var DeploymentInfo_rollbackInfo *smithy.Schema
-
-var DeploymentInfo_deploymentStyle *smithy.Schema
-
-var DeploymentInfo_targetInstances *smithy.Schema
-
-var DeploymentInfo_instanceTerminationWaitTimeStarted *smithy.Schema
-
-var DeploymentInfo_blueGreenDeploymentConfiguration *smithy.Schema
-
-var DeploymentInfo_loadBalancerInfo *smithy.Schema
-
-var DeploymentInfo_additionalDeploymentStatusInfo *smithy.Schema
-
-var DeploymentInfo_fileExistsBehavior *smithy.Schema
-
-var DeploymentInfo_deploymentMode *smithy.Schema
-
-var DeploymentInfo_deploymentStatusMessages *smithy.Schema
-
-var DeploymentInfo_computePlatform *smithy.Schema
-
-var DeploymentInfo_externalId *smithy.Schema
-
-var DeploymentInfo_relatedDeployments *smithy.Schema
-
-var DeploymentInfo_overrideAlarmConfiguration *smithy.Schema
-
-var DeploymentIsNotInReadyStateException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentIsNotInReadyStateException",
-}, smithy.ShapeTypeStructure, 1)
-var DeploymentIsNotInReadyStateException_message *smithy.Schema
-
-var DeploymentLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentLimitExceededException",
-}, smithy.ShapeTypeStructure, 1)
-var DeploymentLimitExceededException_message *smithy.Schema
-
-var DeploymentMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentMode",
-}, smithy.ShapeTypeEnum, 2)
-var DeploymentMode_STANDARD *smithy.Schema
-
-var DeploymentMode_RESTART *smithy.Schema
-
-var DeploymentNotStartedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentNotStartedException",
-}, smithy.ShapeTypeStructure, 1)
-var DeploymentNotStartedException_message *smithy.Schema
-
-var DeploymentOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentOption",
-}, smithy.ShapeTypeEnum, 2)
-var DeploymentOption_WITH_TRAFFIC_CONTROL *smithy.Schema
-
-var DeploymentOption_WITHOUT_TRAFFIC_CONTROL *smithy.Schema
-
-var DeploymentOverview = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentOverview",
-}, smithy.ShapeTypeStructure, 6)
-var DeploymentOverview_Pending *smithy.Schema
-
-var DeploymentOverview_InProgress *smithy.Schema
-
-var DeploymentOverview_Succeeded *smithy.Schema
-
-var DeploymentOverview_Failed *smithy.Schema
-
-var DeploymentOverview_Skipped *smithy.Schema
-
-var DeploymentOverview_Ready *smithy.Schema
-
-var DeploymentReadyAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentReadyAction",
-}, smithy.ShapeTypeEnum, 2)
-var DeploymentReadyAction_CONTINUE_DEPLOYMENT *smithy.Schema
-
-var DeploymentReadyAction_STOP_DEPLOYMENT *smithy.Schema
-
-var DeploymentReadyOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentReadyOption",
-}, smithy.ShapeTypeStructure, 2)
-var DeploymentReadyOption_actionOnTimeout *smithy.Schema
-
-var DeploymentReadyOption_waitTimeInMinutes *smithy.Schema
-
-var _DeploymentsInfoList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentsInfoList",
-}, smithy.ShapeTypeList, 1)
-var _DeploymentsInfoList_member *smithy.Schema
-
-var _DeploymentsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentsList",
-}, smithy.ShapeTypeList, 1)
-var _DeploymentsList_member *smithy.Schema
-
-var DeploymentStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentStatus",
-}, smithy.ShapeTypeEnum, 8)
-var DeploymentStatus_CREATED *smithy.Schema
-
-var DeploymentStatus_QUEUED *smithy.Schema
-
-var DeploymentStatus_IN_PROGRESS *smithy.Schema
-
-var DeploymentStatus_BAKING *smithy.Schema
-
-var DeploymentStatus_SUCCEEDED *smithy.Schema
-
-var DeploymentStatus_FAILED *smithy.Schema
-
-var DeploymentStatus_STOPPED *smithy.Schema
-
-var DeploymentStatus_READY *smithy.Schema
-
-var _DeploymentStatusList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentStatusList",
-}, smithy.ShapeTypeList, 1)
-var _DeploymentStatusList_member *smithy.Schema
-
-var _DeploymentStatusMessageList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentStatusMessageList",
-}, smithy.ShapeTypeList, 1)
-var _DeploymentStatusMessageList_member *smithy.Schema
-
-var DeploymentStyle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentStyle",
-}, smithy.ShapeTypeStructure, 2)
-var DeploymentStyle_deploymentType *smithy.Schema
-
-var DeploymentStyle_deploymentOption *smithy.Schema
-
-var DeploymentTarget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentTarget",
-}, smithy.ShapeTypeStructure, 5)
-var DeploymentTarget_deploymentTargetType *smithy.Schema
-
-var DeploymentTarget_instanceTarget *smithy.Schema
-
-var DeploymentTarget_lambdaTarget *smithy.Schema
-
-var DeploymentTarget_ecsTarget *smithy.Schema
-
-var DeploymentTarget_cloudFormationTarget *smithy.Schema
-
-var DeploymentTargetDoesNotExistException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentTargetDoesNotExistException",
-}, smithy.ShapeTypeStructure, 1)
-var DeploymentTargetDoesNotExistException_message *smithy.Schema
-
-var DeploymentTargetIdRequiredException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentTargetIdRequiredException",
-}, smithy.ShapeTypeStructure, 1)
-var DeploymentTargetIdRequiredException_message *smithy.Schema
-
-var _DeploymentTargetList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentTargetList",
-}, smithy.ShapeTypeList, 1)
-var _DeploymentTargetList_member *smithy.Schema
-
-var DeploymentTargetListSizeExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentTargetListSizeExceededException",
-}, smithy.ShapeTypeStructure, 1)
-var DeploymentTargetListSizeExceededException_message *smithy.Schema
-
-var DeploymentTargetType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentTargetType",
-}, smithy.ShapeTypeEnum, 4)
-var DeploymentTargetType_INSTANCE_TARGET *smithy.Schema
-
-var DeploymentTargetType_LAMBDA_TARGET *smithy.Schema
-
-var DeploymentTargetType_ECS_TARGET *smithy.Schema
-
-var DeploymentTargetType_CLOUDFORMATION_TARGET *smithy.Schema
-
-var DeploymentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentType",
-}, smithy.ShapeTypeEnum, 2)
-var DeploymentType_IN_PLACE *smithy.Schema
-
-var DeploymentType_BLUE_GREEN *smithy.Schema
-
-var DeploymentWaitType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeploymentWaitType",
-}, smithy.ShapeTypeEnum, 2)
-var DeploymentWaitType_READY_WAIT *smithy.Schema
-
-var DeploymentWaitType_TERMINATION_WAIT *smithy.Schema
-
-var _Description = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "Description",
-}, smithy.ShapeTypeString, 0)
-
-var DescriptionTooLongException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DescriptionTooLongException",
-}, smithy.ShapeTypeStructure, 1)
-var DescriptionTooLongException_message *smithy.Schema
-
-var Diagnostics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "Diagnostics",
-}, smithy.ShapeTypeStructure, 4)
-var Diagnostics_errorCode *smithy.Schema
-
-var Diagnostics_scriptName *smithy.Schema
-
-var Diagnostics_message *smithy.Schema
-
-var Diagnostics_logTail *smithy.Schema
-
-var _Duration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "Duration",
-}, smithy.ShapeTypeInteger, 0)
-
-var EC2TagFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "EC2TagFilter",
-}, smithy.ShapeTypeStructure, 3)
-var EC2TagFilter_Key *smithy.Schema
-
-var EC2TagFilter_Value *smithy.Schema
-
-var EC2TagFilter_Type *smithy.Schema
-
-var _EC2TagFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "EC2TagFilterList",
-}, smithy.ShapeTypeList, 1)
-var _EC2TagFilterList_member *smithy.Schema
-
-var EC2TagFilterType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "EC2TagFilterType",
-}, smithy.ShapeTypeEnum, 3)
-var EC2TagFilterType_KEY_ONLY *smithy.Schema
-
-var EC2TagFilterType_VALUE_ONLY *smithy.Schema
-
-var EC2TagFilterType_KEY_AND_VALUE *smithy.Schema
-
-var EC2TagSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "EC2TagSet",
-}, smithy.ShapeTypeStructure, 1)
-var EC2TagSet_ec2TagSetList *smithy.Schema
-
-var _EC2TagSetList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "EC2TagSetList",
-}, smithy.ShapeTypeList, 1)
-var _EC2TagSetList_member *smithy.Schema
-
-var _ECSClusterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ECSClusterName",
-}, smithy.ShapeTypeString, 0)
-
-var ECSService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ECSService",
-}, smithy.ShapeTypeStructure, 2)
-var ECSService_serviceName *smithy.Schema
-
-var ECSService_clusterName *smithy.Schema
-
-var _ECSServiceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ECSServiceList",
-}, smithy.ShapeTypeList, 1)
-var _ECSServiceList_member *smithy.Schema
-
-var ECSServiceMappingLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ECSServiceMappingLimitExceededException",
-}, smithy.ShapeTypeStructure, 1)
-var ECSServiceMappingLimitExceededException_message *smithy.Schema
-
-var _ECSServiceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ECSServiceName",
-}, smithy.ShapeTypeString, 0)
-
-var ECSTarget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ECSTarget",
-}, smithy.ShapeTypeStructure, 7)
-var ECSTarget_deploymentId *smithy.Schema
-
-var ECSTarget_targetId *smithy.Schema
-
-var ECSTarget_targetArn *smithy.Schema
-
-var ECSTarget_lastUpdatedAt *smithy.Schema
-
-var ECSTarget_lifecycleEvents *smithy.Schema
-
-var ECSTarget_status *smithy.Schema
-
-var ECSTarget_taskSetsInfo *smithy.Schema
-
-var ECSTaskSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ECSTaskSet",
-}, smithy.ShapeTypeStructure, 8)
-var ECSTaskSet_identifer *smithy.Schema
-
-var ECSTaskSet_desiredCount *smithy.Schema
-
-var ECSTaskSet_pendingCount *smithy.Schema
-
-var ECSTaskSet_runningCount *smithy.Schema
-
-var ECSTaskSet_status *smithy.Schema
-
-var ECSTaskSet_trafficWeight *smithy.Schema
-
-var ECSTaskSet_targetGroup *smithy.Schema
-
-var ECSTaskSet_taskSetLabel *smithy.Schema
-
-var _ECSTaskSetCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ECSTaskSetCount",
-}, smithy.ShapeTypeLong, 0)
-
-var _ECSTaskSetIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ECSTaskSetIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var _ECSTaskSetList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ECSTaskSetList",
-}, smithy.ShapeTypeList, 1)
-var _ECSTaskSetList_member *smithy.Schema
-
-var _ECSTaskSetStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ECSTaskSetStatus",
-}, smithy.ShapeTypeString, 0)
-
-var ELBInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ELBInfo",
-}, smithy.ShapeTypeStructure, 1)
-var ELBInfo_name *smithy.Schema
-
-var _ELBInfoList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ELBInfoList",
-}, smithy.ShapeTypeList, 1)
-var _ELBInfoList_member *smithy.Schema
-
-var _ELBName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ELBName",
-}, smithy.ShapeTypeString, 0)
-
-var ErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ErrorCode",
-}, smithy.ShapeTypeEnum, 34)
-var ErrorCode_AGENT_ISSUE *smithy.Schema
-
-var ErrorCode_ALARM_ACTIVE *smithy.Schema
-
-var ErrorCode_APPLICATION_MISSING *smithy.Schema
-
-var ErrorCode_AUTOSCALING_VALIDATION_ERROR *smithy.Schema
-
-var ErrorCode_AUTO_SCALING_CONFIGURATION *smithy.Schema
-
-var ErrorCode_AUTO_SCALING_IAM_ROLE_PERMISSIONS *smithy.Schema
-
-var ErrorCode_CODEDEPLOY_RESOURCE_CANNOT_BE_FOUND *smithy.Schema
-
-var ErrorCode_CUSTOMER_APPLICATION_UNHEALTHY *smithy.Schema
-
-var ErrorCode_DEPLOYMENT_GROUP_MISSING *smithy.Schema
-
-var ErrorCode_ECS_UPDATE_ERROR *smithy.Schema
-
-var ErrorCode_ELASTIC_LOAD_BALANCING_INVALID *smithy.Schema
-
-var ErrorCode_ELB_INVALID_INSTANCE *smithy.Schema
-
-var ErrorCode_HEALTH_CONSTRAINTS *smithy.Schema
-
-var ErrorCode_HEALTH_CONSTRAINTS_INVALID *smithy.Schema
-
-var ErrorCode_HOOK_EXECUTION_FAILURE *smithy.Schema
-
-var ErrorCode_IAM_ROLE_MISSING *smithy.Schema
-
-var ErrorCode_IAM_ROLE_PERMISSIONS *smithy.Schema
-
-var ErrorCode_INTERNAL_ERROR *smithy.Schema
-
-var ErrorCode_INVALID_ECS_SERVICE *smithy.Schema
-
-var ErrorCode_INVALID_LAMBDA_CONFIGURATION *smithy.Schema
-
-var ErrorCode_INVALID_LAMBDA_FUNCTION *smithy.Schema
-
-var ErrorCode_INVALID_REVISION *smithy.Schema
-
-var ErrorCode_MANUAL_STOP *smithy.Schema
-
-var ErrorCode_MISSING_BLUE_GREEN_DEPLOYMENT_CONFIGURATION *smithy.Schema
-
-var ErrorCode_MISSING_ELB_INFORMATION *smithy.Schema
-
-var ErrorCode_MISSING_GITHUB_TOKEN *smithy.Schema
-
-var ErrorCode_NO_EC2_SUBSCRIPTION *smithy.Schema
-
-var ErrorCode_NO_INSTANCES *smithy.Schema
-
-var ErrorCode_OVER_MAX_INSTANCES *smithy.Schema
-
-var ErrorCode_RESOURCE_LIMIT_EXCEEDED *smithy.Schema
-
-var ErrorCode_REVISION_MISSING *smithy.Schema
-
-var ErrorCode_THROTTLED *smithy.Schema
-
-var ErrorCode_TIMEOUT *smithy.Schema
-
-var ErrorCode_CLOUDFORMATION_STACK_FAILURE *smithy.Schema
-
-var ErrorInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ErrorInformation",
-}, smithy.ShapeTypeStructure, 2)
-var ErrorInformation_code *smithy.Schema
-
-var ErrorInformation_message *smithy.Schema
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _ETag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ETag",
-}, smithy.ShapeTypeString, 0)
-
-var _ExternalId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ExternalId",
-}, smithy.ShapeTypeString, 0)
-
-var FileExistsBehavior = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "FileExistsBehavior",
-}, smithy.ShapeTypeEnum, 3)
-var FileExistsBehavior_DISALLOW *smithy.Schema
-
-var FileExistsBehavior_OVERWRITE *smithy.Schema
-
-var FileExistsBehavior_RETAIN *smithy.Schema
-
-var _FilterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "FilterValue",
-}, smithy.ShapeTypeString, 0)
-
-var _FilterValueList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "FilterValueList",
-}, smithy.ShapeTypeList, 1)
-var _FilterValueList_member *smithy.Schema
-
-var GenericRevisionInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "GenericRevisionInfo",
-}, smithy.ShapeTypeStructure, 5)
-var GenericRevisionInfo_description *smithy.Schema
-
-var GenericRevisionInfo_deploymentGroups *smithy.Schema
-
-var GenericRevisionInfo_firstUsedTime *smithy.Schema
-
-var GenericRevisionInfo_lastUsedTime *smithy.Schema
-
-var GenericRevisionInfo_registerTime *smithy.Schema
-
-var GitHubAccountTokenDoesNotExistException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "GitHubAccountTokenDoesNotExistException",
-}, smithy.ShapeTypeStructure, 1)
-var GitHubAccountTokenDoesNotExistException_message *smithy.Schema
-
-var _GitHubAccountTokenName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "GitHubAccountTokenName",
-}, smithy.ShapeTypeString, 0)
-
-var _GitHubAccountTokenNameList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "GitHubAccountTokenNameList",
-}, smithy.ShapeTypeList, 1)
-var _GitHubAccountTokenNameList_member *smithy.Schema
-
-var GitHubAccountTokenNameRequiredException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "GitHubAccountTokenNameRequiredException",
-}, smithy.ShapeTypeStructure, 1)
-var GitHubAccountTokenNameRequiredException_message *smithy.Schema
-
-var GitHubLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "GitHubLocation",
-}, smithy.ShapeTypeStructure, 2)
-var GitHubLocation_repository *smithy.Schema
-
-var GitHubLocation_commitId *smithy.Schema
-
-var GreenFleetProvisioningAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "GreenFleetProvisioningAction",
-}, smithy.ShapeTypeEnum, 2)
-var GreenFleetProvisioningAction_DISCOVER_EXISTING *smithy.Schema
-
-var GreenFleetProvisioningAction_COPY_AUTO_SCALING_GROUP *smithy.Schema
-
-var GreenFleetProvisioningOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "GreenFleetProvisioningOption",
-}, smithy.ShapeTypeStructure, 1)
-var GreenFleetProvisioningOption_action *smithy.Schema
-
-var IamArnRequiredException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "IamArnRequiredException",
-}, smithy.ShapeTypeStructure, 1)
-var IamArnRequiredException_message *smithy.Schema
-
-var _IamSessionArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "IamSessionArn",
-}, smithy.ShapeTypeString, 0)
-
-var IamSessionArnAlreadyRegisteredException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "IamSessionArnAlreadyRegisteredException",
-}, smithy.ShapeTypeStructure, 1)
-var IamSessionArnAlreadyRegisteredException_message *smithy.Schema
-
-var _IamUserArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "IamUserArn",
-}, smithy.ShapeTypeString, 0)
-
-var IamUserArnAlreadyRegisteredException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "IamUserArnAlreadyRegisteredException",
-}, smithy.ShapeTypeStructure, 1)
-var IamUserArnAlreadyRegisteredException_message *smithy.Schema
-
-var IamUserArnRequiredException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "IamUserArnRequiredException",
-}, smithy.ShapeTypeStructure, 1)
-var IamUserArnRequiredException_message *smithy.Schema
-
-var InstanceAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InstanceAction",
-}, smithy.ShapeTypeEnum, 2)
-var InstanceAction_TERMINATE *smithy.Schema
-
-var InstanceAction_KEEP_ALIVE *smithy.Schema
-
-var _InstanceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InstanceArn",
-}, smithy.ShapeTypeString, 0)
-
-var _InstanceCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InstanceCount",
-}, smithy.ShapeTypeLong, 0)
-
-var InstanceDoesNotExistException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InstanceDoesNotExistException",
-}, smithy.ShapeTypeStructure, 1)
-var InstanceDoesNotExistException_message *smithy.Schema
-
-var _InstanceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InstanceId",
-}, smithy.ShapeTypeString, 0)
-
-var InstanceIdRequiredException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InstanceIdRequiredException",
-}, smithy.ShapeTypeStructure, 1)
-var InstanceIdRequiredException_message *smithy.Schema
-
-var InstanceInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InstanceInfo",
-}, smithy.ShapeTypeStructure, 7)
-var InstanceInfo_instanceName *smithy.Schema
-
-var InstanceInfo_iamSessionArn *smithy.Schema
-
-var InstanceInfo_iamUserArn *smithy.Schema
-
-var InstanceInfo_instanceArn *smithy.Schema
-
-var InstanceInfo_registerTime *smithy.Schema
-
-var InstanceInfo_deregisterTime *smithy.Schema
-
-var InstanceInfo_tags *smithy.Schema
-
-var _InstanceInfoList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InstanceInfoList",
-}, smithy.ShapeTypeList, 1)
-var _InstanceInfoList_member *smithy.Schema
-
-var InstanceLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InstanceLimitExceededException",
-}, smithy.ShapeTypeStructure, 1)
-var InstanceLimitExceededException_message *smithy.Schema
-
-var _InstanceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InstanceName",
-}, smithy.ShapeTypeString, 0)
-
-var InstanceNameAlreadyRegisteredException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InstanceNameAlreadyRegisteredException",
-}, smithy.ShapeTypeStructure, 1)
-var InstanceNameAlreadyRegisteredException_message *smithy.Schema
-
-var _InstanceNameList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InstanceNameList",
-}, smithy.ShapeTypeList, 1)
-var _InstanceNameList_member *smithy.Schema
-
-var InstanceNameRequiredException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InstanceNameRequiredException",
-}, smithy.ShapeTypeStructure, 1)
-var InstanceNameRequiredException_message *smithy.Schema
-
-var InstanceNotRegisteredException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InstanceNotRegisteredException",
-}, smithy.ShapeTypeStructure, 1)
-var InstanceNotRegisteredException_message *smithy.Schema
-
-var _InstancesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InstancesList",
-}, smithy.ShapeTypeList, 1)
-var _InstancesList_member *smithy.Schema
-
-var InstanceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InstanceStatus",
-}, smithy.ShapeTypeEnum, 7)
-var InstanceStatus_PENDING *smithy.Schema
-
-var InstanceStatus_IN_PROGRESS *smithy.Schema
-
-var InstanceStatus_SUCCEEDED *smithy.Schema
-
-var InstanceStatus_FAILED *smithy.Schema
-
-var InstanceStatus_SKIPPED *smithy.Schema
-
-var InstanceStatus_UNKNOWN *smithy.Schema
-
-var InstanceStatus_READY *smithy.Schema
-
-var _InstanceStatusList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InstanceStatusList",
-}, smithy.ShapeTypeList, 1)
-var _InstanceStatusList_member *smithy.Schema
-
-var InstanceSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InstanceSummary",
-}, smithy.ShapeTypeStructure, 6)
-var InstanceSummary_deploymentId *smithy.Schema
-
-var InstanceSummary_instanceId *smithy.Schema
-
-var InstanceSummary_status *smithy.Schema
-
-var InstanceSummary_lastUpdatedAt *smithy.Schema
-
-var InstanceSummary_lifecycleEvents *smithy.Schema
-
-var InstanceSummary_instanceType *smithy.Schema
-
-var _InstanceSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InstanceSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _InstanceSummaryList_member *smithy.Schema
-
-var InstanceTarget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InstanceTarget",
-}, smithy.ShapeTypeStructure, 7)
-var InstanceTarget_deploymentId *smithy.Schema
-
-var InstanceTarget_targetId *smithy.Schema
-
-var InstanceTarget_targetArn *smithy.Schema
-
-var InstanceTarget_status *smithy.Schema
-
-var InstanceTarget_lastUpdatedAt *smithy.Schema
-
-var InstanceTarget_lifecycleEvents *smithy.Schema
-
-var InstanceTarget_instanceLabel *smithy.Schema
-
-var InstanceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InstanceType",
-}, smithy.ShapeTypeEnum, 2)
-var InstanceType_BLUE *smithy.Schema
-
-var InstanceType_GREEN *smithy.Schema
-
-var _InstanceTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InstanceTypeList",
-}, smithy.ShapeTypeList, 1)
-var _InstanceTypeList_member *smithy.Schema
-
-var InvalidAlarmConfigException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidAlarmConfigException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidAlarmConfigException_message *smithy.Schema
-
-var InvalidApplicationNameException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidApplicationNameException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidApplicationNameException_message *smithy.Schema
-
-var InvalidArnException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidArnException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidArnException_message *smithy.Schema
-
-var InvalidAutoRollbackConfigException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidAutoRollbackConfigException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidAutoRollbackConfigException_message *smithy.Schema
-
-var InvalidAutoScalingGroupException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidAutoScalingGroupException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidAutoScalingGroupException_message *smithy.Schema
-
-var InvalidBlueGreenDeploymentConfigurationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidBlueGreenDeploymentConfigurationException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidBlueGreenDeploymentConfigurationException_message *smithy.Schema
-
-var InvalidBucketNameFilterException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidBucketNameFilterException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidBucketNameFilterException_message *smithy.Schema
-
-var InvalidComputePlatformException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidComputePlatformException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidComputePlatformException_message *smithy.Schema
-
-var InvalidDeployedStateFilterException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidDeployedStateFilterException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidDeployedStateFilterException_message *smithy.Schema
-
-var InvalidDeploymentConfigNameException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidDeploymentConfigNameException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidDeploymentConfigNameException_message *smithy.Schema
-
-var InvalidDeploymentGroupNameException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidDeploymentGroupNameException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidDeploymentGroupNameException_message *smithy.Schema
-
-var InvalidDeploymentIdException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidDeploymentIdException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidDeploymentIdException_message *smithy.Schema
-
-var InvalidDeploymentInstanceTypeException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidDeploymentInstanceTypeException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidDeploymentInstanceTypeException_message *smithy.Schema
-
-var InvalidDeploymentStatusException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidDeploymentStatusException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidDeploymentStatusException_message *smithy.Schema
-
-var InvalidDeploymentStyleException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidDeploymentStyleException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidDeploymentStyleException_message *smithy.Schema
-
-var InvalidDeploymentTargetIdException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidDeploymentTargetIdException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidDeploymentTargetIdException_message *smithy.Schema
-
-var InvalidDeploymentWaitTypeException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidDeploymentWaitTypeException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidDeploymentWaitTypeException_message *smithy.Schema
-
-var InvalidEC2TagCombinationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidEC2TagCombinationException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidEC2TagCombinationException_message *smithy.Schema
-
-var InvalidEC2TagException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidEC2TagException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidEC2TagException_message *smithy.Schema
-
-var InvalidECSServiceException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidECSServiceException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidECSServiceException_message *smithy.Schema
-
-var InvalidExternalIdException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidExternalIdException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidExternalIdException_message *smithy.Schema
-
-var InvalidFileExistsBehaviorException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidFileExistsBehaviorException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidFileExistsBehaviorException_message *smithy.Schema
-
-var InvalidGitHubAccountTokenException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidGitHubAccountTokenException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidGitHubAccountTokenException_message *smithy.Schema
-
-var InvalidGitHubAccountTokenNameException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidGitHubAccountTokenNameException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidGitHubAccountTokenNameException_message *smithy.Schema
-
-var InvalidIamSessionArnException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidIamSessionArnException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidIamSessionArnException_message *smithy.Schema
-
-var InvalidIamUserArnException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidIamUserArnException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidIamUserArnException_message *smithy.Schema
-
-var InvalidIgnoreApplicationStopFailuresValueException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidIgnoreApplicationStopFailuresValueException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidIgnoreApplicationStopFailuresValueException_message *smithy.Schema
-
-var InvalidInputException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidInputException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidInputException_message *smithy.Schema
-
-var InvalidInstanceNameException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidInstanceNameException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidInstanceNameException_message *smithy.Schema
-
-var InvalidInstanceStatusException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidInstanceStatusException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidInstanceStatusException_message *smithy.Schema
-
-var InvalidInstanceTypeException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidInstanceTypeException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidInstanceTypeException_message *smithy.Schema
-
-var InvalidKeyPrefixFilterException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidKeyPrefixFilterException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidKeyPrefixFilterException_message *smithy.Schema
-
-var InvalidLifecycleEventHookExecutionIdException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidLifecycleEventHookExecutionIdException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidLifecycleEventHookExecutionIdException_message *smithy.Schema
-
-var InvalidLifecycleEventHookExecutionStatusException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidLifecycleEventHookExecutionStatusException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidLifecycleEventHookExecutionStatusException_message *smithy.Schema
-
-var InvalidLoadBalancerInfoException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidLoadBalancerInfoException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidLoadBalancerInfoException_message *smithy.Schema
-
-var InvalidMinimumHealthyHostValueException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidMinimumHealthyHostValueException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidMinimumHealthyHostValueException_message *smithy.Schema
-
-var InvalidNextTokenException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidNextTokenException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidNextTokenException_message *smithy.Schema
-
-var InvalidOnPremisesTagCombinationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidOnPremisesTagCombinationException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidOnPremisesTagCombinationException_message *smithy.Schema
-
-var InvalidOperationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidOperationException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidOperationException_message *smithy.Schema
-
-var InvalidRegistrationStatusException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidRegistrationStatusException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidRegistrationStatusException_message *smithy.Schema
-
-var InvalidRevisionException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidRevisionException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidRevisionException_message *smithy.Schema
-
-var InvalidRoleException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidRoleException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidRoleException_message *smithy.Schema
-
-var InvalidSortByException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidSortByException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidSortByException_message *smithy.Schema
-
-var InvalidSortOrderException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidSortOrderException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidSortOrderException_message *smithy.Schema
-
-var InvalidTagException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidTagException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidTagException_message *smithy.Schema
-
-var InvalidTagFilterException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidTagFilterException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidTagFilterException_message *smithy.Schema
-
-var InvalidTagsToAddException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidTagsToAddException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidTagsToAddException_message *smithy.Schema
-
-var InvalidTargetFilterNameException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidTargetFilterNameException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidTargetFilterNameException_message *smithy.Schema
-
-var InvalidTargetGroupPairException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidTargetGroupPairException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidTargetGroupPairException_message *smithy.Schema
-
-var InvalidTargetInstancesException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidTargetInstancesException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidTargetInstancesException_message *smithy.Schema
-
-var InvalidTimeRangeException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidTimeRangeException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidTimeRangeException_message *smithy.Schema
-
-var InvalidTrafficRoutingConfigurationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidTrafficRoutingConfigurationException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidTrafficRoutingConfigurationException_message *smithy.Schema
-
-var InvalidTriggerConfigException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidTriggerConfigException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidTriggerConfigException_message *smithy.Schema
-
-var InvalidUpdateOutdatedInstancesOnlyValueException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidUpdateOutdatedInstancesOnlyValueException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidUpdateOutdatedInstancesOnlyValueException_message *smithy.Schema
-
-var InvalidZonalDeploymentConfigurationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "InvalidZonalDeploymentConfigurationException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidZonalDeploymentConfigurationException_message *smithy.Schema
-
-var _Key = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "Key",
-}, smithy.ShapeTypeString, 0)
-
-var _LambdaFunctionAlias = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "LambdaFunctionAlias",
-}, smithy.ShapeTypeString, 0)
-
-var LambdaFunctionInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "LambdaFunctionInfo",
-}, smithy.ShapeTypeStructure, 5)
-var LambdaFunctionInfo_functionName *smithy.Schema
-
-var LambdaFunctionInfo_functionAlias *smithy.Schema
-
-var LambdaFunctionInfo_currentVersion *smithy.Schema
-
-var LambdaFunctionInfo_targetVersion *smithy.Schema
-
-var LambdaFunctionInfo_targetVersionWeight *smithy.Schema
-
-var _LambdaFunctionName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "LambdaFunctionName",
-}, smithy.ShapeTypeString, 0)
-
-var LambdaTarget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "LambdaTarget",
-}, smithy.ShapeTypeStructure, 7)
-var LambdaTarget_deploymentId *smithy.Schema
-
-var LambdaTarget_targetId *smithy.Schema
-
-var LambdaTarget_targetArn *smithy.Schema
-
-var LambdaTarget_status *smithy.Schema
-
-var LambdaTarget_lastUpdatedAt *smithy.Schema
-
-var LambdaTarget_lifecycleEvents *smithy.Schema
-
-var LambdaTarget_lambdaFunctionInfo *smithy.Schema
-
-var LastDeploymentInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "LastDeploymentInfo",
-}, smithy.ShapeTypeStructure, 4)
-var LastDeploymentInfo_deploymentId *smithy.Schema
-
-var LastDeploymentInfo_status *smithy.Schema
-
-var LastDeploymentInfo_endTime *smithy.Schema
-
-var LastDeploymentInfo_createTime *smithy.Schema
-
-var LifecycleErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "LifecycleErrorCode",
-}, smithy.ShapeTypeEnum, 6)
-var LifecycleErrorCode_SUCCESS *smithy.Schema
-
-var LifecycleErrorCode_SCRIPT_MISSING *smithy.Schema
-
-var LifecycleErrorCode_SCRIPT_NOT_EXECUTABLE *smithy.Schema
-
-var LifecycleErrorCode_SCRIPT_TIMED_OUT *smithy.Schema
-
-var LifecycleErrorCode_SCRIPT_FAILED *smithy.Schema
-
-var LifecycleErrorCode_UNKNOWN_ERROR *smithy.Schema
-
-var LifecycleEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "LifecycleEvent",
-}, smithy.ShapeTypeStructure, 5)
-var LifecycleEvent_lifecycleEventName *smithy.Schema
-
-var LifecycleEvent_diagnostics *smithy.Schema
-
-var LifecycleEvent_startTime *smithy.Schema
-
-var LifecycleEvent_endTime *smithy.Schema
-
-var LifecycleEvent_status *smithy.Schema
-
-var LifecycleEventAlreadyCompletedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "LifecycleEventAlreadyCompletedException",
-}, smithy.ShapeTypeStructure, 1)
-var LifecycleEventAlreadyCompletedException_message *smithy.Schema
-
-var _LifecycleEventHookExecutionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "LifecycleEventHookExecutionId",
-}, smithy.ShapeTypeString, 0)
-
-var _LifecycleEventList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "LifecycleEventList",
-}, smithy.ShapeTypeList, 1)
-var _LifecycleEventList_member *smithy.Schema
-
-var _LifecycleEventName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "LifecycleEventName",
-}, smithy.ShapeTypeString, 0)
-
-var LifecycleEventStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "LifecycleEventStatus",
-}, smithy.ShapeTypeEnum, 6)
-var LifecycleEventStatus_PENDING *smithy.Schema
-
-var LifecycleEventStatus_IN_PROGRESS *smithy.Schema
-
-var LifecycleEventStatus_SUCCEEDED *smithy.Schema
-
-var LifecycleEventStatus_FAILED *smithy.Schema
-
-var LifecycleEventStatus_SKIPPED *smithy.Schema
-
-var LifecycleEventStatus_UNKNOWN *smithy.Schema
-
-var LifecycleHookLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "LifecycleHookLimitExceededException",
-}, smithy.ShapeTypeStructure, 1)
-var LifecycleHookLimitExceededException_message *smithy.Schema
-
-var _LifecycleMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "LifecycleMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _ListenerArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListenerArn",
-}, smithy.ShapeTypeString, 0)
-
-var _ListenerArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListenerArnList",
-}, smithy.ShapeTypeList, 1)
-var _ListenerArnList_member *smithy.Schema
-
-var ListStateFilterAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListStateFilterAction",
-}, smithy.ShapeTypeEnum, 3)
-var ListStateFilterAction_Include *smithy.Schema
-
-var ListStateFilterAction_Exclude *smithy.Schema
-
-var ListStateFilterAction_Ignore *smithy.Schema
-
-var LoadBalancerInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "LoadBalancerInfo",
-}, smithy.ShapeTypeStructure, 3)
-var LoadBalancerInfo_elbInfoList *smithy.Schema
-
-var LoadBalancerInfo_targetGroupInfoList *smithy.Schema
-
-var LoadBalancerInfo_targetGroupPairInfoList *smithy.Schema
-
-var _LogTail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "LogTail",
-}, smithy.ShapeTypeString, 0)
-
-var _Message = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "Message",
-}, smithy.ShapeTypeString, 0)
-
-var MinimumHealthyHosts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "MinimumHealthyHosts",
-}, smithy.ShapeTypeStructure, 2)
-var MinimumHealthyHosts_type *smithy.Schema
-
-var MinimumHealthyHosts_value *smithy.Schema
-
-var MinimumHealthyHostsPerZone = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "MinimumHealthyHostsPerZone",
-}, smithy.ShapeTypeStructure, 2)
-var MinimumHealthyHostsPerZone_type *smithy.Schema
-
-var MinimumHealthyHostsPerZone_value *smithy.Schema
-
-var MinimumHealthyHostsPerZoneType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "MinimumHealthyHostsPerZoneType",
-}, smithy.ShapeTypeEnum, 2)
-var MinimumHealthyHostsPerZoneType_HOST_COUNT *smithy.Schema
-
-var MinimumHealthyHostsPerZoneType_FLEET_PERCENT *smithy.Schema
-
-var _MinimumHealthyHostsPerZoneValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "MinimumHealthyHostsPerZoneValue",
-}, smithy.ShapeTypeInteger, 0)
-
-var MinimumHealthyHostsType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "MinimumHealthyHostsType",
-}, smithy.ShapeTypeEnum, 2)
-var MinimumHealthyHostsType_HOST_COUNT *smithy.Schema
-
-var MinimumHealthyHostsType_FLEET_PERCENT *smithy.Schema
-
-var _MinimumHealthyHostsValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "MinimumHealthyHostsValue",
-}, smithy.ShapeTypeInteger, 0)
-
-var MultipleIamArnsProvidedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "MultipleIamArnsProvidedException",
-}, smithy.ShapeTypeStructure, 1)
-var MultipleIamArnsProvidedException_message *smithy.Schema
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var _NullableBoolean = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "NullableBoolean",
-}, smithy.ShapeTypeBoolean, 0)
-
-var OnPremisesTagSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "OnPremisesTagSet",
-}, smithy.ShapeTypeStructure, 1)
-var OnPremisesTagSet_onPremisesTagSetList *smithy.Schema
-
-var _OnPremisesTagSetList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "OnPremisesTagSetList",
-}, smithy.ShapeTypeList, 1)
-var _OnPremisesTagSetList_member *smithy.Schema
-
-var OperationNotSupportedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "OperationNotSupportedException",
-}, smithy.ShapeTypeStructure, 1)
-var OperationNotSupportedException_message *smithy.Schema
-
-var OutdatedInstancesStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "OutdatedInstancesStrategy",
-}, smithy.ShapeTypeEnum, 2)
-var OutdatedInstancesStrategy_Update *smithy.Schema
-
-var OutdatedInstancesStrategy_Ignore *smithy.Schema
-
-var _Percentage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "Percentage",
-}, smithy.ShapeTypeInteger, 0)
-
-var RawString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "RawString",
-}, smithy.ShapeTypeStructure, 2)
-var RawString_content *smithy.Schema
-
-var RawString_sha256 *smithy.Schema
-
-var _RawStringContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "RawStringContent",
-}, smithy.ShapeTypeString, 0)
-
-var _RawStringSha256 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "RawStringSha256",
-}, smithy.ShapeTypeString, 0)
-
-var RegistrationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "RegistrationStatus",
-}, smithy.ShapeTypeEnum, 2)
-var RegistrationStatus_Registered *smithy.Schema
-
-var RegistrationStatus_Deregistered *smithy.Schema
-
-var RelatedDeployments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "RelatedDeployments",
-}, smithy.ShapeTypeStructure, 2)
-var RelatedDeployments_autoUpdateOutdatedInstancesRootDeploymentId *smithy.Schema
-
-var RelatedDeployments_autoUpdateOutdatedInstancesDeploymentIds *smithy.Schema
-
-var _Repository = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "Repository",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceArnRequiredException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ResourceArnRequiredException",
-}, smithy.ShapeTypeStructure, 1)
-var ResourceArnRequiredException_message *smithy.Schema
-
-var ResourceValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ResourceValidationException",
-}, smithy.ShapeTypeStructure, 1)
-var ResourceValidationException_message *smithy.Schema
-
-var RevisionDoesNotExistException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "RevisionDoesNotExistException",
-}, smithy.ShapeTypeStructure, 1)
-var RevisionDoesNotExistException_message *smithy.Schema
-
-var RevisionInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "RevisionInfo",
-}, smithy.ShapeTypeStructure, 2)
-var RevisionInfo_revisionLocation *smithy.Schema
-
-var RevisionInfo_genericRevisionInfo *smithy.Schema
-
-var _RevisionInfoList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "RevisionInfoList",
-}, smithy.ShapeTypeList, 1)
-var _RevisionInfoList_member *smithy.Schema
-
-var RevisionLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "RevisionLocation",
-}, smithy.ShapeTypeStructure, 5)
-var RevisionLocation_revisionType *smithy.Schema
-
-var RevisionLocation_s3Location *smithy.Schema
-
-var RevisionLocation_gitHubLocation *smithy.Schema
-
-var RevisionLocation_string *smithy.Schema
-
-var RevisionLocation_appSpecContent *smithy.Schema
-
-var _RevisionLocationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "RevisionLocationList",
-}, smithy.ShapeTypeList, 1)
-var _RevisionLocationList_member *smithy.Schema
-
-var RevisionLocationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "RevisionLocationType",
-}, smithy.ShapeTypeEnum, 4)
-var RevisionLocationType_S3 *smithy.Schema
-
-var RevisionLocationType_GitHub *smithy.Schema
-
-var RevisionLocationType_String *smithy.Schema
-
-var RevisionLocationType_AppSpecContent *smithy.Schema
-
-var RevisionRequiredException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "RevisionRequiredException",
-}, smithy.ShapeTypeStructure, 1)
-var RevisionRequiredException_message *smithy.Schema
-
-var _Role = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "Role",
-}, smithy.ShapeTypeString, 0)
-
-var RoleRequiredException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "RoleRequiredException",
-}, smithy.ShapeTypeStructure, 1)
-var RoleRequiredException_message *smithy.Schema
-
-var RollbackInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "RollbackInfo",
-}, smithy.ShapeTypeStructure, 3)
-var RollbackInfo_rollbackDeploymentId *smithy.Schema
-
-var RollbackInfo_rollbackTriggeringDeploymentId *smithy.Schema
-
-var RollbackInfo_rollbackMessage *smithy.Schema
-
-var _S3Bucket = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "S3Bucket",
-}, smithy.ShapeTypeString, 0)
-
-var _S3Key = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "S3Key",
-}, smithy.ShapeTypeString, 0)
-
-var S3Location = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "S3Location",
-}, smithy.ShapeTypeStructure, 5)
-var S3Location_bucket *smithy.Schema
-
-var S3Location_key *smithy.Schema
-
-var S3Location_bundleType *smithy.Schema
-
-var S3Location_version *smithy.Schema
-
-var S3Location_eTag *smithy.Schema
-
-var _ScriptName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ScriptName",
-}, smithy.ShapeTypeString, 0)
-
-var SortOrder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "SortOrder",
-}, smithy.ShapeTypeEnum, 2)
-var SortOrder_Ascending *smithy.Schema
-
-var SortOrder_Descending *smithy.Schema
-
-var StopStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "StopStatus",
-}, smithy.ShapeTypeEnum, 2)
-var StopStatus_PENDING *smithy.Schema
-
-var StopStatus_SUCCEEDED *smithy.Schema
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var TagFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TagFilter",
-}, smithy.ShapeTypeStructure, 3)
-var TagFilter_Key *smithy.Schema
-
-var TagFilter_Value *smithy.Schema
-
-var TagFilter_Type *smithy.Schema
-
-var _TagFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TagFilterList",
-}, smithy.ShapeTypeList, 1)
-var _TagFilterList_member *smithy.Schema
-
-var TagFilterType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TagFilterType",
-}, smithy.ShapeTypeEnum, 3)
-var TagFilterType_KEY_ONLY *smithy.Schema
-
-var TagFilterType_VALUE_ONLY *smithy.Schema
-
-var TagFilterType_KEY_AND_VALUE *smithy.Schema
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var TagLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TagLimitExceededException",
-}, smithy.ShapeTypeStructure, 1)
-var TagLimitExceededException_message *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var TagRequiredException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TagRequiredException",
-}, smithy.ShapeTypeStructure, 1)
-var TagRequiredException_message *smithy.Schema
-
-var TagSetListLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TagSetListLimitExceededException",
-}, smithy.ShapeTypeStructure, 1)
-var TagSetListLimitExceededException_message *smithy.Schema
-
-var _TargetArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TargetArn",
-}, smithy.ShapeTypeString, 0)
-
-var TargetFilterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TargetFilterName",
-}, smithy.ShapeTypeEnum, 2)
-var TargetFilterName_TARGET_STATUS *smithy.Schema
-
-var TargetFilterName_SERVER_INSTANCE_LABEL *smithy.Schema
-
-var _TargetFilters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TargetFilters",
-}, smithy.ShapeTypeMap, 2)
-var _TargetFilters_key *smithy.Schema
-
-var _TargetFilters_value *smithy.Schema
-
-var TargetGroupInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TargetGroupInfo",
-}, smithy.ShapeTypeStructure, 1)
-var TargetGroupInfo_name *smithy.Schema
-
-var _TargetGroupInfoList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TargetGroupInfoList",
-}, smithy.ShapeTypeList, 1)
-var _TargetGroupInfoList_member *smithy.Schema
-
-var _TargetGroupName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TargetGroupName",
-}, smithy.ShapeTypeString, 0)
-
-var TargetGroupPairInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TargetGroupPairInfo",
-}, smithy.ShapeTypeStructure, 3)
-var TargetGroupPairInfo_targetGroups *smithy.Schema
-
-var TargetGroupPairInfo_prodTrafficRoute *smithy.Schema
-
-var TargetGroupPairInfo_testTrafficRoute *smithy.Schema
-
-var _TargetGroupPairInfoList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TargetGroupPairInfoList",
-}, smithy.ShapeTypeList, 1)
-var _TargetGroupPairInfoList_member *smithy.Schema
-
-var _TargetId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TargetId",
-}, smithy.ShapeTypeString, 0)
-
-var _TargetIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TargetIdList",
-}, smithy.ShapeTypeList, 1)
-var _TargetIdList_member *smithy.Schema
-
-var TargetInstances = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TargetInstances",
-}, smithy.ShapeTypeStructure, 3)
-var TargetInstances_tagFilters *smithy.Schema
-
-var TargetInstances_autoScalingGroups *smithy.Schema
-
-var TargetInstances_ec2TagSet *smithy.Schema
-
-var TargetLabel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TargetLabel",
-}, smithy.ShapeTypeEnum, 2)
-var TargetLabel_BLUE *smithy.Schema
-
-var TargetLabel_GREEN *smithy.Schema
-
-var TargetStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TargetStatus",
-}, smithy.ShapeTypeEnum, 7)
-var TargetStatus_PENDING *smithy.Schema
-
-var TargetStatus_IN_PROGRESS *smithy.Schema
-
-var TargetStatus_SUCCEEDED *smithy.Schema
-
-var TargetStatus_FAILED *smithy.Schema
-
-var TargetStatus_SKIPPED *smithy.Schema
-
-var TargetStatus_UNKNOWN *smithy.Schema
-
-var TargetStatus_READY *smithy.Schema
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1)
-var ThrottlingException_message *smithy.Schema
-
-var _Time = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "Time",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var TimeBasedCanary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TimeBasedCanary",
-}, smithy.ShapeTypeStructure, 2)
-var TimeBasedCanary_canaryPercentage *smithy.Schema
-
-var TimeBasedCanary_canaryInterval *smithy.Schema
-
-var TimeBasedLinear = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TimeBasedLinear",
-}, smithy.ShapeTypeStructure, 2)
-var TimeBasedLinear_linearPercentage *smithy.Schema
-
-var TimeBasedLinear_linearInterval *smithy.Schema
-
-var TimeRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TimeRange",
-}, smithy.ShapeTypeStructure, 2)
-var TimeRange_start *smithy.Schema
-
-var TimeRange_end *smithy.Schema
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var TrafficRoute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TrafficRoute",
-}, smithy.ShapeTypeStructure, 1)
-var TrafficRoute_listenerArns *smithy.Schema
-
-var TrafficRoutingConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TrafficRoutingConfig",
-}, smithy.ShapeTypeStructure, 3)
-var TrafficRoutingConfig_type *smithy.Schema
-
-var TrafficRoutingConfig_timeBasedCanary *smithy.Schema
-
-var TrafficRoutingConfig_timeBasedLinear *smithy.Schema
-
-var TrafficRoutingType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TrafficRoutingType",
-}, smithy.ShapeTypeEnum, 3)
-var TrafficRoutingType_TimeBasedCanary *smithy.Schema
-
-var TrafficRoutingType_TimeBasedLinear *smithy.Schema
-
-var TrafficRoutingType_AllAtOnce *smithy.Schema
-
-var _TrafficWeight = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TrafficWeight",
-}, smithy.ShapeTypeDouble, 0)
-
-var TriggerConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TriggerConfig",
-}, smithy.ShapeTypeStructure, 3)
-var TriggerConfig_triggerName *smithy.Schema
-
-var TriggerConfig_triggerTargetArn *smithy.Schema
-
-var TriggerConfig_triggerEvents *smithy.Schema
-
-var _TriggerConfigList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TriggerConfigList",
-}, smithy.ShapeTypeList, 1)
-var _TriggerConfigList_member *smithy.Schema
-
-var TriggerEventType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TriggerEventType",
-}, smithy.ShapeTypeEnum, 10)
-var TriggerEventType_DEPLOYMENT_START *smithy.Schema
-
-var TriggerEventType_DEPLOYMENT_SUCCESS *smithy.Schema
-
-var TriggerEventType_DEPLOYMENT_FAILURE *smithy.Schema
-
-var TriggerEventType_DEPLOYMENT_STOP *smithy.Schema
-
-var TriggerEventType_DEPLOYMENT_ROLLBACK *smithy.Schema
-
-var TriggerEventType_DEPLOYMENT_READY *smithy.Schema
-
-var TriggerEventType_INSTANCE_START *smithy.Schema
-
-var TriggerEventType_INSTANCE_SUCCESS *smithy.Schema
-
-var TriggerEventType_INSTANCE_FAILURE *smithy.Schema
-
-var TriggerEventType_INSTANCE_READY *smithy.Schema
-
-var _TriggerEventTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TriggerEventTypeList",
-}, smithy.ShapeTypeList, 1)
-var _TriggerEventTypeList_member *smithy.Schema
-
-var _TriggerName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TriggerName",
-}, smithy.ShapeTypeString, 0)
-
-var _TriggerTargetArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TriggerTargetArn",
-}, smithy.ShapeTypeString, 0)
-
-var TriggerTargetsLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TriggerTargetsLimitExceededException",
-}, smithy.ShapeTypeStructure, 1)
-var TriggerTargetsLimitExceededException_message *smithy.Schema
-
-var UnsupportedActionForDeploymentTypeException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "UnsupportedActionForDeploymentTypeException",
-}, smithy.ShapeTypeStructure, 1)
-var UnsupportedActionForDeploymentTypeException_message *smithy.Schema
-
-var _Value = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "Value",
-}, smithy.ShapeTypeString, 0)
-
-var _Version = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "Version",
-}, smithy.ShapeTypeString, 0)
-
-var _VersionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "VersionId",
-}, smithy.ShapeTypeString, 0)
-
-var _WaitTimeInMins = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "WaitTimeInMins",
-}, smithy.ShapeTypeInteger, 0)
-
-var _WaitTimeInSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "WaitTimeInSeconds",
-}, smithy.ShapeTypeLong, 0)
-
-var ZonalConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ZonalConfig",
-}, smithy.ShapeTypeStructure, 3)
-var ZonalConfig_firstZoneMonitorDurationInSeconds *smithy.Schema
-
-var ZonalConfig_monitorDurationInSeconds *smithy.Schema
-
-var ZonalConfig_minimumHealthyHostsPerZone *smithy.Schema
-
-var AddTagsToOnPremisesInstancesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "AddTagsToOnPremisesInstancesInput",
-}, smithy.ShapeTypeStructure, 2)
-var AddTagsToOnPremisesInstancesInput_tags *smithy.Schema
-
-var AddTagsToOnPremisesInstancesInput_instanceNames *smithy.Schema
-
-var BatchGetApplicationRevisionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "BatchGetApplicationRevisionsInput",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetApplicationRevisionsInput_applicationName *smithy.Schema
-
-var BatchGetApplicationRevisionsInput_revisions *smithy.Schema
-
-var BatchGetApplicationRevisionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "BatchGetApplicationRevisionsOutput",
-}, smithy.ShapeTypeStructure, 3)
-var BatchGetApplicationRevisionsOutput_applicationName *smithy.Schema
-
-var BatchGetApplicationRevisionsOutput_errorMessage *smithy.Schema
-
-var BatchGetApplicationRevisionsOutput_revisions *smithy.Schema
-
-var BatchGetApplicationsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "BatchGetApplicationsInput",
-}, smithy.ShapeTypeStructure, 1)
-var BatchGetApplicationsInput_applicationNames *smithy.Schema
-
-var BatchGetApplicationsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "BatchGetApplicationsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var BatchGetApplicationsOutput_applicationsInfo *smithy.Schema
-
-var BatchGetDeploymentGroupsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "BatchGetDeploymentGroupsInput",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetDeploymentGroupsInput_applicationName *smithy.Schema
-
-var BatchGetDeploymentGroupsInput_deploymentGroupNames *smithy.Schema
-
-var BatchGetDeploymentGroupsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "BatchGetDeploymentGroupsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetDeploymentGroupsOutput_deploymentGroupsInfo *smithy.Schema
-
-var BatchGetDeploymentGroupsOutput_errorMessage *smithy.Schema
-
-var BatchGetDeploymentInstancesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "BatchGetDeploymentInstancesInput",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetDeploymentInstancesInput_deploymentId *smithy.Schema
-
-var BatchGetDeploymentInstancesInput_instanceIds *smithy.Schema
-
-var BatchGetDeploymentInstancesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "BatchGetDeploymentInstancesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetDeploymentInstancesOutput_instancesSummary *smithy.Schema
-
-var BatchGetDeploymentInstancesOutput_errorMessage *smithy.Schema
-
-var BatchGetDeploymentsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "BatchGetDeploymentsInput",
-}, smithy.ShapeTypeStructure, 1)
-var BatchGetDeploymentsInput_deploymentIds *smithy.Schema
-
-var BatchGetDeploymentsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "BatchGetDeploymentsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var BatchGetDeploymentsOutput_deploymentsInfo *smithy.Schema
-
-var BatchGetDeploymentTargetsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "BatchGetDeploymentTargetsInput",
-}, smithy.ShapeTypeStructure, 2)
-var BatchGetDeploymentTargetsInput_deploymentId *smithy.Schema
-
-var BatchGetDeploymentTargetsInput_targetIds *smithy.Schema
-
-var BatchGetDeploymentTargetsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "BatchGetDeploymentTargetsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var BatchGetDeploymentTargetsOutput_deploymentTargets *smithy.Schema
-
-var BatchGetOnPremisesInstancesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "BatchGetOnPremisesInstancesInput",
-}, smithy.ShapeTypeStructure, 1)
-var BatchGetOnPremisesInstancesInput_instanceNames *smithy.Schema
-
-var BatchGetOnPremisesInstancesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "BatchGetOnPremisesInstancesOutput",
-}, smithy.ShapeTypeStructure, 1)
-var BatchGetOnPremisesInstancesOutput_instanceInfos *smithy.Schema
-
-var ContinueDeploymentInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ContinueDeploymentInput",
-}, smithy.ShapeTypeStructure, 2)
-var ContinueDeploymentInput_deploymentId *smithy.Schema
-
-var ContinueDeploymentInput_deploymentWaitType *smithy.Schema
-
-var CreateApplicationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "CreateApplicationInput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateApplicationInput_applicationName *smithy.Schema
-
-var CreateApplicationInput_computePlatform *smithy.Schema
-
-var CreateApplicationInput_tags *smithy.Schema
-
-var CreateApplicationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "CreateApplicationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateApplicationOutput_applicationId *smithy.Schema
-
-var CreateDeploymentConfigInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "CreateDeploymentConfigInput",
-}, smithy.ShapeTypeStructure, 5)
-var CreateDeploymentConfigInput_deploymentConfigName *smithy.Schema
-
-var CreateDeploymentConfigInput_minimumHealthyHosts *smithy.Schema
-
-var CreateDeploymentConfigInput_trafficRoutingConfig *smithy.Schema
-
-var CreateDeploymentConfigInput_computePlatform *smithy.Schema
-
-var CreateDeploymentConfigInput_zonalConfig *smithy.Schema
-
-var CreateDeploymentConfigOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "CreateDeploymentConfigOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateDeploymentConfigOutput_deploymentConfigId *smithy.Schema
-
-var CreateDeploymentGroupInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "CreateDeploymentGroupInput",
-}, smithy.ShapeTypeStructure, 19)
-var CreateDeploymentGroupInput_applicationName *smithy.Schema
-
-var CreateDeploymentGroupInput_deploymentGroupName *smithy.Schema
-
-var CreateDeploymentGroupInput_deploymentConfigName *smithy.Schema
-
-var CreateDeploymentGroupInput_ec2TagFilters *smithy.Schema
-
-var CreateDeploymentGroupInput_onPremisesInstanceTagFilters *smithy.Schema
-
-var CreateDeploymentGroupInput_autoScalingGroups *smithy.Schema
-
-var CreateDeploymentGroupInput_serviceRoleArn *smithy.Schema
-
-var CreateDeploymentGroupInput_triggerConfigurations *smithy.Schema
-
-var CreateDeploymentGroupInput_alarmConfiguration *smithy.Schema
-
-var CreateDeploymentGroupInput_autoRollbackConfiguration *smithy.Schema
-
-var CreateDeploymentGroupInput_outdatedInstancesStrategy *smithy.Schema
-
-var CreateDeploymentGroupInput_deploymentStyle *smithy.Schema
-
-var CreateDeploymentGroupInput_blueGreenDeploymentConfiguration *smithy.Schema
-
-var CreateDeploymentGroupInput_loadBalancerInfo *smithy.Schema
-
-var CreateDeploymentGroupInput_ec2TagSet *smithy.Schema
-
-var CreateDeploymentGroupInput_ecsServices *smithy.Schema
-
-var CreateDeploymentGroupInput_onPremisesTagSet *smithy.Schema
-
-var CreateDeploymentGroupInput_tags *smithy.Schema
-
-var CreateDeploymentGroupInput_terminationHookEnabled *smithy.Schema
-
-var CreateDeploymentGroupOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "CreateDeploymentGroupOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateDeploymentGroupOutput_deploymentGroupId *smithy.Schema
-
-var CreateDeploymentInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "CreateDeploymentInput",
-}, smithy.ShapeTypeStructure, 12)
-var CreateDeploymentInput_applicationName *smithy.Schema
-
-var CreateDeploymentInput_deploymentGroupName *smithy.Schema
-
-var CreateDeploymentInput_revision *smithy.Schema
-
-var CreateDeploymentInput_deploymentConfigName *smithy.Schema
-
-var CreateDeploymentInput_description *smithy.Schema
-
-var CreateDeploymentInput_ignoreApplicationStopFailures *smithy.Schema
-
-var CreateDeploymentInput_targetInstances *smithy.Schema
-
-var CreateDeploymentInput_autoRollbackConfiguration *smithy.Schema
-
-var CreateDeploymentInput_updateOutdatedInstancesOnly *smithy.Schema
-
-var CreateDeploymentInput_fileExistsBehavior *smithy.Schema
-
-var CreateDeploymentInput_deploymentMode *smithy.Schema
-
-var CreateDeploymentInput_overrideAlarmConfiguration *smithy.Schema
-
-var CreateDeploymentOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "CreateDeploymentOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateDeploymentOutput_deploymentId *smithy.Schema
-
-var DeleteApplicationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeleteApplicationInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteApplicationInput_applicationName *smithy.Schema
-
-var DeleteDeploymentConfigInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeleteDeploymentConfigInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteDeploymentConfigInput_deploymentConfigName *smithy.Schema
-
-var DeleteDeploymentGroupInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeleteDeploymentGroupInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteDeploymentGroupInput_applicationName *smithy.Schema
-
-var DeleteDeploymentGroupInput_deploymentGroupName *smithy.Schema
-
-var DeleteDeploymentGroupOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeleteDeploymentGroupOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteDeploymentGroupOutput_hooksNotCleanedUp *smithy.Schema
-
-var DeleteGitHubAccountTokenInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeleteGitHubAccountTokenInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteGitHubAccountTokenInput_tokenName *smithy.Schema
-
-var DeleteGitHubAccountTokenOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeleteGitHubAccountTokenOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteGitHubAccountTokenOutput_tokenName *smithy.Schema
-
-var DeleteResourcesByExternalIdInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeleteResourcesByExternalIdInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteResourcesByExternalIdInput_externalId *smithy.Schema
-
-var DeleteResourcesByExternalIdOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeleteResourcesByExternalIdOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeregisterOnPremisesInstanceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "DeregisterOnPremisesInstanceInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeregisterOnPremisesInstanceInput_instanceName *smithy.Schema
-
-var GetApplicationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "GetApplicationInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetApplicationInput_applicationName *smithy.Schema
-
-var GetApplicationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "GetApplicationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetApplicationOutput_application *smithy.Schema
-
-var GetApplicationRevisionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "GetApplicationRevisionInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetApplicationRevisionInput_applicationName *smithy.Schema
-
-var GetApplicationRevisionInput_revision *smithy.Schema
-
-var GetApplicationRevisionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "GetApplicationRevisionOutput",
-}, smithy.ShapeTypeStructure, 3)
-var GetApplicationRevisionOutput_applicationName *smithy.Schema
-
-var GetApplicationRevisionOutput_revision *smithy.Schema
-
-var GetApplicationRevisionOutput_revisionInfo *smithy.Schema
-
-var GetDeploymentConfigInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "GetDeploymentConfigInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetDeploymentConfigInput_deploymentConfigName *smithy.Schema
-
-var GetDeploymentConfigOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "GetDeploymentConfigOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetDeploymentConfigOutput_deploymentConfigInfo *smithy.Schema
-
-var GetDeploymentGroupInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "GetDeploymentGroupInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetDeploymentGroupInput_applicationName *smithy.Schema
-
-var GetDeploymentGroupInput_deploymentGroupName *smithy.Schema
-
-var GetDeploymentGroupOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "GetDeploymentGroupOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetDeploymentGroupOutput_deploymentGroupInfo *smithy.Schema
-
-var GetDeploymentInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "GetDeploymentInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetDeploymentInput_deploymentId *smithy.Schema
-
-var GetDeploymentInstanceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "GetDeploymentInstanceInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetDeploymentInstanceInput_deploymentId *smithy.Schema
-
-var GetDeploymentInstanceInput_instanceId *smithy.Schema
-
-var GetDeploymentInstanceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "GetDeploymentInstanceOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetDeploymentInstanceOutput_instanceSummary *smithy.Schema
-
-var GetDeploymentOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "GetDeploymentOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetDeploymentOutput_deploymentInfo *smithy.Schema
-
-var GetDeploymentTargetInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "GetDeploymentTargetInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetDeploymentTargetInput_deploymentId *smithy.Schema
-
-var GetDeploymentTargetInput_targetId *smithy.Schema
-
-var GetDeploymentTargetOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "GetDeploymentTargetOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetDeploymentTargetOutput_deploymentTarget *smithy.Schema
-
-var GetOnPremisesInstanceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "GetOnPremisesInstanceInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetOnPremisesInstanceInput_instanceName *smithy.Schema
-
-var GetOnPremisesInstanceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "GetOnPremisesInstanceOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetOnPremisesInstanceOutput_instanceInfo *smithy.Schema
-
-var ListApplicationRevisionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListApplicationRevisionsInput",
-}, smithy.ShapeTypeStructure, 7)
-var ListApplicationRevisionsInput_applicationName *smithy.Schema
-
-var ListApplicationRevisionsInput_sortBy *smithy.Schema
-
-var ListApplicationRevisionsInput_sortOrder *smithy.Schema
-
-var ListApplicationRevisionsInput_s3Bucket *smithy.Schema
-
-var ListApplicationRevisionsInput_s3KeyPrefix *smithy.Schema
-
-var ListApplicationRevisionsInput_deployed *smithy.Schema
-
-var ListApplicationRevisionsInput_nextToken *smithy.Schema
-
-var ListApplicationRevisionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListApplicationRevisionsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListApplicationRevisionsOutput_revisions *smithy.Schema
-
-var ListApplicationRevisionsOutput_nextToken *smithy.Schema
-
-var ListApplicationsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListApplicationsInput",
-}, smithy.ShapeTypeStructure, 1)
-var ListApplicationsInput_nextToken *smithy.Schema
-
-var ListApplicationsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListApplicationsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListApplicationsOutput_applications *smithy.Schema
-
-var ListApplicationsOutput_nextToken *smithy.Schema
-
-var ListDeploymentConfigsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListDeploymentConfigsInput",
-}, smithy.ShapeTypeStructure, 1)
-var ListDeploymentConfigsInput_nextToken *smithy.Schema
-
-var ListDeploymentConfigsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListDeploymentConfigsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListDeploymentConfigsOutput_deploymentConfigsList *smithy.Schema
-
-var ListDeploymentConfigsOutput_nextToken *smithy.Schema
-
-var ListDeploymentGroupsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListDeploymentGroupsInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListDeploymentGroupsInput_applicationName *smithy.Schema
-
-var ListDeploymentGroupsInput_nextToken *smithy.Schema
-
-var ListDeploymentGroupsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListDeploymentGroupsOutput",
-}, smithy.ShapeTypeStructure, 3)
-var ListDeploymentGroupsOutput_applicationName *smithy.Schema
-
-var ListDeploymentGroupsOutput_deploymentGroups *smithy.Schema
-
-var ListDeploymentGroupsOutput_nextToken *smithy.Schema
-
-var ListDeploymentInstancesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListDeploymentInstancesInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListDeploymentInstancesInput_deploymentId *smithy.Schema
-
-var ListDeploymentInstancesInput_nextToken *smithy.Schema
-
-var ListDeploymentInstancesInput_instanceStatusFilter *smithy.Schema
-
-var ListDeploymentInstancesInput_instanceTypeFilter *smithy.Schema
-
-var ListDeploymentInstancesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListDeploymentInstancesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListDeploymentInstancesOutput_instancesList *smithy.Schema
-
-var ListDeploymentInstancesOutput_nextToken *smithy.Schema
-
-var ListDeploymentsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListDeploymentsInput",
-}, smithy.ShapeTypeStructure, 6)
-var ListDeploymentsInput_applicationName *smithy.Schema
-
-var ListDeploymentsInput_deploymentGroupName *smithy.Schema
-
-var ListDeploymentsInput_externalId *smithy.Schema
-
-var ListDeploymentsInput_includeOnlyStatuses *smithy.Schema
-
-var ListDeploymentsInput_createTimeRange *smithy.Schema
-
-var ListDeploymentsInput_nextToken *smithy.Schema
-
-var ListDeploymentsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListDeploymentsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListDeploymentsOutput_deployments *smithy.Schema
-
-var ListDeploymentsOutput_nextToken *smithy.Schema
-
-var ListDeploymentTargetsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListDeploymentTargetsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListDeploymentTargetsInput_deploymentId *smithy.Schema
-
-var ListDeploymentTargetsInput_nextToken *smithy.Schema
-
-var ListDeploymentTargetsInput_targetFilters *smithy.Schema
-
-var ListDeploymentTargetsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListDeploymentTargetsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListDeploymentTargetsOutput_targetIds *smithy.Schema
-
-var ListDeploymentTargetsOutput_nextToken *smithy.Schema
-
-var ListGitHubAccountTokenNamesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListGitHubAccountTokenNamesInput",
-}, smithy.ShapeTypeStructure, 1)
-var ListGitHubAccountTokenNamesInput_nextToken *smithy.Schema
-
-var ListGitHubAccountTokenNamesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListGitHubAccountTokenNamesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListGitHubAccountTokenNamesOutput_tokenNameList *smithy.Schema
-
-var ListGitHubAccountTokenNamesOutput_nextToken *smithy.Schema
-
-var ListOnPremisesInstancesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListOnPremisesInstancesInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListOnPremisesInstancesInput_registrationStatus *smithy.Schema
-
-var ListOnPremisesInstancesInput_tagFilters *smithy.Schema
-
-var ListOnPremisesInstancesInput_nextToken *smithy.Schema
-
-var ListOnPremisesInstancesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListOnPremisesInstancesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListOnPremisesInstancesOutput_instanceNames *smithy.Schema
-
-var ListOnPremisesInstancesOutput_nextToken *smithy.Schema
-
-var ListTagsForResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListTagsForResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListTagsForResourceInput_ResourceArn *smithy.Schema
-
-var ListTagsForResourceInput_NextToken *smithy.Schema
-
-var ListTagsForResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "ListTagsForResourceOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListTagsForResourceOutput_Tags *smithy.Schema
-
-var ListTagsForResourceOutput_NextToken *smithy.Schema
-
-var PutLifecycleEventHookExecutionStatusInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "PutLifecycleEventHookExecutionStatusInput",
-}, smithy.ShapeTypeStructure, 3)
-var PutLifecycleEventHookExecutionStatusInput_deploymentId *smithy.Schema
-
-var PutLifecycleEventHookExecutionStatusInput_lifecycleEventHookExecutionId *smithy.Schema
-
-var PutLifecycleEventHookExecutionStatusInput_status *smithy.Schema
-
-var PutLifecycleEventHookExecutionStatusOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "PutLifecycleEventHookExecutionStatusOutput",
-}, smithy.ShapeTypeStructure, 1)
-var PutLifecycleEventHookExecutionStatusOutput_lifecycleEventHookExecutionId *smithy.Schema
-
-var RegisterApplicationRevisionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "RegisterApplicationRevisionInput",
-}, smithy.ShapeTypeStructure, 3)
-var RegisterApplicationRevisionInput_applicationName *smithy.Schema
-
-var RegisterApplicationRevisionInput_description *smithy.Schema
-
-var RegisterApplicationRevisionInput_revision *smithy.Schema
-
-var RegisterOnPremisesInstanceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "RegisterOnPremisesInstanceInput",
-}, smithy.ShapeTypeStructure, 3)
-var RegisterOnPremisesInstanceInput_instanceName *smithy.Schema
-
-var RegisterOnPremisesInstanceInput_iamSessionArn *smithy.Schema
-
-var RegisterOnPremisesInstanceInput_iamUserArn *smithy.Schema
-
-var RemoveTagsFromOnPremisesInstancesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "RemoveTagsFromOnPremisesInstancesInput",
-}, smithy.ShapeTypeStructure, 2)
-var RemoveTagsFromOnPremisesInstancesInput_tags *smithy.Schema
-
-var RemoveTagsFromOnPremisesInstancesInput_instanceNames *smithy.Schema
-
-var SkipWaitTimeForInstanceTerminationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "SkipWaitTimeForInstanceTerminationInput",
-}, smithy.ShapeTypeStructure, 1)
-var SkipWaitTimeForInstanceTerminationInput_deploymentId *smithy.Schema
-
-var StopDeploymentInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "StopDeploymentInput",
-}, smithy.ShapeTypeStructure, 2)
-var StopDeploymentInput_deploymentId *smithy.Schema
-
-var StopDeploymentInput_autoRollbackEnabled *smithy.Schema
-
-var StopDeploymentOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "StopDeploymentOutput",
-}, smithy.ShapeTypeStructure, 2)
-var StopDeploymentOutput_status *smithy.Schema
-
-var StopDeploymentOutput_statusMessage *smithy.Schema
-
-var TagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TagResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceInput_ResourceArn *smithy.Schema
-
-var TagResourceInput_Tags *smithy.Schema
-
-var TagResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "TagResourceOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "UntagResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceInput_ResourceArn *smithy.Schema
-
-var UntagResourceInput_TagKeys *smithy.Schema
-
-var UntagResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "UntagResourceOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateApplicationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "UpdateApplicationInput",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateApplicationInput_applicationName *smithy.Schema
-
-var UpdateApplicationInput_newApplicationName *smithy.Schema
-
-var UpdateDeploymentGroupInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "UpdateDeploymentGroupInput",
-}, smithy.ShapeTypeStructure, 19)
-var UpdateDeploymentGroupInput_applicationName *smithy.Schema
-
-var UpdateDeploymentGroupInput_currentDeploymentGroupName *smithy.Schema
-
-var UpdateDeploymentGroupInput_newDeploymentGroupName *smithy.Schema
-
-var UpdateDeploymentGroupInput_deploymentConfigName *smithy.Schema
-
-var UpdateDeploymentGroupInput_ec2TagFilters *smithy.Schema
-
-var UpdateDeploymentGroupInput_onPremisesInstanceTagFilters *smithy.Schema
-
-var UpdateDeploymentGroupInput_autoScalingGroups *smithy.Schema
-
-var UpdateDeploymentGroupInput_serviceRoleArn *smithy.Schema
-
-var UpdateDeploymentGroupInput_triggerConfigurations *smithy.Schema
-
-var UpdateDeploymentGroupInput_alarmConfiguration *smithy.Schema
-
-var UpdateDeploymentGroupInput_autoRollbackConfiguration *smithy.Schema
-
-var UpdateDeploymentGroupInput_outdatedInstancesStrategy *smithy.Schema
-
-var UpdateDeploymentGroupInput_deploymentStyle *smithy.Schema
-
-var UpdateDeploymentGroupInput_blueGreenDeploymentConfiguration *smithy.Schema
-
-var UpdateDeploymentGroupInput_loadBalancerInfo *smithy.Schema
-
-var UpdateDeploymentGroupInput_ec2TagSet *smithy.Schema
-
-var UpdateDeploymentGroupInput_ecsServices *smithy.Schema
-
-var UpdateDeploymentGroupInput_onPremisesTagSet *smithy.Schema
-
-var UpdateDeploymentGroupInput_terminationHookEnabled *smithy.Schema
-
-var UpdateDeploymentGroupOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.codedeploy",
-	Name:      "UpdateDeploymentGroupOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateDeploymentGroupOutput_hooksNotCleanedUp *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	Alarm_name = Alarm.AddMember("name", _AlarmName)
-
-	_AlarmList_member = _AlarmList.AddMember("member", Alarm)
-
-	AlarmConfiguration_enabled = AlarmConfiguration.AddMember("enabled", _Boolean)
-
-	AlarmConfiguration_ignorePollAlarmFailure = AlarmConfiguration.AddMember("ignorePollAlarmFailure", _Boolean)
-
-	AlarmConfiguration_alarms = AlarmConfiguration.AddMember("alarms", _AlarmList)
-
-	AlarmsLimitExceededException_message = AlarmsLimitExceededException.AddMember("message", _Message)
-
-	ApplicationAlreadyExistsException_message = ApplicationAlreadyExistsException.AddMember("message", _Message)
-
-	ApplicationDoesNotExistException_message = ApplicationDoesNotExistException.AddMember("message", _Message)
-
-	ComputePlatform_SERVER = ComputePlatform.AddMember("SERVER", smithyprelude.Unit)
-
-	ComputePlatform_LAMBDA = ComputePlatform.AddMember("LAMBDA", smithyprelude.Unit)
-
-	ComputePlatform_ECS = ComputePlatform.AddMember("ECS", smithyprelude.Unit)
-
-	ApplicationInfo_applicationId = ApplicationInfo.AddMember("applicationId", _ApplicationId)
-
-	ApplicationInfo_applicationName = ApplicationInfo.AddMember("applicationName", _ApplicationName)
-
-	ApplicationInfo_createTime = ApplicationInfo.AddMember("createTime", _Timestamp)
-
-	ApplicationInfo_linkedToGitHub = ApplicationInfo.AddMember("linkedToGitHub", _Boolean)
-
-	ApplicationInfo_gitHubAccountName = ApplicationInfo.AddMember("gitHubAccountName", _GitHubAccountTokenName)
-
-	ApplicationInfo_computePlatform = ApplicationInfo.AddMember("computePlatform", ComputePlatform)
-
-	ApplicationLimitExceededException_message = ApplicationLimitExceededException.AddMember("message", _Message)
-
-	ApplicationNameRequiredException_message = ApplicationNameRequiredException.AddMember("message", _Message)
-
-	ApplicationRevisionSortBy_RegisterTime = ApplicationRevisionSortBy.AddMember("RegisterTime", smithyprelude.Unit)
-
-	ApplicationRevisionSortBy_FirstUsedTime = ApplicationRevisionSortBy.AddMember("FirstUsedTime", smithyprelude.Unit)
-
-	ApplicationRevisionSortBy_LastUsedTime = ApplicationRevisionSortBy.AddMember("LastUsedTime", smithyprelude.Unit)
-
-	_ApplicationsInfoList_member = _ApplicationsInfoList.AddMember("member", ApplicationInfo)
-
-	_ApplicationsList_member = _ApplicationsList.AddMember("member", _ApplicationName)
-
-	AppSpecContent_content = AppSpecContent.AddMember("content", _RawStringContent)
-
-	AppSpecContent_sha256 = AppSpecContent.AddMember("sha256", _RawStringSha256)
-
-	ArnNotSupportedException_message = ArnNotSupportedException.AddMember("message", _Message)
-
-	AutoRollbackEvent_DEPLOYMENT_FAILURE = AutoRollbackEvent.AddMember("DEPLOYMENT_FAILURE", smithyprelude.Unit)
-
-	AutoRollbackEvent_DEPLOYMENT_STOP_ON_ALARM = AutoRollbackEvent.AddMember("DEPLOYMENT_STOP_ON_ALARM", smithyprelude.Unit)
-
-	AutoRollbackEvent_DEPLOYMENT_STOP_ON_REQUEST = AutoRollbackEvent.AddMember("DEPLOYMENT_STOP_ON_REQUEST", smithyprelude.Unit)
-
-	_AutoRollbackEventsList_member = _AutoRollbackEventsList.AddMember("member", AutoRollbackEvent)
-
-	AutoRollbackConfiguration_enabled = AutoRollbackConfiguration.AddMember("enabled", _Boolean)
-
-	AutoRollbackConfiguration_events = AutoRollbackConfiguration.AddMember("events", _AutoRollbackEventsList)
-
-	AutoScalingGroup_name = AutoScalingGroup.AddMember("name", _AutoScalingGroupName)
-
-	AutoScalingGroup_hook = AutoScalingGroup.AddMember("hook", _AutoScalingGroupHook)
-
-	AutoScalingGroup_terminationHook = AutoScalingGroup.AddMember("terminationHook", _AutoScalingGroupHook)
-
-	_AutoScalingGroupList_member = _AutoScalingGroupList.AddMember("member", AutoScalingGroup)
-
-	_AutoScalingGroupNameList_member = _AutoScalingGroupNameList.AddMember("member", _AutoScalingGroupName)
-
-	BatchLimitExceededException_message = BatchLimitExceededException.AddMember("message", _Message)
-
-	InstanceAction_TERMINATE = InstanceAction.AddMember("TERMINATE", smithyprelude.Unit)
-
-	InstanceAction_KEEP_ALIVE = InstanceAction.AddMember("KEEP_ALIVE", smithyprelude.Unit)
-
-	BlueInstanceTerminationOption_action = BlueInstanceTerminationOption.AddMember("action", InstanceAction)
-
-	BlueInstanceTerminationOption_terminationWaitTimeInMinutes = BlueInstanceTerminationOption.AddMember("terminationWaitTimeInMinutes", _Duration)
-
-	DeploymentReadyAction_CONTINUE_DEPLOYMENT = DeploymentReadyAction.AddMember("CONTINUE_DEPLOYMENT", smithyprelude.Unit)
-
-	DeploymentReadyAction_STOP_DEPLOYMENT = DeploymentReadyAction.AddMember("STOP_DEPLOYMENT", smithyprelude.Unit)
-
-	DeploymentReadyOption_actionOnTimeout = DeploymentReadyOption.AddMember("actionOnTimeout", DeploymentReadyAction)
-
-	DeploymentReadyOption_waitTimeInMinutes = DeploymentReadyOption.AddMember("waitTimeInMinutes", _Duration)
-
-	GreenFleetProvisioningAction_DISCOVER_EXISTING = GreenFleetProvisioningAction.AddMember("DISCOVER_EXISTING", smithyprelude.Unit)
-
-	GreenFleetProvisioningAction_COPY_AUTO_SCALING_GROUP = GreenFleetProvisioningAction.AddMember("COPY_AUTO_SCALING_GROUP", smithyprelude.Unit)
-
-	GreenFleetProvisioningOption_action = GreenFleetProvisioningOption.AddMember("action", GreenFleetProvisioningAction)
-
-	BlueGreenDeploymentConfiguration_terminateBlueInstancesOnDeploymentSuccess = BlueGreenDeploymentConfiguration.AddMember("terminateBlueInstancesOnDeploymentSuccess", BlueInstanceTerminationOption)
-
-	BlueGreenDeploymentConfiguration_deploymentReadyOption = BlueGreenDeploymentConfiguration.AddMember("deploymentReadyOption", DeploymentReadyOption)
-
-	BlueGreenDeploymentConfiguration_greenFleetProvisioningOption = BlueGreenDeploymentConfiguration.AddMember("greenFleetProvisioningOption", GreenFleetProvisioningOption)
-
-	BucketNameFilterRequiredException_message = BucketNameFilterRequiredException.AddMember("message", _Message)
-
-	BundleType_Tar = BundleType.AddMember("Tar", smithyprelude.Unit)
-
-	BundleType_TarGZip = BundleType.AddMember("TarGZip", smithyprelude.Unit)
-
-	BundleType_Zip = BundleType.AddMember("Zip", smithyprelude.Unit)
-
-	BundleType_YAML = BundleType.AddMember("YAML", smithyprelude.Unit)
-
-	BundleType_JSON = BundleType.AddMember("JSON", smithyprelude.Unit)
-
-	LifecycleErrorCode_SUCCESS = LifecycleErrorCode.AddMember("SUCCESS", smithyprelude.Unit)
-
-	LifecycleErrorCode_SCRIPT_MISSING = LifecycleErrorCode.AddMember("SCRIPT_MISSING", smithyprelude.Unit)
-
-	LifecycleErrorCode_SCRIPT_NOT_EXECUTABLE = LifecycleErrorCode.AddMember("SCRIPT_NOT_EXECUTABLE", smithyprelude.Unit)
-
-	LifecycleErrorCode_SCRIPT_TIMED_OUT = LifecycleErrorCode.AddMember("SCRIPT_TIMED_OUT", smithyprelude.Unit)
-
-	LifecycleErrorCode_SCRIPT_FAILED = LifecycleErrorCode.AddMember("SCRIPT_FAILED", smithyprelude.Unit)
-
-	LifecycleErrorCode_UNKNOWN_ERROR = LifecycleErrorCode.AddMember("UNKNOWN_ERROR", smithyprelude.Unit)
-
-	Diagnostics_errorCode = Diagnostics.AddMember("errorCode", LifecycleErrorCode)
-
-	Diagnostics_scriptName = Diagnostics.AddMember("scriptName", _ScriptName)
-
-	Diagnostics_message = Diagnostics.AddMember("message", _LifecycleMessage)
-
-	Diagnostics_logTail = Diagnostics.AddMember("logTail", _LogTail)
-
-	LifecycleEventStatus_PENDING = LifecycleEventStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	LifecycleEventStatus_IN_PROGRESS = LifecycleEventStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	LifecycleEventStatus_SUCCEEDED = LifecycleEventStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	LifecycleEventStatus_FAILED = LifecycleEventStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	LifecycleEventStatus_SKIPPED = LifecycleEventStatus.AddMember("SKIPPED", smithyprelude.Unit)
-
-	LifecycleEventStatus_UNKNOWN = LifecycleEventStatus.AddMember("UNKNOWN", smithyprelude.Unit)
-
-	LifecycleEvent_lifecycleEventName = LifecycleEvent.AddMember("lifecycleEventName", _LifecycleEventName)
-
-	LifecycleEvent_diagnostics = LifecycleEvent.AddMember("diagnostics", Diagnostics)
-
-	LifecycleEvent_startTime = LifecycleEvent.AddMember("startTime", _Timestamp)
-
-	LifecycleEvent_endTime = LifecycleEvent.AddMember("endTime", _Timestamp)
-
-	LifecycleEvent_status = LifecycleEvent.AddMember("status", LifecycleEventStatus)
-
-	_LifecycleEventList_member = _LifecycleEventList.AddMember("member", LifecycleEvent)
-
-	TargetStatus_PENDING = TargetStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	TargetStatus_IN_PROGRESS = TargetStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	TargetStatus_SUCCEEDED = TargetStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	TargetStatus_FAILED = TargetStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	TargetStatus_SKIPPED = TargetStatus.AddMember("SKIPPED", smithyprelude.Unit)
-
-	TargetStatus_UNKNOWN = TargetStatus.AddMember("UNKNOWN", smithyprelude.Unit)
-
-	TargetStatus_READY = TargetStatus.AddMember("READY", smithyprelude.Unit)
-
-	CloudFormationTarget_deploymentId = CloudFormationTarget.AddMember("deploymentId", _DeploymentId)
-
-	CloudFormationTarget_targetId = CloudFormationTarget.AddMember("targetId", _TargetId)
-
-	CloudFormationTarget_lastUpdatedAt = CloudFormationTarget.AddMember("lastUpdatedAt", _Time)
-
-	CloudFormationTarget_lifecycleEvents = CloudFormationTarget.AddMember("lifecycleEvents", _LifecycleEventList)
-
-	CloudFormationTarget_status = CloudFormationTarget.AddMember("status", TargetStatus)
-
-	CloudFormationTarget_resourceType = CloudFormationTarget.AddMember("resourceType", _CloudFormationResourceType)
-
-	CloudFormationTarget_targetVersionWeight = CloudFormationTarget.AddMember("targetVersionWeight", _TrafficWeight)
-
-	DeploymentAlreadyCompletedException_message = DeploymentAlreadyCompletedException.AddMember("message", _Message)
-
-	DeploymentConfigAlreadyExistsException_message = DeploymentConfigAlreadyExistsException.AddMember("message", _Message)
-
-	DeploymentConfigDoesNotExistException_message = DeploymentConfigDoesNotExistException.AddMember("message", _Message)
-
-	MinimumHealthyHostsType_HOST_COUNT = MinimumHealthyHostsType.AddMember("HOST_COUNT", smithyprelude.Unit)
-
-	MinimumHealthyHostsType_FLEET_PERCENT = MinimumHealthyHostsType.AddMember("FLEET_PERCENT", smithyprelude.Unit)
-
-	MinimumHealthyHosts_type = MinimumHealthyHosts.AddMember("type", MinimumHealthyHostsType)
-
-	MinimumHealthyHosts_value = MinimumHealthyHosts.AddMember("value", _MinimumHealthyHostsValue)
-
-	TrafficRoutingType_TimeBasedCanary = TrafficRoutingType.AddMember("TimeBasedCanary", smithyprelude.Unit)
-
-	TrafficRoutingType_TimeBasedLinear = TrafficRoutingType.AddMember("TimeBasedLinear", smithyprelude.Unit)
-
-	TrafficRoutingType_AllAtOnce = TrafficRoutingType.AddMember("AllAtOnce", smithyprelude.Unit)
-
-	TimeBasedCanary_canaryPercentage = TimeBasedCanary.AddMember("canaryPercentage", _Percentage)
-
-	TimeBasedCanary_canaryInterval = TimeBasedCanary.AddMember("canaryInterval", _WaitTimeInMins)
-
-	TimeBasedLinear_linearPercentage = TimeBasedLinear.AddMember("linearPercentage", _Percentage)
-
-	TimeBasedLinear_linearInterval = TimeBasedLinear.AddMember("linearInterval", _WaitTimeInMins)
-
-	TrafficRoutingConfig_type = TrafficRoutingConfig.AddMember("type", TrafficRoutingType)
-
-	TrafficRoutingConfig_timeBasedCanary = TrafficRoutingConfig.AddMember("timeBasedCanary", TimeBasedCanary)
-
-	TrafficRoutingConfig_timeBasedLinear = TrafficRoutingConfig.AddMember("timeBasedLinear", TimeBasedLinear)
-
-	MinimumHealthyHostsPerZoneType_HOST_COUNT = MinimumHealthyHostsPerZoneType.AddMember("HOST_COUNT", smithyprelude.Unit)
-
-	MinimumHealthyHostsPerZoneType_FLEET_PERCENT = MinimumHealthyHostsPerZoneType.AddMember("FLEET_PERCENT", smithyprelude.Unit)
-
-	MinimumHealthyHostsPerZone_type = MinimumHealthyHostsPerZone.AddMember("type", MinimumHealthyHostsPerZoneType)
-
-	MinimumHealthyHostsPerZone_value = MinimumHealthyHostsPerZone.AddMember("value", _MinimumHealthyHostsPerZoneValue)
-
-	ZonalConfig_firstZoneMonitorDurationInSeconds = ZonalConfig.AddMember("firstZoneMonitorDurationInSeconds", _WaitTimeInSeconds)
-
-	ZonalConfig_monitorDurationInSeconds = ZonalConfig.AddMember("monitorDurationInSeconds", _WaitTimeInSeconds)
-
-	ZonalConfig_minimumHealthyHostsPerZone = ZonalConfig.AddMember("minimumHealthyHostsPerZone", MinimumHealthyHostsPerZone)
-
-	DeploymentConfigInfo_deploymentConfigId = DeploymentConfigInfo.AddMember("deploymentConfigId", _DeploymentConfigId)
-
-	DeploymentConfigInfo_deploymentConfigName = DeploymentConfigInfo.AddMember("deploymentConfigName", _DeploymentConfigName)
-
-	DeploymentConfigInfo_minimumHealthyHosts = DeploymentConfigInfo.AddMember("minimumHealthyHosts", MinimumHealthyHosts)
-
-	DeploymentConfigInfo_createTime = DeploymentConfigInfo.AddMember("createTime", _Timestamp)
-
-	DeploymentConfigInfo_computePlatform = DeploymentConfigInfo.AddMember("computePlatform", ComputePlatform)
-
-	DeploymentConfigInfo_trafficRoutingConfig = DeploymentConfigInfo.AddMember("trafficRoutingConfig", TrafficRoutingConfig)
-
-	DeploymentConfigInfo_zonalConfig = DeploymentConfigInfo.AddMember("zonalConfig", ZonalConfig)
-
-	DeploymentConfigInUseException_message = DeploymentConfigInUseException.AddMember("message", _Message)
-
-	DeploymentConfigLimitExceededException_message = DeploymentConfigLimitExceededException.AddMember("message", _Message)
-
-	DeploymentConfigNameRequiredException_message = DeploymentConfigNameRequiredException.AddMember("message", _Message)
-
-	_DeploymentConfigsList_member = _DeploymentConfigsList.AddMember("member", _DeploymentConfigName)
-
-	DeploymentCreator_User = DeploymentCreator.AddMember("User", smithyprelude.Unit)
-
-	DeploymentCreator_Autoscaling = DeploymentCreator.AddMember("Autoscaling", smithyprelude.Unit)
-
-	DeploymentCreator_CodeDeployRollback = DeploymentCreator.AddMember("CodeDeployRollback", smithyprelude.Unit)
-
-	DeploymentCreator_CodeDeploy = DeploymentCreator.AddMember("CodeDeploy", smithyprelude.Unit)
-
-	DeploymentCreator_CodeDeployAutoUpdate = DeploymentCreator.AddMember("CodeDeployAutoUpdate", smithyprelude.Unit)
-
-	DeploymentCreator_CloudFormation = DeploymentCreator.AddMember("CloudFormation", smithyprelude.Unit)
-
-	DeploymentCreator_CloudFormationRollback = DeploymentCreator.AddMember("CloudFormationRollback", smithyprelude.Unit)
-
-	DeploymentCreator_AutoscalingTermination = DeploymentCreator.AddMember("AutoscalingTermination", smithyprelude.Unit)
-
-	DeploymentDoesNotExistException_message = DeploymentDoesNotExistException.AddMember("message", _Message)
-
-	DeploymentGroupAlreadyExistsException_message = DeploymentGroupAlreadyExistsException.AddMember("message", _Message)
-
-	DeploymentGroupDoesNotExistException_message = DeploymentGroupDoesNotExistException.AddMember("message", _Message)
-
-	EC2TagFilterType_KEY_ONLY = EC2TagFilterType.AddMember("KEY_ONLY", smithyprelude.Unit)
-
-	EC2TagFilterType_VALUE_ONLY = EC2TagFilterType.AddMember("VALUE_ONLY", smithyprelude.Unit)
-
-	EC2TagFilterType_KEY_AND_VALUE = EC2TagFilterType.AddMember("KEY_AND_VALUE", smithyprelude.Unit)
-
-	EC2TagFilter_Key = EC2TagFilter.AddMember("Key", _Key)
-
-	EC2TagFilter_Value = EC2TagFilter.AddMember("Value", _Value)
-
-	EC2TagFilter_Type = EC2TagFilter.AddMember("Type", EC2TagFilterType)
-
-	_EC2TagFilterList_member = _EC2TagFilterList.AddMember("member", EC2TagFilter)
-
-	TagFilterType_KEY_ONLY = TagFilterType.AddMember("KEY_ONLY", smithyprelude.Unit)
-
-	TagFilterType_VALUE_ONLY = TagFilterType.AddMember("VALUE_ONLY", smithyprelude.Unit)
-
-	TagFilterType_KEY_AND_VALUE = TagFilterType.AddMember("KEY_AND_VALUE", smithyprelude.Unit)
-
-	TagFilter_Key = TagFilter.AddMember("Key", _Key)
-
-	TagFilter_Value = TagFilter.AddMember("Value", _Value)
-
-	TagFilter_Type = TagFilter.AddMember("Type", TagFilterType)
-
-	_TagFilterList_member = _TagFilterList.AddMember("member", TagFilter)
-
-	RevisionLocationType_S3 = RevisionLocationType.AddMember("S3", smithyprelude.Unit)
-
-	RevisionLocationType_GitHub = RevisionLocationType.AddMember("GitHub", smithyprelude.Unit)
-
-	RevisionLocationType_String = RevisionLocationType.AddMember("String", smithyprelude.Unit)
-
-	RevisionLocationType_AppSpecContent = RevisionLocationType.AddMember("AppSpecContent", smithyprelude.Unit)
-
-	S3Location_bucket = S3Location.AddMember("bucket", _S3Bucket)
-
-	S3Location_key = S3Location.AddMember("key", _S3Key)
-
-	S3Location_bundleType = S3Location.AddMember("bundleType", BundleType)
-
-	S3Location_version = S3Location.AddMember("version", _VersionId)
-
-	S3Location_eTag = S3Location.AddMember("eTag", _ETag)
-
-	GitHubLocation_repository = GitHubLocation.AddMember("repository", _Repository)
-
-	GitHubLocation_commitId = GitHubLocation.AddMember("commitId", _CommitId)
-
-	RawString_content = RawString.AddMember("content", _RawStringContent)
-
-	RawString_sha256 = RawString.AddMember("sha256", _RawStringSha256)
-
-	RevisionLocation_revisionType = RevisionLocation.AddMember("revisionType", RevisionLocationType)
-
-	RevisionLocation_s3Location = RevisionLocation.AddMember("s3Location", S3Location)
-
-	RevisionLocation_gitHubLocation = RevisionLocation.AddMember("gitHubLocation", GitHubLocation)
-
-	RevisionLocation_string = RevisionLocation.AddMember("string", RawString)
-
-	RevisionLocation_appSpecContent = RevisionLocation.AddMember("appSpecContent", AppSpecContent)
-
-	TriggerEventType_DEPLOYMENT_START = TriggerEventType.AddMember("DEPLOYMENT_START", smithyprelude.Unit)
-
-	TriggerEventType_DEPLOYMENT_SUCCESS = TriggerEventType.AddMember("DEPLOYMENT_SUCCESS", smithyprelude.Unit)
-
-	TriggerEventType_DEPLOYMENT_FAILURE = TriggerEventType.AddMember("DEPLOYMENT_FAILURE", smithyprelude.Unit)
-
-	TriggerEventType_DEPLOYMENT_STOP = TriggerEventType.AddMember("DEPLOYMENT_STOP", smithyprelude.Unit)
-
-	TriggerEventType_DEPLOYMENT_ROLLBACK = TriggerEventType.AddMember("DEPLOYMENT_ROLLBACK", smithyprelude.Unit)
-
-	TriggerEventType_DEPLOYMENT_READY = TriggerEventType.AddMember("DEPLOYMENT_READY", smithyprelude.Unit)
-
-	TriggerEventType_INSTANCE_START = TriggerEventType.AddMember("INSTANCE_START", smithyprelude.Unit)
-
-	TriggerEventType_INSTANCE_SUCCESS = TriggerEventType.AddMember("INSTANCE_SUCCESS", smithyprelude.Unit)
-
-	TriggerEventType_INSTANCE_FAILURE = TriggerEventType.AddMember("INSTANCE_FAILURE", smithyprelude.Unit)
-
-	TriggerEventType_INSTANCE_READY = TriggerEventType.AddMember("INSTANCE_READY", smithyprelude.Unit)
-
-	_TriggerEventTypeList_member = _TriggerEventTypeList.AddMember("member", TriggerEventType)
-
-	TriggerConfig_triggerName = TriggerConfig.AddMember("triggerName", _TriggerName)
-
-	TriggerConfig_triggerTargetArn = TriggerConfig.AddMember("triggerTargetArn", _TriggerTargetArn)
-
-	TriggerConfig_triggerEvents = TriggerConfig.AddMember("triggerEvents", _TriggerEventTypeList)
-
-	_TriggerConfigList_member = _TriggerConfigList.AddMember("member", TriggerConfig)
-
-	DeploymentType_IN_PLACE = DeploymentType.AddMember("IN_PLACE", smithyprelude.Unit)
-
-	DeploymentType_BLUE_GREEN = DeploymentType.AddMember("BLUE_GREEN", smithyprelude.Unit)
-
-	DeploymentOption_WITH_TRAFFIC_CONTROL = DeploymentOption.AddMember("WITH_TRAFFIC_CONTROL", smithyprelude.Unit)
-
-	DeploymentOption_WITHOUT_TRAFFIC_CONTROL = DeploymentOption.AddMember("WITHOUT_TRAFFIC_CONTROL", smithyprelude.Unit)
-
-	DeploymentStyle_deploymentType = DeploymentStyle.AddMember("deploymentType", DeploymentType)
-
-	DeploymentStyle_deploymentOption = DeploymentStyle.AddMember("deploymentOption", DeploymentOption)
-
-	OutdatedInstancesStrategy_Update = OutdatedInstancesStrategy.AddMember("Update", smithyprelude.Unit)
-
-	OutdatedInstancesStrategy_Ignore = OutdatedInstancesStrategy.AddMember("Ignore", smithyprelude.Unit)
-
-	ELBInfo_name = ELBInfo.AddMember("name", _ELBName)
-
-	_ELBInfoList_member = _ELBInfoList.AddMember("member", ELBInfo)
-
-	TargetGroupInfo_name = TargetGroupInfo.AddMember("name", _TargetGroupName)
-
-	_TargetGroupInfoList_member = _TargetGroupInfoList.AddMember("member", TargetGroupInfo)
-
-	_ListenerArnList_member = _ListenerArnList.AddMember("member", _ListenerArn)
-
-	TrafficRoute_listenerArns = TrafficRoute.AddMember("listenerArns", _ListenerArnList)
-
-	TargetGroupPairInfo_targetGroups = TargetGroupPairInfo.AddMember("targetGroups", _TargetGroupInfoList)
-
-	TargetGroupPairInfo_prodTrafficRoute = TargetGroupPairInfo.AddMember("prodTrafficRoute", TrafficRoute)
-
-	TargetGroupPairInfo_testTrafficRoute = TargetGroupPairInfo.AddMember("testTrafficRoute", TrafficRoute)
-
-	_TargetGroupPairInfoList_member = _TargetGroupPairInfoList.AddMember("member", TargetGroupPairInfo)
-
-	LoadBalancerInfo_elbInfoList = LoadBalancerInfo.AddMember("elbInfoList", _ELBInfoList)
-
-	LoadBalancerInfo_targetGroupInfoList = LoadBalancerInfo.AddMember("targetGroupInfoList", _TargetGroupInfoList)
-
-	LoadBalancerInfo_targetGroupPairInfoList = LoadBalancerInfo.AddMember("targetGroupPairInfoList", _TargetGroupPairInfoList)
-
-	DeploymentStatus_CREATED = DeploymentStatus.AddMember("CREATED", smithyprelude.Unit)
-
-	DeploymentStatus_QUEUED = DeploymentStatus.AddMember("QUEUED", smithyprelude.Unit)
-
-	DeploymentStatus_IN_PROGRESS = DeploymentStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	DeploymentStatus_BAKING = DeploymentStatus.AddMember("BAKING", smithyprelude.Unit)
-
-	DeploymentStatus_SUCCEEDED = DeploymentStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	DeploymentStatus_FAILED = DeploymentStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	DeploymentStatus_STOPPED = DeploymentStatus.AddMember("STOPPED", smithyprelude.Unit)
-
-	DeploymentStatus_READY = DeploymentStatus.AddMember("READY", smithyprelude.Unit)
-
-	LastDeploymentInfo_deploymentId = LastDeploymentInfo.AddMember("deploymentId", _DeploymentId)
-
-	LastDeploymentInfo_status = LastDeploymentInfo.AddMember("status", DeploymentStatus)
-
-	LastDeploymentInfo_endTime = LastDeploymentInfo.AddMember("endTime", _Timestamp)
-
-	LastDeploymentInfo_createTime = LastDeploymentInfo.AddMember("createTime", _Timestamp)
-
-	_EC2TagSetList_member = _EC2TagSetList.AddMember("member", _EC2TagFilterList)
-
-	EC2TagSet_ec2TagSetList = EC2TagSet.AddMember("ec2TagSetList", _EC2TagSetList)
-
-	_OnPremisesTagSetList_member = _OnPremisesTagSetList.AddMember("member", _TagFilterList)
-
-	OnPremisesTagSet_onPremisesTagSetList = OnPremisesTagSet.AddMember("onPremisesTagSetList", _OnPremisesTagSetList)
-
-	ECSService_serviceName = ECSService.AddMember("serviceName", _ECSServiceName)
-
-	ECSService_clusterName = ECSService.AddMember("clusterName", _ECSClusterName)
-
-	_ECSServiceList_member = _ECSServiceList.AddMember("member", ECSService)
-
-	DeploymentGroupInfo_applicationName = DeploymentGroupInfo.AddMember("applicationName", _ApplicationName)
-
-	DeploymentGroupInfo_deploymentGroupId = DeploymentGroupInfo.AddMember("deploymentGroupId", _DeploymentGroupId)
-
-	DeploymentGroupInfo_deploymentGroupName = DeploymentGroupInfo.AddMember("deploymentGroupName", _DeploymentGroupName)
-
-	DeploymentGroupInfo_deploymentConfigName = DeploymentGroupInfo.AddMember("deploymentConfigName", _DeploymentConfigName)
-
-	DeploymentGroupInfo_ec2TagFilters = DeploymentGroupInfo.AddMember("ec2TagFilters", _EC2TagFilterList)
-
-	DeploymentGroupInfo_onPremisesInstanceTagFilters = DeploymentGroupInfo.AddMember("onPremisesInstanceTagFilters", _TagFilterList)
-
-	DeploymentGroupInfo_autoScalingGroups = DeploymentGroupInfo.AddMember("autoScalingGroups", _AutoScalingGroupList)
-
-	DeploymentGroupInfo_serviceRoleArn = DeploymentGroupInfo.AddMember("serviceRoleArn", _Role)
-
-	DeploymentGroupInfo_targetRevision = DeploymentGroupInfo.AddMember("targetRevision", RevisionLocation)
-
-	DeploymentGroupInfo_triggerConfigurations = DeploymentGroupInfo.AddMember("triggerConfigurations", _TriggerConfigList)
-
-	DeploymentGroupInfo_alarmConfiguration = DeploymentGroupInfo.AddMember("alarmConfiguration", AlarmConfiguration)
-
-	DeploymentGroupInfo_autoRollbackConfiguration = DeploymentGroupInfo.AddMember("autoRollbackConfiguration", AutoRollbackConfiguration)
-
-	DeploymentGroupInfo_deploymentStyle = DeploymentGroupInfo.AddMember("deploymentStyle", DeploymentStyle)
-
-	DeploymentGroupInfo_outdatedInstancesStrategy = DeploymentGroupInfo.AddMember("outdatedInstancesStrategy", OutdatedInstancesStrategy)
-
-	DeploymentGroupInfo_blueGreenDeploymentConfiguration = DeploymentGroupInfo.AddMember("blueGreenDeploymentConfiguration", BlueGreenDeploymentConfiguration)
-
-	DeploymentGroupInfo_loadBalancerInfo = DeploymentGroupInfo.AddMember("loadBalancerInfo", LoadBalancerInfo)
-
-	DeploymentGroupInfo_lastSuccessfulDeployment = DeploymentGroupInfo.AddMember("lastSuccessfulDeployment", LastDeploymentInfo)
-
-	DeploymentGroupInfo_lastAttemptedDeployment = DeploymentGroupInfo.AddMember("lastAttemptedDeployment", LastDeploymentInfo)
-
-	DeploymentGroupInfo_ec2TagSet = DeploymentGroupInfo.AddMember("ec2TagSet", EC2TagSet)
-
-	DeploymentGroupInfo_onPremisesTagSet = DeploymentGroupInfo.AddMember("onPremisesTagSet", OnPremisesTagSet)
-
-	DeploymentGroupInfo_computePlatform = DeploymentGroupInfo.AddMember("computePlatform", ComputePlatform)
-
-	DeploymentGroupInfo_ecsServices = DeploymentGroupInfo.AddMember("ecsServices", _ECSServiceList)
-
-	DeploymentGroupInfo_terminationHookEnabled = DeploymentGroupInfo.AddMember("terminationHookEnabled", _Boolean)
-
-	_DeploymentGroupInfoList_member = _DeploymentGroupInfoList.AddMember("member", DeploymentGroupInfo)
-
-	DeploymentGroupLimitExceededException_message = DeploymentGroupLimitExceededException.AddMember("message", _Message)
-
-	DeploymentGroupNameRequiredException_message = DeploymentGroupNameRequiredException.AddMember("message", _Message)
-
-	_DeploymentGroupsList_member = _DeploymentGroupsList.AddMember("member", _DeploymentGroupName)
-
-	DeploymentIdRequiredException_message = DeploymentIdRequiredException.AddMember("message", _Message)
-
-	ErrorCode_AGENT_ISSUE = ErrorCode.AddMember("AGENT_ISSUE", smithyprelude.Unit)
-
-	ErrorCode_ALARM_ACTIVE = ErrorCode.AddMember("ALARM_ACTIVE", smithyprelude.Unit)
-
-	ErrorCode_APPLICATION_MISSING = ErrorCode.AddMember("APPLICATION_MISSING", smithyprelude.Unit)
-
-	ErrorCode_AUTOSCALING_VALIDATION_ERROR = ErrorCode.AddMember("AUTOSCALING_VALIDATION_ERROR", smithyprelude.Unit)
-
-	ErrorCode_AUTO_SCALING_CONFIGURATION = ErrorCode.AddMember("AUTO_SCALING_CONFIGURATION", smithyprelude.Unit)
-
-	ErrorCode_AUTO_SCALING_IAM_ROLE_PERMISSIONS = ErrorCode.AddMember("AUTO_SCALING_IAM_ROLE_PERMISSIONS", smithyprelude.Unit)
-
-	ErrorCode_CODEDEPLOY_RESOURCE_CANNOT_BE_FOUND = ErrorCode.AddMember("CODEDEPLOY_RESOURCE_CANNOT_BE_FOUND", smithyprelude.Unit)
-
-	ErrorCode_CUSTOMER_APPLICATION_UNHEALTHY = ErrorCode.AddMember("CUSTOMER_APPLICATION_UNHEALTHY", smithyprelude.Unit)
-
-	ErrorCode_DEPLOYMENT_GROUP_MISSING = ErrorCode.AddMember("DEPLOYMENT_GROUP_MISSING", smithyprelude.Unit)
-
-	ErrorCode_ECS_UPDATE_ERROR = ErrorCode.AddMember("ECS_UPDATE_ERROR", smithyprelude.Unit)
-
-	ErrorCode_ELASTIC_LOAD_BALANCING_INVALID = ErrorCode.AddMember("ELASTIC_LOAD_BALANCING_INVALID", smithyprelude.Unit)
-
-	ErrorCode_ELB_INVALID_INSTANCE = ErrorCode.AddMember("ELB_INVALID_INSTANCE", smithyprelude.Unit)
-
-	ErrorCode_HEALTH_CONSTRAINTS = ErrorCode.AddMember("HEALTH_CONSTRAINTS", smithyprelude.Unit)
-
-	ErrorCode_HEALTH_CONSTRAINTS_INVALID = ErrorCode.AddMember("HEALTH_CONSTRAINTS_INVALID", smithyprelude.Unit)
-
-	ErrorCode_HOOK_EXECUTION_FAILURE = ErrorCode.AddMember("HOOK_EXECUTION_FAILURE", smithyprelude.Unit)
-
-	ErrorCode_IAM_ROLE_MISSING = ErrorCode.AddMember("IAM_ROLE_MISSING", smithyprelude.Unit)
-
-	ErrorCode_IAM_ROLE_PERMISSIONS = ErrorCode.AddMember("IAM_ROLE_PERMISSIONS", smithyprelude.Unit)
-
-	ErrorCode_INTERNAL_ERROR = ErrorCode.AddMember("INTERNAL_ERROR", smithyprelude.Unit)
-
-	ErrorCode_INVALID_ECS_SERVICE = ErrorCode.AddMember("INVALID_ECS_SERVICE", smithyprelude.Unit)
-
-	ErrorCode_INVALID_LAMBDA_CONFIGURATION = ErrorCode.AddMember("INVALID_LAMBDA_CONFIGURATION", smithyprelude.Unit)
-
-	ErrorCode_INVALID_LAMBDA_FUNCTION = ErrorCode.AddMember("INVALID_LAMBDA_FUNCTION", smithyprelude.Unit)
-
-	ErrorCode_INVALID_REVISION = ErrorCode.AddMember("INVALID_REVISION", smithyprelude.Unit)
-
-	ErrorCode_MANUAL_STOP = ErrorCode.AddMember("MANUAL_STOP", smithyprelude.Unit)
-
-	ErrorCode_MISSING_BLUE_GREEN_DEPLOYMENT_CONFIGURATION = ErrorCode.AddMember("MISSING_BLUE_GREEN_DEPLOYMENT_CONFIGURATION", smithyprelude.Unit)
-
-	ErrorCode_MISSING_ELB_INFORMATION = ErrorCode.AddMember("MISSING_ELB_INFORMATION", smithyprelude.Unit)
-
-	ErrorCode_MISSING_GITHUB_TOKEN = ErrorCode.AddMember("MISSING_GITHUB_TOKEN", smithyprelude.Unit)
-
-	ErrorCode_NO_EC2_SUBSCRIPTION = ErrorCode.AddMember("NO_EC2_SUBSCRIPTION", smithyprelude.Unit)
-
-	ErrorCode_NO_INSTANCES = ErrorCode.AddMember("NO_INSTANCES", smithyprelude.Unit)
-
-	ErrorCode_OVER_MAX_INSTANCES = ErrorCode.AddMember("OVER_MAX_INSTANCES", smithyprelude.Unit)
-
-	ErrorCode_RESOURCE_LIMIT_EXCEEDED = ErrorCode.AddMember("RESOURCE_LIMIT_EXCEEDED", smithyprelude.Unit)
-
-	ErrorCode_REVISION_MISSING = ErrorCode.AddMember("REVISION_MISSING", smithyprelude.Unit)
-
-	ErrorCode_THROTTLED = ErrorCode.AddMember("THROTTLED", smithyprelude.Unit)
-
-	ErrorCode_TIMEOUT = ErrorCode.AddMember("TIMEOUT", smithyprelude.Unit)
-
-	ErrorCode_CLOUDFORMATION_STACK_FAILURE = ErrorCode.AddMember("CLOUDFORMATION_STACK_FAILURE", smithyprelude.Unit)
-
-	ErrorInformation_code = ErrorInformation.AddMember("code", ErrorCode)
-
-	ErrorInformation_message = ErrorInformation.AddMember("message", _ErrorMessage)
-
-	DeploymentOverview_Pending = DeploymentOverview.AddMember("Pending", _InstanceCount)
-
-	DeploymentOverview_InProgress = DeploymentOverview.AddMember("InProgress", _InstanceCount)
-
-	DeploymentOverview_Succeeded = DeploymentOverview.AddMember("Succeeded", _InstanceCount)
-
-	DeploymentOverview_Failed = DeploymentOverview.AddMember("Failed", _InstanceCount)
-
-	DeploymentOverview_Skipped = DeploymentOverview.AddMember("Skipped", _InstanceCount)
-
-	DeploymentOverview_Ready = DeploymentOverview.AddMember("Ready", _InstanceCount)
-
-	RollbackInfo_rollbackDeploymentId = RollbackInfo.AddMember("rollbackDeploymentId", _DeploymentId)
-
-	RollbackInfo_rollbackTriggeringDeploymentId = RollbackInfo.AddMember("rollbackTriggeringDeploymentId", _DeploymentId)
-
-	RollbackInfo_rollbackMessage = RollbackInfo.AddMember("rollbackMessage", _Description)
-
-	TargetInstances_tagFilters = TargetInstances.AddMember("tagFilters", _EC2TagFilterList)
-
-	TargetInstances_autoScalingGroups = TargetInstances.AddMember("autoScalingGroups", _AutoScalingGroupNameList)
-
-	TargetInstances_ec2TagSet = TargetInstances.AddMember("ec2TagSet", EC2TagSet)
-
-	FileExistsBehavior_DISALLOW = FileExistsBehavior.AddMember("DISALLOW", smithyprelude.Unit)
-
-	FileExistsBehavior_OVERWRITE = FileExistsBehavior.AddMember("OVERWRITE", smithyprelude.Unit)
-
-	FileExistsBehavior_RETAIN = FileExistsBehavior.AddMember("RETAIN", smithyprelude.Unit)
-
-	DeploymentMode_STANDARD = DeploymentMode.AddMember("STANDARD", smithyprelude.Unit)
-
-	DeploymentMode_RESTART = DeploymentMode.AddMember("RESTART", smithyprelude.Unit)
-
-	_DeploymentStatusMessageList_member = _DeploymentStatusMessageList.AddMember("member", _ErrorMessage)
-
-	_DeploymentsList_member = _DeploymentsList.AddMember("member", _DeploymentId)
-
-	RelatedDeployments_autoUpdateOutdatedInstancesRootDeploymentId = RelatedDeployments.AddMember("autoUpdateOutdatedInstancesRootDeploymentId", _DeploymentId)
-
-	RelatedDeployments_autoUpdateOutdatedInstancesDeploymentIds = RelatedDeployments.AddMember("autoUpdateOutdatedInstancesDeploymentIds", _DeploymentsList)
-
-	DeploymentInfo_applicationName = DeploymentInfo.AddMember("applicationName", _ApplicationName)
-
-	DeploymentInfo_deploymentGroupName = DeploymentInfo.AddMember("deploymentGroupName", _DeploymentGroupName)
-
-	DeploymentInfo_deploymentConfigName = DeploymentInfo.AddMember("deploymentConfigName", _DeploymentConfigName)
-
-	DeploymentInfo_deploymentId = DeploymentInfo.AddMember("deploymentId", _DeploymentId)
-
-	DeploymentInfo_previousRevision = DeploymentInfo.AddMember("previousRevision", RevisionLocation)
-
-	DeploymentInfo_revision = DeploymentInfo.AddMember("revision", RevisionLocation)
-
-	DeploymentInfo_status = DeploymentInfo.AddMember("status", DeploymentStatus)
-
-	DeploymentInfo_errorInformation = DeploymentInfo.AddMember("errorInformation", ErrorInformation)
-
-	DeploymentInfo_createTime = DeploymentInfo.AddMember("createTime", _Timestamp)
-
-	DeploymentInfo_startTime = DeploymentInfo.AddMember("startTime", _Timestamp)
-
-	DeploymentInfo_completeTime = DeploymentInfo.AddMember("completeTime", _Timestamp)
-
-	DeploymentInfo_deploymentOverview = DeploymentInfo.AddMember("deploymentOverview", DeploymentOverview)
-
-	DeploymentInfo_description = DeploymentInfo.AddMember("description", _Description)
-
-	DeploymentInfo_creator = DeploymentInfo.AddMember("creator", DeploymentCreator)
-
-	DeploymentInfo_ignoreApplicationStopFailures = DeploymentInfo.AddMember("ignoreApplicationStopFailures", _Boolean)
-
-	DeploymentInfo_autoRollbackConfiguration = DeploymentInfo.AddMember("autoRollbackConfiguration", AutoRollbackConfiguration)
-
-	DeploymentInfo_updateOutdatedInstancesOnly = DeploymentInfo.AddMember("updateOutdatedInstancesOnly", _Boolean)
-
-	DeploymentInfo_rollbackInfo = DeploymentInfo.AddMember("rollbackInfo", RollbackInfo)
-
-	DeploymentInfo_deploymentStyle = DeploymentInfo.AddMember("deploymentStyle", DeploymentStyle)
-
-	DeploymentInfo_targetInstances = DeploymentInfo.AddMember("targetInstances", TargetInstances)
-
-	DeploymentInfo_instanceTerminationWaitTimeStarted = DeploymentInfo.AddMember("instanceTerminationWaitTimeStarted", _Boolean)
-
-	DeploymentInfo_blueGreenDeploymentConfiguration = DeploymentInfo.AddMember("blueGreenDeploymentConfiguration", BlueGreenDeploymentConfiguration)
-
-	DeploymentInfo_loadBalancerInfo = DeploymentInfo.AddMember("loadBalancerInfo", LoadBalancerInfo)
-
-	DeploymentInfo_additionalDeploymentStatusInfo = DeploymentInfo.AddMember("additionalDeploymentStatusInfo", _AdditionalDeploymentStatusInfo)
-
-	DeploymentInfo_fileExistsBehavior = DeploymentInfo.AddMember("fileExistsBehavior", FileExistsBehavior)
-
-	DeploymentInfo_deploymentMode = DeploymentInfo.AddMember("deploymentMode", DeploymentMode)
-
-	DeploymentInfo_deploymentStatusMessages = DeploymentInfo.AddMember("deploymentStatusMessages", _DeploymentStatusMessageList)
-
-	DeploymentInfo_computePlatform = DeploymentInfo.AddMember("computePlatform", ComputePlatform)
-
-	DeploymentInfo_externalId = DeploymentInfo.AddMember("externalId", _ExternalId)
-
-	DeploymentInfo_relatedDeployments = DeploymentInfo.AddMember("relatedDeployments", RelatedDeployments)
-
-	DeploymentInfo_overrideAlarmConfiguration = DeploymentInfo.AddMember("overrideAlarmConfiguration", AlarmConfiguration)
-
-	DeploymentIsNotInReadyStateException_message = DeploymentIsNotInReadyStateException.AddMember("message", _Message)
-
-	DeploymentLimitExceededException_message = DeploymentLimitExceededException.AddMember("message", _Message)
-
-	DeploymentNotStartedException_message = DeploymentNotStartedException.AddMember("message", _Message)
-
-	_DeploymentsInfoList_member = _DeploymentsInfoList.AddMember("member", DeploymentInfo)
-
-	_DeploymentStatusList_member = _DeploymentStatusList.AddMember("member", DeploymentStatus)
-
-	DeploymentTargetType_INSTANCE_TARGET = DeploymentTargetType.AddMember("INSTANCE_TARGET", smithyprelude.Unit)
-
-	DeploymentTargetType_LAMBDA_TARGET = DeploymentTargetType.AddMember("LAMBDA_TARGET", smithyprelude.Unit)
-
-	DeploymentTargetType_ECS_TARGET = DeploymentTargetType.AddMember("ECS_TARGET", smithyprelude.Unit)
-
-	DeploymentTargetType_CLOUDFORMATION_TARGET = DeploymentTargetType.AddMember("CLOUDFORMATION_TARGET", smithyprelude.Unit)
-
-	TargetLabel_BLUE = TargetLabel.AddMember("BLUE", smithyprelude.Unit)
-
-	TargetLabel_GREEN = TargetLabel.AddMember("GREEN", smithyprelude.Unit)
-
-	InstanceTarget_deploymentId = InstanceTarget.AddMember("deploymentId", _DeploymentId)
-
-	InstanceTarget_targetId = InstanceTarget.AddMember("targetId", _TargetId)
-
-	InstanceTarget_targetArn = InstanceTarget.AddMember("targetArn", _TargetArn)
-
-	InstanceTarget_status = InstanceTarget.AddMember("status", TargetStatus)
-
-	InstanceTarget_lastUpdatedAt = InstanceTarget.AddMember("lastUpdatedAt", _Time)
-
-	InstanceTarget_lifecycleEvents = InstanceTarget.AddMember("lifecycleEvents", _LifecycleEventList)
-
-	InstanceTarget_instanceLabel = InstanceTarget.AddMember("instanceLabel", TargetLabel)
-
-	LambdaFunctionInfo_functionName = LambdaFunctionInfo.AddMember("functionName", _LambdaFunctionName)
-
-	LambdaFunctionInfo_functionAlias = LambdaFunctionInfo.AddMember("functionAlias", _LambdaFunctionAlias)
-
-	LambdaFunctionInfo_currentVersion = LambdaFunctionInfo.AddMember("currentVersion", _Version)
-
-	LambdaFunctionInfo_targetVersion = LambdaFunctionInfo.AddMember("targetVersion", _Version)
-
-	LambdaFunctionInfo_targetVersionWeight = LambdaFunctionInfo.AddMember("targetVersionWeight", _TrafficWeight)
-
-	LambdaTarget_deploymentId = LambdaTarget.AddMember("deploymentId", _DeploymentId)
-
-	LambdaTarget_targetId = LambdaTarget.AddMember("targetId", _TargetId)
-
-	LambdaTarget_targetArn = LambdaTarget.AddMember("targetArn", _TargetArn)
-
-	LambdaTarget_status = LambdaTarget.AddMember("status", TargetStatus)
-
-	LambdaTarget_lastUpdatedAt = LambdaTarget.AddMember("lastUpdatedAt", _Time)
-
-	LambdaTarget_lifecycleEvents = LambdaTarget.AddMember("lifecycleEvents", _LifecycleEventList)
-
-	LambdaTarget_lambdaFunctionInfo = LambdaTarget.AddMember("lambdaFunctionInfo", LambdaFunctionInfo)
-
-	ECSTaskSet_identifer = ECSTaskSet.AddMember("identifer", _ECSTaskSetIdentifier)
-
-	ECSTaskSet_desiredCount = ECSTaskSet.AddMember("desiredCount", _ECSTaskSetCount)
-
-	ECSTaskSet_pendingCount = ECSTaskSet.AddMember("pendingCount", _ECSTaskSetCount)
-
-	ECSTaskSet_runningCount = ECSTaskSet.AddMember("runningCount", _ECSTaskSetCount)
-
-	ECSTaskSet_status = ECSTaskSet.AddMember("status", _ECSTaskSetStatus)
-
-	ECSTaskSet_trafficWeight = ECSTaskSet.AddMember("trafficWeight", _TrafficWeight)
-
-	ECSTaskSet_targetGroup = ECSTaskSet.AddMember("targetGroup", TargetGroupInfo)
-
-	ECSTaskSet_taskSetLabel = ECSTaskSet.AddMember("taskSetLabel", TargetLabel)
-
-	_ECSTaskSetList_member = _ECSTaskSetList.AddMember("member", ECSTaskSet)
-
-	ECSTarget_deploymentId = ECSTarget.AddMember("deploymentId", _DeploymentId)
-
-	ECSTarget_targetId = ECSTarget.AddMember("targetId", _TargetId)
-
-	ECSTarget_targetArn = ECSTarget.AddMember("targetArn", _TargetArn)
-
-	ECSTarget_lastUpdatedAt = ECSTarget.AddMember("lastUpdatedAt", _Time)
-
-	ECSTarget_lifecycleEvents = ECSTarget.AddMember("lifecycleEvents", _LifecycleEventList)
-
-	ECSTarget_status = ECSTarget.AddMember("status", TargetStatus)
-
-	ECSTarget_taskSetsInfo = ECSTarget.AddMember("taskSetsInfo", _ECSTaskSetList)
-
-	DeploymentTarget_deploymentTargetType = DeploymentTarget.AddMember("deploymentTargetType", DeploymentTargetType)
-
-	DeploymentTarget_instanceTarget = DeploymentTarget.AddMember("instanceTarget", InstanceTarget)
-
-	DeploymentTarget_lambdaTarget = DeploymentTarget.AddMember("lambdaTarget", LambdaTarget)
-
-	DeploymentTarget_ecsTarget = DeploymentTarget.AddMember("ecsTarget", ECSTarget)
-
-	DeploymentTarget_cloudFormationTarget = DeploymentTarget.AddMember("cloudFormationTarget", CloudFormationTarget)
-
-	DeploymentTargetDoesNotExistException_message = DeploymentTargetDoesNotExistException.AddMember("message", _Message)
-
-	DeploymentTargetIdRequiredException_message = DeploymentTargetIdRequiredException.AddMember("message", _Message)
-
-	_DeploymentTargetList_member = _DeploymentTargetList.AddMember("member", DeploymentTarget)
-
-	DeploymentTargetListSizeExceededException_message = DeploymentTargetListSizeExceededException.AddMember("message", _Message)
-
-	DeploymentWaitType_READY_WAIT = DeploymentWaitType.AddMember("READY_WAIT", smithyprelude.Unit)
-
-	DeploymentWaitType_TERMINATION_WAIT = DeploymentWaitType.AddMember("TERMINATION_WAIT", smithyprelude.Unit)
-
-	DescriptionTooLongException_message = DescriptionTooLongException.AddMember("message", _Message)
-
-	ECSServiceMappingLimitExceededException_message = ECSServiceMappingLimitExceededException.AddMember("message", _Message)
-
-	_FilterValueList_member = _FilterValueList.AddMember("member", _FilterValue)
-
-	GenericRevisionInfo_description = GenericRevisionInfo.AddMember("description", _Description)
-
-	GenericRevisionInfo_deploymentGroups = GenericRevisionInfo.AddMember("deploymentGroups", _DeploymentGroupsList)
-
-	GenericRevisionInfo_firstUsedTime = GenericRevisionInfo.AddMember("firstUsedTime", _Timestamp)
-
-	GenericRevisionInfo_lastUsedTime = GenericRevisionInfo.AddMember("lastUsedTime", _Timestamp)
-
-	GenericRevisionInfo_registerTime = GenericRevisionInfo.AddMember("registerTime", _Timestamp)
-
-	GitHubAccountTokenDoesNotExistException_message = GitHubAccountTokenDoesNotExistException.AddMember("message", _Message)
-
-	_GitHubAccountTokenNameList_member = _GitHubAccountTokenNameList.AddMember("member", _GitHubAccountTokenName)
-
-	GitHubAccountTokenNameRequiredException_message = GitHubAccountTokenNameRequiredException.AddMember("message", _Message)
-
-	IamArnRequiredException_message = IamArnRequiredException.AddMember("message", _Message)
-
-	IamSessionArnAlreadyRegisteredException_message = IamSessionArnAlreadyRegisteredException.AddMember("message", _Message)
-
-	IamUserArnAlreadyRegisteredException_message = IamUserArnAlreadyRegisteredException.AddMember("message", _Message)
-
-	IamUserArnRequiredException_message = IamUserArnRequiredException.AddMember("message", _Message)
-
-	InstanceDoesNotExistException_message = InstanceDoesNotExistException.AddMember("message", _Message)
-
-	InstanceIdRequiredException_message = InstanceIdRequiredException.AddMember("message", _Message)
-
-	Tag_Key = Tag.AddMember("Key", _Key)
-
-	Tag_Value = Tag.AddMember("Value", _Value)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
-	InstanceInfo_instanceName = InstanceInfo.AddMember("instanceName", _InstanceName)
-
-	InstanceInfo_iamSessionArn = InstanceInfo.AddMember("iamSessionArn", _IamSessionArn)
-
-	InstanceInfo_iamUserArn = InstanceInfo.AddMember("iamUserArn", _IamUserArn)
-
-	InstanceInfo_instanceArn = InstanceInfo.AddMember("instanceArn", _InstanceArn)
-
-	InstanceInfo_registerTime = InstanceInfo.AddMember("registerTime", _Timestamp)
-
-	InstanceInfo_deregisterTime = InstanceInfo.AddMember("deregisterTime", _Timestamp)
-
-	InstanceInfo_tags = InstanceInfo.AddMember("tags", _TagList)
-
-	_InstanceInfoList_member = _InstanceInfoList.AddMember("member", InstanceInfo)
-
-	InstanceLimitExceededException_message = InstanceLimitExceededException.AddMember("message", _Message)
-
-	InstanceNameAlreadyRegisteredException_message = InstanceNameAlreadyRegisteredException.AddMember("message", _Message)
-
-	_InstanceNameList_member = _InstanceNameList.AddMember("member", _InstanceName)
-
-	InstanceNameRequiredException_message = InstanceNameRequiredException.AddMember("message", _Message)
-
-	InstanceNotRegisteredException_message = InstanceNotRegisteredException.AddMember("message", _Message)
-
-	_InstancesList_member = _InstancesList.AddMember("member", _InstanceId)
-
-	InstanceStatus_PENDING = InstanceStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	InstanceStatus_IN_PROGRESS = InstanceStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	InstanceStatus_SUCCEEDED = InstanceStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	InstanceStatus_FAILED = InstanceStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	InstanceStatus_SKIPPED = InstanceStatus.AddMember("SKIPPED", smithyprelude.Unit)
-
-	InstanceStatus_UNKNOWN = InstanceStatus.AddMember("UNKNOWN", smithyprelude.Unit)
-
-	InstanceStatus_READY = InstanceStatus.AddMember("READY", smithyprelude.Unit)
-
-	_InstanceStatusList_member = _InstanceStatusList.AddMember("member", InstanceStatus)
-
-	InstanceType_BLUE = InstanceType.AddMember("BLUE", smithyprelude.Unit)
-
-	InstanceType_GREEN = InstanceType.AddMember("GREEN", smithyprelude.Unit)
-
-	InstanceSummary_deploymentId = InstanceSummary.AddMember("deploymentId", _DeploymentId)
-
-	InstanceSummary_instanceId = InstanceSummary.AddMember("instanceId", _InstanceId)
-
-	InstanceSummary_status = InstanceSummary.AddMember("status", InstanceStatus)
-
-	InstanceSummary_lastUpdatedAt = InstanceSummary.AddMember("lastUpdatedAt", _Timestamp)
-
-	InstanceSummary_lifecycleEvents = InstanceSummary.AddMember("lifecycleEvents", _LifecycleEventList)
-
-	InstanceSummary_instanceType = InstanceSummary.AddMember("instanceType", InstanceType)
-
-	_InstanceSummaryList_member = _InstanceSummaryList.AddMember("member", InstanceSummary)
-
-	_InstanceTypeList_member = _InstanceTypeList.AddMember("member", InstanceType)
-
-	InvalidAlarmConfigException_message = InvalidAlarmConfigException.AddMember("message", _Message)
-
-	InvalidApplicationNameException_message = InvalidApplicationNameException.AddMember("message", _Message)
-
-	InvalidArnException_message = InvalidArnException.AddMember("message", _Message)
-
-	InvalidAutoRollbackConfigException_message = InvalidAutoRollbackConfigException.AddMember("message", _Message)
-
-	InvalidAutoScalingGroupException_message = InvalidAutoScalingGroupException.AddMember("message", _Message)
-
-	InvalidBlueGreenDeploymentConfigurationException_message = InvalidBlueGreenDeploymentConfigurationException.AddMember("message", _Message)
-
-	InvalidBucketNameFilterException_message = InvalidBucketNameFilterException.AddMember("message", _Message)
-
-	InvalidComputePlatformException_message = InvalidComputePlatformException.AddMember("message", _Message)
-
-	InvalidDeployedStateFilterException_message = InvalidDeployedStateFilterException.AddMember("message", _Message)
-
-	InvalidDeploymentConfigNameException_message = InvalidDeploymentConfigNameException.AddMember("message", _Message)
-
-	InvalidDeploymentGroupNameException_message = InvalidDeploymentGroupNameException.AddMember("message", _Message)
-
-	InvalidDeploymentIdException_message = InvalidDeploymentIdException.AddMember("message", _Message)
-
-	InvalidDeploymentInstanceTypeException_message = InvalidDeploymentInstanceTypeException.AddMember("message", _Message)
-
-	InvalidDeploymentStatusException_message = InvalidDeploymentStatusException.AddMember("message", _Message)
-
-	InvalidDeploymentStyleException_message = InvalidDeploymentStyleException.AddMember("message", _Message)
-
-	InvalidDeploymentTargetIdException_message = InvalidDeploymentTargetIdException.AddMember("message", _Message)
-
-	InvalidDeploymentWaitTypeException_message = InvalidDeploymentWaitTypeException.AddMember("message", _Message)
-
-	InvalidEC2TagCombinationException_message = InvalidEC2TagCombinationException.AddMember("message", _Message)
-
-	InvalidEC2TagException_message = InvalidEC2TagException.AddMember("message", _Message)
-
-	InvalidECSServiceException_message = InvalidECSServiceException.AddMember("message", _Message)
-
-	InvalidExternalIdException_message = InvalidExternalIdException.AddMember("message", _Message)
-
-	InvalidFileExistsBehaviorException_message = InvalidFileExistsBehaviorException.AddMember("message", _Message)
-
-	InvalidGitHubAccountTokenException_message = InvalidGitHubAccountTokenException.AddMember("message", _Message)
-
-	InvalidGitHubAccountTokenNameException_message = InvalidGitHubAccountTokenNameException.AddMember("message", _Message)
-
-	InvalidIamSessionArnException_message = InvalidIamSessionArnException.AddMember("message", _Message)
-
-	InvalidIamUserArnException_message = InvalidIamUserArnException.AddMember("message", _Message)
-
-	InvalidIgnoreApplicationStopFailuresValueException_message = InvalidIgnoreApplicationStopFailuresValueException.AddMember("message", _Message)
-
-	InvalidInputException_message = InvalidInputException.AddMember("message", _Message)
-
-	InvalidInstanceNameException_message = InvalidInstanceNameException.AddMember("message", _Message)
-
-	InvalidInstanceStatusException_message = InvalidInstanceStatusException.AddMember("message", _Message)
-
-	InvalidInstanceTypeException_message = InvalidInstanceTypeException.AddMember("message", _Message)
-
-	InvalidKeyPrefixFilterException_message = InvalidKeyPrefixFilterException.AddMember("message", _Message)
-
-	InvalidLifecycleEventHookExecutionIdException_message = InvalidLifecycleEventHookExecutionIdException.AddMember("message", _Message)
-
-	InvalidLifecycleEventHookExecutionStatusException_message = InvalidLifecycleEventHookExecutionStatusException.AddMember("message", _Message)
-
-	InvalidLoadBalancerInfoException_message = InvalidLoadBalancerInfoException.AddMember("message", _Message)
-
-	InvalidMinimumHealthyHostValueException_message = InvalidMinimumHealthyHostValueException.AddMember("message", _Message)
-
-	InvalidNextTokenException_message = InvalidNextTokenException.AddMember("message", _Message)
-
-	InvalidOnPremisesTagCombinationException_message = InvalidOnPremisesTagCombinationException.AddMember("message", _Message)
-
-	InvalidOperationException_message = InvalidOperationException.AddMember("message", _Message)
-
-	InvalidRegistrationStatusException_message = InvalidRegistrationStatusException.AddMember("message", _Message)
-
-	InvalidRevisionException_message = InvalidRevisionException.AddMember("message", _Message)
-
-	InvalidRoleException_message = InvalidRoleException.AddMember("message", _Message)
-
-	InvalidSortByException_message = InvalidSortByException.AddMember("message", _Message)
-
-	InvalidSortOrderException_message = InvalidSortOrderException.AddMember("message", _Message)
-
-	InvalidTagException_message = InvalidTagException.AddMember("message", _Message)
-
-	InvalidTagFilterException_message = InvalidTagFilterException.AddMember("message", _Message)
-
-	InvalidTagsToAddException_message = InvalidTagsToAddException.AddMember("message", _Message)
-
-	InvalidTargetFilterNameException_message = InvalidTargetFilterNameException.AddMember("message", _Message)
-
-	InvalidTargetGroupPairException_message = InvalidTargetGroupPairException.AddMember("message", _Message)
-
-	InvalidTargetInstancesException_message = InvalidTargetInstancesException.AddMember("message", _Message)
-
-	InvalidTimeRangeException_message = InvalidTimeRangeException.AddMember("message", _Message)
-
-	InvalidTrafficRoutingConfigurationException_message = InvalidTrafficRoutingConfigurationException.AddMember("message", _Message)
-
-	InvalidTriggerConfigException_message = InvalidTriggerConfigException.AddMember("message", _Message)
-
-	InvalidUpdateOutdatedInstancesOnlyValueException_message = InvalidUpdateOutdatedInstancesOnlyValueException.AddMember("message", _Message)
-
-	InvalidZonalDeploymentConfigurationException_message = InvalidZonalDeploymentConfigurationException.AddMember("message", _Message)
-
-	LifecycleEventAlreadyCompletedException_message = LifecycleEventAlreadyCompletedException.AddMember("message", _Message)
-
-	LifecycleHookLimitExceededException_message = LifecycleHookLimitExceededException.AddMember("message", _Message)
-
-	ListStateFilterAction_Include = ListStateFilterAction.AddMember("Include", smithyprelude.Unit)
-
-	ListStateFilterAction_Exclude = ListStateFilterAction.AddMember("Exclude", smithyprelude.Unit)
-
-	ListStateFilterAction_Ignore = ListStateFilterAction.AddMember("Ignore", smithyprelude.Unit)
-
-	MultipleIamArnsProvidedException_message = MultipleIamArnsProvidedException.AddMember("message", _Message)
-
-	OperationNotSupportedException_message = OperationNotSupportedException.AddMember("message", _Message)
-
-	RegistrationStatus_Registered = RegistrationStatus.AddMember("Registered", smithyprelude.Unit)
-
-	RegistrationStatus_Deregistered = RegistrationStatus.AddMember("Deregistered", smithyprelude.Unit)
-
-	ResourceArnRequiredException_message = ResourceArnRequiredException.AddMember("message", _Message)
-
-	ResourceValidationException_message = ResourceValidationException.AddMember("message", _Message)
-
-	RevisionDoesNotExistException_message = RevisionDoesNotExistException.AddMember("message", _Message)
-
-	RevisionInfo_revisionLocation = RevisionInfo.AddMember("revisionLocation", RevisionLocation)
-
-	RevisionInfo_genericRevisionInfo = RevisionInfo.AddMember("genericRevisionInfo", GenericRevisionInfo)
-
-	_RevisionInfoList_member = _RevisionInfoList.AddMember("member", RevisionInfo)
-
-	_RevisionLocationList_member = _RevisionLocationList.AddMember("member", RevisionLocation)
-
-	RevisionRequiredException_message = RevisionRequiredException.AddMember("message", _Message)
-
-	RoleRequiredException_message = RoleRequiredException.AddMember("message", _Message)
-
-	SortOrder_Ascending = SortOrder.AddMember("Ascending", smithyprelude.Unit)
-
-	SortOrder_Descending = SortOrder.AddMember("Descending", smithyprelude.Unit)
-
-	StopStatus_PENDING = StopStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	StopStatus_SUCCEEDED = StopStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _Key)
-
-	TagLimitExceededException_message = TagLimitExceededException.AddMember("message", _Message)
-
-	TagRequiredException_message = TagRequiredException.AddMember("message", _Message)
-
-	TagSetListLimitExceededException_message = TagSetListLimitExceededException.AddMember("message", _Message)
-
-	TargetFilterName_TARGET_STATUS = TargetFilterName.AddMember("TARGET_STATUS", smithyprelude.Unit)
-
-	TargetFilterName_SERVER_INSTANCE_LABEL = TargetFilterName.AddMember("SERVER_INSTANCE_LABEL", smithyprelude.Unit)
-
-	_TargetFilters_key = _TargetFilters.AddMember("key", TargetFilterName)
-
-	_TargetFilters_value = _TargetFilters.AddMember("value", _FilterValueList)
-
-	_TargetIdList_member = _TargetIdList.AddMember("member", _TargetId)
-
-	ThrottlingException_message = ThrottlingException.AddMember("message", _Message)
-
-	TimeRange_start = TimeRange.AddMember("start", _Timestamp)
-
-	TimeRange_end = TimeRange.AddMember("end", _Timestamp)
-
-	TriggerTargetsLimitExceededException_message = TriggerTargetsLimitExceededException.AddMember("message", _Message)
-
-	UnsupportedActionForDeploymentTypeException_message = UnsupportedActionForDeploymentTypeException.AddMember("message", _Message)
-
-	AddTagsToOnPremisesInstancesInput_tags = AddTagsToOnPremisesInstancesInput.AddMember("tags", _TagList)
-
-	AddTagsToOnPremisesInstancesInput_instanceNames = AddTagsToOnPremisesInstancesInput.AddMember("instanceNames", _InstanceNameList)
-
-	BatchGetApplicationRevisionsInput_applicationName = BatchGetApplicationRevisionsInput.AddMember("applicationName", _ApplicationName)
-
-	BatchGetApplicationRevisionsInput_revisions = BatchGetApplicationRevisionsInput.AddMember("revisions", _RevisionLocationList)
-
-	BatchGetApplicationRevisionsOutput_applicationName = BatchGetApplicationRevisionsOutput.AddMember("applicationName", _ApplicationName)
-
-	BatchGetApplicationRevisionsOutput_errorMessage = BatchGetApplicationRevisionsOutput.AddMember("errorMessage", _ErrorMessage)
-
-	BatchGetApplicationRevisionsOutput_revisions = BatchGetApplicationRevisionsOutput.AddMember("revisions", _RevisionInfoList)
-
-	BatchGetApplicationsInput_applicationNames = BatchGetApplicationsInput.AddMember("applicationNames", _ApplicationsList)
-
-	BatchGetApplicationsOutput_applicationsInfo = BatchGetApplicationsOutput.AddMember("applicationsInfo", _ApplicationsInfoList)
-
-	BatchGetDeploymentGroupsInput_applicationName = BatchGetDeploymentGroupsInput.AddMember("applicationName", _ApplicationName)
-
-	BatchGetDeploymentGroupsInput_deploymentGroupNames = BatchGetDeploymentGroupsInput.AddMember("deploymentGroupNames", _DeploymentGroupsList)
-
-	BatchGetDeploymentGroupsOutput_deploymentGroupsInfo = BatchGetDeploymentGroupsOutput.AddMember("deploymentGroupsInfo", _DeploymentGroupInfoList)
-
-	BatchGetDeploymentGroupsOutput_errorMessage = BatchGetDeploymentGroupsOutput.AddMember("errorMessage", _ErrorMessage)
-
-	BatchGetDeploymentInstancesInput_deploymentId = BatchGetDeploymentInstancesInput.AddMember("deploymentId", _DeploymentId)
-
-	BatchGetDeploymentInstancesInput_instanceIds = BatchGetDeploymentInstancesInput.AddMember("instanceIds", _InstancesList)
-
-	BatchGetDeploymentInstancesOutput_instancesSummary = BatchGetDeploymentInstancesOutput.AddMember("instancesSummary", _InstanceSummaryList)
-
-	BatchGetDeploymentInstancesOutput_errorMessage = BatchGetDeploymentInstancesOutput.AddMember("errorMessage", _ErrorMessage)
-
-	BatchGetDeploymentsInput_deploymentIds = BatchGetDeploymentsInput.AddMember("deploymentIds", _DeploymentsList)
-
-	BatchGetDeploymentsOutput_deploymentsInfo = BatchGetDeploymentsOutput.AddMember("deploymentsInfo", _DeploymentsInfoList)
-
-	BatchGetDeploymentTargetsInput_deploymentId = BatchGetDeploymentTargetsInput.AddMember("deploymentId", _DeploymentId)
-
-	BatchGetDeploymentTargetsInput_targetIds = BatchGetDeploymentTargetsInput.AddMember("targetIds", _TargetIdList)
-
-	BatchGetDeploymentTargetsOutput_deploymentTargets = BatchGetDeploymentTargetsOutput.AddMember("deploymentTargets", _DeploymentTargetList)
-
-	BatchGetOnPremisesInstancesInput_instanceNames = BatchGetOnPremisesInstancesInput.AddMember("instanceNames", _InstanceNameList)
-
-	BatchGetOnPremisesInstancesOutput_instanceInfos = BatchGetOnPremisesInstancesOutput.AddMember("instanceInfos", _InstanceInfoList)
-
-	ContinueDeploymentInput_deploymentId = ContinueDeploymentInput.AddMember("deploymentId", _DeploymentId)
-
-	ContinueDeploymentInput_deploymentWaitType = ContinueDeploymentInput.AddMember("deploymentWaitType", DeploymentWaitType)
-
-	CreateApplicationInput_applicationName = CreateApplicationInput.AddMember("applicationName", _ApplicationName)
-
-	CreateApplicationInput_computePlatform = CreateApplicationInput.AddMember("computePlatform", ComputePlatform)
-
-	CreateApplicationInput_tags = CreateApplicationInput.AddMember("tags", _TagList)
-
-	CreateApplicationOutput_applicationId = CreateApplicationOutput.AddMember("applicationId", _ApplicationId)
-
-	CreateDeploymentConfigInput_deploymentConfigName = CreateDeploymentConfigInput.AddMember("deploymentConfigName", _DeploymentConfigName)
-
-	CreateDeploymentConfigInput_minimumHealthyHosts = CreateDeploymentConfigInput.AddMember("minimumHealthyHosts", MinimumHealthyHosts)
-
-	CreateDeploymentConfigInput_trafficRoutingConfig = CreateDeploymentConfigInput.AddMember("trafficRoutingConfig", TrafficRoutingConfig)
-
-	CreateDeploymentConfigInput_computePlatform = CreateDeploymentConfigInput.AddMember("computePlatform", ComputePlatform)
-
-	CreateDeploymentConfigInput_zonalConfig = CreateDeploymentConfigInput.AddMember("zonalConfig", ZonalConfig)
-
-	CreateDeploymentConfigOutput_deploymentConfigId = CreateDeploymentConfigOutput.AddMember("deploymentConfigId", _DeploymentConfigId)
-
-	CreateDeploymentGroupInput_applicationName = CreateDeploymentGroupInput.AddMember("applicationName", _ApplicationName)
-
-	CreateDeploymentGroupInput_deploymentGroupName = CreateDeploymentGroupInput.AddMember("deploymentGroupName", _DeploymentGroupName)
-
-	CreateDeploymentGroupInput_deploymentConfigName = CreateDeploymentGroupInput.AddMember("deploymentConfigName", _DeploymentConfigName)
-
-	CreateDeploymentGroupInput_ec2TagFilters = CreateDeploymentGroupInput.AddMember("ec2TagFilters", _EC2TagFilterList)
-
-	CreateDeploymentGroupInput_onPremisesInstanceTagFilters = CreateDeploymentGroupInput.AddMember("onPremisesInstanceTagFilters", _TagFilterList)
-
-	CreateDeploymentGroupInput_autoScalingGroups = CreateDeploymentGroupInput.AddMember("autoScalingGroups", _AutoScalingGroupNameList)
-
-	CreateDeploymentGroupInput_serviceRoleArn = CreateDeploymentGroupInput.AddMember("serviceRoleArn", _Role)
-
-	CreateDeploymentGroupInput_triggerConfigurations = CreateDeploymentGroupInput.AddMember("triggerConfigurations", _TriggerConfigList)
-
-	CreateDeploymentGroupInput_alarmConfiguration = CreateDeploymentGroupInput.AddMember("alarmConfiguration", AlarmConfiguration)
-
-	CreateDeploymentGroupInput_autoRollbackConfiguration = CreateDeploymentGroupInput.AddMember("autoRollbackConfiguration", AutoRollbackConfiguration)
-
-	CreateDeploymentGroupInput_outdatedInstancesStrategy = CreateDeploymentGroupInput.AddMember("outdatedInstancesStrategy", OutdatedInstancesStrategy)
-
-	CreateDeploymentGroupInput_deploymentStyle = CreateDeploymentGroupInput.AddMember("deploymentStyle", DeploymentStyle)
-
-	CreateDeploymentGroupInput_blueGreenDeploymentConfiguration = CreateDeploymentGroupInput.AddMember("blueGreenDeploymentConfiguration", BlueGreenDeploymentConfiguration)
-
-	CreateDeploymentGroupInput_loadBalancerInfo = CreateDeploymentGroupInput.AddMember("loadBalancerInfo", LoadBalancerInfo)
-
-	CreateDeploymentGroupInput_ec2TagSet = CreateDeploymentGroupInput.AddMember("ec2TagSet", EC2TagSet)
-
-	CreateDeploymentGroupInput_ecsServices = CreateDeploymentGroupInput.AddMember("ecsServices", _ECSServiceList)
-
-	CreateDeploymentGroupInput_onPremisesTagSet = CreateDeploymentGroupInput.AddMember("onPremisesTagSet", OnPremisesTagSet)
-
-	CreateDeploymentGroupInput_tags = CreateDeploymentGroupInput.AddMember("tags", _TagList)
-
-	CreateDeploymentGroupInput_terminationHookEnabled = CreateDeploymentGroupInput.AddMember("terminationHookEnabled", _NullableBoolean)
-
-	CreateDeploymentGroupOutput_deploymentGroupId = CreateDeploymentGroupOutput.AddMember("deploymentGroupId", _DeploymentGroupId)
-
-	CreateDeploymentInput_applicationName = CreateDeploymentInput.AddMember("applicationName", _ApplicationName)
-
-	CreateDeploymentInput_deploymentGroupName = CreateDeploymentInput.AddMember("deploymentGroupName", _DeploymentGroupName)
-
-	CreateDeploymentInput_revision = CreateDeploymentInput.AddMember("revision", RevisionLocation)
-
-	CreateDeploymentInput_deploymentConfigName = CreateDeploymentInput.AddMember("deploymentConfigName", _DeploymentConfigName)
-
-	CreateDeploymentInput_description = CreateDeploymentInput.AddMember("description", _Description)
-
-	CreateDeploymentInput_ignoreApplicationStopFailures = CreateDeploymentInput.AddMember("ignoreApplicationStopFailures", _Boolean)
-
-	CreateDeploymentInput_targetInstances = CreateDeploymentInput.AddMember("targetInstances", TargetInstances)
-
-	CreateDeploymentInput_autoRollbackConfiguration = CreateDeploymentInput.AddMember("autoRollbackConfiguration", AutoRollbackConfiguration)
-
-	CreateDeploymentInput_updateOutdatedInstancesOnly = CreateDeploymentInput.AddMember("updateOutdatedInstancesOnly", _Boolean)
-
-	CreateDeploymentInput_fileExistsBehavior = CreateDeploymentInput.AddMember("fileExistsBehavior", FileExistsBehavior)
-
-	CreateDeploymentInput_deploymentMode = CreateDeploymentInput.AddMember("deploymentMode", DeploymentMode)
-
-	CreateDeploymentInput_overrideAlarmConfiguration = CreateDeploymentInput.AddMember("overrideAlarmConfiguration", AlarmConfiguration)
-
-	CreateDeploymentOutput_deploymentId = CreateDeploymentOutput.AddMember("deploymentId", _DeploymentId)
-
-	DeleteApplicationInput_applicationName = DeleteApplicationInput.AddMember("applicationName", _ApplicationName)
-
-	DeleteDeploymentConfigInput_deploymentConfigName = DeleteDeploymentConfigInput.AddMember("deploymentConfigName", _DeploymentConfigName)
-
-	DeleteDeploymentGroupInput_applicationName = DeleteDeploymentGroupInput.AddMember("applicationName", _ApplicationName)
-
-	DeleteDeploymentGroupInput_deploymentGroupName = DeleteDeploymentGroupInput.AddMember("deploymentGroupName", _DeploymentGroupName)
-
-	DeleteDeploymentGroupOutput_hooksNotCleanedUp = DeleteDeploymentGroupOutput.AddMember("hooksNotCleanedUp", _AutoScalingGroupList)
-
-	DeleteGitHubAccountTokenInput_tokenName = DeleteGitHubAccountTokenInput.AddMember("tokenName", _GitHubAccountTokenName)
-
-	DeleteGitHubAccountTokenOutput_tokenName = DeleteGitHubAccountTokenOutput.AddMember("tokenName", _GitHubAccountTokenName)
-
-	DeleteResourcesByExternalIdInput_externalId = DeleteResourcesByExternalIdInput.AddMember("externalId", _ExternalId)
-
-	DeregisterOnPremisesInstanceInput_instanceName = DeregisterOnPremisesInstanceInput.AddMember("instanceName", _InstanceName)
-
-	GetApplicationInput_applicationName = GetApplicationInput.AddMember("applicationName", _ApplicationName)
-
-	GetApplicationOutput_application = GetApplicationOutput.AddMember("application", ApplicationInfo)
-
-	GetApplicationRevisionInput_applicationName = GetApplicationRevisionInput.AddMember("applicationName", _ApplicationName)
-
-	GetApplicationRevisionInput_revision = GetApplicationRevisionInput.AddMember("revision", RevisionLocation)
-
-	GetApplicationRevisionOutput_applicationName = GetApplicationRevisionOutput.AddMember("applicationName", _ApplicationName)
-
-	GetApplicationRevisionOutput_revision = GetApplicationRevisionOutput.AddMember("revision", RevisionLocation)
-
-	GetApplicationRevisionOutput_revisionInfo = GetApplicationRevisionOutput.AddMember("revisionInfo", GenericRevisionInfo)
-
-	GetDeploymentConfigInput_deploymentConfigName = GetDeploymentConfigInput.AddMember("deploymentConfigName", _DeploymentConfigName)
-
-	GetDeploymentConfigOutput_deploymentConfigInfo = GetDeploymentConfigOutput.AddMember("deploymentConfigInfo", DeploymentConfigInfo)
-
-	GetDeploymentGroupInput_applicationName = GetDeploymentGroupInput.AddMember("applicationName", _ApplicationName)
-
-	GetDeploymentGroupInput_deploymentGroupName = GetDeploymentGroupInput.AddMember("deploymentGroupName", _DeploymentGroupName)
-
-	GetDeploymentGroupOutput_deploymentGroupInfo = GetDeploymentGroupOutput.AddMember("deploymentGroupInfo", DeploymentGroupInfo)
-
-	GetDeploymentInput_deploymentId = GetDeploymentInput.AddMember("deploymentId", _DeploymentId)
-
-	GetDeploymentInstanceInput_deploymentId = GetDeploymentInstanceInput.AddMember("deploymentId", _DeploymentId)
-
-	GetDeploymentInstanceInput_instanceId = GetDeploymentInstanceInput.AddMember("instanceId", _InstanceId)
-
-	GetDeploymentInstanceOutput_instanceSummary = GetDeploymentInstanceOutput.AddMember("instanceSummary", InstanceSummary)
-
-	GetDeploymentOutput_deploymentInfo = GetDeploymentOutput.AddMember("deploymentInfo", DeploymentInfo)
-
-	GetDeploymentTargetInput_deploymentId = GetDeploymentTargetInput.AddMember("deploymentId", _DeploymentId)
-
-	GetDeploymentTargetInput_targetId = GetDeploymentTargetInput.AddMember("targetId", _TargetId)
-
-	GetDeploymentTargetOutput_deploymentTarget = GetDeploymentTargetOutput.AddMember("deploymentTarget", DeploymentTarget)
-
-	GetOnPremisesInstanceInput_instanceName = GetOnPremisesInstanceInput.AddMember("instanceName", _InstanceName)
-
-	GetOnPremisesInstanceOutput_instanceInfo = GetOnPremisesInstanceOutput.AddMember("instanceInfo", InstanceInfo)
-
-	ListApplicationRevisionsInput_applicationName = ListApplicationRevisionsInput.AddMember("applicationName", _ApplicationName)
-
-	ListApplicationRevisionsInput_sortBy = ListApplicationRevisionsInput.AddMember("sortBy", ApplicationRevisionSortBy)
-
-	ListApplicationRevisionsInput_sortOrder = ListApplicationRevisionsInput.AddMember("sortOrder", SortOrder)
-
-	ListApplicationRevisionsInput_s3Bucket = ListApplicationRevisionsInput.AddMember("s3Bucket", _S3Bucket)
-
-	ListApplicationRevisionsInput_s3KeyPrefix = ListApplicationRevisionsInput.AddMember("s3KeyPrefix", _S3Key)
-
-	ListApplicationRevisionsInput_deployed = ListApplicationRevisionsInput.AddMember("deployed", ListStateFilterAction)
-
-	ListApplicationRevisionsInput_nextToken = ListApplicationRevisionsInput.AddMember("nextToken", _NextToken)
-
-	ListApplicationRevisionsOutput_revisions = ListApplicationRevisionsOutput.AddMember("revisions", _RevisionLocationList)
-
-	ListApplicationRevisionsOutput_nextToken = ListApplicationRevisionsOutput.AddMember("nextToken", _NextToken)
-
-	ListApplicationsInput_nextToken = ListApplicationsInput.AddMember("nextToken", _NextToken)
-
-	ListApplicationsOutput_applications = ListApplicationsOutput.AddMember("applications", _ApplicationsList)
-
-	ListApplicationsOutput_nextToken = ListApplicationsOutput.AddMember("nextToken", _NextToken)
-
-	ListDeploymentConfigsInput_nextToken = ListDeploymentConfigsInput.AddMember("nextToken", _NextToken)
-
-	ListDeploymentConfigsOutput_deploymentConfigsList = ListDeploymentConfigsOutput.AddMember("deploymentConfigsList", _DeploymentConfigsList)
-
-	ListDeploymentConfigsOutput_nextToken = ListDeploymentConfigsOutput.AddMember("nextToken", _NextToken)
-
-	ListDeploymentGroupsInput_applicationName = ListDeploymentGroupsInput.AddMember("applicationName", _ApplicationName)
-
-	ListDeploymentGroupsInput_nextToken = ListDeploymentGroupsInput.AddMember("nextToken", _NextToken)
-
-	ListDeploymentGroupsOutput_applicationName = ListDeploymentGroupsOutput.AddMember("applicationName", _ApplicationName)
-
-	ListDeploymentGroupsOutput_deploymentGroups = ListDeploymentGroupsOutput.AddMember("deploymentGroups", _DeploymentGroupsList)
-
-	ListDeploymentGroupsOutput_nextToken = ListDeploymentGroupsOutput.AddMember("nextToken", _NextToken)
-
-	ListDeploymentInstancesInput_deploymentId = ListDeploymentInstancesInput.AddMember("deploymentId", _DeploymentId)
-
-	ListDeploymentInstancesInput_nextToken = ListDeploymentInstancesInput.AddMember("nextToken", _NextToken)
-
-	ListDeploymentInstancesInput_instanceStatusFilter = ListDeploymentInstancesInput.AddMember("instanceStatusFilter", _InstanceStatusList)
-
-	ListDeploymentInstancesInput_instanceTypeFilter = ListDeploymentInstancesInput.AddMember("instanceTypeFilter", _InstanceTypeList)
-
-	ListDeploymentInstancesOutput_instancesList = ListDeploymentInstancesOutput.AddMember("instancesList", _InstancesList)
-
-	ListDeploymentInstancesOutput_nextToken = ListDeploymentInstancesOutput.AddMember("nextToken", _NextToken)
-
-	ListDeploymentsInput_applicationName = ListDeploymentsInput.AddMember("applicationName", _ApplicationName)
-
-	ListDeploymentsInput_deploymentGroupName = ListDeploymentsInput.AddMember("deploymentGroupName", _DeploymentGroupName)
-
-	ListDeploymentsInput_externalId = ListDeploymentsInput.AddMember("externalId", _ExternalId)
-
-	ListDeploymentsInput_includeOnlyStatuses = ListDeploymentsInput.AddMember("includeOnlyStatuses", _DeploymentStatusList)
-
-	ListDeploymentsInput_createTimeRange = ListDeploymentsInput.AddMember("createTimeRange", TimeRange)
-
-	ListDeploymentsInput_nextToken = ListDeploymentsInput.AddMember("nextToken", _NextToken)
-
-	ListDeploymentsOutput_deployments = ListDeploymentsOutput.AddMember("deployments", _DeploymentsList)
-
-	ListDeploymentsOutput_nextToken = ListDeploymentsOutput.AddMember("nextToken", _NextToken)
-
-	ListDeploymentTargetsInput_deploymentId = ListDeploymentTargetsInput.AddMember("deploymentId", _DeploymentId)
-
-	ListDeploymentTargetsInput_nextToken = ListDeploymentTargetsInput.AddMember("nextToken", _NextToken)
-
-	ListDeploymentTargetsInput_targetFilters = ListDeploymentTargetsInput.AddMember("targetFilters", _TargetFilters)
-
-	ListDeploymentTargetsOutput_targetIds = ListDeploymentTargetsOutput.AddMember("targetIds", _TargetIdList)
-
-	ListDeploymentTargetsOutput_nextToken = ListDeploymentTargetsOutput.AddMember("nextToken", _NextToken)
-
-	ListGitHubAccountTokenNamesInput_nextToken = ListGitHubAccountTokenNamesInput.AddMember("nextToken", _NextToken)
-
-	ListGitHubAccountTokenNamesOutput_tokenNameList = ListGitHubAccountTokenNamesOutput.AddMember("tokenNameList", _GitHubAccountTokenNameList)
-
-	ListGitHubAccountTokenNamesOutput_nextToken = ListGitHubAccountTokenNamesOutput.AddMember("nextToken", _NextToken)
-
-	ListOnPremisesInstancesInput_registrationStatus = ListOnPremisesInstancesInput.AddMember("registrationStatus", RegistrationStatus)
-
-	ListOnPremisesInstancesInput_tagFilters = ListOnPremisesInstancesInput.AddMember("tagFilters", _TagFilterList)
-
-	ListOnPremisesInstancesInput_nextToken = ListOnPremisesInstancesInput.AddMember("nextToken", _NextToken)
-
-	ListOnPremisesInstancesOutput_instanceNames = ListOnPremisesInstancesOutput.AddMember("instanceNames", _InstanceNameList)
-
-	ListOnPremisesInstancesOutput_nextToken = ListOnPremisesInstancesOutput.AddMember("nextToken", _NextToken)
-
-	ListTagsForResourceInput_ResourceArn = ListTagsForResourceInput.AddMember("ResourceArn", _Arn)
-
-	ListTagsForResourceInput_NextToken = ListTagsForResourceInput.AddMember("NextToken", _NextToken)
-
-	ListTagsForResourceOutput_Tags = ListTagsForResourceOutput.AddMember("Tags", _TagList)
-
-	ListTagsForResourceOutput_NextToken = ListTagsForResourceOutput.AddMember("NextToken", _NextToken)
-
-	PutLifecycleEventHookExecutionStatusInput_deploymentId = PutLifecycleEventHookExecutionStatusInput.AddMember("deploymentId", _DeploymentId)
-
-	PutLifecycleEventHookExecutionStatusInput_lifecycleEventHookExecutionId = PutLifecycleEventHookExecutionStatusInput.AddMember("lifecycleEventHookExecutionId", _LifecycleEventHookExecutionId)
-
-	PutLifecycleEventHookExecutionStatusInput_status = PutLifecycleEventHookExecutionStatusInput.AddMember("status", LifecycleEventStatus)
-
-	PutLifecycleEventHookExecutionStatusOutput_lifecycleEventHookExecutionId = PutLifecycleEventHookExecutionStatusOutput.AddMember("lifecycleEventHookExecutionId", _LifecycleEventHookExecutionId)
-
-	RegisterApplicationRevisionInput_applicationName = RegisterApplicationRevisionInput.AddMember("applicationName", _ApplicationName)
-
-	RegisterApplicationRevisionInput_description = RegisterApplicationRevisionInput.AddMember("description", _Description)
-
-	RegisterApplicationRevisionInput_revision = RegisterApplicationRevisionInput.AddMember("revision", RevisionLocation)
-
-	RegisterOnPremisesInstanceInput_instanceName = RegisterOnPremisesInstanceInput.AddMember("instanceName", _InstanceName)
-
-	RegisterOnPremisesInstanceInput_iamSessionArn = RegisterOnPremisesInstanceInput.AddMember("iamSessionArn", _IamSessionArn)
-
-	RegisterOnPremisesInstanceInput_iamUserArn = RegisterOnPremisesInstanceInput.AddMember("iamUserArn", _IamUserArn)
-
-	RemoveTagsFromOnPremisesInstancesInput_tags = RemoveTagsFromOnPremisesInstancesInput.AddMember("tags", _TagList)
-
-	RemoveTagsFromOnPremisesInstancesInput_instanceNames = RemoveTagsFromOnPremisesInstancesInput.AddMember("instanceNames", _InstanceNameList)
-
-	SkipWaitTimeForInstanceTerminationInput_deploymentId = SkipWaitTimeForInstanceTerminationInput.AddMember("deploymentId", _DeploymentId)
-
-	StopDeploymentInput_deploymentId = StopDeploymentInput.AddMember("deploymentId", _DeploymentId)
-
-	StopDeploymentInput_autoRollbackEnabled = StopDeploymentInput.AddMember("autoRollbackEnabled", _NullableBoolean)
-
-	StopDeploymentOutput_status = StopDeploymentOutput.AddMember("status", StopStatus)
-
-	StopDeploymentOutput_statusMessage = StopDeploymentOutput.AddMember("statusMessage", _Message)
-
-	TagResourceInput_ResourceArn = TagResourceInput.AddMember("ResourceArn", _Arn)
-
-	TagResourceInput_Tags = TagResourceInput.AddMember("Tags", _TagList)
-
-	UntagResourceInput_ResourceArn = UntagResourceInput.AddMember("ResourceArn", _Arn)
-
-	UntagResourceInput_TagKeys = UntagResourceInput.AddMember("TagKeys", _TagKeyList)
-
-	UpdateApplicationInput_applicationName = UpdateApplicationInput.AddMember("applicationName", _ApplicationName)
-
-	UpdateApplicationInput_newApplicationName = UpdateApplicationInput.AddMember("newApplicationName", _ApplicationName)
-
-	UpdateDeploymentGroupInput_applicationName = UpdateDeploymentGroupInput.AddMember("applicationName", _ApplicationName)
-
-	UpdateDeploymentGroupInput_currentDeploymentGroupName = UpdateDeploymentGroupInput.AddMember("currentDeploymentGroupName", _DeploymentGroupName)
-
-	UpdateDeploymentGroupInput_newDeploymentGroupName = UpdateDeploymentGroupInput.AddMember("newDeploymentGroupName", _DeploymentGroupName)
-
-	UpdateDeploymentGroupInput_deploymentConfigName = UpdateDeploymentGroupInput.AddMember("deploymentConfigName", _DeploymentConfigName)
-
-	UpdateDeploymentGroupInput_ec2TagFilters = UpdateDeploymentGroupInput.AddMember("ec2TagFilters", _EC2TagFilterList)
-
-	UpdateDeploymentGroupInput_onPremisesInstanceTagFilters = UpdateDeploymentGroupInput.AddMember("onPremisesInstanceTagFilters", _TagFilterList)
-
-	UpdateDeploymentGroupInput_autoScalingGroups = UpdateDeploymentGroupInput.AddMember("autoScalingGroups", _AutoScalingGroupNameList)
-
-	UpdateDeploymentGroupInput_serviceRoleArn = UpdateDeploymentGroupInput.AddMember("serviceRoleArn", _Role)
-
-	UpdateDeploymentGroupInput_triggerConfigurations = UpdateDeploymentGroupInput.AddMember("triggerConfigurations", _TriggerConfigList)
-
-	UpdateDeploymentGroupInput_alarmConfiguration = UpdateDeploymentGroupInput.AddMember("alarmConfiguration", AlarmConfiguration)
-
-	UpdateDeploymentGroupInput_autoRollbackConfiguration = UpdateDeploymentGroupInput.AddMember("autoRollbackConfiguration", AutoRollbackConfiguration)
-
-	UpdateDeploymentGroupInput_outdatedInstancesStrategy = UpdateDeploymentGroupInput.AddMember("outdatedInstancesStrategy", OutdatedInstancesStrategy)
-
-	UpdateDeploymentGroupInput_deploymentStyle = UpdateDeploymentGroupInput.AddMember("deploymentStyle", DeploymentStyle)
-
-	UpdateDeploymentGroupInput_blueGreenDeploymentConfiguration = UpdateDeploymentGroupInput.AddMember("blueGreenDeploymentConfiguration", BlueGreenDeploymentConfiguration)
-
-	UpdateDeploymentGroupInput_loadBalancerInfo = UpdateDeploymentGroupInput.AddMember("loadBalancerInfo", LoadBalancerInfo)
-
-	UpdateDeploymentGroupInput_ec2TagSet = UpdateDeploymentGroupInput.AddMember("ec2TagSet", EC2TagSet)
-
-	UpdateDeploymentGroupInput_ecsServices = UpdateDeploymentGroupInput.AddMember("ecsServices", _ECSServiceList)
-
-	UpdateDeploymentGroupInput_onPremisesTagSet = UpdateDeploymentGroupInput.AddMember("onPremisesTagSet", OnPremisesTagSet)
-
-	UpdateDeploymentGroupInput_terminationHookEnabled = UpdateDeploymentGroupInput.AddMember("terminationHookEnabled", _NullableBoolean)
-
-	UpdateDeploymentGroupOutput_hooksNotCleanedUp = UpdateDeploymentGroupOutput.AddMember("hooksNotCleanedUp", _AutoScalingGroupList)
-
+const ns = "com.amazonaws.codedeploy"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eh0mY,
+	eKQR7,
+	eMap9,
+	egp6c,
+	eaAuj,
+	ekgXm,
+	eI2Jd,
+	eQlrp,
+	e1FoZ,
+	e3gdN,
+	eDay4,
+	eUU7E,
+	efzcq,
+	eE6nC,
+	eTkz7,
+	eCu6u,
+	eXyfA,
+	erPaK,
+	esC5r,
+	e6YBE,
+	e3XFy,
+	eE2Gq,
+	eHeRH,
+	ejEyR,
+	eW59L,
+	eDmfm,
+	eFtf8,
+	eoLgh,
+	evyQH,
+	eQLSK,
+	enGLE,
+	eKuiD,
+	eFl4J,
+	eVoqC,
+	e7aJg,
+	ejLlr,
+	eM9Sf,
+	eTw7w,
+	eboch,
+	ePBV1,
+	eaWa6,
+	eLIKu,
+	em3QE,
+	eTF9d,
+	edZFM,
+	emJVB,
+	e5P2x,
+	epsff,
+	e6KlJ,
+	eBmXJ, eE8Wv,
+	eJ33y, eCBLK, ei2Yy, ei00P,
+	eVOBR, eauvu,
+	eNQ7N,
+	eLjgO, e4bTD,
+	evqt1, emiOA,
+	eE6Hg, eIR34,
+	eDU8A,
+	e9dTb, eqLdz, eXi0r, eDZB9, eBVaY, efblj, edPkZ,
+	eHUGU, eTYJz,
+	evCPf,
+	eLMgN, evBPO,
+	exjla, eGlbu, evSFZ, edGBA,
+	eHFvd, eKy4Y,
+	eeVED, eBhwG,
+	ekLk4, eLqiP, e8ciY,
+	ec9eP,
+	eM1dx, e5Hre,
+	ekw7H, eTPq5, eKIMv,
+	e2VLh, e918F, einpF, eerfW,
+	eazIC, efd8d,
+	eZ4ky, eUSVZ, ectf4, eZPQ0,
+	e4QGe,
+	eMjHR, eWAmJ,
+	eMbtW,
+	eOqWx, eaq4B,
+	eleB7, eghD2, euw5q, elFdw, eWRfH,
+	exkFM, eZAdo,
+	eyJZ2, e3QKU,
+	eXEx1, ezAqO, eCxyv, exh1i,
+	eMfAE, eATJx, eaiEv,
+	eQ92R,
+	eOCuz, edBpE,
+	ewUWg, e3Irl, e6mLj, e1rND, eJFhK, eFpdR,
+	ejCKa,
+	exo8u, erBh0, ektAZ, eidHd, eHC4r, eyYJD, eD6sU, efkxv,
+	eVqY6,
+	erw3s, eBKHI, efnWk, ew5it,
+	eFAH1, egywM,
+	ehJBA, eJUfb,
+	enChe, eeGlZ,
+	evSwM,
+	eRQ7a, eep0P, eKXdp, eqd0H, e7ZYH, eQI7g, ekFx4, eYwaS,
+	eCDUX, epKnE,
+	eaFn2, epsS5,
+	e690N,
+	eUQDT, eTMuh,
+	ezxSt, ePmnt,
+	eMxOI, emQds, eqV64, eUoHq, egzWc, ehVPY, eGTfE, ec8Af, enrEp,
+	exFOn, eA0g6,
+	eu1zR, e0YpS,
+	eTHSF, eXaQi,
+	e29x9,
+	eNagc, es04O, ejto2, eFdlm, e35G7, efIzI, e3BGx, eiUVf, eZfvg, ekRiZ, e9qeY, ep1M0, eq6FR, eqd5p, eHi84, eUhBD, eZyrU, eKup5, ebjQy, e7ESk, egjCH, e2Z5j, eeLO0, e7VAS, eGVOb, eJEku,
+	eoUwC, eT916,
+	erZyL, eiHV6,
+	eUleE,
+	eleuf, eFCkK,
+	e6pEo, eirDO,
+	e0tVl,
+	e6Waq, ewIx7,
+	eUtlW, etNBq, euPLS, eAMzm, eRJrR, e7BEQ, ekXzI, e69xb, esgzY, eGgYB, eAfbx, eRJ1y, emVCa, eoNty, eNEfT, e6ED4, eFMFX, eU9re, eioZQ, eZkSR, eUCTU, eHekl, eKxV2, ehXGi, ew1uA, erENx, eJ3j7, elVSl, ei585, edyPa, eyAe9, en8dt, es3KQ, eVnHe, euvzr,
+	eeY58, eKxT5,
+	eevbG, enW1Z,
+	ebwHp, eUCYy, eRvqv,
+	ervYU, ekE5c,
+	eRwcm, eQPyq, eqQsi,
+	ezgbp, etrYi, e6Ai1, e5sPq, eYoVA, eYfAo, eWNRP,
+	e3Ulx, etXY2, eOnIt,
+	evswu, e55Jt,
+	eEYpc, eTn2l, eFpRZ,
+	e00Fi, eH3uK, ePjm5,
+	em0pe, ewMRC, eCYYY,
+	ex9Vf, eNAfm,
+	eAscq, euQ90,
+	ePj2I, e35gR, evfqc, ewkb7, eBHYT, elsZN, epfWX, elRfn, eTDyS,
+	ehtkv, eyqTY,
+	efxj8, ecWKZ,
+	eHYlU, e7Ldq, eehM0,
+	eNtpU, eU4Rb, eKhyq, evzZn, eusDj, epHid,
+	epxIc, ejLSK,
+	eZwyg, eu9Hi,
+	edGMu, e9kcM,
+	egFkq, ecVIg,
+	eWGv7, e4utG, exgWi, ebEoD, eMA90,
+	e1MY9, et3yu, emAKx,
+	e55Fx, eQytM, e3Xmx,
+	eg03e, eY9Oo,
+	edN1L, eivW0, eIgIz,
+	eaKgY,
+	ega0f, erdAP,
+	eUM9M, eIG1x, eeEXY, eAgWr, eHMzU,
+	e56P8,
+	eqjT6, ep8AE,
+	eb9kv, eWxS0, e2Iy8, eDL7Y,
+	eC9Zs, eDasn,
+	ezq5J, eX3qk, eXzWz, e6qkc,
+	eLs2e, eLVxS,
+	eGJio, eQJkq,
+	eiAi3,
+	ezYkC, e0Nmh, eHOCP,
+	ejAu2, eRjHn,
+	eUjvE, e4ccB,
+	eTIxh,
+	enTsA, ehHzO, eJSkL, euApT, e7FyM, euEll, ejkN4, epIog,
+	eQu8f, ehzhu, ef67Z, eSWg5, ewc4c, ewTMt, eFfA1, ehhla, eNxqS,
+	eKxkU,
+	eOklQ,
+	eNchA, e7VZL,
+	eCLWg,
+	ecdlO, e1gxi,
+	eUnKX, eBxYL,
+	ejXJp,
+	eqfQd, e2Rm7, ej3Xs, e6i35, egXLR, eeE2P, eUHRu, eZvPX, ejKrB, e4xes, eC2Zb, eB8fl, eF8iO, ezdNL, ej8aF, eHwUI, eGEcM, eXjfo, e7wLq, e9BZp, eNDXw, e4EkI, ev7N6, ei2OH, e0WHH, eTbGW, eKx7Y, egQiQ, elPYZ, egtyg, e2TrF, eGu1H, ehSPV, eR8qf, ekAnZ, eTFQf,
+	e3YRt, eWZgp, eRdRf,
+	euPT3,
+	e5YMn,
+	eAbOw,
+	eVOXe, euaNC, e6ear, eghW3,
+	eRotc,
+	ePBpc, e4atd,
+	eoMZV, eY2J7, eoMyr, eC3mv, eS5X0, eab9u,
+	eJthy, eOMoH,
+	eMa6a,
+	ebfHr, ez5CV,
+	eHg7B, eRreY,
+	ecQwc, e62cY, e5i5s,
+	enBM0, eAUje, eIOTO,
+	eL3VT, eFa20,
+	ebYUa, eDYcr,
+	eF6vw,
+	evcXV, exxEU,
+	eCkvz,
+	epOxf, ermdd,
+	epuOf, eG9bD,
+	e2rga, eq4Hj, ewMZJ,
+	ejuBD,
+	eERT7,
+	e0QAX, eH7Sq,
+	eIBhK,
+	evbYe, e8Xbv,
+	eSXiL, eMqvR, ecz76, eKda0, edCYk, eOjSO, eCLdw, eW3lY,
+	eAMQX, eCH4r,
+	eJUkH, e3Xjd,
+	ei5dn,
+	eFwUs, ehc8d,
+	epO7w, eepSK,
+	eB2MA, e0bGe,
+	eBKzZ, eJC5u,
+	e15IF, eicY5,
+	egriZ, eXLxs, eSQ1s, eKQRb, e2Ebt, erWi1, e7qyO, e8SHr,
+	ejLUN, eD4y4,
+	eg5IS, egaky, euPQ4, e6unP, evCD3, eBgZa, eVK4G,
+	eBEqL, eR9cr,
+	ekvfZ, eYVeC, eBmuF, ercNR, e96mB, e0xpY, eUBkG, esIlk,
+	eckfG, eVGWZ, e26iq,
+	eLtKB, e95CX,
+	edTR1, eG5vs,
+	erSWP, eRGbq,
+	emrvz, eRUKZ,
+	eN207, eAdsB,
+	ezCPk, e9TPb,
+	ebSfR, egA5P,
+	eLvDd, e4XlG,
+	eaDxL, eUgLK,
+	eVjpU, e8Wax,
+	e51si, eTvN3,
+	eopau, evxPa,
+	et3JH, ed7YF,
+	e0aW0, ec21P,
+	eD7If, eknwD,
+	ewqsi, eE7Nr,
+	epvUt, ePUmP,
+	ejT21, ekMQb,
+	e3Crp, efhHN,
+	ehEMp, eTLKK,
+	eCmaG, efieq,
+	eJ5wP, efWme,
+	eynNu, eclZP,
+	eXVDk, e0lQx,
+	ekalD, eBNQm,
+	ehoFe, eOYk6,
+	eqIrh, e74nu,
+	eTxOU, eypWh,
+	eDIlI, eSiXl,
+	eHciu, etWCw,
+	e9hU6, eN2Fc,
+	eaj2R, ettyE,
+	eRA0R, e8jow,
+	eZiss, eY7OC,
+	e5rnL, evefq,
+	eFlW4, efQzy,
+	eUvfl, e7DXd,
+	e485D, eTRQh,
+	e5b4x, elbzb,
+	e0q3S, esWDn,
+	ezGB0, elVxe,
+	etDID, ey2RD,
+	e8zmK, ePS8d,
+	eWi6s, e8T6Z,
+	ebqTz, ebwHw,
+	e9fJ9, e0NSl,
+	eeSpK, e7fxX,
+	eEh3V, eCv9E,
+	eCNcK, eFypV,
+	eqGnH, esGuY,
+	eftg9, eNEyq,
+	eUG85, eq7zU,
+	eqbbC, eN9Mf,
+	edxAA, eILRg,
+	e1OCb, eroT5,
+	eyq9V, eF6mw,
+	e0aEv, ebtCU,
+	easQ8,
+	eyRUw,
+	epC9v, eEWX4, eSBXc, eM3Er, eBghE, eGtrk,
+	eg0kb,
+	eOWtP, eGe0h, eGaWt, efpgH, evNGA, eoguV, eZ9zJ, eekQe,
+	e0BBi, eN8gf, exfCM, eDH0r, eeCJA,
+	evNh2, e73dc, ex9fO, e6Ral, emN3e, egyZn, enwGx,
+	eH4lH, eYOyr, eJ2nt, eZNQF, emb8A, eCCiN,
+	en2tY, e6dgO,
+	eFSeF,
+	eaqPI, eSIVF,
+	eUaP5,
+	eGQ30, ep9SI, erfCN, eUK3F, eONRj, eVC0g, eH6mc,
+	edDgk, ewgS4,
+	eUaCn,
+	eOCv8,
+	e8Upj, eorBt,
+	ePRMy, eESeb, eQtwm, epFR9,
+	eDikB, eiFEt, ev0AT, etdfM,
+	eXf3G,
+	eJJJN,
+	e9Lot, eTX0v, eMlui,
+	eMWsX, eGxaD, e7v6Z,
+	eH0bc, eQ1ou, ep4eM,
+	eXOsy,
+	eJaca, e5AYV, e8eHu,
+	ejg0y,
+	e3owj, eoCtG,
+	eEW8R,
+	eZMQT,
+	eAMOL, eyzQE,
+	e6eNL, eGJuC,
+	elDun, eod0m,
+	e2iR5, eg2qX, eisGh,
+	ePEzu,
+	e7fSW, eNDyG, eKht7,
+	euvbR,
+	ebDKu,
+	ebhVw, e9VuF, eRM8K,
+	eLK58, e41G8, eKxEy,
+	enXKd,
+	eHLkX, eHA0L,
+	ecAsf, eesbM,
+	eYiqg, e10oA,
+	elLQo, eUUSY, eM78n,
+	eCO77, epgHv,
+	e4ngJ, eSJVI, ep6uA, eiMR8, eFAoy, eNP7L,
+	eeDzT, eHNfS,
+	eHYL5, eCMWK, e7gQO, eu7N8, eo0Bb,
+	edffd, e4YLm,
+	eNK8M,
+	eAXy3, e4Pi8,
+	ecNsf, eh8j3, esLHq, eQQ43,
+	eQbiU,
+	ey6pM,
+	eKK2D, ekNQf, ejvSC, eMX4W, eyYSB, eMSNo,
+	eU8Sd,
+	eUAS0, eVErt, ezZP5,
+	eDoEE, etIiK, eENna,
+	e40B7, etmIz, eevSQ,
+	eANKQ, e4PXP, evXWE, er258,
+	eEakF, eKu8P,
+	eDsh9, epvnw, eoj4Q, e5kVA,
+	eB7IJ, euv5f,
+	eb1kt, ehE7b,
+	evT8A, euvtv,
+	en382, evnCO,
+	ehgPi, eFaA0,
+	enmYH,
+	eotXN, evabS, ez9iT,
+	eHz9j, e9Y8H, ezAYX,
+	ed5de, eRpgv,
+	etNVa, eAwoU,
+	e3Dyj,
+	e8zih, e2nfU, eVGtm, eHllr,
+	eIobG, eGLnO,
+	eIs3n,
+	eryld, eMqr6,
+	eJovC, ez95U, e8WVg, eGC7G,
+	e7cfC, etf2x, eI4mn,
+	eA4FM, eFoyi, eV0Xf, e2QJO, efCwo, es7It, ewuuB, eHmp8,
+	eOkKV, eJb8b,
+	elmv1,
+	e6XQj, eiuES, eyzK7,
+	eO9wc, ex7ip, e1bZQ,
+	eoAhg, epqZX, ethJy,
+	enIVj,
+	eP4TV, euVQz,
+	evfD2, eZUgV, eIBlp, e2RiA,
+	eN3v9, eMRcU, e13wx, el7yR,
+	ePz7d,
+	eAube, eQvF8, eet3x, eksU1,
+	eBqFH, eJfHN,
+	ecDxA, ehDnI, eeUOI, eVtBB, eGlx7, e9OKC, eLHhg, eBoUB, eKDx8, e5YNt, eHytI,
+	ewJTg, eYJnM,
+	ei05h,
+	eqzmC,
+	edQNh, elOUX,
+	ec2Bw, euXcE,
+	e6R8s,
+	eo6Dg,
+	eP8iS,
+	e7XkO,
+	eRn1W,
+	eIrYx, eaeim, eCchi, epCx3,
+	eEN9k, eiS74, eLE2r,
+	eDs08, eZVE6, eVTum,
+	ed8S2, eSO6K, ecwSA, efE1U,
+	eR8v9, eHulZ,
+	eDH3C, eAsTa,
+	ee1Jr, eYHNA, ebBJD,
+	eMOBb, eh557, e0DDE,
+	emIPi, eyVBd, eCVBJ,
+	egFVk, eQuOn, ehN3x,
+	ezDXN, e1wN4,
+	ejuuy, e6BNK,
+	eBX3v, eGlql, eUoQ0,
+	ejpSU, eWgAz,
+	eIdv0, eGU6g,
+	ebI0C, eH8V0,
+	e17WQ, eiVYO, eESub,
+	eInCT, eBfWt, e1xPh, eNZ1s,
+	ea9kL, ep21Z,
+	e9hNi, e5EIs, elhiv, eIccd, enTWj, eQv9B,
+	ezPzs, ec7L2,
+	eY8QD, eUkLa, eqQBj, eNwKc, eFbjl, eXszd, ewQkT, eAQkO, egIEj, eZrYF, eRX8C, eNmPH, e1jEe, eOt7G, eBH2A, eJZff, e77Hp, eWKdu, eWU1J, eJguV, ezYK4, ehLoN,
+	eIhpK, eLbal,
+	eRJcQ, eXWTO, etsZF, eNOhR, ejBtL, epPzJ, eOxmg, emYap, eYcNb, ex7uB, ednfT, eX53q, e8jjJ, eebFs, e6D96,
+	eWtjP, ej6KQ,
+	eyeFg, eEa6T,
+	eMRus, eCjFz,
+	egiQw, eD4Vc, ewDs8,
+	eTFcv, exUL4,
+	eMMyn, evYkE,
+	e01sv, eoz1f,
+	eLusw, emfJA,
+	ehpPZ,
+	eFvZN, ewDyk,
+	eC1yU, efKyo,
+	eWKuD, eXrsr,
+	eJR69, eUWcT, eD1tY,
+	e5wDZ, ezaSy, eFXsH, e8Gml,
+	e2Koh, esvPt,
+	e6EeC, eJm4N,
+	eakMU, efEtE, e7n1W,
+	eyxtt, e9sVl,
+	ej3dT, eZoTL,
+	eiaQV, eMpV4, eeFMm,
+	eTs3a, eCh2t,
+	erGqI, ekImT,
+	ez393, eI29D, eUL6j,
+	edCKv, ed6zp,
+	ezzFW, euOvb,
+	eieq1, eNCXL,
+	eXc7a, eNDW5, esGwI, ewfQs, eEHnZ, eqG3x, eePKl, e6Lqb,
+	eAq1V, enu9J, eyiYT,
+	emHq4, epuPs,
+	eP2GZ, ekNLs, euX1J,
+	eSSVA, e3yUh,
+	ecmw9, ePjrg, eNrFl,
+	e7J9V, eRliI, eb1dJ,
+	eK4h9, eL7uD, ePJXY, eEpVI,
+	eOoHk, e9Y78, eLDj0, efiF4, edRi2,
+	e0h89, eWHC9, ekatH,
+	e93YD, ecu2U, eS2Zy, eVMKS, eWiYK, ejnXt, eKwpZ,
+	eWBAd, eXv4G, enhy9,
+	eFEDQ, etPO7, eF12a, eygls,
+	e77pP, epyX9, eqIkO,
+	etRHb, emi0T,
+	e96j0, enzuC, expjR,
+	esK7U, eJyVP, ezYkS, exNNk,
+	erOKr, ee22L, eSMfn,
+	eICp0, ee0xn, eHXFg,
+	e1Zyj, ei1yv, ebkjO,
+	euxoV, erwZd, eTWVL, eMvTX,
+	ebbNP, eLcoY,
+	eG3S7, epk57, eIrQI, e9Qab,
+	epA0N, ebbcX, e5DaB, eWTdl,
+	e4sHO, eD94z, emRhf,
+	eHyvu, epmN3,
+	eHQNP, ewVs5, ekyiG,
+	eCp7p, eDFBZ, eoldi,
+	eC116, e1qS3, eKSNS,
+	eSplO,
+	esgWv, esuQ9, e6zNB,
+	eXYR6,
+	e8HhM, efuGb, eCCrs,
+	eX4Dn, eEQxM, egUnP, erqso, e8E7K, esjYL, eVdA6, eb64u, eAQGU, e8Q13, eYRyp, e6VzO, ejj52, eIiOn, enuQn, e2nqV, eW5wI, eSShx, eJQGf, ejJBA, e8plc, espbr,
+	e6arY, eOtbR smithy.SchemaExtensions
+
+var ih0mY = n("AddTagsToOnPremisesInstances")
+var iKQR7 = n("BatchGetApplicationRevisions")
+var iMap9 = n("BatchGetApplications")
+var igp6c = n("BatchGetDeploymentGroups")
+var iaAuj = n("BatchGetDeploymentInstances")
+var ikgXm = n("BatchGetDeployments")
+var iI2Jd = n("BatchGetDeploymentTargets")
+var iQlrp = n("BatchGetOnPremisesInstances")
+var i1FoZ = n("ContinueDeployment")
+var i3gdN = n("CreateApplication")
+var iDay4 = n("CreateDeployment")
+var iUU7E = n("CreateDeploymentConfig")
+var ifzcq = n("CreateDeploymentGroup")
+var iE6nC = n("DeleteApplication")
+var iTkz7 = n("DeleteDeploymentConfig")
+var iCu6u = n("DeleteDeploymentGroup")
+var iXyfA = n("DeleteGitHubAccountToken")
+var irPaK = n("DeleteResourcesByExternalId")
+var isC5r = n("DeregisterOnPremisesInstance")
+var i6YBE = n("GetApplication")
+var i3XFy = n("GetApplicationRevision")
+var iE2Gq = n("GetDeployment")
+var iHeRH = n("GetDeploymentConfig")
+var ijEyR = n("GetDeploymentGroup")
+var iW59L = n("GetDeploymentInstance")
+var iDmfm = n("GetDeploymentTarget")
+var iFtf8 = n("GetOnPremisesInstance")
+var ioLgh = n("ListApplicationRevisions")
+var ivyQH = n("ListApplications")
+var iQLSK = n("ListDeploymentConfigs")
+var inGLE = n("ListDeploymentGroups")
+var iKuiD = n("ListDeploymentInstances")
+var iFl4J = n("ListDeployments")
+var iVoqC = n("ListDeploymentTargets")
+var i7aJg = n("ListGitHubAccountTokenNames")
+var ijLlr = n("ListOnPremisesInstances")
+var iM9Sf = n("ListTagsForResource")
+var iTw7w = n("PutLifecycleEventHookExecutionStatus")
+var iboch = n("RegisterApplicationRevision")
+var iPBV1 = n("RegisterOnPremisesInstance")
+var iaWa6 = n("RemoveTagsFromOnPremisesInstances")
+var iLIKu = n("SkipWaitTimeForInstanceTermination")
+var im3QE = n("StopDeployment")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var imJVB = n("UpdateApplication")
+var i5P2x = n("UpdateDeploymentGroup")
+var ipsff = n("CodeDeploy_20141006")
+var i6KlJ = n("AdditionalDeploymentStatusInfo")
+var iBmXJ = n("Alarm")
+var iJ33y = n("AlarmConfiguration")
+var iVOBR = n("AlarmList")
+var iNQ7N = n("AlarmName")
+var iLjgO = n("AlarmsLimitExceededException")
+var ivqt1 = n("ApplicationAlreadyExistsException")
+var iE6Hg = n("ApplicationDoesNotExistException")
+var iDU8A = n("ApplicationId")
+var i9dTb = n("ApplicationInfo")
+var iHUGU = n("ApplicationLimitExceededException")
+var ivCPf = n("ApplicationName")
+var iLMgN = n("ApplicationNameRequiredException")
+var ixjla = n("ApplicationRevisionSortBy")
+var iHFvd = n("ApplicationsInfoList")
+var ieVED = n("ApplicationsList")
+var ikLk4 = n("AppSpecContent")
+var ic9eP = n("Arn")
+var iM1dx = n("ArnNotSupportedException")
+var ikw7H = n("AutoRollbackConfiguration")
+var i2VLh = n("AutoRollbackEvent")
+var iazIC = n("AutoRollbackEventsList")
+var iZ4ky = n("AutoScalingGroup")
+var i4QGe = n("AutoScalingGroupHook")
+var iMjHR = n("AutoScalingGroupList")
+var iMbtW = n("AutoScalingGroupName")
+var iOqWx = n("AutoScalingGroupNameList")
+var ileB7 = n("AutoScalingGroupProcess")
+var ixkFM = n("AutoScalingGroupProcessesToSuspendList")
+var iyJZ2 = n("BatchLimitExceededException")
+var iXEx1 = n("BlueGreenDeploymentConfiguration")
+var iMfAE = n("BlueInstanceTerminationOption")
+var iQ92R = n("Boolean")
+var iOCuz = n("BucketNameFilterRequiredException")
+var iwUWg = n("BundleType")
+var ijCKa = n("CloudFormationResourceType")
+var ixo8u = n("CloudFormationTarget")
+var iVqY6 = n("CommitId")
+var irw3s = n("ComputePlatform")
+var iFAH1 = n("DeploymentAlreadyCompletedException")
+var ihJBA = n("DeploymentConfigAlreadyExistsException")
+var inChe = n("DeploymentConfigDoesNotExistException")
+var ivSwM = n("DeploymentConfigId")
+var iRQ7a = n("DeploymentConfigInfo")
+var iCDUX = n("DeploymentConfigInUseException")
+var iaFn2 = n("DeploymentConfigLimitExceededException")
+var i690N = n("DeploymentConfigName")
+var iUQDT = n("DeploymentConfigNameRequiredException")
+var izxSt = n("DeploymentConfigsList")
+var iMxOI = n("DeploymentCreator")
+var ixFOn = n("DeploymentDoesNotExistException")
+var iu1zR = n("DeploymentGroupAlreadyExistsException")
+var iTHSF = n("DeploymentGroupDoesNotExistException")
+var i29x9 = n("DeploymentGroupId")
+var iNagc = n("DeploymentGroupInfo")
+var ioUwC = n("DeploymentGroupInfoList")
+var irZyL = n("DeploymentGroupLimitExceededException")
+var iUleE = n("DeploymentGroupName")
+var ileuf = n("DeploymentGroupNameRequiredException")
+var i6pEo = n("DeploymentGroupsList")
+var i0tVl = n("DeploymentId")
+var i6Waq = n("DeploymentIdRequiredException")
+var iUtlW = n("DeploymentInfo")
+var ieY58 = n("DeploymentIsNotInReadyStateException")
+var ievbG = n("DeploymentLimitExceededException")
+var ibwHp = n("DeploymentMode")
+var irvYU = n("DeploymentNotStartedException")
+var iRwcm = n("DeploymentOption")
+var izgbp = n("DeploymentOverview")
+var i3Ulx = n("DeploymentPriority")
+var ivswu = n("DeploymentQueue")
+var iEYpc = n("DeploymentQueueStatus")
+var i00Fi = n("DeploymentReadyAction")
+var im0pe = n("DeploymentReadyOption")
+var ix9Vf = n("DeploymentsInfoList")
+var iAscq = n("DeploymentsList")
+var iPj2I = n("DeploymentStatus")
+var ihtkv = n("DeploymentStatusList")
+var ifxj8 = n("DeploymentStatusMessageList")
+var iHYlU = n("DeploymentStyle")
+var iNtpU = n("DeploymentTarget")
+var ipxIc = n("DeploymentTargetDoesNotExistException")
+var iZwyg = n("DeploymentTargetIdRequiredException")
+var idGMu = n("DeploymentTargetList")
+var igFkq = n("DeploymentTargetListSizeExceededException")
+var iWGv7 = n("DeploymentTargetType")
+var i1MY9 = n("DeploymentType")
+var i55Fx = n("DeploymentWaitInfo")
+var ig03e = n("DeploymentWaitReason")
+var idN1L = n("DeploymentWaitType")
+var iaKgY = n("Description")
+var iga0f = n("DescriptionTooLongException")
+var iUM9M = n("Diagnostics")
+var i56P8 = n("Duration")
+var iqjT6 = n("EC2DeploymentOptions")
+var ib9kv = n("EC2TagFilter")
+var iC9Zs = n("EC2TagFilterList")
+var izq5J = n("EC2TagFilterType")
+var iLs2e = n("EC2TagSet")
+var iGJio = n("EC2TagSetList")
+var iiAi3 = n("ECSClusterName")
+var izYkC = n("ECSService")
+var ijAu2 = n("ECSServiceList")
+var iUjvE = n("ECSServiceMappingLimitExceededException")
+var iTIxh = n("ECSServiceName")
+var inTsA = n("ECSTarget")
+var iQu8f = n("ECSTaskSet")
+var iKxkU = n("ECSTaskSetCount")
+var iOklQ = n("ECSTaskSetIdentifier")
+var iNchA = n("ECSTaskSetList")
+var iCLWg = n("ECSTaskSetStatus")
+var icdlO = n("ELBInfo")
+var iUnKX = n("ELBInfoList")
+var ijXJp = n("ELBName")
+var iqfQd = n("ErrorCode")
+var i3YRt = n("ErrorInformation")
+var iuPT3 = n("ErrorMessage")
+var i5YMn = n("ETag")
+var iAbOw = n("ExternalId")
+var iVOXe = n("FileExistsBehavior")
+var iRotc = n("FilterValue")
+var iPBpc = n("FilterValueList")
+var ioMZV = n("GenericRevisionInfo")
+var iJthy = n("GitHubAccountTokenDoesNotExistException")
+var iMa6a = n("GitHubAccountTokenName")
+var ibfHr = n("GitHubAccountTokenNameList")
+var iHg7B = n("GitHubAccountTokenNameRequiredException")
+var icQwc = n("GitHubLocation")
+var inBM0 = n("GreenFleetProvisioningAction")
+var iL3VT = n("GreenFleetProvisioningOption")
+var ibYUa = n("IamArnRequiredException")
+var iF6vw = n("IamSessionArn")
+var ivcXV = n("IamSessionArnAlreadyRegisteredException")
+var iCkvz = n("IamUserArn")
+var ipOxf = n("IamUserArnAlreadyRegisteredException")
+var ipuOf = n("IamUserArnRequiredException")
+var i2rga = n("InstanceAction")
+var ijuBD = n("InstanceArn")
+var iERT7 = n("InstanceCount")
+var i0QAX = n("InstanceDoesNotExistException")
+var iIBhK = n("InstanceId")
+var ivbYe = n("InstanceIdRequiredException")
+var iSXiL = n("InstanceInfo")
+var iAMQX = n("InstanceInfoList")
+var iJUkH = n("InstanceLimitExceededException")
+var ii5dn = n("InstanceName")
+var iFwUs = n("InstanceNameAlreadyRegisteredException")
+var ipO7w = n("InstanceNameList")
+var iB2MA = n("InstanceNameRequiredException")
+var iBKzZ = n("InstanceNotRegisteredException")
+var i15IF = n("InstancesList")
+var igriZ = n("InstanceStatus")
+var ijLUN = n("InstanceStatusList")
+var ig5IS = n("InstanceSummary")
+var iBEqL = n("InstanceSummaryList")
+var ikvfZ = n("InstanceTarget")
+var ickfG = n("InstanceType")
+var iLtKB = n("InstanceTypeList")
+var idTR1 = n("InvalidAlarmConfigException")
+var irSWP = n("InvalidApplicationNameException")
+var imrvz = n("InvalidArnException")
+var iN207 = n("InvalidAutoRollbackConfigException")
+var izCPk = n("InvalidAutoScalingGroupException")
+var ibSfR = n("InvalidAutoScalingGroupProcessToSuspendException")
+var iLvDd = n("InvalidBlueGreenDeploymentConfigurationException")
+var iaDxL = n("InvalidBucketNameFilterException")
+var iVjpU = n("InvalidComputePlatformException")
+var i51si = n("InvalidDeployedStateFilterException")
+var iopau = n("InvalidDeploymentConfigNameException")
+var it3JH = n("InvalidDeploymentGroupNameException")
+var i0aW0 = n("InvalidDeploymentIdException")
+var iD7If = n("InvalidDeploymentInstanceTypeException")
+var iwqsi = n("InvalidDeploymentStatusException")
+var ipvUt = n("InvalidDeploymentStyleException")
+var ijT21 = n("InvalidDeploymentTargetIdException")
+var i3Crp = n("InvalidDeploymentWaitTypeException")
+var ihEMp = n("InvalidEC2TagCombinationException")
+var iCmaG = n("InvalidEC2TagException")
+var iJ5wP = n("InvalidECSServiceException")
+var iynNu = n("InvalidExternalIdException")
+var iXVDk = n("InvalidFileExistsBehaviorException")
+var ikalD = n("InvalidGitHubAccountTokenException")
+var ihoFe = n("InvalidGitHubAccountTokenNameException")
+var iqIrh = n("InvalidIamSessionArnException")
+var iTxOU = n("InvalidIamUserArnException")
+var iDIlI = n("InvalidIgnoreApplicationStopFailuresValueException")
+var iHciu = n("InvalidInputException")
+var i9hU6 = n("InvalidInstanceNameException")
+var iaj2R = n("InvalidInstanceStatusException")
+var iRA0R = n("InvalidInstanceTypeException")
+var iZiss = n("InvalidKeyPrefixFilterException")
+var i5rnL = n("InvalidLifecycleEventHookExecutionIdException")
+var iFlW4 = n("InvalidLifecycleEventHookExecutionStatusException")
+var iUvfl = n("InvalidLoadBalancerInfoException")
+var i485D = n("InvalidMinimumHealthyHostValueException")
+var i5b4x = n("InvalidNextTokenException")
+var i0q3S = n("InvalidOnPremisesTagCombinationException")
+var izGB0 = n("InvalidOperationException")
+var itDID = n("InvalidRegistrationStatusException")
+var i8zmK = n("InvalidRevisionException")
+var iWi6s = n("InvalidRoleException")
+var ibqTz = n("InvalidSortByException")
+var i9fJ9 = n("InvalidSortOrderException")
+var ieSpK = n("InvalidTagException")
+var iEh3V = n("InvalidTagFilterException")
+var iCNcK = n("InvalidTagsToAddException")
+var iqGnH = n("InvalidTargetFilterNameException")
+var iftg9 = n("InvalidTargetGroupPairException")
+var iUG85 = n("InvalidTargetInstancesException")
+var iqbbC = n("InvalidTimeRangeException")
+var idxAA = n("InvalidTrafficRoutingConfigurationException")
+var i1OCb = n("InvalidTriggerConfigException")
+var iyq9V = n("InvalidUpdateOutdatedInstancesOnlyValueException")
+var i0aEv = n("InvalidZonalDeploymentConfigurationException")
+var iasQ8 = n("Key")
+var iyRUw = n("LambdaFunctionAlias")
+var ipC9v = n("LambdaFunctionInfo")
+var ig0kb = n("LambdaFunctionName")
+var iOWtP = n("LambdaTarget")
+var i0BBi = n("LastDeploymentInfo")
+var ivNh2 = n("LifecycleErrorCode")
+var iH4lH = n("LifecycleEvent")
+var in2tY = n("LifecycleEventAlreadyCompletedException")
+var iFSeF = n("LifecycleEventHookExecutionId")
+var iaqPI = n("LifecycleEventList")
+var iUaP5 = n("LifecycleEventName")
+var iGQ30 = n("LifecycleEventStatus")
+var idDgk = n("LifecycleHookLimitExceededException")
+var iUaCn = n("LifecycleMessage")
+var iOCv8 = n("ListenerArn")
+var i8Upj = n("ListenerArnList")
+var iPRMy = n("ListStateFilterAction")
+var iDikB = n("LoadBalancerInfo")
+var iXf3G = n("LogTail")
+var iJJJN = n("Message")
+var i9Lot = n("MinimumHealthyHosts")
+var iMWsX = n("MinimumHealthyHostsPerZone")
+var iH0bc = n("MinimumHealthyHostsPerZoneType")
+var iXOsy = n("MinimumHealthyHostsPerZoneValue")
+var iJaca = n("MinimumHealthyHostsType")
+var ijg0y = n("MinimumHealthyHostsValue")
+var i3owj = n("MultipleIamArnsProvidedException")
+var iEW8R = n("NextToken")
+var iZMQT = n("NullableBoolean")
+var iAMOL = n("OnPremisesTagSet")
+var i6eNL = n("OnPremisesTagSetList")
+var ilDun = n("OperationNotSupportedException")
+var i2iR5 = n("OutdatedInstancesStrategy")
+var iPEzu = n("Percentage")
+var i7fSW = n("RawString")
+var iuvbR = n("RawStringContent")
+var ibDKu = n("RawStringSha256")
+var ibhVw = n("RegistrationStatus")
+var iLK58 = n("RelatedDeployments")
+var inXKd = n("Repository")
+var iHLkX = n("ResourceArnRequiredException")
+var icAsf = n("ResourceValidationException")
+var iYiqg = n("RevisionDoesNotExistException")
+var ilLQo = n("RevisionInfo")
+var iCO77 = n("RevisionInfoList")
+var i4ngJ = n("RevisionLocation")
+var ieDzT = n("RevisionLocationList")
+var iHYL5 = n("RevisionLocationType")
+var idffd = n("RevisionRequiredException")
+var iNK8M = n("Role")
+var iAXy3 = n("RoleRequiredException")
+var icNsf = n("RollbackInfo")
+var iQbiU = n("S3Bucket")
+var iy6pM = n("S3Key")
+var iKK2D = n("S3Location")
+var iU8Sd = n("ScriptName")
+var iUAS0 = n("SortOrder")
+var iDoEE = n("StopStatus")
+var i40B7 = n("Tag")
+var iANKQ = n("TagFilter")
+var iEakF = n("TagFilterList")
+var iDsh9 = n("TagFilterType")
+var iB7IJ = n("TagKeyList")
+var ib1kt = n("TagLimitExceededException")
+var ivT8A = n("TagList")
+var in382 = n("TagRequiredException")
+var ihgPi = n("TagSetListLimitExceededException")
+var inmYH = n("TargetArn")
+var iotXN = n("TargetFilterName")
+var iHz9j = n("TargetFilters")
+var id5de = n("TargetGroupInfo")
+var itNVa = n("TargetGroupInfoList")
+var i3Dyj = n("TargetGroupName")
+var i8zih = n("TargetGroupPairInfo")
+var iIobG = n("TargetGroupPairInfoList")
+var iIs3n = n("TargetId")
+var iryld = n("TargetIdList")
+var iJovC = n("TargetInstances")
+var i7cfC = n("TargetLabel")
+var iA4FM = n("TargetStatus")
+var iOkKV = n("ThrottlingException")
+var ilmv1 = n("Time")
+var i6XQj = n("TimeBasedCanary")
+var iO9wc = n("TimeBasedLinear")
+var ioAhg = n("TimeRange")
+var inIVj = n("Timestamp")
+var iP4TV = n("TrafficRoute")
+var ivfD2 = n("TrafficRoutingConfig")
+var iN3v9 = n("TrafficRoutingType")
+var iPz7d = n("TrafficWeight")
+var iAube = n("TriggerConfig")
+var iBqFH = n("TriggerConfigList")
+var icDxA = n("TriggerEventType")
+var iwJTg = n("TriggerEventTypeList")
+var ii05h = n("TriggerName")
+var iqzmC = n("TriggerTargetArn")
+var idQNh = n("TriggerTargetsLimitExceededException")
+var ic2Bw = n("UnsupportedActionForDeploymentTypeException")
+var i6R8s = n("Value")
+var io6Dg = n("Version")
+var iP8iS = n("VersionId")
+var i7XkO = n("WaitTimeInMins")
+var iRn1W = n("WaitTimeInSeconds")
+var iIrYx = n("ZonalConfig")
+var iEN9k = n("AddTagsToOnPremisesInstancesInput")
+var iDs08 = n("BatchGetApplicationRevisionsInput")
+var id8S2 = n("BatchGetApplicationRevisionsOutput")
+var iR8v9 = n("BatchGetApplicationsInput")
+var iDH3C = n("BatchGetApplicationsOutput")
+var ie1Jr = n("BatchGetDeploymentGroupsInput")
+var iMOBb = n("BatchGetDeploymentGroupsOutput")
+var imIPi = n("BatchGetDeploymentInstancesInput")
+var igFVk = n("BatchGetDeploymentInstancesOutput")
+var izDXN = n("BatchGetDeploymentsInput")
+var ijuuy = n("BatchGetDeploymentsOutput")
+var iBX3v = n("BatchGetDeploymentTargetsInput")
+var ijpSU = n("BatchGetDeploymentTargetsOutput")
+var iIdv0 = n("BatchGetOnPremisesInstancesInput")
+var ibI0C = n("BatchGetOnPremisesInstancesOutput")
+var i17WQ = n("ContinueDeploymentInput")
+var iInCT = n("CreateApplicationInput")
+var ia9kL = n("CreateApplicationOutput")
+var i9hNi = n("CreateDeploymentConfigInput")
+var izPzs = n("CreateDeploymentConfigOutput")
+var iY8QD = n("CreateDeploymentGroupInput")
+var iIhpK = n("CreateDeploymentGroupOutput")
+var iRJcQ = n("CreateDeploymentInput")
+var iWtjP = n("CreateDeploymentOutput")
+var iyeFg = n("DeleteApplicationInput")
+var iMRus = n("DeleteDeploymentConfigInput")
+var igiQw = n("DeleteDeploymentGroupInput")
+var iTFcv = n("DeleteDeploymentGroupOutput")
+var iMMyn = n("DeleteGitHubAccountTokenInput")
+var i01sv = n("DeleteGitHubAccountTokenOutput")
+var iLusw = n("DeleteResourcesByExternalIdInput")
+var ihpPZ = n("DeleteResourcesByExternalIdOutput")
+var iFvZN = n("DeregisterOnPremisesInstanceInput")
+var iC1yU = n("GetApplicationInput")
+var iWKuD = n("GetApplicationOutput")
+var iJR69 = n("GetApplicationRevisionInput")
+var i5wDZ = n("GetApplicationRevisionOutput")
+var i2Koh = n("GetDeploymentConfigInput")
+var i6EeC = n("GetDeploymentConfigOutput")
+var iakMU = n("GetDeploymentGroupInput")
+var iyxtt = n("GetDeploymentGroupOutput")
+var ij3dT = n("GetDeploymentInput")
+var iiaQV = n("GetDeploymentInstanceInput")
+var iTs3a = n("GetDeploymentInstanceOutput")
+var irGqI = n("GetDeploymentOutput")
+var iz393 = n("GetDeploymentTargetInput")
+var idCKv = n("GetDeploymentTargetOutput")
+var izzFW = n("GetOnPremisesInstanceInput")
+var iieq1 = n("GetOnPremisesInstanceOutput")
+var iXc7a = n("ListApplicationRevisionsInput")
+var iAq1V = n("ListApplicationRevisionsOutput")
+var imHq4 = n("ListApplicationsInput")
+var iP2GZ = n("ListApplicationsOutput")
+var iSSVA = n("ListDeploymentConfigsInput")
+var icmw9 = n("ListDeploymentConfigsOutput")
+var i7J9V = n("ListDeploymentGroupsInput")
+var iK4h9 = n("ListDeploymentGroupsOutput")
+var iOoHk = n("ListDeploymentInstancesInput")
+var i0h89 = n("ListDeploymentInstancesOutput")
+var i93YD = n("ListDeploymentsInput")
+var iWBAd = n("ListDeploymentsOutput")
+var iFEDQ = n("ListDeploymentTargetsInput")
+var i77pP = n("ListDeploymentTargetsOutput")
+var itRHb = n("ListGitHubAccountTokenNamesInput")
+var i96j0 = n("ListGitHubAccountTokenNamesOutput")
+var isK7U = n("ListOnPremisesInstancesInput")
+var irOKr = n("ListOnPremisesInstancesOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var iuxoV = n("PutLifecycleEventHookExecutionStatusInput")
+var ibbNP = n("PutLifecycleEventHookExecutionStatusOutput")
+var iG3S7 = n("RegisterApplicationRevisionInput")
+var ipA0N = n("RegisterOnPremisesInstanceInput")
+var i4sHO = n("RemoveTagsFromOnPremisesInstancesInput")
+var iHyvu = n("SkipWaitTimeForInstanceTerminationInput")
+var iHQNP = n("StopDeploymentInput")
+var iCp7p = n("StopDeploymentOutput")
+var iC116 = n("TagResourceInput")
+var iSplO = n("TagResourceOutput")
+var isgWv = n("UntagResourceInput")
+var iXYR6 = n("UntagResourceOutput")
+var i8HhM = n("UpdateApplicationInput")
+var iX4Dn = n("UpdateDeploymentGroupInput")
+var i6arY = n("UpdateDeploymentGroupOutput")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://codedeploy.amazonaws.com/doc/2014-10-06/"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+
+var mBmXJ = l(&sE8Wv)
+var mJ33y = l(&sCBLK, &si2Yy, &si00P)
+var mVOBR = l(&sauvu)
+var mLjgO = l(&s4bTD)
+var mvqt1 = l(&smiOA)
+var mE6Hg = l(&sIR34)
+var m9dTb = l(&sqLdz, &sXi0r, &sDZB9, &sBVaY, &sfblj, &sdPkZ)
+var mHUGU = l(&sTYJz)
+var mLMgN = l(&svBPO)
+var mxjla = l(&sGlbu, &svSFZ, &sdGBA)
+var mHFvd = l(&sKy4Y)
+var meVED = l(&sBhwG)
+var mkLk4 = l(&sLqiP, &s8ciY)
+var mM1dx = l(&s5Hre)
+var mkw7H = l(&sTPq5, &sKIMv)
+var m2VLh = l(&s918F, &sinpF, &serfW)
+var mazIC = l(&sfd8d)
+var mZ4ky = l(&sUSVZ, &sctf4, &sZPQ0)
+var mMjHR = l(&sWAmJ)
+var mOqWx = l(&saq4B)
+var mleB7 = l(&sghD2, &suw5q, &slFdw, &sWRfH)
+var mxkFM = l(&sZAdo)
+var myJZ2 = l(&s3QKU)
+var mXEx1 = l(&szAqO, &sCxyv, &sxh1i)
+var mMfAE = l(&sATJx, &saiEv)
+var mOCuz = l(&sdBpE)
+var mwUWg = l(&s3Irl, &s6mLj, &s1rND, &sJFhK, &sFpdR)
+var mxo8u = l(&srBh0, &sktAZ, &sidHd, &sHC4r, &syYJD, &sD6sU, &sfkxv)
+var mrw3s = l(&sBKHI, &sfnWk, &sw5it)
+var mFAH1 = l(&sgywM)
+var mhJBA = l(&sJUfb)
+var mnChe = l(&seGlZ)
+var mRQ7a = l(&sep0P, &sKXdp, &sqd0H, &s7ZYH, &sQI7g, &skFx4, &sYwaS)
+var mCDUX = l(&spKnE)
+var maFn2 = l(&spsS5)
+var mUQDT = l(&sTMuh)
+var mzxSt = l(&sPmnt)
+var mMxOI = l(&smQds, &sqV64, &sUoHq, &sgzWc, &shVPY, &sGTfE, &sc8Af, &snrEp)
+var mxFOn = l(&sA0g6)
+var mu1zR = l(&s0YpS)
+var mTHSF = l(&sXaQi)
+var mNagc = lh(&hNagc, &ss04O, &sjto2, &sFdlm, &s35G7, &sfIzI, &s3BGx, &siUVf, &sZfvg, &skRiZ, &s9qeY, &sp1M0, &sq6FR, &sqd5p, &sHi84, &sUhBD, &sZyrU, &sKup5, &sbjQy, &s7ESk, &sgjCH, &s2Z5j, &seLO0, &s7VAS, &sGVOb, &sJEku)
+var moUwC = l(&sT916)
+var mrZyL = l(&siHV6)
+var mleuf = l(&sFCkK)
+var m6pEo = l(&sirDO)
+var m6Waq = l(&swIx7)
+var mUtlW = lh(&hUtlW, &stNBq, &suPLS, &sAMzm, &sRJrR, &s7BEQ, &skXzI, &s69xb, &ssgzY, &sGgYB, &sAfbx, &sRJ1y, &smVCa, &soNty, &sNEfT, &s6ED4, &sFMFX, &sU9re, &sioZQ, &sZkSR, &sUCTU, &sHekl, &sKxV2, &shXGi, &sw1uA, &srENx, &sJ3j7, &slVSl, &si585, &sdyPa, &syAe9, &sn8dt, &ss3KQ, &sVnHe, &suvzr)
+var meY58 = l(&sKxT5)
+var mevbG = l(&snW1Z)
+var mbwHp = l(&sUCYy, &sRvqv)
+var mrvYU = l(&skE5c)
+var mRwcm = l(&sQPyq, &sqQsi)
+var mzgbp = l(&strYi, &s6Ai1, &s5sPq, &sYoVA, &sYfAo, &sWNRP)
+var m3Ulx = l(&stXY2, &sOnIt)
+var mvswu = l(&s55Jt)
+var mEYpc = l(&sTn2l, &sFpRZ)
+var m00Fi = l(&sH3uK, &sPjm5)
+var mm0pe = l(&swMRC, &sCYYY)
+var mx9Vf = l(&sNAfm)
+var mAscq = l(&suQ90)
+var mPj2I = l(&s35gR, &svfqc, &swkb7, &sBHYT, &slsZN, &spfWX, &slRfn, &sTDyS)
+var mhtkv = l(&syqTY)
+var mfxj8 = l(&scWKZ)
+var mHYlU = l(&s7Ldq, &sehM0)
+var mNtpU = l(&sU4Rb, &sKhyq, &svzZn, &susDj, &spHid)
+var mpxIc = l(&sjLSK)
+var mZwyg = l(&su9Hi)
+var mdGMu = l(&s9kcM)
+var mgFkq = l(&scVIg)
+var mWGv7 = l(&s4utG, &sxgWi, &sbEoD, &sMA90)
+var m1MY9 = l(&st3yu, &smAKx)
+var m55Fx = l(&sQytM, &s3Xmx)
+var mg03e = l(&sY9Oo)
+var mdN1L = l(&sivW0, &sIgIz)
+var mga0f = l(&srdAP)
+var mUM9M = l(&sIG1x, &seEXY, &sAgWr, &sHMzU)
+var mqjT6 = l(&sp8AE)
+var mb9kv = l(&sWxS0, &s2Iy8, &sDL7Y)
+var mC9Zs = l(&sDasn)
+var mzq5J = l(&sX3qk, &sXzWz, &s6qkc)
+var mLs2e = l(&sLVxS)
+var mGJio = l(&sQJkq)
+var mzYkC = l(&s0Nmh, &sHOCP)
+var mjAu2 = l(&sRjHn)
+var mUjvE = l(&s4ccB)
+var mnTsA = l(&shHzO, &sJSkL, &suApT, &s7FyM, &suEll, &sjkN4, &spIog)
+var mQu8f = l(&shzhu, &sf67Z, &sSWg5, &swc4c, &swTMt, &sFfA1, &shhla, &sNxqS)
+var mNchA = l(&s7VZL)
+var mcdlO = l(&s1gxi)
+var mUnKX = l(&sBxYL)
+var mqfQd = lh(&hqfQd, &s2Rm7, &sj3Xs, &s6i35, &sgXLR, &seE2P, &sUHRu, &sZvPX, &sjKrB, &s4xes, &sC2Zb, &sB8fl, &sF8iO, &szdNL, &sj8aF, &sHwUI, &sGEcM, &sXjfo, &s7wLq, &s9BZp, &sNDXw, &s4EkI, &sv7N6, &si2OH, &s0WHH, &sTbGW, &sKx7Y, &sgQiQ, &slPYZ, &sgtyg, &s2TrF, &sGu1H, &shSPV, &sR8qf, &skAnZ, &sTFQf)
+var m3YRt = l(&sWZgp, &sRdRf)
+var mVOXe = l(&suaNC, &s6ear, &sghW3)
+var mPBpc = l(&s4atd)
+var moMZV = l(&sY2J7, &soMyr, &sC3mv, &sS5X0, &sab9u)
+var mJthy = l(&sOMoH)
+var mbfHr = l(&sz5CV)
+var mHg7B = l(&sRreY)
+var mcQwc = l(&s62cY, &s5i5s)
+var mnBM0 = l(&sAUje, &sIOTO)
+var mL3VT = l(&sFa20)
+var mbYUa = l(&sDYcr)
+var mvcXV = l(&sxxEU)
+var mpOxf = l(&srmdd)
+var mpuOf = l(&sG9bD)
+var m2rga = l(&sq4Hj, &swMZJ)
+var m0QAX = l(&sH7Sq)
+var mvbYe = l(&s8Xbv)
+var mSXiL = l(&sMqvR, &scz76, &sKda0, &sdCYk, &sOjSO, &sCLdw, &sW3lY)
+var mAMQX = l(&sCH4r)
+var mJUkH = l(&s3Xjd)
+var mFwUs = l(&shc8d)
+var mpO7w = l(&sepSK)
+var mB2MA = l(&s0bGe)
+var mBKzZ = l(&sJC5u)
+var m15IF = l(&sicY5)
+var mgriZ = l(&sXLxs, &sSQ1s, &sKQRb, &s2Ebt, &srWi1, &s7qyO, &s8SHr)
+var mjLUN = l(&sD4y4)
+var mg5IS = l(&sgaky, &suPQ4, &s6unP, &svCD3, &sBgZa, &sVK4G)
+var mBEqL = l(&sR9cr)
+var mkvfZ = l(&sYVeC, &sBmuF, &srcNR, &s96mB, &s0xpY, &sUBkG, &ssIlk)
+var mckfG = l(&sVGWZ, &s26iq)
+var mLtKB = l(&s95CX)
+var mdTR1 = l(&sG5vs)
+var mrSWP = l(&sRGbq)
+var mmrvz = l(&sRUKZ)
+var mN207 = l(&sAdsB)
+var mzCPk = l(&s9TPb)
+var mbSfR = l(&sgA5P)
+var mLvDd = l(&s4XlG)
+var maDxL = l(&sUgLK)
+var mVjpU = l(&s8Wax)
+var m51si = l(&sTvN3)
+var mopau = l(&svxPa)
+var mt3JH = l(&sd7YF)
+var m0aW0 = l(&sc21P)
+var mD7If = l(&sknwD)
+var mwqsi = l(&sE7Nr)
+var mpvUt = l(&sPUmP)
+var mjT21 = l(&skMQb)
+var m3Crp = l(&sfhHN)
+var mhEMp = l(&sTLKK)
+var mCmaG = l(&sfieq)
+var mJ5wP = l(&sfWme)
+var mynNu = l(&sclZP)
+var mXVDk = l(&s0lQx)
+var mkalD = l(&sBNQm)
+var mhoFe = l(&sOYk6)
+var mqIrh = l(&s74nu)
+var mTxOU = l(&sypWh)
+var mDIlI = l(&sSiXl)
+var mHciu = l(&stWCw)
+var m9hU6 = l(&sN2Fc)
+var maj2R = l(&sttyE)
+var mRA0R = l(&s8jow)
+var mZiss = l(&sY7OC)
+var m5rnL = l(&svefq)
+var mFlW4 = l(&sfQzy)
+var mUvfl = l(&s7DXd)
+var m485D = l(&sTRQh)
+var m5b4x = l(&slbzb)
+var m0q3S = l(&ssWDn)
+var mzGB0 = l(&slVxe)
+var mtDID = l(&sy2RD)
+var m8zmK = l(&sPS8d)
+var mWi6s = l(&s8T6Z)
+var mbqTz = l(&sbwHw)
+var m9fJ9 = l(&s0NSl)
+var meSpK = l(&s7fxX)
+var mEh3V = l(&sCv9E)
+var mCNcK = l(&sFypV)
+var mqGnH = l(&ssGuY)
+var mftg9 = l(&sNEyq)
+var mUG85 = l(&sq7zU)
+var mqbbC = l(&sN9Mf)
+var mdxAA = l(&sILRg)
+var m1OCb = l(&sroT5)
+var myq9V = l(&sF6mw)
+var m0aEv = l(&sbtCU)
+var mpC9v = l(&sEWX4, &sSBXc, &sM3Er, &sBghE, &sGtrk)
+var mOWtP = l(&sGe0h, &sGaWt, &sfpgH, &svNGA, &soguV, &sZ9zJ, &sekQe)
+var m0BBi = l(&sN8gf, &sxfCM, &sDH0r, &seCJA)
+var mvNh2 = l(&s73dc, &sx9fO, &s6Ral, &smN3e, &sgyZn, &snwGx)
+var mH4lH = l(&sYOyr, &sJ2nt, &sZNQF, &smb8A, &sCCiN)
+var mn2tY = l(&s6dgO)
+var maqPI = l(&sSIVF)
+var mGQ30 = l(&sp9SI, &srfCN, &sUK3F, &sONRj, &sVC0g, &sH6mc)
+var mdDgk = l(&swgS4)
+var m8Upj = l(&sorBt)
+var mPRMy = l(&sESeb, &sQtwm, &spFR9)
+var mDikB = l(&siFEt, &sv0AT, &stdfM)
+var m9Lot = l(&sTX0v, &sMlui)
+var mMWsX = l(&sGxaD, &s7v6Z)
+var mH0bc = l(&sQ1ou, &sp4eM)
+var mJaca = l(&s5AYV, &s8eHu)
+var m3owj = l(&soCtG)
+var mAMOL = l(&syzQE)
+var m6eNL = l(&sGJuC)
+var mlDun = l(&sod0m)
+var m2iR5 = l(&sg2qX, &sisGh)
+var m7fSW = l(&sNDyG, &sKht7)
+var mbhVw = l(&s9VuF, &sRM8K)
+var mLK58 = l(&s41G8, &sKxEy)
+var mHLkX = l(&sHA0L)
+var mcAsf = l(&sesbM)
+var mYiqg = l(&s10oA)
+var mlLQo = l(&sUUSY, &sM78n)
+var mCO77 = l(&spgHv)
+var m4ngJ = l(&sSJVI, &sp6uA, &siMR8, &sFAoy, &sNP7L)
+var meDzT = l(&sHNfS)
+var mHYL5 = l(&sCMWK, &s7gQO, &su7N8, &so0Bb)
+var mdffd = l(&s4YLm)
+var mAXy3 = l(&s4Pi8)
+var mcNsf = l(&sh8j3, &ssLHq, &sQQ43)
+var mKK2D = l(&skNQf, &sjvSC, &sMX4W, &syYSB, &sMSNo)
+var mUAS0 = l(&sVErt, &szZP5)
+var mDoEE = l(&stIiK, &sENna)
+var m40B7 = l(&stmIz, &sevSQ)
+var mANKQ = l(&s4PXP, &svXWE, &sr258)
+var mEakF = l(&sKu8P)
+var mDsh9 = l(&spvnw, &soj4Q, &s5kVA)
+var mB7IJ = l(&suv5f)
+var mb1kt = l(&shE7b)
+var mvT8A = l(&suvtv)
+var mn382 = l(&svnCO)
+var mhgPi = l(&sFaA0)
+var motXN = l(&svabS, &sz9iT)
+var mHz9j = l(&s9Y8H, &szAYX)
+var md5de = l(&sRpgv)
+var mtNVa = l(&sAwoU)
+var m8zih = l(&s2nfU, &sVGtm, &sHllr)
+var mIobG = l(&sGLnO)
+var mryld = l(&sMqr6)
+var mJovC = l(&sz95U, &s8WVg, &sGC7G)
+var m7cfC = l(&stf2x, &sI4mn)
+var mA4FM = l(&sFoyi, &sV0Xf, &s2QJO, &sfCwo, &ss7It, &swuuB, &sHmp8)
+var mOkKV = l(&sJb8b)
+var m6XQj = l(&siuES, &syzK7)
+var mO9wc = l(&sx7ip, &s1bZQ)
+var moAhg = l(&spqZX, &sthJy)
+var mP4TV = l(&suVQz)
+var mvfD2 = l(&sZUgV, &sIBlp, &s2RiA)
+var mN3v9 = l(&sMRcU, &s13wx, &sl7yR)
+var mAube = l(&sQvF8, &set3x, &sksU1)
+var mBqFH = l(&sJfHN)
+var mcDxA = lh(&hcDxA, &shDnI, &seUOI, &sVtBB, &sGlx7, &s9OKC, &sLHhg, &sBoUB, &sKDx8, &s5YNt, &sHytI)
+var mwJTg = l(&sYJnM)
+var mdQNh = l(&slOUX)
+var mc2Bw = l(&suXcE)
+var mIrYx = l(&saeim, &sCchi, &spCx3)
+var mEN9k = l(&siS74, &sLE2r)
+var mDs08 = l(&sZVE6, &sVTum)
+var md8S2 = l(&sSO6K, &scwSA, &sfE1U)
+var mR8v9 = l(&sHulZ)
+var mDH3C = l(&sAsTa)
+var me1Jr = l(&sYHNA, &sbBJD)
+var mMOBb = l(&sh557, &s0DDE)
+var mmIPi = l(&syVBd, &sCVBJ)
+var mgFVk = l(&sQuOn, &shN3x)
+var mzDXN = l(&s1wN4)
+var mjuuy = l(&s6BNK)
+var mBX3v = l(&sGlql, &sUoQ0)
+var mjpSU = l(&sWgAz)
+var mIdv0 = l(&sGU6g)
+var mbI0C = l(&sH8V0)
+var m17WQ = l(&siVYO, &sESub)
+var mInCT = l(&sBfWt, &s1xPh, &sNZ1s)
+var ma9kL = l(&sp21Z)
+var m9hNi = l(&s5EIs, &slhiv, &sIccd, &snTWj, &sQv9B)
+var mzPzs = l(&sc7L2)
+var mY8QD = lh(&hY8QD, &sUkLa, &sqQBj, &sNwKc, &sFbjl, &sXszd, &swQkT, &sAQkO, &sgIEj, &sZrYF, &sRX8C, &sNmPH, &s1jEe, &sOt7G, &sBH2A, &sJZff, &s77Hp, &sWKdu, &sWU1J, &sJguV, &szYK4, &shLoN)
+var mIhpK = l(&sLbal)
+var mRJcQ = lh(&hRJcQ, &sXWTO, &stsZF, &sNOhR, &sjBtL, &spPzJ, &sOxmg, &smYap, &sYcNb, &sx7uB, &sdnfT, &sX53q, &s8jjJ, &sebFs, &s6D96)
+var mWtjP = l(&sj6KQ)
+var myeFg = l(&sEa6T)
+var mMRus = l(&sCjFz)
+var mgiQw = l(&sD4Vc, &swDs8)
+var mTFcv = l(&sxUL4)
+var mMMyn = l(&svYkE)
+var m01sv = l(&soz1f)
+var mLusw = l(&smfJA)
+var mFvZN = l(&swDyk)
+var mC1yU = l(&sfKyo)
+var mWKuD = l(&sXrsr)
+var mJR69 = l(&sUWcT, &sD1tY)
+var m5wDZ = l(&szaSy, &sFXsH, &s8Gml)
+var m2Koh = l(&ssvPt)
+var m6EeC = l(&sJm4N)
+var makMU = l(&sfEtE, &s7n1W)
+var myxtt = l(&s9sVl)
+var mj3dT = l(&sZoTL)
+var miaQV = l(&sMpV4, &seFMm)
+var mTs3a = l(&sCh2t)
+var mrGqI = l(&skImT)
+var mz393 = l(&sI29D, &sUL6j)
+var mdCKv = l(&sd6zp)
+var mzzFW = l(&suOvb)
+var mieq1 = l(&sNCXL)
+var mXc7a = l(&sNDW5, &ssGwI, &swfQs, &sEHnZ, &sqG3x, &sePKl, &s6Lqb)
+var mAq1V = l(&snu9J, &syiYT)
+var mmHq4 = l(&spuPs)
+var mP2GZ = l(&skNLs, &suX1J)
+var mSSVA = l(&s3yUh)
+var mcmw9 = l(&sPjrg, &sNrFl)
+var m7J9V = l(&sRliI, &sb1dJ)
+var mK4h9 = l(&sL7uD, &sPJXY, &sEpVI)
+var mOoHk = l(&s9Y78, &sLDj0, &sfiF4, &sdRi2)
+var m0h89 = l(&sWHC9, &skatH)
+var m93YD = l(&scu2U, &sS2Zy, &sVMKS, &sWiYK, &sjnXt, &sKwpZ)
+var mWBAd = l(&sXv4G, &snhy9)
+var mFEDQ = l(&stPO7, &sF12a, &sygls)
+var m77pP = l(&spyX9, &sqIkO)
+var mtRHb = l(&smi0T)
+var m96j0 = l(&snzuC, &sxpjR)
+var msK7U = l(&sJyVP, &szYkS, &sxNNk)
+var mrOKr = l(&se22L, &sSMfn)
+var mICp0 = l(&se0xn, &sHXFg)
+var m1Zyj = l(&si1yv, &sbkjO)
+var muxoV = l(&srwZd, &sTWVL, &sMvTX)
+var mbbNP = l(&sLcoY)
+var mG3S7 = l(&spk57, &sIrQI, &s9Qab)
+var mpA0N = l(&sbbcX, &s5DaB, &sWTdl)
+var m4sHO = l(&sD94z, &smRhf)
+var mHyvu = l(&spmN3)
+var mHQNP = l(&swVs5, &skyiG)
+var mCp7p = l(&sDFBZ, &soldi)
+var mC116 = l(&s1qS3, &sKSNS)
+var msgWv = l(&ssuQ9, &s6zNB)
+var m8HhM = l(&sfuGb, &sCCrs)
+var mX4Dn = lh(&hX4Dn, &sEQxM, &sgUnP, &srqso, &s8E7K, &ssjYL, &sVdA6, &sb64u, &sAQGU, &s8Q13, &sYRyp, &s6VzO, &sjj52, &sIiOn, &snuQn, &s2nqV, &sW5wI, &sSShx, &sJQGf, &sjJBA, &s8plc, &sspbr)
+var m6arY = l(&sOtbR)
+
+var hNagc = smithy.MemberHash{Seed: 78, Slots: []uint16{
+	2, 25, 5, 0, 0, 0, 3, 0, 19, 0, 0, 0, 0, 0, 0, 0, 0, 15, 18, 0, 24, 8, 16, 4,
+	0, 10, 0, 7, 0, 0, 17, 0, 0, 0, 0, 21, 12, 0, 22, 0, 0, 0, 0, 14, 6, 0, 11, 0,
+	9, 0, 1, 20, 23, 0, 0, 0, 0, 0, 0, 0, 13, 0, 0, 0,
+}}
+var hUtlW = smithy.MemberHash{Seed: 87, Slots: []uint16{
+	0, 0, 33, 0, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 22, 27,
+	0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 28, 17, 0, 0, 0, 0, 15, 0, 0, 0, 0, 0,
+	0, 0, 4, 0, 0, 0, 0, 18, 0, 0, 11, 0, 24, 0, 13, 0, 0, 0, 0, 9, 0, 0, 0, 0,
+	0, 12, 0, 0, 32, 14, 25, 0, 8, 0, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+	0, 30, 0, 31, 19, 0, 34, 0, 0, 0, 29, 0, 0, 0, 0, 2, 26, 0, 0, 0, 0, 6, 10, 0,
+	0, 0, 0, 23, 0, 0, 21, 5,
+}}
+var hqfQd = smithy.MemberHash{Seed: 132, Slots: []uint16{
+	0, 0, 12, 3, 0, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 33, 0, 0, 0, 0, 0,
+	0, 0, 30, 0, 0, 15, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 21, 0, 0, 0, 10, 0,
+	0, 0, 0, 25, 0, 0, 0, 23, 0, 14, 4, 16, 19, 0, 32, 0, 8, 9, 0, 0, 0, 0, 0, 27,
+	0, 0, 0, 0, 0, 0, 17, 13, 0, 0, 0, 0, 0, 28, 24, 31, 0, 0, 0, 0, 0, 1, 0, 0,
+	29, 22, 0, 18, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 11, 0, 0, 2, 35, 34, 0,
+	0, 0, 0, 0, 0, 26, 0, 0,
+}}
+var hcDxA = smithy.MemberHash{Seed: 55, Slots: []uint16{
+	3, 0, 0, 0, 2, 0, 0, 0, 0, 7, 0, 9, 0, 0, 0, 0, 0, 0, 0, 5, 6, 1, 8, 0,
+	0, 0, 0, 0, 10, 4, 0, 0,
+}}
+var hY8QD = smithy.MemberHash{Seed: 50, Slots: []uint16{
+	0, 0, 0, 0, 7, 0, 10, 11, 0, 0, 0, 2, 0, 3, 0, 20, 9, 0, 0, 17, 4, 0, 15, 0,
+	0, 0, 0, 0, 0, 0, 14, 0, 19, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0,
+	18, 0, 0, 0, 1, 0, 13, 12, 0, 21, 0, 16, 0, 0, 0, 8,
+}}
+var hRJcQ = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	12, 9, 0, 0, 3, 2, 0, 8, 0, 11, 10, 0, 0, 0, 0, 0, 0, 14, 4, 0, 13, 0, 0, 0,
+	5, 0, 0, 7, 0, 6, 0, 1,
+}}
+var hX4Dn = smithy.MemberHash{Seed: 53, Slots: []uint16{
+	16, 12, 0, 0, 0, 3, 0, 9, 0, 17, 0, 13, 1, 18, 0, 19, 0, 0, 11, 0, 0, 10, 0, 0,
+	0, 21, 0, 15, 0, 14, 0, 0, 2, 6, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0,
+	0, 0, 7, 20, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+}}
+
+var sh0mY = s(&ih0mY, nil, nil, kO, &eh0mY)
+var sKQR7 = s(&iKQR7, nil, nil, kO, &eKQR7)
+var sMap9 = s(&iMap9, nil, nil, kO, &eMap9)
+var sgp6c = s(&igp6c, nil, nil, kO, &egp6c)
+var saAuj = s(&iaAuj, nil, nil, kO, &eaAuj)
+var skgXm = s(&ikgXm, nil, nil, kO, &ekgXm)
+var sI2Jd = s(&iI2Jd, nil, nil, kO, &eI2Jd)
+var sQlrp = s(&iQlrp, nil, nil, kO, &eQlrp)
+var s1FoZ = s(&i1FoZ, nil, nil, kO, &e1FoZ)
+var s3gdN = s(&i3gdN, nil, nil, kO, &e3gdN)
+var sDay4 = s(&iDay4, nil, nil, kO, &eDay4)
+var sUU7E = s(&iUU7E, nil, nil, kO, &eUU7E)
+var sfzcq = s(&ifzcq, nil, nil, kO, &efzcq)
+var sE6nC = s(&iE6nC, nil, nil, kO, &eE6nC)
+var sTkz7 = s(&iTkz7, nil, nil, kO, &eTkz7)
+var sCu6u = s(&iCu6u, nil, nil, kO, &eCu6u)
+var sXyfA = s(&iXyfA, nil, nil, kO, &eXyfA)
+var srPaK = s(&irPaK, nil, nil, kO, &erPaK)
+var ssC5r = s(&isC5r, nil, nil, kO, &esC5r)
+var s6YBE = s(&i6YBE, nil, nil, kO, &e6YBE)
+var s3XFy = s(&i3XFy, nil, nil, kO, &e3XFy)
+var sE2Gq = s(&iE2Gq, nil, nil, kO, &eE2Gq)
+var sHeRH = s(&iHeRH, nil, nil, kO, &eHeRH)
+var sjEyR = s(&ijEyR, nil, nil, kO, &ejEyR)
+var sW59L = s(&iW59L, nil, nil, kO, &eW59L)
+var sDmfm = s(&iDmfm, nil, nil, kO, &eDmfm)
+var sFtf8 = s(&iFtf8, nil, nil, kO, &eFtf8)
+var soLgh = s(&ioLgh, nil, nil, kO, &eoLgh)
+var svyQH = s(&ivyQH, nil, nil, kO, &evyQH)
+var sQLSK = s(&iQLSK, nil, nil, kO, &eQLSK)
+var snGLE = s(&inGLE, nil, nil, kO, &enGLE)
+var sKuiD = s(&iKuiD, nil, nil, kO, &eKuiD)
+var sFl4J = s(&iFl4J, nil, nil, kO, &eFl4J)
+var sVoqC = s(&iVoqC, nil, nil, kO, &eVoqC)
+var s7aJg = s(&i7aJg, nil, nil, kO, &e7aJg)
+var sjLlr = s(&ijLlr, nil, nil, kO, &ejLlr)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sTw7w = s(&iTw7w, nil, nil, kO, &eTw7w)
+var sboch = s(&iboch, nil, nil, kO, &eboch)
+var sPBV1 = s(&iPBV1, nil, nil, kO, &ePBV1)
+var saWa6 = s(&iaWa6, nil, nil, kO, &eaWa6)
+var sLIKu = s(&iLIKu, nil, nil, kO, &eLIKu)
+var sm3QE = s(&im3QE, nil, nil, kO, &em3QE)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var smJVB = s(&imJVB, nil, nil, kO, &emJVB)
+var s5P2x = s(&i5P2x, nil, nil, kO, &e5P2x)
+var spsff = s(&ipsff, nil, &t1, kV, &epsff)
+var s6KlJ = s(&i6KlJ, nil, nil, ks, &e6KlJ)
+var sBmXJ = s(&iBmXJ, &mBmXJ, nil, kT, &eBmXJ)
+var sE8Wv = f("name", &iNQ7N, nil, nil, ks, &eE8Wv)
+var sJ33y = s(&iJ33y, &mJ33y, nil, kT, &eJ33y)
+var sCBLK = f("enabled", &iQ92R, nil, nil, kz, &eCBLK)
+var si2Yy = f("ignorePollAlarmFailure", &iQ92R, nil, nil, kz, &ei2Yy)
+var si00P = f("alarms", &iVOBR, &mVOBR, nil, kL, &ei00P)
+var sVOBR = s(&iVOBR, &mVOBR, nil, kL, &eVOBR)
+var sauvu = f("member", &iBmXJ, &mBmXJ, nil, kT, &eauvu)
+var sNQ7N = s(&iNQ7N, nil, nil, ks, &eNQ7N)
+var sLjgO = s(&iLjgO, &mLjgO, &t2, kT, &eLjgO)
+var s4bTD = f("message", &iJJJN, nil, nil, ks, &e4bTD)
+var svqt1 = s(&ivqt1, &mvqt1, &t2, kT, &evqt1)
+var smiOA = f("message", &iJJJN, nil, nil, ks, &emiOA)
+var sE6Hg = s(&iE6Hg, &mE6Hg, &t2, kT, &eE6Hg)
+var sIR34 = f("message", &iJJJN, nil, nil, ks, &eIR34)
+var sDU8A = s(&iDU8A, nil, nil, ks, &eDU8A)
+var s9dTb = s(&i9dTb, &m9dTb, nil, kT, &e9dTb)
+var sqLdz = f("applicationId", &iDU8A, nil, nil, ks, &eqLdz)
+var sXi0r = f("applicationName", &ivCPf, nil, nil, ks, &eXi0r)
+var sDZB9 = f("createTime", &inIVj, nil, nil, kt, &eDZB9)
+var sBVaY = f("linkedToGitHub", &iQ92R, nil, nil, kz, &eBVaY)
+var sfblj = f("gitHubAccountName", &iMa6a, nil, nil, ks, &efblj)
+var sdPkZ = f("computePlatform", &irw3s, &mrw3s, nil, ke, &edPkZ)
+var sHUGU = s(&iHUGU, &mHUGU, &t2, kT, &eHUGU)
+var sTYJz = f("message", &iJJJN, nil, nil, ks, &eTYJz)
+var svCPf = s(&ivCPf, nil, nil, ks, &evCPf)
+var sLMgN = s(&iLMgN, &mLMgN, &t2, kT, &eLMgN)
+var svBPO = f("message", &iJJJN, nil, nil, ks, &evBPO)
+var sxjla = s(&ixjla, &mxjla, nil, ke, &exjla)
+var sGlbu = f("RegisterTime", &pUnit, nil, nil, kT, &eGlbu)
+var svSFZ = f("FirstUsedTime", &pUnit, nil, nil, kT, &evSFZ)
+var sdGBA = f("LastUsedTime", &pUnit, nil, nil, kT, &edGBA)
+var sHFvd = s(&iHFvd, &mHFvd, nil, kL, &eHFvd)
+var sKy4Y = f("member", &i9dTb, &m9dTb, nil, kT, &eKy4Y)
+var seVED = s(&ieVED, &meVED, nil, kL, &eeVED)
+var sBhwG = f("member", &ivCPf, nil, nil, ks, &eBhwG)
+var skLk4 = s(&ikLk4, &mkLk4, nil, kT, &ekLk4)
+var sLqiP = f("content", &iuvbR, nil, nil, ks, &eLqiP)
+var s8ciY = f("sha256", &ibDKu, nil, nil, ks, &e8ciY)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sM1dx = s(&iM1dx, &mM1dx, &t2, kT, &eM1dx)
+var s5Hre = f("message", &iJJJN, nil, nil, ks, &e5Hre)
+var skw7H = s(&ikw7H, &mkw7H, nil, kT, &ekw7H)
+var sTPq5 = f("enabled", &iQ92R, nil, nil, kz, &eTPq5)
+var sKIMv = f("events", &iazIC, &mazIC, nil, kL, &eKIMv)
+var s2VLh = s(&i2VLh, &m2VLh, nil, ke, &e2VLh)
+var s918F = f("DEPLOYMENT_FAILURE", &pUnit, nil, nil, kT, &e918F)
+var sinpF = f("DEPLOYMENT_STOP_ON_ALARM", &pUnit, nil, nil, kT, &einpF)
+var serfW = f("DEPLOYMENT_STOP_ON_REQUEST", &pUnit, nil, nil, kT, &eerfW)
+var sazIC = s(&iazIC, &mazIC, nil, kL, &eazIC)
+var sfd8d = f("member", &i2VLh, &m2VLh, nil, ke, &efd8d)
+var sZ4ky = s(&iZ4ky, &mZ4ky, nil, kT, &eZ4ky)
+var sUSVZ = f("name", &iMbtW, nil, nil, ks, &eUSVZ)
+var sctf4 = f("hook", &i4QGe, nil, nil, ks, &ectf4)
+var sZPQ0 = f("terminationHook", &i4QGe, nil, nil, ks, &eZPQ0)
+var s4QGe = s(&i4QGe, nil, nil, ks, &e4QGe)
+var sMjHR = s(&iMjHR, &mMjHR, nil, kL, &eMjHR)
+var sWAmJ = f("member", &iZ4ky, &mZ4ky, nil, kT, &eWAmJ)
+var sMbtW = s(&iMbtW, nil, nil, ks, &eMbtW)
+var sOqWx = s(&iOqWx, &mOqWx, nil, kL, &eOqWx)
+var saq4B = f("member", &iMbtW, nil, nil, ks, &eaq4B)
+var sleB7 = s(&ileB7, &mleB7, nil, ke, &eleB7)
+var sghD2 = f("TERMINATE", &pUnit, nil, nil, kT, &eghD2)
+var suw5q = f("AZ_REBALANCE", &pUnit, nil, nil, kT, &euw5q)
+var slFdw = f("INSTANCE_REFRESH", &pUnit, nil, nil, kT, &elFdw)
+var sWRfH = f("SCHEDULED_ACTIONS", &pUnit, nil, nil, kT, &eWRfH)
+var sxkFM = s(&ixkFM, &mxkFM, nil, kL, &exkFM)
+var sZAdo = f("member", &ileB7, &mleB7, nil, ke, &eZAdo)
+var syJZ2 = s(&iyJZ2, &myJZ2, &t2, kT, &eyJZ2)
+var s3QKU = f("message", &iJJJN, nil, nil, ks, &e3QKU)
+var sXEx1 = s(&iXEx1, &mXEx1, nil, kT, &eXEx1)
+var szAqO = f("terminateBlueInstancesOnDeploymentSuccess", &iMfAE, &mMfAE, nil, kT, &ezAqO)
+var sCxyv = f("deploymentReadyOption", &im0pe, &mm0pe, nil, kT, &eCxyv)
+var sxh1i = f("greenFleetProvisioningOption", &iL3VT, &mL3VT, nil, kT, &exh1i)
+var sMfAE = s(&iMfAE, &mMfAE, nil, kT, &eMfAE)
+var sATJx = f("action", &i2rga, &m2rga, nil, ke, &eATJx)
+var saiEv = f("terminationWaitTimeInMinutes", &i56P8, nil, nil, ki, &eaiEv)
+var sQ92R = s(&iQ92R, nil, nil, kz, &eQ92R)
+var sOCuz = s(&iOCuz, &mOCuz, &t2, kT, &eOCuz)
+var sdBpE = f("message", &iJJJN, nil, nil, ks, &edBpE)
+var swUWg = s(&iwUWg, &mwUWg, nil, ke, &ewUWg)
+var s3Irl = f("Tar", &pUnit, nil, nil, kT, &e3Irl)
+var s6mLj = f("TarGZip", &pUnit, nil, nil, kT, &e6mLj)
+var s1rND = f("Zip", &pUnit, nil, nil, kT, &e1rND)
+var sJFhK = f("YAML", &pUnit, nil, nil, kT, &eJFhK)
+var sFpdR = f("JSON", &pUnit, nil, nil, kT, &eFpdR)
+var sjCKa = s(&ijCKa, nil, nil, ks, &ejCKa)
+var sxo8u = s(&ixo8u, &mxo8u, nil, kT, &exo8u)
+var srBh0 = f("deploymentId", &i0tVl, nil, nil, ks, &erBh0)
+var sktAZ = f("targetId", &iIs3n, nil, nil, ks, &ektAZ)
+var sidHd = f("lastUpdatedAt", &ilmv1, nil, nil, kt, &eidHd)
+var sHC4r = f("lifecycleEvents", &iaqPI, &maqPI, nil, kL, &eHC4r)
+var syYJD = f("status", &iA4FM, &mA4FM, nil, ke, &eyYJD)
+var sD6sU = f("resourceType", &ijCKa, nil, nil, ks, &eD6sU)
+var sfkxv = f("targetVersionWeight", &iPz7d, nil, nil, kx, &efkxv)
+var sVqY6 = s(&iVqY6, nil, nil, ks, &eVqY6)
+var srw3s = s(&irw3s, &mrw3s, nil, ke, &erw3s)
+var sBKHI = f("SERVER", &pUnit, nil, nil, kT, &eBKHI)
+var sfnWk = f("LAMBDA", &pUnit, nil, nil, kT, &efnWk)
+var sw5it = f("ECS", &pUnit, nil, nil, kT, &ew5it)
+var sFAH1 = s(&iFAH1, &mFAH1, &t2, kT, &eFAH1)
+var sgywM = f("message", &iJJJN, nil, nil, ks, &egywM)
+var shJBA = s(&ihJBA, &mhJBA, &t2, kT, &ehJBA)
+var sJUfb = f("message", &iJJJN, nil, nil, ks, &eJUfb)
+var snChe = s(&inChe, &mnChe, &t2, kT, &enChe)
+var seGlZ = f("message", &iJJJN, nil, nil, ks, &eeGlZ)
+var svSwM = s(&ivSwM, nil, nil, ks, &evSwM)
+var sRQ7a = s(&iRQ7a, &mRQ7a, nil, kT, &eRQ7a)
+var sep0P = f("deploymentConfigId", &ivSwM, nil, nil, ks, &eep0P)
+var sKXdp = f("deploymentConfigName", &i690N, nil, nil, ks, &eKXdp)
+var sqd0H = f("minimumHealthyHosts", &i9Lot, &m9Lot, nil, kT, &eqd0H)
+var s7ZYH = f("createTime", &inIVj, nil, nil, kt, &e7ZYH)
+var sQI7g = f("computePlatform", &irw3s, &mrw3s, nil, ke, &eQI7g)
+var skFx4 = f("trafficRoutingConfig", &ivfD2, &mvfD2, nil, kT, &ekFx4)
+var sYwaS = f("zonalConfig", &iIrYx, &mIrYx, nil, kT, &eYwaS)
+var sCDUX = s(&iCDUX, &mCDUX, &t2, kT, &eCDUX)
+var spKnE = f("message", &iJJJN, nil, nil, ks, &epKnE)
+var saFn2 = s(&iaFn2, &maFn2, &t2, kT, &eaFn2)
+var spsS5 = f("message", &iJJJN, nil, nil, ks, &epsS5)
+var s690N = s(&i690N, nil, nil, ks, &e690N)
+var sUQDT = s(&iUQDT, &mUQDT, &t2, kT, &eUQDT)
+var sTMuh = f("message", &iJJJN, nil, nil, ks, &eTMuh)
+var szxSt = s(&izxSt, &mzxSt, nil, kL, &ezxSt)
+var sPmnt = f("member", &i690N, nil, nil, ks, &ePmnt)
+var sMxOI = s(&iMxOI, &mMxOI, nil, ke, &eMxOI)
+var smQds = f("User", &pUnit, nil, nil, kT, &emQds)
+var sqV64 = f("Autoscaling", &pUnit, nil, nil, kT, &eqV64)
+var sUoHq = f("CodeDeployRollback", &pUnit, nil, nil, kT, &eUoHq)
+var sgzWc = f("CodeDeploy", &pUnit, nil, nil, kT, &egzWc)
+var shVPY = f("CodeDeployAutoUpdate", &pUnit, nil, nil, kT, &ehVPY)
+var sGTfE = f("CloudFormation", &pUnit, nil, nil, kT, &eGTfE)
+var sc8Af = f("CloudFormationRollback", &pUnit, nil, nil, kT, &ec8Af)
+var snrEp = f("AutoscalingTermination", &pUnit, nil, nil, kT, &enrEp)
+var sxFOn = s(&ixFOn, &mxFOn, &t2, kT, &exFOn)
+var sA0g6 = f("message", &iJJJN, nil, nil, ks, &eA0g6)
+var su1zR = s(&iu1zR, &mu1zR, &t2, kT, &eu1zR)
+var s0YpS = f("message", &iJJJN, nil, nil, ks, &e0YpS)
+var sTHSF = s(&iTHSF, &mTHSF, &t2, kT, &eTHSF)
+var sXaQi = f("message", &iJJJN, nil, nil, ks, &eXaQi)
+var s29x9 = s(&i29x9, nil, nil, ks, &e29x9)
+var sNagc = s(&iNagc, &mNagc, nil, kT, &eNagc)
+var ss04O = f("applicationName", &ivCPf, nil, nil, ks, &es04O)
+var sjto2 = f("deploymentGroupId", &i29x9, nil, nil, ks, &ejto2)
+var sFdlm = f("deploymentGroupName", &iUleE, nil, nil, ks, &eFdlm)
+var s35G7 = f("deploymentConfigName", &i690N, nil, nil, ks, &e35G7)
+var sfIzI = f("ec2TagFilters", &iC9Zs, &mC9Zs, nil, kL, &efIzI)
+var s3BGx = f("onPremisesInstanceTagFilters", &iEakF, &mEakF, nil, kL, &e3BGx)
+var siUVf = f("autoScalingGroups", &iMjHR, &mMjHR, nil, kL, &eiUVf)
+var sZfvg = f("serviceRoleArn", &iNK8M, nil, nil, ks, &eZfvg)
+var skRiZ = f("targetRevision", &i4ngJ, &m4ngJ, nil, kT, &ekRiZ)
+var s9qeY = f("triggerConfigurations", &iBqFH, &mBqFH, nil, kL, &e9qeY)
+var sp1M0 = f("alarmConfiguration", &iJ33y, &mJ33y, nil, kT, &ep1M0)
+var sq6FR = f("autoRollbackConfiguration", &ikw7H, &mkw7H, nil, kT, &eq6FR)
+var sqd5p = f("deploymentStyle", &iHYlU, &mHYlU, nil, kT, &eqd5p)
+var sHi84 = f("outdatedInstancesStrategy", &i2iR5, &m2iR5, nil, ke, &eHi84)
+var sUhBD = f("blueGreenDeploymentConfiguration", &iXEx1, &mXEx1, nil, kT, &eUhBD)
+var sZyrU = f("loadBalancerInfo", &iDikB, &mDikB, nil, kT, &eZyrU)
+var sKup5 = f("lastSuccessfulDeployment", &i0BBi, &m0BBi, nil, kT, &eKup5)
+var sbjQy = f("lastAttemptedDeployment", &i0BBi, &m0BBi, nil, kT, &ebjQy)
+var s7ESk = f("ec2TagSet", &iLs2e, &mLs2e, nil, kT, &e7ESk)
+var sgjCH = f("onPremisesTagSet", &iAMOL, &mAMOL, nil, kT, &egjCH)
+var s2Z5j = f("computePlatform", &irw3s, &mrw3s, nil, ke, &e2Z5j)
+var seLO0 = f("ecsServices", &ijAu2, &mjAu2, nil, kL, &eeLO0)
+var s7VAS = f("ec2DeploymentOptions", &iqjT6, &mqjT6, nil, kT, &e7VAS)
+var sGVOb = f("deploymentQueue", &ivswu, &mvswu, nil, kT, &eGVOb)
+var sJEku = f("terminationHookEnabled", &iQ92R, nil, nil, kz, &eJEku)
+var soUwC = s(&ioUwC, &moUwC, nil, kL, &eoUwC)
+var sT916 = f("member", &iNagc, &mNagc, nil, kT, &eT916)
+var srZyL = s(&irZyL, &mrZyL, &t2, kT, &erZyL)
+var siHV6 = f("message", &iJJJN, nil, nil, ks, &eiHV6)
+var sUleE = s(&iUleE, nil, nil, ks, &eUleE)
+var sleuf = s(&ileuf, &mleuf, &t2, kT, &eleuf)
+var sFCkK = f("message", &iJJJN, nil, nil, ks, &eFCkK)
+var s6pEo = s(&i6pEo, &m6pEo, nil, kL, &e6pEo)
+var sirDO = f("member", &iUleE, nil, nil, ks, &eirDO)
+var s0tVl = s(&i0tVl, nil, nil, ks, &e0tVl)
+var s6Waq = s(&i6Waq, &m6Waq, &t2, kT, &e6Waq)
+var swIx7 = f("message", &iJJJN, nil, nil, ks, &ewIx7)
+var sUtlW = s(&iUtlW, &mUtlW, nil, kT, &eUtlW)
+var stNBq = f("applicationName", &ivCPf, nil, nil, ks, &etNBq)
+var suPLS = f("deploymentGroupName", &iUleE, nil, nil, ks, &euPLS)
+var sAMzm = f("deploymentConfigName", &i690N, nil, nil, ks, &eAMzm)
+var sRJrR = f("deploymentId", &i0tVl, nil, nil, ks, &eRJrR)
+var s7BEQ = f("previousRevision", &i4ngJ, &m4ngJ, nil, kT, &e7BEQ)
+var skXzI = f("revision", &i4ngJ, &m4ngJ, nil, kT, &ekXzI)
+var s69xb = f("status", &iPj2I, &mPj2I, nil, ke, &e69xb)
+var ssgzY = f("errorInformation", &i3YRt, &m3YRt, nil, kT, &esgzY)
+var sGgYB = f("createTime", &inIVj, nil, nil, kt, &eGgYB)
+var sAfbx = f("startTime", &inIVj, nil, nil, kt, &eAfbx)
+var sRJ1y = f("completeTime", &inIVj, nil, nil, kt, &eRJ1y)
+var smVCa = f("deploymentOverview", &izgbp, &mzgbp, nil, kT, &emVCa)
+var soNty = f("description", &iaKgY, nil, nil, ks, &eoNty)
+var sNEfT = f("creator", &iMxOI, &mMxOI, nil, ke, &eNEfT)
+var s6ED4 = f("ignoreApplicationStopFailures", &iQ92R, nil, nil, kz, &e6ED4)
+var sFMFX = f("autoRollbackConfiguration", &ikw7H, &mkw7H, nil, kT, &eFMFX)
+var sU9re = f("updateOutdatedInstancesOnly", &iQ92R, nil, nil, kz, &eU9re)
+var sioZQ = f("rollbackInfo", &icNsf, &mcNsf, nil, kT, &eioZQ)
+var sZkSR = f("deploymentStyle", &iHYlU, &mHYlU, nil, kT, &eZkSR)
+var sUCTU = f("targetInstances", &iJovC, &mJovC, nil, kT, &eUCTU)
+var sHekl = f("instanceTerminationWaitTimeStarted", &iQ92R, nil, nil, kz, &eHekl)
+var sKxV2 = f("blueGreenDeploymentConfiguration", &iXEx1, &mXEx1, nil, kT, &eKxV2)
+var shXGi = f("loadBalancerInfo", &iDikB, &mDikB, nil, kT, &ehXGi)
+var sw1uA = f("additionalDeploymentStatusInfo", &i6KlJ, nil, nil, ks, &ew1uA)
+var srENx = f("fileExistsBehavior", &iVOXe, &mVOXe, nil, ke, &erENx)
+var sJ3j7 = f("deploymentMode", &ibwHp, &mbwHp, nil, ke, &eJ3j7)
+var slVSl = f("deploymentStatusMessages", &ifxj8, &mfxj8, nil, kL, &elVSl)
+var si585 = f("computePlatform", &irw3s, &mrw3s, nil, ke, &ei585)
+var sdyPa = f("externalId", &iAbOw, nil, nil, ks, &edyPa)
+var syAe9 = f("relatedDeployments", &iLK58, &mLK58, nil, kT, &eyAe9)
+var sn8dt = f("overrideAlarmConfiguration", &iJ33y, &mJ33y, nil, kT, &en8dt)
+var ss3KQ = f("ec2DeploymentOptions", &iqjT6, &mqjT6, nil, kT, &es3KQ)
+var sVnHe = f("waitInfo", &i55Fx, &m55Fx, nil, kT, &eVnHe)
+var suvzr = f("priority", &i3Ulx, &m3Ulx, nil, ke, &euvzr)
+var seY58 = s(&ieY58, &meY58, &t2, kT, &eeY58)
+var sKxT5 = f("message", &iJJJN, nil, nil, ks, &eKxT5)
+var sevbG = s(&ievbG, &mevbG, &t2, kT, &eevbG)
+var snW1Z = f("message", &iJJJN, nil, nil, ks, &enW1Z)
+var sbwHp = s(&ibwHp, &mbwHp, nil, ke, &ebwHp)
+var sUCYy = f("STANDARD", &pUnit, nil, nil, kT, &eUCYy)
+var sRvqv = f("RESTART", &pUnit, nil, nil, kT, &eRvqv)
+var srvYU = s(&irvYU, &mrvYU, &t2, kT, &ervYU)
+var skE5c = f("message", &iJJJN, nil, nil, ks, &ekE5c)
+var sRwcm = s(&iRwcm, &mRwcm, nil, ke, &eRwcm)
+var sQPyq = f("WITH_TRAFFIC_CONTROL", &pUnit, nil, nil, kT, &eQPyq)
+var sqQsi = f("WITHOUT_TRAFFIC_CONTROL", &pUnit, nil, nil, kT, &eqQsi)
+var szgbp = s(&izgbp, &mzgbp, nil, kT, &ezgbp)
+var strYi = f("Pending", &iERT7, nil, nil, kl, &etrYi)
+var s6Ai1 = f("InProgress", &iERT7, nil, nil, kl, &e6Ai1)
+var s5sPq = f("Succeeded", &iERT7, nil, nil, kl, &e5sPq)
+var sYoVA = f("Failed", &iERT7, nil, nil, kl, &eYoVA)
+var sYfAo = f("Skipped", &iERT7, nil, nil, kl, &eYfAo)
+var sWNRP = f("Ready", &iERT7, nil, nil, kl, &eWNRP)
+var s3Ulx = s(&i3Ulx, &m3Ulx, nil, ke, &e3Ulx)
+var stXY2 = f("NORMAL", &pUnit, nil, nil, kT, &etXY2)
+var sOnIt = f("EXPEDITED", &pUnit, nil, nil, kT, &eOnIt)
+var svswu = s(&ivswu, &mvswu, nil, kT, &evswu)
+var s55Jt = f("status", &iEYpc, &mEYpc, nil, ke, &e55Jt)
+var sEYpc = s(&iEYpc, &mEYpc, nil, ke, &eEYpc)
+var sTn2l = f("ENABLED", &pUnit, nil, nil, kT, &eTn2l)
+var sFpRZ = f("DISABLED", &pUnit, nil, nil, kT, &eFpRZ)
+var s00Fi = s(&i00Fi, &m00Fi, nil, ke, &e00Fi)
+var sH3uK = f("CONTINUE_DEPLOYMENT", &pUnit, nil, nil, kT, &eH3uK)
+var sPjm5 = f("STOP_DEPLOYMENT", &pUnit, nil, nil, kT, &ePjm5)
+var sm0pe = s(&im0pe, &mm0pe, nil, kT, &em0pe)
+var swMRC = f("actionOnTimeout", &i00Fi, &m00Fi, nil, ke, &ewMRC)
+var sCYYY = f("waitTimeInMinutes", &i56P8, nil, nil, ki, &eCYYY)
+var sx9Vf = s(&ix9Vf, &mx9Vf, nil, kL, &ex9Vf)
+var sNAfm = f("member", &iUtlW, &mUtlW, nil, kT, &eNAfm)
+var sAscq = s(&iAscq, &mAscq, nil, kL, &eAscq)
+var suQ90 = f("member", &i0tVl, nil, nil, ks, &euQ90)
+var sPj2I = s(&iPj2I, &mPj2I, nil, ke, &ePj2I)
+var s35gR = f("CREATED", &pUnit, nil, nil, kT, &e35gR)
+var svfqc = f("QUEUED", &pUnit, nil, nil, kT, &evfqc)
+var swkb7 = f("IN_PROGRESS", &pUnit, nil, nil, kT, &ewkb7)
+var sBHYT = f("BAKING", &pUnit, nil, nil, kT, &eBHYT)
+var slsZN = f("SUCCEEDED", &pUnit, nil, nil, kT, &elsZN)
+var spfWX = f("FAILED", &pUnit, nil, nil, kT, &epfWX)
+var slRfn = f("STOPPED", &pUnit, nil, nil, kT, &elRfn)
+var sTDyS = f("READY", &pUnit, nil, nil, kT, &eTDyS)
+var shtkv = s(&ihtkv, &mhtkv, nil, kL, &ehtkv)
+var syqTY = f("member", &iPj2I, &mPj2I, nil, ke, &eyqTY)
+var sfxj8 = s(&ifxj8, &mfxj8, nil, kL, &efxj8)
+var scWKZ = f("member", &iuPT3, nil, nil, ks, &ecWKZ)
+var sHYlU = s(&iHYlU, &mHYlU, nil, kT, &eHYlU)
+var s7Ldq = f("deploymentType", &i1MY9, &m1MY9, nil, ke, &e7Ldq)
+var sehM0 = f("deploymentOption", &iRwcm, &mRwcm, nil, ke, &eehM0)
+var sNtpU = s(&iNtpU, &mNtpU, nil, kT, &eNtpU)
+var sU4Rb = f("deploymentTargetType", &iWGv7, &mWGv7, nil, ke, &eU4Rb)
+var sKhyq = f("instanceTarget", &ikvfZ, &mkvfZ, nil, kT, &eKhyq)
+var svzZn = f("lambdaTarget", &iOWtP, &mOWtP, nil, kT, &evzZn)
+var susDj = f("ecsTarget", &inTsA, &mnTsA, nil, kT, &eusDj)
+var spHid = f("cloudFormationTarget", &ixo8u, &mxo8u, nil, kT, &epHid)
+var spxIc = s(&ipxIc, &mpxIc, &t2, kT, &epxIc)
+var sjLSK = f("message", &iJJJN, nil, nil, ks, &ejLSK)
+var sZwyg = s(&iZwyg, &mZwyg, &t2, kT, &eZwyg)
+var su9Hi = f("message", &iJJJN, nil, nil, ks, &eu9Hi)
+var sdGMu = s(&idGMu, &mdGMu, nil, kL, &edGMu)
+var s9kcM = f("member", &iNtpU, &mNtpU, nil, kT, &e9kcM)
+var sgFkq = s(&igFkq, &mgFkq, &t2, kT, &egFkq)
+var scVIg = f("message", &iJJJN, nil, nil, ks, &ecVIg)
+var sWGv7 = s(&iWGv7, &mWGv7, nil, ke, &eWGv7)
+var s4utG = f("INSTANCE_TARGET", &pUnit, nil, nil, kT, &e4utG)
+var sxgWi = f("LAMBDA_TARGET", &pUnit, nil, nil, kT, &exgWi)
+var sbEoD = f("ECS_TARGET", &pUnit, nil, nil, kT, &ebEoD)
+var sMA90 = f("CLOUDFORMATION_TARGET", &pUnit, nil, nil, kT, &eMA90)
+var s1MY9 = s(&i1MY9, &m1MY9, nil, ke, &e1MY9)
+var st3yu = f("IN_PLACE", &pUnit, nil, nil, kT, &et3yu)
+var smAKx = f("BLUE_GREEN", &pUnit, nil, nil, kT, &emAKx)
+var s55Fx = s(&i55Fx, &m55Fx, nil, kT, &e55Fx)
+var sQytM = f("reason", &ig03e, &mg03e, nil, ke, &eQytM)
+var s3Xmx = f("waitingBehindDeploymentId", &i0tVl, nil, nil, ks, &e3Xmx)
+var sg03e = s(&ig03e, &mg03e, nil, ke, &eg03e)
+var sY9Oo = f("TARGET_BUSY", &pUnit, nil, nil, kT, &eY9Oo)
+var sdN1L = s(&idN1L, &mdN1L, nil, ke, &edN1L)
+var sivW0 = f("READY_WAIT", &pUnit, nil, nil, kT, &eivW0)
+var sIgIz = f("TERMINATION_WAIT", &pUnit, nil, nil, kT, &eIgIz)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var sga0f = s(&iga0f, &mga0f, &t2, kT, &ega0f)
+var srdAP = f("message", &iJJJN, nil, nil, ks, &erdAP)
+var sUM9M = s(&iUM9M, &mUM9M, nil, kT, &eUM9M)
+var sIG1x = f("errorCode", &ivNh2, &mvNh2, nil, ke, &eIG1x)
+var seEXY = f("scriptName", &iU8Sd, nil, nil, ks, &eeEXY)
+var sAgWr = f("message", &iUaCn, nil, nil, ks, &eAgWr)
+var sHMzU = f("logTail", &iXf3G, nil, nil, ks, &eHMzU)
+var s56P8 = s(&i56P8, nil, nil, ki, &e56P8)
+var sqjT6 = s(&iqjT6, &mqjT6, nil, kT, &eqjT6)
+var sp8AE = f("autoScalingGroupProcessesToSuspend", &ixkFM, &mxkFM, nil, kL, &ep8AE)
+var sb9kv = s(&ib9kv, &mb9kv, nil, kT, &eb9kv)
+var sWxS0 = f("Key", &iasQ8, nil, nil, ks, &eWxS0)
+var s2Iy8 = f("Value", &i6R8s, nil, nil, ks, &e2Iy8)
+var sDL7Y = f("Type", &izq5J, &mzq5J, nil, ke, &eDL7Y)
+var sC9Zs = s(&iC9Zs, &mC9Zs, nil, kL, &eC9Zs)
+var sDasn = f("member", &ib9kv, &mb9kv, nil, kT, &eDasn)
+var szq5J = s(&izq5J, &mzq5J, nil, ke, &ezq5J)
+var sX3qk = f("KEY_ONLY", &pUnit, nil, nil, kT, &eX3qk)
+var sXzWz = f("VALUE_ONLY", &pUnit, nil, nil, kT, &eXzWz)
+var s6qkc = f("KEY_AND_VALUE", &pUnit, nil, nil, kT, &e6qkc)
+var sLs2e = s(&iLs2e, &mLs2e, nil, kT, &eLs2e)
+var sLVxS = f("ec2TagSetList", &iGJio, &mGJio, nil, kL, &eLVxS)
+var sGJio = s(&iGJio, &mGJio, nil, kL, &eGJio)
+var sQJkq = f("member", &iC9Zs, &mC9Zs, nil, kL, &eQJkq)
+var siAi3 = s(&iiAi3, nil, nil, ks, &eiAi3)
+var szYkC = s(&izYkC, &mzYkC, nil, kT, &ezYkC)
+var s0Nmh = f("serviceName", &iTIxh, nil, nil, ks, &e0Nmh)
+var sHOCP = f("clusterName", &iiAi3, nil, nil, ks, &eHOCP)
+var sjAu2 = s(&ijAu2, &mjAu2, nil, kL, &ejAu2)
+var sRjHn = f("member", &izYkC, &mzYkC, nil, kT, &eRjHn)
+var sUjvE = s(&iUjvE, &mUjvE, &t2, kT, &eUjvE)
+var s4ccB = f("message", &iJJJN, nil, nil, ks, &e4ccB)
+var sTIxh = s(&iTIxh, nil, nil, ks, &eTIxh)
+var snTsA = s(&inTsA, &mnTsA, nil, kT, &enTsA)
+var shHzO = f("deploymentId", &i0tVl, nil, nil, ks, &ehHzO)
+var sJSkL = f("targetId", &iIs3n, nil, nil, ks, &eJSkL)
+var suApT = f("targetArn", &inmYH, nil, nil, ks, &euApT)
+var s7FyM = f("lastUpdatedAt", &ilmv1, nil, nil, kt, &e7FyM)
+var suEll = f("lifecycleEvents", &iaqPI, &maqPI, nil, kL, &euEll)
+var sjkN4 = f("status", &iA4FM, &mA4FM, nil, ke, &ejkN4)
+var spIog = f("taskSetsInfo", &iNchA, &mNchA, nil, kL, &epIog)
+var sQu8f = s(&iQu8f, &mQu8f, nil, kT, &eQu8f)
+var shzhu = f("identifer", &iOklQ, nil, nil, ks, &ehzhu)
+var sf67Z = f("desiredCount", &iKxkU, nil, nil, kl, &ef67Z)
+var sSWg5 = f("pendingCount", &iKxkU, nil, nil, kl, &eSWg5)
+var swc4c = f("runningCount", &iKxkU, nil, nil, kl, &ewc4c)
+var swTMt = f("status", &iCLWg, nil, nil, ks, &ewTMt)
+var sFfA1 = f("trafficWeight", &iPz7d, nil, nil, kx, &eFfA1)
+var shhla = f("targetGroup", &id5de, &md5de, nil, kT, &ehhla)
+var sNxqS = f("taskSetLabel", &i7cfC, &m7cfC, nil, ke, &eNxqS)
+var sKxkU = s(&iKxkU, nil, nil, kl, &eKxkU)
+var sOklQ = s(&iOklQ, nil, nil, ks, &eOklQ)
+var sNchA = s(&iNchA, &mNchA, nil, kL, &eNchA)
+var s7VZL = f("member", &iQu8f, &mQu8f, nil, kT, &e7VZL)
+var sCLWg = s(&iCLWg, nil, nil, ks, &eCLWg)
+var scdlO = s(&icdlO, &mcdlO, nil, kT, &ecdlO)
+var s1gxi = f("name", &ijXJp, nil, nil, ks, &e1gxi)
+var sUnKX = s(&iUnKX, &mUnKX, nil, kL, &eUnKX)
+var sBxYL = f("member", &icdlO, &mcdlO, nil, kT, &eBxYL)
+var sjXJp = s(&ijXJp, nil, nil, ks, &ejXJp)
+var sqfQd = s(&iqfQd, &mqfQd, nil, ke, &eqfQd)
+var s2Rm7 = f("AGENT_ISSUE", &pUnit, nil, nil, kT, &e2Rm7)
+var sj3Xs = f("ALARM_ACTIVE", &pUnit, nil, nil, kT, &ej3Xs)
+var s6i35 = f("APPLICATION_MISSING", &pUnit, nil, nil, kT, &e6i35)
+var sgXLR = f("AUTOSCALING_VALIDATION_ERROR", &pUnit, nil, nil, kT, &egXLR)
+var seE2P = f("AUTO_SCALING_CONFIGURATION", &pUnit, nil, nil, kT, &eeE2P)
+var sUHRu = f("AUTO_SCALING_IAM_ROLE_PERMISSIONS", &pUnit, nil, nil, kT, &eUHRu)
+var sZvPX = f("CODEDEPLOY_RESOURCE_CANNOT_BE_FOUND", &pUnit, nil, nil, kT, &eZvPX)
+var sjKrB = f("CUSTOMER_APPLICATION_UNHEALTHY", &pUnit, nil, nil, kT, &ejKrB)
+var s4xes = f("DEPLOYMENT_GROUP_MISSING", &pUnit, nil, nil, kT, &e4xes)
+var sC2Zb = f("ECS_UPDATE_ERROR", &pUnit, nil, nil, kT, &eC2Zb)
+var sB8fl = f("ELASTIC_LOAD_BALANCING_INVALID", &pUnit, nil, nil, kT, &eB8fl)
+var sF8iO = f("ELB_INVALID_INSTANCE", &pUnit, nil, nil, kT, &eF8iO)
+var szdNL = f("HEALTH_CONSTRAINTS", &pUnit, nil, nil, kT, &ezdNL)
+var sj8aF = f("HEALTH_CONSTRAINTS_INVALID", &pUnit, nil, nil, kT, &ej8aF)
+var sHwUI = f("HOOK_EXECUTION_FAILURE", &pUnit, nil, nil, kT, &eHwUI)
+var sGEcM = f("IAM_ROLE_MISSING", &pUnit, nil, nil, kT, &eGEcM)
+var sXjfo = f("IAM_ROLE_PERMISSIONS", &pUnit, nil, nil, kT, &eXjfo)
+var s7wLq = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &e7wLq)
+var s9BZp = f("INVALID_ECS_SERVICE", &pUnit, nil, nil, kT, &e9BZp)
+var sNDXw = f("INVALID_LAMBDA_CONFIGURATION", &pUnit, nil, nil, kT, &eNDXw)
+var s4EkI = f("INVALID_LAMBDA_FUNCTION", &pUnit, nil, nil, kT, &e4EkI)
+var sv7N6 = f("INVALID_REVISION", &pUnit, nil, nil, kT, &ev7N6)
+var si2OH = f("MANUAL_STOP", &pUnit, nil, nil, kT, &ei2OH)
+var s0WHH = f("MISSING_BLUE_GREEN_DEPLOYMENT_CONFIGURATION", &pUnit, nil, nil, kT, &e0WHH)
+var sTbGW = f("MISSING_ELB_INFORMATION", &pUnit, nil, nil, kT, &eTbGW)
+var sKx7Y = f("MISSING_GITHUB_TOKEN", &pUnit, nil, nil, kT, &eKx7Y)
+var sgQiQ = f("NO_EC2_SUBSCRIPTION", &pUnit, nil, nil, kT, &egQiQ)
+var slPYZ = f("NO_INSTANCES", &pUnit, nil, nil, kT, &elPYZ)
+var sgtyg = f("OVER_MAX_INSTANCES", &pUnit, nil, nil, kT, &egtyg)
+var s2TrF = f("RESOURCE_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &e2TrF)
+var sGu1H = f("REVISION_MISSING", &pUnit, nil, nil, kT, &eGu1H)
+var shSPV = f("THROTTLED", &pUnit, nil, nil, kT, &ehSPV)
+var sR8qf = f("TIMEOUT", &pUnit, nil, nil, kT, &eR8qf)
+var skAnZ = f("CLOUDFORMATION_STACK_FAILURE", &pUnit, nil, nil, kT, &ekAnZ)
+var sTFQf = f("DEPLOYMENT_PREEMPTED", &pUnit, nil, nil, kT, &eTFQf)
+var s3YRt = s(&i3YRt, &m3YRt, nil, kT, &e3YRt)
+var sWZgp = f("code", &iqfQd, &mqfQd, nil, ke, &eWZgp)
+var sRdRf = f("message", &iuPT3, nil, nil, ks, &eRdRf)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var s5YMn = s(&i5YMn, nil, nil, ks, &e5YMn)
+var sAbOw = s(&iAbOw, nil, nil, ks, &eAbOw)
+var sVOXe = s(&iVOXe, &mVOXe, nil, ke, &eVOXe)
+var suaNC = f("DISALLOW", &pUnit, nil, nil, kT, &euaNC)
+var s6ear = f("OVERWRITE", &pUnit, nil, nil, kT, &e6ear)
+var sghW3 = f("RETAIN", &pUnit, nil, nil, kT, &eghW3)
+var sRotc = s(&iRotc, nil, nil, ks, &eRotc)
+var sPBpc = s(&iPBpc, &mPBpc, nil, kL, &ePBpc)
+var s4atd = f("member", &iRotc, nil, nil, ks, &e4atd)
+var soMZV = s(&ioMZV, &moMZV, nil, kT, &eoMZV)
+var sY2J7 = f("description", &iaKgY, nil, nil, ks, &eY2J7)
+var soMyr = f("deploymentGroups", &i6pEo, &m6pEo, nil, kL, &eoMyr)
+var sC3mv = f("firstUsedTime", &inIVj, nil, nil, kt, &eC3mv)
+var sS5X0 = f("lastUsedTime", &inIVj, nil, nil, kt, &eS5X0)
+var sab9u = f("registerTime", &inIVj, nil, nil, kt, &eab9u)
+var sJthy = s(&iJthy, &mJthy, &t2, kT, &eJthy)
+var sOMoH = f("message", &iJJJN, nil, nil, ks, &eOMoH)
+var sMa6a = s(&iMa6a, nil, nil, ks, &eMa6a)
+var sbfHr = s(&ibfHr, &mbfHr, nil, kL, &ebfHr)
+var sz5CV = f("member", &iMa6a, nil, nil, ks, &ez5CV)
+var sHg7B = s(&iHg7B, &mHg7B, &t2, kT, &eHg7B)
+var sRreY = f("message", &iJJJN, nil, nil, ks, &eRreY)
+var scQwc = s(&icQwc, &mcQwc, nil, kT, &ecQwc)
+var s62cY = f("repository", &inXKd, nil, nil, ks, &e62cY)
+var s5i5s = f("commitId", &iVqY6, nil, nil, ks, &e5i5s)
+var snBM0 = s(&inBM0, &mnBM0, nil, ke, &enBM0)
+var sAUje = f("DISCOVER_EXISTING", &pUnit, nil, nil, kT, &eAUje)
+var sIOTO = f("COPY_AUTO_SCALING_GROUP", &pUnit, nil, nil, kT, &eIOTO)
+var sL3VT = s(&iL3VT, &mL3VT, nil, kT, &eL3VT)
+var sFa20 = f("action", &inBM0, &mnBM0, nil, ke, &eFa20)
+var sbYUa = s(&ibYUa, &mbYUa, &t2, kT, &ebYUa)
+var sDYcr = f("message", &iJJJN, nil, nil, ks, &eDYcr)
+var sF6vw = s(&iF6vw, nil, nil, ks, &eF6vw)
+var svcXV = s(&ivcXV, &mvcXV, &t2, kT, &evcXV)
+var sxxEU = f("message", &iJJJN, nil, nil, ks, &exxEU)
+var sCkvz = s(&iCkvz, nil, nil, ks, &eCkvz)
+var spOxf = s(&ipOxf, &mpOxf, &t2, kT, &epOxf)
+var srmdd = f("message", &iJJJN, nil, nil, ks, &ermdd)
+var spuOf = s(&ipuOf, &mpuOf, &t2, kT, &epuOf)
+var sG9bD = f("message", &iJJJN, nil, nil, ks, &eG9bD)
+var s2rga = s(&i2rga, &m2rga, nil, ke, &e2rga)
+var sq4Hj = f("TERMINATE", &pUnit, nil, nil, kT, &eq4Hj)
+var swMZJ = f("KEEP_ALIVE", &pUnit, nil, nil, kT, &ewMZJ)
+var sjuBD = s(&ijuBD, nil, nil, ks, &ejuBD)
+var sERT7 = s(&iERT7, nil, nil, kl, &eERT7)
+var s0QAX = s(&i0QAX, &m0QAX, &t2, kT, &e0QAX)
+var sH7Sq = f("message", &iJJJN, nil, nil, ks, &eH7Sq)
+var sIBhK = s(&iIBhK, nil, nil, ks, &eIBhK)
+var svbYe = s(&ivbYe, &mvbYe, &t2, kT, &evbYe)
+var s8Xbv = f("message", &iJJJN, nil, nil, ks, &e8Xbv)
+var sSXiL = s(&iSXiL, &mSXiL, nil, kT, &eSXiL)
+var sMqvR = f("instanceName", &ii5dn, nil, nil, ks, &eMqvR)
+var scz76 = f("iamSessionArn", &iF6vw, nil, nil, ks, &ecz76)
+var sKda0 = f("iamUserArn", &iCkvz, nil, nil, ks, &eKda0)
+var sdCYk = f("instanceArn", &ijuBD, nil, nil, ks, &edCYk)
+var sOjSO = f("registerTime", &inIVj, nil, nil, kt, &eOjSO)
+var sCLdw = f("deregisterTime", &inIVj, nil, nil, kt, &eCLdw)
+var sW3lY = f("tags", &ivT8A, &mvT8A, nil, kL, &eW3lY)
+var sAMQX = s(&iAMQX, &mAMQX, nil, kL, &eAMQX)
+var sCH4r = f("member", &iSXiL, &mSXiL, nil, kT, &eCH4r)
+var sJUkH = s(&iJUkH, &mJUkH, &t2, kT, &eJUkH)
+var s3Xjd = f("message", &iJJJN, nil, nil, ks, &e3Xjd)
+var si5dn = s(&ii5dn, nil, nil, ks, &ei5dn)
+var sFwUs = s(&iFwUs, &mFwUs, &t2, kT, &eFwUs)
+var shc8d = f("message", &iJJJN, nil, nil, ks, &ehc8d)
+var spO7w = s(&ipO7w, &mpO7w, nil, kL, &epO7w)
+var sepSK = f("member", &ii5dn, nil, nil, ks, &eepSK)
+var sB2MA = s(&iB2MA, &mB2MA, &t2, kT, &eB2MA)
+var s0bGe = f("message", &iJJJN, nil, nil, ks, &e0bGe)
+var sBKzZ = s(&iBKzZ, &mBKzZ, &t2, kT, &eBKzZ)
+var sJC5u = f("message", &iJJJN, nil, nil, ks, &eJC5u)
+var s15IF = s(&i15IF, &m15IF, nil, kL, &e15IF)
+var sicY5 = f("member", &iIBhK, nil, nil, ks, &eicY5)
+var sgriZ = s(&igriZ, &mgriZ, nil, ke, &egriZ)
+var sXLxs = f("PENDING", &pUnit, nil, nil, kT, &eXLxs)
+var sSQ1s = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eSQ1s)
+var sKQRb = f("SUCCEEDED", &pUnit, nil, nil, kT, &eKQRb)
+var s2Ebt = f("FAILED", &pUnit, nil, nil, kT, &e2Ebt)
+var srWi1 = f("SKIPPED", &pUnit, nil, nil, kT, &erWi1)
+var s7qyO = f("UNKNOWN", &pUnit, nil, nil, kT, &e7qyO)
+var s8SHr = f("READY", &pUnit, nil, nil, kT, &e8SHr)
+var sjLUN = s(&ijLUN, &mjLUN, nil, kL, &ejLUN)
+var sD4y4 = f("member", &igriZ, &mgriZ, nil, ke, &eD4y4)
+var sg5IS = s(&ig5IS, &mg5IS, nil, kT, &eg5IS)
+var sgaky = f("deploymentId", &i0tVl, nil, nil, ks, &egaky)
+var suPQ4 = f("instanceId", &iIBhK, nil, nil, ks, &euPQ4)
+var s6unP = f("status", &igriZ, &mgriZ, nil, ke, &e6unP)
+var svCD3 = f("lastUpdatedAt", &inIVj, nil, nil, kt, &evCD3)
+var sBgZa = f("lifecycleEvents", &iaqPI, &maqPI, nil, kL, &eBgZa)
+var sVK4G = f("instanceType", &ickfG, &mckfG, nil, ke, &eVK4G)
+var sBEqL = s(&iBEqL, &mBEqL, nil, kL, &eBEqL)
+var sR9cr = f("member", &ig5IS, &mg5IS, nil, kT, &eR9cr)
+var skvfZ = s(&ikvfZ, &mkvfZ, nil, kT, &ekvfZ)
+var sYVeC = f("deploymentId", &i0tVl, nil, nil, ks, &eYVeC)
+var sBmuF = f("targetId", &iIs3n, nil, nil, ks, &eBmuF)
+var srcNR = f("targetArn", &inmYH, nil, nil, ks, &ercNR)
+var s96mB = f("status", &iA4FM, &mA4FM, nil, ke, &e96mB)
+var s0xpY = f("lastUpdatedAt", &ilmv1, nil, nil, kt, &e0xpY)
+var sUBkG = f("lifecycleEvents", &iaqPI, &maqPI, nil, kL, &eUBkG)
+var ssIlk = f("instanceLabel", &i7cfC, &m7cfC, nil, ke, &esIlk)
+var sckfG = s(&ickfG, &mckfG, nil, ke, &eckfG)
+var sVGWZ = f("BLUE", &pUnit, nil, nil, kT, &eVGWZ)
+var s26iq = f("GREEN", &pUnit, nil, nil, kT, &e26iq)
+var sLtKB = s(&iLtKB, &mLtKB, nil, kL, &eLtKB)
+var s95CX = f("member", &ickfG, &mckfG, nil, ke, &e95CX)
+var sdTR1 = s(&idTR1, &mdTR1, &t2, kT, &edTR1)
+var sG5vs = f("message", &iJJJN, nil, nil, ks, &eG5vs)
+var srSWP = s(&irSWP, &mrSWP, &t2, kT, &erSWP)
+var sRGbq = f("message", &iJJJN, nil, nil, ks, &eRGbq)
+var smrvz = s(&imrvz, &mmrvz, &t2, kT, &emrvz)
+var sRUKZ = f("message", &iJJJN, nil, nil, ks, &eRUKZ)
+var sN207 = s(&iN207, &mN207, &t2, kT, &eN207)
+var sAdsB = f("message", &iJJJN, nil, nil, ks, &eAdsB)
+var szCPk = s(&izCPk, &mzCPk, &t2, kT, &ezCPk)
+var s9TPb = f("message", &iJJJN, nil, nil, ks, &e9TPb)
+var sbSfR = s(&ibSfR, &mbSfR, &t2, kT, &ebSfR)
+var sgA5P = f("message", &iJJJN, nil, nil, ks, &egA5P)
+var sLvDd = s(&iLvDd, &mLvDd, &t2, kT, &eLvDd)
+var s4XlG = f("message", &iJJJN, nil, nil, ks, &e4XlG)
+var saDxL = s(&iaDxL, &maDxL, &t2, kT, &eaDxL)
+var sUgLK = f("message", &iJJJN, nil, nil, ks, &eUgLK)
+var sVjpU = s(&iVjpU, &mVjpU, &t2, kT, &eVjpU)
+var s8Wax = f("message", &iJJJN, nil, nil, ks, &e8Wax)
+var s51si = s(&i51si, &m51si, &t2, kT, &e51si)
+var sTvN3 = f("message", &iJJJN, nil, nil, ks, &eTvN3)
+var sopau = s(&iopau, &mopau, &t2, kT, &eopau)
+var svxPa = f("message", &iJJJN, nil, nil, ks, &evxPa)
+var st3JH = s(&it3JH, &mt3JH, &t2, kT, &et3JH)
+var sd7YF = f("message", &iJJJN, nil, nil, ks, &ed7YF)
+var s0aW0 = s(&i0aW0, &m0aW0, &t2, kT, &e0aW0)
+var sc21P = f("message", &iJJJN, nil, nil, ks, &ec21P)
+var sD7If = s(&iD7If, &mD7If, &t2, kT, &eD7If)
+var sknwD = f("message", &iJJJN, nil, nil, ks, &eknwD)
+var swqsi = s(&iwqsi, &mwqsi, &t2, kT, &ewqsi)
+var sE7Nr = f("message", &iJJJN, nil, nil, ks, &eE7Nr)
+var spvUt = s(&ipvUt, &mpvUt, &t2, kT, &epvUt)
+var sPUmP = f("message", &iJJJN, nil, nil, ks, &ePUmP)
+var sjT21 = s(&ijT21, &mjT21, &t2, kT, &ejT21)
+var skMQb = f("message", &iJJJN, nil, nil, ks, &ekMQb)
+var s3Crp = s(&i3Crp, &m3Crp, &t2, kT, &e3Crp)
+var sfhHN = f("message", &iJJJN, nil, nil, ks, &efhHN)
+var shEMp = s(&ihEMp, &mhEMp, &t2, kT, &ehEMp)
+var sTLKK = f("message", &iJJJN, nil, nil, ks, &eTLKK)
+var sCmaG = s(&iCmaG, &mCmaG, &t2, kT, &eCmaG)
+var sfieq = f("message", &iJJJN, nil, nil, ks, &efieq)
+var sJ5wP = s(&iJ5wP, &mJ5wP, &t2, kT, &eJ5wP)
+var sfWme = f("message", &iJJJN, nil, nil, ks, &efWme)
+var synNu = s(&iynNu, &mynNu, &t2, kT, &eynNu)
+var sclZP = f("message", &iJJJN, nil, nil, ks, &eclZP)
+var sXVDk = s(&iXVDk, &mXVDk, &t2, kT, &eXVDk)
+var s0lQx = f("message", &iJJJN, nil, nil, ks, &e0lQx)
+var skalD = s(&ikalD, &mkalD, &t2, kT, &ekalD)
+var sBNQm = f("message", &iJJJN, nil, nil, ks, &eBNQm)
+var shoFe = s(&ihoFe, &mhoFe, &t2, kT, &ehoFe)
+var sOYk6 = f("message", &iJJJN, nil, nil, ks, &eOYk6)
+var sqIrh = s(&iqIrh, &mqIrh, &t2, kT, &eqIrh)
+var s74nu = f("message", &iJJJN, nil, nil, ks, &e74nu)
+var sTxOU = s(&iTxOU, &mTxOU, &t2, kT, &eTxOU)
+var sypWh = f("message", &iJJJN, nil, nil, ks, &eypWh)
+var sDIlI = s(&iDIlI, &mDIlI, &t2, kT, &eDIlI)
+var sSiXl = f("message", &iJJJN, nil, nil, ks, &eSiXl)
+var sHciu = s(&iHciu, &mHciu, &t2, kT, &eHciu)
+var stWCw = f("message", &iJJJN, nil, nil, ks, &etWCw)
+var s9hU6 = s(&i9hU6, &m9hU6, &t2, kT, &e9hU6)
+var sN2Fc = f("message", &iJJJN, nil, nil, ks, &eN2Fc)
+var saj2R = s(&iaj2R, &maj2R, &t2, kT, &eaj2R)
+var sttyE = f("message", &iJJJN, nil, nil, ks, &ettyE)
+var sRA0R = s(&iRA0R, &mRA0R, &t2, kT, &eRA0R)
+var s8jow = f("message", &iJJJN, nil, nil, ks, &e8jow)
+var sZiss = s(&iZiss, &mZiss, &t2, kT, &eZiss)
+var sY7OC = f("message", &iJJJN, nil, nil, ks, &eY7OC)
+var s5rnL = s(&i5rnL, &m5rnL, &t2, kT, &e5rnL)
+var svefq = f("message", &iJJJN, nil, nil, ks, &evefq)
+var sFlW4 = s(&iFlW4, &mFlW4, &t2, kT, &eFlW4)
+var sfQzy = f("message", &iJJJN, nil, nil, ks, &efQzy)
+var sUvfl = s(&iUvfl, &mUvfl, &t2, kT, &eUvfl)
+var s7DXd = f("message", &iJJJN, nil, nil, ks, &e7DXd)
+var s485D = s(&i485D, &m485D, &t2, kT, &e485D)
+var sTRQh = f("message", &iJJJN, nil, nil, ks, &eTRQh)
+var s5b4x = s(&i5b4x, &m5b4x, &t2, kT, &e5b4x)
+var slbzb = f("message", &iJJJN, nil, nil, ks, &elbzb)
+var s0q3S = s(&i0q3S, &m0q3S, &t2, kT, &e0q3S)
+var ssWDn = f("message", &iJJJN, nil, nil, ks, &esWDn)
+var szGB0 = s(&izGB0, &mzGB0, &t2, kT, &ezGB0)
+var slVxe = f("message", &iJJJN, nil, nil, ks, &elVxe)
+var stDID = s(&itDID, &mtDID, &t2, kT, &etDID)
+var sy2RD = f("message", &iJJJN, nil, nil, ks, &ey2RD)
+var s8zmK = s(&i8zmK, &m8zmK, &t2, kT, &e8zmK)
+var sPS8d = f("message", &iJJJN, nil, nil, ks, &ePS8d)
+var sWi6s = s(&iWi6s, &mWi6s, &t2, kT, &eWi6s)
+var s8T6Z = f("message", &iJJJN, nil, nil, ks, &e8T6Z)
+var sbqTz = s(&ibqTz, &mbqTz, &t2, kT, &ebqTz)
+var sbwHw = f("message", &iJJJN, nil, nil, ks, &ebwHw)
+var s9fJ9 = s(&i9fJ9, &m9fJ9, &t2, kT, &e9fJ9)
+var s0NSl = f("message", &iJJJN, nil, nil, ks, &e0NSl)
+var seSpK = s(&ieSpK, &meSpK, &t2, kT, &eeSpK)
+var s7fxX = f("message", &iJJJN, nil, nil, ks, &e7fxX)
+var sEh3V = s(&iEh3V, &mEh3V, &t2, kT, &eEh3V)
+var sCv9E = f("message", &iJJJN, nil, nil, ks, &eCv9E)
+var sCNcK = s(&iCNcK, &mCNcK, &t2, kT, &eCNcK)
+var sFypV = f("message", &iJJJN, nil, nil, ks, &eFypV)
+var sqGnH = s(&iqGnH, &mqGnH, &t2, kT, &eqGnH)
+var ssGuY = f("message", &iJJJN, nil, nil, ks, &esGuY)
+var sftg9 = s(&iftg9, &mftg9, &t2, kT, &eftg9)
+var sNEyq = f("message", &iJJJN, nil, nil, ks, &eNEyq)
+var sUG85 = s(&iUG85, &mUG85, &t2, kT, &eUG85)
+var sq7zU = f("message", &iJJJN, nil, nil, ks, &eq7zU)
+var sqbbC = s(&iqbbC, &mqbbC, &t2, kT, &eqbbC)
+var sN9Mf = f("message", &iJJJN, nil, nil, ks, &eN9Mf)
+var sdxAA = s(&idxAA, &mdxAA, &t2, kT, &edxAA)
+var sILRg = f("message", &iJJJN, nil, nil, ks, &eILRg)
+var s1OCb = s(&i1OCb, &m1OCb, &t2, kT, &e1OCb)
+var sroT5 = f("message", &iJJJN, nil, nil, ks, &eroT5)
+var syq9V = s(&iyq9V, &myq9V, &t2, kT, &eyq9V)
+var sF6mw = f("message", &iJJJN, nil, nil, ks, &eF6mw)
+var s0aEv = s(&i0aEv, &m0aEv, &t2, kT, &e0aEv)
+var sbtCU = f("message", &iJJJN, nil, nil, ks, &ebtCU)
+var sasQ8 = s(&iasQ8, nil, nil, ks, &easQ8)
+var syRUw = s(&iyRUw, nil, nil, ks, &eyRUw)
+var spC9v = s(&ipC9v, &mpC9v, nil, kT, &epC9v)
+var sEWX4 = f("functionName", &ig0kb, nil, nil, ks, &eEWX4)
+var sSBXc = f("functionAlias", &iyRUw, nil, nil, ks, &eSBXc)
+var sM3Er = f("currentVersion", &io6Dg, nil, nil, ks, &eM3Er)
+var sBghE = f("targetVersion", &io6Dg, nil, nil, ks, &eBghE)
+var sGtrk = f("targetVersionWeight", &iPz7d, nil, nil, kx, &eGtrk)
+var sg0kb = s(&ig0kb, nil, nil, ks, &eg0kb)
+var sOWtP = s(&iOWtP, &mOWtP, nil, kT, &eOWtP)
+var sGe0h = f("deploymentId", &i0tVl, nil, nil, ks, &eGe0h)
+var sGaWt = f("targetId", &iIs3n, nil, nil, ks, &eGaWt)
+var sfpgH = f("targetArn", &inmYH, nil, nil, ks, &efpgH)
+var svNGA = f("status", &iA4FM, &mA4FM, nil, ke, &evNGA)
+var soguV = f("lastUpdatedAt", &ilmv1, nil, nil, kt, &eoguV)
+var sZ9zJ = f("lifecycleEvents", &iaqPI, &maqPI, nil, kL, &eZ9zJ)
+var sekQe = f("lambdaFunctionInfo", &ipC9v, &mpC9v, nil, kT, &eekQe)
+var s0BBi = s(&i0BBi, &m0BBi, nil, kT, &e0BBi)
+var sN8gf = f("deploymentId", &i0tVl, nil, nil, ks, &eN8gf)
+var sxfCM = f("status", &iPj2I, &mPj2I, nil, ke, &exfCM)
+var sDH0r = f("endTime", &inIVj, nil, nil, kt, &eDH0r)
+var seCJA = f("createTime", &inIVj, nil, nil, kt, &eeCJA)
+var svNh2 = s(&ivNh2, &mvNh2, nil, ke, &evNh2)
+var s73dc = f("SUCCESS", &pUnit, nil, nil, kT, &e73dc)
+var sx9fO = f("SCRIPT_MISSING", &pUnit, nil, nil, kT, &ex9fO)
+var s6Ral = f("SCRIPT_NOT_EXECUTABLE", &pUnit, nil, nil, kT, &e6Ral)
+var smN3e = f("SCRIPT_TIMED_OUT", &pUnit, nil, nil, kT, &emN3e)
+var sgyZn = f("SCRIPT_FAILED", &pUnit, nil, nil, kT, &egyZn)
+var snwGx = f("UNKNOWN_ERROR", &pUnit, nil, nil, kT, &enwGx)
+var sH4lH = s(&iH4lH, &mH4lH, nil, kT, &eH4lH)
+var sYOyr = f("lifecycleEventName", &iUaP5, nil, nil, ks, &eYOyr)
+var sJ2nt = f("diagnostics", &iUM9M, &mUM9M, nil, kT, &eJ2nt)
+var sZNQF = f("startTime", &inIVj, nil, nil, kt, &eZNQF)
+var smb8A = f("endTime", &inIVj, nil, nil, kt, &emb8A)
+var sCCiN = f("status", &iGQ30, &mGQ30, nil, ke, &eCCiN)
+var sn2tY = s(&in2tY, &mn2tY, &t2, kT, &en2tY)
+var s6dgO = f("message", &iJJJN, nil, nil, ks, &e6dgO)
+var sFSeF = s(&iFSeF, nil, nil, ks, &eFSeF)
+var saqPI = s(&iaqPI, &maqPI, nil, kL, &eaqPI)
+var sSIVF = f("member", &iH4lH, &mH4lH, nil, kT, &eSIVF)
+var sUaP5 = s(&iUaP5, nil, nil, ks, &eUaP5)
+var sGQ30 = s(&iGQ30, &mGQ30, nil, ke, &eGQ30)
+var sp9SI = f("PENDING", &pUnit, nil, nil, kT, &ep9SI)
+var srfCN = f("IN_PROGRESS", &pUnit, nil, nil, kT, &erfCN)
+var sUK3F = f("SUCCEEDED", &pUnit, nil, nil, kT, &eUK3F)
+var sONRj = f("FAILED", &pUnit, nil, nil, kT, &eONRj)
+var sVC0g = f("SKIPPED", &pUnit, nil, nil, kT, &eVC0g)
+var sH6mc = f("UNKNOWN", &pUnit, nil, nil, kT, &eH6mc)
+var sdDgk = s(&idDgk, &mdDgk, &t2, kT, &edDgk)
+var swgS4 = f("message", &iJJJN, nil, nil, ks, &ewgS4)
+var sUaCn = s(&iUaCn, nil, nil, ks, &eUaCn)
+var sOCv8 = s(&iOCv8, nil, nil, ks, &eOCv8)
+var s8Upj = s(&i8Upj, &m8Upj, nil, kL, &e8Upj)
+var sorBt = f("member", &iOCv8, nil, nil, ks, &eorBt)
+var sPRMy = s(&iPRMy, &mPRMy, nil, ke, &ePRMy)
+var sESeb = f("Include", &pUnit, nil, nil, kT, &eESeb)
+var sQtwm = f("Exclude", &pUnit, nil, nil, kT, &eQtwm)
+var spFR9 = f("Ignore", &pUnit, nil, nil, kT, &epFR9)
+var sDikB = s(&iDikB, &mDikB, nil, kT, &eDikB)
+var siFEt = f("elbInfoList", &iUnKX, &mUnKX, nil, kL, &eiFEt)
+var sv0AT = f("targetGroupInfoList", &itNVa, &mtNVa, nil, kL, &ev0AT)
+var stdfM = f("targetGroupPairInfoList", &iIobG, &mIobG, nil, kL, &etdfM)
+var sXf3G = s(&iXf3G, nil, nil, ks, &eXf3G)
+var sJJJN = s(&iJJJN, nil, nil, ks, &eJJJN)
+var s9Lot = s(&i9Lot, &m9Lot, nil, kT, &e9Lot)
+var sTX0v = f("type", &iJaca, &mJaca, nil, ke, &eTX0v)
+var sMlui = f("value", &ijg0y, nil, nil, ki, &eMlui)
+var sMWsX = s(&iMWsX, &mMWsX, nil, kT, &eMWsX)
+var sGxaD = f("type", &iH0bc, &mH0bc, nil, ke, &eGxaD)
+var s7v6Z = f("value", &iXOsy, nil, nil, ki, &e7v6Z)
+var sH0bc = s(&iH0bc, &mH0bc, nil, ke, &eH0bc)
+var sQ1ou = f("HOST_COUNT", &pUnit, nil, nil, kT, &eQ1ou)
+var sp4eM = f("FLEET_PERCENT", &pUnit, nil, nil, kT, &ep4eM)
+var sXOsy = s(&iXOsy, nil, nil, ki, &eXOsy)
+var sJaca = s(&iJaca, &mJaca, nil, ke, &eJaca)
+var s5AYV = f("HOST_COUNT", &pUnit, nil, nil, kT, &e5AYV)
+var s8eHu = f("FLEET_PERCENT", &pUnit, nil, nil, kT, &e8eHu)
+var sjg0y = s(&ijg0y, nil, nil, ki, &ejg0y)
+var s3owj = s(&i3owj, &m3owj, &t2, kT, &e3owj)
+var soCtG = f("message", &iJJJN, nil, nil, ks, &eoCtG)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sZMQT = s(&iZMQT, nil, nil, kz, &eZMQT)
+var sAMOL = s(&iAMOL, &mAMOL, nil, kT, &eAMOL)
+var syzQE = f("onPremisesTagSetList", &i6eNL, &m6eNL, nil, kL, &eyzQE)
+var s6eNL = s(&i6eNL, &m6eNL, nil, kL, &e6eNL)
+var sGJuC = f("member", &iEakF, &mEakF, nil, kL, &eGJuC)
+var slDun = s(&ilDun, &mlDun, &t2, kT, &elDun)
+var sod0m = f("message", &iJJJN, nil, nil, ks, &eod0m)
+var s2iR5 = s(&i2iR5, &m2iR5, nil, ke, &e2iR5)
+var sg2qX = f("Update", &pUnit, nil, nil, kT, &eg2qX)
+var sisGh = f("Ignore", &pUnit, nil, nil, kT, &eisGh)
+var sPEzu = s(&iPEzu, nil, nil, ki, &ePEzu)
+var s7fSW = s(&i7fSW, &m7fSW, nil, kT, &e7fSW)
+var sNDyG = f("content", &iuvbR, nil, nil, ks, &eNDyG)
+var sKht7 = f("sha256", &ibDKu, nil, nil, ks, &eKht7)
+var suvbR = s(&iuvbR, nil, nil, ks, &euvbR)
+var sbDKu = s(&ibDKu, nil, nil, ks, &ebDKu)
+var sbhVw = s(&ibhVw, &mbhVw, nil, ke, &ebhVw)
+var s9VuF = f("Registered", &pUnit, nil, nil, kT, &e9VuF)
+var sRM8K = f("Deregistered", &pUnit, nil, nil, kT, &eRM8K)
+var sLK58 = s(&iLK58, &mLK58, nil, kT, &eLK58)
+var s41G8 = f("autoUpdateOutdatedInstancesRootDeploymentId", &i0tVl, nil, nil, ks, &e41G8)
+var sKxEy = f("autoUpdateOutdatedInstancesDeploymentIds", &iAscq, &mAscq, nil, kL, &eKxEy)
+var snXKd = s(&inXKd, nil, nil, ks, &enXKd)
+var sHLkX = s(&iHLkX, &mHLkX, &t2, kT, &eHLkX)
+var sHA0L = f("message", &iJJJN, nil, nil, ks, &eHA0L)
+var scAsf = s(&icAsf, &mcAsf, &t2, kT, &ecAsf)
+var sesbM = f("message", &iJJJN, nil, nil, ks, &eesbM)
+var sYiqg = s(&iYiqg, &mYiqg, &t2, kT, &eYiqg)
+var s10oA = f("message", &iJJJN, nil, nil, ks, &e10oA)
+var slLQo = s(&ilLQo, &mlLQo, nil, kT, &elLQo)
+var sUUSY = f("revisionLocation", &i4ngJ, &m4ngJ, nil, kT, &eUUSY)
+var sM78n = f("genericRevisionInfo", &ioMZV, &moMZV, nil, kT, &eM78n)
+var sCO77 = s(&iCO77, &mCO77, nil, kL, &eCO77)
+var spgHv = f("member", &ilLQo, &mlLQo, nil, kT, &epgHv)
+var s4ngJ = s(&i4ngJ, &m4ngJ, nil, kT, &e4ngJ)
+var sSJVI = f("revisionType", &iHYL5, &mHYL5, nil, ke, &eSJVI)
+var sp6uA = f("s3Location", &iKK2D, &mKK2D, nil, kT, &ep6uA)
+var siMR8 = f("gitHubLocation", &icQwc, &mcQwc, nil, kT, &eiMR8)
+var sFAoy = f("string", &i7fSW, &m7fSW, nil, kT, &eFAoy)
+var sNP7L = f("appSpecContent", &ikLk4, &mkLk4, nil, kT, &eNP7L)
+var seDzT = s(&ieDzT, &meDzT, nil, kL, &eeDzT)
+var sHNfS = f("member", &i4ngJ, &m4ngJ, nil, kT, &eHNfS)
+var sHYL5 = s(&iHYL5, &mHYL5, nil, ke, &eHYL5)
+var sCMWK = f("S3", &pUnit, nil, nil, kT, &eCMWK)
+var s7gQO = f("GitHub", &pUnit, nil, nil, kT, &e7gQO)
+var su7N8 = f("String", &pUnit, nil, nil, kT, &eu7N8)
+var so0Bb = f("AppSpecContent", &pUnit, nil, nil, kT, &eo0Bb)
+var sdffd = s(&idffd, &mdffd, &t2, kT, &edffd)
+var s4YLm = f("message", &iJJJN, nil, nil, ks, &e4YLm)
+var sNK8M = s(&iNK8M, nil, nil, ks, &eNK8M)
+var sAXy3 = s(&iAXy3, &mAXy3, &t2, kT, &eAXy3)
+var s4Pi8 = f("message", &iJJJN, nil, nil, ks, &e4Pi8)
+var scNsf = s(&icNsf, &mcNsf, nil, kT, &ecNsf)
+var sh8j3 = f("rollbackDeploymentId", &i0tVl, nil, nil, ks, &eh8j3)
+var ssLHq = f("rollbackTriggeringDeploymentId", &i0tVl, nil, nil, ks, &esLHq)
+var sQQ43 = f("rollbackMessage", &iaKgY, nil, nil, ks, &eQQ43)
+var sQbiU = s(&iQbiU, nil, nil, ks, &eQbiU)
+var sy6pM = s(&iy6pM, nil, nil, ks, &ey6pM)
+var sKK2D = s(&iKK2D, &mKK2D, nil, kT, &eKK2D)
+var skNQf = f("bucket", &iQbiU, nil, nil, ks, &ekNQf)
+var sjvSC = f("key", &iy6pM, nil, nil, ks, &ejvSC)
+var sMX4W = f("bundleType", &iwUWg, &mwUWg, nil, ke, &eMX4W)
+var syYSB = f("version", &iP8iS, nil, nil, ks, &eyYSB)
+var sMSNo = f("eTag", &i5YMn, nil, nil, ks, &eMSNo)
+var sU8Sd = s(&iU8Sd, nil, nil, ks, &eU8Sd)
+var sUAS0 = s(&iUAS0, &mUAS0, nil, ke, &eUAS0)
+var sVErt = f("Ascending", &pUnit, nil, nil, kT, &eVErt)
+var szZP5 = f("Descending", &pUnit, nil, nil, kT, &ezZP5)
+var sDoEE = s(&iDoEE, &mDoEE, nil, ke, &eDoEE)
+var stIiK = f("PENDING", &pUnit, nil, nil, kT, &etIiK)
+var sENna = f("SUCCEEDED", &pUnit, nil, nil, kT, &eENna)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &iasQ8, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &i6R8s, nil, nil, ks, &eevSQ)
+var sANKQ = s(&iANKQ, &mANKQ, nil, kT, &eANKQ)
+var s4PXP = f("Key", &iasQ8, nil, nil, ks, &e4PXP)
+var svXWE = f("Value", &i6R8s, nil, nil, ks, &evXWE)
+var sr258 = f("Type", &iDsh9, &mDsh9, nil, ke, &er258)
+var sEakF = s(&iEakF, &mEakF, nil, kL, &eEakF)
+var sKu8P = f("member", &iANKQ, &mANKQ, nil, kT, &eKu8P)
+var sDsh9 = s(&iDsh9, &mDsh9, nil, ke, &eDsh9)
+var spvnw = f("KEY_ONLY", &pUnit, nil, nil, kT, &epvnw)
+var soj4Q = f("VALUE_ONLY", &pUnit, nil, nil, kT, &eoj4Q)
+var s5kVA = f("KEY_AND_VALUE", &pUnit, nil, nil, kT, &e5kVA)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &iasQ8, nil, nil, ks, &euv5f)
+var sb1kt = s(&ib1kt, &mb1kt, &t2, kT, &eb1kt)
+var shE7b = f("message", &iJJJN, nil, nil, ks, &ehE7b)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sn382 = s(&in382, &mn382, &t2, kT, &en382)
+var svnCO = f("message", &iJJJN, nil, nil, ks, &evnCO)
+var shgPi = s(&ihgPi, &mhgPi, &t2, kT, &ehgPi)
+var sFaA0 = f("message", &iJJJN, nil, nil, ks, &eFaA0)
+var snmYH = s(&inmYH, nil, nil, ks, &enmYH)
+var sotXN = s(&iotXN, &motXN, nil, ke, &eotXN)
+var svabS = f("TARGET_STATUS", &pUnit, nil, nil, kT, &evabS)
+var sz9iT = f("SERVER_INSTANCE_LABEL", &pUnit, nil, nil, kT, &ez9iT)
+var sHz9j = s(&iHz9j, &mHz9j, nil, kM, &eHz9j)
+var s9Y8H = f("key", &iotXN, &motXN, nil, ke, &e9Y8H)
+var szAYX = f("value", &iPBpc, &mPBpc, nil, kL, &ezAYX)
+var sd5de = s(&id5de, &md5de, nil, kT, &ed5de)
+var sRpgv = f("name", &i3Dyj, nil, nil, ks, &eRpgv)
+var stNVa = s(&itNVa, &mtNVa, nil, kL, &etNVa)
+var sAwoU = f("member", &id5de, &md5de, nil, kT, &eAwoU)
+var s3Dyj = s(&i3Dyj, nil, nil, ks, &e3Dyj)
+var s8zih = s(&i8zih, &m8zih, nil, kT, &e8zih)
+var s2nfU = f("targetGroups", &itNVa, &mtNVa, nil, kL, &e2nfU)
+var sVGtm = f("prodTrafficRoute", &iP4TV, &mP4TV, nil, kT, &eVGtm)
+var sHllr = f("testTrafficRoute", &iP4TV, &mP4TV, nil, kT, &eHllr)
+var sIobG = s(&iIobG, &mIobG, nil, kL, &eIobG)
+var sGLnO = f("member", &i8zih, &m8zih, nil, kT, &eGLnO)
+var sIs3n = s(&iIs3n, nil, nil, ks, &eIs3n)
+var sryld = s(&iryld, &mryld, nil, kL, &eryld)
+var sMqr6 = f("member", &iIs3n, nil, nil, ks, &eMqr6)
+var sJovC = s(&iJovC, &mJovC, nil, kT, &eJovC)
+var sz95U = f("tagFilters", &iC9Zs, &mC9Zs, nil, kL, &ez95U)
+var s8WVg = f("autoScalingGroups", &iOqWx, &mOqWx, nil, kL, &e8WVg)
+var sGC7G = f("ec2TagSet", &iLs2e, &mLs2e, nil, kT, &eGC7G)
+var s7cfC = s(&i7cfC, &m7cfC, nil, ke, &e7cfC)
+var stf2x = f("BLUE", &pUnit, nil, nil, kT, &etf2x)
+var sI4mn = f("GREEN", &pUnit, nil, nil, kT, &eI4mn)
+var sA4FM = s(&iA4FM, &mA4FM, nil, ke, &eA4FM)
+var sFoyi = f("PENDING", &pUnit, nil, nil, kT, &eFoyi)
+var sV0Xf = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eV0Xf)
+var s2QJO = f("SUCCEEDED", &pUnit, nil, nil, kT, &e2QJO)
+var sfCwo = f("FAILED", &pUnit, nil, nil, kT, &efCwo)
+var ss7It = f("SKIPPED", &pUnit, nil, nil, kT, &es7It)
+var swuuB = f("UNKNOWN", &pUnit, nil, nil, kT, &ewuuB)
+var sHmp8 = f("READY", &pUnit, nil, nil, kT, &eHmp8)
+var sOkKV = s(&iOkKV, &mOkKV, &t2, kT, &eOkKV)
+var sJb8b = f("message", &iJJJN, nil, nil, ks, &eJb8b)
+var slmv1 = s(&ilmv1, nil, nil, kt, &elmv1)
+var s6XQj = s(&i6XQj, &m6XQj, nil, kT, &e6XQj)
+var siuES = f("canaryPercentage", &iPEzu, nil, nil, ki, &eiuES)
+var syzK7 = f("canaryInterval", &i7XkO, nil, nil, ki, &eyzK7)
+var sO9wc = s(&iO9wc, &mO9wc, nil, kT, &eO9wc)
+var sx7ip = f("linearPercentage", &iPEzu, nil, nil, ki, &ex7ip)
+var s1bZQ = f("linearInterval", &i7XkO, nil, nil, ki, &e1bZQ)
+var soAhg = s(&ioAhg, &moAhg, nil, kT, &eoAhg)
+var spqZX = f("start", &inIVj, nil, nil, kt, &epqZX)
+var sthJy = f("end", &inIVj, nil, nil, kt, &ethJy)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sP4TV = s(&iP4TV, &mP4TV, nil, kT, &eP4TV)
+var suVQz = f("listenerArns", &i8Upj, &m8Upj, nil, kL, &euVQz)
+var svfD2 = s(&ivfD2, &mvfD2, nil, kT, &evfD2)
+var sZUgV = f("type", &iN3v9, &mN3v9, nil, ke, &eZUgV)
+var sIBlp = f("timeBasedCanary", &i6XQj, &m6XQj, nil, kT, &eIBlp)
+var s2RiA = f("timeBasedLinear", &iO9wc, &mO9wc, nil, kT, &e2RiA)
+var sN3v9 = s(&iN3v9, &mN3v9, nil, ke, &eN3v9)
+var sMRcU = f("TimeBasedCanary", &pUnit, nil, nil, kT, &eMRcU)
+var s13wx = f("TimeBasedLinear", &pUnit, nil, nil, kT, &e13wx)
+var sl7yR = f("AllAtOnce", &pUnit, nil, nil, kT, &el7yR)
+var sPz7d = s(&iPz7d, nil, nil, kx, &ePz7d)
+var sAube = s(&iAube, &mAube, nil, kT, &eAube)
+var sQvF8 = f("triggerName", &ii05h, nil, nil, ks, &eQvF8)
+var set3x = f("triggerTargetArn", &iqzmC, nil, nil, ks, &eet3x)
+var sksU1 = f("triggerEvents", &iwJTg, &mwJTg, nil, kL, &eksU1)
+var sBqFH = s(&iBqFH, &mBqFH, nil, kL, &eBqFH)
+var sJfHN = f("member", &iAube, &mAube, nil, kT, &eJfHN)
+var scDxA = s(&icDxA, &mcDxA, nil, ke, &ecDxA)
+var shDnI = f("DEPLOYMENT_START", &pUnit, nil, nil, kT, &ehDnI)
+var seUOI = f("DEPLOYMENT_SUCCESS", &pUnit, nil, nil, kT, &eeUOI)
+var sVtBB = f("DEPLOYMENT_FAILURE", &pUnit, nil, nil, kT, &eVtBB)
+var sGlx7 = f("DEPLOYMENT_STOP", &pUnit, nil, nil, kT, &eGlx7)
+var s9OKC = f("DEPLOYMENT_ROLLBACK", &pUnit, nil, nil, kT, &e9OKC)
+var sLHhg = f("DEPLOYMENT_READY", &pUnit, nil, nil, kT, &eLHhg)
+var sBoUB = f("INSTANCE_START", &pUnit, nil, nil, kT, &eBoUB)
+var sKDx8 = f("INSTANCE_SUCCESS", &pUnit, nil, nil, kT, &eKDx8)
+var s5YNt = f("INSTANCE_FAILURE", &pUnit, nil, nil, kT, &e5YNt)
+var sHytI = f("INSTANCE_READY", &pUnit, nil, nil, kT, &eHytI)
+var swJTg = s(&iwJTg, &mwJTg, nil, kL, &ewJTg)
+var sYJnM = f("member", &icDxA, &mcDxA, nil, ke, &eYJnM)
+var si05h = s(&ii05h, nil, nil, ks, &ei05h)
+var sqzmC = s(&iqzmC, nil, nil, ks, &eqzmC)
+var sdQNh = s(&idQNh, &mdQNh, &t2, kT, &edQNh)
+var slOUX = f("message", &iJJJN, nil, nil, ks, &elOUX)
+var sc2Bw = s(&ic2Bw, &mc2Bw, &t2, kT, &ec2Bw)
+var suXcE = f("message", &iJJJN, nil, nil, ks, &euXcE)
+var s6R8s = s(&i6R8s, nil, nil, ks, &e6R8s)
+var so6Dg = s(&io6Dg, nil, nil, ks, &eo6Dg)
+var sP8iS = s(&iP8iS, nil, nil, ks, &eP8iS)
+var s7XkO = s(&i7XkO, nil, nil, ki, &e7XkO)
+var sRn1W = s(&iRn1W, nil, nil, kl, &eRn1W)
+var sIrYx = s(&iIrYx, &mIrYx, nil, kT, &eIrYx)
+var saeim = f("firstZoneMonitorDurationInSeconds", &iRn1W, nil, nil, kl, &eaeim)
+var sCchi = f("monitorDurationInSeconds", &iRn1W, nil, nil, kl, &eCchi)
+var spCx3 = f("minimumHealthyHostsPerZone", &iMWsX, &mMWsX, nil, kT, &epCx3)
+var sEN9k = s(&iEN9k, &mEN9k, nil, kT, &eEN9k)
+var siS74 = f("tags", &ivT8A, &mvT8A, nil, kL, &eiS74)
+var sLE2r = f("instanceNames", &ipO7w, &mpO7w, nil, kL, &eLE2r)
+var sDs08 = s(&iDs08, &mDs08, nil, kT, &eDs08)
+var sZVE6 = f("applicationName", &ivCPf, nil, nil, ks, &eZVE6)
+var sVTum = f("revisions", &ieDzT, &meDzT, nil, kL, &eVTum)
+var sd8S2 = s(&id8S2, &md8S2, nil, kT, &ed8S2)
+var sSO6K = f("applicationName", &ivCPf, nil, nil, ks, &eSO6K)
+var scwSA = f("errorMessage", &iuPT3, nil, nil, ks, &ecwSA)
+var sfE1U = f("revisions", &iCO77, &mCO77, nil, kL, &efE1U)
+var sR8v9 = s(&iR8v9, &mR8v9, nil, kT, &eR8v9)
+var sHulZ = f("applicationNames", &ieVED, &meVED, nil, kL, &eHulZ)
+var sDH3C = s(&iDH3C, &mDH3C, nil, kT, &eDH3C)
+var sAsTa = f("applicationsInfo", &iHFvd, &mHFvd, nil, kL, &eAsTa)
+var se1Jr = s(&ie1Jr, &me1Jr, nil, kT, &ee1Jr)
+var sYHNA = f("applicationName", &ivCPf, nil, nil, ks, &eYHNA)
+var sbBJD = f("deploymentGroupNames", &i6pEo, &m6pEo, nil, kL, &ebBJD)
+var sMOBb = s(&iMOBb, &mMOBb, nil, kT, &eMOBb)
+var sh557 = f("deploymentGroupsInfo", &ioUwC, &moUwC, nil, kL, &eh557)
+var s0DDE = f("errorMessage", &iuPT3, nil, nil, ks, &e0DDE)
+var smIPi = s(&imIPi, &mmIPi, nil, kT, &emIPi)
+var syVBd = f("deploymentId", &i0tVl, nil, nil, ks, &eyVBd)
+var sCVBJ = f("instanceIds", &i15IF, &m15IF, nil, kL, &eCVBJ)
+var sgFVk = s(&igFVk, &mgFVk, nil, kT, &egFVk)
+var sQuOn = f("instancesSummary", &iBEqL, &mBEqL, nil, kL, &eQuOn)
+var shN3x = f("errorMessage", &iuPT3, nil, nil, ks, &ehN3x)
+var szDXN = s(&izDXN, &mzDXN, nil, kT, &ezDXN)
+var s1wN4 = f("deploymentIds", &iAscq, &mAscq, nil, kL, &e1wN4)
+var sjuuy = s(&ijuuy, &mjuuy, nil, kT, &ejuuy)
+var s6BNK = f("deploymentsInfo", &ix9Vf, &mx9Vf, nil, kL, &e6BNK)
+var sBX3v = s(&iBX3v, &mBX3v, nil, kT, &eBX3v)
+var sGlql = f("deploymentId", &i0tVl, nil, nil, ks, &eGlql)
+var sUoQ0 = f("targetIds", &iryld, &mryld, nil, kL, &eUoQ0)
+var sjpSU = s(&ijpSU, &mjpSU, nil, kT, &ejpSU)
+var sWgAz = f("deploymentTargets", &idGMu, &mdGMu, nil, kL, &eWgAz)
+var sIdv0 = s(&iIdv0, &mIdv0, nil, kT, &eIdv0)
+var sGU6g = f("instanceNames", &ipO7w, &mpO7w, nil, kL, &eGU6g)
+var sbI0C = s(&ibI0C, &mbI0C, nil, kT, &ebI0C)
+var sH8V0 = f("instanceInfos", &iAMQX, &mAMQX, nil, kL, &eH8V0)
+var s17WQ = s(&i17WQ, &m17WQ, nil, kT, &e17WQ)
+var siVYO = f("deploymentId", &i0tVl, nil, nil, ks, &eiVYO)
+var sESub = f("deploymentWaitType", &idN1L, &mdN1L, nil, ke, &eESub)
+var sInCT = s(&iInCT, &mInCT, nil, kT, &eInCT)
+var sBfWt = f("applicationName", &ivCPf, nil, nil, ks, &eBfWt)
+var s1xPh = f("computePlatform", &irw3s, &mrw3s, nil, ke, &e1xPh)
+var sNZ1s = f("tags", &ivT8A, &mvT8A, nil, kL, &eNZ1s)
+var sa9kL = s(&ia9kL, &ma9kL, nil, kT, &ea9kL)
+var sp21Z = f("applicationId", &iDU8A, nil, nil, ks, &ep21Z)
+var s9hNi = s(&i9hNi, &m9hNi, nil, kT, &e9hNi)
+var s5EIs = f("deploymentConfigName", &i690N, nil, nil, ks, &e5EIs)
+var slhiv = f("minimumHealthyHosts", &i9Lot, &m9Lot, nil, kT, &elhiv)
+var sIccd = f("trafficRoutingConfig", &ivfD2, &mvfD2, nil, kT, &eIccd)
+var snTWj = f("computePlatform", &irw3s, &mrw3s, nil, ke, &enTWj)
+var sQv9B = f("zonalConfig", &iIrYx, &mIrYx, nil, kT, &eQv9B)
+var szPzs = s(&izPzs, &mzPzs, nil, kT, &ezPzs)
+var sc7L2 = f("deploymentConfigId", &ivSwM, nil, nil, ks, &ec7L2)
+var sY8QD = s(&iY8QD, &mY8QD, nil, kT, &eY8QD)
+var sUkLa = f("applicationName", &ivCPf, nil, nil, ks, &eUkLa)
+var sqQBj = f("deploymentGroupName", &iUleE, nil, nil, ks, &eqQBj)
+var sNwKc = f("deploymentConfigName", &i690N, nil, nil, ks, &eNwKc)
+var sFbjl = f("ec2TagFilters", &iC9Zs, &mC9Zs, nil, kL, &eFbjl)
+var sXszd = f("onPremisesInstanceTagFilters", &iEakF, &mEakF, nil, kL, &eXszd)
+var swQkT = f("autoScalingGroups", &iOqWx, &mOqWx, nil, kL, &ewQkT)
+var sAQkO = f("serviceRoleArn", &iNK8M, nil, nil, ks, &eAQkO)
+var sgIEj = f("triggerConfigurations", &iBqFH, &mBqFH, nil, kL, &egIEj)
+var sZrYF = f("alarmConfiguration", &iJ33y, &mJ33y, nil, kT, &eZrYF)
+var sRX8C = f("autoRollbackConfiguration", &ikw7H, &mkw7H, nil, kT, &eRX8C)
+var sNmPH = f("outdatedInstancesStrategy", &i2iR5, &m2iR5, nil, ke, &eNmPH)
+var s1jEe = f("deploymentStyle", &iHYlU, &mHYlU, nil, kT, &e1jEe)
+var sOt7G = f("blueGreenDeploymentConfiguration", &iXEx1, &mXEx1, nil, kT, &eOt7G)
+var sBH2A = f("loadBalancerInfo", &iDikB, &mDikB, nil, kT, &eBH2A)
+var sJZff = f("ec2TagSet", &iLs2e, &mLs2e, nil, kT, &eJZff)
+var s77Hp = f("ecsServices", &ijAu2, &mjAu2, nil, kL, &e77Hp)
+var sWKdu = f("onPremisesTagSet", &iAMOL, &mAMOL, nil, kT, &eWKdu)
+var sWU1J = f("tags", &ivT8A, &mvT8A, nil, kL, &eWU1J)
+var sJguV = f("ec2DeploymentOptions", &iqjT6, &mqjT6, nil, kT, &eJguV)
+var szYK4 = f("deploymentQueue", &ivswu, &mvswu, nil, kT, &ezYK4)
+var shLoN = f("terminationHookEnabled", &iZMQT, nil, nil, kz, &ehLoN)
+var sIhpK = s(&iIhpK, &mIhpK, nil, kT, &eIhpK)
+var sLbal = f("deploymentGroupId", &i29x9, nil, nil, ks, &eLbal)
+var sRJcQ = s(&iRJcQ, &mRJcQ, nil, kT, &eRJcQ)
+var sXWTO = f("applicationName", &ivCPf, nil, nil, ks, &eXWTO)
+var stsZF = f("deploymentGroupName", &iUleE, nil, nil, ks, &etsZF)
+var sNOhR = f("revision", &i4ngJ, &m4ngJ, nil, kT, &eNOhR)
+var sjBtL = f("deploymentConfigName", &i690N, nil, nil, ks, &ejBtL)
+var spPzJ = f("description", &iaKgY, nil, nil, ks, &epPzJ)
+var sOxmg = f("ignoreApplicationStopFailures", &iQ92R, nil, nil, kz, &eOxmg)
+var smYap = f("targetInstances", &iJovC, &mJovC, nil, kT, &emYap)
+var sYcNb = f("autoRollbackConfiguration", &ikw7H, &mkw7H, nil, kT, &eYcNb)
+var sx7uB = f("updateOutdatedInstancesOnly", &iQ92R, nil, nil, kz, &ex7uB)
+var sdnfT = f("fileExistsBehavior", &iVOXe, &mVOXe, nil, ke, &ednfT)
+var sX53q = f("deploymentMode", &ibwHp, &mbwHp, nil, ke, &eX53q)
+var s8jjJ = f("overrideAlarmConfiguration", &iJ33y, &mJ33y, nil, kT, &e8jjJ)
+var sebFs = f("ec2DeploymentOptions", &iqjT6, &mqjT6, nil, kT, &eebFs)
+var s6D96 = f("priority", &i3Ulx, &m3Ulx, nil, ke, &e6D96)
+var sWtjP = s(&iWtjP, &mWtjP, nil, kT, &eWtjP)
+var sj6KQ = f("deploymentId", &i0tVl, nil, nil, ks, &ej6KQ)
+var syeFg = s(&iyeFg, &myeFg, nil, kT, &eyeFg)
+var sEa6T = f("applicationName", &ivCPf, nil, nil, ks, &eEa6T)
+var sMRus = s(&iMRus, &mMRus, nil, kT, &eMRus)
+var sCjFz = f("deploymentConfigName", &i690N, nil, nil, ks, &eCjFz)
+var sgiQw = s(&igiQw, &mgiQw, nil, kT, &egiQw)
+var sD4Vc = f("applicationName", &ivCPf, nil, nil, ks, &eD4Vc)
+var swDs8 = f("deploymentGroupName", &iUleE, nil, nil, ks, &ewDs8)
+var sTFcv = s(&iTFcv, &mTFcv, nil, kT, &eTFcv)
+var sxUL4 = f("hooksNotCleanedUp", &iMjHR, &mMjHR, nil, kL, &exUL4)
+var sMMyn = s(&iMMyn, &mMMyn, nil, kT, &eMMyn)
+var svYkE = f("tokenName", &iMa6a, nil, nil, ks, &evYkE)
+var s01sv = s(&i01sv, &m01sv, nil, kT, &e01sv)
+var soz1f = f("tokenName", &iMa6a, nil, nil, ks, &eoz1f)
+var sLusw = s(&iLusw, &mLusw, nil, kT, &eLusw)
+var smfJA = f("externalId", &iAbOw, nil, nil, ks, &emfJA)
+var shpPZ = s(&ihpPZ, nil, nil, kT, &ehpPZ)
+var sFvZN = s(&iFvZN, &mFvZN, nil, kT, &eFvZN)
+var swDyk = f("instanceName", &ii5dn, nil, nil, ks, &ewDyk)
+var sC1yU = s(&iC1yU, &mC1yU, nil, kT, &eC1yU)
+var sfKyo = f("applicationName", &ivCPf, nil, nil, ks, &efKyo)
+var sWKuD = s(&iWKuD, &mWKuD, nil, kT, &eWKuD)
+var sXrsr = f("application", &i9dTb, &m9dTb, nil, kT, &eXrsr)
+var sJR69 = s(&iJR69, &mJR69, nil, kT, &eJR69)
+var sUWcT = f("applicationName", &ivCPf, nil, nil, ks, &eUWcT)
+var sD1tY = f("revision", &i4ngJ, &m4ngJ, nil, kT, &eD1tY)
+var s5wDZ = s(&i5wDZ, &m5wDZ, nil, kT, &e5wDZ)
+var szaSy = f("applicationName", &ivCPf, nil, nil, ks, &ezaSy)
+var sFXsH = f("revision", &i4ngJ, &m4ngJ, nil, kT, &eFXsH)
+var s8Gml = f("revisionInfo", &ioMZV, &moMZV, nil, kT, &e8Gml)
+var s2Koh = s(&i2Koh, &m2Koh, nil, kT, &e2Koh)
+var ssvPt = f("deploymentConfigName", &i690N, nil, nil, ks, &esvPt)
+var s6EeC = s(&i6EeC, &m6EeC, nil, kT, &e6EeC)
+var sJm4N = f("deploymentConfigInfo", &iRQ7a, &mRQ7a, nil, kT, &eJm4N)
+var sakMU = s(&iakMU, &makMU, nil, kT, &eakMU)
+var sfEtE = f("applicationName", &ivCPf, nil, nil, ks, &efEtE)
+var s7n1W = f("deploymentGroupName", &iUleE, nil, nil, ks, &e7n1W)
+var syxtt = s(&iyxtt, &myxtt, nil, kT, &eyxtt)
+var s9sVl = f("deploymentGroupInfo", &iNagc, &mNagc, nil, kT, &e9sVl)
+var sj3dT = s(&ij3dT, &mj3dT, nil, kT, &ej3dT)
+var sZoTL = f("deploymentId", &i0tVl, nil, nil, ks, &eZoTL)
+var siaQV = s(&iiaQV, &miaQV, nil, kT, &eiaQV)
+var sMpV4 = f("deploymentId", &i0tVl, nil, nil, ks, &eMpV4)
+var seFMm = f("instanceId", &iIBhK, nil, nil, ks, &eeFMm)
+var sTs3a = s(&iTs3a, &mTs3a, nil, kT, &eTs3a)
+var sCh2t = f("instanceSummary", &ig5IS, &mg5IS, nil, kT, &eCh2t)
+var srGqI = s(&irGqI, &mrGqI, nil, kT, &erGqI)
+var skImT = f("deploymentInfo", &iUtlW, &mUtlW, nil, kT, &ekImT)
+var sz393 = s(&iz393, &mz393, nil, kT, &ez393)
+var sI29D = f("deploymentId", &i0tVl, nil, nil, ks, &eI29D)
+var sUL6j = f("targetId", &iIs3n, nil, nil, ks, &eUL6j)
+var sdCKv = s(&idCKv, &mdCKv, nil, kT, &edCKv)
+var sd6zp = f("deploymentTarget", &iNtpU, &mNtpU, nil, kT, &ed6zp)
+var szzFW = s(&izzFW, &mzzFW, nil, kT, &ezzFW)
+var suOvb = f("instanceName", &ii5dn, nil, nil, ks, &euOvb)
+var sieq1 = s(&iieq1, &mieq1, nil, kT, &eieq1)
+var sNCXL = f("instanceInfo", &iSXiL, &mSXiL, nil, kT, &eNCXL)
+var sXc7a = s(&iXc7a, &mXc7a, nil, kT, &eXc7a)
+var sNDW5 = f("applicationName", &ivCPf, nil, nil, ks, &eNDW5)
+var ssGwI = f("sortBy", &ixjla, &mxjla, nil, ke, &esGwI)
+var swfQs = f("sortOrder", &iUAS0, &mUAS0, nil, ke, &ewfQs)
+var sEHnZ = f("s3Bucket", &iQbiU, nil, nil, ks, &eEHnZ)
+var sqG3x = f("s3KeyPrefix", &iy6pM, nil, nil, ks, &eqG3x)
+var sePKl = f("deployed", &iPRMy, &mPRMy, nil, ke, &eePKl)
+var s6Lqb = f("nextToken", &iEW8R, nil, nil, ks, &e6Lqb)
+var sAq1V = s(&iAq1V, &mAq1V, nil, kT, &eAq1V)
+var snu9J = f("revisions", &ieDzT, &meDzT, nil, kL, &enu9J)
+var syiYT = f("nextToken", &iEW8R, nil, nil, ks, &eyiYT)
+var smHq4 = s(&imHq4, &mmHq4, nil, kT, &emHq4)
+var spuPs = f("nextToken", &iEW8R, nil, nil, ks, &epuPs)
+var sP2GZ = s(&iP2GZ, &mP2GZ, nil, kT, &eP2GZ)
+var skNLs = f("applications", &ieVED, &meVED, nil, kL, &ekNLs)
+var suX1J = f("nextToken", &iEW8R, nil, nil, ks, &euX1J)
+var sSSVA = s(&iSSVA, &mSSVA, nil, kT, &eSSVA)
+var s3yUh = f("nextToken", &iEW8R, nil, nil, ks, &e3yUh)
+var scmw9 = s(&icmw9, &mcmw9, nil, kT, &ecmw9)
+var sPjrg = f("deploymentConfigsList", &izxSt, &mzxSt, nil, kL, &ePjrg)
+var sNrFl = f("nextToken", &iEW8R, nil, nil, ks, &eNrFl)
+var s7J9V = s(&i7J9V, &m7J9V, nil, kT, &e7J9V)
+var sRliI = f("applicationName", &ivCPf, nil, nil, ks, &eRliI)
+var sb1dJ = f("nextToken", &iEW8R, nil, nil, ks, &eb1dJ)
+var sK4h9 = s(&iK4h9, &mK4h9, nil, kT, &eK4h9)
+var sL7uD = f("applicationName", &ivCPf, nil, nil, ks, &eL7uD)
+var sPJXY = f("deploymentGroups", &i6pEo, &m6pEo, nil, kL, &ePJXY)
+var sEpVI = f("nextToken", &iEW8R, nil, nil, ks, &eEpVI)
+var sOoHk = s(&iOoHk, &mOoHk, nil, kT, &eOoHk)
+var s9Y78 = f("deploymentId", &i0tVl, nil, nil, ks, &e9Y78)
+var sLDj0 = f("nextToken", &iEW8R, nil, nil, ks, &eLDj0)
+var sfiF4 = f("instanceStatusFilter", &ijLUN, &mjLUN, nil, kL, &efiF4)
+var sdRi2 = f("instanceTypeFilter", &iLtKB, &mLtKB, nil, kL, &edRi2)
+var s0h89 = s(&i0h89, &m0h89, nil, kT, &e0h89)
+var sWHC9 = f("instancesList", &i15IF, &m15IF, nil, kL, &eWHC9)
+var skatH = f("nextToken", &iEW8R, nil, nil, ks, &ekatH)
+var s93YD = s(&i93YD, &m93YD, nil, kT, &e93YD)
+var scu2U = f("applicationName", &ivCPf, nil, nil, ks, &ecu2U)
+var sS2Zy = f("deploymentGroupName", &iUleE, nil, nil, ks, &eS2Zy)
+var sVMKS = f("externalId", &iAbOw, nil, nil, ks, &eVMKS)
+var sWiYK = f("includeOnlyStatuses", &ihtkv, &mhtkv, nil, kL, &eWiYK)
+var sjnXt = f("createTimeRange", &ioAhg, &moAhg, nil, kT, &ejnXt)
+var sKwpZ = f("nextToken", &iEW8R, nil, nil, ks, &eKwpZ)
+var sWBAd = s(&iWBAd, &mWBAd, nil, kT, &eWBAd)
+var sXv4G = f("deployments", &iAscq, &mAscq, nil, kL, &eXv4G)
+var snhy9 = f("nextToken", &iEW8R, nil, nil, ks, &enhy9)
+var sFEDQ = s(&iFEDQ, &mFEDQ, nil, kT, &eFEDQ)
+var stPO7 = f("deploymentId", &i0tVl, nil, nil, ks, &etPO7)
+var sF12a = f("nextToken", &iEW8R, nil, nil, ks, &eF12a)
+var sygls = f("targetFilters", &iHz9j, &mHz9j, nil, kM, &eygls)
+var s77pP = s(&i77pP, &m77pP, nil, kT, &e77pP)
+var spyX9 = f("targetIds", &iryld, &mryld, nil, kL, &epyX9)
+var sqIkO = f("nextToken", &iEW8R, nil, nil, ks, &eqIkO)
+var stRHb = s(&itRHb, &mtRHb, nil, kT, &etRHb)
+var smi0T = f("nextToken", &iEW8R, nil, nil, ks, &emi0T)
+var s96j0 = s(&i96j0, &m96j0, nil, kT, &e96j0)
+var snzuC = f("tokenNameList", &ibfHr, &mbfHr, nil, kL, &enzuC)
+var sxpjR = f("nextToken", &iEW8R, nil, nil, ks, &expjR)
+var ssK7U = s(&isK7U, &msK7U, nil, kT, &esK7U)
+var sJyVP = f("registrationStatus", &ibhVw, &mbhVw, nil, ke, &eJyVP)
+var szYkS = f("tagFilters", &iEakF, &mEakF, nil, kL, &ezYkS)
+var sxNNk = f("nextToken", &iEW8R, nil, nil, ks, &exNNk)
+var srOKr = s(&irOKr, &mrOKr, nil, kT, &erOKr)
+var se22L = f("instanceNames", &ipO7w, &mpO7w, nil, kL, &ee22L)
+var sSMfn = f("nextToken", &iEW8R, nil, nil, ks, &eSMfn)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var se0xn = f("ResourceArn", &ic9eP, nil, nil, ks, &ee0xn)
+var sHXFg = f("NextToken", &iEW8R, nil, nil, ks, &eHXFg)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var si1yv = f("Tags", &ivT8A, &mvT8A, nil, kL, &ei1yv)
+var sbkjO = f("NextToken", &iEW8R, nil, nil, ks, &ebkjO)
+var suxoV = s(&iuxoV, &muxoV, nil, kT, &euxoV)
+var srwZd = f("deploymentId", &i0tVl, nil, nil, ks, &erwZd)
+var sTWVL = f("lifecycleEventHookExecutionId", &iFSeF, nil, nil, ks, &eTWVL)
+var sMvTX = f("status", &iGQ30, &mGQ30, nil, ke, &eMvTX)
+var sbbNP = s(&ibbNP, &mbbNP, nil, kT, &ebbNP)
+var sLcoY = f("lifecycleEventHookExecutionId", &iFSeF, nil, nil, ks, &eLcoY)
+var sG3S7 = s(&iG3S7, &mG3S7, nil, kT, &eG3S7)
+var spk57 = f("applicationName", &ivCPf, nil, nil, ks, &epk57)
+var sIrQI = f("description", &iaKgY, nil, nil, ks, &eIrQI)
+var s9Qab = f("revision", &i4ngJ, &m4ngJ, nil, kT, &e9Qab)
+var spA0N = s(&ipA0N, &mpA0N, nil, kT, &epA0N)
+var sbbcX = f("instanceName", &ii5dn, nil, nil, ks, &ebbcX)
+var s5DaB = f("iamSessionArn", &iF6vw, nil, nil, ks, &e5DaB)
+var sWTdl = f("iamUserArn", &iCkvz, nil, nil, ks, &eWTdl)
+var s4sHO = s(&i4sHO, &m4sHO, nil, kT, &e4sHO)
+var sD94z = f("tags", &ivT8A, &mvT8A, nil, kL, &eD94z)
+var smRhf = f("instanceNames", &ipO7w, &mpO7w, nil, kL, &emRhf)
+var sHyvu = s(&iHyvu, &mHyvu, nil, kT, &eHyvu)
+var spmN3 = f("deploymentId", &i0tVl, nil, nil, ks, &epmN3)
+var sHQNP = s(&iHQNP, &mHQNP, nil, kT, &eHQNP)
+var swVs5 = f("deploymentId", &i0tVl, nil, nil, ks, &ewVs5)
+var skyiG = f("autoRollbackEnabled", &iZMQT, nil, nil, kz, &ekyiG)
+var sCp7p = s(&iCp7p, &mCp7p, nil, kT, &eCp7p)
+var sDFBZ = f("status", &iDoEE, &mDoEE, nil, ke, &eDFBZ)
+var soldi = f("statusMessage", &iJJJN, nil, nil, ks, &eoldi)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var s1qS3 = f("ResourceArn", &ic9eP, nil, nil, ks, &e1qS3)
+var sKSNS = f("Tags", &ivT8A, &mvT8A, nil, kL, &eKSNS)
+var sSplO = s(&iSplO, nil, nil, kT, &eSplO)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var ssuQ9 = f("ResourceArn", &ic9eP, nil, nil, ks, &esuQ9)
+var s6zNB = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &e6zNB)
+var sXYR6 = s(&iXYR6, nil, nil, kT, &eXYR6)
+var s8HhM = s(&i8HhM, &m8HhM, nil, kT, &e8HhM)
+var sfuGb = f("applicationName", &ivCPf, nil, nil, ks, &efuGb)
+var sCCrs = f("newApplicationName", &ivCPf, nil, nil, ks, &eCCrs)
+var sX4Dn = s(&iX4Dn, &mX4Dn, nil, kT, &eX4Dn)
+var sEQxM = f("applicationName", &ivCPf, nil, nil, ks, &eEQxM)
+var sgUnP = f("currentDeploymentGroupName", &iUleE, nil, nil, ks, &egUnP)
+var srqso = f("newDeploymentGroupName", &iUleE, nil, nil, ks, &erqso)
+var s8E7K = f("deploymentConfigName", &i690N, nil, nil, ks, &e8E7K)
+var ssjYL = f("ec2TagFilters", &iC9Zs, &mC9Zs, nil, kL, &esjYL)
+var sVdA6 = f("onPremisesInstanceTagFilters", &iEakF, &mEakF, nil, kL, &eVdA6)
+var sb64u = f("autoScalingGroups", &iOqWx, &mOqWx, nil, kL, &eb64u)
+var sAQGU = f("serviceRoleArn", &iNK8M, nil, nil, ks, &eAQGU)
+var s8Q13 = f("triggerConfigurations", &iBqFH, &mBqFH, nil, kL, &e8Q13)
+var sYRyp = f("alarmConfiguration", &iJ33y, &mJ33y, nil, kT, &eYRyp)
+var s6VzO = f("autoRollbackConfiguration", &ikw7H, &mkw7H, nil, kT, &e6VzO)
+var sjj52 = f("outdatedInstancesStrategy", &i2iR5, &m2iR5, nil, ke, &ejj52)
+var sIiOn = f("deploymentStyle", &iHYlU, &mHYlU, nil, kT, &eIiOn)
+var snuQn = f("blueGreenDeploymentConfiguration", &iXEx1, &mXEx1, nil, kT, &enuQn)
+var s2nqV = f("loadBalancerInfo", &iDikB, &mDikB, nil, kT, &e2nqV)
+var sW5wI = f("ec2TagSet", &iLs2e, &mLs2e, nil, kT, &eW5wI)
+var sSShx = f("ecsServices", &ijAu2, &mjAu2, nil, kL, &eSShx)
+var sJQGf = f("onPremisesTagSet", &iAMOL, &mAMOL, nil, kT, &eJQGf)
+var sjJBA = f("ec2DeploymentOptions", &iqjT6, &mqjT6, nil, kT, &ejJBA)
+var s8plc = f("deploymentQueue", &ivswu, &mvswu, nil, kT, &e8plc)
+var sspbr = f("terminationHookEnabled", &iZMQT, nil, nil, kz, &espbr)
+var s6arY = s(&i6arY, &m6arY, nil, kT, &e6arY)
+var sOtbR = f("hooksNotCleanedUp", &iMjHR, &mMjHR, nil, kL, &eOtbR)
+
+var AddTagsToOnPremisesInstances = &sh0mY
+
+var BatchGetApplicationRevisions = &sKQR7
+
+var BatchGetApplications = &sMap9
+
+var BatchGetDeploymentGroups = &sgp6c
+
+var BatchGetDeploymentInstances = &saAuj
+
+var BatchGetDeployments = &skgXm
+
+var BatchGetDeploymentTargets = &sI2Jd
+
+var BatchGetOnPremisesInstances = &sQlrp
+
+var ContinueDeployment = &s1FoZ
+
+var CreateApplication = &s3gdN
+
+var CreateDeployment = &sDay4
+
+var CreateDeploymentConfig = &sUU7E
+
+var CreateDeploymentGroup = &sfzcq
+
+var DeleteApplication = &sE6nC
+
+var DeleteDeploymentConfig = &sTkz7
+
+var DeleteDeploymentGroup = &sCu6u
+
+var DeleteGitHubAccountToken = &sXyfA
+
+var DeleteResourcesByExternalId = &srPaK
+
+var DeregisterOnPremisesInstance = &ssC5r
+
+var GetApplication = &s6YBE
+
+var GetApplicationRevision = &s3XFy
+
+var GetDeployment = &sE2Gq
+
+var GetDeploymentConfig = &sHeRH
+
+var GetDeploymentGroup = &sjEyR
+
+var GetDeploymentInstance = &sW59L
+
+var GetDeploymentTarget = &sDmfm
+
+var GetOnPremisesInstance = &sFtf8
+
+var ListApplicationRevisions = &soLgh
+
+var ListApplications = &svyQH
+
+var ListDeploymentConfigs = &sQLSK
+
+var ListDeploymentGroups = &snGLE
+
+var ListDeploymentInstances = &sKuiD
+
+var ListDeployments = &sFl4J
+
+var ListDeploymentTargets = &sVoqC
+
+var ListGitHubAccountTokenNames = &s7aJg
+
+var ListOnPremisesInstances = &sjLlr
+
+var ListTagsForResource = &sM9Sf
+
+var PutLifecycleEventHookExecutionStatus = &sTw7w
+
+var RegisterApplicationRevision = &sboch
+
+var RegisterOnPremisesInstance = &sPBV1
+
+var RemoveTagsFromOnPremisesInstances = &saWa6
+
+var SkipWaitTimeForInstanceTermination = &sLIKu
+
+var StopDeployment = &sm3QE
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateApplication = &smJVB
+
+var UpdateDeploymentGroup = &s5P2x
+
+var _CodeDeploy_20141006 = &spsff
+
+var _AdditionalDeploymentStatusInfo = &s6KlJ
+
+var Alarm = &sBmXJ
+var Alarm_name = &sE8Wv
+
+var AlarmConfiguration = &sJ33y
+var AlarmConfiguration_enabled = &sCBLK
+var AlarmConfiguration_ignorePollAlarmFailure = &si2Yy
+var AlarmConfiguration_alarms = &si00P
+
+var _AlarmList = &sVOBR
+var _AlarmList_member = &sauvu
+
+var _AlarmName = &sNQ7N
+
+var AlarmsLimitExceededException = &sLjgO
+var AlarmsLimitExceededException_message = &s4bTD
+
+var ApplicationAlreadyExistsException = &svqt1
+var ApplicationAlreadyExistsException_message = &smiOA
+
+var ApplicationDoesNotExistException = &sE6Hg
+var ApplicationDoesNotExistException_message = &sIR34
+
+var _ApplicationId = &sDU8A
+
+var ApplicationInfo = &s9dTb
+var ApplicationInfo_applicationId = &sqLdz
+var ApplicationInfo_applicationName = &sXi0r
+var ApplicationInfo_createTime = &sDZB9
+var ApplicationInfo_linkedToGitHub = &sBVaY
+var ApplicationInfo_gitHubAccountName = &sfblj
+var ApplicationInfo_computePlatform = &sdPkZ
+
+var ApplicationLimitExceededException = &sHUGU
+var ApplicationLimitExceededException_message = &sTYJz
+
+var _ApplicationName = &svCPf
+
+var ApplicationNameRequiredException = &sLMgN
+var ApplicationNameRequiredException_message = &svBPO
+
+var ApplicationRevisionSortBy = &sxjla
+var ApplicationRevisionSortBy_RegisterTime = &sGlbu
+var ApplicationRevisionSortBy_FirstUsedTime = &svSFZ
+var ApplicationRevisionSortBy_LastUsedTime = &sdGBA
+
+var _ApplicationsInfoList = &sHFvd
+var _ApplicationsInfoList_member = &sKy4Y
+
+var _ApplicationsList = &seVED
+var _ApplicationsList_member = &sBhwG
+
+var AppSpecContent = &skLk4
+var AppSpecContent_content = &sLqiP
+var AppSpecContent_sha256 = &s8ciY
+
+var _Arn = &sc9eP
+
+var ArnNotSupportedException = &sM1dx
+var ArnNotSupportedException_message = &s5Hre
+
+var AutoRollbackConfiguration = &skw7H
+var AutoRollbackConfiguration_enabled = &sTPq5
+var AutoRollbackConfiguration_events = &sKIMv
+
+var AutoRollbackEvent = &s2VLh
+var AutoRollbackEvent_DEPLOYMENT_FAILURE = &s918F
+var AutoRollbackEvent_DEPLOYMENT_STOP_ON_ALARM = &sinpF
+var AutoRollbackEvent_DEPLOYMENT_STOP_ON_REQUEST = &serfW
+
+var _AutoRollbackEventsList = &sazIC
+var _AutoRollbackEventsList_member = &sfd8d
+
+var AutoScalingGroup = &sZ4ky
+var AutoScalingGroup_name = &sUSVZ
+var AutoScalingGroup_hook = &sctf4
+var AutoScalingGroup_terminationHook = &sZPQ0
+
+var _AutoScalingGroupHook = &s4QGe
+
+var _AutoScalingGroupList = &sMjHR
+var _AutoScalingGroupList_member = &sWAmJ
+
+var _AutoScalingGroupName = &sMbtW
+
+var _AutoScalingGroupNameList = &sOqWx
+var _AutoScalingGroupNameList_member = &saq4B
+
+var AutoScalingGroupProcess = &sleB7
+var AutoScalingGroupProcess_TERMINATE = &sghD2
+var AutoScalingGroupProcess_AZ_REBALANCE = &suw5q
+var AutoScalingGroupProcess_INSTANCE_REFRESH = &slFdw
+var AutoScalingGroupProcess_SCHEDULED_ACTIONS = &sWRfH
+
+var _AutoScalingGroupProcessesToSuspendList = &sxkFM
+var _AutoScalingGroupProcessesToSuspendList_member = &sZAdo
+
+var BatchLimitExceededException = &syJZ2
+var BatchLimitExceededException_message = &s3QKU
+
+var BlueGreenDeploymentConfiguration = &sXEx1
+var BlueGreenDeploymentConfiguration_terminateBlueInstancesOnDeploymentSuccess = &szAqO
+var BlueGreenDeploymentConfiguration_deploymentReadyOption = &sCxyv
+var BlueGreenDeploymentConfiguration_greenFleetProvisioningOption = &sxh1i
+
+var BlueInstanceTerminationOption = &sMfAE
+var BlueInstanceTerminationOption_action = &sATJx
+var BlueInstanceTerminationOption_terminationWaitTimeInMinutes = &saiEv
+
+var _Boolean = &sQ92R
+
+var BucketNameFilterRequiredException = &sOCuz
+var BucketNameFilterRequiredException_message = &sdBpE
+
+var BundleType = &swUWg
+var BundleType_Tar = &s3Irl
+var BundleType_TarGZip = &s6mLj
+var BundleType_Zip = &s1rND
+var BundleType_YAML = &sJFhK
+var BundleType_JSON = &sFpdR
+
+var _CloudFormationResourceType = &sjCKa
+
+var CloudFormationTarget = &sxo8u
+var CloudFormationTarget_deploymentId = &srBh0
+var CloudFormationTarget_targetId = &sktAZ
+var CloudFormationTarget_lastUpdatedAt = &sidHd
+var CloudFormationTarget_lifecycleEvents = &sHC4r
+var CloudFormationTarget_status = &syYJD
+var CloudFormationTarget_resourceType = &sD6sU
+var CloudFormationTarget_targetVersionWeight = &sfkxv
+
+var _CommitId = &sVqY6
+
+var ComputePlatform = &srw3s
+var ComputePlatform_SERVER = &sBKHI
+var ComputePlatform_LAMBDA = &sfnWk
+var ComputePlatform_ECS = &sw5it
+
+var DeploymentAlreadyCompletedException = &sFAH1
+var DeploymentAlreadyCompletedException_message = &sgywM
+
+var DeploymentConfigAlreadyExistsException = &shJBA
+var DeploymentConfigAlreadyExistsException_message = &sJUfb
+
+var DeploymentConfigDoesNotExistException = &snChe
+var DeploymentConfigDoesNotExistException_message = &seGlZ
+
+var _DeploymentConfigId = &svSwM
+
+var DeploymentConfigInfo = &sRQ7a
+var DeploymentConfigInfo_deploymentConfigId = &sep0P
+var DeploymentConfigInfo_deploymentConfigName = &sKXdp
+var DeploymentConfigInfo_minimumHealthyHosts = &sqd0H
+var DeploymentConfigInfo_createTime = &s7ZYH
+var DeploymentConfigInfo_computePlatform = &sQI7g
+var DeploymentConfigInfo_trafficRoutingConfig = &skFx4
+var DeploymentConfigInfo_zonalConfig = &sYwaS
+
+var DeploymentConfigInUseException = &sCDUX
+var DeploymentConfigInUseException_message = &spKnE
+
+var DeploymentConfigLimitExceededException = &saFn2
+var DeploymentConfigLimitExceededException_message = &spsS5
+
+var _DeploymentConfigName = &s690N
+
+var DeploymentConfigNameRequiredException = &sUQDT
+var DeploymentConfigNameRequiredException_message = &sTMuh
+
+var _DeploymentConfigsList = &szxSt
+var _DeploymentConfigsList_member = &sPmnt
+
+var DeploymentCreator = &sMxOI
+var DeploymentCreator_User = &smQds
+var DeploymentCreator_Autoscaling = &sqV64
+var DeploymentCreator_CodeDeployRollback = &sUoHq
+var DeploymentCreator_CodeDeploy = &sgzWc
+var DeploymentCreator_CodeDeployAutoUpdate = &shVPY
+var DeploymentCreator_CloudFormation = &sGTfE
+var DeploymentCreator_CloudFormationRollback = &sc8Af
+var DeploymentCreator_AutoscalingTermination = &snrEp
+
+var DeploymentDoesNotExistException = &sxFOn
+var DeploymentDoesNotExistException_message = &sA0g6
+
+var DeploymentGroupAlreadyExistsException = &su1zR
+var DeploymentGroupAlreadyExistsException_message = &s0YpS
+
+var DeploymentGroupDoesNotExistException = &sTHSF
+var DeploymentGroupDoesNotExistException_message = &sXaQi
+
+var _DeploymentGroupId = &s29x9
+
+var DeploymentGroupInfo = &sNagc
+var DeploymentGroupInfo_applicationName = &ss04O
+var DeploymentGroupInfo_deploymentGroupId = &sjto2
+var DeploymentGroupInfo_deploymentGroupName = &sFdlm
+var DeploymentGroupInfo_deploymentConfigName = &s35G7
+var DeploymentGroupInfo_ec2TagFilters = &sfIzI
+var DeploymentGroupInfo_onPremisesInstanceTagFilters = &s3BGx
+var DeploymentGroupInfo_autoScalingGroups = &siUVf
+var DeploymentGroupInfo_serviceRoleArn = &sZfvg
+var DeploymentGroupInfo_targetRevision = &skRiZ
+var DeploymentGroupInfo_triggerConfigurations = &s9qeY
+var DeploymentGroupInfo_alarmConfiguration = &sp1M0
+var DeploymentGroupInfo_autoRollbackConfiguration = &sq6FR
+var DeploymentGroupInfo_deploymentStyle = &sqd5p
+var DeploymentGroupInfo_outdatedInstancesStrategy = &sHi84
+var DeploymentGroupInfo_blueGreenDeploymentConfiguration = &sUhBD
+var DeploymentGroupInfo_loadBalancerInfo = &sZyrU
+var DeploymentGroupInfo_lastSuccessfulDeployment = &sKup5
+var DeploymentGroupInfo_lastAttemptedDeployment = &sbjQy
+var DeploymentGroupInfo_ec2TagSet = &s7ESk
+var DeploymentGroupInfo_onPremisesTagSet = &sgjCH
+var DeploymentGroupInfo_computePlatform = &s2Z5j
+var DeploymentGroupInfo_ecsServices = &seLO0
+var DeploymentGroupInfo_ec2DeploymentOptions = &s7VAS
+var DeploymentGroupInfo_deploymentQueue = &sGVOb
+var DeploymentGroupInfo_terminationHookEnabled = &sJEku
+
+var _DeploymentGroupInfoList = &soUwC
+var _DeploymentGroupInfoList_member = &sT916
+
+var DeploymentGroupLimitExceededException = &srZyL
+var DeploymentGroupLimitExceededException_message = &siHV6
+
+var _DeploymentGroupName = &sUleE
+
+var DeploymentGroupNameRequiredException = &sleuf
+var DeploymentGroupNameRequiredException_message = &sFCkK
+
+var _DeploymentGroupsList = &s6pEo
+var _DeploymentGroupsList_member = &sirDO
+
+var _DeploymentId = &s0tVl
+
+var DeploymentIdRequiredException = &s6Waq
+var DeploymentIdRequiredException_message = &swIx7
+
+var DeploymentInfo = &sUtlW
+var DeploymentInfo_applicationName = &stNBq
+var DeploymentInfo_deploymentGroupName = &suPLS
+var DeploymentInfo_deploymentConfigName = &sAMzm
+var DeploymentInfo_deploymentId = &sRJrR
+var DeploymentInfo_previousRevision = &s7BEQ
+var DeploymentInfo_revision = &skXzI
+var DeploymentInfo_status = &s69xb
+var DeploymentInfo_errorInformation = &ssgzY
+var DeploymentInfo_createTime = &sGgYB
+var DeploymentInfo_startTime = &sAfbx
+var DeploymentInfo_completeTime = &sRJ1y
+var DeploymentInfo_deploymentOverview = &smVCa
+var DeploymentInfo_description = &soNty
+var DeploymentInfo_creator = &sNEfT
+var DeploymentInfo_ignoreApplicationStopFailures = &s6ED4
+var DeploymentInfo_autoRollbackConfiguration = &sFMFX
+var DeploymentInfo_updateOutdatedInstancesOnly = &sU9re
+var DeploymentInfo_rollbackInfo = &sioZQ
+var DeploymentInfo_deploymentStyle = &sZkSR
+var DeploymentInfo_targetInstances = &sUCTU
+var DeploymentInfo_instanceTerminationWaitTimeStarted = &sHekl
+var DeploymentInfo_blueGreenDeploymentConfiguration = &sKxV2
+var DeploymentInfo_loadBalancerInfo = &shXGi
+var DeploymentInfo_additionalDeploymentStatusInfo = &sw1uA
+var DeploymentInfo_fileExistsBehavior = &srENx
+var DeploymentInfo_deploymentMode = &sJ3j7
+var DeploymentInfo_deploymentStatusMessages = &slVSl
+var DeploymentInfo_computePlatform = &si585
+var DeploymentInfo_externalId = &sdyPa
+var DeploymentInfo_relatedDeployments = &syAe9
+var DeploymentInfo_overrideAlarmConfiguration = &sn8dt
+var DeploymentInfo_ec2DeploymentOptions = &ss3KQ
+var DeploymentInfo_waitInfo = &sVnHe
+var DeploymentInfo_priority = &suvzr
+
+var DeploymentIsNotInReadyStateException = &seY58
+var DeploymentIsNotInReadyStateException_message = &sKxT5
+
+var DeploymentLimitExceededException = &sevbG
+var DeploymentLimitExceededException_message = &snW1Z
+
+var DeploymentMode = &sbwHp
+var DeploymentMode_STANDARD = &sUCYy
+var DeploymentMode_RESTART = &sRvqv
+
+var DeploymentNotStartedException = &srvYU
+var DeploymentNotStartedException_message = &skE5c
+
+var DeploymentOption = &sRwcm
+var DeploymentOption_WITH_TRAFFIC_CONTROL = &sQPyq
+var DeploymentOption_WITHOUT_TRAFFIC_CONTROL = &sqQsi
+
+var DeploymentOverview = &szgbp
+var DeploymentOverview_Pending = &strYi
+var DeploymentOverview_InProgress = &s6Ai1
+var DeploymentOverview_Succeeded = &s5sPq
+var DeploymentOverview_Failed = &sYoVA
+var DeploymentOverview_Skipped = &sYfAo
+var DeploymentOverview_Ready = &sWNRP
+
+var DeploymentPriority = &s3Ulx
+var DeploymentPriority_NORMAL = &stXY2
+var DeploymentPriority_EXPEDITED = &sOnIt
+
+var DeploymentQueue = &svswu
+var DeploymentQueue_status = &s55Jt
+
+var DeploymentQueueStatus = &sEYpc
+var DeploymentQueueStatus_ENABLED = &sTn2l
+var DeploymentQueueStatus_DISABLED = &sFpRZ
+
+var DeploymentReadyAction = &s00Fi
+var DeploymentReadyAction_CONTINUE_DEPLOYMENT = &sH3uK
+var DeploymentReadyAction_STOP_DEPLOYMENT = &sPjm5
+
+var DeploymentReadyOption = &sm0pe
+var DeploymentReadyOption_actionOnTimeout = &swMRC
+var DeploymentReadyOption_waitTimeInMinutes = &sCYYY
+
+var _DeploymentsInfoList = &sx9Vf
+var _DeploymentsInfoList_member = &sNAfm
+
+var _DeploymentsList = &sAscq
+var _DeploymentsList_member = &suQ90
+
+var DeploymentStatus = &sPj2I
+var DeploymentStatus_CREATED = &s35gR
+var DeploymentStatus_QUEUED = &svfqc
+var DeploymentStatus_IN_PROGRESS = &swkb7
+var DeploymentStatus_BAKING = &sBHYT
+var DeploymentStatus_SUCCEEDED = &slsZN
+var DeploymentStatus_FAILED = &spfWX
+var DeploymentStatus_STOPPED = &slRfn
+var DeploymentStatus_READY = &sTDyS
+
+var _DeploymentStatusList = &shtkv
+var _DeploymentStatusList_member = &syqTY
+
+var _DeploymentStatusMessageList = &sfxj8
+var _DeploymentStatusMessageList_member = &scWKZ
+
+var DeploymentStyle = &sHYlU
+var DeploymentStyle_deploymentType = &s7Ldq
+var DeploymentStyle_deploymentOption = &sehM0
+
+var DeploymentTarget = &sNtpU
+var DeploymentTarget_deploymentTargetType = &sU4Rb
+var DeploymentTarget_instanceTarget = &sKhyq
+var DeploymentTarget_lambdaTarget = &svzZn
+var DeploymentTarget_ecsTarget = &susDj
+var DeploymentTarget_cloudFormationTarget = &spHid
+
+var DeploymentTargetDoesNotExistException = &spxIc
+var DeploymentTargetDoesNotExistException_message = &sjLSK
+
+var DeploymentTargetIdRequiredException = &sZwyg
+var DeploymentTargetIdRequiredException_message = &su9Hi
+
+var _DeploymentTargetList = &sdGMu
+var _DeploymentTargetList_member = &s9kcM
+
+var DeploymentTargetListSizeExceededException = &sgFkq
+var DeploymentTargetListSizeExceededException_message = &scVIg
+
+var DeploymentTargetType = &sWGv7
+var DeploymentTargetType_INSTANCE_TARGET = &s4utG
+var DeploymentTargetType_LAMBDA_TARGET = &sxgWi
+var DeploymentTargetType_ECS_TARGET = &sbEoD
+var DeploymentTargetType_CLOUDFORMATION_TARGET = &sMA90
+
+var DeploymentType = &s1MY9
+var DeploymentType_IN_PLACE = &st3yu
+var DeploymentType_BLUE_GREEN = &smAKx
+
+var DeploymentWaitInfo = &s55Fx
+var DeploymentWaitInfo_reason = &sQytM
+var DeploymentWaitInfo_waitingBehindDeploymentId = &s3Xmx
+
+var DeploymentWaitReason = &sg03e
+var DeploymentWaitReason_TARGET_BUSY = &sY9Oo
+
+var DeploymentWaitType = &sdN1L
+var DeploymentWaitType_READY_WAIT = &sivW0
+var DeploymentWaitType_TERMINATION_WAIT = &sIgIz
+
+var _Description = &saKgY
+
+var DescriptionTooLongException = &sga0f
+var DescriptionTooLongException_message = &srdAP
+
+var Diagnostics = &sUM9M
+var Diagnostics_errorCode = &sIG1x
+var Diagnostics_scriptName = &seEXY
+var Diagnostics_message = &sAgWr
+var Diagnostics_logTail = &sHMzU
+
+var _Duration = &s56P8
+
+var EC2DeploymentOptions = &sqjT6
+var EC2DeploymentOptions_autoScalingGroupProcessesToSuspend = &sp8AE
+
+var EC2TagFilter = &sb9kv
+var EC2TagFilter_Key = &sWxS0
+var EC2TagFilter_Value = &s2Iy8
+var EC2TagFilter_Type = &sDL7Y
+
+var _EC2TagFilterList = &sC9Zs
+var _EC2TagFilterList_member = &sDasn
+
+var EC2TagFilterType = &szq5J
+var EC2TagFilterType_KEY_ONLY = &sX3qk
+var EC2TagFilterType_VALUE_ONLY = &sXzWz
+var EC2TagFilterType_KEY_AND_VALUE = &s6qkc
+
+var EC2TagSet = &sLs2e
+var EC2TagSet_ec2TagSetList = &sLVxS
+
+var _EC2TagSetList = &sGJio
+var _EC2TagSetList_member = &sQJkq
+
+var _ECSClusterName = &siAi3
+
+var ECSService = &szYkC
+var ECSService_serviceName = &s0Nmh
+var ECSService_clusterName = &sHOCP
+
+var _ECSServiceList = &sjAu2
+var _ECSServiceList_member = &sRjHn
+
+var ECSServiceMappingLimitExceededException = &sUjvE
+var ECSServiceMappingLimitExceededException_message = &s4ccB
+
+var _ECSServiceName = &sTIxh
+
+var ECSTarget = &snTsA
+var ECSTarget_deploymentId = &shHzO
+var ECSTarget_targetId = &sJSkL
+var ECSTarget_targetArn = &suApT
+var ECSTarget_lastUpdatedAt = &s7FyM
+var ECSTarget_lifecycleEvents = &suEll
+var ECSTarget_status = &sjkN4
+var ECSTarget_taskSetsInfo = &spIog
+
+var ECSTaskSet = &sQu8f
+var ECSTaskSet_identifer = &shzhu
+var ECSTaskSet_desiredCount = &sf67Z
+var ECSTaskSet_pendingCount = &sSWg5
+var ECSTaskSet_runningCount = &swc4c
+var ECSTaskSet_status = &swTMt
+var ECSTaskSet_trafficWeight = &sFfA1
+var ECSTaskSet_targetGroup = &shhla
+var ECSTaskSet_taskSetLabel = &sNxqS
+
+var _ECSTaskSetCount = &sKxkU
+
+var _ECSTaskSetIdentifier = &sOklQ
+
+var _ECSTaskSetList = &sNchA
+var _ECSTaskSetList_member = &s7VZL
+
+var _ECSTaskSetStatus = &sCLWg
+
+var ELBInfo = &scdlO
+var ELBInfo_name = &s1gxi
+
+var _ELBInfoList = &sUnKX
+var _ELBInfoList_member = &sBxYL
+
+var _ELBName = &sjXJp
+
+var ErrorCode = &sqfQd
+var ErrorCode_AGENT_ISSUE = &s2Rm7
+var ErrorCode_ALARM_ACTIVE = &sj3Xs
+var ErrorCode_APPLICATION_MISSING = &s6i35
+var ErrorCode_AUTOSCALING_VALIDATION_ERROR = &sgXLR
+var ErrorCode_AUTO_SCALING_CONFIGURATION = &seE2P
+var ErrorCode_AUTO_SCALING_IAM_ROLE_PERMISSIONS = &sUHRu
+var ErrorCode_CODEDEPLOY_RESOURCE_CANNOT_BE_FOUND = &sZvPX
+var ErrorCode_CUSTOMER_APPLICATION_UNHEALTHY = &sjKrB
+var ErrorCode_DEPLOYMENT_GROUP_MISSING = &s4xes
+var ErrorCode_ECS_UPDATE_ERROR = &sC2Zb
+var ErrorCode_ELASTIC_LOAD_BALANCING_INVALID = &sB8fl
+var ErrorCode_ELB_INVALID_INSTANCE = &sF8iO
+var ErrorCode_HEALTH_CONSTRAINTS = &szdNL
+var ErrorCode_HEALTH_CONSTRAINTS_INVALID = &sj8aF
+var ErrorCode_HOOK_EXECUTION_FAILURE = &sHwUI
+var ErrorCode_IAM_ROLE_MISSING = &sGEcM
+var ErrorCode_IAM_ROLE_PERMISSIONS = &sXjfo
+var ErrorCode_INTERNAL_ERROR = &s7wLq
+var ErrorCode_INVALID_ECS_SERVICE = &s9BZp
+var ErrorCode_INVALID_LAMBDA_CONFIGURATION = &sNDXw
+var ErrorCode_INVALID_LAMBDA_FUNCTION = &s4EkI
+var ErrorCode_INVALID_REVISION = &sv7N6
+var ErrorCode_MANUAL_STOP = &si2OH
+var ErrorCode_MISSING_BLUE_GREEN_DEPLOYMENT_CONFIGURATION = &s0WHH
+var ErrorCode_MISSING_ELB_INFORMATION = &sTbGW
+var ErrorCode_MISSING_GITHUB_TOKEN = &sKx7Y
+var ErrorCode_NO_EC2_SUBSCRIPTION = &sgQiQ
+var ErrorCode_NO_INSTANCES = &slPYZ
+var ErrorCode_OVER_MAX_INSTANCES = &sgtyg
+var ErrorCode_RESOURCE_LIMIT_EXCEEDED = &s2TrF
+var ErrorCode_REVISION_MISSING = &sGu1H
+var ErrorCode_THROTTLED = &shSPV
+var ErrorCode_TIMEOUT = &sR8qf
+var ErrorCode_CLOUDFORMATION_STACK_FAILURE = &skAnZ
+var ErrorCode_DEPLOYMENT_PREEMPTED = &sTFQf
+
+var ErrorInformation = &s3YRt
+var ErrorInformation_code = &sWZgp
+var ErrorInformation_message = &sRdRf
+
+var _ErrorMessage = &suPT3
+
+var _ETag = &s5YMn
+
+var _ExternalId = &sAbOw
+
+var FileExistsBehavior = &sVOXe
+var FileExistsBehavior_DISALLOW = &suaNC
+var FileExistsBehavior_OVERWRITE = &s6ear
+var FileExistsBehavior_RETAIN = &sghW3
+
+var _FilterValue = &sRotc
+
+var _FilterValueList = &sPBpc
+var _FilterValueList_member = &s4atd
+
+var GenericRevisionInfo = &soMZV
+var GenericRevisionInfo_description = &sY2J7
+var GenericRevisionInfo_deploymentGroups = &soMyr
+var GenericRevisionInfo_firstUsedTime = &sC3mv
+var GenericRevisionInfo_lastUsedTime = &sS5X0
+var GenericRevisionInfo_registerTime = &sab9u
+
+var GitHubAccountTokenDoesNotExistException = &sJthy
+var GitHubAccountTokenDoesNotExistException_message = &sOMoH
+
+var _GitHubAccountTokenName = &sMa6a
+
+var _GitHubAccountTokenNameList = &sbfHr
+var _GitHubAccountTokenNameList_member = &sz5CV
+
+var GitHubAccountTokenNameRequiredException = &sHg7B
+var GitHubAccountTokenNameRequiredException_message = &sRreY
+
+var GitHubLocation = &scQwc
+var GitHubLocation_repository = &s62cY
+var GitHubLocation_commitId = &s5i5s
+
+var GreenFleetProvisioningAction = &snBM0
+var GreenFleetProvisioningAction_DISCOVER_EXISTING = &sAUje
+var GreenFleetProvisioningAction_COPY_AUTO_SCALING_GROUP = &sIOTO
+
+var GreenFleetProvisioningOption = &sL3VT
+var GreenFleetProvisioningOption_action = &sFa20
+
+var IamArnRequiredException = &sbYUa
+var IamArnRequiredException_message = &sDYcr
+
+var _IamSessionArn = &sF6vw
+
+var IamSessionArnAlreadyRegisteredException = &svcXV
+var IamSessionArnAlreadyRegisteredException_message = &sxxEU
+
+var _IamUserArn = &sCkvz
+
+var IamUserArnAlreadyRegisteredException = &spOxf
+var IamUserArnAlreadyRegisteredException_message = &srmdd
+
+var IamUserArnRequiredException = &spuOf
+var IamUserArnRequiredException_message = &sG9bD
+
+var InstanceAction = &s2rga
+var InstanceAction_TERMINATE = &sq4Hj
+var InstanceAction_KEEP_ALIVE = &swMZJ
+
+var _InstanceArn = &sjuBD
+
+var _InstanceCount = &sERT7
+
+var InstanceDoesNotExistException = &s0QAX
+var InstanceDoesNotExistException_message = &sH7Sq
+
+var _InstanceId = &sIBhK
+
+var InstanceIdRequiredException = &svbYe
+var InstanceIdRequiredException_message = &s8Xbv
+
+var InstanceInfo = &sSXiL
+var InstanceInfo_instanceName = &sMqvR
+var InstanceInfo_iamSessionArn = &scz76
+var InstanceInfo_iamUserArn = &sKda0
+var InstanceInfo_instanceArn = &sdCYk
+var InstanceInfo_registerTime = &sOjSO
+var InstanceInfo_deregisterTime = &sCLdw
+var InstanceInfo_tags = &sW3lY
+
+var _InstanceInfoList = &sAMQX
+var _InstanceInfoList_member = &sCH4r
+
+var InstanceLimitExceededException = &sJUkH
+var InstanceLimitExceededException_message = &s3Xjd
+
+var _InstanceName = &si5dn
+
+var InstanceNameAlreadyRegisteredException = &sFwUs
+var InstanceNameAlreadyRegisteredException_message = &shc8d
+
+var _InstanceNameList = &spO7w
+var _InstanceNameList_member = &sepSK
+
+var InstanceNameRequiredException = &sB2MA
+var InstanceNameRequiredException_message = &s0bGe
+
+var InstanceNotRegisteredException = &sBKzZ
+var InstanceNotRegisteredException_message = &sJC5u
+
+var _InstancesList = &s15IF
+var _InstancesList_member = &sicY5
+
+var InstanceStatus = &sgriZ
+var InstanceStatus_PENDING = &sXLxs
+var InstanceStatus_IN_PROGRESS = &sSQ1s
+var InstanceStatus_SUCCEEDED = &sKQRb
+var InstanceStatus_FAILED = &s2Ebt
+var InstanceStatus_SKIPPED = &srWi1
+var InstanceStatus_UNKNOWN = &s7qyO
+var InstanceStatus_READY = &s8SHr
+
+var _InstanceStatusList = &sjLUN
+var _InstanceStatusList_member = &sD4y4
+
+var InstanceSummary = &sg5IS
+var InstanceSummary_deploymentId = &sgaky
+var InstanceSummary_instanceId = &suPQ4
+var InstanceSummary_status = &s6unP
+var InstanceSummary_lastUpdatedAt = &svCD3
+var InstanceSummary_lifecycleEvents = &sBgZa
+var InstanceSummary_instanceType = &sVK4G
+
+var _InstanceSummaryList = &sBEqL
+var _InstanceSummaryList_member = &sR9cr
+
+var InstanceTarget = &skvfZ
+var InstanceTarget_deploymentId = &sYVeC
+var InstanceTarget_targetId = &sBmuF
+var InstanceTarget_targetArn = &srcNR
+var InstanceTarget_status = &s96mB
+var InstanceTarget_lastUpdatedAt = &s0xpY
+var InstanceTarget_lifecycleEvents = &sUBkG
+var InstanceTarget_instanceLabel = &ssIlk
+
+var InstanceType = &sckfG
+var InstanceType_BLUE = &sVGWZ
+var InstanceType_GREEN = &s26iq
+
+var _InstanceTypeList = &sLtKB
+var _InstanceTypeList_member = &s95CX
+
+var InvalidAlarmConfigException = &sdTR1
+var InvalidAlarmConfigException_message = &sG5vs
+
+var InvalidApplicationNameException = &srSWP
+var InvalidApplicationNameException_message = &sRGbq
+
+var InvalidArnException = &smrvz
+var InvalidArnException_message = &sRUKZ
+
+var InvalidAutoRollbackConfigException = &sN207
+var InvalidAutoRollbackConfigException_message = &sAdsB
+
+var InvalidAutoScalingGroupException = &szCPk
+var InvalidAutoScalingGroupException_message = &s9TPb
+
+var InvalidAutoScalingGroupProcessToSuspendException = &sbSfR
+var InvalidAutoScalingGroupProcessToSuspendException_message = &sgA5P
+
+var InvalidBlueGreenDeploymentConfigurationException = &sLvDd
+var InvalidBlueGreenDeploymentConfigurationException_message = &s4XlG
+
+var InvalidBucketNameFilterException = &saDxL
+var InvalidBucketNameFilterException_message = &sUgLK
+
+var InvalidComputePlatformException = &sVjpU
+var InvalidComputePlatformException_message = &s8Wax
+
+var InvalidDeployedStateFilterException = &s51si
+var InvalidDeployedStateFilterException_message = &sTvN3
+
+var InvalidDeploymentConfigNameException = &sopau
+var InvalidDeploymentConfigNameException_message = &svxPa
+
+var InvalidDeploymentGroupNameException = &st3JH
+var InvalidDeploymentGroupNameException_message = &sd7YF
+
+var InvalidDeploymentIdException = &s0aW0
+var InvalidDeploymentIdException_message = &sc21P
+
+var InvalidDeploymentInstanceTypeException = &sD7If
+var InvalidDeploymentInstanceTypeException_message = &sknwD
+
+var InvalidDeploymentStatusException = &swqsi
+var InvalidDeploymentStatusException_message = &sE7Nr
+
+var InvalidDeploymentStyleException = &spvUt
+var InvalidDeploymentStyleException_message = &sPUmP
+
+var InvalidDeploymentTargetIdException = &sjT21
+var InvalidDeploymentTargetIdException_message = &skMQb
+
+var InvalidDeploymentWaitTypeException = &s3Crp
+var InvalidDeploymentWaitTypeException_message = &sfhHN
+
+var InvalidEC2TagCombinationException = &shEMp
+var InvalidEC2TagCombinationException_message = &sTLKK
+
+var InvalidEC2TagException = &sCmaG
+var InvalidEC2TagException_message = &sfieq
+
+var InvalidECSServiceException = &sJ5wP
+var InvalidECSServiceException_message = &sfWme
+
+var InvalidExternalIdException = &synNu
+var InvalidExternalIdException_message = &sclZP
+
+var InvalidFileExistsBehaviorException = &sXVDk
+var InvalidFileExistsBehaviorException_message = &s0lQx
+
+var InvalidGitHubAccountTokenException = &skalD
+var InvalidGitHubAccountTokenException_message = &sBNQm
+
+var InvalidGitHubAccountTokenNameException = &shoFe
+var InvalidGitHubAccountTokenNameException_message = &sOYk6
+
+var InvalidIamSessionArnException = &sqIrh
+var InvalidIamSessionArnException_message = &s74nu
+
+var InvalidIamUserArnException = &sTxOU
+var InvalidIamUserArnException_message = &sypWh
+
+var InvalidIgnoreApplicationStopFailuresValueException = &sDIlI
+var InvalidIgnoreApplicationStopFailuresValueException_message = &sSiXl
+
+var InvalidInputException = &sHciu
+var InvalidInputException_message = &stWCw
+
+var InvalidInstanceNameException = &s9hU6
+var InvalidInstanceNameException_message = &sN2Fc
+
+var InvalidInstanceStatusException = &saj2R
+var InvalidInstanceStatusException_message = &sttyE
+
+var InvalidInstanceTypeException = &sRA0R
+var InvalidInstanceTypeException_message = &s8jow
+
+var InvalidKeyPrefixFilterException = &sZiss
+var InvalidKeyPrefixFilterException_message = &sY7OC
+
+var InvalidLifecycleEventHookExecutionIdException = &s5rnL
+var InvalidLifecycleEventHookExecutionIdException_message = &svefq
+
+var InvalidLifecycleEventHookExecutionStatusException = &sFlW4
+var InvalidLifecycleEventHookExecutionStatusException_message = &sfQzy
+
+var InvalidLoadBalancerInfoException = &sUvfl
+var InvalidLoadBalancerInfoException_message = &s7DXd
+
+var InvalidMinimumHealthyHostValueException = &s485D
+var InvalidMinimumHealthyHostValueException_message = &sTRQh
+
+var InvalidNextTokenException = &s5b4x
+var InvalidNextTokenException_message = &slbzb
+
+var InvalidOnPremisesTagCombinationException = &s0q3S
+var InvalidOnPremisesTagCombinationException_message = &ssWDn
+
+var InvalidOperationException = &szGB0
+var InvalidOperationException_message = &slVxe
+
+var InvalidRegistrationStatusException = &stDID
+var InvalidRegistrationStatusException_message = &sy2RD
+
+var InvalidRevisionException = &s8zmK
+var InvalidRevisionException_message = &sPS8d
+
+var InvalidRoleException = &sWi6s
+var InvalidRoleException_message = &s8T6Z
+
+var InvalidSortByException = &sbqTz
+var InvalidSortByException_message = &sbwHw
+
+var InvalidSortOrderException = &s9fJ9
+var InvalidSortOrderException_message = &s0NSl
+
+var InvalidTagException = &seSpK
+var InvalidTagException_message = &s7fxX
+
+var InvalidTagFilterException = &sEh3V
+var InvalidTagFilterException_message = &sCv9E
+
+var InvalidTagsToAddException = &sCNcK
+var InvalidTagsToAddException_message = &sFypV
+
+var InvalidTargetFilterNameException = &sqGnH
+var InvalidTargetFilterNameException_message = &ssGuY
+
+var InvalidTargetGroupPairException = &sftg9
+var InvalidTargetGroupPairException_message = &sNEyq
+
+var InvalidTargetInstancesException = &sUG85
+var InvalidTargetInstancesException_message = &sq7zU
+
+var InvalidTimeRangeException = &sqbbC
+var InvalidTimeRangeException_message = &sN9Mf
+
+var InvalidTrafficRoutingConfigurationException = &sdxAA
+var InvalidTrafficRoutingConfigurationException_message = &sILRg
+
+var InvalidTriggerConfigException = &s1OCb
+var InvalidTriggerConfigException_message = &sroT5
+
+var InvalidUpdateOutdatedInstancesOnlyValueException = &syq9V
+var InvalidUpdateOutdatedInstancesOnlyValueException_message = &sF6mw
+
+var InvalidZonalDeploymentConfigurationException = &s0aEv
+var InvalidZonalDeploymentConfigurationException_message = &sbtCU
+
+var _Key = &sasQ8
+
+var _LambdaFunctionAlias = &syRUw
+
+var LambdaFunctionInfo = &spC9v
+var LambdaFunctionInfo_functionName = &sEWX4
+var LambdaFunctionInfo_functionAlias = &sSBXc
+var LambdaFunctionInfo_currentVersion = &sM3Er
+var LambdaFunctionInfo_targetVersion = &sBghE
+var LambdaFunctionInfo_targetVersionWeight = &sGtrk
+
+var _LambdaFunctionName = &sg0kb
+
+var LambdaTarget = &sOWtP
+var LambdaTarget_deploymentId = &sGe0h
+var LambdaTarget_targetId = &sGaWt
+var LambdaTarget_targetArn = &sfpgH
+var LambdaTarget_status = &svNGA
+var LambdaTarget_lastUpdatedAt = &soguV
+var LambdaTarget_lifecycleEvents = &sZ9zJ
+var LambdaTarget_lambdaFunctionInfo = &sekQe
+
+var LastDeploymentInfo = &s0BBi
+var LastDeploymentInfo_deploymentId = &sN8gf
+var LastDeploymentInfo_status = &sxfCM
+var LastDeploymentInfo_endTime = &sDH0r
+var LastDeploymentInfo_createTime = &seCJA
+
+var LifecycleErrorCode = &svNh2
+var LifecycleErrorCode_SUCCESS = &s73dc
+var LifecycleErrorCode_SCRIPT_MISSING = &sx9fO
+var LifecycleErrorCode_SCRIPT_NOT_EXECUTABLE = &s6Ral
+var LifecycleErrorCode_SCRIPT_TIMED_OUT = &smN3e
+var LifecycleErrorCode_SCRIPT_FAILED = &sgyZn
+var LifecycleErrorCode_UNKNOWN_ERROR = &snwGx
+
+var LifecycleEvent = &sH4lH
+var LifecycleEvent_lifecycleEventName = &sYOyr
+var LifecycleEvent_diagnostics = &sJ2nt
+var LifecycleEvent_startTime = &sZNQF
+var LifecycleEvent_endTime = &smb8A
+var LifecycleEvent_status = &sCCiN
+
+var LifecycleEventAlreadyCompletedException = &sn2tY
+var LifecycleEventAlreadyCompletedException_message = &s6dgO
+
+var _LifecycleEventHookExecutionId = &sFSeF
+
+var _LifecycleEventList = &saqPI
+var _LifecycleEventList_member = &sSIVF
+
+var _LifecycleEventName = &sUaP5
+
+var LifecycleEventStatus = &sGQ30
+var LifecycleEventStatus_PENDING = &sp9SI
+var LifecycleEventStatus_IN_PROGRESS = &srfCN
+var LifecycleEventStatus_SUCCEEDED = &sUK3F
+var LifecycleEventStatus_FAILED = &sONRj
+var LifecycleEventStatus_SKIPPED = &sVC0g
+var LifecycleEventStatus_UNKNOWN = &sH6mc
+
+var LifecycleHookLimitExceededException = &sdDgk
+var LifecycleHookLimitExceededException_message = &swgS4
+
+var _LifecycleMessage = &sUaCn
+
+var _ListenerArn = &sOCv8
+
+var _ListenerArnList = &s8Upj
+var _ListenerArnList_member = &sorBt
+
+var ListStateFilterAction = &sPRMy
+var ListStateFilterAction_Include = &sESeb
+var ListStateFilterAction_Exclude = &sQtwm
+var ListStateFilterAction_Ignore = &spFR9
+
+var LoadBalancerInfo = &sDikB
+var LoadBalancerInfo_elbInfoList = &siFEt
+var LoadBalancerInfo_targetGroupInfoList = &sv0AT
+var LoadBalancerInfo_targetGroupPairInfoList = &stdfM
+
+var _LogTail = &sXf3G
+
+var _Message = &sJJJN
+
+var MinimumHealthyHosts = &s9Lot
+var MinimumHealthyHosts_type = &sTX0v
+var MinimumHealthyHosts_value = &sMlui
+
+var MinimumHealthyHostsPerZone = &sMWsX
+var MinimumHealthyHostsPerZone_type = &sGxaD
+var MinimumHealthyHostsPerZone_value = &s7v6Z
+
+var MinimumHealthyHostsPerZoneType = &sH0bc
+var MinimumHealthyHostsPerZoneType_HOST_COUNT = &sQ1ou
+var MinimumHealthyHostsPerZoneType_FLEET_PERCENT = &sp4eM
+
+var _MinimumHealthyHostsPerZoneValue = &sXOsy
+
+var MinimumHealthyHostsType = &sJaca
+var MinimumHealthyHostsType_HOST_COUNT = &s5AYV
+var MinimumHealthyHostsType_FLEET_PERCENT = &s8eHu
+
+var _MinimumHealthyHostsValue = &sjg0y
+
+var MultipleIamArnsProvidedException = &s3owj
+var MultipleIamArnsProvidedException_message = &soCtG
+
+var _NextToken = &sEW8R
+
+var _NullableBoolean = &sZMQT
+
+var OnPremisesTagSet = &sAMOL
+var OnPremisesTagSet_onPremisesTagSetList = &syzQE
+
+var _OnPremisesTagSetList = &s6eNL
+var _OnPremisesTagSetList_member = &sGJuC
+
+var OperationNotSupportedException = &slDun
+var OperationNotSupportedException_message = &sod0m
+
+var OutdatedInstancesStrategy = &s2iR5
+var OutdatedInstancesStrategy_Update = &sg2qX
+var OutdatedInstancesStrategy_Ignore = &sisGh
+
+var _Percentage = &sPEzu
+
+var RawString = &s7fSW
+var RawString_content = &sNDyG
+var RawString_sha256 = &sKht7
+
+var _RawStringContent = &suvbR
+
+var _RawStringSha256 = &sbDKu
+
+var RegistrationStatus = &sbhVw
+var RegistrationStatus_Registered = &s9VuF
+var RegistrationStatus_Deregistered = &sRM8K
+
+var RelatedDeployments = &sLK58
+var RelatedDeployments_autoUpdateOutdatedInstancesRootDeploymentId = &s41G8
+var RelatedDeployments_autoUpdateOutdatedInstancesDeploymentIds = &sKxEy
+
+var _Repository = &snXKd
+
+var ResourceArnRequiredException = &sHLkX
+var ResourceArnRequiredException_message = &sHA0L
+
+var ResourceValidationException = &scAsf
+var ResourceValidationException_message = &sesbM
+
+var RevisionDoesNotExistException = &sYiqg
+var RevisionDoesNotExistException_message = &s10oA
+
+var RevisionInfo = &slLQo
+var RevisionInfo_revisionLocation = &sUUSY
+var RevisionInfo_genericRevisionInfo = &sM78n
+
+var _RevisionInfoList = &sCO77
+var _RevisionInfoList_member = &spgHv
+
+var RevisionLocation = &s4ngJ
+var RevisionLocation_revisionType = &sSJVI
+var RevisionLocation_s3Location = &sp6uA
+var RevisionLocation_gitHubLocation = &siMR8
+var RevisionLocation_string = &sFAoy
+var RevisionLocation_appSpecContent = &sNP7L
+
+var _RevisionLocationList = &seDzT
+var _RevisionLocationList_member = &sHNfS
+
+var RevisionLocationType = &sHYL5
+var RevisionLocationType_S3 = &sCMWK
+var RevisionLocationType_GitHub = &s7gQO
+var RevisionLocationType_String = &su7N8
+var RevisionLocationType_AppSpecContent = &so0Bb
+
+var RevisionRequiredException = &sdffd
+var RevisionRequiredException_message = &s4YLm
+
+var _Role = &sNK8M
+
+var RoleRequiredException = &sAXy3
+var RoleRequiredException_message = &s4Pi8
+
+var RollbackInfo = &scNsf
+var RollbackInfo_rollbackDeploymentId = &sh8j3
+var RollbackInfo_rollbackTriggeringDeploymentId = &ssLHq
+var RollbackInfo_rollbackMessage = &sQQ43
+
+var _S3Bucket = &sQbiU
+
+var _S3Key = &sy6pM
+
+var S3Location = &sKK2D
+var S3Location_bucket = &skNQf
+var S3Location_key = &sjvSC
+var S3Location_bundleType = &sMX4W
+var S3Location_version = &syYSB
+var S3Location_eTag = &sMSNo
+
+var _ScriptName = &sU8Sd
+
+var SortOrder = &sUAS0
+var SortOrder_Ascending = &sVErt
+var SortOrder_Descending = &szZP5
+
+var StopStatus = &sDoEE
+var StopStatus_PENDING = &stIiK
+var StopStatus_SUCCEEDED = &sENna
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var TagFilter = &sANKQ
+var TagFilter_Key = &s4PXP
+var TagFilter_Value = &svXWE
+var TagFilter_Type = &sr258
+
+var _TagFilterList = &sEakF
+var _TagFilterList_member = &sKu8P
+
+var TagFilterType = &sDsh9
+var TagFilterType_KEY_ONLY = &spvnw
+var TagFilterType_VALUE_ONLY = &soj4Q
+var TagFilterType_KEY_AND_VALUE = &s5kVA
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var TagLimitExceededException = &sb1kt
+var TagLimitExceededException_message = &shE7b
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var TagRequiredException = &sn382
+var TagRequiredException_message = &svnCO
+
+var TagSetListLimitExceededException = &shgPi
+var TagSetListLimitExceededException_message = &sFaA0
+
+var _TargetArn = &snmYH
+
+var TargetFilterName = &sotXN
+var TargetFilterName_TARGET_STATUS = &svabS
+var TargetFilterName_SERVER_INSTANCE_LABEL = &sz9iT
+
+var _TargetFilters = &sHz9j
+var _TargetFilters_key = &s9Y8H
+var _TargetFilters_value = &szAYX
+
+var TargetGroupInfo = &sd5de
+var TargetGroupInfo_name = &sRpgv
+
+var _TargetGroupInfoList = &stNVa
+var _TargetGroupInfoList_member = &sAwoU
+
+var _TargetGroupName = &s3Dyj
+
+var TargetGroupPairInfo = &s8zih
+var TargetGroupPairInfo_targetGroups = &s2nfU
+var TargetGroupPairInfo_prodTrafficRoute = &sVGtm
+var TargetGroupPairInfo_testTrafficRoute = &sHllr
+
+var _TargetGroupPairInfoList = &sIobG
+var _TargetGroupPairInfoList_member = &sGLnO
+
+var _TargetId = &sIs3n
+
+var _TargetIdList = &sryld
+var _TargetIdList_member = &sMqr6
+
+var TargetInstances = &sJovC
+var TargetInstances_tagFilters = &sz95U
+var TargetInstances_autoScalingGroups = &s8WVg
+var TargetInstances_ec2TagSet = &sGC7G
+
+var TargetLabel = &s7cfC
+var TargetLabel_BLUE = &stf2x
+var TargetLabel_GREEN = &sI4mn
+
+var TargetStatus = &sA4FM
+var TargetStatus_PENDING = &sFoyi
+var TargetStatus_IN_PROGRESS = &sV0Xf
+var TargetStatus_SUCCEEDED = &s2QJO
+var TargetStatus_FAILED = &sfCwo
+var TargetStatus_SKIPPED = &ss7It
+var TargetStatus_UNKNOWN = &swuuB
+var TargetStatus_READY = &sHmp8
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var _Time = &slmv1
+
+var TimeBasedCanary = &s6XQj
+var TimeBasedCanary_canaryPercentage = &siuES
+var TimeBasedCanary_canaryInterval = &syzK7
+
+var TimeBasedLinear = &sO9wc
+var TimeBasedLinear_linearPercentage = &sx7ip
+var TimeBasedLinear_linearInterval = &s1bZQ
+
+var TimeRange = &soAhg
+var TimeRange_start = &spqZX
+var TimeRange_end = &sthJy
+
+var _Timestamp = &snIVj
+
+var TrafficRoute = &sP4TV
+var TrafficRoute_listenerArns = &suVQz
+
+var TrafficRoutingConfig = &svfD2
+var TrafficRoutingConfig_type = &sZUgV
+var TrafficRoutingConfig_timeBasedCanary = &sIBlp
+var TrafficRoutingConfig_timeBasedLinear = &s2RiA
+
+var TrafficRoutingType = &sN3v9
+var TrafficRoutingType_TimeBasedCanary = &sMRcU
+var TrafficRoutingType_TimeBasedLinear = &s13wx
+var TrafficRoutingType_AllAtOnce = &sl7yR
+
+var _TrafficWeight = &sPz7d
+
+var TriggerConfig = &sAube
+var TriggerConfig_triggerName = &sQvF8
+var TriggerConfig_triggerTargetArn = &set3x
+var TriggerConfig_triggerEvents = &sksU1
+
+var _TriggerConfigList = &sBqFH
+var _TriggerConfigList_member = &sJfHN
+
+var TriggerEventType = &scDxA
+var TriggerEventType_DEPLOYMENT_START = &shDnI
+var TriggerEventType_DEPLOYMENT_SUCCESS = &seUOI
+var TriggerEventType_DEPLOYMENT_FAILURE = &sVtBB
+var TriggerEventType_DEPLOYMENT_STOP = &sGlx7
+var TriggerEventType_DEPLOYMENT_ROLLBACK = &s9OKC
+var TriggerEventType_DEPLOYMENT_READY = &sLHhg
+var TriggerEventType_INSTANCE_START = &sBoUB
+var TriggerEventType_INSTANCE_SUCCESS = &sKDx8
+var TriggerEventType_INSTANCE_FAILURE = &s5YNt
+var TriggerEventType_INSTANCE_READY = &sHytI
+
+var _TriggerEventTypeList = &swJTg
+var _TriggerEventTypeList_member = &sYJnM
+
+var _TriggerName = &si05h
+
+var _TriggerTargetArn = &sqzmC
+
+var TriggerTargetsLimitExceededException = &sdQNh
+var TriggerTargetsLimitExceededException_message = &slOUX
+
+var UnsupportedActionForDeploymentTypeException = &sc2Bw
+var UnsupportedActionForDeploymentTypeException_message = &suXcE
+
+var _Value = &s6R8s
+
+var _Version = &so6Dg
+
+var _VersionId = &sP8iS
+
+var _WaitTimeInMins = &s7XkO
+
+var _WaitTimeInSeconds = &sRn1W
+
+var ZonalConfig = &sIrYx
+var ZonalConfig_firstZoneMonitorDurationInSeconds = &saeim
+var ZonalConfig_monitorDurationInSeconds = &sCchi
+var ZonalConfig_minimumHealthyHostsPerZone = &spCx3
+
+var AddTagsToOnPremisesInstancesInput = &sEN9k
+var AddTagsToOnPremisesInstancesInput_tags = &siS74
+var AddTagsToOnPremisesInstancesInput_instanceNames = &sLE2r
+
+var BatchGetApplicationRevisionsInput = &sDs08
+var BatchGetApplicationRevisionsInput_applicationName = &sZVE6
+var BatchGetApplicationRevisionsInput_revisions = &sVTum
+
+var BatchGetApplicationRevisionsOutput = &sd8S2
+var BatchGetApplicationRevisionsOutput_applicationName = &sSO6K
+var BatchGetApplicationRevisionsOutput_errorMessage = &scwSA
+var BatchGetApplicationRevisionsOutput_revisions = &sfE1U
+
+var BatchGetApplicationsInput = &sR8v9
+var BatchGetApplicationsInput_applicationNames = &sHulZ
+
+var BatchGetApplicationsOutput = &sDH3C
+var BatchGetApplicationsOutput_applicationsInfo = &sAsTa
+
+var BatchGetDeploymentGroupsInput = &se1Jr
+var BatchGetDeploymentGroupsInput_applicationName = &sYHNA
+var BatchGetDeploymentGroupsInput_deploymentGroupNames = &sbBJD
+
+var BatchGetDeploymentGroupsOutput = &sMOBb
+var BatchGetDeploymentGroupsOutput_deploymentGroupsInfo = &sh557
+var BatchGetDeploymentGroupsOutput_errorMessage = &s0DDE
+
+var BatchGetDeploymentInstancesInput = &smIPi
+var BatchGetDeploymentInstancesInput_deploymentId = &syVBd
+var BatchGetDeploymentInstancesInput_instanceIds = &sCVBJ
+
+var BatchGetDeploymentInstancesOutput = &sgFVk
+var BatchGetDeploymentInstancesOutput_instancesSummary = &sQuOn
+var BatchGetDeploymentInstancesOutput_errorMessage = &shN3x
+
+var BatchGetDeploymentsInput = &szDXN
+var BatchGetDeploymentsInput_deploymentIds = &s1wN4
+
+var BatchGetDeploymentsOutput = &sjuuy
+var BatchGetDeploymentsOutput_deploymentsInfo = &s6BNK
+
+var BatchGetDeploymentTargetsInput = &sBX3v
+var BatchGetDeploymentTargetsInput_deploymentId = &sGlql
+var BatchGetDeploymentTargetsInput_targetIds = &sUoQ0
+
+var BatchGetDeploymentTargetsOutput = &sjpSU
+var BatchGetDeploymentTargetsOutput_deploymentTargets = &sWgAz
+
+var BatchGetOnPremisesInstancesInput = &sIdv0
+var BatchGetOnPremisesInstancesInput_instanceNames = &sGU6g
+
+var BatchGetOnPremisesInstancesOutput = &sbI0C
+var BatchGetOnPremisesInstancesOutput_instanceInfos = &sH8V0
+
+var ContinueDeploymentInput = &s17WQ
+var ContinueDeploymentInput_deploymentId = &siVYO
+var ContinueDeploymentInput_deploymentWaitType = &sESub
+
+var CreateApplicationInput = &sInCT
+var CreateApplicationInput_applicationName = &sBfWt
+var CreateApplicationInput_computePlatform = &s1xPh
+var CreateApplicationInput_tags = &sNZ1s
+
+var CreateApplicationOutput = &sa9kL
+var CreateApplicationOutput_applicationId = &sp21Z
+
+var CreateDeploymentConfigInput = &s9hNi
+var CreateDeploymentConfigInput_deploymentConfigName = &s5EIs
+var CreateDeploymentConfigInput_minimumHealthyHosts = &slhiv
+var CreateDeploymentConfigInput_trafficRoutingConfig = &sIccd
+var CreateDeploymentConfigInput_computePlatform = &snTWj
+var CreateDeploymentConfigInput_zonalConfig = &sQv9B
+
+var CreateDeploymentConfigOutput = &szPzs
+var CreateDeploymentConfigOutput_deploymentConfigId = &sc7L2
+
+var CreateDeploymentGroupInput = &sY8QD
+var CreateDeploymentGroupInput_applicationName = &sUkLa
+var CreateDeploymentGroupInput_deploymentGroupName = &sqQBj
+var CreateDeploymentGroupInput_deploymentConfigName = &sNwKc
+var CreateDeploymentGroupInput_ec2TagFilters = &sFbjl
+var CreateDeploymentGroupInput_onPremisesInstanceTagFilters = &sXszd
+var CreateDeploymentGroupInput_autoScalingGroups = &swQkT
+var CreateDeploymentGroupInput_serviceRoleArn = &sAQkO
+var CreateDeploymentGroupInput_triggerConfigurations = &sgIEj
+var CreateDeploymentGroupInput_alarmConfiguration = &sZrYF
+var CreateDeploymentGroupInput_autoRollbackConfiguration = &sRX8C
+var CreateDeploymentGroupInput_outdatedInstancesStrategy = &sNmPH
+var CreateDeploymentGroupInput_deploymentStyle = &s1jEe
+var CreateDeploymentGroupInput_blueGreenDeploymentConfiguration = &sOt7G
+var CreateDeploymentGroupInput_loadBalancerInfo = &sBH2A
+var CreateDeploymentGroupInput_ec2TagSet = &sJZff
+var CreateDeploymentGroupInput_ecsServices = &s77Hp
+var CreateDeploymentGroupInput_onPremisesTagSet = &sWKdu
+var CreateDeploymentGroupInput_tags = &sWU1J
+var CreateDeploymentGroupInput_ec2DeploymentOptions = &sJguV
+var CreateDeploymentGroupInput_deploymentQueue = &szYK4
+var CreateDeploymentGroupInput_terminationHookEnabled = &shLoN
+
+var CreateDeploymentGroupOutput = &sIhpK
+var CreateDeploymentGroupOutput_deploymentGroupId = &sLbal
+
+var CreateDeploymentInput = &sRJcQ
+var CreateDeploymentInput_applicationName = &sXWTO
+var CreateDeploymentInput_deploymentGroupName = &stsZF
+var CreateDeploymentInput_revision = &sNOhR
+var CreateDeploymentInput_deploymentConfigName = &sjBtL
+var CreateDeploymentInput_description = &spPzJ
+var CreateDeploymentInput_ignoreApplicationStopFailures = &sOxmg
+var CreateDeploymentInput_targetInstances = &smYap
+var CreateDeploymentInput_autoRollbackConfiguration = &sYcNb
+var CreateDeploymentInput_updateOutdatedInstancesOnly = &sx7uB
+var CreateDeploymentInput_fileExistsBehavior = &sdnfT
+var CreateDeploymentInput_deploymentMode = &sX53q
+var CreateDeploymentInput_overrideAlarmConfiguration = &s8jjJ
+var CreateDeploymentInput_ec2DeploymentOptions = &sebFs
+var CreateDeploymentInput_priority = &s6D96
+
+var CreateDeploymentOutput = &sWtjP
+var CreateDeploymentOutput_deploymentId = &sj6KQ
+
+var DeleteApplicationInput = &syeFg
+var DeleteApplicationInput_applicationName = &sEa6T
+
+var DeleteDeploymentConfigInput = &sMRus
+var DeleteDeploymentConfigInput_deploymentConfigName = &sCjFz
+
+var DeleteDeploymentGroupInput = &sgiQw
+var DeleteDeploymentGroupInput_applicationName = &sD4Vc
+var DeleteDeploymentGroupInput_deploymentGroupName = &swDs8
+
+var DeleteDeploymentGroupOutput = &sTFcv
+var DeleteDeploymentGroupOutput_hooksNotCleanedUp = &sxUL4
+
+var DeleteGitHubAccountTokenInput = &sMMyn
+var DeleteGitHubAccountTokenInput_tokenName = &svYkE
+
+var DeleteGitHubAccountTokenOutput = &s01sv
+var DeleteGitHubAccountTokenOutput_tokenName = &soz1f
+
+var DeleteResourcesByExternalIdInput = &sLusw
+var DeleteResourcesByExternalIdInput_externalId = &smfJA
+
+var DeleteResourcesByExternalIdOutput = &shpPZ
+
+var DeregisterOnPremisesInstanceInput = &sFvZN
+var DeregisterOnPremisesInstanceInput_instanceName = &swDyk
+
+var GetApplicationInput = &sC1yU
+var GetApplicationInput_applicationName = &sfKyo
+
+var GetApplicationOutput = &sWKuD
+var GetApplicationOutput_application = &sXrsr
+
+var GetApplicationRevisionInput = &sJR69
+var GetApplicationRevisionInput_applicationName = &sUWcT
+var GetApplicationRevisionInput_revision = &sD1tY
+
+var GetApplicationRevisionOutput = &s5wDZ
+var GetApplicationRevisionOutput_applicationName = &szaSy
+var GetApplicationRevisionOutput_revision = &sFXsH
+var GetApplicationRevisionOutput_revisionInfo = &s8Gml
+
+var GetDeploymentConfigInput = &s2Koh
+var GetDeploymentConfigInput_deploymentConfigName = &ssvPt
+
+var GetDeploymentConfigOutput = &s6EeC
+var GetDeploymentConfigOutput_deploymentConfigInfo = &sJm4N
+
+var GetDeploymentGroupInput = &sakMU
+var GetDeploymentGroupInput_applicationName = &sfEtE
+var GetDeploymentGroupInput_deploymentGroupName = &s7n1W
+
+var GetDeploymentGroupOutput = &syxtt
+var GetDeploymentGroupOutput_deploymentGroupInfo = &s9sVl
+
+var GetDeploymentInput = &sj3dT
+var GetDeploymentInput_deploymentId = &sZoTL
+
+var GetDeploymentInstanceInput = &siaQV
+var GetDeploymentInstanceInput_deploymentId = &sMpV4
+var GetDeploymentInstanceInput_instanceId = &seFMm
+
+var GetDeploymentInstanceOutput = &sTs3a
+var GetDeploymentInstanceOutput_instanceSummary = &sCh2t
+
+var GetDeploymentOutput = &srGqI
+var GetDeploymentOutput_deploymentInfo = &skImT
+
+var GetDeploymentTargetInput = &sz393
+var GetDeploymentTargetInput_deploymentId = &sI29D
+var GetDeploymentTargetInput_targetId = &sUL6j
+
+var GetDeploymentTargetOutput = &sdCKv
+var GetDeploymentTargetOutput_deploymentTarget = &sd6zp
+
+var GetOnPremisesInstanceInput = &szzFW
+var GetOnPremisesInstanceInput_instanceName = &suOvb
+
+var GetOnPremisesInstanceOutput = &sieq1
+var GetOnPremisesInstanceOutput_instanceInfo = &sNCXL
+
+var ListApplicationRevisionsInput = &sXc7a
+var ListApplicationRevisionsInput_applicationName = &sNDW5
+var ListApplicationRevisionsInput_sortBy = &ssGwI
+var ListApplicationRevisionsInput_sortOrder = &swfQs
+var ListApplicationRevisionsInput_s3Bucket = &sEHnZ
+var ListApplicationRevisionsInput_s3KeyPrefix = &sqG3x
+var ListApplicationRevisionsInput_deployed = &sePKl
+var ListApplicationRevisionsInput_nextToken = &s6Lqb
+
+var ListApplicationRevisionsOutput = &sAq1V
+var ListApplicationRevisionsOutput_revisions = &snu9J
+var ListApplicationRevisionsOutput_nextToken = &syiYT
+
+var ListApplicationsInput = &smHq4
+var ListApplicationsInput_nextToken = &spuPs
+
+var ListApplicationsOutput = &sP2GZ
+var ListApplicationsOutput_applications = &skNLs
+var ListApplicationsOutput_nextToken = &suX1J
+
+var ListDeploymentConfigsInput = &sSSVA
+var ListDeploymentConfigsInput_nextToken = &s3yUh
+
+var ListDeploymentConfigsOutput = &scmw9
+var ListDeploymentConfigsOutput_deploymentConfigsList = &sPjrg
+var ListDeploymentConfigsOutput_nextToken = &sNrFl
+
+var ListDeploymentGroupsInput = &s7J9V
+var ListDeploymentGroupsInput_applicationName = &sRliI
+var ListDeploymentGroupsInput_nextToken = &sb1dJ
+
+var ListDeploymentGroupsOutput = &sK4h9
+var ListDeploymentGroupsOutput_applicationName = &sL7uD
+var ListDeploymentGroupsOutput_deploymentGroups = &sPJXY
+var ListDeploymentGroupsOutput_nextToken = &sEpVI
+
+var ListDeploymentInstancesInput = &sOoHk
+var ListDeploymentInstancesInput_deploymentId = &s9Y78
+var ListDeploymentInstancesInput_nextToken = &sLDj0
+var ListDeploymentInstancesInput_instanceStatusFilter = &sfiF4
+var ListDeploymentInstancesInput_instanceTypeFilter = &sdRi2
+
+var ListDeploymentInstancesOutput = &s0h89
+var ListDeploymentInstancesOutput_instancesList = &sWHC9
+var ListDeploymentInstancesOutput_nextToken = &skatH
+
+var ListDeploymentsInput = &s93YD
+var ListDeploymentsInput_applicationName = &scu2U
+var ListDeploymentsInput_deploymentGroupName = &sS2Zy
+var ListDeploymentsInput_externalId = &sVMKS
+var ListDeploymentsInput_includeOnlyStatuses = &sWiYK
+var ListDeploymentsInput_createTimeRange = &sjnXt
+var ListDeploymentsInput_nextToken = &sKwpZ
+
+var ListDeploymentsOutput = &sWBAd
+var ListDeploymentsOutput_deployments = &sXv4G
+var ListDeploymentsOutput_nextToken = &snhy9
+
+var ListDeploymentTargetsInput = &sFEDQ
+var ListDeploymentTargetsInput_deploymentId = &stPO7
+var ListDeploymentTargetsInput_nextToken = &sF12a
+var ListDeploymentTargetsInput_targetFilters = &sygls
+
+var ListDeploymentTargetsOutput = &s77pP
+var ListDeploymentTargetsOutput_targetIds = &spyX9
+var ListDeploymentTargetsOutput_nextToken = &sqIkO
+
+var ListGitHubAccountTokenNamesInput = &stRHb
+var ListGitHubAccountTokenNamesInput_nextToken = &smi0T
+
+var ListGitHubAccountTokenNamesOutput = &s96j0
+var ListGitHubAccountTokenNamesOutput_tokenNameList = &snzuC
+var ListGitHubAccountTokenNamesOutput_nextToken = &sxpjR
+
+var ListOnPremisesInstancesInput = &ssK7U
+var ListOnPremisesInstancesInput_registrationStatus = &sJyVP
+var ListOnPremisesInstancesInput_tagFilters = &szYkS
+var ListOnPremisesInstancesInput_nextToken = &sxNNk
+
+var ListOnPremisesInstancesOutput = &srOKr
+var ListOnPremisesInstancesOutput_instanceNames = &se22L
+var ListOnPremisesInstancesOutput_nextToken = &sSMfn
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_ResourceArn = &se0xn
+var ListTagsForResourceInput_NextToken = &sHXFg
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_Tags = &si1yv
+var ListTagsForResourceOutput_NextToken = &sbkjO
+
+var PutLifecycleEventHookExecutionStatusInput = &suxoV
+var PutLifecycleEventHookExecutionStatusInput_deploymentId = &srwZd
+var PutLifecycleEventHookExecutionStatusInput_lifecycleEventHookExecutionId = &sTWVL
+var PutLifecycleEventHookExecutionStatusInput_status = &sMvTX
+
+var PutLifecycleEventHookExecutionStatusOutput = &sbbNP
+var PutLifecycleEventHookExecutionStatusOutput_lifecycleEventHookExecutionId = &sLcoY
+
+var RegisterApplicationRevisionInput = &sG3S7
+var RegisterApplicationRevisionInput_applicationName = &spk57
+var RegisterApplicationRevisionInput_description = &sIrQI
+var RegisterApplicationRevisionInput_revision = &s9Qab
+
+var RegisterOnPremisesInstanceInput = &spA0N
+var RegisterOnPremisesInstanceInput_instanceName = &sbbcX
+var RegisterOnPremisesInstanceInput_iamSessionArn = &s5DaB
+var RegisterOnPremisesInstanceInput_iamUserArn = &sWTdl
+
+var RemoveTagsFromOnPremisesInstancesInput = &s4sHO
+var RemoveTagsFromOnPremisesInstancesInput_tags = &sD94z
+var RemoveTagsFromOnPremisesInstancesInput_instanceNames = &smRhf
+
+var SkipWaitTimeForInstanceTerminationInput = &sHyvu
+var SkipWaitTimeForInstanceTerminationInput_deploymentId = &spmN3
+
+var StopDeploymentInput = &sHQNP
+var StopDeploymentInput_deploymentId = &swVs5
+var StopDeploymentInput_autoRollbackEnabled = &skyiG
+
+var StopDeploymentOutput = &sCp7p
+var StopDeploymentOutput_status = &sDFBZ
+var StopDeploymentOutput_statusMessage = &soldi
+
+var TagResourceInput = &sC116
+var TagResourceInput_ResourceArn = &s1qS3
+var TagResourceInput_Tags = &sKSNS
+
+var TagResourceOutput = &sSplO
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_ResourceArn = &ssuQ9
+var UntagResourceInput_TagKeys = &s6zNB
+
+var UntagResourceOutput = &sXYR6
+
+var UpdateApplicationInput = &s8HhM
+var UpdateApplicationInput_applicationName = &sfuGb
+var UpdateApplicationInput_newApplicationName = &sCCrs
+
+var UpdateDeploymentGroupInput = &sX4Dn
+var UpdateDeploymentGroupInput_applicationName = &sEQxM
+var UpdateDeploymentGroupInput_currentDeploymentGroupName = &sgUnP
+var UpdateDeploymentGroupInput_newDeploymentGroupName = &srqso
+var UpdateDeploymentGroupInput_deploymentConfigName = &s8E7K
+var UpdateDeploymentGroupInput_ec2TagFilters = &ssjYL
+var UpdateDeploymentGroupInput_onPremisesInstanceTagFilters = &sVdA6
+var UpdateDeploymentGroupInput_autoScalingGroups = &sb64u
+var UpdateDeploymentGroupInput_serviceRoleArn = &sAQGU
+var UpdateDeploymentGroupInput_triggerConfigurations = &s8Q13
+var UpdateDeploymentGroupInput_alarmConfiguration = &sYRyp
+var UpdateDeploymentGroupInput_autoRollbackConfiguration = &s6VzO
+var UpdateDeploymentGroupInput_outdatedInstancesStrategy = &sjj52
+var UpdateDeploymentGroupInput_deploymentStyle = &sIiOn
+var UpdateDeploymentGroupInput_blueGreenDeploymentConfiguration = &snuQn
+var UpdateDeploymentGroupInput_loadBalancerInfo = &s2nqV
+var UpdateDeploymentGroupInput_ec2TagSet = &sW5wI
+var UpdateDeploymentGroupInput_ecsServices = &sSShx
+var UpdateDeploymentGroupInput_onPremisesTagSet = &sJQGf
+var UpdateDeploymentGroupInput_ec2DeploymentOptions = &sjJBA
+var UpdateDeploymentGroupInput_deploymentQueue = &s8plc
+var UpdateDeploymentGroupInput_terminationHookEnabled = &sspbr
+
+var UpdateDeploymentGroupOutput = &s6arY
+var UpdateDeploymentGroupOutput_hooksNotCleanedUp = &sOtbR
+
+var CodeDeploy_20141006 = &smithy.ServiceSchema{Schema: &spsff, Version: "2014-10-06"}

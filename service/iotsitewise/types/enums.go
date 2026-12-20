@@ -50,6 +50,27 @@ func (ApplicationStatus) Values() []ApplicationStatus {
 	}
 }
 
+type ArtifactsPersistenceStatus string
+
+// Enum values for ArtifactsPersistenceStatus
+const (
+	ArtifactsPersistenceStatusAvailable ArtifactsPersistenceStatus = "AVAILABLE"
+	ArtifactsPersistenceStatusDeleting  ArtifactsPersistenceStatus = "DELETING"
+	ArtifactsPersistenceStatusDeleted   ArtifactsPersistenceStatus = "DELETED"
+)
+
+// Values returns all known values for ArtifactsPersistenceStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ArtifactsPersistenceStatus) Values() []ArtifactsPersistenceStatus {
+	return []ArtifactsPersistenceStatus{
+		"AVAILABLE",
+		"DELETING",
+		"DELETED",
+	}
+}
+
 type AssetErrorCode string
 
 // Enum values for AssetErrorCode

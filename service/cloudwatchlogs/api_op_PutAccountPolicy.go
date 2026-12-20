@@ -11,9 +11,12 @@ import (
 )
 
 // Creates an account-level data protection policy, subscription filter policy,
-// field index policy, transformer policy, or metric extraction policy that applies
-// to all log groups, a subset of log groups, or a data source name and type
-// combination in the account.
+// field index policy, transformer policy, metric extraction policy, or retention
+// policy that applies to all log groups, a subset of log groups, or a data source
+// name and type combination in the account. Account-level policies are
+// Region-specific: a policy applies only to log groups in the Region where you
+// create it. To apply a policy across multiple Regions, create the policy
+// separately in each Region.
 //
 // PutAccountPolicy is an account-wide administrative operation intended for
 // CloudWatch Logs administrators. Because it affects all log groups (or a broad
@@ -30,7 +33,7 @@ import (
 //     specified in either the account-level or the log-group-level policy is masked.
 //
 //   - Subscription filters — Account-level and log-group-level subscription
-//     filters are additive. A log group can have up to 1 account-level and up to 2
+//     filters are additive. A log group can have up to 1 account-level and up to 5
 //     log-group-level subscription filters.
 //
 //   - Transformers — A log-group-level transformer overrides the account-level
@@ -47,6 +50,9 @@ import (
 //   - Metric extraction policies — Metric extraction policies are account-level
 //     only and have no log-group-level equivalent, so no conflict resolution applies.
 //
+//   - Retention policies — An account-level retention policy overrides the
+//     retention setting of the log group.
+//
 // For field index policies, you can configure indexed fields as facets to enable
 // interactive exploration of your logs. Facets provide value distributions and
 // counts for indexed fields in the CloudWatch Logs Insights console without
@@ -59,7 +65,11 @@ import (
 //     logs:PutDataProtectionPolicy and logs:PutAccountPolicy permissions.
 //
 //   - To create a subscription filter policy, you must have the
-//     logs:PutSubscriptionFilter and logs:PutAccountPolicy permissions.
+//     logs:PutSubscriptionFilter and logs:PutAccountPolicy permissions. For a policy
+//     that delivers to an OpenTelemetry Protocol (OTLP) endpoint, you must also have
+//     secretsmanager:GetSecretValue permission on the secret that the policy
+//     references. You must also have kms:Decrypt permission on its key. If you can't
+//     read the secret, the request fails with AccessDeniedException .
 //
 //   - To create a transformer policy, you must have the logs:PutTransformer and
 //     logs:PutAccountPolicy permissions.
@@ -72,6 +82,10 @@ import (
 //
 //   - To create a metric extraction policy, you must have the
 //     logs:PutMetricExtractionPolicy and logs:PutAccountPolicy permissions.
+//
+//   - To create a retention policy, you must have the logs:PutRetentionPolicy and
+//     logs:PutAccountPolicy permissions. A dry run requires the same permissions as
+//     the operation that it previews, and no additional permissions.
 //
 // # Data protection policy
 //
@@ -112,11 +126,12 @@ import (
 // # Subscription filter policy
 //
 // A subscription filter policy sets up a real-time feed of log events from
-// CloudWatch Logs to other Amazon Web Services services. Account-level
-// subscription filter policies apply to both existing log groups and log groups
-// that are created later in this account. Supported destinations are Kinesis Data
-// Streams, Firehose, and Lambda. When log events are sent to the receiving
-// service, they are Base64 encoded and compressed with the GZIP format.
+// CloudWatch Logs to other Amazon Web Services services or to an OTLP endpoint.
+// Account-level subscription filter policies apply to both existing log groups and
+// log groups that are created later in this account. CloudWatch Logs Base64
+// encodes log events and compresses them with the GZIP format before it sends them
+// to an Amazon Web Services destination. For an OTLP endpoint, CloudWatch Logs
+// sends OTLP protobuf payloads compressed with the GZIP format.
 //
 // The following destinations are supported for subscription filters:
 //
@@ -133,11 +148,15 @@ import (
 //     cross-account delivery. Kinesis Data Streams and Firehose are supported as
 //     logical destinations.
 //
+//   - An HTTPS endpoint that accepts OTLP data, such as a third-party
+//     observability platform. Specify it with OtlpDestination instead of
+//     DestinationArn .
+//
 // Each account can have one account-level subscription filter policy per Region.
 // If you are updating an existing filter, you must specify the correct name in
 // PolicyName . To perform a PutAccountPolicy subscription filter operation for
-// any destination except a Lambda function, you must also have the iam:PassRole
-// permission.
+// any destination except a Lambda function or an OTLP endpoint, you must also have
+// the iam:PassRole permission.
 //
 // # Transformer policy
 //
@@ -365,12 +384,58 @@ import (
 //     IN policy for prefix "/aws" because the set of log groups matching "/aws" is
 //     not a subset of the log groups matching "/aws/lambda" .
 //
+// # Retention policy
+//
+// A retention policy sets the retention period for log groups in your account.
+// You can use an account-level retention policy to set a default retention period
+// for all log groups in the account, or for a subset of log groups that you
+// specify with the selectionCriteria parameter. CloudWatch Logs automatically
+// deletes log events that are older than the retention period.
+//
+// Each account can have up to 20 account-level retention policies in each Region.
+// To scope a retention policy to a subset of log groups, use LogGroupNamePrefix
+// in selectionCriteria . Retention policies support log group name prefixes only.
+// If you omit selectionCriteria , the policy applies to all log groups in the
+// account.
+//
+// Unlike other account-level policy types, retention policies can have
+// overlapping selection criteria. When more than one retention policy applies to a
+// log group, the policy with the longest retention period is used. A policy that
+// specifies NEVER_EXPIRE is treated as the longest retention period. This lets
+// you set a baseline retention period for the account, apply longer retention
+// periods to specific log groups, and exempt specific log groups from expiring at
+// all. If two policies that apply to the same log group specify the same retention
+// period, the policy that was created first is the one reported in
+// retentionPolicyName .
+//
+// Account-level retention policies require a minimum retention period of 30 days.
+//
+// A retention policy takes effect 24 hours after you create it. If you update a
+// policy, the new retention period takes effect 24 hours after the update, and the
+// previous retention period stays in effect until then. During this period,
+// DescribeLogGroups and log event expiration use the retention period that is
+// currently in effect, but a dry run reports the impact as if the policy were
+// already in effect.
+//
+// Before you create, update, or delete a retention policy, you can specify true
+// for dryRun to preview how many log groups would have a longer, shorter, or
+// unchanged retention period. For more information, see [DryRunResult].
+//
+// An account-level retention policy replaces the retention period set on a log
+// group, including when the log group's own retention period is longer. For
+// example, if a log group is set to retain log events for 10 years and you create
+// a retention policy that sets a 90-day retention period for that log group,
+// CloudWatch Logs deletes the log events in that log group that are older than 90
+// days. Specify true for dryRun to see which log groups would have a shorter
+// retention period before you create or update the policy.
+//
 // [PutDestination]: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDestination.html
 // [PutTransformer]: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutTransformer.html
 // [GetLogFields]: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_GetLogFields.html
 // [PutDataProtectionPolicy]: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDataProtectionPolicy.html
 // [FilterLogEvents]: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_FilterLogEvents.html
-// [Processors that you can use]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-Processors
+// [Processors that you can use]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html
+// [DryRunResult]: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_DryRunResult.html
 // [GetLogEvents]: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_GetLogEvents.html
 // [field index quota]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogs-Field-Indexing-Syntax
 // [PutIndexPolicy]: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutIndexPolicy.html
@@ -436,8 +501,9 @@ type PutAccountPolicyInput struct {
 	// A subscription filter policy can include the following attributes in a JSON
 	// block:
 	//
-	//   - DestinationArn The ARN of the destination to deliver log events to.
-	//   Supported destinations are:
+	//   - DestinationArn The ARN of the destination to deliver log events to. Specify
+	//   either DestinationArn or OtlpDestination , not both. Supported destinations
+	//   are:
 	//
 	//   - An Kinesis Data Streams data stream in the same account as the subscription
 	//   policy, for same-account delivery.
@@ -455,7 +521,26 @@ type PutAccountPolicyInput struct {
 	//   - RoleArn The ARN of an IAM role that grants CloudWatch Logs permissions to
 	//   deliver ingested log events to the destination stream. You don't need to provide
 	//   the ARN when you are working with a logical destination for cross-account
-	//   delivery.
+	//   delivery. Don't specify RoleArn with OtlpDestination .
+	//
+	//   - OtlpDestination The OTLP endpoint to deliver log events to, instead of
+	//   DestinationArn . It takes the same fields as [OtlpDestinationConfiguration], with names that start with an
+	//   uppercase letter:
+	//
+	//   - Endpoint , LogsEndpoint , and TracesEndpoint .
+	//
+	//   - MaxPayloadSizeInBytes .
+	//
+	//   - Headers . The keys are header names, which you specify as you want them sent.
+	//
+	//   - Authentication , with exactly one of ApiKey (with HeaderName and SecretArn
+	//   ), BearerToken (with SecretArn ), or HttpBasic (with Username and SecretArn ).
+	//
+	// The same rules apply as for otlpDestination in [PutSubscriptionFilter]. The secret and its key must
+	//   allow CloudWatch Logs to read them, as described in [HttpAuthentication]. Before it creates the
+	//   policy, CloudWatch Logs validates the configuration, checks that both you and
+	//   CloudWatch Logs can read the secret, and sends a test request to each endpoint.
+	//   The policy is created only if all checks succeed.
 	//
 	//   - FilterPattern A filter pattern for subscribing to a filtered stream of log
 	//   events.
@@ -464,6 +549,12 @@ type PutAccountPolicyInput struct {
 	//   default, log data is grouped by log stream, but the grouping can be set to
 	//   Random for a more even distribution. This property is only applicable when the
 	//   destination is an Kinesis Data Streams data stream.
+	//
+	//   - FieldSelectionCriteria To send only some signals to an OTLP endpoint, test
+	//   @data_format in this field. For example, @data_format = "AWS-OTEL-TRACE-V1"
+	//   sends only spans. If you specify only a LogsEndpoint or only a TracesEndpoint
+	//   , this field is required and must exclude the signal that has no endpoint.
+	//   EmitSystemFields can't be used with OtlpDestination .
 	//
 	// Transformer policy
 	//
@@ -492,8 +583,34 @@ type PutAccountPolicyInput struct {
 	// FIELD_INDEX and FACET . Field names within Fields and FieldsV2 must be mutually
 	// exclusive.
 	//
+	// Retention policy
+	//
+	// A retention policy must include the following attributes in a JSON block:
+	//
+	// retentionInDays The number of days to retain log events. Valid values are 30,
+	// 60, 90, 120, 150, 180, 365, 400, 545, 731, 1096, 1827, 2192, 2557, 2922, 3288,
+	// and 3653. To retain log events indefinitely, specify the string NEVER_EXPIRE .
+	//
+	// enforcementMode Specifies which log groups the policy applies to. Valid values
+	// are NEW_ONLY and RETROACTIVE .
+	//
+	// RETROACTIVE applies the policy to every log group that matches the selection
+	// criteria, including log groups that existed before you created the policy.
+	//
+	// NEW_ONLY applies the policy only to log groups that are created after you
+	// create the policy. Log groups that already existed when you created the policy
+	// keep their own retention period.
+	//
+	// The following is an example of a retention policy document.
+	//
+	//     "policyDocument": "{\"retentionInDays\": 90, \"enforcementMode\":
+	//     \"RETROACTIVE\"}"
+	//
 	// [PutDestination]: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDestination.html
-	// [Processors that you can use]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-Processors
+	// [HttpAuthentication]: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_HttpAuthentication.html
+	// [OtlpDestinationConfiguration]: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_OtlpDestinationConfiguration.html
+	// [PutSubscriptionFilter]: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutSubscriptionFilter.html
+	// [Processors that you can use]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html
 	// [Types of data that you can mask]: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data-types.html
 	//
 	// This member is required.
@@ -510,6 +627,15 @@ type PutAccountPolicyInput struct {
 	// This member is required.
 	PolicyType types.PolicyType
 
+	// Specifies whether to preview the impact of the policy without creating or
+	// updating it. If you specify true , CloudWatch Logs validates the request, does
+	// not save the policy, and returns the estimated impact in dryRunResult instead
+	// of accountPolicy . The default is false .
+	//
+	// Specifying dryRun is valid only when you specify RETENTION_POLICY for policyType
+	// . Only one dry run can be in progress for an account at a time.
+	DryRun bool
+
 	// Currently the only valid value for this parameter is ALL , which specifies that
 	// the data protection policy applies to all log groups in the account. If you omit
 	// this parameter, the default of ALL is used.
@@ -519,8 +645,8 @@ type PutAccountPolicyInput struct {
 	// account or a data source name and type combination.
 	//
 	// Specifying selectionCriteria is valid only when you specify
-	// SUBSCRIPTION_FILTER_POLICY , FIELD_INDEX_POLICY or TRANSFORMER_POLICY for
-	// policyType .
+	// SUBSCRIPTION_FILTER_POLICY , FIELD_INDEX_POLICY , TRANSFORMER_POLICY , or
+	// RETENTION_POLICY for policyType .
 	//
 	//   - If policyType is SUBSCRIPTION_FILTER_POLICY , the only supported
 	//   selectionCriteria filter is LogGroupName NOT IN []
@@ -537,6 +663,10 @@ type PutAccountPolicyInput struct {
 	//
 	// When you specify selectionCriteria for a field index policy you can use either
 	//   LogGroupNamePrefix by itself or DataSourceName and DataSourceType together.
+	//
+	//   - If policyType is RETENTION_POLICY , the only supported selectionCriteria
+	//   filter is LogGroupNamePrefix . If you omit selectionCriteria , the retention
+	//   policy applies to all log groups in the account.
 	//
 	// The selectionCriteria string can be up to 25KB in length. The length is
 	// determined by using its UTF-8 bytes.
@@ -557,6 +687,9 @@ func (v *PutAccountPolicyInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *PutAccountPolicyInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != false {
+		s.WriteBool(schemas.PutAccountPolicyRequest_dryRun, v.DryRun)
+	}
 	if v.PolicyDocument != nil {
 		s.WriteString(schemas.PutAccountPolicyRequest_policyDocument, *v.PolicyDocument)
 	}
@@ -579,6 +712,10 @@ type PutAccountPolicyOutput struct {
 	// The account policy that you created.
 	AccountPolicy *types.AccountPolicy
 
+	// The estimated impact of the policy on log groups in the account. This field is
+	// returned only when the request specifies dryRun as true .
+	DryRunResult *types.DryRunResult
+
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
 
@@ -597,6 +734,11 @@ func (v *PutAccountPolicyOutput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.AccountPolicy.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.DryRunResult != nil {
+		s.WriteStruct(schemas.PutAccountPolicyResponse_dryRunResult)
+		v.DryRunResult.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 func (v *PutAccountPolicyOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.PutAccountPolicyResponse, func(s *smithy.Schema) error {
@@ -604,6 +746,9 @@ func (v *PutAccountPolicyOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.PutAccountPolicyResponse_accountPolicy:
 			v.AccountPolicy = &types.AccountPolicy{}
 			return v.AccountPolicy.Deserialize(d)
+		case schemas.PutAccountPolicyResponse_dryRunResult:
+			v.DryRunResult = &types.DryRunResult{}
+			return v.DryRunResult.Deserialize(d)
 		}
 		return nil
 	})

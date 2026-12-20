@@ -51,6 +51,12 @@ type CreateTestInput struct {
 	// The stop conditions for the test.
 	StopConditions []types.StopCondition
 
+	// The version of a custom test template to create the test from. If you don't
+	// specify a version, the test uses the latest version. Member accounts can use
+	// only the latest version of a shared test template, and recommended test
+	// templates have only version 1.
+	TestTemplateVersion *string
+
 	noSmithyDocumentSerde
 }
 
@@ -66,16 +72,23 @@ func (v *CreateTestInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.LoggingConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTestParameters(s, schemas.CreateTestRequest_parameters, v.Parameters)
+	if v.Parameters != nil {
+		serializeTestParameters(s, schemas.CreateTestRequest_parameters, v.Parameters)
+	}
 	if v.RoleName != nil {
 		s.WriteString(schemas.CreateTestRequest_roleName, *v.RoleName)
 	}
 	if v.ServiceArn != nil {
 		s.WriteString(schemas.CreateTestRequest_serviceArn, *v.ServiceArn)
 	}
-	serializeStopConditionList(s, schemas.CreateTestRequest_stopConditions, v.StopConditions)
+	if v.StopConditions != nil {
+		serializeStopConditionList(s, schemas.CreateTestRequest_stopConditions, v.StopConditions)
+	}
 	if v.TestTemplateArn != nil {
 		s.WriteString(schemas.CreateTestRequest_testTemplateArn, *v.TestTemplateArn)
+	}
+	if v.TestTemplateVersion != nil {
+		s.WriteString(schemas.CreateTestRequest_testTemplateVersion, *v.TestTemplateVersion)
 	}
 }
 

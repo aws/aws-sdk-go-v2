@@ -189,6 +189,13 @@ func TestCheckResponseSnapshot_CreateLocationAzureBlob(t *testing.T) {
 		SasConfiguration: &types.AzureBlobSasConfiguration{
 			Token: ptr.String("__Token__"),
 		},
+		FederatedIdentity: &types.AzureFederatedIdentityConfig{
+			AwsIamRole: ptr.String("__AwsIamRole__"),
+			AzureOidc: &types.AzureOidcConfig{
+				TenantId: ptr.String("__TenantId__"),
+				ClientId: ptr.String("__ClientId__"),
+			},
+		},
 		BlobType:     types.AzureBlobType("BLOCK"),
 		AccessTier:   types.AzureAccessTier("HOT"),
 		Subdirectory: ptr.String("__Subdirectory__"),
@@ -612,6 +619,17 @@ func TestCheckResponseSnapshot_CreateLocationObjectStorage(t *testing.T) {
 		BucketName:     ptr.String("__BucketName__"),
 		AccessKey:      ptr.String("__AccessKey__"),
 		SecretKey:      ptr.String("__SecretKey__"),
+		FederatedIdentity: &types.ObjectStorageFederatedIdentityConfig{
+			AwsIamRole: ptr.String("__AwsIamRole__"),
+			ExternalIdentity: &types.ObjectStorageExternalIdentityConfig{
+				GoogleOidc: &types.GoogleOidcConfig{
+					ProjectName:          ptr.String("__ProjectName__"),
+					ProjectNumber:        ptr.String("__ProjectNumber__"),
+					IdentityPoolName:     ptr.String("__IdentityPoolName__"),
+					IdentityProviderName: ptr.String("__IdentityProviderName__"),
+				},
+			},
+		},
 		AgentArns: []string{
 			"__Member__",
 			"__Member__",
@@ -779,6 +797,7 @@ func TestCheckResponseSnapshot_CreateTask(t *testing.T) {
 			TransferMode:                types.TransferMode("CHANGED"),
 			SecurityDescriptorCopyFlags: types.SmbSecurityDescriptorCopyFlags("NONE"),
 			ObjectTags:                  types.ObjectTags("PRESERVE"),
+			ObjectMetadata:              types.ObjectMetadata("PRESERVE"),
 		},
 		Excludes: []types.FilterRule{
 			{
@@ -973,8 +992,15 @@ func TestCheckResponseSnapshot_DescribeLocationAzureBlob(t *testing.T) {
 		LocationArn:        ptr.String("__LocationArn__"),
 		LocationUri:        ptr.String("__LocationUri__"),
 		AuthenticationType: types.AzureBlobAuthenticationType("SAS"),
-		BlobType:           types.AzureBlobType("BLOCK"),
-		AccessTier:         types.AzureAccessTier("HOT"),
+		FederatedIdentity: &types.AzureFederatedIdentityConfig{
+			AwsIamRole: ptr.String("__AwsIamRole__"),
+			AzureOidc: &types.AzureOidcConfig{
+				TenantId: ptr.String("__TenantId__"),
+				ClientId: ptr.String("__ClientId__"),
+			},
+		},
+		BlobType:   types.AzureBlobType("BLOCK"),
+		AccessTier: types.AzureAccessTier("HOT"),
 		AgentArns: []string{
 			"__Member__",
 			"__Member__",
@@ -1325,9 +1351,20 @@ func TestCheckResponseSnapshot_DescribeLocationNfs(t *testing.T) {
 
 func TestCheckResponseSnapshot_DescribeLocationObjectStorage(t *testing.T) {
 	want := &DescribeLocationObjectStorageOutput{
-		LocationArn:    ptr.String("__LocationArn__"),
-		LocationUri:    ptr.String("__LocationUri__"),
-		AccessKey:      ptr.String("__AccessKey__"),
+		LocationArn: ptr.String("__LocationArn__"),
+		LocationUri: ptr.String("__LocationUri__"),
+		AccessKey:   ptr.String("__AccessKey__"),
+		FederatedIdentity: &types.ObjectStorageFederatedIdentityConfig{
+			AwsIamRole: ptr.String("__AwsIamRole__"),
+			ExternalIdentity: &types.ObjectStorageExternalIdentityConfig{
+				GoogleOidc: &types.GoogleOidcConfig{
+					ProjectName:          ptr.String("__ProjectName__"),
+					ProjectNumber:        ptr.String("__ProjectNumber__"),
+					IdentityPoolName:     ptr.String("__IdentityPoolName__"),
+					IdentityProviderName: ptr.String("__IdentityProviderName__"),
+				},
+			},
+		},
 		ServerPort:     ptr.Int32(1),
 		ServerProtocol: types.ObjectStorageServerProtocol("HTTPS"),
 		AgentArns: []string{
@@ -1484,6 +1521,7 @@ func TestCheckResponseSnapshot_DescribeTask(t *testing.T) {
 			TransferMode:                types.TransferMode("CHANGED"),
 			SecurityDescriptorCopyFlags: types.SmbSecurityDescriptorCopyFlags("NONE"),
 			ObjectTags:                  types.ObjectTags("PRESERVE"),
+			ObjectMetadata:              types.ObjectMetadata("PRESERVE"),
 		},
 		Excludes: []types.FilterRule{
 			{
@@ -1596,6 +1634,7 @@ func TestCheckResponseSnapshot_DescribeTaskExecution(t *testing.T) {
 			TransferMode:                types.TransferMode("CHANGED"),
 			SecurityDescriptorCopyFlags: types.SmbSecurityDescriptorCopyFlags("NONE"),
 			ObjectTags:                  types.ObjectTags("PRESERVE"),
+			ObjectMetadata:              types.ObjectMetadata("PRESERVE"),
 		},
 		Excludes: []types.FilterRule{
 			{
@@ -1986,6 +2025,7 @@ func TestCheckResponseSnapshot_StartTaskExecution(t *testing.T) {
 			TransferMode:                types.TransferMode("CHANGED"),
 			SecurityDescriptorCopyFlags: types.SmbSecurityDescriptorCopyFlags("NONE"),
 			ObjectTags:                  types.ObjectTags("PRESERVE"),
+			ObjectMetadata:              types.ObjectMetadata("PRESERVE"),
 		},
 		Includes: []types.FilterRule{
 			{
@@ -2158,6 +2198,13 @@ func TestCheckResponseSnapshot_UpdateLocationAzureBlob(t *testing.T) {
 		AuthenticationType: types.AzureBlobAuthenticationType("SAS"),
 		SasConfiguration: &types.AzureBlobSasConfiguration{
 			Token: ptr.String("__Token__"),
+		},
+		FederatedIdentity: &types.AzureFederatedIdentityConfig{
+			AwsIamRole: ptr.String("__AwsIamRole__"),
+			AzureOidc: &types.AzureOidcConfig{
+				TenantId: ptr.String("__TenantId__"),
+				ClientId: ptr.String("__ClientId__"),
+			},
 		},
 		BlobType:   types.AzureBlobType("BLOCK"),
 		AccessTier: types.AzureAccessTier("HOT"),
@@ -2461,6 +2508,17 @@ func TestCheckResponseSnapshot_UpdateLocationObjectStorage(t *testing.T) {
 		ServerHostname: ptr.String("__ServerHostname__"),
 		AccessKey:      ptr.String("__AccessKey__"),
 		SecretKey:      ptr.String("__SecretKey__"),
+		FederatedIdentity: &types.ObjectStorageFederatedIdentityConfig{
+			AwsIamRole: ptr.String("__AwsIamRole__"),
+			ExternalIdentity: &types.ObjectStorageExternalIdentityConfig{
+				GoogleOidc: &types.GoogleOidcConfig{
+					ProjectName:          ptr.String("__ProjectName__"),
+					ProjectNumber:        ptr.String("__ProjectNumber__"),
+					IdentityPoolName:     ptr.String("__IdentityPoolName__"),
+					IdentityProviderName: ptr.String("__IdentityProviderName__"),
+				},
+			},
+		},
 		AgentArns: []string{
 			"__Member__",
 			"__Member__",
@@ -2586,6 +2644,7 @@ func TestCheckResponseSnapshot_UpdateTask(t *testing.T) {
 			TransferMode:                types.TransferMode("CHANGED"),
 			SecurityDescriptorCopyFlags: types.SmbSecurityDescriptorCopyFlags("NONE"),
 			ObjectTags:                  types.ObjectTags("PRESERVE"),
+			ObjectMetadata:              types.ObjectMetadata("PRESERVE"),
 		},
 		Excludes: []types.FilterRule{
 			{
@@ -2688,6 +2747,7 @@ func TestCheckResponseSnapshot_UpdateTaskExecution(t *testing.T) {
 			TransferMode:                types.TransferMode("CHANGED"),
 			SecurityDescriptorCopyFlags: types.SmbSecurityDescriptorCopyFlags("NONE"),
 			ObjectTags:                  types.ObjectTags("PRESERVE"),
+			ObjectMetadata:              types.ObjectMetadata("PRESERVE"),
 		},
 	})
 	if err != nil {

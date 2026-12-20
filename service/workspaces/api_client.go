@@ -4,6 +4,7 @@ package workspaces
 
 import (
 	"context"
+	cryptorand "crypto/rand"
 	"errors"
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/aws"
@@ -22,9 +23,10 @@ import (
 	"github.com/aws/smithy-go/logging"
 	"github.com/aws/smithy-go/metrics"
 	"github.com/aws/smithy-go/middleware"
+	smithyrand "github.com/aws/smithy-go/rand"
 	"github.com/aws/smithy-go/tracing"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
-	"github.com/aws/smithy-go/transport/http/protocol/awsjson"
+	"github.com/aws/smithy-go/transport/http/protocol/rpcv2"
 	"net"
 	"net/http"
 	"sync/atomic"
@@ -204,6 +206,8 @@ func New(options Options, optFns ...func(*Options)) *Client {
 
 	resolveHTTPSignerV4(&options)
 
+	resolveIdempotencyTokenProvider(&options)
+
 	resolveEndpointResolverV2(&options)
 
 	resolveTracerProvider(&options)
@@ -212,7 +216,7 @@ func New(options Options, optFns ...func(*Options)) *Client {
 
 	resolveAuthSchemeResolver(&options)
 
-	options.Protocol = awsjson.New11(schemas.WorkspacesService)
+	options.Protocol = rpcv2.NewCBOR(schemas.WorkspacesService)
 
 	for _, fn := range optFns {
 		fn(&options)
@@ -221,6 +225,8 @@ func New(options Options, optFns ...func(*Options)) *Client {
 	finalizeRetryMaxAttempts(&options)
 
 	ignoreAnonymousAuth(&options)
+
+	wrapCredentialsCache(&options)
 
 	wrapWithAnonymousAuth(&options)
 
@@ -486,21 +492,33 @@ func (m *deserializeResponseMiddleware) HandleDeserialize(
 	middleware.DeserializeOutput, middleware.Metadata, error,
 ) {
 	out, md, err := next.HandleDeserialize(ctx, in)
-	if err != nil {
-		return out, md, err
-	}
 
 	resp, ok := out.RawResponse.(*smithyhttp.Response)
 	if !ok {
+		if err != nil {
+			// Transport-level failure with no HTTP response to close.
+			return out, md, err
+		}
 		return out, md, &smithy.DeserializationError{Err: fmt.Errorf("unknown transport type %T", out.RawResponse)}
 	}
 
-	// Event streams close their own body in the event stream deserializer.
+	// Close the response body on return. CloseResponseBody keeps the body
+	// open only for a successful caller-owned stream (a streaming payload
+	// with a nil error); on any error -- including one surfaced by an
+	// interceptor that runs after OperationDeserializer (after transmit or
+	// before deserialization) -- it closes the received body. Registering
+	// this before the error check below is what covers those interceptor
+	// aborts. Event streams close their own body in the event stream
+	// deserializer.
 	if !m.operationSchema.IsInputEventStream() && !m.operationSchema.IsOutputEventStream() {
 		_, isStreamingPayload := m.output.(smithy.StreamingOutput)
 		defer func() {
 			smithyhttp.CloseResponseBody(ctx, resp, isStreamingPayload, err)
 		}()
+	}
+
+	if err != nil {
+		return out, md, err
 	}
 
 	_, span := tracing.StartSpan(ctx, "OperationDeserializer")
@@ -801,6 +819,13 @@ func addIsPaginatorUserAgent(o *Options) {
 	})
 }
 
+func resolveIdempotencyTokenProvider(o *Options) {
+	if o.IdempotencyTokenProvider != nil {
+		return
+	}
+	o.IdempotencyTokenProvider = smithyrand.NewUUIDIdempotencyToken(cryptorand.Reader)
+}
+
 func addRetry(stack *middleware.Stack, o Options, c *Client) error {
 	attempt := retry.NewAttemptMiddleware(o.Retryer, smithyhttp.RequestCloner, func(m *retry.Attempt) {
 		m.LogAttempts = o.ClientLogMode.IsRetries()
@@ -863,6 +888,16 @@ func addUserAgentRetryMode(stack *middleware.Stack, options Options) error {
 	return nil
 }
 
+func addUserAgentFeatureProtocolRPCV2CBOR(stack *middleware.Stack, options Options) error {
+	ua, err := getOrAddRequestUserAgent(stack)
+	if err != nil {
+		return err
+	}
+
+	ua.AddUserAgentFeature(awsmiddleware.UserAgentFeatureProtocolRPCV2CBOR)
+	return nil
+}
+
 func addCredentialSource(stack *middleware.Stack, options Options) error {
 	ua, err := getOrAddRequestUserAgent(stack)
 	if err != nil {
@@ -890,6 +925,11 @@ func resolveMeterProvider(options *Options) {
 	if options.MeterProvider == nil {
 		options.MeterProvider = metrics.NopMeterProvider{}
 	}
+}
+
+// IdempotencyTokenProvider interface for providing idempotency token
+type IdempotencyTokenProvider interface {
+	GetIdempotencyToken() (string, error)
 }
 
 func resolveServiceMetadata(ctx context.Context, options Options, operation string) context.Context {

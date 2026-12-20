@@ -4,3134 +4,2518 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CancelExportTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "CancelExportTask",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/exporttasks/{taskIdentifier}",
-	Code: 200})
-
-var CancelImportTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "CancelImportTask",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/importtasks/{taskIdentifier}",
-	Code: 200})
-
-var CancelQuery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "CancelQuery",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/queries/{queryId}",
-	Code: 200})
-
-var CreateGraph = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "CreateGraph",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/graphs",
-	Code: 201})
-
-var CreateGraphSnapshot = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "CreateGraphSnapshot",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/snapshots",
-	Code: 201})
-
-var CreateGraphUsingImportTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "CreateGraphUsingImportTask",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/importtasks",
-	Code: 201})
-
-var CreatePrivateGraphEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "CreatePrivateGraphEndpoint",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/graphs/{graphIdentifier}/endpoints/",
-	Code: 201})
-
-var DeleteGraph = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "DeleteGraph",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/graphs/{graphIdentifier}",
-	Code: 200})
-
-var DeleteGraphSnapshot = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "DeleteGraphSnapshot",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/snapshots/{snapshotIdentifier}",
-	Code: 200})
-
-var DeletePrivateGraphEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "DeletePrivateGraphEndpoint",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/graphs/{graphIdentifier}/endpoints/{vpcId}",
-	Code: 200})
-
-var ExecuteQuery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ExecuteQuery",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/queries",
-	Code: 200})
-
-var GetExportTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "GetExportTask",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/exporttasks/{taskIdentifier}",
-	Code: 200})
-
-var GetGraph = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "GetGraph",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/graphs/{graphIdentifier}",
-	Code: 200})
-
-var GetGraphSnapshot = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "GetGraphSnapshot",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/snapshots/{snapshotIdentifier}",
-	Code: 200})
-
-var GetGraphSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "GetGraphSummary",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/summary",
-	Code: 200})
-
-var GetImportTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "GetImportTask",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/importtasks/{taskIdentifier}",
-	Code: 200})
-
-var GetPrivateGraphEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "GetPrivateGraphEndpoint",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/graphs/{graphIdentifier}/endpoints/{vpcId}",
-	Code: 200})
-
-var GetQuery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "GetQuery",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/queries/{queryId}",
-	Code: 200})
-
-var ListExportTasks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ListExportTasks",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/exporttasks",
-	Code: 200})
-
-var ListGraphs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ListGraphs",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/graphs",
-	Code: 200})
-
-var ListGraphSnapshots = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ListGraphSnapshots",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/snapshots",
-	Code: 200})
-
-var ListImportTasks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ListImportTasks",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/importtasks",
-	Code: 200})
-
-var ListPrivateGraphEndpoints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ListPrivateGraphEndpoints",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/graphs/{graphIdentifier}/endpoints/",
-	Code: 200})
-
-var ListQueries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ListQueries",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/queries",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var ResetGraph = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ResetGraph",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/graphs/{graphIdentifier}",
-	Code: 200})
-
-var RestoreGraphFromSnapshot = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "RestoreGraphFromSnapshot",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/snapshots/{snapshotIdentifier}/restore",
-	Code: 201})
-
-var StartExportTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "StartExportTask",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/exporttasks",
-	Code: 201})
-
-var StartGraph = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "StartGraph",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/graphs/{graphIdentifier}/start",
-	Code: 200})
-
-var StartImportTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "StartImportTask",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/graphs/{graphIdentifier}/importtasks",
-	Code: 201})
-
-var StopGraph = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "StopGraph",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/graphs/{graphIdentifier}/stop",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var UpdateGraph = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "UpdateGraph",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/graphs/{graphIdentifier}",
-	Code: 200})
-
-var _AmazonNeptuneGraph = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "AmazonNeptuneGraph",
-}, smithy.ShapeTypeService, 0)
-
-var AmazonNeptuneGraph = smithy.NewServiceSchema(_AmazonNeptuneGraph, "2023-11-29")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_message *smithy.Schema
-
-var _Arn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "Arn",
-}, smithy.ShapeTypeString, 0)
-
-var BlankNodeHandling = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "BlankNodeHandling",
-}, smithy.ShapeTypeEnum, 1)
-var BlankNodeHandling_CONVERT_TO_IRI *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 409})
-var ConflictException_message *smithy.Schema
-
-var ConflictException_reason *smithy.Schema
-
-var ConflictExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ConflictExceptionReason",
-}, smithy.ShapeTypeEnum, 1)
-var ConflictExceptionReason_CONCURRENT_MODIFICATION *smithy.Schema
-
-var _DocumentValuedMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "DocumentValuedMap",
-}, smithy.ShapeTypeMap, 2)
-var _DocumentValuedMap_key *smithy.Schema
-
-var _DocumentValuedMap_value *smithy.Schema
-
-var _EdgeLabels = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "EdgeLabels",
-}, smithy.ShapeTypeList, 1)
-var _EdgeLabels_member *smithy.Schema
-
-var _EdgeProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "EdgeProperties",
-}, smithy.ShapeTypeList, 1)
-var _EdgeProperties_member *smithy.Schema
-
-var EdgeStructure = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "EdgeStructure",
-}, smithy.ShapeTypeStructure, 2)
-var EdgeStructure_count *smithy.Schema
-
-var EdgeStructure_edgeProperties *smithy.Schema
-
-var _EdgeStructures = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "EdgeStructures",
-}, smithy.ShapeTypeList, 1)
-var _EdgeStructures_member *smithy.Schema
-
-var ExplainMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ExplainMode",
-}, smithy.ShapeTypeEnum, 2)
-var ExplainMode_STATIC *smithy.Schema
-
-var ExplainMode_DETAILS *smithy.Schema
-
-var ExportFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ExportFilter",
-}, smithy.ShapeTypeStructure, 2)
-var ExportFilter_vertexFilter *smithy.Schema
-
-var ExportFilter_edgeFilter *smithy.Schema
-
-var ExportFilterElement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ExportFilterElement",
-}, smithy.ShapeTypeStructure, 1)
-var ExportFilterElement_properties *smithy.Schema
-
-var _ExportFilterLabel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ExportFilterLabel",
-}, smithy.ShapeTypeString, 0)
-
-var _ExportFilterOutputDataType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ExportFilterOutputDataType",
-}, smithy.ShapeTypeString, 0)
-
-var _ExportFilterOutputPropertyName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ExportFilterOutputPropertyName",
-}, smithy.ShapeTypeString, 0)
-
-var _ExportFilterPerLabelMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ExportFilterPerLabelMap",
-}, smithy.ShapeTypeMap, 2)
-var _ExportFilterPerLabelMap_key *smithy.Schema
-
-var _ExportFilterPerLabelMap_value *smithy.Schema
-
-var ExportFilterPropertyAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ExportFilterPropertyAttributes",
-}, smithy.ShapeTypeStructure, 3)
-var ExportFilterPropertyAttributes_outputType *smithy.Schema
-
-var ExportFilterPropertyAttributes_sourcePropertyName *smithy.Schema
-
-var ExportFilterPropertyAttributes_multiValueHandling *smithy.Schema
-
-var _ExportFilterPropertyMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ExportFilterPropertyMap",
-}, smithy.ShapeTypeMap, 2)
-var _ExportFilterPropertyMap_key *smithy.Schema
-
-var _ExportFilterPropertyMap_value *smithy.Schema
-
-var _ExportFilterSourcePropertyName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ExportFilterSourcePropertyName",
-}, smithy.ShapeTypeString, 0)
-
-var ExportFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ExportFormat",
-}, smithy.ShapeTypeEnum, 2)
-var ExportFormat_PARQUET *smithy.Schema
-
-var ExportFormat_CSV *smithy.Schema
-
-var ExportTaskDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ExportTaskDetails",
-}, smithy.ShapeTypeStructure, 5)
-var ExportTaskDetails_startTime *smithy.Schema
-
-var ExportTaskDetails_timeElapsedSeconds *smithy.Schema
-
-var ExportTaskDetails_progressPercentage *smithy.Schema
-
-var ExportTaskDetails_numVerticesWritten *smithy.Schema
-
-var ExportTaskDetails_numEdgesWritten *smithy.Schema
-
-var _ExportTaskId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ExportTaskId",
-}, smithy.ShapeTypeString, 0)
-
-var ExportTaskStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ExportTaskStatus",
-}, smithy.ShapeTypeEnum, 7)
-var ExportTaskStatus_INITIALIZING *smithy.Schema
-
-var ExportTaskStatus_EXPORTING *smithy.Schema
-
-var ExportTaskStatus_SUCCEEDED *smithy.Schema
-
-var ExportTaskStatus_FAILED *smithy.Schema
-
-var ExportTaskStatus_CANCELLING *smithy.Schema
-
-var ExportTaskStatus_CANCELLED *smithy.Schema
-
-var ExportTaskStatus_DELETED *smithy.Schema
-
-var ExportTaskSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ExportTaskSummary",
-}, smithy.ShapeTypeStructure, 9)
-var ExportTaskSummary_graphId *smithy.Schema
-
-var ExportTaskSummary_roleArn *smithy.Schema
-
-var ExportTaskSummary_taskId *smithy.Schema
-
-var ExportTaskSummary_status *smithy.Schema
-
-var ExportTaskSummary_format *smithy.Schema
-
-var ExportTaskSummary_destination *smithy.Schema
-
-var ExportTaskSummary_kmsKeyIdentifier *smithy.Schema
-
-var ExportTaskSummary_parquetType *smithy.Schema
-
-var ExportTaskSummary_statusReason *smithy.Schema
-
-var _ExportTaskSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ExportTaskSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ExportTaskSummaryList_member *smithy.Schema
-
-var Format = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "Format",
-}, smithy.ShapeTypeEnum, 4)
-var Format_CSV *smithy.Schema
-
-var Format_OPEN_CYPHER *smithy.Schema
-
-var Format_PARQUET *smithy.Schema
-
-var Format_NTRIPLES *smithy.Schema
-
-var GraphDataSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "GraphDataSummary",
-}, smithy.ShapeTypeStructure, 14)
-var GraphDataSummary_numNodes *smithy.Schema
-
-var GraphDataSummary_numEdges *smithy.Schema
-
-var GraphDataSummary_numNodeLabels *smithy.Schema
-
-var GraphDataSummary_numEdgeLabels *smithy.Schema
-
-var GraphDataSummary_nodeLabels *smithy.Schema
-
-var GraphDataSummary_edgeLabels *smithy.Schema
-
-var GraphDataSummary_numNodeProperties *smithy.Schema
-
-var GraphDataSummary_numEdgeProperties *smithy.Schema
-
-var GraphDataSummary_nodeProperties *smithy.Schema
-
-var GraphDataSummary_edgeProperties *smithy.Schema
-
-var GraphDataSummary_totalNodePropertyValues *smithy.Schema
-
-var GraphDataSummary_totalEdgePropertyValues *smithy.Schema
-
-var GraphDataSummary_nodeStructures *smithy.Schema
-
-var GraphDataSummary_edgeStructures *smithy.Schema
-
-var _GraphId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "GraphId",
-}, smithy.ShapeTypeString, 0)
-
-var _GraphIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "GraphIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var _GraphName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "GraphName",
-}, smithy.ShapeTypeString, 0)
-
-var GraphSnapshotSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "GraphSnapshotSummary",
-}, smithy.ShapeTypeStructure, 7)
-var GraphSnapshotSummary_id *smithy.Schema
-
-var GraphSnapshotSummary_name *smithy.Schema
-
-var GraphSnapshotSummary_arn *smithy.Schema
-
-var GraphSnapshotSummary_sourceGraphId *smithy.Schema
-
-var GraphSnapshotSummary_snapshotCreateTime *smithy.Schema
-
-var GraphSnapshotSummary_status *smithy.Schema
-
-var GraphSnapshotSummary_kmsKeyIdentifier *smithy.Schema
-
-var _GraphSnapshotSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "GraphSnapshotSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _GraphSnapshotSummaryList_member *smithy.Schema
-
-var GraphStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "GraphStatus",
-}, smithy.ShapeTypeEnum, 11)
-var GraphStatus_CREATING *smithy.Schema
-
-var GraphStatus_AVAILABLE *smithy.Schema
-
-var GraphStatus_DELETING *smithy.Schema
-
-var GraphStatus_RESETTING *smithy.Schema
-
-var GraphStatus_UPDATING *smithy.Schema
-
-var GraphStatus_SNAPSHOTTING *smithy.Schema
-
-var GraphStatus_FAILED *smithy.Schema
-
-var GraphStatus_IMPORTING *smithy.Schema
-
-var GraphStatus_STARTING *smithy.Schema
-
-var GraphStatus_STOPPING *smithy.Schema
-
-var GraphStatus_STOPPED *smithy.Schema
-
-var GraphSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "GraphSummary",
-}, smithy.ShapeTypeStructure, 10)
-var GraphSummary_id *smithy.Schema
-
-var GraphSummary_name *smithy.Schema
-
-var GraphSummary_arn *smithy.Schema
-
-var GraphSummary_status *smithy.Schema
-
-var GraphSummary_provisionedMemory *smithy.Schema
-
-var GraphSummary_publicConnectivity *smithy.Schema
-
-var GraphSummary_endpoint *smithy.Schema
-
-var GraphSummary_replicaCount *smithy.Schema
-
-var GraphSummary_kmsKeyIdentifier *smithy.Schema
-
-var GraphSummary_deletionProtection *smithy.Schema
-
-var _GraphSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "GraphSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _GraphSummaryList_member *smithy.Schema
-
-var GraphSummaryMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "GraphSummaryMode",
-}, smithy.ShapeTypeEnum, 2)
-var GraphSummaryMode_BASIC *smithy.Schema
-
-var GraphSummaryMode_DETAILED *smithy.Schema
-
-var ImportOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ImportOptions",
-}, smithy.ShapeTypeUnion, 1)
-var ImportOptions_neptune *smithy.Schema
-
-var ImportTaskDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ImportTaskDetails",
-}, smithy.ShapeTypeStructure, 8)
-var ImportTaskDetails_status *smithy.Schema
-
-var ImportTaskDetails_startTime *smithy.Schema
-
-var ImportTaskDetails_timeElapsedSeconds *smithy.Schema
-
-var ImportTaskDetails_progressPercentage *smithy.Schema
-
-var ImportTaskDetails_errorCount *smithy.Schema
-
-var ImportTaskDetails_errorDetails *smithy.Schema
-
-var ImportTaskDetails_statementCount *smithy.Schema
-
-var ImportTaskDetails_dictionaryEntryCount *smithy.Schema
-
-var ImportTaskStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ImportTaskStatus",
-}, smithy.ShapeTypeEnum, 11)
-var ImportTaskStatus_INITIALIZING *smithy.Schema
-
-var ImportTaskStatus_EXPORTING *smithy.Schema
-
-var ImportTaskStatus_ANALYZING_DATA *smithy.Schema
-
-var ImportTaskStatus_IMPORTING *smithy.Schema
-
-var ImportTaskStatus_REPROVISIONING *smithy.Schema
-
-var ImportTaskStatus_ROLLING_BACK *smithy.Schema
-
-var ImportTaskStatus_SUCCEEDED *smithy.Schema
-
-var ImportTaskStatus_FAILED *smithy.Schema
-
-var ImportTaskStatus_CANCELLING *smithy.Schema
-
-var ImportTaskStatus_CANCELLED *smithy.Schema
-
-var ImportTaskStatus_DELETED *smithy.Schema
-
-var ImportTaskSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ImportTaskSummary",
-}, smithy.ShapeTypeStructure, 7)
-var ImportTaskSummary_graphId *smithy.Schema
-
-var ImportTaskSummary_taskId *smithy.Schema
-
-var ImportTaskSummary_source *smithy.Schema
-
-var ImportTaskSummary_format *smithy.Schema
-
-var ImportTaskSummary_parquetType *smithy.Schema
-
-var ImportTaskSummary_roleArn *smithy.Schema
-
-var ImportTaskSummary_status *smithy.Schema
-
-var _ImportTaskSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ImportTaskSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ImportTaskSummaryList_member *smithy.Schema
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_message *smithy.Schema
-
-var _KmsKeyArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "KmsKeyArn",
-}, smithy.ShapeTypeString, 0)
-
-var _LongValuedMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "LongValuedMap",
-}, smithy.ShapeTypeMap, 2)
-var _LongValuedMap_key *smithy.Schema
-
-var _LongValuedMap_value *smithy.Schema
-
-var _LongValuedMapList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "LongValuedMapList",
-}, smithy.ShapeTypeList, 1)
-var _LongValuedMapList_member *smithy.Schema
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var MultiValueHandlingType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "MultiValueHandlingType",
-}, smithy.ShapeTypeEnum, 2)
-var MultiValueHandlingType_TO_LIST *smithy.Schema
-
-var MultiValueHandlingType_PICK_FIRST *smithy.Schema
-
-var NeptuneImportOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "NeptuneImportOptions",
-}, smithy.ShapeTypeStructure, 4)
-var NeptuneImportOptions_s3ExportPath *smithy.Schema
-
-var NeptuneImportOptions_s3ExportKmsKeyId *smithy.Schema
-
-var NeptuneImportOptions_preserveDefaultVertexLabels *smithy.Schema
-
-var NeptuneImportOptions_preserveEdgeIds *smithy.Schema
-
-var _NodeLabels = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "NodeLabels",
-}, smithy.ShapeTypeList, 1)
-var _NodeLabels_member *smithy.Schema
-
-var _NodeProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "NodeProperties",
-}, smithy.ShapeTypeList, 1)
-var _NodeProperties_member *smithy.Schema
-
-var NodeStructure = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "NodeStructure",
-}, smithy.ShapeTypeStructure, 3)
-var NodeStructure_count *smithy.Schema
-
-var NodeStructure_nodeProperties *smithy.Schema
-
-var NodeStructure_distinctOutgoingEdgeLabels *smithy.Schema
-
-var _NodeStructures = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "NodeStructures",
-}, smithy.ShapeTypeList, 1)
-var _NodeStructures_member *smithy.Schema
-
-var _OutgoingEdgeLabels = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "OutgoingEdgeLabels",
-}, smithy.ShapeTypeList, 1)
-var _OutgoingEdgeLabels_member *smithy.Schema
-
-var _PaginationToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "PaginationToken",
-}, smithy.ShapeTypeString, 0)
-
-var ParquetType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ParquetType",
-}, smithy.ShapeTypeEnum, 1)
-var ParquetType_COLUMNAR *smithy.Schema
-
-var PlanCacheType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "PlanCacheType",
-}, smithy.ShapeTypeEnum, 3)
-var PlanCacheType_ENABLED *smithy.Schema
-
-var PlanCacheType_DISABLED *smithy.Schema
-
-var PlanCacheType_AUTO *smithy.Schema
-
-var PrivateGraphEndpointStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "PrivateGraphEndpointStatus",
-}, smithy.ShapeTypeEnum, 4)
-var PrivateGraphEndpointStatus_CREATING *smithy.Schema
-
-var PrivateGraphEndpointStatus_AVAILABLE *smithy.Schema
-
-var PrivateGraphEndpointStatus_DELETING *smithy.Schema
-
-var PrivateGraphEndpointStatus_FAILED *smithy.Schema
-
-var PrivateGraphEndpointSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "PrivateGraphEndpointSummary",
-}, smithy.ShapeTypeStructure, 4)
-var PrivateGraphEndpointSummary_vpcId *smithy.Schema
-
-var PrivateGraphEndpointSummary_subnetIds *smithy.Schema
-
-var PrivateGraphEndpointSummary_status *smithy.Schema
-
-var PrivateGraphEndpointSummary_vpcEndpointId *smithy.Schema
-
-var _PrivateGraphEndpointSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "PrivateGraphEndpointSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _PrivateGraphEndpointSummaryList_member *smithy.Schema
-
-var _ProvisionedMemory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ProvisionedMemory",
-}, smithy.ShapeTypeInteger, 0)
-
-var QueryLanguage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "QueryLanguage",
-}, smithy.ShapeTypeEnum, 1)
-var QueryLanguage_OPEN_CYPHER *smithy.Schema
-
-var _QueryResponseBlob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "QueryResponseBlob",
-}, smithy.ShapeTypeBlob, 0, &smithytraits.Streaming{})
-
-var QueryState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "QueryState",
-}, smithy.ShapeTypeEnum, 3)
-var QueryState_RUNNING *smithy.Schema
-
-var QueryState_WAITING *smithy.Schema
-
-var QueryState_CANCELLING *smithy.Schema
-
-var QueryStateInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "QueryStateInput",
-}, smithy.ShapeTypeEnum, 4)
-var QueryStateInput_ALL *smithy.Schema
-
-var QueryStateInput_RUNNING *smithy.Schema
-
-var QueryStateInput_WAITING *smithy.Schema
-
-var QueryStateInput_CANCELLING *smithy.Schema
-
-var QuerySummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "QuerySummary",
-}, smithy.ShapeTypeStructure, 5)
-var QuerySummary_id *smithy.Schema
-
-var QuerySummary_queryString *smithy.Schema
-
-var QuerySummary_waited *smithy.Schema
-
-var QuerySummary_elapsed *smithy.Schema
-
-var QuerySummary_state *smithy.Schema
-
-var _QuerySummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "QuerySummaryList",
-}, smithy.ShapeTypeList, 1)
-var _QuerySummaryList_member *smithy.Schema
-
-var _ReplicaCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ReplicaCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var _RoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "RoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var _SecurityGroupId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "SecurityGroupId",
-}, smithy.ShapeTypeString, 0)
-
-var _SecurityGroupIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "SecurityGroupIds",
-}, smithy.ShapeTypeList, 1)
-var _SecurityGroupIds_member *smithy.Schema
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 5, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_message *smithy.Schema
-
-var ServiceQuotaExceededException_resourceId *smithy.Schema
-
-var ServiceQuotaExceededException_resourceType *smithy.Schema
-
-var ServiceQuotaExceededException_serviceCode *smithy.Schema
-
-var ServiceQuotaExceededException_quotaCode *smithy.Schema
-
-var _SnapshotId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "SnapshotId",
-}, smithy.ShapeTypeString, 0)
-
-var _SnapshotIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "SnapshotIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var _SnapshotName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "SnapshotName",
-}, smithy.ShapeTypeString, 0)
-
-var SnapshotStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "SnapshotStatus",
-}, smithy.ShapeTypeEnum, 4)
-var SnapshotStatus_CREATING *smithy.Schema
-
-var SnapshotStatus_AVAILABLE *smithy.Schema
-
-var SnapshotStatus_DELETING *smithy.Schema
-
-var SnapshotStatus_FAILED *smithy.Schema
-
-var _SubnetId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "SubnetId",
-}, smithy.ShapeTypeString, 0)
-
-var _SubnetIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "SubnetIds",
-}, smithy.ShapeTypeList, 1)
-var _SubnetIds_member *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "TagMap",
-}, smithy.ShapeTypeMap, 2)
-var _TagMap_key *smithy.Schema
-
-var _TagMap_value *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var _TaskId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "TaskId",
-}, smithy.ShapeTypeString, 0)
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_message *smithy.Schema
-
-var UnprocessableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "UnprocessableException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 422})
-var UnprocessableException_message *smithy.Schema
-
-var UnprocessableException_reason *smithy.Schema
-
-var UnprocessableExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "UnprocessableExceptionReason",
-}, smithy.ShapeTypeEnum, 5)
-var UnprocessableExceptionReason_QUERY_TIMEOUT *smithy.Schema
-
-var UnprocessableExceptionReason_INTERNAL_LIMIT_EXCEEDED *smithy.Schema
-
-var UnprocessableExceptionReason_MEMORY_LIMIT_EXCEEDED *smithy.Schema
-
-var UnprocessableExceptionReason_STORAGE_LIMIT_EXCEEDED *smithy.Schema
-
-var UnprocessableExceptionReason_PARTITION_FULL *smithy.Schema
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 400})
-var ValidationException_message *smithy.Schema
-
-var ValidationException_reason *smithy.Schema
-
-var ValidationExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ValidationExceptionReason",
-}, smithy.ShapeTypeEnum, 7)
-var ValidationExceptionReason_CONSTRAINT_VIOLATION *smithy.Schema
-
-var ValidationExceptionReason_ILLEGAL_ARGUMENT *smithy.Schema
-
-var ValidationExceptionReason_MALFORMED_QUERY *smithy.Schema
-
-var ValidationExceptionReason_QUERY_CANCELLED *smithy.Schema
-
-var ValidationExceptionReason_QUERY_TOO_LARGE *smithy.Schema
-
-var ValidationExceptionReason_UNSUPPORTED_OPERATION *smithy.Schema
-
-var ValidationExceptionReason_BAD_REQUEST *smithy.Schema
-
-var VectorSearchConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "VectorSearchConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var VectorSearchConfiguration_dimension *smithy.Schema
-
-var _VectorSearchDimension = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "VectorSearchDimension",
-}, smithy.ShapeTypeInteger, 0)
-
-var _VpcEndpointId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "VpcEndpointId",
-}, smithy.ShapeTypeString, 0)
-
-var _VpcId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "VpcId",
-}, smithy.ShapeTypeString, 0)
-
-var CancelExportTaskInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "CancelExportTaskInput",
-}, smithy.ShapeTypeStructure, 1)
-var CancelExportTaskInput_taskIdentifier *smithy.Schema
-
-var CancelExportTaskOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "CancelExportTaskOutput",
-}, smithy.ShapeTypeStructure, 9)
-var CancelExportTaskOutput_graphId *smithy.Schema
-
-var CancelExportTaskOutput_roleArn *smithy.Schema
-
-var CancelExportTaskOutput_taskId *smithy.Schema
-
-var CancelExportTaskOutput_status *smithy.Schema
-
-var CancelExportTaskOutput_format *smithy.Schema
-
-var CancelExportTaskOutput_destination *smithy.Schema
-
-var CancelExportTaskOutput_kmsKeyIdentifier *smithy.Schema
-
-var CancelExportTaskOutput_parquetType *smithy.Schema
-
-var CancelExportTaskOutput_statusReason *smithy.Schema
-
-var CancelImportTaskInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "CancelImportTaskInput",
-}, smithy.ShapeTypeStructure, 1)
-var CancelImportTaskInput_taskIdentifier *smithy.Schema
-
-var CancelImportTaskOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "CancelImportTaskOutput",
-}, smithy.ShapeTypeStructure, 7)
-var CancelImportTaskOutput_graphId *smithy.Schema
-
-var CancelImportTaskOutput_taskId *smithy.Schema
-
-var CancelImportTaskOutput_source *smithy.Schema
-
-var CancelImportTaskOutput_format *smithy.Schema
-
-var CancelImportTaskOutput_parquetType *smithy.Schema
-
-var CancelImportTaskOutput_roleArn *smithy.Schema
-
-var CancelImportTaskOutput_status *smithy.Schema
-
-var CancelQueryInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "CancelQueryInput",
-}, smithy.ShapeTypeStructure, 2)
-var CancelQueryInput_graphIdentifier *smithy.Schema
-
-var CancelQueryInput_queryId *smithy.Schema
-
-var CreateGraphInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "CreateGraphInput",
-}, smithy.ShapeTypeStructure, 8)
-var CreateGraphInput_graphName *smithy.Schema
-
-var CreateGraphInput_tags *smithy.Schema
-
-var CreateGraphInput_publicConnectivity *smithy.Schema
-
-var CreateGraphInput_kmsKeyIdentifier *smithy.Schema
-
-var CreateGraphInput_vectorSearchConfiguration *smithy.Schema
-
-var CreateGraphInput_replicaCount *smithy.Schema
-
-var CreateGraphInput_deletionProtection *smithy.Schema
-
-var CreateGraphInput_provisionedMemory *smithy.Schema
-
-var CreateGraphOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "CreateGraphOutput",
-}, smithy.ShapeTypeStructure, 15)
-var CreateGraphOutput_id *smithy.Schema
-
-var CreateGraphOutput_name *smithy.Schema
-
-var CreateGraphOutput_arn *smithy.Schema
-
-var CreateGraphOutput_status *smithy.Schema
-
-var CreateGraphOutput_statusReason *smithy.Schema
-
-var CreateGraphOutput_createTime *smithy.Schema
-
-var CreateGraphOutput_provisionedMemory *smithy.Schema
-
-var CreateGraphOutput_endpoint *smithy.Schema
-
-var CreateGraphOutput_publicConnectivity *smithy.Schema
-
-var CreateGraphOutput_vectorSearchConfiguration *smithy.Schema
-
-var CreateGraphOutput_replicaCount *smithy.Schema
-
-var CreateGraphOutput_kmsKeyIdentifier *smithy.Schema
-
-var CreateGraphOutput_sourceSnapshotId *smithy.Schema
-
-var CreateGraphOutput_deletionProtection *smithy.Schema
-
-var CreateGraphOutput_buildNumber *smithy.Schema
-
-var CreateGraphSnapshotInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "CreateGraphSnapshotInput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateGraphSnapshotInput_graphIdentifier *smithy.Schema
-
-var CreateGraphSnapshotInput_snapshotName *smithy.Schema
-
-var CreateGraphSnapshotInput_tags *smithy.Schema
-
-var CreateGraphSnapshotOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "CreateGraphSnapshotOutput",
-}, smithy.ShapeTypeStructure, 7)
-var CreateGraphSnapshotOutput_id *smithy.Schema
-
-var CreateGraphSnapshotOutput_name *smithy.Schema
-
-var CreateGraphSnapshotOutput_arn *smithy.Schema
-
-var CreateGraphSnapshotOutput_sourceGraphId *smithy.Schema
-
-var CreateGraphSnapshotOutput_snapshotCreateTime *smithy.Schema
-
-var CreateGraphSnapshotOutput_status *smithy.Schema
-
-var CreateGraphSnapshotOutput_kmsKeyIdentifier *smithy.Schema
-
-var CreateGraphUsingImportTaskInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "CreateGraphUsingImportTaskInput",
-}, smithy.ShapeTypeStructure, 16)
-var CreateGraphUsingImportTaskInput_graphName *smithy.Schema
-
-var CreateGraphUsingImportTaskInput_tags *smithy.Schema
-
-var CreateGraphUsingImportTaskInput_publicConnectivity *smithy.Schema
-
-var CreateGraphUsingImportTaskInput_kmsKeyIdentifier *smithy.Schema
-
-var CreateGraphUsingImportTaskInput_vectorSearchConfiguration *smithy.Schema
-
-var CreateGraphUsingImportTaskInput_replicaCount *smithy.Schema
-
-var CreateGraphUsingImportTaskInput_deletionProtection *smithy.Schema
-
-var CreateGraphUsingImportTaskInput_importOptions *smithy.Schema
-
-var CreateGraphUsingImportTaskInput_maxProvisionedMemory *smithy.Schema
-
-var CreateGraphUsingImportTaskInput_minProvisionedMemory *smithy.Schema
-
-var CreateGraphUsingImportTaskInput_failOnError *smithy.Schema
-
-var CreateGraphUsingImportTaskInput_source *smithy.Schema
-
-var CreateGraphUsingImportTaskInput_format *smithy.Schema
-
-var CreateGraphUsingImportTaskInput_parquetType *smithy.Schema
-
-var CreateGraphUsingImportTaskInput_blankNodeHandling *smithy.Schema
-
-var CreateGraphUsingImportTaskInput_roleArn *smithy.Schema
-
-var CreateGraphUsingImportTaskOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "CreateGraphUsingImportTaskOutput",
-}, smithy.ShapeTypeStructure, 8)
-var CreateGraphUsingImportTaskOutput_graphId *smithy.Schema
-
-var CreateGraphUsingImportTaskOutput_taskId *smithy.Schema
-
-var CreateGraphUsingImportTaskOutput_source *smithy.Schema
-
-var CreateGraphUsingImportTaskOutput_format *smithy.Schema
-
-var CreateGraphUsingImportTaskOutput_parquetType *smithy.Schema
-
-var CreateGraphUsingImportTaskOutput_roleArn *smithy.Schema
-
-var CreateGraphUsingImportTaskOutput_status *smithy.Schema
-
-var CreateGraphUsingImportTaskOutput_importOptions *smithy.Schema
-
-var CreatePrivateGraphEndpointInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "CreatePrivateGraphEndpointInput",
-}, smithy.ShapeTypeStructure, 4)
-var CreatePrivateGraphEndpointInput_graphIdentifier *smithy.Schema
-
-var CreatePrivateGraphEndpointInput_vpcId *smithy.Schema
-
-var CreatePrivateGraphEndpointInput_subnetIds *smithy.Schema
-
-var CreatePrivateGraphEndpointInput_vpcSecurityGroupIds *smithy.Schema
-
-var CreatePrivateGraphEndpointOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "CreatePrivateGraphEndpointOutput",
-}, smithy.ShapeTypeStructure, 4)
-var CreatePrivateGraphEndpointOutput_vpcId *smithy.Schema
-
-var CreatePrivateGraphEndpointOutput_subnetIds *smithy.Schema
-
-var CreatePrivateGraphEndpointOutput_status *smithy.Schema
-
-var CreatePrivateGraphEndpointOutput_vpcEndpointId *smithy.Schema
-
-var DeleteGraphInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "DeleteGraphInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteGraphInput_graphIdentifier *smithy.Schema
-
-var DeleteGraphInput_skipSnapshot *smithy.Schema
-
-var DeleteGraphOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "DeleteGraphOutput",
-}, smithy.ShapeTypeStructure, 15)
-var DeleteGraphOutput_id *smithy.Schema
-
-var DeleteGraphOutput_name *smithy.Schema
-
-var DeleteGraphOutput_arn *smithy.Schema
-
-var DeleteGraphOutput_status *smithy.Schema
-
-var DeleteGraphOutput_statusReason *smithy.Schema
-
-var DeleteGraphOutput_createTime *smithy.Schema
-
-var DeleteGraphOutput_provisionedMemory *smithy.Schema
-
-var DeleteGraphOutput_endpoint *smithy.Schema
-
-var DeleteGraphOutput_publicConnectivity *smithy.Schema
-
-var DeleteGraphOutput_vectorSearchConfiguration *smithy.Schema
-
-var DeleteGraphOutput_replicaCount *smithy.Schema
-
-var DeleteGraphOutput_kmsKeyIdentifier *smithy.Schema
-
-var DeleteGraphOutput_sourceSnapshotId *smithy.Schema
-
-var DeleteGraphOutput_deletionProtection *smithy.Schema
-
-var DeleteGraphOutput_buildNumber *smithy.Schema
-
-var DeleteGraphSnapshotInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "DeleteGraphSnapshotInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteGraphSnapshotInput_snapshotIdentifier *smithy.Schema
-
-var DeleteGraphSnapshotOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "DeleteGraphSnapshotOutput",
-}, smithy.ShapeTypeStructure, 7)
-var DeleteGraphSnapshotOutput_id *smithy.Schema
-
-var DeleteGraphSnapshotOutput_name *smithy.Schema
-
-var DeleteGraphSnapshotOutput_arn *smithy.Schema
-
-var DeleteGraphSnapshotOutput_sourceGraphId *smithy.Schema
-
-var DeleteGraphSnapshotOutput_snapshotCreateTime *smithy.Schema
-
-var DeleteGraphSnapshotOutput_status *smithy.Schema
-
-var DeleteGraphSnapshotOutput_kmsKeyIdentifier *smithy.Schema
-
-var DeletePrivateGraphEndpointInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "DeletePrivateGraphEndpointInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeletePrivateGraphEndpointInput_graphIdentifier *smithy.Schema
-
-var DeletePrivateGraphEndpointInput_vpcId *smithy.Schema
-
-var DeletePrivateGraphEndpointOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "DeletePrivateGraphEndpointOutput",
-}, smithy.ShapeTypeStructure, 4)
-var DeletePrivateGraphEndpointOutput_vpcId *smithy.Schema
-
-var DeletePrivateGraphEndpointOutput_subnetIds *smithy.Schema
-
-var DeletePrivateGraphEndpointOutput_status *smithy.Schema
-
-var DeletePrivateGraphEndpointOutput_vpcEndpointId *smithy.Schema
-
-var ExecuteQueryInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ExecuteQueryInput",
-}, smithy.ShapeTypeStructure, 7)
-var ExecuteQueryInput_graphIdentifier *smithy.Schema
-
-var ExecuteQueryInput_queryString *smithy.Schema
-
-var ExecuteQueryInput_language *smithy.Schema
-
-var ExecuteQueryInput_parameters *smithy.Schema
-
-var ExecuteQueryInput_planCache *smithy.Schema
-
-var ExecuteQueryInput_explainMode *smithy.Schema
-
-var ExecuteQueryInput_queryTimeoutMilliseconds *smithy.Schema
-
-var ExecuteQueryOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ExecuteQueryOutput",
-}, smithy.ShapeTypeStructure, 1)
-var ExecuteQueryOutput_payload *smithy.Schema
-
-var GetExportTaskInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "GetExportTaskInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetExportTaskInput_taskIdentifier *smithy.Schema
-
-var GetExportTaskOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "GetExportTaskOutput",
-}, smithy.ShapeTypeStructure, 11)
-var GetExportTaskOutput_graphId *smithy.Schema
-
-var GetExportTaskOutput_roleArn *smithy.Schema
-
-var GetExportTaskOutput_taskId *smithy.Schema
-
-var GetExportTaskOutput_status *smithy.Schema
-
-var GetExportTaskOutput_format *smithy.Schema
-
-var GetExportTaskOutput_destination *smithy.Schema
-
-var GetExportTaskOutput_kmsKeyIdentifier *smithy.Schema
-
-var GetExportTaskOutput_parquetType *smithy.Schema
-
-var GetExportTaskOutput_statusReason *smithy.Schema
-
-var GetExportTaskOutput_exportTaskDetails *smithy.Schema
-
-var GetExportTaskOutput_exportFilter *smithy.Schema
-
-var GetGraphInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "GetGraphInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetGraphInput_graphIdentifier *smithy.Schema
-
-var GetGraphOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "GetGraphOutput",
-}, smithy.ShapeTypeStructure, 15)
-var GetGraphOutput_id *smithy.Schema
-
-var GetGraphOutput_name *smithy.Schema
-
-var GetGraphOutput_arn *smithy.Schema
-
-var GetGraphOutput_status *smithy.Schema
-
-var GetGraphOutput_statusReason *smithy.Schema
-
-var GetGraphOutput_createTime *smithy.Schema
-
-var GetGraphOutput_provisionedMemory *smithy.Schema
-
-var GetGraphOutput_endpoint *smithy.Schema
-
-var GetGraphOutput_publicConnectivity *smithy.Schema
-
-var GetGraphOutput_vectorSearchConfiguration *smithy.Schema
-
-var GetGraphOutput_replicaCount *smithy.Schema
-
-var GetGraphOutput_kmsKeyIdentifier *smithy.Schema
-
-var GetGraphOutput_sourceSnapshotId *smithy.Schema
-
-var GetGraphOutput_deletionProtection *smithy.Schema
-
-var GetGraphOutput_buildNumber *smithy.Schema
-
-var GetGraphSnapshotInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "GetGraphSnapshotInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetGraphSnapshotInput_snapshotIdentifier *smithy.Schema
-
-var GetGraphSnapshotOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "GetGraphSnapshotOutput",
-}, smithy.ShapeTypeStructure, 7)
-var GetGraphSnapshotOutput_id *smithy.Schema
-
-var GetGraphSnapshotOutput_name *smithy.Schema
-
-var GetGraphSnapshotOutput_arn *smithy.Schema
-
-var GetGraphSnapshotOutput_sourceGraphId *smithy.Schema
-
-var GetGraphSnapshotOutput_snapshotCreateTime *smithy.Schema
-
-var GetGraphSnapshotOutput_status *smithy.Schema
-
-var GetGraphSnapshotOutput_kmsKeyIdentifier *smithy.Schema
-
-var GetGraphSummaryInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "GetGraphSummaryInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetGraphSummaryInput_graphIdentifier *smithy.Schema
-
-var GetGraphSummaryInput_mode *smithy.Schema
-
-var GetGraphSummaryOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "GetGraphSummaryOutput",
-}, smithy.ShapeTypeStructure, 3)
-var GetGraphSummaryOutput_version *smithy.Schema
-
-var GetGraphSummaryOutput_lastStatisticsComputationTime *smithy.Schema
-
-var GetGraphSummaryOutput_graphSummary *smithy.Schema
-
-var GetImportTaskInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "GetImportTaskInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetImportTaskInput_taskIdentifier *smithy.Schema
-
-var GetImportTaskOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "GetImportTaskOutput",
-}, smithy.ShapeTypeStructure, 11)
-var GetImportTaskOutput_graphId *smithy.Schema
-
-var GetImportTaskOutput_taskId *smithy.Schema
-
-var GetImportTaskOutput_source *smithy.Schema
-
-var GetImportTaskOutput_format *smithy.Schema
-
-var GetImportTaskOutput_parquetType *smithy.Schema
-
-var GetImportTaskOutput_roleArn *smithy.Schema
-
-var GetImportTaskOutput_status *smithy.Schema
-
-var GetImportTaskOutput_importOptions *smithy.Schema
-
-var GetImportTaskOutput_importTaskDetails *smithy.Schema
-
-var GetImportTaskOutput_attemptNumber *smithy.Schema
-
-var GetImportTaskOutput_statusReason *smithy.Schema
-
-var GetPrivateGraphEndpointInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "GetPrivateGraphEndpointInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetPrivateGraphEndpointInput_graphIdentifier *smithy.Schema
-
-var GetPrivateGraphEndpointInput_vpcId *smithy.Schema
-
-var GetPrivateGraphEndpointOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "GetPrivateGraphEndpointOutput",
-}, smithy.ShapeTypeStructure, 4)
-var GetPrivateGraphEndpointOutput_vpcId *smithy.Schema
-
-var GetPrivateGraphEndpointOutput_subnetIds *smithy.Schema
-
-var GetPrivateGraphEndpointOutput_status *smithy.Schema
-
-var GetPrivateGraphEndpointOutput_vpcEndpointId *smithy.Schema
-
-var GetQueryInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "GetQueryInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetQueryInput_graphIdentifier *smithy.Schema
-
-var GetQueryInput_queryId *smithy.Schema
-
-var GetQueryOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "GetQueryOutput",
-}, smithy.ShapeTypeStructure, 5)
-var GetQueryOutput_id *smithy.Schema
-
-var GetQueryOutput_queryString *smithy.Schema
-
-var GetQueryOutput_waited *smithy.Schema
-
-var GetQueryOutput_elapsed *smithy.Schema
-
-var GetQueryOutput_state *smithy.Schema
-
-var ListExportTasksInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ListExportTasksInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListExportTasksInput_graphIdentifier *smithy.Schema
-
-var ListExportTasksInput_nextToken *smithy.Schema
-
-var ListExportTasksInput_maxResults *smithy.Schema
-
-var ListExportTasksOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ListExportTasksOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListExportTasksOutput_tasks *smithy.Schema
-
-var ListExportTasksOutput_nextToken *smithy.Schema
-
-var ListGraphsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ListGraphsInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListGraphsInput_nextToken *smithy.Schema
-
-var ListGraphsInput_maxResults *smithy.Schema
-
-var ListGraphSnapshotsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ListGraphSnapshotsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListGraphSnapshotsInput_graphIdentifier *smithy.Schema
-
-var ListGraphSnapshotsInput_nextToken *smithy.Schema
-
-var ListGraphSnapshotsInput_maxResults *smithy.Schema
-
-var ListGraphSnapshotsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ListGraphSnapshotsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListGraphSnapshotsOutput_graphSnapshots *smithy.Schema
-
-var ListGraphSnapshotsOutput_nextToken *smithy.Schema
-
-var ListGraphsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ListGraphsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListGraphsOutput_graphs *smithy.Schema
-
-var ListGraphsOutput_nextToken *smithy.Schema
-
-var ListImportTasksInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ListImportTasksInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListImportTasksInput_graphIdentifier *smithy.Schema
-
-var ListImportTasksInput_nextToken *smithy.Schema
-
-var ListImportTasksInput_maxResults *smithy.Schema
-
-var ListImportTasksOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ListImportTasksOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListImportTasksOutput_tasks *smithy.Schema
-
-var ListImportTasksOutput_nextToken *smithy.Schema
-
-var ListPrivateGraphEndpointsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ListPrivateGraphEndpointsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListPrivateGraphEndpointsInput_graphIdentifier *smithy.Schema
-
-var ListPrivateGraphEndpointsInput_nextToken *smithy.Schema
-
-var ListPrivateGraphEndpointsInput_maxResults *smithy.Schema
-
-var ListPrivateGraphEndpointsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ListPrivateGraphEndpointsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListPrivateGraphEndpointsOutput_privateGraphEndpoints *smithy.Schema
-
-var ListPrivateGraphEndpointsOutput_nextToken *smithy.Schema
-
-var ListQueriesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ListQueriesInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListQueriesInput_graphIdentifier *smithy.Schema
-
-var ListQueriesInput_maxResults *smithy.Schema
-
-var ListQueriesInput_state *smithy.Schema
-
-var ListQueriesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ListQueriesOutput",
-}, smithy.ShapeTypeStructure, 1)
-var ListQueriesOutput_queries *smithy.Schema
-
-var ListTagsForResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ListTagsForResourceInput",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceInput_resourceArn *smithy.Schema
-
-var ListTagsForResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ListTagsForResourceOutput",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceOutput_tags *smithy.Schema
-
-var ResetGraphInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ResetGraphInput",
-}, smithy.ShapeTypeStructure, 2)
-var ResetGraphInput_graphIdentifier *smithy.Schema
-
-var ResetGraphInput_skipSnapshot *smithy.Schema
-
-var ResetGraphOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "ResetGraphOutput",
-}, smithy.ShapeTypeStructure, 15)
-var ResetGraphOutput_id *smithy.Schema
-
-var ResetGraphOutput_name *smithy.Schema
-
-var ResetGraphOutput_arn *smithy.Schema
-
-var ResetGraphOutput_status *smithy.Schema
-
-var ResetGraphOutput_statusReason *smithy.Schema
-
-var ResetGraphOutput_createTime *smithy.Schema
-
-var ResetGraphOutput_provisionedMemory *smithy.Schema
-
-var ResetGraphOutput_endpoint *smithy.Schema
-
-var ResetGraphOutput_publicConnectivity *smithy.Schema
-
-var ResetGraphOutput_vectorSearchConfiguration *smithy.Schema
-
-var ResetGraphOutput_replicaCount *smithy.Schema
-
-var ResetGraphOutput_kmsKeyIdentifier *smithy.Schema
-
-var ResetGraphOutput_sourceSnapshotId *smithy.Schema
-
-var ResetGraphOutput_deletionProtection *smithy.Schema
-
-var ResetGraphOutput_buildNumber *smithy.Schema
-
-var RestoreGraphFromSnapshotInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "RestoreGraphFromSnapshotInput",
-}, smithy.ShapeTypeStructure, 7)
-var RestoreGraphFromSnapshotInput_snapshotIdentifier *smithy.Schema
-
-var RestoreGraphFromSnapshotInput_graphName *smithy.Schema
-
-var RestoreGraphFromSnapshotInput_provisionedMemory *smithy.Schema
-
-var RestoreGraphFromSnapshotInput_deletionProtection *smithy.Schema
-
-var RestoreGraphFromSnapshotInput_tags *smithy.Schema
-
-var RestoreGraphFromSnapshotInput_replicaCount *smithy.Schema
-
-var RestoreGraphFromSnapshotInput_publicConnectivity *smithy.Schema
-
-var RestoreGraphFromSnapshotOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "RestoreGraphFromSnapshotOutput",
-}, smithy.ShapeTypeStructure, 15)
-var RestoreGraphFromSnapshotOutput_id *smithy.Schema
-
-var RestoreGraphFromSnapshotOutput_name *smithy.Schema
-
-var RestoreGraphFromSnapshotOutput_arn *smithy.Schema
-
-var RestoreGraphFromSnapshotOutput_status *smithy.Schema
-
-var RestoreGraphFromSnapshotOutput_statusReason *smithy.Schema
-
-var RestoreGraphFromSnapshotOutput_createTime *smithy.Schema
-
-var RestoreGraphFromSnapshotOutput_provisionedMemory *smithy.Schema
-
-var RestoreGraphFromSnapshotOutput_endpoint *smithy.Schema
-
-var RestoreGraphFromSnapshotOutput_publicConnectivity *smithy.Schema
-
-var RestoreGraphFromSnapshotOutput_vectorSearchConfiguration *smithy.Schema
-
-var RestoreGraphFromSnapshotOutput_replicaCount *smithy.Schema
-
-var RestoreGraphFromSnapshotOutput_kmsKeyIdentifier *smithy.Schema
-
-var RestoreGraphFromSnapshotOutput_sourceSnapshotId *smithy.Schema
-
-var RestoreGraphFromSnapshotOutput_deletionProtection *smithy.Schema
-
-var RestoreGraphFromSnapshotOutput_buildNumber *smithy.Schema
-
-var StartExportTaskInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "StartExportTaskInput",
-}, smithy.ShapeTypeStructure, 8)
-var StartExportTaskInput_graphIdentifier *smithy.Schema
-
-var StartExportTaskInput_roleArn *smithy.Schema
-
-var StartExportTaskInput_format *smithy.Schema
-
-var StartExportTaskInput_destination *smithy.Schema
-
-var StartExportTaskInput_kmsKeyIdentifier *smithy.Schema
-
-var StartExportTaskInput_parquetType *smithy.Schema
-
-var StartExportTaskInput_exportFilter *smithy.Schema
-
-var StartExportTaskInput_tags *smithy.Schema
-
-var StartExportTaskOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "StartExportTaskOutput",
-}, smithy.ShapeTypeStructure, 10)
-var StartExportTaskOutput_graphId *smithy.Schema
-
-var StartExportTaskOutput_roleArn *smithy.Schema
-
-var StartExportTaskOutput_taskId *smithy.Schema
-
-var StartExportTaskOutput_status *smithy.Schema
-
-var StartExportTaskOutput_format *smithy.Schema
-
-var StartExportTaskOutput_destination *smithy.Schema
-
-var StartExportTaskOutput_kmsKeyIdentifier *smithy.Schema
-
-var StartExportTaskOutput_parquetType *smithy.Schema
-
-var StartExportTaskOutput_statusReason *smithy.Schema
-
-var StartExportTaskOutput_exportFilter *smithy.Schema
-
-var StartGraphInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "StartGraphInput",
-}, smithy.ShapeTypeStructure, 1)
-var StartGraphInput_graphIdentifier *smithy.Schema
-
-var StartGraphOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "StartGraphOutput",
-}, smithy.ShapeTypeStructure, 15)
-var StartGraphOutput_id *smithy.Schema
-
-var StartGraphOutput_name *smithy.Schema
-
-var StartGraphOutput_arn *smithy.Schema
-
-var StartGraphOutput_status *smithy.Schema
-
-var StartGraphOutput_statusReason *smithy.Schema
-
-var StartGraphOutput_createTime *smithy.Schema
-
-var StartGraphOutput_provisionedMemory *smithy.Schema
-
-var StartGraphOutput_endpoint *smithy.Schema
-
-var StartGraphOutput_publicConnectivity *smithy.Schema
-
-var StartGraphOutput_vectorSearchConfiguration *smithy.Schema
-
-var StartGraphOutput_replicaCount *smithy.Schema
-
-var StartGraphOutput_kmsKeyIdentifier *smithy.Schema
-
-var StartGraphOutput_sourceSnapshotId *smithy.Schema
-
-var StartGraphOutput_deletionProtection *smithy.Schema
-
-var StartGraphOutput_buildNumber *smithy.Schema
-
-var StartImportTaskInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "StartImportTaskInput",
-}, smithy.ShapeTypeStructure, 8)
-var StartImportTaskInput_importOptions *smithy.Schema
-
-var StartImportTaskInput_failOnError *smithy.Schema
-
-var StartImportTaskInput_source *smithy.Schema
-
-var StartImportTaskInput_format *smithy.Schema
-
-var StartImportTaskInput_parquetType *smithy.Schema
-
-var StartImportTaskInput_blankNodeHandling *smithy.Schema
-
-var StartImportTaskInput_graphIdentifier *smithy.Schema
-
-var StartImportTaskInput_roleArn *smithy.Schema
-
-var StartImportTaskOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "StartImportTaskOutput",
-}, smithy.ShapeTypeStructure, 8)
-var StartImportTaskOutput_graphId *smithy.Schema
-
-var StartImportTaskOutput_taskId *smithy.Schema
-
-var StartImportTaskOutput_source *smithy.Schema
-
-var StartImportTaskOutput_format *smithy.Schema
-
-var StartImportTaskOutput_parquetType *smithy.Schema
-
-var StartImportTaskOutput_roleArn *smithy.Schema
-
-var StartImportTaskOutput_status *smithy.Schema
-
-var StartImportTaskOutput_importOptions *smithy.Schema
-
-var StopGraphInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "StopGraphInput",
-}, smithy.ShapeTypeStructure, 1)
-var StopGraphInput_graphIdentifier *smithy.Schema
-
-var StopGraphOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "StopGraphOutput",
-}, smithy.ShapeTypeStructure, 15)
-var StopGraphOutput_id *smithy.Schema
-
-var StopGraphOutput_name *smithy.Schema
-
-var StopGraphOutput_arn *smithy.Schema
-
-var StopGraphOutput_status *smithy.Schema
-
-var StopGraphOutput_statusReason *smithy.Schema
-
-var StopGraphOutput_createTime *smithy.Schema
-
-var StopGraphOutput_provisionedMemory *smithy.Schema
-
-var StopGraphOutput_endpoint *smithy.Schema
-
-var StopGraphOutput_publicConnectivity *smithy.Schema
-
-var StopGraphOutput_vectorSearchConfiguration *smithy.Schema
-
-var StopGraphOutput_replicaCount *smithy.Schema
-
-var StopGraphOutput_kmsKeyIdentifier *smithy.Schema
-
-var StopGraphOutput_sourceSnapshotId *smithy.Schema
-
-var StopGraphOutput_deletionProtection *smithy.Schema
-
-var StopGraphOutput_buildNumber *smithy.Schema
-
-var TagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "TagResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceInput_resourceArn *smithy.Schema
-
-var TagResourceInput_tags *smithy.Schema
-
-var TagResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "TagResourceOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "UntagResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceInput_resourceArn *smithy.Schema
-
-var UntagResourceInput_tagKeys *smithy.Schema
-
-var UntagResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "UntagResourceOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateGraphInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "UpdateGraphInput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateGraphInput_graphIdentifier *smithy.Schema
-
-var UpdateGraphInput_publicConnectivity *smithy.Schema
-
-var UpdateGraphInput_provisionedMemory *smithy.Schema
-
-var UpdateGraphInput_deletionProtection *smithy.Schema
-
-var UpdateGraphOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.neptunegraph",
-	Name:      "UpdateGraphOutput",
-}, smithy.ShapeTypeStructure, 15)
-var UpdateGraphOutput_id *smithy.Schema
-
-var UpdateGraphOutput_name *smithy.Schema
-
-var UpdateGraphOutput_arn *smithy.Schema
-
-var UpdateGraphOutput_status *smithy.Schema
-
-var UpdateGraphOutput_statusReason *smithy.Schema
-
-var UpdateGraphOutput_createTime *smithy.Schema
-
-var UpdateGraphOutput_provisionedMemory *smithy.Schema
-
-var UpdateGraphOutput_endpoint *smithy.Schema
-
-var UpdateGraphOutput_publicConnectivity *smithy.Schema
-
-var UpdateGraphOutput_vectorSearchConfiguration *smithy.Schema
-
-var UpdateGraphOutput_replicaCount *smithy.Schema
-
-var UpdateGraphOutput_kmsKeyIdentifier *smithy.Schema
-
-var UpdateGraphOutput_sourceSnapshotId *smithy.Schema
-
-var UpdateGraphOutput_deletionProtection *smithy.Schema
-
-var UpdateGraphOutput_buildNumber *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_message = AccessDeniedException.AddMember("message", smithyprelude.String)
-
-	BlankNodeHandling_CONVERT_TO_IRI = BlankNodeHandling.AddMember("CONVERT_TO_IRI", smithyprelude.Unit)
-
-	ConflictExceptionReason_CONCURRENT_MODIFICATION = ConflictExceptionReason.AddMember("CONCURRENT_MODIFICATION", smithyprelude.Unit)
-
-	ConflictException_message = ConflictException.AddMember("message", smithyprelude.String)
-
-	ConflictException_reason = ConflictException.AddMember("reason", ConflictExceptionReason)
-
-	_DocumentValuedMap_key = _DocumentValuedMap.AddMember("key", smithyprelude.String)
-
-	_DocumentValuedMap_value = _DocumentValuedMap.AddMember("value", smithyprelude.Document)
-
-	_EdgeLabels_member = _EdgeLabels.AddMember("member", smithyprelude.String)
-
-	_EdgeProperties_member = _EdgeProperties.AddMember("member", smithyprelude.String)
-
-	EdgeStructure_count = EdgeStructure.AddMember("count", smithyprelude.Long)
-
-	EdgeStructure_edgeProperties = EdgeStructure.AddMember("edgeProperties", _EdgeProperties)
-
-	_EdgeStructures_member = _EdgeStructures.AddMember("member", EdgeStructure)
-
-	ExplainMode_STATIC = ExplainMode.AddMember("STATIC", smithyprelude.Unit)
-
-	ExplainMode_DETAILS = ExplainMode.AddMember("DETAILS", smithyprelude.Unit)
-
-	MultiValueHandlingType_TO_LIST = MultiValueHandlingType.AddMember("TO_LIST", smithyprelude.Unit)
-
-	MultiValueHandlingType_PICK_FIRST = MultiValueHandlingType.AddMember("PICK_FIRST", smithyprelude.Unit)
-
-	ExportFilterPropertyAttributes_outputType = ExportFilterPropertyAttributes.AddMember("outputType", _ExportFilterOutputDataType)
-
-	ExportFilterPropertyAttributes_sourcePropertyName = ExportFilterPropertyAttributes.AddMember("sourcePropertyName", _ExportFilterSourcePropertyName)
-
-	ExportFilterPropertyAttributes_multiValueHandling = ExportFilterPropertyAttributes.AddMember("multiValueHandling", MultiValueHandlingType)
-
-	_ExportFilterPropertyMap_key = _ExportFilterPropertyMap.AddMember("key", _ExportFilterOutputPropertyName)
-
-	_ExportFilterPropertyMap_value = _ExportFilterPropertyMap.AddMember("value", ExportFilterPropertyAttributes)
-
-	ExportFilterElement_properties = ExportFilterElement.AddMember("properties", _ExportFilterPropertyMap)
-
-	_ExportFilterPerLabelMap_key = _ExportFilterPerLabelMap.AddMember("key", _ExportFilterLabel)
-
-	_ExportFilterPerLabelMap_value = _ExportFilterPerLabelMap.AddMember("value", ExportFilterElement)
-
-	ExportFilter_vertexFilter = ExportFilter.AddMember("vertexFilter", _ExportFilterPerLabelMap)
-
-	ExportFilter_edgeFilter = ExportFilter.AddMember("edgeFilter", _ExportFilterPerLabelMap)
-
-	ExportFormat_PARQUET = ExportFormat.AddMember("PARQUET", smithyprelude.Unit)
-
-	ExportFormat_CSV = ExportFormat.AddMember("CSV", smithyprelude.Unit)
-
-	ExportTaskDetails_startTime = ExportTaskDetails.AddMember("startTime", smithyprelude.Timestamp)
-
-	ExportTaskDetails_timeElapsedSeconds = ExportTaskDetails.AddMember("timeElapsedSeconds", smithyprelude.Long)
-
-	ExportTaskDetails_progressPercentage = ExportTaskDetails.AddMember("progressPercentage", smithyprelude.Integer)
-
-	ExportTaskDetails_numVerticesWritten = ExportTaskDetails.AddMember("numVerticesWritten", smithyprelude.Long)
-
-	ExportTaskDetails_numEdgesWritten = ExportTaskDetails.AddMember("numEdgesWritten", smithyprelude.Long)
-
-	ExportTaskStatus_INITIALIZING = ExportTaskStatus.AddMember("INITIALIZING", smithyprelude.Unit)
-
-	ExportTaskStatus_EXPORTING = ExportTaskStatus.AddMember("EXPORTING", smithyprelude.Unit)
-
-	ExportTaskStatus_SUCCEEDED = ExportTaskStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	ExportTaskStatus_FAILED = ExportTaskStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	ExportTaskStatus_CANCELLING = ExportTaskStatus.AddMember("CANCELLING", smithyprelude.Unit)
-
-	ExportTaskStatus_CANCELLED = ExportTaskStatus.AddMember("CANCELLED", smithyprelude.Unit)
-
-	ExportTaskStatus_DELETED = ExportTaskStatus.AddMember("DELETED", smithyprelude.Unit)
-
-	ParquetType_COLUMNAR = ParquetType.AddMember("COLUMNAR", smithyprelude.Unit)
-
-	ExportTaskSummary_graphId = ExportTaskSummary.AddMember("graphId", _GraphId)
-
-	ExportTaskSummary_roleArn = ExportTaskSummary.AddMember("roleArn", _RoleArn)
-
-	ExportTaskSummary_taskId = ExportTaskSummary.AddMember("taskId", _ExportTaskId)
-
-	ExportTaskSummary_status = ExportTaskSummary.AddMember("status", ExportTaskStatus)
-
-	ExportTaskSummary_format = ExportTaskSummary.AddMember("format", ExportFormat)
-
-	ExportTaskSummary_destination = ExportTaskSummary.AddMember("destination", smithyprelude.String)
-
-	ExportTaskSummary_kmsKeyIdentifier = ExportTaskSummary.AddMember("kmsKeyIdentifier", _KmsKeyArn)
-
-	ExportTaskSummary_parquetType = ExportTaskSummary.AddMember("parquetType", ParquetType)
-
-	ExportTaskSummary_statusReason = ExportTaskSummary.AddMember("statusReason", smithyprelude.String)
-
-	_ExportTaskSummaryList_member = _ExportTaskSummaryList.AddMember("member", ExportTaskSummary)
-
-	Format_CSV = Format.AddMember("CSV", smithyprelude.Unit)
-
-	Format_OPEN_CYPHER = Format.AddMember("OPEN_CYPHER", smithyprelude.Unit)
-
-	Format_PARQUET = Format.AddMember("PARQUET", smithyprelude.Unit)
-
-	Format_NTRIPLES = Format.AddMember("NTRIPLES", smithyprelude.Unit)
-
-	_NodeLabels_member = _NodeLabels.AddMember("member", smithyprelude.String)
-
-	_LongValuedMap_key = _LongValuedMap.AddMember("key", smithyprelude.String)
-
-	_LongValuedMap_value = _LongValuedMap.AddMember("value", smithyprelude.Long)
-
-	_LongValuedMapList_member = _LongValuedMapList.AddMember("member", _LongValuedMap)
-
-	_NodeProperties_member = _NodeProperties.AddMember("member", smithyprelude.String)
-
-	_OutgoingEdgeLabels_member = _OutgoingEdgeLabels.AddMember("member", smithyprelude.String)
-
-	NodeStructure_count = NodeStructure.AddMember("count", smithyprelude.Long)
-
-	NodeStructure_nodeProperties = NodeStructure.AddMember("nodeProperties", _NodeProperties)
-
-	NodeStructure_distinctOutgoingEdgeLabels = NodeStructure.AddMember("distinctOutgoingEdgeLabels", _OutgoingEdgeLabels)
-
-	_NodeStructures_member = _NodeStructures.AddMember("member", NodeStructure)
-
-	GraphDataSummary_numNodes = GraphDataSummary.AddMember("numNodes", smithyprelude.Long)
-
-	GraphDataSummary_numEdges = GraphDataSummary.AddMember("numEdges", smithyprelude.Long)
-
-	GraphDataSummary_numNodeLabels = GraphDataSummary.AddMember("numNodeLabels", smithyprelude.Long)
-
-	GraphDataSummary_numEdgeLabels = GraphDataSummary.AddMember("numEdgeLabels", smithyprelude.Long)
-
-	GraphDataSummary_nodeLabels = GraphDataSummary.AddMember("nodeLabels", _NodeLabels)
-
-	GraphDataSummary_edgeLabels = GraphDataSummary.AddMember("edgeLabels", _EdgeLabels)
-
-	GraphDataSummary_numNodeProperties = GraphDataSummary.AddMember("numNodeProperties", smithyprelude.Long)
-
-	GraphDataSummary_numEdgeProperties = GraphDataSummary.AddMember("numEdgeProperties", smithyprelude.Long)
-
-	GraphDataSummary_nodeProperties = GraphDataSummary.AddMember("nodeProperties", _LongValuedMapList)
-
-	GraphDataSummary_edgeProperties = GraphDataSummary.AddMember("edgeProperties", _LongValuedMapList)
-
-	GraphDataSummary_totalNodePropertyValues = GraphDataSummary.AddMember("totalNodePropertyValues", smithyprelude.Long)
-
-	GraphDataSummary_totalEdgePropertyValues = GraphDataSummary.AddMember("totalEdgePropertyValues", smithyprelude.Long)
-
-	GraphDataSummary_nodeStructures = GraphDataSummary.AddMember("nodeStructures", _NodeStructures)
-
-	GraphDataSummary_edgeStructures = GraphDataSummary.AddMember("edgeStructures", _EdgeStructures)
-
-	SnapshotStatus_CREATING = SnapshotStatus.AddMember("CREATING", smithyprelude.Unit)
-
-	SnapshotStatus_AVAILABLE = SnapshotStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	SnapshotStatus_DELETING = SnapshotStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	SnapshotStatus_FAILED = SnapshotStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	GraphSnapshotSummary_id = GraphSnapshotSummary.AddMember("id", _SnapshotId)
-
-	GraphSnapshotSummary_name = GraphSnapshotSummary.AddMember("name", _SnapshotName)
-
-	GraphSnapshotSummary_arn = GraphSnapshotSummary.AddMember("arn", smithyprelude.String)
-
-	GraphSnapshotSummary_sourceGraphId = GraphSnapshotSummary.AddMember("sourceGraphId", _GraphId)
-
-	GraphSnapshotSummary_snapshotCreateTime = GraphSnapshotSummary.AddMember("snapshotCreateTime", smithyprelude.Timestamp)
-
-	GraphSnapshotSummary_status = GraphSnapshotSummary.AddMember("status", SnapshotStatus)
-
-	GraphSnapshotSummary_kmsKeyIdentifier = GraphSnapshotSummary.AddMember("kmsKeyIdentifier", _KmsKeyArn)
-
-	_GraphSnapshotSummaryList_member = _GraphSnapshotSummaryList.AddMember("member", GraphSnapshotSummary)
-
-	GraphStatus_CREATING = GraphStatus.AddMember("CREATING", smithyprelude.Unit)
-
-	GraphStatus_AVAILABLE = GraphStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	GraphStatus_DELETING = GraphStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	GraphStatus_RESETTING = GraphStatus.AddMember("RESETTING", smithyprelude.Unit)
-
-	GraphStatus_UPDATING = GraphStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	GraphStatus_SNAPSHOTTING = GraphStatus.AddMember("SNAPSHOTTING", smithyprelude.Unit)
-
-	GraphStatus_FAILED = GraphStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	GraphStatus_IMPORTING = GraphStatus.AddMember("IMPORTING", smithyprelude.Unit)
-
-	GraphStatus_STARTING = GraphStatus.AddMember("STARTING", smithyprelude.Unit)
-
-	GraphStatus_STOPPING = GraphStatus.AddMember("STOPPING", smithyprelude.Unit)
-
-	GraphStatus_STOPPED = GraphStatus.AddMember("STOPPED", smithyprelude.Unit)
-
-	GraphSummary_id = GraphSummary.AddMember("id", _GraphId)
-
-	GraphSummary_name = GraphSummary.AddMember("name", _GraphName)
-
-	GraphSummary_arn = GraphSummary.AddMember("arn", smithyprelude.String)
-
-	GraphSummary_status = GraphSummary.AddMember("status", GraphStatus)
-
-	GraphSummary_provisionedMemory = GraphSummary.AddMember("provisionedMemory", _ProvisionedMemory)
-
-	GraphSummary_publicConnectivity = GraphSummary.AddMember("publicConnectivity", smithyprelude.Boolean)
-
-	GraphSummary_endpoint = GraphSummary.AddMember("endpoint", smithyprelude.String)
-
-	GraphSummary_replicaCount = GraphSummary.AddMember("replicaCount", _ReplicaCount)
-
-	GraphSummary_kmsKeyIdentifier = GraphSummary.AddMember("kmsKeyIdentifier", smithyprelude.String)
-
-	GraphSummary_deletionProtection = GraphSummary.AddMember("deletionProtection", smithyprelude.Boolean)
-
-	_GraphSummaryList_member = _GraphSummaryList.AddMember("member", GraphSummary)
-
-	GraphSummaryMode_BASIC = GraphSummaryMode.AddMember("BASIC", smithyprelude.Unit)
-
-	GraphSummaryMode_DETAILED = GraphSummaryMode.AddMember("DETAILED", smithyprelude.Unit)
-
-	NeptuneImportOptions_s3ExportPath = NeptuneImportOptions.AddMember("s3ExportPath", smithyprelude.String)
-
-	NeptuneImportOptions_s3ExportKmsKeyId = NeptuneImportOptions.AddMember("s3ExportKmsKeyId", smithyprelude.String)
-
-	NeptuneImportOptions_preserveDefaultVertexLabels = NeptuneImportOptions.AddMember("preserveDefaultVertexLabels", smithyprelude.Boolean)
-
-	NeptuneImportOptions_preserveEdgeIds = NeptuneImportOptions.AddMember("preserveEdgeIds", smithyprelude.Boolean)
-
-	ImportOptions_neptune = ImportOptions.AddMember("neptune", NeptuneImportOptions)
-
-	ImportTaskDetails_status = ImportTaskDetails.AddMember("status", smithyprelude.String)
-
-	ImportTaskDetails_startTime = ImportTaskDetails.AddMember("startTime", smithyprelude.Timestamp)
-
-	ImportTaskDetails_timeElapsedSeconds = ImportTaskDetails.AddMember("timeElapsedSeconds", smithyprelude.Long)
-
-	ImportTaskDetails_progressPercentage = ImportTaskDetails.AddMember("progressPercentage", smithyprelude.Integer)
-
-	ImportTaskDetails_errorCount = ImportTaskDetails.AddMember("errorCount", smithyprelude.Integer)
-
-	ImportTaskDetails_errorDetails = ImportTaskDetails.AddMember("errorDetails", smithyprelude.String)
-
-	ImportTaskDetails_statementCount = ImportTaskDetails.AddMember("statementCount", smithyprelude.Long)
-
-	ImportTaskDetails_dictionaryEntryCount = ImportTaskDetails.AddMember("dictionaryEntryCount", smithyprelude.Long)
-
-	ImportTaskStatus_INITIALIZING = ImportTaskStatus.AddMember("INITIALIZING", smithyprelude.Unit)
-
-	ImportTaskStatus_EXPORTING = ImportTaskStatus.AddMember("EXPORTING", smithyprelude.Unit)
-
-	ImportTaskStatus_ANALYZING_DATA = ImportTaskStatus.AddMember("ANALYZING_DATA", smithyprelude.Unit)
-
-	ImportTaskStatus_IMPORTING = ImportTaskStatus.AddMember("IMPORTING", smithyprelude.Unit)
-
-	ImportTaskStatus_REPROVISIONING = ImportTaskStatus.AddMember("REPROVISIONING", smithyprelude.Unit)
-
-	ImportTaskStatus_ROLLING_BACK = ImportTaskStatus.AddMember("ROLLING_BACK", smithyprelude.Unit)
-
-	ImportTaskStatus_SUCCEEDED = ImportTaskStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	ImportTaskStatus_FAILED = ImportTaskStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	ImportTaskStatus_CANCELLING = ImportTaskStatus.AddMember("CANCELLING", smithyprelude.Unit)
-
-	ImportTaskStatus_CANCELLED = ImportTaskStatus.AddMember("CANCELLED", smithyprelude.Unit)
-
-	ImportTaskStatus_DELETED = ImportTaskStatus.AddMember("DELETED", smithyprelude.Unit)
-
-	ImportTaskSummary_graphId = ImportTaskSummary.AddMember("graphId", _GraphId)
-
-	ImportTaskSummary_taskId = ImportTaskSummary.AddMember("taskId", _TaskId)
-
-	ImportTaskSummary_source = ImportTaskSummary.AddMember("source", smithyprelude.String)
-
-	ImportTaskSummary_format = ImportTaskSummary.AddMember("format", Format)
-
-	ImportTaskSummary_parquetType = ImportTaskSummary.AddMember("parquetType", ParquetType)
-
-	ImportTaskSummary_roleArn = ImportTaskSummary.AddMember("roleArn", _RoleArn)
-
-	ImportTaskSummary_status = ImportTaskSummary.AddMember("status", ImportTaskStatus)
-
-	_ImportTaskSummaryList_member = _ImportTaskSummaryList.AddMember("member", ImportTaskSummary)
-
-	InternalServerException_message = InternalServerException.AddMember("message", smithyprelude.String)
-
-	PlanCacheType_ENABLED = PlanCacheType.AddMember("ENABLED", smithyprelude.Unit)
-
-	PlanCacheType_DISABLED = PlanCacheType.AddMember("DISABLED", smithyprelude.Unit)
-
-	PlanCacheType_AUTO = PlanCacheType.AddMember("AUTO", smithyprelude.Unit)
-
-	PrivateGraphEndpointStatus_CREATING = PrivateGraphEndpointStatus.AddMember("CREATING", smithyprelude.Unit)
-
-	PrivateGraphEndpointStatus_AVAILABLE = PrivateGraphEndpointStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	PrivateGraphEndpointStatus_DELETING = PrivateGraphEndpointStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	PrivateGraphEndpointStatus_FAILED = PrivateGraphEndpointStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	_SubnetIds_member = _SubnetIds.AddMember("member", _SubnetId)
-
-	PrivateGraphEndpointSummary_vpcId = PrivateGraphEndpointSummary.AddMember("vpcId", _VpcId)
-
-	PrivateGraphEndpointSummary_subnetIds = PrivateGraphEndpointSummary.AddMember("subnetIds", _SubnetIds)
-
-	PrivateGraphEndpointSummary_status = PrivateGraphEndpointSummary.AddMember("status", PrivateGraphEndpointStatus)
-
-	PrivateGraphEndpointSummary_vpcEndpointId = PrivateGraphEndpointSummary.AddMember("vpcEndpointId", _VpcEndpointId)
-
-	_PrivateGraphEndpointSummaryList_member = _PrivateGraphEndpointSummaryList.AddMember("member", PrivateGraphEndpointSummary)
-
-	QueryLanguage_OPEN_CYPHER = QueryLanguage.AddMember("OPEN_CYPHER", smithyprelude.Unit)
-
-	QueryState_RUNNING = QueryState.AddMember("RUNNING", smithyprelude.Unit)
-
-	QueryState_WAITING = QueryState.AddMember("WAITING", smithyprelude.Unit)
-
-	QueryState_CANCELLING = QueryState.AddMember("CANCELLING", smithyprelude.Unit)
-
-	QueryStateInput_ALL = QueryStateInput.AddMember("ALL", smithyprelude.Unit)
-
-	QueryStateInput_RUNNING = QueryStateInput.AddMember("RUNNING", smithyprelude.Unit)
-
-	QueryStateInput_WAITING = QueryStateInput.AddMember("WAITING", smithyprelude.Unit)
-
-	QueryStateInput_CANCELLING = QueryStateInput.AddMember("CANCELLING", smithyprelude.Unit)
-
-	QuerySummary_id = QuerySummary.AddMember("id", smithyprelude.String)
-
-	QuerySummary_queryString = QuerySummary.AddMember("queryString", smithyprelude.String)
-
-	QuerySummary_waited = QuerySummary.AddMember("waited", smithyprelude.Integer)
-
-	QuerySummary_elapsed = QuerySummary.AddMember("elapsed", smithyprelude.Integer)
-
-	QuerySummary_state = QuerySummary.AddMember("state", QueryState)
-
-	_QuerySummaryList_member = _QuerySummaryList.AddMember("member", QuerySummary)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", smithyprelude.String)
-
-	_SecurityGroupIds_member = _SecurityGroupIds.AddMember("member", _SecurityGroupId)
-
-	ServiceQuotaExceededException_message = ServiceQuotaExceededException.AddMember("message", smithyprelude.String)
-
-	ServiceQuotaExceededException_resourceId = ServiceQuotaExceededException.AddMember("resourceId", smithyprelude.String)
-
-	ServiceQuotaExceededException_resourceType = ServiceQuotaExceededException.AddMember("resourceType", smithyprelude.String)
-
-	ServiceQuotaExceededException_serviceCode = ServiceQuotaExceededException.AddMember("serviceCode", smithyprelude.String)
-
-	ServiceQuotaExceededException_quotaCode = ServiceQuotaExceededException.AddMember("quotaCode", smithyprelude.String)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagMap_key = _TagMap.AddMember("key", _TagKey)
-
-	_TagMap_value = _TagMap.AddMember("value", _TagValue)
-
-	ThrottlingException_message = ThrottlingException.AddMember("message", smithyprelude.String)
-
-	UnprocessableExceptionReason_QUERY_TIMEOUT = UnprocessableExceptionReason.AddMember("QUERY_TIMEOUT", smithyprelude.Unit)
-
-	UnprocessableExceptionReason_INTERNAL_LIMIT_EXCEEDED = UnprocessableExceptionReason.AddMember("INTERNAL_LIMIT_EXCEEDED", smithyprelude.Unit)
-
-	UnprocessableExceptionReason_MEMORY_LIMIT_EXCEEDED = UnprocessableExceptionReason.AddMember("MEMORY_LIMIT_EXCEEDED", smithyprelude.Unit)
-
-	UnprocessableExceptionReason_STORAGE_LIMIT_EXCEEDED = UnprocessableExceptionReason.AddMember("STORAGE_LIMIT_EXCEEDED", smithyprelude.Unit)
-
-	UnprocessableExceptionReason_PARTITION_FULL = UnprocessableExceptionReason.AddMember("PARTITION_FULL", smithyprelude.Unit)
-
-	UnprocessableException_message = UnprocessableException.AddMember("message", smithyprelude.String)
-
-	UnprocessableException_reason = UnprocessableException.AddMember("reason", UnprocessableExceptionReason)
-
-	ValidationExceptionReason_CONSTRAINT_VIOLATION = ValidationExceptionReason.AddMember("CONSTRAINT_VIOLATION", smithyprelude.Unit)
-
-	ValidationExceptionReason_ILLEGAL_ARGUMENT = ValidationExceptionReason.AddMember("ILLEGAL_ARGUMENT", smithyprelude.Unit)
-
-	ValidationExceptionReason_MALFORMED_QUERY = ValidationExceptionReason.AddMember("MALFORMED_QUERY", smithyprelude.Unit)
-
-	ValidationExceptionReason_QUERY_CANCELLED = ValidationExceptionReason.AddMember("QUERY_CANCELLED", smithyprelude.Unit)
-
-	ValidationExceptionReason_QUERY_TOO_LARGE = ValidationExceptionReason.AddMember("QUERY_TOO_LARGE", smithyprelude.Unit)
-
-	ValidationExceptionReason_UNSUPPORTED_OPERATION = ValidationExceptionReason.AddMember("UNSUPPORTED_OPERATION", smithyprelude.Unit)
-
-	ValidationExceptionReason_BAD_REQUEST = ValidationExceptionReason.AddMember("BAD_REQUEST", smithyprelude.Unit)
-
-	ValidationException_message = ValidationException.AddMember("message", smithyprelude.String)
-
-	ValidationException_reason = ValidationException.AddMember("reason", ValidationExceptionReason)
-
-	VectorSearchConfiguration_dimension = VectorSearchConfiguration.AddMember("dimension", _VectorSearchDimension)
-
-	CancelExportTaskInput_taskIdentifier = CancelExportTaskInput.AddMember("taskIdentifier", _ExportTaskId, &smithytraits.HTTPLabel{})
-
-	CancelExportTaskOutput_graphId = CancelExportTaskOutput.AddMember("graphId", _GraphId)
-
-	CancelExportTaskOutput_roleArn = CancelExportTaskOutput.AddMember("roleArn", _RoleArn)
-
-	CancelExportTaskOutput_taskId = CancelExportTaskOutput.AddMember("taskId", _ExportTaskId)
-
-	CancelExportTaskOutput_status = CancelExportTaskOutput.AddMember("status", ExportTaskStatus)
-
-	CancelExportTaskOutput_format = CancelExportTaskOutput.AddMember("format", ExportFormat)
-
-	CancelExportTaskOutput_destination = CancelExportTaskOutput.AddMember("destination", smithyprelude.String)
-
-	CancelExportTaskOutput_kmsKeyIdentifier = CancelExportTaskOutput.AddMember("kmsKeyIdentifier", _KmsKeyArn)
-
-	CancelExportTaskOutput_parquetType = CancelExportTaskOutput.AddMember("parquetType", ParquetType)
-
-	CancelExportTaskOutput_statusReason = CancelExportTaskOutput.AddMember("statusReason", smithyprelude.String)
-
-	CancelImportTaskInput_taskIdentifier = CancelImportTaskInput.AddMember("taskIdentifier", _TaskId, &smithytraits.HTTPLabel{})
-
-	CancelImportTaskOutput_graphId = CancelImportTaskOutput.AddMember("graphId", _GraphId)
-
-	CancelImportTaskOutput_taskId = CancelImportTaskOutput.AddMember("taskId", _TaskId)
-
-	CancelImportTaskOutput_source = CancelImportTaskOutput.AddMember("source", smithyprelude.String)
-
-	CancelImportTaskOutput_format = CancelImportTaskOutput.AddMember("format", Format)
-
-	CancelImportTaskOutput_parquetType = CancelImportTaskOutput.AddMember("parquetType", ParquetType)
-
-	CancelImportTaskOutput_roleArn = CancelImportTaskOutput.AddMember("roleArn", _RoleArn)
-
-	CancelImportTaskOutput_status = CancelImportTaskOutput.AddMember("status", ImportTaskStatus)
-
-	CancelQueryInput_graphIdentifier = CancelQueryInput.AddMember("graphIdentifier", _GraphIdentifier, &smithytraits.HostLabel{},
-		&smithytraits.HTTPHeader{Name: "graphIdentifier"})
-
-	CancelQueryInput_queryId = CancelQueryInput.AddMember("queryId", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	CreateGraphInput_graphName = CreateGraphInput.AddMember("graphName", _GraphName)
-
-	CreateGraphInput_tags = CreateGraphInput.AddMember("tags", _TagMap)
-
-	CreateGraphInput_publicConnectivity = CreateGraphInput.AddMember("publicConnectivity", smithyprelude.Boolean)
-
-	CreateGraphInput_kmsKeyIdentifier = CreateGraphInput.AddMember("kmsKeyIdentifier", _KmsKeyArn)
-
-	CreateGraphInput_vectorSearchConfiguration = CreateGraphInput.AddMember("vectorSearchConfiguration", VectorSearchConfiguration)
-
-	CreateGraphInput_replicaCount = CreateGraphInput.AddMember("replicaCount", _ReplicaCount)
-
-	CreateGraphInput_deletionProtection = CreateGraphInput.AddMember("deletionProtection", smithyprelude.Boolean)
-
-	CreateGraphInput_provisionedMemory = CreateGraphInput.AddMember("provisionedMemory", _ProvisionedMemory)
-
-	CreateGraphOutput_id = CreateGraphOutput.AddMember("id", _GraphId)
-
-	CreateGraphOutput_name = CreateGraphOutput.AddMember("name", _GraphName)
-
-	CreateGraphOutput_arn = CreateGraphOutput.AddMember("arn", smithyprelude.String)
-
-	CreateGraphOutput_status = CreateGraphOutput.AddMember("status", GraphStatus)
-
-	CreateGraphOutput_statusReason = CreateGraphOutput.AddMember("statusReason", smithyprelude.String)
-
-	CreateGraphOutput_createTime = CreateGraphOutput.AddMember("createTime", smithyprelude.Timestamp)
-
-	CreateGraphOutput_provisionedMemory = CreateGraphOutput.AddMember("provisionedMemory", _ProvisionedMemory)
-
-	CreateGraphOutput_endpoint = CreateGraphOutput.AddMember("endpoint", smithyprelude.String)
-
-	CreateGraphOutput_publicConnectivity = CreateGraphOutput.AddMember("publicConnectivity", smithyprelude.Boolean)
-
-	CreateGraphOutput_vectorSearchConfiguration = CreateGraphOutput.AddMember("vectorSearchConfiguration", VectorSearchConfiguration)
-
-	CreateGraphOutput_replicaCount = CreateGraphOutput.AddMember("replicaCount", _ReplicaCount)
-
-	CreateGraphOutput_kmsKeyIdentifier = CreateGraphOutput.AddMember("kmsKeyIdentifier", _KmsKeyArn)
-
-	CreateGraphOutput_sourceSnapshotId = CreateGraphOutput.AddMember("sourceSnapshotId", _SnapshotId)
-
-	CreateGraphOutput_deletionProtection = CreateGraphOutput.AddMember("deletionProtection", smithyprelude.Boolean)
-
-	CreateGraphOutput_buildNumber = CreateGraphOutput.AddMember("buildNumber", smithyprelude.String)
-
-	CreateGraphSnapshotInput_graphIdentifier = CreateGraphSnapshotInput.AddMember("graphIdentifier", _GraphIdentifier)
-
-	CreateGraphSnapshotInput_snapshotName = CreateGraphSnapshotInput.AddMember("snapshotName", _SnapshotName)
-
-	CreateGraphSnapshotInput_tags = CreateGraphSnapshotInput.AddMember("tags", _TagMap)
-
-	CreateGraphSnapshotOutput_id = CreateGraphSnapshotOutput.AddMember("id", _SnapshotId)
-
-	CreateGraphSnapshotOutput_name = CreateGraphSnapshotOutput.AddMember("name", _SnapshotName)
-
-	CreateGraphSnapshotOutput_arn = CreateGraphSnapshotOutput.AddMember("arn", smithyprelude.String)
-
-	CreateGraphSnapshotOutput_sourceGraphId = CreateGraphSnapshotOutput.AddMember("sourceGraphId", _GraphId)
-
-	CreateGraphSnapshotOutput_snapshotCreateTime = CreateGraphSnapshotOutput.AddMember("snapshotCreateTime", smithyprelude.Timestamp)
-
-	CreateGraphSnapshotOutput_status = CreateGraphSnapshotOutput.AddMember("status", SnapshotStatus)
-
-	CreateGraphSnapshotOutput_kmsKeyIdentifier = CreateGraphSnapshotOutput.AddMember("kmsKeyIdentifier", _KmsKeyArn)
-
-	CreateGraphUsingImportTaskInput_graphName = CreateGraphUsingImportTaskInput.AddMember("graphName", _GraphName)
-
-	CreateGraphUsingImportTaskInput_tags = CreateGraphUsingImportTaskInput.AddMember("tags", _TagMap)
-
-	CreateGraphUsingImportTaskInput_publicConnectivity = CreateGraphUsingImportTaskInput.AddMember("publicConnectivity", smithyprelude.Boolean)
-
-	CreateGraphUsingImportTaskInput_kmsKeyIdentifier = CreateGraphUsingImportTaskInput.AddMember("kmsKeyIdentifier", _KmsKeyArn)
-
-	CreateGraphUsingImportTaskInput_vectorSearchConfiguration = CreateGraphUsingImportTaskInput.AddMember("vectorSearchConfiguration", VectorSearchConfiguration)
-
-	CreateGraphUsingImportTaskInput_replicaCount = CreateGraphUsingImportTaskInput.AddMember("replicaCount", _ReplicaCount)
-
-	CreateGraphUsingImportTaskInput_deletionProtection = CreateGraphUsingImportTaskInput.AddMember("deletionProtection", smithyprelude.Boolean)
-
-	CreateGraphUsingImportTaskInput_importOptions = CreateGraphUsingImportTaskInput.AddMember("importOptions", ImportOptions)
-
-	CreateGraphUsingImportTaskInput_maxProvisionedMemory = CreateGraphUsingImportTaskInput.AddMember("maxProvisionedMemory", _ProvisionedMemory)
-
-	CreateGraphUsingImportTaskInput_minProvisionedMemory = CreateGraphUsingImportTaskInput.AddMember("minProvisionedMemory", _ProvisionedMemory)
-
-	CreateGraphUsingImportTaskInput_failOnError = CreateGraphUsingImportTaskInput.AddMember("failOnError", smithyprelude.Boolean)
-
-	CreateGraphUsingImportTaskInput_source = CreateGraphUsingImportTaskInput.AddMember("source", smithyprelude.String)
-
-	CreateGraphUsingImportTaskInput_format = CreateGraphUsingImportTaskInput.AddMember("format", Format)
-
-	CreateGraphUsingImportTaskInput_parquetType = CreateGraphUsingImportTaskInput.AddMember("parquetType", ParquetType)
-
-	CreateGraphUsingImportTaskInput_blankNodeHandling = CreateGraphUsingImportTaskInput.AddMember("blankNodeHandling", BlankNodeHandling)
-
-	CreateGraphUsingImportTaskInput_roleArn = CreateGraphUsingImportTaskInput.AddMember("roleArn", _RoleArn)
-
-	CreateGraphUsingImportTaskOutput_graphId = CreateGraphUsingImportTaskOutput.AddMember("graphId", _GraphId)
-
-	CreateGraphUsingImportTaskOutput_taskId = CreateGraphUsingImportTaskOutput.AddMember("taskId", _TaskId)
-
-	CreateGraphUsingImportTaskOutput_source = CreateGraphUsingImportTaskOutput.AddMember("source", smithyprelude.String)
-
-	CreateGraphUsingImportTaskOutput_format = CreateGraphUsingImportTaskOutput.AddMember("format", Format)
-
-	CreateGraphUsingImportTaskOutput_parquetType = CreateGraphUsingImportTaskOutput.AddMember("parquetType", ParquetType)
-
-	CreateGraphUsingImportTaskOutput_roleArn = CreateGraphUsingImportTaskOutput.AddMember("roleArn", _RoleArn)
-
-	CreateGraphUsingImportTaskOutput_status = CreateGraphUsingImportTaskOutput.AddMember("status", ImportTaskStatus)
-
-	CreateGraphUsingImportTaskOutput_importOptions = CreateGraphUsingImportTaskOutput.AddMember("importOptions", ImportOptions)
-
-	CreatePrivateGraphEndpointInput_graphIdentifier = CreatePrivateGraphEndpointInput.AddMember("graphIdentifier", _GraphIdentifier, &smithytraits.HTTPLabel{})
-
-	CreatePrivateGraphEndpointInput_vpcId = CreatePrivateGraphEndpointInput.AddMember("vpcId", _VpcId)
-
-	CreatePrivateGraphEndpointInput_subnetIds = CreatePrivateGraphEndpointInput.AddMember("subnetIds", _SubnetIds)
-
-	CreatePrivateGraphEndpointInput_vpcSecurityGroupIds = CreatePrivateGraphEndpointInput.AddMember("vpcSecurityGroupIds", _SecurityGroupIds)
-
-	CreatePrivateGraphEndpointOutput_vpcId = CreatePrivateGraphEndpointOutput.AddMember("vpcId", _VpcId)
-
-	CreatePrivateGraphEndpointOutput_subnetIds = CreatePrivateGraphEndpointOutput.AddMember("subnetIds", _SubnetIds)
-
-	CreatePrivateGraphEndpointOutput_status = CreatePrivateGraphEndpointOutput.AddMember("status", PrivateGraphEndpointStatus)
-
-	CreatePrivateGraphEndpointOutput_vpcEndpointId = CreatePrivateGraphEndpointOutput.AddMember("vpcEndpointId", _VpcEndpointId)
-
-	DeleteGraphInput_graphIdentifier = DeleteGraphInput.AddMember("graphIdentifier", _GraphIdentifier, &smithytraits.HTTPLabel{})
-
-	DeleteGraphInput_skipSnapshot = DeleteGraphInput.AddMember("skipSnapshot", smithyprelude.Boolean, &smithytraits.HTTPQuery{Name: "skipSnapshot"})
-
-	DeleteGraphOutput_id = DeleteGraphOutput.AddMember("id", _GraphId)
-
-	DeleteGraphOutput_name = DeleteGraphOutput.AddMember("name", _GraphName)
-
-	DeleteGraphOutput_arn = DeleteGraphOutput.AddMember("arn", smithyprelude.String)
-
-	DeleteGraphOutput_status = DeleteGraphOutput.AddMember("status", GraphStatus)
-
-	DeleteGraphOutput_statusReason = DeleteGraphOutput.AddMember("statusReason", smithyprelude.String)
-
-	DeleteGraphOutput_createTime = DeleteGraphOutput.AddMember("createTime", smithyprelude.Timestamp)
-
-	DeleteGraphOutput_provisionedMemory = DeleteGraphOutput.AddMember("provisionedMemory", _ProvisionedMemory)
-
-	DeleteGraphOutput_endpoint = DeleteGraphOutput.AddMember("endpoint", smithyprelude.String)
-
-	DeleteGraphOutput_publicConnectivity = DeleteGraphOutput.AddMember("publicConnectivity", smithyprelude.Boolean)
-
-	DeleteGraphOutput_vectorSearchConfiguration = DeleteGraphOutput.AddMember("vectorSearchConfiguration", VectorSearchConfiguration)
-
-	DeleteGraphOutput_replicaCount = DeleteGraphOutput.AddMember("replicaCount", _ReplicaCount)
-
-	DeleteGraphOutput_kmsKeyIdentifier = DeleteGraphOutput.AddMember("kmsKeyIdentifier", _KmsKeyArn)
-
-	DeleteGraphOutput_sourceSnapshotId = DeleteGraphOutput.AddMember("sourceSnapshotId", _SnapshotId)
-
-	DeleteGraphOutput_deletionProtection = DeleteGraphOutput.AddMember("deletionProtection", smithyprelude.Boolean)
-
-	DeleteGraphOutput_buildNumber = DeleteGraphOutput.AddMember("buildNumber", smithyprelude.String)
-
-	DeleteGraphSnapshotInput_snapshotIdentifier = DeleteGraphSnapshotInput.AddMember("snapshotIdentifier", _SnapshotIdentifier, &smithytraits.HTTPLabel{})
-
-	DeleteGraphSnapshotOutput_id = DeleteGraphSnapshotOutput.AddMember("id", _SnapshotId)
-
-	DeleteGraphSnapshotOutput_name = DeleteGraphSnapshotOutput.AddMember("name", _SnapshotName)
-
-	DeleteGraphSnapshotOutput_arn = DeleteGraphSnapshotOutput.AddMember("arn", smithyprelude.String)
-
-	DeleteGraphSnapshotOutput_sourceGraphId = DeleteGraphSnapshotOutput.AddMember("sourceGraphId", _GraphId)
-
-	DeleteGraphSnapshotOutput_snapshotCreateTime = DeleteGraphSnapshotOutput.AddMember("snapshotCreateTime", smithyprelude.Timestamp)
-
-	DeleteGraphSnapshotOutput_status = DeleteGraphSnapshotOutput.AddMember("status", SnapshotStatus)
-
-	DeleteGraphSnapshotOutput_kmsKeyIdentifier = DeleteGraphSnapshotOutput.AddMember("kmsKeyIdentifier", _KmsKeyArn)
-
-	DeletePrivateGraphEndpointInput_graphIdentifier = DeletePrivateGraphEndpointInput.AddMember("graphIdentifier", _GraphIdentifier, &smithytraits.HTTPLabel{})
-
-	DeletePrivateGraphEndpointInput_vpcId = DeletePrivateGraphEndpointInput.AddMember("vpcId", _VpcId, &smithytraits.HTTPLabel{})
-
-	DeletePrivateGraphEndpointOutput_vpcId = DeletePrivateGraphEndpointOutput.AddMember("vpcId", _VpcId)
-
-	DeletePrivateGraphEndpointOutput_subnetIds = DeletePrivateGraphEndpointOutput.AddMember("subnetIds", _SubnetIds)
-
-	DeletePrivateGraphEndpointOutput_status = DeletePrivateGraphEndpointOutput.AddMember("status", PrivateGraphEndpointStatus)
-
-	DeletePrivateGraphEndpointOutput_vpcEndpointId = DeletePrivateGraphEndpointOutput.AddMember("vpcEndpointId", _VpcEndpointId)
-
-	ExecuteQueryInput_graphIdentifier = ExecuteQueryInput.AddMember("graphIdentifier", _GraphIdentifier, &smithytraits.HostLabel{},
-		&smithytraits.HTTPHeader{Name: "graphIdentifier"})
-
-	ExecuteQueryInput_queryString = ExecuteQueryInput.AddMember("queryString", smithyprelude.String, &smithytraits.JSONName{Name: "query"})
-
-	ExecuteQueryInput_language = ExecuteQueryInput.AddMember("language", QueryLanguage)
-
-	ExecuteQueryInput_parameters = ExecuteQueryInput.AddMember("parameters", _DocumentValuedMap)
-
-	ExecuteQueryInput_planCache = ExecuteQueryInput.AddMember("planCache", PlanCacheType)
-
-	ExecuteQueryInput_explainMode = ExecuteQueryInput.AddMember("explainMode", ExplainMode, &smithytraits.JSONName{Name: "explain"})
-
-	ExecuteQueryInput_queryTimeoutMilliseconds = ExecuteQueryInput.AddMember("queryTimeoutMilliseconds", smithyprelude.Integer)
-
-	ExecuteQueryOutput_payload = ExecuteQueryOutput.AddMember("payload", _QueryResponseBlob, &smithytraits.HTTPPayload{})
-
-	GetExportTaskInput_taskIdentifier = GetExportTaskInput.AddMember("taskIdentifier", _ExportTaskId, &smithytraits.HTTPLabel{})
-
-	GetExportTaskOutput_graphId = GetExportTaskOutput.AddMember("graphId", _GraphId)
-
-	GetExportTaskOutput_roleArn = GetExportTaskOutput.AddMember("roleArn", _RoleArn)
-
-	GetExportTaskOutput_taskId = GetExportTaskOutput.AddMember("taskId", _ExportTaskId)
-
-	GetExportTaskOutput_status = GetExportTaskOutput.AddMember("status", ExportTaskStatus)
-
-	GetExportTaskOutput_format = GetExportTaskOutput.AddMember("format", ExportFormat)
-
-	GetExportTaskOutput_destination = GetExportTaskOutput.AddMember("destination", smithyprelude.String)
-
-	GetExportTaskOutput_kmsKeyIdentifier = GetExportTaskOutput.AddMember("kmsKeyIdentifier", _KmsKeyArn)
-
-	GetExportTaskOutput_parquetType = GetExportTaskOutput.AddMember("parquetType", ParquetType)
-
-	GetExportTaskOutput_statusReason = GetExportTaskOutput.AddMember("statusReason", smithyprelude.String)
-
-	GetExportTaskOutput_exportTaskDetails = GetExportTaskOutput.AddMember("exportTaskDetails", ExportTaskDetails)
-
-	GetExportTaskOutput_exportFilter = GetExportTaskOutput.AddMember("exportFilter", ExportFilter)
-
-	GetGraphInput_graphIdentifier = GetGraphInput.AddMember("graphIdentifier", _GraphIdentifier, &smithytraits.HTTPLabel{})
-
-	GetGraphOutput_id = GetGraphOutput.AddMember("id", _GraphId)
-
-	GetGraphOutput_name = GetGraphOutput.AddMember("name", _GraphName)
-
-	GetGraphOutput_arn = GetGraphOutput.AddMember("arn", smithyprelude.String)
-
-	GetGraphOutput_status = GetGraphOutput.AddMember("status", GraphStatus)
-
-	GetGraphOutput_statusReason = GetGraphOutput.AddMember("statusReason", smithyprelude.String)
-
-	GetGraphOutput_createTime = GetGraphOutput.AddMember("createTime", smithyprelude.Timestamp)
-
-	GetGraphOutput_provisionedMemory = GetGraphOutput.AddMember("provisionedMemory", _ProvisionedMemory)
-
-	GetGraphOutput_endpoint = GetGraphOutput.AddMember("endpoint", smithyprelude.String)
-
-	GetGraphOutput_publicConnectivity = GetGraphOutput.AddMember("publicConnectivity", smithyprelude.Boolean)
-
-	GetGraphOutput_vectorSearchConfiguration = GetGraphOutput.AddMember("vectorSearchConfiguration", VectorSearchConfiguration)
-
-	GetGraphOutput_replicaCount = GetGraphOutput.AddMember("replicaCount", _ReplicaCount)
-
-	GetGraphOutput_kmsKeyIdentifier = GetGraphOutput.AddMember("kmsKeyIdentifier", _KmsKeyArn)
-
-	GetGraphOutput_sourceSnapshotId = GetGraphOutput.AddMember("sourceSnapshotId", _SnapshotId)
-
-	GetGraphOutput_deletionProtection = GetGraphOutput.AddMember("deletionProtection", smithyprelude.Boolean)
-
-	GetGraphOutput_buildNumber = GetGraphOutput.AddMember("buildNumber", smithyprelude.String)
-
-	GetGraphSnapshotInput_snapshotIdentifier = GetGraphSnapshotInput.AddMember("snapshotIdentifier", _SnapshotIdentifier, &smithytraits.HTTPLabel{})
-
-	GetGraphSnapshotOutput_id = GetGraphSnapshotOutput.AddMember("id", _SnapshotId)
-
-	GetGraphSnapshotOutput_name = GetGraphSnapshotOutput.AddMember("name", _SnapshotName)
-
-	GetGraphSnapshotOutput_arn = GetGraphSnapshotOutput.AddMember("arn", smithyprelude.String)
-
-	GetGraphSnapshotOutput_sourceGraphId = GetGraphSnapshotOutput.AddMember("sourceGraphId", _GraphId)
-
-	GetGraphSnapshotOutput_snapshotCreateTime = GetGraphSnapshotOutput.AddMember("snapshotCreateTime", smithyprelude.Timestamp)
-
-	GetGraphSnapshotOutput_status = GetGraphSnapshotOutput.AddMember("status", SnapshotStatus)
-
-	GetGraphSnapshotOutput_kmsKeyIdentifier = GetGraphSnapshotOutput.AddMember("kmsKeyIdentifier", _KmsKeyArn)
-
-	GetGraphSummaryInput_graphIdentifier = GetGraphSummaryInput.AddMember("graphIdentifier", _GraphIdentifier, &smithytraits.HostLabel{},
-		&smithytraits.HTTPHeader{Name: "graphIdentifier"})
-
-	GetGraphSummaryInput_mode = GetGraphSummaryInput.AddMember("mode", GraphSummaryMode, &smithytraits.HTTPQuery{Name: "mode"})
-
-	GetGraphSummaryOutput_version = GetGraphSummaryOutput.AddMember("version", smithyprelude.String)
-
-	GetGraphSummaryOutput_lastStatisticsComputationTime = GetGraphSummaryOutput.AddMember("lastStatisticsComputationTime", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	GetGraphSummaryOutput_graphSummary = GetGraphSummaryOutput.AddMember("graphSummary", GraphDataSummary)
-
-	GetImportTaskInput_taskIdentifier = GetImportTaskInput.AddMember("taskIdentifier", _TaskId, &smithytraits.HTTPLabel{})
-
-	GetImportTaskOutput_graphId = GetImportTaskOutput.AddMember("graphId", _GraphId)
-
-	GetImportTaskOutput_taskId = GetImportTaskOutput.AddMember("taskId", _TaskId)
-
-	GetImportTaskOutput_source = GetImportTaskOutput.AddMember("source", smithyprelude.String)
-
-	GetImportTaskOutput_format = GetImportTaskOutput.AddMember("format", Format)
-
-	GetImportTaskOutput_parquetType = GetImportTaskOutput.AddMember("parquetType", ParquetType)
-
-	GetImportTaskOutput_roleArn = GetImportTaskOutput.AddMember("roleArn", _RoleArn)
-
-	GetImportTaskOutput_status = GetImportTaskOutput.AddMember("status", ImportTaskStatus)
-
-	GetImportTaskOutput_importOptions = GetImportTaskOutput.AddMember("importOptions", ImportOptions)
-
-	GetImportTaskOutput_importTaskDetails = GetImportTaskOutput.AddMember("importTaskDetails", ImportTaskDetails)
-
-	GetImportTaskOutput_attemptNumber = GetImportTaskOutput.AddMember("attemptNumber", smithyprelude.Integer)
-
-	GetImportTaskOutput_statusReason = GetImportTaskOutput.AddMember("statusReason", smithyprelude.String)
-
-	GetPrivateGraphEndpointInput_graphIdentifier = GetPrivateGraphEndpointInput.AddMember("graphIdentifier", _GraphIdentifier, &smithytraits.HTTPLabel{})
-
-	GetPrivateGraphEndpointInput_vpcId = GetPrivateGraphEndpointInput.AddMember("vpcId", _VpcId, &smithytraits.HTTPLabel{})
-
-	GetPrivateGraphEndpointOutput_vpcId = GetPrivateGraphEndpointOutput.AddMember("vpcId", _VpcId)
-
-	GetPrivateGraphEndpointOutput_subnetIds = GetPrivateGraphEndpointOutput.AddMember("subnetIds", _SubnetIds)
-
-	GetPrivateGraphEndpointOutput_status = GetPrivateGraphEndpointOutput.AddMember("status", PrivateGraphEndpointStatus)
-
-	GetPrivateGraphEndpointOutput_vpcEndpointId = GetPrivateGraphEndpointOutput.AddMember("vpcEndpointId", _VpcEndpointId)
-
-	GetQueryInput_graphIdentifier = GetQueryInput.AddMember("graphIdentifier", _GraphIdentifier, &smithytraits.HostLabel{},
-		&smithytraits.HTTPHeader{Name: "graphIdentifier"})
-
-	GetQueryInput_queryId = GetQueryInput.AddMember("queryId", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	GetQueryOutput_id = GetQueryOutput.AddMember("id", smithyprelude.String)
-
-	GetQueryOutput_queryString = GetQueryOutput.AddMember("queryString", smithyprelude.String)
-
-	GetQueryOutput_waited = GetQueryOutput.AddMember("waited", smithyprelude.Integer)
-
-	GetQueryOutput_elapsed = GetQueryOutput.AddMember("elapsed", smithyprelude.Integer)
-
-	GetQueryOutput_state = GetQueryOutput.AddMember("state", QueryState)
-
-	ListExportTasksInput_graphIdentifier = ListExportTasksInput.AddMember("graphIdentifier", _GraphIdentifier, &smithytraits.HTTPQuery{Name: "graphIdentifier"})
-
-	ListExportTasksInput_nextToken = ListExportTasksInput.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListExportTasksInput_maxResults = ListExportTasksInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListExportTasksOutput_tasks = ListExportTasksOutput.AddMember("tasks", _ExportTaskSummaryList)
-
-	ListExportTasksOutput_nextToken = ListExportTasksOutput.AddMember("nextToken", _PaginationToken)
-
-	ListGraphsInput_nextToken = ListGraphsInput.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListGraphsInput_maxResults = ListGraphsInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListGraphSnapshotsInput_graphIdentifier = ListGraphSnapshotsInput.AddMember("graphIdentifier", _GraphIdentifier, &smithytraits.HTTPQuery{Name: "graphIdentifier"})
-
-	ListGraphSnapshotsInput_nextToken = ListGraphSnapshotsInput.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListGraphSnapshotsInput_maxResults = ListGraphSnapshotsInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListGraphSnapshotsOutput_graphSnapshots = ListGraphSnapshotsOutput.AddMember("graphSnapshots", _GraphSnapshotSummaryList)
-
-	ListGraphSnapshotsOutput_nextToken = ListGraphSnapshotsOutput.AddMember("nextToken", _PaginationToken)
-
-	ListGraphsOutput_graphs = ListGraphsOutput.AddMember("graphs", _GraphSummaryList)
-
-	ListGraphsOutput_nextToken = ListGraphsOutput.AddMember("nextToken", _PaginationToken)
-
-	ListImportTasksInput_graphIdentifier = ListImportTasksInput.AddMember("graphIdentifier", _GraphIdentifier, &smithytraits.HTTPQuery{Name: "graphIdentifier"})
-
-	ListImportTasksInput_nextToken = ListImportTasksInput.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListImportTasksInput_maxResults = ListImportTasksInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListImportTasksOutput_tasks = ListImportTasksOutput.AddMember("tasks", _ImportTaskSummaryList)
-
-	ListImportTasksOutput_nextToken = ListImportTasksOutput.AddMember("nextToken", _PaginationToken)
-
-	ListPrivateGraphEndpointsInput_graphIdentifier = ListPrivateGraphEndpointsInput.AddMember("graphIdentifier", _GraphIdentifier, &smithytraits.HTTPLabel{})
-
-	ListPrivateGraphEndpointsInput_nextToken = ListPrivateGraphEndpointsInput.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListPrivateGraphEndpointsInput_maxResults = ListPrivateGraphEndpointsInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListPrivateGraphEndpointsOutput_privateGraphEndpoints = ListPrivateGraphEndpointsOutput.AddMember("privateGraphEndpoints", _PrivateGraphEndpointSummaryList)
-
-	ListPrivateGraphEndpointsOutput_nextToken = ListPrivateGraphEndpointsOutput.AddMember("nextToken", _PaginationToken)
-
-	ListQueriesInput_graphIdentifier = ListQueriesInput.AddMember("graphIdentifier", _GraphIdentifier, &smithytraits.HostLabel{},
-		&smithytraits.HTTPHeader{Name: "graphIdentifier"})
-
-	ListQueriesInput_maxResults = ListQueriesInput.AddMember("maxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListQueriesInput_state = ListQueriesInput.AddMember("state", QueryStateInput, &smithytraits.HTTPQuery{Name: "state"})
-
-	ListQueriesOutput_queries = ListQueriesOutput.AddMember("queries", _QuerySummaryList)
-
-	ListTagsForResourceInput_resourceArn = ListTagsForResourceInput.AddMember("resourceArn", _Arn, &smithytraits.HTTPLabel{})
-
-	ListTagsForResourceOutput_tags = ListTagsForResourceOutput.AddMember("tags", _TagMap)
-
-	ResetGraphInput_graphIdentifier = ResetGraphInput.AddMember("graphIdentifier", _GraphIdentifier, &smithytraits.HTTPLabel{})
-
-	ResetGraphInput_skipSnapshot = ResetGraphInput.AddMember("skipSnapshot", smithyprelude.Boolean)
-
-	ResetGraphOutput_id = ResetGraphOutput.AddMember("id", _GraphId)
-
-	ResetGraphOutput_name = ResetGraphOutput.AddMember("name", _GraphName)
-
-	ResetGraphOutput_arn = ResetGraphOutput.AddMember("arn", smithyprelude.String)
-
-	ResetGraphOutput_status = ResetGraphOutput.AddMember("status", GraphStatus)
-
-	ResetGraphOutput_statusReason = ResetGraphOutput.AddMember("statusReason", smithyprelude.String)
-
-	ResetGraphOutput_createTime = ResetGraphOutput.AddMember("createTime", smithyprelude.Timestamp)
-
-	ResetGraphOutput_provisionedMemory = ResetGraphOutput.AddMember("provisionedMemory", _ProvisionedMemory)
-
-	ResetGraphOutput_endpoint = ResetGraphOutput.AddMember("endpoint", smithyprelude.String)
-
-	ResetGraphOutput_publicConnectivity = ResetGraphOutput.AddMember("publicConnectivity", smithyprelude.Boolean)
-
-	ResetGraphOutput_vectorSearchConfiguration = ResetGraphOutput.AddMember("vectorSearchConfiguration", VectorSearchConfiguration)
-
-	ResetGraphOutput_replicaCount = ResetGraphOutput.AddMember("replicaCount", _ReplicaCount)
-
-	ResetGraphOutput_kmsKeyIdentifier = ResetGraphOutput.AddMember("kmsKeyIdentifier", _KmsKeyArn)
-
-	ResetGraphOutput_sourceSnapshotId = ResetGraphOutput.AddMember("sourceSnapshotId", _SnapshotId)
-
-	ResetGraphOutput_deletionProtection = ResetGraphOutput.AddMember("deletionProtection", smithyprelude.Boolean)
-
-	ResetGraphOutput_buildNumber = ResetGraphOutput.AddMember("buildNumber", smithyprelude.String)
-
-	RestoreGraphFromSnapshotInput_snapshotIdentifier = RestoreGraphFromSnapshotInput.AddMember("snapshotIdentifier", _SnapshotIdentifier, &smithytraits.HTTPLabel{})
-
-	RestoreGraphFromSnapshotInput_graphName = RestoreGraphFromSnapshotInput.AddMember("graphName", _GraphName)
-
-	RestoreGraphFromSnapshotInput_provisionedMemory = RestoreGraphFromSnapshotInput.AddMember("provisionedMemory", _ProvisionedMemory)
-
-	RestoreGraphFromSnapshotInput_deletionProtection = RestoreGraphFromSnapshotInput.AddMember("deletionProtection", smithyprelude.Boolean)
-
-	RestoreGraphFromSnapshotInput_tags = RestoreGraphFromSnapshotInput.AddMember("tags", _TagMap)
-
-	RestoreGraphFromSnapshotInput_replicaCount = RestoreGraphFromSnapshotInput.AddMember("replicaCount", _ReplicaCount)
-
-	RestoreGraphFromSnapshotInput_publicConnectivity = RestoreGraphFromSnapshotInput.AddMember("publicConnectivity", smithyprelude.Boolean)
-
-	RestoreGraphFromSnapshotOutput_id = RestoreGraphFromSnapshotOutput.AddMember("id", _GraphId)
-
-	RestoreGraphFromSnapshotOutput_name = RestoreGraphFromSnapshotOutput.AddMember("name", _GraphName)
-
-	RestoreGraphFromSnapshotOutput_arn = RestoreGraphFromSnapshotOutput.AddMember("arn", smithyprelude.String)
-
-	RestoreGraphFromSnapshotOutput_status = RestoreGraphFromSnapshotOutput.AddMember("status", GraphStatus)
-
-	RestoreGraphFromSnapshotOutput_statusReason = RestoreGraphFromSnapshotOutput.AddMember("statusReason", smithyprelude.String)
-
-	RestoreGraphFromSnapshotOutput_createTime = RestoreGraphFromSnapshotOutput.AddMember("createTime", smithyprelude.Timestamp)
-
-	RestoreGraphFromSnapshotOutput_provisionedMemory = RestoreGraphFromSnapshotOutput.AddMember("provisionedMemory", _ProvisionedMemory)
-
-	RestoreGraphFromSnapshotOutput_endpoint = RestoreGraphFromSnapshotOutput.AddMember("endpoint", smithyprelude.String)
-
-	RestoreGraphFromSnapshotOutput_publicConnectivity = RestoreGraphFromSnapshotOutput.AddMember("publicConnectivity", smithyprelude.Boolean)
-
-	RestoreGraphFromSnapshotOutput_vectorSearchConfiguration = RestoreGraphFromSnapshotOutput.AddMember("vectorSearchConfiguration", VectorSearchConfiguration)
-
-	RestoreGraphFromSnapshotOutput_replicaCount = RestoreGraphFromSnapshotOutput.AddMember("replicaCount", _ReplicaCount)
-
-	RestoreGraphFromSnapshotOutput_kmsKeyIdentifier = RestoreGraphFromSnapshotOutput.AddMember("kmsKeyIdentifier", _KmsKeyArn)
-
-	RestoreGraphFromSnapshotOutput_sourceSnapshotId = RestoreGraphFromSnapshotOutput.AddMember("sourceSnapshotId", _SnapshotId)
-
-	RestoreGraphFromSnapshotOutput_deletionProtection = RestoreGraphFromSnapshotOutput.AddMember("deletionProtection", smithyprelude.Boolean)
-
-	RestoreGraphFromSnapshotOutput_buildNumber = RestoreGraphFromSnapshotOutput.AddMember("buildNumber", smithyprelude.String)
-
-	StartExportTaskInput_graphIdentifier = StartExportTaskInput.AddMember("graphIdentifier", _GraphIdentifier)
-
-	StartExportTaskInput_roleArn = StartExportTaskInput.AddMember("roleArn", _RoleArn)
-
-	StartExportTaskInput_format = StartExportTaskInput.AddMember("format", ExportFormat)
-
-	StartExportTaskInput_destination = StartExportTaskInput.AddMember("destination", smithyprelude.String)
-
-	StartExportTaskInput_kmsKeyIdentifier = StartExportTaskInput.AddMember("kmsKeyIdentifier", _KmsKeyArn)
-
-	StartExportTaskInput_parquetType = StartExportTaskInput.AddMember("parquetType", ParquetType)
-
-	StartExportTaskInput_exportFilter = StartExportTaskInput.AddMember("exportFilter", ExportFilter)
-
-	StartExportTaskInput_tags = StartExportTaskInput.AddMember("tags", _TagMap)
-
-	StartExportTaskOutput_graphId = StartExportTaskOutput.AddMember("graphId", _GraphId)
-
-	StartExportTaskOutput_roleArn = StartExportTaskOutput.AddMember("roleArn", _RoleArn)
-
-	StartExportTaskOutput_taskId = StartExportTaskOutput.AddMember("taskId", _ExportTaskId)
-
-	StartExportTaskOutput_status = StartExportTaskOutput.AddMember("status", ExportTaskStatus)
-
-	StartExportTaskOutput_format = StartExportTaskOutput.AddMember("format", ExportFormat)
-
-	StartExportTaskOutput_destination = StartExportTaskOutput.AddMember("destination", smithyprelude.String)
-
-	StartExportTaskOutput_kmsKeyIdentifier = StartExportTaskOutput.AddMember("kmsKeyIdentifier", _KmsKeyArn)
-
-	StartExportTaskOutput_parquetType = StartExportTaskOutput.AddMember("parquetType", ParquetType)
-
-	StartExportTaskOutput_statusReason = StartExportTaskOutput.AddMember("statusReason", smithyprelude.String)
-
-	StartExportTaskOutput_exportFilter = StartExportTaskOutput.AddMember("exportFilter", ExportFilter)
-
-	StartGraphInput_graphIdentifier = StartGraphInput.AddMember("graphIdentifier", _GraphIdentifier, &smithytraits.HTTPLabel{})
-
-	StartGraphOutput_id = StartGraphOutput.AddMember("id", _GraphId)
-
-	StartGraphOutput_name = StartGraphOutput.AddMember("name", _GraphName)
-
-	StartGraphOutput_arn = StartGraphOutput.AddMember("arn", smithyprelude.String)
-
-	StartGraphOutput_status = StartGraphOutput.AddMember("status", GraphStatus)
-
-	StartGraphOutput_statusReason = StartGraphOutput.AddMember("statusReason", smithyprelude.String)
-
-	StartGraphOutput_createTime = StartGraphOutput.AddMember("createTime", smithyprelude.Timestamp)
-
-	StartGraphOutput_provisionedMemory = StartGraphOutput.AddMember("provisionedMemory", _ProvisionedMemory)
-
-	StartGraphOutput_endpoint = StartGraphOutput.AddMember("endpoint", smithyprelude.String)
-
-	StartGraphOutput_publicConnectivity = StartGraphOutput.AddMember("publicConnectivity", smithyprelude.Boolean)
-
-	StartGraphOutput_vectorSearchConfiguration = StartGraphOutput.AddMember("vectorSearchConfiguration", VectorSearchConfiguration)
-
-	StartGraphOutput_replicaCount = StartGraphOutput.AddMember("replicaCount", _ReplicaCount)
-
-	StartGraphOutput_kmsKeyIdentifier = StartGraphOutput.AddMember("kmsKeyIdentifier", _KmsKeyArn)
-
-	StartGraphOutput_sourceSnapshotId = StartGraphOutput.AddMember("sourceSnapshotId", _SnapshotId)
-
-	StartGraphOutput_deletionProtection = StartGraphOutput.AddMember("deletionProtection", smithyprelude.Boolean)
-
-	StartGraphOutput_buildNumber = StartGraphOutput.AddMember("buildNumber", smithyprelude.String)
-
-	StartImportTaskInput_importOptions = StartImportTaskInput.AddMember("importOptions", ImportOptions)
-
-	StartImportTaskInput_failOnError = StartImportTaskInput.AddMember("failOnError", smithyprelude.Boolean)
-
-	StartImportTaskInput_source = StartImportTaskInput.AddMember("source", smithyprelude.String)
-
-	StartImportTaskInput_format = StartImportTaskInput.AddMember("format", Format)
-
-	StartImportTaskInput_parquetType = StartImportTaskInput.AddMember("parquetType", ParquetType)
-
-	StartImportTaskInput_blankNodeHandling = StartImportTaskInput.AddMember("blankNodeHandling", BlankNodeHandling)
-
-	StartImportTaskInput_graphIdentifier = StartImportTaskInput.AddMember("graphIdentifier", _GraphIdentifier, &smithytraits.HTTPLabel{})
-
-	StartImportTaskInput_roleArn = StartImportTaskInput.AddMember("roleArn", _RoleArn)
-
-	StartImportTaskOutput_graphId = StartImportTaskOutput.AddMember("graphId", _GraphId)
-
-	StartImportTaskOutput_taskId = StartImportTaskOutput.AddMember("taskId", _TaskId)
-
-	StartImportTaskOutput_source = StartImportTaskOutput.AddMember("source", smithyprelude.String)
-
-	StartImportTaskOutput_format = StartImportTaskOutput.AddMember("format", Format)
-
-	StartImportTaskOutput_parquetType = StartImportTaskOutput.AddMember("parquetType", ParquetType)
-
-	StartImportTaskOutput_roleArn = StartImportTaskOutput.AddMember("roleArn", _RoleArn)
-
-	StartImportTaskOutput_status = StartImportTaskOutput.AddMember("status", ImportTaskStatus)
-
-	StartImportTaskOutput_importOptions = StartImportTaskOutput.AddMember("importOptions", ImportOptions)
-
-	StopGraphInput_graphIdentifier = StopGraphInput.AddMember("graphIdentifier", _GraphIdentifier, &smithytraits.HTTPLabel{})
-
-	StopGraphOutput_id = StopGraphOutput.AddMember("id", _GraphId)
-
-	StopGraphOutput_name = StopGraphOutput.AddMember("name", _GraphName)
-
-	StopGraphOutput_arn = StopGraphOutput.AddMember("arn", smithyprelude.String)
-
-	StopGraphOutput_status = StopGraphOutput.AddMember("status", GraphStatus)
-
-	StopGraphOutput_statusReason = StopGraphOutput.AddMember("statusReason", smithyprelude.String)
-
-	StopGraphOutput_createTime = StopGraphOutput.AddMember("createTime", smithyprelude.Timestamp)
-
-	StopGraphOutput_provisionedMemory = StopGraphOutput.AddMember("provisionedMemory", _ProvisionedMemory)
-
-	StopGraphOutput_endpoint = StopGraphOutput.AddMember("endpoint", smithyprelude.String)
-
-	StopGraphOutput_publicConnectivity = StopGraphOutput.AddMember("publicConnectivity", smithyprelude.Boolean)
-
-	StopGraphOutput_vectorSearchConfiguration = StopGraphOutput.AddMember("vectorSearchConfiguration", VectorSearchConfiguration)
-
-	StopGraphOutput_replicaCount = StopGraphOutput.AddMember("replicaCount", _ReplicaCount)
-
-	StopGraphOutput_kmsKeyIdentifier = StopGraphOutput.AddMember("kmsKeyIdentifier", _KmsKeyArn)
-
-	StopGraphOutput_sourceSnapshotId = StopGraphOutput.AddMember("sourceSnapshotId", _SnapshotId)
-
-	StopGraphOutput_deletionProtection = StopGraphOutput.AddMember("deletionProtection", smithyprelude.Boolean)
-
-	StopGraphOutput_buildNumber = StopGraphOutput.AddMember("buildNumber", smithyprelude.String)
-
-	TagResourceInput_resourceArn = TagResourceInput.AddMember("resourceArn", _Arn, &smithytraits.HTTPLabel{})
-
-	TagResourceInput_tags = TagResourceInput.AddMember("tags", _TagMap)
-
-	UntagResourceInput_resourceArn = UntagResourceInput.AddMember("resourceArn", _Arn, &smithytraits.HTTPLabel{})
-
-	UntagResourceInput_tagKeys = UntagResourceInput.AddMember("tagKeys", _TagKeyList, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdateGraphInput_graphIdentifier = UpdateGraphInput.AddMember("graphIdentifier", _GraphIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateGraphInput_publicConnectivity = UpdateGraphInput.AddMember("publicConnectivity", smithyprelude.Boolean)
-
-	UpdateGraphInput_provisionedMemory = UpdateGraphInput.AddMember("provisionedMemory", _ProvisionedMemory)
-
-	UpdateGraphInput_deletionProtection = UpdateGraphInput.AddMember("deletionProtection", smithyprelude.Boolean)
-
-	UpdateGraphOutput_id = UpdateGraphOutput.AddMember("id", _GraphId)
-
-	UpdateGraphOutput_name = UpdateGraphOutput.AddMember("name", _GraphName)
-
-	UpdateGraphOutput_arn = UpdateGraphOutput.AddMember("arn", smithyprelude.String)
-
-	UpdateGraphOutput_status = UpdateGraphOutput.AddMember("status", GraphStatus)
-
-	UpdateGraphOutput_statusReason = UpdateGraphOutput.AddMember("statusReason", smithyprelude.String)
-
-	UpdateGraphOutput_createTime = UpdateGraphOutput.AddMember("createTime", smithyprelude.Timestamp)
-
-	UpdateGraphOutput_provisionedMemory = UpdateGraphOutput.AddMember("provisionedMemory", _ProvisionedMemory)
-
-	UpdateGraphOutput_endpoint = UpdateGraphOutput.AddMember("endpoint", smithyprelude.String)
-
-	UpdateGraphOutput_publicConnectivity = UpdateGraphOutput.AddMember("publicConnectivity", smithyprelude.Boolean)
-
-	UpdateGraphOutput_vectorSearchConfiguration = UpdateGraphOutput.AddMember("vectorSearchConfiguration", VectorSearchConfiguration)
-
-	UpdateGraphOutput_replicaCount = UpdateGraphOutput.AddMember("replicaCount", _ReplicaCount)
-
-	UpdateGraphOutput_kmsKeyIdentifier = UpdateGraphOutput.AddMember("kmsKeyIdentifier", _KmsKeyArn)
-
-	UpdateGraphOutput_sourceSnapshotId = UpdateGraphOutput.AddMember("sourceSnapshotId", _SnapshotId)
-
-	UpdateGraphOutput_deletionProtection = UpdateGraphOutput.AddMember("deletionProtection", smithyprelude.Boolean)
-
-	UpdateGraphOutput_buildNumber = UpdateGraphOutput.AddMember("buildNumber", smithyprelude.String)
-
+const ns = "com.amazonaws.neptunegraph"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	kd = smithy.ShapeTypeDocument
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var epY78,
+	egOGj,
+	eJX7y,
+	eHobP,
+	eJuqT,
+	eT6mh,
+	eW3JI,
+	ei9zV,
+	ejiIk,
+	ekpgM,
+	edJzn,
+	eTAqP,
+	erRN6,
+	e42Ot,
+	epY7h,
+	enjFe,
+	eVzWf,
+	eQTZc,
+	egJd7,
+	epM8k,
+	ejGSK,
+	ex1gt,
+	ePQlE,
+	eEzRU,
+	eM9Sf,
+	e8NEO,
+	emFo3,
+	eg3Af,
+	eMGIt,
+	eNalW,
+	e1WBG,
+	eTF9d,
+	edZFM,
+	eFS3E,
+	egSz6,
+	erhKV, eeVOu,
+	ec9eP,
+	eTqMr, eGHFT,
+	eD2jZ, ee7Cm, egBLB,
+	erXRE, eXdI4, ejEja,
+	ee7bz, eJV2X,
+	etBrX, eNu8T, elLcT,
+	e7QXg, eUPk5,
+	eom8u, e9ymG,
+	eSjOB, eIYpa, eJP4I,
+	eci68, ewmHI,
+	ex5lt, eHEh8, e8B3O,
+	e87nC, efsy7, eLa5Q,
+	eQclA, enC5O,
+	ebqkW,
+	eD7MH,
+	eHvhc,
+	eUKdw, eePaz, eBjB3,
+	eaAax, eTjte, eCToK, eGwjm,
+	eTdGm, enJ7B, ejuUe,
+	e7s82,
+	ePBdW, ekTCq, ewk1c,
+	eNfjd, eouBr, er7Fm, ea2t6, eSz9K, eTqTy,
+	efnDY,
+	eXVfZ, ek6B4, em4U9, e0uK2, eyW6J, em1Oj, eoiJB, eXpbC,
+	ecSDU, e0Hyx, eEMtq, eeYuZ, eRPIv, eA5hR, eo6d5, eJ9PX, e0IFt, ekH8n,
+	e37GQ, ex1Wb,
+	eZ5w8, eljLp, eDxyz, ed9TI, eaL3k,
+	eEp3U, eU1lB, eVDg4, eztbk, eIS9w, eh6Ji, egZ3n, e18MG, e2twc, eEwn4, eFeOz, eiEjm, e9sFy, eGnFV, epSs0,
+	e70DY,
+	eLmkG,
+	eTxWo,
+	eE7ea, eAqG9,
+	epAQ6,
+	eU2jj, eRNgy, ec1Lz, eb5kN, eqpMw, e72lg, eg011, eJGxw,
+	eXV3q, e3dkA,
+	eh2oI, ej0aH, eNaKv, eYBqF, e7LEj, e9pEx, eqtWO, eeZRT, eBGPZ, envzO, eoFxO, eoCjg,
+	eou9v, eRpDR, eMUQn, eP8Gy, eDa79, efstj, el6LU, etFnw, eGhO5, eSAqx, etTBo, e8d3j,
+	eonEp, e3zSJ,
+	exDw8, eOqAo, ebB0B,
+	egXFT, ek3xp,
+	eQ1Ks, eO8c4, eHnyT, eHRxW, eAB2X, eP6PK, e4ala, ekOP3, efh9N,
+	ew7TE, eNNWu, eQxQB, en9Nf, e8SuK, eBPP8, ec2OX, esOFB, ePy1n, euwW6, eXm0f, eeOEj,
+	e2cIr, eBnF2, exGAk, eI7wq, eFihv, eO8XA, eWwTW, eD9Cz,
+	e6NPR, eYTHQ,
+	ew1MU, eFXmQ,
+	eNyb9,
+	e6zWR, evsza, eNZe4,
+	ewdLn, eE9lS,
+	eXYwW,
+	e0tdN, e2kXd, eEYz9,
+	e61FT, eSUoL, ey04e, ezba4, ejZU8,
+	eiFjL, edHW9,
+	eEmdO, eVVT2,
+	e5YML, eR7dB, e2LTL, eJOih,
+	eksLp, eKMH3,
+	eokhg, emLkD,
+	eMfLZ,
+	e8Ycz, eSKQp,
+	emfKA, eCI6t, e85eb, e3CRZ,
+	ePVqw, ehrYD, eEQ2r, eZMPQ, eMJSX,
+	eJ6Mc, eaQBr, eFa8C, eYoVn, eIjSx,
+	ec9mF, ec4SE,
+	egmQI, eBD3q,
+	edYqv,
+	eZFdz, eTSWB,
+	egnXo,
+	eLmGf, eBN3q, egmyp, embb7,
+	eVigi, eQkpu, eOOQ6, ek8VE, e76Je,
+	eQZiT, ePXQN, eWZEU, e03IL, ej1TO, eBAe9,
+	eZovE, eOGMB,
+	ebhPx,
+	evunP, ezfzD,
+	eRsV6,
+	eGTa8,
+	eP7pJ, e0WCH,
+	e0a0b, eqpX5, ee4zS, es6ug, ecihz, eIfFT,
+	eTo43,
+	e6R41,
+	evd2I,
+	eJr5H, e9iCW, enG3t, e2qV6, eg0jc,
+	epeDF,
+	eOzZV, evkqu,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	eHgxQ,
+	eOkKV, eJb8b,
+	eIoi3, eCFYI, e2YvZ,
+	ePgep, eD4Yg, eC33Q, ewHZr, eRaKU, eItKn,
+	eOfYK, eCVAt, epjkU,
+	eKUWJ, eUAtd, eamIi, eFV39, eUh7c, efu7j, epeSz, esXsu,
+	erdzm, eOzgp,
+	eIhGy,
+	eFV0Q,
+	ebhaQ,
+	e46Qj, ep8ex,
+	e2LY6, e29zE, eXNFZ, ebfIw, ePyws, eGBZS, en1Wl, egbcr, eNAjt, eDKbV,
+	eXp1L, e3mLW,
+	eMWYw, eqebe, eWzc6, ebXEw, e8vdF, eFUen, ejEDF, eZ89y,
+	eY5kX, eDLf2, eRc6X,
+	eeUuT, e1SUZ, eUYbG, eCB3f, eXJ7z, eU2CG, eabsj, ePZ7Q, eKnQn, ejYNB,
+	enn2G, eaRmh, e0ymZ, eIhIP, eVaZ3, eTLPG, eqSU4, e9Dg0, er810, e87KG, ejJwJ, e3eTu, eLlBu, etCo1, ePp5M, e0KlK, eTPyc,
+	eKkGm, eENVo, etrDY, e1Nmr,
+	efmC8, e3eqx, eXCkO, eCFwG, e7g5I, eLdpm, esDYl, e7zg6,
+	e3COz, eToDH, eaGW2, eU7pg, e2WpO, ehjT2, e0NHX, eUXo8, e7lii, erFQv, eVUsD, eYkBW, eaYOl, eCOtT, excGT, et315, ektPh,
+	e5lil, eL1il, eTLnD, eF9Zq, eYtl5, eVFPu, eOtIZ, eLYqJ, eDUO4,
+	eM5Co, eGrt3, eDrui, eH0rB, eavMn,
+	eBtGH, eXbCq, eh7El, e4V1s, eENd2,
+	e8B5c, ewMFO, eCgkz,
+	eYveS, eF3qk, eepO7, e8KRB, eOvap, efpwd, e3UfX, eOlfE, egYoJ, e7LOV, ezeyK, ezt8p, elT20, eO70M, e2qCk, eoCK4, eHMaH,
+	eA6j1, eHOtF,
+	ev1hp, eIJ7j, ertNp, eGMfP, eToil, e8QaN, ek7sI, eK9t4,
+	eTqTP, eY3Sz, esLhl,
+	ejYaX, erdVf, ei78T, eteqf, eXsYF,
+	eYEQT, ehhJA, emvKc, ekALt, eMQ1d, e5hPi, eoz9N, eZ4X6,
+	ewSWB, ez5xM,
+	erTvR, euuWE,
+	eeg2t, exCts, eGCag, eZS8D, ewfgt, eWEX6, ekxOm, e4pNl, evOeo, eQZ25, eV1xD, eOkJH,
+	e3XQB, es9Zu,
+	eqLyw, egTUo, e5j5w, emt3j, ezd88, eQQRN, ewAy8, e9YR6, ekA15, e6E5c, eyD6N, ejTZT, eRIXT, e2BIg, evUXo, e0QsX, elHvz,
+	emFAG, efPsv,
+	e1NL1, eLbdi, eZeCs, eYP7O, ejXWj, euP0y, ehUi9, e4xM7,
+	eX8Gr, eU8Pi, evGFS,
+	e0NXP, epqvL, erL1D, egwaQ,
+	eaF1l, eoMkj,
+	eLVuY, e4Bud, eOJKX, e57tV, evrUi, ewVHa, et9Rg, eseaZ, e1F6A, e5NBW, etZ2k, eUdhL,
+	ePtfb, evvLv, eHPE5,
+	eHdMt, e3iUo, eJWBq, eE2IN, eyQEE,
+	eWr5p, eXFjo, ei4c7,
+	eM7nW, eHxrb, ejOaO, evL88, e7RFH, eNSla,
+	ePe2E, e6ggv, eI7d6, e6yti,
+	ezLUU, e4S2e, eb5aq,
+	ebFVu, eVld6, ePzMf,
+	ep7cu, eWVd6, eat7c, eDkX5,
+	eQz6I, e327S, ejwll,
+	elfop, e7jtt, eRv4K,
+	eg0Ml, exSrQ, eZG0W, eDe6Y,
+	exHuC, eU4y1, exU26,
+	ePDS6, eq47j, eSxRC, ezgvV,
+	e59Ez, eNnJM, eTGfW,
+	evfrn, eFacv, ek0OS, eoCc3,
+	eVWNE, eFwYZ,
+	eICp0, ebcjk,
+	e1Zyj, e1hHY,
+	e22wN, eR9PH, eVBJj,
+	erHvO, e4osU, erBsu, econv, ePIgC, eVwaJ, eZM9h, ecVYk, eEByq, eVPng, eARfH, eycW7, ezUDk, erN0B, ebE3Y, egURB, eirRU,
+	eh3Xy, epf1R, elqMa, eU1Iy, eNHVL, euZmP, e4F1e, eMYuY, epiSi,
+	ey6gE, ePu0E, eJfRw, euuMM, eVngH, eVeqh, eXgdx, e04iW, eEc8S, eyHAo, epYPW, e2DsP, eT7ee, e2Z4y, eV8bT, eBwaX, exuJi,
+	eSxPb, et0aw, eEJkj, ewP4P, eBJq9, ef6al, edrUk, eQhBW, esFmT,
+	eDAz8, eyVvv, eZ2oe, eUynP, eWdE5, eF8W0, eSrhI, eB42o, e3tLt, e7phH, ecvGn,
+	eroOR, eUOIX,
+	eyyIf, e94P8, e4a58, evzJ4, eQAwV, eJ8Ov, e7LQf, egGVD, eLIb8, eFa5x, eAE3H, e3zAK, eyG6i, epw4I, exIeR, emhQG, e73jw,
+	e9gMj, e4Zok, eJWcG, e4nRL, ebHmw, esvzI, e5H4c, ezHxR, eUADG,
+	eelUN, eiHyr, eRCVN, eWnL4, eFlhT, eC84z, ezN4v, exDIV, eltZs,
+	esJUM, ewA3B,
+	eDIQ6, eEAT7, etXba, ewJ36, e5rcK, eBgod, eYpex, e1TQY, eqMQl, eh2hQ, eq3Xz, eWJUi, ekviQ, eSLpp, eruuv, eTM39, e3fVA,
+	eC116, esAPj, eYvO8,
+	eSplO,
+	esgWv, era5Z, etH3x,
+	eXYR6,
+	etZcZ, egyGn, e7ebj, e0968, eypfu, eaOiV,
+	eCBzL, eCkkA, eRs0O, eWtwM, eHCmi, euVeX, eXnan, e2DZR, elPKe, exEgG, eNsgv, eXOmX, eOgM0, eZQP1, ewYt2, e7wlt, eUNLC smithy.SchemaExtensions
+
+var ipY78 = n("CancelExportTask")
+var igOGj = n("CancelImportTask")
+var iJX7y = n("CancelQuery")
+var iHobP = n("CreateGraph")
+var iJuqT = n("CreateGraphSnapshot")
+var iT6mh = n("CreateGraphUsingImportTask")
+var iW3JI = n("CreatePrivateGraphEndpoint")
+var ii9zV = n("DeleteGraph")
+var ijiIk = n("DeleteGraphSnapshot")
+var ikpgM = n("DeletePrivateGraphEndpoint")
+var idJzn = n("ExecuteQuery")
+var iTAqP = n("GetExportTask")
+var irRN6 = n("GetGraph")
+var i42Ot = n("GetGraphSnapshot")
+var ipY7h = n("GetGraphSummary")
+var injFe = n("GetImportTask")
+var iVzWf = n("GetPrivateGraphEndpoint")
+var iQTZc = n("GetQuery")
+var igJd7 = n("ListExportTasks")
+var ipM8k = n("ListGraphs")
+var ijGSK = n("ListGraphSnapshots")
+var ix1gt = n("ListImportTasks")
+var iPQlE = n("ListPrivateGraphEndpoints")
+var iEzRU = n("ListQueries")
+var iM9Sf = n("ListTagsForResource")
+var i8NEO = n("ResetGraph")
+var imFo3 = n("RestoreGraphFromSnapshot")
+var ig3Af = n("StartExportTask")
+var iMGIt = n("StartGraph")
+var iNalW = n("StartImportTask")
+var i1WBG = n("StopGraph")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iFS3E = n("UpdateGraph")
+var igSz6 = n("AmazonNeptuneGraph")
+var irhKV = n("AccessDeniedException")
+var ic9eP = n("Arn")
+var iTqMr = n("BlankNodeHandling")
+var iD2jZ = n("ComputeConfiguration")
+var irXRE = n("ConflictException")
+var ie7bz = n("ConflictExceptionReason")
+var itBrX = n("DocumentValuedMap")
+var i7QXg = n("EdgeLabels")
+var iom8u = n("EdgeProperties")
+var iSjOB = n("EdgeStructure")
+var ici68 = n("EdgeStructures")
+var ix5lt = n("ExplainMode")
+var i87nC = n("ExportFilter")
+var iQclA = n("ExportFilterElement")
+var ibqkW = n("ExportFilterLabel")
+var iD7MH = n("ExportFilterOutputDataType")
+var iHvhc = n("ExportFilterOutputPropertyName")
+var iUKdw = n("ExportFilterPerLabelMap")
+var iaAax = n("ExportFilterPropertyAttributes")
+var iTdGm = n("ExportFilterPropertyMap")
+var i7s82 = n("ExportFilterSourcePropertyName")
+var iPBdW = n("ExportFormat")
+var iNfjd = n("ExportTaskDetails")
+var ifnDY = n("ExportTaskId")
+var iXVfZ = n("ExportTaskStatus")
+var icSDU = n("ExportTaskSummary")
+var i37GQ = n("ExportTaskSummaryList")
+var iZ5w8 = n("Format")
+var iEp3U = n("GraphDataSummary")
+var i70DY = n("GraphId")
+var iLmkG = n("GraphIdentifier")
+var iTxWo = n("GraphName")
+var iE7ea = n("GraphSessionConfiguration")
+var ipAQ6 = n("GraphSessionMemory")
+var iU2jj = n("GraphSnapshotSummary")
+var iXV3q = n("GraphSnapshotSummaryList")
+var ih2oI = n("GraphStatus")
+var iou9v = n("GraphSummary")
+var ionEp = n("GraphSummaryList")
+var ixDw8 = n("GraphSummaryMode")
+var igXFT = n("ImportOptions")
+var iQ1Ks = n("ImportTaskDetails")
+var iw7TE = n("ImportTaskStatus")
+var i2cIr = n("ImportTaskSummary")
+var i6NPR = n("ImportTaskSummaryList")
+var iw1MU = n("InternalServerException")
+var iNyb9 = n("KmsKeyArn")
+var i6zWR = n("LongValuedMap")
+var iwdLn = n("LongValuedMapList")
+var iXYwW = n("MaxResults")
+var i0tdN = n("MultiValueHandlingType")
+var i61FT = n("NeptuneImportOptions")
+var iiFjL = n("NodeLabels")
+var iEmdO = n("NodeProperties")
+var i5YML = n("NodeStructure")
+var iksLp = n("NodeStructures")
+var iokhg = n("OutgoingEdgeLabels")
+var iMfLZ = n("PaginationToken")
+var i8Ycz = n("ParquetType")
+var imfKA = n("PlanCacheType")
+var iPVqw = n("PrivateGraphEndpointStatus")
+var iJ6Mc = n("PrivateGraphEndpointSummary")
+var ic9mF = n("PrivateGraphEndpointSummaryList")
+var igmQI = n("ProvisionedGraphConfiguration")
+var idYqv = n("ProvisionedMemory")
+var iZFdz = n("QueryLanguage")
+var ignXo = n("QueryResponseBlob")
+var iLmGf = n("QueryState")
+var iVigi = n("QueryStateInput")
+var iQZiT = n("QuerySummary")
+var iZovE = n("QuerySummaryList")
+var ibhPx = n("ReplicaCount")
+var ivunP = n("ResourceNotFoundException")
+var iRsV6 = n("RoleArn")
+var iGTa8 = n("SecurityGroupId")
+var iP7pJ = n("SecurityGroupIds")
+var i0a0b = n("ServiceQuotaExceededException")
+var iTo43 = n("SnapshotId")
+var i6R41 = n("SnapshotIdentifier")
+var ivd2I = n("SnapshotName")
+var iJr5H = n("SnapshotStatus")
+var ipeDF = n("SubnetId")
+var iOzZV = n("SubnetIds")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var iHgxQ = n("TaskId")
+var iOkKV = n("ThrottlingException")
+var iIoi3 = n("UnprocessableException")
+var iPgep = n("UnprocessableExceptionReason")
+var iOfYK = n("ValidationException")
+var iKUWJ = n("ValidationExceptionReason")
+var irdzm = n("VectorSearchConfiguration")
+var iIhGy = n("VectorSearchDimension")
+var iFV0Q = n("VpcEndpointId")
+var ibhaQ = n("VpcId")
+var i46Qj = n("CancelExportTaskInput")
+var i2LY6 = n("CancelExportTaskOutput")
+var iXp1L = n("CancelImportTaskInput")
+var iMWYw = n("CancelImportTaskOutput")
+var iY5kX = n("CancelQueryInput")
+var ieUuT = n("CreateGraphInput")
+var inn2G = n("CreateGraphOutput")
+var iKkGm = n("CreateGraphSnapshotInput")
+var ifmC8 = n("CreateGraphSnapshotOutput")
+var i3COz = n("CreateGraphUsingImportTaskInput")
+var i5lil = n("CreateGraphUsingImportTaskOutput")
+var iM5Co = n("CreatePrivateGraphEndpointInput")
+var iBtGH = n("CreatePrivateGraphEndpointOutput")
+var i8B5c = n("DeleteGraphInput")
+var iYveS = n("DeleteGraphOutput")
+var iA6j1 = n("DeleteGraphSnapshotInput")
+var iv1hp = n("DeleteGraphSnapshotOutput")
+var iTqTP = n("DeletePrivateGraphEndpointInput")
+var ijYaX = n("DeletePrivateGraphEndpointOutput")
+var iYEQT = n("ExecuteQueryInput")
+var iwSWB = n("ExecuteQueryOutput")
+var irTvR = n("GetExportTaskInput")
+var ieg2t = n("GetExportTaskOutput")
+var i3XQB = n("GetGraphInput")
+var iqLyw = n("GetGraphOutput")
+var imFAG = n("GetGraphSnapshotInput")
+var i1NL1 = n("GetGraphSnapshotOutput")
+var iX8Gr = n("GetGraphSummaryInput")
+var i0NXP = n("GetGraphSummaryOutput")
+var iaF1l = n("GetImportTaskInput")
+var iLVuY = n("GetImportTaskOutput")
+var iPtfb = n("GetPrivateGraphEndpointInput")
+var iHdMt = n("GetPrivateGraphEndpointOutput")
+var iWr5p = n("GetQueryInput")
+var iM7nW = n("GetQueryOutput")
+var iPe2E = n("ListExportTasksInput")
+var izLUU = n("ListExportTasksOutput")
+var ibFVu = n("ListGraphsInput")
+var ip7cu = n("ListGraphSnapshotsInput")
+var iQz6I = n("ListGraphSnapshotsOutput")
+var ilfop = n("ListGraphsOutput")
+var ig0Ml = n("ListImportTasksInput")
+var ixHuC = n("ListImportTasksOutput")
+var iPDS6 = n("ListPrivateGraphEndpointsInput")
+var i59Ez = n("ListPrivateGraphEndpointsOutput")
+var ivfrn = n("ListQueriesInput")
+var iVWNE = n("ListQueriesOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var i22wN = n("ResetGraphInput")
+var irHvO = n("ResetGraphOutput")
+var ih3Xy = n("RestoreGraphFromSnapshotInput")
+var iy6gE = n("RestoreGraphFromSnapshotOutput")
+var iSxPb = n("StartExportTaskInput")
+var iDAz8 = n("StartExportTaskOutput")
+var iroOR = n("StartGraphInput")
+var iyyIf = n("StartGraphOutput")
+var i9gMj = n("StartImportTaskInput")
+var ielUN = n("StartImportTaskOutput")
+var isJUM = n("StopGraphInput")
+var iDIQ6 = n("StopGraphOutput")
+var iC116 = n("TagResourceInput")
+var iSplO = n("TagResourceOutput")
+var isgWv = n("UntagResourceInput")
+var iXYR6 = n("UntagResourceOutput")
+var itZcZ = n("UpdateGraphInput")
+var iCBzL = n("UpdateGraphOutput")
+var pString = p("String")
+var pUnit = p("Unit")
+var pDocument = p("Document")
+var pLong = p("Long")
+var pTimestamp = p("Timestamp")
+var pInteger = p("Integer")
+var pBoolean = p("Boolean")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/exporttasks/{taskIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/importtasks/{taskIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/queries/{queryId}",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/graphs",
+	Code: 201}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/snapshots",
+	Code: 201}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/importtasks",
+	Code: 201}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/graphs/{graphIdentifier}/endpoints/",
+	Code: 201}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/graphs/{graphIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/snapshots/{snapshotIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/graphs/{graphIdentifier}/endpoints/{vpcId}",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/queries",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/exporttasks/{taskIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/graphs/{graphIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/snapshots/{snapshotIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/summary",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/importtasks/{taskIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/graphs/{graphIdentifier}/endpoints/{vpcId}",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/queries/{queryId}",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/exporttasks",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/graphs",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/snapshots",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/importtasks",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/graphs/{graphIdentifier}/endpoints/",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/queries",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/graphs/{graphIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/snapshots/{snapshotIdentifier}/restore",
+	Code: 201}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/exporttasks",
+	Code: 201}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/graphs/{graphIdentifier}/start",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/graphs/{graphIdentifier}/importtasks",
+	Code: 201}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/graphs/{graphIdentifier}/stop",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/graphs/{graphIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 422}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "graphIdentifier"}, nil, nil, nil, nil, nil, nil, &smithytraits.HostLabel{}}, DirectMask: 0x4080}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "skipSnapshot"}}, DirectMask: 0x10}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "query"}}, DirectMask: 0x1}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "explain"}}, DirectMask: 0x1}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "mode"}}, DirectMask: 0x10}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "graphIdentifier"}}, DirectMask: 0x10}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "state"}}, DirectMask: 0x10}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var mrhKV = l(&seVOu)
+var mTqMr = l(&sGHFT)
+var mD2jZ = l(&se7Cm, &sgBLB)
+var mrXRE = l(&sXdI4, &sjEja)
+var me7bz = l(&sJV2X)
+var mtBrX = l(&sNu8T, &slLcT)
+var m7QXg = l(&sUPk5)
+var mom8u = l(&s9ymG)
+var mSjOB = l(&sIYpa, &sJP4I)
+var mci68 = l(&swmHI)
+var mx5lt = l(&sHEh8, &s8B3O)
+var m87nC = l(&sfsy7, &sLa5Q)
+var mQclA = l(&snC5O)
+var mUKdw = l(&sePaz, &sBjB3)
+var maAax = l(&sTjte, &sCToK, &sGwjm)
+var mTdGm = l(&snJ7B, &sjuUe)
+var mPBdW = l(&skTCq, &swk1c)
+var mNfjd = l(&souBr, &sr7Fm, &sa2t6, &sSz9K, &sTqTy)
+var mXVfZ = l(&sk6B4, &sm4U9, &s0uK2, &syW6J, &sm1Oj, &soiJB, &sXpbC)
+var mcSDU = lh(&hcSDU, &s0Hyx, &sEMtq, &seYuZ, &sRPIv, &sA5hR, &so6d5, &sJ9PX, &s0IFt, &skH8n)
+var m37GQ = l(&sx1Wb)
+var mZ5w8 = l(&sljLp, &sDxyz, &sd9TI, &saL3k)
+var mEp3U = lh(&hEp3U, &sU1lB, &sVDg4, &sztbk, &sIS9w, &sh6Ji, &sgZ3n, &s18MG, &s2twc, &sEwn4, &sFeOz, &siEjm, &s9sFy, &sGnFV, &spSs0)
+var mE7ea = l(&sAqG9)
+var mU2jj = l(&sRNgy, &sc1Lz, &sb5kN, &sqpMw, &s72lg, &sg011, &sJGxw)
+var mXV3q = l(&s3dkA)
+var mh2oI = lh(&hh2oI, &sj0aH, &sNaKv, &sYBqF, &s7LEj, &s9pEx, &sqtWO, &seZRT, &sBGPZ, &snvzO, &soFxO, &soCjg)
+var mou9v = lh(&hou9v, &sRpDR, &sMUQn, &sP8Gy, &sDa79, &sfstj, &sl6LU, &stFnw, &sGhO5, &sSAqx, &stTBo, &s8d3j)
+var monEp = l(&s3zSJ)
+var mxDw8 = l(&sOqAo, &sbB0B)
+var mgXFT = l(&sk3xp)
+var mQ1Ks = l(&sO8c4, &sHnyT, &sHRxW, &sAB2X, &sP6PK, &s4ala, &skOP3, &sfh9N)
+var mw7TE = lh(&hw7TE, &sNNWu, &sQxQB, &sn9Nf, &s8SuK, &sBPP8, &sc2OX, &ssOFB, &sPy1n, &suwW6, &sXm0f, &seOEj)
+var m2cIr = l(&sBnF2, &sxGAk, &sI7wq, &sFihv, &sO8XA, &sWwTW, &sD9Cz)
+var m6NPR = l(&sYTHQ)
+var mw1MU = l(&sFXmQ)
+var m6zWR = l(&svsza, &sNZe4)
+var mwdLn = l(&sE9lS)
+var m0tdN = l(&s2kXd, &sEYz9)
+var m61FT = l(&sSUoL, &sy04e, &szba4, &sjZU8)
+var miFjL = l(&sdHW9)
+var mEmdO = l(&sVVT2)
+var m5YML = l(&sR7dB, &s2LTL, &sJOih)
+var mksLp = l(&sKMH3)
+var mokhg = l(&smLkD)
+var m8Ycz = l(&sSKQp)
+var mmfKA = l(&sCI6t, &s85eb, &s3CRZ)
+var mPVqw = l(&shrYD, &sEQ2r, &sZMPQ, &sMJSX)
+var mJ6Mc = l(&saQBr, &sFa8C, &sYoVn, &sIjSx)
+var mc9mF = l(&sc4SE)
+var mgmQI = l(&sBD3q)
+var mZFdz = l(&sTSWB)
+var mLmGf = l(&sBN3q, &sgmyp, &smbb7)
+var mVigi = l(&sQkpu, &sOOQ6, &sk8VE, &s76Je)
+var mQZiT = l(&sPXQN, &sWZEU, &s03IL, &sj1TO, &sBAe9)
+var mZovE = l(&sOGMB)
+var mvunP = l(&szfzD)
+var mP7pJ = l(&s0WCH)
+var m0a0b = l(&sqpX5, &se4zS, &ss6ug, &scihz, &sIfFT)
+var mJr5H = l(&s9iCW, &snG3t, &s2qV6, &sg0jc)
+var mOzZV = l(&svkqu)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mOkKV = l(&sJb8b)
+var mIoi3 = l(&sCFYI, &s2YvZ)
+var mPgep = l(&sD4Yg, &sC33Q, &swHZr, &sRaKU, &sItKn)
+var mOfYK = l(&sCVAt, &spjkU)
+var mKUWJ = l(&sUAtd, &samIi, &sFV39, &sUh7c, &sfu7j, &speSz, &ssXsu)
+var mrdzm = l(&sOzgp)
+var m46Qj = l(&sp8ex)
+var m2LY6 = lh(&h2LY6, &s29zE, &sXNFZ, &sbfIw, &sPyws, &sGBZS, &sn1Wl, &sgbcr, &sNAjt, &sDKbV)
+var mXp1L = l(&s3mLW)
+var mMWYw = l(&sqebe, &sWzc6, &sbXEw, &s8vdF, &sFUen, &sjEDF, &sZ89y)
+var mY5kX = l(&sDLf2, &sRc6X)
+var meUuT = lh(&heUuT, &s1SUZ, &sUYbG, &sCB3f, &sXJ7z, &sU2CG, &sabsj, &sPZ7Q, &sKnQn, &sjYNB)
+var mnn2G = lh(&hnn2G, &saRmh, &s0ymZ, &sIhIP, &sVaZ3, &sTLPG, &sqSU4, &s9Dg0, &sr810, &s87KG, &sjJwJ, &s3eTu, &sLlBu, &stCo1, &sPp5M, &s0KlK, &sTPyc)
+var mKkGm = l(&sENVo, &strDY, &s1Nmr)
+var mfmC8 = l(&s3eqx, &sXCkO, &sCFwG, &s7g5I, &sLdpm, &ssDYl, &s7zg6)
+var m3COz = lh(&h3COz, &sToDH, &saGW2, &sU7pg, &s2WpO, &shjT2, &s0NHX, &sUXo8, &s7lii, &srFQv, &sVUsD, &sYkBW, &saYOl, &sCOtT, &sxcGT, &st315, &sktPh)
+var m5lil = l(&sL1il, &sTLnD, &sF9Zq, &sYtl5, &sVFPu, &sOtIZ, &sLYqJ, &sDUO4)
+var mM5Co = l(&sGrt3, &sDrui, &sH0rB, &savMn)
+var mBtGH = l(&sXbCq, &sh7El, &s4V1s, &sENd2)
+var m8B5c = l(&swMFO, &sCgkz)
+var mYveS = lh(&hYveS, &sF3qk, &sepO7, &s8KRB, &sOvap, &sfpwd, &s3UfX, &sOlfE, &sgYoJ, &s7LOV, &szeyK, &szt8p, &slT20, &sO70M, &s2qCk, &soCK4, &sHMaH)
+var mA6j1 = l(&sHOtF)
+var mv1hp = l(&sIJ7j, &srtNp, &sGMfP, &sToil, &s8QaN, &sk7sI, &sK9t4)
+var mTqTP = l(&sY3Sz, &ssLhl)
+var mjYaX = l(&srdVf, &si78T, &steqf, &sXsYF)
+var mYEQT = l(&shhJA, &smvKc, &skALt, &sMQ1d, &s5hPi, &soz9N, &sZ4X6)
+var mwSWB = l(&sz5xM)
+var mrTvR = l(&suuWE)
+var meg2t = lh(&heg2t, &sxCts, &sGCag, &sZS8D, &swfgt, &sWEX6, &skxOm, &s4pNl, &svOeo, &sQZ25, &sV1xD, &sOkJH)
+var m3XQB = l(&ss9Zu)
+var mqLyw = lh(&hqLyw, &sgTUo, &s5j5w, &smt3j, &szd88, &sQQRN, &swAy8, &s9YR6, &skA15, &s6E5c, &syD6N, &sjTZT, &sRIXT, &s2BIg, &svUXo, &s0QsX, &slHvz)
+var mmFAG = l(&sfPsv)
+var m1NL1 = l(&sLbdi, &sZeCs, &sYP7O, &sjXWj, &suP0y, &shUi9, &s4xM7)
+var mX8Gr = l(&sU8Pi, &svGFS)
+var m0NXP = l(&spqvL, &srL1D, &sgwaQ)
+var maF1l = l(&soMkj)
+var mLVuY = lh(&hLVuY, &s4Bud, &sOJKX, &s57tV, &svrUi, &swVHa, &st9Rg, &sseaZ, &s1F6A, &s5NBW, &stZ2k, &sUdhL)
+var mPtfb = l(&svvLv, &sHPE5)
+var mHdMt = l(&s3iUo, &sJWBq, &sE2IN, &syQEE)
+var mWr5p = l(&sXFjo, &si4c7)
+var mM7nW = l(&sHxrb, &sjOaO, &svL88, &s7RFH, &sNSla)
+var mPe2E = l(&s6ggv, &sI7d6, &s6yti)
+var mzLUU = l(&s4S2e, &sb5aq)
+var mbFVu = l(&sVld6, &sPzMf)
+var mp7cu = l(&sWVd6, &sat7c, &sDkX5)
+var mQz6I = l(&s327S, &sjwll)
+var mlfop = l(&s7jtt, &sRv4K)
+var mg0Ml = l(&sxSrQ, &sZG0W, &sDe6Y)
+var mxHuC = l(&sU4y1, &sxU26)
+var mPDS6 = l(&sq47j, &sSxRC, &szgvV)
+var m59Ez = l(&sNnJM, &sTGfW)
+var mvfrn = l(&sFacv, &sk0OS, &soCc3)
+var mVWNE = l(&sFwYZ)
+var mICp0 = l(&sbcjk)
+var m1Zyj = l(&s1hHY)
+var m22wN = l(&sR9PH, &sVBJj)
+var mrHvO = lh(&hrHvO, &s4osU, &srBsu, &sconv, &sPIgC, &sVwaJ, &sZM9h, &scVYk, &sEByq, &sVPng, &sARfH, &sycW7, &szUDk, &srN0B, &sbE3Y, &sgURB, &sirRU)
+var mh3Xy = l(&spf1R, &slqMa, &sU1Iy, &sNHVL, &suZmP, &s4F1e, &sMYuY, &spiSi)
+var my6gE = lh(&hy6gE, &sPu0E, &sJfRw, &suuMM, &sVngH, &sVeqh, &sXgdx, &s04iW, &sEc8S, &syHAo, &spYPW, &s2DsP, &sT7ee, &s2Z4y, &sV8bT, &sBwaX, &sxuJi)
+var mSxPb = l(&st0aw, &sEJkj, &swP4P, &sBJq9, &sf6al, &sdrUk, &sQhBW, &ssFmT)
+var mDAz8 = lh(&hDAz8, &syVvv, &sZ2oe, &sUynP, &sWdE5, &sF8W0, &sSrhI, &sB42o, &s3tLt, &s7phH, &scvGn)
+var mroOR = l(&sUOIX)
+var myyIf = lh(&hyyIf, &s94P8, &s4a58, &svzJ4, &sQAwV, &sJ8Ov, &s7LQf, &sgGVD, &sLIb8, &sFa5x, &sAE3H, &s3zAK, &syG6i, &spw4I, &sxIeR, &smhQG, &s73jw)
+var m9gMj = l(&s4Zok, &sJWcG, &s4nRL, &sbHmw, &ssvzI, &s5H4c, &szHxR, &sUADG)
+var melUN = l(&siHyr, &sRCVN, &sWnL4, &sFlhT, &sC84z, &szN4v, &sxDIV, &sltZs)
+var msJUM = l(&swA3B)
+var mDIQ6 = lh(&hDIQ6, &sEAT7, &stXba, &swJ36, &s5rcK, &sBgod, &sYpex, &s1TQY, &sqMQl, &sh2hQ, &sq3Xz, &sWJUi, &skviQ, &sSLpp, &sruuv, &sTM39, &s3fVA)
+var mC116 = l(&ssAPj, &sYvO8)
+var msgWv = l(&sra5Z, &stH3x)
+var mtZcZ = l(&sgyGn, &s7ebj, &s0968, &sypfu, &saOiV)
+var mCBzL = lh(&hCBzL, &sCkkA, &sRs0O, &sWtwM, &sHCmi, &suVeX, &sXnan, &s2DZR, &slPKe, &sxEgG, &sNsgv, &sXOmX, &sOgM0, &sZQP1, &swYt2, &s7wlt, &sUNLC)
+
+var hcSDU = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	7, 3, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 9, 0, 6, 0, 0, 4, 0, 0, 0, 0, 0,
+	8, 0, 0, 2, 0, 0, 5, 0,
+}}
+var hEp3U = smithy.MemberHash{Seed: 71, Slots: []uint16{
+	0, 7, 0, 0, 3, 13, 12, 4, 0, 1, 0, 2, 0, 11, 0, 0, 0, 0, 9, 0, 14, 0, 0, 5,
+	0, 0, 0, 6, 0, 10, 0, 8,
+}}
+var hh2oI = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	0, 4, 11, 8, 9, 0, 0, 0, 0, 5, 0, 0, 0, 10, 7, 6, 0, 0, 3, 0, 0, 1, 2, 0,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hou9v = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	0, 0, 0, 6, 3, 11, 0, 8, 0, 0, 0, 0, 2, 0, 0, 4, 0, 10, 0, 0, 0, 0, 0, 0,
+	0, 5, 0, 1, 0, 9, 7, 0,
+}}
+var hw7TE = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	11, 10, 8, 9, 7, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 3,
+	1, 4, 0, 0, 0, 2, 0, 0,
+}}
+var h2LY6 = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	7, 3, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 9, 0, 6, 0, 0, 4, 0, 0, 0, 0, 0,
+	8, 0, 0, 2, 0, 0, 5, 0,
+}}
+var heUuT = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 5, 8, 2, 0, 7, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 0,
+	9, 0, 0, 0, 0, 0, 0, 6,
+}}
+var hnn2G = smithy.MemberHash{Seed: 32, Slots: []uint16{
+	7, 9, 0, 10, 8, 0, 0, 16, 14, 0, 1, 0, 5, 11, 0, 15, 0, 0, 0, 2, 0, 3, 13, 4,
+	0, 12, 0, 0, 0, 0, 6, 0,
+}}
+var h3COz = smithy.MemberHash{Seed: 80, Slots: []uint16{
+	16, 2, 0, 3, 0, 0, 10, 0, 0, 9, 0, 4, 12, 13, 0, 0, 0, 0, 0, 0, 0, 11, 15, 6,
+	1, 8, 0, 5, 7, 0, 14, 0,
+}}
+var hYveS = smithy.MemberHash{Seed: 32, Slots: []uint16{
+	7, 9, 0, 10, 8, 0, 0, 16, 14, 0, 1, 0, 5, 11, 0, 15, 0, 0, 0, 2, 0, 3, 13, 4,
+	0, 12, 0, 0, 0, 0, 6, 0,
+}}
+var heg2t = smithy.MemberHash{Seed: 10, Slots: []uint16{
+	0, 11, 0, 0, 0, 0, 0, 9, 2, 6, 0, 0, 0, 5, 0, 0, 10, 0, 3, 0, 0, 4, 0, 0,
+	8, 0, 0, 1, 0, 0, 7, 0,
+}}
+var hqLyw = smithy.MemberHash{Seed: 32, Slots: []uint16{
+	7, 9, 0, 10, 8, 0, 0, 16, 14, 0, 1, 0, 5, 11, 0, 15, 0, 0, 0, 2, 0, 3, 13, 4,
+	0, 12, 0, 0, 0, 0, 6, 0,
+}}
+var hLVuY = smithy.MemberHash{Seed: 15, Slots: []uint16{
+	10, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 8, 0, 0, 0, 3, 0, 0, 1, 7, 6,
+	0, 0, 2, 0, 0, 11, 5, 0,
+}}
+var hrHvO = smithy.MemberHash{Seed: 32, Slots: []uint16{
+	7, 9, 0, 10, 8, 0, 0, 16, 14, 0, 1, 0, 5, 11, 0, 15, 0, 0, 0, 2, 0, 3, 13, 4,
+	0, 12, 0, 0, 0, 0, 6, 0,
+}}
+var hy6gE = smithy.MemberHash{Seed: 32, Slots: []uint16{
+	7, 9, 0, 10, 8, 0, 0, 16, 14, 0, 1, 0, 5, 11, 0, 15, 0, 0, 0, 2, 0, 3, 13, 4,
+	0, 12, 0, 0, 0, 0, 6, 0,
+}}
+var hDAz8 = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	7, 3, 0, 0, 0, 0, 1, 0, 10, 0, 0, 0, 0, 9, 0, 6, 0, 0, 4, 0, 0, 0, 0, 0,
+	8, 0, 0, 2, 0, 0, 5, 0,
+}}
+var hyyIf = smithy.MemberHash{Seed: 32, Slots: []uint16{
+	7, 9, 0, 10, 8, 0, 0, 16, 14, 0, 1, 0, 5, 11, 0, 15, 0, 0, 0, 2, 0, 3, 13, 4,
+	0, 12, 0, 0, 0, 0, 6, 0,
+}}
+var hDIQ6 = smithy.MemberHash{Seed: 32, Slots: []uint16{
+	7, 9, 0, 10, 8, 0, 0, 16, 14, 0, 1, 0, 5, 11, 0, 15, 0, 0, 0, 2, 0, 3, 13, 4,
+	0, 12, 0, 0, 0, 0, 6, 0,
+}}
+var hCBzL = smithy.MemberHash{Seed: 32, Slots: []uint16{
+	7, 9, 0, 10, 8, 0, 0, 16, 14, 0, 1, 0, 5, 11, 0, 15, 0, 0, 0, 2, 0, 3, 13, 4,
+	0, 12, 0, 0, 0, 0, 6, 0,
+}}
+
+var spY78 = s(&ipY78, nil, &t1, kO, &epY78)
+var sgOGj = s(&igOGj, nil, &t2, kO, &egOGj)
+var sJX7y = s(&iJX7y, nil, &t3, kO, &eJX7y)
+var sHobP = s(&iHobP, nil, &t4, kO, &eHobP)
+var sJuqT = s(&iJuqT, nil, &t5, kO, &eJuqT)
+var sT6mh = s(&iT6mh, nil, &t6, kO, &eT6mh)
+var sW3JI = s(&iW3JI, nil, &t7, kO, &eW3JI)
+var si9zV = s(&ii9zV, nil, &t8, kO, &ei9zV)
+var sjiIk = s(&ijiIk, nil, &t9, kO, &ejiIk)
+var skpgM = s(&ikpgM, nil, &t10, kO, &ekpgM)
+var sdJzn = s(&idJzn, nil, &t11, kO, &edJzn)
+var sTAqP = s(&iTAqP, nil, &t12, kO, &eTAqP)
+var srRN6 = s(&irRN6, nil, &t13, kO, &erRN6)
+var s42Ot = s(&i42Ot, nil, &t14, kO, &e42Ot)
+var spY7h = s(&ipY7h, nil, &t15, kO, &epY7h)
+var snjFe = s(&injFe, nil, &t16, kO, &enjFe)
+var sVzWf = s(&iVzWf, nil, &t17, kO, &eVzWf)
+var sQTZc = s(&iQTZc, nil, &t18, kO, &eQTZc)
+var sgJd7 = s(&igJd7, nil, &t19, kO, &egJd7)
+var spM8k = s(&ipM8k, nil, &t20, kO, &epM8k)
+var sjGSK = s(&ijGSK, nil, &t21, kO, &ejGSK)
+var sx1gt = s(&ix1gt, nil, &t22, kO, &ex1gt)
+var sPQlE = s(&iPQlE, nil, &t23, kO, &ePQlE)
+var sEzRU = s(&iEzRU, nil, &t24, kO, &eEzRU)
+var sM9Sf = s(&iM9Sf, nil, &t25, kO, &eM9Sf)
+var s8NEO = s(&i8NEO, nil, &t26, kO, &e8NEO)
+var smFo3 = s(&imFo3, nil, &t27, kO, &emFo3)
+var sg3Af = s(&ig3Af, nil, &t28, kO, &eg3Af)
+var sMGIt = s(&iMGIt, nil, &t29, kO, &eMGIt)
+var sNalW = s(&iNalW, nil, &t30, kO, &eNalW)
+var s1WBG = s(&i1WBG, nil, &t31, kO, &e1WBG)
+var sTF9d = s(&iTF9d, nil, &t32, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t33, kO, &edZFM)
+var sFS3E = s(&iFS3E, nil, &t34, kO, &eFS3E)
+var sgSz6 = s(&igSz6, nil, nil, kV, &egSz6)
+var srhKV = s(&irhKV, &mrhKV, &t35, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sTqMr = s(&iTqMr, &mTqMr, nil, ke, &eTqMr)
+var sGHFT = f("CONVERT_TO_IRI", &pUnit, nil, nil, kT, &eGHFT)
+var sD2jZ = s(&iD2jZ, &mD2jZ, nil, kU, &eD2jZ)
+var se7Cm = f("provisionedGraph", &igmQI, &mgmQI, nil, kT, &ee7Cm)
+var sgBLB = f("graphSession", &iE7ea, &mE7ea, nil, kT, &egBLB)
+var srXRE = s(&irXRE, &mrXRE, &t36, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var sjEja = f("reason", &ie7bz, &me7bz, nil, ke, &ejEja)
+var se7bz = s(&ie7bz, &me7bz, nil, ke, &ee7bz)
+var sJV2X = f("CONCURRENT_MODIFICATION", &pUnit, nil, nil, kT, &eJV2X)
+var stBrX = s(&itBrX, &mtBrX, nil, kM, &etBrX)
+var sNu8T = f("key", &pString, nil, nil, ks, &eNu8T)
+var slLcT = f("value", &pDocument, nil, nil, kd, &elLcT)
+var s7QXg = s(&i7QXg, &m7QXg, nil, kL, &e7QXg)
+var sUPk5 = f("member", &pString, nil, nil, ks, &eUPk5)
+var som8u = s(&iom8u, &mom8u, nil, kL, &eom8u)
+var s9ymG = f("member", &pString, nil, nil, ks, &e9ymG)
+var sSjOB = s(&iSjOB, &mSjOB, nil, kT, &eSjOB)
+var sIYpa = f("count", &pLong, nil, nil, kl, &eIYpa)
+var sJP4I = f("edgeProperties", &iom8u, &mom8u, nil, kL, &eJP4I)
+var sci68 = s(&ici68, &mci68, nil, kL, &eci68)
+var swmHI = f("member", &iSjOB, &mSjOB, nil, kT, &ewmHI)
+var sx5lt = s(&ix5lt, &mx5lt, nil, ke, &ex5lt)
+var sHEh8 = f("STATIC", &pUnit, nil, nil, kT, &eHEh8)
+var s8B3O = f("DETAILS", &pUnit, nil, nil, kT, &e8B3O)
+var s87nC = s(&i87nC, &m87nC, nil, kT, &e87nC)
+var sfsy7 = f("vertexFilter", &iUKdw, &mUKdw, nil, kM, &efsy7)
+var sLa5Q = f("edgeFilter", &iUKdw, &mUKdw, nil, kM, &eLa5Q)
+var sQclA = s(&iQclA, &mQclA, nil, kT, &eQclA)
+var snC5O = f("properties", &iTdGm, &mTdGm, nil, kM, &enC5O)
+var sbqkW = s(&ibqkW, nil, nil, ks, &ebqkW)
+var sD7MH = s(&iD7MH, nil, nil, ks, &eD7MH)
+var sHvhc = s(&iHvhc, nil, nil, ks, &eHvhc)
+var sUKdw = s(&iUKdw, &mUKdw, nil, kM, &eUKdw)
+var sePaz = f("key", &ibqkW, nil, nil, ks, &eePaz)
+var sBjB3 = f("value", &iQclA, &mQclA, nil, kT, &eBjB3)
+var saAax = s(&iaAax, &maAax, nil, kT, &eaAax)
+var sTjte = f("outputType", &iD7MH, nil, nil, ks, &eTjte)
+var sCToK = f("sourcePropertyName", &i7s82, nil, nil, ks, &eCToK)
+var sGwjm = f("multiValueHandling", &i0tdN, &m0tdN, nil, ke, &eGwjm)
+var sTdGm = s(&iTdGm, &mTdGm, nil, kM, &eTdGm)
+var snJ7B = f("key", &iHvhc, nil, nil, ks, &enJ7B)
+var sjuUe = f("value", &iaAax, &maAax, nil, kT, &ejuUe)
+var s7s82 = s(&i7s82, nil, nil, ks, &e7s82)
+var sPBdW = s(&iPBdW, &mPBdW, nil, ke, &ePBdW)
+var skTCq = f("PARQUET", &pUnit, nil, nil, kT, &ekTCq)
+var swk1c = f("CSV", &pUnit, nil, nil, kT, &ewk1c)
+var sNfjd = s(&iNfjd, &mNfjd, nil, kT, &eNfjd)
+var souBr = f("startTime", &pTimestamp, nil, nil, kt, &eouBr)
+var sr7Fm = f("timeElapsedSeconds", &pLong, nil, nil, kl, &er7Fm)
+var sa2t6 = f("progressPercentage", &pInteger, nil, nil, ki, &ea2t6)
+var sSz9K = f("numVerticesWritten", &pLong, nil, nil, kl, &eSz9K)
+var sTqTy = f("numEdgesWritten", &pLong, nil, nil, kl, &eTqTy)
+var sfnDY = s(&ifnDY, nil, nil, ks, &efnDY)
+var sXVfZ = s(&iXVfZ, &mXVfZ, nil, ke, &eXVfZ)
+var sk6B4 = f("INITIALIZING", &pUnit, nil, nil, kT, &ek6B4)
+var sm4U9 = f("EXPORTING", &pUnit, nil, nil, kT, &em4U9)
+var s0uK2 = f("SUCCEEDED", &pUnit, nil, nil, kT, &e0uK2)
+var syW6J = f("FAILED", &pUnit, nil, nil, kT, &eyW6J)
+var sm1Oj = f("CANCELLING", &pUnit, nil, nil, kT, &em1Oj)
+var soiJB = f("CANCELLED", &pUnit, nil, nil, kT, &eoiJB)
+var sXpbC = f("DELETED", &pUnit, nil, nil, kT, &eXpbC)
+var scSDU = s(&icSDU, &mcSDU, nil, kT, &ecSDU)
+var s0Hyx = f("graphId", &i70DY, nil, nil, ks, &e0Hyx)
+var sEMtq = f("roleArn", &iRsV6, nil, nil, ks, &eEMtq)
+var seYuZ = f("taskId", &ifnDY, nil, nil, ks, &eeYuZ)
+var sRPIv = f("status", &iXVfZ, &mXVfZ, nil, ke, &eRPIv)
+var sA5hR = f("format", &iPBdW, &mPBdW, nil, ke, &eA5hR)
+var so6d5 = f("destination", &pString, nil, nil, ks, &eo6d5)
+var sJ9PX = f("kmsKeyIdentifier", &iNyb9, nil, nil, ks, &eJ9PX)
+var s0IFt = f("parquetType", &i8Ycz, &m8Ycz, nil, ke, &e0IFt)
+var skH8n = f("statusReason", &pString, nil, nil, ks, &ekH8n)
+var s37GQ = s(&i37GQ, &m37GQ, nil, kL, &e37GQ)
+var sx1Wb = f("member", &icSDU, &mcSDU, nil, kT, &ex1Wb)
+var sZ5w8 = s(&iZ5w8, &mZ5w8, nil, ke, &eZ5w8)
+var sljLp = f("CSV", &pUnit, nil, nil, kT, &eljLp)
+var sDxyz = f("OPEN_CYPHER", &pUnit, nil, nil, kT, &eDxyz)
+var sd9TI = f("PARQUET", &pUnit, nil, nil, kT, &ed9TI)
+var saL3k = f("NTRIPLES", &pUnit, nil, nil, kT, &eaL3k)
+var sEp3U = s(&iEp3U, &mEp3U, nil, kT, &eEp3U)
+var sU1lB = f("numNodes", &pLong, nil, nil, kl, &eU1lB)
+var sVDg4 = f("numEdges", &pLong, nil, nil, kl, &eVDg4)
+var sztbk = f("numNodeLabels", &pLong, nil, nil, kl, &eztbk)
+var sIS9w = f("numEdgeLabels", &pLong, nil, nil, kl, &eIS9w)
+var sh6Ji = f("nodeLabels", &iiFjL, &miFjL, nil, kL, &eh6Ji)
+var sgZ3n = f("edgeLabels", &i7QXg, &m7QXg, nil, kL, &egZ3n)
+var s18MG = f("numNodeProperties", &pLong, nil, nil, kl, &e18MG)
+var s2twc = f("numEdgeProperties", &pLong, nil, nil, kl, &e2twc)
+var sEwn4 = f("nodeProperties", &iwdLn, &mwdLn, nil, kL, &eEwn4)
+var sFeOz = f("edgeProperties", &iwdLn, &mwdLn, nil, kL, &eFeOz)
+var siEjm = f("totalNodePropertyValues", &pLong, nil, nil, kl, &eiEjm)
+var s9sFy = f("totalEdgePropertyValues", &pLong, nil, nil, kl, &e9sFy)
+var sGnFV = f("nodeStructures", &iksLp, &mksLp, nil, kL, &eGnFV)
+var spSs0 = f("edgeStructures", &ici68, &mci68, nil, kL, &epSs0)
+var s70DY = s(&i70DY, nil, nil, ks, &e70DY)
+var sLmkG = s(&iLmkG, nil, nil, ks, &eLmkG)
+var sTxWo = s(&iTxWo, nil, nil, ks, &eTxWo)
+var sE7ea = s(&iE7ea, &mE7ea, nil, kT, &eE7ea)
+var sAqG9 = f("minMemory", &ipAQ6, nil, nil, ki, &eAqG9)
+var spAQ6 = s(&ipAQ6, nil, nil, ki, &epAQ6)
+var sU2jj = s(&iU2jj, &mU2jj, nil, kT, &eU2jj)
+var sRNgy = f("id", &iTo43, nil, nil, ks, &eRNgy)
+var sc1Lz = f("name", &ivd2I, nil, nil, ks, &ec1Lz)
+var sb5kN = f("arn", &pString, nil, nil, ks, &eb5kN)
+var sqpMw = f("sourceGraphId", &i70DY, nil, nil, ks, &eqpMw)
+var s72lg = f("snapshotCreateTime", &pTimestamp, nil, nil, kt, &e72lg)
+var sg011 = f("status", &iJr5H, &mJr5H, nil, ke, &eg011)
+var sJGxw = f("kmsKeyIdentifier", &iNyb9, nil, nil, ks, &eJGxw)
+var sXV3q = s(&iXV3q, &mXV3q, nil, kL, &eXV3q)
+var s3dkA = f("member", &iU2jj, &mU2jj, nil, kT, &e3dkA)
+var sh2oI = s(&ih2oI, &mh2oI, nil, ke, &eh2oI)
+var sj0aH = f("CREATING", &pUnit, nil, nil, kT, &ej0aH)
+var sNaKv = f("AVAILABLE", &pUnit, nil, nil, kT, &eNaKv)
+var sYBqF = f("DELETING", &pUnit, nil, nil, kT, &eYBqF)
+var s7LEj = f("RESETTING", &pUnit, nil, nil, kT, &e7LEj)
+var s9pEx = f("UPDATING", &pUnit, nil, nil, kT, &e9pEx)
+var sqtWO = f("SNAPSHOTTING", &pUnit, nil, nil, kT, &eqtWO)
+var seZRT = f("FAILED", &pUnit, nil, nil, kT, &eeZRT)
+var sBGPZ = f("IMPORTING", &pUnit, nil, nil, kT, &eBGPZ)
+var snvzO = f("STARTING", &pUnit, nil, nil, kT, &envzO)
+var soFxO = f("STOPPING", &pUnit, nil, nil, kT, &eoFxO)
+var soCjg = f("STOPPED", &pUnit, nil, nil, kT, &eoCjg)
+var sou9v = s(&iou9v, &mou9v, nil, kT, &eou9v)
+var sRpDR = f("id", &i70DY, nil, nil, ks, &eRpDR)
+var sMUQn = f("name", &iTxWo, nil, nil, ks, &eMUQn)
+var sP8Gy = f("arn", &pString, nil, nil, ks, &eP8Gy)
+var sDa79 = f("status", &ih2oI, &mh2oI, nil, ke, &eDa79)
+var sfstj = f("provisionedMemory", &idYqv, nil, nil, ki, &efstj)
+var sl6LU = f("publicConnectivity", &pBoolean, nil, nil, kz, &el6LU)
+var stFnw = f("endpoint", &pString, nil, nil, ks, &etFnw)
+var sGhO5 = f("replicaCount", &ibhPx, nil, nil, ki, &eGhO5)
+var sSAqx = f("kmsKeyIdentifier", &pString, nil, nil, ks, &eSAqx)
+var stTBo = f("deletionProtection", &pBoolean, nil, nil, kz, &etTBo)
+var s8d3j = f("computeConfiguration", &iD2jZ, &mD2jZ, nil, kU, &e8d3j)
+var sonEp = s(&ionEp, &monEp, nil, kL, &eonEp)
+var s3zSJ = f("member", &iou9v, &mou9v, nil, kT, &e3zSJ)
+var sxDw8 = s(&ixDw8, &mxDw8, nil, ke, &exDw8)
+var sOqAo = f("BASIC", &pUnit, nil, nil, kT, &eOqAo)
+var sbB0B = f("DETAILED", &pUnit, nil, nil, kT, &ebB0B)
+var sgXFT = s(&igXFT, &mgXFT, nil, kU, &egXFT)
+var sk3xp = f("neptune", &i61FT, &m61FT, nil, kT, &ek3xp)
+var sQ1Ks = s(&iQ1Ks, &mQ1Ks, nil, kT, &eQ1Ks)
+var sO8c4 = f("status", &pString, nil, nil, ks, &eO8c4)
+var sHnyT = f("startTime", &pTimestamp, nil, nil, kt, &eHnyT)
+var sHRxW = f("timeElapsedSeconds", &pLong, nil, nil, kl, &eHRxW)
+var sAB2X = f("progressPercentage", &pInteger, nil, nil, ki, &eAB2X)
+var sP6PK = f("errorCount", &pInteger, nil, nil, ki, &eP6PK)
+var s4ala = f("errorDetails", &pString, nil, nil, ks, &e4ala)
+var skOP3 = f("statementCount", &pLong, nil, nil, kl, &ekOP3)
+var sfh9N = f("dictionaryEntryCount", &pLong, nil, nil, kl, &efh9N)
+var sw7TE = s(&iw7TE, &mw7TE, nil, ke, &ew7TE)
+var sNNWu = f("INITIALIZING", &pUnit, nil, nil, kT, &eNNWu)
+var sQxQB = f("EXPORTING", &pUnit, nil, nil, kT, &eQxQB)
+var sn9Nf = f("ANALYZING_DATA", &pUnit, nil, nil, kT, &en9Nf)
+var s8SuK = f("IMPORTING", &pUnit, nil, nil, kT, &e8SuK)
+var sBPP8 = f("REPROVISIONING", &pUnit, nil, nil, kT, &eBPP8)
+var sc2OX = f("ROLLING_BACK", &pUnit, nil, nil, kT, &ec2OX)
+var ssOFB = f("SUCCEEDED", &pUnit, nil, nil, kT, &esOFB)
+var sPy1n = f("FAILED", &pUnit, nil, nil, kT, &ePy1n)
+var suwW6 = f("CANCELLING", &pUnit, nil, nil, kT, &euwW6)
+var sXm0f = f("CANCELLED", &pUnit, nil, nil, kT, &eXm0f)
+var seOEj = f("DELETED", &pUnit, nil, nil, kT, &eeOEj)
+var s2cIr = s(&i2cIr, &m2cIr, nil, kT, &e2cIr)
+var sBnF2 = f("graphId", &i70DY, nil, nil, ks, &eBnF2)
+var sxGAk = f("taskId", &iHgxQ, nil, nil, ks, &exGAk)
+var sI7wq = f("source", &pString, nil, nil, ks, &eI7wq)
+var sFihv = f("format", &iZ5w8, &mZ5w8, nil, ke, &eFihv)
+var sO8XA = f("parquetType", &i8Ycz, &m8Ycz, nil, ke, &eO8XA)
+var sWwTW = f("roleArn", &iRsV6, nil, nil, ks, &eWwTW)
+var sD9Cz = f("status", &iw7TE, &mw7TE, nil, ke, &eD9Cz)
+var s6NPR = s(&i6NPR, &m6NPR, nil, kL, &e6NPR)
+var sYTHQ = f("member", &i2cIr, &m2cIr, nil, kT, &eYTHQ)
+var sw1MU = s(&iw1MU, &mw1MU, &t37, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var s6zWR = s(&i6zWR, &m6zWR, nil, kM, &e6zWR)
+var svsza = f("key", &pString, nil, nil, ks, &evsza)
+var sNZe4 = f("value", &pLong, nil, nil, kl, &eNZe4)
+var swdLn = s(&iwdLn, &mwdLn, nil, kL, &ewdLn)
+var sE9lS = f("member", &i6zWR, &m6zWR, nil, kM, &eE9lS)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var s0tdN = s(&i0tdN, &m0tdN, nil, ke, &e0tdN)
+var s2kXd = f("TO_LIST", &pUnit, nil, nil, kT, &e2kXd)
+var sEYz9 = f("PICK_FIRST", &pUnit, nil, nil, kT, &eEYz9)
+var s61FT = s(&i61FT, &m61FT, nil, kT, &e61FT)
+var sSUoL = f("s3ExportPath", &pString, nil, nil, ks, &eSUoL)
+var sy04e = f("s3ExportKmsKeyId", &pString, nil, nil, ks, &ey04e)
+var szba4 = f("preserveDefaultVertexLabels", &pBoolean, nil, nil, kz, &ezba4)
+var sjZU8 = f("preserveEdgeIds", &pBoolean, nil, nil, kz, &ejZU8)
+var siFjL = s(&iiFjL, &miFjL, nil, kL, &eiFjL)
+var sdHW9 = f("member", &pString, nil, nil, ks, &edHW9)
+var sEmdO = s(&iEmdO, &mEmdO, nil, kL, &eEmdO)
+var sVVT2 = f("member", &pString, nil, nil, ks, &eVVT2)
+var s5YML = s(&i5YML, &m5YML, nil, kT, &e5YML)
+var sR7dB = f("count", &pLong, nil, nil, kl, &eR7dB)
+var s2LTL = f("nodeProperties", &iEmdO, &mEmdO, nil, kL, &e2LTL)
+var sJOih = f("distinctOutgoingEdgeLabels", &iokhg, &mokhg, nil, kL, &eJOih)
+var sksLp = s(&iksLp, &mksLp, nil, kL, &eksLp)
+var sKMH3 = f("member", &i5YML, &m5YML, nil, kT, &eKMH3)
+var sokhg = s(&iokhg, &mokhg, nil, kL, &eokhg)
+var smLkD = f("member", &pString, nil, nil, ks, &emLkD)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var s8Ycz = s(&i8Ycz, &m8Ycz, nil, ke, &e8Ycz)
+var sSKQp = f("COLUMNAR", &pUnit, nil, nil, kT, &eSKQp)
+var smfKA = s(&imfKA, &mmfKA, nil, ke, &emfKA)
+var sCI6t = f("ENABLED", &pUnit, nil, nil, kT, &eCI6t)
+var s85eb = f("DISABLED", &pUnit, nil, nil, kT, &e85eb)
+var s3CRZ = f("AUTO", &pUnit, nil, nil, kT, &e3CRZ)
+var sPVqw = s(&iPVqw, &mPVqw, nil, ke, &ePVqw)
+var shrYD = f("CREATING", &pUnit, nil, nil, kT, &ehrYD)
+var sEQ2r = f("AVAILABLE", &pUnit, nil, nil, kT, &eEQ2r)
+var sZMPQ = f("DELETING", &pUnit, nil, nil, kT, &eZMPQ)
+var sMJSX = f("FAILED", &pUnit, nil, nil, kT, &eMJSX)
+var sJ6Mc = s(&iJ6Mc, &mJ6Mc, nil, kT, &eJ6Mc)
+var saQBr = f("vpcId", &ibhaQ, nil, nil, ks, &eaQBr)
+var sFa8C = f("subnetIds", &iOzZV, &mOzZV, nil, kL, &eFa8C)
+var sYoVn = f("status", &iPVqw, &mPVqw, nil, ke, &eYoVn)
+var sIjSx = f("vpcEndpointId", &iFV0Q, nil, nil, ks, &eIjSx)
+var sc9mF = s(&ic9mF, &mc9mF, nil, kL, &ec9mF)
+var sc4SE = f("member", &iJ6Mc, &mJ6Mc, nil, kT, &ec4SE)
+var sgmQI = s(&igmQI, &mgmQI, nil, kT, &egmQI)
+var sBD3q = f("memory", &idYqv, nil, nil, ki, &eBD3q)
+var sdYqv = s(&idYqv, nil, nil, ki, &edYqv)
+var sZFdz = s(&iZFdz, &mZFdz, nil, ke, &eZFdz)
+var sTSWB = f("OPEN_CYPHER", &pUnit, nil, nil, kT, &eTSWB)
+var sgnXo = s(&ignXo, nil, &t38, kb, &egnXo)
+var sLmGf = s(&iLmGf, &mLmGf, nil, ke, &eLmGf)
+var sBN3q = f("RUNNING", &pUnit, nil, nil, kT, &eBN3q)
+var sgmyp = f("WAITING", &pUnit, nil, nil, kT, &egmyp)
+var smbb7 = f("CANCELLING", &pUnit, nil, nil, kT, &embb7)
+var sVigi = s(&iVigi, &mVigi, nil, ke, &eVigi)
+var sQkpu = f("ALL", &pUnit, nil, nil, kT, &eQkpu)
+var sOOQ6 = f("RUNNING", &pUnit, nil, nil, kT, &eOOQ6)
+var sk8VE = f("WAITING", &pUnit, nil, nil, kT, &ek8VE)
+var s76Je = f("CANCELLING", &pUnit, nil, nil, kT, &e76Je)
+var sQZiT = s(&iQZiT, &mQZiT, nil, kT, &eQZiT)
+var sPXQN = f("id", &pString, nil, nil, ks, &ePXQN)
+var sWZEU = f("queryString", &pString, nil, nil, ks, &eWZEU)
+var s03IL = f("waited", &pInteger, nil, nil, ki, &e03IL)
+var sj1TO = f("elapsed", &pInteger, nil, nil, ki, &ej1TO)
+var sBAe9 = f("state", &iLmGf, &mLmGf, nil, ke, &eBAe9)
+var sZovE = s(&iZovE, &mZovE, nil, kL, &eZovE)
+var sOGMB = f("member", &iQZiT, &mQZiT, nil, kT, &eOGMB)
+var sbhPx = s(&ibhPx, nil, nil, ki, &ebhPx)
+var svunP = s(&ivunP, &mvunP, &t39, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sRsV6 = s(&iRsV6, nil, nil, ks, &eRsV6)
+var sGTa8 = s(&iGTa8, nil, nil, ks, &eGTa8)
+var sP7pJ = s(&iP7pJ, &mP7pJ, nil, kL, &eP7pJ)
+var s0WCH = f("member", &iGTa8, nil, nil, ks, &e0WCH)
+var s0a0b = s(&i0a0b, &m0a0b, &t40, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var se4zS = f("resourceId", &pString, nil, nil, ks, &ee4zS)
+var ss6ug = f("resourceType", &pString, nil, nil, ks, &es6ug)
+var scihz = f("serviceCode", &pString, nil, nil, ks, &ecihz)
+var sIfFT = f("quotaCode", &pString, nil, nil, ks, &eIfFT)
+var sTo43 = s(&iTo43, nil, nil, ks, &eTo43)
+var s6R41 = s(&i6R41, nil, nil, ks, &e6R41)
+var svd2I = s(&ivd2I, nil, nil, ks, &evd2I)
+var sJr5H = s(&iJr5H, &mJr5H, nil, ke, &eJr5H)
+var s9iCW = f("CREATING", &pUnit, nil, nil, kT, &e9iCW)
+var snG3t = f("AVAILABLE", &pUnit, nil, nil, kT, &enG3t)
+var s2qV6 = f("DELETING", &pUnit, nil, nil, kT, &e2qV6)
+var sg0jc = f("FAILED", &pUnit, nil, nil, kT, &eg0jc)
+var speDF = s(&ipeDF, nil, nil, ks, &epeDF)
+var sOzZV = s(&iOzZV, &mOzZV, nil, kL, &eOzZV)
+var svkqu = f("member", &ipeDF, nil, nil, ks, &evkqu)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sHgxQ = s(&iHgxQ, nil, nil, ks, &eHgxQ)
+var sOkKV = s(&iOkKV, &mOkKV, &t41, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var sIoi3 = s(&iIoi3, &mIoi3, &t42, kT, &eIoi3)
+var sCFYI = f("message", &pString, nil, nil, ks, &eCFYI)
+var s2YvZ = f("reason", &iPgep, &mPgep, nil, ke, &e2YvZ)
+var sPgep = s(&iPgep, &mPgep, nil, ke, &ePgep)
+var sD4Yg = f("QUERY_TIMEOUT", &pUnit, nil, nil, kT, &eD4Yg)
+var sC33Q = f("INTERNAL_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &eC33Q)
+var swHZr = f("MEMORY_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &ewHZr)
+var sRaKU = f("STORAGE_LIMIT_EXCEEDED", &pUnit, nil, nil, kT, &eRaKU)
+var sItKn = f("PARTITION_FULL", &pUnit, nil, nil, kT, &eItKn)
+var sOfYK = s(&iOfYK, &mOfYK, &t43, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iKUWJ, &mKUWJ, nil, ke, &epjkU)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sUAtd = f("CONSTRAINT_VIOLATION", &pUnit, nil, nil, kT, &eUAtd)
+var samIi = f("ILLEGAL_ARGUMENT", &pUnit, nil, nil, kT, &eamIi)
+var sFV39 = f("MALFORMED_QUERY", &pUnit, nil, nil, kT, &eFV39)
+var sUh7c = f("QUERY_CANCELLED", &pUnit, nil, nil, kT, &eUh7c)
+var sfu7j = f("QUERY_TOO_LARGE", &pUnit, nil, nil, kT, &efu7j)
+var speSz = f("UNSUPPORTED_OPERATION", &pUnit, nil, nil, kT, &epeSz)
+var ssXsu = f("BAD_REQUEST", &pUnit, nil, nil, kT, &esXsu)
+var srdzm = s(&irdzm, &mrdzm, nil, kT, &erdzm)
+var sOzgp = f("dimension", &iIhGy, nil, nil, ki, &eOzgp)
+var sIhGy = s(&iIhGy, nil, nil, ki, &eIhGy)
+var sFV0Q = s(&iFV0Q, nil, nil, ks, &eFV0Q)
+var sbhaQ = s(&ibhaQ, nil, nil, ks, &ebhaQ)
+var s46Qj = s(&i46Qj, &m46Qj, nil, kT, &e46Qj)
+var sp8ex = f("taskIdentifier", &ifnDY, nil, &t44, ks, &ep8ex)
+var s2LY6 = s(&i2LY6, &m2LY6, nil, kT, &e2LY6)
+var s29zE = f("graphId", &i70DY, nil, nil, ks, &e29zE)
+var sXNFZ = f("roleArn", &iRsV6, nil, nil, ks, &eXNFZ)
+var sbfIw = f("taskId", &ifnDY, nil, nil, ks, &ebfIw)
+var sPyws = f("status", &iXVfZ, &mXVfZ, nil, ke, &ePyws)
+var sGBZS = f("format", &iPBdW, &mPBdW, nil, ke, &eGBZS)
+var sn1Wl = f("destination", &pString, nil, nil, ks, &en1Wl)
+var sgbcr = f("kmsKeyIdentifier", &iNyb9, nil, nil, ks, &egbcr)
+var sNAjt = f("parquetType", &i8Ycz, &m8Ycz, nil, ke, &eNAjt)
+var sDKbV = f("statusReason", &pString, nil, nil, ks, &eDKbV)
+var sXp1L = s(&iXp1L, &mXp1L, nil, kT, &eXp1L)
+var s3mLW = f("taskIdentifier", &iHgxQ, nil, &t44, ks, &e3mLW)
+var sMWYw = s(&iMWYw, &mMWYw, nil, kT, &eMWYw)
+var sqebe = f("graphId", &i70DY, nil, nil, ks, &eqebe)
+var sWzc6 = f("taskId", &iHgxQ, nil, nil, ks, &eWzc6)
+var sbXEw = f("source", &pString, nil, nil, ks, &ebXEw)
+var s8vdF = f("format", &iZ5w8, &mZ5w8, nil, ke, &e8vdF)
+var sFUen = f("parquetType", &i8Ycz, &m8Ycz, nil, ke, &eFUen)
+var sjEDF = f("roleArn", &iRsV6, nil, nil, ks, &ejEDF)
+var sZ89y = f("status", &iw7TE, &mw7TE, nil, ke, &eZ89y)
+var sY5kX = s(&iY5kX, &mY5kX, nil, kT, &eY5kX)
+var sDLf2 = f("graphIdentifier", &iLmkG, nil, &t45, ks, &eDLf2)
+var sRc6X = f("queryId", &pString, nil, &t44, ks, &eRc6X)
+var seUuT = s(&ieUuT, &meUuT, nil, kT, &eeUuT)
+var s1SUZ = f("graphName", &iTxWo, nil, nil, ks, &e1SUZ)
+var sUYbG = f("tags", &i3suJ, &m3suJ, nil, kM, &eUYbG)
+var sCB3f = f("publicConnectivity", &pBoolean, nil, nil, kz, &eCB3f)
+var sXJ7z = f("kmsKeyIdentifier", &iNyb9, nil, nil, ks, &eXJ7z)
+var sU2CG = f("vectorSearchConfiguration", &irdzm, &mrdzm, nil, kT, &eU2CG)
+var sabsj = f("replicaCount", &ibhPx, nil, nil, ki, &eabsj)
+var sPZ7Q = f("deletionProtection", &pBoolean, nil, nil, kz, &ePZ7Q)
+var sKnQn = f("provisionedMemory", &idYqv, nil, nil, ki, &eKnQn)
+var sjYNB = f("computeConfiguration", &iD2jZ, &mD2jZ, nil, kU, &ejYNB)
+var snn2G = s(&inn2G, &mnn2G, nil, kT, &enn2G)
+var saRmh = f("id", &i70DY, nil, nil, ks, &eaRmh)
+var s0ymZ = f("name", &iTxWo, nil, nil, ks, &e0ymZ)
+var sIhIP = f("arn", &pString, nil, nil, ks, &eIhIP)
+var sVaZ3 = f("status", &ih2oI, &mh2oI, nil, ke, &eVaZ3)
+var sTLPG = f("statusReason", &pString, nil, nil, ks, &eTLPG)
+var sqSU4 = f("createTime", &pTimestamp, nil, nil, kt, &eqSU4)
+var s9Dg0 = f("provisionedMemory", &idYqv, nil, nil, ki, &e9Dg0)
+var sr810 = f("computeConfiguration", &iD2jZ, &mD2jZ, nil, kU, &er810)
+var s87KG = f("endpoint", &pString, nil, nil, ks, &e87KG)
+var sjJwJ = f("publicConnectivity", &pBoolean, nil, nil, kz, &ejJwJ)
+var s3eTu = f("vectorSearchConfiguration", &irdzm, &mrdzm, nil, kT, &e3eTu)
+var sLlBu = f("replicaCount", &ibhPx, nil, nil, ki, &eLlBu)
+var stCo1 = f("kmsKeyIdentifier", &iNyb9, nil, nil, ks, &etCo1)
+var sPp5M = f("sourceSnapshotId", &iTo43, nil, nil, ks, &ePp5M)
+var s0KlK = f("deletionProtection", &pBoolean, nil, nil, kz, &e0KlK)
+var sTPyc = f("buildNumber", &pString, nil, nil, ks, &eTPyc)
+var sKkGm = s(&iKkGm, &mKkGm, nil, kT, &eKkGm)
+var sENVo = f("graphIdentifier", &iLmkG, nil, nil, ks, &eENVo)
+var strDY = f("snapshotName", &ivd2I, nil, nil, ks, &etrDY)
+var s1Nmr = f("tags", &i3suJ, &m3suJ, nil, kM, &e1Nmr)
+var sfmC8 = s(&ifmC8, &mfmC8, nil, kT, &efmC8)
+var s3eqx = f("id", &iTo43, nil, nil, ks, &e3eqx)
+var sXCkO = f("name", &ivd2I, nil, nil, ks, &eXCkO)
+var sCFwG = f("arn", &pString, nil, nil, ks, &eCFwG)
+var s7g5I = f("sourceGraphId", &i70DY, nil, nil, ks, &e7g5I)
+var sLdpm = f("snapshotCreateTime", &pTimestamp, nil, nil, kt, &eLdpm)
+var ssDYl = f("status", &iJr5H, &mJr5H, nil, ke, &esDYl)
+var s7zg6 = f("kmsKeyIdentifier", &iNyb9, nil, nil, ks, &e7zg6)
+var s3COz = s(&i3COz, &m3COz, nil, kT, &e3COz)
+var sToDH = f("graphName", &iTxWo, nil, nil, ks, &eToDH)
+var saGW2 = f("tags", &i3suJ, &m3suJ, nil, kM, &eaGW2)
+var sU7pg = f("publicConnectivity", &pBoolean, nil, nil, kz, &eU7pg)
+var s2WpO = f("kmsKeyIdentifier", &iNyb9, nil, nil, ks, &e2WpO)
+var shjT2 = f("vectorSearchConfiguration", &irdzm, &mrdzm, nil, kT, &ehjT2)
+var s0NHX = f("replicaCount", &ibhPx, nil, nil, ki, &e0NHX)
+var sUXo8 = f("deletionProtection", &pBoolean, nil, nil, kz, &eUXo8)
+var s7lii = f("importOptions", &igXFT, &mgXFT, nil, kU, &e7lii)
+var srFQv = f("maxProvisionedMemory", &idYqv, nil, nil, ki, &erFQv)
+var sVUsD = f("minProvisionedMemory", &idYqv, nil, nil, ki, &eVUsD)
+var sYkBW = f("failOnError", &pBoolean, nil, nil, kz, &eYkBW)
+var saYOl = f("source", &pString, nil, nil, ks, &eaYOl)
+var sCOtT = f("format", &iZ5w8, &mZ5w8, nil, ke, &eCOtT)
+var sxcGT = f("parquetType", &i8Ycz, &m8Ycz, nil, ke, &excGT)
+var st315 = f("blankNodeHandling", &iTqMr, &mTqMr, nil, ke, &et315)
+var sktPh = f("roleArn", &iRsV6, nil, nil, ks, &ektPh)
+var s5lil = s(&i5lil, &m5lil, nil, kT, &e5lil)
+var sL1il = f("graphId", &i70DY, nil, nil, ks, &eL1il)
+var sTLnD = f("taskId", &iHgxQ, nil, nil, ks, &eTLnD)
+var sF9Zq = f("source", &pString, nil, nil, ks, &eF9Zq)
+var sYtl5 = f("format", &iZ5w8, &mZ5w8, nil, ke, &eYtl5)
+var sVFPu = f("parquetType", &i8Ycz, &m8Ycz, nil, ke, &eVFPu)
+var sOtIZ = f("roleArn", &iRsV6, nil, nil, ks, &eOtIZ)
+var sLYqJ = f("status", &iw7TE, &mw7TE, nil, ke, &eLYqJ)
+var sDUO4 = f("importOptions", &igXFT, &mgXFT, nil, kU, &eDUO4)
+var sM5Co = s(&iM5Co, &mM5Co, nil, kT, &eM5Co)
+var sGrt3 = f("graphIdentifier", &iLmkG, nil, &t44, ks, &eGrt3)
+var sDrui = f("vpcId", &ibhaQ, nil, nil, ks, &eDrui)
+var sH0rB = f("subnetIds", &iOzZV, &mOzZV, nil, kL, &eH0rB)
+var savMn = f("vpcSecurityGroupIds", &iP7pJ, &mP7pJ, nil, kL, &eavMn)
+var sBtGH = s(&iBtGH, &mBtGH, nil, kT, &eBtGH)
+var sXbCq = f("vpcId", &ibhaQ, nil, nil, ks, &eXbCq)
+var sh7El = f("subnetIds", &iOzZV, &mOzZV, nil, kL, &eh7El)
+var s4V1s = f("status", &iPVqw, &mPVqw, nil, ke, &e4V1s)
+var sENd2 = f("vpcEndpointId", &iFV0Q, nil, nil, ks, &eENd2)
+var s8B5c = s(&i8B5c, &m8B5c, nil, kT, &e8B5c)
+var swMFO = f("graphIdentifier", &iLmkG, nil, &t44, ks, &ewMFO)
+var sCgkz = f("skipSnapshot", &pBoolean, nil, &t46, kz, &eCgkz)
+var sYveS = s(&iYveS, &mYveS, nil, kT, &eYveS)
+var sF3qk = f("id", &i70DY, nil, nil, ks, &eF3qk)
+var sepO7 = f("name", &iTxWo, nil, nil, ks, &eepO7)
+var s8KRB = f("arn", &pString, nil, nil, ks, &e8KRB)
+var sOvap = f("status", &ih2oI, &mh2oI, nil, ke, &eOvap)
+var sfpwd = f("statusReason", &pString, nil, nil, ks, &efpwd)
+var s3UfX = f("createTime", &pTimestamp, nil, nil, kt, &e3UfX)
+var sOlfE = f("provisionedMemory", &idYqv, nil, nil, ki, &eOlfE)
+var sgYoJ = f("computeConfiguration", &iD2jZ, &mD2jZ, nil, kU, &egYoJ)
+var s7LOV = f("endpoint", &pString, nil, nil, ks, &e7LOV)
+var szeyK = f("publicConnectivity", &pBoolean, nil, nil, kz, &ezeyK)
+var szt8p = f("vectorSearchConfiguration", &irdzm, &mrdzm, nil, kT, &ezt8p)
+var slT20 = f("replicaCount", &ibhPx, nil, nil, ki, &elT20)
+var sO70M = f("kmsKeyIdentifier", &iNyb9, nil, nil, ks, &eO70M)
+var s2qCk = f("sourceSnapshotId", &iTo43, nil, nil, ks, &e2qCk)
+var soCK4 = f("deletionProtection", &pBoolean, nil, nil, kz, &eoCK4)
+var sHMaH = f("buildNumber", &pString, nil, nil, ks, &eHMaH)
+var sA6j1 = s(&iA6j1, &mA6j1, nil, kT, &eA6j1)
+var sHOtF = f("snapshotIdentifier", &i6R41, nil, &t44, ks, &eHOtF)
+var sv1hp = s(&iv1hp, &mv1hp, nil, kT, &ev1hp)
+var sIJ7j = f("id", &iTo43, nil, nil, ks, &eIJ7j)
+var srtNp = f("name", &ivd2I, nil, nil, ks, &ertNp)
+var sGMfP = f("arn", &pString, nil, nil, ks, &eGMfP)
+var sToil = f("sourceGraphId", &i70DY, nil, nil, ks, &eToil)
+var s8QaN = f("snapshotCreateTime", &pTimestamp, nil, nil, kt, &e8QaN)
+var sk7sI = f("status", &iJr5H, &mJr5H, nil, ke, &ek7sI)
+var sK9t4 = f("kmsKeyIdentifier", &iNyb9, nil, nil, ks, &eK9t4)
+var sTqTP = s(&iTqTP, &mTqTP, nil, kT, &eTqTP)
+var sY3Sz = f("graphIdentifier", &iLmkG, nil, &t44, ks, &eY3Sz)
+var ssLhl = f("vpcId", &ibhaQ, nil, &t44, ks, &esLhl)
+var sjYaX = s(&ijYaX, &mjYaX, nil, kT, &ejYaX)
+var srdVf = f("vpcId", &ibhaQ, nil, nil, ks, &erdVf)
+var si78T = f("subnetIds", &iOzZV, &mOzZV, nil, kL, &ei78T)
+var steqf = f("status", &iPVqw, &mPVqw, nil, ke, &eteqf)
+var sXsYF = f("vpcEndpointId", &iFV0Q, nil, nil, ks, &eXsYF)
+var sYEQT = s(&iYEQT, &mYEQT, nil, kT, &eYEQT)
+var shhJA = f("graphIdentifier", &iLmkG, nil, &t45, ks, &ehhJA)
+var smvKc = f("queryString", &pString, nil, &t47, ks, &emvKc)
+var skALt = f("language", &iZFdz, &mZFdz, nil, ke, &ekALt)
+var sMQ1d = f("parameters", &itBrX, &mtBrX, nil, kM, &eMQ1d)
+var s5hPi = f("planCache", &imfKA, &mmfKA, nil, ke, &e5hPi)
+var soz9N = f("explainMode", &ix5lt, &mx5lt, &t48, ke, &eoz9N)
+var sZ4X6 = f("queryTimeoutMilliseconds", &pInteger, nil, nil, ki, &eZ4X6)
+var swSWB = s(&iwSWB, &mwSWB, nil, kT, &ewSWB)
+var sz5xM = f("payload", &ignXo, nil, &t49, kb, &ez5xM)
+var srTvR = s(&irTvR, &mrTvR, nil, kT, &erTvR)
+var suuWE = f("taskIdentifier", &ifnDY, nil, &t44, ks, &euuWE)
+var seg2t = s(&ieg2t, &meg2t, nil, kT, &eeg2t)
+var sxCts = f("graphId", &i70DY, nil, nil, ks, &exCts)
+var sGCag = f("roleArn", &iRsV6, nil, nil, ks, &eGCag)
+var sZS8D = f("taskId", &ifnDY, nil, nil, ks, &eZS8D)
+var swfgt = f("status", &iXVfZ, &mXVfZ, nil, ke, &ewfgt)
+var sWEX6 = f("format", &iPBdW, &mPBdW, nil, ke, &eWEX6)
+var skxOm = f("destination", &pString, nil, nil, ks, &ekxOm)
+var s4pNl = f("kmsKeyIdentifier", &iNyb9, nil, nil, ks, &e4pNl)
+var svOeo = f("parquetType", &i8Ycz, &m8Ycz, nil, ke, &evOeo)
+var sQZ25 = f("statusReason", &pString, nil, nil, ks, &eQZ25)
+var sV1xD = f("exportTaskDetails", &iNfjd, &mNfjd, nil, kT, &eV1xD)
+var sOkJH = f("exportFilter", &i87nC, &m87nC, nil, kT, &eOkJH)
+var s3XQB = s(&i3XQB, &m3XQB, nil, kT, &e3XQB)
+var ss9Zu = f("graphIdentifier", &iLmkG, nil, &t44, ks, &es9Zu)
+var sqLyw = s(&iqLyw, &mqLyw, nil, kT, &eqLyw)
+var sgTUo = f("id", &i70DY, nil, nil, ks, &egTUo)
+var s5j5w = f("name", &iTxWo, nil, nil, ks, &e5j5w)
+var smt3j = f("arn", &pString, nil, nil, ks, &emt3j)
+var szd88 = f("status", &ih2oI, &mh2oI, nil, ke, &ezd88)
+var sQQRN = f("statusReason", &pString, nil, nil, ks, &eQQRN)
+var swAy8 = f("createTime", &pTimestamp, nil, nil, kt, &ewAy8)
+var s9YR6 = f("provisionedMemory", &idYqv, nil, nil, ki, &e9YR6)
+var skA15 = f("computeConfiguration", &iD2jZ, &mD2jZ, nil, kU, &ekA15)
+var s6E5c = f("endpoint", &pString, nil, nil, ks, &e6E5c)
+var syD6N = f("publicConnectivity", &pBoolean, nil, nil, kz, &eyD6N)
+var sjTZT = f("vectorSearchConfiguration", &irdzm, &mrdzm, nil, kT, &ejTZT)
+var sRIXT = f("replicaCount", &ibhPx, nil, nil, ki, &eRIXT)
+var s2BIg = f("kmsKeyIdentifier", &iNyb9, nil, nil, ks, &e2BIg)
+var svUXo = f("sourceSnapshotId", &iTo43, nil, nil, ks, &evUXo)
+var s0QsX = f("deletionProtection", &pBoolean, nil, nil, kz, &e0QsX)
+var slHvz = f("buildNumber", &pString, nil, nil, ks, &elHvz)
+var smFAG = s(&imFAG, &mmFAG, nil, kT, &emFAG)
+var sfPsv = f("snapshotIdentifier", &i6R41, nil, &t44, ks, &efPsv)
+var s1NL1 = s(&i1NL1, &m1NL1, nil, kT, &e1NL1)
+var sLbdi = f("id", &iTo43, nil, nil, ks, &eLbdi)
+var sZeCs = f("name", &ivd2I, nil, nil, ks, &eZeCs)
+var sYP7O = f("arn", &pString, nil, nil, ks, &eYP7O)
+var sjXWj = f("sourceGraphId", &i70DY, nil, nil, ks, &ejXWj)
+var suP0y = f("snapshotCreateTime", &pTimestamp, nil, nil, kt, &euP0y)
+var shUi9 = f("status", &iJr5H, &mJr5H, nil, ke, &ehUi9)
+var s4xM7 = f("kmsKeyIdentifier", &iNyb9, nil, nil, ks, &e4xM7)
+var sX8Gr = s(&iX8Gr, &mX8Gr, nil, kT, &eX8Gr)
+var sU8Pi = f("graphIdentifier", &iLmkG, nil, &t45, ks, &eU8Pi)
+var svGFS = f("mode", &ixDw8, &mxDw8, &t50, ke, &evGFS)
+var s0NXP = s(&i0NXP, &m0NXP, nil, kT, &e0NXP)
+var spqvL = f("version", &pString, nil, nil, ks, &epqvL)
+var srL1D = f("lastStatisticsComputationTime", &pTimestamp, nil, &t51, kt, &erL1D)
+var sgwaQ = f("graphSummary", &iEp3U, &mEp3U, nil, kT, &egwaQ)
+var saF1l = s(&iaF1l, &maF1l, nil, kT, &eaF1l)
+var soMkj = f("taskIdentifier", &iHgxQ, nil, &t44, ks, &eoMkj)
+var sLVuY = s(&iLVuY, &mLVuY, nil, kT, &eLVuY)
+var s4Bud = f("graphId", &i70DY, nil, nil, ks, &e4Bud)
+var sOJKX = f("taskId", &iHgxQ, nil, nil, ks, &eOJKX)
+var s57tV = f("source", &pString, nil, nil, ks, &e57tV)
+var svrUi = f("format", &iZ5w8, &mZ5w8, nil, ke, &evrUi)
+var swVHa = f("parquetType", &i8Ycz, &m8Ycz, nil, ke, &ewVHa)
+var st9Rg = f("roleArn", &iRsV6, nil, nil, ks, &et9Rg)
+var sseaZ = f("status", &iw7TE, &mw7TE, nil, ke, &eseaZ)
+var s1F6A = f("importOptions", &igXFT, &mgXFT, nil, kU, &e1F6A)
+var s5NBW = f("importTaskDetails", &iQ1Ks, &mQ1Ks, nil, kT, &e5NBW)
+var stZ2k = f("attemptNumber", &pInteger, nil, nil, ki, &etZ2k)
+var sUdhL = f("statusReason", &pString, nil, nil, ks, &eUdhL)
+var sPtfb = s(&iPtfb, &mPtfb, nil, kT, &ePtfb)
+var svvLv = f("graphIdentifier", &iLmkG, nil, &t44, ks, &evvLv)
+var sHPE5 = f("vpcId", &ibhaQ, nil, &t44, ks, &eHPE5)
+var sHdMt = s(&iHdMt, &mHdMt, nil, kT, &eHdMt)
+var s3iUo = f("vpcId", &ibhaQ, nil, nil, ks, &e3iUo)
+var sJWBq = f("subnetIds", &iOzZV, &mOzZV, nil, kL, &eJWBq)
+var sE2IN = f("status", &iPVqw, &mPVqw, nil, ke, &eE2IN)
+var syQEE = f("vpcEndpointId", &iFV0Q, nil, nil, ks, &eyQEE)
+var sWr5p = s(&iWr5p, &mWr5p, nil, kT, &eWr5p)
+var sXFjo = f("graphIdentifier", &iLmkG, nil, &t45, ks, &eXFjo)
+var si4c7 = f("queryId", &pString, nil, &t44, ks, &ei4c7)
+var sM7nW = s(&iM7nW, &mM7nW, nil, kT, &eM7nW)
+var sHxrb = f("id", &pString, nil, nil, ks, &eHxrb)
+var sjOaO = f("queryString", &pString, nil, nil, ks, &ejOaO)
+var svL88 = f("waited", &pInteger, nil, nil, ki, &evL88)
+var s7RFH = f("elapsed", &pInteger, nil, nil, ki, &e7RFH)
+var sNSla = f("state", &iLmGf, &mLmGf, nil, ke, &eNSla)
+var sPe2E = s(&iPe2E, &mPe2E, nil, kT, &ePe2E)
+var s6ggv = f("graphIdentifier", &iLmkG, nil, &t52, ks, &e6ggv)
+var sI7d6 = f("nextToken", &iMfLZ, nil, &t53, ks, &eI7d6)
+var s6yti = f("maxResults", &iXYwW, nil, &t54, ki, &e6yti)
+var szLUU = s(&izLUU, &mzLUU, nil, kT, &ezLUU)
+var s4S2e = f("tasks", &i37GQ, &m37GQ, nil, kL, &e4S2e)
+var sb5aq = f("nextToken", &iMfLZ, nil, nil, ks, &eb5aq)
+var sbFVu = s(&ibFVu, &mbFVu, nil, kT, &ebFVu)
+var sVld6 = f("nextToken", &iMfLZ, nil, &t53, ks, &eVld6)
+var sPzMf = f("maxResults", &iXYwW, nil, &t54, ki, &ePzMf)
+var sp7cu = s(&ip7cu, &mp7cu, nil, kT, &ep7cu)
+var sWVd6 = f("graphIdentifier", &iLmkG, nil, &t52, ks, &eWVd6)
+var sat7c = f("nextToken", &iMfLZ, nil, &t53, ks, &eat7c)
+var sDkX5 = f("maxResults", &iXYwW, nil, &t54, ki, &eDkX5)
+var sQz6I = s(&iQz6I, &mQz6I, nil, kT, &eQz6I)
+var s327S = f("graphSnapshots", &iXV3q, &mXV3q, nil, kL, &e327S)
+var sjwll = f("nextToken", &iMfLZ, nil, nil, ks, &ejwll)
+var slfop = s(&ilfop, &mlfop, nil, kT, &elfop)
+var s7jtt = f("graphs", &ionEp, &monEp, nil, kL, &e7jtt)
+var sRv4K = f("nextToken", &iMfLZ, nil, nil, ks, &eRv4K)
+var sg0Ml = s(&ig0Ml, &mg0Ml, nil, kT, &eg0Ml)
+var sxSrQ = f("graphIdentifier", &iLmkG, nil, &t52, ks, &exSrQ)
+var sZG0W = f("nextToken", &iMfLZ, nil, &t53, ks, &eZG0W)
+var sDe6Y = f("maxResults", &iXYwW, nil, &t54, ki, &eDe6Y)
+var sxHuC = s(&ixHuC, &mxHuC, nil, kT, &exHuC)
+var sU4y1 = f("tasks", &i6NPR, &m6NPR, nil, kL, &eU4y1)
+var sxU26 = f("nextToken", &iMfLZ, nil, nil, ks, &exU26)
+var sPDS6 = s(&iPDS6, &mPDS6, nil, kT, &ePDS6)
+var sq47j = f("graphIdentifier", &iLmkG, nil, &t44, ks, &eq47j)
+var sSxRC = f("nextToken", &iMfLZ, nil, &t53, ks, &eSxRC)
+var szgvV = f("maxResults", &iXYwW, nil, &t54, ki, &ezgvV)
+var s59Ez = s(&i59Ez, &m59Ez, nil, kT, &e59Ez)
+var sNnJM = f("privateGraphEndpoints", &ic9mF, &mc9mF, nil, kL, &eNnJM)
+var sTGfW = f("nextToken", &iMfLZ, nil, nil, ks, &eTGfW)
+var svfrn = s(&ivfrn, &mvfrn, nil, kT, &evfrn)
+var sFacv = f("graphIdentifier", &iLmkG, nil, &t45, ks, &eFacv)
+var sk0OS = f("maxResults", &pInteger, nil, &t54, ki, &ek0OS)
+var soCc3 = f("state", &iVigi, &mVigi, &t55, ke, &eoCc3)
+var sVWNE = s(&iVWNE, &mVWNE, nil, kT, &eVWNE)
+var sFwYZ = f("queries", &iZovE, &mZovE, nil, kL, &eFwYZ)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var sbcjk = f("resourceArn", &ic9eP, nil, &t44, ks, &ebcjk)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var s1hHY = f("tags", &i3suJ, &m3suJ, nil, kM, &e1hHY)
+var s22wN = s(&i22wN, &m22wN, nil, kT, &e22wN)
+var sR9PH = f("graphIdentifier", &iLmkG, nil, &t44, ks, &eR9PH)
+var sVBJj = f("skipSnapshot", &pBoolean, nil, nil, kz, &eVBJj)
+var srHvO = s(&irHvO, &mrHvO, nil, kT, &erHvO)
+var s4osU = f("id", &i70DY, nil, nil, ks, &e4osU)
+var srBsu = f("name", &iTxWo, nil, nil, ks, &erBsu)
+var sconv = f("arn", &pString, nil, nil, ks, &econv)
+var sPIgC = f("status", &ih2oI, &mh2oI, nil, ke, &ePIgC)
+var sVwaJ = f("statusReason", &pString, nil, nil, ks, &eVwaJ)
+var sZM9h = f("createTime", &pTimestamp, nil, nil, kt, &eZM9h)
+var scVYk = f("provisionedMemory", &idYqv, nil, nil, ki, &ecVYk)
+var sEByq = f("computeConfiguration", &iD2jZ, &mD2jZ, nil, kU, &eEByq)
+var sVPng = f("endpoint", &pString, nil, nil, ks, &eVPng)
+var sARfH = f("publicConnectivity", &pBoolean, nil, nil, kz, &eARfH)
+var sycW7 = f("vectorSearchConfiguration", &irdzm, &mrdzm, nil, kT, &eycW7)
+var szUDk = f("replicaCount", &ibhPx, nil, nil, ki, &ezUDk)
+var srN0B = f("kmsKeyIdentifier", &iNyb9, nil, nil, ks, &erN0B)
+var sbE3Y = f("sourceSnapshotId", &iTo43, nil, nil, ks, &ebE3Y)
+var sgURB = f("deletionProtection", &pBoolean, nil, nil, kz, &egURB)
+var sirRU = f("buildNumber", &pString, nil, nil, ks, &eirRU)
+var sh3Xy = s(&ih3Xy, &mh3Xy, nil, kT, &eh3Xy)
+var spf1R = f("snapshotIdentifier", &i6R41, nil, &t44, ks, &epf1R)
+var slqMa = f("graphName", &iTxWo, nil, nil, ks, &elqMa)
+var sU1Iy = f("provisionedMemory", &idYqv, nil, nil, ki, &eU1Iy)
+var sNHVL = f("computeConfiguration", &iD2jZ, &mD2jZ, nil, kU, &eNHVL)
+var suZmP = f("deletionProtection", &pBoolean, nil, nil, kz, &euZmP)
+var s4F1e = f("tags", &i3suJ, &m3suJ, nil, kM, &e4F1e)
+var sMYuY = f("replicaCount", &ibhPx, nil, nil, ki, &eMYuY)
+var spiSi = f("publicConnectivity", &pBoolean, nil, nil, kz, &epiSi)
+var sy6gE = s(&iy6gE, &my6gE, nil, kT, &ey6gE)
+var sPu0E = f("id", &i70DY, nil, nil, ks, &ePu0E)
+var sJfRw = f("name", &iTxWo, nil, nil, ks, &eJfRw)
+var suuMM = f("arn", &pString, nil, nil, ks, &euuMM)
+var sVngH = f("status", &ih2oI, &mh2oI, nil, ke, &eVngH)
+var sVeqh = f("statusReason", &pString, nil, nil, ks, &eVeqh)
+var sXgdx = f("createTime", &pTimestamp, nil, nil, kt, &eXgdx)
+var s04iW = f("provisionedMemory", &idYqv, nil, nil, ki, &e04iW)
+var sEc8S = f("computeConfiguration", &iD2jZ, &mD2jZ, nil, kU, &eEc8S)
+var syHAo = f("endpoint", &pString, nil, nil, ks, &eyHAo)
+var spYPW = f("publicConnectivity", &pBoolean, nil, nil, kz, &epYPW)
+var s2DsP = f("vectorSearchConfiguration", &irdzm, &mrdzm, nil, kT, &e2DsP)
+var sT7ee = f("replicaCount", &ibhPx, nil, nil, ki, &eT7ee)
+var s2Z4y = f("kmsKeyIdentifier", &iNyb9, nil, nil, ks, &e2Z4y)
+var sV8bT = f("sourceSnapshotId", &iTo43, nil, nil, ks, &eV8bT)
+var sBwaX = f("deletionProtection", &pBoolean, nil, nil, kz, &eBwaX)
+var sxuJi = f("buildNumber", &pString, nil, nil, ks, &exuJi)
+var sSxPb = s(&iSxPb, &mSxPb, nil, kT, &eSxPb)
+var st0aw = f("graphIdentifier", &iLmkG, nil, nil, ks, &et0aw)
+var sEJkj = f("roleArn", &iRsV6, nil, nil, ks, &eEJkj)
+var swP4P = f("format", &iPBdW, &mPBdW, nil, ke, &ewP4P)
+var sBJq9 = f("destination", &pString, nil, nil, ks, &eBJq9)
+var sf6al = f("kmsKeyIdentifier", &iNyb9, nil, nil, ks, &ef6al)
+var sdrUk = f("parquetType", &i8Ycz, &m8Ycz, nil, ke, &edrUk)
+var sQhBW = f("exportFilter", &i87nC, &m87nC, nil, kT, &eQhBW)
+var ssFmT = f("tags", &i3suJ, &m3suJ, nil, kM, &esFmT)
+var sDAz8 = s(&iDAz8, &mDAz8, nil, kT, &eDAz8)
+var syVvv = f("graphId", &i70DY, nil, nil, ks, &eyVvv)
+var sZ2oe = f("roleArn", &iRsV6, nil, nil, ks, &eZ2oe)
+var sUynP = f("taskId", &ifnDY, nil, nil, ks, &eUynP)
+var sWdE5 = f("status", &iXVfZ, &mXVfZ, nil, ke, &eWdE5)
+var sF8W0 = f("format", &iPBdW, &mPBdW, nil, ke, &eF8W0)
+var sSrhI = f("destination", &pString, nil, nil, ks, &eSrhI)
+var sB42o = f("kmsKeyIdentifier", &iNyb9, nil, nil, ks, &eB42o)
+var s3tLt = f("parquetType", &i8Ycz, &m8Ycz, nil, ke, &e3tLt)
+var s7phH = f("statusReason", &pString, nil, nil, ks, &e7phH)
+var scvGn = f("exportFilter", &i87nC, &m87nC, nil, kT, &ecvGn)
+var sroOR = s(&iroOR, &mroOR, nil, kT, &eroOR)
+var sUOIX = f("graphIdentifier", &iLmkG, nil, &t44, ks, &eUOIX)
+var syyIf = s(&iyyIf, &myyIf, nil, kT, &eyyIf)
+var s94P8 = f("id", &i70DY, nil, nil, ks, &e94P8)
+var s4a58 = f("name", &iTxWo, nil, nil, ks, &e4a58)
+var svzJ4 = f("arn", &pString, nil, nil, ks, &evzJ4)
+var sQAwV = f("status", &ih2oI, &mh2oI, nil, ke, &eQAwV)
+var sJ8Ov = f("statusReason", &pString, nil, nil, ks, &eJ8Ov)
+var s7LQf = f("createTime", &pTimestamp, nil, nil, kt, &e7LQf)
+var sgGVD = f("provisionedMemory", &idYqv, nil, nil, ki, &egGVD)
+var sLIb8 = f("computeConfiguration", &iD2jZ, &mD2jZ, nil, kU, &eLIb8)
+var sFa5x = f("endpoint", &pString, nil, nil, ks, &eFa5x)
+var sAE3H = f("publicConnectivity", &pBoolean, nil, nil, kz, &eAE3H)
+var s3zAK = f("vectorSearchConfiguration", &irdzm, &mrdzm, nil, kT, &e3zAK)
+var syG6i = f("replicaCount", &ibhPx, nil, nil, ki, &eyG6i)
+var spw4I = f("kmsKeyIdentifier", &iNyb9, nil, nil, ks, &epw4I)
+var sxIeR = f("sourceSnapshotId", &iTo43, nil, nil, ks, &exIeR)
+var smhQG = f("deletionProtection", &pBoolean, nil, nil, kz, &emhQG)
+var s73jw = f("buildNumber", &pString, nil, nil, ks, &e73jw)
+var s9gMj = s(&i9gMj, &m9gMj, nil, kT, &e9gMj)
+var s4Zok = f("importOptions", &igXFT, &mgXFT, nil, kU, &e4Zok)
+var sJWcG = f("failOnError", &pBoolean, nil, nil, kz, &eJWcG)
+var s4nRL = f("source", &pString, nil, nil, ks, &e4nRL)
+var sbHmw = f("format", &iZ5w8, &mZ5w8, nil, ke, &ebHmw)
+var ssvzI = f("parquetType", &i8Ycz, &m8Ycz, nil, ke, &esvzI)
+var s5H4c = f("blankNodeHandling", &iTqMr, &mTqMr, nil, ke, &e5H4c)
+var szHxR = f("graphIdentifier", &iLmkG, nil, &t44, ks, &ezHxR)
+var sUADG = f("roleArn", &iRsV6, nil, nil, ks, &eUADG)
+var selUN = s(&ielUN, &melUN, nil, kT, &eelUN)
+var siHyr = f("graphId", &i70DY, nil, nil, ks, &eiHyr)
+var sRCVN = f("taskId", &iHgxQ, nil, nil, ks, &eRCVN)
+var sWnL4 = f("source", &pString, nil, nil, ks, &eWnL4)
+var sFlhT = f("format", &iZ5w8, &mZ5w8, nil, ke, &eFlhT)
+var sC84z = f("parquetType", &i8Ycz, &m8Ycz, nil, ke, &eC84z)
+var szN4v = f("roleArn", &iRsV6, nil, nil, ks, &ezN4v)
+var sxDIV = f("status", &iw7TE, &mw7TE, nil, ke, &exDIV)
+var sltZs = f("importOptions", &igXFT, &mgXFT, nil, kU, &eltZs)
+var ssJUM = s(&isJUM, &msJUM, nil, kT, &esJUM)
+var swA3B = f("graphIdentifier", &iLmkG, nil, &t44, ks, &ewA3B)
+var sDIQ6 = s(&iDIQ6, &mDIQ6, nil, kT, &eDIQ6)
+var sEAT7 = f("id", &i70DY, nil, nil, ks, &eEAT7)
+var stXba = f("name", &iTxWo, nil, nil, ks, &etXba)
+var swJ36 = f("arn", &pString, nil, nil, ks, &ewJ36)
+var s5rcK = f("status", &ih2oI, &mh2oI, nil, ke, &e5rcK)
+var sBgod = f("statusReason", &pString, nil, nil, ks, &eBgod)
+var sYpex = f("createTime", &pTimestamp, nil, nil, kt, &eYpex)
+var s1TQY = f("provisionedMemory", &idYqv, nil, nil, ki, &e1TQY)
+var sqMQl = f("computeConfiguration", &iD2jZ, &mD2jZ, nil, kU, &eqMQl)
+var sh2hQ = f("endpoint", &pString, nil, nil, ks, &eh2hQ)
+var sq3Xz = f("publicConnectivity", &pBoolean, nil, nil, kz, &eq3Xz)
+var sWJUi = f("vectorSearchConfiguration", &irdzm, &mrdzm, nil, kT, &eWJUi)
+var skviQ = f("replicaCount", &ibhPx, nil, nil, ki, &ekviQ)
+var sSLpp = f("kmsKeyIdentifier", &iNyb9, nil, nil, ks, &eSLpp)
+var sruuv = f("sourceSnapshotId", &iTo43, nil, nil, ks, &eruuv)
+var sTM39 = f("deletionProtection", &pBoolean, nil, nil, kz, &eTM39)
+var s3fVA = f("buildNumber", &pString, nil, nil, ks, &e3fVA)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var ssAPj = f("resourceArn", &ic9eP, nil, &t44, ks, &esAPj)
+var sYvO8 = f("tags", &i3suJ, &m3suJ, nil, kM, &eYvO8)
+var sSplO = s(&iSplO, nil, nil, kT, &eSplO)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var sra5Z = f("resourceArn", &ic9eP, nil, &t44, ks, &era5Z)
+var stH3x = f("tagKeys", &iB7IJ, &mB7IJ, &t56, kL, &etH3x)
+var sXYR6 = s(&iXYR6, nil, nil, kT, &eXYR6)
+var stZcZ = s(&itZcZ, &mtZcZ, nil, kT, &etZcZ)
+var sgyGn = f("graphIdentifier", &iLmkG, nil, &t44, ks, &egyGn)
+var s7ebj = f("publicConnectivity", &pBoolean, nil, nil, kz, &e7ebj)
+var s0968 = f("provisionedMemory", &idYqv, nil, nil, ki, &e0968)
+var sypfu = f("computeConfiguration", &iD2jZ, &mD2jZ, nil, kU, &eypfu)
+var saOiV = f("deletionProtection", &pBoolean, nil, nil, kz, &eaOiV)
+var sCBzL = s(&iCBzL, &mCBzL, nil, kT, &eCBzL)
+var sCkkA = f("id", &i70DY, nil, nil, ks, &eCkkA)
+var sRs0O = f("name", &iTxWo, nil, nil, ks, &eRs0O)
+var sWtwM = f("arn", &pString, nil, nil, ks, &eWtwM)
+var sHCmi = f("status", &ih2oI, &mh2oI, nil, ke, &eHCmi)
+var suVeX = f("statusReason", &pString, nil, nil, ks, &euVeX)
+var sXnan = f("createTime", &pTimestamp, nil, nil, kt, &eXnan)
+var s2DZR = f("provisionedMemory", &idYqv, nil, nil, ki, &e2DZR)
+var slPKe = f("computeConfiguration", &iD2jZ, &mD2jZ, nil, kU, &elPKe)
+var sxEgG = f("endpoint", &pString, nil, nil, ks, &exEgG)
+var sNsgv = f("publicConnectivity", &pBoolean, nil, nil, kz, &eNsgv)
+var sXOmX = f("vectorSearchConfiguration", &irdzm, &mrdzm, nil, kT, &eXOmX)
+var sOgM0 = f("replicaCount", &ibhPx, nil, nil, ki, &eOgM0)
+var sZQP1 = f("kmsKeyIdentifier", &iNyb9, nil, nil, ks, &eZQP1)
+var swYt2 = f("sourceSnapshotId", &iTo43, nil, nil, ks, &ewYt2)
+var s7wlt = f("deletionProtection", &pBoolean, nil, nil, kz, &e7wlt)
+var sUNLC = f("buildNumber", &pString, nil, nil, ks, &eUNLC)
+
+var CancelExportTask = &spY78
+
+var CancelImportTask = &sgOGj
+
+var CancelQuery = &sJX7y
+
+var CreateGraph = &sHobP
+
+var CreateGraphSnapshot = &sJuqT
+
+var CreateGraphUsingImportTask = &sT6mh
+
+var CreatePrivateGraphEndpoint = &sW3JI
+
+var DeleteGraph = &si9zV
+
+var DeleteGraphSnapshot = &sjiIk
+
+var DeletePrivateGraphEndpoint = &skpgM
+
+var ExecuteQuery = &sdJzn
+
+var GetExportTask = &sTAqP
+
+var GetGraph = &srRN6
+
+var GetGraphSnapshot = &s42Ot
+
+var GetGraphSummary = &spY7h
+
+var GetImportTask = &snjFe
+
+var GetPrivateGraphEndpoint = &sVzWf
+
+var GetQuery = &sQTZc
+
+var ListExportTasks = &sgJd7
+
+var ListGraphs = &spM8k
+
+var ListGraphSnapshots = &sjGSK
+
+var ListImportTasks = &sx1gt
+
+var ListPrivateGraphEndpoints = &sPQlE
+
+var ListQueries = &sEzRU
+
+var ListTagsForResource = &sM9Sf
+
+var ResetGraph = &s8NEO
+
+var RestoreGraphFromSnapshot = &smFo3
+
+var StartExportTask = &sg3Af
+
+var StartGraph = &sMGIt
+
+var StartImportTask = &sNalW
+
+var StopGraph = &s1WBG
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateGraph = &sFS3E
+
+var _AmazonNeptuneGraph = &sgSz6
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var _Arn = &sc9eP
+
+var BlankNodeHandling = &sTqMr
+var BlankNodeHandling_CONVERT_TO_IRI = &sGHFT
+
+var ComputeConfiguration = &sD2jZ
+var ComputeConfiguration_provisionedGraph = &se7Cm
+var ComputeConfiguration_graphSession = &sgBLB
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_reason = &sjEja
+
+var ConflictExceptionReason = &se7bz
+var ConflictExceptionReason_CONCURRENT_MODIFICATION = &sJV2X
+
+var _DocumentValuedMap = &stBrX
+var _DocumentValuedMap_key = &sNu8T
+var _DocumentValuedMap_value = &slLcT
+
+var _EdgeLabels = &s7QXg
+var _EdgeLabels_member = &sUPk5
+
+var _EdgeProperties = &som8u
+var _EdgeProperties_member = &s9ymG
+
+var EdgeStructure = &sSjOB
+var EdgeStructure_count = &sIYpa
+var EdgeStructure_edgeProperties = &sJP4I
+
+var _EdgeStructures = &sci68
+var _EdgeStructures_member = &swmHI
+
+var ExplainMode = &sx5lt
+var ExplainMode_STATIC = &sHEh8
+var ExplainMode_DETAILS = &s8B3O
+
+var ExportFilter = &s87nC
+var ExportFilter_vertexFilter = &sfsy7
+var ExportFilter_edgeFilter = &sLa5Q
+
+var ExportFilterElement = &sQclA
+var ExportFilterElement_properties = &snC5O
+
+var _ExportFilterLabel = &sbqkW
+
+var _ExportFilterOutputDataType = &sD7MH
+
+var _ExportFilterOutputPropertyName = &sHvhc
+
+var _ExportFilterPerLabelMap = &sUKdw
+var _ExportFilterPerLabelMap_key = &sePaz
+var _ExportFilterPerLabelMap_value = &sBjB3
+
+var ExportFilterPropertyAttributes = &saAax
+var ExportFilterPropertyAttributes_outputType = &sTjte
+var ExportFilterPropertyAttributes_sourcePropertyName = &sCToK
+var ExportFilterPropertyAttributes_multiValueHandling = &sGwjm
+
+var _ExportFilterPropertyMap = &sTdGm
+var _ExportFilterPropertyMap_key = &snJ7B
+var _ExportFilterPropertyMap_value = &sjuUe
+
+var _ExportFilterSourcePropertyName = &s7s82
+
+var ExportFormat = &sPBdW
+var ExportFormat_PARQUET = &skTCq
+var ExportFormat_CSV = &swk1c
+
+var ExportTaskDetails = &sNfjd
+var ExportTaskDetails_startTime = &souBr
+var ExportTaskDetails_timeElapsedSeconds = &sr7Fm
+var ExportTaskDetails_progressPercentage = &sa2t6
+var ExportTaskDetails_numVerticesWritten = &sSz9K
+var ExportTaskDetails_numEdgesWritten = &sTqTy
+
+var _ExportTaskId = &sfnDY
+
+var ExportTaskStatus = &sXVfZ
+var ExportTaskStatus_INITIALIZING = &sk6B4
+var ExportTaskStatus_EXPORTING = &sm4U9
+var ExportTaskStatus_SUCCEEDED = &s0uK2
+var ExportTaskStatus_FAILED = &syW6J
+var ExportTaskStatus_CANCELLING = &sm1Oj
+var ExportTaskStatus_CANCELLED = &soiJB
+var ExportTaskStatus_DELETED = &sXpbC
+
+var ExportTaskSummary = &scSDU
+var ExportTaskSummary_graphId = &s0Hyx
+var ExportTaskSummary_roleArn = &sEMtq
+var ExportTaskSummary_taskId = &seYuZ
+var ExportTaskSummary_status = &sRPIv
+var ExportTaskSummary_format = &sA5hR
+var ExportTaskSummary_destination = &so6d5
+var ExportTaskSummary_kmsKeyIdentifier = &sJ9PX
+var ExportTaskSummary_parquetType = &s0IFt
+var ExportTaskSummary_statusReason = &skH8n
+
+var _ExportTaskSummaryList = &s37GQ
+var _ExportTaskSummaryList_member = &sx1Wb
+
+var Format = &sZ5w8
+var Format_CSV = &sljLp
+var Format_OPEN_CYPHER = &sDxyz
+var Format_PARQUET = &sd9TI
+var Format_NTRIPLES = &saL3k
+
+var GraphDataSummary = &sEp3U
+var GraphDataSummary_numNodes = &sU1lB
+var GraphDataSummary_numEdges = &sVDg4
+var GraphDataSummary_numNodeLabels = &sztbk
+var GraphDataSummary_numEdgeLabels = &sIS9w
+var GraphDataSummary_nodeLabels = &sh6Ji
+var GraphDataSummary_edgeLabels = &sgZ3n
+var GraphDataSummary_numNodeProperties = &s18MG
+var GraphDataSummary_numEdgeProperties = &s2twc
+var GraphDataSummary_nodeProperties = &sEwn4
+var GraphDataSummary_edgeProperties = &sFeOz
+var GraphDataSummary_totalNodePropertyValues = &siEjm
+var GraphDataSummary_totalEdgePropertyValues = &s9sFy
+var GraphDataSummary_nodeStructures = &sGnFV
+var GraphDataSummary_edgeStructures = &spSs0
+
+var _GraphId = &s70DY
+
+var _GraphIdentifier = &sLmkG
+
+var _GraphName = &sTxWo
+
+var GraphSessionConfiguration = &sE7ea
+var GraphSessionConfiguration_minMemory = &sAqG9
+
+var _GraphSessionMemory = &spAQ6
+
+var GraphSnapshotSummary = &sU2jj
+var GraphSnapshotSummary_id = &sRNgy
+var GraphSnapshotSummary_name = &sc1Lz
+var GraphSnapshotSummary_arn = &sb5kN
+var GraphSnapshotSummary_sourceGraphId = &sqpMw
+var GraphSnapshotSummary_snapshotCreateTime = &s72lg
+var GraphSnapshotSummary_status = &sg011
+var GraphSnapshotSummary_kmsKeyIdentifier = &sJGxw
+
+var _GraphSnapshotSummaryList = &sXV3q
+var _GraphSnapshotSummaryList_member = &s3dkA
+
+var GraphStatus = &sh2oI
+var GraphStatus_CREATING = &sj0aH
+var GraphStatus_AVAILABLE = &sNaKv
+var GraphStatus_DELETING = &sYBqF
+var GraphStatus_RESETTING = &s7LEj
+var GraphStatus_UPDATING = &s9pEx
+var GraphStatus_SNAPSHOTTING = &sqtWO
+var GraphStatus_FAILED = &seZRT
+var GraphStatus_IMPORTING = &sBGPZ
+var GraphStatus_STARTING = &snvzO
+var GraphStatus_STOPPING = &soFxO
+var GraphStatus_STOPPED = &soCjg
+
+var GraphSummary = &sou9v
+var GraphSummary_id = &sRpDR
+var GraphSummary_name = &sMUQn
+var GraphSummary_arn = &sP8Gy
+var GraphSummary_status = &sDa79
+var GraphSummary_provisionedMemory = &sfstj
+var GraphSummary_publicConnectivity = &sl6LU
+var GraphSummary_endpoint = &stFnw
+var GraphSummary_replicaCount = &sGhO5
+var GraphSummary_kmsKeyIdentifier = &sSAqx
+var GraphSummary_deletionProtection = &stTBo
+var GraphSummary_computeConfiguration = &s8d3j
+
+var _GraphSummaryList = &sonEp
+var _GraphSummaryList_member = &s3zSJ
+
+var GraphSummaryMode = &sxDw8
+var GraphSummaryMode_BASIC = &sOqAo
+var GraphSummaryMode_DETAILED = &sbB0B
+
+var ImportOptions = &sgXFT
+var ImportOptions_neptune = &sk3xp
+
+var ImportTaskDetails = &sQ1Ks
+var ImportTaskDetails_status = &sO8c4
+var ImportTaskDetails_startTime = &sHnyT
+var ImportTaskDetails_timeElapsedSeconds = &sHRxW
+var ImportTaskDetails_progressPercentage = &sAB2X
+var ImportTaskDetails_errorCount = &sP6PK
+var ImportTaskDetails_errorDetails = &s4ala
+var ImportTaskDetails_statementCount = &skOP3
+var ImportTaskDetails_dictionaryEntryCount = &sfh9N
+
+var ImportTaskStatus = &sw7TE
+var ImportTaskStatus_INITIALIZING = &sNNWu
+var ImportTaskStatus_EXPORTING = &sQxQB
+var ImportTaskStatus_ANALYZING_DATA = &sn9Nf
+var ImportTaskStatus_IMPORTING = &s8SuK
+var ImportTaskStatus_REPROVISIONING = &sBPP8
+var ImportTaskStatus_ROLLING_BACK = &sc2OX
+var ImportTaskStatus_SUCCEEDED = &ssOFB
+var ImportTaskStatus_FAILED = &sPy1n
+var ImportTaskStatus_CANCELLING = &suwW6
+var ImportTaskStatus_CANCELLED = &sXm0f
+var ImportTaskStatus_DELETED = &seOEj
+
+var ImportTaskSummary = &s2cIr
+var ImportTaskSummary_graphId = &sBnF2
+var ImportTaskSummary_taskId = &sxGAk
+var ImportTaskSummary_source = &sI7wq
+var ImportTaskSummary_format = &sFihv
+var ImportTaskSummary_parquetType = &sO8XA
+var ImportTaskSummary_roleArn = &sWwTW
+var ImportTaskSummary_status = &sD9Cz
+
+var _ImportTaskSummaryList = &s6NPR
+var _ImportTaskSummaryList_member = &sYTHQ
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var _KmsKeyArn = &sNyb9
+
+var _LongValuedMap = &s6zWR
+var _LongValuedMap_key = &svsza
+var _LongValuedMap_value = &sNZe4
+
+var _LongValuedMapList = &swdLn
+var _LongValuedMapList_member = &sE9lS
+
+var _MaxResults = &sXYwW
+
+var MultiValueHandlingType = &s0tdN
+var MultiValueHandlingType_TO_LIST = &s2kXd
+var MultiValueHandlingType_PICK_FIRST = &sEYz9
+
+var NeptuneImportOptions = &s61FT
+var NeptuneImportOptions_s3ExportPath = &sSUoL
+var NeptuneImportOptions_s3ExportKmsKeyId = &sy04e
+var NeptuneImportOptions_preserveDefaultVertexLabels = &szba4
+var NeptuneImportOptions_preserveEdgeIds = &sjZU8
+
+var _NodeLabels = &siFjL
+var _NodeLabels_member = &sdHW9
+
+var _NodeProperties = &sEmdO
+var _NodeProperties_member = &sVVT2
+
+var NodeStructure = &s5YML
+var NodeStructure_count = &sR7dB
+var NodeStructure_nodeProperties = &s2LTL
+var NodeStructure_distinctOutgoingEdgeLabels = &sJOih
+
+var _NodeStructures = &sksLp
+var _NodeStructures_member = &sKMH3
+
+var _OutgoingEdgeLabels = &sokhg
+var _OutgoingEdgeLabels_member = &smLkD
+
+var _PaginationToken = &sMfLZ
+
+var ParquetType = &s8Ycz
+var ParquetType_COLUMNAR = &sSKQp
+
+var PlanCacheType = &smfKA
+var PlanCacheType_ENABLED = &sCI6t
+var PlanCacheType_DISABLED = &s85eb
+var PlanCacheType_AUTO = &s3CRZ
+
+var PrivateGraphEndpointStatus = &sPVqw
+var PrivateGraphEndpointStatus_CREATING = &shrYD
+var PrivateGraphEndpointStatus_AVAILABLE = &sEQ2r
+var PrivateGraphEndpointStatus_DELETING = &sZMPQ
+var PrivateGraphEndpointStatus_FAILED = &sMJSX
+
+var PrivateGraphEndpointSummary = &sJ6Mc
+var PrivateGraphEndpointSummary_vpcId = &saQBr
+var PrivateGraphEndpointSummary_subnetIds = &sFa8C
+var PrivateGraphEndpointSummary_status = &sYoVn
+var PrivateGraphEndpointSummary_vpcEndpointId = &sIjSx
+
+var _PrivateGraphEndpointSummaryList = &sc9mF
+var _PrivateGraphEndpointSummaryList_member = &sc4SE
+
+var ProvisionedGraphConfiguration = &sgmQI
+var ProvisionedGraphConfiguration_memory = &sBD3q
+
+var _ProvisionedMemory = &sdYqv
+
+var QueryLanguage = &sZFdz
+var QueryLanguage_OPEN_CYPHER = &sTSWB
+
+var _QueryResponseBlob = &sgnXo
+
+var QueryState = &sLmGf
+var QueryState_RUNNING = &sBN3q
+var QueryState_WAITING = &sgmyp
+var QueryState_CANCELLING = &smbb7
+
+var QueryStateInput = &sVigi
+var QueryStateInput_ALL = &sQkpu
+var QueryStateInput_RUNNING = &sOOQ6
+var QueryStateInput_WAITING = &sk8VE
+var QueryStateInput_CANCELLING = &s76Je
+
+var QuerySummary = &sQZiT
+var QuerySummary_id = &sPXQN
+var QuerySummary_queryString = &sWZEU
+var QuerySummary_waited = &s03IL
+var QuerySummary_elapsed = &sj1TO
+var QuerySummary_state = &sBAe9
+
+var _QuerySummaryList = &sZovE
+var _QuerySummaryList_member = &sOGMB
+
+var _ReplicaCount = &sbhPx
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var _RoleArn = &sRsV6
+
+var _SecurityGroupId = &sGTa8
+
+var _SecurityGroupIds = &sP7pJ
+var _SecurityGroupIds_member = &s0WCH
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_resourceType = &ss6ug
+var ServiceQuotaExceededException_serviceCode = &scihz
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+
+var _SnapshotId = &sTo43
+
+var _SnapshotIdentifier = &s6R41
+
+var _SnapshotName = &svd2I
+
+var SnapshotStatus = &sJr5H
+var SnapshotStatus_CREATING = &s9iCW
+var SnapshotStatus_AVAILABLE = &snG3t
+var SnapshotStatus_DELETING = &s2qV6
+var SnapshotStatus_FAILED = &sg0jc
+
+var _SubnetId = &speDF
+
+var _SubnetIds = &sOzZV
+var _SubnetIds_member = &svkqu
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var _TaskId = &sHgxQ
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var UnprocessableException = &sIoi3
+var UnprocessableException_message = &sCFYI
+var UnprocessableException_reason = &s2YvZ
+
+var UnprocessableExceptionReason = &sPgep
+var UnprocessableExceptionReason_QUERY_TIMEOUT = &sD4Yg
+var UnprocessableExceptionReason_INTERNAL_LIMIT_EXCEEDED = &sC33Q
+var UnprocessableExceptionReason_MEMORY_LIMIT_EXCEEDED = &swHZr
+var UnprocessableExceptionReason_STORAGE_LIMIT_EXCEEDED = &sRaKU
+var UnprocessableExceptionReason_PARTITION_FULL = &sItKn
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_CONSTRAINT_VIOLATION = &sUAtd
+var ValidationExceptionReason_ILLEGAL_ARGUMENT = &samIi
+var ValidationExceptionReason_MALFORMED_QUERY = &sFV39
+var ValidationExceptionReason_QUERY_CANCELLED = &sUh7c
+var ValidationExceptionReason_QUERY_TOO_LARGE = &sfu7j
+var ValidationExceptionReason_UNSUPPORTED_OPERATION = &speSz
+var ValidationExceptionReason_BAD_REQUEST = &ssXsu
+
+var VectorSearchConfiguration = &srdzm
+var VectorSearchConfiguration_dimension = &sOzgp
+
+var _VectorSearchDimension = &sIhGy
+
+var _VpcEndpointId = &sFV0Q
+
+var _VpcId = &sbhaQ
+
+var CancelExportTaskInput = &s46Qj
+var CancelExportTaskInput_taskIdentifier = &sp8ex
+
+var CancelExportTaskOutput = &s2LY6
+var CancelExportTaskOutput_graphId = &s29zE
+var CancelExportTaskOutput_roleArn = &sXNFZ
+var CancelExportTaskOutput_taskId = &sbfIw
+var CancelExportTaskOutput_status = &sPyws
+var CancelExportTaskOutput_format = &sGBZS
+var CancelExportTaskOutput_destination = &sn1Wl
+var CancelExportTaskOutput_kmsKeyIdentifier = &sgbcr
+var CancelExportTaskOutput_parquetType = &sNAjt
+var CancelExportTaskOutput_statusReason = &sDKbV
+
+var CancelImportTaskInput = &sXp1L
+var CancelImportTaskInput_taskIdentifier = &s3mLW
+
+var CancelImportTaskOutput = &sMWYw
+var CancelImportTaskOutput_graphId = &sqebe
+var CancelImportTaskOutput_taskId = &sWzc6
+var CancelImportTaskOutput_source = &sbXEw
+var CancelImportTaskOutput_format = &s8vdF
+var CancelImportTaskOutput_parquetType = &sFUen
+var CancelImportTaskOutput_roleArn = &sjEDF
+var CancelImportTaskOutput_status = &sZ89y
+
+var CancelQueryInput = &sY5kX
+var CancelQueryInput_graphIdentifier = &sDLf2
+var CancelQueryInput_queryId = &sRc6X
+
+var CreateGraphInput = &seUuT
+var CreateGraphInput_graphName = &s1SUZ
+var CreateGraphInput_tags = &sUYbG
+var CreateGraphInput_publicConnectivity = &sCB3f
+var CreateGraphInput_kmsKeyIdentifier = &sXJ7z
+var CreateGraphInput_vectorSearchConfiguration = &sU2CG
+var CreateGraphInput_replicaCount = &sabsj
+var CreateGraphInput_deletionProtection = &sPZ7Q
+var CreateGraphInput_provisionedMemory = &sKnQn
+var CreateGraphInput_computeConfiguration = &sjYNB
+
+var CreateGraphOutput = &snn2G
+var CreateGraphOutput_id = &saRmh
+var CreateGraphOutput_name = &s0ymZ
+var CreateGraphOutput_arn = &sIhIP
+var CreateGraphOutput_status = &sVaZ3
+var CreateGraphOutput_statusReason = &sTLPG
+var CreateGraphOutput_createTime = &sqSU4
+var CreateGraphOutput_provisionedMemory = &s9Dg0
+var CreateGraphOutput_computeConfiguration = &sr810
+var CreateGraphOutput_endpoint = &s87KG
+var CreateGraphOutput_publicConnectivity = &sjJwJ
+var CreateGraphOutput_vectorSearchConfiguration = &s3eTu
+var CreateGraphOutput_replicaCount = &sLlBu
+var CreateGraphOutput_kmsKeyIdentifier = &stCo1
+var CreateGraphOutput_sourceSnapshotId = &sPp5M
+var CreateGraphOutput_deletionProtection = &s0KlK
+var CreateGraphOutput_buildNumber = &sTPyc
+
+var CreateGraphSnapshotInput = &sKkGm
+var CreateGraphSnapshotInput_graphIdentifier = &sENVo
+var CreateGraphSnapshotInput_snapshotName = &strDY
+var CreateGraphSnapshotInput_tags = &s1Nmr
+
+var CreateGraphSnapshotOutput = &sfmC8
+var CreateGraphSnapshotOutput_id = &s3eqx
+var CreateGraphSnapshotOutput_name = &sXCkO
+var CreateGraphSnapshotOutput_arn = &sCFwG
+var CreateGraphSnapshotOutput_sourceGraphId = &s7g5I
+var CreateGraphSnapshotOutput_snapshotCreateTime = &sLdpm
+var CreateGraphSnapshotOutput_status = &ssDYl
+var CreateGraphSnapshotOutput_kmsKeyIdentifier = &s7zg6
+
+var CreateGraphUsingImportTaskInput = &s3COz
+var CreateGraphUsingImportTaskInput_graphName = &sToDH
+var CreateGraphUsingImportTaskInput_tags = &saGW2
+var CreateGraphUsingImportTaskInput_publicConnectivity = &sU7pg
+var CreateGraphUsingImportTaskInput_kmsKeyIdentifier = &s2WpO
+var CreateGraphUsingImportTaskInput_vectorSearchConfiguration = &shjT2
+var CreateGraphUsingImportTaskInput_replicaCount = &s0NHX
+var CreateGraphUsingImportTaskInput_deletionProtection = &sUXo8
+var CreateGraphUsingImportTaskInput_importOptions = &s7lii
+var CreateGraphUsingImportTaskInput_maxProvisionedMemory = &srFQv
+var CreateGraphUsingImportTaskInput_minProvisionedMemory = &sVUsD
+var CreateGraphUsingImportTaskInput_failOnError = &sYkBW
+var CreateGraphUsingImportTaskInput_source = &saYOl
+var CreateGraphUsingImportTaskInput_format = &sCOtT
+var CreateGraphUsingImportTaskInput_parquetType = &sxcGT
+var CreateGraphUsingImportTaskInput_blankNodeHandling = &st315
+var CreateGraphUsingImportTaskInput_roleArn = &sktPh
+
+var CreateGraphUsingImportTaskOutput = &s5lil
+var CreateGraphUsingImportTaskOutput_graphId = &sL1il
+var CreateGraphUsingImportTaskOutput_taskId = &sTLnD
+var CreateGraphUsingImportTaskOutput_source = &sF9Zq
+var CreateGraphUsingImportTaskOutput_format = &sYtl5
+var CreateGraphUsingImportTaskOutput_parquetType = &sVFPu
+var CreateGraphUsingImportTaskOutput_roleArn = &sOtIZ
+var CreateGraphUsingImportTaskOutput_status = &sLYqJ
+var CreateGraphUsingImportTaskOutput_importOptions = &sDUO4
+
+var CreatePrivateGraphEndpointInput = &sM5Co
+var CreatePrivateGraphEndpointInput_graphIdentifier = &sGrt3
+var CreatePrivateGraphEndpointInput_vpcId = &sDrui
+var CreatePrivateGraphEndpointInput_subnetIds = &sH0rB
+var CreatePrivateGraphEndpointInput_vpcSecurityGroupIds = &savMn
+
+var CreatePrivateGraphEndpointOutput = &sBtGH
+var CreatePrivateGraphEndpointOutput_vpcId = &sXbCq
+var CreatePrivateGraphEndpointOutput_subnetIds = &sh7El
+var CreatePrivateGraphEndpointOutput_status = &s4V1s
+var CreatePrivateGraphEndpointOutput_vpcEndpointId = &sENd2
+
+var DeleteGraphInput = &s8B5c
+var DeleteGraphInput_graphIdentifier = &swMFO
+var DeleteGraphInput_skipSnapshot = &sCgkz
+
+var DeleteGraphOutput = &sYveS
+var DeleteGraphOutput_id = &sF3qk
+var DeleteGraphOutput_name = &sepO7
+var DeleteGraphOutput_arn = &s8KRB
+var DeleteGraphOutput_status = &sOvap
+var DeleteGraphOutput_statusReason = &sfpwd
+var DeleteGraphOutput_createTime = &s3UfX
+var DeleteGraphOutput_provisionedMemory = &sOlfE
+var DeleteGraphOutput_computeConfiguration = &sgYoJ
+var DeleteGraphOutput_endpoint = &s7LOV
+var DeleteGraphOutput_publicConnectivity = &szeyK
+var DeleteGraphOutput_vectorSearchConfiguration = &szt8p
+var DeleteGraphOutput_replicaCount = &slT20
+var DeleteGraphOutput_kmsKeyIdentifier = &sO70M
+var DeleteGraphOutput_sourceSnapshotId = &s2qCk
+var DeleteGraphOutput_deletionProtection = &soCK4
+var DeleteGraphOutput_buildNumber = &sHMaH
+
+var DeleteGraphSnapshotInput = &sA6j1
+var DeleteGraphSnapshotInput_snapshotIdentifier = &sHOtF
+
+var DeleteGraphSnapshotOutput = &sv1hp
+var DeleteGraphSnapshotOutput_id = &sIJ7j
+var DeleteGraphSnapshotOutput_name = &srtNp
+var DeleteGraphSnapshotOutput_arn = &sGMfP
+var DeleteGraphSnapshotOutput_sourceGraphId = &sToil
+var DeleteGraphSnapshotOutput_snapshotCreateTime = &s8QaN
+var DeleteGraphSnapshotOutput_status = &sk7sI
+var DeleteGraphSnapshotOutput_kmsKeyIdentifier = &sK9t4
+
+var DeletePrivateGraphEndpointInput = &sTqTP
+var DeletePrivateGraphEndpointInput_graphIdentifier = &sY3Sz
+var DeletePrivateGraphEndpointInput_vpcId = &ssLhl
+
+var DeletePrivateGraphEndpointOutput = &sjYaX
+var DeletePrivateGraphEndpointOutput_vpcId = &srdVf
+var DeletePrivateGraphEndpointOutput_subnetIds = &si78T
+var DeletePrivateGraphEndpointOutput_status = &steqf
+var DeletePrivateGraphEndpointOutput_vpcEndpointId = &sXsYF
+
+var ExecuteQueryInput = &sYEQT
+var ExecuteQueryInput_graphIdentifier = &shhJA
+var ExecuteQueryInput_queryString = &smvKc
+var ExecuteQueryInput_language = &skALt
+var ExecuteQueryInput_parameters = &sMQ1d
+var ExecuteQueryInput_planCache = &s5hPi
+var ExecuteQueryInput_explainMode = &soz9N
+var ExecuteQueryInput_queryTimeoutMilliseconds = &sZ4X6
+
+var ExecuteQueryOutput = &swSWB
+var ExecuteQueryOutput_payload = &sz5xM
+
+var GetExportTaskInput = &srTvR
+var GetExportTaskInput_taskIdentifier = &suuWE
+
+var GetExportTaskOutput = &seg2t
+var GetExportTaskOutput_graphId = &sxCts
+var GetExportTaskOutput_roleArn = &sGCag
+var GetExportTaskOutput_taskId = &sZS8D
+var GetExportTaskOutput_status = &swfgt
+var GetExportTaskOutput_format = &sWEX6
+var GetExportTaskOutput_destination = &skxOm
+var GetExportTaskOutput_kmsKeyIdentifier = &s4pNl
+var GetExportTaskOutput_parquetType = &svOeo
+var GetExportTaskOutput_statusReason = &sQZ25
+var GetExportTaskOutput_exportTaskDetails = &sV1xD
+var GetExportTaskOutput_exportFilter = &sOkJH
+
+var GetGraphInput = &s3XQB
+var GetGraphInput_graphIdentifier = &ss9Zu
+
+var GetGraphOutput = &sqLyw
+var GetGraphOutput_id = &sgTUo
+var GetGraphOutput_name = &s5j5w
+var GetGraphOutput_arn = &smt3j
+var GetGraphOutput_status = &szd88
+var GetGraphOutput_statusReason = &sQQRN
+var GetGraphOutput_createTime = &swAy8
+var GetGraphOutput_provisionedMemory = &s9YR6
+var GetGraphOutput_computeConfiguration = &skA15
+var GetGraphOutput_endpoint = &s6E5c
+var GetGraphOutput_publicConnectivity = &syD6N
+var GetGraphOutput_vectorSearchConfiguration = &sjTZT
+var GetGraphOutput_replicaCount = &sRIXT
+var GetGraphOutput_kmsKeyIdentifier = &s2BIg
+var GetGraphOutput_sourceSnapshotId = &svUXo
+var GetGraphOutput_deletionProtection = &s0QsX
+var GetGraphOutput_buildNumber = &slHvz
+
+var GetGraphSnapshotInput = &smFAG
+var GetGraphSnapshotInput_snapshotIdentifier = &sfPsv
+
+var GetGraphSnapshotOutput = &s1NL1
+var GetGraphSnapshotOutput_id = &sLbdi
+var GetGraphSnapshotOutput_name = &sZeCs
+var GetGraphSnapshotOutput_arn = &sYP7O
+var GetGraphSnapshotOutput_sourceGraphId = &sjXWj
+var GetGraphSnapshotOutput_snapshotCreateTime = &suP0y
+var GetGraphSnapshotOutput_status = &shUi9
+var GetGraphSnapshotOutput_kmsKeyIdentifier = &s4xM7
+
+var GetGraphSummaryInput = &sX8Gr
+var GetGraphSummaryInput_graphIdentifier = &sU8Pi
+var GetGraphSummaryInput_mode = &svGFS
+
+var GetGraphSummaryOutput = &s0NXP
+var GetGraphSummaryOutput_version = &spqvL
+var GetGraphSummaryOutput_lastStatisticsComputationTime = &srL1D
+var GetGraphSummaryOutput_graphSummary = &sgwaQ
+
+var GetImportTaskInput = &saF1l
+var GetImportTaskInput_taskIdentifier = &soMkj
+
+var GetImportTaskOutput = &sLVuY
+var GetImportTaskOutput_graphId = &s4Bud
+var GetImportTaskOutput_taskId = &sOJKX
+var GetImportTaskOutput_source = &s57tV
+var GetImportTaskOutput_format = &svrUi
+var GetImportTaskOutput_parquetType = &swVHa
+var GetImportTaskOutput_roleArn = &st9Rg
+var GetImportTaskOutput_status = &sseaZ
+var GetImportTaskOutput_importOptions = &s1F6A
+var GetImportTaskOutput_importTaskDetails = &s5NBW
+var GetImportTaskOutput_attemptNumber = &stZ2k
+var GetImportTaskOutput_statusReason = &sUdhL
+
+var GetPrivateGraphEndpointInput = &sPtfb
+var GetPrivateGraphEndpointInput_graphIdentifier = &svvLv
+var GetPrivateGraphEndpointInput_vpcId = &sHPE5
+
+var GetPrivateGraphEndpointOutput = &sHdMt
+var GetPrivateGraphEndpointOutput_vpcId = &s3iUo
+var GetPrivateGraphEndpointOutput_subnetIds = &sJWBq
+var GetPrivateGraphEndpointOutput_status = &sE2IN
+var GetPrivateGraphEndpointOutput_vpcEndpointId = &syQEE
+
+var GetQueryInput = &sWr5p
+var GetQueryInput_graphIdentifier = &sXFjo
+var GetQueryInput_queryId = &si4c7
+
+var GetQueryOutput = &sM7nW
+var GetQueryOutput_id = &sHxrb
+var GetQueryOutput_queryString = &sjOaO
+var GetQueryOutput_waited = &svL88
+var GetQueryOutput_elapsed = &s7RFH
+var GetQueryOutput_state = &sNSla
+
+var ListExportTasksInput = &sPe2E
+var ListExportTasksInput_graphIdentifier = &s6ggv
+var ListExportTasksInput_nextToken = &sI7d6
+var ListExportTasksInput_maxResults = &s6yti
+
+var ListExportTasksOutput = &szLUU
+var ListExportTasksOutput_tasks = &s4S2e
+var ListExportTasksOutput_nextToken = &sb5aq
+
+var ListGraphsInput = &sbFVu
+var ListGraphsInput_nextToken = &sVld6
+var ListGraphsInput_maxResults = &sPzMf
+
+var ListGraphSnapshotsInput = &sp7cu
+var ListGraphSnapshotsInput_graphIdentifier = &sWVd6
+var ListGraphSnapshotsInput_nextToken = &sat7c
+var ListGraphSnapshotsInput_maxResults = &sDkX5
+
+var ListGraphSnapshotsOutput = &sQz6I
+var ListGraphSnapshotsOutput_graphSnapshots = &s327S
+var ListGraphSnapshotsOutput_nextToken = &sjwll
+
+var ListGraphsOutput = &slfop
+var ListGraphsOutput_graphs = &s7jtt
+var ListGraphsOutput_nextToken = &sRv4K
+
+var ListImportTasksInput = &sg0Ml
+var ListImportTasksInput_graphIdentifier = &sxSrQ
+var ListImportTasksInput_nextToken = &sZG0W
+var ListImportTasksInput_maxResults = &sDe6Y
+
+var ListImportTasksOutput = &sxHuC
+var ListImportTasksOutput_tasks = &sU4y1
+var ListImportTasksOutput_nextToken = &sxU26
+
+var ListPrivateGraphEndpointsInput = &sPDS6
+var ListPrivateGraphEndpointsInput_graphIdentifier = &sq47j
+var ListPrivateGraphEndpointsInput_nextToken = &sSxRC
+var ListPrivateGraphEndpointsInput_maxResults = &szgvV
+
+var ListPrivateGraphEndpointsOutput = &s59Ez
+var ListPrivateGraphEndpointsOutput_privateGraphEndpoints = &sNnJM
+var ListPrivateGraphEndpointsOutput_nextToken = &sTGfW
+
+var ListQueriesInput = &svfrn
+var ListQueriesInput_graphIdentifier = &sFacv
+var ListQueriesInput_maxResults = &sk0OS
+var ListQueriesInput_state = &soCc3
+
+var ListQueriesOutput = &sVWNE
+var ListQueriesOutput_queries = &sFwYZ
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_resourceArn = &sbcjk
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_tags = &s1hHY
+
+var ResetGraphInput = &s22wN
+var ResetGraphInput_graphIdentifier = &sR9PH
+var ResetGraphInput_skipSnapshot = &sVBJj
+
+var ResetGraphOutput = &srHvO
+var ResetGraphOutput_id = &s4osU
+var ResetGraphOutput_name = &srBsu
+var ResetGraphOutput_arn = &sconv
+var ResetGraphOutput_status = &sPIgC
+var ResetGraphOutput_statusReason = &sVwaJ
+var ResetGraphOutput_createTime = &sZM9h
+var ResetGraphOutput_provisionedMemory = &scVYk
+var ResetGraphOutput_computeConfiguration = &sEByq
+var ResetGraphOutput_endpoint = &sVPng
+var ResetGraphOutput_publicConnectivity = &sARfH
+var ResetGraphOutput_vectorSearchConfiguration = &sycW7
+var ResetGraphOutput_replicaCount = &szUDk
+var ResetGraphOutput_kmsKeyIdentifier = &srN0B
+var ResetGraphOutput_sourceSnapshotId = &sbE3Y
+var ResetGraphOutput_deletionProtection = &sgURB
+var ResetGraphOutput_buildNumber = &sirRU
+
+var RestoreGraphFromSnapshotInput = &sh3Xy
+var RestoreGraphFromSnapshotInput_snapshotIdentifier = &spf1R
+var RestoreGraphFromSnapshotInput_graphName = &slqMa
+var RestoreGraphFromSnapshotInput_provisionedMemory = &sU1Iy
+var RestoreGraphFromSnapshotInput_computeConfiguration = &sNHVL
+var RestoreGraphFromSnapshotInput_deletionProtection = &suZmP
+var RestoreGraphFromSnapshotInput_tags = &s4F1e
+var RestoreGraphFromSnapshotInput_replicaCount = &sMYuY
+var RestoreGraphFromSnapshotInput_publicConnectivity = &spiSi
+
+var RestoreGraphFromSnapshotOutput = &sy6gE
+var RestoreGraphFromSnapshotOutput_id = &sPu0E
+var RestoreGraphFromSnapshotOutput_name = &sJfRw
+var RestoreGraphFromSnapshotOutput_arn = &suuMM
+var RestoreGraphFromSnapshotOutput_status = &sVngH
+var RestoreGraphFromSnapshotOutput_statusReason = &sVeqh
+var RestoreGraphFromSnapshotOutput_createTime = &sXgdx
+var RestoreGraphFromSnapshotOutput_provisionedMemory = &s04iW
+var RestoreGraphFromSnapshotOutput_computeConfiguration = &sEc8S
+var RestoreGraphFromSnapshotOutput_endpoint = &syHAo
+var RestoreGraphFromSnapshotOutput_publicConnectivity = &spYPW
+var RestoreGraphFromSnapshotOutput_vectorSearchConfiguration = &s2DsP
+var RestoreGraphFromSnapshotOutput_replicaCount = &sT7ee
+var RestoreGraphFromSnapshotOutput_kmsKeyIdentifier = &s2Z4y
+var RestoreGraphFromSnapshotOutput_sourceSnapshotId = &sV8bT
+var RestoreGraphFromSnapshotOutput_deletionProtection = &sBwaX
+var RestoreGraphFromSnapshotOutput_buildNumber = &sxuJi
+
+var StartExportTaskInput = &sSxPb
+var StartExportTaskInput_graphIdentifier = &st0aw
+var StartExportTaskInput_roleArn = &sEJkj
+var StartExportTaskInput_format = &swP4P
+var StartExportTaskInput_destination = &sBJq9
+var StartExportTaskInput_kmsKeyIdentifier = &sf6al
+var StartExportTaskInput_parquetType = &sdrUk
+var StartExportTaskInput_exportFilter = &sQhBW
+var StartExportTaskInput_tags = &ssFmT
+
+var StartExportTaskOutput = &sDAz8
+var StartExportTaskOutput_graphId = &syVvv
+var StartExportTaskOutput_roleArn = &sZ2oe
+var StartExportTaskOutput_taskId = &sUynP
+var StartExportTaskOutput_status = &sWdE5
+var StartExportTaskOutput_format = &sF8W0
+var StartExportTaskOutput_destination = &sSrhI
+var StartExportTaskOutput_kmsKeyIdentifier = &sB42o
+var StartExportTaskOutput_parquetType = &s3tLt
+var StartExportTaskOutput_statusReason = &s7phH
+var StartExportTaskOutput_exportFilter = &scvGn
+
+var StartGraphInput = &sroOR
+var StartGraphInput_graphIdentifier = &sUOIX
+
+var StartGraphOutput = &syyIf
+var StartGraphOutput_id = &s94P8
+var StartGraphOutput_name = &s4a58
+var StartGraphOutput_arn = &svzJ4
+var StartGraphOutput_status = &sQAwV
+var StartGraphOutput_statusReason = &sJ8Ov
+var StartGraphOutput_createTime = &s7LQf
+var StartGraphOutput_provisionedMemory = &sgGVD
+var StartGraphOutput_computeConfiguration = &sLIb8
+var StartGraphOutput_endpoint = &sFa5x
+var StartGraphOutput_publicConnectivity = &sAE3H
+var StartGraphOutput_vectorSearchConfiguration = &s3zAK
+var StartGraphOutput_replicaCount = &syG6i
+var StartGraphOutput_kmsKeyIdentifier = &spw4I
+var StartGraphOutput_sourceSnapshotId = &sxIeR
+var StartGraphOutput_deletionProtection = &smhQG
+var StartGraphOutput_buildNumber = &s73jw
+
+var StartImportTaskInput = &s9gMj
+var StartImportTaskInput_importOptions = &s4Zok
+var StartImportTaskInput_failOnError = &sJWcG
+var StartImportTaskInput_source = &s4nRL
+var StartImportTaskInput_format = &sbHmw
+var StartImportTaskInput_parquetType = &ssvzI
+var StartImportTaskInput_blankNodeHandling = &s5H4c
+var StartImportTaskInput_graphIdentifier = &szHxR
+var StartImportTaskInput_roleArn = &sUADG
+
+var StartImportTaskOutput = &selUN
+var StartImportTaskOutput_graphId = &siHyr
+var StartImportTaskOutput_taskId = &sRCVN
+var StartImportTaskOutput_source = &sWnL4
+var StartImportTaskOutput_format = &sFlhT
+var StartImportTaskOutput_parquetType = &sC84z
+var StartImportTaskOutput_roleArn = &szN4v
+var StartImportTaskOutput_status = &sxDIV
+var StartImportTaskOutput_importOptions = &sltZs
+
+var StopGraphInput = &ssJUM
+var StopGraphInput_graphIdentifier = &swA3B
+
+var StopGraphOutput = &sDIQ6
+var StopGraphOutput_id = &sEAT7
+var StopGraphOutput_name = &stXba
+var StopGraphOutput_arn = &swJ36
+var StopGraphOutput_status = &s5rcK
+var StopGraphOutput_statusReason = &sBgod
+var StopGraphOutput_createTime = &sYpex
+var StopGraphOutput_provisionedMemory = &s1TQY
+var StopGraphOutput_computeConfiguration = &sqMQl
+var StopGraphOutput_endpoint = &sh2hQ
+var StopGraphOutput_publicConnectivity = &sq3Xz
+var StopGraphOutput_vectorSearchConfiguration = &sWJUi
+var StopGraphOutput_replicaCount = &skviQ
+var StopGraphOutput_kmsKeyIdentifier = &sSLpp
+var StopGraphOutput_sourceSnapshotId = &sruuv
+var StopGraphOutput_deletionProtection = &sTM39
+var StopGraphOutput_buildNumber = &s3fVA
+
+var TagResourceInput = &sC116
+var TagResourceInput_resourceArn = &ssAPj
+var TagResourceInput_tags = &sYvO8
+
+var TagResourceOutput = &sSplO
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_resourceArn = &sra5Z
+var UntagResourceInput_tagKeys = &stH3x
+
+var UntagResourceOutput = &sXYR6
+
+var UpdateGraphInput = &stZcZ
+var UpdateGraphInput_graphIdentifier = &sgyGn
+var UpdateGraphInput_publicConnectivity = &s7ebj
+var UpdateGraphInput_provisionedMemory = &s0968
+var UpdateGraphInput_computeConfiguration = &sypfu
+var UpdateGraphInput_deletionProtection = &saOiV
+
+var UpdateGraphOutput = &sCBzL
+var UpdateGraphOutput_id = &sCkkA
+var UpdateGraphOutput_name = &sRs0O
+var UpdateGraphOutput_arn = &sWtwM
+var UpdateGraphOutput_status = &sHCmi
+var UpdateGraphOutput_statusReason = &suVeX
+var UpdateGraphOutput_createTime = &sXnan
+var UpdateGraphOutput_provisionedMemory = &s2DZR
+var UpdateGraphOutput_computeConfiguration = &slPKe
+var UpdateGraphOutput_endpoint = &sxEgG
+var UpdateGraphOutput_publicConnectivity = &sNsgv
+var UpdateGraphOutput_vectorSearchConfiguration = &sXOmX
+var UpdateGraphOutput_replicaCount = &sOgM0
+var UpdateGraphOutput_kmsKeyIdentifier = &sZQP1
+var UpdateGraphOutput_sourceSnapshotId = &swYt2
+var UpdateGraphOutput_deletionProtection = &s7wlt
+var UpdateGraphOutput_buildNumber = &sUNLC
+
+var AmazonNeptuneGraph = &smithy.ServiceSchema{Schema: &sgSz6, Version: "2023-11-29"}

@@ -4,1603 +4,1187 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CopyObject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "CopyObject",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/{Bucket}/{Key+}?x-id=CopyObject",
-	Code: 200})
-
-var GetMetricData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "GetMetricData",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/GetMetricData",
-	Code: 200})
-
-var GetObject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "GetObject",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/{Bucket}/{Key}",
-	Code: 200})
-
-var HeadObject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "HeadObject",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "HEAD",
-	URI:  "/{Bucket}/{Key+}",
-	Code: 200})
-
-var Healthcheck = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "Healthcheck",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/Healthcheck",
-	Code: 200})
-
-var PutMetricData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "PutMetricData",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/PutMetricData",
-	Code: 200})
-
-var PutObject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "PutObject",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/{Bucket}/{Key}",
-	Code: 200})
-
-var _AwsRestXmlDataPlane = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "AwsRestXmlDataPlane",
-}, smithy.ShapeTypeService, 0, &smithytraits.XMLNamespace{URI: "https://awsrestxmldataplane.amazonaws.com"})
-
-var AwsRestXmlDataPlane = smithy.NewServiceSchema(_AwsRestXmlDataPlane, "1999-12-31")
-
-var ChecksumAlgorithm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "ChecksumAlgorithm",
-}, smithy.ShapeTypeEnum, 5)
-var ChecksumAlgorithm_CRC32 *smithy.Schema
-
-var ChecksumAlgorithm_CRC32C *smithy.Schema
-
-var ChecksumAlgorithm_SHA1 *smithy.Schema
-
-var ChecksumAlgorithm_SHA256 *smithy.Schema
-
-var ChecksumAlgorithm_CRC64NVME *smithy.Schema
-
-var ChecksumMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "ChecksumMode",
-}, smithy.ShapeTypeEnum, 1)
-var ChecksumMode_ENABLED *smithy.Schema
-
-var _Counts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "Counts",
-}, smithy.ShapeTypeList, 1)
-var _Counts_member *smithy.Schema
-
-var Dimension = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "Dimension",
-}, smithy.ShapeTypeStructure, 2)
-var Dimension_Name *smithy.Schema
-
-var Dimension_Value *smithy.Schema
-
-var _Dimensions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "Dimensions",
-}, smithy.ShapeTypeList, 1)
-var _Dimensions_member *smithy.Schema
-
-var Entity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "Entity",
-}, smithy.ShapeTypeStructure, 2)
-var Entity_KeyAttributes *smithy.Schema
-
-var Entity_Attributes *smithy.Schema
-
-var _EntityAttributesMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "EntityAttributesMap",
-}, smithy.ShapeTypeMap, 2)
-var _EntityAttributesMap_key *smithy.Schema
-
-var _EntityAttributesMap_value *smithy.Schema
-
-var _EntityKeyAttributesMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "EntityKeyAttributesMap",
-}, smithy.ShapeTypeMap, 2)
-var _EntityKeyAttributesMap_key *smithy.Schema
-
-var _EntityKeyAttributesMap_value *smithy.Schema
-
-var _EntityMetricDataList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "EntityMetricDataList",
-}, smithy.ShapeTypeList, 1)
-var _EntityMetricDataList_member *smithy.Schema
-
-var EntityMetricDatum = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "EntityMetricDatum",
-}, smithy.ShapeTypeStructure, 2)
-var EntityMetricDatum_Entity *smithy.Schema
-
-var EntityMetricDatum_MetricData *smithy.Schema
-
-var LabelOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "LabelOptions",
-}, smithy.ShapeTypeStructure, 1)
-var LabelOptions_Timezone *smithy.Schema
-
-var MessageData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "MessageData",
-}, smithy.ShapeTypeStructure, 2)
-var MessageData_Code *smithy.Schema
-
-var MessageData_Value *smithy.Schema
-
-var _Metadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "Metadata",
-}, smithy.ShapeTypeMap, 2)
-var _Metadata_key *smithy.Schema
-
-var _Metadata_value *smithy.Schema
-
-var Metric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "Metric",
-}, smithy.ShapeTypeStructure, 3)
-var Metric_Namespace *smithy.Schema
-
-var Metric_MetricName *smithy.Schema
-
-var Metric_Dimensions *smithy.Schema
-
-var _MetricData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "MetricData",
-}, smithy.ShapeTypeList, 1)
-var _MetricData_member *smithy.Schema
-
-var _MetricDataQueries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "MetricDataQueries",
-}, smithy.ShapeTypeList, 1)
-var _MetricDataQueries_member *smithy.Schema
-
-var MetricDataQuery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "MetricDataQuery",
-}, smithy.ShapeTypeStructure, 7)
-var MetricDataQuery_Id *smithy.Schema
-
-var MetricDataQuery_MetricStat *smithy.Schema
-
-var MetricDataQuery_Expression *smithy.Schema
-
-var MetricDataQuery_Label *smithy.Schema
-
-var MetricDataQuery_ReturnData *smithy.Schema
-
-var MetricDataQuery_Period *smithy.Schema
-
-var MetricDataQuery_AccountId *smithy.Schema
-
-var MetricDataResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "MetricDataResult",
-}, smithy.ShapeTypeStructure, 6)
-var MetricDataResult_Id *smithy.Schema
-
-var MetricDataResult_Label *smithy.Schema
-
-var MetricDataResult_Timestamps *smithy.Schema
-
-var MetricDataResult_Values *smithy.Schema
-
-var MetricDataResult_StatusCode *smithy.Schema
-
-var MetricDataResult_Messages *smithy.Schema
-
-var _MetricDataResultMessages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "MetricDataResultMessages",
-}, smithy.ShapeTypeList, 1)
-var _MetricDataResultMessages_member *smithy.Schema
-
-var _MetricDataResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "MetricDataResults",
-}, smithy.ShapeTypeList, 1)
-var _MetricDataResults_member *smithy.Schema
-
-var MetricDatum = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "MetricDatum",
-}, smithy.ShapeTypeStructure, 9)
-var MetricDatum_MetricName *smithy.Schema
-
-var MetricDatum_Dimensions *smithy.Schema
-
-var MetricDatum_Timestamp *smithy.Schema
-
-var MetricDatum_Value *smithy.Schema
-
-var MetricDatum_StatisticValues *smithy.Schema
-
-var MetricDatum_Values *smithy.Schema
-
-var MetricDatum_Counts *smithy.Schema
-
-var MetricDatum_Unit *smithy.Schema
-
-var MetricDatum_StorageResolution *smithy.Schema
-
-var MetricStat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "MetricStat",
-}, smithy.ShapeTypeStructure, 4)
-var MetricStat_Metric *smithy.Schema
-
-var MetricStat_Period *smithy.Schema
-
-var MetricStat_Stat *smithy.Schema
-
-var MetricStat_Unit *smithy.Schema
-
-var ScanBy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "ScanBy",
-}, smithy.ShapeTypeEnum, 2)
-var ScanBy_TIMESTAMP_DESCENDING *smithy.Schema
-
-var ScanBy_TIMESTAMP_ASCENDING *smithy.Schema
-
-var StandardUnit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "StandardUnit",
-}, smithy.ShapeTypeEnum, 27)
-var StandardUnit_SECONDS *smithy.Schema
-
-var StandardUnit_MICROSECONDS *smithy.Schema
-
-var StandardUnit_MILLISECONDS *smithy.Schema
-
-var StandardUnit_BYTES *smithy.Schema
-
-var StandardUnit_KILOBYTES *smithy.Schema
-
-var StandardUnit_MEGABYTES *smithy.Schema
-
-var StandardUnit_GIGABYTES *smithy.Schema
-
-var StandardUnit_TERABYTES *smithy.Schema
-
-var StandardUnit_BITS *smithy.Schema
-
-var StandardUnit_KILOBITS *smithy.Schema
-
-var StandardUnit_MEGABITS *smithy.Schema
-
-var StandardUnit_GIGABITS *smithy.Schema
-
-var StandardUnit_TERABITS *smithy.Schema
-
-var StandardUnit_PERCENT *smithy.Schema
-
-var StandardUnit_COUNT *smithy.Schema
-
-var StandardUnit_BYTES_SECOND *smithy.Schema
-
-var StandardUnit_KILOBYTES_SECOND *smithy.Schema
-
-var StandardUnit_MEGABYTES_SECOND *smithy.Schema
-
-var StandardUnit_GIGABYTES_SECOND *smithy.Schema
-
-var StandardUnit_TERABYTES_SECOND *smithy.Schema
-
-var StandardUnit_BITS_SECOND *smithy.Schema
-
-var StandardUnit_KILOBITS_SECOND *smithy.Schema
-
-var StandardUnit_MEGABITS_SECOND *smithy.Schema
-
-var StandardUnit_GIGABITS_SECOND *smithy.Schema
-
-var StandardUnit_TERABITS_SECOND *smithy.Schema
-
-var StandardUnit_COUNT_SECOND *smithy.Schema
-
-var StandardUnit_NONE *smithy.Schema
-
-var StatisticSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "StatisticSet",
-}, smithy.ShapeTypeStructure, 4)
-var StatisticSet_SampleCount *smithy.Schema
-
-var StatisticSet_Sum *smithy.Schema
-
-var StatisticSet_Minimum *smithy.Schema
-
-var StatisticSet_Maximum *smithy.Schema
-
-var StatusCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "StatusCode",
-}, smithy.ShapeTypeEnum, 4)
-var StatusCode_COMPLETE *smithy.Schema
-
-var StatusCode_INTERNAL_ERROR *smithy.Schema
-
-var StatusCode_PARTIAL_DATA *smithy.Schema
-
-var StatusCode_FORBIDDEN *smithy.Schema
-
-var _Timestamps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "Timestamps",
-}, smithy.ShapeTypeList, 1)
-var _Timestamps_member *smithy.Schema
-
-var _Values = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "Values",
-}, smithy.ShapeTypeList, 1)
-var _Values_member *smithy.Schema
-
-var CopyObjectRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "CopyObjectRequest",
-}, smithy.ShapeTypeStructure, 42)
-var CopyObjectRequest_ACL *smithy.Schema
-
-var CopyObjectRequest_Bucket *smithy.Schema
-
-var CopyObjectRequest_CacheControl *smithy.Schema
-
-var CopyObjectRequest_ChecksumAlgorithm *smithy.Schema
-
-var CopyObjectRequest_ContentDisposition *smithy.Schema
-
-var CopyObjectRequest_ContentEncoding *smithy.Schema
-
-var CopyObjectRequest_ContentLanguage *smithy.Schema
-
-var CopyObjectRequest_ContentType *smithy.Schema
-
-var CopyObjectRequest_CopySource *smithy.Schema
-
-var CopyObjectRequest_CopySourceIfMatch *smithy.Schema
-
-var CopyObjectRequest_CopySourceIfModifiedSince *smithy.Schema
-
-var CopyObjectRequest_CopySourceIfNoneMatch *smithy.Schema
-
-var CopyObjectRequest_CopySourceIfUnmodifiedSince *smithy.Schema
-
-var CopyObjectRequest_Expires *smithy.Schema
-
-var CopyObjectRequest_GrantFullControl *smithy.Schema
-
-var CopyObjectRequest_GrantRead *smithy.Schema
-
-var CopyObjectRequest_GrantReadACP *smithy.Schema
-
-var CopyObjectRequest_GrantWriteACP *smithy.Schema
-
-var CopyObjectRequest_IfMatch *smithy.Schema
-
-var CopyObjectRequest_IfNoneMatch *smithy.Schema
-
-var CopyObjectRequest_Key *smithy.Schema
-
-var CopyObjectRequest_MetadataDirective *smithy.Schema
-
-var CopyObjectRequest_TaggingDirective *smithy.Schema
-
-var CopyObjectRequest_ServerSideEncryption *smithy.Schema
-
-var CopyObjectRequest_StorageClass *smithy.Schema
-
-var CopyObjectRequest_WebsiteRedirectLocation *smithy.Schema
-
-var CopyObjectRequest_SSECustomerAlgorithm *smithy.Schema
-
-var CopyObjectRequest_SSECustomerKey *smithy.Schema
-
-var CopyObjectRequest_SSECustomerKeyMD5 *smithy.Schema
-
-var CopyObjectRequest_SSEKMSKeyId *smithy.Schema
-
-var CopyObjectRequest_SSEKMSEncryptionContext *smithy.Schema
-
-var CopyObjectRequest_BucketKeyEnabled *smithy.Schema
-
-var CopyObjectRequest_CopySourceSSECustomerAlgorithm *smithy.Schema
-
-var CopyObjectRequest_CopySourceSSECustomerKey *smithy.Schema
-
-var CopyObjectRequest_CopySourceSSECustomerKeyMD5 *smithy.Schema
-
-var CopyObjectRequest_RequestPayer *smithy.Schema
-
-var CopyObjectRequest_Tagging *smithy.Schema
-
-var CopyObjectRequest_ObjectLockMode *smithy.Schema
-
-var CopyObjectRequest_ObjectLockRetainUntilDate *smithy.Schema
-
-var CopyObjectRequest_ObjectLockLegalHoldStatus *smithy.Schema
-
-var CopyObjectRequest_ExpectedBucketOwner *smithy.Schema
-
-var CopyObjectRequest_ExpectedSourceBucketOwner *smithy.Schema
-
-var CopyObjectOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "CopyObjectOutput",
-}, smithy.ShapeTypeStructure, 18)
-var CopyObjectOutput_Expiration *smithy.Schema
-
-var CopyObjectOutput_CopySourceVersionId *smithy.Schema
-
-var CopyObjectOutput_VersionId *smithy.Schema
-
-var CopyObjectOutput_ServerSideEncryption *smithy.Schema
-
-var CopyObjectOutput_SSECustomerAlgorithm *smithy.Schema
-
-var CopyObjectOutput_SSECustomerKeyMD5 *smithy.Schema
-
-var CopyObjectOutput_SSEKMSKeyId *smithy.Schema
-
-var CopyObjectOutput_SSEKMSEncryptionContext *smithy.Schema
-
-var CopyObjectOutput_BucketKeyEnabled *smithy.Schema
-
-var CopyObjectOutput_RequestCharged *smithy.Schema
-
-var CopyObjectOutput_ETag *smithy.Schema
-
-var CopyObjectOutput_LastModified *smithy.Schema
-
-var CopyObjectOutput_ChecksumType *smithy.Schema
-
-var CopyObjectOutput_ChecksumCRC32 *smithy.Schema
-
-var CopyObjectOutput_ChecksumCRC32C *smithy.Schema
-
-var CopyObjectOutput_ChecksumCRC64NVME *smithy.Schema
-
-var CopyObjectOutput_ChecksumSHA1 *smithy.Schema
-
-var CopyObjectOutput_ChecksumSHA256 *smithy.Schema
-
-var GetMetricDataInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "GetMetricDataInput",
-}, smithy.ShapeTypeStructure, 7)
-var GetMetricDataInput_MetricDataQueries *smithy.Schema
-
-var GetMetricDataInput_StartTime *smithy.Schema
-
-var GetMetricDataInput_EndTime *smithy.Schema
-
-var GetMetricDataInput_NextToken *smithy.Schema
-
-var GetMetricDataInput_ScanBy *smithy.Schema
-
-var GetMetricDataInput_MaxDatapoints *smithy.Schema
-
-var GetMetricDataInput_LabelOptions *smithy.Schema
-
-var GetMetricDataOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "GetMetricDataOutput",
-}, smithy.ShapeTypeStructure, 3)
-var GetMetricDataOutput_MetricDataResults *smithy.Schema
-
-var GetMetricDataOutput_NextToken *smithy.Schema
-
-var GetMetricDataOutput_Messages *smithy.Schema
-
-var GetObjectRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "GetObjectRequest",
-}, smithy.ShapeTypeStructure, 21)
-var GetObjectRequest_Bucket *smithy.Schema
-
-var GetObjectRequest_Key *smithy.Schema
-
-var GetObjectRequest_IfMatch *smithy.Schema
-
-var GetObjectRequest_IfModifiedSince *smithy.Schema
-
-var GetObjectRequest_IfNoneMatch *smithy.Schema
-
-var GetObjectRequest_IfUnmodifiedSince *smithy.Schema
-
-var GetObjectRequest_Range *smithy.Schema
-
-var GetObjectRequest_ResponseCacheControl *smithy.Schema
-
-var GetObjectRequest_ResponseContentDisposition *smithy.Schema
-
-var GetObjectRequest_ResponseContentEncoding *smithy.Schema
-
-var GetObjectRequest_ResponseContentLanguage *smithy.Schema
-
-var GetObjectRequest_ResponseContentType *smithy.Schema
-
-var GetObjectRequest_ResponseExpires *smithy.Schema
-
-var GetObjectRequest_VersionId *smithy.Schema
-
-var GetObjectRequest_SSECustomerAlgorithm *smithy.Schema
-
-var GetObjectRequest_SSECustomerKey *smithy.Schema
-
-var GetObjectRequest_SSECustomerKeyMD5 *smithy.Schema
-
-var GetObjectRequest_RequestPayer *smithy.Schema
-
-var GetObjectRequest_PartNumber *smithy.Schema
-
-var GetObjectRequest_ExpectedBucketOwner *smithy.Schema
-
-var GetObjectRequest_ChecksumMode *smithy.Schema
-
-var GetObjectOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "GetObjectOutput",
-}, smithy.ShapeTypeStructure, 36)
-var GetObjectOutput_Body *smithy.Schema
-
-var GetObjectOutput_DeleteMarker *smithy.Schema
-
-var GetObjectOutput_AcceptRanges *smithy.Schema
-
-var GetObjectOutput_Expiration *smithy.Schema
-
-var GetObjectOutput_Restore *smithy.Schema
-
-var GetObjectOutput_LastModified *smithy.Schema
-
-var GetObjectOutput_ContentLength *smithy.Schema
-
-var GetObjectOutput_ETag *smithy.Schema
-
-var GetObjectOutput_ChecksumCRC32 *smithy.Schema
-
-var GetObjectOutput_ChecksumCRC32C *smithy.Schema
-
-var GetObjectOutput_ChecksumCRC64NVME *smithy.Schema
-
-var GetObjectOutput_ChecksumSHA1 *smithy.Schema
-
-var GetObjectOutput_ChecksumSHA256 *smithy.Schema
-
-var GetObjectOutput_ChecksumType *smithy.Schema
-
-var GetObjectOutput_MissingMeta *smithy.Schema
-
-var GetObjectOutput_VersionId *smithy.Schema
-
-var GetObjectOutput_CacheControl *smithy.Schema
-
-var GetObjectOutput_ContentDisposition *smithy.Schema
-
-var GetObjectOutput_ContentEncoding *smithy.Schema
-
-var GetObjectOutput_ContentLanguage *smithy.Schema
-
-var GetObjectOutput_ContentType *smithy.Schema
-
-var GetObjectOutput_Expires *smithy.Schema
-
-var GetObjectOutput_WebsiteRedirectLocation *smithy.Schema
-
-var GetObjectOutput_ServerSideEncryption *smithy.Schema
-
-var GetObjectOutput_SSECustomerAlgorithm *smithy.Schema
-
-var GetObjectOutput_SSECustomerKeyMD5 *smithy.Schema
-
-var GetObjectOutput_SSEKMSKeyId *smithy.Schema
-
-var GetObjectOutput_BucketKeyEnabled *smithy.Schema
-
-var GetObjectOutput_StorageClass *smithy.Schema
-
-var GetObjectOutput_RequestCharged *smithy.Schema
-
-var GetObjectOutput_ReplicationStatus *smithy.Schema
-
-var GetObjectOutput_PartsCount *smithy.Schema
-
-var GetObjectOutput_TagCount *smithy.Schema
-
-var GetObjectOutput_ObjectLockMode *smithy.Schema
-
-var GetObjectOutput_ObjectLockRetainUntilDate *smithy.Schema
-
-var GetObjectOutput_ObjectLockLegalHoldStatus *smithy.Schema
-
-var HeadObjectRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "HeadObjectRequest",
-}, smithy.ShapeTypeStructure, 21)
-var HeadObjectRequest_Bucket *smithy.Schema
-
-var HeadObjectRequest_IfMatch *smithy.Schema
-
-var HeadObjectRequest_IfModifiedSince *smithy.Schema
-
-var HeadObjectRequest_IfNoneMatch *smithy.Schema
-
-var HeadObjectRequest_IfUnmodifiedSince *smithy.Schema
-
-var HeadObjectRequest_Key *smithy.Schema
-
-var HeadObjectRequest_Range *smithy.Schema
-
-var HeadObjectRequest_ResponseCacheControl *smithy.Schema
-
-var HeadObjectRequest_ResponseContentDisposition *smithy.Schema
-
-var HeadObjectRequest_ResponseContentEncoding *smithy.Schema
-
-var HeadObjectRequest_ResponseContentLanguage *smithy.Schema
-
-var HeadObjectRequest_ResponseContentType *smithy.Schema
-
-var HeadObjectRequest_ResponseExpires *smithy.Schema
-
-var HeadObjectRequest_VersionId *smithy.Schema
-
-var HeadObjectRequest_SSECustomerAlgorithm *smithy.Schema
-
-var HeadObjectRequest_SSECustomerKey *smithy.Schema
-
-var HeadObjectRequest_SSECustomerKeyMD5 *smithy.Schema
-
-var HeadObjectRequest_RequestPayer *smithy.Schema
-
-var HeadObjectRequest_PartNumber *smithy.Schema
-
-var HeadObjectRequest_ExpectedBucketOwner *smithy.Schema
-
-var HeadObjectRequest_ChecksumMode *smithy.Schema
-
-var HeadObjectOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "HeadObjectOutput",
-}, smithy.ShapeTypeStructure, 37)
-var HeadObjectOutput_DeleteMarker *smithy.Schema
-
-var HeadObjectOutput_AcceptRanges *smithy.Schema
-
-var HeadObjectOutput_Expiration *smithy.Schema
-
-var HeadObjectOutput_Restore *smithy.Schema
-
-var HeadObjectOutput_ArchiveStatus *smithy.Schema
-
-var HeadObjectOutput_LastModified *smithy.Schema
-
-var HeadObjectOutput_ContentLength *smithy.Schema
-
-var HeadObjectOutput_ChecksumCRC32 *smithy.Schema
-
-var HeadObjectOutput_ChecksumCRC32C *smithy.Schema
-
-var HeadObjectOutput_ChecksumCRC64NVME *smithy.Schema
-
-var HeadObjectOutput_ChecksumSHA1 *smithy.Schema
-
-var HeadObjectOutput_ChecksumSHA256 *smithy.Schema
-
-var HeadObjectOutput_ChecksumType *smithy.Schema
-
-var HeadObjectOutput_ETag *smithy.Schema
-
-var HeadObjectOutput_MissingMeta *smithy.Schema
-
-var HeadObjectOutput_VersionId *smithy.Schema
-
-var HeadObjectOutput_CacheControl *smithy.Schema
-
-var HeadObjectOutput_ContentDisposition *smithy.Schema
-
-var HeadObjectOutput_ContentEncoding *smithy.Schema
-
-var HeadObjectOutput_ContentLanguage *smithy.Schema
-
-var HeadObjectOutput_ContentType *smithy.Schema
-
-var HeadObjectOutput_ContentRange *smithy.Schema
-
-var HeadObjectOutput_Expires *smithy.Schema
-
-var HeadObjectOutput_WebsiteRedirectLocation *smithy.Schema
-
-var HeadObjectOutput_ServerSideEncryption *smithy.Schema
-
-var HeadObjectOutput_SSECustomerAlgorithm *smithy.Schema
-
-var HeadObjectOutput_SSECustomerKeyMD5 *smithy.Schema
-
-var HeadObjectOutput_SSEKMSKeyId *smithy.Schema
-
-var HeadObjectOutput_BucketKeyEnabled *smithy.Schema
-
-var HeadObjectOutput_StorageClass *smithy.Schema
-
-var HeadObjectOutput_RequestCharged *smithy.Schema
-
-var HeadObjectOutput_ReplicationStatus *smithy.Schema
-
-var HeadObjectOutput_PartsCount *smithy.Schema
-
-var HeadObjectOutput_TagCount *smithy.Schema
-
-var HeadObjectOutput_ObjectLockMode *smithy.Schema
-
-var HeadObjectOutput_ObjectLockRetainUntilDate *smithy.Schema
-
-var HeadObjectOutput_ObjectLockLegalHoldStatus *smithy.Schema
-
-var HealthcheckOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "HealthcheckOutput",
-}, smithy.ShapeTypeStructure, 1)
-var HealthcheckOutput_ok *smithy.Schema
-
-var PutMetricDataInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "PutMetricDataInput",
-}, smithy.ShapeTypeStructure, 4)
-var PutMetricDataInput_Namespace *smithy.Schema
-
-var PutMetricDataInput_MetricData *smithy.Schema
-
-var PutMetricDataInput_EntityMetricData *smithy.Schema
-
-var PutMetricDataInput_StrictEntityValidation *smithy.Schema
-
-var PutObjectRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "PutObjectRequest",
-}, smithy.ShapeTypeStructure, 41)
-var PutObjectRequest_Bucket *smithy.Schema
-
-var PutObjectRequest_Key *smithy.Schema
-
-var PutObjectRequest_Body *smithy.Schema
-
-var PutObjectRequest_ACL *smithy.Schema
-
-var PutObjectRequest_CacheControl *smithy.Schema
-
-var PutObjectRequest_ContentDisposition *smithy.Schema
-
-var PutObjectRequest_ContentEncoding *smithy.Schema
-
-var PutObjectRequest_ContentLanguage *smithy.Schema
-
-var PutObjectRequest_ContentLength *smithy.Schema
-
-var PutObjectRequest_ContentMD5 *smithy.Schema
-
-var PutObjectRequest_ContentType *smithy.Schema
-
-var PutObjectRequest_ChecksumAlgorithm *smithy.Schema
-
-var PutObjectRequest_ChecksumCRC32 *smithy.Schema
-
-var PutObjectRequest_ChecksumCRC32C *smithy.Schema
-
-var PutObjectRequest_ChecksumCRC64NVME *smithy.Schema
-
-var PutObjectRequest_ChecksumSHA1 *smithy.Schema
-
-var PutObjectRequest_ChecksumSHA256 *smithy.Schema
-
-var PutObjectRequest_Expires *smithy.Schema
-
-var PutObjectRequest_IfMatch *smithy.Schema
-
-var PutObjectRequest_IfNoneMatch *smithy.Schema
-
-var PutObjectRequest_GrantFullControl *smithy.Schema
-
-var PutObjectRequest_GrantRead *smithy.Schema
-
-var PutObjectRequest_GrantReadACP *smithy.Schema
-
-var PutObjectRequest_GrantWriteACP *smithy.Schema
-
-var PutObjectRequest_WriteOffsetBytes *smithy.Schema
-
-var PutObjectRequest_Metadata *smithy.Schema
-
-var PutObjectRequest_ServerSideEncryption *smithy.Schema
-
-var PutObjectRequest_StorageClass *smithy.Schema
-
-var PutObjectRequest_WebsiteRedirectLocation *smithy.Schema
-
-var PutObjectRequest_SSECustomerAlgorithm *smithy.Schema
-
-var PutObjectRequest_SSECustomerKey *smithy.Schema
-
-var PutObjectRequest_SSECustomerKeyMD5 *smithy.Schema
-
-var PutObjectRequest_SSEKMSKeyId *smithy.Schema
-
-var PutObjectRequest_SSEKMSEncryptionContext *smithy.Schema
-
-var PutObjectRequest_BucketKeyEnabled *smithy.Schema
-
-var PutObjectRequest_RequestPayer *smithy.Schema
-
-var PutObjectRequest_Tagging *smithy.Schema
-
-var PutObjectRequest_ObjectLockMode *smithy.Schema
-
-var PutObjectRequest_ObjectLockRetainUntilDate *smithy.Schema
-
-var PutObjectRequest_ObjectLockLegalHoldStatus *smithy.Schema
-
-var PutObjectRequest_ExpectedBucketOwner *smithy.Schema
-
-var PutObjectOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sdk.benchmark",
-	Name:      "PutObjectOutput",
-}, smithy.ShapeTypeStructure, 17)
-var PutObjectOutput_Expiration *smithy.Schema
-
-var PutObjectOutput_ETag *smithy.Schema
-
-var PutObjectOutput_ChecksumCRC32 *smithy.Schema
-
-var PutObjectOutput_ChecksumCRC32C *smithy.Schema
-
-var PutObjectOutput_ChecksumCRC64NVME *smithy.Schema
-
-var PutObjectOutput_ChecksumSHA1 *smithy.Schema
-
-var PutObjectOutput_ChecksumSHA256 *smithy.Schema
-
-var PutObjectOutput_ChecksumType *smithy.Schema
-
-var PutObjectOutput_ServerSideEncryption *smithy.Schema
-
-var PutObjectOutput_VersionId *smithy.Schema
-
-var PutObjectOutput_SSECustomerAlgorithm *smithy.Schema
-
-var PutObjectOutput_SSECustomerKeyMD5 *smithy.Schema
-
-var PutObjectOutput_SSEKMSKeyId *smithy.Schema
-
-var PutObjectOutput_SSEKMSEncryptionContext *smithy.Schema
-
-var PutObjectOutput_BucketKeyEnabled *smithy.Schema
-
-var PutObjectOutput_Size *smithy.Schema
-
-var PutObjectOutput_RequestCharged *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	ChecksumAlgorithm_CRC32 = ChecksumAlgorithm.AddMember("CRC32", smithyprelude.Unit)
-
-	ChecksumAlgorithm_CRC32C = ChecksumAlgorithm.AddMember("CRC32C", smithyprelude.Unit)
-
-	ChecksumAlgorithm_SHA1 = ChecksumAlgorithm.AddMember("SHA1", smithyprelude.Unit)
-
-	ChecksumAlgorithm_SHA256 = ChecksumAlgorithm.AddMember("SHA256", smithyprelude.Unit)
-
-	ChecksumAlgorithm_CRC64NVME = ChecksumAlgorithm.AddMember("CRC64NVME", smithyprelude.Unit)
-
-	ChecksumMode_ENABLED = ChecksumMode.AddMember("ENABLED", smithyprelude.Unit)
-
-	_Counts_member = _Counts.AddMember("member", smithyprelude.Double)
-
-	Dimension_Name = Dimension.AddMember("Name", smithyprelude.String)
-
-	Dimension_Value = Dimension.AddMember("Value", smithyprelude.String)
-
-	_Dimensions_member = _Dimensions.AddMember("member", Dimension)
-
-	_EntityKeyAttributesMap_key = _EntityKeyAttributesMap.AddMember("key", smithyprelude.String)
-
-	_EntityKeyAttributesMap_value = _EntityKeyAttributesMap.AddMember("value", smithyprelude.String)
-
-	_EntityAttributesMap_key = _EntityAttributesMap.AddMember("key", smithyprelude.String)
-
-	_EntityAttributesMap_value = _EntityAttributesMap.AddMember("value", smithyprelude.String)
-
-	Entity_KeyAttributes = Entity.AddMember("KeyAttributes", _EntityKeyAttributesMap)
-
-	Entity_Attributes = Entity.AddMember("Attributes", _EntityAttributesMap)
-
-	StatisticSet_SampleCount = StatisticSet.AddMember("SampleCount", smithyprelude.Double)
-
-	StatisticSet_Sum = StatisticSet.AddMember("Sum", smithyprelude.Double)
-
-	StatisticSet_Minimum = StatisticSet.AddMember("Minimum", smithyprelude.Double)
-
-	StatisticSet_Maximum = StatisticSet.AddMember("Maximum", smithyprelude.Double)
-
-	_Values_member = _Values.AddMember("member", smithyprelude.Double)
-
-	StandardUnit_SECONDS = StandardUnit.AddMember("SECONDS", smithyprelude.Unit)
-
-	StandardUnit_MICROSECONDS = StandardUnit.AddMember("MICROSECONDS", smithyprelude.Unit)
-
-	StandardUnit_MILLISECONDS = StandardUnit.AddMember("MILLISECONDS", smithyprelude.Unit)
-
-	StandardUnit_BYTES = StandardUnit.AddMember("BYTES", smithyprelude.Unit)
-
-	StandardUnit_KILOBYTES = StandardUnit.AddMember("KILOBYTES", smithyprelude.Unit)
-
-	StandardUnit_MEGABYTES = StandardUnit.AddMember("MEGABYTES", smithyprelude.Unit)
-
-	StandardUnit_GIGABYTES = StandardUnit.AddMember("GIGABYTES", smithyprelude.Unit)
-
-	StandardUnit_TERABYTES = StandardUnit.AddMember("TERABYTES", smithyprelude.Unit)
-
-	StandardUnit_BITS = StandardUnit.AddMember("BITS", smithyprelude.Unit)
-
-	StandardUnit_KILOBITS = StandardUnit.AddMember("KILOBITS", smithyprelude.Unit)
-
-	StandardUnit_MEGABITS = StandardUnit.AddMember("MEGABITS", smithyprelude.Unit)
-
-	StandardUnit_GIGABITS = StandardUnit.AddMember("GIGABITS", smithyprelude.Unit)
-
-	StandardUnit_TERABITS = StandardUnit.AddMember("TERABITS", smithyprelude.Unit)
-
-	StandardUnit_PERCENT = StandardUnit.AddMember("PERCENT", smithyprelude.Unit)
-
-	StandardUnit_COUNT = StandardUnit.AddMember("COUNT", smithyprelude.Unit)
-
-	StandardUnit_BYTES_SECOND = StandardUnit.AddMember("BYTES_SECOND", smithyprelude.Unit)
-
-	StandardUnit_KILOBYTES_SECOND = StandardUnit.AddMember("KILOBYTES_SECOND", smithyprelude.Unit)
-
-	StandardUnit_MEGABYTES_SECOND = StandardUnit.AddMember("MEGABYTES_SECOND", smithyprelude.Unit)
-
-	StandardUnit_GIGABYTES_SECOND = StandardUnit.AddMember("GIGABYTES_SECOND", smithyprelude.Unit)
-
-	StandardUnit_TERABYTES_SECOND = StandardUnit.AddMember("TERABYTES_SECOND", smithyprelude.Unit)
-
-	StandardUnit_BITS_SECOND = StandardUnit.AddMember("BITS_SECOND", smithyprelude.Unit)
-
-	StandardUnit_KILOBITS_SECOND = StandardUnit.AddMember("KILOBITS_SECOND", smithyprelude.Unit)
-
-	StandardUnit_MEGABITS_SECOND = StandardUnit.AddMember("MEGABITS_SECOND", smithyprelude.Unit)
-
-	StandardUnit_GIGABITS_SECOND = StandardUnit.AddMember("GIGABITS_SECOND", smithyprelude.Unit)
-
-	StandardUnit_TERABITS_SECOND = StandardUnit.AddMember("TERABITS_SECOND", smithyprelude.Unit)
-
-	StandardUnit_COUNT_SECOND = StandardUnit.AddMember("COUNT_SECOND", smithyprelude.Unit)
-
-	StandardUnit_NONE = StandardUnit.AddMember("NONE", smithyprelude.Unit)
-
-	MetricDatum_MetricName = MetricDatum.AddMember("MetricName", smithyprelude.String)
-
-	MetricDatum_Dimensions = MetricDatum.AddMember("Dimensions", _Dimensions)
-
-	MetricDatum_Timestamp = MetricDatum.AddMember("Timestamp", smithyprelude.Timestamp)
-
-	MetricDatum_Value = MetricDatum.AddMember("Value", smithyprelude.Double)
-
-	MetricDatum_StatisticValues = MetricDatum.AddMember("StatisticValues", StatisticSet)
-
-	MetricDatum_Values = MetricDatum.AddMember("Values", _Values)
-
-	MetricDatum_Counts = MetricDatum.AddMember("Counts", _Counts)
-
-	MetricDatum_Unit = MetricDatum.AddMember("Unit", StandardUnit)
-
-	MetricDatum_StorageResolution = MetricDatum.AddMember("StorageResolution", smithyprelude.Integer)
-
-	_MetricData_member = _MetricData.AddMember("member", MetricDatum)
-
-	EntityMetricDatum_Entity = EntityMetricDatum.AddMember("Entity", Entity)
-
-	EntityMetricDatum_MetricData = EntityMetricDatum.AddMember("MetricData", _MetricData)
-
-	_EntityMetricDataList_member = _EntityMetricDataList.AddMember("member", EntityMetricDatum)
-
-	LabelOptions_Timezone = LabelOptions.AddMember("Timezone", smithyprelude.String)
-
-	MessageData_Code = MessageData.AddMember("Code", smithyprelude.String)
-
-	MessageData_Value = MessageData.AddMember("Value", smithyprelude.String)
-
-	_Metadata_key = _Metadata.AddMember("key", smithyprelude.String)
-
-	_Metadata_value = _Metadata.AddMember("value", smithyprelude.String)
-
-	Metric_Namespace = Metric.AddMember("Namespace", smithyprelude.String)
-
-	Metric_MetricName = Metric.AddMember("MetricName", smithyprelude.String)
-
-	Metric_Dimensions = Metric.AddMember("Dimensions", _Dimensions)
-
-	MetricStat_Metric = MetricStat.AddMember("Metric", Metric)
-
-	MetricStat_Period = MetricStat.AddMember("Period", smithyprelude.Integer)
-
-	MetricStat_Stat = MetricStat.AddMember("Stat", smithyprelude.String)
-
-	MetricStat_Unit = MetricStat.AddMember("Unit", StandardUnit)
-
-	MetricDataQuery_Id = MetricDataQuery.AddMember("Id", smithyprelude.String)
-
-	MetricDataQuery_MetricStat = MetricDataQuery.AddMember("MetricStat", MetricStat)
-
-	MetricDataQuery_Expression = MetricDataQuery.AddMember("Expression", smithyprelude.String)
-
-	MetricDataQuery_Label = MetricDataQuery.AddMember("Label", smithyprelude.String)
-
-	MetricDataQuery_ReturnData = MetricDataQuery.AddMember("ReturnData", smithyprelude.Boolean)
-
-	MetricDataQuery_Period = MetricDataQuery.AddMember("Period", smithyprelude.Integer)
-
-	MetricDataQuery_AccountId = MetricDataQuery.AddMember("AccountId", smithyprelude.String)
-
-	_MetricDataQueries_member = _MetricDataQueries.AddMember("member", MetricDataQuery)
-
-	_Timestamps_member = _Timestamps.AddMember("member", smithyprelude.Timestamp)
-
-	StatusCode_COMPLETE = StatusCode.AddMember("COMPLETE", smithyprelude.Unit)
-
-	StatusCode_INTERNAL_ERROR = StatusCode.AddMember("INTERNAL_ERROR", smithyprelude.Unit)
-
-	StatusCode_PARTIAL_DATA = StatusCode.AddMember("PARTIAL_DATA", smithyprelude.Unit)
-
-	StatusCode_FORBIDDEN = StatusCode.AddMember("FORBIDDEN", smithyprelude.Unit)
-
-	_MetricDataResultMessages_member = _MetricDataResultMessages.AddMember("member", MessageData)
-
-	MetricDataResult_Id = MetricDataResult.AddMember("Id", smithyprelude.String)
-
-	MetricDataResult_Label = MetricDataResult.AddMember("Label", smithyprelude.String)
-
-	MetricDataResult_Timestamps = MetricDataResult.AddMember("Timestamps", _Timestamps)
-
-	MetricDataResult_Values = MetricDataResult.AddMember("Values", _Values)
-
-	MetricDataResult_StatusCode = MetricDataResult.AddMember("StatusCode", StatusCode)
-
-	MetricDataResult_Messages = MetricDataResult.AddMember("Messages", _MetricDataResultMessages)
-
-	_MetricDataResults_member = _MetricDataResults.AddMember("member", MetricDataResult)
-
-	ScanBy_TIMESTAMP_DESCENDING = ScanBy.AddMember("TIMESTAMP_DESCENDING", smithyprelude.Unit)
-
-	ScanBy_TIMESTAMP_ASCENDING = ScanBy.AddMember("TIMESTAMP_ASCENDING", smithyprelude.Unit)
-
-	CopyObjectRequest_ACL = CopyObjectRequest.AddMember("ACL", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-acl"})
-
-	CopyObjectRequest_Bucket = CopyObjectRequest.AddMember("Bucket", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	CopyObjectRequest_CacheControl = CopyObjectRequest.AddMember("CacheControl", smithyprelude.String, &smithytraits.HTTPHeader{Name: "Cache-Control"})
-
-	CopyObjectRequest_ChecksumAlgorithm = CopyObjectRequest.AddMember("ChecksumAlgorithm", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-checksum-algorithm"})
-
-	CopyObjectRequest_ContentDisposition = CopyObjectRequest.AddMember("ContentDisposition", smithyprelude.String, &smithytraits.HTTPHeader{Name: "Content-Disposition"})
-
-	CopyObjectRequest_ContentEncoding = CopyObjectRequest.AddMember("ContentEncoding", smithyprelude.String, &smithytraits.HTTPHeader{Name: "Content-Encoding"})
-
-	CopyObjectRequest_ContentLanguage = CopyObjectRequest.AddMember("ContentLanguage", smithyprelude.String, &smithytraits.HTTPHeader{Name: "Content-Language"})
-
-	CopyObjectRequest_ContentType = CopyObjectRequest.AddMember("ContentType", smithyprelude.String, &smithytraits.HTTPHeader{Name: "Content-Type"})
-
-	CopyObjectRequest_CopySource = CopyObjectRequest.AddMember("CopySource", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-copy-source"})
-
-	CopyObjectRequest_CopySourceIfMatch = CopyObjectRequest.AddMember("CopySourceIfMatch", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-copy-source-if-match"})
-
-	CopyObjectRequest_CopySourceIfModifiedSince = CopyObjectRequest.AddMember("CopySourceIfModifiedSince", smithyprelude.Timestamp, &smithytraits.HTTPHeader{Name: "x-amz-copy-source-if-modified-since"})
-
-	CopyObjectRequest_CopySourceIfNoneMatch = CopyObjectRequest.AddMember("CopySourceIfNoneMatch", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-copy-source-if-none-match"})
-
-	CopyObjectRequest_CopySourceIfUnmodifiedSince = CopyObjectRequest.AddMember("CopySourceIfUnmodifiedSince", smithyprelude.Timestamp, &smithytraits.HTTPHeader{Name: "x-amz-copy-source-if-unmodified-since"})
-
-	CopyObjectRequest_Expires = CopyObjectRequest.AddMember("Expires", smithyprelude.Timestamp, &smithytraits.HTTPHeader{Name: "Expires"})
-
-	CopyObjectRequest_GrantFullControl = CopyObjectRequest.AddMember("GrantFullControl", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-grant-full-control"})
-
-	CopyObjectRequest_GrantRead = CopyObjectRequest.AddMember("GrantRead", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-grant-read"})
-
-	CopyObjectRequest_GrantReadACP = CopyObjectRequest.AddMember("GrantReadACP", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-grant-read-acp"})
-
-	CopyObjectRequest_GrantWriteACP = CopyObjectRequest.AddMember("GrantWriteACP", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-grant-write-acp"})
-
-	CopyObjectRequest_IfMatch = CopyObjectRequest.AddMember("IfMatch", smithyprelude.String, &smithytraits.HTTPHeader{Name: "If-Match"})
-
-	CopyObjectRequest_IfNoneMatch = CopyObjectRequest.AddMember("IfNoneMatch", smithyprelude.String, &smithytraits.HTTPHeader{Name: "If-None-Match"})
-
-	CopyObjectRequest_Key = CopyObjectRequest.AddMember("Key", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	CopyObjectRequest_MetadataDirective = CopyObjectRequest.AddMember("MetadataDirective", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-metadata-directive"})
-
-	CopyObjectRequest_TaggingDirective = CopyObjectRequest.AddMember("TaggingDirective", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-tagging-directive"})
-
-	CopyObjectRequest_ServerSideEncryption = CopyObjectRequest.AddMember("ServerSideEncryption", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption"})
-
-	CopyObjectRequest_StorageClass = CopyObjectRequest.AddMember("StorageClass", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-storage-class"})
-
-	CopyObjectRequest_WebsiteRedirectLocation = CopyObjectRequest.AddMember("WebsiteRedirectLocation", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-website-redirect-location"})
-
-	CopyObjectRequest_SSECustomerAlgorithm = CopyObjectRequest.AddMember("SSECustomerAlgorithm", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-customer-algorithm"})
-
-	CopyObjectRequest_SSECustomerKey = CopyObjectRequest.AddMember("SSECustomerKey", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-customer-key"})
-
-	CopyObjectRequest_SSECustomerKeyMD5 = CopyObjectRequest.AddMember("SSECustomerKeyMD5", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-customer-key-MD5"})
-
-	CopyObjectRequest_SSEKMSKeyId = CopyObjectRequest.AddMember("SSEKMSKeyId", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-aws-kms-key-id"})
-
-	CopyObjectRequest_SSEKMSEncryptionContext = CopyObjectRequest.AddMember("SSEKMSEncryptionContext", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-context"})
-
-	CopyObjectRequest_BucketKeyEnabled = CopyObjectRequest.AddMember("BucketKeyEnabled", smithyprelude.Boolean, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-bucket-key-enabled"})
-
-	CopyObjectRequest_CopySourceSSECustomerAlgorithm = CopyObjectRequest.AddMember("CopySourceSSECustomerAlgorithm", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-copy-source-server-side-encryption-customer-algorithm"})
-
-	CopyObjectRequest_CopySourceSSECustomerKey = CopyObjectRequest.AddMember("CopySourceSSECustomerKey", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-copy-source-server-side-encryption-customer-key"})
-
-	CopyObjectRequest_CopySourceSSECustomerKeyMD5 = CopyObjectRequest.AddMember("CopySourceSSECustomerKeyMD5", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-copy-source-server-side-encryption-customer-key-MD5"})
-
-	CopyObjectRequest_RequestPayer = CopyObjectRequest.AddMember("RequestPayer", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-request-payer"})
-
-	CopyObjectRequest_Tagging = CopyObjectRequest.AddMember("Tagging", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-tagging"})
-
-	CopyObjectRequest_ObjectLockMode = CopyObjectRequest.AddMember("ObjectLockMode", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-object-lock-mode"})
-
-	CopyObjectRequest_ObjectLockRetainUntilDate = CopyObjectRequest.AddMember("ObjectLockRetainUntilDate", smithyprelude.Timestamp, &smithytraits.HTTPHeader{Name: "x-amz-object-lock-retain-until-date"})
-
-	CopyObjectRequest_ObjectLockLegalHoldStatus = CopyObjectRequest.AddMember("ObjectLockLegalHoldStatus", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-object-lock-legal-hold"})
-
-	CopyObjectRequest_ExpectedBucketOwner = CopyObjectRequest.AddMember("ExpectedBucketOwner", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-expected-bucket-owner"})
-
-	CopyObjectRequest_ExpectedSourceBucketOwner = CopyObjectRequest.AddMember("ExpectedSourceBucketOwner", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-source-expected-bucket-owner"})
-
-	CopyObjectOutput_Expiration = CopyObjectOutput.AddMember("Expiration", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-expiration"})
-
-	CopyObjectOutput_CopySourceVersionId = CopyObjectOutput.AddMember("CopySourceVersionId", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-copy-source-version-id"})
-
-	CopyObjectOutput_VersionId = CopyObjectOutput.AddMember("VersionId", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-version-id"})
-
-	CopyObjectOutput_ServerSideEncryption = CopyObjectOutput.AddMember("ServerSideEncryption", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption"})
-
-	CopyObjectOutput_SSECustomerAlgorithm = CopyObjectOutput.AddMember("SSECustomerAlgorithm", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-customer-algorithm"})
-
-	CopyObjectOutput_SSECustomerKeyMD5 = CopyObjectOutput.AddMember("SSECustomerKeyMD5", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-customer-key-MD5"})
-
-	CopyObjectOutput_SSEKMSKeyId = CopyObjectOutput.AddMember("SSEKMSKeyId", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-aws-kms-key-id"})
-
-	CopyObjectOutput_SSEKMSEncryptionContext = CopyObjectOutput.AddMember("SSEKMSEncryptionContext", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-context"})
-
-	CopyObjectOutput_BucketKeyEnabled = CopyObjectOutput.AddMember("BucketKeyEnabled", smithyprelude.Boolean, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-bucket-key-enabled"})
-
-	CopyObjectOutput_RequestCharged = CopyObjectOutput.AddMember("RequestCharged", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-request-charged"})
-
-	CopyObjectOutput_ETag = CopyObjectOutput.AddMember("ETag", smithyprelude.String)
-
-	CopyObjectOutput_LastModified = CopyObjectOutput.AddMember("LastModified", smithyprelude.Timestamp)
-
-	CopyObjectOutput_ChecksumType = CopyObjectOutput.AddMember("ChecksumType", smithyprelude.String)
-
-	CopyObjectOutput_ChecksumCRC32 = CopyObjectOutput.AddMember("ChecksumCRC32", smithyprelude.String)
-
-	CopyObjectOutput_ChecksumCRC32C = CopyObjectOutput.AddMember("ChecksumCRC32C", smithyprelude.String)
-
-	CopyObjectOutput_ChecksumCRC64NVME = CopyObjectOutput.AddMember("ChecksumCRC64NVME", smithyprelude.String)
-
-	CopyObjectOutput_ChecksumSHA1 = CopyObjectOutput.AddMember("ChecksumSHA1", smithyprelude.String)
-
-	CopyObjectOutput_ChecksumSHA256 = CopyObjectOutput.AddMember("ChecksumSHA256", smithyprelude.String)
-
-	GetMetricDataInput_MetricDataQueries = GetMetricDataInput.AddMember("MetricDataQueries", _MetricDataQueries)
-
-	GetMetricDataInput_StartTime = GetMetricDataInput.AddMember("StartTime", smithyprelude.Timestamp)
-
-	GetMetricDataInput_EndTime = GetMetricDataInput.AddMember("EndTime", smithyprelude.Timestamp)
-
-	GetMetricDataInput_NextToken = GetMetricDataInput.AddMember("NextToken", smithyprelude.String)
-
-	GetMetricDataInput_ScanBy = GetMetricDataInput.AddMember("ScanBy", ScanBy)
-
-	GetMetricDataInput_MaxDatapoints = GetMetricDataInput.AddMember("MaxDatapoints", smithyprelude.Integer)
-
-	GetMetricDataInput_LabelOptions = GetMetricDataInput.AddMember("LabelOptions", LabelOptions)
-
-	GetMetricDataOutput_MetricDataResults = GetMetricDataOutput.AddMember("MetricDataResults", _MetricDataResults)
-
-	GetMetricDataOutput_NextToken = GetMetricDataOutput.AddMember("NextToken", smithyprelude.String)
-
-	GetMetricDataOutput_Messages = GetMetricDataOutput.AddMember("Messages", _MetricDataResultMessages)
-
-	GetObjectRequest_Bucket = GetObjectRequest.AddMember("Bucket", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	GetObjectRequest_Key = GetObjectRequest.AddMember("Key", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	GetObjectRequest_IfMatch = GetObjectRequest.AddMember("IfMatch", smithyprelude.String, &smithytraits.HTTPHeader{Name: "If-Match"})
-
-	GetObjectRequest_IfModifiedSince = GetObjectRequest.AddMember("IfModifiedSince", smithyprelude.Timestamp, &smithytraits.HTTPHeader{Name: "If-Modified-Since"})
-
-	GetObjectRequest_IfNoneMatch = GetObjectRequest.AddMember("IfNoneMatch", smithyprelude.String, &smithytraits.HTTPHeader{Name: "If-None-Match"})
-
-	GetObjectRequest_IfUnmodifiedSince = GetObjectRequest.AddMember("IfUnmodifiedSince", smithyprelude.Timestamp, &smithytraits.HTTPHeader{Name: "If-Unmodified-Since"})
-
-	GetObjectRequest_Range = GetObjectRequest.AddMember("Range", smithyprelude.String, &smithytraits.HTTPHeader{Name: "Range"})
-
-	GetObjectRequest_ResponseCacheControl = GetObjectRequest.AddMember("ResponseCacheControl", smithyprelude.String, &smithytraits.HTTPQuery{Name: "response-cache-control"})
-
-	GetObjectRequest_ResponseContentDisposition = GetObjectRequest.AddMember("ResponseContentDisposition", smithyprelude.String, &smithytraits.HTTPQuery{Name: "response-content-disposition"})
-
-	GetObjectRequest_ResponseContentEncoding = GetObjectRequest.AddMember("ResponseContentEncoding", smithyprelude.String, &smithytraits.HTTPQuery{Name: "response-content-encoding"})
-
-	GetObjectRequest_ResponseContentLanguage = GetObjectRequest.AddMember("ResponseContentLanguage", smithyprelude.String, &smithytraits.HTTPQuery{Name: "response-content-language"})
-
-	GetObjectRequest_ResponseContentType = GetObjectRequest.AddMember("ResponseContentType", smithyprelude.String, &smithytraits.HTTPQuery{Name: "response-content-type"})
-
-	GetObjectRequest_ResponseExpires = GetObjectRequest.AddMember("ResponseExpires", smithyprelude.Timestamp, &smithytraits.HTTPQuery{Name: "response-expires"})
-
-	GetObjectRequest_VersionId = GetObjectRequest.AddMember("VersionId", smithyprelude.String, &smithytraits.HTTPQuery{Name: "versionId"})
-
-	GetObjectRequest_SSECustomerAlgorithm = GetObjectRequest.AddMember("SSECustomerAlgorithm", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-customer-algorithm"})
-
-	GetObjectRequest_SSECustomerKey = GetObjectRequest.AddMember("SSECustomerKey", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-customer-key"})
-
-	GetObjectRequest_SSECustomerKeyMD5 = GetObjectRequest.AddMember("SSECustomerKeyMD5", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-customer-key-MD5"})
-
-	GetObjectRequest_RequestPayer = GetObjectRequest.AddMember("RequestPayer", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-request-payer"})
-
-	GetObjectRequest_PartNumber = GetObjectRequest.AddMember("PartNumber", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "partNumber"})
-
-	GetObjectRequest_ExpectedBucketOwner = GetObjectRequest.AddMember("ExpectedBucketOwner", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-expected-bucket-owner"})
-
-	GetObjectRequest_ChecksumMode = GetObjectRequest.AddMember("ChecksumMode", ChecksumMode, &smithytraits.HTTPHeader{Name: "x-amz-checksum-mode"})
-
-	GetObjectOutput_Body = GetObjectOutput.AddMember("Body", smithyprelude.Blob, &smithytraits.HTTPPayload{})
-
-	GetObjectOutput_DeleteMarker = GetObjectOutput.AddMember("DeleteMarker", smithyprelude.Boolean, &smithytraits.HTTPHeader{Name: "x-amz-delete-marker"})
-
-	GetObjectOutput_AcceptRanges = GetObjectOutput.AddMember("AcceptRanges", smithyprelude.String, &smithytraits.HTTPHeader{Name: "accept-ranges"})
-
-	GetObjectOutput_Expiration = GetObjectOutput.AddMember("Expiration", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-expiration"})
-
-	GetObjectOutput_Restore = GetObjectOutput.AddMember("Restore", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-restore"})
-
-	GetObjectOutput_LastModified = GetObjectOutput.AddMember("LastModified", smithyprelude.Timestamp, &smithytraits.HTTPHeader{Name: "Last-Modified"})
-
-	GetObjectOutput_ContentLength = GetObjectOutput.AddMember("ContentLength", smithyprelude.Long, &smithytraits.HTTPHeader{Name: "Content-Length"})
-
-	GetObjectOutput_ETag = GetObjectOutput.AddMember("ETag", smithyprelude.String, &smithytraits.HTTPHeader{Name: "ETag"})
-
-	GetObjectOutput_ChecksumCRC32 = GetObjectOutput.AddMember("ChecksumCRC32", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-checksum-crc32"})
-
-	GetObjectOutput_ChecksumCRC32C = GetObjectOutput.AddMember("ChecksumCRC32C", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-checksum-crc32c"})
-
-	GetObjectOutput_ChecksumCRC64NVME = GetObjectOutput.AddMember("ChecksumCRC64NVME", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-checksum-crc64nvme"})
-
-	GetObjectOutput_ChecksumSHA1 = GetObjectOutput.AddMember("ChecksumSHA1", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-checksum-sha1"})
-
-	GetObjectOutput_ChecksumSHA256 = GetObjectOutput.AddMember("ChecksumSHA256", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-checksum-sha256"})
-
-	GetObjectOutput_ChecksumType = GetObjectOutput.AddMember("ChecksumType", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-checksum-type"})
-
-	GetObjectOutput_MissingMeta = GetObjectOutput.AddMember("MissingMeta", smithyprelude.Integer, &smithytraits.HTTPHeader{Name: "x-amz-missing-meta"})
-
-	GetObjectOutput_VersionId = GetObjectOutput.AddMember("VersionId", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-version-id"})
-
-	GetObjectOutput_CacheControl = GetObjectOutput.AddMember("CacheControl", smithyprelude.String, &smithytraits.HTTPHeader{Name: "Cache-Control"})
-
-	GetObjectOutput_ContentDisposition = GetObjectOutput.AddMember("ContentDisposition", smithyprelude.String, &smithytraits.HTTPHeader{Name: "Content-Disposition"})
-
-	GetObjectOutput_ContentEncoding = GetObjectOutput.AddMember("ContentEncoding", smithyprelude.String, &smithytraits.HTTPHeader{Name: "Content-Encoding"})
-
-	GetObjectOutput_ContentLanguage = GetObjectOutput.AddMember("ContentLanguage", smithyprelude.String, &smithytraits.HTTPHeader{Name: "Content-Language"})
-
-	GetObjectOutput_ContentType = GetObjectOutput.AddMember("ContentType", smithyprelude.String, &smithytraits.HTTPHeader{Name: "Content-Type"})
-
-	GetObjectOutput_Expires = GetObjectOutput.AddMember("Expires", smithyprelude.Timestamp, &smithytraits.HTTPHeader{Name: "Expires"})
-
-	GetObjectOutput_WebsiteRedirectLocation = GetObjectOutput.AddMember("WebsiteRedirectLocation", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-website-redirect-location"})
-
-	GetObjectOutput_ServerSideEncryption = GetObjectOutput.AddMember("ServerSideEncryption", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption"})
-
-	GetObjectOutput_SSECustomerAlgorithm = GetObjectOutput.AddMember("SSECustomerAlgorithm", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-customer-algorithm"})
-
-	GetObjectOutput_SSECustomerKeyMD5 = GetObjectOutput.AddMember("SSECustomerKeyMD5", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-customer-key-MD5"})
-
-	GetObjectOutput_SSEKMSKeyId = GetObjectOutput.AddMember("SSEKMSKeyId", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-aws-kms-key-id"})
-
-	GetObjectOutput_BucketKeyEnabled = GetObjectOutput.AddMember("BucketKeyEnabled", smithyprelude.Boolean, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-bucket-key-enabled"})
-
-	GetObjectOutput_StorageClass = GetObjectOutput.AddMember("StorageClass", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-storage-class"})
-
-	GetObjectOutput_RequestCharged = GetObjectOutput.AddMember("RequestCharged", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-request-charged"})
-
-	GetObjectOutput_ReplicationStatus = GetObjectOutput.AddMember("ReplicationStatus", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-replication-status"})
-
-	GetObjectOutput_PartsCount = GetObjectOutput.AddMember("PartsCount", smithyprelude.Integer, &smithytraits.HTTPHeader{Name: "x-amz-mp-parts-count"})
-
-	GetObjectOutput_TagCount = GetObjectOutput.AddMember("TagCount", smithyprelude.Integer, &smithytraits.HTTPHeader{Name: "x-amz-tagging-count"})
-
-	GetObjectOutput_ObjectLockMode = GetObjectOutput.AddMember("ObjectLockMode", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-object-lock-mode"})
-
-	GetObjectOutput_ObjectLockRetainUntilDate = GetObjectOutput.AddMember("ObjectLockRetainUntilDate", smithyprelude.Timestamp, &smithytraits.HTTPHeader{Name: "x-amz-object-lock-retain-until-date"})
-
-	GetObjectOutput_ObjectLockLegalHoldStatus = GetObjectOutput.AddMember("ObjectLockLegalHoldStatus", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-object-lock-legal-hold"})
-
-	HeadObjectRequest_Bucket = HeadObjectRequest.AddMember("Bucket", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	HeadObjectRequest_IfMatch = HeadObjectRequest.AddMember("IfMatch", smithyprelude.String, &smithytraits.HTTPHeader{Name: "If-Match"})
-
-	HeadObjectRequest_IfModifiedSince = HeadObjectRequest.AddMember("IfModifiedSince", smithyprelude.Timestamp, &smithytraits.HTTPHeader{Name: "If-Modified-Since"})
-
-	HeadObjectRequest_IfNoneMatch = HeadObjectRequest.AddMember("IfNoneMatch", smithyprelude.String, &smithytraits.HTTPHeader{Name: "If-None-Match"})
-
-	HeadObjectRequest_IfUnmodifiedSince = HeadObjectRequest.AddMember("IfUnmodifiedSince", smithyprelude.Timestamp, &smithytraits.HTTPHeader{Name: "If-Unmodified-Since"})
-
-	HeadObjectRequest_Key = HeadObjectRequest.AddMember("Key", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	HeadObjectRequest_Range = HeadObjectRequest.AddMember("Range", smithyprelude.String, &smithytraits.HTTPHeader{Name: "Range"})
-
-	HeadObjectRequest_ResponseCacheControl = HeadObjectRequest.AddMember("ResponseCacheControl", smithyprelude.String, &smithytraits.HTTPQuery{Name: "response-cache-control"})
-
-	HeadObjectRequest_ResponseContentDisposition = HeadObjectRequest.AddMember("ResponseContentDisposition", smithyprelude.String, &smithytraits.HTTPQuery{Name: "response-content-disposition"})
-
-	HeadObjectRequest_ResponseContentEncoding = HeadObjectRequest.AddMember("ResponseContentEncoding", smithyprelude.String, &smithytraits.HTTPQuery{Name: "response-content-encoding"})
-
-	HeadObjectRequest_ResponseContentLanguage = HeadObjectRequest.AddMember("ResponseContentLanguage", smithyprelude.String, &smithytraits.HTTPQuery{Name: "response-content-language"})
-
-	HeadObjectRequest_ResponseContentType = HeadObjectRequest.AddMember("ResponseContentType", smithyprelude.String, &smithytraits.HTTPQuery{Name: "response-content-type"})
-
-	HeadObjectRequest_ResponseExpires = HeadObjectRequest.AddMember("ResponseExpires", smithyprelude.Timestamp, &smithytraits.HTTPQuery{Name: "response-expires"})
-
-	HeadObjectRequest_VersionId = HeadObjectRequest.AddMember("VersionId", smithyprelude.String, &smithytraits.HTTPQuery{Name: "versionId"})
-
-	HeadObjectRequest_SSECustomerAlgorithm = HeadObjectRequest.AddMember("SSECustomerAlgorithm", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-customer-algorithm"})
-
-	HeadObjectRequest_SSECustomerKey = HeadObjectRequest.AddMember("SSECustomerKey", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-customer-key"})
-
-	HeadObjectRequest_SSECustomerKeyMD5 = HeadObjectRequest.AddMember("SSECustomerKeyMD5", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-customer-key-MD5"})
-
-	HeadObjectRequest_RequestPayer = HeadObjectRequest.AddMember("RequestPayer", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-request-payer"})
-
-	HeadObjectRequest_PartNumber = HeadObjectRequest.AddMember("PartNumber", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "partNumber"})
-
-	HeadObjectRequest_ExpectedBucketOwner = HeadObjectRequest.AddMember("ExpectedBucketOwner", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-expected-bucket-owner"})
-
-	HeadObjectRequest_ChecksumMode = HeadObjectRequest.AddMember("ChecksumMode", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-checksum-mode"})
-
-	HeadObjectOutput_DeleteMarker = HeadObjectOutput.AddMember("DeleteMarker", smithyprelude.Boolean, &smithytraits.HTTPHeader{Name: "x-amz-delete-marker"})
-
-	HeadObjectOutput_AcceptRanges = HeadObjectOutput.AddMember("AcceptRanges", smithyprelude.String, &smithytraits.HTTPHeader{Name: "accept-ranges"})
-
-	HeadObjectOutput_Expiration = HeadObjectOutput.AddMember("Expiration", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-expiration"})
-
-	HeadObjectOutput_Restore = HeadObjectOutput.AddMember("Restore", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-restore"})
-
-	HeadObjectOutput_ArchiveStatus = HeadObjectOutput.AddMember("ArchiveStatus", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-archive-status"})
-
-	HeadObjectOutput_LastModified = HeadObjectOutput.AddMember("LastModified", smithyprelude.Timestamp, &smithytraits.HTTPHeader{Name: "Last-Modified"})
-
-	HeadObjectOutput_ContentLength = HeadObjectOutput.AddMember("ContentLength", smithyprelude.Long, &smithytraits.HTTPHeader{Name: "Content-Length"})
-
-	HeadObjectOutput_ChecksumCRC32 = HeadObjectOutput.AddMember("ChecksumCRC32", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-checksum-crc32"})
-
-	HeadObjectOutput_ChecksumCRC32C = HeadObjectOutput.AddMember("ChecksumCRC32C", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-checksum-crc32c"})
-
-	HeadObjectOutput_ChecksumCRC64NVME = HeadObjectOutput.AddMember("ChecksumCRC64NVME", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-checksum-crc64nvme"})
-
-	HeadObjectOutput_ChecksumSHA1 = HeadObjectOutput.AddMember("ChecksumSHA1", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-checksum-sha1"})
-
-	HeadObjectOutput_ChecksumSHA256 = HeadObjectOutput.AddMember("ChecksumSHA256", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-checksum-sha256"})
-
-	HeadObjectOutput_ChecksumType = HeadObjectOutput.AddMember("ChecksumType", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-checksum-type"})
-
-	HeadObjectOutput_ETag = HeadObjectOutput.AddMember("ETag", smithyprelude.String, &smithytraits.HTTPHeader{Name: "ETag"})
-
-	HeadObjectOutput_MissingMeta = HeadObjectOutput.AddMember("MissingMeta", smithyprelude.Integer, &smithytraits.HTTPHeader{Name: "x-amz-missing-meta"})
-
-	HeadObjectOutput_VersionId = HeadObjectOutput.AddMember("VersionId", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-version-id"})
-
-	HeadObjectOutput_CacheControl = HeadObjectOutput.AddMember("CacheControl", smithyprelude.String, &smithytraits.HTTPHeader{Name: "Cache-Control"})
-
-	HeadObjectOutput_ContentDisposition = HeadObjectOutput.AddMember("ContentDisposition", smithyprelude.String, &smithytraits.HTTPHeader{Name: "Content-Disposition"})
-
-	HeadObjectOutput_ContentEncoding = HeadObjectOutput.AddMember("ContentEncoding", smithyprelude.String, &smithytraits.HTTPHeader{Name: "Content-Encoding"})
-
-	HeadObjectOutput_ContentLanguage = HeadObjectOutput.AddMember("ContentLanguage", smithyprelude.String, &smithytraits.HTTPHeader{Name: "Content-Language"})
-
-	HeadObjectOutput_ContentType = HeadObjectOutput.AddMember("ContentType", smithyprelude.String, &smithytraits.HTTPHeader{Name: "Content-Type"})
-
-	HeadObjectOutput_ContentRange = HeadObjectOutput.AddMember("ContentRange", smithyprelude.String, &smithytraits.HTTPHeader{Name: "Content-Range"})
-
-	HeadObjectOutput_Expires = HeadObjectOutput.AddMember("Expires", smithyprelude.Timestamp, &smithytraits.HTTPHeader{Name: "Expires"})
-
-	HeadObjectOutput_WebsiteRedirectLocation = HeadObjectOutput.AddMember("WebsiteRedirectLocation", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-website-redirect-location"})
-
-	HeadObjectOutput_ServerSideEncryption = HeadObjectOutput.AddMember("ServerSideEncryption", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption"})
-
-	HeadObjectOutput_SSECustomerAlgorithm = HeadObjectOutput.AddMember("SSECustomerAlgorithm", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-customer-algorithm"})
-
-	HeadObjectOutput_SSECustomerKeyMD5 = HeadObjectOutput.AddMember("SSECustomerKeyMD5", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-customer-key-MD5"})
-
-	HeadObjectOutput_SSEKMSKeyId = HeadObjectOutput.AddMember("SSEKMSKeyId", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-aws-kms-key-id"})
-
-	HeadObjectOutput_BucketKeyEnabled = HeadObjectOutput.AddMember("BucketKeyEnabled", smithyprelude.Boolean, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-bucket-key-enabled"})
-
-	HeadObjectOutput_StorageClass = HeadObjectOutput.AddMember("StorageClass", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-storage-class"})
-
-	HeadObjectOutput_RequestCharged = HeadObjectOutput.AddMember("RequestCharged", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-request-charged"})
-
-	HeadObjectOutput_ReplicationStatus = HeadObjectOutput.AddMember("ReplicationStatus", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-replication-status"})
-
-	HeadObjectOutput_PartsCount = HeadObjectOutput.AddMember("PartsCount", smithyprelude.Integer, &smithytraits.HTTPHeader{Name: "x-amz-mp-parts-count"})
-
-	HeadObjectOutput_TagCount = HeadObjectOutput.AddMember("TagCount", smithyprelude.Integer, &smithytraits.HTTPHeader{Name: "x-amz-tagging-count"})
-
-	HeadObjectOutput_ObjectLockMode = HeadObjectOutput.AddMember("ObjectLockMode", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-object-lock-mode"})
-
-	HeadObjectOutput_ObjectLockRetainUntilDate = HeadObjectOutput.AddMember("ObjectLockRetainUntilDate", smithyprelude.Timestamp, &smithytraits.HTTPHeader{Name: "x-amz-object-lock-retain-until-date"})
-
-	HeadObjectOutput_ObjectLockLegalHoldStatus = HeadObjectOutput.AddMember("ObjectLockLegalHoldStatus", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-object-lock-legal-hold"})
-
-	HealthcheckOutput_ok = HealthcheckOutput.AddMember("ok", smithyprelude.String)
-
-	PutMetricDataInput_Namespace = PutMetricDataInput.AddMember("Namespace", smithyprelude.String)
-
-	PutMetricDataInput_MetricData = PutMetricDataInput.AddMember("MetricData", _MetricData)
-
-	PutMetricDataInput_EntityMetricData = PutMetricDataInput.AddMember("EntityMetricData", _EntityMetricDataList)
-
-	PutMetricDataInput_StrictEntityValidation = PutMetricDataInput.AddMember("StrictEntityValidation", smithyprelude.Boolean)
-
-	PutObjectRequest_Bucket = PutObjectRequest.AddMember("Bucket", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	PutObjectRequest_Key = PutObjectRequest.AddMember("Key", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	PutObjectRequest_Body = PutObjectRequest.AddMember("Body", smithyprelude.Blob, &smithytraits.HTTPPayload{})
-
-	PutObjectRequest_ACL = PutObjectRequest.AddMember("ACL", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-acl"})
-
-	PutObjectRequest_CacheControl = PutObjectRequest.AddMember("CacheControl", smithyprelude.String, &smithytraits.HTTPHeader{Name: "Cache-Control"})
-
-	PutObjectRequest_ContentDisposition = PutObjectRequest.AddMember("ContentDisposition", smithyprelude.String, &smithytraits.HTTPHeader{Name: "Content-Disposition"})
-
-	PutObjectRequest_ContentEncoding = PutObjectRequest.AddMember("ContentEncoding", smithyprelude.String, &smithytraits.HTTPHeader{Name: "Content-Encoding"})
-
-	PutObjectRequest_ContentLanguage = PutObjectRequest.AddMember("ContentLanguage", smithyprelude.String, &smithytraits.HTTPHeader{Name: "Content-Language"})
-
-	PutObjectRequest_ContentLength = PutObjectRequest.AddMember("ContentLength", smithyprelude.Long, &smithytraits.HTTPHeader{Name: "Content-Length"})
-
-	PutObjectRequest_ContentMD5 = PutObjectRequest.AddMember("ContentMD5", smithyprelude.String, &smithytraits.HTTPHeader{Name: "Content-MD5"})
-
-	PutObjectRequest_ContentType = PutObjectRequest.AddMember("ContentType", smithyprelude.String, &smithytraits.HTTPHeader{Name: "Content-Type"})
-
-	PutObjectRequest_ChecksumAlgorithm = PutObjectRequest.AddMember("ChecksumAlgorithm", ChecksumAlgorithm, &smithytraits.HTTPHeader{Name: "x-amz-sdk-checksum-algorithm"})
-
-	PutObjectRequest_ChecksumCRC32 = PutObjectRequest.AddMember("ChecksumCRC32", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-checksum-crc32"})
-
-	PutObjectRequest_ChecksumCRC32C = PutObjectRequest.AddMember("ChecksumCRC32C", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-checksum-crc32c"})
-
-	PutObjectRequest_ChecksumCRC64NVME = PutObjectRequest.AddMember("ChecksumCRC64NVME", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-checksum-crc64nvme"})
-
-	PutObjectRequest_ChecksumSHA1 = PutObjectRequest.AddMember("ChecksumSHA1", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-checksum-sha1"})
-
-	PutObjectRequest_ChecksumSHA256 = PutObjectRequest.AddMember("ChecksumSHA256", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-checksum-sha256"})
-
-	PutObjectRequest_Expires = PutObjectRequest.AddMember("Expires", smithyprelude.Timestamp, &smithytraits.HTTPHeader{Name: "Expires"})
-
-	PutObjectRequest_IfMatch = PutObjectRequest.AddMember("IfMatch", smithyprelude.String, &smithytraits.HTTPHeader{Name: "If-Match"})
-
-	PutObjectRequest_IfNoneMatch = PutObjectRequest.AddMember("IfNoneMatch", smithyprelude.String, &smithytraits.HTTPHeader{Name: "If-None-Match"})
-
-	PutObjectRequest_GrantFullControl = PutObjectRequest.AddMember("GrantFullControl", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-grant-full-control"})
-
-	PutObjectRequest_GrantRead = PutObjectRequest.AddMember("GrantRead", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-grant-read"})
-
-	PutObjectRequest_GrantReadACP = PutObjectRequest.AddMember("GrantReadACP", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-grant-read-acp"})
-
-	PutObjectRequest_GrantWriteACP = PutObjectRequest.AddMember("GrantWriteACP", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-grant-write-acp"})
-
-	PutObjectRequest_WriteOffsetBytes = PutObjectRequest.AddMember("WriteOffsetBytes", smithyprelude.Long, &smithytraits.HTTPHeader{Name: "x-amz-write-offset-bytes"})
-
-	PutObjectRequest_Metadata = PutObjectRequest.AddMember("Metadata", _Metadata, &smithytraits.HTTPPrefixHeaders{Prefix: "x-amz-meta-"})
-
-	PutObjectRequest_ServerSideEncryption = PutObjectRequest.AddMember("ServerSideEncryption", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption"})
-
-	PutObjectRequest_StorageClass = PutObjectRequest.AddMember("StorageClass", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-storage-class"})
-
-	PutObjectRequest_WebsiteRedirectLocation = PutObjectRequest.AddMember("WebsiteRedirectLocation", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-website-redirect-location"})
-
-	PutObjectRequest_SSECustomerAlgorithm = PutObjectRequest.AddMember("SSECustomerAlgorithm", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-customer-algorithm"})
-
-	PutObjectRequest_SSECustomerKey = PutObjectRequest.AddMember("SSECustomerKey", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-customer-key"})
-
-	PutObjectRequest_SSECustomerKeyMD5 = PutObjectRequest.AddMember("SSECustomerKeyMD5", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-customer-key-MD5"})
-
-	PutObjectRequest_SSEKMSKeyId = PutObjectRequest.AddMember("SSEKMSKeyId", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-aws-kms-key-id"})
-
-	PutObjectRequest_SSEKMSEncryptionContext = PutObjectRequest.AddMember("SSEKMSEncryptionContext", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-context"})
-
-	PutObjectRequest_BucketKeyEnabled = PutObjectRequest.AddMember("BucketKeyEnabled", smithyprelude.Boolean, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-bucket-key-enabled"})
-
-	PutObjectRequest_RequestPayer = PutObjectRequest.AddMember("RequestPayer", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-request-payer"})
-
-	PutObjectRequest_Tagging = PutObjectRequest.AddMember("Tagging", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-tagging"})
-
-	PutObjectRequest_ObjectLockMode = PutObjectRequest.AddMember("ObjectLockMode", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-object-lock-mode"})
-
-	PutObjectRequest_ObjectLockRetainUntilDate = PutObjectRequest.AddMember("ObjectLockRetainUntilDate", smithyprelude.Timestamp, &smithytraits.HTTPHeader{Name: "x-amz-object-lock-retain-until-date"})
-
-	PutObjectRequest_ObjectLockLegalHoldStatus = PutObjectRequest.AddMember("ObjectLockLegalHoldStatus", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-object-lock-legal-hold"})
-
-	PutObjectRequest_ExpectedBucketOwner = PutObjectRequest.AddMember("ExpectedBucketOwner", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-expected-bucket-owner"})
-
-	PutObjectOutput_Expiration = PutObjectOutput.AddMember("Expiration", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-expiration"})
-
-	PutObjectOutput_ETag = PutObjectOutput.AddMember("ETag", smithyprelude.String, &smithytraits.HTTPHeader{Name: "ETag"})
-
-	PutObjectOutput_ChecksumCRC32 = PutObjectOutput.AddMember("ChecksumCRC32", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-checksum-crc32"})
-
-	PutObjectOutput_ChecksumCRC32C = PutObjectOutput.AddMember("ChecksumCRC32C", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-checksum-crc32c"})
-
-	PutObjectOutput_ChecksumCRC64NVME = PutObjectOutput.AddMember("ChecksumCRC64NVME", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-checksum-crc64nvme"})
-
-	PutObjectOutput_ChecksumSHA1 = PutObjectOutput.AddMember("ChecksumSHA1", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-checksum-sha1"})
-
-	PutObjectOutput_ChecksumSHA256 = PutObjectOutput.AddMember("ChecksumSHA256", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-checksum-sha256"})
-
-	PutObjectOutput_ChecksumType = PutObjectOutput.AddMember("ChecksumType", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-checksum-type"})
-
-	PutObjectOutput_ServerSideEncryption = PutObjectOutput.AddMember("ServerSideEncryption", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption"})
-
-	PutObjectOutput_VersionId = PutObjectOutput.AddMember("VersionId", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-version-id"})
-
-	PutObjectOutput_SSECustomerAlgorithm = PutObjectOutput.AddMember("SSECustomerAlgorithm", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-customer-algorithm"})
-
-	PutObjectOutput_SSECustomerKeyMD5 = PutObjectOutput.AddMember("SSECustomerKeyMD5", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-customer-key-MD5"})
-
-	PutObjectOutput_SSEKMSKeyId = PutObjectOutput.AddMember("SSEKMSKeyId", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-aws-kms-key-id"})
-
-	PutObjectOutput_SSEKMSEncryptionContext = PutObjectOutput.AddMember("SSEKMSEncryptionContext", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-context"})
-
-	PutObjectOutput_BucketKeyEnabled = PutObjectOutput.AddMember("BucketKeyEnabled", smithyprelude.Boolean, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-bucket-key-enabled"})
-
-	PutObjectOutput_Size = PutObjectOutput.AddMember("Size", smithyprelude.Long, &smithytraits.HTTPHeader{Name: "x-amz-object-size"})
-
-	PutObjectOutput_RequestCharged = PutObjectOutput.AddMember("RequestCharged", smithyprelude.String, &smithytraits.HTTPHeader{Name: "x-amz-request-charged"})
-
+const ns = "com.amazonaws.sdk.benchmark"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var em2hg,
+	e007x,
+	e3eNE,
+	eH08L,
+	ew7Ip,
+	eoA99,
+	eZZCg,
+	eg2ag,
+	ebd3x, e17VE, eCy7R, eOVPO, ePtyV, eTnzJ,
+	eth6S, eECby,
+	e4sHz, evxX8,
+	eDAGq, e8SUs, eUMkd,
+	e9lHz, eDVtb,
+	eanCn, e3lDe, eO3Oy,
+	eBPIq, ehGfV, eDkQJ,
+	eWMuv, enpg5, eiKIL,
+	eWChV, eIdXO,
+	e0Xk4, exI5h, eJ5vW,
+	eirBl, evxBG,
+	em02K, eRXBQ, e4V3r,
+	eAobr, erDg5, emqdo,
+	e2AH4, e9agV, eOvrH, eMUKj,
+	elOxO, e5CR3,
+	eS1pJ, ezXdA,
+	e8chm, e1BWA, eROko, eqidf, edTUp, eGymP, epP1p, ev2eL,
+	eLehc, eyzBO, eV2dY, eDYQr, eCXQT, exlQL, eGUV3,
+	epJZF, eE0pE,
+	eE6Fg, el1nX,
+	ePP8U, eCwk8, eAdI4, eSIvs, eTy8p, eTX1L, eG2WN, eJdXZ, eH6ae, e5xm1,
+	ewhf3, eF6FJ, e5Mzt, eqjqk, emK7L,
+	eVaGB, egGRI, eMrwv,
+	ekBsB, eLPU2, e9V1d, ekp70, egMZ1, esEeP, egHtt, eEKzf, edMNY, exVoz, edkXP, ed7zY, eSS1h, ef4fi, eUBWx, e3hw6, ePLT4, exQ2U, egbfT, e4leo, enKN3, e9rox, eQsjb, eRpy7, efiUP, eb98I, eL8oh, e2yYg,
+	etYMX, eZSnP, eLsFU, e1Nd7, em1Qx,
+	enoDz, eunKT, eNv7y, eSx5M, e3W3M,
+	etfZq, eFicw,
+	eWvtT, e6rpK,
+	ecnfK, eOebI, eXSJn, eUPcy, eGfwV, evjcr, eUHCE, e9cCz, eaUyO, e8eTc, esyjg, eLL3H, etKy7, eM543, eV1Fs, ejCLH, epOa7, e2ERE, ePENP, eejKw, eQwVf, e9N7W, eseK0, etu1f, epTO6, eqOl8, ebvi6, e7GBS, e2TMu, eZ5e1, edmxp, ede1q, epftS, ejk0e, eD3Xu, eX2HE, e7BAW, eWeY7, eZx2z, eu3zx, e2x0M, ejAmH, eXKfn,
+	exEak, e6pRD, eaR4T, eWU5N, eiBi1, eoNWU, e6ZOH, eHXdX, eVnL2, el9Rh, e5nho, eoWZw, eyNeJ, ebysF, eOUOp, erpDi, eTmaq, eJEIy, eGEMA,
+	eO0xT, eurD5, ek98h, e6AkV, emZLM, eJ7ed, ekJga, eVHMG,
+	ep6GD, eSHVv, eA2lr, ezFST,
+	eei6I, e0XES, enJKi, eEvm9, eIWKh, eCBrg, eVmK4, eUGaP, ef7ln, eub88, e4hGh, emwF9, eu1nB, eKCAn, efeSt, e4eaA, efjn8, enYSg, eHRmw, enbB0, eyqzB, eLYEb,
+	eCjlA, e3dFa, eZTSp, e7LZj, eyjMI, euEeP, ewvtk, eIYjd, eepkV, eV0B0, eaqFJ, eZHus, eOxa6, ezkFi, eDIcp, ejffx, eBQzO, ese7h, e5O4D, eU5J3, eEoGm, eSyEf, eTTGQ, eWxEN, eLlLl, e81Xi, eIgCT, eJGBB, et8Pn, eUMst, euNaV, eNwnp, e7UQr, eYRAy, eXcav, eMQuH, e0aGk,
+	e2Sus, erpva, eWJlM, ekKj5, eCXZM, eaXsy, e4MGG, e4Kke, eviPk, el4yb, ePpFz, enRmg, eeik8, eJGPw, ez3v2, eSiDx, erRxl, efgq2, e0t1m, eeDXW, eZ8nO, ekHK3,
+	eechW, ekWao, e7k1g, eBlQ6, eVB6B, eYmzB, eUYjO, e2xxn, euXJl, ehI95, e5JBx, eIVlT, eqrmJ, eaQHK, e6l0K, eakhn, e1uWy, edXpU, ebqc8, enEcC, ejd2l, eKohh, evc4O, evSS5, epU4m, euL4u, eKi8Z, eIQGG, eIXj9, e95Wv, etmXf, e8E45, eRcB2, erYdG, eMgAf, e3gS4, e765A, eaonR,
+	eegGN, eapZz,
+	ezXzq, e9nHx, er3RV, ePvuu, eVSZe,
+	ei8Qc, e6CYn, ecwjP, edXSd, el9IA, eHzTW, eIQtf, eCz9A, eNF3x, eYc15, es6QJ, eQQib, ehzyf, eGNAw, eqDhd, e9hUQ, e3h51, e9j45, exPPc, e91jl, eNBD7, eYlf6, eBDHV, eeq1v, eFWgq, eNYC2, ezElq, eGnLA, eVIqc, eG0Kl, exQHS, ellOw, eCzIW, eOnUL, eGxxC, ekeHe, e4jH5, e6K3A, eCLix, eFX7n, e7xp2, eR2rD,
+	eqOja, es8Wj, euWf3, elciw, eGVz8, evovJ, ensQW, eMAfO, e6MOy, edjPD, er2a5, ec5F5, eT2C8, eFGAh, edjLO, eTFb5, eLYGO, eZrL3 smithy.SchemaExtensions
+
+var im2hg = n("CopyObject")
+var i007x = n("GetMetricData")
+var i3eNE = n("GetObject")
+var iH08L = n("HeadObject")
+var iw7Ip = n("Healthcheck")
+var ioA99 = n("PutMetricData")
+var iZZCg = n("PutObject")
+var ig2ag = n("AwsRestXmlDataPlane")
+var ibd3x = n("ChecksumAlgorithm")
+var ith6S = n("ChecksumMode")
+var i4sHz = n("Counts")
+var iDAGq = n("Dimension")
+var i9lHz = n("Dimensions")
+var ianCn = n("Entity")
+var iBPIq = n("EntityAttributesMap")
+var iWMuv = n("EntityKeyAttributesMap")
+var iWChV = n("EntityMetricDataList")
+var i0Xk4 = n("EntityMetricDatum")
+var iirBl = n("LabelOptions")
+var im02K = n("MessageData")
+var iAobr = n("Metadata")
+var i2AH4 = n("Metric")
+var ilOxO = n("MetricData")
+var iS1pJ = n("MetricDataQueries")
+var i8chm = n("MetricDataQuery")
+var iLehc = n("MetricDataResult")
+var ipJZF = n("MetricDataResultMessages")
+var iE6Fg = n("MetricDataResults")
+var iPP8U = n("MetricDatum")
+var iwhf3 = n("MetricStat")
+var iVaGB = n("ScanBy")
+var ikBsB = n("StandardUnit")
+var itYMX = n("StatisticSet")
+var inoDz = n("StatusCode")
+var itfZq = n("Timestamps")
+var iWvtT = n("Values")
+var icnfK = n("CopyObjectRequest")
+var ixEak = n("CopyObjectOutput")
+var iO0xT = n("GetMetricDataInput")
+var ip6GD = n("GetMetricDataOutput")
+var iei6I = n("GetObjectRequest")
+var iCjlA = n("GetObjectOutput")
+var i2Sus = n("HeadObjectRequest")
+var iechW = n("HeadObjectOutput")
+var iegGN = n("HealthcheckOutput")
+var izXzq = n("PutMetricDataInput")
+var ii8Qc = n("PutObjectRequest")
+var iqOja = n("PutObjectOutput")
+var pUnit = p("Unit")
+var pDouble = p("Double")
+var pString = p("String")
+var pBoolean = p("Boolean")
+var pInteger = p("Integer")
+var pTimestamp = p("Timestamp")
+var pBlob = p("Blob")
+var pLong = p("Long")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/{Bucket}/{Key+}?x-id=CopyObject",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/GetMetricData",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/{Bucket}/{Key}",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "HEAD",
+	URI:  "/{Bucket}/{Key+}",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/Healthcheck",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/PutMetricData",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/{Bucket}/{Key}",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "https://awsrestxmldataplane.amazonaws.com"}}, DirectMask: 0x8000}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-acl"}}, DirectMask: 0x80}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Cache-Control"}}, DirectMask: 0x80}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-checksum-algorithm"}}, DirectMask: 0x80}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Disposition"}}, DirectMask: 0x80}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Encoding"}}, DirectMask: 0x80}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Language"}}, DirectMask: 0x80}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-copy-source"}}, DirectMask: 0x80}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-copy-source-if-match"}}, DirectMask: 0x80}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-copy-source-if-modified-since"}}, DirectMask: 0x80}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-copy-source-if-none-match"}}, DirectMask: 0x80}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-copy-source-if-unmodified-since"}}, DirectMask: 0x80}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Expires"}}, DirectMask: 0x80}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-grant-full-control"}}, DirectMask: 0x80}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-grant-read"}}, DirectMask: 0x80}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-grant-read-acp"}}, DirectMask: 0x80}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-grant-write-acp"}}, DirectMask: 0x80}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "If-Match"}}, DirectMask: 0x80}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "If-None-Match"}}, DirectMask: 0x80}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-metadata-directive"}}, DirectMask: 0x80}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-tagging-directive"}}, DirectMask: 0x80}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption"}}, DirectMask: 0x80}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-storage-class"}}, DirectMask: 0x80}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-website-redirect-location"}}, DirectMask: 0x80}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-customer-algorithm"}}, DirectMask: 0x80}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-customer-key"}}, DirectMask: 0x80}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-customer-key-MD5"}}, DirectMask: 0x80}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-aws-kms-key-id"}}, DirectMask: 0x80}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-context"}}, DirectMask: 0x80}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-server-side-encryption-bucket-key-enabled"}}, DirectMask: 0x80}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-copy-source-server-side-encryption-customer-algorithm"}}, DirectMask: 0x80}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-copy-source-server-side-encryption-customer-key"}}, DirectMask: 0x80}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-copy-source-server-side-encryption-customer-key-MD5"}}, DirectMask: 0x80}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-request-payer"}}, DirectMask: 0x80}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-tagging"}}, DirectMask: 0x80}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-object-lock-mode"}}, DirectMask: 0x80}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-object-lock-retain-until-date"}}, DirectMask: 0x80}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-object-lock-legal-hold"}}, DirectMask: 0x80}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-expected-bucket-owner"}}, DirectMask: 0x80}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-source-expected-bucket-owner"}}, DirectMask: 0x80}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-expiration"}}, DirectMask: 0x80}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-copy-source-version-id"}}, DirectMask: 0x80}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-version-id"}}, DirectMask: 0x80}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-request-charged"}}, DirectMask: 0x80}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "If-Modified-Since"}}, DirectMask: 0x80}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "If-Unmodified-Since"}}, DirectMask: 0x80}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Range"}}, DirectMask: 0x80}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "response-cache-control"}}, DirectMask: 0x10}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "response-content-disposition"}}, DirectMask: 0x10}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "response-content-encoding"}}, DirectMask: 0x10}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "response-content-language"}}, DirectMask: 0x10}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "response-content-type"}}, DirectMask: 0x10}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "response-expires"}}, DirectMask: 0x10}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "versionId"}}, DirectMask: 0x10}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "partNumber"}}, DirectMask: 0x10}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-checksum-mode"}}, DirectMask: 0x80}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-delete-marker"}}, DirectMask: 0x80}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "accept-ranges"}}, DirectMask: 0x80}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-restore"}}, DirectMask: 0x80}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Last-Modified"}}, DirectMask: 0x80}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Length"}}, DirectMask: 0x80}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "ETag"}}, DirectMask: 0x80}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-checksum-crc32"}}, DirectMask: 0x80}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-checksum-crc32c"}}, DirectMask: 0x80}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-checksum-crc64nvme"}}, DirectMask: 0x80}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-checksum-sha1"}}, DirectMask: 0x80}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-checksum-sha256"}}, DirectMask: 0x80}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-checksum-type"}}, DirectMask: 0x80}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-missing-meta"}}, DirectMask: 0x80}
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-replication-status"}}, DirectMask: 0x80}
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-mp-parts-count"}}, DirectMask: 0x80}
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-tagging-count"}}, DirectMask: 0x80}
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-archive-status"}}, DirectMask: 0x80}
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Range"}}, DirectMask: 0x80}
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-MD5"}}, DirectMask: 0x80}
+var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-sdk-checksum-algorithm"}}, DirectMask: 0x80}
+var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-write-offset-bytes"}}, DirectMask: 0x80}
+var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPrefixHeaders{Prefix: "x-amz-meta-"}}, DirectMask: 0x200000}
+var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-object-size"}}, DirectMask: 0x80}
+
+var mbd3x = l(&s17VE, &sCy7R, &sOVPO, &sPtyV, &sTnzJ)
+var mth6S = l(&sECby)
+var m4sHz = l(&svxX8)
+var mDAGq = l(&s8SUs, &sUMkd)
+var m9lHz = l(&sDVtb)
+var manCn = l(&s3lDe, &sO3Oy)
+var mBPIq = l(&shGfV, &sDkQJ)
+var mWMuv = l(&snpg5, &siKIL)
+var mWChV = l(&sIdXO)
+var m0Xk4 = l(&sxI5h, &sJ5vW)
+var mirBl = l(&svxBG)
+var mm02K = l(&sRXBQ, &s4V3r)
+var mAobr = l(&srDg5, &smqdo)
+var m2AH4 = l(&s9agV, &sOvrH, &sMUKj)
+var mlOxO = l(&s5CR3)
+var mS1pJ = l(&szXdA)
+var m8chm = l(&s1BWA, &sROko, &sqidf, &sdTUp, &sGymP, &spP1p, &sv2eL)
+var mLehc = l(&syzBO, &sV2dY, &sDYQr, &sCXQT, &sxlQL, &sGUV3)
+var mpJZF = l(&sE0pE)
+var mE6Fg = l(&sl1nX)
+var mPP8U = lh(&hPP8U, &sCwk8, &sAdI4, &sSIvs, &sTy8p, &sTX1L, &sG2WN, &sJdXZ, &sH6ae, &s5xm1)
+var mwhf3 = l(&sF6FJ, &s5Mzt, &sqjqk, &smK7L)
+var mVaGB = l(&sgGRI, &sMrwv)
+var mkBsB = lh(&hkBsB, &sLPU2, &s9V1d, &skp70, &sgMZ1, &ssEeP, &sgHtt, &sEKzf, &sdMNY, &sxVoz, &sdkXP, &sd7zY, &sSS1h, &sf4fi, &sUBWx, &s3hw6, &sPLT4, &sxQ2U, &sgbfT, &s4leo, &snKN3, &s9rox, &sQsjb, &sRpy7, &sfiUP, &sb98I, &sL8oh, &s2yYg)
+var mtYMX = l(&sZSnP, &sLsFU, &s1Nd7, &sm1Qx)
+var mnoDz = l(&sunKT, &sNv7y, &sSx5M, &s3W3M)
+var mtfZq = l(&sFicw)
+var mWvtT = l(&s6rpK)
+var mcnfK = lh(&hcnfK, &sOebI, &sXSJn, &sUPcy, &sGfwV, &svjcr, &sUHCE, &s9cCz, &saUyO, &s8eTc, &ssyjg, &sLL3H, &stKy7, &sM543, &sV1Fs, &sjCLH, &spOa7, &s2ERE, &sPENP, &sejKw, &sQwVf, &s9N7W, &sseK0, &stu1f, &spTO6, &sqOl8, &sbvi6, &s7GBS, &s2TMu, &sZ5e1, &sdmxp, &sde1q, &spftS, &sjk0e, &sD3Xu, &sX2HE, &s7BAW, &sWeY7, &sZx2z, &su3zx, &s2x0M, &sjAmH, &sXKfn)
+var mxEak = lh(&hxEak, &s6pRD, &saR4T, &sWU5N, &siBi1, &soNWU, &s6ZOH, &sHXdX, &sVnL2, &sl9Rh, &s5nho, &soWZw, &syNeJ, &sbysF, &sOUOp, &srpDi, &sTmaq, &sJEIy, &sGEMA)
+var mO0xT = l(&surD5, &sk98h, &s6AkV, &smZLM, &sJ7ed, &skJga, &sVHMG)
+var mp6GD = l(&sSHVv, &sA2lr, &szFST)
+var mei6I = lh(&hei6I, &s0XES, &snJKi, &sEvm9, &sIWKh, &sCBrg, &sVmK4, &sUGaP, &sf7ln, &sub88, &s4hGh, &smwF9, &su1nB, &sKCAn, &sfeSt, &s4eaA, &sfjn8, &snYSg, &sHRmw, &snbB0, &syqzB, &sLYEb)
+var mCjlA = lh(&hCjlA, &s3dFa, &sZTSp, &s7LZj, &syjMI, &suEeP, &swvtk, &sIYjd, &sepkV, &sV0B0, &saqFJ, &sZHus, &sOxa6, &szkFi, &sDIcp, &sjffx, &sBQzO, &sse7h, &s5O4D, &sU5J3, &sEoGm, &sSyEf, &sTTGQ, &sWxEN, &sLlLl, &s81Xi, &sIgCT, &sJGBB, &st8Pn, &sUMst, &suNaV, &sNwnp, &s7UQr, &sYRAy, &sXcav, &sMQuH, &s0aGk)
+var m2Sus = lh(&h2Sus, &srpva, &sWJlM, &skKj5, &sCXZM, &saXsy, &s4MGG, &s4Kke, &sviPk, &sl4yb, &sPpFz, &snRmg, &seik8, &sJGPw, &sz3v2, &sSiDx, &srRxl, &sfgq2, &s0t1m, &seDXW, &sZ8nO, &skHK3)
+var mechW = lh(&hechW, &skWao, &s7k1g, &sBlQ6, &sVB6B, &sYmzB, &sUYjO, &s2xxn, &suXJl, &shI95, &s5JBx, &sIVlT, &sqrmJ, &saQHK, &s6l0K, &sakhn, &s1uWy, &sdXpU, &sbqc8, &snEcC, &sjd2l, &sKohh, &svc4O, &svSS5, &spU4m, &suL4u, &sKi8Z, &sIQGG, &sIXj9, &s95Wv, &stmXf, &s8E45, &sRcB2, &srYdG, &sMgAf, &s3gS4, &s765A, &saonR)
+var megGN = l(&sapZz)
+var mzXzq = l(&s9nHx, &sr3RV, &sPvuu, &sVSZe)
+var mi8Qc = lh(&hi8Qc, &s6CYn, &scwjP, &sdXSd, &sl9IA, &sHzTW, &sIQtf, &sCz9A, &sNF3x, &sYc15, &ss6QJ, &sQQib, &shzyf, &sGNAw, &sqDhd, &s9hUQ, &s3h51, &s9j45, &sxPPc, &s91jl, &sNBD7, &sYlf6, &sBDHV, &seq1v, &sFWgq, &sNYC2, &szElq, &sGnLA, &sVIqc, &sG0Kl, &sxQHS, &sllOw, &sCzIW, &sOnUL, &sGxxC, &skeHe, &s4jH5, &s6K3A, &sCLix, &sFX7n, &s7xp2, &sR2rD)
+var mqOja = lh(&hqOja, &ss8Wj, &suWf3, &slciw, &sGVz8, &svovJ, &snsQW, &sMAfO, &s6MOy, &sdjPD, &sr2a5, &sc5F5, &sT2C8, &sFGAh, &sdjLO, &sTFb5, &sLYGO, &sZrL3)
+
+var hPP8U = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 6, 7, 0, 0, 0, 1, 0, 4, 0, 5, 0, 0, 0, 0, 0, 0, 0, 9,
+	3, 0, 2, 0, 0, 8, 0, 0,
+}}
+var hkBsB = smithy.MemberHash{Seed: 282, Slots: []uint16{
+	16, 7, 25, 18, 19, 0, 23, 11, 0, 5, 21, 12, 2, 6, 0, 0, 0, 0, 0, 27, 4, 10, 0, 0,
+	22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 0, 8, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 15, 0, 17, 9, 0, 1, 3, 0, 13, 0, 0, 26, 0, 0, 24,
+}}
+var hcnfK = smithy.MemberHash{Seed: 1004, Slots: []uint16{
+	0, 12, 0, 0, 4, 36, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 0, 15, 0, 0, 0, 38,
+	31, 0, 0, 25, 0, 34, 0, 0, 0, 0, 0, 0, 21, 16, 0, 0, 27, 0, 0, 0, 0, 0, 20, 0,
+	0, 0, 0, 0, 0, 1, 33, 0, 0, 0, 0, 28, 0, 0, 0, 42, 23, 0, 30, 0, 2, 0, 11, 3,
+	0, 37, 0, 0, 14, 0, 8, 41, 0, 9, 0, 19, 0, 0, 0, 0, 40, 5, 0, 17, 26, 10, 0, 0,
+	0, 0, 13, 0, 0, 0, 35, 0, 0, 0, 22, 0, 0, 0, 0, 0, 24, 0, 0, 0, 0, 0, 7, 39,
+	6, 0, 0, 29, 18, 0, 0, 0,
+}}
+var hxEak = smithy.MemberHash{Seed: 11, Slots: []uint16{
+	0, 0, 0, 8, 18, 0, 0, 15, 0, 6, 0, 0, 3, 5, 0, 10, 0, 0, 0, 0, 13, 0, 0, 12,
+	0, 9, 17, 2, 0, 0, 0, 0, 1, 0, 0, 14, 4, 0, 0, 0, 7, 0, 0, 0, 0, 0, 16, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 0,
+}}
+var hei6I = smithy.MemberHash{Seed: 116, Slots: []uint16{
+	0, 6, 5, 0, 0, 17, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 7, 0, 0, 0, 4, 0,
+	0, 12, 15, 0, 18, 0, 0, 14, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 11, 9, 16,
+	0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 19, 21, 0, 2, 0, 13,
+}}
+var hCjlA = smithy.MemberHash{Seed: 529, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 1, 21, 0, 0, 0, 0, 0, 0, 0, 24, 0, 0, 3, 9, 0, 12,
+	17, 15, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 31, 0, 0, 0,
+	0, 0, 0, 6, 0, 13, 0, 33, 0, 0, 0, 0, 0, 26, 0, 0, 0, 0, 0, 0, 0, 11, 0, 2,
+	0, 0, 0, 0, 0, 0, 0, 18, 14, 23, 0, 25, 0, 0, 30, 0, 0, 0, 0, 0, 0, 0, 0, 34,
+	0, 0, 0, 0, 27, 0, 0, 28, 0, 0, 8, 0, 0, 0, 0, 35, 0, 19, 29, 0, 0, 32, 36, 10,
+	0, 0, 7, 22, 0, 20, 5, 0,
+}}
+var h2Sus = smithy.MemberHash{Seed: 116, Slots: []uint16{
+	0, 5, 4, 0, 0, 17, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 7, 0, 0, 0, 3, 0,
+	0, 12, 15, 0, 18, 0, 0, 14, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 11, 9, 16,
+	0, 0, 0, 10, 0, 0, 0, 0, 0, 0, 19, 21, 0, 6, 0, 13,
+}}
+var hechW = smithy.MemberHash{Seed: 351, Slots: []uint16{
+	0, 0, 4, 31, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 18, 0, 0, 0, 0, 29,
+	0, 0, 26, 0, 0, 0, 0, 0, 37, 0, 0, 0, 33, 8, 0, 9, 19, 5, 0, 21, 0, 0, 0, 0,
+	20, 0, 0, 0, 0, 0, 0, 14, 10, 23, 13, 0, 0, 0, 0, 0, 11, 0, 1, 0, 0, 0, 25, 0,
+	0, 0, 0, 0, 32, 30, 0, 0, 0, 3, 0, 6, 35, 16, 0, 0, 0, 0, 15, 0, 0, 0, 27, 22,
+	36, 0, 0, 2, 0, 12, 0, 0, 0, 0, 0, 0, 0, 0, 24, 0, 17, 0, 0, 0, 0, 0, 28, 0,
+	0, 0, 0, 0, 0, 0, 34, 0,
+}}
+var hi8Qc = smithy.MemberHash{Seed: 1666, Slots: []uint16{
+	27, 0, 0, 0, 0, 24, 0, 17, 0, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 15,
+	0, 11, 38, 19, 13, 0, 0, 0, 0, 34, 29, 0, 16, 10, 0, 0, 0, 37, 0, 0, 0, 0, 0, 36,
+	0, 28, 22, 40, 0, 0, 30, 0, 0, 32, 0, 0, 0, 5, 0, 0, 0, 0, 14, 0, 0, 0, 33, 0,
+	0, 0, 0, 0, 41, 35, 3, 0, 0, 0, 0, 0, 26, 0, 0, 0, 21, 0, 0, 18, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 7, 2, 0, 23, 4, 25, 0, 0, 0, 39, 0, 0, 12, 0, 0, 31, 0,
+	0, 0, 9, 1, 0, 6, 0, 0,
+}}
+var hqOja = smithy.MemberHash{Seed: 11, Slots: []uint16{
+	0, 0, 0, 14, 7, 0, 0, 4, 0, 12, 0, 0, 10, 11, 0, 17, 0, 0, 0, 0, 8, 0, 0, 0,
+	0, 15, 6, 0, 0, 0, 0, 0, 1, 0, 0, 3, 9, 0, 0, 0, 13, 0, 0, 0, 0, 0, 5, 0,
+	0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0,
+}}
+
+var sm2hg = s(&im2hg, nil, &t1, kO, &em2hg)
+var s007x = s(&i007x, nil, &t2, kO, &e007x)
+var s3eNE = s(&i3eNE, nil, &t3, kO, &e3eNE)
+var sH08L = s(&iH08L, nil, &t4, kO, &eH08L)
+var sw7Ip = s(&iw7Ip, nil, &t5, kO, &ew7Ip)
+var soA99 = s(&ioA99, nil, &t6, kO, &eoA99)
+var sZZCg = s(&iZZCg, nil, &t7, kO, &eZZCg)
+var sg2ag = s(&ig2ag, nil, &t8, kV, &eg2ag)
+var sbd3x = s(&ibd3x, &mbd3x, nil, ke, &ebd3x)
+var s17VE = f("CRC32", &pUnit, nil, nil, kT, &e17VE)
+var sCy7R = f("CRC32C", &pUnit, nil, nil, kT, &eCy7R)
+var sOVPO = f("SHA1", &pUnit, nil, nil, kT, &eOVPO)
+var sPtyV = f("SHA256", &pUnit, nil, nil, kT, &ePtyV)
+var sTnzJ = f("CRC64NVME", &pUnit, nil, nil, kT, &eTnzJ)
+var sth6S = s(&ith6S, &mth6S, nil, ke, &eth6S)
+var sECby = f("ENABLED", &pUnit, nil, nil, kT, &eECby)
+var s4sHz = s(&i4sHz, &m4sHz, nil, kL, &e4sHz)
+var svxX8 = f("member", &pDouble, nil, nil, kx, &evxX8)
+var sDAGq = s(&iDAGq, &mDAGq, nil, kT, &eDAGq)
+var s8SUs = f("Name", &pString, nil, nil, ks, &e8SUs)
+var sUMkd = f("Value", &pString, nil, nil, ks, &eUMkd)
+var s9lHz = s(&i9lHz, &m9lHz, nil, kL, &e9lHz)
+var sDVtb = f("member", &iDAGq, &mDAGq, nil, kT, &eDVtb)
+var sanCn = s(&ianCn, &manCn, nil, kT, &eanCn)
+var s3lDe = f("KeyAttributes", &iWMuv, &mWMuv, nil, kM, &e3lDe)
+var sO3Oy = f("Attributes", &iBPIq, &mBPIq, nil, kM, &eO3Oy)
+var sBPIq = s(&iBPIq, &mBPIq, nil, kM, &eBPIq)
+var shGfV = f("key", &pString, nil, nil, ks, &ehGfV)
+var sDkQJ = f("value", &pString, nil, nil, ks, &eDkQJ)
+var sWMuv = s(&iWMuv, &mWMuv, nil, kM, &eWMuv)
+var snpg5 = f("key", &pString, nil, nil, ks, &enpg5)
+var siKIL = f("value", &pString, nil, nil, ks, &eiKIL)
+var sWChV = s(&iWChV, &mWChV, nil, kL, &eWChV)
+var sIdXO = f("member", &i0Xk4, &m0Xk4, nil, kT, &eIdXO)
+var s0Xk4 = s(&i0Xk4, &m0Xk4, nil, kT, &e0Xk4)
+var sxI5h = f("Entity", &ianCn, &manCn, nil, kT, &exI5h)
+var sJ5vW = f("MetricData", &ilOxO, &mlOxO, nil, kL, &eJ5vW)
+var sirBl = s(&iirBl, &mirBl, nil, kT, &eirBl)
+var svxBG = f("Timezone", &pString, nil, nil, ks, &evxBG)
+var sm02K = s(&im02K, &mm02K, nil, kT, &em02K)
+var sRXBQ = f("Code", &pString, nil, nil, ks, &eRXBQ)
+var s4V3r = f("Value", &pString, nil, nil, ks, &e4V3r)
+var sAobr = s(&iAobr, &mAobr, nil, kM, &eAobr)
+var srDg5 = f("key", &pString, nil, nil, ks, &erDg5)
+var smqdo = f("value", &pString, nil, nil, ks, &emqdo)
+var s2AH4 = s(&i2AH4, &m2AH4, nil, kT, &e2AH4)
+var s9agV = f("Namespace", &pString, nil, nil, ks, &e9agV)
+var sOvrH = f("MetricName", &pString, nil, nil, ks, &eOvrH)
+var sMUKj = f("Dimensions", &i9lHz, &m9lHz, nil, kL, &eMUKj)
+var slOxO = s(&ilOxO, &mlOxO, nil, kL, &elOxO)
+var s5CR3 = f("member", &iPP8U, &mPP8U, nil, kT, &e5CR3)
+var sS1pJ = s(&iS1pJ, &mS1pJ, nil, kL, &eS1pJ)
+var szXdA = f("member", &i8chm, &m8chm, nil, kT, &ezXdA)
+var s8chm = s(&i8chm, &m8chm, nil, kT, &e8chm)
+var s1BWA = f("Id", &pString, nil, nil, ks, &e1BWA)
+var sROko = f("MetricStat", &iwhf3, &mwhf3, nil, kT, &eROko)
+var sqidf = f("Expression", &pString, nil, nil, ks, &eqidf)
+var sdTUp = f("Label", &pString, nil, nil, ks, &edTUp)
+var sGymP = f("ReturnData", &pBoolean, nil, nil, kz, &eGymP)
+var spP1p = f("Period", &pInteger, nil, nil, ki, &epP1p)
+var sv2eL = f("AccountId", &pString, nil, nil, ks, &ev2eL)
+var sLehc = s(&iLehc, &mLehc, nil, kT, &eLehc)
+var syzBO = f("Id", &pString, nil, nil, ks, &eyzBO)
+var sV2dY = f("Label", &pString, nil, nil, ks, &eV2dY)
+var sDYQr = f("Timestamps", &itfZq, &mtfZq, nil, kL, &eDYQr)
+var sCXQT = f("Values", &iWvtT, &mWvtT, nil, kL, &eCXQT)
+var sxlQL = f("StatusCode", &inoDz, &mnoDz, nil, ke, &exlQL)
+var sGUV3 = f("Messages", &ipJZF, &mpJZF, nil, kL, &eGUV3)
+var spJZF = s(&ipJZF, &mpJZF, nil, kL, &epJZF)
+var sE0pE = f("member", &im02K, &mm02K, nil, kT, &eE0pE)
+var sE6Fg = s(&iE6Fg, &mE6Fg, nil, kL, &eE6Fg)
+var sl1nX = f("member", &iLehc, &mLehc, nil, kT, &el1nX)
+var sPP8U = s(&iPP8U, &mPP8U, nil, kT, &ePP8U)
+var sCwk8 = f("MetricName", &pString, nil, nil, ks, &eCwk8)
+var sAdI4 = f("Dimensions", &i9lHz, &m9lHz, nil, kL, &eAdI4)
+var sSIvs = f("Timestamp", &pTimestamp, nil, nil, kt, &eSIvs)
+var sTy8p = f("Value", &pDouble, nil, nil, kx, &eTy8p)
+var sTX1L = f("StatisticValues", &itYMX, &mtYMX, nil, kT, &eTX1L)
+var sG2WN = f("Values", &iWvtT, &mWvtT, nil, kL, &eG2WN)
+var sJdXZ = f("Counts", &i4sHz, &m4sHz, nil, kL, &eJdXZ)
+var sH6ae = f("Unit", &ikBsB, &mkBsB, nil, ke, &eH6ae)
+var s5xm1 = f("StorageResolution", &pInteger, nil, nil, ki, &e5xm1)
+var swhf3 = s(&iwhf3, &mwhf3, nil, kT, &ewhf3)
+var sF6FJ = f("Metric", &i2AH4, &m2AH4, nil, kT, &eF6FJ)
+var s5Mzt = f("Period", &pInteger, nil, nil, ki, &e5Mzt)
+var sqjqk = f("Stat", &pString, nil, nil, ks, &eqjqk)
+var smK7L = f("Unit", &ikBsB, &mkBsB, nil, ke, &emK7L)
+var sVaGB = s(&iVaGB, &mVaGB, nil, ke, &eVaGB)
+var sgGRI = f("TIMESTAMP_DESCENDING", &pUnit, nil, nil, kT, &egGRI)
+var sMrwv = f("TIMESTAMP_ASCENDING", &pUnit, nil, nil, kT, &eMrwv)
+var skBsB = s(&ikBsB, &mkBsB, nil, ke, &ekBsB)
+var sLPU2 = f("SECONDS", &pUnit, nil, nil, kT, &eLPU2)
+var s9V1d = f("MICROSECONDS", &pUnit, nil, nil, kT, &e9V1d)
+var skp70 = f("MILLISECONDS", &pUnit, nil, nil, kT, &ekp70)
+var sgMZ1 = f("BYTES", &pUnit, nil, nil, kT, &egMZ1)
+var ssEeP = f("KILOBYTES", &pUnit, nil, nil, kT, &esEeP)
+var sgHtt = f("MEGABYTES", &pUnit, nil, nil, kT, &egHtt)
+var sEKzf = f("GIGABYTES", &pUnit, nil, nil, kT, &eEKzf)
+var sdMNY = f("TERABYTES", &pUnit, nil, nil, kT, &edMNY)
+var sxVoz = f("BITS", &pUnit, nil, nil, kT, &exVoz)
+var sdkXP = f("KILOBITS", &pUnit, nil, nil, kT, &edkXP)
+var sd7zY = f("MEGABITS", &pUnit, nil, nil, kT, &ed7zY)
+var sSS1h = f("GIGABITS", &pUnit, nil, nil, kT, &eSS1h)
+var sf4fi = f("TERABITS", &pUnit, nil, nil, kT, &ef4fi)
+var sUBWx = f("PERCENT", &pUnit, nil, nil, kT, &eUBWx)
+var s3hw6 = f("COUNT", &pUnit, nil, nil, kT, &e3hw6)
+var sPLT4 = f("BYTES_SECOND", &pUnit, nil, nil, kT, &ePLT4)
+var sxQ2U = f("KILOBYTES_SECOND", &pUnit, nil, nil, kT, &exQ2U)
+var sgbfT = f("MEGABYTES_SECOND", &pUnit, nil, nil, kT, &egbfT)
+var s4leo = f("GIGABYTES_SECOND", &pUnit, nil, nil, kT, &e4leo)
+var snKN3 = f("TERABYTES_SECOND", &pUnit, nil, nil, kT, &enKN3)
+var s9rox = f("BITS_SECOND", &pUnit, nil, nil, kT, &e9rox)
+var sQsjb = f("KILOBITS_SECOND", &pUnit, nil, nil, kT, &eQsjb)
+var sRpy7 = f("MEGABITS_SECOND", &pUnit, nil, nil, kT, &eRpy7)
+var sfiUP = f("GIGABITS_SECOND", &pUnit, nil, nil, kT, &efiUP)
+var sb98I = f("TERABITS_SECOND", &pUnit, nil, nil, kT, &eb98I)
+var sL8oh = f("COUNT_SECOND", &pUnit, nil, nil, kT, &eL8oh)
+var s2yYg = f("NONE", &pUnit, nil, nil, kT, &e2yYg)
+var stYMX = s(&itYMX, &mtYMX, nil, kT, &etYMX)
+var sZSnP = f("SampleCount", &pDouble, nil, nil, kx, &eZSnP)
+var sLsFU = f("Sum", &pDouble, nil, nil, kx, &eLsFU)
+var s1Nd7 = f("Minimum", &pDouble, nil, nil, kx, &e1Nd7)
+var sm1Qx = f("Maximum", &pDouble, nil, nil, kx, &em1Qx)
+var snoDz = s(&inoDz, &mnoDz, nil, ke, &enoDz)
+var sunKT = f("COMPLETE", &pUnit, nil, nil, kT, &eunKT)
+var sNv7y = f("INTERNAL_ERROR", &pUnit, nil, nil, kT, &eNv7y)
+var sSx5M = f("PARTIAL_DATA", &pUnit, nil, nil, kT, &eSx5M)
+var s3W3M = f("FORBIDDEN", &pUnit, nil, nil, kT, &e3W3M)
+var stfZq = s(&itfZq, &mtfZq, nil, kL, &etfZq)
+var sFicw = f("member", &pTimestamp, nil, nil, kt, &eFicw)
+var sWvtT = s(&iWvtT, &mWvtT, nil, kL, &eWvtT)
+var s6rpK = f("member", &pDouble, nil, nil, kx, &e6rpK)
+var scnfK = s(&icnfK, &mcnfK, nil, kT, &ecnfK)
+var sOebI = f("ACL", &pString, nil, &t9, ks, &eOebI)
+var sXSJn = f("Bucket", &pString, nil, &t10, ks, &eXSJn)
+var sUPcy = f("CacheControl", &pString, nil, &t11, ks, &eUPcy)
+var sGfwV = f("ChecksumAlgorithm", &pString, nil, &t12, ks, &eGfwV)
+var svjcr = f("ContentDisposition", &pString, nil, &t13, ks, &evjcr)
+var sUHCE = f("ContentEncoding", &pString, nil, &t14, ks, &eUHCE)
+var s9cCz = f("ContentLanguage", &pString, nil, &t15, ks, &e9cCz)
+var saUyO = f("ContentType", &pString, nil, &t16, ks, &eaUyO)
+var s8eTc = f("CopySource", &pString, nil, &t17, ks, &e8eTc)
+var ssyjg = f("CopySourceIfMatch", &pString, nil, &t18, ks, &esyjg)
+var sLL3H = f("CopySourceIfModifiedSince", &pTimestamp, nil, &t19, kt, &eLL3H)
+var stKy7 = f("CopySourceIfNoneMatch", &pString, nil, &t20, ks, &etKy7)
+var sM543 = f("CopySourceIfUnmodifiedSince", &pTimestamp, nil, &t21, kt, &eM543)
+var sV1Fs = f("Expires", &pTimestamp, nil, &t22, kt, &eV1Fs)
+var sjCLH = f("GrantFullControl", &pString, nil, &t23, ks, &ejCLH)
+var spOa7 = f("GrantRead", &pString, nil, &t24, ks, &epOa7)
+var s2ERE = f("GrantReadACP", &pString, nil, &t25, ks, &e2ERE)
+var sPENP = f("GrantWriteACP", &pString, nil, &t26, ks, &ePENP)
+var sejKw = f("IfMatch", &pString, nil, &t27, ks, &eejKw)
+var sQwVf = f("IfNoneMatch", &pString, nil, &t28, ks, &eQwVf)
+var s9N7W = f("Key", &pString, nil, &t10, ks, &e9N7W)
+var sseK0 = f("MetadataDirective", &pString, nil, &t29, ks, &eseK0)
+var stu1f = f("TaggingDirective", &pString, nil, &t30, ks, &etu1f)
+var spTO6 = f("ServerSideEncryption", &pString, nil, &t31, ks, &epTO6)
+var sqOl8 = f("StorageClass", &pString, nil, &t32, ks, &eqOl8)
+var sbvi6 = f("WebsiteRedirectLocation", &pString, nil, &t33, ks, &ebvi6)
+var s7GBS = f("SSECustomerAlgorithm", &pString, nil, &t34, ks, &e7GBS)
+var s2TMu = f("SSECustomerKey", &pString, nil, &t35, ks, &e2TMu)
+var sZ5e1 = f("SSECustomerKeyMD5", &pString, nil, &t36, ks, &eZ5e1)
+var sdmxp = f("SSEKMSKeyId", &pString, nil, &t37, ks, &edmxp)
+var sde1q = f("SSEKMSEncryptionContext", &pString, nil, &t38, ks, &ede1q)
+var spftS = f("BucketKeyEnabled", &pBoolean, nil, &t39, kz, &epftS)
+var sjk0e = f("CopySourceSSECustomerAlgorithm", &pString, nil, &t40, ks, &ejk0e)
+var sD3Xu = f("CopySourceSSECustomerKey", &pString, nil, &t41, ks, &eD3Xu)
+var sX2HE = f("CopySourceSSECustomerKeyMD5", &pString, nil, &t42, ks, &eX2HE)
+var s7BAW = f("RequestPayer", &pString, nil, &t43, ks, &e7BAW)
+var sWeY7 = f("Tagging", &pString, nil, &t44, ks, &eWeY7)
+var sZx2z = f("ObjectLockMode", &pString, nil, &t45, ks, &eZx2z)
+var su3zx = f("ObjectLockRetainUntilDate", &pTimestamp, nil, &t46, kt, &eu3zx)
+var s2x0M = f("ObjectLockLegalHoldStatus", &pString, nil, &t47, ks, &e2x0M)
+var sjAmH = f("ExpectedBucketOwner", &pString, nil, &t48, ks, &ejAmH)
+var sXKfn = f("ExpectedSourceBucketOwner", &pString, nil, &t49, ks, &eXKfn)
+var sxEak = s(&ixEak, &mxEak, nil, kT, &exEak)
+var s6pRD = f("Expiration", &pString, nil, &t50, ks, &e6pRD)
+var saR4T = f("CopySourceVersionId", &pString, nil, &t51, ks, &eaR4T)
+var sWU5N = f("VersionId", &pString, nil, &t52, ks, &eWU5N)
+var siBi1 = f("ServerSideEncryption", &pString, nil, &t31, ks, &eiBi1)
+var soNWU = f("SSECustomerAlgorithm", &pString, nil, &t34, ks, &eoNWU)
+var s6ZOH = f("SSECustomerKeyMD5", &pString, nil, &t36, ks, &e6ZOH)
+var sHXdX = f("SSEKMSKeyId", &pString, nil, &t37, ks, &eHXdX)
+var sVnL2 = f("SSEKMSEncryptionContext", &pString, nil, &t38, ks, &eVnL2)
+var sl9Rh = f("BucketKeyEnabled", &pBoolean, nil, &t39, kz, &el9Rh)
+var s5nho = f("RequestCharged", &pString, nil, &t53, ks, &e5nho)
+var soWZw = f("ETag", &pString, nil, nil, ks, &eoWZw)
+var syNeJ = f("LastModified", &pTimestamp, nil, nil, kt, &eyNeJ)
+var sbysF = f("ChecksumType", &pString, nil, nil, ks, &ebysF)
+var sOUOp = f("ChecksumCRC32", &pString, nil, nil, ks, &eOUOp)
+var srpDi = f("ChecksumCRC32C", &pString, nil, nil, ks, &erpDi)
+var sTmaq = f("ChecksumCRC64NVME", &pString, nil, nil, ks, &eTmaq)
+var sJEIy = f("ChecksumSHA1", &pString, nil, nil, ks, &eJEIy)
+var sGEMA = f("ChecksumSHA256", &pString, nil, nil, ks, &eGEMA)
+var sO0xT = s(&iO0xT, &mO0xT, nil, kT, &eO0xT)
+var surD5 = f("MetricDataQueries", &iS1pJ, &mS1pJ, nil, kL, &eurD5)
+var sk98h = f("StartTime", &pTimestamp, nil, nil, kt, &ek98h)
+var s6AkV = f("EndTime", &pTimestamp, nil, nil, kt, &e6AkV)
+var smZLM = f("NextToken", &pString, nil, nil, ks, &emZLM)
+var sJ7ed = f("ScanBy", &iVaGB, &mVaGB, nil, ke, &eJ7ed)
+var skJga = f("MaxDatapoints", &pInteger, nil, nil, ki, &ekJga)
+var sVHMG = f("LabelOptions", &iirBl, &mirBl, nil, kT, &eVHMG)
+var sp6GD = s(&ip6GD, &mp6GD, nil, kT, &ep6GD)
+var sSHVv = f("MetricDataResults", &iE6Fg, &mE6Fg, nil, kL, &eSHVv)
+var sA2lr = f("NextToken", &pString, nil, nil, ks, &eA2lr)
+var szFST = f("Messages", &ipJZF, &mpJZF, nil, kL, &ezFST)
+var sei6I = s(&iei6I, &mei6I, nil, kT, &eei6I)
+var s0XES = f("Bucket", &pString, nil, &t10, ks, &e0XES)
+var snJKi = f("Key", &pString, nil, &t10, ks, &enJKi)
+var sEvm9 = f("IfMatch", &pString, nil, &t27, ks, &eEvm9)
+var sIWKh = f("IfModifiedSince", &pTimestamp, nil, &t54, kt, &eIWKh)
+var sCBrg = f("IfNoneMatch", &pString, nil, &t28, ks, &eCBrg)
+var sVmK4 = f("IfUnmodifiedSince", &pTimestamp, nil, &t55, kt, &eVmK4)
+var sUGaP = f("Range", &pString, nil, &t56, ks, &eUGaP)
+var sf7ln = f("ResponseCacheControl", &pString, nil, &t57, ks, &ef7ln)
+var sub88 = f("ResponseContentDisposition", &pString, nil, &t58, ks, &eub88)
+var s4hGh = f("ResponseContentEncoding", &pString, nil, &t59, ks, &e4hGh)
+var smwF9 = f("ResponseContentLanguage", &pString, nil, &t60, ks, &emwF9)
+var su1nB = f("ResponseContentType", &pString, nil, &t61, ks, &eu1nB)
+var sKCAn = f("ResponseExpires", &pTimestamp, nil, &t62, kt, &eKCAn)
+var sfeSt = f("VersionId", &pString, nil, &t63, ks, &efeSt)
+var s4eaA = f("SSECustomerAlgorithm", &pString, nil, &t34, ks, &e4eaA)
+var sfjn8 = f("SSECustomerKey", &pString, nil, &t35, ks, &efjn8)
+var snYSg = f("SSECustomerKeyMD5", &pString, nil, &t36, ks, &enYSg)
+var sHRmw = f("RequestPayer", &pString, nil, &t43, ks, &eHRmw)
+var snbB0 = f("PartNumber", &pInteger, nil, &t64, ki, &enbB0)
+var syqzB = f("ExpectedBucketOwner", &pString, nil, &t48, ks, &eyqzB)
+var sLYEb = f("ChecksumMode", &ith6S, &mth6S, &t65, ke, &eLYEb)
+var sCjlA = s(&iCjlA, &mCjlA, nil, kT, &eCjlA)
+var s3dFa = f("Body", &pBlob, nil, &t66, kb, &e3dFa)
+var sZTSp = f("DeleteMarker", &pBoolean, nil, &t67, kz, &eZTSp)
+var s7LZj = f("AcceptRanges", &pString, nil, &t68, ks, &e7LZj)
+var syjMI = f("Expiration", &pString, nil, &t50, ks, &eyjMI)
+var suEeP = f("Restore", &pString, nil, &t69, ks, &euEeP)
+var swvtk = f("LastModified", &pTimestamp, nil, &t70, kt, &ewvtk)
+var sIYjd = f("ContentLength", &pLong, nil, &t71, kl, &eIYjd)
+var sepkV = f("ETag", &pString, nil, &t72, ks, &eepkV)
+var sV0B0 = f("ChecksumCRC32", &pString, nil, &t73, ks, &eV0B0)
+var saqFJ = f("ChecksumCRC32C", &pString, nil, &t74, ks, &eaqFJ)
+var sZHus = f("ChecksumCRC64NVME", &pString, nil, &t75, ks, &eZHus)
+var sOxa6 = f("ChecksumSHA1", &pString, nil, &t76, ks, &eOxa6)
+var szkFi = f("ChecksumSHA256", &pString, nil, &t77, ks, &ezkFi)
+var sDIcp = f("ChecksumType", &pString, nil, &t78, ks, &eDIcp)
+var sjffx = f("MissingMeta", &pInteger, nil, &t79, ki, &ejffx)
+var sBQzO = f("VersionId", &pString, nil, &t52, ks, &eBQzO)
+var sse7h = f("CacheControl", &pString, nil, &t11, ks, &ese7h)
+var s5O4D = f("ContentDisposition", &pString, nil, &t13, ks, &e5O4D)
+var sU5J3 = f("ContentEncoding", &pString, nil, &t14, ks, &eU5J3)
+var sEoGm = f("ContentLanguage", &pString, nil, &t15, ks, &eEoGm)
+var sSyEf = f("ContentType", &pString, nil, &t16, ks, &eSyEf)
+var sTTGQ = f("Expires", &pTimestamp, nil, &t22, kt, &eTTGQ)
+var sWxEN = f("WebsiteRedirectLocation", &pString, nil, &t33, ks, &eWxEN)
+var sLlLl = f("ServerSideEncryption", &pString, nil, &t31, ks, &eLlLl)
+var s81Xi = f("SSECustomerAlgorithm", &pString, nil, &t34, ks, &e81Xi)
+var sIgCT = f("SSECustomerKeyMD5", &pString, nil, &t36, ks, &eIgCT)
+var sJGBB = f("SSEKMSKeyId", &pString, nil, &t37, ks, &eJGBB)
+var st8Pn = f("BucketKeyEnabled", &pBoolean, nil, &t39, kz, &et8Pn)
+var sUMst = f("StorageClass", &pString, nil, &t32, ks, &eUMst)
+var suNaV = f("RequestCharged", &pString, nil, &t53, ks, &euNaV)
+var sNwnp = f("ReplicationStatus", &pString, nil, &t80, ks, &eNwnp)
+var s7UQr = f("PartsCount", &pInteger, nil, &t81, ki, &e7UQr)
+var sYRAy = f("TagCount", &pInteger, nil, &t82, ki, &eYRAy)
+var sXcav = f("ObjectLockMode", &pString, nil, &t45, ks, &eXcav)
+var sMQuH = f("ObjectLockRetainUntilDate", &pTimestamp, nil, &t46, kt, &eMQuH)
+var s0aGk = f("ObjectLockLegalHoldStatus", &pString, nil, &t47, ks, &e0aGk)
+var s2Sus = s(&i2Sus, &m2Sus, nil, kT, &e2Sus)
+var srpva = f("Bucket", &pString, nil, &t10, ks, &erpva)
+var sWJlM = f("IfMatch", &pString, nil, &t27, ks, &eWJlM)
+var skKj5 = f("IfModifiedSince", &pTimestamp, nil, &t54, kt, &ekKj5)
+var sCXZM = f("IfNoneMatch", &pString, nil, &t28, ks, &eCXZM)
+var saXsy = f("IfUnmodifiedSince", &pTimestamp, nil, &t55, kt, &eaXsy)
+var s4MGG = f("Key", &pString, nil, &t10, ks, &e4MGG)
+var s4Kke = f("Range", &pString, nil, &t56, ks, &e4Kke)
+var sviPk = f("ResponseCacheControl", &pString, nil, &t57, ks, &eviPk)
+var sl4yb = f("ResponseContentDisposition", &pString, nil, &t58, ks, &el4yb)
+var sPpFz = f("ResponseContentEncoding", &pString, nil, &t59, ks, &ePpFz)
+var snRmg = f("ResponseContentLanguage", &pString, nil, &t60, ks, &enRmg)
+var seik8 = f("ResponseContentType", &pString, nil, &t61, ks, &eeik8)
+var sJGPw = f("ResponseExpires", &pTimestamp, nil, &t62, kt, &eJGPw)
+var sz3v2 = f("VersionId", &pString, nil, &t63, ks, &ez3v2)
+var sSiDx = f("SSECustomerAlgorithm", &pString, nil, &t34, ks, &eSiDx)
+var srRxl = f("SSECustomerKey", &pString, nil, &t35, ks, &erRxl)
+var sfgq2 = f("SSECustomerKeyMD5", &pString, nil, &t36, ks, &efgq2)
+var s0t1m = f("RequestPayer", &pString, nil, &t43, ks, &e0t1m)
+var seDXW = f("PartNumber", &pInteger, nil, &t64, ki, &eeDXW)
+var sZ8nO = f("ExpectedBucketOwner", &pString, nil, &t48, ks, &eZ8nO)
+var skHK3 = f("ChecksumMode", &pString, nil, &t65, ks, &ekHK3)
+var sechW = s(&iechW, &mechW, nil, kT, &eechW)
+var skWao = f("DeleteMarker", &pBoolean, nil, &t67, kz, &ekWao)
+var s7k1g = f("AcceptRanges", &pString, nil, &t68, ks, &e7k1g)
+var sBlQ6 = f("Expiration", &pString, nil, &t50, ks, &eBlQ6)
+var sVB6B = f("Restore", &pString, nil, &t69, ks, &eVB6B)
+var sYmzB = f("ArchiveStatus", &pString, nil, &t83, ks, &eYmzB)
+var sUYjO = f("LastModified", &pTimestamp, nil, &t70, kt, &eUYjO)
+var s2xxn = f("ContentLength", &pLong, nil, &t71, kl, &e2xxn)
+var suXJl = f("ChecksumCRC32", &pString, nil, &t73, ks, &euXJl)
+var shI95 = f("ChecksumCRC32C", &pString, nil, &t74, ks, &ehI95)
+var s5JBx = f("ChecksumCRC64NVME", &pString, nil, &t75, ks, &e5JBx)
+var sIVlT = f("ChecksumSHA1", &pString, nil, &t76, ks, &eIVlT)
+var sqrmJ = f("ChecksumSHA256", &pString, nil, &t77, ks, &eqrmJ)
+var saQHK = f("ChecksumType", &pString, nil, &t78, ks, &eaQHK)
+var s6l0K = f("ETag", &pString, nil, &t72, ks, &e6l0K)
+var sakhn = f("MissingMeta", &pInteger, nil, &t79, ki, &eakhn)
+var s1uWy = f("VersionId", &pString, nil, &t52, ks, &e1uWy)
+var sdXpU = f("CacheControl", &pString, nil, &t11, ks, &edXpU)
+var sbqc8 = f("ContentDisposition", &pString, nil, &t13, ks, &ebqc8)
+var snEcC = f("ContentEncoding", &pString, nil, &t14, ks, &enEcC)
+var sjd2l = f("ContentLanguage", &pString, nil, &t15, ks, &ejd2l)
+var sKohh = f("ContentType", &pString, nil, &t16, ks, &eKohh)
+var svc4O = f("ContentRange", &pString, nil, &t84, ks, &evc4O)
+var svSS5 = f("Expires", &pTimestamp, nil, &t22, kt, &evSS5)
+var spU4m = f("WebsiteRedirectLocation", &pString, nil, &t33, ks, &epU4m)
+var suL4u = f("ServerSideEncryption", &pString, nil, &t31, ks, &euL4u)
+var sKi8Z = f("SSECustomerAlgorithm", &pString, nil, &t34, ks, &eKi8Z)
+var sIQGG = f("SSECustomerKeyMD5", &pString, nil, &t36, ks, &eIQGG)
+var sIXj9 = f("SSEKMSKeyId", &pString, nil, &t37, ks, &eIXj9)
+var s95Wv = f("BucketKeyEnabled", &pBoolean, nil, &t39, kz, &e95Wv)
+var stmXf = f("StorageClass", &pString, nil, &t32, ks, &etmXf)
+var s8E45 = f("RequestCharged", &pString, nil, &t53, ks, &e8E45)
+var sRcB2 = f("ReplicationStatus", &pString, nil, &t80, ks, &eRcB2)
+var srYdG = f("PartsCount", &pInteger, nil, &t81, ki, &erYdG)
+var sMgAf = f("TagCount", &pInteger, nil, &t82, ki, &eMgAf)
+var s3gS4 = f("ObjectLockMode", &pString, nil, &t45, ks, &e3gS4)
+var s765A = f("ObjectLockRetainUntilDate", &pTimestamp, nil, &t46, kt, &e765A)
+var saonR = f("ObjectLockLegalHoldStatus", &pString, nil, &t47, ks, &eaonR)
+var segGN = s(&iegGN, &megGN, nil, kT, &eegGN)
+var sapZz = f("ok", &pString, nil, nil, ks, &eapZz)
+var szXzq = s(&izXzq, &mzXzq, nil, kT, &ezXzq)
+var s9nHx = f("Namespace", &pString, nil, nil, ks, &e9nHx)
+var sr3RV = f("MetricData", &ilOxO, &mlOxO, nil, kL, &er3RV)
+var sPvuu = f("EntityMetricData", &iWChV, &mWChV, nil, kL, &ePvuu)
+var sVSZe = f("StrictEntityValidation", &pBoolean, nil, nil, kz, &eVSZe)
+var si8Qc = s(&ii8Qc, &mi8Qc, nil, kT, &ei8Qc)
+var s6CYn = f("Bucket", &pString, nil, &t10, ks, &e6CYn)
+var scwjP = f("Key", &pString, nil, &t10, ks, &ecwjP)
+var sdXSd = f("Body", &pBlob, nil, &t66, kb, &edXSd)
+var sl9IA = f("ACL", &pString, nil, &t9, ks, &el9IA)
+var sHzTW = f("CacheControl", &pString, nil, &t11, ks, &eHzTW)
+var sIQtf = f("ContentDisposition", &pString, nil, &t13, ks, &eIQtf)
+var sCz9A = f("ContentEncoding", &pString, nil, &t14, ks, &eCz9A)
+var sNF3x = f("ContentLanguage", &pString, nil, &t15, ks, &eNF3x)
+var sYc15 = f("ContentLength", &pLong, nil, &t71, kl, &eYc15)
+var ss6QJ = f("ContentMD5", &pString, nil, &t85, ks, &es6QJ)
+var sQQib = f("ContentType", &pString, nil, &t16, ks, &eQQib)
+var shzyf = f("ChecksumAlgorithm", &ibd3x, &mbd3x, &t86, ke, &ehzyf)
+var sGNAw = f("ChecksumCRC32", &pString, nil, &t73, ks, &eGNAw)
+var sqDhd = f("ChecksumCRC32C", &pString, nil, &t74, ks, &eqDhd)
+var s9hUQ = f("ChecksumCRC64NVME", &pString, nil, &t75, ks, &e9hUQ)
+var s3h51 = f("ChecksumSHA1", &pString, nil, &t76, ks, &e3h51)
+var s9j45 = f("ChecksumSHA256", &pString, nil, &t77, ks, &e9j45)
+var sxPPc = f("Expires", &pTimestamp, nil, &t22, kt, &exPPc)
+var s91jl = f("IfMatch", &pString, nil, &t27, ks, &e91jl)
+var sNBD7 = f("IfNoneMatch", &pString, nil, &t28, ks, &eNBD7)
+var sYlf6 = f("GrantFullControl", &pString, nil, &t23, ks, &eYlf6)
+var sBDHV = f("GrantRead", &pString, nil, &t24, ks, &eBDHV)
+var seq1v = f("GrantReadACP", &pString, nil, &t25, ks, &eeq1v)
+var sFWgq = f("GrantWriteACP", &pString, nil, &t26, ks, &eFWgq)
+var sNYC2 = f("WriteOffsetBytes", &pLong, nil, &t87, kl, &eNYC2)
+var szElq = f("Metadata", &iAobr, &mAobr, &t88, kM, &ezElq)
+var sGnLA = f("ServerSideEncryption", &pString, nil, &t31, ks, &eGnLA)
+var sVIqc = f("StorageClass", &pString, nil, &t32, ks, &eVIqc)
+var sG0Kl = f("WebsiteRedirectLocation", &pString, nil, &t33, ks, &eG0Kl)
+var sxQHS = f("SSECustomerAlgorithm", &pString, nil, &t34, ks, &exQHS)
+var sllOw = f("SSECustomerKey", &pString, nil, &t35, ks, &ellOw)
+var sCzIW = f("SSECustomerKeyMD5", &pString, nil, &t36, ks, &eCzIW)
+var sOnUL = f("SSEKMSKeyId", &pString, nil, &t37, ks, &eOnUL)
+var sGxxC = f("SSEKMSEncryptionContext", &pString, nil, &t38, ks, &eGxxC)
+var skeHe = f("BucketKeyEnabled", &pBoolean, nil, &t39, kz, &ekeHe)
+var s4jH5 = f("RequestPayer", &pString, nil, &t43, ks, &e4jH5)
+var s6K3A = f("Tagging", &pString, nil, &t44, ks, &e6K3A)
+var sCLix = f("ObjectLockMode", &pString, nil, &t45, ks, &eCLix)
+var sFX7n = f("ObjectLockRetainUntilDate", &pTimestamp, nil, &t46, kt, &eFX7n)
+var s7xp2 = f("ObjectLockLegalHoldStatus", &pString, nil, &t47, ks, &e7xp2)
+var sR2rD = f("ExpectedBucketOwner", &pString, nil, &t48, ks, &eR2rD)
+var sqOja = s(&iqOja, &mqOja, nil, kT, &eqOja)
+var ss8Wj = f("Expiration", &pString, nil, &t50, ks, &es8Wj)
+var suWf3 = f("ETag", &pString, nil, &t72, ks, &euWf3)
+var slciw = f("ChecksumCRC32", &pString, nil, &t73, ks, &elciw)
+var sGVz8 = f("ChecksumCRC32C", &pString, nil, &t74, ks, &eGVz8)
+var svovJ = f("ChecksumCRC64NVME", &pString, nil, &t75, ks, &evovJ)
+var snsQW = f("ChecksumSHA1", &pString, nil, &t76, ks, &ensQW)
+var sMAfO = f("ChecksumSHA256", &pString, nil, &t77, ks, &eMAfO)
+var s6MOy = f("ChecksumType", &pString, nil, &t78, ks, &e6MOy)
+var sdjPD = f("ServerSideEncryption", &pString, nil, &t31, ks, &edjPD)
+var sr2a5 = f("VersionId", &pString, nil, &t52, ks, &er2a5)
+var sc5F5 = f("SSECustomerAlgorithm", &pString, nil, &t34, ks, &ec5F5)
+var sT2C8 = f("SSECustomerKeyMD5", &pString, nil, &t36, ks, &eT2C8)
+var sFGAh = f("SSEKMSKeyId", &pString, nil, &t37, ks, &eFGAh)
+var sdjLO = f("SSEKMSEncryptionContext", &pString, nil, &t38, ks, &edjLO)
+var sTFb5 = f("BucketKeyEnabled", &pBoolean, nil, &t39, kz, &eTFb5)
+var sLYGO = f("Size", &pLong, nil, &t89, kl, &eLYGO)
+var sZrL3 = f("RequestCharged", &pString, nil, &t53, ks, &eZrL3)
+
+var CopyObject = &sm2hg
+
+var GetMetricData = &s007x
+
+var GetObject = &s3eNE
+
+var HeadObject = &sH08L
+
+var Healthcheck = &sw7Ip
+
+var PutMetricData = &soA99
+
+var PutObject = &sZZCg
+
+var _AwsRestXmlDataPlane = &sg2ag
+
+var ChecksumAlgorithm = &sbd3x
+var ChecksumAlgorithm_CRC32 = &s17VE
+var ChecksumAlgorithm_CRC32C = &sCy7R
+var ChecksumAlgorithm_SHA1 = &sOVPO
+var ChecksumAlgorithm_SHA256 = &sPtyV
+var ChecksumAlgorithm_CRC64NVME = &sTnzJ
+
+var ChecksumMode = &sth6S
+var ChecksumMode_ENABLED = &sECby
+
+var _Counts = &s4sHz
+var _Counts_member = &svxX8
+
+var Dimension = &sDAGq
+var Dimension_Name = &s8SUs
+var Dimension_Value = &sUMkd
+
+var _Dimensions = &s9lHz
+var _Dimensions_member = &sDVtb
+
+var Entity = &sanCn
+var Entity_KeyAttributes = &s3lDe
+var Entity_Attributes = &sO3Oy
+
+var _EntityAttributesMap = &sBPIq
+var _EntityAttributesMap_key = &shGfV
+var _EntityAttributesMap_value = &sDkQJ
+
+var _EntityKeyAttributesMap = &sWMuv
+var _EntityKeyAttributesMap_key = &snpg5
+var _EntityKeyAttributesMap_value = &siKIL
+
+var _EntityMetricDataList = &sWChV
+var _EntityMetricDataList_member = &sIdXO
+
+var EntityMetricDatum = &s0Xk4
+var EntityMetricDatum_Entity = &sxI5h
+var EntityMetricDatum_MetricData = &sJ5vW
+
+var LabelOptions = &sirBl
+var LabelOptions_Timezone = &svxBG
+
+var MessageData = &sm02K
+var MessageData_Code = &sRXBQ
+var MessageData_Value = &s4V3r
+
+var _Metadata = &sAobr
+var _Metadata_key = &srDg5
+var _Metadata_value = &smqdo
+
+var Metric = &s2AH4
+var Metric_Namespace = &s9agV
+var Metric_MetricName = &sOvrH
+var Metric_Dimensions = &sMUKj
+
+var _MetricData = &slOxO
+var _MetricData_member = &s5CR3
+
+var _MetricDataQueries = &sS1pJ
+var _MetricDataQueries_member = &szXdA
+
+var MetricDataQuery = &s8chm
+var MetricDataQuery_Id = &s1BWA
+var MetricDataQuery_MetricStat = &sROko
+var MetricDataQuery_Expression = &sqidf
+var MetricDataQuery_Label = &sdTUp
+var MetricDataQuery_ReturnData = &sGymP
+var MetricDataQuery_Period = &spP1p
+var MetricDataQuery_AccountId = &sv2eL
+
+var MetricDataResult = &sLehc
+var MetricDataResult_Id = &syzBO
+var MetricDataResult_Label = &sV2dY
+var MetricDataResult_Timestamps = &sDYQr
+var MetricDataResult_Values = &sCXQT
+var MetricDataResult_StatusCode = &sxlQL
+var MetricDataResult_Messages = &sGUV3
+
+var _MetricDataResultMessages = &spJZF
+var _MetricDataResultMessages_member = &sE0pE
+
+var _MetricDataResults = &sE6Fg
+var _MetricDataResults_member = &sl1nX
+
+var MetricDatum = &sPP8U
+var MetricDatum_MetricName = &sCwk8
+var MetricDatum_Dimensions = &sAdI4
+var MetricDatum_Timestamp = &sSIvs
+var MetricDatum_Value = &sTy8p
+var MetricDatum_StatisticValues = &sTX1L
+var MetricDatum_Values = &sG2WN
+var MetricDatum_Counts = &sJdXZ
+var MetricDatum_Unit = &sH6ae
+var MetricDatum_StorageResolution = &s5xm1
+
+var MetricStat = &swhf3
+var MetricStat_Metric = &sF6FJ
+var MetricStat_Period = &s5Mzt
+var MetricStat_Stat = &sqjqk
+var MetricStat_Unit = &smK7L
+
+var ScanBy = &sVaGB
+var ScanBy_TIMESTAMP_DESCENDING = &sgGRI
+var ScanBy_TIMESTAMP_ASCENDING = &sMrwv
+
+var StandardUnit = &skBsB
+var StandardUnit_SECONDS = &sLPU2
+var StandardUnit_MICROSECONDS = &s9V1d
+var StandardUnit_MILLISECONDS = &skp70
+var StandardUnit_BYTES = &sgMZ1
+var StandardUnit_KILOBYTES = &ssEeP
+var StandardUnit_MEGABYTES = &sgHtt
+var StandardUnit_GIGABYTES = &sEKzf
+var StandardUnit_TERABYTES = &sdMNY
+var StandardUnit_BITS = &sxVoz
+var StandardUnit_KILOBITS = &sdkXP
+var StandardUnit_MEGABITS = &sd7zY
+var StandardUnit_GIGABITS = &sSS1h
+var StandardUnit_TERABITS = &sf4fi
+var StandardUnit_PERCENT = &sUBWx
+var StandardUnit_COUNT = &s3hw6
+var StandardUnit_BYTES_SECOND = &sPLT4
+var StandardUnit_KILOBYTES_SECOND = &sxQ2U
+var StandardUnit_MEGABYTES_SECOND = &sgbfT
+var StandardUnit_GIGABYTES_SECOND = &s4leo
+var StandardUnit_TERABYTES_SECOND = &snKN3
+var StandardUnit_BITS_SECOND = &s9rox
+var StandardUnit_KILOBITS_SECOND = &sQsjb
+var StandardUnit_MEGABITS_SECOND = &sRpy7
+var StandardUnit_GIGABITS_SECOND = &sfiUP
+var StandardUnit_TERABITS_SECOND = &sb98I
+var StandardUnit_COUNT_SECOND = &sL8oh
+var StandardUnit_NONE = &s2yYg
+
+var StatisticSet = &stYMX
+var StatisticSet_SampleCount = &sZSnP
+var StatisticSet_Sum = &sLsFU
+var StatisticSet_Minimum = &s1Nd7
+var StatisticSet_Maximum = &sm1Qx
+
+var StatusCode = &snoDz
+var StatusCode_COMPLETE = &sunKT
+var StatusCode_INTERNAL_ERROR = &sNv7y
+var StatusCode_PARTIAL_DATA = &sSx5M
+var StatusCode_FORBIDDEN = &s3W3M
+
+var _Timestamps = &stfZq
+var _Timestamps_member = &sFicw
+
+var _Values = &sWvtT
+var _Values_member = &s6rpK
+
+var CopyObjectRequest = &scnfK
+var CopyObjectRequest_ACL = &sOebI
+var CopyObjectRequest_Bucket = &sXSJn
+var CopyObjectRequest_CacheControl = &sUPcy
+var CopyObjectRequest_ChecksumAlgorithm = &sGfwV
+var CopyObjectRequest_ContentDisposition = &svjcr
+var CopyObjectRequest_ContentEncoding = &sUHCE
+var CopyObjectRequest_ContentLanguage = &s9cCz
+var CopyObjectRequest_ContentType = &saUyO
+var CopyObjectRequest_CopySource = &s8eTc
+var CopyObjectRequest_CopySourceIfMatch = &ssyjg
+var CopyObjectRequest_CopySourceIfModifiedSince = &sLL3H
+var CopyObjectRequest_CopySourceIfNoneMatch = &stKy7
+var CopyObjectRequest_CopySourceIfUnmodifiedSince = &sM543
+var CopyObjectRequest_Expires = &sV1Fs
+var CopyObjectRequest_GrantFullControl = &sjCLH
+var CopyObjectRequest_GrantRead = &spOa7
+var CopyObjectRequest_GrantReadACP = &s2ERE
+var CopyObjectRequest_GrantWriteACP = &sPENP
+var CopyObjectRequest_IfMatch = &sejKw
+var CopyObjectRequest_IfNoneMatch = &sQwVf
+var CopyObjectRequest_Key = &s9N7W
+var CopyObjectRequest_MetadataDirective = &sseK0
+var CopyObjectRequest_TaggingDirective = &stu1f
+var CopyObjectRequest_ServerSideEncryption = &spTO6
+var CopyObjectRequest_StorageClass = &sqOl8
+var CopyObjectRequest_WebsiteRedirectLocation = &sbvi6
+var CopyObjectRequest_SSECustomerAlgorithm = &s7GBS
+var CopyObjectRequest_SSECustomerKey = &s2TMu
+var CopyObjectRequest_SSECustomerKeyMD5 = &sZ5e1
+var CopyObjectRequest_SSEKMSKeyId = &sdmxp
+var CopyObjectRequest_SSEKMSEncryptionContext = &sde1q
+var CopyObjectRequest_BucketKeyEnabled = &spftS
+var CopyObjectRequest_CopySourceSSECustomerAlgorithm = &sjk0e
+var CopyObjectRequest_CopySourceSSECustomerKey = &sD3Xu
+var CopyObjectRequest_CopySourceSSECustomerKeyMD5 = &sX2HE
+var CopyObjectRequest_RequestPayer = &s7BAW
+var CopyObjectRequest_Tagging = &sWeY7
+var CopyObjectRequest_ObjectLockMode = &sZx2z
+var CopyObjectRequest_ObjectLockRetainUntilDate = &su3zx
+var CopyObjectRequest_ObjectLockLegalHoldStatus = &s2x0M
+var CopyObjectRequest_ExpectedBucketOwner = &sjAmH
+var CopyObjectRequest_ExpectedSourceBucketOwner = &sXKfn
+
+var CopyObjectOutput = &sxEak
+var CopyObjectOutput_Expiration = &s6pRD
+var CopyObjectOutput_CopySourceVersionId = &saR4T
+var CopyObjectOutput_VersionId = &sWU5N
+var CopyObjectOutput_ServerSideEncryption = &siBi1
+var CopyObjectOutput_SSECustomerAlgorithm = &soNWU
+var CopyObjectOutput_SSECustomerKeyMD5 = &s6ZOH
+var CopyObjectOutput_SSEKMSKeyId = &sHXdX
+var CopyObjectOutput_SSEKMSEncryptionContext = &sVnL2
+var CopyObjectOutput_BucketKeyEnabled = &sl9Rh
+var CopyObjectOutput_RequestCharged = &s5nho
+var CopyObjectOutput_ETag = &soWZw
+var CopyObjectOutput_LastModified = &syNeJ
+var CopyObjectOutput_ChecksumType = &sbysF
+var CopyObjectOutput_ChecksumCRC32 = &sOUOp
+var CopyObjectOutput_ChecksumCRC32C = &srpDi
+var CopyObjectOutput_ChecksumCRC64NVME = &sTmaq
+var CopyObjectOutput_ChecksumSHA1 = &sJEIy
+var CopyObjectOutput_ChecksumSHA256 = &sGEMA
+
+var GetMetricDataInput = &sO0xT
+var GetMetricDataInput_MetricDataQueries = &surD5
+var GetMetricDataInput_StartTime = &sk98h
+var GetMetricDataInput_EndTime = &s6AkV
+var GetMetricDataInput_NextToken = &smZLM
+var GetMetricDataInput_ScanBy = &sJ7ed
+var GetMetricDataInput_MaxDatapoints = &skJga
+var GetMetricDataInput_LabelOptions = &sVHMG
+
+var GetMetricDataOutput = &sp6GD
+var GetMetricDataOutput_MetricDataResults = &sSHVv
+var GetMetricDataOutput_NextToken = &sA2lr
+var GetMetricDataOutput_Messages = &szFST
+
+var GetObjectRequest = &sei6I
+var GetObjectRequest_Bucket = &s0XES
+var GetObjectRequest_Key = &snJKi
+var GetObjectRequest_IfMatch = &sEvm9
+var GetObjectRequest_IfModifiedSince = &sIWKh
+var GetObjectRequest_IfNoneMatch = &sCBrg
+var GetObjectRequest_IfUnmodifiedSince = &sVmK4
+var GetObjectRequest_Range = &sUGaP
+var GetObjectRequest_ResponseCacheControl = &sf7ln
+var GetObjectRequest_ResponseContentDisposition = &sub88
+var GetObjectRequest_ResponseContentEncoding = &s4hGh
+var GetObjectRequest_ResponseContentLanguage = &smwF9
+var GetObjectRequest_ResponseContentType = &su1nB
+var GetObjectRequest_ResponseExpires = &sKCAn
+var GetObjectRequest_VersionId = &sfeSt
+var GetObjectRequest_SSECustomerAlgorithm = &s4eaA
+var GetObjectRequest_SSECustomerKey = &sfjn8
+var GetObjectRequest_SSECustomerKeyMD5 = &snYSg
+var GetObjectRequest_RequestPayer = &sHRmw
+var GetObjectRequest_PartNumber = &snbB0
+var GetObjectRequest_ExpectedBucketOwner = &syqzB
+var GetObjectRequest_ChecksumMode = &sLYEb
+
+var GetObjectOutput = &sCjlA
+var GetObjectOutput_Body = &s3dFa
+var GetObjectOutput_DeleteMarker = &sZTSp
+var GetObjectOutput_AcceptRanges = &s7LZj
+var GetObjectOutput_Expiration = &syjMI
+var GetObjectOutput_Restore = &suEeP
+var GetObjectOutput_LastModified = &swvtk
+var GetObjectOutput_ContentLength = &sIYjd
+var GetObjectOutput_ETag = &sepkV
+var GetObjectOutput_ChecksumCRC32 = &sV0B0
+var GetObjectOutput_ChecksumCRC32C = &saqFJ
+var GetObjectOutput_ChecksumCRC64NVME = &sZHus
+var GetObjectOutput_ChecksumSHA1 = &sOxa6
+var GetObjectOutput_ChecksumSHA256 = &szkFi
+var GetObjectOutput_ChecksumType = &sDIcp
+var GetObjectOutput_MissingMeta = &sjffx
+var GetObjectOutput_VersionId = &sBQzO
+var GetObjectOutput_CacheControl = &sse7h
+var GetObjectOutput_ContentDisposition = &s5O4D
+var GetObjectOutput_ContentEncoding = &sU5J3
+var GetObjectOutput_ContentLanguage = &sEoGm
+var GetObjectOutput_ContentType = &sSyEf
+var GetObjectOutput_Expires = &sTTGQ
+var GetObjectOutput_WebsiteRedirectLocation = &sWxEN
+var GetObjectOutput_ServerSideEncryption = &sLlLl
+var GetObjectOutput_SSECustomerAlgorithm = &s81Xi
+var GetObjectOutput_SSECustomerKeyMD5 = &sIgCT
+var GetObjectOutput_SSEKMSKeyId = &sJGBB
+var GetObjectOutput_BucketKeyEnabled = &st8Pn
+var GetObjectOutput_StorageClass = &sUMst
+var GetObjectOutput_RequestCharged = &suNaV
+var GetObjectOutput_ReplicationStatus = &sNwnp
+var GetObjectOutput_PartsCount = &s7UQr
+var GetObjectOutput_TagCount = &sYRAy
+var GetObjectOutput_ObjectLockMode = &sXcav
+var GetObjectOutput_ObjectLockRetainUntilDate = &sMQuH
+var GetObjectOutput_ObjectLockLegalHoldStatus = &s0aGk
+
+var HeadObjectRequest = &s2Sus
+var HeadObjectRequest_Bucket = &srpva
+var HeadObjectRequest_IfMatch = &sWJlM
+var HeadObjectRequest_IfModifiedSince = &skKj5
+var HeadObjectRequest_IfNoneMatch = &sCXZM
+var HeadObjectRequest_IfUnmodifiedSince = &saXsy
+var HeadObjectRequest_Key = &s4MGG
+var HeadObjectRequest_Range = &s4Kke
+var HeadObjectRequest_ResponseCacheControl = &sviPk
+var HeadObjectRequest_ResponseContentDisposition = &sl4yb
+var HeadObjectRequest_ResponseContentEncoding = &sPpFz
+var HeadObjectRequest_ResponseContentLanguage = &snRmg
+var HeadObjectRequest_ResponseContentType = &seik8
+var HeadObjectRequest_ResponseExpires = &sJGPw
+var HeadObjectRequest_VersionId = &sz3v2
+var HeadObjectRequest_SSECustomerAlgorithm = &sSiDx
+var HeadObjectRequest_SSECustomerKey = &srRxl
+var HeadObjectRequest_SSECustomerKeyMD5 = &sfgq2
+var HeadObjectRequest_RequestPayer = &s0t1m
+var HeadObjectRequest_PartNumber = &seDXW
+var HeadObjectRequest_ExpectedBucketOwner = &sZ8nO
+var HeadObjectRequest_ChecksumMode = &skHK3
+
+var HeadObjectOutput = &sechW
+var HeadObjectOutput_DeleteMarker = &skWao
+var HeadObjectOutput_AcceptRanges = &s7k1g
+var HeadObjectOutput_Expiration = &sBlQ6
+var HeadObjectOutput_Restore = &sVB6B
+var HeadObjectOutput_ArchiveStatus = &sYmzB
+var HeadObjectOutput_LastModified = &sUYjO
+var HeadObjectOutput_ContentLength = &s2xxn
+var HeadObjectOutput_ChecksumCRC32 = &suXJl
+var HeadObjectOutput_ChecksumCRC32C = &shI95
+var HeadObjectOutput_ChecksumCRC64NVME = &s5JBx
+var HeadObjectOutput_ChecksumSHA1 = &sIVlT
+var HeadObjectOutput_ChecksumSHA256 = &sqrmJ
+var HeadObjectOutput_ChecksumType = &saQHK
+var HeadObjectOutput_ETag = &s6l0K
+var HeadObjectOutput_MissingMeta = &sakhn
+var HeadObjectOutput_VersionId = &s1uWy
+var HeadObjectOutput_CacheControl = &sdXpU
+var HeadObjectOutput_ContentDisposition = &sbqc8
+var HeadObjectOutput_ContentEncoding = &snEcC
+var HeadObjectOutput_ContentLanguage = &sjd2l
+var HeadObjectOutput_ContentType = &sKohh
+var HeadObjectOutput_ContentRange = &svc4O
+var HeadObjectOutput_Expires = &svSS5
+var HeadObjectOutput_WebsiteRedirectLocation = &spU4m
+var HeadObjectOutput_ServerSideEncryption = &suL4u
+var HeadObjectOutput_SSECustomerAlgorithm = &sKi8Z
+var HeadObjectOutput_SSECustomerKeyMD5 = &sIQGG
+var HeadObjectOutput_SSEKMSKeyId = &sIXj9
+var HeadObjectOutput_BucketKeyEnabled = &s95Wv
+var HeadObjectOutput_StorageClass = &stmXf
+var HeadObjectOutput_RequestCharged = &s8E45
+var HeadObjectOutput_ReplicationStatus = &sRcB2
+var HeadObjectOutput_PartsCount = &srYdG
+var HeadObjectOutput_TagCount = &sMgAf
+var HeadObjectOutput_ObjectLockMode = &s3gS4
+var HeadObjectOutput_ObjectLockRetainUntilDate = &s765A
+var HeadObjectOutput_ObjectLockLegalHoldStatus = &saonR
+
+var HealthcheckOutput = &segGN
+var HealthcheckOutput_ok = &sapZz
+
+var PutMetricDataInput = &szXzq
+var PutMetricDataInput_Namespace = &s9nHx
+var PutMetricDataInput_MetricData = &sr3RV
+var PutMetricDataInput_EntityMetricData = &sPvuu
+var PutMetricDataInput_StrictEntityValidation = &sVSZe
+
+var PutObjectRequest = &si8Qc
+var PutObjectRequest_Bucket = &s6CYn
+var PutObjectRequest_Key = &scwjP
+var PutObjectRequest_Body = &sdXSd
+var PutObjectRequest_ACL = &sl9IA
+var PutObjectRequest_CacheControl = &sHzTW
+var PutObjectRequest_ContentDisposition = &sIQtf
+var PutObjectRequest_ContentEncoding = &sCz9A
+var PutObjectRequest_ContentLanguage = &sNF3x
+var PutObjectRequest_ContentLength = &sYc15
+var PutObjectRequest_ContentMD5 = &ss6QJ
+var PutObjectRequest_ContentType = &sQQib
+var PutObjectRequest_ChecksumAlgorithm = &shzyf
+var PutObjectRequest_ChecksumCRC32 = &sGNAw
+var PutObjectRequest_ChecksumCRC32C = &sqDhd
+var PutObjectRequest_ChecksumCRC64NVME = &s9hUQ
+var PutObjectRequest_ChecksumSHA1 = &s3h51
+var PutObjectRequest_ChecksumSHA256 = &s9j45
+var PutObjectRequest_Expires = &sxPPc
+var PutObjectRequest_IfMatch = &s91jl
+var PutObjectRequest_IfNoneMatch = &sNBD7
+var PutObjectRequest_GrantFullControl = &sYlf6
+var PutObjectRequest_GrantRead = &sBDHV
+var PutObjectRequest_GrantReadACP = &seq1v
+var PutObjectRequest_GrantWriteACP = &sFWgq
+var PutObjectRequest_WriteOffsetBytes = &sNYC2
+var PutObjectRequest_Metadata = &szElq
+var PutObjectRequest_ServerSideEncryption = &sGnLA
+var PutObjectRequest_StorageClass = &sVIqc
+var PutObjectRequest_WebsiteRedirectLocation = &sG0Kl
+var PutObjectRequest_SSECustomerAlgorithm = &sxQHS
+var PutObjectRequest_SSECustomerKey = &sllOw
+var PutObjectRequest_SSECustomerKeyMD5 = &sCzIW
+var PutObjectRequest_SSEKMSKeyId = &sOnUL
+var PutObjectRequest_SSEKMSEncryptionContext = &sGxxC
+var PutObjectRequest_BucketKeyEnabled = &skeHe
+var PutObjectRequest_RequestPayer = &s4jH5
+var PutObjectRequest_Tagging = &s6K3A
+var PutObjectRequest_ObjectLockMode = &sCLix
+var PutObjectRequest_ObjectLockRetainUntilDate = &sFX7n
+var PutObjectRequest_ObjectLockLegalHoldStatus = &s7xp2
+var PutObjectRequest_ExpectedBucketOwner = &sR2rD
+
+var PutObjectOutput = &sqOja
+var PutObjectOutput_Expiration = &ss8Wj
+var PutObjectOutput_ETag = &suWf3
+var PutObjectOutput_ChecksumCRC32 = &slciw
+var PutObjectOutput_ChecksumCRC32C = &sGVz8
+var PutObjectOutput_ChecksumCRC64NVME = &svovJ
+var PutObjectOutput_ChecksumSHA1 = &snsQW
+var PutObjectOutput_ChecksumSHA256 = &sMAfO
+var PutObjectOutput_ChecksumType = &s6MOy
+var PutObjectOutput_ServerSideEncryption = &sdjPD
+var PutObjectOutput_VersionId = &sr2a5
+var PutObjectOutput_SSECustomerAlgorithm = &sc5F5
+var PutObjectOutput_SSECustomerKeyMD5 = &sT2C8
+var PutObjectOutput_SSEKMSKeyId = &sFGAh
+var PutObjectOutput_SSEKMSEncryptionContext = &sdjLO
+var PutObjectOutput_BucketKeyEnabled = &sTFb5
+var PutObjectOutput_Size = &sLYGO
+var PutObjectOutput_RequestCharged = &sZrL3
+
+var AwsRestXmlDataPlane = &smithy.ServiceSchema{Schema: &sg2ag, Version: "1999-12-31"}

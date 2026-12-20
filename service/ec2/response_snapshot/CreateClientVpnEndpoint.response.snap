@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CreateClientVpnEndpointResponse><clientVpnEndpointId>__ClientVpnEndpointId__</clientVpnEndpointId><dnsName>__DnsName__</dnsName><status><code>pending-associate</code><message>__Message__</message></status></CreateClientVpnEndpointResponse>

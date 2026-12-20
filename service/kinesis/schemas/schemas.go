@@ -4,3196 +4,3424 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AddTagsToStream = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "AddTagsToStream",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateChannel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "CreateChannel",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateStream = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "CreateStream",
-}, smithy.ShapeTypeOperation, 0)
-
-var DecreaseStreamRetentionPeriod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DecreaseStreamRetentionPeriod",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteChannel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DeleteChannel",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteResourcePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DeleteResourcePolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteStream = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DeleteStream",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeregisterStreamConsumer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DeregisterStreamConsumer",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeAccountSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DescribeAccountSettings",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeChannel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DescribeChannel",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeLimits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DescribeLimits",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeStream = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DescribeStream",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeStreamConsumer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DescribeStreamConsumer",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeStreamSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DescribeStreamSummary",
-}, smithy.ShapeTypeOperation, 0)
-
-var DisableEnhancedMonitoring = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DisableEnhancedMonitoring",
-}, smithy.ShapeTypeOperation, 0)
-
-var EnableEnhancedMonitoring = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "EnableEnhancedMonitoring",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetRecords = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "GetRecords",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetResourcePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "GetResourcePolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetShardIterator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "GetShardIterator",
-}, smithy.ShapeTypeOperation, 0)
-
-var IncreaseStreamRetentionPeriod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "IncreaseStreamRetentionPeriod",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListChannels = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ListChannels",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListShards = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ListShards",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListStreamConsumers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ListStreamConsumers",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListStreams = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ListStreams",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForStream = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ListTagsForStream",
-}, smithy.ShapeTypeOperation, 0)
-
-var MergeShards = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "MergeShards",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutRecord = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "PutRecord",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutRecords = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "PutRecords",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutResourcePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "PutResourcePolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var RegisterStreamConsumer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "RegisterStreamConsumer",
-}, smithy.ShapeTypeOperation, 0)
-
-var RemoveTagsFromStream = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "RemoveTagsFromStream",
-}, smithy.ShapeTypeOperation, 0)
-
-var SplitShard = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "SplitShard",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartStreamEncryption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "StartStreamEncryption",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopStreamEncryption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "StopStreamEncryption",
-}, smithy.ShapeTypeOperation, 0)
-
-var SubscribeToShard = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "SubscribeToShard",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateAccountSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "UpdateAccountSettings",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateChannel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "UpdateChannel",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateMaxRecordSize = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "UpdateMaxRecordSize",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateShardCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "UpdateShardCount",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateStreamMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "UpdateStreamMode",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateStreamRecordDistributionStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "UpdateStreamRecordDistributionStrategy",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateStreamWarmThroughput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "UpdateStreamWarmThroughput",
-}, smithy.ShapeTypeOperation, 0)
-
-var _Kinesis_20131202 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "Kinesis_20131202",
-}, smithy.ShapeTypeService, 0, &smithytraits.XMLNamespace{URI: "http://kinesis.amazonaws.com/doc/2013-12-02"})
-
-var Kinesis_20131202 = smithy.NewServiceSchema(_Kinesis_20131202, "2013-12-02")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1)
-var AccessDeniedException_message *smithy.Schema
-
-var _BooleanObject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "BooleanObject",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _BucketARN = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "BucketARN",
-}, smithy.ShapeTypeString, 0)
-
-var _ChannelARN = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ChannelARN",
-}, smithy.ShapeTypeString, 0)
-
-var _ChannelCountObject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ChannelCountObject",
-}, smithy.ShapeTypeInteger, 0)
-
-var ChannelDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ChannelDescription",
-}, smithy.ShapeTypeStructure, 12)
-var ChannelDescription_ChannelName *smithy.Schema
-
-var ChannelDescription_ChannelARN *smithy.Schema
-
-var ChannelDescription_ChannelId *smithy.Schema
-
-var ChannelDescription_ChannelStatus *smithy.Schema
-
-var ChannelDescription_ChannelStatusReason *smithy.Schema
-
-var ChannelDescription_ChannelCreationTimestamp *smithy.Schema
-
-var ChannelDescription_ServiceExecutionRoleARN *smithy.Schema
-
-var ChannelDescription_StreamConfigurationList *smithy.Schema
-
-var ChannelDescription_S3DestinationConfiguration *smithy.Schema
-
-var ChannelDescription_S3TablesDestinationConfiguration *smithy.Schema
-
-var ChannelDescription_EncryptionConfiguration *smithy.Schema
-
-var ChannelDescription_LoggingConfiguration *smithy.Schema
-
-var ChannelDestinationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ChannelDestinationType",
-}, smithy.ShapeTypeEnum, 2)
-var ChannelDestinationType_S3 *smithy.Schema
-
-var ChannelDestinationType_S3_TABLES *smithy.Schema
-
-var ChannelEncryptionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ChannelEncryptionConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var ChannelEncryptionConfiguration_EncryptionType *smithy.Schema
-
-var ChannelEncryptionConfiguration_KeyId *smithy.Schema
-
-var ChannelEncryptionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ChannelEncryptionType",
-}, smithy.ShapeTypeEnum, 1)
-var ChannelEncryptionType_KMS *smithy.Schema
-
-var _ChannelId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ChannelId",
-}, smithy.ShapeTypeString, 0)
-
-var ChannelLoggingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ChannelLoggingConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var ChannelLoggingConfiguration_CloudWatchLogs *smithy.Schema
-
-var ChannelLoggingUpdateInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ChannelLoggingUpdateInput",
-}, smithy.ShapeTypeStructure, 1)
-var ChannelLoggingUpdateInput_CloudWatchLogs *smithy.Schema
-
-var _ChannelName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ChannelName",
-}, smithy.ShapeTypeString, 0)
-
-var ChannelStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ChannelStatus",
-}, smithy.ShapeTypeEnum, 5)
-var ChannelStatus_CREATING *smithy.Schema
-
-var ChannelStatus_ACTIVE *smithy.Schema
-
-var ChannelStatus_UPDATING *smithy.Schema
-
-var ChannelStatus_DELETING *smithy.Schema
-
-var ChannelStatus_FAILED *smithy.Schema
-
-var _ChannelStatusReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ChannelStatusReason",
-}, smithy.ShapeTypeString, 0)
-
-var ChannelStreamConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ChannelStreamConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var ChannelStreamConfiguration_StreamARN *smithy.Schema
-
-var ChannelStreamConfiguration_RecordConfiguration *smithy.Schema
-
-var _ChannelStreamConfigurationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ChannelStreamConfigurationList",
-}, smithy.ShapeTypeList, 1)
-var _ChannelStreamConfigurationList_member *smithy.Schema
-
-var ChannelStreamDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ChannelStreamDescription",
-}, smithy.ShapeTypeStructure, 3)
-var ChannelStreamDescription_StreamARN *smithy.Schema
-
-var ChannelStreamDescription_StreamCreationTimestamp *smithy.Schema
-
-var ChannelStreamDescription_RecordConfiguration *smithy.Schema
-
-var _ChannelStreamDescriptionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ChannelStreamDescriptionList",
-}, smithy.ShapeTypeList, 1)
-var _ChannelStreamDescriptionList_member *smithy.Schema
-
-var ChannelStreamIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ChannelStreamIdentifier",
-}, smithy.ShapeTypeStructure, 2)
-var ChannelStreamIdentifier_StreamARN *smithy.Schema
-
-var ChannelStreamIdentifier_StreamCreationTimestamp *smithy.Schema
-
-var _ChannelStreamIdentifierList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ChannelStreamIdentifierList",
-}, smithy.ShapeTypeList, 1)
-var _ChannelStreamIdentifierList_member *smithy.Schema
-
-var ChannelSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ChannelSummary",
-}, smithy.ShapeTypeStructure, 8)
-var ChannelSummary_ChannelName *smithy.Schema
-
-var ChannelSummary_ChannelARN *smithy.Schema
-
-var ChannelSummary_ChannelId *smithy.Schema
-
-var ChannelSummary_ChannelStatus *smithy.Schema
-
-var ChannelSummary_ChannelStatusReason *smithy.Schema
-
-var ChannelSummary_ChannelCreationTimestamp *smithy.Schema
-
-var ChannelSummary_ChannelDestinationType *smithy.Schema
-
-var ChannelSummary_Streams *smithy.Schema
-
-var _ChannelSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ChannelSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ChannelSummaryList_member *smithy.Schema
-
-var ChildShard = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ChildShard",
-}, smithy.ShapeTypeStructure, 3)
-var ChildShard_ShardId *smithy.Schema
-
-var ChildShard_ParentShards *smithy.Schema
-
-var ChildShard_HashKeyRange *smithy.Schema
-
-var _ChildShardList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ChildShardList",
-}, smithy.ShapeTypeList, 1)
-var _ChildShardList_member *smithy.Schema
-
-var _CloudWatchLogGroupName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "CloudWatchLogGroupName",
-}, smithy.ShapeTypeString, 0)
-
-var CloudWatchLogs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "CloudWatchLogs",
-}, smithy.ShapeTypeStructure, 3)
-var CloudWatchLogs_Enabled *smithy.Schema
-
-var CloudWatchLogs_LogGroupName *smithy.Schema
-
-var CloudWatchLogs_LogStreamName *smithy.Schema
-
-var _CloudWatchLogStreamName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "CloudWatchLogStreamName",
-}, smithy.ShapeTypeString, 0)
-
-var CloudWatchLogsUpdateInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "CloudWatchLogsUpdateInput",
-}, smithy.ShapeTypeStructure, 3)
-var CloudWatchLogsUpdateInput_Enabled *smithy.Schema
-
-var CloudWatchLogsUpdateInput_LogGroupName *smithy.Schema
-
-var CloudWatchLogsUpdateInput_LogStreamName *smithy.Schema
-
-var Consumer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "Consumer",
-}, smithy.ShapeTypeStructure, 4)
-var Consumer_ConsumerName *smithy.Schema
-
-var Consumer_ConsumerARN *smithy.Schema
-
-var Consumer_ConsumerStatus *smithy.Schema
-
-var Consumer_ConsumerCreationTimestamp *smithy.Schema
-
-var _ConsumerARN = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ConsumerARN",
-}, smithy.ShapeTypeString, 0)
-
-var _ConsumerCountObject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ConsumerCountObject",
-}, smithy.ShapeTypeInteger, 0)
-
-var ConsumerDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ConsumerDescription",
-}, smithy.ShapeTypeStructure, 5)
-var ConsumerDescription_ConsumerName *smithy.Schema
-
-var ConsumerDescription_ConsumerARN *smithy.Schema
-
-var ConsumerDescription_ConsumerStatus *smithy.Schema
-
-var ConsumerDescription_ConsumerCreationTimestamp *smithy.Schema
-
-var ConsumerDescription_StreamARN *smithy.Schema
-
-var _ConsumerList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ConsumerList",
-}, smithy.ShapeTypeList, 1)
-var _ConsumerList_member *smithy.Schema
-
-var _ConsumerName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ConsumerName",
-}, smithy.ShapeTypeString, 0)
-
-var ConsumerStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ConsumerStatus",
-}, smithy.ShapeTypeEnum, 3)
-var ConsumerStatus_CREATING *smithy.Schema
-
-var ConsumerStatus_DELETING *smithy.Schema
-
-var ConsumerStatus_ACTIVE *smithy.Schema
-
-var _Data = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "Data",
-}, smithy.ShapeTypeBlob, 0)
-
-var _DataFreshnessInSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DataFreshnessInSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var DeadLetterQueueS3Configuration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DeadLetterQueueS3Configuration",
-}, smithy.ShapeTypeStructure, 3)
-var DeadLetterQueueS3Configuration_BucketARN *smithy.Schema
-
-var DeadLetterQueueS3Configuration_ExpectedBucketOwner *smithy.Schema
-
-var DeadLetterQueueS3Configuration_ErrorOutputPrefix *smithy.Schema
-
-var _DescribeStreamInputLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DescribeStreamInputLimit",
-}, smithy.ShapeTypeInteger, 0)
-
-var DryRunOperationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DryRunOperationException",
-}, smithy.ShapeTypeStructure, 1)
-var DryRunOperationException_message *smithy.Schema
-
-var EncryptionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "EncryptionType",
-}, smithy.ShapeTypeEnum, 2)
-var EncryptionType_NONE *smithy.Schema
-
-var EncryptionType_KMS *smithy.Schema
-
-var EnhancedMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "EnhancedMetrics",
-}, smithy.ShapeTypeStructure, 1)
-var EnhancedMetrics_ShardLevelMetrics *smithy.Schema
-
-var _EnhancedMonitoringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "EnhancedMonitoringList",
-}, smithy.ShapeTypeList, 1)
-var _EnhancedMonitoringList_member *smithy.Schema
-
-var _ErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ErrorCode",
-}, smithy.ShapeTypeString, 0)
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _ExpectedBucketOwner = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ExpectedBucketOwner",
-}, smithy.ShapeTypeString, 0)
-
-var ExpiredIteratorException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ExpiredIteratorException",
-}, smithy.ShapeTypeStructure, 1)
-var ExpiredIteratorException_message *smithy.Schema
-
-var ExpiredNextTokenException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ExpiredNextTokenException",
-}, smithy.ShapeTypeStructure, 1)
-var ExpiredNextTokenException_message *smithy.Schema
-
-var _GetRecordsInputLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "GetRecordsInputLimit",
-}, smithy.ShapeTypeInteger, 0)
-
-var _GSRSchemaARN = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "GSRSchemaARN",
-}, smithy.ShapeTypeString, 0)
-
-var _HashKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "HashKey",
-}, smithy.ShapeTypeString, 0)
-
-var HashKeyRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "HashKeyRange",
-}, smithy.ShapeTypeStructure, 2)
-var HashKeyRange_StartingHashKey *smithy.Schema
-
-var HashKeyRange_EndingHashKey *smithy.Schema
-
-var InternalFailureException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "InternalFailureException",
-}, smithy.ShapeTypeStructure, 1)
-var InternalFailureException_message *smithy.Schema
-
-var InvalidArgumentException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "InvalidArgumentException",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidArgumentException_message *smithy.Schema
-
-var _KeyId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "KeyId",
-}, smithy.ShapeTypeString, 0)
-
-var KMSAccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "KMSAccessDeniedException",
-}, smithy.ShapeTypeStructure, 1)
-var KMSAccessDeniedException_message *smithy.Schema
-
-var KMSDisabledException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "KMSDisabledException",
-}, smithy.ShapeTypeStructure, 1)
-var KMSDisabledException_message *smithy.Schema
-
-var KMSInvalidStateException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "KMSInvalidStateException",
-}, smithy.ShapeTypeStructure, 1)
-var KMSInvalidStateException_message *smithy.Schema
-
-var KMSNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "KMSNotFoundException",
-}, smithy.ShapeTypeStructure, 1)
-var KMSNotFoundException_message *smithy.Schema
-
-var KMSOptInRequired = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "KMSOptInRequired",
-}, smithy.ShapeTypeStructure, 1)
-var KMSOptInRequired_message *smithy.Schema
-
-var KMSThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "KMSThrottlingException",
-}, smithy.ShapeTypeStructure, 1)
-var KMSThrottlingException_message *smithy.Schema
-
-var LimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "LimitExceededException",
-}, smithy.ShapeTypeStructure, 1)
-var LimitExceededException_message *smithy.Schema
-
-var _ListChannelsInputLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ListChannelsInputLimit",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListShardsInputLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ListShardsInputLimit",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListStreamConsumersInputLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ListStreamConsumersInputLimit",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListStreamsInputLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ListStreamsInputLimit",
-}, smithy.ShapeTypeInteger, 0)
-
-var _ListTagsForStreamInputLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ListTagsForStreamInputLimit",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxRecordSizeInKiB = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "MaxRecordSizeInKiB",
-}, smithy.ShapeTypeInteger, 0)
-
-var MetricsName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "MetricsName",
-}, smithy.ShapeTypeEnum, 8)
-var MetricsName_INCOMING_BYTES *smithy.Schema
-
-var MetricsName_INCOMING_RECORDS *smithy.Schema
-
-var MetricsName_OUTGOING_BYTES *smithy.Schema
-
-var MetricsName_OUTGOING_RECORDS *smithy.Schema
-
-var MetricsName_WRITE_PROVISIONED_THROUGHPUT_EXCEEDED *smithy.Schema
-
-var MetricsName_READ_PROVISIONED_THROUGHPUT_EXCEEDED *smithy.Schema
-
-var MetricsName_ITERATOR_AGE_MILLISECONDS *smithy.Schema
-
-var MetricsName_ALL *smithy.Schema
-
-var _MetricsNameList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "MetricsNameList",
-}, smithy.ShapeTypeList, 1)
-var _MetricsNameList_member *smithy.Schema
-
-var _MillisBehindLatest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "MillisBehindLatest",
-}, smithy.ShapeTypeLong, 0)
-
-var MinimumThroughputBillingCommitmentInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "MinimumThroughputBillingCommitmentInput",
-}, smithy.ShapeTypeStructure, 1)
-var MinimumThroughputBillingCommitmentInput_Status *smithy.Schema
-
-var MinimumThroughputBillingCommitmentInputStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "MinimumThroughputBillingCommitmentInputStatus",
-}, smithy.ShapeTypeEnum, 2)
-var MinimumThroughputBillingCommitmentInputStatus_ENABLED *smithy.Schema
-
-var MinimumThroughputBillingCommitmentInputStatus_DISABLED *smithy.Schema
-
-var MinimumThroughputBillingCommitmentOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "MinimumThroughputBillingCommitmentOutput",
-}, smithy.ShapeTypeStructure, 4)
-var MinimumThroughputBillingCommitmentOutput_Status *smithy.Schema
-
-var MinimumThroughputBillingCommitmentOutput_StartedAt *smithy.Schema
-
-var MinimumThroughputBillingCommitmentOutput_EndedAt *smithy.Schema
-
-var MinimumThroughputBillingCommitmentOutput_EarliestAllowedEndAt *smithy.Schema
-
-var MinimumThroughputBillingCommitmentOutputStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "MinimumThroughputBillingCommitmentOutputStatus",
-}, smithy.ShapeTypeEnum, 3)
-var MinimumThroughputBillingCommitmentOutputStatus_ENABLED *smithy.Schema
-
-var MinimumThroughputBillingCommitmentOutputStatus_DISABLED *smithy.Schema
-
-var MinimumThroughputBillingCommitmentOutputStatus_ENABLED_UNTIL_EARLIEST_ALLOWED_END *smithy.Schema
-
-var _NaturalIntegerObject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "NaturalIntegerObject",
-}, smithy.ShapeTypeInteger, 0)
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var _OnDemandStreamCountLimitObject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "OnDemandStreamCountLimitObject",
-}, smithy.ShapeTypeInteger, 0)
-
-var _OnDemandStreamCountObject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "OnDemandStreamCountObject",
-}, smithy.ShapeTypeInteger, 0)
-
-var PartitionField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "PartitionField",
-}, smithy.ShapeTypeStructure, 2)
-var PartitionField_Transform *smithy.Schema
-
-var PartitionField_SourceName *smithy.Schema
-
-var _PartitionFieldList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "PartitionFieldList",
-}, smithy.ShapeTypeList, 1)
-var _PartitionFieldList_member *smithy.Schema
-
-var _PartitionKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "PartitionKey",
-}, smithy.ShapeTypeString, 0)
-
-var _PartitionSourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "PartitionSourceName",
-}, smithy.ShapeTypeString, 0)
-
-var PartitionSpec = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "PartitionSpec",
-}, smithy.ShapeTypeStructure, 1)
-var PartitionSpec_PartitionFields *smithy.Schema
-
-var PartitionTransform = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "PartitionTransform",
-}, smithy.ShapeTypeEnum, 1)
-var PartitionTransform_TIME_HOUR *smithy.Schema
-
-var _Policy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "Policy",
-}, smithy.ShapeTypeString, 0)
-
-var _PositiveIntegerObject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "PositiveIntegerObject",
-}, smithy.ShapeTypeInteger, 0)
-
-var ProvisionedThroughputExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ProvisionedThroughputExceededException",
-}, smithy.ShapeTypeStructure, 1)
-var ProvisionedThroughputExceededException_message *smithy.Schema
-
-var PutRecordsRequestEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "PutRecordsRequestEntry",
-}, smithy.ShapeTypeStructure, 3)
-var PutRecordsRequestEntry_Data *smithy.Schema
-
-var PutRecordsRequestEntry_ExplicitHashKey *smithy.Schema
-
-var PutRecordsRequestEntry_PartitionKey *smithy.Schema
-
-var _PutRecordsRequestEntryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "PutRecordsRequestEntryList",
-}, smithy.ShapeTypeList, 1)
-var _PutRecordsRequestEntryList_member *smithy.Schema
-
-var PutRecordsResultEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "PutRecordsResultEntry",
-}, smithy.ShapeTypeStructure, 4)
-var PutRecordsResultEntry_SequenceNumber *smithy.Schema
-
-var PutRecordsResultEntry_ShardId *smithy.Schema
-
-var PutRecordsResultEntry_ErrorCode *smithy.Schema
-
-var PutRecordsResultEntry_ErrorMessage *smithy.Schema
-
-var _PutRecordsResultEntryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "PutRecordsResultEntryList",
-}, smithy.ShapeTypeList, 1)
-var _PutRecordsResultEntryList_member *smithy.Schema
-
-var Record = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "Record",
-}, smithy.ShapeTypeStructure, 5)
-var Record_SequenceNumber *smithy.Schema
-
-var Record_ApproximateArrivalTimestamp *smithy.Schema
-
-var Record_Data *smithy.Schema
-
-var Record_PartitionKey *smithy.Schema
-
-var Record_EncryptionType *smithy.Schema
-
-var RecordConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "RecordConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var RecordConfiguration_RecordFormatType *smithy.Schema
-
-var RecordConfiguration_GSRSchemaARN *smithy.Schema
-
-var RecordDistributionStrategy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "RecordDistributionStrategy",
-}, smithy.ShapeTypeEnum, 2)
-var RecordDistributionStrategy_AUTO *smithy.Schema
-
-var RecordDistributionStrategy_USER_PARTITION_KEY *smithy.Schema
-
-var RecordFormatType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "RecordFormatType",
-}, smithy.ShapeTypeEnum, 4)
-var RecordFormatType_GSR_JSON *smithy.Schema
-
-var RecordFormatType_JSON *smithy.Schema
-
-var RecordFormatType_STRING *smithy.Schema
-
-var RecordFormatType_BYTE_ARRAY *smithy.Schema
-
-var _RecordList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "RecordList",
-}, smithy.ShapeTypeList, 1)
-var _RecordList_member *smithy.Schema
-
-var _ResourceARN = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ResourceARN",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceInUseException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ResourceInUseException",
-}, smithy.ShapeTypeStructure, 1)
-var ResourceInUseException_message *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1)
-var ResourceNotFoundException_message *smithy.Schema
-
-var _RetentionPeriodHours = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "RetentionPeriodHours",
-}, smithy.ShapeTypeInteger, 0)
-
-var _RoleARN = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "RoleARN",
-}, smithy.ShapeTypeString, 0)
-
-var S3CompressionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "S3CompressionType",
-}, smithy.ShapeTypeEnum, 3)
-var S3CompressionType_NONE *smithy.Schema
-
-var S3CompressionType_GZIP *smithy.Schema
-
-var S3CompressionType_ZSTD *smithy.Schema
-
-var S3DestinationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "S3DestinationConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var S3DestinationConfiguration_DataFreshnessInSeconds *smithy.Schema
-
-var S3DestinationConfiguration_DeadLetterQueueS3Configuration *smithy.Schema
-
-var S3DestinationConfiguration_StorageConfiguration *smithy.Schema
-
-var S3DestinationDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "S3DestinationDescription",
-}, smithy.ShapeTypeStructure, 3)
-var S3DestinationDescription_DataFreshnessInSeconds *smithy.Schema
-
-var S3DestinationDescription_DeadLetterQueueS3Configuration *smithy.Schema
-
-var S3DestinationDescription_StorageConfiguration *smithy.Schema
-
-var S3DestinationUpdateInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "S3DestinationUpdateInput",
-}, smithy.ShapeTypeStructure, 1)
-var S3DestinationUpdateInput_DataFreshnessInSeconds *smithy.Schema
-
-var _S3ErrorOutputPrefix = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "S3ErrorOutputPrefix",
-}, smithy.ShapeTypeString, 0)
-
-var _S3OutputKeyTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "S3OutputKeyTemplate",
-}, smithy.ShapeTypeString, 0)
-
-var S3StorageClass = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "S3StorageClass",
-}, smithy.ShapeTypeEnum, 3)
-var S3StorageClass_STANDARD *smithy.Schema
-
-var S3StorageClass_INTELLIGENT_TIERING *smithy.Schema
-
-var S3StorageClass_GLACIER_IR *smithy.Schema
-
-var S3StorageConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "S3StorageConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var S3StorageConfiguration_BucketARN *smithy.Schema
-
-var S3StorageConfiguration_ExpectedBucketOwner *smithy.Schema
-
-var S3StorageConfiguration_OutputKeyTemplate *smithy.Schema
-
-var S3StorageConfiguration_StorageClass *smithy.Schema
-
-var S3StorageConfiguration_CompressionType *smithy.Schema
-
-var S3TablesCompressionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "S3TablesCompressionType",
-}, smithy.ShapeTypeEnum, 3)
-var S3TablesCompressionType_NONE *smithy.Schema
-
-var S3TablesCompressionType_ZSTD *smithy.Schema
-
-var S3TablesCompressionType_SNAPPY *smithy.Schema
-
-var S3TablesConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "S3TablesConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var S3TablesConfiguration_TableBucketARN *smithy.Schema
-
-var S3TablesConfiguration_Namespace *smithy.Schema
-
-var S3TablesConfiguration_TableName *smithy.Schema
-
-var S3TablesConfiguration_CompressionType *smithy.Schema
-
-var S3TablesConfiguration_PartitionSpec *smithy.Schema
-
-var _S3TablesConfigurationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "S3TablesConfigurationList",
-}, smithy.ShapeTypeList, 1)
-var _S3TablesConfigurationList_member *smithy.Schema
-
-var S3TablesDestinationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "S3TablesDestinationConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var S3TablesDestinationConfiguration_DataFreshnessInSeconds *smithy.Schema
-
-var S3TablesDestinationConfiguration_DeadLetterQueueS3Configuration *smithy.Schema
-
-var S3TablesDestinationConfiguration_S3TablesConfigurationList *smithy.Schema
-
-var S3TablesDestinationDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "S3TablesDestinationDescription",
-}, smithy.ShapeTypeStructure, 3)
-var S3TablesDestinationDescription_DataFreshnessInSeconds *smithy.Schema
-
-var S3TablesDestinationDescription_DeadLetterQueueS3Configuration *smithy.Schema
-
-var S3TablesDestinationDescription_S3TablesConfigurationList *smithy.Schema
-
-var S3TablesDestinationUpdateInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "S3TablesDestinationUpdateInput",
-}, smithy.ShapeTypeStructure, 1)
-var S3TablesDestinationUpdateInput_DataFreshnessInSeconds *smithy.Schema
-
-var _S3TablesNamespace = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "S3TablesNamespace",
-}, smithy.ShapeTypeString, 0)
-
-var _S3TablesTableName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "S3TablesTableName",
-}, smithy.ShapeTypeString, 0)
-
-var ScalingType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ScalingType",
-}, smithy.ShapeTypeEnum, 1)
-var ScalingType_UNIFORM_SCALING *smithy.Schema
-
-var _SequenceNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "SequenceNumber",
-}, smithy.ShapeTypeString, 0)
-
-var SequenceNumberRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "SequenceNumberRange",
-}, smithy.ShapeTypeStructure, 2)
-var SequenceNumberRange_StartingSequenceNumber *smithy.Schema
-
-var SequenceNumberRange_EndingSequenceNumber *smithy.Schema
-
-var Shard = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "Shard",
-}, smithy.ShapeTypeStructure, 5)
-var Shard_ShardId *smithy.Schema
-
-var Shard_ParentShardId *smithy.Schema
-
-var Shard_AdjacentParentShardId *smithy.Schema
-
-var Shard_HashKeyRange *smithy.Schema
-
-var Shard_SequenceNumberRange *smithy.Schema
-
-var _ShardCountObject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ShardCountObject",
-}, smithy.ShapeTypeInteger, 0)
-
-var ShardFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ShardFilter",
-}, smithy.ShapeTypeStructure, 3)
-var ShardFilter_Type *smithy.Schema
-
-var ShardFilter_ShardId *smithy.Schema
-
-var ShardFilter_Timestamp *smithy.Schema
-
-var ShardFilterType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ShardFilterType",
-}, smithy.ShapeTypeEnum, 6)
-var ShardFilterType_AFTER_SHARD_ID *smithy.Schema
-
-var ShardFilterType_AT_TRIM_HORIZON *smithy.Schema
-
-var ShardFilterType_FROM_TRIM_HORIZON *smithy.Schema
-
-var ShardFilterType_AT_LATEST *smithy.Schema
-
-var ShardFilterType_AT_TIMESTAMP *smithy.Schema
-
-var ShardFilterType_FROM_TIMESTAMP *smithy.Schema
-
-var _ShardId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ShardId",
-}, smithy.ShapeTypeString, 0)
-
-var _ShardIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ShardIdList",
-}, smithy.ShapeTypeList, 1)
-var _ShardIdList_member *smithy.Schema
-
-var _ShardIterator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ShardIterator",
-}, smithy.ShapeTypeString, 0)
-
-var ShardIteratorType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ShardIteratorType",
-}, smithy.ShapeTypeEnum, 5)
-var ShardIteratorType_AT_SEQUENCE_NUMBER *smithy.Schema
-
-var ShardIteratorType_AFTER_SEQUENCE_NUMBER *smithy.Schema
-
-var ShardIteratorType_TRIM_HORIZON *smithy.Schema
-
-var ShardIteratorType_LATEST *smithy.Schema
-
-var ShardIteratorType_AT_TIMESTAMP *smithy.Schema
-
-var _ShardList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ShardList",
-}, smithy.ShapeTypeList, 1)
-var _ShardList_member *smithy.Schema
-
-var StartingPosition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "StartingPosition",
-}, smithy.ShapeTypeStructure, 3)
-var StartingPosition_Type *smithy.Schema
-
-var StartingPosition_SequenceNumber *smithy.Schema
-
-var StartingPosition_Timestamp *smithy.Schema
-
-var _StreamARN = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "StreamARN",
-}, smithy.ShapeTypeString, 0)
-
-var StreamDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "StreamDescription",
-}, smithy.ShapeTypeStructure, 11)
-var StreamDescription_StreamName *smithy.Schema
-
-var StreamDescription_StreamARN *smithy.Schema
-
-var StreamDescription_StreamStatus *smithy.Schema
-
-var StreamDescription_StreamModeDetails *smithy.Schema
-
-var StreamDescription_Shards *smithy.Schema
-
-var StreamDescription_HasMoreShards *smithy.Schema
-
-var StreamDescription_RetentionPeriodHours *smithy.Schema
-
-var StreamDescription_StreamCreationTimestamp *smithy.Schema
-
-var StreamDescription_EnhancedMonitoring *smithy.Schema
-
-var StreamDescription_EncryptionType *smithy.Schema
-
-var StreamDescription_KeyId *smithy.Schema
-
-var StreamDescriptionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "StreamDescriptionSummary",
-}, smithy.ShapeTypeStructure, 16)
-var StreamDescriptionSummary_StreamName *smithy.Schema
-
-var StreamDescriptionSummary_StreamARN *smithy.Schema
-
-var StreamDescriptionSummary_StreamId *smithy.Schema
-
-var StreamDescriptionSummary_StreamStatus *smithy.Schema
-
-var StreamDescriptionSummary_StreamModeDetails *smithy.Schema
-
-var StreamDescriptionSummary_RetentionPeriodHours *smithy.Schema
-
-var StreamDescriptionSummary_StreamCreationTimestamp *smithy.Schema
-
-var StreamDescriptionSummary_EnhancedMonitoring *smithy.Schema
-
-var StreamDescriptionSummary_EncryptionType *smithy.Schema
-
-var StreamDescriptionSummary_KeyId *smithy.Schema
-
-var StreamDescriptionSummary_OpenShardCount *smithy.Schema
-
-var StreamDescriptionSummary_ConsumerCount *smithy.Schema
-
-var StreamDescriptionSummary_WarmThroughput *smithy.Schema
-
-var StreamDescriptionSummary_MaxRecordSizeInKiB *smithy.Schema
-
-var StreamDescriptionSummary_ChannelCount *smithy.Schema
-
-var StreamDescriptionSummary_RecordDistributionStrategy *smithy.Schema
-
-var StreamFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "StreamFilter",
-}, smithy.ShapeTypeStructure, 2)
-var StreamFilter_StreamARN *smithy.Schema
-
-var StreamFilter_StreamCreationTimestamp *smithy.Schema
-
-var _StreamFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "StreamFilterList",
-}, smithy.ShapeTypeList, 1)
-var _StreamFilterList_member *smithy.Schema
-
-var _StreamId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "StreamId",
-}, smithy.ShapeTypeString, 0)
-
-var StreamMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "StreamMode",
-}, smithy.ShapeTypeEnum, 2)
-var StreamMode_PROVISIONED *smithy.Schema
-
-var StreamMode_ON_DEMAND *smithy.Schema
-
-var StreamModeDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "StreamModeDetails",
-}, smithy.ShapeTypeStructure, 1)
-var StreamModeDetails_StreamMode *smithy.Schema
-
-var _StreamName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "StreamName",
-}, smithy.ShapeTypeString, 0)
-
-var _StreamNameList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "StreamNameList",
-}, smithy.ShapeTypeList, 1)
-var _StreamNameList_member *smithy.Schema
-
-var StreamStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "StreamStatus",
-}, smithy.ShapeTypeEnum, 4)
-var StreamStatus_CREATING *smithy.Schema
-
-var StreamStatus_DELETING *smithy.Schema
-
-var StreamStatus_ACTIVE *smithy.Schema
-
-var StreamStatus_UPDATING *smithy.Schema
-
-var StreamSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "StreamSummary",
-}, smithy.ShapeTypeStructure, 5)
-var StreamSummary_StreamName *smithy.Schema
-
-var StreamSummary_StreamARN *smithy.Schema
-
-var StreamSummary_StreamStatus *smithy.Schema
-
-var StreamSummary_StreamModeDetails *smithy.Schema
-
-var StreamSummary_StreamCreationTimestamp *smithy.Schema
-
-var _StreamSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "StreamSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _StreamSummaryList_member *smithy.Schema
-
-var SubscribeToShardEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "SubscribeToShardEvent",
-}, smithy.ShapeTypeStructure, 4)
-var SubscribeToShardEvent_Records *smithy.Schema
-
-var SubscribeToShardEvent_ContinuationSequenceNumber *smithy.Schema
-
-var SubscribeToShardEvent_MillisBehindLatest *smithy.Schema
-
-var SubscribeToShardEvent_ChildShards *smithy.Schema
-
-var SubscribeToShardEventStream = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "SubscribeToShardEventStream",
-}, smithy.ShapeTypeUnion, 10, &smithytraits.Streaming{})
-var SubscribeToShardEventStream_SubscribeToShardEvent *smithy.Schema
-
-var SubscribeToShardEventStream_ResourceNotFoundException *smithy.Schema
-
-var SubscribeToShardEventStream_ResourceInUseException *smithy.Schema
-
-var SubscribeToShardEventStream_KMSDisabledException *smithy.Schema
-
-var SubscribeToShardEventStream_KMSInvalidStateException *smithy.Schema
-
-var SubscribeToShardEventStream_KMSAccessDeniedException *smithy.Schema
-
-var SubscribeToShardEventStream_KMSNotFoundException *smithy.Schema
-
-var SubscribeToShardEventStream_KMSOptInRequired *smithy.Schema
-
-var SubscribeToShardEventStream_KMSThrottlingException *smithy.Schema
-
-var SubscribeToShardEventStream_InternalFailureException *smithy.Schema
-
-var _TableBucketARN = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "TableBucketARN",
-}, smithy.ShapeTypeString, 0)
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var _TagMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "TagMap",
-}, smithy.ShapeTypeMap, 2)
-var _TagMap_key *smithy.Schema
-
-var _TagMap_value *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1)
-var ValidationException_message *smithy.Schema
-
-var WarmThroughputObject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "WarmThroughputObject",
-}, smithy.ShapeTypeStructure, 2)
-var WarmThroughputObject_TargetMiBps *smithy.Schema
-
-var WarmThroughputObject_CurrentMiBps *smithy.Schema
-
-var AddTagsToStreamInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "AddTagsToStreamInput",
-}, smithy.ShapeTypeStructure, 4)
-var AddTagsToStreamInput_StreamName *smithy.Schema
-
-var AddTagsToStreamInput_Tags *smithy.Schema
-
-var AddTagsToStreamInput_StreamARN *smithy.Schema
-
-var AddTagsToStreamInput_StreamId *smithy.Schema
-
-var CreateChannelInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "CreateChannelInput",
-}, smithy.ShapeTypeStructure, 8)
-var CreateChannelInput_ChannelName *smithy.Schema
-
-var CreateChannelInput_ServiceExecutionRoleARN *smithy.Schema
-
-var CreateChannelInput_StreamConfigurationList *smithy.Schema
-
-var CreateChannelInput_S3DestinationConfiguration *smithy.Schema
-
-var CreateChannelInput_S3TablesDestinationConfiguration *smithy.Schema
-
-var CreateChannelInput_EncryptionConfiguration *smithy.Schema
-
-var CreateChannelInput_Tags *smithy.Schema
-
-var CreateChannelInput_LoggingConfiguration *smithy.Schema
-
-var CreateChannelOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "CreateChannelOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateChannelOutput_ChannelDescription *smithy.Schema
-
-var CreateStreamInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "CreateStreamInput",
-}, smithy.ShapeTypeStructure, 7)
-var CreateStreamInput_StreamName *smithy.Schema
-
-var CreateStreamInput_ShardCount *smithy.Schema
-
-var CreateStreamInput_StreamModeDetails *smithy.Schema
-
-var CreateStreamInput_Tags *smithy.Schema
-
-var CreateStreamInput_WarmThroughputMiBps *smithy.Schema
-
-var CreateStreamInput_MaxRecordSizeInKiB *smithy.Schema
-
-var CreateStreamInput_RecordDistributionStrategy *smithy.Schema
-
-var DecreaseStreamRetentionPeriodInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DecreaseStreamRetentionPeriodInput",
-}, smithy.ShapeTypeStructure, 4)
-var DecreaseStreamRetentionPeriodInput_StreamName *smithy.Schema
-
-var DecreaseStreamRetentionPeriodInput_RetentionPeriodHours *smithy.Schema
-
-var DecreaseStreamRetentionPeriodInput_StreamARN *smithy.Schema
-
-var DecreaseStreamRetentionPeriodInput_StreamId *smithy.Schema
-
-var DeleteChannelInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DeleteChannelInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteChannelInput_ChannelARN *smithy.Schema
-
-var DeleteResourcePolicyInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DeleteResourcePolicyInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteResourcePolicyInput_ResourceARN *smithy.Schema
-
-var DeleteResourcePolicyInput_StreamId *smithy.Schema
-
-var DeleteStreamInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DeleteStreamInput",
-}, smithy.ShapeTypeStructure, 4)
-var DeleteStreamInput_StreamName *smithy.Schema
-
-var DeleteStreamInput_EnforceConsumerDeletion *smithy.Schema
-
-var DeleteStreamInput_StreamARN *smithy.Schema
-
-var DeleteStreamInput_StreamId *smithy.Schema
-
-var DeregisterStreamConsumerInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DeregisterStreamConsumerInput",
-}, smithy.ShapeTypeStructure, 4)
-var DeregisterStreamConsumerInput_StreamARN *smithy.Schema
-
-var DeregisterStreamConsumerInput_ConsumerName *smithy.Schema
-
-var DeregisterStreamConsumerInput_ConsumerARN *smithy.Schema
-
-var DeregisterStreamConsumerInput_StreamId *smithy.Schema
-
-var DescribeAccountSettingsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DescribeAccountSettingsInput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DescribeAccountSettingsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DescribeAccountSettingsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeAccountSettingsOutput_MinimumThroughputBillingCommitment *smithy.Schema
-
-var DescribeChannelInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DescribeChannelInput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeChannelInput_ChannelARN *smithy.Schema
-
-var DescribeChannelOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DescribeChannelOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeChannelOutput_ChannelDescription *smithy.Schema
-
-var DescribeLimitsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DescribeLimitsInput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DescribeLimitsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DescribeLimitsOutput",
-}, smithy.ShapeTypeStructure, 6)
-var DescribeLimitsOutput_ShardLimit *smithy.Schema
-
-var DescribeLimitsOutput_OpenShardCount *smithy.Schema
-
-var DescribeLimitsOutput_OnDemandStreamCount *smithy.Schema
-
-var DescribeLimitsOutput_OnDemandStreamCountLimit *smithy.Schema
-
-var DescribeLimitsOutput_ChannelCount *smithy.Schema
-
-var DescribeLimitsOutput_ChannelCountLimit *smithy.Schema
-
-var DescribeStreamConsumerInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DescribeStreamConsumerInput",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeStreamConsumerInput_StreamARN *smithy.Schema
-
-var DescribeStreamConsumerInput_ConsumerName *smithy.Schema
-
-var DescribeStreamConsumerInput_ConsumerARN *smithy.Schema
-
-var DescribeStreamConsumerInput_StreamId *smithy.Schema
-
-var DescribeStreamConsumerOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DescribeStreamConsumerOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeStreamConsumerOutput_ConsumerDescription *smithy.Schema
-
-var DescribeStreamInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DescribeStreamInput",
-}, smithy.ShapeTypeStructure, 5)
-var DescribeStreamInput_StreamName *smithy.Schema
-
-var DescribeStreamInput_Limit *smithy.Schema
-
-var DescribeStreamInput_ExclusiveStartShardId *smithy.Schema
-
-var DescribeStreamInput_StreamARN *smithy.Schema
-
-var DescribeStreamInput_StreamId *smithy.Schema
-
-var DescribeStreamOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DescribeStreamOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeStreamOutput_StreamDescription *smithy.Schema
-
-var DescribeStreamSummaryInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DescribeStreamSummaryInput",
-}, smithy.ShapeTypeStructure, 3)
-var DescribeStreamSummaryInput_StreamName *smithy.Schema
-
-var DescribeStreamSummaryInput_StreamARN *smithy.Schema
-
-var DescribeStreamSummaryInput_StreamId *smithy.Schema
-
-var DescribeStreamSummaryOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DescribeStreamSummaryOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeStreamSummaryOutput_StreamDescriptionSummary *smithy.Schema
-
-var DisableEnhancedMonitoringInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "DisableEnhancedMonitoringInput",
-}, smithy.ShapeTypeStructure, 4)
-var DisableEnhancedMonitoringInput_StreamName *smithy.Schema
-
-var DisableEnhancedMonitoringInput_ShardLevelMetrics *smithy.Schema
-
-var DisableEnhancedMonitoringInput_StreamARN *smithy.Schema
-
-var DisableEnhancedMonitoringInput_StreamId *smithy.Schema
-
-var EnhancedMonitoringOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "EnhancedMonitoringOutput",
-}, smithy.ShapeTypeStructure, 4)
-var EnhancedMonitoringOutput_StreamName *smithy.Schema
-
-var EnhancedMonitoringOutput_CurrentShardLevelMetrics *smithy.Schema
-
-var EnhancedMonitoringOutput_DesiredShardLevelMetrics *smithy.Schema
-
-var EnhancedMonitoringOutput_StreamARN *smithy.Schema
-
-var EnableEnhancedMonitoringInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "EnableEnhancedMonitoringInput",
-}, smithy.ShapeTypeStructure, 4)
-var EnableEnhancedMonitoringInput_StreamName *smithy.Schema
-
-var EnableEnhancedMonitoringInput_ShardLevelMetrics *smithy.Schema
-
-var EnableEnhancedMonitoringInput_StreamARN *smithy.Schema
-
-var EnableEnhancedMonitoringInput_StreamId *smithy.Schema
-
-var GetRecordsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "GetRecordsInput",
-}, smithy.ShapeTypeStructure, 5)
-var GetRecordsInput_ShardIterator *smithy.Schema
-
-var GetRecordsInput_Limit *smithy.Schema
-
-var GetRecordsInput_StreamARN *smithy.Schema
-
-var GetRecordsInput_StreamId *smithy.Schema
-
-var GetRecordsInput_DryRun *smithy.Schema
-
-var GetRecordsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "GetRecordsOutput",
-}, smithy.ShapeTypeStructure, 4)
-var GetRecordsOutput_Records *smithy.Schema
-
-var GetRecordsOutput_NextShardIterator *smithy.Schema
-
-var GetRecordsOutput_MillisBehindLatest *smithy.Schema
-
-var GetRecordsOutput_ChildShards *smithy.Schema
-
-var GetResourcePolicyInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "GetResourcePolicyInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetResourcePolicyInput_ResourceARN *smithy.Schema
-
-var GetResourcePolicyInput_StreamId *smithy.Schema
-
-var GetResourcePolicyOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "GetResourcePolicyOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetResourcePolicyOutput_Policy *smithy.Schema
-
-var GetShardIteratorInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "GetShardIteratorInput",
-}, smithy.ShapeTypeStructure, 8)
-var GetShardIteratorInput_StreamName *smithy.Schema
-
-var GetShardIteratorInput_ShardId *smithy.Schema
-
-var GetShardIteratorInput_ShardIteratorType *smithy.Schema
-
-var GetShardIteratorInput_StartingSequenceNumber *smithy.Schema
-
-var GetShardIteratorInput_Timestamp *smithy.Schema
-
-var GetShardIteratorInput_StreamARN *smithy.Schema
-
-var GetShardIteratorInput_StreamId *smithy.Schema
-
-var GetShardIteratorInput_DryRun *smithy.Schema
-
-var GetShardIteratorOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "GetShardIteratorOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetShardIteratorOutput_ShardIterator *smithy.Schema
-
-var IncreaseStreamRetentionPeriodInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "IncreaseStreamRetentionPeriodInput",
-}, smithy.ShapeTypeStructure, 4)
-var IncreaseStreamRetentionPeriodInput_StreamName *smithy.Schema
-
-var IncreaseStreamRetentionPeriodInput_RetentionPeriodHours *smithy.Schema
-
-var IncreaseStreamRetentionPeriodInput_StreamARN *smithy.Schema
-
-var IncreaseStreamRetentionPeriodInput_StreamId *smithy.Schema
-
-var ListChannelsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ListChannelsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListChannelsInput_StreamFilter *smithy.Schema
-
-var ListChannelsInput_MaxResults *smithy.Schema
-
-var ListChannelsInput_NextToken *smithy.Schema
-
-var ListChannelsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ListChannelsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListChannelsOutput_ChannelSummaries *smithy.Schema
-
-var ListChannelsOutput_NextToken *smithy.Schema
-
-var ListShardsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ListShardsInput",
-}, smithy.ShapeTypeStructure, 8)
-var ListShardsInput_StreamName *smithy.Schema
-
-var ListShardsInput_NextToken *smithy.Schema
-
-var ListShardsInput_ExclusiveStartShardId *smithy.Schema
-
-var ListShardsInput_MaxResults *smithy.Schema
-
-var ListShardsInput_StreamCreationTimestamp *smithy.Schema
-
-var ListShardsInput_ShardFilter *smithy.Schema
-
-var ListShardsInput_StreamARN *smithy.Schema
-
-var ListShardsInput_StreamId *smithy.Schema
-
-var ListShardsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ListShardsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListShardsOutput_Shards *smithy.Schema
-
-var ListShardsOutput_NextToken *smithy.Schema
-
-var ListStreamConsumersInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ListStreamConsumersInput",
-}, smithy.ShapeTypeStructure, 5)
-var ListStreamConsumersInput_StreamARN *smithy.Schema
-
-var ListStreamConsumersInput_NextToken *smithy.Schema
-
-var ListStreamConsumersInput_MaxResults *smithy.Schema
-
-var ListStreamConsumersInput_StreamCreationTimestamp *smithy.Schema
-
-var ListStreamConsumersInput_StreamId *smithy.Schema
-
-var ListStreamConsumersOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ListStreamConsumersOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListStreamConsumersOutput_Consumers *smithy.Schema
-
-var ListStreamConsumersOutput_NextToken *smithy.Schema
-
-var ListStreamsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ListStreamsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListStreamsInput_Limit *smithy.Schema
-
-var ListStreamsInput_ExclusiveStartStreamName *smithy.Schema
-
-var ListStreamsInput_NextToken *smithy.Schema
-
-var ListStreamsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ListStreamsOutput",
-}, smithy.ShapeTypeStructure, 4)
-var ListStreamsOutput_StreamNames *smithy.Schema
-
-var ListStreamsOutput_HasMoreStreams *smithy.Schema
-
-var ListStreamsOutput_NextToken *smithy.Schema
-
-var ListStreamsOutput_StreamSummaries *smithy.Schema
-
-var ListTagsForResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ListTagsForResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListTagsForResourceInput_ResourceARN *smithy.Schema
-
-var ListTagsForResourceInput_StreamId *smithy.Schema
-
-var ListTagsForResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ListTagsForResourceOutput",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceOutput_Tags *smithy.Schema
-
-var ListTagsForStreamInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ListTagsForStreamInput",
-}, smithy.ShapeTypeStructure, 5)
-var ListTagsForStreamInput_StreamName *smithy.Schema
-
-var ListTagsForStreamInput_ExclusiveStartTagKey *smithy.Schema
-
-var ListTagsForStreamInput_Limit *smithy.Schema
-
-var ListTagsForStreamInput_StreamARN *smithy.Schema
-
-var ListTagsForStreamInput_StreamId *smithy.Schema
-
-var ListTagsForStreamOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "ListTagsForStreamOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListTagsForStreamOutput_Tags *smithy.Schema
-
-var ListTagsForStreamOutput_HasMoreTags *smithy.Schema
-
-var MergeShardsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "MergeShardsInput",
-}, smithy.ShapeTypeStructure, 5)
-var MergeShardsInput_StreamName *smithy.Schema
-
-var MergeShardsInput_ShardToMerge *smithy.Schema
-
-var MergeShardsInput_AdjacentShardToMerge *smithy.Schema
-
-var MergeShardsInput_StreamARN *smithy.Schema
-
-var MergeShardsInput_StreamId *smithy.Schema
-
-var PutRecordInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "PutRecordInput",
-}, smithy.ShapeTypeStructure, 8)
-var PutRecordInput_StreamName *smithy.Schema
-
-var PutRecordInput_Data *smithy.Schema
-
-var PutRecordInput_PartitionKey *smithy.Schema
-
-var PutRecordInput_ExplicitHashKey *smithy.Schema
-
-var PutRecordInput_SequenceNumberForOrdering *smithy.Schema
-
-var PutRecordInput_StreamARN *smithy.Schema
-
-var PutRecordInput_StreamId *smithy.Schema
-
-var PutRecordInput_DryRun *smithy.Schema
-
-var PutRecordOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "PutRecordOutput",
-}, smithy.ShapeTypeStructure, 3)
-var PutRecordOutput_ShardId *smithy.Schema
-
-var PutRecordOutput_SequenceNumber *smithy.Schema
-
-var PutRecordOutput_EncryptionType *smithy.Schema
-
-var PutRecordsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "PutRecordsInput",
-}, smithy.ShapeTypeStructure, 5)
-var PutRecordsInput_Records *smithy.Schema
-
-var PutRecordsInput_StreamName *smithy.Schema
-
-var PutRecordsInput_StreamARN *smithy.Schema
-
-var PutRecordsInput_StreamId *smithy.Schema
-
-var PutRecordsInput_DryRun *smithy.Schema
-
-var PutRecordsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "PutRecordsOutput",
-}, smithy.ShapeTypeStructure, 3)
-var PutRecordsOutput_FailedRecordCount *smithy.Schema
-
-var PutRecordsOutput_Records *smithy.Schema
-
-var PutRecordsOutput_EncryptionType *smithy.Schema
-
-var PutResourcePolicyInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "PutResourcePolicyInput",
-}, smithy.ShapeTypeStructure, 3)
-var PutResourcePolicyInput_ResourceARN *smithy.Schema
-
-var PutResourcePolicyInput_StreamId *smithy.Schema
-
-var PutResourcePolicyInput_Policy *smithy.Schema
-
-var RegisterStreamConsumerInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "RegisterStreamConsumerInput",
-}, smithy.ShapeTypeStructure, 4)
-var RegisterStreamConsumerInput_StreamARN *smithy.Schema
-
-var RegisterStreamConsumerInput_ConsumerName *smithy.Schema
-
-var RegisterStreamConsumerInput_StreamId *smithy.Schema
-
-var RegisterStreamConsumerInput_Tags *smithy.Schema
-
-var RegisterStreamConsumerOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "RegisterStreamConsumerOutput",
-}, smithy.ShapeTypeStructure, 1)
-var RegisterStreamConsumerOutput_Consumer *smithy.Schema
-
-var RemoveTagsFromStreamInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "RemoveTagsFromStreamInput",
-}, smithy.ShapeTypeStructure, 4)
-var RemoveTagsFromStreamInput_StreamName *smithy.Schema
-
-var RemoveTagsFromStreamInput_TagKeys *smithy.Schema
-
-var RemoveTagsFromStreamInput_StreamARN *smithy.Schema
-
-var RemoveTagsFromStreamInput_StreamId *smithy.Schema
-
-var SplitShardInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "SplitShardInput",
-}, smithy.ShapeTypeStructure, 5)
-var SplitShardInput_StreamName *smithy.Schema
-
-var SplitShardInput_ShardToSplit *smithy.Schema
-
-var SplitShardInput_NewStartingHashKey *smithy.Schema
-
-var SplitShardInput_StreamARN *smithy.Schema
-
-var SplitShardInput_StreamId *smithy.Schema
-
-var StartStreamEncryptionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "StartStreamEncryptionInput",
-}, smithy.ShapeTypeStructure, 5)
-var StartStreamEncryptionInput_StreamName *smithy.Schema
-
-var StartStreamEncryptionInput_EncryptionType *smithy.Schema
-
-var StartStreamEncryptionInput_KeyId *smithy.Schema
-
-var StartStreamEncryptionInput_StreamARN *smithy.Schema
-
-var StartStreamEncryptionInput_StreamId *smithy.Schema
-
-var StopStreamEncryptionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "StopStreamEncryptionInput",
-}, smithy.ShapeTypeStructure, 5)
-var StopStreamEncryptionInput_StreamName *smithy.Schema
-
-var StopStreamEncryptionInput_EncryptionType *smithy.Schema
-
-var StopStreamEncryptionInput_KeyId *smithy.Schema
-
-var StopStreamEncryptionInput_StreamARN *smithy.Schema
-
-var StopStreamEncryptionInput_StreamId *smithy.Schema
-
-var SubscribeToShardInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "SubscribeToShardInput",
-}, smithy.ShapeTypeStructure, 5)
-var SubscribeToShardInput_ConsumerARN *smithy.Schema
-
-var SubscribeToShardInput_StreamId *smithy.Schema
-
-var SubscribeToShardInput_ShardId *smithy.Schema
-
-var SubscribeToShardInput_StartingPosition *smithy.Schema
-
-var SubscribeToShardInput_DryRun *smithy.Schema
-
-var SubscribeToShardOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "SubscribeToShardOutput",
-}, smithy.ShapeTypeStructure, 1)
-var SubscribeToShardOutput_EventStream *smithy.Schema
-
-var TagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "TagResourceInput",
-}, smithy.ShapeTypeStructure, 3)
-var TagResourceInput_Tags *smithy.Schema
-
-var TagResourceInput_ResourceARN *smithy.Schema
-
-var TagResourceInput_StreamId *smithy.Schema
-
-var UntagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "UntagResourceInput",
-}, smithy.ShapeTypeStructure, 3)
-var UntagResourceInput_TagKeys *smithy.Schema
-
-var UntagResourceInput_ResourceARN *smithy.Schema
-
-var UntagResourceInput_StreamId *smithy.Schema
-
-var UpdateAccountSettingsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "UpdateAccountSettingsInput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateAccountSettingsInput_MinimumThroughputBillingCommitment *smithy.Schema
-
-var UpdateAccountSettingsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "UpdateAccountSettingsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateAccountSettingsOutput_MinimumThroughputBillingCommitment *smithy.Schema
-
-var UpdateChannelInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "UpdateChannelInput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateChannelInput_ChannelARN *smithy.Schema
-
-var UpdateChannelInput_S3DestinationConfiguration *smithy.Schema
-
-var UpdateChannelInput_S3TablesDestinationConfiguration *smithy.Schema
-
-var UpdateChannelInput_LoggingConfiguration *smithy.Schema
-
-var UpdateChannelOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "UpdateChannelOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateChannelOutput_ChannelDescription *smithy.Schema
-
-var UpdateMaxRecordSizeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "UpdateMaxRecordSizeInput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateMaxRecordSizeInput_StreamARN *smithy.Schema
-
-var UpdateMaxRecordSizeInput_StreamId *smithy.Schema
-
-var UpdateMaxRecordSizeInput_MaxRecordSizeInKiB *smithy.Schema
-
-var UpdateShardCountInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "UpdateShardCountInput",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateShardCountInput_StreamName *smithy.Schema
-
-var UpdateShardCountInput_TargetShardCount *smithy.Schema
-
-var UpdateShardCountInput_ScalingType *smithy.Schema
-
-var UpdateShardCountInput_StreamARN *smithy.Schema
-
-var UpdateShardCountInput_StreamId *smithy.Schema
-
-var UpdateShardCountOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "UpdateShardCountOutput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateShardCountOutput_StreamName *smithy.Schema
-
-var UpdateShardCountOutput_CurrentShardCount *smithy.Schema
-
-var UpdateShardCountOutput_TargetShardCount *smithy.Schema
-
-var UpdateShardCountOutput_StreamARN *smithy.Schema
-
-var UpdateStreamModeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "UpdateStreamModeInput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateStreamModeInput_StreamARN *smithy.Schema
-
-var UpdateStreamModeInput_StreamId *smithy.Schema
-
-var UpdateStreamModeInput_StreamModeDetails *smithy.Schema
-
-var UpdateStreamModeInput_WarmThroughputMiBps *smithy.Schema
-
-var UpdateStreamRecordDistributionStrategyInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "UpdateStreamRecordDistributionStrategyInput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateStreamRecordDistributionStrategyInput_StreamARN *smithy.Schema
-
-var UpdateStreamRecordDistributionStrategyInput_StreamId *smithy.Schema
-
-var UpdateStreamRecordDistributionStrategyInput_RecordDistributionStrategy *smithy.Schema
-
-var UpdateStreamWarmThroughputInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "UpdateStreamWarmThroughputInput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateStreamWarmThroughputInput_StreamARN *smithy.Schema
-
-var UpdateStreamWarmThroughputInput_StreamName *smithy.Schema
-
-var UpdateStreamWarmThroughputInput_StreamId *smithy.Schema
-
-var UpdateStreamWarmThroughputInput_WarmThroughputMiBps *smithy.Schema
-
-var UpdateStreamWarmThroughputOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.kinesis",
-	Name:      "UpdateStreamWarmThroughputOutput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateStreamWarmThroughputOutput_StreamARN *smithy.Schema
-
-var UpdateStreamWarmThroughputOutput_StreamName *smithy.Schema
-
-var UpdateStreamWarmThroughputOutput_WarmThroughput *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_message = AccessDeniedException.AddMember("message", _ErrorMessage)
-
-	ChannelStatus_CREATING = ChannelStatus.AddMember("CREATING", smithyprelude.Unit)
-
-	ChannelStatus_ACTIVE = ChannelStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	ChannelStatus_UPDATING = ChannelStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	ChannelStatus_DELETING = ChannelStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	ChannelStatus_FAILED = ChannelStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	RecordFormatType_GSR_JSON = RecordFormatType.AddMember("GSR_JSON", smithyprelude.Unit)
-
-	RecordFormatType_JSON = RecordFormatType.AddMember("JSON", smithyprelude.Unit)
-
-	RecordFormatType_STRING = RecordFormatType.AddMember("STRING", smithyprelude.Unit)
-
-	RecordFormatType_BYTE_ARRAY = RecordFormatType.AddMember("BYTE_ARRAY", smithyprelude.Unit)
-
-	RecordConfiguration_RecordFormatType = RecordConfiguration.AddMember("RecordFormatType", RecordFormatType)
-
-	RecordConfiguration_GSRSchemaARN = RecordConfiguration.AddMember("GSRSchemaARN", _GSRSchemaARN)
-
-	ChannelStreamDescription_StreamARN = ChannelStreamDescription.AddMember("StreamARN", _StreamARN)
-
-	ChannelStreamDescription_StreamCreationTimestamp = ChannelStreamDescription.AddMember("StreamCreationTimestamp", _Timestamp)
-
-	ChannelStreamDescription_RecordConfiguration = ChannelStreamDescription.AddMember("RecordConfiguration", RecordConfiguration)
-
-	_ChannelStreamDescriptionList_member = _ChannelStreamDescriptionList.AddMember("member", ChannelStreamDescription)
-
-	DeadLetterQueueS3Configuration_BucketARN = DeadLetterQueueS3Configuration.AddMember("BucketARN", _BucketARN)
-
-	DeadLetterQueueS3Configuration_ExpectedBucketOwner = DeadLetterQueueS3Configuration.AddMember("ExpectedBucketOwner", _ExpectedBucketOwner)
-
-	DeadLetterQueueS3Configuration_ErrorOutputPrefix = DeadLetterQueueS3Configuration.AddMember("ErrorOutputPrefix", _S3ErrorOutputPrefix)
-
-	S3StorageClass_STANDARD = S3StorageClass.AddMember("STANDARD", smithyprelude.Unit)
-
-	S3StorageClass_INTELLIGENT_TIERING = S3StorageClass.AddMember("INTELLIGENT_TIERING", smithyprelude.Unit)
-
-	S3StorageClass_GLACIER_IR = S3StorageClass.AddMember("GLACIER_IR", smithyprelude.Unit)
-
-	S3CompressionType_NONE = S3CompressionType.AddMember("NONE", smithyprelude.Unit)
-
-	S3CompressionType_GZIP = S3CompressionType.AddMember("GZIP", smithyprelude.Unit)
-
-	S3CompressionType_ZSTD = S3CompressionType.AddMember("ZSTD", smithyprelude.Unit)
-
-	S3StorageConfiguration_BucketARN = S3StorageConfiguration.AddMember("BucketARN", _BucketARN)
-
-	S3StorageConfiguration_ExpectedBucketOwner = S3StorageConfiguration.AddMember("ExpectedBucketOwner", _ExpectedBucketOwner)
-
-	S3StorageConfiguration_OutputKeyTemplate = S3StorageConfiguration.AddMember("OutputKeyTemplate", _S3OutputKeyTemplate)
-
-	S3StorageConfiguration_StorageClass = S3StorageConfiguration.AddMember("StorageClass", S3StorageClass)
-
-	S3StorageConfiguration_CompressionType = S3StorageConfiguration.AddMember("CompressionType", S3CompressionType)
-
-	S3DestinationDescription_DataFreshnessInSeconds = S3DestinationDescription.AddMember("DataFreshnessInSeconds", _DataFreshnessInSeconds)
-
-	S3DestinationDescription_DeadLetterQueueS3Configuration = S3DestinationDescription.AddMember("DeadLetterQueueS3Configuration", DeadLetterQueueS3Configuration)
-
-	S3DestinationDescription_StorageConfiguration = S3DestinationDescription.AddMember("StorageConfiguration", S3StorageConfiguration)
-
-	S3TablesCompressionType_NONE = S3TablesCompressionType.AddMember("NONE", smithyprelude.Unit)
-
-	S3TablesCompressionType_ZSTD = S3TablesCompressionType.AddMember("ZSTD", smithyprelude.Unit)
-
-	S3TablesCompressionType_SNAPPY = S3TablesCompressionType.AddMember("SNAPPY", smithyprelude.Unit)
-
-	PartitionTransform_TIME_HOUR = PartitionTransform.AddMember("TIME_HOUR", smithyprelude.Unit)
-
-	PartitionField_Transform = PartitionField.AddMember("Transform", PartitionTransform)
-
-	PartitionField_SourceName = PartitionField.AddMember("SourceName", _PartitionSourceName)
-
-	_PartitionFieldList_member = _PartitionFieldList.AddMember("member", PartitionField)
-
-	PartitionSpec_PartitionFields = PartitionSpec.AddMember("PartitionFields", _PartitionFieldList)
-
-	S3TablesConfiguration_TableBucketARN = S3TablesConfiguration.AddMember("TableBucketARN", _TableBucketARN)
-
-	S3TablesConfiguration_Namespace = S3TablesConfiguration.AddMember("Namespace", _S3TablesNamespace)
-
-	S3TablesConfiguration_TableName = S3TablesConfiguration.AddMember("TableName", _S3TablesTableName)
-
-	S3TablesConfiguration_CompressionType = S3TablesConfiguration.AddMember("CompressionType", S3TablesCompressionType)
-
-	S3TablesConfiguration_PartitionSpec = S3TablesConfiguration.AddMember("PartitionSpec", PartitionSpec)
-
-	_S3TablesConfigurationList_member = _S3TablesConfigurationList.AddMember("member", S3TablesConfiguration)
-
-	S3TablesDestinationDescription_DataFreshnessInSeconds = S3TablesDestinationDescription.AddMember("DataFreshnessInSeconds", _DataFreshnessInSeconds)
-
-	S3TablesDestinationDescription_DeadLetterQueueS3Configuration = S3TablesDestinationDescription.AddMember("DeadLetterQueueS3Configuration", DeadLetterQueueS3Configuration)
-
-	S3TablesDestinationDescription_S3TablesConfigurationList = S3TablesDestinationDescription.AddMember("S3TablesConfigurationList", _S3TablesConfigurationList)
-
-	ChannelEncryptionType_KMS = ChannelEncryptionType.AddMember("KMS", smithyprelude.Unit)
-
-	ChannelEncryptionConfiguration_EncryptionType = ChannelEncryptionConfiguration.AddMember("EncryptionType", ChannelEncryptionType)
-
-	ChannelEncryptionConfiguration_KeyId = ChannelEncryptionConfiguration.AddMember("KeyId", _KeyId)
-
-	CloudWatchLogs_Enabled = CloudWatchLogs.AddMember("Enabled", _BooleanObject)
-
-	CloudWatchLogs_LogGroupName = CloudWatchLogs.AddMember("LogGroupName", _CloudWatchLogGroupName)
-
-	CloudWatchLogs_LogStreamName = CloudWatchLogs.AddMember("LogStreamName", _CloudWatchLogStreamName)
-
-	ChannelLoggingConfiguration_CloudWatchLogs = ChannelLoggingConfiguration.AddMember("CloudWatchLogs", CloudWatchLogs)
-
-	ChannelDescription_ChannelName = ChannelDescription.AddMember("ChannelName", _ChannelName)
-
-	ChannelDescription_ChannelARN = ChannelDescription.AddMember("ChannelARN", _ChannelARN)
-
-	ChannelDescription_ChannelId = ChannelDescription.AddMember("ChannelId", _ChannelId)
-
-	ChannelDescription_ChannelStatus = ChannelDescription.AddMember("ChannelStatus", ChannelStatus)
-
-	ChannelDescription_ChannelStatusReason = ChannelDescription.AddMember("ChannelStatusReason", _ChannelStatusReason)
-
-	ChannelDescription_ChannelCreationTimestamp = ChannelDescription.AddMember("ChannelCreationTimestamp", _Timestamp)
-
-	ChannelDescription_ServiceExecutionRoleARN = ChannelDescription.AddMember("ServiceExecutionRoleARN", _RoleARN)
-
-	ChannelDescription_StreamConfigurationList = ChannelDescription.AddMember("StreamConfigurationList", _ChannelStreamDescriptionList)
-
-	ChannelDescription_S3DestinationConfiguration = ChannelDescription.AddMember("S3DestinationConfiguration", S3DestinationDescription)
-
-	ChannelDescription_S3TablesDestinationConfiguration = ChannelDescription.AddMember("S3TablesDestinationConfiguration", S3TablesDestinationDescription)
-
-	ChannelDescription_EncryptionConfiguration = ChannelDescription.AddMember("EncryptionConfiguration", ChannelEncryptionConfiguration)
-
-	ChannelDescription_LoggingConfiguration = ChannelDescription.AddMember("LoggingConfiguration", ChannelLoggingConfiguration)
-
-	ChannelDestinationType_S3 = ChannelDestinationType.AddMember("S3", smithyprelude.Unit)
-
-	ChannelDestinationType_S3_TABLES = ChannelDestinationType.AddMember("S3_TABLES", smithyprelude.Unit)
-
-	CloudWatchLogsUpdateInput_Enabled = CloudWatchLogsUpdateInput.AddMember("Enabled", _BooleanObject)
-
-	CloudWatchLogsUpdateInput_LogGroupName = CloudWatchLogsUpdateInput.AddMember("LogGroupName", _CloudWatchLogGroupName)
-
-	CloudWatchLogsUpdateInput_LogStreamName = CloudWatchLogsUpdateInput.AddMember("LogStreamName", _CloudWatchLogStreamName)
-
-	ChannelLoggingUpdateInput_CloudWatchLogs = ChannelLoggingUpdateInput.AddMember("CloudWatchLogs", CloudWatchLogsUpdateInput)
-
-	ChannelStreamConfiguration_StreamARN = ChannelStreamConfiguration.AddMember("StreamARN", _StreamARN)
-
-	ChannelStreamConfiguration_RecordConfiguration = ChannelStreamConfiguration.AddMember("RecordConfiguration", RecordConfiguration)
-
-	_ChannelStreamConfigurationList_member = _ChannelStreamConfigurationList.AddMember("member", ChannelStreamConfiguration)
-
-	ChannelStreamIdentifier_StreamARN = ChannelStreamIdentifier.AddMember("StreamARN", _StreamARN)
-
-	ChannelStreamIdentifier_StreamCreationTimestamp = ChannelStreamIdentifier.AddMember("StreamCreationTimestamp", _Timestamp)
-
-	_ChannelStreamIdentifierList_member = _ChannelStreamIdentifierList.AddMember("member", ChannelStreamIdentifier)
-
-	ChannelSummary_ChannelName = ChannelSummary.AddMember("ChannelName", _ChannelName)
-
-	ChannelSummary_ChannelARN = ChannelSummary.AddMember("ChannelARN", _ChannelARN)
-
-	ChannelSummary_ChannelId = ChannelSummary.AddMember("ChannelId", _ChannelId)
-
-	ChannelSummary_ChannelStatus = ChannelSummary.AddMember("ChannelStatus", ChannelStatus)
-
-	ChannelSummary_ChannelStatusReason = ChannelSummary.AddMember("ChannelStatusReason", _ChannelStatusReason)
-
-	ChannelSummary_ChannelCreationTimestamp = ChannelSummary.AddMember("ChannelCreationTimestamp", _Timestamp)
-
-	ChannelSummary_ChannelDestinationType = ChannelSummary.AddMember("ChannelDestinationType", ChannelDestinationType)
-
-	ChannelSummary_Streams = ChannelSummary.AddMember("Streams", _ChannelStreamIdentifierList)
-
-	_ChannelSummaryList_member = _ChannelSummaryList.AddMember("member", ChannelSummary)
-
-	_ShardIdList_member = _ShardIdList.AddMember("member", _ShardId)
-
-	HashKeyRange_StartingHashKey = HashKeyRange.AddMember("StartingHashKey", _HashKey)
-
-	HashKeyRange_EndingHashKey = HashKeyRange.AddMember("EndingHashKey", _HashKey)
-
-	ChildShard_ShardId = ChildShard.AddMember("ShardId", _ShardId)
-
-	ChildShard_ParentShards = ChildShard.AddMember("ParentShards", _ShardIdList)
-
-	ChildShard_HashKeyRange = ChildShard.AddMember("HashKeyRange", HashKeyRange)
-
-	_ChildShardList_member = _ChildShardList.AddMember("member", ChildShard)
-
-	ConsumerStatus_CREATING = ConsumerStatus.AddMember("CREATING", smithyprelude.Unit)
-
-	ConsumerStatus_DELETING = ConsumerStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	ConsumerStatus_ACTIVE = ConsumerStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	Consumer_ConsumerName = Consumer.AddMember("ConsumerName", _ConsumerName)
-
-	Consumer_ConsumerARN = Consumer.AddMember("ConsumerARN", _ConsumerARN)
-
-	Consumer_ConsumerStatus = Consumer.AddMember("ConsumerStatus", ConsumerStatus)
-
-	Consumer_ConsumerCreationTimestamp = Consumer.AddMember("ConsumerCreationTimestamp", _Timestamp)
-
-	ConsumerDescription_ConsumerName = ConsumerDescription.AddMember("ConsumerName", _ConsumerName)
-
-	ConsumerDescription_ConsumerARN = ConsumerDescription.AddMember("ConsumerARN", _ConsumerARN)
-
-	ConsumerDescription_ConsumerStatus = ConsumerDescription.AddMember("ConsumerStatus", ConsumerStatus)
-
-	ConsumerDescription_ConsumerCreationTimestamp = ConsumerDescription.AddMember("ConsumerCreationTimestamp", _Timestamp)
-
-	ConsumerDescription_StreamARN = ConsumerDescription.AddMember("StreamARN", _StreamARN)
-
-	_ConsumerList_member = _ConsumerList.AddMember("member", Consumer)
-
-	DryRunOperationException_message = DryRunOperationException.AddMember("message", _ErrorMessage)
-
-	EncryptionType_NONE = EncryptionType.AddMember("NONE", smithyprelude.Unit)
-
-	EncryptionType_KMS = EncryptionType.AddMember("KMS", smithyprelude.Unit)
-
-	MetricsName_INCOMING_BYTES = MetricsName.AddMember("INCOMING_BYTES", smithyprelude.Unit)
-
-	MetricsName_INCOMING_RECORDS = MetricsName.AddMember("INCOMING_RECORDS", smithyprelude.Unit)
-
-	MetricsName_OUTGOING_BYTES = MetricsName.AddMember("OUTGOING_BYTES", smithyprelude.Unit)
-
-	MetricsName_OUTGOING_RECORDS = MetricsName.AddMember("OUTGOING_RECORDS", smithyprelude.Unit)
-
-	MetricsName_WRITE_PROVISIONED_THROUGHPUT_EXCEEDED = MetricsName.AddMember("WRITE_PROVISIONED_THROUGHPUT_EXCEEDED", smithyprelude.Unit)
-
-	MetricsName_READ_PROVISIONED_THROUGHPUT_EXCEEDED = MetricsName.AddMember("READ_PROVISIONED_THROUGHPUT_EXCEEDED", smithyprelude.Unit)
-
-	MetricsName_ITERATOR_AGE_MILLISECONDS = MetricsName.AddMember("ITERATOR_AGE_MILLISECONDS", smithyprelude.Unit)
-
-	MetricsName_ALL = MetricsName.AddMember("ALL", smithyprelude.Unit)
-
-	_MetricsNameList_member = _MetricsNameList.AddMember("member", MetricsName)
-
-	EnhancedMetrics_ShardLevelMetrics = EnhancedMetrics.AddMember("ShardLevelMetrics", _MetricsNameList)
-
-	_EnhancedMonitoringList_member = _EnhancedMonitoringList.AddMember("member", EnhancedMetrics)
-
-	ExpiredIteratorException_message = ExpiredIteratorException.AddMember("message", _ErrorMessage)
-
-	ExpiredNextTokenException_message = ExpiredNextTokenException.AddMember("message", _ErrorMessage)
-
-	InternalFailureException_message = InternalFailureException.AddMember("message", _ErrorMessage)
-
-	InvalidArgumentException_message = InvalidArgumentException.AddMember("message", _ErrorMessage)
-
-	KMSAccessDeniedException_message = KMSAccessDeniedException.AddMember("message", _ErrorMessage)
-
-	KMSDisabledException_message = KMSDisabledException.AddMember("message", _ErrorMessage)
-
-	KMSInvalidStateException_message = KMSInvalidStateException.AddMember("message", _ErrorMessage)
-
-	KMSNotFoundException_message = KMSNotFoundException.AddMember("message", _ErrorMessage)
-
-	KMSOptInRequired_message = KMSOptInRequired.AddMember("message", _ErrorMessage)
-
-	KMSThrottlingException_message = KMSThrottlingException.AddMember("message", _ErrorMessage)
-
-	LimitExceededException_message = LimitExceededException.AddMember("message", _ErrorMessage)
-
-	MinimumThroughputBillingCommitmentInputStatus_ENABLED = MinimumThroughputBillingCommitmentInputStatus.AddMember("ENABLED", smithyprelude.Unit)
-
-	MinimumThroughputBillingCommitmentInputStatus_DISABLED = MinimumThroughputBillingCommitmentInputStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	MinimumThroughputBillingCommitmentInput_Status = MinimumThroughputBillingCommitmentInput.AddMember("Status", MinimumThroughputBillingCommitmentInputStatus)
-
-	MinimumThroughputBillingCommitmentOutputStatus_ENABLED = MinimumThroughputBillingCommitmentOutputStatus.AddMember("ENABLED", smithyprelude.Unit)
-
-	MinimumThroughputBillingCommitmentOutputStatus_DISABLED = MinimumThroughputBillingCommitmentOutputStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	MinimumThroughputBillingCommitmentOutputStatus_ENABLED_UNTIL_EARLIEST_ALLOWED_END = MinimumThroughputBillingCommitmentOutputStatus.AddMember("ENABLED_UNTIL_EARLIEST_ALLOWED_END", smithyprelude.Unit)
-
-	MinimumThroughputBillingCommitmentOutput_Status = MinimumThroughputBillingCommitmentOutput.AddMember("Status", MinimumThroughputBillingCommitmentOutputStatus)
-
-	MinimumThroughputBillingCommitmentOutput_StartedAt = MinimumThroughputBillingCommitmentOutput.AddMember("StartedAt", _Timestamp)
-
-	MinimumThroughputBillingCommitmentOutput_EndedAt = MinimumThroughputBillingCommitmentOutput.AddMember("EndedAt", _Timestamp)
-
-	MinimumThroughputBillingCommitmentOutput_EarliestAllowedEndAt = MinimumThroughputBillingCommitmentOutput.AddMember("EarliestAllowedEndAt", _Timestamp)
-
-	ProvisionedThroughputExceededException_message = ProvisionedThroughputExceededException.AddMember("message", _ErrorMessage)
-
-	PutRecordsRequestEntry_Data = PutRecordsRequestEntry.AddMember("Data", _Data)
-
-	PutRecordsRequestEntry_ExplicitHashKey = PutRecordsRequestEntry.AddMember("ExplicitHashKey", _HashKey)
-
-	PutRecordsRequestEntry_PartitionKey = PutRecordsRequestEntry.AddMember("PartitionKey", _PartitionKey)
-
-	_PutRecordsRequestEntryList_member = _PutRecordsRequestEntryList.AddMember("member", PutRecordsRequestEntry)
-
-	PutRecordsResultEntry_SequenceNumber = PutRecordsResultEntry.AddMember("SequenceNumber", _SequenceNumber)
-
-	PutRecordsResultEntry_ShardId = PutRecordsResultEntry.AddMember("ShardId", _ShardId)
-
-	PutRecordsResultEntry_ErrorCode = PutRecordsResultEntry.AddMember("ErrorCode", _ErrorCode)
-
-	PutRecordsResultEntry_ErrorMessage = PutRecordsResultEntry.AddMember("ErrorMessage", _ErrorMessage)
-
-	_PutRecordsResultEntryList_member = _PutRecordsResultEntryList.AddMember("member", PutRecordsResultEntry)
-
-	Record_SequenceNumber = Record.AddMember("SequenceNumber", _SequenceNumber)
-
-	Record_ApproximateArrivalTimestamp = Record.AddMember("ApproximateArrivalTimestamp", _Timestamp)
-
-	Record_Data = Record.AddMember("Data", _Data)
-
-	Record_PartitionKey = Record.AddMember("PartitionKey", _PartitionKey)
-
-	Record_EncryptionType = Record.AddMember("EncryptionType", EncryptionType)
-
-	RecordDistributionStrategy_AUTO = RecordDistributionStrategy.AddMember("AUTO", smithyprelude.Unit)
-
-	RecordDistributionStrategy_USER_PARTITION_KEY = RecordDistributionStrategy.AddMember("USER_PARTITION_KEY", smithyprelude.Unit)
-
-	_RecordList_member = _RecordList.AddMember("member", Record)
-
-	ResourceInUseException_message = ResourceInUseException.AddMember("message", _ErrorMessage)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", _ErrorMessage)
-
-	S3DestinationConfiguration_DataFreshnessInSeconds = S3DestinationConfiguration.AddMember("DataFreshnessInSeconds", _DataFreshnessInSeconds)
-
-	S3DestinationConfiguration_DeadLetterQueueS3Configuration = S3DestinationConfiguration.AddMember("DeadLetterQueueS3Configuration", DeadLetterQueueS3Configuration)
-
-	S3DestinationConfiguration_StorageConfiguration = S3DestinationConfiguration.AddMember("StorageConfiguration", S3StorageConfiguration)
-
-	S3DestinationUpdateInput_DataFreshnessInSeconds = S3DestinationUpdateInput.AddMember("DataFreshnessInSeconds", _DataFreshnessInSeconds)
-
-	S3TablesDestinationConfiguration_DataFreshnessInSeconds = S3TablesDestinationConfiguration.AddMember("DataFreshnessInSeconds", _DataFreshnessInSeconds)
-
-	S3TablesDestinationConfiguration_DeadLetterQueueS3Configuration = S3TablesDestinationConfiguration.AddMember("DeadLetterQueueS3Configuration", DeadLetterQueueS3Configuration)
-
-	S3TablesDestinationConfiguration_S3TablesConfigurationList = S3TablesDestinationConfiguration.AddMember("S3TablesConfigurationList", _S3TablesConfigurationList)
-
-	S3TablesDestinationUpdateInput_DataFreshnessInSeconds = S3TablesDestinationUpdateInput.AddMember("DataFreshnessInSeconds", _DataFreshnessInSeconds)
-
-	ScalingType_UNIFORM_SCALING = ScalingType.AddMember("UNIFORM_SCALING", smithyprelude.Unit)
-
-	SequenceNumberRange_StartingSequenceNumber = SequenceNumberRange.AddMember("StartingSequenceNumber", _SequenceNumber)
-
-	SequenceNumberRange_EndingSequenceNumber = SequenceNumberRange.AddMember("EndingSequenceNumber", _SequenceNumber)
-
-	Shard_ShardId = Shard.AddMember("ShardId", _ShardId)
-
-	Shard_ParentShardId = Shard.AddMember("ParentShardId", _ShardId)
-
-	Shard_AdjacentParentShardId = Shard.AddMember("AdjacentParentShardId", _ShardId)
-
-	Shard_HashKeyRange = Shard.AddMember("HashKeyRange", HashKeyRange)
-
-	Shard_SequenceNumberRange = Shard.AddMember("SequenceNumberRange", SequenceNumberRange)
-
-	ShardFilterType_AFTER_SHARD_ID = ShardFilterType.AddMember("AFTER_SHARD_ID", smithyprelude.Unit)
-
-	ShardFilterType_AT_TRIM_HORIZON = ShardFilterType.AddMember("AT_TRIM_HORIZON", smithyprelude.Unit)
-
-	ShardFilterType_FROM_TRIM_HORIZON = ShardFilterType.AddMember("FROM_TRIM_HORIZON", smithyprelude.Unit)
-
-	ShardFilterType_AT_LATEST = ShardFilterType.AddMember("AT_LATEST", smithyprelude.Unit)
-
-	ShardFilterType_AT_TIMESTAMP = ShardFilterType.AddMember("AT_TIMESTAMP", smithyprelude.Unit)
-
-	ShardFilterType_FROM_TIMESTAMP = ShardFilterType.AddMember("FROM_TIMESTAMP", smithyprelude.Unit)
-
-	ShardFilter_Type = ShardFilter.AddMember("Type", ShardFilterType)
-
-	ShardFilter_ShardId = ShardFilter.AddMember("ShardId", _ShardId)
-
-	ShardFilter_Timestamp = ShardFilter.AddMember("Timestamp", _Timestamp)
-
-	ShardIteratorType_AT_SEQUENCE_NUMBER = ShardIteratorType.AddMember("AT_SEQUENCE_NUMBER", smithyprelude.Unit)
-
-	ShardIteratorType_AFTER_SEQUENCE_NUMBER = ShardIteratorType.AddMember("AFTER_SEQUENCE_NUMBER", smithyprelude.Unit)
-
-	ShardIteratorType_TRIM_HORIZON = ShardIteratorType.AddMember("TRIM_HORIZON", smithyprelude.Unit)
-
-	ShardIteratorType_LATEST = ShardIteratorType.AddMember("LATEST", smithyprelude.Unit)
-
-	ShardIteratorType_AT_TIMESTAMP = ShardIteratorType.AddMember("AT_TIMESTAMP", smithyprelude.Unit)
-
-	_ShardList_member = _ShardList.AddMember("member", Shard)
-
-	StartingPosition_Type = StartingPosition.AddMember("Type", ShardIteratorType)
-
-	StartingPosition_SequenceNumber = StartingPosition.AddMember("SequenceNumber", _SequenceNumber)
-
-	StartingPosition_Timestamp = StartingPosition.AddMember("Timestamp", _Timestamp)
-
-	StreamStatus_CREATING = StreamStatus.AddMember("CREATING", smithyprelude.Unit)
-
-	StreamStatus_DELETING = StreamStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	StreamStatus_ACTIVE = StreamStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	StreamStatus_UPDATING = StreamStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	StreamMode_PROVISIONED = StreamMode.AddMember("PROVISIONED", smithyprelude.Unit)
-
-	StreamMode_ON_DEMAND = StreamMode.AddMember("ON_DEMAND", smithyprelude.Unit)
-
-	StreamModeDetails_StreamMode = StreamModeDetails.AddMember("StreamMode", StreamMode)
-
-	StreamDescription_StreamName = StreamDescription.AddMember("StreamName", _StreamName)
-
-	StreamDescription_StreamARN = StreamDescription.AddMember("StreamARN", _StreamARN)
-
-	StreamDescription_StreamStatus = StreamDescription.AddMember("StreamStatus", StreamStatus)
-
-	StreamDescription_StreamModeDetails = StreamDescription.AddMember("StreamModeDetails", StreamModeDetails)
-
-	StreamDescription_Shards = StreamDescription.AddMember("Shards", _ShardList)
-
-	StreamDescription_HasMoreShards = StreamDescription.AddMember("HasMoreShards", _BooleanObject)
-
-	StreamDescription_RetentionPeriodHours = StreamDescription.AddMember("RetentionPeriodHours", _RetentionPeriodHours)
-
-	StreamDescription_StreamCreationTimestamp = StreamDescription.AddMember("StreamCreationTimestamp", _Timestamp)
-
-	StreamDescription_EnhancedMonitoring = StreamDescription.AddMember("EnhancedMonitoring", _EnhancedMonitoringList)
-
-	StreamDescription_EncryptionType = StreamDescription.AddMember("EncryptionType", EncryptionType)
-
-	StreamDescription_KeyId = StreamDescription.AddMember("KeyId", _KeyId)
-
-	WarmThroughputObject_TargetMiBps = WarmThroughputObject.AddMember("TargetMiBps", _NaturalIntegerObject)
-
-	WarmThroughputObject_CurrentMiBps = WarmThroughputObject.AddMember("CurrentMiBps", _NaturalIntegerObject)
-
-	StreamDescriptionSummary_StreamName = StreamDescriptionSummary.AddMember("StreamName", _StreamName)
-
-	StreamDescriptionSummary_StreamARN = StreamDescriptionSummary.AddMember("StreamARN", _StreamARN)
-
-	StreamDescriptionSummary_StreamId = StreamDescriptionSummary.AddMember("StreamId", _StreamId)
-
-	StreamDescriptionSummary_StreamStatus = StreamDescriptionSummary.AddMember("StreamStatus", StreamStatus)
-
-	StreamDescriptionSummary_StreamModeDetails = StreamDescriptionSummary.AddMember("StreamModeDetails", StreamModeDetails)
-
-	StreamDescriptionSummary_RetentionPeriodHours = StreamDescriptionSummary.AddMember("RetentionPeriodHours", _RetentionPeriodHours)
-
-	StreamDescriptionSummary_StreamCreationTimestamp = StreamDescriptionSummary.AddMember("StreamCreationTimestamp", _Timestamp)
-
-	StreamDescriptionSummary_EnhancedMonitoring = StreamDescriptionSummary.AddMember("EnhancedMonitoring", _EnhancedMonitoringList)
-
-	StreamDescriptionSummary_EncryptionType = StreamDescriptionSummary.AddMember("EncryptionType", EncryptionType)
-
-	StreamDescriptionSummary_KeyId = StreamDescriptionSummary.AddMember("KeyId", _KeyId)
-
-	StreamDescriptionSummary_OpenShardCount = StreamDescriptionSummary.AddMember("OpenShardCount", _ShardCountObject)
-
-	StreamDescriptionSummary_ConsumerCount = StreamDescriptionSummary.AddMember("ConsumerCount", _ConsumerCountObject)
-
-	StreamDescriptionSummary_WarmThroughput = StreamDescriptionSummary.AddMember("WarmThroughput", WarmThroughputObject)
-
-	StreamDescriptionSummary_MaxRecordSizeInKiB = StreamDescriptionSummary.AddMember("MaxRecordSizeInKiB", _MaxRecordSizeInKiB)
-
-	StreamDescriptionSummary_ChannelCount = StreamDescriptionSummary.AddMember("ChannelCount", _ChannelCountObject)
-
-	StreamDescriptionSummary_RecordDistributionStrategy = StreamDescriptionSummary.AddMember("RecordDistributionStrategy", RecordDistributionStrategy)
-
-	StreamFilter_StreamARN = StreamFilter.AddMember("StreamARN", _StreamARN)
-
-	StreamFilter_StreamCreationTimestamp = StreamFilter.AddMember("StreamCreationTimestamp", _Timestamp)
-
-	_StreamFilterList_member = _StreamFilterList.AddMember("member", StreamFilter)
-
-	_StreamNameList_member = _StreamNameList.AddMember("member", _StreamName)
-
-	StreamSummary_StreamName = StreamSummary.AddMember("StreamName", _StreamName)
-
-	StreamSummary_StreamARN = StreamSummary.AddMember("StreamARN", _StreamARN)
-
-	StreamSummary_StreamStatus = StreamSummary.AddMember("StreamStatus", StreamStatus)
-
-	StreamSummary_StreamModeDetails = StreamSummary.AddMember("StreamModeDetails", StreamModeDetails)
-
-	StreamSummary_StreamCreationTimestamp = StreamSummary.AddMember("StreamCreationTimestamp", _Timestamp)
-
-	_StreamSummaryList_member = _StreamSummaryList.AddMember("member", StreamSummary)
-
-	SubscribeToShardEvent_Records = SubscribeToShardEvent.AddMember("Records", _RecordList)
-
-	SubscribeToShardEvent_ContinuationSequenceNumber = SubscribeToShardEvent.AddMember("ContinuationSequenceNumber", _SequenceNumber)
-
-	SubscribeToShardEvent_MillisBehindLatest = SubscribeToShardEvent.AddMember("MillisBehindLatest", _MillisBehindLatest)
-
-	SubscribeToShardEvent_ChildShards = SubscribeToShardEvent.AddMember("ChildShards", _ChildShardList)
-
-	SubscribeToShardEventStream_SubscribeToShardEvent = SubscribeToShardEventStream.AddMember("SubscribeToShardEvent", SubscribeToShardEvent)
-
-	SubscribeToShardEventStream_ResourceNotFoundException = SubscribeToShardEventStream.AddMember("ResourceNotFoundException", ResourceNotFoundException)
-
-	SubscribeToShardEventStream_ResourceInUseException = SubscribeToShardEventStream.AddMember("ResourceInUseException", ResourceInUseException)
-
-	SubscribeToShardEventStream_KMSDisabledException = SubscribeToShardEventStream.AddMember("KMSDisabledException", KMSDisabledException)
-
-	SubscribeToShardEventStream_KMSInvalidStateException = SubscribeToShardEventStream.AddMember("KMSInvalidStateException", KMSInvalidStateException)
-
-	SubscribeToShardEventStream_KMSAccessDeniedException = SubscribeToShardEventStream.AddMember("KMSAccessDeniedException", KMSAccessDeniedException)
-
-	SubscribeToShardEventStream_KMSNotFoundException = SubscribeToShardEventStream.AddMember("KMSNotFoundException", KMSNotFoundException)
-
-	SubscribeToShardEventStream_KMSOptInRequired = SubscribeToShardEventStream.AddMember("KMSOptInRequired", KMSOptInRequired)
-
-	SubscribeToShardEventStream_KMSThrottlingException = SubscribeToShardEventStream.AddMember("KMSThrottlingException", KMSThrottlingException)
-
-	SubscribeToShardEventStream_InternalFailureException = SubscribeToShardEventStream.AddMember("InternalFailureException", InternalFailureException)
-
-	Tag_Key = Tag.AddMember("Key", _TagKey)
-
-	Tag_Value = Tag.AddMember("Value", _TagValue)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
-	_TagMap_key = _TagMap.AddMember("key", _TagKey)
-
-	_TagMap_value = _TagMap.AddMember("value", _TagValue)
-
-	ValidationException_message = ValidationException.AddMember("message", _ErrorMessage)
-
-	AddTagsToStreamInput_StreamName = AddTagsToStreamInput.AddMember("StreamName", _StreamName)
-
-	AddTagsToStreamInput_Tags = AddTagsToStreamInput.AddMember("Tags", _TagMap)
-
-	AddTagsToStreamInput_StreamARN = AddTagsToStreamInput.AddMember("StreamARN", _StreamARN, &smithytraits.ContextParam{})
-
-	AddTagsToStreamInput_StreamId = AddTagsToStreamInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	CreateChannelInput_ChannelName = CreateChannelInput.AddMember("ChannelName", _ChannelName)
-
-	CreateChannelInput_ServiceExecutionRoleARN = CreateChannelInput.AddMember("ServiceExecutionRoleARN", _RoleARN)
-
-	CreateChannelInput_StreamConfigurationList = CreateChannelInput.AddMember("StreamConfigurationList", _ChannelStreamConfigurationList)
-
-	CreateChannelInput_S3DestinationConfiguration = CreateChannelInput.AddMember("S3DestinationConfiguration", S3DestinationConfiguration)
-
-	CreateChannelInput_S3TablesDestinationConfiguration = CreateChannelInput.AddMember("S3TablesDestinationConfiguration", S3TablesDestinationConfiguration)
-
-	CreateChannelInput_EncryptionConfiguration = CreateChannelInput.AddMember("EncryptionConfiguration", ChannelEncryptionConfiguration)
-
-	CreateChannelInput_Tags = CreateChannelInput.AddMember("Tags", _TagMap)
-
-	CreateChannelInput_LoggingConfiguration = CreateChannelInput.AddMember("LoggingConfiguration", ChannelLoggingConfiguration)
-
-	CreateChannelOutput_ChannelDescription = CreateChannelOutput.AddMember("ChannelDescription", ChannelDescription)
-
-	CreateStreamInput_StreamName = CreateStreamInput.AddMember("StreamName", _StreamName)
-
-	CreateStreamInput_ShardCount = CreateStreamInput.AddMember("ShardCount", _PositiveIntegerObject)
-
-	CreateStreamInput_StreamModeDetails = CreateStreamInput.AddMember("StreamModeDetails", StreamModeDetails)
-
-	CreateStreamInput_Tags = CreateStreamInput.AddMember("Tags", _TagMap)
-
-	CreateStreamInput_WarmThroughputMiBps = CreateStreamInput.AddMember("WarmThroughputMiBps", _NaturalIntegerObject)
-
-	CreateStreamInput_MaxRecordSizeInKiB = CreateStreamInput.AddMember("MaxRecordSizeInKiB", _MaxRecordSizeInKiB)
-
-	CreateStreamInput_RecordDistributionStrategy = CreateStreamInput.AddMember("RecordDistributionStrategy", RecordDistributionStrategy)
-
-	DecreaseStreamRetentionPeriodInput_StreamName = DecreaseStreamRetentionPeriodInput.AddMember("StreamName", _StreamName)
-
-	DecreaseStreamRetentionPeriodInput_RetentionPeriodHours = DecreaseStreamRetentionPeriodInput.AddMember("RetentionPeriodHours", _RetentionPeriodHours)
-
-	DecreaseStreamRetentionPeriodInput_StreamARN = DecreaseStreamRetentionPeriodInput.AddMember("StreamARN", _StreamARN, &smithytraits.ContextParam{})
-
-	DecreaseStreamRetentionPeriodInput_StreamId = DecreaseStreamRetentionPeriodInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	DeleteChannelInput_ChannelARN = DeleteChannelInput.AddMember("ChannelARN", _ChannelARN, &smithytraits.ContextParam{})
-
-	DeleteResourcePolicyInput_ResourceARN = DeleteResourcePolicyInput.AddMember("ResourceARN", _ResourceARN, &smithytraits.ContextParam{})
-
-	DeleteResourcePolicyInput_StreamId = DeleteResourcePolicyInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	DeleteStreamInput_StreamName = DeleteStreamInput.AddMember("StreamName", _StreamName)
-
-	DeleteStreamInput_EnforceConsumerDeletion = DeleteStreamInput.AddMember("EnforceConsumerDeletion", _BooleanObject)
-
-	DeleteStreamInput_StreamARN = DeleteStreamInput.AddMember("StreamARN", _StreamARN, &smithytraits.ContextParam{})
-
-	DeleteStreamInput_StreamId = DeleteStreamInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	DeregisterStreamConsumerInput_StreamARN = DeregisterStreamConsumerInput.AddMember("StreamARN", _StreamARN, &smithytraits.ContextParam{})
-
-	DeregisterStreamConsumerInput_ConsumerName = DeregisterStreamConsumerInput.AddMember("ConsumerName", _ConsumerName)
-
-	DeregisterStreamConsumerInput_ConsumerARN = DeregisterStreamConsumerInput.AddMember("ConsumerARN", _ConsumerARN, &smithytraits.ContextParam{})
-
-	DeregisterStreamConsumerInput_StreamId = DeregisterStreamConsumerInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	DescribeAccountSettingsOutput_MinimumThroughputBillingCommitment = DescribeAccountSettingsOutput.AddMember("MinimumThroughputBillingCommitment", MinimumThroughputBillingCommitmentOutput)
-
-	DescribeChannelInput_ChannelARN = DescribeChannelInput.AddMember("ChannelARN", _ChannelARN, &smithytraits.ContextParam{})
-
-	DescribeChannelOutput_ChannelDescription = DescribeChannelOutput.AddMember("ChannelDescription", ChannelDescription)
-
-	DescribeLimitsOutput_ShardLimit = DescribeLimitsOutput.AddMember("ShardLimit", _ShardCountObject)
-
-	DescribeLimitsOutput_OpenShardCount = DescribeLimitsOutput.AddMember("OpenShardCount", _ShardCountObject)
-
-	DescribeLimitsOutput_OnDemandStreamCount = DescribeLimitsOutput.AddMember("OnDemandStreamCount", _OnDemandStreamCountObject)
-
-	DescribeLimitsOutput_OnDemandStreamCountLimit = DescribeLimitsOutput.AddMember("OnDemandStreamCountLimit", _OnDemandStreamCountLimitObject)
-
-	DescribeLimitsOutput_ChannelCount = DescribeLimitsOutput.AddMember("ChannelCount", _ChannelCountObject)
-
-	DescribeLimitsOutput_ChannelCountLimit = DescribeLimitsOutput.AddMember("ChannelCountLimit", _ChannelCountObject)
-
-	DescribeStreamConsumerInput_StreamARN = DescribeStreamConsumerInput.AddMember("StreamARN", _StreamARN, &smithytraits.ContextParam{})
-
-	DescribeStreamConsumerInput_ConsumerName = DescribeStreamConsumerInput.AddMember("ConsumerName", _ConsumerName)
-
-	DescribeStreamConsumerInput_ConsumerARN = DescribeStreamConsumerInput.AddMember("ConsumerARN", _ConsumerARN, &smithytraits.ContextParam{})
-
-	DescribeStreamConsumerInput_StreamId = DescribeStreamConsumerInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	DescribeStreamConsumerOutput_ConsumerDescription = DescribeStreamConsumerOutput.AddMember("ConsumerDescription", ConsumerDescription)
-
-	DescribeStreamInput_StreamName = DescribeStreamInput.AddMember("StreamName", _StreamName)
-
-	DescribeStreamInput_Limit = DescribeStreamInput.AddMember("Limit", _DescribeStreamInputLimit)
-
-	DescribeStreamInput_ExclusiveStartShardId = DescribeStreamInput.AddMember("ExclusiveStartShardId", _ShardId)
-
-	DescribeStreamInput_StreamARN = DescribeStreamInput.AddMember("StreamARN", _StreamARN, &smithytraits.ContextParam{})
-
-	DescribeStreamInput_StreamId = DescribeStreamInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	DescribeStreamOutput_StreamDescription = DescribeStreamOutput.AddMember("StreamDescription", StreamDescription)
-
-	DescribeStreamSummaryInput_StreamName = DescribeStreamSummaryInput.AddMember("StreamName", _StreamName)
-
-	DescribeStreamSummaryInput_StreamARN = DescribeStreamSummaryInput.AddMember("StreamARN", _StreamARN, &smithytraits.ContextParam{})
-
-	DescribeStreamSummaryInput_StreamId = DescribeStreamSummaryInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	DescribeStreamSummaryOutput_StreamDescriptionSummary = DescribeStreamSummaryOutput.AddMember("StreamDescriptionSummary", StreamDescriptionSummary)
-
-	DisableEnhancedMonitoringInput_StreamName = DisableEnhancedMonitoringInput.AddMember("StreamName", _StreamName)
-
-	DisableEnhancedMonitoringInput_ShardLevelMetrics = DisableEnhancedMonitoringInput.AddMember("ShardLevelMetrics", _MetricsNameList)
-
-	DisableEnhancedMonitoringInput_StreamARN = DisableEnhancedMonitoringInput.AddMember("StreamARN", _StreamARN, &smithytraits.ContextParam{})
-
-	DisableEnhancedMonitoringInput_StreamId = DisableEnhancedMonitoringInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	EnhancedMonitoringOutput_StreamName = EnhancedMonitoringOutput.AddMember("StreamName", _StreamName)
-
-	EnhancedMonitoringOutput_CurrentShardLevelMetrics = EnhancedMonitoringOutput.AddMember("CurrentShardLevelMetrics", _MetricsNameList)
-
-	EnhancedMonitoringOutput_DesiredShardLevelMetrics = EnhancedMonitoringOutput.AddMember("DesiredShardLevelMetrics", _MetricsNameList)
-
-	EnhancedMonitoringOutput_StreamARN = EnhancedMonitoringOutput.AddMember("StreamARN", _StreamARN)
-
-	EnableEnhancedMonitoringInput_StreamName = EnableEnhancedMonitoringInput.AddMember("StreamName", _StreamName)
-
-	EnableEnhancedMonitoringInput_ShardLevelMetrics = EnableEnhancedMonitoringInput.AddMember("ShardLevelMetrics", _MetricsNameList)
-
-	EnableEnhancedMonitoringInput_StreamARN = EnableEnhancedMonitoringInput.AddMember("StreamARN", _StreamARN, &smithytraits.ContextParam{})
-
-	EnableEnhancedMonitoringInput_StreamId = EnableEnhancedMonitoringInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	GetRecordsInput_ShardIterator = GetRecordsInput.AddMember("ShardIterator", _ShardIterator)
-
-	GetRecordsInput_Limit = GetRecordsInput.AddMember("Limit", _GetRecordsInputLimit)
-
-	GetRecordsInput_StreamARN = GetRecordsInput.AddMember("StreamARN", _StreamARN, &smithytraits.ContextParam{})
-
-	GetRecordsInput_StreamId = GetRecordsInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	GetRecordsInput_DryRun = GetRecordsInput.AddMember("DryRun", _BooleanObject)
-
-	GetRecordsOutput_Records = GetRecordsOutput.AddMember("Records", _RecordList)
-
-	GetRecordsOutput_NextShardIterator = GetRecordsOutput.AddMember("NextShardIterator", _ShardIterator)
-
-	GetRecordsOutput_MillisBehindLatest = GetRecordsOutput.AddMember("MillisBehindLatest", _MillisBehindLatest)
-
-	GetRecordsOutput_ChildShards = GetRecordsOutput.AddMember("ChildShards", _ChildShardList)
-
-	GetResourcePolicyInput_ResourceARN = GetResourcePolicyInput.AddMember("ResourceARN", _ResourceARN, &smithytraits.ContextParam{})
-
-	GetResourcePolicyInput_StreamId = GetResourcePolicyInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	GetResourcePolicyOutput_Policy = GetResourcePolicyOutput.AddMember("Policy", _Policy)
-
-	GetShardIteratorInput_StreamName = GetShardIteratorInput.AddMember("StreamName", _StreamName)
-
-	GetShardIteratorInput_ShardId = GetShardIteratorInput.AddMember("ShardId", _ShardId)
-
-	GetShardIteratorInput_ShardIteratorType = GetShardIteratorInput.AddMember("ShardIteratorType", ShardIteratorType)
-
-	GetShardIteratorInput_StartingSequenceNumber = GetShardIteratorInput.AddMember("StartingSequenceNumber", _SequenceNumber)
-
-	GetShardIteratorInput_Timestamp = GetShardIteratorInput.AddMember("Timestamp", _Timestamp)
-
-	GetShardIteratorInput_StreamARN = GetShardIteratorInput.AddMember("StreamARN", _StreamARN, &smithytraits.ContextParam{})
-
-	GetShardIteratorInput_StreamId = GetShardIteratorInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	GetShardIteratorInput_DryRun = GetShardIteratorInput.AddMember("DryRun", _BooleanObject)
-
-	GetShardIteratorOutput_ShardIterator = GetShardIteratorOutput.AddMember("ShardIterator", _ShardIterator)
-
-	IncreaseStreamRetentionPeriodInput_StreamName = IncreaseStreamRetentionPeriodInput.AddMember("StreamName", _StreamName)
-
-	IncreaseStreamRetentionPeriodInput_RetentionPeriodHours = IncreaseStreamRetentionPeriodInput.AddMember("RetentionPeriodHours", _RetentionPeriodHours)
-
-	IncreaseStreamRetentionPeriodInput_StreamARN = IncreaseStreamRetentionPeriodInput.AddMember("StreamARN", _StreamARN, &smithytraits.ContextParam{})
-
-	IncreaseStreamRetentionPeriodInput_StreamId = IncreaseStreamRetentionPeriodInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	ListChannelsInput_StreamFilter = ListChannelsInput.AddMember("StreamFilter", _StreamFilterList)
-
-	ListChannelsInput_MaxResults = ListChannelsInput.AddMember("MaxResults", _ListChannelsInputLimit)
-
-	ListChannelsInput_NextToken = ListChannelsInput.AddMember("NextToken", _NextToken)
-
-	ListChannelsOutput_ChannelSummaries = ListChannelsOutput.AddMember("ChannelSummaries", _ChannelSummaryList)
-
-	ListChannelsOutput_NextToken = ListChannelsOutput.AddMember("NextToken", _NextToken)
-
-	ListShardsInput_StreamName = ListShardsInput.AddMember("StreamName", _StreamName)
-
-	ListShardsInput_NextToken = ListShardsInput.AddMember("NextToken", _NextToken)
-
-	ListShardsInput_ExclusiveStartShardId = ListShardsInput.AddMember("ExclusiveStartShardId", _ShardId)
-
-	ListShardsInput_MaxResults = ListShardsInput.AddMember("MaxResults", _ListShardsInputLimit)
-
-	ListShardsInput_StreamCreationTimestamp = ListShardsInput.AddMember("StreamCreationTimestamp", _Timestamp)
-
-	ListShardsInput_ShardFilter = ListShardsInput.AddMember("ShardFilter", ShardFilter)
-
-	ListShardsInput_StreamARN = ListShardsInput.AddMember("StreamARN", _StreamARN, &smithytraits.ContextParam{})
-
-	ListShardsInput_StreamId = ListShardsInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	ListShardsOutput_Shards = ListShardsOutput.AddMember("Shards", _ShardList)
-
-	ListShardsOutput_NextToken = ListShardsOutput.AddMember("NextToken", _NextToken)
-
-	ListStreamConsumersInput_StreamARN = ListStreamConsumersInput.AddMember("StreamARN", _StreamARN, &smithytraits.ContextParam{})
-
-	ListStreamConsumersInput_NextToken = ListStreamConsumersInput.AddMember("NextToken", _NextToken)
-
-	ListStreamConsumersInput_MaxResults = ListStreamConsumersInput.AddMember("MaxResults", _ListStreamConsumersInputLimit)
-
-	ListStreamConsumersInput_StreamCreationTimestamp = ListStreamConsumersInput.AddMember("StreamCreationTimestamp", _Timestamp)
-
-	ListStreamConsumersInput_StreamId = ListStreamConsumersInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	ListStreamConsumersOutput_Consumers = ListStreamConsumersOutput.AddMember("Consumers", _ConsumerList)
-
-	ListStreamConsumersOutput_NextToken = ListStreamConsumersOutput.AddMember("NextToken", _NextToken)
-
-	ListStreamsInput_Limit = ListStreamsInput.AddMember("Limit", _ListStreamsInputLimit)
-
-	ListStreamsInput_ExclusiveStartStreamName = ListStreamsInput.AddMember("ExclusiveStartStreamName", _StreamName)
-
-	ListStreamsInput_NextToken = ListStreamsInput.AddMember("NextToken", _NextToken)
-
-	ListStreamsOutput_StreamNames = ListStreamsOutput.AddMember("StreamNames", _StreamNameList)
-
-	ListStreamsOutput_HasMoreStreams = ListStreamsOutput.AddMember("HasMoreStreams", _BooleanObject)
-
-	ListStreamsOutput_NextToken = ListStreamsOutput.AddMember("NextToken", _NextToken)
-
-	ListStreamsOutput_StreamSummaries = ListStreamsOutput.AddMember("StreamSummaries", _StreamSummaryList)
-
-	ListTagsForResourceInput_ResourceARN = ListTagsForResourceInput.AddMember("ResourceARN", _ResourceARN, &smithytraits.ContextParam{})
-
-	ListTagsForResourceInput_StreamId = ListTagsForResourceInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	ListTagsForResourceOutput_Tags = ListTagsForResourceOutput.AddMember("Tags", _TagList)
-
-	ListTagsForStreamInput_StreamName = ListTagsForStreamInput.AddMember("StreamName", _StreamName)
-
-	ListTagsForStreamInput_ExclusiveStartTagKey = ListTagsForStreamInput.AddMember("ExclusiveStartTagKey", _TagKey)
-
-	ListTagsForStreamInput_Limit = ListTagsForStreamInput.AddMember("Limit", _ListTagsForStreamInputLimit)
-
-	ListTagsForStreamInput_StreamARN = ListTagsForStreamInput.AddMember("StreamARN", _StreamARN, &smithytraits.ContextParam{})
-
-	ListTagsForStreamInput_StreamId = ListTagsForStreamInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	ListTagsForStreamOutput_Tags = ListTagsForStreamOutput.AddMember("Tags", _TagList)
-
-	ListTagsForStreamOutput_HasMoreTags = ListTagsForStreamOutput.AddMember("HasMoreTags", _BooleanObject)
-
-	MergeShardsInput_StreamName = MergeShardsInput.AddMember("StreamName", _StreamName)
-
-	MergeShardsInput_ShardToMerge = MergeShardsInput.AddMember("ShardToMerge", _ShardId)
-
-	MergeShardsInput_AdjacentShardToMerge = MergeShardsInput.AddMember("AdjacentShardToMerge", _ShardId)
-
-	MergeShardsInput_StreamARN = MergeShardsInput.AddMember("StreamARN", _StreamARN, &smithytraits.ContextParam{})
-
-	MergeShardsInput_StreamId = MergeShardsInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	PutRecordInput_StreamName = PutRecordInput.AddMember("StreamName", _StreamName)
-
-	PutRecordInput_Data = PutRecordInput.AddMember("Data", _Data)
-
-	PutRecordInput_PartitionKey = PutRecordInput.AddMember("PartitionKey", _PartitionKey)
-
-	PutRecordInput_ExplicitHashKey = PutRecordInput.AddMember("ExplicitHashKey", _HashKey)
-
-	PutRecordInput_SequenceNumberForOrdering = PutRecordInput.AddMember("SequenceNumberForOrdering", _SequenceNumber)
-
-	PutRecordInput_StreamARN = PutRecordInput.AddMember("StreamARN", _StreamARN, &smithytraits.ContextParam{})
-
-	PutRecordInput_StreamId = PutRecordInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	PutRecordInput_DryRun = PutRecordInput.AddMember("DryRun", _BooleanObject)
-
-	PutRecordOutput_ShardId = PutRecordOutput.AddMember("ShardId", _ShardId)
-
-	PutRecordOutput_SequenceNumber = PutRecordOutput.AddMember("SequenceNumber", _SequenceNumber)
-
-	PutRecordOutput_EncryptionType = PutRecordOutput.AddMember("EncryptionType", EncryptionType)
-
-	PutRecordsInput_Records = PutRecordsInput.AddMember("Records", _PutRecordsRequestEntryList)
-
-	PutRecordsInput_StreamName = PutRecordsInput.AddMember("StreamName", _StreamName)
-
-	PutRecordsInput_StreamARN = PutRecordsInput.AddMember("StreamARN", _StreamARN, &smithytraits.ContextParam{})
-
-	PutRecordsInput_StreamId = PutRecordsInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	PutRecordsInput_DryRun = PutRecordsInput.AddMember("DryRun", _BooleanObject)
-
-	PutRecordsOutput_FailedRecordCount = PutRecordsOutput.AddMember("FailedRecordCount", _PositiveIntegerObject)
-
-	PutRecordsOutput_Records = PutRecordsOutput.AddMember("Records", _PutRecordsResultEntryList)
-
-	PutRecordsOutput_EncryptionType = PutRecordsOutput.AddMember("EncryptionType", EncryptionType)
-
-	PutResourcePolicyInput_ResourceARN = PutResourcePolicyInput.AddMember("ResourceARN", _ResourceARN, &smithytraits.ContextParam{})
-
-	PutResourcePolicyInput_StreamId = PutResourcePolicyInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	PutResourcePolicyInput_Policy = PutResourcePolicyInput.AddMember("Policy", _Policy)
-
-	RegisterStreamConsumerInput_StreamARN = RegisterStreamConsumerInput.AddMember("StreamARN", _StreamARN, &smithytraits.ContextParam{})
-
-	RegisterStreamConsumerInput_ConsumerName = RegisterStreamConsumerInput.AddMember("ConsumerName", _ConsumerName)
-
-	RegisterStreamConsumerInput_StreamId = RegisterStreamConsumerInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	RegisterStreamConsumerInput_Tags = RegisterStreamConsumerInput.AddMember("Tags", _TagMap)
-
-	RegisterStreamConsumerOutput_Consumer = RegisterStreamConsumerOutput.AddMember("Consumer", Consumer)
-
-	RemoveTagsFromStreamInput_StreamName = RemoveTagsFromStreamInput.AddMember("StreamName", _StreamName)
-
-	RemoveTagsFromStreamInput_TagKeys = RemoveTagsFromStreamInput.AddMember("TagKeys", _TagKeyList)
-
-	RemoveTagsFromStreamInput_StreamARN = RemoveTagsFromStreamInput.AddMember("StreamARN", _StreamARN, &smithytraits.ContextParam{})
-
-	RemoveTagsFromStreamInput_StreamId = RemoveTagsFromStreamInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	SplitShardInput_StreamName = SplitShardInput.AddMember("StreamName", _StreamName)
-
-	SplitShardInput_ShardToSplit = SplitShardInput.AddMember("ShardToSplit", _ShardId)
-
-	SplitShardInput_NewStartingHashKey = SplitShardInput.AddMember("NewStartingHashKey", _HashKey)
-
-	SplitShardInput_StreamARN = SplitShardInput.AddMember("StreamARN", _StreamARN, &smithytraits.ContextParam{})
-
-	SplitShardInput_StreamId = SplitShardInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	StartStreamEncryptionInput_StreamName = StartStreamEncryptionInput.AddMember("StreamName", _StreamName)
-
-	StartStreamEncryptionInput_EncryptionType = StartStreamEncryptionInput.AddMember("EncryptionType", EncryptionType)
-
-	StartStreamEncryptionInput_KeyId = StartStreamEncryptionInput.AddMember("KeyId", _KeyId)
-
-	StartStreamEncryptionInput_StreamARN = StartStreamEncryptionInput.AddMember("StreamARN", _StreamARN, &smithytraits.ContextParam{})
-
-	StartStreamEncryptionInput_StreamId = StartStreamEncryptionInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	StopStreamEncryptionInput_StreamName = StopStreamEncryptionInput.AddMember("StreamName", _StreamName)
-
-	StopStreamEncryptionInput_EncryptionType = StopStreamEncryptionInput.AddMember("EncryptionType", EncryptionType)
-
-	StopStreamEncryptionInput_KeyId = StopStreamEncryptionInput.AddMember("KeyId", _KeyId)
-
-	StopStreamEncryptionInput_StreamARN = StopStreamEncryptionInput.AddMember("StreamARN", _StreamARN, &smithytraits.ContextParam{})
-
-	StopStreamEncryptionInput_StreamId = StopStreamEncryptionInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	SubscribeToShardInput_ConsumerARN = SubscribeToShardInput.AddMember("ConsumerARN", _ConsumerARN, &smithytraits.ContextParam{})
-
-	SubscribeToShardInput_StreamId = SubscribeToShardInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	SubscribeToShardInput_ShardId = SubscribeToShardInput.AddMember("ShardId", _ShardId)
-
-	SubscribeToShardInput_StartingPosition = SubscribeToShardInput.AddMember("StartingPosition", StartingPosition)
-
-	SubscribeToShardInput_DryRun = SubscribeToShardInput.AddMember("DryRun", _BooleanObject)
-
-	SubscribeToShardOutput_EventStream = SubscribeToShardOutput.AddMember("EventStream", SubscribeToShardEventStream)
-
-	TagResourceInput_Tags = TagResourceInput.AddMember("Tags", _TagMap)
-
-	TagResourceInput_ResourceARN = TagResourceInput.AddMember("ResourceARN", _ResourceARN, &smithytraits.ContextParam{})
-
-	TagResourceInput_StreamId = TagResourceInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	UntagResourceInput_TagKeys = UntagResourceInput.AddMember("TagKeys", _TagKeyList)
-
-	UntagResourceInput_ResourceARN = UntagResourceInput.AddMember("ResourceARN", _ResourceARN, &smithytraits.ContextParam{})
-
-	UntagResourceInput_StreamId = UntagResourceInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	UpdateAccountSettingsInput_MinimumThroughputBillingCommitment = UpdateAccountSettingsInput.AddMember("MinimumThroughputBillingCommitment", MinimumThroughputBillingCommitmentInput)
-
-	UpdateAccountSettingsOutput_MinimumThroughputBillingCommitment = UpdateAccountSettingsOutput.AddMember("MinimumThroughputBillingCommitment", MinimumThroughputBillingCommitmentOutput)
-
-	UpdateChannelInput_ChannelARN = UpdateChannelInput.AddMember("ChannelARN", _ChannelARN, &smithytraits.ContextParam{})
-
-	UpdateChannelInput_S3DestinationConfiguration = UpdateChannelInput.AddMember("S3DestinationConfiguration", S3DestinationUpdateInput)
-
-	UpdateChannelInput_S3TablesDestinationConfiguration = UpdateChannelInput.AddMember("S3TablesDestinationConfiguration", S3TablesDestinationUpdateInput)
-
-	UpdateChannelInput_LoggingConfiguration = UpdateChannelInput.AddMember("LoggingConfiguration", ChannelLoggingUpdateInput)
-
-	UpdateChannelOutput_ChannelDescription = UpdateChannelOutput.AddMember("ChannelDescription", ChannelDescription)
-
-	UpdateMaxRecordSizeInput_StreamARN = UpdateMaxRecordSizeInput.AddMember("StreamARN", _StreamARN, &smithytraits.ContextParam{})
-
-	UpdateMaxRecordSizeInput_StreamId = UpdateMaxRecordSizeInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	UpdateMaxRecordSizeInput_MaxRecordSizeInKiB = UpdateMaxRecordSizeInput.AddMember("MaxRecordSizeInKiB", _MaxRecordSizeInKiB)
-
-	UpdateShardCountInput_StreamName = UpdateShardCountInput.AddMember("StreamName", _StreamName)
-
-	UpdateShardCountInput_TargetShardCount = UpdateShardCountInput.AddMember("TargetShardCount", _PositiveIntegerObject)
-
-	UpdateShardCountInput_ScalingType = UpdateShardCountInput.AddMember("ScalingType", ScalingType)
-
-	UpdateShardCountInput_StreamARN = UpdateShardCountInput.AddMember("StreamARN", _StreamARN, &smithytraits.ContextParam{})
-
-	UpdateShardCountInput_StreamId = UpdateShardCountInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	UpdateShardCountOutput_StreamName = UpdateShardCountOutput.AddMember("StreamName", _StreamName)
-
-	UpdateShardCountOutput_CurrentShardCount = UpdateShardCountOutput.AddMember("CurrentShardCount", _PositiveIntegerObject)
-
-	UpdateShardCountOutput_TargetShardCount = UpdateShardCountOutput.AddMember("TargetShardCount", _PositiveIntegerObject)
-
-	UpdateShardCountOutput_StreamARN = UpdateShardCountOutput.AddMember("StreamARN", _StreamARN)
-
-	UpdateStreamModeInput_StreamARN = UpdateStreamModeInput.AddMember("StreamARN", _StreamARN, &smithytraits.ContextParam{})
-
-	UpdateStreamModeInput_StreamId = UpdateStreamModeInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	UpdateStreamModeInput_StreamModeDetails = UpdateStreamModeInput.AddMember("StreamModeDetails", StreamModeDetails)
-
-	UpdateStreamModeInput_WarmThroughputMiBps = UpdateStreamModeInput.AddMember("WarmThroughputMiBps", _NaturalIntegerObject)
-
-	UpdateStreamRecordDistributionStrategyInput_StreamARN = UpdateStreamRecordDistributionStrategyInput.AddMember("StreamARN", _StreamARN, &smithytraits.ContextParam{})
-
-	UpdateStreamRecordDistributionStrategyInput_StreamId = UpdateStreamRecordDistributionStrategyInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	UpdateStreamRecordDistributionStrategyInput_RecordDistributionStrategy = UpdateStreamRecordDistributionStrategyInput.AddMember("RecordDistributionStrategy", RecordDistributionStrategy)
-
-	UpdateStreamWarmThroughputInput_StreamARN = UpdateStreamWarmThroughputInput.AddMember("StreamARN", _StreamARN, &smithytraits.ContextParam{})
-
-	UpdateStreamWarmThroughputInput_StreamName = UpdateStreamWarmThroughputInput.AddMember("StreamName", _StreamName)
-
-	UpdateStreamWarmThroughputInput_StreamId = UpdateStreamWarmThroughputInput.AddMember("StreamId", _StreamId, &smithytraits.ContextParam{})
-
-	UpdateStreamWarmThroughputInput_WarmThroughputMiBps = UpdateStreamWarmThroughputInput.AddMember("WarmThroughputMiBps", _NaturalIntegerObject)
-
-	UpdateStreamWarmThroughputOutput_StreamARN = UpdateStreamWarmThroughputOutput.AddMember("StreamARN", _StreamARN)
-
-	UpdateStreamWarmThroughputOutput_StreamName = UpdateStreamWarmThroughputOutput.AddMember("StreamName", _StreamName)
-
-	UpdateStreamWarmThroughputOutput_WarmThroughput = UpdateStreamWarmThroughputOutput.AddMember("WarmThroughput", WarmThroughputObject)
-
+const ns = "com.amazonaws.kinesis"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eErcz,
+	e6PUF,
+	ePDN7,
+	el2tk,
+	epKcK,
+	eue3k,
+	ebP1m,
+	eNjYG,
+	eYuqA,
+	e3kzo,
+	erGPk,
+	efV5N,
+	ec0IB,
+	eYTRz,
+	eO98X,
+	ek0TZ,
+	exELc,
+	eba64,
+	eRs0r,
+	euTAR,
+	eRE6D,
+	ezZcx,
+	ebnaL,
+	evonl,
+	ePew8,
+	e6PzG,
+	eMqti,
+	eq2aZ,
+	eyS12,
+	egfaK,
+	eM9Sf,
+	ePnUY,
+	eEW7h,
+	eBwhd,
+	ecpmu,
+	eoTjO,
+	e7WfL,
+	eblaM,
+	eErlu,
+	efRSi,
+	enCqU,
+	eeTWW,
+	e5hAU,
+	eB4tq,
+	en8t7,
+	eTF9d,
+	edZFM,
+	eUNRB,
+	eY72D,
+	exMd6,
+	eFFtF,
+	ejsqC,
+	eunE3,
+	eqOAF,
+	es3Ip,
+	eivDJ,
+	eOirH,
+	eUCN0,
+	erhKV, eeVOu,
+	efDD1, exCiE, e3GZT, esBPO,
+	eZMo9, e0gam,
+	enQjF, eRAZ7,
+	eSSAY, ejpji,
+	e1mXe, ebhVJ,
+	eFhrf, eK4jx,
+	eoa2s, eiVNG, eN93n, eszfa,
+	ej42t, eBwT8,
+	e4Nl2, eSeLL,
+	er5WB, eRQDm,
+	eys6G, ebWZt,
+	eMHc9, eWbFh,
+	eV9yU,
+	e3f4g,
+	eYi00,
+	eHUSo,
+	eLdrq,
+	etr5e, eK0VC, eCQcB, e3oV0, eGBOd, eWqsT, eQJ0U, e4YpK, ePdn3, eKQyH, eshLO, eLs6V, eSC1w,
+	eYuqq, eQJpW, enh5j,
+	edBjJ, eckeg, eqXA8,
+	eRs1l, etseC,
+	elxnD,
+	e6Y2u, efJuo,
+	eaSau, eFnp6,
+	eOosH,
+	eSsJn, e4lJ9, eq6aT, ep3T3, e0y6z, exQFb,
+	e23NF,
+	eRULO, eWjjG, ermpx,
+	eallh, eY8Ux,
+	eRIKu, eMBDd, egIFu, ef4tj,
+	ekHjA, elsp5,
+	ebZBC, eD6Gp, eIl8w,
+	eRzzt, eA0Ah,
+	ezm9q, eql2k, ealNy, esIqp, eDNa1, eYijs, eoggz, eE8PB, eiyxB,
+	e49wG, e9RTz,
+	eo2UY, eUill, eZQPn, eEnFG,
+	e6oGe, eegus,
+	e2SPV,
+	eJKIZ, eQux7, ezOUk, eVNcu,
+	esB9W,
+	ethEw, eSo4K, eJagu, eqnFi,
+	epgQY, etFzX, eY5Ze, eg4uY, e4ziW,
+	eUlBz,
+	eXx3T,
+	exrsv, eyG8B, ekqbE, e9wed, ec88X, eV3hp,
+	elfZp, e3mmg,
+	et3HW,
+	epVrt, eYD10, eG11H, e47BB,
+	eo5sx,
+	eZSKb,
+	egrdo, eHfay, exqpD,
+	eGofW, e49dU, eUgvW, eyQA9,
+	eeTp0,
+	eyjoR, enj2s,
+	eg8Uk, eg3Rp, e5zAH,
+	eCAkr, e1dtF,
+	enj25, eQtP9,
+	ew8IN,
+	euPT3,
+	eBtLx,
+	eFkoI, eDxxW,
+	emSwd, eHtgx,
+	ec6K6,
+	eQuC7,
+	emWfI,
+	e4t9Q,
+	e99cA, eZWqj, eoMuA,
+	eOYX5, eL8CD,
+	eUyIE, eS78C,
+	euICx,
+	eOdpU, ecQRR,
+	esyIN, eDIQn,
+	eYKTU, eK8Fn,
+	eV9Km, eXbUc,
+	eGa1M, eYX0v,
+	eFkkh, er6XE,
+	eeC8n, ejZ9s,
+	eSpcP,
+	eeNqg,
+	ekCRs,
+	expZj,
+	ekMIt,
+	ewxm7,
+	enGwp,
+	eIpDS,
+	eSUo8, eeGgw, eLI0T, euh0F, enImO, egpw3, elgJ8, eydnC, eKtP5,
+	eSJ76, e6fSF,
+	eXUsn,
+	eYlIU, e7Va3,
+	e1Ws0, e5rwu, ehOIe,
+	e4yYZ, eUV6Y, e4VYF, e3b0F, eIXe5,
+	eKJa4, elZTU, eanO2, e9FlM,
+	e1Q0U,
+	eEW8R,
+	e2zXL,
+	eTzJk,
+	eeRrh, ewDKM, eizdG,
+	e7fo7, eRxBN,
+	eP76K,
+	e61c1,
+	eocFX, exys2,
+	e9ENg, ezUYI,
+	eSqGL,
+	eSuWc,
+	eUXXB, eNDEG,
+	eyFo1, ew6ZX, ev1QH, epAS2,
+	ehJAa, e8QxV,
+	e96BB, eXAVt, eGKZ8, ej6XH, eKSf3,
+	eSx0M, eLoWE,
+	e7Y6I,
+	eSXZe, e62W7, eKa8y,
+	eYyMb,
+	epBIz, eXwLi, eBFUk, eBPJw, eqHf1, e5TEJ, eCsVn,
+	enNIa,
+	eQsND, eI2JM, eOFji, ebLlf, eWxqS, eSMJA, eoQzo, esiuY,
+	eO46F, ecAP1,
+	e294K, eFG3I, e9PIt,
+	eC8cp, efkrW, eWjfy, eWZiq,
+	eTJT5, eF2xA, eLRUe, elGnX, eCwEs,
+	eFmxb, exiAs, etrcO,
+	eSOXT, erBJJ,
+	emQHh, epkcI, efqGw,
+	eSKQY, ezVi0,
+	eYYLF, esWav, eAzHj,
+	eUeHL, e2VlO,
+	eYm8Q, euXD0, eiVhX, e1tLl, eYtvo, e2XjZ,
+	eJusw, e8Xv0,
+	eGwoZ,
+	eP8Ih,
+	e5m0r,
+	exbiT,
+	e9XKP, evbTh, exezI, eh5DD, eDsJd, eUhz9,
+	e4znk, eFplG, eKFSb,
+	erLhN, epcfr, eg0pt,
+	e4ucK, eMrKZ, eq9hW, esesA, eob7E,
+	exOtz,
+	exGZd, eTb3M,
+	eOvvl,
+	eLBAp, esgjQ,
+	evunP, ezfzD,
+	etQRx, ebPte, e0lBZ, eDq9G,
+	eT5gs, e3zop,
+	ehtNv, eeoNE,
+	eRPVO, eahjs,
+	es70M, eF8ME,
+	eUBrX, emX58,
+	ezX1r,
+	ebpdh,
+	e0LoM, eqyTj, eHD93, egeEf,
+	exPup, ewMOk, eyRMQ, ePH8r,
+	eYRKJ, eytlu, eMzJh, eeg0P,
+	evWkO, e5paD,
+	ehDUZ,
+	eI2R7,
+	eTe93, eqFjG, eqABz, eMZMy,
+	e6s0l, ebpYb, e0Hai, etiqt, e07kY, emDHs,
+	eiEwh, eyxam, eZeqF, ejT7S,
+	egxCs, e9Um7, e6RPP, eDde4, eDZeM, eYZo6,
+	eh90Y, etsY7,
+	eWK08, eLW2n, eFvLF, evJFP,
+	ePyd5, eNNTx, e5Ila, ewawG,
+	eN0pd, en3Kr,
+	eanaM,
+	e5MpB,
+	e4fRZ, eBoVS,
+	eumV2,
+	etMnQ, ePmVN, efzYX,
+	eabN7, ezzOq, eAB1u, eI0CT, eKZue, eqs4Z,
+	eVRbD,
+	ecQHN, eezt5, e4Od4, eO99B,
+	e11sW, eCBTa, ek7kM, eMHfO, ewHJr, eYbs5, eJdjj,
+	elDWB,
+	eFK1X, eJWEW,
+	e4Sjp,
+	eu8nS, eqUe2, eNNdN, e9Miw, eJpqr, e3zcs,
+	eLwTr, e2Hx2,
+	eReCg, eVgJn, elvMx, efZ1C,
+	e24Ey,
+	eqDWl, eNwkO, eSKsm, ePryE, eNaHV, euCIt, eH83h, eJbhr, eaEJM, eGq41, ebc64, eg66P,
+	epa26, ekrNP, esMw2, exg5m, eyavc, ex7lw, ePdPA, ebnn2, eO3tA, eNgZO, eMCJ0, eMFIn, e7v7o, eUA8o, eMlmd, eApVJ, eCtQO, eHmNN,
+	eDus1, eFMXa, eETRG,
+	ebI41, eUfFm,
+	eCgeb,
+	ei5FV, e6PlK, e5gIb,
+	edM8K, e6w96,
+	ehuRB,
+	eMAVJ, eUUWv,
+	esRad, eETs7, ejHFp, eneMc, ehYGy,
+	evr84, e6dtc, eP239, eHCM9, eMGmN, emkny,
+	eD7g9, eRn90,
+	e2dl8, eiY5r, eTRdV, e0FqC, eZzwN,
+	ePMtN, ehVLP, esT5z, elLfx, edoJo, eBZpn, eb46U, eYsh8, ejYni, exXCC, eqBvN,
+	e7Iut,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	e3suJ, eKVhH, eC7qN,
+	eH8rv,
+	egzm5, eGfRr, eOMt2,
+	eOkKV, eJb8b,
+	enIVj,
+	ef4t6, eX7W0, eryuA, eCIf8,
+	eAY1n, ef1Ul,
+	eiY5f, enw2y, eRk7R,
+	enoGX, eLvEk,
+	eX2g6, emvi6,
+	eNKXk, e4dUm,
+	enT4d, ecfq5, emY2c, eRujB,
+	eKsPj, eV6mV,
+	e1KQ3, eFtwa, evUpk,
+	e5FEx, etjES,
+	e9i37, eSvya,
+	eFsg2, eOxGk,
+	eOfYK, eCVAt,
+	eJtiC,
+	ebAil, eyyr0, eetY7,
+	eCdm8, eURJn, et5Sp,
+	ePL8B, ePsCp, eULvo,
+	etivd, eQ8YZ, emFNl,
+	eWpKJ, e8cIh, eXgse,
+	epMpO, eRkFV, efO7S, eTdgV, eAyQQ,
+	evgdX, e5Ars, ebse2, erNpI, eWVLO, ehoOY, e60YY, eco5y, eCpXU,
+	eWuDn, e1ya6,
+	eTm4r, eAEjK, enyVG, ekuo4, eRAUC,
+	e1lF7, eld7M,
+	eHi2h, eIPMk, eWbko, eiONV, eNeJ5, evSYB, eXb4h, eBVPI,
+	eS3pH, ertGu, egnoV, ernhr, e3fHn,
+	eB8uM, ea9ah,
+	eL3gA, e70an,
+	ehSOs, eWazD, eEazr,
+	elxFy, eTOX6, eguEA, e4NJU, ewHsV,
+	elacs, eKIXT, eyLEd, eNRLh, eYHq5,
+	e7eQH,
+	e9ZXS, eaAW6,
+	evSqi, edqIX,
+	et8Go, eC27u,
+	eEzAQ,
+	ekmqI, emYX0, eEq2i, eaaKH, eE33t, ecyEJ, ewDnX,
+	evAQg, euDIq,
+	eemOZ, eH78U,
+	eX0H5, e2z7A, eaRlM, eMFRt, esuHN,
+	evTx2, eQRco,
+	eazKZ, eJu1j, eWC91, eErW1, eGd9C, eWZ4S,
+	eH7JV, eX3Q2,
+	exY5F, e0yCQ, ei0zD, eS25u,
+	eHDKt, eOpvG,
+	eDaSD, eDH1j, eYkj5, eOoh8, eqFhJ,
+	eGlcV, ec4hI, ePAcK, enNMN, egVH5,
+	e0bFZ, ebZQe, eUaOK, exsfC, eZjAB,
+	eb49I, eDxSy, eyZSm, eKscb, e5qwR, eIfzv,
+	etajL, eCQkW, eCUQx, eEt0l, eNLAE,
+	e186K, eNplO, eLGTA,
+	e119K, egGbR,
+	e4Ain, egkiX, e16dl, e9AfD, ehe40, es0tM, eRayr, e1Su6, e04Kr,
+	efQG1, e2FwR,
+	eRHgf, eJ3mo, eYjUp, eZmgR, etytG,
+	eblhJ, e949r, ei9fr, epL7C,
+	eQdyj, eT7Ls, eP1AP,
+	efERH, e9894, eiMtK, ePQS7,
+	ej5m3, eW6B7, esdYc,
+	eunqo, eYuIm, e4chC, efLs5, e0yYU, ebge9, eIaiW, exHBE, ewUhW,
+	egAWV, e9FXf, eHr7x,
+	eNnZ9, eYSro, eWDKq, eR0jk, ecRm6, eS78l,
+	eMwps, e4Gkl, ePlu6,
+	ebjUf, e02EO, eQ1M3, eqTrc,
+	eBdgZ, eW7VG, eMO85, e53xd, eUMuV,
+	eICp0, eILc1, e411D,
+	e1Zyj, ei1yv,
+	eVvft, eWBgx, eJ6ZE, elNfD, etYhy, e3iTW,
+	elqPV, eWinp, eHk0t,
+	erBrX, ejKaV, eDESC, ekYGq, eIWrV, eQP2u,
+	eH8Hl, ewYKg, eMAdp, eLTxa, efXYO, epPQp, egaYJ, eLaqk, eUcmL,
+	ekWpL, eQsKI, ehCeP, eJK05,
+	eSIkF, eyG6z, eib9b, edDnY, eGODR, eMZZg,
+	esWUh, eR6Xv, e51Cx, ejXay,
+	ecZFH, eSU4m, eGKcE, eFLs1,
+	eeEI2, e1lBs, e9h40, eD0c8, e3afP,
+	eNVI5, ee1UW,
+	ehamf, e1kp6, eGMog, esG57, eqFVD,
+	eZTWy, eNqTi,
+	eIsAe, ed4i8, eY85u, ehjcL, eDYZr,
+	evA26, e5u9h,
+	etQdW, ec34r, emnZW, eX4ij, ezgP9,
+	er7ey, eaGGZ, eYY6U,
+	epxeS, eQXYh, ejZGQ,
+	e4HRo, eiJaV, ew0ZF, eqYgj, e5MD1, eBagg,
+	e9jbg, eQCtd, e3xwM, eYlLk, eRMLS, eewR2,
+	e7dgz, eGq2c, eCOXJ, eBpqU, eY8Nb, eGjfE,
+	eVnVt, eGRBr, eSZgA, ekh3Y, eSEHU, eIQkC,
+	eKL3l, etu3O,
+	eC116, eKSNS, exoZ0, eTP3j,
+	esgWv, e6zNB, edsPV, e4dVQ,
+	eN7e7, eGCVP,
+	e4GvY, e2bhn,
+	eVtKP, eCnnS, esBVC, eNEid, ezJJk,
+	edPPF, e19Ah,
+	evAv0, ePIWa, e5GVx,
+	e3XAd, eTP9d, egfk3,
+	e9jTk, elrLe, eVgPT, eklRy,
+	ewUiP, el1Bz, ee8w7,
+	eVpbU, eBXYA,
+	eQLmT, eCwpO, eNdhj,
+	erocx, eaLd8, eHCCd,
+	eP7Or, eUqgO, ef8F3, eXgD1, eJmRt, e6blR,
+	eqy8a, eUaRh, eQZeL, eKXp4, eJV0g,
+	eeRgv, eVEP2, eXyr8, eS2TB, ek3UQ,
+	eSGfV, eMLOk, e1t4Z, eIa1Y,
+	eRc2N, eweNZ, e460q, eX8J3, ec8EF,
+	eA0f6, epInm, edC6F, egraL smithy.SchemaExtensions
+
+var iErcz = n("AcknowledgeDeadLetterQueueRecords")
+var i6PUF = n("AcknowledgeQueueRecords")
+var iPDN7 = n("AddTagsToStream")
+var il2tk = n("CreateChannel")
+var ipKcK = n("CreateQueue")
+var iue3k = n("CreateStream")
+var ibP1m = n("DecreaseStreamRetentionPeriod")
+var iNjYG = n("DeleteChannel")
+var iYuqA = n("DeleteQueue")
+var i3kzo = n("DeleteResourcePolicy")
+var irGPk = n("DeleteStream")
+var ifV5N = n("DeregisterStreamConsumer")
+var ic0IB = n("DescribeAccountSettings")
+var iYTRz = n("DescribeChannel")
+var iO98X = n("DescribeLimits")
+var ik0TZ = n("DescribeQueue")
+var ixELc = n("DescribeStream")
+var iba64 = n("DescribeStreamConsumer")
+var iRs0r = n("DescribeStreamSummary")
+var iuTAR = n("DisableEnhancedMonitoring")
+var iRE6D = n("EnableEnhancedMonitoring")
+var izZcx = n("GetRecords")
+var ibnaL = n("GetResourcePolicy")
+var ivonl = n("GetShardIterator")
+var iPew8 = n("IncreaseStreamRetentionPeriod")
+var i6PzG = n("ListChannels")
+var iMqti = n("ListQueues")
+var iq2aZ = n("ListShards")
+var iyS12 = n("ListStreamConsumers")
+var igfaK = n("ListStreams")
+var iM9Sf = n("ListTagsForResource")
+var iPnUY = n("ListTagsForStream")
+var iEW7h = n("MergeShards")
+var iBwhd = n("PutRecord")
+var icpmu = n("PutRecords")
+var ioTjO = n("PutResourcePolicy")
+var i7WfL = n("ReceiveDeadLetterQueueRecords")
+var iblaM = n("ReceiveQueueRecords")
+var iErlu = n("RegisterStreamConsumer")
+var ifRSi = n("RemoveTagsFromStream")
+var inCqU = n("RestoreDeadLetterQueueRecords")
+var ieTWW = n("SplitShard")
+var i5hAU = n("StartStreamEncryption")
+var iB4tq = n("StopStreamEncryption")
+var in8t7 = n("SubscribeToShard")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iUNRB = n("UpdateAccountSettings")
+var iY72D = n("UpdateChannel")
+var ixMd6 = n("UpdateDeadLetterQueueRecordsVisibility")
+var iFFtF = n("UpdateMaxRecordSize")
+var ijsqC = n("UpdateQueue")
+var iunE3 = n("UpdateQueueRecordsVisibility")
+var iqOAF = n("UpdateShardCount")
+var is3Ip = n("UpdateStreamMode")
+var iivDJ = n("UpdateStreamRecordDistributionStrategy")
+var iOirH = n("UpdateStreamWarmThroughput")
+var iUCN0 = n("Kinesis_20131202")
+var irhKV = n("AccessDeniedException")
+var ifDD1 = n("AcknowledgeDeadLetterQueueRecordsErrorEntry")
+var iZMo9 = n("AcknowledgeDeadLetterQueueRecordsErrorEntryList")
+var inQjF = n("AcknowledgeDeadLetterQueueRecordsRequestEntry")
+var iSSAY = n("AcknowledgeDeadLetterQueueRecordsRequestEntryList")
+var i1mXe = n("AcknowledgeDeadLetterQueueRecordsResultEntry")
+var iFhrf = n("AcknowledgeDeadLetterQueueRecordsResultEntryList")
+var ioa2s = n("AcknowledgeQueueRecordsErrorEntry")
+var ij42t = n("AcknowledgeQueueRecordsErrorEntryList")
+var i4Nl2 = n("AcknowledgeQueueRecordsRequestEntry")
+var ir5WB = n("AcknowledgeQueueRecordsRequestEntryList")
+var iys6G = n("AcknowledgeQueueRecordsResultEntry")
+var iMHc9 = n("AcknowledgeQueueRecordsResultEntryList")
+var iV9yU = n("ApproximateArrivalTimestamp")
+var i3f4g = n("BooleanObject")
+var iYi00 = n("BucketARN")
+var iHUSo = n("ChannelARN")
+var iLdrq = n("ChannelCountObject")
+var itr5e = n("ChannelDescription")
+var iYuqq = n("ChannelDestinationType")
+var idBjJ = n("ChannelEncryptionConfiguration")
+var iRs1l = n("ChannelEncryptionType")
+var ilxnD = n("ChannelId")
+var i6Y2u = n("ChannelLoggingConfiguration")
+var iaSau = n("ChannelLoggingUpdateInput")
+var iOosH = n("ChannelName")
+var iSsJn = n("ChannelStatus")
+var i23NF = n("ChannelStatusReason")
+var iRULO = n("ChannelStreamConfiguration")
+var iallh = n("ChannelStreamConfigurationList")
+var iRIKu = n("ChannelStreamDescription")
+var ikHjA = n("ChannelStreamDescriptionList")
+var ibZBC = n("ChannelStreamIdentifier")
+var iRzzt = n("ChannelStreamIdentifierList")
+var izm9q = n("ChannelSummary")
+var i49wG = n("ChannelSummaryList")
+var io2UY = n("ChildShard")
+var i6oGe = n("ChildShardList")
+var i2SPV = n("CloudWatchLogGroupName")
+var iJKIZ = n("CloudWatchLogs")
+var isB9W = n("CloudWatchLogStreamName")
+var ithEw = n("CloudWatchLogsUpdateInput")
+var ipgQY = n("Consumer")
+var iUlBz = n("ConsumerARN")
+var iXx3T = n("ConsumerCountObject")
+var ixrsv = n("ConsumerDescription")
+var ilfZp = n("ConsumerList")
+var it3HW = n("ConsumerName")
+var ipVrt = n("ConsumerStatus")
+var io5sx = n("Data")
+var iZSKb = n("DataFreshnessInSeconds")
+var igrdo = n("DeadLetterConfiguration")
+var iGofW = n("DeadLetterQueueS3Configuration")
+var ieTp0 = n("DescribeStreamInputLimit")
+var iyjoR = n("DryRunOperationException")
+var ig8Uk = n("EncryptionType")
+var iCAkr = n("EnhancedMetrics")
+var inj25 = n("EnhancedMonitoringList")
+var iw8IN = n("ErrorCode")
+var iuPT3 = n("ErrorMessage")
+var iBtLx = n("ExpectedBucketOwner")
+var iFkoI = n("ExpiredIteratorException")
+var imSwd = n("ExpiredNextTokenException")
+var ic6K6 = n("FirstReceiveTimestamp")
+var iQuC7 = n("GetRecordsInputLimit")
+var imWfI = n("GSRSchemaARN")
+var i4t9Q = n("HashKey")
+var i99cA = n("HashKeyRange")
+var iOYX5 = n("InternalFailureException")
+var iUyIE = n("InvalidArgumentException")
+var iuICx = n("KeyId")
+var iOdpU = n("KMSAccessDeniedException")
+var isyIN = n("KMSDisabledException")
+var iYKTU = n("KMSInvalidStateException")
+var iV9Km = n("KMSNotFoundException")
+var iGa1M = n("KMSOptInRequired")
+var iFkkh = n("KMSThrottlingException")
+var ieC8n = n("LimitExceededException")
+var iSpcP = n("ListChannelsInputLimit")
+var ieNqg = n("ListQueuesInputLimit")
+var ikCRs = n("ListShardsInputLimit")
+var ixpZj = n("ListStreamConsumersInputLimit")
+var ikMIt = n("ListStreamsInputLimit")
+var iwxm7 = n("ListTagsForStreamInputLimit")
+var inGwp = n("MaxReceiveCount")
+var iIpDS = n("MaxRecordSizeInKiB")
+var iSUo8 = n("MetricsName")
+var iSJ76 = n("MetricsNameList")
+var iXUsn = n("MillisBehindLatest")
+var iYlIU = n("MinimumThroughputBillingCommitmentInput")
+var i1Ws0 = n("MinimumThroughputBillingCommitmentInputStatus")
+var i4yYZ = n("MinimumThroughputBillingCommitmentOutput")
+var iKJa4 = n("MinimumThroughputBillingCommitmentOutputStatus")
+var i1Q0U = n("NaturalIntegerObject")
+var iEW8R = n("NextToken")
+var i2zXL = n("OnDemandStreamCountLimitObject")
+var iTzJk = n("OnDemandStreamCountObject")
+var ieRrh = n("PartitionField")
+var i7fo7 = n("PartitionFieldList")
+var iP76K = n("PartitionKey")
+var i61c1 = n("PartitionSourceName")
+var iocFX = n("PartitionSpec")
+var i9ENg = n("PartitionTransform")
+var iSqGL = n("Policy")
+var iSuWc = n("PositiveIntegerObject")
+var iUXXB = n("ProvisionedThroughputExceededException")
+var iyFo1 = n("PutRecordsRequestEntry")
+var ihJAa = n("PutRecordsRequestEntryList")
+var i96BB = n("PutRecordsResultEntry")
+var iSx0M = n("PutRecordsResultEntryList")
+var i7Y6I = n("QueueARN")
+var iSXZe = n("QueueAttributes")
+var iYyMb = n("QueueCountObject")
+var ipBIz = n("QueueDescription")
+var inNIa = n("QueueName")
+var iQsND = n("QueueRecord")
+var iO46F = n("QueueRecordList")
+var i294K = n("QueueStartingPosition")
+var iC8cp = n("QueueStartingPositionType")
+var iTJT5 = n("QueueStatus")
+var iFmxb = n("QueueStreamConfiguration")
+var iSOXT = n("QueueStreamConfigurationList")
+var imQHh = n("QueueStreamFilter")
+var iSKQY = n("QueueStreamFilterList")
+var iYYLF = n("QueueStreamIdentifier")
+var iUeHL = n("QueueStreamIdentifierList")
+var iYm8Q = n("QueueSummary")
+var iJusw = n("QueueSummaryList")
+var iGwoZ = n("ReceiptHandle")
+var iP8Ih = n("ReceiveCount")
+var i5m0r = n("ReceiveQueueRecordsInputLimit")
+var ixbiT = n("ReceiveQueueRecordsWaitTimeSeconds")
+var i9XKP = n("Record")
+var i4znk = n("RecordConfiguration")
+var irLhN = n("RecordDistributionStrategy")
+var i4ucK = n("RecordFormatType")
+var ixOtz = n("RecordId")
+var ixGZd = n("RecordList")
+var iOvvl = n("ResourceARN")
+var iLBAp = n("ResourceInUseException")
+var ivunP = n("ResourceNotFoundException")
+var itQRx = n("RestoreDeadLetterQueueRecordsErrorEntry")
+var iT5gs = n("RestoreDeadLetterQueueRecordsErrorEntryList")
+var ihtNv = n("RestoreDeadLetterQueueRecordsRequestEntry")
+var iRPVO = n("RestoreDeadLetterQueueRecordsRequestEntryList")
+var is70M = n("RestoreDeadLetterQueueRecordsResultEntry")
+var iUBrX = n("RestoreDeadLetterQueueRecordsResultEntryList")
+var izX1r = n("RetentionPeriodHours")
+var ibpdh = n("RoleARN")
+var i0LoM = n("S3CompressionType")
+var ixPup = n("S3DestinationConfiguration")
+var iYRKJ = n("S3DestinationDescription")
+var ivWkO = n("S3DestinationUpdateInput")
+var ihDUZ = n("S3ErrorOutputPrefix")
+var iI2R7 = n("S3OutputKeyTemplate")
+var iTe93 = n("S3StorageClass")
+var i6s0l = n("S3StorageConfiguration")
+var iiEwh = n("S3TablesCompressionType")
+var igxCs = n("S3TablesConfiguration")
+var ih90Y = n("S3TablesConfigurationList")
+var iWK08 = n("S3TablesDestinationConfiguration")
+var iPyd5 = n("S3TablesDestinationDescription")
+var iN0pd = n("S3TablesDestinationUpdateInput")
+var ianaM = n("S3TablesNamespace")
+var i5MpB = n("S3TablesTableName")
+var i4fRZ = n("ScalingType")
+var iumV2 = n("SequenceNumber")
+var itMnQ = n("SequenceNumberRange")
+var iabN7 = n("Shard")
+var iVRbD = n("ShardCountObject")
+var icQHN = n("ShardFilter")
+var i11sW = n("ShardFilterType")
+var ilDWB = n("ShardId")
+var iFK1X = n("ShardIdList")
+var i4Sjp = n("ShardIterator")
+var iu8nS = n("ShardIteratorType")
+var iLwTr = n("ShardList")
+var iReCg = n("StartingPosition")
+var i24Ey = n("StreamARN")
+var iqDWl = n("StreamDescription")
+var ipa26 = n("StreamDescriptionSummary")
+var iDus1 = n("StreamFilter")
+var ibI41 = n("StreamFilterList")
+var iCgeb = n("StreamId")
+var ii5FV = n("StreamMode")
+var idM8K = n("StreamModeDetails")
+var ihuRB = n("StreamName")
+var iMAVJ = n("StreamNameList")
+var isRad = n("StreamStatus")
+var ivr84 = n("StreamSummary")
+var iD7g9 = n("StreamSummaryList")
+var i2dl8 = n("SubscribeToShardEvent")
+var iPMtN = n("SubscribeToShardEventStream")
+var i7Iut = n("TableBucketARN")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var i3suJ = n("TagMap")
+var iH8rv = n("TagValue")
+var igzm5 = n("TargetType")
+var iOkKV = n("ThrottlingException")
+var inIVj = n("Timestamp")
+var if4t6 = n("UpdateDeadLetterQueueRecordsVisibilityErrorEntry")
+var iAY1n = n("UpdateDeadLetterQueueRecordsVisibilityErrorEntryList")
+var iiY5f = n("UpdateDeadLetterQueueRecordsVisibilityRequestEntry")
+var inoGX = n("UpdateDeadLetterQueueRecordsVisibilityRequestEntryList")
+var iX2g6 = n("UpdateDeadLetterQueueRecordsVisibilityResultEntry")
+var iNKXk = n("UpdateDeadLetterQueueRecordsVisibilityResultEntryList")
+var inT4d = n("UpdateQueueRecordsVisibilityErrorEntry")
+var iKsPj = n("UpdateQueueRecordsVisibilityErrorEntryList")
+var i1KQ3 = n("UpdateQueueRecordsVisibilityRequestEntry")
+var i5FEx = n("UpdateQueueRecordsVisibilityRequestEntryList")
+var i9i37 = n("UpdateQueueRecordsVisibilityResultEntry")
+var iFsg2 = n("UpdateQueueRecordsVisibilityResultEntryList")
+var iOfYK = n("ValidationException")
+var iJtiC = n("VisibilityTimeoutSeconds")
+var ibAil = n("WarmThroughputObject")
+var iCdm8 = n("AcknowledgeDeadLetterQueueRecordsInput")
+var iPL8B = n("AcknowledgeDeadLetterQueueRecordsOutput")
+var itivd = n("AcknowledgeQueueRecordsInput")
+var iWpKJ = n("AcknowledgeQueueRecordsOutput")
+var ipMpO = n("AddTagsToStreamInput")
+var ivgdX = n("CreateChannelInput")
+var iWuDn = n("CreateChannelOutput")
+var iTm4r = n("CreateQueueInput")
+var i1lF7 = n("CreateQueueOutput")
+var iHi2h = n("CreateStreamInput")
+var iS3pH = n("DecreaseStreamRetentionPeriodInput")
+var iB8uM = n("DeleteChannelInput")
+var iL3gA = n("DeleteQueueInput")
+var ihSOs = n("DeleteResourcePolicyInput")
+var ilxFy = n("DeleteStreamInput")
+var ilacs = n("DeregisterStreamConsumerInput")
+var i7eQH = n("DescribeAccountSettingsInput")
+var i9ZXS = n("DescribeAccountSettingsOutput")
+var ivSqi = n("DescribeChannelInput")
+var it8Go = n("DescribeChannelOutput")
+var iEzAQ = n("DescribeLimitsInput")
+var ikmqI = n("DescribeLimitsOutput")
+var ivAQg = n("DescribeQueueInput")
+var iemOZ = n("DescribeQueueOutput")
+var iX0H5 = n("DescribeStreamConsumerInput")
+var ivTx2 = n("DescribeStreamConsumerOutput")
+var iazKZ = n("DescribeStreamInput")
+var iH7JV = n("DescribeStreamOutput")
+var ixY5F = n("DescribeStreamSummaryInput")
+var iHDKt = n("DescribeStreamSummaryOutput")
+var iDaSD = n("DisableEnhancedMonitoringInput")
+var iGlcV = n("EnhancedMonitoringOutput")
+var i0bFZ = n("EnableEnhancedMonitoringInput")
+var ib49I = n("GetRecordsInput")
+var itajL = n("GetRecordsOutput")
+var i186K = n("GetResourcePolicyInput")
+var i119K = n("GetResourcePolicyOutput")
+var i4Ain = n("GetShardIteratorInput")
+var ifQG1 = n("GetShardIteratorOutput")
+var iRHgf = n("IncreaseStreamRetentionPeriodInput")
+var iblhJ = n("ListChannelsInput")
+var iQdyj = n("ListChannelsOutput")
+var ifERH = n("ListQueuesInput")
+var ij5m3 = n("ListQueuesOutput")
+var iunqo = n("ListShardsInput")
+var igAWV = n("ListShardsOutput")
+var iNnZ9 = n("ListStreamConsumersInput")
+var iMwps = n("ListStreamConsumersOutput")
+var ibjUf = n("ListStreamsInput")
+var iBdgZ = n("ListStreamsOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var iVvft = n("ListTagsForStreamInput")
+var ilqPV = n("ListTagsForStreamOutput")
+var irBrX = n("MergeShardsInput")
+var iH8Hl = n("PutRecordInput")
+var ikWpL = n("PutRecordOutput")
+var iSIkF = n("PutRecordsInput")
+var isWUh = n("PutRecordsOutput")
+var icZFH = n("PutResourcePolicyInput")
+var ieEI2 = n("ReceiveDeadLetterQueueRecordsInput")
+var iNVI5 = n("ReceiveDeadLetterQueueRecordsOutput")
+var ihamf = n("ReceiveQueueRecordsInput")
+var iZTWy = n("ReceiveQueueRecordsOutput")
+var iIsAe = n("RegisterStreamConsumerInput")
+var ivA26 = n("RegisterStreamConsumerOutput")
+var itQdW = n("RemoveTagsFromStreamInput")
+var ir7ey = n("RestoreDeadLetterQueueRecordsInput")
+var ipxeS = n("RestoreDeadLetterQueueRecordsOutput")
+var i4HRo = n("SplitShardInput")
+var i9jbg = n("StartStreamEncryptionInput")
+var i7dgz = n("StopStreamEncryptionInput")
+var iVnVt = n("SubscribeToShardInput")
+var iKL3l = n("SubscribeToShardOutput")
+var iC116 = n("TagResourceInput")
+var isgWv = n("UntagResourceInput")
+var iN7e7 = n("UpdateAccountSettingsInput")
+var i4GvY = n("UpdateAccountSettingsOutput")
+var iVtKP = n("UpdateChannelInput")
+var idPPF = n("UpdateChannelOutput")
+var ivAv0 = n("UpdateDeadLetterQueueRecordsVisibilityInput")
+var i3XAd = n("UpdateDeadLetterQueueRecordsVisibilityOutput")
+var i9jTk = n("UpdateMaxRecordSizeInput")
+var iwUiP = n("UpdateQueueInput")
+var iVpbU = n("UpdateQueueOutput")
+var iQLmT = n("UpdateQueueRecordsVisibilityInput")
+var irocx = n("UpdateQueueRecordsVisibilityOutput")
+var iP7Or = n("UpdateShardCountInput")
+var iqy8a = n("UpdateShardCountOutput")
+var ieRgv = n("UpdateStreamModeInput")
+var iSGfV = n("UpdateStreamRecordDistributionStrategyInput")
+var iRc2N = n("UpdateStreamWarmThroughputInput")
+var iA0f6 = n("UpdateStreamWarmThroughputOutput")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://kinesis.amazonaws.com/doc/2013-12-02"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t3 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.ContextParam{}}, DirectMask: 0x1000}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.ContextParam{}}, DirectMask: 0x1000}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.ContextParam{}}, DirectMask: 0x1000}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.ContextParam{}}, DirectMask: 0x1000}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.ContextParam{}}, DirectMask: 0x1000}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.ContextParam{}}, DirectMask: 0x1000}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}}
+
+var mrhKV = l(&seVOu)
+var mfDD1 = l(&sxCiE, &s3GZT, &ssBPO)
+var mZMo9 = l(&s0gam)
+var mnQjF = l(&sRAZ7)
+var mSSAY = l(&sjpji)
+var m1mXe = l(&sbhVJ)
+var mFhrf = l(&sK4jx)
+var moa2s = l(&siVNG, &sN93n, &sszfa)
+var mj42t = l(&sBwT8)
+var m4Nl2 = l(&sSeLL)
+var mr5WB = l(&sRQDm)
+var mys6G = l(&sbWZt)
+var mMHc9 = l(&sWbFh)
+var mtr5e = lh(&htr5e, &sK0VC, &sCQcB, &s3oV0, &sGBOd, &sWqsT, &sQJ0U, &s4YpK, &sPdn3, &sKQyH, &sshLO, &sLs6V, &sSC1w)
+var mYuqq = l(&sQJpW, &snh5j)
+var mdBjJ = l(&sckeg, &sqXA8)
+var mRs1l = l(&stseC)
+var m6Y2u = l(&sfJuo)
+var maSau = l(&sFnp6)
+var mSsJn = l(&s4lJ9, &sq6aT, &sp3T3, &s0y6z, &sxQFb)
+var mRULO = l(&sWjjG, &srmpx)
+var mallh = l(&sY8Ux)
+var mRIKu = l(&sMBDd, &sgIFu, &sf4tj)
+var mkHjA = l(&slsp5)
+var mbZBC = l(&sD6Gp, &sIl8w)
+var mRzzt = l(&sA0Ah)
+var mzm9q = l(&sql2k, &salNy, &ssIqp, &sDNa1, &sYijs, &soggz, &sE8PB, &siyxB)
+var m49wG = l(&s9RTz)
+var mo2UY = l(&sUill, &sZQPn, &sEnFG)
+var m6oGe = l(&segus)
+var mJKIZ = l(&sQux7, &szOUk, &sVNcu)
+var mthEw = l(&sSo4K, &sJagu, &sqnFi)
+var mpgQY = l(&stFzX, &sY5Ze, &sg4uY, &s4ziW)
+var mxrsv = l(&syG8B, &skqbE, &s9wed, &sc88X, &sV3hp)
+var mlfZp = l(&s3mmg)
+var mpVrt = l(&sYD10, &sG11H, &s47BB)
+var mgrdo = l(&sHfay, &sxqpD)
+var mGofW = l(&s49dU, &sUgvW, &syQA9)
+var myjoR = l(&snj2s)
+var mg8Uk = l(&sg3Rp, &s5zAH)
+var mCAkr = l(&s1dtF)
+var mnj25 = l(&sQtP9)
+var mFkoI = l(&sDxxW)
+var mmSwd = l(&sHtgx)
+var m99cA = l(&sZWqj, &soMuA)
+var mOYX5 = l(&sL8CD)
+var mUyIE = l(&sS78C)
+var mOdpU = l(&scQRR)
+var msyIN = l(&sDIQn)
+var mYKTU = l(&sK8Fn)
+var mV9Km = l(&sXbUc)
+var mGa1M = l(&sYX0v)
+var mFkkh = l(&sr6XE)
+var meC8n = l(&sjZ9s)
+var mSUo8 = l(&seGgw, &sLI0T, &suh0F, &snImO, &sgpw3, &slgJ8, &sydnC, &sKtP5)
+var mSJ76 = l(&s6fSF)
+var mYlIU = l(&s7Va3)
+var m1Ws0 = l(&s5rwu, &shOIe)
+var m4yYZ = l(&sUV6Y, &s4VYF, &s3b0F, &sIXe5)
+var mKJa4 = l(&slZTU, &sanO2, &s9FlM)
+var meRrh = l(&swDKM, &sizdG)
+var m7fo7 = l(&sRxBN)
+var mocFX = l(&sxys2)
+var m9ENg = l(&szUYI)
+var mUXXB = l(&sNDEG)
+var myFo1 = l(&sw6ZX, &sv1QH, &spAS2)
+var mhJAa = l(&s8QxV)
+var m96BB = l(&sXAVt, &sGKZ8, &sj6XH, &sKSf3)
+var mSx0M = l(&sLoWE)
+var mSXZe = l(&s62W7, &sKa8y)
+var mpBIz = l(&sXwLi, &sBFUk, &sBPJw, &sqHf1, &s5TEJ, &sCsVn)
+var mQsND = l(&sI2JM, &sOFji, &sbLlf, &sWxqS, &sSMJA, &soQzo, &ssiuY)
+var mO46F = l(&scAP1)
+var m294K = l(&sFG3I, &s9PIt)
+var mC8cp = l(&sfkrW, &sWjfy, &sWZiq)
+var mTJT5 = l(&sF2xA, &sLRUe, &slGnX, &sCwEs)
+var mFmxb = l(&sxiAs, &strcO)
+var mSOXT = l(&srBJJ)
+var mmQHh = l(&spkcI, &sfqGw)
+var mSKQY = l(&szVi0)
+var mYYLF = l(&ssWav, &sAzHj)
+var mUeHL = l(&s2VlO)
+var mYm8Q = l(&suXD0, &siVhX, &s1tLl, &sYtvo, &s2XjZ)
+var mJusw = l(&s8Xv0)
+var m9XKP = l(&svbTh, &sxezI, &sh5DD, &sDsJd, &sUhz9)
+var m4znk = l(&sFplG, &sKFSb)
+var mrLhN = l(&spcfr, &sg0pt)
+var m4ucK = l(&sMrKZ, &sq9hW, &ssesA, &sob7E)
+var mxGZd = l(&sTb3M)
+var mLBAp = l(&ssgjQ)
+var mvunP = l(&szfzD)
+var mtQRx = l(&sbPte, &s0lBZ, &sDq9G)
+var mT5gs = l(&s3zop)
+var mhtNv = l(&seoNE)
+var mRPVO = l(&sahjs)
+var ms70M = l(&sF8ME)
+var mUBrX = l(&smX58)
+var m0LoM = l(&sqyTj, &sHD93, &sgeEf)
+var mxPup = l(&swMOk, &syRMQ, &sPH8r)
+var mYRKJ = l(&sytlu, &sMzJh, &seg0P)
+var mvWkO = l(&s5paD)
+var mTe93 = l(&sqFjG, &sqABz, &sMZMy)
+var m6s0l = l(&sbpYb, &s0Hai, &stiqt, &s07kY, &smDHs)
+var miEwh = l(&syxam, &sZeqF, &sjT7S)
+var mgxCs = l(&s9Um7, &s6RPP, &sDde4, &sDZeM, &sYZo6)
+var mh90Y = l(&stsY7)
+var mWK08 = l(&sLW2n, &sFvLF, &svJFP)
+var mPyd5 = l(&sNNTx, &s5Ila, &swawG)
+var mN0pd = l(&sn3Kr)
+var m4fRZ = l(&sBoVS)
+var mtMnQ = l(&sPmVN, &sfzYX)
+var mabN7 = l(&szzOq, &sAB1u, &sI0CT, &sKZue, &sqs4Z)
+var mcQHN = l(&sezt5, &s4Od4, &sO99B)
+var m11sW = l(&sCBTa, &sk7kM, &sMHfO, &swHJr, &sYbs5, &sJdjj)
+var mFK1X = l(&sJWEW)
+var mu8nS = l(&sqUe2, &sNNdN, &s9Miw, &sJpqr, &s3zcs)
+var mLwTr = l(&s2Hx2)
+var mReCg = l(&sVgJn, &slvMx, &sfZ1C)
+var mqDWl = lh(&hqDWl, &sNwkO, &sSKsm, &sPryE, &sNaHV, &suCIt, &sH83h, &sJbhr, &saEJM, &sGq41, &sbc64, &sg66P)
+var mpa26 = lh(&hpa26, &skrNP, &ssMw2, &sxg5m, &syavc, &sx7lw, &sPdPA, &sbnn2, &sO3tA, &sNgZO, &sMCJ0, &sMFIn, &s7v7o, &sUA8o, &sMlmd, &sApVJ, &sCtQO, &sHmNN)
+var mDus1 = l(&sFMXa, &sETRG)
+var mbI41 = l(&sUfFm)
+var mi5FV = l(&s6PlK, &s5gIb)
+var mdM8K = l(&s6w96)
+var mMAVJ = l(&sUUWv)
+var msRad = l(&sETs7, &sjHFp, &sneMc, &shYGy)
+var mvr84 = l(&s6dtc, &sP239, &sHCM9, &sMGmN, &smkny)
+var mD7g9 = l(&sRn90)
+var m2dl8 = l(&siY5r, &sTRdV, &s0FqC, &sZzwN)
+var mPMtN = lh(&hPMtN, &shVLP, &ssT5z, &slLfx, &sdoJo, &sBZpn, &sb46U, &sYsh8, &sjYni, &sxXCC, &sqBvN)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mgzm5 = l(&sGfRr, &sOMt2)
+var mOkKV = l(&sJb8b)
+var mf4t6 = l(&sX7W0, &sryuA, &sCIf8)
+var mAY1n = l(&sf1Ul)
+var miY5f = l(&snw2y, &sRk7R)
+var mnoGX = l(&sLvEk)
+var mX2g6 = l(&smvi6)
+var mNKXk = l(&s4dUm)
+var mnT4d = l(&scfq5, &smY2c, &sRujB)
+var mKsPj = l(&sV6mV)
+var m1KQ3 = l(&sFtwa, &svUpk)
+var m5FEx = l(&stjES)
+var m9i37 = l(&sSvya)
+var mFsg2 = l(&sOxGk)
+var mOfYK = l(&sCVAt)
+var mbAil = l(&syyr0, &setY7)
+var mCdm8 = l(&sURJn, &st5Sp)
+var mPL8B = l(&sPsCp, &sULvo)
+var mtivd = l(&sQ8YZ, &smFNl)
+var mWpKJ = l(&s8cIh, &sXgse)
+var mpMpO = l(&sRkFV, &sfO7S, &sTdgV, &sAyQQ)
+var mvgdX = l(&s5Ars, &sbse2, &srNpI, &sWVLO, &shoOY, &s60YY, &sco5y, &sCpXU)
+var mWuDn = l(&s1ya6)
+var mTm4r = l(&sAEjK, &snyVG, &skuo4, &sRAUC)
+var m1lF7 = l(&sld7M)
+var mHi2h = l(&sIPMk, &sWbko, &siONV, &sNeJ5, &svSYB, &sXb4h, &sBVPI)
+var mS3pH = l(&srtGu, &sgnoV, &srnhr, &s3fHn)
+var mB8uM = l(&sa9ah)
+var mL3gA = l(&s70an)
+var mhSOs = l(&sWazD, &sEazr)
+var mlxFy = l(&sTOX6, &sguEA, &s4NJU, &swHsV)
+var mlacs = l(&sKIXT, &syLEd, &sNRLh, &sYHq5)
+var m9ZXS = l(&saAW6)
+var mvSqi = l(&sdqIX)
+var mt8Go = l(&sC27u)
+var mkmqI = l(&smYX0, &sEq2i, &saaKH, &sE33t, &scyEJ, &swDnX)
+var mvAQg = l(&suDIq)
+var memOZ = l(&sH78U)
+var mX0H5 = l(&s2z7A, &saRlM, &sMFRt, &ssuHN)
+var mvTx2 = l(&sQRco)
+var mazKZ = l(&sJu1j, &sWC91, &sErW1, &sGd9C, &sWZ4S)
+var mH7JV = l(&sX3Q2)
+var mxY5F = l(&s0yCQ, &si0zD, &sS25u)
+var mHDKt = l(&sOpvG)
+var mDaSD = l(&sDH1j, &sYkj5, &sOoh8, &sqFhJ)
+var mGlcV = l(&sc4hI, &sPAcK, &snNMN, &sgVH5)
+var m0bFZ = l(&sbZQe, &sUaOK, &sxsfC, &sZjAB)
+var mb49I = l(&sDxSy, &syZSm, &sKscb, &s5qwR, &sIfzv)
+var mtajL = l(&sCQkW, &sCUQx, &sEt0l, &sNLAE)
+var m186K = l(&sNplO, &sLGTA)
+var m119K = l(&sgGbR)
+var m4Ain = l(&sgkiX, &s16dl, &s9AfD, &she40, &ss0tM, &sRayr, &s1Su6, &s04Kr)
+var mfQG1 = l(&s2FwR)
+var mRHgf = l(&sJ3mo, &sYjUp, &sZmgR, &stytG)
+var mblhJ = l(&s949r, &si9fr, &spL7C)
+var mQdyj = l(&sT7Ls, &sP1AP)
+var mfERH = l(&s9894, &siMtK, &sPQS7)
+var mj5m3 = l(&sW6B7, &ssdYc)
+var munqo = l(&sYuIm, &s4chC, &sfLs5, &s0yYU, &sbge9, &sIaiW, &sxHBE, &swUhW)
+var mgAWV = l(&s9FXf, &sHr7x)
+var mNnZ9 = l(&sYSro, &sWDKq, &sR0jk, &scRm6, &sS78l)
+var mMwps = l(&s4Gkl, &sPlu6)
+var mbjUf = l(&s02EO, &sQ1M3, &sqTrc)
+var mBdgZ = l(&sW7VG, &sMO85, &s53xd, &sUMuV)
+var mICp0 = l(&sILc1, &s411D)
+var m1Zyj = l(&si1yv)
+var mVvft = l(&sWBgx, &sJ6ZE, &slNfD, &stYhy, &s3iTW)
+var mlqPV = l(&sWinp, &sHk0t)
+var mrBrX = l(&sjKaV, &sDESC, &skYGq, &sIWrV, &sQP2u)
+var mH8Hl = l(&swYKg, &sMAdp, &sLTxa, &sfXYO, &spPQp, &sgaYJ, &sLaqk, &sUcmL)
+var mkWpL = l(&sQsKI, &shCeP, &sJK05)
+var mSIkF = l(&syG6z, &sib9b, &sdDnY, &sGODR, &sMZZg)
+var msWUh = l(&sR6Xv, &s51Cx, &sjXay)
+var mcZFH = l(&sSU4m, &sGKcE, &sFLs1)
+var meEI2 = l(&s1lBs, &s9h40, &sD0c8, &s3afP)
+var mNVI5 = l(&se1UW)
+var mhamf = l(&s1kp6, &sGMog, &ssG57, &sqFVD)
+var mZTWy = l(&sNqTi)
+var mIsAe = l(&sd4i8, &sY85u, &shjcL, &sDYZr)
+var mvA26 = l(&s5u9h)
+var mtQdW = l(&sc34r, &smnZW, &sX4ij, &szgP9)
+var mr7ey = l(&saGGZ, &sYY6U)
+var mpxeS = l(&sQXYh, &sjZGQ)
+var m4HRo = l(&siJaV, &sw0ZF, &sqYgj, &s5MD1, &sBagg)
+var m9jbg = l(&sQCtd, &s3xwM, &sYlLk, &sRMLS, &sewR2)
+var m7dgz = l(&sGq2c, &sCOXJ, &sBpqU, &sY8Nb, &sGjfE)
+var mVnVt = l(&sGRBr, &sSZgA, &skh3Y, &sSEHU, &sIQkC)
+var mKL3l = l(&stu3O)
+var mC116 = l(&sKSNS, &sxoZ0, &sTP3j)
+var msgWv = l(&s6zNB, &sdsPV, &s4dVQ)
+var mN7e7 = l(&sGCVP)
+var m4GvY = l(&s2bhn)
+var mVtKP = l(&sCnnS, &ssBVC, &sNEid, &szJJk)
+var mdPPF = l(&s19Ah)
+var mvAv0 = l(&sPIWa, &s5GVx)
+var m3XAd = l(&sTP9d, &sgfk3)
+var m9jTk = l(&slrLe, &sVgPT, &sklRy)
+var mwUiP = l(&sl1Bz, &se8w7)
+var mVpbU = l(&sBXYA)
+var mQLmT = l(&sCwpO, &sNdhj)
+var mrocx = l(&saLd8, &sHCCd)
+var mP7Or = l(&sUqgO, &sf8F3, &sXgD1, &sJmRt, &s6blR)
+var mqy8a = l(&sUaRh, &sQZeL, &sKXp4, &sJV0g)
+var meRgv = l(&sVEP2, &sXyr8, &sS2TB, &sk3UQ)
+var mSGfV = l(&sMLOk, &s1t4Z, &sIa1Y)
+var mRc2N = l(&sweNZ, &s460q, &sX8J3, &sc8EF)
+var mA0f6 = l(&spInm, &sdC6F, &sgraL)
+
+var htr5e = smithy.MemberHash{Seed: 15, Slots: []uint16{
+	7, 0, 0, 0, 4, 9, 3, 0, 0, 0, 0, 6, 0, 0, 2, 12, 1, 0, 8, 0, 0, 10, 0, 0,
+	0, 0, 0, 11, 0, 0, 0, 5,
+}}
+var hqDWl = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 10, 0, 1, 0, 2, 11, 0, 0, 6, 0, 0, 0, 4, 0, 5, 0, 9, 0, 0, 7, 0, 0, 0,
+	0, 8, 0, 3, 0, 0, 0, 0,
+}}
+var hpa26 = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 15, 0, 0, 0, 17, 10, 6, 0, 0, 3, 0, 2, 0, 5, 0, 8,
+	0, 1, 0, 0, 0, 0, 12, 0, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 7, 0,
+	0, 0, 4, 0, 0, 0, 9, 0, 0, 0, 16, 0, 0, 11, 0, 0,
+}}
+var hPMtN = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 10, 4, 0, 7, 0, 6, 2, 9, 0, 0, 5, 0, 1, 0, 0, 3, 0, 0,
+	0, 8, 0, 0, 0, 0, 0, 0,
+}}
+
+var sErcz = s(&iErcz, nil, nil, kO, &eErcz)
+var s6PUF = s(&i6PUF, nil, nil, kO, &e6PUF)
+var sPDN7 = s(&iPDN7, nil, nil, kO, &ePDN7)
+var sl2tk = s(&il2tk, nil, nil, kO, &el2tk)
+var spKcK = s(&ipKcK, nil, nil, kO, &epKcK)
+var sue3k = s(&iue3k, nil, nil, kO, &eue3k)
+var sbP1m = s(&ibP1m, nil, nil, kO, &ebP1m)
+var sNjYG = s(&iNjYG, nil, nil, kO, &eNjYG)
+var sYuqA = s(&iYuqA, nil, nil, kO, &eYuqA)
+var s3kzo = s(&i3kzo, nil, nil, kO, &e3kzo)
+var srGPk = s(&irGPk, nil, nil, kO, &erGPk)
+var sfV5N = s(&ifV5N, nil, nil, kO, &efV5N)
+var sc0IB = s(&ic0IB, nil, nil, kO, &ec0IB)
+var sYTRz = s(&iYTRz, nil, nil, kO, &eYTRz)
+var sO98X = s(&iO98X, nil, nil, kO, &eO98X)
+var sk0TZ = s(&ik0TZ, nil, nil, kO, &ek0TZ)
+var sxELc = s(&ixELc, nil, nil, kO, &exELc)
+var sba64 = s(&iba64, nil, nil, kO, &eba64)
+var sRs0r = s(&iRs0r, nil, nil, kO, &eRs0r)
+var suTAR = s(&iuTAR, nil, nil, kO, &euTAR)
+var sRE6D = s(&iRE6D, nil, nil, kO, &eRE6D)
+var szZcx = s(&izZcx, nil, nil, kO, &ezZcx)
+var sbnaL = s(&ibnaL, nil, nil, kO, &ebnaL)
+var svonl = s(&ivonl, nil, nil, kO, &evonl)
+var sPew8 = s(&iPew8, nil, nil, kO, &ePew8)
+var s6PzG = s(&i6PzG, nil, nil, kO, &e6PzG)
+var sMqti = s(&iMqti, nil, nil, kO, &eMqti)
+var sq2aZ = s(&iq2aZ, nil, nil, kO, &eq2aZ)
+var syS12 = s(&iyS12, nil, nil, kO, &eyS12)
+var sgfaK = s(&igfaK, nil, nil, kO, &egfaK)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sPnUY = s(&iPnUY, nil, nil, kO, &ePnUY)
+var sEW7h = s(&iEW7h, nil, nil, kO, &eEW7h)
+var sBwhd = s(&iBwhd, nil, nil, kO, &eBwhd)
+var scpmu = s(&icpmu, nil, nil, kO, &ecpmu)
+var soTjO = s(&ioTjO, nil, nil, kO, &eoTjO)
+var s7WfL = s(&i7WfL, nil, nil, kO, &e7WfL)
+var sblaM = s(&iblaM, nil, nil, kO, &eblaM)
+var sErlu = s(&iErlu, nil, nil, kO, &eErlu)
+var sfRSi = s(&ifRSi, nil, nil, kO, &efRSi)
+var snCqU = s(&inCqU, nil, nil, kO, &enCqU)
+var seTWW = s(&ieTWW, nil, nil, kO, &eeTWW)
+var s5hAU = s(&i5hAU, nil, nil, kO, &e5hAU)
+var sB4tq = s(&iB4tq, nil, nil, kO, &eB4tq)
+var sn8t7 = s(&in8t7, nil, nil, kO, &en8t7)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sUNRB = s(&iUNRB, nil, nil, kO, &eUNRB)
+var sY72D = s(&iY72D, nil, nil, kO, &eY72D)
+var sxMd6 = s(&ixMd6, nil, nil, kO, &exMd6)
+var sFFtF = s(&iFFtF, nil, nil, kO, &eFFtF)
+var sjsqC = s(&ijsqC, nil, nil, kO, &ejsqC)
+var sunE3 = s(&iunE3, nil, nil, kO, &eunE3)
+var sqOAF = s(&iqOAF, nil, nil, kO, &eqOAF)
+var ss3Ip = s(&is3Ip, nil, nil, kO, &es3Ip)
+var sivDJ = s(&iivDJ, nil, nil, kO, &eivDJ)
+var sOirH = s(&iOirH, nil, nil, kO, &eOirH)
+var sUCN0 = s(&iUCN0, nil, &t1, kV, &eUCN0)
+var srhKV = s(&irhKV, &mrhKV, &t2, kT, &erhKV)
+var seVOu = f("message", &iuPT3, nil, nil, ks, &eeVOu)
+var sfDD1 = s(&ifDD1, &mfDD1, nil, kT, &efDD1)
+var sxCiE = f("ReceiptHandle", &iGwoZ, nil, nil, ks, &exCiE)
+var s3GZT = f("ErrorCode", &iw8IN, nil, nil, ks, &e3GZT)
+var ssBPO = f("ErrorMessage", &iuPT3, nil, nil, ks, &esBPO)
+var sZMo9 = s(&iZMo9, &mZMo9, nil, kL, &eZMo9)
+var s0gam = f("member", &ifDD1, &mfDD1, nil, kT, &e0gam)
+var snQjF = s(&inQjF, &mnQjF, nil, kT, &enQjF)
+var sRAZ7 = f("ReceiptHandle", &iGwoZ, nil, nil, ks, &eRAZ7)
+var sSSAY = s(&iSSAY, &mSSAY, nil, kL, &eSSAY)
+var sjpji = f("member", &inQjF, &mnQjF, nil, kT, &ejpji)
+var s1mXe = s(&i1mXe, &m1mXe, nil, kT, &e1mXe)
+var sbhVJ = f("ReceiptHandle", &iGwoZ, nil, nil, ks, &ebhVJ)
+var sFhrf = s(&iFhrf, &mFhrf, nil, kL, &eFhrf)
+var sK4jx = f("member", &i1mXe, &m1mXe, nil, kT, &eK4jx)
+var soa2s = s(&ioa2s, &moa2s, nil, kT, &eoa2s)
+var siVNG = f("ReceiptHandle", &iGwoZ, nil, nil, ks, &eiVNG)
+var sN93n = f("ErrorCode", &iw8IN, nil, nil, ks, &eN93n)
+var sszfa = f("ErrorMessage", &iuPT3, nil, nil, ks, &eszfa)
+var sj42t = s(&ij42t, &mj42t, nil, kL, &ej42t)
+var sBwT8 = f("member", &ioa2s, &moa2s, nil, kT, &eBwT8)
+var s4Nl2 = s(&i4Nl2, &m4Nl2, nil, kT, &e4Nl2)
+var sSeLL = f("ReceiptHandle", &iGwoZ, nil, nil, ks, &eSeLL)
+var sr5WB = s(&ir5WB, &mr5WB, nil, kL, &er5WB)
+var sRQDm = f("member", &i4Nl2, &m4Nl2, nil, kT, &eRQDm)
+var sys6G = s(&iys6G, &mys6G, nil, kT, &eys6G)
+var sbWZt = f("ReceiptHandle", &iGwoZ, nil, nil, ks, &ebWZt)
+var sMHc9 = s(&iMHc9, &mMHc9, nil, kL, &eMHc9)
+var sWbFh = f("member", &iys6G, &mys6G, nil, kT, &eWbFh)
+var sV9yU = s(&iV9yU, nil, nil, kt, &eV9yU)
+var s3f4g = s(&i3f4g, nil, nil, kz, &e3f4g)
+var sYi00 = s(&iYi00, nil, nil, ks, &eYi00)
+var sHUSo = s(&iHUSo, nil, nil, ks, &eHUSo)
+var sLdrq = s(&iLdrq, nil, nil, ki, &eLdrq)
+var str5e = s(&itr5e, &mtr5e, nil, kT, &etr5e)
+var sK0VC = f("ChannelName", &iOosH, nil, nil, ks, &eK0VC)
+var sCQcB = f("ChannelARN", &iHUSo, nil, nil, ks, &eCQcB)
+var s3oV0 = f("ChannelId", &ilxnD, nil, nil, ks, &e3oV0)
+var sGBOd = f("ChannelStatus", &iSsJn, &mSsJn, nil, ke, &eGBOd)
+var sWqsT = f("ChannelStatusReason", &i23NF, nil, nil, ks, &eWqsT)
+var sQJ0U = f("ChannelCreationTimestamp", &inIVj, nil, nil, kt, &eQJ0U)
+var s4YpK = f("ServiceExecutionRoleARN", &ibpdh, nil, nil, ks, &e4YpK)
+var sPdn3 = f("StreamConfigurationList", &ikHjA, &mkHjA, nil, kL, &ePdn3)
+var sKQyH = f("S3DestinationConfiguration", &iYRKJ, &mYRKJ, nil, kT, &eKQyH)
+var sshLO = f("S3TablesDestinationConfiguration", &iPyd5, &mPyd5, nil, kT, &eshLO)
+var sLs6V = f("EncryptionConfiguration", &idBjJ, &mdBjJ, nil, kT, &eLs6V)
+var sSC1w = f("LoggingConfiguration", &i6Y2u, &m6Y2u, nil, kT, &eSC1w)
+var sYuqq = s(&iYuqq, &mYuqq, nil, ke, &eYuqq)
+var sQJpW = f("S3", &pUnit, nil, nil, kT, &eQJpW)
+var snh5j = f("S3_TABLES", &pUnit, nil, nil, kT, &enh5j)
+var sdBjJ = s(&idBjJ, &mdBjJ, nil, kT, &edBjJ)
+var sckeg = f("EncryptionType", &iRs1l, &mRs1l, nil, ke, &eckeg)
+var sqXA8 = f("KeyId", &iuICx, nil, nil, ks, &eqXA8)
+var sRs1l = s(&iRs1l, &mRs1l, nil, ke, &eRs1l)
+var stseC = f("KMS", &pUnit, nil, nil, kT, &etseC)
+var slxnD = s(&ilxnD, nil, nil, ks, &elxnD)
+var s6Y2u = s(&i6Y2u, &m6Y2u, nil, kT, &e6Y2u)
+var sfJuo = f("CloudWatchLogs", &iJKIZ, &mJKIZ, nil, kT, &efJuo)
+var saSau = s(&iaSau, &maSau, nil, kT, &eaSau)
+var sFnp6 = f("CloudWatchLogs", &ithEw, &mthEw, nil, kT, &eFnp6)
+var sOosH = s(&iOosH, nil, nil, ks, &eOosH)
+var sSsJn = s(&iSsJn, &mSsJn, nil, ke, &eSsJn)
+var s4lJ9 = f("CREATING", &pUnit, nil, nil, kT, &e4lJ9)
+var sq6aT = f("ACTIVE", &pUnit, nil, nil, kT, &eq6aT)
+var sp3T3 = f("UPDATING", &pUnit, nil, nil, kT, &ep3T3)
+var s0y6z = f("DELETING", &pUnit, nil, nil, kT, &e0y6z)
+var sxQFb = f("FAILED", &pUnit, nil, nil, kT, &exQFb)
+var s23NF = s(&i23NF, nil, nil, ks, &e23NF)
+var sRULO = s(&iRULO, &mRULO, nil, kT, &eRULO)
+var sWjjG = f("StreamARN", &i24Ey, nil, nil, ks, &eWjjG)
+var srmpx = f("RecordConfiguration", &i4znk, &m4znk, nil, kT, &ermpx)
+var sallh = s(&iallh, &mallh, nil, kL, &eallh)
+var sY8Ux = f("member", &iRULO, &mRULO, nil, kT, &eY8Ux)
+var sRIKu = s(&iRIKu, &mRIKu, nil, kT, &eRIKu)
+var sMBDd = f("StreamARN", &i24Ey, nil, nil, ks, &eMBDd)
+var sgIFu = f("StreamCreationTimestamp", &inIVj, nil, nil, kt, &egIFu)
+var sf4tj = f("RecordConfiguration", &i4znk, &m4znk, nil, kT, &ef4tj)
+var skHjA = s(&ikHjA, &mkHjA, nil, kL, &ekHjA)
+var slsp5 = f("member", &iRIKu, &mRIKu, nil, kT, &elsp5)
+var sbZBC = s(&ibZBC, &mbZBC, nil, kT, &ebZBC)
+var sD6Gp = f("StreamARN", &i24Ey, nil, nil, ks, &eD6Gp)
+var sIl8w = f("StreamCreationTimestamp", &inIVj, nil, nil, kt, &eIl8w)
+var sRzzt = s(&iRzzt, &mRzzt, nil, kL, &eRzzt)
+var sA0Ah = f("member", &ibZBC, &mbZBC, nil, kT, &eA0Ah)
+var szm9q = s(&izm9q, &mzm9q, nil, kT, &ezm9q)
+var sql2k = f("ChannelName", &iOosH, nil, nil, ks, &eql2k)
+var salNy = f("ChannelARN", &iHUSo, nil, nil, ks, &ealNy)
+var ssIqp = f("ChannelId", &ilxnD, nil, nil, ks, &esIqp)
+var sDNa1 = f("ChannelStatus", &iSsJn, &mSsJn, nil, ke, &eDNa1)
+var sYijs = f("ChannelStatusReason", &i23NF, nil, nil, ks, &eYijs)
+var soggz = f("ChannelCreationTimestamp", &inIVj, nil, nil, kt, &eoggz)
+var sE8PB = f("ChannelDestinationType", &iYuqq, &mYuqq, nil, ke, &eE8PB)
+var siyxB = f("Streams", &iRzzt, &mRzzt, nil, kL, &eiyxB)
+var s49wG = s(&i49wG, &m49wG, nil, kL, &e49wG)
+var s9RTz = f("member", &izm9q, &mzm9q, nil, kT, &e9RTz)
+var so2UY = s(&io2UY, &mo2UY, nil, kT, &eo2UY)
+var sUill = f("ShardId", &ilDWB, nil, nil, ks, &eUill)
+var sZQPn = f("ParentShards", &iFK1X, &mFK1X, nil, kL, &eZQPn)
+var sEnFG = f("HashKeyRange", &i99cA, &m99cA, nil, kT, &eEnFG)
+var s6oGe = s(&i6oGe, &m6oGe, nil, kL, &e6oGe)
+var segus = f("member", &io2UY, &mo2UY, nil, kT, &eegus)
+var s2SPV = s(&i2SPV, nil, nil, ks, &e2SPV)
+var sJKIZ = s(&iJKIZ, &mJKIZ, nil, kT, &eJKIZ)
+var sQux7 = f("Enabled", &i3f4g, nil, nil, kz, &eQux7)
+var szOUk = f("LogGroupName", &i2SPV, nil, nil, ks, &ezOUk)
+var sVNcu = f("LogStreamName", &isB9W, nil, nil, ks, &eVNcu)
+var ssB9W = s(&isB9W, nil, nil, ks, &esB9W)
+var sthEw = s(&ithEw, &mthEw, nil, kT, &ethEw)
+var sSo4K = f("Enabled", &i3f4g, nil, nil, kz, &eSo4K)
+var sJagu = f("LogGroupName", &i2SPV, nil, nil, ks, &eJagu)
+var sqnFi = f("LogStreamName", &isB9W, nil, nil, ks, &eqnFi)
+var spgQY = s(&ipgQY, &mpgQY, nil, kT, &epgQY)
+var stFzX = f("ConsumerName", &it3HW, nil, nil, ks, &etFzX)
+var sY5Ze = f("ConsumerARN", &iUlBz, nil, nil, ks, &eY5Ze)
+var sg4uY = f("ConsumerStatus", &ipVrt, &mpVrt, nil, ke, &eg4uY)
+var s4ziW = f("ConsumerCreationTimestamp", &inIVj, nil, nil, kt, &e4ziW)
+var sUlBz = s(&iUlBz, nil, nil, ks, &eUlBz)
+var sXx3T = s(&iXx3T, nil, nil, ki, &eXx3T)
+var sxrsv = s(&ixrsv, &mxrsv, nil, kT, &exrsv)
+var syG8B = f("ConsumerName", &it3HW, nil, nil, ks, &eyG8B)
+var skqbE = f("ConsumerARN", &iUlBz, nil, nil, ks, &ekqbE)
+var s9wed = f("ConsumerStatus", &ipVrt, &mpVrt, nil, ke, &e9wed)
+var sc88X = f("ConsumerCreationTimestamp", &inIVj, nil, nil, kt, &ec88X)
+var sV3hp = f("StreamARN", &i24Ey, nil, nil, ks, &eV3hp)
+var slfZp = s(&ilfZp, &mlfZp, nil, kL, &elfZp)
+var s3mmg = f("member", &ipgQY, &mpgQY, nil, kT, &e3mmg)
+var st3HW = s(&it3HW, nil, nil, ks, &et3HW)
+var spVrt = s(&ipVrt, &mpVrt, nil, ke, &epVrt)
+var sYD10 = f("CREATING", &pUnit, nil, nil, kT, &eYD10)
+var sG11H = f("DELETING", &pUnit, nil, nil, kT, &eG11H)
+var s47BB = f("ACTIVE", &pUnit, nil, nil, kT, &e47BB)
+var so5sx = s(&io5sx, nil, nil, kb, &eo5sx)
+var sZSKb = s(&iZSKb, nil, nil, ki, &eZSKb)
+var sgrdo = s(&igrdo, &mgrdo, nil, kT, &egrdo)
+var sHfay = f("TargetType", &igzm5, &mgzm5, nil, ke, &eHfay)
+var sxqpD = f("MaxReceiveCount", &inGwp, nil, nil, ki, &exqpD)
+var sGofW = s(&iGofW, &mGofW, nil, kT, &eGofW)
+var s49dU = f("BucketARN", &iYi00, nil, nil, ks, &e49dU)
+var sUgvW = f("ExpectedBucketOwner", &iBtLx, nil, nil, ks, &eUgvW)
+var syQA9 = f("ErrorOutputPrefix", &ihDUZ, nil, nil, ks, &eyQA9)
+var seTp0 = s(&ieTp0, nil, nil, ki, &eeTp0)
+var syjoR = s(&iyjoR, &myjoR, &t2, kT, &eyjoR)
+var snj2s = f("message", &iuPT3, nil, nil, ks, &enj2s)
+var sg8Uk = s(&ig8Uk, &mg8Uk, nil, ke, &eg8Uk)
+var sg3Rp = f("NONE", &pUnit, nil, nil, kT, &eg3Rp)
+var s5zAH = f("KMS", &pUnit, nil, nil, kT, &e5zAH)
+var sCAkr = s(&iCAkr, &mCAkr, nil, kT, &eCAkr)
+var s1dtF = f("ShardLevelMetrics", &iSJ76, &mSJ76, nil, kL, &e1dtF)
+var snj25 = s(&inj25, &mnj25, nil, kL, &enj25)
+var sQtP9 = f("member", &iCAkr, &mCAkr, nil, kT, &eQtP9)
+var sw8IN = s(&iw8IN, nil, nil, ks, &ew8IN)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sBtLx = s(&iBtLx, nil, nil, ks, &eBtLx)
+var sFkoI = s(&iFkoI, &mFkoI, &t2, kT, &eFkoI)
+var sDxxW = f("message", &iuPT3, nil, nil, ks, &eDxxW)
+var smSwd = s(&imSwd, &mmSwd, &t2, kT, &emSwd)
+var sHtgx = f("message", &iuPT3, nil, nil, ks, &eHtgx)
+var sc6K6 = s(&ic6K6, nil, nil, kt, &ec6K6)
+var sQuC7 = s(&iQuC7, nil, nil, ki, &eQuC7)
+var smWfI = s(&imWfI, nil, nil, ks, &emWfI)
+var s4t9Q = s(&i4t9Q, nil, nil, ks, &e4t9Q)
+var s99cA = s(&i99cA, &m99cA, nil, kT, &e99cA)
+var sZWqj = f("StartingHashKey", &i4t9Q, nil, nil, ks, &eZWqj)
+var soMuA = f("EndingHashKey", &i4t9Q, nil, nil, ks, &eoMuA)
+var sOYX5 = s(&iOYX5, &mOYX5, &t3, kT, &eOYX5)
+var sL8CD = f("message", &iuPT3, nil, nil, ks, &eL8CD)
+var sUyIE = s(&iUyIE, &mUyIE, &t2, kT, &eUyIE)
+var sS78C = f("message", &iuPT3, nil, nil, ks, &eS78C)
+var suICx = s(&iuICx, nil, nil, ks, &euICx)
+var sOdpU = s(&iOdpU, &mOdpU, &t2, kT, &eOdpU)
+var scQRR = f("message", &iuPT3, nil, nil, ks, &ecQRR)
+var ssyIN = s(&isyIN, &msyIN, &t2, kT, &esyIN)
+var sDIQn = f("message", &iuPT3, nil, nil, ks, &eDIQn)
+var sYKTU = s(&iYKTU, &mYKTU, &t2, kT, &eYKTU)
+var sK8Fn = f("message", &iuPT3, nil, nil, ks, &eK8Fn)
+var sV9Km = s(&iV9Km, &mV9Km, &t2, kT, &eV9Km)
+var sXbUc = f("message", &iuPT3, nil, nil, ks, &eXbUc)
+var sGa1M = s(&iGa1M, &mGa1M, &t2, kT, &eGa1M)
+var sYX0v = f("message", &iuPT3, nil, nil, ks, &eYX0v)
+var sFkkh = s(&iFkkh, &mFkkh, &t2, kT, &eFkkh)
+var sr6XE = f("message", &iuPT3, nil, nil, ks, &er6XE)
+var seC8n = s(&ieC8n, &meC8n, &t2, kT, &eeC8n)
+var sjZ9s = f("message", &iuPT3, nil, nil, ks, &ejZ9s)
+var sSpcP = s(&iSpcP, nil, nil, ki, &eSpcP)
+var seNqg = s(&ieNqg, nil, nil, ki, &eeNqg)
+var skCRs = s(&ikCRs, nil, nil, ki, &ekCRs)
+var sxpZj = s(&ixpZj, nil, nil, ki, &expZj)
+var skMIt = s(&ikMIt, nil, nil, ki, &ekMIt)
+var swxm7 = s(&iwxm7, nil, nil, ki, &ewxm7)
+var snGwp = s(&inGwp, nil, nil, ki, &enGwp)
+var sIpDS = s(&iIpDS, nil, nil, ki, &eIpDS)
+var sSUo8 = s(&iSUo8, &mSUo8, nil, ke, &eSUo8)
+var seGgw = f("INCOMING_BYTES", &pUnit, nil, nil, kT, &eeGgw)
+var sLI0T = f("INCOMING_RECORDS", &pUnit, nil, nil, kT, &eLI0T)
+var suh0F = f("OUTGOING_BYTES", &pUnit, nil, nil, kT, &euh0F)
+var snImO = f("OUTGOING_RECORDS", &pUnit, nil, nil, kT, &enImO)
+var sgpw3 = f("WRITE_PROVISIONED_THROUGHPUT_EXCEEDED", &pUnit, nil, nil, kT, &egpw3)
+var slgJ8 = f("READ_PROVISIONED_THROUGHPUT_EXCEEDED", &pUnit, nil, nil, kT, &elgJ8)
+var sydnC = f("ITERATOR_AGE_MILLISECONDS", &pUnit, nil, nil, kT, &eydnC)
+var sKtP5 = f("ALL", &pUnit, nil, nil, kT, &eKtP5)
+var sSJ76 = s(&iSJ76, &mSJ76, nil, kL, &eSJ76)
+var s6fSF = f("member", &iSUo8, &mSUo8, nil, ke, &e6fSF)
+var sXUsn = s(&iXUsn, nil, nil, kl, &eXUsn)
+var sYlIU = s(&iYlIU, &mYlIU, nil, kT, &eYlIU)
+var s7Va3 = f("Status", &i1Ws0, &m1Ws0, nil, ke, &e7Va3)
+var s1Ws0 = s(&i1Ws0, &m1Ws0, nil, ke, &e1Ws0)
+var s5rwu = f("ENABLED", &pUnit, nil, nil, kT, &e5rwu)
+var shOIe = f("DISABLED", &pUnit, nil, nil, kT, &ehOIe)
+var s4yYZ = s(&i4yYZ, &m4yYZ, nil, kT, &e4yYZ)
+var sUV6Y = f("Status", &iKJa4, &mKJa4, nil, ke, &eUV6Y)
+var s4VYF = f("StartedAt", &inIVj, nil, nil, kt, &e4VYF)
+var s3b0F = f("EndedAt", &inIVj, nil, nil, kt, &e3b0F)
+var sIXe5 = f("EarliestAllowedEndAt", &inIVj, nil, nil, kt, &eIXe5)
+var sKJa4 = s(&iKJa4, &mKJa4, nil, ke, &eKJa4)
+var slZTU = f("ENABLED", &pUnit, nil, nil, kT, &elZTU)
+var sanO2 = f("DISABLED", &pUnit, nil, nil, kT, &eanO2)
+var s9FlM = f("ENABLED_UNTIL_EARLIEST_ALLOWED_END", &pUnit, nil, nil, kT, &e9FlM)
+var s1Q0U = s(&i1Q0U, nil, nil, ki, &e1Q0U)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var s2zXL = s(&i2zXL, nil, nil, ki, &e2zXL)
+var sTzJk = s(&iTzJk, nil, nil, ki, &eTzJk)
+var seRrh = s(&ieRrh, &meRrh, nil, kT, &eeRrh)
+var swDKM = f("Transform", &i9ENg, &m9ENg, nil, ke, &ewDKM)
+var sizdG = f("SourceName", &i61c1, nil, nil, ks, &eizdG)
+var s7fo7 = s(&i7fo7, &m7fo7, nil, kL, &e7fo7)
+var sRxBN = f("member", &ieRrh, &meRrh, nil, kT, &eRxBN)
+var sP76K = s(&iP76K, nil, nil, ks, &eP76K)
+var s61c1 = s(&i61c1, nil, nil, ks, &e61c1)
+var socFX = s(&iocFX, &mocFX, nil, kT, &eocFX)
+var sxys2 = f("PartitionFields", &i7fo7, &m7fo7, nil, kL, &exys2)
+var s9ENg = s(&i9ENg, &m9ENg, nil, ke, &e9ENg)
+var szUYI = f("TIME_HOUR", &pUnit, nil, nil, kT, &ezUYI)
+var sSqGL = s(&iSqGL, nil, nil, ks, &eSqGL)
+var sSuWc = s(&iSuWc, nil, nil, ki, &eSuWc)
+var sUXXB = s(&iUXXB, &mUXXB, &t2, kT, &eUXXB)
+var sNDEG = f("message", &iuPT3, nil, nil, ks, &eNDEG)
+var syFo1 = s(&iyFo1, &myFo1, nil, kT, &eyFo1)
+var sw6ZX = f("Data", &io5sx, nil, nil, kb, &ew6ZX)
+var sv1QH = f("ExplicitHashKey", &i4t9Q, nil, nil, ks, &ev1QH)
+var spAS2 = f("PartitionKey", &iP76K, nil, nil, ks, &epAS2)
+var shJAa = s(&ihJAa, &mhJAa, nil, kL, &ehJAa)
+var s8QxV = f("member", &iyFo1, &myFo1, nil, kT, &e8QxV)
+var s96BB = s(&i96BB, &m96BB, nil, kT, &e96BB)
+var sXAVt = f("SequenceNumber", &iumV2, nil, nil, ks, &eXAVt)
+var sGKZ8 = f("ShardId", &ilDWB, nil, nil, ks, &eGKZ8)
+var sj6XH = f("ErrorCode", &iw8IN, nil, nil, ks, &ej6XH)
+var sKSf3 = f("ErrorMessage", &iuPT3, nil, nil, ks, &eKSf3)
+var sSx0M = s(&iSx0M, &mSx0M, nil, kL, &eSx0M)
+var sLoWE = f("member", &i96BB, &m96BB, nil, kT, &eLoWE)
+var s7Y6I = s(&i7Y6I, nil, nil, ks, &e7Y6I)
+var sSXZe = s(&iSXZe, &mSXZe, nil, kT, &eSXZe)
+var s62W7 = f("VisibilityTimeoutSeconds", &iJtiC, nil, nil, ki, &e62W7)
+var sKa8y = f("DeadLetterConfiguration", &igrdo, &mgrdo, nil, kT, &eKa8y)
+var sYyMb = s(&iYyMb, nil, nil, ki, &eYyMb)
+var spBIz = s(&ipBIz, &mpBIz, nil, kT, &epBIz)
+var sXwLi = f("QueueName", &inNIa, nil, nil, ks, &eXwLi)
+var sBFUk = f("QueueARN", &i7Y6I, nil, nil, ks, &eBFUk)
+var sBPJw = f("QueueStatus", &iTJT5, &mTJT5, nil, ke, &eBPJw)
+var sqHf1 = f("QueueCreationTimestamp", &inIVj, nil, nil, kt, &eqHf1)
+var s5TEJ = f("StreamConfigurationList", &iSOXT, &mSOXT, nil, kL, &e5TEJ)
+var sCsVn = f("QueueAttributes", &iSXZe, &mSXZe, nil, kT, &eCsVn)
+var snNIa = s(&inNIa, nil, nil, ks, &enNIa)
+var sQsND = s(&iQsND, &mQsND, nil, kT, &eQsND)
+var sI2JM = f("ReceiptHandle", &iGwoZ, nil, nil, ks, &eI2JM)
+var sOFji = f("RecordId", &ixOtz, nil, nil, ks, &eOFji)
+var sbLlf = f("PartitionKey", &iP76K, nil, nil, ks, &ebLlf)
+var sWxqS = f("Data", &io5sx, nil, nil, kb, &eWxqS)
+var sSMJA = f("ApproximateArrivalTimestamp", &iV9yU, nil, nil, kt, &eSMJA)
+var soQzo = f("FirstReceiveTimestamp", &ic6K6, nil, nil, kt, &eoQzo)
+var ssiuY = f("ReceiveCount", &iP8Ih, nil, nil, ki, &esiuY)
+var sO46F = s(&iO46F, &mO46F, nil, kL, &eO46F)
+var scAP1 = f("member", &iQsND, &mQsND, nil, kT, &ecAP1)
+var s294K = s(&i294K, &m294K, nil, kT, &e294K)
+var sFG3I = f("Type", &iC8cp, &mC8cp, nil, ke, &eFG3I)
+var s9PIt = f("Timestamp", &inIVj, nil, nil, kt, &e9PIt)
+var sC8cp = s(&iC8cp, &mC8cp, nil, ke, &eC8cp)
+var sfkrW = f("TRIM_HORIZON", &pUnit, nil, nil, kT, &efkrW)
+var sWjfy = f("LATEST", &pUnit, nil, nil, kT, &eWjfy)
+var sWZiq = f("AT_TIMESTAMP", &pUnit, nil, nil, kT, &eWZiq)
+var sTJT5 = s(&iTJT5, &mTJT5, nil, ke, &eTJT5)
+var sF2xA = f("CREATING", &pUnit, nil, nil, kT, &eF2xA)
+var sLRUe = f("ACTIVE", &pUnit, nil, nil, kT, &eLRUe)
+var slGnX = f("UPDATING", &pUnit, nil, nil, kT, &elGnX)
+var sCwEs = f("DELETING", &pUnit, nil, nil, kT, &eCwEs)
+var sFmxb = s(&iFmxb, &mFmxb, nil, kT, &eFmxb)
+var sxiAs = f("StreamARN", &i24Ey, nil, nil, ks, &exiAs)
+var strcO = f("StartingPosition", &i294K, &m294K, nil, kT, &etrcO)
+var sSOXT = s(&iSOXT, &mSOXT, nil, kL, &eSOXT)
+var srBJJ = f("member", &iFmxb, &mFmxb, nil, kT, &erBJJ)
+var smQHh = s(&imQHh, &mmQHh, nil, kT, &emQHh)
+var spkcI = f("StreamARN", &i24Ey, nil, nil, ks, &epkcI)
+var sfqGw = f("StreamCreationTimestamp", &inIVj, nil, nil, kt, &efqGw)
+var sSKQY = s(&iSKQY, &mSKQY, nil, kL, &eSKQY)
+var szVi0 = f("member", &imQHh, &mmQHh, nil, kT, &ezVi0)
+var sYYLF = s(&iYYLF, &mYYLF, nil, kT, &eYYLF)
+var ssWav = f("StreamARN", &i24Ey, nil, nil, ks, &esWav)
+var sAzHj = f("StreamCreationTimestamp", &inIVj, nil, nil, kt, &eAzHj)
+var sUeHL = s(&iUeHL, &mUeHL, nil, kL, &eUeHL)
+var s2VlO = f("member", &iYYLF, &mYYLF, nil, kT, &e2VlO)
+var sYm8Q = s(&iYm8Q, &mYm8Q, nil, kT, &eYm8Q)
+var suXD0 = f("QueueName", &inNIa, nil, nil, ks, &euXD0)
+var siVhX = f("QueueARN", &i7Y6I, nil, nil, ks, &eiVhX)
+var s1tLl = f("QueueStatus", &iTJT5, &mTJT5, nil, ke, &e1tLl)
+var sYtvo = f("QueueCreationTimestamp", &inIVj, nil, nil, kt, &eYtvo)
+var s2XjZ = f("Streams", &iUeHL, &mUeHL, nil, kL, &e2XjZ)
+var sJusw = s(&iJusw, &mJusw, nil, kL, &eJusw)
+var s8Xv0 = f("member", &iYm8Q, &mYm8Q, nil, kT, &e8Xv0)
+var sGwoZ = s(&iGwoZ, nil, nil, ks, &eGwoZ)
+var sP8Ih = s(&iP8Ih, nil, nil, ki, &eP8Ih)
+var s5m0r = s(&i5m0r, nil, nil, ki, &e5m0r)
+var sxbiT = s(&ixbiT, nil, nil, ki, &exbiT)
+var s9XKP = s(&i9XKP, &m9XKP, nil, kT, &e9XKP)
+var svbTh = f("SequenceNumber", &iumV2, nil, nil, ks, &evbTh)
+var sxezI = f("ApproximateArrivalTimestamp", &inIVj, nil, nil, kt, &exezI)
+var sh5DD = f("Data", &io5sx, nil, nil, kb, &eh5DD)
+var sDsJd = f("PartitionKey", &iP76K, nil, nil, ks, &eDsJd)
+var sUhz9 = f("EncryptionType", &ig8Uk, &mg8Uk, nil, ke, &eUhz9)
+var s4znk = s(&i4znk, &m4znk, nil, kT, &e4znk)
+var sFplG = f("RecordFormatType", &i4ucK, &m4ucK, nil, ke, &eFplG)
+var sKFSb = f("GSRSchemaARN", &imWfI, nil, nil, ks, &eKFSb)
+var srLhN = s(&irLhN, &mrLhN, nil, ke, &erLhN)
+var spcfr = f("AUTO", &pUnit, nil, nil, kT, &epcfr)
+var sg0pt = f("USER_PARTITION_KEY", &pUnit, nil, nil, kT, &eg0pt)
+var s4ucK = s(&i4ucK, &m4ucK, nil, ke, &e4ucK)
+var sMrKZ = f("GSR_JSON", &pUnit, nil, nil, kT, &eMrKZ)
+var sq9hW = f("JSON", &pUnit, nil, nil, kT, &eq9hW)
+var ssesA = f("STRING", &pUnit, nil, nil, kT, &esesA)
+var sob7E = f("BYTE_ARRAY", &pUnit, nil, nil, kT, &eob7E)
+var sxOtz = s(&ixOtz, nil, nil, ks, &exOtz)
+var sxGZd = s(&ixGZd, &mxGZd, nil, kL, &exGZd)
+var sTb3M = f("member", &i9XKP, &m9XKP, nil, kT, &eTb3M)
+var sOvvl = s(&iOvvl, nil, nil, ks, &eOvvl)
+var sLBAp = s(&iLBAp, &mLBAp, &t2, kT, &eLBAp)
+var ssgjQ = f("message", &iuPT3, nil, nil, ks, &esgjQ)
+var svunP = s(&ivunP, &mvunP, &t2, kT, &evunP)
+var szfzD = f("message", &iuPT3, nil, nil, ks, &ezfzD)
+var stQRx = s(&itQRx, &mtQRx, nil, kT, &etQRx)
+var sbPte = f("ReceiptHandle", &iGwoZ, nil, nil, ks, &ebPte)
+var s0lBZ = f("ErrorCode", &iw8IN, nil, nil, ks, &e0lBZ)
+var sDq9G = f("ErrorMessage", &iuPT3, nil, nil, ks, &eDq9G)
+var sT5gs = s(&iT5gs, &mT5gs, nil, kL, &eT5gs)
+var s3zop = f("member", &itQRx, &mtQRx, nil, kT, &e3zop)
+var shtNv = s(&ihtNv, &mhtNv, nil, kT, &ehtNv)
+var seoNE = f("ReceiptHandle", &iGwoZ, nil, nil, ks, &eeoNE)
+var sRPVO = s(&iRPVO, &mRPVO, nil, kL, &eRPVO)
+var sahjs = f("member", &ihtNv, &mhtNv, nil, kT, &eahjs)
+var ss70M = s(&is70M, &ms70M, nil, kT, &es70M)
+var sF8ME = f("ReceiptHandle", &iGwoZ, nil, nil, ks, &eF8ME)
+var sUBrX = s(&iUBrX, &mUBrX, nil, kL, &eUBrX)
+var smX58 = f("member", &is70M, &ms70M, nil, kT, &emX58)
+var szX1r = s(&izX1r, nil, nil, ki, &ezX1r)
+var sbpdh = s(&ibpdh, nil, nil, ks, &ebpdh)
+var s0LoM = s(&i0LoM, &m0LoM, nil, ke, &e0LoM)
+var sqyTj = f("NONE", &pUnit, nil, nil, kT, &eqyTj)
+var sHD93 = f("GZIP", &pUnit, nil, nil, kT, &eHD93)
+var sgeEf = f("ZSTD", &pUnit, nil, nil, kT, &egeEf)
+var sxPup = s(&ixPup, &mxPup, nil, kT, &exPup)
+var swMOk = f("DataFreshnessInSeconds", &iZSKb, nil, nil, ki, &ewMOk)
+var syRMQ = f("DeadLetterQueueS3Configuration", &iGofW, &mGofW, nil, kT, &eyRMQ)
+var sPH8r = f("StorageConfiguration", &i6s0l, &m6s0l, nil, kT, &ePH8r)
+var sYRKJ = s(&iYRKJ, &mYRKJ, nil, kT, &eYRKJ)
+var sytlu = f("DataFreshnessInSeconds", &iZSKb, nil, nil, ki, &eytlu)
+var sMzJh = f("DeadLetterQueueS3Configuration", &iGofW, &mGofW, nil, kT, &eMzJh)
+var seg0P = f("StorageConfiguration", &i6s0l, &m6s0l, nil, kT, &eeg0P)
+var svWkO = s(&ivWkO, &mvWkO, nil, kT, &evWkO)
+var s5paD = f("DataFreshnessInSeconds", &iZSKb, nil, nil, ki, &e5paD)
+var shDUZ = s(&ihDUZ, nil, nil, ks, &ehDUZ)
+var sI2R7 = s(&iI2R7, nil, nil, ks, &eI2R7)
+var sTe93 = s(&iTe93, &mTe93, nil, ke, &eTe93)
+var sqFjG = f("STANDARD", &pUnit, nil, nil, kT, &eqFjG)
+var sqABz = f("INTELLIGENT_TIERING", &pUnit, nil, nil, kT, &eqABz)
+var sMZMy = f("GLACIER_IR", &pUnit, nil, nil, kT, &eMZMy)
+var s6s0l = s(&i6s0l, &m6s0l, nil, kT, &e6s0l)
+var sbpYb = f("BucketARN", &iYi00, nil, nil, ks, &ebpYb)
+var s0Hai = f("ExpectedBucketOwner", &iBtLx, nil, nil, ks, &e0Hai)
+var stiqt = f("OutputKeyTemplate", &iI2R7, nil, nil, ks, &etiqt)
+var s07kY = f("StorageClass", &iTe93, &mTe93, nil, ke, &e07kY)
+var smDHs = f("CompressionType", &i0LoM, &m0LoM, nil, ke, &emDHs)
+var siEwh = s(&iiEwh, &miEwh, nil, ke, &eiEwh)
+var syxam = f("NONE", &pUnit, nil, nil, kT, &eyxam)
+var sZeqF = f("ZSTD", &pUnit, nil, nil, kT, &eZeqF)
+var sjT7S = f("SNAPPY", &pUnit, nil, nil, kT, &ejT7S)
+var sgxCs = s(&igxCs, &mgxCs, nil, kT, &egxCs)
+var s9Um7 = f("TableBucketARN", &i7Iut, nil, nil, ks, &e9Um7)
+var s6RPP = f("Namespace", &ianaM, nil, nil, ks, &e6RPP)
+var sDde4 = f("TableName", &i5MpB, nil, nil, ks, &eDde4)
+var sDZeM = f("CompressionType", &iiEwh, &miEwh, nil, ke, &eDZeM)
+var sYZo6 = f("PartitionSpec", &iocFX, &mocFX, nil, kT, &eYZo6)
+var sh90Y = s(&ih90Y, &mh90Y, nil, kL, &eh90Y)
+var stsY7 = f("member", &igxCs, &mgxCs, nil, kT, &etsY7)
+var sWK08 = s(&iWK08, &mWK08, nil, kT, &eWK08)
+var sLW2n = f("DataFreshnessInSeconds", &iZSKb, nil, nil, ki, &eLW2n)
+var sFvLF = f("DeadLetterQueueS3Configuration", &iGofW, &mGofW, nil, kT, &eFvLF)
+var svJFP = f("S3TablesConfigurationList", &ih90Y, &mh90Y, nil, kL, &evJFP)
+var sPyd5 = s(&iPyd5, &mPyd5, nil, kT, &ePyd5)
+var sNNTx = f("DataFreshnessInSeconds", &iZSKb, nil, nil, ki, &eNNTx)
+var s5Ila = f("DeadLetterQueueS3Configuration", &iGofW, &mGofW, nil, kT, &e5Ila)
+var swawG = f("S3TablesConfigurationList", &ih90Y, &mh90Y, nil, kL, &ewawG)
+var sN0pd = s(&iN0pd, &mN0pd, nil, kT, &eN0pd)
+var sn3Kr = f("DataFreshnessInSeconds", &iZSKb, nil, nil, ki, &en3Kr)
+var sanaM = s(&ianaM, nil, nil, ks, &eanaM)
+var s5MpB = s(&i5MpB, nil, nil, ks, &e5MpB)
+var s4fRZ = s(&i4fRZ, &m4fRZ, nil, ke, &e4fRZ)
+var sBoVS = f("UNIFORM_SCALING", &pUnit, nil, nil, kT, &eBoVS)
+var sumV2 = s(&iumV2, nil, nil, ks, &eumV2)
+var stMnQ = s(&itMnQ, &mtMnQ, nil, kT, &etMnQ)
+var sPmVN = f("StartingSequenceNumber", &iumV2, nil, nil, ks, &ePmVN)
+var sfzYX = f("EndingSequenceNumber", &iumV2, nil, nil, ks, &efzYX)
+var sabN7 = s(&iabN7, &mabN7, nil, kT, &eabN7)
+var szzOq = f("ShardId", &ilDWB, nil, nil, ks, &ezzOq)
+var sAB1u = f("ParentShardId", &ilDWB, nil, nil, ks, &eAB1u)
+var sI0CT = f("AdjacentParentShardId", &ilDWB, nil, nil, ks, &eI0CT)
+var sKZue = f("HashKeyRange", &i99cA, &m99cA, nil, kT, &eKZue)
+var sqs4Z = f("SequenceNumberRange", &itMnQ, &mtMnQ, nil, kT, &eqs4Z)
+var sVRbD = s(&iVRbD, nil, nil, ki, &eVRbD)
+var scQHN = s(&icQHN, &mcQHN, nil, kT, &ecQHN)
+var sezt5 = f("Type", &i11sW, &m11sW, nil, ke, &eezt5)
+var s4Od4 = f("ShardId", &ilDWB, nil, nil, ks, &e4Od4)
+var sO99B = f("Timestamp", &inIVj, nil, nil, kt, &eO99B)
+var s11sW = s(&i11sW, &m11sW, nil, ke, &e11sW)
+var sCBTa = f("AFTER_SHARD_ID", &pUnit, nil, nil, kT, &eCBTa)
+var sk7kM = f("AT_TRIM_HORIZON", &pUnit, nil, nil, kT, &ek7kM)
+var sMHfO = f("FROM_TRIM_HORIZON", &pUnit, nil, nil, kT, &eMHfO)
+var swHJr = f("AT_LATEST", &pUnit, nil, nil, kT, &ewHJr)
+var sYbs5 = f("AT_TIMESTAMP", &pUnit, nil, nil, kT, &eYbs5)
+var sJdjj = f("FROM_TIMESTAMP", &pUnit, nil, nil, kT, &eJdjj)
+var slDWB = s(&ilDWB, nil, nil, ks, &elDWB)
+var sFK1X = s(&iFK1X, &mFK1X, nil, kL, &eFK1X)
+var sJWEW = f("member", &ilDWB, nil, nil, ks, &eJWEW)
+var s4Sjp = s(&i4Sjp, nil, nil, ks, &e4Sjp)
+var su8nS = s(&iu8nS, &mu8nS, nil, ke, &eu8nS)
+var sqUe2 = f("AT_SEQUENCE_NUMBER", &pUnit, nil, nil, kT, &eqUe2)
+var sNNdN = f("AFTER_SEQUENCE_NUMBER", &pUnit, nil, nil, kT, &eNNdN)
+var s9Miw = f("TRIM_HORIZON", &pUnit, nil, nil, kT, &e9Miw)
+var sJpqr = f("LATEST", &pUnit, nil, nil, kT, &eJpqr)
+var s3zcs = f("AT_TIMESTAMP", &pUnit, nil, nil, kT, &e3zcs)
+var sLwTr = s(&iLwTr, &mLwTr, nil, kL, &eLwTr)
+var s2Hx2 = f("member", &iabN7, &mabN7, nil, kT, &e2Hx2)
+var sReCg = s(&iReCg, &mReCg, nil, kT, &eReCg)
+var sVgJn = f("Type", &iu8nS, &mu8nS, nil, ke, &eVgJn)
+var slvMx = f("SequenceNumber", &iumV2, nil, nil, ks, &elvMx)
+var sfZ1C = f("Timestamp", &inIVj, nil, nil, kt, &efZ1C)
+var s24Ey = s(&i24Ey, nil, nil, ks, &e24Ey)
+var sqDWl = s(&iqDWl, &mqDWl, nil, kT, &eqDWl)
+var sNwkO = f("StreamName", &ihuRB, nil, nil, ks, &eNwkO)
+var sSKsm = f("StreamARN", &i24Ey, nil, nil, ks, &eSKsm)
+var sPryE = f("StreamStatus", &isRad, &msRad, nil, ke, &ePryE)
+var sNaHV = f("StreamModeDetails", &idM8K, &mdM8K, nil, kT, &eNaHV)
+var suCIt = f("Shards", &iLwTr, &mLwTr, nil, kL, &euCIt)
+var sH83h = f("HasMoreShards", &i3f4g, nil, nil, kz, &eH83h)
+var sJbhr = f("RetentionPeriodHours", &izX1r, nil, nil, ki, &eJbhr)
+var saEJM = f("StreamCreationTimestamp", &inIVj, nil, nil, kt, &eaEJM)
+var sGq41 = f("EnhancedMonitoring", &inj25, &mnj25, nil, kL, &eGq41)
+var sbc64 = f("EncryptionType", &ig8Uk, &mg8Uk, nil, ke, &ebc64)
+var sg66P = f("KeyId", &iuICx, nil, nil, ks, &eg66P)
+var spa26 = s(&ipa26, &mpa26, nil, kT, &epa26)
+var skrNP = f("StreamName", &ihuRB, nil, nil, ks, &ekrNP)
+var ssMw2 = f("StreamARN", &i24Ey, nil, nil, ks, &esMw2)
+var sxg5m = f("StreamId", &iCgeb, nil, nil, ks, &exg5m)
+var syavc = f("StreamStatus", &isRad, &msRad, nil, ke, &eyavc)
+var sx7lw = f("StreamModeDetails", &idM8K, &mdM8K, nil, kT, &ex7lw)
+var sPdPA = f("RetentionPeriodHours", &izX1r, nil, nil, ki, &ePdPA)
+var sbnn2 = f("StreamCreationTimestamp", &inIVj, nil, nil, kt, &ebnn2)
+var sO3tA = f("EnhancedMonitoring", &inj25, &mnj25, nil, kL, &eO3tA)
+var sNgZO = f("EncryptionType", &ig8Uk, &mg8Uk, nil, ke, &eNgZO)
+var sMCJ0 = f("KeyId", &iuICx, nil, nil, ks, &eMCJ0)
+var sMFIn = f("OpenShardCount", &iVRbD, nil, nil, ki, &eMFIn)
+var s7v7o = f("ConsumerCount", &iXx3T, nil, nil, ki, &e7v7o)
+var sUA8o = f("WarmThroughput", &ibAil, &mbAil, nil, kT, &eUA8o)
+var sMlmd = f("MaxRecordSizeInKiB", &iIpDS, nil, nil, ki, &eMlmd)
+var sApVJ = f("ChannelCount", &iLdrq, nil, nil, ki, &eApVJ)
+var sCtQO = f("RecordDistributionStrategy", &irLhN, &mrLhN, nil, ke, &eCtQO)
+var sHmNN = f("QueueCount", &iYyMb, nil, nil, ki, &eHmNN)
+var sDus1 = s(&iDus1, &mDus1, nil, kT, &eDus1)
+var sFMXa = f("StreamARN", &i24Ey, nil, nil, ks, &eFMXa)
+var sETRG = f("StreamCreationTimestamp", &inIVj, nil, nil, kt, &eETRG)
+var sbI41 = s(&ibI41, &mbI41, nil, kL, &ebI41)
+var sUfFm = f("member", &iDus1, &mDus1, nil, kT, &eUfFm)
+var sCgeb = s(&iCgeb, nil, nil, ks, &eCgeb)
+var si5FV = s(&ii5FV, &mi5FV, nil, ke, &ei5FV)
+var s6PlK = f("PROVISIONED", &pUnit, nil, nil, kT, &e6PlK)
+var s5gIb = f("ON_DEMAND", &pUnit, nil, nil, kT, &e5gIb)
+var sdM8K = s(&idM8K, &mdM8K, nil, kT, &edM8K)
+var s6w96 = f("StreamMode", &ii5FV, &mi5FV, nil, ke, &e6w96)
+var shuRB = s(&ihuRB, nil, nil, ks, &ehuRB)
+var sMAVJ = s(&iMAVJ, &mMAVJ, nil, kL, &eMAVJ)
+var sUUWv = f("member", &ihuRB, nil, nil, ks, &eUUWv)
+var ssRad = s(&isRad, &msRad, nil, ke, &esRad)
+var sETs7 = f("CREATING", &pUnit, nil, nil, kT, &eETs7)
+var sjHFp = f("DELETING", &pUnit, nil, nil, kT, &ejHFp)
+var sneMc = f("ACTIVE", &pUnit, nil, nil, kT, &eneMc)
+var shYGy = f("UPDATING", &pUnit, nil, nil, kT, &ehYGy)
+var svr84 = s(&ivr84, &mvr84, nil, kT, &evr84)
+var s6dtc = f("StreamName", &ihuRB, nil, nil, ks, &e6dtc)
+var sP239 = f("StreamARN", &i24Ey, nil, nil, ks, &eP239)
+var sHCM9 = f("StreamStatus", &isRad, &msRad, nil, ke, &eHCM9)
+var sMGmN = f("StreamModeDetails", &idM8K, &mdM8K, nil, kT, &eMGmN)
+var smkny = f("StreamCreationTimestamp", &inIVj, nil, nil, kt, &emkny)
+var sD7g9 = s(&iD7g9, &mD7g9, nil, kL, &eD7g9)
+var sRn90 = f("member", &ivr84, &mvr84, nil, kT, &eRn90)
+var s2dl8 = s(&i2dl8, &m2dl8, nil, kT, &e2dl8)
+var siY5r = f("Records", &ixGZd, &mxGZd, nil, kL, &eiY5r)
+var sTRdV = f("ContinuationSequenceNumber", &iumV2, nil, nil, ks, &eTRdV)
+var s0FqC = f("MillisBehindLatest", &iXUsn, nil, nil, kl, &e0FqC)
+var sZzwN = f("ChildShards", &i6oGe, &m6oGe, nil, kL, &eZzwN)
+var sPMtN = s(&iPMtN, &mPMtN, &t4, kU, &ePMtN)
+var shVLP = f("SubscribeToShardEvent", &i2dl8, &m2dl8, nil, kT, &ehVLP)
+var ssT5z = f("ResourceNotFoundException", &ivunP, &mvunP, &t2, kT, &esT5z)
+var slLfx = f("ResourceInUseException", &iLBAp, &mLBAp, &t2, kT, &elLfx)
+var sdoJo = f("KMSDisabledException", &isyIN, &msyIN, &t2, kT, &edoJo)
+var sBZpn = f("KMSInvalidStateException", &iYKTU, &mYKTU, &t2, kT, &eBZpn)
+var sb46U = f("KMSAccessDeniedException", &iOdpU, &mOdpU, &t2, kT, &eb46U)
+var sYsh8 = f("KMSNotFoundException", &iV9Km, &mV9Km, &t2, kT, &eYsh8)
+var sjYni = f("KMSOptInRequired", &iGa1M, &mGa1M, &t2, kT, &ejYni)
+var sxXCC = f("KMSThrottlingException", &iFkkh, &mFkkh, &t2, kT, &exXCC)
+var sqBvN = f("InternalFailureException", &iOYX5, &mOYX5, &t3, kT, &eqBvN)
+var s7Iut = s(&i7Iut, nil, nil, ks, &e7Iut)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sgzm5 = s(&igzm5, &mgzm5, nil, ke, &egzm5)
+var sGfRr = f("BUILT_IN", &pUnit, nil, nil, kT, &eGfRr)
+var sOMt2 = f("NONE", &pUnit, nil, nil, kT, &eOMt2)
+var sOkKV = s(&iOkKV, &mOkKV, &t2, kT, &eOkKV)
+var sJb8b = f("message", &iuPT3, nil, nil, ks, &eJb8b)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sf4t6 = s(&if4t6, &mf4t6, nil, kT, &ef4t6)
+var sX7W0 = f("ReceiptHandle", &iGwoZ, nil, nil, ks, &eX7W0)
+var sryuA = f("ErrorCode", &iw8IN, nil, nil, ks, &eryuA)
+var sCIf8 = f("ErrorMessage", &iuPT3, nil, nil, ks, &eCIf8)
+var sAY1n = s(&iAY1n, &mAY1n, nil, kL, &eAY1n)
+var sf1Ul = f("member", &if4t6, &mf4t6, nil, kT, &ef1Ul)
+var siY5f = s(&iiY5f, &miY5f, nil, kT, &eiY5f)
+var snw2y = f("ReceiptHandle", &iGwoZ, nil, nil, ks, &enw2y)
+var sRk7R = f("VisibilityTimeoutSeconds", &iJtiC, nil, nil, ki, &eRk7R)
+var snoGX = s(&inoGX, &mnoGX, nil, kL, &enoGX)
+var sLvEk = f("member", &iiY5f, &miY5f, nil, kT, &eLvEk)
+var sX2g6 = s(&iX2g6, &mX2g6, nil, kT, &eX2g6)
+var smvi6 = f("ReceiptHandle", &iGwoZ, nil, nil, ks, &emvi6)
+var sNKXk = s(&iNKXk, &mNKXk, nil, kL, &eNKXk)
+var s4dUm = f("member", &iX2g6, &mX2g6, nil, kT, &e4dUm)
+var snT4d = s(&inT4d, &mnT4d, nil, kT, &enT4d)
+var scfq5 = f("ReceiptHandle", &iGwoZ, nil, nil, ks, &ecfq5)
+var smY2c = f("ErrorCode", &iw8IN, nil, nil, ks, &emY2c)
+var sRujB = f("ErrorMessage", &iuPT3, nil, nil, ks, &eRujB)
+var sKsPj = s(&iKsPj, &mKsPj, nil, kL, &eKsPj)
+var sV6mV = f("member", &inT4d, &mnT4d, nil, kT, &eV6mV)
+var s1KQ3 = s(&i1KQ3, &m1KQ3, nil, kT, &e1KQ3)
+var sFtwa = f("ReceiptHandle", &iGwoZ, nil, nil, ks, &eFtwa)
+var svUpk = f("VisibilityTimeoutSeconds", &iJtiC, nil, nil, ki, &evUpk)
+var s5FEx = s(&i5FEx, &m5FEx, nil, kL, &e5FEx)
+var stjES = f("member", &i1KQ3, &m1KQ3, nil, kT, &etjES)
+var s9i37 = s(&i9i37, &m9i37, nil, kT, &e9i37)
+var sSvya = f("ReceiptHandle", &iGwoZ, nil, nil, ks, &eSvya)
+var sFsg2 = s(&iFsg2, &mFsg2, nil, kL, &eFsg2)
+var sOxGk = f("member", &i9i37, &m9i37, nil, kT, &eOxGk)
+var sOfYK = s(&iOfYK, &mOfYK, &t2, kT, &eOfYK)
+var sCVAt = f("message", &iuPT3, nil, nil, ks, &eCVAt)
+var sJtiC = s(&iJtiC, nil, nil, ki, &eJtiC)
+var sbAil = s(&ibAil, &mbAil, nil, kT, &ebAil)
+var syyr0 = f("TargetMiBps", &i1Q0U, nil, nil, ki, &eyyr0)
+var setY7 = f("CurrentMiBps", &i1Q0U, nil, nil, ki, &eetY7)
+var sCdm8 = s(&iCdm8, &mCdm8, nil, kT, &eCdm8)
+var sURJn = f("QueueARN", &i7Y6I, nil, &t5, ks, &eURJn)
+var st5Sp = f("Entries", &iSSAY, &mSSAY, nil, kL, &et5Sp)
+var sPL8B = s(&iPL8B, &mPL8B, nil, kT, &ePL8B)
+var sPsCp = f("Successful", &iFhrf, &mFhrf, nil, kL, &ePsCp)
+var sULvo = f("Failed", &iZMo9, &mZMo9, nil, kL, &eULvo)
+var stivd = s(&itivd, &mtivd, nil, kT, &etivd)
+var sQ8YZ = f("QueueARN", &i7Y6I, nil, &t5, ks, &eQ8YZ)
+var smFNl = f("Entries", &ir5WB, &mr5WB, nil, kL, &emFNl)
+var sWpKJ = s(&iWpKJ, &mWpKJ, nil, kT, &eWpKJ)
+var s8cIh = f("Successful", &iMHc9, &mMHc9, nil, kL, &e8cIh)
+var sXgse = f("Failed", &ij42t, &mj42t, nil, kL, &eXgse)
+var spMpO = s(&ipMpO, &mpMpO, nil, kT, &epMpO)
+var sRkFV = f("StreamName", &ihuRB, nil, nil, ks, &eRkFV)
+var sfO7S = f("Tags", &i3suJ, &m3suJ, nil, kM, &efO7S)
+var sTdgV = f("StreamARN", &i24Ey, nil, &t6, ks, &eTdgV)
+var sAyQQ = f("StreamId", &iCgeb, nil, &t7, ks, &eAyQQ)
+var svgdX = s(&ivgdX, &mvgdX, nil, kT, &evgdX)
+var s5Ars = f("ChannelName", &iOosH, nil, nil, ks, &e5Ars)
+var sbse2 = f("ServiceExecutionRoleARN", &ibpdh, nil, nil, ks, &ebse2)
+var srNpI = f("StreamConfigurationList", &iallh, &mallh, nil, kL, &erNpI)
+var sWVLO = f("S3DestinationConfiguration", &ixPup, &mxPup, nil, kT, &eWVLO)
+var shoOY = f("S3TablesDestinationConfiguration", &iWK08, &mWK08, nil, kT, &ehoOY)
+var s60YY = f("EncryptionConfiguration", &idBjJ, &mdBjJ, nil, kT, &e60YY)
+var sco5y = f("Tags", &i3suJ, &m3suJ, nil, kM, &eco5y)
+var sCpXU = f("LoggingConfiguration", &i6Y2u, &m6Y2u, nil, kT, &eCpXU)
+var sWuDn = s(&iWuDn, &mWuDn, nil, kT, &eWuDn)
+var s1ya6 = f("ChannelDescription", &itr5e, &mtr5e, nil, kT, &e1ya6)
+var sTm4r = s(&iTm4r, &mTm4r, nil, kT, &eTm4r)
+var sAEjK = f("QueueName", &inNIa, nil, nil, ks, &eAEjK)
+var snyVG = f("StreamConfigurationList", &iSOXT, &mSOXT, nil, kL, &enyVG)
+var skuo4 = f("QueueAttributes", &iSXZe, &mSXZe, nil, kT, &ekuo4)
+var sRAUC = f("Tags", &i3suJ, &m3suJ, nil, kM, &eRAUC)
+var s1lF7 = s(&i1lF7, &m1lF7, nil, kT, &e1lF7)
+var sld7M = f("QueueDescription", &ipBIz, &mpBIz, nil, kT, &eld7M)
+var sHi2h = s(&iHi2h, &mHi2h, nil, kT, &eHi2h)
+var sIPMk = f("StreamName", &ihuRB, nil, nil, ks, &eIPMk)
+var sWbko = f("ShardCount", &iSuWc, nil, nil, ki, &eWbko)
+var siONV = f("StreamModeDetails", &idM8K, &mdM8K, nil, kT, &eiONV)
+var sNeJ5 = f("Tags", &i3suJ, &m3suJ, nil, kM, &eNeJ5)
+var svSYB = f("WarmThroughputMiBps", &i1Q0U, nil, nil, ki, &evSYB)
+var sXb4h = f("MaxRecordSizeInKiB", &iIpDS, nil, nil, ki, &eXb4h)
+var sBVPI = f("RecordDistributionStrategy", &irLhN, &mrLhN, nil, ke, &eBVPI)
+var sS3pH = s(&iS3pH, &mS3pH, nil, kT, &eS3pH)
+var srtGu = f("StreamName", &ihuRB, nil, nil, ks, &ertGu)
+var sgnoV = f("RetentionPeriodHours", &izX1r, nil, nil, ki, &egnoV)
+var srnhr = f("StreamARN", &i24Ey, nil, &t6, ks, &ernhr)
+var s3fHn = f("StreamId", &iCgeb, nil, &t7, ks, &e3fHn)
+var sB8uM = s(&iB8uM, &mB8uM, nil, kT, &eB8uM)
+var sa9ah = f("ChannelARN", &iHUSo, nil, &t8, ks, &ea9ah)
+var sL3gA = s(&iL3gA, &mL3gA, nil, kT, &eL3gA)
+var s70an = f("QueueARN", &i7Y6I, nil, &t5, ks, &e70an)
+var shSOs = s(&ihSOs, &mhSOs, nil, kT, &ehSOs)
+var sWazD = f("ResourceARN", &iOvvl, nil, &t9, ks, &eWazD)
+var sEazr = f("StreamId", &iCgeb, nil, &t7, ks, &eEazr)
+var slxFy = s(&ilxFy, &mlxFy, nil, kT, &elxFy)
+var sTOX6 = f("StreamName", &ihuRB, nil, nil, ks, &eTOX6)
+var sguEA = f("EnforceConsumerDeletion", &i3f4g, nil, nil, kz, &eguEA)
+var s4NJU = f("StreamARN", &i24Ey, nil, &t6, ks, &e4NJU)
+var swHsV = f("StreamId", &iCgeb, nil, &t7, ks, &ewHsV)
+var slacs = s(&ilacs, &mlacs, nil, kT, &elacs)
+var sKIXT = f("StreamARN", &i24Ey, nil, &t6, ks, &eKIXT)
+var syLEd = f("ConsumerName", &it3HW, nil, nil, ks, &eyLEd)
+var sNRLh = f("ConsumerARN", &iUlBz, nil, &t10, ks, &eNRLh)
+var sYHq5 = f("StreamId", &iCgeb, nil, &t7, ks, &eYHq5)
+var s7eQH = s(&i7eQH, nil, nil, kT, &e7eQH)
+var s9ZXS = s(&i9ZXS, &m9ZXS, nil, kT, &e9ZXS)
+var saAW6 = f("MinimumThroughputBillingCommitment", &i4yYZ, &m4yYZ, nil, kT, &eaAW6)
+var svSqi = s(&ivSqi, &mvSqi, nil, kT, &evSqi)
+var sdqIX = f("ChannelARN", &iHUSo, nil, &t8, ks, &edqIX)
+var st8Go = s(&it8Go, &mt8Go, nil, kT, &et8Go)
+var sC27u = f("ChannelDescription", &itr5e, &mtr5e, nil, kT, &eC27u)
+var sEzAQ = s(&iEzAQ, nil, nil, kT, &eEzAQ)
+var skmqI = s(&ikmqI, &mkmqI, nil, kT, &ekmqI)
+var smYX0 = f("ShardLimit", &iVRbD, nil, nil, ki, &emYX0)
+var sEq2i = f("OpenShardCount", &iVRbD, nil, nil, ki, &eEq2i)
+var saaKH = f("OnDemandStreamCount", &iTzJk, nil, nil, ki, &eaaKH)
+var sE33t = f("OnDemandStreamCountLimit", &i2zXL, nil, nil, ki, &eE33t)
+var scyEJ = f("ChannelCount", &iLdrq, nil, nil, ki, &ecyEJ)
+var swDnX = f("ChannelCountLimit", &iLdrq, nil, nil, ki, &ewDnX)
+var svAQg = s(&ivAQg, &mvAQg, nil, kT, &evAQg)
+var suDIq = f("QueueARN", &i7Y6I, nil, &t5, ks, &euDIq)
+var semOZ = s(&iemOZ, &memOZ, nil, kT, &eemOZ)
+var sH78U = f("QueueDescription", &ipBIz, &mpBIz, nil, kT, &eH78U)
+var sX0H5 = s(&iX0H5, &mX0H5, nil, kT, &eX0H5)
+var s2z7A = f("StreamARN", &i24Ey, nil, &t6, ks, &e2z7A)
+var saRlM = f("ConsumerName", &it3HW, nil, nil, ks, &eaRlM)
+var sMFRt = f("ConsumerARN", &iUlBz, nil, &t10, ks, &eMFRt)
+var ssuHN = f("StreamId", &iCgeb, nil, &t7, ks, &esuHN)
+var svTx2 = s(&ivTx2, &mvTx2, nil, kT, &evTx2)
+var sQRco = f("ConsumerDescription", &ixrsv, &mxrsv, nil, kT, &eQRco)
+var sazKZ = s(&iazKZ, &mazKZ, nil, kT, &eazKZ)
+var sJu1j = f("StreamName", &ihuRB, nil, nil, ks, &eJu1j)
+var sWC91 = f("Limit", &ieTp0, nil, nil, ki, &eWC91)
+var sErW1 = f("ExclusiveStartShardId", &ilDWB, nil, nil, ks, &eErW1)
+var sGd9C = f("StreamARN", &i24Ey, nil, &t6, ks, &eGd9C)
+var sWZ4S = f("StreamId", &iCgeb, nil, &t7, ks, &eWZ4S)
+var sH7JV = s(&iH7JV, &mH7JV, nil, kT, &eH7JV)
+var sX3Q2 = f("StreamDescription", &iqDWl, &mqDWl, nil, kT, &eX3Q2)
+var sxY5F = s(&ixY5F, &mxY5F, nil, kT, &exY5F)
+var s0yCQ = f("StreamName", &ihuRB, nil, nil, ks, &e0yCQ)
+var si0zD = f("StreamARN", &i24Ey, nil, &t6, ks, &ei0zD)
+var sS25u = f("StreamId", &iCgeb, nil, &t7, ks, &eS25u)
+var sHDKt = s(&iHDKt, &mHDKt, nil, kT, &eHDKt)
+var sOpvG = f("StreamDescriptionSummary", &ipa26, &mpa26, nil, kT, &eOpvG)
+var sDaSD = s(&iDaSD, &mDaSD, nil, kT, &eDaSD)
+var sDH1j = f("StreamName", &ihuRB, nil, nil, ks, &eDH1j)
+var sYkj5 = f("ShardLevelMetrics", &iSJ76, &mSJ76, nil, kL, &eYkj5)
+var sOoh8 = f("StreamARN", &i24Ey, nil, &t6, ks, &eOoh8)
+var sqFhJ = f("StreamId", &iCgeb, nil, &t7, ks, &eqFhJ)
+var sGlcV = s(&iGlcV, &mGlcV, nil, kT, &eGlcV)
+var sc4hI = f("StreamName", &ihuRB, nil, nil, ks, &ec4hI)
+var sPAcK = f("CurrentShardLevelMetrics", &iSJ76, &mSJ76, nil, kL, &ePAcK)
+var snNMN = f("DesiredShardLevelMetrics", &iSJ76, &mSJ76, nil, kL, &enNMN)
+var sgVH5 = f("StreamARN", &i24Ey, nil, nil, ks, &egVH5)
+var s0bFZ = s(&i0bFZ, &m0bFZ, nil, kT, &e0bFZ)
+var sbZQe = f("StreamName", &ihuRB, nil, nil, ks, &ebZQe)
+var sUaOK = f("ShardLevelMetrics", &iSJ76, &mSJ76, nil, kL, &eUaOK)
+var sxsfC = f("StreamARN", &i24Ey, nil, &t6, ks, &exsfC)
+var sZjAB = f("StreamId", &iCgeb, nil, &t7, ks, &eZjAB)
+var sb49I = s(&ib49I, &mb49I, nil, kT, &eb49I)
+var sDxSy = f("ShardIterator", &i4Sjp, nil, nil, ks, &eDxSy)
+var syZSm = f("Limit", &iQuC7, nil, nil, ki, &eyZSm)
+var sKscb = f("StreamARN", &i24Ey, nil, &t6, ks, &eKscb)
+var s5qwR = f("StreamId", &iCgeb, nil, &t7, ks, &e5qwR)
+var sIfzv = f("DryRun", &i3f4g, nil, nil, kz, &eIfzv)
+var stajL = s(&itajL, &mtajL, nil, kT, &etajL)
+var sCQkW = f("Records", &ixGZd, &mxGZd, nil, kL, &eCQkW)
+var sCUQx = f("NextShardIterator", &i4Sjp, nil, nil, ks, &eCUQx)
+var sEt0l = f("MillisBehindLatest", &iXUsn, nil, nil, kl, &eEt0l)
+var sNLAE = f("ChildShards", &i6oGe, &m6oGe, nil, kL, &eNLAE)
+var s186K = s(&i186K, &m186K, nil, kT, &e186K)
+var sNplO = f("ResourceARN", &iOvvl, nil, &t9, ks, &eNplO)
+var sLGTA = f("StreamId", &iCgeb, nil, &t7, ks, &eLGTA)
+var s119K = s(&i119K, &m119K, nil, kT, &e119K)
+var sgGbR = f("Policy", &iSqGL, nil, nil, ks, &egGbR)
+var s4Ain = s(&i4Ain, &m4Ain, nil, kT, &e4Ain)
+var sgkiX = f("StreamName", &ihuRB, nil, nil, ks, &egkiX)
+var s16dl = f("ShardId", &ilDWB, nil, nil, ks, &e16dl)
+var s9AfD = f("ShardIteratorType", &iu8nS, &mu8nS, nil, ke, &e9AfD)
+var she40 = f("StartingSequenceNumber", &iumV2, nil, nil, ks, &ehe40)
+var ss0tM = f("Timestamp", &inIVj, nil, nil, kt, &es0tM)
+var sRayr = f("StreamARN", &i24Ey, nil, &t6, ks, &eRayr)
+var s1Su6 = f("StreamId", &iCgeb, nil, &t7, ks, &e1Su6)
+var s04Kr = f("DryRun", &i3f4g, nil, nil, kz, &e04Kr)
+var sfQG1 = s(&ifQG1, &mfQG1, nil, kT, &efQG1)
+var s2FwR = f("ShardIterator", &i4Sjp, nil, nil, ks, &e2FwR)
+var sRHgf = s(&iRHgf, &mRHgf, nil, kT, &eRHgf)
+var sJ3mo = f("StreamName", &ihuRB, nil, nil, ks, &eJ3mo)
+var sYjUp = f("RetentionPeriodHours", &izX1r, nil, nil, ki, &eYjUp)
+var sZmgR = f("StreamARN", &i24Ey, nil, &t6, ks, &eZmgR)
+var stytG = f("StreamId", &iCgeb, nil, &t7, ks, &etytG)
+var sblhJ = s(&iblhJ, &mblhJ, nil, kT, &eblhJ)
+var s949r = f("StreamFilter", &ibI41, &mbI41, nil, kL, &e949r)
+var si9fr = f("MaxResults", &iSpcP, nil, nil, ki, &ei9fr)
+var spL7C = f("NextToken", &iEW8R, nil, nil, ks, &epL7C)
+var sQdyj = s(&iQdyj, &mQdyj, nil, kT, &eQdyj)
+var sT7Ls = f("ChannelSummaries", &i49wG, &m49wG, nil, kL, &eT7Ls)
+var sP1AP = f("NextToken", &iEW8R, nil, nil, ks, &eP1AP)
+var sfERH = s(&ifERH, &mfERH, nil, kT, &efERH)
+var s9894 = f("MaxResults", &ieNqg, nil, nil, ki, &e9894)
+var siMtK = f("NextToken", &iEW8R, nil, nil, ks, &eiMtK)
+var sPQS7 = f("StreamFilter", &iSKQY, &mSKQY, nil, kL, &ePQS7)
+var sj5m3 = s(&ij5m3, &mj5m3, nil, kT, &ej5m3)
+var sW6B7 = f("QueueSummaries", &iJusw, &mJusw, nil, kL, &eW6B7)
+var ssdYc = f("NextToken", &iEW8R, nil, nil, ks, &esdYc)
+var sunqo = s(&iunqo, &munqo, nil, kT, &eunqo)
+var sYuIm = f("StreamName", &ihuRB, nil, nil, ks, &eYuIm)
+var s4chC = f("NextToken", &iEW8R, nil, nil, ks, &e4chC)
+var sfLs5 = f("ExclusiveStartShardId", &ilDWB, nil, nil, ks, &efLs5)
+var s0yYU = f("MaxResults", &ikCRs, nil, nil, ki, &e0yYU)
+var sbge9 = f("StreamCreationTimestamp", &inIVj, nil, nil, kt, &ebge9)
+var sIaiW = f("ShardFilter", &icQHN, &mcQHN, nil, kT, &eIaiW)
+var sxHBE = f("StreamARN", &i24Ey, nil, &t6, ks, &exHBE)
+var swUhW = f("StreamId", &iCgeb, nil, &t7, ks, &ewUhW)
+var sgAWV = s(&igAWV, &mgAWV, nil, kT, &egAWV)
+var s9FXf = f("Shards", &iLwTr, &mLwTr, nil, kL, &e9FXf)
+var sHr7x = f("NextToken", &iEW8R, nil, nil, ks, &eHr7x)
+var sNnZ9 = s(&iNnZ9, &mNnZ9, nil, kT, &eNnZ9)
+var sYSro = f("StreamARN", &i24Ey, nil, &t6, ks, &eYSro)
+var sWDKq = f("NextToken", &iEW8R, nil, nil, ks, &eWDKq)
+var sR0jk = f("MaxResults", &ixpZj, nil, nil, ki, &eR0jk)
+var scRm6 = f("StreamCreationTimestamp", &inIVj, nil, nil, kt, &ecRm6)
+var sS78l = f("StreamId", &iCgeb, nil, &t7, ks, &eS78l)
+var sMwps = s(&iMwps, &mMwps, nil, kT, &eMwps)
+var s4Gkl = f("Consumers", &ilfZp, &mlfZp, nil, kL, &e4Gkl)
+var sPlu6 = f("NextToken", &iEW8R, nil, nil, ks, &ePlu6)
+var sbjUf = s(&ibjUf, &mbjUf, nil, kT, &ebjUf)
+var s02EO = f("Limit", &ikMIt, nil, nil, ki, &e02EO)
+var sQ1M3 = f("ExclusiveStartStreamName", &ihuRB, nil, nil, ks, &eQ1M3)
+var sqTrc = f("NextToken", &iEW8R, nil, nil, ks, &eqTrc)
+var sBdgZ = s(&iBdgZ, &mBdgZ, nil, kT, &eBdgZ)
+var sW7VG = f("StreamNames", &iMAVJ, &mMAVJ, nil, kL, &eW7VG)
+var sMO85 = f("HasMoreStreams", &i3f4g, nil, nil, kz, &eMO85)
+var s53xd = f("NextToken", &iEW8R, nil, nil, ks, &e53xd)
+var sUMuV = f("StreamSummaries", &iD7g9, &mD7g9, nil, kL, &eUMuV)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var sILc1 = f("ResourceARN", &iOvvl, nil, &t9, ks, &eILc1)
+var s411D = f("StreamId", &iCgeb, nil, &t7, ks, &e411D)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var si1yv = f("Tags", &ivT8A, &mvT8A, nil, kL, &ei1yv)
+var sVvft = s(&iVvft, &mVvft, nil, kT, &eVvft)
+var sWBgx = f("StreamName", &ihuRB, nil, nil, ks, &eWBgx)
+var sJ6ZE = f("ExclusiveStartTagKey", &inU9A, nil, nil, ks, &eJ6ZE)
+var slNfD = f("Limit", &iwxm7, nil, nil, ki, &elNfD)
+var stYhy = f("StreamARN", &i24Ey, nil, &t6, ks, &etYhy)
+var s3iTW = f("StreamId", &iCgeb, nil, &t7, ks, &e3iTW)
+var slqPV = s(&ilqPV, &mlqPV, nil, kT, &elqPV)
+var sWinp = f("Tags", &ivT8A, &mvT8A, nil, kL, &eWinp)
+var sHk0t = f("HasMoreTags", &i3f4g, nil, nil, kz, &eHk0t)
+var srBrX = s(&irBrX, &mrBrX, nil, kT, &erBrX)
+var sjKaV = f("StreamName", &ihuRB, nil, nil, ks, &ejKaV)
+var sDESC = f("ShardToMerge", &ilDWB, nil, nil, ks, &eDESC)
+var skYGq = f("AdjacentShardToMerge", &ilDWB, nil, nil, ks, &ekYGq)
+var sIWrV = f("StreamARN", &i24Ey, nil, &t6, ks, &eIWrV)
+var sQP2u = f("StreamId", &iCgeb, nil, &t7, ks, &eQP2u)
+var sH8Hl = s(&iH8Hl, &mH8Hl, nil, kT, &eH8Hl)
+var swYKg = f("StreamName", &ihuRB, nil, nil, ks, &ewYKg)
+var sMAdp = f("Data", &io5sx, nil, nil, kb, &eMAdp)
+var sLTxa = f("PartitionKey", &iP76K, nil, nil, ks, &eLTxa)
+var sfXYO = f("ExplicitHashKey", &i4t9Q, nil, nil, ks, &efXYO)
+var spPQp = f("SequenceNumberForOrdering", &iumV2, nil, nil, ks, &epPQp)
+var sgaYJ = f("StreamARN", &i24Ey, nil, &t6, ks, &egaYJ)
+var sLaqk = f("StreamId", &iCgeb, nil, &t7, ks, &eLaqk)
+var sUcmL = f("DryRun", &i3f4g, nil, nil, kz, &eUcmL)
+var skWpL = s(&ikWpL, &mkWpL, nil, kT, &ekWpL)
+var sQsKI = f("ShardId", &ilDWB, nil, nil, ks, &eQsKI)
+var shCeP = f("SequenceNumber", &iumV2, nil, nil, ks, &ehCeP)
+var sJK05 = f("EncryptionType", &ig8Uk, &mg8Uk, nil, ke, &eJK05)
+var sSIkF = s(&iSIkF, &mSIkF, nil, kT, &eSIkF)
+var syG6z = f("Records", &ihJAa, &mhJAa, nil, kL, &eyG6z)
+var sib9b = f("StreamName", &ihuRB, nil, nil, ks, &eib9b)
+var sdDnY = f("StreamARN", &i24Ey, nil, &t6, ks, &edDnY)
+var sGODR = f("StreamId", &iCgeb, nil, &t7, ks, &eGODR)
+var sMZZg = f("DryRun", &i3f4g, nil, nil, kz, &eMZZg)
+var ssWUh = s(&isWUh, &msWUh, nil, kT, &esWUh)
+var sR6Xv = f("FailedRecordCount", &iSuWc, nil, nil, ki, &eR6Xv)
+var s51Cx = f("Records", &iSx0M, &mSx0M, nil, kL, &e51Cx)
+var sjXay = f("EncryptionType", &ig8Uk, &mg8Uk, nil, ke, &ejXay)
+var scZFH = s(&icZFH, &mcZFH, nil, kT, &ecZFH)
+var sSU4m = f("ResourceARN", &iOvvl, nil, &t9, ks, &eSU4m)
+var sGKcE = f("StreamId", &iCgeb, nil, &t7, ks, &eGKcE)
+var sFLs1 = f("Policy", &iSqGL, nil, nil, ks, &eFLs1)
+var seEI2 = s(&ieEI2, &meEI2, nil, kT, &eeEI2)
+var s1lBs = f("QueueARN", &i7Y6I, nil, &t5, ks, &e1lBs)
+var s9h40 = f("Limit", &i5m0r, nil, nil, ki, &e9h40)
+var sD0c8 = f("WaitTimeSeconds", &ixbiT, nil, nil, ki, &eD0c8)
+var s3afP = f("VisibilityTimeoutSeconds", &iJtiC, nil, nil, ki, &e3afP)
+var sNVI5 = s(&iNVI5, &mNVI5, nil, kT, &eNVI5)
+var se1UW = f("QueueRecords", &iO46F, &mO46F, nil, kL, &ee1UW)
+var shamf = s(&ihamf, &mhamf, nil, kT, &ehamf)
+var s1kp6 = f("QueueARN", &i7Y6I, nil, &t5, ks, &e1kp6)
+var sGMog = f("Limit", &i5m0r, nil, nil, ki, &eGMog)
+var ssG57 = f("WaitTimeSeconds", &ixbiT, nil, nil, ki, &esG57)
+var sqFVD = f("VisibilityTimeoutSeconds", &iJtiC, nil, nil, ki, &eqFVD)
+var sZTWy = s(&iZTWy, &mZTWy, nil, kT, &eZTWy)
+var sNqTi = f("QueueRecords", &iO46F, &mO46F, nil, kL, &eNqTi)
+var sIsAe = s(&iIsAe, &mIsAe, nil, kT, &eIsAe)
+var sd4i8 = f("StreamARN", &i24Ey, nil, &t6, ks, &ed4i8)
+var sY85u = f("ConsumerName", &it3HW, nil, nil, ks, &eY85u)
+var shjcL = f("StreamId", &iCgeb, nil, &t7, ks, &ehjcL)
+var sDYZr = f("Tags", &i3suJ, &m3suJ, nil, kM, &eDYZr)
+var svA26 = s(&ivA26, &mvA26, nil, kT, &evA26)
+var s5u9h = f("Consumer", &ipgQY, &mpgQY, nil, kT, &e5u9h)
+var stQdW = s(&itQdW, &mtQdW, nil, kT, &etQdW)
+var sc34r = f("StreamName", &ihuRB, nil, nil, ks, &ec34r)
+var smnZW = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &emnZW)
+var sX4ij = f("StreamARN", &i24Ey, nil, &t6, ks, &eX4ij)
+var szgP9 = f("StreamId", &iCgeb, nil, &t7, ks, &ezgP9)
+var sr7ey = s(&ir7ey, &mr7ey, nil, kT, &er7ey)
+var saGGZ = f("QueueARN", &i7Y6I, nil, &t5, ks, &eaGGZ)
+var sYY6U = f("Entries", &iRPVO, &mRPVO, nil, kL, &eYY6U)
+var spxeS = s(&ipxeS, &mpxeS, nil, kT, &epxeS)
+var sQXYh = f("Successful", &iUBrX, &mUBrX, nil, kL, &eQXYh)
+var sjZGQ = f("Failed", &iT5gs, &mT5gs, nil, kL, &ejZGQ)
+var s4HRo = s(&i4HRo, &m4HRo, nil, kT, &e4HRo)
+var siJaV = f("StreamName", &ihuRB, nil, nil, ks, &eiJaV)
+var sw0ZF = f("ShardToSplit", &ilDWB, nil, nil, ks, &ew0ZF)
+var sqYgj = f("NewStartingHashKey", &i4t9Q, nil, nil, ks, &eqYgj)
+var s5MD1 = f("StreamARN", &i24Ey, nil, &t6, ks, &e5MD1)
+var sBagg = f("StreamId", &iCgeb, nil, &t7, ks, &eBagg)
+var s9jbg = s(&i9jbg, &m9jbg, nil, kT, &e9jbg)
+var sQCtd = f("StreamName", &ihuRB, nil, nil, ks, &eQCtd)
+var s3xwM = f("EncryptionType", &ig8Uk, &mg8Uk, nil, ke, &e3xwM)
+var sYlLk = f("KeyId", &iuICx, nil, nil, ks, &eYlLk)
+var sRMLS = f("StreamARN", &i24Ey, nil, &t6, ks, &eRMLS)
+var sewR2 = f("StreamId", &iCgeb, nil, &t7, ks, &eewR2)
+var s7dgz = s(&i7dgz, &m7dgz, nil, kT, &e7dgz)
+var sGq2c = f("StreamName", &ihuRB, nil, nil, ks, &eGq2c)
+var sCOXJ = f("EncryptionType", &ig8Uk, &mg8Uk, nil, ke, &eCOXJ)
+var sBpqU = f("KeyId", &iuICx, nil, nil, ks, &eBpqU)
+var sY8Nb = f("StreamARN", &i24Ey, nil, &t6, ks, &eY8Nb)
+var sGjfE = f("StreamId", &iCgeb, nil, &t7, ks, &eGjfE)
+var sVnVt = s(&iVnVt, &mVnVt, nil, kT, &eVnVt)
+var sGRBr = f("ConsumerARN", &iUlBz, nil, &t10, ks, &eGRBr)
+var sSZgA = f("StreamId", &iCgeb, nil, &t7, ks, &eSZgA)
+var skh3Y = f("ShardId", &ilDWB, nil, nil, ks, &ekh3Y)
+var sSEHU = f("StartingPosition", &iReCg, &mReCg, nil, kT, &eSEHU)
+var sIQkC = f("DryRun", &i3f4g, nil, nil, kz, &eIQkC)
+var sKL3l = s(&iKL3l, &mKL3l, nil, kT, &eKL3l)
+var stu3O = f("EventStream", &iPMtN, &mPMtN, &t11, kU, &etu3O)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var sKSNS = f("Tags", &i3suJ, &m3suJ, nil, kM, &eKSNS)
+var sxoZ0 = f("ResourceARN", &iOvvl, nil, &t9, ks, &exoZ0)
+var sTP3j = f("StreamId", &iCgeb, nil, &t7, ks, &eTP3j)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var s6zNB = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &e6zNB)
+var sdsPV = f("ResourceARN", &iOvvl, nil, &t9, ks, &edsPV)
+var s4dVQ = f("StreamId", &iCgeb, nil, &t7, ks, &e4dVQ)
+var sN7e7 = s(&iN7e7, &mN7e7, nil, kT, &eN7e7)
+var sGCVP = f("MinimumThroughputBillingCommitment", &iYlIU, &mYlIU, nil, kT, &eGCVP)
+var s4GvY = s(&i4GvY, &m4GvY, nil, kT, &e4GvY)
+var s2bhn = f("MinimumThroughputBillingCommitment", &i4yYZ, &m4yYZ, nil, kT, &e2bhn)
+var sVtKP = s(&iVtKP, &mVtKP, nil, kT, &eVtKP)
+var sCnnS = f("ChannelARN", &iHUSo, nil, &t8, ks, &eCnnS)
+var ssBVC = f("S3DestinationConfiguration", &ivWkO, &mvWkO, nil, kT, &esBVC)
+var sNEid = f("S3TablesDestinationConfiguration", &iN0pd, &mN0pd, nil, kT, &eNEid)
+var szJJk = f("LoggingConfiguration", &iaSau, &maSau, nil, kT, &ezJJk)
+var sdPPF = s(&idPPF, &mdPPF, nil, kT, &edPPF)
+var s19Ah = f("ChannelDescription", &itr5e, &mtr5e, nil, kT, &e19Ah)
+var svAv0 = s(&ivAv0, &mvAv0, nil, kT, &evAv0)
+var sPIWa = f("QueueARN", &i7Y6I, nil, &t5, ks, &ePIWa)
+var s5GVx = f("Entries", &inoGX, &mnoGX, nil, kL, &e5GVx)
+var s3XAd = s(&i3XAd, &m3XAd, nil, kT, &e3XAd)
+var sTP9d = f("Successful", &iNKXk, &mNKXk, nil, kL, &eTP9d)
+var sgfk3 = f("Failed", &iAY1n, &mAY1n, nil, kL, &egfk3)
+var s9jTk = s(&i9jTk, &m9jTk, nil, kT, &e9jTk)
+var slrLe = f("StreamARN", &i24Ey, nil, &t6, ks, &elrLe)
+var sVgPT = f("StreamId", &iCgeb, nil, &t7, ks, &eVgPT)
+var sklRy = f("MaxRecordSizeInKiB", &iIpDS, nil, nil, ki, &eklRy)
+var swUiP = s(&iwUiP, &mwUiP, nil, kT, &ewUiP)
+var sl1Bz = f("QueueARN", &i7Y6I, nil, &t5, ks, &el1Bz)
+var se8w7 = f("QueueAttributes", &iSXZe, &mSXZe, nil, kT, &ee8w7)
+var sVpbU = s(&iVpbU, &mVpbU, nil, kT, &eVpbU)
+var sBXYA = f("QueueDescription", &ipBIz, &mpBIz, nil, kT, &eBXYA)
+var sQLmT = s(&iQLmT, &mQLmT, nil, kT, &eQLmT)
+var sCwpO = f("QueueARN", &i7Y6I, nil, &t5, ks, &eCwpO)
+var sNdhj = f("Entries", &i5FEx, &m5FEx, nil, kL, &eNdhj)
+var srocx = s(&irocx, &mrocx, nil, kT, &erocx)
+var saLd8 = f("Successful", &iFsg2, &mFsg2, nil, kL, &eaLd8)
+var sHCCd = f("Failed", &iKsPj, &mKsPj, nil, kL, &eHCCd)
+var sP7Or = s(&iP7Or, &mP7Or, nil, kT, &eP7Or)
+var sUqgO = f("StreamName", &ihuRB, nil, nil, ks, &eUqgO)
+var sf8F3 = f("TargetShardCount", &iSuWc, nil, nil, ki, &ef8F3)
+var sXgD1 = f("ScalingType", &i4fRZ, &m4fRZ, nil, ke, &eXgD1)
+var sJmRt = f("StreamARN", &i24Ey, nil, &t6, ks, &eJmRt)
+var s6blR = f("StreamId", &iCgeb, nil, &t7, ks, &e6blR)
+var sqy8a = s(&iqy8a, &mqy8a, nil, kT, &eqy8a)
+var sUaRh = f("StreamName", &ihuRB, nil, nil, ks, &eUaRh)
+var sQZeL = f("CurrentShardCount", &iSuWc, nil, nil, ki, &eQZeL)
+var sKXp4 = f("TargetShardCount", &iSuWc, nil, nil, ki, &eKXp4)
+var sJV0g = f("StreamARN", &i24Ey, nil, nil, ks, &eJV0g)
+var seRgv = s(&ieRgv, &meRgv, nil, kT, &eeRgv)
+var sVEP2 = f("StreamARN", &i24Ey, nil, &t6, ks, &eVEP2)
+var sXyr8 = f("StreamId", &iCgeb, nil, &t7, ks, &eXyr8)
+var sS2TB = f("StreamModeDetails", &idM8K, &mdM8K, nil, kT, &eS2TB)
+var sk3UQ = f("WarmThroughputMiBps", &i1Q0U, nil, nil, ki, &ek3UQ)
+var sSGfV = s(&iSGfV, &mSGfV, nil, kT, &eSGfV)
+var sMLOk = f("StreamARN", &i24Ey, nil, &t6, ks, &eMLOk)
+var s1t4Z = f("StreamId", &iCgeb, nil, &t7, ks, &e1t4Z)
+var sIa1Y = f("RecordDistributionStrategy", &irLhN, &mrLhN, nil, ke, &eIa1Y)
+var sRc2N = s(&iRc2N, &mRc2N, nil, kT, &eRc2N)
+var sweNZ = f("StreamARN", &i24Ey, nil, &t6, ks, &eweNZ)
+var s460q = f("StreamName", &ihuRB, nil, nil, ks, &e460q)
+var sX8J3 = f("StreamId", &iCgeb, nil, &t7, ks, &eX8J3)
+var sc8EF = f("WarmThroughputMiBps", &i1Q0U, nil, nil, ki, &ec8EF)
+var sA0f6 = s(&iA0f6, &mA0f6, nil, kT, &eA0f6)
+var spInm = f("StreamARN", &i24Ey, nil, nil, ks, &epInm)
+var sdC6F = f("StreamName", &ihuRB, nil, nil, ks, &edC6F)
+var sgraL = f("WarmThroughput", &ibAil, &mbAil, nil, kT, &egraL)
+
+var AcknowledgeDeadLetterQueueRecords = &sErcz
+
+var AcknowledgeQueueRecords = &s6PUF
+
+var AddTagsToStream = &sPDN7
+
+var CreateChannel = &sl2tk
+
+var CreateQueue = &spKcK
+
+var CreateStream = &sue3k
+
+var DecreaseStreamRetentionPeriod = &sbP1m
+
+var DeleteChannel = &sNjYG
+
+var DeleteQueue = &sYuqA
+
+var DeleteResourcePolicy = &s3kzo
+
+var DeleteStream = &srGPk
+
+var DeregisterStreamConsumer = &sfV5N
+
+var DescribeAccountSettings = &sc0IB
+
+var DescribeChannel = &sYTRz
+
+var DescribeLimits = &sO98X
+
+var DescribeQueue = &sk0TZ
+
+var DescribeStream = &sxELc
+
+var DescribeStreamConsumer = &sba64
+
+var DescribeStreamSummary = &sRs0r
+
+var DisableEnhancedMonitoring = &suTAR
+
+var EnableEnhancedMonitoring = &sRE6D
+
+var GetRecords = &szZcx
+
+var GetResourcePolicy = &sbnaL
+
+var GetShardIterator = &svonl
+
+var IncreaseStreamRetentionPeriod = &sPew8
+
+var ListChannels = &s6PzG
+
+var ListQueues = &sMqti
+
+var ListShards = &sq2aZ
+
+var ListStreamConsumers = &syS12
+
+var ListStreams = &sgfaK
+
+var ListTagsForResource = &sM9Sf
+
+var ListTagsForStream = &sPnUY
+
+var MergeShards = &sEW7h
+
+var PutRecord = &sBwhd
+
+var PutRecords = &scpmu
+
+var PutResourcePolicy = &soTjO
+
+var ReceiveDeadLetterQueueRecords = &s7WfL
+
+var ReceiveQueueRecords = &sblaM
+
+var RegisterStreamConsumer = &sErlu
+
+var RemoveTagsFromStream = &sfRSi
+
+var RestoreDeadLetterQueueRecords = &snCqU
+
+var SplitShard = &seTWW
+
+var StartStreamEncryption = &s5hAU
+
+var StopStreamEncryption = &sB4tq
+
+var SubscribeToShard = &sn8t7
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateAccountSettings = &sUNRB
+
+var UpdateChannel = &sY72D
+
+var UpdateDeadLetterQueueRecordsVisibility = &sxMd6
+
+var UpdateMaxRecordSize = &sFFtF
+
+var UpdateQueue = &sjsqC
+
+var UpdateQueueRecordsVisibility = &sunE3
+
+var UpdateShardCount = &sqOAF
+
+var UpdateStreamMode = &ss3Ip
+
+var UpdateStreamRecordDistributionStrategy = &sivDJ
+
+var UpdateStreamWarmThroughput = &sOirH
+
+var _Kinesis_20131202 = &sUCN0
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var AcknowledgeDeadLetterQueueRecordsErrorEntry = &sfDD1
+var AcknowledgeDeadLetterQueueRecordsErrorEntry_ReceiptHandle = &sxCiE
+var AcknowledgeDeadLetterQueueRecordsErrorEntry_ErrorCode = &s3GZT
+var AcknowledgeDeadLetterQueueRecordsErrorEntry_ErrorMessage = &ssBPO
+
+var _AcknowledgeDeadLetterQueueRecordsErrorEntryList = &sZMo9
+var _AcknowledgeDeadLetterQueueRecordsErrorEntryList_member = &s0gam
+
+var AcknowledgeDeadLetterQueueRecordsRequestEntry = &snQjF
+var AcknowledgeDeadLetterQueueRecordsRequestEntry_ReceiptHandle = &sRAZ7
+
+var _AcknowledgeDeadLetterQueueRecordsRequestEntryList = &sSSAY
+var _AcknowledgeDeadLetterQueueRecordsRequestEntryList_member = &sjpji
+
+var AcknowledgeDeadLetterQueueRecordsResultEntry = &s1mXe
+var AcknowledgeDeadLetterQueueRecordsResultEntry_ReceiptHandle = &sbhVJ
+
+var _AcknowledgeDeadLetterQueueRecordsResultEntryList = &sFhrf
+var _AcknowledgeDeadLetterQueueRecordsResultEntryList_member = &sK4jx
+
+var AcknowledgeQueueRecordsErrorEntry = &soa2s
+var AcknowledgeQueueRecordsErrorEntry_ReceiptHandle = &siVNG
+var AcknowledgeQueueRecordsErrorEntry_ErrorCode = &sN93n
+var AcknowledgeQueueRecordsErrorEntry_ErrorMessage = &sszfa
+
+var _AcknowledgeQueueRecordsErrorEntryList = &sj42t
+var _AcknowledgeQueueRecordsErrorEntryList_member = &sBwT8
+
+var AcknowledgeQueueRecordsRequestEntry = &s4Nl2
+var AcknowledgeQueueRecordsRequestEntry_ReceiptHandle = &sSeLL
+
+var _AcknowledgeQueueRecordsRequestEntryList = &sr5WB
+var _AcknowledgeQueueRecordsRequestEntryList_member = &sRQDm
+
+var AcknowledgeQueueRecordsResultEntry = &sys6G
+var AcknowledgeQueueRecordsResultEntry_ReceiptHandle = &sbWZt
+
+var _AcknowledgeQueueRecordsResultEntryList = &sMHc9
+var _AcknowledgeQueueRecordsResultEntryList_member = &sWbFh
+
+var _ApproximateArrivalTimestamp = &sV9yU
+
+var _BooleanObject = &s3f4g
+
+var _BucketARN = &sYi00
+
+var _ChannelARN = &sHUSo
+
+var _ChannelCountObject = &sLdrq
+
+var ChannelDescription = &str5e
+var ChannelDescription_ChannelName = &sK0VC
+var ChannelDescription_ChannelARN = &sCQcB
+var ChannelDescription_ChannelId = &s3oV0
+var ChannelDescription_ChannelStatus = &sGBOd
+var ChannelDescription_ChannelStatusReason = &sWqsT
+var ChannelDescription_ChannelCreationTimestamp = &sQJ0U
+var ChannelDescription_ServiceExecutionRoleARN = &s4YpK
+var ChannelDescription_StreamConfigurationList = &sPdn3
+var ChannelDescription_S3DestinationConfiguration = &sKQyH
+var ChannelDescription_S3TablesDestinationConfiguration = &sshLO
+var ChannelDescription_EncryptionConfiguration = &sLs6V
+var ChannelDescription_LoggingConfiguration = &sSC1w
+
+var ChannelDestinationType = &sYuqq
+var ChannelDestinationType_S3 = &sQJpW
+var ChannelDestinationType_S3_TABLES = &snh5j
+
+var ChannelEncryptionConfiguration = &sdBjJ
+var ChannelEncryptionConfiguration_EncryptionType = &sckeg
+var ChannelEncryptionConfiguration_KeyId = &sqXA8
+
+var ChannelEncryptionType = &sRs1l
+var ChannelEncryptionType_KMS = &stseC
+
+var _ChannelId = &slxnD
+
+var ChannelLoggingConfiguration = &s6Y2u
+var ChannelLoggingConfiguration_CloudWatchLogs = &sfJuo
+
+var ChannelLoggingUpdateInput = &saSau
+var ChannelLoggingUpdateInput_CloudWatchLogs = &sFnp6
+
+var _ChannelName = &sOosH
+
+var ChannelStatus = &sSsJn
+var ChannelStatus_CREATING = &s4lJ9
+var ChannelStatus_ACTIVE = &sq6aT
+var ChannelStatus_UPDATING = &sp3T3
+var ChannelStatus_DELETING = &s0y6z
+var ChannelStatus_FAILED = &sxQFb
+
+var _ChannelStatusReason = &s23NF
+
+var ChannelStreamConfiguration = &sRULO
+var ChannelStreamConfiguration_StreamARN = &sWjjG
+var ChannelStreamConfiguration_RecordConfiguration = &srmpx
+
+var _ChannelStreamConfigurationList = &sallh
+var _ChannelStreamConfigurationList_member = &sY8Ux
+
+var ChannelStreamDescription = &sRIKu
+var ChannelStreamDescription_StreamARN = &sMBDd
+var ChannelStreamDescription_StreamCreationTimestamp = &sgIFu
+var ChannelStreamDescription_RecordConfiguration = &sf4tj
+
+var _ChannelStreamDescriptionList = &skHjA
+var _ChannelStreamDescriptionList_member = &slsp5
+
+var ChannelStreamIdentifier = &sbZBC
+var ChannelStreamIdentifier_StreamARN = &sD6Gp
+var ChannelStreamIdentifier_StreamCreationTimestamp = &sIl8w
+
+var _ChannelStreamIdentifierList = &sRzzt
+var _ChannelStreamIdentifierList_member = &sA0Ah
+
+var ChannelSummary = &szm9q
+var ChannelSummary_ChannelName = &sql2k
+var ChannelSummary_ChannelARN = &salNy
+var ChannelSummary_ChannelId = &ssIqp
+var ChannelSummary_ChannelStatus = &sDNa1
+var ChannelSummary_ChannelStatusReason = &sYijs
+var ChannelSummary_ChannelCreationTimestamp = &soggz
+var ChannelSummary_ChannelDestinationType = &sE8PB
+var ChannelSummary_Streams = &siyxB
+
+var _ChannelSummaryList = &s49wG
+var _ChannelSummaryList_member = &s9RTz
+
+var ChildShard = &so2UY
+var ChildShard_ShardId = &sUill
+var ChildShard_ParentShards = &sZQPn
+var ChildShard_HashKeyRange = &sEnFG
+
+var _ChildShardList = &s6oGe
+var _ChildShardList_member = &segus
+
+var _CloudWatchLogGroupName = &s2SPV
+
+var CloudWatchLogs = &sJKIZ
+var CloudWatchLogs_Enabled = &sQux7
+var CloudWatchLogs_LogGroupName = &szOUk
+var CloudWatchLogs_LogStreamName = &sVNcu
+
+var _CloudWatchLogStreamName = &ssB9W
+
+var CloudWatchLogsUpdateInput = &sthEw
+var CloudWatchLogsUpdateInput_Enabled = &sSo4K
+var CloudWatchLogsUpdateInput_LogGroupName = &sJagu
+var CloudWatchLogsUpdateInput_LogStreamName = &sqnFi
+
+var Consumer = &spgQY
+var Consumer_ConsumerName = &stFzX
+var Consumer_ConsumerARN = &sY5Ze
+var Consumer_ConsumerStatus = &sg4uY
+var Consumer_ConsumerCreationTimestamp = &s4ziW
+
+var _ConsumerARN = &sUlBz
+
+var _ConsumerCountObject = &sXx3T
+
+var ConsumerDescription = &sxrsv
+var ConsumerDescription_ConsumerName = &syG8B
+var ConsumerDescription_ConsumerARN = &skqbE
+var ConsumerDescription_ConsumerStatus = &s9wed
+var ConsumerDescription_ConsumerCreationTimestamp = &sc88X
+var ConsumerDescription_StreamARN = &sV3hp
+
+var _ConsumerList = &slfZp
+var _ConsumerList_member = &s3mmg
+
+var _ConsumerName = &st3HW
+
+var ConsumerStatus = &spVrt
+var ConsumerStatus_CREATING = &sYD10
+var ConsumerStatus_DELETING = &sG11H
+var ConsumerStatus_ACTIVE = &s47BB
+
+var _Data = &so5sx
+
+var _DataFreshnessInSeconds = &sZSKb
+
+var DeadLetterConfiguration = &sgrdo
+var DeadLetterConfiguration_TargetType = &sHfay
+var DeadLetterConfiguration_MaxReceiveCount = &sxqpD
+
+var DeadLetterQueueS3Configuration = &sGofW
+var DeadLetterQueueS3Configuration_BucketARN = &s49dU
+var DeadLetterQueueS3Configuration_ExpectedBucketOwner = &sUgvW
+var DeadLetterQueueS3Configuration_ErrorOutputPrefix = &syQA9
+
+var _DescribeStreamInputLimit = &seTp0
+
+var DryRunOperationException = &syjoR
+var DryRunOperationException_message = &snj2s
+
+var EncryptionType = &sg8Uk
+var EncryptionType_NONE = &sg3Rp
+var EncryptionType_KMS = &s5zAH
+
+var EnhancedMetrics = &sCAkr
+var EnhancedMetrics_ShardLevelMetrics = &s1dtF
+
+var _EnhancedMonitoringList = &snj25
+var _EnhancedMonitoringList_member = &sQtP9
+
+var _ErrorCode = &sw8IN
+
+var _ErrorMessage = &suPT3
+
+var _ExpectedBucketOwner = &sBtLx
+
+var ExpiredIteratorException = &sFkoI
+var ExpiredIteratorException_message = &sDxxW
+
+var ExpiredNextTokenException = &smSwd
+var ExpiredNextTokenException_message = &sHtgx
+
+var _FirstReceiveTimestamp = &sc6K6
+
+var _GetRecordsInputLimit = &sQuC7
+
+var _GSRSchemaARN = &smWfI
+
+var _HashKey = &s4t9Q
+
+var HashKeyRange = &s99cA
+var HashKeyRange_StartingHashKey = &sZWqj
+var HashKeyRange_EndingHashKey = &soMuA
+
+var InternalFailureException = &sOYX5
+var InternalFailureException_message = &sL8CD
+
+var InvalidArgumentException = &sUyIE
+var InvalidArgumentException_message = &sS78C
+
+var _KeyId = &suICx
+
+var KMSAccessDeniedException = &sOdpU
+var KMSAccessDeniedException_message = &scQRR
+
+var KMSDisabledException = &ssyIN
+var KMSDisabledException_message = &sDIQn
+
+var KMSInvalidStateException = &sYKTU
+var KMSInvalidStateException_message = &sK8Fn
+
+var KMSNotFoundException = &sV9Km
+var KMSNotFoundException_message = &sXbUc
+
+var KMSOptInRequired = &sGa1M
+var KMSOptInRequired_message = &sYX0v
+
+var KMSThrottlingException = &sFkkh
+var KMSThrottlingException_message = &sr6XE
+
+var LimitExceededException = &seC8n
+var LimitExceededException_message = &sjZ9s
+
+var _ListChannelsInputLimit = &sSpcP
+
+var _ListQueuesInputLimit = &seNqg
+
+var _ListShardsInputLimit = &skCRs
+
+var _ListStreamConsumersInputLimit = &sxpZj
+
+var _ListStreamsInputLimit = &skMIt
+
+var _ListTagsForStreamInputLimit = &swxm7
+
+var _MaxReceiveCount = &snGwp
+
+var _MaxRecordSizeInKiB = &sIpDS
+
+var MetricsName = &sSUo8
+var MetricsName_INCOMING_BYTES = &seGgw
+var MetricsName_INCOMING_RECORDS = &sLI0T
+var MetricsName_OUTGOING_BYTES = &suh0F
+var MetricsName_OUTGOING_RECORDS = &snImO
+var MetricsName_WRITE_PROVISIONED_THROUGHPUT_EXCEEDED = &sgpw3
+var MetricsName_READ_PROVISIONED_THROUGHPUT_EXCEEDED = &slgJ8
+var MetricsName_ITERATOR_AGE_MILLISECONDS = &sydnC
+var MetricsName_ALL = &sKtP5
+
+var _MetricsNameList = &sSJ76
+var _MetricsNameList_member = &s6fSF
+
+var _MillisBehindLatest = &sXUsn
+
+var MinimumThroughputBillingCommitmentInput = &sYlIU
+var MinimumThroughputBillingCommitmentInput_Status = &s7Va3
+
+var MinimumThroughputBillingCommitmentInputStatus = &s1Ws0
+var MinimumThroughputBillingCommitmentInputStatus_ENABLED = &s5rwu
+var MinimumThroughputBillingCommitmentInputStatus_DISABLED = &shOIe
+
+var MinimumThroughputBillingCommitmentOutput = &s4yYZ
+var MinimumThroughputBillingCommitmentOutput_Status = &sUV6Y
+var MinimumThroughputBillingCommitmentOutput_StartedAt = &s4VYF
+var MinimumThroughputBillingCommitmentOutput_EndedAt = &s3b0F
+var MinimumThroughputBillingCommitmentOutput_EarliestAllowedEndAt = &sIXe5
+
+var MinimumThroughputBillingCommitmentOutputStatus = &sKJa4
+var MinimumThroughputBillingCommitmentOutputStatus_ENABLED = &slZTU
+var MinimumThroughputBillingCommitmentOutputStatus_DISABLED = &sanO2
+var MinimumThroughputBillingCommitmentOutputStatus_ENABLED_UNTIL_EARLIEST_ALLOWED_END = &s9FlM
+
+var _NaturalIntegerObject = &s1Q0U
+
+var _NextToken = &sEW8R
+
+var _OnDemandStreamCountLimitObject = &s2zXL
+
+var _OnDemandStreamCountObject = &sTzJk
+
+var PartitionField = &seRrh
+var PartitionField_Transform = &swDKM
+var PartitionField_SourceName = &sizdG
+
+var _PartitionFieldList = &s7fo7
+var _PartitionFieldList_member = &sRxBN
+
+var _PartitionKey = &sP76K
+
+var _PartitionSourceName = &s61c1
+
+var PartitionSpec = &socFX
+var PartitionSpec_PartitionFields = &sxys2
+
+var PartitionTransform = &s9ENg
+var PartitionTransform_TIME_HOUR = &szUYI
+
+var _Policy = &sSqGL
+
+var _PositiveIntegerObject = &sSuWc
+
+var ProvisionedThroughputExceededException = &sUXXB
+var ProvisionedThroughputExceededException_message = &sNDEG
+
+var PutRecordsRequestEntry = &syFo1
+var PutRecordsRequestEntry_Data = &sw6ZX
+var PutRecordsRequestEntry_ExplicitHashKey = &sv1QH
+var PutRecordsRequestEntry_PartitionKey = &spAS2
+
+var _PutRecordsRequestEntryList = &shJAa
+var _PutRecordsRequestEntryList_member = &s8QxV
+
+var PutRecordsResultEntry = &s96BB
+var PutRecordsResultEntry_SequenceNumber = &sXAVt
+var PutRecordsResultEntry_ShardId = &sGKZ8
+var PutRecordsResultEntry_ErrorCode = &sj6XH
+var PutRecordsResultEntry_ErrorMessage = &sKSf3
+
+var _PutRecordsResultEntryList = &sSx0M
+var _PutRecordsResultEntryList_member = &sLoWE
+
+var _QueueARN = &s7Y6I
+
+var QueueAttributes = &sSXZe
+var QueueAttributes_VisibilityTimeoutSeconds = &s62W7
+var QueueAttributes_DeadLetterConfiguration = &sKa8y
+
+var _QueueCountObject = &sYyMb
+
+var QueueDescription = &spBIz
+var QueueDescription_QueueName = &sXwLi
+var QueueDescription_QueueARN = &sBFUk
+var QueueDescription_QueueStatus = &sBPJw
+var QueueDescription_QueueCreationTimestamp = &sqHf1
+var QueueDescription_StreamConfigurationList = &s5TEJ
+var QueueDescription_QueueAttributes = &sCsVn
+
+var _QueueName = &snNIa
+
+var QueueRecord = &sQsND
+var QueueRecord_ReceiptHandle = &sI2JM
+var QueueRecord_RecordId = &sOFji
+var QueueRecord_PartitionKey = &sbLlf
+var QueueRecord_Data = &sWxqS
+var QueueRecord_ApproximateArrivalTimestamp = &sSMJA
+var QueueRecord_FirstReceiveTimestamp = &soQzo
+var QueueRecord_ReceiveCount = &ssiuY
+
+var _QueueRecordList = &sO46F
+var _QueueRecordList_member = &scAP1
+
+var QueueStartingPosition = &s294K
+var QueueStartingPosition_Type = &sFG3I
+var QueueStartingPosition_Timestamp = &s9PIt
+
+var QueueStartingPositionType = &sC8cp
+var QueueStartingPositionType_TRIM_HORIZON = &sfkrW
+var QueueStartingPositionType_LATEST = &sWjfy
+var QueueStartingPositionType_AT_TIMESTAMP = &sWZiq
+
+var QueueStatus = &sTJT5
+var QueueStatus_CREATING = &sF2xA
+var QueueStatus_ACTIVE = &sLRUe
+var QueueStatus_UPDATING = &slGnX
+var QueueStatus_DELETING = &sCwEs
+
+var QueueStreamConfiguration = &sFmxb
+var QueueStreamConfiguration_StreamARN = &sxiAs
+var QueueStreamConfiguration_StartingPosition = &strcO
+
+var _QueueStreamConfigurationList = &sSOXT
+var _QueueStreamConfigurationList_member = &srBJJ
+
+var QueueStreamFilter = &smQHh
+var QueueStreamFilter_StreamARN = &spkcI
+var QueueStreamFilter_StreamCreationTimestamp = &sfqGw
+
+var _QueueStreamFilterList = &sSKQY
+var _QueueStreamFilterList_member = &szVi0
+
+var QueueStreamIdentifier = &sYYLF
+var QueueStreamIdentifier_StreamARN = &ssWav
+var QueueStreamIdentifier_StreamCreationTimestamp = &sAzHj
+
+var _QueueStreamIdentifierList = &sUeHL
+var _QueueStreamIdentifierList_member = &s2VlO
+
+var QueueSummary = &sYm8Q
+var QueueSummary_QueueName = &suXD0
+var QueueSummary_QueueARN = &siVhX
+var QueueSummary_QueueStatus = &s1tLl
+var QueueSummary_QueueCreationTimestamp = &sYtvo
+var QueueSummary_Streams = &s2XjZ
+
+var _QueueSummaryList = &sJusw
+var _QueueSummaryList_member = &s8Xv0
+
+var _ReceiptHandle = &sGwoZ
+
+var _ReceiveCount = &sP8Ih
+
+var _ReceiveQueueRecordsInputLimit = &s5m0r
+
+var _ReceiveQueueRecordsWaitTimeSeconds = &sxbiT
+
+var Record = &s9XKP
+var Record_SequenceNumber = &svbTh
+var Record_ApproximateArrivalTimestamp = &sxezI
+var Record_Data = &sh5DD
+var Record_PartitionKey = &sDsJd
+var Record_EncryptionType = &sUhz9
+
+var RecordConfiguration = &s4znk
+var RecordConfiguration_RecordFormatType = &sFplG
+var RecordConfiguration_GSRSchemaARN = &sKFSb
+
+var RecordDistributionStrategy = &srLhN
+var RecordDistributionStrategy_AUTO = &spcfr
+var RecordDistributionStrategy_USER_PARTITION_KEY = &sg0pt
+
+var RecordFormatType = &s4ucK
+var RecordFormatType_GSR_JSON = &sMrKZ
+var RecordFormatType_JSON = &sq9hW
+var RecordFormatType_STRING = &ssesA
+var RecordFormatType_BYTE_ARRAY = &sob7E
+
+var _RecordId = &sxOtz
+
+var _RecordList = &sxGZd
+var _RecordList_member = &sTb3M
+
+var _ResourceARN = &sOvvl
+
+var ResourceInUseException = &sLBAp
+var ResourceInUseException_message = &ssgjQ
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var RestoreDeadLetterQueueRecordsErrorEntry = &stQRx
+var RestoreDeadLetterQueueRecordsErrorEntry_ReceiptHandle = &sbPte
+var RestoreDeadLetterQueueRecordsErrorEntry_ErrorCode = &s0lBZ
+var RestoreDeadLetterQueueRecordsErrorEntry_ErrorMessage = &sDq9G
+
+var _RestoreDeadLetterQueueRecordsErrorEntryList = &sT5gs
+var _RestoreDeadLetterQueueRecordsErrorEntryList_member = &s3zop
+
+var RestoreDeadLetterQueueRecordsRequestEntry = &shtNv
+var RestoreDeadLetterQueueRecordsRequestEntry_ReceiptHandle = &seoNE
+
+var _RestoreDeadLetterQueueRecordsRequestEntryList = &sRPVO
+var _RestoreDeadLetterQueueRecordsRequestEntryList_member = &sahjs
+
+var RestoreDeadLetterQueueRecordsResultEntry = &ss70M
+var RestoreDeadLetterQueueRecordsResultEntry_ReceiptHandle = &sF8ME
+
+var _RestoreDeadLetterQueueRecordsResultEntryList = &sUBrX
+var _RestoreDeadLetterQueueRecordsResultEntryList_member = &smX58
+
+var _RetentionPeriodHours = &szX1r
+
+var _RoleARN = &sbpdh
+
+var S3CompressionType = &s0LoM
+var S3CompressionType_NONE = &sqyTj
+var S3CompressionType_GZIP = &sHD93
+var S3CompressionType_ZSTD = &sgeEf
+
+var S3DestinationConfiguration = &sxPup
+var S3DestinationConfiguration_DataFreshnessInSeconds = &swMOk
+var S3DestinationConfiguration_DeadLetterQueueS3Configuration = &syRMQ
+var S3DestinationConfiguration_StorageConfiguration = &sPH8r
+
+var S3DestinationDescription = &sYRKJ
+var S3DestinationDescription_DataFreshnessInSeconds = &sytlu
+var S3DestinationDescription_DeadLetterQueueS3Configuration = &sMzJh
+var S3DestinationDescription_StorageConfiguration = &seg0P
+
+var S3DestinationUpdateInput = &svWkO
+var S3DestinationUpdateInput_DataFreshnessInSeconds = &s5paD
+
+var _S3ErrorOutputPrefix = &shDUZ
+
+var _S3OutputKeyTemplate = &sI2R7
+
+var S3StorageClass = &sTe93
+var S3StorageClass_STANDARD = &sqFjG
+var S3StorageClass_INTELLIGENT_TIERING = &sqABz
+var S3StorageClass_GLACIER_IR = &sMZMy
+
+var S3StorageConfiguration = &s6s0l
+var S3StorageConfiguration_BucketARN = &sbpYb
+var S3StorageConfiguration_ExpectedBucketOwner = &s0Hai
+var S3StorageConfiguration_OutputKeyTemplate = &stiqt
+var S3StorageConfiguration_StorageClass = &s07kY
+var S3StorageConfiguration_CompressionType = &smDHs
+
+var S3TablesCompressionType = &siEwh
+var S3TablesCompressionType_NONE = &syxam
+var S3TablesCompressionType_ZSTD = &sZeqF
+var S3TablesCompressionType_SNAPPY = &sjT7S
+
+var S3TablesConfiguration = &sgxCs
+var S3TablesConfiguration_TableBucketARN = &s9Um7
+var S3TablesConfiguration_Namespace = &s6RPP
+var S3TablesConfiguration_TableName = &sDde4
+var S3TablesConfiguration_CompressionType = &sDZeM
+var S3TablesConfiguration_PartitionSpec = &sYZo6
+
+var _S3TablesConfigurationList = &sh90Y
+var _S3TablesConfigurationList_member = &stsY7
+
+var S3TablesDestinationConfiguration = &sWK08
+var S3TablesDestinationConfiguration_DataFreshnessInSeconds = &sLW2n
+var S3TablesDestinationConfiguration_DeadLetterQueueS3Configuration = &sFvLF
+var S3TablesDestinationConfiguration_S3TablesConfigurationList = &svJFP
+
+var S3TablesDestinationDescription = &sPyd5
+var S3TablesDestinationDescription_DataFreshnessInSeconds = &sNNTx
+var S3TablesDestinationDescription_DeadLetterQueueS3Configuration = &s5Ila
+var S3TablesDestinationDescription_S3TablesConfigurationList = &swawG
+
+var S3TablesDestinationUpdateInput = &sN0pd
+var S3TablesDestinationUpdateInput_DataFreshnessInSeconds = &sn3Kr
+
+var _S3TablesNamespace = &sanaM
+
+var _S3TablesTableName = &s5MpB
+
+var ScalingType = &s4fRZ
+var ScalingType_UNIFORM_SCALING = &sBoVS
+
+var _SequenceNumber = &sumV2
+
+var SequenceNumberRange = &stMnQ
+var SequenceNumberRange_StartingSequenceNumber = &sPmVN
+var SequenceNumberRange_EndingSequenceNumber = &sfzYX
+
+var Shard = &sabN7
+var Shard_ShardId = &szzOq
+var Shard_ParentShardId = &sAB1u
+var Shard_AdjacentParentShardId = &sI0CT
+var Shard_HashKeyRange = &sKZue
+var Shard_SequenceNumberRange = &sqs4Z
+
+var _ShardCountObject = &sVRbD
+
+var ShardFilter = &scQHN
+var ShardFilter_Type = &sezt5
+var ShardFilter_ShardId = &s4Od4
+var ShardFilter_Timestamp = &sO99B
+
+var ShardFilterType = &s11sW
+var ShardFilterType_AFTER_SHARD_ID = &sCBTa
+var ShardFilterType_AT_TRIM_HORIZON = &sk7kM
+var ShardFilterType_FROM_TRIM_HORIZON = &sMHfO
+var ShardFilterType_AT_LATEST = &swHJr
+var ShardFilterType_AT_TIMESTAMP = &sYbs5
+var ShardFilterType_FROM_TIMESTAMP = &sJdjj
+
+var _ShardId = &slDWB
+
+var _ShardIdList = &sFK1X
+var _ShardIdList_member = &sJWEW
+
+var _ShardIterator = &s4Sjp
+
+var ShardIteratorType = &su8nS
+var ShardIteratorType_AT_SEQUENCE_NUMBER = &sqUe2
+var ShardIteratorType_AFTER_SEQUENCE_NUMBER = &sNNdN
+var ShardIteratorType_TRIM_HORIZON = &s9Miw
+var ShardIteratorType_LATEST = &sJpqr
+var ShardIteratorType_AT_TIMESTAMP = &s3zcs
+
+var _ShardList = &sLwTr
+var _ShardList_member = &s2Hx2
+
+var StartingPosition = &sReCg
+var StartingPosition_Type = &sVgJn
+var StartingPosition_SequenceNumber = &slvMx
+var StartingPosition_Timestamp = &sfZ1C
+
+var _StreamARN = &s24Ey
+
+var StreamDescription = &sqDWl
+var StreamDescription_StreamName = &sNwkO
+var StreamDescription_StreamARN = &sSKsm
+var StreamDescription_StreamStatus = &sPryE
+var StreamDescription_StreamModeDetails = &sNaHV
+var StreamDescription_Shards = &suCIt
+var StreamDescription_HasMoreShards = &sH83h
+var StreamDescription_RetentionPeriodHours = &sJbhr
+var StreamDescription_StreamCreationTimestamp = &saEJM
+var StreamDescription_EnhancedMonitoring = &sGq41
+var StreamDescription_EncryptionType = &sbc64
+var StreamDescription_KeyId = &sg66P
+
+var StreamDescriptionSummary = &spa26
+var StreamDescriptionSummary_StreamName = &skrNP
+var StreamDescriptionSummary_StreamARN = &ssMw2
+var StreamDescriptionSummary_StreamId = &sxg5m
+var StreamDescriptionSummary_StreamStatus = &syavc
+var StreamDescriptionSummary_StreamModeDetails = &sx7lw
+var StreamDescriptionSummary_RetentionPeriodHours = &sPdPA
+var StreamDescriptionSummary_StreamCreationTimestamp = &sbnn2
+var StreamDescriptionSummary_EnhancedMonitoring = &sO3tA
+var StreamDescriptionSummary_EncryptionType = &sNgZO
+var StreamDescriptionSummary_KeyId = &sMCJ0
+var StreamDescriptionSummary_OpenShardCount = &sMFIn
+var StreamDescriptionSummary_ConsumerCount = &s7v7o
+var StreamDescriptionSummary_WarmThroughput = &sUA8o
+var StreamDescriptionSummary_MaxRecordSizeInKiB = &sMlmd
+var StreamDescriptionSummary_ChannelCount = &sApVJ
+var StreamDescriptionSummary_RecordDistributionStrategy = &sCtQO
+var StreamDescriptionSummary_QueueCount = &sHmNN
+
+var StreamFilter = &sDus1
+var StreamFilter_StreamARN = &sFMXa
+var StreamFilter_StreamCreationTimestamp = &sETRG
+
+var _StreamFilterList = &sbI41
+var _StreamFilterList_member = &sUfFm
+
+var _StreamId = &sCgeb
+
+var StreamMode = &si5FV
+var StreamMode_PROVISIONED = &s6PlK
+var StreamMode_ON_DEMAND = &s5gIb
+
+var StreamModeDetails = &sdM8K
+var StreamModeDetails_StreamMode = &s6w96
+
+var _StreamName = &shuRB
+
+var _StreamNameList = &sMAVJ
+var _StreamNameList_member = &sUUWv
+
+var StreamStatus = &ssRad
+var StreamStatus_CREATING = &sETs7
+var StreamStatus_DELETING = &sjHFp
+var StreamStatus_ACTIVE = &sneMc
+var StreamStatus_UPDATING = &shYGy
+
+var StreamSummary = &svr84
+var StreamSummary_StreamName = &s6dtc
+var StreamSummary_StreamARN = &sP239
+var StreamSummary_StreamStatus = &sHCM9
+var StreamSummary_StreamModeDetails = &sMGmN
+var StreamSummary_StreamCreationTimestamp = &smkny
+
+var _StreamSummaryList = &sD7g9
+var _StreamSummaryList_member = &sRn90
+
+var SubscribeToShardEvent = &s2dl8
+var SubscribeToShardEvent_Records = &siY5r
+var SubscribeToShardEvent_ContinuationSequenceNumber = &sTRdV
+var SubscribeToShardEvent_MillisBehindLatest = &s0FqC
+var SubscribeToShardEvent_ChildShards = &sZzwN
+
+var SubscribeToShardEventStream = &sPMtN
+var SubscribeToShardEventStream_SubscribeToShardEvent = &shVLP
+var SubscribeToShardEventStream_ResourceNotFoundException = &ssT5z
+var SubscribeToShardEventStream_ResourceInUseException = &slLfx
+var SubscribeToShardEventStream_KMSDisabledException = &sdoJo
+var SubscribeToShardEventStream_KMSInvalidStateException = &sBZpn
+var SubscribeToShardEventStream_KMSAccessDeniedException = &sb46U
+var SubscribeToShardEventStream_KMSNotFoundException = &sYsh8
+var SubscribeToShardEventStream_KMSOptInRequired = &sjYni
+var SubscribeToShardEventStream_KMSThrottlingException = &sxXCC
+var SubscribeToShardEventStream_InternalFailureException = &sqBvN
+
+var _TableBucketARN = &s7Iut
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var _TagValue = &sH8rv
+
+var TargetType = &sgzm5
+var TargetType_BUILT_IN = &sGfRr
+var TargetType_NONE = &sOMt2
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var _Timestamp = &snIVj
+
+var UpdateDeadLetterQueueRecordsVisibilityErrorEntry = &sf4t6
+var UpdateDeadLetterQueueRecordsVisibilityErrorEntry_ReceiptHandle = &sX7W0
+var UpdateDeadLetterQueueRecordsVisibilityErrorEntry_ErrorCode = &sryuA
+var UpdateDeadLetterQueueRecordsVisibilityErrorEntry_ErrorMessage = &sCIf8
+
+var _UpdateDeadLetterQueueRecordsVisibilityErrorEntryList = &sAY1n
+var _UpdateDeadLetterQueueRecordsVisibilityErrorEntryList_member = &sf1Ul
+
+var UpdateDeadLetterQueueRecordsVisibilityRequestEntry = &siY5f
+var UpdateDeadLetterQueueRecordsVisibilityRequestEntry_ReceiptHandle = &snw2y
+var UpdateDeadLetterQueueRecordsVisibilityRequestEntry_VisibilityTimeoutSeconds = &sRk7R
+
+var _UpdateDeadLetterQueueRecordsVisibilityRequestEntryList = &snoGX
+var _UpdateDeadLetterQueueRecordsVisibilityRequestEntryList_member = &sLvEk
+
+var UpdateDeadLetterQueueRecordsVisibilityResultEntry = &sX2g6
+var UpdateDeadLetterQueueRecordsVisibilityResultEntry_ReceiptHandle = &smvi6
+
+var _UpdateDeadLetterQueueRecordsVisibilityResultEntryList = &sNKXk
+var _UpdateDeadLetterQueueRecordsVisibilityResultEntryList_member = &s4dUm
+
+var UpdateQueueRecordsVisibilityErrorEntry = &snT4d
+var UpdateQueueRecordsVisibilityErrorEntry_ReceiptHandle = &scfq5
+var UpdateQueueRecordsVisibilityErrorEntry_ErrorCode = &smY2c
+var UpdateQueueRecordsVisibilityErrorEntry_ErrorMessage = &sRujB
+
+var _UpdateQueueRecordsVisibilityErrorEntryList = &sKsPj
+var _UpdateQueueRecordsVisibilityErrorEntryList_member = &sV6mV
+
+var UpdateQueueRecordsVisibilityRequestEntry = &s1KQ3
+var UpdateQueueRecordsVisibilityRequestEntry_ReceiptHandle = &sFtwa
+var UpdateQueueRecordsVisibilityRequestEntry_VisibilityTimeoutSeconds = &svUpk
+
+var _UpdateQueueRecordsVisibilityRequestEntryList = &s5FEx
+var _UpdateQueueRecordsVisibilityRequestEntryList_member = &stjES
+
+var UpdateQueueRecordsVisibilityResultEntry = &s9i37
+var UpdateQueueRecordsVisibilityResultEntry_ReceiptHandle = &sSvya
+
+var _UpdateQueueRecordsVisibilityResultEntryList = &sFsg2
+var _UpdateQueueRecordsVisibilityResultEntryList_member = &sOxGk
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+
+var _VisibilityTimeoutSeconds = &sJtiC
+
+var WarmThroughputObject = &sbAil
+var WarmThroughputObject_TargetMiBps = &syyr0
+var WarmThroughputObject_CurrentMiBps = &setY7
+
+var AcknowledgeDeadLetterQueueRecordsInput = &sCdm8
+var AcknowledgeDeadLetterQueueRecordsInput_QueueARN = &sURJn
+var AcknowledgeDeadLetterQueueRecordsInput_Entries = &st5Sp
+
+var AcknowledgeDeadLetterQueueRecordsOutput = &sPL8B
+var AcknowledgeDeadLetterQueueRecordsOutput_Successful = &sPsCp
+var AcknowledgeDeadLetterQueueRecordsOutput_Failed = &sULvo
+
+var AcknowledgeQueueRecordsInput = &stivd
+var AcknowledgeQueueRecordsInput_QueueARN = &sQ8YZ
+var AcknowledgeQueueRecordsInput_Entries = &smFNl
+
+var AcknowledgeQueueRecordsOutput = &sWpKJ
+var AcknowledgeQueueRecordsOutput_Successful = &s8cIh
+var AcknowledgeQueueRecordsOutput_Failed = &sXgse
+
+var AddTagsToStreamInput = &spMpO
+var AddTagsToStreamInput_StreamName = &sRkFV
+var AddTagsToStreamInput_Tags = &sfO7S
+var AddTagsToStreamInput_StreamARN = &sTdgV
+var AddTagsToStreamInput_StreamId = &sAyQQ
+
+var CreateChannelInput = &svgdX
+var CreateChannelInput_ChannelName = &s5Ars
+var CreateChannelInput_ServiceExecutionRoleARN = &sbse2
+var CreateChannelInput_StreamConfigurationList = &srNpI
+var CreateChannelInput_S3DestinationConfiguration = &sWVLO
+var CreateChannelInput_S3TablesDestinationConfiguration = &shoOY
+var CreateChannelInput_EncryptionConfiguration = &s60YY
+var CreateChannelInput_Tags = &sco5y
+var CreateChannelInput_LoggingConfiguration = &sCpXU
+
+var CreateChannelOutput = &sWuDn
+var CreateChannelOutput_ChannelDescription = &s1ya6
+
+var CreateQueueInput = &sTm4r
+var CreateQueueInput_QueueName = &sAEjK
+var CreateQueueInput_StreamConfigurationList = &snyVG
+var CreateQueueInput_QueueAttributes = &skuo4
+var CreateQueueInput_Tags = &sRAUC
+
+var CreateQueueOutput = &s1lF7
+var CreateQueueOutput_QueueDescription = &sld7M
+
+var CreateStreamInput = &sHi2h
+var CreateStreamInput_StreamName = &sIPMk
+var CreateStreamInput_ShardCount = &sWbko
+var CreateStreamInput_StreamModeDetails = &siONV
+var CreateStreamInput_Tags = &sNeJ5
+var CreateStreamInput_WarmThroughputMiBps = &svSYB
+var CreateStreamInput_MaxRecordSizeInKiB = &sXb4h
+var CreateStreamInput_RecordDistributionStrategy = &sBVPI
+
+var DecreaseStreamRetentionPeriodInput = &sS3pH
+var DecreaseStreamRetentionPeriodInput_StreamName = &srtGu
+var DecreaseStreamRetentionPeriodInput_RetentionPeriodHours = &sgnoV
+var DecreaseStreamRetentionPeriodInput_StreamARN = &srnhr
+var DecreaseStreamRetentionPeriodInput_StreamId = &s3fHn
+
+var DeleteChannelInput = &sB8uM
+var DeleteChannelInput_ChannelARN = &sa9ah
+
+var DeleteQueueInput = &sL3gA
+var DeleteQueueInput_QueueARN = &s70an
+
+var DeleteResourcePolicyInput = &shSOs
+var DeleteResourcePolicyInput_ResourceARN = &sWazD
+var DeleteResourcePolicyInput_StreamId = &sEazr
+
+var DeleteStreamInput = &slxFy
+var DeleteStreamInput_StreamName = &sTOX6
+var DeleteStreamInput_EnforceConsumerDeletion = &sguEA
+var DeleteStreamInput_StreamARN = &s4NJU
+var DeleteStreamInput_StreamId = &swHsV
+
+var DeregisterStreamConsumerInput = &slacs
+var DeregisterStreamConsumerInput_StreamARN = &sKIXT
+var DeregisterStreamConsumerInput_ConsumerName = &syLEd
+var DeregisterStreamConsumerInput_ConsumerARN = &sNRLh
+var DeregisterStreamConsumerInput_StreamId = &sYHq5
+
+var DescribeAccountSettingsInput = &s7eQH
+
+var DescribeAccountSettingsOutput = &s9ZXS
+var DescribeAccountSettingsOutput_MinimumThroughputBillingCommitment = &saAW6
+
+var DescribeChannelInput = &svSqi
+var DescribeChannelInput_ChannelARN = &sdqIX
+
+var DescribeChannelOutput = &st8Go
+var DescribeChannelOutput_ChannelDescription = &sC27u
+
+var DescribeLimitsInput = &sEzAQ
+
+var DescribeLimitsOutput = &skmqI
+var DescribeLimitsOutput_ShardLimit = &smYX0
+var DescribeLimitsOutput_OpenShardCount = &sEq2i
+var DescribeLimitsOutput_OnDemandStreamCount = &saaKH
+var DescribeLimitsOutput_OnDemandStreamCountLimit = &sE33t
+var DescribeLimitsOutput_ChannelCount = &scyEJ
+var DescribeLimitsOutput_ChannelCountLimit = &swDnX
+
+var DescribeQueueInput = &svAQg
+var DescribeQueueInput_QueueARN = &suDIq
+
+var DescribeQueueOutput = &semOZ
+var DescribeQueueOutput_QueueDescription = &sH78U
+
+var DescribeStreamConsumerInput = &sX0H5
+var DescribeStreamConsumerInput_StreamARN = &s2z7A
+var DescribeStreamConsumerInput_ConsumerName = &saRlM
+var DescribeStreamConsumerInput_ConsumerARN = &sMFRt
+var DescribeStreamConsumerInput_StreamId = &ssuHN
+
+var DescribeStreamConsumerOutput = &svTx2
+var DescribeStreamConsumerOutput_ConsumerDescription = &sQRco
+
+var DescribeStreamInput = &sazKZ
+var DescribeStreamInput_StreamName = &sJu1j
+var DescribeStreamInput_Limit = &sWC91
+var DescribeStreamInput_ExclusiveStartShardId = &sErW1
+var DescribeStreamInput_StreamARN = &sGd9C
+var DescribeStreamInput_StreamId = &sWZ4S
+
+var DescribeStreamOutput = &sH7JV
+var DescribeStreamOutput_StreamDescription = &sX3Q2
+
+var DescribeStreamSummaryInput = &sxY5F
+var DescribeStreamSummaryInput_StreamName = &s0yCQ
+var DescribeStreamSummaryInput_StreamARN = &si0zD
+var DescribeStreamSummaryInput_StreamId = &sS25u
+
+var DescribeStreamSummaryOutput = &sHDKt
+var DescribeStreamSummaryOutput_StreamDescriptionSummary = &sOpvG
+
+var DisableEnhancedMonitoringInput = &sDaSD
+var DisableEnhancedMonitoringInput_StreamName = &sDH1j
+var DisableEnhancedMonitoringInput_ShardLevelMetrics = &sYkj5
+var DisableEnhancedMonitoringInput_StreamARN = &sOoh8
+var DisableEnhancedMonitoringInput_StreamId = &sqFhJ
+
+var EnhancedMonitoringOutput = &sGlcV
+var EnhancedMonitoringOutput_StreamName = &sc4hI
+var EnhancedMonitoringOutput_CurrentShardLevelMetrics = &sPAcK
+var EnhancedMonitoringOutput_DesiredShardLevelMetrics = &snNMN
+var EnhancedMonitoringOutput_StreamARN = &sgVH5
+
+var EnableEnhancedMonitoringInput = &s0bFZ
+var EnableEnhancedMonitoringInput_StreamName = &sbZQe
+var EnableEnhancedMonitoringInput_ShardLevelMetrics = &sUaOK
+var EnableEnhancedMonitoringInput_StreamARN = &sxsfC
+var EnableEnhancedMonitoringInput_StreamId = &sZjAB
+
+var GetRecordsInput = &sb49I
+var GetRecordsInput_ShardIterator = &sDxSy
+var GetRecordsInput_Limit = &syZSm
+var GetRecordsInput_StreamARN = &sKscb
+var GetRecordsInput_StreamId = &s5qwR
+var GetRecordsInput_DryRun = &sIfzv
+
+var GetRecordsOutput = &stajL
+var GetRecordsOutput_Records = &sCQkW
+var GetRecordsOutput_NextShardIterator = &sCUQx
+var GetRecordsOutput_MillisBehindLatest = &sEt0l
+var GetRecordsOutput_ChildShards = &sNLAE
+
+var GetResourcePolicyInput = &s186K
+var GetResourcePolicyInput_ResourceARN = &sNplO
+var GetResourcePolicyInput_StreamId = &sLGTA
+
+var GetResourcePolicyOutput = &s119K
+var GetResourcePolicyOutput_Policy = &sgGbR
+
+var GetShardIteratorInput = &s4Ain
+var GetShardIteratorInput_StreamName = &sgkiX
+var GetShardIteratorInput_ShardId = &s16dl
+var GetShardIteratorInput_ShardIteratorType = &s9AfD
+var GetShardIteratorInput_StartingSequenceNumber = &she40
+var GetShardIteratorInput_Timestamp = &ss0tM
+var GetShardIteratorInput_StreamARN = &sRayr
+var GetShardIteratorInput_StreamId = &s1Su6
+var GetShardIteratorInput_DryRun = &s04Kr
+
+var GetShardIteratorOutput = &sfQG1
+var GetShardIteratorOutput_ShardIterator = &s2FwR
+
+var IncreaseStreamRetentionPeriodInput = &sRHgf
+var IncreaseStreamRetentionPeriodInput_StreamName = &sJ3mo
+var IncreaseStreamRetentionPeriodInput_RetentionPeriodHours = &sYjUp
+var IncreaseStreamRetentionPeriodInput_StreamARN = &sZmgR
+var IncreaseStreamRetentionPeriodInput_StreamId = &stytG
+
+var ListChannelsInput = &sblhJ
+var ListChannelsInput_StreamFilter = &s949r
+var ListChannelsInput_MaxResults = &si9fr
+var ListChannelsInput_NextToken = &spL7C
+
+var ListChannelsOutput = &sQdyj
+var ListChannelsOutput_ChannelSummaries = &sT7Ls
+var ListChannelsOutput_NextToken = &sP1AP
+
+var ListQueuesInput = &sfERH
+var ListQueuesInput_MaxResults = &s9894
+var ListQueuesInput_NextToken = &siMtK
+var ListQueuesInput_StreamFilter = &sPQS7
+
+var ListQueuesOutput = &sj5m3
+var ListQueuesOutput_QueueSummaries = &sW6B7
+var ListQueuesOutput_NextToken = &ssdYc
+
+var ListShardsInput = &sunqo
+var ListShardsInput_StreamName = &sYuIm
+var ListShardsInput_NextToken = &s4chC
+var ListShardsInput_ExclusiveStartShardId = &sfLs5
+var ListShardsInput_MaxResults = &s0yYU
+var ListShardsInput_StreamCreationTimestamp = &sbge9
+var ListShardsInput_ShardFilter = &sIaiW
+var ListShardsInput_StreamARN = &sxHBE
+var ListShardsInput_StreamId = &swUhW
+
+var ListShardsOutput = &sgAWV
+var ListShardsOutput_Shards = &s9FXf
+var ListShardsOutput_NextToken = &sHr7x
+
+var ListStreamConsumersInput = &sNnZ9
+var ListStreamConsumersInput_StreamARN = &sYSro
+var ListStreamConsumersInput_NextToken = &sWDKq
+var ListStreamConsumersInput_MaxResults = &sR0jk
+var ListStreamConsumersInput_StreamCreationTimestamp = &scRm6
+var ListStreamConsumersInput_StreamId = &sS78l
+
+var ListStreamConsumersOutput = &sMwps
+var ListStreamConsumersOutput_Consumers = &s4Gkl
+var ListStreamConsumersOutput_NextToken = &sPlu6
+
+var ListStreamsInput = &sbjUf
+var ListStreamsInput_Limit = &s02EO
+var ListStreamsInput_ExclusiveStartStreamName = &sQ1M3
+var ListStreamsInput_NextToken = &sqTrc
+
+var ListStreamsOutput = &sBdgZ
+var ListStreamsOutput_StreamNames = &sW7VG
+var ListStreamsOutput_HasMoreStreams = &sMO85
+var ListStreamsOutput_NextToken = &s53xd
+var ListStreamsOutput_StreamSummaries = &sUMuV
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_ResourceARN = &sILc1
+var ListTagsForResourceInput_StreamId = &s411D
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_Tags = &si1yv
+
+var ListTagsForStreamInput = &sVvft
+var ListTagsForStreamInput_StreamName = &sWBgx
+var ListTagsForStreamInput_ExclusiveStartTagKey = &sJ6ZE
+var ListTagsForStreamInput_Limit = &slNfD
+var ListTagsForStreamInput_StreamARN = &stYhy
+var ListTagsForStreamInput_StreamId = &s3iTW
+
+var ListTagsForStreamOutput = &slqPV
+var ListTagsForStreamOutput_Tags = &sWinp
+var ListTagsForStreamOutput_HasMoreTags = &sHk0t
+
+var MergeShardsInput = &srBrX
+var MergeShardsInput_StreamName = &sjKaV
+var MergeShardsInput_ShardToMerge = &sDESC
+var MergeShardsInput_AdjacentShardToMerge = &skYGq
+var MergeShardsInput_StreamARN = &sIWrV
+var MergeShardsInput_StreamId = &sQP2u
+
+var PutRecordInput = &sH8Hl
+var PutRecordInput_StreamName = &swYKg
+var PutRecordInput_Data = &sMAdp
+var PutRecordInput_PartitionKey = &sLTxa
+var PutRecordInput_ExplicitHashKey = &sfXYO
+var PutRecordInput_SequenceNumberForOrdering = &spPQp
+var PutRecordInput_StreamARN = &sgaYJ
+var PutRecordInput_StreamId = &sLaqk
+var PutRecordInput_DryRun = &sUcmL
+
+var PutRecordOutput = &skWpL
+var PutRecordOutput_ShardId = &sQsKI
+var PutRecordOutput_SequenceNumber = &shCeP
+var PutRecordOutput_EncryptionType = &sJK05
+
+var PutRecordsInput = &sSIkF
+var PutRecordsInput_Records = &syG6z
+var PutRecordsInput_StreamName = &sib9b
+var PutRecordsInput_StreamARN = &sdDnY
+var PutRecordsInput_StreamId = &sGODR
+var PutRecordsInput_DryRun = &sMZZg
+
+var PutRecordsOutput = &ssWUh
+var PutRecordsOutput_FailedRecordCount = &sR6Xv
+var PutRecordsOutput_Records = &s51Cx
+var PutRecordsOutput_EncryptionType = &sjXay
+
+var PutResourcePolicyInput = &scZFH
+var PutResourcePolicyInput_ResourceARN = &sSU4m
+var PutResourcePolicyInput_StreamId = &sGKcE
+var PutResourcePolicyInput_Policy = &sFLs1
+
+var ReceiveDeadLetterQueueRecordsInput = &seEI2
+var ReceiveDeadLetterQueueRecordsInput_QueueARN = &s1lBs
+var ReceiveDeadLetterQueueRecordsInput_Limit = &s9h40
+var ReceiveDeadLetterQueueRecordsInput_WaitTimeSeconds = &sD0c8
+var ReceiveDeadLetterQueueRecordsInput_VisibilityTimeoutSeconds = &s3afP
+
+var ReceiveDeadLetterQueueRecordsOutput = &sNVI5
+var ReceiveDeadLetterQueueRecordsOutput_QueueRecords = &se1UW
+
+var ReceiveQueueRecordsInput = &shamf
+var ReceiveQueueRecordsInput_QueueARN = &s1kp6
+var ReceiveQueueRecordsInput_Limit = &sGMog
+var ReceiveQueueRecordsInput_WaitTimeSeconds = &ssG57
+var ReceiveQueueRecordsInput_VisibilityTimeoutSeconds = &sqFVD
+
+var ReceiveQueueRecordsOutput = &sZTWy
+var ReceiveQueueRecordsOutput_QueueRecords = &sNqTi
+
+var RegisterStreamConsumerInput = &sIsAe
+var RegisterStreamConsumerInput_StreamARN = &sd4i8
+var RegisterStreamConsumerInput_ConsumerName = &sY85u
+var RegisterStreamConsumerInput_StreamId = &shjcL
+var RegisterStreamConsumerInput_Tags = &sDYZr
+
+var RegisterStreamConsumerOutput = &svA26
+var RegisterStreamConsumerOutput_Consumer = &s5u9h
+
+var RemoveTagsFromStreamInput = &stQdW
+var RemoveTagsFromStreamInput_StreamName = &sc34r
+var RemoveTagsFromStreamInput_TagKeys = &smnZW
+var RemoveTagsFromStreamInput_StreamARN = &sX4ij
+var RemoveTagsFromStreamInput_StreamId = &szgP9
+
+var RestoreDeadLetterQueueRecordsInput = &sr7ey
+var RestoreDeadLetterQueueRecordsInput_QueueARN = &saGGZ
+var RestoreDeadLetterQueueRecordsInput_Entries = &sYY6U
+
+var RestoreDeadLetterQueueRecordsOutput = &spxeS
+var RestoreDeadLetterQueueRecordsOutput_Successful = &sQXYh
+var RestoreDeadLetterQueueRecordsOutput_Failed = &sjZGQ
+
+var SplitShardInput = &s4HRo
+var SplitShardInput_StreamName = &siJaV
+var SplitShardInput_ShardToSplit = &sw0ZF
+var SplitShardInput_NewStartingHashKey = &sqYgj
+var SplitShardInput_StreamARN = &s5MD1
+var SplitShardInput_StreamId = &sBagg
+
+var StartStreamEncryptionInput = &s9jbg
+var StartStreamEncryptionInput_StreamName = &sQCtd
+var StartStreamEncryptionInput_EncryptionType = &s3xwM
+var StartStreamEncryptionInput_KeyId = &sYlLk
+var StartStreamEncryptionInput_StreamARN = &sRMLS
+var StartStreamEncryptionInput_StreamId = &sewR2
+
+var StopStreamEncryptionInput = &s7dgz
+var StopStreamEncryptionInput_StreamName = &sGq2c
+var StopStreamEncryptionInput_EncryptionType = &sCOXJ
+var StopStreamEncryptionInput_KeyId = &sBpqU
+var StopStreamEncryptionInput_StreamARN = &sY8Nb
+var StopStreamEncryptionInput_StreamId = &sGjfE
+
+var SubscribeToShardInput = &sVnVt
+var SubscribeToShardInput_ConsumerARN = &sGRBr
+var SubscribeToShardInput_StreamId = &sSZgA
+var SubscribeToShardInput_ShardId = &skh3Y
+var SubscribeToShardInput_StartingPosition = &sSEHU
+var SubscribeToShardInput_DryRun = &sIQkC
+
+var SubscribeToShardOutput = &sKL3l
+var SubscribeToShardOutput_EventStream = &stu3O
+
+var TagResourceInput = &sC116
+var TagResourceInput_Tags = &sKSNS
+var TagResourceInput_ResourceARN = &sxoZ0
+var TagResourceInput_StreamId = &sTP3j
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_TagKeys = &s6zNB
+var UntagResourceInput_ResourceARN = &sdsPV
+var UntagResourceInput_StreamId = &s4dVQ
+
+var UpdateAccountSettingsInput = &sN7e7
+var UpdateAccountSettingsInput_MinimumThroughputBillingCommitment = &sGCVP
+
+var UpdateAccountSettingsOutput = &s4GvY
+var UpdateAccountSettingsOutput_MinimumThroughputBillingCommitment = &s2bhn
+
+var UpdateChannelInput = &sVtKP
+var UpdateChannelInput_ChannelARN = &sCnnS
+var UpdateChannelInput_S3DestinationConfiguration = &ssBVC
+var UpdateChannelInput_S3TablesDestinationConfiguration = &sNEid
+var UpdateChannelInput_LoggingConfiguration = &szJJk
+
+var UpdateChannelOutput = &sdPPF
+var UpdateChannelOutput_ChannelDescription = &s19Ah
+
+var UpdateDeadLetterQueueRecordsVisibilityInput = &svAv0
+var UpdateDeadLetterQueueRecordsVisibilityInput_QueueARN = &sPIWa
+var UpdateDeadLetterQueueRecordsVisibilityInput_Entries = &s5GVx
+
+var UpdateDeadLetterQueueRecordsVisibilityOutput = &s3XAd
+var UpdateDeadLetterQueueRecordsVisibilityOutput_Successful = &sTP9d
+var UpdateDeadLetterQueueRecordsVisibilityOutput_Failed = &sgfk3
+
+var UpdateMaxRecordSizeInput = &s9jTk
+var UpdateMaxRecordSizeInput_StreamARN = &slrLe
+var UpdateMaxRecordSizeInput_StreamId = &sVgPT
+var UpdateMaxRecordSizeInput_MaxRecordSizeInKiB = &sklRy
+
+var UpdateQueueInput = &swUiP
+var UpdateQueueInput_QueueARN = &sl1Bz
+var UpdateQueueInput_QueueAttributes = &se8w7
+
+var UpdateQueueOutput = &sVpbU
+var UpdateQueueOutput_QueueDescription = &sBXYA
+
+var UpdateQueueRecordsVisibilityInput = &sQLmT
+var UpdateQueueRecordsVisibilityInput_QueueARN = &sCwpO
+var UpdateQueueRecordsVisibilityInput_Entries = &sNdhj
+
+var UpdateQueueRecordsVisibilityOutput = &srocx
+var UpdateQueueRecordsVisibilityOutput_Successful = &saLd8
+var UpdateQueueRecordsVisibilityOutput_Failed = &sHCCd
+
+var UpdateShardCountInput = &sP7Or
+var UpdateShardCountInput_StreamName = &sUqgO
+var UpdateShardCountInput_TargetShardCount = &sf8F3
+var UpdateShardCountInput_ScalingType = &sXgD1
+var UpdateShardCountInput_StreamARN = &sJmRt
+var UpdateShardCountInput_StreamId = &s6blR
+
+var UpdateShardCountOutput = &sqy8a
+var UpdateShardCountOutput_StreamName = &sUaRh
+var UpdateShardCountOutput_CurrentShardCount = &sQZeL
+var UpdateShardCountOutput_TargetShardCount = &sKXp4
+var UpdateShardCountOutput_StreamARN = &sJV0g
+
+var UpdateStreamModeInput = &seRgv
+var UpdateStreamModeInput_StreamARN = &sVEP2
+var UpdateStreamModeInput_StreamId = &sXyr8
+var UpdateStreamModeInput_StreamModeDetails = &sS2TB
+var UpdateStreamModeInput_WarmThroughputMiBps = &sk3UQ
+
+var UpdateStreamRecordDistributionStrategyInput = &sSGfV
+var UpdateStreamRecordDistributionStrategyInput_StreamARN = &sMLOk
+var UpdateStreamRecordDistributionStrategyInput_StreamId = &s1t4Z
+var UpdateStreamRecordDistributionStrategyInput_RecordDistributionStrategy = &sIa1Y
+
+var UpdateStreamWarmThroughputInput = &sRc2N
+var UpdateStreamWarmThroughputInput_StreamARN = &sweNZ
+var UpdateStreamWarmThroughputInput_StreamName = &s460q
+var UpdateStreamWarmThroughputInput_StreamId = &sX8J3
+var UpdateStreamWarmThroughputInput_WarmThroughputMiBps = &sc8EF
+
+var UpdateStreamWarmThroughputOutput = &sA0f6
+var UpdateStreamWarmThroughputOutput_StreamARN = &spInm
+var UpdateStreamWarmThroughputOutput_StreamName = &sdC6F
+var UpdateStreamWarmThroughputOutput_WarmThroughput = &sgraL
+
+var Kinesis_20131202 = &smithy.ServiceSchema{Schema: &sUCN0, Version: "2013-12-02"}

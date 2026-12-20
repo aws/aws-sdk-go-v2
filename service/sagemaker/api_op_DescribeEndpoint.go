@@ -124,6 +124,9 @@ type DescribeEndpointOutput struct {
 	// [CreateEndpointConfig]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpointConfig.html
 	AsyncInferenceConfig *types.AsyncInferenceConfig
 
+	// The cross-Region traffic cap, if the endpoint configuration sets one.
+	CrossRegionTrafficConfig *types.CrossRegionTrafficConfig
+
 	// The currently active data capture configuration used by your Endpoint.
 	DataCaptureConfig *types.DataCaptureConfigSummary
 
@@ -158,6 +161,10 @@ type DescribeEndpointOutput struct {
 	// [ProductionVariantSummary]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ProductionVariantSummary.html
 	ShadowProductionVariants []types.ProductionVariantSummary
 
+	// The tracing configuration of the endpoint, if its endpoint configuration sets
+	// one.
+	TracingConfig *types.TracingConfig
+
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
 
@@ -178,6 +185,11 @@ func (v *DescribeEndpointOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.CreationTime != nil {
 		s.WriteTime(schemas.DescribeEndpointOutput_CreationTime, *v.CreationTime)
+	}
+	if v.CrossRegionTrafficConfig != nil {
+		s.WriteStruct(schemas.DescribeEndpointOutput_CrossRegionTrafficConfig)
+		v.CrossRegionTrafficConfig.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.DataCaptureConfig != nil {
 		s.WriteStruct(schemas.DescribeEndpointOutput_DataCaptureConfig)
@@ -222,8 +234,17 @@ func (v *DescribeEndpointOutput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.PendingDeploymentSummary.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeProductionVariantSummaryList(s, schemas.DescribeEndpointOutput_ProductionVariants, v.ProductionVariants)
-	serializeProductionVariantSummaryList(s, schemas.DescribeEndpointOutput_ShadowProductionVariants, v.ShadowProductionVariants)
+	if v.ProductionVariants != nil {
+		serializeProductionVariantSummaryList(s, schemas.DescribeEndpointOutput_ProductionVariants, v.ProductionVariants)
+	}
+	if v.ShadowProductionVariants != nil {
+		serializeProductionVariantSummaryList(s, schemas.DescribeEndpointOutput_ShadowProductionVariants, v.ShadowProductionVariants)
+	}
+	if v.TracingConfig != nil {
+		s.WriteStruct(schemas.DescribeEndpointOutput_TracingConfig)
+		v.TracingConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 func (v *DescribeEndpointOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DescribeEndpointOutput, func(s *smithy.Schema) error {
@@ -234,6 +255,9 @@ func (v *DescribeEndpointOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.DescribeEndpointOutput_CreationTime:
 			v.CreationTime = new(time.Time)
 			return d.ReadTime(schemas.DescribeEndpointOutput_CreationTime, v.CreationTime)
+		case schemas.DescribeEndpointOutput_CrossRegionTrafficConfig:
+			v.CrossRegionTrafficConfig = &types.CrossRegionTrafficConfig{}
+			return v.CrossRegionTrafficConfig.Deserialize(d)
 		case schemas.DescribeEndpointOutput_DataCaptureConfig:
 			v.DataCaptureConfig = &types.DataCaptureConfigSummary{}
 			return v.DataCaptureConfig.Deserialize(d)
@@ -275,6 +299,9 @@ func (v *DescribeEndpointOutput) Deserialize(d smithy.ShapeDeserializer) error {
 			return deserializeProductionVariantSummaryList(d, schemas.DescribeEndpointOutput_ProductionVariants, &v.ProductionVariants)
 		case schemas.DescribeEndpointOutput_ShadowProductionVariants:
 			return deserializeProductionVariantSummaryList(d, schemas.DescribeEndpointOutput_ShadowProductionVariants, &v.ShadowProductionVariants)
+		case schemas.DescribeEndpointOutput_TracingConfig:
+			v.TracingConfig = &types.TracingConfig{}
+			return v.TracingConfig.Deserialize(d)
 		}
 		return nil
 	})

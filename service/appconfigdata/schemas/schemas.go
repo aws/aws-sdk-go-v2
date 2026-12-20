@@ -7,221 +7,233 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var GetLatestConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigdata",
-	Name:      "GetLatestConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/configuration",
-	Code: 200})
+const ns = "com.amazonaws.appconfigdata"
 
-var StartConfigurationSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigdata",
-	Name:      "StartConfigurationSession",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/configurationsessions",
-	Code: 201})
+const (
+	kb = smithy.ShapeTypeBlob
+	ki = smithy.ShapeTypeInteger
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kU = smithy.ShapeTypeUnion
+)
 
-var _AppConfigData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigdata",
-	Name:      "AppConfigData",
-}, smithy.ShapeTypeService, 0)
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
 
-var AppConfigData = smithy.NewServiceSchema(_AppConfigData, "2021-11-11")
-
-var BadRequestDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigdata",
-	Name:      "BadRequestDetails",
-}, smithy.ShapeTypeUnion, 1)
-var BadRequestDetails_InvalidParameters *smithy.Schema
-
-var BadRequestException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigdata",
-	Name:      "BadRequestException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 400})
-var BadRequestException_Message *smithy.Schema
-
-var BadRequestException_Reason *smithy.Schema
-
-var BadRequestException_Details *smithy.Schema
-
-var _BadRequestReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigdata",
-	Name:      "BadRequestReason",
-}, smithy.ShapeTypeString, 0)
-
-var _Identifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigdata",
-	Name:      "Identifier",
-}, smithy.ShapeTypeString, 0)
-
-var _Integer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigdata",
-	Name:      "Integer",
-}, smithy.ShapeTypeInteger, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigdata",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_Message *smithy.Schema
-
-var InvalidParameterDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigdata",
-	Name:      "InvalidParameterDetail",
-}, smithy.ShapeTypeStructure, 1)
-var InvalidParameterDetail_Problem *smithy.Schema
-
-var _InvalidParameterMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigdata",
-	Name:      "InvalidParameterMap",
-}, smithy.ShapeTypeMap, 2)
-var _InvalidParameterMap_key *smithy.Schema
-
-var _InvalidParameterMap_value *smithy.Schema
-
-var _InvalidParameterProblem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigdata",
-	Name:      "InvalidParameterProblem",
-}, smithy.ShapeTypeString, 0)
-
-var _OptionalPollSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigdata",
-	Name:      "OptionalPollSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigdata",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_Message *smithy.Schema
-
-var ResourceNotFoundException_ResourceType *smithy.Schema
-
-var ResourceNotFoundException_ReferencedBy *smithy.Schema
-
-var _ResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigdata",
-	Name:      "ResourceType",
-}, smithy.ShapeTypeString, 0)
-
-var _SensitiveBlob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigdata",
-	Name:      "SensitiveBlob",
-}, smithy.ShapeTypeBlob, 0, &smithytraits.Sensitive{})
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigdata",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var _StringMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigdata",
-	Name:      "StringMap",
-}, smithy.ShapeTypeMap, 2)
-var _StringMap_key *smithy.Schema
-
-var _StringMap_value *smithy.Schema
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigdata",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_Message *smithy.Schema
-
-var _Token = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigdata",
-	Name:      "Token",
-}, smithy.ShapeTypeString, 0)
-
-var GetLatestConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigdata",
-	Name:      "GetLatestConfigurationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetLatestConfigurationRequest_ConfigurationToken *smithy.Schema
-
-var GetLatestConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigdata",
-	Name:      "GetLatestConfigurationResponse",
-}, smithy.ShapeTypeStructure, 5)
-var GetLatestConfigurationResponse_NextPollConfigurationToken *smithy.Schema
-
-var GetLatestConfigurationResponse_NextPollIntervalInSeconds *smithy.Schema
-
-var GetLatestConfigurationResponse_ContentType *smithy.Schema
-
-var GetLatestConfigurationResponse_Configuration *smithy.Schema
-
-var GetLatestConfigurationResponse_VersionLabel *smithy.Schema
-
-var StartConfigurationSessionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigdata",
-	Name:      "StartConfigurationSessionRequest",
-}, smithy.ShapeTypeStructure, 4)
-var StartConfigurationSessionRequest_ApplicationIdentifier *smithy.Schema
-
-var StartConfigurationSessionRequest_EnvironmentIdentifier *smithy.Schema
-
-var StartConfigurationSessionRequest_ConfigurationProfileIdentifier *smithy.Schema
-
-var StartConfigurationSessionRequest_RequiredMinimumPollIntervalInSeconds *smithy.Schema
-
-var StartConfigurationSessionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigdata",
-	Name:      "StartConfigurationSessionResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartConfigurationSessionResponse_InitialConfigurationToken *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	InvalidParameterDetail_Problem = InvalidParameterDetail.AddMember("Problem", _InvalidParameterProblem)
-
-	_InvalidParameterMap_key = _InvalidParameterMap.AddMember("key", _String)
-
-	_InvalidParameterMap_value = _InvalidParameterMap.AddMember("value", InvalidParameterDetail)
-
-	BadRequestDetails_InvalidParameters = BadRequestDetails.AddMember("InvalidParameters", _InvalidParameterMap)
-
-	BadRequestException_Message = BadRequestException.AddMember("Message", _String)
-
-	BadRequestException_Reason = BadRequestException.AddMember("Reason", _BadRequestReason)
-
-	BadRequestException_Details = BadRequestException.AddMember("Details", BadRequestDetails)
-
-	InternalServerException_Message = InternalServerException.AddMember("Message", _String)
-
-	_StringMap_key = _StringMap.AddMember("key", _String)
-
-	_StringMap_value = _StringMap.AddMember("value", _String)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _String)
-
-	ResourceNotFoundException_ResourceType = ResourceNotFoundException.AddMember("ResourceType", _ResourceType)
-
-	ResourceNotFoundException_ReferencedBy = ResourceNotFoundException.AddMember("ReferencedBy", _StringMap)
-
-	ThrottlingException_Message = ThrottlingException.AddMember("Message", _String)
-
-	GetLatestConfigurationRequest_ConfigurationToken = GetLatestConfigurationRequest.AddMember("ConfigurationToken", _Token, &smithytraits.HTTPQuery{Name: "configuration_token"})
-
-	GetLatestConfigurationResponse_NextPollConfigurationToken = GetLatestConfigurationResponse.AddMember("NextPollConfigurationToken", _Token, &smithytraits.HTTPHeader{Name: "Next-Poll-Configuration-Token"})
-
-	GetLatestConfigurationResponse_NextPollIntervalInSeconds = GetLatestConfigurationResponse.AddMember("NextPollIntervalInSeconds", _Integer, &smithytraits.HTTPHeader{Name: "Next-Poll-Interval-In-Seconds"})
-
-	GetLatestConfigurationResponse_ContentType = GetLatestConfigurationResponse.AddMember("ContentType", _String, &smithytraits.HTTPHeader{Name: "Content-Type"})
-
-	GetLatestConfigurationResponse_Configuration = GetLatestConfigurationResponse.AddMember("Configuration", _SensitiveBlob, &smithytraits.HTTPPayload{})
-
-	GetLatestConfigurationResponse_VersionLabel = GetLatestConfigurationResponse.AddMember("VersionLabel", _String, &smithytraits.HTTPHeader{Name: "Version-Label"})
-
-	StartConfigurationSessionRequest_ApplicationIdentifier = StartConfigurationSessionRequest.AddMember("ApplicationIdentifier", _Identifier)
-
-	StartConfigurationSessionRequest_EnvironmentIdentifier = StartConfigurationSessionRequest.AddMember("EnvironmentIdentifier", _Identifier)
-
-	StartConfigurationSessionRequest_ConfigurationProfileIdentifier = StartConfigurationSessionRequest.AddMember("ConfigurationProfileIdentifier", _Identifier)
-
-	StartConfigurationSessionRequest_RequiredMinimumPollIntervalInSeconds = StartConfigurationSessionRequest.AddMember("RequiredMinimumPollIntervalInSeconds", _OptionalPollSeconds)
-
-	StartConfigurationSessionResponse_InitialConfigurationToken = StartConfigurationSessionResponse.AddMember("InitialConfigurationToken", _Token)
-
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+
+var egbpX,
+	elQf0,
+	ep6lD,
+	eg9Bq, eyo5b,
+	efMKj, eAEtf, etrMt, esflW,
+	eLZhJ,
+	egsCd,
+	eaffA,
+	ew1MU, evx6u,
+	ei6oK, eFfkU,
+	e1LUV, eNceE, ewPSt,
+	eJi06,
+	e16O7,
+	evunP, eYgrR, ezgDS, eiE2O,
+	egfo9,
+	eLcgd,
+	eLdlk,
+	e5fqj, eitSt, eSF18,
+	eOkKV, emGb8,
+	eu3R1,
+	ehoFz, eiRgO,
+	eXSzQ, evKqW, eSn9l, eqrC7, eI2vb, ezQ6i,
+	eGVYn, eBvK7, eAQRD, eyEyL, eVmXE,
+	eHqnK, elhCH smithy.SchemaExtensions
+
+var igbpX = n("GetLatestConfiguration")
+var ilQf0 = n("StartConfigurationSession")
+var ip6lD = n("AppConfigData")
+var ig9Bq = n("BadRequestDetails")
+var ifMKj = n("BadRequestException")
+var iLZhJ = n("BadRequestReason")
+var igsCd = n("Identifier")
+var iaffA = n("Integer")
+var iw1MU = n("InternalServerException")
+var ii6oK = n("InvalidParameterDetail")
+var i1LUV = n("InvalidParameterMap")
+var iJi06 = n("InvalidParameterProblem")
+var i16O7 = n("OptionalPollSeconds")
+var ivunP = n("ResourceNotFoundException")
+var igfo9 = n("ResourceType")
+var iLcgd = n("SensitiveBlob")
+var iLdlk = n("String")
+var i5fqj = n("StringMap")
+var iOkKV = n("ThrottlingException")
+var iu3R1 = n("Token")
+var ihoFz = n("GetLatestConfigurationRequest")
+var iXSzQ = n("GetLatestConfigurationResponse")
+var iGVYn = n("StartConfigurationSessionRequest")
+var iHqnK = n("StartConfigurationSessionResponse")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/configuration",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/configurationsessions",
+	Code: 201}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "configuration_token"}}, DirectMask: 0x10}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Next-Poll-Configuration-Token"}}, DirectMask: 0x80}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Next-Poll-Interval-In-Seconds"}}, DirectMask: 0x80}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Version-Label"}}, DirectMask: 0x80}
+
+var mg9Bq = l(&syo5b)
+var mfMKj = l(&sAEtf, &strMt, &ssflW)
+var mw1MU = l(&svx6u)
+var mi6oK = l(&sFfkU)
+var m1LUV = l(&sNceE, &swPSt)
+var mvunP = l(&sYgrR, &szgDS, &siE2O)
+var m5fqj = l(&sitSt, &sSF18)
+var mOkKV = l(&smGb8)
+var mhoFz = l(&siRgO)
+var mXSzQ = l(&svKqW, &sSn9l, &sqrC7, &sI2vb, &szQ6i)
+var mGVYn = l(&sBvK7, &sAQRD, &syEyL, &sVmXE)
+var mHqnK = l(&slhCH)
+
+var sgbpX = s(&igbpX, nil, &t1, kO, &egbpX)
+var slQf0 = s(&ilQf0, nil, &t2, kO, &elQf0)
+var sp6lD = s(&ip6lD, nil, nil, kV, &ep6lD)
+var sg9Bq = s(&ig9Bq, &mg9Bq, nil, kU, &eg9Bq)
+var syo5b = f("InvalidParameters", &i1LUV, &m1LUV, nil, kM, &eyo5b)
+var sfMKj = s(&ifMKj, &mfMKj, &t3, kT, &efMKj)
+var sAEtf = f("Message", &iLdlk, nil, nil, ks, &eAEtf)
+var strMt = f("Reason", &iLZhJ, nil, nil, ks, &etrMt)
+var ssflW = f("Details", &ig9Bq, &mg9Bq, nil, kU, &esflW)
+var sLZhJ = s(&iLZhJ, nil, nil, ks, &eLZhJ)
+var sgsCd = s(&igsCd, nil, nil, ks, &egsCd)
+var saffA = s(&iaffA, nil, nil, ki, &eaffA)
+var sw1MU = s(&iw1MU, &mw1MU, &t4, kT, &ew1MU)
+var svx6u = f("Message", &iLdlk, nil, nil, ks, &evx6u)
+var si6oK = s(&ii6oK, &mi6oK, nil, kT, &ei6oK)
+var sFfkU = f("Problem", &iJi06, nil, nil, ks, &eFfkU)
+var s1LUV = s(&i1LUV, &m1LUV, nil, kM, &e1LUV)
+var sNceE = f("key", &iLdlk, nil, nil, ks, &eNceE)
+var swPSt = f("value", &ii6oK, &mi6oK, nil, kT, &ewPSt)
+var sJi06 = s(&iJi06, nil, nil, ks, &eJi06)
+var s16O7 = s(&i16O7, nil, nil, ki, &e16O7)
+var svunP = s(&ivunP, &mvunP, &t5, kT, &evunP)
+var sYgrR = f("Message", &iLdlk, nil, nil, ks, &eYgrR)
+var szgDS = f("ResourceType", &igfo9, nil, nil, ks, &ezgDS)
+var siE2O = f("ReferencedBy", &i5fqj, &m5fqj, nil, kM, &eiE2O)
+var sgfo9 = s(&igfo9, nil, nil, ks, &egfo9)
+var sLcgd = s(&iLcgd, nil, &t6, kb, &eLcgd)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var s5fqj = s(&i5fqj, &m5fqj, nil, kM, &e5fqj)
+var sitSt = f("key", &iLdlk, nil, nil, ks, &eitSt)
+var sSF18 = f("value", &iLdlk, nil, nil, ks, &eSF18)
+var sOkKV = s(&iOkKV, &mOkKV, &t7, kT, &eOkKV)
+var smGb8 = f("Message", &iLdlk, nil, nil, ks, &emGb8)
+var su3R1 = s(&iu3R1, nil, nil, ks, &eu3R1)
+var shoFz = s(&ihoFz, &mhoFz, nil, kT, &ehoFz)
+var siRgO = f("ConfigurationToken", &iu3R1, nil, &t8, ks, &eiRgO)
+var sXSzQ = s(&iXSzQ, &mXSzQ, nil, kT, &eXSzQ)
+var svKqW = f("NextPollConfigurationToken", &iu3R1, nil, &t9, ks, &evKqW)
+var sSn9l = f("NextPollIntervalInSeconds", &iaffA, nil, &t10, ki, &eSn9l)
+var sqrC7 = f("ContentType", &iLdlk, nil, &t11, ks, &eqrC7)
+var sI2vb = f("Configuration", &iLcgd, nil, &t12, kb, &eI2vb)
+var szQ6i = f("VersionLabel", &iLdlk, nil, &t13, ks, &ezQ6i)
+var sGVYn = s(&iGVYn, &mGVYn, nil, kT, &eGVYn)
+var sBvK7 = f("ApplicationIdentifier", &igsCd, nil, nil, ks, &eBvK7)
+var sAQRD = f("EnvironmentIdentifier", &igsCd, nil, nil, ks, &eAQRD)
+var syEyL = f("ConfigurationProfileIdentifier", &igsCd, nil, nil, ks, &eyEyL)
+var sVmXE = f("RequiredMinimumPollIntervalInSeconds", &i16O7, nil, nil, ki, &eVmXE)
+var sHqnK = s(&iHqnK, &mHqnK, nil, kT, &eHqnK)
+var slhCH = f("InitialConfigurationToken", &iu3R1, nil, nil, ks, &elhCH)
+
+var GetLatestConfiguration = &sgbpX
+
+var StartConfigurationSession = &slQf0
+
+var _AppConfigData = &sp6lD
+
+var BadRequestDetails = &sg9Bq
+var BadRequestDetails_InvalidParameters = &syo5b
+
+var BadRequestException = &sfMKj
+var BadRequestException_Message = &sAEtf
+var BadRequestException_Reason = &strMt
+var BadRequestException_Details = &ssflW
+
+var _BadRequestReason = &sLZhJ
+
+var _Identifier = &sgsCd
+
+var _Integer = &saffA
+
+var InternalServerException = &sw1MU
+var InternalServerException_Message = &svx6u
+
+var InvalidParameterDetail = &si6oK
+var InvalidParameterDetail_Problem = &sFfkU
+
+var _InvalidParameterMap = &s1LUV
+var _InvalidParameterMap_key = &sNceE
+var _InvalidParameterMap_value = &swPSt
+
+var _InvalidParameterProblem = &sJi06
+
+var _OptionalPollSeconds = &s16O7
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_ResourceType = &szgDS
+var ResourceNotFoundException_ReferencedBy = &siE2O
+
+var _ResourceType = &sgfo9
+
+var _SensitiveBlob = &sLcgd
+
+var _String = &sLdlk
+
+var _StringMap = &s5fqj
+var _StringMap_key = &sitSt
+var _StringMap_value = &sSF18
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var _Token = &su3R1
+
+var GetLatestConfigurationRequest = &shoFz
+var GetLatestConfigurationRequest_ConfigurationToken = &siRgO
+
+var GetLatestConfigurationResponse = &sXSzQ
+var GetLatestConfigurationResponse_NextPollConfigurationToken = &svKqW
+var GetLatestConfigurationResponse_NextPollIntervalInSeconds = &sSn9l
+var GetLatestConfigurationResponse_ContentType = &sqrC7
+var GetLatestConfigurationResponse_Configuration = &sI2vb
+var GetLatestConfigurationResponse_VersionLabel = &szQ6i
+
+var StartConfigurationSessionRequest = &sGVYn
+var StartConfigurationSessionRequest_ApplicationIdentifier = &sBvK7
+var StartConfigurationSessionRequest_EnvironmentIdentifier = &sAQRD
+var StartConfigurationSessionRequest_ConfigurationProfileIdentifier = &syEyL
+var StartConfigurationSessionRequest_RequiredMinimumPollIntervalInSeconds = &sVmXE
+
+var StartConfigurationSessionResponse = &sHqnK
+var StartConfigurationSessionResponse_InitialConfigurationToken = &slhCH
+
+var AppConfigData = &smithy.ServiceSchema{Schema: &sp6lD, Version: "2021-11-11"}

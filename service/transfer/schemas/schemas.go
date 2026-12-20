@@ -4,5564 +4,4623 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreateAccess = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CreateAccess",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateAgreement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CreateAgreement",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateConnector = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CreateConnector",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CreateProfile",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateServer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CreateServer",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CreateUser",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateWebApp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CreateWebApp",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/createWebApp",
-	Code: 200})
-
-var CreateWorkflow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CreateWorkflow",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteAccess = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DeleteAccess",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteAgreement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DeleteAgreement",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteCertificate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DeleteCertificate",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteConnector = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DeleteConnector",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteHostKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DeleteHostKey",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DeleteProfile",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteServer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DeleteServer",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteSshPublicKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DeleteSshPublicKey",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DeleteUser",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteWebApp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DeleteWebApp",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/deleteWebApp",
-	Code: 200})
-
-var DeleteWebAppCustomization = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DeleteWebAppCustomization",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/deleteWebAppCustomization",
-	Code: 200})
-
-var DeleteWorkflow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DeleteWorkflow",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeAccess = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeAccess",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeAgreement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeAgreement",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeCertificate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeCertificate",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeConnector = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeConnector",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeExecution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeExecution",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeHostKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeHostKey",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeProfile",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeSecurityPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeSecurityPolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeServer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeServer",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeUser",
-}, smithy.ShapeTypeOperation, 0)
-
-var DescribeWebApp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeWebApp",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/describeWebApp",
-	Code: 200})
-
-var DescribeWebAppCustomization = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeWebAppCustomization",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/describeWebAppCustomization",
-	Code: 200})
-
-var DescribeWorkflow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeWorkflow",
-}, smithy.ShapeTypeOperation, 0)
-
-var ImportCertificate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ImportCertificate",
-}, smithy.ShapeTypeOperation, 0)
-
-var ImportHostKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ImportHostKey",
-}, smithy.ShapeTypeOperation, 0)
-
-var ImportSshPublicKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ImportSshPublicKey",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAccesses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListAccesses",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAgreements = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListAgreements",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListCertificates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListCertificates",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListConnectors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListConnectors",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListExecutions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListExecutions",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListFileTransferResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListFileTransferResults",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/listFileTransferResults",
-	Code: 200})
-
-var ListHostKeys = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListHostKeys",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListProfiles = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListProfiles",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListSecurityPolicies = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListSecurityPolicies",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListServers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListServers",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListUsers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListUsers",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListWebApps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListWebApps",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/listWebApps",
-	Code: 200})
-
-var ListWorkflows = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListWorkflows",
-}, smithy.ShapeTypeOperation, 0)
-
-var SendWorkflowStepState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SendWorkflowStepState",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartDirectoryListing = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "StartDirectoryListing",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartFileTransfer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "StartFileTransfer",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartRemoteDelete = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "StartRemoteDelete",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/startRemoteDelete",
-	Code: 200})
-
-var StartRemoteMove = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "StartRemoteMove",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/startRemoteMove",
-	Code: 200})
-
-var StartServer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "StartServer",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopServer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "StopServer",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var TestConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "TestConnection",
-}, smithy.ShapeTypeOperation, 0)
-
-var TestIdentityProvider = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "TestIdentityProvider",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateAccess = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateAccess",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateAgreement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateAgreement",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateCertificate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateCertificate",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateConnector = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateConnector",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateHostKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateHostKey",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateProfile",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateServer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateServer",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateUser",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateWebApp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateWebApp",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/updateWebApp",
-	Code: 200})
-
-var UpdateWebAppCustomization = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateWebAppCustomization",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/updateWebAppCustomization",
-	Code: 200})
-
-var _TransferService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "TransferService",
-}, smithy.ShapeTypeService, 0)
-
-var TransferService = smithy.NewServiceSchema(_TransferService, "2018-11-05")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403},
-	&smithytraits.AWSQueryError{ErrorCode: "AccessDenied",
-		StatusCode: 403})
-var AccessDeniedException_Message *smithy.Schema
-
-var _AddressAllocationId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "AddressAllocationId",
-}, smithy.ShapeTypeString, 0)
-
-var _AddressAllocationIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "AddressAllocationIds",
-}, smithy.ShapeTypeList, 1)
-var _AddressAllocationIds_member *smithy.Schema
-
-var _AgreementId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "AgreementId",
-}, smithy.ShapeTypeString, 0)
-
-var AgreementStatusType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "AgreementStatusType",
-}, smithy.ShapeTypeEnum, 2)
-var AgreementStatusType_ACTIVE *smithy.Schema
-
-var AgreementStatusType_INACTIVE *smithy.Schema
-
-var _Arn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "Arn",
-}, smithy.ShapeTypeString, 0)
-
-var As2AsyncMdnConnectorConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "As2AsyncMdnConnectorConfig",
-}, smithy.ShapeTypeStructure, 2)
-var As2AsyncMdnConnectorConfig_Url *smithy.Schema
-
-var As2AsyncMdnConnectorConfig_ServerIds *smithy.Schema
-
-var _As2AsyncMdnServerIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "As2AsyncMdnServerIds",
-}, smithy.ShapeTypeList, 1)
-var _As2AsyncMdnServerIds_member *smithy.Schema
-
-var As2ConnectorConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "As2ConnectorConfig",
-}, smithy.ShapeTypeStructure, 11)
-var As2ConnectorConfig_LocalProfileId *smithy.Schema
-
-var As2ConnectorConfig_PartnerProfileId *smithy.Schema
-
-var As2ConnectorConfig_MessageSubject *smithy.Schema
-
-var As2ConnectorConfig_Compression *smithy.Schema
-
-var As2ConnectorConfig_EncryptionAlgorithm *smithy.Schema
-
-var As2ConnectorConfig_SigningAlgorithm *smithy.Schema
-
-var As2ConnectorConfig_MdnSigningAlgorithm *smithy.Schema
-
-var As2ConnectorConfig_MdnResponse *smithy.Schema
-
-var As2ConnectorConfig_BasicAuthSecretId *smithy.Schema
-
-var As2ConnectorConfig_PreserveContentType *smithy.Schema
-
-var As2ConnectorConfig_AsyncMdnConfig *smithy.Schema
-
-var _As2ConnectorSecretId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "As2ConnectorSecretId",
-}, smithy.ShapeTypeString, 0)
-
-var _As2Id = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "As2Id",
-}, smithy.ShapeTypeString, 0)
-
-var As2Transport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "As2Transport",
-}, smithy.ShapeTypeEnum, 1)
-var As2Transport_HTTP *smithy.Schema
-
-var _As2Transports = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "As2Transports",
-}, smithy.ShapeTypeList, 1)
-var _As2Transports_member *smithy.Schema
-
-var _CallbackToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CallbackToken",
-}, smithy.ShapeTypeString, 0)
-
-var _CertDate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CertDate",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _Certificate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "Certificate",
-}, smithy.ShapeTypeString, 0)
-
-var _CertificateBodyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CertificateBodyType",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _CertificateChainType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CertificateChainType",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _CertificateId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CertificateId",
-}, smithy.ShapeTypeString, 0)
-
-var _CertificateIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CertificateIds",
-}, smithy.ShapeTypeList, 1)
-var _CertificateIds_member *smithy.Schema
-
-var CertificateStatusType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CertificateStatusType",
-}, smithy.ShapeTypeEnum, 3)
-var CertificateStatusType_ACTIVE *smithy.Schema
-
-var CertificateStatusType_PENDING_ROTATION *smithy.Schema
-
-var CertificateStatusType_INACTIVE *smithy.Schema
-
-var CertificateType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CertificateType",
-}, smithy.ShapeTypeEnum, 2)
-var CertificateType_CERTIFICATE *smithy.Schema
-
-var CertificateType_CERTIFICATE_WITH_PRIVATE_KEY *smithy.Schema
-
-var CertificateUsageType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CertificateUsageType",
-}, smithy.ShapeTypeEnum, 3)
-var CertificateUsageType_SIGNING *smithy.Schema
-
-var CertificateUsageType_ENCRYPTION *smithy.Schema
-
-var CertificateUsageType_TLS *smithy.Schema
-
-var _CertSerial = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CertSerial",
-}, smithy.ShapeTypeString, 0)
-
-var CompressionEnum = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CompressionEnum",
-}, smithy.ShapeTypeEnum, 2)
-var CompressionEnum_ZLIB *smithy.Schema
-
-var CompressionEnum_DISABLED *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConflictException_Message *smithy.Schema
-
-var ConnectorEgressConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ConnectorEgressConfig",
-}, smithy.ShapeTypeUnion, 1)
-var ConnectorEgressConfig_VpcLattice *smithy.Schema
-
-var ConnectorEgressType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ConnectorEgressType",
-}, smithy.ShapeTypeEnum, 2)
-var ConnectorEgressType_SERVICE_MANAGED *smithy.Schema
-
-var ConnectorEgressType_VPC_LATTICE *smithy.Schema
-
-var _ConnectorErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ConnectorErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var ConnectorFileTransferResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ConnectorFileTransferResult",
-}, smithy.ShapeTypeStructure, 4)
-var ConnectorFileTransferResult_FilePath *smithy.Schema
-
-var ConnectorFileTransferResult_StatusCode *smithy.Schema
-
-var ConnectorFileTransferResult_FailureCode *smithy.Schema
-
-var ConnectorFileTransferResult_FailureMessage *smithy.Schema
-
-var _ConnectorFileTransferResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ConnectorFileTransferResults",
-}, smithy.ShapeTypeList, 1)
-var _ConnectorFileTransferResults_member *smithy.Schema
-
-var _ConnectorId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ConnectorId",
-}, smithy.ShapeTypeString, 0)
-
-var _ConnectorSecurityPolicyName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ConnectorSecurityPolicyName",
-}, smithy.ShapeTypeString, 0)
-
-var ConnectorsIpAddressType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ConnectorsIpAddressType",
-}, smithy.ShapeTypeEnum, 2)
-var ConnectorsIpAddressType_IPV4 *smithy.Schema
-
-var ConnectorsIpAddressType_DUALSTACK *smithy.Schema
-
-var ConnectorStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ConnectorStatus",
-}, smithy.ShapeTypeEnum, 3)
-var ConnectorStatus_ACTIVE *smithy.Schema
-
-var ConnectorStatus_ERRORED *smithy.Schema
-
-var ConnectorStatus_PENDING *smithy.Schema
-
-var ConnectorVpcLatticeEgressConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ConnectorVpcLatticeEgressConfig",
-}, smithy.ShapeTypeStructure, 2)
-var ConnectorVpcLatticeEgressConfig_ResourceConfigurationArn *smithy.Schema
-
-var ConnectorVpcLatticeEgressConfig_PortNumber *smithy.Schema
-
-var CopyStepDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CopyStepDetails",
-}, smithy.ShapeTypeStructure, 4)
-var CopyStepDetails_Name *smithy.Schema
-
-var CopyStepDetails_DestinationFileLocation *smithy.Schema
-
-var CopyStepDetails_OverwriteExisting *smithy.Schema
-
-var CopyStepDetails_SourceFileLocation *smithy.Schema
-
-var CustomDirectoriesType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CustomDirectoriesType",
-}, smithy.ShapeTypeStructure, 5)
-var CustomDirectoriesType_FailedFilesDirectory *smithy.Schema
-
-var CustomDirectoriesType_MdnFilesDirectory *smithy.Schema
-
-var CustomDirectoriesType_PayloadFilesDirectory *smithy.Schema
-
-var CustomDirectoriesType_StatusFilesDirectory *smithy.Schema
-
-var CustomDirectoriesType_TemporaryFilesDirectory *smithy.Schema
-
-var CustomHttpHeader = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CustomHttpHeader",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var CustomHttpHeader_Key *smithy.Schema
-
-var CustomHttpHeader_Value *smithy.Schema
-
-var _CustomHttpHeaderKeyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CustomHttpHeaderKeyType",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _CustomHttpHeaders = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CustomHttpHeaders",
-}, smithy.ShapeTypeList, 1)
-var _CustomHttpHeaders_member *smithy.Schema
-
-var _CustomHttpHeaderValueType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CustomHttpHeaderValueType",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var CustomStepDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CustomStepDetails",
-}, smithy.ShapeTypeStructure, 4)
-var CustomStepDetails_Name *smithy.Schema
-
-var CustomStepDetails_Target *smithy.Schema
-
-var CustomStepDetails_TimeoutSeconds *smithy.Schema
-
-var CustomStepDetails_SourceFileLocation *smithy.Schema
-
-var CustomStepStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CustomStepStatus",
-}, smithy.ShapeTypeEnum, 2)
-var CustomStepStatus_SUCCESS *smithy.Schema
-
-var CustomStepStatus_FAILURE *smithy.Schema
-
-var _CustomStepTarget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CustomStepTarget",
-}, smithy.ShapeTypeString, 0)
-
-var _CustomStepTimeoutSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CustomStepTimeoutSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var _DateImported = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DateImported",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var DecryptStepDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DecryptStepDetails",
-}, smithy.ShapeTypeStructure, 5)
-var DecryptStepDetails_Name *smithy.Schema
-
-var DecryptStepDetails_Type *smithy.Schema
-
-var DecryptStepDetails_SourceFileLocation *smithy.Schema
-
-var DecryptStepDetails_OverwriteExisting *smithy.Schema
-
-var DecryptStepDetails_DestinationFileLocation *smithy.Schema
-
-var _DeleteId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DeleteId",
-}, smithy.ShapeTypeString, 0)
-
-var DeleteStepDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DeleteStepDetails",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteStepDetails_Name *smithy.Schema
-
-var DeleteStepDetails_SourceFileLocation *smithy.Schema
-
-var DescribedAccess = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribedAccess",
-}, smithy.ShapeTypeStructure, 7)
-var DescribedAccess_HomeDirectory *smithy.Schema
-
-var DescribedAccess_HomeDirectoryMappings *smithy.Schema
-
-var DescribedAccess_HomeDirectoryType *smithy.Schema
-
-var DescribedAccess_Policy *smithy.Schema
-
-var DescribedAccess_PosixProfile *smithy.Schema
-
-var DescribedAccess_Role *smithy.Schema
-
-var DescribedAccess_ExternalId *smithy.Schema
-
-var DescribedAgreement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribedAgreement",
-}, smithy.ShapeTypeStructure, 13)
-var DescribedAgreement_Arn *smithy.Schema
-
-var DescribedAgreement_AgreementId *smithy.Schema
-
-var DescribedAgreement_Description *smithy.Schema
-
-var DescribedAgreement_Status *smithy.Schema
-
-var DescribedAgreement_ServerId *smithy.Schema
-
-var DescribedAgreement_LocalProfileId *smithy.Schema
-
-var DescribedAgreement_PartnerProfileId *smithy.Schema
-
-var DescribedAgreement_BaseDirectory *smithy.Schema
-
-var DescribedAgreement_AccessRole *smithy.Schema
-
-var DescribedAgreement_Tags *smithy.Schema
-
-var DescribedAgreement_PreserveFilename *smithy.Schema
-
-var DescribedAgreement_EnforceMessageSigning *smithy.Schema
-
-var DescribedAgreement_CustomDirectories *smithy.Schema
-
-var DescribedCertificate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribedCertificate",
-}, smithy.ShapeTypeStructure, 14)
-var DescribedCertificate_Arn *smithy.Schema
-
-var DescribedCertificate_CertificateId *smithy.Schema
-
-var DescribedCertificate_Usage *smithy.Schema
-
-var DescribedCertificate_Status *smithy.Schema
-
-var DescribedCertificate_Certificate *smithy.Schema
-
-var DescribedCertificate_CertificateChain *smithy.Schema
-
-var DescribedCertificate_ActiveDate *smithy.Schema
-
-var DescribedCertificate_InactiveDate *smithy.Schema
-
-var DescribedCertificate_Serial *smithy.Schema
-
-var DescribedCertificate_NotBeforeDate *smithy.Schema
-
-var DescribedCertificate_NotAfterDate *smithy.Schema
-
-var DescribedCertificate_Type *smithy.Schema
-
-var DescribedCertificate_Description *smithy.Schema
-
-var DescribedCertificate_Tags *smithy.Schema
-
-var DescribedConnector = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribedConnector",
-}, smithy.ShapeTypeStructure, 15)
-var DescribedConnector_Arn *smithy.Schema
-
-var DescribedConnector_ConnectorId *smithy.Schema
-
-var DescribedConnector_Url *smithy.Schema
-
-var DescribedConnector_As2Config *smithy.Schema
-
-var DescribedConnector_AccessRole *smithy.Schema
-
-var DescribedConnector_LoggingRole *smithy.Schema
-
-var DescribedConnector_Tags *smithy.Schema
-
-var DescribedConnector_SftpConfig *smithy.Schema
-
-var DescribedConnector_ServiceManagedEgressIpAddresses *smithy.Schema
-
-var DescribedConnector_SecurityPolicyName *smithy.Schema
-
-var DescribedConnector_EgressConfig *smithy.Schema
-
-var DescribedConnector_EgressType *smithy.Schema
-
-var DescribedConnector_ErrorMessage *smithy.Schema
-
-var DescribedConnector_Status *smithy.Schema
-
-var DescribedConnector_IpAddressType *smithy.Schema
-
-var DescribedConnectorEgressConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribedConnectorEgressConfig",
-}, smithy.ShapeTypeUnion, 1)
-var DescribedConnectorEgressConfig_VpcLattice *smithy.Schema
-
-var DescribedConnectorVpcLatticeEgressConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribedConnectorVpcLatticeEgressConfig",
-}, smithy.ShapeTypeStructure, 2)
-var DescribedConnectorVpcLatticeEgressConfig_ResourceConfigurationArn *smithy.Schema
-
-var DescribedConnectorVpcLatticeEgressConfig_PortNumber *smithy.Schema
-
-var DescribedExecution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribedExecution",
-}, smithy.ShapeTypeStructure, 8)
-var DescribedExecution_ExecutionId *smithy.Schema
-
-var DescribedExecution_InitialFileLocation *smithy.Schema
-
-var DescribedExecution_ServiceMetadata *smithy.Schema
-
-var DescribedExecution_ExecutionRole *smithy.Schema
-
-var DescribedExecution_LoggingConfiguration *smithy.Schema
-
-var DescribedExecution_PosixProfile *smithy.Schema
-
-var DescribedExecution_Status *smithy.Schema
-
-var DescribedExecution_Results *smithy.Schema
-
-var DescribedHostKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribedHostKey",
-}, smithy.ShapeTypeStructure, 7)
-var DescribedHostKey_Arn *smithy.Schema
-
-var DescribedHostKey_HostKeyId *smithy.Schema
-
-var DescribedHostKey_HostKeyFingerprint *smithy.Schema
-
-var DescribedHostKey_Description *smithy.Schema
-
-var DescribedHostKey_Type *smithy.Schema
-
-var DescribedHostKey_DateImported *smithy.Schema
-
-var DescribedHostKey_Tags *smithy.Schema
-
-var DescribedIdentityCenterConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribedIdentityCenterConfig",
-}, smithy.ShapeTypeStructure, 3)
-var DescribedIdentityCenterConfig_ApplicationArn *smithy.Schema
-
-var DescribedIdentityCenterConfig_InstanceArn *smithy.Schema
-
-var DescribedIdentityCenterConfig_Role *smithy.Schema
-
-var DescribedProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribedProfile",
-}, smithy.ShapeTypeStructure, 6)
-var DescribedProfile_Arn *smithy.Schema
-
-var DescribedProfile_ProfileId *smithy.Schema
-
-var DescribedProfile_ProfileType *smithy.Schema
-
-var DescribedProfile_As2Id *smithy.Schema
-
-var DescribedProfile_CertificateIds *smithy.Schema
-
-var DescribedProfile_Tags *smithy.Schema
-
-var DescribedSecurityPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribedSecurityPolicy",
-}, smithy.ShapeTypeStructure, 9)
-var DescribedSecurityPolicy_Fips *smithy.Schema
-
-var DescribedSecurityPolicy_SecurityPolicyName *smithy.Schema
-
-var DescribedSecurityPolicy_SshCiphers *smithy.Schema
-
-var DescribedSecurityPolicy_SshKexs *smithy.Schema
-
-var DescribedSecurityPolicy_SshMacs *smithy.Schema
-
-var DescribedSecurityPolicy_TlsCiphers *smithy.Schema
-
-var DescribedSecurityPolicy_SshHostKeyAlgorithms *smithy.Schema
-
-var DescribedSecurityPolicy_Type *smithy.Schema
-
-var DescribedSecurityPolicy_Protocols *smithy.Schema
-
-var DescribedServer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribedServer",
-}, smithy.ShapeTypeStructure, 23)
-var DescribedServer_Arn *smithy.Schema
-
-var DescribedServer_Certificate *smithy.Schema
-
-var DescribedServer_ProtocolDetails *smithy.Schema
-
-var DescribedServer_Domain *smithy.Schema
-
-var DescribedServer_EndpointDetails *smithy.Schema
-
-var DescribedServer_EndpointType *smithy.Schema
-
-var DescribedServer_HostKeyFingerprint *smithy.Schema
-
-var DescribedServer_IdentityProviderDetails *smithy.Schema
-
-var DescribedServer_IdentityProviderType *smithy.Schema
-
-var DescribedServer_LoggingRole *smithy.Schema
-
-var DescribedServer_PostAuthenticationLoginBanner *smithy.Schema
-
-var DescribedServer_PreAuthenticationLoginBanner *smithy.Schema
-
-var DescribedServer_Protocols *smithy.Schema
-
-var DescribedServer_SecurityPolicyName *smithy.Schema
-
-var DescribedServer_ServerId *smithy.Schema
-
-var DescribedServer_State *smithy.Schema
-
-var DescribedServer_Tags *smithy.Schema
-
-var DescribedServer_UserCount *smithy.Schema
-
-var DescribedServer_WorkflowDetails *smithy.Schema
-
-var DescribedServer_StructuredLogDestinations *smithy.Schema
-
-var DescribedServer_S3StorageOptions *smithy.Schema
-
-var DescribedServer_As2ServiceManagedEgressIpAddresses *smithy.Schema
-
-var DescribedServer_IpAddressType *smithy.Schema
-
-var DescribedUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribedUser",
-}, smithy.ShapeTypeStructure, 10)
-var DescribedUser_Arn *smithy.Schema
-
-var DescribedUser_HomeDirectory *smithy.Schema
-
-var DescribedUser_HomeDirectoryMappings *smithy.Schema
-
-var DescribedUser_HomeDirectoryType *smithy.Schema
-
-var DescribedUser_Policy *smithy.Schema
-
-var DescribedUser_PosixProfile *smithy.Schema
-
-var DescribedUser_Role *smithy.Schema
-
-var DescribedUser_SshPublicKeys *smithy.Schema
-
-var DescribedUser_Tags *smithy.Schema
-
-var DescribedUser_UserName *smithy.Schema
-
-var DescribedWebApp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribedWebApp",
-}, smithy.ShapeTypeStructure, 10)
-var DescribedWebApp_Arn *smithy.Schema
-
-var DescribedWebApp_WebAppId *smithy.Schema
-
-var DescribedWebApp_DescribedIdentityProviderDetails *smithy.Schema
-
-var DescribedWebApp_AccessEndpoint *smithy.Schema
-
-var DescribedWebApp_WebAppEndpoint *smithy.Schema
-
-var DescribedWebApp_WebAppUnits *smithy.Schema
-
-var DescribedWebApp_Tags *smithy.Schema
-
-var DescribedWebApp_WebAppEndpointPolicy *smithy.Schema
-
-var DescribedWebApp_EndpointType *smithy.Schema
-
-var DescribedWebApp_DescribedEndpointDetails *smithy.Schema
-
-var DescribedWebAppCustomization = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribedWebAppCustomization",
-}, smithy.ShapeTypeStructure, 5)
-var DescribedWebAppCustomization_Arn *smithy.Schema
-
-var DescribedWebAppCustomization_WebAppId *smithy.Schema
-
-var DescribedWebAppCustomization_Title *smithy.Schema
-
-var DescribedWebAppCustomization_LogoFile *smithy.Schema
-
-var DescribedWebAppCustomization_FaviconFile *smithy.Schema
-
-var DescribedWebAppEndpointDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribedWebAppEndpointDetails",
-}, smithy.ShapeTypeUnion, 1)
-var DescribedWebAppEndpointDetails_Vpc *smithy.Schema
-
-var DescribedWebAppIdentityProviderDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribedWebAppIdentityProviderDetails",
-}, smithy.ShapeTypeUnion, 1)
-var DescribedWebAppIdentityProviderDetails_IdentityCenterConfig *smithy.Schema
-
-var DescribedWebAppVpcConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribedWebAppVpcConfig",
-}, smithy.ShapeTypeStructure, 3)
-var DescribedWebAppVpcConfig_SubnetIds *smithy.Schema
-
-var DescribedWebAppVpcConfig_VpcId *smithy.Schema
-
-var DescribedWebAppVpcConfig_VpcEndpointId *smithy.Schema
-
-var DescribedWorkflow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribedWorkflow",
-}, smithy.ShapeTypeStructure, 6)
-var DescribedWorkflow_Arn *smithy.Schema
-
-var DescribedWorkflow_Description *smithy.Schema
-
-var DescribedWorkflow_Steps *smithy.Schema
-
-var DescribedWorkflow_OnExceptionSteps *smithy.Schema
-
-var DescribedWorkflow_WorkflowId *smithy.Schema
-
-var DescribedWorkflow_Tags *smithy.Schema
-
-var _Description = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "Description",
-}, smithy.ShapeTypeString, 0)
-
-var _DirectoryId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DirectoryId",
-}, smithy.ShapeTypeString, 0)
-
-var DirectoryListingOptimization = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DirectoryListingOptimization",
-}, smithy.ShapeTypeEnum, 2)
-var DirectoryListingOptimization_ENABLED *smithy.Schema
-
-var DirectoryListingOptimization_DISABLED *smithy.Schema
-
-var Domain = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "Domain",
-}, smithy.ShapeTypeEnum, 2)
-var Domain_S3 *smithy.Schema
-
-var Domain_EFS *smithy.Schema
-
-var EfsFileLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "EfsFileLocation",
-}, smithy.ShapeTypeStructure, 2)
-var EfsFileLocation_FileSystemId *smithy.Schema
-
-var EfsFileLocation_Path *smithy.Schema
-
-var _EfsFileSystemId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "EfsFileSystemId",
-}, smithy.ShapeTypeString, 0)
-
-var _EfsPath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "EfsPath",
-}, smithy.ShapeTypeString, 0)
-
-var EncryptionAlg = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "EncryptionAlg",
-}, smithy.ShapeTypeEnum, 5)
-var EncryptionAlg_AES128_CBC *smithy.Schema
-
-var EncryptionAlg_AES192_CBC *smithy.Schema
-
-var EncryptionAlg_AES256_CBC *smithy.Schema
-
-var EncryptionAlg_DES_EDE3_CBC *smithy.Schema
-
-var EncryptionAlg_NONE *smithy.Schema
-
-var EncryptionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "EncryptionType",
-}, smithy.ShapeTypeEnum, 1)
-var EncryptionType_PGP *smithy.Schema
-
-var EndpointDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "EndpointDetails",
-}, smithy.ShapeTypeStructure, 5)
-var EndpointDetails_AddressAllocationIds *smithy.Schema
-
-var EndpointDetails_SubnetIds *smithy.Schema
-
-var EndpointDetails_VpcEndpointId *smithy.Schema
-
-var EndpointDetails_VpcId *smithy.Schema
-
-var EndpointDetails_SecurityGroupIds *smithy.Schema
-
-var EndpointType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "EndpointType",
-}, smithy.ShapeTypeEnum, 3)
-var EndpointType_PUBLIC *smithy.Schema
-
-var EndpointType_VPC *smithy.Schema
-
-var EndpointType_VPC_ENDPOINT *smithy.Schema
-
-var EnforceMessageSigningType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "EnforceMessageSigningType",
-}, smithy.ShapeTypeEnum, 2)
-var EnforceMessageSigningType_ENABLED *smithy.Schema
-
-var EnforceMessageSigningType_DISABLED *smithy.Schema
-
-var ExecutionError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ExecutionError",
-}, smithy.ShapeTypeStructure, 2)
-var ExecutionError_Type *smithy.Schema
-
-var ExecutionError_Message *smithy.Schema
-
-var _ExecutionErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ExecutionErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var ExecutionErrorType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ExecutionErrorType",
-}, smithy.ShapeTypeEnum, 8)
-var ExecutionErrorType_PERMISSION_DENIED *smithy.Schema
-
-var ExecutionErrorType_CUSTOM_STEP_FAILED *smithy.Schema
-
-var ExecutionErrorType_THROTTLED *smithy.Schema
-
-var ExecutionErrorType_ALREADY_EXISTS *smithy.Schema
-
-var ExecutionErrorType_NOT_FOUND *smithy.Schema
-
-var ExecutionErrorType_BAD_REQUEST *smithy.Schema
-
-var ExecutionErrorType_TIMEOUT *smithy.Schema
-
-var ExecutionErrorType_INTERNAL_SERVER_ERROR *smithy.Schema
-
-var _ExecutionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ExecutionId",
-}, smithy.ShapeTypeString, 0)
-
-var ExecutionResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ExecutionResults",
-}, smithy.ShapeTypeStructure, 2)
-var ExecutionResults_Steps *smithy.Schema
-
-var ExecutionResults_OnExceptionSteps *smithy.Schema
-
-var ExecutionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ExecutionStatus",
-}, smithy.ShapeTypeEnum, 4)
-var ExecutionStatus_IN_PROGRESS *smithy.Schema
-
-var ExecutionStatus_COMPLETED *smithy.Schema
-
-var ExecutionStatus_EXCEPTION *smithy.Schema
-
-var ExecutionStatus_HANDLING_EXCEPTION *smithy.Schema
-
-var ExecutionStepResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ExecutionStepResult",
-}, smithy.ShapeTypeStructure, 3)
-var ExecutionStepResult_StepType *smithy.Schema
-
-var ExecutionStepResult_Outputs *smithy.Schema
-
-var ExecutionStepResult_Error *smithy.Schema
-
-var _ExecutionStepResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ExecutionStepResults",
-}, smithy.ShapeTypeList, 1)
-var _ExecutionStepResults_member *smithy.Schema
-
-var _ExternalId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ExternalId",
-}, smithy.ShapeTypeString, 0)
-
-var _FailureCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "FailureCode",
-}, smithy.ShapeTypeString, 0)
-
-var FileLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "FileLocation",
-}, smithy.ShapeTypeStructure, 2)
-var FileLocation_S3FileLocation *smithy.Schema
-
-var FileLocation_EfsFileLocation *smithy.Schema
-
-var _FilePath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "FilePath",
-}, smithy.ShapeTypeString, 0)
-
-var _FilePaths = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "FilePaths",
-}, smithy.ShapeTypeList, 1)
-var _FilePaths_member *smithy.Schema
-
-var _Fips = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "Fips",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _Function = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "Function",
-}, smithy.ShapeTypeString, 0)
-
-var _HomeDirectory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "HomeDirectory",
-}, smithy.ShapeTypeString, 0)
-
-var HomeDirectoryMapEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "HomeDirectoryMapEntry",
-}, smithy.ShapeTypeStructure, 3)
-var HomeDirectoryMapEntry_Entry *smithy.Schema
-
-var HomeDirectoryMapEntry_Target *smithy.Schema
-
-var HomeDirectoryMapEntry_Type *smithy.Schema
-
-var _HomeDirectoryMappings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "HomeDirectoryMappings",
-}, smithy.ShapeTypeList, 1)
-var _HomeDirectoryMappings_member *smithy.Schema
-
-var HomeDirectoryType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "HomeDirectoryType",
-}, smithy.ShapeTypeEnum, 2)
-var HomeDirectoryType_PATH *smithy.Schema
-
-var HomeDirectoryType_LOGICAL *smithy.Schema
-
-var _HostKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "HostKey",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _HostKeyDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "HostKeyDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _HostKeyFingerprint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "HostKeyFingerprint",
-}, smithy.ShapeTypeString, 0)
-
-var _HostKeyId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "HostKeyId",
-}, smithy.ShapeTypeString, 0)
-
-var _HostKeyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "HostKeyType",
-}, smithy.ShapeTypeString, 0)
-
-var _IdentityCenterApplicationArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "IdentityCenterApplicationArn",
-}, smithy.ShapeTypeString, 0)
-
-var IdentityCenterConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "IdentityCenterConfig",
-}, smithy.ShapeTypeStructure, 2)
-var IdentityCenterConfig_InstanceArn *smithy.Schema
-
-var IdentityCenterConfig_Role *smithy.Schema
-
-var _IdentityCenterInstanceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "IdentityCenterInstanceArn",
-}, smithy.ShapeTypeString, 0)
-
-var IdentityProviderDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "IdentityProviderDetails",
-}, smithy.ShapeTypeStructure, 5)
-var IdentityProviderDetails_Url *smithy.Schema
-
-var IdentityProviderDetails_InvocationRole *smithy.Schema
-
-var IdentityProviderDetails_DirectoryId *smithy.Schema
-
-var IdentityProviderDetails_Function *smithy.Schema
-
-var IdentityProviderDetails_SftpAuthenticationMethods *smithy.Schema
-
-var IdentityProviderType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "IdentityProviderType",
-}, smithy.ShapeTypeEnum, 4)
-var IdentityProviderType_SERVICE_MANAGED *smithy.Schema
-
-var IdentityProviderType_API_GATEWAY *smithy.Schema
-
-var IdentityProviderType_AWS_DIRECTORY_SERVICE *smithy.Schema
-
-var IdentityProviderType_AWS_LAMBDA *smithy.Schema
-
-var InputFileLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "InputFileLocation",
-}, smithy.ShapeTypeStructure, 2)
-var InputFileLocation_S3FileLocation *smithy.Schema
-
-var InputFileLocation_EfsFileLocation *smithy.Schema
-
-var InternalServiceError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "InternalServiceError",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 503})
-var InternalServiceError_Message *smithy.Schema
-
-var InvalidNextTokenException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "InvalidNextTokenException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidNextTokenException_Message *smithy.Schema
-
-var InvalidRequestException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "InvalidRequestException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidRequestException_Message *smithy.Schema
-
-var IpAddressType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "IpAddressType",
-}, smithy.ShapeTypeEnum, 2)
-var IpAddressType_IPV4 *smithy.Schema
-
-var IpAddressType_DUALSTACK *smithy.Schema
-
-var ListedAccess = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListedAccess",
-}, smithy.ShapeTypeStructure, 4)
-var ListedAccess_HomeDirectory *smithy.Schema
-
-var ListedAccess_HomeDirectoryType *smithy.Schema
-
-var ListedAccess_Role *smithy.Schema
-
-var ListedAccess_ExternalId *smithy.Schema
-
-var _ListedAccesses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListedAccesses",
-}, smithy.ShapeTypeList, 1)
-var _ListedAccesses_member *smithy.Schema
-
-var ListedAgreement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListedAgreement",
-}, smithy.ShapeTypeStructure, 7)
-var ListedAgreement_Arn *smithy.Schema
-
-var ListedAgreement_AgreementId *smithy.Schema
-
-var ListedAgreement_Description *smithy.Schema
-
-var ListedAgreement_Status *smithy.Schema
-
-var ListedAgreement_ServerId *smithy.Schema
-
-var ListedAgreement_LocalProfileId *smithy.Schema
-
-var ListedAgreement_PartnerProfileId *smithy.Schema
-
-var _ListedAgreements = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListedAgreements",
-}, smithy.ShapeTypeList, 1)
-var _ListedAgreements_member *smithy.Schema
-
-var ListedCertificate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListedCertificate",
-}, smithy.ShapeTypeStructure, 8)
-var ListedCertificate_Arn *smithy.Schema
-
-var ListedCertificate_CertificateId *smithy.Schema
-
-var ListedCertificate_Usage *smithy.Schema
-
-var ListedCertificate_Status *smithy.Schema
-
-var ListedCertificate_ActiveDate *smithy.Schema
-
-var ListedCertificate_InactiveDate *smithy.Schema
-
-var ListedCertificate_Type *smithy.Schema
-
-var ListedCertificate_Description *smithy.Schema
-
-var _ListedCertificates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListedCertificates",
-}, smithy.ShapeTypeList, 1)
-var _ListedCertificates_member *smithy.Schema
-
-var ListedConnector = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListedConnector",
-}, smithy.ShapeTypeStructure, 3)
-var ListedConnector_Arn *smithy.Schema
-
-var ListedConnector_ConnectorId *smithy.Schema
-
-var ListedConnector_Url *smithy.Schema
-
-var _ListedConnectors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListedConnectors",
-}, smithy.ShapeTypeList, 1)
-var _ListedConnectors_member *smithy.Schema
-
-var ListedExecution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListedExecution",
-}, smithy.ShapeTypeStructure, 4)
-var ListedExecution_ExecutionId *smithy.Schema
-
-var ListedExecution_InitialFileLocation *smithy.Schema
-
-var ListedExecution_ServiceMetadata *smithy.Schema
-
-var ListedExecution_Status *smithy.Schema
-
-var _ListedExecutions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListedExecutions",
-}, smithy.ShapeTypeList, 1)
-var _ListedExecutions_member *smithy.Schema
-
-var ListedHostKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListedHostKey",
-}, smithy.ShapeTypeStructure, 6)
-var ListedHostKey_Arn *smithy.Schema
-
-var ListedHostKey_HostKeyId *smithy.Schema
-
-var ListedHostKey_Fingerprint *smithy.Schema
-
-var ListedHostKey_Description *smithy.Schema
-
-var ListedHostKey_Type *smithy.Schema
-
-var ListedHostKey_DateImported *smithy.Schema
-
-var _ListedHostKeys = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListedHostKeys",
-}, smithy.ShapeTypeList, 1)
-var _ListedHostKeys_member *smithy.Schema
-
-var ListedProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListedProfile",
-}, smithy.ShapeTypeStructure, 4)
-var ListedProfile_Arn *smithy.Schema
-
-var ListedProfile_ProfileId *smithy.Schema
-
-var ListedProfile_As2Id *smithy.Schema
-
-var ListedProfile_ProfileType *smithy.Schema
-
-var _ListedProfiles = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListedProfiles",
-}, smithy.ShapeTypeList, 1)
-var _ListedProfiles_member *smithy.Schema
-
-var ListedServer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListedServer",
-}, smithy.ShapeTypeStructure, 8)
-var ListedServer_Arn *smithy.Schema
-
-var ListedServer_Domain *smithy.Schema
-
-var ListedServer_IdentityProviderType *smithy.Schema
-
-var ListedServer_EndpointType *smithy.Schema
-
-var ListedServer_LoggingRole *smithy.Schema
-
-var ListedServer_ServerId *smithy.Schema
-
-var ListedServer_State *smithy.Schema
-
-var ListedServer_UserCount *smithy.Schema
-
-var _ListedServers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListedServers",
-}, smithy.ShapeTypeList, 1)
-var _ListedServers_member *smithy.Schema
-
-var ListedUser = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListedUser",
-}, smithy.ShapeTypeStructure, 6)
-var ListedUser_Arn *smithy.Schema
-
-var ListedUser_HomeDirectory *smithy.Schema
-
-var ListedUser_HomeDirectoryType *smithy.Schema
-
-var ListedUser_Role *smithy.Schema
-
-var ListedUser_SshPublicKeyCount *smithy.Schema
-
-var ListedUser_UserName *smithy.Schema
-
-var _ListedUsers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListedUsers",
-}, smithy.ShapeTypeList, 1)
-var _ListedUsers_member *smithy.Schema
-
-var ListedWebApp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListedWebApp",
-}, smithy.ShapeTypeStructure, 5)
-var ListedWebApp_Arn *smithy.Schema
-
-var ListedWebApp_WebAppId *smithy.Schema
-
-var ListedWebApp_AccessEndpoint *smithy.Schema
-
-var ListedWebApp_WebAppEndpoint *smithy.Schema
-
-var ListedWebApp_EndpointType *smithy.Schema
-
-var _ListedWebApps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListedWebApps",
-}, smithy.ShapeTypeList, 1)
-var _ListedWebApps_member *smithy.Schema
-
-var ListedWorkflow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListedWorkflow",
-}, smithy.ShapeTypeStructure, 3)
-var ListedWorkflow_WorkflowId *smithy.Schema
-
-var ListedWorkflow_Description *smithy.Schema
-
-var ListedWorkflow_Arn *smithy.Schema
-
-var _ListedWorkflows = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListedWorkflows",
-}, smithy.ShapeTypeList, 1)
-var _ListedWorkflows_member *smithy.Schema
-
-var _ListingId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListingId",
-}, smithy.ShapeTypeString, 0)
-
-var LoggingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "LoggingConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var LoggingConfiguration_LoggingRole *smithy.Schema
-
-var LoggingConfiguration_LogGroupName *smithy.Schema
-
-var _LogGroupName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "LogGroupName",
-}, smithy.ShapeTypeString, 0)
-
-var _MapEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "MapEntry",
-}, smithy.ShapeTypeString, 0)
-
-var _MapTarget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "MapTarget",
-}, smithy.ShapeTypeString, 0)
-
-var MapType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "MapType",
-}, smithy.ShapeTypeEnum, 2)
-var MapType_FILE *smithy.Schema
-
-var MapType_DIRECTORY *smithy.Schema
-
-var _MaxConcurrentConnections = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "MaxConcurrentConnections",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxItems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "MaxItems",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var MdnResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "MdnResponse",
-}, smithy.ShapeTypeEnum, 3)
-var MdnResponse_SYNC *smithy.Schema
-
-var MdnResponse_NONE *smithy.Schema
-
-var MdnResponse_ASYNC *smithy.Schema
-
-var MdnSigningAlg = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "MdnSigningAlg",
-}, smithy.ShapeTypeEnum, 6)
-var MdnSigningAlg_SHA256 *smithy.Schema
-
-var MdnSigningAlg_SHA384 *smithy.Schema
-
-var MdnSigningAlg_SHA512 *smithy.Schema
-
-var MdnSigningAlg_SHA1 *smithy.Schema
-
-var MdnSigningAlg_NONE *smithy.Schema
-
-var MdnSigningAlg_DEFAULT *smithy.Schema
-
-var _Message = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "Message",
-}, smithy.ShapeTypeString, 0)
-
-var _MessageSubject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "MessageSubject",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _MoveId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "MoveId",
-}, smithy.ShapeTypeString, 0)
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var _NullableRole = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "NullableRole",
-}, smithy.ShapeTypeString, 0)
-
-var _OnPartialUploadWorkflowDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "OnPartialUploadWorkflowDetails",
-}, smithy.ShapeTypeList, 1)
-var _OnPartialUploadWorkflowDetails_member *smithy.Schema
-
-var _OnUploadWorkflowDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "OnUploadWorkflowDetails",
-}, smithy.ShapeTypeList, 1)
-var _OnUploadWorkflowDetails_member *smithy.Schema
-
-var _OutputFileName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "OutputFileName",
-}, smithy.ShapeTypeString, 0)
-
-var OverwriteExisting = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "OverwriteExisting",
-}, smithy.ShapeTypeEnum, 2)
-var OverwriteExisting_TRUE *smithy.Schema
-
-var OverwriteExisting_FALSE *smithy.Schema
-
-var _PassiveIp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "PassiveIp",
-}, smithy.ShapeTypeString, 0)
-
-var _Policy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "Policy",
-}, smithy.ShapeTypeString, 0)
-
-var _PosixId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "PosixId",
-}, smithy.ShapeTypeLong, 0)
-
-var PosixProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "PosixProfile",
-}, smithy.ShapeTypeStructure, 3)
-var PosixProfile_Uid *smithy.Schema
-
-var PosixProfile_Gid *smithy.Schema
-
-var PosixProfile_SecondaryGids *smithy.Schema
-
-var _PostAuthenticationLoginBanner = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "PostAuthenticationLoginBanner",
-}, smithy.ShapeTypeString, 0)
-
-var _PreAuthenticationLoginBanner = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "PreAuthenticationLoginBanner",
-}, smithy.ShapeTypeString, 0)
-
-var PreserveContentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "PreserveContentType",
-}, smithy.ShapeTypeEnum, 2)
-var PreserveContentType_ENABLED *smithy.Schema
-
-var PreserveContentType_DISABLED *smithy.Schema
-
-var PreserveFilenameType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "PreserveFilenameType",
-}, smithy.ShapeTypeEnum, 2)
-var PreserveFilenameType_ENABLED *smithy.Schema
-
-var PreserveFilenameType_DISABLED *smithy.Schema
-
-var _PrivateKeyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "PrivateKeyType",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _ProfileId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ProfileId",
-}, smithy.ShapeTypeString, 0)
-
-var ProfileType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ProfileType",
-}, smithy.ShapeTypeEnum, 2)
-var ProfileType_LOCAL *smithy.Schema
-
-var ProfileType_PARTNER *smithy.Schema
-
-var Protocol = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "Protocol",
-}, smithy.ShapeTypeEnum, 4)
-var Protocol_SFTP *smithy.Schema
-
-var Protocol_FTP *smithy.Schema
-
-var Protocol_FTPS *smithy.Schema
-
-var Protocol_AS2 *smithy.Schema
-
-var ProtocolDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ProtocolDetails",
-}, smithy.ShapeTypeStructure, 5)
-var ProtocolDetails_PassiveIp *smithy.Schema
-
-var ProtocolDetails_TlsSessionResumptionMode *smithy.Schema
-
-var ProtocolDetails_SetStatOption *smithy.Schema
-
-var ProtocolDetails_As2Transports *smithy.Schema
-
-var ProtocolDetails_ProxyConfig *smithy.Schema
-
-var _Protocols = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "Protocols",
-}, smithy.ShapeTypeList, 1)
-var _Protocols_member *smithy.Schema
-
-var ProxyConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ProxyConfig",
-}, smithy.ShapeTypeStructure, 1)
-var ProxyConfig_SftpMode *smithy.Schema
-
-var ProxyMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ProxyMode",
-}, smithy.ShapeTypeEnum, 2)
-var ProxyMode_NONE *smithy.Schema
-
-var ProxyMode_PROXY_PROTOCOL_V2_ENFORCED *smithy.Schema
-
-var _Resource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "Resource",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceExistsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ResourceExistsException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 409})
-var ResourceExistsException_Message *smithy.Schema
-
-var ResourceExistsException_Resource *smithy.Schema
-
-var ResourceExistsException_ResourceType *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_Message *smithy.Schema
-
-var ResourceNotFoundException_Resource *smithy.Schema
-
-var ResourceNotFoundException_ResourceType *smithy.Schema
-
-var _ResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ResourceType",
-}, smithy.ShapeTypeString, 0)
-
-var _Response = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "Response",
-}, smithy.ShapeTypeString, 0)
-
-var _RetryAfterSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "RetryAfterSeconds",
-}, smithy.ShapeTypeString, 0)
-
-var _Role = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "Role",
-}, smithy.ShapeTypeString, 0)
-
-var _S3Bucket = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "S3Bucket",
-}, smithy.ShapeTypeString, 0)
-
-var _S3Etag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "S3Etag",
-}, smithy.ShapeTypeString, 0)
-
-var S3FileLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "S3FileLocation",
-}, smithy.ShapeTypeStructure, 4)
-var S3FileLocation_Bucket *smithy.Schema
-
-var S3FileLocation_Key *smithy.Schema
-
-var S3FileLocation_VersionId *smithy.Schema
-
-var S3FileLocation_Etag *smithy.Schema
-
-var S3InputFileLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "S3InputFileLocation",
-}, smithy.ShapeTypeStructure, 2)
-var S3InputFileLocation_Bucket *smithy.Schema
-
-var S3InputFileLocation_Key *smithy.Schema
-
-var _S3Key = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "S3Key",
-}, smithy.ShapeTypeString, 0)
-
-var S3StorageOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "S3StorageOptions",
-}, smithy.ShapeTypeStructure, 1)
-var S3StorageOptions_DirectoryListingOptimization *smithy.Schema
-
-var S3Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "S3Tag",
-}, smithy.ShapeTypeStructure, 2)
-var S3Tag_Key *smithy.Schema
-
-var S3Tag_Value *smithy.Schema
-
-var _S3TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "S3TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _S3Tags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "S3Tags",
-}, smithy.ShapeTypeList, 1)
-var _S3Tags_member *smithy.Schema
-
-var _S3TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "S3TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var _S3VersionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "S3VersionId",
-}, smithy.ShapeTypeString, 0)
-
-var _SecondaryGids = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SecondaryGids",
-}, smithy.ShapeTypeList, 1)
-var _SecondaryGids_member *smithy.Schema
-
-var _SecretId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SecretId",
-}, smithy.ShapeTypeString, 0)
-
-var _SecretVersionStage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SecretVersionStage",
-}, smithy.ShapeTypeString, 0)
-
-var _SecretVersionStageList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SecretVersionStageList",
-}, smithy.ShapeTypeList, 1)
-var _SecretVersionStageList_member *smithy.Schema
-
-var _SecurityGroupId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SecurityGroupId",
-}, smithy.ShapeTypeString, 0)
-
-var _SecurityGroupIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SecurityGroupIds",
-}, smithy.ShapeTypeList, 1)
-var _SecurityGroupIds_member *smithy.Schema
-
-var _SecurityPolicyName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SecurityPolicyName",
-}, smithy.ShapeTypeString, 0)
-
-var _SecurityPolicyNames = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SecurityPolicyNames",
-}, smithy.ShapeTypeList, 1)
-var _SecurityPolicyNames_member *smithy.Schema
-
-var _SecurityPolicyOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SecurityPolicyOption",
-}, smithy.ShapeTypeString, 0)
-
-var _SecurityPolicyOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SecurityPolicyOptions",
-}, smithy.ShapeTypeList, 1)
-var _SecurityPolicyOptions_member *smithy.Schema
-
-var SecurityPolicyProtocol = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SecurityPolicyProtocol",
-}, smithy.ShapeTypeEnum, 2)
-var SecurityPolicyProtocol_SFTP *smithy.Schema
-
-var SecurityPolicyProtocol_FTPS *smithy.Schema
-
-var _SecurityPolicyProtocols = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SecurityPolicyProtocols",
-}, smithy.ShapeTypeList, 1)
-var _SecurityPolicyProtocols_member *smithy.Schema
-
-var SecurityPolicyResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SecurityPolicyResourceType",
-}, smithy.ShapeTypeEnum, 2)
-var SecurityPolicyResourceType_SERVER *smithy.Schema
-
-var SecurityPolicyResourceType_CONNECTOR *smithy.Schema
-
-var _ServerId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ServerId",
-}, smithy.ShapeTypeString, 0)
-
-var _ServiceErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ServiceErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _ServiceManagedEgressIpAddress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ServiceManagedEgressIpAddress",
-}, smithy.ShapeTypeString, 0)
-
-var _ServiceManagedEgressIpAddresses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ServiceManagedEgressIpAddresses",
-}, smithy.ShapeTypeList, 1)
-var _ServiceManagedEgressIpAddresses_member *smithy.Schema
-
-var ServiceMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ServiceMetadata",
-}, smithy.ShapeTypeStructure, 1)
-var ServiceMetadata_UserDetails *smithy.Schema
-
-var ServiceUnavailableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ServiceUnavailableException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 503},
-	&smithytraits.AWSQueryError{ErrorCode: "ServiceUnavailable",
-		StatusCode: 503})
-var ServiceUnavailableException_Message *smithy.Schema
-
-var _SessionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SessionId",
-}, smithy.ShapeTypeString, 0)
-
-var SetStatOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SetStatOption",
-}, smithy.ShapeTypeEnum, 2)
-var SetStatOption_DEFAULT *smithy.Schema
-
-var SetStatOption_ENABLE_NO_OP *smithy.Schema
-
-var SftpAuthenticationMethods = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SftpAuthenticationMethods",
-}, smithy.ShapeTypeEnum, 4)
-var SftpAuthenticationMethods_PASSWORD *smithy.Schema
-
-var SftpAuthenticationMethods_PUBLIC_KEY *smithy.Schema
-
-var SftpAuthenticationMethods_PUBLIC_KEY_OR_PASSWORD *smithy.Schema
-
-var SftpAuthenticationMethods_PUBLIC_KEY_AND_PASSWORD *smithy.Schema
-
-var SftpConnectorConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SftpConnectorConfig",
-}, smithy.ShapeTypeStructure, 4)
-var SftpConnectorConfig_UserSecretId *smithy.Schema
-
-var SftpConnectorConfig_TrustedHostKeys *smithy.Schema
-
-var SftpConnectorConfig_MaxConcurrentConnections *smithy.Schema
-
-var SftpConnectorConfig_OrderedUserSecretVersionStages *smithy.Schema
-
-var SftpConnectorConnectionDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SftpConnectorConnectionDetails",
-}, smithy.ShapeTypeStructure, 1)
-var SftpConnectorConnectionDetails_HostKey *smithy.Schema
-
-var _SftpConnectorHostKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SftpConnectorHostKey",
-}, smithy.ShapeTypeString, 0)
-
-var _SftpConnectorTrustedHostKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SftpConnectorTrustedHostKey",
-}, smithy.ShapeTypeString, 0)
-
-var _SftpConnectorTrustedHostKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SftpConnectorTrustedHostKeyList",
-}, smithy.ShapeTypeList, 1)
-var _SftpConnectorTrustedHostKeyList_member *smithy.Schema
-
-var _SftpPort = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SftpPort",
-}, smithy.ShapeTypeInteger, 0)
-
-var SigningAlg = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SigningAlg",
-}, smithy.ShapeTypeEnum, 5)
-var SigningAlg_SHA256 *smithy.Schema
-
-var SigningAlg_SHA384 *smithy.Schema
-
-var SigningAlg_SHA512 *smithy.Schema
-
-var SigningAlg_SHA1 *smithy.Schema
-
-var SigningAlg_NONE *smithy.Schema
-
-var _SourceFileLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SourceFileLocation",
-}, smithy.ShapeTypeString, 0)
-
-var _SourceIp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SourceIp",
-}, smithy.ShapeTypeString, 0)
-
-var SshPublicKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SshPublicKey",
-}, smithy.ShapeTypeStructure, 3)
-var SshPublicKey_DateImported *smithy.Schema
-
-var SshPublicKey_SshPublicKeyBody *smithy.Schema
-
-var SshPublicKey_SshPublicKeyId *smithy.Schema
-
-var _SshPublicKeyBody = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SshPublicKeyBody",
-}, smithy.ShapeTypeString, 0)
-
-var _SshPublicKeyCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SshPublicKeyCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var _SshPublicKeyId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SshPublicKeyId",
-}, smithy.ShapeTypeString, 0)
-
-var _SshPublicKeys = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SshPublicKeys",
-}, smithy.ShapeTypeList, 1)
-var _SshPublicKeys_member *smithy.Schema
-
-var State = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "State",
-}, smithy.ShapeTypeEnum, 6)
-var State_OFFLINE *smithy.Schema
-
-var State_ONLINE *smithy.Schema
-
-var State_STARTING *smithy.Schema
-
-var State_STOPPING *smithy.Schema
-
-var State_START_FAILED *smithy.Schema
-
-var State_STOP_FAILED *smithy.Schema
-
-var _Status = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "Status",
-}, smithy.ShapeTypeString, 0)
-
-var _StatusCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "StatusCode",
-}, smithy.ShapeTypeInteger, 0)
-
-var _StepResultOutputsJson = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "StepResultOutputsJson",
-}, smithy.ShapeTypeString, 0)
-
-var _StructuredLogDestinations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "StructuredLogDestinations",
-}, smithy.ShapeTypeList, 1)
-var _StructuredLogDestinations_member *smithy.Schema
-
-var _SubnetId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SubnetId",
-}, smithy.ShapeTypeString, 0)
-
-var _SubnetIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SubnetIds",
-}, smithy.ShapeTypeList, 1)
-var _SubnetIds_member *smithy.Schema
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeys = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "TagKeys",
-}, smithy.ShapeTypeList, 1)
-var _TagKeys_member *smithy.Schema
-
-var _Tags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "Tags",
-}, smithy.ShapeTypeList, 1)
-var _Tags_member *smithy.Schema
-
-var TagStepDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "TagStepDetails",
-}, smithy.ShapeTypeStructure, 3)
-var TagStepDetails_Name *smithy.Schema
-
-var TagStepDetails_Tags *smithy.Schema
-
-var TagStepDetails_SourceFileLocation *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_RetryAfterSeconds *smithy.Schema
-
-var TlsSessionResumptionMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "TlsSessionResumptionMode",
-}, smithy.ShapeTypeEnum, 3)
-var TlsSessionResumptionMode_DISABLED *smithy.Schema
-
-var TlsSessionResumptionMode_ENABLED *smithy.Schema
-
-var TlsSessionResumptionMode_ENFORCED *smithy.Schema
-
-var _TransferId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "TransferId",
-}, smithy.ShapeTypeString, 0)
-
-var TransferTableStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "TransferTableStatus",
-}, smithy.ShapeTypeEnum, 4)
-var TransferTableStatus_QUEUED *smithy.Schema
-
-var TransferTableStatus_IN_PROGRESS *smithy.Schema
-
-var TransferTableStatus_COMPLETED *smithy.Schema
-
-var TransferTableStatus_FAILED *smithy.Schema
-
-var UpdateConnectorEgressConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateConnectorEgressConfig",
-}, smithy.ShapeTypeUnion, 1)
-var UpdateConnectorEgressConfig_VpcLattice *smithy.Schema
-
-var UpdateConnectorVpcLatticeEgressConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateConnectorVpcLatticeEgressConfig",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateConnectorVpcLatticeEgressConfig_ResourceConfigurationArn *smithy.Schema
-
-var UpdateConnectorVpcLatticeEgressConfig_PortNumber *smithy.Schema
-
-var UpdateWebAppEndpointDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateWebAppEndpointDetails",
-}, smithy.ShapeTypeUnion, 1)
-var UpdateWebAppEndpointDetails_Vpc *smithy.Schema
-
-var UpdateWebAppIdentityCenterConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateWebAppIdentityCenterConfig",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateWebAppIdentityCenterConfig_Role *smithy.Schema
-
-var UpdateWebAppIdentityProviderDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateWebAppIdentityProviderDetails",
-}, smithy.ShapeTypeUnion, 1)
-var UpdateWebAppIdentityProviderDetails_IdentityCenterConfig *smithy.Schema
-
-var UpdateWebAppVpcConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateWebAppVpcConfig",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateWebAppVpcConfig_SubnetIds *smithy.Schema
-
-var UpdateWebAppVpcConfig_IpAddressType *smithy.Schema
-
-var _Url = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "Url",
-}, smithy.ShapeTypeString, 0)
-
-var _UserCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UserCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var UserDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UserDetails",
-}, smithy.ShapeTypeStructure, 3)
-var UserDetails_UserName *smithy.Schema
-
-var UserDetails_ServerId *smithy.Schema
-
-var UserDetails_SessionId *smithy.Schema
-
-var _UserName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UserName",
-}, smithy.ShapeTypeString, 0)
-
-var _UserPassword = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UserPassword",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _VpcEndpointId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "VpcEndpointId",
-}, smithy.ShapeTypeString, 0)
-
-var _VpcId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "VpcId",
-}, smithy.ShapeTypeString, 0)
-
-var _VpcLatticeResourceConfigurationArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "VpcLatticeResourceConfigurationArn",
-}, smithy.ShapeTypeString, 0)
-
-var _WebAppAccessEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "WebAppAccessEndpoint",
-}, smithy.ShapeTypeString, 0)
-
-var _WebAppEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "WebAppEndpoint",
-}, smithy.ShapeTypeString, 0)
-
-var WebAppEndpointDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "WebAppEndpointDetails",
-}, smithy.ShapeTypeUnion, 1)
-var WebAppEndpointDetails_Vpc *smithy.Schema
-
-var WebAppEndpointPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "WebAppEndpointPolicy",
-}, smithy.ShapeTypeEnum, 2)
-var WebAppEndpointPolicy_FIPS *smithy.Schema
-
-var WebAppEndpointPolicy_STANDARD *smithy.Schema
-
-var WebAppEndpointType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "WebAppEndpointType",
-}, smithy.ShapeTypeEnum, 2)
-var WebAppEndpointType_PUBLIC *smithy.Schema
-
-var WebAppEndpointType_VPC *smithy.Schema
-
-var _WebAppFaviconFile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "WebAppFaviconFile",
-}, smithy.ShapeTypeBlob, 0, &smithytraits.Sensitive{})
-
-var _WebAppId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "WebAppId",
-}, smithy.ShapeTypeString, 0)
-
-var WebAppIdentityProviderDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "WebAppIdentityProviderDetails",
-}, smithy.ShapeTypeUnion, 1)
-var WebAppIdentityProviderDetails_IdentityCenterConfig *smithy.Schema
-
-var _WebAppLogoFile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "WebAppLogoFile",
-}, smithy.ShapeTypeBlob, 0, &smithytraits.Sensitive{})
-
-var _WebAppTitle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "WebAppTitle",
-}, smithy.ShapeTypeString, 0)
-
-var _WebAppUnitCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "WebAppUnitCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var WebAppUnits = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "WebAppUnits",
-}, smithy.ShapeTypeUnion, 1)
-var WebAppUnits_Provisioned *smithy.Schema
-
-var WebAppVpcConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "WebAppVpcConfig",
-}, smithy.ShapeTypeStructure, 4)
-var WebAppVpcConfig_SubnetIds *smithy.Schema
-
-var WebAppVpcConfig_VpcId *smithy.Schema
-
-var WebAppVpcConfig_SecurityGroupIds *smithy.Schema
-
-var WebAppVpcConfig_IpAddressType *smithy.Schema
-
-var WebAppVpcEndpointIpAddressType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "WebAppVpcEndpointIpAddressType",
-}, smithy.ShapeTypeEnum, 2)
-var WebAppVpcEndpointIpAddressType_IPV4 *smithy.Schema
-
-var WebAppVpcEndpointIpAddressType_DUALSTACK *smithy.Schema
-
-var _WorkflowDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "WorkflowDescription",
-}, smithy.ShapeTypeString, 0)
-
-var WorkflowDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "WorkflowDetail",
-}, smithy.ShapeTypeStructure, 2)
-var WorkflowDetail_WorkflowId *smithy.Schema
-
-var WorkflowDetail_ExecutionRole *smithy.Schema
-
-var WorkflowDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "WorkflowDetails",
-}, smithy.ShapeTypeStructure, 2)
-var WorkflowDetails_OnUpload *smithy.Schema
-
-var WorkflowDetails_OnPartialUpload *smithy.Schema
-
-var _WorkflowId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "WorkflowId",
-}, smithy.ShapeTypeString, 0)
-
-var WorkflowStep = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "WorkflowStep",
-}, smithy.ShapeTypeStructure, 6)
-var WorkflowStep_Type *smithy.Schema
-
-var WorkflowStep_CopyStepDetails *smithy.Schema
-
-var WorkflowStep_CustomStepDetails *smithy.Schema
-
-var WorkflowStep_DeleteStepDetails *smithy.Schema
-
-var WorkflowStep_TagStepDetails *smithy.Schema
-
-var WorkflowStep_DecryptStepDetails *smithy.Schema
-
-var _WorkflowStepName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "WorkflowStepName",
-}, smithy.ShapeTypeString, 0)
-
-var _WorkflowSteps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "WorkflowSteps",
-}, smithy.ShapeTypeList, 1)
-var _WorkflowSteps_member *smithy.Schema
-
-var WorkflowStepType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "WorkflowStepType",
-}, smithy.ShapeTypeEnum, 5)
-var WorkflowStepType_COPY *smithy.Schema
-
-var WorkflowStepType_CUSTOM *smithy.Schema
-
-var WorkflowStepType_TAG *smithy.Schema
-
-var WorkflowStepType_DELETE *smithy.Schema
-
-var WorkflowStepType_DECRYPT *smithy.Schema
-
-var CreateAccessRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CreateAccessRequest",
-}, smithy.ShapeTypeStructure, 8)
-var CreateAccessRequest_HomeDirectory *smithy.Schema
-
-var CreateAccessRequest_HomeDirectoryType *smithy.Schema
-
-var CreateAccessRequest_HomeDirectoryMappings *smithy.Schema
-
-var CreateAccessRequest_Policy *smithy.Schema
-
-var CreateAccessRequest_PosixProfile *smithy.Schema
-
-var CreateAccessRequest_Role *smithy.Schema
-
-var CreateAccessRequest_ServerId *smithy.Schema
-
-var CreateAccessRequest_ExternalId *smithy.Schema
-
-var CreateAccessResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CreateAccessResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateAccessResponse_ServerId *smithy.Schema
-
-var CreateAccessResponse_ExternalId *smithy.Schema
-
-var CreateAgreementRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CreateAgreementRequest",
-}, smithy.ShapeTypeStructure, 11)
-var CreateAgreementRequest_Description *smithy.Schema
-
-var CreateAgreementRequest_ServerId *smithy.Schema
-
-var CreateAgreementRequest_LocalProfileId *smithy.Schema
-
-var CreateAgreementRequest_PartnerProfileId *smithy.Schema
-
-var CreateAgreementRequest_BaseDirectory *smithy.Schema
-
-var CreateAgreementRequest_AccessRole *smithy.Schema
-
-var CreateAgreementRequest_Status *smithy.Schema
-
-var CreateAgreementRequest_Tags *smithy.Schema
-
-var CreateAgreementRequest_PreserveFilename *smithy.Schema
-
-var CreateAgreementRequest_EnforceMessageSigning *smithy.Schema
-
-var CreateAgreementRequest_CustomDirectories *smithy.Schema
-
-var CreateAgreementResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CreateAgreementResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateAgreementResponse_AgreementId *smithy.Schema
-
-var CreateConnectorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CreateConnectorRequest",
-}, smithy.ShapeTypeStructure, 9)
-var CreateConnectorRequest_Url *smithy.Schema
-
-var CreateConnectorRequest_As2Config *smithy.Schema
-
-var CreateConnectorRequest_AccessRole *smithy.Schema
-
-var CreateConnectorRequest_LoggingRole *smithy.Schema
-
-var CreateConnectorRequest_Tags *smithy.Schema
-
-var CreateConnectorRequest_SftpConfig *smithy.Schema
-
-var CreateConnectorRequest_SecurityPolicyName *smithy.Schema
-
-var CreateConnectorRequest_EgressConfig *smithy.Schema
-
-var CreateConnectorRequest_IpAddressType *smithy.Schema
-
-var CreateConnectorResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CreateConnectorResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateConnectorResponse_ConnectorId *smithy.Schema
-
-var CreateProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CreateProfileRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateProfileRequest_As2Id *smithy.Schema
-
-var CreateProfileRequest_ProfileType *smithy.Schema
-
-var CreateProfileRequest_CertificateIds *smithy.Schema
-
-var CreateProfileRequest_Tags *smithy.Schema
-
-var CreateProfileResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CreateProfileResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateProfileResponse_ProfileId *smithy.Schema
-
-var CreateServerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CreateServerRequest",
-}, smithy.ShapeTypeStructure, 18)
-var CreateServerRequest_Certificate *smithy.Schema
-
-var CreateServerRequest_Domain *smithy.Schema
-
-var CreateServerRequest_EndpointDetails *smithy.Schema
-
-var CreateServerRequest_EndpointType *smithy.Schema
-
-var CreateServerRequest_HostKey *smithy.Schema
-
-var CreateServerRequest_IdentityProviderDetails *smithy.Schema
-
-var CreateServerRequest_IdentityProviderType *smithy.Schema
-
-var CreateServerRequest_LoggingRole *smithy.Schema
-
-var CreateServerRequest_PostAuthenticationLoginBanner *smithy.Schema
-
-var CreateServerRequest_PreAuthenticationLoginBanner *smithy.Schema
-
-var CreateServerRequest_Protocols *smithy.Schema
-
-var CreateServerRequest_ProtocolDetails *smithy.Schema
-
-var CreateServerRequest_SecurityPolicyName *smithy.Schema
-
-var CreateServerRequest_Tags *smithy.Schema
-
-var CreateServerRequest_WorkflowDetails *smithy.Schema
-
-var CreateServerRequest_StructuredLogDestinations *smithy.Schema
-
-var CreateServerRequest_S3StorageOptions *smithy.Schema
-
-var CreateServerRequest_IpAddressType *smithy.Schema
-
-var CreateServerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CreateServerResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateServerResponse_ServerId *smithy.Schema
-
-var CreateUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CreateUserRequest",
-}, smithy.ShapeTypeStructure, 10)
-var CreateUserRequest_HomeDirectory *smithy.Schema
-
-var CreateUserRequest_HomeDirectoryType *smithy.Schema
-
-var CreateUserRequest_HomeDirectoryMappings *smithy.Schema
-
-var CreateUserRequest_Policy *smithy.Schema
-
-var CreateUserRequest_PosixProfile *smithy.Schema
-
-var CreateUserRequest_Role *smithy.Schema
-
-var CreateUserRequest_ServerId *smithy.Schema
-
-var CreateUserRequest_SshPublicKeyBody *smithy.Schema
-
-var CreateUserRequest_Tags *smithy.Schema
-
-var CreateUserRequest_UserName *smithy.Schema
-
-var CreateUserResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CreateUserResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateUserResponse_ServerId *smithy.Schema
-
-var CreateUserResponse_UserName *smithy.Schema
-
-var CreateWebAppRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CreateWebAppRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateWebAppRequest_IdentityProviderDetails *smithy.Schema
-
-var CreateWebAppRequest_AccessEndpoint *smithy.Schema
-
-var CreateWebAppRequest_WebAppUnits *smithy.Schema
-
-var CreateWebAppRequest_Tags *smithy.Schema
-
-var CreateWebAppRequest_WebAppEndpointPolicy *smithy.Schema
-
-var CreateWebAppRequest_EndpointDetails *smithy.Schema
-
-var CreateWebAppResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CreateWebAppResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateWebAppResponse_WebAppId *smithy.Schema
-
-var CreateWorkflowRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CreateWorkflowRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateWorkflowRequest_Description *smithy.Schema
-
-var CreateWorkflowRequest_Steps *smithy.Schema
-
-var CreateWorkflowRequest_OnExceptionSteps *smithy.Schema
-
-var CreateWorkflowRequest_Tags *smithy.Schema
-
-var CreateWorkflowResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "CreateWorkflowResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateWorkflowResponse_WorkflowId *smithy.Schema
-
-var DeleteAccessRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DeleteAccessRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteAccessRequest_ServerId *smithy.Schema
-
-var DeleteAccessRequest_ExternalId *smithy.Schema
-
-var DeleteAgreementRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DeleteAgreementRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteAgreementRequest_AgreementId *smithy.Schema
-
-var DeleteAgreementRequest_ServerId *smithy.Schema
-
-var DeleteCertificateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DeleteCertificateRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteCertificateRequest_CertificateId *smithy.Schema
-
-var DeleteConnectorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DeleteConnectorRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteConnectorRequest_ConnectorId *smithy.Schema
-
-var DeleteHostKeyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DeleteHostKeyRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteHostKeyRequest_ServerId *smithy.Schema
-
-var DeleteHostKeyRequest_HostKeyId *smithy.Schema
-
-var DeleteProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DeleteProfileRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteProfileRequest_ProfileId *smithy.Schema
-
-var DeleteServerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DeleteServerRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteServerRequest_ServerId *smithy.Schema
-
-var DeleteSshPublicKeyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DeleteSshPublicKeyRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteSshPublicKeyRequest_ServerId *smithy.Schema
-
-var DeleteSshPublicKeyRequest_SshPublicKeyId *smithy.Schema
-
-var DeleteSshPublicKeyRequest_UserName *smithy.Schema
-
-var DeleteUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DeleteUserRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteUserRequest_ServerId *smithy.Schema
-
-var DeleteUserRequest_UserName *smithy.Schema
-
-var DeleteWebAppCustomizationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DeleteWebAppCustomizationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteWebAppCustomizationRequest_WebAppId *smithy.Schema
-
-var DeleteWebAppRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DeleteWebAppRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteWebAppRequest_WebAppId *smithy.Schema
-
-var DeleteWorkflowRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DeleteWorkflowRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteWorkflowRequest_WorkflowId *smithy.Schema
-
-var DescribeAccessRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeAccessRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeAccessRequest_ServerId *smithy.Schema
-
-var DescribeAccessRequest_ExternalId *smithy.Schema
-
-var DescribeAccessResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeAccessResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeAccessResponse_ServerId *smithy.Schema
-
-var DescribeAccessResponse_Access *smithy.Schema
-
-var DescribeAgreementRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeAgreementRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeAgreementRequest_AgreementId *smithy.Schema
-
-var DescribeAgreementRequest_ServerId *smithy.Schema
-
-var DescribeAgreementResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeAgreementResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeAgreementResponse_Agreement *smithy.Schema
-
-var DescribeCertificateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeCertificateRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeCertificateRequest_CertificateId *smithy.Schema
-
-var DescribeCertificateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeCertificateResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeCertificateResponse_Certificate *smithy.Schema
-
-var DescribeConnectorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeConnectorRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeConnectorRequest_ConnectorId *smithy.Schema
-
-var DescribeConnectorResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeConnectorResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeConnectorResponse_Connector *smithy.Schema
-
-var DescribeExecutionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeExecutionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeExecutionRequest_ExecutionId *smithy.Schema
-
-var DescribeExecutionRequest_WorkflowId *smithy.Schema
-
-var DescribeExecutionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeExecutionResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeExecutionResponse_WorkflowId *smithy.Schema
-
-var DescribeExecutionResponse_Execution *smithy.Schema
-
-var DescribeHostKeyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeHostKeyRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeHostKeyRequest_ServerId *smithy.Schema
-
-var DescribeHostKeyRequest_HostKeyId *smithy.Schema
-
-var DescribeHostKeyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeHostKeyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeHostKeyResponse_HostKey *smithy.Schema
-
-var DescribeProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeProfileRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeProfileRequest_ProfileId *smithy.Schema
-
-var DescribeProfileResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeProfileResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeProfileResponse_Profile *smithy.Schema
-
-var DescribeSecurityPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeSecurityPolicyRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeSecurityPolicyRequest_SecurityPolicyName *smithy.Schema
-
-var DescribeSecurityPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeSecurityPolicyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeSecurityPolicyResponse_SecurityPolicy *smithy.Schema
-
-var DescribeServerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeServerRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeServerRequest_ServerId *smithy.Schema
-
-var DescribeServerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeServerResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeServerResponse_Server *smithy.Schema
-
-var DescribeUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeUserRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeUserRequest_ServerId *smithy.Schema
-
-var DescribeUserRequest_UserName *smithy.Schema
-
-var DescribeUserResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeUserResponse",
-}, smithy.ShapeTypeStructure, 2)
-var DescribeUserResponse_ServerId *smithy.Schema
-
-var DescribeUserResponse_User *smithy.Schema
-
-var DescribeWebAppCustomizationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeWebAppCustomizationRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeWebAppCustomizationRequest_WebAppId *smithy.Schema
-
-var DescribeWebAppCustomizationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeWebAppCustomizationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeWebAppCustomizationResponse_WebAppCustomization *smithy.Schema
-
-var DescribeWebAppRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeWebAppRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeWebAppRequest_WebAppId *smithy.Schema
-
-var DescribeWebAppResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeWebAppResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeWebAppResponse_WebApp *smithy.Schema
-
-var DescribeWorkflowRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeWorkflowRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeWorkflowRequest_WorkflowId *smithy.Schema
-
-var DescribeWorkflowResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "DescribeWorkflowResponse",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeWorkflowResponse_Workflow *smithy.Schema
-
-var ImportCertificateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ImportCertificateRequest",
-}, smithy.ShapeTypeStructure, 8)
-var ImportCertificateRequest_Usage *smithy.Schema
-
-var ImportCertificateRequest_Certificate *smithy.Schema
-
-var ImportCertificateRequest_CertificateChain *smithy.Schema
-
-var ImportCertificateRequest_PrivateKey *smithy.Schema
-
-var ImportCertificateRequest_ActiveDate *smithy.Schema
-
-var ImportCertificateRequest_InactiveDate *smithy.Schema
-
-var ImportCertificateRequest_Description *smithy.Schema
-
-var ImportCertificateRequest_Tags *smithy.Schema
-
-var ImportCertificateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ImportCertificateResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ImportCertificateResponse_CertificateId *smithy.Schema
-
-var ImportHostKeyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ImportHostKeyRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ImportHostKeyRequest_ServerId *smithy.Schema
-
-var ImportHostKeyRequest_HostKeyBody *smithy.Schema
-
-var ImportHostKeyRequest_Description *smithy.Schema
-
-var ImportHostKeyRequest_Tags *smithy.Schema
-
-var ImportHostKeyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ImportHostKeyResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ImportHostKeyResponse_ServerId *smithy.Schema
-
-var ImportHostKeyResponse_HostKeyId *smithy.Schema
-
-var ImportSshPublicKeyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ImportSshPublicKeyRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ImportSshPublicKeyRequest_ServerId *smithy.Schema
-
-var ImportSshPublicKeyRequest_SshPublicKeyBody *smithy.Schema
-
-var ImportSshPublicKeyRequest_UserName *smithy.Schema
-
-var ImportSshPublicKeyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ImportSshPublicKeyResponse",
-}, smithy.ShapeTypeStructure, 3)
-var ImportSshPublicKeyResponse_ServerId *smithy.Schema
-
-var ImportSshPublicKeyResponse_SshPublicKeyId *smithy.Schema
-
-var ImportSshPublicKeyResponse_UserName *smithy.Schema
-
-var ListAccessesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListAccessesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListAccessesRequest_MaxResults *smithy.Schema
-
-var ListAccessesRequest_NextToken *smithy.Schema
-
-var ListAccessesRequest_ServerId *smithy.Schema
-
-var ListAccessesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListAccessesResponse",
-}, smithy.ShapeTypeStructure, 3)
-var ListAccessesResponse_NextToken *smithy.Schema
-
-var ListAccessesResponse_ServerId *smithy.Schema
-
-var ListAccessesResponse_Accesses *smithy.Schema
-
-var ListAgreementsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListAgreementsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListAgreementsRequest_MaxResults *smithy.Schema
-
-var ListAgreementsRequest_NextToken *smithy.Schema
-
-var ListAgreementsRequest_ServerId *smithy.Schema
-
-var ListAgreementsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListAgreementsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAgreementsResponse_NextToken *smithy.Schema
-
-var ListAgreementsResponse_Agreements *smithy.Schema
-
-var ListCertificatesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListCertificatesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListCertificatesRequest_MaxResults *smithy.Schema
-
-var ListCertificatesRequest_NextToken *smithy.Schema
-
-var ListCertificatesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListCertificatesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListCertificatesResponse_NextToken *smithy.Schema
-
-var ListCertificatesResponse_Certificates *smithy.Schema
-
-var ListConnectorsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListConnectorsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListConnectorsRequest_MaxResults *smithy.Schema
-
-var ListConnectorsRequest_NextToken *smithy.Schema
-
-var ListConnectorsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListConnectorsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListConnectorsResponse_NextToken *smithy.Schema
-
-var ListConnectorsResponse_Connectors *smithy.Schema
-
-var ListExecutionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListExecutionsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListExecutionsRequest_MaxResults *smithy.Schema
-
-var ListExecutionsRequest_NextToken *smithy.Schema
-
-var ListExecutionsRequest_WorkflowId *smithy.Schema
-
-var ListExecutionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListExecutionsResponse",
-}, smithy.ShapeTypeStructure, 3)
-var ListExecutionsResponse_NextToken *smithy.Schema
-
-var ListExecutionsResponse_WorkflowId *smithy.Schema
-
-var ListExecutionsResponse_Executions *smithy.Schema
-
-var ListFileTransferResultsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListFileTransferResultsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListFileTransferResultsRequest_ConnectorId *smithy.Schema
-
-var ListFileTransferResultsRequest_TransferId *smithy.Schema
-
-var ListFileTransferResultsRequest_NextToken *smithy.Schema
-
-var ListFileTransferResultsRequest_MaxResults *smithy.Schema
-
-var ListFileTransferResultsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListFileTransferResultsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListFileTransferResultsResponse_FileTransferResults *smithy.Schema
-
-var ListFileTransferResultsResponse_NextToken *smithy.Schema
-
-var ListHostKeysRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListHostKeysRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListHostKeysRequest_MaxResults *smithy.Schema
-
-var ListHostKeysRequest_NextToken *smithy.Schema
-
-var ListHostKeysRequest_ServerId *smithy.Schema
-
-var ListHostKeysResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListHostKeysResponse",
-}, smithy.ShapeTypeStructure, 3)
-var ListHostKeysResponse_NextToken *smithy.Schema
-
-var ListHostKeysResponse_ServerId *smithy.Schema
-
-var ListHostKeysResponse_HostKeys *smithy.Schema
-
-var ListProfilesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListProfilesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListProfilesRequest_MaxResults *smithy.Schema
-
-var ListProfilesRequest_NextToken *smithy.Schema
-
-var ListProfilesRequest_ProfileType *smithy.Schema
-
-var ListProfilesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListProfilesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListProfilesResponse_NextToken *smithy.Schema
-
-var ListProfilesResponse_Profiles *smithy.Schema
-
-var ListSecurityPoliciesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListSecurityPoliciesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListSecurityPoliciesRequest_MaxResults *smithy.Schema
-
-var ListSecurityPoliciesRequest_NextToken *smithy.Schema
-
-var ListSecurityPoliciesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListSecurityPoliciesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListSecurityPoliciesResponse_NextToken *smithy.Schema
-
-var ListSecurityPoliciesResponse_SecurityPolicyNames *smithy.Schema
-
-var ListServersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListServersRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListServersRequest_MaxResults *smithy.Schema
-
-var ListServersRequest_NextToken *smithy.Schema
-
-var ListServersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListServersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListServersResponse_NextToken *smithy.Schema
-
-var ListServersResponse_Servers *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListTagsForResourceRequest_Arn *smithy.Schema
-
-var ListTagsForResourceRequest_MaxResults *smithy.Schema
-
-var ListTagsForResourceRequest_NextToken *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 3)
-var ListTagsForResourceResponse_Arn *smithy.Schema
-
-var ListTagsForResourceResponse_NextToken *smithy.Schema
-
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var ListUsersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListUsersRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListUsersRequest_MaxResults *smithy.Schema
-
-var ListUsersRequest_NextToken *smithy.Schema
-
-var ListUsersRequest_ServerId *smithy.Schema
-
-var ListUsersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListUsersResponse",
-}, smithy.ShapeTypeStructure, 3)
-var ListUsersResponse_NextToken *smithy.Schema
-
-var ListUsersResponse_ServerId *smithy.Schema
-
-var ListUsersResponse_Users *smithy.Schema
-
-var ListWebAppsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListWebAppsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListWebAppsRequest_MaxResults *smithy.Schema
-
-var ListWebAppsRequest_NextToken *smithy.Schema
-
-var ListWebAppsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListWebAppsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListWebAppsResponse_NextToken *smithy.Schema
-
-var ListWebAppsResponse_WebApps *smithy.Schema
-
-var ListWorkflowsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListWorkflowsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListWorkflowsRequest_MaxResults *smithy.Schema
-
-var ListWorkflowsRequest_NextToken *smithy.Schema
-
-var ListWorkflowsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "ListWorkflowsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListWorkflowsResponse_NextToken *smithy.Schema
-
-var ListWorkflowsResponse_Workflows *smithy.Schema
-
-var SendWorkflowStepStateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SendWorkflowStepStateRequest",
-}, smithy.ShapeTypeStructure, 4)
-var SendWorkflowStepStateRequest_WorkflowId *smithy.Schema
-
-var SendWorkflowStepStateRequest_ExecutionId *smithy.Schema
-
-var SendWorkflowStepStateRequest_Token *smithy.Schema
-
-var SendWorkflowStepStateRequest_Status *smithy.Schema
-
-var SendWorkflowStepStateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "SendWorkflowStepStateResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var StartDirectoryListingRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "StartDirectoryListingRequest",
-}, smithy.ShapeTypeStructure, 4)
-var StartDirectoryListingRequest_ConnectorId *smithy.Schema
-
-var StartDirectoryListingRequest_RemoteDirectoryPath *smithy.Schema
-
-var StartDirectoryListingRequest_MaxItems *smithy.Schema
-
-var StartDirectoryListingRequest_OutputDirectoryPath *smithy.Schema
-
-var StartDirectoryListingResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "StartDirectoryListingResponse",
-}, smithy.ShapeTypeStructure, 2)
-var StartDirectoryListingResponse_ListingId *smithy.Schema
-
-var StartDirectoryListingResponse_OutputFileName *smithy.Schema
-
-var StartFileTransferRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "StartFileTransferRequest",
-}, smithy.ShapeTypeStructure, 6)
-var StartFileTransferRequest_ConnectorId *smithy.Schema
-
-var StartFileTransferRequest_SendFilePaths *smithy.Schema
-
-var StartFileTransferRequest_RetrieveFilePaths *smithy.Schema
-
-var StartFileTransferRequest_LocalDirectoryPath *smithy.Schema
-
-var StartFileTransferRequest_RemoteDirectoryPath *smithy.Schema
-
-var StartFileTransferRequest_CustomHttpHeaders *smithy.Schema
-
-var StartFileTransferResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "StartFileTransferResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartFileTransferResponse_TransferId *smithy.Schema
-
-var StartRemoteDeleteRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "StartRemoteDeleteRequest",
-}, smithy.ShapeTypeStructure, 2)
-var StartRemoteDeleteRequest_ConnectorId *smithy.Schema
-
-var StartRemoteDeleteRequest_DeletePath *smithy.Schema
-
-var StartRemoteDeleteResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "StartRemoteDeleteResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartRemoteDeleteResponse_DeleteId *smithy.Schema
-
-var StartRemoteMoveRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "StartRemoteMoveRequest",
-}, smithy.ShapeTypeStructure, 3)
-var StartRemoteMoveRequest_ConnectorId *smithy.Schema
-
-var StartRemoteMoveRequest_SourcePath *smithy.Schema
-
-var StartRemoteMoveRequest_TargetPath *smithy.Schema
-
-var StartRemoteMoveResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "StartRemoteMoveResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartRemoteMoveResponse_MoveId *smithy.Schema
-
-var StartServerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "StartServerRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StartServerRequest_ServerId *smithy.Schema
-
-var StopServerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "StopServerRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopServerRequest_ServerId *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_Arn *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TestConnectionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "TestConnectionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var TestConnectionRequest_ConnectorId *smithy.Schema
-
-var TestConnectionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "TestConnectionResponse",
-}, smithy.ShapeTypeStructure, 4)
-var TestConnectionResponse_ConnectorId *smithy.Schema
-
-var TestConnectionResponse_Status *smithy.Schema
-
-var TestConnectionResponse_StatusMessage *smithy.Schema
-
-var TestConnectionResponse_SftpConnectionDetails *smithy.Schema
-
-var TestIdentityProviderRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "TestIdentityProviderRequest",
-}, smithy.ShapeTypeStructure, 5)
-var TestIdentityProviderRequest_ServerId *smithy.Schema
-
-var TestIdentityProviderRequest_ServerProtocol *smithy.Schema
-
-var TestIdentityProviderRequest_SourceIp *smithy.Schema
-
-var TestIdentityProviderRequest_UserName *smithy.Schema
-
-var TestIdentityProviderRequest_UserPassword *smithy.Schema
-
-var TestIdentityProviderResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "TestIdentityProviderResponse",
-}, smithy.ShapeTypeStructure, 4)
-var TestIdentityProviderResponse_Response *smithy.Schema
-
-var TestIdentityProviderResponse_StatusCode *smithy.Schema
-
-var TestIdentityProviderResponse_Message *smithy.Schema
-
-var TestIdentityProviderResponse_Url *smithy.Schema
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_Arn *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UpdateAccessRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateAccessRequest",
-}, smithy.ShapeTypeStructure, 8)
-var UpdateAccessRequest_HomeDirectory *smithy.Schema
-
-var UpdateAccessRequest_HomeDirectoryType *smithy.Schema
-
-var UpdateAccessRequest_HomeDirectoryMappings *smithy.Schema
-
-var UpdateAccessRequest_Policy *smithy.Schema
-
-var UpdateAccessRequest_PosixProfile *smithy.Schema
-
-var UpdateAccessRequest_Role *smithy.Schema
-
-var UpdateAccessRequest_ServerId *smithy.Schema
-
-var UpdateAccessRequest_ExternalId *smithy.Schema
-
-var UpdateAccessResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateAccessResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateAccessResponse_ServerId *smithy.Schema
-
-var UpdateAccessResponse_ExternalId *smithy.Schema
-
-var UpdateAgreementRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateAgreementRequest",
-}, smithy.ShapeTypeStructure, 11)
-var UpdateAgreementRequest_AgreementId *smithy.Schema
-
-var UpdateAgreementRequest_ServerId *smithy.Schema
-
-var UpdateAgreementRequest_Description *smithy.Schema
-
-var UpdateAgreementRequest_Status *smithy.Schema
-
-var UpdateAgreementRequest_LocalProfileId *smithy.Schema
-
-var UpdateAgreementRequest_PartnerProfileId *smithy.Schema
-
-var UpdateAgreementRequest_BaseDirectory *smithy.Schema
-
-var UpdateAgreementRequest_AccessRole *smithy.Schema
-
-var UpdateAgreementRequest_PreserveFilename *smithy.Schema
-
-var UpdateAgreementRequest_EnforceMessageSigning *smithy.Schema
-
-var UpdateAgreementRequest_CustomDirectories *smithy.Schema
-
-var UpdateAgreementResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateAgreementResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateAgreementResponse_AgreementId *smithy.Schema
-
-var UpdateCertificateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateCertificateRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateCertificateRequest_CertificateId *smithy.Schema
-
-var UpdateCertificateRequest_ActiveDate *smithy.Schema
-
-var UpdateCertificateRequest_InactiveDate *smithy.Schema
-
-var UpdateCertificateRequest_Description *smithy.Schema
-
-var UpdateCertificateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateCertificateResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateCertificateResponse_CertificateId *smithy.Schema
-
-var UpdateConnectorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateConnectorRequest",
-}, smithy.ShapeTypeStructure, 9)
-var UpdateConnectorRequest_ConnectorId *smithy.Schema
-
-var UpdateConnectorRequest_Url *smithy.Schema
-
-var UpdateConnectorRequest_As2Config *smithy.Schema
-
-var UpdateConnectorRequest_AccessRole *smithy.Schema
-
-var UpdateConnectorRequest_LoggingRole *smithy.Schema
-
-var UpdateConnectorRequest_SftpConfig *smithy.Schema
-
-var UpdateConnectorRequest_SecurityPolicyName *smithy.Schema
-
-var UpdateConnectorRequest_EgressConfig *smithy.Schema
-
-var UpdateConnectorRequest_IpAddressType *smithy.Schema
-
-var UpdateConnectorResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateConnectorResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateConnectorResponse_ConnectorId *smithy.Schema
-
-var UpdateHostKeyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateHostKeyRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateHostKeyRequest_ServerId *smithy.Schema
-
-var UpdateHostKeyRequest_HostKeyId *smithy.Schema
-
-var UpdateHostKeyRequest_Description *smithy.Schema
-
-var UpdateHostKeyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateHostKeyResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateHostKeyResponse_ServerId *smithy.Schema
-
-var UpdateHostKeyResponse_HostKeyId *smithy.Schema
-
-var UpdateProfileRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateProfileRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateProfileRequest_ProfileId *smithy.Schema
-
-var UpdateProfileRequest_CertificateIds *smithy.Schema
-
-var UpdateProfileResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateProfileResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateProfileResponse_ProfileId *smithy.Schema
-
-var UpdateServerRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateServerRequest",
-}, smithy.ShapeTypeStructure, 17)
-var UpdateServerRequest_Certificate *smithy.Schema
-
-var UpdateServerRequest_ProtocolDetails *smithy.Schema
-
-var UpdateServerRequest_EndpointDetails *smithy.Schema
-
-var UpdateServerRequest_EndpointType *smithy.Schema
-
-var UpdateServerRequest_HostKey *smithy.Schema
-
-var UpdateServerRequest_IdentityProviderDetails *smithy.Schema
-
-var UpdateServerRequest_LoggingRole *smithy.Schema
-
-var UpdateServerRequest_PostAuthenticationLoginBanner *smithy.Schema
-
-var UpdateServerRequest_PreAuthenticationLoginBanner *smithy.Schema
-
-var UpdateServerRequest_Protocols *smithy.Schema
-
-var UpdateServerRequest_SecurityPolicyName *smithy.Schema
-
-var UpdateServerRequest_ServerId *smithy.Schema
-
-var UpdateServerRequest_WorkflowDetails *smithy.Schema
-
-var UpdateServerRequest_StructuredLogDestinations *smithy.Schema
-
-var UpdateServerRequest_S3StorageOptions *smithy.Schema
-
-var UpdateServerRequest_IpAddressType *smithy.Schema
-
-var UpdateServerRequest_IdentityProviderType *smithy.Schema
-
-var UpdateServerResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateServerResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateServerResponse_ServerId *smithy.Schema
-
-var UpdateUserRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateUserRequest",
-}, smithy.ShapeTypeStructure, 8)
-var UpdateUserRequest_HomeDirectory *smithy.Schema
-
-var UpdateUserRequest_HomeDirectoryType *smithy.Schema
-
-var UpdateUserRequest_HomeDirectoryMappings *smithy.Schema
-
-var UpdateUserRequest_Policy *smithy.Schema
-
-var UpdateUserRequest_PosixProfile *smithy.Schema
-
-var UpdateUserRequest_Role *smithy.Schema
-
-var UpdateUserRequest_ServerId *smithy.Schema
-
-var UpdateUserRequest_UserName *smithy.Schema
-
-var UpdateUserResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateUserResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateUserResponse_ServerId *smithy.Schema
-
-var UpdateUserResponse_UserName *smithy.Schema
-
-var UpdateWebAppCustomizationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateWebAppCustomizationRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateWebAppCustomizationRequest_WebAppId *smithy.Schema
-
-var UpdateWebAppCustomizationRequest_Title *smithy.Schema
-
-var UpdateWebAppCustomizationRequest_LogoFile *smithy.Schema
-
-var UpdateWebAppCustomizationRequest_FaviconFile *smithy.Schema
-
-var UpdateWebAppCustomizationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateWebAppCustomizationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateWebAppCustomizationResponse_WebAppId *smithy.Schema
-
-var UpdateWebAppRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateWebAppRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateWebAppRequest_WebAppId *smithy.Schema
-
-var UpdateWebAppRequest_IdentityProviderDetails *smithy.Schema
-
-var UpdateWebAppRequest_AccessEndpoint *smithy.Schema
-
-var UpdateWebAppRequest_WebAppUnits *smithy.Schema
-
-var UpdateWebAppRequest_EndpointDetails *smithy.Schema
-
-var UpdateWebAppResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.transfer",
-	Name:      "UpdateWebAppResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateWebAppResponse_WebAppId *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _ServiceErrorMessage)
-
-	_AddressAllocationIds_member = _AddressAllocationIds.AddMember("member", _AddressAllocationId)
-
-	AgreementStatusType_ACTIVE = AgreementStatusType.AddMember("ACTIVE", smithyprelude.Unit)
-
-	AgreementStatusType_INACTIVE = AgreementStatusType.AddMember("INACTIVE", smithyprelude.Unit)
-
-	_As2AsyncMdnServerIds_member = _As2AsyncMdnServerIds.AddMember("member", _ServerId)
-
-	As2AsyncMdnConnectorConfig_Url = As2AsyncMdnConnectorConfig.AddMember("Url", _Url)
-
-	As2AsyncMdnConnectorConfig_ServerIds = As2AsyncMdnConnectorConfig.AddMember("ServerIds", _As2AsyncMdnServerIds)
-
-	CompressionEnum_ZLIB = CompressionEnum.AddMember("ZLIB", smithyprelude.Unit)
-
-	CompressionEnum_DISABLED = CompressionEnum.AddMember("DISABLED", smithyprelude.Unit)
-
-	EncryptionAlg_AES128_CBC = EncryptionAlg.AddMember("AES128_CBC", smithyprelude.Unit)
-
-	EncryptionAlg_AES192_CBC = EncryptionAlg.AddMember("AES192_CBC", smithyprelude.Unit)
-
-	EncryptionAlg_AES256_CBC = EncryptionAlg.AddMember("AES256_CBC", smithyprelude.Unit)
-
-	EncryptionAlg_DES_EDE3_CBC = EncryptionAlg.AddMember("DES_EDE3_CBC", smithyprelude.Unit)
-
-	EncryptionAlg_NONE = EncryptionAlg.AddMember("NONE", smithyprelude.Unit)
-
-	SigningAlg_SHA256 = SigningAlg.AddMember("SHA256", smithyprelude.Unit)
-
-	SigningAlg_SHA384 = SigningAlg.AddMember("SHA384", smithyprelude.Unit)
-
-	SigningAlg_SHA512 = SigningAlg.AddMember("SHA512", smithyprelude.Unit)
-
-	SigningAlg_SHA1 = SigningAlg.AddMember("SHA1", smithyprelude.Unit)
-
-	SigningAlg_NONE = SigningAlg.AddMember("NONE", smithyprelude.Unit)
-
-	MdnSigningAlg_SHA256 = MdnSigningAlg.AddMember("SHA256", smithyprelude.Unit)
-
-	MdnSigningAlg_SHA384 = MdnSigningAlg.AddMember("SHA384", smithyprelude.Unit)
-
-	MdnSigningAlg_SHA512 = MdnSigningAlg.AddMember("SHA512", smithyprelude.Unit)
-
-	MdnSigningAlg_SHA1 = MdnSigningAlg.AddMember("SHA1", smithyprelude.Unit)
-
-	MdnSigningAlg_NONE = MdnSigningAlg.AddMember("NONE", smithyprelude.Unit)
-
-	MdnSigningAlg_DEFAULT = MdnSigningAlg.AddMember("DEFAULT", smithyprelude.Unit)
-
-	MdnResponse_SYNC = MdnResponse.AddMember("SYNC", smithyprelude.Unit)
-
-	MdnResponse_NONE = MdnResponse.AddMember("NONE", smithyprelude.Unit)
-
-	MdnResponse_ASYNC = MdnResponse.AddMember("ASYNC", smithyprelude.Unit)
-
-	PreserveContentType_ENABLED = PreserveContentType.AddMember("ENABLED", smithyprelude.Unit)
-
-	PreserveContentType_DISABLED = PreserveContentType.AddMember("DISABLED", smithyprelude.Unit)
-
-	As2ConnectorConfig_LocalProfileId = As2ConnectorConfig.AddMember("LocalProfileId", _ProfileId)
-
-	As2ConnectorConfig_PartnerProfileId = As2ConnectorConfig.AddMember("PartnerProfileId", _ProfileId)
-
-	As2ConnectorConfig_MessageSubject = As2ConnectorConfig.AddMember("MessageSubject", _MessageSubject)
-
-	As2ConnectorConfig_Compression = As2ConnectorConfig.AddMember("Compression", CompressionEnum)
-
-	As2ConnectorConfig_EncryptionAlgorithm = As2ConnectorConfig.AddMember("EncryptionAlgorithm", EncryptionAlg)
-
-	As2ConnectorConfig_SigningAlgorithm = As2ConnectorConfig.AddMember("SigningAlgorithm", SigningAlg)
-
-	As2ConnectorConfig_MdnSigningAlgorithm = As2ConnectorConfig.AddMember("MdnSigningAlgorithm", MdnSigningAlg)
-
-	As2ConnectorConfig_MdnResponse = As2ConnectorConfig.AddMember("MdnResponse", MdnResponse)
-
-	As2ConnectorConfig_BasicAuthSecretId = As2ConnectorConfig.AddMember("BasicAuthSecretId", _As2ConnectorSecretId)
-
-	As2ConnectorConfig_PreserveContentType = As2ConnectorConfig.AddMember("PreserveContentType", PreserveContentType)
-
-	As2ConnectorConfig_AsyncMdnConfig = As2ConnectorConfig.AddMember("AsyncMdnConfig", As2AsyncMdnConnectorConfig)
-
-	As2Transport_HTTP = As2Transport.AddMember("HTTP", smithyprelude.Unit)
-
-	_As2Transports_member = _As2Transports.AddMember("member", As2Transport)
-
-	_CertificateIds_member = _CertificateIds.AddMember("member", _CertificateId)
-
-	CertificateStatusType_ACTIVE = CertificateStatusType.AddMember("ACTIVE", smithyprelude.Unit)
-
-	CertificateStatusType_PENDING_ROTATION = CertificateStatusType.AddMember("PENDING_ROTATION", smithyprelude.Unit)
-
-	CertificateStatusType_INACTIVE = CertificateStatusType.AddMember("INACTIVE", smithyprelude.Unit)
-
-	CertificateType_CERTIFICATE = CertificateType.AddMember("CERTIFICATE", smithyprelude.Unit)
-
-	CertificateType_CERTIFICATE_WITH_PRIVATE_KEY = CertificateType.AddMember("CERTIFICATE_WITH_PRIVATE_KEY", smithyprelude.Unit)
-
-	CertificateUsageType_SIGNING = CertificateUsageType.AddMember("SIGNING", smithyprelude.Unit)
-
-	CertificateUsageType_ENCRYPTION = CertificateUsageType.AddMember("ENCRYPTION", smithyprelude.Unit)
-
-	CertificateUsageType_TLS = CertificateUsageType.AddMember("TLS", smithyprelude.Unit)
-
-	ConflictException_Message = ConflictException.AddMember("Message", _Message)
-
-	ConnectorVpcLatticeEgressConfig_ResourceConfigurationArn = ConnectorVpcLatticeEgressConfig.AddMember("ResourceConfigurationArn", _VpcLatticeResourceConfigurationArn)
-
-	ConnectorVpcLatticeEgressConfig_PortNumber = ConnectorVpcLatticeEgressConfig.AddMember("PortNumber", _SftpPort)
-
-	ConnectorEgressConfig_VpcLattice = ConnectorEgressConfig.AddMember("VpcLattice", ConnectorVpcLatticeEgressConfig)
-
-	ConnectorEgressType_SERVICE_MANAGED = ConnectorEgressType.AddMember("SERVICE_MANAGED", smithyprelude.Unit)
-
-	ConnectorEgressType_VPC_LATTICE = ConnectorEgressType.AddMember("VPC_LATTICE", smithyprelude.Unit)
-
-	TransferTableStatus_QUEUED = TransferTableStatus.AddMember("QUEUED", smithyprelude.Unit)
-
-	TransferTableStatus_IN_PROGRESS = TransferTableStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	TransferTableStatus_COMPLETED = TransferTableStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	TransferTableStatus_FAILED = TransferTableStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	ConnectorFileTransferResult_FilePath = ConnectorFileTransferResult.AddMember("FilePath", _FilePath)
-
-	ConnectorFileTransferResult_StatusCode = ConnectorFileTransferResult.AddMember("StatusCode", TransferTableStatus)
-
-	ConnectorFileTransferResult_FailureCode = ConnectorFileTransferResult.AddMember("FailureCode", _FailureCode)
-
-	ConnectorFileTransferResult_FailureMessage = ConnectorFileTransferResult.AddMember("FailureMessage", _Message)
-
-	_ConnectorFileTransferResults_member = _ConnectorFileTransferResults.AddMember("member", ConnectorFileTransferResult)
-
-	ConnectorsIpAddressType_IPV4 = ConnectorsIpAddressType.AddMember("IPV4", smithyprelude.Unit)
-
-	ConnectorsIpAddressType_DUALSTACK = ConnectorsIpAddressType.AddMember("DUALSTACK", smithyprelude.Unit)
-
-	ConnectorStatus_ACTIVE = ConnectorStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	ConnectorStatus_ERRORED = ConnectorStatus.AddMember("ERRORED", smithyprelude.Unit)
-
-	ConnectorStatus_PENDING = ConnectorStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	S3InputFileLocation_Bucket = S3InputFileLocation.AddMember("Bucket", _S3Bucket)
-
-	S3InputFileLocation_Key = S3InputFileLocation.AddMember("Key", _S3Key)
-
-	EfsFileLocation_FileSystemId = EfsFileLocation.AddMember("FileSystemId", _EfsFileSystemId)
-
-	EfsFileLocation_Path = EfsFileLocation.AddMember("Path", _EfsPath)
-
-	InputFileLocation_S3FileLocation = InputFileLocation.AddMember("S3FileLocation", S3InputFileLocation)
-
-	InputFileLocation_EfsFileLocation = InputFileLocation.AddMember("EfsFileLocation", EfsFileLocation)
-
-	OverwriteExisting_TRUE = OverwriteExisting.AddMember("TRUE", smithyprelude.Unit)
-
-	OverwriteExisting_FALSE = OverwriteExisting.AddMember("FALSE", smithyprelude.Unit)
-
-	CopyStepDetails_Name = CopyStepDetails.AddMember("Name", _WorkflowStepName)
-
-	CopyStepDetails_DestinationFileLocation = CopyStepDetails.AddMember("DestinationFileLocation", InputFileLocation)
-
-	CopyStepDetails_OverwriteExisting = CopyStepDetails.AddMember("OverwriteExisting", OverwriteExisting)
-
-	CopyStepDetails_SourceFileLocation = CopyStepDetails.AddMember("SourceFileLocation", _SourceFileLocation)
-
-	CustomDirectoriesType_FailedFilesDirectory = CustomDirectoriesType.AddMember("FailedFilesDirectory", _HomeDirectory)
-
-	CustomDirectoriesType_MdnFilesDirectory = CustomDirectoriesType.AddMember("MdnFilesDirectory", _HomeDirectory)
-
-	CustomDirectoriesType_PayloadFilesDirectory = CustomDirectoriesType.AddMember("PayloadFilesDirectory", _HomeDirectory)
-
-	CustomDirectoriesType_StatusFilesDirectory = CustomDirectoriesType.AddMember("StatusFilesDirectory", _HomeDirectory)
-
-	CustomDirectoriesType_TemporaryFilesDirectory = CustomDirectoriesType.AddMember("TemporaryFilesDirectory", _HomeDirectory)
-
-	CustomHttpHeader_Key = CustomHttpHeader.AddMember("Key", _CustomHttpHeaderKeyType)
-
-	CustomHttpHeader_Value = CustomHttpHeader.AddMember("Value", _CustomHttpHeaderValueType)
-
-	_CustomHttpHeaders_member = _CustomHttpHeaders.AddMember("member", CustomHttpHeader)
-
-	CustomStepDetails_Name = CustomStepDetails.AddMember("Name", _WorkflowStepName)
-
-	CustomStepDetails_Target = CustomStepDetails.AddMember("Target", _CustomStepTarget)
-
-	CustomStepDetails_TimeoutSeconds = CustomStepDetails.AddMember("TimeoutSeconds", _CustomStepTimeoutSeconds)
-
-	CustomStepDetails_SourceFileLocation = CustomStepDetails.AddMember("SourceFileLocation", _SourceFileLocation)
-
-	CustomStepStatus_SUCCESS = CustomStepStatus.AddMember("SUCCESS", smithyprelude.Unit)
-
-	CustomStepStatus_FAILURE = CustomStepStatus.AddMember("FAILURE", smithyprelude.Unit)
-
-	EncryptionType_PGP = EncryptionType.AddMember("PGP", smithyprelude.Unit)
-
-	DecryptStepDetails_Name = DecryptStepDetails.AddMember("Name", _WorkflowStepName)
-
-	DecryptStepDetails_Type = DecryptStepDetails.AddMember("Type", EncryptionType)
-
-	DecryptStepDetails_SourceFileLocation = DecryptStepDetails.AddMember("SourceFileLocation", _SourceFileLocation)
-
-	DecryptStepDetails_OverwriteExisting = DecryptStepDetails.AddMember("OverwriteExisting", OverwriteExisting)
-
-	DecryptStepDetails_DestinationFileLocation = DecryptStepDetails.AddMember("DestinationFileLocation", InputFileLocation)
-
-	DeleteStepDetails_Name = DeleteStepDetails.AddMember("Name", _WorkflowStepName)
-
-	DeleteStepDetails_SourceFileLocation = DeleteStepDetails.AddMember("SourceFileLocation", _SourceFileLocation)
-
-	MapType_FILE = MapType.AddMember("FILE", smithyprelude.Unit)
-
-	MapType_DIRECTORY = MapType.AddMember("DIRECTORY", smithyprelude.Unit)
-
-	HomeDirectoryMapEntry_Entry = HomeDirectoryMapEntry.AddMember("Entry", _MapEntry)
-
-	HomeDirectoryMapEntry_Target = HomeDirectoryMapEntry.AddMember("Target", _MapTarget)
-
-	HomeDirectoryMapEntry_Type = HomeDirectoryMapEntry.AddMember("Type", MapType)
-
-	_HomeDirectoryMappings_member = _HomeDirectoryMappings.AddMember("member", HomeDirectoryMapEntry)
-
-	HomeDirectoryType_PATH = HomeDirectoryType.AddMember("PATH", smithyprelude.Unit)
-
-	HomeDirectoryType_LOGICAL = HomeDirectoryType.AddMember("LOGICAL", smithyprelude.Unit)
-
-	_SecondaryGids_member = _SecondaryGids.AddMember("member", _PosixId)
-
-	PosixProfile_Uid = PosixProfile.AddMember("Uid", _PosixId)
-
-	PosixProfile_Gid = PosixProfile.AddMember("Gid", _PosixId)
-
-	PosixProfile_SecondaryGids = PosixProfile.AddMember("SecondaryGids", _SecondaryGids)
-
-	DescribedAccess_HomeDirectory = DescribedAccess.AddMember("HomeDirectory", _HomeDirectory)
-
-	DescribedAccess_HomeDirectoryMappings = DescribedAccess.AddMember("HomeDirectoryMappings", _HomeDirectoryMappings)
-
-	DescribedAccess_HomeDirectoryType = DescribedAccess.AddMember("HomeDirectoryType", HomeDirectoryType)
-
-	DescribedAccess_Policy = DescribedAccess.AddMember("Policy", _Policy)
-
-	DescribedAccess_PosixProfile = DescribedAccess.AddMember("PosixProfile", PosixProfile)
-
-	DescribedAccess_Role = DescribedAccess.AddMember("Role", _Role)
-
-	DescribedAccess_ExternalId = DescribedAccess.AddMember("ExternalId", _ExternalId)
-
-	Tag_Key = Tag.AddMember("Key", _TagKey)
-
-	Tag_Value = Tag.AddMember("Value", _TagValue)
-
-	_Tags_member = _Tags.AddMember("member", Tag)
-
-	PreserveFilenameType_ENABLED = PreserveFilenameType.AddMember("ENABLED", smithyprelude.Unit)
-
-	PreserveFilenameType_DISABLED = PreserveFilenameType.AddMember("DISABLED", smithyprelude.Unit)
-
-	EnforceMessageSigningType_ENABLED = EnforceMessageSigningType.AddMember("ENABLED", smithyprelude.Unit)
-
-	EnforceMessageSigningType_DISABLED = EnforceMessageSigningType.AddMember("DISABLED", smithyprelude.Unit)
-
-	DescribedAgreement_Arn = DescribedAgreement.AddMember("Arn", _Arn)
-
-	DescribedAgreement_AgreementId = DescribedAgreement.AddMember("AgreementId", _AgreementId)
-
-	DescribedAgreement_Description = DescribedAgreement.AddMember("Description", _Description)
-
-	DescribedAgreement_Status = DescribedAgreement.AddMember("Status", AgreementStatusType)
-
-	DescribedAgreement_ServerId = DescribedAgreement.AddMember("ServerId", _ServerId)
-
-	DescribedAgreement_LocalProfileId = DescribedAgreement.AddMember("LocalProfileId", _ProfileId)
-
-	DescribedAgreement_PartnerProfileId = DescribedAgreement.AddMember("PartnerProfileId", _ProfileId)
-
-	DescribedAgreement_BaseDirectory = DescribedAgreement.AddMember("BaseDirectory", _HomeDirectory)
-
-	DescribedAgreement_AccessRole = DescribedAgreement.AddMember("AccessRole", _Role)
-
-	DescribedAgreement_Tags = DescribedAgreement.AddMember("Tags", _Tags)
-
-	DescribedAgreement_PreserveFilename = DescribedAgreement.AddMember("PreserveFilename", PreserveFilenameType)
-
-	DescribedAgreement_EnforceMessageSigning = DescribedAgreement.AddMember("EnforceMessageSigning", EnforceMessageSigningType)
-
-	DescribedAgreement_CustomDirectories = DescribedAgreement.AddMember("CustomDirectories", CustomDirectoriesType)
-
-	DescribedCertificate_Arn = DescribedCertificate.AddMember("Arn", _Arn)
-
-	DescribedCertificate_CertificateId = DescribedCertificate.AddMember("CertificateId", _CertificateId)
-
-	DescribedCertificate_Usage = DescribedCertificate.AddMember("Usage", CertificateUsageType)
-
-	DescribedCertificate_Status = DescribedCertificate.AddMember("Status", CertificateStatusType)
-
-	DescribedCertificate_Certificate = DescribedCertificate.AddMember("Certificate", _CertificateBodyType)
-
-	DescribedCertificate_CertificateChain = DescribedCertificate.AddMember("CertificateChain", _CertificateChainType)
-
-	DescribedCertificate_ActiveDate = DescribedCertificate.AddMember("ActiveDate", _CertDate)
-
-	DescribedCertificate_InactiveDate = DescribedCertificate.AddMember("InactiveDate", _CertDate)
-
-	DescribedCertificate_Serial = DescribedCertificate.AddMember("Serial", _CertSerial)
-
-	DescribedCertificate_NotBeforeDate = DescribedCertificate.AddMember("NotBeforeDate", _CertDate)
-
-	DescribedCertificate_NotAfterDate = DescribedCertificate.AddMember("NotAfterDate", _CertDate)
-
-	DescribedCertificate_Type = DescribedCertificate.AddMember("Type", CertificateType)
-
-	DescribedCertificate_Description = DescribedCertificate.AddMember("Description", _Description)
-
-	DescribedCertificate_Tags = DescribedCertificate.AddMember("Tags", _Tags)
-
-	_SftpConnectorTrustedHostKeyList_member = _SftpConnectorTrustedHostKeyList.AddMember("member", _SftpConnectorTrustedHostKey)
-
-	_SecretVersionStageList_member = _SecretVersionStageList.AddMember("member", _SecretVersionStage)
-
-	SftpConnectorConfig_UserSecretId = SftpConnectorConfig.AddMember("UserSecretId", _SecretId)
-
-	SftpConnectorConfig_TrustedHostKeys = SftpConnectorConfig.AddMember("TrustedHostKeys", _SftpConnectorTrustedHostKeyList)
-
-	SftpConnectorConfig_MaxConcurrentConnections = SftpConnectorConfig.AddMember("MaxConcurrentConnections", _MaxConcurrentConnections)
-
-	SftpConnectorConfig_OrderedUserSecretVersionStages = SftpConnectorConfig.AddMember("OrderedUserSecretVersionStages", _SecretVersionStageList)
-
-	_ServiceManagedEgressIpAddresses_member = _ServiceManagedEgressIpAddresses.AddMember("member", _ServiceManagedEgressIpAddress)
-
-	DescribedConnectorVpcLatticeEgressConfig_ResourceConfigurationArn = DescribedConnectorVpcLatticeEgressConfig.AddMember("ResourceConfigurationArn", _VpcLatticeResourceConfigurationArn)
-
-	DescribedConnectorVpcLatticeEgressConfig_PortNumber = DescribedConnectorVpcLatticeEgressConfig.AddMember("PortNumber", _SftpPort)
-
-	DescribedConnectorEgressConfig_VpcLattice = DescribedConnectorEgressConfig.AddMember("VpcLattice", DescribedConnectorVpcLatticeEgressConfig)
-
-	DescribedConnector_Arn = DescribedConnector.AddMember("Arn", _Arn)
-
-	DescribedConnector_ConnectorId = DescribedConnector.AddMember("ConnectorId", _ConnectorId)
-
-	DescribedConnector_Url = DescribedConnector.AddMember("Url", _Url)
-
-	DescribedConnector_As2Config = DescribedConnector.AddMember("As2Config", As2ConnectorConfig)
-
-	DescribedConnector_AccessRole = DescribedConnector.AddMember("AccessRole", _Role)
-
-	DescribedConnector_LoggingRole = DescribedConnector.AddMember("LoggingRole", _Role)
-
-	DescribedConnector_Tags = DescribedConnector.AddMember("Tags", _Tags)
-
-	DescribedConnector_SftpConfig = DescribedConnector.AddMember("SftpConfig", SftpConnectorConfig)
-
-	DescribedConnector_ServiceManagedEgressIpAddresses = DescribedConnector.AddMember("ServiceManagedEgressIpAddresses", _ServiceManagedEgressIpAddresses)
-
-	DescribedConnector_SecurityPolicyName = DescribedConnector.AddMember("SecurityPolicyName", _ConnectorSecurityPolicyName)
-
-	DescribedConnector_EgressConfig = DescribedConnector.AddMember("EgressConfig", DescribedConnectorEgressConfig)
-
-	DescribedConnector_EgressType = DescribedConnector.AddMember("EgressType", ConnectorEgressType)
-
-	DescribedConnector_ErrorMessage = DescribedConnector.AddMember("ErrorMessage", _ConnectorErrorMessage)
-
-	DescribedConnector_Status = DescribedConnector.AddMember("Status", ConnectorStatus)
-
-	DescribedConnector_IpAddressType = DescribedConnector.AddMember("IpAddressType", ConnectorsIpAddressType)
-
-	S3FileLocation_Bucket = S3FileLocation.AddMember("Bucket", _S3Bucket)
-
-	S3FileLocation_Key = S3FileLocation.AddMember("Key", _S3Key)
-
-	S3FileLocation_VersionId = S3FileLocation.AddMember("VersionId", _S3VersionId)
-
-	S3FileLocation_Etag = S3FileLocation.AddMember("Etag", _S3Etag)
-
-	FileLocation_S3FileLocation = FileLocation.AddMember("S3FileLocation", S3FileLocation)
-
-	FileLocation_EfsFileLocation = FileLocation.AddMember("EfsFileLocation", EfsFileLocation)
-
-	UserDetails_UserName = UserDetails.AddMember("UserName", _UserName)
-
-	UserDetails_ServerId = UserDetails.AddMember("ServerId", _ServerId)
-
-	UserDetails_SessionId = UserDetails.AddMember("SessionId", _SessionId)
-
-	ServiceMetadata_UserDetails = ServiceMetadata.AddMember("UserDetails", UserDetails)
-
-	LoggingConfiguration_LoggingRole = LoggingConfiguration.AddMember("LoggingRole", _Role)
-
-	LoggingConfiguration_LogGroupName = LoggingConfiguration.AddMember("LogGroupName", _LogGroupName)
-
-	ExecutionStatus_IN_PROGRESS = ExecutionStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	ExecutionStatus_COMPLETED = ExecutionStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	ExecutionStatus_EXCEPTION = ExecutionStatus.AddMember("EXCEPTION", smithyprelude.Unit)
-
-	ExecutionStatus_HANDLING_EXCEPTION = ExecutionStatus.AddMember("HANDLING_EXCEPTION", smithyprelude.Unit)
-
-	WorkflowStepType_COPY = WorkflowStepType.AddMember("COPY", smithyprelude.Unit)
-
-	WorkflowStepType_CUSTOM = WorkflowStepType.AddMember("CUSTOM", smithyprelude.Unit)
-
-	WorkflowStepType_TAG = WorkflowStepType.AddMember("TAG", smithyprelude.Unit)
-
-	WorkflowStepType_DELETE = WorkflowStepType.AddMember("DELETE", smithyprelude.Unit)
-
-	WorkflowStepType_DECRYPT = WorkflowStepType.AddMember("DECRYPT", smithyprelude.Unit)
-
-	ExecutionErrorType_PERMISSION_DENIED = ExecutionErrorType.AddMember("PERMISSION_DENIED", smithyprelude.Unit)
-
-	ExecutionErrorType_CUSTOM_STEP_FAILED = ExecutionErrorType.AddMember("CUSTOM_STEP_FAILED", smithyprelude.Unit)
-
-	ExecutionErrorType_THROTTLED = ExecutionErrorType.AddMember("THROTTLED", smithyprelude.Unit)
-
-	ExecutionErrorType_ALREADY_EXISTS = ExecutionErrorType.AddMember("ALREADY_EXISTS", smithyprelude.Unit)
-
-	ExecutionErrorType_NOT_FOUND = ExecutionErrorType.AddMember("NOT_FOUND", smithyprelude.Unit)
-
-	ExecutionErrorType_BAD_REQUEST = ExecutionErrorType.AddMember("BAD_REQUEST", smithyprelude.Unit)
-
-	ExecutionErrorType_TIMEOUT = ExecutionErrorType.AddMember("TIMEOUT", smithyprelude.Unit)
-
-	ExecutionErrorType_INTERNAL_SERVER_ERROR = ExecutionErrorType.AddMember("INTERNAL_SERVER_ERROR", smithyprelude.Unit)
-
-	ExecutionError_Type = ExecutionError.AddMember("Type", ExecutionErrorType)
-
-	ExecutionError_Message = ExecutionError.AddMember("Message", _ExecutionErrorMessage)
-
-	ExecutionStepResult_StepType = ExecutionStepResult.AddMember("StepType", WorkflowStepType)
-
-	ExecutionStepResult_Outputs = ExecutionStepResult.AddMember("Outputs", _StepResultOutputsJson)
-
-	ExecutionStepResult_Error = ExecutionStepResult.AddMember("Error", ExecutionError)
-
-	_ExecutionStepResults_member = _ExecutionStepResults.AddMember("member", ExecutionStepResult)
-
-	ExecutionResults_Steps = ExecutionResults.AddMember("Steps", _ExecutionStepResults)
-
-	ExecutionResults_OnExceptionSteps = ExecutionResults.AddMember("OnExceptionSteps", _ExecutionStepResults)
-
-	DescribedExecution_ExecutionId = DescribedExecution.AddMember("ExecutionId", _ExecutionId)
-
-	DescribedExecution_InitialFileLocation = DescribedExecution.AddMember("InitialFileLocation", FileLocation)
-
-	DescribedExecution_ServiceMetadata = DescribedExecution.AddMember("ServiceMetadata", ServiceMetadata)
-
-	DescribedExecution_ExecutionRole = DescribedExecution.AddMember("ExecutionRole", _Role)
-
-	DescribedExecution_LoggingConfiguration = DescribedExecution.AddMember("LoggingConfiguration", LoggingConfiguration)
-
-	DescribedExecution_PosixProfile = DescribedExecution.AddMember("PosixProfile", PosixProfile)
-
-	DescribedExecution_Status = DescribedExecution.AddMember("Status", ExecutionStatus)
-
-	DescribedExecution_Results = DescribedExecution.AddMember("Results", ExecutionResults)
-
-	DescribedHostKey_Arn = DescribedHostKey.AddMember("Arn", _Arn)
-
-	DescribedHostKey_HostKeyId = DescribedHostKey.AddMember("HostKeyId", _HostKeyId)
-
-	DescribedHostKey_HostKeyFingerprint = DescribedHostKey.AddMember("HostKeyFingerprint", _HostKeyFingerprint)
-
-	DescribedHostKey_Description = DescribedHostKey.AddMember("Description", _HostKeyDescription)
-
-	DescribedHostKey_Type = DescribedHostKey.AddMember("Type", _HostKeyType)
-
-	DescribedHostKey_DateImported = DescribedHostKey.AddMember("DateImported", _DateImported)
-
-	DescribedHostKey_Tags = DescribedHostKey.AddMember("Tags", _Tags)
-
-	DescribedIdentityCenterConfig_ApplicationArn = DescribedIdentityCenterConfig.AddMember("ApplicationArn", _IdentityCenterApplicationArn)
-
-	DescribedIdentityCenterConfig_InstanceArn = DescribedIdentityCenterConfig.AddMember("InstanceArn", _IdentityCenterInstanceArn)
-
-	DescribedIdentityCenterConfig_Role = DescribedIdentityCenterConfig.AddMember("Role", _Role)
-
-	ProfileType_LOCAL = ProfileType.AddMember("LOCAL", smithyprelude.Unit)
-
-	ProfileType_PARTNER = ProfileType.AddMember("PARTNER", smithyprelude.Unit)
-
-	DescribedProfile_Arn = DescribedProfile.AddMember("Arn", _Arn)
-
-	DescribedProfile_ProfileId = DescribedProfile.AddMember("ProfileId", _ProfileId)
-
-	DescribedProfile_ProfileType = DescribedProfile.AddMember("ProfileType", ProfileType)
-
-	DescribedProfile_As2Id = DescribedProfile.AddMember("As2Id", _As2Id)
-
-	DescribedProfile_CertificateIds = DescribedProfile.AddMember("CertificateIds", _CertificateIds)
-
-	DescribedProfile_Tags = DescribedProfile.AddMember("Tags", _Tags)
-
-	_SecurityPolicyOptions_member = _SecurityPolicyOptions.AddMember("member", _SecurityPolicyOption)
-
-	SecurityPolicyResourceType_SERVER = SecurityPolicyResourceType.AddMember("SERVER", smithyprelude.Unit)
-
-	SecurityPolicyResourceType_CONNECTOR = SecurityPolicyResourceType.AddMember("CONNECTOR", smithyprelude.Unit)
-
-	SecurityPolicyProtocol_SFTP = SecurityPolicyProtocol.AddMember("SFTP", smithyprelude.Unit)
-
-	SecurityPolicyProtocol_FTPS = SecurityPolicyProtocol.AddMember("FTPS", smithyprelude.Unit)
-
-	_SecurityPolicyProtocols_member = _SecurityPolicyProtocols.AddMember("member", SecurityPolicyProtocol)
-
-	DescribedSecurityPolicy_Fips = DescribedSecurityPolicy.AddMember("Fips", _Fips)
-
-	DescribedSecurityPolicy_SecurityPolicyName = DescribedSecurityPolicy.AddMember("SecurityPolicyName", _SecurityPolicyName)
-
-	DescribedSecurityPolicy_SshCiphers = DescribedSecurityPolicy.AddMember("SshCiphers", _SecurityPolicyOptions)
-
-	DescribedSecurityPolicy_SshKexs = DescribedSecurityPolicy.AddMember("SshKexs", _SecurityPolicyOptions)
-
-	DescribedSecurityPolicy_SshMacs = DescribedSecurityPolicy.AddMember("SshMacs", _SecurityPolicyOptions)
-
-	DescribedSecurityPolicy_TlsCiphers = DescribedSecurityPolicy.AddMember("TlsCiphers", _SecurityPolicyOptions)
-
-	DescribedSecurityPolicy_SshHostKeyAlgorithms = DescribedSecurityPolicy.AddMember("SshHostKeyAlgorithms", _SecurityPolicyOptions)
-
-	DescribedSecurityPolicy_Type = DescribedSecurityPolicy.AddMember("Type", SecurityPolicyResourceType)
-
-	DescribedSecurityPolicy_Protocols = DescribedSecurityPolicy.AddMember("Protocols", _SecurityPolicyProtocols)
-
-	TlsSessionResumptionMode_DISABLED = TlsSessionResumptionMode.AddMember("DISABLED", smithyprelude.Unit)
-
-	TlsSessionResumptionMode_ENABLED = TlsSessionResumptionMode.AddMember("ENABLED", smithyprelude.Unit)
-
-	TlsSessionResumptionMode_ENFORCED = TlsSessionResumptionMode.AddMember("ENFORCED", smithyprelude.Unit)
-
-	SetStatOption_DEFAULT = SetStatOption.AddMember("DEFAULT", smithyprelude.Unit)
-
-	SetStatOption_ENABLE_NO_OP = SetStatOption.AddMember("ENABLE_NO_OP", smithyprelude.Unit)
-
-	ProxyMode_NONE = ProxyMode.AddMember("NONE", smithyprelude.Unit)
-
-	ProxyMode_PROXY_PROTOCOL_V2_ENFORCED = ProxyMode.AddMember("PROXY_PROTOCOL_V2_ENFORCED", smithyprelude.Unit)
-
-	ProxyConfig_SftpMode = ProxyConfig.AddMember("SftpMode", ProxyMode)
-
-	ProtocolDetails_PassiveIp = ProtocolDetails.AddMember("PassiveIp", _PassiveIp)
-
-	ProtocolDetails_TlsSessionResumptionMode = ProtocolDetails.AddMember("TlsSessionResumptionMode", TlsSessionResumptionMode)
-
-	ProtocolDetails_SetStatOption = ProtocolDetails.AddMember("SetStatOption", SetStatOption)
-
-	ProtocolDetails_As2Transports = ProtocolDetails.AddMember("As2Transports", _As2Transports)
-
-	ProtocolDetails_ProxyConfig = ProtocolDetails.AddMember("ProxyConfig", ProxyConfig)
-
-	Domain_S3 = Domain.AddMember("S3", smithyprelude.Unit)
-
-	Domain_EFS = Domain.AddMember("EFS", smithyprelude.Unit)
-
-	_SubnetIds_member = _SubnetIds.AddMember("member", _SubnetId)
-
-	_SecurityGroupIds_member = _SecurityGroupIds.AddMember("member", _SecurityGroupId)
-
-	EndpointDetails_AddressAllocationIds = EndpointDetails.AddMember("AddressAllocationIds", _AddressAllocationIds)
-
-	EndpointDetails_SubnetIds = EndpointDetails.AddMember("SubnetIds", _SubnetIds)
-
-	EndpointDetails_VpcEndpointId = EndpointDetails.AddMember("VpcEndpointId", _VpcEndpointId)
-
-	EndpointDetails_VpcId = EndpointDetails.AddMember("VpcId", _VpcId)
-
-	EndpointDetails_SecurityGroupIds = EndpointDetails.AddMember("SecurityGroupIds", _SecurityGroupIds)
-
-	EndpointType_PUBLIC = EndpointType.AddMember("PUBLIC", smithyprelude.Unit)
-
-	EndpointType_VPC = EndpointType.AddMember("VPC", smithyprelude.Unit)
-
-	EndpointType_VPC_ENDPOINT = EndpointType.AddMember("VPC_ENDPOINT", smithyprelude.Unit)
-
-	SftpAuthenticationMethods_PASSWORD = SftpAuthenticationMethods.AddMember("PASSWORD", smithyprelude.Unit)
-
-	SftpAuthenticationMethods_PUBLIC_KEY = SftpAuthenticationMethods.AddMember("PUBLIC_KEY", smithyprelude.Unit)
-
-	SftpAuthenticationMethods_PUBLIC_KEY_OR_PASSWORD = SftpAuthenticationMethods.AddMember("PUBLIC_KEY_OR_PASSWORD", smithyprelude.Unit)
-
-	SftpAuthenticationMethods_PUBLIC_KEY_AND_PASSWORD = SftpAuthenticationMethods.AddMember("PUBLIC_KEY_AND_PASSWORD", smithyprelude.Unit)
-
-	IdentityProviderDetails_Url = IdentityProviderDetails.AddMember("Url", _Url)
-
-	IdentityProviderDetails_InvocationRole = IdentityProviderDetails.AddMember("InvocationRole", _Role)
-
-	IdentityProviderDetails_DirectoryId = IdentityProviderDetails.AddMember("DirectoryId", _DirectoryId)
-
-	IdentityProviderDetails_Function = IdentityProviderDetails.AddMember("Function", _Function)
-
-	IdentityProviderDetails_SftpAuthenticationMethods = IdentityProviderDetails.AddMember("SftpAuthenticationMethods", SftpAuthenticationMethods)
-
-	IdentityProviderType_SERVICE_MANAGED = IdentityProviderType.AddMember("SERVICE_MANAGED", smithyprelude.Unit)
-
-	IdentityProviderType_API_GATEWAY = IdentityProviderType.AddMember("API_GATEWAY", smithyprelude.Unit)
-
-	IdentityProviderType_AWS_DIRECTORY_SERVICE = IdentityProviderType.AddMember("AWS_DIRECTORY_SERVICE", smithyprelude.Unit)
-
-	IdentityProviderType_AWS_LAMBDA = IdentityProviderType.AddMember("AWS_LAMBDA", smithyprelude.Unit)
-
-	Protocol_SFTP = Protocol.AddMember("SFTP", smithyprelude.Unit)
-
-	Protocol_FTP = Protocol.AddMember("FTP", smithyprelude.Unit)
-
-	Protocol_FTPS = Protocol.AddMember("FTPS", smithyprelude.Unit)
-
-	Protocol_AS2 = Protocol.AddMember("AS2", smithyprelude.Unit)
-
-	_Protocols_member = _Protocols.AddMember("member", Protocol)
-
-	State_OFFLINE = State.AddMember("OFFLINE", smithyprelude.Unit)
-
-	State_ONLINE = State.AddMember("ONLINE", smithyprelude.Unit)
-
-	State_STARTING = State.AddMember("STARTING", smithyprelude.Unit)
-
-	State_STOPPING = State.AddMember("STOPPING", smithyprelude.Unit)
-
-	State_START_FAILED = State.AddMember("START_FAILED", smithyprelude.Unit)
-
-	State_STOP_FAILED = State.AddMember("STOP_FAILED", smithyprelude.Unit)
-
-	WorkflowDetail_WorkflowId = WorkflowDetail.AddMember("WorkflowId", _WorkflowId)
-
-	WorkflowDetail_ExecutionRole = WorkflowDetail.AddMember("ExecutionRole", _Role)
-
-	_OnUploadWorkflowDetails_member = _OnUploadWorkflowDetails.AddMember("member", WorkflowDetail)
-
-	_OnPartialUploadWorkflowDetails_member = _OnPartialUploadWorkflowDetails.AddMember("member", WorkflowDetail)
-
-	WorkflowDetails_OnUpload = WorkflowDetails.AddMember("OnUpload", _OnUploadWorkflowDetails)
-
-	WorkflowDetails_OnPartialUpload = WorkflowDetails.AddMember("OnPartialUpload", _OnPartialUploadWorkflowDetails)
-
-	_StructuredLogDestinations_member = _StructuredLogDestinations.AddMember("member", _Arn)
-
-	DirectoryListingOptimization_ENABLED = DirectoryListingOptimization.AddMember("ENABLED", smithyprelude.Unit)
-
-	DirectoryListingOptimization_DISABLED = DirectoryListingOptimization.AddMember("DISABLED", smithyprelude.Unit)
-
-	S3StorageOptions_DirectoryListingOptimization = S3StorageOptions.AddMember("DirectoryListingOptimization", DirectoryListingOptimization)
-
-	IpAddressType_IPV4 = IpAddressType.AddMember("IPV4", smithyprelude.Unit)
-
-	IpAddressType_DUALSTACK = IpAddressType.AddMember("DUALSTACK", smithyprelude.Unit)
-
-	DescribedServer_Arn = DescribedServer.AddMember("Arn", _Arn)
-
-	DescribedServer_Certificate = DescribedServer.AddMember("Certificate", _Certificate)
-
-	DescribedServer_ProtocolDetails = DescribedServer.AddMember("ProtocolDetails", ProtocolDetails)
-
-	DescribedServer_Domain = DescribedServer.AddMember("Domain", Domain)
-
-	DescribedServer_EndpointDetails = DescribedServer.AddMember("EndpointDetails", EndpointDetails)
-
-	DescribedServer_EndpointType = DescribedServer.AddMember("EndpointType", EndpointType)
-
-	DescribedServer_HostKeyFingerprint = DescribedServer.AddMember("HostKeyFingerprint", _HostKeyFingerprint)
-
-	DescribedServer_IdentityProviderDetails = DescribedServer.AddMember("IdentityProviderDetails", IdentityProviderDetails)
-
-	DescribedServer_IdentityProviderType = DescribedServer.AddMember("IdentityProviderType", IdentityProviderType)
-
-	DescribedServer_LoggingRole = DescribedServer.AddMember("LoggingRole", _NullableRole)
-
-	DescribedServer_PostAuthenticationLoginBanner = DescribedServer.AddMember("PostAuthenticationLoginBanner", _PostAuthenticationLoginBanner)
-
-	DescribedServer_PreAuthenticationLoginBanner = DescribedServer.AddMember("PreAuthenticationLoginBanner", _PreAuthenticationLoginBanner)
-
-	DescribedServer_Protocols = DescribedServer.AddMember("Protocols", _Protocols)
-
-	DescribedServer_SecurityPolicyName = DescribedServer.AddMember("SecurityPolicyName", _SecurityPolicyName)
-
-	DescribedServer_ServerId = DescribedServer.AddMember("ServerId", _ServerId)
-
-	DescribedServer_State = DescribedServer.AddMember("State", State)
-
-	DescribedServer_Tags = DescribedServer.AddMember("Tags", _Tags)
-
-	DescribedServer_UserCount = DescribedServer.AddMember("UserCount", _UserCount)
-
-	DescribedServer_WorkflowDetails = DescribedServer.AddMember("WorkflowDetails", WorkflowDetails)
-
-	DescribedServer_StructuredLogDestinations = DescribedServer.AddMember("StructuredLogDestinations", _StructuredLogDestinations)
-
-	DescribedServer_S3StorageOptions = DescribedServer.AddMember("S3StorageOptions", S3StorageOptions)
-
-	DescribedServer_As2ServiceManagedEgressIpAddresses = DescribedServer.AddMember("As2ServiceManagedEgressIpAddresses", _ServiceManagedEgressIpAddresses)
-
-	DescribedServer_IpAddressType = DescribedServer.AddMember("IpAddressType", IpAddressType)
-
-	SshPublicKey_DateImported = SshPublicKey.AddMember("DateImported", _DateImported)
-
-	SshPublicKey_SshPublicKeyBody = SshPublicKey.AddMember("SshPublicKeyBody", _SshPublicKeyBody)
-
-	SshPublicKey_SshPublicKeyId = SshPublicKey.AddMember("SshPublicKeyId", _SshPublicKeyId)
-
-	_SshPublicKeys_member = _SshPublicKeys.AddMember("member", SshPublicKey)
-
-	DescribedUser_Arn = DescribedUser.AddMember("Arn", _Arn)
-
-	DescribedUser_HomeDirectory = DescribedUser.AddMember("HomeDirectory", _HomeDirectory)
-
-	DescribedUser_HomeDirectoryMappings = DescribedUser.AddMember("HomeDirectoryMappings", _HomeDirectoryMappings)
-
-	DescribedUser_HomeDirectoryType = DescribedUser.AddMember("HomeDirectoryType", HomeDirectoryType)
-
-	DescribedUser_Policy = DescribedUser.AddMember("Policy", _Policy)
-
-	DescribedUser_PosixProfile = DescribedUser.AddMember("PosixProfile", PosixProfile)
-
-	DescribedUser_Role = DescribedUser.AddMember("Role", _Role)
-
-	DescribedUser_SshPublicKeys = DescribedUser.AddMember("SshPublicKeys", _SshPublicKeys)
-
-	DescribedUser_Tags = DescribedUser.AddMember("Tags", _Tags)
-
-	DescribedUser_UserName = DescribedUser.AddMember("UserName", _UserName)
-
-	DescribedWebAppIdentityProviderDetails_IdentityCenterConfig = DescribedWebAppIdentityProviderDetails.AddMember("IdentityCenterConfig", DescribedIdentityCenterConfig)
-
-	WebAppUnits_Provisioned = WebAppUnits.AddMember("Provisioned", _WebAppUnitCount)
-
-	WebAppEndpointPolicy_FIPS = WebAppEndpointPolicy.AddMember("FIPS", smithyprelude.Unit)
-
-	WebAppEndpointPolicy_STANDARD = WebAppEndpointPolicy.AddMember("STANDARD", smithyprelude.Unit)
-
-	WebAppEndpointType_PUBLIC = WebAppEndpointType.AddMember("PUBLIC", smithyprelude.Unit)
-
-	WebAppEndpointType_VPC = WebAppEndpointType.AddMember("VPC", smithyprelude.Unit)
-
-	DescribedWebAppVpcConfig_SubnetIds = DescribedWebAppVpcConfig.AddMember("SubnetIds", _SubnetIds)
-
-	DescribedWebAppVpcConfig_VpcId = DescribedWebAppVpcConfig.AddMember("VpcId", _VpcId)
-
-	DescribedWebAppVpcConfig_VpcEndpointId = DescribedWebAppVpcConfig.AddMember("VpcEndpointId", _VpcEndpointId)
-
-	DescribedWebAppEndpointDetails_Vpc = DescribedWebAppEndpointDetails.AddMember("Vpc", DescribedWebAppVpcConfig)
-
-	DescribedWebApp_Arn = DescribedWebApp.AddMember("Arn", _Arn)
-
-	DescribedWebApp_WebAppId = DescribedWebApp.AddMember("WebAppId", _WebAppId)
-
-	DescribedWebApp_DescribedIdentityProviderDetails = DescribedWebApp.AddMember("DescribedIdentityProviderDetails", DescribedWebAppIdentityProviderDetails)
-
-	DescribedWebApp_AccessEndpoint = DescribedWebApp.AddMember("AccessEndpoint", _WebAppAccessEndpoint)
-
-	DescribedWebApp_WebAppEndpoint = DescribedWebApp.AddMember("WebAppEndpoint", _WebAppEndpoint)
-
-	DescribedWebApp_WebAppUnits = DescribedWebApp.AddMember("WebAppUnits", WebAppUnits)
-
-	DescribedWebApp_Tags = DescribedWebApp.AddMember("Tags", _Tags)
-
-	DescribedWebApp_WebAppEndpointPolicy = DescribedWebApp.AddMember("WebAppEndpointPolicy", WebAppEndpointPolicy)
-
-	DescribedWebApp_EndpointType = DescribedWebApp.AddMember("EndpointType", WebAppEndpointType)
-
-	DescribedWebApp_DescribedEndpointDetails = DescribedWebApp.AddMember("DescribedEndpointDetails", DescribedWebAppEndpointDetails)
-
-	DescribedWebAppCustomization_Arn = DescribedWebAppCustomization.AddMember("Arn", _Arn)
-
-	DescribedWebAppCustomization_WebAppId = DescribedWebAppCustomization.AddMember("WebAppId", _WebAppId)
-
-	DescribedWebAppCustomization_Title = DescribedWebAppCustomization.AddMember("Title", _WebAppTitle)
-
-	DescribedWebAppCustomization_LogoFile = DescribedWebAppCustomization.AddMember("LogoFile", _WebAppLogoFile)
-
-	DescribedWebAppCustomization_FaviconFile = DescribedWebAppCustomization.AddMember("FaviconFile", _WebAppFaviconFile)
-
-	S3Tag_Key = S3Tag.AddMember("Key", _S3TagKey)
-
-	S3Tag_Value = S3Tag.AddMember("Value", _S3TagValue)
-
-	_S3Tags_member = _S3Tags.AddMember("member", S3Tag)
-
-	TagStepDetails_Name = TagStepDetails.AddMember("Name", _WorkflowStepName)
-
-	TagStepDetails_Tags = TagStepDetails.AddMember("Tags", _S3Tags)
-
-	TagStepDetails_SourceFileLocation = TagStepDetails.AddMember("SourceFileLocation", _SourceFileLocation)
-
-	WorkflowStep_Type = WorkflowStep.AddMember("Type", WorkflowStepType)
-
-	WorkflowStep_CopyStepDetails = WorkflowStep.AddMember("CopyStepDetails", CopyStepDetails)
-
-	WorkflowStep_CustomStepDetails = WorkflowStep.AddMember("CustomStepDetails", CustomStepDetails)
-
-	WorkflowStep_DeleteStepDetails = WorkflowStep.AddMember("DeleteStepDetails", DeleteStepDetails)
-
-	WorkflowStep_TagStepDetails = WorkflowStep.AddMember("TagStepDetails", TagStepDetails)
-
-	WorkflowStep_DecryptStepDetails = WorkflowStep.AddMember("DecryptStepDetails", DecryptStepDetails)
-
-	_WorkflowSteps_member = _WorkflowSteps.AddMember("member", WorkflowStep)
-
-	DescribedWorkflow_Arn = DescribedWorkflow.AddMember("Arn", _Arn)
-
-	DescribedWorkflow_Description = DescribedWorkflow.AddMember("Description", _WorkflowDescription)
-
-	DescribedWorkflow_Steps = DescribedWorkflow.AddMember("Steps", _WorkflowSteps)
-
-	DescribedWorkflow_OnExceptionSteps = DescribedWorkflow.AddMember("OnExceptionSteps", _WorkflowSteps)
-
-	DescribedWorkflow_WorkflowId = DescribedWorkflow.AddMember("WorkflowId", _WorkflowId)
-
-	DescribedWorkflow_Tags = DescribedWorkflow.AddMember("Tags", _Tags)
-
-	_FilePaths_member = _FilePaths.AddMember("member", _FilePath)
-
-	IdentityCenterConfig_InstanceArn = IdentityCenterConfig.AddMember("InstanceArn", _IdentityCenterInstanceArn)
-
-	IdentityCenterConfig_Role = IdentityCenterConfig.AddMember("Role", _Role)
-
-	InternalServiceError_Message = InternalServiceError.AddMember("Message", _Message)
-
-	InvalidNextTokenException_Message = InvalidNextTokenException.AddMember("Message", _Message)
-
-	InvalidRequestException_Message = InvalidRequestException.AddMember("Message", _Message)
-
-	ListedAccess_HomeDirectory = ListedAccess.AddMember("HomeDirectory", _HomeDirectory)
-
-	ListedAccess_HomeDirectoryType = ListedAccess.AddMember("HomeDirectoryType", HomeDirectoryType)
-
-	ListedAccess_Role = ListedAccess.AddMember("Role", _Role)
-
-	ListedAccess_ExternalId = ListedAccess.AddMember("ExternalId", _ExternalId)
-
-	_ListedAccesses_member = _ListedAccesses.AddMember("member", ListedAccess)
-
-	ListedAgreement_Arn = ListedAgreement.AddMember("Arn", _Arn)
-
-	ListedAgreement_AgreementId = ListedAgreement.AddMember("AgreementId", _AgreementId)
-
-	ListedAgreement_Description = ListedAgreement.AddMember("Description", _Description)
-
-	ListedAgreement_Status = ListedAgreement.AddMember("Status", AgreementStatusType)
-
-	ListedAgreement_ServerId = ListedAgreement.AddMember("ServerId", _ServerId)
-
-	ListedAgreement_LocalProfileId = ListedAgreement.AddMember("LocalProfileId", _ProfileId)
-
-	ListedAgreement_PartnerProfileId = ListedAgreement.AddMember("PartnerProfileId", _ProfileId)
-
-	_ListedAgreements_member = _ListedAgreements.AddMember("member", ListedAgreement)
-
-	ListedCertificate_Arn = ListedCertificate.AddMember("Arn", _Arn)
-
-	ListedCertificate_CertificateId = ListedCertificate.AddMember("CertificateId", _CertificateId)
-
-	ListedCertificate_Usage = ListedCertificate.AddMember("Usage", CertificateUsageType)
-
-	ListedCertificate_Status = ListedCertificate.AddMember("Status", CertificateStatusType)
-
-	ListedCertificate_ActiveDate = ListedCertificate.AddMember("ActiveDate", _CertDate)
-
-	ListedCertificate_InactiveDate = ListedCertificate.AddMember("InactiveDate", _CertDate)
-
-	ListedCertificate_Type = ListedCertificate.AddMember("Type", CertificateType)
-
-	ListedCertificate_Description = ListedCertificate.AddMember("Description", _Description)
-
-	_ListedCertificates_member = _ListedCertificates.AddMember("member", ListedCertificate)
-
-	ListedConnector_Arn = ListedConnector.AddMember("Arn", _Arn)
-
-	ListedConnector_ConnectorId = ListedConnector.AddMember("ConnectorId", _ConnectorId)
-
-	ListedConnector_Url = ListedConnector.AddMember("Url", _Url)
-
-	_ListedConnectors_member = _ListedConnectors.AddMember("member", ListedConnector)
-
-	ListedExecution_ExecutionId = ListedExecution.AddMember("ExecutionId", _ExecutionId)
-
-	ListedExecution_InitialFileLocation = ListedExecution.AddMember("InitialFileLocation", FileLocation)
-
-	ListedExecution_ServiceMetadata = ListedExecution.AddMember("ServiceMetadata", ServiceMetadata)
-
-	ListedExecution_Status = ListedExecution.AddMember("Status", ExecutionStatus)
-
-	_ListedExecutions_member = _ListedExecutions.AddMember("member", ListedExecution)
-
-	ListedHostKey_Arn = ListedHostKey.AddMember("Arn", _Arn)
-
-	ListedHostKey_HostKeyId = ListedHostKey.AddMember("HostKeyId", _HostKeyId)
-
-	ListedHostKey_Fingerprint = ListedHostKey.AddMember("Fingerprint", _HostKeyFingerprint)
-
-	ListedHostKey_Description = ListedHostKey.AddMember("Description", _HostKeyDescription)
-
-	ListedHostKey_Type = ListedHostKey.AddMember("Type", _HostKeyType)
-
-	ListedHostKey_DateImported = ListedHostKey.AddMember("DateImported", _DateImported)
-
-	_ListedHostKeys_member = _ListedHostKeys.AddMember("member", ListedHostKey)
-
-	ListedProfile_Arn = ListedProfile.AddMember("Arn", _Arn)
-
-	ListedProfile_ProfileId = ListedProfile.AddMember("ProfileId", _ProfileId)
-
-	ListedProfile_As2Id = ListedProfile.AddMember("As2Id", _As2Id)
-
-	ListedProfile_ProfileType = ListedProfile.AddMember("ProfileType", ProfileType)
-
-	_ListedProfiles_member = _ListedProfiles.AddMember("member", ListedProfile)
-
-	ListedServer_Arn = ListedServer.AddMember("Arn", _Arn)
-
-	ListedServer_Domain = ListedServer.AddMember("Domain", Domain)
-
-	ListedServer_IdentityProviderType = ListedServer.AddMember("IdentityProviderType", IdentityProviderType)
-
-	ListedServer_EndpointType = ListedServer.AddMember("EndpointType", EndpointType)
-
-	ListedServer_LoggingRole = ListedServer.AddMember("LoggingRole", _Role)
-
-	ListedServer_ServerId = ListedServer.AddMember("ServerId", _ServerId)
-
-	ListedServer_State = ListedServer.AddMember("State", State)
-
-	ListedServer_UserCount = ListedServer.AddMember("UserCount", _UserCount)
-
-	_ListedServers_member = _ListedServers.AddMember("member", ListedServer)
-
-	ListedUser_Arn = ListedUser.AddMember("Arn", _Arn)
-
-	ListedUser_HomeDirectory = ListedUser.AddMember("HomeDirectory", _HomeDirectory)
-
-	ListedUser_HomeDirectoryType = ListedUser.AddMember("HomeDirectoryType", HomeDirectoryType)
-
-	ListedUser_Role = ListedUser.AddMember("Role", _Role)
-
-	ListedUser_SshPublicKeyCount = ListedUser.AddMember("SshPublicKeyCount", _SshPublicKeyCount)
-
-	ListedUser_UserName = ListedUser.AddMember("UserName", _UserName)
-
-	_ListedUsers_member = _ListedUsers.AddMember("member", ListedUser)
-
-	ListedWebApp_Arn = ListedWebApp.AddMember("Arn", _Arn)
-
-	ListedWebApp_WebAppId = ListedWebApp.AddMember("WebAppId", _WebAppId)
-
-	ListedWebApp_AccessEndpoint = ListedWebApp.AddMember("AccessEndpoint", _WebAppAccessEndpoint)
-
-	ListedWebApp_WebAppEndpoint = ListedWebApp.AddMember("WebAppEndpoint", _WebAppEndpoint)
-
-	ListedWebApp_EndpointType = ListedWebApp.AddMember("EndpointType", WebAppEndpointType)
-
-	_ListedWebApps_member = _ListedWebApps.AddMember("member", ListedWebApp)
-
-	ListedWorkflow_WorkflowId = ListedWorkflow.AddMember("WorkflowId", _WorkflowId)
-
-	ListedWorkflow_Description = ListedWorkflow.AddMember("Description", _WorkflowDescription)
-
-	ListedWorkflow_Arn = ListedWorkflow.AddMember("Arn", _Arn)
-
-	_ListedWorkflows_member = _ListedWorkflows.AddMember("member", ListedWorkflow)
-
-	ResourceExistsException_Message = ResourceExistsException.AddMember("Message", _Message)
-
-	ResourceExistsException_Resource = ResourceExistsException.AddMember("Resource", _Resource)
-
-	ResourceExistsException_ResourceType = ResourceExistsException.AddMember("ResourceType", _ResourceType)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _Message)
-
-	ResourceNotFoundException_Resource = ResourceNotFoundException.AddMember("Resource", _Resource)
-
-	ResourceNotFoundException_ResourceType = ResourceNotFoundException.AddMember("ResourceType", _ResourceType)
-
-	_SecurityPolicyNames_member = _SecurityPolicyNames.AddMember("member", _SecurityPolicyName)
-
-	ServiceUnavailableException_Message = ServiceUnavailableException.AddMember("Message", _ServiceErrorMessage)
-
-	SftpConnectorConnectionDetails_HostKey = SftpConnectorConnectionDetails.AddMember("HostKey", _SftpConnectorHostKey)
-
-	_TagKeys_member = _TagKeys.AddMember("member", _TagKey)
-
-	ThrottlingException_RetryAfterSeconds = ThrottlingException.AddMember("RetryAfterSeconds", _RetryAfterSeconds, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	UpdateConnectorVpcLatticeEgressConfig_ResourceConfigurationArn = UpdateConnectorVpcLatticeEgressConfig.AddMember("ResourceConfigurationArn", _VpcLatticeResourceConfigurationArn)
-
-	UpdateConnectorVpcLatticeEgressConfig_PortNumber = UpdateConnectorVpcLatticeEgressConfig.AddMember("PortNumber", _SftpPort)
-
-	UpdateConnectorEgressConfig_VpcLattice = UpdateConnectorEgressConfig.AddMember("VpcLattice", UpdateConnectorVpcLatticeEgressConfig)
-
-	WebAppVpcEndpointIpAddressType_IPV4 = WebAppVpcEndpointIpAddressType.AddMember("IPV4", smithyprelude.Unit)
-
-	WebAppVpcEndpointIpAddressType_DUALSTACK = WebAppVpcEndpointIpAddressType.AddMember("DUALSTACK", smithyprelude.Unit)
-
-	UpdateWebAppVpcConfig_SubnetIds = UpdateWebAppVpcConfig.AddMember("SubnetIds", _SubnetIds)
-
-	UpdateWebAppVpcConfig_IpAddressType = UpdateWebAppVpcConfig.AddMember("IpAddressType", WebAppVpcEndpointIpAddressType)
-
-	UpdateWebAppEndpointDetails_Vpc = UpdateWebAppEndpointDetails.AddMember("Vpc", UpdateWebAppVpcConfig)
-
-	UpdateWebAppIdentityCenterConfig_Role = UpdateWebAppIdentityCenterConfig.AddMember("Role", _Role)
-
-	UpdateWebAppIdentityProviderDetails_IdentityCenterConfig = UpdateWebAppIdentityProviderDetails.AddMember("IdentityCenterConfig", UpdateWebAppIdentityCenterConfig)
-
-	WebAppVpcConfig_SubnetIds = WebAppVpcConfig.AddMember("SubnetIds", _SubnetIds)
-
-	WebAppVpcConfig_VpcId = WebAppVpcConfig.AddMember("VpcId", _VpcId)
-
-	WebAppVpcConfig_SecurityGroupIds = WebAppVpcConfig.AddMember("SecurityGroupIds", _SecurityGroupIds)
-
-	WebAppVpcConfig_IpAddressType = WebAppVpcConfig.AddMember("IpAddressType", WebAppVpcEndpointIpAddressType)
-
-	WebAppEndpointDetails_Vpc = WebAppEndpointDetails.AddMember("Vpc", WebAppVpcConfig)
-
-	WebAppIdentityProviderDetails_IdentityCenterConfig = WebAppIdentityProviderDetails.AddMember("IdentityCenterConfig", IdentityCenterConfig)
-
-	CreateAccessRequest_HomeDirectory = CreateAccessRequest.AddMember("HomeDirectory", _HomeDirectory)
-
-	CreateAccessRequest_HomeDirectoryType = CreateAccessRequest.AddMember("HomeDirectoryType", HomeDirectoryType)
-
-	CreateAccessRequest_HomeDirectoryMappings = CreateAccessRequest.AddMember("HomeDirectoryMappings", _HomeDirectoryMappings)
-
-	CreateAccessRequest_Policy = CreateAccessRequest.AddMember("Policy", _Policy)
-
-	CreateAccessRequest_PosixProfile = CreateAccessRequest.AddMember("PosixProfile", PosixProfile)
-
-	CreateAccessRequest_Role = CreateAccessRequest.AddMember("Role", _Role)
-
-	CreateAccessRequest_ServerId = CreateAccessRequest.AddMember("ServerId", _ServerId)
-
-	CreateAccessRequest_ExternalId = CreateAccessRequest.AddMember("ExternalId", _ExternalId)
-
-	CreateAccessResponse_ServerId = CreateAccessResponse.AddMember("ServerId", _ServerId)
-
-	CreateAccessResponse_ExternalId = CreateAccessResponse.AddMember("ExternalId", _ExternalId)
-
-	CreateAgreementRequest_Description = CreateAgreementRequest.AddMember("Description", _Description)
-
-	CreateAgreementRequest_ServerId = CreateAgreementRequest.AddMember("ServerId", _ServerId)
-
-	CreateAgreementRequest_LocalProfileId = CreateAgreementRequest.AddMember("LocalProfileId", _ProfileId)
-
-	CreateAgreementRequest_PartnerProfileId = CreateAgreementRequest.AddMember("PartnerProfileId", _ProfileId)
-
-	CreateAgreementRequest_BaseDirectory = CreateAgreementRequest.AddMember("BaseDirectory", _HomeDirectory)
-
-	CreateAgreementRequest_AccessRole = CreateAgreementRequest.AddMember("AccessRole", _Role)
-
-	CreateAgreementRequest_Status = CreateAgreementRequest.AddMember("Status", AgreementStatusType)
-
-	CreateAgreementRequest_Tags = CreateAgreementRequest.AddMember("Tags", _Tags)
-
-	CreateAgreementRequest_PreserveFilename = CreateAgreementRequest.AddMember("PreserveFilename", PreserveFilenameType)
-
-	CreateAgreementRequest_EnforceMessageSigning = CreateAgreementRequest.AddMember("EnforceMessageSigning", EnforceMessageSigningType)
-
-	CreateAgreementRequest_CustomDirectories = CreateAgreementRequest.AddMember("CustomDirectories", CustomDirectoriesType)
-
-	CreateAgreementResponse_AgreementId = CreateAgreementResponse.AddMember("AgreementId", _AgreementId)
-
-	CreateConnectorRequest_Url = CreateConnectorRequest.AddMember("Url", _Url)
-
-	CreateConnectorRequest_As2Config = CreateConnectorRequest.AddMember("As2Config", As2ConnectorConfig)
-
-	CreateConnectorRequest_AccessRole = CreateConnectorRequest.AddMember("AccessRole", _Role)
-
-	CreateConnectorRequest_LoggingRole = CreateConnectorRequest.AddMember("LoggingRole", _Role)
-
-	CreateConnectorRequest_Tags = CreateConnectorRequest.AddMember("Tags", _Tags)
-
-	CreateConnectorRequest_SftpConfig = CreateConnectorRequest.AddMember("SftpConfig", SftpConnectorConfig)
-
-	CreateConnectorRequest_SecurityPolicyName = CreateConnectorRequest.AddMember("SecurityPolicyName", _ConnectorSecurityPolicyName)
-
-	CreateConnectorRequest_EgressConfig = CreateConnectorRequest.AddMember("EgressConfig", ConnectorEgressConfig)
-
-	CreateConnectorRequest_IpAddressType = CreateConnectorRequest.AddMember("IpAddressType", ConnectorsIpAddressType)
-
-	CreateConnectorResponse_ConnectorId = CreateConnectorResponse.AddMember("ConnectorId", _ConnectorId)
-
-	CreateProfileRequest_As2Id = CreateProfileRequest.AddMember("As2Id", _As2Id)
-
-	CreateProfileRequest_ProfileType = CreateProfileRequest.AddMember("ProfileType", ProfileType)
-
-	CreateProfileRequest_CertificateIds = CreateProfileRequest.AddMember("CertificateIds", _CertificateIds)
-
-	CreateProfileRequest_Tags = CreateProfileRequest.AddMember("Tags", _Tags)
-
-	CreateProfileResponse_ProfileId = CreateProfileResponse.AddMember("ProfileId", _ProfileId)
-
-	CreateServerRequest_Certificate = CreateServerRequest.AddMember("Certificate", _Certificate)
-
-	CreateServerRequest_Domain = CreateServerRequest.AddMember("Domain", Domain)
-
-	CreateServerRequest_EndpointDetails = CreateServerRequest.AddMember("EndpointDetails", EndpointDetails)
-
-	CreateServerRequest_EndpointType = CreateServerRequest.AddMember("EndpointType", EndpointType)
-
-	CreateServerRequest_HostKey = CreateServerRequest.AddMember("HostKey", _HostKey)
-
-	CreateServerRequest_IdentityProviderDetails = CreateServerRequest.AddMember("IdentityProviderDetails", IdentityProviderDetails)
-
-	CreateServerRequest_IdentityProviderType = CreateServerRequest.AddMember("IdentityProviderType", IdentityProviderType)
-
-	CreateServerRequest_LoggingRole = CreateServerRequest.AddMember("LoggingRole", _NullableRole)
-
-	CreateServerRequest_PostAuthenticationLoginBanner = CreateServerRequest.AddMember("PostAuthenticationLoginBanner", _PostAuthenticationLoginBanner)
-
-	CreateServerRequest_PreAuthenticationLoginBanner = CreateServerRequest.AddMember("PreAuthenticationLoginBanner", _PreAuthenticationLoginBanner)
-
-	CreateServerRequest_Protocols = CreateServerRequest.AddMember("Protocols", _Protocols)
-
-	CreateServerRequest_ProtocolDetails = CreateServerRequest.AddMember("ProtocolDetails", ProtocolDetails)
-
-	CreateServerRequest_SecurityPolicyName = CreateServerRequest.AddMember("SecurityPolicyName", _SecurityPolicyName)
-
-	CreateServerRequest_Tags = CreateServerRequest.AddMember("Tags", _Tags)
-
-	CreateServerRequest_WorkflowDetails = CreateServerRequest.AddMember("WorkflowDetails", WorkflowDetails)
-
-	CreateServerRequest_StructuredLogDestinations = CreateServerRequest.AddMember("StructuredLogDestinations", _StructuredLogDestinations)
-
-	CreateServerRequest_S3StorageOptions = CreateServerRequest.AddMember("S3StorageOptions", S3StorageOptions)
-
-	CreateServerRequest_IpAddressType = CreateServerRequest.AddMember("IpAddressType", IpAddressType)
-
-	CreateServerResponse_ServerId = CreateServerResponse.AddMember("ServerId", _ServerId)
-
-	CreateUserRequest_HomeDirectory = CreateUserRequest.AddMember("HomeDirectory", _HomeDirectory)
-
-	CreateUserRequest_HomeDirectoryType = CreateUserRequest.AddMember("HomeDirectoryType", HomeDirectoryType)
-
-	CreateUserRequest_HomeDirectoryMappings = CreateUserRequest.AddMember("HomeDirectoryMappings", _HomeDirectoryMappings)
-
-	CreateUserRequest_Policy = CreateUserRequest.AddMember("Policy", _Policy)
-
-	CreateUserRequest_PosixProfile = CreateUserRequest.AddMember("PosixProfile", PosixProfile)
-
-	CreateUserRequest_Role = CreateUserRequest.AddMember("Role", _Role)
-
-	CreateUserRequest_ServerId = CreateUserRequest.AddMember("ServerId", _ServerId)
-
-	CreateUserRequest_SshPublicKeyBody = CreateUserRequest.AddMember("SshPublicKeyBody", _SshPublicKeyBody)
-
-	CreateUserRequest_Tags = CreateUserRequest.AddMember("Tags", _Tags)
-
-	CreateUserRequest_UserName = CreateUserRequest.AddMember("UserName", _UserName)
-
-	CreateUserResponse_ServerId = CreateUserResponse.AddMember("ServerId", _ServerId)
-
-	CreateUserResponse_UserName = CreateUserResponse.AddMember("UserName", _UserName)
-
-	CreateWebAppRequest_IdentityProviderDetails = CreateWebAppRequest.AddMember("IdentityProviderDetails", WebAppIdentityProviderDetails)
-
-	CreateWebAppRequest_AccessEndpoint = CreateWebAppRequest.AddMember("AccessEndpoint", _WebAppAccessEndpoint)
-
-	CreateWebAppRequest_WebAppUnits = CreateWebAppRequest.AddMember("WebAppUnits", WebAppUnits)
-
-	CreateWebAppRequest_Tags = CreateWebAppRequest.AddMember("Tags", _Tags)
-
-	CreateWebAppRequest_WebAppEndpointPolicy = CreateWebAppRequest.AddMember("WebAppEndpointPolicy", WebAppEndpointPolicy)
-
-	CreateWebAppRequest_EndpointDetails = CreateWebAppRequest.AddMember("EndpointDetails", WebAppEndpointDetails)
-
-	CreateWebAppResponse_WebAppId = CreateWebAppResponse.AddMember("WebAppId", _WebAppId)
-
-	CreateWorkflowRequest_Description = CreateWorkflowRequest.AddMember("Description", _WorkflowDescription)
-
-	CreateWorkflowRequest_Steps = CreateWorkflowRequest.AddMember("Steps", _WorkflowSteps)
-
-	CreateWorkflowRequest_OnExceptionSteps = CreateWorkflowRequest.AddMember("OnExceptionSteps", _WorkflowSteps)
-
-	CreateWorkflowRequest_Tags = CreateWorkflowRequest.AddMember("Tags", _Tags)
-
-	CreateWorkflowResponse_WorkflowId = CreateWorkflowResponse.AddMember("WorkflowId", _WorkflowId)
-
-	DeleteAccessRequest_ServerId = DeleteAccessRequest.AddMember("ServerId", _ServerId)
-
-	DeleteAccessRequest_ExternalId = DeleteAccessRequest.AddMember("ExternalId", _ExternalId)
-
-	DeleteAgreementRequest_AgreementId = DeleteAgreementRequest.AddMember("AgreementId", _AgreementId)
-
-	DeleteAgreementRequest_ServerId = DeleteAgreementRequest.AddMember("ServerId", _ServerId)
-
-	DeleteCertificateRequest_CertificateId = DeleteCertificateRequest.AddMember("CertificateId", _CertificateId)
-
-	DeleteConnectorRequest_ConnectorId = DeleteConnectorRequest.AddMember("ConnectorId", _ConnectorId)
-
-	DeleteHostKeyRequest_ServerId = DeleteHostKeyRequest.AddMember("ServerId", _ServerId)
-
-	DeleteHostKeyRequest_HostKeyId = DeleteHostKeyRequest.AddMember("HostKeyId", _HostKeyId)
-
-	DeleteProfileRequest_ProfileId = DeleteProfileRequest.AddMember("ProfileId", _ProfileId)
-
-	DeleteServerRequest_ServerId = DeleteServerRequest.AddMember("ServerId", _ServerId)
-
-	DeleteSshPublicKeyRequest_ServerId = DeleteSshPublicKeyRequest.AddMember("ServerId", _ServerId)
-
-	DeleteSshPublicKeyRequest_SshPublicKeyId = DeleteSshPublicKeyRequest.AddMember("SshPublicKeyId", _SshPublicKeyId)
-
-	DeleteSshPublicKeyRequest_UserName = DeleteSshPublicKeyRequest.AddMember("UserName", _UserName)
-
-	DeleteUserRequest_ServerId = DeleteUserRequest.AddMember("ServerId", _ServerId)
-
-	DeleteUserRequest_UserName = DeleteUserRequest.AddMember("UserName", _UserName)
-
-	DeleteWebAppCustomizationRequest_WebAppId = DeleteWebAppCustomizationRequest.AddMember("WebAppId", _WebAppId)
-
-	DeleteWebAppRequest_WebAppId = DeleteWebAppRequest.AddMember("WebAppId", _WebAppId)
-
-	DeleteWorkflowRequest_WorkflowId = DeleteWorkflowRequest.AddMember("WorkflowId", _WorkflowId)
-
-	DescribeAccessRequest_ServerId = DescribeAccessRequest.AddMember("ServerId", _ServerId)
-
-	DescribeAccessRequest_ExternalId = DescribeAccessRequest.AddMember("ExternalId", _ExternalId)
-
-	DescribeAccessResponse_ServerId = DescribeAccessResponse.AddMember("ServerId", _ServerId)
-
-	DescribeAccessResponse_Access = DescribeAccessResponse.AddMember("Access", DescribedAccess)
-
-	DescribeAgreementRequest_AgreementId = DescribeAgreementRequest.AddMember("AgreementId", _AgreementId)
-
-	DescribeAgreementRequest_ServerId = DescribeAgreementRequest.AddMember("ServerId", _ServerId)
-
-	DescribeAgreementResponse_Agreement = DescribeAgreementResponse.AddMember("Agreement", DescribedAgreement)
-
-	DescribeCertificateRequest_CertificateId = DescribeCertificateRequest.AddMember("CertificateId", _CertificateId)
-
-	DescribeCertificateResponse_Certificate = DescribeCertificateResponse.AddMember("Certificate", DescribedCertificate)
-
-	DescribeConnectorRequest_ConnectorId = DescribeConnectorRequest.AddMember("ConnectorId", _ConnectorId)
-
-	DescribeConnectorResponse_Connector = DescribeConnectorResponse.AddMember("Connector", DescribedConnector)
-
-	DescribeExecutionRequest_ExecutionId = DescribeExecutionRequest.AddMember("ExecutionId", _ExecutionId)
-
-	DescribeExecutionRequest_WorkflowId = DescribeExecutionRequest.AddMember("WorkflowId", _WorkflowId)
-
-	DescribeExecutionResponse_WorkflowId = DescribeExecutionResponse.AddMember("WorkflowId", _WorkflowId)
-
-	DescribeExecutionResponse_Execution = DescribeExecutionResponse.AddMember("Execution", DescribedExecution)
-
-	DescribeHostKeyRequest_ServerId = DescribeHostKeyRequest.AddMember("ServerId", _ServerId)
-
-	DescribeHostKeyRequest_HostKeyId = DescribeHostKeyRequest.AddMember("HostKeyId", _HostKeyId)
-
-	DescribeHostKeyResponse_HostKey = DescribeHostKeyResponse.AddMember("HostKey", DescribedHostKey)
-
-	DescribeProfileRequest_ProfileId = DescribeProfileRequest.AddMember("ProfileId", _ProfileId)
-
-	DescribeProfileResponse_Profile = DescribeProfileResponse.AddMember("Profile", DescribedProfile)
-
-	DescribeSecurityPolicyRequest_SecurityPolicyName = DescribeSecurityPolicyRequest.AddMember("SecurityPolicyName", _SecurityPolicyName)
-
-	DescribeSecurityPolicyResponse_SecurityPolicy = DescribeSecurityPolicyResponse.AddMember("SecurityPolicy", DescribedSecurityPolicy)
-
-	DescribeServerRequest_ServerId = DescribeServerRequest.AddMember("ServerId", _ServerId)
-
-	DescribeServerResponse_Server = DescribeServerResponse.AddMember("Server", DescribedServer)
-
-	DescribeUserRequest_ServerId = DescribeUserRequest.AddMember("ServerId", _ServerId)
-
-	DescribeUserRequest_UserName = DescribeUserRequest.AddMember("UserName", _UserName)
-
-	DescribeUserResponse_ServerId = DescribeUserResponse.AddMember("ServerId", _ServerId)
-
-	DescribeUserResponse_User = DescribeUserResponse.AddMember("User", DescribedUser)
-
-	DescribeWebAppCustomizationRequest_WebAppId = DescribeWebAppCustomizationRequest.AddMember("WebAppId", _WebAppId)
-
-	DescribeWebAppCustomizationResponse_WebAppCustomization = DescribeWebAppCustomizationResponse.AddMember("WebAppCustomization", DescribedWebAppCustomization)
-
-	DescribeWebAppRequest_WebAppId = DescribeWebAppRequest.AddMember("WebAppId", _WebAppId)
-
-	DescribeWebAppResponse_WebApp = DescribeWebAppResponse.AddMember("WebApp", DescribedWebApp)
-
-	DescribeWorkflowRequest_WorkflowId = DescribeWorkflowRequest.AddMember("WorkflowId", _WorkflowId)
-
-	DescribeWorkflowResponse_Workflow = DescribeWorkflowResponse.AddMember("Workflow", DescribedWorkflow)
-
-	ImportCertificateRequest_Usage = ImportCertificateRequest.AddMember("Usage", CertificateUsageType)
-
-	ImportCertificateRequest_Certificate = ImportCertificateRequest.AddMember("Certificate", _CertificateBodyType)
-
-	ImportCertificateRequest_CertificateChain = ImportCertificateRequest.AddMember("CertificateChain", _CertificateChainType)
-
-	ImportCertificateRequest_PrivateKey = ImportCertificateRequest.AddMember("PrivateKey", _PrivateKeyType)
-
-	ImportCertificateRequest_ActiveDate = ImportCertificateRequest.AddMember("ActiveDate", _CertDate)
-
-	ImportCertificateRequest_InactiveDate = ImportCertificateRequest.AddMember("InactiveDate", _CertDate)
-
-	ImportCertificateRequest_Description = ImportCertificateRequest.AddMember("Description", _Description)
-
-	ImportCertificateRequest_Tags = ImportCertificateRequest.AddMember("Tags", _Tags)
-
-	ImportCertificateResponse_CertificateId = ImportCertificateResponse.AddMember("CertificateId", _CertificateId)
-
-	ImportHostKeyRequest_ServerId = ImportHostKeyRequest.AddMember("ServerId", _ServerId)
-
-	ImportHostKeyRequest_HostKeyBody = ImportHostKeyRequest.AddMember("HostKeyBody", _HostKey)
-
-	ImportHostKeyRequest_Description = ImportHostKeyRequest.AddMember("Description", _HostKeyDescription)
-
-	ImportHostKeyRequest_Tags = ImportHostKeyRequest.AddMember("Tags", _Tags)
-
-	ImportHostKeyResponse_ServerId = ImportHostKeyResponse.AddMember("ServerId", _ServerId)
-
-	ImportHostKeyResponse_HostKeyId = ImportHostKeyResponse.AddMember("HostKeyId", _HostKeyId)
-
-	ImportSshPublicKeyRequest_ServerId = ImportSshPublicKeyRequest.AddMember("ServerId", _ServerId)
-
-	ImportSshPublicKeyRequest_SshPublicKeyBody = ImportSshPublicKeyRequest.AddMember("SshPublicKeyBody", _SshPublicKeyBody)
-
-	ImportSshPublicKeyRequest_UserName = ImportSshPublicKeyRequest.AddMember("UserName", _UserName)
-
-	ImportSshPublicKeyResponse_ServerId = ImportSshPublicKeyResponse.AddMember("ServerId", _ServerId)
-
-	ImportSshPublicKeyResponse_SshPublicKeyId = ImportSshPublicKeyResponse.AddMember("SshPublicKeyId", _SshPublicKeyId)
-
-	ImportSshPublicKeyResponse_UserName = ImportSshPublicKeyResponse.AddMember("UserName", _UserName)
-
-	ListAccessesRequest_MaxResults = ListAccessesRequest.AddMember("MaxResults", _MaxResults)
-
-	ListAccessesRequest_NextToken = ListAccessesRequest.AddMember("NextToken", _NextToken)
-
-	ListAccessesRequest_ServerId = ListAccessesRequest.AddMember("ServerId", _ServerId)
-
-	ListAccessesResponse_NextToken = ListAccessesResponse.AddMember("NextToken", _NextToken)
-
-	ListAccessesResponse_ServerId = ListAccessesResponse.AddMember("ServerId", _ServerId)
-
-	ListAccessesResponse_Accesses = ListAccessesResponse.AddMember("Accesses", _ListedAccesses)
-
-	ListAgreementsRequest_MaxResults = ListAgreementsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListAgreementsRequest_NextToken = ListAgreementsRequest.AddMember("NextToken", _NextToken)
-
-	ListAgreementsRequest_ServerId = ListAgreementsRequest.AddMember("ServerId", _ServerId)
-
-	ListAgreementsResponse_NextToken = ListAgreementsResponse.AddMember("NextToken", _NextToken)
-
-	ListAgreementsResponse_Agreements = ListAgreementsResponse.AddMember("Agreements", _ListedAgreements)
-
-	ListCertificatesRequest_MaxResults = ListCertificatesRequest.AddMember("MaxResults", _MaxResults)
-
-	ListCertificatesRequest_NextToken = ListCertificatesRequest.AddMember("NextToken", _NextToken)
-
-	ListCertificatesResponse_NextToken = ListCertificatesResponse.AddMember("NextToken", _NextToken)
-
-	ListCertificatesResponse_Certificates = ListCertificatesResponse.AddMember("Certificates", _ListedCertificates)
-
-	ListConnectorsRequest_MaxResults = ListConnectorsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListConnectorsRequest_NextToken = ListConnectorsRequest.AddMember("NextToken", _NextToken)
-
-	ListConnectorsResponse_NextToken = ListConnectorsResponse.AddMember("NextToken", _NextToken)
-
-	ListConnectorsResponse_Connectors = ListConnectorsResponse.AddMember("Connectors", _ListedConnectors)
-
-	ListExecutionsRequest_MaxResults = ListExecutionsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListExecutionsRequest_NextToken = ListExecutionsRequest.AddMember("NextToken", _NextToken)
-
-	ListExecutionsRequest_WorkflowId = ListExecutionsRequest.AddMember("WorkflowId", _WorkflowId)
-
-	ListExecutionsResponse_NextToken = ListExecutionsResponse.AddMember("NextToken", _NextToken)
-
-	ListExecutionsResponse_WorkflowId = ListExecutionsResponse.AddMember("WorkflowId", _WorkflowId)
-
-	ListExecutionsResponse_Executions = ListExecutionsResponse.AddMember("Executions", _ListedExecutions)
-
-	ListFileTransferResultsRequest_ConnectorId = ListFileTransferResultsRequest.AddMember("ConnectorId", _ConnectorId)
-
-	ListFileTransferResultsRequest_TransferId = ListFileTransferResultsRequest.AddMember("TransferId", _TransferId)
-
-	ListFileTransferResultsRequest_NextToken = ListFileTransferResultsRequest.AddMember("NextToken", _NextToken)
-
-	ListFileTransferResultsRequest_MaxResults = ListFileTransferResultsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListFileTransferResultsResponse_FileTransferResults = ListFileTransferResultsResponse.AddMember("FileTransferResults", _ConnectorFileTransferResults)
-
-	ListFileTransferResultsResponse_NextToken = ListFileTransferResultsResponse.AddMember("NextToken", _NextToken)
-
-	ListHostKeysRequest_MaxResults = ListHostKeysRequest.AddMember("MaxResults", _MaxResults)
-
-	ListHostKeysRequest_NextToken = ListHostKeysRequest.AddMember("NextToken", _NextToken)
-
-	ListHostKeysRequest_ServerId = ListHostKeysRequest.AddMember("ServerId", _ServerId)
-
-	ListHostKeysResponse_NextToken = ListHostKeysResponse.AddMember("NextToken", _NextToken)
-
-	ListHostKeysResponse_ServerId = ListHostKeysResponse.AddMember("ServerId", _ServerId)
-
-	ListHostKeysResponse_HostKeys = ListHostKeysResponse.AddMember("HostKeys", _ListedHostKeys)
-
-	ListProfilesRequest_MaxResults = ListProfilesRequest.AddMember("MaxResults", _MaxResults)
-
-	ListProfilesRequest_NextToken = ListProfilesRequest.AddMember("NextToken", _NextToken)
-
-	ListProfilesRequest_ProfileType = ListProfilesRequest.AddMember("ProfileType", ProfileType)
-
-	ListProfilesResponse_NextToken = ListProfilesResponse.AddMember("NextToken", _NextToken)
-
-	ListProfilesResponse_Profiles = ListProfilesResponse.AddMember("Profiles", _ListedProfiles)
-
-	ListSecurityPoliciesRequest_MaxResults = ListSecurityPoliciesRequest.AddMember("MaxResults", _MaxResults)
-
-	ListSecurityPoliciesRequest_NextToken = ListSecurityPoliciesRequest.AddMember("NextToken", _NextToken)
-
-	ListSecurityPoliciesResponse_NextToken = ListSecurityPoliciesResponse.AddMember("NextToken", _NextToken)
-
-	ListSecurityPoliciesResponse_SecurityPolicyNames = ListSecurityPoliciesResponse.AddMember("SecurityPolicyNames", _SecurityPolicyNames)
-
-	ListServersRequest_MaxResults = ListServersRequest.AddMember("MaxResults", _MaxResults)
-
-	ListServersRequest_NextToken = ListServersRequest.AddMember("NextToken", _NextToken)
-
-	ListServersResponse_NextToken = ListServersResponse.AddMember("NextToken", _NextToken)
-
-	ListServersResponse_Servers = ListServersResponse.AddMember("Servers", _ListedServers)
-
-	ListTagsForResourceRequest_Arn = ListTagsForResourceRequest.AddMember("Arn", _Arn)
-
-	ListTagsForResourceRequest_MaxResults = ListTagsForResourceRequest.AddMember("MaxResults", _MaxResults)
-
-	ListTagsForResourceRequest_NextToken = ListTagsForResourceRequest.AddMember("NextToken", _NextToken)
-
-	ListTagsForResourceResponse_Arn = ListTagsForResourceResponse.AddMember("Arn", _Arn)
-
-	ListTagsForResourceResponse_NextToken = ListTagsForResourceResponse.AddMember("NextToken", _NextToken)
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _Tags)
-
-	ListUsersRequest_MaxResults = ListUsersRequest.AddMember("MaxResults", _MaxResults)
-
-	ListUsersRequest_NextToken = ListUsersRequest.AddMember("NextToken", _NextToken)
-
-	ListUsersRequest_ServerId = ListUsersRequest.AddMember("ServerId", _ServerId)
-
-	ListUsersResponse_NextToken = ListUsersResponse.AddMember("NextToken", _NextToken)
-
-	ListUsersResponse_ServerId = ListUsersResponse.AddMember("ServerId", _ServerId)
-
-	ListUsersResponse_Users = ListUsersResponse.AddMember("Users", _ListedUsers)
-
-	ListWebAppsRequest_MaxResults = ListWebAppsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListWebAppsRequest_NextToken = ListWebAppsRequest.AddMember("NextToken", _NextToken)
-
-	ListWebAppsResponse_NextToken = ListWebAppsResponse.AddMember("NextToken", _NextToken)
-
-	ListWebAppsResponse_WebApps = ListWebAppsResponse.AddMember("WebApps", _ListedWebApps)
-
-	ListWorkflowsRequest_MaxResults = ListWorkflowsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListWorkflowsRequest_NextToken = ListWorkflowsRequest.AddMember("NextToken", _NextToken)
-
-	ListWorkflowsResponse_NextToken = ListWorkflowsResponse.AddMember("NextToken", _NextToken)
-
-	ListWorkflowsResponse_Workflows = ListWorkflowsResponse.AddMember("Workflows", _ListedWorkflows)
-
-	SendWorkflowStepStateRequest_WorkflowId = SendWorkflowStepStateRequest.AddMember("WorkflowId", _WorkflowId)
-
-	SendWorkflowStepStateRequest_ExecutionId = SendWorkflowStepStateRequest.AddMember("ExecutionId", _ExecutionId)
-
-	SendWorkflowStepStateRequest_Token = SendWorkflowStepStateRequest.AddMember("Token", _CallbackToken)
-
-	SendWorkflowStepStateRequest_Status = SendWorkflowStepStateRequest.AddMember("Status", CustomStepStatus)
-
-	StartDirectoryListingRequest_ConnectorId = StartDirectoryListingRequest.AddMember("ConnectorId", _ConnectorId)
-
-	StartDirectoryListingRequest_RemoteDirectoryPath = StartDirectoryListingRequest.AddMember("RemoteDirectoryPath", _FilePath)
-
-	StartDirectoryListingRequest_MaxItems = StartDirectoryListingRequest.AddMember("MaxItems", _MaxItems)
-
-	StartDirectoryListingRequest_OutputDirectoryPath = StartDirectoryListingRequest.AddMember("OutputDirectoryPath", _FilePath)
-
-	StartDirectoryListingResponse_ListingId = StartDirectoryListingResponse.AddMember("ListingId", _ListingId)
-
-	StartDirectoryListingResponse_OutputFileName = StartDirectoryListingResponse.AddMember("OutputFileName", _OutputFileName)
-
-	StartFileTransferRequest_ConnectorId = StartFileTransferRequest.AddMember("ConnectorId", _ConnectorId)
-
-	StartFileTransferRequest_SendFilePaths = StartFileTransferRequest.AddMember("SendFilePaths", _FilePaths)
-
-	StartFileTransferRequest_RetrieveFilePaths = StartFileTransferRequest.AddMember("RetrieveFilePaths", _FilePaths)
-
-	StartFileTransferRequest_LocalDirectoryPath = StartFileTransferRequest.AddMember("LocalDirectoryPath", _FilePath)
-
-	StartFileTransferRequest_RemoteDirectoryPath = StartFileTransferRequest.AddMember("RemoteDirectoryPath", _FilePath)
-
-	StartFileTransferRequest_CustomHttpHeaders = StartFileTransferRequest.AddMember("CustomHttpHeaders", _CustomHttpHeaders)
-
-	StartFileTransferResponse_TransferId = StartFileTransferResponse.AddMember("TransferId", _TransferId)
-
-	StartRemoteDeleteRequest_ConnectorId = StartRemoteDeleteRequest.AddMember("ConnectorId", _ConnectorId)
-
-	StartRemoteDeleteRequest_DeletePath = StartRemoteDeleteRequest.AddMember("DeletePath", _FilePath)
-
-	StartRemoteDeleteResponse_DeleteId = StartRemoteDeleteResponse.AddMember("DeleteId", _DeleteId)
-
-	StartRemoteMoveRequest_ConnectorId = StartRemoteMoveRequest.AddMember("ConnectorId", _ConnectorId)
-
-	StartRemoteMoveRequest_SourcePath = StartRemoteMoveRequest.AddMember("SourcePath", _FilePath)
-
-	StartRemoteMoveRequest_TargetPath = StartRemoteMoveRequest.AddMember("TargetPath", _FilePath)
-
-	StartRemoteMoveResponse_MoveId = StartRemoteMoveResponse.AddMember("MoveId", _MoveId)
-
-	StartServerRequest_ServerId = StartServerRequest.AddMember("ServerId", _ServerId)
-
-	StopServerRequest_ServerId = StopServerRequest.AddMember("ServerId", _ServerId)
-
-	TagResourceRequest_Arn = TagResourceRequest.AddMember("Arn", _Arn)
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _Tags)
-
-	TestConnectionRequest_ConnectorId = TestConnectionRequest.AddMember("ConnectorId", _ConnectorId)
-
-	TestConnectionResponse_ConnectorId = TestConnectionResponse.AddMember("ConnectorId", _ConnectorId)
-
-	TestConnectionResponse_Status = TestConnectionResponse.AddMember("Status", _Status)
-
-	TestConnectionResponse_StatusMessage = TestConnectionResponse.AddMember("StatusMessage", _Message)
-
-	TestConnectionResponse_SftpConnectionDetails = TestConnectionResponse.AddMember("SftpConnectionDetails", SftpConnectorConnectionDetails)
-
-	TestIdentityProviderRequest_ServerId = TestIdentityProviderRequest.AddMember("ServerId", _ServerId)
-
-	TestIdentityProviderRequest_ServerProtocol = TestIdentityProviderRequest.AddMember("ServerProtocol", Protocol)
-
-	TestIdentityProviderRequest_SourceIp = TestIdentityProviderRequest.AddMember("SourceIp", _SourceIp)
-
-	TestIdentityProviderRequest_UserName = TestIdentityProviderRequest.AddMember("UserName", _UserName)
-
-	TestIdentityProviderRequest_UserPassword = TestIdentityProviderRequest.AddMember("UserPassword", _UserPassword)
-
-	TestIdentityProviderResponse_Response = TestIdentityProviderResponse.AddMember("Response", _Response)
-
-	TestIdentityProviderResponse_StatusCode = TestIdentityProviderResponse.AddMember("StatusCode", _StatusCode)
-
-	TestIdentityProviderResponse_Message = TestIdentityProviderResponse.AddMember("Message", _Message)
-
-	TestIdentityProviderResponse_Url = TestIdentityProviderResponse.AddMember("Url", _Url)
-
-	UntagResourceRequest_Arn = UntagResourceRequest.AddMember("Arn", _Arn)
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeys)
-
-	UpdateAccessRequest_HomeDirectory = UpdateAccessRequest.AddMember("HomeDirectory", _HomeDirectory)
-
-	UpdateAccessRequest_HomeDirectoryType = UpdateAccessRequest.AddMember("HomeDirectoryType", HomeDirectoryType)
-
-	UpdateAccessRequest_HomeDirectoryMappings = UpdateAccessRequest.AddMember("HomeDirectoryMappings", _HomeDirectoryMappings)
-
-	UpdateAccessRequest_Policy = UpdateAccessRequest.AddMember("Policy", _Policy)
-
-	UpdateAccessRequest_PosixProfile = UpdateAccessRequest.AddMember("PosixProfile", PosixProfile)
-
-	UpdateAccessRequest_Role = UpdateAccessRequest.AddMember("Role", _Role)
-
-	UpdateAccessRequest_ServerId = UpdateAccessRequest.AddMember("ServerId", _ServerId)
-
-	UpdateAccessRequest_ExternalId = UpdateAccessRequest.AddMember("ExternalId", _ExternalId)
-
-	UpdateAccessResponse_ServerId = UpdateAccessResponse.AddMember("ServerId", _ServerId)
-
-	UpdateAccessResponse_ExternalId = UpdateAccessResponse.AddMember("ExternalId", _ExternalId)
-
-	UpdateAgreementRequest_AgreementId = UpdateAgreementRequest.AddMember("AgreementId", _AgreementId)
-
-	UpdateAgreementRequest_ServerId = UpdateAgreementRequest.AddMember("ServerId", _ServerId)
-
-	UpdateAgreementRequest_Description = UpdateAgreementRequest.AddMember("Description", _Description)
-
-	UpdateAgreementRequest_Status = UpdateAgreementRequest.AddMember("Status", AgreementStatusType)
-
-	UpdateAgreementRequest_LocalProfileId = UpdateAgreementRequest.AddMember("LocalProfileId", _ProfileId)
-
-	UpdateAgreementRequest_PartnerProfileId = UpdateAgreementRequest.AddMember("PartnerProfileId", _ProfileId)
-
-	UpdateAgreementRequest_BaseDirectory = UpdateAgreementRequest.AddMember("BaseDirectory", _HomeDirectory)
-
-	UpdateAgreementRequest_AccessRole = UpdateAgreementRequest.AddMember("AccessRole", _Role)
-
-	UpdateAgreementRequest_PreserveFilename = UpdateAgreementRequest.AddMember("PreserveFilename", PreserveFilenameType)
-
-	UpdateAgreementRequest_EnforceMessageSigning = UpdateAgreementRequest.AddMember("EnforceMessageSigning", EnforceMessageSigningType)
-
-	UpdateAgreementRequest_CustomDirectories = UpdateAgreementRequest.AddMember("CustomDirectories", CustomDirectoriesType)
-
-	UpdateAgreementResponse_AgreementId = UpdateAgreementResponse.AddMember("AgreementId", _AgreementId)
-
-	UpdateCertificateRequest_CertificateId = UpdateCertificateRequest.AddMember("CertificateId", _CertificateId)
-
-	UpdateCertificateRequest_ActiveDate = UpdateCertificateRequest.AddMember("ActiveDate", _CertDate)
-
-	UpdateCertificateRequest_InactiveDate = UpdateCertificateRequest.AddMember("InactiveDate", _CertDate)
-
-	UpdateCertificateRequest_Description = UpdateCertificateRequest.AddMember("Description", _Description)
-
-	UpdateCertificateResponse_CertificateId = UpdateCertificateResponse.AddMember("CertificateId", _CertificateId)
-
-	UpdateConnectorRequest_ConnectorId = UpdateConnectorRequest.AddMember("ConnectorId", _ConnectorId)
-
-	UpdateConnectorRequest_Url = UpdateConnectorRequest.AddMember("Url", _Url)
-
-	UpdateConnectorRequest_As2Config = UpdateConnectorRequest.AddMember("As2Config", As2ConnectorConfig)
-
-	UpdateConnectorRequest_AccessRole = UpdateConnectorRequest.AddMember("AccessRole", _Role)
-
-	UpdateConnectorRequest_LoggingRole = UpdateConnectorRequest.AddMember("LoggingRole", _Role)
-
-	UpdateConnectorRequest_SftpConfig = UpdateConnectorRequest.AddMember("SftpConfig", SftpConnectorConfig)
-
-	UpdateConnectorRequest_SecurityPolicyName = UpdateConnectorRequest.AddMember("SecurityPolicyName", _ConnectorSecurityPolicyName)
-
-	UpdateConnectorRequest_EgressConfig = UpdateConnectorRequest.AddMember("EgressConfig", UpdateConnectorEgressConfig)
-
-	UpdateConnectorRequest_IpAddressType = UpdateConnectorRequest.AddMember("IpAddressType", ConnectorsIpAddressType)
-
-	UpdateConnectorResponse_ConnectorId = UpdateConnectorResponse.AddMember("ConnectorId", _ConnectorId)
-
-	UpdateHostKeyRequest_ServerId = UpdateHostKeyRequest.AddMember("ServerId", _ServerId)
-
-	UpdateHostKeyRequest_HostKeyId = UpdateHostKeyRequest.AddMember("HostKeyId", _HostKeyId)
-
-	UpdateHostKeyRequest_Description = UpdateHostKeyRequest.AddMember("Description", _HostKeyDescription)
-
-	UpdateHostKeyResponse_ServerId = UpdateHostKeyResponse.AddMember("ServerId", _ServerId)
-
-	UpdateHostKeyResponse_HostKeyId = UpdateHostKeyResponse.AddMember("HostKeyId", _HostKeyId)
-
-	UpdateProfileRequest_ProfileId = UpdateProfileRequest.AddMember("ProfileId", _ProfileId)
-
-	UpdateProfileRequest_CertificateIds = UpdateProfileRequest.AddMember("CertificateIds", _CertificateIds)
-
-	UpdateProfileResponse_ProfileId = UpdateProfileResponse.AddMember("ProfileId", _ProfileId)
-
-	UpdateServerRequest_Certificate = UpdateServerRequest.AddMember("Certificate", _Certificate)
-
-	UpdateServerRequest_ProtocolDetails = UpdateServerRequest.AddMember("ProtocolDetails", ProtocolDetails)
-
-	UpdateServerRequest_EndpointDetails = UpdateServerRequest.AddMember("EndpointDetails", EndpointDetails)
-
-	UpdateServerRequest_EndpointType = UpdateServerRequest.AddMember("EndpointType", EndpointType)
-
-	UpdateServerRequest_HostKey = UpdateServerRequest.AddMember("HostKey", _HostKey)
-
-	UpdateServerRequest_IdentityProviderDetails = UpdateServerRequest.AddMember("IdentityProviderDetails", IdentityProviderDetails)
-
-	UpdateServerRequest_LoggingRole = UpdateServerRequest.AddMember("LoggingRole", _NullableRole)
-
-	UpdateServerRequest_PostAuthenticationLoginBanner = UpdateServerRequest.AddMember("PostAuthenticationLoginBanner", _PostAuthenticationLoginBanner)
-
-	UpdateServerRequest_PreAuthenticationLoginBanner = UpdateServerRequest.AddMember("PreAuthenticationLoginBanner", _PreAuthenticationLoginBanner)
-
-	UpdateServerRequest_Protocols = UpdateServerRequest.AddMember("Protocols", _Protocols)
-
-	UpdateServerRequest_SecurityPolicyName = UpdateServerRequest.AddMember("SecurityPolicyName", _SecurityPolicyName)
-
-	UpdateServerRequest_ServerId = UpdateServerRequest.AddMember("ServerId", _ServerId)
-
-	UpdateServerRequest_WorkflowDetails = UpdateServerRequest.AddMember("WorkflowDetails", WorkflowDetails)
-
-	UpdateServerRequest_StructuredLogDestinations = UpdateServerRequest.AddMember("StructuredLogDestinations", _StructuredLogDestinations)
-
-	UpdateServerRequest_S3StorageOptions = UpdateServerRequest.AddMember("S3StorageOptions", S3StorageOptions)
-
-	UpdateServerRequest_IpAddressType = UpdateServerRequest.AddMember("IpAddressType", IpAddressType)
-
-	UpdateServerRequest_IdentityProviderType = UpdateServerRequest.AddMember("IdentityProviderType", IdentityProviderType)
-
-	UpdateServerResponse_ServerId = UpdateServerResponse.AddMember("ServerId", _ServerId)
-
-	UpdateUserRequest_HomeDirectory = UpdateUserRequest.AddMember("HomeDirectory", _HomeDirectory)
-
-	UpdateUserRequest_HomeDirectoryType = UpdateUserRequest.AddMember("HomeDirectoryType", HomeDirectoryType)
-
-	UpdateUserRequest_HomeDirectoryMappings = UpdateUserRequest.AddMember("HomeDirectoryMappings", _HomeDirectoryMappings)
-
-	UpdateUserRequest_Policy = UpdateUserRequest.AddMember("Policy", _Policy)
-
-	UpdateUserRequest_PosixProfile = UpdateUserRequest.AddMember("PosixProfile", PosixProfile)
-
-	UpdateUserRequest_Role = UpdateUserRequest.AddMember("Role", _Role)
-
-	UpdateUserRequest_ServerId = UpdateUserRequest.AddMember("ServerId", _ServerId)
-
-	UpdateUserRequest_UserName = UpdateUserRequest.AddMember("UserName", _UserName)
-
-	UpdateUserResponse_ServerId = UpdateUserResponse.AddMember("ServerId", _ServerId)
-
-	UpdateUserResponse_UserName = UpdateUserResponse.AddMember("UserName", _UserName)
-
-	UpdateWebAppCustomizationRequest_WebAppId = UpdateWebAppCustomizationRequest.AddMember("WebAppId", _WebAppId)
-
-	UpdateWebAppCustomizationRequest_Title = UpdateWebAppCustomizationRequest.AddMember("Title", _WebAppTitle)
-
-	UpdateWebAppCustomizationRequest_LogoFile = UpdateWebAppCustomizationRequest.AddMember("LogoFile", _WebAppLogoFile)
-
-	UpdateWebAppCustomizationRequest_FaviconFile = UpdateWebAppCustomizationRequest.AddMember("FaviconFile", _WebAppFaviconFile)
-
-	UpdateWebAppCustomizationResponse_WebAppId = UpdateWebAppCustomizationResponse.AddMember("WebAppId", _WebAppId)
-
-	UpdateWebAppRequest_WebAppId = UpdateWebAppRequest.AddMember("WebAppId", _WebAppId)
-
-	UpdateWebAppRequest_IdentityProviderDetails = UpdateWebAppRequest.AddMember("IdentityProviderDetails", UpdateWebAppIdentityProviderDetails)
-
-	UpdateWebAppRequest_AccessEndpoint = UpdateWebAppRequest.AddMember("AccessEndpoint", _WebAppAccessEndpoint)
-
-	UpdateWebAppRequest_WebAppUnits = UpdateWebAppRequest.AddMember("WebAppUnits", WebAppUnits)
-
-	UpdateWebAppRequest_EndpointDetails = UpdateWebAppRequest.AddMember("EndpointDetails", UpdateWebAppEndpointDetails)
-
-	UpdateWebAppResponse_WebAppId = UpdateWebAppResponse.AddMember("WebAppId", _WebAppId)
-
+const ns = "com.amazonaws.transfer"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var e5ofI,
+	endKv,
+	eYCJg,
+	ewyJI,
+	eD7KN,
+	easjA,
+	emDau,
+	eDgpi,
+	eMp7n,
+	ejNwI,
+	ePjBc,
+	eBRAA,
+	eOlb0,
+	e8Q9I,
+	e3E56,
+	emQGk,
+	eP3Ut,
+	eyX3x,
+	eVp2F,
+	e51DM,
+	e05nB,
+	eWfDf,
+	eaDSW,
+	eYxIM,
+	eAzUG,
+	e8onX,
+	eu3gh,
+	eg6nT,
+	etLtG,
+	ewxcZ,
+	evDbd,
+	eTBUb,
+	eh9Ru,
+	eUJpe,
+	ekATd,
+	eQf2t,
+	erskA,
+	eXViS,
+	egfHD,
+	eNE4n,
+	eVO1L,
+	eAm7z,
+	e3ej6,
+	eTAly,
+	eqaqJ,
+	emmOa,
+	eM9Sf,
+	eTUME,
+	eVIJm,
+	eToj4,
+	eAYC8,
+	eO06v,
+	eLul5,
+	epP4s,
+	ePFIM,
+	eT6o6,
+	eumhS,
+	eTF9d,
+	eQdGD,
+	e1YRd,
+	edZFM,
+	e6JCQ,
+	eftXW,
+	eLxtC,
+	eMLKa,
+	eo4c6,
+	ePGkJ,
+	eLQH6,
+	eI4rJ,
+	eTOdK,
+	eC26G,
+	eXTaF,
+	erhKV, exSnA,
+	eOjjX,
+	eC6eY, e9kz8,
+	eVBGh,
+	eoUxC, ekO74, eJR6B,
+	ec9eP,
+	efweT, eaHTI, ehLoG,
+	e4ezK, ej9x7,
+	eArOz, ewD0K, e7ejB, eGfQl, eByYl, eyNCK, eI184, eKQsW, exJRm, eRNMV, eCW81, eT1TA,
+	eqhVt,
+	e4c6g,
+	ekhR5, eLkw2,
+	eoj1Y, etQ5O,
+	ec9PB,
+	e3SM3,
+	ejoNk,
+	eVfnF,
+	ehIWl,
+	ebB1m,
+	eaJ16, eAT59,
+	eQkOh, e4TMq, eEofV, eyivQ,
+	eApBQ, eF77S, eDEht,
+	enhI1, ecTJr, eFcj6, e4IXl,
+	e9k0w,
+	e21JC, eNLs1, elu9z,
+	ewe8J, eTA9k, elOnl,
+	erXRE, eNc7w,
+	esLvR, ey0LM,
+	e2oxQ, eRBKr, ef2L6,
+	eCYUe,
+	eygXE, e5x7b, eNVAx, erkHC, eBgWH,
+	eBvlI, epHB8,
+	eMPhT,
+	e6Rwt,
+	ecxpv, e548Y, eFqJK,
+	er3KC, eYu1K, eCJJj, e4l9o,
+	eABqp, ee5lk, esaRq,
+	enWKZ, ey8L4, eceBg, elYKZ, e9N3H,
+	eP1LY, eoOI4, eYv4G, eycSo, evBO7, ejz1C,
+	e9Sen, e6Fgo, e2S6x,
+	exuZW,
+	e7N1R, e2xPh,
+	e12nM,
+	eFAus, eEiqw, e0gN1, etsnT, esjvy,
+	eV77w, ebYPj, eZzvj,
+	eoSvR,
+	euy0r,
+	eyKSB,
+	eyrGV, edMkP, eRf8l, efzvd, egXV4, eCucr,
+	eZCbe,
+	eChMj, epr4q, epQW5,
+	e4L3M, ed14f, enG8P, eJxWk, ewQIA, eqjAt, e6tG9, e4oVX,
+	ekHc1, eCx0H, eABIK, eXEBi, eaMtR, eSnc5, e7Gzr, ePPgx, eHBvL, eOs7Q, eHk3b, eWUJt, emSxT, ezm1y,
+	eiHHh, e3hbb, evXvz, ebf7x, ef0Vv, em2V6, ejXPo, eLxXF, exiXm, exZDY, eBVBy, eoe0l, etiDK, eprkI, eQpHK,
+	eymtV, e4ZMx, e5n9M, ezvop, eHpXr, eHifa, eFr7q, eqhuM, esyFl, eYz1U, ek719, ecj3y, e85Al, eWPoZ, enapU, e8UX8,
+	eErac, eZa40,
+	em5sp, e1E8z, eJPR0,
+	eI4c7, eTzoO, edoPy, eEVLk, eUDew, ehD1G, eG7ho, eVQAy, eaDfb,
+	eyKe6, eEDfJ, e42Hj, etijQ, e3WXx, ehgxD, eVeOH, emjyP, elNed, ezDqK,
+	ewULi, eeXE0, eyL0j, e7vro,
+	ejUXz, exPI6, eF7SB, e2FSs, efOM6, esL66, eRw06,
+	e9uJX, e1Y57, eVEwH, eJGrH, err6i, epMTh, evRVR, eeCqu, eoQ0B, eonPe,
+	exQdB, eGnNb, evDwS, eBC3r, egj15, ebeWL, eyWcA, ev1CD, eJMRB, eitq5, eKq1n, eHlPz, eVwAw, eyzuc, ekMCL, ewZD6, eV0JU, evoMt, eexs5, eiofs, eQS3u, eZUyg, ea7k0, ejZW6,
+	e1cGZ, e57rP, egwBL, eGxgp, eZVmq, eJHR0, edKNk, eQra5, eqBpx, eUTJB, ezBGH,
+	eS4NK, esARk, eS5Xh, eTwOX, eDvDC, ef41R, e8Qfy, eqIZQ, e0rcv, eRrAy, eSu5n,
+	e4scy, ewixW, e2wid, eWkSO, e4XKw, eoV7C,
+	eNcsU, eIpHi,
+	eK8D2, efvTd,
+	ecBCT, e3F9P, eFX8a, eYMiO,
+	e1kMf, erdvd, eWZ7v, eJ3n3, egOuo, eKAKE, eYvSg, evakd,
+	eaKgY,
+	ePvzt,
+	emAhX, er2yt, eh3uW,
+	etoh9, eK0nH, eJICf,
+	erbnd, er1Uk, ezWSx,
+	e8gnt,
+	ehMDn,
+	eYiN1, e1ew6, eEQBw, ex0ov, ekoki, eEzyf,
+	eg8Uk, e8m9m,
+	eztjK, e6VCb, eldN6, e5I1m, e20hQ, e4LKJ,
+	eRWh6, e6ZBJ, ev7vF, emNJC,
+	e0wQv, e69KK, eLEtJ,
+	eVl8z, edQSR, e33F8,
+	eJEsi,
+	ehoDq, eDv5m, eJzJ2, elA8X, eibLm, eVM1x, eXpaV, eJQkv, etr6H,
+	eB34E,
+	eACwi, e8YHE, eDEl0,
+	e8877, eKJBG, eMcSI, eN8qL, egCTb,
+	eSnRr, eOvnR, egkvq, e4vV9,
+	elsUG, eoRHe,
+	eAbOw,
+	eMrN8,
+	eicPu, eNTXs, eo4dM,
+	evDVM,
+	e33Tl, eJvh8,
+	eAEFU,
+	e4hrF,
+	e6dwA,
+	eLNDW, eRABs, eS7YC, eSIvB,
+	eoXX5, eb1xY,
+	eUtzL, e3Ht9, eifN8,
+	e4Xjz,
+	eywuO,
+	ey3jN,
+	eme5y,
+	eIPiz, eQKJ6, e7zEp,
+	e2Hiv,
+	eKj5w,
+	eLTuD, em4yg, er8fi,
+	ev5Zx,
+	eJ9ci, elwjt, eTi0Q, eqHzA, eQIQi, elKNs,
+	e0UrI, e0BVl, eVYHy, e9NQS, eirBM,
+	e0NG2, eFJQY, e6Khw,
+	eZjCX, eQ7j7,
+	e5b4x, eWWNk,
+	eZR0K, eiqIo,
+	e13cx, el5bP, eJk9K,
+	eyG8G,
+	evouN, e0lWx, eF3DO, ef2kQ, eaX49,
+	e8akR, eLQUX,
+	eQ0Ah, eotcw, eXl11, eFkWL, ewHuK, eS9PQ, epovr, eKqXh,
+	e1agT, eQJQ8,
+	envsX, eUjTV, eLFsU, eCPhB, esjJV, eKzWo, ezFZj, ebQsB, e8nHV,
+	eIc3X, ejZMA,
+	eQYzE, eKdHV, eTxUK, eoREr,
+	elQV0, eVWdm,
+	eMFCu, eYMrN, eXnBl, e6nTC, eKNAn,
+	eUIRM, ece32,
+	e0xu0, eD200, eUQ7i, ej8tb, eOO6K, eYCkW, egEbO, eO8e6, eJ09D,
+	enpxz, ef66i,
+	eXSqW, eNVU3, enY2v, efTww, e4qb3,
+	eq3F2, eVtbN,
+	e9iYq, eWIwN, emBcU, eCyST, eO26z, e8t97, eTcrW, ej4db, eRkiq,
+	eNXFU, eC7w4,
+	ePYCg, ektfZ, eYhQY, eB6z5, eFpa4, ed8J6, eyquM,
+	eTzjq, efhva,
+	e9vm6, eacaF, eOg5D, eWFqp, eevvC, eAvZv,
+	eYskO, epiZ1,
+	ejjHf, eIT85, eeq0k, eWePg,
+	eAx0G, e23n9,
+	eKnS1,
+	eNNZy, ePvTO, e088R,
+	eVpG3,
+	e5rKF,
+	eWhin,
+	eeJgX, esYRN, edH9u,
+	ePF5w,
+	eW6iw,
+	eXYwW,
+	eu0LZ, e5auo, eA675, e1VS0,
+	ev0Hf, ehtoc, e9IfJ, eBE7J, e36IM, e7A13, ehsN7,
+	eJJJN,
+	efipv,
+	eY9QM,
+	eEW8R,
+	e0ZnU,
+	efc4n, evP1d,
+	eA1wk, eZIcF,
+	eSSJE,
+	evWvz, enf8W, e17pj,
+	ed3GT,
+	eSqGL,
+	ekkdC,
+	e491x, e87K0, eYBWv, e5tm4,
+	exlRR,
+	evgLM,
+	eNRJ0, ev9d1, eOrrF,
+	esTbN, eq7nC, emj3m,
+	eo3wQ,
+	eR666,
+	egs5q, eUo3D, eOFEM,
+	efxsP, eMpaV, eKjiq, eEWEh, e0svJ,
+	e1Bw9, ef8AX, eySCu, efLuh, ehRLr, efDIc, eHGAz,
+	evSn0, eEZvk,
+	exrUt, eWjSk,
+	esrgj, eThSy, ecpJK,
+	eyLCJ,
+	enCBK, euSfW, exGGC, et6GG,
+	evunP, eYgrR, ew9lH, ezgDS,
+	egfo9,
+	eiijf,
+	eidPf,
+	eNK8M,
+	eQbiU,
+	eMs7N,
+	ezeCf, ege87, eq69j, edt0b, eYIRW,
+	eS2zV, eXJWX, eVfVH,
+	ey6pM,
+	eLKDl, eCDn4,
+	ejBST, eWOoj, eQW8B,
+	eo6uC,
+	eHYtS, eTsK9,
+	enPmE,
+	ekCyq,
+	erCN0, eJNIc,
+	euP5G,
+	eGKlQ,
+	eqmcF, e0kbN,
+	eGTa8,
+	eP7pJ, e0WCH,
+	eo3rO,
+	ecqKL, e3KAU,
+	eD8iC,
+	e2yLg, e92FQ,
+	ecpHf, e0S2x, ecpUf,
+	e3Hap, eogwK,
+	exAJy, eAmgX, ehaDJ,
+	ets7k,
+	e5qlG,
+	eKLof,
+	ePzhY, etBIR,
+	e3TTD, e3QyZ,
+	eywKk, edz7I,
+	em8VT,
+	eVBy6, eXfpo, ek00Q,
+	eMe1W, eHmo4, ejIPK, esIQR, exNrG,
+	eAauH, eplxL, eD4H6, ePIe5, eI2yb,
+	eDIKn, eZ2sB,
+	ekYqj,
+	ejcvh,
+	emBae, ejZZL,
+	e5COC,
+	eeN28, emiOK,
+	eMRWA, eHWrC, e5vLN,
+	eJWYW, ed53C, ezdOJ, esPv4, eLtRt, eQk0q,
+	eiYwt,
+	e8tq8,
+	eoWSL, eTfft, eoxle, eXxQ9,
+	exZMK,
+	eg6BG,
+	eieCL,
+	evC2L, e8pbD,
+	einni, ef3Bd, eod71, ePoyR, ekMxu, eGxgG, ekVKx,
+	eMUhg,
+	eQ7cK,
+	eDqCU,
+	e8uci, eQb0F,
+	epeDF,
+	eOzZV, evkqu,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eZ7sN, eliN7,
+	eoKcR, egBAt,
+	exdCF, eGTe7, eQs3D, eQq3A,
+	eH8rv,
+	eOkKV, eYM1G,
+	ei11g, eyMxr, eDxTu, eAsjm,
+	eaXJX,
+	euDH1, eaI1k, e9sJu, eAGYq, e9CTN,
+	e7Ccb, eE62z,
+	epAMn, eQcbP, e5m4o,
+	ei2hE, e3Zyz,
+	e8hUV, e6tec,
+	ecql4, eYfFp,
+	epbw3, eVukn, eoJdq,
+	e0vDA,
+	egxfy,
+	ehaCY, ep56H, eyxPM, eWS1U,
+	ec8tB,
+	ePsI9,
+	eFV0Q,
+	ebhaQ,
+	e8AOM,
+	eztKH,
+	e0yju,
+	eVRXy, ekBqG,
+	eCh54, e9TJJ, eGiYk,
+	eNG7F, erjZX, etXRv,
+	eImSt,
+	elqKU,
+	eKAM2, e9SO2,
+	eT8Pe,
+	eMv5H,
+	etDga,
+	e1HFx, e3nHp,
+	ekMsR, eDDfG, ePQX3, e1Cj9, eaOZR,
+	eMjqU, ezgf4, eIhOb,
+	eg7Ww,
+	eGkLy, eto80, eM4Oh,
+	eiIOK, ewbgN, eOIoe,
+	eITQ9,
+	ejVf7, e36an, e2dBY, euPoU, ecdGD, eja5J, ek3FV,
+	eKYa4,
+	ekSSK, ewuE0,
+	eUdWC, eDRhs, eaGn2, eDPt0, e5A2h, eXT6E,
+	eA65B, eGxyz, eu7rz, esG27, eEe9w, eWjQZ, ecRYL, e9s1b, eEsCg,
+	ej1Su, eEBeX, eQb76,
+	eItEH, eDWXQ, eW1fs, egfih, eKHSo, eTqgs, emhEV, eYh4N, eOfUV, eRIWI, e7dUd, eVuJ6,
+	exZKV, eTBdX,
+	einHW, eJUtV, ewko0, eDqDl, ejy1p, eWbu9, elvMH, e4qg0, eKXBf, eZM7E,
+	eXQs6, eW7sJ,
+	eNDyq, eUsli, ebNOh, eIknY, eG5qD,
+	eccHd, emCEQ,
+	eMuqG, ekLQd, eEaIp, eitJR, ePQ5o, eqGlv, eqwL1, e8su0, ezGof, eYxrm, eu983, eRASD, enpOM, eDifc, e36S4, eAAx9, eMnVS, e7ZdA, ebWjC, e3qXq,
+	eoyzH, eTwGo,
+	e76RU, ehQve, euap5, ekDA1, eoGOk, eEZBl, eWibF, eW5qm, ehr2E, eyC9e, eHkbW,
+	exypG, e0f1G, egXr9,
+	etC0h, eFEeS, ehMZ0, eg5JL, eHKF7, eYruQ, eUKRu,
+	e6vHI, eNhg6,
+	ebh9n, eDRn5, e19jy, eJjKu, eGQ75, e18n5,
+	eD6DE, eFWIZ,
+	eq7PM, e93Uf, eAaYy,
+	euI2q, eHRvi, eMxRo,
+	eINqt, eCJJH,
+	e6JVq, ejhOQ,
+	eU6zy, euGsa, elT5O,
+	eADPp, eY3m5,
+	eXMPB, e8DNB,
+	e29zs, eYpdv, esQgq, eJLqu,
+	eVr6d, e6Yho, eICw5,
+	ec49m, efMsu,
+	eejNc, e7cP8,
+	eUFwi, eGjWE,
+	eVvFb, e6zZP, e66bC,
+	e4bTK, eBj10, eMzNB,
+	eMRcj, e1Y9Z, erTkT,
+	e7hvZ, eb7f5,
+	evVWh, efCW0,
+	eTWEn, e03WA,
+	eW6aD, eM1Tt,
+	ezSB4, euifQ,
+	eJB3c, eUvLR, eyoyG,
+	es2Mr, exm5Y, euL1E,
+	eonra, eIMPm, e7ZJu,
+	efsAj, e0QP1,
+	e6b6s, eV8ex,
+	eezln, eA9mB,
+	eMO9p, esIqd,
+	enxrp, e37aS,
+	eiuPu, emUEF,
+	ermGa, e96MK,
+	efXMS, emLK9, e1W7a,
+	eSh2r, eknKq, eG7Ou,
+	eTigd, enFSv,
+	eoVvh, eotxF,
+	eL7v1, e7Ypl,
+	eG9wq, exAnV,
+	eLg1l, e4chA,
+	eDu2E, eXh8z,
+	eZ6Pa, eAlxY, e5FpA, eQnr1, eQWhp, eaNyp, eFYI9, emyqZ, eHiHe,
+	e4wV8, ev9Ee,
+	e05QU, eh2hX, ec4VM, el1zu, eFc8j, eJfYF, e1MtR,
+	etO5a, enQXq, ehniL,
+	etKxO, eGNyA, eWYYu, ejxbe,
+	eFE67, epwNz, et7MN, efh4y,
+	eZnWJ, ef6BD, eFCZZ, e38o6,
+	eDFAf, e1b4m, eOWhQ, eAlEq,
+	eCzWT, emQQ4, evO5J, eoenJ,
+	e79NS, eHWei, eX5ca,
+	epAOy, eC0Ur, eTr3a,
+	eumKM, ekkqE, eSVa9,
+	eCuN3, etuQB, eUtfw,
+	eK2ce, eAjyK, eL1ve,
+	eMmV5, eXdOT, eZSSW, ewBAy,
+	eRNmz, egdR7, e2PBG, e6aRX,
+	eeptE, eDqqo, eWC0O, eF33a, eCs61,
+	e4SRT, ePSvW, eWCzO,
+	eaQUd, eNWdP, ez6I3, e3Mu7,
+	e2ABu, eGvtK, exDoX, eomgz,
+	eXaun, e5bIL, elMOO, ekRQJ,
+	e3YKp, eNukc, e4w1v,
+	e3juf, eyq4P, eM8WP,
+	eyUig, eI9ez, eoX8N,
+	eFu09, e0a9f, eFcED,
+	eId3b, eCxpL, eDLFB,
+	ehTxW, ekh7l, egT4H, efPPX,
+	eafXZ, eknFr, ep5cC, eXaSM,
+	eSB9s, eCXLK, eajtk, eLvrI,
+	e8GFG, ef8JU, e01cY, eXsaM,
+	eeJFt, edNHu, eQxZc,
+	eI5Hn, eTwMu, e3RNX,
+	eRyg3, eQfBO, e9YcW,
+	ees0E, ebuFf, eSbf7,
+	evi5a, egy5c, e8X42, eNchO, enAE6,
+	eVIh6,
+	eChCs, ecF0Z, e2Nby, e0ih2, eaOcB,
+	eAp3U, efCtC, e5Kt6,
+	eh6jW, eSVkY, epUNh, edFdQ, ecjr3, e6cRr, eRO9f,
+	eeIsv, eAbju,
+	eKZfm, ei4CG, e9Fsb,
+	eVP5T, eqIaC,
+	eF6yV, eLCj4, en8Oj, eC8il,
+	e7XYo, eB1uO,
+	e8C6X, ef3HP,
+	elWQo, eEZ4s,
+	eHpCO, emfFX, eeLaW,
+	eKDGh, eKU6p,
+	eVYLn, e6iCO, ecZfC, eJxya, erkRP,
+	exJWu, eT3tL, eQXW6, eLnfq, eefFP, erA7P,
+	e9uCq, egi9I, eaxRD, eTybI, efZw8,
+	eHL0K, eh8JG, eK3Vp,
+	eZmsH, eqvq9, ex5uj, e41Lu, efZoi, el9Ut, eli0x, eEBBM, eeyUR,
+	eSFUW, esUdA, eSNj6,
+	eLEzw, eRURH, ewt3i, e1E5k, e6HA1, eOz5D, e2bAn, eYg31, eFQAR, e9SyY, ederS, e08X7,
+	eSr4A, eCvwc,
+	expHt, evyfA, e4qJ1, esQCO, eUizI,
+	eko7z, ePUDz,
+	eHo8n, e3e6d, exbYW, e6RTI, e8ueP, eIzVI, e0ZWZ, evD6y, eZW4Q, eiOlq,
+	eYGEB, e65Xt,
+	ei7IL, ea7sS, eCMVj, eoQcB, eWKEt, eZem5,
+	eXaiK, eEUwJ, epSmQ,
+	ecXrn, ee9HU, eQ1oT,
+	eeale, eAtNb,
+	et4Ib, ev7Zh, ecLHL, eeAfl, erlP6, eH4Y1, eBbxq, evqDl, eYOAn, eTxgZ, epUWK, e2vdw, ekbqz, es2zF, eX15H, eDRni, eZYzR, eueii,
+	egCvi, ebcop,
+	e5WOX, elZaS, ekNAF, edYaW, es7az, epohf, emTug, ez7Tt, e2J80,
+	efKX3, et8JG, ekIwL,
+	eWpL6, e29GU, eXCLw, e5iM3, eJQRj,
+	ex1HL, eY8AF,
+	e3IdZ, eyMJ5, e19vX, eIRgK, e8GLm, evVTx,
+	eHxsv, eWzTv smithy.SchemaExtensions
+
+var i5ofI = n("CreateAccess")
+var indKv = n("CreateAgreement")
+var iYCJg = n("CreateConnector")
+var iwyJI = n("CreateProfile")
+var iD7KN = n("CreateServer")
+var iasjA = n("CreateUser")
+var imDau = n("CreateWebApp")
+var iDgpi = n("CreateWorkflow")
+var iMp7n = n("DeleteAccess")
+var ijNwI = n("DeleteAgreement")
+var iPjBc = n("DeleteCertificate")
+var iBRAA = n("DeleteConnector")
+var iOlb0 = n("DeleteHostKey")
+var i8Q9I = n("DeleteProfile")
+var i3E56 = n("DeleteServer")
+var imQGk = n("DeleteSshPublicKey")
+var iP3Ut = n("DeleteUser")
+var iyX3x = n("DeleteWebApp")
+var iVp2F = n("DeleteWebAppCustomization")
+var i51DM = n("DeleteWorkflow")
+var i05nB = n("DescribeAccess")
+var iWfDf = n("DescribeAgreement")
+var iaDSW = n("DescribeCertificate")
+var iYxIM = n("DescribeConnector")
+var iAzUG = n("DescribeExecution")
+var i8onX = n("DescribeHostKey")
+var iu3gh = n("DescribeProfile")
+var ig6nT = n("DescribeSecurityPolicy")
+var itLtG = n("DescribeServer")
+var iwxcZ = n("DescribeUser")
+var ivDbd = n("DescribeWebApp")
+var iTBUb = n("DescribeWebAppCustomization")
+var ih9Ru = n("DescribeWorkflow")
+var iUJpe = n("ImportCertificate")
+var ikATd = n("ImportHostKey")
+var iQf2t = n("ImportSshPublicKey")
+var irskA = n("ListAccesses")
+var iXViS = n("ListAgreements")
+var igfHD = n("ListCertificates")
+var iNE4n = n("ListConnectors")
+var iVO1L = n("ListExecutions")
+var iAm7z = n("ListFileTransferResults")
+var i3ej6 = n("ListHostKeys")
+var iTAly = n("ListProfiles")
+var iqaqJ = n("ListSecurityPolicies")
+var immOa = n("ListServers")
+var iM9Sf = n("ListTagsForResource")
+var iTUME = n("ListUsers")
+var iVIJm = n("ListWebApps")
+var iToj4 = n("ListWorkflows")
+var iAYC8 = n("SendWorkflowStepState")
+var iO06v = n("StartDirectoryListing")
+var iLul5 = n("StartFileTransfer")
+var ipP4s = n("StartRemoteDelete")
+var iPFIM = n("StartRemoteMove")
+var iT6o6 = n("StartServer")
+var iumhS = n("StopServer")
+var iTF9d = n("TagResource")
+var iQdGD = n("TestConnection")
+var i1YRd = n("TestIdentityProvider")
+var idZFM = n("UntagResource")
+var i6JCQ = n("UpdateAccess")
+var iftXW = n("UpdateAgreement")
+var iLxtC = n("UpdateCertificate")
+var iMLKa = n("UpdateConnector")
+var io4c6 = n("UpdateHostKey")
+var iPGkJ = n("UpdateProfile")
+var iLQH6 = n("UpdateServer")
+var iI4rJ = n("UpdateUser")
+var iTOdK = n("UpdateWebApp")
+var iC26G = n("UpdateWebAppCustomization")
+var iXTaF = n("TransferService")
+var irhKV = n("AccessDeniedException")
+var iOjjX = n("AddressAllocationId")
+var iC6eY = n("AddressAllocationIds")
+var iVBGh = n("AgreementId")
+var ioUxC = n("AgreementStatusType")
+var ic9eP = n("Arn")
+var ifweT = n("As2AsyncMdnConnectorConfig")
+var i4ezK = n("As2AsyncMdnServerIds")
+var iArOz = n("As2ConnectorConfig")
+var iqhVt = n("As2ConnectorSecretId")
+var i4c6g = n("As2Id")
+var ikhR5 = n("As2Transport")
+var ioj1Y = n("As2Transports")
+var ic9PB = n("CallbackToken")
+var i3SM3 = n("CertDate")
+var ijoNk = n("Certificate")
+var iVfnF = n("CertificateBodyType")
+var ihIWl = n("CertificateChainType")
+var ibB1m = n("CertificateId")
+var iaJ16 = n("CertificateIds")
+var iQkOh = n("CertificateStatusType")
+var iApBQ = n("CertificateType")
+var inhI1 = n("CertificateUsageType")
+var i9k0w = n("CertSerial")
+var i21JC = n("CommunicationMode")
+var iwe8J = n("CompressionEnum")
+var irXRE = n("ConflictException")
+var isLvR = n("ConnectorEgressConfig")
+var i2oxQ = n("ConnectorEgressType")
+var iCYUe = n("ConnectorErrorMessage")
+var iygXE = n("ConnectorFileTransferResult")
+var iBvlI = n("ConnectorFileTransferResults")
+var iMPhT = n("ConnectorId")
+var i6Rwt = n("ConnectorSecurityPolicyName")
+var icxpv = n("ConnectorsIpAddressType")
+var ir3KC = n("ConnectorStatus")
+var iABqp = n("ConnectorVpcLatticeEgressConfig")
+var inWKZ = n("CopyStepDetails")
+var iP1LY = n("CustomDirectoriesType")
+var i9Sen = n("CustomHttpHeader")
+var ixuZW = n("CustomHttpHeaderKeyType")
+var i7N1R = n("CustomHttpHeaders")
+var i12nM = n("CustomHttpHeaderValueType")
+var iFAus = n("CustomStepDetails")
+var iV77w = n("CustomStepStatus")
+var ioSvR = n("CustomStepTarget")
+var iuy0r = n("CustomStepTimeoutSeconds")
+var iyKSB = n("DateImported")
+var iyrGV = n("DecryptStepDetails")
+var iZCbe = n("DeleteId")
+var iChMj = n("DeleteStepDetails")
+var i4L3M = n("DescribedAccess")
+var ikHc1 = n("DescribedAgreement")
+var iiHHh = n("DescribedCertificate")
+var iymtV = n("DescribedConnector")
+var iErac = n("DescribedConnectorEgressConfig")
+var im5sp = n("DescribedConnectorVpcLatticeEgressConfig")
+var iI4c7 = n("DescribedExecution")
+var iyKe6 = n("DescribedHostKey")
+var iwULi = n("DescribedIdentityCenterConfig")
+var ijUXz = n("DescribedProfile")
+var i9uJX = n("DescribedSecurityPolicy")
+var ixQdB = n("DescribedServer")
+var i1cGZ = n("DescribedUser")
+var iS4NK = n("DescribedWebApp")
+var i4scy = n("DescribedWebAppCustomization")
+var iNcsU = n("DescribedWebAppEndpointDetails")
+var iK8D2 = n("DescribedWebAppIdentityProviderDetails")
+var icBCT = n("DescribedWebAppVpcConfig")
+var i1kMf = n("DescribedWorkflow")
+var iaKgY = n("Description")
+var iPvzt = n("DirectoryId")
+var imAhX = n("DirectoryListingOptimization")
+var itoh9 = n("Domain")
+var irbnd = n("EfsFileLocation")
+var i8gnt = n("EfsFileSystemId")
+var ihMDn = n("EfsPath")
+var iYiN1 = n("EncryptionAlg")
+var ig8Uk = n("EncryptionType")
+var iztjK = n("EndpointDetails")
+var iRWh6 = n("EndpointType")
+var i0wQv = n("EnforceMessageSigningType")
+var iVl8z = n("ExecutionError")
+var iJEsi = n("ExecutionErrorMessage")
+var ihoDq = n("ExecutionErrorType")
+var iB34E = n("ExecutionId")
+var iACwi = n("ExecutionResults")
+var i8877 = n("ExecutionStatus")
+var iSnRr = n("ExecutionStepResult")
+var ilsUG = n("ExecutionStepResults")
+var iAbOw = n("ExternalId")
+var iMrN8 = n("FailureCode")
+var iicPu = n("FileLocation")
+var ivDVM = n("FilePath")
+var i33Tl = n("FilePaths")
+var iAEFU = n("Fips")
+var i4hrF = n("Function")
+var i6dwA = n("HomeDirectory")
+var iLNDW = n("HomeDirectoryMapEntry")
+var ioXX5 = n("HomeDirectoryMappings")
+var iUtzL = n("HomeDirectoryType")
+var i4Xjz = n("HostKey")
+var iywuO = n("HostKeyDescription")
+var iy3jN = n("HostKeyFingerprint")
+var ime5y = n("HostKeyId")
+var iIPiz = n("HostKeyStorageType")
+var i2Hiv = n("HostKeyType")
+var iKj5w = n("IdentityCenterApplicationArn")
+var iLTuD = n("IdentityCenterConfig")
+var iv5Zx = n("IdentityCenterInstanceArn")
+var iJ9ci = n("IdentityProviderDetails")
+var i0UrI = n("IdentityProviderType")
+var i0NG2 = n("InputFileLocation")
+var iZjCX = n("InternalServiceError")
+var i5b4x = n("InvalidNextTokenException")
+var iZR0K = n("InvalidRequestException")
+var i13cx = n("IpAddressType")
+var iyG8G = n("KmsKey")
+var ivouN = n("ListedAccess")
+var i8akR = n("ListedAccesses")
+var iQ0Ah = n("ListedAgreement")
+var i1agT = n("ListedAgreements")
+var invsX = n("ListedCertificate")
+var iIc3X = n("ListedCertificates")
+var iQYzE = n("ListedConnector")
+var ilQV0 = n("ListedConnectors")
+var iMFCu = n("ListedExecution")
+var iUIRM = n("ListedExecutions")
+var i0xu0 = n("ListedHostKey")
+var inpxz = n("ListedHostKeys")
+var iXSqW = n("ListedProfile")
+var iq3F2 = n("ListedProfiles")
+var i9iYq = n("ListedServer")
+var iNXFU = n("ListedServers")
+var iPYCg = n("ListedUser")
+var iTzjq = n("ListedUsers")
+var i9vm6 = n("ListedWebApp")
+var iYskO = n("ListedWebApps")
+var ijjHf = n("ListedWorkflow")
+var iAx0G = n("ListedWorkflows")
+var iKnS1 = n("ListingId")
+var iNNZy = n("LoggingConfiguration")
+var iVpG3 = n("LogGroupName")
+var i5rKF = n("MapEntry")
+var iWhin = n("MapTarget")
+var ieJgX = n("MapType")
+var iPF5w = n("MaxConcurrentConnections")
+var iW6iw = n("MaxItems")
+var iXYwW = n("MaxResults")
+var iu0LZ = n("MdnResponse")
+var iv0Hf = n("MdnSigningAlg")
+var iJJJN = n("Message")
+var ifipv = n("MessageSubject")
+var iY9QM = n("MoveId")
+var iEW8R = n("NextToken")
+var i0ZnU = n("NullableRole")
+var ifc4n = n("OnPartialUploadWorkflowDetails")
+var iA1wk = n("OnUploadWorkflowDetails")
+var iSSJE = n("OutputFileName")
+var ivWvz = n("OverwriteExisting")
+var id3GT = n("PassiveIp")
+var iSqGL = n("Policy")
+var ikkdC = n("PosixId")
+var i491x = n("PosixProfile")
+var ixlRR = n("PostAuthenticationLoginBanner")
+var ivgLM = n("PreAuthenticationLoginBanner")
+var iNRJ0 = n("PreserveContentType")
+var isTbN = n("PreserveFilenameType")
+var io3wQ = n("PrivateKeyType")
+var iR666 = n("ProfileId")
+var igs5q = n("ProfileType")
+var ifxsP = n("Protocol")
+var i1Bw9 = n("ProtocolDetails")
+var ivSn0 = n("Protocols")
+var ixrUt = n("ProxyConfig")
+var isrgj = n("ProxyMode")
+var iyLCJ = n("Resource")
+var inCBK = n("ResourceExistsException")
+var ivunP = n("ResourceNotFoundException")
+var igfo9 = n("ResourceType")
+var iiijf = n("Response")
+var iidPf = n("RetryAfterSeconds")
+var iNK8M = n("Role")
+var iQbiU = n("S3Bucket")
+var iMs7N = n("S3Etag")
+var izeCf = n("S3FileLocation")
+var iS2zV = n("S3InputFileLocation")
+var iy6pM = n("S3Key")
+var iLKDl = n("S3StorageOptions")
+var ijBST = n("S3Tag")
+var io6uC = n("S3TagKey")
+var iHYtS = n("S3Tags")
+var inPmE = n("S3TagValue")
+var ikCyq = n("S3VersionId")
+var irCN0 = n("SecondaryGids")
+var iuP5G = n("SecretId")
+var iGKlQ = n("SecretVersionStage")
+var iqmcF = n("SecretVersionStageList")
+var iGTa8 = n("SecurityGroupId")
+var iP7pJ = n("SecurityGroupIds")
+var io3rO = n("SecurityPolicyName")
+var icqKL = n("SecurityPolicyNames")
+var iD8iC = n("SecurityPolicyOption")
+var i2yLg = n("SecurityPolicyOptions")
+var icpHf = n("SecurityPolicyProtocol")
+var i3Hap = n("SecurityPolicyProtocols")
+var ixAJy = n("SecurityPolicyResourceType")
+var its7k = n("ServerId")
+var i5qlG = n("ServiceErrorMessage")
+var iKLof = n("ServiceManagedEgressIpAddress")
+var iPzhY = n("ServiceManagedEgressIpAddresses")
+var i3TTD = n("ServiceMetadata")
+var iywKk = n("ServiceUnavailableException")
+var im8VT = n("SessionId")
+var iVBy6 = n("SetStatOption")
+var iMe1W = n("SftpAuthenticationMethods")
+var iAauH = n("SftpConnectorConfig")
+var iDIKn = n("SftpConnectorConnectionDetails")
+var ikYqj = n("SftpConnectorHostKey")
+var ijcvh = n("SftpConnectorTrustedHostKey")
+var imBae = n("SftpConnectorTrustedHostKeyList")
+var i5COC = n("SftpPort")
+var ieN28 = n("SftpPorts")
+var iMRWA = n("SftpPortWithOptions")
+var iJWYW = n("SigningAlg")
+var iiYwt = n("SourceFileLocation")
+var i8tq8 = n("SourceIp")
+var ioWSL = n("SshPublicKey")
+var ixZMK = n("SshPublicKeyBody")
+var ig6BG = n("SshPublicKeyCount")
+var iieCL = n("SshPublicKeyId")
+var ivC2L = n("SshPublicKeys")
+var iinni = n("State")
+var iMUhg = n("Status")
+var iQ7cK = n("StatusCode")
+var iDqCU = n("StepResultOutputsJson")
+var i8uci = n("StructuredLogDestinations")
+var ipeDF = n("SubnetId")
+var iOzZV = n("SubnetIds")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iZ7sN = n("TagKeys")
+var ioKcR = n("Tags")
+var ixdCF = n("TagStepDetails")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var ii11g = n("TlsSessionResumptionMode")
+var iaXJX = n("TransferId")
+var iuDH1 = n("TransferTableStatus")
+var i7Ccb = n("UpdateConnectorEgressConfig")
+var ipAMn = n("UpdateConnectorVpcLatticeEgressConfig")
+var ii2hE = n("UpdateWebAppEndpointDetails")
+var i8hUV = n("UpdateWebAppIdentityCenterConfig")
+var icql4 = n("UpdateWebAppIdentityProviderDetails")
+var ipbw3 = n("UpdateWebAppVpcConfig")
+var i0vDA = n("Url")
+var igxfy = n("UserCount")
+var ihaCY = n("UserDetails")
+var ic8tB = n("UserName")
+var iPsI9 = n("UserPassword")
+var iFV0Q = n("VpcEndpointId")
+var ibhaQ = n("VpcId")
+var i8AOM = n("VpcLatticeResourceConfigurationArn")
+var iztKH = n("WebAppAccessEndpoint")
+var i0yju = n("WebAppEndpoint")
+var iVRXy = n("WebAppEndpointDetails")
+var iCh54 = n("WebAppEndpointPolicy")
+var iNG7F = n("WebAppEndpointType")
+var iImSt = n("WebAppFaviconFile")
+var ilqKU = n("WebAppId")
+var iKAM2 = n("WebAppIdentityProviderDetails")
+var iT8Pe = n("WebAppLogoFile")
+var iMv5H = n("WebAppTitle")
+var itDga = n("WebAppUnitCount")
+var i1HFx = n("WebAppUnits")
+var ikMsR = n("WebAppVpcConfig")
+var iMjqU = n("WebAppVpcEndpointIpAddressType")
+var ig7Ww = n("WorkflowDescription")
+var iGkLy = n("WorkflowDetail")
+var iiIOK = n("WorkflowDetails")
+var iITQ9 = n("WorkflowId")
+var ijVf7 = n("WorkflowStep")
+var iKYa4 = n("WorkflowStepName")
+var ikSSK = n("WorkflowSteps")
+var iUdWC = n("WorkflowStepType")
+var iA65B = n("CreateAccessRequest")
+var ij1Su = n("CreateAccessResponse")
+var iItEH = n("CreateAgreementRequest")
+var ixZKV = n("CreateAgreementResponse")
+var iinHW = n("CreateConnectorRequest")
+var iXQs6 = n("CreateConnectorResponse")
+var iNDyq = n("CreateProfileRequest")
+var iccHd = n("CreateProfileResponse")
+var iMuqG = n("CreateServerRequest")
+var ioyzH = n("CreateServerResponse")
+var i76RU = n("CreateUserRequest")
+var ixypG = n("CreateUserResponse")
+var itC0h = n("CreateWebAppRequest")
+var i6vHI = n("CreateWebAppResponse")
+var ibh9n = n("CreateWorkflowRequest")
+var iD6DE = n("CreateWorkflowResponse")
+var iq7PM = n("DeleteAccessRequest")
+var iuI2q = n("DeleteAgreementRequest")
+var iINqt = n("DeleteCertificateRequest")
+var i6JVq = n("DeleteConnectorRequest")
+var iU6zy = n("DeleteHostKeyRequest")
+var iADPp = n("DeleteProfileRequest")
+var iXMPB = n("DeleteServerRequest")
+var i29zs = n("DeleteSshPublicKeyRequest")
+var iVr6d = n("DeleteUserRequest")
+var ic49m = n("DeleteWebAppCustomizationRequest")
+var iejNc = n("DeleteWebAppRequest")
+var iUFwi = n("DeleteWorkflowRequest")
+var iVvFb = n("DescribeAccessRequest")
+var i4bTK = n("DescribeAccessResponse")
+var iMRcj = n("DescribeAgreementRequest")
+var i7hvZ = n("DescribeAgreementResponse")
+var ivVWh = n("DescribeCertificateRequest")
+var iTWEn = n("DescribeCertificateResponse")
+var iW6aD = n("DescribeConnectorRequest")
+var izSB4 = n("DescribeConnectorResponse")
+var iJB3c = n("DescribeExecutionRequest")
+var is2Mr = n("DescribeExecutionResponse")
+var ionra = n("DescribeHostKeyRequest")
+var ifsAj = n("DescribeHostKeyResponse")
+var i6b6s = n("DescribeProfileRequest")
+var iezln = n("DescribeProfileResponse")
+var iMO9p = n("DescribeSecurityPolicyRequest")
+var inxrp = n("DescribeSecurityPolicyResponse")
+var iiuPu = n("DescribeServerRequest")
+var irmGa = n("DescribeServerResponse")
+var ifXMS = n("DescribeUserRequest")
+var iSh2r = n("DescribeUserResponse")
+var iTigd = n("DescribeWebAppCustomizationRequest")
+var ioVvh = n("DescribeWebAppCustomizationResponse")
+var iL7v1 = n("DescribeWebAppRequest")
+var iG9wq = n("DescribeWebAppResponse")
+var iLg1l = n("DescribeWorkflowRequest")
+var iDu2E = n("DescribeWorkflowResponse")
+var iZ6Pa = n("ImportCertificateRequest")
+var i4wV8 = n("ImportCertificateResponse")
+var i05QU = n("ImportHostKeyRequest")
+var itO5a = n("ImportHostKeyResponse")
+var itKxO = n("ImportSshPublicKeyRequest")
+var iFE67 = n("ImportSshPublicKeyResponse")
+var iZnWJ = n("ListAccessesRequest")
+var iDFAf = n("ListAccessesResponse")
+var iCzWT = n("ListAgreementsRequest")
+var i79NS = n("ListAgreementsResponse")
+var ipAOy = n("ListCertificatesRequest")
+var iumKM = n("ListCertificatesResponse")
+var iCuN3 = n("ListConnectorsRequest")
+var iK2ce = n("ListConnectorsResponse")
+var iMmV5 = n("ListExecutionsRequest")
+var iRNmz = n("ListExecutionsResponse")
+var ieptE = n("ListFileTransferResultsRequest")
+var i4SRT = n("ListFileTransferResultsResponse")
+var iaQUd = n("ListHostKeysRequest")
+var i2ABu = n("ListHostKeysResponse")
+var iXaun = n("ListProfilesRequest")
+var i3YKp = n("ListProfilesResponse")
+var i3juf = n("ListSecurityPoliciesRequest")
+var iyUig = n("ListSecurityPoliciesResponse")
+var iFu09 = n("ListServersRequest")
+var iId3b = n("ListServersResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var iSB9s = n("ListUsersRequest")
+var i8GFG = n("ListUsersResponse")
+var ieJFt = n("ListWebAppsRequest")
+var iI5Hn = n("ListWebAppsResponse")
+var iRyg3 = n("ListWorkflowsRequest")
+var ies0E = n("ListWorkflowsResponse")
+var ivi5a = n("SendWorkflowStepStateRequest")
+var iVIh6 = n("SendWorkflowStepStateResponse")
+var iChCs = n("StartDirectoryListingRequest")
+var iAp3U = n("StartDirectoryListingResponse")
+var ih6jW = n("StartFileTransferRequest")
+var ieIsv = n("StartFileTransferResponse")
+var iKZfm = n("StartRemoteDeleteRequest")
+var iVP5T = n("StartRemoteDeleteResponse")
+var iF6yV = n("StartRemoteMoveRequest")
+var i7XYo = n("StartRemoteMoveResponse")
+var i8C6X = n("StartServerRequest")
+var ilWQo = n("StopServerRequest")
+var iHpCO = n("TagResourceRequest")
+var iKDGh = n("TestConnectionRequest")
+var iVYLn = n("TestConnectionResponse")
+var ixJWu = n("TestIdentityProviderRequest")
+var i9uCq = n("TestIdentityProviderResponse")
+var iHL0K = n("UntagResourceRequest")
+var iZmsH = n("UpdateAccessRequest")
+var iSFUW = n("UpdateAccessResponse")
+var iLEzw = n("UpdateAgreementRequest")
+var iSr4A = n("UpdateAgreementResponse")
+var ixpHt = n("UpdateCertificateRequest")
+var iko7z = n("UpdateCertificateResponse")
+var iHo8n = n("UpdateConnectorRequest")
+var iYGEB = n("UpdateConnectorResponse")
+var ii7IL = n("UpdateHostKeyRequest")
+var iXaiK = n("UpdateHostKeyResponse")
+var icXrn = n("UpdateProfileRequest")
+var ieale = n("UpdateProfileResponse")
+var it4Ib = n("UpdateServerRequest")
+var igCvi = n("UpdateServerResponse")
+var i5WOX = n("UpdateUserRequest")
+var ifKX3 = n("UpdateUserResponse")
+var iWpL6 = n("UpdateWebAppCustomizationRequest")
+var ix1HL = n("UpdateWebAppCustomizationResponse")
+var i3IdZ = n("UpdateWebAppRequest")
+var iHxsv = n("UpdateWebAppResponse")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/createWebApp",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/deleteWebApp",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/deleteWebAppCustomization",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/describeWebApp",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/describeWebAppCustomization",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/listFileTransferResults",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/listWebApps",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/startRemoteDelete",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/startRemoteMove",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/updateWebApp",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/updateWebAppCustomization",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "AccessDenied",
+	StatusCode: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x240}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}, nil, nil, &smithytraits.AWSQueryError{ErrorCode: "ServiceUnavailable",
+	StatusCode: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x240}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+
+var mrhKV = l(&sxSnA)
+var mC6eY = l(&s9kz8)
+var moUxC = l(&skO74, &sJR6B)
+var mfweT = l(&saHTI, &shLoG)
+var m4ezK = l(&sj9x7)
+var mArOz = lh(&hArOz, &swD0K, &s7ejB, &sGfQl, &sByYl, &syNCK, &sI184, &sKQsW, &sxJRm, &sRNMV, &sCW81, &sT1TA)
+var mkhR5 = l(&sLkw2)
+var moj1Y = l(&stQ5O)
+var maJ16 = l(&sAT59)
+var mQkOh = l(&s4TMq, &sEofV, &syivQ)
+var mApBQ = l(&sF77S, &sDEht)
+var mnhI1 = l(&scTJr, &sFcj6, &s4IXl)
+var m21JC = l(&sNLs1, &slu9z)
+var mwe8J = l(&sTA9k, &slOnl)
+var mrXRE = l(&sNc7w)
+var msLvR = l(&sy0LM)
+var m2oxQ = l(&sRBKr, &sf2L6)
+var mygXE = l(&s5x7b, &sNVAx, &srkHC, &sBgWH)
+var mBvlI = l(&spHB8)
+var mcxpv = l(&s548Y, &sFqJK)
+var mr3KC = l(&sYu1K, &sCJJj, &s4l9o)
+var mABqp = l(&se5lk, &ssaRq)
+var mnWKZ = l(&sy8L4, &sceBg, &slYKZ, &s9N3H)
+var mP1LY = l(&soOI4, &sYv4G, &sycSo, &svBO7, &sjz1C)
+var m9Sen = l(&s6Fgo, &s2S6x)
+var m7N1R = l(&s2xPh)
+var mFAus = l(&sEiqw, &s0gN1, &stsnT, &ssjvy)
+var mV77w = l(&sbYPj, &sZzvj)
+var myrGV = l(&sdMkP, &sRf8l, &sfzvd, &sgXV4, &sCucr)
+var mChMj = l(&spr4q, &spQW5)
+var m4L3M = l(&sd14f, &snG8P, &sJxWk, &swQIA, &sqjAt, &s6tG9, &s4oVX)
+var mkHc1 = lh(&hkHc1, &sCx0H, &sABIK, &sXEBi, &saMtR, &sSnc5, &s7Gzr, &sPPgx, &sHBvL, &sOs7Q, &sHk3b, &sWUJt, &smSxT, &szm1y)
+var miHHh = lh(&hiHHh, &s3hbb, &svXvz, &sbf7x, &sf0Vv, &sm2V6, &sjXPo, &sLxXF, &sxiXm, &sxZDY, &sBVBy, &soe0l, &stiDK, &sprkI, &sQpHK)
+var mymtV = lh(&hymtV, &s4ZMx, &s5n9M, &szvop, &sHpXr, &sHifa, &sFr7q, &sqhuM, &ssyFl, &sYz1U, &sk719, &scj3y, &s85Al, &sWPoZ, &snapU, &s8UX8)
+var mErac = l(&sZa40)
+var mm5sp = l(&s1E8z, &sJPR0)
+var mI4c7 = l(&sTzoO, &sdoPy, &sEVLk, &sUDew, &shD1G, &sG7ho, &sVQAy, &saDfb)
+var myKe6 = lh(&hyKe6, &sEDfJ, &s42Hj, &stijQ, &s3WXx, &shgxD, &sVeOH, &smjyP, &slNed, &szDqK)
+var mwULi = l(&seXE0, &syL0j, &s7vro)
+var mjUXz = l(&sxPI6, &sF7SB, &s2FSs, &sfOM6, &ssL66, &sRw06)
+var m9uJX = lh(&h9uJX, &s1Y57, &sVEwH, &sJGrH, &srr6i, &spMTh, &svRVR, &seCqu, &soQ0B, &sonPe)
+var mxQdB = lh(&hxQdB, &sGnNb, &svDwS, &sBC3r, &sgj15, &sbeWL, &syWcA, &sv1CD, &sJMRB, &sitq5, &sKq1n, &sHlPz, &sVwAw, &syzuc, &skMCL, &swZD6, &sV0JU, &svoMt, &sexs5, &siofs, &sQS3u, &sZUyg, &sa7k0, &sjZW6)
+var m1cGZ = lh(&h1cGZ, &s57rP, &sgwBL, &sGxgp, &sZVmq, &sJHR0, &sdKNk, &sQra5, &sqBpx, &sUTJB, &szBGH)
+var mS4NK = lh(&hS4NK, &ssARk, &sS5Xh, &sTwOX, &sDvDC, &sf41R, &s8Qfy, &sqIZQ, &s0rcv, &sRrAy, &sSu5n)
+var m4scy = l(&swixW, &s2wid, &sWkSO, &s4XKw, &soV7C)
+var mNcsU = l(&sIpHi)
+var mK8D2 = l(&sfvTd)
+var mcBCT = l(&s3F9P, &sFX8a, &sYMiO)
+var m1kMf = l(&srdvd, &sWZ7v, &sJ3n3, &sgOuo, &sKAKE, &sYvSg, &svakd)
+var mmAhX = l(&sr2yt, &sh3uW)
+var mtoh9 = l(&sK0nH, &sJICf)
+var mrbnd = l(&sr1Uk, &szWSx)
+var mYiN1 = l(&s1ew6, &sEQBw, &sx0ov, &skoki, &sEzyf)
+var mg8Uk = l(&s8m9m)
+var mztjK = l(&s6VCb, &sldN6, &s5I1m, &s20hQ, &s4LKJ)
+var mRWh6 = l(&s6ZBJ, &sv7vF, &smNJC)
+var m0wQv = l(&s69KK, &sLEtJ)
+var mVl8z = l(&sdQSR, &s33F8)
+var mhoDq = l(&sDv5m, &sJzJ2, &slA8X, &sibLm, &sVM1x, &sXpaV, &sJQkv, &str6H)
+var mACwi = l(&s8YHE, &sDEl0)
+var m8877 = l(&sKJBG, &sMcSI, &sN8qL, &sgCTb)
+var mSnRr = l(&sOvnR, &sgkvq, &s4vV9)
+var mlsUG = l(&soRHe)
+var micPu = l(&sNTXs, &so4dM)
+var m33Tl = l(&sJvh8)
+var mLNDW = l(&sRABs, &sS7YC, &sSIvB)
+var moXX5 = l(&sb1xY)
+var mUtzL = l(&s3Ht9, &sifN8)
+var mIPiz = l(&sQKJ6, &s7zEp)
+var mLTuD = l(&sm4yg, &sr8fi)
+var mJ9ci = l(&slwjt, &sTi0Q, &sqHzA, &sQIQi, &slKNs)
+var m0UrI = l(&s0BVl, &sVYHy, &s9NQS, &sirBM)
+var m0NG2 = l(&sFJQY, &s6Khw)
+var mZjCX = l(&sQ7j7)
+var m5b4x = l(&sWWNk)
+var mZR0K = l(&siqIo)
+var m13cx = l(&sl5bP, &sJk9K)
+var mvouN = l(&s0lWx, &sF3DO, &sf2kQ, &saX49)
+var m8akR = l(&sLQUX)
+var mQ0Ah = l(&sotcw, &sXl11, &sFkWL, &swHuK, &sS9PQ, &spovr, &sKqXh)
+var m1agT = l(&sQJQ8)
+var mnvsX = l(&sUjTV, &sLFsU, &sCPhB, &ssjJV, &sKzWo, &szFZj, &sbQsB, &s8nHV)
+var mIc3X = l(&sjZMA)
+var mQYzE = l(&sKdHV, &sTxUK, &soREr)
+var mlQV0 = l(&sVWdm)
+var mMFCu = l(&sYMrN, &sXnBl, &s6nTC, &sKNAn)
+var mUIRM = l(&sce32)
+var m0xu0 = l(&sD200, &sUQ7i, &sj8tb, &sOO6K, &sYCkW, &sgEbO, &sO8e6, &sJ09D)
+var mnpxz = l(&sf66i)
+var mXSqW = l(&sNVU3, &snY2v, &sfTww, &s4qb3)
+var mq3F2 = l(&sVtbN)
+var m9iYq = l(&sWIwN, &smBcU, &sCyST, &sO26z, &s8t97, &sTcrW, &sj4db, &sRkiq)
+var mNXFU = l(&sC7w4)
+var mPYCg = l(&sktfZ, &sYhQY, &sB6z5, &sFpa4, &sd8J6, &syquM)
+var mTzjq = l(&sfhva)
+var m9vm6 = l(&sacaF, &sOg5D, &sWFqp, &sevvC, &sAvZv)
+var mYskO = l(&spiZ1)
+var mjjHf = l(&sIT85, &seq0k, &sWePg)
+var mAx0G = l(&s23n9)
+var mNNZy = l(&sPvTO, &s088R)
+var meJgX = l(&ssYRN, &sdH9u)
+var mu0LZ = l(&s5auo, &sA675, &s1VS0)
+var mv0Hf = l(&shtoc, &s9IfJ, &sBE7J, &s36IM, &s7A13, &shsN7)
+var mfc4n = l(&svP1d)
+var mA1wk = l(&sZIcF)
+var mvWvz = l(&snf8W, &s17pj)
+var m491x = l(&s87K0, &sYBWv, &s5tm4)
+var mNRJ0 = l(&sv9d1, &sOrrF)
+var msTbN = l(&sq7nC, &smj3m)
+var mgs5q = l(&sUo3D, &sOFEM)
+var mfxsP = l(&sMpaV, &sKjiq, &sEWEh, &s0svJ)
+var m1Bw9 = l(&sf8AX, &sySCu, &sfLuh, &shRLr, &sfDIc, &sHGAz)
+var mvSn0 = l(&sEZvk)
+var mxrUt = l(&sWjSk)
+var msrgj = l(&sThSy, &scpJK)
+var mnCBK = l(&suSfW, &sxGGC, &st6GG)
+var mvunP = l(&sYgrR, &sw9lH, &szgDS)
+var mzeCf = l(&sge87, &sq69j, &sdt0b, &sYIRW)
+var mS2zV = l(&sXJWX, &sVfVH)
+var mLKDl = l(&sCDn4)
+var mjBST = l(&sWOoj, &sQW8B)
+var mHYtS = l(&sTsK9)
+var mrCN0 = l(&sJNIc)
+var mqmcF = l(&s0kbN)
+var mP7pJ = l(&s0WCH)
+var mcqKL = l(&s3KAU)
+var m2yLg = l(&s92FQ)
+var mcpHf = l(&s0S2x, &scpUf)
+var m3Hap = l(&sogwK)
+var mxAJy = l(&sAmgX, &shaDJ)
+var mPzhY = l(&stBIR)
+var m3TTD = l(&s3QyZ)
+var mywKk = l(&sdz7I)
+var mVBy6 = l(&sXfpo, &sk00Q)
+var mMe1W = l(&sHmo4, &sjIPK, &ssIQR, &sxNrG)
+var mAauH = l(&splxL, &sD4H6, &sPIe5, &sI2yb)
+var mDIKn = l(&sZ2sB)
+var mmBae = l(&sjZZL)
+var meN28 = l(&smiOK)
+var mMRWA = l(&sHWrC, &s5vLN)
+var mJWYW = l(&sd53C, &szdOJ, &ssPv4, &sLtRt, &sQk0q)
+var moWSL = l(&sTfft, &soxle, &sXxQ9)
+var mvC2L = l(&s8pbD)
+var minni = l(&sf3Bd, &sod71, &sPoyR, &skMxu, &sGxgG, &skVKx)
+var m8uci = l(&sQb0F)
+var mOzZV = l(&svkqu)
+var m40B7 = l(&stmIz, &sevSQ)
+var mZ7sN = l(&sliN7)
+var moKcR = l(&sgBAt)
+var mxdCF = l(&sGTe7, &sQs3D, &sQq3A)
+var mOkKV = l(&sYM1G)
+var mi11g = l(&syMxr, &sDxTu, &sAsjm)
+var muDH1 = l(&saI1k, &s9sJu, &sAGYq, &s9CTN)
+var m7Ccb = l(&sE62z)
+var mpAMn = l(&sQcbP, &s5m4o)
+var mi2hE = l(&s3Zyz)
+var m8hUV = l(&s6tec)
+var mcql4 = l(&sYfFp)
+var mpbw3 = l(&sVukn, &soJdq)
+var mhaCY = l(&sp56H, &syxPM, &sWS1U)
+var mVRXy = l(&skBqG)
+var mCh54 = l(&s9TJJ, &sGiYk)
+var mNG7F = l(&srjZX, &stXRv)
+var mKAM2 = l(&s9SO2)
+var m1HFx = l(&s3nHp)
+var mkMsR = l(&sDDfG, &sPQX3, &s1Cj9, &saOZR)
+var mMjqU = l(&szgf4, &sIhOb)
+var mGkLy = l(&sto80, &sM4Oh)
+var miIOK = l(&swbgN, &sOIoe)
+var mjVf7 = l(&s36an, &s2dBY, &suPoU, &scdGD, &sja5J, &sk3FV)
+var mkSSK = l(&swuE0)
+var mUdWC = l(&sDRhs, &saGn2, &sDPt0, &s5A2h, &sXT6E)
+var mA65B = l(&sGxyz, &su7rz, &ssG27, &sEe9w, &sWjQZ, &scRYL, &s9s1b, &sEsCg)
+var mj1Su = l(&sEBeX, &sQb76)
+var mItEH = lh(&hItEH, &sDWXQ, &sW1fs, &sgfih, &sKHSo, &sTqgs, &smhEV, &sYh4N, &sOfUV, &sRIWI, &s7dUd, &sVuJ6)
+var mxZKV = l(&sTBdX)
+var minHW = lh(&hinHW, &sJUtV, &swko0, &sDqDl, &sjy1p, &sWbu9, &slvMH, &s4qg0, &sKXBf, &sZM7E)
+var mXQs6 = l(&sW7sJ)
+var mNDyq = l(&sUsli, &sbNOh, &sIknY, &sG5qD)
+var mccHd = l(&smCEQ)
+var mMuqG = lh(&hMuqG, &skLQd, &sEaIp, &sitJR, &sPQ5o, &sqGlv, &sqwL1, &s8su0, &szGof, &sYxrm, &su983, &sRASD, &snpOM, &sDifc, &s36S4, &sAAx9, &sMnVS, &s7ZdA, &sbWjC, &s3qXq)
+var moyzH = l(&sTwGo)
+var m76RU = lh(&h76RU, &shQve, &suap5, &skDA1, &soGOk, &sEZBl, &sWibF, &sW5qm, &shr2E, &syC9e, &sHkbW)
+var mxypG = l(&s0f1G, &sgXr9)
+var mtC0h = l(&sFEeS, &shMZ0, &sg5JL, &sHKF7, &sYruQ, &sUKRu)
+var m6vHI = l(&sNhg6)
+var mbh9n = l(&sDRn5, &s19jy, &sJjKu, &sGQ75, &s18n5)
+var mD6DE = l(&sFWIZ)
+var mq7PM = l(&s93Uf, &sAaYy)
+var muI2q = l(&sHRvi, &sMxRo)
+var mINqt = l(&sCJJH)
+var m6JVq = l(&sjhOQ)
+var mU6zy = l(&suGsa, &slT5O)
+var mADPp = l(&sY3m5)
+var mXMPB = l(&s8DNB)
+var m29zs = l(&sYpdv, &ssQgq, &sJLqu)
+var mVr6d = l(&s6Yho, &sICw5)
+var mc49m = l(&sfMsu)
+var mejNc = l(&s7cP8)
+var mUFwi = l(&sGjWE)
+var mVvFb = l(&s6zZP, &s66bC)
+var m4bTK = l(&sBj10, &sMzNB)
+var mMRcj = l(&s1Y9Z, &srTkT)
+var m7hvZ = l(&sb7f5)
+var mvVWh = l(&sfCW0)
+var mTWEn = l(&s03WA)
+var mW6aD = l(&sM1Tt)
+var mzSB4 = l(&suifQ)
+var mJB3c = l(&sUvLR, &syoyG)
+var ms2Mr = l(&sxm5Y, &suL1E)
+var monra = l(&sIMPm, &s7ZJu)
+var mfsAj = l(&s0QP1)
+var m6b6s = l(&sV8ex)
+var mezln = l(&sA9mB)
+var mMO9p = l(&ssIqd)
+var mnxrp = l(&s37aS)
+var miuPu = l(&smUEF)
+var mrmGa = l(&s96MK)
+var mfXMS = l(&smLK9, &s1W7a)
+var mSh2r = l(&sknKq, &sG7Ou)
+var mTigd = l(&snFSv)
+var moVvh = l(&sotxF)
+var mL7v1 = l(&s7Ypl)
+var mG9wq = l(&sxAnV)
+var mLg1l = l(&s4chA)
+var mDu2E = l(&sXh8z)
+var mZ6Pa = l(&sAlxY, &s5FpA, &sQnr1, &sQWhp, &saNyp, &sFYI9, &smyqZ, &sHiHe)
+var m4wV8 = l(&sv9Ee)
+var m05QU = l(&sh2hX, &sc4VM, &sl1zu, &sFc8j, &sJfYF, &s1MtR)
+var mtO5a = l(&snQXq, &shniL)
+var mtKxO = l(&sGNyA, &sWYYu, &sjxbe)
+var mFE67 = l(&spwNz, &st7MN, &sfh4y)
+var mZnWJ = l(&sf6BD, &sFCZZ, &s38o6)
+var mDFAf = l(&s1b4m, &sOWhQ, &sAlEq)
+var mCzWT = l(&smQQ4, &svO5J, &soenJ)
+var m79NS = l(&sHWei, &sX5ca)
+var mpAOy = l(&sC0Ur, &sTr3a)
+var mumKM = l(&skkqE, &sSVa9)
+var mCuN3 = l(&stuQB, &sUtfw)
+var mK2ce = l(&sAjyK, &sL1ve)
+var mMmV5 = l(&sXdOT, &sZSSW, &swBAy)
+var mRNmz = l(&sgdR7, &s2PBG, &s6aRX)
+var meptE = l(&sDqqo, &sWC0O, &sF33a, &sCs61)
+var m4SRT = l(&sPSvW, &sWCzO)
+var maQUd = l(&sNWdP, &sz6I3, &s3Mu7)
+var m2ABu = l(&sGvtK, &sxDoX, &somgz)
+var mXaun = l(&s5bIL, &slMOO, &skRQJ)
+var m3YKp = l(&sNukc, &s4w1v)
+var m3juf = l(&syq4P, &sM8WP)
+var myUig = l(&sI9ez, &soX8N)
+var mFu09 = l(&s0a9f, &sFcED)
+var mId3b = l(&sCxpL, &sDLFB)
+var mhTxW = l(&skh7l, &sgT4H, &sfPPX)
+var mafXZ = l(&sknFr, &sp5cC, &sXaSM)
+var mSB9s = l(&sCXLK, &sajtk, &sLvrI)
+var m8GFG = l(&sf8JU, &s01cY, &sXsaM)
+var meJFt = l(&sdNHu, &sQxZc)
+var mI5Hn = l(&sTwMu, &s3RNX)
+var mRyg3 = l(&sQfBO, &s9YcW)
+var mes0E = l(&sbuFf, &sSbf7)
+var mvi5a = l(&sgy5c, &s8X42, &sNchO, &snAE6)
+var mChCs = l(&scF0Z, &s2Nby, &s0ih2, &saOcB)
+var mAp3U = l(&sfCtC, &s5Kt6)
+var mh6jW = l(&sSVkY, &spUNh, &sdFdQ, &scjr3, &s6cRr, &sRO9f)
+var meIsv = l(&sAbju)
+var mKZfm = l(&si4CG, &s9Fsb)
+var mVP5T = l(&sqIaC)
+var mF6yV = l(&sLCj4, &sn8Oj, &sC8il)
+var m7XYo = l(&sB1uO)
+var m8C6X = l(&sf3HP)
+var mlWQo = l(&sEZ4s)
+var mHpCO = l(&smfFX, &seLaW)
+var mKDGh = l(&sKU6p)
+var mVYLn = l(&s6iCO, &scZfC, &sJxya, &srkRP)
+var mxJWu = l(&sT3tL, &sQXW6, &sLnfq, &sefFP, &srA7P)
+var m9uCq = l(&sgi9I, &saxRD, &sTybI, &sfZw8)
+var mHL0K = l(&sh8JG, &sK3Vp)
+var mZmsH = l(&sqvq9, &sx5uj, &s41Lu, &sfZoi, &sl9Ut, &sli0x, &sEBBM, &seyUR)
+var mSFUW = l(&ssUdA, &sSNj6)
+var mLEzw = lh(&hLEzw, &sRURH, &swt3i, &s1E5k, &s6HA1, &sOz5D, &s2bAn, &sYg31, &sFQAR, &s9SyY, &sderS, &s08X7)
+var mSr4A = l(&sCvwc)
+var mxpHt = l(&svyfA, &s4qJ1, &ssQCO, &sUizI)
+var mko7z = l(&sPUDz)
+var mHo8n = lh(&hHo8n, &s3e6d, &sxbYW, &s6RTI, &s8ueP, &sIzVI, &s0ZWZ, &svD6y, &sZW4Q, &siOlq)
+var mYGEB = l(&s65Xt)
+var mi7IL = l(&sa7sS, &sCMVj, &soQcB, &sWKEt, &sZem5)
+var mXaiK = l(&sEUwJ, &spSmQ)
+var mcXrn = l(&se9HU, &sQ1oT)
+var meale = l(&sAtNb)
+var mt4Ib = lh(&ht4Ib, &sv7Zh, &scLHL, &seAfl, &srlP6, &sH4Y1, &sBbxq, &svqDl, &sYOAn, &sTxgZ, &spUWK, &s2vdw, &skbqz, &ss2zF, &sX15H, &sDRni, &sZYzR, &sueii)
+var mgCvi = l(&sbcop)
+var m5WOX = l(&slZaS, &skNAF, &sdYaW, &ss7az, &spohf, &smTug, &sz7Tt, &s2J80)
+var mfKX3 = l(&st8JG, &skIwL)
+var mWpL6 = l(&s29GU, &sXCLw, &s5iM3, &sJQRj)
+var mx1HL = l(&sY8AF)
+var m3IdZ = l(&syMJ5, &s19vX, &sIRgK, &s8GLm, &svVTx)
+var mHxsv = l(&sWzTv)
+
+var hArOz = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 7, 0, 0, 2, 0, 11, 1, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 3, 0, 5,
+	10, 0, 0, 8, 0, 0, 9, 4,
+}}
+var hkHc1 = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 10, 9, 0, 7, 0, 0, 0, 6, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 12, 3, 1, 11, 0,
+	0, 0, 2, 0, 0, 4, 13, 5,
+}}
+var hiHHh = smithy.MemberHash{Seed: 41, Slots: []uint16{
+	14, 0, 5, 0, 1, 6, 12, 0, 0, 0, 0, 13, 4, 2, 0, 0, 0, 9, 0, 7, 11, 0, 0, 0,
+	0, 0, 0, 3, 0, 10, 0, 8,
+}}
+var hymtV = smithy.MemberHash{Seed: 107, Slots: []uint16{
+	0, 0, 0, 0, 11, 10, 3, 15, 5, 0, 8, 0, 6, 1, 12, 4, 0, 9, 13, 0, 7, 0, 0, 0,
+	0, 0, 0, 14, 0, 0, 0, 2,
+}}
+var hyKe6 = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 7, 0, 0, 3, 6, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 9, 4, 1, 0, 0,
+	0, 0, 0, 8, 0, 0, 0, 0,
+}}
+var h9uJX = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 0, 0, 0, 0, 5, 0, 0, 0, 6, 0, 0, 0, 9, 0, 4, 7, 2, 0, 0, 0, 0, 1, 0,
+	8, 0, 0, 3, 0, 0, 0, 0,
+}}
+var hxQdB = smithy.MemberHash{Seed: 11, Slots: []uint16{
+	0, 0, 18, 0, 0, 0, 0, 0, 0, 0, 13, 12, 0, 0, 0, 0, 0, 21, 0, 0, 0, 14, 0, 0,
+	0, 0, 0, 0, 0, 20, 8, 15, 2, 6, 0, 0, 0, 0, 0, 11, 17, 0, 0, 22, 9, 0, 0, 0,
+	0, 1, 0, 10, 0, 7, 23, 0, 0, 16, 5, 0, 19, 0, 4, 3,
+}}
+var h1cGZ = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	5, 9, 7, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 8, 0, 0, 10, 3, 0, 1, 0, 0,
+	2, 0, 0, 0, 0, 6, 0, 0,
+}}
+var hS4NK = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 10, 0, 8, 0, 4, 0, 3, 0, 9, 6, 0, 7, 0, 0, 0, 2, 0, 0, 0, 0, 1, 0,
+	0, 0, 0, 0, 5, 0, 0, 0,
+}}
+var hItEH = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 8, 6, 0, 4, 0, 0, 0, 3, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 10, 1, 0, 9, 0,
+	0, 0, 0, 0, 0, 7, 11, 2,
+}}
+var hinHW = smithy.MemberHash{Seed: 12, Slots: []uint16{
+	0, 0, 0, 8, 0, 5, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 9, 4,
+	0, 0, 3, 0, 2, 0, 0, 1,
+}}
+var hMuqG = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	0, 0, 11, 0, 5, 0, 0, 17, 0, 0, 0, 8, 14, 19, 0, 0, 0, 0, 7, 0, 0, 0, 4, 0,
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 10, 0, 3, 2, 0, 15, 0, 0, 13, 0,
+	0, 0, 0, 0, 18, 0, 0, 0, 0, 0, 1, 0, 0, 16, 12, 6,
+}}
+var h76RU = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	4, 9, 6, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 10, 3, 0, 0, 0, 0,
+	1, 0, 0, 8, 0, 5, 0, 7,
+}}
+var hLEzw = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 8, 0, 6, 0, 0, 0, 5, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 10, 3, 0, 9, 0,
+	0, 0, 1, 0, 0, 4, 11, 2,
+}}
+var hHo8n = smithy.MemberHash{Seed: 12, Slots: []uint16{
+	1, 0, 0, 8, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 9, 5,
+	0, 0, 4, 0, 3, 0, 0, 2,
+}}
+var ht4Ib = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	0, 0, 10, 0, 5, 0, 0, 15, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 17, 0, 0, 0, 4, 0,
+	0, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 9, 0, 3, 0, 0, 13, 0, 0, 11, 0,
+	0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 1, 0, 0, 14, 2, 6,
+}}
+
+var s5ofI = s(&i5ofI, nil, nil, kO, &e5ofI)
+var sndKv = s(&indKv, nil, nil, kO, &endKv)
+var sYCJg = s(&iYCJg, nil, nil, kO, &eYCJg)
+var swyJI = s(&iwyJI, nil, nil, kO, &ewyJI)
+var sD7KN = s(&iD7KN, nil, nil, kO, &eD7KN)
+var sasjA = s(&iasjA, nil, nil, kO, &easjA)
+var smDau = s(&imDau, nil, &t1, kO, &emDau)
+var sDgpi = s(&iDgpi, nil, nil, kO, &eDgpi)
+var sMp7n = s(&iMp7n, nil, nil, kO, &eMp7n)
+var sjNwI = s(&ijNwI, nil, nil, kO, &ejNwI)
+var sPjBc = s(&iPjBc, nil, nil, kO, &ePjBc)
+var sBRAA = s(&iBRAA, nil, nil, kO, &eBRAA)
+var sOlb0 = s(&iOlb0, nil, nil, kO, &eOlb0)
+var s8Q9I = s(&i8Q9I, nil, nil, kO, &e8Q9I)
+var s3E56 = s(&i3E56, nil, nil, kO, &e3E56)
+var smQGk = s(&imQGk, nil, nil, kO, &emQGk)
+var sP3Ut = s(&iP3Ut, nil, nil, kO, &eP3Ut)
+var syX3x = s(&iyX3x, nil, &t2, kO, &eyX3x)
+var sVp2F = s(&iVp2F, nil, &t3, kO, &eVp2F)
+var s51DM = s(&i51DM, nil, nil, kO, &e51DM)
+var s05nB = s(&i05nB, nil, nil, kO, &e05nB)
+var sWfDf = s(&iWfDf, nil, nil, kO, &eWfDf)
+var saDSW = s(&iaDSW, nil, nil, kO, &eaDSW)
+var sYxIM = s(&iYxIM, nil, nil, kO, &eYxIM)
+var sAzUG = s(&iAzUG, nil, nil, kO, &eAzUG)
+var s8onX = s(&i8onX, nil, nil, kO, &e8onX)
+var su3gh = s(&iu3gh, nil, nil, kO, &eu3gh)
+var sg6nT = s(&ig6nT, nil, nil, kO, &eg6nT)
+var stLtG = s(&itLtG, nil, nil, kO, &etLtG)
+var swxcZ = s(&iwxcZ, nil, nil, kO, &ewxcZ)
+var svDbd = s(&ivDbd, nil, &t4, kO, &evDbd)
+var sTBUb = s(&iTBUb, nil, &t5, kO, &eTBUb)
+var sh9Ru = s(&ih9Ru, nil, nil, kO, &eh9Ru)
+var sUJpe = s(&iUJpe, nil, nil, kO, &eUJpe)
+var skATd = s(&ikATd, nil, nil, kO, &ekATd)
+var sQf2t = s(&iQf2t, nil, nil, kO, &eQf2t)
+var srskA = s(&irskA, nil, nil, kO, &erskA)
+var sXViS = s(&iXViS, nil, nil, kO, &eXViS)
+var sgfHD = s(&igfHD, nil, nil, kO, &egfHD)
+var sNE4n = s(&iNE4n, nil, nil, kO, &eNE4n)
+var sVO1L = s(&iVO1L, nil, nil, kO, &eVO1L)
+var sAm7z = s(&iAm7z, nil, &t6, kO, &eAm7z)
+var s3ej6 = s(&i3ej6, nil, nil, kO, &e3ej6)
+var sTAly = s(&iTAly, nil, nil, kO, &eTAly)
+var sqaqJ = s(&iqaqJ, nil, nil, kO, &eqaqJ)
+var smmOa = s(&immOa, nil, nil, kO, &emmOa)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sTUME = s(&iTUME, nil, nil, kO, &eTUME)
+var sVIJm = s(&iVIJm, nil, &t7, kO, &eVIJm)
+var sToj4 = s(&iToj4, nil, nil, kO, &eToj4)
+var sAYC8 = s(&iAYC8, nil, nil, kO, &eAYC8)
+var sO06v = s(&iO06v, nil, nil, kO, &eO06v)
+var sLul5 = s(&iLul5, nil, nil, kO, &eLul5)
+var spP4s = s(&ipP4s, nil, &t8, kO, &epP4s)
+var sPFIM = s(&iPFIM, nil, &t9, kO, &ePFIM)
+var sT6o6 = s(&iT6o6, nil, nil, kO, &eT6o6)
+var sumhS = s(&iumhS, nil, nil, kO, &eumhS)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sQdGD = s(&iQdGD, nil, nil, kO, &eQdGD)
+var s1YRd = s(&i1YRd, nil, nil, kO, &e1YRd)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var s6JCQ = s(&i6JCQ, nil, nil, kO, &e6JCQ)
+var sftXW = s(&iftXW, nil, nil, kO, &eftXW)
+var sLxtC = s(&iLxtC, nil, nil, kO, &eLxtC)
+var sMLKa = s(&iMLKa, nil, nil, kO, &eMLKa)
+var so4c6 = s(&io4c6, nil, nil, kO, &eo4c6)
+var sPGkJ = s(&iPGkJ, nil, nil, kO, &ePGkJ)
+var sLQH6 = s(&iLQH6, nil, nil, kO, &eLQH6)
+var sI4rJ = s(&iI4rJ, nil, nil, kO, &eI4rJ)
+var sTOdK = s(&iTOdK, nil, &t10, kO, &eTOdK)
+var sC26G = s(&iC26G, nil, &t11, kO, &eC26G)
+var sXTaF = s(&iXTaF, nil, nil, kV, &eXTaF)
+var srhKV = s(&irhKV, &mrhKV, &t12, kT, &erhKV)
+var sxSnA = f("Message", &i5qlG, nil, nil, ks, &exSnA)
+var sOjjX = s(&iOjjX, nil, nil, ks, &eOjjX)
+var sC6eY = s(&iC6eY, &mC6eY, nil, kL, &eC6eY)
+var s9kz8 = f("member", &iOjjX, nil, nil, ks, &e9kz8)
+var sVBGh = s(&iVBGh, nil, nil, ks, &eVBGh)
+var soUxC = s(&ioUxC, &moUxC, nil, ke, &eoUxC)
+var skO74 = f("ACTIVE", &pUnit, nil, nil, kT, &ekO74)
+var sJR6B = f("INACTIVE", &pUnit, nil, nil, kT, &eJR6B)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sfweT = s(&ifweT, &mfweT, nil, kT, &efweT)
+var saHTI = f("Url", &i0vDA, nil, nil, ks, &eaHTI)
+var shLoG = f("ServerIds", &i4ezK, &m4ezK, nil, kL, &ehLoG)
+var s4ezK = s(&i4ezK, &m4ezK, nil, kL, &e4ezK)
+var sj9x7 = f("member", &its7k, nil, nil, ks, &ej9x7)
+var sArOz = s(&iArOz, &mArOz, nil, kT, &eArOz)
+var swD0K = f("LocalProfileId", &iR666, nil, nil, ks, &ewD0K)
+var s7ejB = f("PartnerProfileId", &iR666, nil, nil, ks, &e7ejB)
+var sGfQl = f("MessageSubject", &ifipv, nil, &t13, ks, &eGfQl)
+var sByYl = f("Compression", &iwe8J, &mwe8J, nil, ke, &eByYl)
+var syNCK = f("EncryptionAlgorithm", &iYiN1, &mYiN1, nil, ke, &eyNCK)
+var sI184 = f("SigningAlgorithm", &iJWYW, &mJWYW, nil, ke, &eI184)
+var sKQsW = f("MdnSigningAlgorithm", &iv0Hf, &mv0Hf, nil, ke, &eKQsW)
+var sxJRm = f("MdnResponse", &iu0LZ, &mu0LZ, nil, ke, &exJRm)
+var sRNMV = f("BasicAuthSecretId", &iqhVt, nil, nil, ks, &eRNMV)
+var sCW81 = f("PreserveContentType", &iNRJ0, &mNRJ0, nil, ke, &eCW81)
+var sT1TA = f("AsyncMdnConfig", &ifweT, &mfweT, nil, kT, &eT1TA)
+var sqhVt = s(&iqhVt, nil, nil, ks, &eqhVt)
+var s4c6g = s(&i4c6g, nil, nil, ks, &e4c6g)
+var skhR5 = s(&ikhR5, &mkhR5, nil, ke, &ekhR5)
+var sLkw2 = f("HTTP", &pUnit, nil, nil, kT, &eLkw2)
+var soj1Y = s(&ioj1Y, &moj1Y, nil, kL, &eoj1Y)
+var stQ5O = f("member", &ikhR5, &mkhR5, nil, ke, &etQ5O)
+var sc9PB = s(&ic9PB, nil, nil, ks, &ec9PB)
+var s3SM3 = s(&i3SM3, nil, nil, kt, &e3SM3)
+var sjoNk = s(&ijoNk, nil, nil, ks, &ejoNk)
+var sVfnF = s(&iVfnF, nil, &t14, ks, &eVfnF)
+var shIWl = s(&ihIWl, nil, &t14, ks, &ehIWl)
+var sbB1m = s(&ibB1m, nil, nil, ks, &ebB1m)
+var saJ16 = s(&iaJ16, &maJ16, nil, kL, &eaJ16)
+var sAT59 = f("member", &ibB1m, nil, nil, ks, &eAT59)
+var sQkOh = s(&iQkOh, &mQkOh, nil, ke, &eQkOh)
+var s4TMq = f("ACTIVE", &pUnit, nil, nil, kT, &e4TMq)
+var sEofV = f("PENDING_ROTATION", &pUnit, nil, nil, kT, &eEofV)
+var syivQ = f("INACTIVE", &pUnit, nil, nil, kT, &eyivQ)
+var sApBQ = s(&iApBQ, &mApBQ, nil, ke, &eApBQ)
+var sF77S = f("CERTIFICATE", &pUnit, nil, nil, kT, &eF77S)
+var sDEht = f("CERTIFICATE_WITH_PRIVATE_KEY", &pUnit, nil, nil, kT, &eDEht)
+var snhI1 = s(&inhI1, &mnhI1, nil, ke, &enhI1)
+var scTJr = f("SIGNING", &pUnit, nil, nil, kT, &ecTJr)
+var sFcj6 = f("ENCRYPTION", &pUnit, nil, nil, kT, &eFcj6)
+var s4IXl = f("TLS", &pUnit, nil, nil, kT, &e4IXl)
+var s9k0w = s(&i9k0w, nil, nil, ks, &e9k0w)
+var s21JC = s(&i21JC, &m21JC, nil, ke, &e21JC)
+var sNLs1 = f("CLIENT_TALK_FIRST", &pUnit, nil, nil, kT, &eNLs1)
+var slu9z = f("SERVER_TALK_FIRST", &pUnit, nil, nil, kT, &elu9z)
+var swe8J = s(&iwe8J, &mwe8J, nil, ke, &ewe8J)
+var sTA9k = f("ZLIB", &pUnit, nil, nil, kT, &eTA9k)
+var slOnl = f("DISABLED", &pUnit, nil, nil, kT, &elOnl)
+var srXRE = s(&irXRE, &mrXRE, &t15, kT, &erXRE)
+var sNc7w = f("Message", &iJJJN, nil, nil, ks, &eNc7w)
+var ssLvR = s(&isLvR, &msLvR, nil, kU, &esLvR)
+var sy0LM = f("VpcLattice", &iABqp, &mABqp, nil, kT, &ey0LM)
+var s2oxQ = s(&i2oxQ, &m2oxQ, nil, ke, &e2oxQ)
+var sRBKr = f("SERVICE_MANAGED", &pUnit, nil, nil, kT, &eRBKr)
+var sf2L6 = f("VPC_LATTICE", &pUnit, nil, nil, kT, &ef2L6)
+var sCYUe = s(&iCYUe, nil, nil, ks, &eCYUe)
+var sygXE = s(&iygXE, &mygXE, nil, kT, &eygXE)
+var s5x7b = f("FilePath", &ivDVM, nil, nil, ks, &e5x7b)
+var sNVAx = f("StatusCode", &iuDH1, &muDH1, nil, ke, &eNVAx)
+var srkHC = f("FailureCode", &iMrN8, nil, nil, ks, &erkHC)
+var sBgWH = f("FailureMessage", &iJJJN, nil, nil, ks, &eBgWH)
+var sBvlI = s(&iBvlI, &mBvlI, nil, kL, &eBvlI)
+var spHB8 = f("member", &iygXE, &mygXE, nil, kT, &epHB8)
+var sMPhT = s(&iMPhT, nil, nil, ks, &eMPhT)
+var s6Rwt = s(&i6Rwt, nil, nil, ks, &e6Rwt)
+var scxpv = s(&icxpv, &mcxpv, nil, ke, &ecxpv)
+var s548Y = f("IPV4", &pUnit, nil, nil, kT, &e548Y)
+var sFqJK = f("DUALSTACK", &pUnit, nil, nil, kT, &eFqJK)
+var sr3KC = s(&ir3KC, &mr3KC, nil, ke, &er3KC)
+var sYu1K = f("ACTIVE", &pUnit, nil, nil, kT, &eYu1K)
+var sCJJj = f("ERRORED", &pUnit, nil, nil, kT, &eCJJj)
+var s4l9o = f("PENDING", &pUnit, nil, nil, kT, &e4l9o)
+var sABqp = s(&iABqp, &mABqp, nil, kT, &eABqp)
+var se5lk = f("ResourceConfigurationArn", &i8AOM, nil, nil, ks, &ee5lk)
+var ssaRq = f("PortNumber", &i5COC, nil, nil, ki, &esaRq)
+var snWKZ = s(&inWKZ, &mnWKZ, nil, kT, &enWKZ)
+var sy8L4 = f("Name", &iKYa4, nil, nil, ks, &ey8L4)
+var sceBg = f("DestinationFileLocation", &i0NG2, &m0NG2, nil, kT, &eceBg)
+var slYKZ = f("OverwriteExisting", &ivWvz, &mvWvz, nil, ke, &elYKZ)
+var s9N3H = f("SourceFileLocation", &iiYwt, nil, nil, ks, &e9N3H)
+var sP1LY = s(&iP1LY, &mP1LY, nil, kT, &eP1LY)
+var soOI4 = f("FailedFilesDirectory", &i6dwA, nil, nil, ks, &eoOI4)
+var sYv4G = f("MdnFilesDirectory", &i6dwA, nil, nil, ks, &eYv4G)
+var sycSo = f("PayloadFilesDirectory", &i6dwA, nil, nil, ks, &eycSo)
+var svBO7 = f("StatusFilesDirectory", &i6dwA, nil, nil, ks, &evBO7)
+var sjz1C = f("TemporaryFilesDirectory", &i6dwA, nil, nil, ks, &ejz1C)
+var s9Sen = s(&i9Sen, &m9Sen, &t14, kT, &e9Sen)
+var s6Fgo = f("Key", &ixuZW, nil, &t13, ks, &e6Fgo)
+var s2S6x = f("Value", &i12nM, nil, &t13, ks, &e2S6x)
+var sxuZW = s(&ixuZW, nil, &t14, ks, &exuZW)
+var s7N1R = s(&i7N1R, &m7N1R, nil, kL, &e7N1R)
+var s2xPh = f("member", &i9Sen, &m9Sen, &t13, kT, &e2xPh)
+var s12nM = s(&i12nM, nil, &t14, ks, &e12nM)
+var sFAus = s(&iFAus, &mFAus, nil, kT, &eFAus)
+var sEiqw = f("Name", &iKYa4, nil, nil, ks, &eEiqw)
+var s0gN1 = f("Target", &ioSvR, nil, nil, ks, &e0gN1)
+var stsnT = f("TimeoutSeconds", &iuy0r, nil, nil, ki, &etsnT)
+var ssjvy = f("SourceFileLocation", &iiYwt, nil, nil, ks, &esjvy)
+var sV77w = s(&iV77w, &mV77w, nil, ke, &eV77w)
+var sbYPj = f("SUCCESS", &pUnit, nil, nil, kT, &ebYPj)
+var sZzvj = f("FAILURE", &pUnit, nil, nil, kT, &eZzvj)
+var soSvR = s(&ioSvR, nil, nil, ks, &eoSvR)
+var suy0r = s(&iuy0r, nil, nil, ki, &euy0r)
+var syKSB = s(&iyKSB, nil, nil, kt, &eyKSB)
+var syrGV = s(&iyrGV, &myrGV, nil, kT, &eyrGV)
+var sdMkP = f("Name", &iKYa4, nil, nil, ks, &edMkP)
+var sRf8l = f("Type", &ig8Uk, &mg8Uk, nil, ke, &eRf8l)
+var sfzvd = f("SourceFileLocation", &iiYwt, nil, nil, ks, &efzvd)
+var sgXV4 = f("OverwriteExisting", &ivWvz, &mvWvz, nil, ke, &egXV4)
+var sCucr = f("DestinationFileLocation", &i0NG2, &m0NG2, nil, kT, &eCucr)
+var sZCbe = s(&iZCbe, nil, nil, ks, &eZCbe)
+var sChMj = s(&iChMj, &mChMj, nil, kT, &eChMj)
+var spr4q = f("Name", &iKYa4, nil, nil, ks, &epr4q)
+var spQW5 = f("SourceFileLocation", &iiYwt, nil, nil, ks, &epQW5)
+var s4L3M = s(&i4L3M, &m4L3M, nil, kT, &e4L3M)
+var sd14f = f("HomeDirectory", &i6dwA, nil, nil, ks, &ed14f)
+var snG8P = f("HomeDirectoryMappings", &ioXX5, &moXX5, nil, kL, &enG8P)
+var sJxWk = f("HomeDirectoryType", &iUtzL, &mUtzL, nil, ke, &eJxWk)
+var swQIA = f("Policy", &iSqGL, nil, nil, ks, &ewQIA)
+var sqjAt = f("PosixProfile", &i491x, &m491x, nil, kT, &eqjAt)
+var s6tG9 = f("Role", &iNK8M, nil, nil, ks, &e6tG9)
+var s4oVX = f("ExternalId", &iAbOw, nil, nil, ks, &e4oVX)
+var skHc1 = s(&ikHc1, &mkHc1, nil, kT, &ekHc1)
+var sCx0H = f("Arn", &ic9eP, nil, nil, ks, &eCx0H)
+var sABIK = f("AgreementId", &iVBGh, nil, nil, ks, &eABIK)
+var sXEBi = f("Description", &iaKgY, nil, nil, ks, &eXEBi)
+var saMtR = f("Status", &ioUxC, &moUxC, nil, ke, &eaMtR)
+var sSnc5 = f("ServerId", &its7k, nil, nil, ks, &eSnc5)
+var s7Gzr = f("LocalProfileId", &iR666, nil, nil, ks, &e7Gzr)
+var sPPgx = f("PartnerProfileId", &iR666, nil, nil, ks, &ePPgx)
+var sHBvL = f("BaseDirectory", &i6dwA, nil, nil, ks, &eHBvL)
+var sOs7Q = f("AccessRole", &iNK8M, nil, nil, ks, &eOs7Q)
+var sHk3b = f("Tags", &ioKcR, &moKcR, nil, kL, &eHk3b)
+var sWUJt = f("PreserveFilename", &isTbN, &msTbN, nil, ke, &eWUJt)
+var smSxT = f("EnforceMessageSigning", &i0wQv, &m0wQv, nil, ke, &emSxT)
+var szm1y = f("CustomDirectories", &iP1LY, &mP1LY, nil, kT, &ezm1y)
+var siHHh = s(&iiHHh, &miHHh, nil, kT, &eiHHh)
+var s3hbb = f("Arn", &ic9eP, nil, nil, ks, &e3hbb)
+var svXvz = f("CertificateId", &ibB1m, nil, nil, ks, &evXvz)
+var sbf7x = f("Usage", &inhI1, &mnhI1, nil, ke, &ebf7x)
+var sf0Vv = f("Status", &iQkOh, &mQkOh, nil, ke, &ef0Vv)
+var sm2V6 = f("Certificate", &iVfnF, nil, &t13, ks, &em2V6)
+var sjXPo = f("CertificateChain", &ihIWl, nil, &t13, ks, &ejXPo)
+var sLxXF = f("ActiveDate", &i3SM3, nil, nil, kt, &eLxXF)
+var sxiXm = f("InactiveDate", &i3SM3, nil, nil, kt, &exiXm)
+var sxZDY = f("Serial", &i9k0w, nil, nil, ks, &exZDY)
+var sBVBy = f("NotBeforeDate", &i3SM3, nil, nil, kt, &eBVBy)
+var soe0l = f("NotAfterDate", &i3SM3, nil, nil, kt, &eoe0l)
+var stiDK = f("Type", &iApBQ, &mApBQ, nil, ke, &etiDK)
+var sprkI = f("Description", &iaKgY, nil, nil, ks, &eprkI)
+var sQpHK = f("Tags", &ioKcR, &moKcR, nil, kL, &eQpHK)
+var symtV = s(&iymtV, &mymtV, nil, kT, &eymtV)
+var s4ZMx = f("Arn", &ic9eP, nil, nil, ks, &e4ZMx)
+var s5n9M = f("ConnectorId", &iMPhT, nil, nil, ks, &e5n9M)
+var szvop = f("Url", &i0vDA, nil, nil, ks, &ezvop)
+var sHpXr = f("As2Config", &iArOz, &mArOz, nil, kT, &eHpXr)
+var sHifa = f("AccessRole", &iNK8M, nil, nil, ks, &eHifa)
+var sFr7q = f("LoggingRole", &iNK8M, nil, nil, ks, &eFr7q)
+var sqhuM = f("Tags", &ioKcR, &moKcR, nil, kL, &eqhuM)
+var ssyFl = f("SftpConfig", &iAauH, &mAauH, nil, kT, &esyFl)
+var sYz1U = f("ServiceManagedEgressIpAddresses", &iPzhY, &mPzhY, nil, kL, &eYz1U)
+var sk719 = f("SecurityPolicyName", &i6Rwt, nil, nil, ks, &ek719)
+var scj3y = f("EgressConfig", &iErac, &mErac, nil, kU, &ecj3y)
+var s85Al = f("EgressType", &i2oxQ, &m2oxQ, nil, ke, &e85Al)
+var sWPoZ = f("ErrorMessage", &iCYUe, nil, nil, ks, &eWPoZ)
+var snapU = f("Status", &ir3KC, &mr3KC, nil, ke, &enapU)
+var s8UX8 = f("IpAddressType", &icxpv, &mcxpv, nil, ke, &e8UX8)
+var sErac = s(&iErac, &mErac, nil, kU, &eErac)
+var sZa40 = f("VpcLattice", &im5sp, &mm5sp, nil, kT, &eZa40)
+var sm5sp = s(&im5sp, &mm5sp, nil, kT, &em5sp)
+var s1E8z = f("ResourceConfigurationArn", &i8AOM, nil, nil, ks, &e1E8z)
+var sJPR0 = f("PortNumber", &i5COC, nil, nil, ki, &eJPR0)
+var sI4c7 = s(&iI4c7, &mI4c7, nil, kT, &eI4c7)
+var sTzoO = f("ExecutionId", &iB34E, nil, nil, ks, &eTzoO)
+var sdoPy = f("InitialFileLocation", &iicPu, &micPu, nil, kT, &edoPy)
+var sEVLk = f("ServiceMetadata", &i3TTD, &m3TTD, nil, kT, &eEVLk)
+var sUDew = f("ExecutionRole", &iNK8M, nil, nil, ks, &eUDew)
+var shD1G = f("LoggingConfiguration", &iNNZy, &mNNZy, nil, kT, &ehD1G)
+var sG7ho = f("PosixProfile", &i491x, &m491x, nil, kT, &eG7ho)
+var sVQAy = f("Status", &i8877, &m8877, nil, ke, &eVQAy)
+var saDfb = f("Results", &iACwi, &mACwi, nil, kT, &eaDfb)
+var syKe6 = s(&iyKe6, &myKe6, nil, kT, &eyKe6)
+var sEDfJ = f("Arn", &ic9eP, nil, nil, ks, &eEDfJ)
+var s42Hj = f("HostKeyId", &ime5y, nil, nil, ks, &e42Hj)
+var stijQ = f("HostKeyFingerprint", &iy3jN, nil, nil, ks, &etijQ)
+var s3WXx = f("Description", &iywuO, nil, nil, ks, &e3WXx)
+var shgxD = f("Type", &i2Hiv, nil, nil, ks, &ehgxD)
+var sVeOH = f("DateImported", &iyKSB, nil, nil, kt, &eVeOH)
+var smjyP = f("Tags", &ioKcR, &moKcR, nil, kL, &emjyP)
+var slNed = f("StorageType", &iIPiz, &mIPiz, nil, ke, &elNed)
+var szDqK = f("SecretId", &iuP5G, nil, nil, ks, &ezDqK)
+var swULi = s(&iwULi, &mwULi, nil, kT, &ewULi)
+var seXE0 = f("ApplicationArn", &iKj5w, nil, nil, ks, &eeXE0)
+var syL0j = f("InstanceArn", &iv5Zx, nil, nil, ks, &eyL0j)
+var s7vro = f("Role", &iNK8M, nil, nil, ks, &e7vro)
+var sjUXz = s(&ijUXz, &mjUXz, nil, kT, &ejUXz)
+var sxPI6 = f("Arn", &ic9eP, nil, nil, ks, &exPI6)
+var sF7SB = f("ProfileId", &iR666, nil, nil, ks, &eF7SB)
+var s2FSs = f("ProfileType", &igs5q, &mgs5q, nil, ke, &e2FSs)
+var sfOM6 = f("As2Id", &i4c6g, nil, nil, ks, &efOM6)
+var ssL66 = f("CertificateIds", &iaJ16, &maJ16, nil, kL, &esL66)
+var sRw06 = f("Tags", &ioKcR, &moKcR, nil, kL, &eRw06)
+var s9uJX = s(&i9uJX, &m9uJX, nil, kT, &e9uJX)
+var s1Y57 = f("Fips", &iAEFU, nil, nil, kz, &e1Y57)
+var sVEwH = f("SecurityPolicyName", &io3rO, nil, nil, ks, &eVEwH)
+var sJGrH = f("SshCiphers", &i2yLg, &m2yLg, nil, kL, &eJGrH)
+var srr6i = f("SshKexs", &i2yLg, &m2yLg, nil, kL, &err6i)
+var spMTh = f("SshMacs", &i2yLg, &m2yLg, nil, kL, &epMTh)
+var svRVR = f("TlsCiphers", &i2yLg, &m2yLg, nil, kL, &evRVR)
+var seCqu = f("SshHostKeyAlgorithms", &i2yLg, &m2yLg, nil, kL, &eeCqu)
+var soQ0B = f("Type", &ixAJy, &mxAJy, nil, ke, &eoQ0B)
+var sonPe = f("Protocols", &i3Hap, &m3Hap, nil, kL, &eonPe)
+var sxQdB = s(&ixQdB, &mxQdB, nil, kT, &exQdB)
+var sGnNb = f("Arn", &ic9eP, nil, nil, ks, &eGnNb)
+var svDwS = f("Certificate", &ijoNk, nil, nil, ks, &evDwS)
+var sBC3r = f("ProtocolDetails", &i1Bw9, &m1Bw9, nil, kT, &eBC3r)
+var sgj15 = f("Domain", &itoh9, &mtoh9, nil, ke, &egj15)
+var sbeWL = f("EndpointDetails", &iztjK, &mztjK, nil, kT, &ebeWL)
+var syWcA = f("EndpointType", &iRWh6, &mRWh6, nil, ke, &eyWcA)
+var sv1CD = f("HostKeyFingerprint", &iy3jN, nil, nil, ks, &ev1CD)
+var sJMRB = f("IdentityProviderDetails", &iJ9ci, &mJ9ci, nil, kT, &eJMRB)
+var sitq5 = f("IdentityProviderType", &i0UrI, &m0UrI, nil, ke, &eitq5)
+var sKq1n = f("LoggingRole", &i0ZnU, nil, nil, ks, &eKq1n)
+var sHlPz = f("PostAuthenticationLoginBanner", &ixlRR, nil, nil, ks, &eHlPz)
+var sVwAw = f("PreAuthenticationLoginBanner", &ivgLM, nil, nil, ks, &eVwAw)
+var syzuc = f("Protocols", &ivSn0, &mvSn0, nil, kL, &eyzuc)
+var skMCL = f("SecurityPolicyName", &io3rO, nil, nil, ks, &ekMCL)
+var swZD6 = f("ServerId", &its7k, nil, nil, ks, &ewZD6)
+var sV0JU = f("State", &iinni, &minni, nil, ke, &eV0JU)
+var svoMt = f("Tags", &ioKcR, &moKcR, nil, kL, &evoMt)
+var sexs5 = f("UserCount", &igxfy, nil, nil, ki, &eexs5)
+var siofs = f("WorkflowDetails", &iiIOK, &miIOK, nil, kT, &eiofs)
+var sQS3u = f("StructuredLogDestinations", &i8uci, &m8uci, nil, kL, &eQS3u)
+var sZUyg = f("S3StorageOptions", &iLKDl, &mLKDl, nil, kT, &eZUyg)
+var sa7k0 = f("As2ServiceManagedEgressIpAddresses", &iPzhY, &mPzhY, nil, kL, &ea7k0)
+var sjZW6 = f("IpAddressType", &i13cx, &m13cx, nil, ke, &ejZW6)
+var s1cGZ = s(&i1cGZ, &m1cGZ, nil, kT, &e1cGZ)
+var s57rP = f("Arn", &ic9eP, nil, nil, ks, &e57rP)
+var sgwBL = f("HomeDirectory", &i6dwA, nil, nil, ks, &egwBL)
+var sGxgp = f("HomeDirectoryMappings", &ioXX5, &moXX5, nil, kL, &eGxgp)
+var sZVmq = f("HomeDirectoryType", &iUtzL, &mUtzL, nil, ke, &eZVmq)
+var sJHR0 = f("Policy", &iSqGL, nil, nil, ks, &eJHR0)
+var sdKNk = f("PosixProfile", &i491x, &m491x, nil, kT, &edKNk)
+var sQra5 = f("Role", &iNK8M, nil, nil, ks, &eQra5)
+var sqBpx = f("SshPublicKeys", &ivC2L, &mvC2L, nil, kL, &eqBpx)
+var sUTJB = f("Tags", &ioKcR, &moKcR, nil, kL, &eUTJB)
+var szBGH = f("UserName", &ic8tB, nil, nil, ks, &ezBGH)
+var sS4NK = s(&iS4NK, &mS4NK, nil, kT, &eS4NK)
+var ssARk = f("Arn", &ic9eP, nil, nil, ks, &esARk)
+var sS5Xh = f("WebAppId", &ilqKU, nil, nil, ks, &eS5Xh)
+var sTwOX = f("DescribedIdentityProviderDetails", &iK8D2, &mK8D2, nil, kU, &eTwOX)
+var sDvDC = f("AccessEndpoint", &iztKH, nil, nil, ks, &eDvDC)
+var sf41R = f("WebAppEndpoint", &i0yju, nil, nil, ks, &ef41R)
+var s8Qfy = f("WebAppUnits", &i1HFx, &m1HFx, nil, kU, &e8Qfy)
+var sqIZQ = f("Tags", &ioKcR, &moKcR, nil, kL, &eqIZQ)
+var s0rcv = f("WebAppEndpointPolicy", &iCh54, &mCh54, nil, ke, &e0rcv)
+var sRrAy = f("EndpointType", &iNG7F, &mNG7F, nil, ke, &eRrAy)
+var sSu5n = f("DescribedEndpointDetails", &iNcsU, &mNcsU, nil, kU, &eSu5n)
+var s4scy = s(&i4scy, &m4scy, nil, kT, &e4scy)
+var swixW = f("Arn", &ic9eP, nil, nil, ks, &ewixW)
+var s2wid = f("WebAppId", &ilqKU, nil, nil, ks, &e2wid)
+var sWkSO = f("Title", &iMv5H, nil, nil, ks, &eWkSO)
+var s4XKw = f("LogoFile", &iT8Pe, nil, &t13, kb, &e4XKw)
+var soV7C = f("FaviconFile", &iImSt, nil, &t13, kb, &eoV7C)
+var sNcsU = s(&iNcsU, &mNcsU, nil, kU, &eNcsU)
+var sIpHi = f("Vpc", &icBCT, &mcBCT, nil, kT, &eIpHi)
+var sK8D2 = s(&iK8D2, &mK8D2, nil, kU, &eK8D2)
+var sfvTd = f("IdentityCenterConfig", &iwULi, &mwULi, nil, kT, &efvTd)
+var scBCT = s(&icBCT, &mcBCT, nil, kT, &ecBCT)
+var s3F9P = f("SubnetIds", &iOzZV, &mOzZV, nil, kL, &e3F9P)
+var sFX8a = f("VpcId", &ibhaQ, nil, nil, ks, &eFX8a)
+var sYMiO = f("VpcEndpointId", &iFV0Q, nil, nil, ks, &eYMiO)
+var s1kMf = s(&i1kMf, &m1kMf, nil, kT, &e1kMf)
+var srdvd = f("Arn", &ic9eP, nil, nil, ks, &erdvd)
+var sWZ7v = f("Description", &ig7Ww, nil, nil, ks, &eWZ7v)
+var sJ3n3 = f("Steps", &ikSSK, &mkSSK, nil, kL, &eJ3n3)
+var sgOuo = f("OnExceptionSteps", &ikSSK, &mkSSK, nil, kL, &egOuo)
+var sKAKE = f("WorkflowId", &iITQ9, nil, nil, ks, &eKAKE)
+var sYvSg = f("Tags", &ioKcR, &moKcR, nil, kL, &eYvSg)
+var svakd = f("StructuredLogDestinations", &i8uci, &m8uci, nil, kL, &evakd)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var sPvzt = s(&iPvzt, nil, nil, ks, &ePvzt)
+var smAhX = s(&imAhX, &mmAhX, nil, ke, &emAhX)
+var sr2yt = f("ENABLED", &pUnit, nil, nil, kT, &er2yt)
+var sh3uW = f("DISABLED", &pUnit, nil, nil, kT, &eh3uW)
+var stoh9 = s(&itoh9, &mtoh9, nil, ke, &etoh9)
+var sK0nH = f("S3", &pUnit, nil, nil, kT, &eK0nH)
+var sJICf = f("EFS", &pUnit, nil, nil, kT, &eJICf)
+var srbnd = s(&irbnd, &mrbnd, nil, kT, &erbnd)
+var sr1Uk = f("FileSystemId", &i8gnt, nil, nil, ks, &er1Uk)
+var szWSx = f("Path", &ihMDn, nil, nil, ks, &ezWSx)
+var s8gnt = s(&i8gnt, nil, nil, ks, &e8gnt)
+var shMDn = s(&ihMDn, nil, nil, ks, &ehMDn)
+var sYiN1 = s(&iYiN1, &mYiN1, nil, ke, &eYiN1)
+var s1ew6 = f("AES128_CBC", &pUnit, nil, nil, kT, &e1ew6)
+var sEQBw = f("AES192_CBC", &pUnit, nil, nil, kT, &eEQBw)
+var sx0ov = f("AES256_CBC", &pUnit, nil, nil, kT, &ex0ov)
+var skoki = f("DES_EDE3_CBC", &pUnit, nil, nil, kT, &ekoki)
+var sEzyf = f("NONE", &pUnit, nil, nil, kT, &eEzyf)
+var sg8Uk = s(&ig8Uk, &mg8Uk, nil, ke, &eg8Uk)
+var s8m9m = f("PGP", &pUnit, nil, nil, kT, &e8m9m)
+var sztjK = s(&iztjK, &mztjK, nil, kT, &eztjK)
+var s6VCb = f("AddressAllocationIds", &iC6eY, &mC6eY, nil, kL, &e6VCb)
+var sldN6 = f("SubnetIds", &iOzZV, &mOzZV, nil, kL, &eldN6)
+var s5I1m = f("VpcEndpointId", &iFV0Q, nil, nil, ks, &e5I1m)
+var s20hQ = f("VpcId", &ibhaQ, nil, nil, ks, &e20hQ)
+var s4LKJ = f("SecurityGroupIds", &iP7pJ, &mP7pJ, nil, kL, &e4LKJ)
+var sRWh6 = s(&iRWh6, &mRWh6, nil, ke, &eRWh6)
+var s6ZBJ = f("PUBLIC", &pUnit, nil, nil, kT, &e6ZBJ)
+var sv7vF = f("VPC", &pUnit, nil, nil, kT, &ev7vF)
+var smNJC = f("VPC_ENDPOINT", &pUnit, nil, nil, kT, &emNJC)
+var s0wQv = s(&i0wQv, &m0wQv, nil, ke, &e0wQv)
+var s69KK = f("ENABLED", &pUnit, nil, nil, kT, &e69KK)
+var sLEtJ = f("DISABLED", &pUnit, nil, nil, kT, &eLEtJ)
+var sVl8z = s(&iVl8z, &mVl8z, nil, kT, &eVl8z)
+var sdQSR = f("Type", &ihoDq, &mhoDq, nil, ke, &edQSR)
+var s33F8 = f("Message", &iJEsi, nil, nil, ks, &e33F8)
+var sJEsi = s(&iJEsi, nil, nil, ks, &eJEsi)
+var shoDq = s(&ihoDq, &mhoDq, nil, ke, &ehoDq)
+var sDv5m = f("PERMISSION_DENIED", &pUnit, nil, nil, kT, &eDv5m)
+var sJzJ2 = f("CUSTOM_STEP_FAILED", &pUnit, nil, nil, kT, &eJzJ2)
+var slA8X = f("THROTTLED", &pUnit, nil, nil, kT, &elA8X)
+var sibLm = f("ALREADY_EXISTS", &pUnit, nil, nil, kT, &eibLm)
+var sVM1x = f("NOT_FOUND", &pUnit, nil, nil, kT, &eVM1x)
+var sXpaV = f("BAD_REQUEST", &pUnit, nil, nil, kT, &eXpaV)
+var sJQkv = f("TIMEOUT", &pUnit, nil, nil, kT, &eJQkv)
+var str6H = f("INTERNAL_SERVER_ERROR", &pUnit, nil, nil, kT, &etr6H)
+var sB34E = s(&iB34E, nil, nil, ks, &eB34E)
+var sACwi = s(&iACwi, &mACwi, nil, kT, &eACwi)
+var s8YHE = f("Steps", &ilsUG, &mlsUG, nil, kL, &e8YHE)
+var sDEl0 = f("OnExceptionSteps", &ilsUG, &mlsUG, nil, kL, &eDEl0)
+var s8877 = s(&i8877, &m8877, nil, ke, &e8877)
+var sKJBG = f("IN_PROGRESS", &pUnit, nil, nil, kT, &eKJBG)
+var sMcSI = f("COMPLETED", &pUnit, nil, nil, kT, &eMcSI)
+var sN8qL = f("EXCEPTION", &pUnit, nil, nil, kT, &eN8qL)
+var sgCTb = f("HANDLING_EXCEPTION", &pUnit, nil, nil, kT, &egCTb)
+var sSnRr = s(&iSnRr, &mSnRr, nil, kT, &eSnRr)
+var sOvnR = f("StepType", &iUdWC, &mUdWC, nil, ke, &eOvnR)
+var sgkvq = f("Outputs", &iDqCU, nil, nil, ks, &egkvq)
+var s4vV9 = f("Error", &iVl8z, &mVl8z, nil, kT, &e4vV9)
+var slsUG = s(&ilsUG, &mlsUG, nil, kL, &elsUG)
+var soRHe = f("member", &iSnRr, &mSnRr, nil, kT, &eoRHe)
+var sAbOw = s(&iAbOw, nil, nil, ks, &eAbOw)
+var sMrN8 = s(&iMrN8, nil, nil, ks, &eMrN8)
+var sicPu = s(&iicPu, &micPu, nil, kT, &eicPu)
+var sNTXs = f("S3FileLocation", &izeCf, &mzeCf, nil, kT, &eNTXs)
+var so4dM = f("EfsFileLocation", &irbnd, &mrbnd, nil, kT, &eo4dM)
+var svDVM = s(&ivDVM, nil, nil, ks, &evDVM)
+var s33Tl = s(&i33Tl, &m33Tl, nil, kL, &e33Tl)
+var sJvh8 = f("member", &ivDVM, nil, nil, ks, &eJvh8)
+var sAEFU = s(&iAEFU, nil, nil, kz, &eAEFU)
+var s4hrF = s(&i4hrF, nil, nil, ks, &e4hrF)
+var s6dwA = s(&i6dwA, nil, nil, ks, &e6dwA)
+var sLNDW = s(&iLNDW, &mLNDW, nil, kT, &eLNDW)
+var sRABs = f("Entry", &i5rKF, nil, nil, ks, &eRABs)
+var sS7YC = f("Target", &iWhin, nil, nil, ks, &eS7YC)
+var sSIvB = f("Type", &ieJgX, &meJgX, nil, ke, &eSIvB)
+var soXX5 = s(&ioXX5, &moXX5, nil, kL, &eoXX5)
+var sb1xY = f("member", &iLNDW, &mLNDW, nil, kT, &eb1xY)
+var sUtzL = s(&iUtzL, &mUtzL, nil, ke, &eUtzL)
+var s3Ht9 = f("PATH", &pUnit, nil, nil, kT, &e3Ht9)
+var sifN8 = f("LOGICAL", &pUnit, nil, nil, kT, &eifN8)
+var s4Xjz = s(&i4Xjz, nil, &t14, ks, &e4Xjz)
+var sywuO = s(&iywuO, nil, nil, ks, &eywuO)
+var sy3jN = s(&iy3jN, nil, nil, ks, &ey3jN)
+var sme5y = s(&ime5y, nil, nil, ks, &eme5y)
+var sIPiz = s(&iIPiz, &mIPiz, nil, ke, &eIPiz)
+var sQKJ6 = f("SERVICE_MANAGED", &pUnit, nil, nil, kT, &eQKJ6)
+var s7zEp = f("SECRETS_MANAGER", &pUnit, nil, nil, kT, &e7zEp)
+var s2Hiv = s(&i2Hiv, nil, nil, ks, &e2Hiv)
+var sKj5w = s(&iKj5w, nil, nil, ks, &eKj5w)
+var sLTuD = s(&iLTuD, &mLTuD, nil, kT, &eLTuD)
+var sm4yg = f("InstanceArn", &iv5Zx, nil, nil, ks, &em4yg)
+var sr8fi = f("Role", &iNK8M, nil, nil, ks, &er8fi)
+var sv5Zx = s(&iv5Zx, nil, nil, ks, &ev5Zx)
+var sJ9ci = s(&iJ9ci, &mJ9ci, nil, kT, &eJ9ci)
+var slwjt = f("Url", &i0vDA, nil, nil, ks, &elwjt)
+var sTi0Q = f("InvocationRole", &iNK8M, nil, nil, ks, &eTi0Q)
+var sqHzA = f("DirectoryId", &iPvzt, nil, nil, ks, &eqHzA)
+var sQIQi = f("Function", &i4hrF, nil, nil, ks, &eQIQi)
+var slKNs = f("SftpAuthenticationMethods", &iMe1W, &mMe1W, nil, ke, &elKNs)
+var s0UrI = s(&i0UrI, &m0UrI, nil, ke, &e0UrI)
+var s0BVl = f("SERVICE_MANAGED", &pUnit, nil, nil, kT, &e0BVl)
+var sVYHy = f("API_GATEWAY", &pUnit, nil, nil, kT, &eVYHy)
+var s9NQS = f("AWS_DIRECTORY_SERVICE", &pUnit, nil, nil, kT, &e9NQS)
+var sirBM = f("AWS_LAMBDA", &pUnit, nil, nil, kT, &eirBM)
+var s0NG2 = s(&i0NG2, &m0NG2, nil, kT, &e0NG2)
+var sFJQY = f("S3FileLocation", &iS2zV, &mS2zV, nil, kT, &eFJQY)
+var s6Khw = f("EfsFileLocation", &irbnd, &mrbnd, nil, kT, &e6Khw)
+var sZjCX = s(&iZjCX, &mZjCX, &t16, kT, &eZjCX)
+var sQ7j7 = f("Message", &iJJJN, nil, nil, ks, &eQ7j7)
+var s5b4x = s(&i5b4x, &m5b4x, &t17, kT, &e5b4x)
+var sWWNk = f("Message", &iJJJN, nil, nil, ks, &eWWNk)
+var sZR0K = s(&iZR0K, &mZR0K, &t17, kT, &eZR0K)
+var siqIo = f("Message", &iJJJN, nil, nil, ks, &eiqIo)
+var s13cx = s(&i13cx, &m13cx, nil, ke, &e13cx)
+var sl5bP = f("IPV4", &pUnit, nil, nil, kT, &el5bP)
+var sJk9K = f("DUALSTACK", &pUnit, nil, nil, kT, &eJk9K)
+var syG8G = s(&iyG8G, nil, nil, ks, &eyG8G)
+var svouN = s(&ivouN, &mvouN, nil, kT, &evouN)
+var s0lWx = f("HomeDirectory", &i6dwA, nil, nil, ks, &e0lWx)
+var sF3DO = f("HomeDirectoryType", &iUtzL, &mUtzL, nil, ke, &eF3DO)
+var sf2kQ = f("Role", &iNK8M, nil, nil, ks, &ef2kQ)
+var saX49 = f("ExternalId", &iAbOw, nil, nil, ks, &eaX49)
+var s8akR = s(&i8akR, &m8akR, nil, kL, &e8akR)
+var sLQUX = f("member", &ivouN, &mvouN, nil, kT, &eLQUX)
+var sQ0Ah = s(&iQ0Ah, &mQ0Ah, nil, kT, &eQ0Ah)
+var sotcw = f("Arn", &ic9eP, nil, nil, ks, &eotcw)
+var sXl11 = f("AgreementId", &iVBGh, nil, nil, ks, &eXl11)
+var sFkWL = f("Description", &iaKgY, nil, nil, ks, &eFkWL)
+var swHuK = f("Status", &ioUxC, &moUxC, nil, ke, &ewHuK)
+var sS9PQ = f("ServerId", &its7k, nil, nil, ks, &eS9PQ)
+var spovr = f("LocalProfileId", &iR666, nil, nil, ks, &epovr)
+var sKqXh = f("PartnerProfileId", &iR666, nil, nil, ks, &eKqXh)
+var s1agT = s(&i1agT, &m1agT, nil, kL, &e1agT)
+var sQJQ8 = f("member", &iQ0Ah, &mQ0Ah, nil, kT, &eQJQ8)
+var snvsX = s(&invsX, &mnvsX, nil, kT, &envsX)
+var sUjTV = f("Arn", &ic9eP, nil, nil, ks, &eUjTV)
+var sLFsU = f("CertificateId", &ibB1m, nil, nil, ks, &eLFsU)
+var sCPhB = f("Usage", &inhI1, &mnhI1, nil, ke, &eCPhB)
+var ssjJV = f("Status", &iQkOh, &mQkOh, nil, ke, &esjJV)
+var sKzWo = f("ActiveDate", &i3SM3, nil, nil, kt, &eKzWo)
+var szFZj = f("InactiveDate", &i3SM3, nil, nil, kt, &ezFZj)
+var sbQsB = f("Type", &iApBQ, &mApBQ, nil, ke, &ebQsB)
+var s8nHV = f("Description", &iaKgY, nil, nil, ks, &e8nHV)
+var sIc3X = s(&iIc3X, &mIc3X, nil, kL, &eIc3X)
+var sjZMA = f("member", &invsX, &mnvsX, nil, kT, &ejZMA)
+var sQYzE = s(&iQYzE, &mQYzE, nil, kT, &eQYzE)
+var sKdHV = f("Arn", &ic9eP, nil, nil, ks, &eKdHV)
+var sTxUK = f("ConnectorId", &iMPhT, nil, nil, ks, &eTxUK)
+var soREr = f("Url", &i0vDA, nil, nil, ks, &eoREr)
+var slQV0 = s(&ilQV0, &mlQV0, nil, kL, &elQV0)
+var sVWdm = f("member", &iQYzE, &mQYzE, nil, kT, &eVWdm)
+var sMFCu = s(&iMFCu, &mMFCu, nil, kT, &eMFCu)
+var sYMrN = f("ExecutionId", &iB34E, nil, nil, ks, &eYMrN)
+var sXnBl = f("InitialFileLocation", &iicPu, &micPu, nil, kT, &eXnBl)
+var s6nTC = f("ServiceMetadata", &i3TTD, &m3TTD, nil, kT, &e6nTC)
+var sKNAn = f("Status", &i8877, &m8877, nil, ke, &eKNAn)
+var sUIRM = s(&iUIRM, &mUIRM, nil, kL, &eUIRM)
+var sce32 = f("member", &iMFCu, &mMFCu, nil, kT, &ece32)
+var s0xu0 = s(&i0xu0, &m0xu0, nil, kT, &e0xu0)
+var sD200 = f("Arn", &ic9eP, nil, nil, ks, &eD200)
+var sUQ7i = f("HostKeyId", &ime5y, nil, nil, ks, &eUQ7i)
+var sj8tb = f("Fingerprint", &iy3jN, nil, nil, ks, &ej8tb)
+var sOO6K = f("Description", &iywuO, nil, nil, ks, &eOO6K)
+var sYCkW = f("Type", &i2Hiv, nil, nil, ks, &eYCkW)
+var sgEbO = f("DateImported", &iyKSB, nil, nil, kt, &egEbO)
+var sO8e6 = f("StorageType", &iIPiz, &mIPiz, nil, ke, &eO8e6)
+var sJ09D = f("SecretId", &iuP5G, nil, nil, ks, &eJ09D)
+var snpxz = s(&inpxz, &mnpxz, nil, kL, &enpxz)
+var sf66i = f("member", &i0xu0, &m0xu0, nil, kT, &ef66i)
+var sXSqW = s(&iXSqW, &mXSqW, nil, kT, &eXSqW)
+var sNVU3 = f("Arn", &ic9eP, nil, nil, ks, &eNVU3)
+var snY2v = f("ProfileId", &iR666, nil, nil, ks, &enY2v)
+var sfTww = f("As2Id", &i4c6g, nil, nil, ks, &efTww)
+var s4qb3 = f("ProfileType", &igs5q, &mgs5q, nil, ke, &e4qb3)
+var sq3F2 = s(&iq3F2, &mq3F2, nil, kL, &eq3F2)
+var sVtbN = f("member", &iXSqW, &mXSqW, nil, kT, &eVtbN)
+var s9iYq = s(&i9iYq, &m9iYq, nil, kT, &e9iYq)
+var sWIwN = f("Arn", &ic9eP, nil, nil, ks, &eWIwN)
+var smBcU = f("Domain", &itoh9, &mtoh9, nil, ke, &emBcU)
+var sCyST = f("IdentityProviderType", &i0UrI, &m0UrI, nil, ke, &eCyST)
+var sO26z = f("EndpointType", &iRWh6, &mRWh6, nil, ke, &eO26z)
+var s8t97 = f("LoggingRole", &iNK8M, nil, nil, ks, &e8t97)
+var sTcrW = f("ServerId", &its7k, nil, nil, ks, &eTcrW)
+var sj4db = f("State", &iinni, &minni, nil, ke, &ej4db)
+var sRkiq = f("UserCount", &igxfy, nil, nil, ki, &eRkiq)
+var sNXFU = s(&iNXFU, &mNXFU, nil, kL, &eNXFU)
+var sC7w4 = f("member", &i9iYq, &m9iYq, nil, kT, &eC7w4)
+var sPYCg = s(&iPYCg, &mPYCg, nil, kT, &ePYCg)
+var sktfZ = f("Arn", &ic9eP, nil, nil, ks, &ektfZ)
+var sYhQY = f("HomeDirectory", &i6dwA, nil, nil, ks, &eYhQY)
+var sB6z5 = f("HomeDirectoryType", &iUtzL, &mUtzL, nil, ke, &eB6z5)
+var sFpa4 = f("Role", &iNK8M, nil, nil, ks, &eFpa4)
+var sd8J6 = f("SshPublicKeyCount", &ig6BG, nil, nil, ki, &ed8J6)
+var syquM = f("UserName", &ic8tB, nil, nil, ks, &eyquM)
+var sTzjq = s(&iTzjq, &mTzjq, nil, kL, &eTzjq)
+var sfhva = f("member", &iPYCg, &mPYCg, nil, kT, &efhva)
+var s9vm6 = s(&i9vm6, &m9vm6, nil, kT, &e9vm6)
+var sacaF = f("Arn", &ic9eP, nil, nil, ks, &eacaF)
+var sOg5D = f("WebAppId", &ilqKU, nil, nil, ks, &eOg5D)
+var sWFqp = f("AccessEndpoint", &iztKH, nil, nil, ks, &eWFqp)
+var sevvC = f("WebAppEndpoint", &i0yju, nil, nil, ks, &eevvC)
+var sAvZv = f("EndpointType", &iNG7F, &mNG7F, nil, ke, &eAvZv)
+var sYskO = s(&iYskO, &mYskO, nil, kL, &eYskO)
+var spiZ1 = f("member", &i9vm6, &m9vm6, nil, kT, &epiZ1)
+var sjjHf = s(&ijjHf, &mjjHf, nil, kT, &ejjHf)
+var sIT85 = f("WorkflowId", &iITQ9, nil, nil, ks, &eIT85)
+var seq0k = f("Description", &ig7Ww, nil, nil, ks, &eeq0k)
+var sWePg = f("Arn", &ic9eP, nil, nil, ks, &eWePg)
+var sAx0G = s(&iAx0G, &mAx0G, nil, kL, &eAx0G)
+var s23n9 = f("member", &ijjHf, &mjjHf, nil, kT, &e23n9)
+var sKnS1 = s(&iKnS1, nil, nil, ks, &eKnS1)
+var sNNZy = s(&iNNZy, &mNNZy, nil, kT, &eNNZy)
+var sPvTO = f("LoggingRole", &iNK8M, nil, nil, ks, &ePvTO)
+var s088R = f("LogGroupName", &iVpG3, nil, nil, ks, &e088R)
+var sVpG3 = s(&iVpG3, nil, nil, ks, &eVpG3)
+var s5rKF = s(&i5rKF, nil, nil, ks, &e5rKF)
+var sWhin = s(&iWhin, nil, nil, ks, &eWhin)
+var seJgX = s(&ieJgX, &meJgX, nil, ke, &eeJgX)
+var ssYRN = f("FILE", &pUnit, nil, nil, kT, &esYRN)
+var sdH9u = f("DIRECTORY", &pUnit, nil, nil, kT, &edH9u)
+var sPF5w = s(&iPF5w, nil, nil, ki, &ePF5w)
+var sW6iw = s(&iW6iw, nil, nil, ki, &eW6iw)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var su0LZ = s(&iu0LZ, &mu0LZ, nil, ke, &eu0LZ)
+var s5auo = f("SYNC", &pUnit, nil, nil, kT, &e5auo)
+var sA675 = f("NONE", &pUnit, nil, nil, kT, &eA675)
+var s1VS0 = f("ASYNC", &pUnit, nil, nil, kT, &e1VS0)
+var sv0Hf = s(&iv0Hf, &mv0Hf, nil, ke, &ev0Hf)
+var shtoc = f("SHA256", &pUnit, nil, nil, kT, &ehtoc)
+var s9IfJ = f("SHA384", &pUnit, nil, nil, kT, &e9IfJ)
+var sBE7J = f("SHA512", &pUnit, nil, nil, kT, &eBE7J)
+var s36IM = f("SHA1", &pUnit, nil, nil, kT, &e36IM)
+var s7A13 = f("NONE", &pUnit, nil, nil, kT, &e7A13)
+var shsN7 = f("DEFAULT", &pUnit, nil, nil, kT, &ehsN7)
+var sJJJN = s(&iJJJN, nil, nil, ks, &eJJJN)
+var sfipv = s(&ifipv, nil, &t14, ks, &efipv)
+var sY9QM = s(&iY9QM, nil, nil, ks, &eY9QM)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var s0ZnU = s(&i0ZnU, nil, nil, ks, &e0ZnU)
+var sfc4n = s(&ifc4n, &mfc4n, nil, kL, &efc4n)
+var svP1d = f("member", &iGkLy, &mGkLy, nil, kT, &evP1d)
+var sA1wk = s(&iA1wk, &mA1wk, nil, kL, &eA1wk)
+var sZIcF = f("member", &iGkLy, &mGkLy, nil, kT, &eZIcF)
+var sSSJE = s(&iSSJE, nil, nil, ks, &eSSJE)
+var svWvz = s(&ivWvz, &mvWvz, nil, ke, &evWvz)
+var snf8W = f("TRUE", &pUnit, nil, nil, kT, &enf8W)
+var s17pj = f("FALSE", &pUnit, nil, nil, kT, &e17pj)
+var sd3GT = s(&id3GT, nil, nil, ks, &ed3GT)
+var sSqGL = s(&iSqGL, nil, nil, ks, &eSqGL)
+var skkdC = s(&ikkdC, nil, nil, kl, &ekkdC)
+var s491x = s(&i491x, &m491x, nil, kT, &e491x)
+var s87K0 = f("Uid", &ikkdC, nil, nil, kl, &e87K0)
+var sYBWv = f("Gid", &ikkdC, nil, nil, kl, &eYBWv)
+var s5tm4 = f("SecondaryGids", &irCN0, &mrCN0, nil, kL, &e5tm4)
+var sxlRR = s(&ixlRR, nil, nil, ks, &exlRR)
+var svgLM = s(&ivgLM, nil, nil, ks, &evgLM)
+var sNRJ0 = s(&iNRJ0, &mNRJ0, nil, ke, &eNRJ0)
+var sv9d1 = f("ENABLED", &pUnit, nil, nil, kT, &ev9d1)
+var sOrrF = f("DISABLED", &pUnit, nil, nil, kT, &eOrrF)
+var ssTbN = s(&isTbN, &msTbN, nil, ke, &esTbN)
+var sq7nC = f("ENABLED", &pUnit, nil, nil, kT, &eq7nC)
+var smj3m = f("DISABLED", &pUnit, nil, nil, kT, &emj3m)
+var so3wQ = s(&io3wQ, nil, &t14, ks, &eo3wQ)
+var sR666 = s(&iR666, nil, nil, ks, &eR666)
+var sgs5q = s(&igs5q, &mgs5q, nil, ke, &egs5q)
+var sUo3D = f("LOCAL", &pUnit, nil, nil, kT, &eUo3D)
+var sOFEM = f("PARTNER", &pUnit, nil, nil, kT, &eOFEM)
+var sfxsP = s(&ifxsP, &mfxsP, nil, ke, &efxsP)
+var sMpaV = f("SFTP", &pUnit, nil, nil, kT, &eMpaV)
+var sKjiq = f("FTP", &pUnit, nil, nil, kT, &eKjiq)
+var sEWEh = f("FTPS", &pUnit, nil, nil, kT, &eEWEh)
+var s0svJ = f("AS2", &pUnit, nil, nil, kT, &e0svJ)
+var s1Bw9 = s(&i1Bw9, &m1Bw9, nil, kT, &e1Bw9)
+var sf8AX = f("PassiveIp", &id3GT, nil, nil, ks, &ef8AX)
+var sySCu = f("TlsSessionResumptionMode", &ii11g, &mi11g, nil, ke, &eySCu)
+var sfLuh = f("SetStatOption", &iVBy6, &mVBy6, nil, ke, &efLuh)
+var shRLr = f("SftpPorts", &ieN28, &meN28, nil, kL, &ehRLr)
+var sfDIc = f("As2Transports", &ioj1Y, &moj1Y, nil, kL, &efDIc)
+var sHGAz = f("ProxyConfig", &ixrUt, &mxrUt, nil, kT, &eHGAz)
+var svSn0 = s(&ivSn0, &mvSn0, nil, kL, &evSn0)
+var sEZvk = f("member", &ifxsP, &mfxsP, nil, ke, &eEZvk)
+var sxrUt = s(&ixrUt, &mxrUt, nil, kT, &exrUt)
+var sWjSk = f("SftpMode", &isrgj, &msrgj, nil, ke, &eWjSk)
+var ssrgj = s(&isrgj, &msrgj, nil, ke, &esrgj)
+var sThSy = f("NONE", &pUnit, nil, nil, kT, &eThSy)
+var scpJK = f("PROXY_PROTOCOL_V2_ENFORCED", &pUnit, nil, nil, kT, &ecpJK)
+var syLCJ = s(&iyLCJ, nil, nil, ks, &eyLCJ)
+var snCBK = s(&inCBK, &mnCBK, &t15, kT, &enCBK)
+var suSfW = f("Message", &iJJJN, nil, nil, ks, &euSfW)
+var sxGGC = f("Resource", &iyLCJ, nil, nil, ks, &exGGC)
+var st6GG = f("ResourceType", &igfo9, nil, nil, ks, &et6GG)
+var svunP = s(&ivunP, &mvunP, &t18, kT, &evunP)
+var sYgrR = f("Message", &iJJJN, nil, nil, ks, &eYgrR)
+var sw9lH = f("Resource", &iyLCJ, nil, nil, ks, &ew9lH)
+var szgDS = f("ResourceType", &igfo9, nil, nil, ks, &ezgDS)
+var sgfo9 = s(&igfo9, nil, nil, ks, &egfo9)
+var siijf = s(&iiijf, nil, nil, ks, &eiijf)
+var sidPf = s(&iidPf, nil, nil, ks, &eidPf)
+var sNK8M = s(&iNK8M, nil, nil, ks, &eNK8M)
+var sQbiU = s(&iQbiU, nil, nil, ks, &eQbiU)
+var sMs7N = s(&iMs7N, nil, nil, ks, &eMs7N)
+var szeCf = s(&izeCf, &mzeCf, nil, kT, &ezeCf)
+var sge87 = f("Bucket", &iQbiU, nil, nil, ks, &ege87)
+var sq69j = f("Key", &iy6pM, nil, nil, ks, &eq69j)
+var sdt0b = f("VersionId", &ikCyq, nil, nil, ks, &edt0b)
+var sYIRW = f("Etag", &iMs7N, nil, nil, ks, &eYIRW)
+var sS2zV = s(&iS2zV, &mS2zV, nil, kT, &eS2zV)
+var sXJWX = f("Bucket", &iQbiU, nil, nil, ks, &eXJWX)
+var sVfVH = f("Key", &iy6pM, nil, nil, ks, &eVfVH)
+var sy6pM = s(&iy6pM, nil, nil, ks, &ey6pM)
+var sLKDl = s(&iLKDl, &mLKDl, nil, kT, &eLKDl)
+var sCDn4 = f("DirectoryListingOptimization", &imAhX, &mmAhX, nil, ke, &eCDn4)
+var sjBST = s(&ijBST, &mjBST, nil, kT, &ejBST)
+var sWOoj = f("Key", &io6uC, nil, nil, ks, &eWOoj)
+var sQW8B = f("Value", &inPmE, nil, nil, ks, &eQW8B)
+var so6uC = s(&io6uC, nil, nil, ks, &eo6uC)
+var sHYtS = s(&iHYtS, &mHYtS, nil, kL, &eHYtS)
+var sTsK9 = f("member", &ijBST, &mjBST, nil, kT, &eTsK9)
+var snPmE = s(&inPmE, nil, nil, ks, &enPmE)
+var skCyq = s(&ikCyq, nil, nil, ks, &ekCyq)
+var srCN0 = s(&irCN0, &mrCN0, nil, kL, &erCN0)
+var sJNIc = f("member", &ikkdC, nil, nil, kl, &eJNIc)
+var suP5G = s(&iuP5G, nil, nil, ks, &euP5G)
+var sGKlQ = s(&iGKlQ, nil, nil, ks, &eGKlQ)
+var sqmcF = s(&iqmcF, &mqmcF, nil, kL, &eqmcF)
+var s0kbN = f("member", &iGKlQ, nil, nil, ks, &e0kbN)
+var sGTa8 = s(&iGTa8, nil, nil, ks, &eGTa8)
+var sP7pJ = s(&iP7pJ, &mP7pJ, nil, kL, &eP7pJ)
+var s0WCH = f("member", &iGTa8, nil, nil, ks, &e0WCH)
+var so3rO = s(&io3rO, nil, nil, ks, &eo3rO)
+var scqKL = s(&icqKL, &mcqKL, nil, kL, &ecqKL)
+var s3KAU = f("member", &io3rO, nil, nil, ks, &e3KAU)
+var sD8iC = s(&iD8iC, nil, nil, ks, &eD8iC)
+var s2yLg = s(&i2yLg, &m2yLg, nil, kL, &e2yLg)
+var s92FQ = f("member", &iD8iC, nil, nil, ks, &e92FQ)
+var scpHf = s(&icpHf, &mcpHf, nil, ke, &ecpHf)
+var s0S2x = f("SFTP", &pUnit, nil, nil, kT, &e0S2x)
+var scpUf = f("FTPS", &pUnit, nil, nil, kT, &ecpUf)
+var s3Hap = s(&i3Hap, &m3Hap, nil, kL, &e3Hap)
+var sogwK = f("member", &icpHf, &mcpHf, nil, ke, &eogwK)
+var sxAJy = s(&ixAJy, &mxAJy, nil, ke, &exAJy)
+var sAmgX = f("SERVER", &pUnit, nil, nil, kT, &eAmgX)
+var shaDJ = f("CONNECTOR", &pUnit, nil, nil, kT, &ehaDJ)
+var sts7k = s(&its7k, nil, nil, ks, &ets7k)
+var s5qlG = s(&i5qlG, nil, nil, ks, &e5qlG)
+var sKLof = s(&iKLof, nil, nil, ks, &eKLof)
+var sPzhY = s(&iPzhY, &mPzhY, nil, kL, &ePzhY)
+var stBIR = f("member", &iKLof, nil, nil, ks, &etBIR)
+var s3TTD = s(&i3TTD, &m3TTD, nil, kT, &e3TTD)
+var s3QyZ = f("UserDetails", &ihaCY, &mhaCY, nil, kT, &e3QyZ)
+var sywKk = s(&iywKk, &mywKk, &t19, kT, &eywKk)
+var sdz7I = f("Message", &i5qlG, nil, nil, ks, &edz7I)
+var sm8VT = s(&im8VT, nil, nil, ks, &em8VT)
+var sVBy6 = s(&iVBy6, &mVBy6, nil, ke, &eVBy6)
+var sXfpo = f("DEFAULT", &pUnit, nil, nil, kT, &eXfpo)
+var sk00Q = f("ENABLE_NO_OP", &pUnit, nil, nil, kT, &ek00Q)
+var sMe1W = s(&iMe1W, &mMe1W, nil, ke, &eMe1W)
+var sHmo4 = f("PASSWORD", &pUnit, nil, nil, kT, &eHmo4)
+var sjIPK = f("PUBLIC_KEY", &pUnit, nil, nil, kT, &ejIPK)
+var ssIQR = f("PUBLIC_KEY_OR_PASSWORD", &pUnit, nil, nil, kT, &esIQR)
+var sxNrG = f("PUBLIC_KEY_AND_PASSWORD", &pUnit, nil, nil, kT, &exNrG)
+var sAauH = s(&iAauH, &mAauH, nil, kT, &eAauH)
+var splxL = f("UserSecretId", &iuP5G, nil, nil, ks, &eplxL)
+var sD4H6 = f("TrustedHostKeys", &imBae, &mmBae, nil, kL, &eD4H6)
+var sPIe5 = f("MaxConcurrentConnections", &iPF5w, nil, nil, ki, &ePIe5)
+var sI2yb = f("OrderedUserSecretVersionStages", &iqmcF, &mqmcF, nil, kL, &eI2yb)
+var sDIKn = s(&iDIKn, &mDIKn, nil, kT, &eDIKn)
+var sZ2sB = f("HostKey", &ikYqj, nil, nil, ks, &eZ2sB)
+var skYqj = s(&ikYqj, nil, nil, ks, &ekYqj)
+var sjcvh = s(&ijcvh, nil, nil, ks, &ejcvh)
+var smBae = s(&imBae, &mmBae, nil, kL, &emBae)
+var sjZZL = f("member", &ijcvh, nil, nil, ks, &ejZZL)
+var s5COC = s(&i5COC, nil, nil, ki, &e5COC)
+var seN28 = s(&ieN28, &meN28, nil, kL, &eeN28)
+var smiOK = f("member", &iMRWA, &mMRWA, nil, kT, &emiOK)
+var sMRWA = s(&iMRWA, &mMRWA, nil, kT, &eMRWA)
+var sHWrC = f("SftpPort", &i5COC, nil, nil, ki, &eHWrC)
+var s5vLN = f("CommunicationMode", &i21JC, &m21JC, nil, ke, &e5vLN)
+var sJWYW = s(&iJWYW, &mJWYW, nil, ke, &eJWYW)
+var sd53C = f("SHA256", &pUnit, nil, nil, kT, &ed53C)
+var szdOJ = f("SHA384", &pUnit, nil, nil, kT, &ezdOJ)
+var ssPv4 = f("SHA512", &pUnit, nil, nil, kT, &esPv4)
+var sLtRt = f("SHA1", &pUnit, nil, nil, kT, &eLtRt)
+var sQk0q = f("NONE", &pUnit, nil, nil, kT, &eQk0q)
+var siYwt = s(&iiYwt, nil, nil, ks, &eiYwt)
+var s8tq8 = s(&i8tq8, nil, nil, ks, &e8tq8)
+var soWSL = s(&ioWSL, &moWSL, nil, kT, &eoWSL)
+var sTfft = f("DateImported", &iyKSB, nil, nil, kt, &eTfft)
+var soxle = f("SshPublicKeyBody", &ixZMK, nil, nil, ks, &eoxle)
+var sXxQ9 = f("SshPublicKeyId", &iieCL, nil, nil, ks, &eXxQ9)
+var sxZMK = s(&ixZMK, nil, nil, ks, &exZMK)
+var sg6BG = s(&ig6BG, nil, nil, ki, &eg6BG)
+var sieCL = s(&iieCL, nil, nil, ks, &eieCL)
+var svC2L = s(&ivC2L, &mvC2L, nil, kL, &evC2L)
+var s8pbD = f("member", &ioWSL, &moWSL, nil, kT, &e8pbD)
+var sinni = s(&iinni, &minni, nil, ke, &einni)
+var sf3Bd = f("OFFLINE", &pUnit, nil, nil, kT, &ef3Bd)
+var sod71 = f("ONLINE", &pUnit, nil, nil, kT, &eod71)
+var sPoyR = f("STARTING", &pUnit, nil, nil, kT, &ePoyR)
+var skMxu = f("STOPPING", &pUnit, nil, nil, kT, &ekMxu)
+var sGxgG = f("START_FAILED", &pUnit, nil, nil, kT, &eGxgG)
+var skVKx = f("STOP_FAILED", &pUnit, nil, nil, kT, &ekVKx)
+var sMUhg = s(&iMUhg, nil, nil, ks, &eMUhg)
+var sQ7cK = s(&iQ7cK, nil, nil, ki, &eQ7cK)
+var sDqCU = s(&iDqCU, nil, nil, ks, &eDqCU)
+var s8uci = s(&i8uci, &m8uci, nil, kL, &e8uci)
+var sQb0F = f("member", &ic9eP, nil, nil, ks, &eQb0F)
+var speDF = s(&ipeDF, nil, nil, ks, &epeDF)
+var sOzZV = s(&iOzZV, &mOzZV, nil, kL, &eOzZV)
+var svkqu = f("member", &ipeDF, nil, nil, ks, &evkqu)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &inU9A, nil, nil, ks, &eliN7)
+var soKcR = s(&ioKcR, &moKcR, nil, kL, &eoKcR)
+var sgBAt = f("member", &i40B7, &m40B7, nil, kT, &egBAt)
+var sxdCF = s(&ixdCF, &mxdCF, nil, kT, &exdCF)
+var sGTe7 = f("Name", &iKYa4, nil, nil, ks, &eGTe7)
+var sQs3D = f("Tags", &iHYtS, &mHYtS, nil, kL, &eQs3D)
+var sQq3A = f("SourceFileLocation", &iiYwt, nil, nil, ks, &eQq3A)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t20, kT, &eOkKV)
+var sYM1G = f("RetryAfterSeconds", &iidPf, nil, &t21, ks, &eYM1G)
+var si11g = s(&ii11g, &mi11g, nil, ke, &ei11g)
+var syMxr = f("DISABLED", &pUnit, nil, nil, kT, &eyMxr)
+var sDxTu = f("ENABLED", &pUnit, nil, nil, kT, &eDxTu)
+var sAsjm = f("ENFORCED", &pUnit, nil, nil, kT, &eAsjm)
+var saXJX = s(&iaXJX, nil, nil, ks, &eaXJX)
+var suDH1 = s(&iuDH1, &muDH1, nil, ke, &euDH1)
+var saI1k = f("QUEUED", &pUnit, nil, nil, kT, &eaI1k)
+var s9sJu = f("IN_PROGRESS", &pUnit, nil, nil, kT, &e9sJu)
+var sAGYq = f("COMPLETED", &pUnit, nil, nil, kT, &eAGYq)
+var s9CTN = f("FAILED", &pUnit, nil, nil, kT, &e9CTN)
+var s7Ccb = s(&i7Ccb, &m7Ccb, nil, kU, &e7Ccb)
+var sE62z = f("VpcLattice", &ipAMn, &mpAMn, nil, kT, &eE62z)
+var spAMn = s(&ipAMn, &mpAMn, nil, kT, &epAMn)
+var sQcbP = f("ResourceConfigurationArn", &i8AOM, nil, nil, ks, &eQcbP)
+var s5m4o = f("PortNumber", &i5COC, nil, nil, ki, &e5m4o)
+var si2hE = s(&ii2hE, &mi2hE, nil, kU, &ei2hE)
+var s3Zyz = f("Vpc", &ipbw3, &mpbw3, nil, kT, &e3Zyz)
+var s8hUV = s(&i8hUV, &m8hUV, nil, kT, &e8hUV)
+var s6tec = f("Role", &iNK8M, nil, nil, ks, &e6tec)
+var scql4 = s(&icql4, &mcql4, nil, kU, &ecql4)
+var sYfFp = f("IdentityCenterConfig", &i8hUV, &m8hUV, nil, kT, &eYfFp)
+var spbw3 = s(&ipbw3, &mpbw3, nil, kT, &epbw3)
+var sVukn = f("SubnetIds", &iOzZV, &mOzZV, nil, kL, &eVukn)
+var soJdq = f("IpAddressType", &iMjqU, &mMjqU, nil, ke, &eoJdq)
+var s0vDA = s(&i0vDA, nil, nil, ks, &e0vDA)
+var sgxfy = s(&igxfy, nil, nil, ki, &egxfy)
+var shaCY = s(&ihaCY, &mhaCY, nil, kT, &ehaCY)
+var sp56H = f("UserName", &ic8tB, nil, nil, ks, &ep56H)
+var syxPM = f("ServerId", &its7k, nil, nil, ks, &eyxPM)
+var sWS1U = f("SessionId", &im8VT, nil, nil, ks, &eWS1U)
+var sc8tB = s(&ic8tB, nil, nil, ks, &ec8tB)
+var sPsI9 = s(&iPsI9, nil, &t14, ks, &ePsI9)
+var sFV0Q = s(&iFV0Q, nil, nil, ks, &eFV0Q)
+var sbhaQ = s(&ibhaQ, nil, nil, ks, &ebhaQ)
+var s8AOM = s(&i8AOM, nil, nil, ks, &e8AOM)
+var sztKH = s(&iztKH, nil, nil, ks, &eztKH)
+var s0yju = s(&i0yju, nil, nil, ks, &e0yju)
+var sVRXy = s(&iVRXy, &mVRXy, nil, kU, &eVRXy)
+var skBqG = f("Vpc", &ikMsR, &mkMsR, nil, kT, &ekBqG)
+var sCh54 = s(&iCh54, &mCh54, nil, ke, &eCh54)
+var s9TJJ = f("FIPS", &pUnit, nil, nil, kT, &e9TJJ)
+var sGiYk = f("STANDARD", &pUnit, nil, nil, kT, &eGiYk)
+var sNG7F = s(&iNG7F, &mNG7F, nil, ke, &eNG7F)
+var srjZX = f("PUBLIC", &pUnit, nil, nil, kT, &erjZX)
+var stXRv = f("VPC", &pUnit, nil, nil, kT, &etXRv)
+var sImSt = s(&iImSt, nil, &t14, kb, &eImSt)
+var slqKU = s(&ilqKU, nil, nil, ks, &elqKU)
+var sKAM2 = s(&iKAM2, &mKAM2, nil, kU, &eKAM2)
+var s9SO2 = f("IdentityCenterConfig", &iLTuD, &mLTuD, nil, kT, &e9SO2)
+var sT8Pe = s(&iT8Pe, nil, &t14, kb, &eT8Pe)
+var sMv5H = s(&iMv5H, nil, nil, ks, &eMv5H)
+var stDga = s(&itDga, nil, nil, ki, &etDga)
+var s1HFx = s(&i1HFx, &m1HFx, nil, kU, &e1HFx)
+var s3nHp = f("Provisioned", &itDga, nil, nil, ki, &e3nHp)
+var skMsR = s(&ikMsR, &mkMsR, nil, kT, &ekMsR)
+var sDDfG = f("SubnetIds", &iOzZV, &mOzZV, nil, kL, &eDDfG)
+var sPQX3 = f("VpcId", &ibhaQ, nil, nil, ks, &ePQX3)
+var s1Cj9 = f("SecurityGroupIds", &iP7pJ, &mP7pJ, nil, kL, &e1Cj9)
+var saOZR = f("IpAddressType", &iMjqU, &mMjqU, nil, ke, &eaOZR)
+var sMjqU = s(&iMjqU, &mMjqU, nil, ke, &eMjqU)
+var szgf4 = f("IPV4", &pUnit, nil, nil, kT, &ezgf4)
+var sIhOb = f("DUALSTACK", &pUnit, nil, nil, kT, &eIhOb)
+var sg7Ww = s(&ig7Ww, nil, nil, ks, &eg7Ww)
+var sGkLy = s(&iGkLy, &mGkLy, nil, kT, &eGkLy)
+var sto80 = f("WorkflowId", &iITQ9, nil, nil, ks, &eto80)
+var sM4Oh = f("ExecutionRole", &iNK8M, nil, nil, ks, &eM4Oh)
+var siIOK = s(&iiIOK, &miIOK, nil, kT, &eiIOK)
+var swbgN = f("OnUpload", &iA1wk, &mA1wk, nil, kL, &ewbgN)
+var sOIoe = f("OnPartialUpload", &ifc4n, &mfc4n, nil, kL, &eOIoe)
+var sITQ9 = s(&iITQ9, nil, nil, ks, &eITQ9)
+var sjVf7 = s(&ijVf7, &mjVf7, nil, kT, &ejVf7)
+var s36an = f("Type", &iUdWC, &mUdWC, nil, ke, &e36an)
+var s2dBY = f("CopyStepDetails", &inWKZ, &mnWKZ, nil, kT, &e2dBY)
+var suPoU = f("CustomStepDetails", &iFAus, &mFAus, nil, kT, &euPoU)
+var scdGD = f("DeleteStepDetails", &iChMj, &mChMj, nil, kT, &ecdGD)
+var sja5J = f("TagStepDetails", &ixdCF, &mxdCF, nil, kT, &eja5J)
+var sk3FV = f("DecryptStepDetails", &iyrGV, &myrGV, nil, kT, &ek3FV)
+var sKYa4 = s(&iKYa4, nil, nil, ks, &eKYa4)
+var skSSK = s(&ikSSK, &mkSSK, nil, kL, &ekSSK)
+var swuE0 = f("member", &ijVf7, &mjVf7, nil, kT, &ewuE0)
+var sUdWC = s(&iUdWC, &mUdWC, nil, ke, &eUdWC)
+var sDRhs = f("COPY", &pUnit, nil, nil, kT, &eDRhs)
+var saGn2 = f("CUSTOM", &pUnit, nil, nil, kT, &eaGn2)
+var sDPt0 = f("TAG", &pUnit, nil, nil, kT, &eDPt0)
+var s5A2h = f("DELETE", &pUnit, nil, nil, kT, &e5A2h)
+var sXT6E = f("DECRYPT", &pUnit, nil, nil, kT, &eXT6E)
+var sA65B = s(&iA65B, &mA65B, nil, kT, &eA65B)
+var sGxyz = f("HomeDirectory", &i6dwA, nil, nil, ks, &eGxyz)
+var su7rz = f("HomeDirectoryType", &iUtzL, &mUtzL, nil, ke, &eu7rz)
+var ssG27 = f("HomeDirectoryMappings", &ioXX5, &moXX5, nil, kL, &esG27)
+var sEe9w = f("Policy", &iSqGL, nil, nil, ks, &eEe9w)
+var sWjQZ = f("PosixProfile", &i491x, &m491x, nil, kT, &eWjQZ)
+var scRYL = f("Role", &iNK8M, nil, nil, ks, &ecRYL)
+var s9s1b = f("ServerId", &its7k, nil, nil, ks, &e9s1b)
+var sEsCg = f("ExternalId", &iAbOw, nil, nil, ks, &eEsCg)
+var sj1Su = s(&ij1Su, &mj1Su, nil, kT, &ej1Su)
+var sEBeX = f("ServerId", &its7k, nil, nil, ks, &eEBeX)
+var sQb76 = f("ExternalId", &iAbOw, nil, nil, ks, &eQb76)
+var sItEH = s(&iItEH, &mItEH, nil, kT, &eItEH)
+var sDWXQ = f("Description", &iaKgY, nil, nil, ks, &eDWXQ)
+var sW1fs = f("ServerId", &its7k, nil, nil, ks, &eW1fs)
+var sgfih = f("LocalProfileId", &iR666, nil, nil, ks, &egfih)
+var sKHSo = f("PartnerProfileId", &iR666, nil, nil, ks, &eKHSo)
+var sTqgs = f("BaseDirectory", &i6dwA, nil, nil, ks, &eTqgs)
+var smhEV = f("AccessRole", &iNK8M, nil, nil, ks, &emhEV)
+var sYh4N = f("Status", &ioUxC, &moUxC, nil, ke, &eYh4N)
+var sOfUV = f("Tags", &ioKcR, &moKcR, nil, kL, &eOfUV)
+var sRIWI = f("PreserveFilename", &isTbN, &msTbN, nil, ke, &eRIWI)
+var s7dUd = f("EnforceMessageSigning", &i0wQv, &m0wQv, nil, ke, &e7dUd)
+var sVuJ6 = f("CustomDirectories", &iP1LY, &mP1LY, nil, kT, &eVuJ6)
+var sxZKV = s(&ixZKV, &mxZKV, nil, kT, &exZKV)
+var sTBdX = f("AgreementId", &iVBGh, nil, nil, ks, &eTBdX)
+var sinHW = s(&iinHW, &minHW, nil, kT, &einHW)
+var sJUtV = f("Url", &i0vDA, nil, nil, ks, &eJUtV)
+var swko0 = f("As2Config", &iArOz, &mArOz, nil, kT, &ewko0)
+var sDqDl = f("AccessRole", &iNK8M, nil, nil, ks, &eDqDl)
+var sjy1p = f("LoggingRole", &iNK8M, nil, nil, ks, &ejy1p)
+var sWbu9 = f("Tags", &ioKcR, &moKcR, nil, kL, &eWbu9)
+var slvMH = f("SftpConfig", &iAauH, &mAauH, nil, kT, &elvMH)
+var s4qg0 = f("SecurityPolicyName", &i6Rwt, nil, nil, ks, &e4qg0)
+var sKXBf = f("EgressConfig", &isLvR, &msLvR, nil, kU, &eKXBf)
+var sZM7E = f("IpAddressType", &icxpv, &mcxpv, nil, ke, &eZM7E)
+var sXQs6 = s(&iXQs6, &mXQs6, nil, kT, &eXQs6)
+var sW7sJ = f("ConnectorId", &iMPhT, nil, nil, ks, &eW7sJ)
+var sNDyq = s(&iNDyq, &mNDyq, nil, kT, &eNDyq)
+var sUsli = f("As2Id", &i4c6g, nil, nil, ks, &eUsli)
+var sbNOh = f("ProfileType", &igs5q, &mgs5q, nil, ke, &ebNOh)
+var sIknY = f("CertificateIds", &iaJ16, &maJ16, nil, kL, &eIknY)
+var sG5qD = f("Tags", &ioKcR, &moKcR, nil, kL, &eG5qD)
+var sccHd = s(&iccHd, &mccHd, nil, kT, &eccHd)
+var smCEQ = f("ProfileId", &iR666, nil, nil, ks, &emCEQ)
+var sMuqG = s(&iMuqG, &mMuqG, nil, kT, &eMuqG)
+var skLQd = f("Certificate", &ijoNk, nil, nil, ks, &ekLQd)
+var sEaIp = f("Domain", &itoh9, &mtoh9, nil, ke, &eEaIp)
+var sitJR = f("EndpointDetails", &iztjK, &mztjK, nil, kT, &eitJR)
+var sPQ5o = f("EndpointType", &iRWh6, &mRWh6, nil, ke, &ePQ5o)
+var sqGlv = f("HostKey", &i4Xjz, nil, &t13, ks, &eqGlv)
+var sqwL1 = f("IdentityProviderDetails", &iJ9ci, &mJ9ci, nil, kT, &eqwL1)
+var s8su0 = f("IdentityProviderType", &i0UrI, &m0UrI, nil, ke, &e8su0)
+var szGof = f("LoggingRole", &i0ZnU, nil, nil, ks, &ezGof)
+var sYxrm = f("PostAuthenticationLoginBanner", &ixlRR, nil, nil, ks, &eYxrm)
+var su983 = f("PreAuthenticationLoginBanner", &ivgLM, nil, nil, ks, &eu983)
+var sRASD = f("Protocols", &ivSn0, &mvSn0, nil, kL, &eRASD)
+var snpOM = f("ProtocolDetails", &i1Bw9, &m1Bw9, nil, kT, &enpOM)
+var sDifc = f("SecurityPolicyName", &io3rO, nil, nil, ks, &eDifc)
+var s36S4 = f("Tags", &ioKcR, &moKcR, nil, kL, &e36S4)
+var sAAx9 = f("WorkflowDetails", &iiIOK, &miIOK, nil, kT, &eAAx9)
+var sMnVS = f("StructuredLogDestinations", &i8uci, &m8uci, nil, kL, &eMnVS)
+var s7ZdA = f("S3StorageOptions", &iLKDl, &mLKDl, nil, kT, &e7ZdA)
+var sbWjC = f("IpAddressType", &i13cx, &m13cx, nil, ke, &ebWjC)
+var s3qXq = f("HostKeyStorageType", &iIPiz, &mIPiz, nil, ke, &e3qXq)
+var soyzH = s(&ioyzH, &moyzH, nil, kT, &eoyzH)
+var sTwGo = f("ServerId", &its7k, nil, nil, ks, &eTwGo)
+var s76RU = s(&i76RU, &m76RU, nil, kT, &e76RU)
+var shQve = f("HomeDirectory", &i6dwA, nil, nil, ks, &ehQve)
+var suap5 = f("HomeDirectoryType", &iUtzL, &mUtzL, nil, ke, &euap5)
+var skDA1 = f("HomeDirectoryMappings", &ioXX5, &moXX5, nil, kL, &ekDA1)
+var soGOk = f("Policy", &iSqGL, nil, nil, ks, &eoGOk)
+var sEZBl = f("PosixProfile", &i491x, &m491x, nil, kT, &eEZBl)
+var sWibF = f("Role", &iNK8M, nil, nil, ks, &eWibF)
+var sW5qm = f("ServerId", &its7k, nil, nil, ks, &eW5qm)
+var shr2E = f("SshPublicKeyBody", &ixZMK, nil, nil, ks, &ehr2E)
+var syC9e = f("Tags", &ioKcR, &moKcR, nil, kL, &eyC9e)
+var sHkbW = f("UserName", &ic8tB, nil, nil, ks, &eHkbW)
+var sxypG = s(&ixypG, &mxypG, nil, kT, &exypG)
+var s0f1G = f("ServerId", &its7k, nil, nil, ks, &e0f1G)
+var sgXr9 = f("UserName", &ic8tB, nil, nil, ks, &egXr9)
+var stC0h = s(&itC0h, &mtC0h, nil, kT, &etC0h)
+var sFEeS = f("IdentityProviderDetails", &iKAM2, &mKAM2, nil, kU, &eFEeS)
+var shMZ0 = f("AccessEndpoint", &iztKH, nil, nil, ks, &ehMZ0)
+var sg5JL = f("WebAppUnits", &i1HFx, &m1HFx, nil, kU, &eg5JL)
+var sHKF7 = f("Tags", &ioKcR, &moKcR, nil, kL, &eHKF7)
+var sYruQ = f("WebAppEndpointPolicy", &iCh54, &mCh54, nil, ke, &eYruQ)
+var sUKRu = f("EndpointDetails", &iVRXy, &mVRXy, nil, kU, &eUKRu)
+var s6vHI = s(&i6vHI, &m6vHI, nil, kT, &e6vHI)
+var sNhg6 = f("WebAppId", &ilqKU, nil, nil, ks, &eNhg6)
+var sbh9n = s(&ibh9n, &mbh9n, nil, kT, &ebh9n)
+var sDRn5 = f("Description", &ig7Ww, nil, nil, ks, &eDRn5)
+var s19jy = f("Steps", &ikSSK, &mkSSK, nil, kL, &e19jy)
+var sJjKu = f("OnExceptionSteps", &ikSSK, &mkSSK, nil, kL, &eJjKu)
+var sGQ75 = f("Tags", &ioKcR, &moKcR, nil, kL, &eGQ75)
+var s18n5 = f("StructuredLogDestinations", &i8uci, &m8uci, nil, kL, &e18n5)
+var sD6DE = s(&iD6DE, &mD6DE, nil, kT, &eD6DE)
+var sFWIZ = f("WorkflowId", &iITQ9, nil, nil, ks, &eFWIZ)
+var sq7PM = s(&iq7PM, &mq7PM, nil, kT, &eq7PM)
+var s93Uf = f("ServerId", &its7k, nil, nil, ks, &e93Uf)
+var sAaYy = f("ExternalId", &iAbOw, nil, nil, ks, &eAaYy)
+var suI2q = s(&iuI2q, &muI2q, nil, kT, &euI2q)
+var sHRvi = f("AgreementId", &iVBGh, nil, nil, ks, &eHRvi)
+var sMxRo = f("ServerId", &its7k, nil, nil, ks, &eMxRo)
+var sINqt = s(&iINqt, &mINqt, nil, kT, &eINqt)
+var sCJJH = f("CertificateId", &ibB1m, nil, nil, ks, &eCJJH)
+var s6JVq = s(&i6JVq, &m6JVq, nil, kT, &e6JVq)
+var sjhOQ = f("ConnectorId", &iMPhT, nil, nil, ks, &ejhOQ)
+var sU6zy = s(&iU6zy, &mU6zy, nil, kT, &eU6zy)
+var suGsa = f("ServerId", &its7k, nil, nil, ks, &euGsa)
+var slT5O = f("HostKeyId", &ime5y, nil, nil, ks, &elT5O)
+var sADPp = s(&iADPp, &mADPp, nil, kT, &eADPp)
+var sY3m5 = f("ProfileId", &iR666, nil, nil, ks, &eY3m5)
+var sXMPB = s(&iXMPB, &mXMPB, nil, kT, &eXMPB)
+var s8DNB = f("ServerId", &its7k, nil, nil, ks, &e8DNB)
+var s29zs = s(&i29zs, &m29zs, nil, kT, &e29zs)
+var sYpdv = f("ServerId", &its7k, nil, nil, ks, &eYpdv)
+var ssQgq = f("SshPublicKeyId", &iieCL, nil, nil, ks, &esQgq)
+var sJLqu = f("UserName", &ic8tB, nil, nil, ks, &eJLqu)
+var sVr6d = s(&iVr6d, &mVr6d, nil, kT, &eVr6d)
+var s6Yho = f("ServerId", &its7k, nil, nil, ks, &e6Yho)
+var sICw5 = f("UserName", &ic8tB, nil, nil, ks, &eICw5)
+var sc49m = s(&ic49m, &mc49m, nil, kT, &ec49m)
+var sfMsu = f("WebAppId", &ilqKU, nil, nil, ks, &efMsu)
+var sejNc = s(&iejNc, &mejNc, nil, kT, &eejNc)
+var s7cP8 = f("WebAppId", &ilqKU, nil, nil, ks, &e7cP8)
+var sUFwi = s(&iUFwi, &mUFwi, nil, kT, &eUFwi)
+var sGjWE = f("WorkflowId", &iITQ9, nil, nil, ks, &eGjWE)
+var sVvFb = s(&iVvFb, &mVvFb, nil, kT, &eVvFb)
+var s6zZP = f("ServerId", &its7k, nil, nil, ks, &e6zZP)
+var s66bC = f("ExternalId", &iAbOw, nil, nil, ks, &e66bC)
+var s4bTK = s(&i4bTK, &m4bTK, nil, kT, &e4bTK)
+var sBj10 = f("ServerId", &its7k, nil, nil, ks, &eBj10)
+var sMzNB = f("Access", &i4L3M, &m4L3M, nil, kT, &eMzNB)
+var sMRcj = s(&iMRcj, &mMRcj, nil, kT, &eMRcj)
+var s1Y9Z = f("AgreementId", &iVBGh, nil, nil, ks, &e1Y9Z)
+var srTkT = f("ServerId", &its7k, nil, nil, ks, &erTkT)
+var s7hvZ = s(&i7hvZ, &m7hvZ, nil, kT, &e7hvZ)
+var sb7f5 = f("Agreement", &ikHc1, &mkHc1, nil, kT, &eb7f5)
+var svVWh = s(&ivVWh, &mvVWh, nil, kT, &evVWh)
+var sfCW0 = f("CertificateId", &ibB1m, nil, nil, ks, &efCW0)
+var sTWEn = s(&iTWEn, &mTWEn, nil, kT, &eTWEn)
+var s03WA = f("Certificate", &iiHHh, &miHHh, nil, kT, &e03WA)
+var sW6aD = s(&iW6aD, &mW6aD, nil, kT, &eW6aD)
+var sM1Tt = f("ConnectorId", &iMPhT, nil, nil, ks, &eM1Tt)
+var szSB4 = s(&izSB4, &mzSB4, nil, kT, &ezSB4)
+var suifQ = f("Connector", &iymtV, &mymtV, nil, kT, &euifQ)
+var sJB3c = s(&iJB3c, &mJB3c, nil, kT, &eJB3c)
+var sUvLR = f("ExecutionId", &iB34E, nil, nil, ks, &eUvLR)
+var syoyG = f("WorkflowId", &iITQ9, nil, nil, ks, &eyoyG)
+var ss2Mr = s(&is2Mr, &ms2Mr, nil, kT, &es2Mr)
+var sxm5Y = f("WorkflowId", &iITQ9, nil, nil, ks, &exm5Y)
+var suL1E = f("Execution", &iI4c7, &mI4c7, nil, kT, &euL1E)
+var sonra = s(&ionra, &monra, nil, kT, &eonra)
+var sIMPm = f("ServerId", &its7k, nil, nil, ks, &eIMPm)
+var s7ZJu = f("HostKeyId", &ime5y, nil, nil, ks, &e7ZJu)
+var sfsAj = s(&ifsAj, &mfsAj, nil, kT, &efsAj)
+var s0QP1 = f("HostKey", &iyKe6, &myKe6, nil, kT, &e0QP1)
+var s6b6s = s(&i6b6s, &m6b6s, nil, kT, &e6b6s)
+var sV8ex = f("ProfileId", &iR666, nil, nil, ks, &eV8ex)
+var sezln = s(&iezln, &mezln, nil, kT, &eezln)
+var sA9mB = f("Profile", &ijUXz, &mjUXz, nil, kT, &eA9mB)
+var sMO9p = s(&iMO9p, &mMO9p, nil, kT, &eMO9p)
+var ssIqd = f("SecurityPolicyName", &io3rO, nil, nil, ks, &esIqd)
+var snxrp = s(&inxrp, &mnxrp, nil, kT, &enxrp)
+var s37aS = f("SecurityPolicy", &i9uJX, &m9uJX, nil, kT, &e37aS)
+var siuPu = s(&iiuPu, &miuPu, nil, kT, &eiuPu)
+var smUEF = f("ServerId", &its7k, nil, nil, ks, &emUEF)
+var srmGa = s(&irmGa, &mrmGa, nil, kT, &ermGa)
+var s96MK = f("Server", &ixQdB, &mxQdB, nil, kT, &e96MK)
+var sfXMS = s(&ifXMS, &mfXMS, nil, kT, &efXMS)
+var smLK9 = f("ServerId", &its7k, nil, nil, ks, &emLK9)
+var s1W7a = f("UserName", &ic8tB, nil, nil, ks, &e1W7a)
+var sSh2r = s(&iSh2r, &mSh2r, nil, kT, &eSh2r)
+var sknKq = f("ServerId", &its7k, nil, nil, ks, &eknKq)
+var sG7Ou = f("User", &i1cGZ, &m1cGZ, nil, kT, &eG7Ou)
+var sTigd = s(&iTigd, &mTigd, nil, kT, &eTigd)
+var snFSv = f("WebAppId", &ilqKU, nil, nil, ks, &enFSv)
+var soVvh = s(&ioVvh, &moVvh, nil, kT, &eoVvh)
+var sotxF = f("WebAppCustomization", &i4scy, &m4scy, nil, kT, &eotxF)
+var sL7v1 = s(&iL7v1, &mL7v1, nil, kT, &eL7v1)
+var s7Ypl = f("WebAppId", &ilqKU, nil, nil, ks, &e7Ypl)
+var sG9wq = s(&iG9wq, &mG9wq, nil, kT, &eG9wq)
+var sxAnV = f("WebApp", &iS4NK, &mS4NK, nil, kT, &exAnV)
+var sLg1l = s(&iLg1l, &mLg1l, nil, kT, &eLg1l)
+var s4chA = f("WorkflowId", &iITQ9, nil, nil, ks, &e4chA)
+var sDu2E = s(&iDu2E, &mDu2E, nil, kT, &eDu2E)
+var sXh8z = f("Workflow", &i1kMf, &m1kMf, nil, kT, &eXh8z)
+var sZ6Pa = s(&iZ6Pa, &mZ6Pa, nil, kT, &eZ6Pa)
+var sAlxY = f("Usage", &inhI1, &mnhI1, nil, ke, &eAlxY)
+var s5FpA = f("Certificate", &iVfnF, nil, &t13, ks, &e5FpA)
+var sQnr1 = f("CertificateChain", &ihIWl, nil, &t13, ks, &eQnr1)
+var sQWhp = f("PrivateKey", &io3wQ, nil, &t13, ks, &eQWhp)
+var saNyp = f("ActiveDate", &i3SM3, nil, nil, kt, &eaNyp)
+var sFYI9 = f("InactiveDate", &i3SM3, nil, nil, kt, &eFYI9)
+var smyqZ = f("Description", &iaKgY, nil, nil, ks, &emyqZ)
+var sHiHe = f("Tags", &ioKcR, &moKcR, nil, kL, &eHiHe)
+var s4wV8 = s(&i4wV8, &m4wV8, nil, kT, &e4wV8)
+var sv9Ee = f("CertificateId", &ibB1m, nil, nil, ks, &ev9Ee)
+var s05QU = s(&i05QU, &m05QU, nil, kT, &e05QU)
+var sh2hX = f("ServerId", &its7k, nil, nil, ks, &eh2hX)
+var sc4VM = f("HostKeyBody", &i4Xjz, nil, &t13, ks, &ec4VM)
+var sl1zu = f("Description", &iywuO, nil, nil, ks, &el1zu)
+var sFc8j = f("Tags", &ioKcR, &moKcR, nil, kL, &eFc8j)
+var sJfYF = f("StorageType", &iIPiz, &mIPiz, nil, ke, &eJfYF)
+var s1MtR = f("KmsKey", &iyG8G, nil, nil, ks, &e1MtR)
+var stO5a = s(&itO5a, &mtO5a, nil, kT, &etO5a)
+var snQXq = f("ServerId", &its7k, nil, nil, ks, &enQXq)
+var shniL = f("HostKeyId", &ime5y, nil, nil, ks, &ehniL)
+var stKxO = s(&itKxO, &mtKxO, nil, kT, &etKxO)
+var sGNyA = f("ServerId", &its7k, nil, nil, ks, &eGNyA)
+var sWYYu = f("SshPublicKeyBody", &ixZMK, nil, nil, ks, &eWYYu)
+var sjxbe = f("UserName", &ic8tB, nil, nil, ks, &ejxbe)
+var sFE67 = s(&iFE67, &mFE67, nil, kT, &eFE67)
+var spwNz = f("ServerId", &its7k, nil, nil, ks, &epwNz)
+var st7MN = f("SshPublicKeyId", &iieCL, nil, nil, ks, &et7MN)
+var sfh4y = f("UserName", &ic8tB, nil, nil, ks, &efh4y)
+var sZnWJ = s(&iZnWJ, &mZnWJ, nil, kT, &eZnWJ)
+var sf6BD = f("MaxResults", &iXYwW, nil, nil, ki, &ef6BD)
+var sFCZZ = f("NextToken", &iEW8R, nil, nil, ks, &eFCZZ)
+var s38o6 = f("ServerId", &its7k, nil, nil, ks, &e38o6)
+var sDFAf = s(&iDFAf, &mDFAf, nil, kT, &eDFAf)
+var s1b4m = f("NextToken", &iEW8R, nil, nil, ks, &e1b4m)
+var sOWhQ = f("ServerId", &its7k, nil, nil, ks, &eOWhQ)
+var sAlEq = f("Accesses", &i8akR, &m8akR, nil, kL, &eAlEq)
+var sCzWT = s(&iCzWT, &mCzWT, nil, kT, &eCzWT)
+var smQQ4 = f("MaxResults", &iXYwW, nil, nil, ki, &emQQ4)
+var svO5J = f("NextToken", &iEW8R, nil, nil, ks, &evO5J)
+var soenJ = f("ServerId", &its7k, nil, nil, ks, &eoenJ)
+var s79NS = s(&i79NS, &m79NS, nil, kT, &e79NS)
+var sHWei = f("NextToken", &iEW8R, nil, nil, ks, &eHWei)
+var sX5ca = f("Agreements", &i1agT, &m1agT, nil, kL, &eX5ca)
+var spAOy = s(&ipAOy, &mpAOy, nil, kT, &epAOy)
+var sC0Ur = f("MaxResults", &iXYwW, nil, nil, ki, &eC0Ur)
+var sTr3a = f("NextToken", &iEW8R, nil, nil, ks, &eTr3a)
+var sumKM = s(&iumKM, &mumKM, nil, kT, &eumKM)
+var skkqE = f("NextToken", &iEW8R, nil, nil, ks, &ekkqE)
+var sSVa9 = f("Certificates", &iIc3X, &mIc3X, nil, kL, &eSVa9)
+var sCuN3 = s(&iCuN3, &mCuN3, nil, kT, &eCuN3)
+var stuQB = f("MaxResults", &iXYwW, nil, nil, ki, &etuQB)
+var sUtfw = f("NextToken", &iEW8R, nil, nil, ks, &eUtfw)
+var sK2ce = s(&iK2ce, &mK2ce, nil, kT, &eK2ce)
+var sAjyK = f("NextToken", &iEW8R, nil, nil, ks, &eAjyK)
+var sL1ve = f("Connectors", &ilQV0, &mlQV0, nil, kL, &eL1ve)
+var sMmV5 = s(&iMmV5, &mMmV5, nil, kT, &eMmV5)
+var sXdOT = f("MaxResults", &iXYwW, nil, nil, ki, &eXdOT)
+var sZSSW = f("NextToken", &iEW8R, nil, nil, ks, &eZSSW)
+var swBAy = f("WorkflowId", &iITQ9, nil, nil, ks, &ewBAy)
+var sRNmz = s(&iRNmz, &mRNmz, nil, kT, &eRNmz)
+var sgdR7 = f("NextToken", &iEW8R, nil, nil, ks, &egdR7)
+var s2PBG = f("WorkflowId", &iITQ9, nil, nil, ks, &e2PBG)
+var s6aRX = f("Executions", &iUIRM, &mUIRM, nil, kL, &e6aRX)
+var septE = s(&ieptE, &meptE, nil, kT, &eeptE)
+var sDqqo = f("ConnectorId", &iMPhT, nil, nil, ks, &eDqqo)
+var sWC0O = f("TransferId", &iaXJX, nil, nil, ks, &eWC0O)
+var sF33a = f("NextToken", &iEW8R, nil, nil, ks, &eF33a)
+var sCs61 = f("MaxResults", &iXYwW, nil, nil, ki, &eCs61)
+var s4SRT = s(&i4SRT, &m4SRT, nil, kT, &e4SRT)
+var sPSvW = f("FileTransferResults", &iBvlI, &mBvlI, nil, kL, &ePSvW)
+var sWCzO = f("NextToken", &iEW8R, nil, nil, ks, &eWCzO)
+var saQUd = s(&iaQUd, &maQUd, nil, kT, &eaQUd)
+var sNWdP = f("MaxResults", &iXYwW, nil, nil, ki, &eNWdP)
+var sz6I3 = f("NextToken", &iEW8R, nil, nil, ks, &ez6I3)
+var s3Mu7 = f("ServerId", &its7k, nil, nil, ks, &e3Mu7)
+var s2ABu = s(&i2ABu, &m2ABu, nil, kT, &e2ABu)
+var sGvtK = f("NextToken", &iEW8R, nil, nil, ks, &eGvtK)
+var sxDoX = f("ServerId", &its7k, nil, nil, ks, &exDoX)
+var somgz = f("HostKeys", &inpxz, &mnpxz, nil, kL, &eomgz)
+var sXaun = s(&iXaun, &mXaun, nil, kT, &eXaun)
+var s5bIL = f("MaxResults", &iXYwW, nil, nil, ki, &e5bIL)
+var slMOO = f("NextToken", &iEW8R, nil, nil, ks, &elMOO)
+var skRQJ = f("ProfileType", &igs5q, &mgs5q, nil, ke, &ekRQJ)
+var s3YKp = s(&i3YKp, &m3YKp, nil, kT, &e3YKp)
+var sNukc = f("NextToken", &iEW8R, nil, nil, ks, &eNukc)
+var s4w1v = f("Profiles", &iq3F2, &mq3F2, nil, kL, &e4w1v)
+var s3juf = s(&i3juf, &m3juf, nil, kT, &e3juf)
+var syq4P = f("MaxResults", &iXYwW, nil, nil, ki, &eyq4P)
+var sM8WP = f("NextToken", &iEW8R, nil, nil, ks, &eM8WP)
+var syUig = s(&iyUig, &myUig, nil, kT, &eyUig)
+var sI9ez = f("NextToken", &iEW8R, nil, nil, ks, &eI9ez)
+var soX8N = f("SecurityPolicyNames", &icqKL, &mcqKL, nil, kL, &eoX8N)
+var sFu09 = s(&iFu09, &mFu09, nil, kT, &eFu09)
+var s0a9f = f("MaxResults", &iXYwW, nil, nil, ki, &e0a9f)
+var sFcED = f("NextToken", &iEW8R, nil, nil, ks, &eFcED)
+var sId3b = s(&iId3b, &mId3b, nil, kT, &eId3b)
+var sCxpL = f("NextToken", &iEW8R, nil, nil, ks, &eCxpL)
+var sDLFB = f("Servers", &iNXFU, &mNXFU, nil, kL, &eDLFB)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var skh7l = f("Arn", &ic9eP, nil, nil, ks, &ekh7l)
+var sgT4H = f("MaxResults", &iXYwW, nil, nil, ki, &egT4H)
+var sfPPX = f("NextToken", &iEW8R, nil, nil, ks, &efPPX)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sknFr = f("Arn", &ic9eP, nil, nil, ks, &eknFr)
+var sp5cC = f("NextToken", &iEW8R, nil, nil, ks, &ep5cC)
+var sXaSM = f("Tags", &ioKcR, &moKcR, nil, kL, &eXaSM)
+var sSB9s = s(&iSB9s, &mSB9s, nil, kT, &eSB9s)
+var sCXLK = f("MaxResults", &iXYwW, nil, nil, ki, &eCXLK)
+var sajtk = f("NextToken", &iEW8R, nil, nil, ks, &eajtk)
+var sLvrI = f("ServerId", &its7k, nil, nil, ks, &eLvrI)
+var s8GFG = s(&i8GFG, &m8GFG, nil, kT, &e8GFG)
+var sf8JU = f("NextToken", &iEW8R, nil, nil, ks, &ef8JU)
+var s01cY = f("ServerId", &its7k, nil, nil, ks, &e01cY)
+var sXsaM = f("Users", &iTzjq, &mTzjq, nil, kL, &eXsaM)
+var seJFt = s(&ieJFt, &meJFt, nil, kT, &eeJFt)
+var sdNHu = f("MaxResults", &iXYwW, nil, nil, ki, &edNHu)
+var sQxZc = f("NextToken", &iEW8R, nil, nil, ks, &eQxZc)
+var sI5Hn = s(&iI5Hn, &mI5Hn, nil, kT, &eI5Hn)
+var sTwMu = f("NextToken", &iEW8R, nil, nil, ks, &eTwMu)
+var s3RNX = f("WebApps", &iYskO, &mYskO, nil, kL, &e3RNX)
+var sRyg3 = s(&iRyg3, &mRyg3, nil, kT, &eRyg3)
+var sQfBO = f("MaxResults", &iXYwW, nil, nil, ki, &eQfBO)
+var s9YcW = f("NextToken", &iEW8R, nil, nil, ks, &e9YcW)
+var ses0E = s(&ies0E, &mes0E, nil, kT, &ees0E)
+var sbuFf = f("NextToken", &iEW8R, nil, nil, ks, &ebuFf)
+var sSbf7 = f("Workflows", &iAx0G, &mAx0G, nil, kL, &eSbf7)
+var svi5a = s(&ivi5a, &mvi5a, nil, kT, &evi5a)
+var sgy5c = f("WorkflowId", &iITQ9, nil, nil, ks, &egy5c)
+var s8X42 = f("ExecutionId", &iB34E, nil, nil, ks, &e8X42)
+var sNchO = f("Token", &ic9PB, nil, nil, ks, &eNchO)
+var snAE6 = f("Status", &iV77w, &mV77w, nil, ke, &enAE6)
+var sVIh6 = s(&iVIh6, nil, nil, kT, &eVIh6)
+var sChCs = s(&iChCs, &mChCs, nil, kT, &eChCs)
+var scF0Z = f("ConnectorId", &iMPhT, nil, nil, ks, &ecF0Z)
+var s2Nby = f("RemoteDirectoryPath", &ivDVM, nil, nil, ks, &e2Nby)
+var s0ih2 = f("MaxItems", &iW6iw, nil, nil, ki, &e0ih2)
+var saOcB = f("OutputDirectoryPath", &ivDVM, nil, nil, ks, &eaOcB)
+var sAp3U = s(&iAp3U, &mAp3U, nil, kT, &eAp3U)
+var sfCtC = f("ListingId", &iKnS1, nil, nil, ks, &efCtC)
+var s5Kt6 = f("OutputFileName", &iSSJE, nil, nil, ks, &e5Kt6)
+var sh6jW = s(&ih6jW, &mh6jW, nil, kT, &eh6jW)
+var sSVkY = f("ConnectorId", &iMPhT, nil, nil, ks, &eSVkY)
+var spUNh = f("SendFilePaths", &i33Tl, &m33Tl, nil, kL, &epUNh)
+var sdFdQ = f("RetrieveFilePaths", &i33Tl, &m33Tl, nil, kL, &edFdQ)
+var scjr3 = f("LocalDirectoryPath", &ivDVM, nil, nil, ks, &ecjr3)
+var s6cRr = f("RemoteDirectoryPath", &ivDVM, nil, nil, ks, &e6cRr)
+var sRO9f = f("CustomHttpHeaders", &i7N1R, &m7N1R, nil, kL, &eRO9f)
+var seIsv = s(&ieIsv, &meIsv, nil, kT, &eeIsv)
+var sAbju = f("TransferId", &iaXJX, nil, nil, ks, &eAbju)
+var sKZfm = s(&iKZfm, &mKZfm, nil, kT, &eKZfm)
+var si4CG = f("ConnectorId", &iMPhT, nil, nil, ks, &ei4CG)
+var s9Fsb = f("DeletePath", &ivDVM, nil, nil, ks, &e9Fsb)
+var sVP5T = s(&iVP5T, &mVP5T, nil, kT, &eVP5T)
+var sqIaC = f("DeleteId", &iZCbe, nil, nil, ks, &eqIaC)
+var sF6yV = s(&iF6yV, &mF6yV, nil, kT, &eF6yV)
+var sLCj4 = f("ConnectorId", &iMPhT, nil, nil, ks, &eLCj4)
+var sn8Oj = f("SourcePath", &ivDVM, nil, nil, ks, &en8Oj)
+var sC8il = f("TargetPath", &ivDVM, nil, nil, ks, &eC8il)
+var s7XYo = s(&i7XYo, &m7XYo, nil, kT, &e7XYo)
+var sB1uO = f("MoveId", &iY9QM, nil, nil, ks, &eB1uO)
+var s8C6X = s(&i8C6X, &m8C6X, nil, kT, &e8C6X)
+var sf3HP = f("ServerId", &its7k, nil, nil, ks, &ef3HP)
+var slWQo = s(&ilWQo, &mlWQo, nil, kT, &elWQo)
+var sEZ4s = f("ServerId", &its7k, nil, nil, ks, &eEZ4s)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var smfFX = f("Arn", &ic9eP, nil, nil, ks, &emfFX)
+var seLaW = f("Tags", &ioKcR, &moKcR, nil, kL, &eeLaW)
+var sKDGh = s(&iKDGh, &mKDGh, nil, kT, &eKDGh)
+var sKU6p = f("ConnectorId", &iMPhT, nil, nil, ks, &eKU6p)
+var sVYLn = s(&iVYLn, &mVYLn, nil, kT, &eVYLn)
+var s6iCO = f("ConnectorId", &iMPhT, nil, nil, ks, &e6iCO)
+var scZfC = f("Status", &iMUhg, nil, nil, ks, &ecZfC)
+var sJxya = f("StatusMessage", &iJJJN, nil, nil, ks, &eJxya)
+var srkRP = f("SftpConnectionDetails", &iDIKn, &mDIKn, nil, kT, &erkRP)
+var sxJWu = s(&ixJWu, &mxJWu, nil, kT, &exJWu)
+var sT3tL = f("ServerId", &its7k, nil, nil, ks, &eT3tL)
+var sQXW6 = f("ServerProtocol", &ifxsP, &mfxsP, nil, ke, &eQXW6)
+var sLnfq = f("SourceIp", &i8tq8, nil, nil, ks, &eLnfq)
+var sefFP = f("UserName", &ic8tB, nil, nil, ks, &eefFP)
+var srA7P = f("UserPassword", &iPsI9, nil, &t13, ks, &erA7P)
+var s9uCq = s(&i9uCq, &m9uCq, nil, kT, &e9uCq)
+var sgi9I = f("Response", &iiijf, nil, nil, ks, &egi9I)
+var saxRD = f("StatusCode", &iQ7cK, nil, nil, ki, &eaxRD)
+var sTybI = f("Message", &iJJJN, nil, nil, ks, &eTybI)
+var sfZw8 = f("Url", &i0vDA, nil, nil, ks, &efZw8)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var sh8JG = f("Arn", &ic9eP, nil, nil, ks, &eh8JG)
+var sK3Vp = f("TagKeys", &iZ7sN, &mZ7sN, nil, kL, &eK3Vp)
+var sZmsH = s(&iZmsH, &mZmsH, nil, kT, &eZmsH)
+var sqvq9 = f("HomeDirectory", &i6dwA, nil, nil, ks, &eqvq9)
+var sx5uj = f("HomeDirectoryType", &iUtzL, &mUtzL, nil, ke, &ex5uj)
+var s41Lu = f("HomeDirectoryMappings", &ioXX5, &moXX5, nil, kL, &e41Lu)
+var sfZoi = f("Policy", &iSqGL, nil, nil, ks, &efZoi)
+var sl9Ut = f("PosixProfile", &i491x, &m491x, nil, kT, &el9Ut)
+var sli0x = f("Role", &iNK8M, nil, nil, ks, &eli0x)
+var sEBBM = f("ServerId", &its7k, nil, nil, ks, &eEBBM)
+var seyUR = f("ExternalId", &iAbOw, nil, nil, ks, &eeyUR)
+var sSFUW = s(&iSFUW, &mSFUW, nil, kT, &eSFUW)
+var ssUdA = f("ServerId", &its7k, nil, nil, ks, &esUdA)
+var sSNj6 = f("ExternalId", &iAbOw, nil, nil, ks, &eSNj6)
+var sLEzw = s(&iLEzw, &mLEzw, nil, kT, &eLEzw)
+var sRURH = f("AgreementId", &iVBGh, nil, nil, ks, &eRURH)
+var swt3i = f("ServerId", &its7k, nil, nil, ks, &ewt3i)
+var s1E5k = f("Description", &iaKgY, nil, nil, ks, &e1E5k)
+var s6HA1 = f("Status", &ioUxC, &moUxC, nil, ke, &e6HA1)
+var sOz5D = f("LocalProfileId", &iR666, nil, nil, ks, &eOz5D)
+var s2bAn = f("PartnerProfileId", &iR666, nil, nil, ks, &e2bAn)
+var sYg31 = f("BaseDirectory", &i6dwA, nil, nil, ks, &eYg31)
+var sFQAR = f("AccessRole", &iNK8M, nil, nil, ks, &eFQAR)
+var s9SyY = f("PreserveFilename", &isTbN, &msTbN, nil, ke, &e9SyY)
+var sderS = f("EnforceMessageSigning", &i0wQv, &m0wQv, nil, ke, &ederS)
+var s08X7 = f("CustomDirectories", &iP1LY, &mP1LY, nil, kT, &e08X7)
+var sSr4A = s(&iSr4A, &mSr4A, nil, kT, &eSr4A)
+var sCvwc = f("AgreementId", &iVBGh, nil, nil, ks, &eCvwc)
+var sxpHt = s(&ixpHt, &mxpHt, nil, kT, &expHt)
+var svyfA = f("CertificateId", &ibB1m, nil, nil, ks, &evyfA)
+var s4qJ1 = f("ActiveDate", &i3SM3, nil, nil, kt, &e4qJ1)
+var ssQCO = f("InactiveDate", &i3SM3, nil, nil, kt, &esQCO)
+var sUizI = f("Description", &iaKgY, nil, nil, ks, &eUizI)
+var sko7z = s(&iko7z, &mko7z, nil, kT, &eko7z)
+var sPUDz = f("CertificateId", &ibB1m, nil, nil, ks, &ePUDz)
+var sHo8n = s(&iHo8n, &mHo8n, nil, kT, &eHo8n)
+var s3e6d = f("ConnectorId", &iMPhT, nil, nil, ks, &e3e6d)
+var sxbYW = f("Url", &i0vDA, nil, nil, ks, &exbYW)
+var s6RTI = f("As2Config", &iArOz, &mArOz, nil, kT, &e6RTI)
+var s8ueP = f("AccessRole", &iNK8M, nil, nil, ks, &e8ueP)
+var sIzVI = f("LoggingRole", &iNK8M, nil, nil, ks, &eIzVI)
+var s0ZWZ = f("SftpConfig", &iAauH, &mAauH, nil, kT, &e0ZWZ)
+var svD6y = f("SecurityPolicyName", &i6Rwt, nil, nil, ks, &evD6y)
+var sZW4Q = f("EgressConfig", &i7Ccb, &m7Ccb, nil, kU, &eZW4Q)
+var siOlq = f("IpAddressType", &icxpv, &mcxpv, nil, ke, &eiOlq)
+var sYGEB = s(&iYGEB, &mYGEB, nil, kT, &eYGEB)
+var s65Xt = f("ConnectorId", &iMPhT, nil, nil, ks, &e65Xt)
+var si7IL = s(&ii7IL, &mi7IL, nil, kT, &ei7IL)
+var sa7sS = f("ServerId", &its7k, nil, nil, ks, &ea7sS)
+var sCMVj = f("HostKeyId", &ime5y, nil, nil, ks, &eCMVj)
+var soQcB = f("Description", &iywuO, nil, nil, ks, &eoQcB)
+var sWKEt = f("StorageType", &iIPiz, &mIPiz, nil, ke, &eWKEt)
+var sZem5 = f("KmsKey", &iyG8G, nil, nil, ks, &eZem5)
+var sXaiK = s(&iXaiK, &mXaiK, nil, kT, &eXaiK)
+var sEUwJ = f("ServerId", &its7k, nil, nil, ks, &eEUwJ)
+var spSmQ = f("HostKeyId", &ime5y, nil, nil, ks, &epSmQ)
+var scXrn = s(&icXrn, &mcXrn, nil, kT, &ecXrn)
+var se9HU = f("ProfileId", &iR666, nil, nil, ks, &ee9HU)
+var sQ1oT = f("CertificateIds", &iaJ16, &maJ16, nil, kL, &eQ1oT)
+var seale = s(&ieale, &meale, nil, kT, &eeale)
+var sAtNb = f("ProfileId", &iR666, nil, nil, ks, &eAtNb)
+var st4Ib = s(&it4Ib, &mt4Ib, nil, kT, &et4Ib)
+var sv7Zh = f("Certificate", &ijoNk, nil, nil, ks, &ev7Zh)
+var scLHL = f("ProtocolDetails", &i1Bw9, &m1Bw9, nil, kT, &ecLHL)
+var seAfl = f("EndpointDetails", &iztjK, &mztjK, nil, kT, &eeAfl)
+var srlP6 = f("EndpointType", &iRWh6, &mRWh6, nil, ke, &erlP6)
+var sH4Y1 = f("HostKey", &i4Xjz, nil, &t13, ks, &eH4Y1)
+var sBbxq = f("IdentityProviderDetails", &iJ9ci, &mJ9ci, nil, kT, &eBbxq)
+var svqDl = f("LoggingRole", &i0ZnU, nil, nil, ks, &evqDl)
+var sYOAn = f("PostAuthenticationLoginBanner", &ixlRR, nil, nil, ks, &eYOAn)
+var sTxgZ = f("PreAuthenticationLoginBanner", &ivgLM, nil, nil, ks, &eTxgZ)
+var spUWK = f("Protocols", &ivSn0, &mvSn0, nil, kL, &epUWK)
+var s2vdw = f("SecurityPolicyName", &io3rO, nil, nil, ks, &e2vdw)
+var skbqz = f("ServerId", &its7k, nil, nil, ks, &ekbqz)
+var ss2zF = f("WorkflowDetails", &iiIOK, &miIOK, nil, kT, &es2zF)
+var sX15H = f("StructuredLogDestinations", &i8uci, &m8uci, nil, kL, &eX15H)
+var sDRni = f("S3StorageOptions", &iLKDl, &mLKDl, nil, kT, &eDRni)
+var sZYzR = f("IpAddressType", &i13cx, &m13cx, nil, ke, &eZYzR)
+var sueii = f("IdentityProviderType", &i0UrI, &m0UrI, nil, ke, &eueii)
+var sgCvi = s(&igCvi, &mgCvi, nil, kT, &egCvi)
+var sbcop = f("ServerId", &its7k, nil, nil, ks, &ebcop)
+var s5WOX = s(&i5WOX, &m5WOX, nil, kT, &e5WOX)
+var slZaS = f("HomeDirectory", &i6dwA, nil, nil, ks, &elZaS)
+var skNAF = f("HomeDirectoryType", &iUtzL, &mUtzL, nil, ke, &ekNAF)
+var sdYaW = f("HomeDirectoryMappings", &ioXX5, &moXX5, nil, kL, &edYaW)
+var ss7az = f("Policy", &iSqGL, nil, nil, ks, &es7az)
+var spohf = f("PosixProfile", &i491x, &m491x, nil, kT, &epohf)
+var smTug = f("Role", &iNK8M, nil, nil, ks, &emTug)
+var sz7Tt = f("ServerId", &its7k, nil, nil, ks, &ez7Tt)
+var s2J80 = f("UserName", &ic8tB, nil, nil, ks, &e2J80)
+var sfKX3 = s(&ifKX3, &mfKX3, nil, kT, &efKX3)
+var st8JG = f("ServerId", &its7k, nil, nil, ks, &et8JG)
+var skIwL = f("UserName", &ic8tB, nil, nil, ks, &ekIwL)
+var sWpL6 = s(&iWpL6, &mWpL6, nil, kT, &eWpL6)
+var s29GU = f("WebAppId", &ilqKU, nil, nil, ks, &e29GU)
+var sXCLw = f("Title", &iMv5H, nil, nil, ks, &eXCLw)
+var s5iM3 = f("LogoFile", &iT8Pe, nil, &t13, kb, &e5iM3)
+var sJQRj = f("FaviconFile", &iImSt, nil, &t13, kb, &eJQRj)
+var sx1HL = s(&ix1HL, &mx1HL, nil, kT, &ex1HL)
+var sY8AF = f("WebAppId", &ilqKU, nil, nil, ks, &eY8AF)
+var s3IdZ = s(&i3IdZ, &m3IdZ, nil, kT, &e3IdZ)
+var syMJ5 = f("WebAppId", &ilqKU, nil, nil, ks, &eyMJ5)
+var s19vX = f("IdentityProviderDetails", &icql4, &mcql4, nil, kU, &e19vX)
+var sIRgK = f("AccessEndpoint", &iztKH, nil, nil, ks, &eIRgK)
+var s8GLm = f("WebAppUnits", &i1HFx, &m1HFx, nil, kU, &e8GLm)
+var svVTx = f("EndpointDetails", &ii2hE, &mi2hE, nil, kU, &evVTx)
+var sHxsv = s(&iHxsv, &mHxsv, nil, kT, &eHxsv)
+var sWzTv = f("WebAppId", &ilqKU, nil, nil, ks, &eWzTv)
+
+var CreateAccess = &s5ofI
+
+var CreateAgreement = &sndKv
+
+var CreateConnector = &sYCJg
+
+var CreateProfile = &swyJI
+
+var CreateServer = &sD7KN
+
+var CreateUser = &sasjA
+
+var CreateWebApp = &smDau
+
+var CreateWorkflow = &sDgpi
+
+var DeleteAccess = &sMp7n
+
+var DeleteAgreement = &sjNwI
+
+var DeleteCertificate = &sPjBc
+
+var DeleteConnector = &sBRAA
+
+var DeleteHostKey = &sOlb0
+
+var DeleteProfile = &s8Q9I
+
+var DeleteServer = &s3E56
+
+var DeleteSshPublicKey = &smQGk
+
+var DeleteUser = &sP3Ut
+
+var DeleteWebApp = &syX3x
+
+var DeleteWebAppCustomization = &sVp2F
+
+var DeleteWorkflow = &s51DM
+
+var DescribeAccess = &s05nB
+
+var DescribeAgreement = &sWfDf
+
+var DescribeCertificate = &saDSW
+
+var DescribeConnector = &sYxIM
+
+var DescribeExecution = &sAzUG
+
+var DescribeHostKey = &s8onX
+
+var DescribeProfile = &su3gh
+
+var DescribeSecurityPolicy = &sg6nT
+
+var DescribeServer = &stLtG
+
+var DescribeUser = &swxcZ
+
+var DescribeWebApp = &svDbd
+
+var DescribeWebAppCustomization = &sTBUb
+
+var DescribeWorkflow = &sh9Ru
+
+var ImportCertificate = &sUJpe
+
+var ImportHostKey = &skATd
+
+var ImportSshPublicKey = &sQf2t
+
+var ListAccesses = &srskA
+
+var ListAgreements = &sXViS
+
+var ListCertificates = &sgfHD
+
+var ListConnectors = &sNE4n
+
+var ListExecutions = &sVO1L
+
+var ListFileTransferResults = &sAm7z
+
+var ListHostKeys = &s3ej6
+
+var ListProfiles = &sTAly
+
+var ListSecurityPolicies = &sqaqJ
+
+var ListServers = &smmOa
+
+var ListTagsForResource = &sM9Sf
+
+var ListUsers = &sTUME
+
+var ListWebApps = &sVIJm
+
+var ListWorkflows = &sToj4
+
+var SendWorkflowStepState = &sAYC8
+
+var StartDirectoryListing = &sO06v
+
+var StartFileTransfer = &sLul5
+
+var StartRemoteDelete = &spP4s
+
+var StartRemoteMove = &sPFIM
+
+var StartServer = &sT6o6
+
+var StopServer = &sumhS
+
+var TagResource = &sTF9d
+
+var TestConnection = &sQdGD
+
+var TestIdentityProvider = &s1YRd
+
+var UntagResource = &sdZFM
+
+var UpdateAccess = &s6JCQ
+
+var UpdateAgreement = &sftXW
+
+var UpdateCertificate = &sLxtC
+
+var UpdateConnector = &sMLKa
+
+var UpdateHostKey = &so4c6
+
+var UpdateProfile = &sPGkJ
+
+var UpdateServer = &sLQH6
+
+var UpdateUser = &sI4rJ
+
+var UpdateWebApp = &sTOdK
+
+var UpdateWebAppCustomization = &sC26G
+
+var _TransferService = &sXTaF
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var _AddressAllocationId = &sOjjX
+
+var _AddressAllocationIds = &sC6eY
+var _AddressAllocationIds_member = &s9kz8
+
+var _AgreementId = &sVBGh
+
+var AgreementStatusType = &soUxC
+var AgreementStatusType_ACTIVE = &skO74
+var AgreementStatusType_INACTIVE = &sJR6B
+
+var _Arn = &sc9eP
+
+var As2AsyncMdnConnectorConfig = &sfweT
+var As2AsyncMdnConnectorConfig_Url = &saHTI
+var As2AsyncMdnConnectorConfig_ServerIds = &shLoG
+
+var _As2AsyncMdnServerIds = &s4ezK
+var _As2AsyncMdnServerIds_member = &sj9x7
+
+var As2ConnectorConfig = &sArOz
+var As2ConnectorConfig_LocalProfileId = &swD0K
+var As2ConnectorConfig_PartnerProfileId = &s7ejB
+var As2ConnectorConfig_MessageSubject = &sGfQl
+var As2ConnectorConfig_Compression = &sByYl
+var As2ConnectorConfig_EncryptionAlgorithm = &syNCK
+var As2ConnectorConfig_SigningAlgorithm = &sI184
+var As2ConnectorConfig_MdnSigningAlgorithm = &sKQsW
+var As2ConnectorConfig_MdnResponse = &sxJRm
+var As2ConnectorConfig_BasicAuthSecretId = &sRNMV
+var As2ConnectorConfig_PreserveContentType = &sCW81
+var As2ConnectorConfig_AsyncMdnConfig = &sT1TA
+
+var _As2ConnectorSecretId = &sqhVt
+
+var _As2Id = &s4c6g
+
+var As2Transport = &skhR5
+var As2Transport_HTTP = &sLkw2
+
+var _As2Transports = &soj1Y
+var _As2Transports_member = &stQ5O
+
+var _CallbackToken = &sc9PB
+
+var _CertDate = &s3SM3
+
+var _Certificate = &sjoNk
+
+var _CertificateBodyType = &sVfnF
+
+var _CertificateChainType = &shIWl
+
+var _CertificateId = &sbB1m
+
+var _CertificateIds = &saJ16
+var _CertificateIds_member = &sAT59
+
+var CertificateStatusType = &sQkOh
+var CertificateStatusType_ACTIVE = &s4TMq
+var CertificateStatusType_PENDING_ROTATION = &sEofV
+var CertificateStatusType_INACTIVE = &syivQ
+
+var CertificateType = &sApBQ
+var CertificateType_CERTIFICATE = &sF77S
+var CertificateType_CERTIFICATE_WITH_PRIVATE_KEY = &sDEht
+
+var CertificateUsageType = &snhI1
+var CertificateUsageType_SIGNING = &scTJr
+var CertificateUsageType_ENCRYPTION = &sFcj6
+var CertificateUsageType_TLS = &s4IXl
+
+var _CertSerial = &s9k0w
+
+var CommunicationMode = &s21JC
+var CommunicationMode_CLIENT_TALK_FIRST = &sNLs1
+var CommunicationMode_SERVER_TALK_FIRST = &slu9z
+
+var CompressionEnum = &swe8J
+var CompressionEnum_ZLIB = &sTA9k
+var CompressionEnum_DISABLED = &slOnl
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var ConnectorEgressConfig = &ssLvR
+var ConnectorEgressConfig_VpcLattice = &sy0LM
+
+var ConnectorEgressType = &s2oxQ
+var ConnectorEgressType_SERVICE_MANAGED = &sRBKr
+var ConnectorEgressType_VPC_LATTICE = &sf2L6
+
+var _ConnectorErrorMessage = &sCYUe
+
+var ConnectorFileTransferResult = &sygXE
+var ConnectorFileTransferResult_FilePath = &s5x7b
+var ConnectorFileTransferResult_StatusCode = &sNVAx
+var ConnectorFileTransferResult_FailureCode = &srkHC
+var ConnectorFileTransferResult_FailureMessage = &sBgWH
+
+var _ConnectorFileTransferResults = &sBvlI
+var _ConnectorFileTransferResults_member = &spHB8
+
+var _ConnectorId = &sMPhT
+
+var _ConnectorSecurityPolicyName = &s6Rwt
+
+var ConnectorsIpAddressType = &scxpv
+var ConnectorsIpAddressType_IPV4 = &s548Y
+var ConnectorsIpAddressType_DUALSTACK = &sFqJK
+
+var ConnectorStatus = &sr3KC
+var ConnectorStatus_ACTIVE = &sYu1K
+var ConnectorStatus_ERRORED = &sCJJj
+var ConnectorStatus_PENDING = &s4l9o
+
+var ConnectorVpcLatticeEgressConfig = &sABqp
+var ConnectorVpcLatticeEgressConfig_ResourceConfigurationArn = &se5lk
+var ConnectorVpcLatticeEgressConfig_PortNumber = &ssaRq
+
+var CopyStepDetails = &snWKZ
+var CopyStepDetails_Name = &sy8L4
+var CopyStepDetails_DestinationFileLocation = &sceBg
+var CopyStepDetails_OverwriteExisting = &slYKZ
+var CopyStepDetails_SourceFileLocation = &s9N3H
+
+var CustomDirectoriesType = &sP1LY
+var CustomDirectoriesType_FailedFilesDirectory = &soOI4
+var CustomDirectoriesType_MdnFilesDirectory = &sYv4G
+var CustomDirectoriesType_PayloadFilesDirectory = &sycSo
+var CustomDirectoriesType_StatusFilesDirectory = &svBO7
+var CustomDirectoriesType_TemporaryFilesDirectory = &sjz1C
+
+var CustomHttpHeader = &s9Sen
+var CustomHttpHeader_Key = &s6Fgo
+var CustomHttpHeader_Value = &s2S6x
+
+var _CustomHttpHeaderKeyType = &sxuZW
+
+var _CustomHttpHeaders = &s7N1R
+var _CustomHttpHeaders_member = &s2xPh
+
+var _CustomHttpHeaderValueType = &s12nM
+
+var CustomStepDetails = &sFAus
+var CustomStepDetails_Name = &sEiqw
+var CustomStepDetails_Target = &s0gN1
+var CustomStepDetails_TimeoutSeconds = &stsnT
+var CustomStepDetails_SourceFileLocation = &ssjvy
+
+var CustomStepStatus = &sV77w
+var CustomStepStatus_SUCCESS = &sbYPj
+var CustomStepStatus_FAILURE = &sZzvj
+
+var _CustomStepTarget = &soSvR
+
+var _CustomStepTimeoutSeconds = &suy0r
+
+var _DateImported = &syKSB
+
+var DecryptStepDetails = &syrGV
+var DecryptStepDetails_Name = &sdMkP
+var DecryptStepDetails_Type = &sRf8l
+var DecryptStepDetails_SourceFileLocation = &sfzvd
+var DecryptStepDetails_OverwriteExisting = &sgXV4
+var DecryptStepDetails_DestinationFileLocation = &sCucr
+
+var _DeleteId = &sZCbe
+
+var DeleteStepDetails = &sChMj
+var DeleteStepDetails_Name = &spr4q
+var DeleteStepDetails_SourceFileLocation = &spQW5
+
+var DescribedAccess = &s4L3M
+var DescribedAccess_HomeDirectory = &sd14f
+var DescribedAccess_HomeDirectoryMappings = &snG8P
+var DescribedAccess_HomeDirectoryType = &sJxWk
+var DescribedAccess_Policy = &swQIA
+var DescribedAccess_PosixProfile = &sqjAt
+var DescribedAccess_Role = &s6tG9
+var DescribedAccess_ExternalId = &s4oVX
+
+var DescribedAgreement = &skHc1
+var DescribedAgreement_Arn = &sCx0H
+var DescribedAgreement_AgreementId = &sABIK
+var DescribedAgreement_Description = &sXEBi
+var DescribedAgreement_Status = &saMtR
+var DescribedAgreement_ServerId = &sSnc5
+var DescribedAgreement_LocalProfileId = &s7Gzr
+var DescribedAgreement_PartnerProfileId = &sPPgx
+var DescribedAgreement_BaseDirectory = &sHBvL
+var DescribedAgreement_AccessRole = &sOs7Q
+var DescribedAgreement_Tags = &sHk3b
+var DescribedAgreement_PreserveFilename = &sWUJt
+var DescribedAgreement_EnforceMessageSigning = &smSxT
+var DescribedAgreement_CustomDirectories = &szm1y
+
+var DescribedCertificate = &siHHh
+var DescribedCertificate_Arn = &s3hbb
+var DescribedCertificate_CertificateId = &svXvz
+var DescribedCertificate_Usage = &sbf7x
+var DescribedCertificate_Status = &sf0Vv
+var DescribedCertificate_Certificate = &sm2V6
+var DescribedCertificate_CertificateChain = &sjXPo
+var DescribedCertificate_ActiveDate = &sLxXF
+var DescribedCertificate_InactiveDate = &sxiXm
+var DescribedCertificate_Serial = &sxZDY
+var DescribedCertificate_NotBeforeDate = &sBVBy
+var DescribedCertificate_NotAfterDate = &soe0l
+var DescribedCertificate_Type = &stiDK
+var DescribedCertificate_Description = &sprkI
+var DescribedCertificate_Tags = &sQpHK
+
+var DescribedConnector = &symtV
+var DescribedConnector_Arn = &s4ZMx
+var DescribedConnector_ConnectorId = &s5n9M
+var DescribedConnector_Url = &szvop
+var DescribedConnector_As2Config = &sHpXr
+var DescribedConnector_AccessRole = &sHifa
+var DescribedConnector_LoggingRole = &sFr7q
+var DescribedConnector_Tags = &sqhuM
+var DescribedConnector_SftpConfig = &ssyFl
+var DescribedConnector_ServiceManagedEgressIpAddresses = &sYz1U
+var DescribedConnector_SecurityPolicyName = &sk719
+var DescribedConnector_EgressConfig = &scj3y
+var DescribedConnector_EgressType = &s85Al
+var DescribedConnector_ErrorMessage = &sWPoZ
+var DescribedConnector_Status = &snapU
+var DescribedConnector_IpAddressType = &s8UX8
+
+var DescribedConnectorEgressConfig = &sErac
+var DescribedConnectorEgressConfig_VpcLattice = &sZa40
+
+var DescribedConnectorVpcLatticeEgressConfig = &sm5sp
+var DescribedConnectorVpcLatticeEgressConfig_ResourceConfigurationArn = &s1E8z
+var DescribedConnectorVpcLatticeEgressConfig_PortNumber = &sJPR0
+
+var DescribedExecution = &sI4c7
+var DescribedExecution_ExecutionId = &sTzoO
+var DescribedExecution_InitialFileLocation = &sdoPy
+var DescribedExecution_ServiceMetadata = &sEVLk
+var DescribedExecution_ExecutionRole = &sUDew
+var DescribedExecution_LoggingConfiguration = &shD1G
+var DescribedExecution_PosixProfile = &sG7ho
+var DescribedExecution_Status = &sVQAy
+var DescribedExecution_Results = &saDfb
+
+var DescribedHostKey = &syKe6
+var DescribedHostKey_Arn = &sEDfJ
+var DescribedHostKey_HostKeyId = &s42Hj
+var DescribedHostKey_HostKeyFingerprint = &stijQ
+var DescribedHostKey_Description = &s3WXx
+var DescribedHostKey_Type = &shgxD
+var DescribedHostKey_DateImported = &sVeOH
+var DescribedHostKey_Tags = &smjyP
+var DescribedHostKey_StorageType = &slNed
+var DescribedHostKey_SecretId = &szDqK
+
+var DescribedIdentityCenterConfig = &swULi
+var DescribedIdentityCenterConfig_ApplicationArn = &seXE0
+var DescribedIdentityCenterConfig_InstanceArn = &syL0j
+var DescribedIdentityCenterConfig_Role = &s7vro
+
+var DescribedProfile = &sjUXz
+var DescribedProfile_Arn = &sxPI6
+var DescribedProfile_ProfileId = &sF7SB
+var DescribedProfile_ProfileType = &s2FSs
+var DescribedProfile_As2Id = &sfOM6
+var DescribedProfile_CertificateIds = &ssL66
+var DescribedProfile_Tags = &sRw06
+
+var DescribedSecurityPolicy = &s9uJX
+var DescribedSecurityPolicy_Fips = &s1Y57
+var DescribedSecurityPolicy_SecurityPolicyName = &sVEwH
+var DescribedSecurityPolicy_SshCiphers = &sJGrH
+var DescribedSecurityPolicy_SshKexs = &srr6i
+var DescribedSecurityPolicy_SshMacs = &spMTh
+var DescribedSecurityPolicy_TlsCiphers = &svRVR
+var DescribedSecurityPolicy_SshHostKeyAlgorithms = &seCqu
+var DescribedSecurityPolicy_Type = &soQ0B
+var DescribedSecurityPolicy_Protocols = &sonPe
+
+var DescribedServer = &sxQdB
+var DescribedServer_Arn = &sGnNb
+var DescribedServer_Certificate = &svDwS
+var DescribedServer_ProtocolDetails = &sBC3r
+var DescribedServer_Domain = &sgj15
+var DescribedServer_EndpointDetails = &sbeWL
+var DescribedServer_EndpointType = &syWcA
+var DescribedServer_HostKeyFingerprint = &sv1CD
+var DescribedServer_IdentityProviderDetails = &sJMRB
+var DescribedServer_IdentityProviderType = &sitq5
+var DescribedServer_LoggingRole = &sKq1n
+var DescribedServer_PostAuthenticationLoginBanner = &sHlPz
+var DescribedServer_PreAuthenticationLoginBanner = &sVwAw
+var DescribedServer_Protocols = &syzuc
+var DescribedServer_SecurityPolicyName = &skMCL
+var DescribedServer_ServerId = &swZD6
+var DescribedServer_State = &sV0JU
+var DescribedServer_Tags = &svoMt
+var DescribedServer_UserCount = &sexs5
+var DescribedServer_WorkflowDetails = &siofs
+var DescribedServer_StructuredLogDestinations = &sQS3u
+var DescribedServer_S3StorageOptions = &sZUyg
+var DescribedServer_As2ServiceManagedEgressIpAddresses = &sa7k0
+var DescribedServer_IpAddressType = &sjZW6
+
+var DescribedUser = &s1cGZ
+var DescribedUser_Arn = &s57rP
+var DescribedUser_HomeDirectory = &sgwBL
+var DescribedUser_HomeDirectoryMappings = &sGxgp
+var DescribedUser_HomeDirectoryType = &sZVmq
+var DescribedUser_Policy = &sJHR0
+var DescribedUser_PosixProfile = &sdKNk
+var DescribedUser_Role = &sQra5
+var DescribedUser_SshPublicKeys = &sqBpx
+var DescribedUser_Tags = &sUTJB
+var DescribedUser_UserName = &szBGH
+
+var DescribedWebApp = &sS4NK
+var DescribedWebApp_Arn = &ssARk
+var DescribedWebApp_WebAppId = &sS5Xh
+var DescribedWebApp_DescribedIdentityProviderDetails = &sTwOX
+var DescribedWebApp_AccessEndpoint = &sDvDC
+var DescribedWebApp_WebAppEndpoint = &sf41R
+var DescribedWebApp_WebAppUnits = &s8Qfy
+var DescribedWebApp_Tags = &sqIZQ
+var DescribedWebApp_WebAppEndpointPolicy = &s0rcv
+var DescribedWebApp_EndpointType = &sRrAy
+var DescribedWebApp_DescribedEndpointDetails = &sSu5n
+
+var DescribedWebAppCustomization = &s4scy
+var DescribedWebAppCustomization_Arn = &swixW
+var DescribedWebAppCustomization_WebAppId = &s2wid
+var DescribedWebAppCustomization_Title = &sWkSO
+var DescribedWebAppCustomization_LogoFile = &s4XKw
+var DescribedWebAppCustomization_FaviconFile = &soV7C
+
+var DescribedWebAppEndpointDetails = &sNcsU
+var DescribedWebAppEndpointDetails_Vpc = &sIpHi
+
+var DescribedWebAppIdentityProviderDetails = &sK8D2
+var DescribedWebAppIdentityProviderDetails_IdentityCenterConfig = &sfvTd
+
+var DescribedWebAppVpcConfig = &scBCT
+var DescribedWebAppVpcConfig_SubnetIds = &s3F9P
+var DescribedWebAppVpcConfig_VpcId = &sFX8a
+var DescribedWebAppVpcConfig_VpcEndpointId = &sYMiO
+
+var DescribedWorkflow = &s1kMf
+var DescribedWorkflow_Arn = &srdvd
+var DescribedWorkflow_Description = &sWZ7v
+var DescribedWorkflow_Steps = &sJ3n3
+var DescribedWorkflow_OnExceptionSteps = &sgOuo
+var DescribedWorkflow_WorkflowId = &sKAKE
+var DescribedWorkflow_Tags = &sYvSg
+var DescribedWorkflow_StructuredLogDestinations = &svakd
+
+var _Description = &saKgY
+
+var _DirectoryId = &sPvzt
+
+var DirectoryListingOptimization = &smAhX
+var DirectoryListingOptimization_ENABLED = &sr2yt
+var DirectoryListingOptimization_DISABLED = &sh3uW
+
+var Domain = &stoh9
+var Domain_S3 = &sK0nH
+var Domain_EFS = &sJICf
+
+var EfsFileLocation = &srbnd
+var EfsFileLocation_FileSystemId = &sr1Uk
+var EfsFileLocation_Path = &szWSx
+
+var _EfsFileSystemId = &s8gnt
+
+var _EfsPath = &shMDn
+
+var EncryptionAlg = &sYiN1
+var EncryptionAlg_AES128_CBC = &s1ew6
+var EncryptionAlg_AES192_CBC = &sEQBw
+var EncryptionAlg_AES256_CBC = &sx0ov
+var EncryptionAlg_DES_EDE3_CBC = &skoki
+var EncryptionAlg_NONE = &sEzyf
+
+var EncryptionType = &sg8Uk
+var EncryptionType_PGP = &s8m9m
+
+var EndpointDetails = &sztjK
+var EndpointDetails_AddressAllocationIds = &s6VCb
+var EndpointDetails_SubnetIds = &sldN6
+var EndpointDetails_VpcEndpointId = &s5I1m
+var EndpointDetails_VpcId = &s20hQ
+var EndpointDetails_SecurityGroupIds = &s4LKJ
+
+var EndpointType = &sRWh6
+var EndpointType_PUBLIC = &s6ZBJ
+var EndpointType_VPC = &sv7vF
+var EndpointType_VPC_ENDPOINT = &smNJC
+
+var EnforceMessageSigningType = &s0wQv
+var EnforceMessageSigningType_ENABLED = &s69KK
+var EnforceMessageSigningType_DISABLED = &sLEtJ
+
+var ExecutionError = &sVl8z
+var ExecutionError_Type = &sdQSR
+var ExecutionError_Message = &s33F8
+
+var _ExecutionErrorMessage = &sJEsi
+
+var ExecutionErrorType = &shoDq
+var ExecutionErrorType_PERMISSION_DENIED = &sDv5m
+var ExecutionErrorType_CUSTOM_STEP_FAILED = &sJzJ2
+var ExecutionErrorType_THROTTLED = &slA8X
+var ExecutionErrorType_ALREADY_EXISTS = &sibLm
+var ExecutionErrorType_NOT_FOUND = &sVM1x
+var ExecutionErrorType_BAD_REQUEST = &sXpaV
+var ExecutionErrorType_TIMEOUT = &sJQkv
+var ExecutionErrorType_INTERNAL_SERVER_ERROR = &str6H
+
+var _ExecutionId = &sB34E
+
+var ExecutionResults = &sACwi
+var ExecutionResults_Steps = &s8YHE
+var ExecutionResults_OnExceptionSteps = &sDEl0
+
+var ExecutionStatus = &s8877
+var ExecutionStatus_IN_PROGRESS = &sKJBG
+var ExecutionStatus_COMPLETED = &sMcSI
+var ExecutionStatus_EXCEPTION = &sN8qL
+var ExecutionStatus_HANDLING_EXCEPTION = &sgCTb
+
+var ExecutionStepResult = &sSnRr
+var ExecutionStepResult_StepType = &sOvnR
+var ExecutionStepResult_Outputs = &sgkvq
+var ExecutionStepResult_Error = &s4vV9
+
+var _ExecutionStepResults = &slsUG
+var _ExecutionStepResults_member = &soRHe
+
+var _ExternalId = &sAbOw
+
+var _FailureCode = &sMrN8
+
+var FileLocation = &sicPu
+var FileLocation_S3FileLocation = &sNTXs
+var FileLocation_EfsFileLocation = &so4dM
+
+var _FilePath = &svDVM
+
+var _FilePaths = &s33Tl
+var _FilePaths_member = &sJvh8
+
+var _Fips = &sAEFU
+
+var _Function = &s4hrF
+
+var _HomeDirectory = &s6dwA
+
+var HomeDirectoryMapEntry = &sLNDW
+var HomeDirectoryMapEntry_Entry = &sRABs
+var HomeDirectoryMapEntry_Target = &sS7YC
+var HomeDirectoryMapEntry_Type = &sSIvB
+
+var _HomeDirectoryMappings = &soXX5
+var _HomeDirectoryMappings_member = &sb1xY
+
+var HomeDirectoryType = &sUtzL
+var HomeDirectoryType_PATH = &s3Ht9
+var HomeDirectoryType_LOGICAL = &sifN8
+
+var _HostKey = &s4Xjz
+
+var _HostKeyDescription = &sywuO
+
+var _HostKeyFingerprint = &sy3jN
+
+var _HostKeyId = &sme5y
+
+var HostKeyStorageType = &sIPiz
+var HostKeyStorageType_SERVICE_MANAGED = &sQKJ6
+var HostKeyStorageType_SECRETS_MANAGER = &s7zEp
+
+var _HostKeyType = &s2Hiv
+
+var _IdentityCenterApplicationArn = &sKj5w
+
+var IdentityCenterConfig = &sLTuD
+var IdentityCenterConfig_InstanceArn = &sm4yg
+var IdentityCenterConfig_Role = &sr8fi
+
+var _IdentityCenterInstanceArn = &sv5Zx
+
+var IdentityProviderDetails = &sJ9ci
+var IdentityProviderDetails_Url = &slwjt
+var IdentityProviderDetails_InvocationRole = &sTi0Q
+var IdentityProviderDetails_DirectoryId = &sqHzA
+var IdentityProviderDetails_Function = &sQIQi
+var IdentityProviderDetails_SftpAuthenticationMethods = &slKNs
+
+var IdentityProviderType = &s0UrI
+var IdentityProviderType_SERVICE_MANAGED = &s0BVl
+var IdentityProviderType_API_GATEWAY = &sVYHy
+var IdentityProviderType_AWS_DIRECTORY_SERVICE = &s9NQS
+var IdentityProviderType_AWS_LAMBDA = &sirBM
+
+var InputFileLocation = &s0NG2
+var InputFileLocation_S3FileLocation = &sFJQY
+var InputFileLocation_EfsFileLocation = &s6Khw
+
+var InternalServiceError = &sZjCX
+var InternalServiceError_Message = &sQ7j7
+
+var InvalidNextTokenException = &s5b4x
+var InvalidNextTokenException_Message = &sWWNk
+
+var InvalidRequestException = &sZR0K
+var InvalidRequestException_Message = &siqIo
+
+var IpAddressType = &s13cx
+var IpAddressType_IPV4 = &sl5bP
+var IpAddressType_DUALSTACK = &sJk9K
+
+var _KmsKey = &syG8G
+
+var ListedAccess = &svouN
+var ListedAccess_HomeDirectory = &s0lWx
+var ListedAccess_HomeDirectoryType = &sF3DO
+var ListedAccess_Role = &sf2kQ
+var ListedAccess_ExternalId = &saX49
+
+var _ListedAccesses = &s8akR
+var _ListedAccesses_member = &sLQUX
+
+var ListedAgreement = &sQ0Ah
+var ListedAgreement_Arn = &sotcw
+var ListedAgreement_AgreementId = &sXl11
+var ListedAgreement_Description = &sFkWL
+var ListedAgreement_Status = &swHuK
+var ListedAgreement_ServerId = &sS9PQ
+var ListedAgreement_LocalProfileId = &spovr
+var ListedAgreement_PartnerProfileId = &sKqXh
+
+var _ListedAgreements = &s1agT
+var _ListedAgreements_member = &sQJQ8
+
+var ListedCertificate = &snvsX
+var ListedCertificate_Arn = &sUjTV
+var ListedCertificate_CertificateId = &sLFsU
+var ListedCertificate_Usage = &sCPhB
+var ListedCertificate_Status = &ssjJV
+var ListedCertificate_ActiveDate = &sKzWo
+var ListedCertificate_InactiveDate = &szFZj
+var ListedCertificate_Type = &sbQsB
+var ListedCertificate_Description = &s8nHV
+
+var _ListedCertificates = &sIc3X
+var _ListedCertificates_member = &sjZMA
+
+var ListedConnector = &sQYzE
+var ListedConnector_Arn = &sKdHV
+var ListedConnector_ConnectorId = &sTxUK
+var ListedConnector_Url = &soREr
+
+var _ListedConnectors = &slQV0
+var _ListedConnectors_member = &sVWdm
+
+var ListedExecution = &sMFCu
+var ListedExecution_ExecutionId = &sYMrN
+var ListedExecution_InitialFileLocation = &sXnBl
+var ListedExecution_ServiceMetadata = &s6nTC
+var ListedExecution_Status = &sKNAn
+
+var _ListedExecutions = &sUIRM
+var _ListedExecutions_member = &sce32
+
+var ListedHostKey = &s0xu0
+var ListedHostKey_Arn = &sD200
+var ListedHostKey_HostKeyId = &sUQ7i
+var ListedHostKey_Fingerprint = &sj8tb
+var ListedHostKey_Description = &sOO6K
+var ListedHostKey_Type = &sYCkW
+var ListedHostKey_DateImported = &sgEbO
+var ListedHostKey_StorageType = &sO8e6
+var ListedHostKey_SecretId = &sJ09D
+
+var _ListedHostKeys = &snpxz
+var _ListedHostKeys_member = &sf66i
+
+var ListedProfile = &sXSqW
+var ListedProfile_Arn = &sNVU3
+var ListedProfile_ProfileId = &snY2v
+var ListedProfile_As2Id = &sfTww
+var ListedProfile_ProfileType = &s4qb3
+
+var _ListedProfiles = &sq3F2
+var _ListedProfiles_member = &sVtbN
+
+var ListedServer = &s9iYq
+var ListedServer_Arn = &sWIwN
+var ListedServer_Domain = &smBcU
+var ListedServer_IdentityProviderType = &sCyST
+var ListedServer_EndpointType = &sO26z
+var ListedServer_LoggingRole = &s8t97
+var ListedServer_ServerId = &sTcrW
+var ListedServer_State = &sj4db
+var ListedServer_UserCount = &sRkiq
+
+var _ListedServers = &sNXFU
+var _ListedServers_member = &sC7w4
+
+var ListedUser = &sPYCg
+var ListedUser_Arn = &sktfZ
+var ListedUser_HomeDirectory = &sYhQY
+var ListedUser_HomeDirectoryType = &sB6z5
+var ListedUser_Role = &sFpa4
+var ListedUser_SshPublicKeyCount = &sd8J6
+var ListedUser_UserName = &syquM
+
+var _ListedUsers = &sTzjq
+var _ListedUsers_member = &sfhva
+
+var ListedWebApp = &s9vm6
+var ListedWebApp_Arn = &sacaF
+var ListedWebApp_WebAppId = &sOg5D
+var ListedWebApp_AccessEndpoint = &sWFqp
+var ListedWebApp_WebAppEndpoint = &sevvC
+var ListedWebApp_EndpointType = &sAvZv
+
+var _ListedWebApps = &sYskO
+var _ListedWebApps_member = &spiZ1
+
+var ListedWorkflow = &sjjHf
+var ListedWorkflow_WorkflowId = &sIT85
+var ListedWorkflow_Description = &seq0k
+var ListedWorkflow_Arn = &sWePg
+
+var _ListedWorkflows = &sAx0G
+var _ListedWorkflows_member = &s23n9
+
+var _ListingId = &sKnS1
+
+var LoggingConfiguration = &sNNZy
+var LoggingConfiguration_LoggingRole = &sPvTO
+var LoggingConfiguration_LogGroupName = &s088R
+
+var _LogGroupName = &sVpG3
+
+var _MapEntry = &s5rKF
+
+var _MapTarget = &sWhin
+
+var MapType = &seJgX
+var MapType_FILE = &ssYRN
+var MapType_DIRECTORY = &sdH9u
+
+var _MaxConcurrentConnections = &sPF5w
+
+var _MaxItems = &sW6iw
+
+var _MaxResults = &sXYwW
+
+var MdnResponse = &su0LZ
+var MdnResponse_SYNC = &s5auo
+var MdnResponse_NONE = &sA675
+var MdnResponse_ASYNC = &s1VS0
+
+var MdnSigningAlg = &sv0Hf
+var MdnSigningAlg_SHA256 = &shtoc
+var MdnSigningAlg_SHA384 = &s9IfJ
+var MdnSigningAlg_SHA512 = &sBE7J
+var MdnSigningAlg_SHA1 = &s36IM
+var MdnSigningAlg_NONE = &s7A13
+var MdnSigningAlg_DEFAULT = &shsN7
+
+var _Message = &sJJJN
+
+var _MessageSubject = &sfipv
+
+var _MoveId = &sY9QM
+
+var _NextToken = &sEW8R
+
+var _NullableRole = &s0ZnU
+
+var _OnPartialUploadWorkflowDetails = &sfc4n
+var _OnPartialUploadWorkflowDetails_member = &svP1d
+
+var _OnUploadWorkflowDetails = &sA1wk
+var _OnUploadWorkflowDetails_member = &sZIcF
+
+var _OutputFileName = &sSSJE
+
+var OverwriteExisting = &svWvz
+var OverwriteExisting_TRUE = &snf8W
+var OverwriteExisting_FALSE = &s17pj
+
+var _PassiveIp = &sd3GT
+
+var _Policy = &sSqGL
+
+var _PosixId = &skkdC
+
+var PosixProfile = &s491x
+var PosixProfile_Uid = &s87K0
+var PosixProfile_Gid = &sYBWv
+var PosixProfile_SecondaryGids = &s5tm4
+
+var _PostAuthenticationLoginBanner = &sxlRR
+
+var _PreAuthenticationLoginBanner = &svgLM
+
+var PreserveContentType = &sNRJ0
+var PreserveContentType_ENABLED = &sv9d1
+var PreserveContentType_DISABLED = &sOrrF
+
+var PreserveFilenameType = &ssTbN
+var PreserveFilenameType_ENABLED = &sq7nC
+var PreserveFilenameType_DISABLED = &smj3m
+
+var _PrivateKeyType = &so3wQ
+
+var _ProfileId = &sR666
+
+var ProfileType = &sgs5q
+var ProfileType_LOCAL = &sUo3D
+var ProfileType_PARTNER = &sOFEM
+
+var Protocol = &sfxsP
+var Protocol_SFTP = &sMpaV
+var Protocol_FTP = &sKjiq
+var Protocol_FTPS = &sEWEh
+var Protocol_AS2 = &s0svJ
+
+var ProtocolDetails = &s1Bw9
+var ProtocolDetails_PassiveIp = &sf8AX
+var ProtocolDetails_TlsSessionResumptionMode = &sySCu
+var ProtocolDetails_SetStatOption = &sfLuh
+var ProtocolDetails_SftpPorts = &shRLr
+var ProtocolDetails_As2Transports = &sfDIc
+var ProtocolDetails_ProxyConfig = &sHGAz
+
+var _Protocols = &svSn0
+var _Protocols_member = &sEZvk
+
+var ProxyConfig = &sxrUt
+var ProxyConfig_SftpMode = &sWjSk
+
+var ProxyMode = &ssrgj
+var ProxyMode_NONE = &sThSy
+var ProxyMode_PROXY_PROTOCOL_V2_ENFORCED = &scpJK
+
+var _Resource = &syLCJ
+
+var ResourceExistsException = &snCBK
+var ResourceExistsException_Message = &suSfW
+var ResourceExistsException_Resource = &sxGGC
+var ResourceExistsException_ResourceType = &st6GG
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+var ResourceNotFoundException_Resource = &sw9lH
+var ResourceNotFoundException_ResourceType = &szgDS
+
+var _ResourceType = &sgfo9
+
+var _Response = &siijf
+
+var _RetryAfterSeconds = &sidPf
+
+var _Role = &sNK8M
+
+var _S3Bucket = &sQbiU
+
+var _S3Etag = &sMs7N
+
+var S3FileLocation = &szeCf
+var S3FileLocation_Bucket = &sge87
+var S3FileLocation_Key = &sq69j
+var S3FileLocation_VersionId = &sdt0b
+var S3FileLocation_Etag = &sYIRW
+
+var S3InputFileLocation = &sS2zV
+var S3InputFileLocation_Bucket = &sXJWX
+var S3InputFileLocation_Key = &sVfVH
+
+var _S3Key = &sy6pM
+
+var S3StorageOptions = &sLKDl
+var S3StorageOptions_DirectoryListingOptimization = &sCDn4
+
+var S3Tag = &sjBST
+var S3Tag_Key = &sWOoj
+var S3Tag_Value = &sQW8B
+
+var _S3TagKey = &so6uC
+
+var _S3Tags = &sHYtS
+var _S3Tags_member = &sTsK9
+
+var _S3TagValue = &snPmE
+
+var _S3VersionId = &skCyq
+
+var _SecondaryGids = &srCN0
+var _SecondaryGids_member = &sJNIc
+
+var _SecretId = &suP5G
+
+var _SecretVersionStage = &sGKlQ
+
+var _SecretVersionStageList = &sqmcF
+var _SecretVersionStageList_member = &s0kbN
+
+var _SecurityGroupId = &sGTa8
+
+var _SecurityGroupIds = &sP7pJ
+var _SecurityGroupIds_member = &s0WCH
+
+var _SecurityPolicyName = &so3rO
+
+var _SecurityPolicyNames = &scqKL
+var _SecurityPolicyNames_member = &s3KAU
+
+var _SecurityPolicyOption = &sD8iC
+
+var _SecurityPolicyOptions = &s2yLg
+var _SecurityPolicyOptions_member = &s92FQ
+
+var SecurityPolicyProtocol = &scpHf
+var SecurityPolicyProtocol_SFTP = &s0S2x
+var SecurityPolicyProtocol_FTPS = &scpUf
+
+var _SecurityPolicyProtocols = &s3Hap
+var _SecurityPolicyProtocols_member = &sogwK
+
+var SecurityPolicyResourceType = &sxAJy
+var SecurityPolicyResourceType_SERVER = &sAmgX
+var SecurityPolicyResourceType_CONNECTOR = &shaDJ
+
+var _ServerId = &sts7k
+
+var _ServiceErrorMessage = &s5qlG
+
+var _ServiceManagedEgressIpAddress = &sKLof
+
+var _ServiceManagedEgressIpAddresses = &sPzhY
+var _ServiceManagedEgressIpAddresses_member = &stBIR
+
+var ServiceMetadata = &s3TTD
+var ServiceMetadata_UserDetails = &s3QyZ
+
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_Message = &sdz7I
+
+var _SessionId = &sm8VT
+
+var SetStatOption = &sVBy6
+var SetStatOption_DEFAULT = &sXfpo
+var SetStatOption_ENABLE_NO_OP = &sk00Q
+
+var SftpAuthenticationMethods = &sMe1W
+var SftpAuthenticationMethods_PASSWORD = &sHmo4
+var SftpAuthenticationMethods_PUBLIC_KEY = &sjIPK
+var SftpAuthenticationMethods_PUBLIC_KEY_OR_PASSWORD = &ssIQR
+var SftpAuthenticationMethods_PUBLIC_KEY_AND_PASSWORD = &sxNrG
+
+var SftpConnectorConfig = &sAauH
+var SftpConnectorConfig_UserSecretId = &splxL
+var SftpConnectorConfig_TrustedHostKeys = &sD4H6
+var SftpConnectorConfig_MaxConcurrentConnections = &sPIe5
+var SftpConnectorConfig_OrderedUserSecretVersionStages = &sI2yb
+
+var SftpConnectorConnectionDetails = &sDIKn
+var SftpConnectorConnectionDetails_HostKey = &sZ2sB
+
+var _SftpConnectorHostKey = &skYqj
+
+var _SftpConnectorTrustedHostKey = &sjcvh
+
+var _SftpConnectorTrustedHostKeyList = &smBae
+var _SftpConnectorTrustedHostKeyList_member = &sjZZL
+
+var _SftpPort = &s5COC
+
+var _SftpPorts = &seN28
+var _SftpPorts_member = &smiOK
+
+var SftpPortWithOptions = &sMRWA
+var SftpPortWithOptions_SftpPort = &sHWrC
+var SftpPortWithOptions_CommunicationMode = &s5vLN
+
+var SigningAlg = &sJWYW
+var SigningAlg_SHA256 = &sd53C
+var SigningAlg_SHA384 = &szdOJ
+var SigningAlg_SHA512 = &ssPv4
+var SigningAlg_SHA1 = &sLtRt
+var SigningAlg_NONE = &sQk0q
+
+var _SourceFileLocation = &siYwt
+
+var _SourceIp = &s8tq8
+
+var SshPublicKey = &soWSL
+var SshPublicKey_DateImported = &sTfft
+var SshPublicKey_SshPublicKeyBody = &soxle
+var SshPublicKey_SshPublicKeyId = &sXxQ9
+
+var _SshPublicKeyBody = &sxZMK
+
+var _SshPublicKeyCount = &sg6BG
+
+var _SshPublicKeyId = &sieCL
+
+var _SshPublicKeys = &svC2L
+var _SshPublicKeys_member = &s8pbD
+
+var State = &sinni
+var State_OFFLINE = &sf3Bd
+var State_ONLINE = &sod71
+var State_STARTING = &sPoyR
+var State_STOPPING = &skMxu
+var State_START_FAILED = &sGxgG
+var State_STOP_FAILED = &skVKx
+
+var _Status = &sMUhg
+
+var _StatusCode = &sQ7cK
+
+var _StepResultOutputsJson = &sDqCU
+
+var _StructuredLogDestinations = &s8uci
+var _StructuredLogDestinations_member = &sQb0F
+
+var _SubnetId = &speDF
+
+var _SubnetIds = &sOzZV
+var _SubnetIds_member = &svkqu
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _Tags = &soKcR
+var _Tags_member = &sgBAt
+
+var TagStepDetails = &sxdCF
+var TagStepDetails_Name = &sGTe7
+var TagStepDetails_Tags = &sQs3D
+var TagStepDetails_SourceFileLocation = &sQq3A
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_RetryAfterSeconds = &sYM1G
+
+var TlsSessionResumptionMode = &si11g
+var TlsSessionResumptionMode_DISABLED = &syMxr
+var TlsSessionResumptionMode_ENABLED = &sDxTu
+var TlsSessionResumptionMode_ENFORCED = &sAsjm
+
+var _TransferId = &saXJX
+
+var TransferTableStatus = &suDH1
+var TransferTableStatus_QUEUED = &saI1k
+var TransferTableStatus_IN_PROGRESS = &s9sJu
+var TransferTableStatus_COMPLETED = &sAGYq
+var TransferTableStatus_FAILED = &s9CTN
+
+var UpdateConnectorEgressConfig = &s7Ccb
+var UpdateConnectorEgressConfig_VpcLattice = &sE62z
+
+var UpdateConnectorVpcLatticeEgressConfig = &spAMn
+var UpdateConnectorVpcLatticeEgressConfig_ResourceConfigurationArn = &sQcbP
+var UpdateConnectorVpcLatticeEgressConfig_PortNumber = &s5m4o
+
+var UpdateWebAppEndpointDetails = &si2hE
+var UpdateWebAppEndpointDetails_Vpc = &s3Zyz
+
+var UpdateWebAppIdentityCenterConfig = &s8hUV
+var UpdateWebAppIdentityCenterConfig_Role = &s6tec
+
+var UpdateWebAppIdentityProviderDetails = &scql4
+var UpdateWebAppIdentityProviderDetails_IdentityCenterConfig = &sYfFp
+
+var UpdateWebAppVpcConfig = &spbw3
+var UpdateWebAppVpcConfig_SubnetIds = &sVukn
+var UpdateWebAppVpcConfig_IpAddressType = &soJdq
+
+var _Url = &s0vDA
+
+var _UserCount = &sgxfy
+
+var UserDetails = &shaCY
+var UserDetails_UserName = &sp56H
+var UserDetails_ServerId = &syxPM
+var UserDetails_SessionId = &sWS1U
+
+var _UserName = &sc8tB
+
+var _UserPassword = &sPsI9
+
+var _VpcEndpointId = &sFV0Q
+
+var _VpcId = &sbhaQ
+
+var _VpcLatticeResourceConfigurationArn = &s8AOM
+
+var _WebAppAccessEndpoint = &sztKH
+
+var _WebAppEndpoint = &s0yju
+
+var WebAppEndpointDetails = &sVRXy
+var WebAppEndpointDetails_Vpc = &skBqG
+
+var WebAppEndpointPolicy = &sCh54
+var WebAppEndpointPolicy_FIPS = &s9TJJ
+var WebAppEndpointPolicy_STANDARD = &sGiYk
+
+var WebAppEndpointType = &sNG7F
+var WebAppEndpointType_PUBLIC = &srjZX
+var WebAppEndpointType_VPC = &stXRv
+
+var _WebAppFaviconFile = &sImSt
+
+var _WebAppId = &slqKU
+
+var WebAppIdentityProviderDetails = &sKAM2
+var WebAppIdentityProviderDetails_IdentityCenterConfig = &s9SO2
+
+var _WebAppLogoFile = &sT8Pe
+
+var _WebAppTitle = &sMv5H
+
+var _WebAppUnitCount = &stDga
+
+var WebAppUnits = &s1HFx
+var WebAppUnits_Provisioned = &s3nHp
+
+var WebAppVpcConfig = &skMsR
+var WebAppVpcConfig_SubnetIds = &sDDfG
+var WebAppVpcConfig_VpcId = &sPQX3
+var WebAppVpcConfig_SecurityGroupIds = &s1Cj9
+var WebAppVpcConfig_IpAddressType = &saOZR
+
+var WebAppVpcEndpointIpAddressType = &sMjqU
+var WebAppVpcEndpointIpAddressType_IPV4 = &szgf4
+var WebAppVpcEndpointIpAddressType_DUALSTACK = &sIhOb
+
+var _WorkflowDescription = &sg7Ww
+
+var WorkflowDetail = &sGkLy
+var WorkflowDetail_WorkflowId = &sto80
+var WorkflowDetail_ExecutionRole = &sM4Oh
+
+var WorkflowDetails = &siIOK
+var WorkflowDetails_OnUpload = &swbgN
+var WorkflowDetails_OnPartialUpload = &sOIoe
+
+var _WorkflowId = &sITQ9
+
+var WorkflowStep = &sjVf7
+var WorkflowStep_Type = &s36an
+var WorkflowStep_CopyStepDetails = &s2dBY
+var WorkflowStep_CustomStepDetails = &suPoU
+var WorkflowStep_DeleteStepDetails = &scdGD
+var WorkflowStep_TagStepDetails = &sja5J
+var WorkflowStep_DecryptStepDetails = &sk3FV
+
+var _WorkflowStepName = &sKYa4
+
+var _WorkflowSteps = &skSSK
+var _WorkflowSteps_member = &swuE0
+
+var WorkflowStepType = &sUdWC
+var WorkflowStepType_COPY = &sDRhs
+var WorkflowStepType_CUSTOM = &saGn2
+var WorkflowStepType_TAG = &sDPt0
+var WorkflowStepType_DELETE = &s5A2h
+var WorkflowStepType_DECRYPT = &sXT6E
+
+var CreateAccessRequest = &sA65B
+var CreateAccessRequest_HomeDirectory = &sGxyz
+var CreateAccessRequest_HomeDirectoryType = &su7rz
+var CreateAccessRequest_HomeDirectoryMappings = &ssG27
+var CreateAccessRequest_Policy = &sEe9w
+var CreateAccessRequest_PosixProfile = &sWjQZ
+var CreateAccessRequest_Role = &scRYL
+var CreateAccessRequest_ServerId = &s9s1b
+var CreateAccessRequest_ExternalId = &sEsCg
+
+var CreateAccessResponse = &sj1Su
+var CreateAccessResponse_ServerId = &sEBeX
+var CreateAccessResponse_ExternalId = &sQb76
+
+var CreateAgreementRequest = &sItEH
+var CreateAgreementRequest_Description = &sDWXQ
+var CreateAgreementRequest_ServerId = &sW1fs
+var CreateAgreementRequest_LocalProfileId = &sgfih
+var CreateAgreementRequest_PartnerProfileId = &sKHSo
+var CreateAgreementRequest_BaseDirectory = &sTqgs
+var CreateAgreementRequest_AccessRole = &smhEV
+var CreateAgreementRequest_Status = &sYh4N
+var CreateAgreementRequest_Tags = &sOfUV
+var CreateAgreementRequest_PreserveFilename = &sRIWI
+var CreateAgreementRequest_EnforceMessageSigning = &s7dUd
+var CreateAgreementRequest_CustomDirectories = &sVuJ6
+
+var CreateAgreementResponse = &sxZKV
+var CreateAgreementResponse_AgreementId = &sTBdX
+
+var CreateConnectorRequest = &sinHW
+var CreateConnectorRequest_Url = &sJUtV
+var CreateConnectorRequest_As2Config = &swko0
+var CreateConnectorRequest_AccessRole = &sDqDl
+var CreateConnectorRequest_LoggingRole = &sjy1p
+var CreateConnectorRequest_Tags = &sWbu9
+var CreateConnectorRequest_SftpConfig = &slvMH
+var CreateConnectorRequest_SecurityPolicyName = &s4qg0
+var CreateConnectorRequest_EgressConfig = &sKXBf
+var CreateConnectorRequest_IpAddressType = &sZM7E
+
+var CreateConnectorResponse = &sXQs6
+var CreateConnectorResponse_ConnectorId = &sW7sJ
+
+var CreateProfileRequest = &sNDyq
+var CreateProfileRequest_As2Id = &sUsli
+var CreateProfileRequest_ProfileType = &sbNOh
+var CreateProfileRequest_CertificateIds = &sIknY
+var CreateProfileRequest_Tags = &sG5qD
+
+var CreateProfileResponse = &sccHd
+var CreateProfileResponse_ProfileId = &smCEQ
+
+var CreateServerRequest = &sMuqG
+var CreateServerRequest_Certificate = &skLQd
+var CreateServerRequest_Domain = &sEaIp
+var CreateServerRequest_EndpointDetails = &sitJR
+var CreateServerRequest_EndpointType = &sPQ5o
+var CreateServerRequest_HostKey = &sqGlv
+var CreateServerRequest_IdentityProviderDetails = &sqwL1
+var CreateServerRequest_IdentityProviderType = &s8su0
+var CreateServerRequest_LoggingRole = &szGof
+var CreateServerRequest_PostAuthenticationLoginBanner = &sYxrm
+var CreateServerRequest_PreAuthenticationLoginBanner = &su983
+var CreateServerRequest_Protocols = &sRASD
+var CreateServerRequest_ProtocolDetails = &snpOM
+var CreateServerRequest_SecurityPolicyName = &sDifc
+var CreateServerRequest_Tags = &s36S4
+var CreateServerRequest_WorkflowDetails = &sAAx9
+var CreateServerRequest_StructuredLogDestinations = &sMnVS
+var CreateServerRequest_S3StorageOptions = &s7ZdA
+var CreateServerRequest_IpAddressType = &sbWjC
+var CreateServerRequest_HostKeyStorageType = &s3qXq
+
+var CreateServerResponse = &soyzH
+var CreateServerResponse_ServerId = &sTwGo
+
+var CreateUserRequest = &s76RU
+var CreateUserRequest_HomeDirectory = &shQve
+var CreateUserRequest_HomeDirectoryType = &suap5
+var CreateUserRequest_HomeDirectoryMappings = &skDA1
+var CreateUserRequest_Policy = &soGOk
+var CreateUserRequest_PosixProfile = &sEZBl
+var CreateUserRequest_Role = &sWibF
+var CreateUserRequest_ServerId = &sW5qm
+var CreateUserRequest_SshPublicKeyBody = &shr2E
+var CreateUserRequest_Tags = &syC9e
+var CreateUserRequest_UserName = &sHkbW
+
+var CreateUserResponse = &sxypG
+var CreateUserResponse_ServerId = &s0f1G
+var CreateUserResponse_UserName = &sgXr9
+
+var CreateWebAppRequest = &stC0h
+var CreateWebAppRequest_IdentityProviderDetails = &sFEeS
+var CreateWebAppRequest_AccessEndpoint = &shMZ0
+var CreateWebAppRequest_WebAppUnits = &sg5JL
+var CreateWebAppRequest_Tags = &sHKF7
+var CreateWebAppRequest_WebAppEndpointPolicy = &sYruQ
+var CreateWebAppRequest_EndpointDetails = &sUKRu
+
+var CreateWebAppResponse = &s6vHI
+var CreateWebAppResponse_WebAppId = &sNhg6
+
+var CreateWorkflowRequest = &sbh9n
+var CreateWorkflowRequest_Description = &sDRn5
+var CreateWorkflowRequest_Steps = &s19jy
+var CreateWorkflowRequest_OnExceptionSteps = &sJjKu
+var CreateWorkflowRequest_Tags = &sGQ75
+var CreateWorkflowRequest_StructuredLogDestinations = &s18n5
+
+var CreateWorkflowResponse = &sD6DE
+var CreateWorkflowResponse_WorkflowId = &sFWIZ
+
+var DeleteAccessRequest = &sq7PM
+var DeleteAccessRequest_ServerId = &s93Uf
+var DeleteAccessRequest_ExternalId = &sAaYy
+
+var DeleteAgreementRequest = &suI2q
+var DeleteAgreementRequest_AgreementId = &sHRvi
+var DeleteAgreementRequest_ServerId = &sMxRo
+
+var DeleteCertificateRequest = &sINqt
+var DeleteCertificateRequest_CertificateId = &sCJJH
+
+var DeleteConnectorRequest = &s6JVq
+var DeleteConnectorRequest_ConnectorId = &sjhOQ
+
+var DeleteHostKeyRequest = &sU6zy
+var DeleteHostKeyRequest_ServerId = &suGsa
+var DeleteHostKeyRequest_HostKeyId = &slT5O
+
+var DeleteProfileRequest = &sADPp
+var DeleteProfileRequest_ProfileId = &sY3m5
+
+var DeleteServerRequest = &sXMPB
+var DeleteServerRequest_ServerId = &s8DNB
+
+var DeleteSshPublicKeyRequest = &s29zs
+var DeleteSshPublicKeyRequest_ServerId = &sYpdv
+var DeleteSshPublicKeyRequest_SshPublicKeyId = &ssQgq
+var DeleteSshPublicKeyRequest_UserName = &sJLqu
+
+var DeleteUserRequest = &sVr6d
+var DeleteUserRequest_ServerId = &s6Yho
+var DeleteUserRequest_UserName = &sICw5
+
+var DeleteWebAppCustomizationRequest = &sc49m
+var DeleteWebAppCustomizationRequest_WebAppId = &sfMsu
+
+var DeleteWebAppRequest = &sejNc
+var DeleteWebAppRequest_WebAppId = &s7cP8
+
+var DeleteWorkflowRequest = &sUFwi
+var DeleteWorkflowRequest_WorkflowId = &sGjWE
+
+var DescribeAccessRequest = &sVvFb
+var DescribeAccessRequest_ServerId = &s6zZP
+var DescribeAccessRequest_ExternalId = &s66bC
+
+var DescribeAccessResponse = &s4bTK
+var DescribeAccessResponse_ServerId = &sBj10
+var DescribeAccessResponse_Access = &sMzNB
+
+var DescribeAgreementRequest = &sMRcj
+var DescribeAgreementRequest_AgreementId = &s1Y9Z
+var DescribeAgreementRequest_ServerId = &srTkT
+
+var DescribeAgreementResponse = &s7hvZ
+var DescribeAgreementResponse_Agreement = &sb7f5
+
+var DescribeCertificateRequest = &svVWh
+var DescribeCertificateRequest_CertificateId = &sfCW0
+
+var DescribeCertificateResponse = &sTWEn
+var DescribeCertificateResponse_Certificate = &s03WA
+
+var DescribeConnectorRequest = &sW6aD
+var DescribeConnectorRequest_ConnectorId = &sM1Tt
+
+var DescribeConnectorResponse = &szSB4
+var DescribeConnectorResponse_Connector = &suifQ
+
+var DescribeExecutionRequest = &sJB3c
+var DescribeExecutionRequest_ExecutionId = &sUvLR
+var DescribeExecutionRequest_WorkflowId = &syoyG
+
+var DescribeExecutionResponse = &ss2Mr
+var DescribeExecutionResponse_WorkflowId = &sxm5Y
+var DescribeExecutionResponse_Execution = &suL1E
+
+var DescribeHostKeyRequest = &sonra
+var DescribeHostKeyRequest_ServerId = &sIMPm
+var DescribeHostKeyRequest_HostKeyId = &s7ZJu
+
+var DescribeHostKeyResponse = &sfsAj
+var DescribeHostKeyResponse_HostKey = &s0QP1
+
+var DescribeProfileRequest = &s6b6s
+var DescribeProfileRequest_ProfileId = &sV8ex
+
+var DescribeProfileResponse = &sezln
+var DescribeProfileResponse_Profile = &sA9mB
+
+var DescribeSecurityPolicyRequest = &sMO9p
+var DescribeSecurityPolicyRequest_SecurityPolicyName = &ssIqd
+
+var DescribeSecurityPolicyResponse = &snxrp
+var DescribeSecurityPolicyResponse_SecurityPolicy = &s37aS
+
+var DescribeServerRequest = &siuPu
+var DescribeServerRequest_ServerId = &smUEF
+
+var DescribeServerResponse = &srmGa
+var DescribeServerResponse_Server = &s96MK
+
+var DescribeUserRequest = &sfXMS
+var DescribeUserRequest_ServerId = &smLK9
+var DescribeUserRequest_UserName = &s1W7a
+
+var DescribeUserResponse = &sSh2r
+var DescribeUserResponse_ServerId = &sknKq
+var DescribeUserResponse_User = &sG7Ou
+
+var DescribeWebAppCustomizationRequest = &sTigd
+var DescribeWebAppCustomizationRequest_WebAppId = &snFSv
+
+var DescribeWebAppCustomizationResponse = &soVvh
+var DescribeWebAppCustomizationResponse_WebAppCustomization = &sotxF
+
+var DescribeWebAppRequest = &sL7v1
+var DescribeWebAppRequest_WebAppId = &s7Ypl
+
+var DescribeWebAppResponse = &sG9wq
+var DescribeWebAppResponse_WebApp = &sxAnV
+
+var DescribeWorkflowRequest = &sLg1l
+var DescribeWorkflowRequest_WorkflowId = &s4chA
+
+var DescribeWorkflowResponse = &sDu2E
+var DescribeWorkflowResponse_Workflow = &sXh8z
+
+var ImportCertificateRequest = &sZ6Pa
+var ImportCertificateRequest_Usage = &sAlxY
+var ImportCertificateRequest_Certificate = &s5FpA
+var ImportCertificateRequest_CertificateChain = &sQnr1
+var ImportCertificateRequest_PrivateKey = &sQWhp
+var ImportCertificateRequest_ActiveDate = &saNyp
+var ImportCertificateRequest_InactiveDate = &sFYI9
+var ImportCertificateRequest_Description = &smyqZ
+var ImportCertificateRequest_Tags = &sHiHe
+
+var ImportCertificateResponse = &s4wV8
+var ImportCertificateResponse_CertificateId = &sv9Ee
+
+var ImportHostKeyRequest = &s05QU
+var ImportHostKeyRequest_ServerId = &sh2hX
+var ImportHostKeyRequest_HostKeyBody = &sc4VM
+var ImportHostKeyRequest_Description = &sl1zu
+var ImportHostKeyRequest_Tags = &sFc8j
+var ImportHostKeyRequest_StorageType = &sJfYF
+var ImportHostKeyRequest_KmsKey = &s1MtR
+
+var ImportHostKeyResponse = &stO5a
+var ImportHostKeyResponse_ServerId = &snQXq
+var ImportHostKeyResponse_HostKeyId = &shniL
+
+var ImportSshPublicKeyRequest = &stKxO
+var ImportSshPublicKeyRequest_ServerId = &sGNyA
+var ImportSshPublicKeyRequest_SshPublicKeyBody = &sWYYu
+var ImportSshPublicKeyRequest_UserName = &sjxbe
+
+var ImportSshPublicKeyResponse = &sFE67
+var ImportSshPublicKeyResponse_ServerId = &spwNz
+var ImportSshPublicKeyResponse_SshPublicKeyId = &st7MN
+var ImportSshPublicKeyResponse_UserName = &sfh4y
+
+var ListAccessesRequest = &sZnWJ
+var ListAccessesRequest_MaxResults = &sf6BD
+var ListAccessesRequest_NextToken = &sFCZZ
+var ListAccessesRequest_ServerId = &s38o6
+
+var ListAccessesResponse = &sDFAf
+var ListAccessesResponse_NextToken = &s1b4m
+var ListAccessesResponse_ServerId = &sOWhQ
+var ListAccessesResponse_Accesses = &sAlEq
+
+var ListAgreementsRequest = &sCzWT
+var ListAgreementsRequest_MaxResults = &smQQ4
+var ListAgreementsRequest_NextToken = &svO5J
+var ListAgreementsRequest_ServerId = &soenJ
+
+var ListAgreementsResponse = &s79NS
+var ListAgreementsResponse_NextToken = &sHWei
+var ListAgreementsResponse_Agreements = &sX5ca
+
+var ListCertificatesRequest = &spAOy
+var ListCertificatesRequest_MaxResults = &sC0Ur
+var ListCertificatesRequest_NextToken = &sTr3a
+
+var ListCertificatesResponse = &sumKM
+var ListCertificatesResponse_NextToken = &skkqE
+var ListCertificatesResponse_Certificates = &sSVa9
+
+var ListConnectorsRequest = &sCuN3
+var ListConnectorsRequest_MaxResults = &stuQB
+var ListConnectorsRequest_NextToken = &sUtfw
+
+var ListConnectorsResponse = &sK2ce
+var ListConnectorsResponse_NextToken = &sAjyK
+var ListConnectorsResponse_Connectors = &sL1ve
+
+var ListExecutionsRequest = &sMmV5
+var ListExecutionsRequest_MaxResults = &sXdOT
+var ListExecutionsRequest_NextToken = &sZSSW
+var ListExecutionsRequest_WorkflowId = &swBAy
+
+var ListExecutionsResponse = &sRNmz
+var ListExecutionsResponse_NextToken = &sgdR7
+var ListExecutionsResponse_WorkflowId = &s2PBG
+var ListExecutionsResponse_Executions = &s6aRX
+
+var ListFileTransferResultsRequest = &septE
+var ListFileTransferResultsRequest_ConnectorId = &sDqqo
+var ListFileTransferResultsRequest_TransferId = &sWC0O
+var ListFileTransferResultsRequest_NextToken = &sF33a
+var ListFileTransferResultsRequest_MaxResults = &sCs61
+
+var ListFileTransferResultsResponse = &s4SRT
+var ListFileTransferResultsResponse_FileTransferResults = &sPSvW
+var ListFileTransferResultsResponse_NextToken = &sWCzO
+
+var ListHostKeysRequest = &saQUd
+var ListHostKeysRequest_MaxResults = &sNWdP
+var ListHostKeysRequest_NextToken = &sz6I3
+var ListHostKeysRequest_ServerId = &s3Mu7
+
+var ListHostKeysResponse = &s2ABu
+var ListHostKeysResponse_NextToken = &sGvtK
+var ListHostKeysResponse_ServerId = &sxDoX
+var ListHostKeysResponse_HostKeys = &somgz
+
+var ListProfilesRequest = &sXaun
+var ListProfilesRequest_MaxResults = &s5bIL
+var ListProfilesRequest_NextToken = &slMOO
+var ListProfilesRequest_ProfileType = &skRQJ
+
+var ListProfilesResponse = &s3YKp
+var ListProfilesResponse_NextToken = &sNukc
+var ListProfilesResponse_Profiles = &s4w1v
+
+var ListSecurityPoliciesRequest = &s3juf
+var ListSecurityPoliciesRequest_MaxResults = &syq4P
+var ListSecurityPoliciesRequest_NextToken = &sM8WP
+
+var ListSecurityPoliciesResponse = &syUig
+var ListSecurityPoliciesResponse_NextToken = &sI9ez
+var ListSecurityPoliciesResponse_SecurityPolicyNames = &soX8N
+
+var ListServersRequest = &sFu09
+var ListServersRequest_MaxResults = &s0a9f
+var ListServersRequest_NextToken = &sFcED
+
+var ListServersResponse = &sId3b
+var ListServersResponse_NextToken = &sCxpL
+var ListServersResponse_Servers = &sDLFB
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_Arn = &skh7l
+var ListTagsForResourceRequest_MaxResults = &sgT4H
+var ListTagsForResourceRequest_NextToken = &sfPPX
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Arn = &sknFr
+var ListTagsForResourceResponse_NextToken = &sp5cC
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var ListUsersRequest = &sSB9s
+var ListUsersRequest_MaxResults = &sCXLK
+var ListUsersRequest_NextToken = &sajtk
+var ListUsersRequest_ServerId = &sLvrI
+
+var ListUsersResponse = &s8GFG
+var ListUsersResponse_NextToken = &sf8JU
+var ListUsersResponse_ServerId = &s01cY
+var ListUsersResponse_Users = &sXsaM
+
+var ListWebAppsRequest = &seJFt
+var ListWebAppsRequest_MaxResults = &sdNHu
+var ListWebAppsRequest_NextToken = &sQxZc
+
+var ListWebAppsResponse = &sI5Hn
+var ListWebAppsResponse_NextToken = &sTwMu
+var ListWebAppsResponse_WebApps = &s3RNX
+
+var ListWorkflowsRequest = &sRyg3
+var ListWorkflowsRequest_MaxResults = &sQfBO
+var ListWorkflowsRequest_NextToken = &s9YcW
+
+var ListWorkflowsResponse = &ses0E
+var ListWorkflowsResponse_NextToken = &sbuFf
+var ListWorkflowsResponse_Workflows = &sSbf7
+
+var SendWorkflowStepStateRequest = &svi5a
+var SendWorkflowStepStateRequest_WorkflowId = &sgy5c
+var SendWorkflowStepStateRequest_ExecutionId = &s8X42
+var SendWorkflowStepStateRequest_Token = &sNchO
+var SendWorkflowStepStateRequest_Status = &snAE6
+
+var SendWorkflowStepStateResponse = &sVIh6
+
+var StartDirectoryListingRequest = &sChCs
+var StartDirectoryListingRequest_ConnectorId = &scF0Z
+var StartDirectoryListingRequest_RemoteDirectoryPath = &s2Nby
+var StartDirectoryListingRequest_MaxItems = &s0ih2
+var StartDirectoryListingRequest_OutputDirectoryPath = &saOcB
+
+var StartDirectoryListingResponse = &sAp3U
+var StartDirectoryListingResponse_ListingId = &sfCtC
+var StartDirectoryListingResponse_OutputFileName = &s5Kt6
+
+var StartFileTransferRequest = &sh6jW
+var StartFileTransferRequest_ConnectorId = &sSVkY
+var StartFileTransferRequest_SendFilePaths = &spUNh
+var StartFileTransferRequest_RetrieveFilePaths = &sdFdQ
+var StartFileTransferRequest_LocalDirectoryPath = &scjr3
+var StartFileTransferRequest_RemoteDirectoryPath = &s6cRr
+var StartFileTransferRequest_CustomHttpHeaders = &sRO9f
+
+var StartFileTransferResponse = &seIsv
+var StartFileTransferResponse_TransferId = &sAbju
+
+var StartRemoteDeleteRequest = &sKZfm
+var StartRemoteDeleteRequest_ConnectorId = &si4CG
+var StartRemoteDeleteRequest_DeletePath = &s9Fsb
+
+var StartRemoteDeleteResponse = &sVP5T
+var StartRemoteDeleteResponse_DeleteId = &sqIaC
+
+var StartRemoteMoveRequest = &sF6yV
+var StartRemoteMoveRequest_ConnectorId = &sLCj4
+var StartRemoteMoveRequest_SourcePath = &sn8Oj
+var StartRemoteMoveRequest_TargetPath = &sC8il
+
+var StartRemoteMoveResponse = &s7XYo
+var StartRemoteMoveResponse_MoveId = &sB1uO
+
+var StartServerRequest = &s8C6X
+var StartServerRequest_ServerId = &sf3HP
+
+var StopServerRequest = &slWQo
+var StopServerRequest_ServerId = &sEZ4s
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_Arn = &smfFX
+var TagResourceRequest_Tags = &seLaW
+
+var TestConnectionRequest = &sKDGh
+var TestConnectionRequest_ConnectorId = &sKU6p
+
+var TestConnectionResponse = &sVYLn
+var TestConnectionResponse_ConnectorId = &s6iCO
+var TestConnectionResponse_Status = &scZfC
+var TestConnectionResponse_StatusMessage = &sJxya
+var TestConnectionResponse_SftpConnectionDetails = &srkRP
+
+var TestIdentityProviderRequest = &sxJWu
+var TestIdentityProviderRequest_ServerId = &sT3tL
+var TestIdentityProviderRequest_ServerProtocol = &sQXW6
+var TestIdentityProviderRequest_SourceIp = &sLnfq
+var TestIdentityProviderRequest_UserName = &sefFP
+var TestIdentityProviderRequest_UserPassword = &srA7P
+
+var TestIdentityProviderResponse = &s9uCq
+var TestIdentityProviderResponse_Response = &sgi9I
+var TestIdentityProviderResponse_StatusCode = &saxRD
+var TestIdentityProviderResponse_Message = &sTybI
+var TestIdentityProviderResponse_Url = &sfZw8
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_Arn = &sh8JG
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UpdateAccessRequest = &sZmsH
+var UpdateAccessRequest_HomeDirectory = &sqvq9
+var UpdateAccessRequest_HomeDirectoryType = &sx5uj
+var UpdateAccessRequest_HomeDirectoryMappings = &s41Lu
+var UpdateAccessRequest_Policy = &sfZoi
+var UpdateAccessRequest_PosixProfile = &sl9Ut
+var UpdateAccessRequest_Role = &sli0x
+var UpdateAccessRequest_ServerId = &sEBBM
+var UpdateAccessRequest_ExternalId = &seyUR
+
+var UpdateAccessResponse = &sSFUW
+var UpdateAccessResponse_ServerId = &ssUdA
+var UpdateAccessResponse_ExternalId = &sSNj6
+
+var UpdateAgreementRequest = &sLEzw
+var UpdateAgreementRequest_AgreementId = &sRURH
+var UpdateAgreementRequest_ServerId = &swt3i
+var UpdateAgreementRequest_Description = &s1E5k
+var UpdateAgreementRequest_Status = &s6HA1
+var UpdateAgreementRequest_LocalProfileId = &sOz5D
+var UpdateAgreementRequest_PartnerProfileId = &s2bAn
+var UpdateAgreementRequest_BaseDirectory = &sYg31
+var UpdateAgreementRequest_AccessRole = &sFQAR
+var UpdateAgreementRequest_PreserveFilename = &s9SyY
+var UpdateAgreementRequest_EnforceMessageSigning = &sderS
+var UpdateAgreementRequest_CustomDirectories = &s08X7
+
+var UpdateAgreementResponse = &sSr4A
+var UpdateAgreementResponse_AgreementId = &sCvwc
+
+var UpdateCertificateRequest = &sxpHt
+var UpdateCertificateRequest_CertificateId = &svyfA
+var UpdateCertificateRequest_ActiveDate = &s4qJ1
+var UpdateCertificateRequest_InactiveDate = &ssQCO
+var UpdateCertificateRequest_Description = &sUizI
+
+var UpdateCertificateResponse = &sko7z
+var UpdateCertificateResponse_CertificateId = &sPUDz
+
+var UpdateConnectorRequest = &sHo8n
+var UpdateConnectorRequest_ConnectorId = &s3e6d
+var UpdateConnectorRequest_Url = &sxbYW
+var UpdateConnectorRequest_As2Config = &s6RTI
+var UpdateConnectorRequest_AccessRole = &s8ueP
+var UpdateConnectorRequest_LoggingRole = &sIzVI
+var UpdateConnectorRequest_SftpConfig = &s0ZWZ
+var UpdateConnectorRequest_SecurityPolicyName = &svD6y
+var UpdateConnectorRequest_EgressConfig = &sZW4Q
+var UpdateConnectorRequest_IpAddressType = &siOlq
+
+var UpdateConnectorResponse = &sYGEB
+var UpdateConnectorResponse_ConnectorId = &s65Xt
+
+var UpdateHostKeyRequest = &si7IL
+var UpdateHostKeyRequest_ServerId = &sa7sS
+var UpdateHostKeyRequest_HostKeyId = &sCMVj
+var UpdateHostKeyRequest_Description = &soQcB
+var UpdateHostKeyRequest_StorageType = &sWKEt
+var UpdateHostKeyRequest_KmsKey = &sZem5
+
+var UpdateHostKeyResponse = &sXaiK
+var UpdateHostKeyResponse_ServerId = &sEUwJ
+var UpdateHostKeyResponse_HostKeyId = &spSmQ
+
+var UpdateProfileRequest = &scXrn
+var UpdateProfileRequest_ProfileId = &se9HU
+var UpdateProfileRequest_CertificateIds = &sQ1oT
+
+var UpdateProfileResponse = &seale
+var UpdateProfileResponse_ProfileId = &sAtNb
+
+var UpdateServerRequest = &st4Ib
+var UpdateServerRequest_Certificate = &sv7Zh
+var UpdateServerRequest_ProtocolDetails = &scLHL
+var UpdateServerRequest_EndpointDetails = &seAfl
+var UpdateServerRequest_EndpointType = &srlP6
+var UpdateServerRequest_HostKey = &sH4Y1
+var UpdateServerRequest_IdentityProviderDetails = &sBbxq
+var UpdateServerRequest_LoggingRole = &svqDl
+var UpdateServerRequest_PostAuthenticationLoginBanner = &sYOAn
+var UpdateServerRequest_PreAuthenticationLoginBanner = &sTxgZ
+var UpdateServerRequest_Protocols = &spUWK
+var UpdateServerRequest_SecurityPolicyName = &s2vdw
+var UpdateServerRequest_ServerId = &skbqz
+var UpdateServerRequest_WorkflowDetails = &ss2zF
+var UpdateServerRequest_StructuredLogDestinations = &sX15H
+var UpdateServerRequest_S3StorageOptions = &sDRni
+var UpdateServerRequest_IpAddressType = &sZYzR
+var UpdateServerRequest_IdentityProviderType = &sueii
+
+var UpdateServerResponse = &sgCvi
+var UpdateServerResponse_ServerId = &sbcop
+
+var UpdateUserRequest = &s5WOX
+var UpdateUserRequest_HomeDirectory = &slZaS
+var UpdateUserRequest_HomeDirectoryType = &skNAF
+var UpdateUserRequest_HomeDirectoryMappings = &sdYaW
+var UpdateUserRequest_Policy = &ss7az
+var UpdateUserRequest_PosixProfile = &spohf
+var UpdateUserRequest_Role = &smTug
+var UpdateUserRequest_ServerId = &sz7Tt
+var UpdateUserRequest_UserName = &s2J80
+
+var UpdateUserResponse = &sfKX3
+var UpdateUserResponse_ServerId = &st8JG
+var UpdateUserResponse_UserName = &skIwL
+
+var UpdateWebAppCustomizationRequest = &sWpL6
+var UpdateWebAppCustomizationRequest_WebAppId = &s29GU
+var UpdateWebAppCustomizationRequest_Title = &sXCLw
+var UpdateWebAppCustomizationRequest_LogoFile = &s5iM3
+var UpdateWebAppCustomizationRequest_FaviconFile = &sJQRj
+
+var UpdateWebAppCustomizationResponse = &sx1HL
+var UpdateWebAppCustomizationResponse_WebAppId = &sY8AF
+
+var UpdateWebAppRequest = &s3IdZ
+var UpdateWebAppRequest_WebAppId = &syMJ5
+var UpdateWebAppRequest_IdentityProviderDetails = &s19vX
+var UpdateWebAppRequest_AccessEndpoint = &sIRgK
+var UpdateWebAppRequest_WebAppUnits = &s8GLm
+var UpdateWebAppRequest_EndpointDetails = &svVTx
+
+var UpdateWebAppResponse = &sHxsv
+var UpdateWebAppResponse_WebAppId = &sWzTv
+
+var TransferService = &smithy.ServiceSchema{Schema: &sXTaF, Version: "2018-11-05"}

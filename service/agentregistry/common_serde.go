@@ -8,9 +8,6 @@ import (
 )
 
 func serializeBatchGetDiscoverableRegistryRecordErrorList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.BatchGetDiscoverableRegistryRecordError) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -21,9 +18,6 @@ func serializeBatchGetDiscoverableRegistryRecordErrorList(s smithy.ShapeSerializ
 }
 
 func serializeDescriptorTypeList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -32,9 +26,6 @@ func serializeDescriptorTypeList(s smithy.ShapeSerializer, schema *smithy.Schema
 }
 
 func serializeDiscoverableFilterValues(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -43,9 +34,6 @@ func serializeDiscoverableFilterValues(s smithy.ShapeSerializer, schema *smithy.
 }
 
 func serializeDiscoverableRegistryRecordSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.DiscoverableRegistryRecordSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -56,9 +44,6 @@ func serializeDiscoverableRegistryRecordSummaryList(s smithy.ShapeSerializer, sc
 }
 
 func serializeRegistryIdList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -67,9 +52,6 @@ func serializeRegistryIdList(s smithy.ShapeSerializer, schema *smithy.Schema, v 
 }
 
 func serializeRegistryRecordFilterList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.RegistryRecordFilter) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -80,9 +62,6 @@ func serializeRegistryRecordFilterList(s smithy.ShapeSerializer, schema *smithy.
 }
 
 func serializeRegistryRecordIdList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -91,9 +70,6 @@ func serializeRegistryRecordIdList(s smithy.ShapeSerializer, schema *smithy.Sche
 }
 
 func serializeRegistryRecordsEntryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.RegistryRecordsEntry) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -104,9 +80,6 @@ func serializeRegistryRecordsEntryList(s smithy.ShapeSerializer, schema *smithy.
 }
 
 func serializeRegistryRecordSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.RegistryRecordSummary) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -117,9 +90,6 @@ func serializeRegistryRecordSummaryList(s smithy.ShapeSerializer, schema *smithy
 }
 
 func serializeValidationExceptionFieldList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ValidationExceptionField) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -133,6 +103,14 @@ func deserializeBatchGetDiscoverableRegistryRecordErrorList(d smithy.ShapeDeseri
 	*v = make([]types.BatchGetDiscoverableRegistryRecordError, 0)
 	var vv types.BatchGetDiscoverableRegistryRecordError
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.BatchGetDiscoverableRegistryRecordError
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.BatchGetDiscoverableRegistryRecordError{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -147,6 +125,13 @@ func deserializeDescriptorTypeList(d smithy.ShapeDeserializer, s *smithy.Schema,
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -161,6 +146,13 @@ func deserializeDiscoverableFilterValues(d smithy.ShapeDeserializer, s *smithy.S
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -175,6 +167,14 @@ func deserializeDiscoverableRegistryRecordSummaryList(d smithy.ShapeDeserializer
 	*v = make([]types.DiscoverableRegistryRecordSummary, 0)
 	var vv types.DiscoverableRegistryRecordSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.DiscoverableRegistryRecordSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.DiscoverableRegistryRecordSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -189,6 +189,13 @@ func deserializeRegistryIdList(d smithy.ShapeDeserializer, s *smithy.Schema, v *
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -203,6 +210,14 @@ func deserializeRegistryRecordFilterList(d smithy.ShapeDeserializer, s *smithy.S
 	*v = make([]types.RegistryRecordFilter, 0)
 	var vv types.RegistryRecordFilter
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.RegistryRecordFilter
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.RegistryRecordFilter{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -217,6 +232,13 @@ func deserializeRegistryRecordIdList(d smithy.ShapeDeserializer, s *smithy.Schem
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
@@ -231,6 +253,14 @@ func deserializeRegistryRecordsEntryList(d smithy.ShapeDeserializer, s *smithy.S
 	*v = make([]types.RegistryRecordsEntry, 0)
 	var vv types.RegistryRecordsEntry
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.RegistryRecordsEntry
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.RegistryRecordsEntry{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -245,6 +275,14 @@ func deserializeRegistryRecordSummaryList(d smithy.ShapeDeserializer, s *smithy.
 	*v = make([]types.RegistryRecordSummary, 0)
 	var vv types.RegistryRecordSummary
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.RegistryRecordSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.RegistryRecordSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -259,6 +297,14 @@ func deserializeValidationExceptionFieldList(d smithy.ShapeDeserializer, s *smit
 	*v = make([]types.ValidationExceptionField, 0)
 	var vv types.ValidationExceptionField
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ValidationExceptionField
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = types.ValidationExceptionField{}
 		if err := vv.Deserialize(d); err != nil {
 			return err

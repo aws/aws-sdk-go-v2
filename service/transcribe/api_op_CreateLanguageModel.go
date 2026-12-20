@@ -95,8 +95,8 @@ type CreateLanguageModelInput struct {
 	ModelName *string
 
 	// Specifies the encryption configuration for your custom language model. Your
-	// model artifacts are encrypted with the specified KMS key or with an AWS-owned
-	// key if a key is not supplied.
+	// model artifacts are encrypted with the specified KMS key or with an Amazon Web
+	// Services owned key if a key is not supplied.
 	EncryptionConfiguration *types.EncryptionConfiguration
 
 	// Adds one or more custom tags, each in the form of a key:value pair, to a new
@@ -136,7 +136,9 @@ func (v *CreateLanguageModelInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ModelName != nil {
 		s.WriteString(schemas.CreateLanguageModelRequest_ModelName, *v.ModelName)
 	}
-	serializeTagList(s, schemas.CreateLanguageModelRequest_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreateLanguageModelRequest_Tags, v.Tags)
+	}
 }
 
 type CreateLanguageModelOutput struct {
@@ -240,6 +242,9 @@ func (c *Client) addOperationCreateLanguageModelMiddlewares(stack *middleware.St
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

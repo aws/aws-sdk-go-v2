@@ -4,7 +4,9 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/route53/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -144,6 +146,30 @@ type ListResourceRecordSetsInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListResourceRecordSetsInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListResourceRecordSetsRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListResourceRecordSetsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HostedZoneId != nil {
+		s.WriteString(schemas.ListResourceRecordSetsRequest_HostedZoneId, *v.HostedZoneId)
+	}
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListResourceRecordSetsRequest_MaxItems, *v.MaxItems)
+	}
+	if v.StartRecordIdentifier != nil {
+		s.WriteString(schemas.ListResourceRecordSetsRequest_StartRecordIdentifier, *v.StartRecordIdentifier)
+	}
+	if v.StartRecordName != nil {
+		s.WriteString(schemas.ListResourceRecordSetsRequest_StartRecordName, *v.StartRecordName)
+	}
+	if v.StartRecordType != "" {
+		s.WriteString(schemas.ListResourceRecordSetsRequest_StartRecordType, string(v.StartRecordType))
+	}
+}
+
 // A complex type that contains list information for the resource record set.
 type ListResourceRecordSetsOutput struct {
 
@@ -190,13 +216,62 @@ type ListResourceRecordSetsOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ListResourceRecordSetsOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ListResourceRecordSetsResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ListResourceRecordSetsOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	s.WriteBool(schemas.ListResourceRecordSetsResponse_IsTruncated, v.IsTruncated)
+	if v.MaxItems != nil {
+		s.WriteInt32(schemas.ListResourceRecordSetsResponse_MaxItems, *v.MaxItems)
+	}
+	if v.NextRecordIdentifier != nil {
+		s.WriteString(schemas.ListResourceRecordSetsResponse_NextRecordIdentifier, *v.NextRecordIdentifier)
+	}
+	if v.NextRecordName != nil {
+		s.WriteString(schemas.ListResourceRecordSetsResponse_NextRecordName, *v.NextRecordName)
+	}
+	if v.NextRecordType != "" {
+		s.WriteString(schemas.ListResourceRecordSetsResponse_NextRecordType, string(v.NextRecordType))
+	}
+	if v.ResourceRecordSets != nil {
+		serializeResourceRecordSets(s, schemas.ListResourceRecordSetsResponse_ResourceRecordSets, v.ResourceRecordSets)
+	}
+}
+func (v *ListResourceRecordSetsOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ListResourceRecordSetsResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ListResourceRecordSetsResponse_IsTruncated:
+			return d.ReadBool(schemas.ListResourceRecordSetsResponse_IsTruncated, &v.IsTruncated)
+		case schemas.ListResourceRecordSetsResponse_MaxItems:
+			v.MaxItems = new(int32)
+			return d.ReadInt32(schemas.ListResourceRecordSetsResponse_MaxItems, v.MaxItems)
+		case schemas.ListResourceRecordSetsResponse_NextRecordIdentifier:
+			v.NextRecordIdentifier = new(string)
+			return d.ReadString(schemas.ListResourceRecordSetsResponse_NextRecordIdentifier, v.NextRecordIdentifier)
+		case schemas.ListResourceRecordSetsResponse_NextRecordName:
+			v.NextRecordName = new(string)
+			return d.ReadString(schemas.ListResourceRecordSetsResponse_NextRecordName, v.NextRecordName)
+		case schemas.ListResourceRecordSetsResponse_NextRecordType:
+			var ev string
+			if err := d.ReadString(schemas.ListResourceRecordSetsResponse_NextRecordType, &ev); err != nil {
+				return err
+			}
+			v.NextRecordType = types.RRType(ev)
+			return nil
+		case schemas.ListResourceRecordSetsResponse_ResourceRecordSets:
+			return deserializeResourceRecordSets(d, schemas.ListResourceRecordSetsResponse_ResourceRecordSets, &v.ResourceRecordSets)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationListResourceRecordSetsMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpListResourceRecordSets{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListResourceRecordSets, schemas.ListResourceRecordSetsRequest, schemas.ListResourceRecordSetsResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpListResourceRecordSets{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ListResourceRecordSets, schemas.ListResourceRecordSetsRequest, schemas.ListResourceRecordSetsResponse), output: &ListResourceRecordSetsOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

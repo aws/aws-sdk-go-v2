@@ -1,0 +1,5 @@
+POST /
+
+Content-Type: application/x-www-form-urlencoded
+
+Action=GetWorkloadIdentityTemplateAttestationPolicy&Version=2010-05-08&WorkloadIdentityTemplateArn=__WorkloadIdentityTemplateArn__

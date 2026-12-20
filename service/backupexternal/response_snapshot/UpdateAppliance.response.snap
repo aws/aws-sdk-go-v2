@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"ApplianceArn":"__ApplianceArn__","ApplianceName":"__ApplianceName__","ApplianceOperationMode":"PENDING"}

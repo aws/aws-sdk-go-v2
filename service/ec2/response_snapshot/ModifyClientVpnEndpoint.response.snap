@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ModifyClientVpnEndpointResponse><return>true</return></ModifyClientVpnEndpointResponse>

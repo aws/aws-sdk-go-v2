@@ -4,6 +4,8 @@ package route53
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/route53/schemas"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -30,6 +32,15 @@ type GetHostedZoneCountInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetHostedZoneCountInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetHostedZoneCountRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetHostedZoneCountInput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+
 // A complex type that contains the response to a GetHostedZoneCount request.
 type GetHostedZoneCountOutput struct {
 
@@ -45,13 +56,32 @@ type GetHostedZoneCountOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *GetHostedZoneCountOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GetHostedZoneCountResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GetHostedZoneCountOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HostedZoneCount != nil {
+		s.WriteInt64(schemas.GetHostedZoneCountResponse_HostedZoneCount, *v.HostedZoneCount)
+	}
+}
+func (v *GetHostedZoneCountOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GetHostedZoneCountResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GetHostedZoneCountResponse_HostedZoneCount:
+			v.HostedZoneCount = new(int64)
+			return d.ReadInt64(schemas.GetHostedZoneCountResponse_HostedZoneCount, v.HostedZoneCount)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationGetHostedZoneCountMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestxml_serializeOpGetHostedZoneCount{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetHostedZoneCount, schemas.GetHostedZoneCountRequest, schemas.GetHostedZoneCountResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestxml_deserializeOpGetHostedZoneCount{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.GetHostedZoneCount, schemas.GetHostedZoneCountRequest, schemas.GetHostedZoneCountResponse), output: &GetHostedZoneCountOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

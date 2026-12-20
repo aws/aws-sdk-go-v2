@@ -578,6 +578,33 @@ func TestCheckRequestSnapshot_DeleteWhatsAppMessageTemplate(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DeleteWhatsAppUsername(t *testing.T) {
+	input := &DeleteWhatsAppUsernameInput{
+		OriginationPhoneNumberId: ptr.String("__OriginationPhoneNumberId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteWhatsAppUsername(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteWhatsAppUsername"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DeprecateWhatsAppFlow(t *testing.T) {
 	input := &DeprecateWhatsAppFlowInput{
 		Id:     ptr.String("__Id__"),
@@ -1040,6 +1067,33 @@ func TestCheckRequestSnapshot_ListWhatsAppTemplateLibrary(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListWhatsAppTemplateLibrary"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListWhatsAppUsernameSuggestions(t *testing.T) {
+	input := &ListWhatsAppUsernameSuggestionsInput{
+		OriginationPhoneNumberId: ptr.String("__OriginationPhoneNumberId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListWhatsAppUsernameSuggestions(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListWhatsAppUsernameSuggestions"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1511,6 +1565,35 @@ func TestCheckRequestSnapshot_UpdateWhatsAppMessageTemplate(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestCheckRequestSnapshot_UpdateWhatsAppUsername(t *testing.T) {
+	input := &UpdateWhatsAppUsernameInput{
+		OriginationPhoneNumberId: ptr.String("__OriginationPhoneNumberId__"),
+		Username:                 ptr.String("__Username__"),
+		TransferAction:           ptr.String("__TransferAction__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateWhatsAppUsername(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateWhatsAppUsername"); err != nil {
+		t.Fatal(err)
+	}
+}
 func TestUpdateRequestSnapshot_AssociateWhatsAppBusinessAccount(t *testing.T) {
 	input := &AssociateWhatsAppBusinessAccountInput{
 		SignupCallback: &types.WhatsAppSignupCallback{
@@ -1880,6 +1963,33 @@ func TestUpdateRequestSnapshot_DeleteWhatsAppMessageTemplate(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteWhatsAppMessageTemplate"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteWhatsAppUsername(t *testing.T) {
+	input := &DeleteWhatsAppUsernameInput{
+		OriginationPhoneNumberId: ptr.String("__OriginationPhoneNumberId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteWhatsAppUsername(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteWhatsAppUsername"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2350,6 +2460,33 @@ func TestUpdateRequestSnapshot_ListWhatsAppTemplateLibrary(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_ListWhatsAppUsernameSuggestions(t *testing.T) {
+	input := &ListWhatsAppUsernameSuggestionsInput{
+		OriginationPhoneNumberId: ptr.String("__OriginationPhoneNumberId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListWhatsAppUsernameSuggestions(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListWhatsAppUsernameSuggestions"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_PostWhatsAppMessageMedia(t *testing.T) {
 	input := &PostWhatsAppMessageMediaInput{
 		OriginationPhoneNumberId: ptr.String("__OriginationPhoneNumberId__"),
@@ -2814,6 +2951,35 @@ func TestUpdateRequestSnapshot_UpdateWhatsAppMessageTemplate(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateWhatsAppMessageTemplate"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateWhatsAppUsername(t *testing.T) {
+	input := &UpdateWhatsAppUsernameInput{
+		OriginationPhoneNumberId: ptr.String("__OriginationPhoneNumberId__"),
+		Username:                 ptr.String("__Username__"),
+		TransferAction:           ptr.String("__TransferAction__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateWhatsAppUsername(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateWhatsAppUsername"); err != nil {
 		t.Fatal(err)
 	}
 }

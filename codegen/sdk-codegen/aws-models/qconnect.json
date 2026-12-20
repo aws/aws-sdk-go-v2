@@ -206,6 +206,18 @@
                         "smithy.api#documentation": "<p>The time the AI Agent was last modified.</p>"
                     }
                 },
+                "lastModifiedTime": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp when the AI Agent was last modified.</p>"
+                    }
+                },
+                "lastModifiedRegion": {
+                    "target": "com.amazonaws.qconnect#AwsRegion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services Region where the AI Agent was last modified.</p>"
+                    }
+                },
                 "description": {
                     "target": "com.amazonaws.qconnect#Description",
                     "traits": {
@@ -296,6 +308,18 @@
                     "target": "smithy.api#Timestamp",
                     "traits": {
                         "smithy.api#documentation": "<p>The time the AI Agent was last modified.</p>"
+                    }
+                },
+                "lastModifiedTime": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp when the AI Agent was last modified.</p>"
+                    }
+                },
+                "lastModifiedRegion": {
+                    "target": "com.amazonaws.qconnect#AwsRegion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services Region where the AI Agent was last modified.</p>"
                     }
                 },
                 "visibilityStatus": {
@@ -631,6 +655,18 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The time the AI Guardrail was last modified.</p>"
                     }
+                },
+                "lastModifiedTime": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp when the AI Guardrail was last modified.</p>"
+                    }
+                },
+                "lastModifiedRegion": {
+                    "target": "com.amazonaws.qconnect#AwsRegion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services Region where the AI Guardrail was last modified.</p>"
+                    }
                 }
             },
             "traits": {
@@ -721,6 +757,18 @@
                     "target": "smithy.api#Timestamp",
                     "traits": {
                         "smithy.api#documentation": "<p>The time the AI Guardrail was last modified.</p>"
+                    }
+                },
+                "lastModifiedTime": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp when the AI Guardrail was last modified.</p>"
+                    }
+                },
+                "lastModifiedRegion": {
+                    "target": "com.amazonaws.qconnect#AwsRegion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services Region where the AI Guardrail was last modified.</p>"
                     }
                 },
                 "visibilityStatus": {
@@ -970,6 +1018,18 @@
                         "smithy.api#documentation": "<p>The time the AI Prompt was last modified.</p>"
                     }
                 },
+                "lastModifiedTime": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp when the AI Prompt was last modified.</p>"
+                    }
+                },
+                "lastModifiedRegion": {
+                    "target": "com.amazonaws.qconnect#AwsRegion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services Region where the AI Prompt was last modified.</p>"
+                    }
+                },
                 "description": {
                     "target": "com.amazonaws.qconnect#Description",
                     "traits": {
@@ -1101,6 +1161,18 @@
                     "target": "smithy.api#Timestamp",
                     "traits": {
                         "smithy.api#documentation": "<p>The time the AI Prompt was last modified.</p>"
+                    }
+                },
+                "lastModifiedTime": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp when the AI Prompt was last modified.</p>"
+                    }
+                },
+                "lastModifiedRegion": {
+                    "target": "com.amazonaws.qconnect#AwsRegion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services Region where the AI Prompt was last modified.</p>"
                     }
                 },
                 "templateType": {
@@ -1599,6 +1671,9 @@
                     "target": "com.amazonaws.qconnect#QueryAssistant"
                 },
                 {
+                    "target": "com.amazonaws.qconnect#RegisterAssistantReplicaKey"
+                },
+                {
                     "target": "com.amazonaws.qconnect#RemoveAssistantAIAgent"
                 },
                 {
@@ -1716,6 +1791,18 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The tags used to organize, track, or control access for this resource.</p>"
                     }
+                },
+                "lastModifiedTime": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp when the assistant association was last modified.</p>"
+                    }
+                },
+                "lastModifiedRegion": {
+                    "target": "com.amazonaws.qconnect#AwsRegion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services Region where the assistant association was last modified.</p>"
+                    }
                 }
             },
             "traits": {
@@ -1828,6 +1915,18 @@
                     "target": "com.amazonaws.qconnect#Tags",
                     "traits": {
                         "smithy.api#documentation": "<p>The tags used to organize, track, or control access for this resource.</p>"
+                    }
+                },
+                "lastModifiedTime": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp when the assistant association was last modified.</p>"
+                    }
+                },
+                "lastModifiedRegion": {
+                    "target": "com.amazonaws.qconnect#AwsRegion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services Region where the assistant association was last modified.</p>"
                     }
                 }
             },
@@ -1954,10 +2053,44 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The list of orchestrator configurations for the assistant.</p>"
                     }
+                },
+                "lastModifiedTime": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp when the assistant was last modified.</p>"
+                    }
+                },
+                "lastModifiedRegion": {
+                    "target": "com.amazonaws.qconnect#AwsRegion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services Region where the assistant was last modified.</p>"
+                    }
+                },
+                "assistantGlobalResiliencyStatus": {
+                    "target": "com.amazonaws.qconnect#AssistantGlobalResiliencyStatus",
+                    "traits": {
+                        "smithy.api#documentation": "Whether Amazon Connect Global Resiliency replicates the Connect instance this assistant is\nassociated with, and so whether resources created under this assistant must satisfy the\nreplication group's model parity constraint. Answered from the ACGR side per request rather\nthan stored, so it reflects the customer's replication state now.\n\nAbsent means \"not applicable or not known\" - never read an absent field as DISABLED. It is\nabsent on the operations that return an assistant which is not yet associated with a Connect\ninstance, because replication cannot be established until it is."
+                    }
                 }
             },
             "traits": {
                 "smithy.api#documentation": "<p>The assistant data.</p>"
+            }
+        },
+        "com.amazonaws.qconnect#AssistantGlobalResiliencyStatus": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "Whether an assistant's Connect instance is replicated by Amazon Connect Global Resiliency.\n\nDistinct from `GlobalResiliencyStatus` on `ModelSummary`, which answers a different question - is\nthis *model* published across the replication group. This one answers whether *this assistant* is\nsubject to that constraint at all.",
+                "smithy.api#enum": [
+                    {
+                        "value": "ENABLED",
+                        "name": "ENABLED"
+                    },
+                    {
+                        "value": "DISABLED",
+                        "name": "DISABLED"
+                    }
+                ]
             }
         },
         "com.amazonaws.qconnect#AssistantIntegrationConfiguration": {
@@ -2090,6 +2223,18 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The list of orchestrator configurations for the assistant.</p>"
                     }
+                },
+                "lastModifiedTime": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp when the assistant was last modified.</p>"
+                    }
+                },
+                "lastModifiedRegion": {
+                    "target": "com.amazonaws.qconnect#AwsRegion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services Region where the assistant was last modified.</p>"
+                    }
                 }
             },
             "traits": {
@@ -2179,6 +2324,16 @@
                 "smithy.api#sensitive": {}
             }
         },
+        "com.amazonaws.qconnect#AwsRegion": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 8,
+                    "max": 31
+                },
+                "smithy.api#pattern": "^[a-z]{2}(-[a-z]+){1,2}(-[0-9])?$"
+            }
+        },
         "com.amazonaws.qconnect#BedrockFoundationModelConfigurationForParsing": {
             "type": "structure",
             "members": {
@@ -2220,10 +2375,42 @@
                 "smithy.api#pattern": "^arn:aws(-[^:]+)?:bedrock:[a-z0-9-]{1,20}::foundation-model/anthropic.claude-3-haiku-20240307-v1:0$"
             }
         },
+        "com.amazonaws.qconnect#CalculatedAttributes": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.qconnect#MessageTemplateAttributeKey"
+            },
+            "value": {
+                "target": "com.amazonaws.qconnect#MessageTemplateAttributeValue"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The calculated attributes that are used with the message template. Each key is a calculated attribute name and each value is the corresponding value.</p>",
+                "smithy.api#length": {
+                    "max": 100
+                },
+                "smithy.api#sensitive": {}
+            }
+        },
         "com.amazonaws.qconnect#CaseArn": {
             "type": "string",
             "traits": {
                 "smithy.api#pattern": "^arn:[a-z-]*?:cases:[a-z0-9-]*?:[0-9]{12}:domain/.{1,500}/case/[A-Za-z0-9\\-._/:#=+-]{1,500}$"
+            }
+        },
+        "com.amazonaws.qconnect#CaseAttributes": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.qconnect#MessageTemplateAttributeKey"
+            },
+            "value": {
+                "target": "com.amazonaws.qconnect#MessageTemplateAttributeValue"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The case attributes that are used with the message template. Each key is a case field identifier and each value is the corresponding field value.</p>",
+                "smithy.api#length": {
+                    "max": 220
+                },
+                "smithy.api#sensitive": {}
             }
         },
         "com.amazonaws.qconnect#CaseSummarizationAIAgentConfiguration": {
@@ -2896,6 +3083,24 @@
                         "smithy.api#required": {},
                         "smithy.api#timestampFormat": "epoch-seconds"
                     }
+                },
+                "lastModifiedTime": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp when the content was last modified.</p>"
+                    }
+                },
+                "lastModifiedRegion": {
+                    "target": "com.amazonaws.qconnect#AwsRegion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services Region where the content was last modified.</p>"
+                    }
+                },
+                "fileHash": {
+                    "target": "com.amazonaws.qconnect#NonEmptyString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Base64-encoded SHA-256 hash of the content file. Amazon Connect Global Resiliency returns this field only for replicated content.</p>"
+                    }
                 }
             },
             "traits": {
@@ -3129,6 +3334,24 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The tags used to organize, track, or control access for this resource.</p>"
                     }
+                },
+                "lastModifiedTime": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp when the content was last modified.</p>"
+                    }
+                },
+                "lastModifiedRegion": {
+                    "target": "com.amazonaws.qconnect#AwsRegion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services Region where the content was last modified.</p>"
+                    }
+                },
+                "fileHash": {
+                    "target": "com.amazonaws.qconnect#NonEmptyString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Base64-encoded SHA-256 hash of the content file. Amazon Connect Global Resiliency returns this field only for replicated content.</p>"
+                    }
                 }
             },
             "traits": {
@@ -3162,6 +3385,112 @@
             "type": "string",
             "traits": {
                 "smithy.api#pattern": "^(text/(plain|html|csv))|(application/(pdf|vnd\\.openxmlformats-officedocument\\.wordprocessingml\\.document))|(application/x\\.wisdom-json;source=(salesforce|servicenow|zendesk))$"
+            }
+        },
+        "com.amazonaws.qconnect#ContextConfiguration": {
+            "type": "structure",
+            "members": {
+                "entries": {
+                    "target": "com.amazonaws.qconnect#ContextConfigurationList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The context sources for the AI Agent. You can configure between 1 and 20 context sources.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "maxMergedContextCharacters": {
+                    "target": "com.amazonaws.qconnect#MaxMergedContextCharacters",
+                    "traits": {
+                        "smithy.api#documentation": "Maximum size in characters of the merged context. Absent means the service merged-context default of 150000 characters applies"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Agent-level context configuration: the set of context sources plus list-level settings such as the merged context size cap."
+            }
+        },
+        "com.amazonaws.qconnect#ContextConfigurationEntry": {
+            "type": "structure",
+            "members": {
+                "destinationConfiguration": {
+                    "target": "com.amazonaws.qconnect#DestinationConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The destination that this hydrated context is written to.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "dataConfiguration": {
+                    "target": "com.amazonaws.qconnect#DataConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timing and the fulfillment method for this context source.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A single self-contained context source: its destination, fulfillment timing, and fulfillment."
+            }
+        },
+        "com.amazonaws.qconnect#ContextConfigurationList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.qconnect#ContextConfigurationEntry"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 20
+                }
+            }
+        },
+        "com.amazonaws.qconnect#ContextDataDestinationConfiguration": {
+            "type": "structure",
+            "members": {
+                "key": {
+                    "target": "com.amazonaws.qconnect#ContextDataDestinationKey",
+                    "traits": {
+                        "smithy.api#documentation": "The SessionData system-variable name this context is written under.",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The destination configuration for context that is written to session data.</p>"
+            }
+        },
+        "com.amazonaws.qconnect#ContextDataDestinationKey": {
+            "type": "string",
+            "traits": {
+                "smithy.api#pattern": "^[A-Za-z0-9_]{1,64}$",
+                "smithy.api#sensitive": {}
+            }
+        },
+        "com.amazonaws.qconnect#ContextFulfillmentConfiguration": {
+            "type": "union",
+            "members": {
+                "dataRequestFulfillmentConfiguration": {
+                    "target": "com.amazonaws.qconnect#DataRequestFulfillmentConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "1P fulfillment via the system-provided context-fetch API."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "How the context is fetched."
+            }
+        },
+        "com.amazonaws.qconnect#ContextFulfillmentTiming": {
+            "type": "string",
+            "traits": {
+                "smithy.api#enum": [
+                    {
+                        "value": "SESSION_INITIALIZATION",
+                        "name": "SESSION_INITIALIZATION"
+                    },
+                    {
+                        "value": "BEFORE_EACH_TURN",
+                        "name": "BEFORE_EACH_TURN"
+                    }
+                ]
             }
         },
         "com.amazonaws.qconnect#ConversationContext": {
@@ -5376,10 +5705,44 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The custom attributes in customer profile attributes.</p>"
                     }
+                },
+                "recommendations": {
+                    "target": "com.amazonaws.qconnect#ProfileRecommendations",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The recommendations that are associated with the customer profile.</p>"
+                    }
+                },
+                "calculatedAttributes": {
+                    "target": "com.amazonaws.qconnect#CalculatedAttributes",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The calculated attributes from the customer profile that are used with the message template.</p>"
+                    }
                 }
             },
             "traits": {
                 "smithy.api#documentation": "<p>The customer profile attributes that are used with the message template.</p>"
+            }
+        },
+        "com.amazonaws.qconnect#DataConfiguration": {
+            "type": "structure",
+            "members": {
+                "contextFulfillmentTiming": {
+                    "target": "com.amazonaws.qconnect#ContextFulfillmentTiming",
+                    "traits": {
+                        "smithy.api#documentation": "<p>When the context is hydrated. Context can be hydrated once when the session is initialized, or before each turn.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "contextFulfillmentConfiguration": {
+                    "target": "com.amazonaws.qconnect#ContextFulfillmentConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>How the context is fetched.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The timing and the fulfillment method for a context source.</p>"
             }
         },
         "com.amazonaws.qconnect#DataDetails": {
@@ -5489,6 +5852,51 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Reference data.</p>"
+            }
+        },
+        "com.amazonaws.qconnect#DataRequestFulfillmentConfiguration": {
+            "type": "structure",
+            "members": {
+                "dataRequestType": {
+                    "target": "com.amazonaws.qconnect#DataRequestType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The data source that the context is fetched from.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "maxSingleContextCharacters": {
+                    "target": "com.amazonaws.qconnect#MaxSingleContextCharacters",
+                    "traits": {
+                        "smithy.api#documentation": "Maximum size in characters of this context when it is referenced individually in the prompt. Absent means the service per-context default of 100000 characters applies"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The fulfillment configuration for context that is fetched by the system-provided context fetch API.</p>"
+            }
+        },
+        "com.amazonaws.qconnect#DataRequestType": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "The 1P data source to fetch",
+                "smithy.api#enum": [
+                    {
+                        "value": "CUSTOMER_PROFILE",
+                        "name": "CUSTOMER_PROFILE"
+                    },
+                    {
+                        "value": "CASES",
+                        "name": "CASES"
+                    },
+                    {
+                        "value": "EMAIL",
+                        "name": "EMAIL"
+                    },
+                    {
+                        "value": "TASK",
+                        "name": "TASK"
+                    }
+                ]
             }
         },
         "com.amazonaws.qconnect#DataSummary": {
@@ -6646,6 +7054,53 @@
                     "max": 255
                 },
                 "smithy.api#pattern": "^[a-zA-Z0-9\\s_.,-]+"
+            }
+        },
+        "com.amazonaws.qconnect#DestinationConfiguration": {
+            "type": "structure",
+            "members": {
+                "destinationType": {
+                    "target": "com.amazonaws.qconnect#DestinationType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of destination that the hydrated context is written to.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "destination": {
+                    "target": "com.amazonaws.qconnect#DestinationTypeConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The destination that the hydrated context is written to.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Where hydrated context is written."
+            }
+        },
+        "com.amazonaws.qconnect#DestinationType": {
+            "type": "string",
+            "traits": {
+                "smithy.api#enum": [
+                    {
+                        "value": "CONTEXT_DATA",
+                        "name": "CONTEXT_DATA"
+                    }
+                ]
+            }
+        },
+        "com.amazonaws.qconnect#DestinationTypeConfiguration": {
+            "type": "union",
+            "members": {
+                "contextData": {
+                    "target": "com.amazonaws.qconnect#ContextDataDestinationConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration for context that is written to session data.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A union that specifies where hydrated context is written. Specify exactly one member.</p>"
             }
         },
         "com.amazonaws.qconnect#Document": {
@@ -8469,6 +8924,21 @@
                 }
             }
         },
+        "com.amazonaws.qconnect#GlobalResiliencyStatus": {
+            "type": "string",
+            "traits": {
+                "smithy.api#enum": [
+                    {
+                        "value": "SUPPORTED",
+                        "name": "SUPPORTED"
+                    },
+                    {
+                        "value": "UNSUPPORTED",
+                        "name": "UNSUPPORTED"
+                    }
+                ]
+            }
+        },
         "com.amazonaws.qconnect#GroupingConfiguration": {
             "type": "structure",
             "members": {
@@ -9688,6 +10158,9 @@
                     "target": "com.amazonaws.qconnect#ListImportJobs"
                 },
                 {
+                    "target": "com.amazonaws.qconnect#RegisterKnowledgeBaseReplicaKey"
+                },
+                {
                     "target": "com.amazonaws.qconnect#RemoveKnowledgeBaseTemplateUri"
                 },
                 {
@@ -9863,6 +10336,18 @@
                     "traits": {
                         "smithy.api#documentation": "<p>List of failure reasons on ingestion per file.</p>"
                     }
+                },
+                "lastModifiedTime": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp when the knowledge base was last modified.</p>"
+                    }
+                },
+                "lastModifiedRegion": {
+                    "target": "com.amazonaws.qconnect#AwsRegion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services Region where the knowledge base was last modified.</p>"
+                    }
                 }
             },
             "traits": {
@@ -9998,6 +10483,18 @@
                     "target": "com.amazonaws.qconnect#Tags",
                     "traits": {
                         "smithy.api#documentation": "<p>The tags used to organize, track, or control access for this resource.</p>"
+                    }
+                },
+                "lastModifiedTime": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp when the knowledge base was last modified.</p>"
+                    }
+                },
+                "lastModifiedRegion": {
+                    "target": "com.amazonaws.qconnect#AwsRegion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services Region where the knowledge base was last modified.</p>"
                     }
                 }
             },
@@ -11808,12 +12305,30 @@
                 "smithy.api#documentation": "<p>The configuration for the <code>MANUAL_SEARCH</code> AI Agent type.</p>"
             }
         },
+        "com.amazonaws.qconnect#MaxMergedContextCharacters": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 1,
+                    "max": 200000
+                }
+            }
+        },
         "com.amazonaws.qconnect#MaxResults": {
             "type": "integer",
             "traits": {
                 "smithy.api#range": {
                     "min": 1,
                     "max": 100
+                }
+            }
+        },
+        "com.amazonaws.qconnect#MaxSingleContextCharacters": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 1,
+                    "max": 150000
                 }
             }
         },
@@ -12111,6 +12626,10 @@
                     {
                         "value": "CUSTOM",
                         "name": "CUSTOM"
+                    },
+                    {
+                        "value": "CASE",
+                        "name": "CASE"
                     }
                 ]
             }
@@ -12159,6 +12678,12 @@
                     "target": "com.amazonaws.qconnect#CustomAttributes",
                     "traits": {
                         "smithy.api#documentation": "<p>The custom attributes that are used with the message template.</p>"
+                    }
+                },
+                "caseAttributes": {
+                    "target": "com.amazonaws.qconnect#CaseAttributes",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The case attributes that are used with the message template.</p>"
                     }
                 }
             },
@@ -13032,6 +13557,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The timestamp when the model will reach end of life and no longer be available for use.</p>"
                     }
+                },
+                "globalResiliencyStatus": {
+                    "target": "com.amazonaws.qconnect#GlobalResiliencyStatus",
+                    "traits": {
+                        "smithy.api#documentation": "Whether this model is published in every Region of the caller's Amazon Connect Global\nResiliency replication group, and so can be referenced by an AI Prompt that replicates.\nPresent only for callers to which global resiliency applies."
+                    }
                 }
             },
             "traits": {
@@ -13365,6 +13896,12 @@
                         "smithy.api#documentation": "<p>The tool configurations used by the Orchestration AI Agent.</p>"
                     }
                 },
+                "contextConfiguration": {
+                    "target": "com.amazonaws.qconnect#ContextConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The context sources that are hydrated before the reasoning loop runs.</p>"
+                    }
+                },
                 "multiAgentConfigurations": {
                     "target": "com.amazonaws.qconnect#MultiAgentConfigurationList",
                     "traits": {
@@ -13595,6 +14132,148 @@
                     "max": 1
                 },
                 "smithy.api#sensitive": {}
+            }
+        },
+        "com.amazonaws.qconnect#ProfileCatalogItem": {
+            "type": "structure",
+            "members": {
+                "id": {
+                    "target": "com.amazonaws.qconnect#MessageTemplateAttributeValue",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the catalog item.</p>"
+                    }
+                },
+                "name": {
+                    "target": "com.amazonaws.qconnect#MessageTemplateAttributeValue",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the catalog item.</p>"
+                    }
+                },
+                "code": {
+                    "target": "com.amazonaws.qconnect#MessageTemplateAttributeValue",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The code of the catalog item.</p>"
+                    }
+                },
+                "type": {
+                    "target": "com.amazonaws.qconnect#MessageTemplateAttributeValue",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of the catalog item.</p>"
+                    }
+                },
+                "category": {
+                    "target": "com.amazonaws.qconnect#MessageTemplateAttributeValue",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The category of the catalog item.</p>"
+                    }
+                },
+                "description": {
+                    "target": "com.amazonaws.qconnect#MessageTemplateAttributeValue",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The description of the catalog item.</p>"
+                    }
+                },
+                "additionalInformation": {
+                    "target": "com.amazonaws.qconnect#MessageTemplateAttributeValue",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Additional information about the catalog item.</p>"
+                    }
+                },
+                "imageLink": {
+                    "target": "com.amazonaws.qconnect#MessageTemplateAttributeValue",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The URL of the image of the catalog item.</p>"
+                    }
+                },
+                "link": {
+                    "target": "com.amazonaws.qconnect#MessageTemplateAttributeValue",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The URL of the catalog item.</p>"
+                    }
+                },
+                "createdAt": {
+                    "target": "com.amazonaws.qconnect#MessageTemplateAttributeValue",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp when the catalog item was created.</p>"
+                    }
+                },
+                "updatedAt": {
+                    "target": "com.amazonaws.qconnect#MessageTemplateAttributeValue",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp when the catalog item was last updated.</p>"
+                    }
+                },
+                "price": {
+                    "target": "com.amazonaws.qconnect#MessageTemplateAttributeValue",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The price of the catalog item.</p>"
+                    }
+                },
+                "attributes": {
+                    "target": "com.amazonaws.qconnect#ProfileCatalogItemAttributes",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The custom attributes of the catalog item.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains information about a catalog item, including its identifier, name, price, and other attributes that are used in recommendations.</p>"
+            }
+        },
+        "com.amazonaws.qconnect#ProfileCatalogItemAttributes": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.qconnect#MessageTemplateAttributeKey"
+            },
+            "value": {
+                "target": "com.amazonaws.qconnect#MessageTemplateAttributeValue"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A map of custom attributes for a catalog item. Each key is an attribute name and each value is the corresponding attribute value.</p>"
+            }
+        },
+        "com.amazonaws.qconnect#ProfileRecommendation": {
+            "type": "structure",
+            "members": {
+                "score": {
+                    "target": "com.amazonaws.qconnect#ProfileRecommendationScore",
+                    "traits": {
+                        "smithy.api#default": 0,
+                        "smithy.api#documentation": "<p>The relevance score of the recommendation.</p>"
+                    }
+                },
+                "catalogItem": {
+                    "target": "com.amazonaws.qconnect#ProfileCatalogItem",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The catalog item that is associated with the recommendation.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains information about a recommendation that is associated with a customer profile, including the relevance score and the associated catalog item.</p>"
+            }
+        },
+        "com.amazonaws.qconnect#ProfileRecommendationScore": {
+            "type": "double",
+            "traits": {
+                "smithy.api#default": 0,
+                "smithy.api#documentation": "<p>The relevance score of a recommendation.</p>",
+                "smithy.api#range": {
+                    "min": 0.0
+                },
+                "smithy.api#sensitive": {}
+            }
+        },
+        "com.amazonaws.qconnect#ProfileRecommendations": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.qconnect#ProfileRecommendation"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of recommendations that are associated with a customer profile.</p>",
+                "smithy.api#length": {
+                    "max": 50
+                }
             }
         },
         "com.amazonaws.qconnect#PushADMMessageTemplateContent": {
@@ -14460,6 +15139,12 @@
                         "smithy.api#timestampFormat": "epoch-seconds"
                     }
                 },
+                "lastModifiedRegion": {
+                    "target": "com.amazonaws.qconnect#AwsRegion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services Region where the quick response was last modified.</p>"
+                    }
+                },
                 "contents": {
                     "target": "com.amazonaws.qconnect#QuickResponseContents",
                     "traits": {
@@ -14854,6 +15539,12 @@
                         "smithy.api#timestampFormat": "epoch-seconds"
                     }
                 },
+                "lastModifiedRegion": {
+                    "target": "com.amazonaws.qconnect#AwsRegion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services Region where the quick response was last modified.</p>"
+                    }
+                },
                 "isActive": {
                     "target": "smithy.api#Boolean",
                     "traits": {
@@ -15039,6 +15730,12 @@
                         "smithy.api#documentation": "<p>The timestamp when the quick response summary was last modified.</p>",
                         "smithy.api#required": {},
                         "smithy.api#timestampFormat": "epoch-seconds"
+                    }
+                },
+                "lastModifiedRegion": {
+                    "target": "com.amazonaws.qconnect#AwsRegion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services Region where the quick response was last modified.</p>"
                     }
                 },
                 "description": {
@@ -15409,6 +16106,168 @@
                 ]
             }
         },
+        "com.amazonaws.qconnect#RegisterAssistantReplicaKey": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.qconnect#RegisterAssistantReplicaKeyRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.qconnect#RegisterAssistantReplicaKeyResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.qconnect#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.qconnect#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.qconnect#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.qconnect#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.qconnect#UnauthorizedException"
+                },
+                {
+                    "target": "com.amazonaws.qconnect#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Registers a replica Region KMS key for an Amazon Q in Connect assistant. To use this operation, you must have <code>kms:GenerateDataKey</code> permission on the replica key.</p>",
+                "smithy.api#http": {
+                    "uri": "/assistants/{assistantId}/replicaKey",
+                    "method": "PUT"
+                },
+                "smithy.api#idempotent": {}
+            }
+        },
+        "com.amazonaws.qconnect#RegisterAssistantReplicaKeyRequest": {
+            "type": "structure",
+            "members": {
+                "assistantId": {
+                    "target": "com.amazonaws.qconnect#UuidOrArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the Amazon Q in Connect assistant.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "replicaKmsKey": {
+                    "target": "com.amazonaws.qconnect#ReplicaKmsKey",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The replica Region KMS key to register for the assistant.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "clientToken": {
+                    "target": "com.amazonaws.qconnect#ClientToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href=\"http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/\">Making retries safe with idempotent APIs</a>..</p>",
+                        "smithy.api#idempotencyToken": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.qconnect#RegisterAssistantReplicaKeyResponse": {
+            "type": "structure",
+            "members": {
+                "assistant": {
+                    "target": "com.amazonaws.qconnect#AssistantData",
+                    "traits": {
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.qconnect#RegisterKnowledgeBaseReplicaKey": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.qconnect#RegisterKnowledgeBaseReplicaKeyRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.qconnect#RegisterKnowledgeBaseReplicaKeyResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.qconnect#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.qconnect#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.qconnect#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.qconnect#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.qconnect#UnauthorizedException"
+                },
+                {
+                    "target": "com.amazonaws.qconnect#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Registers a replica Region KMS key for an Amazon Q in Connect knowledge base. To use this operation, you must have <code>kms:GenerateDataKey</code> permission on the replica key. You must also have <code>kms:CreateGrant</code> permission on the primary key.</p>",
+                "smithy.api#http": {
+                    "uri": "/knowledgeBases/{knowledgeBaseId}/replicaKey",
+                    "method": "PUT"
+                },
+                "smithy.api#idempotent": {}
+            }
+        },
+        "com.amazonaws.qconnect#RegisterKnowledgeBaseReplicaKeyRequest": {
+            "type": "structure",
+            "members": {
+                "knowledgeBaseId": {
+                    "target": "com.amazonaws.qconnect#UuidOrArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the knowledge base.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "replicaKmsKey": {
+                    "target": "com.amazonaws.qconnect#ReplicaKmsKey",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The replica Region KMS key to register for the knowledge base.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "clientToken": {
+                    "target": "com.amazonaws.qconnect#ClientToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href=\"http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/\">Making retries safe with idempotent APIs</a>..</p>",
+                        "smithy.api#idempotencyToken": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.qconnect#RegisterKnowledgeBaseReplicaKeyResponse": {
+            "type": "structure",
+            "members": {
+                "knowledgeBase": {
+                    "target": "com.amazonaws.qconnect#KnowledgeBaseData",
+                    "traits": {
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.qconnect#Relevance": {
             "type": "string",
             "traits": {
@@ -15463,6 +16322,9 @@
             "errors": [
                 {
                     "target": "com.amazonaws.qconnect#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.qconnect#ConflictException"
                 },
                 {
                     "target": "com.amazonaws.qconnect#ResourceNotFoundException"
@@ -15672,6 +16534,33 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Information about how to render the content.</p>"
+            }
+        },
+        "com.amazonaws.qconnect#ReplicaKmsKey": {
+            "type": "structure",
+            "members": {
+                "arn": {
+                    "target": "com.amazonaws.qconnect#NonEmptyString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the KMS key in the replica Region.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains information about the KMS key used to encrypt data in a replica Amazon Web Services Region, including its Amazon Resource Name (ARN).</p>"
+            }
+        },
+        "com.amazonaws.qconnect#ReplicaKmsKeyList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.qconnect#ReplicaKmsKey"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 5
+                }
             }
         },
         "com.amazonaws.qconnect#RequestTimeoutException": {
@@ -16897,6 +17786,12 @@
                     "target": "com.amazonaws.qconnect#NonEmptyString",
                     "traits": {
                         "smithy.api#documentation": "<p>The customer managed key used for encryption. For more information about setting up a customer managed key for Amazon Q in Connect, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/enable-q.html\">Enable Amazon Q in Connect for your instance</a>. For information about valid ID values, see <a href=\"https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id\">Key identifiers (KeyId)</a>.</p>"
+                    }
+                },
+                "replicaKmsKeys": {
+                    "target": "com.amazonaws.qconnect#ReplicaKmsKeyList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The list of KMS keys used to encrypt data for this resource's replicas in other Amazon Web Services Regions. Each entry corresponds to a Region where a replica is configured.</p>"
                     }
                 }
             },
@@ -18803,12 +19698,35 @@
             "members": {
                 "message": {
                     "target": "smithy.api#String"
+                },
+                "reason": {
+                    "target": "com.amazonaws.qconnect#UnprocessableContentReason",
+                    "traits": {
+                        "smithy.api#documentation": "The reason the content could not be processed."
+                    }
                 }
             },
             "traits": {
                 "smithy.api#documentation": "<p>The server has a failure of processing the message</p>",
                 "smithy.api#error": "client",
                 "smithy.api#httpError": 422
+            }
+        },
+        "com.amazonaws.qconnect#UnprocessableContentReason": {
+            "type": "string",
+            "traits": {
+                "smithy.api#enum": [
+                    {
+                        "value": "ORCHESTRATION_ERROR",
+                        "name": "ORCHESTRATION_ERROR",
+                        "documentation": "The orchestration failed for a reason not covered by a more specific value."
+                    },
+                    {
+                        "value": "AI_INFERENCE_MODEL_UNAVAILABLE",
+                        "name": "AI_INFERENCE_MODEL_UNAVAILABLE",
+                        "documentation": "The AI inference model is temporarily unavailable."
+                    }
+                ]
             }
         },
         "com.amazonaws.qconnect#UntagResource": {
@@ -19223,6 +20141,9 @@
             "errors": [
                 {
                     "target": "com.amazonaws.qconnect#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.qconnect#ConflictException"
                 },
                 {
                     "target": "com.amazonaws.qconnect#ResourceNotFoundException"

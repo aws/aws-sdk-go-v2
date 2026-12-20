@@ -50,6 +50,66 @@ func (m *validateOpAssociateAwsTrainingCertificationEmailDomain) HandleInitializ
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpAssociateBusinessPlan struct {
+}
+
+func (*validateOpAssociateBusinessPlan) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpAssociateBusinessPlan) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*AssociateBusinessPlanInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpAssociateBusinessPlanInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCancelBusinessPlan struct {
+}
+
+func (*validateOpCancelBusinessPlan) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCancelBusinessPlan) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CancelBusinessPlanInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCancelBusinessPlanInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCancelBusinessPlanSubmissionTask struct {
+}
+
+func (*validateOpCancelBusinessPlanSubmissionTask) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCancelBusinessPlanSubmissionTask) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CancelBusinessPlanSubmissionTaskInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCancelBusinessPlanSubmissionTaskInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCancelConnection struct {
 }
 
@@ -110,6 +170,46 @@ func (m *validateOpCancelProfileUpdateTask) HandleInitialize(ctx context.Context
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCreateBusinessPlan struct {
+}
+
+func (*validateOpCreateBusinessPlan) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateBusinessPlan) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateBusinessPlanInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateBusinessPlanInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateBusinessPlanItem struct {
+}
+
+func (*validateOpCreateBusinessPlanItem) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateBusinessPlanItem) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateBusinessPlanItemInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateBusinessPlanItemInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCreateConnectionInvitation struct {
 }
 
@@ -150,6 +250,46 @@ func (m *validateOpCreatePartner) HandleInitialize(ctx context.Context, in middl
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDeleteBusinessPlanAttachment struct {
+}
+
+func (*validateOpDeleteBusinessPlanAttachment) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteBusinessPlanAttachment) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteBusinessPlanAttachmentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteBusinessPlanAttachmentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteBusinessPlanItem struct {
+}
+
+func (*validateOpDeleteBusinessPlanItem) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteBusinessPlanItem) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteBusinessPlanItemInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteBusinessPlanItemInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDisassociateAwsTrainingCertificationEmailDomain struct {
 }
 
@@ -170,6 +310,26 @@ func (m *validateOpDisassociateAwsTrainingCertificationEmailDomain) HandleInitia
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDisassociateBusinessPlan struct {
+}
+
+func (*validateOpDisassociateBusinessPlan) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDisassociateBusinessPlan) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DisassociateBusinessPlanInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDisassociateBusinessPlanInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetAllianceLeadContact struct {
 }
 
@@ -185,6 +345,146 @@ func (m *validateOpGetAllianceLeadContact) HandleInitialize(ctx context.Context,
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpGetAllianceLeadContactInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetBusinessPlanAttachmentImportTask struct {
+}
+
+func (*validateOpGetBusinessPlanAttachmentImportTask) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetBusinessPlanAttachmentImportTask) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetBusinessPlanAttachmentImportTaskInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetBusinessPlanAttachmentImportTaskInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetBusinessPlanAttachment struct {
+}
+
+func (*validateOpGetBusinessPlanAttachment) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetBusinessPlanAttachment) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetBusinessPlanAttachmentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetBusinessPlanAttachmentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetBusinessPlan struct {
+}
+
+func (*validateOpGetBusinessPlan) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetBusinessPlan) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetBusinessPlanInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetBusinessPlanInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetBusinessPlanItem struct {
+}
+
+func (*validateOpGetBusinessPlanItem) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetBusinessPlanItem) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetBusinessPlanItemInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetBusinessPlanItemInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetBusinessPlanItemSchema struct {
+}
+
+func (*validateOpGetBusinessPlanItemSchema) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetBusinessPlanItemSchema) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetBusinessPlanItemSchemaInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetBusinessPlanItemSchemaInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetBusinessPlanSettings struct {
+}
+
+func (*validateOpGetBusinessPlanSettings) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetBusinessPlanSettings) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetBusinessPlanSettingsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetBusinessPlanSettingsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetBusinessPlanSubmissionTask struct {
+}
+
+func (*validateOpGetBusinessPlanSubmissionTask) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetBusinessPlanSubmissionTask) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetBusinessPlanSubmissionTaskInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetBusinessPlanSubmissionTaskInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -390,6 +690,146 @@ func (m *validateOpGetVerification) HandleInitialize(ctx context.Context, in mid
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpListBusinessPlanAssociations struct {
+}
+
+func (*validateOpListBusinessPlanAssociations) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListBusinessPlanAssociations) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListBusinessPlanAssociationsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListBusinessPlanAssociationsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListBusinessPlanAttachmentImportTasks struct {
+}
+
+func (*validateOpListBusinessPlanAttachmentImportTasks) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListBusinessPlanAttachmentImportTasks) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListBusinessPlanAttachmentImportTasksInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListBusinessPlanAttachmentImportTasksInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListBusinessPlanAttachments struct {
+}
+
+func (*validateOpListBusinessPlanAttachments) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListBusinessPlanAttachments) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListBusinessPlanAttachmentsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListBusinessPlanAttachmentsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListBusinessPlanHistory struct {
+}
+
+func (*validateOpListBusinessPlanHistory) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListBusinessPlanHistory) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListBusinessPlanHistoryInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListBusinessPlanHistoryInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListBusinessPlanItems struct {
+}
+
+func (*validateOpListBusinessPlanItems) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListBusinessPlanItems) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListBusinessPlanItemsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListBusinessPlanItemsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListBusinessPlans struct {
+}
+
+func (*validateOpListBusinessPlans) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListBusinessPlans) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListBusinessPlansInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListBusinessPlansInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListBusinessPlanSubmissionTasks struct {
+}
+
+func (*validateOpListBusinessPlanSubmissionTasks) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListBusinessPlanSubmissionTasks) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListBusinessPlanSubmissionTasksInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListBusinessPlanSubmissionTasksInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpListConnectionInvitations struct {
 }
 
@@ -490,6 +930,26 @@ func (m *validateOpPutAllianceLeadContact) HandleInitialize(ctx context.Context,
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpPutBusinessPlanSettings struct {
+}
+
+func (*validateOpPutBusinessPlanSettings) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpPutBusinessPlanSettings) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*PutBusinessPlanSettingsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpPutBusinessPlanSettingsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpPutProfileVisibility struct {
 }
 
@@ -545,6 +1005,46 @@ func (m *validateOpSendEmailVerificationCode) HandleInitialize(ctx context.Conte
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpSendEmailVerificationCodeInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpStartBusinessPlanAttachmentImportTask struct {
+}
+
+func (*validateOpStartBusinessPlanAttachmentImportTask) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpStartBusinessPlanAttachmentImportTask) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*StartBusinessPlanAttachmentImportTaskInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpStartBusinessPlanAttachmentImportTaskInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpStartBusinessPlanSubmissionTask struct {
+}
+
+func (*validateOpStartBusinessPlanSubmissionTask) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpStartBusinessPlanSubmissionTask) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*StartBusinessPlanSubmissionTaskInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpStartBusinessPlanSubmissionTaskInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -670,6 +1170,46 @@ func (m *validateOpUntagResource) HandleInitialize(ctx context.Context, in middl
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateBusinessPlan struct {
+}
+
+func (*validateOpUpdateBusinessPlan) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateBusinessPlan) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateBusinessPlanInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateBusinessPlanInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUpdateBusinessPlanItem struct {
+}
+
+func (*validateOpUpdateBusinessPlanItem) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateBusinessPlanItem) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateBusinessPlanItemInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateBusinessPlanItemInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateConnectionPreferences struct {
 }
 
@@ -698,6 +1238,18 @@ func addOpAssociateAwsTrainingCertificationEmailDomainValidationMiddleware(stack
 	return stack.Initialize.Add(&validateOpAssociateAwsTrainingCertificationEmailDomain{}, middleware.After)
 }
 
+func addOpAssociateBusinessPlanValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpAssociateBusinessPlan{}, middleware.After)
+}
+
+func addOpCancelBusinessPlanValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCancelBusinessPlan{}, middleware.After)
+}
+
+func addOpCancelBusinessPlanSubmissionTaskValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCancelBusinessPlanSubmissionTask{}, middleware.After)
+}
+
 func addOpCancelConnectionValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCancelConnection{}, middleware.After)
 }
@@ -710,6 +1262,14 @@ func addOpCancelProfileUpdateTaskValidationMiddleware(stack *middleware.Stack) e
 	return stack.Initialize.Add(&validateOpCancelProfileUpdateTask{}, middleware.After)
 }
 
+func addOpCreateBusinessPlanValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateBusinessPlan{}, middleware.After)
+}
+
+func addOpCreateBusinessPlanItemValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateBusinessPlanItem{}, middleware.After)
+}
+
 func addOpCreateConnectionInvitationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateConnectionInvitation{}, middleware.After)
 }
@@ -718,12 +1278,52 @@ func addOpCreatePartnerValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreatePartner{}, middleware.After)
 }
 
+func addOpDeleteBusinessPlanAttachmentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteBusinessPlanAttachment{}, middleware.After)
+}
+
+func addOpDeleteBusinessPlanItemValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteBusinessPlanItem{}, middleware.After)
+}
+
 func addOpDisassociateAwsTrainingCertificationEmailDomainValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDisassociateAwsTrainingCertificationEmailDomain{}, middleware.After)
 }
 
+func addOpDisassociateBusinessPlanValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDisassociateBusinessPlan{}, middleware.After)
+}
+
 func addOpGetAllianceLeadContactValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetAllianceLeadContact{}, middleware.After)
+}
+
+func addOpGetBusinessPlanAttachmentImportTaskValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetBusinessPlanAttachmentImportTask{}, middleware.After)
+}
+
+func addOpGetBusinessPlanAttachmentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetBusinessPlanAttachment{}, middleware.After)
+}
+
+func addOpGetBusinessPlanValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetBusinessPlan{}, middleware.After)
+}
+
+func addOpGetBusinessPlanItemValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetBusinessPlanItem{}, middleware.After)
+}
+
+func addOpGetBusinessPlanItemSchemaValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetBusinessPlanItemSchema{}, middleware.After)
+}
+
+func addOpGetBusinessPlanSettingsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetBusinessPlanSettings{}, middleware.After)
+}
+
+func addOpGetBusinessPlanSubmissionTaskValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetBusinessPlanSubmissionTask{}, middleware.After)
 }
 
 func addOpGetConnectionValidationMiddleware(stack *middleware.Stack) error {
@@ -766,6 +1366,34 @@ func addOpGetVerificationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetVerification{}, middleware.After)
 }
 
+func addOpListBusinessPlanAssociationsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListBusinessPlanAssociations{}, middleware.After)
+}
+
+func addOpListBusinessPlanAttachmentImportTasksValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListBusinessPlanAttachmentImportTasks{}, middleware.After)
+}
+
+func addOpListBusinessPlanAttachmentsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListBusinessPlanAttachments{}, middleware.After)
+}
+
+func addOpListBusinessPlanHistoryValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListBusinessPlanHistory{}, middleware.After)
+}
+
+func addOpListBusinessPlanItemsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListBusinessPlanItems{}, middleware.After)
+}
+
+func addOpListBusinessPlansValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListBusinessPlans{}, middleware.After)
+}
+
+func addOpListBusinessPlanSubmissionTasksValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListBusinessPlanSubmissionTasks{}, middleware.After)
+}
+
 func addOpListConnectionInvitationsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListConnectionInvitations{}, middleware.After)
 }
@@ -786,6 +1414,10 @@ func addOpPutAllianceLeadContactValidationMiddleware(stack *middleware.Stack) er
 	return stack.Initialize.Add(&validateOpPutAllianceLeadContact{}, middleware.After)
 }
 
+func addOpPutBusinessPlanSettingsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpPutBusinessPlanSettings{}, middleware.After)
+}
+
 func addOpPutProfileVisibilityValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpPutProfileVisibility{}, middleware.After)
 }
@@ -796,6 +1428,14 @@ func addOpRejectConnectionInvitationValidationMiddleware(stack *middleware.Stack
 
 func addOpSendEmailVerificationCodeValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpSendEmailVerificationCode{}, middleware.After)
+}
+
+func addOpStartBusinessPlanAttachmentImportTaskValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpStartBusinessPlanAttachmentImportTask{}, middleware.After)
+}
+
+func addOpStartBusinessPlanSubmissionTaskValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpStartBusinessPlanSubmissionTask{}, middleware.After)
 }
 
 func addOpStartProfileUpdateTaskValidationMiddleware(stack *middleware.Stack) error {
@@ -820,6 +1460,14 @@ func addOpTagResourceValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpUntagResourceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUntagResource{}, middleware.After)
+}
+
+func addOpUpdateBusinessPlanValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateBusinessPlan{}, middleware.After)
+}
+
+func addOpUpdateBusinessPlanItemValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateBusinessPlanItem{}, middleware.After)
 }
 
 func addOpUpdateConnectionPreferencesValidationMiddleware(stack *middleware.Stack) error {
@@ -1075,6 +1723,69 @@ func validateOpAssociateAwsTrainingCertificationEmailDomainInput(v *AssociateAws
 	}
 }
 
+func validateOpAssociateBusinessPlanInput(v *AssociateBusinessPlanInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AssociateBusinessPlanInput"}
+	if v.Catalog == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Catalog"))
+	}
+	if v.PlanIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PlanIdentifier"))
+	}
+	if v.PlanItemId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PlanItemId"))
+	}
+	if v.AssociationResourceIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AssociationResourceIdentifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCancelBusinessPlanInput(v *CancelBusinessPlanInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CancelBusinessPlanInput"}
+	if v.Catalog == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Catalog"))
+	}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCancelBusinessPlanSubmissionTaskInput(v *CancelBusinessPlanSubmissionTaskInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CancelBusinessPlanSubmissionTaskInput"}
+	if v.Catalog == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Catalog"))
+	}
+	if v.PlanIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PlanIdentifier"))
+	}
+	if v.TaskId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TaskId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpCancelConnectionInput(v *CancelConnectionInput) error {
 	if v == nil {
 		return nil
@@ -1136,6 +1847,59 @@ func validateOpCancelProfileUpdateTaskInput(v *CancelProfileUpdateTaskInput) err
 	}
 	if v.TaskId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("TaskId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateBusinessPlanInput(v *CreateBusinessPlanInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateBusinessPlanInput"}
+	if v.Catalog == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Catalog"))
+	}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if len(v.Location) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Location"))
+	}
+	if v.Tags != nil {
+		if err := validateTagList(v.Tags); err != nil {
+			invalidParams.AddNested("Tags", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateBusinessPlanItemInput(v *CreateBusinessPlanItemInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateBusinessPlanItemInput"}
+	if v.Catalog == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Catalog"))
+	}
+	if v.PlanIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PlanIdentifier"))
+	}
+	if len(v.Type) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Type"))
+	}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.Detail == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Detail"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1213,6 +1977,48 @@ func validateOpCreatePartnerInput(v *CreatePartnerInput) error {
 	}
 }
 
+func validateOpDeleteBusinessPlanAttachmentInput(v *DeleteBusinessPlanAttachmentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteBusinessPlanAttachmentInput"}
+	if v.Catalog == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Catalog"))
+	}
+	if v.PlanIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PlanIdentifier"))
+	}
+	if v.FileName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("FileName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteBusinessPlanItemInput(v *DeleteBusinessPlanItemInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteBusinessPlanItemInput"}
+	if v.Catalog == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Catalog"))
+	}
+	if v.PlanIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PlanIdentifier"))
+	}
+	if v.PlanItemId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PlanItemId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDisassociateAwsTrainingCertificationEmailDomainInput(v *DisassociateAwsTrainingCertificationEmailDomainInput) error {
 	if v == nil {
 		return nil
@@ -1234,6 +2040,30 @@ func validateOpDisassociateAwsTrainingCertificationEmailDomainInput(v *Disassoci
 	}
 }
 
+func validateOpDisassociateBusinessPlanInput(v *DisassociateBusinessPlanInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DisassociateBusinessPlanInput"}
+	if v.Catalog == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Catalog"))
+	}
+	if v.PlanIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PlanIdentifier"))
+	}
+	if v.PlanItemId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PlanItemId"))
+	}
+	if v.AssociationResourceIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AssociationResourceIdentifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpGetAllianceLeadContactInput(v *GetAllianceLeadContactInput) error {
 	if v == nil {
 		return nil
@@ -1244,6 +2074,141 @@ func validateOpGetAllianceLeadContactInput(v *GetAllianceLeadContactInput) error
 	}
 	if v.Identifier == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetBusinessPlanAttachmentImportTaskInput(v *GetBusinessPlanAttachmentImportTaskInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetBusinessPlanAttachmentImportTaskInput"}
+	if v.Catalog == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Catalog"))
+	}
+	if v.PlanIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PlanIdentifier"))
+	}
+	if v.TaskId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TaskId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetBusinessPlanAttachmentInput(v *GetBusinessPlanAttachmentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetBusinessPlanAttachmentInput"}
+	if v.Catalog == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Catalog"))
+	}
+	if v.PlanIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PlanIdentifier"))
+	}
+	if v.FileName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("FileName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetBusinessPlanInput(v *GetBusinessPlanInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetBusinessPlanInput"}
+	if v.Catalog == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Catalog"))
+	}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetBusinessPlanItemInput(v *GetBusinessPlanItemInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetBusinessPlanItemInput"}
+	if v.Catalog == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Catalog"))
+	}
+	if v.PlanIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PlanIdentifier"))
+	}
+	if v.PlanItemId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PlanItemId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetBusinessPlanItemSchemaInput(v *GetBusinessPlanItemSchemaInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetBusinessPlanItemSchemaInput"}
+	if v.Catalog == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Catalog"))
+	}
+	if v.PlanIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PlanIdentifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetBusinessPlanSettingsInput(v *GetBusinessPlanSettingsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetBusinessPlanSettingsInput"}
+	if v.Catalog == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Catalog"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetBusinessPlanSubmissionTaskInput(v *GetBusinessPlanSubmissionTaskInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetBusinessPlanSubmissionTaskInput"}
+	if v.Catalog == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Catalog"))
+	}
+	if v.PlanIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PlanIdentifier"))
+	}
+	if v.TaskId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TaskId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1426,6 +2391,123 @@ func validateOpGetVerificationInput(v *GetVerificationInput) error {
 	}
 }
 
+func validateOpListBusinessPlanAssociationsInput(v *ListBusinessPlanAssociationsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListBusinessPlanAssociationsInput"}
+	if v.Catalog == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Catalog"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListBusinessPlanAttachmentImportTasksInput(v *ListBusinessPlanAttachmentImportTasksInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListBusinessPlanAttachmentImportTasksInput"}
+	if v.Catalog == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Catalog"))
+	}
+	if v.PlanIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PlanIdentifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListBusinessPlanAttachmentsInput(v *ListBusinessPlanAttachmentsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListBusinessPlanAttachmentsInput"}
+	if v.Catalog == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Catalog"))
+	}
+	if v.PlanIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PlanIdentifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListBusinessPlanHistoryInput(v *ListBusinessPlanHistoryInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListBusinessPlanHistoryInput"}
+	if v.Catalog == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Catalog"))
+	}
+	if v.PlanIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PlanIdentifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListBusinessPlanItemsInput(v *ListBusinessPlanItemsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListBusinessPlanItemsInput"}
+	if v.Catalog == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Catalog"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListBusinessPlansInput(v *ListBusinessPlansInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListBusinessPlansInput"}
+	if v.Catalog == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Catalog"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListBusinessPlanSubmissionTasksInput(v *ListBusinessPlanSubmissionTasksInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListBusinessPlanSubmissionTasksInput"}
+	if v.Catalog == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Catalog"))
+	}
+	if v.PlanIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PlanIdentifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpListConnectionInvitationsInput(v *ListConnectionInvitationsInput) error {
 	if v == nil {
 		return nil
@@ -1511,6 +2593,21 @@ func validateOpPutAllianceLeadContactInput(v *PutAllianceLeadContactInput) error
 	}
 }
 
+func validateOpPutBusinessPlanSettingsInput(v *PutBusinessPlanSettingsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PutBusinessPlanSettingsInput"}
+	if v.Catalog == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Catalog"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpPutProfileVisibilityInput(v *PutProfileVisibilityInput) error {
 	if v == nil {
 		return nil
@@ -1563,6 +2660,45 @@ func validateOpSendEmailVerificationCodeInput(v *SendEmailVerificationCodeInput)
 	}
 	if v.Email == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Email"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpStartBusinessPlanAttachmentImportTaskInput(v *StartBusinessPlanAttachmentImportTaskInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "StartBusinessPlanAttachmentImportTaskInput"}
+	if v.Catalog == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Catalog"))
+	}
+	if v.PlanIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PlanIdentifier"))
+	}
+	if v.FileUrl == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("FileUrl"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpStartBusinessPlanSubmissionTaskInput(v *StartBusinessPlanSubmissionTaskInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "StartBusinessPlanSubmissionTaskInput"}
+	if v.Catalog == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Catalog"))
+	}
+	if v.PlanIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PlanIdentifier"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1687,6 +2823,48 @@ func validateOpUntagResourceInput(v *UntagResourceInput) error {
 	}
 	if v.TagKeys == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("TagKeys"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateBusinessPlanInput(v *UpdateBusinessPlanInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateBusinessPlanInput"}
+	if v.Catalog == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Catalog"))
+	}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateBusinessPlanItemInput(v *UpdateBusinessPlanItemInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateBusinessPlanItemInput"}
+	if v.Catalog == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Catalog"))
+	}
+	if v.PlanIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PlanIdentifier"))
+	}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.PlanItemId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PlanItemId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

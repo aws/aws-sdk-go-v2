@@ -4,4768 +4,4178 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreateAddonInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "CreateAddonInstance",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateAddonSubscription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "CreateAddonSubscription",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateAddressList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "CreateAddressList",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateAddressListImportJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "CreateAddressListImportJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateArchive = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "CreateArchive",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateIngressPoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "CreateIngressPoint",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateRelay = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "CreateRelay",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateRuleSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "CreateRuleSet",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateTrafficPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "CreateTrafficPolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteAddonInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "DeleteAddonInstance",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteAddonSubscription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "DeleteAddonSubscription",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteAddressList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "DeleteAddressList",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteArchive = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "DeleteArchive",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteIngressPoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "DeleteIngressPoint",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteRelay = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "DeleteRelay",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteRuleSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "DeleteRuleSet",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteTrafficPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "DeleteTrafficPolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeregisterMemberFromAddressList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "DeregisterMemberFromAddressList",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetAddonInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetAddonInstance",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetAddonSubscription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetAddonSubscription",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetAddressList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetAddressList",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetAddressListImportJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetAddressListImportJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetArchive = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetArchive",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetArchiveExport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetArchiveExport",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetArchiveMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetArchiveMessage",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetArchiveMessageContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetArchiveMessageContent",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetArchiveSearch = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetArchiveSearch",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetArchiveSearchResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetArchiveSearchResults",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetIngressPoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetIngressPoint",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetMemberOfAddressList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetMemberOfAddressList",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetRelay = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetRelay",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetRuleSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetRuleSet",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetTrafficPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetTrafficPolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAddonInstances = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListAddonInstances",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAddonSubscriptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListAddonSubscriptions",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAddressListImportJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListAddressListImportJobs",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAddressLists = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListAddressLists",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListArchiveExports = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListArchiveExports",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListArchives = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListArchives",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListArchiveSearches = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListArchiveSearches",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListIngressPoints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListIngressPoints",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListMembersOfAddressList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListMembersOfAddressList",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListRelays = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListRelays",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListRuleSets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListRuleSets",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTrafficPolicies = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListTrafficPolicies",
-}, smithy.ShapeTypeOperation, 0)
-
-var RegisterMemberToAddressList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RegisterMemberToAddressList",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartAddressListImportJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "StartAddressListImportJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartArchiveExport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "StartArchiveExport",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartArchiveSearch = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "StartArchiveSearch",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopAddressListImportJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "StopAddressListImportJob",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopArchiveExport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "StopArchiveExport",
-}, smithy.ShapeTypeOperation, 0)
-
-var StopArchiveSearch = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "StopArchiveSearch",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateArchive = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "UpdateArchive",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateIngressPoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "UpdateIngressPoint",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateRelay = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "UpdateRelay",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateRuleSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "UpdateRuleSet",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateTrafficPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "UpdateTrafficPolicy",
-}, smithy.ShapeTypeOperation, 0)
-
-var _MailManagerSvc = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "MailManagerSvc",
-}, smithy.ShapeTypeService, 0)
-
-var MailManagerSvc = smithy.NewServiceSchema(_MailManagerSvc, "2023-10-17")
-
-var AcceptAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "AcceptAction",
-}, smithy.ShapeTypeEnum, 2)
-var AcceptAction_ALLOW *smithy.Schema
-
-var AcceptAction_DENY *smithy.Schema
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_Message *smithy.Schema
-
-var ActionFailurePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ActionFailurePolicy",
-}, smithy.ShapeTypeEnum, 2)
-var ActionFailurePolicy_CONTINUE *smithy.Schema
-
-var ActionFailurePolicy_DROP *smithy.Schema
-
-var AddHeaderAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "AddHeaderAction",
-}, smithy.ShapeTypeStructure, 2)
-var AddHeaderAction_HeaderName *smithy.Schema
-
-var AddHeaderAction_HeaderValue *smithy.Schema
-
-var AddonInstance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "AddonInstance",
-}, smithy.ShapeTypeStructure, 5)
-var AddonInstance_AddonInstanceId *smithy.Schema
-
-var AddonInstance_AddonSubscriptionId *smithy.Schema
-
-var AddonInstance_AddonName *smithy.Schema
-
-var AddonInstance_AddonInstanceArn *smithy.Schema
-
-var AddonInstance_CreatedTimestamp *smithy.Schema
-
-var _AddonInstanceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "AddonInstanceArn",
-}, smithy.ShapeTypeString, 0)
-
-var _AddonInstanceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "AddonInstanceId",
-}, smithy.ShapeTypeString, 0)
-
-var _AddonInstances = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "AddonInstances",
-}, smithy.ShapeTypeList, 1)
-var _AddonInstances_member *smithy.Schema
-
-var _AddonName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "AddonName",
-}, smithy.ShapeTypeString, 0)
-
-var AddonSubscription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "AddonSubscription",
-}, smithy.ShapeTypeStructure, 4)
-var AddonSubscription_AddonSubscriptionId *smithy.Schema
-
-var AddonSubscription_AddonName *smithy.Schema
-
-var AddonSubscription_AddonSubscriptionArn *smithy.Schema
-
-var AddonSubscription_CreatedTimestamp *smithy.Schema
-
-var _AddonSubscriptionArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "AddonSubscriptionArn",
-}, smithy.ShapeTypeString, 0)
-
-var _AddonSubscriptionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "AddonSubscriptionId",
-}, smithy.ShapeTypeString, 0)
-
-var _AddonSubscriptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "AddonSubscriptions",
-}, smithy.ShapeTypeList, 1)
-var _AddonSubscriptions_member *smithy.Schema
-
-var _Address = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "Address",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var AddressFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "AddressFilter",
-}, smithy.ShapeTypeStructure, 1)
-var AddressFilter_AddressPrefix *smithy.Schema
-
-var AddressList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "AddressList",
-}, smithy.ShapeTypeStructure, 5)
-var AddressList_AddressListId *smithy.Schema
-
-var AddressList_AddressListArn *smithy.Schema
-
-var AddressList_AddressListName *smithy.Schema
-
-var AddressList_CreatedTimestamp *smithy.Schema
-
-var AddressList_LastUpdatedTimestamp *smithy.Schema
-
-var _AddressListArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "AddressListArn",
-}, smithy.ShapeTypeString, 0)
-
-var _AddressListId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "AddressListId",
-}, smithy.ShapeTypeString, 0)
-
-var _AddressListName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "AddressListName",
-}, smithy.ShapeTypeString, 0)
-
-var _AddressLists = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "AddressLists",
-}, smithy.ShapeTypeList, 1)
-var _AddressLists_member *smithy.Schema
-
-var _AddressPageSize = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "AddressPageSize",
-}, smithy.ShapeTypeInteger, 0)
-
-var _AddressPrefix = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "AddressPrefix",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var Analysis = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "Analysis",
-}, smithy.ShapeTypeStructure, 2)
-var Analysis_Analyzer *smithy.Schema
-
-var Analysis_ResultField *smithy.Schema
-
-var _AnalyzerArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "AnalyzerArn",
-}, smithy.ShapeTypeString, 0)
-
-var Archive = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "Archive",
-}, smithy.ShapeTypeStructure, 4)
-var Archive_ArchiveId *smithy.Schema
-
-var Archive_ArchiveName *smithy.Schema
-
-var Archive_ArchiveState *smithy.Schema
-
-var Archive_LastUpdatedTimestamp *smithy.Schema
-
-var ArchiveAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ArchiveAction",
-}, smithy.ShapeTypeStructure, 2)
-var ArchiveAction_ActionFailurePolicy *smithy.Schema
-
-var ArchiveAction_TargetArchive *smithy.Schema
-
-var _ArchiveArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ArchiveArn",
-}, smithy.ShapeTypeString, 0)
-
-var ArchiveBooleanEmailAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ArchiveBooleanEmailAttribute",
-}, smithy.ShapeTypeEnum, 1)
-var ArchiveBooleanEmailAttribute_HAS_ATTACHMENTS *smithy.Schema
-
-var ArchiveBooleanExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ArchiveBooleanExpression",
-}, smithy.ShapeTypeStructure, 2)
-var ArchiveBooleanExpression_Evaluate *smithy.Schema
-
-var ArchiveBooleanExpression_Operator *smithy.Schema
-
-var ArchiveBooleanOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ArchiveBooleanOperator",
-}, smithy.ShapeTypeEnum, 2)
-var ArchiveBooleanOperator_IS_TRUE *smithy.Schema
-
-var ArchiveBooleanOperator_IS_FALSE *smithy.Schema
-
-var ArchiveBooleanToEvaluate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ArchiveBooleanToEvaluate",
-}, smithy.ShapeTypeUnion, 1)
-var ArchiveBooleanToEvaluate_Attribute *smithy.Schema
-
-var _ArchivedMessageId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ArchivedMessageId",
-}, smithy.ShapeTypeString, 0)
-
-var ArchiveFilterCondition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ArchiveFilterCondition",
-}, smithy.ShapeTypeUnion, 2)
-var ArchiveFilterCondition_StringExpression *smithy.Schema
-
-var ArchiveFilterCondition_BooleanExpression *smithy.Schema
-
-var _ArchiveFilterConditions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ArchiveFilterConditions",
-}, smithy.ShapeTypeList, 1)
-var _ArchiveFilterConditions_member *smithy.Schema
-
-var ArchiveFilters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ArchiveFilters",
-}, smithy.ShapeTypeStructure, 2)
-var ArchiveFilters_Include *smithy.Schema
-
-var ArchiveFilters_Unless *smithy.Schema
-
-var _ArchiveId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ArchiveId",
-}, smithy.ShapeTypeString, 0)
-
-var _ArchiveIdString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ArchiveIdString",
-}, smithy.ShapeTypeString, 0)
-
-var _ArchiveNameString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ArchiveNameString",
-}, smithy.ShapeTypeString, 0)
-
-var ArchiveRetention = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ArchiveRetention",
-}, smithy.ShapeTypeUnion, 1)
-var ArchiveRetention_RetentionPeriod *smithy.Schema
-
-var _ArchivesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ArchivesList",
-}, smithy.ShapeTypeList, 1)
-var _ArchivesList_member *smithy.Schema
-
-var ArchiveState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ArchiveState",
-}, smithy.ShapeTypeEnum, 2)
-var ArchiveState_ACTIVE *smithy.Schema
-
-var ArchiveState_PENDING_DELETION *smithy.Schema
-
-var ArchiveStringEmailAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ArchiveStringEmailAttribute",
-}, smithy.ShapeTypeEnum, 6)
-var ArchiveStringEmailAttribute_TO *smithy.Schema
-
-var ArchiveStringEmailAttribute_FROM *smithy.Schema
-
-var ArchiveStringEmailAttribute_CC *smithy.Schema
-
-var ArchiveStringEmailAttribute_SUBJECT *smithy.Schema
-
-var ArchiveStringEmailAttribute_ENVELOPE_TO *smithy.Schema
-
-var ArchiveStringEmailAttribute_ENVELOPE_FROM *smithy.Schema
-
-var ArchiveStringExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ArchiveStringExpression",
-}, smithy.ShapeTypeStructure, 3)
-var ArchiveStringExpression_Evaluate *smithy.Schema
-
-var ArchiveStringExpression_Operator *smithy.Schema
-
-var ArchiveStringExpression_Values *smithy.Schema
-
-var ArchiveStringOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ArchiveStringOperator",
-}, smithy.ShapeTypeEnum, 1)
-var ArchiveStringOperator_CONTAINS *smithy.Schema
-
-var ArchiveStringToEvaluate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ArchiveStringToEvaluate",
-}, smithy.ShapeTypeUnion, 1)
-var ArchiveStringToEvaluate_Attribute *smithy.Schema
-
-var BounceAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "BounceAction",
-}, smithy.ShapeTypeStructure, 7)
-var BounceAction_ActionFailurePolicy *smithy.Schema
-
-var BounceAction_RoleArn *smithy.Schema
-
-var BounceAction_Sender *smithy.Schema
-
-var BounceAction_StatusCode *smithy.Schema
-
-var BounceAction_SmtpReplyCode *smithy.Schema
-
-var BounceAction_DiagnosticMessage *smithy.Schema
-
-var BounceAction_Message *smithy.Schema
-
-var _BounceMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "BounceMessage",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _CAContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "CAContent",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ConflictException_Message *smithy.Schema
-
-var _CrlContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "CrlContent",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var DeliverToMailboxAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "DeliverToMailboxAction",
-}, smithy.ShapeTypeStructure, 3)
-var DeliverToMailboxAction_ActionFailurePolicy *smithy.Schema
-
-var DeliverToMailboxAction_MailboxArn *smithy.Schema
-
-var DeliverToMailboxAction_RoleArn *smithy.Schema
-
-var DeliverToQBusinessAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "DeliverToQBusinessAction",
-}, smithy.ShapeTypeStructure, 4)
-var DeliverToQBusinessAction_ActionFailurePolicy *smithy.Schema
-
-var DeliverToQBusinessAction_ApplicationId *smithy.Schema
-
-var DeliverToQBusinessAction_IndexId *smithy.Schema
-
-var DeliverToQBusinessAction_RoleArn *smithy.Schema
-
-var _DiagnosticMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "DiagnosticMessage",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var DropAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "DropAction",
-}, smithy.ShapeTypeStructure, 0)
-
-var _EmailAddress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "EmailAddress",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _EmailReceivedHeadersList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "EmailReceivedHeadersList",
-}, smithy.ShapeTypeList, 1)
-var _EmailReceivedHeadersList_member *smithy.Schema
-
-var Envelope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "Envelope",
-}, smithy.ShapeTypeStructure, 3)
-var Envelope_Helo *smithy.Schema
-
-var Envelope_From *smithy.Schema
-
-var Envelope_To *smithy.Schema
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var ExportDestinationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ExportDestinationConfiguration",
-}, smithy.ShapeTypeUnion, 1)
-var ExportDestinationConfiguration_S3 *smithy.Schema
-
-var _ExportId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ExportId",
-}, smithy.ShapeTypeString, 0)
-
-var _ExportMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ExportMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var ExportState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ExportState",
-}, smithy.ShapeTypeEnum, 6)
-var ExportState_QUEUED *smithy.Schema
-
-var ExportState_PREPROCESSING *smithy.Schema
-
-var ExportState_PROCESSING *smithy.Schema
-
-var ExportState_COMPLETED *smithy.Schema
-
-var ExportState_FAILED *smithy.Schema
-
-var ExportState_CANCELLED *smithy.Schema
-
-var ExportStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ExportStatus",
-}, smithy.ShapeTypeStructure, 4)
-var ExportStatus_SubmissionTimestamp *smithy.Schema
-
-var ExportStatus_CompletionTimestamp *smithy.Schema
-
-var ExportStatus_State *smithy.Schema
-
-var ExportStatus_ErrorMessage *smithy.Schema
-
-var ExportSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ExportSummary",
-}, smithy.ShapeTypeStructure, 2)
-var ExportSummary_ExportId *smithy.Schema
-
-var ExportSummary_Status *smithy.Schema
-
-var _ExportSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ExportSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ExportSummaryList_member *smithy.Schema
-
-var _HeaderName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "HeaderName",
-}, smithy.ShapeTypeString, 0)
-
-var _HeaderValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "HeaderValue",
-}, smithy.ShapeTypeString, 0)
-
-var _IamRoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IamRoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var _IdempotencyToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IdempotencyToken",
-}, smithy.ShapeTypeString, 0)
-
-var _IdOrArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IdOrArn",
-}, smithy.ShapeTypeString, 0)
-
-var ImportDataFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ImportDataFormat",
-}, smithy.ShapeTypeStructure, 1)
-var ImportDataFormat_ImportDataType *smithy.Schema
-
-var ImportDataType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ImportDataType",
-}, smithy.ShapeTypeEnum, 2)
-var ImportDataType_CSV *smithy.Schema
-
-var ImportDataType_JSON *smithy.Schema
-
-var ImportJob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ImportJob",
-}, smithy.ShapeTypeStructure, 12)
-var ImportJob_JobId *smithy.Schema
-
-var ImportJob_Name *smithy.Schema
-
-var ImportJob_Status *smithy.Schema
-
-var ImportJob_PreSignedUrl *smithy.Schema
-
-var ImportJob_ImportedItemsCount *smithy.Schema
-
-var ImportJob_FailedItemsCount *smithy.Schema
-
-var ImportJob_ImportDataFormat *smithy.Schema
-
-var ImportJob_AddressListId *smithy.Schema
-
-var ImportJob_CreatedTimestamp *smithy.Schema
-
-var ImportJob_StartTimestamp *smithy.Schema
-
-var ImportJob_CompletedTimestamp *smithy.Schema
-
-var ImportJob_Error *smithy.Schema
-
-var _ImportJobs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ImportJobs",
-}, smithy.ShapeTypeList, 1)
-var _ImportJobs_member *smithy.Schema
-
-var ImportJobStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ImportJobStatus",
-}, smithy.ShapeTypeEnum, 5)
-var ImportJobStatus_CREATED *smithy.Schema
-
-var ImportJobStatus_PROCESSING *smithy.Schema
-
-var ImportJobStatus_COMPLETED *smithy.Schema
-
-var ImportJobStatus_FAILED *smithy.Schema
-
-var ImportJobStatus_STOPPED *smithy.Schema
-
-var _IngressAddressListArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressAddressListArnList",
-}, smithy.ShapeTypeList, 1)
-var _IngressAddressListArnList_member *smithy.Schema
-
-var IngressAddressListEmailAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressAddressListEmailAttribute",
-}, smithy.ShapeTypeEnum, 1)
-var IngressAddressListEmailAttribute_RECIPIENT *smithy.Schema
-
-var IngressAnalysis = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressAnalysis",
-}, smithy.ShapeTypeStructure, 2)
-var IngressAnalysis_Analyzer *smithy.Schema
-
-var IngressAnalysis_ResultField *smithy.Schema
-
-var IngressBooleanExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressBooleanExpression",
-}, smithy.ShapeTypeStructure, 2)
-var IngressBooleanExpression_Evaluate *smithy.Schema
-
-var IngressBooleanExpression_Operator *smithy.Schema
-
-var IngressBooleanOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressBooleanOperator",
-}, smithy.ShapeTypeEnum, 2)
-var IngressBooleanOperator_IS_TRUE *smithy.Schema
-
-var IngressBooleanOperator_IS_FALSE *smithy.Schema
-
-var IngressBooleanToEvaluate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressBooleanToEvaluate",
-}, smithy.ShapeTypeUnion, 2)
-var IngressBooleanToEvaluate_Analysis *smithy.Schema
-
-var IngressBooleanToEvaluate_IsInAddressList *smithy.Schema
-
-var IngressIpOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressIpOperator",
-}, smithy.ShapeTypeEnum, 2)
-var IngressIpOperator_CIDR_MATCHES *smithy.Schema
-
-var IngressIpOperator_NOT_CIDR_MATCHES *smithy.Schema
-
-var IngressIpToEvaluate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressIpToEvaluate",
-}, smithy.ShapeTypeUnion, 1)
-var IngressIpToEvaluate_Attribute *smithy.Schema
-
-var IngressIpv4Attribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressIpv4Attribute",
-}, smithy.ShapeTypeEnum, 1)
-var IngressIpv4Attribute_SENDER_IP *smithy.Schema
-
-var IngressIpv4Expression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressIpv4Expression",
-}, smithy.ShapeTypeStructure, 3)
-var IngressIpv4Expression_Evaluate *smithy.Schema
-
-var IngressIpv4Expression_Operator *smithy.Schema
-
-var IngressIpv4Expression_Values *smithy.Schema
-
-var IngressIpv6Attribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressIpv6Attribute",
-}, smithy.ShapeTypeEnum, 1)
-var IngressIpv6Attribute_SENDER_IPV6 *smithy.Schema
-
-var IngressIpv6Expression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressIpv6Expression",
-}, smithy.ShapeTypeStructure, 3)
-var IngressIpv6Expression_Evaluate *smithy.Schema
-
-var IngressIpv6Expression_Operator *smithy.Schema
-
-var IngressIpv6Expression_Values *smithy.Schema
-
-var IngressIpv6ToEvaluate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressIpv6ToEvaluate",
-}, smithy.ShapeTypeUnion, 1)
-var IngressIpv6ToEvaluate_Attribute *smithy.Schema
-
-var IngressIsInAddressList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressIsInAddressList",
-}, smithy.ShapeTypeStructure, 2)
-var IngressIsInAddressList_Attribute *smithy.Schema
-
-var IngressIsInAddressList_AddressLists *smithy.Schema
-
-var IngressPoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressPoint",
-}, smithy.ShapeTypeStructure, 5)
-var IngressPoint_IngressPointName *smithy.Schema
-
-var IngressPoint_IngressPointId *smithy.Schema
-
-var IngressPoint_Status *smithy.Schema
-
-var IngressPoint_Type *smithy.Schema
-
-var IngressPoint_ARecord *smithy.Schema
-
-var _IngressPointARecord = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressPointARecord",
-}, smithy.ShapeTypeString, 0)
-
-var _IngressPointArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressPointArn",
-}, smithy.ShapeTypeString, 0)
-
-var IngressPointAuthConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressPointAuthConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var IngressPointAuthConfiguration_IngressPointPasswordConfiguration *smithy.Schema
-
-var IngressPointAuthConfiguration_SecretArn *smithy.Schema
-
-var IngressPointAuthConfiguration_TlsAuthConfiguration *smithy.Schema
-
-var IngressPointConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressPointConfiguration",
-}, smithy.ShapeTypeUnion, 3)
-var IngressPointConfiguration_SmtpPassword *smithy.Schema
-
-var IngressPointConfiguration_SecretArn *smithy.Schema
-
-var IngressPointConfiguration_TlsAuthConfiguration *smithy.Schema
-
-var _IngressPointId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressPointId",
-}, smithy.ShapeTypeString, 0)
-
-var _IngressPointName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressPointName",
-}, smithy.ShapeTypeString, 0)
-
-var IngressPointPasswordConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressPointPasswordConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var IngressPointPasswordConfiguration_SmtpPasswordVersion *smithy.Schema
-
-var IngressPointPasswordConfiguration_PreviousSmtpPasswordVersion *smithy.Schema
-
-var IngressPointPasswordConfiguration_PreviousSmtpPasswordExpiryTimestamp *smithy.Schema
-
-var _IngressPointsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressPointsList",
-}, smithy.ShapeTypeList, 1)
-var _IngressPointsList_member *smithy.Schema
-
-var IngressPointStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressPointStatus",
-}, smithy.ShapeTypeEnum, 7)
-var IngressPointStatus_PROVISIONING *smithy.Schema
-
-var IngressPointStatus_DEPROVISIONING *smithy.Schema
-
-var IngressPointStatus_UPDATING *smithy.Schema
-
-var IngressPointStatus_ACTIVE *smithy.Schema
-
-var IngressPointStatus_CLOSED *smithy.Schema
-
-var IngressPointStatus_FAILED *smithy.Schema
-
-var IngressPointStatus_ASSOCIATED_VPC_ENDPOINT_DOES_NOT_EXIST *smithy.Schema
-
-var IngressPointStatusToUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressPointStatusToUpdate",
-}, smithy.ShapeTypeEnum, 2)
-var IngressPointStatusToUpdate_ACTIVE *smithy.Schema
-
-var IngressPointStatusToUpdate_CLOSED *smithy.Schema
-
-var IngressPointType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressPointType",
-}, smithy.ShapeTypeEnum, 3)
-var IngressPointType_OPEN *smithy.Schema
-
-var IngressPointType_AUTH *smithy.Schema
-
-var IngressPointType_MTLS *smithy.Schema
-
-var IngressStringEmailAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressStringEmailAttribute",
-}, smithy.ShapeTypeEnum, 1)
-var IngressStringEmailAttribute_RECIPIENT *smithy.Schema
-
-var IngressStringExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressStringExpression",
-}, smithy.ShapeTypeStructure, 3)
-var IngressStringExpression_Evaluate *smithy.Schema
-
-var IngressStringExpression_Operator *smithy.Schema
-
-var IngressStringExpression_Values *smithy.Schema
-
-var IngressStringOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressStringOperator",
-}, smithy.ShapeTypeEnum, 5)
-var IngressStringOperator_EQUALS *smithy.Schema
-
-var IngressStringOperator_NOT_EQUALS *smithy.Schema
-
-var IngressStringOperator_STARTS_WITH *smithy.Schema
-
-var IngressStringOperator_ENDS_WITH *smithy.Schema
-
-var IngressStringOperator_CONTAINS *smithy.Schema
-
-var IngressStringToEvaluate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressStringToEvaluate",
-}, smithy.ShapeTypeUnion, 2)
-var IngressStringToEvaluate_Attribute *smithy.Schema
-
-var IngressStringToEvaluate_Analysis *smithy.Schema
-
-var IngressTlsAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressTlsAttribute",
-}, smithy.ShapeTypeEnum, 1)
-var IngressTlsAttribute_TLS_PROTOCOL *smithy.Schema
-
-var IngressTlsProtocolAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressTlsProtocolAttribute",
-}, smithy.ShapeTypeEnum, 2)
-var IngressTlsProtocolAttribute_TLS1_2 *smithy.Schema
-
-var IngressTlsProtocolAttribute_TLS1_3 *smithy.Schema
-
-var IngressTlsProtocolExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressTlsProtocolExpression",
-}, smithy.ShapeTypeStructure, 3)
-var IngressTlsProtocolExpression_Evaluate *smithy.Schema
-
-var IngressTlsProtocolExpression_Operator *smithy.Schema
-
-var IngressTlsProtocolExpression_Value *smithy.Schema
-
-var IngressTlsProtocolOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressTlsProtocolOperator",
-}, smithy.ShapeTypeEnum, 2)
-var IngressTlsProtocolOperator_MINIMUM_TLS_VERSION *smithy.Schema
-
-var IngressTlsProtocolOperator_IS *smithy.Schema
-
-var IngressTlsProtocolToEvaluate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IngressTlsProtocolToEvaluate",
-}, smithy.ShapeTypeUnion, 1)
-var IngressTlsProtocolToEvaluate_Attribute *smithy.Schema
-
-var InvokeLambdaAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "InvokeLambdaAction",
-}, smithy.ShapeTypeStructure, 5)
-var InvokeLambdaAction_ActionFailurePolicy *smithy.Schema
-
-var InvokeLambdaAction_FunctionArn *smithy.Schema
-
-var InvokeLambdaAction_InvocationType *smithy.Schema
-
-var InvokeLambdaAction_RoleArn *smithy.Schema
-
-var InvokeLambdaAction_RetryTimeMinutes *smithy.Schema
-
-var IpType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "IpType",
-}, smithy.ShapeTypeEnum, 2)
-var IpType_IPV4 *smithy.Schema
-
-var IpType_DUAL_STACK *smithy.Schema
-
-var _Ipv4Cidr = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "Ipv4Cidr",
-}, smithy.ShapeTypeString, 0)
-
-var _Ipv4Cidrs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "Ipv4Cidrs",
-}, smithy.ShapeTypeList, 1)
-var _Ipv4Cidrs_member *smithy.Schema
-
-var _Ipv6Cidr = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "Ipv6Cidr",
-}, smithy.ShapeTypeString, 0)
-
-var _Ipv6Cidrs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "Ipv6Cidrs",
-}, smithy.ShapeTypeList, 1)
-var _Ipv6Cidrs_member *smithy.Schema
-
-var _JobId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "JobId",
-}, smithy.ShapeTypeString, 0)
-
-var _JobItemsCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "JobItemsCount",
-}, smithy.ShapeTypeInteger, 0)
-
-var _JobName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "JobName",
-}, smithy.ShapeTypeString, 0)
-
-var _KmsKeyArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "KmsKeyArn",
-}, smithy.ShapeTypeString, 0)
-
-var _KmsKeyId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "KmsKeyId",
-}, smithy.ShapeTypeString, 0)
-
-var _LambdaFunctionArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "LambdaFunctionArn",
-}, smithy.ShapeTypeString, 0)
-
-var LambdaInvocationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "LambdaInvocationType",
-}, smithy.ShapeTypeEnum, 2)
-var LambdaInvocationType_EVENT *smithy.Schema
-
-var LambdaInvocationType_REQUEST_RESPONSE *smithy.Schema
-
-var _LambdaRetryTimeMinutes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "LambdaRetryTimeMinutes",
-}, smithy.ShapeTypeInteger, 0)
-
-var MailFrom = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "MailFrom",
-}, smithy.ShapeTypeEnum, 2)
-var MailFrom_REPLACE *smithy.Schema
-
-var MailFrom_PRESERVE *smithy.Schema
-
-var _MaxMessageSizeBytes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "MaxMessageSizeBytes",
-}, smithy.ShapeTypeInteger, 0)
-
-var MessageBody = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "MessageBody",
-}, smithy.ShapeTypeStructure, 3)
-var MessageBody_Text *smithy.Schema
-
-var MessageBody_Html *smithy.Schema
-
-var MessageBody_MessageMalformed *smithy.Schema
-
-var Metadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "Metadata",
-}, smithy.ShapeTypeStructure, 13)
-var Metadata_Timestamp *smithy.Schema
-
-var Metadata_IngressPointId *smithy.Schema
-
-var Metadata_TrafficPolicyId *smithy.Schema
-
-var Metadata_RuleSetId *smithy.Schema
-
-var Metadata_SenderHostname *smithy.Schema
-
-var Metadata_SenderIpAddress *smithy.Schema
-
-var Metadata_TlsCipherSuite *smithy.Schema
-
-var Metadata_TlsProtocol *smithy.Schema
-
-var Metadata_SendingMethod *smithy.Schema
-
-var Metadata_SourceIdentity *smithy.Schema
-
-var Metadata_SendingPool *smithy.Schema
-
-var Metadata_ConfigurationSet *smithy.Schema
-
-var Metadata_SourceArn *smithy.Schema
-
-var _MimeHeaderAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "MimeHeaderAttribute",
-}, smithy.ShapeTypeString, 0)
-
-var _NameOrArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "NameOrArn",
-}, smithy.ShapeTypeString, 0)
-
-var NetworkConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "NetworkConfiguration",
-}, smithy.ShapeTypeUnion, 2)
-var NetworkConfiguration_PublicNetworkConfiguration *smithy.Schema
-
-var NetworkConfiguration_PrivateNetworkConfiguration *smithy.Schema
-
-var NoAuthentication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "NoAuthentication",
-}, smithy.ShapeTypeStructure, 0)
-
-var _PageSize = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "PageSize",
-}, smithy.ShapeTypeInteger, 0)
-
-var _PaginationToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "PaginationToken",
-}, smithy.ShapeTypeString, 0)
-
-var PolicyCondition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "PolicyCondition",
-}, smithy.ShapeTypeUnion, 5)
-var PolicyCondition_StringExpression *smithy.Schema
-
-var PolicyCondition_IpExpression *smithy.Schema
-
-var PolicyCondition_Ipv6Expression *smithy.Schema
-
-var PolicyCondition_TlsExpression *smithy.Schema
-
-var PolicyCondition_BooleanExpression *smithy.Schema
-
-var _PolicyConditions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "PolicyConditions",
-}, smithy.ShapeTypeList, 1)
-var _PolicyConditions_member *smithy.Schema
-
-var PolicyStatement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "PolicyStatement",
-}, smithy.ShapeTypeStructure, 2)
-var PolicyStatement_Conditions *smithy.Schema
-
-var PolicyStatement_Action *smithy.Schema
-
-var _PolicyStatementList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "PolicyStatementList",
-}, smithy.ShapeTypeList, 1)
-var _PolicyStatementList_member *smithy.Schema
-
-var _PreSignedUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "PreSignedUrl",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var PrivateNetworkConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "PrivateNetworkConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var PrivateNetworkConfiguration_VpcEndpointId *smithy.Schema
-
-var PublicNetworkConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "PublicNetworkConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var PublicNetworkConfiguration_IpType *smithy.Schema
-
-var _QBusinessApplicationId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "QBusinessApplicationId",
-}, smithy.ShapeTypeString, 0)
-
-var _QBusinessIndexId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "QBusinessIndexId",
-}, smithy.ShapeTypeString, 0)
-
-var _Recipients = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "Recipients",
-}, smithy.ShapeTypeList, 1)
-var _Recipients_member *smithy.Schema
-
-var Relay = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "Relay",
-}, smithy.ShapeTypeStructure, 3)
-var Relay_RelayId *smithy.Schema
-
-var Relay_RelayName *smithy.Schema
-
-var Relay_LastModifiedTimestamp *smithy.Schema
-
-var RelayAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RelayAction",
-}, smithy.ShapeTypeStructure, 3)
-var RelayAction_ActionFailurePolicy *smithy.Schema
-
-var RelayAction_Relay *smithy.Schema
-
-var RelayAction_MailFrom *smithy.Schema
-
-var _RelayArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RelayArn",
-}, smithy.ShapeTypeString, 0)
-
-var RelayAuthentication = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RelayAuthentication",
-}, smithy.ShapeTypeUnion, 2)
-var RelayAuthentication_SecretArn *smithy.Schema
-
-var RelayAuthentication_NoAuthentication *smithy.Schema
-
-var _RelayId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RelayId",
-}, smithy.ShapeTypeString, 0)
-
-var _RelayName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RelayName",
-}, smithy.ShapeTypeString, 0)
-
-var _Relays = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "Relays",
-}, smithy.ShapeTypeList, 1)
-var _Relays_member *smithy.Schema
-
-var _RelayServerName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RelayServerName",
-}, smithy.ShapeTypeString, 0)
-
-var _RelayServerPort = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RelayServerPort",
-}, smithy.ShapeTypeInteger, 0)
-
-var ReplaceRecipientAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ReplaceRecipientAction",
-}, smithy.ShapeTypeStructure, 1)
-var ReplaceRecipientAction_ReplaceWith *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_Message *smithy.Schema
-
-var _ResultField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ResultField",
-}, smithy.ShapeTypeString, 0)
-
-var RetentionPeriod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RetentionPeriod",
-}, smithy.ShapeTypeEnum, 16)
-var RetentionPeriod_THREE_MONTHS *smithy.Schema
-
-var RetentionPeriod_SIX_MONTHS *smithy.Schema
-
-var RetentionPeriod_NINE_MONTHS *smithy.Schema
-
-var RetentionPeriod_ONE_YEAR *smithy.Schema
-
-var RetentionPeriod_EIGHTEEN_MONTHS *smithy.Schema
-
-var RetentionPeriod_TWO_YEARS *smithy.Schema
-
-var RetentionPeriod_THIRTY_MONTHS *smithy.Schema
-
-var RetentionPeriod_THREE_YEARS *smithy.Schema
-
-var RetentionPeriod_FOUR_YEARS *smithy.Schema
-
-var RetentionPeriod_FIVE_YEARS *smithy.Schema
-
-var RetentionPeriod_SIX_YEARS *smithy.Schema
-
-var RetentionPeriod_SEVEN_YEARS *smithy.Schema
-
-var RetentionPeriod_EIGHT_YEARS *smithy.Schema
-
-var RetentionPeriod_NINE_YEARS *smithy.Schema
-
-var RetentionPeriod_TEN_YEARS *smithy.Schema
-
-var RetentionPeriod_PERMANENT *smithy.Schema
-
-var Row = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "Row",
-}, smithy.ShapeTypeStructure, 19)
-var Row_ArchivedMessageId *smithy.Schema
-
-var Row_ReceivedTimestamp *smithy.Schema
-
-var Row_Date *smithy.Schema
-
-var Row_To *smithy.Schema
-
-var Row_From *smithy.Schema
-
-var Row_Cc *smithy.Schema
-
-var Row_Subject *smithy.Schema
-
-var Row_MessageId *smithy.Schema
-
-var Row_HasAttachments *smithy.Schema
-
-var Row_ReceivedHeaders *smithy.Schema
-
-var Row_InReplyTo *smithy.Schema
-
-var Row_XMailer *smithy.Schema
-
-var Row_XOriginalMailer *smithy.Schema
-
-var Row_XPriority *smithy.Schema
-
-var Row_IngressPointId *smithy.Schema
-
-var Row_SenderHostname *smithy.Schema
-
-var Row_SenderIpAddress *smithy.Schema
-
-var Row_Envelope *smithy.Schema
-
-var Row_SourceArn *smithy.Schema
-
-var _RowsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RowsList",
-}, smithy.ShapeTypeList, 1)
-var _RowsList_member *smithy.Schema
-
-var Rule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "Rule",
-}, smithy.ShapeTypeStructure, 4)
-var Rule_Name *smithy.Schema
-
-var Rule_Conditions *smithy.Schema
-
-var Rule_Unless *smithy.Schema
-
-var Rule_Actions *smithy.Schema
-
-var RuleAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleAction",
-}, smithy.ShapeTypeUnion, 12)
-var RuleAction_Drop *smithy.Schema
-
-var RuleAction_Relay *smithy.Schema
-
-var RuleAction_Archive *smithy.Schema
-
-var RuleAction_WriteToS3 *smithy.Schema
-
-var RuleAction_Send *smithy.Schema
-
-var RuleAction_AddHeader *smithy.Schema
-
-var RuleAction_ReplaceRecipient *smithy.Schema
-
-var RuleAction_DeliverToMailbox *smithy.Schema
-
-var RuleAction_DeliverToQBusiness *smithy.Schema
-
-var RuleAction_PublishToSns *smithy.Schema
-
-var RuleAction_Bounce *smithy.Schema
-
-var RuleAction_InvokeLambda *smithy.Schema
-
-var _RuleActions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleActions",
-}, smithy.ShapeTypeList, 1)
-var _RuleActions_member *smithy.Schema
-
-var _RuleAddressListArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleAddressListArnList",
-}, smithy.ShapeTypeList, 1)
-var _RuleAddressListArnList_member *smithy.Schema
-
-var RuleAddressListEmailAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleAddressListEmailAttribute",
-}, smithy.ShapeTypeEnum, 6)
-var RuleAddressListEmailAttribute_RECIPIENT *smithy.Schema
-
-var RuleAddressListEmailAttribute_MAIL_FROM *smithy.Schema
-
-var RuleAddressListEmailAttribute_SENDER *smithy.Schema
-
-var RuleAddressListEmailAttribute_FROM *smithy.Schema
-
-var RuleAddressListEmailAttribute_TO *smithy.Schema
-
-var RuleAddressListEmailAttribute_CC *smithy.Schema
-
-var RuleBooleanEmailAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleBooleanEmailAttribute",
-}, smithy.ShapeTypeEnum, 3)
-var RuleBooleanEmailAttribute_READ_RECEIPT_REQUESTED *smithy.Schema
-
-var RuleBooleanEmailAttribute_TLS *smithy.Schema
-
-var RuleBooleanEmailAttribute_TLS_WRAPPED *smithy.Schema
-
-var RuleBooleanExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleBooleanExpression",
-}, smithy.ShapeTypeStructure, 2)
-var RuleBooleanExpression_Evaluate *smithy.Schema
-
-var RuleBooleanExpression_Operator *smithy.Schema
-
-var RuleBooleanOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleBooleanOperator",
-}, smithy.ShapeTypeEnum, 2)
-var RuleBooleanOperator_IS_TRUE *smithy.Schema
-
-var RuleBooleanOperator_IS_FALSE *smithy.Schema
-
-var RuleBooleanToEvaluate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleBooleanToEvaluate",
-}, smithy.ShapeTypeUnion, 3)
-var RuleBooleanToEvaluate_Attribute *smithy.Schema
-
-var RuleBooleanToEvaluate_Analysis *smithy.Schema
-
-var RuleBooleanToEvaluate_IsInAddressList *smithy.Schema
-
-var RuleClientCertificateAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleClientCertificateAttribute",
-}, smithy.ShapeTypeEnum, 8)
-var RuleClientCertificateAttribute_CN *smithy.Schema
-
-var RuleClientCertificateAttribute_SAN_RFC822_NAME *smithy.Schema
-
-var RuleClientCertificateAttribute_SAN_DNS_NAME *smithy.Schema
-
-var RuleClientCertificateAttribute_SAN_DIRECTORY_NAME *smithy.Schema
-
-var RuleClientCertificateAttribute_SAN_UNIFORM_RESOURCE_IDENTIFIER *smithy.Schema
-
-var RuleClientCertificateAttribute_SAN_IP_ADDRESS *smithy.Schema
-
-var RuleClientCertificateAttribute_SAN_REGISTERED_ID *smithy.Schema
-
-var RuleClientCertificateAttribute_SERIAL_NUMBER *smithy.Schema
-
-var RuleCondition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleCondition",
-}, smithy.ShapeTypeUnion, 6)
-var RuleCondition_BooleanExpression *smithy.Schema
-
-var RuleCondition_StringExpression *smithy.Schema
-
-var RuleCondition_NumberExpression *smithy.Schema
-
-var RuleCondition_IpExpression *smithy.Schema
-
-var RuleCondition_VerdictExpression *smithy.Schema
-
-var RuleCondition_DmarcExpression *smithy.Schema
-
-var _RuleConditions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleConditions",
-}, smithy.ShapeTypeList, 1)
-var _RuleConditions_member *smithy.Schema
-
-var RuleDmarcExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleDmarcExpression",
-}, smithy.ShapeTypeStructure, 2)
-var RuleDmarcExpression_Operator *smithy.Schema
-
-var RuleDmarcExpression_Values *smithy.Schema
-
-var RuleDmarcOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleDmarcOperator",
-}, smithy.ShapeTypeEnum, 2)
-var RuleDmarcOperator_EQUALS *smithy.Schema
-
-var RuleDmarcOperator_NOT_EQUALS *smithy.Schema
-
-var RuleDmarcPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleDmarcPolicy",
-}, smithy.ShapeTypeEnum, 3)
-var RuleDmarcPolicy_NONE *smithy.Schema
-
-var RuleDmarcPolicy_QUARANTINE *smithy.Schema
-
-var RuleDmarcPolicy_REJECT *smithy.Schema
-
-var _RuleDmarcValueList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleDmarcValueList",
-}, smithy.ShapeTypeList, 1)
-var _RuleDmarcValueList_member *smithy.Schema
-
-var RuleIpEmailAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleIpEmailAttribute",
-}, smithy.ShapeTypeEnum, 1)
-var RuleIpEmailAttribute_SOURCE_IP *smithy.Schema
-
-var RuleIpExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleIpExpression",
-}, smithy.ShapeTypeStructure, 3)
-var RuleIpExpression_Evaluate *smithy.Schema
-
-var RuleIpExpression_Operator *smithy.Schema
-
-var RuleIpExpression_Values *smithy.Schema
-
-var RuleIpOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleIpOperator",
-}, smithy.ShapeTypeEnum, 2)
-var RuleIpOperator_CIDR_MATCHES *smithy.Schema
-
-var RuleIpOperator_NOT_CIDR_MATCHES *smithy.Schema
-
-var _RuleIpStringValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleIpStringValue",
-}, smithy.ShapeTypeString, 0)
-
-var RuleIpToEvaluate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleIpToEvaluate",
-}, smithy.ShapeTypeUnion, 1)
-var RuleIpToEvaluate_Attribute *smithy.Schema
-
-var _RuleIpValueList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleIpValueList",
-}, smithy.ShapeTypeList, 1)
-var _RuleIpValueList_member *smithy.Schema
-
-var RuleIsInAddressList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleIsInAddressList",
-}, smithy.ShapeTypeStructure, 2)
-var RuleIsInAddressList_Attribute *smithy.Schema
-
-var RuleIsInAddressList_AddressLists *smithy.Schema
-
-var _RuleName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleName",
-}, smithy.ShapeTypeString, 0)
-
-var RuleNumberEmailAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleNumberEmailAttribute",
-}, smithy.ShapeTypeEnum, 1)
-var RuleNumberEmailAttribute_MESSAGE_SIZE *smithy.Schema
-
-var RuleNumberExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleNumberExpression",
-}, smithy.ShapeTypeStructure, 3)
-var RuleNumberExpression_Evaluate *smithy.Schema
-
-var RuleNumberExpression_Operator *smithy.Schema
-
-var RuleNumberExpression_Value *smithy.Schema
-
-var RuleNumberOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleNumberOperator",
-}, smithy.ShapeTypeEnum, 6)
-var RuleNumberOperator_EQUALS *smithy.Schema
-
-var RuleNumberOperator_NOT_EQUALS *smithy.Schema
-
-var RuleNumberOperator_LESS_THAN *smithy.Schema
-
-var RuleNumberOperator_GREATER_THAN *smithy.Schema
-
-var RuleNumberOperator_LESS_THAN_OR_EQUAL *smithy.Schema
-
-var RuleNumberOperator_GREATER_THAN_OR_EQUAL *smithy.Schema
-
-var RuleNumberToEvaluate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleNumberToEvaluate",
-}, smithy.ShapeTypeUnion, 1)
-var RuleNumberToEvaluate_Attribute *smithy.Schema
-
-var _Rules = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "Rules",
-}, smithy.ShapeTypeList, 1)
-var _Rules_member *smithy.Schema
-
-var RuleSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleSet",
-}, smithy.ShapeTypeStructure, 3)
-var RuleSet_RuleSetId *smithy.Schema
-
-var RuleSet_RuleSetName *smithy.Schema
-
-var RuleSet_LastModificationDate *smithy.Schema
-
-var _RuleSetArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleSetArn",
-}, smithy.ShapeTypeString, 0)
-
-var _RuleSetId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleSetId",
-}, smithy.ShapeTypeString, 0)
-
-var _RuleSetName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleSetName",
-}, smithy.ShapeTypeString, 0)
-
-var _RuleSets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleSets",
-}, smithy.ShapeTypeList, 1)
-var _RuleSets_member *smithy.Schema
-
-var RuleStringEmailAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleStringEmailAttribute",
-}, smithy.ShapeTypeEnum, 8)
-var RuleStringEmailAttribute_MAIL_FROM *smithy.Schema
-
-var RuleStringEmailAttribute_HELO *smithy.Schema
-
-var RuleStringEmailAttribute_RECIPIENT *smithy.Schema
-
-var RuleStringEmailAttribute_SENDER *smithy.Schema
-
-var RuleStringEmailAttribute_FROM *smithy.Schema
-
-var RuleStringEmailAttribute_SUBJECT *smithy.Schema
-
-var RuleStringEmailAttribute_TO *smithy.Schema
-
-var RuleStringEmailAttribute_CC *smithy.Schema
-
-var RuleStringExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleStringExpression",
-}, smithy.ShapeTypeStructure, 3)
-var RuleStringExpression_Evaluate *smithy.Schema
-
-var RuleStringExpression_Operator *smithy.Schema
-
-var RuleStringExpression_Values *smithy.Schema
-
-var _RuleStringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleStringList",
-}, smithy.ShapeTypeList, 1)
-var _RuleStringList_member *smithy.Schema
-
-var RuleStringOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleStringOperator",
-}, smithy.ShapeTypeEnum, 5)
-var RuleStringOperator_EQUALS *smithy.Schema
-
-var RuleStringOperator_NOT_EQUALS *smithy.Schema
-
-var RuleStringOperator_STARTS_WITH *smithy.Schema
-
-var RuleStringOperator_ENDS_WITH *smithy.Schema
-
-var RuleStringOperator_CONTAINS *smithy.Schema
-
-var RuleStringToEvaluate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleStringToEvaluate",
-}, smithy.ShapeTypeUnion, 4)
-var RuleStringToEvaluate_Attribute *smithy.Schema
-
-var RuleStringToEvaluate_MimeHeaderAttribute *smithy.Schema
-
-var RuleStringToEvaluate_Analysis *smithy.Schema
-
-var RuleStringToEvaluate_ClientCertificateAttribute *smithy.Schema
-
-var _RuleStringValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleStringValue",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var RuleVerdict = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleVerdict",
-}, smithy.ShapeTypeEnum, 4)
-var RuleVerdict_PASS *smithy.Schema
-
-var RuleVerdict_FAIL *smithy.Schema
-
-var RuleVerdict_GRAY *smithy.Schema
-
-var RuleVerdict_PROCESSING_FAILED *smithy.Schema
-
-var RuleVerdictAttribute = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleVerdictAttribute",
-}, smithy.ShapeTypeEnum, 2)
-var RuleVerdictAttribute_SPF *smithy.Schema
-
-var RuleVerdictAttribute_DKIM *smithy.Schema
-
-var RuleVerdictExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleVerdictExpression",
-}, smithy.ShapeTypeStructure, 3)
-var RuleVerdictExpression_Evaluate *smithy.Schema
-
-var RuleVerdictExpression_Operator *smithy.Schema
-
-var RuleVerdictExpression_Values *smithy.Schema
-
-var RuleVerdictOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleVerdictOperator",
-}, smithy.ShapeTypeEnum, 2)
-var RuleVerdictOperator_EQUALS *smithy.Schema
-
-var RuleVerdictOperator_NOT_EQUALS *smithy.Schema
-
-var RuleVerdictToEvaluate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleVerdictToEvaluate",
-}, smithy.ShapeTypeUnion, 2)
-var RuleVerdictToEvaluate_Attribute *smithy.Schema
-
-var RuleVerdictToEvaluate_Analysis *smithy.Schema
-
-var _RuleVerdictValueList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RuleVerdictValueList",
-}, smithy.ShapeTypeList, 1)
-var _RuleVerdictValueList_member *smithy.Schema
-
-var S3Action = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "S3Action",
-}, smithy.ShapeTypeStructure, 5)
-var S3Action_ActionFailurePolicy *smithy.Schema
-
-var S3Action_RoleArn *smithy.Schema
-
-var S3Action_S3Bucket *smithy.Schema
-
-var S3Action_S3Prefix *smithy.Schema
-
-var S3Action_S3SseKmsKeyId *smithy.Schema
-
-var _S3Bucket = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "S3Bucket",
-}, smithy.ShapeTypeString, 0)
-
-var S3ExportDestinationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "S3ExportDestinationConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var S3ExportDestinationConfiguration_S3Location *smithy.Schema
-
-var _S3Location = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "S3Location",
-}, smithy.ShapeTypeString, 0)
-
-var _S3Prefix = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "S3Prefix",
-}, smithy.ShapeTypeString, 0)
-
-var _S3PresignedURL = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "S3PresignedURL",
-}, smithy.ShapeTypeString, 0)
-
-var SavedAddress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "SavedAddress",
-}, smithy.ShapeTypeStructure, 2)
-var SavedAddress_Address *smithy.Schema
-
-var SavedAddress_CreatedTimestamp *smithy.Schema
-
-var _SavedAddresses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "SavedAddresses",
-}, smithy.ShapeTypeList, 1)
-var _SavedAddresses_member *smithy.Schema
-
-var _SearchId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "SearchId",
-}, smithy.ShapeTypeString, 0)
-
-var _SearchMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "SearchMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var SearchState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "SearchState",
-}, smithy.ShapeTypeEnum, 5)
-var SearchState_QUEUED *smithy.Schema
-
-var SearchState_RUNNING *smithy.Schema
-
-var SearchState_COMPLETED *smithy.Schema
-
-var SearchState_FAILED *smithy.Schema
-
-var SearchState_CANCELLED *smithy.Schema
-
-var SearchStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "SearchStatus",
-}, smithy.ShapeTypeStructure, 4)
-var SearchStatus_SubmissionTimestamp *smithy.Schema
-
-var SearchStatus_CompletionTimestamp *smithy.Schema
-
-var SearchStatus_State *smithy.Schema
-
-var SearchStatus_ErrorMessage *smithy.Schema
-
-var SearchSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "SearchSummary",
-}, smithy.ShapeTypeStructure, 2)
-var SearchSummary_SearchId *smithy.Schema
-
-var SearchSummary_Status *smithy.Schema
-
-var _SearchSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "SearchSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _SearchSummaryList_member *smithy.Schema
-
-var _SecretArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "SecretArn",
-}, smithy.ShapeTypeString, 0)
-
-var SendAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "SendAction",
-}, smithy.ShapeTypeStructure, 2)
-var SendAction_ActionFailurePolicy *smithy.Schema
-
-var SendAction_RoleArn *smithy.Schema
-
-var _SenderIpAddress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "SenderIpAddress",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_Message *smithy.Schema
-
-var _SmtpPassword = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "SmtpPassword",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _SmtpReplyCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "SmtpReplyCode",
-}, smithy.ShapeTypeString, 0)
-
-var SnsAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "SnsAction",
-}, smithy.ShapeTypeStructure, 5)
-var SnsAction_ActionFailurePolicy *smithy.Schema
-
-var SnsAction_TopicArn *smithy.Schema
-
-var SnsAction_RoleArn *smithy.Schema
-
-var SnsAction_Encoding *smithy.Schema
-
-var SnsAction_PayloadType *smithy.Schema
-
-var SnsNotificationEncoding = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "SnsNotificationEncoding",
-}, smithy.ShapeTypeEnum, 2)
-var SnsNotificationEncoding_UTF_8 *smithy.Schema
-
-var SnsNotificationEncoding_BASE64 *smithy.Schema
-
-var SnsNotificationPayloadType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "SnsNotificationPayloadType",
-}, smithy.ShapeTypeEnum, 2)
-var SnsNotificationPayloadType_HEADERS *smithy.Schema
-
-var SnsNotificationPayloadType_CONTENT *smithy.Schema
-
-var _SnsTopicArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "SnsTopicArn",
-}, smithy.ShapeTypeString, 0)
-
-var _StatusCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "StatusCode",
-}, smithy.ShapeTypeString, 0)
-
-var _StringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "StringList",
-}, smithy.ShapeTypeList, 1)
-var _StringList_member *smithy.Schema
-
-var _StringValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "StringValue",
-}, smithy.ShapeTypeString, 0)
-
-var _StringValueList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "StringValueList",
-}, smithy.ShapeTypeList, 1)
-var _StringValueList_member *smithy.Schema
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TaggableResourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "TaggableResourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_Message *smithy.Schema
-
-var TlsAuthConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "TlsAuthConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var TlsAuthConfiguration_TrustStore *smithy.Schema
-
-var TlsPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "TlsPolicy",
-}, smithy.ShapeTypeEnum, 3)
-var TlsPolicy_REQUIRED *smithy.Schema
-
-var TlsPolicy_OPTIONAL *smithy.Schema
-
-var TlsPolicy_FIPS *smithy.Schema
-
-var TrafficPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "TrafficPolicy",
-}, smithy.ShapeTypeStructure, 3)
-var TrafficPolicy_TrafficPolicyName *smithy.Schema
-
-var TrafficPolicy_TrafficPolicyId *smithy.Schema
-
-var TrafficPolicy_DefaultAction *smithy.Schema
-
-var _TrafficPolicyArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "TrafficPolicyArn",
-}, smithy.ShapeTypeString, 0)
-
-var _TrafficPolicyId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "TrafficPolicyId",
-}, smithy.ShapeTypeString, 0)
-
-var _TrafficPolicyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "TrafficPolicyList",
-}, smithy.ShapeTypeList, 1)
-var _TrafficPolicyList_member *smithy.Schema
-
-var _TrafficPolicyName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "TrafficPolicyName",
-}, smithy.ShapeTypeString, 0)
-
-var TrustStore = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "TrustStore",
-}, smithy.ShapeTypeStructure, 3)
-var TrustStore_CAContent *smithy.Schema
-
-var TrustStore_CrlContent *smithy.Schema
-
-var TrustStore_KmsKeyArn *smithy.Schema
-
-var TrustStoreResponseOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "TrustStoreResponseOption",
-}, smithy.ShapeTypeEnum, 2)
-var TrustStoreResponseOption_EXCLUDE *smithy.Schema
-
-var TrustStoreResponseOption_INCLUDE *smithy.Schema
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var ValidationException_Message *smithy.Schema
-
-var _VpcEndpointId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "VpcEndpointId",
-}, smithy.ShapeTypeString, 0)
-
-var CreateAddonInstanceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "CreateAddonInstanceRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateAddonInstanceRequest_ClientToken *smithy.Schema
-
-var CreateAddonInstanceRequest_AddonSubscriptionId *smithy.Schema
-
-var CreateAddonInstanceRequest_Tags *smithy.Schema
-
-var CreateAddonInstanceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "CreateAddonInstanceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateAddonInstanceResponse_AddonInstanceId *smithy.Schema
-
-var CreateAddonSubscriptionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "CreateAddonSubscriptionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateAddonSubscriptionRequest_ClientToken *smithy.Schema
-
-var CreateAddonSubscriptionRequest_AddonName *smithy.Schema
-
-var CreateAddonSubscriptionRequest_Tags *smithy.Schema
-
-var CreateAddonSubscriptionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "CreateAddonSubscriptionResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateAddonSubscriptionResponse_AddonSubscriptionId *smithy.Schema
-
-var CreateAddressListImportJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "CreateAddressListImportJobRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateAddressListImportJobRequest_ClientToken *smithy.Schema
-
-var CreateAddressListImportJobRequest_AddressListId *smithy.Schema
-
-var CreateAddressListImportJobRequest_Name *smithy.Schema
-
-var CreateAddressListImportJobRequest_ImportDataFormat *smithy.Schema
-
-var CreateAddressListImportJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "CreateAddressListImportJobResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateAddressListImportJobResponse_JobId *smithy.Schema
-
-var CreateAddressListImportJobResponse_PreSignedUrl *smithy.Schema
-
-var CreateAddressListRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "CreateAddressListRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateAddressListRequest_ClientToken *smithy.Schema
-
-var CreateAddressListRequest_AddressListName *smithy.Schema
-
-var CreateAddressListRequest_Tags *smithy.Schema
-
-var CreateAddressListResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "CreateAddressListResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateAddressListResponse_AddressListId *smithy.Schema
-
-var CreateArchiveRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "CreateArchiveRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateArchiveRequest_ClientToken *smithy.Schema
-
-var CreateArchiveRequest_ArchiveName *smithy.Schema
-
-var CreateArchiveRequest_Retention *smithy.Schema
-
-var CreateArchiveRequest_KmsKeyArn *smithy.Schema
-
-var CreateArchiveRequest_Tags *smithy.Schema
-
-var CreateArchiveResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "CreateArchiveResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateArchiveResponse_ArchiveId *smithy.Schema
-
-var CreateIngressPointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "CreateIngressPointRequest",
-}, smithy.ShapeTypeStructure, 9)
-var CreateIngressPointRequest_ClientToken *smithy.Schema
-
-var CreateIngressPointRequest_IngressPointName *smithy.Schema
-
-var CreateIngressPointRequest_Type *smithy.Schema
-
-var CreateIngressPointRequest_RuleSetId *smithy.Schema
-
-var CreateIngressPointRequest_TrafficPolicyId *smithy.Schema
-
-var CreateIngressPointRequest_IngressPointConfiguration *smithy.Schema
-
-var CreateIngressPointRequest_NetworkConfiguration *smithy.Schema
-
-var CreateIngressPointRequest_TlsPolicy *smithy.Schema
-
-var CreateIngressPointRequest_Tags *smithy.Schema
-
-var CreateIngressPointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "CreateIngressPointResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateIngressPointResponse_IngressPointId *smithy.Schema
-
-var CreateRelayRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "CreateRelayRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateRelayRequest_ClientToken *smithy.Schema
-
-var CreateRelayRequest_RelayName *smithy.Schema
-
-var CreateRelayRequest_ServerName *smithy.Schema
-
-var CreateRelayRequest_ServerPort *smithy.Schema
-
-var CreateRelayRequest_Authentication *smithy.Schema
-
-var CreateRelayRequest_Tags *smithy.Schema
-
-var CreateRelayResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "CreateRelayResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateRelayResponse_RelayId *smithy.Schema
-
-var CreateRuleSetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "CreateRuleSetRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateRuleSetRequest_ClientToken *smithy.Schema
-
-var CreateRuleSetRequest_RuleSetName *smithy.Schema
-
-var CreateRuleSetRequest_Rules *smithy.Schema
-
-var CreateRuleSetRequest_Tags *smithy.Schema
-
-var CreateRuleSetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "CreateRuleSetResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateRuleSetResponse_RuleSetId *smithy.Schema
-
-var CreateTrafficPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "CreateTrafficPolicyRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateTrafficPolicyRequest_ClientToken *smithy.Schema
-
-var CreateTrafficPolicyRequest_TrafficPolicyName *smithy.Schema
-
-var CreateTrafficPolicyRequest_PolicyStatements *smithy.Schema
-
-var CreateTrafficPolicyRequest_DefaultAction *smithy.Schema
-
-var CreateTrafficPolicyRequest_MaxMessageSizeBytes *smithy.Schema
-
-var CreateTrafficPolicyRequest_Tags *smithy.Schema
-
-var CreateTrafficPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "CreateTrafficPolicyResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateTrafficPolicyResponse_TrafficPolicyId *smithy.Schema
-
-var DeleteAddonInstanceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "DeleteAddonInstanceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteAddonInstanceRequest_AddonInstanceId *smithy.Schema
-
-var DeleteAddonInstanceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "DeleteAddonInstanceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteAddonSubscriptionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "DeleteAddonSubscriptionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteAddonSubscriptionRequest_AddonSubscriptionId *smithy.Schema
-
-var DeleteAddonSubscriptionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "DeleteAddonSubscriptionResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteAddressListRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "DeleteAddressListRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteAddressListRequest_AddressListId *smithy.Schema
-
-var DeleteAddressListResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "DeleteAddressListResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteArchiveRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "DeleteArchiveRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteArchiveRequest_ArchiveId *smithy.Schema
-
-var DeleteArchiveResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "DeleteArchiveResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteIngressPointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "DeleteIngressPointRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteIngressPointRequest_IngressPointId *smithy.Schema
-
-var DeleteIngressPointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "DeleteIngressPointResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteRelayRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "DeleteRelayRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteRelayRequest_RelayId *smithy.Schema
-
-var DeleteRelayResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "DeleteRelayResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteRuleSetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "DeleteRuleSetRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteRuleSetRequest_RuleSetId *smithy.Schema
-
-var DeleteRuleSetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "DeleteRuleSetResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteTrafficPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "DeleteTrafficPolicyRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteTrafficPolicyRequest_TrafficPolicyId *smithy.Schema
-
-var DeleteTrafficPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "DeleteTrafficPolicyResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeregisterMemberFromAddressListRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "DeregisterMemberFromAddressListRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeregisterMemberFromAddressListRequest_AddressListId *smithy.Schema
-
-var DeregisterMemberFromAddressListRequest_Address *smithy.Schema
-
-var DeregisterMemberFromAddressListResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "DeregisterMemberFromAddressListResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetAddonInstanceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetAddonInstanceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetAddonInstanceRequest_AddonInstanceId *smithy.Schema
-
-var GetAddonInstanceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetAddonInstanceResponse",
-}, smithy.ShapeTypeStructure, 4)
-var GetAddonInstanceResponse_AddonSubscriptionId *smithy.Schema
-
-var GetAddonInstanceResponse_AddonName *smithy.Schema
-
-var GetAddonInstanceResponse_AddonInstanceArn *smithy.Schema
-
-var GetAddonInstanceResponse_CreatedTimestamp *smithy.Schema
-
-var GetAddonSubscriptionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetAddonSubscriptionRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetAddonSubscriptionRequest_AddonSubscriptionId *smithy.Schema
-
-var GetAddonSubscriptionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetAddonSubscriptionResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetAddonSubscriptionResponse_AddonName *smithy.Schema
-
-var GetAddonSubscriptionResponse_AddonSubscriptionArn *smithy.Schema
-
-var GetAddonSubscriptionResponse_CreatedTimestamp *smithy.Schema
-
-var GetAddressListImportJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetAddressListImportJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetAddressListImportJobRequest_JobId *smithy.Schema
-
-var GetAddressListImportJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetAddressListImportJobResponse",
-}, smithy.ShapeTypeStructure, 12)
-var GetAddressListImportJobResponse_JobId *smithy.Schema
-
-var GetAddressListImportJobResponse_Name *smithy.Schema
-
-var GetAddressListImportJobResponse_Status *smithy.Schema
-
-var GetAddressListImportJobResponse_PreSignedUrl *smithy.Schema
-
-var GetAddressListImportJobResponse_ImportedItemsCount *smithy.Schema
-
-var GetAddressListImportJobResponse_FailedItemsCount *smithy.Schema
-
-var GetAddressListImportJobResponse_ImportDataFormat *smithy.Schema
-
-var GetAddressListImportJobResponse_AddressListId *smithy.Schema
-
-var GetAddressListImportJobResponse_CreatedTimestamp *smithy.Schema
-
-var GetAddressListImportJobResponse_StartTimestamp *smithy.Schema
-
-var GetAddressListImportJobResponse_CompletedTimestamp *smithy.Schema
-
-var GetAddressListImportJobResponse_Error *smithy.Schema
-
-var GetAddressListRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetAddressListRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetAddressListRequest_AddressListId *smithy.Schema
-
-var GetAddressListResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetAddressListResponse",
-}, smithy.ShapeTypeStructure, 5)
-var GetAddressListResponse_AddressListId *smithy.Schema
-
-var GetAddressListResponse_AddressListArn *smithy.Schema
-
-var GetAddressListResponse_AddressListName *smithy.Schema
-
-var GetAddressListResponse_CreatedTimestamp *smithy.Schema
-
-var GetAddressListResponse_LastUpdatedTimestamp *smithy.Schema
-
-var GetArchiveExportRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetArchiveExportRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetArchiveExportRequest_ExportId *smithy.Schema
-
-var GetArchiveExportResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetArchiveExportResponse",
-}, smithy.ShapeTypeStructure, 7)
-var GetArchiveExportResponse_ArchiveId *smithy.Schema
-
-var GetArchiveExportResponse_Filters *smithy.Schema
-
-var GetArchiveExportResponse_FromTimestamp *smithy.Schema
-
-var GetArchiveExportResponse_ToTimestamp *smithy.Schema
-
-var GetArchiveExportResponse_MaxResults *smithy.Schema
-
-var GetArchiveExportResponse_ExportDestinationConfiguration *smithy.Schema
-
-var GetArchiveExportResponse_Status *smithy.Schema
-
-var GetArchiveRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetArchiveRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetArchiveRequest_ArchiveId *smithy.Schema
-
-var GetArchiveMessageContentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetArchiveMessageContentRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetArchiveMessageContentRequest_ArchivedMessageId *smithy.Schema
-
-var GetArchiveMessageContentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetArchiveMessageContentResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetArchiveMessageContentResponse_Body *smithy.Schema
-
-var GetArchiveMessageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetArchiveMessageRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetArchiveMessageRequest_ArchivedMessageId *smithy.Schema
-
-var GetArchiveMessageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetArchiveMessageResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetArchiveMessageResponse_MessageDownloadLink *smithy.Schema
-
-var GetArchiveMessageResponse_Metadata *smithy.Schema
-
-var GetArchiveMessageResponse_Envelope *smithy.Schema
-
-var GetArchiveResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetArchiveResponse",
-}, smithy.ShapeTypeStructure, 8)
-var GetArchiveResponse_ArchiveId *smithy.Schema
-
-var GetArchiveResponse_ArchiveName *smithy.Schema
-
-var GetArchiveResponse_ArchiveArn *smithy.Schema
-
-var GetArchiveResponse_ArchiveState *smithy.Schema
-
-var GetArchiveResponse_Retention *smithy.Schema
-
-var GetArchiveResponse_CreatedTimestamp *smithy.Schema
-
-var GetArchiveResponse_LastUpdatedTimestamp *smithy.Schema
-
-var GetArchiveResponse_KmsKeyArn *smithy.Schema
-
-var GetArchiveSearchRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetArchiveSearchRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetArchiveSearchRequest_SearchId *smithy.Schema
-
-var GetArchiveSearchResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetArchiveSearchResponse",
-}, smithy.ShapeTypeStructure, 6)
-var GetArchiveSearchResponse_ArchiveId *smithy.Schema
-
-var GetArchiveSearchResponse_Filters *smithy.Schema
-
-var GetArchiveSearchResponse_FromTimestamp *smithy.Schema
-
-var GetArchiveSearchResponse_ToTimestamp *smithy.Schema
-
-var GetArchiveSearchResponse_MaxResults *smithy.Schema
-
-var GetArchiveSearchResponse_Status *smithy.Schema
-
-var GetArchiveSearchResultsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetArchiveSearchResultsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetArchiveSearchResultsRequest_SearchId *smithy.Schema
-
-var GetArchiveSearchResultsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetArchiveSearchResultsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetArchiveSearchResultsResponse_Rows *smithy.Schema
-
-var GetIngressPointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetIngressPointRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetIngressPointRequest_IngressPointId *smithy.Schema
-
-var GetIngressPointRequest_IncludeTrustStoreContents *smithy.Schema
-
-var GetIngressPointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetIngressPointResponse",
-}, smithy.ShapeTypeStructure, 13)
-var GetIngressPointResponse_IngressPointId *smithy.Schema
-
-var GetIngressPointResponse_IngressPointName *smithy.Schema
-
-var GetIngressPointResponse_IngressPointArn *smithy.Schema
-
-var GetIngressPointResponse_Status *smithy.Schema
-
-var GetIngressPointResponse_Type *smithy.Schema
-
-var GetIngressPointResponse_ARecord *smithy.Schema
-
-var GetIngressPointResponse_RuleSetId *smithy.Schema
-
-var GetIngressPointResponse_TrafficPolicyId *smithy.Schema
-
-var GetIngressPointResponse_IngressPointAuthConfiguration *smithy.Schema
-
-var GetIngressPointResponse_NetworkConfiguration *smithy.Schema
-
-var GetIngressPointResponse_TlsPolicy *smithy.Schema
-
-var GetIngressPointResponse_CreatedTimestamp *smithy.Schema
-
-var GetIngressPointResponse_LastUpdatedTimestamp *smithy.Schema
-
-var GetMemberOfAddressListRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetMemberOfAddressListRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetMemberOfAddressListRequest_AddressListId *smithy.Schema
-
-var GetMemberOfAddressListRequest_Address *smithy.Schema
-
-var GetMemberOfAddressListResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetMemberOfAddressListResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetMemberOfAddressListResponse_Address *smithy.Schema
-
-var GetMemberOfAddressListResponse_CreatedTimestamp *smithy.Schema
-
-var GetRelayRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetRelayRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetRelayRequest_RelayId *smithy.Schema
-
-var GetRelayResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetRelayResponse",
-}, smithy.ShapeTypeStructure, 8)
-var GetRelayResponse_RelayId *smithy.Schema
-
-var GetRelayResponse_RelayArn *smithy.Schema
-
-var GetRelayResponse_RelayName *smithy.Schema
-
-var GetRelayResponse_ServerName *smithy.Schema
-
-var GetRelayResponse_ServerPort *smithy.Schema
-
-var GetRelayResponse_Authentication *smithy.Schema
-
-var GetRelayResponse_CreatedTimestamp *smithy.Schema
-
-var GetRelayResponse_LastModifiedTimestamp *smithy.Schema
-
-var GetRuleSetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetRuleSetRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetRuleSetRequest_RuleSetId *smithy.Schema
-
-var GetRuleSetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetRuleSetResponse",
-}, smithy.ShapeTypeStructure, 6)
-var GetRuleSetResponse_RuleSetId *smithy.Schema
-
-var GetRuleSetResponse_RuleSetArn *smithy.Schema
-
-var GetRuleSetResponse_RuleSetName *smithy.Schema
-
-var GetRuleSetResponse_CreatedDate *smithy.Schema
-
-var GetRuleSetResponse_LastModificationDate *smithy.Schema
-
-var GetRuleSetResponse_Rules *smithy.Schema
-
-var GetTrafficPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetTrafficPolicyRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetTrafficPolicyRequest_TrafficPolicyId *smithy.Schema
-
-var GetTrafficPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "GetTrafficPolicyResponse",
-}, smithy.ShapeTypeStructure, 8)
-var GetTrafficPolicyResponse_TrafficPolicyName *smithy.Schema
-
-var GetTrafficPolicyResponse_TrafficPolicyId *smithy.Schema
-
-var GetTrafficPolicyResponse_TrafficPolicyArn *smithy.Schema
-
-var GetTrafficPolicyResponse_PolicyStatements *smithy.Schema
-
-var GetTrafficPolicyResponse_MaxMessageSizeBytes *smithy.Schema
-
-var GetTrafficPolicyResponse_DefaultAction *smithy.Schema
-
-var GetTrafficPolicyResponse_CreatedTimestamp *smithy.Schema
-
-var GetTrafficPolicyResponse_LastUpdatedTimestamp *smithy.Schema
-
-var ListAddonInstancesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListAddonInstancesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListAddonInstancesRequest_NextToken *smithy.Schema
-
-var ListAddonInstancesRequest_PageSize *smithy.Schema
-
-var ListAddonInstancesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListAddonInstancesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAddonInstancesResponse_AddonInstances *smithy.Schema
-
-var ListAddonInstancesResponse_NextToken *smithy.Schema
-
-var ListAddonSubscriptionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListAddonSubscriptionsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListAddonSubscriptionsRequest_NextToken *smithy.Schema
-
-var ListAddonSubscriptionsRequest_PageSize *smithy.Schema
-
-var ListAddonSubscriptionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListAddonSubscriptionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAddonSubscriptionsResponse_AddonSubscriptions *smithy.Schema
-
-var ListAddonSubscriptionsResponse_NextToken *smithy.Schema
-
-var ListAddressListImportJobsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListAddressListImportJobsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListAddressListImportJobsRequest_AddressListId *smithy.Schema
-
-var ListAddressListImportJobsRequest_NextToken *smithy.Schema
-
-var ListAddressListImportJobsRequest_PageSize *smithy.Schema
-
-var ListAddressListImportJobsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListAddressListImportJobsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAddressListImportJobsResponse_ImportJobs *smithy.Schema
-
-var ListAddressListImportJobsResponse_NextToken *smithy.Schema
-
-var ListAddressListsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListAddressListsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListAddressListsRequest_NextToken *smithy.Schema
-
-var ListAddressListsRequest_PageSize *smithy.Schema
-
-var ListAddressListsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListAddressListsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAddressListsResponse_AddressLists *smithy.Schema
-
-var ListAddressListsResponse_NextToken *smithy.Schema
-
-var ListArchiveExportsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListArchiveExportsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListArchiveExportsRequest_ArchiveId *smithy.Schema
-
-var ListArchiveExportsRequest_NextToken *smithy.Schema
-
-var ListArchiveExportsRequest_PageSize *smithy.Schema
-
-var ListArchiveExportsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListArchiveExportsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListArchiveExportsResponse_Exports *smithy.Schema
-
-var ListArchiveExportsResponse_NextToken *smithy.Schema
-
-var ListArchiveSearchesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListArchiveSearchesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListArchiveSearchesRequest_ArchiveId *smithy.Schema
-
-var ListArchiveSearchesRequest_NextToken *smithy.Schema
-
-var ListArchiveSearchesRequest_PageSize *smithy.Schema
-
-var ListArchiveSearchesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListArchiveSearchesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListArchiveSearchesResponse_Searches *smithy.Schema
-
-var ListArchiveSearchesResponse_NextToken *smithy.Schema
-
-var ListArchivesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListArchivesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListArchivesRequest_NextToken *smithy.Schema
-
-var ListArchivesRequest_PageSize *smithy.Schema
-
-var ListArchivesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListArchivesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListArchivesResponse_Archives *smithy.Schema
-
-var ListArchivesResponse_NextToken *smithy.Schema
-
-var ListIngressPointsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListIngressPointsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListIngressPointsRequest_PageSize *smithy.Schema
-
-var ListIngressPointsRequest_NextToken *smithy.Schema
-
-var ListIngressPointsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListIngressPointsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListIngressPointsResponse_IngressPoints *smithy.Schema
-
-var ListIngressPointsResponse_NextToken *smithy.Schema
-
-var ListMembersOfAddressListRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListMembersOfAddressListRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListMembersOfAddressListRequest_AddressListId *smithy.Schema
-
-var ListMembersOfAddressListRequest_Filter *smithy.Schema
-
-var ListMembersOfAddressListRequest_NextToken *smithy.Schema
-
-var ListMembersOfAddressListRequest_PageSize *smithy.Schema
-
-var ListMembersOfAddressListResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListMembersOfAddressListResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListMembersOfAddressListResponse_Addresses *smithy.Schema
-
-var ListMembersOfAddressListResponse_NextToken *smithy.Schema
-
-var ListRelaysRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListRelaysRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListRelaysRequest_PageSize *smithy.Schema
-
-var ListRelaysRequest_NextToken *smithy.Schema
-
-var ListRelaysResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListRelaysResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListRelaysResponse_Relays *smithy.Schema
-
-var ListRelaysResponse_NextToken *smithy.Schema
-
-var ListRuleSetsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListRuleSetsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListRuleSetsRequest_NextToken *smithy.Schema
-
-var ListRuleSetsRequest_PageSize *smithy.Schema
-
-var ListRuleSetsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListRuleSetsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListRuleSetsResponse_RuleSets *smithy.Schema
-
-var ListRuleSetsResponse_NextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var ListTrafficPoliciesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListTrafficPoliciesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListTrafficPoliciesRequest_PageSize *smithy.Schema
-
-var ListTrafficPoliciesRequest_NextToken *smithy.Schema
-
-var ListTrafficPoliciesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "ListTrafficPoliciesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListTrafficPoliciesResponse_TrafficPolicies *smithy.Schema
-
-var ListTrafficPoliciesResponse_NextToken *smithy.Schema
-
-var RegisterMemberToAddressListRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RegisterMemberToAddressListRequest",
-}, smithy.ShapeTypeStructure, 2)
-var RegisterMemberToAddressListRequest_AddressListId *smithy.Schema
-
-var RegisterMemberToAddressListRequest_Address *smithy.Schema
-
-var RegisterMemberToAddressListResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "RegisterMemberToAddressListResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var StartAddressListImportJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "StartAddressListImportJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StartAddressListImportJobRequest_JobId *smithy.Schema
-
-var StartAddressListImportJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "StartAddressListImportJobResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var StartArchiveExportRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "StartArchiveExportRequest",
-}, smithy.ShapeTypeStructure, 7)
-var StartArchiveExportRequest_ArchiveId *smithy.Schema
-
-var StartArchiveExportRequest_Filters *smithy.Schema
-
-var StartArchiveExportRequest_FromTimestamp *smithy.Schema
-
-var StartArchiveExportRequest_ToTimestamp *smithy.Schema
-
-var StartArchiveExportRequest_MaxResults *smithy.Schema
-
-var StartArchiveExportRequest_ExportDestinationConfiguration *smithy.Schema
-
-var StartArchiveExportRequest_IncludeMetadata *smithy.Schema
-
-var StartArchiveExportResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "StartArchiveExportResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartArchiveExportResponse_ExportId *smithy.Schema
-
-var StartArchiveSearchRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "StartArchiveSearchRequest",
-}, smithy.ShapeTypeStructure, 5)
-var StartArchiveSearchRequest_ArchiveId *smithy.Schema
-
-var StartArchiveSearchRequest_Filters *smithy.Schema
-
-var StartArchiveSearchRequest_FromTimestamp *smithy.Schema
-
-var StartArchiveSearchRequest_ToTimestamp *smithy.Schema
-
-var StartArchiveSearchRequest_MaxResults *smithy.Schema
-
-var StartArchiveSearchResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "StartArchiveSearchResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartArchiveSearchResponse_SearchId *smithy.Schema
-
-var StopAddressListImportJobRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "StopAddressListImportJobRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopAddressListImportJobRequest_JobId *smithy.Schema
-
-var StopAddressListImportJobResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "StopAddressListImportJobResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var StopArchiveExportRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "StopArchiveExportRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopArchiveExportRequest_ExportId *smithy.Schema
-
-var StopArchiveExportResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "StopArchiveExportResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var StopArchiveSearchRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "StopArchiveSearchRequest",
-}, smithy.ShapeTypeStructure, 1)
-var StopArchiveSearchRequest_SearchId *smithy.Schema
-
-var StopArchiveSearchResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "StopArchiveSearchResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceArn *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceArn *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateArchiveRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "UpdateArchiveRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateArchiveRequest_ArchiveId *smithy.Schema
-
-var UpdateArchiveRequest_ArchiveName *smithy.Schema
-
-var UpdateArchiveRequest_Retention *smithy.Schema
-
-var UpdateArchiveResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "UpdateArchiveResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateIngressPointRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "UpdateIngressPointRequest",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateIngressPointRequest_IngressPointId *smithy.Schema
-
-var UpdateIngressPointRequest_IngressPointName *smithy.Schema
-
-var UpdateIngressPointRequest_StatusToUpdate *smithy.Schema
-
-var UpdateIngressPointRequest_RuleSetId *smithy.Schema
-
-var UpdateIngressPointRequest_TrafficPolicyId *smithy.Schema
-
-var UpdateIngressPointRequest_IngressPointConfiguration *smithy.Schema
-
-var UpdateIngressPointRequest_TlsPolicy *smithy.Schema
-
-var UpdateIngressPointResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "UpdateIngressPointResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateRelayRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "UpdateRelayRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateRelayRequest_RelayId *smithy.Schema
-
-var UpdateRelayRequest_RelayName *smithy.Schema
-
-var UpdateRelayRequest_ServerName *smithy.Schema
-
-var UpdateRelayRequest_ServerPort *smithy.Schema
-
-var UpdateRelayRequest_Authentication *smithy.Schema
-
-var UpdateRelayResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "UpdateRelayResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateRuleSetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "UpdateRuleSetRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateRuleSetRequest_RuleSetId *smithy.Schema
-
-var UpdateRuleSetRequest_RuleSetName *smithy.Schema
-
-var UpdateRuleSetRequest_Rules *smithy.Schema
-
-var UpdateRuleSetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "UpdateRuleSetResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateTrafficPolicyRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "UpdateTrafficPolicyRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateTrafficPolicyRequest_TrafficPolicyId *smithy.Schema
-
-var UpdateTrafficPolicyRequest_TrafficPolicyName *smithy.Schema
-
-var UpdateTrafficPolicyRequest_PolicyStatements *smithy.Schema
-
-var UpdateTrafficPolicyRequest_DefaultAction *smithy.Schema
-
-var UpdateTrafficPolicyRequest_MaxMessageSizeBytes *smithy.Schema
-
-var UpdateTrafficPolicyResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.mailmanager",
-	Name:      "UpdateTrafficPolicyResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AcceptAction_ALLOW = AcceptAction.AddMember("ALLOW", smithyprelude.Unit)
-
-	AcceptAction_DENY = AcceptAction.AddMember("DENY", smithyprelude.Unit)
-
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _ErrorMessage)
-
-	ActionFailurePolicy_CONTINUE = ActionFailurePolicy.AddMember("CONTINUE", smithyprelude.Unit)
-
-	ActionFailurePolicy_DROP = ActionFailurePolicy.AddMember("DROP", smithyprelude.Unit)
-
-	AddHeaderAction_HeaderName = AddHeaderAction.AddMember("HeaderName", _HeaderName)
-
-	AddHeaderAction_HeaderValue = AddHeaderAction.AddMember("HeaderValue", _HeaderValue)
-
-	AddonInstance_AddonInstanceId = AddonInstance.AddMember("AddonInstanceId", _AddonInstanceId)
-
-	AddonInstance_AddonSubscriptionId = AddonInstance.AddMember("AddonSubscriptionId", _AddonSubscriptionId)
-
-	AddonInstance_AddonName = AddonInstance.AddMember("AddonName", _AddonName)
-
-	AddonInstance_AddonInstanceArn = AddonInstance.AddMember("AddonInstanceArn", _AddonInstanceArn)
-
-	AddonInstance_CreatedTimestamp = AddonInstance.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	_AddonInstances_member = _AddonInstances.AddMember("member", AddonInstance)
-
-	AddonSubscription_AddonSubscriptionId = AddonSubscription.AddMember("AddonSubscriptionId", _AddonSubscriptionId)
-
-	AddonSubscription_AddonName = AddonSubscription.AddMember("AddonName", _AddonName)
-
-	AddonSubscription_AddonSubscriptionArn = AddonSubscription.AddMember("AddonSubscriptionArn", _AddonSubscriptionArn)
-
-	AddonSubscription_CreatedTimestamp = AddonSubscription.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	_AddonSubscriptions_member = _AddonSubscriptions.AddMember("member", AddonSubscription)
-
-	AddressFilter_AddressPrefix = AddressFilter.AddMember("AddressPrefix", _AddressPrefix)
-
-	AddressList_AddressListId = AddressList.AddMember("AddressListId", _AddressListId)
-
-	AddressList_AddressListArn = AddressList.AddMember("AddressListArn", _AddressListArn)
-
-	AddressList_AddressListName = AddressList.AddMember("AddressListName", _AddressListName)
-
-	AddressList_CreatedTimestamp = AddressList.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	AddressList_LastUpdatedTimestamp = AddressList.AddMember("LastUpdatedTimestamp", smithyprelude.Timestamp)
-
-	_AddressLists_member = _AddressLists.AddMember("member", AddressList)
-
-	Analysis_Analyzer = Analysis.AddMember("Analyzer", _AnalyzerArn)
-
-	Analysis_ResultField = Analysis.AddMember("ResultField", _ResultField)
-
-	ArchiveState_ACTIVE = ArchiveState.AddMember("ACTIVE", smithyprelude.Unit)
-
-	ArchiveState_PENDING_DELETION = ArchiveState.AddMember("PENDING_DELETION", smithyprelude.Unit)
-
-	Archive_ArchiveId = Archive.AddMember("ArchiveId", _ArchiveIdString)
-
-	Archive_ArchiveName = Archive.AddMember("ArchiveName", _ArchiveNameString)
-
-	Archive_ArchiveState = Archive.AddMember("ArchiveState", ArchiveState)
-
-	Archive_LastUpdatedTimestamp = Archive.AddMember("LastUpdatedTimestamp", smithyprelude.Timestamp)
-
-	ArchiveAction_ActionFailurePolicy = ArchiveAction.AddMember("ActionFailurePolicy", ActionFailurePolicy)
-
-	ArchiveAction_TargetArchive = ArchiveAction.AddMember("TargetArchive", _NameOrArn)
-
-	ArchiveBooleanEmailAttribute_HAS_ATTACHMENTS = ArchiveBooleanEmailAttribute.AddMember("HAS_ATTACHMENTS", smithyprelude.Unit)
-
-	ArchiveBooleanToEvaluate_Attribute = ArchiveBooleanToEvaluate.AddMember("Attribute", ArchiveBooleanEmailAttribute)
-
-	ArchiveBooleanOperator_IS_TRUE = ArchiveBooleanOperator.AddMember("IS_TRUE", smithyprelude.Unit)
-
-	ArchiveBooleanOperator_IS_FALSE = ArchiveBooleanOperator.AddMember("IS_FALSE", smithyprelude.Unit)
-
-	ArchiveBooleanExpression_Evaluate = ArchiveBooleanExpression.AddMember("Evaluate", ArchiveBooleanToEvaluate)
-
-	ArchiveBooleanExpression_Operator = ArchiveBooleanExpression.AddMember("Operator", ArchiveBooleanOperator)
-
-	ArchiveStringEmailAttribute_TO = ArchiveStringEmailAttribute.AddMember("TO", smithyprelude.Unit)
-
-	ArchiveStringEmailAttribute_FROM = ArchiveStringEmailAttribute.AddMember("FROM", smithyprelude.Unit)
-
-	ArchiveStringEmailAttribute_CC = ArchiveStringEmailAttribute.AddMember("CC", smithyprelude.Unit)
-
-	ArchiveStringEmailAttribute_SUBJECT = ArchiveStringEmailAttribute.AddMember("SUBJECT", smithyprelude.Unit)
-
-	ArchiveStringEmailAttribute_ENVELOPE_TO = ArchiveStringEmailAttribute.AddMember("ENVELOPE_TO", smithyprelude.Unit)
-
-	ArchiveStringEmailAttribute_ENVELOPE_FROM = ArchiveStringEmailAttribute.AddMember("ENVELOPE_FROM", smithyprelude.Unit)
-
-	ArchiveStringToEvaluate_Attribute = ArchiveStringToEvaluate.AddMember("Attribute", ArchiveStringEmailAttribute)
-
-	ArchiveStringOperator_CONTAINS = ArchiveStringOperator.AddMember("CONTAINS", smithyprelude.Unit)
-
-	_StringValueList_member = _StringValueList.AddMember("member", _StringValue)
-
-	ArchiveStringExpression_Evaluate = ArchiveStringExpression.AddMember("Evaluate", ArchiveStringToEvaluate)
-
-	ArchiveStringExpression_Operator = ArchiveStringExpression.AddMember("Operator", ArchiveStringOperator)
-
-	ArchiveStringExpression_Values = ArchiveStringExpression.AddMember("Values", _StringValueList)
-
-	ArchiveFilterCondition_StringExpression = ArchiveFilterCondition.AddMember("StringExpression", ArchiveStringExpression)
-
-	ArchiveFilterCondition_BooleanExpression = ArchiveFilterCondition.AddMember("BooleanExpression", ArchiveBooleanExpression)
-
-	_ArchiveFilterConditions_member = _ArchiveFilterConditions.AddMember("member", ArchiveFilterCondition)
-
-	ArchiveFilters_Include = ArchiveFilters.AddMember("Include", _ArchiveFilterConditions)
-
-	ArchiveFilters_Unless = ArchiveFilters.AddMember("Unless", _ArchiveFilterConditions)
-
-	RetentionPeriod_THREE_MONTHS = RetentionPeriod.AddMember("THREE_MONTHS", smithyprelude.Unit)
-
-	RetentionPeriod_SIX_MONTHS = RetentionPeriod.AddMember("SIX_MONTHS", smithyprelude.Unit)
-
-	RetentionPeriod_NINE_MONTHS = RetentionPeriod.AddMember("NINE_MONTHS", smithyprelude.Unit)
-
-	RetentionPeriod_ONE_YEAR = RetentionPeriod.AddMember("ONE_YEAR", smithyprelude.Unit)
-
-	RetentionPeriod_EIGHTEEN_MONTHS = RetentionPeriod.AddMember("EIGHTEEN_MONTHS", smithyprelude.Unit)
-
-	RetentionPeriod_TWO_YEARS = RetentionPeriod.AddMember("TWO_YEARS", smithyprelude.Unit)
-
-	RetentionPeriod_THIRTY_MONTHS = RetentionPeriod.AddMember("THIRTY_MONTHS", smithyprelude.Unit)
-
-	RetentionPeriod_THREE_YEARS = RetentionPeriod.AddMember("THREE_YEARS", smithyprelude.Unit)
-
-	RetentionPeriod_FOUR_YEARS = RetentionPeriod.AddMember("FOUR_YEARS", smithyprelude.Unit)
-
-	RetentionPeriod_FIVE_YEARS = RetentionPeriod.AddMember("FIVE_YEARS", smithyprelude.Unit)
-
-	RetentionPeriod_SIX_YEARS = RetentionPeriod.AddMember("SIX_YEARS", smithyprelude.Unit)
-
-	RetentionPeriod_SEVEN_YEARS = RetentionPeriod.AddMember("SEVEN_YEARS", smithyprelude.Unit)
-
-	RetentionPeriod_EIGHT_YEARS = RetentionPeriod.AddMember("EIGHT_YEARS", smithyprelude.Unit)
-
-	RetentionPeriod_NINE_YEARS = RetentionPeriod.AddMember("NINE_YEARS", smithyprelude.Unit)
-
-	RetentionPeriod_TEN_YEARS = RetentionPeriod.AddMember("TEN_YEARS", smithyprelude.Unit)
-
-	RetentionPeriod_PERMANENT = RetentionPeriod.AddMember("PERMANENT", smithyprelude.Unit)
-
-	ArchiveRetention_RetentionPeriod = ArchiveRetention.AddMember("RetentionPeriod", RetentionPeriod)
-
-	_ArchivesList_member = _ArchivesList.AddMember("member", Archive)
-
-	BounceAction_ActionFailurePolicy = BounceAction.AddMember("ActionFailurePolicy", ActionFailurePolicy)
-
-	BounceAction_RoleArn = BounceAction.AddMember("RoleArn", _IamRoleArn)
-
-	BounceAction_Sender = BounceAction.AddMember("Sender", _EmailAddress)
-
-	BounceAction_StatusCode = BounceAction.AddMember("StatusCode", _StatusCode)
-
-	BounceAction_SmtpReplyCode = BounceAction.AddMember("SmtpReplyCode", _SmtpReplyCode)
-
-	BounceAction_DiagnosticMessage = BounceAction.AddMember("DiagnosticMessage", _DiagnosticMessage)
-
-	BounceAction_Message = BounceAction.AddMember("Message", _BounceMessage)
-
-	ConflictException_Message = ConflictException.AddMember("Message", _ErrorMessage)
-
-	DeliverToMailboxAction_ActionFailurePolicy = DeliverToMailboxAction.AddMember("ActionFailurePolicy", ActionFailurePolicy)
-
-	DeliverToMailboxAction_MailboxArn = DeliverToMailboxAction.AddMember("MailboxArn", _NameOrArn)
-
-	DeliverToMailboxAction_RoleArn = DeliverToMailboxAction.AddMember("RoleArn", _IamRoleArn)
-
-	DeliverToQBusinessAction_ActionFailurePolicy = DeliverToQBusinessAction.AddMember("ActionFailurePolicy", ActionFailurePolicy)
-
-	DeliverToQBusinessAction_ApplicationId = DeliverToQBusinessAction.AddMember("ApplicationId", _QBusinessApplicationId)
-
-	DeliverToQBusinessAction_IndexId = DeliverToQBusinessAction.AddMember("IndexId", _QBusinessIndexId)
-
-	DeliverToQBusinessAction_RoleArn = DeliverToQBusinessAction.AddMember("RoleArn", _IamRoleArn)
-
-	_EmailReceivedHeadersList_member = _EmailReceivedHeadersList.AddMember("member", smithyprelude.String)
-
-	_StringList_member = _StringList.AddMember("member", smithyprelude.String)
-
-	Envelope_Helo = Envelope.AddMember("Helo", smithyprelude.String)
-
-	Envelope_From = Envelope.AddMember("From", smithyprelude.String)
-
-	Envelope_To = Envelope.AddMember("To", _StringList)
-
-	S3ExportDestinationConfiguration_S3Location = S3ExportDestinationConfiguration.AddMember("S3Location", _S3Location)
-
-	ExportDestinationConfiguration_S3 = ExportDestinationConfiguration.AddMember("S3", S3ExportDestinationConfiguration)
-
-	ExportState_QUEUED = ExportState.AddMember("QUEUED", smithyprelude.Unit)
-
-	ExportState_PREPROCESSING = ExportState.AddMember("PREPROCESSING", smithyprelude.Unit)
-
-	ExportState_PROCESSING = ExportState.AddMember("PROCESSING", smithyprelude.Unit)
-
-	ExportState_COMPLETED = ExportState.AddMember("COMPLETED", smithyprelude.Unit)
-
-	ExportState_FAILED = ExportState.AddMember("FAILED", smithyprelude.Unit)
-
-	ExportState_CANCELLED = ExportState.AddMember("CANCELLED", smithyprelude.Unit)
-
-	ExportStatus_SubmissionTimestamp = ExportStatus.AddMember("SubmissionTimestamp", smithyprelude.Timestamp)
-
-	ExportStatus_CompletionTimestamp = ExportStatus.AddMember("CompletionTimestamp", smithyprelude.Timestamp)
-
-	ExportStatus_State = ExportStatus.AddMember("State", ExportState)
-
-	ExportStatus_ErrorMessage = ExportStatus.AddMember("ErrorMessage", _ErrorMessage)
-
-	ExportSummary_ExportId = ExportSummary.AddMember("ExportId", _ExportId)
-
-	ExportSummary_Status = ExportSummary.AddMember("Status", ExportStatus)
-
-	_ExportSummaryList_member = _ExportSummaryList.AddMember("member", ExportSummary)
-
-	ImportDataType_CSV = ImportDataType.AddMember("CSV", smithyprelude.Unit)
-
-	ImportDataType_JSON = ImportDataType.AddMember("JSON", smithyprelude.Unit)
-
-	ImportDataFormat_ImportDataType = ImportDataFormat.AddMember("ImportDataType", ImportDataType)
-
-	ImportJobStatus_CREATED = ImportJobStatus.AddMember("CREATED", smithyprelude.Unit)
-
-	ImportJobStatus_PROCESSING = ImportJobStatus.AddMember("PROCESSING", smithyprelude.Unit)
-
-	ImportJobStatus_COMPLETED = ImportJobStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	ImportJobStatus_FAILED = ImportJobStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	ImportJobStatus_STOPPED = ImportJobStatus.AddMember("STOPPED", smithyprelude.Unit)
-
-	ImportJob_JobId = ImportJob.AddMember("JobId", _JobId)
-
-	ImportJob_Name = ImportJob.AddMember("Name", _JobName)
-
-	ImportJob_Status = ImportJob.AddMember("Status", ImportJobStatus)
-
-	ImportJob_PreSignedUrl = ImportJob.AddMember("PreSignedUrl", _PreSignedUrl)
-
-	ImportJob_ImportedItemsCount = ImportJob.AddMember("ImportedItemsCount", _JobItemsCount)
-
-	ImportJob_FailedItemsCount = ImportJob.AddMember("FailedItemsCount", _JobItemsCount)
-
-	ImportJob_ImportDataFormat = ImportJob.AddMember("ImportDataFormat", ImportDataFormat)
-
-	ImportJob_AddressListId = ImportJob.AddMember("AddressListId", _AddressListId)
-
-	ImportJob_CreatedTimestamp = ImportJob.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	ImportJob_StartTimestamp = ImportJob.AddMember("StartTimestamp", smithyprelude.Timestamp)
-
-	ImportJob_CompletedTimestamp = ImportJob.AddMember("CompletedTimestamp", smithyprelude.Timestamp)
-
-	ImportJob_Error = ImportJob.AddMember("Error", _ErrorMessage)
-
-	_ImportJobs_member = _ImportJobs.AddMember("member", ImportJob)
-
-	_IngressAddressListArnList_member = _IngressAddressListArnList.AddMember("member", _AddressListArn)
-
-	IngressAddressListEmailAttribute_RECIPIENT = IngressAddressListEmailAttribute.AddMember("RECIPIENT", smithyprelude.Unit)
-
-	IngressAnalysis_Analyzer = IngressAnalysis.AddMember("Analyzer", _AnalyzerArn)
-
-	IngressAnalysis_ResultField = IngressAnalysis.AddMember("ResultField", _ResultField)
-
-	IngressIsInAddressList_Attribute = IngressIsInAddressList.AddMember("Attribute", IngressAddressListEmailAttribute)
-
-	IngressIsInAddressList_AddressLists = IngressIsInAddressList.AddMember("AddressLists", _IngressAddressListArnList)
-
-	IngressBooleanToEvaluate_Analysis = IngressBooleanToEvaluate.AddMember("Analysis", IngressAnalysis)
-
-	IngressBooleanToEvaluate_IsInAddressList = IngressBooleanToEvaluate.AddMember("IsInAddressList", IngressIsInAddressList)
-
-	IngressBooleanOperator_IS_TRUE = IngressBooleanOperator.AddMember("IS_TRUE", smithyprelude.Unit)
-
-	IngressBooleanOperator_IS_FALSE = IngressBooleanOperator.AddMember("IS_FALSE", smithyprelude.Unit)
-
-	IngressBooleanExpression_Evaluate = IngressBooleanExpression.AddMember("Evaluate", IngressBooleanToEvaluate)
-
-	IngressBooleanExpression_Operator = IngressBooleanExpression.AddMember("Operator", IngressBooleanOperator)
-
-	IngressIpOperator_CIDR_MATCHES = IngressIpOperator.AddMember("CIDR_MATCHES", smithyprelude.Unit)
-
-	IngressIpOperator_NOT_CIDR_MATCHES = IngressIpOperator.AddMember("NOT_CIDR_MATCHES", smithyprelude.Unit)
-
-	IngressIpv4Attribute_SENDER_IP = IngressIpv4Attribute.AddMember("SENDER_IP", smithyprelude.Unit)
-
-	IngressIpToEvaluate_Attribute = IngressIpToEvaluate.AddMember("Attribute", IngressIpv4Attribute)
-
-	_Ipv4Cidrs_member = _Ipv4Cidrs.AddMember("member", _Ipv4Cidr)
-
-	IngressIpv4Expression_Evaluate = IngressIpv4Expression.AddMember("Evaluate", IngressIpToEvaluate)
-
-	IngressIpv4Expression_Operator = IngressIpv4Expression.AddMember("Operator", IngressIpOperator)
-
-	IngressIpv4Expression_Values = IngressIpv4Expression.AddMember("Values", _Ipv4Cidrs)
-
-	IngressIpv6Attribute_SENDER_IPV6 = IngressIpv6Attribute.AddMember("SENDER_IPV6", smithyprelude.Unit)
-
-	IngressIpv6ToEvaluate_Attribute = IngressIpv6ToEvaluate.AddMember("Attribute", IngressIpv6Attribute)
-
-	_Ipv6Cidrs_member = _Ipv6Cidrs.AddMember("member", _Ipv6Cidr)
-
-	IngressIpv6Expression_Evaluate = IngressIpv6Expression.AddMember("Evaluate", IngressIpv6ToEvaluate)
-
-	IngressIpv6Expression_Operator = IngressIpv6Expression.AddMember("Operator", IngressIpOperator)
-
-	IngressIpv6Expression_Values = IngressIpv6Expression.AddMember("Values", _Ipv6Cidrs)
-
-	IngressPointStatus_PROVISIONING = IngressPointStatus.AddMember("PROVISIONING", smithyprelude.Unit)
-
-	IngressPointStatus_DEPROVISIONING = IngressPointStatus.AddMember("DEPROVISIONING", smithyprelude.Unit)
-
-	IngressPointStatus_UPDATING = IngressPointStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	IngressPointStatus_ACTIVE = IngressPointStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	IngressPointStatus_CLOSED = IngressPointStatus.AddMember("CLOSED", smithyprelude.Unit)
-
-	IngressPointStatus_FAILED = IngressPointStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	IngressPointStatus_ASSOCIATED_VPC_ENDPOINT_DOES_NOT_EXIST = IngressPointStatus.AddMember("ASSOCIATED_VPC_ENDPOINT_DOES_NOT_EXIST", smithyprelude.Unit)
-
-	IngressPointType_OPEN = IngressPointType.AddMember("OPEN", smithyprelude.Unit)
-
-	IngressPointType_AUTH = IngressPointType.AddMember("AUTH", smithyprelude.Unit)
-
-	IngressPointType_MTLS = IngressPointType.AddMember("MTLS", smithyprelude.Unit)
-
-	IngressPoint_IngressPointName = IngressPoint.AddMember("IngressPointName", _IngressPointName)
-
-	IngressPoint_IngressPointId = IngressPoint.AddMember("IngressPointId", _IngressPointId)
-
-	IngressPoint_Status = IngressPoint.AddMember("Status", IngressPointStatus)
-
-	IngressPoint_Type = IngressPoint.AddMember("Type", IngressPointType)
-
-	IngressPoint_ARecord = IngressPoint.AddMember("ARecord", _IngressPointARecord)
-
-	IngressPointPasswordConfiguration_SmtpPasswordVersion = IngressPointPasswordConfiguration.AddMember("SmtpPasswordVersion", smithyprelude.String)
-
-	IngressPointPasswordConfiguration_PreviousSmtpPasswordVersion = IngressPointPasswordConfiguration.AddMember("PreviousSmtpPasswordVersion", smithyprelude.String)
-
-	IngressPointPasswordConfiguration_PreviousSmtpPasswordExpiryTimestamp = IngressPointPasswordConfiguration.AddMember("PreviousSmtpPasswordExpiryTimestamp", smithyprelude.Timestamp)
-
-	TrustStore_CAContent = TrustStore.AddMember("CAContent", _CAContent)
-
-	TrustStore_CrlContent = TrustStore.AddMember("CrlContent", _CrlContent)
-
-	TrustStore_KmsKeyArn = TrustStore.AddMember("KmsKeyArn", _KmsKeyArn)
-
-	TlsAuthConfiguration_TrustStore = TlsAuthConfiguration.AddMember("TrustStore", TrustStore)
-
-	IngressPointAuthConfiguration_IngressPointPasswordConfiguration = IngressPointAuthConfiguration.AddMember("IngressPointPasswordConfiguration", IngressPointPasswordConfiguration)
-
-	IngressPointAuthConfiguration_SecretArn = IngressPointAuthConfiguration.AddMember("SecretArn", _SecretArn)
-
-	IngressPointAuthConfiguration_TlsAuthConfiguration = IngressPointAuthConfiguration.AddMember("TlsAuthConfiguration", TlsAuthConfiguration)
-
-	IngressPointConfiguration_SmtpPassword = IngressPointConfiguration.AddMember("SmtpPassword", _SmtpPassword)
-
-	IngressPointConfiguration_SecretArn = IngressPointConfiguration.AddMember("SecretArn", _SecretArn)
-
-	IngressPointConfiguration_TlsAuthConfiguration = IngressPointConfiguration.AddMember("TlsAuthConfiguration", TlsAuthConfiguration)
-
-	_IngressPointsList_member = _IngressPointsList.AddMember("member", IngressPoint)
-
-	IngressPointStatusToUpdate_ACTIVE = IngressPointStatusToUpdate.AddMember("ACTIVE", smithyprelude.Unit)
-
-	IngressPointStatusToUpdate_CLOSED = IngressPointStatusToUpdate.AddMember("CLOSED", smithyprelude.Unit)
-
-	IngressStringEmailAttribute_RECIPIENT = IngressStringEmailAttribute.AddMember("RECIPIENT", smithyprelude.Unit)
-
-	IngressStringToEvaluate_Attribute = IngressStringToEvaluate.AddMember("Attribute", IngressStringEmailAttribute)
-
-	IngressStringToEvaluate_Analysis = IngressStringToEvaluate.AddMember("Analysis", IngressAnalysis)
-
-	IngressStringOperator_EQUALS = IngressStringOperator.AddMember("EQUALS", smithyprelude.Unit)
-
-	IngressStringOperator_NOT_EQUALS = IngressStringOperator.AddMember("NOT_EQUALS", smithyprelude.Unit)
-
-	IngressStringOperator_STARTS_WITH = IngressStringOperator.AddMember("STARTS_WITH", smithyprelude.Unit)
-
-	IngressStringOperator_ENDS_WITH = IngressStringOperator.AddMember("ENDS_WITH", smithyprelude.Unit)
-
-	IngressStringOperator_CONTAINS = IngressStringOperator.AddMember("CONTAINS", smithyprelude.Unit)
-
-	IngressStringExpression_Evaluate = IngressStringExpression.AddMember("Evaluate", IngressStringToEvaluate)
-
-	IngressStringExpression_Operator = IngressStringExpression.AddMember("Operator", IngressStringOperator)
-
-	IngressStringExpression_Values = IngressStringExpression.AddMember("Values", _StringList)
-
-	IngressTlsAttribute_TLS_PROTOCOL = IngressTlsAttribute.AddMember("TLS_PROTOCOL", smithyprelude.Unit)
-
-	IngressTlsProtocolAttribute_TLS1_2 = IngressTlsProtocolAttribute.AddMember("TLS1_2", smithyprelude.Unit)
-
-	IngressTlsProtocolAttribute_TLS1_3 = IngressTlsProtocolAttribute.AddMember("TLS1_3", smithyprelude.Unit)
-
-	IngressTlsProtocolToEvaluate_Attribute = IngressTlsProtocolToEvaluate.AddMember("Attribute", IngressTlsAttribute)
-
-	IngressTlsProtocolOperator_MINIMUM_TLS_VERSION = IngressTlsProtocolOperator.AddMember("MINIMUM_TLS_VERSION", smithyprelude.Unit)
-
-	IngressTlsProtocolOperator_IS = IngressTlsProtocolOperator.AddMember("IS", smithyprelude.Unit)
-
-	IngressTlsProtocolExpression_Evaluate = IngressTlsProtocolExpression.AddMember("Evaluate", IngressTlsProtocolToEvaluate)
-
-	IngressTlsProtocolExpression_Operator = IngressTlsProtocolExpression.AddMember("Operator", IngressTlsProtocolOperator)
-
-	IngressTlsProtocolExpression_Value = IngressTlsProtocolExpression.AddMember("Value", IngressTlsProtocolAttribute)
-
-	LambdaInvocationType_EVENT = LambdaInvocationType.AddMember("EVENT", smithyprelude.Unit)
-
-	LambdaInvocationType_REQUEST_RESPONSE = LambdaInvocationType.AddMember("REQUEST_RESPONSE", smithyprelude.Unit)
-
-	InvokeLambdaAction_ActionFailurePolicy = InvokeLambdaAction.AddMember("ActionFailurePolicy", ActionFailurePolicy)
-
-	InvokeLambdaAction_FunctionArn = InvokeLambdaAction.AddMember("FunctionArn", _LambdaFunctionArn)
-
-	InvokeLambdaAction_InvocationType = InvokeLambdaAction.AddMember("InvocationType", LambdaInvocationType)
-
-	InvokeLambdaAction_RoleArn = InvokeLambdaAction.AddMember("RoleArn", _IamRoleArn)
-
-	InvokeLambdaAction_RetryTimeMinutes = InvokeLambdaAction.AddMember("RetryTimeMinutes", _LambdaRetryTimeMinutes)
-
-	IpType_IPV4 = IpType.AddMember("IPV4", smithyprelude.Unit)
-
-	IpType_DUAL_STACK = IpType.AddMember("DUAL_STACK", smithyprelude.Unit)
-
-	MailFrom_REPLACE = MailFrom.AddMember("REPLACE", smithyprelude.Unit)
-
-	MailFrom_PRESERVE = MailFrom.AddMember("PRESERVE", smithyprelude.Unit)
-
-	MessageBody_Text = MessageBody.AddMember("Text", smithyprelude.String)
-
-	MessageBody_Html = MessageBody.AddMember("Html", smithyprelude.String)
-
-	MessageBody_MessageMalformed = MessageBody.AddMember("MessageMalformed", smithyprelude.Boolean)
-
-	Metadata_Timestamp = Metadata.AddMember("Timestamp", smithyprelude.Timestamp)
-
-	Metadata_IngressPointId = Metadata.AddMember("IngressPointId", _IngressPointId)
-
-	Metadata_TrafficPolicyId = Metadata.AddMember("TrafficPolicyId", _TrafficPolicyId)
-
-	Metadata_RuleSetId = Metadata.AddMember("RuleSetId", _RuleSetId)
-
-	Metadata_SenderHostname = Metadata.AddMember("SenderHostname", smithyprelude.String)
-
-	Metadata_SenderIpAddress = Metadata.AddMember("SenderIpAddress", _SenderIpAddress)
-
-	Metadata_TlsCipherSuite = Metadata.AddMember("TlsCipherSuite", smithyprelude.String)
-
-	Metadata_TlsProtocol = Metadata.AddMember("TlsProtocol", smithyprelude.String)
-
-	Metadata_SendingMethod = Metadata.AddMember("SendingMethod", smithyprelude.String)
-
-	Metadata_SourceIdentity = Metadata.AddMember("SourceIdentity", smithyprelude.String)
-
-	Metadata_SendingPool = Metadata.AddMember("SendingPool", smithyprelude.String)
-
-	Metadata_ConfigurationSet = Metadata.AddMember("ConfigurationSet", smithyprelude.String)
-
-	Metadata_SourceArn = Metadata.AddMember("SourceArn", smithyprelude.String)
-
-	PublicNetworkConfiguration_IpType = PublicNetworkConfiguration.AddMember("IpType", IpType)
-
-	PrivateNetworkConfiguration_VpcEndpointId = PrivateNetworkConfiguration.AddMember("VpcEndpointId", _VpcEndpointId)
-
-	NetworkConfiguration_PublicNetworkConfiguration = NetworkConfiguration.AddMember("PublicNetworkConfiguration", PublicNetworkConfiguration)
-
-	NetworkConfiguration_PrivateNetworkConfiguration = NetworkConfiguration.AddMember("PrivateNetworkConfiguration", PrivateNetworkConfiguration)
-
-	PolicyCondition_StringExpression = PolicyCondition.AddMember("StringExpression", IngressStringExpression)
-
-	PolicyCondition_IpExpression = PolicyCondition.AddMember("IpExpression", IngressIpv4Expression)
-
-	PolicyCondition_Ipv6Expression = PolicyCondition.AddMember("Ipv6Expression", IngressIpv6Expression)
-
-	PolicyCondition_TlsExpression = PolicyCondition.AddMember("TlsExpression", IngressTlsProtocolExpression)
-
-	PolicyCondition_BooleanExpression = PolicyCondition.AddMember("BooleanExpression", IngressBooleanExpression)
-
-	_PolicyConditions_member = _PolicyConditions.AddMember("member", PolicyCondition)
-
-	PolicyStatement_Conditions = PolicyStatement.AddMember("Conditions", _PolicyConditions)
-
-	PolicyStatement_Action = PolicyStatement.AddMember("Action", AcceptAction)
-
-	_PolicyStatementList_member = _PolicyStatementList.AddMember("member", PolicyStatement)
-
-	_Recipients_member = _Recipients.AddMember("member", _EmailAddress)
-
-	Relay_RelayId = Relay.AddMember("RelayId", _RelayId)
-
-	Relay_RelayName = Relay.AddMember("RelayName", _RelayName)
-
-	Relay_LastModifiedTimestamp = Relay.AddMember("LastModifiedTimestamp", smithyprelude.Timestamp)
-
-	RelayAction_ActionFailurePolicy = RelayAction.AddMember("ActionFailurePolicy", ActionFailurePolicy)
-
-	RelayAction_Relay = RelayAction.AddMember("Relay", _IdOrArn)
-
-	RelayAction_MailFrom = RelayAction.AddMember("MailFrom", MailFrom)
-
-	RelayAuthentication_SecretArn = RelayAuthentication.AddMember("SecretArn", _SecretArn)
-
-	RelayAuthentication_NoAuthentication = RelayAuthentication.AddMember("NoAuthentication", NoAuthentication)
-
-	_Relays_member = _Relays.AddMember("member", Relay)
-
-	ReplaceRecipientAction_ReplaceWith = ReplaceRecipientAction.AddMember("ReplaceWith", _Recipients)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _ErrorMessage)
-
-	Row_ArchivedMessageId = Row.AddMember("ArchivedMessageId", _ArchivedMessageId)
-
-	Row_ReceivedTimestamp = Row.AddMember("ReceivedTimestamp", smithyprelude.Timestamp)
-
-	Row_Date = Row.AddMember("Date", smithyprelude.String)
-
-	Row_To = Row.AddMember("To", smithyprelude.String)
-
-	Row_From = Row.AddMember("From", smithyprelude.String)
-
-	Row_Cc = Row.AddMember("Cc", smithyprelude.String)
-
-	Row_Subject = Row.AddMember("Subject", smithyprelude.String)
-
-	Row_MessageId = Row.AddMember("MessageId", smithyprelude.String)
-
-	Row_HasAttachments = Row.AddMember("HasAttachments", smithyprelude.Boolean)
-
-	Row_ReceivedHeaders = Row.AddMember("ReceivedHeaders", _EmailReceivedHeadersList)
-
-	Row_InReplyTo = Row.AddMember("InReplyTo", smithyprelude.String)
-
-	Row_XMailer = Row.AddMember("XMailer", smithyprelude.String)
-
-	Row_XOriginalMailer = Row.AddMember("XOriginalMailer", smithyprelude.String)
-
-	Row_XPriority = Row.AddMember("XPriority", smithyprelude.String)
-
-	Row_IngressPointId = Row.AddMember("IngressPointId", _IngressPointId)
-
-	Row_SenderHostname = Row.AddMember("SenderHostname", smithyprelude.String)
-
-	Row_SenderIpAddress = Row.AddMember("SenderIpAddress", _SenderIpAddress)
-
-	Row_Envelope = Row.AddMember("Envelope", Envelope)
-
-	Row_SourceArn = Row.AddMember("SourceArn", smithyprelude.String)
-
-	_RowsList_member = _RowsList.AddMember("member", Row)
-
-	RuleBooleanEmailAttribute_READ_RECEIPT_REQUESTED = RuleBooleanEmailAttribute.AddMember("READ_RECEIPT_REQUESTED", smithyprelude.Unit)
-
-	RuleBooleanEmailAttribute_TLS = RuleBooleanEmailAttribute.AddMember("TLS", smithyprelude.Unit)
-
-	RuleBooleanEmailAttribute_TLS_WRAPPED = RuleBooleanEmailAttribute.AddMember("TLS_WRAPPED", smithyprelude.Unit)
-
-	RuleAddressListEmailAttribute_RECIPIENT = RuleAddressListEmailAttribute.AddMember("RECIPIENT", smithyprelude.Unit)
-
-	RuleAddressListEmailAttribute_MAIL_FROM = RuleAddressListEmailAttribute.AddMember("MAIL_FROM", smithyprelude.Unit)
-
-	RuleAddressListEmailAttribute_SENDER = RuleAddressListEmailAttribute.AddMember("SENDER", smithyprelude.Unit)
-
-	RuleAddressListEmailAttribute_FROM = RuleAddressListEmailAttribute.AddMember("FROM", smithyprelude.Unit)
-
-	RuleAddressListEmailAttribute_TO = RuleAddressListEmailAttribute.AddMember("TO", smithyprelude.Unit)
-
-	RuleAddressListEmailAttribute_CC = RuleAddressListEmailAttribute.AddMember("CC", smithyprelude.Unit)
-
-	_RuleAddressListArnList_member = _RuleAddressListArnList.AddMember("member", _AddressListArn)
-
-	RuleIsInAddressList_Attribute = RuleIsInAddressList.AddMember("Attribute", RuleAddressListEmailAttribute)
-
-	RuleIsInAddressList_AddressLists = RuleIsInAddressList.AddMember("AddressLists", _RuleAddressListArnList)
-
-	RuleBooleanToEvaluate_Attribute = RuleBooleanToEvaluate.AddMember("Attribute", RuleBooleanEmailAttribute)
-
-	RuleBooleanToEvaluate_Analysis = RuleBooleanToEvaluate.AddMember("Analysis", Analysis)
-
-	RuleBooleanToEvaluate_IsInAddressList = RuleBooleanToEvaluate.AddMember("IsInAddressList", RuleIsInAddressList)
-
-	RuleBooleanOperator_IS_TRUE = RuleBooleanOperator.AddMember("IS_TRUE", smithyprelude.Unit)
-
-	RuleBooleanOperator_IS_FALSE = RuleBooleanOperator.AddMember("IS_FALSE", smithyprelude.Unit)
-
-	RuleBooleanExpression_Evaluate = RuleBooleanExpression.AddMember("Evaluate", RuleBooleanToEvaluate)
-
-	RuleBooleanExpression_Operator = RuleBooleanExpression.AddMember("Operator", RuleBooleanOperator)
-
-	RuleStringEmailAttribute_MAIL_FROM = RuleStringEmailAttribute.AddMember("MAIL_FROM", smithyprelude.Unit)
-
-	RuleStringEmailAttribute_HELO = RuleStringEmailAttribute.AddMember("HELO", smithyprelude.Unit)
-
-	RuleStringEmailAttribute_RECIPIENT = RuleStringEmailAttribute.AddMember("RECIPIENT", smithyprelude.Unit)
-
-	RuleStringEmailAttribute_SENDER = RuleStringEmailAttribute.AddMember("SENDER", smithyprelude.Unit)
-
-	RuleStringEmailAttribute_FROM = RuleStringEmailAttribute.AddMember("FROM", smithyprelude.Unit)
-
-	RuleStringEmailAttribute_SUBJECT = RuleStringEmailAttribute.AddMember("SUBJECT", smithyprelude.Unit)
-
-	RuleStringEmailAttribute_TO = RuleStringEmailAttribute.AddMember("TO", smithyprelude.Unit)
-
-	RuleStringEmailAttribute_CC = RuleStringEmailAttribute.AddMember("CC", smithyprelude.Unit)
-
-	RuleClientCertificateAttribute_CN = RuleClientCertificateAttribute.AddMember("CN", smithyprelude.Unit)
-
-	RuleClientCertificateAttribute_SAN_RFC822_NAME = RuleClientCertificateAttribute.AddMember("SAN_RFC822_NAME", smithyprelude.Unit)
-
-	RuleClientCertificateAttribute_SAN_DNS_NAME = RuleClientCertificateAttribute.AddMember("SAN_DNS_NAME", smithyprelude.Unit)
-
-	RuleClientCertificateAttribute_SAN_DIRECTORY_NAME = RuleClientCertificateAttribute.AddMember("SAN_DIRECTORY_NAME", smithyprelude.Unit)
-
-	RuleClientCertificateAttribute_SAN_UNIFORM_RESOURCE_IDENTIFIER = RuleClientCertificateAttribute.AddMember("SAN_UNIFORM_RESOURCE_IDENTIFIER", smithyprelude.Unit)
-
-	RuleClientCertificateAttribute_SAN_IP_ADDRESS = RuleClientCertificateAttribute.AddMember("SAN_IP_ADDRESS", smithyprelude.Unit)
-
-	RuleClientCertificateAttribute_SAN_REGISTERED_ID = RuleClientCertificateAttribute.AddMember("SAN_REGISTERED_ID", smithyprelude.Unit)
-
-	RuleClientCertificateAttribute_SERIAL_NUMBER = RuleClientCertificateAttribute.AddMember("SERIAL_NUMBER", smithyprelude.Unit)
-
-	RuleStringToEvaluate_Attribute = RuleStringToEvaluate.AddMember("Attribute", RuleStringEmailAttribute)
-
-	RuleStringToEvaluate_MimeHeaderAttribute = RuleStringToEvaluate.AddMember("MimeHeaderAttribute", _MimeHeaderAttribute)
-
-	RuleStringToEvaluate_Analysis = RuleStringToEvaluate.AddMember("Analysis", Analysis)
-
-	RuleStringToEvaluate_ClientCertificateAttribute = RuleStringToEvaluate.AddMember("ClientCertificateAttribute", RuleClientCertificateAttribute)
-
-	RuleStringOperator_EQUALS = RuleStringOperator.AddMember("EQUALS", smithyprelude.Unit)
-
-	RuleStringOperator_NOT_EQUALS = RuleStringOperator.AddMember("NOT_EQUALS", smithyprelude.Unit)
-
-	RuleStringOperator_STARTS_WITH = RuleStringOperator.AddMember("STARTS_WITH", smithyprelude.Unit)
-
-	RuleStringOperator_ENDS_WITH = RuleStringOperator.AddMember("ENDS_WITH", smithyprelude.Unit)
-
-	RuleStringOperator_CONTAINS = RuleStringOperator.AddMember("CONTAINS", smithyprelude.Unit)
-
-	_RuleStringList_member = _RuleStringList.AddMember("member", _RuleStringValue)
-
-	RuleStringExpression_Evaluate = RuleStringExpression.AddMember("Evaluate", RuleStringToEvaluate)
-
-	RuleStringExpression_Operator = RuleStringExpression.AddMember("Operator", RuleStringOperator)
-
-	RuleStringExpression_Values = RuleStringExpression.AddMember("Values", _RuleStringList)
-
-	RuleNumberEmailAttribute_MESSAGE_SIZE = RuleNumberEmailAttribute.AddMember("MESSAGE_SIZE", smithyprelude.Unit)
-
-	RuleNumberToEvaluate_Attribute = RuleNumberToEvaluate.AddMember("Attribute", RuleNumberEmailAttribute)
-
-	RuleNumberOperator_EQUALS = RuleNumberOperator.AddMember("EQUALS", smithyprelude.Unit)
-
-	RuleNumberOperator_NOT_EQUALS = RuleNumberOperator.AddMember("NOT_EQUALS", smithyprelude.Unit)
-
-	RuleNumberOperator_LESS_THAN = RuleNumberOperator.AddMember("LESS_THAN", smithyprelude.Unit)
-
-	RuleNumberOperator_GREATER_THAN = RuleNumberOperator.AddMember("GREATER_THAN", smithyprelude.Unit)
-
-	RuleNumberOperator_LESS_THAN_OR_EQUAL = RuleNumberOperator.AddMember("LESS_THAN_OR_EQUAL", smithyprelude.Unit)
-
-	RuleNumberOperator_GREATER_THAN_OR_EQUAL = RuleNumberOperator.AddMember("GREATER_THAN_OR_EQUAL", smithyprelude.Unit)
-
-	RuleNumberExpression_Evaluate = RuleNumberExpression.AddMember("Evaluate", RuleNumberToEvaluate)
-
-	RuleNumberExpression_Operator = RuleNumberExpression.AddMember("Operator", RuleNumberOperator)
-
-	RuleNumberExpression_Value = RuleNumberExpression.AddMember("Value", smithyprelude.Double)
-
-	RuleIpEmailAttribute_SOURCE_IP = RuleIpEmailAttribute.AddMember("SOURCE_IP", smithyprelude.Unit)
-
-	RuleIpToEvaluate_Attribute = RuleIpToEvaluate.AddMember("Attribute", RuleIpEmailAttribute)
-
-	RuleIpOperator_CIDR_MATCHES = RuleIpOperator.AddMember("CIDR_MATCHES", smithyprelude.Unit)
-
-	RuleIpOperator_NOT_CIDR_MATCHES = RuleIpOperator.AddMember("NOT_CIDR_MATCHES", smithyprelude.Unit)
-
-	_RuleIpValueList_member = _RuleIpValueList.AddMember("member", _RuleIpStringValue)
-
-	RuleIpExpression_Evaluate = RuleIpExpression.AddMember("Evaluate", RuleIpToEvaluate)
-
-	RuleIpExpression_Operator = RuleIpExpression.AddMember("Operator", RuleIpOperator)
-
-	RuleIpExpression_Values = RuleIpExpression.AddMember("Values", _RuleIpValueList)
-
-	RuleVerdictAttribute_SPF = RuleVerdictAttribute.AddMember("SPF", smithyprelude.Unit)
-
-	RuleVerdictAttribute_DKIM = RuleVerdictAttribute.AddMember("DKIM", smithyprelude.Unit)
-
-	RuleVerdictToEvaluate_Attribute = RuleVerdictToEvaluate.AddMember("Attribute", RuleVerdictAttribute)
-
-	RuleVerdictToEvaluate_Analysis = RuleVerdictToEvaluate.AddMember("Analysis", Analysis)
-
-	RuleVerdictOperator_EQUALS = RuleVerdictOperator.AddMember("EQUALS", smithyprelude.Unit)
-
-	RuleVerdictOperator_NOT_EQUALS = RuleVerdictOperator.AddMember("NOT_EQUALS", smithyprelude.Unit)
-
-	RuleVerdict_PASS = RuleVerdict.AddMember("PASS", smithyprelude.Unit)
-
-	RuleVerdict_FAIL = RuleVerdict.AddMember("FAIL", smithyprelude.Unit)
-
-	RuleVerdict_GRAY = RuleVerdict.AddMember("GRAY", smithyprelude.Unit)
-
-	RuleVerdict_PROCESSING_FAILED = RuleVerdict.AddMember("PROCESSING_FAILED", smithyprelude.Unit)
-
-	_RuleVerdictValueList_member = _RuleVerdictValueList.AddMember("member", RuleVerdict)
-
-	RuleVerdictExpression_Evaluate = RuleVerdictExpression.AddMember("Evaluate", RuleVerdictToEvaluate)
-
-	RuleVerdictExpression_Operator = RuleVerdictExpression.AddMember("Operator", RuleVerdictOperator)
-
-	RuleVerdictExpression_Values = RuleVerdictExpression.AddMember("Values", _RuleVerdictValueList)
-
-	RuleDmarcOperator_EQUALS = RuleDmarcOperator.AddMember("EQUALS", smithyprelude.Unit)
-
-	RuleDmarcOperator_NOT_EQUALS = RuleDmarcOperator.AddMember("NOT_EQUALS", smithyprelude.Unit)
-
-	RuleDmarcPolicy_NONE = RuleDmarcPolicy.AddMember("NONE", smithyprelude.Unit)
-
-	RuleDmarcPolicy_QUARANTINE = RuleDmarcPolicy.AddMember("QUARANTINE", smithyprelude.Unit)
-
-	RuleDmarcPolicy_REJECT = RuleDmarcPolicy.AddMember("REJECT", smithyprelude.Unit)
-
-	_RuleDmarcValueList_member = _RuleDmarcValueList.AddMember("member", RuleDmarcPolicy)
-
-	RuleDmarcExpression_Operator = RuleDmarcExpression.AddMember("Operator", RuleDmarcOperator)
-
-	RuleDmarcExpression_Values = RuleDmarcExpression.AddMember("Values", _RuleDmarcValueList)
-
-	RuleCondition_BooleanExpression = RuleCondition.AddMember("BooleanExpression", RuleBooleanExpression)
-
-	RuleCondition_StringExpression = RuleCondition.AddMember("StringExpression", RuleStringExpression)
-
-	RuleCondition_NumberExpression = RuleCondition.AddMember("NumberExpression", RuleNumberExpression)
-
-	RuleCondition_IpExpression = RuleCondition.AddMember("IpExpression", RuleIpExpression)
-
-	RuleCondition_VerdictExpression = RuleCondition.AddMember("VerdictExpression", RuleVerdictExpression)
-
-	RuleCondition_DmarcExpression = RuleCondition.AddMember("DmarcExpression", RuleDmarcExpression)
-
-	_RuleConditions_member = _RuleConditions.AddMember("member", RuleCondition)
-
-	S3Action_ActionFailurePolicy = S3Action.AddMember("ActionFailurePolicy", ActionFailurePolicy)
-
-	S3Action_RoleArn = S3Action.AddMember("RoleArn", _IamRoleArn)
-
-	S3Action_S3Bucket = S3Action.AddMember("S3Bucket", _S3Bucket)
-
-	S3Action_S3Prefix = S3Action.AddMember("S3Prefix", _S3Prefix)
-
-	S3Action_S3SseKmsKeyId = S3Action.AddMember("S3SseKmsKeyId", _KmsKeyId)
-
-	SendAction_ActionFailurePolicy = SendAction.AddMember("ActionFailurePolicy", ActionFailurePolicy)
-
-	SendAction_RoleArn = SendAction.AddMember("RoleArn", _IamRoleArn)
-
-	SnsNotificationEncoding_UTF_8 = SnsNotificationEncoding.AddMember("UTF_8", smithyprelude.Unit)
-
-	SnsNotificationEncoding_BASE64 = SnsNotificationEncoding.AddMember("BASE64", smithyprelude.Unit)
-
-	SnsNotificationPayloadType_HEADERS = SnsNotificationPayloadType.AddMember("HEADERS", smithyprelude.Unit)
-
-	SnsNotificationPayloadType_CONTENT = SnsNotificationPayloadType.AddMember("CONTENT", smithyprelude.Unit)
-
-	SnsAction_ActionFailurePolicy = SnsAction.AddMember("ActionFailurePolicy", ActionFailurePolicy)
-
-	SnsAction_TopicArn = SnsAction.AddMember("TopicArn", _SnsTopicArn)
-
-	SnsAction_RoleArn = SnsAction.AddMember("RoleArn", _IamRoleArn)
-
-	SnsAction_Encoding = SnsAction.AddMember("Encoding", SnsNotificationEncoding)
-
-	SnsAction_PayloadType = SnsAction.AddMember("PayloadType", SnsNotificationPayloadType)
-
-	RuleAction_Drop = RuleAction.AddMember("Drop", DropAction)
-
-	RuleAction_Relay = RuleAction.AddMember("Relay", RelayAction)
-
-	RuleAction_Archive = RuleAction.AddMember("Archive", ArchiveAction)
-
-	RuleAction_WriteToS3 = RuleAction.AddMember("WriteToS3", S3Action)
-
-	RuleAction_Send = RuleAction.AddMember("Send", SendAction)
-
-	RuleAction_AddHeader = RuleAction.AddMember("AddHeader", AddHeaderAction)
-
-	RuleAction_ReplaceRecipient = RuleAction.AddMember("ReplaceRecipient", ReplaceRecipientAction)
-
-	RuleAction_DeliverToMailbox = RuleAction.AddMember("DeliverToMailbox", DeliverToMailboxAction)
-
-	RuleAction_DeliverToQBusiness = RuleAction.AddMember("DeliverToQBusiness", DeliverToQBusinessAction)
-
-	RuleAction_PublishToSns = RuleAction.AddMember("PublishToSns", SnsAction)
-
-	RuleAction_Bounce = RuleAction.AddMember("Bounce", BounceAction)
-
-	RuleAction_InvokeLambda = RuleAction.AddMember("InvokeLambda", InvokeLambdaAction)
-
-	_RuleActions_member = _RuleActions.AddMember("member", RuleAction)
-
-	Rule_Name = Rule.AddMember("Name", _RuleName)
-
-	Rule_Conditions = Rule.AddMember("Conditions", _RuleConditions)
-
-	Rule_Unless = Rule.AddMember("Unless", _RuleConditions)
-
-	Rule_Actions = Rule.AddMember("Actions", _RuleActions)
-
-	_Rules_member = _Rules.AddMember("member", Rule)
-
-	RuleSet_RuleSetId = RuleSet.AddMember("RuleSetId", _RuleSetId)
-
-	RuleSet_RuleSetName = RuleSet.AddMember("RuleSetName", _RuleSetName)
-
-	RuleSet_LastModificationDate = RuleSet.AddMember("LastModificationDate", smithyprelude.Timestamp)
-
-	_RuleSets_member = _RuleSets.AddMember("member", RuleSet)
-
-	SavedAddress_Address = SavedAddress.AddMember("Address", _Address)
-
-	SavedAddress_CreatedTimestamp = SavedAddress.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	_SavedAddresses_member = _SavedAddresses.AddMember("member", SavedAddress)
-
-	SearchState_QUEUED = SearchState.AddMember("QUEUED", smithyprelude.Unit)
-
-	SearchState_RUNNING = SearchState.AddMember("RUNNING", smithyprelude.Unit)
-
-	SearchState_COMPLETED = SearchState.AddMember("COMPLETED", smithyprelude.Unit)
-
-	SearchState_FAILED = SearchState.AddMember("FAILED", smithyprelude.Unit)
-
-	SearchState_CANCELLED = SearchState.AddMember("CANCELLED", smithyprelude.Unit)
-
-	SearchStatus_SubmissionTimestamp = SearchStatus.AddMember("SubmissionTimestamp", smithyprelude.Timestamp)
-
-	SearchStatus_CompletionTimestamp = SearchStatus.AddMember("CompletionTimestamp", smithyprelude.Timestamp)
-
-	SearchStatus_State = SearchStatus.AddMember("State", SearchState)
-
-	SearchStatus_ErrorMessage = SearchStatus.AddMember("ErrorMessage", _ErrorMessage)
-
-	SearchSummary_SearchId = SearchSummary.AddMember("SearchId", _SearchId)
-
-	SearchSummary_Status = SearchSummary.AddMember("Status", SearchStatus)
-
-	_SearchSummaryList_member = _SearchSummaryList.AddMember("member", SearchSummary)
-
-	ServiceQuotaExceededException_Message = ServiceQuotaExceededException.AddMember("Message", _ErrorMessage)
-
-	Tag_Key = Tag.AddMember("Key", _TagKey)
-
-	Tag_Value = Tag.AddMember("Value", _TagValue)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
-	ThrottlingException_Message = ThrottlingException.AddMember("Message", _ErrorMessage)
-
-	TlsPolicy_REQUIRED = TlsPolicy.AddMember("REQUIRED", smithyprelude.Unit)
-
-	TlsPolicy_OPTIONAL = TlsPolicy.AddMember("OPTIONAL", smithyprelude.Unit)
-
-	TlsPolicy_FIPS = TlsPolicy.AddMember("FIPS", smithyprelude.Unit)
-
-	TrafficPolicy_TrafficPolicyName = TrafficPolicy.AddMember("TrafficPolicyName", _TrafficPolicyName)
-
-	TrafficPolicy_TrafficPolicyId = TrafficPolicy.AddMember("TrafficPolicyId", _TrafficPolicyId)
-
-	TrafficPolicy_DefaultAction = TrafficPolicy.AddMember("DefaultAction", AcceptAction)
-
-	_TrafficPolicyList_member = _TrafficPolicyList.AddMember("member", TrafficPolicy)
-
-	TrustStoreResponseOption_EXCLUDE = TrustStoreResponseOption.AddMember("EXCLUDE", smithyprelude.Unit)
-
-	TrustStoreResponseOption_INCLUDE = TrustStoreResponseOption.AddMember("INCLUDE", smithyprelude.Unit)
-
-	ValidationException_Message = ValidationException.AddMember("Message", _ErrorMessage)
-
-	CreateAddonInstanceRequest_ClientToken = CreateAddonInstanceRequest.AddMember("ClientToken", _IdempotencyToken)
-
-	CreateAddonInstanceRequest_AddonSubscriptionId = CreateAddonInstanceRequest.AddMember("AddonSubscriptionId", _AddonSubscriptionId)
-
-	CreateAddonInstanceRequest_Tags = CreateAddonInstanceRequest.AddMember("Tags", _TagList)
-
-	CreateAddonInstanceResponse_AddonInstanceId = CreateAddonInstanceResponse.AddMember("AddonInstanceId", _AddonInstanceId)
-
-	CreateAddonSubscriptionRequest_ClientToken = CreateAddonSubscriptionRequest.AddMember("ClientToken", _IdempotencyToken)
-
-	CreateAddonSubscriptionRequest_AddonName = CreateAddonSubscriptionRequest.AddMember("AddonName", _AddonName)
-
-	CreateAddonSubscriptionRequest_Tags = CreateAddonSubscriptionRequest.AddMember("Tags", _TagList)
-
-	CreateAddonSubscriptionResponse_AddonSubscriptionId = CreateAddonSubscriptionResponse.AddMember("AddonSubscriptionId", _AddonSubscriptionId)
-
-	CreateAddressListImportJobRequest_ClientToken = CreateAddressListImportJobRequest.AddMember("ClientToken", _IdempotencyToken)
-
-	CreateAddressListImportJobRequest_AddressListId = CreateAddressListImportJobRequest.AddMember("AddressListId", _AddressListId)
-
-	CreateAddressListImportJobRequest_Name = CreateAddressListImportJobRequest.AddMember("Name", _JobName)
-
-	CreateAddressListImportJobRequest_ImportDataFormat = CreateAddressListImportJobRequest.AddMember("ImportDataFormat", ImportDataFormat)
-
-	CreateAddressListImportJobResponse_JobId = CreateAddressListImportJobResponse.AddMember("JobId", _JobId)
-
-	CreateAddressListImportJobResponse_PreSignedUrl = CreateAddressListImportJobResponse.AddMember("PreSignedUrl", _PreSignedUrl)
-
-	CreateAddressListRequest_ClientToken = CreateAddressListRequest.AddMember("ClientToken", _IdempotencyToken)
-
-	CreateAddressListRequest_AddressListName = CreateAddressListRequest.AddMember("AddressListName", _AddressListName)
-
-	CreateAddressListRequest_Tags = CreateAddressListRequest.AddMember("Tags", _TagList)
-
-	CreateAddressListResponse_AddressListId = CreateAddressListResponse.AddMember("AddressListId", _AddressListId)
-
-	CreateArchiveRequest_ClientToken = CreateArchiveRequest.AddMember("ClientToken", _IdempotencyToken)
-
-	CreateArchiveRequest_ArchiveName = CreateArchiveRequest.AddMember("ArchiveName", _ArchiveNameString)
-
-	CreateArchiveRequest_Retention = CreateArchiveRequest.AddMember("Retention", ArchiveRetention)
-
-	CreateArchiveRequest_KmsKeyArn = CreateArchiveRequest.AddMember("KmsKeyArn", _KmsKeyArn)
-
-	CreateArchiveRequest_Tags = CreateArchiveRequest.AddMember("Tags", _TagList)
-
-	CreateArchiveResponse_ArchiveId = CreateArchiveResponse.AddMember("ArchiveId", _ArchiveIdString)
-
-	CreateIngressPointRequest_ClientToken = CreateIngressPointRequest.AddMember("ClientToken", _IdempotencyToken)
-
-	CreateIngressPointRequest_IngressPointName = CreateIngressPointRequest.AddMember("IngressPointName", _IngressPointName)
-
-	CreateIngressPointRequest_Type = CreateIngressPointRequest.AddMember("Type", IngressPointType)
-
-	CreateIngressPointRequest_RuleSetId = CreateIngressPointRequest.AddMember("RuleSetId", _RuleSetId)
-
-	CreateIngressPointRequest_TrafficPolicyId = CreateIngressPointRequest.AddMember("TrafficPolicyId", _TrafficPolicyId)
-
-	CreateIngressPointRequest_IngressPointConfiguration = CreateIngressPointRequest.AddMember("IngressPointConfiguration", IngressPointConfiguration)
-
-	CreateIngressPointRequest_NetworkConfiguration = CreateIngressPointRequest.AddMember("NetworkConfiguration", NetworkConfiguration)
-
-	CreateIngressPointRequest_TlsPolicy = CreateIngressPointRequest.AddMember("TlsPolicy", TlsPolicy)
-
-	CreateIngressPointRequest_Tags = CreateIngressPointRequest.AddMember("Tags", _TagList)
-
-	CreateIngressPointResponse_IngressPointId = CreateIngressPointResponse.AddMember("IngressPointId", _IngressPointId)
-
-	CreateRelayRequest_ClientToken = CreateRelayRequest.AddMember("ClientToken", _IdempotencyToken)
-
-	CreateRelayRequest_RelayName = CreateRelayRequest.AddMember("RelayName", _RelayName)
-
-	CreateRelayRequest_ServerName = CreateRelayRequest.AddMember("ServerName", _RelayServerName)
-
-	CreateRelayRequest_ServerPort = CreateRelayRequest.AddMember("ServerPort", _RelayServerPort)
-
-	CreateRelayRequest_Authentication = CreateRelayRequest.AddMember("Authentication", RelayAuthentication)
-
-	CreateRelayRequest_Tags = CreateRelayRequest.AddMember("Tags", _TagList)
-
-	CreateRelayResponse_RelayId = CreateRelayResponse.AddMember("RelayId", _RelayId)
-
-	CreateRuleSetRequest_ClientToken = CreateRuleSetRequest.AddMember("ClientToken", _IdempotencyToken)
-
-	CreateRuleSetRequest_RuleSetName = CreateRuleSetRequest.AddMember("RuleSetName", _RuleSetName)
-
-	CreateRuleSetRequest_Rules = CreateRuleSetRequest.AddMember("Rules", _Rules)
-
-	CreateRuleSetRequest_Tags = CreateRuleSetRequest.AddMember("Tags", _TagList)
-
-	CreateRuleSetResponse_RuleSetId = CreateRuleSetResponse.AddMember("RuleSetId", _RuleSetId)
-
-	CreateTrafficPolicyRequest_ClientToken = CreateTrafficPolicyRequest.AddMember("ClientToken", _IdempotencyToken)
-
-	CreateTrafficPolicyRequest_TrafficPolicyName = CreateTrafficPolicyRequest.AddMember("TrafficPolicyName", _TrafficPolicyName)
-
-	CreateTrafficPolicyRequest_PolicyStatements = CreateTrafficPolicyRequest.AddMember("PolicyStatements", _PolicyStatementList)
-
-	CreateTrafficPolicyRequest_DefaultAction = CreateTrafficPolicyRequest.AddMember("DefaultAction", AcceptAction)
-
-	CreateTrafficPolicyRequest_MaxMessageSizeBytes = CreateTrafficPolicyRequest.AddMember("MaxMessageSizeBytes", _MaxMessageSizeBytes)
-
-	CreateTrafficPolicyRequest_Tags = CreateTrafficPolicyRequest.AddMember("Tags", _TagList)
-
-	CreateTrafficPolicyResponse_TrafficPolicyId = CreateTrafficPolicyResponse.AddMember("TrafficPolicyId", _TrafficPolicyId)
-
-	DeleteAddonInstanceRequest_AddonInstanceId = DeleteAddonInstanceRequest.AddMember("AddonInstanceId", _AddonInstanceId)
-
-	DeleteAddonSubscriptionRequest_AddonSubscriptionId = DeleteAddonSubscriptionRequest.AddMember("AddonSubscriptionId", _AddonSubscriptionId)
-
-	DeleteAddressListRequest_AddressListId = DeleteAddressListRequest.AddMember("AddressListId", _AddressListId)
-
-	DeleteArchiveRequest_ArchiveId = DeleteArchiveRequest.AddMember("ArchiveId", _ArchiveIdString)
-
-	DeleteIngressPointRequest_IngressPointId = DeleteIngressPointRequest.AddMember("IngressPointId", _IngressPointId)
-
-	DeleteRelayRequest_RelayId = DeleteRelayRequest.AddMember("RelayId", _RelayId)
-
-	DeleteRuleSetRequest_RuleSetId = DeleteRuleSetRequest.AddMember("RuleSetId", _RuleSetId)
-
-	DeleteTrafficPolicyRequest_TrafficPolicyId = DeleteTrafficPolicyRequest.AddMember("TrafficPolicyId", _TrafficPolicyId)
-
-	DeregisterMemberFromAddressListRequest_AddressListId = DeregisterMemberFromAddressListRequest.AddMember("AddressListId", _AddressListId)
-
-	DeregisterMemberFromAddressListRequest_Address = DeregisterMemberFromAddressListRequest.AddMember("Address", _Address)
-
-	GetAddonInstanceRequest_AddonInstanceId = GetAddonInstanceRequest.AddMember("AddonInstanceId", _AddonInstanceId)
-
-	GetAddonInstanceResponse_AddonSubscriptionId = GetAddonInstanceResponse.AddMember("AddonSubscriptionId", _AddonSubscriptionId)
-
-	GetAddonInstanceResponse_AddonName = GetAddonInstanceResponse.AddMember("AddonName", _AddonName)
-
-	GetAddonInstanceResponse_AddonInstanceArn = GetAddonInstanceResponse.AddMember("AddonInstanceArn", _AddonInstanceArn)
-
-	GetAddonInstanceResponse_CreatedTimestamp = GetAddonInstanceResponse.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	GetAddonSubscriptionRequest_AddonSubscriptionId = GetAddonSubscriptionRequest.AddMember("AddonSubscriptionId", _AddonSubscriptionId)
-
-	GetAddonSubscriptionResponse_AddonName = GetAddonSubscriptionResponse.AddMember("AddonName", _AddonName)
-
-	GetAddonSubscriptionResponse_AddonSubscriptionArn = GetAddonSubscriptionResponse.AddMember("AddonSubscriptionArn", _AddonSubscriptionArn)
-
-	GetAddonSubscriptionResponse_CreatedTimestamp = GetAddonSubscriptionResponse.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	GetAddressListImportJobRequest_JobId = GetAddressListImportJobRequest.AddMember("JobId", _JobId)
-
-	GetAddressListImportJobResponse_JobId = GetAddressListImportJobResponse.AddMember("JobId", _JobId)
-
-	GetAddressListImportJobResponse_Name = GetAddressListImportJobResponse.AddMember("Name", _JobName)
-
-	GetAddressListImportJobResponse_Status = GetAddressListImportJobResponse.AddMember("Status", ImportJobStatus)
-
-	GetAddressListImportJobResponse_PreSignedUrl = GetAddressListImportJobResponse.AddMember("PreSignedUrl", _PreSignedUrl)
-
-	GetAddressListImportJobResponse_ImportedItemsCount = GetAddressListImportJobResponse.AddMember("ImportedItemsCount", _JobItemsCount)
-
-	GetAddressListImportJobResponse_FailedItemsCount = GetAddressListImportJobResponse.AddMember("FailedItemsCount", _JobItemsCount)
-
-	GetAddressListImportJobResponse_ImportDataFormat = GetAddressListImportJobResponse.AddMember("ImportDataFormat", ImportDataFormat)
-
-	GetAddressListImportJobResponse_AddressListId = GetAddressListImportJobResponse.AddMember("AddressListId", _AddressListId)
-
-	GetAddressListImportJobResponse_CreatedTimestamp = GetAddressListImportJobResponse.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	GetAddressListImportJobResponse_StartTimestamp = GetAddressListImportJobResponse.AddMember("StartTimestamp", smithyprelude.Timestamp)
-
-	GetAddressListImportJobResponse_CompletedTimestamp = GetAddressListImportJobResponse.AddMember("CompletedTimestamp", smithyprelude.Timestamp)
-
-	GetAddressListImportJobResponse_Error = GetAddressListImportJobResponse.AddMember("Error", _ErrorMessage)
-
-	GetAddressListRequest_AddressListId = GetAddressListRequest.AddMember("AddressListId", _AddressListId)
-
-	GetAddressListResponse_AddressListId = GetAddressListResponse.AddMember("AddressListId", _AddressListId)
-
-	GetAddressListResponse_AddressListArn = GetAddressListResponse.AddMember("AddressListArn", _AddressListArn)
-
-	GetAddressListResponse_AddressListName = GetAddressListResponse.AddMember("AddressListName", _AddressListName)
-
-	GetAddressListResponse_CreatedTimestamp = GetAddressListResponse.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	GetAddressListResponse_LastUpdatedTimestamp = GetAddressListResponse.AddMember("LastUpdatedTimestamp", smithyprelude.Timestamp)
-
-	GetArchiveExportRequest_ExportId = GetArchiveExportRequest.AddMember("ExportId", _ExportId)
-
-	GetArchiveExportResponse_ArchiveId = GetArchiveExportResponse.AddMember("ArchiveId", _ArchiveId)
-
-	GetArchiveExportResponse_Filters = GetArchiveExportResponse.AddMember("Filters", ArchiveFilters)
-
-	GetArchiveExportResponse_FromTimestamp = GetArchiveExportResponse.AddMember("FromTimestamp", smithyprelude.Timestamp)
-
-	GetArchiveExportResponse_ToTimestamp = GetArchiveExportResponse.AddMember("ToTimestamp", smithyprelude.Timestamp)
-
-	GetArchiveExportResponse_MaxResults = GetArchiveExportResponse.AddMember("MaxResults", _ExportMaxResults)
-
-	GetArchiveExportResponse_ExportDestinationConfiguration = GetArchiveExportResponse.AddMember("ExportDestinationConfiguration", ExportDestinationConfiguration)
-
-	GetArchiveExportResponse_Status = GetArchiveExportResponse.AddMember("Status", ExportStatus)
-
-	GetArchiveRequest_ArchiveId = GetArchiveRequest.AddMember("ArchiveId", _ArchiveIdString)
-
-	GetArchiveMessageContentRequest_ArchivedMessageId = GetArchiveMessageContentRequest.AddMember("ArchivedMessageId", _ArchivedMessageId)
-
-	GetArchiveMessageContentResponse_Body = GetArchiveMessageContentResponse.AddMember("Body", MessageBody)
-
-	GetArchiveMessageRequest_ArchivedMessageId = GetArchiveMessageRequest.AddMember("ArchivedMessageId", _ArchivedMessageId)
-
-	GetArchiveMessageResponse_MessageDownloadLink = GetArchiveMessageResponse.AddMember("MessageDownloadLink", _S3PresignedURL)
-
-	GetArchiveMessageResponse_Metadata = GetArchiveMessageResponse.AddMember("Metadata", Metadata)
-
-	GetArchiveMessageResponse_Envelope = GetArchiveMessageResponse.AddMember("Envelope", Envelope)
-
-	GetArchiveResponse_ArchiveId = GetArchiveResponse.AddMember("ArchiveId", _ArchiveIdString)
-
-	GetArchiveResponse_ArchiveName = GetArchiveResponse.AddMember("ArchiveName", _ArchiveNameString)
-
-	GetArchiveResponse_ArchiveArn = GetArchiveResponse.AddMember("ArchiveArn", _ArchiveArn)
-
-	GetArchiveResponse_ArchiveState = GetArchiveResponse.AddMember("ArchiveState", ArchiveState)
-
-	GetArchiveResponse_Retention = GetArchiveResponse.AddMember("Retention", ArchiveRetention)
-
-	GetArchiveResponse_CreatedTimestamp = GetArchiveResponse.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	GetArchiveResponse_LastUpdatedTimestamp = GetArchiveResponse.AddMember("LastUpdatedTimestamp", smithyprelude.Timestamp)
-
-	GetArchiveResponse_KmsKeyArn = GetArchiveResponse.AddMember("KmsKeyArn", _KmsKeyArn)
-
-	GetArchiveSearchRequest_SearchId = GetArchiveSearchRequest.AddMember("SearchId", _SearchId)
-
-	GetArchiveSearchResponse_ArchiveId = GetArchiveSearchResponse.AddMember("ArchiveId", _ArchiveId)
-
-	GetArchiveSearchResponse_Filters = GetArchiveSearchResponse.AddMember("Filters", ArchiveFilters)
-
-	GetArchiveSearchResponse_FromTimestamp = GetArchiveSearchResponse.AddMember("FromTimestamp", smithyprelude.Timestamp)
-
-	GetArchiveSearchResponse_ToTimestamp = GetArchiveSearchResponse.AddMember("ToTimestamp", smithyprelude.Timestamp)
-
-	GetArchiveSearchResponse_MaxResults = GetArchiveSearchResponse.AddMember("MaxResults", _SearchMaxResults)
-
-	GetArchiveSearchResponse_Status = GetArchiveSearchResponse.AddMember("Status", SearchStatus)
-
-	GetArchiveSearchResultsRequest_SearchId = GetArchiveSearchResultsRequest.AddMember("SearchId", _SearchId)
-
-	GetArchiveSearchResultsResponse_Rows = GetArchiveSearchResultsResponse.AddMember("Rows", _RowsList)
-
-	GetIngressPointRequest_IngressPointId = GetIngressPointRequest.AddMember("IngressPointId", _IngressPointId)
-
-	GetIngressPointRequest_IncludeTrustStoreContents = GetIngressPointRequest.AddMember("IncludeTrustStoreContents", TrustStoreResponseOption)
-
-	GetIngressPointResponse_IngressPointId = GetIngressPointResponse.AddMember("IngressPointId", _IngressPointId)
-
-	GetIngressPointResponse_IngressPointName = GetIngressPointResponse.AddMember("IngressPointName", _IngressPointName)
-
-	GetIngressPointResponse_IngressPointArn = GetIngressPointResponse.AddMember("IngressPointArn", _IngressPointArn)
-
-	GetIngressPointResponse_Status = GetIngressPointResponse.AddMember("Status", IngressPointStatus)
-
-	GetIngressPointResponse_Type = GetIngressPointResponse.AddMember("Type", IngressPointType)
-
-	GetIngressPointResponse_ARecord = GetIngressPointResponse.AddMember("ARecord", _IngressPointARecord)
-
-	GetIngressPointResponse_RuleSetId = GetIngressPointResponse.AddMember("RuleSetId", _RuleSetId)
-
-	GetIngressPointResponse_TrafficPolicyId = GetIngressPointResponse.AddMember("TrafficPolicyId", _TrafficPolicyId)
-
-	GetIngressPointResponse_IngressPointAuthConfiguration = GetIngressPointResponse.AddMember("IngressPointAuthConfiguration", IngressPointAuthConfiguration)
-
-	GetIngressPointResponse_NetworkConfiguration = GetIngressPointResponse.AddMember("NetworkConfiguration", NetworkConfiguration)
-
-	GetIngressPointResponse_TlsPolicy = GetIngressPointResponse.AddMember("TlsPolicy", TlsPolicy)
-
-	GetIngressPointResponse_CreatedTimestamp = GetIngressPointResponse.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	GetIngressPointResponse_LastUpdatedTimestamp = GetIngressPointResponse.AddMember("LastUpdatedTimestamp", smithyprelude.Timestamp)
-
-	GetMemberOfAddressListRequest_AddressListId = GetMemberOfAddressListRequest.AddMember("AddressListId", _AddressListId)
-
-	GetMemberOfAddressListRequest_Address = GetMemberOfAddressListRequest.AddMember("Address", _Address)
-
-	GetMemberOfAddressListResponse_Address = GetMemberOfAddressListResponse.AddMember("Address", _Address)
-
-	GetMemberOfAddressListResponse_CreatedTimestamp = GetMemberOfAddressListResponse.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	GetRelayRequest_RelayId = GetRelayRequest.AddMember("RelayId", _RelayId)
-
-	GetRelayResponse_RelayId = GetRelayResponse.AddMember("RelayId", _RelayId)
-
-	GetRelayResponse_RelayArn = GetRelayResponse.AddMember("RelayArn", _RelayArn)
-
-	GetRelayResponse_RelayName = GetRelayResponse.AddMember("RelayName", _RelayName)
-
-	GetRelayResponse_ServerName = GetRelayResponse.AddMember("ServerName", _RelayServerName)
-
-	GetRelayResponse_ServerPort = GetRelayResponse.AddMember("ServerPort", _RelayServerPort)
-
-	GetRelayResponse_Authentication = GetRelayResponse.AddMember("Authentication", RelayAuthentication)
-
-	GetRelayResponse_CreatedTimestamp = GetRelayResponse.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	GetRelayResponse_LastModifiedTimestamp = GetRelayResponse.AddMember("LastModifiedTimestamp", smithyprelude.Timestamp)
-
-	GetRuleSetRequest_RuleSetId = GetRuleSetRequest.AddMember("RuleSetId", _RuleSetId)
-
-	GetRuleSetResponse_RuleSetId = GetRuleSetResponse.AddMember("RuleSetId", _RuleSetId)
-
-	GetRuleSetResponse_RuleSetArn = GetRuleSetResponse.AddMember("RuleSetArn", _RuleSetArn)
-
-	GetRuleSetResponse_RuleSetName = GetRuleSetResponse.AddMember("RuleSetName", _RuleSetName)
-
-	GetRuleSetResponse_CreatedDate = GetRuleSetResponse.AddMember("CreatedDate", smithyprelude.Timestamp)
-
-	GetRuleSetResponse_LastModificationDate = GetRuleSetResponse.AddMember("LastModificationDate", smithyprelude.Timestamp)
-
-	GetRuleSetResponse_Rules = GetRuleSetResponse.AddMember("Rules", _Rules)
-
-	GetTrafficPolicyRequest_TrafficPolicyId = GetTrafficPolicyRequest.AddMember("TrafficPolicyId", _TrafficPolicyId)
-
-	GetTrafficPolicyResponse_TrafficPolicyName = GetTrafficPolicyResponse.AddMember("TrafficPolicyName", _TrafficPolicyName)
-
-	GetTrafficPolicyResponse_TrafficPolicyId = GetTrafficPolicyResponse.AddMember("TrafficPolicyId", _TrafficPolicyId)
-
-	GetTrafficPolicyResponse_TrafficPolicyArn = GetTrafficPolicyResponse.AddMember("TrafficPolicyArn", _TrafficPolicyArn)
-
-	GetTrafficPolicyResponse_PolicyStatements = GetTrafficPolicyResponse.AddMember("PolicyStatements", _PolicyStatementList)
-
-	GetTrafficPolicyResponse_MaxMessageSizeBytes = GetTrafficPolicyResponse.AddMember("MaxMessageSizeBytes", _MaxMessageSizeBytes)
-
-	GetTrafficPolicyResponse_DefaultAction = GetTrafficPolicyResponse.AddMember("DefaultAction", AcceptAction)
-
-	GetTrafficPolicyResponse_CreatedTimestamp = GetTrafficPolicyResponse.AddMember("CreatedTimestamp", smithyprelude.Timestamp)
-
-	GetTrafficPolicyResponse_LastUpdatedTimestamp = GetTrafficPolicyResponse.AddMember("LastUpdatedTimestamp", smithyprelude.Timestamp)
-
-	ListAddonInstancesRequest_NextToken = ListAddonInstancesRequest.AddMember("NextToken", _PaginationToken)
-
-	ListAddonInstancesRequest_PageSize = ListAddonInstancesRequest.AddMember("PageSize", _PageSize)
-
-	ListAddonInstancesResponse_AddonInstances = ListAddonInstancesResponse.AddMember("AddonInstances", _AddonInstances)
-
-	ListAddonInstancesResponse_NextToken = ListAddonInstancesResponse.AddMember("NextToken", _PaginationToken)
-
-	ListAddonSubscriptionsRequest_NextToken = ListAddonSubscriptionsRequest.AddMember("NextToken", _PaginationToken)
-
-	ListAddonSubscriptionsRequest_PageSize = ListAddonSubscriptionsRequest.AddMember("PageSize", _PageSize)
-
-	ListAddonSubscriptionsResponse_AddonSubscriptions = ListAddonSubscriptionsResponse.AddMember("AddonSubscriptions", _AddonSubscriptions)
-
-	ListAddonSubscriptionsResponse_NextToken = ListAddonSubscriptionsResponse.AddMember("NextToken", _PaginationToken)
-
-	ListAddressListImportJobsRequest_AddressListId = ListAddressListImportJobsRequest.AddMember("AddressListId", _AddressListId)
-
-	ListAddressListImportJobsRequest_NextToken = ListAddressListImportJobsRequest.AddMember("NextToken", _PaginationToken)
-
-	ListAddressListImportJobsRequest_PageSize = ListAddressListImportJobsRequest.AddMember("PageSize", _PageSize)
-
-	ListAddressListImportJobsResponse_ImportJobs = ListAddressListImportJobsResponse.AddMember("ImportJobs", _ImportJobs)
-
-	ListAddressListImportJobsResponse_NextToken = ListAddressListImportJobsResponse.AddMember("NextToken", _PaginationToken)
-
-	ListAddressListsRequest_NextToken = ListAddressListsRequest.AddMember("NextToken", _PaginationToken)
-
-	ListAddressListsRequest_PageSize = ListAddressListsRequest.AddMember("PageSize", _PageSize)
-
-	ListAddressListsResponse_AddressLists = ListAddressListsResponse.AddMember("AddressLists", _AddressLists)
-
-	ListAddressListsResponse_NextToken = ListAddressListsResponse.AddMember("NextToken", _PaginationToken)
-
-	ListArchiveExportsRequest_ArchiveId = ListArchiveExportsRequest.AddMember("ArchiveId", _ArchiveId)
-
-	ListArchiveExportsRequest_NextToken = ListArchiveExportsRequest.AddMember("NextToken", _PaginationToken)
-
-	ListArchiveExportsRequest_PageSize = ListArchiveExportsRequest.AddMember("PageSize", _PageSize)
-
-	ListArchiveExportsResponse_Exports = ListArchiveExportsResponse.AddMember("Exports", _ExportSummaryList)
-
-	ListArchiveExportsResponse_NextToken = ListArchiveExportsResponse.AddMember("NextToken", _PaginationToken)
-
-	ListArchiveSearchesRequest_ArchiveId = ListArchiveSearchesRequest.AddMember("ArchiveId", _ArchiveId)
-
-	ListArchiveSearchesRequest_NextToken = ListArchiveSearchesRequest.AddMember("NextToken", _PaginationToken)
-
-	ListArchiveSearchesRequest_PageSize = ListArchiveSearchesRequest.AddMember("PageSize", _PageSize)
-
-	ListArchiveSearchesResponse_Searches = ListArchiveSearchesResponse.AddMember("Searches", _SearchSummaryList)
-
-	ListArchiveSearchesResponse_NextToken = ListArchiveSearchesResponse.AddMember("NextToken", _PaginationToken)
-
-	ListArchivesRequest_NextToken = ListArchivesRequest.AddMember("NextToken", _PaginationToken)
-
-	ListArchivesRequest_PageSize = ListArchivesRequest.AddMember("PageSize", _PageSize)
-
-	ListArchivesResponse_Archives = ListArchivesResponse.AddMember("Archives", _ArchivesList)
-
-	ListArchivesResponse_NextToken = ListArchivesResponse.AddMember("NextToken", _PaginationToken)
-
-	ListIngressPointsRequest_PageSize = ListIngressPointsRequest.AddMember("PageSize", _PageSize)
-
-	ListIngressPointsRequest_NextToken = ListIngressPointsRequest.AddMember("NextToken", _PaginationToken)
-
-	ListIngressPointsResponse_IngressPoints = ListIngressPointsResponse.AddMember("IngressPoints", _IngressPointsList)
-
-	ListIngressPointsResponse_NextToken = ListIngressPointsResponse.AddMember("NextToken", _PaginationToken)
-
-	ListMembersOfAddressListRequest_AddressListId = ListMembersOfAddressListRequest.AddMember("AddressListId", _AddressListId)
-
-	ListMembersOfAddressListRequest_Filter = ListMembersOfAddressListRequest.AddMember("Filter", AddressFilter)
-
-	ListMembersOfAddressListRequest_NextToken = ListMembersOfAddressListRequest.AddMember("NextToken", _PaginationToken)
-
-	ListMembersOfAddressListRequest_PageSize = ListMembersOfAddressListRequest.AddMember("PageSize", _AddressPageSize)
-
-	ListMembersOfAddressListResponse_Addresses = ListMembersOfAddressListResponse.AddMember("Addresses", _SavedAddresses)
-
-	ListMembersOfAddressListResponse_NextToken = ListMembersOfAddressListResponse.AddMember("NextToken", _PaginationToken)
-
-	ListRelaysRequest_PageSize = ListRelaysRequest.AddMember("PageSize", smithyprelude.Integer)
-
-	ListRelaysRequest_NextToken = ListRelaysRequest.AddMember("NextToken", _PaginationToken)
-
-	ListRelaysResponse_Relays = ListRelaysResponse.AddMember("Relays", _Relays)
-
-	ListRelaysResponse_NextToken = ListRelaysResponse.AddMember("NextToken", _PaginationToken)
-
-	ListRuleSetsRequest_NextToken = ListRuleSetsRequest.AddMember("NextToken", _PaginationToken)
-
-	ListRuleSetsRequest_PageSize = ListRuleSetsRequest.AddMember("PageSize", _PageSize)
-
-	ListRuleSetsResponse_RuleSets = ListRuleSetsResponse.AddMember("RuleSets", _RuleSets)
-
-	ListRuleSetsResponse_NextToken = ListRuleSetsResponse.AddMember("NextToken", _PaginationToken)
-
-	ListTagsForResourceRequest_ResourceArn = ListTagsForResourceRequest.AddMember("ResourceArn", _TaggableResourceArn)
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _TagList)
-
-	ListTrafficPoliciesRequest_PageSize = ListTrafficPoliciesRequest.AddMember("PageSize", _PageSize)
-
-	ListTrafficPoliciesRequest_NextToken = ListTrafficPoliciesRequest.AddMember("NextToken", _PaginationToken)
-
-	ListTrafficPoliciesResponse_TrafficPolicies = ListTrafficPoliciesResponse.AddMember("TrafficPolicies", _TrafficPolicyList)
-
-	ListTrafficPoliciesResponse_NextToken = ListTrafficPoliciesResponse.AddMember("NextToken", _PaginationToken)
-
-	RegisterMemberToAddressListRequest_AddressListId = RegisterMemberToAddressListRequest.AddMember("AddressListId", _AddressListId)
-
-	RegisterMemberToAddressListRequest_Address = RegisterMemberToAddressListRequest.AddMember("Address", _Address)
-
-	StartAddressListImportJobRequest_JobId = StartAddressListImportJobRequest.AddMember("JobId", _JobId)
-
-	StartArchiveExportRequest_ArchiveId = StartArchiveExportRequest.AddMember("ArchiveId", _ArchiveId)
-
-	StartArchiveExportRequest_Filters = StartArchiveExportRequest.AddMember("Filters", ArchiveFilters)
-
-	StartArchiveExportRequest_FromTimestamp = StartArchiveExportRequest.AddMember("FromTimestamp", smithyprelude.Timestamp)
-
-	StartArchiveExportRequest_ToTimestamp = StartArchiveExportRequest.AddMember("ToTimestamp", smithyprelude.Timestamp)
-
-	StartArchiveExportRequest_MaxResults = StartArchiveExportRequest.AddMember("MaxResults", _ExportMaxResults)
-
-	StartArchiveExportRequest_ExportDestinationConfiguration = StartArchiveExportRequest.AddMember("ExportDestinationConfiguration", ExportDestinationConfiguration)
-
-	StartArchiveExportRequest_IncludeMetadata = StartArchiveExportRequest.AddMember("IncludeMetadata", smithyprelude.Boolean)
-
-	StartArchiveExportResponse_ExportId = StartArchiveExportResponse.AddMember("ExportId", _ExportId)
-
-	StartArchiveSearchRequest_ArchiveId = StartArchiveSearchRequest.AddMember("ArchiveId", _ArchiveId)
-
-	StartArchiveSearchRequest_Filters = StartArchiveSearchRequest.AddMember("Filters", ArchiveFilters)
-
-	StartArchiveSearchRequest_FromTimestamp = StartArchiveSearchRequest.AddMember("FromTimestamp", smithyprelude.Timestamp)
-
-	StartArchiveSearchRequest_ToTimestamp = StartArchiveSearchRequest.AddMember("ToTimestamp", smithyprelude.Timestamp)
-
-	StartArchiveSearchRequest_MaxResults = StartArchiveSearchRequest.AddMember("MaxResults", _SearchMaxResults)
-
-	StartArchiveSearchResponse_SearchId = StartArchiveSearchResponse.AddMember("SearchId", _SearchId)
-
-	StopAddressListImportJobRequest_JobId = StopAddressListImportJobRequest.AddMember("JobId", _JobId)
-
-	StopArchiveExportRequest_ExportId = StopArchiveExportRequest.AddMember("ExportId", _ExportId)
-
-	StopArchiveSearchRequest_SearchId = StopArchiveSearchRequest.AddMember("SearchId", _SearchId)
-
-	TagResourceRequest_ResourceArn = TagResourceRequest.AddMember("ResourceArn", _TaggableResourceArn)
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _TagList)
-
-	UntagResourceRequest_ResourceArn = UntagResourceRequest.AddMember("ResourceArn", _TaggableResourceArn)
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyList)
-
-	UpdateArchiveRequest_ArchiveId = UpdateArchiveRequest.AddMember("ArchiveId", _ArchiveIdString)
-
-	UpdateArchiveRequest_ArchiveName = UpdateArchiveRequest.AddMember("ArchiveName", _ArchiveNameString)
-
-	UpdateArchiveRequest_Retention = UpdateArchiveRequest.AddMember("Retention", ArchiveRetention)
-
-	UpdateIngressPointRequest_IngressPointId = UpdateIngressPointRequest.AddMember("IngressPointId", _IngressPointId)
-
-	UpdateIngressPointRequest_IngressPointName = UpdateIngressPointRequest.AddMember("IngressPointName", _IngressPointName)
-
-	UpdateIngressPointRequest_StatusToUpdate = UpdateIngressPointRequest.AddMember("StatusToUpdate", IngressPointStatusToUpdate)
-
-	UpdateIngressPointRequest_RuleSetId = UpdateIngressPointRequest.AddMember("RuleSetId", _RuleSetId)
-
-	UpdateIngressPointRequest_TrafficPolicyId = UpdateIngressPointRequest.AddMember("TrafficPolicyId", _TrafficPolicyId)
-
-	UpdateIngressPointRequest_IngressPointConfiguration = UpdateIngressPointRequest.AddMember("IngressPointConfiguration", IngressPointConfiguration)
-
-	UpdateIngressPointRequest_TlsPolicy = UpdateIngressPointRequest.AddMember("TlsPolicy", TlsPolicy)
-
-	UpdateRelayRequest_RelayId = UpdateRelayRequest.AddMember("RelayId", _RelayId)
-
-	UpdateRelayRequest_RelayName = UpdateRelayRequest.AddMember("RelayName", _RelayName)
-
-	UpdateRelayRequest_ServerName = UpdateRelayRequest.AddMember("ServerName", _RelayServerName)
-
-	UpdateRelayRequest_ServerPort = UpdateRelayRequest.AddMember("ServerPort", _RelayServerPort)
-
-	UpdateRelayRequest_Authentication = UpdateRelayRequest.AddMember("Authentication", RelayAuthentication)
-
-	UpdateRuleSetRequest_RuleSetId = UpdateRuleSetRequest.AddMember("RuleSetId", _RuleSetId)
-
-	UpdateRuleSetRequest_RuleSetName = UpdateRuleSetRequest.AddMember("RuleSetName", _RuleSetName)
-
-	UpdateRuleSetRequest_Rules = UpdateRuleSetRequest.AddMember("Rules", _Rules)
-
-	UpdateTrafficPolicyRequest_TrafficPolicyId = UpdateTrafficPolicyRequest.AddMember("TrafficPolicyId", _TrafficPolicyId)
-
-	UpdateTrafficPolicyRequest_TrafficPolicyName = UpdateTrafficPolicyRequest.AddMember("TrafficPolicyName", _TrafficPolicyName)
-
-	UpdateTrafficPolicyRequest_PolicyStatements = UpdateTrafficPolicyRequest.AddMember("PolicyStatements", _PolicyStatementList)
-
-	UpdateTrafficPolicyRequest_DefaultAction = UpdateTrafficPolicyRequest.AddMember("DefaultAction", AcceptAction)
-
-	UpdateTrafficPolicyRequest_MaxMessageSizeBytes = UpdateTrafficPolicyRequest.AddMember("MaxMessageSizeBytes", _MaxMessageSizeBytes)
-
+const ns = "com.amazonaws.mailmanager"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kx = smithy.ShapeTypeDouble
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eIAYM,
+	euade,
+	eVZvQ,
+	eX5Kg,
+	ei7Wu,
+	eu8mt,
+	exj09,
+	eshsC,
+	eg4X7,
+	elEGV,
+	eFEzS,
+	eiXxv,
+	euVVi,
+	eSjZE,
+	eqYBR,
+	ea9sL,
+	eMT4X,
+	eGCJu,
+	eFl29,
+	eJv9G,
+	euJcl,
+	ekkai,
+	eUnkI,
+	eyKy4,
+	ehMOv,
+	e6ni3,
+	eSlEX,
+	e2zUJ,
+	eLnAl,
+	eRnaS,
+	eh3LP,
+	eUaZd,
+	etloQ,
+	eKfEo,
+	euHb7,
+	ehyZm,
+	ezYou,
+	e7FOE,
+	em66H,
+	eE50Y,
+	e4n1Y,
+	eQmwa,
+	eBvGn,
+	eK9dm,
+	eM9Sf,
+	eFWFs,
+	eLPXC,
+	eWjUz,
+	eZypA,
+	e7HKK,
+	exX7W,
+	eqtSB,
+	eZn1P,
+	eTF9d,
+	edZFM,
+	eirgH,
+	eyVQO,
+	eOkko,
+	evCIU,
+	eUkdx,
+	exMTG,
+	eGJhZ, eWVS0, euvxf,
+	erhKV, exSnA,
+	eVmEY, eR9FW, e8W3o,
+	esnir, exdTw, ewbz4,
+	e8zzr, eybbX, emfDF, eKJpJ, eFgKF, eYsxp,
+	eCVQ9,
+	ep0V7,
+	eXiLX, eierC,
+	eeA6v,
+	eRqeD, e6M38, eukSU, ejjOF, e1om3,
+	e0dpG,
+	e1U6D,
+	e7cps, eJG8o,
+	e39kF,
+	e5FLI, eWPxx,
+	eQsg0, eiofB, eHyKN, etqCT, e9bn3, e0YKE,
+	e8CJG,
+	eOXeb,
+	ek9uv,
+	ecafM, eJKyn,
+	ePTen,
+	eLlww,
+	e6V7I, emsf6, e9CrM,
+	eEB0O, eWw35, eNgWI,
+	ehRlE,
+	egGrt,
+	e9FSv,
+	eRAQV,
+	eSndH, euHB9, ekUw2,
+	eVLpc,
+	eeM1H, ec8cM, eyDu5, eUkxV, eXzqR,
+	en8IZ, eD7Fb, esWG7,
+	egPRl,
+	eL7fc, eWLXM,
+	eXyvh, erbYJ, eHCt8,
+	ePzQR, eChqI, esJ4u,
+	e67P6, eztFz,
+	evsw8,
+	evdGU, ed8oe, eZW3r,
+	eIRmn, eV6vV,
+	eFhI4, epXKE, ePy4T,
+	eK1DJ,
+	eN6KL,
+	emoz5, eoXIc, e204b,
+	eEtE5,
+	e6S5q, elUe6,
+	eeyQm, emcRW,
+	e6Hfs, eo5U5, eXWfD,
+	eWeUs, eB94E, eowDY, ex9zE, eBHzn, eTLXB, eiJ1R, evQrC, eNJrn, eL81o, eIw1l,
+	eGYHM, eTCaa, e30DK, eeP5v,
+	erzTA, eW90a,
+	evPSo, eQVpi,
+	eTxK7, eyYjW, e8xhx, elaoZ, eHvKw,
+	eVWtx, eti3G, eaIhk, e8cQ1, eGRlP,
+	eShXF, ewpgG,
+	eYojB, ely2Q, eOnNw,
+	etO9p, exmdw, ezTEc, eIkAs, eJCvO, eXZh2, eXWyP, e9k9n,
+	eeVsJ,
+	e4Fbv,
+	emrqU,
+	erXRE, eNc7w,
+	eCU9h,
+	ewC2r, eTmWt, e8DNT, e88iT,
+	elMbZ, eLk7G, eAyiq, ezsmJ, ed50m,
+	ebDjj,
+	eqFLW,
+	ejfig,
+	efT1S, eWTjo,
+	etRjT, eReqg,
+	egfE3, ejHKK,
+	eP1cN, ejlC6, eBhxb, eS1xQ,
+	euPT3,
+	eYWJV, eTXZ5,
+	ewqvF,
+	e8T18,
+	eOnxu, eWJsw, ebwHW, ed1OH, ei70n, eNsFQ, ejU6I,
+	e4HPT, etY0N, eHPh9, etP5f, eDMt9,
+	e9aKY, edfj5, eJe0u,
+	ezHdR, eOG0R,
+	esSmG,
+	ekY0n,
+	eXW48,
+	eeXvk,
+	eh5E8,
+	eYAbR, epOWp,
+	eCxa3, eFfEb, eKv5i,
+	edilA, eFjae, eV5lE, ewYqo, e9HdV, envSW, eGrbV, eUmEB, eF558, eV6DS, eWxHI, elQd9, eBgnn,
+	eHtaR, e4FOg,
+	eTn4D, e1FGS, eX6Tn, eKsln, ePmlF, eZPUH,
+	e69AW, e0sCe,
+	evHUx, egx6x,
+	ei8bE, elIdB, eEnIq,
+	e1IgP, eRbI0, eJkGa,
+	eJjFc, evZvW, eevZG,
+	eGeCz, eU5G2, eIkLn,
+	ersuh, eJ4fe, e1Iwk,
+	eXQYp, etKFK,
+	eRIHo, e75ss,
+	eiYcn, ezgD2, eRGGJ, egko2,
+	eKaxA, e9yYX,
+	edmj1, eqM05, eVK1u, eJzC1,
+	etmxC, eNBIu,
+	e4wiu, eAxqH, eB853,
+	eqekW, eNSFe, eFYlL, eNym3, ecOET, eBrFj, eJPRQ, esAcg,
+	eFTuc,
+	erwOy,
+	eEARB, eqClp, eo7Pq, edjUb,
+	e1IOg, e7GLf, eUezY, e5Uj7,
+	e66N8,
+	eN7pq,
+	eJLr9, ehIC9, eowZH, eTyHV,
+	ePyun, epZKg,
+	eZQJJ, eDnGP, eDZwv, eNhaA, eGcYI, eAsy5, efMuu, ekjSx,
+	exBnW, e5ED2, eL951,
+	euO4m, e4lfe, eKfQu, euCJf,
+	enm20, euhvC,
+	earR5, eIyXa, eRAdf, eeOmu,
+	egIGo, ee7FH, eog5A, edMxG, epXWn, eQew0,
+	e4UqV, e9W1R, eyQM4,
+	evp4U, eqHMy,
+	eMy5A, eoDm4, eUsaQ,
+	enPSb, eicyx, eP8GQ, eibp9,
+	ejyQK, ep9AB, eOL4w,
+	eMGKi, eWR2f,
+	ew18q, eyr6q, eKVOA, eDX2N, eASDt, eH12v,
+	epg7S, exWyE, e8RdT,
+	ee4Ro,
+	e17o9, eNyGE,
+	ezukT,
+	ew2y9, eaZaf,
+	e00Ac,
+	eFsqd,
+	ez9PM,
+	eNyb9,
+	eKbe2,
+	eooAp,
+	eklId, eVHdT, ezmQZ,
+	eYEaS, eKQdI,
+	eJUuW,
+	evHUm, evGtC, eNziK,
+	eEqnl,
+	ez7KD, eS8lj, eYQIc, e2ZPb,
+	efr1t, eLFIx, efK6z, eP3Gm, ePBGd, eqqIk, e4Js1, emN4v, ex6Ny, encyf, eC4F5, ewxoW, e4fKn, exubQ,
+	esCQl,
+	eJtWu,
+	eEyg1, eQ5Sm, e4khV,
+	eEIz7,
+	e8Rgu,
+	eMfLZ,
+	eW8wb, ePmJ9, eUtcD, exvBk, e5OJL, elEXV,
+	eL5M5, eOAzE,
+	epbw2, eBVgl, e84MX,
+	eACtP, eloCk,
+	e0Z7O,
+	el1zQ, eCMCt,
+	eqw2T, ezut1,
+	eCuLH,
+	eK524,
+	eNxBt, et4r6,
+	eqYb7, e3OP6, eeI13, eToBv,
+	ewHfQ, e5Gm0, ek4HC, eprTk,
+	eJe6V,
+	e57Cw, e1weR, eB5Bf,
+	eotEA,
+	ejiTj,
+	eNreH, ePjFB,
+	eSpc9,
+	ekTHE,
+	eSs62, e9Tkd,
+	eR154, eykGC, eqnnS, eGP6p, e9u4c, eUY8M, e0hXd,
+	eyQRw, e2CqB, eLjGP, eeVPn,
+	eGsDr,
+	esvAm,
+	evunP, eYgrR,
+	ealHZ,
+	egxzN, eZI7T, eQlUu, ena8v, eTMph, e21pd, eD0vq, eCHIu, e8JyT, eGhxJ, eUGMj, evFGa, ezr1Z, eM3Nb, ekFx5, eLONa, e36pB,
+	e31yq, eoLez, eaZwB, e3s3p, e7bYL, eMosw, e20Fz, eG9jM, ellI7, eXmRt, e6GNQ, en4tD, eX2eH, eIS4h, etVNV, e6J7A, eVqNs, eH0iE, eY8X0, eHrxq, eIXld, eD2mU,
+	eVAmF, edfNN,
+	eBU3s, edgt1, erxey, ea5oL, ebYgE,
+	eDHEE, eFaFX, e9BiR, elzoy, ePjbl, e7GyA, eNS73, eaQQe, eHj2O, eo7cs, edufI, eW4C0, eAN0c, ejxvB,
+	er294, e8jhX,
+	e5Mar, eHrpr,
+	e5ZFb, eN8Rw, eCUfH, e9Z2m, ecyux, egPua, elWmz,
+	eEzIn, eTQfn, ePRI4, e79jq,
+	e1HR6, eLMSI, esSE6,
+	ef2Pn, e6bkG, ejiQl,
+	eiglX, egMVY, eE2zC, eFg7s,
+	eXX5B, eN0EA, ebAGi, eWWMF, emCIR, epNFQ, emt30, eUO3E, eakUY,
+	eVWnV, eqQTM, eR5em, e5dvB, elQrc, egxMz, eyEM8,
+	e0U1S, egWLP,
+	e57e0, eTGne, em6Jy,
+	e2Rpc, evoUJ, e6FCJ,
+	eUWkC, eWo0J, eEY77, eGmJI,
+	exYBC, e1eG1,
+	erBpm, eCXT4,
+	edQMe, egQSq, eyb5E, ecc5X,
+	eRLJX, e417v, ejvBN,
+	e6DTp,
+	eK1aN, emh07,
+	eBhAg, eZVAi,
+	etnis, eCuQ8, eTHRZ,
+	eTzsn,
+	eNOX9, eCQy6,
+	edcQl, edpBy, eCrwm, eOFqk,
+	eGSH7, eCoH9, efeax, ejNxD, e07LQ, egQ7w, exy9r,
+	emjU3, eyE1I,
+	egK67, eUbY7,
+	e4OlR, ecmSQ, e3KFM, eQNQe,
+	euTdg,
+	erQQO, eHcO3, etvtc,
+	eJwMH, eICqB,
+	eMzTo,
+	euws8,
+	ehkjM,
+	e4MaS, eWLHd,
+	eSntt, eauBc, eYUZ5, eFTEC, ejjim, e3IOE, eVg7D, eEGiI, eqNwt,
+	eQALp, eNEUK, eNEfr, eOTXs,
+	egqPv, eWVdG,
+	e4inZ, elcLA, eHI4H, e1Ixe, eidEd, eMIFL,
+	eWZqg, eOkjS, eGiA7, eXryk, eSzoE,
+	eqbBf,
+	ePoUl, e4igF, etdhQ, eZbAt, eGjiz,
+	eDaWp, eTIIA, eTW1m,
+	eK1RG, em3YV, eInmg, e7NvZ,
+	eHxWM, ewrWd, erj28,
+	ejU0l, eNc1e, eR0kI,
+	eiw0f, eFiux,
+	ekPFE, e2dyU, e7Ir0, ejDqr, e5Smy, ecy62,
+	eQbiU,
+	eP8TD, esQfa,
+	eJu0v,
+	eHwmy,
+	e23g8,
+	eQd7a, e0zxk, ey0Sn,
+	ewoOK, etu7h,
+	eg4Xp,
+	eUiga,
+	eKE47, emLY3, ePJsu, eMxkh, eycUX, e8cEI,
+	eAueZ, eK1gP, evDkG, ehcdU, eKgaG,
+	eDigz, eKCmz, elwkH,
+	eu99q, eFSTy,
+	eyanT,
+	ezmYf, e3O6g, eECBk,
+	eI2aB,
+	e0a0b, eCqnO,
+	e6suo,
+	e0Uc2,
+	eavsC, eSy4D, ezyDr, eM3KA, eeZ3g, eJVuF,
+	ehBb9, eOfR2, esE7D,
+	e8utI, ezrs8, eyaiv,
+	eCCH1,
+	eQ7cK,
+	e8AwC, eC1Gl,
+	eDQwa,
+	eBaxL, eqenh,
+	e40B7, etmIz, eevSQ,
+	evEEy,
+	enU9A,
+	eB7IJ, euv5f,
+	evT8A, euvtv,
+	eH8rv,
+	eOkKV, emGb8,
+	eDzNX, e6AaM,
+	e43IG, eTqM2, eXkir, eX2lq,
+	e0idw, euVjL, elA1v, e8kH1,
+	eoa34,
+	eRTz7,
+	e5LTG, eC3fj,
+	eu4AZ,
+	ehvzK, eMUEi, eM0tX, eCpQw,
+	eSVbz, epv2M, eIkMC,
+	eOfYK, ed9Ix, eD5fK,
+	eKUWJ, ear4M, e9o3Y, eDrNV, eaSOQ,
+	eFV0Q,
+	ePRfU, eDEla, eJcO1, eObAB,
+	eXGPc, eqNoH,
+	e4Czq, ePMAr, eY6P7, eQYuo,
+	eKGNe, e4F7N,
+	eb1Wp, ehSwu, eXGj9, ejc3f, euwL9,
+	eufGV, eGl7b, edldu,
+	e4fM9, eNOkV, eOhLJ, etkOH,
+	eI26d, eFAza,
+	eMUGb, e3f7l, e4Erl, eVYQL, eJJtW, eb8Q5,
+	eCKFH, eQcA9,
+	eMeqc, eIUcU, ee6TT, edKPU, ezkSG, euIuG, eZEAg, ecU4h, exbrB, ezPyT,
+	eKYF0, eFceA,
+	e54fP, ePTM6, eEMXW, eOE59, eLAII, e179P, euzdj,
+	epZuj, eODc3,
+	eRzDR, eDnss, ecjY9, egLkx, eph8Q,
+	eOtT3, e3kkS,
+	eDefd, eQTQq, eVqqf, egKnr, eJu04, eNHwm, eZS1f,
+	eDcJQ, eTQhX,
+	eRrY0, eLfge,
+	eXMXc,
+	eHGFf, envHD,
+	ed04r,
+	e4eMA, ek5kH,
+	eBwEY,
+	e1vhX, ecjZg,
+	eMqzJ,
+	eoFKI, ex4wD,
+	eHNBP,
+	ehKbV, eIyPS,
+	eu9J9,
+	e2ace, eTVKO,
+	eALD8,
+	ecD5Z, enVnO,
+	eScN5,
+	e8DAY, epWOU, eBzQY,
+	ekppn,
+	epxTW, eAeYN,
+	e1axK, eFV5M, eIJxB, eVuow, e4pFA,
+	eBArm, eMh0Z,
+	emx6D, eDaPX, efDoO, eUSBD,
+	eMC0P, ez00G,
+	e1ksC, e9X9O, e9r2X, eAM2z, eXPRF, efIBd, eSde7, ey19W, ew49y, eddWS, errtJ, eenf3, eGpz5,
+	eazfg, exdmd,
+	eMmfN, eOxct, eBqp5, ei0BJ, eeLoy, eVET0,
+	eJZ7g, eVxnv,
+	eJonL, eiMSh, eKVWI, e9RGm, eR9Pw, epayI, e5WB2, erxRe,
+	eMiRI, eUgEn,
+	evFRC, eDDyb,
+	e2i30, eoRvc,
+	erQZM, erTh6,
+	eZzgH, e9uyo, eGbEw, e45YM, eKuId,
+	e5KJw, eQruh, eLaBU, eD8og, edHOd, eFABd, e0OY5, e8z4d, eUGrM,
+	esrR1, efL1v,
+	exfsK, e1LJm, eLBb2, eEdiK, eKUtf, e3EV8, ebyB9,
+	eaMtQ, e6pGB,
+	ePdya, eLKvS,
+	e9usE, e4mbY, eK4J4,
+	eK6AB, e2Vfe, eZwHe, eJEko, eeU0P, eR08V, euMDX, exzoK, ekcwa, elaiJ, eaahP, eAleg, egcu2, eQPLM,
+	ePFYH, eBRb0, ey8Fa,
+	e69Mu, eYLz1, ek2LT,
+	eE8nn, eRQBO,
+	eJaGj, eiEhY, eGl6p, euLvV, eja5X, eBJjE, eO1lQ, emedG, eQ6FD,
+	ek7xZ, es0Ue,
+	eygyj, eON30, ebnXT, eLydh, euFAY, eZJAV, epgLL,
+	eLKyX, eo2gW,
+	e9MED, eUwBg, erI1L, ehntO, exdwA, eZ0m3, eGsej, e56DQ, eHgHs,
+	eXqYR, ewNXF, eiZzs,
+	eElyK, eqHI9, eqYOD,
+	e3dPb, eTSuV, eiqLD,
+	e2no6, ea11Q, etXbA,
+	earZz, eZzmS, ebSt0, eDrbr,
+	eNNrD, eLphb, el1xY,
+	eUtZ8, eGxAp, eroVX,
+	ePKCn, e5jlw, eAgUJ,
+	exsHT, ePJHw, ecAIg, eadQT,
+	eFnKk, eJjwE, exy94,
+	eLbjH, e56UZ, eZwkB, eHeDz,
+	ecq0z, eLvXC, enPOn,
+	eCAdJ, ePx9H, eH6JT,
+	eBaji, eBp4a, e2htK,
+	eSxWp, esY4R, ez1W5,
+	eITW4, eZNbi, eyL8d,
+	e3dTw, eLUZJ, euiAn, eoG23, errbn,
+	epBYm, eWPoF, eNs5J,
+	eCeCw, eNfte, e4rQE,
+	eRzyp, epA0B, eKOpO,
+	eY5Zu, eDKGA, eismv, eChTg,
+	eMVmY, e41bg, e1uOk,
+	ehTxW, ecWhG,
+	eafXZ, eXaSM,
+	ecIpx, e6VTO, eJqBM,
+	e5NYd, eLo3k, eV9O5,
+	ebTnG, e8MKq, ep01K,
+	emvh8,
+	eoNwE, enHzE,
+	e6uCR,
+	e0diA, eREDb, e5Ogj, e8lF5, eBmPr, eFV3s, ed5Pq, eL0FJ,
+	et7CZ, eNJS4,
+	eU2bQ, e4J7z, eJaj0, eM94G, e9YOV, el2hP,
+	e1f6u, eZcAI,
+	eQeOx, eOhr5,
+	eAk24,
+	ejTek, eposv,
+	eZAQT,
+	eog4N, e6gJT,
+	eLGEY,
+	eHpCO, eRXzc, eeLaW,
+	euaLD,
+	eHL0K, etqNI, eK3Vp,
+	eR4oi,
+	eKdle, ev2MG, eRNrf, eFdHT,
+	e4Xps,
+	esL2S, embWP, eXe78, eeOpa, ecP5R, e0TRF, eGG6S, en5kp,
+	eKjcO,
+	ewQUA, eEg4R, eTmll, eYZST, e1hmW, e4w0v,
+	eyUcl,
+	eMeNW, ebjJ6, e5V8X, em1sM,
+	efjas,
+	etREh, eJr2r, eEIO3, e0GEA, eTGBi, edkOh,
+	eTRZ2 smithy.SchemaExtensions
+
+var iIAYM = n("CreateAddonInstance")
+var iuade = n("CreateAddonSubscription")
+var iVZvQ = n("CreateAddressList")
+var iX5Kg = n("CreateAddressListImportJob")
+var ii7Wu = n("CreateArchive")
+var iu8mt = n("CreateIngressPoint")
+var ixj09 = n("CreateRelay")
+var ishsC = n("CreateRuleSet")
+var ig4X7 = n("CreateTrafficPolicy")
+var ilEGV = n("DeleteAddonInstance")
+var iFEzS = n("DeleteAddonSubscription")
+var iiXxv = n("DeleteAddressList")
+var iuVVi = n("DeleteArchive")
+var iSjZE = n("DeleteIngressPoint")
+var iqYBR = n("DeleteRelay")
+var ia9sL = n("DeleteRuleSet")
+var iMT4X = n("DeleteTrafficPolicy")
+var iGCJu = n("DeregisterMemberFromAddressList")
+var iFl29 = n("GetAddonInstance")
+var iJv9G = n("GetAddonSubscription")
+var iuJcl = n("GetAddressList")
+var ikkai = n("GetAddressListImportJob")
+var iUnkI = n("GetArchive")
+var iyKy4 = n("GetArchiveExport")
+var ihMOv = n("GetArchiveMessage")
+var i6ni3 = n("GetArchiveMessageContent")
+var iSlEX = n("GetArchiveSearch")
+var i2zUJ = n("GetArchiveSearchResults")
+var iLnAl = n("GetIngressPoint")
+var iRnaS = n("GetMemberOfAddressList")
+var ih3LP = n("GetRelay")
+var iUaZd = n("GetRuleSet")
+var itloQ = n("GetTrafficPolicy")
+var iKfEo = n("ListAddonInstances")
+var iuHb7 = n("ListAddonSubscriptions")
+var ihyZm = n("ListAddressListImportJobs")
+var izYou = n("ListAddressLists")
+var i7FOE = n("ListArchiveExports")
+var im66H = n("ListArchives")
+var iE50Y = n("ListArchiveSearches")
+var i4n1Y = n("ListIngressPoints")
+var iQmwa = n("ListMembersOfAddressList")
+var iBvGn = n("ListRelays")
+var iK9dm = n("ListRuleSets")
+var iM9Sf = n("ListTagsForResource")
+var iFWFs = n("ListTrafficPolicies")
+var iLPXC = n("RegisterMemberToAddressList")
+var iWjUz = n("StartAddressListImportJob")
+var iZypA = n("StartArchiveExport")
+var i7HKK = n("StartArchiveSearch")
+var ixX7W = n("StopAddressListImportJob")
+var iqtSB = n("StopArchiveExport")
+var iZn1P = n("StopArchiveSearch")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var iirgH = n("UpdateArchive")
+var iyVQO = n("UpdateIngressPoint")
+var iOkko = n("UpdateRelay")
+var ivCIU = n("UpdateRuleSet")
+var iUkdx = n("UpdateTrafficPolicy")
+var ixMTG = n("MailManagerSvc")
+var iGJhZ = n("AcceptAction")
+var irhKV = n("AccessDeniedException")
+var iVmEY = n("ActionFailurePolicy")
+var isnir = n("AddHeaderAction")
+var i8zzr = n("AddonInstance")
+var iCVQ9 = n("AddonInstanceArn")
+var ip0V7 = n("AddonInstanceId")
+var iXiLX = n("AddonInstances")
+var ieA6v = n("AddonName")
+var iRqeD = n("AddonSubscription")
+var i0dpG = n("AddonSubscriptionArn")
+var i1U6D = n("AddonSubscriptionId")
+var i7cps = n("AddonSubscriptions")
+var i39kF = n("Address")
+var i5FLI = n("AddressFilter")
+var iQsg0 = n("AddressList")
+var i8CJG = n("AddressListArn")
+var iOXeb = n("AddressListId")
+var ik9uv = n("AddressListName")
+var icafM = n("AddressLists")
+var iPTen = n("AddressPageSize")
+var iLlww = n("AddressPrefix")
+var i6V7I = n("AgentCoreHarnessReplyEngine")
+var iEB0O = n("AgentCoreRuntimeReplyEngine")
+var ihRlE = n("AgentHarnessArn")
+var igGrt = n("AgentHarnessQualifier")
+var i9FSv = n("AgentRuntimeArn")
+var iRAQV = n("AgentRuntimeQualifier")
+var iSndH = n("Analysis")
+var iVLpc = n("AnalyzerArn")
+var ieM1H = n("Archive")
+var in8IZ = n("ArchiveAction")
+var igPRl = n("ArchiveArn")
+var iL7fc = n("ArchiveBooleanEmailAttribute")
+var iXyvh = n("ArchiveBooleanExpression")
+var iPzQR = n("ArchiveBooleanOperator")
+var i67P6 = n("ArchiveBooleanToEvaluate")
+var ivsw8 = n("ArchivedMessageId")
+var ivdGU = n("ArchiveFilterCondition")
+var iIRmn = n("ArchiveFilterConditions")
+var iFhI4 = n("ArchiveFilters")
+var iK1DJ = n("ArchiveId")
+var iN6KL = n("ArchiveIdString")
+var imoz5 = n("ArchiveMessageThread")
+var iEtE5 = n("ArchiveNameString")
+var i6S5q = n("ArchiveRetention")
+var ieyQm = n("ArchivesList")
+var i6Hfs = n("ArchiveState")
+var iWeUs = n("ArchiveStringEmailAttribute")
+var iGYHM = n("ArchiveStringExpression")
+var irzTA = n("ArchiveStringOperator")
+var ivPSo = n("ArchiveStringToEvaluate")
+var iTxK7 = n("ArchiveThreadLinkState")
+var iVWtx = n("ArchiveThreadMessage")
+var iShXF = n("ArchiveThreadMessageList")
+var iYojB = n("ArchiveThreadStatus")
+var itO9p = n("BounceAction")
+var ieVsJ = n("BounceMessage")
+var i4Fbv = n("CAContent")
+var imrqU = n("ConfigurationSetName")
+var irXRE = n("ConflictException")
+var iCU9h = n("CrlContent")
+var iwC2r = n("DeliverToMailboxAction")
+var ilMbZ = n("DeliverToQBusinessAction")
+var ibDjj = n("DiagnosticMessage")
+var iqFLW = n("DropAction")
+var ijfig = n("EmailAddress")
+var ifT1S = n("EmailReceivedHeadersList")
+var itRjT = n("EmailReferencesList")
+var igfE3 = n("EmailReplyToList")
+var iP1cN = n("Envelope")
+var iuPT3 = n("ErrorMessage")
+var iYWJV = n("ExportDestinationConfiguration")
+var iwqvF = n("ExportId")
+var i8T18 = n("ExportMaxResults")
+var iOnxu = n("ExportState")
+var i4HPT = n("ExportStatus")
+var i9aKY = n("ExportSummary")
+var izHdR = n("ExportSummaryList")
+var isSmG = n("HeaderName")
+var ikY0n = n("HeaderValue")
+var iXW48 = n("IamRoleArn")
+var ieXvk = n("IdempotencyToken")
+var ih5E8 = n("IdOrArn")
+var iYAbR = n("ImportDataFormat")
+var iCxa3 = n("ImportDataType")
+var idilA = n("ImportJob")
+var iHtaR = n("ImportJobs")
+var iTn4D = n("ImportJobStatus")
+var i69AW = n("IngressAddressListArnList")
+var ivHUx = n("IngressAddressListEmailAttribute")
+var ii8bE = n("IngressAnalysis")
+var i1IgP = n("IngressBooleanExpression")
+var iJjFc = n("IngressBooleanOperator")
+var iGeCz = n("IngressBooleanToEvaluate")
+var irsuh = n("IngressIpOperator")
+var iXQYp = n("IngressIpToEvaluate")
+var iRIHo = n("IngressIpv4Attribute")
+var iiYcn = n("IngressIpv4Expression")
+var iKaxA = n("IngressIpv6Attribute")
+var idmj1 = n("IngressIpv6Expression")
+var itmxC = n("IngressIpv6ToEvaluate")
+var i4wiu = n("IngressIsInAddressList")
+var iqekW = n("IngressPoint")
+var iFTuc = n("IngressPointARecord")
+var irwOy = n("IngressPointArn")
+var iEARB = n("IngressPointAuthConfiguration")
+var i1IOg = n("IngressPointConfiguration")
+var i66N8 = n("IngressPointId")
+var iN7pq = n("IngressPointName")
+var iJLr9 = n("IngressPointPasswordConfiguration")
+var iPyun = n("IngressPointsList")
+var iZQJJ = n("IngressPointStatus")
+var ixBnW = n("IngressPointStatusToUpdate")
+var iuO4m = n("IngressPointType")
+var inm20 = n("IngressStringEmailAttribute")
+var iarR5 = n("IngressStringExpression")
+var igIGo = n("IngressStringOperator")
+var i4UqV = n("IngressStringToEvaluate")
+var ivp4U = n("IngressTlsAttribute")
+var iMy5A = n("IngressTlsProtocolAttribute")
+var inPSb = n("IngressTlsProtocolExpression")
+var ijyQK = n("IngressTlsProtocolOperator")
+var iMGKi = n("IngressTlsProtocolToEvaluate")
+var iw18q = n("InvokeLambdaAction")
+var ipg7S = n("IpType")
+var ie4Ro = n("Ipv4Cidr")
+var i17o9 = n("Ipv4Cidrs")
+var izukT = n("Ipv6Cidr")
+var iw2y9 = n("Ipv6Cidrs")
+var i00Ac = n("JobId")
+var iFsqd = n("JobItemsCount")
+var iz9PM = n("JobName")
+var iNyb9 = n("KmsKeyArn")
+var iKbe2 = n("KmsKeyId")
+var iooAp = n("LambdaFunctionArn")
+var iklId = n("LambdaInvocationType")
+var iYEaS = n("LambdaReplyEngine")
+var iJUuW = n("LambdaRetryTimeMinutes")
+var ivHUm = n("MailFrom")
+var iEqnl = n("MaxMessageSizeBytes")
+var iz7KD = n("MessageBody")
+var ifr1t = n("Metadata")
+var isCQl = n("MimeHeaderAttribute")
+var iJtWu = n("NameOrArn")
+var iEyg1 = n("NetworkConfiguration")
+var iEIz7 = n("NoAuthentication")
+var i8Rgu = n("PageSize")
+var iMfLZ = n("PaginationToken")
+var iW8wb = n("PolicyCondition")
+var iL5M5 = n("PolicyConditions")
+var ipbw2 = n("PolicyStatement")
+var iACtP = n("PolicyStatementList")
+var i0Z7O = n("PreSignedUrl")
+var il1zQ = n("PrivateNetworkConfiguration")
+var iqw2T = n("PublicNetworkConfiguration")
+var iCuLH = n("QBusinessApplicationId")
+var iK524 = n("QBusinessIndexId")
+var iNxBt = n("Recipients")
+var iqYb7 = n("Relay")
+var iwHfQ = n("RelayAction")
+var iJe6V = n("RelayArn")
+var i57Cw = n("RelayAuthentication")
+var iotEA = n("RelayId")
+var ijiTj = n("RelayName")
+var iNreH = n("Relays")
+var iSpc9 = n("RelayServerName")
+var ikTHE = n("RelayServerPort")
+var iSs62 = n("ReplaceRecipientAction")
+var iR154 = n("ReplyAction")
+var iyQRw = n("ReplyEngine")
+var iGsDr = n("ReplyFromEmailAddress")
+var isvAm = n("ReplyRetryTimeMinutes")
+var ivunP = n("ResourceNotFoundException")
+var ialHZ = n("ResultField")
+var igxzN = n("RetentionPeriod")
+var i31yq = n("Row")
+var iVAmF = n("RowsList")
+var iBU3s = n("Rule")
+var iDHEE = n("RuleAction")
+var ir294 = n("RuleActions")
+var i5Mar = n("RuleAddressListArnList")
+var i5ZFb = n("RuleAddressListEmailAttribute")
+var iEzIn = n("RuleBooleanEmailAttribute")
+var i1HR6 = n("RuleBooleanExpression")
+var if2Pn = n("RuleBooleanOperator")
+var iiglX = n("RuleBooleanToEvaluate")
+var iXX5B = n("RuleClientCertificateAttribute")
+var iVWnV = n("RuleCondition")
+var i0U1S = n("RuleConditions")
+var i57e0 = n("RuleDmarcExpression")
+var i2Rpc = n("RuleDmarcOperator")
+var iUWkC = n("RuleDmarcPolicy")
+var ixYBC = n("RuleDmarcValueList")
+var irBpm = n("RuleIpEmailAttribute")
+var idQMe = n("RuleIpExpression")
+var iRLJX = n("RuleIpOperator")
+var i6DTp = n("RuleIpStringValue")
+var iK1aN = n("RuleIpToEvaluate")
+var iBhAg = n("RuleIpValueList")
+var itnis = n("RuleIsInAddressList")
+var iTzsn = n("RuleName")
+var iNOX9 = n("RuleNumberEmailAttribute")
+var idcQl = n("RuleNumberExpression")
+var iGSH7 = n("RuleNumberOperator")
+var imjU3 = n("RuleNumberToEvaluate")
+var igK67 = n("Rules")
+var i4OlR = n("RuleSet")
+var iuTdg = n("RuleSetArn")
+var irQQO = n("RuleSetFilter")
+var iJwMH = n("RuleSetFilterKey")
+var iMzTo = n("RuleSetFilterValue")
+var iuws8 = n("RuleSetId")
+var ihkjM = n("RuleSetName")
+var i4MaS = n("RuleSets")
+var iSntt = n("RuleStringEmailAttribute")
+var iQALp = n("RuleStringExpression")
+var igqPv = n("RuleStringList")
+var i4inZ = n("RuleStringOperator")
+var iWZqg = n("RuleStringToEvaluate")
+var iqbBf = n("RuleStringValue")
+var iPoUl = n("RuleVerdict")
+var iDaWp = n("RuleVerdictAttribute")
+var iK1RG = n("RuleVerdictExpression")
+var iHxWM = n("RuleVerdictOperator")
+var ijU0l = n("RuleVerdictToEvaluate")
+var iiw0f = n("RuleVerdictValueList")
+var ikPFE = n("S3Action")
+var iQbiU = n("S3Bucket")
+var iP8TD = n("S3ExportDestinationConfiguration")
+var iJu0v = n("S3Location")
+var iHwmy = n("S3Prefix")
+var i23g8 = n("S3PresignedURL")
+var iQd7a = n("SavedAddress")
+var iwoOK = n("SavedAddresses")
+var ig4Xp = n("SearchId")
+var iUiga = n("SearchMaxResults")
+var iKE47 = n("SearchState")
+var iAueZ = n("SearchStatus")
+var iDigz = n("SearchSummary")
+var iu99q = n("SearchSummaryList")
+var iyanT = n("SecretArn")
+var izmYf = n("SendAction")
+var iI2aB = n("SenderIpAddress")
+var i0a0b = n("ServiceQuotaExceededException")
+var i6suo = n("SmtpPassword")
+var i0Uc2 = n("SmtpReplyCode")
+var iavsC = n("SnsAction")
+var ihBb9 = n("SnsNotificationEncoding")
+var i8utI = n("SnsNotificationPayloadType")
+var iCCH1 = n("SnsTopicArn")
+var iQ7cK = n("StatusCode")
+var i8AwC = n("StringList")
+var iDQwa = n("StringValue")
+var iBaxL = n("StringValueList")
+var i40B7 = n("Tag")
+var ivEEy = n("TaggableResourceArn")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var ivT8A = n("TagList")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var iDzNX = n("TlsAuthConfiguration")
+var i43IG = n("TlsPolicy")
+var i0idw = n("TrafficPolicy")
+var ioa34 = n("TrafficPolicyArn")
+var iRTz7 = n("TrafficPolicyId")
+var i5LTG = n("TrafficPolicyList")
+var iu4AZ = n("TrafficPolicyName")
+var ihvzK = n("TrustStore")
+var iSVbz = n("TrustStoreResponseOption")
+var iOfYK = n("ValidationException")
+var iKUWJ = n("ValidationExceptionReason")
+var iFV0Q = n("VpcEndpointId")
+var iPRfU = n("CreateAddonInstanceRequest")
+var iXGPc = n("CreateAddonInstanceResponse")
+var i4Czq = n("CreateAddonSubscriptionRequest")
+var iKGNe = n("CreateAddonSubscriptionResponse")
+var ib1Wp = n("CreateAddressListImportJobRequest")
+var iufGV = n("CreateAddressListImportJobResponse")
+var i4fM9 = n("CreateAddressListRequest")
+var iI26d = n("CreateAddressListResponse")
+var iMUGb = n("CreateArchiveRequest")
+var iCKFH = n("CreateArchiveResponse")
+var iMeqc = n("CreateIngressPointRequest")
+var iKYF0 = n("CreateIngressPointResponse")
+var i54fP = n("CreateRelayRequest")
+var ipZuj = n("CreateRelayResponse")
+var iRzDR = n("CreateRuleSetRequest")
+var iOtT3 = n("CreateRuleSetResponse")
+var iDefd = n("CreateTrafficPolicyRequest")
+var iDcJQ = n("CreateTrafficPolicyResponse")
+var iRrY0 = n("DeleteAddonInstanceRequest")
+var iXMXc = n("DeleteAddonInstanceResponse")
+var iHGFf = n("DeleteAddonSubscriptionRequest")
+var id04r = n("DeleteAddonSubscriptionResponse")
+var i4eMA = n("DeleteAddressListRequest")
+var iBwEY = n("DeleteAddressListResponse")
+var i1vhX = n("DeleteArchiveRequest")
+var iMqzJ = n("DeleteArchiveResponse")
+var ioFKI = n("DeleteIngressPointRequest")
+var iHNBP = n("DeleteIngressPointResponse")
+var ihKbV = n("DeleteRelayRequest")
+var iu9J9 = n("DeleteRelayResponse")
+var i2ace = n("DeleteRuleSetRequest")
+var iALD8 = n("DeleteRuleSetResponse")
+var icD5Z = n("DeleteTrafficPolicyRequest")
+var iScN5 = n("DeleteTrafficPolicyResponse")
+var i8DAY = n("DeregisterMemberFromAddressListRequest")
+var ikppn = n("DeregisterMemberFromAddressListResponse")
+var ipxTW = n("GetAddonInstanceRequest")
+var i1axK = n("GetAddonInstanceResponse")
+var iBArm = n("GetAddonSubscriptionRequest")
+var imx6D = n("GetAddonSubscriptionResponse")
+var iMC0P = n("GetAddressListImportJobRequest")
+var i1ksC = n("GetAddressListImportJobResponse")
+var iazfg = n("GetAddressListRequest")
+var iMmfN = n("GetAddressListResponse")
+var iJZ7g = n("GetArchiveExportRequest")
+var iJonL = n("GetArchiveExportResponse")
+var iMiRI = n("GetArchiveRequest")
+var ivFRC = n("GetArchiveMessageContentRequest")
+var i2i30 = n("GetArchiveMessageContentResponse")
+var irQZM = n("GetArchiveMessageRequest")
+var iZzgH = n("GetArchiveMessageResponse")
+var i5KJw = n("GetArchiveResponse")
+var isrR1 = n("GetArchiveSearchRequest")
+var ixfsK = n("GetArchiveSearchResponse")
+var iaMtQ = n("GetArchiveSearchResultsRequest")
+var iPdya = n("GetArchiveSearchResultsResponse")
+var i9usE = n("GetIngressPointRequest")
+var iK6AB = n("GetIngressPointResponse")
+var iPFYH = n("GetMemberOfAddressListRequest")
+var i69Mu = n("GetMemberOfAddressListResponse")
+var iE8nn = n("GetRelayRequest")
+var iJaGj = n("GetRelayResponse")
+var ik7xZ = n("GetRuleSetRequest")
+var iygyj = n("GetRuleSetResponse")
+var iLKyX = n("GetTrafficPolicyRequest")
+var i9MED = n("GetTrafficPolicyResponse")
+var iXqYR = n("ListAddonInstancesRequest")
+var iElyK = n("ListAddonInstancesResponse")
+var i3dPb = n("ListAddonSubscriptionsRequest")
+var i2no6 = n("ListAddonSubscriptionsResponse")
+var iarZz = n("ListAddressListImportJobsRequest")
+var iNNrD = n("ListAddressListImportJobsResponse")
+var iUtZ8 = n("ListAddressListsRequest")
+var iPKCn = n("ListAddressListsResponse")
+var ixsHT = n("ListArchiveExportsRequest")
+var iFnKk = n("ListArchiveExportsResponse")
+var iLbjH = n("ListArchiveSearchesRequest")
+var icq0z = n("ListArchiveSearchesResponse")
+var iCAdJ = n("ListArchivesRequest")
+var iBaji = n("ListArchivesResponse")
+var iSxWp = n("ListIngressPointsRequest")
+var iITW4 = n("ListIngressPointsResponse")
+var i3dTw = n("ListMembersOfAddressListRequest")
+var ipBYm = n("ListMembersOfAddressListResponse")
+var iCeCw = n("ListRelaysRequest")
+var iRzyp = n("ListRelaysResponse")
+var iY5Zu = n("ListRuleSetsRequest")
+var iMVmY = n("ListRuleSetsResponse")
+var ihTxW = n("ListTagsForResourceRequest")
+var iafXZ = n("ListTagsForResourceResponse")
+var icIpx = n("ListTrafficPoliciesRequest")
+var i5NYd = n("ListTrafficPoliciesResponse")
+var ibTnG = n("RegisterMemberToAddressListRequest")
+var imvh8 = n("RegisterMemberToAddressListResponse")
+var ioNwE = n("StartAddressListImportJobRequest")
+var i6uCR = n("StartAddressListImportJobResponse")
+var i0diA = n("StartArchiveExportRequest")
+var it7CZ = n("StartArchiveExportResponse")
+var iU2bQ = n("StartArchiveSearchRequest")
+var i1f6u = n("StartArchiveSearchResponse")
+var iQeOx = n("StopAddressListImportJobRequest")
+var iAk24 = n("StopAddressListImportJobResponse")
+var ijTek = n("StopArchiveExportRequest")
+var iZAQT = n("StopArchiveExportResponse")
+var iog4N = n("StopArchiveSearchRequest")
+var iLGEY = n("StopArchiveSearchResponse")
+var iHpCO = n("TagResourceRequest")
+var iuaLD = n("TagResourceResponse")
+var iHL0K = n("UntagResourceRequest")
+var iR4oi = n("UntagResourceResponse")
+var iKdle = n("UpdateArchiveRequest")
+var i4Xps = n("UpdateArchiveResponse")
+var isL2S = n("UpdateIngressPointRequest")
+var iKjcO = n("UpdateIngressPointResponse")
+var iwQUA = n("UpdateRelayRequest")
+var iyUcl = n("UpdateRelayResponse")
+var iMeNW = n("UpdateRuleSetRequest")
+var ifjas = n("UpdateRuleSetResponse")
+var itREh = n("UpdateTrafficPolicyRequest")
+var iTRZ2 = n("UpdateTrafficPolicyResponse")
+var pUnit = p("Unit")
+var pTimestamp = p("Timestamp")
+var pString = p("String")
+var pBoolean = p("Boolean")
+var pDouble = p("Double")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mGJhZ = l(&sWVS0, &suvxf)
+var mrhKV = l(&sxSnA)
+var mVmEY = l(&sR9FW, &s8W3o)
+var msnir = l(&sxdTw, &swbz4)
+var m8zzr = l(&sybbX, &smfDF, &sKJpJ, &sFgKF, &sYsxp)
+var mXiLX = l(&sierC)
+var mRqeD = l(&s6M38, &sukSU, &sjjOF, &s1om3)
+var m7cps = l(&sJG8o)
+var m5FLI = l(&sWPxx)
+var mQsg0 = l(&siofB, &sHyKN, &stqCT, &s9bn3, &s0YKE)
+var mcafM = l(&sJKyn)
+var m6V7I = l(&smsf6, &s9CrM)
+var mEB0O = l(&sWw35, &sNgWI)
+var mSndH = l(&suHB9, &skUw2)
+var meM1H = l(&sc8cM, &syDu5, &sUkxV, &sXzqR)
+var mn8IZ = l(&sD7Fb, &ssWG7)
+var mL7fc = l(&sWLXM)
+var mXyvh = l(&srbYJ, &sHCt8)
+var mPzQR = l(&sChqI, &ssJ4u)
+var m67P6 = l(&sztFz)
+var mvdGU = l(&sd8oe, &sZW3r)
+var mIRmn = l(&sV6vV)
+var mFhI4 = l(&spXKE, &sPy4T)
+var mmoz5 = l(&soXIc, &s204b)
+var m6S5q = l(&slUe6)
+var meyQm = l(&smcRW)
+var m6Hfs = l(&so5U5, &sXWfD)
+var mWeUs = lh(&hWeUs, &sB94E, &sowDY, &sx9zE, &sBHzn, &sTLXB, &siJ1R, &svQrC, &sNJrn, &sL81o, &sIw1l)
+var mGYHM = l(&sTCaa, &s30DK, &seP5v)
+var mrzTA = l(&sW90a)
+var mvPSo = l(&sQVpi)
+var mTxK7 = l(&syYjW, &s8xhx, &slaoZ, &sHvKw)
+var mVWtx = l(&sti3G, &saIhk, &s8cQ1, &sGRlP)
+var mShXF = l(&swpgG)
+var mYojB = l(&sly2Q, &sOnNw)
+var mtO9p = l(&sxmdw, &szTEc, &sIkAs, &sJCvO, &sXZh2, &sXWyP, &s9k9n)
+var mrXRE = l(&sNc7w)
+var mwC2r = l(&sTmWt, &s8DNT, &s88iT)
+var mlMbZ = l(&sLk7G, &sAyiq, &szsmJ, &sd50m)
+var mfT1S = l(&sWTjo)
+var mtRjT = l(&sReqg)
+var mgfE3 = l(&sjHKK)
+var mP1cN = l(&sjlC6, &sBhxb, &sS1xQ)
+var mYWJV = l(&sTXZ5)
+var mOnxu = l(&sWJsw, &sbwHW, &sd1OH, &si70n, &sNsFQ, &sjU6I)
+var m4HPT = l(&stY0N, &sHPh9, &stP5f, &sDMt9)
+var m9aKY = l(&sdfj5, &sJe0u)
+var mzHdR = l(&sOG0R)
+var mYAbR = l(&spOWp)
+var mCxa3 = l(&sFfEb, &sKv5i)
+var mdilA = lh(&hdilA, &sFjae, &sV5lE, &swYqo, &s9HdV, &snvSW, &sGrbV, &sUmEB, &sF558, &sV6DS, &sWxHI, &slQd9, &sBgnn)
+var mHtaR = l(&s4FOg)
+var mTn4D = l(&s1FGS, &sX6Tn, &sKsln, &sPmlF, &sZPUH)
+var m69AW = l(&s0sCe)
+var mvHUx = l(&sgx6x)
+var mi8bE = l(&slIdB, &sEnIq)
+var m1IgP = l(&sRbI0, &sJkGa)
+var mJjFc = l(&svZvW, &sevZG)
+var mGeCz = l(&sU5G2, &sIkLn)
+var mrsuh = l(&sJ4fe, &s1Iwk)
+var mXQYp = l(&stKFK)
+var mRIHo = l(&s75ss)
+var miYcn = l(&szgD2, &sRGGJ, &sgko2)
+var mKaxA = l(&s9yYX)
+var mdmj1 = l(&sqM05, &sVK1u, &sJzC1)
+var mtmxC = l(&sNBIu)
+var m4wiu = l(&sAxqH, &sB853)
+var mqekW = l(&sNSFe, &sFYlL, &sNym3, &scOET, &sBrFj, &sJPRQ, &ssAcg)
+var mEARB = l(&sqClp, &so7Pq, &sdjUb)
+var m1IOg = l(&s7GLf, &sUezY, &s5Uj7)
+var mJLr9 = l(&shIC9, &sowZH, &sTyHV)
+var mPyun = l(&spZKg)
+var mZQJJ = l(&sDnGP, &sDZwv, &sNhaA, &sGcYI, &sAsy5, &sfMuu, &skjSx)
+var mxBnW = l(&s5ED2, &sL951)
+var muO4m = l(&s4lfe, &sKfQu, &suCJf)
+var mnm20 = l(&suhvC)
+var marR5 = l(&sIyXa, &sRAdf, &seOmu)
+var mgIGo = l(&se7FH, &sog5A, &sdMxG, &spXWn, &sQew0)
+var m4UqV = l(&s9W1R, &syQM4)
+var mvp4U = l(&sqHMy)
+var mMy5A = l(&soDm4, &sUsaQ)
+var mnPSb = l(&sicyx, &sP8GQ, &sibp9)
+var mjyQK = l(&sp9AB, &sOL4w)
+var mMGKi = l(&sWR2f)
+var mw18q = l(&syr6q, &sKVOA, &sDX2N, &sASDt, &sH12v)
+var mpg7S = l(&sxWyE, &s8RdT)
+var m17o9 = l(&sNyGE)
+var mw2y9 = l(&saZaf)
+var mklId = l(&sVHdT, &szmQZ)
+var mYEaS = l(&sKQdI)
+var mvHUm = l(&svGtC, &sNziK)
+var mz7KD = l(&sS8lj, &sYQIc, &s2ZPb)
+var mfr1t = lh(&hfr1t, &sLFIx, &sfK6z, &sP3Gm, &sPBGd, &sqqIk, &s4Js1, &smN4v, &sx6Ny, &sncyf, &sC4F5, &swxoW, &s4fKn, &sxubQ)
+var mEyg1 = l(&sQ5Sm, &s4khV)
+var mW8wb = l(&sPmJ9, &sUtcD, &sxvBk, &s5OJL, &slEXV)
+var mL5M5 = l(&sOAzE)
+var mpbw2 = l(&sBVgl, &s84MX)
+var mACtP = l(&sloCk)
+var ml1zQ = l(&sCMCt)
+var mqw2T = l(&szut1)
+var mNxBt = l(&st4r6)
+var mqYb7 = l(&s3OP6, &seI13, &sToBv)
+var mwHfQ = l(&s5Gm0, &sk4HC, &sprTk)
+var m57Cw = l(&s1weR, &sB5Bf)
+var mNreH = l(&sPjFB)
+var mSs62 = l(&s9Tkd)
+var mR154 = l(&sykGC, &sqnnS, &sGP6p, &s9u4c, &sUY8M, &s0hXd)
+var myQRw = l(&s2CqB, &sLjGP, &seVPn)
+var mvunP = l(&sYgrR)
+var mgxzN = lh(&hgxzN, &sZI7T, &sQlUu, &sna8v, &sTMph, &s21pd, &sD0vq, &sCHIu, &s8JyT, &sGhxJ, &sUGMj, &svFGa, &szr1Z, &sM3Nb, &skFx5, &sLONa, &s36pB)
+var m31yq = lh(&h31yq, &soLez, &saZwB, &s3s3p, &s7bYL, &sMosw, &s20Fz, &sG9jM, &sllI7, &sXmRt, &s6GNQ, &sn4tD, &sX2eH, &sIS4h, &stVNV, &s6J7A, &sVqNs, &sH0iE, &sY8X0, &sHrxq, &sIXld, &sD2mU)
+var mVAmF = l(&sdfNN)
+var mBU3s = l(&sdgt1, &srxey, &sa5oL, &sbYgE)
+var mDHEE = lh(&hDHEE, &sFaFX, &s9BiR, &slzoy, &sPjbl, &s7GyA, &sNS73, &saQQe, &sHj2O, &so7cs, &sdufI, &sW4C0, &sAN0c, &sjxvB)
+var mr294 = l(&s8jhX)
+var m5Mar = l(&sHrpr)
+var m5ZFb = l(&sN8Rw, &sCUfH, &s9Z2m, &scyux, &sgPua, &slWmz)
+var mEzIn = l(&sTQfn, &sPRI4, &s79jq)
+var m1HR6 = l(&sLMSI, &ssSE6)
+var mf2Pn = l(&s6bkG, &sjiQl)
+var miglX = l(&sgMVY, &sE2zC, &sFg7s)
+var mXX5B = l(&sN0EA, &sbAGi, &sWWMF, &smCIR, &spNFQ, &smt30, &sUO3E, &sakUY)
+var mVWnV = l(&sqQTM, &sR5em, &s5dvB, &slQrc, &sgxMz, &syEM8)
+var m0U1S = l(&sgWLP)
+var m57e0 = l(&sTGne, &sm6Jy)
+var m2Rpc = l(&svoUJ, &s6FCJ)
+var mUWkC = l(&sWo0J, &sEY77, &sGmJI)
+var mxYBC = l(&s1eG1)
+var mrBpm = l(&sCXT4)
+var mdQMe = l(&sgQSq, &syb5E, &scc5X)
+var mRLJX = l(&s417v, &sjvBN)
+var mK1aN = l(&smh07)
+var mBhAg = l(&sZVAi)
+var mtnis = l(&sCuQ8, &sTHRZ)
+var mNOX9 = l(&sCQy6)
+var mdcQl = l(&sdpBy, &sCrwm, &sOFqk)
+var mGSH7 = l(&sCoH9, &sfeax, &sjNxD, &s07LQ, &sgQ7w, &sxy9r)
+var mmjU3 = l(&syE1I)
+var mgK67 = l(&sUbY7)
+var m4OlR = l(&scmSQ, &s3KFM, &sQNQe)
+var mrQQO = l(&sHcO3, &stvtc)
+var mJwMH = l(&sICqB)
+var m4MaS = l(&sWLHd)
+var mSntt = l(&sauBc, &sYUZ5, &sFTEC, &sjjim, &s3IOE, &sVg7D, &sEGiI, &sqNwt)
+var mQALp = l(&sNEUK, &sNEfr, &sOTXs)
+var mgqPv = l(&sWVdG)
+var m4inZ = l(&slcLA, &sHI4H, &s1Ixe, &sidEd, &sMIFL)
+var mWZqg = l(&sOkjS, &sGiA7, &sXryk, &sSzoE)
+var mPoUl = l(&s4igF, &stdhQ, &sZbAt, &sGjiz)
+var mDaWp = l(&sTIIA, &sTW1m)
+var mK1RG = l(&sm3YV, &sInmg, &s7NvZ)
+var mHxWM = l(&swrWd, &srj28)
+var mjU0l = l(&sNc1e, &sR0kI)
+var miw0f = l(&sFiux)
+var mkPFE = l(&s2dyU, &s7Ir0, &sjDqr, &s5Smy, &scy62)
+var mP8TD = l(&ssQfa)
+var mQd7a = l(&s0zxk, &sy0Sn)
+var mwoOK = l(&stu7h)
+var mKE47 = l(&smLY3, &sPJsu, &sMxkh, &sycUX, &s8cEI)
+var mAueZ = l(&sK1gP, &svDkG, &shcdU, &sKgaG)
+var mDigz = l(&sKCmz, &slwkH)
+var mu99q = l(&sFSTy)
+var mzmYf = l(&s3O6g, &sECBk)
+var m0a0b = l(&sCqnO)
+var mavsC = l(&sSy4D, &szyDr, &sM3KA, &seZ3g, &sJVuF)
+var mhBb9 = l(&sOfR2, &ssE7D)
+var m8utI = l(&szrs8, &syaiv)
+var m8AwC = l(&sC1Gl)
+var mBaxL = l(&sqenh)
+var m40B7 = l(&stmIz, &sevSQ)
+var mB7IJ = l(&suv5f)
+var mvT8A = l(&suvtv)
+var mOkKV = l(&smGb8)
+var mDzNX = l(&s6AaM)
+var m43IG = l(&sTqM2, &sXkir, &sX2lq)
+var m0idw = l(&suVjL, &slA1v, &s8kH1)
+var m5LTG = l(&sC3fj)
+var mhvzK = l(&sMUEi, &sM0tX, &sCpQw)
+var mSVbz = l(&spv2M, &sIkMC)
+var mOfYK = l(&sd9Ix, &sD5fK)
+var mKUWJ = l(&sar4M, &s9o3Y, &sDrNV, &saSOQ)
+var mPRfU = l(&sDEla, &sJcO1, &sObAB)
+var mXGPc = l(&sqNoH)
+var m4Czq = l(&sPMAr, &sY6P7, &sQYuo)
+var mKGNe = l(&s4F7N)
+var mb1Wp = l(&shSwu, &sXGj9, &sjc3f, &suwL9)
+var mufGV = l(&sGl7b, &sdldu)
+var m4fM9 = l(&sNOkV, &sOhLJ, &stkOH)
+var mI26d = l(&sFAza)
+var mMUGb = l(&s3f7l, &s4Erl, &sVYQL, &sJJtW, &sb8Q5)
+var mCKFH = l(&sQcA9)
+var mMeqc = lh(&hMeqc, &sIUcU, &se6TT, &sdKPU, &szkSG, &suIuG, &sZEAg, &scU4h, &sxbrB, &szPyT)
+var mKYF0 = l(&sFceA)
+var m54fP = l(&sPTM6, &sEMXW, &sOE59, &sLAII, &s179P, &suzdj)
+var mpZuj = l(&sODc3)
+var mRzDR = l(&sDnss, &scjY9, &sgLkx, &sph8Q)
+var mOtT3 = l(&s3kkS)
+var mDefd = l(&sQTQq, &sVqqf, &sgKnr, &sJu04, &sNHwm, &sZS1f)
+var mDcJQ = l(&sTQhX)
+var mRrY0 = l(&sLfge)
+var mHGFf = l(&snvHD)
+var m4eMA = l(&sk5kH)
+var m1vhX = l(&scjZg)
+var moFKI = l(&sx4wD)
+var mhKbV = l(&sIyPS)
+var m2ace = l(&sTVKO)
+var mcD5Z = l(&snVnO)
+var m8DAY = l(&spWOU, &sBzQY)
+var mpxTW = l(&sAeYN)
+var m1axK = l(&sFV5M, &sIJxB, &sVuow, &s4pFA)
+var mBArm = l(&sMh0Z)
+var mmx6D = l(&sDaPX, &sfDoO, &sUSBD)
+var mMC0P = l(&sz00G)
+var m1ksC = lh(&h1ksC, &s9X9O, &s9r2X, &sAM2z, &sXPRF, &sfIBd, &sSde7, &sy19W, &sw49y, &sddWS, &srrtJ, &senf3, &sGpz5)
+var mazfg = l(&sxdmd)
+var mMmfN = l(&sOxct, &sBqp5, &si0BJ, &seLoy, &sVET0)
+var mJZ7g = l(&sVxnv)
+var mJonL = l(&siMSh, &sKVWI, &s9RGm, &sR9Pw, &spayI, &s5WB2, &srxRe)
+var mMiRI = l(&sUgEn)
+var mvFRC = l(&sDDyb)
+var m2i30 = l(&soRvc)
+var mrQZM = l(&srTh6)
+var mZzgH = l(&s9uyo, &sGbEw, &s45YM, &sKuId)
+var m5KJw = l(&sQruh, &sLaBU, &sD8og, &sdHOd, &sFABd, &s0OY5, &s8z4d, &sUGrM)
+var msrR1 = l(&sfL1v)
+var mxfsK = l(&s1LJm, &sLBb2, &sEdiK, &sKUtf, &s3EV8, &sbyB9)
+var maMtQ = l(&s6pGB)
+var mPdya = l(&sLKvS)
+var m9usE = l(&s4mbY, &sK4J4)
+var mK6AB = lh(&hK6AB, &s2Vfe, &sZwHe, &sJEko, &seU0P, &sR08V, &suMDX, &sxzoK, &skcwa, &slaiJ, &saahP, &sAleg, &sgcu2, &sQPLM)
+var mPFYH = l(&sBRb0, &sy8Fa)
+var m69Mu = l(&sYLz1, &sk2LT)
+var mE8nn = l(&sRQBO)
+var mJaGj = l(&siEhY, &sGl6p, &suLvV, &sja5X, &sBJjE, &sO1lQ, &smedG, &sQ6FD)
+var mk7xZ = l(&ss0Ue)
+var mygyj = l(&sON30, &sbnXT, &sLydh, &suFAY, &sZJAV, &spgLL)
+var mLKyX = l(&so2gW)
+var m9MED = l(&sUwBg, &srI1L, &shntO, &sxdwA, &sZ0m3, &sGsej, &s56DQ, &sHgHs)
+var mXqYR = l(&swNXF, &siZzs)
+var mElyK = l(&sqHI9, &sqYOD)
+var m3dPb = l(&sTSuV, &siqLD)
+var m2no6 = l(&sa11Q, &stXbA)
+var marZz = l(&sZzmS, &sbSt0, &sDrbr)
+var mNNrD = l(&sLphb, &sl1xY)
+var mUtZ8 = l(&sGxAp, &sroVX)
+var mPKCn = l(&s5jlw, &sAgUJ)
+var mxsHT = l(&sPJHw, &scAIg, &sadQT)
+var mFnKk = l(&sJjwE, &sxy94)
+var mLbjH = l(&s56UZ, &sZwkB, &sHeDz)
+var mcq0z = l(&sLvXC, &snPOn)
+var mCAdJ = l(&sPx9H, &sH6JT)
+var mBaji = l(&sBp4a, &s2htK)
+var mSxWp = l(&ssY4R, &sz1W5)
+var mITW4 = l(&sZNbi, &syL8d)
+var m3dTw = l(&sLUZJ, &suiAn, &soG23, &srrbn)
+var mpBYm = l(&sWPoF, &sNs5J)
+var mCeCw = l(&sNfte, &s4rQE)
+var mRzyp = l(&spA0B, &sKOpO)
+var mY5Zu = l(&sDKGA, &sismv, &sChTg)
+var mMVmY = l(&s41bg, &s1uOk)
+var mhTxW = l(&scWhG)
+var mafXZ = l(&sXaSM)
+var mcIpx = l(&s6VTO, &sJqBM)
+var m5NYd = l(&sLo3k, &sV9O5)
+var mbTnG = l(&s8MKq, &sp01K)
+var moNwE = l(&snHzE)
+var m0diA = l(&sREDb, &s5Ogj, &s8lF5, &sBmPr, &sFV3s, &sd5Pq, &sL0FJ)
+var mt7CZ = l(&sNJS4)
+var mU2bQ = l(&s4J7z, &sJaj0, &sM94G, &s9YOV, &sl2hP)
+var m1f6u = l(&sZcAI)
+var mQeOx = l(&sOhr5)
+var mjTek = l(&sposv)
+var mog4N = l(&s6gJT)
+var mHpCO = l(&sRXzc, &seLaW)
+var mHL0K = l(&stqNI, &sK3Vp)
+var mKdle = l(&sv2MG, &sRNrf, &sFdHT)
+var msL2S = l(&smbWP, &sXe78, &seOpa, &scP5R, &s0TRF, &sGG6S, &sn5kp)
+var mwQUA = l(&sEg4R, &sTmll, &sYZST, &s1hmW, &s4w0v)
+var mMeNW = l(&sbjJ6, &s5V8X, &sm1sM)
+var mtREh = l(&sJr2r, &sEIO3, &s0GEA, &sTGBi, &sdkOh)
+
+var hWeUs = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 7, 0, 0, 0, 0, 0, 10, 4, 0, 0, 0, 0, 3, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0,
+	9, 6, 2, 5, 0, 0, 1, 0,
+}}
+var hdilA = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	6, 9, 0, 11, 3, 0, 0, 5, 0, 1, 10, 0, 4, 0, 2, 0, 0, 0, 0, 0, 0, 0, 12, 0,
+	0, 0, 0, 0, 0, 7, 0, 8,
+}}
+var hfr1t = smithy.MemberHash{Seed: 14, Slots: []uint16{
+	0, 10, 0, 11, 0, 0, 4, 9, 2, 0, 5, 0, 8, 0, 0, 0, 0, 0, 13, 7, 6, 0, 0, 0,
+	0, 12, 1, 3, 0, 0, 0, 0,
+}}
+var hgxzN = smithy.MemberHash{Seed: 69, Slots: []uint16{
+	0, 0, 10, 0, 5, 0, 2, 13, 0, 0, 11, 6, 0, 4, 0, 0, 0, 3, 0, 0, 0, 9, 16, 0,
+	15, 14, 12, 7, 0, 0, 1, 8,
+}}
+var h31yq = smithy.MemberHash{Seed: 72, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 14, 3, 21, 0, 0, 0,
+	13, 0, 0, 0, 0, 8, 0, 0, 11, 0, 0, 5, 20, 0, 16, 7, 0, 0, 0, 4, 0, 0, 0, 0,
+	0, 1, 0, 18, 2, 0, 0, 19, 15, 0, 12, 0, 9, 10, 17, 0,
+}}
+var hDHEE = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	4, 13, 0, 0, 0, 0, 10, 0, 12, 0, 0, 6, 11, 1, 0, 0, 0, 3, 0, 5, 0, 0, 0, 0,
+	2, 0, 9, 7, 0, 0, 0, 8,
+}}
+var hMeqc = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 3, 0, 9, 4, 0, 0, 0, 0, 5, 0, 0, 1, 0,
+	0, 0, 0, 0, 2, 6, 8, 0,
+}}
+var h1ksC = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	6, 9, 0, 11, 3, 0, 0, 5, 0, 1, 10, 0, 4, 0, 2, 0, 0, 0, 0, 0, 0, 0, 12, 0,
+	0, 0, 0, 0, 0, 7, 0, 8,
+}}
+var hK6AB = smithy.MemberHash{Seed: 22, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 1, 6, 10, 2, 0, 11, 3, 0, 0, 0, 0, 0, 0, 9, 4, 0, 0, 13,
+	7, 0, 12, 5, 8, 0, 0, 0,
+}}
+
+var sIAYM = s(&iIAYM, nil, nil, kO, &eIAYM)
+var suade = s(&iuade, nil, nil, kO, &euade)
+var sVZvQ = s(&iVZvQ, nil, nil, kO, &eVZvQ)
+var sX5Kg = s(&iX5Kg, nil, nil, kO, &eX5Kg)
+var si7Wu = s(&ii7Wu, nil, nil, kO, &ei7Wu)
+var su8mt = s(&iu8mt, nil, nil, kO, &eu8mt)
+var sxj09 = s(&ixj09, nil, nil, kO, &exj09)
+var sshsC = s(&ishsC, nil, nil, kO, &eshsC)
+var sg4X7 = s(&ig4X7, nil, nil, kO, &eg4X7)
+var slEGV = s(&ilEGV, nil, nil, kO, &elEGV)
+var sFEzS = s(&iFEzS, nil, nil, kO, &eFEzS)
+var siXxv = s(&iiXxv, nil, nil, kO, &eiXxv)
+var suVVi = s(&iuVVi, nil, nil, kO, &euVVi)
+var sSjZE = s(&iSjZE, nil, nil, kO, &eSjZE)
+var sqYBR = s(&iqYBR, nil, nil, kO, &eqYBR)
+var sa9sL = s(&ia9sL, nil, nil, kO, &ea9sL)
+var sMT4X = s(&iMT4X, nil, nil, kO, &eMT4X)
+var sGCJu = s(&iGCJu, nil, nil, kO, &eGCJu)
+var sFl29 = s(&iFl29, nil, nil, kO, &eFl29)
+var sJv9G = s(&iJv9G, nil, nil, kO, &eJv9G)
+var suJcl = s(&iuJcl, nil, nil, kO, &euJcl)
+var skkai = s(&ikkai, nil, nil, kO, &ekkai)
+var sUnkI = s(&iUnkI, nil, nil, kO, &eUnkI)
+var syKy4 = s(&iyKy4, nil, nil, kO, &eyKy4)
+var shMOv = s(&ihMOv, nil, nil, kO, &ehMOv)
+var s6ni3 = s(&i6ni3, nil, nil, kO, &e6ni3)
+var sSlEX = s(&iSlEX, nil, nil, kO, &eSlEX)
+var s2zUJ = s(&i2zUJ, nil, nil, kO, &e2zUJ)
+var sLnAl = s(&iLnAl, nil, nil, kO, &eLnAl)
+var sRnaS = s(&iRnaS, nil, nil, kO, &eRnaS)
+var sh3LP = s(&ih3LP, nil, nil, kO, &eh3LP)
+var sUaZd = s(&iUaZd, nil, nil, kO, &eUaZd)
+var stloQ = s(&itloQ, nil, nil, kO, &etloQ)
+var sKfEo = s(&iKfEo, nil, nil, kO, &eKfEo)
+var suHb7 = s(&iuHb7, nil, nil, kO, &euHb7)
+var shyZm = s(&ihyZm, nil, nil, kO, &ehyZm)
+var szYou = s(&izYou, nil, nil, kO, &ezYou)
+var s7FOE = s(&i7FOE, nil, nil, kO, &e7FOE)
+var sm66H = s(&im66H, nil, nil, kO, &em66H)
+var sE50Y = s(&iE50Y, nil, nil, kO, &eE50Y)
+var s4n1Y = s(&i4n1Y, nil, nil, kO, &e4n1Y)
+var sQmwa = s(&iQmwa, nil, nil, kO, &eQmwa)
+var sBvGn = s(&iBvGn, nil, nil, kO, &eBvGn)
+var sK9dm = s(&iK9dm, nil, nil, kO, &eK9dm)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sFWFs = s(&iFWFs, nil, nil, kO, &eFWFs)
+var sLPXC = s(&iLPXC, nil, nil, kO, &eLPXC)
+var sWjUz = s(&iWjUz, nil, nil, kO, &eWjUz)
+var sZypA = s(&iZypA, nil, nil, kO, &eZypA)
+var s7HKK = s(&i7HKK, nil, nil, kO, &e7HKK)
+var sxX7W = s(&ixX7W, nil, nil, kO, &exX7W)
+var sqtSB = s(&iqtSB, nil, nil, kO, &eqtSB)
+var sZn1P = s(&iZn1P, nil, nil, kO, &eZn1P)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sirgH = s(&iirgH, nil, nil, kO, &eirgH)
+var syVQO = s(&iyVQO, nil, nil, kO, &eyVQO)
+var sOkko = s(&iOkko, nil, nil, kO, &eOkko)
+var svCIU = s(&ivCIU, nil, nil, kO, &evCIU)
+var sUkdx = s(&iUkdx, nil, nil, kO, &eUkdx)
+var sxMTG = s(&ixMTG, nil, nil, kV, &exMTG)
+var sGJhZ = s(&iGJhZ, &mGJhZ, nil, ke, &eGJhZ)
+var sWVS0 = f("ALLOW", &pUnit, nil, nil, kT, &eWVS0)
+var suvxf = f("DENY", &pUnit, nil, nil, kT, &euvxf)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var sxSnA = f("Message", &iuPT3, nil, nil, ks, &exSnA)
+var sVmEY = s(&iVmEY, &mVmEY, nil, ke, &eVmEY)
+var sR9FW = f("CONTINUE", &pUnit, nil, nil, kT, &eR9FW)
+var s8W3o = f("DROP", &pUnit, nil, nil, kT, &e8W3o)
+var ssnir = s(&isnir, &msnir, nil, kT, &esnir)
+var sxdTw = f("HeaderName", &isSmG, nil, nil, ks, &exdTw)
+var swbz4 = f("HeaderValue", &ikY0n, nil, nil, ks, &ewbz4)
+var s8zzr = s(&i8zzr, &m8zzr, nil, kT, &e8zzr)
+var sybbX = f("AddonInstanceId", &ip0V7, nil, nil, ks, &eybbX)
+var smfDF = f("AddonSubscriptionId", &i1U6D, nil, nil, ks, &emfDF)
+var sKJpJ = f("AddonName", &ieA6v, nil, nil, ks, &eKJpJ)
+var sFgKF = f("AddonInstanceArn", &iCVQ9, nil, nil, ks, &eFgKF)
+var sYsxp = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eYsxp)
+var sCVQ9 = s(&iCVQ9, nil, nil, ks, &eCVQ9)
+var sp0V7 = s(&ip0V7, nil, nil, ks, &ep0V7)
+var sXiLX = s(&iXiLX, &mXiLX, nil, kL, &eXiLX)
+var sierC = f("member", &i8zzr, &m8zzr, nil, kT, &eierC)
+var seA6v = s(&ieA6v, nil, nil, ks, &eeA6v)
+var sRqeD = s(&iRqeD, &mRqeD, nil, kT, &eRqeD)
+var s6M38 = f("AddonSubscriptionId", &i1U6D, nil, nil, ks, &e6M38)
+var sukSU = f("AddonName", &ieA6v, nil, nil, ks, &eukSU)
+var sjjOF = f("AddonSubscriptionArn", &i0dpG, nil, nil, ks, &ejjOF)
+var s1om3 = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &e1om3)
+var s0dpG = s(&i0dpG, nil, nil, ks, &e0dpG)
+var s1U6D = s(&i1U6D, nil, nil, ks, &e1U6D)
+var s7cps = s(&i7cps, &m7cps, nil, kL, &e7cps)
+var sJG8o = f("member", &iRqeD, &mRqeD, nil, kT, &eJG8o)
+var s39kF = s(&i39kF, nil, &t2, ks, &e39kF)
+var s5FLI = s(&i5FLI, &m5FLI, nil, kT, &e5FLI)
+var sWPxx = f("AddressPrefix", &iLlww, nil, &t3, ks, &eWPxx)
+var sQsg0 = s(&iQsg0, &mQsg0, nil, kT, &eQsg0)
+var siofB = f("AddressListId", &iOXeb, nil, nil, ks, &eiofB)
+var sHyKN = f("AddressListArn", &i8CJG, nil, nil, ks, &eHyKN)
+var stqCT = f("AddressListName", &ik9uv, nil, nil, ks, &etqCT)
+var s9bn3 = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &e9bn3)
+var s0YKE = f("LastUpdatedTimestamp", &pTimestamp, nil, nil, kt, &e0YKE)
+var s8CJG = s(&i8CJG, nil, nil, ks, &e8CJG)
+var sOXeb = s(&iOXeb, nil, nil, ks, &eOXeb)
+var sk9uv = s(&ik9uv, nil, nil, ks, &ek9uv)
+var scafM = s(&icafM, &mcafM, nil, kL, &ecafM)
+var sJKyn = f("member", &iQsg0, &mQsg0, nil, kT, &eJKyn)
+var sPTen = s(&iPTen, nil, nil, ki, &ePTen)
+var sLlww = s(&iLlww, nil, &t2, ks, &eLlww)
+var s6V7I = s(&i6V7I, &m6V7I, nil, kT, &e6V7I)
+var smsf6 = f("AgentHarnessArn", &ihRlE, nil, nil, ks, &emsf6)
+var s9CrM = f("HarnessQualifier", &igGrt, nil, nil, ks, &e9CrM)
+var sEB0O = s(&iEB0O, &mEB0O, nil, kT, &eEB0O)
+var sWw35 = f("AgentRuntimeArn", &i9FSv, nil, nil, ks, &eWw35)
+var sNgWI = f("RuntimeQualifier", &iRAQV, nil, nil, ks, &eNgWI)
+var shRlE = s(&ihRlE, nil, nil, ks, &ehRlE)
+var sgGrt = s(&igGrt, nil, nil, ks, &egGrt)
+var s9FSv = s(&i9FSv, nil, nil, ks, &e9FSv)
+var sRAQV = s(&iRAQV, nil, nil, ks, &eRAQV)
+var sSndH = s(&iSndH, &mSndH, nil, kT, &eSndH)
+var suHB9 = f("Analyzer", &iVLpc, nil, nil, ks, &euHB9)
+var skUw2 = f("ResultField", &ialHZ, nil, nil, ks, &ekUw2)
+var sVLpc = s(&iVLpc, nil, nil, ks, &eVLpc)
+var seM1H = s(&ieM1H, &meM1H, nil, kT, &eeM1H)
+var sc8cM = f("ArchiveId", &iN6KL, nil, nil, ks, &ec8cM)
+var syDu5 = f("ArchiveName", &iEtE5, nil, nil, ks, &eyDu5)
+var sUkxV = f("ArchiveState", &i6Hfs, &m6Hfs, nil, ke, &eUkxV)
+var sXzqR = f("LastUpdatedTimestamp", &pTimestamp, nil, nil, kt, &eXzqR)
+var sn8IZ = s(&in8IZ, &mn8IZ, nil, kT, &en8IZ)
+var sD7Fb = f("ActionFailurePolicy", &iVmEY, &mVmEY, nil, ke, &eD7Fb)
+var ssWG7 = f("TargetArchive", &iJtWu, nil, nil, ks, &esWG7)
+var sgPRl = s(&igPRl, nil, nil, ks, &egPRl)
+var sL7fc = s(&iL7fc, &mL7fc, nil, ke, &eL7fc)
+var sWLXM = f("HAS_ATTACHMENTS", &pUnit, nil, nil, kT, &eWLXM)
+var sXyvh = s(&iXyvh, &mXyvh, nil, kT, &eXyvh)
+var srbYJ = f("Evaluate", &i67P6, &m67P6, nil, kU, &erbYJ)
+var sHCt8 = f("Operator", &iPzQR, &mPzQR, nil, ke, &eHCt8)
+var sPzQR = s(&iPzQR, &mPzQR, nil, ke, &ePzQR)
+var sChqI = f("IS_TRUE", &pUnit, nil, nil, kT, &eChqI)
+var ssJ4u = f("IS_FALSE", &pUnit, nil, nil, kT, &esJ4u)
+var s67P6 = s(&i67P6, &m67P6, nil, kU, &e67P6)
+var sztFz = f("Attribute", &iL7fc, &mL7fc, nil, ke, &eztFz)
+var svsw8 = s(&ivsw8, nil, nil, ks, &evsw8)
+var svdGU = s(&ivdGU, &mvdGU, nil, kU, &evdGU)
+var sd8oe = f("StringExpression", &iGYHM, &mGYHM, nil, kT, &ed8oe)
+var sZW3r = f("BooleanExpression", &iXyvh, &mXyvh, nil, kT, &eZW3r)
+var sIRmn = s(&iIRmn, &mIRmn, nil, kL, &eIRmn)
+var sV6vV = f("member", &ivdGU, &mvdGU, nil, kU, &eV6vV)
+var sFhI4 = s(&iFhI4, &mFhI4, nil, kT, &eFhI4)
+var spXKE = f("Include", &iIRmn, &mIRmn, nil, kL, &epXKE)
+var sPy4T = f("Unless", &iIRmn, &mIRmn, nil, kL, &ePy4T)
+var sK1DJ = s(&iK1DJ, nil, nil, ks, &eK1DJ)
+var sN6KL = s(&iN6KL, nil, nil, ks, &eN6KL)
+var smoz5 = s(&imoz5, &mmoz5, nil, kT, &emoz5)
+var soXIc = f("Status", &iYojB, &mYojB, nil, ke, &eoXIc)
+var s204b = f("Messages", &iShXF, &mShXF, nil, kL, &e204b)
+var sEtE5 = s(&iEtE5, nil, nil, ks, &eEtE5)
+var s6S5q = s(&i6S5q, &m6S5q, nil, kU, &e6S5q)
+var slUe6 = f("RetentionPeriod", &igxzN, &mgxzN, nil, ke, &elUe6)
+var seyQm = s(&ieyQm, &meyQm, nil, kL, &eeyQm)
+var smcRW = f("member", &ieM1H, &meM1H, nil, kT, &emcRW)
+var s6Hfs = s(&i6Hfs, &m6Hfs, nil, ke, &e6Hfs)
+var so5U5 = f("ACTIVE", &pUnit, nil, nil, kT, &eo5U5)
+var sXWfD = f("PENDING_DELETION", &pUnit, nil, nil, kT, &eXWfD)
+var sWeUs = s(&iWeUs, &mWeUs, nil, ke, &eWeUs)
+var sB94E = f("TO", &pUnit, nil, nil, kT, &eB94E)
+var sowDY = f("FROM", &pUnit, nil, nil, kT, &eowDY)
+var sx9zE = f("CC", &pUnit, nil, nil, kT, &ex9zE)
+var sBHzn = f("SUBJECT", &pUnit, nil, nil, kT, &eBHzn)
+var sTLXB = f("MESSAGE_ID", &pUnit, nil, nil, kT, &eTLXB)
+var siJ1R = f("IN_REPLY_TO", &pUnit, nil, nil, kT, &eiJ1R)
+var svQrC = f("REFERENCES", &pUnit, nil, nil, kT, &evQrC)
+var sNJrn = f("REPLY_TO", &pUnit, nil, nil, kT, &eNJrn)
+var sL81o = f("ENVELOPE_TO", &pUnit, nil, nil, kT, &eL81o)
+var sIw1l = f("ENVELOPE_FROM", &pUnit, nil, nil, kT, &eIw1l)
+var sGYHM = s(&iGYHM, &mGYHM, nil, kT, &eGYHM)
+var sTCaa = f("Evaluate", &ivPSo, &mvPSo, nil, kU, &eTCaa)
+var s30DK = f("Operator", &irzTA, &mrzTA, nil, ke, &e30DK)
+var seP5v = f("Values", &iBaxL, &mBaxL, nil, kL, &eeP5v)
+var srzTA = s(&irzTA, &mrzTA, nil, ke, &erzTA)
+var sW90a = f("CONTAINS", &pUnit, nil, nil, kT, &eW90a)
+var svPSo = s(&ivPSo, &mvPSo, nil, kU, &evPSo)
+var sQVpi = f("Attribute", &iWeUs, &mWeUs, nil, ke, &eQVpi)
+var sTxK7 = s(&iTxK7, &mTxK7, nil, ke, &eTxK7)
+var syYjW = f("ROOT", &pUnit, nil, nil, kT, &eyYjW)
+var s8xhx = f("LINKED", &pUnit, nil, nil, kT, &e8xhx)
+var slaoZ = f("UNLINKED", &pUnit, nil, nil, kT, &elaoZ)
+var sHvKw = f("CONFLICT", &pUnit, nil, nil, kT, &eHvKw)
+var sVWtx = s(&iVWtx, &mVWtx, nil, kT, &eVWtx)
+var sti3G = f("ArchivedMessageId", &ivsw8, nil, nil, ks, &eti3G)
+var saIhk = f("ParentArchivedMessageId", &ivsw8, nil, nil, ks, &eaIhk)
+var s8cQ1 = f("ReceivedTimestamp", &pTimestamp, nil, nil, kt, &e8cQ1)
+var sGRlP = f("LinkState", &iTxK7, &mTxK7, nil, ke, &eGRlP)
+var sShXF = s(&iShXF, &mShXF, nil, kL, &eShXF)
+var swpgG = f("member", &iVWtx, &mVWtx, nil, kT, &ewpgG)
+var sYojB = s(&iYojB, &mYojB, nil, ke, &eYojB)
+var sly2Q = f("COMPLETE", &pUnit, nil, nil, kT, &ely2Q)
+var sOnNw = f("TRUNCATED", &pUnit, nil, nil, kT, &eOnNw)
+var stO9p = s(&itO9p, &mtO9p, nil, kT, &etO9p)
+var sxmdw = f("ActionFailurePolicy", &iVmEY, &mVmEY, nil, ke, &exmdw)
+var szTEc = f("RoleArn", &iXW48, nil, nil, ks, &ezTEc)
+var sIkAs = f("Sender", &ijfig, nil, &t3, ks, &eIkAs)
+var sJCvO = f("StatusCode", &iQ7cK, nil, nil, ks, &eJCvO)
+var sXZh2 = f("SmtpReplyCode", &i0Uc2, nil, nil, ks, &eXZh2)
+var sXWyP = f("DiagnosticMessage", &ibDjj, nil, &t3, ks, &eXWyP)
+var s9k9n = f("Message", &ieVsJ, nil, &t3, ks, &e9k9n)
+var seVsJ = s(&ieVsJ, nil, &t2, ks, &eeVsJ)
+var s4Fbv = s(&i4Fbv, nil, &t2, ks, &e4Fbv)
+var smrqU = s(&imrqU, nil, nil, ks, &emrqU)
+var srXRE = s(&irXRE, &mrXRE, &t4, kT, &erXRE)
+var sNc7w = f("Message", &iuPT3, nil, nil, ks, &eNc7w)
+var sCU9h = s(&iCU9h, nil, &t2, ks, &eCU9h)
+var swC2r = s(&iwC2r, &mwC2r, nil, kT, &ewC2r)
+var sTmWt = f("ActionFailurePolicy", &iVmEY, &mVmEY, nil, ke, &eTmWt)
+var s8DNT = f("MailboxArn", &iJtWu, nil, nil, ks, &e8DNT)
+var s88iT = f("RoleArn", &iXW48, nil, nil, ks, &e88iT)
+var slMbZ = s(&ilMbZ, &mlMbZ, nil, kT, &elMbZ)
+var sLk7G = f("ActionFailurePolicy", &iVmEY, &mVmEY, nil, ke, &eLk7G)
+var sAyiq = f("ApplicationId", &iCuLH, nil, nil, ks, &eAyiq)
+var szsmJ = f("IndexId", &iK524, nil, nil, ks, &ezsmJ)
+var sd50m = f("RoleArn", &iXW48, nil, nil, ks, &ed50m)
+var sbDjj = s(&ibDjj, nil, &t2, ks, &ebDjj)
+var sqFLW = s(&iqFLW, nil, nil, kT, &eqFLW)
+var sjfig = s(&ijfig, nil, &t2, ks, &ejfig)
+var sfT1S = s(&ifT1S, &mfT1S, nil, kL, &efT1S)
+var sWTjo = f("member", &pString, nil, nil, ks, &eWTjo)
+var stRjT = s(&itRjT, &mtRjT, nil, kL, &etRjT)
+var sReqg = f("member", &pString, nil, nil, ks, &eReqg)
+var sgfE3 = s(&igfE3, &mgfE3, nil, kL, &egfE3)
+var sjHKK = f("member", &pString, nil, nil, ks, &ejHKK)
+var sP1cN = s(&iP1cN, &mP1cN, nil, kT, &eP1cN)
+var sjlC6 = f("Helo", &pString, nil, nil, ks, &ejlC6)
+var sBhxb = f("From", &pString, nil, nil, ks, &eBhxb)
+var sS1xQ = f("To", &i8AwC, &m8AwC, nil, kL, &eS1xQ)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sYWJV = s(&iYWJV, &mYWJV, nil, kU, &eYWJV)
+var sTXZ5 = f("S3", &iP8TD, &mP8TD, nil, kT, &eTXZ5)
+var swqvF = s(&iwqvF, nil, nil, ks, &ewqvF)
+var s8T18 = s(&i8T18, nil, nil, ki, &e8T18)
+var sOnxu = s(&iOnxu, &mOnxu, nil, ke, &eOnxu)
+var sWJsw = f("QUEUED", &pUnit, nil, nil, kT, &eWJsw)
+var sbwHW = f("PREPROCESSING", &pUnit, nil, nil, kT, &ebwHW)
+var sd1OH = f("PROCESSING", &pUnit, nil, nil, kT, &ed1OH)
+var si70n = f("COMPLETED", &pUnit, nil, nil, kT, &ei70n)
+var sNsFQ = f("FAILED", &pUnit, nil, nil, kT, &eNsFQ)
+var sjU6I = f("CANCELLED", &pUnit, nil, nil, kT, &ejU6I)
+var s4HPT = s(&i4HPT, &m4HPT, nil, kT, &e4HPT)
+var stY0N = f("SubmissionTimestamp", &pTimestamp, nil, nil, kt, &etY0N)
+var sHPh9 = f("CompletionTimestamp", &pTimestamp, nil, nil, kt, &eHPh9)
+var stP5f = f("State", &iOnxu, &mOnxu, nil, ke, &etP5f)
+var sDMt9 = f("ErrorMessage", &iuPT3, nil, nil, ks, &eDMt9)
+var s9aKY = s(&i9aKY, &m9aKY, nil, kT, &e9aKY)
+var sdfj5 = f("ExportId", &iwqvF, nil, nil, ks, &edfj5)
+var sJe0u = f("Status", &i4HPT, &m4HPT, nil, kT, &eJe0u)
+var szHdR = s(&izHdR, &mzHdR, nil, kL, &ezHdR)
+var sOG0R = f("member", &i9aKY, &m9aKY, nil, kT, &eOG0R)
+var ssSmG = s(&isSmG, nil, nil, ks, &esSmG)
+var skY0n = s(&ikY0n, nil, nil, ks, &ekY0n)
+var sXW48 = s(&iXW48, nil, nil, ks, &eXW48)
+var seXvk = s(&ieXvk, nil, nil, ks, &eeXvk)
+var sh5E8 = s(&ih5E8, nil, nil, ks, &eh5E8)
+var sYAbR = s(&iYAbR, &mYAbR, nil, kT, &eYAbR)
+var spOWp = f("ImportDataType", &iCxa3, &mCxa3, nil, ke, &epOWp)
+var sCxa3 = s(&iCxa3, &mCxa3, nil, ke, &eCxa3)
+var sFfEb = f("CSV", &pUnit, nil, nil, kT, &eFfEb)
+var sKv5i = f("JSON", &pUnit, nil, nil, kT, &eKv5i)
+var sdilA = s(&idilA, &mdilA, nil, kT, &edilA)
+var sFjae = f("JobId", &i00Ac, nil, nil, ks, &eFjae)
+var sV5lE = f("Name", &iz9PM, nil, nil, ks, &eV5lE)
+var swYqo = f("Status", &iTn4D, &mTn4D, nil, ke, &ewYqo)
+var s9HdV = f("PreSignedUrl", &i0Z7O, nil, &t3, ks, &e9HdV)
+var snvSW = f("ImportedItemsCount", &iFsqd, nil, nil, ki, &envSW)
+var sGrbV = f("FailedItemsCount", &iFsqd, nil, nil, ki, &eGrbV)
+var sUmEB = f("ImportDataFormat", &iYAbR, &mYAbR, nil, kT, &eUmEB)
+var sF558 = f("AddressListId", &iOXeb, nil, nil, ks, &eF558)
+var sV6DS = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eV6DS)
+var sWxHI = f("StartTimestamp", &pTimestamp, nil, nil, kt, &eWxHI)
+var slQd9 = f("CompletedTimestamp", &pTimestamp, nil, nil, kt, &elQd9)
+var sBgnn = f("Error", &iuPT3, nil, nil, ks, &eBgnn)
+var sHtaR = s(&iHtaR, &mHtaR, nil, kL, &eHtaR)
+var s4FOg = f("member", &idilA, &mdilA, nil, kT, &e4FOg)
+var sTn4D = s(&iTn4D, &mTn4D, nil, ke, &eTn4D)
+var s1FGS = f("CREATED", &pUnit, nil, nil, kT, &e1FGS)
+var sX6Tn = f("PROCESSING", &pUnit, nil, nil, kT, &eX6Tn)
+var sKsln = f("COMPLETED", &pUnit, nil, nil, kT, &eKsln)
+var sPmlF = f("FAILED", &pUnit, nil, nil, kT, &ePmlF)
+var sZPUH = f("STOPPED", &pUnit, nil, nil, kT, &eZPUH)
+var s69AW = s(&i69AW, &m69AW, nil, kL, &e69AW)
+var s0sCe = f("member", &i8CJG, nil, nil, ks, &e0sCe)
+var svHUx = s(&ivHUx, &mvHUx, nil, ke, &evHUx)
+var sgx6x = f("RECIPIENT", &pUnit, nil, nil, kT, &egx6x)
+var si8bE = s(&ii8bE, &mi8bE, nil, kT, &ei8bE)
+var slIdB = f("Analyzer", &iVLpc, nil, nil, ks, &elIdB)
+var sEnIq = f("ResultField", &ialHZ, nil, nil, ks, &eEnIq)
+var s1IgP = s(&i1IgP, &m1IgP, nil, kT, &e1IgP)
+var sRbI0 = f("Evaluate", &iGeCz, &mGeCz, nil, kU, &eRbI0)
+var sJkGa = f("Operator", &iJjFc, &mJjFc, nil, ke, &eJkGa)
+var sJjFc = s(&iJjFc, &mJjFc, nil, ke, &eJjFc)
+var svZvW = f("IS_TRUE", &pUnit, nil, nil, kT, &evZvW)
+var sevZG = f("IS_FALSE", &pUnit, nil, nil, kT, &eevZG)
+var sGeCz = s(&iGeCz, &mGeCz, nil, kU, &eGeCz)
+var sU5G2 = f("Analysis", &ii8bE, &mi8bE, nil, kT, &eU5G2)
+var sIkLn = f("IsInAddressList", &i4wiu, &m4wiu, nil, kT, &eIkLn)
+var srsuh = s(&irsuh, &mrsuh, nil, ke, &ersuh)
+var sJ4fe = f("CIDR_MATCHES", &pUnit, nil, nil, kT, &eJ4fe)
+var s1Iwk = f("NOT_CIDR_MATCHES", &pUnit, nil, nil, kT, &e1Iwk)
+var sXQYp = s(&iXQYp, &mXQYp, nil, kU, &eXQYp)
+var stKFK = f("Attribute", &iRIHo, &mRIHo, nil, ke, &etKFK)
+var sRIHo = s(&iRIHo, &mRIHo, nil, ke, &eRIHo)
+var s75ss = f("SENDER_IP", &pUnit, nil, nil, kT, &e75ss)
+var siYcn = s(&iiYcn, &miYcn, nil, kT, &eiYcn)
+var szgD2 = f("Evaluate", &iXQYp, &mXQYp, nil, kU, &ezgD2)
+var sRGGJ = f("Operator", &irsuh, &mrsuh, nil, ke, &eRGGJ)
+var sgko2 = f("Values", &i17o9, &m17o9, nil, kL, &egko2)
+var sKaxA = s(&iKaxA, &mKaxA, nil, ke, &eKaxA)
+var s9yYX = f("SENDER_IPV6", &pUnit, nil, nil, kT, &e9yYX)
+var sdmj1 = s(&idmj1, &mdmj1, nil, kT, &edmj1)
+var sqM05 = f("Evaluate", &itmxC, &mtmxC, nil, kU, &eqM05)
+var sVK1u = f("Operator", &irsuh, &mrsuh, nil, ke, &eVK1u)
+var sJzC1 = f("Values", &iw2y9, &mw2y9, nil, kL, &eJzC1)
+var stmxC = s(&itmxC, &mtmxC, nil, kU, &etmxC)
+var sNBIu = f("Attribute", &iKaxA, &mKaxA, nil, ke, &eNBIu)
+var s4wiu = s(&i4wiu, &m4wiu, nil, kT, &e4wiu)
+var sAxqH = f("Attribute", &ivHUx, &mvHUx, nil, ke, &eAxqH)
+var sB853 = f("AddressLists", &i69AW, &m69AW, nil, kL, &eB853)
+var sqekW = s(&iqekW, &mqekW, nil, kT, &eqekW)
+var sNSFe = f("IngressPointName", &iN7pq, nil, nil, ks, &eNSFe)
+var sFYlL = f("IngressPointId", &i66N8, nil, nil, ks, &eFYlL)
+var sNym3 = f("Status", &iZQJJ, &mZQJJ, nil, ke, &eNym3)
+var scOET = f("Type", &iuO4m, &muO4m, nil, ke, &ecOET)
+var sBrFj = f("ARecord", &iFTuc, nil, nil, ks, &eBrFj)
+var sJPRQ = f("RuleSetId", &iuws8, nil, nil, ks, &eJPRQ)
+var ssAcg = f("TrafficPolicyId", &iRTz7, nil, nil, ks, &esAcg)
+var sFTuc = s(&iFTuc, nil, nil, ks, &eFTuc)
+var srwOy = s(&irwOy, nil, nil, ks, &erwOy)
+var sEARB = s(&iEARB, &mEARB, nil, kT, &eEARB)
+var sqClp = f("IngressPointPasswordConfiguration", &iJLr9, &mJLr9, nil, kT, &eqClp)
+var so7Pq = f("SecretArn", &iyanT, nil, nil, ks, &eo7Pq)
+var sdjUb = f("TlsAuthConfiguration", &iDzNX, &mDzNX, nil, kT, &edjUb)
+var s1IOg = s(&i1IOg, &m1IOg, nil, kU, &e1IOg)
+var s7GLf = f("SmtpPassword", &i6suo, nil, &t3, ks, &e7GLf)
+var sUezY = f("SecretArn", &iyanT, nil, nil, ks, &eUezY)
+var s5Uj7 = f("TlsAuthConfiguration", &iDzNX, &mDzNX, nil, kT, &e5Uj7)
+var s66N8 = s(&i66N8, nil, nil, ks, &e66N8)
+var sN7pq = s(&iN7pq, nil, nil, ks, &eN7pq)
+var sJLr9 = s(&iJLr9, &mJLr9, nil, kT, &eJLr9)
+var shIC9 = f("SmtpPasswordVersion", &pString, nil, nil, ks, &ehIC9)
+var sowZH = f("PreviousSmtpPasswordVersion", &pString, nil, nil, ks, &eowZH)
+var sTyHV = f("PreviousSmtpPasswordExpiryTimestamp", &pTimestamp, nil, nil, kt, &eTyHV)
+var sPyun = s(&iPyun, &mPyun, nil, kL, &ePyun)
+var spZKg = f("member", &iqekW, &mqekW, nil, kT, &epZKg)
+var sZQJJ = s(&iZQJJ, &mZQJJ, nil, ke, &eZQJJ)
+var sDnGP = f("PROVISIONING", &pUnit, nil, nil, kT, &eDnGP)
+var sDZwv = f("DEPROVISIONING", &pUnit, nil, nil, kT, &eDZwv)
+var sNhaA = f("UPDATING", &pUnit, nil, nil, kT, &eNhaA)
+var sGcYI = f("ACTIVE", &pUnit, nil, nil, kT, &eGcYI)
+var sAsy5 = f("CLOSED", &pUnit, nil, nil, kT, &eAsy5)
+var sfMuu = f("FAILED", &pUnit, nil, nil, kT, &efMuu)
+var skjSx = f("ASSOCIATED_VPC_ENDPOINT_DOES_NOT_EXIST", &pUnit, nil, nil, kT, &ekjSx)
+var sxBnW = s(&ixBnW, &mxBnW, nil, ke, &exBnW)
+var s5ED2 = f("ACTIVE", &pUnit, nil, nil, kT, &e5ED2)
+var sL951 = f("CLOSED", &pUnit, nil, nil, kT, &eL951)
+var suO4m = s(&iuO4m, &muO4m, nil, ke, &euO4m)
+var s4lfe = f("OPEN", &pUnit, nil, nil, kT, &e4lfe)
+var sKfQu = f("AUTH", &pUnit, nil, nil, kT, &eKfQu)
+var suCJf = f("MTLS", &pUnit, nil, nil, kT, &euCJf)
+var snm20 = s(&inm20, &mnm20, nil, ke, &enm20)
+var suhvC = f("RECIPIENT", &pUnit, nil, nil, kT, &euhvC)
+var sarR5 = s(&iarR5, &marR5, nil, kT, &earR5)
+var sIyXa = f("Evaluate", &i4UqV, &m4UqV, nil, kU, &eIyXa)
+var sRAdf = f("Operator", &igIGo, &mgIGo, nil, ke, &eRAdf)
+var seOmu = f("Values", &i8AwC, &m8AwC, nil, kL, &eeOmu)
+var sgIGo = s(&igIGo, &mgIGo, nil, ke, &egIGo)
+var se7FH = f("EQUALS", &pUnit, nil, nil, kT, &ee7FH)
+var sog5A = f("NOT_EQUALS", &pUnit, nil, nil, kT, &eog5A)
+var sdMxG = f("STARTS_WITH", &pUnit, nil, nil, kT, &edMxG)
+var spXWn = f("ENDS_WITH", &pUnit, nil, nil, kT, &epXWn)
+var sQew0 = f("CONTAINS", &pUnit, nil, nil, kT, &eQew0)
+var s4UqV = s(&i4UqV, &m4UqV, nil, kU, &e4UqV)
+var s9W1R = f("Attribute", &inm20, &mnm20, nil, ke, &e9W1R)
+var syQM4 = f("Analysis", &ii8bE, &mi8bE, nil, kT, &eyQM4)
+var svp4U = s(&ivp4U, &mvp4U, nil, ke, &evp4U)
+var sqHMy = f("TLS_PROTOCOL", &pUnit, nil, nil, kT, &eqHMy)
+var sMy5A = s(&iMy5A, &mMy5A, nil, ke, &eMy5A)
+var soDm4 = f("TLS1_2", &pUnit, nil, nil, kT, &eoDm4)
+var sUsaQ = f("TLS1_3", &pUnit, nil, nil, kT, &eUsaQ)
+var snPSb = s(&inPSb, &mnPSb, nil, kT, &enPSb)
+var sicyx = f("Evaluate", &iMGKi, &mMGKi, nil, kU, &eicyx)
+var sP8GQ = f("Operator", &ijyQK, &mjyQK, nil, ke, &eP8GQ)
+var sibp9 = f("Value", &iMy5A, &mMy5A, nil, ke, &eibp9)
+var sjyQK = s(&ijyQK, &mjyQK, nil, ke, &ejyQK)
+var sp9AB = f("MINIMUM_TLS_VERSION", &pUnit, nil, nil, kT, &ep9AB)
+var sOL4w = f("IS", &pUnit, nil, nil, kT, &eOL4w)
+var sMGKi = s(&iMGKi, &mMGKi, nil, kU, &eMGKi)
+var sWR2f = f("Attribute", &ivp4U, &mvp4U, nil, ke, &eWR2f)
+var sw18q = s(&iw18q, &mw18q, nil, kT, &ew18q)
+var syr6q = f("ActionFailurePolicy", &iVmEY, &mVmEY, nil, ke, &eyr6q)
+var sKVOA = f("FunctionArn", &iooAp, nil, nil, ks, &eKVOA)
+var sDX2N = f("InvocationType", &iklId, &mklId, nil, ke, &eDX2N)
+var sASDt = f("RoleArn", &iXW48, nil, nil, ks, &eASDt)
+var sH12v = f("RetryTimeMinutes", &iJUuW, nil, nil, ki, &eH12v)
+var spg7S = s(&ipg7S, &mpg7S, nil, ke, &epg7S)
+var sxWyE = f("IPV4", &pUnit, nil, nil, kT, &exWyE)
+var s8RdT = f("DUAL_STACK", &pUnit, nil, nil, kT, &e8RdT)
+var se4Ro = s(&ie4Ro, nil, nil, ks, &ee4Ro)
+var s17o9 = s(&i17o9, &m17o9, nil, kL, &e17o9)
+var sNyGE = f("member", &ie4Ro, nil, nil, ks, &eNyGE)
+var szukT = s(&izukT, nil, nil, ks, &ezukT)
+var sw2y9 = s(&iw2y9, &mw2y9, nil, kL, &ew2y9)
+var saZaf = f("member", &izukT, nil, nil, ks, &eaZaf)
+var s00Ac = s(&i00Ac, nil, nil, ks, &e00Ac)
+var sFsqd = s(&iFsqd, nil, nil, ki, &eFsqd)
+var sz9PM = s(&iz9PM, nil, nil, ks, &ez9PM)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var sKbe2 = s(&iKbe2, nil, nil, ks, &eKbe2)
+var sooAp = s(&iooAp, nil, nil, ks, &eooAp)
+var sklId = s(&iklId, &mklId, nil, ke, &eklId)
+var sVHdT = f("EVENT", &pUnit, nil, nil, kT, &eVHdT)
+var szmQZ = f("REQUEST_RESPONSE", &pUnit, nil, nil, kT, &ezmQZ)
+var sYEaS = s(&iYEaS, &mYEaS, nil, kT, &eYEaS)
+var sKQdI = f("FunctionArn", &iooAp, nil, nil, ks, &eKQdI)
+var sJUuW = s(&iJUuW, nil, nil, ki, &eJUuW)
+var svHUm = s(&ivHUm, &mvHUm, nil, ke, &evHUm)
+var svGtC = f("REPLACE", &pUnit, nil, nil, kT, &evGtC)
+var sNziK = f("PRESERVE", &pUnit, nil, nil, kT, &eNziK)
+var sEqnl = s(&iEqnl, nil, nil, ki, &eEqnl)
+var sz7KD = s(&iz7KD, &mz7KD, nil, kT, &ez7KD)
+var sS8lj = f("Text", &pString, nil, nil, ks, &eS8lj)
+var sYQIc = f("Html", &pString, nil, nil, ks, &eYQIc)
+var s2ZPb = f("MessageMalformed", &pBoolean, nil, nil, kz, &e2ZPb)
+var sfr1t = s(&ifr1t, &mfr1t, nil, kT, &efr1t)
+var sLFIx = f("Timestamp", &pTimestamp, nil, nil, kt, &eLFIx)
+var sfK6z = f("IngressPointId", &i66N8, nil, nil, ks, &efK6z)
+var sP3Gm = f("TrafficPolicyId", &iRTz7, nil, nil, ks, &eP3Gm)
+var sPBGd = f("RuleSetId", &iuws8, nil, nil, ks, &ePBGd)
+var sqqIk = f("SenderHostname", &pString, nil, nil, ks, &eqqIk)
+var s4Js1 = f("SenderIpAddress", &iI2aB, nil, &t3, ks, &e4Js1)
+var smN4v = f("TlsCipherSuite", &pString, nil, nil, ks, &emN4v)
+var sx6Ny = f("TlsProtocol", &pString, nil, nil, ks, &ex6Ny)
+var sncyf = f("SendingMethod", &pString, nil, nil, ks, &encyf)
+var sC4F5 = f("SourceIdentity", &pString, nil, nil, ks, &eC4F5)
+var swxoW = f("SendingPool", &pString, nil, nil, ks, &ewxoW)
+var s4fKn = f("ConfigurationSet", &pString, nil, nil, ks, &e4fKn)
+var sxubQ = f("SourceArn", &pString, nil, nil, ks, &exubQ)
+var ssCQl = s(&isCQl, nil, nil, ks, &esCQl)
+var sJtWu = s(&iJtWu, nil, nil, ks, &eJtWu)
+var sEyg1 = s(&iEyg1, &mEyg1, nil, kU, &eEyg1)
+var sQ5Sm = f("PublicNetworkConfiguration", &iqw2T, &mqw2T, nil, kT, &eQ5Sm)
+var s4khV = f("PrivateNetworkConfiguration", &il1zQ, &ml1zQ, nil, kT, &e4khV)
+var sEIz7 = s(&iEIz7, nil, nil, kT, &eEIz7)
+var s8Rgu = s(&i8Rgu, nil, nil, ki, &e8Rgu)
+var sMfLZ = s(&iMfLZ, nil, nil, ks, &eMfLZ)
+var sW8wb = s(&iW8wb, &mW8wb, nil, kU, &eW8wb)
+var sPmJ9 = f("StringExpression", &iarR5, &marR5, nil, kT, &ePmJ9)
+var sUtcD = f("IpExpression", &iiYcn, &miYcn, nil, kT, &eUtcD)
+var sxvBk = f("Ipv6Expression", &idmj1, &mdmj1, nil, kT, &exvBk)
+var s5OJL = f("TlsExpression", &inPSb, &mnPSb, nil, kT, &e5OJL)
+var slEXV = f("BooleanExpression", &i1IgP, &m1IgP, nil, kT, &elEXV)
+var sL5M5 = s(&iL5M5, &mL5M5, nil, kL, &eL5M5)
+var sOAzE = f("member", &iW8wb, &mW8wb, nil, kU, &eOAzE)
+var spbw2 = s(&ipbw2, &mpbw2, nil, kT, &epbw2)
+var sBVgl = f("Conditions", &iL5M5, &mL5M5, nil, kL, &eBVgl)
+var s84MX = f("Action", &iGJhZ, &mGJhZ, nil, ke, &e84MX)
+var sACtP = s(&iACtP, &mACtP, nil, kL, &eACtP)
+var sloCk = f("member", &ipbw2, &mpbw2, nil, kT, &eloCk)
+var s0Z7O = s(&i0Z7O, nil, &t2, ks, &e0Z7O)
+var sl1zQ = s(&il1zQ, &ml1zQ, nil, kT, &el1zQ)
+var sCMCt = f("VpcEndpointId", &iFV0Q, nil, nil, ks, &eCMCt)
+var sqw2T = s(&iqw2T, &mqw2T, nil, kT, &eqw2T)
+var szut1 = f("IpType", &ipg7S, &mpg7S, nil, ke, &ezut1)
+var sCuLH = s(&iCuLH, nil, nil, ks, &eCuLH)
+var sK524 = s(&iK524, nil, nil, ks, &eK524)
+var sNxBt = s(&iNxBt, &mNxBt, nil, kL, &eNxBt)
+var st4r6 = f("member", &ijfig, nil, &t3, ks, &et4r6)
+var sqYb7 = s(&iqYb7, &mqYb7, nil, kT, &eqYb7)
+var s3OP6 = f("RelayId", &iotEA, nil, nil, ks, &e3OP6)
+var seI13 = f("RelayName", &ijiTj, nil, nil, ks, &eeI13)
+var sToBv = f("LastModifiedTimestamp", &pTimestamp, nil, nil, kt, &eToBv)
+var swHfQ = s(&iwHfQ, &mwHfQ, nil, kT, &ewHfQ)
+var s5Gm0 = f("ActionFailurePolicy", &iVmEY, &mVmEY, nil, ke, &e5Gm0)
+var sk4HC = f("Relay", &ih5E8, nil, nil, ks, &ek4HC)
+var sprTk = f("MailFrom", &ivHUm, &mvHUm, nil, ke, &eprTk)
+var sJe6V = s(&iJe6V, nil, nil, ks, &eJe6V)
+var s57Cw = s(&i57Cw, &m57Cw, nil, kU, &e57Cw)
+var s1weR = f("SecretArn", &iyanT, nil, nil, ks, &e1weR)
+var sB5Bf = f("NoAuthentication", &iEIz7, nil, nil, kT, &eB5Bf)
+var sotEA = s(&iotEA, nil, nil, ks, &eotEA)
+var sjiTj = s(&ijiTj, nil, nil, ks, &ejiTj)
+var sNreH = s(&iNreH, &mNreH, nil, kL, &eNreH)
+var sPjFB = f("member", &iqYb7, &mqYb7, nil, kT, &ePjFB)
+var sSpc9 = s(&iSpc9, nil, nil, ks, &eSpc9)
+var skTHE = s(&ikTHE, nil, nil, ki, &ekTHE)
+var sSs62 = s(&iSs62, &mSs62, nil, kT, &eSs62)
+var s9Tkd = f("ReplaceWith", &iNxBt, &mNxBt, nil, kL, &e9Tkd)
+var sR154 = s(&iR154, &mR154, nil, kT, &eR154)
+var sykGC = f("ActionFailurePolicy", &iVmEY, &mVmEY, nil, ke, &eykGC)
+var sqnnS = f("RoleArn", &iXW48, nil, nil, ks, &eqnnS)
+var sGP6p = f("Engine", &iyQRw, &myQRw, nil, kU, &eGP6p)
+var s9u4c = f("FromEmailAddress", &iGsDr, nil, &t3, ks, &e9u4c)
+var sUY8M = f("RetryTimeMinutes", &isvAm, nil, nil, ki, &eUY8M)
+var s0hXd = f("ConfigurationSetName", &imrqU, nil, nil, ks, &e0hXd)
+var syQRw = s(&iyQRw, &myQRw, nil, kU, &eyQRw)
+var s2CqB = f("Lambda", &iYEaS, &mYEaS, nil, kT, &e2CqB)
+var sLjGP = f("AgentCoreRuntime", &iEB0O, &mEB0O, nil, kT, &eLjGP)
+var seVPn = f("AgentCoreHarness", &i6V7I, &m6V7I, nil, kT, &eeVPn)
+var sGsDr = s(&iGsDr, nil, &t2, ks, &eGsDr)
+var ssvAm = s(&isvAm, nil, nil, ki, &esvAm)
+var svunP = s(&ivunP, &mvunP, &t5, kT, &evunP)
+var sYgrR = f("Message", &iuPT3, nil, nil, ks, &eYgrR)
+var salHZ = s(&ialHZ, nil, nil, ks, &ealHZ)
+var sgxzN = s(&igxzN, &mgxzN, nil, ke, &egxzN)
+var sZI7T = f("THREE_MONTHS", &pUnit, nil, nil, kT, &eZI7T)
+var sQlUu = f("SIX_MONTHS", &pUnit, nil, nil, kT, &eQlUu)
+var sna8v = f("NINE_MONTHS", &pUnit, nil, nil, kT, &ena8v)
+var sTMph = f("ONE_YEAR", &pUnit, nil, nil, kT, &eTMph)
+var s21pd = f("EIGHTEEN_MONTHS", &pUnit, nil, nil, kT, &e21pd)
+var sD0vq = f("TWO_YEARS", &pUnit, nil, nil, kT, &eD0vq)
+var sCHIu = f("THIRTY_MONTHS", &pUnit, nil, nil, kT, &eCHIu)
+var s8JyT = f("THREE_YEARS", &pUnit, nil, nil, kT, &e8JyT)
+var sGhxJ = f("FOUR_YEARS", &pUnit, nil, nil, kT, &eGhxJ)
+var sUGMj = f("FIVE_YEARS", &pUnit, nil, nil, kT, &eUGMj)
+var svFGa = f("SIX_YEARS", &pUnit, nil, nil, kT, &evFGa)
+var szr1Z = f("SEVEN_YEARS", &pUnit, nil, nil, kT, &ezr1Z)
+var sM3Nb = f("EIGHT_YEARS", &pUnit, nil, nil, kT, &eM3Nb)
+var skFx5 = f("NINE_YEARS", &pUnit, nil, nil, kT, &ekFx5)
+var sLONa = f("TEN_YEARS", &pUnit, nil, nil, kT, &eLONa)
+var s36pB = f("PERMANENT", &pUnit, nil, nil, kT, &e36pB)
+var s31yq = s(&i31yq, &m31yq, nil, kT, &e31yq)
+var soLez = f("ArchivedMessageId", &ivsw8, nil, nil, ks, &eoLez)
+var saZwB = f("ReceivedTimestamp", &pTimestamp, nil, nil, kt, &eaZwB)
+var s3s3p = f("Date", &pString, nil, nil, ks, &e3s3p)
+var s7bYL = f("To", &pString, nil, nil, ks, &e7bYL)
+var sMosw = f("From", &pString, nil, nil, ks, &eMosw)
+var s20Fz = f("Cc", &pString, nil, nil, ks, &e20Fz)
+var sG9jM = f("Subject", &pString, nil, nil, ks, &eG9jM)
+var sllI7 = f("MessageId", &pString, nil, nil, ks, &ellI7)
+var sXmRt = f("HasAttachments", &pBoolean, nil, nil, kz, &eXmRt)
+var s6GNQ = f("ReceivedHeaders", &ifT1S, &mfT1S, nil, kL, &e6GNQ)
+var sn4tD = f("InReplyTo", &pString, nil, nil, ks, &en4tD)
+var sX2eH = f("ReplyTo", &igfE3, &mgfE3, nil, kL, &eX2eH)
+var sIS4h = f("References", &itRjT, &mtRjT, nil, kL, &eIS4h)
+var stVNV = f("XMailer", &pString, nil, nil, ks, &etVNV)
+var s6J7A = f("XOriginalMailer", &pString, nil, nil, ks, &e6J7A)
+var sVqNs = f("XPriority", &pString, nil, nil, ks, &eVqNs)
+var sH0iE = f("IngressPointId", &i66N8, nil, nil, ks, &eH0iE)
+var sY8X0 = f("SenderHostname", &pString, nil, nil, ks, &eY8X0)
+var sHrxq = f("SenderIpAddress", &iI2aB, nil, &t3, ks, &eHrxq)
+var sIXld = f("Envelope", &iP1cN, &mP1cN, nil, kT, &eIXld)
+var sD2mU = f("SourceArn", &pString, nil, nil, ks, &eD2mU)
+var sVAmF = s(&iVAmF, &mVAmF, nil, kL, &eVAmF)
+var sdfNN = f("member", &i31yq, &m31yq, nil, kT, &edfNN)
+var sBU3s = s(&iBU3s, &mBU3s, nil, kT, &eBU3s)
+var sdgt1 = f("Name", &iTzsn, nil, nil, ks, &edgt1)
+var srxey = f("Conditions", &i0U1S, &m0U1S, nil, kL, &erxey)
+var sa5oL = f("Unless", &i0U1S, &m0U1S, nil, kL, &ea5oL)
+var sbYgE = f("Actions", &ir294, &mr294, nil, kL, &ebYgE)
+var sDHEE = s(&iDHEE, &mDHEE, nil, kU, &eDHEE)
+var sFaFX = f("Drop", &iqFLW, nil, nil, kT, &eFaFX)
+var s9BiR = f("Relay", &iwHfQ, &mwHfQ, nil, kT, &e9BiR)
+var slzoy = f("Archive", &in8IZ, &mn8IZ, nil, kT, &elzoy)
+var sPjbl = f("WriteToS3", &ikPFE, &mkPFE, nil, kT, &ePjbl)
+var s7GyA = f("Send", &izmYf, &mzmYf, nil, kT, &e7GyA)
+var sNS73 = f("AddHeader", &isnir, &msnir, nil, kT, &eNS73)
+var saQQe = f("ReplaceRecipient", &iSs62, &mSs62, nil, kT, &eaQQe)
+var sHj2O = f("DeliverToMailbox", &iwC2r, &mwC2r, nil, kT, &eHj2O)
+var so7cs = f("DeliverToQBusiness", &ilMbZ, &mlMbZ, nil, kT, &eo7cs)
+var sdufI = f("PublishToSns", &iavsC, &mavsC, nil, kT, &edufI)
+var sW4C0 = f("Bounce", &itO9p, &mtO9p, nil, kT, &eW4C0)
+var sAN0c = f("InvokeLambda", &iw18q, &mw18q, nil, kT, &eAN0c)
+var sjxvB = f("Reply", &iR154, &mR154, nil, kT, &ejxvB)
+var sr294 = s(&ir294, &mr294, nil, kL, &er294)
+var s8jhX = f("member", &iDHEE, &mDHEE, nil, kU, &e8jhX)
+var s5Mar = s(&i5Mar, &m5Mar, nil, kL, &e5Mar)
+var sHrpr = f("member", &i8CJG, nil, nil, ks, &eHrpr)
+var s5ZFb = s(&i5ZFb, &m5ZFb, nil, ke, &e5ZFb)
+var sN8Rw = f("RECIPIENT", &pUnit, nil, nil, kT, &eN8Rw)
+var sCUfH = f("MAIL_FROM", &pUnit, nil, nil, kT, &eCUfH)
+var s9Z2m = f("SENDER", &pUnit, nil, nil, kT, &e9Z2m)
+var scyux = f("FROM", &pUnit, nil, nil, kT, &ecyux)
+var sgPua = f("TO", &pUnit, nil, nil, kT, &egPua)
+var slWmz = f("CC", &pUnit, nil, nil, kT, &elWmz)
+var sEzIn = s(&iEzIn, &mEzIn, nil, ke, &eEzIn)
+var sTQfn = f("READ_RECEIPT_REQUESTED", &pUnit, nil, nil, kT, &eTQfn)
+var sPRI4 = f("TLS", &pUnit, nil, nil, kT, &ePRI4)
+var s79jq = f("TLS_WRAPPED", &pUnit, nil, nil, kT, &e79jq)
+var s1HR6 = s(&i1HR6, &m1HR6, nil, kT, &e1HR6)
+var sLMSI = f("Evaluate", &iiglX, &miglX, nil, kU, &eLMSI)
+var ssSE6 = f("Operator", &if2Pn, &mf2Pn, nil, ke, &esSE6)
+var sf2Pn = s(&if2Pn, &mf2Pn, nil, ke, &ef2Pn)
+var s6bkG = f("IS_TRUE", &pUnit, nil, nil, kT, &e6bkG)
+var sjiQl = f("IS_FALSE", &pUnit, nil, nil, kT, &ejiQl)
+var siglX = s(&iiglX, &miglX, nil, kU, &eiglX)
+var sgMVY = f("Attribute", &iEzIn, &mEzIn, nil, ke, &egMVY)
+var sE2zC = f("Analysis", &iSndH, &mSndH, nil, kT, &eE2zC)
+var sFg7s = f("IsInAddressList", &itnis, &mtnis, nil, kT, &eFg7s)
+var sXX5B = s(&iXX5B, &mXX5B, nil, ke, &eXX5B)
+var sN0EA = f("CN", &pUnit, nil, nil, kT, &eN0EA)
+var sbAGi = f("SAN_RFC822_NAME", &pUnit, nil, nil, kT, &ebAGi)
+var sWWMF = f("SAN_DNS_NAME", &pUnit, nil, nil, kT, &eWWMF)
+var smCIR = f("SAN_DIRECTORY_NAME", &pUnit, nil, nil, kT, &emCIR)
+var spNFQ = f("SAN_UNIFORM_RESOURCE_IDENTIFIER", &pUnit, nil, nil, kT, &epNFQ)
+var smt30 = f("SAN_IP_ADDRESS", &pUnit, nil, nil, kT, &emt30)
+var sUO3E = f("SAN_REGISTERED_ID", &pUnit, nil, nil, kT, &eUO3E)
+var sakUY = f("SERIAL_NUMBER", &pUnit, nil, nil, kT, &eakUY)
+var sVWnV = s(&iVWnV, &mVWnV, nil, kU, &eVWnV)
+var sqQTM = f("BooleanExpression", &i1HR6, &m1HR6, nil, kT, &eqQTM)
+var sR5em = f("StringExpression", &iQALp, &mQALp, nil, kT, &eR5em)
+var s5dvB = f("NumberExpression", &idcQl, &mdcQl, nil, kT, &e5dvB)
+var slQrc = f("IpExpression", &idQMe, &mdQMe, nil, kT, &elQrc)
+var sgxMz = f("VerdictExpression", &iK1RG, &mK1RG, nil, kT, &egxMz)
+var syEM8 = f("DmarcExpression", &i57e0, &m57e0, nil, kT, &eyEM8)
+var s0U1S = s(&i0U1S, &m0U1S, nil, kL, &e0U1S)
+var sgWLP = f("member", &iVWnV, &mVWnV, nil, kU, &egWLP)
+var s57e0 = s(&i57e0, &m57e0, nil, kT, &e57e0)
+var sTGne = f("Operator", &i2Rpc, &m2Rpc, nil, ke, &eTGne)
+var sm6Jy = f("Values", &ixYBC, &mxYBC, nil, kL, &em6Jy)
+var s2Rpc = s(&i2Rpc, &m2Rpc, nil, ke, &e2Rpc)
+var svoUJ = f("EQUALS", &pUnit, nil, nil, kT, &evoUJ)
+var s6FCJ = f("NOT_EQUALS", &pUnit, nil, nil, kT, &e6FCJ)
+var sUWkC = s(&iUWkC, &mUWkC, nil, ke, &eUWkC)
+var sWo0J = f("NONE", &pUnit, nil, nil, kT, &eWo0J)
+var sEY77 = f("QUARANTINE", &pUnit, nil, nil, kT, &eEY77)
+var sGmJI = f("REJECT", &pUnit, nil, nil, kT, &eGmJI)
+var sxYBC = s(&ixYBC, &mxYBC, nil, kL, &exYBC)
+var s1eG1 = f("member", &iUWkC, &mUWkC, nil, ke, &e1eG1)
+var srBpm = s(&irBpm, &mrBpm, nil, ke, &erBpm)
+var sCXT4 = f("SOURCE_IP", &pUnit, nil, nil, kT, &eCXT4)
+var sdQMe = s(&idQMe, &mdQMe, nil, kT, &edQMe)
+var sgQSq = f("Evaluate", &iK1aN, &mK1aN, nil, kU, &egQSq)
+var syb5E = f("Operator", &iRLJX, &mRLJX, nil, ke, &eyb5E)
+var scc5X = f("Values", &iBhAg, &mBhAg, nil, kL, &ecc5X)
+var sRLJX = s(&iRLJX, &mRLJX, nil, ke, &eRLJX)
+var s417v = f("CIDR_MATCHES", &pUnit, nil, nil, kT, &e417v)
+var sjvBN = f("NOT_CIDR_MATCHES", &pUnit, nil, nil, kT, &ejvBN)
+var s6DTp = s(&i6DTp, nil, nil, ks, &e6DTp)
+var sK1aN = s(&iK1aN, &mK1aN, nil, kU, &eK1aN)
+var smh07 = f("Attribute", &irBpm, &mrBpm, nil, ke, &emh07)
+var sBhAg = s(&iBhAg, &mBhAg, nil, kL, &eBhAg)
+var sZVAi = f("member", &i6DTp, nil, nil, ks, &eZVAi)
+var stnis = s(&itnis, &mtnis, nil, kT, &etnis)
+var sCuQ8 = f("Attribute", &i5ZFb, &m5ZFb, nil, ke, &eCuQ8)
+var sTHRZ = f("AddressLists", &i5Mar, &m5Mar, nil, kL, &eTHRZ)
+var sTzsn = s(&iTzsn, nil, nil, ks, &eTzsn)
+var sNOX9 = s(&iNOX9, &mNOX9, nil, ke, &eNOX9)
+var sCQy6 = f("MESSAGE_SIZE", &pUnit, nil, nil, kT, &eCQy6)
+var sdcQl = s(&idcQl, &mdcQl, nil, kT, &edcQl)
+var sdpBy = f("Evaluate", &imjU3, &mmjU3, nil, kU, &edpBy)
+var sCrwm = f("Operator", &iGSH7, &mGSH7, nil, ke, &eCrwm)
+var sOFqk = f("Value", &pDouble, nil, nil, kx, &eOFqk)
+var sGSH7 = s(&iGSH7, &mGSH7, nil, ke, &eGSH7)
+var sCoH9 = f("EQUALS", &pUnit, nil, nil, kT, &eCoH9)
+var sfeax = f("NOT_EQUALS", &pUnit, nil, nil, kT, &efeax)
+var sjNxD = f("LESS_THAN", &pUnit, nil, nil, kT, &ejNxD)
+var s07LQ = f("GREATER_THAN", &pUnit, nil, nil, kT, &e07LQ)
+var sgQ7w = f("LESS_THAN_OR_EQUAL", &pUnit, nil, nil, kT, &egQ7w)
+var sxy9r = f("GREATER_THAN_OR_EQUAL", &pUnit, nil, nil, kT, &exy9r)
+var smjU3 = s(&imjU3, &mmjU3, nil, kU, &emjU3)
+var syE1I = f("Attribute", &iNOX9, &mNOX9, nil, ke, &eyE1I)
+var sgK67 = s(&igK67, &mgK67, nil, kL, &egK67)
+var sUbY7 = f("member", &iBU3s, &mBU3s, nil, kT, &eUbY7)
+var s4OlR = s(&i4OlR, &m4OlR, nil, kT, &e4OlR)
+var scmSQ = f("RuleSetId", &iuws8, nil, nil, ks, &ecmSQ)
+var s3KFM = f("RuleSetName", &ihkjM, nil, nil, ks, &e3KFM)
+var sQNQe = f("LastModificationDate", &pTimestamp, nil, nil, kt, &eQNQe)
+var suTdg = s(&iuTdg, nil, nil, ks, &euTdg)
+var srQQO = s(&irQQO, &mrQQO, nil, kM, &erQQO)
+var sHcO3 = f("key", &iJwMH, &mJwMH, nil, ke, &eHcO3)
+var stvtc = f("value", &iMzTo, nil, nil, ks, &etvtc)
+var sJwMH = s(&iJwMH, &mJwMH, nil, ke, &eJwMH)
+var sICqB = f("CONTAINS_ACTION_TYPE", &pUnit, nil, nil, kT, &eICqB)
+var sMzTo = s(&iMzTo, nil, nil, ks, &eMzTo)
+var suws8 = s(&iuws8, nil, nil, ks, &euws8)
+var shkjM = s(&ihkjM, nil, nil, ks, &ehkjM)
+var s4MaS = s(&i4MaS, &m4MaS, nil, kL, &e4MaS)
+var sWLHd = f("member", &i4OlR, &m4OlR, nil, kT, &eWLHd)
+var sSntt = s(&iSntt, &mSntt, nil, ke, &eSntt)
+var sauBc = f("MAIL_FROM", &pUnit, nil, nil, kT, &eauBc)
+var sYUZ5 = f("HELO", &pUnit, nil, nil, kT, &eYUZ5)
+var sFTEC = f("RECIPIENT", &pUnit, nil, nil, kT, &eFTEC)
+var sjjim = f("SENDER", &pUnit, nil, nil, kT, &ejjim)
+var s3IOE = f("FROM", &pUnit, nil, nil, kT, &e3IOE)
+var sVg7D = f("SUBJECT", &pUnit, nil, nil, kT, &eVg7D)
+var sEGiI = f("TO", &pUnit, nil, nil, kT, &eEGiI)
+var sqNwt = f("CC", &pUnit, nil, nil, kT, &eqNwt)
+var sQALp = s(&iQALp, &mQALp, nil, kT, &eQALp)
+var sNEUK = f("Evaluate", &iWZqg, &mWZqg, nil, kU, &eNEUK)
+var sNEfr = f("Operator", &i4inZ, &m4inZ, nil, ke, &eNEfr)
+var sOTXs = f("Values", &igqPv, &mgqPv, nil, kL, &eOTXs)
+var sgqPv = s(&igqPv, &mgqPv, nil, kL, &egqPv)
+var sWVdG = f("member", &iqbBf, nil, &t3, ks, &eWVdG)
+var s4inZ = s(&i4inZ, &m4inZ, nil, ke, &e4inZ)
+var slcLA = f("EQUALS", &pUnit, nil, nil, kT, &elcLA)
+var sHI4H = f("NOT_EQUALS", &pUnit, nil, nil, kT, &eHI4H)
+var s1Ixe = f("STARTS_WITH", &pUnit, nil, nil, kT, &e1Ixe)
+var sidEd = f("ENDS_WITH", &pUnit, nil, nil, kT, &eidEd)
+var sMIFL = f("CONTAINS", &pUnit, nil, nil, kT, &eMIFL)
+var sWZqg = s(&iWZqg, &mWZqg, nil, kU, &eWZqg)
+var sOkjS = f("Attribute", &iSntt, &mSntt, nil, ke, &eOkjS)
+var sGiA7 = f("MimeHeaderAttribute", &isCQl, nil, nil, ks, &eGiA7)
+var sXryk = f("Analysis", &iSndH, &mSndH, nil, kT, &eXryk)
+var sSzoE = f("ClientCertificateAttribute", &iXX5B, &mXX5B, nil, ke, &eSzoE)
+var sqbBf = s(&iqbBf, nil, &t2, ks, &eqbBf)
+var sPoUl = s(&iPoUl, &mPoUl, nil, ke, &ePoUl)
+var s4igF = f("PASS", &pUnit, nil, nil, kT, &e4igF)
+var stdhQ = f("FAIL", &pUnit, nil, nil, kT, &etdhQ)
+var sZbAt = f("GRAY", &pUnit, nil, nil, kT, &eZbAt)
+var sGjiz = f("PROCESSING_FAILED", &pUnit, nil, nil, kT, &eGjiz)
+var sDaWp = s(&iDaWp, &mDaWp, nil, ke, &eDaWp)
+var sTIIA = f("SPF", &pUnit, nil, nil, kT, &eTIIA)
+var sTW1m = f("DKIM", &pUnit, nil, nil, kT, &eTW1m)
+var sK1RG = s(&iK1RG, &mK1RG, nil, kT, &eK1RG)
+var sm3YV = f("Evaluate", &ijU0l, &mjU0l, nil, kU, &em3YV)
+var sInmg = f("Operator", &iHxWM, &mHxWM, nil, ke, &eInmg)
+var s7NvZ = f("Values", &iiw0f, &miw0f, nil, kL, &e7NvZ)
+var sHxWM = s(&iHxWM, &mHxWM, nil, ke, &eHxWM)
+var swrWd = f("EQUALS", &pUnit, nil, nil, kT, &ewrWd)
+var srj28 = f("NOT_EQUALS", &pUnit, nil, nil, kT, &erj28)
+var sjU0l = s(&ijU0l, &mjU0l, nil, kU, &ejU0l)
+var sNc1e = f("Attribute", &iDaWp, &mDaWp, nil, ke, &eNc1e)
+var sR0kI = f("Analysis", &iSndH, &mSndH, nil, kT, &eR0kI)
+var siw0f = s(&iiw0f, &miw0f, nil, kL, &eiw0f)
+var sFiux = f("member", &iPoUl, &mPoUl, nil, ke, &eFiux)
+var skPFE = s(&ikPFE, &mkPFE, nil, kT, &ekPFE)
+var s2dyU = f("ActionFailurePolicy", &iVmEY, &mVmEY, nil, ke, &e2dyU)
+var s7Ir0 = f("RoleArn", &iXW48, nil, nil, ks, &e7Ir0)
+var sjDqr = f("S3Bucket", &iQbiU, nil, nil, ks, &ejDqr)
+var s5Smy = f("S3Prefix", &iHwmy, nil, nil, ks, &e5Smy)
+var scy62 = f("S3SseKmsKeyId", &iKbe2, nil, nil, ks, &ecy62)
+var sQbiU = s(&iQbiU, nil, nil, ks, &eQbiU)
+var sP8TD = s(&iP8TD, &mP8TD, nil, kT, &eP8TD)
+var ssQfa = f("S3Location", &iJu0v, nil, nil, ks, &esQfa)
+var sJu0v = s(&iJu0v, nil, nil, ks, &eJu0v)
+var sHwmy = s(&iHwmy, nil, nil, ks, &eHwmy)
+var s23g8 = s(&i23g8, nil, nil, ks, &e23g8)
+var sQd7a = s(&iQd7a, &mQd7a, nil, kT, &eQd7a)
+var s0zxk = f("Address", &i39kF, nil, &t3, ks, &e0zxk)
+var sy0Sn = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &ey0Sn)
+var swoOK = s(&iwoOK, &mwoOK, nil, kL, &ewoOK)
+var stu7h = f("member", &iQd7a, &mQd7a, nil, kT, &etu7h)
+var sg4Xp = s(&ig4Xp, nil, nil, ks, &eg4Xp)
+var sUiga = s(&iUiga, nil, nil, ki, &eUiga)
+var sKE47 = s(&iKE47, &mKE47, nil, ke, &eKE47)
+var smLY3 = f("QUEUED", &pUnit, nil, nil, kT, &emLY3)
+var sPJsu = f("RUNNING", &pUnit, nil, nil, kT, &ePJsu)
+var sMxkh = f("COMPLETED", &pUnit, nil, nil, kT, &eMxkh)
+var sycUX = f("FAILED", &pUnit, nil, nil, kT, &eycUX)
+var s8cEI = f("CANCELLED", &pUnit, nil, nil, kT, &e8cEI)
+var sAueZ = s(&iAueZ, &mAueZ, nil, kT, &eAueZ)
+var sK1gP = f("SubmissionTimestamp", &pTimestamp, nil, nil, kt, &eK1gP)
+var svDkG = f("CompletionTimestamp", &pTimestamp, nil, nil, kt, &evDkG)
+var shcdU = f("State", &iKE47, &mKE47, nil, ke, &ehcdU)
+var sKgaG = f("ErrorMessage", &iuPT3, nil, nil, ks, &eKgaG)
+var sDigz = s(&iDigz, &mDigz, nil, kT, &eDigz)
+var sKCmz = f("SearchId", &ig4Xp, nil, nil, ks, &eKCmz)
+var slwkH = f("Status", &iAueZ, &mAueZ, nil, kT, &elwkH)
+var su99q = s(&iu99q, &mu99q, nil, kL, &eu99q)
+var sFSTy = f("member", &iDigz, &mDigz, nil, kT, &eFSTy)
+var syanT = s(&iyanT, nil, nil, ks, &eyanT)
+var szmYf = s(&izmYf, &mzmYf, nil, kT, &ezmYf)
+var s3O6g = f("ActionFailurePolicy", &iVmEY, &mVmEY, nil, ke, &e3O6g)
+var sECBk = f("RoleArn", &iXW48, nil, nil, ks, &eECBk)
+var sI2aB = s(&iI2aB, nil, &t2, ks, &eI2aB)
+var s0a0b = s(&i0a0b, &m0a0b, &t6, kT, &e0a0b)
+var sCqnO = f("Message", &iuPT3, nil, nil, ks, &eCqnO)
+var s6suo = s(&i6suo, nil, &t2, ks, &e6suo)
+var s0Uc2 = s(&i0Uc2, nil, nil, ks, &e0Uc2)
+var savsC = s(&iavsC, &mavsC, nil, kT, &eavsC)
+var sSy4D = f("ActionFailurePolicy", &iVmEY, &mVmEY, nil, ke, &eSy4D)
+var szyDr = f("TopicArn", &iCCH1, nil, nil, ks, &ezyDr)
+var sM3KA = f("RoleArn", &iXW48, nil, nil, ks, &eM3KA)
+var seZ3g = f("Encoding", &ihBb9, &mhBb9, nil, ke, &eeZ3g)
+var sJVuF = f("PayloadType", &i8utI, &m8utI, nil, ke, &eJVuF)
+var shBb9 = s(&ihBb9, &mhBb9, nil, ke, &ehBb9)
+var sOfR2 = f("UTF_8", &pUnit, nil, nil, kT, &eOfR2)
+var ssE7D = f("BASE64", &pUnit, nil, nil, kT, &esE7D)
+var s8utI = s(&i8utI, &m8utI, nil, ke, &e8utI)
+var szrs8 = f("HEADERS", &pUnit, nil, nil, kT, &ezrs8)
+var syaiv = f("CONTENT", &pUnit, nil, nil, kT, &eyaiv)
+var sCCH1 = s(&iCCH1, nil, nil, ks, &eCCH1)
+var sQ7cK = s(&iQ7cK, nil, nil, ks, &eQ7cK)
+var s8AwC = s(&i8AwC, &m8AwC, nil, kL, &e8AwC)
+var sC1Gl = f("member", &pString, nil, nil, ks, &eC1Gl)
+var sDQwa = s(&iDQwa, nil, nil, ks, &eDQwa)
+var sBaxL = s(&iBaxL, &mBaxL, nil, kL, &eBaxL)
+var sqenh = f("member", &iDQwa, nil, nil, ks, &eqenh)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var svEEy = s(&ivEEy, nil, nil, ks, &evEEy)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var svT8A = s(&ivT8A, &mvT8A, nil, kL, &evT8A)
+var suvtv = f("member", &i40B7, &m40B7, nil, kT, &euvtv)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t7, kT, &eOkKV)
+var smGb8 = f("Message", &iuPT3, nil, nil, ks, &emGb8)
+var sDzNX = s(&iDzNX, &mDzNX, nil, kT, &eDzNX)
+var s6AaM = f("TrustStore", &ihvzK, &mhvzK, nil, kT, &e6AaM)
+var s43IG = s(&i43IG, &m43IG, nil, ke, &e43IG)
+var sTqM2 = f("REQUIRED", &pUnit, nil, nil, kT, &eTqM2)
+var sXkir = f("OPTIONAL", &pUnit, nil, nil, kT, &eXkir)
+var sX2lq = f("FIPS", &pUnit, nil, nil, kT, &eX2lq)
+var s0idw = s(&i0idw, &m0idw, nil, kT, &e0idw)
+var suVjL = f("TrafficPolicyName", &iu4AZ, nil, nil, ks, &euVjL)
+var slA1v = f("TrafficPolicyId", &iRTz7, nil, nil, ks, &elA1v)
+var s8kH1 = f("DefaultAction", &iGJhZ, &mGJhZ, nil, ke, &e8kH1)
+var soa34 = s(&ioa34, nil, nil, ks, &eoa34)
+var sRTz7 = s(&iRTz7, nil, nil, ks, &eRTz7)
+var s5LTG = s(&i5LTG, &m5LTG, nil, kL, &e5LTG)
+var sC3fj = f("member", &i0idw, &m0idw, nil, kT, &eC3fj)
+var su4AZ = s(&iu4AZ, nil, nil, ks, &eu4AZ)
+var shvzK = s(&ihvzK, &mhvzK, nil, kT, &ehvzK)
+var sMUEi = f("CAContent", &i4Fbv, nil, &t3, ks, &eMUEi)
+var sM0tX = f("CrlContent", &iCU9h, nil, &t3, ks, &eM0tX)
+var sCpQw = f("KmsKeyArn", &iNyb9, nil, nil, ks, &eCpQw)
+var sSVbz = s(&iSVbz, &mSVbz, nil, ke, &eSVbz)
+var spv2M = f("EXCLUDE", &pUnit, nil, nil, kT, &epv2M)
+var sIkMC = f("INCLUDE", &pUnit, nil, nil, kT, &eIkMC)
+var sOfYK = s(&iOfYK, &mOfYK, &t8, kT, &eOfYK)
+var sd9Ix = f("Message", &iuPT3, nil, nil, ks, &ed9Ix)
+var sD5fK = f("Reason", &iKUWJ, &mKUWJ, nil, ke, &eD5fK)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var sar4M = f("SECRET_NOT_FOUND", &pUnit, nil, nil, kT, &ear4M)
+var s9o3Y = f("CANNOT_ACCESS_SECRET", &pUnit, nil, nil, kT, &e9o3Y)
+var sDrNV = f("CANNOT_DECRYPT_SECRET", &pUnit, nil, nil, kT, &eDrNV)
+var saSOQ = f("SECRET_HAS_INCORRECT_FORMAT", &pUnit, nil, nil, kT, &eaSOQ)
+var sFV0Q = s(&iFV0Q, nil, nil, ks, &eFV0Q)
+var sPRfU = s(&iPRfU, &mPRfU, nil, kT, &ePRfU)
+var sDEla = f("ClientToken", &ieXvk, nil, nil, ks, &eDEla)
+var sJcO1 = f("AddonSubscriptionId", &i1U6D, nil, nil, ks, &eJcO1)
+var sObAB = f("Tags", &ivT8A, &mvT8A, nil, kL, &eObAB)
+var sXGPc = s(&iXGPc, &mXGPc, nil, kT, &eXGPc)
+var sqNoH = f("AddonInstanceId", &ip0V7, nil, nil, ks, &eqNoH)
+var s4Czq = s(&i4Czq, &m4Czq, nil, kT, &e4Czq)
+var sPMAr = f("ClientToken", &ieXvk, nil, nil, ks, &ePMAr)
+var sY6P7 = f("AddonName", &ieA6v, nil, nil, ks, &eY6P7)
+var sQYuo = f("Tags", &ivT8A, &mvT8A, nil, kL, &eQYuo)
+var sKGNe = s(&iKGNe, &mKGNe, nil, kT, &eKGNe)
+var s4F7N = f("AddonSubscriptionId", &i1U6D, nil, nil, ks, &e4F7N)
+var sb1Wp = s(&ib1Wp, &mb1Wp, nil, kT, &eb1Wp)
+var shSwu = f("ClientToken", &ieXvk, nil, nil, ks, &ehSwu)
+var sXGj9 = f("AddressListId", &iOXeb, nil, nil, ks, &eXGj9)
+var sjc3f = f("Name", &iz9PM, nil, nil, ks, &ejc3f)
+var suwL9 = f("ImportDataFormat", &iYAbR, &mYAbR, nil, kT, &euwL9)
+var sufGV = s(&iufGV, &mufGV, nil, kT, &eufGV)
+var sGl7b = f("JobId", &i00Ac, nil, nil, ks, &eGl7b)
+var sdldu = f("PreSignedUrl", &i0Z7O, nil, &t3, ks, &edldu)
+var s4fM9 = s(&i4fM9, &m4fM9, nil, kT, &e4fM9)
+var sNOkV = f("ClientToken", &ieXvk, nil, nil, ks, &eNOkV)
+var sOhLJ = f("AddressListName", &ik9uv, nil, nil, ks, &eOhLJ)
+var stkOH = f("Tags", &ivT8A, &mvT8A, nil, kL, &etkOH)
+var sI26d = s(&iI26d, &mI26d, nil, kT, &eI26d)
+var sFAza = f("AddressListId", &iOXeb, nil, nil, ks, &eFAza)
+var sMUGb = s(&iMUGb, &mMUGb, nil, kT, &eMUGb)
+var s3f7l = f("ClientToken", &ieXvk, nil, nil, ks, &e3f7l)
+var s4Erl = f("ArchiveName", &iEtE5, nil, nil, ks, &e4Erl)
+var sVYQL = f("Retention", &i6S5q, &m6S5q, nil, kU, &eVYQL)
+var sJJtW = f("KmsKeyArn", &iNyb9, nil, nil, ks, &eJJtW)
+var sb8Q5 = f("Tags", &ivT8A, &mvT8A, nil, kL, &eb8Q5)
+var sCKFH = s(&iCKFH, &mCKFH, nil, kT, &eCKFH)
+var sQcA9 = f("ArchiveId", &iN6KL, nil, nil, ks, &eQcA9)
+var sMeqc = s(&iMeqc, &mMeqc, nil, kT, &eMeqc)
+var sIUcU = f("ClientToken", &ieXvk, nil, nil, ks, &eIUcU)
+var se6TT = f("IngressPointName", &iN7pq, nil, nil, ks, &ee6TT)
+var sdKPU = f("Type", &iuO4m, &muO4m, nil, ke, &edKPU)
+var szkSG = f("RuleSetId", &iuws8, nil, nil, ks, &ezkSG)
+var suIuG = f("TrafficPolicyId", &iRTz7, nil, nil, ks, &euIuG)
+var sZEAg = f("IngressPointConfiguration", &i1IOg, &m1IOg, nil, kU, &eZEAg)
+var scU4h = f("NetworkConfiguration", &iEyg1, &mEyg1, nil, kU, &ecU4h)
+var sxbrB = f("TlsPolicy", &i43IG, &m43IG, nil, ke, &exbrB)
+var szPyT = f("Tags", &ivT8A, &mvT8A, nil, kL, &ezPyT)
+var sKYF0 = s(&iKYF0, &mKYF0, nil, kT, &eKYF0)
+var sFceA = f("IngressPointId", &i66N8, nil, nil, ks, &eFceA)
+var s54fP = s(&i54fP, &m54fP, nil, kT, &e54fP)
+var sPTM6 = f("ClientToken", &ieXvk, nil, nil, ks, &ePTM6)
+var sEMXW = f("RelayName", &ijiTj, nil, nil, ks, &eEMXW)
+var sOE59 = f("ServerName", &iSpc9, nil, nil, ks, &eOE59)
+var sLAII = f("ServerPort", &ikTHE, nil, nil, ki, &eLAII)
+var s179P = f("Authentication", &i57Cw, &m57Cw, nil, kU, &e179P)
+var suzdj = f("Tags", &ivT8A, &mvT8A, nil, kL, &euzdj)
+var spZuj = s(&ipZuj, &mpZuj, nil, kT, &epZuj)
+var sODc3 = f("RelayId", &iotEA, nil, nil, ks, &eODc3)
+var sRzDR = s(&iRzDR, &mRzDR, nil, kT, &eRzDR)
+var sDnss = f("ClientToken", &ieXvk, nil, nil, ks, &eDnss)
+var scjY9 = f("RuleSetName", &ihkjM, nil, nil, ks, &ecjY9)
+var sgLkx = f("Rules", &igK67, &mgK67, nil, kL, &egLkx)
+var sph8Q = f("Tags", &ivT8A, &mvT8A, nil, kL, &eph8Q)
+var sOtT3 = s(&iOtT3, &mOtT3, nil, kT, &eOtT3)
+var s3kkS = f("RuleSetId", &iuws8, nil, nil, ks, &e3kkS)
+var sDefd = s(&iDefd, &mDefd, nil, kT, &eDefd)
+var sQTQq = f("ClientToken", &ieXvk, nil, nil, ks, &eQTQq)
+var sVqqf = f("TrafficPolicyName", &iu4AZ, nil, nil, ks, &eVqqf)
+var sgKnr = f("PolicyStatements", &iACtP, &mACtP, nil, kL, &egKnr)
+var sJu04 = f("DefaultAction", &iGJhZ, &mGJhZ, nil, ke, &eJu04)
+var sNHwm = f("MaxMessageSizeBytes", &iEqnl, nil, nil, ki, &eNHwm)
+var sZS1f = f("Tags", &ivT8A, &mvT8A, nil, kL, &eZS1f)
+var sDcJQ = s(&iDcJQ, &mDcJQ, nil, kT, &eDcJQ)
+var sTQhX = f("TrafficPolicyId", &iRTz7, nil, nil, ks, &eTQhX)
+var sRrY0 = s(&iRrY0, &mRrY0, nil, kT, &eRrY0)
+var sLfge = f("AddonInstanceId", &ip0V7, nil, nil, ks, &eLfge)
+var sXMXc = s(&iXMXc, nil, nil, kT, &eXMXc)
+var sHGFf = s(&iHGFf, &mHGFf, nil, kT, &eHGFf)
+var snvHD = f("AddonSubscriptionId", &i1U6D, nil, nil, ks, &envHD)
+var sd04r = s(&id04r, nil, nil, kT, &ed04r)
+var s4eMA = s(&i4eMA, &m4eMA, nil, kT, &e4eMA)
+var sk5kH = f("AddressListId", &iOXeb, nil, nil, ks, &ek5kH)
+var sBwEY = s(&iBwEY, nil, nil, kT, &eBwEY)
+var s1vhX = s(&i1vhX, &m1vhX, nil, kT, &e1vhX)
+var scjZg = f("ArchiveId", &iN6KL, nil, nil, ks, &ecjZg)
+var sMqzJ = s(&iMqzJ, nil, nil, kT, &eMqzJ)
+var soFKI = s(&ioFKI, &moFKI, nil, kT, &eoFKI)
+var sx4wD = f("IngressPointId", &i66N8, nil, nil, ks, &ex4wD)
+var sHNBP = s(&iHNBP, nil, nil, kT, &eHNBP)
+var shKbV = s(&ihKbV, &mhKbV, nil, kT, &ehKbV)
+var sIyPS = f("RelayId", &iotEA, nil, nil, ks, &eIyPS)
+var su9J9 = s(&iu9J9, nil, nil, kT, &eu9J9)
+var s2ace = s(&i2ace, &m2ace, nil, kT, &e2ace)
+var sTVKO = f("RuleSetId", &iuws8, nil, nil, ks, &eTVKO)
+var sALD8 = s(&iALD8, nil, nil, kT, &eALD8)
+var scD5Z = s(&icD5Z, &mcD5Z, nil, kT, &ecD5Z)
+var snVnO = f("TrafficPolicyId", &iRTz7, nil, nil, ks, &enVnO)
+var sScN5 = s(&iScN5, nil, nil, kT, &eScN5)
+var s8DAY = s(&i8DAY, &m8DAY, nil, kT, &e8DAY)
+var spWOU = f("AddressListId", &iOXeb, nil, nil, ks, &epWOU)
+var sBzQY = f("Address", &i39kF, nil, &t3, ks, &eBzQY)
+var skppn = s(&ikppn, nil, nil, kT, &ekppn)
+var spxTW = s(&ipxTW, &mpxTW, nil, kT, &epxTW)
+var sAeYN = f("AddonInstanceId", &ip0V7, nil, nil, ks, &eAeYN)
+var s1axK = s(&i1axK, &m1axK, nil, kT, &e1axK)
+var sFV5M = f("AddonSubscriptionId", &i1U6D, nil, nil, ks, &eFV5M)
+var sIJxB = f("AddonName", &ieA6v, nil, nil, ks, &eIJxB)
+var sVuow = f("AddonInstanceArn", &iCVQ9, nil, nil, ks, &eVuow)
+var s4pFA = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &e4pFA)
+var sBArm = s(&iBArm, &mBArm, nil, kT, &eBArm)
+var sMh0Z = f("AddonSubscriptionId", &i1U6D, nil, nil, ks, &eMh0Z)
+var smx6D = s(&imx6D, &mmx6D, nil, kT, &emx6D)
+var sDaPX = f("AddonName", &ieA6v, nil, nil, ks, &eDaPX)
+var sfDoO = f("AddonSubscriptionArn", &i0dpG, nil, nil, ks, &efDoO)
+var sUSBD = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eUSBD)
+var sMC0P = s(&iMC0P, &mMC0P, nil, kT, &eMC0P)
+var sz00G = f("JobId", &i00Ac, nil, nil, ks, &ez00G)
+var s1ksC = s(&i1ksC, &m1ksC, nil, kT, &e1ksC)
+var s9X9O = f("JobId", &i00Ac, nil, nil, ks, &e9X9O)
+var s9r2X = f("Name", &iz9PM, nil, nil, ks, &e9r2X)
+var sAM2z = f("Status", &iTn4D, &mTn4D, nil, ke, &eAM2z)
+var sXPRF = f("PreSignedUrl", &i0Z7O, nil, &t3, ks, &eXPRF)
+var sfIBd = f("ImportedItemsCount", &iFsqd, nil, nil, ki, &efIBd)
+var sSde7 = f("FailedItemsCount", &iFsqd, nil, nil, ki, &eSde7)
+var sy19W = f("ImportDataFormat", &iYAbR, &mYAbR, nil, kT, &ey19W)
+var sw49y = f("AddressListId", &iOXeb, nil, nil, ks, &ew49y)
+var sddWS = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eddWS)
+var srrtJ = f("StartTimestamp", &pTimestamp, nil, nil, kt, &errtJ)
+var senf3 = f("CompletedTimestamp", &pTimestamp, nil, nil, kt, &eenf3)
+var sGpz5 = f("Error", &iuPT3, nil, nil, ks, &eGpz5)
+var sazfg = s(&iazfg, &mazfg, nil, kT, &eazfg)
+var sxdmd = f("AddressListId", &iOXeb, nil, nil, ks, &exdmd)
+var sMmfN = s(&iMmfN, &mMmfN, nil, kT, &eMmfN)
+var sOxct = f("AddressListId", &iOXeb, nil, nil, ks, &eOxct)
+var sBqp5 = f("AddressListArn", &i8CJG, nil, nil, ks, &eBqp5)
+var si0BJ = f("AddressListName", &ik9uv, nil, nil, ks, &ei0BJ)
+var seLoy = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &eeLoy)
+var sVET0 = f("LastUpdatedTimestamp", &pTimestamp, nil, nil, kt, &eVET0)
+var sJZ7g = s(&iJZ7g, &mJZ7g, nil, kT, &eJZ7g)
+var sVxnv = f("ExportId", &iwqvF, nil, nil, ks, &eVxnv)
+var sJonL = s(&iJonL, &mJonL, nil, kT, &eJonL)
+var siMSh = f("ArchiveId", &iK1DJ, nil, nil, ks, &eiMSh)
+var sKVWI = f("Filters", &iFhI4, &mFhI4, nil, kT, &eKVWI)
+var s9RGm = f("FromTimestamp", &pTimestamp, nil, nil, kt, &e9RGm)
+var sR9Pw = f("ToTimestamp", &pTimestamp, nil, nil, kt, &eR9Pw)
+var spayI = f("MaxResults", &i8T18, nil, nil, ki, &epayI)
+var s5WB2 = f("ExportDestinationConfiguration", &iYWJV, &mYWJV, nil, kU, &e5WB2)
+var srxRe = f("Status", &i4HPT, &m4HPT, nil, kT, &erxRe)
+var sMiRI = s(&iMiRI, &mMiRI, nil, kT, &eMiRI)
+var sUgEn = f("ArchiveId", &iN6KL, nil, nil, ks, &eUgEn)
+var svFRC = s(&ivFRC, &mvFRC, nil, kT, &evFRC)
+var sDDyb = f("ArchivedMessageId", &ivsw8, nil, nil, ks, &eDDyb)
+var s2i30 = s(&i2i30, &m2i30, nil, kT, &e2i30)
+var soRvc = f("Body", &iz7KD, &mz7KD, nil, kT, &eoRvc)
+var srQZM = s(&irQZM, &mrQZM, nil, kT, &erQZM)
+var srTh6 = f("ArchivedMessageId", &ivsw8, nil, nil, ks, &erTh6)
+var sZzgH = s(&iZzgH, &mZzgH, nil, kT, &eZzgH)
+var s9uyo = f("MessageDownloadLink", &i23g8, nil, nil, ks, &e9uyo)
+var sGbEw = f("Metadata", &ifr1t, &mfr1t, nil, kT, &eGbEw)
+var s45YM = f("Envelope", &iP1cN, &mP1cN, nil, kT, &e45YM)
+var sKuId = f("Thread", &imoz5, &mmoz5, nil, kT, &eKuId)
+var s5KJw = s(&i5KJw, &m5KJw, nil, kT, &e5KJw)
+var sQruh = f("ArchiveId", &iN6KL, nil, nil, ks, &eQruh)
+var sLaBU = f("ArchiveName", &iEtE5, nil, nil, ks, &eLaBU)
+var sD8og = f("ArchiveArn", &igPRl, nil, nil, ks, &eD8og)
+var sdHOd = f("ArchiveState", &i6Hfs, &m6Hfs, nil, ke, &edHOd)
+var sFABd = f("Retention", &i6S5q, &m6S5q, nil, kU, &eFABd)
+var s0OY5 = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &e0OY5)
+var s8z4d = f("LastUpdatedTimestamp", &pTimestamp, nil, nil, kt, &e8z4d)
+var sUGrM = f("KmsKeyArn", &iNyb9, nil, nil, ks, &eUGrM)
+var ssrR1 = s(&isrR1, &msrR1, nil, kT, &esrR1)
+var sfL1v = f("SearchId", &ig4Xp, nil, nil, ks, &efL1v)
+var sxfsK = s(&ixfsK, &mxfsK, nil, kT, &exfsK)
+var s1LJm = f("ArchiveId", &iK1DJ, nil, nil, ks, &e1LJm)
+var sLBb2 = f("Filters", &iFhI4, &mFhI4, nil, kT, &eLBb2)
+var sEdiK = f("FromTimestamp", &pTimestamp, nil, nil, kt, &eEdiK)
+var sKUtf = f("ToTimestamp", &pTimestamp, nil, nil, kt, &eKUtf)
+var s3EV8 = f("MaxResults", &iUiga, nil, nil, ki, &e3EV8)
+var sbyB9 = f("Status", &iAueZ, &mAueZ, nil, kT, &ebyB9)
+var saMtQ = s(&iaMtQ, &maMtQ, nil, kT, &eaMtQ)
+var s6pGB = f("SearchId", &ig4Xp, nil, nil, ks, &e6pGB)
+var sPdya = s(&iPdya, &mPdya, nil, kT, &ePdya)
+var sLKvS = f("Rows", &iVAmF, &mVAmF, nil, kL, &eLKvS)
+var s9usE = s(&i9usE, &m9usE, nil, kT, &e9usE)
+var s4mbY = f("IngressPointId", &i66N8, nil, nil, ks, &e4mbY)
+var sK4J4 = f("IncludeTrustStoreContents", &iSVbz, &mSVbz, nil, ke, &eK4J4)
+var sK6AB = s(&iK6AB, &mK6AB, nil, kT, &eK6AB)
+var s2Vfe = f("IngressPointId", &i66N8, nil, nil, ks, &e2Vfe)
+var sZwHe = f("IngressPointName", &iN7pq, nil, nil, ks, &eZwHe)
+var sJEko = f("IngressPointArn", &irwOy, nil, nil, ks, &eJEko)
+var seU0P = f("Status", &iZQJJ, &mZQJJ, nil, ke, &eeU0P)
+var sR08V = f("Type", &iuO4m, &muO4m, nil, ke, &eR08V)
+var suMDX = f("ARecord", &iFTuc, nil, nil, ks, &euMDX)
+var sxzoK = f("RuleSetId", &iuws8, nil, nil, ks, &exzoK)
+var skcwa = f("TrafficPolicyId", &iRTz7, nil, nil, ks, &ekcwa)
+var slaiJ = f("IngressPointAuthConfiguration", &iEARB, &mEARB, nil, kT, &elaiJ)
+var saahP = f("NetworkConfiguration", &iEyg1, &mEyg1, nil, kU, &eaahP)
+var sAleg = f("TlsPolicy", &i43IG, &m43IG, nil, ke, &eAleg)
+var sgcu2 = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &egcu2)
+var sQPLM = f("LastUpdatedTimestamp", &pTimestamp, nil, nil, kt, &eQPLM)
+var sPFYH = s(&iPFYH, &mPFYH, nil, kT, &ePFYH)
+var sBRb0 = f("AddressListId", &iOXeb, nil, nil, ks, &eBRb0)
+var sy8Fa = f("Address", &i39kF, nil, &t3, ks, &ey8Fa)
+var s69Mu = s(&i69Mu, &m69Mu, nil, kT, &e69Mu)
+var sYLz1 = f("Address", &i39kF, nil, &t3, ks, &eYLz1)
+var sk2LT = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &ek2LT)
+var sE8nn = s(&iE8nn, &mE8nn, nil, kT, &eE8nn)
+var sRQBO = f("RelayId", &iotEA, nil, nil, ks, &eRQBO)
+var sJaGj = s(&iJaGj, &mJaGj, nil, kT, &eJaGj)
+var siEhY = f("RelayId", &iotEA, nil, nil, ks, &eiEhY)
+var sGl6p = f("RelayArn", &iJe6V, nil, nil, ks, &eGl6p)
+var suLvV = f("RelayName", &ijiTj, nil, nil, ks, &euLvV)
+var sja5X = f("ServerName", &iSpc9, nil, nil, ks, &eja5X)
+var sBJjE = f("ServerPort", &ikTHE, nil, nil, ki, &eBJjE)
+var sO1lQ = f("Authentication", &i57Cw, &m57Cw, nil, kU, &eO1lQ)
+var smedG = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &emedG)
+var sQ6FD = f("LastModifiedTimestamp", &pTimestamp, nil, nil, kt, &eQ6FD)
+var sk7xZ = s(&ik7xZ, &mk7xZ, nil, kT, &ek7xZ)
+var ss0Ue = f("RuleSetId", &iuws8, nil, nil, ks, &es0Ue)
+var sygyj = s(&iygyj, &mygyj, nil, kT, &eygyj)
+var sON30 = f("RuleSetId", &iuws8, nil, nil, ks, &eON30)
+var sbnXT = f("RuleSetArn", &iuTdg, nil, nil, ks, &ebnXT)
+var sLydh = f("RuleSetName", &ihkjM, nil, nil, ks, &eLydh)
+var suFAY = f("CreatedDate", &pTimestamp, nil, nil, kt, &euFAY)
+var sZJAV = f("LastModificationDate", &pTimestamp, nil, nil, kt, &eZJAV)
+var spgLL = f("Rules", &igK67, &mgK67, nil, kL, &epgLL)
+var sLKyX = s(&iLKyX, &mLKyX, nil, kT, &eLKyX)
+var so2gW = f("TrafficPolicyId", &iRTz7, nil, nil, ks, &eo2gW)
+var s9MED = s(&i9MED, &m9MED, nil, kT, &e9MED)
+var sUwBg = f("TrafficPolicyName", &iu4AZ, nil, nil, ks, &eUwBg)
+var srI1L = f("TrafficPolicyId", &iRTz7, nil, nil, ks, &erI1L)
+var shntO = f("TrafficPolicyArn", &ioa34, nil, nil, ks, &ehntO)
+var sxdwA = f("PolicyStatements", &iACtP, &mACtP, nil, kL, &exdwA)
+var sZ0m3 = f("MaxMessageSizeBytes", &iEqnl, nil, nil, ki, &eZ0m3)
+var sGsej = f("DefaultAction", &iGJhZ, &mGJhZ, nil, ke, &eGsej)
+var s56DQ = f("CreatedTimestamp", &pTimestamp, nil, nil, kt, &e56DQ)
+var sHgHs = f("LastUpdatedTimestamp", &pTimestamp, nil, nil, kt, &eHgHs)
+var sXqYR = s(&iXqYR, &mXqYR, nil, kT, &eXqYR)
+var swNXF = f("NextToken", &iMfLZ, nil, nil, ks, &ewNXF)
+var siZzs = f("PageSize", &i8Rgu, nil, nil, ki, &eiZzs)
+var sElyK = s(&iElyK, &mElyK, nil, kT, &eElyK)
+var sqHI9 = f("AddonInstances", &iXiLX, &mXiLX, nil, kL, &eqHI9)
+var sqYOD = f("NextToken", &iMfLZ, nil, nil, ks, &eqYOD)
+var s3dPb = s(&i3dPb, &m3dPb, nil, kT, &e3dPb)
+var sTSuV = f("NextToken", &iMfLZ, nil, nil, ks, &eTSuV)
+var siqLD = f("PageSize", &i8Rgu, nil, nil, ki, &eiqLD)
+var s2no6 = s(&i2no6, &m2no6, nil, kT, &e2no6)
+var sa11Q = f("AddonSubscriptions", &i7cps, &m7cps, nil, kL, &ea11Q)
+var stXbA = f("NextToken", &iMfLZ, nil, nil, ks, &etXbA)
+var sarZz = s(&iarZz, &marZz, nil, kT, &earZz)
+var sZzmS = f("AddressListId", &iOXeb, nil, nil, ks, &eZzmS)
+var sbSt0 = f("NextToken", &iMfLZ, nil, nil, ks, &ebSt0)
+var sDrbr = f("PageSize", &i8Rgu, nil, nil, ki, &eDrbr)
+var sNNrD = s(&iNNrD, &mNNrD, nil, kT, &eNNrD)
+var sLphb = f("ImportJobs", &iHtaR, &mHtaR, nil, kL, &eLphb)
+var sl1xY = f("NextToken", &iMfLZ, nil, nil, ks, &el1xY)
+var sUtZ8 = s(&iUtZ8, &mUtZ8, nil, kT, &eUtZ8)
+var sGxAp = f("NextToken", &iMfLZ, nil, nil, ks, &eGxAp)
+var sroVX = f("PageSize", &i8Rgu, nil, nil, ki, &eroVX)
+var sPKCn = s(&iPKCn, &mPKCn, nil, kT, &ePKCn)
+var s5jlw = f("AddressLists", &icafM, &mcafM, nil, kL, &e5jlw)
+var sAgUJ = f("NextToken", &iMfLZ, nil, nil, ks, &eAgUJ)
+var sxsHT = s(&ixsHT, &mxsHT, nil, kT, &exsHT)
+var sPJHw = f("ArchiveId", &iK1DJ, nil, nil, ks, &ePJHw)
+var scAIg = f("NextToken", &iMfLZ, nil, nil, ks, &ecAIg)
+var sadQT = f("PageSize", &i8Rgu, nil, nil, ki, &eadQT)
+var sFnKk = s(&iFnKk, &mFnKk, nil, kT, &eFnKk)
+var sJjwE = f("Exports", &izHdR, &mzHdR, nil, kL, &eJjwE)
+var sxy94 = f("NextToken", &iMfLZ, nil, nil, ks, &exy94)
+var sLbjH = s(&iLbjH, &mLbjH, nil, kT, &eLbjH)
+var s56UZ = f("ArchiveId", &iK1DJ, nil, nil, ks, &e56UZ)
+var sZwkB = f("NextToken", &iMfLZ, nil, nil, ks, &eZwkB)
+var sHeDz = f("PageSize", &i8Rgu, nil, nil, ki, &eHeDz)
+var scq0z = s(&icq0z, &mcq0z, nil, kT, &ecq0z)
+var sLvXC = f("Searches", &iu99q, &mu99q, nil, kL, &eLvXC)
+var snPOn = f("NextToken", &iMfLZ, nil, nil, ks, &enPOn)
+var sCAdJ = s(&iCAdJ, &mCAdJ, nil, kT, &eCAdJ)
+var sPx9H = f("NextToken", &iMfLZ, nil, nil, ks, &ePx9H)
+var sH6JT = f("PageSize", &i8Rgu, nil, nil, ki, &eH6JT)
+var sBaji = s(&iBaji, &mBaji, nil, kT, &eBaji)
+var sBp4a = f("Archives", &ieyQm, &meyQm, nil, kL, &eBp4a)
+var s2htK = f("NextToken", &iMfLZ, nil, nil, ks, &e2htK)
+var sSxWp = s(&iSxWp, &mSxWp, nil, kT, &eSxWp)
+var ssY4R = f("PageSize", &i8Rgu, nil, nil, ki, &esY4R)
+var sz1W5 = f("NextToken", &iMfLZ, nil, nil, ks, &ez1W5)
+var sITW4 = s(&iITW4, &mITW4, nil, kT, &eITW4)
+var sZNbi = f("IngressPoints", &iPyun, &mPyun, nil, kL, &eZNbi)
+var syL8d = f("NextToken", &iMfLZ, nil, nil, ks, &eyL8d)
+var s3dTw = s(&i3dTw, &m3dTw, nil, kT, &e3dTw)
+var sLUZJ = f("AddressListId", &iOXeb, nil, nil, ks, &eLUZJ)
+var suiAn = f("Filter", &i5FLI, &m5FLI, nil, kT, &euiAn)
+var soG23 = f("NextToken", &iMfLZ, nil, nil, ks, &eoG23)
+var srrbn = f("PageSize", &iPTen, nil, nil, ki, &errbn)
+var spBYm = s(&ipBYm, &mpBYm, nil, kT, &epBYm)
+var sWPoF = f("Addresses", &iwoOK, &mwoOK, nil, kL, &eWPoF)
+var sNs5J = f("NextToken", &iMfLZ, nil, nil, ks, &eNs5J)
+var sCeCw = s(&iCeCw, &mCeCw, nil, kT, &eCeCw)
+var sNfte = f("PageSize", &pInteger, nil, nil, ki, &eNfte)
+var s4rQE = f("NextToken", &iMfLZ, nil, nil, ks, &e4rQE)
+var sRzyp = s(&iRzyp, &mRzyp, nil, kT, &eRzyp)
+var spA0B = f("Relays", &iNreH, &mNreH, nil, kL, &epA0B)
+var sKOpO = f("NextToken", &iMfLZ, nil, nil, ks, &eKOpO)
+var sY5Zu = s(&iY5Zu, &mY5Zu, nil, kT, &eY5Zu)
+var sDKGA = f("Filter", &irQQO, &mrQQO, nil, kM, &eDKGA)
+var sismv = f("NextToken", &iMfLZ, nil, nil, ks, &eismv)
+var sChTg = f("PageSize", &i8Rgu, nil, nil, ki, &eChTg)
+var sMVmY = s(&iMVmY, &mMVmY, nil, kT, &eMVmY)
+var s41bg = f("RuleSets", &i4MaS, &m4MaS, nil, kL, &e41bg)
+var s1uOk = f("NextToken", &iMfLZ, nil, nil, ks, &e1uOk)
+var shTxW = s(&ihTxW, &mhTxW, nil, kT, &ehTxW)
+var scWhG = f("ResourceArn", &ivEEy, nil, nil, ks, &ecWhG)
+var safXZ = s(&iafXZ, &mafXZ, nil, kT, &eafXZ)
+var sXaSM = f("Tags", &ivT8A, &mvT8A, nil, kL, &eXaSM)
+var scIpx = s(&icIpx, &mcIpx, nil, kT, &ecIpx)
+var s6VTO = f("PageSize", &i8Rgu, nil, nil, ki, &e6VTO)
+var sJqBM = f("NextToken", &iMfLZ, nil, nil, ks, &eJqBM)
+var s5NYd = s(&i5NYd, &m5NYd, nil, kT, &e5NYd)
+var sLo3k = f("TrafficPolicies", &i5LTG, &m5LTG, nil, kL, &eLo3k)
+var sV9O5 = f("NextToken", &iMfLZ, nil, nil, ks, &eV9O5)
+var sbTnG = s(&ibTnG, &mbTnG, nil, kT, &ebTnG)
+var s8MKq = f("AddressListId", &iOXeb, nil, nil, ks, &e8MKq)
+var sp01K = f("Address", &i39kF, nil, &t3, ks, &ep01K)
+var smvh8 = s(&imvh8, nil, nil, kT, &emvh8)
+var soNwE = s(&ioNwE, &moNwE, nil, kT, &eoNwE)
+var snHzE = f("JobId", &i00Ac, nil, nil, ks, &enHzE)
+var s6uCR = s(&i6uCR, nil, nil, kT, &e6uCR)
+var s0diA = s(&i0diA, &m0diA, nil, kT, &e0diA)
+var sREDb = f("ArchiveId", &iK1DJ, nil, nil, ks, &eREDb)
+var s5Ogj = f("Filters", &iFhI4, &mFhI4, nil, kT, &e5Ogj)
+var s8lF5 = f("FromTimestamp", &pTimestamp, nil, nil, kt, &e8lF5)
+var sBmPr = f("ToTimestamp", &pTimestamp, nil, nil, kt, &eBmPr)
+var sFV3s = f("MaxResults", &i8T18, nil, nil, ki, &eFV3s)
+var sd5Pq = f("ExportDestinationConfiguration", &iYWJV, &mYWJV, nil, kU, &ed5Pq)
+var sL0FJ = f("IncludeMetadata", &pBoolean, nil, nil, kz, &eL0FJ)
+var st7CZ = s(&it7CZ, &mt7CZ, nil, kT, &et7CZ)
+var sNJS4 = f("ExportId", &iwqvF, nil, nil, ks, &eNJS4)
+var sU2bQ = s(&iU2bQ, &mU2bQ, nil, kT, &eU2bQ)
+var s4J7z = f("ArchiveId", &iK1DJ, nil, nil, ks, &e4J7z)
+var sJaj0 = f("Filters", &iFhI4, &mFhI4, nil, kT, &eJaj0)
+var sM94G = f("FromTimestamp", &pTimestamp, nil, nil, kt, &eM94G)
+var s9YOV = f("ToTimestamp", &pTimestamp, nil, nil, kt, &e9YOV)
+var sl2hP = f("MaxResults", &iUiga, nil, nil, ki, &el2hP)
+var s1f6u = s(&i1f6u, &m1f6u, nil, kT, &e1f6u)
+var sZcAI = f("SearchId", &ig4Xp, nil, nil, ks, &eZcAI)
+var sQeOx = s(&iQeOx, &mQeOx, nil, kT, &eQeOx)
+var sOhr5 = f("JobId", &i00Ac, nil, nil, ks, &eOhr5)
+var sAk24 = s(&iAk24, nil, nil, kT, &eAk24)
+var sjTek = s(&ijTek, &mjTek, nil, kT, &ejTek)
+var sposv = f("ExportId", &iwqvF, nil, nil, ks, &eposv)
+var sZAQT = s(&iZAQT, nil, nil, kT, &eZAQT)
+var sog4N = s(&iog4N, &mog4N, nil, kT, &eog4N)
+var s6gJT = f("SearchId", &ig4Xp, nil, nil, ks, &e6gJT)
+var sLGEY = s(&iLGEY, nil, nil, kT, &eLGEY)
+var sHpCO = s(&iHpCO, &mHpCO, nil, kT, &eHpCO)
+var sRXzc = f("ResourceArn", &ivEEy, nil, nil, ks, &eRXzc)
+var seLaW = f("Tags", &ivT8A, &mvT8A, nil, kL, &eeLaW)
+var suaLD = s(&iuaLD, nil, nil, kT, &euaLD)
+var sHL0K = s(&iHL0K, &mHL0K, nil, kT, &eHL0K)
+var stqNI = f("ResourceArn", &ivEEy, nil, nil, ks, &etqNI)
+var sK3Vp = f("TagKeys", &iB7IJ, &mB7IJ, nil, kL, &eK3Vp)
+var sR4oi = s(&iR4oi, nil, nil, kT, &eR4oi)
+var sKdle = s(&iKdle, &mKdle, nil, kT, &eKdle)
+var sv2MG = f("ArchiveId", &iN6KL, nil, nil, ks, &ev2MG)
+var sRNrf = f("ArchiveName", &iEtE5, nil, nil, ks, &eRNrf)
+var sFdHT = f("Retention", &i6S5q, &m6S5q, nil, kU, &eFdHT)
+var s4Xps = s(&i4Xps, nil, nil, kT, &e4Xps)
+var ssL2S = s(&isL2S, &msL2S, nil, kT, &esL2S)
+var smbWP = f("IngressPointId", &i66N8, nil, nil, ks, &embWP)
+var sXe78 = f("IngressPointName", &iN7pq, nil, nil, ks, &eXe78)
+var seOpa = f("StatusToUpdate", &ixBnW, &mxBnW, nil, ke, &eeOpa)
+var scP5R = f("RuleSetId", &iuws8, nil, nil, ks, &ecP5R)
+var s0TRF = f("TrafficPolicyId", &iRTz7, nil, nil, ks, &e0TRF)
+var sGG6S = f("IngressPointConfiguration", &i1IOg, &m1IOg, nil, kU, &eGG6S)
+var sn5kp = f("TlsPolicy", &i43IG, &m43IG, nil, ke, &en5kp)
+var sKjcO = s(&iKjcO, nil, nil, kT, &eKjcO)
+var swQUA = s(&iwQUA, &mwQUA, nil, kT, &ewQUA)
+var sEg4R = f("RelayId", &iotEA, nil, nil, ks, &eEg4R)
+var sTmll = f("RelayName", &ijiTj, nil, nil, ks, &eTmll)
+var sYZST = f("ServerName", &iSpc9, nil, nil, ks, &eYZST)
+var s1hmW = f("ServerPort", &ikTHE, nil, nil, ki, &e1hmW)
+var s4w0v = f("Authentication", &i57Cw, &m57Cw, nil, kU, &e4w0v)
+var syUcl = s(&iyUcl, nil, nil, kT, &eyUcl)
+var sMeNW = s(&iMeNW, &mMeNW, nil, kT, &eMeNW)
+var sbjJ6 = f("RuleSetId", &iuws8, nil, nil, ks, &ebjJ6)
+var s5V8X = f("RuleSetName", &ihkjM, nil, nil, ks, &e5V8X)
+var sm1sM = f("Rules", &igK67, &mgK67, nil, kL, &em1sM)
+var sfjas = s(&ifjas, nil, nil, kT, &efjas)
+var stREh = s(&itREh, &mtREh, nil, kT, &etREh)
+var sJr2r = f("TrafficPolicyId", &iRTz7, nil, nil, ks, &eJr2r)
+var sEIO3 = f("TrafficPolicyName", &iu4AZ, nil, nil, ks, &eEIO3)
+var s0GEA = f("PolicyStatements", &iACtP, &mACtP, nil, kL, &e0GEA)
+var sTGBi = f("DefaultAction", &iGJhZ, &mGJhZ, nil, ke, &eTGBi)
+var sdkOh = f("MaxMessageSizeBytes", &iEqnl, nil, nil, ki, &edkOh)
+var sTRZ2 = s(&iTRZ2, nil, nil, kT, &eTRZ2)
+
+var CreateAddonInstance = &sIAYM
+
+var CreateAddonSubscription = &suade
+
+var CreateAddressList = &sVZvQ
+
+var CreateAddressListImportJob = &sX5Kg
+
+var CreateArchive = &si7Wu
+
+var CreateIngressPoint = &su8mt
+
+var CreateRelay = &sxj09
+
+var CreateRuleSet = &sshsC
+
+var CreateTrafficPolicy = &sg4X7
+
+var DeleteAddonInstance = &slEGV
+
+var DeleteAddonSubscription = &sFEzS
+
+var DeleteAddressList = &siXxv
+
+var DeleteArchive = &suVVi
+
+var DeleteIngressPoint = &sSjZE
+
+var DeleteRelay = &sqYBR
+
+var DeleteRuleSet = &sa9sL
+
+var DeleteTrafficPolicy = &sMT4X
+
+var DeregisterMemberFromAddressList = &sGCJu
+
+var GetAddonInstance = &sFl29
+
+var GetAddonSubscription = &sJv9G
+
+var GetAddressList = &suJcl
+
+var GetAddressListImportJob = &skkai
+
+var GetArchive = &sUnkI
+
+var GetArchiveExport = &syKy4
+
+var GetArchiveMessage = &shMOv
+
+var GetArchiveMessageContent = &s6ni3
+
+var GetArchiveSearch = &sSlEX
+
+var GetArchiveSearchResults = &s2zUJ
+
+var GetIngressPoint = &sLnAl
+
+var GetMemberOfAddressList = &sRnaS
+
+var GetRelay = &sh3LP
+
+var GetRuleSet = &sUaZd
+
+var GetTrafficPolicy = &stloQ
+
+var ListAddonInstances = &sKfEo
+
+var ListAddonSubscriptions = &suHb7
+
+var ListAddressListImportJobs = &shyZm
+
+var ListAddressLists = &szYou
+
+var ListArchiveExports = &s7FOE
+
+var ListArchives = &sm66H
+
+var ListArchiveSearches = &sE50Y
+
+var ListIngressPoints = &s4n1Y
+
+var ListMembersOfAddressList = &sQmwa
+
+var ListRelays = &sBvGn
+
+var ListRuleSets = &sK9dm
+
+var ListTagsForResource = &sM9Sf
+
+var ListTrafficPolicies = &sFWFs
+
+var RegisterMemberToAddressList = &sLPXC
+
+var StartAddressListImportJob = &sWjUz
+
+var StartArchiveExport = &sZypA
+
+var StartArchiveSearch = &s7HKK
+
+var StopAddressListImportJob = &sxX7W
+
+var StopArchiveExport = &sqtSB
+
+var StopArchiveSearch = &sZn1P
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateArchive = &sirgH
+
+var UpdateIngressPoint = &syVQO
+
+var UpdateRelay = &sOkko
+
+var UpdateRuleSet = &svCIU
+
+var UpdateTrafficPolicy = &sUkdx
+
+var _MailManagerSvc = &sxMTG
+
+var AcceptAction = &sGJhZ
+var AcceptAction_ALLOW = &sWVS0
+var AcceptAction_DENY = &suvxf
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_Message = &sxSnA
+
+var ActionFailurePolicy = &sVmEY
+var ActionFailurePolicy_CONTINUE = &sR9FW
+var ActionFailurePolicy_DROP = &s8W3o
+
+var AddHeaderAction = &ssnir
+var AddHeaderAction_HeaderName = &sxdTw
+var AddHeaderAction_HeaderValue = &swbz4
+
+var AddonInstance = &s8zzr
+var AddonInstance_AddonInstanceId = &sybbX
+var AddonInstance_AddonSubscriptionId = &smfDF
+var AddonInstance_AddonName = &sKJpJ
+var AddonInstance_AddonInstanceArn = &sFgKF
+var AddonInstance_CreatedTimestamp = &sYsxp
+
+var _AddonInstanceArn = &sCVQ9
+
+var _AddonInstanceId = &sp0V7
+
+var _AddonInstances = &sXiLX
+var _AddonInstances_member = &sierC
+
+var _AddonName = &seA6v
+
+var AddonSubscription = &sRqeD
+var AddonSubscription_AddonSubscriptionId = &s6M38
+var AddonSubscription_AddonName = &sukSU
+var AddonSubscription_AddonSubscriptionArn = &sjjOF
+var AddonSubscription_CreatedTimestamp = &s1om3
+
+var _AddonSubscriptionArn = &s0dpG
+
+var _AddonSubscriptionId = &s1U6D
+
+var _AddonSubscriptions = &s7cps
+var _AddonSubscriptions_member = &sJG8o
+
+var _Address = &s39kF
+
+var AddressFilter = &s5FLI
+var AddressFilter_AddressPrefix = &sWPxx
+
+var AddressList = &sQsg0
+var AddressList_AddressListId = &siofB
+var AddressList_AddressListArn = &sHyKN
+var AddressList_AddressListName = &stqCT
+var AddressList_CreatedTimestamp = &s9bn3
+var AddressList_LastUpdatedTimestamp = &s0YKE
+
+var _AddressListArn = &s8CJG
+
+var _AddressListId = &sOXeb
+
+var _AddressListName = &sk9uv
+
+var _AddressLists = &scafM
+var _AddressLists_member = &sJKyn
+
+var _AddressPageSize = &sPTen
+
+var _AddressPrefix = &sLlww
+
+var AgentCoreHarnessReplyEngine = &s6V7I
+var AgentCoreHarnessReplyEngine_AgentHarnessArn = &smsf6
+var AgentCoreHarnessReplyEngine_HarnessQualifier = &s9CrM
+
+var AgentCoreRuntimeReplyEngine = &sEB0O
+var AgentCoreRuntimeReplyEngine_AgentRuntimeArn = &sWw35
+var AgentCoreRuntimeReplyEngine_RuntimeQualifier = &sNgWI
+
+var _AgentHarnessArn = &shRlE
+
+var _AgentHarnessQualifier = &sgGrt
+
+var _AgentRuntimeArn = &s9FSv
+
+var _AgentRuntimeQualifier = &sRAQV
+
+var Analysis = &sSndH
+var Analysis_Analyzer = &suHB9
+var Analysis_ResultField = &skUw2
+
+var _AnalyzerArn = &sVLpc
+
+var Archive = &seM1H
+var Archive_ArchiveId = &sc8cM
+var Archive_ArchiveName = &syDu5
+var Archive_ArchiveState = &sUkxV
+var Archive_LastUpdatedTimestamp = &sXzqR
+
+var ArchiveAction = &sn8IZ
+var ArchiveAction_ActionFailurePolicy = &sD7Fb
+var ArchiveAction_TargetArchive = &ssWG7
+
+var _ArchiveArn = &sgPRl
+
+var ArchiveBooleanEmailAttribute = &sL7fc
+var ArchiveBooleanEmailAttribute_HAS_ATTACHMENTS = &sWLXM
+
+var ArchiveBooleanExpression = &sXyvh
+var ArchiveBooleanExpression_Evaluate = &srbYJ
+var ArchiveBooleanExpression_Operator = &sHCt8
+
+var ArchiveBooleanOperator = &sPzQR
+var ArchiveBooleanOperator_IS_TRUE = &sChqI
+var ArchiveBooleanOperator_IS_FALSE = &ssJ4u
+
+var ArchiveBooleanToEvaluate = &s67P6
+var ArchiveBooleanToEvaluate_Attribute = &sztFz
+
+var _ArchivedMessageId = &svsw8
+
+var ArchiveFilterCondition = &svdGU
+var ArchiveFilterCondition_StringExpression = &sd8oe
+var ArchiveFilterCondition_BooleanExpression = &sZW3r
+
+var _ArchiveFilterConditions = &sIRmn
+var _ArchiveFilterConditions_member = &sV6vV
+
+var ArchiveFilters = &sFhI4
+var ArchiveFilters_Include = &spXKE
+var ArchiveFilters_Unless = &sPy4T
+
+var _ArchiveId = &sK1DJ
+
+var _ArchiveIdString = &sN6KL
+
+var ArchiveMessageThread = &smoz5
+var ArchiveMessageThread_Status = &soXIc
+var ArchiveMessageThread_Messages = &s204b
+
+var _ArchiveNameString = &sEtE5
+
+var ArchiveRetention = &s6S5q
+var ArchiveRetention_RetentionPeriod = &slUe6
+
+var _ArchivesList = &seyQm
+var _ArchivesList_member = &smcRW
+
+var ArchiveState = &s6Hfs
+var ArchiveState_ACTIVE = &so5U5
+var ArchiveState_PENDING_DELETION = &sXWfD
+
+var ArchiveStringEmailAttribute = &sWeUs
+var ArchiveStringEmailAttribute_TO = &sB94E
+var ArchiveStringEmailAttribute_FROM = &sowDY
+var ArchiveStringEmailAttribute_CC = &sx9zE
+var ArchiveStringEmailAttribute_SUBJECT = &sBHzn
+var ArchiveStringEmailAttribute_MESSAGE_ID = &sTLXB
+var ArchiveStringEmailAttribute_IN_REPLY_TO = &siJ1R
+var ArchiveStringEmailAttribute_REFERENCES = &svQrC
+var ArchiveStringEmailAttribute_REPLY_TO = &sNJrn
+var ArchiveStringEmailAttribute_ENVELOPE_TO = &sL81o
+var ArchiveStringEmailAttribute_ENVELOPE_FROM = &sIw1l
+
+var ArchiveStringExpression = &sGYHM
+var ArchiveStringExpression_Evaluate = &sTCaa
+var ArchiveStringExpression_Operator = &s30DK
+var ArchiveStringExpression_Values = &seP5v
+
+var ArchiveStringOperator = &srzTA
+var ArchiveStringOperator_CONTAINS = &sW90a
+
+var ArchiveStringToEvaluate = &svPSo
+var ArchiveStringToEvaluate_Attribute = &sQVpi
+
+var ArchiveThreadLinkState = &sTxK7
+var ArchiveThreadLinkState_ROOT = &syYjW
+var ArchiveThreadLinkState_LINKED = &s8xhx
+var ArchiveThreadLinkState_UNLINKED = &slaoZ
+var ArchiveThreadLinkState_CONFLICT = &sHvKw
+
+var ArchiveThreadMessage = &sVWtx
+var ArchiveThreadMessage_ArchivedMessageId = &sti3G
+var ArchiveThreadMessage_ParentArchivedMessageId = &saIhk
+var ArchiveThreadMessage_ReceivedTimestamp = &s8cQ1
+var ArchiveThreadMessage_LinkState = &sGRlP
+
+var _ArchiveThreadMessageList = &sShXF
+var _ArchiveThreadMessageList_member = &swpgG
+
+var ArchiveThreadStatus = &sYojB
+var ArchiveThreadStatus_COMPLETE = &sly2Q
+var ArchiveThreadStatus_TRUNCATED = &sOnNw
+
+var BounceAction = &stO9p
+var BounceAction_ActionFailurePolicy = &sxmdw
+var BounceAction_RoleArn = &szTEc
+var BounceAction_Sender = &sIkAs
+var BounceAction_StatusCode = &sJCvO
+var BounceAction_SmtpReplyCode = &sXZh2
+var BounceAction_DiagnosticMessage = &sXWyP
+var BounceAction_Message = &s9k9n
+
+var _BounceMessage = &seVsJ
+
+var _CAContent = &s4Fbv
+
+var _ConfigurationSetName = &smrqU
+
+var ConflictException = &srXRE
+var ConflictException_Message = &sNc7w
+
+var _CrlContent = &sCU9h
+
+var DeliverToMailboxAction = &swC2r
+var DeliverToMailboxAction_ActionFailurePolicy = &sTmWt
+var DeliverToMailboxAction_MailboxArn = &s8DNT
+var DeliverToMailboxAction_RoleArn = &s88iT
+
+var DeliverToQBusinessAction = &slMbZ
+var DeliverToQBusinessAction_ActionFailurePolicy = &sLk7G
+var DeliverToQBusinessAction_ApplicationId = &sAyiq
+var DeliverToQBusinessAction_IndexId = &szsmJ
+var DeliverToQBusinessAction_RoleArn = &sd50m
+
+var _DiagnosticMessage = &sbDjj
+
+var DropAction = &sqFLW
+
+var _EmailAddress = &sjfig
+
+var _EmailReceivedHeadersList = &sfT1S
+var _EmailReceivedHeadersList_member = &sWTjo
+
+var _EmailReferencesList = &stRjT
+var _EmailReferencesList_member = &sReqg
+
+var _EmailReplyToList = &sgfE3
+var _EmailReplyToList_member = &sjHKK
+
+var Envelope = &sP1cN
+var Envelope_Helo = &sjlC6
+var Envelope_From = &sBhxb
+var Envelope_To = &sS1xQ
+
+var _ErrorMessage = &suPT3
+
+var ExportDestinationConfiguration = &sYWJV
+var ExportDestinationConfiguration_S3 = &sTXZ5
+
+var _ExportId = &swqvF
+
+var _ExportMaxResults = &s8T18
+
+var ExportState = &sOnxu
+var ExportState_QUEUED = &sWJsw
+var ExportState_PREPROCESSING = &sbwHW
+var ExportState_PROCESSING = &sd1OH
+var ExportState_COMPLETED = &si70n
+var ExportState_FAILED = &sNsFQ
+var ExportState_CANCELLED = &sjU6I
+
+var ExportStatus = &s4HPT
+var ExportStatus_SubmissionTimestamp = &stY0N
+var ExportStatus_CompletionTimestamp = &sHPh9
+var ExportStatus_State = &stP5f
+var ExportStatus_ErrorMessage = &sDMt9
+
+var ExportSummary = &s9aKY
+var ExportSummary_ExportId = &sdfj5
+var ExportSummary_Status = &sJe0u
+
+var _ExportSummaryList = &szHdR
+var _ExportSummaryList_member = &sOG0R
+
+var _HeaderName = &ssSmG
+
+var _HeaderValue = &skY0n
+
+var _IamRoleArn = &sXW48
+
+var _IdempotencyToken = &seXvk
+
+var _IdOrArn = &sh5E8
+
+var ImportDataFormat = &sYAbR
+var ImportDataFormat_ImportDataType = &spOWp
+
+var ImportDataType = &sCxa3
+var ImportDataType_CSV = &sFfEb
+var ImportDataType_JSON = &sKv5i
+
+var ImportJob = &sdilA
+var ImportJob_JobId = &sFjae
+var ImportJob_Name = &sV5lE
+var ImportJob_Status = &swYqo
+var ImportJob_PreSignedUrl = &s9HdV
+var ImportJob_ImportedItemsCount = &snvSW
+var ImportJob_FailedItemsCount = &sGrbV
+var ImportJob_ImportDataFormat = &sUmEB
+var ImportJob_AddressListId = &sF558
+var ImportJob_CreatedTimestamp = &sV6DS
+var ImportJob_StartTimestamp = &sWxHI
+var ImportJob_CompletedTimestamp = &slQd9
+var ImportJob_Error = &sBgnn
+
+var _ImportJobs = &sHtaR
+var _ImportJobs_member = &s4FOg
+
+var ImportJobStatus = &sTn4D
+var ImportJobStatus_CREATED = &s1FGS
+var ImportJobStatus_PROCESSING = &sX6Tn
+var ImportJobStatus_COMPLETED = &sKsln
+var ImportJobStatus_FAILED = &sPmlF
+var ImportJobStatus_STOPPED = &sZPUH
+
+var _IngressAddressListArnList = &s69AW
+var _IngressAddressListArnList_member = &s0sCe
+
+var IngressAddressListEmailAttribute = &svHUx
+var IngressAddressListEmailAttribute_RECIPIENT = &sgx6x
+
+var IngressAnalysis = &si8bE
+var IngressAnalysis_Analyzer = &slIdB
+var IngressAnalysis_ResultField = &sEnIq
+
+var IngressBooleanExpression = &s1IgP
+var IngressBooleanExpression_Evaluate = &sRbI0
+var IngressBooleanExpression_Operator = &sJkGa
+
+var IngressBooleanOperator = &sJjFc
+var IngressBooleanOperator_IS_TRUE = &svZvW
+var IngressBooleanOperator_IS_FALSE = &sevZG
+
+var IngressBooleanToEvaluate = &sGeCz
+var IngressBooleanToEvaluate_Analysis = &sU5G2
+var IngressBooleanToEvaluate_IsInAddressList = &sIkLn
+
+var IngressIpOperator = &srsuh
+var IngressIpOperator_CIDR_MATCHES = &sJ4fe
+var IngressIpOperator_NOT_CIDR_MATCHES = &s1Iwk
+
+var IngressIpToEvaluate = &sXQYp
+var IngressIpToEvaluate_Attribute = &stKFK
+
+var IngressIpv4Attribute = &sRIHo
+var IngressIpv4Attribute_SENDER_IP = &s75ss
+
+var IngressIpv4Expression = &siYcn
+var IngressIpv4Expression_Evaluate = &szgD2
+var IngressIpv4Expression_Operator = &sRGGJ
+var IngressIpv4Expression_Values = &sgko2
+
+var IngressIpv6Attribute = &sKaxA
+var IngressIpv6Attribute_SENDER_IPV6 = &s9yYX
+
+var IngressIpv6Expression = &sdmj1
+var IngressIpv6Expression_Evaluate = &sqM05
+var IngressIpv6Expression_Operator = &sVK1u
+var IngressIpv6Expression_Values = &sJzC1
+
+var IngressIpv6ToEvaluate = &stmxC
+var IngressIpv6ToEvaluate_Attribute = &sNBIu
+
+var IngressIsInAddressList = &s4wiu
+var IngressIsInAddressList_Attribute = &sAxqH
+var IngressIsInAddressList_AddressLists = &sB853
+
+var IngressPoint = &sqekW
+var IngressPoint_IngressPointName = &sNSFe
+var IngressPoint_IngressPointId = &sFYlL
+var IngressPoint_Status = &sNym3
+var IngressPoint_Type = &scOET
+var IngressPoint_ARecord = &sBrFj
+var IngressPoint_RuleSetId = &sJPRQ
+var IngressPoint_TrafficPolicyId = &ssAcg
+
+var _IngressPointARecord = &sFTuc
+
+var _IngressPointArn = &srwOy
+
+var IngressPointAuthConfiguration = &sEARB
+var IngressPointAuthConfiguration_IngressPointPasswordConfiguration = &sqClp
+var IngressPointAuthConfiguration_SecretArn = &so7Pq
+var IngressPointAuthConfiguration_TlsAuthConfiguration = &sdjUb
+
+var IngressPointConfiguration = &s1IOg
+var IngressPointConfiguration_SmtpPassword = &s7GLf
+var IngressPointConfiguration_SecretArn = &sUezY
+var IngressPointConfiguration_TlsAuthConfiguration = &s5Uj7
+
+var _IngressPointId = &s66N8
+
+var _IngressPointName = &sN7pq
+
+var IngressPointPasswordConfiguration = &sJLr9
+var IngressPointPasswordConfiguration_SmtpPasswordVersion = &shIC9
+var IngressPointPasswordConfiguration_PreviousSmtpPasswordVersion = &sowZH
+var IngressPointPasswordConfiguration_PreviousSmtpPasswordExpiryTimestamp = &sTyHV
+
+var _IngressPointsList = &sPyun
+var _IngressPointsList_member = &spZKg
+
+var IngressPointStatus = &sZQJJ
+var IngressPointStatus_PROVISIONING = &sDnGP
+var IngressPointStatus_DEPROVISIONING = &sDZwv
+var IngressPointStatus_UPDATING = &sNhaA
+var IngressPointStatus_ACTIVE = &sGcYI
+var IngressPointStatus_CLOSED = &sAsy5
+var IngressPointStatus_FAILED = &sfMuu
+var IngressPointStatus_ASSOCIATED_VPC_ENDPOINT_DOES_NOT_EXIST = &skjSx
+
+var IngressPointStatusToUpdate = &sxBnW
+var IngressPointStatusToUpdate_ACTIVE = &s5ED2
+var IngressPointStatusToUpdate_CLOSED = &sL951
+
+var IngressPointType = &suO4m
+var IngressPointType_OPEN = &s4lfe
+var IngressPointType_AUTH = &sKfQu
+var IngressPointType_MTLS = &suCJf
+
+var IngressStringEmailAttribute = &snm20
+var IngressStringEmailAttribute_RECIPIENT = &suhvC
+
+var IngressStringExpression = &sarR5
+var IngressStringExpression_Evaluate = &sIyXa
+var IngressStringExpression_Operator = &sRAdf
+var IngressStringExpression_Values = &seOmu
+
+var IngressStringOperator = &sgIGo
+var IngressStringOperator_EQUALS = &se7FH
+var IngressStringOperator_NOT_EQUALS = &sog5A
+var IngressStringOperator_STARTS_WITH = &sdMxG
+var IngressStringOperator_ENDS_WITH = &spXWn
+var IngressStringOperator_CONTAINS = &sQew0
+
+var IngressStringToEvaluate = &s4UqV
+var IngressStringToEvaluate_Attribute = &s9W1R
+var IngressStringToEvaluate_Analysis = &syQM4
+
+var IngressTlsAttribute = &svp4U
+var IngressTlsAttribute_TLS_PROTOCOL = &sqHMy
+
+var IngressTlsProtocolAttribute = &sMy5A
+var IngressTlsProtocolAttribute_TLS1_2 = &soDm4
+var IngressTlsProtocolAttribute_TLS1_3 = &sUsaQ
+
+var IngressTlsProtocolExpression = &snPSb
+var IngressTlsProtocolExpression_Evaluate = &sicyx
+var IngressTlsProtocolExpression_Operator = &sP8GQ
+var IngressTlsProtocolExpression_Value = &sibp9
+
+var IngressTlsProtocolOperator = &sjyQK
+var IngressTlsProtocolOperator_MINIMUM_TLS_VERSION = &sp9AB
+var IngressTlsProtocolOperator_IS = &sOL4w
+
+var IngressTlsProtocolToEvaluate = &sMGKi
+var IngressTlsProtocolToEvaluate_Attribute = &sWR2f
+
+var InvokeLambdaAction = &sw18q
+var InvokeLambdaAction_ActionFailurePolicy = &syr6q
+var InvokeLambdaAction_FunctionArn = &sKVOA
+var InvokeLambdaAction_InvocationType = &sDX2N
+var InvokeLambdaAction_RoleArn = &sASDt
+var InvokeLambdaAction_RetryTimeMinutes = &sH12v
+
+var IpType = &spg7S
+var IpType_IPV4 = &sxWyE
+var IpType_DUAL_STACK = &s8RdT
+
+var _Ipv4Cidr = &se4Ro
+
+var _Ipv4Cidrs = &s17o9
+var _Ipv4Cidrs_member = &sNyGE
+
+var _Ipv6Cidr = &szukT
+
+var _Ipv6Cidrs = &sw2y9
+var _Ipv6Cidrs_member = &saZaf
+
+var _JobId = &s00Ac
+
+var _JobItemsCount = &sFsqd
+
+var _JobName = &sz9PM
+
+var _KmsKeyArn = &sNyb9
+
+var _KmsKeyId = &sKbe2
+
+var _LambdaFunctionArn = &sooAp
+
+var LambdaInvocationType = &sklId
+var LambdaInvocationType_EVENT = &sVHdT
+var LambdaInvocationType_REQUEST_RESPONSE = &szmQZ
+
+var LambdaReplyEngine = &sYEaS
+var LambdaReplyEngine_FunctionArn = &sKQdI
+
+var _LambdaRetryTimeMinutes = &sJUuW
+
+var MailFrom = &svHUm
+var MailFrom_REPLACE = &svGtC
+var MailFrom_PRESERVE = &sNziK
+
+var _MaxMessageSizeBytes = &sEqnl
+
+var MessageBody = &sz7KD
+var MessageBody_Text = &sS8lj
+var MessageBody_Html = &sYQIc
+var MessageBody_MessageMalformed = &s2ZPb
+
+var Metadata = &sfr1t
+var Metadata_Timestamp = &sLFIx
+var Metadata_IngressPointId = &sfK6z
+var Metadata_TrafficPolicyId = &sP3Gm
+var Metadata_RuleSetId = &sPBGd
+var Metadata_SenderHostname = &sqqIk
+var Metadata_SenderIpAddress = &s4Js1
+var Metadata_TlsCipherSuite = &smN4v
+var Metadata_TlsProtocol = &sx6Ny
+var Metadata_SendingMethod = &sncyf
+var Metadata_SourceIdentity = &sC4F5
+var Metadata_SendingPool = &swxoW
+var Metadata_ConfigurationSet = &s4fKn
+var Metadata_SourceArn = &sxubQ
+
+var _MimeHeaderAttribute = &ssCQl
+
+var _NameOrArn = &sJtWu
+
+var NetworkConfiguration = &sEyg1
+var NetworkConfiguration_PublicNetworkConfiguration = &sQ5Sm
+var NetworkConfiguration_PrivateNetworkConfiguration = &s4khV
+
+var NoAuthentication = &sEIz7
+
+var _PageSize = &s8Rgu
+
+var _PaginationToken = &sMfLZ
+
+var PolicyCondition = &sW8wb
+var PolicyCondition_StringExpression = &sPmJ9
+var PolicyCondition_IpExpression = &sUtcD
+var PolicyCondition_Ipv6Expression = &sxvBk
+var PolicyCondition_TlsExpression = &s5OJL
+var PolicyCondition_BooleanExpression = &slEXV
+
+var _PolicyConditions = &sL5M5
+var _PolicyConditions_member = &sOAzE
+
+var PolicyStatement = &spbw2
+var PolicyStatement_Conditions = &sBVgl
+var PolicyStatement_Action = &s84MX
+
+var _PolicyStatementList = &sACtP
+var _PolicyStatementList_member = &sloCk
+
+var _PreSignedUrl = &s0Z7O
+
+var PrivateNetworkConfiguration = &sl1zQ
+var PrivateNetworkConfiguration_VpcEndpointId = &sCMCt
+
+var PublicNetworkConfiguration = &sqw2T
+var PublicNetworkConfiguration_IpType = &szut1
+
+var _QBusinessApplicationId = &sCuLH
+
+var _QBusinessIndexId = &sK524
+
+var _Recipients = &sNxBt
+var _Recipients_member = &st4r6
+
+var Relay = &sqYb7
+var Relay_RelayId = &s3OP6
+var Relay_RelayName = &seI13
+var Relay_LastModifiedTimestamp = &sToBv
+
+var RelayAction = &swHfQ
+var RelayAction_ActionFailurePolicy = &s5Gm0
+var RelayAction_Relay = &sk4HC
+var RelayAction_MailFrom = &sprTk
+
+var _RelayArn = &sJe6V
+
+var RelayAuthentication = &s57Cw
+var RelayAuthentication_SecretArn = &s1weR
+var RelayAuthentication_NoAuthentication = &sB5Bf
+
+var _RelayId = &sotEA
+
+var _RelayName = &sjiTj
+
+var _Relays = &sNreH
+var _Relays_member = &sPjFB
+
+var _RelayServerName = &sSpc9
+
+var _RelayServerPort = &skTHE
+
+var ReplaceRecipientAction = &sSs62
+var ReplaceRecipientAction_ReplaceWith = &s9Tkd
+
+var ReplyAction = &sR154
+var ReplyAction_ActionFailurePolicy = &sykGC
+var ReplyAction_RoleArn = &sqnnS
+var ReplyAction_Engine = &sGP6p
+var ReplyAction_FromEmailAddress = &s9u4c
+var ReplyAction_RetryTimeMinutes = &sUY8M
+var ReplyAction_ConfigurationSetName = &s0hXd
+
+var ReplyEngine = &syQRw
+var ReplyEngine_Lambda = &s2CqB
+var ReplyEngine_AgentCoreRuntime = &sLjGP
+var ReplyEngine_AgentCoreHarness = &seVPn
+
+var _ReplyFromEmailAddress = &sGsDr
+
+var _ReplyRetryTimeMinutes = &ssvAm
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_Message = &sYgrR
+
+var _ResultField = &salHZ
+
+var RetentionPeriod = &sgxzN
+var RetentionPeriod_THREE_MONTHS = &sZI7T
+var RetentionPeriod_SIX_MONTHS = &sQlUu
+var RetentionPeriod_NINE_MONTHS = &sna8v
+var RetentionPeriod_ONE_YEAR = &sTMph
+var RetentionPeriod_EIGHTEEN_MONTHS = &s21pd
+var RetentionPeriod_TWO_YEARS = &sD0vq
+var RetentionPeriod_THIRTY_MONTHS = &sCHIu
+var RetentionPeriod_THREE_YEARS = &s8JyT
+var RetentionPeriod_FOUR_YEARS = &sGhxJ
+var RetentionPeriod_FIVE_YEARS = &sUGMj
+var RetentionPeriod_SIX_YEARS = &svFGa
+var RetentionPeriod_SEVEN_YEARS = &szr1Z
+var RetentionPeriod_EIGHT_YEARS = &sM3Nb
+var RetentionPeriod_NINE_YEARS = &skFx5
+var RetentionPeriod_TEN_YEARS = &sLONa
+var RetentionPeriod_PERMANENT = &s36pB
+
+var Row = &s31yq
+var Row_ArchivedMessageId = &soLez
+var Row_ReceivedTimestamp = &saZwB
+var Row_Date = &s3s3p
+var Row_To = &s7bYL
+var Row_From = &sMosw
+var Row_Cc = &s20Fz
+var Row_Subject = &sG9jM
+var Row_MessageId = &sllI7
+var Row_HasAttachments = &sXmRt
+var Row_ReceivedHeaders = &s6GNQ
+var Row_InReplyTo = &sn4tD
+var Row_ReplyTo = &sX2eH
+var Row_References = &sIS4h
+var Row_XMailer = &stVNV
+var Row_XOriginalMailer = &s6J7A
+var Row_XPriority = &sVqNs
+var Row_IngressPointId = &sH0iE
+var Row_SenderHostname = &sY8X0
+var Row_SenderIpAddress = &sHrxq
+var Row_Envelope = &sIXld
+var Row_SourceArn = &sD2mU
+
+var _RowsList = &sVAmF
+var _RowsList_member = &sdfNN
+
+var Rule = &sBU3s
+var Rule_Name = &sdgt1
+var Rule_Conditions = &srxey
+var Rule_Unless = &sa5oL
+var Rule_Actions = &sbYgE
+
+var RuleAction = &sDHEE
+var RuleAction_Drop = &sFaFX
+var RuleAction_Relay = &s9BiR
+var RuleAction_Archive = &slzoy
+var RuleAction_WriteToS3 = &sPjbl
+var RuleAction_Send = &s7GyA
+var RuleAction_AddHeader = &sNS73
+var RuleAction_ReplaceRecipient = &saQQe
+var RuleAction_DeliverToMailbox = &sHj2O
+var RuleAction_DeliverToQBusiness = &so7cs
+var RuleAction_PublishToSns = &sdufI
+var RuleAction_Bounce = &sW4C0
+var RuleAction_InvokeLambda = &sAN0c
+var RuleAction_Reply = &sjxvB
+
+var _RuleActions = &sr294
+var _RuleActions_member = &s8jhX
+
+var _RuleAddressListArnList = &s5Mar
+var _RuleAddressListArnList_member = &sHrpr
+
+var RuleAddressListEmailAttribute = &s5ZFb
+var RuleAddressListEmailAttribute_RECIPIENT = &sN8Rw
+var RuleAddressListEmailAttribute_MAIL_FROM = &sCUfH
+var RuleAddressListEmailAttribute_SENDER = &s9Z2m
+var RuleAddressListEmailAttribute_FROM = &scyux
+var RuleAddressListEmailAttribute_TO = &sgPua
+var RuleAddressListEmailAttribute_CC = &slWmz
+
+var RuleBooleanEmailAttribute = &sEzIn
+var RuleBooleanEmailAttribute_READ_RECEIPT_REQUESTED = &sTQfn
+var RuleBooleanEmailAttribute_TLS = &sPRI4
+var RuleBooleanEmailAttribute_TLS_WRAPPED = &s79jq
+
+var RuleBooleanExpression = &s1HR6
+var RuleBooleanExpression_Evaluate = &sLMSI
+var RuleBooleanExpression_Operator = &ssSE6
+
+var RuleBooleanOperator = &sf2Pn
+var RuleBooleanOperator_IS_TRUE = &s6bkG
+var RuleBooleanOperator_IS_FALSE = &sjiQl
+
+var RuleBooleanToEvaluate = &siglX
+var RuleBooleanToEvaluate_Attribute = &sgMVY
+var RuleBooleanToEvaluate_Analysis = &sE2zC
+var RuleBooleanToEvaluate_IsInAddressList = &sFg7s
+
+var RuleClientCertificateAttribute = &sXX5B
+var RuleClientCertificateAttribute_CN = &sN0EA
+var RuleClientCertificateAttribute_SAN_RFC822_NAME = &sbAGi
+var RuleClientCertificateAttribute_SAN_DNS_NAME = &sWWMF
+var RuleClientCertificateAttribute_SAN_DIRECTORY_NAME = &smCIR
+var RuleClientCertificateAttribute_SAN_UNIFORM_RESOURCE_IDENTIFIER = &spNFQ
+var RuleClientCertificateAttribute_SAN_IP_ADDRESS = &smt30
+var RuleClientCertificateAttribute_SAN_REGISTERED_ID = &sUO3E
+var RuleClientCertificateAttribute_SERIAL_NUMBER = &sakUY
+
+var RuleCondition = &sVWnV
+var RuleCondition_BooleanExpression = &sqQTM
+var RuleCondition_StringExpression = &sR5em
+var RuleCondition_NumberExpression = &s5dvB
+var RuleCondition_IpExpression = &slQrc
+var RuleCondition_VerdictExpression = &sgxMz
+var RuleCondition_DmarcExpression = &syEM8
+
+var _RuleConditions = &s0U1S
+var _RuleConditions_member = &sgWLP
+
+var RuleDmarcExpression = &s57e0
+var RuleDmarcExpression_Operator = &sTGne
+var RuleDmarcExpression_Values = &sm6Jy
+
+var RuleDmarcOperator = &s2Rpc
+var RuleDmarcOperator_EQUALS = &svoUJ
+var RuleDmarcOperator_NOT_EQUALS = &s6FCJ
+
+var RuleDmarcPolicy = &sUWkC
+var RuleDmarcPolicy_NONE = &sWo0J
+var RuleDmarcPolicy_QUARANTINE = &sEY77
+var RuleDmarcPolicy_REJECT = &sGmJI
+
+var _RuleDmarcValueList = &sxYBC
+var _RuleDmarcValueList_member = &s1eG1
+
+var RuleIpEmailAttribute = &srBpm
+var RuleIpEmailAttribute_SOURCE_IP = &sCXT4
+
+var RuleIpExpression = &sdQMe
+var RuleIpExpression_Evaluate = &sgQSq
+var RuleIpExpression_Operator = &syb5E
+var RuleIpExpression_Values = &scc5X
+
+var RuleIpOperator = &sRLJX
+var RuleIpOperator_CIDR_MATCHES = &s417v
+var RuleIpOperator_NOT_CIDR_MATCHES = &sjvBN
+
+var _RuleIpStringValue = &s6DTp
+
+var RuleIpToEvaluate = &sK1aN
+var RuleIpToEvaluate_Attribute = &smh07
+
+var _RuleIpValueList = &sBhAg
+var _RuleIpValueList_member = &sZVAi
+
+var RuleIsInAddressList = &stnis
+var RuleIsInAddressList_Attribute = &sCuQ8
+var RuleIsInAddressList_AddressLists = &sTHRZ
+
+var _RuleName = &sTzsn
+
+var RuleNumberEmailAttribute = &sNOX9
+var RuleNumberEmailAttribute_MESSAGE_SIZE = &sCQy6
+
+var RuleNumberExpression = &sdcQl
+var RuleNumberExpression_Evaluate = &sdpBy
+var RuleNumberExpression_Operator = &sCrwm
+var RuleNumberExpression_Value = &sOFqk
+
+var RuleNumberOperator = &sGSH7
+var RuleNumberOperator_EQUALS = &sCoH9
+var RuleNumberOperator_NOT_EQUALS = &sfeax
+var RuleNumberOperator_LESS_THAN = &sjNxD
+var RuleNumberOperator_GREATER_THAN = &s07LQ
+var RuleNumberOperator_LESS_THAN_OR_EQUAL = &sgQ7w
+var RuleNumberOperator_GREATER_THAN_OR_EQUAL = &sxy9r
+
+var RuleNumberToEvaluate = &smjU3
+var RuleNumberToEvaluate_Attribute = &syE1I
+
+var _Rules = &sgK67
+var _Rules_member = &sUbY7
+
+var RuleSet = &s4OlR
+var RuleSet_RuleSetId = &scmSQ
+var RuleSet_RuleSetName = &s3KFM
+var RuleSet_LastModificationDate = &sQNQe
+
+var _RuleSetArn = &suTdg
+
+var _RuleSetFilter = &srQQO
+var _RuleSetFilter_key = &sHcO3
+var _RuleSetFilter_value = &stvtc
+
+var RuleSetFilterKey = &sJwMH
+var RuleSetFilterKey_CONTAINS_ACTION_TYPE = &sICqB
+
+var _RuleSetFilterValue = &sMzTo
+
+var _RuleSetId = &suws8
+
+var _RuleSetName = &shkjM
+
+var _RuleSets = &s4MaS
+var _RuleSets_member = &sWLHd
+
+var RuleStringEmailAttribute = &sSntt
+var RuleStringEmailAttribute_MAIL_FROM = &sauBc
+var RuleStringEmailAttribute_HELO = &sYUZ5
+var RuleStringEmailAttribute_RECIPIENT = &sFTEC
+var RuleStringEmailAttribute_SENDER = &sjjim
+var RuleStringEmailAttribute_FROM = &s3IOE
+var RuleStringEmailAttribute_SUBJECT = &sVg7D
+var RuleStringEmailAttribute_TO = &sEGiI
+var RuleStringEmailAttribute_CC = &sqNwt
+
+var RuleStringExpression = &sQALp
+var RuleStringExpression_Evaluate = &sNEUK
+var RuleStringExpression_Operator = &sNEfr
+var RuleStringExpression_Values = &sOTXs
+
+var _RuleStringList = &sgqPv
+var _RuleStringList_member = &sWVdG
+
+var RuleStringOperator = &s4inZ
+var RuleStringOperator_EQUALS = &slcLA
+var RuleStringOperator_NOT_EQUALS = &sHI4H
+var RuleStringOperator_STARTS_WITH = &s1Ixe
+var RuleStringOperator_ENDS_WITH = &sidEd
+var RuleStringOperator_CONTAINS = &sMIFL
+
+var RuleStringToEvaluate = &sWZqg
+var RuleStringToEvaluate_Attribute = &sOkjS
+var RuleStringToEvaluate_MimeHeaderAttribute = &sGiA7
+var RuleStringToEvaluate_Analysis = &sXryk
+var RuleStringToEvaluate_ClientCertificateAttribute = &sSzoE
+
+var _RuleStringValue = &sqbBf
+
+var RuleVerdict = &sPoUl
+var RuleVerdict_PASS = &s4igF
+var RuleVerdict_FAIL = &stdhQ
+var RuleVerdict_GRAY = &sZbAt
+var RuleVerdict_PROCESSING_FAILED = &sGjiz
+
+var RuleVerdictAttribute = &sDaWp
+var RuleVerdictAttribute_SPF = &sTIIA
+var RuleVerdictAttribute_DKIM = &sTW1m
+
+var RuleVerdictExpression = &sK1RG
+var RuleVerdictExpression_Evaluate = &sm3YV
+var RuleVerdictExpression_Operator = &sInmg
+var RuleVerdictExpression_Values = &s7NvZ
+
+var RuleVerdictOperator = &sHxWM
+var RuleVerdictOperator_EQUALS = &swrWd
+var RuleVerdictOperator_NOT_EQUALS = &srj28
+
+var RuleVerdictToEvaluate = &sjU0l
+var RuleVerdictToEvaluate_Attribute = &sNc1e
+var RuleVerdictToEvaluate_Analysis = &sR0kI
+
+var _RuleVerdictValueList = &siw0f
+var _RuleVerdictValueList_member = &sFiux
+
+var S3Action = &skPFE
+var S3Action_ActionFailurePolicy = &s2dyU
+var S3Action_RoleArn = &s7Ir0
+var S3Action_S3Bucket = &sjDqr
+var S3Action_S3Prefix = &s5Smy
+var S3Action_S3SseKmsKeyId = &scy62
+
+var _S3Bucket = &sQbiU
+
+var S3ExportDestinationConfiguration = &sP8TD
+var S3ExportDestinationConfiguration_S3Location = &ssQfa
+
+var _S3Location = &sJu0v
+
+var _S3Prefix = &sHwmy
+
+var _S3PresignedURL = &s23g8
+
+var SavedAddress = &sQd7a
+var SavedAddress_Address = &s0zxk
+var SavedAddress_CreatedTimestamp = &sy0Sn
+
+var _SavedAddresses = &swoOK
+var _SavedAddresses_member = &stu7h
+
+var _SearchId = &sg4Xp
+
+var _SearchMaxResults = &sUiga
+
+var SearchState = &sKE47
+var SearchState_QUEUED = &smLY3
+var SearchState_RUNNING = &sPJsu
+var SearchState_COMPLETED = &sMxkh
+var SearchState_FAILED = &sycUX
+var SearchState_CANCELLED = &s8cEI
+
+var SearchStatus = &sAueZ
+var SearchStatus_SubmissionTimestamp = &sK1gP
+var SearchStatus_CompletionTimestamp = &svDkG
+var SearchStatus_State = &shcdU
+var SearchStatus_ErrorMessage = &sKgaG
+
+var SearchSummary = &sDigz
+var SearchSummary_SearchId = &sKCmz
+var SearchSummary_Status = &slwkH
+
+var _SearchSummaryList = &su99q
+var _SearchSummaryList_member = &sFSTy
+
+var _SecretArn = &syanT
+
+var SendAction = &szmYf
+var SendAction_ActionFailurePolicy = &s3O6g
+var SendAction_RoleArn = &sECBk
+
+var _SenderIpAddress = &sI2aB
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_Message = &sCqnO
+
+var _SmtpPassword = &s6suo
+
+var _SmtpReplyCode = &s0Uc2
+
+var SnsAction = &savsC
+var SnsAction_ActionFailurePolicy = &sSy4D
+var SnsAction_TopicArn = &szyDr
+var SnsAction_RoleArn = &sM3KA
+var SnsAction_Encoding = &seZ3g
+var SnsAction_PayloadType = &sJVuF
+
+var SnsNotificationEncoding = &shBb9
+var SnsNotificationEncoding_UTF_8 = &sOfR2
+var SnsNotificationEncoding_BASE64 = &ssE7D
+
+var SnsNotificationPayloadType = &s8utI
+var SnsNotificationPayloadType_HEADERS = &szrs8
+var SnsNotificationPayloadType_CONTENT = &syaiv
+
+var _SnsTopicArn = &sCCH1
+
+var _StatusCode = &sQ7cK
+
+var _StringList = &s8AwC
+var _StringList_member = &sC1Gl
+
+var _StringValue = &sDQwa
+
+var _StringValueList = &sBaxL
+var _StringValueList_member = &sqenh
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TaggableResourceArn = &svEEy
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagList = &svT8A
+var _TagList_member = &suvtv
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_Message = &smGb8
+
+var TlsAuthConfiguration = &sDzNX
+var TlsAuthConfiguration_TrustStore = &s6AaM
+
+var TlsPolicy = &s43IG
+var TlsPolicy_REQUIRED = &sTqM2
+var TlsPolicy_OPTIONAL = &sXkir
+var TlsPolicy_FIPS = &sX2lq
+
+var TrafficPolicy = &s0idw
+var TrafficPolicy_TrafficPolicyName = &suVjL
+var TrafficPolicy_TrafficPolicyId = &slA1v
+var TrafficPolicy_DefaultAction = &s8kH1
+
+var _TrafficPolicyArn = &soa34
+
+var _TrafficPolicyId = &sRTz7
+
+var _TrafficPolicyList = &s5LTG
+var _TrafficPolicyList_member = &sC3fj
+
+var _TrafficPolicyName = &su4AZ
+
+var TrustStore = &shvzK
+var TrustStore_CAContent = &sMUEi
+var TrustStore_CrlContent = &sM0tX
+var TrustStore_KmsKeyArn = &sCpQw
+
+var TrustStoreResponseOption = &sSVbz
+var TrustStoreResponseOption_EXCLUDE = &spv2M
+var TrustStoreResponseOption_INCLUDE = &sIkMC
+
+var ValidationException = &sOfYK
+var ValidationException_Message = &sd9Ix
+var ValidationException_Reason = &sD5fK
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_SECRET_NOT_FOUND = &sar4M
+var ValidationExceptionReason_CANNOT_ACCESS_SECRET = &s9o3Y
+var ValidationExceptionReason_CANNOT_DECRYPT_SECRET = &sDrNV
+var ValidationExceptionReason_SECRET_HAS_INCORRECT_FORMAT = &saSOQ
+
+var _VpcEndpointId = &sFV0Q
+
+var CreateAddonInstanceRequest = &sPRfU
+var CreateAddonInstanceRequest_ClientToken = &sDEla
+var CreateAddonInstanceRequest_AddonSubscriptionId = &sJcO1
+var CreateAddonInstanceRequest_Tags = &sObAB
+
+var CreateAddonInstanceResponse = &sXGPc
+var CreateAddonInstanceResponse_AddonInstanceId = &sqNoH
+
+var CreateAddonSubscriptionRequest = &s4Czq
+var CreateAddonSubscriptionRequest_ClientToken = &sPMAr
+var CreateAddonSubscriptionRequest_AddonName = &sY6P7
+var CreateAddonSubscriptionRequest_Tags = &sQYuo
+
+var CreateAddonSubscriptionResponse = &sKGNe
+var CreateAddonSubscriptionResponse_AddonSubscriptionId = &s4F7N
+
+var CreateAddressListImportJobRequest = &sb1Wp
+var CreateAddressListImportJobRequest_ClientToken = &shSwu
+var CreateAddressListImportJobRequest_AddressListId = &sXGj9
+var CreateAddressListImportJobRequest_Name = &sjc3f
+var CreateAddressListImportJobRequest_ImportDataFormat = &suwL9
+
+var CreateAddressListImportJobResponse = &sufGV
+var CreateAddressListImportJobResponse_JobId = &sGl7b
+var CreateAddressListImportJobResponse_PreSignedUrl = &sdldu
+
+var CreateAddressListRequest = &s4fM9
+var CreateAddressListRequest_ClientToken = &sNOkV
+var CreateAddressListRequest_AddressListName = &sOhLJ
+var CreateAddressListRequest_Tags = &stkOH
+
+var CreateAddressListResponse = &sI26d
+var CreateAddressListResponse_AddressListId = &sFAza
+
+var CreateArchiveRequest = &sMUGb
+var CreateArchiveRequest_ClientToken = &s3f7l
+var CreateArchiveRequest_ArchiveName = &s4Erl
+var CreateArchiveRequest_Retention = &sVYQL
+var CreateArchiveRequest_KmsKeyArn = &sJJtW
+var CreateArchiveRequest_Tags = &sb8Q5
+
+var CreateArchiveResponse = &sCKFH
+var CreateArchiveResponse_ArchiveId = &sQcA9
+
+var CreateIngressPointRequest = &sMeqc
+var CreateIngressPointRequest_ClientToken = &sIUcU
+var CreateIngressPointRequest_IngressPointName = &se6TT
+var CreateIngressPointRequest_Type = &sdKPU
+var CreateIngressPointRequest_RuleSetId = &szkSG
+var CreateIngressPointRequest_TrafficPolicyId = &suIuG
+var CreateIngressPointRequest_IngressPointConfiguration = &sZEAg
+var CreateIngressPointRequest_NetworkConfiguration = &scU4h
+var CreateIngressPointRequest_TlsPolicy = &sxbrB
+var CreateIngressPointRequest_Tags = &szPyT
+
+var CreateIngressPointResponse = &sKYF0
+var CreateIngressPointResponse_IngressPointId = &sFceA
+
+var CreateRelayRequest = &s54fP
+var CreateRelayRequest_ClientToken = &sPTM6
+var CreateRelayRequest_RelayName = &sEMXW
+var CreateRelayRequest_ServerName = &sOE59
+var CreateRelayRequest_ServerPort = &sLAII
+var CreateRelayRequest_Authentication = &s179P
+var CreateRelayRequest_Tags = &suzdj
+
+var CreateRelayResponse = &spZuj
+var CreateRelayResponse_RelayId = &sODc3
+
+var CreateRuleSetRequest = &sRzDR
+var CreateRuleSetRequest_ClientToken = &sDnss
+var CreateRuleSetRequest_RuleSetName = &scjY9
+var CreateRuleSetRequest_Rules = &sgLkx
+var CreateRuleSetRequest_Tags = &sph8Q
+
+var CreateRuleSetResponse = &sOtT3
+var CreateRuleSetResponse_RuleSetId = &s3kkS
+
+var CreateTrafficPolicyRequest = &sDefd
+var CreateTrafficPolicyRequest_ClientToken = &sQTQq
+var CreateTrafficPolicyRequest_TrafficPolicyName = &sVqqf
+var CreateTrafficPolicyRequest_PolicyStatements = &sgKnr
+var CreateTrafficPolicyRequest_DefaultAction = &sJu04
+var CreateTrafficPolicyRequest_MaxMessageSizeBytes = &sNHwm
+var CreateTrafficPolicyRequest_Tags = &sZS1f
+
+var CreateTrafficPolicyResponse = &sDcJQ
+var CreateTrafficPolicyResponse_TrafficPolicyId = &sTQhX
+
+var DeleteAddonInstanceRequest = &sRrY0
+var DeleteAddonInstanceRequest_AddonInstanceId = &sLfge
+
+var DeleteAddonInstanceResponse = &sXMXc
+
+var DeleteAddonSubscriptionRequest = &sHGFf
+var DeleteAddonSubscriptionRequest_AddonSubscriptionId = &snvHD
+
+var DeleteAddonSubscriptionResponse = &sd04r
+
+var DeleteAddressListRequest = &s4eMA
+var DeleteAddressListRequest_AddressListId = &sk5kH
+
+var DeleteAddressListResponse = &sBwEY
+
+var DeleteArchiveRequest = &s1vhX
+var DeleteArchiveRequest_ArchiveId = &scjZg
+
+var DeleteArchiveResponse = &sMqzJ
+
+var DeleteIngressPointRequest = &soFKI
+var DeleteIngressPointRequest_IngressPointId = &sx4wD
+
+var DeleteIngressPointResponse = &sHNBP
+
+var DeleteRelayRequest = &shKbV
+var DeleteRelayRequest_RelayId = &sIyPS
+
+var DeleteRelayResponse = &su9J9
+
+var DeleteRuleSetRequest = &s2ace
+var DeleteRuleSetRequest_RuleSetId = &sTVKO
+
+var DeleteRuleSetResponse = &sALD8
+
+var DeleteTrafficPolicyRequest = &scD5Z
+var DeleteTrafficPolicyRequest_TrafficPolicyId = &snVnO
+
+var DeleteTrafficPolicyResponse = &sScN5
+
+var DeregisterMemberFromAddressListRequest = &s8DAY
+var DeregisterMemberFromAddressListRequest_AddressListId = &spWOU
+var DeregisterMemberFromAddressListRequest_Address = &sBzQY
+
+var DeregisterMemberFromAddressListResponse = &skppn
+
+var GetAddonInstanceRequest = &spxTW
+var GetAddonInstanceRequest_AddonInstanceId = &sAeYN
+
+var GetAddonInstanceResponse = &s1axK
+var GetAddonInstanceResponse_AddonSubscriptionId = &sFV5M
+var GetAddonInstanceResponse_AddonName = &sIJxB
+var GetAddonInstanceResponse_AddonInstanceArn = &sVuow
+var GetAddonInstanceResponse_CreatedTimestamp = &s4pFA
+
+var GetAddonSubscriptionRequest = &sBArm
+var GetAddonSubscriptionRequest_AddonSubscriptionId = &sMh0Z
+
+var GetAddonSubscriptionResponse = &smx6D
+var GetAddonSubscriptionResponse_AddonName = &sDaPX
+var GetAddonSubscriptionResponse_AddonSubscriptionArn = &sfDoO
+var GetAddonSubscriptionResponse_CreatedTimestamp = &sUSBD
+
+var GetAddressListImportJobRequest = &sMC0P
+var GetAddressListImportJobRequest_JobId = &sz00G
+
+var GetAddressListImportJobResponse = &s1ksC
+var GetAddressListImportJobResponse_JobId = &s9X9O
+var GetAddressListImportJobResponse_Name = &s9r2X
+var GetAddressListImportJobResponse_Status = &sAM2z
+var GetAddressListImportJobResponse_PreSignedUrl = &sXPRF
+var GetAddressListImportJobResponse_ImportedItemsCount = &sfIBd
+var GetAddressListImportJobResponse_FailedItemsCount = &sSde7
+var GetAddressListImportJobResponse_ImportDataFormat = &sy19W
+var GetAddressListImportJobResponse_AddressListId = &sw49y
+var GetAddressListImportJobResponse_CreatedTimestamp = &sddWS
+var GetAddressListImportJobResponse_StartTimestamp = &srrtJ
+var GetAddressListImportJobResponse_CompletedTimestamp = &senf3
+var GetAddressListImportJobResponse_Error = &sGpz5
+
+var GetAddressListRequest = &sazfg
+var GetAddressListRequest_AddressListId = &sxdmd
+
+var GetAddressListResponse = &sMmfN
+var GetAddressListResponse_AddressListId = &sOxct
+var GetAddressListResponse_AddressListArn = &sBqp5
+var GetAddressListResponse_AddressListName = &si0BJ
+var GetAddressListResponse_CreatedTimestamp = &seLoy
+var GetAddressListResponse_LastUpdatedTimestamp = &sVET0
+
+var GetArchiveExportRequest = &sJZ7g
+var GetArchiveExportRequest_ExportId = &sVxnv
+
+var GetArchiveExportResponse = &sJonL
+var GetArchiveExportResponse_ArchiveId = &siMSh
+var GetArchiveExportResponse_Filters = &sKVWI
+var GetArchiveExportResponse_FromTimestamp = &s9RGm
+var GetArchiveExportResponse_ToTimestamp = &sR9Pw
+var GetArchiveExportResponse_MaxResults = &spayI
+var GetArchiveExportResponse_ExportDestinationConfiguration = &s5WB2
+var GetArchiveExportResponse_Status = &srxRe
+
+var GetArchiveRequest = &sMiRI
+var GetArchiveRequest_ArchiveId = &sUgEn
+
+var GetArchiveMessageContentRequest = &svFRC
+var GetArchiveMessageContentRequest_ArchivedMessageId = &sDDyb
+
+var GetArchiveMessageContentResponse = &s2i30
+var GetArchiveMessageContentResponse_Body = &soRvc
+
+var GetArchiveMessageRequest = &srQZM
+var GetArchiveMessageRequest_ArchivedMessageId = &srTh6
+
+var GetArchiveMessageResponse = &sZzgH
+var GetArchiveMessageResponse_MessageDownloadLink = &s9uyo
+var GetArchiveMessageResponse_Metadata = &sGbEw
+var GetArchiveMessageResponse_Envelope = &s45YM
+var GetArchiveMessageResponse_Thread = &sKuId
+
+var GetArchiveResponse = &s5KJw
+var GetArchiveResponse_ArchiveId = &sQruh
+var GetArchiveResponse_ArchiveName = &sLaBU
+var GetArchiveResponse_ArchiveArn = &sD8og
+var GetArchiveResponse_ArchiveState = &sdHOd
+var GetArchiveResponse_Retention = &sFABd
+var GetArchiveResponse_CreatedTimestamp = &s0OY5
+var GetArchiveResponse_LastUpdatedTimestamp = &s8z4d
+var GetArchiveResponse_KmsKeyArn = &sUGrM
+
+var GetArchiveSearchRequest = &ssrR1
+var GetArchiveSearchRequest_SearchId = &sfL1v
+
+var GetArchiveSearchResponse = &sxfsK
+var GetArchiveSearchResponse_ArchiveId = &s1LJm
+var GetArchiveSearchResponse_Filters = &sLBb2
+var GetArchiveSearchResponse_FromTimestamp = &sEdiK
+var GetArchiveSearchResponse_ToTimestamp = &sKUtf
+var GetArchiveSearchResponse_MaxResults = &s3EV8
+var GetArchiveSearchResponse_Status = &sbyB9
+
+var GetArchiveSearchResultsRequest = &saMtQ
+var GetArchiveSearchResultsRequest_SearchId = &s6pGB
+
+var GetArchiveSearchResultsResponse = &sPdya
+var GetArchiveSearchResultsResponse_Rows = &sLKvS
+
+var GetIngressPointRequest = &s9usE
+var GetIngressPointRequest_IngressPointId = &s4mbY
+var GetIngressPointRequest_IncludeTrustStoreContents = &sK4J4
+
+var GetIngressPointResponse = &sK6AB
+var GetIngressPointResponse_IngressPointId = &s2Vfe
+var GetIngressPointResponse_IngressPointName = &sZwHe
+var GetIngressPointResponse_IngressPointArn = &sJEko
+var GetIngressPointResponse_Status = &seU0P
+var GetIngressPointResponse_Type = &sR08V
+var GetIngressPointResponse_ARecord = &suMDX
+var GetIngressPointResponse_RuleSetId = &sxzoK
+var GetIngressPointResponse_TrafficPolicyId = &skcwa
+var GetIngressPointResponse_IngressPointAuthConfiguration = &slaiJ
+var GetIngressPointResponse_NetworkConfiguration = &saahP
+var GetIngressPointResponse_TlsPolicy = &sAleg
+var GetIngressPointResponse_CreatedTimestamp = &sgcu2
+var GetIngressPointResponse_LastUpdatedTimestamp = &sQPLM
+
+var GetMemberOfAddressListRequest = &sPFYH
+var GetMemberOfAddressListRequest_AddressListId = &sBRb0
+var GetMemberOfAddressListRequest_Address = &sy8Fa
+
+var GetMemberOfAddressListResponse = &s69Mu
+var GetMemberOfAddressListResponse_Address = &sYLz1
+var GetMemberOfAddressListResponse_CreatedTimestamp = &sk2LT
+
+var GetRelayRequest = &sE8nn
+var GetRelayRequest_RelayId = &sRQBO
+
+var GetRelayResponse = &sJaGj
+var GetRelayResponse_RelayId = &siEhY
+var GetRelayResponse_RelayArn = &sGl6p
+var GetRelayResponse_RelayName = &suLvV
+var GetRelayResponse_ServerName = &sja5X
+var GetRelayResponse_ServerPort = &sBJjE
+var GetRelayResponse_Authentication = &sO1lQ
+var GetRelayResponse_CreatedTimestamp = &smedG
+var GetRelayResponse_LastModifiedTimestamp = &sQ6FD
+
+var GetRuleSetRequest = &sk7xZ
+var GetRuleSetRequest_RuleSetId = &ss0Ue
+
+var GetRuleSetResponse = &sygyj
+var GetRuleSetResponse_RuleSetId = &sON30
+var GetRuleSetResponse_RuleSetArn = &sbnXT
+var GetRuleSetResponse_RuleSetName = &sLydh
+var GetRuleSetResponse_CreatedDate = &suFAY
+var GetRuleSetResponse_LastModificationDate = &sZJAV
+var GetRuleSetResponse_Rules = &spgLL
+
+var GetTrafficPolicyRequest = &sLKyX
+var GetTrafficPolicyRequest_TrafficPolicyId = &so2gW
+
+var GetTrafficPolicyResponse = &s9MED
+var GetTrafficPolicyResponse_TrafficPolicyName = &sUwBg
+var GetTrafficPolicyResponse_TrafficPolicyId = &srI1L
+var GetTrafficPolicyResponse_TrafficPolicyArn = &shntO
+var GetTrafficPolicyResponse_PolicyStatements = &sxdwA
+var GetTrafficPolicyResponse_MaxMessageSizeBytes = &sZ0m3
+var GetTrafficPolicyResponse_DefaultAction = &sGsej
+var GetTrafficPolicyResponse_CreatedTimestamp = &s56DQ
+var GetTrafficPolicyResponse_LastUpdatedTimestamp = &sHgHs
+
+var ListAddonInstancesRequest = &sXqYR
+var ListAddonInstancesRequest_NextToken = &swNXF
+var ListAddonInstancesRequest_PageSize = &siZzs
+
+var ListAddonInstancesResponse = &sElyK
+var ListAddonInstancesResponse_AddonInstances = &sqHI9
+var ListAddonInstancesResponse_NextToken = &sqYOD
+
+var ListAddonSubscriptionsRequest = &s3dPb
+var ListAddonSubscriptionsRequest_NextToken = &sTSuV
+var ListAddonSubscriptionsRequest_PageSize = &siqLD
+
+var ListAddonSubscriptionsResponse = &s2no6
+var ListAddonSubscriptionsResponse_AddonSubscriptions = &sa11Q
+var ListAddonSubscriptionsResponse_NextToken = &stXbA
+
+var ListAddressListImportJobsRequest = &sarZz
+var ListAddressListImportJobsRequest_AddressListId = &sZzmS
+var ListAddressListImportJobsRequest_NextToken = &sbSt0
+var ListAddressListImportJobsRequest_PageSize = &sDrbr
+
+var ListAddressListImportJobsResponse = &sNNrD
+var ListAddressListImportJobsResponse_ImportJobs = &sLphb
+var ListAddressListImportJobsResponse_NextToken = &sl1xY
+
+var ListAddressListsRequest = &sUtZ8
+var ListAddressListsRequest_NextToken = &sGxAp
+var ListAddressListsRequest_PageSize = &sroVX
+
+var ListAddressListsResponse = &sPKCn
+var ListAddressListsResponse_AddressLists = &s5jlw
+var ListAddressListsResponse_NextToken = &sAgUJ
+
+var ListArchiveExportsRequest = &sxsHT
+var ListArchiveExportsRequest_ArchiveId = &sPJHw
+var ListArchiveExportsRequest_NextToken = &scAIg
+var ListArchiveExportsRequest_PageSize = &sadQT
+
+var ListArchiveExportsResponse = &sFnKk
+var ListArchiveExportsResponse_Exports = &sJjwE
+var ListArchiveExportsResponse_NextToken = &sxy94
+
+var ListArchiveSearchesRequest = &sLbjH
+var ListArchiveSearchesRequest_ArchiveId = &s56UZ
+var ListArchiveSearchesRequest_NextToken = &sZwkB
+var ListArchiveSearchesRequest_PageSize = &sHeDz
+
+var ListArchiveSearchesResponse = &scq0z
+var ListArchiveSearchesResponse_Searches = &sLvXC
+var ListArchiveSearchesResponse_NextToken = &snPOn
+
+var ListArchivesRequest = &sCAdJ
+var ListArchivesRequest_NextToken = &sPx9H
+var ListArchivesRequest_PageSize = &sH6JT
+
+var ListArchivesResponse = &sBaji
+var ListArchivesResponse_Archives = &sBp4a
+var ListArchivesResponse_NextToken = &s2htK
+
+var ListIngressPointsRequest = &sSxWp
+var ListIngressPointsRequest_PageSize = &ssY4R
+var ListIngressPointsRequest_NextToken = &sz1W5
+
+var ListIngressPointsResponse = &sITW4
+var ListIngressPointsResponse_IngressPoints = &sZNbi
+var ListIngressPointsResponse_NextToken = &syL8d
+
+var ListMembersOfAddressListRequest = &s3dTw
+var ListMembersOfAddressListRequest_AddressListId = &sLUZJ
+var ListMembersOfAddressListRequest_Filter = &suiAn
+var ListMembersOfAddressListRequest_NextToken = &soG23
+var ListMembersOfAddressListRequest_PageSize = &srrbn
+
+var ListMembersOfAddressListResponse = &spBYm
+var ListMembersOfAddressListResponse_Addresses = &sWPoF
+var ListMembersOfAddressListResponse_NextToken = &sNs5J
+
+var ListRelaysRequest = &sCeCw
+var ListRelaysRequest_PageSize = &sNfte
+var ListRelaysRequest_NextToken = &s4rQE
+
+var ListRelaysResponse = &sRzyp
+var ListRelaysResponse_Relays = &spA0B
+var ListRelaysResponse_NextToken = &sKOpO
+
+var ListRuleSetsRequest = &sY5Zu
+var ListRuleSetsRequest_Filter = &sDKGA
+var ListRuleSetsRequest_NextToken = &sismv
+var ListRuleSetsRequest_PageSize = &sChTg
+
+var ListRuleSetsResponse = &sMVmY
+var ListRuleSetsResponse_RuleSets = &s41bg
+var ListRuleSetsResponse_NextToken = &s1uOk
+
+var ListTagsForResourceRequest = &shTxW
+var ListTagsForResourceRequest_ResourceArn = &scWhG
+
+var ListTagsForResourceResponse = &safXZ
+var ListTagsForResourceResponse_Tags = &sXaSM
+
+var ListTrafficPoliciesRequest = &scIpx
+var ListTrafficPoliciesRequest_PageSize = &s6VTO
+var ListTrafficPoliciesRequest_NextToken = &sJqBM
+
+var ListTrafficPoliciesResponse = &s5NYd
+var ListTrafficPoliciesResponse_TrafficPolicies = &sLo3k
+var ListTrafficPoliciesResponse_NextToken = &sV9O5
+
+var RegisterMemberToAddressListRequest = &sbTnG
+var RegisterMemberToAddressListRequest_AddressListId = &s8MKq
+var RegisterMemberToAddressListRequest_Address = &sp01K
+
+var RegisterMemberToAddressListResponse = &smvh8
+
+var StartAddressListImportJobRequest = &soNwE
+var StartAddressListImportJobRequest_JobId = &snHzE
+
+var StartAddressListImportJobResponse = &s6uCR
+
+var StartArchiveExportRequest = &s0diA
+var StartArchiveExportRequest_ArchiveId = &sREDb
+var StartArchiveExportRequest_Filters = &s5Ogj
+var StartArchiveExportRequest_FromTimestamp = &s8lF5
+var StartArchiveExportRequest_ToTimestamp = &sBmPr
+var StartArchiveExportRequest_MaxResults = &sFV3s
+var StartArchiveExportRequest_ExportDestinationConfiguration = &sd5Pq
+var StartArchiveExportRequest_IncludeMetadata = &sL0FJ
+
+var StartArchiveExportResponse = &st7CZ
+var StartArchiveExportResponse_ExportId = &sNJS4
+
+var StartArchiveSearchRequest = &sU2bQ
+var StartArchiveSearchRequest_ArchiveId = &s4J7z
+var StartArchiveSearchRequest_Filters = &sJaj0
+var StartArchiveSearchRequest_FromTimestamp = &sM94G
+var StartArchiveSearchRequest_ToTimestamp = &s9YOV
+var StartArchiveSearchRequest_MaxResults = &sl2hP
+
+var StartArchiveSearchResponse = &s1f6u
+var StartArchiveSearchResponse_SearchId = &sZcAI
+
+var StopAddressListImportJobRequest = &sQeOx
+var StopAddressListImportJobRequest_JobId = &sOhr5
+
+var StopAddressListImportJobResponse = &sAk24
+
+var StopArchiveExportRequest = &sjTek
+var StopArchiveExportRequest_ExportId = &sposv
+
+var StopArchiveExportResponse = &sZAQT
+
+var StopArchiveSearchRequest = &sog4N
+var StopArchiveSearchRequest_SearchId = &s6gJT
+
+var StopArchiveSearchResponse = &sLGEY
+
+var TagResourceRequest = &sHpCO
+var TagResourceRequest_ResourceArn = &sRXzc
+var TagResourceRequest_Tags = &seLaW
+
+var TagResourceResponse = &suaLD
+
+var UntagResourceRequest = &sHL0K
+var UntagResourceRequest_ResourceArn = &stqNI
+var UntagResourceRequest_TagKeys = &sK3Vp
+
+var UntagResourceResponse = &sR4oi
+
+var UpdateArchiveRequest = &sKdle
+var UpdateArchiveRequest_ArchiveId = &sv2MG
+var UpdateArchiveRequest_ArchiveName = &sRNrf
+var UpdateArchiveRequest_Retention = &sFdHT
+
+var UpdateArchiveResponse = &s4Xps
+
+var UpdateIngressPointRequest = &ssL2S
+var UpdateIngressPointRequest_IngressPointId = &smbWP
+var UpdateIngressPointRequest_IngressPointName = &sXe78
+var UpdateIngressPointRequest_StatusToUpdate = &seOpa
+var UpdateIngressPointRequest_RuleSetId = &scP5R
+var UpdateIngressPointRequest_TrafficPolicyId = &s0TRF
+var UpdateIngressPointRequest_IngressPointConfiguration = &sGG6S
+var UpdateIngressPointRequest_TlsPolicy = &sn5kp
+
+var UpdateIngressPointResponse = &sKjcO
+
+var UpdateRelayRequest = &swQUA
+var UpdateRelayRequest_RelayId = &sEg4R
+var UpdateRelayRequest_RelayName = &sTmll
+var UpdateRelayRequest_ServerName = &sYZST
+var UpdateRelayRequest_ServerPort = &s1hmW
+var UpdateRelayRequest_Authentication = &s4w0v
+
+var UpdateRelayResponse = &syUcl
+
+var UpdateRuleSetRequest = &sMeNW
+var UpdateRuleSetRequest_RuleSetId = &sbjJ6
+var UpdateRuleSetRequest_RuleSetName = &s5V8X
+var UpdateRuleSetRequest_Rules = &sm1sM
+
+var UpdateRuleSetResponse = &sfjas
+
+var UpdateTrafficPolicyRequest = &stREh
+var UpdateTrafficPolicyRequest_TrafficPolicyId = &sJr2r
+var UpdateTrafficPolicyRequest_TrafficPolicyName = &sEIO3
+var UpdateTrafficPolicyRequest_PolicyStatements = &s0GEA
+var UpdateTrafficPolicyRequest_DefaultAction = &sTGBi
+var UpdateTrafficPolicyRequest_MaxMessageSizeBytes = &sdkOh
+
+var UpdateTrafficPolicyResponse = &sTRZ2
+
+var MailManagerSvc = &smithy.ServiceSchema{Schema: &sxMTG, Version: "2023-10-17"}

@@ -23,6 +23,77 @@ func (ActorTokenContentType) Values() []ActorTokenContentType {
 	}
 }
 
+type AgentInsightStoreEnablementStatus string
+
+// Enum values for AgentInsightStoreEnablementStatus
+const (
+	AgentInsightStoreEnablementStatusEnabled  AgentInsightStoreEnablementStatus = "ENABLED"
+	AgentInsightStoreEnablementStatusDisabled AgentInsightStoreEnablementStatus = "DISABLED"
+)
+
+// Values returns all known values for AgentInsightStoreEnablementStatus. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AgentInsightStoreEnablementStatus) Values() []AgentInsightStoreEnablementStatus {
+	return []AgentInsightStoreEnablementStatus{
+		"ENABLED",
+		"DISABLED",
+	}
+}
+
+type AgentInsightStoreEncryptionMode string
+
+// Enum values for AgentInsightStoreEncryptionMode
+const (
+	AgentInsightStoreEncryptionModeAwsOwnedKmsKey     AgentInsightStoreEncryptionMode = "AWS_OWNED_KMS_KEY"
+	AgentInsightStoreEncryptionModeCustomerManagedKms AgentInsightStoreEncryptionMode = "CUSTOMER_MANAGED_KMS"
+)
+
+// Values returns all known values for AgentInsightStoreEncryptionMode. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AgentInsightStoreEncryptionMode) Values() []AgentInsightStoreEncryptionMode {
+	return []AgentInsightStoreEncryptionMode{
+		"AWS_OWNED_KMS_KEY",
+		"CUSTOMER_MANAGED_KMS",
+	}
+}
+
+type AgentInsightStoreStatus string
+
+// Enum values for AgentInsightStoreStatus
+const (
+	AgentInsightStoreStatusActive AgentInsightStoreStatus = "ACTIVE"
+	// The Store is applying a requested change asynchronously. After an encryption
+	// update, its existing Insights are being re-encrypted under its key, and they
+	// stay readable.
+	AgentInsightStoreStatusUpdating AgentInsightStoreStatus = "UPDATING"
+	// The Store is retained but accepts no eligible output, and Insight cleanup is
+	// complete.
+	AgentInsightStoreStatusInactive AgentInsightStoreStatus = "INACTIVE"
+	// The Store requires customer intervention, and failureReason says what failed.
+	// After a failed encryption update, another encryption update retries it and a
+	// disable is also accepted; after a failed disable, a disable retries it.
+	AgentInsightStoreStatusError AgentInsightStoreStatus = "ERROR"
+)
+
+// Values returns all known values for AgentInsightStoreStatus. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AgentInsightStoreStatus) Values() []AgentInsightStoreStatus {
+	return []AgentInsightStoreStatus{
+		"ACTIVE",
+		"UPDATING",
+		"INACTIVE",
+		"ERROR",
+	}
+}
+
 type AgentManagedRuntimeType string
 
 // Enum values for AgentManagedRuntimeType
@@ -47,6 +118,25 @@ func (AgentManagedRuntimeType) Values() []AgentManagedRuntimeType {
 		"PYTHON_3_13",
 		"PYTHON_3_14",
 		"NODE_22",
+	}
+}
+
+type AgentRuntimeArchitecture string
+
+// Enum values for AgentRuntimeArchitecture
+const (
+	AgentRuntimeArchitectureArm64 AgentRuntimeArchitecture = "ARM64"
+	AgentRuntimeArchitectureX8664 AgentRuntimeArchitecture = "X86_64"
+)
+
+// Values returns all known values for AgentRuntimeArchitecture. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AgentRuntimeArchitecture) Values() []AgentRuntimeArchitecture {
+	return []AgentRuntimeArchitecture{
+		"ARM64",
+		"X86_64",
 	}
 }
 
@@ -79,6 +169,31 @@ func (AgentRuntimeEndpointStatus) Values() []AgentRuntimeEndpointStatus {
 	}
 }
 
+type AgentRuntimeQuarantineStatus string
+
+// Enum values for AgentRuntimeQuarantineStatus
+const (
+	// Quarantine is being applied.
+	AgentRuntimeQuarantineStatusQuarantining AgentRuntimeQuarantineStatus = "QUARANTINING"
+	// The resource is quarantined and can't be invoked.
+	AgentRuntimeQuarantineStatusQuarantined AgentRuntimeQuarantineStatus = "QUARANTINED"
+	// The quarantine is being lifted.
+	AgentRuntimeQuarantineStatusUnquarantining AgentRuntimeQuarantineStatus = "UNQUARANTINING"
+)
+
+// Values returns all known values for AgentRuntimeQuarantineStatus. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AgentRuntimeQuarantineStatus) Values() []AgentRuntimeQuarantineStatus {
+	return []AgentRuntimeQuarantineStatus{
+		"QUARANTINING",
+		"QUARANTINED",
+		"UNQUARANTINING",
+	}
+}
+
 type AgentRuntimeStatus string
 
 // Enum values for AgentRuntimeStatus
@@ -105,6 +220,48 @@ func (AgentRuntimeStatus) Values() []AgentRuntimeStatus {
 		"READY",
 		"DELETING",
 		"DELETE_FAILED",
+	}
+}
+
+type AmazonPayEnvironmentType string
+
+// Enum values for AmazonPayEnvironmentType
+const (
+	// Production (pay-api.amazon.com).
+	AmazonPayEnvironmentTypeLive AmazonPayEnvironmentType = "LIVE"
+	// Test (pay-api.amazon.com/sandbox).
+	AmazonPayEnvironmentTypeSandbox AmazonPayEnvironmentType = "SANDBOX"
+)
+
+// Values returns all known values for AmazonPayEnvironmentType. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AmazonPayEnvironmentType) Values() []AmazonPayEnvironmentType {
+	return []AmazonPayEnvironmentType{
+		"LIVE",
+		"SANDBOX",
+	}
+}
+
+type AmazonPayRegionType string
+
+// Enum values for AmazonPayRegionType
+const (
+	// North America (pay-api.amazon.com).
+	AmazonPayRegionTypeNa AmazonPayRegionType = "NA"
+	// Europe (pay-api.amazon.eu).
+	AmazonPayRegionTypeEu AmazonPayRegionType = "EU"
+)
+
+// Values returns all known values for AmazonPayRegionType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AmazonPayRegionType) Values() []AmazonPayRegionType {
+	return []AmazonPayRegionType{
+		"NA",
+		"EU",
 	}
 }
 
@@ -309,6 +466,25 @@ func (CapacityReservationPreference) Values() []CapacityReservationPreference {
 		"capacity-reservations-only",
 		"open",
 		"none",
+	}
+}
+
+type CircuitBreakerMode string
+
+// Enum values for CircuitBreakerMode
+const (
+	CircuitBreakerModeEnabled  CircuitBreakerMode = "ENABLED"
+	CircuitBreakerModeDisabled CircuitBreakerMode = "DISABLED"
+)
+
+// Values returns all known values for CircuitBreakerMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CircuitBreakerMode) Values() []CircuitBreakerMode {
+	return []CircuitBreakerMode{
+		"ENABLED",
+		"DISABLED",
 	}
 }
 
@@ -563,6 +739,7 @@ const (
 	CredentialProviderTypeApiKey               CredentialProviderType = "API_KEY"
 	CredentialProviderTypeCallerIamCredentials CredentialProviderType = "CALLER_IAM_CREDENTIALS"
 	CredentialProviderTypeJwtPassthrough       CredentialProviderType = "JWT_PASSTHROUGH"
+	CredentialProviderTypeJwtSvid              CredentialProviderType = "JWT_SVID"
 )
 
 // Values returns all known values for CredentialProviderType. Note that this can
@@ -576,6 +753,7 @@ func (CredentialProviderType) Values() []CredentialProviderType {
 		"API_KEY",
 		"CALLER_IAM_CREDENTIALS",
 		"JWT_PASSTHROUGH",
+		"JWT_SVID",
 	}
 }
 
@@ -896,6 +1074,30 @@ func (EvaluatorType) Values() []EvaluatorType {
 	}
 }
 
+type ExampleField string
+
+// Enum values for ExampleField
+const (
+	//  The example has turns .
+	ExampleFieldTurns ExampleField = "TURNS"
+	//  The example has input .
+	ExampleFieldInput ExampleField = "INPUT"
+	//  The example has actor_profile .
+	ExampleFieldActorProfile ExampleField = "ACTOR_PROFILE"
+)
+
+// Values returns all known values for ExampleField. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ExampleField) Values() []ExampleField {
+	return []ExampleField{
+		"TURNS",
+		"INPUT",
+		"ACTOR_PROFILE",
+	}
+}
+
 type ExceptionLevel string
 
 // Enum values for ExceptionLevel
@@ -929,6 +1131,36 @@ func (ExtractionType) Values() []ExtractionType {
 	return []ExtractionType{
 		"LLM_INFERRED",
 		"STRICTLY_CONSISTENT",
+	}
+}
+
+type FallbackError string
+
+// Enum values for FallbackError
+const (
+	// The gateway could not establish a connection to the destination (connection
+	// refused/reset, or connection timeout) — the attempt never reached the provider.
+	// Feeds the circuit breaker.
+	FallbackErrorConnectionError FallbackError = "CONNECTION_ERROR"
+	// The destination accepted the connection but did not return the first response
+	// byte within firstByteTimeoutMilliseconds; the attempt is abandoned before any
+	// byte reaches the client. Feeds the circuit breaker.
+	FallbackErrorFirstByteTimeout FallbackError = "FIRST_BYTE_TIMEOUT"
+	// Gateway-side: the target could not be routed to (target missing, or it does not
+	// support the request's API path). Deterministic — advances the chain but does NOT
+	// feed the breaker.
+	FallbackErrorUnroutable FallbackError = "UNROUTABLE"
+)
+
+// Values returns all known values for FallbackError. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FallbackError) Values() []FallbackError {
+	return []FallbackError{
+		"CONNECTION_ERROR",
+		"FIRST_BYTE_TIMEOUT",
+		"UNROUTABLE",
 	}
 }
 
@@ -1388,6 +1620,31 @@ func (KeyType) Values() []KeyType {
 	}
 }
 
+type ListingFailureMode string
+
+// Enum values for ListingFailureMode
+const (
+	// The gateway stops listing at the failed target and returns an error without a
+	// pagination cursor. Targets after the failed target aren't listed.
+	ListingFailureModeFailFast ListingFailureMode = "FAIL_FAST"
+	// The gateway skips the failed target and continues listing the remaining
+	// targets. The response that skips a target returns no items for that target,
+	// includes a pagination cursor, and identifies the skipped target in
+	// _meta.skippedTargets .
+	ListingFailureModeSkipFailed ListingFailureMode = "SKIP_FAILED"
+)
+
+// Values returns all known values for ListingFailureMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ListingFailureMode) Values() []ListingFailureMode {
+	return []ListingFailureMode{
+		"FAIL_FAST",
+		"SKIP_FAILED",
+	}
+}
+
 type ListingMode string
 
 // Enum values for ListingMode
@@ -1404,6 +1661,25 @@ func (ListingMode) Values() []ListingMode {
 	return []ListingMode{
 		"DEFAULT",
 		"DYNAMIC",
+	}
+}
+
+type MatchOperator string
+
+// Enum values for MatchOperator
+const (
+	MatchOperatorStringEquals MatchOperator = "StringEquals"
+	MatchOperatorStringLike   MatchOperator = "StringLike"
+)
+
+// Values returns all known values for MatchOperator. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (MatchOperator) Values() []MatchOperator {
+	return []MatchOperator{
+		"StringEquals",
+		"StringLike",
 	}
 }
 
@@ -1539,6 +1815,25 @@ func (Monitoring) Values() []Monitoring {
 	}
 }
 
+type NestedVirtualization string
+
+// Enum values for NestedVirtualization
+const (
+	NestedVirtualizationEnabled  NestedVirtualization = "ENABLED"
+	NestedVirtualizationDisabled NestedVirtualization = "DISABLED"
+)
+
+// Values returns all known values for NestedVirtualization. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NestedVirtualization) Values() []NestedVirtualization {
+	return []NestedVirtualization{
+		"ENABLED",
+		"DISABLED",
+	}
+}
+
 type NetworkMode string
 
 // Enum values for NetworkMode
@@ -1576,6 +1871,24 @@ func (OAuthGrantType) Values() []OAuthGrantType {
 		"CLIENT_CREDENTIALS",
 		"AUTHORIZATION_CODE",
 		"TOKEN_EXCHANGE",
+	}
+}
+
+type OnBehalfOfClientAuthenticationMethod string
+
+// Enum values for OnBehalfOfClientAuthenticationMethod
+const (
+	OnBehalfOfClientAuthenticationMethodNoClient OnBehalfOfClientAuthenticationMethod = "NO_CLIENT"
+)
+
+// Values returns all known values for OnBehalfOfClientAuthenticationMethod. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (OnBehalfOfClientAuthenticationMethod) Values() []OnBehalfOfClientAuthenticationMethod {
+	return []OnBehalfOfClientAuthenticationMethod{
+		"NO_CLIENT",
 	}
 }
 
@@ -1784,6 +2097,13 @@ type PaymentConnectorType string
 const (
 	PaymentConnectorTypeCoinbaseCdp PaymentConnectorType = "CoinbaseCDP"
 	PaymentConnectorTypeStripePrivy PaymentConnectorType = "StripePrivy"
+	// A Stripe payment connector.
+	PaymentConnectorTypeStripe PaymentConnectorType = "Stripe"
+	// A PayPal payment connector.
+	PaymentConnectorTypePaypal PaymentConnectorType = "PayPal"
+	// An Amazon Pay payment connector.
+	PaymentConnectorTypeAmazonPay  PaymentConnectorType = "AmazonPay"
+	PaymentConnectorTypeAwsBilling PaymentConnectorType = "AwsBilling"
 )
 
 // Values returns all known values for PaymentConnectorType. Note that this can be
@@ -1794,6 +2114,10 @@ func (PaymentConnectorType) Values() []PaymentConnectorType {
 	return []PaymentConnectorType{
 		"CoinbaseCDP",
 		"StripePrivy",
+		"Stripe",
+		"PayPal",
+		"AmazonPay",
+		"AwsBilling",
 	}
 }
 
@@ -1805,6 +2129,23 @@ const (
 	PaymentCredentialProviderVendorTypeCoinbaseCDP PaymentCredentialProviderVendorType = "CoinbaseCDP"
 	// Stripe and Privy.
 	PaymentCredentialProviderVendorTypeStripePrivy PaymentCredentialProviderVendorType = "StripePrivy"
+	// Stripe - the merchant's own Stripe account, called with a restricted key the
+	// merchant creates in the Stripe Dashboard.
+	// https://docs.stripe.com/keys/restricted-api-keys
+	PaymentCredentialProviderVendorTypeStripe PaymentCredentialProviderVendorType = "Stripe"
+	// PayPal - the merchant's own PayPal REST app, called with a
+	// clientId/clientSecret the merchant creates in the PayPal Developer Dashboard.
+	// AgentCore mints a short-lived OAuth2 access token from these credentials when
+	// you request a token. https://developer.paypal.com/api/rest/
+	PaymentCredentialProviderVendorTypePayPal PaymentCredentialProviderVendorType = "PayPal"
+	// Amazon Pay - AgentCore is a hosted Solution Provider (SP). The merchant grants
+	// SP access in Seller Central and shares merchantId, storeId, and its MWSAuthToken
+	// (or the delegated token from the V2 authorization-token exchange). AgentCore
+	// exchanges an MWSAuthToken, signs each API call with its own SP key
+	// (AMZN-PAY-RSASSA-PSS-V2), and sends the delegated token in the
+	// X-Amz-Pay-AuthToken header.
+	// https://developer.amazon.com/docs/amazon-pay-registration/token-exchange.html
+	PaymentCredentialProviderVendorTypeAmazonPay PaymentCredentialProviderVendorType = "AmazonPay"
 )
 
 // Values returns all known values for PaymentCredentialProviderVendorType. Note
@@ -1816,6 +2157,9 @@ func (PaymentCredentialProviderVendorType) Values() []PaymentCredentialProviderV
 	return []PaymentCredentialProviderVendorType{
 		"CoinbaseCDP",
 		"StripePrivy",
+		"Stripe",
+		"PayPal",
+		"AmazonPay",
 	}
 }
 
@@ -1864,6 +2208,27 @@ func (PaymentsAuthorizerType) Values() []PaymentsAuthorizerType {
 	return []PaymentsAuthorizerType{
 		"CUSTOM_JWT",
 		"AWS_IAM",
+	}
+}
+
+type PayPalEnvironmentType string
+
+// Enum values for PayPalEnvironmentType
+const (
+	// The PayPal production environment.
+	PayPalEnvironmentTypeLive PayPalEnvironmentType = "LIVE"
+	// The PayPal sandbox environment, for testing.
+	PayPalEnvironmentTypeSandbox PayPalEnvironmentType = "SANDBOX"
+)
+
+// Values returns all known values for PayPalEnvironmentType. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PayPalEnvironmentType) Values() []PayPalEnvironmentType {
+	return []PayPalEnvironmentType{
+		"LIVE",
+		"SANDBOX",
 	}
 }
 
@@ -1938,6 +2303,36 @@ func (PolicyGenerationStatus) Values() []PolicyGenerationStatus {
 	}
 }
 
+type PolicyInformationProviderParameterTypeName string
+
+// Enum values for PolicyInformationProviderParameterTypeName
+const (
+	PolicyInformationProviderParameterTypeNameString  PolicyInformationProviderParameterTypeName = "string"
+	PolicyInformationProviderParameterTypeNameInteger PolicyInformationProviderParameterTypeName = "integer"
+	PolicyInformationProviderParameterTypeNameLong    PolicyInformationProviderParameterTypeName = "long"
+	PolicyInformationProviderParameterTypeNameBool    PolicyInformationProviderParameterTypeName = "bool"
+	PolicyInformationProviderParameterTypeNameDecimal PolicyInformationProviderParameterTypeName = "decimal"
+	PolicyInformationProviderParameterTypeNameSet     PolicyInformationProviderParameterTypeName = "set"
+	PolicyInformationProviderParameterTypeNameRecord  PolicyInformationProviderParameterTypeName = "record"
+)
+
+// Values returns all known values for PolicyInformationProviderParameterTypeName.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PolicyInformationProviderParameterTypeName) Values() []PolicyInformationProviderParameterTypeName {
+	return []PolicyInformationProviderParameterTypeName{
+		"string",
+		"integer",
+		"long",
+		"bool",
+		"decimal",
+		"set",
+		"record",
+	}
+}
+
 type PolicyStatus string
 
 // Enum values for PolicyStatus
@@ -2005,6 +2400,25 @@ func (PrincipalMatchOperator) Values() []PrincipalMatchOperator {
 	}
 }
 
+type PrivilegeMode string
+
+// Enum values for PrivilegeMode
+const (
+	PrivilegeModeStandard   PrivilegeMode = "STANDARD"
+	PrivilegeModePrivileged PrivilegeMode = "PRIVILEGED"
+)
+
+// Values returns all known values for PrivilegeMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PrivilegeMode) Values() []PrivilegeMode {
+	return []PrivilegeMode{
+		"STANDARD",
+		"PRIVILEGED",
+	}
+}
+
 type Provider string
 
 // Enum values for Provider
@@ -2025,6 +2439,23 @@ func (Provider) Values() []Provider {
 		"DeepEval",
 		"AutoEval",
 		"Custom",
+	}
+}
+
+type RecordExpiryAction string
+
+// Enum values for RecordExpiryAction
+const (
+	RecordExpiryActionRemove RecordExpiryAction = "REMOVE"
+)
+
+// Values returns all known values for RecordExpiryAction. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RecordExpiryAction) Values() []RecordExpiryAction {
+	return []RecordExpiryAction{
+		"REMOVE",
 	}
 }
 
@@ -2163,6 +2594,25 @@ func (ResourceType) Values() []ResourceType {
 	return []ResourceType{
 		"SYSTEM",
 		"CUSTOM",
+	}
+}
+
+type ResponseInterceptionMode string
+
+// Enum values for ResponseInterceptionMode
+const (
+	ResponseInterceptionModeBuffered ResponseInterceptionMode = "BUFFERED"
+	ResponseInterceptionModeStream   ResponseInterceptionMode = "STREAM"
+)
+
+// Values returns all known values for ResponseInterceptionMode. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ResponseInterceptionMode) Values() []ResponseInterceptionMode {
+	return []ResponseInterceptionMode{
+		"BUFFERED",
+		"STREAM",
 	}
 }
 
@@ -2367,6 +2817,25 @@ func (Status) Values() []Status {
 		"READY",
 		"DELETING",
 		"DELETE_FAILED",
+	}
+}
+
+type SvidSigningAlgorithm string
+
+// Enum values for SvidSigningAlgorithm
+const (
+	SvidSigningAlgorithmRs256 SvidSigningAlgorithm = "RS256"
+	SvidSigningAlgorithmEs384 SvidSigningAlgorithm = "ES384"
+)
+
+// Values returns all known values for SvidSigningAlgorithm. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SvidSigningAlgorithm) Values() []SvidSigningAlgorithm {
+	return []SvidSigningAlgorithm{
+		"RS256",
+		"ES384",
 	}
 }
 

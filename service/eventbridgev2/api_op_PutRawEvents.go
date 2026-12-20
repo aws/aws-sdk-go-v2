@@ -11,6 +11,14 @@ import (
 )
 
 // Publishes pre-shaped events to an event bus.
+//
+// The total size of all event entries in a request must not exceed 1 MB
+// (1,048,576 bytes), including the Data payload and the keys and values of
+// Metadata for each entry. The limit applies to the request as a whole, not to
+// individual entries.
+//
+// If you exceed the limit, the request fails with InvalidInputException , and the
+// service doesn't publish any of the entries in the request.
 func (c *Client) PutRawEvents(ctx context.Context, params *PutRawEventsInput, optFns ...func(*Options)) (*PutRawEventsOutput, error) {
 	if params == nil {
 		params = &PutRawEventsInput{}
@@ -62,7 +70,9 @@ func (v *PutRawEventsInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.DeduplicationConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializePutRawEventsRequestEntryList(s, schemas.PutRawEventsRequest_Entries, v.Entries)
+	if v.Entries != nil {
+		serializePutRawEventsRequestEntryList(s, schemas.PutRawEventsRequest_Entries, v.Entries)
+	}
 	if v.EventBusArn != nil {
 		s.WriteString(schemas.PutRawEventsRequest_EventBusArn, *v.EventBusArn)
 	}
@@ -99,7 +109,9 @@ func (v *PutRawEventsOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *PutRawEventsOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializePutRawEventsResultEntryList(s, schemas.PutRawEventsResponse_Entries, v.Entries)
+	if v.Entries != nil {
+		serializePutRawEventsResultEntryList(s, schemas.PutRawEventsResponse_Entries, v.Entries)
+	}
 	if v.FailedEntryCount != 0 {
 		s.WriteInt32(schemas.PutRawEventsResponse_FailedEntryCount, v.FailedEntryCount)
 	}

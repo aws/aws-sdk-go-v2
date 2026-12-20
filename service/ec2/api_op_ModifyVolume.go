@@ -4,7 +4,9 @@ package ec2
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
@@ -62,33 +64,43 @@ type ModifyVolumeInput struct {
 	// UnauthorizedOperation .
 	DryRun *bool
 
-	// The target IOPS rate of the volume. This parameter is valid only for gp3 , io1 ,
-	// and io2 volumes.
+	// The target IOPS rate of the volume. This parameter is valid only for gp3 , gp3a
+	// , io1 , io2 , and io2a volumes.
 	//
 	// The following are the supported values for each volume type:
 	//
 	//   - gp3 : 3,000 - 80,000 IOPS
 	//
+	//   - gp3a : 1,000 - 80,000 IOPS
+	//
 	//   - io1 : 100 - 64,000 IOPS
 	//
 	//   - io2 : 100 - 256,000 IOPS
 	//
+	//   - io2a : 100 - 256,000 IOPS
+	//
 	// [Instances built on the Nitro System]can support up to 256,000 IOPS. Other instances can support up to 32,000 IOPS.
 	//
 	// Default: The existing value is retained if you keep the same volume type. If
-	// you change the volume type to io1 , io2 , or gp3 , the default is 3,000.
+	// you change the volume type to io1 , io2 , io2a , gp3 , or gp3a , the default is
+	// 3,000.
 	//
 	// [Instances built on the Nitro System]: https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html
 	Iops *int32
 
 	// Specifies whether to enable Amazon EBS Multi-Attach. If you enable
 	// Multi-Attach, you can attach the volume to up to 16 [Nitro-based instances]in the same Availability
-	// Zone. This parameter is supported with io1 and io2 volumes only. For more
-	// information, see [Amazon EBS Multi-Attach]in the Amazon EBS User Guide.
+	// Zone. This parameter is supported with io1 , io2 , and io2a volumes only. For
+	// more information, see [Amazon EBS Multi-Attach]in the Amazon EBS User Guide.
 	//
 	// [Amazon EBS Multi-Attach]: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html
 	// [Nitro-based instances]: https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html
 	MultiAttachEnabled *bool
+
+	// The Multi-Availability Zone configuration for the volume. To move the standby
+	// replica to a different Availability Zone, specify the new standby Availability
+	// Zone in StandbyAvailabilityZones .
+	MultiAvailabilityZoneConfiguration *types.MultiAvailabilityZoneVolumeConfigurationModifyRequest
 
 	// The target size of the volume, in GiB. The target volume size must be greater
 	// than or equal to the existing size of the volume.
@@ -99,9 +111,13 @@ type ModifyVolumeInput struct {
 	//
 	//   - gp3 : 1 - 65,536 GiB
 	//
+	//   - gp3a : 1 - 65,536 GiB
+	//
 	//   - io1 : 4 - 16,384 GiB
 	//
 	//   - io2 : 4 - 65,536 GiB
+	//
+	//   - io2a : 4 - 65,536 GiB
 	//
 	//   - st1 and sc1 : 125 - 16,384 GiB
 	//
@@ -111,13 +127,33 @@ type ModifyVolumeInput struct {
 	Size *int32
 
 	// The target throughput of the volume, in MiB/s. This parameter is valid only for
-	// gp3 volumes. The maximum value is 2,000.
+	// gp3 and gp3a volumes. The maximum value is 2,000.
 	//
 	// Default: The existing value is retained if the source and target volume type is
-	// gp3 . Otherwise, the default value is 125.
+	// gp3 or gp3a . Otherwise, the default value is 125.
 	//
 	// Valid Range: Minimum value of 125. Maximum value of 2,000.
 	Throughput *int32
+
+	// Specifies whether the volume reports TRIM support to the operating system when
+	// the volume is attached to an EC2 instance. Amazon EBS applies this intent only
+	// when the volume attaches to an EC2 instance, and TRIM support on the volume
+	// stays the same for the life of the attachment. To check whether an attached
+	// volume is reporting TRIM support, use TrimState in the attachments of the
+	// volume using DescribeVolumes . Volumes created from a snapshot don't inherit the
+	// source volume's setting. For more information, see [Amazon EBS TRIM]in the Amazon EBS User Guide.
+	//
+	// If you use ModifyVolume to change this setting, you must detach and reattach
+	// the volume to the EC2 instance.
+	//
+	// Valid values:
+	//
+	//   - enabled : The volume reports TRIM support to the operating system.
+	//
+	//   - disabled : The volume does not report TRIM support to the operating system.
+	//
+	// [Amazon EBS TRIM]: https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html
+	TrimOnAttach types.TrimOnAttach
 
 	// The target EBS volume type of the volume. For more information, see [Amazon EBS volume types] in the
 	// Amazon EBS User Guide.
@@ -128,6 +164,44 @@ type ModifyVolumeInput struct {
 	VolumeType types.VolumeType
 
 	noSmithyDocumentSerde
+}
+
+func (v *ModifyVolumeInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyVolumeRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyVolumeInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.ModifyVolumeRequest_DryRun, *v.DryRun)
+	}
+	if v.Iops != nil {
+		s.WriteInt32(schemas.ModifyVolumeRequest_Iops, *v.Iops)
+	}
+	if v.MultiAttachEnabled != nil {
+		s.WriteBool(schemas.ModifyVolumeRequest_MultiAttachEnabled, *v.MultiAttachEnabled)
+	}
+	if v.MultiAvailabilityZoneConfiguration != nil {
+		s.WriteStruct(schemas.ModifyVolumeRequest_MultiAvailabilityZoneConfiguration)
+		v.MultiAvailabilityZoneConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Size != nil {
+		s.WriteInt32(schemas.ModifyVolumeRequest_Size, *v.Size)
+	}
+	if v.Throughput != nil {
+		s.WriteInt32(schemas.ModifyVolumeRequest_Throughput, *v.Throughput)
+	}
+	if v.TrimOnAttach != "" {
+		s.WriteString(schemas.ModifyVolumeRequest_TrimOnAttach, string(v.TrimOnAttach))
+	}
+	if v.VolumeId != nil {
+		s.WriteString(schemas.ModifyVolumeRequest_VolumeId, *v.VolumeId)
+	}
+	if v.VolumeType != "" {
+		s.WriteString(schemas.ModifyVolumeRequest_VolumeType, string(v.VolumeType))
+	}
 }
 
 type ModifyVolumeOutput struct {
@@ -141,13 +215,34 @@ type ModifyVolumeOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *ModifyVolumeOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModifyVolumeResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModifyVolumeOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.VolumeModification != nil {
+		s.WriteStruct(schemas.ModifyVolumeResult_VolumeModification)
+		v.VolumeModification.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ModifyVolumeOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModifyVolumeResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModifyVolumeResult_VolumeModification:
+			v.VolumeModification = &types.VolumeModification{}
+			return v.VolumeModification.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationModifyVolumeMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsEc2query_serializeOpModifyVolume{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyVolume, schemas.ModifyVolumeRequest, schemas.ModifyVolumeResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpModifyVolume{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.ModifyVolume, schemas.ModifyVolumeRequest, schemas.ModifyVolumeResult), output: &ModifyVolumeOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

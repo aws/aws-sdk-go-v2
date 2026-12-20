@@ -606,6 +606,20 @@ func TestCheckRequestSnapshot_CreateLifecyclePolicy(t *testing.T) {
 					TargetRegion: ptr.String("__TargetRegion__"),
 				},
 			},
+			CrossRegionCopyConfiguration: &types.CrossRegionCopyConfiguration{
+				CopyInterval: &types.CopyInterval{
+					Interval:     ptr.Int32(1),
+					IntervalUnit: types.CopyIntervalUnitValues("HOURS"),
+				},
+				Destinations: []types.CrossRegionCopyTarget{
+					{
+						TargetRegion: ptr.String("__TargetRegion__"),
+					},
+					{
+						TargetRegion: ptr.String("__TargetRegion__"),
+					},
+				},
+			},
 			ExtendDeletion: ptr.Bool(true),
 			Exclusions: &types.Exclusions{
 				ExcludeBootVolumes: ptr.Bool(true),
@@ -629,6 +643,7 @@ func TestCheckRequestSnapshot_CreateLifecyclePolicy(t *testing.T) {
 			"key0": "__Value__",
 		},
 		DefaultPolicy:  types.DefaultPolicyTypeValues("VOLUME"),
+		PolicyClass:    types.PolicyClassValues("MULTI_AVAILABILITY_ZONE_POLICY"),
 		CreateInterval: ptr.Int32(1),
 		RetainInterval: ptr.Int32(1),
 		CopyTags:       ptr.Bool(true),
@@ -639,6 +654,20 @@ func TestCheckRequestSnapshot_CreateLifecyclePolicy(t *testing.T) {
 			},
 			{
 				TargetRegion: ptr.String("__TargetRegion__"),
+			},
+		},
+		CrossRegionCopyConfiguration: &types.CrossRegionCopyConfiguration{
+			CopyInterval: &types.CopyInterval{
+				Interval:     ptr.Int32(1),
+				IntervalUnit: types.CopyIntervalUnitValues("HOURS"),
+			},
+			Destinations: []types.CrossRegionCopyTarget{
+				{
+					TargetRegion: ptr.String("__TargetRegion__"),
+				},
+				{
+					TargetRegion: ptr.String("__TargetRegion__"),
+				},
 			},
 		},
 		Exclusions: &types.Exclusions{
@@ -729,6 +758,7 @@ func TestCheckRequestSnapshot_GetLifecyclePolicies(t *testing.T) {
 			"__Member__",
 		},
 		DefaultPolicyType: types.DefaultPoliciesTypeValues("VOLUME"),
+		PolicyClass:       types.PolicyClassValues("MULTI_AVAILABILITY_ZONE_POLICY"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1270,6 +1300,20 @@ func TestCheckRequestSnapshot_UpdateLifecyclePolicy(t *testing.T) {
 					TargetRegion: ptr.String("__TargetRegion__"),
 				},
 			},
+			CrossRegionCopyConfiguration: &types.CrossRegionCopyConfiguration{
+				CopyInterval: &types.CopyInterval{
+					Interval:     ptr.Int32(1),
+					IntervalUnit: types.CopyIntervalUnitValues("HOURS"),
+				},
+				Destinations: []types.CrossRegionCopyTarget{
+					{
+						TargetRegion: ptr.String("__TargetRegion__"),
+					},
+					{
+						TargetRegion: ptr.String("__TargetRegion__"),
+					},
+				},
+			},
 			ExtendDeletion: ptr.Bool(true),
 			Exclusions: &types.Exclusions{
 				ExcludeBootVolumes: ptr.Bool(true),
@@ -1299,6 +1343,20 @@ func TestCheckRequestSnapshot_UpdateLifecyclePolicy(t *testing.T) {
 			},
 			{
 				TargetRegion: ptr.String("__TargetRegion__"),
+			},
+		},
+		CrossRegionCopyConfiguration: &types.CrossRegionCopyConfiguration{
+			CopyInterval: &types.CopyInterval{
+				Interval:     ptr.Int32(1),
+				IntervalUnit: types.CopyIntervalUnitValues("HOURS"),
+			},
+			Destinations: []types.CrossRegionCopyTarget{
+				{
+					TargetRegion: ptr.String("__TargetRegion__"),
+				},
+				{
+					TargetRegion: ptr.String("__TargetRegion__"),
+				},
 			},
 		},
 		Exclusions: &types.Exclusions{
@@ -1742,6 +1800,20 @@ func TestUpdateRequestSnapshot_CreateLifecyclePolicy(t *testing.T) {
 					TargetRegion: ptr.String("__TargetRegion__"),
 				},
 			},
+			CrossRegionCopyConfiguration: &types.CrossRegionCopyConfiguration{
+				CopyInterval: &types.CopyInterval{
+					Interval:     ptr.Int32(1),
+					IntervalUnit: types.CopyIntervalUnitValues("HOURS"),
+				},
+				Destinations: []types.CrossRegionCopyTarget{
+					{
+						TargetRegion: ptr.String("__TargetRegion__"),
+					},
+					{
+						TargetRegion: ptr.String("__TargetRegion__"),
+					},
+				},
+			},
 			ExtendDeletion: ptr.Bool(true),
 			Exclusions: &types.Exclusions{
 				ExcludeBootVolumes: ptr.Bool(true),
@@ -1765,6 +1837,7 @@ func TestUpdateRequestSnapshot_CreateLifecyclePolicy(t *testing.T) {
 			"key0": "__Value__",
 		},
 		DefaultPolicy:  types.DefaultPolicyTypeValues("VOLUME"),
+		PolicyClass:    types.PolicyClassValues("MULTI_AVAILABILITY_ZONE_POLICY"),
 		CreateInterval: ptr.Int32(1),
 		RetainInterval: ptr.Int32(1),
 		CopyTags:       ptr.Bool(true),
@@ -1775,6 +1848,20 @@ func TestUpdateRequestSnapshot_CreateLifecyclePolicy(t *testing.T) {
 			},
 			{
 				TargetRegion: ptr.String("__TargetRegion__"),
+			},
+		},
+		CrossRegionCopyConfiguration: &types.CrossRegionCopyConfiguration{
+			CopyInterval: &types.CopyInterval{
+				Interval:     ptr.Int32(1),
+				IntervalUnit: types.CopyIntervalUnitValues("HOURS"),
+			},
+			Destinations: []types.CrossRegionCopyTarget{
+				{
+					TargetRegion: ptr.String("__TargetRegion__"),
+				},
+				{
+					TargetRegion: ptr.String("__TargetRegion__"),
+				},
 			},
 		},
 		Exclusions: &types.Exclusions{
@@ -1865,6 +1952,7 @@ func TestUpdateRequestSnapshot_GetLifecyclePolicies(t *testing.T) {
 			"__Member__",
 		},
 		DefaultPolicyType: types.DefaultPoliciesTypeValues("VOLUME"),
+		PolicyClass:       types.PolicyClassValues("MULTI_AVAILABILITY_ZONE_POLICY"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2406,6 +2494,20 @@ func TestUpdateRequestSnapshot_UpdateLifecyclePolicy(t *testing.T) {
 					TargetRegion: ptr.String("__TargetRegion__"),
 				},
 			},
+			CrossRegionCopyConfiguration: &types.CrossRegionCopyConfiguration{
+				CopyInterval: &types.CopyInterval{
+					Interval:     ptr.Int32(1),
+					IntervalUnit: types.CopyIntervalUnitValues("HOURS"),
+				},
+				Destinations: []types.CrossRegionCopyTarget{
+					{
+						TargetRegion: ptr.String("__TargetRegion__"),
+					},
+					{
+						TargetRegion: ptr.String("__TargetRegion__"),
+					},
+				},
+			},
 			ExtendDeletion: ptr.Bool(true),
 			Exclusions: &types.Exclusions{
 				ExcludeBootVolumes: ptr.Bool(true),
@@ -2435,6 +2537,20 @@ func TestUpdateRequestSnapshot_UpdateLifecyclePolicy(t *testing.T) {
 			},
 			{
 				TargetRegion: ptr.String("__TargetRegion__"),
+			},
+		},
+		CrossRegionCopyConfiguration: &types.CrossRegionCopyConfiguration{
+			CopyInterval: &types.CopyInterval{
+				Interval:     ptr.Int32(1),
+				IntervalUnit: types.CopyIntervalUnitValues("HOURS"),
+			},
+			Destinations: []types.CrossRegionCopyTarget{
+				{
+					TargetRegion: ptr.String("__TargetRegion__"),
+				},
+				{
+					TargetRegion: ptr.String("__TargetRegion__"),
+				},
 			},
 		},
 		Exclusions: &types.Exclusions{

@@ -37,6 +37,11 @@ func (c *Client) ListEmailIdentities(ctx context.Context, params *ListEmailIdent
 // but are no longer verified.
 type ListEmailIdentitiesInput struct {
 
+	// An object that contains filters to apply when listing email identities. You can
+	// filter by a substring of the identity name, by identity type, or by verification
+	// status.
+	Filter map[string]string
+
 	// A token returned from a previous call to ListEmailIdentities to indicate the
 	// position in the list of identities.
 	NextToken *string
@@ -59,6 +64,9 @@ func (v *ListEmailIdentitiesInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ListEmailIdentitiesInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Filter != nil {
+		serializeIdentityFilter(s, schemas.ListEmailIdentitiesRequest_Filter, v.Filter)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListEmailIdentitiesRequest_NextToken, *v.NextToken)
 	}
@@ -93,7 +101,9 @@ func (v *ListEmailIdentitiesOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ListEmailIdentitiesOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeIdentityInfoList(s, schemas.ListEmailIdentitiesResponse_EmailIdentities, v.EmailIdentities)
+	if v.EmailIdentities != nil {
+		serializeIdentityInfoList(s, schemas.ListEmailIdentitiesResponse_EmailIdentities, v.EmailIdentities)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListEmailIdentitiesResponse_NextToken, *v.NextToken)
 	}

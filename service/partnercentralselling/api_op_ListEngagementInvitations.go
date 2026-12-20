@@ -29,6 +29,7 @@ func (c *Client) ListEngagementInvitations(ctx context.Context, params *ListEnga
 	return out, nil
 }
 
+// Contains the request parameters for the ListEngagementInvitations operation.
 type ListEngagementInvitationsInput struct {
 
 	// Specifies the catalog from which to list the engagement invitations. Use AWS
@@ -43,11 +44,11 @@ type ListEngagementInvitationsInput struct {
 	// This member is required.
 	ParticipantType types.ParticipantType
 
-	//  Retrieves a list of engagement invitation summaries based on specified
-	// filters. The ListEngagementInvitations operation allows you to view all
-	// invitations that you have sent or received. You must specify the ParticipantType
-	// to filter invitations where you are either the SENDER or the RECEIVER.
-	// Invitations will automatically expire if not accepted within 15 days.
+	// Retrieves a list of engagement invitation summaries based on specified filters.
+	// The ListEngagementInvitations operation allows you to view all invitations that
+	// you have sent or received. You must specify the ParticipantType to filter
+	// invitations where you are either the SENDER or the RECEIVER. Invitations will
+	// automatically expire if not accepted within 15 days.
 	EngagementIdentifier []string
 
 	// Specifies the maximum number of engagement invitations to return in the
@@ -64,7 +65,7 @@ type ListEngagementInvitationsInput struct {
 	// the invitation.
 	PayloadType []types.EngagementInvitationPayloadType
 
-	//  List of sender AWS account IDs to filter the invitations.
+	// List of sender AWS account IDs to filter the invitations.
 	SenderAwsAccountId []string
 
 	// Specifies the sorting options for listing engagement invitations. Invitations
@@ -88,7 +89,9 @@ func (v *ListEngagementInvitationsInput) SerializeMembers(s smithy.ShapeSerializ
 	if v.Catalog != nil {
 		s.WriteString(schemas.ListEngagementInvitationsRequest_Catalog, *v.Catalog)
 	}
-	serializeEngagementIdentifiers(s, schemas.ListEngagementInvitationsRequest_EngagementIdentifier, v.EngagementIdentifier)
+	if v.EngagementIdentifier != nil {
+		serializeEngagementIdentifiers(s, schemas.ListEngagementInvitationsRequest_EngagementIdentifier, v.EngagementIdentifier)
+	}
 	if v.MaxResults != nil {
 		s.WriteInt32(schemas.ListEngagementInvitationsRequest_MaxResults, *v.MaxResults)
 	}
@@ -98,16 +101,23 @@ func (v *ListEngagementInvitationsInput) SerializeMembers(s smithy.ShapeSerializ
 	if v.ParticipantType != "" {
 		s.WriteString(schemas.ListEngagementInvitationsRequest_ParticipantType, string(v.ParticipantType))
 	}
-	serializeEngagementInvitationsPayloadType(s, schemas.ListEngagementInvitationsRequest_PayloadType, v.PayloadType)
-	serializeAwsAccountIdOrAliasList(s, schemas.ListEngagementInvitationsRequest_SenderAwsAccountId, v.SenderAwsAccountId)
+	if v.PayloadType != nil {
+		serializeEngagementInvitationsPayloadType(s, schemas.ListEngagementInvitationsRequest_PayloadType, v.PayloadType)
+	}
+	if v.SenderAwsAccountId != nil {
+		serializeAwsAccountIdOrAliasList(s, schemas.ListEngagementInvitationsRequest_SenderAwsAccountId, v.SenderAwsAccountId)
+	}
 	if v.Sort != nil {
 		s.WriteStruct(schemas.ListEngagementInvitationsRequest_Sort)
 		v.Sort.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeInvitationStatusList(s, schemas.ListEngagementInvitationsRequest_Status, v.Status)
+	if v.Status != nil {
+		serializeInvitationStatusList(s, schemas.ListEngagementInvitationsRequest_Status, v.Status)
+	}
 }
 
+// Contains the response that the ListEngagementInvitations action returns.
 type ListEngagementInvitationsOutput struct {
 
 	// An array containing summaries of engagement invitations. Each summary includes
@@ -133,7 +143,9 @@ func (v *ListEngagementInvitationsOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ListEngagementInvitationsOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeEngagementInvitationSummaries(s, schemas.ListEngagementInvitationsResponse_EngagementInvitationSummaries, v.EngagementInvitationSummaries)
+	if v.EngagementInvitationSummaries != nil {
+		serializeEngagementInvitationSummaries(s, schemas.ListEngagementInvitationsResponse_EngagementInvitationSummaries, v.EngagementInvitationSummaries)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListEngagementInvitationsResponse_NextToken, *v.NextToken)
 	}

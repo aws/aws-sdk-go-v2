@@ -7,1270 +7,1127 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AssociateGatewayToServer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "AssociateGatewayToServer",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateGateway = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "CreateGateway",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteGateway = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "DeleteGateway",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteHypervisor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "DeleteHypervisor",
-}, smithy.ShapeTypeOperation, 0)
-
-var DisassociateGatewayFromServer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "DisassociateGatewayFromServer",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetBandwidthRateLimitSchedule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "GetBandwidthRateLimitSchedule",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetGateway = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "GetGateway",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetHypervisor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "GetHypervisor",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetHypervisorPropertyMappings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "GetHypervisorPropertyMappings",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetVirtualMachine = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "GetVirtualMachine",
-}, smithy.ShapeTypeOperation, 0)
-
-var ImportHypervisorConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "ImportHypervisorConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListGateways = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "ListGateways",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListHypervisors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "ListHypervisors",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListVirtualMachines = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "ListVirtualMachines",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutBandwidthRateLimitSchedule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "PutBandwidthRateLimitSchedule",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutHypervisorPropertyMappings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "PutHypervisorPropertyMappings",
-}, smithy.ShapeTypeOperation, 0)
-
-var PutMaintenanceStartTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "PutMaintenanceStartTime",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartVirtualMachinesMetadataSync = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "StartVirtualMachinesMetadataSync",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var TestHypervisorConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "TestHypervisorConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateGatewayInformation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "UpdateGatewayInformation",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateGatewaySoftwareNow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "UpdateGatewaySoftwareNow",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateHypervisor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "UpdateHypervisor",
-}, smithy.ShapeTypeOperation, 0)
-
-var _BackupOnPremises_v20210101 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "BackupOnPremises_v20210101",
-}, smithy.ShapeTypeService, 0)
-
-var BackupOnPremises_v20210101 = smithy.NewServiceSchema(_BackupOnPremises_v20210101, "2021-01-01")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_ErrorCode *smithy.Schema
-
-var AccessDeniedException_Message *smithy.Schema
-
-var _ActivationKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "ActivationKey",
-}, smithy.ShapeTypeString, 0)
-
-var _AverageUploadRateLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "AverageUploadRateLimit",
-}, smithy.ShapeTypeLong, 0)
-
-var BandwidthRateLimitInterval = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "BandwidthRateLimitInterval",
-}, smithy.ShapeTypeStructure, 6)
-var BandwidthRateLimitInterval_AverageUploadRateLimitInBitsPerSec *smithy.Schema
-
-var BandwidthRateLimitInterval_StartHourOfDay *smithy.Schema
-
-var BandwidthRateLimitInterval_EndHourOfDay *smithy.Schema
-
-var BandwidthRateLimitInterval_StartMinuteOfHour *smithy.Schema
-
-var BandwidthRateLimitInterval_EndMinuteOfHour *smithy.Schema
-
-var BandwidthRateLimitInterval_DaysOfWeek *smithy.Schema
-
-var _BandwidthRateLimitIntervals = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "BandwidthRateLimitIntervals",
-}, smithy.ShapeTypeList, 1)
-var _BandwidthRateLimitIntervals_member *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 409})
-var ConflictException_ErrorCode *smithy.Schema
-
-var ConflictException_Message *smithy.Schema
-
-var _DayOfMonth = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "DayOfMonth",
-}, smithy.ShapeTypeInteger, 0)
-
-var _DayOfWeek = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "DayOfWeek",
-}, smithy.ShapeTypeInteger, 0)
-
-var _DaysOfWeek = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "DaysOfWeek",
-}, smithy.ShapeTypeList, 1)
-var _DaysOfWeek_member *smithy.Schema
-
-var Gateway = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "Gateway",
-}, smithy.ShapeTypeStructure, 5)
-var Gateway_GatewayArn *smithy.Schema
-
-var Gateway_GatewayDisplayName *smithy.Schema
-
-var Gateway_GatewayType *smithy.Schema
-
-var Gateway_HypervisorId *smithy.Schema
-
-var Gateway_LastSeenTime *smithy.Schema
-
-var _GatewayArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "GatewayArn",
-}, smithy.ShapeTypeString, 0)
-
-var GatewayDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "GatewayDetails",
-}, smithy.ShapeTypeStructure, 10)
-var GatewayDetails_GatewayArn *smithy.Schema
-
-var GatewayDetails_GatewayDisplayName *smithy.Schema
-
-var GatewayDetails_GatewayType *smithy.Schema
-
-var GatewayDetails_HypervisorId *smithy.Schema
-
-var GatewayDetails_LastSeenTime *smithy.Schema
-
-var GatewayDetails_MaintenanceStartTime *smithy.Schema
-
-var GatewayDetails_NextUpdateAvailabilityTime *smithy.Schema
-
-var GatewayDetails_VpcEndpoint *smithy.Schema
-
-var GatewayDetails_DeprecationDate *smithy.Schema
-
-var GatewayDetails_SoftwareVersion *smithy.Schema
-
-var _Gateways = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "Gateways",
-}, smithy.ShapeTypeList, 1)
-var _Gateways_member *smithy.Schema
-
-var _GatewayType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "GatewayType",
-}, smithy.ShapeTypeString, 0)
-
-var _Host = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "Host",
-}, smithy.ShapeTypeString, 0)
-
-var _HourOfDay = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "HourOfDay",
-}, smithy.ShapeTypeInteger, 0)
-
-var Hypervisor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "Hypervisor",
-}, smithy.ShapeTypeStructure, 5)
-var Hypervisor_Host *smithy.Schema
-
-var Hypervisor_HypervisorArn *smithy.Schema
-
-var Hypervisor_KmsKeyArn *smithy.Schema
-
-var Hypervisor_Name *smithy.Schema
-
-var Hypervisor_State *smithy.Schema
-
-var HypervisorDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "HypervisorDetails",
-}, smithy.ShapeTypeStructure, 9)
-var HypervisorDetails_Host *smithy.Schema
-
-var HypervisorDetails_HypervisorArn *smithy.Schema
-
-var HypervisorDetails_KmsKeyArn *smithy.Schema
-
-var HypervisorDetails_Name *smithy.Schema
-
-var HypervisorDetails_LogGroupArn *smithy.Schema
-
-var HypervisorDetails_State *smithy.Schema
-
-var HypervisorDetails_LastSuccessfulMetadataSyncTime *smithy.Schema
-
-var HypervisorDetails_LatestMetadataSyncStatusMessage *smithy.Schema
-
-var HypervisorDetails_LatestMetadataSyncStatus *smithy.Schema
-
-var _HypervisorId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "HypervisorId",
-}, smithy.ShapeTypeString, 0)
-
-var _Hypervisors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "Hypervisors",
-}, smithy.ShapeTypeList, 1)
-var _Hypervisors_member *smithy.Schema
-
-var _HypervisorState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "HypervisorState",
-}, smithy.ShapeTypeString, 0)
-
-var _IamRoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "IamRoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_ErrorCode *smithy.Schema
-
-var InternalServerException_Message *smithy.Schema
-
-var _KmsKeyArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "KmsKeyArn",
-}, smithy.ShapeTypeString, 0)
-
-var _LogGroupArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "LogGroupArn",
-}, smithy.ShapeTypeString, 0)
-
-var MaintenanceStartTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "MaintenanceStartTime",
-}, smithy.ShapeTypeStructure, 4)
-var MaintenanceStartTime_DayOfMonth *smithy.Schema
-
-var MaintenanceStartTime_DayOfWeek *smithy.Schema
-
-var MaintenanceStartTime_HourOfDay *smithy.Schema
-
-var MaintenanceStartTime_MinuteOfHour *smithy.Schema
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MinuteOfHour = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "MinuteOfHour",
-}, smithy.ShapeTypeInteger, 0)
-
-var _Name = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "Name",
-}, smithy.ShapeTypeString, 0)
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var _Password = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "Password",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _Path = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "Path",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "ResourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_ErrorCode *smithy.Schema
-
-var ResourceNotFoundException_Message *smithy.Schema
-
-var _ServerArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "ServerArn",
-}, smithy.ShapeTypeString, 0)
-
-var _string = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "string",
-}, smithy.ShapeTypeString, 0)
-
-var _SyncMetadataStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "SyncMetadataStatus",
-}, smithy.ShapeTypeString, 0)
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeys = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "TagKeys",
-}, smithy.ShapeTypeList, 1)
-var _TagKeys_member *smithy.Schema
-
-var _Tags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "Tags",
-}, smithy.ShapeTypeList, 1)
-var _Tags_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_ErrorCode *smithy.Schema
-
-var ThrottlingException_Message *smithy.Schema
-
-var _Time = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "Time",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _Username = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "Username",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 400})
-var ValidationException_ErrorCode *smithy.Schema
-
-var ValidationException_Message *smithy.Schema
-
-var VirtualMachine = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "VirtualMachine",
-}, smithy.ShapeTypeStructure, 6)
-var VirtualMachine_HostName *smithy.Schema
-
-var VirtualMachine_HypervisorId *smithy.Schema
-
-var VirtualMachine_Name *smithy.Schema
-
-var VirtualMachine_Path *smithy.Schema
-
-var VirtualMachine_ResourceArn *smithy.Schema
-
-var VirtualMachine_LastBackupDate *smithy.Schema
-
-var VirtualMachineDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "VirtualMachineDetails",
-}, smithy.ShapeTypeStructure, 7)
-var VirtualMachineDetails_HostName *smithy.Schema
-
-var VirtualMachineDetails_HypervisorId *smithy.Schema
-
-var VirtualMachineDetails_Name *smithy.Schema
-
-var VirtualMachineDetails_Path *smithy.Schema
-
-var VirtualMachineDetails_ResourceArn *smithy.Schema
-
-var VirtualMachineDetails_LastBackupDate *smithy.Schema
-
-var VirtualMachineDetails_VmwareTags *smithy.Schema
-
-var _VirtualMachines = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "VirtualMachines",
-}, smithy.ShapeTypeList, 1)
-var _VirtualMachines_member *smithy.Schema
-
-var _VmwareCategory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "VmwareCategory",
-}, smithy.ShapeTypeString, 0)
-
-var VmwareTag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "VmwareTag",
-}, smithy.ShapeTypeStructure, 3)
-var VmwareTag_VmwareCategory *smithy.Schema
-
-var VmwareTag_VmwareTagName *smithy.Schema
-
-var VmwareTag_VmwareTagDescription *smithy.Schema
-
-var _VmwareTagName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "VmwareTagName",
-}, smithy.ShapeTypeString, 0)
-
-var _VmwareTags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "VmwareTags",
-}, smithy.ShapeTypeList, 1)
-var _VmwareTags_member *smithy.Schema
-
-var VmwareToAwsTagMapping = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "VmwareToAwsTagMapping",
-}, smithy.ShapeTypeStructure, 4)
-var VmwareToAwsTagMapping_VmwareCategory *smithy.Schema
-
-var VmwareToAwsTagMapping_VmwareTagName *smithy.Schema
-
-var VmwareToAwsTagMapping_AwsTagKey *smithy.Schema
-
-var VmwareToAwsTagMapping_AwsTagValue *smithy.Schema
-
-var _VmwareToAwsTagMappings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "VmwareToAwsTagMappings",
-}, smithy.ShapeTypeList, 1)
-var _VmwareToAwsTagMappings_member *smithy.Schema
-
-var _VpcEndpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "VpcEndpoint",
-}, smithy.ShapeTypeString, 0)
-
-var AssociateGatewayToServerInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "AssociateGatewayToServerInput",
-}, smithy.ShapeTypeStructure, 2)
-var AssociateGatewayToServerInput_GatewayArn *smithy.Schema
-
-var AssociateGatewayToServerInput_ServerArn *smithy.Schema
-
-var AssociateGatewayToServerOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "AssociateGatewayToServerOutput",
-}, smithy.ShapeTypeStructure, 1)
-var AssociateGatewayToServerOutput_GatewayArn *smithy.Schema
-
-var CreateGatewayInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "CreateGatewayInput",
-}, smithy.ShapeTypeStructure, 4)
-var CreateGatewayInput_ActivationKey *smithy.Schema
-
-var CreateGatewayInput_GatewayDisplayName *smithy.Schema
-
-var CreateGatewayInput_GatewayType *smithy.Schema
-
-var CreateGatewayInput_Tags *smithy.Schema
-
-var CreateGatewayOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "CreateGatewayOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateGatewayOutput_GatewayArn *smithy.Schema
-
-var DeleteGatewayInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "DeleteGatewayInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteGatewayInput_GatewayArn *smithy.Schema
-
-var DeleteGatewayOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "DeleteGatewayOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteGatewayOutput_GatewayArn *smithy.Schema
-
-var DeleteHypervisorInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "DeleteHypervisorInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteHypervisorInput_HypervisorArn *smithy.Schema
-
-var DeleteHypervisorOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "DeleteHypervisorOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteHypervisorOutput_HypervisorArn *smithy.Schema
-
-var DisassociateGatewayFromServerInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "DisassociateGatewayFromServerInput",
-}, smithy.ShapeTypeStructure, 1)
-var DisassociateGatewayFromServerInput_GatewayArn *smithy.Schema
-
-var DisassociateGatewayFromServerOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "DisassociateGatewayFromServerOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DisassociateGatewayFromServerOutput_GatewayArn *smithy.Schema
-
-var GetBandwidthRateLimitScheduleInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "GetBandwidthRateLimitScheduleInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetBandwidthRateLimitScheduleInput_GatewayArn *smithy.Schema
-
-var GetBandwidthRateLimitScheduleOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "GetBandwidthRateLimitScheduleOutput",
-}, smithy.ShapeTypeStructure, 2)
-var GetBandwidthRateLimitScheduleOutput_GatewayArn *smithy.Schema
-
-var GetBandwidthRateLimitScheduleOutput_BandwidthRateLimitIntervals *smithy.Schema
-
-var GetGatewayInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "GetGatewayInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetGatewayInput_GatewayArn *smithy.Schema
-
-var GetGatewayOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "GetGatewayOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetGatewayOutput_Gateway *smithy.Schema
-
-var GetHypervisorInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "GetHypervisorInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetHypervisorInput_HypervisorArn *smithy.Schema
-
-var GetHypervisorOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "GetHypervisorOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetHypervisorOutput_Hypervisor *smithy.Schema
-
-var GetHypervisorPropertyMappingsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "GetHypervisorPropertyMappingsInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetHypervisorPropertyMappingsInput_HypervisorArn *smithy.Schema
-
-var GetHypervisorPropertyMappingsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "GetHypervisorPropertyMappingsOutput",
-}, smithy.ShapeTypeStructure, 3)
-var GetHypervisorPropertyMappingsOutput_HypervisorArn *smithy.Schema
-
-var GetHypervisorPropertyMappingsOutput_VmwareToAwsTagMappings *smithy.Schema
-
-var GetHypervisorPropertyMappingsOutput_IamRoleArn *smithy.Schema
-
-var GetVirtualMachineInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "GetVirtualMachineInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetVirtualMachineInput_ResourceArn *smithy.Schema
-
-var GetVirtualMachineOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "GetVirtualMachineOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetVirtualMachineOutput_VirtualMachine *smithy.Schema
-
-var ImportHypervisorConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "ImportHypervisorConfigurationInput",
-}, smithy.ShapeTypeStructure, 6)
-var ImportHypervisorConfigurationInput_Name *smithy.Schema
-
-var ImportHypervisorConfigurationInput_Host *smithy.Schema
-
-var ImportHypervisorConfigurationInput_Username *smithy.Schema
-
-var ImportHypervisorConfigurationInput_Password *smithy.Schema
-
-var ImportHypervisorConfigurationInput_KmsKeyArn *smithy.Schema
-
-var ImportHypervisorConfigurationInput_Tags *smithy.Schema
-
-var ImportHypervisorConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "ImportHypervisorConfigurationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var ImportHypervisorConfigurationOutput_HypervisorArn *smithy.Schema
-
-var ListGatewaysInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "ListGatewaysInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListGatewaysInput_MaxResults *smithy.Schema
-
-var ListGatewaysInput_NextToken *smithy.Schema
-
-var ListGatewaysOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "ListGatewaysOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListGatewaysOutput_Gateways *smithy.Schema
-
-var ListGatewaysOutput_NextToken *smithy.Schema
-
-var ListHypervisorsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "ListHypervisorsInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListHypervisorsInput_MaxResults *smithy.Schema
-
-var ListHypervisorsInput_NextToken *smithy.Schema
-
-var ListHypervisorsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "ListHypervisorsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListHypervisorsOutput_Hypervisors *smithy.Schema
-
-var ListHypervisorsOutput_NextToken *smithy.Schema
-
-var ListTagsForResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "ListTagsForResourceInput",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceInput_ResourceArn *smithy.Schema
-
-var ListTagsForResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "ListTagsForResourceOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListTagsForResourceOutput_ResourceArn *smithy.Schema
-
-var ListTagsForResourceOutput_Tags *smithy.Schema
-
-var ListVirtualMachinesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "ListVirtualMachinesInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListVirtualMachinesInput_HypervisorArn *smithy.Schema
-
-var ListVirtualMachinesInput_MaxResults *smithy.Schema
-
-var ListVirtualMachinesInput_NextToken *smithy.Schema
-
-var ListVirtualMachinesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "ListVirtualMachinesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListVirtualMachinesOutput_VirtualMachines *smithy.Schema
-
-var ListVirtualMachinesOutput_NextToken *smithy.Schema
-
-var PutBandwidthRateLimitScheduleInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "PutBandwidthRateLimitScheduleInput",
-}, smithy.ShapeTypeStructure, 2)
-var PutBandwidthRateLimitScheduleInput_GatewayArn *smithy.Schema
-
-var PutBandwidthRateLimitScheduleInput_BandwidthRateLimitIntervals *smithy.Schema
-
-var PutBandwidthRateLimitScheduleOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "PutBandwidthRateLimitScheduleOutput",
-}, smithy.ShapeTypeStructure, 1)
-var PutBandwidthRateLimitScheduleOutput_GatewayArn *smithy.Schema
-
-var PutHypervisorPropertyMappingsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "PutHypervisorPropertyMappingsInput",
-}, smithy.ShapeTypeStructure, 3)
-var PutHypervisorPropertyMappingsInput_HypervisorArn *smithy.Schema
-
-var PutHypervisorPropertyMappingsInput_VmwareToAwsTagMappings *smithy.Schema
-
-var PutHypervisorPropertyMappingsInput_IamRoleArn *smithy.Schema
-
-var PutHypervisorPropertyMappingsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "PutHypervisorPropertyMappingsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var PutHypervisorPropertyMappingsOutput_HypervisorArn *smithy.Schema
-
-var PutMaintenanceStartTimeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "PutMaintenanceStartTimeInput",
-}, smithy.ShapeTypeStructure, 5)
-var PutMaintenanceStartTimeInput_GatewayArn *smithy.Schema
-
-var PutMaintenanceStartTimeInput_HourOfDay *smithy.Schema
-
-var PutMaintenanceStartTimeInput_MinuteOfHour *smithy.Schema
-
-var PutMaintenanceStartTimeInput_DayOfWeek *smithy.Schema
-
-var PutMaintenanceStartTimeInput_DayOfMonth *smithy.Schema
-
-var PutMaintenanceStartTimeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "PutMaintenanceStartTimeOutput",
-}, smithy.ShapeTypeStructure, 1)
-var PutMaintenanceStartTimeOutput_GatewayArn *smithy.Schema
-
-var StartVirtualMachinesMetadataSyncInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "StartVirtualMachinesMetadataSyncInput",
-}, smithy.ShapeTypeStructure, 1)
-var StartVirtualMachinesMetadataSyncInput_HypervisorArn *smithy.Schema
-
-var StartVirtualMachinesMetadataSyncOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "StartVirtualMachinesMetadataSyncOutput",
-}, smithy.ShapeTypeStructure, 1)
-var StartVirtualMachinesMetadataSyncOutput_HypervisorArn *smithy.Schema
-
-var TagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "TagResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceInput_ResourceARN *smithy.Schema
-
-var TagResourceInput_Tags *smithy.Schema
-
-var TagResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "TagResourceOutput",
-}, smithy.ShapeTypeStructure, 1)
-var TagResourceOutput_ResourceARN *smithy.Schema
-
-var TestHypervisorConfigurationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "TestHypervisorConfigurationInput",
-}, smithy.ShapeTypeStructure, 4)
-var TestHypervisorConfigurationInput_GatewayArn *smithy.Schema
-
-var TestHypervisorConfigurationInput_Host *smithy.Schema
-
-var TestHypervisorConfigurationInput_Username *smithy.Schema
-
-var TestHypervisorConfigurationInput_Password *smithy.Schema
-
-var TestHypervisorConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "TestHypervisorConfigurationOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "UntagResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceInput_ResourceARN *smithy.Schema
-
-var UntagResourceInput_TagKeys *smithy.Schema
-
-var UntagResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "UntagResourceOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UntagResourceOutput_ResourceARN *smithy.Schema
-
-var UpdateGatewayInformationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "UpdateGatewayInformationInput",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateGatewayInformationInput_GatewayArn *smithy.Schema
-
-var UpdateGatewayInformationInput_GatewayDisplayName *smithy.Schema
-
-var UpdateGatewayInformationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "UpdateGatewayInformationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateGatewayInformationOutput_GatewayArn *smithy.Schema
-
-var UpdateGatewaySoftwareNowInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "UpdateGatewaySoftwareNowInput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateGatewaySoftwareNowInput_GatewayArn *smithy.Schema
-
-var UpdateGatewaySoftwareNowOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "UpdateGatewaySoftwareNowOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateGatewaySoftwareNowOutput_GatewayArn *smithy.Schema
-
-var UpdateHypervisorInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "UpdateHypervisorInput",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateHypervisorInput_HypervisorArn *smithy.Schema
-
-var UpdateHypervisorInput_Host *smithy.Schema
-
-var UpdateHypervisorInput_Username *smithy.Schema
-
-var UpdateHypervisorInput_Password *smithy.Schema
-
-var UpdateHypervisorInput_Name *smithy.Schema
-
-var UpdateHypervisorInput_LogGroupArn *smithy.Schema
-
-var UpdateHypervisorOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupgateway",
-	Name:      "UpdateHypervisorOutput",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateHypervisorOutput_HypervisorArn *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_ErrorCode = AccessDeniedException.AddMember("ErrorCode", _string)
-
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _string)
-
-	_DaysOfWeek_member = _DaysOfWeek.AddMember("member", _DayOfWeek)
-
-	BandwidthRateLimitInterval_AverageUploadRateLimitInBitsPerSec = BandwidthRateLimitInterval.AddMember("AverageUploadRateLimitInBitsPerSec", _AverageUploadRateLimit)
-
-	BandwidthRateLimitInterval_StartHourOfDay = BandwidthRateLimitInterval.AddMember("StartHourOfDay", _HourOfDay)
-
-	BandwidthRateLimitInterval_EndHourOfDay = BandwidthRateLimitInterval.AddMember("EndHourOfDay", _HourOfDay)
-
-	BandwidthRateLimitInterval_StartMinuteOfHour = BandwidthRateLimitInterval.AddMember("StartMinuteOfHour", _MinuteOfHour)
-
-	BandwidthRateLimitInterval_EndMinuteOfHour = BandwidthRateLimitInterval.AddMember("EndMinuteOfHour", _MinuteOfHour)
-
-	BandwidthRateLimitInterval_DaysOfWeek = BandwidthRateLimitInterval.AddMember("DaysOfWeek", _DaysOfWeek)
-
-	_BandwidthRateLimitIntervals_member = _BandwidthRateLimitIntervals.AddMember("member", BandwidthRateLimitInterval)
-
-	ConflictException_ErrorCode = ConflictException.AddMember("ErrorCode", _string)
-
-	ConflictException_Message = ConflictException.AddMember("Message", _string)
-
-	Gateway_GatewayArn = Gateway.AddMember("GatewayArn", _GatewayArn)
-
-	Gateway_GatewayDisplayName = Gateway.AddMember("GatewayDisplayName", _Name)
-
-	Gateway_GatewayType = Gateway.AddMember("GatewayType", _GatewayType)
-
-	Gateway_HypervisorId = Gateway.AddMember("HypervisorId", _HypervisorId)
-
-	Gateway_LastSeenTime = Gateway.AddMember("LastSeenTime", _Time)
-
-	MaintenanceStartTime_DayOfMonth = MaintenanceStartTime.AddMember("DayOfMonth", _DayOfMonth)
-
-	MaintenanceStartTime_DayOfWeek = MaintenanceStartTime.AddMember("DayOfWeek", _DayOfWeek)
-
-	MaintenanceStartTime_HourOfDay = MaintenanceStartTime.AddMember("HourOfDay", _HourOfDay)
-
-	MaintenanceStartTime_MinuteOfHour = MaintenanceStartTime.AddMember("MinuteOfHour", _MinuteOfHour)
-
-	GatewayDetails_GatewayArn = GatewayDetails.AddMember("GatewayArn", _GatewayArn)
-
-	GatewayDetails_GatewayDisplayName = GatewayDetails.AddMember("GatewayDisplayName", _Name)
-
-	GatewayDetails_GatewayType = GatewayDetails.AddMember("GatewayType", _GatewayType)
-
-	GatewayDetails_HypervisorId = GatewayDetails.AddMember("HypervisorId", _HypervisorId)
-
-	GatewayDetails_LastSeenTime = GatewayDetails.AddMember("LastSeenTime", _Time)
-
-	GatewayDetails_MaintenanceStartTime = GatewayDetails.AddMember("MaintenanceStartTime", MaintenanceStartTime)
-
-	GatewayDetails_NextUpdateAvailabilityTime = GatewayDetails.AddMember("NextUpdateAvailabilityTime", _Time)
-
-	GatewayDetails_VpcEndpoint = GatewayDetails.AddMember("VpcEndpoint", _VpcEndpoint)
-
-	GatewayDetails_DeprecationDate = GatewayDetails.AddMember("DeprecationDate", _Time)
-
-	GatewayDetails_SoftwareVersion = GatewayDetails.AddMember("SoftwareVersion", _Name)
-
-	_Gateways_member = _Gateways.AddMember("member", Gateway)
-
-	Hypervisor_Host = Hypervisor.AddMember("Host", _Host)
-
-	Hypervisor_HypervisorArn = Hypervisor.AddMember("HypervisorArn", _ServerArn)
-
-	Hypervisor_KmsKeyArn = Hypervisor.AddMember("KmsKeyArn", _KmsKeyArn)
-
-	Hypervisor_Name = Hypervisor.AddMember("Name", _Name)
-
-	Hypervisor_State = Hypervisor.AddMember("State", _HypervisorState)
-
-	HypervisorDetails_Host = HypervisorDetails.AddMember("Host", _Host)
-
-	HypervisorDetails_HypervisorArn = HypervisorDetails.AddMember("HypervisorArn", _ServerArn)
-
-	HypervisorDetails_KmsKeyArn = HypervisorDetails.AddMember("KmsKeyArn", _KmsKeyArn)
-
-	HypervisorDetails_Name = HypervisorDetails.AddMember("Name", _Name)
-
-	HypervisorDetails_LogGroupArn = HypervisorDetails.AddMember("LogGroupArn", _LogGroupArn)
-
-	HypervisorDetails_State = HypervisorDetails.AddMember("State", _HypervisorState)
-
-	HypervisorDetails_LastSuccessfulMetadataSyncTime = HypervisorDetails.AddMember("LastSuccessfulMetadataSyncTime", _Time)
-
-	HypervisorDetails_LatestMetadataSyncStatusMessage = HypervisorDetails.AddMember("LatestMetadataSyncStatusMessage", _string)
-
-	HypervisorDetails_LatestMetadataSyncStatus = HypervisorDetails.AddMember("LatestMetadataSyncStatus", _SyncMetadataStatus)
-
-	_Hypervisors_member = _Hypervisors.AddMember("member", Hypervisor)
-
-	InternalServerException_ErrorCode = InternalServerException.AddMember("ErrorCode", _string)
-
-	InternalServerException_Message = InternalServerException.AddMember("Message", _string)
-
-	ResourceNotFoundException_ErrorCode = ResourceNotFoundException.AddMember("ErrorCode", _string)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _string)
-
-	Tag_Key = Tag.AddMember("Key", _TagKey)
-
-	Tag_Value = Tag.AddMember("Value", _TagValue)
-
-	_TagKeys_member = _TagKeys.AddMember("member", _TagKey)
-
-	_Tags_member = _Tags.AddMember("member", Tag)
-
-	ThrottlingException_ErrorCode = ThrottlingException.AddMember("ErrorCode", _string)
-
-	ThrottlingException_Message = ThrottlingException.AddMember("Message", _string)
-
-	ValidationException_ErrorCode = ValidationException.AddMember("ErrorCode", _string)
-
-	ValidationException_Message = ValidationException.AddMember("Message", _string)
-
-	VirtualMachine_HostName = VirtualMachine.AddMember("HostName", _Name)
-
-	VirtualMachine_HypervisorId = VirtualMachine.AddMember("HypervisorId", _string)
-
-	VirtualMachine_Name = VirtualMachine.AddMember("Name", _Name)
-
-	VirtualMachine_Path = VirtualMachine.AddMember("Path", _Path)
-
-	VirtualMachine_ResourceArn = VirtualMachine.AddMember("ResourceArn", _ResourceArn)
-
-	VirtualMachine_LastBackupDate = VirtualMachine.AddMember("LastBackupDate", _Time)
-
-	VmwareTag_VmwareCategory = VmwareTag.AddMember("VmwareCategory", _VmwareCategory)
-
-	VmwareTag_VmwareTagName = VmwareTag.AddMember("VmwareTagName", _VmwareTagName)
-
-	VmwareTag_VmwareTagDescription = VmwareTag.AddMember("VmwareTagDescription", _string)
-
-	_VmwareTags_member = _VmwareTags.AddMember("member", VmwareTag)
-
-	VirtualMachineDetails_HostName = VirtualMachineDetails.AddMember("HostName", _Name)
-
-	VirtualMachineDetails_HypervisorId = VirtualMachineDetails.AddMember("HypervisorId", _string)
-
-	VirtualMachineDetails_Name = VirtualMachineDetails.AddMember("Name", _Name)
-
-	VirtualMachineDetails_Path = VirtualMachineDetails.AddMember("Path", _Path)
-
-	VirtualMachineDetails_ResourceArn = VirtualMachineDetails.AddMember("ResourceArn", _ResourceArn)
-
-	VirtualMachineDetails_LastBackupDate = VirtualMachineDetails.AddMember("LastBackupDate", _Time)
-
-	VirtualMachineDetails_VmwareTags = VirtualMachineDetails.AddMember("VmwareTags", _VmwareTags)
-
-	_VirtualMachines_member = _VirtualMachines.AddMember("member", VirtualMachine)
-
-	VmwareToAwsTagMapping_VmwareCategory = VmwareToAwsTagMapping.AddMember("VmwareCategory", _VmwareCategory)
-
-	VmwareToAwsTagMapping_VmwareTagName = VmwareToAwsTagMapping.AddMember("VmwareTagName", _VmwareTagName)
-
-	VmwareToAwsTagMapping_AwsTagKey = VmwareToAwsTagMapping.AddMember("AwsTagKey", _TagKey)
-
-	VmwareToAwsTagMapping_AwsTagValue = VmwareToAwsTagMapping.AddMember("AwsTagValue", _TagValue)
-
-	_VmwareToAwsTagMappings_member = _VmwareToAwsTagMappings.AddMember("member", VmwareToAwsTagMapping)
-
-	AssociateGatewayToServerInput_GatewayArn = AssociateGatewayToServerInput.AddMember("GatewayArn", _GatewayArn)
-
-	AssociateGatewayToServerInput_ServerArn = AssociateGatewayToServerInput.AddMember("ServerArn", _ServerArn)
-
-	AssociateGatewayToServerOutput_GatewayArn = AssociateGatewayToServerOutput.AddMember("GatewayArn", _GatewayArn)
-
-	CreateGatewayInput_ActivationKey = CreateGatewayInput.AddMember("ActivationKey", _ActivationKey)
-
-	CreateGatewayInput_GatewayDisplayName = CreateGatewayInput.AddMember("GatewayDisplayName", _Name)
-
-	CreateGatewayInput_GatewayType = CreateGatewayInput.AddMember("GatewayType", _GatewayType)
-
-	CreateGatewayInput_Tags = CreateGatewayInput.AddMember("Tags", _Tags)
-
-	CreateGatewayOutput_GatewayArn = CreateGatewayOutput.AddMember("GatewayArn", _GatewayArn)
-
-	DeleteGatewayInput_GatewayArn = DeleteGatewayInput.AddMember("GatewayArn", _GatewayArn)
-
-	DeleteGatewayOutput_GatewayArn = DeleteGatewayOutput.AddMember("GatewayArn", _GatewayArn)
-
-	DeleteHypervisorInput_HypervisorArn = DeleteHypervisorInput.AddMember("HypervisorArn", _ServerArn)
-
-	DeleteHypervisorOutput_HypervisorArn = DeleteHypervisorOutput.AddMember("HypervisorArn", _ServerArn)
-
-	DisassociateGatewayFromServerInput_GatewayArn = DisassociateGatewayFromServerInput.AddMember("GatewayArn", _GatewayArn)
-
-	DisassociateGatewayFromServerOutput_GatewayArn = DisassociateGatewayFromServerOutput.AddMember("GatewayArn", _GatewayArn)
-
-	GetBandwidthRateLimitScheduleInput_GatewayArn = GetBandwidthRateLimitScheduleInput.AddMember("GatewayArn", _GatewayArn)
-
-	GetBandwidthRateLimitScheduleOutput_GatewayArn = GetBandwidthRateLimitScheduleOutput.AddMember("GatewayArn", _GatewayArn)
-
-	GetBandwidthRateLimitScheduleOutput_BandwidthRateLimitIntervals = GetBandwidthRateLimitScheduleOutput.AddMember("BandwidthRateLimitIntervals", _BandwidthRateLimitIntervals)
-
-	GetGatewayInput_GatewayArn = GetGatewayInput.AddMember("GatewayArn", _GatewayArn)
-
-	GetGatewayOutput_Gateway = GetGatewayOutput.AddMember("Gateway", GatewayDetails)
-
-	GetHypervisorInput_HypervisorArn = GetHypervisorInput.AddMember("HypervisorArn", _ServerArn)
-
-	GetHypervisorOutput_Hypervisor = GetHypervisorOutput.AddMember("Hypervisor", HypervisorDetails)
-
-	GetHypervisorPropertyMappingsInput_HypervisorArn = GetHypervisorPropertyMappingsInput.AddMember("HypervisorArn", _ServerArn)
-
-	GetHypervisorPropertyMappingsOutput_HypervisorArn = GetHypervisorPropertyMappingsOutput.AddMember("HypervisorArn", _ServerArn)
-
-	GetHypervisorPropertyMappingsOutput_VmwareToAwsTagMappings = GetHypervisorPropertyMappingsOutput.AddMember("VmwareToAwsTagMappings", _VmwareToAwsTagMappings)
-
-	GetHypervisorPropertyMappingsOutput_IamRoleArn = GetHypervisorPropertyMappingsOutput.AddMember("IamRoleArn", _IamRoleArn)
-
-	GetVirtualMachineInput_ResourceArn = GetVirtualMachineInput.AddMember("ResourceArn", _ResourceArn)
-
-	GetVirtualMachineOutput_VirtualMachine = GetVirtualMachineOutput.AddMember("VirtualMachine", VirtualMachineDetails)
-
-	ImportHypervisorConfigurationInput_Name = ImportHypervisorConfigurationInput.AddMember("Name", _Name)
-
-	ImportHypervisorConfigurationInput_Host = ImportHypervisorConfigurationInput.AddMember("Host", _Host)
-
-	ImportHypervisorConfigurationInput_Username = ImportHypervisorConfigurationInput.AddMember("Username", _Username)
-
-	ImportHypervisorConfigurationInput_Password = ImportHypervisorConfigurationInput.AddMember("Password", _Password)
-
-	ImportHypervisorConfigurationInput_KmsKeyArn = ImportHypervisorConfigurationInput.AddMember("KmsKeyArn", _KmsKeyArn)
-
-	ImportHypervisorConfigurationInput_Tags = ImportHypervisorConfigurationInput.AddMember("Tags", _Tags)
-
-	ImportHypervisorConfigurationOutput_HypervisorArn = ImportHypervisorConfigurationOutput.AddMember("HypervisorArn", _ServerArn)
-
-	ListGatewaysInput_MaxResults = ListGatewaysInput.AddMember("MaxResults", _MaxResults)
-
-	ListGatewaysInput_NextToken = ListGatewaysInput.AddMember("NextToken", _NextToken)
-
-	ListGatewaysOutput_Gateways = ListGatewaysOutput.AddMember("Gateways", _Gateways)
-
-	ListGatewaysOutput_NextToken = ListGatewaysOutput.AddMember("NextToken", _NextToken)
-
-	ListHypervisorsInput_MaxResults = ListHypervisorsInput.AddMember("MaxResults", _MaxResults)
-
-	ListHypervisorsInput_NextToken = ListHypervisorsInput.AddMember("NextToken", _NextToken)
-
-	ListHypervisorsOutput_Hypervisors = ListHypervisorsOutput.AddMember("Hypervisors", _Hypervisors)
-
-	ListHypervisorsOutput_NextToken = ListHypervisorsOutput.AddMember("NextToken", _NextToken)
-
-	ListTagsForResourceInput_ResourceArn = ListTagsForResourceInput.AddMember("ResourceArn", _ResourceArn)
-
-	ListTagsForResourceOutput_ResourceArn = ListTagsForResourceOutput.AddMember("ResourceArn", _ResourceArn)
-
-	ListTagsForResourceOutput_Tags = ListTagsForResourceOutput.AddMember("Tags", _Tags)
-
-	ListVirtualMachinesInput_HypervisorArn = ListVirtualMachinesInput.AddMember("HypervisorArn", _ServerArn)
-
-	ListVirtualMachinesInput_MaxResults = ListVirtualMachinesInput.AddMember("MaxResults", _MaxResults)
-
-	ListVirtualMachinesInput_NextToken = ListVirtualMachinesInput.AddMember("NextToken", _NextToken)
-
-	ListVirtualMachinesOutput_VirtualMachines = ListVirtualMachinesOutput.AddMember("VirtualMachines", _VirtualMachines)
-
-	ListVirtualMachinesOutput_NextToken = ListVirtualMachinesOutput.AddMember("NextToken", _NextToken)
-
-	PutBandwidthRateLimitScheduleInput_GatewayArn = PutBandwidthRateLimitScheduleInput.AddMember("GatewayArn", _GatewayArn)
-
-	PutBandwidthRateLimitScheduleInput_BandwidthRateLimitIntervals = PutBandwidthRateLimitScheduleInput.AddMember("BandwidthRateLimitIntervals", _BandwidthRateLimitIntervals)
-
-	PutBandwidthRateLimitScheduleOutput_GatewayArn = PutBandwidthRateLimitScheduleOutput.AddMember("GatewayArn", _GatewayArn)
-
-	PutHypervisorPropertyMappingsInput_HypervisorArn = PutHypervisorPropertyMappingsInput.AddMember("HypervisorArn", _ServerArn)
-
-	PutHypervisorPropertyMappingsInput_VmwareToAwsTagMappings = PutHypervisorPropertyMappingsInput.AddMember("VmwareToAwsTagMappings", _VmwareToAwsTagMappings)
-
-	PutHypervisorPropertyMappingsInput_IamRoleArn = PutHypervisorPropertyMappingsInput.AddMember("IamRoleArn", _IamRoleArn)
-
-	PutHypervisorPropertyMappingsOutput_HypervisorArn = PutHypervisorPropertyMappingsOutput.AddMember("HypervisorArn", _ServerArn)
-
-	PutMaintenanceStartTimeInput_GatewayArn = PutMaintenanceStartTimeInput.AddMember("GatewayArn", _GatewayArn)
-
-	PutMaintenanceStartTimeInput_HourOfDay = PutMaintenanceStartTimeInput.AddMember("HourOfDay", _HourOfDay)
-
-	PutMaintenanceStartTimeInput_MinuteOfHour = PutMaintenanceStartTimeInput.AddMember("MinuteOfHour", _MinuteOfHour)
-
-	PutMaintenanceStartTimeInput_DayOfWeek = PutMaintenanceStartTimeInput.AddMember("DayOfWeek", _DayOfWeek)
-
-	PutMaintenanceStartTimeInput_DayOfMonth = PutMaintenanceStartTimeInput.AddMember("DayOfMonth", _DayOfMonth)
-
-	PutMaintenanceStartTimeOutput_GatewayArn = PutMaintenanceStartTimeOutput.AddMember("GatewayArn", _GatewayArn)
-
-	StartVirtualMachinesMetadataSyncInput_HypervisorArn = StartVirtualMachinesMetadataSyncInput.AddMember("HypervisorArn", _ServerArn)
-
-	StartVirtualMachinesMetadataSyncOutput_HypervisorArn = StartVirtualMachinesMetadataSyncOutput.AddMember("HypervisorArn", _ServerArn)
-
-	TagResourceInput_ResourceARN = TagResourceInput.AddMember("ResourceARN", _ResourceArn)
-
-	TagResourceInput_Tags = TagResourceInput.AddMember("Tags", _Tags)
-
-	TagResourceOutput_ResourceARN = TagResourceOutput.AddMember("ResourceARN", _ResourceArn)
-
-	TestHypervisorConfigurationInput_GatewayArn = TestHypervisorConfigurationInput.AddMember("GatewayArn", _GatewayArn)
-
-	TestHypervisorConfigurationInput_Host = TestHypervisorConfigurationInput.AddMember("Host", _Host)
-
-	TestHypervisorConfigurationInput_Username = TestHypervisorConfigurationInput.AddMember("Username", _Username)
-
-	TestHypervisorConfigurationInput_Password = TestHypervisorConfigurationInput.AddMember("Password", _Password)
-
-	UntagResourceInput_ResourceARN = UntagResourceInput.AddMember("ResourceARN", _ResourceArn)
-
-	UntagResourceInput_TagKeys = UntagResourceInput.AddMember("TagKeys", _TagKeys)
-
-	UntagResourceOutput_ResourceARN = UntagResourceOutput.AddMember("ResourceARN", _ResourceArn)
-
-	UpdateGatewayInformationInput_GatewayArn = UpdateGatewayInformationInput.AddMember("GatewayArn", _GatewayArn)
-
-	UpdateGatewayInformationInput_GatewayDisplayName = UpdateGatewayInformationInput.AddMember("GatewayDisplayName", _Name)
-
-	UpdateGatewayInformationOutput_GatewayArn = UpdateGatewayInformationOutput.AddMember("GatewayArn", _GatewayArn)
-
-	UpdateGatewaySoftwareNowInput_GatewayArn = UpdateGatewaySoftwareNowInput.AddMember("GatewayArn", _GatewayArn)
-
-	UpdateGatewaySoftwareNowOutput_GatewayArn = UpdateGatewaySoftwareNowOutput.AddMember("GatewayArn", _GatewayArn)
-
-	UpdateHypervisorInput_HypervisorArn = UpdateHypervisorInput.AddMember("HypervisorArn", _ServerArn)
-
-	UpdateHypervisorInput_Host = UpdateHypervisorInput.AddMember("Host", _Host)
-
-	UpdateHypervisorInput_Username = UpdateHypervisorInput.AddMember("Username", _Username)
-
-	UpdateHypervisorInput_Password = UpdateHypervisorInput.AddMember("Password", _Password)
-
-	UpdateHypervisorInput_Name = UpdateHypervisorInput.AddMember("Name", _Name)
-
-	UpdateHypervisorInput_LogGroupArn = UpdateHypervisorInput.AddMember("LogGroupArn", _LogGroupArn)
-
-	UpdateHypervisorOutput_HypervisorArn = UpdateHypervisorOutput.AddMember("HypervisorArn", _ServerArn)
-
+const ns = "com.amazonaws.backupgateway"
+
+const (
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var egRgf,
+	emIHu,
+	eDoWN,
+	eaAK9,
+	e6h2S,
+	e3Mk5,
+	eDsEe,
+	eQLNB,
+	ePZsB,
+	eHyYf,
+	ey3rM,
+	eupte,
+	eNc8B,
+	eM9Sf,
+	eJdfq,
+	eNymm,
+	eSodB,
+	eA1Um,
+	eq2UD,
+	eTF9d,
+	efSZ4,
+	edZFM,
+	eDLYu,
+	epWSc,
+	eGXu1,
+	eBdYZ,
+	erhKV, eKCdm, exSnA,
+	edNiZ,
+	eR08d,
+	eDNBc, e4s8Z, e4E93, eZ1U6, et0WN, eJmEV, eEEQa,
+	eYNJM, eaCSN,
+	erXRE, eGSeD, eNc7w,
+	ehLl0,
+	eSzxP,
+	e7jDs, eSoAZ,
+	eBGoM, eCvJi, eQZL0, eCAsY, eqVwQ, eZvQT,
+	eC14m,
+	e0HCi, ePyjR, ea5YE, eMj4O, es2QS, e30ub, eVcEn, eBPdh, e5f05, eDFyl, eSWV9,
+	e7koH, eORnr,
+	e8NzP,
+	eNw6I,
+	eHTLy,
+	e7Shn, edqqT, eH3f2, eAvlE, egKH5, eamSM,
+	exOIv, eLbzz, eubRP, ePp3K, e8I99, eMZhN, edWcD, e4QZ7, evIvX, elTPr,
+	eVwuR,
+	eDUcf, ewJky,
+	eWIJe,
+	eXW48,
+	ew1MU, eWfA7, evx6u,
+	eNyb9,
+	e99Z9,
+	emx34, eI2iX, eOdQG, eBgGy, eHxIO,
+	eXYwW,
+	e4m6g,
+	eLDAO,
+	eEW8R,
+	ek0cx,
+	e4gAu,
+	eL3Ec,
+	evunP, e9iEX, eYgrR,
+	eytyk,
+	e3cUl,
+	evsu8,
+	e40B7, etmIz, eevSQ,
+	enU9A,
+	eZ7sN, eliN7,
+	eoKcR, egBAt,
+	eH8rv,
+	eOkKV, e3EKS, emGb8,
+	elmv1,
+	eDHqJ,
+	eOfYK, ey5Ki, ed9Ix,
+	eST5D, eyUCV, eP5N4, ebnv7, eyIQj, e8iUg, em94H,
+	e6OdT, eSpVh, e4YPX, emWgD, ekcPi, e1wm5, ewkIX, eV9IA,
+	ecKfZ, e0h4W,
+	e8PJG,
+	ezJnD, eO5Rx, eoyNr, ezBMD,
+	ecpRM,
+	eoSQx, eNVzK,
+	eMJeb, eMmcc, eiSsy, eq1ZX, eDV03,
+	ebzHu, eYdhu,
+	eJuzq,
+	eYpGw, ekQ5g, egWhO,
+	ejIYx, el8D0,
+	ec407, eLKqx, e8L10, eAU79, e9oXq,
+	eXIo7, eY8XR,
+	eULGm, eGf7C,
+	e4Dlm, e4tsj,
+	eBLd2, e10CP,
+	eqrUe, e2en9,
+	ezIuF, ejaxT,
+	eK8bK, euAyB,
+	eadIB, eOcat,
+	eX251, eQVYI, euWRh,
+	eJCF8, esgwp,
+	eCSbR, ejfaX,
+	eKjA3, eS6rp,
+	e5HD1, eTeWE,
+	eDNjC, edOLo,
+	eYSEJ, elt2V, eKAem, e8M5u,
+	eEGHv, eZ62X,
+	erah0, eSouU,
+	elcSs, emtj9, es6l8, emMIa, eG51k, epIkJ, eLhIQ,
+	ecyPI, e7fia,
+	ehQsw, e3qxt, eAOGm,
+	e0ib1, eiD4F, elkFv,
+	ecA22, euLxP, exQFi,
+	eBoyR, efOqQ, eLJe9,
+	eICp0, ee0xn,
+	e1Zyj, ezjQ8, ei1yv,
+	etkCh, eKGs1, etjJr, emrIt,
+	eNdEg, eaNoV, ehh3S,
+	ek1ks, e9Ean, eIwws,
+	eSzpR, eQpCD,
+	efGuo, euJI2, ee4id, edm4W,
+	eIyDE, ee5Lo,
+	e9w7D, eJekK, ebu2V, eEUco, evgnM, enI5J,
+	exSWf, eV3Ly,
+	eh3yW, eCfIM,
+	efmUp, edeQj,
+	eC116, exoZ0, eKSNS,
+	eSplO, ecGJf,
+	erTqv, efcDw, en1G7, eRsDp, eHNLU,
+	etHqf,
+	esgWv, edsPV, e6zNB,
+	eXYR6, e35Uj,
+	euGT3, eo53l, e7Vuk,
+	eIBGY, eLRwu,
+	eb7Wh, e4HCs,
+	eORT5, e24U1,
+	e2K1N, eUGFP, eRXFL, eS8Bp, enans, ec0t3, eGbcx,
+	ejqwc, e2fw7 smithy.SchemaExtensions
+
+var igRgf = n("AssociateGatewayToServer")
+var imIHu = n("CreateGateway")
+var iDoWN = n("DeleteGateway")
+var iaAK9 = n("DeleteHypervisor")
+var i6h2S = n("DisassociateGatewayFromServer")
+var i3Mk5 = n("GetBandwidthRateLimitSchedule")
+var iDsEe = n("GetGateway")
+var iQLNB = n("GetHypervisor")
+var iPZsB = n("GetHypervisorPropertyMappings")
+var iHyYf = n("GetVirtualMachine")
+var iy3rM = n("ImportHypervisorConfiguration")
+var iupte = n("ListGateways")
+var iNc8B = n("ListHypervisors")
+var iM9Sf = n("ListTagsForResource")
+var iJdfq = n("ListVirtualMachines")
+var iNymm = n("PutBandwidthRateLimitSchedule")
+var iSodB = n("PutHypervisorPropertyMappings")
+var iA1Um = n("PutMaintenanceStartTime")
+var iq2UD = n("StartVirtualMachinesMetadataSync")
+var iTF9d = n("TagResource")
+var ifSZ4 = n("TestHypervisorConfiguration")
+var idZFM = n("UntagResource")
+var iDLYu = n("UpdateGatewayInformation")
+var ipWSc = n("UpdateGatewaySoftwareNow")
+var iGXu1 = n("UpdateHypervisor")
+var iBdYZ = n("BackupOnPremises_v20210101")
+var irhKV = n("AccessDeniedException")
+var idNiZ = n("ActivationKey")
+var iR08d = n("AverageUploadRateLimit")
+var iDNBc = n("BandwidthRateLimitInterval")
+var iYNJM = n("BandwidthRateLimitIntervals")
+var irXRE = n("ConflictException")
+var ihLl0 = n("DayOfMonth")
+var iSzxP = n("DayOfWeek")
+var i7jDs = n("DaysOfWeek")
+var iBGoM = n("Gateway")
+var iC14m = n("GatewayArn")
+var i0HCi = n("GatewayDetails")
+var i7koH = n("Gateways")
+var i8NzP = n("GatewayType")
+var iNw6I = n("Host")
+var iHTLy = n("HourOfDay")
+var i7Shn = n("Hypervisor")
+var ixOIv = n("HypervisorDetails")
+var iVwuR = n("HypervisorId")
+var iDUcf = n("Hypervisors")
+var iWIJe = n("HypervisorState")
+var iXW48 = n("IamRoleArn")
+var iw1MU = n("InternalServerException")
+var iNyb9 = n("KmsKeyArn")
+var i99Z9 = n("LogGroupArn")
+var imx34 = n("MaintenanceStartTime")
+var iXYwW = n("MaxResults")
+var i4m6g = n("MinuteOfHour")
+var iLDAO = n("Name")
+var iEW8R = n("NextToken")
+var ik0cx = n("Password")
+var i4gAu = n("Path")
+var iL3Ec = n("ResourceArn")
+var ivunP = n("ResourceNotFoundException")
+var iytyk = n("ServerArn")
+var i3cUl = n("string")
+var ivsu8 = n("SyncMetadataStatus")
+var i40B7 = n("Tag")
+var inU9A = n("TagKey")
+var iZ7sN = n("TagKeys")
+var ioKcR = n("Tags")
+var iH8rv = n("TagValue")
+var iOkKV = n("ThrottlingException")
+var ilmv1 = n("Time")
+var iDHqJ = n("Username")
+var iOfYK = n("ValidationException")
+var iST5D = n("VirtualMachine")
+var i6OdT = n("VirtualMachineDetails")
+var icKfZ = n("VirtualMachines")
+var i8PJG = n("VmwareCategory")
+var izJnD = n("VmwareTag")
+var icpRM = n("VmwareTagName")
+var ioSQx = n("VmwareTags")
+var iMJeb = n("VmwareToAwsTagMapping")
+var ibzHu = n("VmwareToAwsTagMappings")
+var iJuzq = n("VpcEndpoint")
+var iYpGw = n("AssociateGatewayToServerInput")
+var ijIYx = n("AssociateGatewayToServerOutput")
+var ic407 = n("CreateGatewayInput")
+var iXIo7 = n("CreateGatewayOutput")
+var iULGm = n("DeleteGatewayInput")
+var i4Dlm = n("DeleteGatewayOutput")
+var iBLd2 = n("DeleteHypervisorInput")
+var iqrUe = n("DeleteHypervisorOutput")
+var izIuF = n("DisassociateGatewayFromServerInput")
+var iK8bK = n("DisassociateGatewayFromServerOutput")
+var iadIB = n("GetBandwidthRateLimitScheduleInput")
+var iX251 = n("GetBandwidthRateLimitScheduleOutput")
+var iJCF8 = n("GetGatewayInput")
+var iCSbR = n("GetGatewayOutput")
+var iKjA3 = n("GetHypervisorInput")
+var i5HD1 = n("GetHypervisorOutput")
+var iDNjC = n("GetHypervisorPropertyMappingsInput")
+var iYSEJ = n("GetHypervisorPropertyMappingsOutput")
+var iEGHv = n("GetVirtualMachineInput")
+var irah0 = n("GetVirtualMachineOutput")
+var ilcSs = n("ImportHypervisorConfigurationInput")
+var icyPI = n("ImportHypervisorConfigurationOutput")
+var ihQsw = n("ListGatewaysInput")
+var i0ib1 = n("ListGatewaysOutput")
+var icA22 = n("ListHypervisorsInput")
+var iBoyR = n("ListHypervisorsOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var itkCh = n("ListVirtualMachinesInput")
+var iNdEg = n("ListVirtualMachinesOutput")
+var ik1ks = n("PutBandwidthRateLimitScheduleInput")
+var iSzpR = n("PutBandwidthRateLimitScheduleOutput")
+var ifGuo = n("PutHypervisorPropertyMappingsInput")
+var iIyDE = n("PutHypervisorPropertyMappingsOutput")
+var i9w7D = n("PutMaintenanceStartTimeInput")
+var ixSWf = n("PutMaintenanceStartTimeOutput")
+var ih3yW = n("StartVirtualMachinesMetadataSyncInput")
+var ifmUp = n("StartVirtualMachinesMetadataSyncOutput")
+var iC116 = n("TagResourceInput")
+var iSplO = n("TagResourceOutput")
+var irTqv = n("TestHypervisorConfigurationInput")
+var itHqf = n("TestHypervisorConfigurationOutput")
+var isgWv = n("UntagResourceInput")
+var iXYR6 = n("UntagResourceOutput")
+var iuGT3 = n("UpdateGatewayInformationInput")
+var iIBGY = n("UpdateGatewayInformationOutput")
+var ib7Wh = n("UpdateGatewaySoftwareNowInput")
+var iORT5 = n("UpdateGatewaySoftwareNowOutput")
+var i2K1N = n("UpdateHypervisorInput")
+var ijqwc = n("UpdateHypervisorOutput")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+
+var mrhKV = l(&sKCdm, &sxSnA)
+var mDNBc = l(&s4s8Z, &s4E93, &sZ1U6, &st0WN, &sJmEV, &sEEQa)
+var mYNJM = l(&saCSN)
+var mrXRE = l(&sGSeD, &sNc7w)
+var m7jDs = l(&sSoAZ)
+var mBGoM = l(&sCvJi, &sQZL0, &sCAsY, &sqVwQ, &sZvQT)
+var m0HCi = lh(&h0HCi, &sPyjR, &sa5YE, &sMj4O, &ss2QS, &s30ub, &sVcEn, &sBPdh, &s5f05, &sDFyl, &sSWV9)
+var m7koH = l(&sORnr)
+var m7Shn = l(&sdqqT, &sH3f2, &sAvlE, &sgKH5, &samSM)
+var mxOIv = lh(&hxOIv, &sLbzz, &subRP, &sPp3K, &s8I99, &sMZhN, &sdWcD, &s4QZ7, &svIvX, &slTPr)
+var mDUcf = l(&swJky)
+var mw1MU = l(&sWfA7, &svx6u)
+var mmx34 = l(&sI2iX, &sOdQG, &sBgGy, &sHxIO)
+var mvunP = l(&s9iEX, &sYgrR)
+var m40B7 = l(&stmIz, &sevSQ)
+var mZ7sN = l(&sliN7)
+var moKcR = l(&sgBAt)
+var mOkKV = l(&s3EKS, &smGb8)
+var mOfYK = l(&sy5Ki, &sd9Ix)
+var mST5D = l(&syUCV, &sP5N4, &sbnv7, &syIQj, &s8iUg, &sm94H)
+var m6OdT = l(&sSpVh, &s4YPX, &smWgD, &skcPi, &s1wm5, &swkIX, &sV9IA)
+var mcKfZ = l(&s0h4W)
+var mzJnD = l(&sO5Rx, &soyNr, &szBMD)
+var moSQx = l(&sNVzK)
+var mMJeb = l(&sMmcc, &siSsy, &sq1ZX, &sDV03)
+var mbzHu = l(&sYdhu)
+var mYpGw = l(&skQ5g, &sgWhO)
+var mjIYx = l(&sl8D0)
+var mc407 = l(&sLKqx, &s8L10, &sAU79, &s9oXq)
+var mXIo7 = l(&sY8XR)
+var mULGm = l(&sGf7C)
+var m4Dlm = l(&s4tsj)
+var mBLd2 = l(&s10CP)
+var mqrUe = l(&s2en9)
+var mzIuF = l(&sjaxT)
+var mK8bK = l(&suAyB)
+var madIB = l(&sOcat)
+var mX251 = l(&sQVYI, &suWRh)
+var mJCF8 = l(&ssgwp)
+var mCSbR = l(&sjfaX)
+var mKjA3 = l(&sS6rp)
+var m5HD1 = l(&sTeWE)
+var mDNjC = l(&sdOLo)
+var mYSEJ = l(&slt2V, &sKAem, &s8M5u)
+var mEGHv = l(&sZ62X)
+var mrah0 = l(&sSouU)
+var mlcSs = l(&smtj9, &ss6l8, &smMIa, &sG51k, &spIkJ, &sLhIQ)
+var mcyPI = l(&s7fia)
+var mhQsw = l(&s3qxt, &sAOGm)
+var m0ib1 = l(&siD4F, &slkFv)
+var mcA22 = l(&suLxP, &sxQFi)
+var mBoyR = l(&sfOqQ, &sLJe9)
+var mICp0 = l(&se0xn)
+var m1Zyj = l(&szjQ8, &si1yv)
+var mtkCh = l(&sKGs1, &stjJr, &smrIt)
+var mNdEg = l(&saNoV, &shh3S)
+var mk1ks = l(&s9Ean, &sIwws)
+var mSzpR = l(&sQpCD)
+var mfGuo = l(&suJI2, &se4id, &sdm4W)
+var mIyDE = l(&se5Lo)
+var m9w7D = l(&sJekK, &sbu2V, &sEUco, &svgnM, &snI5J)
+var mxSWf = l(&sV3Ly)
+var mh3yW = l(&sCfIM)
+var mfmUp = l(&sdeQj)
+var mC116 = l(&sxoZ0, &sKSNS)
+var mSplO = l(&scGJf)
+var mrTqv = l(&sfcDw, &sn1G7, &sRsDp, &sHNLU)
+var msgWv = l(&sdsPV, &s6zNB)
+var mXYR6 = l(&s35Uj)
+var muGT3 = l(&so53l, &s7Vuk)
+var mIBGY = l(&sLRwu)
+var mb7Wh = l(&s4HCs)
+var mORT5 = l(&s24U1)
+var m2K1N = l(&sUGFP, &sRXFL, &sS8Bp, &snans, &sc0t3, &sGbcx)
+var mjqwc = l(&s2fw7)
+
+var h0HCi = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 3, 5, 1, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 2, 0, 9, 4,
+	10, 0, 0, 0, 0, 8, 0, 0,
+}}
+var hxOIv = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 5, 2, 0, 4, 1, 0, 8, 0, 9, 0, 0, 0, 0,
+	0, 0, 7, 0, 0, 0, 6, 0,
+}}
+
+var sgRgf = s(&igRgf, nil, nil, kO, &egRgf)
+var smIHu = s(&imIHu, nil, nil, kO, &emIHu)
+var sDoWN = s(&iDoWN, nil, nil, kO, &eDoWN)
+var saAK9 = s(&iaAK9, nil, nil, kO, &eaAK9)
+var s6h2S = s(&i6h2S, nil, nil, kO, &e6h2S)
+var s3Mk5 = s(&i3Mk5, nil, nil, kO, &e3Mk5)
+var sDsEe = s(&iDsEe, nil, nil, kO, &eDsEe)
+var sQLNB = s(&iQLNB, nil, nil, kO, &eQLNB)
+var sPZsB = s(&iPZsB, nil, nil, kO, &ePZsB)
+var sHyYf = s(&iHyYf, nil, nil, kO, &eHyYf)
+var sy3rM = s(&iy3rM, nil, nil, kO, &ey3rM)
+var supte = s(&iupte, nil, nil, kO, &eupte)
+var sNc8B = s(&iNc8B, nil, nil, kO, &eNc8B)
+var sM9Sf = s(&iM9Sf, nil, nil, kO, &eM9Sf)
+var sJdfq = s(&iJdfq, nil, nil, kO, &eJdfq)
+var sNymm = s(&iNymm, nil, nil, kO, &eNymm)
+var sSodB = s(&iSodB, nil, nil, kO, &eSodB)
+var sA1Um = s(&iA1Um, nil, nil, kO, &eA1Um)
+var sq2UD = s(&iq2UD, nil, nil, kO, &eq2UD)
+var sTF9d = s(&iTF9d, nil, nil, kO, &eTF9d)
+var sfSZ4 = s(&ifSZ4, nil, nil, kO, &efSZ4)
+var sdZFM = s(&idZFM, nil, nil, kO, &edZFM)
+var sDLYu = s(&iDLYu, nil, nil, kO, &eDLYu)
+var spWSc = s(&ipWSc, nil, nil, kO, &epWSc)
+var sGXu1 = s(&iGXu1, nil, nil, kO, &eGXu1)
+var sBdYZ = s(&iBdYZ, nil, nil, kV, &eBdYZ)
+var srhKV = s(&irhKV, &mrhKV, &t1, kT, &erhKV)
+var sKCdm = f("ErrorCode", &i3cUl, nil, nil, ks, &eKCdm)
+var sxSnA = f("Message", &i3cUl, nil, nil, ks, &exSnA)
+var sdNiZ = s(&idNiZ, nil, nil, ks, &edNiZ)
+var sR08d = s(&iR08d, nil, nil, kl, &eR08d)
+var sDNBc = s(&iDNBc, &mDNBc, nil, kT, &eDNBc)
+var s4s8Z = f("AverageUploadRateLimitInBitsPerSec", &iR08d, nil, nil, kl, &e4s8Z)
+var s4E93 = f("StartHourOfDay", &iHTLy, nil, nil, ki, &e4E93)
+var sZ1U6 = f("EndHourOfDay", &iHTLy, nil, nil, ki, &eZ1U6)
+var st0WN = f("StartMinuteOfHour", &i4m6g, nil, nil, ki, &et0WN)
+var sJmEV = f("EndMinuteOfHour", &i4m6g, nil, nil, ki, &eJmEV)
+var sEEQa = f("DaysOfWeek", &i7jDs, &m7jDs, nil, kL, &eEEQa)
+var sYNJM = s(&iYNJM, &mYNJM, nil, kL, &eYNJM)
+var saCSN = f("member", &iDNBc, &mDNBc, nil, kT, &eaCSN)
+var srXRE = s(&irXRE, &mrXRE, &t2, kT, &erXRE)
+var sGSeD = f("ErrorCode", &i3cUl, nil, nil, ks, &eGSeD)
+var sNc7w = f("Message", &i3cUl, nil, nil, ks, &eNc7w)
+var shLl0 = s(&ihLl0, nil, nil, ki, &ehLl0)
+var sSzxP = s(&iSzxP, nil, nil, ki, &eSzxP)
+var s7jDs = s(&i7jDs, &m7jDs, nil, kL, &e7jDs)
+var sSoAZ = f("member", &iSzxP, nil, nil, ki, &eSoAZ)
+var sBGoM = s(&iBGoM, &mBGoM, nil, kT, &eBGoM)
+var sCvJi = f("GatewayArn", &iC14m, nil, nil, ks, &eCvJi)
+var sQZL0 = f("GatewayDisplayName", &iLDAO, nil, nil, ks, &eQZL0)
+var sCAsY = f("GatewayType", &i8NzP, nil, nil, ks, &eCAsY)
+var sqVwQ = f("HypervisorId", &iVwuR, nil, nil, ks, &eqVwQ)
+var sZvQT = f("LastSeenTime", &ilmv1, nil, nil, kt, &eZvQT)
+var sC14m = s(&iC14m, nil, nil, ks, &eC14m)
+var s0HCi = s(&i0HCi, &m0HCi, nil, kT, &e0HCi)
+var sPyjR = f("GatewayArn", &iC14m, nil, nil, ks, &ePyjR)
+var sa5YE = f("GatewayDisplayName", &iLDAO, nil, nil, ks, &ea5YE)
+var sMj4O = f("GatewayType", &i8NzP, nil, nil, ks, &eMj4O)
+var ss2QS = f("HypervisorId", &iVwuR, nil, nil, ks, &es2QS)
+var s30ub = f("LastSeenTime", &ilmv1, nil, nil, kt, &e30ub)
+var sVcEn = f("MaintenanceStartTime", &imx34, &mmx34, nil, kT, &eVcEn)
+var sBPdh = f("NextUpdateAvailabilityTime", &ilmv1, nil, nil, kt, &eBPdh)
+var s5f05 = f("VpcEndpoint", &iJuzq, nil, nil, ks, &e5f05)
+var sDFyl = f("DeprecationDate", &ilmv1, nil, nil, kt, &eDFyl)
+var sSWV9 = f("SoftwareVersion", &iLDAO, nil, nil, ks, &eSWV9)
+var s7koH = s(&i7koH, &m7koH, nil, kL, &e7koH)
+var sORnr = f("member", &iBGoM, &mBGoM, nil, kT, &eORnr)
+var s8NzP = s(&i8NzP, nil, nil, ks, &e8NzP)
+var sNw6I = s(&iNw6I, nil, nil, ks, &eNw6I)
+var sHTLy = s(&iHTLy, nil, nil, ki, &eHTLy)
+var s7Shn = s(&i7Shn, &m7Shn, nil, kT, &e7Shn)
+var sdqqT = f("Host", &iNw6I, nil, nil, ks, &edqqT)
+var sH3f2 = f("HypervisorArn", &iytyk, nil, nil, ks, &eH3f2)
+var sAvlE = f("KmsKeyArn", &iNyb9, nil, nil, ks, &eAvlE)
+var sgKH5 = f("Name", &iLDAO, nil, nil, ks, &egKH5)
+var samSM = f("State", &iWIJe, nil, nil, ks, &eamSM)
+var sxOIv = s(&ixOIv, &mxOIv, nil, kT, &exOIv)
+var sLbzz = f("Host", &iNw6I, nil, nil, ks, &eLbzz)
+var subRP = f("HypervisorArn", &iytyk, nil, nil, ks, &eubRP)
+var sPp3K = f("KmsKeyArn", &iNyb9, nil, nil, ks, &ePp3K)
+var s8I99 = f("Name", &iLDAO, nil, nil, ks, &e8I99)
+var sMZhN = f("LogGroupArn", &i99Z9, nil, nil, ks, &eMZhN)
+var sdWcD = f("State", &iWIJe, nil, nil, ks, &edWcD)
+var s4QZ7 = f("LastSuccessfulMetadataSyncTime", &ilmv1, nil, nil, kt, &e4QZ7)
+var svIvX = f("LatestMetadataSyncStatusMessage", &i3cUl, nil, nil, ks, &evIvX)
+var slTPr = f("LatestMetadataSyncStatus", &ivsu8, nil, nil, ks, &elTPr)
+var sVwuR = s(&iVwuR, nil, nil, ks, &eVwuR)
+var sDUcf = s(&iDUcf, &mDUcf, nil, kL, &eDUcf)
+var swJky = f("member", &i7Shn, &m7Shn, nil, kT, &ewJky)
+var sWIJe = s(&iWIJe, nil, nil, ks, &eWIJe)
+var sXW48 = s(&iXW48, nil, nil, ks, &eXW48)
+var sw1MU = s(&iw1MU, &mw1MU, &t3, kT, &ew1MU)
+var sWfA7 = f("ErrorCode", &i3cUl, nil, nil, ks, &eWfA7)
+var svx6u = f("Message", &i3cUl, nil, nil, ks, &evx6u)
+var sNyb9 = s(&iNyb9, nil, nil, ks, &eNyb9)
+var s99Z9 = s(&i99Z9, nil, nil, ks, &e99Z9)
+var smx34 = s(&imx34, &mmx34, nil, kT, &emx34)
+var sI2iX = f("DayOfMonth", &ihLl0, nil, nil, ki, &eI2iX)
+var sOdQG = f("DayOfWeek", &iSzxP, nil, nil, ki, &eOdQG)
+var sBgGy = f("HourOfDay", &iHTLy, nil, nil, ki, &eBgGy)
+var sHxIO = f("MinuteOfHour", &i4m6g, nil, nil, ki, &eHxIO)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var s4m6g = s(&i4m6g, nil, nil, ki, &e4m6g)
+var sLDAO = s(&iLDAO, nil, nil, ks, &eLDAO)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sk0cx = s(&ik0cx, nil, &t4, ks, &ek0cx)
+var s4gAu = s(&i4gAu, nil, nil, ks, &e4gAu)
+var sL3Ec = s(&iL3Ec, nil, nil, ks, &eL3Ec)
+var svunP = s(&ivunP, &mvunP, &t5, kT, &evunP)
+var s9iEX = f("ErrorCode", &i3cUl, nil, nil, ks, &e9iEX)
+var sYgrR = f("Message", &i3cUl, nil, nil, ks, &eYgrR)
+var sytyk = s(&iytyk, nil, nil, ks, &eytyk)
+var s3cUl = s(&i3cUl, nil, nil, ks, &e3cUl)
+var svsu8 = s(&ivsu8, nil, nil, ks, &evsu8)
+var s40B7 = s(&i40B7, &m40B7, nil, kT, &e40B7)
+var stmIz = f("Key", &inU9A, nil, nil, ks, &etmIz)
+var sevSQ = f("Value", &iH8rv, nil, nil, ks, &eevSQ)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sZ7sN = s(&iZ7sN, &mZ7sN, nil, kL, &eZ7sN)
+var sliN7 = f("member", &inU9A, nil, nil, ks, &eliN7)
+var soKcR = s(&ioKcR, &moKcR, nil, kL, &eoKcR)
+var sgBAt = f("member", &i40B7, &m40B7, nil, kT, &egBAt)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sOkKV = s(&iOkKV, &mOkKV, &t6, kT, &eOkKV)
+var s3EKS = f("ErrorCode", &i3cUl, nil, nil, ks, &e3EKS)
+var smGb8 = f("Message", &i3cUl, nil, nil, ks, &emGb8)
+var slmv1 = s(&ilmv1, nil, nil, kt, &elmv1)
+var sDHqJ = s(&iDHqJ, nil, &t4, ks, &eDHqJ)
+var sOfYK = s(&iOfYK, &mOfYK, &t7, kT, &eOfYK)
+var sy5Ki = f("ErrorCode", &i3cUl, nil, nil, ks, &ey5Ki)
+var sd9Ix = f("Message", &i3cUl, nil, nil, ks, &ed9Ix)
+var sST5D = s(&iST5D, &mST5D, nil, kT, &eST5D)
+var syUCV = f("HostName", &iLDAO, nil, nil, ks, &eyUCV)
+var sP5N4 = f("HypervisorId", &i3cUl, nil, nil, ks, &eP5N4)
+var sbnv7 = f("Name", &iLDAO, nil, nil, ks, &ebnv7)
+var syIQj = f("Path", &i4gAu, nil, nil, ks, &eyIQj)
+var s8iUg = f("ResourceArn", &iL3Ec, nil, nil, ks, &e8iUg)
+var sm94H = f("LastBackupDate", &ilmv1, nil, nil, kt, &em94H)
+var s6OdT = s(&i6OdT, &m6OdT, nil, kT, &e6OdT)
+var sSpVh = f("HostName", &iLDAO, nil, nil, ks, &eSpVh)
+var s4YPX = f("HypervisorId", &i3cUl, nil, nil, ks, &e4YPX)
+var smWgD = f("Name", &iLDAO, nil, nil, ks, &emWgD)
+var skcPi = f("Path", &i4gAu, nil, nil, ks, &ekcPi)
+var s1wm5 = f("ResourceArn", &iL3Ec, nil, nil, ks, &e1wm5)
+var swkIX = f("LastBackupDate", &ilmv1, nil, nil, kt, &ewkIX)
+var sV9IA = f("VmwareTags", &ioSQx, &moSQx, nil, kL, &eV9IA)
+var scKfZ = s(&icKfZ, &mcKfZ, nil, kL, &ecKfZ)
+var s0h4W = f("member", &iST5D, &mST5D, nil, kT, &e0h4W)
+var s8PJG = s(&i8PJG, nil, nil, ks, &e8PJG)
+var szJnD = s(&izJnD, &mzJnD, nil, kT, &ezJnD)
+var sO5Rx = f("VmwareCategory", &i8PJG, nil, nil, ks, &eO5Rx)
+var soyNr = f("VmwareTagName", &icpRM, nil, nil, ks, &eoyNr)
+var szBMD = f("VmwareTagDescription", &i3cUl, nil, nil, ks, &ezBMD)
+var scpRM = s(&icpRM, nil, nil, ks, &ecpRM)
+var soSQx = s(&ioSQx, &moSQx, nil, kL, &eoSQx)
+var sNVzK = f("member", &izJnD, &mzJnD, nil, kT, &eNVzK)
+var sMJeb = s(&iMJeb, &mMJeb, nil, kT, &eMJeb)
+var sMmcc = f("VmwareCategory", &i8PJG, nil, nil, ks, &eMmcc)
+var siSsy = f("VmwareTagName", &icpRM, nil, nil, ks, &eiSsy)
+var sq1ZX = f("AwsTagKey", &inU9A, nil, nil, ks, &eq1ZX)
+var sDV03 = f("AwsTagValue", &iH8rv, nil, nil, ks, &eDV03)
+var sbzHu = s(&ibzHu, &mbzHu, nil, kL, &ebzHu)
+var sYdhu = f("member", &iMJeb, &mMJeb, nil, kT, &eYdhu)
+var sJuzq = s(&iJuzq, nil, nil, ks, &eJuzq)
+var sYpGw = s(&iYpGw, &mYpGw, nil, kT, &eYpGw)
+var skQ5g = f("GatewayArn", &iC14m, nil, nil, ks, &ekQ5g)
+var sgWhO = f("ServerArn", &iytyk, nil, nil, ks, &egWhO)
+var sjIYx = s(&ijIYx, &mjIYx, nil, kT, &ejIYx)
+var sl8D0 = f("GatewayArn", &iC14m, nil, nil, ks, &el8D0)
+var sc407 = s(&ic407, &mc407, nil, kT, &ec407)
+var sLKqx = f("ActivationKey", &idNiZ, nil, nil, ks, &eLKqx)
+var s8L10 = f("GatewayDisplayName", &iLDAO, nil, nil, ks, &e8L10)
+var sAU79 = f("GatewayType", &i8NzP, nil, nil, ks, &eAU79)
+var s9oXq = f("Tags", &ioKcR, &moKcR, nil, kL, &e9oXq)
+var sXIo7 = s(&iXIo7, &mXIo7, nil, kT, &eXIo7)
+var sY8XR = f("GatewayArn", &iC14m, nil, nil, ks, &eY8XR)
+var sULGm = s(&iULGm, &mULGm, nil, kT, &eULGm)
+var sGf7C = f("GatewayArn", &iC14m, nil, nil, ks, &eGf7C)
+var s4Dlm = s(&i4Dlm, &m4Dlm, nil, kT, &e4Dlm)
+var s4tsj = f("GatewayArn", &iC14m, nil, nil, ks, &e4tsj)
+var sBLd2 = s(&iBLd2, &mBLd2, nil, kT, &eBLd2)
+var s10CP = f("HypervisorArn", &iytyk, nil, nil, ks, &e10CP)
+var sqrUe = s(&iqrUe, &mqrUe, nil, kT, &eqrUe)
+var s2en9 = f("HypervisorArn", &iytyk, nil, nil, ks, &e2en9)
+var szIuF = s(&izIuF, &mzIuF, nil, kT, &ezIuF)
+var sjaxT = f("GatewayArn", &iC14m, nil, nil, ks, &ejaxT)
+var sK8bK = s(&iK8bK, &mK8bK, nil, kT, &eK8bK)
+var suAyB = f("GatewayArn", &iC14m, nil, nil, ks, &euAyB)
+var sadIB = s(&iadIB, &madIB, nil, kT, &eadIB)
+var sOcat = f("GatewayArn", &iC14m, nil, nil, ks, &eOcat)
+var sX251 = s(&iX251, &mX251, nil, kT, &eX251)
+var sQVYI = f("GatewayArn", &iC14m, nil, nil, ks, &eQVYI)
+var suWRh = f("BandwidthRateLimitIntervals", &iYNJM, &mYNJM, nil, kL, &euWRh)
+var sJCF8 = s(&iJCF8, &mJCF8, nil, kT, &eJCF8)
+var ssgwp = f("GatewayArn", &iC14m, nil, nil, ks, &esgwp)
+var sCSbR = s(&iCSbR, &mCSbR, nil, kT, &eCSbR)
+var sjfaX = f("Gateway", &i0HCi, &m0HCi, nil, kT, &ejfaX)
+var sKjA3 = s(&iKjA3, &mKjA3, nil, kT, &eKjA3)
+var sS6rp = f("HypervisorArn", &iytyk, nil, nil, ks, &eS6rp)
+var s5HD1 = s(&i5HD1, &m5HD1, nil, kT, &e5HD1)
+var sTeWE = f("Hypervisor", &ixOIv, &mxOIv, nil, kT, &eTeWE)
+var sDNjC = s(&iDNjC, &mDNjC, nil, kT, &eDNjC)
+var sdOLo = f("HypervisorArn", &iytyk, nil, nil, ks, &edOLo)
+var sYSEJ = s(&iYSEJ, &mYSEJ, nil, kT, &eYSEJ)
+var slt2V = f("HypervisorArn", &iytyk, nil, nil, ks, &elt2V)
+var sKAem = f("VmwareToAwsTagMappings", &ibzHu, &mbzHu, nil, kL, &eKAem)
+var s8M5u = f("IamRoleArn", &iXW48, nil, nil, ks, &e8M5u)
+var sEGHv = s(&iEGHv, &mEGHv, nil, kT, &eEGHv)
+var sZ62X = f("ResourceArn", &iL3Ec, nil, nil, ks, &eZ62X)
+var srah0 = s(&irah0, &mrah0, nil, kT, &erah0)
+var sSouU = f("VirtualMachine", &i6OdT, &m6OdT, nil, kT, &eSouU)
+var slcSs = s(&ilcSs, &mlcSs, nil, kT, &elcSs)
+var smtj9 = f("Name", &iLDAO, nil, nil, ks, &emtj9)
+var ss6l8 = f("Host", &iNw6I, nil, nil, ks, &es6l8)
+var smMIa = f("Username", &iDHqJ, nil, &t8, ks, &emMIa)
+var sG51k = f("Password", &ik0cx, nil, &t8, ks, &eG51k)
+var spIkJ = f("KmsKeyArn", &iNyb9, nil, nil, ks, &epIkJ)
+var sLhIQ = f("Tags", &ioKcR, &moKcR, nil, kL, &eLhIQ)
+var scyPI = s(&icyPI, &mcyPI, nil, kT, &ecyPI)
+var s7fia = f("HypervisorArn", &iytyk, nil, nil, ks, &e7fia)
+var shQsw = s(&ihQsw, &mhQsw, nil, kT, &ehQsw)
+var s3qxt = f("MaxResults", &iXYwW, nil, nil, ki, &e3qxt)
+var sAOGm = f("NextToken", &iEW8R, nil, nil, ks, &eAOGm)
+var s0ib1 = s(&i0ib1, &m0ib1, nil, kT, &e0ib1)
+var siD4F = f("Gateways", &i7koH, &m7koH, nil, kL, &eiD4F)
+var slkFv = f("NextToken", &iEW8R, nil, nil, ks, &elkFv)
+var scA22 = s(&icA22, &mcA22, nil, kT, &ecA22)
+var suLxP = f("MaxResults", &iXYwW, nil, nil, ki, &euLxP)
+var sxQFi = f("NextToken", &iEW8R, nil, nil, ks, &exQFi)
+var sBoyR = s(&iBoyR, &mBoyR, nil, kT, &eBoyR)
+var sfOqQ = f("Hypervisors", &iDUcf, &mDUcf, nil, kL, &efOqQ)
+var sLJe9 = f("NextToken", &iEW8R, nil, nil, ks, &eLJe9)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var se0xn = f("ResourceArn", &iL3Ec, nil, nil, ks, &ee0xn)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var szjQ8 = f("ResourceArn", &iL3Ec, nil, nil, ks, &ezjQ8)
+var si1yv = f("Tags", &ioKcR, &moKcR, nil, kL, &ei1yv)
+var stkCh = s(&itkCh, &mtkCh, nil, kT, &etkCh)
+var sKGs1 = f("HypervisorArn", &iytyk, nil, nil, ks, &eKGs1)
+var stjJr = f("MaxResults", &iXYwW, nil, nil, ki, &etjJr)
+var smrIt = f("NextToken", &iEW8R, nil, nil, ks, &emrIt)
+var sNdEg = s(&iNdEg, &mNdEg, nil, kT, &eNdEg)
+var saNoV = f("VirtualMachines", &icKfZ, &mcKfZ, nil, kL, &eaNoV)
+var shh3S = f("NextToken", &iEW8R, nil, nil, ks, &ehh3S)
+var sk1ks = s(&ik1ks, &mk1ks, nil, kT, &ek1ks)
+var s9Ean = f("GatewayArn", &iC14m, nil, nil, ks, &e9Ean)
+var sIwws = f("BandwidthRateLimitIntervals", &iYNJM, &mYNJM, nil, kL, &eIwws)
+var sSzpR = s(&iSzpR, &mSzpR, nil, kT, &eSzpR)
+var sQpCD = f("GatewayArn", &iC14m, nil, nil, ks, &eQpCD)
+var sfGuo = s(&ifGuo, &mfGuo, nil, kT, &efGuo)
+var suJI2 = f("HypervisorArn", &iytyk, nil, nil, ks, &euJI2)
+var se4id = f("VmwareToAwsTagMappings", &ibzHu, &mbzHu, nil, kL, &ee4id)
+var sdm4W = f("IamRoleArn", &iXW48, nil, nil, ks, &edm4W)
+var sIyDE = s(&iIyDE, &mIyDE, nil, kT, &eIyDE)
+var se5Lo = f("HypervisorArn", &iytyk, nil, nil, ks, &ee5Lo)
+var s9w7D = s(&i9w7D, &m9w7D, nil, kT, &e9w7D)
+var sJekK = f("GatewayArn", &iC14m, nil, nil, ks, &eJekK)
+var sbu2V = f("HourOfDay", &iHTLy, nil, nil, ki, &ebu2V)
+var sEUco = f("MinuteOfHour", &i4m6g, nil, nil, ki, &eEUco)
+var svgnM = f("DayOfWeek", &iSzxP, nil, nil, ki, &evgnM)
+var snI5J = f("DayOfMonth", &ihLl0, nil, nil, ki, &enI5J)
+var sxSWf = s(&ixSWf, &mxSWf, nil, kT, &exSWf)
+var sV3Ly = f("GatewayArn", &iC14m, nil, nil, ks, &eV3Ly)
+var sh3yW = s(&ih3yW, &mh3yW, nil, kT, &eh3yW)
+var sCfIM = f("HypervisorArn", &iytyk, nil, nil, ks, &eCfIM)
+var sfmUp = s(&ifmUp, &mfmUp, nil, kT, &efmUp)
+var sdeQj = f("HypervisorArn", &iytyk, nil, nil, ks, &edeQj)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var sxoZ0 = f("ResourceARN", &iL3Ec, nil, nil, ks, &exoZ0)
+var sKSNS = f("Tags", &ioKcR, &moKcR, nil, kL, &eKSNS)
+var sSplO = s(&iSplO, &mSplO, nil, kT, &eSplO)
+var scGJf = f("ResourceARN", &iL3Ec, nil, nil, ks, &ecGJf)
+var srTqv = s(&irTqv, &mrTqv, nil, kT, &erTqv)
+var sfcDw = f("GatewayArn", &iC14m, nil, nil, ks, &efcDw)
+var sn1G7 = f("Host", &iNw6I, nil, nil, ks, &en1G7)
+var sRsDp = f("Username", &iDHqJ, nil, &t8, ks, &eRsDp)
+var sHNLU = f("Password", &ik0cx, nil, &t8, ks, &eHNLU)
+var stHqf = s(&itHqf, nil, nil, kT, &etHqf)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var sdsPV = f("ResourceARN", &iL3Ec, nil, nil, ks, &edsPV)
+var s6zNB = f("TagKeys", &iZ7sN, &mZ7sN, nil, kL, &e6zNB)
+var sXYR6 = s(&iXYR6, &mXYR6, nil, kT, &eXYR6)
+var s35Uj = f("ResourceARN", &iL3Ec, nil, nil, ks, &e35Uj)
+var suGT3 = s(&iuGT3, &muGT3, nil, kT, &euGT3)
+var so53l = f("GatewayArn", &iC14m, nil, nil, ks, &eo53l)
+var s7Vuk = f("GatewayDisplayName", &iLDAO, nil, nil, ks, &e7Vuk)
+var sIBGY = s(&iIBGY, &mIBGY, nil, kT, &eIBGY)
+var sLRwu = f("GatewayArn", &iC14m, nil, nil, ks, &eLRwu)
+var sb7Wh = s(&ib7Wh, &mb7Wh, nil, kT, &eb7Wh)
+var s4HCs = f("GatewayArn", &iC14m, nil, nil, ks, &e4HCs)
+var sORT5 = s(&iORT5, &mORT5, nil, kT, &eORT5)
+var s24U1 = f("GatewayArn", &iC14m, nil, nil, ks, &e24U1)
+var s2K1N = s(&i2K1N, &m2K1N, nil, kT, &e2K1N)
+var sUGFP = f("HypervisorArn", &iytyk, nil, nil, ks, &eUGFP)
+var sRXFL = f("Host", &iNw6I, nil, nil, ks, &eRXFL)
+var sS8Bp = f("Username", &iDHqJ, nil, &t8, ks, &eS8Bp)
+var snans = f("Password", &ik0cx, nil, &t8, ks, &enans)
+var sc0t3 = f("Name", &iLDAO, nil, nil, ks, &ec0t3)
+var sGbcx = f("LogGroupArn", &i99Z9, nil, nil, ks, &eGbcx)
+var sjqwc = s(&ijqwc, &mjqwc, nil, kT, &ejqwc)
+var s2fw7 = f("HypervisorArn", &iytyk, nil, nil, ks, &e2fw7)
+
+var AssociateGatewayToServer = &sgRgf
+
+var CreateGateway = &smIHu
+
+var DeleteGateway = &sDoWN
+
+var DeleteHypervisor = &saAK9
+
+var DisassociateGatewayFromServer = &s6h2S
+
+var GetBandwidthRateLimitSchedule = &s3Mk5
+
+var GetGateway = &sDsEe
+
+var GetHypervisor = &sQLNB
+
+var GetHypervisorPropertyMappings = &sPZsB
+
+var GetVirtualMachine = &sHyYf
+
+var ImportHypervisorConfiguration = &sy3rM
+
+var ListGateways = &supte
+
+var ListHypervisors = &sNc8B
+
+var ListTagsForResource = &sM9Sf
+
+var ListVirtualMachines = &sJdfq
+
+var PutBandwidthRateLimitSchedule = &sNymm
+
+var PutHypervisorPropertyMappings = &sSodB
+
+var PutMaintenanceStartTime = &sA1Um
+
+var StartVirtualMachinesMetadataSync = &sq2UD
+
+var TagResource = &sTF9d
+
+var TestHypervisorConfiguration = &sfSZ4
+
+var UntagResource = &sdZFM
+
+var UpdateGatewayInformation = &sDLYu
+
+var UpdateGatewaySoftwareNow = &spWSc
+
+var UpdateHypervisor = &sGXu1
+
+var _BackupOnPremises_v20210101 = &sBdYZ
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_ErrorCode = &sKCdm
+var AccessDeniedException_Message = &sxSnA
+
+var _ActivationKey = &sdNiZ
+
+var _AverageUploadRateLimit = &sR08d
+
+var BandwidthRateLimitInterval = &sDNBc
+var BandwidthRateLimitInterval_AverageUploadRateLimitInBitsPerSec = &s4s8Z
+var BandwidthRateLimitInterval_StartHourOfDay = &s4E93
+var BandwidthRateLimitInterval_EndHourOfDay = &sZ1U6
+var BandwidthRateLimitInterval_StartMinuteOfHour = &st0WN
+var BandwidthRateLimitInterval_EndMinuteOfHour = &sJmEV
+var BandwidthRateLimitInterval_DaysOfWeek = &sEEQa
+
+var _BandwidthRateLimitIntervals = &sYNJM
+var _BandwidthRateLimitIntervals_member = &saCSN
+
+var ConflictException = &srXRE
+var ConflictException_ErrorCode = &sGSeD
+var ConflictException_Message = &sNc7w
+
+var _DayOfMonth = &shLl0
+
+var _DayOfWeek = &sSzxP
+
+var _DaysOfWeek = &s7jDs
+var _DaysOfWeek_member = &sSoAZ
+
+var Gateway = &sBGoM
+var Gateway_GatewayArn = &sCvJi
+var Gateway_GatewayDisplayName = &sQZL0
+var Gateway_GatewayType = &sCAsY
+var Gateway_HypervisorId = &sqVwQ
+var Gateway_LastSeenTime = &sZvQT
+
+var _GatewayArn = &sC14m
+
+var GatewayDetails = &s0HCi
+var GatewayDetails_GatewayArn = &sPyjR
+var GatewayDetails_GatewayDisplayName = &sa5YE
+var GatewayDetails_GatewayType = &sMj4O
+var GatewayDetails_HypervisorId = &ss2QS
+var GatewayDetails_LastSeenTime = &s30ub
+var GatewayDetails_MaintenanceStartTime = &sVcEn
+var GatewayDetails_NextUpdateAvailabilityTime = &sBPdh
+var GatewayDetails_VpcEndpoint = &s5f05
+var GatewayDetails_DeprecationDate = &sDFyl
+var GatewayDetails_SoftwareVersion = &sSWV9
+
+var _Gateways = &s7koH
+var _Gateways_member = &sORnr
+
+var _GatewayType = &s8NzP
+
+var _Host = &sNw6I
+
+var _HourOfDay = &sHTLy
+
+var Hypervisor = &s7Shn
+var Hypervisor_Host = &sdqqT
+var Hypervisor_HypervisorArn = &sH3f2
+var Hypervisor_KmsKeyArn = &sAvlE
+var Hypervisor_Name = &sgKH5
+var Hypervisor_State = &samSM
+
+var HypervisorDetails = &sxOIv
+var HypervisorDetails_Host = &sLbzz
+var HypervisorDetails_HypervisorArn = &subRP
+var HypervisorDetails_KmsKeyArn = &sPp3K
+var HypervisorDetails_Name = &s8I99
+var HypervisorDetails_LogGroupArn = &sMZhN
+var HypervisorDetails_State = &sdWcD
+var HypervisorDetails_LastSuccessfulMetadataSyncTime = &s4QZ7
+var HypervisorDetails_LatestMetadataSyncStatusMessage = &svIvX
+var HypervisorDetails_LatestMetadataSyncStatus = &slTPr
+
+var _HypervisorId = &sVwuR
+
+var _Hypervisors = &sDUcf
+var _Hypervisors_member = &swJky
+
+var _HypervisorState = &sWIJe
+
+var _IamRoleArn = &sXW48
+
+var InternalServerException = &sw1MU
+var InternalServerException_ErrorCode = &sWfA7
+var InternalServerException_Message = &svx6u
+
+var _KmsKeyArn = &sNyb9
+
+var _LogGroupArn = &s99Z9
+
+var MaintenanceStartTime = &smx34
+var MaintenanceStartTime_DayOfMonth = &sI2iX
+var MaintenanceStartTime_DayOfWeek = &sOdQG
+var MaintenanceStartTime_HourOfDay = &sBgGy
+var MaintenanceStartTime_MinuteOfHour = &sHxIO
+
+var _MaxResults = &sXYwW
+
+var _MinuteOfHour = &s4m6g
+
+var _Name = &sLDAO
+
+var _NextToken = &sEW8R
+
+var _Password = &sk0cx
+
+var _Path = &s4gAu
+
+var _ResourceArn = &sL3Ec
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_ErrorCode = &s9iEX
+var ResourceNotFoundException_Message = &sYgrR
+
+var _ServerArn = &sytyk
+
+var _string = &s3cUl
+
+var _SyncMetadataStatus = &svsu8
+
+var Tag = &s40B7
+var Tag_Key = &stmIz
+var Tag_Value = &sevSQ
+
+var _TagKey = &snU9A
+
+var _TagKeys = &sZ7sN
+var _TagKeys_member = &sliN7
+
+var _Tags = &soKcR
+var _Tags_member = &sgBAt
+
+var _TagValue = &sH8rv
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_ErrorCode = &s3EKS
+var ThrottlingException_Message = &smGb8
+
+var _Time = &slmv1
+
+var _Username = &sDHqJ
+
+var ValidationException = &sOfYK
+var ValidationException_ErrorCode = &sy5Ki
+var ValidationException_Message = &sd9Ix
+
+var VirtualMachine = &sST5D
+var VirtualMachine_HostName = &syUCV
+var VirtualMachine_HypervisorId = &sP5N4
+var VirtualMachine_Name = &sbnv7
+var VirtualMachine_Path = &syIQj
+var VirtualMachine_ResourceArn = &s8iUg
+var VirtualMachine_LastBackupDate = &sm94H
+
+var VirtualMachineDetails = &s6OdT
+var VirtualMachineDetails_HostName = &sSpVh
+var VirtualMachineDetails_HypervisorId = &s4YPX
+var VirtualMachineDetails_Name = &smWgD
+var VirtualMachineDetails_Path = &skcPi
+var VirtualMachineDetails_ResourceArn = &s1wm5
+var VirtualMachineDetails_LastBackupDate = &swkIX
+var VirtualMachineDetails_VmwareTags = &sV9IA
+
+var _VirtualMachines = &scKfZ
+var _VirtualMachines_member = &s0h4W
+
+var _VmwareCategory = &s8PJG
+
+var VmwareTag = &szJnD
+var VmwareTag_VmwareCategory = &sO5Rx
+var VmwareTag_VmwareTagName = &soyNr
+var VmwareTag_VmwareTagDescription = &szBMD
+
+var _VmwareTagName = &scpRM
+
+var _VmwareTags = &soSQx
+var _VmwareTags_member = &sNVzK
+
+var VmwareToAwsTagMapping = &sMJeb
+var VmwareToAwsTagMapping_VmwareCategory = &sMmcc
+var VmwareToAwsTagMapping_VmwareTagName = &siSsy
+var VmwareToAwsTagMapping_AwsTagKey = &sq1ZX
+var VmwareToAwsTagMapping_AwsTagValue = &sDV03
+
+var _VmwareToAwsTagMappings = &sbzHu
+var _VmwareToAwsTagMappings_member = &sYdhu
+
+var _VpcEndpoint = &sJuzq
+
+var AssociateGatewayToServerInput = &sYpGw
+var AssociateGatewayToServerInput_GatewayArn = &skQ5g
+var AssociateGatewayToServerInput_ServerArn = &sgWhO
+
+var AssociateGatewayToServerOutput = &sjIYx
+var AssociateGatewayToServerOutput_GatewayArn = &sl8D0
+
+var CreateGatewayInput = &sc407
+var CreateGatewayInput_ActivationKey = &sLKqx
+var CreateGatewayInput_GatewayDisplayName = &s8L10
+var CreateGatewayInput_GatewayType = &sAU79
+var CreateGatewayInput_Tags = &s9oXq
+
+var CreateGatewayOutput = &sXIo7
+var CreateGatewayOutput_GatewayArn = &sY8XR
+
+var DeleteGatewayInput = &sULGm
+var DeleteGatewayInput_GatewayArn = &sGf7C
+
+var DeleteGatewayOutput = &s4Dlm
+var DeleteGatewayOutput_GatewayArn = &s4tsj
+
+var DeleteHypervisorInput = &sBLd2
+var DeleteHypervisorInput_HypervisorArn = &s10CP
+
+var DeleteHypervisorOutput = &sqrUe
+var DeleteHypervisorOutput_HypervisorArn = &s2en9
+
+var DisassociateGatewayFromServerInput = &szIuF
+var DisassociateGatewayFromServerInput_GatewayArn = &sjaxT
+
+var DisassociateGatewayFromServerOutput = &sK8bK
+var DisassociateGatewayFromServerOutput_GatewayArn = &suAyB
+
+var GetBandwidthRateLimitScheduleInput = &sadIB
+var GetBandwidthRateLimitScheduleInput_GatewayArn = &sOcat
+
+var GetBandwidthRateLimitScheduleOutput = &sX251
+var GetBandwidthRateLimitScheduleOutput_GatewayArn = &sQVYI
+var GetBandwidthRateLimitScheduleOutput_BandwidthRateLimitIntervals = &suWRh
+
+var GetGatewayInput = &sJCF8
+var GetGatewayInput_GatewayArn = &ssgwp
+
+var GetGatewayOutput = &sCSbR
+var GetGatewayOutput_Gateway = &sjfaX
+
+var GetHypervisorInput = &sKjA3
+var GetHypervisorInput_HypervisorArn = &sS6rp
+
+var GetHypervisorOutput = &s5HD1
+var GetHypervisorOutput_Hypervisor = &sTeWE
+
+var GetHypervisorPropertyMappingsInput = &sDNjC
+var GetHypervisorPropertyMappingsInput_HypervisorArn = &sdOLo
+
+var GetHypervisorPropertyMappingsOutput = &sYSEJ
+var GetHypervisorPropertyMappingsOutput_HypervisorArn = &slt2V
+var GetHypervisorPropertyMappingsOutput_VmwareToAwsTagMappings = &sKAem
+var GetHypervisorPropertyMappingsOutput_IamRoleArn = &s8M5u
+
+var GetVirtualMachineInput = &sEGHv
+var GetVirtualMachineInput_ResourceArn = &sZ62X
+
+var GetVirtualMachineOutput = &srah0
+var GetVirtualMachineOutput_VirtualMachine = &sSouU
+
+var ImportHypervisorConfigurationInput = &slcSs
+var ImportHypervisorConfigurationInput_Name = &smtj9
+var ImportHypervisorConfigurationInput_Host = &ss6l8
+var ImportHypervisorConfigurationInput_Username = &smMIa
+var ImportHypervisorConfigurationInput_Password = &sG51k
+var ImportHypervisorConfigurationInput_KmsKeyArn = &spIkJ
+var ImportHypervisorConfigurationInput_Tags = &sLhIQ
+
+var ImportHypervisorConfigurationOutput = &scyPI
+var ImportHypervisorConfigurationOutput_HypervisorArn = &s7fia
+
+var ListGatewaysInput = &shQsw
+var ListGatewaysInput_MaxResults = &s3qxt
+var ListGatewaysInput_NextToken = &sAOGm
+
+var ListGatewaysOutput = &s0ib1
+var ListGatewaysOutput_Gateways = &siD4F
+var ListGatewaysOutput_NextToken = &slkFv
+
+var ListHypervisorsInput = &scA22
+var ListHypervisorsInput_MaxResults = &suLxP
+var ListHypervisorsInput_NextToken = &sxQFi
+
+var ListHypervisorsOutput = &sBoyR
+var ListHypervisorsOutput_Hypervisors = &sfOqQ
+var ListHypervisorsOutput_NextToken = &sLJe9
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_ResourceArn = &se0xn
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_ResourceArn = &szjQ8
+var ListTagsForResourceOutput_Tags = &si1yv
+
+var ListVirtualMachinesInput = &stkCh
+var ListVirtualMachinesInput_HypervisorArn = &sKGs1
+var ListVirtualMachinesInput_MaxResults = &stjJr
+var ListVirtualMachinesInput_NextToken = &smrIt
+
+var ListVirtualMachinesOutput = &sNdEg
+var ListVirtualMachinesOutput_VirtualMachines = &saNoV
+var ListVirtualMachinesOutput_NextToken = &shh3S
+
+var PutBandwidthRateLimitScheduleInput = &sk1ks
+var PutBandwidthRateLimitScheduleInput_GatewayArn = &s9Ean
+var PutBandwidthRateLimitScheduleInput_BandwidthRateLimitIntervals = &sIwws
+
+var PutBandwidthRateLimitScheduleOutput = &sSzpR
+var PutBandwidthRateLimitScheduleOutput_GatewayArn = &sQpCD
+
+var PutHypervisorPropertyMappingsInput = &sfGuo
+var PutHypervisorPropertyMappingsInput_HypervisorArn = &suJI2
+var PutHypervisorPropertyMappingsInput_VmwareToAwsTagMappings = &se4id
+var PutHypervisorPropertyMappingsInput_IamRoleArn = &sdm4W
+
+var PutHypervisorPropertyMappingsOutput = &sIyDE
+var PutHypervisorPropertyMappingsOutput_HypervisorArn = &se5Lo
+
+var PutMaintenanceStartTimeInput = &s9w7D
+var PutMaintenanceStartTimeInput_GatewayArn = &sJekK
+var PutMaintenanceStartTimeInput_HourOfDay = &sbu2V
+var PutMaintenanceStartTimeInput_MinuteOfHour = &sEUco
+var PutMaintenanceStartTimeInput_DayOfWeek = &svgnM
+var PutMaintenanceStartTimeInput_DayOfMonth = &snI5J
+
+var PutMaintenanceStartTimeOutput = &sxSWf
+var PutMaintenanceStartTimeOutput_GatewayArn = &sV3Ly
+
+var StartVirtualMachinesMetadataSyncInput = &sh3yW
+var StartVirtualMachinesMetadataSyncInput_HypervisorArn = &sCfIM
+
+var StartVirtualMachinesMetadataSyncOutput = &sfmUp
+var StartVirtualMachinesMetadataSyncOutput_HypervisorArn = &sdeQj
+
+var TagResourceInput = &sC116
+var TagResourceInput_ResourceARN = &sxoZ0
+var TagResourceInput_Tags = &sKSNS
+
+var TagResourceOutput = &sSplO
+var TagResourceOutput_ResourceARN = &scGJf
+
+var TestHypervisorConfigurationInput = &srTqv
+var TestHypervisorConfigurationInput_GatewayArn = &sfcDw
+var TestHypervisorConfigurationInput_Host = &sn1G7
+var TestHypervisorConfigurationInput_Username = &sRsDp
+var TestHypervisorConfigurationInput_Password = &sHNLU
+
+var TestHypervisorConfigurationOutput = &stHqf
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_ResourceARN = &sdsPV
+var UntagResourceInput_TagKeys = &s6zNB
+
+var UntagResourceOutput = &sXYR6
+var UntagResourceOutput_ResourceARN = &s35Uj
+
+var UpdateGatewayInformationInput = &suGT3
+var UpdateGatewayInformationInput_GatewayArn = &so53l
+var UpdateGatewayInformationInput_GatewayDisplayName = &s7Vuk
+
+var UpdateGatewayInformationOutput = &sIBGY
+var UpdateGatewayInformationOutput_GatewayArn = &sLRwu
+
+var UpdateGatewaySoftwareNowInput = &sb7Wh
+var UpdateGatewaySoftwareNowInput_GatewayArn = &s4HCs
+
+var UpdateGatewaySoftwareNowOutput = &sORT5
+var UpdateGatewaySoftwareNowOutput_GatewayArn = &s24U1
+
+var UpdateHypervisorInput = &s2K1N
+var UpdateHypervisorInput_HypervisorArn = &sUGFP
+var UpdateHypervisorInput_Host = &sRXFL
+var UpdateHypervisorInput_Username = &sS8Bp
+var UpdateHypervisorInput_Password = &snans
+var UpdateHypervisorInput_Name = &sc0t3
+var UpdateHypervisorInput_LogGroupArn = &sGbcx
+
+var UpdateHypervisorOutput = &sjqwc
+var UpdateHypervisorOutput_HypervisorArn = &s2fw7
+
+var BackupOnPremises_v20210101 = &smithy.ServiceSchema{Schema: &sBdYZ, Version: "2021-01-01"}

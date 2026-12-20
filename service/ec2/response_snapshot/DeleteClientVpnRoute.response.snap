@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DeleteClientVpnRouteResponse><status><code>creating</code><message>__Message__</message></status></DeleteClientVpnRouteResponse>

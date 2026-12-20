@@ -4,14 +4,18 @@ package ec2
 
 import (
 	"context"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Deletes the specified transit gateway route table. If there are any route
-// tables associated with the transit gateway route table, you must first run DisassociateRouteTable
-// before you can delete the transit gateway route table. This removes any route
-// tables associated with the transit gateway route table.
+// Deletes the specified transit gateway route table. Before you can delete a
+// transit gateway route table, you must disassociate all attachments from it by
+// using DisassociateTransitGatewayRouteTableand wait for the disassociations to complete. You can't delete a transit
+// gateway route table that is the default association route table or default
+// propagation route table for the transit gateway. To change the default route
+// tables, use ModifyTransitGateway.
 func (c *Client) DeleteTransitGatewayRouteTable(ctx context.Context, params *DeleteTransitGatewayRouteTableInput, optFns ...func(*Options)) (*DeleteTransitGatewayRouteTableOutput, error) {
 	if params == nil {
 		params = &DeleteTransitGatewayRouteTableInput{}
@@ -43,6 +47,21 @@ type DeleteTransitGatewayRouteTableInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteTransitGatewayRouteTableInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteTransitGatewayRouteTableRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteTransitGatewayRouteTableInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.DeleteTransitGatewayRouteTableRequest_DryRun, *v.DryRun)
+	}
+	if v.TransitGatewayRouteTableId != nil {
+		s.WriteString(schemas.DeleteTransitGatewayRouteTableRequest_TransitGatewayRouteTableId, *v.TransitGatewayRouteTableId)
+	}
+}
+
 type DeleteTransitGatewayRouteTableOutput struct {
 
 	// Information about the deleted transit gateway route table.
@@ -54,13 +73,34 @@ type DeleteTransitGatewayRouteTableOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DeleteTransitGatewayRouteTableOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeleteTransitGatewayRouteTableResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeleteTransitGatewayRouteTableOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TransitGatewayRouteTable != nil {
+		s.WriteStruct(schemas.DeleteTransitGatewayRouteTableResult_TransitGatewayRouteTable)
+		v.TransitGatewayRouteTable.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DeleteTransitGatewayRouteTableOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DeleteTransitGatewayRouteTableResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DeleteTransitGatewayRouteTableResult_TransitGatewayRouteTable:
+			v.TransitGatewayRouteTable = &types.TransitGatewayRouteTable{}
+			return v.TransitGatewayRouteTable.Deserialize(d)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDeleteTransitGatewayRouteTableMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDeleteTransitGatewayRouteTable{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteTransitGatewayRouteTable, schemas.DeleteTransitGatewayRouteTableRequest, schemas.DeleteTransitGatewayRouteTableResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDeleteTransitGatewayRouteTable{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DeleteTransitGatewayRouteTable, schemas.DeleteTransitGatewayRouteTableRequest, schemas.DeleteTransitGatewayRouteTableResult), output: &DeleteTransitGatewayRouteTableOutput{}}, middleware.After); err != nil {
 		return err
 	}
 

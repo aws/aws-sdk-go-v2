@@ -78,7 +78,9 @@ func (v *CreatePerformanceAnalysisReportInput) SerializeMembers(s smithy.ShapeSe
 	if v.StartTime != nil {
 		s.WriteTime(schemas.CreatePerformanceAnalysisReportRequest_StartTime, *v.StartTime)
 	}
-	serializeTagList(s, schemas.CreatePerformanceAnalysisReportRequest_Tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagList(s, schemas.CreatePerformanceAnalysisReportRequest_Tags, v.Tags)
+	}
 }
 
 type CreatePerformanceAnalysisReportOutput struct {
@@ -128,6 +130,9 @@ func (c *Client) addOperationCreatePerformanceAnalysisReportMiddlewares(stack *m
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"decisions":[{"canonicalPurl":"__CanonicalPurl__","completedAt":"2000-01-01T00:00:00Z","decisionId":"__DecisionId__","enforcementAction":"ALLOW","enforcementMode":"NONE","evaluatedAction":"ALLOW","evaluatedAt":"2000-01-01T00:00:00Z","reason":"NO_DENY_MATCH"},{"canonicalPurl":"__CanonicalPurl__","completedAt":"2000-01-01T00:00:00Z","decisionId":"__DecisionId__","enforcementAction":"ALLOW","enforcementMode":"NONE","evaluatedAction":"ALLOW","evaluatedAt":"2000-01-01T00:00:00Z","reason":"NO_DENY_MATCH"}],"nextToken":"__NextToken__"}

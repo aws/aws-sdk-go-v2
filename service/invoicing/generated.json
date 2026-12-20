@@ -13,6 +13,7 @@
         "api_op_CreateProcurementPortalPreference.go",
         "api_op_DeleteInvoiceUnit.go",
         "api_op_DeleteProcurementPortalPreference.go",
+        "api_op_GetEinvoiceDocument.go",
         "api_op_GetInvoicePDF.go",
         "api_op_GetInvoiceUnit.go",
         "api_op_GetProcurementPortalPreference.go",
@@ -52,7 +53,7 @@
         "types/types.go",
         "validators.go"
     ],
-    "go": "1.24",
+    "go": "1.25",
     "module": "github.com/aws/aws-sdk-go-v2/service/invoicing",
     "unstable": false
 }

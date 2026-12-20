@@ -219,6 +219,18 @@ func TestCheckRequestSnapshot_CreateIndex(t *testing.T) {
 				"__Member__",
 				"__Member__",
 			},
+			TextSearchConfigurations: []types.TextSearchConfiguration{
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+					Language:    types.LanguageCode("en"),
+					Status:      types.AnalyzerStatus("ACTIVE"),
+				},
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+					Language:    types.LanguageCode("en"),
+					Status:      types.AnalyzerStatus("ACTIVE"),
+				},
+			},
 		},
 		EncryptionConfiguration: &types.EncryptionConfiguration{
 			SseType:   types.SseType("AES256"),
@@ -460,6 +472,34 @@ func TestCheckRequestSnapshot_GetVectorBucket(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetVectorBucketLogging(t *testing.T) {
+	input := &GetVectorBucketLoggingInput{
+		VectorBucketName: ptr.String("__VectorBucketName__"),
+		VectorBucketArn:  ptr.String("__VectorBucketArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetVectorBucketLogging(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetVectorBucketLogging"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_GetVectorBucketPolicy(t *testing.T) {
 	input := &GetVectorBucketPolicyInput{
 		VectorBucketName: ptr.String("__VectorBucketName__"),
@@ -645,6 +685,74 @@ func TestCheckRequestSnapshot_ListVectors(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_PutVectorBucketDefaultIndexMode(t *testing.T) {
+	input := &PutVectorBucketDefaultIndexModeInput{
+		VectorBucketName: ptr.String("__VectorBucketName__"),
+		VectorBucketArn:  ptr.String("__VectorBucketArn__"),
+		DefaultIndexMode: types.IndexMode("CLASSIC"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutVectorBucketDefaultIndexMode(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutVectorBucketDefaultIndexMode"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_PutVectorBucketLogging(t *testing.T) {
+	input := &PutVectorBucketLoggingInput{
+		VectorBucketName: ptr.String("__VectorBucketName__"),
+		VectorBucketArn:  ptr.String("__VectorBucketArn__"),
+		VectorBucketLoggingStatus: &types.VectorBucketLoggingStatus{
+			LoggingEnabled: &types.LoggingEnabled{
+				TargetBucket: ptr.String("__TargetBucket__"),
+				TargetPrefix: ptr.String("__TargetPrefix__"),
+				TargetObjectKeyFormat: &types.TargetObjectKeyFormat{
+					PartitionedPrefix: &types.PartitionedPrefix{
+						PartitionDateSource: types.PartitionDateSource("EventTime"),
+					},
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutVectorBucketLogging(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutVectorBucketLogging"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_PutVectorBucketPolicy(t *testing.T) {
 	input := &PutVectorBucketPolicyInput{
 		VectorBucketName: ptr.String("__VectorBucketName__"),
@@ -738,9 +846,21 @@ func TestCheckRequestSnapshot_QueryVectors(t *testing.T) {
 			},
 		},
 		Filter:         document.NewLazyDocument("__Document__"),
+		QueryMode:      types.IndexMode("CLASSIC"),
 		ReturnMetadata: true,
 		ReturnDistance: true,
-		NextToken:      ptr.String("__NextToken__"),
+		QueryTexts: []types.QueryText{
+			{
+				Text:        ptr.String("__Text__"),
+				MetadataKey: ptr.String("__MetadataKey__"),
+			},
+			{
+				Text:        ptr.String("__Text__"),
+				MetadataKey: ptr.String("__MetadataKey__"),
+			},
+		},
+		ReturnScores: true,
+		NextToken:    ptr.String("__NextToken__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -825,6 +945,89 @@ func TestCheckRequestSnapshot_UntagResource(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestCheckRequestSnapshot_UpdateIndexMode(t *testing.T) {
+	input := &UpdateIndexModeInput{
+		VectorBucketName: ptr.String("__VectorBucketName__"),
+		IndexName:        ptr.String("__IndexName__"),
+		IndexArn:         ptr.String("__IndexArn__"),
+		IndexMode:        types.IndexMode("CLASSIC"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateIndexMode(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateIndexMode"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_UpdateMetadataConfiguration(t *testing.T) {
+	input := &UpdateMetadataConfigurationInput{
+		VectorBucketName: ptr.String("__VectorBucketName__"),
+		IndexName:        ptr.String("__IndexName__"),
+		IndexArn:         ptr.String("__IndexArn__"),
+		Add: &types.MetadataConfigurationAdd{
+			TextSearchConfigurations: []types.TextSearchConfiguration{
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+					Language:    types.LanguageCode("en"),
+					Status:      types.AnalyzerStatus("ACTIVE"),
+				},
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+					Language:    types.LanguageCode("en"),
+					Status:      types.AnalyzerStatus("ACTIVE"),
+				},
+			},
+		},
+		Delete: &types.MetadataConfigurationDelete{
+			TextSearchConfigurations: []types.TextSearchConfigurationKey{
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+				},
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateMetadataConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateMetadataConfiguration"); err != nil {
+		t.Fatal(err)
+	}
+}
 func TestUpdateRequestSnapshot_CreateIndex(t *testing.T) {
 	input := &CreateIndexInput{
 		VectorBucketName: ptr.String("__VectorBucketName__"),
@@ -837,6 +1040,18 @@ func TestUpdateRequestSnapshot_CreateIndex(t *testing.T) {
 			NonFilterableMetadataKeys: []string{
 				"__Member__",
 				"__Member__",
+			},
+			TextSearchConfigurations: []types.TextSearchConfiguration{
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+					Language:    types.LanguageCode("en"),
+					Status:      types.AnalyzerStatus("ACTIVE"),
+				},
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+					Language:    types.LanguageCode("en"),
+					Status:      types.AnalyzerStatus("ACTIVE"),
+				},
 			},
 		},
 		EncryptionConfiguration: &types.EncryptionConfiguration{
@@ -1079,6 +1294,34 @@ func TestUpdateRequestSnapshot_GetVectorBucket(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_GetVectorBucketLogging(t *testing.T) {
+	input := &GetVectorBucketLoggingInput{
+		VectorBucketName: ptr.String("__VectorBucketName__"),
+		VectorBucketArn:  ptr.String("__VectorBucketArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetVectorBucketLogging(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetVectorBucketLogging"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_GetVectorBucketPolicy(t *testing.T) {
 	input := &GetVectorBucketPolicyInput{
 		VectorBucketName: ptr.String("__VectorBucketName__"),
@@ -1264,6 +1507,74 @@ func TestUpdateRequestSnapshot_ListVectors(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_PutVectorBucketDefaultIndexMode(t *testing.T) {
+	input := &PutVectorBucketDefaultIndexModeInput{
+		VectorBucketName: ptr.String("__VectorBucketName__"),
+		VectorBucketArn:  ptr.String("__VectorBucketArn__"),
+		DefaultIndexMode: types.IndexMode("CLASSIC"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutVectorBucketDefaultIndexMode(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutVectorBucketDefaultIndexMode"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_PutVectorBucketLogging(t *testing.T) {
+	input := &PutVectorBucketLoggingInput{
+		VectorBucketName: ptr.String("__VectorBucketName__"),
+		VectorBucketArn:  ptr.String("__VectorBucketArn__"),
+		VectorBucketLoggingStatus: &types.VectorBucketLoggingStatus{
+			LoggingEnabled: &types.LoggingEnabled{
+				TargetBucket: ptr.String("__TargetBucket__"),
+				TargetPrefix: ptr.String("__TargetPrefix__"),
+				TargetObjectKeyFormat: &types.TargetObjectKeyFormat{
+					PartitionedPrefix: &types.PartitionedPrefix{
+						PartitionDateSource: types.PartitionDateSource("EventTime"),
+					},
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutVectorBucketLogging(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutVectorBucketLogging"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_PutVectorBucketPolicy(t *testing.T) {
 	input := &PutVectorBucketPolicyInput{
 		VectorBucketName: ptr.String("__VectorBucketName__"),
@@ -1357,9 +1668,21 @@ func TestUpdateRequestSnapshot_QueryVectors(t *testing.T) {
 			},
 		},
 		Filter:         document.NewLazyDocument("__Document__"),
+		QueryMode:      types.IndexMode("CLASSIC"),
 		ReturnMetadata: true,
 		ReturnDistance: true,
-		NextToken:      ptr.String("__NextToken__"),
+		QueryTexts: []types.QueryText{
+			{
+				Text:        ptr.String("__Text__"),
+				MetadataKey: ptr.String("__MetadataKey__"),
+			},
+			{
+				Text:        ptr.String("__Text__"),
+				MetadataKey: ptr.String("__MetadataKey__"),
+			},
+		},
+		ReturnScores: true,
+		NextToken:    ptr.String("__NextToken__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1441,6 +1764,89 @@ func TestUpdateRequestSnapshot_UntagResource(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UntagResource"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateIndexMode(t *testing.T) {
+	input := &UpdateIndexModeInput{
+		VectorBucketName: ptr.String("__VectorBucketName__"),
+		IndexName:        ptr.String("__IndexName__"),
+		IndexArn:         ptr.String("__IndexArn__"),
+		IndexMode:        types.IndexMode("CLASSIC"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateIndexMode(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateIndexMode"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateMetadataConfiguration(t *testing.T) {
+	input := &UpdateMetadataConfigurationInput{
+		VectorBucketName: ptr.String("__VectorBucketName__"),
+		IndexName:        ptr.String("__IndexName__"),
+		IndexArn:         ptr.String("__IndexArn__"),
+		Add: &types.MetadataConfigurationAdd{
+			TextSearchConfigurations: []types.TextSearchConfiguration{
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+					Language:    types.LanguageCode("en"),
+					Status:      types.AnalyzerStatus("ACTIVE"),
+				},
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+					Language:    types.LanguageCode("en"),
+					Status:      types.AnalyzerStatus("ACTIVE"),
+				},
+			},
+		},
+		Delete: &types.MetadataConfigurationDelete{
+			TextSearchConfigurations: []types.TextSearchConfigurationKey{
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+				},
+				{
+					MetadataKey: ptr.String("__MetadataKey__"),
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateMetadataConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateMetadataConfiguration"); err != nil {
 		t.Fatal(err)
 	}
 }

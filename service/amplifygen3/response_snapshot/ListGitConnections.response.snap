@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"GitConnections":[{"Owner":"__Owner__","Provider":"GITHUB"},{"Owner":"__Owner__","Provider":"GITHUB"}],"NextToken":"__NextToken__"}

@@ -56,6 +56,11 @@ type CreateServiceInput struct {
 	// Resource description for services and policies.
 	Description *string
 
+	// The optional DevOps Agent integration configuration to apply to the new
+	// service. If you omit this field, the new service has no DevOps Agent
+	// integration.
+	DevOpsAgentConfiguration *types.DevOpsAgentConfiguration
+
 	// KMS key identifier — accepts key ID, key ARN, alias name, or alias ARN.
 	KmsKeyId *string
 
@@ -78,7 +83,9 @@ func (v *CreateServiceInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CreateServiceInput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAssociatedSystemList(s, schemas.CreateServiceRequest_associatedSystems, v.AssociatedSystems)
+	if v.AssociatedSystems != nil {
+		serializeAssociatedSystemList(s, schemas.CreateServiceRequest_associatedSystems, v.AssociatedSystems)
+	}
 	if v.ClientToken != nil {
 		s.WriteString(schemas.CreateServiceRequest_clientToken, *v.ClientToken)
 	}
@@ -87,6 +94,11 @@ func (v *CreateServiceInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Description != nil {
 		s.WriteString(schemas.CreateServiceRequest_description, *v.Description)
+	}
+	if v.DevOpsAgentConfiguration != nil {
+		s.WriteStruct(schemas.CreateServiceRequest_devOpsAgentConfiguration)
+		v.DevOpsAgentConfiguration.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.KmsKeyId != nil {
 		s.WriteString(schemas.CreateServiceRequest_kmsKeyId, *v.KmsKeyId)
@@ -102,13 +114,17 @@ func (v *CreateServiceInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.PolicyArn != nil {
 		s.WriteString(schemas.CreateServiceRequest_policyArn, *v.PolicyArn)
 	}
-	serializeRegionList(s, schemas.CreateServiceRequest_regions, v.Regions)
+	if v.Regions != nil {
+		serializeRegionList(s, schemas.CreateServiceRequest_regions, v.Regions)
+	}
 	if v.ReportConfiguration != nil {
 		s.WriteStruct(schemas.CreateServiceRequest_reportConfiguration)
 		v.ReportConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeTagMap(s, schemas.CreateServiceRequest_tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.CreateServiceRequest_tags, v.Tags)
+	}
 }
 
 type CreateServiceOutput struct {

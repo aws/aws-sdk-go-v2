@@ -1065,6 +1065,10 @@ func TestCheckRequestSnapshot_CreateDocument(t *testing.T) {
 				Value: ptr.String("__Value__"),
 			},
 		},
+		CloudProviders: []types.CloudProvider{
+			types.CloudProvider("AWS"),
+			types.CloudProvider("AWS"),
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1808,6 +1812,31 @@ func TestCheckRequestSnapshot_DeleteResourcePolicy(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteResourcePolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeregisterDefaultHostManagementConfiguration(t *testing.T) {
+	input := &DeregisterDefaultHostManagementConfigurationInput{}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeregisterDefaultHostManagementConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeregisterDefaultHostManagementConfiguration"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -5540,6 +5569,35 @@ func TestCheckRequestSnapshot_PutResourcePolicy(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_RegisterDefaultHostManagementConfiguration(t *testing.T) {
+	input := &RegisterDefaultHostManagementConfigurationInput{
+		PermissionModel: types.DHMCPermissionModel("SERVICE_MANAGED"),
+		RoleArn:         ptr.String("__RoleArn__"),
+		Overwrite:       true,
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.RegisterDefaultHostManagementConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RegisterDefaultHostManagementConfiguration"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_RegisterDefaultPatchBaseline(t *testing.T) {
 	input := &RegisterDefaultPatchBaselineInput{
 		BaselineId: ptr.String("__BaselineId__"),
@@ -7168,6 +7226,10 @@ func TestCheckRequestSnapshot_UpdateDocument(t *testing.T) {
 		DocumentVersion: ptr.String("__DocumentVersion__"),
 		DocumentFormat:  types.DocumentFormat("YAML"),
 		TargetType:      ptr.String("__TargetType__"),
+		CloudProviders: []types.CloudProvider{
+			types.CloudProvider("AWS"),
+			types.CloudProvider("AWS"),
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -8694,6 +8756,10 @@ func TestUpdateRequestSnapshot_CreateDocument(t *testing.T) {
 				Value: ptr.String("__Value__"),
 			},
 		},
+		CloudProviders: []types.CloudProvider{
+			types.CloudProvider("AWS"),
+			types.CloudProvider("AWS"),
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -9437,6 +9503,31 @@ func TestUpdateRequestSnapshot_DeleteResourcePolicy(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteResourcePolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeregisterDefaultHostManagementConfiguration(t *testing.T) {
+	input := &DeregisterDefaultHostManagementConfigurationInput{}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeregisterDefaultHostManagementConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeregisterDefaultHostManagementConfiguration"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -13169,6 +13260,35 @@ func TestUpdateRequestSnapshot_PutResourcePolicy(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_RegisterDefaultHostManagementConfiguration(t *testing.T) {
+	input := &RegisterDefaultHostManagementConfigurationInput{
+		PermissionModel: types.DHMCPermissionModel("SERVICE_MANAGED"),
+		RoleArn:         ptr.String("__RoleArn__"),
+		Overwrite:       true,
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.RegisterDefaultHostManagementConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RegisterDefaultHostManagementConfiguration"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_RegisterDefaultPatchBaseline(t *testing.T) {
 	input := &RegisterDefaultPatchBaselineInput{
 		BaselineId: ptr.String("__BaselineId__"),
@@ -14797,6 +14917,10 @@ func TestUpdateRequestSnapshot_UpdateDocument(t *testing.T) {
 		DocumentVersion: ptr.String("__DocumentVersion__"),
 		DocumentFormat:  types.DocumentFormat("YAML"),
 		TargetType:      ptr.String("__TargetType__"),
+		CloudProviders: []types.CloudProvider{
+			types.CloudProvider("AWS"),
+			types.CloudProvider("AWS"),
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""

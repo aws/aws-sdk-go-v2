@@ -74,7 +74,8 @@ type CreateMicrovmImageInput struct {
 	// A description of the MicroVM image.
 	Description *string
 
-	// The list of egress network connectors available to the MicroVM at runtime.
+	// The list of egress network connectors available to the MicroVM at image build
+	// time.
 	EgressNetworkConnectors []string
 
 	// Environment variables set in the MicroVM runtime environment.
@@ -82,6 +83,19 @@ type CreateMicrovmImageInput struct {
 
 	// Lifecycle hook configuration for MicroVMs and MicroVM images.
 	Hooks *types.Hooks
+
+	// The customer managed Amazon Web Services Key Management Service (Amazon Web
+	// Services KMS) key that encrypts the contents and metadata of your MicroVM image
+	// version. You must have permission to use the key. Specify the key in one of the
+	// following formats:
+	//
+	//   - Key ARN
+	//
+	//   - Alias ARN
+	//
+	// If you don't specify a key, your MicroVM image version uses an Amazon Web
+	// Services owned key.
+	KmsKeyIdentifier *string
 
 	// The logging configuration for build-time and runtime logs. Specify
 	// {"cloudWatch": {"logGroup": "..."}} to stream logs to a custom CloudWatch log
@@ -106,7 +120,9 @@ func (v *CreateMicrovmImageInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CreateMicrovmImageInput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCapabilityList(s, schemas.CreateMicrovmImageRequest_additionalOsCapabilities, v.AdditionalOsCapabilities)
+	if v.AdditionalOsCapabilities != nil {
+		serializeCapabilityList(s, schemas.CreateMicrovmImageRequest_additionalOsCapabilities, v.AdditionalOsCapabilities)
+	}
 	if v.BaseImageArn != nil {
 		s.WriteString(schemas.CreateMicrovmImageRequest_baseImageArn, *v.BaseImageArn)
 	}
@@ -119,24 +135,41 @@ func (v *CreateMicrovmImageInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ClientToken != nil {
 		s.WriteString(schemas.CreateMicrovmImageRequest_clientToken, *v.ClientToken)
 	}
-	serializeCodeArtifact(s, schemas.CreateMicrovmImageRequest_codeArtifact, v.CodeArtifact)
-	serializeCpuConfigurationList(s, schemas.CreateMicrovmImageRequest_cpuConfigurations, v.CpuConfigurations)
+	if v.CodeArtifact != nil {
+		serializeCodeArtifact(s, schemas.CreateMicrovmImageRequest_codeArtifact, v.CodeArtifact)
+	}
+	if v.CpuConfigurations != nil {
+		serializeCpuConfigurationList(s, schemas.CreateMicrovmImageRequest_cpuConfigurations, v.CpuConfigurations)
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.CreateMicrovmImageRequest_description, *v.Description)
 	}
-	serializeNetworkConnectorList(s, schemas.CreateMicrovmImageRequest_egressNetworkConnectors, v.EgressNetworkConnectors)
-	serializeEnvironmentVariableMap(s, schemas.CreateMicrovmImageRequest_environmentVariables, v.EnvironmentVariables)
+	if v.EgressNetworkConnectors != nil {
+		serializeNetworkConnectorList(s, schemas.CreateMicrovmImageRequest_egressNetworkConnectors, v.EgressNetworkConnectors)
+	}
+	if v.EnvironmentVariables != nil {
+		serializeEnvironmentVariableMap(s, schemas.CreateMicrovmImageRequest_environmentVariables, v.EnvironmentVariables)
+	}
 	if v.Hooks != nil {
 		s.WriteStruct(schemas.CreateMicrovmImageRequest_hooks)
 		v.Hooks.SerializeMembers(s)
 		s.CloseStruct()
 	}
-	serializeLogging(s, schemas.CreateMicrovmImageRequest_logging, v.Logging)
+	if v.KmsKeyIdentifier != nil {
+		s.WriteString(schemas.CreateMicrovmImageRequest_kmsKeyIdentifier, *v.KmsKeyIdentifier)
+	}
+	if v.Logging != nil {
+		serializeLogging(s, schemas.CreateMicrovmImageRequest_logging, v.Logging)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.CreateMicrovmImageRequest_name, *v.Name)
 	}
-	serializeResourcesList(s, schemas.CreateMicrovmImageRequest_resources, v.Resources)
-	serializeTags(s, schemas.CreateMicrovmImageRequest_tags, v.Tags)
+	if v.Resources != nil {
+		serializeResourcesList(s, schemas.CreateMicrovmImageRequest_resources, v.Resources)
+	}
+	if v.Tags != nil {
+		serializeTags(s, schemas.CreateMicrovmImageRequest_tags, v.Tags)
+	}
 }
 
 type CreateMicrovmImageOutput struct {
@@ -194,7 +227,8 @@ type CreateMicrovmImageOutput struct {
 	// The description of the MicroVM image.
 	Description *string
 
-	// The list of egress network connectors available to the MicroVM at runtime.
+	// The list of egress network connectors available to the MicroVM at image build
+	// time.
 	EgressNetworkConnectors []string
 
 	// Environment variables set in the MicroVM runtime environment.
@@ -202,6 +236,12 @@ type CreateMicrovmImageOutput struct {
 
 	// Lifecycle hook configuration for MicroVMs and MicroVM images.
 	Hooks *types.Hooks
+
+	// The customer managed Amazon Web Services Key Management Service (Amazon Web
+	// Services KMS) key that encrypts the contents and metadata of your MicroVM image
+	// version. If you don't specify a key, your MicroVM image version uses an Amazon
+	// Web Services owned key.
+	KmsKeyIdentifier *string
 
 	// The latest active version of the MicroVM image.
 	LatestActiveImageVersion *string
@@ -238,7 +278,9 @@ func (v *CreateMicrovmImageOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CreateMicrovmImageOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeCapabilityList(s, schemas.CreateMicrovmImageResponse_additionalOsCapabilities, v.AdditionalOsCapabilities)
+	if v.AdditionalOsCapabilities != nil {
+		serializeCapabilityList(s, schemas.CreateMicrovmImageResponse_additionalOsCapabilities, v.AdditionalOsCapabilities)
+	}
 	if v.BaseImageArn != nil {
 		s.WriteString(schemas.CreateMicrovmImageResponse_baseImageArn, *v.BaseImageArn)
 	}
@@ -248,16 +290,24 @@ func (v *CreateMicrovmImageOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.BuildRoleArn != nil {
 		s.WriteString(schemas.CreateMicrovmImageResponse_buildRoleArn, *v.BuildRoleArn)
 	}
-	serializeCodeArtifact(s, schemas.CreateMicrovmImageResponse_codeArtifact, v.CodeArtifact)
-	serializeCpuConfigurationList(s, schemas.CreateMicrovmImageResponse_cpuConfigurations, v.CpuConfigurations)
+	if v.CodeArtifact != nil {
+		serializeCodeArtifact(s, schemas.CreateMicrovmImageResponse_codeArtifact, v.CodeArtifact)
+	}
+	if v.CpuConfigurations != nil {
+		serializeCpuConfigurationList(s, schemas.CreateMicrovmImageResponse_cpuConfigurations, v.CpuConfigurations)
+	}
 	if v.CreatedAt != nil {
 		s.WriteTime(schemas.CreateMicrovmImageResponse_createdAt, *v.CreatedAt)
 	}
 	if v.Description != nil {
 		s.WriteString(schemas.CreateMicrovmImageResponse_description, *v.Description)
 	}
-	serializeNetworkConnectorList(s, schemas.CreateMicrovmImageResponse_egressNetworkConnectors, v.EgressNetworkConnectors)
-	serializeEnvironmentVariableMap(s, schemas.CreateMicrovmImageResponse_environmentVariables, v.EnvironmentVariables)
+	if v.EgressNetworkConnectors != nil {
+		serializeNetworkConnectorList(s, schemas.CreateMicrovmImageResponse_egressNetworkConnectors, v.EgressNetworkConnectors)
+	}
+	if v.EnvironmentVariables != nil {
+		serializeEnvironmentVariableMap(s, schemas.CreateMicrovmImageResponse_environmentVariables, v.EnvironmentVariables)
+	}
 	if v.Hooks != nil {
 		s.WriteStruct(schemas.CreateMicrovmImageResponse_hooks)
 		v.Hooks.SerializeMembers(s)
@@ -269,21 +319,30 @@ func (v *CreateMicrovmImageOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ImageVersion != nil {
 		s.WriteString(schemas.CreateMicrovmImageResponse_imageVersion, *v.ImageVersion)
 	}
+	if v.KmsKeyIdentifier != nil {
+		s.WriteString(schemas.CreateMicrovmImageResponse_kmsKeyIdentifier, *v.KmsKeyIdentifier)
+	}
 	if v.LatestActiveImageVersion != nil {
 		s.WriteString(schemas.CreateMicrovmImageResponse_latestActiveImageVersion, *v.LatestActiveImageVersion)
 	}
 	if v.LatestFailedImageVersion != nil {
 		s.WriteString(schemas.CreateMicrovmImageResponse_latestFailedImageVersion, *v.LatestFailedImageVersion)
 	}
-	serializeLogging(s, schemas.CreateMicrovmImageResponse_logging, v.Logging)
+	if v.Logging != nil {
+		serializeLogging(s, schemas.CreateMicrovmImageResponse_logging, v.Logging)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.CreateMicrovmImageResponse_name, *v.Name)
 	}
-	serializeResourcesList(s, schemas.CreateMicrovmImageResponse_resources, v.Resources)
+	if v.Resources != nil {
+		serializeResourcesList(s, schemas.CreateMicrovmImageResponse_resources, v.Resources)
+	}
 	if v.State != "" {
 		s.WriteString(schemas.CreateMicrovmImageResponse_state, string(v.State))
 	}
-	serializeTags(s, schemas.CreateMicrovmImageResponse_tags, v.Tags)
+	if v.Tags != nil {
+		serializeTags(s, schemas.CreateMicrovmImageResponse_tags, v.Tags)
+	}
 	if v.UpdatedAt != nil {
 		s.WriteTime(schemas.CreateMicrovmImageResponse_updatedAt, *v.UpdatedAt)
 	}
@@ -325,6 +384,9 @@ func (v *CreateMicrovmImageOutput) Deserialize(d smithy.ShapeDeserializer) error
 		case schemas.CreateMicrovmImageResponse_imageVersion:
 			v.ImageVersion = new(string)
 			return d.ReadString(schemas.CreateMicrovmImageResponse_imageVersion, v.ImageVersion)
+		case schemas.CreateMicrovmImageResponse_kmsKeyIdentifier:
+			v.KmsKeyIdentifier = new(string)
+			return d.ReadString(schemas.CreateMicrovmImageResponse_kmsKeyIdentifier, v.KmsKeyIdentifier)
 		case schemas.CreateMicrovmImageResponse_latestActiveImageVersion:
 			v.LatestActiveImageVersion = new(string)
 			return d.ReadString(schemas.CreateMicrovmImageResponse_latestActiveImageVersion, v.LatestActiveImageVersion)

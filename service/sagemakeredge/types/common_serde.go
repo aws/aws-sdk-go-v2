@@ -7,9 +7,6 @@ import (
 )
 
 func serializeDefinitions(s smithy.ShapeSerializer, schema *smithy.Schema, v []Definition) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -20,9 +17,6 @@ func serializeDefinitions(s smithy.ShapeSerializer, schema *smithy.Schema, v []D
 }
 
 func serializeDeploymentModels(s smithy.ShapeSerializer, schema *smithy.Schema, v []DeploymentModel) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -33,9 +27,6 @@ func serializeDeploymentModels(s smithy.ShapeSerializer, schema *smithy.Schema, 
 }
 
 func serializeEdgeDeployments(s smithy.ShapeSerializer, schema *smithy.Schema, v []EdgeDeployment) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -46,9 +37,6 @@ func serializeEdgeDeployments(s smithy.ShapeSerializer, schema *smithy.Schema, v
 }
 
 func serializeEdgeMetrics(s smithy.ShapeSerializer, schema *smithy.Schema, v []EdgeMetric) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -59,9 +47,6 @@ func serializeEdgeMetrics(s smithy.ShapeSerializer, schema *smithy.Schema, v []E
 }
 
 func serializeModels(s smithy.ShapeSerializer, schema *smithy.Schema, v []Model) {
-	if v == nil {
-		return
-	}
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -75,6 +60,14 @@ func deserializeDefinitions(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]D
 	*v = make([]Definition, 0)
 	var vv Definition
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Definition
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = Definition{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -89,6 +82,14 @@ func deserializeDeploymentModels(d smithy.ShapeDeserializer, s *smithy.Schema, v
 	*v = make([]DeploymentModel, 0)
 	var vv DeploymentModel
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DeploymentModel
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = DeploymentModel{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -103,6 +104,14 @@ func deserializeEdgeDeployments(d smithy.ShapeDeserializer, s *smithy.Schema, v 
 	*v = make([]EdgeDeployment, 0)
 	var vv EdgeDeployment
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero EdgeDeployment
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = EdgeDeployment{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -117,6 +126,14 @@ func deserializeEdgeMetrics(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]E
 	*v = make([]EdgeMetric, 0)
 	var vv EdgeMetric
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero EdgeMetric
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = EdgeMetric{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
@@ -131,6 +148,14 @@ func deserializeModels(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]Model)
 	*v = make([]Model, 0)
 	var vv Model
 	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Model
+			*v = append(*v, zero)
+			return nil
+		}
+
 		vv = Model{}
 		if err := vv.Deserialize(d); err != nil {
 			return err

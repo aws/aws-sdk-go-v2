@@ -18,6 +18,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/internal/timeouts"
 	"github.com/aws/aws-sdk-go-v2/service/dynamodbstreams/schemas"
 	smithy "github.com/aws/smithy-go"
+	smithyauth "github.com/aws/smithy-go/auth"
 	smithydocument "github.com/aws/smithy-go/document"
 	"github.com/aws/smithy-go/logging"
 	"github.com/aws/smithy-go/metrics"
@@ -27,7 +28,6 @@ import (
 	"github.com/aws/smithy-go/transport/http/protocol/awsjson"
 	"net"
 	"net/http"
-	"os"
 	"sync/atomic"
 	"time"
 )
@@ -223,6 +223,8 @@ func New(options Options, optFns ...func(*Options)) *Client {
 	finalizeRetryMaxAttempts(&options)
 
 	ignoreAnonymousAuth(&options)
+
+	wrapCredentialsCache(&options)
 
 	wrapWithAnonymousAuth(&options)
 
@@ -488,21 +490,33 @@ func (m *deserializeResponseMiddleware) HandleDeserialize(
 	middleware.DeserializeOutput, middleware.Metadata, error,
 ) {
 	out, md, err := next.HandleDeserialize(ctx, in)
-	if err != nil {
-		return out, md, err
-	}
 
 	resp, ok := out.RawResponse.(*smithyhttp.Response)
 	if !ok {
+		if err != nil {
+			// Transport-level failure with no HTTP response to close.
+			return out, md, err
+		}
 		return out, md, &smithy.DeserializationError{Err: fmt.Errorf("unknown transport type %T", out.RawResponse)}
 	}
 
-	// Event streams close their own body in the event stream deserializer.
+	// Close the response body on return. CloseResponseBody keeps the body
+	// open only for a successful caller-owned stream (a streaming payload
+	// with a nil error); on any error -- including one surfaced by an
+	// interceptor that runs after OperationDeserializer (after transmit or
+	// before deserialization) -- it closes the received body. Registering
+	// this before the error check below is what covers those interceptor
+	// aborts. Event streams close their own body in the event stream
+	// deserializer.
 	if !m.operationSchema.IsInputEventStream() && !m.operationSchema.IsOutputEventStream() {
 		_, isStreamingPayload := m.output.(smithy.StreamingOutput)
 		defer func() {
 			smithyhttp.CloseResponseBody(ctx, resp, isStreamingPayload, err)
 		}()
+	}
+
+	if err != nil {
+		return out, md, err
 	}
 
 	_, span := tracing.StartSpan(ctx, "OperationDeserializer")
@@ -559,6 +573,7 @@ func NewFromConfig(cfg aws.Config, optFns ...func(*Options)) *Client {
 		ClientLogMode:              cfg.ClientLogMode,
 		AppID:                      cfg.AppID,
 		DisableClockSkewCorrection: cfg.DisableClockSkewCorrection,
+		AccountIDEndpointMode:      cfg.AccountIDEndpointMode,
 		AuthSchemePreference:       cfg.AuthSchemePreference,
 	}
 	resolveAWSRetryerProvider(cfg, &opts)
@@ -637,16 +652,14 @@ func resolveRetryer(o *Options) {
 			so.MaxAttempts = v
 		})
 	}
-	if os.Getenv("AWS_NEW_RETRIES_2026") == "true" {
-		// DynamoDB uses a shorter base backoff (25ms) and one additional
-		// retry attempt (4 total) by default.
-		standardOptions = append(standardOptions, func(so *retry.StandardOptions) {
-			if o.RetryMaxAttempts == 0 {
-				so.MaxAttempts = 4
-			}
-			so.BaseDelay = 25 * time.Millisecond
-		})
-	}
+	// DynamoDB uses a shorter base backoff (25ms) and one additional
+	// retry attempt (4 total) by default.
+	standardOptions = append(standardOptions, func(so *retry.StandardOptions) {
+		if o.RetryMaxAttempts == 0 {
+			so.MaxAttempts = 4
+		}
+		so.BaseDelay = 25 * time.Millisecond
+	})
 
 	switch o.RetryMode {
 	case aws.RetryModeAdaptive:
@@ -856,8 +869,39 @@ func resolveUseFIPSEndpoint(cfg aws.Config, o *Options) error {
 	return nil
 }
 
+func resolveAccountID(identity smithyauth.Identity, mode aws.AccountIDEndpointMode) *string {
+	if mode == aws.AccountIDEndpointModeDisabled {
+		return nil
+	}
+
+	if ca, ok := identity.(*internalauthsmithy.CredentialsAdapter); ok && ca.Credentials.AccountID != "" {
+		return aws.String(ca.Credentials.AccountID)
+	}
+
+	return nil
+}
+
 func initializeTimeOffsetResolver(c *Client) {
 	c.timeOffset = new(atomic.Int64)
+}
+
+func checkAccountID(identity smithyauth.Identity, mode aws.AccountIDEndpointMode) error {
+	switch mode {
+	case aws.AccountIDEndpointModeUnset:
+	case aws.AccountIDEndpointModePreferred:
+	case aws.AccountIDEndpointModeDisabled:
+	case aws.AccountIDEndpointModeRequired:
+		if ca, ok := identity.(*internalauthsmithy.CredentialsAdapter); !ok {
+			return fmt.Errorf("accountID is required but not set")
+		} else if ca.Credentials.AccountID == "" {
+			return fmt.Errorf("accountID is required but not set")
+		}
+	// default check in case invalid mode is configured through request config
+	default:
+		return fmt.Errorf("invalid accountID endpoint mode %s, must be preferred/required/disabled", mode)
+	}
+
+	return nil
 }
 
 func addUserAgentRetryMode(stack *middleware.Stack, options Options) error {
@@ -871,6 +915,23 @@ func addUserAgentRetryMode(stack *middleware.Stack, options Options) error {
 		ua.AddUserAgentFeature(awsmiddleware.UserAgentFeatureRetryModeStandard)
 	case *retry.AdaptiveMode:
 		ua.AddUserAgentFeature(awsmiddleware.UserAgentFeatureRetryModeAdaptive)
+	}
+	return nil
+}
+
+func addUserAgentAccountIDEndpointMode(stack *middleware.Stack, options Options) error {
+	ua, err := getOrAddRequestUserAgent(stack)
+	if err != nil {
+		return err
+	}
+
+	switch options.AccountIDEndpointMode {
+	case aws.AccountIDEndpointModePreferred:
+		ua.AddUserAgentFeature(awsmiddleware.UserAgentFeatureAccountIDModePreferred)
+	case aws.AccountIDEndpointModeRequired:
+		ua.AddUserAgentFeature(awsmiddleware.UserAgentFeatureAccountIDModeRequired)
+	case aws.AccountIDEndpointModeDisabled:
+		ua.AddUserAgentFeature(awsmiddleware.UserAgentFeatureAccountIDModeDisabled)
 	}
 	return nil
 }

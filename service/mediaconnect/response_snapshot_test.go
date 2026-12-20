@@ -503,9 +503,26 @@ func TestCheckResponseSnapshot_AddFlowOutputs(t *testing.T) {
 					NdiSpeedHqQuality:     ptr.Int32(1),
 					NdiProgramName:        ptr.String("__NdiProgramName__"),
 					NdiSourceSettings: &types.NdiSourceSettings{
-						SourceName: ptr.String("__SourceName__"),
+						SourceName:          ptr.String("__SourceName__"),
+						AudioReferenceLevel: ptr.Int32(1),
 					},
 					NdiOutputTimecodeSource: types.NdiOutputTimecodeSource("EMBEDDED_TIMECODE"),
+					NdiAudioReferenceLevel:  ptr.Int32(1),
+					RtmpPushSourceSettings: &types.RtmpPushSourceSettings{
+						ApplicationName: ptr.String("__ApplicationName__"),
+						StreamName:      ptr.String("__StreamName__"),
+						NamingType:      types.RtmpPushNamingType("MANUAL"),
+					},
+					RtmpPushOutputSettings: &types.RtmpPushOutputSettings{
+						ApplicationName: ptr.String("__ApplicationName__"),
+						StreamName:      ptr.String("__StreamName__"),
+						TlsEncryption: &types.TlsEncryption{
+							EncryptionType: types.TlsEncryptionType("PUBLIC"),
+							EncryptionConfiguration: &types.TlsEncryptionConfigurationMemberPublic{
+								Value: types.PublicTlsEncryptionConfiguration{},
+							},
+						},
+					},
 				},
 				VpcInterfaceAttachment: &types.VpcInterfaceAttachment{
 					VpcInterfaceName: ptr.String("__VpcInterfaceName__"),
@@ -624,9 +641,26 @@ func TestCheckResponseSnapshot_AddFlowOutputs(t *testing.T) {
 					NdiSpeedHqQuality:     ptr.Int32(1),
 					NdiProgramName:        ptr.String("__NdiProgramName__"),
 					NdiSourceSettings: &types.NdiSourceSettings{
-						SourceName: ptr.String("__SourceName__"),
+						SourceName:          ptr.String("__SourceName__"),
+						AudioReferenceLevel: ptr.Int32(1),
 					},
 					NdiOutputTimecodeSource: types.NdiOutputTimecodeSource("EMBEDDED_TIMECODE"),
+					NdiAudioReferenceLevel:  ptr.Int32(1),
+					RtmpPushSourceSettings: &types.RtmpPushSourceSettings{
+						ApplicationName: ptr.String("__ApplicationName__"),
+						StreamName:      ptr.String("__StreamName__"),
+						NamingType:      types.RtmpPushNamingType("MANUAL"),
+					},
+					RtmpPushOutputSettings: &types.RtmpPushOutputSettings{
+						ApplicationName: ptr.String("__ApplicationName__"),
+						StreamName:      ptr.String("__StreamName__"),
+						TlsEncryption: &types.TlsEncryption{
+							EncryptionType: types.TlsEncryptionType("PUBLIC"),
+							EncryptionConfiguration: &types.TlsEncryptionConfigurationMemberPublic{
+								Value: types.PublicTlsEncryptionConfiguration{},
+							},
+						},
+					},
 				},
 				VpcInterfaceAttachment: &types.VpcInterfaceAttachment{
 					VpcInterfaceName: ptr.String("__VpcInterfaceName__"),
@@ -760,6 +794,17 @@ func TestCheckResponseSnapshot_AddFlowOutputs(t *testing.T) {
 					},
 				},
 				NdiOutputTimecodeSource: types.NdiOutputTimecodeSource("EMBEDDED_TIMECODE"),
+				NdiAudioReferenceLevel:  ptr.Int32(1),
+				RtmpPushSettings: &types.RtmpPushOutputSettings{
+					ApplicationName: ptr.String("__ApplicationName__"),
+					StreamName:      ptr.String("__StreamName__"),
+					TlsEncryption: &types.TlsEncryption{
+						EncryptionType: types.TlsEncryptionType("PUBLIC"),
+						EncryptionConfiguration: &types.TlsEncryptionConfigurationMemberPublic{
+							Value: types.PublicTlsEncryptionConfiguration{},
+						},
+					},
+				},
 			},
 			{
 				CidrAllowList: []string{
@@ -858,6 +903,17 @@ func TestCheckResponseSnapshot_AddFlowOutputs(t *testing.T) {
 					},
 				},
 				NdiOutputTimecodeSource: types.NdiOutputTimecodeSource("EMBEDDED_TIMECODE"),
+				NdiAudioReferenceLevel:  ptr.Int32(1),
+				RtmpPushSettings: &types.RtmpPushOutputSettings{
+					ApplicationName: ptr.String("__ApplicationName__"),
+					StreamName:      ptr.String("__StreamName__"),
+					TlsEncryption: &types.TlsEncryption{
+						EncryptionType: types.TlsEncryptionType("PUBLIC"),
+						EncryptionConfiguration: &types.TlsEncryptionConfigurationMemberPublic{
+							Value: types.PublicTlsEncryptionConfiguration{},
+						},
+					},
+				},
 			},
 		},
 	})
@@ -956,9 +1012,26 @@ func TestCheckResponseSnapshot_AddFlowSources(t *testing.T) {
 					NdiSpeedHqQuality:     ptr.Int32(1),
 					NdiProgramName:        ptr.String("__NdiProgramName__"),
 					NdiSourceSettings: &types.NdiSourceSettings{
-						SourceName: ptr.String("__SourceName__"),
+						SourceName:          ptr.String("__SourceName__"),
+						AudioReferenceLevel: ptr.Int32(1),
 					},
 					NdiOutputTimecodeSource: types.NdiOutputTimecodeSource("EMBEDDED_TIMECODE"),
+					NdiAudioReferenceLevel:  ptr.Int32(1),
+					RtmpPushSourceSettings: &types.RtmpPushSourceSettings{
+						ApplicationName: ptr.String("__ApplicationName__"),
+						StreamName:      ptr.String("__StreamName__"),
+						NamingType:      types.RtmpPushNamingType("MANUAL"),
+					},
+					RtmpPushOutputSettings: &types.RtmpPushOutputSettings{
+						ApplicationName: ptr.String("__ApplicationName__"),
+						StreamName:      ptr.String("__StreamName__"),
+						TlsEncryption: &types.TlsEncryption{
+							EncryptionType: types.TlsEncryptionType("PUBLIC"),
+							EncryptionConfiguration: &types.TlsEncryptionConfigurationMemberPublic{
+								Value: types.PublicTlsEncryptionConfiguration{},
+							},
+						},
+					},
 				},
 				VpcInterfaceName: ptr.String("__VpcInterfaceName__"),
 				WhitelistCidr:    ptr.String("__WhitelistCidr__"),
@@ -1064,9 +1137,26 @@ func TestCheckResponseSnapshot_AddFlowSources(t *testing.T) {
 					NdiSpeedHqQuality:     ptr.Int32(1),
 					NdiProgramName:        ptr.String("__NdiProgramName__"),
 					NdiSourceSettings: &types.NdiSourceSettings{
-						SourceName: ptr.String("__SourceName__"),
+						SourceName:          ptr.String("__SourceName__"),
+						AudioReferenceLevel: ptr.Int32(1),
 					},
 					NdiOutputTimecodeSource: types.NdiOutputTimecodeSource("EMBEDDED_TIMECODE"),
+					NdiAudioReferenceLevel:  ptr.Int32(1),
+					RtmpPushSourceSettings: &types.RtmpPushSourceSettings{
+						ApplicationName: ptr.String("__ApplicationName__"),
+						StreamName:      ptr.String("__StreamName__"),
+						NamingType:      types.RtmpPushNamingType("MANUAL"),
+					},
+					RtmpPushOutputSettings: &types.RtmpPushOutputSettings{
+						ApplicationName: ptr.String("__ApplicationName__"),
+						StreamName:      ptr.String("__StreamName__"),
+						TlsEncryption: &types.TlsEncryption{
+							EncryptionType: types.TlsEncryptionType("PUBLIC"),
+							EncryptionConfiguration: &types.TlsEncryptionConfigurationMemberPublic{
+								Value: types.PublicTlsEncryptionConfiguration{},
+							},
+						},
+					},
 				},
 				VpcInterfaceName: ptr.String("__VpcInterfaceName__"),
 				WhitelistCidr:    ptr.String("__WhitelistCidr__"),
@@ -1175,7 +1265,8 @@ func TestCheckResponseSnapshot_AddFlowSources(t *testing.T) {
 					},
 				},
 				NdiSourceSettings: &types.NdiSourceSettings{
-					SourceName: ptr.String("__SourceName__"),
+					SourceName:          ptr.String("__SourceName__"),
+					AudioReferenceLevel: ptr.Int32(1),
 				},
 				SourceTags: map[string]string{
 					"key0": "__Value__",
@@ -1187,6 +1278,14 @@ func TestCheckResponseSnapshot_AddFlowSources(t *testing.T) {
 						Value: types.SecretsManagerEncryptionKeyConfiguration{
 							SecretArn: ptr.String("__SecretArn__"),
 							RoleArn:   ptr.String("__RoleArn__"),
+						},
+					},
+				},
+				RtmpPushSettings: &types.SetRtmpPushSourceSettings{
+					NamingConfiguration: &types.RtmpPushNamingConfigurationMemberManual{
+						Value: types.ManualRtmpPushNamingConfiguration{
+							ApplicationName: ptr.String("__ApplicationName__"),
+							StreamName:      ptr.String("__StreamName__"),
 						},
 					},
 				},
@@ -1264,7 +1363,8 @@ func TestCheckResponseSnapshot_AddFlowSources(t *testing.T) {
 					},
 				},
 				NdiSourceSettings: &types.NdiSourceSettings{
-					SourceName: ptr.String("__SourceName__"),
+					SourceName:          ptr.String("__SourceName__"),
+					AudioReferenceLevel: ptr.Int32(1),
 				},
 				SourceTags: map[string]string{
 					"key0": "__Value__",
@@ -1276,6 +1376,14 @@ func TestCheckResponseSnapshot_AddFlowSources(t *testing.T) {
 						Value: types.SecretsManagerEncryptionKeyConfiguration{
 							SecretArn: ptr.String("__SecretArn__"),
 							RoleArn:   ptr.String("__RoleArn__"),
+						},
+					},
+				},
+				RtmpPushSettings: &types.SetRtmpPushSourceSettings{
+					NamingConfiguration: &types.RtmpPushNamingConfigurationMemberManual{
+						Value: types.ManualRtmpPushNamingConfiguration{
+							ApplicationName: ptr.String("__ApplicationName__"),
+							StreamName:      ptr.String("__StreamName__"),
 						},
 					},
 				},
@@ -1371,6 +1479,221 @@ func TestCheckResponseSnapshot_AddFlowVpcInterfaces(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_BatchGetDestinationEndpoint(t *testing.T) {
+	want := &BatchGetDestinationEndpointOutput{
+		DestinationEndpoints: []types.DestinationEndpoint{
+			{
+				Name:                ptr.String("__Name__"),
+				Arn:                 ptr.String("__Arn__"),
+				Id:                  ptr.String("__Id__"),
+				Description:         ptr.String("__Description__"),
+				RegionName:          ptr.String("__RegionName__"),
+				AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+				AvailabilityZoneId:  ptr.String("__AvailabilityZoneId__"),
+				CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LifecycleManagement: types.EndpointLifecycle("MANAGED"),
+				Messages: []types.DestinationEndpointMessage{
+					{
+						Code:    ptr.String("__Code__"),
+						Message: ptr.String("__Message__"),
+					},
+					{
+						Code:    ptr.String("__Code__"),
+						Message: ptr.String("__Message__"),
+					},
+				},
+				DestinationType: types.DestinationEndpointType("STANDARD"),
+				Configuration: &types.DestinationEndpointConfigurationMemberStandard{
+					Value: types.StandardDestinationEndpointConfiguration{
+						Name: ptr.String("__Name__"),
+						DestinationNetworkingConfiguration: &types.StandardDestinationEndpointNetworkingConfigurationMemberPublic{
+							Value: types.PublicDestinationEndpointNetworkingConfiguration{
+								DestinationAllowRules: []types.PublicDestinationEndpointNetworkingConfigurationAllowRule{
+									{
+										Cidr: ptr.String("__Cidr__"),
+									},
+									{
+										Cidr: ptr.String("__Cidr__"),
+									},
+								},
+							},
+						},
+						ProtocolConfiguration: &types.StandardDestinationEndpointProtocolConfigurationMemberRist{
+							Value: types.RistStandardDestinationEndpointConfiguration{
+								DestinationAddress:    ptr.String("__DestinationAddress__"),
+								DestinationIngestPort: ptr.Int32(1),
+							},
+						},
+						DestinationNetworkingType: types.DestinationEndpointNetworkingType("PUBLIC"),
+						Protocol:                  types.DestinationEndpointProtocol("RTP"),
+					},
+				},
+				ResourceShareOwnership: types.ResourceShareOwnership("OWNED"),
+				ResourceShareDetails: &types.ResourceShareDetailsMemberOwned{
+					Value: types.OwnedResourceShareDetails{
+						ShareState: types.ResourceShareState("SHARED"),
+					},
+				},
+				RegistrationState: types.DestinationEndpointRegistrationState("REGISTERED"),
+				ConnectionDetails: &types.DestinationEndpointConnectionDetailsMemberStandard{
+					Value: types.StandardDestinationEndpointConnectionDetails{
+						SourceIpAddress:      ptr.String("__SourceIpAddress__"),
+						SourceListenerPort:   ptr.Int32(1),
+						SourceEncryptionType: types.EndpointEncryptionType("SECRETS_MANAGER"),
+						SourceEncryptionConfiguration: &types.EndpointEncryptionConfigurationMemberSecretsManager{
+							Value: types.SecretsManagerEndpointEncryptionConfiguration{
+								EncryptionSecretType: types.EndpointEncryptionSecretType("AES_128_KEY"),
+								EncryptionSecret: &types.EndpointEncryptionSecretConfiguration{
+									SecretArn: ptr.String("__SecretArn__"),
+								},
+							},
+						},
+						SourceEndpointType: types.SourceEndpointType("STANDARD"),
+					},
+				},
+				ConnectionState: types.DestinationEndpointConnectionState("CONNECTED"),
+				ConnectedSource: ptr.String("__ConnectedSource__"),
+				DecryptionType:  types.EndpointEncryptionType("SECRETS_MANAGER"),
+				DecryptionConfiguration: &types.EndpointEncryptionConfigurationMemberSecretsManager{
+					Value: types.SecretsManagerEndpointEncryptionConfiguration{
+						EncryptionSecretType: types.EndpointEncryptionSecretType("AES_128_KEY"),
+						EncryptionSecret: &types.EndpointEncryptionSecretConfiguration{
+							SecretArn: ptr.String("__SecretArn__"),
+						},
+					},
+				},
+				AssociatedResourceDetails: &types.DestinationEndpointAssociatedResourceDetailsMemberStandard{
+					Value: types.StandardDestinationEndpointAssociatedResourceDetails{},
+				},
+				Tags: map[string]string{
+					"key0": "__Value__",
+				},
+			},
+			{
+				Name:                ptr.String("__Name__"),
+				Arn:                 ptr.String("__Arn__"),
+				Id:                  ptr.String("__Id__"),
+				Description:         ptr.String("__Description__"),
+				RegionName:          ptr.String("__RegionName__"),
+				AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+				AvailabilityZoneId:  ptr.String("__AvailabilityZoneId__"),
+				CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LifecycleManagement: types.EndpointLifecycle("MANAGED"),
+				Messages: []types.DestinationEndpointMessage{
+					{
+						Code:    ptr.String("__Code__"),
+						Message: ptr.String("__Message__"),
+					},
+					{
+						Code:    ptr.String("__Code__"),
+						Message: ptr.String("__Message__"),
+					},
+				},
+				DestinationType: types.DestinationEndpointType("STANDARD"),
+				Configuration: &types.DestinationEndpointConfigurationMemberStandard{
+					Value: types.StandardDestinationEndpointConfiguration{
+						Name: ptr.String("__Name__"),
+						DestinationNetworkingConfiguration: &types.StandardDestinationEndpointNetworkingConfigurationMemberPublic{
+							Value: types.PublicDestinationEndpointNetworkingConfiguration{
+								DestinationAllowRules: []types.PublicDestinationEndpointNetworkingConfigurationAllowRule{
+									{
+										Cidr: ptr.String("__Cidr__"),
+									},
+									{
+										Cidr: ptr.String("__Cidr__"),
+									},
+								},
+							},
+						},
+						ProtocolConfiguration: &types.StandardDestinationEndpointProtocolConfigurationMemberRist{
+							Value: types.RistStandardDestinationEndpointConfiguration{
+								DestinationAddress:    ptr.String("__DestinationAddress__"),
+								DestinationIngestPort: ptr.Int32(1),
+							},
+						},
+						DestinationNetworkingType: types.DestinationEndpointNetworkingType("PUBLIC"),
+						Protocol:                  types.DestinationEndpointProtocol("RTP"),
+					},
+				},
+				ResourceShareOwnership: types.ResourceShareOwnership("OWNED"),
+				ResourceShareDetails: &types.ResourceShareDetailsMemberOwned{
+					Value: types.OwnedResourceShareDetails{
+						ShareState: types.ResourceShareState("SHARED"),
+					},
+				},
+				RegistrationState: types.DestinationEndpointRegistrationState("REGISTERED"),
+				ConnectionDetails: &types.DestinationEndpointConnectionDetailsMemberStandard{
+					Value: types.StandardDestinationEndpointConnectionDetails{
+						SourceIpAddress:      ptr.String("__SourceIpAddress__"),
+						SourceListenerPort:   ptr.Int32(1),
+						SourceEncryptionType: types.EndpointEncryptionType("SECRETS_MANAGER"),
+						SourceEncryptionConfiguration: &types.EndpointEncryptionConfigurationMemberSecretsManager{
+							Value: types.SecretsManagerEndpointEncryptionConfiguration{
+								EncryptionSecretType: types.EndpointEncryptionSecretType("AES_128_KEY"),
+								EncryptionSecret: &types.EndpointEncryptionSecretConfiguration{
+									SecretArn: ptr.String("__SecretArn__"),
+								},
+							},
+						},
+						SourceEndpointType: types.SourceEndpointType("STANDARD"),
+					},
+				},
+				ConnectionState: types.DestinationEndpointConnectionState("CONNECTED"),
+				ConnectedSource: ptr.String("__ConnectedSource__"),
+				DecryptionType:  types.EndpointEncryptionType("SECRETS_MANAGER"),
+				DecryptionConfiguration: &types.EndpointEncryptionConfigurationMemberSecretsManager{
+					Value: types.SecretsManagerEndpointEncryptionConfiguration{
+						EncryptionSecretType: types.EndpointEncryptionSecretType("AES_128_KEY"),
+						EncryptionSecret: &types.EndpointEncryptionSecretConfiguration{
+							SecretArn: ptr.String("__SecretArn__"),
+						},
+					},
+				},
+				AssociatedResourceDetails: &types.DestinationEndpointAssociatedResourceDetailsMemberStandard{
+					Value: types.StandardDestinationEndpointAssociatedResourceDetails{},
+				},
+				Tags: map[string]string{
+					"key0": "__Value__",
+				},
+			},
+		},
+		Errors: []types.BatchGetDestinationEndpointError{
+			{
+				Arn:     ptr.String("__Arn__"),
+				Code:    ptr.String("__Code__"),
+				Message: ptr.String("__Message__"),
+			},
+			{
+				Arn:     ptr.String("__Arn__"),
+				Code:    ptr.String("__Code__"),
+				Message: ptr.String("__Message__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("BatchGetDestinationEndpoint.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.BatchGetDestinationEndpoint(context.Background(), &BatchGetDestinationEndpointInput{
+		Arns: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "BatchGetDestinationEndpoint.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_BatchGetRouterInput(t *testing.T) {
 	want := &BatchGetRouterInputOutput{
 		RouterInputs: []types.RouterInput{
@@ -1380,16 +1703,18 @@ func TestCheckResponseSnapshot_BatchGetRouterInput(t *testing.T) {
 				Id:        ptr.String("__Id__"),
 				State:     types.RouterInputState("CREATING"),
 				InputType: types.RouterInputType("STANDARD"),
-				Configuration: &types.RouterInputConfigurationMemberStandard{
-					Value: types.StandardRouterInputConfiguration{
-						NetworkInterfaceArn: ptr.String("__NetworkInterfaceArn__"),
-						ProtocolConfiguration: &types.RouterInputProtocolConfigurationMemberRist{
-							Value: types.RistRouterInputConfiguration{
-								Port:                        ptr.Int32(1),
-								RecoveryLatencyMilliseconds: ptr.Int64(1),
+				Configuration: &types.RouterInputConfigurationMemberDestinationEndpoint{
+					Value: types.DestinationEndpointRouterInputConfiguration{
+						EndpointLifecycleManagement: types.EndpointLifecycle("MANAGED"),
+						SourceTransitDecryptionType: types.EndpointEncryptionType("SECRETS_MANAGER"),
+						SourceTransitDecryption: &types.EndpointEncryptionConfigurationMemberSecretsManager{
+							Value: types.SecretsManagerEndpointEncryptionConfiguration{
+								EncryptionSecretType: types.EndpointEncryptionSecretType("AES_128_KEY"),
+								EncryptionSecret: &types.EndpointEncryptionSecretConfiguration{
+									SecretArn: ptr.String("__SecretArn__"),
+								},
 							},
 						},
-						Protocol: types.RouterInputProtocol("RTP"),
 					},
 				},
 				RoutedOutputs:        ptr.Int32(1),
@@ -1423,10 +1748,8 @@ func TestCheckResponseSnapshot_BatchGetRouterInput(t *testing.T) {
 				Tags: map[string]string{
 					"key0": "__Value__",
 				},
-				StreamDetails: &types.RouterInputStreamDetailsMemberStandard{
-					Value: types.StandardRouterInputStreamDetails{
-						SourceIpAddress: ptr.String("__SourceIpAddress__"),
-					},
+				StreamDetails: &types.RouterInputStreamDetailsMemberDestinationEndpoint{
+					Value: types.DestinationEndpointRouterInputStreamDetails{},
 				},
 				IpAddress:       ptr.String("__IpAddress__"),
 				MaintenanceType: types.MaintenanceType("PREFERRED_DAY_TIME"),
@@ -1460,6 +1783,10 @@ func TestCheckResponseSnapshot_BatchGetRouterInput(t *testing.T) {
 							ThresholdSeconds: ptr.Int32(1),
 						},
 					},
+				},
+				AssociatedDestinationEndpointArns: []string{
+					"__Member__",
+					"__Member__",
 				},
 			},
 			{
@@ -1468,16 +1795,18 @@ func TestCheckResponseSnapshot_BatchGetRouterInput(t *testing.T) {
 				Id:        ptr.String("__Id__"),
 				State:     types.RouterInputState("CREATING"),
 				InputType: types.RouterInputType("STANDARD"),
-				Configuration: &types.RouterInputConfigurationMemberStandard{
-					Value: types.StandardRouterInputConfiguration{
-						NetworkInterfaceArn: ptr.String("__NetworkInterfaceArn__"),
-						ProtocolConfiguration: &types.RouterInputProtocolConfigurationMemberRist{
-							Value: types.RistRouterInputConfiguration{
-								Port:                        ptr.Int32(1),
-								RecoveryLatencyMilliseconds: ptr.Int64(1),
+				Configuration: &types.RouterInputConfigurationMemberDestinationEndpoint{
+					Value: types.DestinationEndpointRouterInputConfiguration{
+						EndpointLifecycleManagement: types.EndpointLifecycle("MANAGED"),
+						SourceTransitDecryptionType: types.EndpointEncryptionType("SECRETS_MANAGER"),
+						SourceTransitDecryption: &types.EndpointEncryptionConfigurationMemberSecretsManager{
+							Value: types.SecretsManagerEndpointEncryptionConfiguration{
+								EncryptionSecretType: types.EndpointEncryptionSecretType("AES_128_KEY"),
+								EncryptionSecret: &types.EndpointEncryptionSecretConfiguration{
+									SecretArn: ptr.String("__SecretArn__"),
+								},
 							},
 						},
-						Protocol: types.RouterInputProtocol("RTP"),
 					},
 				},
 				RoutedOutputs:        ptr.Int32(1),
@@ -1511,10 +1840,8 @@ func TestCheckResponseSnapshot_BatchGetRouterInput(t *testing.T) {
 				Tags: map[string]string{
 					"key0": "__Value__",
 				},
-				StreamDetails: &types.RouterInputStreamDetailsMemberStandard{
-					Value: types.StandardRouterInputStreamDetails{
-						SourceIpAddress: ptr.String("__SourceIpAddress__"),
-					},
+				StreamDetails: &types.RouterInputStreamDetailsMemberDestinationEndpoint{
+					Value: types.DestinationEndpointRouterInputStreamDetails{},
 				},
 				IpAddress:       ptr.String("__IpAddress__"),
 				MaintenanceType: types.MaintenanceType("PREFERRED_DAY_TIME"),
@@ -1548,6 +1875,10 @@ func TestCheckResponseSnapshot_BatchGetRouterInput(t *testing.T) {
 							ThresholdSeconds: ptr.Int32(1),
 						},
 					},
+				},
+				AssociatedDestinationEndpointArns: []string{
+					"__Member__",
+					"__Member__",
 				},
 			},
 		},
@@ -1745,6 +2076,45 @@ func TestCheckResponseSnapshot_BatchGetRouterOutput(t *testing.T) {
 				},
 				FabricConfiguration: &types.FabricConfiguration{
 					RecoveryLatencyMode: types.FabricLatencyMode("BALANCED"),
+					SwitchingMode:       types.FabricSwitchingMode("IMMEDIATE"),
+					SwitchingConfiguration: &types.FabricSwitchingConfigurationMemberImmediate{
+						Value: types.ImmediateFabricSwitchingConfiguration{},
+					},
+				},
+				Processors: &types.RouterOutputProcessors{
+					SingleProgramTransportStreamPidMap: &types.SingleProgramTransportStreamPidMapConfiguration{
+						Rules: []types.PidMapRule{
+							{
+								MatchExpression: ptr.String("__MatchExpression__"),
+								Action:          ptr.String("__Action__"),
+							},
+							{
+								MatchExpression: ptr.String("__MatchExpression__"),
+								Action:          ptr.String("__Action__"),
+							},
+						},
+						DefaultAction: ptr.String("__DefaultAction__"),
+						TransportStreamId: &types.TransportStreamIdConfigurationMemberPassthrough{
+							Value: types.Passthrough{},
+						},
+						ProgramNumber: &types.ProgramNumberConfigurationMemberPassthrough{
+							Value: types.Passthrough{},
+						},
+						ProgramMapTablePid: &types.ProgramMapTablePidConfigurationMemberPassthrough{
+							Value: types.Passthrough{},
+						},
+						ProgramClockReferencePid: &types.ProgramClockReferencePidConfigurationMemberPassthrough{
+							Value: types.Passthrough{},
+						},
+						Auto: &types.AutoPidMapConfiguration{
+							StartPid:       ptr.Int32(1),
+							PidsPerProgram: ptr.Int32(1),
+						},
+					},
+				},
+				AssociatedSourceEndpointArns: []string{
+					"__Member__",
+					"__Member__",
 				},
 			},
 			{
@@ -1810,6 +2180,45 @@ func TestCheckResponseSnapshot_BatchGetRouterOutput(t *testing.T) {
 				},
 				FabricConfiguration: &types.FabricConfiguration{
 					RecoveryLatencyMode: types.FabricLatencyMode("BALANCED"),
+					SwitchingMode:       types.FabricSwitchingMode("IMMEDIATE"),
+					SwitchingConfiguration: &types.FabricSwitchingConfigurationMemberImmediate{
+						Value: types.ImmediateFabricSwitchingConfiguration{},
+					},
+				},
+				Processors: &types.RouterOutputProcessors{
+					SingleProgramTransportStreamPidMap: &types.SingleProgramTransportStreamPidMapConfiguration{
+						Rules: []types.PidMapRule{
+							{
+								MatchExpression: ptr.String("__MatchExpression__"),
+								Action:          ptr.String("__Action__"),
+							},
+							{
+								MatchExpression: ptr.String("__MatchExpression__"),
+								Action:          ptr.String("__Action__"),
+							},
+						},
+						DefaultAction: ptr.String("__DefaultAction__"),
+						TransportStreamId: &types.TransportStreamIdConfigurationMemberPassthrough{
+							Value: types.Passthrough{},
+						},
+						ProgramNumber: &types.ProgramNumberConfigurationMemberPassthrough{
+							Value: types.Passthrough{},
+						},
+						ProgramMapTablePid: &types.ProgramMapTablePidConfigurationMemberPassthrough{
+							Value: types.Passthrough{},
+						},
+						ProgramClockReferencePid: &types.ProgramClockReferencePidConfigurationMemberPassthrough{
+							Value: types.Passthrough{},
+						},
+						Auto: &types.AutoPidMapConfiguration{
+							StartPid:       ptr.Int32(1),
+							PidsPerProgram: ptr.Int32(1),
+						},
+					},
+				},
+				AssociatedSourceEndpointArns: []string{
+					"__Member__",
+					"__Member__",
 				},
 			},
 		},
@@ -1845,6 +2254,254 @@ func TestCheckResponseSnapshot_BatchGetRouterOutput(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "BatchGetRouterOutput.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_BatchGetSourceEndpoint(t *testing.T) {
+	want := &BatchGetSourceEndpointOutput{
+		SourceEndpoints: []types.SourceEndpoint{
+			{
+				Name:                ptr.String("__Name__"),
+				Arn:                 ptr.String("__Arn__"),
+				Id:                  ptr.String("__Id__"),
+				Description:         ptr.String("__Description__"),
+				RegionName:          ptr.String("__RegionName__"),
+				AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+				AvailabilityZoneId:  ptr.String("__AvailabilityZoneId__"),
+				CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LifecycleManagement: types.EndpointLifecycle("MANAGED"),
+				Messages: []types.SourceEndpointMessage{
+					{
+						Code:    ptr.String("__Code__"),
+						Message: ptr.String("__Message__"),
+					},
+					{
+						Code:    ptr.String("__Code__"),
+						Message: ptr.String("__Message__"),
+					},
+				},
+				SourceType: types.SourceEndpointType("STANDARD"),
+				Configuration: &types.SourceEndpointConfigurationMemberStandard{
+					Value: types.StandardSourceEndpointConfiguration{
+						Name: ptr.String("__Name__"),
+						SourceNetworkingConfiguration: &types.StandardSourceEndpointNetworkingConfigurationMemberPublic{
+							Value: types.PublicSourceEndpointNetworkingConfiguration{
+								SourceAllowRules: []types.PublicSourceEndpointNetworkingConfigurationAllowRule{
+									{
+										Cidr: ptr.String("__Cidr__"),
+									},
+									{
+										Cidr: ptr.String("__Cidr__"),
+									},
+								},
+							},
+						},
+						ProtocolConfiguration: &types.StandardSourceEndpointProtocolConfigurationMemberRist{
+							Value: types.RistStandardSourceEndpointConfiguration{
+								DestinationIngestPort:       ptr.Int32(1),
+								RecoveryLatencyMilliseconds: ptr.Int64(1),
+							},
+						},
+						SourceNetworkingType: types.SourceEndpointNetworkingType("PUBLIC"),
+						Protocol:             types.SourceEndpointProtocol("RTP"),
+					},
+				},
+				ResourceShareOwnership: types.ResourceShareOwnership("OWNED"),
+				ResourceShareDetails: &types.ResourceShareDetailsMemberOwned{
+					Value: types.OwnedResourceShareDetails{
+						ShareState: types.ResourceShareState("SHARED"),
+					},
+				},
+				RegistrationState: types.SourceEndpointRegistrationState("REGISTERED"),
+				ConnectionState:   types.SourceEndpointConnectionState("CONNECTED"),
+				ConnectionDetails: &types.SourceEndpointConnectionDetailsMemberStandard{
+					Value: types.StandardSourceEndpointConnectionDetails{
+						DestinationIpAddress:      ptr.String("__DestinationIpAddress__"),
+						DestinationIngestPort:     ptr.Int32(1),
+						DestinationDecryptionType: types.EndpointEncryptionType("SECRETS_MANAGER"),
+						DestinationDecryptionConfiguration: &types.EndpointEncryptionConfigurationMemberSecretsManager{
+							Value: types.SecretsManagerEndpointEncryptionConfiguration{
+								EncryptionSecretType: types.EndpointEncryptionSecretType("AES_128_KEY"),
+								EncryptionSecret: &types.EndpointEncryptionSecretConfiguration{
+									SecretArn: ptr.String("__SecretArn__"),
+								},
+							},
+						},
+						DestinationEndpointType: types.DestinationEndpointType("STANDARD"),
+					},
+				},
+				ConnectedDestinations: []string{
+					"__Member__",
+					"__Member__",
+				},
+				EncryptionType: types.EndpointEncryptionType("SECRETS_MANAGER"),
+				EncryptionConfiguration: &types.EndpointEncryptionConfigurationMemberSecretsManager{
+					Value: types.SecretsManagerEndpointEncryptionConfiguration{
+						EncryptionSecretType: types.EndpointEncryptionSecretType("AES_128_KEY"),
+						EncryptionSecret: &types.EndpointEncryptionSecretConfiguration{
+							SecretArn: ptr.String("__SecretArn__"),
+						},
+					},
+				},
+				AssociatedResourceDetails: &types.SourceEndpointAssociatedResourceDetailsMemberStandard{
+					Value: types.StandardSourceEndpointAssociatedResourceDetails{},
+				},
+				Tags: map[string]string{
+					"key0": "__Value__",
+				},
+			},
+			{
+				Name:                ptr.String("__Name__"),
+				Arn:                 ptr.String("__Arn__"),
+				Id:                  ptr.String("__Id__"),
+				Description:         ptr.String("__Description__"),
+				RegionName:          ptr.String("__RegionName__"),
+				AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+				AvailabilityZoneId:  ptr.String("__AvailabilityZoneId__"),
+				CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LifecycleManagement: types.EndpointLifecycle("MANAGED"),
+				Messages: []types.SourceEndpointMessage{
+					{
+						Code:    ptr.String("__Code__"),
+						Message: ptr.String("__Message__"),
+					},
+					{
+						Code:    ptr.String("__Code__"),
+						Message: ptr.String("__Message__"),
+					},
+				},
+				SourceType: types.SourceEndpointType("STANDARD"),
+				Configuration: &types.SourceEndpointConfigurationMemberStandard{
+					Value: types.StandardSourceEndpointConfiguration{
+						Name: ptr.String("__Name__"),
+						SourceNetworkingConfiguration: &types.StandardSourceEndpointNetworkingConfigurationMemberPublic{
+							Value: types.PublicSourceEndpointNetworkingConfiguration{
+								SourceAllowRules: []types.PublicSourceEndpointNetworkingConfigurationAllowRule{
+									{
+										Cidr: ptr.String("__Cidr__"),
+									},
+									{
+										Cidr: ptr.String("__Cidr__"),
+									},
+								},
+							},
+						},
+						ProtocolConfiguration: &types.StandardSourceEndpointProtocolConfigurationMemberRist{
+							Value: types.RistStandardSourceEndpointConfiguration{
+								DestinationIngestPort:       ptr.Int32(1),
+								RecoveryLatencyMilliseconds: ptr.Int64(1),
+							},
+						},
+						SourceNetworkingType: types.SourceEndpointNetworkingType("PUBLIC"),
+						Protocol:             types.SourceEndpointProtocol("RTP"),
+					},
+				},
+				ResourceShareOwnership: types.ResourceShareOwnership("OWNED"),
+				ResourceShareDetails: &types.ResourceShareDetailsMemberOwned{
+					Value: types.OwnedResourceShareDetails{
+						ShareState: types.ResourceShareState("SHARED"),
+					},
+				},
+				RegistrationState: types.SourceEndpointRegistrationState("REGISTERED"),
+				ConnectionState:   types.SourceEndpointConnectionState("CONNECTED"),
+				ConnectionDetails: &types.SourceEndpointConnectionDetailsMemberStandard{
+					Value: types.StandardSourceEndpointConnectionDetails{
+						DestinationIpAddress:      ptr.String("__DestinationIpAddress__"),
+						DestinationIngestPort:     ptr.Int32(1),
+						DestinationDecryptionType: types.EndpointEncryptionType("SECRETS_MANAGER"),
+						DestinationDecryptionConfiguration: &types.EndpointEncryptionConfigurationMemberSecretsManager{
+							Value: types.SecretsManagerEndpointEncryptionConfiguration{
+								EncryptionSecretType: types.EndpointEncryptionSecretType("AES_128_KEY"),
+								EncryptionSecret: &types.EndpointEncryptionSecretConfiguration{
+									SecretArn: ptr.String("__SecretArn__"),
+								},
+							},
+						},
+						DestinationEndpointType: types.DestinationEndpointType("STANDARD"),
+					},
+				},
+				ConnectedDestinations: []string{
+					"__Member__",
+					"__Member__",
+				},
+				EncryptionType: types.EndpointEncryptionType("SECRETS_MANAGER"),
+				EncryptionConfiguration: &types.EndpointEncryptionConfigurationMemberSecretsManager{
+					Value: types.SecretsManagerEndpointEncryptionConfiguration{
+						EncryptionSecretType: types.EndpointEncryptionSecretType("AES_128_KEY"),
+						EncryptionSecret: &types.EndpointEncryptionSecretConfiguration{
+							SecretArn: ptr.String("__SecretArn__"),
+						},
+					},
+				},
+				AssociatedResourceDetails: &types.SourceEndpointAssociatedResourceDetailsMemberStandard{
+					Value: types.StandardSourceEndpointAssociatedResourceDetails{},
+				},
+				Tags: map[string]string{
+					"key0": "__Value__",
+				},
+			},
+		},
+		Errors: []types.BatchGetSourceEndpointError{
+			{
+				Arn:     ptr.String("__Arn__"),
+				Code:    ptr.String("__Code__"),
+				Message: ptr.String("__Message__"),
+			},
+			{
+				Arn:     ptr.String("__Arn__"),
+				Code:    ptr.String("__Code__"),
+				Message: ptr.String("__Message__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("BatchGetSourceEndpoint.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.BatchGetSourceEndpoint(context.Background(), &BatchGetSourceEndpointInput{
+		Arns: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "BatchGetSourceEndpoint.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ConnectEndpoints(t *testing.T) {
+	want := &ConnectEndpointsOutput{
+		DestinationEndpointArn:  ptr.String("__DestinationEndpointArn__"),
+		DestinationEndpointName: ptr.String("__DestinationEndpointName__"),
+		SourceEndpointArn:       ptr.String("__SourceEndpointArn__"),
+		SourceEndpointName:      ptr.String("__SourceEndpointName__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ConnectEndpoints.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ConnectEndpoints(context.Background(), &ConnectEndpointsInput{
+		DestinationEndpointArn: ptr.String("__DestinationEndpointArn__"),
+		SourceEndpointArn:      ptr.String("__SourceEndpointArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ConnectEndpoints.response", err)
 	}
 }
 
@@ -2251,9 +2908,26 @@ func TestCheckResponseSnapshot_CreateFlow(t *testing.T) {
 						NdiSpeedHqQuality:     ptr.Int32(1),
 						NdiProgramName:        ptr.String("__NdiProgramName__"),
 						NdiSourceSettings: &types.NdiSourceSettings{
-							SourceName: ptr.String("__SourceName__"),
+							SourceName:          ptr.String("__SourceName__"),
+							AudioReferenceLevel: ptr.Int32(1),
 						},
 						NdiOutputTimecodeSource: types.NdiOutputTimecodeSource("EMBEDDED_TIMECODE"),
+						NdiAudioReferenceLevel:  ptr.Int32(1),
+						RtmpPushSourceSettings: &types.RtmpPushSourceSettings{
+							ApplicationName: ptr.String("__ApplicationName__"),
+							StreamName:      ptr.String("__StreamName__"),
+							NamingType:      types.RtmpPushNamingType("MANUAL"),
+						},
+						RtmpPushOutputSettings: &types.RtmpPushOutputSettings{
+							ApplicationName: ptr.String("__ApplicationName__"),
+							StreamName:      ptr.String("__StreamName__"),
+							TlsEncryption: &types.TlsEncryption{
+								EncryptionType: types.TlsEncryptionType("PUBLIC"),
+								EncryptionConfiguration: &types.TlsEncryptionConfigurationMemberPublic{
+									Value: types.PublicTlsEncryptionConfiguration{},
+								},
+							},
+						},
 					},
 					VpcInterfaceAttachment: &types.VpcInterfaceAttachment{
 						VpcInterfaceName: ptr.String("__VpcInterfaceName__"),
@@ -2372,9 +3046,26 @@ func TestCheckResponseSnapshot_CreateFlow(t *testing.T) {
 						NdiSpeedHqQuality:     ptr.Int32(1),
 						NdiProgramName:        ptr.String("__NdiProgramName__"),
 						NdiSourceSettings: &types.NdiSourceSettings{
-							SourceName: ptr.String("__SourceName__"),
+							SourceName:          ptr.String("__SourceName__"),
+							AudioReferenceLevel: ptr.Int32(1),
 						},
 						NdiOutputTimecodeSource: types.NdiOutputTimecodeSource("EMBEDDED_TIMECODE"),
+						NdiAudioReferenceLevel:  ptr.Int32(1),
+						RtmpPushSourceSettings: &types.RtmpPushSourceSettings{
+							ApplicationName: ptr.String("__ApplicationName__"),
+							StreamName:      ptr.String("__StreamName__"),
+							NamingType:      types.RtmpPushNamingType("MANUAL"),
+						},
+						RtmpPushOutputSettings: &types.RtmpPushOutputSettings{
+							ApplicationName: ptr.String("__ApplicationName__"),
+							StreamName:      ptr.String("__StreamName__"),
+							TlsEncryption: &types.TlsEncryption{
+								EncryptionType: types.TlsEncryptionType("PUBLIC"),
+								EncryptionConfiguration: &types.TlsEncryptionConfigurationMemberPublic{
+									Value: types.PublicTlsEncryptionConfiguration{},
+								},
+							},
+						},
 					},
 					VpcInterfaceAttachment: &types.VpcInterfaceAttachment{
 						VpcInterfaceName: ptr.String("__VpcInterfaceName__"),
@@ -2482,9 +3173,26 @@ func TestCheckResponseSnapshot_CreateFlow(t *testing.T) {
 					NdiSpeedHqQuality:     ptr.Int32(1),
 					NdiProgramName:        ptr.String("__NdiProgramName__"),
 					NdiSourceSettings: &types.NdiSourceSettings{
-						SourceName: ptr.String("__SourceName__"),
+						SourceName:          ptr.String("__SourceName__"),
+						AudioReferenceLevel: ptr.Int32(1),
 					},
 					NdiOutputTimecodeSource: types.NdiOutputTimecodeSource("EMBEDDED_TIMECODE"),
+					NdiAudioReferenceLevel:  ptr.Int32(1),
+					RtmpPushSourceSettings: &types.RtmpPushSourceSettings{
+						ApplicationName: ptr.String("__ApplicationName__"),
+						StreamName:      ptr.String("__StreamName__"),
+						NamingType:      types.RtmpPushNamingType("MANUAL"),
+					},
+					RtmpPushOutputSettings: &types.RtmpPushOutputSettings{
+						ApplicationName: ptr.String("__ApplicationName__"),
+						StreamName:      ptr.String("__StreamName__"),
+						TlsEncryption: &types.TlsEncryption{
+							EncryptionType: types.TlsEncryptionType("PUBLIC"),
+							EncryptionConfiguration: &types.TlsEncryptionConfigurationMemberPublic{
+								Value: types.PublicTlsEncryptionConfiguration{},
+							},
+						},
+					},
 				},
 				VpcInterfaceName: ptr.String("__VpcInterfaceName__"),
 				WhitelistCidr:    ptr.String("__WhitelistCidr__"),
@@ -2599,9 +3307,26 @@ func TestCheckResponseSnapshot_CreateFlow(t *testing.T) {
 						NdiSpeedHqQuality:     ptr.Int32(1),
 						NdiProgramName:        ptr.String("__NdiProgramName__"),
 						NdiSourceSettings: &types.NdiSourceSettings{
-							SourceName: ptr.String("__SourceName__"),
+							SourceName:          ptr.String("__SourceName__"),
+							AudioReferenceLevel: ptr.Int32(1),
 						},
 						NdiOutputTimecodeSource: types.NdiOutputTimecodeSource("EMBEDDED_TIMECODE"),
+						NdiAudioReferenceLevel:  ptr.Int32(1),
+						RtmpPushSourceSettings: &types.RtmpPushSourceSettings{
+							ApplicationName: ptr.String("__ApplicationName__"),
+							StreamName:      ptr.String("__StreamName__"),
+							NamingType:      types.RtmpPushNamingType("MANUAL"),
+						},
+						RtmpPushOutputSettings: &types.RtmpPushOutputSettings{
+							ApplicationName: ptr.String("__ApplicationName__"),
+							StreamName:      ptr.String("__StreamName__"),
+							TlsEncryption: &types.TlsEncryption{
+								EncryptionType: types.TlsEncryptionType("PUBLIC"),
+								EncryptionConfiguration: &types.TlsEncryptionConfigurationMemberPublic{
+									Value: types.PublicTlsEncryptionConfiguration{},
+								},
+							},
+						},
 					},
 					VpcInterfaceName: ptr.String("__VpcInterfaceName__"),
 					WhitelistCidr:    ptr.String("__WhitelistCidr__"),
@@ -2707,9 +3432,26 @@ func TestCheckResponseSnapshot_CreateFlow(t *testing.T) {
 						NdiSpeedHqQuality:     ptr.Int32(1),
 						NdiProgramName:        ptr.String("__NdiProgramName__"),
 						NdiSourceSettings: &types.NdiSourceSettings{
-							SourceName: ptr.String("__SourceName__"),
+							SourceName:          ptr.String("__SourceName__"),
+							AudioReferenceLevel: ptr.Int32(1),
 						},
 						NdiOutputTimecodeSource: types.NdiOutputTimecodeSource("EMBEDDED_TIMECODE"),
+						NdiAudioReferenceLevel:  ptr.Int32(1),
+						RtmpPushSourceSettings: &types.RtmpPushSourceSettings{
+							ApplicationName: ptr.String("__ApplicationName__"),
+							StreamName:      ptr.String("__StreamName__"),
+							NamingType:      types.RtmpPushNamingType("MANUAL"),
+						},
+						RtmpPushOutputSettings: &types.RtmpPushOutputSettings{
+							ApplicationName: ptr.String("__ApplicationName__"),
+							StreamName:      ptr.String("__StreamName__"),
+							TlsEncryption: &types.TlsEncryption{
+								EncryptionType: types.TlsEncryptionType("PUBLIC"),
+								EncryptionConfiguration: &types.TlsEncryptionConfigurationMemberPublic{
+									Value: types.PublicTlsEncryptionConfiguration{},
+								},
+							},
+						},
 					},
 					VpcInterfaceName: ptr.String("__VpcInterfaceName__"),
 					WhitelistCidr:    ptr.String("__WhitelistCidr__"),
@@ -3040,6 +3782,17 @@ func TestCheckResponseSnapshot_CreateFlow(t *testing.T) {
 					},
 				},
 				NdiOutputTimecodeSource: types.NdiOutputTimecodeSource("EMBEDDED_TIMECODE"),
+				NdiAudioReferenceLevel:  ptr.Int32(1),
+				RtmpPushSettings: &types.RtmpPushOutputSettings{
+					ApplicationName: ptr.String("__ApplicationName__"),
+					StreamName:      ptr.String("__StreamName__"),
+					TlsEncryption: &types.TlsEncryption{
+						EncryptionType: types.TlsEncryptionType("PUBLIC"),
+						EncryptionConfiguration: &types.TlsEncryptionConfigurationMemberPublic{
+							Value: types.PublicTlsEncryptionConfiguration{},
+						},
+					},
+				},
 			},
 			{
 				CidrAllowList: []string{
@@ -3138,6 +3891,17 @@ func TestCheckResponseSnapshot_CreateFlow(t *testing.T) {
 					},
 				},
 				NdiOutputTimecodeSource: types.NdiOutputTimecodeSource("EMBEDDED_TIMECODE"),
+				NdiAudioReferenceLevel:  ptr.Int32(1),
+				RtmpPushSettings: &types.RtmpPushOutputSettings{
+					ApplicationName: ptr.String("__ApplicationName__"),
+					StreamName:      ptr.String("__StreamName__"),
+					TlsEncryption: &types.TlsEncryption{
+						EncryptionType: types.TlsEncryptionType("PUBLIC"),
+						EncryptionConfiguration: &types.TlsEncryptionConfigurationMemberPublic{
+							Value: types.PublicTlsEncryptionConfiguration{},
+						},
+					},
+				},
 			},
 		},
 		Source: &types.SetSourceRequest{
@@ -3213,7 +3977,8 @@ func TestCheckResponseSnapshot_CreateFlow(t *testing.T) {
 				},
 			},
 			NdiSourceSettings: &types.NdiSourceSettings{
-				SourceName: ptr.String("__SourceName__"),
+				SourceName:          ptr.String("__SourceName__"),
+				AudioReferenceLevel: ptr.Int32(1),
 			},
 			SourceTags: map[string]string{
 				"key0": "__Value__",
@@ -3225,6 +3990,14 @@ func TestCheckResponseSnapshot_CreateFlow(t *testing.T) {
 					Value: types.SecretsManagerEncryptionKeyConfiguration{
 						SecretArn: ptr.String("__SecretArn__"),
 						RoleArn:   ptr.String("__RoleArn__"),
+					},
+				},
+			},
+			RtmpPushSettings: &types.SetRtmpPushSourceSettings{
+				NamingConfiguration: &types.RtmpPushNamingConfigurationMemberManual{
+					Value: types.ManualRtmpPushNamingConfiguration{
+						ApplicationName: ptr.String("__ApplicationName__"),
+						StreamName:      ptr.String("__StreamName__"),
 					},
 				},
 			},
@@ -3311,7 +4084,8 @@ func TestCheckResponseSnapshot_CreateFlow(t *testing.T) {
 					},
 				},
 				NdiSourceSettings: &types.NdiSourceSettings{
-					SourceName: ptr.String("__SourceName__"),
+					SourceName:          ptr.String("__SourceName__"),
+					AudioReferenceLevel: ptr.Int32(1),
 				},
 				SourceTags: map[string]string{
 					"key0": "__Value__",
@@ -3323,6 +4097,14 @@ func TestCheckResponseSnapshot_CreateFlow(t *testing.T) {
 						Value: types.SecretsManagerEncryptionKeyConfiguration{
 							SecretArn: ptr.String("__SecretArn__"),
 							RoleArn:   ptr.String("__RoleArn__"),
+						},
+					},
+				},
+				RtmpPushSettings: &types.SetRtmpPushSourceSettings{
+					NamingConfiguration: &types.RtmpPushNamingConfigurationMemberManual{
+						Value: types.ManualRtmpPushNamingConfiguration{
+							ApplicationName: ptr.String("__ApplicationName__"),
+							StreamName:      ptr.String("__StreamName__"),
 						},
 					},
 				},
@@ -3400,7 +4182,8 @@ func TestCheckResponseSnapshot_CreateFlow(t *testing.T) {
 					},
 				},
 				NdiSourceSettings: &types.NdiSourceSettings{
-					SourceName: ptr.String("__SourceName__"),
+					SourceName:          ptr.String("__SourceName__"),
+					AudioReferenceLevel: ptr.Int32(1),
 				},
 				SourceTags: map[string]string{
 					"key0": "__Value__",
@@ -3412,6 +4195,14 @@ func TestCheckResponseSnapshot_CreateFlow(t *testing.T) {
 						Value: types.SecretsManagerEncryptionKeyConfiguration{
 							SecretArn: ptr.String("__SecretArn__"),
 							RoleArn:   ptr.String("__RoleArn__"),
+						},
+					},
+				},
+				RtmpPushSettings: &types.SetRtmpPushSourceSettings{
+					NamingConfiguration: &types.RtmpPushNamingConfigurationMemberManual{
+						Value: types.ManualRtmpPushNamingConfiguration{
+							ApplicationName: ptr.String("__ApplicationName__"),
+							StreamName:      ptr.String("__StreamName__"),
 						},
 					},
 				},
@@ -3597,16 +4388,18 @@ func TestCheckResponseSnapshot_CreateRouterInput(t *testing.T) {
 			Id:        ptr.String("__Id__"),
 			State:     types.RouterInputState("CREATING"),
 			InputType: types.RouterInputType("STANDARD"),
-			Configuration: &types.RouterInputConfigurationMemberStandard{
-				Value: types.StandardRouterInputConfiguration{
-					NetworkInterfaceArn: ptr.String("__NetworkInterfaceArn__"),
-					ProtocolConfiguration: &types.RouterInputProtocolConfigurationMemberRist{
-						Value: types.RistRouterInputConfiguration{
-							Port:                        ptr.Int32(1),
-							RecoveryLatencyMilliseconds: ptr.Int64(1),
+			Configuration: &types.RouterInputConfigurationMemberDestinationEndpoint{
+				Value: types.DestinationEndpointRouterInputConfiguration{
+					EndpointLifecycleManagement: types.EndpointLifecycle("MANAGED"),
+					SourceTransitDecryptionType: types.EndpointEncryptionType("SECRETS_MANAGER"),
+					SourceTransitDecryption: &types.EndpointEncryptionConfigurationMemberSecretsManager{
+						Value: types.SecretsManagerEndpointEncryptionConfiguration{
+							EncryptionSecretType: types.EndpointEncryptionSecretType("AES_128_KEY"),
+							EncryptionSecret: &types.EndpointEncryptionSecretConfiguration{
+								SecretArn: ptr.String("__SecretArn__"),
+							},
 						},
 					},
-					Protocol: types.RouterInputProtocol("RTP"),
 				},
 			},
 			RoutedOutputs:        ptr.Int32(1),
@@ -3640,10 +4433,8 @@ func TestCheckResponseSnapshot_CreateRouterInput(t *testing.T) {
 			Tags: map[string]string{
 				"key0": "__Value__",
 			},
-			StreamDetails: &types.RouterInputStreamDetailsMemberStandard{
-				Value: types.StandardRouterInputStreamDetails{
-					SourceIpAddress: ptr.String("__SourceIpAddress__"),
-				},
+			StreamDetails: &types.RouterInputStreamDetailsMemberDestinationEndpoint{
+				Value: types.DestinationEndpointRouterInputStreamDetails{},
 			},
 			IpAddress:       ptr.String("__IpAddress__"),
 			MaintenanceType: types.MaintenanceType("PREFERRED_DAY_TIME"),
@@ -3678,6 +4469,10 @@ func TestCheckResponseSnapshot_CreateRouterInput(t *testing.T) {
 					},
 				},
 			},
+			AssociatedDestinationEndpointArns: []string{
+				"__Member__",
+				"__Member__",
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateRouterInput.response")
@@ -3690,16 +4485,18 @@ func TestCheckResponseSnapshot_CreateRouterInput(t *testing.T) {
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.CreateRouterInput(context.Background(), &CreateRouterInputInput{
 		Name: ptr.String("__Name__"),
-		Configuration: &types.RouterInputConfigurationMemberStandard{
-			Value: types.StandardRouterInputConfiguration{
-				NetworkInterfaceArn: ptr.String("__NetworkInterfaceArn__"),
-				ProtocolConfiguration: &types.RouterInputProtocolConfigurationMemberRist{
-					Value: types.RistRouterInputConfiguration{
-						Port:                        ptr.Int32(1),
-						RecoveryLatencyMilliseconds: ptr.Int64(1),
+		Configuration: &types.RouterInputConfigurationMemberDestinationEndpoint{
+			Value: types.DestinationEndpointRouterInputConfiguration{
+				EndpointLifecycleManagement: types.EndpointLifecycle("MANAGED"),
+				SourceTransitDecryptionType: types.EndpointEncryptionType("SECRETS_MANAGER"),
+				SourceTransitDecryption: &types.EndpointEncryptionConfigurationMemberSecretsManager{
+					Value: types.SecretsManagerEndpointEncryptionConfiguration{
+						EncryptionSecretType: types.EndpointEncryptionSecretType("AES_128_KEY"),
+						EncryptionSecret: &types.EndpointEncryptionSecretConfiguration{
+							SecretArn: ptr.String("__SecretArn__"),
+						},
 					},
 				},
-				Protocol: types.RouterInputProtocol("RTP"),
 			},
 		},
 		MaximumBitrate:   ptr.Int64(1),
@@ -3882,6 +4679,45 @@ func TestCheckResponseSnapshot_CreateRouterOutput(t *testing.T) {
 			},
 			FabricConfiguration: &types.FabricConfiguration{
 				RecoveryLatencyMode: types.FabricLatencyMode("BALANCED"),
+				SwitchingMode:       types.FabricSwitchingMode("IMMEDIATE"),
+				SwitchingConfiguration: &types.FabricSwitchingConfigurationMemberImmediate{
+					Value: types.ImmediateFabricSwitchingConfiguration{},
+				},
+			},
+			Processors: &types.RouterOutputProcessors{
+				SingleProgramTransportStreamPidMap: &types.SingleProgramTransportStreamPidMapConfiguration{
+					Rules: []types.PidMapRule{
+						{
+							MatchExpression: ptr.String("__MatchExpression__"),
+							Action:          ptr.String("__Action__"),
+						},
+						{
+							MatchExpression: ptr.String("__MatchExpression__"),
+							Action:          ptr.String("__Action__"),
+						},
+					},
+					DefaultAction: ptr.String("__DefaultAction__"),
+					TransportStreamId: &types.TransportStreamIdConfigurationMemberPassthrough{
+						Value: types.Passthrough{},
+					},
+					ProgramNumber: &types.ProgramNumberConfigurationMemberPassthrough{
+						Value: types.Passthrough{},
+					},
+					ProgramMapTablePid: &types.ProgramMapTablePidConfigurationMemberPassthrough{
+						Value: types.Passthrough{},
+					},
+					ProgramClockReferencePid: &types.ProgramClockReferencePidConfigurationMemberPassthrough{
+						Value: types.Passthrough{},
+					},
+					Auto: &types.AutoPidMapConfiguration{
+						StartPid:       ptr.Int32(1),
+						PidsPerProgram: ptr.Int32(1),
+					},
+				},
+			},
+			AssociatedSourceEndpointArns: []string{
+				"__Member__",
+				"__Member__",
 			},
 		},
 	}
@@ -3923,8 +4759,43 @@ func TestCheckResponseSnapshot_CreateRouterOutput(t *testing.T) {
 		},
 		FabricConfiguration: &types.FabricConfiguration{
 			RecoveryLatencyMode: types.FabricLatencyMode("BALANCED"),
+			SwitchingMode:       types.FabricSwitchingMode("IMMEDIATE"),
+			SwitchingConfiguration: &types.FabricSwitchingConfigurationMemberImmediate{
+				Value: types.ImmediateFabricSwitchingConfiguration{},
+			},
 		},
 		ClientToken: ptr.String("__ClientToken__"),
+		Processors: &types.RouterOutputProcessors{
+			SingleProgramTransportStreamPidMap: &types.SingleProgramTransportStreamPidMapConfiguration{
+				Rules: []types.PidMapRule{
+					{
+						MatchExpression: ptr.String("__MatchExpression__"),
+						Action:          ptr.String("__Action__"),
+					},
+					{
+						MatchExpression: ptr.String("__MatchExpression__"),
+						Action:          ptr.String("__Action__"),
+					},
+				},
+				DefaultAction: ptr.String("__DefaultAction__"),
+				TransportStreamId: &types.TransportStreamIdConfigurationMemberPassthrough{
+					Value: types.Passthrough{},
+				},
+				ProgramNumber: &types.ProgramNumberConfigurationMemberPassthrough{
+					Value: types.Passthrough{},
+				},
+				ProgramMapTablePid: &types.ProgramMapTablePidConfigurationMemberPassthrough{
+					Value: types.Passthrough{},
+				},
+				ProgramClockReferencePid: &types.ProgramClockReferencePidConfigurationMemberPassthrough{
+					Value: types.Passthrough{},
+				},
+				Auto: &types.AutoPidMapConfiguration{
+					StartPid:       ptr.Int32(1),
+					PidsPerProgram: ptr.Int32(1),
+				},
+			},
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -4079,6 +4950,30 @@ func TestCheckResponseSnapshot_DeleteRouterOutput(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DeregisterDestinationEndpoint(t *testing.T) {
+	want := &DeregisterDestinationEndpointOutput{
+		Arn:  ptr.String("__Arn__"),
+		Name: ptr.String("__Name__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeregisterDestinationEndpoint.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeregisterDestinationEndpoint(context.Background(), &DeregisterDestinationEndpointInput{
+		Arn: ptr.String("__Arn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeregisterDestinationEndpoint.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DeregisterGatewayInstance(t *testing.T) {
 	want := &DeregisterGatewayInstanceOutput{
 		GatewayInstanceArn: ptr.String("__GatewayInstanceArn__"),
@@ -4101,6 +4996,30 @@ func TestCheckResponseSnapshot_DeregisterGatewayInstance(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeregisterGatewayInstance.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeregisterSourceEndpoint(t *testing.T) {
+	want := &DeregisterSourceEndpointOutput{
+		Arn:  ptr.String("__Arn__"),
+		Name: ptr.String("__Name__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeregisterSourceEndpoint.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeregisterSourceEndpoint(context.Background(), &DeregisterSourceEndpointInput{
+		Arn: ptr.String("__Arn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeregisterSourceEndpoint.response", err)
 	}
 }
 
@@ -4429,9 +5348,26 @@ func TestCheckResponseSnapshot_DescribeFlow(t *testing.T) {
 						NdiSpeedHqQuality:     ptr.Int32(1),
 						NdiProgramName:        ptr.String("__NdiProgramName__"),
 						NdiSourceSettings: &types.NdiSourceSettings{
-							SourceName: ptr.String("__SourceName__"),
+							SourceName:          ptr.String("__SourceName__"),
+							AudioReferenceLevel: ptr.Int32(1),
 						},
 						NdiOutputTimecodeSource: types.NdiOutputTimecodeSource("EMBEDDED_TIMECODE"),
+						NdiAudioReferenceLevel:  ptr.Int32(1),
+						RtmpPushSourceSettings: &types.RtmpPushSourceSettings{
+							ApplicationName: ptr.String("__ApplicationName__"),
+							StreamName:      ptr.String("__StreamName__"),
+							NamingType:      types.RtmpPushNamingType("MANUAL"),
+						},
+						RtmpPushOutputSettings: &types.RtmpPushOutputSettings{
+							ApplicationName: ptr.String("__ApplicationName__"),
+							StreamName:      ptr.String("__StreamName__"),
+							TlsEncryption: &types.TlsEncryption{
+								EncryptionType: types.TlsEncryptionType("PUBLIC"),
+								EncryptionConfiguration: &types.TlsEncryptionConfigurationMemberPublic{
+									Value: types.PublicTlsEncryptionConfiguration{},
+								},
+							},
+						},
 					},
 					VpcInterfaceAttachment: &types.VpcInterfaceAttachment{
 						VpcInterfaceName: ptr.String("__VpcInterfaceName__"),
@@ -4550,9 +5486,26 @@ func TestCheckResponseSnapshot_DescribeFlow(t *testing.T) {
 						NdiSpeedHqQuality:     ptr.Int32(1),
 						NdiProgramName:        ptr.String("__NdiProgramName__"),
 						NdiSourceSettings: &types.NdiSourceSettings{
-							SourceName: ptr.String("__SourceName__"),
+							SourceName:          ptr.String("__SourceName__"),
+							AudioReferenceLevel: ptr.Int32(1),
 						},
 						NdiOutputTimecodeSource: types.NdiOutputTimecodeSource("EMBEDDED_TIMECODE"),
+						NdiAudioReferenceLevel:  ptr.Int32(1),
+						RtmpPushSourceSettings: &types.RtmpPushSourceSettings{
+							ApplicationName: ptr.String("__ApplicationName__"),
+							StreamName:      ptr.String("__StreamName__"),
+							NamingType:      types.RtmpPushNamingType("MANUAL"),
+						},
+						RtmpPushOutputSettings: &types.RtmpPushOutputSettings{
+							ApplicationName: ptr.String("__ApplicationName__"),
+							StreamName:      ptr.String("__StreamName__"),
+							TlsEncryption: &types.TlsEncryption{
+								EncryptionType: types.TlsEncryptionType("PUBLIC"),
+								EncryptionConfiguration: &types.TlsEncryptionConfigurationMemberPublic{
+									Value: types.PublicTlsEncryptionConfiguration{},
+								},
+							},
+						},
 					},
 					VpcInterfaceAttachment: &types.VpcInterfaceAttachment{
 						VpcInterfaceName: ptr.String("__VpcInterfaceName__"),
@@ -4660,9 +5613,26 @@ func TestCheckResponseSnapshot_DescribeFlow(t *testing.T) {
 					NdiSpeedHqQuality:     ptr.Int32(1),
 					NdiProgramName:        ptr.String("__NdiProgramName__"),
 					NdiSourceSettings: &types.NdiSourceSettings{
-						SourceName: ptr.String("__SourceName__"),
+						SourceName:          ptr.String("__SourceName__"),
+						AudioReferenceLevel: ptr.Int32(1),
 					},
 					NdiOutputTimecodeSource: types.NdiOutputTimecodeSource("EMBEDDED_TIMECODE"),
+					NdiAudioReferenceLevel:  ptr.Int32(1),
+					RtmpPushSourceSettings: &types.RtmpPushSourceSettings{
+						ApplicationName: ptr.String("__ApplicationName__"),
+						StreamName:      ptr.String("__StreamName__"),
+						NamingType:      types.RtmpPushNamingType("MANUAL"),
+					},
+					RtmpPushOutputSettings: &types.RtmpPushOutputSettings{
+						ApplicationName: ptr.String("__ApplicationName__"),
+						StreamName:      ptr.String("__StreamName__"),
+						TlsEncryption: &types.TlsEncryption{
+							EncryptionType: types.TlsEncryptionType("PUBLIC"),
+							EncryptionConfiguration: &types.TlsEncryptionConfigurationMemberPublic{
+								Value: types.PublicTlsEncryptionConfiguration{},
+							},
+						},
+					},
 				},
 				VpcInterfaceName: ptr.String("__VpcInterfaceName__"),
 				WhitelistCidr:    ptr.String("__WhitelistCidr__"),
@@ -4777,9 +5747,26 @@ func TestCheckResponseSnapshot_DescribeFlow(t *testing.T) {
 						NdiSpeedHqQuality:     ptr.Int32(1),
 						NdiProgramName:        ptr.String("__NdiProgramName__"),
 						NdiSourceSettings: &types.NdiSourceSettings{
-							SourceName: ptr.String("__SourceName__"),
+							SourceName:          ptr.String("__SourceName__"),
+							AudioReferenceLevel: ptr.Int32(1),
 						},
 						NdiOutputTimecodeSource: types.NdiOutputTimecodeSource("EMBEDDED_TIMECODE"),
+						NdiAudioReferenceLevel:  ptr.Int32(1),
+						RtmpPushSourceSettings: &types.RtmpPushSourceSettings{
+							ApplicationName: ptr.String("__ApplicationName__"),
+							StreamName:      ptr.String("__StreamName__"),
+							NamingType:      types.RtmpPushNamingType("MANUAL"),
+						},
+						RtmpPushOutputSettings: &types.RtmpPushOutputSettings{
+							ApplicationName: ptr.String("__ApplicationName__"),
+							StreamName:      ptr.String("__StreamName__"),
+							TlsEncryption: &types.TlsEncryption{
+								EncryptionType: types.TlsEncryptionType("PUBLIC"),
+								EncryptionConfiguration: &types.TlsEncryptionConfigurationMemberPublic{
+									Value: types.PublicTlsEncryptionConfiguration{},
+								},
+							},
+						},
 					},
 					VpcInterfaceName: ptr.String("__VpcInterfaceName__"),
 					WhitelistCidr:    ptr.String("__WhitelistCidr__"),
@@ -4885,9 +5872,26 @@ func TestCheckResponseSnapshot_DescribeFlow(t *testing.T) {
 						NdiSpeedHqQuality:     ptr.Int32(1),
 						NdiProgramName:        ptr.String("__NdiProgramName__"),
 						NdiSourceSettings: &types.NdiSourceSettings{
-							SourceName: ptr.String("__SourceName__"),
+							SourceName:          ptr.String("__SourceName__"),
+							AudioReferenceLevel: ptr.Int32(1),
 						},
 						NdiOutputTimecodeSource: types.NdiOutputTimecodeSource("EMBEDDED_TIMECODE"),
+						NdiAudioReferenceLevel:  ptr.Int32(1),
+						RtmpPushSourceSettings: &types.RtmpPushSourceSettings{
+							ApplicationName: ptr.String("__ApplicationName__"),
+							StreamName:      ptr.String("__StreamName__"),
+							NamingType:      types.RtmpPushNamingType("MANUAL"),
+						},
+						RtmpPushOutputSettings: &types.RtmpPushOutputSettings{
+							ApplicationName: ptr.String("__ApplicationName__"),
+							StreamName:      ptr.String("__StreamName__"),
+							TlsEncryption: &types.TlsEncryption{
+								EncryptionType: types.TlsEncryptionType("PUBLIC"),
+								EncryptionConfiguration: &types.TlsEncryptionConfigurationMemberPublic{
+									Value: types.PublicTlsEncryptionConfiguration{},
+								},
+							},
+						},
 					},
 					VpcInterfaceName: ptr.String("__VpcInterfaceName__"),
 					WhitelistCidr:    ptr.String("__WhitelistCidr__"),
@@ -5061,8 +6065,13 @@ func TestCheckResponseSnapshot_DescribeFlowSourceMetadata(t *testing.T) {
 					ProgramPid:    ptr.Int32(1),
 					Streams: []types.TransportStream{
 						{
-							Channels:  ptr.Int32(1),
-							Codec:     ptr.String("__Codec__"),
+							Channels: ptr.Int32(1),
+							Codec:    ptr.String("__Codec__"),
+							Color: &types.ColorInformation{
+								Colorimetry:             types.VideoColorimetry("BT709"),
+								TransferCharacteristics: types.VideoTransferCharacteristics("BT709"),
+								MatrixCoefficients:      types.VideoMatrixCoefficients("IDENTITY"),
+							},
 							FrameRate: ptr.String("__FrameRate__"),
 							FrameResolution: &types.FrameResolution{
 								FrameHeight: ptr.Int32(1),
@@ -5071,11 +6080,18 @@ func TestCheckResponseSnapshot_DescribeFlowSourceMetadata(t *testing.T) {
 							Pid:        ptr.Int32(1),
 							SampleRate: ptr.Int32(1),
 							SampleSize: ptr.Int32(1),
+							ScanMode:   types.ScanMode("progressive"),
 							StreamType: ptr.String("__StreamType__"),
+							Language:   ptr.String("__Language__"),
 						},
 						{
-							Channels:  ptr.Int32(1),
-							Codec:     ptr.String("__Codec__"),
+							Channels: ptr.Int32(1),
+							Codec:    ptr.String("__Codec__"),
+							Color: &types.ColorInformation{
+								Colorimetry:             types.VideoColorimetry("BT709"),
+								TransferCharacteristics: types.VideoTransferCharacteristics("BT709"),
+								MatrixCoefficients:      types.VideoMatrixCoefficients("IDENTITY"),
+							},
 							FrameRate: ptr.String("__FrameRate__"),
 							FrameResolution: &types.FrameResolution{
 								FrameHeight: ptr.Int32(1),
@@ -5084,7 +6100,9 @@ func TestCheckResponseSnapshot_DescribeFlowSourceMetadata(t *testing.T) {
 							Pid:        ptr.Int32(1),
 							SampleRate: ptr.Int32(1),
 							SampleSize: ptr.Int32(1),
+							ScanMode:   types.ScanMode("progressive"),
 							StreamType: ptr.String("__StreamType__"),
+							Language:   ptr.String("__Language__"),
 						},
 					},
 				},
@@ -5095,8 +6113,13 @@ func TestCheckResponseSnapshot_DescribeFlowSourceMetadata(t *testing.T) {
 					ProgramPid:    ptr.Int32(1),
 					Streams: []types.TransportStream{
 						{
-							Channels:  ptr.Int32(1),
-							Codec:     ptr.String("__Codec__"),
+							Channels: ptr.Int32(1),
+							Codec:    ptr.String("__Codec__"),
+							Color: &types.ColorInformation{
+								Colorimetry:             types.VideoColorimetry("BT709"),
+								TransferCharacteristics: types.VideoTransferCharacteristics("BT709"),
+								MatrixCoefficients:      types.VideoMatrixCoefficients("IDENTITY"),
+							},
 							FrameRate: ptr.String("__FrameRate__"),
 							FrameResolution: &types.FrameResolution{
 								FrameHeight: ptr.Int32(1),
@@ -5105,11 +6128,18 @@ func TestCheckResponseSnapshot_DescribeFlowSourceMetadata(t *testing.T) {
 							Pid:        ptr.Int32(1),
 							SampleRate: ptr.Int32(1),
 							SampleSize: ptr.Int32(1),
+							ScanMode:   types.ScanMode("progressive"),
 							StreamType: ptr.String("__StreamType__"),
+							Language:   ptr.String("__Language__"),
 						},
 						{
-							Channels:  ptr.Int32(1),
-							Codec:     ptr.String("__Codec__"),
+							Channels: ptr.Int32(1),
+							Codec:    ptr.String("__Codec__"),
+							Color: &types.ColorInformation{
+								Colorimetry:             types.VideoColorimetry("BT709"),
+								TransferCharacteristics: types.VideoTransferCharacteristics("BT709"),
+								MatrixCoefficients:      types.VideoMatrixCoefficients("IDENTITY"),
+							},
 							FrameRate: ptr.String("__FrameRate__"),
 							FrameResolution: &types.FrameResolution{
 								FrameHeight: ptr.Int32(1),
@@ -5118,11 +6148,14 @@ func TestCheckResponseSnapshot_DescribeFlowSourceMetadata(t *testing.T) {
 							Pid:        ptr.Int32(1),
 							SampleRate: ptr.Int32(1),
 							SampleSize: ptr.Int32(1),
+							ScanMode:   types.ScanMode("progressive"),
 							StreamType: ptr.String("__StreamType__"),
+							Language:   ptr.String("__Language__"),
 						},
 					},
 				},
 			},
+			TsId: ptr.Int32(1),
 		},
 		NdiInfo: &types.NdiSourceMetadataInfo{
 			ActiveSource: &types.NdiSourceInfo{
@@ -5143,6 +6176,11 @@ func TestCheckResponseSnapshot_DescribeFlowSourceMetadata(t *testing.T) {
 						Codec:      ptr.String("__Codec__"),
 						StreamId:   ptr.Int32(1),
 						ScanMode:   types.ScanMode("progressive"),
+						Color: &types.ColorInformation{
+							Colorimetry:             types.VideoColorimetry("BT709"),
+							TransferCharacteristics: types.VideoTransferCharacteristics("BT709"),
+							MatrixCoefficients:      types.VideoMatrixCoefficients("IDENTITY"),
+						},
 						FrameResolution: &types.FrameResolution{
 							FrameHeight: ptr.Int32(1),
 							FrameWidth:  ptr.Int32(1),
@@ -5156,6 +6194,11 @@ func TestCheckResponseSnapshot_DescribeFlowSourceMetadata(t *testing.T) {
 						Codec:      ptr.String("__Codec__"),
 						StreamId:   ptr.Int32(1),
 						ScanMode:   types.ScanMode("progressive"),
+						Color: &types.ColorInformation{
+							Colorimetry:             types.VideoColorimetry("BT709"),
+							TransferCharacteristics: types.VideoTransferCharacteristics("BT709"),
+							MatrixCoefficients:      types.VideoMatrixCoefficients("IDENTITY"),
+						},
 						FrameResolution: &types.FrameResolution{
 							FrameHeight: ptr.Int32(1),
 							FrameWidth:  ptr.Int32(1),
@@ -5176,6 +6219,54 @@ func TestCheckResponseSnapshot_DescribeFlowSourceMetadata(t *testing.T) {
 					Code:         ptr.String("__Code__"),
 					Message:      ptr.String("__Message__"),
 					ResourceName: ptr.String("__ResourceName__"),
+				},
+			},
+		},
+		RtmpInfo: &types.RtmpSourceMetadataInfo{
+			ApplicationName: ptr.String("__ApplicationName__"),
+			StreamName:      ptr.String("__StreamName__"),
+			MediaInfo: &types.RtmpMediaInfo{
+				Streams: []types.RtmpMediaStreamInfo{
+					{
+						StreamId:   ptr.Int32(1),
+						StreamType: types.SourceMediaStreamType("VIDEO"),
+						Codec:      ptr.String("__Codec__"),
+						FrameRate:  ptr.String("__FrameRate__"),
+						FrameResolution: &types.FrameResolution{
+							FrameHeight: ptr.Int32(1),
+							FrameWidth:  ptr.Int32(1),
+						},
+						ScanMode: types.ScanMode("progressive"),
+						Color: &types.ColorInformation{
+							Colorimetry:             types.VideoColorimetry("BT709"),
+							TransferCharacteristics: types.VideoTransferCharacteristics("BT709"),
+							MatrixCoefficients:      types.VideoMatrixCoefficients("IDENTITY"),
+						},
+						Channels:   ptr.Int32(1),
+						SampleRate: ptr.Int32(1),
+						SampleSize: ptr.Int32(1),
+						Language:   ptr.String("__Language__"),
+					},
+					{
+						StreamId:   ptr.Int32(1),
+						StreamType: types.SourceMediaStreamType("VIDEO"),
+						Codec:      ptr.String("__Codec__"),
+						FrameRate:  ptr.String("__FrameRate__"),
+						FrameResolution: &types.FrameResolution{
+							FrameHeight: ptr.Int32(1),
+							FrameWidth:  ptr.Int32(1),
+						},
+						ScanMode: types.ScanMode("progressive"),
+						Color: &types.ColorInformation{
+							Colorimetry:             types.VideoColorimetry("BT709"),
+							TransferCharacteristics: types.VideoTransferCharacteristics("BT709"),
+							MatrixCoefficients:      types.VideoMatrixCoefficients("IDENTITY"),
+						},
+						Channels:   ptr.Int32(1),
+						SampleRate: ptr.Int32(1),
+						SampleSize: ptr.Int32(1),
+						Language:   ptr.String("__Language__"),
+					},
 				},
 			},
 		},
@@ -5410,6 +6501,143 @@ func TestCheckResponseSnapshot_DescribeReservation(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DisconnectEndpoints(t *testing.T) {
+	want := &DisconnectEndpointsOutput{
+		DestinationEndpointArn:  ptr.String("__DestinationEndpointArn__"),
+		DestinationEndpointName: ptr.String("__DestinationEndpointName__"),
+		SourceEndpointArn:       ptr.String("__SourceEndpointArn__"),
+		SourceEndpointName:      ptr.String("__SourceEndpointName__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DisconnectEndpoints.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DisconnectEndpoints(context.Background(), &DisconnectEndpointsInput{
+		DestinationEndpointArn: ptr.String("__DestinationEndpointArn__"),
+		SourceEndpointArn:      ptr.String("__SourceEndpointArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DisconnectEndpoints.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetDestinationEndpoint(t *testing.T) {
+	want := &GetDestinationEndpointOutput{
+		DestinationEndpoint: &types.DestinationEndpoint{
+			Name:                ptr.String("__Name__"),
+			Arn:                 ptr.String("__Arn__"),
+			Id:                  ptr.String("__Id__"),
+			Description:         ptr.String("__Description__"),
+			RegionName:          ptr.String("__RegionName__"),
+			AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+			AvailabilityZoneId:  ptr.String("__AvailabilityZoneId__"),
+			CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LifecycleManagement: types.EndpointLifecycle("MANAGED"),
+			Messages: []types.DestinationEndpointMessage{
+				{
+					Code:    ptr.String("__Code__"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    ptr.String("__Code__"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+			DestinationType: types.DestinationEndpointType("STANDARD"),
+			Configuration: &types.DestinationEndpointConfigurationMemberStandard{
+				Value: types.StandardDestinationEndpointConfiguration{
+					Name: ptr.String("__Name__"),
+					DestinationNetworkingConfiguration: &types.StandardDestinationEndpointNetworkingConfigurationMemberPublic{
+						Value: types.PublicDestinationEndpointNetworkingConfiguration{
+							DestinationAllowRules: []types.PublicDestinationEndpointNetworkingConfigurationAllowRule{
+								{
+									Cidr: ptr.String("__Cidr__"),
+								},
+								{
+									Cidr: ptr.String("__Cidr__"),
+								},
+							},
+						},
+					},
+					ProtocolConfiguration: &types.StandardDestinationEndpointProtocolConfigurationMemberRist{
+						Value: types.RistStandardDestinationEndpointConfiguration{
+							DestinationAddress:    ptr.String("__DestinationAddress__"),
+							DestinationIngestPort: ptr.Int32(1),
+						},
+					},
+					DestinationNetworkingType: types.DestinationEndpointNetworkingType("PUBLIC"),
+					Protocol:                  types.DestinationEndpointProtocol("RTP"),
+				},
+			},
+			ResourceShareOwnership: types.ResourceShareOwnership("OWNED"),
+			ResourceShareDetails: &types.ResourceShareDetailsMemberOwned{
+				Value: types.OwnedResourceShareDetails{
+					ShareState: types.ResourceShareState("SHARED"),
+				},
+			},
+			RegistrationState: types.DestinationEndpointRegistrationState("REGISTERED"),
+			ConnectionDetails: &types.DestinationEndpointConnectionDetailsMemberStandard{
+				Value: types.StandardDestinationEndpointConnectionDetails{
+					SourceIpAddress:      ptr.String("__SourceIpAddress__"),
+					SourceListenerPort:   ptr.Int32(1),
+					SourceEncryptionType: types.EndpointEncryptionType("SECRETS_MANAGER"),
+					SourceEncryptionConfiguration: &types.EndpointEncryptionConfigurationMemberSecretsManager{
+						Value: types.SecretsManagerEndpointEncryptionConfiguration{
+							EncryptionSecretType: types.EndpointEncryptionSecretType("AES_128_KEY"),
+							EncryptionSecret: &types.EndpointEncryptionSecretConfiguration{
+								SecretArn: ptr.String("__SecretArn__"),
+							},
+						},
+					},
+					SourceEndpointType: types.SourceEndpointType("STANDARD"),
+				},
+			},
+			ConnectionState: types.DestinationEndpointConnectionState("CONNECTED"),
+			ConnectedSource: ptr.String("__ConnectedSource__"),
+			DecryptionType:  types.EndpointEncryptionType("SECRETS_MANAGER"),
+			DecryptionConfiguration: &types.EndpointEncryptionConfigurationMemberSecretsManager{
+				Value: types.SecretsManagerEndpointEncryptionConfiguration{
+					EncryptionSecretType: types.EndpointEncryptionSecretType("AES_128_KEY"),
+					EncryptionSecret: &types.EndpointEncryptionSecretConfiguration{
+						SecretArn: ptr.String("__SecretArn__"),
+					},
+				},
+			},
+			AssociatedResourceDetails: &types.DestinationEndpointAssociatedResourceDetailsMemberStandard{
+				Value: types.StandardDestinationEndpointAssociatedResourceDetails{},
+			},
+			Tags: map[string]string{
+				"key0": "__Value__",
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetDestinationEndpoint.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetDestinationEndpoint(context.Background(), &GetDestinationEndpointInput{
+		Arn: ptr.String("__Arn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetDestinationEndpoint.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetRouterInput(t *testing.T) {
 	want := &GetRouterInputOutput{
 		RouterInput: &types.RouterInput{
@@ -5418,16 +6646,18 @@ func TestCheckResponseSnapshot_GetRouterInput(t *testing.T) {
 			Id:        ptr.String("__Id__"),
 			State:     types.RouterInputState("CREATING"),
 			InputType: types.RouterInputType("STANDARD"),
-			Configuration: &types.RouterInputConfigurationMemberStandard{
-				Value: types.StandardRouterInputConfiguration{
-					NetworkInterfaceArn: ptr.String("__NetworkInterfaceArn__"),
-					ProtocolConfiguration: &types.RouterInputProtocolConfigurationMemberRist{
-						Value: types.RistRouterInputConfiguration{
-							Port:                        ptr.Int32(1),
-							RecoveryLatencyMilliseconds: ptr.Int64(1),
+			Configuration: &types.RouterInputConfigurationMemberDestinationEndpoint{
+				Value: types.DestinationEndpointRouterInputConfiguration{
+					EndpointLifecycleManagement: types.EndpointLifecycle("MANAGED"),
+					SourceTransitDecryptionType: types.EndpointEncryptionType("SECRETS_MANAGER"),
+					SourceTransitDecryption: &types.EndpointEncryptionConfigurationMemberSecretsManager{
+						Value: types.SecretsManagerEndpointEncryptionConfiguration{
+							EncryptionSecretType: types.EndpointEncryptionSecretType("AES_128_KEY"),
+							EncryptionSecret: &types.EndpointEncryptionSecretConfiguration{
+								SecretArn: ptr.String("__SecretArn__"),
+							},
 						},
 					},
-					Protocol: types.RouterInputProtocol("RTP"),
 				},
 			},
 			RoutedOutputs:        ptr.Int32(1),
@@ -5461,10 +6691,8 @@ func TestCheckResponseSnapshot_GetRouterInput(t *testing.T) {
 			Tags: map[string]string{
 				"key0": "__Value__",
 			},
-			StreamDetails: &types.RouterInputStreamDetailsMemberStandard{
-				Value: types.StandardRouterInputStreamDetails{
-					SourceIpAddress: ptr.String("__SourceIpAddress__"),
-				},
+			StreamDetails: &types.RouterInputStreamDetailsMemberDestinationEndpoint{
+				Value: types.DestinationEndpointRouterInputStreamDetails{},
 			},
 			IpAddress:       ptr.String("__IpAddress__"),
 			MaintenanceType: types.MaintenanceType("PREFERRED_DAY_TIME"),
@@ -5498,6 +6726,10 @@ func TestCheckResponseSnapshot_GetRouterInput(t *testing.T) {
 						ThresholdSeconds: ptr.Int32(1),
 					},
 				},
+			},
+			AssociatedDestinationEndpointArns: []string{
+				"__Member__",
+				"__Member__",
 			},
 		},
 	}
@@ -5546,8 +6778,13 @@ func TestCheckResponseSnapshot_GetRouterInputSourceMetadata(t *testing.T) {
 							ProgramPid:    ptr.Int32(1),
 							Streams: []types.TransportStream{
 								{
-									Channels:  ptr.Int32(1),
-									Codec:     ptr.String("__Codec__"),
+									Channels: ptr.Int32(1),
+									Codec:    ptr.String("__Codec__"),
+									Color: &types.ColorInformation{
+										Colorimetry:             types.VideoColorimetry("BT709"),
+										TransferCharacteristics: types.VideoTransferCharacteristics("BT709"),
+										MatrixCoefficients:      types.VideoMatrixCoefficients("IDENTITY"),
+									},
 									FrameRate: ptr.String("__FrameRate__"),
 									FrameResolution: &types.FrameResolution{
 										FrameHeight: ptr.Int32(1),
@@ -5556,11 +6793,18 @@ func TestCheckResponseSnapshot_GetRouterInputSourceMetadata(t *testing.T) {
 									Pid:        ptr.Int32(1),
 									SampleRate: ptr.Int32(1),
 									SampleSize: ptr.Int32(1),
+									ScanMode:   types.ScanMode("progressive"),
 									StreamType: ptr.String("__StreamType__"),
+									Language:   ptr.String("__Language__"),
 								},
 								{
-									Channels:  ptr.Int32(1),
-									Codec:     ptr.String("__Codec__"),
+									Channels: ptr.Int32(1),
+									Codec:    ptr.String("__Codec__"),
+									Color: &types.ColorInformation{
+										Colorimetry:             types.VideoColorimetry("BT709"),
+										TransferCharacteristics: types.VideoTransferCharacteristics("BT709"),
+										MatrixCoefficients:      types.VideoMatrixCoefficients("IDENTITY"),
+									},
 									FrameRate: ptr.String("__FrameRate__"),
 									FrameResolution: &types.FrameResolution{
 										FrameHeight: ptr.Int32(1),
@@ -5569,7 +6813,9 @@ func TestCheckResponseSnapshot_GetRouterInputSourceMetadata(t *testing.T) {
 									Pid:        ptr.Int32(1),
 									SampleRate: ptr.Int32(1),
 									SampleSize: ptr.Int32(1),
+									ScanMode:   types.ScanMode("progressive"),
 									StreamType: ptr.String("__StreamType__"),
+									Language:   ptr.String("__Language__"),
 								},
 							},
 						},
@@ -5580,8 +6826,13 @@ func TestCheckResponseSnapshot_GetRouterInputSourceMetadata(t *testing.T) {
 							ProgramPid:    ptr.Int32(1),
 							Streams: []types.TransportStream{
 								{
-									Channels:  ptr.Int32(1),
-									Codec:     ptr.String("__Codec__"),
+									Channels: ptr.Int32(1),
+									Codec:    ptr.String("__Codec__"),
+									Color: &types.ColorInformation{
+										Colorimetry:             types.VideoColorimetry("BT709"),
+										TransferCharacteristics: types.VideoTransferCharacteristics("BT709"),
+										MatrixCoefficients:      types.VideoMatrixCoefficients("IDENTITY"),
+									},
 									FrameRate: ptr.String("__FrameRate__"),
 									FrameResolution: &types.FrameResolution{
 										FrameHeight: ptr.Int32(1),
@@ -5590,11 +6841,18 @@ func TestCheckResponseSnapshot_GetRouterInputSourceMetadata(t *testing.T) {
 									Pid:        ptr.Int32(1),
 									SampleRate: ptr.Int32(1),
 									SampleSize: ptr.Int32(1),
+									ScanMode:   types.ScanMode("progressive"),
 									StreamType: ptr.String("__StreamType__"),
+									Language:   ptr.String("__Language__"),
 								},
 								{
-									Channels:  ptr.Int32(1),
-									Codec:     ptr.String("__Codec__"),
+									Channels: ptr.Int32(1),
+									Codec:    ptr.String("__Codec__"),
+									Color: &types.ColorInformation{
+										Colorimetry:             types.VideoColorimetry("BT709"),
+										TransferCharacteristics: types.VideoTransferCharacteristics("BT709"),
+										MatrixCoefficients:      types.VideoMatrixCoefficients("IDENTITY"),
+									},
 									FrameRate: ptr.String("__FrameRate__"),
 									FrameResolution: &types.FrameResolution{
 										FrameHeight: ptr.Int32(1),
@@ -5603,11 +6861,14 @@ func TestCheckResponseSnapshot_GetRouterInputSourceMetadata(t *testing.T) {
 									Pid:        ptr.Int32(1),
 									SampleRate: ptr.Int32(1),
 									SampleSize: ptr.Int32(1),
+									ScanMode:   types.ScanMode("progressive"),
 									StreamType: ptr.String("__StreamType__"),
+									Language:   ptr.String("__Language__"),
 								},
 							},
 						},
 					},
+					TsId: ptr.Int32(1),
 				},
 			},
 		},
@@ -5784,6 +7045,45 @@ func TestCheckResponseSnapshot_GetRouterOutput(t *testing.T) {
 			},
 			FabricConfiguration: &types.FabricConfiguration{
 				RecoveryLatencyMode: types.FabricLatencyMode("BALANCED"),
+				SwitchingMode:       types.FabricSwitchingMode("IMMEDIATE"),
+				SwitchingConfiguration: &types.FabricSwitchingConfigurationMemberImmediate{
+					Value: types.ImmediateFabricSwitchingConfiguration{},
+				},
+			},
+			Processors: &types.RouterOutputProcessors{
+				SingleProgramTransportStreamPidMap: &types.SingleProgramTransportStreamPidMapConfiguration{
+					Rules: []types.PidMapRule{
+						{
+							MatchExpression: ptr.String("__MatchExpression__"),
+							Action:          ptr.String("__Action__"),
+						},
+						{
+							MatchExpression: ptr.String("__MatchExpression__"),
+							Action:          ptr.String("__Action__"),
+						},
+					},
+					DefaultAction: ptr.String("__DefaultAction__"),
+					TransportStreamId: &types.TransportStreamIdConfigurationMemberPassthrough{
+						Value: types.Passthrough{},
+					},
+					ProgramNumber: &types.ProgramNumberConfigurationMemberPassthrough{
+						Value: types.Passthrough{},
+					},
+					ProgramMapTablePid: &types.ProgramMapTablePidConfigurationMemberPassthrough{
+						Value: types.Passthrough{},
+					},
+					ProgramClockReferencePid: &types.ProgramClockReferencePidConfigurationMemberPassthrough{
+						Value: types.Passthrough{},
+					},
+					Auto: &types.AutoPidMapConfiguration{
+						StartPid:       ptr.Int32(1),
+						PidsPerProgram: ptr.Int32(1),
+					},
+				},
+			},
+			AssociatedSourceEndpointArns: []string{
+				"__Member__",
+				"__Member__",
 			},
 		},
 	}
@@ -5803,6 +7103,119 @@ func TestCheckResponseSnapshot_GetRouterOutput(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetRouterOutput.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetSourceEndpoint(t *testing.T) {
+	want := &GetSourceEndpointOutput{
+		SourceEndpoint: &types.SourceEndpoint{
+			Name:                ptr.String("__Name__"),
+			Arn:                 ptr.String("__Arn__"),
+			Id:                  ptr.String("__Id__"),
+			Description:         ptr.String("__Description__"),
+			RegionName:          ptr.String("__RegionName__"),
+			AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+			AvailabilityZoneId:  ptr.String("__AvailabilityZoneId__"),
+			CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LifecycleManagement: types.EndpointLifecycle("MANAGED"),
+			Messages: []types.SourceEndpointMessage{
+				{
+					Code:    ptr.String("__Code__"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    ptr.String("__Code__"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+			SourceType: types.SourceEndpointType("STANDARD"),
+			Configuration: &types.SourceEndpointConfigurationMemberStandard{
+				Value: types.StandardSourceEndpointConfiguration{
+					Name: ptr.String("__Name__"),
+					SourceNetworkingConfiguration: &types.StandardSourceEndpointNetworkingConfigurationMemberPublic{
+						Value: types.PublicSourceEndpointNetworkingConfiguration{
+							SourceAllowRules: []types.PublicSourceEndpointNetworkingConfigurationAllowRule{
+								{
+									Cidr: ptr.String("__Cidr__"),
+								},
+								{
+									Cidr: ptr.String("__Cidr__"),
+								},
+							},
+						},
+					},
+					ProtocolConfiguration: &types.StandardSourceEndpointProtocolConfigurationMemberRist{
+						Value: types.RistStandardSourceEndpointConfiguration{
+							DestinationIngestPort:       ptr.Int32(1),
+							RecoveryLatencyMilliseconds: ptr.Int64(1),
+						},
+					},
+					SourceNetworkingType: types.SourceEndpointNetworkingType("PUBLIC"),
+					Protocol:             types.SourceEndpointProtocol("RTP"),
+				},
+			},
+			ResourceShareOwnership: types.ResourceShareOwnership("OWNED"),
+			ResourceShareDetails: &types.ResourceShareDetailsMemberOwned{
+				Value: types.OwnedResourceShareDetails{
+					ShareState: types.ResourceShareState("SHARED"),
+				},
+			},
+			RegistrationState: types.SourceEndpointRegistrationState("REGISTERED"),
+			ConnectionState:   types.SourceEndpointConnectionState("CONNECTED"),
+			ConnectionDetails: &types.SourceEndpointConnectionDetailsMemberStandard{
+				Value: types.StandardSourceEndpointConnectionDetails{
+					DestinationIpAddress:      ptr.String("__DestinationIpAddress__"),
+					DestinationIngestPort:     ptr.Int32(1),
+					DestinationDecryptionType: types.EndpointEncryptionType("SECRETS_MANAGER"),
+					DestinationDecryptionConfiguration: &types.EndpointEncryptionConfigurationMemberSecretsManager{
+						Value: types.SecretsManagerEndpointEncryptionConfiguration{
+							EncryptionSecretType: types.EndpointEncryptionSecretType("AES_128_KEY"),
+							EncryptionSecret: &types.EndpointEncryptionSecretConfiguration{
+								SecretArn: ptr.String("__SecretArn__"),
+							},
+						},
+					},
+					DestinationEndpointType: types.DestinationEndpointType("STANDARD"),
+				},
+			},
+			ConnectedDestinations: []string{
+				"__Member__",
+				"__Member__",
+			},
+			EncryptionType: types.EndpointEncryptionType("SECRETS_MANAGER"),
+			EncryptionConfiguration: &types.EndpointEncryptionConfigurationMemberSecretsManager{
+				Value: types.SecretsManagerEndpointEncryptionConfiguration{
+					EncryptionSecretType: types.EndpointEncryptionSecretType("AES_128_KEY"),
+					EncryptionSecret: &types.EndpointEncryptionSecretConfiguration{
+						SecretArn: ptr.String("__SecretArn__"),
+					},
+				},
+			},
+			AssociatedResourceDetails: &types.SourceEndpointAssociatedResourceDetailsMemberStandard{
+				Value: types.StandardSourceEndpointAssociatedResourceDetails{},
+			},
+			Tags: map[string]string{
+				"key0": "__Value__",
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetSourceEndpoint.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetSourceEndpoint(context.Background(), &GetSourceEndpointInput{
+		Arn: ptr.String("__Arn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetSourceEndpoint.response", err)
 	}
 }
 
@@ -5963,6 +7376,86 @@ func TestCheckResponseSnapshot_ListBridges(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListBridges.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListDestinationEndpoints(t *testing.T) {
+	want := &ListDestinationEndpointsOutput{
+		DestinationEndpoints: []types.ListedDestinationEndpoint{
+			{
+				Name:                   ptr.String("__Name__"),
+				Arn:                    ptr.String("__Arn__"),
+				Id:                     ptr.String("__Id__"),
+				DestinationType:        types.DestinationEndpointType("STANDARD"),
+				RegionName:             ptr.String("__RegionName__"),
+				AvailabilityZone:       ptr.String("__AvailabilityZone__"),
+				AvailabilityZoneId:     ptr.String("__AvailabilityZoneId__"),
+				CreatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LifecycleManagement:    types.EndpointLifecycle("MANAGED"),
+				MessageCount:           ptr.Int32(1),
+				ResourceShareOwnership: types.ResourceShareOwnership("OWNED"),
+				ResourceShareState:     types.ResourceShareState("SHARED"),
+				RegistrationState:      types.DestinationEndpointRegistrationState("REGISTERED"),
+				ConnectionState:        types.DestinationEndpointConnectionState("CONNECTED"),
+				DecryptionType:         types.EndpointEncryptionType("SECRETS_MANAGER"),
+				ConnectedSource:        ptr.String("__ConnectedSource__"),
+				AssociatedResourceArn:  ptr.String("__AssociatedResourceArn__"),
+			},
+			{
+				Name:                   ptr.String("__Name__"),
+				Arn:                    ptr.String("__Arn__"),
+				Id:                     ptr.String("__Id__"),
+				DestinationType:        types.DestinationEndpointType("STANDARD"),
+				RegionName:             ptr.String("__RegionName__"),
+				AvailabilityZone:       ptr.String("__AvailabilityZone__"),
+				AvailabilityZoneId:     ptr.String("__AvailabilityZoneId__"),
+				CreatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LifecycleManagement:    types.EndpointLifecycle("MANAGED"),
+				MessageCount:           ptr.Int32(1),
+				ResourceShareOwnership: types.ResourceShareOwnership("OWNED"),
+				ResourceShareState:     types.ResourceShareState("SHARED"),
+				RegistrationState:      types.DestinationEndpointRegistrationState("REGISTERED"),
+				ConnectionState:        types.DestinationEndpointConnectionState("CONNECTED"),
+				DecryptionType:         types.EndpointEncryptionType("SECRETS_MANAGER"),
+				ConnectedSource:        ptr.String("__ConnectedSource__"),
+				AssociatedResourceArn:  ptr.String("__AssociatedResourceArn__"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListDestinationEndpoints.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListDestinationEndpoints(context.Background(), &ListDestinationEndpointsInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		Filters: []types.DestinationEndpointFilter{
+			&types.DestinationEndpointFilterMemberRegionNames{
+				Value: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			&types.DestinationEndpointFilterMemberRegionNames{
+				Value: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListDestinationEndpoints.response", err)
 	}
 }
 
@@ -6487,6 +7980,86 @@ func TestCheckResponseSnapshot_ListRouterOutputs(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListSourceEndpoints(t *testing.T) {
+	want := &ListSourceEndpointsOutput{
+		SourceEndpoints: []types.ListedSourceEndpoint{
+			{
+				Name:                      ptr.String("__Name__"),
+				Arn:                       ptr.String("__Arn__"),
+				Id:                        ptr.String("__Id__"),
+				SourceType:                types.SourceEndpointType("STANDARD"),
+				RegionName:                ptr.String("__RegionName__"),
+				AvailabilityZone:          ptr.String("__AvailabilityZone__"),
+				AvailabilityZoneId:        ptr.String("__AvailabilityZoneId__"),
+				CreatedAt:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LifecycleManagement:       types.EndpointLifecycle("MANAGED"),
+				MessageCount:              ptr.Int32(1),
+				ResourceShareOwnership:    types.ResourceShareOwnership("OWNED"),
+				ResourceShareState:        types.ResourceShareState("SHARED"),
+				RegistrationState:         types.SourceEndpointRegistrationState("REGISTERED"),
+				ConnectionState:           types.SourceEndpointConnectionState("CONNECTED"),
+				EncryptionType:            types.EndpointEncryptionType("SECRETS_MANAGER"),
+				ConnectedDestinationCount: ptr.Int32(1),
+				AssociatedResourceArn:     ptr.String("__AssociatedResourceArn__"),
+			},
+			{
+				Name:                      ptr.String("__Name__"),
+				Arn:                       ptr.String("__Arn__"),
+				Id:                        ptr.String("__Id__"),
+				SourceType:                types.SourceEndpointType("STANDARD"),
+				RegionName:                ptr.String("__RegionName__"),
+				AvailabilityZone:          ptr.String("__AvailabilityZone__"),
+				AvailabilityZoneId:        ptr.String("__AvailabilityZoneId__"),
+				CreatedAt:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LifecycleManagement:       types.EndpointLifecycle("MANAGED"),
+				MessageCount:              ptr.Int32(1),
+				ResourceShareOwnership:    types.ResourceShareOwnership("OWNED"),
+				ResourceShareState:        types.ResourceShareState("SHARED"),
+				RegistrationState:         types.SourceEndpointRegistrationState("REGISTERED"),
+				ConnectionState:           types.SourceEndpointConnectionState("CONNECTED"),
+				EncryptionType:            types.EndpointEncryptionType("SECRETS_MANAGER"),
+				ConnectedDestinationCount: ptr.Int32(1),
+				AssociatedResourceArn:     ptr.String("__AssociatedResourceArn__"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListSourceEndpoints.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListSourceEndpoints(context.Background(), &ListSourceEndpointsInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		Filters: []types.SourceEndpointFilter{
+			&types.SourceEndpointFilterMemberRegionNames{
+				Value: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			&types.SourceEndpointFilterMemberRegionNames{
+				Value: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListSourceEndpoints.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListTagsForGlobalResource(t *testing.T) {
 	want := &ListTagsForGlobalResourceOutput{
 		Tags: map[string]string{
@@ -6576,6 +8149,289 @@ func TestCheckResponseSnapshot_PurchaseOffering(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "PurchaseOffering.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_RegisterDestinationEndpoint(t *testing.T) {
+	want := &RegisterDestinationEndpointOutput{
+		DestinationEndpoint: &types.DestinationEndpoint{
+			Name:                ptr.String("__Name__"),
+			Arn:                 ptr.String("__Arn__"),
+			Id:                  ptr.String("__Id__"),
+			Description:         ptr.String("__Description__"),
+			RegionName:          ptr.String("__RegionName__"),
+			AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+			AvailabilityZoneId:  ptr.String("__AvailabilityZoneId__"),
+			CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LifecycleManagement: types.EndpointLifecycle("MANAGED"),
+			Messages: []types.DestinationEndpointMessage{
+				{
+					Code:    ptr.String("__Code__"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    ptr.String("__Code__"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+			DestinationType: types.DestinationEndpointType("STANDARD"),
+			Configuration: &types.DestinationEndpointConfigurationMemberStandard{
+				Value: types.StandardDestinationEndpointConfiguration{
+					Name: ptr.String("__Name__"),
+					DestinationNetworkingConfiguration: &types.StandardDestinationEndpointNetworkingConfigurationMemberPublic{
+						Value: types.PublicDestinationEndpointNetworkingConfiguration{
+							DestinationAllowRules: []types.PublicDestinationEndpointNetworkingConfigurationAllowRule{
+								{
+									Cidr: ptr.String("__Cidr__"),
+								},
+								{
+									Cidr: ptr.String("__Cidr__"),
+								},
+							},
+						},
+					},
+					ProtocolConfiguration: &types.StandardDestinationEndpointProtocolConfigurationMemberRist{
+						Value: types.RistStandardDestinationEndpointConfiguration{
+							DestinationAddress:    ptr.String("__DestinationAddress__"),
+							DestinationIngestPort: ptr.Int32(1),
+						},
+					},
+					DestinationNetworkingType: types.DestinationEndpointNetworkingType("PUBLIC"),
+					Protocol:                  types.DestinationEndpointProtocol("RTP"),
+				},
+			},
+			ResourceShareOwnership: types.ResourceShareOwnership("OWNED"),
+			ResourceShareDetails: &types.ResourceShareDetailsMemberOwned{
+				Value: types.OwnedResourceShareDetails{
+					ShareState: types.ResourceShareState("SHARED"),
+				},
+			},
+			RegistrationState: types.DestinationEndpointRegistrationState("REGISTERED"),
+			ConnectionDetails: &types.DestinationEndpointConnectionDetailsMemberStandard{
+				Value: types.StandardDestinationEndpointConnectionDetails{
+					SourceIpAddress:      ptr.String("__SourceIpAddress__"),
+					SourceListenerPort:   ptr.Int32(1),
+					SourceEncryptionType: types.EndpointEncryptionType("SECRETS_MANAGER"),
+					SourceEncryptionConfiguration: &types.EndpointEncryptionConfigurationMemberSecretsManager{
+						Value: types.SecretsManagerEndpointEncryptionConfiguration{
+							EncryptionSecretType: types.EndpointEncryptionSecretType("AES_128_KEY"),
+							EncryptionSecret: &types.EndpointEncryptionSecretConfiguration{
+								SecretArn: ptr.String("__SecretArn__"),
+							},
+						},
+					},
+					SourceEndpointType: types.SourceEndpointType("STANDARD"),
+				},
+			},
+			ConnectionState: types.DestinationEndpointConnectionState("CONNECTED"),
+			ConnectedSource: ptr.String("__ConnectedSource__"),
+			DecryptionType:  types.EndpointEncryptionType("SECRETS_MANAGER"),
+			DecryptionConfiguration: &types.EndpointEncryptionConfigurationMemberSecretsManager{
+				Value: types.SecretsManagerEndpointEncryptionConfiguration{
+					EncryptionSecretType: types.EndpointEncryptionSecretType("AES_128_KEY"),
+					EncryptionSecret: &types.EndpointEncryptionSecretConfiguration{
+						SecretArn: ptr.String("__SecretArn__"),
+					},
+				},
+			},
+			AssociatedResourceDetails: &types.DestinationEndpointAssociatedResourceDetailsMemberStandard{
+				Value: types.StandardDestinationEndpointAssociatedResourceDetails{},
+			},
+			Tags: map[string]string{
+				"key0": "__Value__",
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("RegisterDestinationEndpoint.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.RegisterDestinationEndpoint(context.Background(), &RegisterDestinationEndpointInput{
+		Description: ptr.String("__Description__"),
+		Configuration: &types.DestinationEndpointConfigurationMemberStandard{
+			Value: types.StandardDestinationEndpointConfiguration{
+				Name: ptr.String("__Name__"),
+				DestinationNetworkingConfiguration: &types.StandardDestinationEndpointNetworkingConfigurationMemberPublic{
+					Value: types.PublicDestinationEndpointNetworkingConfiguration{
+						DestinationAllowRules: []types.PublicDestinationEndpointNetworkingConfigurationAllowRule{
+							{
+								Cidr: ptr.String("__Cidr__"),
+							},
+							{
+								Cidr: ptr.String("__Cidr__"),
+							},
+						},
+					},
+				},
+				ProtocolConfiguration: &types.StandardDestinationEndpointProtocolConfigurationMemberRist{
+					Value: types.RistStandardDestinationEndpointConfiguration{
+						DestinationAddress:    ptr.String("__DestinationAddress__"),
+						DestinationIngestPort: ptr.Int32(1),
+					},
+				},
+				DestinationNetworkingType: types.DestinationEndpointNetworkingType("PUBLIC"),
+				Protocol:                  types.DestinationEndpointProtocol("RTP"),
+			},
+		},
+		RegionName: ptr.String("__RegionName__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "RegisterDestinationEndpoint.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_RegisterSourceEndpoint(t *testing.T) {
+	want := &RegisterSourceEndpointOutput{
+		SourceEndpoint: &types.SourceEndpoint{
+			Name:                ptr.String("__Name__"),
+			Arn:                 ptr.String("__Arn__"),
+			Id:                  ptr.String("__Id__"),
+			Description:         ptr.String("__Description__"),
+			RegionName:          ptr.String("__RegionName__"),
+			AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+			AvailabilityZoneId:  ptr.String("__AvailabilityZoneId__"),
+			CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LifecycleManagement: types.EndpointLifecycle("MANAGED"),
+			Messages: []types.SourceEndpointMessage{
+				{
+					Code:    ptr.String("__Code__"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    ptr.String("__Code__"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+			SourceType: types.SourceEndpointType("STANDARD"),
+			Configuration: &types.SourceEndpointConfigurationMemberStandard{
+				Value: types.StandardSourceEndpointConfiguration{
+					Name: ptr.String("__Name__"),
+					SourceNetworkingConfiguration: &types.StandardSourceEndpointNetworkingConfigurationMemberPublic{
+						Value: types.PublicSourceEndpointNetworkingConfiguration{
+							SourceAllowRules: []types.PublicSourceEndpointNetworkingConfigurationAllowRule{
+								{
+									Cidr: ptr.String("__Cidr__"),
+								},
+								{
+									Cidr: ptr.String("__Cidr__"),
+								},
+							},
+						},
+					},
+					ProtocolConfiguration: &types.StandardSourceEndpointProtocolConfigurationMemberRist{
+						Value: types.RistStandardSourceEndpointConfiguration{
+							DestinationIngestPort:       ptr.Int32(1),
+							RecoveryLatencyMilliseconds: ptr.Int64(1),
+						},
+					},
+					SourceNetworkingType: types.SourceEndpointNetworkingType("PUBLIC"),
+					Protocol:             types.SourceEndpointProtocol("RTP"),
+				},
+			},
+			ResourceShareOwnership: types.ResourceShareOwnership("OWNED"),
+			ResourceShareDetails: &types.ResourceShareDetailsMemberOwned{
+				Value: types.OwnedResourceShareDetails{
+					ShareState: types.ResourceShareState("SHARED"),
+				},
+			},
+			RegistrationState: types.SourceEndpointRegistrationState("REGISTERED"),
+			ConnectionState:   types.SourceEndpointConnectionState("CONNECTED"),
+			ConnectionDetails: &types.SourceEndpointConnectionDetailsMemberStandard{
+				Value: types.StandardSourceEndpointConnectionDetails{
+					DestinationIpAddress:      ptr.String("__DestinationIpAddress__"),
+					DestinationIngestPort:     ptr.Int32(1),
+					DestinationDecryptionType: types.EndpointEncryptionType("SECRETS_MANAGER"),
+					DestinationDecryptionConfiguration: &types.EndpointEncryptionConfigurationMemberSecretsManager{
+						Value: types.SecretsManagerEndpointEncryptionConfiguration{
+							EncryptionSecretType: types.EndpointEncryptionSecretType("AES_128_KEY"),
+							EncryptionSecret: &types.EndpointEncryptionSecretConfiguration{
+								SecretArn: ptr.String("__SecretArn__"),
+							},
+						},
+					},
+					DestinationEndpointType: types.DestinationEndpointType("STANDARD"),
+				},
+			},
+			ConnectedDestinations: []string{
+				"__Member__",
+				"__Member__",
+			},
+			EncryptionType: types.EndpointEncryptionType("SECRETS_MANAGER"),
+			EncryptionConfiguration: &types.EndpointEncryptionConfigurationMemberSecretsManager{
+				Value: types.SecretsManagerEndpointEncryptionConfiguration{
+					EncryptionSecretType: types.EndpointEncryptionSecretType("AES_128_KEY"),
+					EncryptionSecret: &types.EndpointEncryptionSecretConfiguration{
+						SecretArn: ptr.String("__SecretArn__"),
+					},
+				},
+			},
+			AssociatedResourceDetails: &types.SourceEndpointAssociatedResourceDetailsMemberStandard{
+				Value: types.StandardSourceEndpointAssociatedResourceDetails{},
+			},
+			Tags: map[string]string{
+				"key0": "__Value__",
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("RegisterSourceEndpoint.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.RegisterSourceEndpoint(context.Background(), &RegisterSourceEndpointInput{
+		RegionName:  ptr.String("__RegionName__"),
+		Description: ptr.String("__Description__"),
+		Configuration: &types.SourceEndpointConfigurationMemberStandard{
+			Value: types.StandardSourceEndpointConfiguration{
+				Name: ptr.String("__Name__"),
+				SourceNetworkingConfiguration: &types.StandardSourceEndpointNetworkingConfigurationMemberPublic{
+					Value: types.PublicSourceEndpointNetworkingConfiguration{
+						SourceAllowRules: []types.PublicSourceEndpointNetworkingConfigurationAllowRule{
+							{
+								Cidr: ptr.String("__Cidr__"),
+							},
+							{
+								Cidr: ptr.String("__Cidr__"),
+							},
+						},
+					},
+				},
+				ProtocolConfiguration: &types.StandardSourceEndpointProtocolConfigurationMemberRist{
+					Value: types.RistStandardSourceEndpointConfiguration{
+						DestinationIngestPort:       ptr.Int32(1),
+						RecoveryLatencyMilliseconds: ptr.Int64(1),
+					},
+				},
+				SourceNetworkingType: types.SourceEndpointNetworkingType("PUBLIC"),
+				Protocol:             types.SourceEndpointProtocol("RTP"),
+			},
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "RegisterSourceEndpoint.response", err)
 	}
 }
 
@@ -7374,6 +9230,142 @@ func TestCheckResponseSnapshot_UpdateBridgeState(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_UpdateDestinationEndpoint(t *testing.T) {
+	want := &UpdateDestinationEndpointOutput{
+		DestinationEndpoint: &types.DestinationEndpoint{
+			Name:                ptr.String("__Name__"),
+			Arn:                 ptr.String("__Arn__"),
+			Id:                  ptr.String("__Id__"),
+			Description:         ptr.String("__Description__"),
+			RegionName:          ptr.String("__RegionName__"),
+			AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+			AvailabilityZoneId:  ptr.String("__AvailabilityZoneId__"),
+			CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LifecycleManagement: types.EndpointLifecycle("MANAGED"),
+			Messages: []types.DestinationEndpointMessage{
+				{
+					Code:    ptr.String("__Code__"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    ptr.String("__Code__"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+			DestinationType: types.DestinationEndpointType("STANDARD"),
+			Configuration: &types.DestinationEndpointConfigurationMemberStandard{
+				Value: types.StandardDestinationEndpointConfiguration{
+					Name: ptr.String("__Name__"),
+					DestinationNetworkingConfiguration: &types.StandardDestinationEndpointNetworkingConfigurationMemberPublic{
+						Value: types.PublicDestinationEndpointNetworkingConfiguration{
+							DestinationAllowRules: []types.PublicDestinationEndpointNetworkingConfigurationAllowRule{
+								{
+									Cidr: ptr.String("__Cidr__"),
+								},
+								{
+									Cidr: ptr.String("__Cidr__"),
+								},
+							},
+						},
+					},
+					ProtocolConfiguration: &types.StandardDestinationEndpointProtocolConfigurationMemberRist{
+						Value: types.RistStandardDestinationEndpointConfiguration{
+							DestinationAddress:    ptr.String("__DestinationAddress__"),
+							DestinationIngestPort: ptr.Int32(1),
+						},
+					},
+					DestinationNetworkingType: types.DestinationEndpointNetworkingType("PUBLIC"),
+					Protocol:                  types.DestinationEndpointProtocol("RTP"),
+				},
+			},
+			ResourceShareOwnership: types.ResourceShareOwnership("OWNED"),
+			ResourceShareDetails: &types.ResourceShareDetailsMemberOwned{
+				Value: types.OwnedResourceShareDetails{
+					ShareState: types.ResourceShareState("SHARED"),
+				},
+			},
+			RegistrationState: types.DestinationEndpointRegistrationState("REGISTERED"),
+			ConnectionDetails: &types.DestinationEndpointConnectionDetailsMemberStandard{
+				Value: types.StandardDestinationEndpointConnectionDetails{
+					SourceIpAddress:      ptr.String("__SourceIpAddress__"),
+					SourceListenerPort:   ptr.Int32(1),
+					SourceEncryptionType: types.EndpointEncryptionType("SECRETS_MANAGER"),
+					SourceEncryptionConfiguration: &types.EndpointEncryptionConfigurationMemberSecretsManager{
+						Value: types.SecretsManagerEndpointEncryptionConfiguration{
+							EncryptionSecretType: types.EndpointEncryptionSecretType("AES_128_KEY"),
+							EncryptionSecret: &types.EndpointEncryptionSecretConfiguration{
+								SecretArn: ptr.String("__SecretArn__"),
+							},
+						},
+					},
+					SourceEndpointType: types.SourceEndpointType("STANDARD"),
+				},
+			},
+			ConnectionState: types.DestinationEndpointConnectionState("CONNECTED"),
+			ConnectedSource: ptr.String("__ConnectedSource__"),
+			DecryptionType:  types.EndpointEncryptionType("SECRETS_MANAGER"),
+			DecryptionConfiguration: &types.EndpointEncryptionConfigurationMemberSecretsManager{
+				Value: types.SecretsManagerEndpointEncryptionConfiguration{
+					EncryptionSecretType: types.EndpointEncryptionSecretType("AES_128_KEY"),
+					EncryptionSecret: &types.EndpointEncryptionSecretConfiguration{
+						SecretArn: ptr.String("__SecretArn__"),
+					},
+				},
+			},
+			AssociatedResourceDetails: &types.DestinationEndpointAssociatedResourceDetailsMemberStandard{
+				Value: types.StandardDestinationEndpointAssociatedResourceDetails{},
+			},
+			Tags: map[string]string{
+				"key0": "__Value__",
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateDestinationEndpoint.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateDestinationEndpoint(context.Background(), &UpdateDestinationEndpointInput{
+		Arn:         ptr.String("__Arn__"),
+		Description: ptr.String("__Description__"),
+		Configuration: &types.DestinationEndpointConfigurationMemberStandard{
+			Value: types.StandardDestinationEndpointConfiguration{
+				Name: ptr.String("__Name__"),
+				DestinationNetworkingConfiguration: &types.StandardDestinationEndpointNetworkingConfigurationMemberPublic{
+					Value: types.PublicDestinationEndpointNetworkingConfiguration{
+						DestinationAllowRules: []types.PublicDestinationEndpointNetworkingConfigurationAllowRule{
+							{
+								Cidr: ptr.String("__Cidr__"),
+							},
+							{
+								Cidr: ptr.String("__Cidr__"),
+							},
+						},
+					},
+				},
+				ProtocolConfiguration: &types.StandardDestinationEndpointProtocolConfigurationMemberRist{
+					Value: types.RistStandardDestinationEndpointConfiguration{
+						DestinationAddress:    ptr.String("__DestinationAddress__"),
+						DestinationIngestPort: ptr.Int32(1),
+					},
+				},
+				DestinationNetworkingType: types.DestinationEndpointNetworkingType("PUBLIC"),
+				Protocol:                  types.DestinationEndpointProtocol("RTP"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateDestinationEndpoint.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_UpdateFlow(t *testing.T) {
 	want := &UpdateFlowOutput{
 		Flow: &types.Flow{
@@ -7568,9 +9560,26 @@ func TestCheckResponseSnapshot_UpdateFlow(t *testing.T) {
 						NdiSpeedHqQuality:     ptr.Int32(1),
 						NdiProgramName:        ptr.String("__NdiProgramName__"),
 						NdiSourceSettings: &types.NdiSourceSettings{
-							SourceName: ptr.String("__SourceName__"),
+							SourceName:          ptr.String("__SourceName__"),
+							AudioReferenceLevel: ptr.Int32(1),
 						},
 						NdiOutputTimecodeSource: types.NdiOutputTimecodeSource("EMBEDDED_TIMECODE"),
+						NdiAudioReferenceLevel:  ptr.Int32(1),
+						RtmpPushSourceSettings: &types.RtmpPushSourceSettings{
+							ApplicationName: ptr.String("__ApplicationName__"),
+							StreamName:      ptr.String("__StreamName__"),
+							NamingType:      types.RtmpPushNamingType("MANUAL"),
+						},
+						RtmpPushOutputSettings: &types.RtmpPushOutputSettings{
+							ApplicationName: ptr.String("__ApplicationName__"),
+							StreamName:      ptr.String("__StreamName__"),
+							TlsEncryption: &types.TlsEncryption{
+								EncryptionType: types.TlsEncryptionType("PUBLIC"),
+								EncryptionConfiguration: &types.TlsEncryptionConfigurationMemberPublic{
+									Value: types.PublicTlsEncryptionConfiguration{},
+								},
+							},
+						},
 					},
 					VpcInterfaceAttachment: &types.VpcInterfaceAttachment{
 						VpcInterfaceName: ptr.String("__VpcInterfaceName__"),
@@ -7689,9 +9698,26 @@ func TestCheckResponseSnapshot_UpdateFlow(t *testing.T) {
 						NdiSpeedHqQuality:     ptr.Int32(1),
 						NdiProgramName:        ptr.String("__NdiProgramName__"),
 						NdiSourceSettings: &types.NdiSourceSettings{
-							SourceName: ptr.String("__SourceName__"),
+							SourceName:          ptr.String("__SourceName__"),
+							AudioReferenceLevel: ptr.Int32(1),
 						},
 						NdiOutputTimecodeSource: types.NdiOutputTimecodeSource("EMBEDDED_TIMECODE"),
+						NdiAudioReferenceLevel:  ptr.Int32(1),
+						RtmpPushSourceSettings: &types.RtmpPushSourceSettings{
+							ApplicationName: ptr.String("__ApplicationName__"),
+							StreamName:      ptr.String("__StreamName__"),
+							NamingType:      types.RtmpPushNamingType("MANUAL"),
+						},
+						RtmpPushOutputSettings: &types.RtmpPushOutputSettings{
+							ApplicationName: ptr.String("__ApplicationName__"),
+							StreamName:      ptr.String("__StreamName__"),
+							TlsEncryption: &types.TlsEncryption{
+								EncryptionType: types.TlsEncryptionType("PUBLIC"),
+								EncryptionConfiguration: &types.TlsEncryptionConfigurationMemberPublic{
+									Value: types.PublicTlsEncryptionConfiguration{},
+								},
+							},
+						},
 					},
 					VpcInterfaceAttachment: &types.VpcInterfaceAttachment{
 						VpcInterfaceName: ptr.String("__VpcInterfaceName__"),
@@ -7799,9 +9825,26 @@ func TestCheckResponseSnapshot_UpdateFlow(t *testing.T) {
 					NdiSpeedHqQuality:     ptr.Int32(1),
 					NdiProgramName:        ptr.String("__NdiProgramName__"),
 					NdiSourceSettings: &types.NdiSourceSettings{
-						SourceName: ptr.String("__SourceName__"),
+						SourceName:          ptr.String("__SourceName__"),
+						AudioReferenceLevel: ptr.Int32(1),
 					},
 					NdiOutputTimecodeSource: types.NdiOutputTimecodeSource("EMBEDDED_TIMECODE"),
+					NdiAudioReferenceLevel:  ptr.Int32(1),
+					RtmpPushSourceSettings: &types.RtmpPushSourceSettings{
+						ApplicationName: ptr.String("__ApplicationName__"),
+						StreamName:      ptr.String("__StreamName__"),
+						NamingType:      types.RtmpPushNamingType("MANUAL"),
+					},
+					RtmpPushOutputSettings: &types.RtmpPushOutputSettings{
+						ApplicationName: ptr.String("__ApplicationName__"),
+						StreamName:      ptr.String("__StreamName__"),
+						TlsEncryption: &types.TlsEncryption{
+							EncryptionType: types.TlsEncryptionType("PUBLIC"),
+							EncryptionConfiguration: &types.TlsEncryptionConfigurationMemberPublic{
+								Value: types.PublicTlsEncryptionConfiguration{},
+							},
+						},
+					},
 				},
 				VpcInterfaceName: ptr.String("__VpcInterfaceName__"),
 				WhitelistCidr:    ptr.String("__WhitelistCidr__"),
@@ -7916,9 +9959,26 @@ func TestCheckResponseSnapshot_UpdateFlow(t *testing.T) {
 						NdiSpeedHqQuality:     ptr.Int32(1),
 						NdiProgramName:        ptr.String("__NdiProgramName__"),
 						NdiSourceSettings: &types.NdiSourceSettings{
-							SourceName: ptr.String("__SourceName__"),
+							SourceName:          ptr.String("__SourceName__"),
+							AudioReferenceLevel: ptr.Int32(1),
 						},
 						NdiOutputTimecodeSource: types.NdiOutputTimecodeSource("EMBEDDED_TIMECODE"),
+						NdiAudioReferenceLevel:  ptr.Int32(1),
+						RtmpPushSourceSettings: &types.RtmpPushSourceSettings{
+							ApplicationName: ptr.String("__ApplicationName__"),
+							StreamName:      ptr.String("__StreamName__"),
+							NamingType:      types.RtmpPushNamingType("MANUAL"),
+						},
+						RtmpPushOutputSettings: &types.RtmpPushOutputSettings{
+							ApplicationName: ptr.String("__ApplicationName__"),
+							StreamName:      ptr.String("__StreamName__"),
+							TlsEncryption: &types.TlsEncryption{
+								EncryptionType: types.TlsEncryptionType("PUBLIC"),
+								EncryptionConfiguration: &types.TlsEncryptionConfigurationMemberPublic{
+									Value: types.PublicTlsEncryptionConfiguration{},
+								},
+							},
+						},
 					},
 					VpcInterfaceName: ptr.String("__VpcInterfaceName__"),
 					WhitelistCidr:    ptr.String("__WhitelistCidr__"),
@@ -8024,9 +10084,26 @@ func TestCheckResponseSnapshot_UpdateFlow(t *testing.T) {
 						NdiSpeedHqQuality:     ptr.Int32(1),
 						NdiProgramName:        ptr.String("__NdiProgramName__"),
 						NdiSourceSettings: &types.NdiSourceSettings{
-							SourceName: ptr.String("__SourceName__"),
+							SourceName:          ptr.String("__SourceName__"),
+							AudioReferenceLevel: ptr.Int32(1),
 						},
 						NdiOutputTimecodeSource: types.NdiOutputTimecodeSource("EMBEDDED_TIMECODE"),
+						NdiAudioReferenceLevel:  ptr.Int32(1),
+						RtmpPushSourceSettings: &types.RtmpPushSourceSettings{
+							ApplicationName: ptr.String("__ApplicationName__"),
+							StreamName:      ptr.String("__StreamName__"),
+							NamingType:      types.RtmpPushNamingType("MANUAL"),
+						},
+						RtmpPushOutputSettings: &types.RtmpPushOutputSettings{
+							ApplicationName: ptr.String("__ApplicationName__"),
+							StreamName:      ptr.String("__StreamName__"),
+							TlsEncryption: &types.TlsEncryption{
+								EncryptionType: types.TlsEncryptionType("PUBLIC"),
+								EncryptionConfiguration: &types.TlsEncryptionConfigurationMemberPublic{
+									Value: types.PublicTlsEncryptionConfiguration{},
+								},
+							},
+						},
 					},
 					VpcInterfaceName: ptr.String("__VpcInterfaceName__"),
 					WhitelistCidr:    ptr.String("__WhitelistCidr__"),
@@ -8465,9 +10542,26 @@ func TestCheckResponseSnapshot_UpdateFlowOutput(t *testing.T) {
 				NdiSpeedHqQuality:     ptr.Int32(1),
 				NdiProgramName:        ptr.String("__NdiProgramName__"),
 				NdiSourceSettings: &types.NdiSourceSettings{
-					SourceName: ptr.String("__SourceName__"),
+					SourceName:          ptr.String("__SourceName__"),
+					AudioReferenceLevel: ptr.Int32(1),
 				},
 				NdiOutputTimecodeSource: types.NdiOutputTimecodeSource("EMBEDDED_TIMECODE"),
+				NdiAudioReferenceLevel:  ptr.Int32(1),
+				RtmpPushSourceSettings: &types.RtmpPushSourceSettings{
+					ApplicationName: ptr.String("__ApplicationName__"),
+					StreamName:      ptr.String("__StreamName__"),
+					NamingType:      types.RtmpPushNamingType("MANUAL"),
+				},
+				RtmpPushOutputSettings: &types.RtmpPushOutputSettings{
+					ApplicationName: ptr.String("__ApplicationName__"),
+					StreamName:      ptr.String("__StreamName__"),
+					TlsEncryption: &types.TlsEncryption{
+						EncryptionType: types.TlsEncryptionType("PUBLIC"),
+						EncryptionConfiguration: &types.TlsEncryptionConfigurationMemberPublic{
+							Value: types.PublicTlsEncryptionConfiguration{},
+						},
+					},
+				},
 			},
 			VpcInterfaceAttachment: &types.VpcInterfaceAttachment{
 				VpcInterfaceName: ptr.String("__VpcInterfaceName__"),
@@ -8596,6 +10690,17 @@ func TestCheckResponseSnapshot_UpdateFlowOutput(t *testing.T) {
 			},
 		},
 		NdiOutputTimecodeSource: types.NdiOutputTimecodeSource("EMBEDDED_TIMECODE"),
+		NdiAudioReferenceLevel:  ptr.Int32(1),
+		RtmpPushSettings: &types.RtmpPushOutputSettings{
+			ApplicationName: ptr.String("__ApplicationName__"),
+			StreamName:      ptr.String("__StreamName__"),
+			TlsEncryption: &types.TlsEncryption{
+				EncryptionType: types.TlsEncryptionType("PUBLIC"),
+				EncryptionConfiguration: &types.TlsEncryptionConfigurationMemberPublic{
+					Value: types.PublicTlsEncryptionConfiguration{},
+				},
+			},
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -8691,9 +10796,26 @@ func TestCheckResponseSnapshot_UpdateFlowSource(t *testing.T) {
 				NdiSpeedHqQuality:     ptr.Int32(1),
 				NdiProgramName:        ptr.String("__NdiProgramName__"),
 				NdiSourceSettings: &types.NdiSourceSettings{
-					SourceName: ptr.String("__SourceName__"),
+					SourceName:          ptr.String("__SourceName__"),
+					AudioReferenceLevel: ptr.Int32(1),
 				},
 				NdiOutputTimecodeSource: types.NdiOutputTimecodeSource("EMBEDDED_TIMECODE"),
+				NdiAudioReferenceLevel:  ptr.Int32(1),
+				RtmpPushSourceSettings: &types.RtmpPushSourceSettings{
+					ApplicationName: ptr.String("__ApplicationName__"),
+					StreamName:      ptr.String("__StreamName__"),
+					NamingType:      types.RtmpPushNamingType("MANUAL"),
+				},
+				RtmpPushOutputSettings: &types.RtmpPushOutputSettings{
+					ApplicationName: ptr.String("__ApplicationName__"),
+					StreamName:      ptr.String("__StreamName__"),
+					TlsEncryption: &types.TlsEncryption{
+						EncryptionType: types.TlsEncryptionType("PUBLIC"),
+						EncryptionConfiguration: &types.TlsEncryptionConfigurationMemberPublic{
+							Value: types.PublicTlsEncryptionConfiguration{},
+						},
+					},
+				},
 			},
 			VpcInterfaceName: ptr.String("__VpcInterfaceName__"),
 			WhitelistCidr:    ptr.String("__WhitelistCidr__"),
@@ -8799,7 +10921,8 @@ func TestCheckResponseSnapshot_UpdateFlowSource(t *testing.T) {
 			},
 		},
 		NdiSourceSettings: &types.NdiSourceSettings{
-			SourceName: ptr.String("__SourceName__"),
+			SourceName:          ptr.String("__SourceName__"),
+			AudioReferenceLevel: ptr.Int32(1),
 		},
 		RouterIntegrationState: types.State("ENABLED"),
 		RouterIntegrationTransitDecryption: &types.FlowTransitEncryption{
@@ -8808,6 +10931,14 @@ func TestCheckResponseSnapshot_UpdateFlowSource(t *testing.T) {
 				Value: types.SecretsManagerEncryptionKeyConfiguration{
 					SecretArn: ptr.String("__SecretArn__"),
 					RoleArn:   ptr.String("__RoleArn__"),
+				},
+			},
+		},
+		RtmpPushSettings: &types.SetRtmpPushSourceSettings{
+			NamingConfiguration: &types.RtmpPushNamingConfigurationMemberManual{
+				Value: types.ManualRtmpPushNamingConfiguration{
+					ApplicationName: ptr.String("__ApplicationName__"),
+					StreamName:      ptr.String("__StreamName__"),
 				},
 			},
 		},
@@ -8853,16 +10984,18 @@ func TestCheckResponseSnapshot_UpdateRouterInput(t *testing.T) {
 			Id:        ptr.String("__Id__"),
 			State:     types.RouterInputState("CREATING"),
 			InputType: types.RouterInputType("STANDARD"),
-			Configuration: &types.RouterInputConfigurationMemberStandard{
-				Value: types.StandardRouterInputConfiguration{
-					NetworkInterfaceArn: ptr.String("__NetworkInterfaceArn__"),
-					ProtocolConfiguration: &types.RouterInputProtocolConfigurationMemberRist{
-						Value: types.RistRouterInputConfiguration{
-							Port:                        ptr.Int32(1),
-							RecoveryLatencyMilliseconds: ptr.Int64(1),
+			Configuration: &types.RouterInputConfigurationMemberDestinationEndpoint{
+				Value: types.DestinationEndpointRouterInputConfiguration{
+					EndpointLifecycleManagement: types.EndpointLifecycle("MANAGED"),
+					SourceTransitDecryptionType: types.EndpointEncryptionType("SECRETS_MANAGER"),
+					SourceTransitDecryption: &types.EndpointEncryptionConfigurationMemberSecretsManager{
+						Value: types.SecretsManagerEndpointEncryptionConfiguration{
+							EncryptionSecretType: types.EndpointEncryptionSecretType("AES_128_KEY"),
+							EncryptionSecret: &types.EndpointEncryptionSecretConfiguration{
+								SecretArn: ptr.String("__SecretArn__"),
+							},
 						},
 					},
-					Protocol: types.RouterInputProtocol("RTP"),
 				},
 			},
 			RoutedOutputs:        ptr.Int32(1),
@@ -8896,10 +11029,8 @@ func TestCheckResponseSnapshot_UpdateRouterInput(t *testing.T) {
 			Tags: map[string]string{
 				"key0": "__Value__",
 			},
-			StreamDetails: &types.RouterInputStreamDetailsMemberStandard{
-				Value: types.StandardRouterInputStreamDetails{
-					SourceIpAddress: ptr.String("__SourceIpAddress__"),
-				},
+			StreamDetails: &types.RouterInputStreamDetailsMemberDestinationEndpoint{
+				Value: types.DestinationEndpointRouterInputStreamDetails{},
 			},
 			IpAddress:       ptr.String("__IpAddress__"),
 			MaintenanceType: types.MaintenanceType("PREFERRED_DAY_TIME"),
@@ -8934,6 +11065,10 @@ func TestCheckResponseSnapshot_UpdateRouterInput(t *testing.T) {
 					},
 				},
 			},
+			AssociatedDestinationEndpointArns: []string{
+				"__Member__",
+				"__Member__",
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdateRouterInput.response")
@@ -8947,16 +11082,18 @@ func TestCheckResponseSnapshot_UpdateRouterInput(t *testing.T) {
 	got, err := svc.UpdateRouterInput(context.Background(), &UpdateRouterInputInput{
 		Arn:  ptr.String("__Arn__"),
 		Name: ptr.String("__Name__"),
-		Configuration: &types.RouterInputConfigurationMemberStandard{
-			Value: types.StandardRouterInputConfiguration{
-				NetworkInterfaceArn: ptr.String("__NetworkInterfaceArn__"),
-				ProtocolConfiguration: &types.RouterInputProtocolConfigurationMemberRist{
-					Value: types.RistRouterInputConfiguration{
-						Port:                        ptr.Int32(1),
-						RecoveryLatencyMilliseconds: ptr.Int64(1),
+		Configuration: &types.RouterInputConfigurationMemberDestinationEndpoint{
+			Value: types.DestinationEndpointRouterInputConfiguration{
+				EndpointLifecycleManagement: types.EndpointLifecycle("MANAGED"),
+				SourceTransitDecryptionType: types.EndpointEncryptionType("SECRETS_MANAGER"),
+				SourceTransitDecryption: &types.EndpointEncryptionConfigurationMemberSecretsManager{
+					Value: types.SecretsManagerEndpointEncryptionConfiguration{
+						EncryptionSecretType: types.EndpointEncryptionSecretType("AES_128_KEY"),
+						EncryptionSecret: &types.EndpointEncryptionSecretConfiguration{
+							SecretArn: ptr.String("__SecretArn__"),
+						},
 					},
 				},
-				Protocol: types.RouterInputProtocol("RTP"),
 			},
 		},
 		MaximumBitrate: ptr.Int64(1),
@@ -9129,6 +11266,45 @@ func TestCheckResponseSnapshot_UpdateRouterOutput(t *testing.T) {
 			},
 			FabricConfiguration: &types.FabricConfiguration{
 				RecoveryLatencyMode: types.FabricLatencyMode("BALANCED"),
+				SwitchingMode:       types.FabricSwitchingMode("IMMEDIATE"),
+				SwitchingConfiguration: &types.FabricSwitchingConfigurationMemberImmediate{
+					Value: types.ImmediateFabricSwitchingConfiguration{},
+				},
+			},
+			Processors: &types.RouterOutputProcessors{
+				SingleProgramTransportStreamPidMap: &types.SingleProgramTransportStreamPidMapConfiguration{
+					Rules: []types.PidMapRule{
+						{
+							MatchExpression: ptr.String("__MatchExpression__"),
+							Action:          ptr.String("__Action__"),
+						},
+						{
+							MatchExpression: ptr.String("__MatchExpression__"),
+							Action:          ptr.String("__Action__"),
+						},
+					},
+					DefaultAction: ptr.String("__DefaultAction__"),
+					TransportStreamId: &types.TransportStreamIdConfigurationMemberPassthrough{
+						Value: types.Passthrough{},
+					},
+					ProgramNumber: &types.ProgramNumberConfigurationMemberPassthrough{
+						Value: types.Passthrough{},
+					},
+					ProgramMapTablePid: &types.ProgramMapTablePidConfigurationMemberPassthrough{
+						Value: types.Passthrough{},
+					},
+					ProgramClockReferencePid: &types.ProgramClockReferencePidConfigurationMemberPassthrough{
+						Value: types.Passthrough{},
+					},
+					Auto: &types.AutoPidMapConfiguration{
+						StartPid:       ptr.Int32(1),
+						PidsPerProgram: ptr.Int32(1),
+					},
+				},
+			},
+			AssociatedSourceEndpointArns: []string{
+				"__Member__",
+				"__Member__",
 			},
 		},
 	}
@@ -9166,6 +11342,41 @@ func TestCheckResponseSnapshot_UpdateRouterOutput(t *testing.T) {
 		},
 		FabricConfiguration: &types.FabricConfiguration{
 			RecoveryLatencyMode: types.FabricLatencyMode("BALANCED"),
+			SwitchingMode:       types.FabricSwitchingMode("IMMEDIATE"),
+			SwitchingConfiguration: &types.FabricSwitchingConfigurationMemberImmediate{
+				Value: types.ImmediateFabricSwitchingConfiguration{},
+			},
+		},
+		Processors: &types.RouterOutputProcessors{
+			SingleProgramTransportStreamPidMap: &types.SingleProgramTransportStreamPidMapConfiguration{
+				Rules: []types.PidMapRule{
+					{
+						MatchExpression: ptr.String("__MatchExpression__"),
+						Action:          ptr.String("__Action__"),
+					},
+					{
+						MatchExpression: ptr.String("__MatchExpression__"),
+						Action:          ptr.String("__Action__"),
+					},
+				},
+				DefaultAction: ptr.String("__DefaultAction__"),
+				TransportStreamId: &types.TransportStreamIdConfigurationMemberPassthrough{
+					Value: types.Passthrough{},
+				},
+				ProgramNumber: &types.ProgramNumberConfigurationMemberPassthrough{
+					Value: types.Passthrough{},
+				},
+				ProgramMapTablePid: &types.ProgramMapTablePidConfigurationMemberPassthrough{
+					Value: types.Passthrough{},
+				},
+				ProgramClockReferencePid: &types.ProgramClockReferencePidConfigurationMemberPassthrough{
+					Value: types.Passthrough{},
+				},
+				Auto: &types.AutoPidMapConfiguration{
+					StartPid:       ptr.Int32(1),
+					PidsPerProgram: ptr.Int32(1),
+				},
+			},
 		},
 	})
 	if err != nil {
@@ -9173,6 +11384,145 @@ func TestCheckResponseSnapshot_UpdateRouterOutput(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "UpdateRouterOutput.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateSourceEndpoint(t *testing.T) {
+	want := &UpdateSourceEndpointOutput{
+		SourceEndpoint: &types.SourceEndpoint{
+			Name:                ptr.String("__Name__"),
+			Arn:                 ptr.String("__Arn__"),
+			Id:                  ptr.String("__Id__"),
+			Description:         ptr.String("__Description__"),
+			RegionName:          ptr.String("__RegionName__"),
+			AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+			AvailabilityZoneId:  ptr.String("__AvailabilityZoneId__"),
+			CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LifecycleManagement: types.EndpointLifecycle("MANAGED"),
+			Messages: []types.SourceEndpointMessage{
+				{
+					Code:    ptr.String("__Code__"),
+					Message: ptr.String("__Message__"),
+				},
+				{
+					Code:    ptr.String("__Code__"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+			SourceType: types.SourceEndpointType("STANDARD"),
+			Configuration: &types.SourceEndpointConfigurationMemberStandard{
+				Value: types.StandardSourceEndpointConfiguration{
+					Name: ptr.String("__Name__"),
+					SourceNetworkingConfiguration: &types.StandardSourceEndpointNetworkingConfigurationMemberPublic{
+						Value: types.PublicSourceEndpointNetworkingConfiguration{
+							SourceAllowRules: []types.PublicSourceEndpointNetworkingConfigurationAllowRule{
+								{
+									Cidr: ptr.String("__Cidr__"),
+								},
+								{
+									Cidr: ptr.String("__Cidr__"),
+								},
+							},
+						},
+					},
+					ProtocolConfiguration: &types.StandardSourceEndpointProtocolConfigurationMemberRist{
+						Value: types.RistStandardSourceEndpointConfiguration{
+							DestinationIngestPort:       ptr.Int32(1),
+							RecoveryLatencyMilliseconds: ptr.Int64(1),
+						},
+					},
+					SourceNetworkingType: types.SourceEndpointNetworkingType("PUBLIC"),
+					Protocol:             types.SourceEndpointProtocol("RTP"),
+				},
+			},
+			ResourceShareOwnership: types.ResourceShareOwnership("OWNED"),
+			ResourceShareDetails: &types.ResourceShareDetailsMemberOwned{
+				Value: types.OwnedResourceShareDetails{
+					ShareState: types.ResourceShareState("SHARED"),
+				},
+			},
+			RegistrationState: types.SourceEndpointRegistrationState("REGISTERED"),
+			ConnectionState:   types.SourceEndpointConnectionState("CONNECTED"),
+			ConnectionDetails: &types.SourceEndpointConnectionDetailsMemberStandard{
+				Value: types.StandardSourceEndpointConnectionDetails{
+					DestinationIpAddress:      ptr.String("__DestinationIpAddress__"),
+					DestinationIngestPort:     ptr.Int32(1),
+					DestinationDecryptionType: types.EndpointEncryptionType("SECRETS_MANAGER"),
+					DestinationDecryptionConfiguration: &types.EndpointEncryptionConfigurationMemberSecretsManager{
+						Value: types.SecretsManagerEndpointEncryptionConfiguration{
+							EncryptionSecretType: types.EndpointEncryptionSecretType("AES_128_KEY"),
+							EncryptionSecret: &types.EndpointEncryptionSecretConfiguration{
+								SecretArn: ptr.String("__SecretArn__"),
+							},
+						},
+					},
+					DestinationEndpointType: types.DestinationEndpointType("STANDARD"),
+				},
+			},
+			ConnectedDestinations: []string{
+				"__Member__",
+				"__Member__",
+			},
+			EncryptionType: types.EndpointEncryptionType("SECRETS_MANAGER"),
+			EncryptionConfiguration: &types.EndpointEncryptionConfigurationMemberSecretsManager{
+				Value: types.SecretsManagerEndpointEncryptionConfiguration{
+					EncryptionSecretType: types.EndpointEncryptionSecretType("AES_128_KEY"),
+					EncryptionSecret: &types.EndpointEncryptionSecretConfiguration{
+						SecretArn: ptr.String("__SecretArn__"),
+					},
+				},
+			},
+			AssociatedResourceDetails: &types.SourceEndpointAssociatedResourceDetailsMemberStandard{
+				Value: types.StandardSourceEndpointAssociatedResourceDetails{},
+			},
+			Tags: map[string]string{
+				"key0": "__Value__",
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateSourceEndpoint.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateSourceEndpoint(context.Background(), &UpdateSourceEndpointInput{
+		Arn:         ptr.String("__Arn__"),
+		Description: ptr.String("__Description__"),
+		Configuration: &types.SourceEndpointConfigurationMemberStandard{
+			Value: types.StandardSourceEndpointConfiguration{
+				Name: ptr.String("__Name__"),
+				SourceNetworkingConfiguration: &types.StandardSourceEndpointNetworkingConfigurationMemberPublic{
+					Value: types.PublicSourceEndpointNetworkingConfiguration{
+						SourceAllowRules: []types.PublicSourceEndpointNetworkingConfigurationAllowRule{
+							{
+								Cidr: ptr.String("__Cidr__"),
+							},
+							{
+								Cidr: ptr.String("__Cidr__"),
+							},
+						},
+					},
+				},
+				ProtocolConfiguration: &types.StandardSourceEndpointProtocolConfigurationMemberRist{
+					Value: types.RistStandardSourceEndpointConfiguration{
+						DestinationIngestPort:       ptr.Int32(1),
+						RecoveryLatencyMilliseconds: ptr.Int64(1),
+					},
+				},
+				SourceNetworkingType: types.SourceEndpointNetworkingType("PUBLIC"),
+				Protocol:             types.SourceEndpointProtocol("RTP"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateSourceEndpoint.response", err)
 	}
 }
 
@@ -9288,6 +11638,17 @@ func TestCheckResponseSnapshot_Error_AddFlowOutputs420Exception(t *testing.T) {
 					},
 				},
 				NdiOutputTimecodeSource: types.NdiOutputTimecodeSource("EMBEDDED_TIMECODE"),
+				NdiAudioReferenceLevel:  ptr.Int32(1),
+				RtmpPushSettings: &types.RtmpPushOutputSettings{
+					ApplicationName: ptr.String("__ApplicationName__"),
+					StreamName:      ptr.String("__StreamName__"),
+					TlsEncryption: &types.TlsEncryption{
+						EncryptionType: types.TlsEncryptionType("PUBLIC"),
+						EncryptionConfiguration: &types.TlsEncryptionConfigurationMemberPublic{
+							Value: types.PublicTlsEncryptionConfiguration{},
+						},
+					},
+				},
 			},
 			{
 				CidrAllowList: []string{
@@ -9386,6 +11747,17 @@ func TestCheckResponseSnapshot_Error_AddFlowOutputs420Exception(t *testing.T) {
 					},
 				},
 				NdiOutputTimecodeSource: types.NdiOutputTimecodeSource("EMBEDDED_TIMECODE"),
+				NdiAudioReferenceLevel:  ptr.Int32(1),
+				RtmpPushSettings: &types.RtmpPushOutputSettings{
+					ApplicationName: ptr.String("__ApplicationName__"),
+					StreamName:      ptr.String("__StreamName__"),
+					TlsEncryption: &types.TlsEncryption{
+						EncryptionType: types.TlsEncryptionType("PUBLIC"),
+						EncryptionConfiguration: &types.TlsEncryptionConfigurationMemberPublic{
+							Value: types.PublicTlsEncryptionConfiguration{},
+						},
+					},
+				},
 			},
 		},
 	})
@@ -9815,6 +12187,17 @@ func TestCheckResponseSnapshot_Error_CreateFlow420Exception(t *testing.T) {
 					},
 				},
 				NdiOutputTimecodeSource: types.NdiOutputTimecodeSource("EMBEDDED_TIMECODE"),
+				NdiAudioReferenceLevel:  ptr.Int32(1),
+				RtmpPushSettings: &types.RtmpPushOutputSettings{
+					ApplicationName: ptr.String("__ApplicationName__"),
+					StreamName:      ptr.String("__StreamName__"),
+					TlsEncryption: &types.TlsEncryption{
+						EncryptionType: types.TlsEncryptionType("PUBLIC"),
+						EncryptionConfiguration: &types.TlsEncryptionConfigurationMemberPublic{
+							Value: types.PublicTlsEncryptionConfiguration{},
+						},
+					},
+				},
 			},
 			{
 				CidrAllowList: []string{
@@ -9913,6 +12296,17 @@ func TestCheckResponseSnapshot_Error_CreateFlow420Exception(t *testing.T) {
 					},
 				},
 				NdiOutputTimecodeSource: types.NdiOutputTimecodeSource("EMBEDDED_TIMECODE"),
+				NdiAudioReferenceLevel:  ptr.Int32(1),
+				RtmpPushSettings: &types.RtmpPushOutputSettings{
+					ApplicationName: ptr.String("__ApplicationName__"),
+					StreamName:      ptr.String("__StreamName__"),
+					TlsEncryption: &types.TlsEncryption{
+						EncryptionType: types.TlsEncryptionType("PUBLIC"),
+						EncryptionConfiguration: &types.TlsEncryptionConfigurationMemberPublic{
+							Value: types.PublicTlsEncryptionConfiguration{},
+						},
+					},
+				},
 			},
 		},
 		Source: &types.SetSourceRequest{
@@ -9988,7 +12382,8 @@ func TestCheckResponseSnapshot_Error_CreateFlow420Exception(t *testing.T) {
 				},
 			},
 			NdiSourceSettings: &types.NdiSourceSettings{
-				SourceName: ptr.String("__SourceName__"),
+				SourceName:          ptr.String("__SourceName__"),
+				AudioReferenceLevel: ptr.Int32(1),
 			},
 			SourceTags: map[string]string{
 				"key0": "__Value__",
@@ -10000,6 +12395,14 @@ func TestCheckResponseSnapshot_Error_CreateFlow420Exception(t *testing.T) {
 					Value: types.SecretsManagerEncryptionKeyConfiguration{
 						SecretArn: ptr.String("__SecretArn__"),
 						RoleArn:   ptr.String("__RoleArn__"),
+					},
+				},
+			},
+			RtmpPushSettings: &types.SetRtmpPushSourceSettings{
+				NamingConfiguration: &types.RtmpPushNamingConfigurationMemberManual{
+					Value: types.ManualRtmpPushNamingConfiguration{
+						ApplicationName: ptr.String("__ApplicationName__"),
+						StreamName:      ptr.String("__StreamName__"),
 					},
 				},
 			},
@@ -10086,7 +12489,8 @@ func TestCheckResponseSnapshot_Error_CreateFlow420Exception(t *testing.T) {
 					},
 				},
 				NdiSourceSettings: &types.NdiSourceSettings{
-					SourceName: ptr.String("__SourceName__"),
+					SourceName:          ptr.String("__SourceName__"),
+					AudioReferenceLevel: ptr.Int32(1),
 				},
 				SourceTags: map[string]string{
 					"key0": "__Value__",
@@ -10098,6 +12502,14 @@ func TestCheckResponseSnapshot_Error_CreateFlow420Exception(t *testing.T) {
 						Value: types.SecretsManagerEncryptionKeyConfiguration{
 							SecretArn: ptr.String("__SecretArn__"),
 							RoleArn:   ptr.String("__RoleArn__"),
+						},
+					},
+				},
+				RtmpPushSettings: &types.SetRtmpPushSourceSettings{
+					NamingConfiguration: &types.RtmpPushNamingConfigurationMemberManual{
+						Value: types.ManualRtmpPushNamingConfiguration{
+							ApplicationName: ptr.String("__ApplicationName__"),
+							StreamName:      ptr.String("__StreamName__"),
 						},
 					},
 				},
@@ -10175,7 +12587,8 @@ func TestCheckResponseSnapshot_Error_CreateFlow420Exception(t *testing.T) {
 					},
 				},
 				NdiSourceSettings: &types.NdiSourceSettings{
-					SourceName: ptr.String("__SourceName__"),
+					SourceName:          ptr.String("__SourceName__"),
+					AudioReferenceLevel: ptr.Int32(1),
 				},
 				SourceTags: map[string]string{
 					"key0": "__Value__",
@@ -10187,6 +12600,14 @@ func TestCheckResponseSnapshot_Error_CreateFlow420Exception(t *testing.T) {
 						Value: types.SecretsManagerEncryptionKeyConfiguration{
 							SecretArn: ptr.String("__SecretArn__"),
 							RoleArn:   ptr.String("__RoleArn__"),
+						},
+					},
+				},
+				RtmpPushSettings: &types.SetRtmpPushSourceSettings{
+					NamingConfiguration: &types.RtmpPushNamingConfigurationMemberManual{
+						Value: types.ManualRtmpPushNamingConfiguration{
+							ApplicationName: ptr.String("__ApplicationName__"),
+							StreamName:      ptr.String("__StreamName__"),
 						},
 					},
 				},
@@ -10339,6 +12760,63 @@ func TestCheckResponseSnapshot_Error_CreateGateway420Exception(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("error response snapshot mismatch for %s: %v", "CreateGateway420Exception.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_DestinationEndpointServiceQuotaExceededException(t *testing.T) {
+	want := &types.DestinationEndpointServiceQuotaExceededException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DestinationEndpointServiceQuotaExceededException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.RegisterDestinationEndpoint(context.Background(), &RegisterDestinationEndpointInput{
+		Description: ptr.String("__Description__"),
+		Configuration: &types.DestinationEndpointConfigurationMemberStandard{
+			Value: types.StandardDestinationEndpointConfiguration{
+				Name: ptr.String("__Name__"),
+				DestinationNetworkingConfiguration: &types.StandardDestinationEndpointNetworkingConfigurationMemberPublic{
+					Value: types.PublicDestinationEndpointNetworkingConfiguration{
+						DestinationAllowRules: []types.PublicDestinationEndpointNetworkingConfigurationAllowRule{
+							{
+								Cidr: ptr.String("__Cidr__"),
+							},
+							{
+								Cidr: ptr.String("__Cidr__"),
+							},
+						},
+					},
+				},
+				ProtocolConfiguration: &types.StandardDestinationEndpointProtocolConfigurationMemberRist{
+					Value: types.RistStandardDestinationEndpointConfiguration{
+						DestinationAddress:    ptr.String("__DestinationAddress__"),
+						DestinationIngestPort: ptr.Int32(1),
+					},
+				},
+				DestinationNetworkingType: types.DestinationEndpointNetworkingType("PUBLIC"),
+				Protocol:                  types.DestinationEndpointProtocol("RTP"),
+			},
+		},
+		RegionName: ptr.String("__RegionName__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.DestinationEndpointServiceQuotaExceededException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.DestinationEndpointServiceQuotaExceededException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "DestinationEndpointServiceQuotaExceededException.error", err)
 	}
 }
 
@@ -10580,16 +13058,18 @@ func TestCheckResponseSnapshot_Error_RouterInputServiceQuotaExceededException(t 
 	svc := serdeRespClient(status, header, body)
 	_, opErr := svc.CreateRouterInput(context.Background(), &CreateRouterInputInput{
 		Name: ptr.String("__Name__"),
-		Configuration: &types.RouterInputConfigurationMemberStandard{
-			Value: types.StandardRouterInputConfiguration{
-				NetworkInterfaceArn: ptr.String("__NetworkInterfaceArn__"),
-				ProtocolConfiguration: &types.RouterInputProtocolConfigurationMemberRist{
-					Value: types.RistRouterInputConfiguration{
-						Port:                        ptr.Int32(1),
-						RecoveryLatencyMilliseconds: ptr.Int64(1),
+		Configuration: &types.RouterInputConfigurationMemberDestinationEndpoint{
+			Value: types.DestinationEndpointRouterInputConfiguration{
+				EndpointLifecycleManagement: types.EndpointLifecycle("MANAGED"),
+				SourceTransitDecryptionType: types.EndpointEncryptionType("SECRETS_MANAGER"),
+				SourceTransitDecryption: &types.EndpointEncryptionConfigurationMemberSecretsManager{
+					Value: types.SecretsManagerEndpointEncryptionConfiguration{
+						EncryptionSecretType: types.EndpointEncryptionSecretType("AES_128_KEY"),
+						EncryptionSecret: &types.EndpointEncryptionSecretConfiguration{
+							SecretArn: ptr.String("__SecretArn__"),
+						},
 					},
 				},
-				Protocol: types.RouterInputProtocol("RTP"),
 			},
 		},
 		MaximumBitrate:   ptr.Int64(1),
@@ -10731,8 +13211,43 @@ func TestCheckResponseSnapshot_Error_RouterOutputServiceQuotaExceededException(t
 		},
 		FabricConfiguration: &types.FabricConfiguration{
 			RecoveryLatencyMode: types.FabricLatencyMode("BALANCED"),
+			SwitchingMode:       types.FabricSwitchingMode("IMMEDIATE"),
+			SwitchingConfiguration: &types.FabricSwitchingConfigurationMemberImmediate{
+				Value: types.ImmediateFabricSwitchingConfiguration{},
+			},
 		},
 		ClientToken: ptr.String("__ClientToken__"),
+		Processors: &types.RouterOutputProcessors{
+			SingleProgramTransportStreamPidMap: &types.SingleProgramTransportStreamPidMapConfiguration{
+				Rules: []types.PidMapRule{
+					{
+						MatchExpression: ptr.String("__MatchExpression__"),
+						Action:          ptr.String("__Action__"),
+					},
+					{
+						MatchExpression: ptr.String("__MatchExpression__"),
+						Action:          ptr.String("__Action__"),
+					},
+				},
+				DefaultAction: ptr.String("__DefaultAction__"),
+				TransportStreamId: &types.TransportStreamIdConfigurationMemberPassthrough{
+					Value: types.Passthrough{},
+				},
+				ProgramNumber: &types.ProgramNumberConfigurationMemberPassthrough{
+					Value: types.Passthrough{},
+				},
+				ProgramMapTablePid: &types.ProgramMapTablePidConfigurationMemberPassthrough{
+					Value: types.Passthrough{},
+				},
+				ProgramClockReferencePid: &types.ProgramClockReferencePidConfigurationMemberPassthrough{
+					Value: types.Passthrough{},
+				},
+				Auto: &types.AutoPidMapConfiguration{
+					StartPid:       ptr.Int32(1),
+					PidsPerProgram: ptr.Int32(1),
+				},
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -10792,6 +13307,63 @@ func TestCheckResponseSnapshot_Error_ServiceUnavailableException(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("error response snapshot mismatch for %s: %v", "ServiceUnavailableException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_SourceEndpointServiceQuotaExceededException(t *testing.T) {
+	want := &types.SourceEndpointServiceQuotaExceededException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("SourceEndpointServiceQuotaExceededException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.RegisterSourceEndpoint(context.Background(), &RegisterSourceEndpointInput{
+		RegionName:  ptr.String("__RegionName__"),
+		Description: ptr.String("__Description__"),
+		Configuration: &types.SourceEndpointConfigurationMemberStandard{
+			Value: types.StandardSourceEndpointConfiguration{
+				Name: ptr.String("__Name__"),
+				SourceNetworkingConfiguration: &types.StandardSourceEndpointNetworkingConfigurationMemberPublic{
+					Value: types.PublicSourceEndpointNetworkingConfiguration{
+						SourceAllowRules: []types.PublicSourceEndpointNetworkingConfigurationAllowRule{
+							{
+								Cidr: ptr.String("__Cidr__"),
+							},
+							{
+								Cidr: ptr.String("__Cidr__"),
+							},
+						},
+					},
+				},
+				ProtocolConfiguration: &types.StandardSourceEndpointProtocolConfigurationMemberRist{
+					Value: types.RistStandardSourceEndpointConfiguration{
+						DestinationIngestPort:       ptr.Int32(1),
+						RecoveryLatencyMilliseconds: ptr.Int64(1),
+					},
+				},
+				SourceNetworkingType: types.SourceEndpointNetworkingType("PUBLIC"),
+				Protocol:             types.SourceEndpointProtocol("RTP"),
+			},
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.SourceEndpointServiceQuotaExceededException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.SourceEndpointServiceQuotaExceededException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "SourceEndpointServiceQuotaExceededException.error", err)
 	}
 }
 

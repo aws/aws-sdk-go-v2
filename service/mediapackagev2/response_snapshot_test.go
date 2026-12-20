@@ -451,6 +451,13 @@ func TestCheckResponseSnapshot_CreateOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				StartTag: &types.StartTag{
 					TimeOffset: ptr.Float32(1.0),
@@ -476,6 +483,13 @@ func TestCheckResponseSnapshot_CreateOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				StartTag: &types.StartTag{
 					TimeOffset: ptr.Float32(1.0),
@@ -503,6 +517,13 @@ func TestCheckResponseSnapshot_CreateOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				StartTag: &types.StartTag{
 					TimeOffset: ptr.Float32(1.0),
@@ -528,6 +549,13 @@ func TestCheckResponseSnapshot_CreateOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				StartTag: &types.StartTag{
 					TimeOffset: ptr.Float32(1.0),
@@ -549,6 +577,13 @@ func TestCheckResponseSnapshot_CreateOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				MinUpdatePeriodSeconds:            ptr.Int32(1),
 				MinBufferTimeSeconds:              ptr.Int32(1),
@@ -609,8 +644,9 @@ func TestCheckResponseSnapshot_CreateOriginEndpoint(t *testing.T) {
 						},
 					},
 				},
-				Compactness:          types.DashCompactness("STANDARD"),
-				AudioTimelinePattern: types.DashAudioTimelinePattern("NONE"),
+				Compactness:            types.DashCompactness("STANDARD"),
+				BandwidthReportingMode: types.DashBandwidthReportingMode("AVERAGE"),
+				AudioTimelinePattern:   types.DashAudioTimelinePattern("NONE"),
 				SubtitleConfiguration: &types.DashSubtitleConfiguration{
 					TtmlConfiguration: &types.DashTtmlConfiguration{
 						TtmlProfile: types.DashTtmlProfile("IMSC_1"),
@@ -632,6 +668,13 @@ func TestCheckResponseSnapshot_CreateOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				MinUpdatePeriodSeconds:            ptr.Int32(1),
 				MinBufferTimeSeconds:              ptr.Int32(1),
@@ -692,8 +735,9 @@ func TestCheckResponseSnapshot_CreateOriginEndpoint(t *testing.T) {
 						},
 					},
 				},
-				Compactness:          types.DashCompactness("STANDARD"),
-				AudioTimelinePattern: types.DashAudioTimelinePattern("NONE"),
+				Compactness:            types.DashCompactness("STANDARD"),
+				BandwidthReportingMode: types.DashBandwidthReportingMode("AVERAGE"),
+				AudioTimelinePattern:   types.DashAudioTimelinePattern("NONE"),
 				SubtitleConfiguration: &types.DashSubtitleConfiguration{
 					TtmlConfiguration: &types.DashTtmlConfiguration{
 						TtmlProfile: types.DashTtmlProfile("IMSC_1"),
@@ -716,6 +760,13 @@ func TestCheckResponseSnapshot_CreateOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				ManifestWindowSeconds: ptr.Int32(1),
 				ManifestLayout:        types.MssManifestLayout("FULL"),
@@ -730,6 +781,13 @@ func TestCheckResponseSnapshot_CreateOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				ManifestWindowSeconds: ptr.Int32(1),
 				ManifestLayout:        types.MssManifestLayout("FULL"),
@@ -832,6 +890,13 @@ func TestCheckResponseSnapshot_CreateOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				UrlEncodeChildManifest: ptr.Bool(true),
 				UriPathType:            types.UriPathType("LEAF"),
@@ -856,6 +921,13 @@ func TestCheckResponseSnapshot_CreateOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				UrlEncodeChildManifest: ptr.Bool(true),
 				UriPathType:            types.UriPathType("LEAF"),
@@ -882,6 +954,13 @@ func TestCheckResponseSnapshot_CreateOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				UrlEncodeChildManifest: ptr.Bool(true),
 				UriPathType:            types.UriPathType("LEAF"),
@@ -906,6 +985,13 @@ func TestCheckResponseSnapshot_CreateOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				UrlEncodeChildManifest: ptr.Bool(true),
 				UriPathType:            types.UriPathType("LEAF"),
@@ -922,6 +1008,13 @@ func TestCheckResponseSnapshot_CreateOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				MinUpdatePeriodSeconds:            ptr.Int32(1),
 				MinBufferTimeSeconds:              ptr.Int32(1),
@@ -982,8 +1075,9 @@ func TestCheckResponseSnapshot_CreateOriginEndpoint(t *testing.T) {
 						},
 					},
 				},
-				Compactness:          types.DashCompactness("STANDARD"),
-				AudioTimelinePattern: types.DashAudioTimelinePattern("NONE"),
+				Compactness:            types.DashCompactness("STANDARD"),
+				BandwidthReportingMode: types.DashBandwidthReportingMode("AVERAGE"),
+				AudioTimelinePattern:   types.DashAudioTimelinePattern("NONE"),
 				SubtitleConfiguration: &types.DashSubtitleConfiguration{
 					TtmlConfiguration: &types.DashTtmlConfiguration{
 						TtmlProfile: types.DashTtmlProfile("IMSC_1"),
@@ -1004,6 +1098,13 @@ func TestCheckResponseSnapshot_CreateOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				MinUpdatePeriodSeconds:            ptr.Int32(1),
 				MinBufferTimeSeconds:              ptr.Int32(1),
@@ -1064,8 +1165,9 @@ func TestCheckResponseSnapshot_CreateOriginEndpoint(t *testing.T) {
 						},
 					},
 				},
-				Compactness:          types.DashCompactness("STANDARD"),
-				AudioTimelinePattern: types.DashAudioTimelinePattern("NONE"),
+				Compactness:            types.DashCompactness("STANDARD"),
+				BandwidthReportingMode: types.DashBandwidthReportingMode("AVERAGE"),
+				AudioTimelinePattern:   types.DashAudioTimelinePattern("NONE"),
 				SubtitleConfiguration: &types.DashSubtitleConfiguration{
 					TtmlConfiguration: &types.DashTtmlConfiguration{
 						TtmlProfile: types.DashTtmlProfile("IMSC_1"),
@@ -1088,6 +1190,13 @@ func TestCheckResponseSnapshot_CreateOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				ManifestLayout: types.MssManifestLayout("FULL"),
 			},
@@ -1101,6 +1210,13 @@ func TestCheckResponseSnapshot_CreateOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				ManifestLayout: types.MssManifestLayout("FULL"),
 			},
@@ -1513,6 +1629,13 @@ func TestCheckResponseSnapshot_GetOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				StartTag: &types.StartTag{
 					TimeOffset: ptr.Float32(1.0),
@@ -1538,6 +1661,13 @@ func TestCheckResponseSnapshot_GetOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				StartTag: &types.StartTag{
 					TimeOffset: ptr.Float32(1.0),
@@ -1565,6 +1695,13 @@ func TestCheckResponseSnapshot_GetOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				StartTag: &types.StartTag{
 					TimeOffset: ptr.Float32(1.0),
@@ -1590,6 +1727,13 @@ func TestCheckResponseSnapshot_GetOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				StartTag: &types.StartTag{
 					TimeOffset: ptr.Float32(1.0),
@@ -1611,6 +1755,13 @@ func TestCheckResponseSnapshot_GetOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				MinUpdatePeriodSeconds:            ptr.Int32(1),
 				MinBufferTimeSeconds:              ptr.Int32(1),
@@ -1671,8 +1822,9 @@ func TestCheckResponseSnapshot_GetOriginEndpoint(t *testing.T) {
 						},
 					},
 				},
-				Compactness:          types.DashCompactness("STANDARD"),
-				AudioTimelinePattern: types.DashAudioTimelinePattern("NONE"),
+				Compactness:            types.DashCompactness("STANDARD"),
+				BandwidthReportingMode: types.DashBandwidthReportingMode("AVERAGE"),
+				AudioTimelinePattern:   types.DashAudioTimelinePattern("NONE"),
 				SubtitleConfiguration: &types.DashSubtitleConfiguration{
 					TtmlConfiguration: &types.DashTtmlConfiguration{
 						TtmlProfile: types.DashTtmlProfile("IMSC_1"),
@@ -1694,6 +1846,13 @@ func TestCheckResponseSnapshot_GetOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				MinUpdatePeriodSeconds:            ptr.Int32(1),
 				MinBufferTimeSeconds:              ptr.Int32(1),
@@ -1754,8 +1913,9 @@ func TestCheckResponseSnapshot_GetOriginEndpoint(t *testing.T) {
 						},
 					},
 				},
-				Compactness:          types.DashCompactness("STANDARD"),
-				AudioTimelinePattern: types.DashAudioTimelinePattern("NONE"),
+				Compactness:            types.DashCompactness("STANDARD"),
+				BandwidthReportingMode: types.DashBandwidthReportingMode("AVERAGE"),
+				AudioTimelinePattern:   types.DashAudioTimelinePattern("NONE"),
 				SubtitleConfiguration: &types.DashSubtitleConfiguration{
 					TtmlConfiguration: &types.DashTtmlConfiguration{
 						TtmlProfile: types.DashTtmlProfile("IMSC_1"),
@@ -1778,6 +1938,13 @@ func TestCheckResponseSnapshot_GetOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				ManifestWindowSeconds: ptr.Int32(1),
 				ManifestLayout:        types.MssManifestLayout("FULL"),
@@ -1792,6 +1959,13 @@ func TestCheckResponseSnapshot_GetOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				ManifestWindowSeconds: ptr.Int32(1),
 				ManifestLayout:        types.MssManifestLayout("FULL"),
@@ -2640,6 +2814,13 @@ func TestCheckResponseSnapshot_UpdateOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				StartTag: &types.StartTag{
 					TimeOffset: ptr.Float32(1.0),
@@ -2665,6 +2846,13 @@ func TestCheckResponseSnapshot_UpdateOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				StartTag: &types.StartTag{
 					TimeOffset: ptr.Float32(1.0),
@@ -2692,6 +2880,13 @@ func TestCheckResponseSnapshot_UpdateOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				StartTag: &types.StartTag{
 					TimeOffset: ptr.Float32(1.0),
@@ -2717,6 +2912,13 @@ func TestCheckResponseSnapshot_UpdateOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				StartTag: &types.StartTag{
 					TimeOffset: ptr.Float32(1.0),
@@ -2737,6 +2939,13 @@ func TestCheckResponseSnapshot_UpdateOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				ManifestWindowSeconds: ptr.Int32(1),
 				ManifestLayout:        types.MssManifestLayout("FULL"),
@@ -2751,6 +2960,13 @@ func TestCheckResponseSnapshot_UpdateOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				ManifestWindowSeconds: ptr.Int32(1),
 				ManifestLayout:        types.MssManifestLayout("FULL"),
@@ -2780,6 +2996,13 @@ func TestCheckResponseSnapshot_UpdateOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				MinUpdatePeriodSeconds:            ptr.Int32(1),
 				MinBufferTimeSeconds:              ptr.Int32(1),
@@ -2840,8 +3063,9 @@ func TestCheckResponseSnapshot_UpdateOriginEndpoint(t *testing.T) {
 						},
 					},
 				},
-				Compactness:          types.DashCompactness("STANDARD"),
-				AudioTimelinePattern: types.DashAudioTimelinePattern("NONE"),
+				Compactness:            types.DashCompactness("STANDARD"),
+				BandwidthReportingMode: types.DashBandwidthReportingMode("AVERAGE"),
+				AudioTimelinePattern:   types.DashAudioTimelinePattern("NONE"),
 				SubtitleConfiguration: &types.DashSubtitleConfiguration{
 					TtmlConfiguration: &types.DashTtmlConfiguration{
 						TtmlProfile: types.DashTtmlProfile("IMSC_1"),
@@ -2863,6 +3087,13 @@ func TestCheckResponseSnapshot_UpdateOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				MinUpdatePeriodSeconds:            ptr.Int32(1),
 				MinBufferTimeSeconds:              ptr.Int32(1),
@@ -2923,8 +3154,9 @@ func TestCheckResponseSnapshot_UpdateOriginEndpoint(t *testing.T) {
 						},
 					},
 				},
-				Compactness:          types.DashCompactness("STANDARD"),
-				AudioTimelinePattern: types.DashAudioTimelinePattern("NONE"),
+				Compactness:            types.DashCompactness("STANDARD"),
+				BandwidthReportingMode: types.DashBandwidthReportingMode("AVERAGE"),
+				AudioTimelinePattern:   types.DashAudioTimelinePattern("NONE"),
 				SubtitleConfiguration: &types.DashSubtitleConfiguration{
 					TtmlConfiguration: &types.DashTtmlConfiguration{
 						TtmlProfile: types.DashTtmlProfile("IMSC_1"),
@@ -3020,6 +3252,13 @@ func TestCheckResponseSnapshot_UpdateOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				UrlEncodeChildManifest: ptr.Bool(true),
 				UriPathType:            types.UriPathType("LEAF"),
@@ -3044,6 +3283,13 @@ func TestCheckResponseSnapshot_UpdateOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				UrlEncodeChildManifest: ptr.Bool(true),
 				UriPathType:            types.UriPathType("LEAF"),
@@ -3070,6 +3316,13 @@ func TestCheckResponseSnapshot_UpdateOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				UrlEncodeChildManifest: ptr.Bool(true),
 				UriPathType:            types.UriPathType("LEAF"),
@@ -3094,6 +3347,13 @@ func TestCheckResponseSnapshot_UpdateOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				UrlEncodeChildManifest: ptr.Bool(true),
 				UriPathType:            types.UriPathType("LEAF"),
@@ -3110,6 +3370,13 @@ func TestCheckResponseSnapshot_UpdateOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				MinUpdatePeriodSeconds:            ptr.Int32(1),
 				MinBufferTimeSeconds:              ptr.Int32(1),
@@ -3170,8 +3437,9 @@ func TestCheckResponseSnapshot_UpdateOriginEndpoint(t *testing.T) {
 						},
 					},
 				},
-				Compactness:          types.DashCompactness("STANDARD"),
-				AudioTimelinePattern: types.DashAudioTimelinePattern("NONE"),
+				Compactness:            types.DashCompactness("STANDARD"),
+				BandwidthReportingMode: types.DashBandwidthReportingMode("AVERAGE"),
+				AudioTimelinePattern:   types.DashAudioTimelinePattern("NONE"),
 				SubtitleConfiguration: &types.DashSubtitleConfiguration{
 					TtmlConfiguration: &types.DashTtmlConfiguration{
 						TtmlProfile: types.DashTtmlProfile("IMSC_1"),
@@ -3192,6 +3460,13 @@ func TestCheckResponseSnapshot_UpdateOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				MinUpdatePeriodSeconds:            ptr.Int32(1),
 				MinBufferTimeSeconds:              ptr.Int32(1),
@@ -3252,8 +3527,9 @@ func TestCheckResponseSnapshot_UpdateOriginEndpoint(t *testing.T) {
 						},
 					},
 				},
-				Compactness:          types.DashCompactness("STANDARD"),
-				AudioTimelinePattern: types.DashAudioTimelinePattern("NONE"),
+				Compactness:            types.DashCompactness("STANDARD"),
+				BandwidthReportingMode: types.DashBandwidthReportingMode("AVERAGE"),
+				AudioTimelinePattern:   types.DashAudioTimelinePattern("NONE"),
 				SubtitleConfiguration: &types.DashSubtitleConfiguration{
 					TtmlConfiguration: &types.DashTtmlConfiguration{
 						TtmlProfile: types.DashTtmlProfile("IMSC_1"),
@@ -3276,6 +3552,13 @@ func TestCheckResponseSnapshot_UpdateOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				ManifestLayout: types.MssManifestLayout("FULL"),
 			},
@@ -3289,6 +3572,13 @@ func TestCheckResponseSnapshot_UpdateOriginEndpoint(t *testing.T) {
 					End:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					TimeDelaySeconds: ptr.Int32(1),
 					ClipStartTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					Multiview: &types.MultiviewFilterConfiguration{
+						Layout: types.MultiviewLayoutType("LAYOUT_2EH"),
+						Sources: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				ManifestLayout: types.MssManifestLayout("FULL"),
 			},

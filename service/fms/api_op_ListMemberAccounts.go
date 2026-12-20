@@ -88,7 +88,9 @@ func (v *ListMemberAccountsOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ListMemberAccountsOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeMemberAccounts(s, schemas.ListMemberAccountsResponse_MemberAccounts, v.MemberAccounts)
+	if v.MemberAccounts != nil {
+		serializeMemberAccounts(s, schemas.ListMemberAccountsResponse_MemberAccounts, v.MemberAccounts)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListMemberAccountsResponse_NextToken, *v.NextToken)
 	}
@@ -120,6 +122,9 @@ func (c *Client) addOperationListMemberAccountsMiddlewares(stack *middleware.Sta
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

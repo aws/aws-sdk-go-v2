@@ -7,10 +7,10 @@ package networkfirewall
 import (
 	"bytes"
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"github.com/aws/aws-sdk-go-v2/service/networkfirewall/types"
+	smithycbor "github.com/aws/smithy-go/encoding/cbor"
 	smithyendpoints "github.com/aws/smithy-go/endpoints"
 	"github.com/aws/smithy-go/middleware"
 	"github.com/aws/smithy-go/ptr"
@@ -185,25 +185,12 @@ func serdeBodyEqual(got, expected []byte) bool {
 	if len(got) == 0 || len(expected) == 0 {
 		return bytes.Equal(got, expected)
 	}
-	gv, gok := serdeDecodeJSON(got)
-	ev, eok := serdeDecodeJSON(expected)
-	if !gok || !eok {
+	gv, gerr := smithycbor.Decode(got)
+	ev, eerr := smithycbor.Decode(expected)
+	if gerr != nil || eerr != nil {
 		return bytes.Equal(got, expected)
 	}
 	return reflect.DeepEqual(gv, ev)
-}
-
-// serdeDecodeJSON decodes a body for structural comparison. Numbers are kept as
-// json.Number rather than float64 so a large int64 doesn't lose precision (which would
-// mask a real difference) and so numeric formatting differences still show up.
-func serdeDecodeJSON(b []byte) (any, bool) {
-	d := json.NewDecoder(bytes.NewReader(b))
-	d.UseNumber()
-	var v any
-	if err := d.Decode(&v); err != nil {
-		return nil, false
-	}
-	return v, true
 }
 func TestCheckRequestSnapshot_AcceptNetworkFirewallTransitGatewayAttachment(t *testing.T) {
 	input := &AcceptNetworkFirewallTransitGatewayAttachmentInput{
@@ -245,6 +232,7 @@ func TestCheckRequestSnapshot_AssociateAvailabilityZones(t *testing.T) {
 				AvailabilityZone: ptr.String("__AvailabilityZone__"),
 			},
 		},
+		FirewallType: types.FirewallType("FIREWALL"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -275,6 +263,7 @@ func TestCheckRequestSnapshot_AssociateFirewallPolicy(t *testing.T) {
 		FirewallArn:       ptr.String("__FirewallArn__"),
 		FirewallName:      ptr.String("__FirewallName__"),
 		FirewallPolicyArn: ptr.String("__FirewallPolicyArn__"),
+		FirewallType:      types.FirewallType("FIREWALL"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -314,6 +303,30 @@ func TestCheckRequestSnapshot_AssociateSubnets(t *testing.T) {
 				IPAddressType: types.IPAddressType("DUALSTACK"),
 			},
 		},
+		NatGatewayCreateMappings: []types.NatGatewayCreateMapping{
+			{
+				SubnetId: ptr.String("__SubnetId__"),
+				AllocationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				PrivateIps: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				SubnetId: ptr.String("__SubnetId__"),
+				AllocationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				PrivateIps: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -338,45 +351,6 @@ func TestCheckRequestSnapshot_AssociateSubnets(t *testing.T) {
 	}
 }
 
-func TestCheckRequestSnapshot_AttachRuleGroupsToProxyConfiguration(t *testing.T) {
-	input := &AttachRuleGroupsToProxyConfigurationInput{
-		ProxyConfigurationName: ptr.String("__ProxyConfigurationName__"),
-		ProxyConfigurationArn:  ptr.String("__ProxyConfigurationArn__"),
-		RuleGroups: []types.ProxyRuleGroupAttachment{
-			{
-				ProxyRuleGroupName: ptr.String("__ProxyRuleGroupName__"),
-				InsertPosition:     ptr.Int32(1),
-			},
-			{
-				ProxyRuleGroupName: ptr.String("__ProxyRuleGroupName__"),
-				InsertPosition:     ptr.Int32(1),
-			},
-		},
-		UpdateToken: ptr.String("__UpdateToken__"),
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.AttachRuleGroupsToProxyConfiguration(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AttachRuleGroupsToProxyConfiguration"); err != nil {
-		t.Fatal(err)
-	}
-}
-
 func TestCheckRequestSnapshot_CreateContainerAssociation(t *testing.T) {
 	input := &CreateContainerAssociationInput{
 		ContainerAssociationName: ptr.String("__ContainerAssociationName__"),
@@ -395,6 +369,36 @@ func TestCheckRequestSnapshot_CreateContainerAssociation(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
+				AttributeFilterGroups: []types.ContainerAttributeFilterGroup{
+					{
+						AttributeFilters: []types.ContainerAttributePredicate{
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+						},
+					},
+					{
+						AttributeFilters: []types.ContainerAttributePredicate{
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+						},
+					},
+				},
 			},
 			{
 				ClusterArn: ptr.String("__ClusterArn__"),
@@ -406,6 +410,36 @@ func TestCheckRequestSnapshot_CreateContainerAssociation(t *testing.T) {
 					{
 						Key:   ptr.String("__Key__"),
 						Value: ptr.String("__Value__"),
+					},
+				},
+				AttributeFilterGroups: []types.ContainerAttributeFilterGroup{
+					{
+						AttributeFilters: []types.ContainerAttributePredicate{
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+						},
+					},
+					{
+						AttributeFilters: []types.ContainerAttributePredicate{
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+						},
 					},
 				},
 			},
@@ -491,12 +525,31 @@ func TestCheckRequestSnapshot_CreateFirewall(t *testing.T) {
 			},
 		},
 		AvailabilityZoneChangeProtection: true,
-		NatGatewayMappings: []types.NatGatewayMapping{
+		IgwFirewallConfiguration: &types.IgwFirewallConfiguration{
+			EnforcementMode: types.EnforcementMode("POLICY_CONTROLLED"),
+		},
+		NatGatewayCreateMappings: []types.NatGatewayCreateMapping{
 			{
-				NatGatewayId: ptr.String("__NatGatewayId__"),
+				SubnetId: ptr.String("__SubnetId__"),
+				AllocationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				PrivateIps: []string{
+					"__Member__",
+					"__Member__",
+				},
 			},
 			{
-				NatGatewayId: ptr.String("__NatGatewayId__"),
+				SubnetId: ptr.String("__SubnetId__"),
+				AllocationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				PrivateIps: []string{
+					"__Member__",
+					"__Member__",
+				},
 			},
 		},
 		ProxySettings: &types.ProxySettings{
@@ -510,8 +563,9 @@ func TestCheckRequestSnapshot_CreateFirewall(t *testing.T) {
 					Type: types.ListenerPropertyType("HTTP"),
 				},
 			},
+			CertificateArn: ptr.String("__CertificateArn__"),
+			DomainName:     ptr.String("__DomainName__"),
 		},
-		NoSourcePreservation: true,
 		VpcEndpoint: &types.VpcEndpoint{
 			VpcId: ptr.String("__VpcId__"),
 			SubnetMappings: []types.SubnetMapping{
@@ -525,6 +579,7 @@ func TestCheckRequestSnapshot_CreateFirewall(t *testing.T) {
 				},
 			},
 		},
+		TransparentFilteringNatScope: types.TransparentFilteringNatScope("NAT_ALL"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -644,6 +699,27 @@ func TestCheckRequestSnapshot_CreateFirewallPolicy(t *testing.T) {
 				},
 			},
 			EnableTLSSessionHolding: ptr.Bool(true),
+			Route53ResolvedIPValidation: &types.Route53ResolvedIPValidation{
+				Action:                   types.Route53ResolvedIPValidationAction("REJECT"),
+				DNSFirewallRuleGroupId:   ptr.String("__DNSFirewallRuleGroupId__"),
+				DNSExpiryExceptionPolicy: types.DNSExpiryExceptionPolicy("REJECT"),
+				BypassDestinationValidationIPRanges: []types.Address{
+					{
+						AddressDefinition: ptr.String("__AddressDefinition__"),
+					},
+					{
+						AddressDefinition: ptr.String("__AddressDefinition__"),
+					},
+				},
+				SourceIPRanges: []types.Address{
+					{
+						AddressDefinition: ptr.String("__AddressDefinition__"),
+					},
+					{
+						AddressDefinition: ptr.String("__AddressDefinition__"),
+					},
+				},
+			},
 		},
 		Description: ptr.String("__Description__"),
 		Tags: []types.Tag{
@@ -685,26 +761,386 @@ func TestCheckRequestSnapshot_CreateFirewallPolicy(t *testing.T) {
 	}
 }
 
-func TestCheckRequestSnapshot_CreateProxy(t *testing.T) {
-	input := &CreateProxyInput{
-		ProxyName:              ptr.String("__ProxyName__"),
-		NatGatewayId:           ptr.String("__NatGatewayId__"),
-		ProxyConfigurationName: ptr.String("__ProxyConfigurationName__"),
-		ProxyConfigurationArn:  ptr.String("__ProxyConfigurationArn__"),
-		ListenerProperties: []types.ListenerPropertyRequest{
-			{
-				Port: ptr.Int32(1),
-				Type: types.ListenerPropertyType("HTTP"),
+func TestCheckRequestSnapshot_CreateFirewallPolicyV2(t *testing.T) {
+	input := &CreateFirewallPolicyV2Input{
+		FirewallPolicyV2Name: ptr.String("__FirewallPolicyV2Name__"),
+		FirewallPolicyV2: &types.FirewallPolicyV2{
+			FirewallRuleGroupEntries: []types.FirewallRuleGroupEntry{
+				{
+					Priority:    ptr.Int32(1),
+					ResourceArn: ptr.String("__ResourceArn__"),
+					InlineRuleGroup: &types.FirewallRuleGroup{
+						RulesSource: &types.FirewallRulesSource{
+							RulesString: ptr.String("__RulesString__"),
+							FirewallRules: []types.FirewallRule{
+								{
+									Action:      types.FirewallRuleAction("ACCEPT"),
+									ActionScope: types.ActionScope("FLOW"),
+									Hook:        types.HookKey("TCP_ALL"),
+									Protocol:    types.FirewallRuleProtocol("IP"),
+									SourceIPs:   ptr.String("__SourceIPs__"),
+									DestIPs:     ptr.String("__DestIPs__"),
+									SourcePorts: ptr.String("__SourcePorts__"),
+									DestPorts:   ptr.String("__DestPorts__"),
+									RuleOptions: []types.RuleOption{
+										{
+											Keyword: ptr.String("__Keyword__"),
+											Settings: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+										{
+											Keyword: ptr.String("__Keyword__"),
+											Settings: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+									},
+									AcceptPriorHooks: ptr.Bool(true),
+									AlertEnabled:     ptr.Bool(true),
+									BypassIPSEnabled: ptr.Bool(true),
+									RuleMetadata: &types.RuleMetadata{
+										RuleEnabled:     ptr.Bool(true),
+										RuleDescription: ptr.String("__RuleDescription__"),
+									},
+								},
+								{
+									Action:      types.FirewallRuleAction("ACCEPT"),
+									ActionScope: types.ActionScope("FLOW"),
+									Hook:        types.HookKey("TCP_ALL"),
+									Protocol:    types.FirewallRuleProtocol("IP"),
+									SourceIPs:   ptr.String("__SourceIPs__"),
+									DestIPs:     ptr.String("__DestIPs__"),
+									SourcePorts: ptr.String("__SourcePorts__"),
+									DestPorts:   ptr.String("__DestPorts__"),
+									RuleOptions: []types.RuleOption{
+										{
+											Keyword: ptr.String("__Keyword__"),
+											Settings: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+										{
+											Keyword: ptr.String("__Keyword__"),
+											Settings: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+									},
+									AcceptPriorHooks: ptr.Bool(true),
+									AlertEnabled:     ptr.Bool(true),
+									BypassIPSEnabled: ptr.Bool(true),
+									RuleMetadata: &types.RuleMetadata{
+										RuleEnabled:     ptr.Bool(true),
+										RuleDescription: ptr.String("__RuleDescription__"),
+									},
+								},
+							},
+							RulesSourceList: &types.RulesSourceList{
+								Targets: []string{
+									"__Member__",
+									"__Member__",
+								},
+								TargetTypes: []types.TargetType{
+									types.TargetType("TLS_SNI"),
+									types.TargetType("TLS_SNI"),
+								},
+								GeneratedRulesType: types.GeneratedRulesType("ALLOWLIST"),
+							},
+						},
+						RuleVariables: &types.RuleVariables{
+							IPSets: map[string]types.IPSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							PortSets: map[string]types.PortSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							ContextSets: map[string]types.ContextSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+						ReferenceSets: &types.ReferenceSets{
+							IPSetReferences: map[string]types.IPSetReference{
+								"key0": {
+									ReferenceArn: ptr.String("__ReferenceArn__"),
+								},
+							},
+						},
+					},
+				},
+				{
+					Priority:    ptr.Int32(1),
+					ResourceArn: ptr.String("__ResourceArn__"),
+					InlineRuleGroup: &types.FirewallRuleGroup{
+						RulesSource: &types.FirewallRulesSource{
+							RulesString: ptr.String("__RulesString__"),
+							FirewallRules: []types.FirewallRule{
+								{
+									Action:      types.FirewallRuleAction("ACCEPT"),
+									ActionScope: types.ActionScope("FLOW"),
+									Hook:        types.HookKey("TCP_ALL"),
+									Protocol:    types.FirewallRuleProtocol("IP"),
+									SourceIPs:   ptr.String("__SourceIPs__"),
+									DestIPs:     ptr.String("__DestIPs__"),
+									SourcePorts: ptr.String("__SourcePorts__"),
+									DestPorts:   ptr.String("__DestPorts__"),
+									RuleOptions: []types.RuleOption{
+										{
+											Keyword: ptr.String("__Keyword__"),
+											Settings: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+										{
+											Keyword: ptr.String("__Keyword__"),
+											Settings: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+									},
+									AcceptPriorHooks: ptr.Bool(true),
+									AlertEnabled:     ptr.Bool(true),
+									BypassIPSEnabled: ptr.Bool(true),
+									RuleMetadata: &types.RuleMetadata{
+										RuleEnabled:     ptr.Bool(true),
+										RuleDescription: ptr.String("__RuleDescription__"),
+									},
+								},
+								{
+									Action:      types.FirewallRuleAction("ACCEPT"),
+									ActionScope: types.ActionScope("FLOW"),
+									Hook:        types.HookKey("TCP_ALL"),
+									Protocol:    types.FirewallRuleProtocol("IP"),
+									SourceIPs:   ptr.String("__SourceIPs__"),
+									DestIPs:     ptr.String("__DestIPs__"),
+									SourcePorts: ptr.String("__SourcePorts__"),
+									DestPorts:   ptr.String("__DestPorts__"),
+									RuleOptions: []types.RuleOption{
+										{
+											Keyword: ptr.String("__Keyword__"),
+											Settings: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+										{
+											Keyword: ptr.String("__Keyword__"),
+											Settings: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+									},
+									AcceptPriorHooks: ptr.Bool(true),
+									AlertEnabled:     ptr.Bool(true),
+									BypassIPSEnabled: ptr.Bool(true),
+									RuleMetadata: &types.RuleMetadata{
+										RuleEnabled:     ptr.Bool(true),
+										RuleDescription: ptr.String("__RuleDescription__"),
+									},
+								},
+							},
+							RulesSourceList: &types.RulesSourceList{
+								Targets: []string{
+									"__Member__",
+									"__Member__",
+								},
+								TargetTypes: []types.TargetType{
+									types.TargetType("TLS_SNI"),
+									types.TargetType("TLS_SNI"),
+								},
+								GeneratedRulesType: types.GeneratedRulesType("ALLOWLIST"),
+							},
+						},
+						RuleVariables: &types.RuleVariables{
+							IPSets: map[string]types.IPSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							PortSets: map[string]types.PortSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							ContextSets: map[string]types.ContextSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+						ReferenceSets: &types.ReferenceSets{
+							IPSetReferences: map[string]types.IPSetReference{
+								"key0": {
+									ReferenceArn: ptr.String("__ReferenceArn__"),
+								},
+							},
+						},
+					},
+				},
 			},
-			{
-				Port: ptr.Int32(1),
-				Type: types.ListenerPropertyType("HTTP"),
+			IpsRuleGroupEntries: []types.IpsRuleGroupEntry{
+				{
+					ResourceArn: ptr.String("__ResourceArn__"),
+					InlineRuleGroup: &types.IpsRuleGroup{
+						RulesSource: &types.IpsRulesSource{
+							RulesString: ptr.String("__RulesString__"),
+						},
+						RuleVariables: &types.RuleVariables{
+							IPSets: map[string]types.IPSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							PortSets: map[string]types.PortSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							ContextSets: map[string]types.ContextSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+						ReferenceSets: &types.ReferenceSets{
+							IPSetReferences: map[string]types.IPSetReference{
+								"key0": {
+									ReferenceArn: ptr.String("__ReferenceArn__"),
+								},
+							},
+						},
+					},
+					Override: &types.IpsRuleGroupOverride{
+						Action: types.OverrideAction("DROP_TO_ALERT"),
+					},
+				},
+				{
+					ResourceArn: ptr.String("__ResourceArn__"),
+					InlineRuleGroup: &types.IpsRuleGroup{
+						RulesSource: &types.IpsRulesSource{
+							RulesString: ptr.String("__RulesString__"),
+						},
+						RuleVariables: &types.RuleVariables{
+							IPSets: map[string]types.IPSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							PortSets: map[string]types.PortSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							ContextSets: map[string]types.ContextSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+						ReferenceSets: &types.ReferenceSets{
+							IPSetReferences: map[string]types.IPSetReference{
+								"key0": {
+									ReferenceArn: ptr.String("__ReferenceArn__"),
+								},
+							},
+						},
+					},
+					Override: &types.IpsRuleGroupOverride{
+						Action: types.OverrideAction("DROP_TO_ALERT"),
+					},
+				},
+			},
+			PolicyMode:            types.PolicyMode("ENFORCE"),
+			FirewallDefaultAction: types.PolicyDefaultAction("DROP"),
+			StatefulEngineOptions: &types.StatefulEngineOptionsV2{
+				StreamExceptionPolicy: types.StreamExceptionPolicyV2("DROP"),
+				FlowTimeouts: &types.FlowTimeouts{
+					TcpIdleTimeoutSeconds: ptr.Int32(1),
+				},
+			},
+			TLSInspectionConfigurationArn: ptr.String("__TLSInspectionConfigurationArn__"),
+			PolicyVariables: &types.PolicyVariables{
+				RuleVariables: map[string]types.IPSet{
+					"key0": {
+						Definition: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+			},
+			Route53ResolvedIPValidation: &types.Route53ResolvedIPValidation{
+				Action:                   types.Route53ResolvedIPValidationAction("REJECT"),
+				DNSFirewallRuleGroupId:   ptr.String("__DNSFirewallRuleGroupId__"),
+				DNSExpiryExceptionPolicy: types.DNSExpiryExceptionPolicy("REJECT"),
+				BypassDestinationValidationIPRanges: []types.Address{
+					{
+						AddressDefinition: ptr.String("__AddressDefinition__"),
+					},
+					{
+						AddressDefinition: ptr.String("__AddressDefinition__"),
+					},
+				},
+				SourceIPRanges: []types.Address{
+					{
+						AddressDefinition: ptr.String("__AddressDefinition__"),
+					},
+					{
+						AddressDefinition: ptr.String("__AddressDefinition__"),
+					},
+				},
 			},
 		},
-		TlsInterceptProperties: &types.TlsInterceptPropertiesRequest{
-			PcaArn:           ptr.String("__PcaArn__"),
-			TlsInterceptMode: types.TlsInterceptMode("ENABLED"),
-		},
+		Description: ptr.String("__Description__"),
 		Tags: []types.Tag{
 			{
 				Key:   ptr.String("__Key__"),
@@ -715,6 +1151,11 @@ func TestCheckRequestSnapshot_CreateProxy(t *testing.T) {
 				Value: ptr.String("__Value__"),
 			},
 		},
+		DryRun: true,
+		EncryptionConfiguration: &types.EncryptionConfiguration{
+			KeyId: ptr.String("__KeyId__"),
+			Type:  types.EncryptionType("CUSTOMER_KMS"),
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -722,7 +1163,7 @@ func TestCheckRequestSnapshot_CreateProxy(t *testing.T) {
 	rawQuery := ""
 	header := map[string][]string{}
 	svc := serdeNewClient()
-	_, err := svc.CreateProxy(context.Background(), input, func(o *Options) {
+	_, err := svc.CreateFirewallPolicyV2(context.Background(), input, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			stack.Initialize.Remove("OperationInputValidation")
 			stack.Serialize.Remove("RequestCompression")
@@ -734,422 +1175,7 @@ func TestCheckRequestSnapshot_CreateProxy(t *testing.T) {
 	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
 		t.Fatal(err)
 	}
-	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateProxy"); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestCheckRequestSnapshot_CreateProxyConfiguration(t *testing.T) {
-	input := &CreateProxyConfigurationInput{
-		ProxyConfigurationName: ptr.String("__ProxyConfigurationName__"),
-		Description:            ptr.String("__Description__"),
-		RuleGroupNames: []string{
-			"__Member__",
-			"__Member__",
-		},
-		RuleGroupArns: []string{
-			"__Member__",
-			"__Member__",
-		},
-		DefaultRulePhaseActions: &types.ProxyConfigDefaultRulePhaseActionsRequest{
-			PreDNS:       types.ProxyRulePhaseAction("ALLOW"),
-			PreREQUEST:   types.ProxyRulePhaseAction("ALLOW"),
-			PostRESPONSE: types.ProxyRulePhaseAction("ALLOW"),
-		},
-		Tags: []types.Tag{
-			{
-				Key:   ptr.String("__Key__"),
-				Value: ptr.String("__Value__"),
-			},
-			{
-				Key:   ptr.String("__Key__"),
-				Value: ptr.String("__Value__"),
-			},
-		},
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.CreateProxyConfiguration(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateProxyConfiguration"); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestCheckRequestSnapshot_CreateProxyRuleGroup(t *testing.T) {
-	input := &CreateProxyRuleGroupInput{
-		ProxyRuleGroupName: ptr.String("__ProxyRuleGroupName__"),
-		Description:        ptr.String("__Description__"),
-		Rules: &types.ProxyRulesByRequestPhase{
-			PreDNS: []types.ProxyRule{
-				{
-					ProxyRuleName: ptr.String("__ProxyRuleName__"),
-					Description:   ptr.String("__Description__"),
-					Action:        types.ProxyRulePhaseAction("ALLOW"),
-					Conditions: []types.ProxyRuleCondition{
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-					},
-				},
-				{
-					ProxyRuleName: ptr.String("__ProxyRuleName__"),
-					Description:   ptr.String("__Description__"),
-					Action:        types.ProxyRulePhaseAction("ALLOW"),
-					Conditions: []types.ProxyRuleCondition{
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-					},
-				},
-			},
-			PreREQUEST: []types.ProxyRule{
-				{
-					ProxyRuleName: ptr.String("__ProxyRuleName__"),
-					Description:   ptr.String("__Description__"),
-					Action:        types.ProxyRulePhaseAction("ALLOW"),
-					Conditions: []types.ProxyRuleCondition{
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-					},
-				},
-				{
-					ProxyRuleName: ptr.String("__ProxyRuleName__"),
-					Description:   ptr.String("__Description__"),
-					Action:        types.ProxyRulePhaseAction("ALLOW"),
-					Conditions: []types.ProxyRuleCondition{
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-					},
-				},
-			},
-			PostRESPONSE: []types.ProxyRule{
-				{
-					ProxyRuleName: ptr.String("__ProxyRuleName__"),
-					Description:   ptr.String("__Description__"),
-					Action:        types.ProxyRulePhaseAction("ALLOW"),
-					Conditions: []types.ProxyRuleCondition{
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-					},
-				},
-				{
-					ProxyRuleName: ptr.String("__ProxyRuleName__"),
-					Description:   ptr.String("__Description__"),
-					Action:        types.ProxyRulePhaseAction("ALLOW"),
-					Conditions: []types.ProxyRuleCondition{
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-					},
-				},
-			},
-		},
-		Tags: []types.Tag{
-			{
-				Key:   ptr.String("__Key__"),
-				Value: ptr.String("__Value__"),
-			},
-			{
-				Key:   ptr.String("__Key__"),
-				Value: ptr.String("__Value__"),
-			},
-		},
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.CreateProxyRuleGroup(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateProxyRuleGroup"); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestCheckRequestSnapshot_CreateProxyRules(t *testing.T) {
-	input := &CreateProxyRulesInput{
-		ProxyRuleGroupArn:  ptr.String("__ProxyRuleGroupArn__"),
-		ProxyRuleGroupName: ptr.String("__ProxyRuleGroupName__"),
-		Rules: &types.CreateProxyRulesByRequestPhase{
-			PreDNS: []types.CreateProxyRule{
-				{
-					ProxyRuleName: ptr.String("__ProxyRuleName__"),
-					Description:   ptr.String("__Description__"),
-					Action:        types.ProxyRulePhaseAction("ALLOW"),
-					Conditions: []types.ProxyRuleCondition{
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-					},
-					InsertPosition: ptr.Int32(1),
-				},
-				{
-					ProxyRuleName: ptr.String("__ProxyRuleName__"),
-					Description:   ptr.String("__Description__"),
-					Action:        types.ProxyRulePhaseAction("ALLOW"),
-					Conditions: []types.ProxyRuleCondition{
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-					},
-					InsertPosition: ptr.Int32(1),
-				},
-			},
-			PreREQUEST: []types.CreateProxyRule{
-				{
-					ProxyRuleName: ptr.String("__ProxyRuleName__"),
-					Description:   ptr.String("__Description__"),
-					Action:        types.ProxyRulePhaseAction("ALLOW"),
-					Conditions: []types.ProxyRuleCondition{
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-					},
-					InsertPosition: ptr.Int32(1),
-				},
-				{
-					ProxyRuleName: ptr.String("__ProxyRuleName__"),
-					Description:   ptr.String("__Description__"),
-					Action:        types.ProxyRulePhaseAction("ALLOW"),
-					Conditions: []types.ProxyRuleCondition{
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-					},
-					InsertPosition: ptr.Int32(1),
-				},
-			},
-			PostRESPONSE: []types.CreateProxyRule{
-				{
-					ProxyRuleName: ptr.String("__ProxyRuleName__"),
-					Description:   ptr.String("__Description__"),
-					Action:        types.ProxyRulePhaseAction("ALLOW"),
-					Conditions: []types.ProxyRuleCondition{
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-					},
-					InsertPosition: ptr.Int32(1),
-				},
-				{
-					ProxyRuleName: ptr.String("__ProxyRuleName__"),
-					Description:   ptr.String("__Description__"),
-					Action:        types.ProxyRulePhaseAction("ALLOW"),
-					Conditions: []types.ProxyRuleCondition{
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-					},
-					InsertPosition: ptr.Int32(1),
-				},
-			},
-		},
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.CreateProxyRules(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateProxyRules"); err != nil {
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateFirewallPolicyV2"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1168,6 +1194,14 @@ func TestCheckRequestSnapshot_CreateRuleGroup(t *testing.T) {
 					},
 				},
 				PortSets: map[string]types.PortSet{
+					"key0": {
+						Definition: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				ContextSets: map[string]types.ContextSet{
 					"key0": {
 						Definition: []string{
 							"__Member__",
@@ -1439,6 +1473,161 @@ func TestCheckRequestSnapshot_CreateRuleGroup(t *testing.T) {
 				RuleOrder: types.RuleOrder("DEFAULT_ACTION_ORDER"),
 			},
 		},
+		FirewallRuleGroup: &types.FirewallRuleGroup{
+			RulesSource: &types.FirewallRulesSource{
+				RulesString: ptr.String("__RulesString__"),
+				FirewallRules: []types.FirewallRule{
+					{
+						Action:      types.FirewallRuleAction("ACCEPT"),
+						ActionScope: types.ActionScope("FLOW"),
+						Hook:        types.HookKey("TCP_ALL"),
+						Protocol:    types.FirewallRuleProtocol("IP"),
+						SourceIPs:   ptr.String("__SourceIPs__"),
+						DestIPs:     ptr.String("__DestIPs__"),
+						SourcePorts: ptr.String("__SourcePorts__"),
+						DestPorts:   ptr.String("__DestPorts__"),
+						RuleOptions: []types.RuleOption{
+							{
+								Keyword: ptr.String("__Keyword__"),
+								Settings: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							{
+								Keyword: ptr.String("__Keyword__"),
+								Settings: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+						},
+						AcceptPriorHooks: ptr.Bool(true),
+						AlertEnabled:     ptr.Bool(true),
+						BypassIPSEnabled: ptr.Bool(true),
+						RuleMetadata: &types.RuleMetadata{
+							RuleEnabled:     ptr.Bool(true),
+							RuleDescription: ptr.String("__RuleDescription__"),
+						},
+					},
+					{
+						Action:      types.FirewallRuleAction("ACCEPT"),
+						ActionScope: types.ActionScope("FLOW"),
+						Hook:        types.HookKey("TCP_ALL"),
+						Protocol:    types.FirewallRuleProtocol("IP"),
+						SourceIPs:   ptr.String("__SourceIPs__"),
+						DestIPs:     ptr.String("__DestIPs__"),
+						SourcePorts: ptr.String("__SourcePorts__"),
+						DestPorts:   ptr.String("__DestPorts__"),
+						RuleOptions: []types.RuleOption{
+							{
+								Keyword: ptr.String("__Keyword__"),
+								Settings: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							{
+								Keyword: ptr.String("__Keyword__"),
+								Settings: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+						},
+						AcceptPriorHooks: ptr.Bool(true),
+						AlertEnabled:     ptr.Bool(true),
+						BypassIPSEnabled: ptr.Bool(true),
+						RuleMetadata: &types.RuleMetadata{
+							RuleEnabled:     ptr.Bool(true),
+							RuleDescription: ptr.String("__RuleDescription__"),
+						},
+					},
+				},
+				RulesSourceList: &types.RulesSourceList{
+					Targets: []string{
+						"__Member__",
+						"__Member__",
+					},
+					TargetTypes: []types.TargetType{
+						types.TargetType("TLS_SNI"),
+						types.TargetType("TLS_SNI"),
+					},
+					GeneratedRulesType: types.GeneratedRulesType("ALLOWLIST"),
+				},
+			},
+			RuleVariables: &types.RuleVariables{
+				IPSets: map[string]types.IPSet{
+					"key0": {
+						Definition: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				PortSets: map[string]types.PortSet{
+					"key0": {
+						Definition: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				ContextSets: map[string]types.ContextSet{
+					"key0": {
+						Definition: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+			},
+			ReferenceSets: &types.ReferenceSets{
+				IPSetReferences: map[string]types.IPSetReference{
+					"key0": {
+						ReferenceArn: ptr.String("__ReferenceArn__"),
+					},
+				},
+			},
+		},
+		IpsRuleGroup: &types.IpsRuleGroup{
+			RulesSource: &types.IpsRulesSource{
+				RulesString: ptr.String("__RulesString__"),
+			},
+			RuleVariables: &types.RuleVariables{
+				IPSets: map[string]types.IPSet{
+					"key0": {
+						Definition: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				PortSets: map[string]types.PortSet{
+					"key0": {
+						Definition: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				ContextSets: map[string]types.ContextSet{
+					"key0": {
+						Definition: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+			},
+			ReferenceSets: &types.ReferenceSets{
+				IPSetReferences: map[string]types.IPSetReference{
+					"key0": {
+						ReferenceArn: ptr.String("__ReferenceArn__"),
+					},
+				},
+			},
+		},
 		Rules:       ptr.String("__Rules__"),
 		Type:        types.RuleGroupType("STATELESS"),
 		Description: ptr.String("__Description__"),
@@ -1549,6 +1738,14 @@ func TestCheckRequestSnapshot_CreateTLSInspectionConfiguration(t *testing.T) {
 								1,
 								1,
 							},
+							DomainMatch: &types.DomainMatch{
+								Domains: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							DecryptionAction: types.DecryptionAction("DECRYPT"),
+							DeploymentMode:   types.TLSInspectionScopeDeploymentMode("TRANSPARENT_FIREWALL_ONLY"),
 						},
 						{
 							Sources: []types.Address{
@@ -1591,6 +1788,14 @@ func TestCheckRequestSnapshot_CreateTLSInspectionConfiguration(t *testing.T) {
 								1,
 								1,
 							},
+							DomainMatch: &types.DomainMatch{
+								Domains: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							DecryptionAction: types.DecryptionAction("DECRYPT"),
+							DeploymentMode:   types.TLSInspectionScopeDeploymentMode("TRANSPARENT_FIREWALL_ONLY"),
 						},
 					},
 					CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
@@ -1598,6 +1803,7 @@ func TestCheckRequestSnapshot_CreateTLSInspectionConfiguration(t *testing.T) {
 						RevokedStatusAction: types.RevocationCheckAction("PASS"),
 						UnknownStatusAction: types.RevocationCheckAction("PASS"),
 					},
+					DefaultDecryptionBehavior: types.DecryptionAction("DECRYPT"),
 				},
 				{
 					ServerCertificates: []types.ServerCertificate{
@@ -1650,6 +1856,14 @@ func TestCheckRequestSnapshot_CreateTLSInspectionConfiguration(t *testing.T) {
 								1,
 								1,
 							},
+							DomainMatch: &types.DomainMatch{
+								Domains: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							DecryptionAction: types.DecryptionAction("DECRYPT"),
+							DeploymentMode:   types.TLSInspectionScopeDeploymentMode("TRANSPARENT_FIREWALL_ONLY"),
 						},
 						{
 							Sources: []types.Address{
@@ -1692,6 +1906,14 @@ func TestCheckRequestSnapshot_CreateTLSInspectionConfiguration(t *testing.T) {
 								1,
 								1,
 							},
+							DomainMatch: &types.DomainMatch{
+								Domains: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							DecryptionAction: types.DecryptionAction("DECRYPT"),
+							DeploymentMode:   types.TLSInspectionScopeDeploymentMode("TRANSPARENT_FIREWALL_ONLY"),
 						},
 					},
 					CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
@@ -1699,6 +1921,7 @@ func TestCheckRequestSnapshot_CreateTLSInspectionConfiguration(t *testing.T) {
 						RevokedStatusAction: types.RevocationCheckAction("PASS"),
 						UnknownStatusAction: types.RevocationCheckAction("PASS"),
 					},
+					DefaultDecryptionBehavior: types.DecryptionAction("DECRYPT"),
 				},
 			},
 		},
@@ -1814,8 +2037,10 @@ func TestCheckRequestSnapshot_DeleteContainerAssociation(t *testing.T) {
 
 func TestCheckRequestSnapshot_DeleteFirewall(t *testing.T) {
 	input := &DeleteFirewallInput{
-		FirewallName: ptr.String("__FirewallName__"),
-		FirewallArn:  ptr.String("__FirewallArn__"),
+		FirewallName:                ptr.String("__FirewallName__"),
+		FirewallArn:                 ptr.String("__FirewallArn__"),
+		FirewallType:                types.FirewallType("FIREWALL"),
+		DeleteAssociatedNatGateways: true,
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1864,6 +2089,34 @@ func TestCheckRequestSnapshot_DeleteFirewallPolicy(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteFirewallPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteFirewallPolicyV2(t *testing.T) {
+	input := &DeleteFirewallPolicyV2Input{
+		FirewallPolicyV2Arn:  ptr.String("__FirewallPolicyV2Arn__"),
+		FirewallPolicyV2Name: ptr.String("__FirewallPolicyV2Name__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteFirewallPolicyV2(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteFirewallPolicyV2"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1920,94 +2173,6 @@ func TestCheckRequestSnapshot_DeleteProxy(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteProxy"); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestCheckRequestSnapshot_DeleteProxyConfiguration(t *testing.T) {
-	input := &DeleteProxyConfigurationInput{
-		ProxyConfigurationName: ptr.String("__ProxyConfigurationName__"),
-		ProxyConfigurationArn:  ptr.String("__ProxyConfigurationArn__"),
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.DeleteProxyConfiguration(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteProxyConfiguration"); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestCheckRequestSnapshot_DeleteProxyRuleGroup(t *testing.T) {
-	input := &DeleteProxyRuleGroupInput{
-		ProxyRuleGroupName: ptr.String("__ProxyRuleGroupName__"),
-		ProxyRuleGroupArn:  ptr.String("__ProxyRuleGroupArn__"),
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.DeleteProxyRuleGroup(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteProxyRuleGroup"); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestCheckRequestSnapshot_DeleteProxyRules(t *testing.T) {
-	input := &DeleteProxyRulesInput{
-		ProxyRuleGroupArn:  ptr.String("__ProxyRuleGroupArn__"),
-		ProxyRuleGroupName: ptr.String("__ProxyRuleGroupName__"),
-		Rules: []string{
-			"__Member__",
-			"__Member__",
-		},
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.DeleteProxyRules(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteProxyRules"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2155,6 +2320,7 @@ func TestCheckRequestSnapshot_DescribeFirewall(t *testing.T) {
 	input := &DescribeFirewallInput{
 		FirewallName: ptr.String("__FirewallName__"),
 		FirewallArn:  ptr.String("__FirewallArn__"),
+		FirewallType: types.FirewallType("FIREWALL"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2234,10 +2400,40 @@ func TestCheckRequestSnapshot_DescribeFirewallPolicy(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DescribeFirewallPolicyV2(t *testing.T) {
+	input := &DescribeFirewallPolicyV2Input{
+		FirewallPolicyV2Arn:  ptr.String("__FirewallPolicyV2Arn__"),
+		FirewallPolicyV2Name: ptr.String("__FirewallPolicyV2Name__"),
+		RuleOutputFormat:     types.RuleOutputFormat("FIREWALL_RULES"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeFirewallPolicyV2(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeFirewallPolicyV2"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DescribeFlowOperation(t *testing.T) {
 	input := &DescribeFlowOperationInput{
 		FirewallArn:               ptr.String("__FirewallArn__"),
 		AvailabilityZone:          ptr.String("__AvailabilityZone__"),
+		AvailabilityZoneId:        ptr.String("__AvailabilityZoneId__"),
 		VpcEndpointAssociationArn: ptr.String("__VpcEndpointAssociationArn__"),
 		VpcEndpointId:             ptr.String("__VpcEndpointId__"),
 		FlowOperationId:           ptr.String("__FlowOperationId__"),
@@ -2269,6 +2465,7 @@ func TestCheckRequestSnapshot_DescribeLoggingConfiguration(t *testing.T) {
 	input := &DescribeLoggingConfigurationInput{
 		FirewallArn:  ptr.String("__FirewallArn__"),
 		FirewallName: ptr.String("__FirewallName__"),
+		FirewallType: types.FirewallType("FIREWALL"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2321,91 +2518,6 @@ func TestCheckRequestSnapshot_DescribeProxy(t *testing.T) {
 	}
 }
 
-func TestCheckRequestSnapshot_DescribeProxyConfiguration(t *testing.T) {
-	input := &DescribeProxyConfigurationInput{
-		ProxyConfigurationName: ptr.String("__ProxyConfigurationName__"),
-		ProxyConfigurationArn:  ptr.String("__ProxyConfigurationArn__"),
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.DescribeProxyConfiguration(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeProxyConfiguration"); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestCheckRequestSnapshot_DescribeProxyRule(t *testing.T) {
-	input := &DescribeProxyRuleInput{
-		ProxyRuleName:      ptr.String("__ProxyRuleName__"),
-		ProxyRuleGroupName: ptr.String("__ProxyRuleGroupName__"),
-		ProxyRuleGroupArn:  ptr.String("__ProxyRuleGroupArn__"),
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.DescribeProxyRule(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeProxyRule"); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestCheckRequestSnapshot_DescribeProxyRuleGroup(t *testing.T) {
-	input := &DescribeProxyRuleGroupInput{
-		ProxyRuleGroupName: ptr.String("__ProxyRuleGroupName__"),
-		ProxyRuleGroupArn:  ptr.String("__ProxyRuleGroupArn__"),
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.DescribeProxyRuleGroup(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeProxyRuleGroup"); err != nil {
-		t.Fatal(err)
-	}
-}
-
 func TestCheckRequestSnapshot_DescribeResourcePolicy(t *testing.T) {
 	input := &DescribeResourcePolicyInput{
 		ResourceArn: ptr.String("__ResourceArn__"),
@@ -2439,6 +2551,7 @@ func TestCheckRequestSnapshot_DescribeRuleGroup(t *testing.T) {
 		RuleGroupArn:     ptr.String("__RuleGroupArn__"),
 		Type:             types.RuleGroupType("STATELESS"),
 		AnalyzeRuleGroup: true,
+		RuleOutputFormat: types.RuleOutputFormat("FIREWALL_RULES"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2576,43 +2689,6 @@ func TestCheckRequestSnapshot_DescribeVpcEndpointAssociation(t *testing.T) {
 	}
 }
 
-func TestCheckRequestSnapshot_DetachRuleGroupsFromProxyConfiguration(t *testing.T) {
-	input := &DetachRuleGroupsFromProxyConfigurationInput{
-		ProxyConfigurationName: ptr.String("__ProxyConfigurationName__"),
-		ProxyConfigurationArn:  ptr.String("__ProxyConfigurationArn__"),
-		RuleGroupNames: []string{
-			"__Member__",
-			"__Member__",
-		},
-		RuleGroupArns: []string{
-			"__Member__",
-			"__Member__",
-		},
-		UpdateToken: ptr.String("__UpdateToken__"),
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.DetachRuleGroupsFromProxyConfiguration(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DetachRuleGroupsFromProxyConfiguration"); err != nil {
-		t.Fatal(err)
-	}
-}
-
 func TestCheckRequestSnapshot_DisassociateAvailabilityZones(t *testing.T) {
 	input := &DisassociateAvailabilityZonesInput{
 		UpdateToken:  ptr.String("__UpdateToken__"),
@@ -2626,6 +2702,7 @@ func TestCheckRequestSnapshot_DisassociateAvailabilityZones(t *testing.T) {
 				AvailabilityZone: ptr.String("__AvailabilityZone__"),
 			},
 		},
+		FirewallType: types.FirewallType("FIREWALL"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2772,6 +2849,34 @@ func TestCheckRequestSnapshot_ListContainerAssociations(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ListContextStores(t *testing.T) {
+	input := &ListContextStoresInput{
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListContextStores(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListContextStores"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ListFirewallPolicies(t *testing.T) {
 	input := &ListFirewallPoliciesInput{
 		NextToken:  ptr.String("__NextToken__"),
@@ -2800,6 +2905,34 @@ func TestCheckRequestSnapshot_ListFirewallPolicies(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ListFirewallPoliciesV2(t *testing.T) {
+	input := &ListFirewallPoliciesV2Input{
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListFirewallPoliciesV2(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListFirewallPoliciesV2"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ListFirewalls(t *testing.T) {
 	input := &ListFirewallsInput{
 		NextToken: ptr.String("__NextToken__"),
@@ -2807,7 +2940,8 @@ func TestCheckRequestSnapshot_ListFirewalls(t *testing.T) {
 			"__Member__",
 			"__Member__",
 		},
-		MaxResults: ptr.Int32(1),
+		MaxResults:   ptr.Int32(1),
+		FirewallType: types.FirewallType("FIREWALL"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2839,6 +2973,7 @@ func TestCheckRequestSnapshot_ListFlowOperationResults(t *testing.T) {
 		NextToken:                 ptr.String("__NextToken__"),
 		MaxResults:                ptr.Int32(1),
 		AvailabilityZone:          ptr.String("__AvailabilityZone__"),
+		AvailabilityZoneId:        ptr.String("__AvailabilityZoneId__"),
 		VpcEndpointId:             ptr.String("__VpcEndpointId__"),
 		VpcEndpointAssociationArn: ptr.String("__VpcEndpointAssociationArn__"),
 	}
@@ -2869,6 +3004,7 @@ func TestCheckRequestSnapshot_ListFlowOperations(t *testing.T) {
 	input := &ListFlowOperationsInput{
 		FirewallArn:               ptr.String("__FirewallArn__"),
 		AvailabilityZone:          ptr.String("__AvailabilityZone__"),
+		AvailabilityZoneId:        ptr.String("__AvailabilityZoneId__"),
 		VpcEndpointAssociationArn: ptr.String("__VpcEndpointAssociationArn__"),
 		VpcEndpointId:             ptr.String("__VpcEndpointId__"),
 		FlowOperationType:         types.FlowOperationType("FLOW_FLUSH"),
@@ -2898,10 +3034,15 @@ func TestCheckRequestSnapshot_ListFlowOperations(t *testing.T) {
 	}
 }
 
-func TestCheckRequestSnapshot_ListProxies(t *testing.T) {
-	input := &ListProxiesInput{
-		NextToken:  ptr.String("__NextToken__"),
+func TestCheckRequestSnapshot_ListResourcesInContextStore(t *testing.T) {
+	input := &ListResourcesInContextStoreInput{
+		ContextStoreId: ptr.String("__ContextStoreId__"),
+		Filters: &types.ContextFilters{
+			Region:       ptr.String("__Region__"),
+			ResourceType: types.ResourceType("SecurityGroup"),
+		},
 		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2909,7 +3050,7 @@ func TestCheckRequestSnapshot_ListProxies(t *testing.T) {
 	rawQuery := ""
 	header := map[string][]string{}
 	svc := serdeNewClient()
-	_, err := svc.ListProxies(context.Background(), input, func(o *Options) {
+	_, err := svc.ListResourcesInContextStore(context.Background(), input, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			stack.Initialize.Remove("OperationInputValidation")
 			stack.Serialize.Remove("RequestCompression")
@@ -2921,63 +3062,7 @@ func TestCheckRequestSnapshot_ListProxies(t *testing.T) {
 	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
 		t.Fatal(err)
 	}
-	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListProxies"); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestCheckRequestSnapshot_ListProxyConfigurations(t *testing.T) {
-	input := &ListProxyConfigurationsInput{
-		NextToken:  ptr.String("__NextToken__"),
-		MaxResults: ptr.Int32(1),
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.ListProxyConfigurations(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListProxyConfigurations"); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestCheckRequestSnapshot_ListProxyRuleGroups(t *testing.T) {
-	input := &ListProxyRuleGroupsInput{
-		NextToken:  ptr.String("__NextToken__"),
-		MaxResults: ptr.Int32(1),
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.ListProxyRuleGroups(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListProxyRuleGroups"); err != nil {
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListResourcesInContextStore"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3188,6 +3273,7 @@ func TestCheckRequestSnapshot_StartFlowCapture(t *testing.T) {
 	input := &StartFlowCaptureInput{
 		FirewallArn:               ptr.String("__FirewallArn__"),
 		AvailabilityZone:          ptr.String("__AvailabilityZone__"),
+		AvailabilityZoneId:        ptr.String("__AvailabilityZoneId__"),
 		VpcEndpointAssociationArn: ptr.String("__VpcEndpointAssociationArn__"),
 		VpcEndpointId:             ptr.String("__VpcEndpointId__"),
 		MinimumFlowAgeInSeconds:   ptr.Int32(1),
@@ -3249,6 +3335,7 @@ func TestCheckRequestSnapshot_StartFlowFlush(t *testing.T) {
 	input := &StartFlowFlushInput{
 		FirewallArn:               ptr.String("__FirewallArn__"),
 		AvailabilityZone:          ptr.String("__AvailabilityZone__"),
+		AvailabilityZoneId:        ptr.String("__AvailabilityZoneId__"),
 		VpcEndpointAssociationArn: ptr.String("__VpcEndpointAssociationArn__"),
 		VpcEndpointId:             ptr.String("__VpcEndpointId__"),
 		MinimumFlowAgeInSeconds:   ptr.Int32(1),
@@ -3423,6 +3510,36 @@ func TestCheckRequestSnapshot_UpdateContainerAssociation(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
+				AttributeFilterGroups: []types.ContainerAttributeFilterGroup{
+					{
+						AttributeFilters: []types.ContainerAttributePredicate{
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+						},
+					},
+					{
+						AttributeFilters: []types.ContainerAttributePredicate{
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+						},
+					},
+				},
 			},
 			{
 				ClusterArn: ptr.String("__ClusterArn__"),
@@ -3434,6 +3551,36 @@ func TestCheckRequestSnapshot_UpdateContainerAssociation(t *testing.T) {
 					{
 						Key:   ptr.String("__Key__"),
 						Value: ptr.String("__Value__"),
+					},
+				},
+				AttributeFilterGroups: []types.ContainerAttributeFilterGroup{
+					{
+						AttributeFilters: []types.ContainerAttributePredicate{
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+						},
+					},
+					{
+						AttributeFilters: []types.ContainerAttributePredicate{
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+						},
 					},
 				},
 			},
@@ -3482,6 +3629,7 @@ func TestCheckRequestSnapshot_UpdateFirewallAnalysisSettings(t *testing.T) {
 		FirewallArn:  ptr.String("__FirewallArn__"),
 		FirewallName: ptr.String("__FirewallName__"),
 		UpdateToken:  ptr.String("__UpdateToken__"),
+		FirewallType: types.FirewallType("FIREWALL"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3512,6 +3660,7 @@ func TestCheckRequestSnapshot_UpdateFirewallDeleteProtection(t *testing.T) {
 		FirewallArn:      ptr.String("__FirewallArn__"),
 		FirewallName:     ptr.String("__FirewallName__"),
 		DeleteProtection: true,
+		FirewallType:     types.FirewallType("FIREWALL"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3542,6 +3691,7 @@ func TestCheckRequestSnapshot_UpdateFirewallDescription(t *testing.T) {
 		FirewallArn:  ptr.String("__FirewallArn__"),
 		FirewallName: ptr.String("__FirewallName__"),
 		Description:  ptr.String("__Description__"),
+		FirewallType: types.FirewallType("FIREWALL"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3575,6 +3725,7 @@ func TestCheckRequestSnapshot_UpdateFirewallEncryptionConfiguration(t *testing.T
 			KeyId: ptr.String("__KeyId__"),
 			Type:  types.EncryptionType("CUSTOMER_KMS"),
 		},
+		FirewallType: types.FirewallType("FIREWALL"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3696,6 +3847,27 @@ func TestCheckRequestSnapshot_UpdateFirewallPolicy(t *testing.T) {
 				},
 			},
 			EnableTLSSessionHolding: ptr.Bool(true),
+			Route53ResolvedIPValidation: &types.Route53ResolvedIPValidation{
+				Action:                   types.Route53ResolvedIPValidationAction("REJECT"),
+				DNSFirewallRuleGroupId:   ptr.String("__DNSFirewallRuleGroupId__"),
+				DNSExpiryExceptionPolicy: types.DNSExpiryExceptionPolicy("REJECT"),
+				BypassDestinationValidationIPRanges: []types.Address{
+					{
+						AddressDefinition: ptr.String("__AddressDefinition__"),
+					},
+					{
+						AddressDefinition: ptr.String("__AddressDefinition__"),
+					},
+				},
+				SourceIPRanges: []types.Address{
+					{
+						AddressDefinition: ptr.String("__AddressDefinition__"),
+					},
+					{
+						AddressDefinition: ptr.String("__AddressDefinition__"),
+					},
+				},
+			},
 		},
 		Description: ptr.String("__Description__"),
 		DryRun:      true,
@@ -3733,6 +3905,7 @@ func TestCheckRequestSnapshot_UpdateFirewallPolicyChangeProtection(t *testing.T)
 		FirewallArn:                    ptr.String("__FirewallArn__"),
 		FirewallName:                   ptr.String("__FirewallName__"),
 		FirewallPolicyChangeProtection: true,
+		FirewallType:                   types.FirewallType("FIREWALL"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3757,10 +3930,422 @@ func TestCheckRequestSnapshot_UpdateFirewallPolicyChangeProtection(t *testing.T)
 	}
 }
 
+func TestCheckRequestSnapshot_UpdateFirewallPolicyV2(t *testing.T) {
+	input := &UpdateFirewallPolicyV2Input{
+		UpdateToken:          ptr.String("__UpdateToken__"),
+		FirewallPolicyV2Arn:  ptr.String("__FirewallPolicyV2Arn__"),
+		FirewallPolicyV2Name: ptr.String("__FirewallPolicyV2Name__"),
+		FirewallPolicyV2: &types.FirewallPolicyV2{
+			FirewallRuleGroupEntries: []types.FirewallRuleGroupEntry{
+				{
+					Priority:    ptr.Int32(1),
+					ResourceArn: ptr.String("__ResourceArn__"),
+					InlineRuleGroup: &types.FirewallRuleGroup{
+						RulesSource: &types.FirewallRulesSource{
+							RulesString: ptr.String("__RulesString__"),
+							FirewallRules: []types.FirewallRule{
+								{
+									Action:      types.FirewallRuleAction("ACCEPT"),
+									ActionScope: types.ActionScope("FLOW"),
+									Hook:        types.HookKey("TCP_ALL"),
+									Protocol:    types.FirewallRuleProtocol("IP"),
+									SourceIPs:   ptr.String("__SourceIPs__"),
+									DestIPs:     ptr.String("__DestIPs__"),
+									SourcePorts: ptr.String("__SourcePorts__"),
+									DestPorts:   ptr.String("__DestPorts__"),
+									RuleOptions: []types.RuleOption{
+										{
+											Keyword: ptr.String("__Keyword__"),
+											Settings: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+										{
+											Keyword: ptr.String("__Keyword__"),
+											Settings: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+									},
+									AcceptPriorHooks: ptr.Bool(true),
+									AlertEnabled:     ptr.Bool(true),
+									BypassIPSEnabled: ptr.Bool(true),
+									RuleMetadata: &types.RuleMetadata{
+										RuleEnabled:     ptr.Bool(true),
+										RuleDescription: ptr.String("__RuleDescription__"),
+									},
+								},
+								{
+									Action:      types.FirewallRuleAction("ACCEPT"),
+									ActionScope: types.ActionScope("FLOW"),
+									Hook:        types.HookKey("TCP_ALL"),
+									Protocol:    types.FirewallRuleProtocol("IP"),
+									SourceIPs:   ptr.String("__SourceIPs__"),
+									DestIPs:     ptr.String("__DestIPs__"),
+									SourcePorts: ptr.String("__SourcePorts__"),
+									DestPorts:   ptr.String("__DestPorts__"),
+									RuleOptions: []types.RuleOption{
+										{
+											Keyword: ptr.String("__Keyword__"),
+											Settings: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+										{
+											Keyword: ptr.String("__Keyword__"),
+											Settings: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+									},
+									AcceptPriorHooks: ptr.Bool(true),
+									AlertEnabled:     ptr.Bool(true),
+									BypassIPSEnabled: ptr.Bool(true),
+									RuleMetadata: &types.RuleMetadata{
+										RuleEnabled:     ptr.Bool(true),
+										RuleDescription: ptr.String("__RuleDescription__"),
+									},
+								},
+							},
+							RulesSourceList: &types.RulesSourceList{
+								Targets: []string{
+									"__Member__",
+									"__Member__",
+								},
+								TargetTypes: []types.TargetType{
+									types.TargetType("TLS_SNI"),
+									types.TargetType("TLS_SNI"),
+								},
+								GeneratedRulesType: types.GeneratedRulesType("ALLOWLIST"),
+							},
+						},
+						RuleVariables: &types.RuleVariables{
+							IPSets: map[string]types.IPSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							PortSets: map[string]types.PortSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							ContextSets: map[string]types.ContextSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+						ReferenceSets: &types.ReferenceSets{
+							IPSetReferences: map[string]types.IPSetReference{
+								"key0": {
+									ReferenceArn: ptr.String("__ReferenceArn__"),
+								},
+							},
+						},
+					},
+				},
+				{
+					Priority:    ptr.Int32(1),
+					ResourceArn: ptr.String("__ResourceArn__"),
+					InlineRuleGroup: &types.FirewallRuleGroup{
+						RulesSource: &types.FirewallRulesSource{
+							RulesString: ptr.String("__RulesString__"),
+							FirewallRules: []types.FirewallRule{
+								{
+									Action:      types.FirewallRuleAction("ACCEPT"),
+									ActionScope: types.ActionScope("FLOW"),
+									Hook:        types.HookKey("TCP_ALL"),
+									Protocol:    types.FirewallRuleProtocol("IP"),
+									SourceIPs:   ptr.String("__SourceIPs__"),
+									DestIPs:     ptr.String("__DestIPs__"),
+									SourcePorts: ptr.String("__SourcePorts__"),
+									DestPorts:   ptr.String("__DestPorts__"),
+									RuleOptions: []types.RuleOption{
+										{
+											Keyword: ptr.String("__Keyword__"),
+											Settings: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+										{
+											Keyword: ptr.String("__Keyword__"),
+											Settings: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+									},
+									AcceptPriorHooks: ptr.Bool(true),
+									AlertEnabled:     ptr.Bool(true),
+									BypassIPSEnabled: ptr.Bool(true),
+									RuleMetadata: &types.RuleMetadata{
+										RuleEnabled:     ptr.Bool(true),
+										RuleDescription: ptr.String("__RuleDescription__"),
+									},
+								},
+								{
+									Action:      types.FirewallRuleAction("ACCEPT"),
+									ActionScope: types.ActionScope("FLOW"),
+									Hook:        types.HookKey("TCP_ALL"),
+									Protocol:    types.FirewallRuleProtocol("IP"),
+									SourceIPs:   ptr.String("__SourceIPs__"),
+									DestIPs:     ptr.String("__DestIPs__"),
+									SourcePorts: ptr.String("__SourcePorts__"),
+									DestPorts:   ptr.String("__DestPorts__"),
+									RuleOptions: []types.RuleOption{
+										{
+											Keyword: ptr.String("__Keyword__"),
+											Settings: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+										{
+											Keyword: ptr.String("__Keyword__"),
+											Settings: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+									},
+									AcceptPriorHooks: ptr.Bool(true),
+									AlertEnabled:     ptr.Bool(true),
+									BypassIPSEnabled: ptr.Bool(true),
+									RuleMetadata: &types.RuleMetadata{
+										RuleEnabled:     ptr.Bool(true),
+										RuleDescription: ptr.String("__RuleDescription__"),
+									},
+								},
+							},
+							RulesSourceList: &types.RulesSourceList{
+								Targets: []string{
+									"__Member__",
+									"__Member__",
+								},
+								TargetTypes: []types.TargetType{
+									types.TargetType("TLS_SNI"),
+									types.TargetType("TLS_SNI"),
+								},
+								GeneratedRulesType: types.GeneratedRulesType("ALLOWLIST"),
+							},
+						},
+						RuleVariables: &types.RuleVariables{
+							IPSets: map[string]types.IPSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							PortSets: map[string]types.PortSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							ContextSets: map[string]types.ContextSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+						ReferenceSets: &types.ReferenceSets{
+							IPSetReferences: map[string]types.IPSetReference{
+								"key0": {
+									ReferenceArn: ptr.String("__ReferenceArn__"),
+								},
+							},
+						},
+					},
+				},
+			},
+			IpsRuleGroupEntries: []types.IpsRuleGroupEntry{
+				{
+					ResourceArn: ptr.String("__ResourceArn__"),
+					InlineRuleGroup: &types.IpsRuleGroup{
+						RulesSource: &types.IpsRulesSource{
+							RulesString: ptr.String("__RulesString__"),
+						},
+						RuleVariables: &types.RuleVariables{
+							IPSets: map[string]types.IPSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							PortSets: map[string]types.PortSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							ContextSets: map[string]types.ContextSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+						ReferenceSets: &types.ReferenceSets{
+							IPSetReferences: map[string]types.IPSetReference{
+								"key0": {
+									ReferenceArn: ptr.String("__ReferenceArn__"),
+								},
+							},
+						},
+					},
+					Override: &types.IpsRuleGroupOverride{
+						Action: types.OverrideAction("DROP_TO_ALERT"),
+					},
+				},
+				{
+					ResourceArn: ptr.String("__ResourceArn__"),
+					InlineRuleGroup: &types.IpsRuleGroup{
+						RulesSource: &types.IpsRulesSource{
+							RulesString: ptr.String("__RulesString__"),
+						},
+						RuleVariables: &types.RuleVariables{
+							IPSets: map[string]types.IPSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							PortSets: map[string]types.PortSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							ContextSets: map[string]types.ContextSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+						ReferenceSets: &types.ReferenceSets{
+							IPSetReferences: map[string]types.IPSetReference{
+								"key0": {
+									ReferenceArn: ptr.String("__ReferenceArn__"),
+								},
+							},
+						},
+					},
+					Override: &types.IpsRuleGroupOverride{
+						Action: types.OverrideAction("DROP_TO_ALERT"),
+					},
+				},
+			},
+			PolicyMode:            types.PolicyMode("ENFORCE"),
+			FirewallDefaultAction: types.PolicyDefaultAction("DROP"),
+			StatefulEngineOptions: &types.StatefulEngineOptionsV2{
+				StreamExceptionPolicy: types.StreamExceptionPolicyV2("DROP"),
+				FlowTimeouts: &types.FlowTimeouts{
+					TcpIdleTimeoutSeconds: ptr.Int32(1),
+				},
+			},
+			TLSInspectionConfigurationArn: ptr.String("__TLSInspectionConfigurationArn__"),
+			PolicyVariables: &types.PolicyVariables{
+				RuleVariables: map[string]types.IPSet{
+					"key0": {
+						Definition: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+			},
+			Route53ResolvedIPValidation: &types.Route53ResolvedIPValidation{
+				Action:                   types.Route53ResolvedIPValidationAction("REJECT"),
+				DNSFirewallRuleGroupId:   ptr.String("__DNSFirewallRuleGroupId__"),
+				DNSExpiryExceptionPolicy: types.DNSExpiryExceptionPolicy("REJECT"),
+				BypassDestinationValidationIPRanges: []types.Address{
+					{
+						AddressDefinition: ptr.String("__AddressDefinition__"),
+					},
+					{
+						AddressDefinition: ptr.String("__AddressDefinition__"),
+					},
+				},
+				SourceIPRanges: []types.Address{
+					{
+						AddressDefinition: ptr.String("__AddressDefinition__"),
+					},
+					{
+						AddressDefinition: ptr.String("__AddressDefinition__"),
+					},
+				},
+			},
+		},
+		Description: ptr.String("__Description__"),
+		DryRun:      true,
+		EncryptionConfiguration: &types.EncryptionConfiguration{
+			KeyId: ptr.String("__KeyId__"),
+			Type:  types.EncryptionType("CUSTOMER_KMS"),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateFirewallPolicyV2(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateFirewallPolicyV2"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_UpdateLoggingConfiguration(t *testing.T) {
 	input := &UpdateLoggingConfigurationInput{
 		FirewallArn:  ptr.String("__FirewallArn__"),
 		FirewallName: ptr.String("__FirewallName__"),
+		FirewallType: types.FirewallType("FIREWALL"),
 		LoggingConfiguration: &types.LoggingConfiguration{
 			LogDestinationConfigs: []types.LogDestinationConfig{
 				{
@@ -3804,241 +4389,6 @@ func TestCheckRequestSnapshot_UpdateLoggingConfiguration(t *testing.T) {
 	}
 }
 
-func TestCheckRequestSnapshot_UpdateProxy(t *testing.T) {
-	input := &UpdateProxyInput{
-		NatGatewayId: ptr.String("__NatGatewayId__"),
-		ProxyName:    ptr.String("__ProxyName__"),
-		ProxyArn:     ptr.String("__ProxyArn__"),
-		ListenerPropertiesToAdd: []types.ListenerPropertyRequest{
-			{
-				Port: ptr.Int32(1),
-				Type: types.ListenerPropertyType("HTTP"),
-			},
-			{
-				Port: ptr.Int32(1),
-				Type: types.ListenerPropertyType("HTTP"),
-			},
-		},
-		ListenerPropertiesToRemove: []types.ListenerPropertyRequest{
-			{
-				Port: ptr.Int32(1),
-				Type: types.ListenerPropertyType("HTTP"),
-			},
-			{
-				Port: ptr.Int32(1),
-				Type: types.ListenerPropertyType("HTTP"),
-			},
-		},
-		TlsInterceptProperties: &types.TlsInterceptPropertiesRequest{
-			PcaArn:           ptr.String("__PcaArn__"),
-			TlsInterceptMode: types.TlsInterceptMode("ENABLED"),
-		},
-		UpdateToken: ptr.String("__UpdateToken__"),
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.UpdateProxy(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateProxy"); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestCheckRequestSnapshot_UpdateProxyConfiguration(t *testing.T) {
-	input := &UpdateProxyConfigurationInput{
-		ProxyConfigurationName: ptr.String("__ProxyConfigurationName__"),
-		ProxyConfigurationArn:  ptr.String("__ProxyConfigurationArn__"),
-		DefaultRulePhaseActions: &types.ProxyConfigDefaultRulePhaseActionsRequest{
-			PreDNS:       types.ProxyRulePhaseAction("ALLOW"),
-			PreREQUEST:   types.ProxyRulePhaseAction("ALLOW"),
-			PostRESPONSE: types.ProxyRulePhaseAction("ALLOW"),
-		},
-		UpdateToken: ptr.String("__UpdateToken__"),
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.UpdateProxyConfiguration(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateProxyConfiguration"); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestCheckRequestSnapshot_UpdateProxyRule(t *testing.T) {
-	input := &UpdateProxyRuleInput{
-		ProxyRuleGroupName: ptr.String("__ProxyRuleGroupName__"),
-		ProxyRuleGroupArn:  ptr.String("__ProxyRuleGroupArn__"),
-		ProxyRuleName:      ptr.String("__ProxyRuleName__"),
-		Description:        ptr.String("__Description__"),
-		Action:             types.ProxyRulePhaseAction("ALLOW"),
-		AddConditions: []types.ProxyRuleCondition{
-			{
-				ConditionOperator: ptr.String("__ConditionOperator__"),
-				ConditionKey:      ptr.String("__ConditionKey__"),
-				ConditionValues: []string{
-					"__Member__",
-					"__Member__",
-				},
-			},
-			{
-				ConditionOperator: ptr.String("__ConditionOperator__"),
-				ConditionKey:      ptr.String("__ConditionKey__"),
-				ConditionValues: []string{
-					"__Member__",
-					"__Member__",
-				},
-			},
-		},
-		RemoveConditions: []types.ProxyRuleCondition{
-			{
-				ConditionOperator: ptr.String("__ConditionOperator__"),
-				ConditionKey:      ptr.String("__ConditionKey__"),
-				ConditionValues: []string{
-					"__Member__",
-					"__Member__",
-				},
-			},
-			{
-				ConditionOperator: ptr.String("__ConditionOperator__"),
-				ConditionKey:      ptr.String("__ConditionKey__"),
-				ConditionValues: []string{
-					"__Member__",
-					"__Member__",
-				},
-			},
-		},
-		UpdateToken: ptr.String("__UpdateToken__"),
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.UpdateProxyRule(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateProxyRule"); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestCheckRequestSnapshot_UpdateProxyRuleGroupPriorities(t *testing.T) {
-	input := &UpdateProxyRuleGroupPrioritiesInput{
-		ProxyConfigurationName: ptr.String("__ProxyConfigurationName__"),
-		ProxyConfigurationArn:  ptr.String("__ProxyConfigurationArn__"),
-		RuleGroups: []types.ProxyRuleGroupPriority{
-			{
-				ProxyRuleGroupName: ptr.String("__ProxyRuleGroupName__"),
-				NewPosition:        ptr.Int32(1),
-			},
-			{
-				ProxyRuleGroupName: ptr.String("__ProxyRuleGroupName__"),
-				NewPosition:        ptr.Int32(1),
-			},
-		},
-		UpdateToken: ptr.String("__UpdateToken__"),
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.UpdateProxyRuleGroupPriorities(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateProxyRuleGroupPriorities"); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestCheckRequestSnapshot_UpdateProxyRulePriorities(t *testing.T) {
-	input := &UpdateProxyRulePrioritiesInput{
-		ProxyRuleGroupName:    ptr.String("__ProxyRuleGroupName__"),
-		ProxyRuleGroupArn:     ptr.String("__ProxyRuleGroupArn__"),
-		RuleGroupRequestPhase: types.RuleGroupRequestPhase("PRE_DNS"),
-		Rules: []types.ProxyRulePriority{
-			{
-				ProxyRuleName: ptr.String("__ProxyRuleName__"),
-				NewPosition:   ptr.Int32(1),
-			},
-			{
-				ProxyRuleName: ptr.String("__ProxyRuleName__"),
-				NewPosition:   ptr.Int32(1),
-			},
-		},
-		UpdateToken: ptr.String("__UpdateToken__"),
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.UpdateProxyRulePriorities(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateProxyRulePriorities"); err != nil {
-		t.Fatal(err)
-	}
-}
-
 func TestCheckRequestSnapshot_UpdateProxySettings(t *testing.T) {
 	input := &UpdateProxySettingsInput{
 		FirewallArn:  ptr.String("__FirewallArn__"),
@@ -4055,6 +4405,8 @@ func TestCheckRequestSnapshot_UpdateProxySettings(t *testing.T) {
 					Type: types.ListenerPropertyType("HTTP"),
 				},
 			},
+			CertificateArn: ptr.String("__CertificateArn__"),
+			DomainName:     ptr.String("__DomainName__"),
 		},
 	}
 	body := &bytes.Buffer{}
@@ -4096,6 +4448,14 @@ func TestCheckRequestSnapshot_UpdateRuleGroup(t *testing.T) {
 					},
 				},
 				PortSets: map[string]types.PortSet{
+					"key0": {
+						Definition: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				ContextSets: map[string]types.ContextSet{
 					"key0": {
 						Definition: []string{
 							"__Member__",
@@ -4365,6 +4725,161 @@ func TestCheckRequestSnapshot_UpdateRuleGroup(t *testing.T) {
 			},
 			StatefulRuleOptions: &types.StatefulRuleOptions{
 				RuleOrder: types.RuleOrder("DEFAULT_ACTION_ORDER"),
+			},
+		},
+		FirewallRuleGroup: &types.FirewallRuleGroup{
+			RulesSource: &types.FirewallRulesSource{
+				RulesString: ptr.String("__RulesString__"),
+				FirewallRules: []types.FirewallRule{
+					{
+						Action:      types.FirewallRuleAction("ACCEPT"),
+						ActionScope: types.ActionScope("FLOW"),
+						Hook:        types.HookKey("TCP_ALL"),
+						Protocol:    types.FirewallRuleProtocol("IP"),
+						SourceIPs:   ptr.String("__SourceIPs__"),
+						DestIPs:     ptr.String("__DestIPs__"),
+						SourcePorts: ptr.String("__SourcePorts__"),
+						DestPorts:   ptr.String("__DestPorts__"),
+						RuleOptions: []types.RuleOption{
+							{
+								Keyword: ptr.String("__Keyword__"),
+								Settings: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							{
+								Keyword: ptr.String("__Keyword__"),
+								Settings: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+						},
+						AcceptPriorHooks: ptr.Bool(true),
+						AlertEnabled:     ptr.Bool(true),
+						BypassIPSEnabled: ptr.Bool(true),
+						RuleMetadata: &types.RuleMetadata{
+							RuleEnabled:     ptr.Bool(true),
+							RuleDescription: ptr.String("__RuleDescription__"),
+						},
+					},
+					{
+						Action:      types.FirewallRuleAction("ACCEPT"),
+						ActionScope: types.ActionScope("FLOW"),
+						Hook:        types.HookKey("TCP_ALL"),
+						Protocol:    types.FirewallRuleProtocol("IP"),
+						SourceIPs:   ptr.String("__SourceIPs__"),
+						DestIPs:     ptr.String("__DestIPs__"),
+						SourcePorts: ptr.String("__SourcePorts__"),
+						DestPorts:   ptr.String("__DestPorts__"),
+						RuleOptions: []types.RuleOption{
+							{
+								Keyword: ptr.String("__Keyword__"),
+								Settings: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							{
+								Keyword: ptr.String("__Keyword__"),
+								Settings: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+						},
+						AcceptPriorHooks: ptr.Bool(true),
+						AlertEnabled:     ptr.Bool(true),
+						BypassIPSEnabled: ptr.Bool(true),
+						RuleMetadata: &types.RuleMetadata{
+							RuleEnabled:     ptr.Bool(true),
+							RuleDescription: ptr.String("__RuleDescription__"),
+						},
+					},
+				},
+				RulesSourceList: &types.RulesSourceList{
+					Targets: []string{
+						"__Member__",
+						"__Member__",
+					},
+					TargetTypes: []types.TargetType{
+						types.TargetType("TLS_SNI"),
+						types.TargetType("TLS_SNI"),
+					},
+					GeneratedRulesType: types.GeneratedRulesType("ALLOWLIST"),
+				},
+			},
+			RuleVariables: &types.RuleVariables{
+				IPSets: map[string]types.IPSet{
+					"key0": {
+						Definition: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				PortSets: map[string]types.PortSet{
+					"key0": {
+						Definition: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				ContextSets: map[string]types.ContextSet{
+					"key0": {
+						Definition: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+			},
+			ReferenceSets: &types.ReferenceSets{
+				IPSetReferences: map[string]types.IPSetReference{
+					"key0": {
+						ReferenceArn: ptr.String("__ReferenceArn__"),
+					},
+				},
+			},
+		},
+		IpsRuleGroup: &types.IpsRuleGroup{
+			RulesSource: &types.IpsRulesSource{
+				RulesString: ptr.String("__RulesString__"),
+			},
+			RuleVariables: &types.RuleVariables{
+				IPSets: map[string]types.IPSet{
+					"key0": {
+						Definition: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				PortSets: map[string]types.PortSet{
+					"key0": {
+						Definition: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				ContextSets: map[string]types.ContextSet{
+					"key0": {
+						Definition: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+			},
+			ReferenceSets: &types.ReferenceSets{
+				IPSetReferences: map[string]types.IPSetReference{
+					"key0": {
+						ReferenceArn: ptr.String("__ReferenceArn__"),
+					},
+				},
 			},
 		},
 		Rules:       ptr.String("__Rules__"),
@@ -4497,6 +5012,14 @@ func TestCheckRequestSnapshot_UpdateTLSInspectionConfiguration(t *testing.T) {
 								1,
 								1,
 							},
+							DomainMatch: &types.DomainMatch{
+								Domains: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							DecryptionAction: types.DecryptionAction("DECRYPT"),
+							DeploymentMode:   types.TLSInspectionScopeDeploymentMode("TRANSPARENT_FIREWALL_ONLY"),
 						},
 						{
 							Sources: []types.Address{
@@ -4539,6 +5062,14 @@ func TestCheckRequestSnapshot_UpdateTLSInspectionConfiguration(t *testing.T) {
 								1,
 								1,
 							},
+							DomainMatch: &types.DomainMatch{
+								Domains: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							DecryptionAction: types.DecryptionAction("DECRYPT"),
+							DeploymentMode:   types.TLSInspectionScopeDeploymentMode("TRANSPARENT_FIREWALL_ONLY"),
 						},
 					},
 					CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
@@ -4546,6 +5077,7 @@ func TestCheckRequestSnapshot_UpdateTLSInspectionConfiguration(t *testing.T) {
 						RevokedStatusAction: types.RevocationCheckAction("PASS"),
 						UnknownStatusAction: types.RevocationCheckAction("PASS"),
 					},
+					DefaultDecryptionBehavior: types.DecryptionAction("DECRYPT"),
 				},
 				{
 					ServerCertificates: []types.ServerCertificate{
@@ -4598,6 +5130,14 @@ func TestCheckRequestSnapshot_UpdateTLSInspectionConfiguration(t *testing.T) {
 								1,
 								1,
 							},
+							DomainMatch: &types.DomainMatch{
+								Domains: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							DecryptionAction: types.DecryptionAction("DECRYPT"),
+							DeploymentMode:   types.TLSInspectionScopeDeploymentMode("TRANSPARENT_FIREWALL_ONLY"),
 						},
 						{
 							Sources: []types.Address{
@@ -4640,6 +5180,14 @@ func TestCheckRequestSnapshot_UpdateTLSInspectionConfiguration(t *testing.T) {
 								1,
 								1,
 							},
+							DomainMatch: &types.DomainMatch{
+								Domains: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							DecryptionAction: types.DecryptionAction("DECRYPT"),
+							DeploymentMode:   types.TLSInspectionScopeDeploymentMode("TRANSPARENT_FIREWALL_ONLY"),
 						},
 					},
 					CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
@@ -4647,6 +5195,7 @@ func TestCheckRequestSnapshot_UpdateTLSInspectionConfiguration(t *testing.T) {
 						RevokedStatusAction: types.RevocationCheckAction("PASS"),
 						UnknownStatusAction: types.RevocationCheckAction("PASS"),
 					},
+					DefaultDecryptionBehavior: types.DecryptionAction("DECRYPT"),
 				},
 			},
 		},
@@ -4719,6 +5268,7 @@ func TestUpdateRequestSnapshot_AssociateAvailabilityZones(t *testing.T) {
 				AvailabilityZone: ptr.String("__AvailabilityZone__"),
 			},
 		},
+		FirewallType: types.FirewallType("FIREWALL"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -4749,6 +5299,7 @@ func TestUpdateRequestSnapshot_AssociateFirewallPolicy(t *testing.T) {
 		FirewallArn:       ptr.String("__FirewallArn__"),
 		FirewallName:      ptr.String("__FirewallName__"),
 		FirewallPolicyArn: ptr.String("__FirewallPolicyArn__"),
+		FirewallType:      types.FirewallType("FIREWALL"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -4788,6 +5339,30 @@ func TestUpdateRequestSnapshot_AssociateSubnets(t *testing.T) {
 				IPAddressType: types.IPAddressType("DUALSTACK"),
 			},
 		},
+		NatGatewayCreateMappings: []types.NatGatewayCreateMapping{
+			{
+				SubnetId: ptr.String("__SubnetId__"),
+				AllocationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				PrivateIps: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				SubnetId: ptr.String("__SubnetId__"),
+				AllocationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				PrivateIps: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -4812,45 +5387,6 @@ func TestUpdateRequestSnapshot_AssociateSubnets(t *testing.T) {
 	}
 }
 
-func TestUpdateRequestSnapshot_AttachRuleGroupsToProxyConfiguration(t *testing.T) {
-	input := &AttachRuleGroupsToProxyConfigurationInput{
-		ProxyConfigurationName: ptr.String("__ProxyConfigurationName__"),
-		ProxyConfigurationArn:  ptr.String("__ProxyConfigurationArn__"),
-		RuleGroups: []types.ProxyRuleGroupAttachment{
-			{
-				ProxyRuleGroupName: ptr.String("__ProxyRuleGroupName__"),
-				InsertPosition:     ptr.Int32(1),
-			},
-			{
-				ProxyRuleGroupName: ptr.String("__ProxyRuleGroupName__"),
-				InsertPosition:     ptr.Int32(1),
-			},
-		},
-		UpdateToken: ptr.String("__UpdateToken__"),
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.AttachRuleGroupsToProxyConfiguration(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AttachRuleGroupsToProxyConfiguration"); err != nil {
-		t.Fatal(err)
-	}
-}
-
 func TestUpdateRequestSnapshot_CreateContainerAssociation(t *testing.T) {
 	input := &CreateContainerAssociationInput{
 		ContainerAssociationName: ptr.String("__ContainerAssociationName__"),
@@ -4869,6 +5405,36 @@ func TestUpdateRequestSnapshot_CreateContainerAssociation(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
+				AttributeFilterGroups: []types.ContainerAttributeFilterGroup{
+					{
+						AttributeFilters: []types.ContainerAttributePredicate{
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+						},
+					},
+					{
+						AttributeFilters: []types.ContainerAttributePredicate{
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+						},
+					},
+				},
 			},
 			{
 				ClusterArn: ptr.String("__ClusterArn__"),
@@ -4880,6 +5446,36 @@ func TestUpdateRequestSnapshot_CreateContainerAssociation(t *testing.T) {
 					{
 						Key:   ptr.String("__Key__"),
 						Value: ptr.String("__Value__"),
+					},
+				},
+				AttributeFilterGroups: []types.ContainerAttributeFilterGroup{
+					{
+						AttributeFilters: []types.ContainerAttributePredicate{
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+						},
+					},
+					{
+						AttributeFilters: []types.ContainerAttributePredicate{
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+						},
 					},
 				},
 			},
@@ -4965,12 +5561,31 @@ func TestUpdateRequestSnapshot_CreateFirewall(t *testing.T) {
 			},
 		},
 		AvailabilityZoneChangeProtection: true,
-		NatGatewayMappings: []types.NatGatewayMapping{
+		IgwFirewallConfiguration: &types.IgwFirewallConfiguration{
+			EnforcementMode: types.EnforcementMode("POLICY_CONTROLLED"),
+		},
+		NatGatewayCreateMappings: []types.NatGatewayCreateMapping{
 			{
-				NatGatewayId: ptr.String("__NatGatewayId__"),
+				SubnetId: ptr.String("__SubnetId__"),
+				AllocationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				PrivateIps: []string{
+					"__Member__",
+					"__Member__",
+				},
 			},
 			{
-				NatGatewayId: ptr.String("__NatGatewayId__"),
+				SubnetId: ptr.String("__SubnetId__"),
+				AllocationIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				PrivateIps: []string{
+					"__Member__",
+					"__Member__",
+				},
 			},
 		},
 		ProxySettings: &types.ProxySettings{
@@ -4984,8 +5599,9 @@ func TestUpdateRequestSnapshot_CreateFirewall(t *testing.T) {
 					Type: types.ListenerPropertyType("HTTP"),
 				},
 			},
+			CertificateArn: ptr.String("__CertificateArn__"),
+			DomainName:     ptr.String("__DomainName__"),
 		},
-		NoSourcePreservation: true,
 		VpcEndpoint: &types.VpcEndpoint{
 			VpcId: ptr.String("__VpcId__"),
 			SubnetMappings: []types.SubnetMapping{
@@ -4999,6 +5615,7 @@ func TestUpdateRequestSnapshot_CreateFirewall(t *testing.T) {
 				},
 			},
 		},
+		TransparentFilteringNatScope: types.TransparentFilteringNatScope("NAT_ALL"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -5118,6 +5735,27 @@ func TestUpdateRequestSnapshot_CreateFirewallPolicy(t *testing.T) {
 				},
 			},
 			EnableTLSSessionHolding: ptr.Bool(true),
+			Route53ResolvedIPValidation: &types.Route53ResolvedIPValidation{
+				Action:                   types.Route53ResolvedIPValidationAction("REJECT"),
+				DNSFirewallRuleGroupId:   ptr.String("__DNSFirewallRuleGroupId__"),
+				DNSExpiryExceptionPolicy: types.DNSExpiryExceptionPolicy("REJECT"),
+				BypassDestinationValidationIPRanges: []types.Address{
+					{
+						AddressDefinition: ptr.String("__AddressDefinition__"),
+					},
+					{
+						AddressDefinition: ptr.String("__AddressDefinition__"),
+					},
+				},
+				SourceIPRanges: []types.Address{
+					{
+						AddressDefinition: ptr.String("__AddressDefinition__"),
+					},
+					{
+						AddressDefinition: ptr.String("__AddressDefinition__"),
+					},
+				},
+			},
 		},
 		Description: ptr.String("__Description__"),
 		Tags: []types.Tag{
@@ -5159,26 +5797,386 @@ func TestUpdateRequestSnapshot_CreateFirewallPolicy(t *testing.T) {
 	}
 }
 
-func TestUpdateRequestSnapshot_CreateProxy(t *testing.T) {
-	input := &CreateProxyInput{
-		ProxyName:              ptr.String("__ProxyName__"),
-		NatGatewayId:           ptr.String("__NatGatewayId__"),
-		ProxyConfigurationName: ptr.String("__ProxyConfigurationName__"),
-		ProxyConfigurationArn:  ptr.String("__ProxyConfigurationArn__"),
-		ListenerProperties: []types.ListenerPropertyRequest{
-			{
-				Port: ptr.Int32(1),
-				Type: types.ListenerPropertyType("HTTP"),
+func TestUpdateRequestSnapshot_CreateFirewallPolicyV2(t *testing.T) {
+	input := &CreateFirewallPolicyV2Input{
+		FirewallPolicyV2Name: ptr.String("__FirewallPolicyV2Name__"),
+		FirewallPolicyV2: &types.FirewallPolicyV2{
+			FirewallRuleGroupEntries: []types.FirewallRuleGroupEntry{
+				{
+					Priority:    ptr.Int32(1),
+					ResourceArn: ptr.String("__ResourceArn__"),
+					InlineRuleGroup: &types.FirewallRuleGroup{
+						RulesSource: &types.FirewallRulesSource{
+							RulesString: ptr.String("__RulesString__"),
+							FirewallRules: []types.FirewallRule{
+								{
+									Action:      types.FirewallRuleAction("ACCEPT"),
+									ActionScope: types.ActionScope("FLOW"),
+									Hook:        types.HookKey("TCP_ALL"),
+									Protocol:    types.FirewallRuleProtocol("IP"),
+									SourceIPs:   ptr.String("__SourceIPs__"),
+									DestIPs:     ptr.String("__DestIPs__"),
+									SourcePorts: ptr.String("__SourcePorts__"),
+									DestPorts:   ptr.String("__DestPorts__"),
+									RuleOptions: []types.RuleOption{
+										{
+											Keyword: ptr.String("__Keyword__"),
+											Settings: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+										{
+											Keyword: ptr.String("__Keyword__"),
+											Settings: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+									},
+									AcceptPriorHooks: ptr.Bool(true),
+									AlertEnabled:     ptr.Bool(true),
+									BypassIPSEnabled: ptr.Bool(true),
+									RuleMetadata: &types.RuleMetadata{
+										RuleEnabled:     ptr.Bool(true),
+										RuleDescription: ptr.String("__RuleDescription__"),
+									},
+								},
+								{
+									Action:      types.FirewallRuleAction("ACCEPT"),
+									ActionScope: types.ActionScope("FLOW"),
+									Hook:        types.HookKey("TCP_ALL"),
+									Protocol:    types.FirewallRuleProtocol("IP"),
+									SourceIPs:   ptr.String("__SourceIPs__"),
+									DestIPs:     ptr.String("__DestIPs__"),
+									SourcePorts: ptr.String("__SourcePorts__"),
+									DestPorts:   ptr.String("__DestPorts__"),
+									RuleOptions: []types.RuleOption{
+										{
+											Keyword: ptr.String("__Keyword__"),
+											Settings: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+										{
+											Keyword: ptr.String("__Keyword__"),
+											Settings: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+									},
+									AcceptPriorHooks: ptr.Bool(true),
+									AlertEnabled:     ptr.Bool(true),
+									BypassIPSEnabled: ptr.Bool(true),
+									RuleMetadata: &types.RuleMetadata{
+										RuleEnabled:     ptr.Bool(true),
+										RuleDescription: ptr.String("__RuleDescription__"),
+									},
+								},
+							},
+							RulesSourceList: &types.RulesSourceList{
+								Targets: []string{
+									"__Member__",
+									"__Member__",
+								},
+								TargetTypes: []types.TargetType{
+									types.TargetType("TLS_SNI"),
+									types.TargetType("TLS_SNI"),
+								},
+								GeneratedRulesType: types.GeneratedRulesType("ALLOWLIST"),
+							},
+						},
+						RuleVariables: &types.RuleVariables{
+							IPSets: map[string]types.IPSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							PortSets: map[string]types.PortSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							ContextSets: map[string]types.ContextSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+						ReferenceSets: &types.ReferenceSets{
+							IPSetReferences: map[string]types.IPSetReference{
+								"key0": {
+									ReferenceArn: ptr.String("__ReferenceArn__"),
+								},
+							},
+						},
+					},
+				},
+				{
+					Priority:    ptr.Int32(1),
+					ResourceArn: ptr.String("__ResourceArn__"),
+					InlineRuleGroup: &types.FirewallRuleGroup{
+						RulesSource: &types.FirewallRulesSource{
+							RulesString: ptr.String("__RulesString__"),
+							FirewallRules: []types.FirewallRule{
+								{
+									Action:      types.FirewallRuleAction("ACCEPT"),
+									ActionScope: types.ActionScope("FLOW"),
+									Hook:        types.HookKey("TCP_ALL"),
+									Protocol:    types.FirewallRuleProtocol("IP"),
+									SourceIPs:   ptr.String("__SourceIPs__"),
+									DestIPs:     ptr.String("__DestIPs__"),
+									SourcePorts: ptr.String("__SourcePorts__"),
+									DestPorts:   ptr.String("__DestPorts__"),
+									RuleOptions: []types.RuleOption{
+										{
+											Keyword: ptr.String("__Keyword__"),
+											Settings: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+										{
+											Keyword: ptr.String("__Keyword__"),
+											Settings: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+									},
+									AcceptPriorHooks: ptr.Bool(true),
+									AlertEnabled:     ptr.Bool(true),
+									BypassIPSEnabled: ptr.Bool(true),
+									RuleMetadata: &types.RuleMetadata{
+										RuleEnabled:     ptr.Bool(true),
+										RuleDescription: ptr.String("__RuleDescription__"),
+									},
+								},
+								{
+									Action:      types.FirewallRuleAction("ACCEPT"),
+									ActionScope: types.ActionScope("FLOW"),
+									Hook:        types.HookKey("TCP_ALL"),
+									Protocol:    types.FirewallRuleProtocol("IP"),
+									SourceIPs:   ptr.String("__SourceIPs__"),
+									DestIPs:     ptr.String("__DestIPs__"),
+									SourcePorts: ptr.String("__SourcePorts__"),
+									DestPorts:   ptr.String("__DestPorts__"),
+									RuleOptions: []types.RuleOption{
+										{
+											Keyword: ptr.String("__Keyword__"),
+											Settings: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+										{
+											Keyword: ptr.String("__Keyword__"),
+											Settings: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+									},
+									AcceptPriorHooks: ptr.Bool(true),
+									AlertEnabled:     ptr.Bool(true),
+									BypassIPSEnabled: ptr.Bool(true),
+									RuleMetadata: &types.RuleMetadata{
+										RuleEnabled:     ptr.Bool(true),
+										RuleDescription: ptr.String("__RuleDescription__"),
+									},
+								},
+							},
+							RulesSourceList: &types.RulesSourceList{
+								Targets: []string{
+									"__Member__",
+									"__Member__",
+								},
+								TargetTypes: []types.TargetType{
+									types.TargetType("TLS_SNI"),
+									types.TargetType("TLS_SNI"),
+								},
+								GeneratedRulesType: types.GeneratedRulesType("ALLOWLIST"),
+							},
+						},
+						RuleVariables: &types.RuleVariables{
+							IPSets: map[string]types.IPSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							PortSets: map[string]types.PortSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							ContextSets: map[string]types.ContextSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+						ReferenceSets: &types.ReferenceSets{
+							IPSetReferences: map[string]types.IPSetReference{
+								"key0": {
+									ReferenceArn: ptr.String("__ReferenceArn__"),
+								},
+							},
+						},
+					},
+				},
 			},
-			{
-				Port: ptr.Int32(1),
-				Type: types.ListenerPropertyType("HTTP"),
+			IpsRuleGroupEntries: []types.IpsRuleGroupEntry{
+				{
+					ResourceArn: ptr.String("__ResourceArn__"),
+					InlineRuleGroup: &types.IpsRuleGroup{
+						RulesSource: &types.IpsRulesSource{
+							RulesString: ptr.String("__RulesString__"),
+						},
+						RuleVariables: &types.RuleVariables{
+							IPSets: map[string]types.IPSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							PortSets: map[string]types.PortSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							ContextSets: map[string]types.ContextSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+						ReferenceSets: &types.ReferenceSets{
+							IPSetReferences: map[string]types.IPSetReference{
+								"key0": {
+									ReferenceArn: ptr.String("__ReferenceArn__"),
+								},
+							},
+						},
+					},
+					Override: &types.IpsRuleGroupOverride{
+						Action: types.OverrideAction("DROP_TO_ALERT"),
+					},
+				},
+				{
+					ResourceArn: ptr.String("__ResourceArn__"),
+					InlineRuleGroup: &types.IpsRuleGroup{
+						RulesSource: &types.IpsRulesSource{
+							RulesString: ptr.String("__RulesString__"),
+						},
+						RuleVariables: &types.RuleVariables{
+							IPSets: map[string]types.IPSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							PortSets: map[string]types.PortSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							ContextSets: map[string]types.ContextSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+						ReferenceSets: &types.ReferenceSets{
+							IPSetReferences: map[string]types.IPSetReference{
+								"key0": {
+									ReferenceArn: ptr.String("__ReferenceArn__"),
+								},
+							},
+						},
+					},
+					Override: &types.IpsRuleGroupOverride{
+						Action: types.OverrideAction("DROP_TO_ALERT"),
+					},
+				},
+			},
+			PolicyMode:            types.PolicyMode("ENFORCE"),
+			FirewallDefaultAction: types.PolicyDefaultAction("DROP"),
+			StatefulEngineOptions: &types.StatefulEngineOptionsV2{
+				StreamExceptionPolicy: types.StreamExceptionPolicyV2("DROP"),
+				FlowTimeouts: &types.FlowTimeouts{
+					TcpIdleTimeoutSeconds: ptr.Int32(1),
+				},
+			},
+			TLSInspectionConfigurationArn: ptr.String("__TLSInspectionConfigurationArn__"),
+			PolicyVariables: &types.PolicyVariables{
+				RuleVariables: map[string]types.IPSet{
+					"key0": {
+						Definition: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+			},
+			Route53ResolvedIPValidation: &types.Route53ResolvedIPValidation{
+				Action:                   types.Route53ResolvedIPValidationAction("REJECT"),
+				DNSFirewallRuleGroupId:   ptr.String("__DNSFirewallRuleGroupId__"),
+				DNSExpiryExceptionPolicy: types.DNSExpiryExceptionPolicy("REJECT"),
+				BypassDestinationValidationIPRanges: []types.Address{
+					{
+						AddressDefinition: ptr.String("__AddressDefinition__"),
+					},
+					{
+						AddressDefinition: ptr.String("__AddressDefinition__"),
+					},
+				},
+				SourceIPRanges: []types.Address{
+					{
+						AddressDefinition: ptr.String("__AddressDefinition__"),
+					},
+					{
+						AddressDefinition: ptr.String("__AddressDefinition__"),
+					},
+				},
 			},
 		},
-		TlsInterceptProperties: &types.TlsInterceptPropertiesRequest{
-			PcaArn:           ptr.String("__PcaArn__"),
-			TlsInterceptMode: types.TlsInterceptMode("ENABLED"),
-		},
+		Description: ptr.String("__Description__"),
 		Tags: []types.Tag{
 			{
 				Key:   ptr.String("__Key__"),
@@ -5189,6 +6187,11 @@ func TestUpdateRequestSnapshot_CreateProxy(t *testing.T) {
 				Value: ptr.String("__Value__"),
 			},
 		},
+		DryRun: true,
+		EncryptionConfiguration: &types.EncryptionConfiguration{
+			KeyId: ptr.String("__KeyId__"),
+			Type:  types.EncryptionType("CUSTOMER_KMS"),
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -5196,7 +6199,7 @@ func TestUpdateRequestSnapshot_CreateProxy(t *testing.T) {
 	rawQuery := ""
 	header := map[string][]string{}
 	svc := serdeNewClient()
-	_, err := svc.CreateProxy(context.Background(), input, func(o *Options) {
+	_, err := svc.CreateFirewallPolicyV2(context.Background(), input, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			stack.Initialize.Remove("OperationInputValidation")
 			stack.Serialize.Remove("RequestCompression")
@@ -5208,422 +6211,7 @@ func TestUpdateRequestSnapshot_CreateProxy(t *testing.T) {
 	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
 		t.Fatal(err)
 	}
-	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateProxy"); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestUpdateRequestSnapshot_CreateProxyConfiguration(t *testing.T) {
-	input := &CreateProxyConfigurationInput{
-		ProxyConfigurationName: ptr.String("__ProxyConfigurationName__"),
-		Description:            ptr.String("__Description__"),
-		RuleGroupNames: []string{
-			"__Member__",
-			"__Member__",
-		},
-		RuleGroupArns: []string{
-			"__Member__",
-			"__Member__",
-		},
-		DefaultRulePhaseActions: &types.ProxyConfigDefaultRulePhaseActionsRequest{
-			PreDNS:       types.ProxyRulePhaseAction("ALLOW"),
-			PreREQUEST:   types.ProxyRulePhaseAction("ALLOW"),
-			PostRESPONSE: types.ProxyRulePhaseAction("ALLOW"),
-		},
-		Tags: []types.Tag{
-			{
-				Key:   ptr.String("__Key__"),
-				Value: ptr.String("__Value__"),
-			},
-			{
-				Key:   ptr.String("__Key__"),
-				Value: ptr.String("__Value__"),
-			},
-		},
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.CreateProxyConfiguration(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateProxyConfiguration"); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestUpdateRequestSnapshot_CreateProxyRuleGroup(t *testing.T) {
-	input := &CreateProxyRuleGroupInput{
-		ProxyRuleGroupName: ptr.String("__ProxyRuleGroupName__"),
-		Description:        ptr.String("__Description__"),
-		Rules: &types.ProxyRulesByRequestPhase{
-			PreDNS: []types.ProxyRule{
-				{
-					ProxyRuleName: ptr.String("__ProxyRuleName__"),
-					Description:   ptr.String("__Description__"),
-					Action:        types.ProxyRulePhaseAction("ALLOW"),
-					Conditions: []types.ProxyRuleCondition{
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-					},
-				},
-				{
-					ProxyRuleName: ptr.String("__ProxyRuleName__"),
-					Description:   ptr.String("__Description__"),
-					Action:        types.ProxyRulePhaseAction("ALLOW"),
-					Conditions: []types.ProxyRuleCondition{
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-					},
-				},
-			},
-			PreREQUEST: []types.ProxyRule{
-				{
-					ProxyRuleName: ptr.String("__ProxyRuleName__"),
-					Description:   ptr.String("__Description__"),
-					Action:        types.ProxyRulePhaseAction("ALLOW"),
-					Conditions: []types.ProxyRuleCondition{
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-					},
-				},
-				{
-					ProxyRuleName: ptr.String("__ProxyRuleName__"),
-					Description:   ptr.String("__Description__"),
-					Action:        types.ProxyRulePhaseAction("ALLOW"),
-					Conditions: []types.ProxyRuleCondition{
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-					},
-				},
-			},
-			PostRESPONSE: []types.ProxyRule{
-				{
-					ProxyRuleName: ptr.String("__ProxyRuleName__"),
-					Description:   ptr.String("__Description__"),
-					Action:        types.ProxyRulePhaseAction("ALLOW"),
-					Conditions: []types.ProxyRuleCondition{
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-					},
-				},
-				{
-					ProxyRuleName: ptr.String("__ProxyRuleName__"),
-					Description:   ptr.String("__Description__"),
-					Action:        types.ProxyRulePhaseAction("ALLOW"),
-					Conditions: []types.ProxyRuleCondition{
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-					},
-				},
-			},
-		},
-		Tags: []types.Tag{
-			{
-				Key:   ptr.String("__Key__"),
-				Value: ptr.String("__Value__"),
-			},
-			{
-				Key:   ptr.String("__Key__"),
-				Value: ptr.String("__Value__"),
-			},
-		},
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.CreateProxyRuleGroup(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateProxyRuleGroup"); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestUpdateRequestSnapshot_CreateProxyRules(t *testing.T) {
-	input := &CreateProxyRulesInput{
-		ProxyRuleGroupArn:  ptr.String("__ProxyRuleGroupArn__"),
-		ProxyRuleGroupName: ptr.String("__ProxyRuleGroupName__"),
-		Rules: &types.CreateProxyRulesByRequestPhase{
-			PreDNS: []types.CreateProxyRule{
-				{
-					ProxyRuleName: ptr.String("__ProxyRuleName__"),
-					Description:   ptr.String("__Description__"),
-					Action:        types.ProxyRulePhaseAction("ALLOW"),
-					Conditions: []types.ProxyRuleCondition{
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-					},
-					InsertPosition: ptr.Int32(1),
-				},
-				{
-					ProxyRuleName: ptr.String("__ProxyRuleName__"),
-					Description:   ptr.String("__Description__"),
-					Action:        types.ProxyRulePhaseAction("ALLOW"),
-					Conditions: []types.ProxyRuleCondition{
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-					},
-					InsertPosition: ptr.Int32(1),
-				},
-			},
-			PreREQUEST: []types.CreateProxyRule{
-				{
-					ProxyRuleName: ptr.String("__ProxyRuleName__"),
-					Description:   ptr.String("__Description__"),
-					Action:        types.ProxyRulePhaseAction("ALLOW"),
-					Conditions: []types.ProxyRuleCondition{
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-					},
-					InsertPosition: ptr.Int32(1),
-				},
-				{
-					ProxyRuleName: ptr.String("__ProxyRuleName__"),
-					Description:   ptr.String("__Description__"),
-					Action:        types.ProxyRulePhaseAction("ALLOW"),
-					Conditions: []types.ProxyRuleCondition{
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-					},
-					InsertPosition: ptr.Int32(1),
-				},
-			},
-			PostRESPONSE: []types.CreateProxyRule{
-				{
-					ProxyRuleName: ptr.String("__ProxyRuleName__"),
-					Description:   ptr.String("__Description__"),
-					Action:        types.ProxyRulePhaseAction("ALLOW"),
-					Conditions: []types.ProxyRuleCondition{
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-					},
-					InsertPosition: ptr.Int32(1),
-				},
-				{
-					ProxyRuleName: ptr.String("__ProxyRuleName__"),
-					Description:   ptr.String("__Description__"),
-					Action:        types.ProxyRulePhaseAction("ALLOW"),
-					Conditions: []types.ProxyRuleCondition{
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-						{
-							ConditionOperator: ptr.String("__ConditionOperator__"),
-							ConditionKey:      ptr.String("__ConditionKey__"),
-							ConditionValues: []string{
-								"__Member__",
-								"__Member__",
-							},
-						},
-					},
-					InsertPosition: ptr.Int32(1),
-				},
-			},
-		},
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.CreateProxyRules(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateProxyRules"); err != nil {
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateFirewallPolicyV2"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -5642,6 +6230,14 @@ func TestUpdateRequestSnapshot_CreateRuleGroup(t *testing.T) {
 					},
 				},
 				PortSets: map[string]types.PortSet{
+					"key0": {
+						Definition: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				ContextSets: map[string]types.ContextSet{
 					"key0": {
 						Definition: []string{
 							"__Member__",
@@ -5913,6 +6509,161 @@ func TestUpdateRequestSnapshot_CreateRuleGroup(t *testing.T) {
 				RuleOrder: types.RuleOrder("DEFAULT_ACTION_ORDER"),
 			},
 		},
+		FirewallRuleGroup: &types.FirewallRuleGroup{
+			RulesSource: &types.FirewallRulesSource{
+				RulesString: ptr.String("__RulesString__"),
+				FirewallRules: []types.FirewallRule{
+					{
+						Action:      types.FirewallRuleAction("ACCEPT"),
+						ActionScope: types.ActionScope("FLOW"),
+						Hook:        types.HookKey("TCP_ALL"),
+						Protocol:    types.FirewallRuleProtocol("IP"),
+						SourceIPs:   ptr.String("__SourceIPs__"),
+						DestIPs:     ptr.String("__DestIPs__"),
+						SourcePorts: ptr.String("__SourcePorts__"),
+						DestPorts:   ptr.String("__DestPorts__"),
+						RuleOptions: []types.RuleOption{
+							{
+								Keyword: ptr.String("__Keyword__"),
+								Settings: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							{
+								Keyword: ptr.String("__Keyword__"),
+								Settings: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+						},
+						AcceptPriorHooks: ptr.Bool(true),
+						AlertEnabled:     ptr.Bool(true),
+						BypassIPSEnabled: ptr.Bool(true),
+						RuleMetadata: &types.RuleMetadata{
+							RuleEnabled:     ptr.Bool(true),
+							RuleDescription: ptr.String("__RuleDescription__"),
+						},
+					},
+					{
+						Action:      types.FirewallRuleAction("ACCEPT"),
+						ActionScope: types.ActionScope("FLOW"),
+						Hook:        types.HookKey("TCP_ALL"),
+						Protocol:    types.FirewallRuleProtocol("IP"),
+						SourceIPs:   ptr.String("__SourceIPs__"),
+						DestIPs:     ptr.String("__DestIPs__"),
+						SourcePorts: ptr.String("__SourcePorts__"),
+						DestPorts:   ptr.String("__DestPorts__"),
+						RuleOptions: []types.RuleOption{
+							{
+								Keyword: ptr.String("__Keyword__"),
+								Settings: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							{
+								Keyword: ptr.String("__Keyword__"),
+								Settings: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+						},
+						AcceptPriorHooks: ptr.Bool(true),
+						AlertEnabled:     ptr.Bool(true),
+						BypassIPSEnabled: ptr.Bool(true),
+						RuleMetadata: &types.RuleMetadata{
+							RuleEnabled:     ptr.Bool(true),
+							RuleDescription: ptr.String("__RuleDescription__"),
+						},
+					},
+				},
+				RulesSourceList: &types.RulesSourceList{
+					Targets: []string{
+						"__Member__",
+						"__Member__",
+					},
+					TargetTypes: []types.TargetType{
+						types.TargetType("TLS_SNI"),
+						types.TargetType("TLS_SNI"),
+					},
+					GeneratedRulesType: types.GeneratedRulesType("ALLOWLIST"),
+				},
+			},
+			RuleVariables: &types.RuleVariables{
+				IPSets: map[string]types.IPSet{
+					"key0": {
+						Definition: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				PortSets: map[string]types.PortSet{
+					"key0": {
+						Definition: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				ContextSets: map[string]types.ContextSet{
+					"key0": {
+						Definition: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+			},
+			ReferenceSets: &types.ReferenceSets{
+				IPSetReferences: map[string]types.IPSetReference{
+					"key0": {
+						ReferenceArn: ptr.String("__ReferenceArn__"),
+					},
+				},
+			},
+		},
+		IpsRuleGroup: &types.IpsRuleGroup{
+			RulesSource: &types.IpsRulesSource{
+				RulesString: ptr.String("__RulesString__"),
+			},
+			RuleVariables: &types.RuleVariables{
+				IPSets: map[string]types.IPSet{
+					"key0": {
+						Definition: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				PortSets: map[string]types.PortSet{
+					"key0": {
+						Definition: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				ContextSets: map[string]types.ContextSet{
+					"key0": {
+						Definition: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+			},
+			ReferenceSets: &types.ReferenceSets{
+				IPSetReferences: map[string]types.IPSetReference{
+					"key0": {
+						ReferenceArn: ptr.String("__ReferenceArn__"),
+					},
+				},
+			},
+		},
 		Rules:       ptr.String("__Rules__"),
 		Type:        types.RuleGroupType("STATELESS"),
 		Description: ptr.String("__Description__"),
@@ -6023,6 +6774,14 @@ func TestUpdateRequestSnapshot_CreateTLSInspectionConfiguration(t *testing.T) {
 								1,
 								1,
 							},
+							DomainMatch: &types.DomainMatch{
+								Domains: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							DecryptionAction: types.DecryptionAction("DECRYPT"),
+							DeploymentMode:   types.TLSInspectionScopeDeploymentMode("TRANSPARENT_FIREWALL_ONLY"),
 						},
 						{
 							Sources: []types.Address{
@@ -6065,6 +6824,14 @@ func TestUpdateRequestSnapshot_CreateTLSInspectionConfiguration(t *testing.T) {
 								1,
 								1,
 							},
+							DomainMatch: &types.DomainMatch{
+								Domains: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							DecryptionAction: types.DecryptionAction("DECRYPT"),
+							DeploymentMode:   types.TLSInspectionScopeDeploymentMode("TRANSPARENT_FIREWALL_ONLY"),
 						},
 					},
 					CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
@@ -6072,6 +6839,7 @@ func TestUpdateRequestSnapshot_CreateTLSInspectionConfiguration(t *testing.T) {
 						RevokedStatusAction: types.RevocationCheckAction("PASS"),
 						UnknownStatusAction: types.RevocationCheckAction("PASS"),
 					},
+					DefaultDecryptionBehavior: types.DecryptionAction("DECRYPT"),
 				},
 				{
 					ServerCertificates: []types.ServerCertificate{
@@ -6124,6 +6892,14 @@ func TestUpdateRequestSnapshot_CreateTLSInspectionConfiguration(t *testing.T) {
 								1,
 								1,
 							},
+							DomainMatch: &types.DomainMatch{
+								Domains: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							DecryptionAction: types.DecryptionAction("DECRYPT"),
+							DeploymentMode:   types.TLSInspectionScopeDeploymentMode("TRANSPARENT_FIREWALL_ONLY"),
 						},
 						{
 							Sources: []types.Address{
@@ -6166,6 +6942,14 @@ func TestUpdateRequestSnapshot_CreateTLSInspectionConfiguration(t *testing.T) {
 								1,
 								1,
 							},
+							DomainMatch: &types.DomainMatch{
+								Domains: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							DecryptionAction: types.DecryptionAction("DECRYPT"),
+							DeploymentMode:   types.TLSInspectionScopeDeploymentMode("TRANSPARENT_FIREWALL_ONLY"),
 						},
 					},
 					CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
@@ -6173,6 +6957,7 @@ func TestUpdateRequestSnapshot_CreateTLSInspectionConfiguration(t *testing.T) {
 						RevokedStatusAction: types.RevocationCheckAction("PASS"),
 						UnknownStatusAction: types.RevocationCheckAction("PASS"),
 					},
+					DefaultDecryptionBehavior: types.DecryptionAction("DECRYPT"),
 				},
 			},
 		},
@@ -6288,8 +7073,10 @@ func TestUpdateRequestSnapshot_DeleteContainerAssociation(t *testing.T) {
 
 func TestUpdateRequestSnapshot_DeleteFirewall(t *testing.T) {
 	input := &DeleteFirewallInput{
-		FirewallName: ptr.String("__FirewallName__"),
-		FirewallArn:  ptr.String("__FirewallArn__"),
+		FirewallName:                ptr.String("__FirewallName__"),
+		FirewallArn:                 ptr.String("__FirewallArn__"),
+		FirewallType:                types.FirewallType("FIREWALL"),
+		DeleteAssociatedNatGateways: true,
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -6338,6 +7125,34 @@ func TestUpdateRequestSnapshot_DeleteFirewallPolicy(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteFirewallPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteFirewallPolicyV2(t *testing.T) {
+	input := &DeleteFirewallPolicyV2Input{
+		FirewallPolicyV2Arn:  ptr.String("__FirewallPolicyV2Arn__"),
+		FirewallPolicyV2Name: ptr.String("__FirewallPolicyV2Name__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteFirewallPolicyV2(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteFirewallPolicyV2"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -6394,94 +7209,6 @@ func TestUpdateRequestSnapshot_DeleteProxy(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteProxy"); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestUpdateRequestSnapshot_DeleteProxyConfiguration(t *testing.T) {
-	input := &DeleteProxyConfigurationInput{
-		ProxyConfigurationName: ptr.String("__ProxyConfigurationName__"),
-		ProxyConfigurationArn:  ptr.String("__ProxyConfigurationArn__"),
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.DeleteProxyConfiguration(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteProxyConfiguration"); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestUpdateRequestSnapshot_DeleteProxyRuleGroup(t *testing.T) {
-	input := &DeleteProxyRuleGroupInput{
-		ProxyRuleGroupName: ptr.String("__ProxyRuleGroupName__"),
-		ProxyRuleGroupArn:  ptr.String("__ProxyRuleGroupArn__"),
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.DeleteProxyRuleGroup(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteProxyRuleGroup"); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestUpdateRequestSnapshot_DeleteProxyRules(t *testing.T) {
-	input := &DeleteProxyRulesInput{
-		ProxyRuleGroupArn:  ptr.String("__ProxyRuleGroupArn__"),
-		ProxyRuleGroupName: ptr.String("__ProxyRuleGroupName__"),
-		Rules: []string{
-			"__Member__",
-			"__Member__",
-		},
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.DeleteProxyRules(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteProxyRules"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -6629,6 +7356,7 @@ func TestUpdateRequestSnapshot_DescribeFirewall(t *testing.T) {
 	input := &DescribeFirewallInput{
 		FirewallName: ptr.String("__FirewallName__"),
 		FirewallArn:  ptr.String("__FirewallArn__"),
+		FirewallType: types.FirewallType("FIREWALL"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -6708,10 +7436,40 @@ func TestUpdateRequestSnapshot_DescribeFirewallPolicy(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DescribeFirewallPolicyV2(t *testing.T) {
+	input := &DescribeFirewallPolicyV2Input{
+		FirewallPolicyV2Arn:  ptr.String("__FirewallPolicyV2Arn__"),
+		FirewallPolicyV2Name: ptr.String("__FirewallPolicyV2Name__"),
+		RuleOutputFormat:     types.RuleOutputFormat("FIREWALL_RULES"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeFirewallPolicyV2(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeFirewallPolicyV2"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DescribeFlowOperation(t *testing.T) {
 	input := &DescribeFlowOperationInput{
 		FirewallArn:               ptr.String("__FirewallArn__"),
 		AvailabilityZone:          ptr.String("__AvailabilityZone__"),
+		AvailabilityZoneId:        ptr.String("__AvailabilityZoneId__"),
 		VpcEndpointAssociationArn: ptr.String("__VpcEndpointAssociationArn__"),
 		VpcEndpointId:             ptr.String("__VpcEndpointId__"),
 		FlowOperationId:           ptr.String("__FlowOperationId__"),
@@ -6743,6 +7501,7 @@ func TestUpdateRequestSnapshot_DescribeLoggingConfiguration(t *testing.T) {
 	input := &DescribeLoggingConfigurationInput{
 		FirewallArn:  ptr.String("__FirewallArn__"),
 		FirewallName: ptr.String("__FirewallName__"),
+		FirewallType: types.FirewallType("FIREWALL"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -6795,91 +7554,6 @@ func TestUpdateRequestSnapshot_DescribeProxy(t *testing.T) {
 	}
 }
 
-func TestUpdateRequestSnapshot_DescribeProxyConfiguration(t *testing.T) {
-	input := &DescribeProxyConfigurationInput{
-		ProxyConfigurationName: ptr.String("__ProxyConfigurationName__"),
-		ProxyConfigurationArn:  ptr.String("__ProxyConfigurationArn__"),
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.DescribeProxyConfiguration(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeProxyConfiguration"); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestUpdateRequestSnapshot_DescribeProxyRule(t *testing.T) {
-	input := &DescribeProxyRuleInput{
-		ProxyRuleName:      ptr.String("__ProxyRuleName__"),
-		ProxyRuleGroupName: ptr.String("__ProxyRuleGroupName__"),
-		ProxyRuleGroupArn:  ptr.String("__ProxyRuleGroupArn__"),
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.DescribeProxyRule(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeProxyRule"); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestUpdateRequestSnapshot_DescribeProxyRuleGroup(t *testing.T) {
-	input := &DescribeProxyRuleGroupInput{
-		ProxyRuleGroupName: ptr.String("__ProxyRuleGroupName__"),
-		ProxyRuleGroupArn:  ptr.String("__ProxyRuleGroupArn__"),
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.DescribeProxyRuleGroup(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeProxyRuleGroup"); err != nil {
-		t.Fatal(err)
-	}
-}
-
 func TestUpdateRequestSnapshot_DescribeResourcePolicy(t *testing.T) {
 	input := &DescribeResourcePolicyInput{
 		ResourceArn: ptr.String("__ResourceArn__"),
@@ -6913,6 +7587,7 @@ func TestUpdateRequestSnapshot_DescribeRuleGroup(t *testing.T) {
 		RuleGroupArn:     ptr.String("__RuleGroupArn__"),
 		Type:             types.RuleGroupType("STATELESS"),
 		AnalyzeRuleGroup: true,
+		RuleOutputFormat: types.RuleOutputFormat("FIREWALL_RULES"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -7050,43 +7725,6 @@ func TestUpdateRequestSnapshot_DescribeVpcEndpointAssociation(t *testing.T) {
 	}
 }
 
-func TestUpdateRequestSnapshot_DetachRuleGroupsFromProxyConfiguration(t *testing.T) {
-	input := &DetachRuleGroupsFromProxyConfigurationInput{
-		ProxyConfigurationName: ptr.String("__ProxyConfigurationName__"),
-		ProxyConfigurationArn:  ptr.String("__ProxyConfigurationArn__"),
-		RuleGroupNames: []string{
-			"__Member__",
-			"__Member__",
-		},
-		RuleGroupArns: []string{
-			"__Member__",
-			"__Member__",
-		},
-		UpdateToken: ptr.String("__UpdateToken__"),
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.DetachRuleGroupsFromProxyConfiguration(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DetachRuleGroupsFromProxyConfiguration"); err != nil {
-		t.Fatal(err)
-	}
-}
-
 func TestUpdateRequestSnapshot_DisassociateAvailabilityZones(t *testing.T) {
 	input := &DisassociateAvailabilityZonesInput{
 		UpdateToken:  ptr.String("__UpdateToken__"),
@@ -7100,6 +7738,7 @@ func TestUpdateRequestSnapshot_DisassociateAvailabilityZones(t *testing.T) {
 				AvailabilityZone: ptr.String("__AvailabilityZone__"),
 			},
 		},
+		FirewallType: types.FirewallType("FIREWALL"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -7246,6 +7885,34 @@ func TestUpdateRequestSnapshot_ListContainerAssociations(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_ListContextStores(t *testing.T) {
+	input := &ListContextStoresInput{
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListContextStores(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListContextStores"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ListFirewallPolicies(t *testing.T) {
 	input := &ListFirewallPoliciesInput{
 		NextToken:  ptr.String("__NextToken__"),
@@ -7274,6 +7941,34 @@ func TestUpdateRequestSnapshot_ListFirewallPolicies(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_ListFirewallPoliciesV2(t *testing.T) {
+	input := &ListFirewallPoliciesV2Input{
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListFirewallPoliciesV2(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListFirewallPoliciesV2"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ListFirewalls(t *testing.T) {
 	input := &ListFirewallsInput{
 		NextToken: ptr.String("__NextToken__"),
@@ -7281,7 +7976,8 @@ func TestUpdateRequestSnapshot_ListFirewalls(t *testing.T) {
 			"__Member__",
 			"__Member__",
 		},
-		MaxResults: ptr.Int32(1),
+		MaxResults:   ptr.Int32(1),
+		FirewallType: types.FirewallType("FIREWALL"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -7313,6 +8009,7 @@ func TestUpdateRequestSnapshot_ListFlowOperationResults(t *testing.T) {
 		NextToken:                 ptr.String("__NextToken__"),
 		MaxResults:                ptr.Int32(1),
 		AvailabilityZone:          ptr.String("__AvailabilityZone__"),
+		AvailabilityZoneId:        ptr.String("__AvailabilityZoneId__"),
 		VpcEndpointId:             ptr.String("__VpcEndpointId__"),
 		VpcEndpointAssociationArn: ptr.String("__VpcEndpointAssociationArn__"),
 	}
@@ -7343,6 +8040,7 @@ func TestUpdateRequestSnapshot_ListFlowOperations(t *testing.T) {
 	input := &ListFlowOperationsInput{
 		FirewallArn:               ptr.String("__FirewallArn__"),
 		AvailabilityZone:          ptr.String("__AvailabilityZone__"),
+		AvailabilityZoneId:        ptr.String("__AvailabilityZoneId__"),
 		VpcEndpointAssociationArn: ptr.String("__VpcEndpointAssociationArn__"),
 		VpcEndpointId:             ptr.String("__VpcEndpointId__"),
 		FlowOperationType:         types.FlowOperationType("FLOW_FLUSH"),
@@ -7372,10 +8070,15 @@ func TestUpdateRequestSnapshot_ListFlowOperations(t *testing.T) {
 	}
 }
 
-func TestUpdateRequestSnapshot_ListProxies(t *testing.T) {
-	input := &ListProxiesInput{
-		NextToken:  ptr.String("__NextToken__"),
+func TestUpdateRequestSnapshot_ListResourcesInContextStore(t *testing.T) {
+	input := &ListResourcesInContextStoreInput{
+		ContextStoreId: ptr.String("__ContextStoreId__"),
+		Filters: &types.ContextFilters{
+			Region:       ptr.String("__Region__"),
+			ResourceType: types.ResourceType("SecurityGroup"),
+		},
 		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -7383,7 +8086,7 @@ func TestUpdateRequestSnapshot_ListProxies(t *testing.T) {
 	rawQuery := ""
 	header := map[string][]string{}
 	svc := serdeNewClient()
-	_, err := svc.ListProxies(context.Background(), input, func(o *Options) {
+	_, err := svc.ListResourcesInContextStore(context.Background(), input, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			stack.Initialize.Remove("OperationInputValidation")
 			stack.Serialize.Remove("RequestCompression")
@@ -7395,63 +8098,7 @@ func TestUpdateRequestSnapshot_ListProxies(t *testing.T) {
 	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
 		t.Fatal(err)
 	}
-	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListProxies"); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestUpdateRequestSnapshot_ListProxyConfigurations(t *testing.T) {
-	input := &ListProxyConfigurationsInput{
-		NextToken:  ptr.String("__NextToken__"),
-		MaxResults: ptr.Int32(1),
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.ListProxyConfigurations(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListProxyConfigurations"); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestUpdateRequestSnapshot_ListProxyRuleGroups(t *testing.T) {
-	input := &ListProxyRuleGroupsInput{
-		NextToken:  ptr.String("__NextToken__"),
-		MaxResults: ptr.Int32(1),
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.ListProxyRuleGroups(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListProxyRuleGroups"); err != nil {
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListResourcesInContextStore"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -7662,6 +8309,7 @@ func TestUpdateRequestSnapshot_StartFlowCapture(t *testing.T) {
 	input := &StartFlowCaptureInput{
 		FirewallArn:               ptr.String("__FirewallArn__"),
 		AvailabilityZone:          ptr.String("__AvailabilityZone__"),
+		AvailabilityZoneId:        ptr.String("__AvailabilityZoneId__"),
 		VpcEndpointAssociationArn: ptr.String("__VpcEndpointAssociationArn__"),
 		VpcEndpointId:             ptr.String("__VpcEndpointId__"),
 		MinimumFlowAgeInSeconds:   ptr.Int32(1),
@@ -7723,6 +8371,7 @@ func TestUpdateRequestSnapshot_StartFlowFlush(t *testing.T) {
 	input := &StartFlowFlushInput{
 		FirewallArn:               ptr.String("__FirewallArn__"),
 		AvailabilityZone:          ptr.String("__AvailabilityZone__"),
+		AvailabilityZoneId:        ptr.String("__AvailabilityZoneId__"),
 		VpcEndpointAssociationArn: ptr.String("__VpcEndpointAssociationArn__"),
 		VpcEndpointId:             ptr.String("__VpcEndpointId__"),
 		MinimumFlowAgeInSeconds:   ptr.Int32(1),
@@ -7897,6 +8546,36 @@ func TestUpdateRequestSnapshot_UpdateContainerAssociation(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
+				AttributeFilterGroups: []types.ContainerAttributeFilterGroup{
+					{
+						AttributeFilters: []types.ContainerAttributePredicate{
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+						},
+					},
+					{
+						AttributeFilters: []types.ContainerAttributePredicate{
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+						},
+					},
+				},
 			},
 			{
 				ClusterArn: ptr.String("__ClusterArn__"),
@@ -7908,6 +8587,36 @@ func TestUpdateRequestSnapshot_UpdateContainerAssociation(t *testing.T) {
 					{
 						Key:   ptr.String("__Key__"),
 						Value: ptr.String("__Value__"),
+					},
+				},
+				AttributeFilterGroups: []types.ContainerAttributeFilterGroup{
+					{
+						AttributeFilters: []types.ContainerAttributePredicate{
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+						},
+					},
+					{
+						AttributeFilters: []types.ContainerAttributePredicate{
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+							{
+								Key:     ptr.String("__Key__"),
+								Value:   ptr.String("__Value__"),
+								Negated: ptr.Bool(true),
+							},
+						},
 					},
 				},
 			},
@@ -7956,6 +8665,7 @@ func TestUpdateRequestSnapshot_UpdateFirewallAnalysisSettings(t *testing.T) {
 		FirewallArn:  ptr.String("__FirewallArn__"),
 		FirewallName: ptr.String("__FirewallName__"),
 		UpdateToken:  ptr.String("__UpdateToken__"),
+		FirewallType: types.FirewallType("FIREWALL"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -7986,6 +8696,7 @@ func TestUpdateRequestSnapshot_UpdateFirewallDeleteProtection(t *testing.T) {
 		FirewallArn:      ptr.String("__FirewallArn__"),
 		FirewallName:     ptr.String("__FirewallName__"),
 		DeleteProtection: true,
+		FirewallType:     types.FirewallType("FIREWALL"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -8016,6 +8727,7 @@ func TestUpdateRequestSnapshot_UpdateFirewallDescription(t *testing.T) {
 		FirewallArn:  ptr.String("__FirewallArn__"),
 		FirewallName: ptr.String("__FirewallName__"),
 		Description:  ptr.String("__Description__"),
+		FirewallType: types.FirewallType("FIREWALL"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -8049,6 +8761,7 @@ func TestUpdateRequestSnapshot_UpdateFirewallEncryptionConfiguration(t *testing.
 			KeyId: ptr.String("__KeyId__"),
 			Type:  types.EncryptionType("CUSTOMER_KMS"),
 		},
+		FirewallType: types.FirewallType("FIREWALL"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -8170,6 +8883,27 @@ func TestUpdateRequestSnapshot_UpdateFirewallPolicy(t *testing.T) {
 				},
 			},
 			EnableTLSSessionHolding: ptr.Bool(true),
+			Route53ResolvedIPValidation: &types.Route53ResolvedIPValidation{
+				Action:                   types.Route53ResolvedIPValidationAction("REJECT"),
+				DNSFirewallRuleGroupId:   ptr.String("__DNSFirewallRuleGroupId__"),
+				DNSExpiryExceptionPolicy: types.DNSExpiryExceptionPolicy("REJECT"),
+				BypassDestinationValidationIPRanges: []types.Address{
+					{
+						AddressDefinition: ptr.String("__AddressDefinition__"),
+					},
+					{
+						AddressDefinition: ptr.String("__AddressDefinition__"),
+					},
+				},
+				SourceIPRanges: []types.Address{
+					{
+						AddressDefinition: ptr.String("__AddressDefinition__"),
+					},
+					{
+						AddressDefinition: ptr.String("__AddressDefinition__"),
+					},
+				},
+			},
 		},
 		Description: ptr.String("__Description__"),
 		DryRun:      true,
@@ -8207,6 +8941,7 @@ func TestUpdateRequestSnapshot_UpdateFirewallPolicyChangeProtection(t *testing.T
 		FirewallArn:                    ptr.String("__FirewallArn__"),
 		FirewallName:                   ptr.String("__FirewallName__"),
 		FirewallPolicyChangeProtection: true,
+		FirewallType:                   types.FirewallType("FIREWALL"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -8231,10 +8966,422 @@ func TestUpdateRequestSnapshot_UpdateFirewallPolicyChangeProtection(t *testing.T
 	}
 }
 
+func TestUpdateRequestSnapshot_UpdateFirewallPolicyV2(t *testing.T) {
+	input := &UpdateFirewallPolicyV2Input{
+		UpdateToken:          ptr.String("__UpdateToken__"),
+		FirewallPolicyV2Arn:  ptr.String("__FirewallPolicyV2Arn__"),
+		FirewallPolicyV2Name: ptr.String("__FirewallPolicyV2Name__"),
+		FirewallPolicyV2: &types.FirewallPolicyV2{
+			FirewallRuleGroupEntries: []types.FirewallRuleGroupEntry{
+				{
+					Priority:    ptr.Int32(1),
+					ResourceArn: ptr.String("__ResourceArn__"),
+					InlineRuleGroup: &types.FirewallRuleGroup{
+						RulesSource: &types.FirewallRulesSource{
+							RulesString: ptr.String("__RulesString__"),
+							FirewallRules: []types.FirewallRule{
+								{
+									Action:      types.FirewallRuleAction("ACCEPT"),
+									ActionScope: types.ActionScope("FLOW"),
+									Hook:        types.HookKey("TCP_ALL"),
+									Protocol:    types.FirewallRuleProtocol("IP"),
+									SourceIPs:   ptr.String("__SourceIPs__"),
+									DestIPs:     ptr.String("__DestIPs__"),
+									SourcePorts: ptr.String("__SourcePorts__"),
+									DestPorts:   ptr.String("__DestPorts__"),
+									RuleOptions: []types.RuleOption{
+										{
+											Keyword: ptr.String("__Keyword__"),
+											Settings: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+										{
+											Keyword: ptr.String("__Keyword__"),
+											Settings: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+									},
+									AcceptPriorHooks: ptr.Bool(true),
+									AlertEnabled:     ptr.Bool(true),
+									BypassIPSEnabled: ptr.Bool(true),
+									RuleMetadata: &types.RuleMetadata{
+										RuleEnabled:     ptr.Bool(true),
+										RuleDescription: ptr.String("__RuleDescription__"),
+									},
+								},
+								{
+									Action:      types.FirewallRuleAction("ACCEPT"),
+									ActionScope: types.ActionScope("FLOW"),
+									Hook:        types.HookKey("TCP_ALL"),
+									Protocol:    types.FirewallRuleProtocol("IP"),
+									SourceIPs:   ptr.String("__SourceIPs__"),
+									DestIPs:     ptr.String("__DestIPs__"),
+									SourcePorts: ptr.String("__SourcePorts__"),
+									DestPorts:   ptr.String("__DestPorts__"),
+									RuleOptions: []types.RuleOption{
+										{
+											Keyword: ptr.String("__Keyword__"),
+											Settings: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+										{
+											Keyword: ptr.String("__Keyword__"),
+											Settings: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+									},
+									AcceptPriorHooks: ptr.Bool(true),
+									AlertEnabled:     ptr.Bool(true),
+									BypassIPSEnabled: ptr.Bool(true),
+									RuleMetadata: &types.RuleMetadata{
+										RuleEnabled:     ptr.Bool(true),
+										RuleDescription: ptr.String("__RuleDescription__"),
+									},
+								},
+							},
+							RulesSourceList: &types.RulesSourceList{
+								Targets: []string{
+									"__Member__",
+									"__Member__",
+								},
+								TargetTypes: []types.TargetType{
+									types.TargetType("TLS_SNI"),
+									types.TargetType("TLS_SNI"),
+								},
+								GeneratedRulesType: types.GeneratedRulesType("ALLOWLIST"),
+							},
+						},
+						RuleVariables: &types.RuleVariables{
+							IPSets: map[string]types.IPSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							PortSets: map[string]types.PortSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							ContextSets: map[string]types.ContextSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+						ReferenceSets: &types.ReferenceSets{
+							IPSetReferences: map[string]types.IPSetReference{
+								"key0": {
+									ReferenceArn: ptr.String("__ReferenceArn__"),
+								},
+							},
+						},
+					},
+				},
+				{
+					Priority:    ptr.Int32(1),
+					ResourceArn: ptr.String("__ResourceArn__"),
+					InlineRuleGroup: &types.FirewallRuleGroup{
+						RulesSource: &types.FirewallRulesSource{
+							RulesString: ptr.String("__RulesString__"),
+							FirewallRules: []types.FirewallRule{
+								{
+									Action:      types.FirewallRuleAction("ACCEPT"),
+									ActionScope: types.ActionScope("FLOW"),
+									Hook:        types.HookKey("TCP_ALL"),
+									Protocol:    types.FirewallRuleProtocol("IP"),
+									SourceIPs:   ptr.String("__SourceIPs__"),
+									DestIPs:     ptr.String("__DestIPs__"),
+									SourcePorts: ptr.String("__SourcePorts__"),
+									DestPorts:   ptr.String("__DestPorts__"),
+									RuleOptions: []types.RuleOption{
+										{
+											Keyword: ptr.String("__Keyword__"),
+											Settings: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+										{
+											Keyword: ptr.String("__Keyword__"),
+											Settings: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+									},
+									AcceptPriorHooks: ptr.Bool(true),
+									AlertEnabled:     ptr.Bool(true),
+									BypassIPSEnabled: ptr.Bool(true),
+									RuleMetadata: &types.RuleMetadata{
+										RuleEnabled:     ptr.Bool(true),
+										RuleDescription: ptr.String("__RuleDescription__"),
+									},
+								},
+								{
+									Action:      types.FirewallRuleAction("ACCEPT"),
+									ActionScope: types.ActionScope("FLOW"),
+									Hook:        types.HookKey("TCP_ALL"),
+									Protocol:    types.FirewallRuleProtocol("IP"),
+									SourceIPs:   ptr.String("__SourceIPs__"),
+									DestIPs:     ptr.String("__DestIPs__"),
+									SourcePorts: ptr.String("__SourcePorts__"),
+									DestPorts:   ptr.String("__DestPorts__"),
+									RuleOptions: []types.RuleOption{
+										{
+											Keyword: ptr.String("__Keyword__"),
+											Settings: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+										{
+											Keyword: ptr.String("__Keyword__"),
+											Settings: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+									},
+									AcceptPriorHooks: ptr.Bool(true),
+									AlertEnabled:     ptr.Bool(true),
+									BypassIPSEnabled: ptr.Bool(true),
+									RuleMetadata: &types.RuleMetadata{
+										RuleEnabled:     ptr.Bool(true),
+										RuleDescription: ptr.String("__RuleDescription__"),
+									},
+								},
+							},
+							RulesSourceList: &types.RulesSourceList{
+								Targets: []string{
+									"__Member__",
+									"__Member__",
+								},
+								TargetTypes: []types.TargetType{
+									types.TargetType("TLS_SNI"),
+									types.TargetType("TLS_SNI"),
+								},
+								GeneratedRulesType: types.GeneratedRulesType("ALLOWLIST"),
+							},
+						},
+						RuleVariables: &types.RuleVariables{
+							IPSets: map[string]types.IPSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							PortSets: map[string]types.PortSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							ContextSets: map[string]types.ContextSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+						ReferenceSets: &types.ReferenceSets{
+							IPSetReferences: map[string]types.IPSetReference{
+								"key0": {
+									ReferenceArn: ptr.String("__ReferenceArn__"),
+								},
+							},
+						},
+					},
+				},
+			},
+			IpsRuleGroupEntries: []types.IpsRuleGroupEntry{
+				{
+					ResourceArn: ptr.String("__ResourceArn__"),
+					InlineRuleGroup: &types.IpsRuleGroup{
+						RulesSource: &types.IpsRulesSource{
+							RulesString: ptr.String("__RulesString__"),
+						},
+						RuleVariables: &types.RuleVariables{
+							IPSets: map[string]types.IPSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							PortSets: map[string]types.PortSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							ContextSets: map[string]types.ContextSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+						ReferenceSets: &types.ReferenceSets{
+							IPSetReferences: map[string]types.IPSetReference{
+								"key0": {
+									ReferenceArn: ptr.String("__ReferenceArn__"),
+								},
+							},
+						},
+					},
+					Override: &types.IpsRuleGroupOverride{
+						Action: types.OverrideAction("DROP_TO_ALERT"),
+					},
+				},
+				{
+					ResourceArn: ptr.String("__ResourceArn__"),
+					InlineRuleGroup: &types.IpsRuleGroup{
+						RulesSource: &types.IpsRulesSource{
+							RulesString: ptr.String("__RulesString__"),
+						},
+						RuleVariables: &types.RuleVariables{
+							IPSets: map[string]types.IPSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							PortSets: map[string]types.PortSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+							ContextSets: map[string]types.ContextSet{
+								"key0": {
+									Definition: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+						ReferenceSets: &types.ReferenceSets{
+							IPSetReferences: map[string]types.IPSetReference{
+								"key0": {
+									ReferenceArn: ptr.String("__ReferenceArn__"),
+								},
+							},
+						},
+					},
+					Override: &types.IpsRuleGroupOverride{
+						Action: types.OverrideAction("DROP_TO_ALERT"),
+					},
+				},
+			},
+			PolicyMode:            types.PolicyMode("ENFORCE"),
+			FirewallDefaultAction: types.PolicyDefaultAction("DROP"),
+			StatefulEngineOptions: &types.StatefulEngineOptionsV2{
+				StreamExceptionPolicy: types.StreamExceptionPolicyV2("DROP"),
+				FlowTimeouts: &types.FlowTimeouts{
+					TcpIdleTimeoutSeconds: ptr.Int32(1),
+				},
+			},
+			TLSInspectionConfigurationArn: ptr.String("__TLSInspectionConfigurationArn__"),
+			PolicyVariables: &types.PolicyVariables{
+				RuleVariables: map[string]types.IPSet{
+					"key0": {
+						Definition: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+			},
+			Route53ResolvedIPValidation: &types.Route53ResolvedIPValidation{
+				Action:                   types.Route53ResolvedIPValidationAction("REJECT"),
+				DNSFirewallRuleGroupId:   ptr.String("__DNSFirewallRuleGroupId__"),
+				DNSExpiryExceptionPolicy: types.DNSExpiryExceptionPolicy("REJECT"),
+				BypassDestinationValidationIPRanges: []types.Address{
+					{
+						AddressDefinition: ptr.String("__AddressDefinition__"),
+					},
+					{
+						AddressDefinition: ptr.String("__AddressDefinition__"),
+					},
+				},
+				SourceIPRanges: []types.Address{
+					{
+						AddressDefinition: ptr.String("__AddressDefinition__"),
+					},
+					{
+						AddressDefinition: ptr.String("__AddressDefinition__"),
+					},
+				},
+			},
+		},
+		Description: ptr.String("__Description__"),
+		DryRun:      true,
+		EncryptionConfiguration: &types.EncryptionConfiguration{
+			KeyId: ptr.String("__KeyId__"),
+			Type:  types.EncryptionType("CUSTOMER_KMS"),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateFirewallPolicyV2(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateFirewallPolicyV2"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_UpdateLoggingConfiguration(t *testing.T) {
 	input := &UpdateLoggingConfigurationInput{
 		FirewallArn:  ptr.String("__FirewallArn__"),
 		FirewallName: ptr.String("__FirewallName__"),
+		FirewallType: types.FirewallType("FIREWALL"),
 		LoggingConfiguration: &types.LoggingConfiguration{
 			LogDestinationConfigs: []types.LogDestinationConfig{
 				{
@@ -8278,241 +9425,6 @@ func TestUpdateRequestSnapshot_UpdateLoggingConfiguration(t *testing.T) {
 	}
 }
 
-func TestUpdateRequestSnapshot_UpdateProxy(t *testing.T) {
-	input := &UpdateProxyInput{
-		NatGatewayId: ptr.String("__NatGatewayId__"),
-		ProxyName:    ptr.String("__ProxyName__"),
-		ProxyArn:     ptr.String("__ProxyArn__"),
-		ListenerPropertiesToAdd: []types.ListenerPropertyRequest{
-			{
-				Port: ptr.Int32(1),
-				Type: types.ListenerPropertyType("HTTP"),
-			},
-			{
-				Port: ptr.Int32(1),
-				Type: types.ListenerPropertyType("HTTP"),
-			},
-		},
-		ListenerPropertiesToRemove: []types.ListenerPropertyRequest{
-			{
-				Port: ptr.Int32(1),
-				Type: types.ListenerPropertyType("HTTP"),
-			},
-			{
-				Port: ptr.Int32(1),
-				Type: types.ListenerPropertyType("HTTP"),
-			},
-		},
-		TlsInterceptProperties: &types.TlsInterceptPropertiesRequest{
-			PcaArn:           ptr.String("__PcaArn__"),
-			TlsInterceptMode: types.TlsInterceptMode("ENABLED"),
-		},
-		UpdateToken: ptr.String("__UpdateToken__"),
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.UpdateProxy(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateProxy"); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestUpdateRequestSnapshot_UpdateProxyConfiguration(t *testing.T) {
-	input := &UpdateProxyConfigurationInput{
-		ProxyConfigurationName: ptr.String("__ProxyConfigurationName__"),
-		ProxyConfigurationArn:  ptr.String("__ProxyConfigurationArn__"),
-		DefaultRulePhaseActions: &types.ProxyConfigDefaultRulePhaseActionsRequest{
-			PreDNS:       types.ProxyRulePhaseAction("ALLOW"),
-			PreREQUEST:   types.ProxyRulePhaseAction("ALLOW"),
-			PostRESPONSE: types.ProxyRulePhaseAction("ALLOW"),
-		},
-		UpdateToken: ptr.String("__UpdateToken__"),
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.UpdateProxyConfiguration(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateProxyConfiguration"); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestUpdateRequestSnapshot_UpdateProxyRule(t *testing.T) {
-	input := &UpdateProxyRuleInput{
-		ProxyRuleGroupName: ptr.String("__ProxyRuleGroupName__"),
-		ProxyRuleGroupArn:  ptr.String("__ProxyRuleGroupArn__"),
-		ProxyRuleName:      ptr.String("__ProxyRuleName__"),
-		Description:        ptr.String("__Description__"),
-		Action:             types.ProxyRulePhaseAction("ALLOW"),
-		AddConditions: []types.ProxyRuleCondition{
-			{
-				ConditionOperator: ptr.String("__ConditionOperator__"),
-				ConditionKey:      ptr.String("__ConditionKey__"),
-				ConditionValues: []string{
-					"__Member__",
-					"__Member__",
-				},
-			},
-			{
-				ConditionOperator: ptr.String("__ConditionOperator__"),
-				ConditionKey:      ptr.String("__ConditionKey__"),
-				ConditionValues: []string{
-					"__Member__",
-					"__Member__",
-				},
-			},
-		},
-		RemoveConditions: []types.ProxyRuleCondition{
-			{
-				ConditionOperator: ptr.String("__ConditionOperator__"),
-				ConditionKey:      ptr.String("__ConditionKey__"),
-				ConditionValues: []string{
-					"__Member__",
-					"__Member__",
-				},
-			},
-			{
-				ConditionOperator: ptr.String("__ConditionOperator__"),
-				ConditionKey:      ptr.String("__ConditionKey__"),
-				ConditionValues: []string{
-					"__Member__",
-					"__Member__",
-				},
-			},
-		},
-		UpdateToken: ptr.String("__UpdateToken__"),
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.UpdateProxyRule(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateProxyRule"); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestUpdateRequestSnapshot_UpdateProxyRuleGroupPriorities(t *testing.T) {
-	input := &UpdateProxyRuleGroupPrioritiesInput{
-		ProxyConfigurationName: ptr.String("__ProxyConfigurationName__"),
-		ProxyConfigurationArn:  ptr.String("__ProxyConfigurationArn__"),
-		RuleGroups: []types.ProxyRuleGroupPriority{
-			{
-				ProxyRuleGroupName: ptr.String("__ProxyRuleGroupName__"),
-				NewPosition:        ptr.Int32(1),
-			},
-			{
-				ProxyRuleGroupName: ptr.String("__ProxyRuleGroupName__"),
-				NewPosition:        ptr.Int32(1),
-			},
-		},
-		UpdateToken: ptr.String("__UpdateToken__"),
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.UpdateProxyRuleGroupPriorities(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateProxyRuleGroupPriorities"); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestUpdateRequestSnapshot_UpdateProxyRulePriorities(t *testing.T) {
-	input := &UpdateProxyRulePrioritiesInput{
-		ProxyRuleGroupName:    ptr.String("__ProxyRuleGroupName__"),
-		ProxyRuleGroupArn:     ptr.String("__ProxyRuleGroupArn__"),
-		RuleGroupRequestPhase: types.RuleGroupRequestPhase("PRE_DNS"),
-		Rules: []types.ProxyRulePriority{
-			{
-				ProxyRuleName: ptr.String("__ProxyRuleName__"),
-				NewPosition:   ptr.Int32(1),
-			},
-			{
-				ProxyRuleName: ptr.String("__ProxyRuleName__"),
-				NewPosition:   ptr.Int32(1),
-			},
-		},
-		UpdateToken: ptr.String("__UpdateToken__"),
-	}
-	body := &bytes.Buffer{}
-	method := ""
-	rawPath := ""
-	rawQuery := ""
-	header := map[string][]string{}
-	svc := serdeNewClient()
-	_, err := svc.UpdateProxyRulePriorities(context.Background(), input, func(o *Options) {
-		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
-			stack.Initialize.Remove("OperationInputValidation")
-			stack.Serialize.Remove("RequestCompression")
-			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
-				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
-			}, middleware.Before)
-		})
-	})
-	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
-		t.Fatal(err)
-	}
-	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateProxyRulePriorities"); err != nil {
-		t.Fatal(err)
-	}
-}
-
 func TestUpdateRequestSnapshot_UpdateProxySettings(t *testing.T) {
 	input := &UpdateProxySettingsInput{
 		FirewallArn:  ptr.String("__FirewallArn__"),
@@ -8529,6 +9441,8 @@ func TestUpdateRequestSnapshot_UpdateProxySettings(t *testing.T) {
 					Type: types.ListenerPropertyType("HTTP"),
 				},
 			},
+			CertificateArn: ptr.String("__CertificateArn__"),
+			DomainName:     ptr.String("__DomainName__"),
 		},
 	}
 	body := &bytes.Buffer{}
@@ -8570,6 +9484,14 @@ func TestUpdateRequestSnapshot_UpdateRuleGroup(t *testing.T) {
 					},
 				},
 				PortSets: map[string]types.PortSet{
+					"key0": {
+						Definition: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				ContextSets: map[string]types.ContextSet{
 					"key0": {
 						Definition: []string{
 							"__Member__",
@@ -8841,6 +9763,161 @@ func TestUpdateRequestSnapshot_UpdateRuleGroup(t *testing.T) {
 				RuleOrder: types.RuleOrder("DEFAULT_ACTION_ORDER"),
 			},
 		},
+		FirewallRuleGroup: &types.FirewallRuleGroup{
+			RulesSource: &types.FirewallRulesSource{
+				RulesString: ptr.String("__RulesString__"),
+				FirewallRules: []types.FirewallRule{
+					{
+						Action:      types.FirewallRuleAction("ACCEPT"),
+						ActionScope: types.ActionScope("FLOW"),
+						Hook:        types.HookKey("TCP_ALL"),
+						Protocol:    types.FirewallRuleProtocol("IP"),
+						SourceIPs:   ptr.String("__SourceIPs__"),
+						DestIPs:     ptr.String("__DestIPs__"),
+						SourcePorts: ptr.String("__SourcePorts__"),
+						DestPorts:   ptr.String("__DestPorts__"),
+						RuleOptions: []types.RuleOption{
+							{
+								Keyword: ptr.String("__Keyword__"),
+								Settings: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							{
+								Keyword: ptr.String("__Keyword__"),
+								Settings: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+						},
+						AcceptPriorHooks: ptr.Bool(true),
+						AlertEnabled:     ptr.Bool(true),
+						BypassIPSEnabled: ptr.Bool(true),
+						RuleMetadata: &types.RuleMetadata{
+							RuleEnabled:     ptr.Bool(true),
+							RuleDescription: ptr.String("__RuleDescription__"),
+						},
+					},
+					{
+						Action:      types.FirewallRuleAction("ACCEPT"),
+						ActionScope: types.ActionScope("FLOW"),
+						Hook:        types.HookKey("TCP_ALL"),
+						Protocol:    types.FirewallRuleProtocol("IP"),
+						SourceIPs:   ptr.String("__SourceIPs__"),
+						DestIPs:     ptr.String("__DestIPs__"),
+						SourcePorts: ptr.String("__SourcePorts__"),
+						DestPorts:   ptr.String("__DestPorts__"),
+						RuleOptions: []types.RuleOption{
+							{
+								Keyword: ptr.String("__Keyword__"),
+								Settings: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							{
+								Keyword: ptr.String("__Keyword__"),
+								Settings: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+						},
+						AcceptPriorHooks: ptr.Bool(true),
+						AlertEnabled:     ptr.Bool(true),
+						BypassIPSEnabled: ptr.Bool(true),
+						RuleMetadata: &types.RuleMetadata{
+							RuleEnabled:     ptr.Bool(true),
+							RuleDescription: ptr.String("__RuleDescription__"),
+						},
+					},
+				},
+				RulesSourceList: &types.RulesSourceList{
+					Targets: []string{
+						"__Member__",
+						"__Member__",
+					},
+					TargetTypes: []types.TargetType{
+						types.TargetType("TLS_SNI"),
+						types.TargetType("TLS_SNI"),
+					},
+					GeneratedRulesType: types.GeneratedRulesType("ALLOWLIST"),
+				},
+			},
+			RuleVariables: &types.RuleVariables{
+				IPSets: map[string]types.IPSet{
+					"key0": {
+						Definition: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				PortSets: map[string]types.PortSet{
+					"key0": {
+						Definition: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				ContextSets: map[string]types.ContextSet{
+					"key0": {
+						Definition: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+			},
+			ReferenceSets: &types.ReferenceSets{
+				IPSetReferences: map[string]types.IPSetReference{
+					"key0": {
+						ReferenceArn: ptr.String("__ReferenceArn__"),
+					},
+				},
+			},
+		},
+		IpsRuleGroup: &types.IpsRuleGroup{
+			RulesSource: &types.IpsRulesSource{
+				RulesString: ptr.String("__RulesString__"),
+			},
+			RuleVariables: &types.RuleVariables{
+				IPSets: map[string]types.IPSet{
+					"key0": {
+						Definition: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				PortSets: map[string]types.PortSet{
+					"key0": {
+						Definition: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+				ContextSets: map[string]types.ContextSet{
+					"key0": {
+						Definition: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
+			},
+			ReferenceSets: &types.ReferenceSets{
+				IPSetReferences: map[string]types.IPSetReference{
+					"key0": {
+						ReferenceArn: ptr.String("__ReferenceArn__"),
+					},
+				},
+			},
+		},
 		Rules:       ptr.String("__Rules__"),
 		Type:        types.RuleGroupType("STATELESS"),
 		Description: ptr.String("__Description__"),
@@ -8971,6 +10048,14 @@ func TestUpdateRequestSnapshot_UpdateTLSInspectionConfiguration(t *testing.T) {
 								1,
 								1,
 							},
+							DomainMatch: &types.DomainMatch{
+								Domains: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							DecryptionAction: types.DecryptionAction("DECRYPT"),
+							DeploymentMode:   types.TLSInspectionScopeDeploymentMode("TRANSPARENT_FIREWALL_ONLY"),
 						},
 						{
 							Sources: []types.Address{
@@ -9013,6 +10098,14 @@ func TestUpdateRequestSnapshot_UpdateTLSInspectionConfiguration(t *testing.T) {
 								1,
 								1,
 							},
+							DomainMatch: &types.DomainMatch{
+								Domains: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							DecryptionAction: types.DecryptionAction("DECRYPT"),
+							DeploymentMode:   types.TLSInspectionScopeDeploymentMode("TRANSPARENT_FIREWALL_ONLY"),
 						},
 					},
 					CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
@@ -9020,6 +10113,7 @@ func TestUpdateRequestSnapshot_UpdateTLSInspectionConfiguration(t *testing.T) {
 						RevokedStatusAction: types.RevocationCheckAction("PASS"),
 						UnknownStatusAction: types.RevocationCheckAction("PASS"),
 					},
+					DefaultDecryptionBehavior: types.DecryptionAction("DECRYPT"),
 				},
 				{
 					ServerCertificates: []types.ServerCertificate{
@@ -9072,6 +10166,14 @@ func TestUpdateRequestSnapshot_UpdateTLSInspectionConfiguration(t *testing.T) {
 								1,
 								1,
 							},
+							DomainMatch: &types.DomainMatch{
+								Domains: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							DecryptionAction: types.DecryptionAction("DECRYPT"),
+							DeploymentMode:   types.TLSInspectionScopeDeploymentMode("TRANSPARENT_FIREWALL_ONLY"),
 						},
 						{
 							Sources: []types.Address{
@@ -9114,6 +10216,14 @@ func TestUpdateRequestSnapshot_UpdateTLSInspectionConfiguration(t *testing.T) {
 								1,
 								1,
 							},
+							DomainMatch: &types.DomainMatch{
+								Domains: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							DecryptionAction: types.DecryptionAction("DECRYPT"),
+							DeploymentMode:   types.TLSInspectionScopeDeploymentMode("TRANSPARENT_FIREWALL_ONLY"),
 						},
 					},
 					CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
@@ -9121,6 +10231,7 @@ func TestUpdateRequestSnapshot_UpdateTLSInspectionConfiguration(t *testing.T) {
 						RevokedStatusAction: types.RevocationCheckAction("PASS"),
 						UnknownStatusAction: types.RevocationCheckAction("PASS"),
 					},
+					DefaultDecryptionBehavior: types.DecryptionAction("DECRYPT"),
 				},
 			},
 		},

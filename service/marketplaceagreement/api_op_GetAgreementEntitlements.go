@@ -82,7 +82,9 @@ func (v *GetAgreementEntitlementsOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *GetAgreementEntitlementsOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeAgreementEntitlementList(s, schemas.GetAgreementEntitlementsOutput_agreementEntitlements, v.AgreementEntitlements)
+	if v.AgreementEntitlements != nil {
+		serializeAgreementEntitlementList(s, schemas.GetAgreementEntitlementsOutput_agreementEntitlements, v.AgreementEntitlements)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.GetAgreementEntitlementsOutput_nextToken, *v.NextToken)
 	}
@@ -114,6 +116,9 @@ func (c *Client) addOperationGetAgreementEntitlementsMiddlewares(stack *middlewa
 		return err
 	}
 	if err = addRecordResponseTiming(stack, options); err != nil {
+		return err
+	}
+	if err = addUserAgentFeatureProtocolRPCV2CBOR(stack, options); err != nil {
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {

@@ -107,6 +107,84 @@ func serdeRespClient(status int, header http.Header, body []byte) *Client {
 		},
 	})
 }
+func TestCheckResponseSnapshot_BatchCreateCertificateAuthorityReplica(t *testing.T) {
+	want := &BatchCreateCertificateAuthorityReplicaOutput{
+		Successful: []types.Replica{
+			{
+				Arn:           ptr.String("__Arn__"),
+				Region:        ptr.String("__Region__"),
+				Status:        types.CertificateAuthorityStatus("CREATING"),
+				FailureReason: types.FailureReason("REQUEST_TIMED_OUT"),
+			},
+			{
+				Arn:           ptr.String("__Arn__"),
+				Region:        ptr.String("__Region__"),
+				Status:        types.CertificateAuthorityStatus("CREATING"),
+				FailureReason: types.FailureReason("REQUEST_TIMED_OUT"),
+			},
+		},
+		Failed: []types.FailedReplica{
+			{
+				Region:        ptr.String("__Region__"),
+				FailureReason: types.ReplicaFailureReason("REQUEST_TIMED_OUT"),
+				Message:       ptr.String("__Message__"),
+			},
+			{
+				Region:        ptr.String("__Region__"),
+				FailureReason: types.ReplicaFailureReason("REQUEST_TIMED_OUT"),
+				Message:       ptr.String("__Message__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("BatchCreateCertificateAuthorityReplica.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.BatchCreateCertificateAuthorityReplica(context.Background(), &BatchCreateCertificateAuthorityReplicaInput{
+		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+		Replicas: []types.BatchCreateCertificateAuthorityReplicaRequestEntry{
+			{
+				ReplicaRegion: ptr.String("__ReplicaRegion__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				IdempotencyToken: ptr.String("__IdempotencyToken__"),
+			},
+			{
+				ReplicaRegion: ptr.String("__ReplicaRegion__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				IdempotencyToken: ptr.String("__IdempotencyToken__"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "BatchCreateCertificateAuthorityReplica.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CreateCertificateAuthority(t *testing.T) {
 	want := &CreateCertificateAuthorityOutput{
 		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
@@ -291,12 +369,37 @@ func TestCheckResponseSnapshot_CreateCertificateAuthority(t *testing.T) {
 			},
 		},
 		UsageMode: types.CertificateAuthorityUsageMode("GENERAL_PURPOSE"),
+		ServiceAffiliation: &types.ServiceAffiliation{
+			ServiceAffiliationCode: ptr.String("__ServiceAffiliationCode__"),
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "CreateCertificateAuthority.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateCertificateAuthorityAssociation(t *testing.T) {
+	want := &CreateCertificateAuthorityAssociationOutput{}
+	status, header, body, err := serdeRespReadSnapshot("CreateCertificateAuthorityAssociation.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateCertificateAuthorityAssociation(context.Background(), &CreateCertificateAuthorityAssociationInput{
+		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+		AssociatedResourceArn:   ptr.String("__AssociatedResourceArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateCertificateAuthorityAssociation.response", err)
 	}
 }
 
@@ -323,6 +426,46 @@ func TestCheckResponseSnapshot_CreateCertificateAuthorityAuditReport(t *testing.
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "CreateCertificateAuthorityAuditReport.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateCertificateAuthorityReplica(t *testing.T) {
+	want := &CreateCertificateAuthorityReplicaOutput{
+		Replica: &types.Replica{
+			Arn:           ptr.String("__Arn__"),
+			Region:        ptr.String("__Region__"),
+			Status:        types.CertificateAuthorityStatus("CREATING"),
+			FailureReason: types.FailureReason("REQUEST_TIMED_OUT"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateCertificateAuthorityReplica.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateCertificateAuthorityReplica(context.Background(), &CreateCertificateAuthorityReplicaInput{
+		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+		ReplicaRegion:           ptr.String("__ReplicaRegion__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		IdempotencyToken: ptr.String("__IdempotencyToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateCertificateAuthorityReplica.response", err)
 	}
 }
 
@@ -372,6 +515,28 @@ func TestCheckResponseSnapshot_DeleteCertificateAuthority(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeleteCertificateAuthority.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteCertificateAuthorityAssociation(t *testing.T) {
+	want := &DeleteCertificateAuthorityAssociationOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteCertificateAuthorityAssociation.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteCertificateAuthorityAssociation(context.Background(), &DeleteCertificateAuthorityAssociationInput{
+		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+		AssociatedResourceArn:   ptr.String("__AssociatedResourceArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteCertificateAuthorityAssociation.response", err)
 	}
 }
 
@@ -592,6 +757,12 @@ func TestCheckResponseSnapshot_DescribeCertificateAuthority(t *testing.T) {
 			RestorableUntil:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			KeyStorageSecurityStandard: types.KeyStorageSecurityStandard("FIPS_140_2_LEVEL_2_OR_HIGHER"),
 			UsageMode:                  types.CertificateAuthorityUsageMode("GENERAL_PURPOSE"),
+			ServiceAffiliation: &types.ServiceAffiliation{
+				ServiceAffiliationCode: ptr.String("__ServiceAffiliationCode__"),
+			},
+			MultiRegionConfiguration: &types.MultiRegionConfiguration{
+				MultiRegionType: types.MultiRegionType("PRIMARY"),
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DescribeCertificateAuthority.response")
@@ -760,7 +931,9 @@ func TestCheckResponseSnapshot_ImportCertificateAuthorityCertificate(t *testing.
 
 func TestCheckResponseSnapshot_IssueCertificate(t *testing.T) {
 	want := &IssueCertificateOutput{
-		CertificateArn: ptr.String("__CertificateArn__"),
+		CertificateArn:   ptr.String("__CertificateArn__"),
+		Certificate:      ptr.String("__Certificate__"),
+		CertificateChain: ptr.String("__CertificateChain__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("IssueCertificate.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -967,6 +1140,7 @@ func TestCheckResponseSnapshot_IssueCertificate(t *testing.T) {
 			Type:  types.ValidityPeriodType("END_DATE"),
 		},
 		IdempotencyToken: ptr.String("__IdempotencyToken__"),
+		ReturnValues:     types.IssueCertificateReturnValue("ARN"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -1151,6 +1325,12 @@ func TestCheckResponseSnapshot_ListCertificateAuthorities(t *testing.T) {
 				RestorableUntil:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				KeyStorageSecurityStandard: types.KeyStorageSecurityStandard("FIPS_140_2_LEVEL_2_OR_HIGHER"),
 				UsageMode:                  types.CertificateAuthorityUsageMode("GENERAL_PURPOSE"),
+				ServiceAffiliation: &types.ServiceAffiliation{
+					ServiceAffiliationCode: ptr.String("__ServiceAffiliationCode__"),
+				},
+				MultiRegionConfiguration: &types.MultiRegionConfiguration{
+					MultiRegionType: types.MultiRegionType("PRIMARY"),
+				},
 			},
 			{
 				Arn:               ptr.String("__Arn__"),
@@ -1323,6 +1503,12 @@ func TestCheckResponseSnapshot_ListCertificateAuthorities(t *testing.T) {
 				RestorableUntil:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				KeyStorageSecurityStandard: types.KeyStorageSecurityStandard("FIPS_140_2_LEVEL_2_OR_HIGHER"),
 				UsageMode:                  types.CertificateAuthorityUsageMode("GENERAL_PURPOSE"),
+				ServiceAffiliation: &types.ServiceAffiliation{
+					ServiceAffiliationCode: ptr.String("__ServiceAffiliationCode__"),
+				},
+				MultiRegionConfiguration: &types.MultiRegionConfiguration{
+					MultiRegionType: types.MultiRegionType("PRIMARY"),
+				},
 			},
 		},
 	}
@@ -1344,6 +1530,85 @@ func TestCheckResponseSnapshot_ListCertificateAuthorities(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListCertificateAuthorities.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListCertificateAuthorityAssociations(t *testing.T) {
+	want := &ListCertificateAuthorityAssociationsOutput{
+		NextToken: ptr.String("__NextToken__"),
+		Associations: []types.Association{
+			{
+				CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+				AssociatedResourceArn:   ptr.String("__AssociatedResourceArn__"),
+				CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+				AssociatedResourceArn:   ptr.String("__AssociatedResourceArn__"),
+				CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		ServiceAffiliation: &types.ServiceAffiliation{
+			ServiceAffiliationCode: ptr.String("__ServiceAffiliationCode__"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListCertificateAuthorityAssociations.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListCertificateAuthorityAssociations(context.Background(), &ListCertificateAuthorityAssociationsInput{
+		MaxResults:              ptr.Int32(1),
+		NextToken:               ptr.String("__NextToken__"),
+		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListCertificateAuthorityAssociations.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListCertificateAuthorityReplicas(t *testing.T) {
+	want := &ListCertificateAuthorityReplicasOutput{
+		NextToken: ptr.String("__NextToken__"),
+		Replicas: []types.Replica{
+			{
+				Arn:           ptr.String("__Arn__"),
+				Region:        ptr.String("__Region__"),
+				Status:        types.CertificateAuthorityStatus("CREATING"),
+				FailureReason: types.FailureReason("REQUEST_TIMED_OUT"),
+			},
+			{
+				Arn:           ptr.String("__Arn__"),
+				Region:        ptr.String("__Region__"),
+				Status:        types.CertificateAuthorityStatus("CREATING"),
+				FailureReason: types.FailureReason("REQUEST_TIMED_OUT"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListCertificateAuthorityReplicas.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListCertificateAuthorityReplicas(context.Background(), &ListCertificateAuthorityReplicasInput{
+		MaxResults:              ptr.Int32(1),
+		NextToken:               ptr.String("__NextToken__"),
+		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListCertificateAuthorityReplicas.response", err)
 	}
 }
 
@@ -1656,6 +1921,35 @@ func TestCheckResponseSnapshot_Error_ConcurrentModificationException(t *testing.
 	}
 }
 
+func TestCheckResponseSnapshot_Error_ConflictException(t *testing.T) {
+	want := &types.ConflictException{
+		Message:    ptr.String("__Message__"),
+		ResourceId: ptr.String("__ResourceId__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ConflictException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreateCertificateAuthorityAssociation(context.Background(), &CreateCertificateAuthorityAssociationInput{
+		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+		AssociatedResourceArn:   ptr.String("__AssociatedResourceArn__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.ConflictException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.ConflictException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "ConflictException.error", err)
+	}
+}
+
 func TestCheckResponseSnapshot_Error_InvalidArgsException(t *testing.T) {
 	want := &types.InvalidArgsException{
 		Message: ptr.String("__Message__"),
@@ -1668,178 +1962,38 @@ func TestCheckResponseSnapshot_Error_InvalidArgsException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateCertificateAuthority(context.Background(), &CreateCertificateAuthorityInput{
-		CertificateAuthorityConfiguration: &types.CertificateAuthorityConfiguration{
-			KeyAlgorithm:     types.KeyAlgorithm("RSA_2048"),
-			SigningAlgorithm: types.SigningAlgorithm("SHA256WITHECDSA"),
-			Subject: &types.ASN1Subject{
-				Country:                    ptr.String("__Country__"),
-				Organization:               ptr.String("__Organization__"),
-				OrganizationalUnit:         ptr.String("__OrganizationalUnit__"),
-				DistinguishedNameQualifier: ptr.String("__DistinguishedNameQualifier__"),
-				State:                      ptr.String("__State__"),
-				CommonName:                 ptr.String("__CommonName__"),
-				SerialNumber:               ptr.String("__SerialNumber__"),
-				Locality:                   ptr.String("__Locality__"),
-				Title:                      ptr.String("__Title__"),
-				Surname:                    ptr.String("__Surname__"),
-				GivenName:                  ptr.String("__GivenName__"),
-				Initials:                   ptr.String("__Initials__"),
-				Pseudonym:                  ptr.String("__Pseudonym__"),
-				GenerationQualifier:        ptr.String("__GenerationQualifier__"),
-				CustomAttributes: []types.CustomAttribute{
-					{
-						ObjectIdentifier: ptr.String("__ObjectIdentifier__"),
-						Value:            ptr.String("__Value__"),
-					},
-					{
-						ObjectIdentifier: ptr.String("__ObjectIdentifier__"),
-						Value:            ptr.String("__Value__"),
-					},
-				},
-			},
-			CsrExtensions: &types.CsrExtensions{
-				KeyUsage: &types.KeyUsage{
-					DigitalSignature: true,
-					NonRepudiation:   true,
-					KeyEncipherment:  true,
-					DataEncipherment: true,
-					KeyAgreement:     true,
-					KeyCertSign:      true,
-					CRLSign:          true,
-					EncipherOnly:     true,
-					DecipherOnly:     true,
-				},
-				SubjectInformationAccess: []types.AccessDescription{
-					{
-						AccessMethod: &types.AccessMethod{
-							CustomObjectIdentifier: ptr.String("__CustomObjectIdentifier__"),
-							AccessMethodType:       types.AccessMethodType("CA_REPOSITORY"),
-						},
-						AccessLocation: &types.GeneralName{
-							OtherName: &types.OtherName{
-								TypeId: ptr.String("__TypeId__"),
-								Value:  ptr.String("__Value__"),
-							},
-							Rfc822Name: ptr.String("__Rfc822Name__"),
-							DnsName:    ptr.String("__DnsName__"),
-							DirectoryName: &types.ASN1Subject{
-								Country:                    ptr.String("__Country__"),
-								Organization:               ptr.String("__Organization__"),
-								OrganizationalUnit:         ptr.String("__OrganizationalUnit__"),
-								DistinguishedNameQualifier: ptr.String("__DistinguishedNameQualifier__"),
-								State:                      ptr.String("__State__"),
-								CommonName:                 ptr.String("__CommonName__"),
-								SerialNumber:               ptr.String("__SerialNumber__"),
-								Locality:                   ptr.String("__Locality__"),
-								Title:                      ptr.String("__Title__"),
-								Surname:                    ptr.String("__Surname__"),
-								GivenName:                  ptr.String("__GivenName__"),
-								Initials:                   ptr.String("__Initials__"),
-								Pseudonym:                  ptr.String("__Pseudonym__"),
-								GenerationQualifier:        ptr.String("__GenerationQualifier__"),
-								CustomAttributes: []types.CustomAttribute{
-									{
-										ObjectIdentifier: ptr.String("__ObjectIdentifier__"),
-										Value:            ptr.String("__Value__"),
-									},
-									{
-										ObjectIdentifier: ptr.String("__ObjectIdentifier__"),
-										Value:            ptr.String("__Value__"),
-									},
-								},
-							},
-							EdiPartyName: &types.EdiPartyName{
-								PartyName:    ptr.String("__PartyName__"),
-								NameAssigner: ptr.String("__NameAssigner__"),
-							},
-							UniformResourceIdentifier: ptr.String("__UniformResourceIdentifier__"),
-							IpAddress:                 ptr.String("__IpAddress__"),
-							RegisteredId:              ptr.String("__RegisteredId__"),
-						},
-					},
-					{
-						AccessMethod: &types.AccessMethod{
-							CustomObjectIdentifier: ptr.String("__CustomObjectIdentifier__"),
-							AccessMethodType:       types.AccessMethodType("CA_REPOSITORY"),
-						},
-						AccessLocation: &types.GeneralName{
-							OtherName: &types.OtherName{
-								TypeId: ptr.String("__TypeId__"),
-								Value:  ptr.String("__Value__"),
-							},
-							Rfc822Name: ptr.String("__Rfc822Name__"),
-							DnsName:    ptr.String("__DnsName__"),
-							DirectoryName: &types.ASN1Subject{
-								Country:                    ptr.String("__Country__"),
-								Organization:               ptr.String("__Organization__"),
-								OrganizationalUnit:         ptr.String("__OrganizationalUnit__"),
-								DistinguishedNameQualifier: ptr.String("__DistinguishedNameQualifier__"),
-								State:                      ptr.String("__State__"),
-								CommonName:                 ptr.String("__CommonName__"),
-								SerialNumber:               ptr.String("__SerialNumber__"),
-								Locality:                   ptr.String("__Locality__"),
-								Title:                      ptr.String("__Title__"),
-								Surname:                    ptr.String("__Surname__"),
-								GivenName:                  ptr.String("__GivenName__"),
-								Initials:                   ptr.String("__Initials__"),
-								Pseudonym:                  ptr.String("__Pseudonym__"),
-								GenerationQualifier:        ptr.String("__GenerationQualifier__"),
-								CustomAttributes: []types.CustomAttribute{
-									{
-										ObjectIdentifier: ptr.String("__ObjectIdentifier__"),
-										Value:            ptr.String("__Value__"),
-									},
-									{
-										ObjectIdentifier: ptr.String("__ObjectIdentifier__"),
-										Value:            ptr.String("__Value__"),
-									},
-								},
-							},
-							EdiPartyName: &types.EdiPartyName{
-								PartyName:    ptr.String("__PartyName__"),
-								NameAssigner: ptr.String("__NameAssigner__"),
-							},
-							UniformResourceIdentifier: ptr.String("__UniformResourceIdentifier__"),
-							IpAddress:                 ptr.String("__IpAddress__"),
-							RegisteredId:              ptr.String("__RegisteredId__"),
-						},
-					},
-				},
-			},
-		},
-		RevocationConfiguration: &types.RevocationConfiguration{
-			CrlConfiguration: &types.CrlConfiguration{
-				Enabled:          ptr.Bool(true),
-				ExpirationInDays: ptr.Int32(1),
-				CustomCname:      ptr.String("__CustomCname__"),
-				S3BucketName:     ptr.String("__S3BucketName__"),
-				S3ObjectAcl:      types.S3ObjectAcl("PUBLIC_READ"),
-				CrlDistributionPointExtensionConfiguration: &types.CrlDistributionPointExtensionConfiguration{
-					OmitExtension: ptr.Bool(true),
-				},
-				CrlType:    types.CrlType("COMPLETE"),
-				CustomPath: ptr.String("__CustomPath__"),
-			},
-			OcspConfiguration: &types.OcspConfiguration{
-				Enabled:         ptr.Bool(true),
-				OcspCustomCname: ptr.String("__OcspCustomCname__"),
-			},
-		},
-		CertificateAuthorityType:   types.CertificateAuthorityType("ROOT"),
-		IdempotencyToken:           ptr.String("__IdempotencyToken__"),
-		KeyStorageSecurityStandard: types.KeyStorageSecurityStandard("FIPS_140_2_LEVEL_2_OR_HIGHER"),
-		Tags: []types.Tag{
+	_, opErr := svc.BatchCreateCertificateAuthorityReplica(context.Background(), &BatchCreateCertificateAuthorityReplicaInput{
+		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+		Replicas: []types.BatchCreateCertificateAuthorityReplicaRequestEntry{
 			{
-				Key:   ptr.String("__Key__"),
-				Value: ptr.String("__Value__"),
+				ReplicaRegion: ptr.String("__ReplicaRegion__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				IdempotencyToken: ptr.String("__IdempotencyToken__"),
 			},
 			{
-				Key:   ptr.String("__Key__"),
-				Value: ptr.String("__Value__"),
+				ReplicaRegion: ptr.String("__ReplicaRegion__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				IdempotencyToken: ptr.String("__IdempotencyToken__"),
 			},
 		},
-		UsageMode: types.CertificateAuthorityUsageMode("GENERAL_PURPOSE"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -1865,10 +2019,38 @@ func TestCheckResponseSnapshot_Error_InvalidArnException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateCertificateAuthorityAuditReport(context.Background(), &CreateCertificateAuthorityAuditReportInput{
-		CertificateAuthorityArn:   ptr.String("__CertificateAuthorityArn__"),
-		S3BucketName:              ptr.String("__S3BucketName__"),
-		AuditReportResponseFormat: types.AuditReportResponseFormat("JSON"),
+	_, opErr := svc.BatchCreateCertificateAuthorityReplica(context.Background(), &BatchCreateCertificateAuthorityReplicaInput{
+		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+		Replicas: []types.BatchCreateCertificateAuthorityReplicaRequestEntry{
+			{
+				ReplicaRegion: ptr.String("__ReplicaRegion__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				IdempotencyToken: ptr.String("__IdempotencyToken__"),
+			},
+			{
+				ReplicaRegion: ptr.String("__ReplicaRegion__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				IdempotencyToken: ptr.String("__IdempotencyToken__"),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -2095,6 +2277,9 @@ func TestCheckResponseSnapshot_Error_InvalidPolicyException(t *testing.T) {
 			},
 		},
 		UsageMode: types.CertificateAuthorityUsageMode("GENERAL_PURPOSE"),
+		ServiceAffiliation: &types.ServiceAffiliation{
+			ServiceAffiliationCode: ptr.String("__ServiceAffiliationCode__"),
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -2120,10 +2305,10 @@ func TestCheckResponseSnapshot_Error_InvalidRequestException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.ImportCertificateAuthorityCertificate(context.Background(), &ImportCertificateAuthorityCertificateInput{
-		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
-		Certificate:             []byte("blob"),
-		CertificateChain:        []byte("blob"),
+	_, opErr := svc.CreateCertificateAuthorityAuditReport(context.Background(), &CreateCertificateAuthorityAuditReportInput{
+		CertificateAuthorityArn:   ptr.String("__CertificateAuthorityArn__"),
+		S3BucketName:              ptr.String("__S3BucketName__"),
+		AuditReportResponseFormat: types.AuditReportResponseFormat("JSON"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -2149,10 +2334,38 @@ func TestCheckResponseSnapshot_Error_InvalidStateException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateCertificateAuthorityAuditReport(context.Background(), &CreateCertificateAuthorityAuditReportInput{
-		CertificateAuthorityArn:   ptr.String("__CertificateAuthorityArn__"),
-		S3BucketName:              ptr.String("__S3BucketName__"),
-		AuditReportResponseFormat: types.AuditReportResponseFormat("JSON"),
+	_, opErr := svc.BatchCreateCertificateAuthorityReplica(context.Background(), &BatchCreateCertificateAuthorityReplicaInput{
+		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+		Replicas: []types.BatchCreateCertificateAuthorityReplicaRequestEntry{
+			{
+				ReplicaRegion: ptr.String("__ReplicaRegion__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				IdempotencyToken: ptr.String("__IdempotencyToken__"),
+			},
+			{
+				ReplicaRegion: ptr.String("__ReplicaRegion__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				IdempotencyToken: ptr.String("__IdempotencyToken__"),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -2350,6 +2563,9 @@ func TestCheckResponseSnapshot_Error_InvalidTagException(t *testing.T) {
 			},
 		},
 		UsageMode: types.CertificateAuthorityUsageMode("GENERAL_PURPOSE"),
+		ServiceAffiliation: &types.ServiceAffiliation{
+			ServiceAffiliationCode: ptr.String("__ServiceAffiliationCode__"),
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -2547,6 +2763,9 @@ func TestCheckResponseSnapshot_Error_LimitExceededException(t *testing.T) {
 			},
 		},
 		UsageMode: types.CertificateAuthorityUsageMode("GENERAL_PURPOSE"),
+		ServiceAffiliation: &types.ServiceAffiliation{
+			ServiceAffiliationCode: ptr.String("__ServiceAffiliationCode__"),
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -2796,6 +3015,7 @@ func TestCheckResponseSnapshot_Error_MalformedCSRException(t *testing.T) {
 			Type:  types.ValidityPeriodType("END_DATE"),
 		},
 		IdempotencyToken: ptr.String("__IdempotencyToken__"),
+		ReturnValues:     types.IssueCertificateReturnValue("ARN"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -2958,6 +3178,34 @@ func TestCheckResponseSnapshot_Error_RequestInProgressException(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_Error_ResourceInUseException(t *testing.T) {
+	want := &types.ResourceInUseException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ResourceInUseException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.DeleteCertificateAuthority(context.Background(), &DeleteCertificateAuthorityInput{
+		CertificateAuthorityArn:     ptr.String("__CertificateAuthorityArn__"),
+		PermanentDeletionTimeInDays: ptr.Int32(1),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.ResourceInUseException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.ResourceInUseException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "ResourceInUseException.error", err)
+	}
+}
+
 func TestCheckResponseSnapshot_Error_ResourceNotFoundException(t *testing.T) {
 	want := &types.ResourceNotFoundException{
 		Message: ptr.String("__Message__"),
@@ -2970,10 +3218,38 @@ func TestCheckResponseSnapshot_Error_ResourceNotFoundException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateCertificateAuthorityAuditReport(context.Background(), &CreateCertificateAuthorityAuditReportInput{
-		CertificateAuthorityArn:   ptr.String("__CertificateAuthorityArn__"),
-		S3BucketName:              ptr.String("__S3BucketName__"),
-		AuditReportResponseFormat: types.AuditReportResponseFormat("JSON"),
+	_, opErr := svc.BatchCreateCertificateAuthorityReplica(context.Background(), &BatchCreateCertificateAuthorityReplicaInput{
+		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+		Replicas: []types.BatchCreateCertificateAuthorityReplicaRequestEntry{
+			{
+				ReplicaRegion: ptr.String("__ReplicaRegion__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				IdempotencyToken: ptr.String("__IdempotencyToken__"),
+			},
+			{
+				ReplicaRegion: ptr.String("__ReplicaRegion__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				IdempotencyToken: ptr.String("__IdempotencyToken__"),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")

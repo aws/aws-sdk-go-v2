@@ -4,4206 +4,3657 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreateDeployment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "CreateDeployment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/deployments",
-	Code: 201})
-
-var CreateDeploymentSnapshot = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "CreateDeploymentSnapshot",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/deployments/{deploymentIdentifier}/snapshots",
-	Code: 201})
-
-var CreatePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "CreatePolicy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/policies",
-	Code: 201})
-
-var CreatePolicySnapshot = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "CreatePolicySnapshot",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/policies/{policyIdentifier}/snapshots",
-	Code: 201})
-
-var CreateRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "CreateRule",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/rules",
-	Code: 201})
-
-var CreateRuleSnapshot = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "CreateRuleSnapshot",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/rules/{ruleIdentifier}/snapshots",
-	Code: 201})
-
-var CreateScope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "CreateScope",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/scopes",
-	Code: 201})
-
-var CreateScopeSnapshot = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "CreateScopeSnapshot",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/scopes/{scopeIdentifier}/snapshots",
-	Code: 201})
-
-var CreateTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "CreateTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/templates",
-	Code: 201})
-
-var CreateTemplateSnapshot = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "CreateTemplateSnapshot",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/templates/{templateIdentifier}/snapshots",
-	Code: 201})
-
-var DeleteAdminAccount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "DeleteAdminAccount",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/admin-account/{accountId}",
-	Code: 204})
-
-var DeleteDeployment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "DeleteDeployment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/deployments/{deploymentIdentifier}",
-	Code: 204})
-
-var DeletePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "DeletePolicy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/policies/{policyIdentifier}",
-	Code: 204})
-
-var DeleteRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "DeleteRule",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/rules/{ruleIdentifier}",
-	Code: 204})
-
-var DeleteScope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "DeleteScope",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/scopes/{scopeIdentifier}",
-	Code: 204})
-
-var DeleteTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "DeleteTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/templates/{templateIdentifier}",
-	Code: 204})
-
-var GenerateRuleConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "GenerateRuleConfiguration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/GenerateRuleConfiguration",
-	Code: 200})
-
-var GetAdminAccount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "GetAdminAccount",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/admin-account/{accountId}",
-	Code: 200})
-
-var GetDeployment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "GetDeployment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/deployments/{deploymentIdentifier}",
-	Code: 200})
-
-var GetPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "GetPolicy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/policies/{policyIdentifier}",
-	Code: 200})
-
-var GetRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "GetRule",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/rules/{ruleIdentifier}",
-	Code: 200})
-
-var GetScope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "GetScope",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/scopes/{scopeIdentifier}",
-	Code: 200})
-
-var GetTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "GetTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/templates/{templateIdentifier}",
-	Code: 200})
-
-var ListAdminAccounts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListAdminAccounts",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/admin-accounts",
-	Code: 200})
-
-var ListAggregateResourceSynchronizationStatuses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListAggregateResourceSynchronizationStatuses",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/aggregate-sync-statuses",
-	Code: 200})
-
-var ListDeployments = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListDeployments",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/deployments",
-	Code: 200})
-
-var ListDeploymentSnapshots = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListDeploymentSnapshots",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/deployments/{deploymentIdentifier}/snapshots",
-	Code: 200})
-
-var ListPolicies = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListPolicies",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/policies",
-	Code: 200})
-
-var ListPolicySnapshots = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListPolicySnapshots",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/policies/{policyIdentifier}/snapshots",
-	Code: 200})
-
-var ListResourceAssociations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListResourceAssociations",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/resource-associations",
-	Code: 200})
-
-var ListResourceSynchronizationStatuses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListResourceSynchronizationStatuses",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/resource-sync-statuses",
-	Code: 200})
-
-var ListRules = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListRules",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/rules",
-	Code: 200})
-
-var ListRuleSnapshots = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListRuleSnapshots",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/rules/{ruleIdentifier}/snapshots",
-	Code: 200})
-
-var ListScopes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListScopes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/scopes",
-	Code: 200})
-
-var ListScopeSnapshots = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListScopeSnapshots",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/scopes/{scopeIdentifier}/snapshots",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var ListTemplates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListTemplates",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/templates",
-	Code: 200})
-
-var ListTemplateSnapshots = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListTemplateSnapshots",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
-	URI:  "/templates/{templateIdentifier}/snapshots",
-	Code: 200})
-
-var PutAdminAccount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "PutAdminAccount",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
-	URI:  "/admin-account",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/tags/{resourceArn}",
-	Code: 204})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/tags/{resourceArn}",
-	Code: 204})
-
-var UpdateDeployment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "UpdateDeployment",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/deployments/{deploymentIdentifier}",
-	Code: 200})
-
-var UpdatePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "UpdatePolicy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/policies/{policyIdentifier}",
-	Code: 200})
-
-var UpdateRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "UpdateRule",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/rules/{ruleIdentifier}",
-	Code: 200})
-
-var UpdateScope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "UpdateScope",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/scopes/{scopeIdentifier}",
-	Code: 200})
-
-var UpdateTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "UpdateTemplate",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
-	URI:  "/templates/{templateIdentifier}",
-	Code: 200})
-
-var _PiccoloCustomerAPIService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "PiccoloCustomerAPIService",
-}, smithy.ShapeTypeService, 0)
-
-var PiccoloCustomerAPIService = smithy.NewServiceSchema(_PiccoloCustomerAPIService, "2025-10-30")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_message *smithy.Schema
-
-var AccountFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "AccountFilter",
-}, smithy.ShapeTypeUnion, 3)
-var AccountFilter_includeAll *smithy.Schema
-
-var AccountFilter_include *smithy.Schema
-
-var AccountFilter_exclude *smithy.Schema
-
-var _AccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "AccountId",
-}, smithy.ShapeTypeString, 0)
-
-var _AccountIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "AccountIdList",
-}, smithy.ShapeTypeList, 1)
-var _AccountIdList_member *smithy.Schema
-
-var _AccountList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "AccountList",
-}, smithy.ShapeTypeList, 1)
-var _AccountList_member *smithy.Schema
-
-var AccountReference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "AccountReference",
-}, smithy.ShapeTypeStructure, 3)
-var AccountReference_accountId *smithy.Schema
-
-var AccountReference_name *smithy.Schema
-
-var AccountReference_email *smithy.Schema
-
-var _AccountReferenceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "AccountReferenceList",
-}, smithy.ShapeTypeList, 1)
-var _AccountReferenceList_member *smithy.Schema
-
-var AccountSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "AccountSet",
-}, smithy.ShapeTypeStructure, 2)
-var AccountSet_accountIds *smithy.Schema
-
-var AccountSet_organizationalUnits *smithy.Schema
-
-var AdminAccountDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "AdminAccountDetails",
-}, smithy.ShapeTypeStructure, 4)
-var AdminAccountDetails_adminAccount *smithy.Schema
-
-var AdminAccountDetails_priority *smithy.Schema
-
-var AdminAccountDetails_adminScope *smithy.Schema
-
-var AdminAccountDetails_status *smithy.Schema
-
-var AdminAccountStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "AdminAccountStatus",
-}, smithy.ShapeTypeEnum, 2)
-var AdminAccountStatus_ONBOARDED *smithy.Schema
-
-var AdminAccountStatus_OFFBOARDED *smithy.Schema
-
-var AdminAccountSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "AdminAccountSummary",
-}, smithy.ShapeTypeStructure, 4)
-var AdminAccountSummary_accountId *smithy.Schema
-
-var AdminAccountSummary_priority *smithy.Schema
-
-var AdminAccountSummary_name *smithy.Schema
-
-var AdminAccountSummary_email *smithy.Schema
-
-var _AdminAccountSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "AdminAccountSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _AdminAccountSummaryList_member *smithy.Schema
-
-var AdminFirewallTypeScope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "AdminFirewallTypeScope",
-}, smithy.ShapeTypeStructure, 2)
-var AdminFirewallTypeScope_allFirewallTypesEnabled *smithy.Schema
-
-var AdminFirewallTypeScope_firewallTypes *smithy.Schema
-
-var _AdminPriority = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "AdminPriority",
-}, smithy.ShapeTypeInteger, 0)
-
-var AdminScope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "AdminScope",
-}, smithy.ShapeTypeStructure, 2)
-var AdminScope_scopeFilter *smithy.Schema
-
-var AdminScope_firewallTypeScope *smithy.Schema
-
-var AdminScopeFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "AdminScopeFilter",
-}, smithy.ShapeTypeUnion, 3)
-var AdminScopeFilter_includeAll *smithy.Schema
-
-var AdminScopeFilter_includeOnly *smithy.Schema
-
-var AdminScopeFilter_excludeOnly *smithy.Schema
-
-var AdminScopeFilterInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "AdminScopeFilterInput",
-}, smithy.ShapeTypeUnion, 3)
-var AdminScopeFilterInput_includeAll *smithy.Schema
-
-var AdminScopeFilterInput_includeOnly *smithy.Schema
-
-var AdminScopeFilterInput_excludeOnly *smithy.Schema
-
-var AdminScopeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "AdminScopeInput",
-}, smithy.ShapeTypeStructure, 2)
-var AdminScopeInput_scopeFilter *smithy.Schema
-
-var AdminScopeInput_firewallTypeScope *smithy.Schema
-
-var AdminScopeSelection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "AdminScopeSelection",
-}, smithy.ShapeTypeStructure, 2)
-var AdminScopeSelection_accounts *smithy.Schema
-
-var AdminScopeSelection_organizationalUnits *smithy.Schema
-
-var AdminScopeSelectionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "AdminScopeSelectionInput",
-}, smithy.ShapeTypeStructure, 2)
-var AdminScopeSelectionInput_accounts *smithy.Schema
-
-var AdminScopeSelectionInput_organizationalUnits *smithy.Schema
-
-var AlbConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "AlbConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var AlbConfiguration_scheme *smithy.Schema
-
-var AlbConfiguration_ipAddressType *smithy.Schema
-
-var _Arn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "Arn",
-}, smithy.ShapeTypeString, 0)
-
-var AssociatedPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "AssociatedPolicy",
-}, smithy.ShapeTypeStructure, 1)
-var AssociatedPolicy_policyArn *smithy.Schema
-
-var _AssociatedPolicyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "AssociatedPolicyList",
-}, smithy.ShapeTypeList, 1)
-var _AssociatedPolicyList_member *smithy.Schema
-
-var AssociatedRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "AssociatedRule",
-}, smithy.ShapeTypeStructure, 1)
-var AssociatedRule_ruleArn *smithy.Schema
-
-var _AssociatedRuleList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "AssociatedRuleList",
-}, smithy.ShapeTypeList, 1)
-var _AssociatedRuleList_member *smithy.Schema
-
-var AssociatedScope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "AssociatedScope",
-}, smithy.ShapeTypeStructure, 1)
-var AssociatedScope_scopeArn *smithy.Schema
-
-var _AssociatedScopeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "AssociatedScopeList",
-}, smithy.ShapeTypeList, 1)
-var _AssociatedScopeList_member *smithy.Schema
-
-var _AssociatedTemplateAndRuleList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "AssociatedTemplateAndRuleList",
-}, smithy.ShapeTypeList, 1)
-var _AssociatedTemplateAndRuleList_member *smithy.Schema
-
-var AssociatedTemplateOrRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "AssociatedTemplateOrRule",
-}, smithy.ShapeTypeUnion, 2)
-var AssociatedTemplateOrRule_templateArn *smithy.Schema
-
-var AssociatedTemplateOrRule_ruleArn *smithy.Schema
-
-var ConfigurationIssue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ConfigurationIssue",
-}, smithy.ShapeTypeStructure, 3)
-var ConfigurationIssue_configurationName *smithy.Schema
-
-var ConfigurationIssue_expectedValue *smithy.Schema
-
-var ConfigurationIssue_actualValue *smithy.Schema
-
-var _ConfigurationIssueList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ConfigurationIssueList",
-}, smithy.ShapeTypeList, 1)
-var _ConfigurationIssueList_member *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 409})
-var ConflictException_message *smithy.Schema
-
-var ConflictException_resourceId *smithy.Schema
-
-var ConflictException_resourceType *smithy.Schema
-
-var _DateTimestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "DateTimestamp",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var _DeploymentArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "DeploymentArn",
-}, smithy.ShapeTypeString, 0)
-
-var DeploymentConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "DeploymentConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var DeploymentConfiguration_enableCrossAccountVisibility *smithy.Schema
-
-var DeploymentCoverageEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "DeploymentCoverageEntry",
-}, smithy.ShapeTypeStructure, 3)
-var DeploymentCoverageEntry_firewallType *smithy.Schema
-
-var DeploymentCoverageEntry_policyArns *smithy.Schema
-
-var DeploymentCoverageEntry_inScopeResourceTypes *smithy.Schema
-
-var _DeploymentCoverageList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "DeploymentCoverageList",
-}, smithy.ShapeTypeList, 1)
-var _DeploymentCoverageList_member *smithy.Schema
-
-var _DeploymentId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "DeploymentId",
-}, smithy.ShapeTypeString, 0)
-
-var _DeploymentIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "DeploymentIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var _DeploymentName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "DeploymentName",
-}, smithy.ShapeTypeString, 0)
-
-var _DeploymentPolicyArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "DeploymentPolicyArnList",
-}, smithy.ShapeTypeList, 1)
-var _DeploymentPolicyArnList_member *smithy.Schema
-
-var _DeploymentResourceTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "DeploymentResourceTypeList",
-}, smithy.ShapeTypeList, 1)
-var _DeploymentResourceTypeList_member *smithy.Schema
-
-var DeploymentSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "DeploymentSummary",
-}, smithy.ShapeTypeStructure, 7)
-var DeploymentSummary_deploymentId *smithy.Schema
-
-var DeploymentSummary_deploymentArn *smithy.Schema
-
-var DeploymentSummary_deploymentName *smithy.Schema
-
-var DeploymentSummary_status *smithy.Schema
-
-var DeploymentSummary_version *smithy.Schema
-
-var DeploymentSummary_hasPublishedVersion *smithy.Schema
-
-var DeploymentSummary_updatedAt *smithy.Schema
-
-var _DeploymentSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "DeploymentSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _DeploymentSummaryList_member *smithy.Schema
-
-var DeploymentWarningEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "DeploymentWarningEntry",
-}, smithy.ShapeTypeStructure, 3)
-var DeploymentWarningEntry_code *smithy.Schema
-
-var DeploymentWarningEntry_policyArn *smithy.Schema
-
-var DeploymentWarningEntry_message *smithy.Schema
-
-var _DeploymentWarningList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "DeploymentWarningList",
-}, smithy.ShapeTypeList, 1)
-var _DeploymentWarningList_member *smithy.Schema
-
-var _Description = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "Description",
-}, smithy.ShapeTypeString, 0)
-
-var _EnableCrossAccountVisibility = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "EnableCrossAccountVisibility",
-}, smithy.ShapeTypeBoolean, 0)
-
-var EntityStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "EntityStatus",
-}, smithy.ShapeTypeEnum, 3)
-var EntityStatus_DRAFT *smithy.Schema
-
-var EntityStatus_ACTIVE *smithy.Schema
-
-var EntityStatus_DISABLED *smithy.Schema
-
-var EntityStatusFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "EntityStatusFilter",
-}, smithy.ShapeTypeEnum, 3)
-var EntityStatusFilter_ACTIVE *smithy.Schema
-
-var EntityStatusFilter_DRAFT *smithy.Schema
-
-var EntityStatusFilter_DISABLED *smithy.Schema
-
-var _EntityVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "EntityVersion",
-}, smithy.ShapeTypeString, 0)
-
-var ExistingCustomerWebACLResolution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ExistingCustomerWebACLResolution",
-}, smithy.ShapeTypeEnum, 3)
-var ExistingCustomerWebACLResolution_RETROFIT *smithy.Schema
-
-var ExistingCustomerWebACLResolution_OVERRIDE_ASSOCIATION *smithy.Schema
-
-var ExistingCustomerWebACLResolution_NO_REMEDIATION *smithy.Schema
-
-var FirewallSyncReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "FirewallSyncReason",
-}, smithy.ShapeTypeUnion, 2)
-var FirewallSyncReason_missingFirewall *smithy.Schema
-
-var FirewallSyncReason_invalidFirewall *smithy.Schema
-
-var _FirewallTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "FirewallTypeList",
-}, smithy.ShapeTypeList, 1)
-var _FirewallTypeList_member *smithy.Schema
-
-var _HasPublishedVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "HasPublishedVersion",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _IdempotencyToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "IdempotencyToken",
-}, smithy.ShapeTypeString, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_message *smithy.Schema
-
-var InvalidFirewallReasons = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "InvalidFirewallReasons",
-}, smithy.ShapeTypeStructure, 6)
-var InvalidFirewallReasons_incorrectSingleValueConfigurations *smithy.Schema
-
-var InvalidFirewallReasons_missingAppendableConfigurationValues *smithy.Schema
-
-var InvalidFirewallReasons_unexpectedAppendableConfigurationValues *smithy.Schema
-
-var InvalidFirewallReasons_incorrectAppendableConfigurationOrder *smithy.Schema
-
-var InvalidFirewallReasons_missingMergeableConfigurationValues *smithy.Schema
-
-var InvalidFirewallReasons_unexpectedMergeableConfigurationValues *smithy.Schema
-
-var IpAddressType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "IpAddressType",
-}, smithy.ShapeTypeEnum, 3)
-var IpAddressType_IPV4 *smithy.Schema
-
-var IpAddressType_DUALSTACK *smithy.Schema
-
-var IpAddressType_DUALSTACK_WITHOUT_PUBLIC_IPV4 *smithy.Schema
-
-var _IsPublished = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "IsPublished",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _IsSnapshot = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "IsSnapshot",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _JsonDocument = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "JsonDocument",
-}, smithy.ShapeTypeDocument, 0)
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var NotVisibleMarker = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "NotVisibleMarker",
-}, smithy.ShapeTypeStructure, 1)
-var NotVisibleMarker_reason *smithy.Schema
-
-var _OrganizationalUnit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "OrganizationalUnit",
-}, smithy.ShapeTypeString, 0)
-
-var _OrganizationalUnitId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "OrganizationalUnitId",
-}, smithy.ShapeTypeString, 0)
-
-var _OrganizationalUnitIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "OrganizationalUnitIdList",
-}, smithy.ShapeTypeList, 1)
-var _OrganizationalUnitIdList_member *smithy.Schema
-
-var _OrganizationalUnitList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "OrganizationalUnitList",
-}, smithy.ShapeTypeList, 1)
-var _OrganizationalUnitList_member *smithy.Schema
-
-var OrganizationalUnitReference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "OrganizationalUnitReference",
-}, smithy.ShapeTypeStructure, 2)
-var OrganizationalUnitReference_ouId *smithy.Schema
-
-var OrganizationalUnitReference_name *smithy.Schema
-
-var _OrganizationalUnitReferenceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "OrganizationalUnitReferenceList",
-}, smithy.ShapeTypeList, 1)
-var _OrganizationalUnitReferenceList_member *smithy.Schema
-
-var _OutOfSyncReasons = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "OutOfSyncReasons",
-}, smithy.ShapeTypeMap, 2)
-var _OutOfSyncReasons_key *smithy.Schema
-
-var _OutOfSyncReasons_value *smithy.Schema
-
-var OutOfSyncReasonsView = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "OutOfSyncReasonsView",
-}, smithy.ShapeTypeUnion, 2)
-var OutOfSyncReasonsView_reasons *smithy.Schema
-
-var OutOfSyncReasonsView_notVisible *smithy.Schema
-
-var _PolicyArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "PolicyArn",
-}, smithy.ShapeTypeString, 0)
-
-var PolicyConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "PolicyConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var PolicyConfiguration_remediationEnabled *smithy.Schema
-
-var PolicyConfiguration_resourcesCleanUp *smithy.Schema
-
-var PolicyConfiguration_wafConfig *smithy.Schema
-
-var PolicyFirewallType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "PolicyFirewallType",
-}, smithy.ShapeTypeEnum, 2)
-var PolicyFirewallType_WAF *smithy.Schema
-
-var PolicyFirewallType_SHIELD_ADVANCED *smithy.Schema
-
-var _PolicyId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "PolicyId",
-}, smithy.ShapeTypeString, 0)
-
-var _PolicyIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "PolicyIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var _PolicyName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "PolicyName",
-}, smithy.ShapeTypeString, 0)
-
-var PolicyReference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "PolicyReference",
-}, smithy.ShapeTypeStructure, 1)
-var PolicyReference_policyIdentifier *smithy.Schema
-
-var _PolicyReferenceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "PolicyReferenceList",
-}, smithy.ShapeTypeList, 1)
-var _PolicyReferenceList_member *smithy.Schema
-
-var PolicySummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "PolicySummary",
-}, smithy.ShapeTypeStructure, 9)
-var PolicySummary_policyId *smithy.Schema
-
-var PolicySummary_policyArn *smithy.Schema
-
-var PolicySummary_policyName *smithy.Schema
-
-var PolicySummary_status *smithy.Schema
-
-var PolicySummary_version *smithy.Schema
-
-var PolicySummary_hasPublishedVersion *smithy.Schema
-
-var PolicySummary_firewallType *smithy.Schema
-
-var PolicySummary_priority *smithy.Schema
-
-var PolicySummary_updatedAt *smithy.Schema
-
-var _PolicySummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "PolicySummaryList",
-}, smithy.ShapeTypeList, 1)
-var _PolicySummaryList_member *smithy.Schema
-
-var _Priority = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "Priority",
-}, smithy.ShapeTypeInteger, 0)
-
-var _RemediationEnabled = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "RemediationEnabled",
-}, smithy.ShapeTypeBoolean, 0)
-
-var RemediationIssueDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "RemediationIssueDetails",
-}, smithy.ShapeTypeStructure, 3)
-var RemediationIssueDetails_issueType *smithy.Schema
-
-var RemediationIssueDetails_message *smithy.Schema
-
-var RemediationIssueDetails_correctiveAction *smithy.Schema
-
-var _RemediationIssues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "RemediationIssues",
-}, smithy.ShapeTypeMap, 2)
-var _RemediationIssues_key *smithy.Schema
-
-var _RemediationIssues_value *smithy.Schema
-
-var RemediationIssuesView = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "RemediationIssuesView",
-}, smithy.ShapeTypeUnion, 2)
-var RemediationIssuesView_issues *smithy.Schema
-
-var RemediationIssuesView_notVisible *smithy.Schema
-
-var _ResourceArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ResourceArnList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceArnList_member *smithy.Schema
-
-var ResourceAssociation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ResourceAssociation",
-}, smithy.ShapeTypeStructure, 2)
-var ResourceAssociation_arn *smithy.Schema
-
-var ResourceAssociation_resourceType *smithy.Schema
-
-var _ResourceAssociationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ResourceAssociationList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceAssociationList_member *smithy.Schema
-
-var ResourceCriteria = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ResourceCriteria",
-}, smithy.ShapeTypeUnion, 2)
-var ResourceCriteria_tags *smithy.Schema
-
-var ResourceCriteria_albConfig *smithy.Schema
-
-var _ResourceIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ResourceIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceLogicalExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ResourceLogicalExpression",
-}, smithy.ShapeTypeUnion, 4)
-var ResourceLogicalExpression_criteria *smithy.Schema
-
-var ResourceLogicalExpression_and *smithy.Schema
-
-var ResourceLogicalExpression_or *smithy.Schema
-
-var ResourceLogicalExpression_not *smithy.Schema
-
-var _ResourceLogicalExpressionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ResourceLogicalExpressionList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceLogicalExpressionList_member *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var ResourceNotFoundException_resourceId *smithy.Schema
-
-var ResourceNotFoundException_resourceType *smithy.Schema
-
-var _ResourcesCleanUp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ResourcesCleanUp",
-}, smithy.ShapeTypeBoolean, 0)
-
-var ResourceScope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ResourceScope",
-}, smithy.ShapeTypeStructure, 3)
-var ResourceScope_includeAll *smithy.Schema
-
-var ResourceScope_include *smithy.Schema
-
-var ResourceScope_exclude *smithy.Schema
-
-var _ResourceScopeMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ResourceScopeMap",
-}, smithy.ShapeTypeMap, 2)
-var _ResourceScopeMap_key *smithy.Schema
-
-var _ResourceScopeMap_value *smithy.Schema
-
-var ResourceSet = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ResourceSet",
-}, smithy.ShapeTypeStructure, 2)
-var ResourceSet_explicitArns *smithy.Schema
-
-var ResourceSet_expression *smithy.Schema
-
-var ResourceSynchronizationStatusSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ResourceSynchronizationStatusSummary",
-}, smithy.ShapeTypeStructure, 9)
-var ResourceSynchronizationStatusSummary_synchronizationStatus *smithy.Schema
-
-var ResourceSynchronizationStatusSummary_accountId *smithy.Schema
-
-var ResourceSynchronizationStatusSummary_resourceArn *smithy.Schema
-
-var ResourceSynchronizationStatusSummary_deploymentArn *smithy.Schema
-
-var ResourceSynchronizationStatusSummary_resourceType *smithy.Schema
-
-var ResourceSynchronizationStatusSummary_updatedAt *smithy.Schema
-
-var ResourceSynchronizationStatusSummary_outOfSyncReasons *smithy.Schema
-
-var ResourceSynchronizationStatusSummary_remediationIssues *smithy.Schema
-
-var ResourceSynchronizationStatusSummary_evaluatedAt *smithy.Schema
-
-var _ResourceSynchronizationStatusSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ResourceSynchronizationStatusSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceSynchronizationStatusSummaryList_member *smithy.Schema
-
-var ResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ResourceType",
-}, smithy.ShapeTypeEnum, 8)
-var ResourceType_APIGW *smithy.Schema
-
-var ResourceType_CFD *smithy.Schema
-
-var ResourceType_EIP *smithy.Schema
-
-var ResourceType_ALB *smithy.Schema
-
-var ResourceType_CLB *smithy.Schema
-
-var ResourceType_WAF_V2_WEBACL *smithy.Schema
-
-var ResourceType_SHIELD_PROTECTION *smithy.Schema
-
-var ResourceType_SHIELDREGIONAL_PROTECTION *smithy.Schema
-
-var _RuleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "RuleArn",
-}, smithy.ShapeTypeString, 0)
-
-var RuleFirewallType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "RuleFirewallType",
-}, smithy.ShapeTypeEnum, 1)
-var RuleFirewallType_WAF *smithy.Schema
-
-var _RuleId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "RuleId",
-}, smithy.ShapeTypeString, 0)
-
-var _RuleIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "RuleIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var _RuleName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "RuleName",
-}, smithy.ShapeTypeString, 0)
-
-var RuleReference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "RuleReference",
-}, smithy.ShapeTypeStructure, 1)
-var RuleReference_ruleIdentifier *smithy.Schema
-
-var _RuleReferenceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "RuleReferenceList",
-}, smithy.ShapeTypeList, 1)
-var _RuleReferenceList_member *smithy.Schema
-
-var RuleSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "RuleSummary",
-}, smithy.ShapeTypeStructure, 9)
-var RuleSummary_ruleId *smithy.Schema
-
-var RuleSummary_ruleArn *smithy.Schema
-
-var RuleSummary_ruleName *smithy.Schema
-
-var RuleSummary_firewallType *smithy.Schema
-
-var RuleSummary_ruleType *smithy.Schema
-
-var RuleSummary_status *smithy.Schema
-
-var RuleSummary_version *smithy.Schema
-
-var RuleSummary_hasPublishedVersion *smithy.Schema
-
-var RuleSummary_updatedAt *smithy.Schema
-
-var _RuleSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "RuleSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _RuleSummaryList_member *smithy.Schema
-
-var RuleType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "RuleType",
-}, smithy.ShapeTypeEnum, 2)
-var RuleType_CONFIGURATION *smithy.Schema
-
-var RuleType_INSPECTION *smithy.Schema
-
-var Scheme = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "Scheme",
-}, smithy.ShapeTypeEnum, 2)
-var Scheme_INTERNET_FACING *smithy.Schema
-
-var Scheme_INTERNAL *smithy.Schema
-
-var _ScopeArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ScopeArn",
-}, smithy.ShapeTypeString, 0)
-
-var ScopeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ScopeConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var ScopeConfiguration_accountFilter *smithy.Schema
-
-var ScopeConfiguration_resourceScopes *smithy.Schema
-
-var _ScopeId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ScopeId",
-}, smithy.ShapeTypeString, 0)
-
-var _ScopeIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ScopeIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var _ScopeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ScopeName",
-}, smithy.ShapeTypeString, 0)
-
-var ScopeReference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ScopeReference",
-}, smithy.ShapeTypeStructure, 1)
-var ScopeReference_scopeIdentifier *smithy.Schema
-
-var _ScopeReferenceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ScopeReferenceList",
-}, smithy.ShapeTypeList, 1)
-var _ScopeReferenceList_member *smithy.Schema
-
-var ScopeResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ScopeResourceType",
-}, smithy.ShapeTypeEnum, 5)
-var ScopeResourceType_APIGW *smithy.Schema
-
-var ScopeResourceType_CFD *smithy.Schema
-
-var ScopeResourceType_EIP *smithy.Schema
-
-var ScopeResourceType_ALB *smithy.Schema
-
-var ScopeResourceType_CLB *smithy.Schema
-
-var ScopeSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ScopeSummary",
-}, smithy.ShapeTypeStructure, 7)
-var ScopeSummary_scopeId *smithy.Schema
-
-var ScopeSummary_scopeArn *smithy.Schema
-
-var ScopeSummary_scopeName *smithy.Schema
-
-var ScopeSummary_status *smithy.Schema
-
-var ScopeSummary_version *smithy.Schema
-
-var ScopeSummary_hasPublishedVersion *smithy.Schema
-
-var ScopeSummary_updatedAt *smithy.Schema
-
-var _ScopeSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ScopeSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ScopeSummaryList_member *smithy.Schema
-
-var _SensitiveAccountEmail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "SensitiveAccountEmail",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _SensitiveAccountName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "SensitiveAccountName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _SensitiveEmail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "SensitiveEmail",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _SensitiveName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "SensitiveName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _SensitiveString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "SensitiveString",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 5, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_message *smithy.Schema
-
-var ServiceQuotaExceededException_quotaCode *smithy.Schema
-
-var ServiceQuotaExceededException_serviceCode *smithy.Schema
-
-var ServiceQuotaExceededException_resourceId *smithy.Schema
-
-var ServiceQuotaExceededException_resourceType *smithy.Schema
-
-var ServiceResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ServiceResourceType",
-}, smithy.ShapeTypeEnum, 5)
-var ServiceResourceType_RULE *smithy.Schema
-
-var ServiceResourceType_TEMPLATE *smithy.Schema
-
-var ServiceResourceType_POLICY *smithy.Schema
-
-var ServiceResourceType_DEPLOYMENT *smithy.Schema
-
-var ServiceResourceType_SCOPE *smithy.Schema
-
-var ServiceUnavailableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ServiceUnavailableException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 503})
-var ServiceUnavailableException_message *smithy.Schema
-
-var ServiceUnavailableException_retryAfterSeconds *smithy.Schema
-
-var _StringMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "StringMap",
-}, smithy.ShapeTypeMap, 2)
-var _StringMap_key *smithy.Schema
-
-var _StringMap_value *smithy.Schema
-
-var SynchronizationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "SynchronizationStatus",
-}, smithy.ShapeTypeEnum, 3)
-var SynchronizationStatus_IN_SYNC *smithy.Schema
-
-var SynchronizationStatus_OUT_OF_SYNC *smithy.Schema
-
-var SynchronizationStatus_NOT_APPLICABLE *smithy.Schema
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "TagMap",
-}, smithy.ShapeTypeMap, 2)
-var _TagMap_key *smithy.Schema
-
-var _TagMap_value *smithy.Schema
-
-var TagPolicyViolationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "TagPolicyViolationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var TagPolicyViolationException_message *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var _TemplateAndRuleReferenceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "TemplateAndRuleReferenceList",
-}, smithy.ShapeTypeList, 1)
-var _TemplateAndRuleReferenceList_member *smithy.Schema
-
-var _TemplateArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "TemplateArn",
-}, smithy.ShapeTypeString, 0)
-
-var TemplateFirewallType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "TemplateFirewallType",
-}, smithy.ShapeTypeEnum, 1)
-var TemplateFirewallType_WAF *smithy.Schema
-
-var _TemplateId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "TemplateId",
-}, smithy.ShapeTypeString, 0)
-
-var _TemplateIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "TemplateIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var _TemplateName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "TemplateName",
-}, smithy.ShapeTypeString, 0)
-
-var TemplateOrRuleReference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "TemplateOrRuleReference",
-}, smithy.ShapeTypeUnion, 2)
-var TemplateOrRuleReference_templateIdentifier *smithy.Schema
-
-var TemplateOrRuleReference_ruleIdentifier *smithy.Schema
-
-var TemplateSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "TemplateSummary",
-}, smithy.ShapeTypeStructure, 8)
-var TemplateSummary_templateId *smithy.Schema
-
-var TemplateSummary_templateArn *smithy.Schema
-
-var TemplateSummary_templateName *smithy.Schema
-
-var TemplateSummary_status *smithy.Schema
-
-var TemplateSummary_version *smithy.Schema
-
-var TemplateSummary_hasPublishedVersion *smithy.Schema
-
-var TemplateSummary_firewallType *smithy.Schema
-
-var TemplateSummary_updatedAt *smithy.Schema
-
-var _TemplateSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "TemplateSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _TemplateSummaryList_member *smithy.Schema
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_message *smithy.Schema
-
-var ThrottlingException_retryAfterSeconds *smithy.Schema
-
-var _UpdateToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "UpdateToken",
-}, smithy.ShapeTypeString, 0)
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.HTTPError{Code: 400})
-var ValidationException_message *smithy.Schema
-
-var ValidationException_reason *smithy.Schema
-
-var ValidationException_fieldList *smithy.Schema
-
-var ValidationExceptionField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ValidationExceptionField",
-}, smithy.ShapeTypeStructure, 2)
-var ValidationExceptionField_name *smithy.Schema
-
-var ValidationExceptionField_message *smithy.Schema
-
-var _ValidationExceptionFieldList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ValidationExceptionFieldList",
-}, smithy.ShapeTypeList, 1)
-var _ValidationExceptionFieldList_member *smithy.Schema
-
-var ValidationExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ValidationExceptionReason",
-}, smithy.ShapeTypeEnum, 3)
-var ValidationExceptionReason_ACCOUNT_NOT_ONBOARDED *smithy.Schema
-
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED *smithy.Schema
-
-var ValidationExceptionReason_OTHER *smithy.Schema
-
-var WafConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "WafConfig",
-}, smithy.ShapeTypeStructure, 2)
-var WafConfig_existingCustomerWebACLResolution *smithy.Schema
-
-var WafConfig_conflictResolution *smithy.Schema
-
-var WAFConfigDataType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "WAFConfigDataType",
-}, smithy.ShapeTypeEnum, 10)
-var WAFConfigDataType_DEFAULT_ACTION *smithy.Schema
-
-var WAFConfigDataType_VISIBILITY_CONFIG *smithy.Schema
-
-var WAFConfigDataType_CAPTCHA_CONFIG *smithy.Schema
-
-var WAFConfigDataType_CHALLENGE_CONFIG *smithy.Schema
-
-var WAFConfigDataType_CUSTOM_RESPONSE_BODIES *smithy.Schema
-
-var WAFConfigDataType_LOGGING_CONFIGURATION *smithy.Schema
-
-var WAFConfigDataType_DATA_PROTECTION_CONFIG *smithy.Schema
-
-var WAFConfigDataType_ASSOCIATION_CONFIG *smithy.Schema
-
-var WAFConfigDataType_ON_SOURCE_DDOS_PROTECTION_CONFIG *smithy.Schema
-
-var WAFConfigDataType_TOKEN_DOMAINS *smithy.Schema
-
-var WAFConflictResolutionOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "WAFConflictResolutionOptions",
-}, smithy.ShapeTypeEnum, 1)
-var WAFConflictResolutionOptions_MERGE_WHERE_APPLICABLE *smithy.Schema
-
-var CreateDeploymentInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "CreateDeploymentInput",
-}, smithy.ShapeTypeStructure, 8)
-var CreateDeploymentInput_clientToken *smithy.Schema
-
-var CreateDeploymentInput_deploymentName *smithy.Schema
-
-var CreateDeploymentInput_deploymentDescription *smithy.Schema
-
-var CreateDeploymentInput_deploymentConfiguration *smithy.Schema
-
-var CreateDeploymentInput_associatedPolicyList *smithy.Schema
-
-var CreateDeploymentInput_associatedScopeList *smithy.Schema
-
-var CreateDeploymentInput_isPublished *smithy.Schema
-
-var CreateDeploymentInput_tags *smithy.Schema
-
-var CreateDeploymentOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "CreateDeploymentOutput",
-}, smithy.ShapeTypeStructure, 15)
-var CreateDeploymentOutput_deploymentId *smithy.Schema
-
-var CreateDeploymentOutput_deploymentArn *smithy.Schema
-
-var CreateDeploymentOutput_deploymentName *smithy.Schema
-
-var CreateDeploymentOutput_deploymentDescription *smithy.Schema
-
-var CreateDeploymentOutput_status *smithy.Schema
-
-var CreateDeploymentOutput_deploymentConfiguration *smithy.Schema
-
-var CreateDeploymentOutput_associatedPolicyList *smithy.Schema
-
-var CreateDeploymentOutput_associatedScopeList *smithy.Schema
-
-var CreateDeploymentOutput_version *smithy.Schema
-
-var CreateDeploymentOutput_updateToken *smithy.Schema
-
-var CreateDeploymentOutput_isSnapshot *smithy.Schema
-
-var CreateDeploymentOutput_hasPublishedVersion *smithy.Schema
-
-var CreateDeploymentOutput_deploymentCoverage *smithy.Schema
-
-var CreateDeploymentOutput_warnings *smithy.Schema
-
-var CreateDeploymentOutput_updatedAt *smithy.Schema
-
-var CreateDeploymentSnapshotInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "CreateDeploymentSnapshotInput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateDeploymentSnapshotInput_deploymentIdentifier *smithy.Schema
-
-var CreateDeploymentSnapshotInput_clientToken *smithy.Schema
-
-var CreateDeploymentSnapshotInput_tags *smithy.Schema
-
-var CreateDeploymentSnapshotOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "CreateDeploymentSnapshotOutput",
-}, smithy.ShapeTypeStructure, 13)
-var CreateDeploymentSnapshotOutput_deploymentId *smithy.Schema
-
-var CreateDeploymentSnapshotOutput_deploymentArn *smithy.Schema
-
-var CreateDeploymentSnapshotOutput_deploymentName *smithy.Schema
-
-var CreateDeploymentSnapshotOutput_deploymentDescription *smithy.Schema
-
-var CreateDeploymentSnapshotOutput_status *smithy.Schema
-
-var CreateDeploymentSnapshotOutput_deploymentConfiguration *smithy.Schema
-
-var CreateDeploymentSnapshotOutput_associatedPolicyList *smithy.Schema
-
-var CreateDeploymentSnapshotOutput_associatedScopeList *smithy.Schema
-
-var CreateDeploymentSnapshotOutput_version *smithy.Schema
-
-var CreateDeploymentSnapshotOutput_updateToken *smithy.Schema
-
-var CreateDeploymentSnapshotOutput_isSnapshot *smithy.Schema
-
-var CreateDeploymentSnapshotOutput_hasPublishedVersion *smithy.Schema
-
-var CreateDeploymentSnapshotOutput_updatedAt *smithy.Schema
-
-var CreatePolicyInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "CreatePolicyInput",
-}, smithy.ShapeTypeStructure, 9)
-var CreatePolicyInput_clientToken *smithy.Schema
-
-var CreatePolicyInput_policyName *smithy.Schema
-
-var CreatePolicyInput_policyDescription *smithy.Schema
-
-var CreatePolicyInput_priority *smithy.Schema
-
-var CreatePolicyInput_associatedTemplateAndRuleList *smithy.Schema
-
-var CreatePolicyInput_firewallType *smithy.Schema
-
-var CreatePolicyInput_policyConfiguration *smithy.Schema
-
-var CreatePolicyInput_isPublished *smithy.Schema
-
-var CreatePolicyInput_tags *smithy.Schema
-
-var CreatePolicyOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "CreatePolicyOutput",
-}, smithy.ShapeTypeStructure, 14)
-var CreatePolicyOutput_policyId *smithy.Schema
-
-var CreatePolicyOutput_policyArn *smithy.Schema
-
-var CreatePolicyOutput_policyName *smithy.Schema
-
-var CreatePolicyOutput_policyDescription *smithy.Schema
-
-var CreatePolicyOutput_status *smithy.Schema
-
-var CreatePolicyOutput_priority *smithy.Schema
-
-var CreatePolicyOutput_associatedTemplateAndRuleList *smithy.Schema
-
-var CreatePolicyOutput_version *smithy.Schema
-
-var CreatePolicyOutput_updateToken *smithy.Schema
-
-var CreatePolicyOutput_isSnapshot *smithy.Schema
-
-var CreatePolicyOutput_hasPublishedVersion *smithy.Schema
-
-var CreatePolicyOutput_firewallType *smithy.Schema
-
-var CreatePolicyOutput_policyConfiguration *smithy.Schema
-
-var CreatePolicyOutput_updatedAt *smithy.Schema
-
-var CreatePolicySnapshotInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "CreatePolicySnapshotInput",
-}, smithy.ShapeTypeStructure, 3)
-var CreatePolicySnapshotInput_policyIdentifier *smithy.Schema
-
-var CreatePolicySnapshotInput_clientToken *smithy.Schema
-
-var CreatePolicySnapshotInput_tags *smithy.Schema
-
-var CreatePolicySnapshotOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "CreatePolicySnapshotOutput",
-}, smithy.ShapeTypeStructure, 14)
-var CreatePolicySnapshotOutput_policyId *smithy.Schema
-
-var CreatePolicySnapshotOutput_policyArn *smithy.Schema
-
-var CreatePolicySnapshotOutput_policyName *smithy.Schema
-
-var CreatePolicySnapshotOutput_policyDescription *smithy.Schema
-
-var CreatePolicySnapshotOutput_status *smithy.Schema
-
-var CreatePolicySnapshotOutput_priority *smithy.Schema
-
-var CreatePolicySnapshotOutput_associatedTemplateAndRuleList *smithy.Schema
-
-var CreatePolicySnapshotOutput_version *smithy.Schema
-
-var CreatePolicySnapshotOutput_updateToken *smithy.Schema
-
-var CreatePolicySnapshotOutput_isSnapshot *smithy.Schema
-
-var CreatePolicySnapshotOutput_hasPublishedVersion *smithy.Schema
-
-var CreatePolicySnapshotOutput_firewallType *smithy.Schema
-
-var CreatePolicySnapshotOutput_policyConfiguration *smithy.Schema
-
-var CreatePolicySnapshotOutput_updatedAt *smithy.Schema
-
-var CreateRuleInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "CreateRuleInput",
-}, smithy.ShapeTypeStructure, 8)
-var CreateRuleInput_clientToken *smithy.Schema
-
-var CreateRuleInput_ruleName *smithy.Schema
-
-var CreateRuleInput_firewallType *smithy.Schema
-
-var CreateRuleInput_ruleType *smithy.Schema
-
-var CreateRuleInput_ruleDescription *smithy.Schema
-
-var CreateRuleInput_configuration *smithy.Schema
-
-var CreateRuleInput_isPublished *smithy.Schema
-
-var CreateRuleInput_tags *smithy.Schema
-
-var CreateRuleOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "CreateRuleOutput",
-}, smithy.ShapeTypeStructure, 13)
-var CreateRuleOutput_ruleId *smithy.Schema
-
-var CreateRuleOutput_ruleArn *smithy.Schema
-
-var CreateRuleOutput_ruleName *smithy.Schema
-
-var CreateRuleOutput_firewallType *smithy.Schema
-
-var CreateRuleOutput_ruleType *smithy.Schema
-
-var CreateRuleOutput_ruleDescription *smithy.Schema
-
-var CreateRuleOutput_configuration *smithy.Schema
-
-var CreateRuleOutput_status *smithy.Schema
-
-var CreateRuleOutput_version *smithy.Schema
-
-var CreateRuleOutput_updateToken *smithy.Schema
-
-var CreateRuleOutput_isSnapshot *smithy.Schema
-
-var CreateRuleOutput_hasPublishedVersion *smithy.Schema
-
-var CreateRuleOutput_updatedAt *smithy.Schema
-
-var CreateRuleSnapshotInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "CreateRuleSnapshotInput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateRuleSnapshotInput_ruleIdentifier *smithy.Schema
-
-var CreateRuleSnapshotInput_clientToken *smithy.Schema
-
-var CreateRuleSnapshotInput_tags *smithy.Schema
-
-var CreateRuleSnapshotOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "CreateRuleSnapshotOutput",
-}, smithy.ShapeTypeStructure, 13)
-var CreateRuleSnapshotOutput_ruleId *smithy.Schema
-
-var CreateRuleSnapshotOutput_ruleArn *smithy.Schema
-
-var CreateRuleSnapshotOutput_ruleName *smithy.Schema
-
-var CreateRuleSnapshotOutput_firewallType *smithy.Schema
-
-var CreateRuleSnapshotOutput_ruleType *smithy.Schema
-
-var CreateRuleSnapshotOutput_ruleDescription *smithy.Schema
-
-var CreateRuleSnapshotOutput_configuration *smithy.Schema
-
-var CreateRuleSnapshotOutput_status *smithy.Schema
-
-var CreateRuleSnapshotOutput_version *smithy.Schema
-
-var CreateRuleSnapshotOutput_updateToken *smithy.Schema
-
-var CreateRuleSnapshotOutput_isSnapshot *smithy.Schema
-
-var CreateRuleSnapshotOutput_hasPublishedVersion *smithy.Schema
-
-var CreateRuleSnapshotOutput_updatedAt *smithy.Schema
-
-var CreateScopeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "CreateScopeInput",
-}, smithy.ShapeTypeStructure, 6)
-var CreateScopeInput_clientToken *smithy.Schema
-
-var CreateScopeInput_scopeName *smithy.Schema
-
-var CreateScopeInput_scopeDescription *smithy.Schema
-
-var CreateScopeInput_scopeConfiguration *smithy.Schema
-
-var CreateScopeInput_isPublished *smithy.Schema
-
-var CreateScopeInput_tags *smithy.Schema
-
-var CreateScopeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "CreateScopeOutput",
-}, smithy.ShapeTypeStructure, 11)
-var CreateScopeOutput_scopeId *smithy.Schema
-
-var CreateScopeOutput_scopeArn *smithy.Schema
-
-var CreateScopeOutput_scopeName *smithy.Schema
-
-var CreateScopeOutput_scopeDescription *smithy.Schema
-
-var CreateScopeOutput_scopeConfiguration *smithy.Schema
-
-var CreateScopeOutput_status *smithy.Schema
-
-var CreateScopeOutput_version *smithy.Schema
-
-var CreateScopeOutput_updateToken *smithy.Schema
-
-var CreateScopeOutput_isSnapshot *smithy.Schema
-
-var CreateScopeOutput_hasPublishedVersion *smithy.Schema
-
-var CreateScopeOutput_updatedAt *smithy.Schema
-
-var CreateScopeSnapshotInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "CreateScopeSnapshotInput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateScopeSnapshotInput_scopeIdentifier *smithy.Schema
-
-var CreateScopeSnapshotInput_clientToken *smithy.Schema
-
-var CreateScopeSnapshotInput_tags *smithy.Schema
-
-var CreateScopeSnapshotOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "CreateScopeSnapshotOutput",
-}, smithy.ShapeTypeStructure, 11)
-var CreateScopeSnapshotOutput_scopeId *smithy.Schema
-
-var CreateScopeSnapshotOutput_scopeArn *smithy.Schema
-
-var CreateScopeSnapshotOutput_scopeName *smithy.Schema
-
-var CreateScopeSnapshotOutput_scopeDescription *smithy.Schema
-
-var CreateScopeSnapshotOutput_scopeConfiguration *smithy.Schema
-
-var CreateScopeSnapshotOutput_status *smithy.Schema
-
-var CreateScopeSnapshotOutput_version *smithy.Schema
-
-var CreateScopeSnapshotOutput_updateToken *smithy.Schema
-
-var CreateScopeSnapshotOutput_isSnapshot *smithy.Schema
-
-var CreateScopeSnapshotOutput_hasPublishedVersion *smithy.Schema
-
-var CreateScopeSnapshotOutput_updatedAt *smithy.Schema
-
-var CreateTemplateInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "CreateTemplateInput",
-}, smithy.ShapeTypeStructure, 7)
-var CreateTemplateInput_clientToken *smithy.Schema
-
-var CreateTemplateInput_templateName *smithy.Schema
-
-var CreateTemplateInput_templateDescription *smithy.Schema
-
-var CreateTemplateInput_associatedRuleList *smithy.Schema
-
-var CreateTemplateInput_firewallType *smithy.Schema
-
-var CreateTemplateInput_isPublished *smithy.Schema
-
-var CreateTemplateInput_tags *smithy.Schema
-
-var CreateTemplateOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "CreateTemplateOutput",
-}, smithy.ShapeTypeStructure, 12)
-var CreateTemplateOutput_templateId *smithy.Schema
-
-var CreateTemplateOutput_templateArn *smithy.Schema
-
-var CreateTemplateOutput_templateName *smithy.Schema
-
-var CreateTemplateOutput_templateDescription *smithy.Schema
-
-var CreateTemplateOutput_status *smithy.Schema
-
-var CreateTemplateOutput_version *smithy.Schema
-
-var CreateTemplateOutput_associatedRuleList *smithy.Schema
-
-var CreateTemplateOutput_updateToken *smithy.Schema
-
-var CreateTemplateOutput_isSnapshot *smithy.Schema
-
-var CreateTemplateOutput_hasPublishedVersion *smithy.Schema
-
-var CreateTemplateOutput_firewallType *smithy.Schema
-
-var CreateTemplateOutput_updatedAt *smithy.Schema
-
-var CreateTemplateSnapshotInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "CreateTemplateSnapshotInput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateTemplateSnapshotInput_templateIdentifier *smithy.Schema
-
-var CreateTemplateSnapshotInput_clientToken *smithy.Schema
-
-var CreateTemplateSnapshotInput_tags *smithy.Schema
-
-var CreateTemplateSnapshotOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "CreateTemplateSnapshotOutput",
-}, smithy.ShapeTypeStructure, 12)
-var CreateTemplateSnapshotOutput_templateId *smithy.Schema
-
-var CreateTemplateSnapshotOutput_templateArn *smithy.Schema
-
-var CreateTemplateSnapshotOutput_templateName *smithy.Schema
-
-var CreateTemplateSnapshotOutput_templateDescription *smithy.Schema
-
-var CreateTemplateSnapshotOutput_status *smithy.Schema
-
-var CreateTemplateSnapshotOutput_version *smithy.Schema
-
-var CreateTemplateSnapshotOutput_associatedRuleList *smithy.Schema
-
-var CreateTemplateSnapshotOutput_updateToken *smithy.Schema
-
-var CreateTemplateSnapshotOutput_isSnapshot *smithy.Schema
-
-var CreateTemplateSnapshotOutput_hasPublishedVersion *smithy.Schema
-
-var CreateTemplateSnapshotOutput_firewallType *smithy.Schema
-
-var CreateTemplateSnapshotOutput_updatedAt *smithy.Schema
-
-var DeleteAdminAccountRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "DeleteAdminAccountRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteAdminAccountRequest_accountId *smithy.Schema
-
-var DeleteDeploymentInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "DeleteDeploymentInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteDeploymentInput_deploymentIdentifier *smithy.Schema
-
-var DeletePolicyInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "DeletePolicyInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeletePolicyInput_policyIdentifier *smithy.Schema
-
-var DeleteRuleInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "DeleteRuleInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteRuleInput_ruleIdentifier *smithy.Schema
-
-var DeleteScopeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "DeleteScopeInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteScopeInput_scopeIdentifier *smithy.Schema
-
-var DeleteTemplateInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "DeleteTemplateInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteTemplateInput_templateIdentifier *smithy.Schema
-
-var GenerateRuleConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "GenerateRuleConfigurationRequest",
-}, smithy.ShapeTypeStructure, 6)
-var GenerateRuleConfigurationRequest_prompt *smithy.Schema
-
-var GenerateRuleConfigurationRequest_ruleFirewallType *smithy.Schema
-
-var GenerateRuleConfigurationRequest_ruleType *smithy.Schema
-
-var GenerateRuleConfigurationRequest_wafConfigDataType *smithy.Schema
-
-var GenerateRuleConfigurationRequest_currentConfiguration *smithy.Schema
-
-var GenerateRuleConfigurationRequest_clientToken *smithy.Schema
-
-var GenerateRuleConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "GenerateRuleConfigurationResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GenerateRuleConfigurationResponse_configuration *smithy.Schema
-
-var GenerateRuleConfigurationResponse_description *smithy.Schema
-
-var GetAdminAccountRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "GetAdminAccountRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetAdminAccountRequest_accountId *smithy.Schema
-
-var GetAdminAccountResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "GetAdminAccountResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetAdminAccountResponse_adminAccountDetails *smithy.Schema
-
-var GetDeploymentInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "GetDeploymentInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetDeploymentInput_deploymentIdentifier *smithy.Schema
-
-var GetDeploymentOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "GetDeploymentOutput",
-}, smithy.ShapeTypeStructure, 15)
-var GetDeploymentOutput_deploymentId *smithy.Schema
-
-var GetDeploymentOutput_deploymentArn *smithy.Schema
-
-var GetDeploymentOutput_deploymentName *smithy.Schema
-
-var GetDeploymentOutput_deploymentDescription *smithy.Schema
-
-var GetDeploymentOutput_status *smithy.Schema
-
-var GetDeploymentOutput_deploymentConfiguration *smithy.Schema
-
-var GetDeploymentOutput_associatedPolicyList *smithy.Schema
-
-var GetDeploymentOutput_associatedScopeList *smithy.Schema
-
-var GetDeploymentOutput_version *smithy.Schema
-
-var GetDeploymentOutput_updateToken *smithy.Schema
-
-var GetDeploymentOutput_isSnapshot *smithy.Schema
-
-var GetDeploymentOutput_hasPublishedVersion *smithy.Schema
-
-var GetDeploymentOutput_updatedAt *smithy.Schema
-
-var GetDeploymentOutput_deploymentCoverage *smithy.Schema
-
-var GetDeploymentOutput_warnings *smithy.Schema
-
-var GetPolicyInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "GetPolicyInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetPolicyInput_policyIdentifier *smithy.Schema
-
-var GetPolicyOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "GetPolicyOutput",
-}, smithy.ShapeTypeStructure, 14)
-var GetPolicyOutput_policyId *smithy.Schema
-
-var GetPolicyOutput_policyArn *smithy.Schema
-
-var GetPolicyOutput_policyName *smithy.Schema
-
-var GetPolicyOutput_policyDescription *smithy.Schema
-
-var GetPolicyOutput_status *smithy.Schema
-
-var GetPolicyOutput_priority *smithy.Schema
-
-var GetPolicyOutput_associatedTemplateAndRuleList *smithy.Schema
-
-var GetPolicyOutput_version *smithy.Schema
-
-var GetPolicyOutput_updateToken *smithy.Schema
-
-var GetPolicyOutput_isSnapshot *smithy.Schema
-
-var GetPolicyOutput_hasPublishedVersion *smithy.Schema
-
-var GetPolicyOutput_firewallType *smithy.Schema
-
-var GetPolicyOutput_policyConfiguration *smithy.Schema
-
-var GetPolicyOutput_updatedAt *smithy.Schema
-
-var GetRuleInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "GetRuleInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetRuleInput_ruleIdentifier *smithy.Schema
-
-var GetRuleOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "GetRuleOutput",
-}, smithy.ShapeTypeStructure, 13)
-var GetRuleOutput_ruleId *smithy.Schema
-
-var GetRuleOutput_ruleArn *smithy.Schema
-
-var GetRuleOutput_ruleName *smithy.Schema
-
-var GetRuleOutput_firewallType *smithy.Schema
-
-var GetRuleOutput_ruleType *smithy.Schema
-
-var GetRuleOutput_ruleDescription *smithy.Schema
-
-var GetRuleOutput_configuration *smithy.Schema
-
-var GetRuleOutput_status *smithy.Schema
-
-var GetRuleOutput_version *smithy.Schema
-
-var GetRuleOutput_updateToken *smithy.Schema
-
-var GetRuleOutput_isSnapshot *smithy.Schema
-
-var GetRuleOutput_hasPublishedVersion *smithy.Schema
-
-var GetRuleOutput_updatedAt *smithy.Schema
-
-var GetScopeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "GetScopeInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetScopeInput_scopeIdentifier *smithy.Schema
-
-var GetScopeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "GetScopeOutput",
-}, smithy.ShapeTypeStructure, 11)
-var GetScopeOutput_scopeId *smithy.Schema
-
-var GetScopeOutput_scopeArn *smithy.Schema
-
-var GetScopeOutput_scopeName *smithy.Schema
-
-var GetScopeOutput_scopeDescription *smithy.Schema
-
-var GetScopeOutput_scopeConfiguration *smithy.Schema
-
-var GetScopeOutput_status *smithy.Schema
-
-var GetScopeOutput_version *smithy.Schema
-
-var GetScopeOutput_updateToken *smithy.Schema
-
-var GetScopeOutput_isSnapshot *smithy.Schema
-
-var GetScopeOutput_hasPublishedVersion *smithy.Schema
-
-var GetScopeOutput_updatedAt *smithy.Schema
-
-var GetTemplateInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "GetTemplateInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetTemplateInput_templateIdentifier *smithy.Schema
-
-var GetTemplateOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "GetTemplateOutput",
-}, smithy.ShapeTypeStructure, 12)
-var GetTemplateOutput_templateId *smithy.Schema
-
-var GetTemplateOutput_templateArn *smithy.Schema
-
-var GetTemplateOutput_templateName *smithy.Schema
-
-var GetTemplateOutput_templateDescription *smithy.Schema
-
-var GetTemplateOutput_status *smithy.Schema
-
-var GetTemplateOutput_version *smithy.Schema
-
-var GetTemplateOutput_associatedRuleList *smithy.Schema
-
-var GetTemplateOutput_updateToken *smithy.Schema
-
-var GetTemplateOutput_isSnapshot *smithy.Schema
-
-var GetTemplateOutput_hasPublishedVersion *smithy.Schema
-
-var GetTemplateOutput_firewallType *smithy.Schema
-
-var GetTemplateOutput_updatedAt *smithy.Schema
-
-var ListAdminAccountsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListAdminAccountsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListAdminAccountsRequest_maxResults *smithy.Schema
-
-var ListAdminAccountsRequest_nextToken *smithy.Schema
-
-var ListAdminAccountsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListAdminAccountsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAdminAccountsResponse_nextToken *smithy.Schema
-
-var ListAdminAccountsResponse_adminAccounts *smithy.Schema
-
-var ListAggregateResourceSynchronizationStatusesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListAggregateResourceSynchronizationStatusesInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListAggregateResourceSynchronizationStatusesInput_synchronizationStatus *smithy.Schema
-
-var ListAggregateResourceSynchronizationStatusesInput_maxResults *smithy.Schema
-
-var ListAggregateResourceSynchronizationStatusesInput_nextToken *smithy.Schema
-
-var ListAggregateResourceSynchronizationStatusesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListAggregateResourceSynchronizationStatusesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListAggregateResourceSynchronizationStatusesOutput_nextToken *smithy.Schema
-
-var ListAggregateResourceSynchronizationStatusesOutput_resourceSynchronizationStatuses *smithy.Schema
-
-var ListDeploymentsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListDeploymentsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListDeploymentsInput_maxResults *smithy.Schema
-
-var ListDeploymentsInput_nextToken *smithy.Schema
-
-var ListDeploymentsInput_status *smithy.Schema
-
-var ListDeploymentSnapshotsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListDeploymentSnapshotsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListDeploymentSnapshotsInput_deploymentIdentifier *smithy.Schema
-
-var ListDeploymentSnapshotsInput_maxResults *smithy.Schema
-
-var ListDeploymentSnapshotsInput_nextToken *smithy.Schema
-
-var ListDeploymentSnapshotsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListDeploymentSnapshotsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListDeploymentSnapshotsOutput_nextToken *smithy.Schema
-
-var ListDeploymentSnapshotsOutput_snapshots *smithy.Schema
-
-var ListDeploymentsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListDeploymentsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListDeploymentsOutput_nextToken *smithy.Schema
-
-var ListDeploymentsOutput_deployments *smithy.Schema
-
-var ListPoliciesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListPoliciesInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListPoliciesInput_maxResults *smithy.Schema
-
-var ListPoliciesInput_nextToken *smithy.Schema
-
-var ListPoliciesInput_status *smithy.Schema
-
-var ListPoliciesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListPoliciesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListPoliciesOutput_nextToken *smithy.Schema
-
-var ListPoliciesOutput_policies *smithy.Schema
-
-var ListPolicySnapshotsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListPolicySnapshotsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListPolicySnapshotsInput_policyIdentifier *smithy.Schema
-
-var ListPolicySnapshotsInput_maxResults *smithy.Schema
-
-var ListPolicySnapshotsInput_nextToken *smithy.Schema
-
-var ListPolicySnapshotsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListPolicySnapshotsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListPolicySnapshotsOutput_nextToken *smithy.Schema
-
-var ListPolicySnapshotsOutput_snapshots *smithy.Schema
-
-var ListResourceAssociationsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListResourceAssociationsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListResourceAssociationsInput_resourceIdentifier *smithy.Schema
-
-var ListResourceAssociationsInput_maxResults *smithy.Schema
-
-var ListResourceAssociationsInput_nextToken *smithy.Schema
-
-var ListResourceAssociationsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListResourceAssociationsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListResourceAssociationsOutput_nextToken *smithy.Schema
-
-var ListResourceAssociationsOutput_resourceAssociations *smithy.Schema
-
-var ListResourceSynchronizationStatusesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListResourceSynchronizationStatusesInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListResourceSynchronizationStatusesInput_deploymentIdentifier *smithy.Schema
-
-var ListResourceSynchronizationStatusesInput_synchronizationStatus *smithy.Schema
-
-var ListResourceSynchronizationStatusesInput_maxResults *smithy.Schema
-
-var ListResourceSynchronizationStatusesInput_nextToken *smithy.Schema
-
-var ListResourceSynchronizationStatusesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListResourceSynchronizationStatusesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListResourceSynchronizationStatusesOutput_nextToken *smithy.Schema
-
-var ListResourceSynchronizationStatusesOutput_resourceSynchronizationStatuses *smithy.Schema
-
-var ListRulesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListRulesInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListRulesInput_maxResults *smithy.Schema
-
-var ListRulesInput_nextToken *smithy.Schema
-
-var ListRulesInput_status *smithy.Schema
-
-var ListRuleSnapshotsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListRuleSnapshotsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListRuleSnapshotsInput_ruleIdentifier *smithy.Schema
-
-var ListRuleSnapshotsInput_maxResults *smithy.Schema
-
-var ListRuleSnapshotsInput_nextToken *smithy.Schema
-
-var ListRuleSnapshotsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListRuleSnapshotsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListRuleSnapshotsOutput_nextToken *smithy.Schema
-
-var ListRuleSnapshotsOutput_snapshots *smithy.Schema
-
-var ListRulesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListRulesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListRulesOutput_nextToken *smithy.Schema
-
-var ListRulesOutput_rules *smithy.Schema
-
-var ListScopesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListScopesInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListScopesInput_maxResults *smithy.Schema
-
-var ListScopesInput_nextToken *smithy.Schema
-
-var ListScopesInput_status *smithy.Schema
-
-var ListScopeSnapshotsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListScopeSnapshotsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListScopeSnapshotsInput_scopeIdentifier *smithy.Schema
-
-var ListScopeSnapshotsInput_maxResults *smithy.Schema
-
-var ListScopeSnapshotsInput_nextToken *smithy.Schema
-
-var ListScopeSnapshotsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListScopeSnapshotsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListScopeSnapshotsOutput_nextToken *smithy.Schema
-
-var ListScopeSnapshotsOutput_snapshots *smithy.Schema
-
-var ListScopesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListScopesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListScopesOutput_nextToken *smithy.Schema
-
-var ListScopesOutput_scopes *smithy.Schema
-
-var ListTagsForResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListTagsForResourceInput",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceInput_resourceArn *smithy.Schema
-
-var ListTagsForResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListTagsForResourceOutput",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceOutput_tags *smithy.Schema
-
-var ListTemplatesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListTemplatesInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListTemplatesInput_maxResults *smithy.Schema
-
-var ListTemplatesInput_nextToken *smithy.Schema
-
-var ListTemplatesInput_status *smithy.Schema
-
-var ListTemplateSnapshotsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListTemplateSnapshotsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListTemplateSnapshotsInput_templateIdentifier *smithy.Schema
-
-var ListTemplateSnapshotsInput_maxResults *smithy.Schema
-
-var ListTemplateSnapshotsInput_nextToken *smithy.Schema
-
-var ListTemplateSnapshotsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListTemplateSnapshotsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListTemplateSnapshotsOutput_nextToken *smithy.Schema
-
-var ListTemplateSnapshotsOutput_snapshots *smithy.Schema
-
-var ListTemplatesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "ListTemplatesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListTemplatesOutput_nextToken *smithy.Schema
-
-var ListTemplatesOutput_templates *smithy.Schema
-
-var PutAdminAccountRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "PutAdminAccountRequest",
-}, smithy.ShapeTypeStructure, 3)
-var PutAdminAccountRequest_accountId *smithy.Schema
-
-var PutAdminAccountRequest_priority *smithy.Schema
-
-var PutAdminAccountRequest_adminScope *smithy.Schema
-
-var PutAdminAccountResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "PutAdminAccountResponse",
-}, smithy.ShapeTypeStructure, 1)
-var PutAdminAccountResponse_adminAccountDetails *smithy.Schema
-
-var TagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "TagResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceInput_resourceArn *smithy.Schema
-
-var TagResourceInput_tags *smithy.Schema
-
-var TagResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "TagResourceOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "UntagResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceInput_resourceArn *smithy.Schema
-
-var UntagResourceInput_tagKeys *smithy.Schema
-
-var UntagResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "UntagResourceOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateDeploymentInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "UpdateDeploymentInput",
-}, smithy.ShapeTypeStructure, 8)
-var UpdateDeploymentInput_deploymentIdentifier *smithy.Schema
-
-var UpdateDeploymentInput_updateToken *smithy.Schema
-
-var UpdateDeploymentInput_deploymentDescription *smithy.Schema
-
-var UpdateDeploymentInput_deploymentConfiguration *smithy.Schema
-
-var UpdateDeploymentInput_associatedPolicyList *smithy.Schema
-
-var UpdateDeploymentInput_associatedScopeList *smithy.Schema
-
-var UpdateDeploymentInput_isPublished *smithy.Schema
-
-var UpdateDeploymentInput_clientToken *smithy.Schema
-
-var UpdateDeploymentOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "UpdateDeploymentOutput",
-}, smithy.ShapeTypeStructure, 15)
-var UpdateDeploymentOutput_deploymentId *smithy.Schema
-
-var UpdateDeploymentOutput_deploymentArn *smithy.Schema
-
-var UpdateDeploymentOutput_deploymentName *smithy.Schema
-
-var UpdateDeploymentOutput_deploymentDescription *smithy.Schema
-
-var UpdateDeploymentOutput_status *smithy.Schema
-
-var UpdateDeploymentOutput_deploymentConfiguration *smithy.Schema
-
-var UpdateDeploymentOutput_associatedPolicyList *smithy.Schema
-
-var UpdateDeploymentOutput_associatedScopeList *smithy.Schema
-
-var UpdateDeploymentOutput_version *smithy.Schema
-
-var UpdateDeploymentOutput_updateToken *smithy.Schema
-
-var UpdateDeploymentOutput_isSnapshot *smithy.Schema
-
-var UpdateDeploymentOutput_hasPublishedVersion *smithy.Schema
-
-var UpdateDeploymentOutput_deploymentCoverage *smithy.Schema
-
-var UpdateDeploymentOutput_warnings *smithy.Schema
-
-var UpdateDeploymentOutput_updatedAt *smithy.Schema
-
-var UpdatePolicyInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "UpdatePolicyInput",
-}, smithy.ShapeTypeStructure, 8)
-var UpdatePolicyInput_policyIdentifier *smithy.Schema
-
-var UpdatePolicyInput_updateToken *smithy.Schema
-
-var UpdatePolicyInput_policyDescription *smithy.Schema
-
-var UpdatePolicyInput_priority *smithy.Schema
-
-var UpdatePolicyInput_associatedTemplateAndRuleList *smithy.Schema
-
-var UpdatePolicyInput_policyConfiguration *smithy.Schema
-
-var UpdatePolicyInput_isPublished *smithy.Schema
-
-var UpdatePolicyInput_clientToken *smithy.Schema
-
-var UpdatePolicyOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "UpdatePolicyOutput",
-}, smithy.ShapeTypeStructure, 14)
-var UpdatePolicyOutput_policyId *smithy.Schema
-
-var UpdatePolicyOutput_policyArn *smithy.Schema
-
-var UpdatePolicyOutput_policyName *smithy.Schema
-
-var UpdatePolicyOutput_policyDescription *smithy.Schema
-
-var UpdatePolicyOutput_status *smithy.Schema
-
-var UpdatePolicyOutput_priority *smithy.Schema
-
-var UpdatePolicyOutput_associatedTemplateAndRuleList *smithy.Schema
-
-var UpdatePolicyOutput_version *smithy.Schema
-
-var UpdatePolicyOutput_updateToken *smithy.Schema
-
-var UpdatePolicyOutput_isSnapshot *smithy.Schema
-
-var UpdatePolicyOutput_hasPublishedVersion *smithy.Schema
-
-var UpdatePolicyOutput_firewallType *smithy.Schema
-
-var UpdatePolicyOutput_policyConfiguration *smithy.Schema
-
-var UpdatePolicyOutput_updatedAt *smithy.Schema
-
-var UpdateRuleInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "UpdateRuleInput",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateRuleInput_ruleIdentifier *smithy.Schema
-
-var UpdateRuleInput_updateToken *smithy.Schema
-
-var UpdateRuleInput_ruleType *smithy.Schema
-
-var UpdateRuleInput_ruleDescription *smithy.Schema
-
-var UpdateRuleInput_configuration *smithy.Schema
-
-var UpdateRuleInput_isPublished *smithy.Schema
-
-var UpdateRuleInput_clientToken *smithy.Schema
-
-var UpdateRuleOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "UpdateRuleOutput",
-}, smithy.ShapeTypeStructure, 13)
-var UpdateRuleOutput_ruleId *smithy.Schema
-
-var UpdateRuleOutput_ruleArn *smithy.Schema
-
-var UpdateRuleOutput_ruleName *smithy.Schema
-
-var UpdateRuleOutput_firewallType *smithy.Schema
-
-var UpdateRuleOutput_ruleType *smithy.Schema
-
-var UpdateRuleOutput_ruleDescription *smithy.Schema
-
-var UpdateRuleOutput_configuration *smithy.Schema
-
-var UpdateRuleOutput_status *smithy.Schema
-
-var UpdateRuleOutput_version *smithy.Schema
-
-var UpdateRuleOutput_updateToken *smithy.Schema
-
-var UpdateRuleOutput_isSnapshot *smithy.Schema
-
-var UpdateRuleOutput_hasPublishedVersion *smithy.Schema
-
-var UpdateRuleOutput_updatedAt *smithy.Schema
-
-var UpdateScopeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "UpdateScopeInput",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateScopeInput_scopeIdentifier *smithy.Schema
-
-var UpdateScopeInput_updateToken *smithy.Schema
-
-var UpdateScopeInput_scopeDescription *smithy.Schema
-
-var UpdateScopeInput_scopeConfiguration *smithy.Schema
-
-var UpdateScopeInput_isPublished *smithy.Schema
-
-var UpdateScopeInput_clientToken *smithy.Schema
-
-var UpdateScopeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "UpdateScopeOutput",
-}, smithy.ShapeTypeStructure, 11)
-var UpdateScopeOutput_scopeId *smithy.Schema
-
-var UpdateScopeOutput_scopeArn *smithy.Schema
-
-var UpdateScopeOutput_scopeName *smithy.Schema
-
-var UpdateScopeOutput_scopeDescription *smithy.Schema
-
-var UpdateScopeOutput_scopeConfiguration *smithy.Schema
-
-var UpdateScopeOutput_status *smithy.Schema
-
-var UpdateScopeOutput_version *smithy.Schema
-
-var UpdateScopeOutput_updateToken *smithy.Schema
-
-var UpdateScopeOutput_isSnapshot *smithy.Schema
-
-var UpdateScopeOutput_hasPublishedVersion *smithy.Schema
-
-var UpdateScopeOutput_updatedAt *smithy.Schema
-
-var UpdateTemplateInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "UpdateTemplateInput",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateTemplateInput_templateIdentifier *smithy.Schema
-
-var UpdateTemplateInput_updateToken *smithy.Schema
-
-var UpdateTemplateInput_templateDescription *smithy.Schema
-
-var UpdateTemplateInput_associatedRuleList *smithy.Schema
-
-var UpdateTemplateInput_isPublished *smithy.Schema
-
-var UpdateTemplateInput_clientToken *smithy.Schema
-
-var UpdateTemplateOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networksecuritymanager",
-	Name:      "UpdateTemplateOutput",
-}, smithy.ShapeTypeStructure, 12)
-var UpdateTemplateOutput_templateId *smithy.Schema
-
-var UpdateTemplateOutput_templateArn *smithy.Schema
-
-var UpdateTemplateOutput_templateName *smithy.Schema
-
-var UpdateTemplateOutput_templateDescription *smithy.Schema
-
-var UpdateTemplateOutput_status *smithy.Schema
-
-var UpdateTemplateOutput_version *smithy.Schema
-
-var UpdateTemplateOutput_associatedRuleList *smithy.Schema
-
-var UpdateTemplateOutput_updateToken *smithy.Schema
-
-var UpdateTemplateOutput_isSnapshot *smithy.Schema
-
-var UpdateTemplateOutput_hasPublishedVersion *smithy.Schema
-
-var UpdateTemplateOutput_firewallType *smithy.Schema
-
-var UpdateTemplateOutput_updatedAt *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_message = AccessDeniedException.AddMember("message", smithyprelude.String)
-
-	_AccountList_member = _AccountList.AddMember("member", _AccountId)
-
-	_OrganizationalUnitList_member = _OrganizationalUnitList.AddMember("member", _OrganizationalUnit)
-
-	AccountSet_accountIds = AccountSet.AddMember("accountIds", _AccountList)
-
-	AccountSet_organizationalUnits = AccountSet.AddMember("organizationalUnits", _OrganizationalUnitList)
-
-	AccountFilter_includeAll = AccountFilter.AddMember("includeAll", smithyprelude.Unit)
-
-	AccountFilter_include = AccountFilter.AddMember("include", AccountSet)
-
-	AccountFilter_exclude = AccountFilter.AddMember("exclude", AccountSet)
-
-	_AccountIdList_member = _AccountIdList.AddMember("member", _AccountId)
-
-	AccountReference_accountId = AccountReference.AddMember("accountId", _AccountId)
-
-	AccountReference_name = AccountReference.AddMember("name", _SensitiveAccountName)
-
-	AccountReference_email = AccountReference.AddMember("email", _SensitiveAccountEmail)
-
-	_AccountReferenceList_member = _AccountReferenceList.AddMember("member", AccountReference)
-
-	OrganizationalUnitReference_ouId = OrganizationalUnitReference.AddMember("ouId", _OrganizationalUnitId)
-
-	OrganizationalUnitReference_name = OrganizationalUnitReference.AddMember("name", smithyprelude.String)
-
-	_OrganizationalUnitReferenceList_member = _OrganizationalUnitReferenceList.AddMember("member", OrganizationalUnitReference)
-
-	AdminScopeSelection_accounts = AdminScopeSelection.AddMember("accounts", _AccountReferenceList)
-
-	AdminScopeSelection_organizationalUnits = AdminScopeSelection.AddMember("organizationalUnits", _OrganizationalUnitReferenceList)
-
-	AdminScopeFilter_includeAll = AdminScopeFilter.AddMember("includeAll", smithyprelude.Unit)
-
-	AdminScopeFilter_includeOnly = AdminScopeFilter.AddMember("includeOnly", AdminScopeSelection)
-
-	AdminScopeFilter_excludeOnly = AdminScopeFilter.AddMember("excludeOnly", AdminScopeSelection)
-
-	PolicyFirewallType_WAF = PolicyFirewallType.AddMember("WAF", smithyprelude.Unit)
-
-	PolicyFirewallType_SHIELD_ADVANCED = PolicyFirewallType.AddMember("SHIELD_ADVANCED", smithyprelude.Unit)
-
-	_FirewallTypeList_member = _FirewallTypeList.AddMember("member", PolicyFirewallType)
-
-	AdminFirewallTypeScope_allFirewallTypesEnabled = AdminFirewallTypeScope.AddMember("allFirewallTypesEnabled", smithyprelude.Boolean)
-
-	AdminFirewallTypeScope_firewallTypes = AdminFirewallTypeScope.AddMember("firewallTypes", _FirewallTypeList)
-
-	AdminScope_scopeFilter = AdminScope.AddMember("scopeFilter", AdminScopeFilter)
-
-	AdminScope_firewallTypeScope = AdminScope.AddMember("firewallTypeScope", AdminFirewallTypeScope)
-
-	AdminAccountStatus_ONBOARDED = AdminAccountStatus.AddMember("ONBOARDED", smithyprelude.Unit)
-
-	AdminAccountStatus_OFFBOARDED = AdminAccountStatus.AddMember("OFFBOARDED", smithyprelude.Unit)
-
-	AdminAccountDetails_adminAccount = AdminAccountDetails.AddMember("adminAccount", _AccountId)
-
-	AdminAccountDetails_priority = AdminAccountDetails.AddMember("priority", _AdminPriority)
-
-	AdminAccountDetails_adminScope = AdminAccountDetails.AddMember("adminScope", AdminScope)
-
-	AdminAccountDetails_status = AdminAccountDetails.AddMember("status", AdminAccountStatus)
-
-	AdminAccountSummary_accountId = AdminAccountSummary.AddMember("accountId", _AccountId)
-
-	AdminAccountSummary_priority = AdminAccountSummary.AddMember("priority", _AdminPriority)
-
-	AdminAccountSummary_name = AdminAccountSummary.AddMember("name", _SensitiveName)
-
-	AdminAccountSummary_email = AdminAccountSummary.AddMember("email", _SensitiveEmail)
-
-	_AdminAccountSummaryList_member = _AdminAccountSummaryList.AddMember("member", AdminAccountSummary)
-
-	_OrganizationalUnitIdList_member = _OrganizationalUnitIdList.AddMember("member", _OrganizationalUnitId)
-
-	AdminScopeSelectionInput_accounts = AdminScopeSelectionInput.AddMember("accounts", _AccountIdList)
-
-	AdminScopeSelectionInput_organizationalUnits = AdminScopeSelectionInput.AddMember("organizationalUnits", _OrganizationalUnitIdList)
-
-	AdminScopeFilterInput_includeAll = AdminScopeFilterInput.AddMember("includeAll", smithyprelude.Unit)
-
-	AdminScopeFilterInput_includeOnly = AdminScopeFilterInput.AddMember("includeOnly", AdminScopeSelectionInput)
-
-	AdminScopeFilterInput_excludeOnly = AdminScopeFilterInput.AddMember("excludeOnly", AdminScopeSelectionInput)
-
-	AdminScopeInput_scopeFilter = AdminScopeInput.AddMember("scopeFilter", AdminScopeFilterInput)
-
-	AdminScopeInput_firewallTypeScope = AdminScopeInput.AddMember("firewallTypeScope", AdminFirewallTypeScope)
-
-	Scheme_INTERNET_FACING = Scheme.AddMember("INTERNET_FACING", smithyprelude.Unit)
-
-	Scheme_INTERNAL = Scheme.AddMember("INTERNAL", smithyprelude.Unit)
-
-	IpAddressType_IPV4 = IpAddressType.AddMember("IPV4", smithyprelude.Unit)
-
-	IpAddressType_DUALSTACK = IpAddressType.AddMember("DUALSTACK", smithyprelude.Unit)
-
-	IpAddressType_DUALSTACK_WITHOUT_PUBLIC_IPV4 = IpAddressType.AddMember("DUALSTACK_WITHOUT_PUBLIC_IPV4", smithyprelude.Unit)
-
-	AlbConfiguration_scheme = AlbConfiguration.AddMember("scheme", Scheme)
-
-	AlbConfiguration_ipAddressType = AlbConfiguration.AddMember("ipAddressType", IpAddressType)
-
-	AssociatedPolicy_policyArn = AssociatedPolicy.AddMember("policyArn", _PolicyArn)
-
-	_AssociatedPolicyList_member = _AssociatedPolicyList.AddMember("member", AssociatedPolicy)
-
-	AssociatedRule_ruleArn = AssociatedRule.AddMember("ruleArn", _RuleArn)
-
-	_AssociatedRuleList_member = _AssociatedRuleList.AddMember("member", AssociatedRule)
-
-	AssociatedScope_scopeArn = AssociatedScope.AddMember("scopeArn", _ScopeArn)
-
-	_AssociatedScopeList_member = _AssociatedScopeList.AddMember("member", AssociatedScope)
-
-	AssociatedTemplateOrRule_templateArn = AssociatedTemplateOrRule.AddMember("templateArn", _TemplateArn)
-
-	AssociatedTemplateOrRule_ruleArn = AssociatedTemplateOrRule.AddMember("ruleArn", _RuleArn)
-
-	_AssociatedTemplateAndRuleList_member = _AssociatedTemplateAndRuleList.AddMember("member", AssociatedTemplateOrRule)
-
-	ConfigurationIssue_configurationName = ConfigurationIssue.AddMember("configurationName", smithyprelude.String)
-
-	ConfigurationIssue_expectedValue = ConfigurationIssue.AddMember("expectedValue", smithyprelude.String)
-
-	ConfigurationIssue_actualValue = ConfigurationIssue.AddMember("actualValue", smithyprelude.String)
-
-	_ConfigurationIssueList_member = _ConfigurationIssueList.AddMember("member", ConfigurationIssue)
-
-	ConflictException_message = ConflictException.AddMember("message", smithyprelude.String)
-
-	ConflictException_resourceId = ConflictException.AddMember("resourceId", smithyprelude.String)
-
-	ConflictException_resourceType = ConflictException.AddMember("resourceType", smithyprelude.String)
-
-	DeploymentConfiguration_enableCrossAccountVisibility = DeploymentConfiguration.AddMember("enableCrossAccountVisibility", _EnableCrossAccountVisibility)
-
-	_DeploymentPolicyArnList_member = _DeploymentPolicyArnList.AddMember("member", _PolicyArn)
-
-	ScopeResourceType_APIGW = ScopeResourceType.AddMember("APIGW", smithyprelude.Unit)
-
-	ScopeResourceType_CFD = ScopeResourceType.AddMember("CFD", smithyprelude.Unit)
-
-	ScopeResourceType_EIP = ScopeResourceType.AddMember("EIP", smithyprelude.Unit)
-
-	ScopeResourceType_ALB = ScopeResourceType.AddMember("ALB", smithyprelude.Unit)
-
-	ScopeResourceType_CLB = ScopeResourceType.AddMember("CLB", smithyprelude.Unit)
-
-	_DeploymentResourceTypeList_member = _DeploymentResourceTypeList.AddMember("member", ScopeResourceType)
-
-	DeploymentCoverageEntry_firewallType = DeploymentCoverageEntry.AddMember("firewallType", PolicyFirewallType)
-
-	DeploymentCoverageEntry_policyArns = DeploymentCoverageEntry.AddMember("policyArns", _DeploymentPolicyArnList)
-
-	DeploymentCoverageEntry_inScopeResourceTypes = DeploymentCoverageEntry.AddMember("inScopeResourceTypes", _DeploymentResourceTypeList)
-
-	_DeploymentCoverageList_member = _DeploymentCoverageList.AddMember("member", DeploymentCoverageEntry)
-
-	EntityStatus_DRAFT = EntityStatus.AddMember("DRAFT", smithyprelude.Unit)
-
-	EntityStatus_ACTIVE = EntityStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	EntityStatus_DISABLED = EntityStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	DeploymentSummary_deploymentId = DeploymentSummary.AddMember("deploymentId", _DeploymentId)
-
-	DeploymentSummary_deploymentArn = DeploymentSummary.AddMember("deploymentArn", _DeploymentArn)
-
-	DeploymentSummary_deploymentName = DeploymentSummary.AddMember("deploymentName", _DeploymentName)
-
-	DeploymentSummary_status = DeploymentSummary.AddMember("status", EntityStatus)
-
-	DeploymentSummary_version = DeploymentSummary.AddMember("version", _EntityVersion)
-
-	DeploymentSummary_hasPublishedVersion = DeploymentSummary.AddMember("hasPublishedVersion", _HasPublishedVersion)
-
-	DeploymentSummary_updatedAt = DeploymentSummary.AddMember("updatedAt", _DateTimestamp)
-
-	_DeploymentSummaryList_member = _DeploymentSummaryList.AddMember("member", DeploymentSummary)
-
-	DeploymentWarningEntry_code = DeploymentWarningEntry.AddMember("code", smithyprelude.String)
-
-	DeploymentWarningEntry_policyArn = DeploymentWarningEntry.AddMember("policyArn", _PolicyArn)
-
-	DeploymentWarningEntry_message = DeploymentWarningEntry.AddMember("message", smithyprelude.String)
-
-	_DeploymentWarningList_member = _DeploymentWarningList.AddMember("member", DeploymentWarningEntry)
-
-	EntityStatusFilter_ACTIVE = EntityStatusFilter.AddMember("ACTIVE", smithyprelude.Unit)
-
-	EntityStatusFilter_DRAFT = EntityStatusFilter.AddMember("DRAFT", smithyprelude.Unit)
-
-	EntityStatusFilter_DISABLED = EntityStatusFilter.AddMember("DISABLED", smithyprelude.Unit)
-
-	ExistingCustomerWebACLResolution_RETROFIT = ExistingCustomerWebACLResolution.AddMember("RETROFIT", smithyprelude.Unit)
-
-	ExistingCustomerWebACLResolution_OVERRIDE_ASSOCIATION = ExistingCustomerWebACLResolution.AddMember("OVERRIDE_ASSOCIATION", smithyprelude.Unit)
-
-	ExistingCustomerWebACLResolution_NO_REMEDIATION = ExistingCustomerWebACLResolution.AddMember("NO_REMEDIATION", smithyprelude.Unit)
-
-	InvalidFirewallReasons_incorrectSingleValueConfigurations = InvalidFirewallReasons.AddMember("incorrectSingleValueConfigurations", _ConfigurationIssueList)
-
-	InvalidFirewallReasons_missingAppendableConfigurationValues = InvalidFirewallReasons.AddMember("missingAppendableConfigurationValues", _ConfigurationIssueList)
-
-	InvalidFirewallReasons_unexpectedAppendableConfigurationValues = InvalidFirewallReasons.AddMember("unexpectedAppendableConfigurationValues", _ConfigurationIssueList)
-
-	InvalidFirewallReasons_incorrectAppendableConfigurationOrder = InvalidFirewallReasons.AddMember("incorrectAppendableConfigurationOrder", _ConfigurationIssueList)
-
-	InvalidFirewallReasons_missingMergeableConfigurationValues = InvalidFirewallReasons.AddMember("missingMergeableConfigurationValues", _ConfigurationIssueList)
-
-	InvalidFirewallReasons_unexpectedMergeableConfigurationValues = InvalidFirewallReasons.AddMember("unexpectedMergeableConfigurationValues", _ConfigurationIssueList)
-
-	FirewallSyncReason_missingFirewall = FirewallSyncReason.AddMember("missingFirewall", smithyprelude.String)
-
-	FirewallSyncReason_invalidFirewall = FirewallSyncReason.AddMember("invalidFirewall", InvalidFirewallReasons)
-
-	InternalServerException_message = InternalServerException.AddMember("message", smithyprelude.String)
-
-	NotVisibleMarker_reason = NotVisibleMarker.AddMember("reason", smithyprelude.String)
-
-	_OutOfSyncReasons_key = _OutOfSyncReasons.AddMember("key", PolicyFirewallType)
-
-	_OutOfSyncReasons_value = _OutOfSyncReasons.AddMember("value", FirewallSyncReason)
-
-	OutOfSyncReasonsView_reasons = OutOfSyncReasonsView.AddMember("reasons", _OutOfSyncReasons)
-
-	OutOfSyncReasonsView_notVisible = OutOfSyncReasonsView.AddMember("notVisible", NotVisibleMarker)
-
-	WAFConflictResolutionOptions_MERGE_WHERE_APPLICABLE = WAFConflictResolutionOptions.AddMember("MERGE_WHERE_APPLICABLE", smithyprelude.Unit)
-
-	WafConfig_existingCustomerWebACLResolution = WafConfig.AddMember("existingCustomerWebACLResolution", ExistingCustomerWebACLResolution)
-
-	WafConfig_conflictResolution = WafConfig.AddMember("conflictResolution", WAFConflictResolutionOptions)
-
-	PolicyConfiguration_remediationEnabled = PolicyConfiguration.AddMember("remediationEnabled", _RemediationEnabled)
-
-	PolicyConfiguration_resourcesCleanUp = PolicyConfiguration.AddMember("resourcesCleanUp", _ResourcesCleanUp)
-
-	PolicyConfiguration_wafConfig = PolicyConfiguration.AddMember("wafConfig", WafConfig)
-
-	PolicyReference_policyIdentifier = PolicyReference.AddMember("policyIdentifier", _PolicyIdentifier)
-
-	_PolicyReferenceList_member = _PolicyReferenceList.AddMember("member", PolicyReference)
-
-	PolicySummary_policyId = PolicySummary.AddMember("policyId", _PolicyId)
-
-	PolicySummary_policyArn = PolicySummary.AddMember("policyArn", _PolicyArn)
-
-	PolicySummary_policyName = PolicySummary.AddMember("policyName", _PolicyName)
-
-	PolicySummary_status = PolicySummary.AddMember("status", EntityStatus)
-
-	PolicySummary_version = PolicySummary.AddMember("version", _EntityVersion)
-
-	PolicySummary_hasPublishedVersion = PolicySummary.AddMember("hasPublishedVersion", _HasPublishedVersion)
-
-	PolicySummary_firewallType = PolicySummary.AddMember("firewallType", PolicyFirewallType)
-
-	PolicySummary_priority = PolicySummary.AddMember("priority", _Priority)
-
-	PolicySummary_updatedAt = PolicySummary.AddMember("updatedAt", _DateTimestamp)
-
-	_PolicySummaryList_member = _PolicySummaryList.AddMember("member", PolicySummary)
-
-	RemediationIssueDetails_issueType = RemediationIssueDetails.AddMember("issueType", smithyprelude.String)
-
-	RemediationIssueDetails_message = RemediationIssueDetails.AddMember("message", smithyprelude.String)
-
-	RemediationIssueDetails_correctiveAction = RemediationIssueDetails.AddMember("correctiveAction", smithyprelude.String)
-
-	_RemediationIssues_key = _RemediationIssues.AddMember("key", PolicyFirewallType)
-
-	_RemediationIssues_value = _RemediationIssues.AddMember("value", RemediationIssueDetails)
-
-	RemediationIssuesView_issues = RemediationIssuesView.AddMember("issues", _RemediationIssues)
-
-	RemediationIssuesView_notVisible = RemediationIssuesView.AddMember("notVisible", NotVisibleMarker)
-
-	_ResourceArnList_member = _ResourceArnList.AddMember("member", _Arn)
-
-	ServiceResourceType_RULE = ServiceResourceType.AddMember("RULE", smithyprelude.Unit)
-
-	ServiceResourceType_TEMPLATE = ServiceResourceType.AddMember("TEMPLATE", smithyprelude.Unit)
-
-	ServiceResourceType_POLICY = ServiceResourceType.AddMember("POLICY", smithyprelude.Unit)
-
-	ServiceResourceType_DEPLOYMENT = ServiceResourceType.AddMember("DEPLOYMENT", smithyprelude.Unit)
-
-	ServiceResourceType_SCOPE = ServiceResourceType.AddMember("SCOPE", smithyprelude.Unit)
-
-	ResourceAssociation_arn = ResourceAssociation.AddMember("arn", _Arn)
-
-	ResourceAssociation_resourceType = ResourceAssociation.AddMember("resourceType", ServiceResourceType)
-
-	_ResourceAssociationList_member = _ResourceAssociationList.AddMember("member", ResourceAssociation)
-
-	_StringMap_key = _StringMap.AddMember("key", smithyprelude.String)
-
-	_StringMap_value = _StringMap.AddMember("value", smithyprelude.String)
-
-	ResourceCriteria_tags = ResourceCriteria.AddMember("tags", _StringMap)
-
-	ResourceCriteria_albConfig = ResourceCriteria.AddMember("albConfig", AlbConfiguration)
-
-	_ResourceLogicalExpressionList_member = _ResourceLogicalExpressionList.AddMember("member", ResourceLogicalExpression)
-
-	ResourceLogicalExpression_criteria = ResourceLogicalExpression.AddMember("criteria", ResourceCriteria)
-
-	ResourceLogicalExpression_and = ResourceLogicalExpression.AddMember("and", _ResourceLogicalExpressionList)
-
-	ResourceLogicalExpression_or = ResourceLogicalExpression.AddMember("or", _ResourceLogicalExpressionList)
-
-	ResourceLogicalExpression_not = ResourceLogicalExpression.AddMember("not", ResourceLogicalExpression)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", smithyprelude.String)
-
-	ResourceNotFoundException_resourceId = ResourceNotFoundException.AddMember("resourceId", smithyprelude.String)
-
-	ResourceNotFoundException_resourceType = ResourceNotFoundException.AddMember("resourceType", smithyprelude.String)
-
-	ResourceSet_explicitArns = ResourceSet.AddMember("explicitArns", _ResourceArnList)
-
-	ResourceSet_expression = ResourceSet.AddMember("expression", ResourceLogicalExpression)
-
-	ResourceScope_includeAll = ResourceScope.AddMember("includeAll", smithyprelude.Boolean)
-
-	ResourceScope_include = ResourceScope.AddMember("include", ResourceSet)
-
-	ResourceScope_exclude = ResourceScope.AddMember("exclude", ResourceSet)
-
-	_ResourceScopeMap_key = _ResourceScopeMap.AddMember("key", ScopeResourceType)
-
-	_ResourceScopeMap_value = _ResourceScopeMap.AddMember("value", ResourceScope)
-
-	SynchronizationStatus_IN_SYNC = SynchronizationStatus.AddMember("IN_SYNC", smithyprelude.Unit)
-
-	SynchronizationStatus_OUT_OF_SYNC = SynchronizationStatus.AddMember("OUT_OF_SYNC", smithyprelude.Unit)
-
-	SynchronizationStatus_NOT_APPLICABLE = SynchronizationStatus.AddMember("NOT_APPLICABLE", smithyprelude.Unit)
-
-	ResourceType_APIGW = ResourceType.AddMember("APIGW", smithyprelude.Unit)
-
-	ResourceType_CFD = ResourceType.AddMember("CFD", smithyprelude.Unit)
-
-	ResourceType_EIP = ResourceType.AddMember("EIP", smithyprelude.Unit)
-
-	ResourceType_ALB = ResourceType.AddMember("ALB", smithyprelude.Unit)
-
-	ResourceType_CLB = ResourceType.AddMember("CLB", smithyprelude.Unit)
-
-	ResourceType_WAF_V2_WEBACL = ResourceType.AddMember("WAF_V2_WEBACL", smithyprelude.Unit)
-
-	ResourceType_SHIELD_PROTECTION = ResourceType.AddMember("SHIELD_PROTECTION", smithyprelude.Unit)
-
-	ResourceType_SHIELDREGIONAL_PROTECTION = ResourceType.AddMember("SHIELDREGIONAL_PROTECTION", smithyprelude.Unit)
-
-	ResourceSynchronizationStatusSummary_synchronizationStatus = ResourceSynchronizationStatusSummary.AddMember("synchronizationStatus", SynchronizationStatus)
-
-	ResourceSynchronizationStatusSummary_accountId = ResourceSynchronizationStatusSummary.AddMember("accountId", _AccountId)
-
-	ResourceSynchronizationStatusSummary_resourceArn = ResourceSynchronizationStatusSummary.AddMember("resourceArn", _Arn)
-
-	ResourceSynchronizationStatusSummary_deploymentArn = ResourceSynchronizationStatusSummary.AddMember("deploymentArn", _DeploymentArn)
-
-	ResourceSynchronizationStatusSummary_resourceType = ResourceSynchronizationStatusSummary.AddMember("resourceType", ResourceType)
-
-	ResourceSynchronizationStatusSummary_updatedAt = ResourceSynchronizationStatusSummary.AddMember("updatedAt", _DateTimestamp)
-
-	ResourceSynchronizationStatusSummary_outOfSyncReasons = ResourceSynchronizationStatusSummary.AddMember("outOfSyncReasons", OutOfSyncReasonsView)
-
-	ResourceSynchronizationStatusSummary_remediationIssues = ResourceSynchronizationStatusSummary.AddMember("remediationIssues", RemediationIssuesView)
-
-	ResourceSynchronizationStatusSummary_evaluatedAt = ResourceSynchronizationStatusSummary.AddMember("evaluatedAt", _DateTimestamp)
-
-	_ResourceSynchronizationStatusSummaryList_member = _ResourceSynchronizationStatusSummaryList.AddMember("member", ResourceSynchronizationStatusSummary)
-
-	RuleFirewallType_WAF = RuleFirewallType.AddMember("WAF", smithyprelude.Unit)
-
-	RuleReference_ruleIdentifier = RuleReference.AddMember("ruleIdentifier", _RuleIdentifier)
-
-	_RuleReferenceList_member = _RuleReferenceList.AddMember("member", RuleReference)
-
-	RuleType_CONFIGURATION = RuleType.AddMember("CONFIGURATION", smithyprelude.Unit)
-
-	RuleType_INSPECTION = RuleType.AddMember("INSPECTION", smithyprelude.Unit)
-
-	RuleSummary_ruleId = RuleSummary.AddMember("ruleId", _RuleId)
-
-	RuleSummary_ruleArn = RuleSummary.AddMember("ruleArn", _RuleArn)
-
-	RuleSummary_ruleName = RuleSummary.AddMember("ruleName", _RuleName)
-
-	RuleSummary_firewallType = RuleSummary.AddMember("firewallType", RuleFirewallType)
-
-	RuleSummary_ruleType = RuleSummary.AddMember("ruleType", RuleType)
-
-	RuleSummary_status = RuleSummary.AddMember("status", EntityStatus)
-
-	RuleSummary_version = RuleSummary.AddMember("version", _EntityVersion)
-
-	RuleSummary_hasPublishedVersion = RuleSummary.AddMember("hasPublishedVersion", _HasPublishedVersion)
-
-	RuleSummary_updatedAt = RuleSummary.AddMember("updatedAt", _DateTimestamp)
-
-	_RuleSummaryList_member = _RuleSummaryList.AddMember("member", RuleSummary)
-
-	ScopeConfiguration_accountFilter = ScopeConfiguration.AddMember("accountFilter", AccountFilter)
-
-	ScopeConfiguration_resourceScopes = ScopeConfiguration.AddMember("resourceScopes", _ResourceScopeMap)
-
-	ScopeReference_scopeIdentifier = ScopeReference.AddMember("scopeIdentifier", _ScopeIdentifier)
-
-	_ScopeReferenceList_member = _ScopeReferenceList.AddMember("member", ScopeReference)
-
-	ScopeSummary_scopeId = ScopeSummary.AddMember("scopeId", _ScopeId)
-
-	ScopeSummary_scopeArn = ScopeSummary.AddMember("scopeArn", _ScopeArn)
-
-	ScopeSummary_scopeName = ScopeSummary.AddMember("scopeName", _ScopeName)
-
-	ScopeSummary_status = ScopeSummary.AddMember("status", EntityStatus)
-
-	ScopeSummary_version = ScopeSummary.AddMember("version", _EntityVersion)
-
-	ScopeSummary_hasPublishedVersion = ScopeSummary.AddMember("hasPublishedVersion", _HasPublishedVersion)
-
-	ScopeSummary_updatedAt = ScopeSummary.AddMember("updatedAt", _DateTimestamp)
-
-	_ScopeSummaryList_member = _ScopeSummaryList.AddMember("member", ScopeSummary)
-
-	ServiceQuotaExceededException_message = ServiceQuotaExceededException.AddMember("message", smithyprelude.String)
-
-	ServiceQuotaExceededException_quotaCode = ServiceQuotaExceededException.AddMember("quotaCode", smithyprelude.String)
-
-	ServiceQuotaExceededException_serviceCode = ServiceQuotaExceededException.AddMember("serviceCode", smithyprelude.String)
-
-	ServiceQuotaExceededException_resourceId = ServiceQuotaExceededException.AddMember("resourceId", smithyprelude.String)
-
-	ServiceQuotaExceededException_resourceType = ServiceQuotaExceededException.AddMember("resourceType", smithyprelude.String)
-
-	ServiceUnavailableException_message = ServiceUnavailableException.AddMember("message", smithyprelude.String)
-
-	ServiceUnavailableException_retryAfterSeconds = ServiceUnavailableException.AddMember("retryAfterSeconds", smithyprelude.Integer)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagMap_key = _TagMap.AddMember("key", _TagKey)
-
-	_TagMap_value = _TagMap.AddMember("value", _TagValue)
-
-	TagPolicyViolationException_message = TagPolicyViolationException.AddMember("message", smithyprelude.String)
-
-	TemplateOrRuleReference_templateIdentifier = TemplateOrRuleReference.AddMember("templateIdentifier", _TemplateIdentifier)
-
-	TemplateOrRuleReference_ruleIdentifier = TemplateOrRuleReference.AddMember("ruleIdentifier", _RuleIdentifier)
-
-	_TemplateAndRuleReferenceList_member = _TemplateAndRuleReferenceList.AddMember("member", TemplateOrRuleReference)
-
-	TemplateFirewallType_WAF = TemplateFirewallType.AddMember("WAF", smithyprelude.Unit)
-
-	TemplateSummary_templateId = TemplateSummary.AddMember("templateId", _TemplateId)
-
-	TemplateSummary_templateArn = TemplateSummary.AddMember("templateArn", _TemplateArn)
-
-	TemplateSummary_templateName = TemplateSummary.AddMember("templateName", _TemplateName)
-
-	TemplateSummary_status = TemplateSummary.AddMember("status", EntityStatus)
-
-	TemplateSummary_version = TemplateSummary.AddMember("version", _EntityVersion)
-
-	TemplateSummary_hasPublishedVersion = TemplateSummary.AddMember("hasPublishedVersion", _HasPublishedVersion)
-
-	TemplateSummary_firewallType = TemplateSummary.AddMember("firewallType", TemplateFirewallType)
-
-	TemplateSummary_updatedAt = TemplateSummary.AddMember("updatedAt", _DateTimestamp)
-
-	_TemplateSummaryList_member = _TemplateSummaryList.AddMember("member", TemplateSummary)
-
-	ThrottlingException_message = ThrottlingException.AddMember("message", smithyprelude.String)
-
-	ThrottlingException_retryAfterSeconds = ThrottlingException.AddMember("retryAfterSeconds", smithyprelude.Integer)
-
-	ValidationExceptionReason_ACCOUNT_NOT_ONBOARDED = ValidationExceptionReason.AddMember("ACCOUNT_NOT_ONBOARDED", smithyprelude.Unit)
-
-	ValidationExceptionReason_FIELD_VALIDATION_FAILED = ValidationExceptionReason.AddMember("FIELD_VALIDATION_FAILED", smithyprelude.Unit)
-
-	ValidationExceptionReason_OTHER = ValidationExceptionReason.AddMember("OTHER", smithyprelude.Unit)
-
-	ValidationExceptionField_name = ValidationExceptionField.AddMember("name", smithyprelude.String)
-
-	ValidationExceptionField_message = ValidationExceptionField.AddMember("message", smithyprelude.String)
-
-	_ValidationExceptionFieldList_member = _ValidationExceptionFieldList.AddMember("member", ValidationExceptionField)
-
-	ValidationException_message = ValidationException.AddMember("message", smithyprelude.String)
-
-	ValidationException_reason = ValidationException.AddMember("reason", ValidationExceptionReason)
-
-	ValidationException_fieldList = ValidationException.AddMember("fieldList", _ValidationExceptionFieldList)
-
-	WAFConfigDataType_DEFAULT_ACTION = WAFConfigDataType.AddMember("DEFAULT_ACTION", smithyprelude.Unit)
-
-	WAFConfigDataType_VISIBILITY_CONFIG = WAFConfigDataType.AddMember("VISIBILITY_CONFIG", smithyprelude.Unit)
-
-	WAFConfigDataType_CAPTCHA_CONFIG = WAFConfigDataType.AddMember("CAPTCHA_CONFIG", smithyprelude.Unit)
-
-	WAFConfigDataType_CHALLENGE_CONFIG = WAFConfigDataType.AddMember("CHALLENGE_CONFIG", smithyprelude.Unit)
-
-	WAFConfigDataType_CUSTOM_RESPONSE_BODIES = WAFConfigDataType.AddMember("CUSTOM_RESPONSE_BODIES", smithyprelude.Unit)
-
-	WAFConfigDataType_LOGGING_CONFIGURATION = WAFConfigDataType.AddMember("LOGGING_CONFIGURATION", smithyprelude.Unit)
-
-	WAFConfigDataType_DATA_PROTECTION_CONFIG = WAFConfigDataType.AddMember("DATA_PROTECTION_CONFIG", smithyprelude.Unit)
-
-	WAFConfigDataType_ASSOCIATION_CONFIG = WAFConfigDataType.AddMember("ASSOCIATION_CONFIG", smithyprelude.Unit)
-
-	WAFConfigDataType_ON_SOURCE_DDOS_PROTECTION_CONFIG = WAFConfigDataType.AddMember("ON_SOURCE_DDOS_PROTECTION_CONFIG", smithyprelude.Unit)
-
-	WAFConfigDataType_TOKEN_DOMAINS = WAFConfigDataType.AddMember("TOKEN_DOMAINS", smithyprelude.Unit)
-
-	CreateDeploymentInput_clientToken = CreateDeploymentInput.AddMember("clientToken", _IdempotencyToken)
-
-	CreateDeploymentInput_deploymentName = CreateDeploymentInput.AddMember("deploymentName", _DeploymentName)
-
-	CreateDeploymentInput_deploymentDescription = CreateDeploymentInput.AddMember("deploymentDescription", _Description)
-
-	CreateDeploymentInput_deploymentConfiguration = CreateDeploymentInput.AddMember("deploymentConfiguration", DeploymentConfiguration)
-
-	CreateDeploymentInput_associatedPolicyList = CreateDeploymentInput.AddMember("associatedPolicyList", _PolicyReferenceList)
-
-	CreateDeploymentInput_associatedScopeList = CreateDeploymentInput.AddMember("associatedScopeList", _ScopeReferenceList)
-
-	CreateDeploymentInput_isPublished = CreateDeploymentInput.AddMember("isPublished", _IsPublished)
-
-	CreateDeploymentInput_tags = CreateDeploymentInput.AddMember("tags", _TagMap)
-
-	CreateDeploymentOutput_deploymentId = CreateDeploymentOutput.AddMember("deploymentId", _DeploymentId)
-
-	CreateDeploymentOutput_deploymentArn = CreateDeploymentOutput.AddMember("deploymentArn", _DeploymentArn)
-
-	CreateDeploymentOutput_deploymentName = CreateDeploymentOutput.AddMember("deploymentName", _DeploymentName)
-
-	CreateDeploymentOutput_deploymentDescription = CreateDeploymentOutput.AddMember("deploymentDescription", _Description)
-
-	CreateDeploymentOutput_status = CreateDeploymentOutput.AddMember("status", EntityStatus)
-
-	CreateDeploymentOutput_deploymentConfiguration = CreateDeploymentOutput.AddMember("deploymentConfiguration", DeploymentConfiguration)
-
-	CreateDeploymentOutput_associatedPolicyList = CreateDeploymentOutput.AddMember("associatedPolicyList", _AssociatedPolicyList)
-
-	CreateDeploymentOutput_associatedScopeList = CreateDeploymentOutput.AddMember("associatedScopeList", _AssociatedScopeList)
-
-	CreateDeploymentOutput_version = CreateDeploymentOutput.AddMember("version", _EntityVersion)
-
-	CreateDeploymentOutput_updateToken = CreateDeploymentOutput.AddMember("updateToken", _UpdateToken)
-
-	CreateDeploymentOutput_isSnapshot = CreateDeploymentOutput.AddMember("isSnapshot", _IsSnapshot)
-
-	CreateDeploymentOutput_hasPublishedVersion = CreateDeploymentOutput.AddMember("hasPublishedVersion", _HasPublishedVersion)
-
-	CreateDeploymentOutput_deploymentCoverage = CreateDeploymentOutput.AddMember("deploymentCoverage", _DeploymentCoverageList)
-
-	CreateDeploymentOutput_warnings = CreateDeploymentOutput.AddMember("warnings", _DeploymentWarningList)
-
-	CreateDeploymentOutput_updatedAt = CreateDeploymentOutput.AddMember("updatedAt", _DateTimestamp)
-
-	CreateDeploymentSnapshotInput_deploymentIdentifier = CreateDeploymentSnapshotInput.AddMember("deploymentIdentifier", _DeploymentIdentifier, &smithytraits.HTTPLabel{})
-
-	CreateDeploymentSnapshotInput_clientToken = CreateDeploymentSnapshotInput.AddMember("clientToken", _IdempotencyToken)
-
-	CreateDeploymentSnapshotInput_tags = CreateDeploymentSnapshotInput.AddMember("tags", _TagMap)
-
-	CreateDeploymentSnapshotOutput_deploymentId = CreateDeploymentSnapshotOutput.AddMember("deploymentId", _DeploymentId)
-
-	CreateDeploymentSnapshotOutput_deploymentArn = CreateDeploymentSnapshotOutput.AddMember("deploymentArn", _DeploymentArn)
-
-	CreateDeploymentSnapshotOutput_deploymentName = CreateDeploymentSnapshotOutput.AddMember("deploymentName", _DeploymentName)
-
-	CreateDeploymentSnapshotOutput_deploymentDescription = CreateDeploymentSnapshotOutput.AddMember("deploymentDescription", _Description)
-
-	CreateDeploymentSnapshotOutput_status = CreateDeploymentSnapshotOutput.AddMember("status", EntityStatus)
-
-	CreateDeploymentSnapshotOutput_deploymentConfiguration = CreateDeploymentSnapshotOutput.AddMember("deploymentConfiguration", DeploymentConfiguration)
-
-	CreateDeploymentSnapshotOutput_associatedPolicyList = CreateDeploymentSnapshotOutput.AddMember("associatedPolicyList", _AssociatedPolicyList)
-
-	CreateDeploymentSnapshotOutput_associatedScopeList = CreateDeploymentSnapshotOutput.AddMember("associatedScopeList", _AssociatedScopeList)
-
-	CreateDeploymentSnapshotOutput_version = CreateDeploymentSnapshotOutput.AddMember("version", _EntityVersion)
-
-	CreateDeploymentSnapshotOutput_updateToken = CreateDeploymentSnapshotOutput.AddMember("updateToken", _UpdateToken)
-
-	CreateDeploymentSnapshotOutput_isSnapshot = CreateDeploymentSnapshotOutput.AddMember("isSnapshot", _IsSnapshot)
-
-	CreateDeploymentSnapshotOutput_hasPublishedVersion = CreateDeploymentSnapshotOutput.AddMember("hasPublishedVersion", _HasPublishedVersion)
-
-	CreateDeploymentSnapshotOutput_updatedAt = CreateDeploymentSnapshotOutput.AddMember("updatedAt", _DateTimestamp)
-
-	CreatePolicyInput_clientToken = CreatePolicyInput.AddMember("clientToken", _IdempotencyToken)
-
-	CreatePolicyInput_policyName = CreatePolicyInput.AddMember("policyName", _PolicyName)
-
-	CreatePolicyInput_policyDescription = CreatePolicyInput.AddMember("policyDescription", _Description)
-
-	CreatePolicyInput_priority = CreatePolicyInput.AddMember("priority", _Priority)
-
-	CreatePolicyInput_associatedTemplateAndRuleList = CreatePolicyInput.AddMember("associatedTemplateAndRuleList", _TemplateAndRuleReferenceList)
-
-	CreatePolicyInput_firewallType = CreatePolicyInput.AddMember("firewallType", PolicyFirewallType)
-
-	CreatePolicyInput_policyConfiguration = CreatePolicyInput.AddMember("policyConfiguration", PolicyConfiguration)
-
-	CreatePolicyInput_isPublished = CreatePolicyInput.AddMember("isPublished", _IsPublished)
-
-	CreatePolicyInput_tags = CreatePolicyInput.AddMember("tags", _TagMap)
-
-	CreatePolicyOutput_policyId = CreatePolicyOutput.AddMember("policyId", _PolicyId)
-
-	CreatePolicyOutput_policyArn = CreatePolicyOutput.AddMember("policyArn", _PolicyArn)
-
-	CreatePolicyOutput_policyName = CreatePolicyOutput.AddMember("policyName", _PolicyName)
-
-	CreatePolicyOutput_policyDescription = CreatePolicyOutput.AddMember("policyDescription", _Description)
-
-	CreatePolicyOutput_status = CreatePolicyOutput.AddMember("status", EntityStatus)
-
-	CreatePolicyOutput_priority = CreatePolicyOutput.AddMember("priority", _Priority)
-
-	CreatePolicyOutput_associatedTemplateAndRuleList = CreatePolicyOutput.AddMember("associatedTemplateAndRuleList", _AssociatedTemplateAndRuleList)
-
-	CreatePolicyOutput_version = CreatePolicyOutput.AddMember("version", _EntityVersion)
-
-	CreatePolicyOutput_updateToken = CreatePolicyOutput.AddMember("updateToken", _UpdateToken)
-
-	CreatePolicyOutput_isSnapshot = CreatePolicyOutput.AddMember("isSnapshot", _IsSnapshot)
-
-	CreatePolicyOutput_hasPublishedVersion = CreatePolicyOutput.AddMember("hasPublishedVersion", _HasPublishedVersion)
-
-	CreatePolicyOutput_firewallType = CreatePolicyOutput.AddMember("firewallType", PolicyFirewallType)
-
-	CreatePolicyOutput_policyConfiguration = CreatePolicyOutput.AddMember("policyConfiguration", PolicyConfiguration)
-
-	CreatePolicyOutput_updatedAt = CreatePolicyOutput.AddMember("updatedAt", _DateTimestamp)
-
-	CreatePolicySnapshotInput_policyIdentifier = CreatePolicySnapshotInput.AddMember("policyIdentifier", _PolicyIdentifier, &smithytraits.HTTPLabel{})
-
-	CreatePolicySnapshotInput_clientToken = CreatePolicySnapshotInput.AddMember("clientToken", _IdempotencyToken)
-
-	CreatePolicySnapshotInput_tags = CreatePolicySnapshotInput.AddMember("tags", _TagMap)
-
-	CreatePolicySnapshotOutput_policyId = CreatePolicySnapshotOutput.AddMember("policyId", _PolicyId)
-
-	CreatePolicySnapshotOutput_policyArn = CreatePolicySnapshotOutput.AddMember("policyArn", _PolicyArn)
-
-	CreatePolicySnapshotOutput_policyName = CreatePolicySnapshotOutput.AddMember("policyName", _PolicyName)
-
-	CreatePolicySnapshotOutput_policyDescription = CreatePolicySnapshotOutput.AddMember("policyDescription", _Description)
-
-	CreatePolicySnapshotOutput_status = CreatePolicySnapshotOutput.AddMember("status", EntityStatus)
-
-	CreatePolicySnapshotOutput_priority = CreatePolicySnapshotOutput.AddMember("priority", _Priority)
-
-	CreatePolicySnapshotOutput_associatedTemplateAndRuleList = CreatePolicySnapshotOutput.AddMember("associatedTemplateAndRuleList", _AssociatedTemplateAndRuleList)
-
-	CreatePolicySnapshotOutput_version = CreatePolicySnapshotOutput.AddMember("version", _EntityVersion)
-
-	CreatePolicySnapshotOutput_updateToken = CreatePolicySnapshotOutput.AddMember("updateToken", _UpdateToken)
-
-	CreatePolicySnapshotOutput_isSnapshot = CreatePolicySnapshotOutput.AddMember("isSnapshot", _IsSnapshot)
-
-	CreatePolicySnapshotOutput_hasPublishedVersion = CreatePolicySnapshotOutput.AddMember("hasPublishedVersion", _HasPublishedVersion)
-
-	CreatePolicySnapshotOutput_firewallType = CreatePolicySnapshotOutput.AddMember("firewallType", PolicyFirewallType)
-
-	CreatePolicySnapshotOutput_policyConfiguration = CreatePolicySnapshotOutput.AddMember("policyConfiguration", PolicyConfiguration)
-
-	CreatePolicySnapshotOutput_updatedAt = CreatePolicySnapshotOutput.AddMember("updatedAt", _DateTimestamp)
-
-	CreateRuleInput_clientToken = CreateRuleInput.AddMember("clientToken", _IdempotencyToken)
-
-	CreateRuleInput_ruleName = CreateRuleInput.AddMember("ruleName", _RuleName)
-
-	CreateRuleInput_firewallType = CreateRuleInput.AddMember("firewallType", RuleFirewallType)
-
-	CreateRuleInput_ruleType = CreateRuleInput.AddMember("ruleType", RuleType)
-
-	CreateRuleInput_ruleDescription = CreateRuleInput.AddMember("ruleDescription", _Description)
-
-	CreateRuleInput_configuration = CreateRuleInput.AddMember("configuration", _JsonDocument)
-
-	CreateRuleInput_isPublished = CreateRuleInput.AddMember("isPublished", _IsPublished)
-
-	CreateRuleInput_tags = CreateRuleInput.AddMember("tags", _TagMap)
-
-	CreateRuleOutput_ruleId = CreateRuleOutput.AddMember("ruleId", _RuleId)
-
-	CreateRuleOutput_ruleArn = CreateRuleOutput.AddMember("ruleArn", _RuleArn)
-
-	CreateRuleOutput_ruleName = CreateRuleOutput.AddMember("ruleName", _RuleName)
-
-	CreateRuleOutput_firewallType = CreateRuleOutput.AddMember("firewallType", RuleFirewallType)
-
-	CreateRuleOutput_ruleType = CreateRuleOutput.AddMember("ruleType", RuleType)
-
-	CreateRuleOutput_ruleDescription = CreateRuleOutput.AddMember("ruleDescription", _Description)
-
-	CreateRuleOutput_configuration = CreateRuleOutput.AddMember("configuration", _JsonDocument)
-
-	CreateRuleOutput_status = CreateRuleOutput.AddMember("status", EntityStatus)
-
-	CreateRuleOutput_version = CreateRuleOutput.AddMember("version", _EntityVersion)
-
-	CreateRuleOutput_updateToken = CreateRuleOutput.AddMember("updateToken", _UpdateToken)
-
-	CreateRuleOutput_isSnapshot = CreateRuleOutput.AddMember("isSnapshot", _IsSnapshot)
-
-	CreateRuleOutput_hasPublishedVersion = CreateRuleOutput.AddMember("hasPublishedVersion", _HasPublishedVersion)
-
-	CreateRuleOutput_updatedAt = CreateRuleOutput.AddMember("updatedAt", _DateTimestamp)
-
-	CreateRuleSnapshotInput_ruleIdentifier = CreateRuleSnapshotInput.AddMember("ruleIdentifier", _RuleIdentifier, &smithytraits.HTTPLabel{})
-
-	CreateRuleSnapshotInput_clientToken = CreateRuleSnapshotInput.AddMember("clientToken", _IdempotencyToken)
-
-	CreateRuleSnapshotInput_tags = CreateRuleSnapshotInput.AddMember("tags", _TagMap)
-
-	CreateRuleSnapshotOutput_ruleId = CreateRuleSnapshotOutput.AddMember("ruleId", _RuleId)
-
-	CreateRuleSnapshotOutput_ruleArn = CreateRuleSnapshotOutput.AddMember("ruleArn", _RuleArn)
-
-	CreateRuleSnapshotOutput_ruleName = CreateRuleSnapshotOutput.AddMember("ruleName", _RuleName)
-
-	CreateRuleSnapshotOutput_firewallType = CreateRuleSnapshotOutput.AddMember("firewallType", RuleFirewallType)
-
-	CreateRuleSnapshotOutput_ruleType = CreateRuleSnapshotOutput.AddMember("ruleType", RuleType)
-
-	CreateRuleSnapshotOutput_ruleDescription = CreateRuleSnapshotOutput.AddMember("ruleDescription", _Description)
-
-	CreateRuleSnapshotOutput_configuration = CreateRuleSnapshotOutput.AddMember("configuration", _JsonDocument)
-
-	CreateRuleSnapshotOutput_status = CreateRuleSnapshotOutput.AddMember("status", EntityStatus)
-
-	CreateRuleSnapshotOutput_version = CreateRuleSnapshotOutput.AddMember("version", _EntityVersion)
-
-	CreateRuleSnapshotOutput_updateToken = CreateRuleSnapshotOutput.AddMember("updateToken", _UpdateToken)
-
-	CreateRuleSnapshotOutput_isSnapshot = CreateRuleSnapshotOutput.AddMember("isSnapshot", _IsSnapshot)
-
-	CreateRuleSnapshotOutput_hasPublishedVersion = CreateRuleSnapshotOutput.AddMember("hasPublishedVersion", _HasPublishedVersion)
-
-	CreateRuleSnapshotOutput_updatedAt = CreateRuleSnapshotOutput.AddMember("updatedAt", _DateTimestamp)
-
-	CreateScopeInput_clientToken = CreateScopeInput.AddMember("clientToken", _IdempotencyToken)
-
-	CreateScopeInput_scopeName = CreateScopeInput.AddMember("scopeName", _ScopeName)
-
-	CreateScopeInput_scopeDescription = CreateScopeInput.AddMember("scopeDescription", _Description)
-
-	CreateScopeInput_scopeConfiguration = CreateScopeInput.AddMember("scopeConfiguration", ScopeConfiguration)
-
-	CreateScopeInput_isPublished = CreateScopeInput.AddMember("isPublished", _IsPublished)
-
-	CreateScopeInput_tags = CreateScopeInput.AddMember("tags", _TagMap)
-
-	CreateScopeOutput_scopeId = CreateScopeOutput.AddMember("scopeId", _ScopeId)
-
-	CreateScopeOutput_scopeArn = CreateScopeOutput.AddMember("scopeArn", _ScopeArn)
-
-	CreateScopeOutput_scopeName = CreateScopeOutput.AddMember("scopeName", _ScopeName)
-
-	CreateScopeOutput_scopeDescription = CreateScopeOutput.AddMember("scopeDescription", _Description)
-
-	CreateScopeOutput_scopeConfiguration = CreateScopeOutput.AddMember("scopeConfiguration", ScopeConfiguration)
-
-	CreateScopeOutput_status = CreateScopeOutput.AddMember("status", EntityStatus)
-
-	CreateScopeOutput_version = CreateScopeOutput.AddMember("version", _EntityVersion)
-
-	CreateScopeOutput_updateToken = CreateScopeOutput.AddMember("updateToken", _UpdateToken)
-
-	CreateScopeOutput_isSnapshot = CreateScopeOutput.AddMember("isSnapshot", _IsSnapshot)
-
-	CreateScopeOutput_hasPublishedVersion = CreateScopeOutput.AddMember("hasPublishedVersion", _HasPublishedVersion)
-
-	CreateScopeOutput_updatedAt = CreateScopeOutput.AddMember("updatedAt", _DateTimestamp)
-
-	CreateScopeSnapshotInput_scopeIdentifier = CreateScopeSnapshotInput.AddMember("scopeIdentifier", _ScopeIdentifier, &smithytraits.HTTPLabel{})
-
-	CreateScopeSnapshotInput_clientToken = CreateScopeSnapshotInput.AddMember("clientToken", _IdempotencyToken)
-
-	CreateScopeSnapshotInput_tags = CreateScopeSnapshotInput.AddMember("tags", _TagMap)
-
-	CreateScopeSnapshotOutput_scopeId = CreateScopeSnapshotOutput.AddMember("scopeId", _ScopeId)
-
-	CreateScopeSnapshotOutput_scopeArn = CreateScopeSnapshotOutput.AddMember("scopeArn", _ScopeArn)
-
-	CreateScopeSnapshotOutput_scopeName = CreateScopeSnapshotOutput.AddMember("scopeName", _ScopeName)
-
-	CreateScopeSnapshotOutput_scopeDescription = CreateScopeSnapshotOutput.AddMember("scopeDescription", _Description)
-
-	CreateScopeSnapshotOutput_scopeConfiguration = CreateScopeSnapshotOutput.AddMember("scopeConfiguration", ScopeConfiguration)
-
-	CreateScopeSnapshotOutput_status = CreateScopeSnapshotOutput.AddMember("status", EntityStatus)
-
-	CreateScopeSnapshotOutput_version = CreateScopeSnapshotOutput.AddMember("version", _EntityVersion)
-
-	CreateScopeSnapshotOutput_updateToken = CreateScopeSnapshotOutput.AddMember("updateToken", _UpdateToken)
-
-	CreateScopeSnapshotOutput_isSnapshot = CreateScopeSnapshotOutput.AddMember("isSnapshot", _IsSnapshot)
-
-	CreateScopeSnapshotOutput_hasPublishedVersion = CreateScopeSnapshotOutput.AddMember("hasPublishedVersion", _HasPublishedVersion)
-
-	CreateScopeSnapshotOutput_updatedAt = CreateScopeSnapshotOutput.AddMember("updatedAt", _DateTimestamp)
-
-	CreateTemplateInput_clientToken = CreateTemplateInput.AddMember("clientToken", _IdempotencyToken)
-
-	CreateTemplateInput_templateName = CreateTemplateInput.AddMember("templateName", _TemplateName)
-
-	CreateTemplateInput_templateDescription = CreateTemplateInput.AddMember("templateDescription", _Description)
-
-	CreateTemplateInput_associatedRuleList = CreateTemplateInput.AddMember("associatedRuleList", _RuleReferenceList)
-
-	CreateTemplateInput_firewallType = CreateTemplateInput.AddMember("firewallType", TemplateFirewallType)
-
-	CreateTemplateInput_isPublished = CreateTemplateInput.AddMember("isPublished", _IsPublished)
-
-	CreateTemplateInput_tags = CreateTemplateInput.AddMember("tags", _TagMap)
-
-	CreateTemplateOutput_templateId = CreateTemplateOutput.AddMember("templateId", _TemplateId)
-
-	CreateTemplateOutput_templateArn = CreateTemplateOutput.AddMember("templateArn", _TemplateArn)
-
-	CreateTemplateOutput_templateName = CreateTemplateOutput.AddMember("templateName", _TemplateName)
-
-	CreateTemplateOutput_templateDescription = CreateTemplateOutput.AddMember("templateDescription", _Description)
-
-	CreateTemplateOutput_status = CreateTemplateOutput.AddMember("status", EntityStatus)
-
-	CreateTemplateOutput_version = CreateTemplateOutput.AddMember("version", _EntityVersion)
-
-	CreateTemplateOutput_associatedRuleList = CreateTemplateOutput.AddMember("associatedRuleList", _AssociatedRuleList)
-
-	CreateTemplateOutput_updateToken = CreateTemplateOutput.AddMember("updateToken", _UpdateToken)
-
-	CreateTemplateOutput_isSnapshot = CreateTemplateOutput.AddMember("isSnapshot", _IsSnapshot)
-
-	CreateTemplateOutput_hasPublishedVersion = CreateTemplateOutput.AddMember("hasPublishedVersion", _HasPublishedVersion)
-
-	CreateTemplateOutput_firewallType = CreateTemplateOutput.AddMember("firewallType", TemplateFirewallType)
-
-	CreateTemplateOutput_updatedAt = CreateTemplateOutput.AddMember("updatedAt", _DateTimestamp)
-
-	CreateTemplateSnapshotInput_templateIdentifier = CreateTemplateSnapshotInput.AddMember("templateIdentifier", _TemplateIdentifier, &smithytraits.HTTPLabel{})
-
-	CreateTemplateSnapshotInput_clientToken = CreateTemplateSnapshotInput.AddMember("clientToken", _IdempotencyToken)
-
-	CreateTemplateSnapshotInput_tags = CreateTemplateSnapshotInput.AddMember("tags", _TagMap)
-
-	CreateTemplateSnapshotOutput_templateId = CreateTemplateSnapshotOutput.AddMember("templateId", _TemplateId)
-
-	CreateTemplateSnapshotOutput_templateArn = CreateTemplateSnapshotOutput.AddMember("templateArn", _TemplateArn)
-
-	CreateTemplateSnapshotOutput_templateName = CreateTemplateSnapshotOutput.AddMember("templateName", _TemplateName)
-
-	CreateTemplateSnapshotOutput_templateDescription = CreateTemplateSnapshotOutput.AddMember("templateDescription", _Description)
-
-	CreateTemplateSnapshotOutput_status = CreateTemplateSnapshotOutput.AddMember("status", EntityStatus)
-
-	CreateTemplateSnapshotOutput_version = CreateTemplateSnapshotOutput.AddMember("version", _EntityVersion)
-
-	CreateTemplateSnapshotOutput_associatedRuleList = CreateTemplateSnapshotOutput.AddMember("associatedRuleList", _AssociatedRuleList)
-
-	CreateTemplateSnapshotOutput_updateToken = CreateTemplateSnapshotOutput.AddMember("updateToken", _UpdateToken)
-
-	CreateTemplateSnapshotOutput_isSnapshot = CreateTemplateSnapshotOutput.AddMember("isSnapshot", _IsSnapshot)
-
-	CreateTemplateSnapshotOutput_hasPublishedVersion = CreateTemplateSnapshotOutput.AddMember("hasPublishedVersion", _HasPublishedVersion)
-
-	CreateTemplateSnapshotOutput_firewallType = CreateTemplateSnapshotOutput.AddMember("firewallType", TemplateFirewallType)
-
-	CreateTemplateSnapshotOutput_updatedAt = CreateTemplateSnapshotOutput.AddMember("updatedAt", _DateTimestamp)
-
-	DeleteAdminAccountRequest_accountId = DeleteAdminAccountRequest.AddMember("accountId", _AccountId, &smithytraits.HTTPLabel{})
-
-	DeleteDeploymentInput_deploymentIdentifier = DeleteDeploymentInput.AddMember("deploymentIdentifier", _DeploymentIdentifier, &smithytraits.HTTPLabel{})
-
-	DeletePolicyInput_policyIdentifier = DeletePolicyInput.AddMember("policyIdentifier", _PolicyIdentifier, &smithytraits.HTTPLabel{})
-
-	DeleteRuleInput_ruleIdentifier = DeleteRuleInput.AddMember("ruleIdentifier", _RuleIdentifier, &smithytraits.HTTPLabel{})
-
-	DeleteScopeInput_scopeIdentifier = DeleteScopeInput.AddMember("scopeIdentifier", _ScopeIdentifier, &smithytraits.HTTPLabel{})
-
-	DeleteTemplateInput_templateIdentifier = DeleteTemplateInput.AddMember("templateIdentifier", _TemplateIdentifier, &smithytraits.HTTPLabel{})
-
-	GenerateRuleConfigurationRequest_prompt = GenerateRuleConfigurationRequest.AddMember("prompt", _SensitiveString)
-
-	GenerateRuleConfigurationRequest_ruleFirewallType = GenerateRuleConfigurationRequest.AddMember("ruleFirewallType", RuleFirewallType)
-
-	GenerateRuleConfigurationRequest_ruleType = GenerateRuleConfigurationRequest.AddMember("ruleType", RuleType)
-
-	GenerateRuleConfigurationRequest_wafConfigDataType = GenerateRuleConfigurationRequest.AddMember("wafConfigDataType", WAFConfigDataType)
-
-	GenerateRuleConfigurationRequest_currentConfiguration = GenerateRuleConfigurationRequest.AddMember("currentConfiguration", smithyprelude.String)
-
-	GenerateRuleConfigurationRequest_clientToken = GenerateRuleConfigurationRequest.AddMember("clientToken", _IdempotencyToken)
-
-	GenerateRuleConfigurationResponse_configuration = GenerateRuleConfigurationResponse.AddMember("configuration", smithyprelude.String)
-
-	GenerateRuleConfigurationResponse_description = GenerateRuleConfigurationResponse.AddMember("description", smithyprelude.String)
-
-	GetAdminAccountRequest_accountId = GetAdminAccountRequest.AddMember("accountId", _AccountId, &smithytraits.HTTPLabel{})
-
-	GetAdminAccountResponse_adminAccountDetails = GetAdminAccountResponse.AddMember("adminAccountDetails", AdminAccountDetails)
-
-	GetDeploymentInput_deploymentIdentifier = GetDeploymentInput.AddMember("deploymentIdentifier", _DeploymentIdentifier, &smithytraits.HTTPLabel{})
-
-	GetDeploymentOutput_deploymentId = GetDeploymentOutput.AddMember("deploymentId", _DeploymentId)
-
-	GetDeploymentOutput_deploymentArn = GetDeploymentOutput.AddMember("deploymentArn", _DeploymentArn)
-
-	GetDeploymentOutput_deploymentName = GetDeploymentOutput.AddMember("deploymentName", _DeploymentName)
-
-	GetDeploymentOutput_deploymentDescription = GetDeploymentOutput.AddMember("deploymentDescription", _Description)
-
-	GetDeploymentOutput_status = GetDeploymentOutput.AddMember("status", EntityStatus)
-
-	GetDeploymentOutput_deploymentConfiguration = GetDeploymentOutput.AddMember("deploymentConfiguration", DeploymentConfiguration)
-
-	GetDeploymentOutput_associatedPolicyList = GetDeploymentOutput.AddMember("associatedPolicyList", _AssociatedPolicyList)
-
-	GetDeploymentOutput_associatedScopeList = GetDeploymentOutput.AddMember("associatedScopeList", _AssociatedScopeList)
-
-	GetDeploymentOutput_version = GetDeploymentOutput.AddMember("version", _EntityVersion)
-
-	GetDeploymentOutput_updateToken = GetDeploymentOutput.AddMember("updateToken", _UpdateToken)
-
-	GetDeploymentOutput_isSnapshot = GetDeploymentOutput.AddMember("isSnapshot", _IsSnapshot)
-
-	GetDeploymentOutput_hasPublishedVersion = GetDeploymentOutput.AddMember("hasPublishedVersion", _HasPublishedVersion)
-
-	GetDeploymentOutput_updatedAt = GetDeploymentOutput.AddMember("updatedAt", _DateTimestamp)
-
-	GetDeploymentOutput_deploymentCoverage = GetDeploymentOutput.AddMember("deploymentCoverage", _DeploymentCoverageList)
-
-	GetDeploymentOutput_warnings = GetDeploymentOutput.AddMember("warnings", _DeploymentWarningList)
-
-	GetPolicyInput_policyIdentifier = GetPolicyInput.AddMember("policyIdentifier", _PolicyIdentifier, &smithytraits.HTTPLabel{})
-
-	GetPolicyOutput_policyId = GetPolicyOutput.AddMember("policyId", _PolicyId)
-
-	GetPolicyOutput_policyArn = GetPolicyOutput.AddMember("policyArn", _PolicyArn)
-
-	GetPolicyOutput_policyName = GetPolicyOutput.AddMember("policyName", _PolicyName)
-
-	GetPolicyOutput_policyDescription = GetPolicyOutput.AddMember("policyDescription", _Description)
-
-	GetPolicyOutput_status = GetPolicyOutput.AddMember("status", EntityStatus)
-
-	GetPolicyOutput_priority = GetPolicyOutput.AddMember("priority", _Priority)
-
-	GetPolicyOutput_associatedTemplateAndRuleList = GetPolicyOutput.AddMember("associatedTemplateAndRuleList", _AssociatedTemplateAndRuleList)
-
-	GetPolicyOutput_version = GetPolicyOutput.AddMember("version", _EntityVersion)
-
-	GetPolicyOutput_updateToken = GetPolicyOutput.AddMember("updateToken", _UpdateToken)
-
-	GetPolicyOutput_isSnapshot = GetPolicyOutput.AddMember("isSnapshot", _IsSnapshot)
-
-	GetPolicyOutput_hasPublishedVersion = GetPolicyOutput.AddMember("hasPublishedVersion", _HasPublishedVersion)
-
-	GetPolicyOutput_firewallType = GetPolicyOutput.AddMember("firewallType", PolicyFirewallType)
-
-	GetPolicyOutput_policyConfiguration = GetPolicyOutput.AddMember("policyConfiguration", PolicyConfiguration)
-
-	GetPolicyOutput_updatedAt = GetPolicyOutput.AddMember("updatedAt", _DateTimestamp)
-
-	GetRuleInput_ruleIdentifier = GetRuleInput.AddMember("ruleIdentifier", _RuleIdentifier, &smithytraits.HTTPLabel{})
-
-	GetRuleOutput_ruleId = GetRuleOutput.AddMember("ruleId", _RuleId)
-
-	GetRuleOutput_ruleArn = GetRuleOutput.AddMember("ruleArn", _RuleArn)
-
-	GetRuleOutput_ruleName = GetRuleOutput.AddMember("ruleName", _RuleName)
-
-	GetRuleOutput_firewallType = GetRuleOutput.AddMember("firewallType", RuleFirewallType)
-
-	GetRuleOutput_ruleType = GetRuleOutput.AddMember("ruleType", RuleType)
-
-	GetRuleOutput_ruleDescription = GetRuleOutput.AddMember("ruleDescription", _Description)
-
-	GetRuleOutput_configuration = GetRuleOutput.AddMember("configuration", _JsonDocument)
-
-	GetRuleOutput_status = GetRuleOutput.AddMember("status", EntityStatus)
-
-	GetRuleOutput_version = GetRuleOutput.AddMember("version", _EntityVersion)
-
-	GetRuleOutput_updateToken = GetRuleOutput.AddMember("updateToken", _UpdateToken)
-
-	GetRuleOutput_isSnapshot = GetRuleOutput.AddMember("isSnapshot", _IsSnapshot)
-
-	GetRuleOutput_hasPublishedVersion = GetRuleOutput.AddMember("hasPublishedVersion", _HasPublishedVersion)
-
-	GetRuleOutput_updatedAt = GetRuleOutput.AddMember("updatedAt", _DateTimestamp)
-
-	GetScopeInput_scopeIdentifier = GetScopeInput.AddMember("scopeIdentifier", _ScopeIdentifier, &smithytraits.HTTPLabel{})
-
-	GetScopeOutput_scopeId = GetScopeOutput.AddMember("scopeId", _ScopeId)
-
-	GetScopeOutput_scopeArn = GetScopeOutput.AddMember("scopeArn", _ScopeArn)
-
-	GetScopeOutput_scopeName = GetScopeOutput.AddMember("scopeName", _ScopeName)
-
-	GetScopeOutput_scopeDescription = GetScopeOutput.AddMember("scopeDescription", _Description)
-
-	GetScopeOutput_scopeConfiguration = GetScopeOutput.AddMember("scopeConfiguration", ScopeConfiguration)
-
-	GetScopeOutput_status = GetScopeOutput.AddMember("status", EntityStatus)
-
-	GetScopeOutput_version = GetScopeOutput.AddMember("version", _EntityVersion)
-
-	GetScopeOutput_updateToken = GetScopeOutput.AddMember("updateToken", _UpdateToken)
-
-	GetScopeOutput_isSnapshot = GetScopeOutput.AddMember("isSnapshot", _IsSnapshot)
-
-	GetScopeOutput_hasPublishedVersion = GetScopeOutput.AddMember("hasPublishedVersion", _HasPublishedVersion)
-
-	GetScopeOutput_updatedAt = GetScopeOutput.AddMember("updatedAt", _DateTimestamp)
-
-	GetTemplateInput_templateIdentifier = GetTemplateInput.AddMember("templateIdentifier", _TemplateIdentifier, &smithytraits.HTTPLabel{})
-
-	GetTemplateOutput_templateId = GetTemplateOutput.AddMember("templateId", _TemplateId)
-
-	GetTemplateOutput_templateArn = GetTemplateOutput.AddMember("templateArn", _TemplateArn)
-
-	GetTemplateOutput_templateName = GetTemplateOutput.AddMember("templateName", _TemplateName)
-
-	GetTemplateOutput_templateDescription = GetTemplateOutput.AddMember("templateDescription", _Description)
-
-	GetTemplateOutput_status = GetTemplateOutput.AddMember("status", EntityStatus)
-
-	GetTemplateOutput_version = GetTemplateOutput.AddMember("version", _EntityVersion)
-
-	GetTemplateOutput_associatedRuleList = GetTemplateOutput.AddMember("associatedRuleList", _AssociatedRuleList)
-
-	GetTemplateOutput_updateToken = GetTemplateOutput.AddMember("updateToken", _UpdateToken)
-
-	GetTemplateOutput_isSnapshot = GetTemplateOutput.AddMember("isSnapshot", _IsSnapshot)
-
-	GetTemplateOutput_hasPublishedVersion = GetTemplateOutput.AddMember("hasPublishedVersion", _HasPublishedVersion)
-
-	GetTemplateOutput_firewallType = GetTemplateOutput.AddMember("firewallType", TemplateFirewallType)
-
-	GetTemplateOutput_updatedAt = GetTemplateOutput.AddMember("updatedAt", _DateTimestamp)
-
-	ListAdminAccountsRequest_maxResults = ListAdminAccountsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListAdminAccountsRequest_nextToken = ListAdminAccountsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListAdminAccountsResponse_nextToken = ListAdminAccountsResponse.AddMember("nextToken", _NextToken)
-
-	ListAdminAccountsResponse_adminAccounts = ListAdminAccountsResponse.AddMember("adminAccounts", _AdminAccountSummaryList)
-
-	ListAggregateResourceSynchronizationStatusesInput_synchronizationStatus = ListAggregateResourceSynchronizationStatusesInput.AddMember("synchronizationStatus", SynchronizationStatus, &smithytraits.HTTPQuery{Name: "synchronizationStatus"})
-
-	ListAggregateResourceSynchronizationStatusesInput_maxResults = ListAggregateResourceSynchronizationStatusesInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListAggregateResourceSynchronizationStatusesInput_nextToken = ListAggregateResourceSynchronizationStatusesInput.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListAggregateResourceSynchronizationStatusesOutput_nextToken = ListAggregateResourceSynchronizationStatusesOutput.AddMember("nextToken", _NextToken)
-
-	ListAggregateResourceSynchronizationStatusesOutput_resourceSynchronizationStatuses = ListAggregateResourceSynchronizationStatusesOutput.AddMember("resourceSynchronizationStatuses", _ResourceSynchronizationStatusSummaryList)
-
-	ListDeploymentsInput_maxResults = ListDeploymentsInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListDeploymentsInput_nextToken = ListDeploymentsInput.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListDeploymentsInput_status = ListDeploymentsInput.AddMember("status", EntityStatusFilter, &smithytraits.HTTPQuery{Name: "status"})
-
-	ListDeploymentSnapshotsInput_deploymentIdentifier = ListDeploymentSnapshotsInput.AddMember("deploymentIdentifier", _DeploymentIdentifier, &smithytraits.HTTPLabel{})
-
-	ListDeploymentSnapshotsInput_maxResults = ListDeploymentSnapshotsInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListDeploymentSnapshotsInput_nextToken = ListDeploymentSnapshotsInput.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListDeploymentSnapshotsOutput_nextToken = ListDeploymentSnapshotsOutput.AddMember("nextToken", _NextToken)
-
-	ListDeploymentSnapshotsOutput_snapshots = ListDeploymentSnapshotsOutput.AddMember("snapshots", _DeploymentSummaryList)
-
-	ListDeploymentsOutput_nextToken = ListDeploymentsOutput.AddMember("nextToken", _NextToken)
-
-	ListDeploymentsOutput_deployments = ListDeploymentsOutput.AddMember("deployments", _DeploymentSummaryList)
-
-	ListPoliciesInput_maxResults = ListPoliciesInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListPoliciesInput_nextToken = ListPoliciesInput.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListPoliciesInput_status = ListPoliciesInput.AddMember("status", EntityStatusFilter, &smithytraits.HTTPQuery{Name: "status"})
-
-	ListPoliciesOutput_nextToken = ListPoliciesOutput.AddMember("nextToken", _NextToken)
-
-	ListPoliciesOutput_policies = ListPoliciesOutput.AddMember("policies", _PolicySummaryList)
-
-	ListPolicySnapshotsInput_policyIdentifier = ListPolicySnapshotsInput.AddMember("policyIdentifier", _PolicyIdentifier, &smithytraits.HTTPLabel{})
-
-	ListPolicySnapshotsInput_maxResults = ListPolicySnapshotsInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListPolicySnapshotsInput_nextToken = ListPolicySnapshotsInput.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListPolicySnapshotsOutput_nextToken = ListPolicySnapshotsOutput.AddMember("nextToken", _NextToken)
-
-	ListPolicySnapshotsOutput_snapshots = ListPolicySnapshotsOutput.AddMember("snapshots", _PolicySummaryList)
-
-	ListResourceAssociationsInput_resourceIdentifier = ListResourceAssociationsInput.AddMember("resourceIdentifier", _ResourceIdentifier, &smithytraits.HTTPQuery{Name: "resourceIdentifier"})
-
-	ListResourceAssociationsInput_maxResults = ListResourceAssociationsInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListResourceAssociationsInput_nextToken = ListResourceAssociationsInput.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListResourceAssociationsOutput_nextToken = ListResourceAssociationsOutput.AddMember("nextToken", _NextToken)
-
-	ListResourceAssociationsOutput_resourceAssociations = ListResourceAssociationsOutput.AddMember("resourceAssociations", _ResourceAssociationList)
-
-	ListResourceSynchronizationStatusesInput_deploymentIdentifier = ListResourceSynchronizationStatusesInput.AddMember("deploymentIdentifier", _DeploymentIdentifier, &smithytraits.HTTPQuery{Name: "deploymentIdentifier"})
-
-	ListResourceSynchronizationStatusesInput_synchronizationStatus = ListResourceSynchronizationStatusesInput.AddMember("synchronizationStatus", SynchronizationStatus, &smithytraits.HTTPQuery{Name: "synchronizationStatus"})
-
-	ListResourceSynchronizationStatusesInput_maxResults = ListResourceSynchronizationStatusesInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListResourceSynchronizationStatusesInput_nextToken = ListResourceSynchronizationStatusesInput.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListResourceSynchronizationStatusesOutput_nextToken = ListResourceSynchronizationStatusesOutput.AddMember("nextToken", _NextToken)
-
-	ListResourceSynchronizationStatusesOutput_resourceSynchronizationStatuses = ListResourceSynchronizationStatusesOutput.AddMember("resourceSynchronizationStatuses", _ResourceSynchronizationStatusSummaryList)
-
-	ListRulesInput_maxResults = ListRulesInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListRulesInput_nextToken = ListRulesInput.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListRulesInput_status = ListRulesInput.AddMember("status", EntityStatusFilter, &smithytraits.HTTPQuery{Name: "status"})
-
-	ListRuleSnapshotsInput_ruleIdentifier = ListRuleSnapshotsInput.AddMember("ruleIdentifier", _RuleIdentifier, &smithytraits.HTTPLabel{})
-
-	ListRuleSnapshotsInput_maxResults = ListRuleSnapshotsInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListRuleSnapshotsInput_nextToken = ListRuleSnapshotsInput.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListRuleSnapshotsOutput_nextToken = ListRuleSnapshotsOutput.AddMember("nextToken", _NextToken)
-
-	ListRuleSnapshotsOutput_snapshots = ListRuleSnapshotsOutput.AddMember("snapshots", _RuleSummaryList)
-
-	ListRulesOutput_nextToken = ListRulesOutput.AddMember("nextToken", _NextToken)
-
-	ListRulesOutput_rules = ListRulesOutput.AddMember("rules", _RuleSummaryList)
-
-	ListScopesInput_maxResults = ListScopesInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListScopesInput_nextToken = ListScopesInput.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListScopesInput_status = ListScopesInput.AddMember("status", EntityStatusFilter, &smithytraits.HTTPQuery{Name: "status"})
-
-	ListScopeSnapshotsInput_scopeIdentifier = ListScopeSnapshotsInput.AddMember("scopeIdentifier", _ScopeIdentifier, &smithytraits.HTTPLabel{})
-
-	ListScopeSnapshotsInput_maxResults = ListScopeSnapshotsInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListScopeSnapshotsInput_nextToken = ListScopeSnapshotsInput.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListScopeSnapshotsOutput_nextToken = ListScopeSnapshotsOutput.AddMember("nextToken", _NextToken)
-
-	ListScopeSnapshotsOutput_snapshots = ListScopeSnapshotsOutput.AddMember("snapshots", _ScopeSummaryList)
-
-	ListScopesOutput_nextToken = ListScopesOutput.AddMember("nextToken", _NextToken)
-
-	ListScopesOutput_scopes = ListScopesOutput.AddMember("scopes", _ScopeSummaryList)
-
-	ListTagsForResourceInput_resourceArn = ListTagsForResourceInput.AddMember("resourceArn", _Arn, &smithytraits.HTTPLabel{})
-
-	ListTagsForResourceOutput_tags = ListTagsForResourceOutput.AddMember("tags", _TagMap)
-
-	ListTemplatesInput_maxResults = ListTemplatesInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListTemplatesInput_nextToken = ListTemplatesInput.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListTemplatesInput_status = ListTemplatesInput.AddMember("status", EntityStatusFilter, &smithytraits.HTTPQuery{Name: "status"})
-
-	ListTemplateSnapshotsInput_templateIdentifier = ListTemplateSnapshotsInput.AddMember("templateIdentifier", _TemplateIdentifier, &smithytraits.HTTPLabel{})
-
-	ListTemplateSnapshotsInput_maxResults = ListTemplateSnapshotsInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListTemplateSnapshotsInput_nextToken = ListTemplateSnapshotsInput.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListTemplateSnapshotsOutput_nextToken = ListTemplateSnapshotsOutput.AddMember("nextToken", _NextToken)
-
-	ListTemplateSnapshotsOutput_snapshots = ListTemplateSnapshotsOutput.AddMember("snapshots", _TemplateSummaryList)
-
-	ListTemplatesOutput_nextToken = ListTemplatesOutput.AddMember("nextToken", _NextToken)
-
-	ListTemplatesOutput_templates = ListTemplatesOutput.AddMember("templates", _TemplateSummaryList)
-
-	PutAdminAccountRequest_accountId = PutAdminAccountRequest.AddMember("accountId", _AccountId)
-
-	PutAdminAccountRequest_priority = PutAdminAccountRequest.AddMember("priority", _AdminPriority)
-
-	PutAdminAccountRequest_adminScope = PutAdminAccountRequest.AddMember("adminScope", AdminScopeInput)
-
-	PutAdminAccountResponse_adminAccountDetails = PutAdminAccountResponse.AddMember("adminAccountDetails", AdminAccountDetails)
-
-	TagResourceInput_resourceArn = TagResourceInput.AddMember("resourceArn", _Arn, &smithytraits.HTTPLabel{})
-
-	TagResourceInput_tags = TagResourceInput.AddMember("tags", _TagMap)
-
-	UntagResourceInput_resourceArn = UntagResourceInput.AddMember("resourceArn", _Arn, &smithytraits.HTTPLabel{})
-
-	UntagResourceInput_tagKeys = UntagResourceInput.AddMember("tagKeys", _TagKeyList, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdateDeploymentInput_deploymentIdentifier = UpdateDeploymentInput.AddMember("deploymentIdentifier", _DeploymentIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateDeploymentInput_updateToken = UpdateDeploymentInput.AddMember("updateToken", _UpdateToken)
-
-	UpdateDeploymentInput_deploymentDescription = UpdateDeploymentInput.AddMember("deploymentDescription", _Description)
-
-	UpdateDeploymentInput_deploymentConfiguration = UpdateDeploymentInput.AddMember("deploymentConfiguration", DeploymentConfiguration)
-
-	UpdateDeploymentInput_associatedPolicyList = UpdateDeploymentInput.AddMember("associatedPolicyList", _PolicyReferenceList)
-
-	UpdateDeploymentInput_associatedScopeList = UpdateDeploymentInput.AddMember("associatedScopeList", _ScopeReferenceList)
-
-	UpdateDeploymentInput_isPublished = UpdateDeploymentInput.AddMember("isPublished", _IsPublished)
-
-	UpdateDeploymentInput_clientToken = UpdateDeploymentInput.AddMember("clientToken", _IdempotencyToken)
-
-	UpdateDeploymentOutput_deploymentId = UpdateDeploymentOutput.AddMember("deploymentId", _DeploymentId)
-
-	UpdateDeploymentOutput_deploymentArn = UpdateDeploymentOutput.AddMember("deploymentArn", _DeploymentArn)
-
-	UpdateDeploymentOutput_deploymentName = UpdateDeploymentOutput.AddMember("deploymentName", _DeploymentName)
-
-	UpdateDeploymentOutput_deploymentDescription = UpdateDeploymentOutput.AddMember("deploymentDescription", _Description)
-
-	UpdateDeploymentOutput_status = UpdateDeploymentOutput.AddMember("status", EntityStatus)
-
-	UpdateDeploymentOutput_deploymentConfiguration = UpdateDeploymentOutput.AddMember("deploymentConfiguration", DeploymentConfiguration)
-
-	UpdateDeploymentOutput_associatedPolicyList = UpdateDeploymentOutput.AddMember("associatedPolicyList", _AssociatedPolicyList)
-
-	UpdateDeploymentOutput_associatedScopeList = UpdateDeploymentOutput.AddMember("associatedScopeList", _AssociatedScopeList)
-
-	UpdateDeploymentOutput_version = UpdateDeploymentOutput.AddMember("version", _EntityVersion)
-
-	UpdateDeploymentOutput_updateToken = UpdateDeploymentOutput.AddMember("updateToken", _UpdateToken)
-
-	UpdateDeploymentOutput_isSnapshot = UpdateDeploymentOutput.AddMember("isSnapshot", _IsSnapshot)
-
-	UpdateDeploymentOutput_hasPublishedVersion = UpdateDeploymentOutput.AddMember("hasPublishedVersion", _HasPublishedVersion)
-
-	UpdateDeploymentOutput_deploymentCoverage = UpdateDeploymentOutput.AddMember("deploymentCoverage", _DeploymentCoverageList)
-
-	UpdateDeploymentOutput_warnings = UpdateDeploymentOutput.AddMember("warnings", _DeploymentWarningList)
-
-	UpdateDeploymentOutput_updatedAt = UpdateDeploymentOutput.AddMember("updatedAt", _DateTimestamp)
-
-	UpdatePolicyInput_policyIdentifier = UpdatePolicyInput.AddMember("policyIdentifier", _PolicyIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdatePolicyInput_updateToken = UpdatePolicyInput.AddMember("updateToken", _UpdateToken)
-
-	UpdatePolicyInput_policyDescription = UpdatePolicyInput.AddMember("policyDescription", _Description)
-
-	UpdatePolicyInput_priority = UpdatePolicyInput.AddMember("priority", _Priority)
-
-	UpdatePolicyInput_associatedTemplateAndRuleList = UpdatePolicyInput.AddMember("associatedTemplateAndRuleList", _TemplateAndRuleReferenceList)
-
-	UpdatePolicyInput_policyConfiguration = UpdatePolicyInput.AddMember("policyConfiguration", PolicyConfiguration)
-
-	UpdatePolicyInput_isPublished = UpdatePolicyInput.AddMember("isPublished", _IsPublished)
-
-	UpdatePolicyInput_clientToken = UpdatePolicyInput.AddMember("clientToken", _IdempotencyToken)
-
-	UpdatePolicyOutput_policyId = UpdatePolicyOutput.AddMember("policyId", _PolicyId)
-
-	UpdatePolicyOutput_policyArn = UpdatePolicyOutput.AddMember("policyArn", _PolicyArn)
-
-	UpdatePolicyOutput_policyName = UpdatePolicyOutput.AddMember("policyName", _PolicyName)
-
-	UpdatePolicyOutput_policyDescription = UpdatePolicyOutput.AddMember("policyDescription", _Description)
-
-	UpdatePolicyOutput_status = UpdatePolicyOutput.AddMember("status", EntityStatus)
-
-	UpdatePolicyOutput_priority = UpdatePolicyOutput.AddMember("priority", _Priority)
-
-	UpdatePolicyOutput_associatedTemplateAndRuleList = UpdatePolicyOutput.AddMember("associatedTemplateAndRuleList", _AssociatedTemplateAndRuleList)
-
-	UpdatePolicyOutput_version = UpdatePolicyOutput.AddMember("version", _EntityVersion)
-
-	UpdatePolicyOutput_updateToken = UpdatePolicyOutput.AddMember("updateToken", _UpdateToken)
-
-	UpdatePolicyOutput_isSnapshot = UpdatePolicyOutput.AddMember("isSnapshot", _IsSnapshot)
-
-	UpdatePolicyOutput_hasPublishedVersion = UpdatePolicyOutput.AddMember("hasPublishedVersion", _HasPublishedVersion)
-
-	UpdatePolicyOutput_firewallType = UpdatePolicyOutput.AddMember("firewallType", PolicyFirewallType)
-
-	UpdatePolicyOutput_policyConfiguration = UpdatePolicyOutput.AddMember("policyConfiguration", PolicyConfiguration)
-
-	UpdatePolicyOutput_updatedAt = UpdatePolicyOutput.AddMember("updatedAt", _DateTimestamp)
-
-	UpdateRuleInput_ruleIdentifier = UpdateRuleInput.AddMember("ruleIdentifier", _RuleIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateRuleInput_updateToken = UpdateRuleInput.AddMember("updateToken", _UpdateToken)
-
-	UpdateRuleInput_ruleType = UpdateRuleInput.AddMember("ruleType", RuleType)
-
-	UpdateRuleInput_ruleDescription = UpdateRuleInput.AddMember("ruleDescription", _Description)
-
-	UpdateRuleInput_configuration = UpdateRuleInput.AddMember("configuration", _JsonDocument)
-
-	UpdateRuleInput_isPublished = UpdateRuleInput.AddMember("isPublished", _IsPublished)
-
-	UpdateRuleInput_clientToken = UpdateRuleInput.AddMember("clientToken", _IdempotencyToken)
-
-	UpdateRuleOutput_ruleId = UpdateRuleOutput.AddMember("ruleId", _RuleId)
-
-	UpdateRuleOutput_ruleArn = UpdateRuleOutput.AddMember("ruleArn", _RuleArn)
-
-	UpdateRuleOutput_ruleName = UpdateRuleOutput.AddMember("ruleName", _RuleName)
-
-	UpdateRuleOutput_firewallType = UpdateRuleOutput.AddMember("firewallType", RuleFirewallType)
-
-	UpdateRuleOutput_ruleType = UpdateRuleOutput.AddMember("ruleType", RuleType)
-
-	UpdateRuleOutput_ruleDescription = UpdateRuleOutput.AddMember("ruleDescription", _Description)
-
-	UpdateRuleOutput_configuration = UpdateRuleOutput.AddMember("configuration", _JsonDocument)
-
-	UpdateRuleOutput_status = UpdateRuleOutput.AddMember("status", EntityStatus)
-
-	UpdateRuleOutput_version = UpdateRuleOutput.AddMember("version", _EntityVersion)
-
-	UpdateRuleOutput_updateToken = UpdateRuleOutput.AddMember("updateToken", _UpdateToken)
-
-	UpdateRuleOutput_isSnapshot = UpdateRuleOutput.AddMember("isSnapshot", _IsSnapshot)
-
-	UpdateRuleOutput_hasPublishedVersion = UpdateRuleOutput.AddMember("hasPublishedVersion", _HasPublishedVersion)
-
-	UpdateRuleOutput_updatedAt = UpdateRuleOutput.AddMember("updatedAt", _DateTimestamp)
-
-	UpdateScopeInput_scopeIdentifier = UpdateScopeInput.AddMember("scopeIdentifier", _ScopeIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateScopeInput_updateToken = UpdateScopeInput.AddMember("updateToken", _UpdateToken)
-
-	UpdateScopeInput_scopeDescription = UpdateScopeInput.AddMember("scopeDescription", _Description)
-
-	UpdateScopeInput_scopeConfiguration = UpdateScopeInput.AddMember("scopeConfiguration", ScopeConfiguration)
-
-	UpdateScopeInput_isPublished = UpdateScopeInput.AddMember("isPublished", _IsPublished)
-
-	UpdateScopeInput_clientToken = UpdateScopeInput.AddMember("clientToken", _IdempotencyToken)
-
-	UpdateScopeOutput_scopeId = UpdateScopeOutput.AddMember("scopeId", _ScopeId)
-
-	UpdateScopeOutput_scopeArn = UpdateScopeOutput.AddMember("scopeArn", _ScopeArn)
-
-	UpdateScopeOutput_scopeName = UpdateScopeOutput.AddMember("scopeName", _ScopeName)
-
-	UpdateScopeOutput_scopeDescription = UpdateScopeOutput.AddMember("scopeDescription", _Description)
-
-	UpdateScopeOutput_scopeConfiguration = UpdateScopeOutput.AddMember("scopeConfiguration", ScopeConfiguration)
-
-	UpdateScopeOutput_status = UpdateScopeOutput.AddMember("status", EntityStatus)
-
-	UpdateScopeOutput_version = UpdateScopeOutput.AddMember("version", _EntityVersion)
-
-	UpdateScopeOutput_updateToken = UpdateScopeOutput.AddMember("updateToken", _UpdateToken)
-
-	UpdateScopeOutput_isSnapshot = UpdateScopeOutput.AddMember("isSnapshot", _IsSnapshot)
-
-	UpdateScopeOutput_hasPublishedVersion = UpdateScopeOutput.AddMember("hasPublishedVersion", _HasPublishedVersion)
-
-	UpdateScopeOutput_updatedAt = UpdateScopeOutput.AddMember("updatedAt", _DateTimestamp)
-
-	UpdateTemplateInput_templateIdentifier = UpdateTemplateInput.AddMember("templateIdentifier", _TemplateIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateTemplateInput_updateToken = UpdateTemplateInput.AddMember("updateToken", _UpdateToken)
-
-	UpdateTemplateInput_templateDescription = UpdateTemplateInput.AddMember("templateDescription", _Description)
-
-	UpdateTemplateInput_associatedRuleList = UpdateTemplateInput.AddMember("associatedRuleList", _RuleReferenceList)
-
-	UpdateTemplateInput_isPublished = UpdateTemplateInput.AddMember("isPublished", _IsPublished)
-
-	UpdateTemplateInput_clientToken = UpdateTemplateInput.AddMember("clientToken", _IdempotencyToken)
-
-	UpdateTemplateOutput_templateId = UpdateTemplateOutput.AddMember("templateId", _TemplateId)
-
-	UpdateTemplateOutput_templateArn = UpdateTemplateOutput.AddMember("templateArn", _TemplateArn)
-
-	UpdateTemplateOutput_templateName = UpdateTemplateOutput.AddMember("templateName", _TemplateName)
-
-	UpdateTemplateOutput_templateDescription = UpdateTemplateOutput.AddMember("templateDescription", _Description)
-
-	UpdateTemplateOutput_status = UpdateTemplateOutput.AddMember("status", EntityStatus)
-
-	UpdateTemplateOutput_version = UpdateTemplateOutput.AddMember("version", _EntityVersion)
-
-	UpdateTemplateOutput_associatedRuleList = UpdateTemplateOutput.AddMember("associatedRuleList", _AssociatedRuleList)
-
-	UpdateTemplateOutput_updateToken = UpdateTemplateOutput.AddMember("updateToken", _UpdateToken)
-
-	UpdateTemplateOutput_isSnapshot = UpdateTemplateOutput.AddMember("isSnapshot", _IsSnapshot)
-
-	UpdateTemplateOutput_hasPublishedVersion = UpdateTemplateOutput.AddMember("hasPublishedVersion", _HasPublishedVersion)
-
-	UpdateTemplateOutput_firewallType = UpdateTemplateOutput.AddMember("firewallType", TemplateFirewallType)
-
-	UpdateTemplateOutput_updatedAt = UpdateTemplateOutput.AddMember("updatedAt", _DateTimestamp)
-
+const ns = "com.amazonaws.networksecuritymanager"
+
+const (
+	kz = smithy.ShapeTypeBoolean
+	kd = smithy.ShapeTypeDocument
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eDay4,
+	eMPst,
+	eszvs,
+	ejUB4,
+	ebkne,
+	eCGCX,
+	eGowF,
+	eehCu,
+	ewjq2,
+	eUMPu,
+	eF488,
+	eocYy,
+	esmFW,
+	elJYD,
+	ePc73,
+	eQq9W,
+	e5weS,
+	eBAAf,
+	eE2Gq,
+	ej9F0,
+	elBfn,
+	eqpgv,
+	eo39m,
+	eqHbm,
+	ehYc3,
+	eFl4J,
+	eSth9,
+	edixY,
+	eA37y,
+	eyHNm,
+	epOmh,
+	enUAg,
+	eJQ7G,
+	eFPIb,
+	evzg0,
+	e72lC,
+	ej63W,
+	eM9Sf,
+	eTT5D,
+	ezo9M,
+	eL8J2,
+	eTF9d,
+	edZFM,
+	ezbpW,
+	ehW3G,
+	eHjA7,
+	eGh6z,
+	eSWRT,
+	eMpDo,
+	erhKV, eeVOu,
+	eMQWz, eSiUb, e8Qiq, eonDx,
+	eB6R6,
+	ee5n1, e9Uku,
+	e7V3s, ecZuf,
+	egqQa, eZiFB, e1wIB, e6cRn,
+	e8e9U, e8u1e,
+	eQtvW, e26BK, eq2Wo,
+	e0gW0, exOVv, efcnl, eMCmD, eDyaL,
+	emJ5k, eWRFV, eGVZl,
+	e7OXh, eQWh8, eWxsz, eGFgh, e0u3d,
+	eNaN6, ebvCH,
+	eA3KC, e61qv, eQbPv,
+	enES0,
+	eVJRS, ehLfS, eEnee,
+	eMxJz, ewAOb, eM9rM, eVZ5y,
+	ecClP, emHEO, ezSgY, er4xi,
+	eh075, eiEXH, eQMVw,
+	e693l, eOwMC, e0DMH,
+	eRDY6, ebt5T, embWN,
+	eK0KK, emBf7, ezpbr,
+	ec9eP,
+	eqDJv, egJoZ,
+	ee88B, eltPf,
+	evhq9, e2IgY,
+	e1REb, ekah3,
+	e4SnZ, eR1Ty,
+	ez8P4, edAX0,
+	eNE7J, eycuV,
+	eEtiT, eAIcM, eeepD,
+	eqT8Y, eZMCp, edF1i, eEbzm,
+	ew6d2, euofO,
+	erXRE, eXdI4, euFRI, erLQn,
+	eYWVz, eorxw, eczYb,
+	e3KHP,
+	e9MUv, eeau6, eAIMV, eIWnW,
+	e0wPH,
+	ej6ur, eQWeC,
+	e6RCV, ebQbZ,
+	eGYTA, eryy9, eItjQ, eEXwm,
+	eNMfk, euEF0,
+	e0tVl,
+	ekEu1,
+	el7SW,
+	eIfJI, eCeXF,
+	eFEvA, eFna6,
+	eEAG6, exuUa, er9X0, einip, eNCB3, eKdwJ, eC08A, eFp49,
+	eUuvp, eAmhW,
+	ezJ7b, eyGKb, e6lt9, eYopw,
+	ef5lM, efeaS,
+	eaKgY,
+	eca18,
+	eB6xH, etllW, eGGm1, e1wcU,
+	ekBl0, eIaSl, emmCo, easnt,
+	etqDY,
+	eLRjZ, eYf4i, eRgHM, eCQmJ,
+	eghNI, esgZ0, egUOC, e8B1Z,
+	egJkG, edHzD,
+	eWxYO,
+	eeXvk,
+	eiveH, efCob, eHc5m,
+	ew1MU, eFXmQ,
+	eVU4c, eqpPy, e4TnR, eimbQ, eam5a, eR780, e2y9T,
+	eWRfA, eRmNS, eFGPa, e2ydZ,
+	e3rLx, entve,
+	eHOlr, eTeoY, eGerj,
+	e13cx, el5bP, eJk9K, ene7a,
+	eDttQ,
+	eLwCB,
+	ey0H2,
+	eXYwW,
+	eEW8R,
+	eBnvg, e0eMZ,
+	eoxxJ,
+	e7sZe,
+	eKc4p, ebevF,
+	e1gjB, eARIP,
+	ezCWr, eiTWl, ereux,
+	eTMve, exOst,
+	eTij4, ee7CO, eLnTu,
+	eB7wm, ebPsF, euW61,
+	eE8uE,
+	ePkMm, eoHyr, etxfo, eWVwb, e5kOz,
+	eg8Qd, etSJe, esUk9, eS4Je,
+	eIkLb,
+	evnhA,
+	e6xO3,
+	eYgwU, eGcqb,
+	eeb35, edj7w,
+	ez3El, eXzLW, era2t, ewHfE, e8WIg, eImw8, ebt3T, esR5H, eV9Ps, eVs0d,
+	eVYWU, eEgPk,
+	e4Jsi,
+	eS9rV,
+	eCxtS, elbh8, eW36F, e8VAq,
+	erEj2, eqent, eYhtD,
+	e0NZF, e9ZTm, ekl0R,
+	e2wrj, el0QT,
+	eVljc, e3mQQ, eeH6w,
+	eCly4, egnsa,
+	ebkpm, errIJ, emAou, e0ga0, eA6Rm, eihco, eUzrQ, eRIdc, eS4bQ, eMXFo,
+	eptGu, eCroG,
+	eTJRK, epu5P, epWTP,
+	ePXC9,
+	ejfcX, e3x4n, emQaV, eHY2I, eClhd,
+	eJiab, eMR1J,
+	evunP, ezfzD, eZmpz, eG52Y,
+	ee2tk,
+	eqzqr, eUrgo, eYA1F, e9F3A,
+	esGBd, eg4ox, erifF,
+	er0AV, e6nPg, epzyw,
+	eT7Vz, eS0Tl, ecP55, er5u6, elsKC, eUUhK, ey0PD, eoikH, eJgoS, eAHda,
+	enMDL, egEo7,
+	e7i0o, eletW, exY5Z, eA0rZ, e9y1O, eiWGj, ebqAv, eICJV, e7z6E, eeYk8,
+	eT5Y6,
+	eTs3C, eZTui, eIf66,
+	e64TD,
+	elcnI,
+	eTzsn,
+	exrYB, eNeDd,
+	eoiFh, eEYi6,
+	e0uSj, eb014, ewrJu, eE4uK, ecEj2, eUZ7o, erIBS, eC2yw, eaBQi, eYad1,
+	eSXzu, eeRq2,
+	eHlDO, eawm3, eG8nl,
+	eo9Op, epmoq, eSkCx,
+	e37Jd,
+	eOdPl, eNnNF, enfU9,
+	e7uEO,
+	eogCX,
+	eWlAH,
+	etDlI, eGBeF,
+	eKr0G, evFCe,
+	eZPaF, e8rSZ, eoQtW, eB5Uf, e8Mht, ephjh, eCU4E, eq3cO,
+	erNiW, edzaR, embBh, eTww8, eSVmG, eMoFa, ede9l, epXRJ, eZCcS,
+	ecLRk, eQzKc,
+	erCZ3,
+	esR7g,
+	eBE5R,
+	ecsYl,
+	eoSOf,
+	e0a0b, eqpX5, eIfFT, ecihz, ee4zS, es6ug,
+	eHHFt, ev3Nx, emzCC, eHNZZ, egiRZ, euv3i,
+	eywKk, elNco, eqDxi,
+	eKS5N, eLrF6,
+	e5fqj, eitSt, eSF18,
+	e6iPM, ea3Dc, edWdf, e1GJm, eTiKe,
+	efcN9, erXvR, eHOp4,
+	eItvE, eb50j,
+	eQy3t, etYoj,
+	eMg2r, eoqe4, eM82Q, ePDBo,
+	enU9A,
+	eB7IJ, euv5f,
+	e3suJ, eKVhH, eC7qN,
+	eC7qp, eebA9,
+	eH8rv,
+	ePpRm, eAvGq,
+	eLgdn,
+	eruBJ, ePtpn, euf0j,
+	eMpzX,
+	epzNS,
+	ekExS,
+	eiXs4, eViGK, e1Sti,
+	eWZrf, e08Iw, eMzI9,
+	e9t5S, eNm2G, eSzoJ, eW6n1, esuyG, eW3bb, e2a3f, eqVV7, eSXV6, emJH8,
+	efOWT, edrgl,
+	eOkKV, eJb8b, ezMF9,
+	e1AuW,
+	eOfYK, eCVAt, epjkU, egzqr,
+	eaupK, eAgyP, efV2R,
+	ein10, efRly,
+	eKUWJ, ekWR2, eY0BF, eaUct,
+	exIak, ek9Jw, eoLsL,
+	eWNGa, eD6fG, eyTkO, eKiXe, et60u, e6PMO, e5CPQ, eHAYh, eSSTD, eD7Lv, eMXsx,
+	eJsEZ, ewIpZ,
+	eRJcQ, exUyM, ee4By, eZ7Td, eR0W8, eQxWG, erovw, eS8yW, e8enh,
+	eWtjP, ej6KQ, e4Nl7, exIUp, e8roQ, e9PK4, etEGu, eVPvr, es2CC, en0N7, eD0Ev, e0W1T, engur, eIrvS, ea7f6, ewtov,
+	eqsLr, er4kA, eD4M7, egYFg,
+	e9bQx, eK1XZ, erGsg, elc02, eWfTm, egKy6, ebV89, eTUFs, eA1s7, eU8qF, edO6j, e1LlU, eI0N5, ePdNj,
+	ez6wq, elSUr, ebTSw, eEdgJ, er2mX, eJRb0, eQXKN, efppC, eO2uK, e4JOy,
+	e1V8o, e6PvY, ezGRg, eSBGf, e5l1G, eUBNG, eRF2H, eqf6G, emei6, ey4zt, eRaKy, ebXZC, enTnx, eUQzC, ej0B8,
+	egPjx, eKzpL, eQ0qM, enkHT,
+	etquK, eX6aI, ej74q, er5Dt, eTepY, eSg8Q, e2h8q, egcb4, e0xhn, erv0I, emX6h, eA3yX, ecb8X, e11Ly, eKr45,
+	eAHoD, ew9rZ, ePkbj, eCmFX, ebOOw, eu672, eUFGP, eJ3fQ, ekzVw,
+	ep7ZC, eDEUe, eQzXw, eDEEY, e6qLv, eoiDN, eUnY5, ewFXv, eyBrC, eYagy, e3wyA, egKii, eepzS, em9Zh,
+	eAlRu, e1YHR, eIRjG, e4MGb,
+	e5koY, eZreG, eiNBX, ehl3x, e2F9h, ewUoW, eZGX5, eLffz, eZcwP, eMBei, ehKbB, eg8X7, eYP4m, eLwUx,
+	e9X5Q, ekOHP, eUh5z, e8c1w, eXE6F, eJvpO, eOH59, eethH,
+	eApco, eArFV, ep0KY, eVdFS, ehzMm, eFwwV, eU9J1, ecSE0, epd62, eVXaZ, e73uX, e2mKK, eWva7,
+	eeNNn, e77KL, e4KLi, e6Lge,
+	ec2N3, ekEFL, eiiWu, enrxq, eS38H, eGuj2, eNsQe, eH9xf, eadhA, ePxlH, eLFhY, eEqpX, eNWGQ,
+	eDDJv, eg0dd, e4RIr, e8nRC, eN04U, ePLSv, e6eBq, eHZgi,
+	eqWAS, eRPdf, ecaVr, eKyfW, eWD4C, ePT4M, eFECF, e5HxH, emPdF, espDv, eXUSg, esm8q, ehBgJ,
+	e1o09, e2Lwk, eulw7, etqqK,
+	etsPq, etcUX, euUL0, eivsP, eX0El, eLbLT, eALTd, e9ctK, ek48X, eyeW0, enZTH, eVPvC, evqlx,
+	e23SK, eKdo1,
+	eKWU9, erOX9,
+	ehm39, eQ5Ea,
+	euKUp, emhCv,
+	e4kXn, eU45R,
+	eI4iA, e62N3,
+	eRAG1, eo1ay, eMS4k, emeQm, e04j0, evjqc, elojw,
+	eAQod, epGHn, ep18y,
+	eb7Vb, eFzk1,
+	eWrh6, eNvMw,
+	ej3dT, ecewo,
+	erGqI, eMVBG, eFULg, ezWRn, ebmsL, ekeEX, e0WJy, ebY6a, eHFTO, e8CT1, eSJ73, eMhCW, e1pxn, ewqpE, eqvWt, e5Fwa,
+	elpzs, euy2T,
+	eC1Vr, eIg6h, eGVQD, eAabE, e1FzU, eacy1, eoh1v, eUO4V, eQoHM, ebvjw, erbk9, eJOKx, ePX4p, eFSOr, eSAUb,
+	euOph, eCrQw,
+	eVr2t, eNg6r, eIomB, exY3t, exyrL, eoQ65, e7hE0, eBNmK, eNfBh, eKCoD, e52Ol, eBLXa, eBByl, eIFFo,
+	eg2xk, eZEOA,
+	elVhf, enjDs, epNvQ, ehS1j, ezPWd, efJIF, eJarg, eDvRt, erOl8, eMwqU, eXPD4, eGyIi, eExba,
+	exPPk, emSkO,
+	eS5QH, ex50O, eOzDu, exrnY, ewbdu, eWyGL, eMU10, eWdf7, eqATL, eM32P, eqVrY, eHvoP, e8Kud,
+	erfZN, eRYKe, eZT8M,
+	eJiOQ, eRU9O, e2DqQ,
+	eOKqe, eIIGz, eFXD6, eZJpf,
+	eaj2R, ewmAb, eIgWk,
+	e93YD, effij, eKwpZ, ewqtp,
+	eHdij, eIM4t, eSXPX, eQPib,
+	efNVq, eY8M3, elBgm,
+	eWBAd, enhy9, eXv4G,
+	eIMpd, eucic, eEjh5, eYd6S, e55Xv,
+	enN8T, eKJxg, eLYmX,
+	e7D4f, eLKhx, e6U74, ePuuy,
+	e7R88, eSATd, eISht,
+	elCr2, ebU8E, eQGAQ, en0im,
+	eGonE, erE1g, etp4B,
+	eMZv1, ee1Lf, eFLtQ, eQvoq, e3Qwg,
+	eXi4H, eznLR, eqzMC,
+	edXL1, ehV51, eOsfZ, eb9XY,
+	eTJ6g, eElpc, e7Oy8,
+	eSXWd, eXmH4, emq11, elUzF, eb04m,
+	e6F3Y, efrFj, eO3Wb,
+	eUhFz, ej0Uz, eEn20, e79Hj,
+	es8Uk, eqZkj, eJmo1, eH0yC,
+	eiUWo, eoqka, e0WrS,
+	egufS, e03yZ, eTRrb,
+	eyyJS, eg94E, eob2Q, eenL3,
+	eDXML, eTesA, eyB2H, e4Jbp,
+	eMkoW, e6GtU, e4cGO,
+	e09m2, eMDUN, e5cQk,
+	eICp0, ebcjk,
+	e1Zyj, e1hHY,
+	ejhfl, eQBg8, efQmb, ebDtH, ecRee,
+	e1SQq, e35u6, eY8af, ee9rx,
+	ePTr7, efcCt, eu0PF,
+	eE6G9, eHvFK, e6pAK,
+	ekhyL, eJ3AP, eP4oz, eoEC9,
+	eWmBc, eO7oA,
+	eC116, esAPj, eYvO8,
+	eSplO,
+	esgWv, era5Z, etH3x,
+	eXYR6,
+	ek2aF, eFfVQ, eLJvL, ezzqj, eXcXD, e8ggO, epToQ, eA0uK, eaqhl,
+	eqOuH, ee6tn, eLNkO, eFyoR, eLzjN, erWXk, e5YLy, emLwT, ekBet, eOtmQ, eO49K, eytWx, eYaXN, e7L8n, ehV2R, eSHMl,
+	ex5rR, eKwpp, eIHin, eOZBX, e8SZP, eVzuj, eOWvX, eHR1y, eXpKI,
+	eOqbs, e01Yk, ekFPu, eaVPd, eNDqB, eODHW, epPT8, eHojb, eU0Kx, e3Kz6, e0Ngl, eWS2J, eq8nL, eqHaR, e0a7Y,
+	ehtCu, e96ZN, e89Bn, ejb8Q, eoGpY, esNOY, e4d1t, eaiOD,
+	e0G29, e94f3, eEVMs, eMNiX, eblFZ, e1doO, eK06V, efi5c, eTFsp, edbyL, edxvw, e6gZo, edZpM, esU9k,
+	enfGm, e9Lo2, ek8jI, eiEwY, ejd71, evIas, eNNLr,
+	e9ms2, eGJ8x, emCGg, eu9s4, enAvL, etBAE, eXclR, ewSeY, eiujO, eh6ef, eLNJM, ejFUM, eOHV1,
+	e3x0U, ehS3Y, e1nHW, e1y1J, ebGGB, eIOnm, e1Gcn,
+	eu4Zg, enMca, eD2P1, eCZA0, etSZs, ez1JE, eDYbx, enJd7, eC9AT, egcLf, eiGay, edu66, eUy4Y smithy.SchemaExtensions
+
+var iDay4 = n("CreateDeployment")
+var iMPst = n("CreateDeploymentSnapshot")
+var iszvs = n("CreatePolicy")
+var ijUB4 = n("CreatePolicySnapshot")
+var ibkne = n("CreateRule")
+var iCGCX = n("CreateRuleSnapshot")
+var iGowF = n("CreateScope")
+var iehCu = n("CreateScopeSnapshot")
+var iwjq2 = n("CreateTemplate")
+var iUMPu = n("CreateTemplateSnapshot")
+var iF488 = n("DeleteAdminAccount")
+var iocYy = n("DeleteDeployment")
+var ismFW = n("DeletePolicy")
+var ilJYD = n("DeleteRule")
+var iPc73 = n("DeleteScope")
+var iQq9W = n("DeleteTemplate")
+var i5weS = n("GenerateRuleConfiguration")
+var iBAAf = n("GetAdminAccount")
+var iE2Gq = n("GetDeployment")
+var ij9F0 = n("GetPolicy")
+var ilBfn = n("GetRule")
+var iqpgv = n("GetScope")
+var io39m = n("GetTemplate")
+var iqHbm = n("ListAdminAccounts")
+var ihYc3 = n("ListAggregateResourceSynchronizationStatuses")
+var iFl4J = n("ListDeployments")
+var iSth9 = n("ListDeploymentSnapshots")
+var idixY = n("ListEntityCoverages")
+var iA37y = n("ListPolicies")
+var iyHNm = n("ListPolicySnapshots")
+var ipOmh = n("ListProtectedResourceCoverages")
+var inUAg = n("ListResourceAssociations")
+var iJQ7G = n("ListResourceSynchronizationStatuses")
+var iFPIb = n("ListRules")
+var ivzg0 = n("ListRuleSnapshots")
+var i72lC = n("ListScopes")
+var ij63W = n("ListScopeSnapshots")
+var iM9Sf = n("ListTagsForResource")
+var iTT5D = n("ListTemplates")
+var izo9M = n("ListTemplateSnapshots")
+var iL8J2 = n("PutAdminAccount")
+var iTF9d = n("TagResource")
+var idZFM = n("UntagResource")
+var izbpW = n("UpdateDeployment")
+var ihW3G = n("UpdatePolicy")
+var iHjA7 = n("UpdateRule")
+var iGh6z = n("UpdateScope")
+var iSWRT = n("UpdateTemplate")
+var iMpDo = n("PiccoloCustomerAPIService")
+var irhKV = n("AccessDeniedException")
+var iMQWz = n("AccountFilter")
+var iB6R6 = n("AccountId")
+var ie5n1 = n("AccountIdList")
+var i7V3s = n("AccountList")
+var igqQa = n("AccountReference")
+var i8e9U = n("AccountReferenceList")
+var iQtvW = n("AccountSet")
+var i0gW0 = n("AdminAccountDetails")
+var imJ5k = n("AdminAccountStatus")
+var i7OXh = n("AdminAccountSummary")
+var iNaN6 = n("AdminAccountSummaryList")
+var iA3KC = n("AdminFirewallTypeScope")
+var inES0 = n("AdminPriority")
+var iVJRS = n("AdminScope")
+var iMxJz = n("AdminScopeFilter")
+var icClP = n("AdminScopeFilterInput")
+var ih075 = n("AdminScopeInput")
+var i693l = n("AdminScopeSelection")
+var iRDY6 = n("AdminScopeSelectionInput")
+var iK0KK = n("AlbConfiguration")
+var ic9eP = n("Arn")
+var iqDJv = n("AssociatedPolicy")
+var ie88B = n("AssociatedPolicyList")
+var ivhq9 = n("AssociatedRule")
+var i1REb = n("AssociatedRuleList")
+var i4SnZ = n("AssociatedScope")
+var iz8P4 = n("AssociatedScopeList")
+var iNE7J = n("AssociatedTemplateAndRuleList")
+var iEtiT = n("AssociatedTemplateOrRule")
+var iqT8Y = n("ConfigurationIssue")
+var iw6d2 = n("ConfigurationIssueList")
+var irXRE = n("ConflictException")
+var iYWVz = n("CoverageStatus")
+var i3KHP = n("DateTimestamp")
+var i9MUv = n("DefaultSubnetConnectivity")
+var i0wPH = n("DeploymentArn")
+var ij6ur = n("DeploymentArnSet")
+var i6RCV = n("DeploymentConfiguration")
+var iGYTA = n("DeploymentCoverageEntry")
+var iNMfk = n("DeploymentCoverageList")
+var i0tVl = n("DeploymentId")
+var ikEu1 = n("DeploymentIdentifier")
+var il7SW = n("DeploymentName")
+var iIfJI = n("DeploymentPolicyArnList")
+var iFEvA = n("DeploymentResourceTypeList")
+var iEAG6 = n("DeploymentSummary")
+var iUuvp = n("DeploymentSummaryList")
+var izJ7b = n("DeploymentWarningEntry")
+var if5lM = n("DeploymentWarningList")
+var iaKgY = n("Description")
+var ica18 = n("EnableCrossAccountVisibility")
+var iB6xH = n("EntityStatus")
+var ikBl0 = n("EntityStatusFilter")
+var itqDY = n("EntityVersion")
+var iLRjZ = n("ExistingCustomerWebACLResolution")
+var ighNI = n("FirewallSyncReason")
+var igJkG = n("FirewallTypeList")
+var iWxYO = n("HasPublishedVersion")
+var ieXvk = n("IdempotencyToken")
+var iiveH = n("IgwFirewallConfig")
+var iw1MU = n("InternalServerException")
+var iVU4c = n("InvalidFirewallReasons")
+var iWRfA = n("InvalidResourceIssue")
+var i3rLx = n("InvalidResourceIssueList")
+var iHOlr = n("InvalidResourcesByType")
+var i13cx = n("IpAddressType")
+var iDttQ = n("IsPublished")
+var iLwCB = n("IsSnapshot")
+var iy0H2 = n("JsonDocument")
+var iXYwW = n("MaxResults")
+var iEW8R = n("NextToken")
+var iBnvg = n("NotVisibleMarker")
+var ioxxJ = n("OrganizationalUnit")
+var i7sZe = n("OrganizationalUnitId")
+var iKc4p = n("OrganizationalUnitIdList")
+var i1gjB = n("OrganizationalUnitList")
+var izCWr = n("OrganizationalUnitReference")
+var iTMve = n("OrganizationalUnitReferenceList")
+var iTij4 = n("OutOfSyncReasons")
+var iB7wm = n("OutOfSyncReasonsView")
+var iE8uE = n("PolicyArn")
+var iPkMm = n("PolicyConfiguration")
+var ig8Qd = n("PolicyFirewallType")
+var iIkLb = n("PolicyId")
+var ivnhA = n("PolicyIdentifier")
+var i6xO3 = n("PolicyName")
+var iYgwU = n("PolicyReference")
+var ieb35 = n("PolicyReferenceList")
+var iz3El = n("PolicySummary")
+var iVYWU = n("PolicySummaryList")
+var i4Jsi = n("Priority")
+var iS9rV = n("RemediationEnabled")
+var iCxtS = n("RemediationIssueDetails")
+var irEj2 = n("RemediationIssues")
+var i0NZF = n("RemediationIssuesView")
+var i2wrj = n("ResourceArnList")
+var iVljc = n("ResourceAssociation")
+var iCly4 = n("ResourceAssociationList")
+var ibkpm = n("ResourceCoverageSummary")
+var iptGu = n("ResourceCoverageSummaryList")
+var iTJRK = n("ResourceCriteria")
+var iPXC9 = n("ResourceIdentifier")
+var ijfcX = n("ResourceLogicalExpression")
+var iJiab = n("ResourceLogicalExpressionList")
+var ivunP = n("ResourceNotFoundException")
+var ie2tk = n("ResourcesCleanUp")
+var iqzqr = n("ResourceScope")
+var isGBd = n("ResourceScopeMap")
+var ir0AV = n("ResourceSet")
+var iT7Vz = n("ResourceSynchronizationStatusSummary")
+var inMDL = n("ResourceSynchronizationStatusSummaryList")
+var i7i0o = n("ResourceType")
+var iT5Y6 = n("RuleArn")
+var iTs3C = n("RuleFirewallType")
+var i64TD = n("RuleId")
+var ilcnI = n("RuleIdentifier")
+var iTzsn = n("RuleName")
+var ixrYB = n("RuleReference")
+var ioiFh = n("RuleReferenceList")
+var i0uSj = n("RuleSummary")
+var iSXzu = n("RuleSummaryList")
+var iHlDO = n("RuleType")
+var io9Op = n("Scheme")
+var i37Jd = n("ScopeArn")
+var iOdPl = n("ScopeConfiguration")
+var i7uEO = n("ScopeId")
+var iogCX = n("ScopeIdentifier")
+var iWlAH = n("ScopeName")
+var itDlI = n("ScopeReference")
+var iKr0G = n("ScopeReferenceList")
+var iZPaF = n("ScopeResourceType")
+var irNiW = n("ScopeSummary")
+var icLRk = n("ScopeSummaryList")
+var irCZ3 = n("SensitiveAccountEmail")
+var isR7g = n("SensitiveAccountName")
+var iBE5R = n("SensitiveEmail")
+var icsYl = n("SensitiveName")
+var ioSOf = n("SensitiveString")
+var i0a0b = n("ServiceQuotaExceededException")
+var iHHFt = n("ServiceResourceType")
+var iywKk = n("ServiceUnavailableException")
+var iKS5N = n("SpecializedScopeType")
+var i5fqj = n("StringMap")
+var i6iPM = n("SubnetConnectivity")
+var ifcN9 = n("SubnetConnectivityOverride")
+var iItvE = n("SubnetConnectivityOverrideList")
+var iQy3t = n("SubnetConnectivityScopeArnList")
+var iMg2r = n("SynchronizationStatus")
+var inU9A = n("TagKey")
+var iB7IJ = n("TagKeyList")
+var i3suJ = n("TagMap")
+var iC7qp = n("TagPolicyViolationException")
+var iH8rv = n("TagValue")
+var iPpRm = n("TemplateAndRuleReferenceList")
+var iLgdn = n("TemplateArn")
+var iruBJ = n("TemplateFirewallType")
+var iMpzX = n("TemplateId")
+var ipzNS = n("TemplateIdentifier")
+var ikExS = n("TemplateName")
+var iiXs4 = n("TemplateOrRuleReference")
+var iWZrf = n("TemplateOwner")
+var i9t5S = n("TemplateSummary")
+var ifOWT = n("TemplateSummaryList")
+var iOkKV = n("ThrottlingException")
+var i1AuW = n("UpdateToken")
+var iOfYK = n("ValidationException")
+var iaupK = n("ValidationExceptionField")
+var iin10 = n("ValidationExceptionFieldList")
+var iKUWJ = n("ValidationExceptionReason")
+var ixIak = n("WafConfig")
+var iWNGa = n("WAFConfigDataType")
+var iJsEZ = n("WAFConflictResolutionOptions")
+var iRJcQ = n("CreateDeploymentInput")
+var iWtjP = n("CreateDeploymentOutput")
+var iqsLr = n("CreateDeploymentSnapshotInput")
+var i9bQx = n("CreateDeploymentSnapshotOutput")
+var iz6wq = n("CreatePolicyInput")
+var i1V8o = n("CreatePolicyOutput")
+var igPjx = n("CreatePolicySnapshotInput")
+var itquK = n("CreatePolicySnapshotOutput")
+var iAHoD = n("CreateRuleInput")
+var ip7ZC = n("CreateRuleOutput")
+var iAlRu = n("CreateRuleSnapshotInput")
+var i5koY = n("CreateRuleSnapshotOutput")
+var i9X5Q = n("CreateScopeInput")
+var iApco = n("CreateScopeOutput")
+var ieNNn = n("CreateScopeSnapshotInput")
+var ic2N3 = n("CreateScopeSnapshotOutput")
+var iDDJv = n("CreateTemplateInput")
+var iqWAS = n("CreateTemplateOutput")
+var i1o09 = n("CreateTemplateSnapshotInput")
+var itsPq = n("CreateTemplateSnapshotOutput")
+var i23SK = n("DeleteAdminAccountRequest")
+var iKWU9 = n("DeleteDeploymentInput")
+var ihm39 = n("DeletePolicyInput")
+var iuKUp = n("DeleteRuleInput")
+var i4kXn = n("DeleteScopeInput")
+var iI4iA = n("DeleteTemplateInput")
+var iRAG1 = n("GenerateRuleConfigurationRequest")
+var iAQod = n("GenerateRuleConfigurationResponse")
+var ib7Vb = n("GetAdminAccountRequest")
+var iWrh6 = n("GetAdminAccountResponse")
+var ij3dT = n("GetDeploymentInput")
+var irGqI = n("GetDeploymentOutput")
+var ilpzs = n("GetPolicyInput")
+var iC1Vr = n("GetPolicyOutput")
+var iuOph = n("GetRuleInput")
+var iVr2t = n("GetRuleOutput")
+var ig2xk = n("GetScopeInput")
+var ilVhf = n("GetScopeOutput")
+var ixPPk = n("GetTemplateInput")
+var iS5QH = n("GetTemplateOutput")
+var irfZN = n("ListAdminAccountsRequest")
+var iJiOQ = n("ListAdminAccountsResponse")
+var iOKqe = n("ListAggregateResourceSynchronizationStatusesInput")
+var iaj2R = n("ListAggregateResourceSynchronizationStatusesOutput")
+var i93YD = n("ListDeploymentsInput")
+var iHdij = n("ListDeploymentSnapshotsInput")
+var ifNVq = n("ListDeploymentSnapshotsOutput")
+var iWBAd = n("ListDeploymentsOutput")
+var iIMpd = n("ListEntityCoveragesInput")
+var inN8T = n("ListEntityCoveragesOutput")
+var i7D4f = n("ListPoliciesInput")
+var i7R88 = n("ListPoliciesOutput")
+var ilCr2 = n("ListPolicySnapshotsInput")
+var iGonE = n("ListPolicySnapshotsOutput")
+var iMZv1 = n("ListProtectedResourceCoveragesInput")
+var iXi4H = n("ListProtectedResourceCoveragesOutput")
+var idXL1 = n("ListResourceAssociationsInput")
+var iTJ6g = n("ListResourceAssociationsOutput")
+var iSXWd = n("ListResourceSynchronizationStatusesInput")
+var i6F3Y = n("ListResourceSynchronizationStatusesOutput")
+var iUhFz = n("ListRulesInput")
+var is8Uk = n("ListRuleSnapshotsInput")
+var iiUWo = n("ListRuleSnapshotsOutput")
+var igufS = n("ListRulesOutput")
+var iyyJS = n("ListScopesInput")
+var iDXML = n("ListScopeSnapshotsInput")
+var iMkoW = n("ListScopeSnapshotsOutput")
+var i09m2 = n("ListScopesOutput")
+var iICp0 = n("ListTagsForResourceInput")
+var i1Zyj = n("ListTagsForResourceOutput")
+var ijhfl = n("ListTemplatesInput")
+var i1SQq = n("ListTemplateSnapshotsInput")
+var iPTr7 = n("ListTemplateSnapshotsOutput")
+var iE6G9 = n("ListTemplatesOutput")
+var ikhyL = n("PutAdminAccountRequest")
+var iWmBc = n("PutAdminAccountResponse")
+var iC116 = n("TagResourceInput")
+var iSplO = n("TagResourceOutput")
+var isgWv = n("UntagResourceInput")
+var iXYR6 = n("UntagResourceOutput")
+var ik2aF = n("UpdateDeploymentInput")
+var iqOuH = n("UpdateDeploymentOutput")
+var ix5rR = n("UpdatePolicyInput")
+var iOqbs = n("UpdatePolicyOutput")
+var ihtCu = n("UpdateRuleInput")
+var i0G29 = n("UpdateRuleOutput")
+var infGm = n("UpdateScopeInput")
+var i9ms2 = n("UpdateScopeOutput")
+var i3x0U = n("UpdateTemplateInput")
+var iu4Zg = n("UpdateTemplateOutput")
+var pString = p("String")
+var pUnit = p("Unit")
+var pBoolean = p("Boolean")
+var pInteger = p("Integer")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/deployments",
+	Code: 201}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/deployments/{deploymentIdentifier}/snapshots",
+	Code: 201}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/policies",
+	Code: 201}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/policies/{policyIdentifier}/snapshots",
+	Code: 201}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/rules",
+	Code: 201}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/rules/{ruleIdentifier}/snapshots",
+	Code: 201}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/scopes",
+	Code: 201}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/scopes/{scopeIdentifier}/snapshots",
+	Code: 201}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/templates",
+	Code: 201}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/templates/{templateIdentifier}/snapshots",
+	Code: 201}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/admin-account/{accountId}",
+	Code: 204}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/deployments/{deploymentIdentifier}",
+	Code: 204}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/policies/{policyIdentifier}",
+	Code: 204}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/rules/{ruleIdentifier}",
+	Code: 204}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/scopes/{scopeIdentifier}",
+	Code: 204}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/templates/{templateIdentifier}",
+	Code: 204}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/GenerateRuleConfiguration",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/admin-account/{accountId}",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/deployments/{deploymentIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/policies/{policyIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/rules/{ruleIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/scopes/{scopeIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/templates/{templateIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/admin-accounts",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/aggregate-sync-statuses",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/deployments",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/deployments/{deploymentIdentifier}/snapshots",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/resource-coverage/entities",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/policies",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/policies/{policyIdentifier}/snapshots",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/resource-coverage/protected-resources",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/resource-associations",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/resource-sync-statuses",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/rules",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/rules/{ruleIdentifier}/snapshots",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/scopes",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/scopes/{scopeIdentifier}/snapshots",
+	Code: 200}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/templates",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/templates/{templateIdentifier}/snapshots",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/admin-account",
+	Code: 200}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 204}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/deployments/{deploymentIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/policies/{policyIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/rules/{ruleIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/scopes/{scopeIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/templates/{templateIdentifier}",
+	Code: 200}}, DirectMask: 0x2}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "synchronizationStatus"}}, DirectMask: 0x10}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "entityArn"}}, DirectMask: 0x10}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceOwnerAccountId"}}, DirectMask: 0x10}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceArn"}}, DirectMask: 0x10}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "entityType"}}, DirectMask: 0x10}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceIdentifier"}}, DirectMask: 0x10}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "deploymentIdentifier"}}, DirectMask: 0x10}
+var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "templateOwner"}}, DirectMask: 0x10}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var mrhKV = l(&seVOu)
+var mMQWz = l(&sSiUb, &s8Qiq, &sonDx)
+var me5n1 = l(&s9Uku)
+var m7V3s = l(&scZuf)
+var mgqQa = l(&sZiFB, &s1wIB, &s6cRn)
+var m8e9U = l(&s8u1e)
+var mQtvW = l(&s26BK, &sq2Wo)
+var m0gW0 = l(&sxOVv, &sfcnl, &sMCmD, &sDyaL)
+var mmJ5k = l(&sWRFV, &sGVZl)
+var m7OXh = l(&sQWh8, &sWxsz, &sGFgh, &s0u3d)
+var mNaN6 = l(&sbvCH)
+var mA3KC = l(&s61qv, &sQbPv)
+var mVJRS = l(&shLfS, &sEnee)
+var mMxJz = l(&swAOb, &sM9rM, &sVZ5y)
+var mcClP = l(&smHEO, &szSgY, &sr4xi)
+var mh075 = l(&siEXH, &sQMVw)
+var m693l = l(&sOwMC, &s0DMH)
+var mRDY6 = l(&sbt5T, &smbWN)
+var mK0KK = l(&smBf7, &szpbr)
+var mqDJv = l(&sgJoZ)
+var me88B = l(&sltPf)
+var mvhq9 = l(&s2IgY)
+var m1REb = l(&skah3)
+var m4SnZ = l(&sR1Ty)
+var mz8P4 = l(&sdAX0)
+var mNE7J = l(&sycuV)
+var mEtiT = l(&sAIcM, &seepD)
+var mqT8Y = l(&sZMCp, &sdF1i, &sEbzm)
+var mw6d2 = l(&suofO)
+var mrXRE = l(&sXdI4, &suFRI, &srLQn)
+var mYWVz = l(&sorxw, &sczYb)
+var m9MUv = l(&seau6, &sAIMV, &sIWnW)
+var mj6ur = l(&sQWeC)
+var m6RCV = l(&sbQbZ)
+var mGYTA = l(&sryy9, &sItjQ, &sEXwm)
+var mNMfk = l(&suEF0)
+var mIfJI = l(&sCeXF)
+var mFEvA = l(&sFna6)
+var mEAG6 = l(&sxuUa, &sr9X0, &sinip, &sNCB3, &sKdwJ, &sC08A, &sFp49)
+var mUuvp = l(&sAmhW)
+var mzJ7b = l(&syGKb, &s6lt9, &sYopw)
+var mf5lM = l(&sfeaS)
+var mB6xH = l(&stllW, &sGGm1, &s1wcU)
+var mkBl0 = l(&sIaSl, &smmCo, &sasnt)
+var mLRjZ = l(&sYf4i, &sRgHM, &sCQmJ)
+var mghNI = l(&ssgZ0, &sgUOC, &s8B1Z)
+var mgJkG = l(&sdHzD)
+var miveH = l(&sfCob, &sHc5m)
+var mw1MU = l(&sFXmQ)
+var mVU4c = l(&sqpPy, &s4TnR, &simbQ, &sam5a, &sR780, &s2y9T)
+var mWRfA = l(&sRmNS, &sFGPa, &s2ydZ)
+var m3rLx = l(&sntve)
+var mHOlr = l(&sTeoY, &sGerj)
+var m13cx = l(&sl5bP, &sJk9K, &sne7a)
+var mBnvg = l(&s0eMZ)
+var mKc4p = l(&sbevF)
+var m1gjB = l(&sARIP)
+var mzCWr = l(&siTWl, &sreux)
+var mTMve = l(&sxOst)
+var mTij4 = l(&se7CO, &sLnTu)
+var mB7wm = l(&sbPsF, &suW61)
+var mPkMm = l(&soHyr, &stxfo, &sWVwb, &s5kOz)
+var mg8Qd = l(&stSJe, &ssUk9, &sS4Je)
+var mYgwU = l(&sGcqb)
+var meb35 = l(&sdj7w)
+var mz3El = lh(&hz3El, &sXzLW, &sra2t, &swHfE, &s8WIg, &sImw8, &sbt3T, &ssR5H, &sV9Ps, &sVs0d)
+var mVYWU = l(&sEgPk)
+var mCxtS = l(&slbh8, &sW36F, &s8VAq)
+var mrEj2 = l(&sqent, &sYhtD)
+var m0NZF = l(&s9ZTm, &skl0R)
+var m2wrj = l(&sl0QT)
+var mVljc = l(&s3mQQ, &seH6w)
+var mCly4 = l(&sgnsa)
+var mbkpm = lh(&hbkpm, &srrIJ, &smAou, &s0ga0, &sA6Rm, &sihco, &sUzrQ, &sRIdc, &sS4bQ, &sMXFo)
+var mptGu = l(&sCroG)
+var mTJRK = l(&spu5P, &spWTP)
+var mjfcX = l(&s3x4n, &smQaV, &sHY2I, &sClhd)
+var mJiab = l(&sMR1J)
+var mvunP = l(&szfzD, &sZmpz, &sG52Y)
+var mqzqr = l(&sUrgo, &sYA1F, &s9F3A)
+var msGBd = l(&sg4ox, &srifF)
+var mr0AV = l(&s6nPg, &spzyw)
+var mT7Vz = lh(&hT7Vz, &sS0Tl, &scP55, &sr5u6, &slsKC, &sUUhK, &sy0PD, &soikH, &sJgoS, &sAHda)
+var mnMDL = l(&sgEo7)
+var m7i0o = lh(&h7i0o, &sletW, &sxY5Z, &sA0rZ, &s9y1O, &siWGj, &sbqAv, &sICJV, &s7z6E, &seYk8)
+var mTs3C = l(&sZTui, &sIf66)
+var mxrYB = l(&sNeDd)
+var moiFh = l(&sEYi6)
+var m0uSj = lh(&h0uSj, &sb014, &swrJu, &sE4uK, &scEj2, &sUZ7o, &srIBS, &sC2yw, &saBQi, &sYad1)
+var mSXzu = l(&seRq2)
+var mHlDO = l(&sawm3, &sG8nl)
+var mo9Op = l(&spmoq, &sSkCx)
+var mOdPl = l(&sNnNF, &snfU9)
+var mtDlI = l(&sGBeF)
+var mKr0G = l(&svFCe)
+var mZPaF = l(&s8rSZ, &soQtW, &sB5Uf, &s8Mht, &sphjh, &sCU4E, &sq3cO)
+var mrNiW = l(&sdzaR, &smbBh, &sTww8, &sSVmG, &sMoFa, &sde9l, &spXRJ, &sZCcS)
+var mcLRk = l(&sQzKc)
+var m0a0b = l(&sqpX5, &sIfFT, &scihz, &se4zS, &ss6ug)
+var mHHFt = l(&sv3Nx, &smzCC, &sHNZZ, &sgiRZ, &suv3i)
+var mywKk = l(&slNco, &sqDxi)
+var mKS5N = l(&sLrF6)
+var m5fqj = l(&sitSt, &sSF18)
+var m6iPM = l(&sa3Dc, &sdWdf, &s1GJm, &sTiKe)
+var mfcN9 = l(&srXvR, &sHOp4)
+var mItvE = l(&sb50j)
+var mQy3t = l(&stYoj)
+var mMg2r = l(&soqe4, &sM82Q, &sPDBo)
+var mB7IJ = l(&suv5f)
+var m3suJ = l(&sKVhH, &sC7qN)
+var mC7qp = l(&sebA9)
+var mPpRm = l(&sAvGq)
+var mruBJ = l(&sPtpn, &suf0j)
+var miXs4 = l(&sViGK, &s1Sti)
+var mWZrf = l(&s08Iw, &sMzI9)
+var m9t5S = lh(&h9t5S, &sNm2G, &sSzoJ, &sW6n1, &ssuyG, &sW3bb, &s2a3f, &sqVV7, &sSXV6, &smJH8)
+var mfOWT = l(&sdrgl)
+var mOkKV = l(&sJb8b, &szMF9)
+var mOfYK = l(&sCVAt, &spjkU, &sgzqr)
+var maupK = l(&sAgyP, &sfV2R)
+var min10 = l(&sfRly)
+var mKUWJ = l(&skWR2, &sY0BF, &saUct)
+var mxIak = l(&sk9Jw, &soLsL)
+var mWNGa = lh(&hWNGa, &sD6fG, &syTkO, &sKiXe, &st60u, &s6PMO, &s5CPQ, &sHAYh, &sSSTD, &sD7Lv, &sMXsx)
+var mJsEZ = l(&swIpZ)
+var mRJcQ = l(&sxUyM, &se4By, &sZ7Td, &sR0W8, &sQxWG, &srovw, &sS8yW, &s8enh)
+var mWtjP = lh(&hWtjP, &sj6KQ, &s4Nl7, &sxIUp, &s8roQ, &s9PK4, &stEGu, &sVPvr, &ss2CC, &sn0N7, &sD0Ev, &s0W1T, &sngur, &sIrvS, &sa7f6, &swtov)
+var mqsLr = l(&sr4kA, &sD4M7, &sgYFg)
+var m9bQx = lh(&h9bQx, &sK1XZ, &srGsg, &slc02, &sWfTm, &sgKy6, &sbV89, &sTUFs, &sA1s7, &sU8qF, &sdO6j, &s1LlU, &sI0N5, &sPdNj)
+var mz6wq = lh(&hz6wq, &slSUr, &sbTSw, &sEdgJ, &sr2mX, &sJRb0, &sQXKN, &sfppC, &sO2uK, &s4JOy)
+var m1V8o = lh(&h1V8o, &s6PvY, &szGRg, &sSBGf, &s5l1G, &sUBNG, &sRF2H, &sqf6G, &smei6, &sy4zt, &sRaKy, &sbXZC, &snTnx, &sUQzC, &sj0B8)
+var mgPjx = l(&sKzpL, &sQ0qM, &snkHT)
+var mtquK = lh(&htquK, &sX6aI, &sj74q, &sr5Dt, &sTepY, &sSg8Q, &s2h8q, &sgcb4, &s0xhn, &srv0I, &smX6h, &sA3yX, &scb8X, &s11Ly, &sKr45)
+var mAHoD = l(&sw9rZ, &sPkbj, &sCmFX, &sbOOw, &su672, &sUFGP, &sJ3fQ, &skzVw)
+var mp7ZC = lh(&hp7ZC, &sDEUe, &sQzXw, &sDEEY, &s6qLv, &soiDN, &sUnY5, &swFXv, &syBrC, &sYagy, &s3wyA, &sgKii, &sepzS, &sm9Zh)
+var mAlRu = l(&s1YHR, &sIRjG, &s4MGb)
+var m5koY = lh(&h5koY, &sZreG, &siNBX, &shl3x, &s2F9h, &swUoW, &sZGX5, &sLffz, &sZcwP, &sMBei, &shKbB, &sg8X7, &sYP4m, &sLwUx)
+var m9X5Q = l(&skOHP, &sUh5z, &s8c1w, &sXE6F, &sJvpO, &sOH59, &sethH)
+var mApco = lh(&hApco, &sArFV, &sp0KY, &sVdFS, &shzMm, &sFwwV, &sU9J1, &scSE0, &spd62, &sVXaZ, &s73uX, &s2mKK, &sWva7)
+var meNNn = l(&s77KL, &s4KLi, &s6Lge)
+var mc2N3 = lh(&hc2N3, &skEFL, &siiWu, &snrxq, &sS38H, &sGuj2, &sNsQe, &sH9xf, &sadhA, &sPxlH, &sLFhY, &sEqpX, &sNWGQ)
+var mDDJv = l(&sg0dd, &s4RIr, &s8nRC, &sN04U, &sPLSv, &s6eBq, &sHZgi)
+var mqWAS = lh(&hqWAS, &sRPdf, &scaVr, &sKyfW, &sWD4C, &sPT4M, &sFECF, &s5HxH, &smPdF, &sspDv, &sXUSg, &ssm8q, &shBgJ)
+var m1o09 = l(&s2Lwk, &sulw7, &stqqK)
+var mtsPq = lh(&htsPq, &stcUX, &suUL0, &sivsP, &sX0El, &sLbLT, &sALTd, &s9ctK, &sk48X, &syeW0, &snZTH, &sVPvC, &svqlx)
+var m23SK = l(&sKdo1)
+var mKWU9 = l(&srOX9)
+var mhm39 = l(&sQ5Ea)
+var muKUp = l(&smhCv)
+var m4kXn = l(&sU45R)
+var mI4iA = l(&s62N3)
+var mRAG1 = l(&so1ay, &sMS4k, &smeQm, &s04j0, &svjqc, &slojw)
+var mAQod = l(&spGHn, &sp18y)
+var mb7Vb = l(&sFzk1)
+var mWrh6 = l(&sNvMw)
+var mj3dT = l(&scewo)
+var mrGqI = lh(&hrGqI, &sMVBG, &sFULg, &szWRn, &sbmsL, &skeEX, &s0WJy, &sbY6a, &sHFTO, &s8CT1, &sSJ73, &sMhCW, &s1pxn, &swqpE, &sqvWt, &s5Fwa)
+var mlpzs = l(&suy2T)
+var mC1Vr = lh(&hC1Vr, &sIg6h, &sGVQD, &sAabE, &s1FzU, &sacy1, &soh1v, &sUO4V, &sQoHM, &sbvjw, &srbk9, &sJOKx, &sPX4p, &sFSOr, &sSAUb)
+var muOph = l(&sCrQw)
+var mVr2t = lh(&hVr2t, &sNg6r, &sIomB, &sxY3t, &sxyrL, &soQ65, &s7hE0, &sBNmK, &sNfBh, &sKCoD, &s52Ol, &sBLXa, &sBByl, &sIFFo)
+var mg2xk = l(&sZEOA)
+var mlVhf = lh(&hlVhf, &snjDs, &spNvQ, &shS1j, &szPWd, &sfJIF, &sJarg, &sDvRt, &srOl8, &sMwqU, &sXPD4, &sGyIi, &sExba)
+var mxPPk = l(&smSkO)
+var mS5QH = lh(&hS5QH, &sx50O, &sOzDu, &sxrnY, &swbdu, &sWyGL, &sMU10, &sWdf7, &sqATL, &sM32P, &sqVrY, &sHvoP, &s8Kud)
+var mrfZN = l(&sRYKe, &sZT8M)
+var mJiOQ = l(&sRU9O, &s2DqQ)
+var mOKqe = l(&sIIGz, &sFXD6, &sZJpf)
+var maj2R = l(&swmAb, &sIgWk)
+var m93YD = l(&sffij, &sKwpZ, &swqtp)
+var mHdij = l(&sIM4t, &sSXPX, &sQPib)
+var mfNVq = l(&sY8M3, &slBgm)
+var mWBAd = l(&snhy9, &sXv4G)
+var mIMpd = l(&sucic, &sEjh5, &sYd6S, &s55Xv)
+var mnN8T = l(&sKJxg, &sLYmX)
+var m7D4f = l(&sLKhx, &s6U74, &sPuuy)
+var m7R88 = l(&sSATd, &sISht)
+var mlCr2 = l(&sbU8E, &sQGAQ, &sn0im)
+var mGonE = l(&srE1g, &stp4B)
+var mMZv1 = l(&se1Lf, &sFLtQ, &sQvoq, &s3Qwg)
+var mXi4H = l(&sznLR, &sqzMC)
+var mdXL1 = l(&shV51, &sOsfZ, &sb9XY)
+var mTJ6g = l(&sElpc, &s7Oy8)
+var mSXWd = l(&sXmH4, &smq11, &slUzF, &sb04m)
+var m6F3Y = l(&sfrFj, &sO3Wb)
+var mUhFz = l(&sj0Uz, &sEn20, &s79Hj)
+var ms8Uk = l(&sqZkj, &sJmo1, &sH0yC)
+var miUWo = l(&soqka, &s0WrS)
+var mgufS = l(&s03yZ, &sTRrb)
+var myyJS = l(&sg94E, &sob2Q, &senL3)
+var mDXML = l(&sTesA, &syB2H, &s4Jbp)
+var mMkoW = l(&s6GtU, &s4cGO)
+var m09m2 = l(&sMDUN, &s5cQk)
+var mICp0 = l(&sbcjk)
+var m1Zyj = l(&s1hHY)
+var mjhfl = l(&sQBg8, &sfQmb, &sbDtH, &scRee)
+var m1SQq = l(&s35u6, &sY8af, &se9rx)
+var mPTr7 = l(&sfcCt, &su0PF)
+var mE6G9 = l(&sHvFK, &s6pAK)
+var mkhyL = l(&sJ3AP, &sP4oz, &soEC9)
+var mWmBc = l(&sO7oA)
+var mC116 = l(&ssAPj, &sYvO8)
+var msgWv = l(&sra5Z, &stH3x)
+var mk2aF = l(&sFfVQ, &sLJvL, &szzqj, &sXcXD, &s8ggO, &spToQ, &sA0uK, &saqhl)
+var mqOuH = lh(&hqOuH, &se6tn, &sLNkO, &sFyoR, &sLzjN, &srWXk, &s5YLy, &smLwT, &skBet, &sOtmQ, &sO49K, &sytWx, &sYaXN, &s7L8n, &shV2R, &sSHMl)
+var mx5rR = l(&sKwpp, &sIHin, &sOZBX, &s8SZP, &sVzuj, &sOWvX, &sHR1y, &sXpKI)
+var mOqbs = lh(&hOqbs, &s01Yk, &skFPu, &saVPd, &sNDqB, &sODHW, &spPT8, &sHojb, &sU0Kx, &s3Kz6, &s0Ngl, &sWS2J, &sq8nL, &sqHaR, &s0a7Y)
+var mhtCu = l(&s96ZN, &s89Bn, &sjb8Q, &soGpY, &ssNOY, &s4d1t, &saiOD)
+var m0G29 = lh(&h0G29, &s94f3, &sEVMs, &sMNiX, &sblFZ, &s1doO, &sK06V, &sfi5c, &sTFsp, &sdbyL, &sdxvw, &s6gZo, &sdZpM, &ssU9k)
+var mnfGm = l(&s9Lo2, &sk8jI, &siEwY, &sjd71, &svIas, &sNNLr)
+var m9ms2 = lh(&h9ms2, &sGJ8x, &smCGg, &su9s4, &snAvL, &stBAE, &sXclR, &swSeY, &siujO, &sh6ef, &sLNJM, &sjFUM, &sOHV1)
+var m3x0U = l(&shS3Y, &s1nHW, &s1y1J, &sbGGB, &sIOnm, &s1Gcn)
+var mu4Zg = lh(&hu4Zg, &snMca, &sD2P1, &sCZA0, &stSZs, &sz1JE, &sDYbx, &snJd7, &sC9AT, &sgcLf, &siGay, &sdu66, &sUy4Y)
+
+var hz3El = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 2, 0, 0, 4, 0, 0, 0, 0, 8, 1, 0, 0, 3, 7,
+	6, 0, 0, 0, 0, 0, 0, 9,
+}}
+var hbkpm = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	5, 8, 0, 0, 1, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 3, 0, 2, 0,
+	0, 0, 6, 0, 7, 0, 0, 0,
+}}
+var hT7Vz = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	3, 1, 0, 2, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 4, 0, 0, 0, 6, 9, 5, 0, 7, 0,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var h7i0o = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 3, 0, 0, 0, 8, 0, 0, 0, 2, 4,
+	5, 1, 6, 0, 0, 7, 0, 0,
+}}
+var h0uSj = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 0, 1, 0, 0, 0, 0, 7, 0, 0, 0, 6, 0, 3, 0, 0, 0, 0, 0, 2, 0, 4,
+	8, 5, 0, 0, 0, 0, 0, 9,
+}}
+var h9t5S = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 4, 0, 8, 9, 0, 0, 6, 0, 5, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+	0, 0, 0, 3, 0, 0, 0, 7,
+}}
+var hWNGa = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 5, 0, 6, 2, 0, 0, 0, 0, 0, 10, 8, 0, 0, 3, 0, 0, 9, 0, 0, 0, 0, 0, 0,
+	0, 1, 0, 0, 0, 0, 4, 7,
+}}
+var hWtjP = smithy.MemberHash{Seed: 290, Slots: []uint16{
+	0, 11, 7, 2, 10, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 6, 1, 14, 0, 0, 0, 0, 15,
+	0, 0, 8, 13, 12, 3, 5, 9,
+}}
+var h9bQx = smithy.MemberHash{Seed: 83, Slots: []uint16{
+	0, 0, 4, 11, 12, 13, 7, 10, 0, 0, 0, 5, 0, 0, 0, 0, 6, 0, 3, 0, 0, 2, 0, 0,
+	0, 0, 0, 1, 0, 8, 0, 9,
+}}
+var hz6wq = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	1, 0, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 3, 0, 0, 5, 2, 0,
+	0, 7, 6, 0, 0, 8, 0, 0,
+}}
+var h1V8o = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 9, 0, 0, 8, 2, 0, 0, 5, 0, 0, 7, 0, 6, 1, 0, 4, 3, 12,
+	11, 0, 13, 0, 0, 10, 0, 14,
+}}
+var htquK = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 9, 0, 0, 8, 2, 0, 0, 5, 0, 0, 7, 0, 6, 1, 0, 4, 3, 12,
+	11, 0, 13, 0, 0, 10, 0, 14,
+}}
+var hp7ZC = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 0, 1, 0, 10, 0, 7, 9, 0, 0, 6, 8, 0, 3, 0, 0, 0, 0, 0, 2, 0, 4,
+	12, 5, 0, 0, 0, 11, 0, 13,
+}}
+var h5koY = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 0, 1, 0, 10, 0, 7, 9, 0, 0, 6, 8, 0, 3, 0, 0, 0, 0, 0, 2, 0, 4,
+	12, 5, 0, 0, 0, 11, 0, 13,
+}}
+var hApco = smithy.MemberHash{Seed: 23, Slots: []uint16{
+	0, 0, 11, 0, 0, 10, 0, 3, 0, 0, 6, 0, 0, 0, 5, 0, 8, 7, 0, 0, 9, 0, 0, 0,
+	0, 12, 4, 0, 1, 0, 0, 2,
+}}
+var hc2N3 = smithy.MemberHash{Seed: 23, Slots: []uint16{
+	0, 0, 11, 0, 0, 10, 0, 3, 0, 0, 6, 0, 0, 0, 5, 0, 8, 7, 0, 0, 9, 0, 0, 0,
+	0, 12, 4, 0, 1, 0, 0, 2,
+}}
+var hqWAS = smithy.MemberHash{Seed: 54, Slots: []uint16{
+	10, 0, 0, 0, 12, 0, 0, 8, 0, 0, 0, 7, 11, 0, 2, 0, 9, 4, 0, 0, 0, 0, 3, 0,
+	0, 5, 0, 1, 6, 0, 0, 0,
+}}
+var htsPq = smithy.MemberHash{Seed: 54, Slots: []uint16{
+	10, 0, 0, 0, 12, 0, 0, 8, 0, 0, 0, 7, 11, 0, 2, 0, 9, 4, 0, 0, 0, 0, 3, 0,
+	0, 5, 0, 1, 6, 0, 0, 0,
+}}
+var hrGqI = smithy.MemberHash{Seed: 290, Slots: []uint16{
+	0, 11, 7, 2, 10, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 6, 1, 15, 0, 0, 0, 0, 13,
+	0, 0, 8, 14, 12, 3, 5, 9,
+}}
+var hC1Vr = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 9, 0, 0, 8, 2, 0, 0, 5, 0, 0, 7, 0, 6, 1, 0, 4, 3, 12,
+	11, 0, 13, 0, 0, 10, 0, 14,
+}}
+var hVr2t = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 0, 1, 0, 10, 0, 7, 9, 0, 0, 6, 8, 0, 3, 0, 0, 0, 0, 0, 2, 0, 4,
+	12, 5, 0, 0, 0, 11, 0, 13,
+}}
+var hlVhf = smithy.MemberHash{Seed: 23, Slots: []uint16{
+	0, 0, 11, 0, 0, 10, 0, 3, 0, 0, 6, 0, 0, 0, 5, 0, 8, 7, 0, 0, 9, 0, 0, 0,
+	0, 12, 4, 0, 1, 0, 0, 2,
+}}
+var hS5QH = smithy.MemberHash{Seed: 54, Slots: []uint16{
+	10, 0, 0, 0, 12, 0, 0, 8, 0, 0, 0, 7, 11, 0, 2, 0, 9, 4, 0, 0, 0, 0, 3, 0,
+	0, 5, 0, 1, 6, 0, 0, 0,
+}}
+var hqOuH = smithy.MemberHash{Seed: 290, Slots: []uint16{
+	0, 11, 7, 2, 10, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 6, 1, 14, 0, 0, 0, 0, 15,
+	0, 0, 8, 13, 12, 3, 5, 9,
+}}
+var hOqbs = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 9, 0, 0, 8, 2, 0, 0, 5, 0, 0, 7, 0, 6, 1, 0, 4, 3, 12,
+	11, 0, 13, 0, 0, 10, 0, 14,
+}}
+var h0G29 = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 0, 1, 0, 10, 0, 7, 9, 0, 0, 6, 8, 0, 3, 0, 0, 0, 0, 0, 2, 0, 4,
+	12, 5, 0, 0, 0, 11, 0, 13,
+}}
+var h9ms2 = smithy.MemberHash{Seed: 23, Slots: []uint16{
+	0, 0, 11, 0, 0, 10, 0, 3, 0, 0, 6, 0, 0, 0, 5, 0, 8, 7, 0, 0, 9, 0, 0, 0,
+	0, 12, 4, 0, 1, 0, 0, 2,
+}}
+var hu4Zg = smithy.MemberHash{Seed: 54, Slots: []uint16{
+	10, 0, 0, 0, 12, 0, 0, 8, 0, 0, 0, 7, 11, 0, 2, 0, 9, 4, 0, 0, 0, 0, 3, 0,
+	0, 5, 0, 1, 6, 0, 0, 0,
+}}
+
+var sDay4 = s(&iDay4, nil, &t1, kO, &eDay4)
+var sMPst = s(&iMPst, nil, &t2, kO, &eMPst)
+var sszvs = s(&iszvs, nil, &t3, kO, &eszvs)
+var sjUB4 = s(&ijUB4, nil, &t4, kO, &ejUB4)
+var sbkne = s(&ibkne, nil, &t5, kO, &ebkne)
+var sCGCX = s(&iCGCX, nil, &t6, kO, &eCGCX)
+var sGowF = s(&iGowF, nil, &t7, kO, &eGowF)
+var sehCu = s(&iehCu, nil, &t8, kO, &eehCu)
+var swjq2 = s(&iwjq2, nil, &t9, kO, &ewjq2)
+var sUMPu = s(&iUMPu, nil, &t10, kO, &eUMPu)
+var sF488 = s(&iF488, nil, &t11, kO, &eF488)
+var socYy = s(&iocYy, nil, &t12, kO, &eocYy)
+var ssmFW = s(&ismFW, nil, &t13, kO, &esmFW)
+var slJYD = s(&ilJYD, nil, &t14, kO, &elJYD)
+var sPc73 = s(&iPc73, nil, &t15, kO, &ePc73)
+var sQq9W = s(&iQq9W, nil, &t16, kO, &eQq9W)
+var s5weS = s(&i5weS, nil, &t17, kO, &e5weS)
+var sBAAf = s(&iBAAf, nil, &t18, kO, &eBAAf)
+var sE2Gq = s(&iE2Gq, nil, &t19, kO, &eE2Gq)
+var sj9F0 = s(&ij9F0, nil, &t20, kO, &ej9F0)
+var slBfn = s(&ilBfn, nil, &t21, kO, &elBfn)
+var sqpgv = s(&iqpgv, nil, &t22, kO, &eqpgv)
+var so39m = s(&io39m, nil, &t23, kO, &eo39m)
+var sqHbm = s(&iqHbm, nil, &t24, kO, &eqHbm)
+var shYc3 = s(&ihYc3, nil, &t25, kO, &ehYc3)
+var sFl4J = s(&iFl4J, nil, &t26, kO, &eFl4J)
+var sSth9 = s(&iSth9, nil, &t27, kO, &eSth9)
+var sdixY = s(&idixY, nil, &t28, kO, &edixY)
+var sA37y = s(&iA37y, nil, &t29, kO, &eA37y)
+var syHNm = s(&iyHNm, nil, &t30, kO, &eyHNm)
+var spOmh = s(&ipOmh, nil, &t31, kO, &epOmh)
+var snUAg = s(&inUAg, nil, &t32, kO, &enUAg)
+var sJQ7G = s(&iJQ7G, nil, &t33, kO, &eJQ7G)
+var sFPIb = s(&iFPIb, nil, &t34, kO, &eFPIb)
+var svzg0 = s(&ivzg0, nil, &t35, kO, &evzg0)
+var s72lC = s(&i72lC, nil, &t36, kO, &e72lC)
+var sj63W = s(&ij63W, nil, &t37, kO, &ej63W)
+var sM9Sf = s(&iM9Sf, nil, &t38, kO, &eM9Sf)
+var sTT5D = s(&iTT5D, nil, &t39, kO, &eTT5D)
+var szo9M = s(&izo9M, nil, &t40, kO, &ezo9M)
+var sL8J2 = s(&iL8J2, nil, &t41, kO, &eL8J2)
+var sTF9d = s(&iTF9d, nil, &t42, kO, &eTF9d)
+var sdZFM = s(&idZFM, nil, &t43, kO, &edZFM)
+var szbpW = s(&izbpW, nil, &t44, kO, &ezbpW)
+var shW3G = s(&ihW3G, nil, &t45, kO, &ehW3G)
+var sHjA7 = s(&iHjA7, nil, &t46, kO, &eHjA7)
+var sGh6z = s(&iGh6z, nil, &t47, kO, &eGh6z)
+var sSWRT = s(&iSWRT, nil, &t48, kO, &eSWRT)
+var sMpDo = s(&iMpDo, nil, nil, kV, &eMpDo)
+var srhKV = s(&irhKV, &mrhKV, &t49, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sMQWz = s(&iMQWz, &mMQWz, nil, kU, &eMQWz)
+var sSiUb = f("includeAll", &pUnit, nil, nil, kT, &eSiUb)
+var s8Qiq = f("include", &iQtvW, &mQtvW, nil, kT, &e8Qiq)
+var sonDx = f("exclude", &iQtvW, &mQtvW, nil, kT, &eonDx)
+var sB6R6 = s(&iB6R6, nil, nil, ks, &eB6R6)
+var se5n1 = s(&ie5n1, &me5n1, nil, kL, &ee5n1)
+var s9Uku = f("member", &iB6R6, nil, nil, ks, &e9Uku)
+var s7V3s = s(&i7V3s, &m7V3s, nil, kL, &e7V3s)
+var scZuf = f("member", &iB6R6, nil, nil, ks, &ecZuf)
+var sgqQa = s(&igqQa, &mgqQa, nil, kT, &egqQa)
+var sZiFB = f("accountId", &iB6R6, nil, nil, ks, &eZiFB)
+var s1wIB = f("name", &isR7g, nil, &t50, ks, &e1wIB)
+var s6cRn = f("email", &irCZ3, nil, &t50, ks, &e6cRn)
+var s8e9U = s(&i8e9U, &m8e9U, nil, kL, &e8e9U)
+var s8u1e = f("member", &igqQa, &mgqQa, nil, kT, &e8u1e)
+var sQtvW = s(&iQtvW, &mQtvW, nil, kT, &eQtvW)
+var s26BK = f("accountIds", &i7V3s, &m7V3s, nil, kL, &e26BK)
+var sq2Wo = f("organizationalUnits", &i1gjB, &m1gjB, nil, kL, &eq2Wo)
+var s0gW0 = s(&i0gW0, &m0gW0, nil, kT, &e0gW0)
+var sxOVv = f("adminAccount", &iB6R6, nil, nil, ks, &exOVv)
+var sfcnl = f("priority", &inES0, nil, nil, ki, &efcnl)
+var sMCmD = f("adminScope", &iVJRS, &mVJRS, nil, kT, &eMCmD)
+var sDyaL = f("status", &imJ5k, &mmJ5k, nil, ke, &eDyaL)
+var smJ5k = s(&imJ5k, &mmJ5k, nil, ke, &emJ5k)
+var sWRFV = f("ONBOARDED", &pUnit, nil, nil, kT, &eWRFV)
+var sGVZl = f("OFFBOARDED", &pUnit, nil, nil, kT, &eGVZl)
+var s7OXh = s(&i7OXh, &m7OXh, nil, kT, &e7OXh)
+var sQWh8 = f("accountId", &iB6R6, nil, nil, ks, &eQWh8)
+var sWxsz = f("priority", &inES0, nil, nil, ki, &eWxsz)
+var sGFgh = f("name", &icsYl, nil, &t50, ks, &eGFgh)
+var s0u3d = f("email", &iBE5R, nil, &t50, ks, &e0u3d)
+var sNaN6 = s(&iNaN6, &mNaN6, nil, kL, &eNaN6)
+var sbvCH = f("member", &i7OXh, &m7OXh, nil, kT, &ebvCH)
+var sA3KC = s(&iA3KC, &mA3KC, nil, kT, &eA3KC)
+var s61qv = f("allFirewallTypesEnabled", &pBoolean, nil, nil, kz, &e61qv)
+var sQbPv = f("firewallTypes", &igJkG, &mgJkG, nil, kL, &eQbPv)
+var snES0 = s(&inES0, nil, nil, ki, &enES0)
+var sVJRS = s(&iVJRS, &mVJRS, nil, kT, &eVJRS)
+var shLfS = f("scopeFilter", &iMxJz, &mMxJz, nil, kU, &ehLfS)
+var sEnee = f("firewallTypeScope", &iA3KC, &mA3KC, nil, kT, &eEnee)
+var sMxJz = s(&iMxJz, &mMxJz, nil, kU, &eMxJz)
+var swAOb = f("includeAll", &pUnit, nil, nil, kT, &ewAOb)
+var sM9rM = f("includeOnly", &i693l, &m693l, nil, kT, &eM9rM)
+var sVZ5y = f("excludeOnly", &i693l, &m693l, nil, kT, &eVZ5y)
+var scClP = s(&icClP, &mcClP, nil, kU, &ecClP)
+var smHEO = f("includeAll", &pUnit, nil, nil, kT, &emHEO)
+var szSgY = f("includeOnly", &iRDY6, &mRDY6, nil, kT, &ezSgY)
+var sr4xi = f("excludeOnly", &iRDY6, &mRDY6, nil, kT, &er4xi)
+var sh075 = s(&ih075, &mh075, nil, kT, &eh075)
+var siEXH = f("scopeFilter", &icClP, &mcClP, nil, kU, &eiEXH)
+var sQMVw = f("firewallTypeScope", &iA3KC, &mA3KC, nil, kT, &eQMVw)
+var s693l = s(&i693l, &m693l, nil, kT, &e693l)
+var sOwMC = f("accounts", &i8e9U, &m8e9U, nil, kL, &eOwMC)
+var s0DMH = f("organizationalUnits", &iTMve, &mTMve, nil, kL, &e0DMH)
+var sRDY6 = s(&iRDY6, &mRDY6, nil, kT, &eRDY6)
+var sbt5T = f("accounts", &ie5n1, &me5n1, nil, kL, &ebt5T)
+var smbWN = f("organizationalUnits", &iKc4p, &mKc4p, nil, kL, &embWN)
+var sK0KK = s(&iK0KK, &mK0KK, nil, kT, &eK0KK)
+var smBf7 = f("scheme", &io9Op, &mo9Op, nil, ke, &emBf7)
+var szpbr = f("ipAddressType", &i13cx, &m13cx, nil, ke, &ezpbr)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sqDJv = s(&iqDJv, &mqDJv, nil, kT, &eqDJv)
+var sgJoZ = f("policyArn", &iE8uE, nil, nil, ks, &egJoZ)
+var se88B = s(&ie88B, &me88B, nil, kL, &ee88B)
+var sltPf = f("member", &iqDJv, &mqDJv, nil, kT, &eltPf)
+var svhq9 = s(&ivhq9, &mvhq9, nil, kT, &evhq9)
+var s2IgY = f("ruleArn", &iT5Y6, nil, nil, ks, &e2IgY)
+var s1REb = s(&i1REb, &m1REb, nil, kL, &e1REb)
+var skah3 = f("member", &ivhq9, &mvhq9, nil, kT, &ekah3)
+var s4SnZ = s(&i4SnZ, &m4SnZ, nil, kT, &e4SnZ)
+var sR1Ty = f("scopeArn", &i37Jd, nil, nil, ks, &eR1Ty)
+var sz8P4 = s(&iz8P4, &mz8P4, nil, kL, &ez8P4)
+var sdAX0 = f("member", &i4SnZ, &m4SnZ, nil, kT, &edAX0)
+var sNE7J = s(&iNE7J, &mNE7J, nil, kL, &eNE7J)
+var sycuV = f("member", &iEtiT, &mEtiT, nil, kU, &eycuV)
+var sEtiT = s(&iEtiT, &mEtiT, nil, kU, &eEtiT)
+var sAIcM = f("templateArn", &iLgdn, nil, nil, ks, &eAIcM)
+var seepD = f("ruleArn", &iT5Y6, nil, nil, ks, &eeepD)
+var sqT8Y = s(&iqT8Y, &mqT8Y, nil, kT, &eqT8Y)
+var sZMCp = f("configurationName", &pString, nil, nil, ks, &eZMCp)
+var sdF1i = f("expectedValue", &pString, nil, nil, ks, &edF1i)
+var sEbzm = f("actualValue", &pString, nil, nil, ks, &eEbzm)
+var sw6d2 = s(&iw6d2, &mw6d2, nil, kL, &ew6d2)
+var suofO = f("member", &iqT8Y, &mqT8Y, nil, kT, &euofO)
+var srXRE = s(&irXRE, &mrXRE, &t51, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &pString, nil, nil, ks, &euFRI)
+var srLQn = f("resourceType", &pString, nil, nil, ks, &erLQn)
+var sYWVz = s(&iYWVz, &mYWVz, nil, ke, &eYWVz)
+var sorxw = f("IN_EFFECT", &pUnit, nil, nil, kT, &eorxw)
+var sczYb = f("SUPERSEDED", &pUnit, nil, nil, kT, &eczYb)
+var s3KHP = s(&i3KHP, nil, &t52, kt, &e3KHP)
+var s9MUv = s(&i9MUv, &m9MUv, nil, ke, &e9MUv)
+var seau6 = f("FLEXIBLE", &pUnit, nil, nil, kT, &eeau6)
+var sAIMV = f("BIDIRECTIONAL", &pUnit, nil, nil, kT, &eAIMV)
+var sIWnW = f("OUTBOUND_ONLY", &pUnit, nil, nil, kT, &eIWnW)
+var s0wPH = s(&i0wPH, nil, nil, ks, &e0wPH)
+var sj6ur = s(&ij6ur, &mj6ur, nil, kL, &ej6ur)
+var sQWeC = f("member", &ic9eP, nil, nil, ks, &eQWeC)
+var s6RCV = s(&i6RCV, &m6RCV, nil, kT, &e6RCV)
+var sbQbZ = f("enableCrossAccountVisibility", &ica18, nil, nil, kz, &ebQbZ)
+var sGYTA = s(&iGYTA, &mGYTA, nil, kT, &eGYTA)
+var sryy9 = f("firewallType", &ig8Qd, &mg8Qd, nil, ke, &eryy9)
+var sItjQ = f("policyArns", &iIfJI, &mIfJI, nil, kL, &eItjQ)
+var sEXwm = f("inScopeResourceTypes", &iFEvA, &mFEvA, nil, kL, &eEXwm)
+var sNMfk = s(&iNMfk, &mNMfk, nil, kL, &eNMfk)
+var suEF0 = f("member", &iGYTA, &mGYTA, nil, kT, &euEF0)
+var s0tVl = s(&i0tVl, nil, nil, ks, &e0tVl)
+var skEu1 = s(&ikEu1, nil, nil, ks, &ekEu1)
+var sl7SW = s(&il7SW, nil, nil, ks, &el7SW)
+var sIfJI = s(&iIfJI, &mIfJI, nil, kL, &eIfJI)
+var sCeXF = f("member", &iE8uE, nil, nil, ks, &eCeXF)
+var sFEvA = s(&iFEvA, &mFEvA, nil, kL, &eFEvA)
+var sFna6 = f("member", &iZPaF, &mZPaF, nil, ke, &eFna6)
+var sEAG6 = s(&iEAG6, &mEAG6, nil, kT, &eEAG6)
+var sxuUa = f("deploymentId", &i0tVl, nil, nil, ks, &exuUa)
+var sr9X0 = f("deploymentArn", &i0wPH, nil, nil, ks, &er9X0)
+var sinip = f("deploymentName", &il7SW, nil, nil, ks, &einip)
+var sNCB3 = f("status", &iB6xH, &mB6xH, nil, ke, &eNCB3)
+var sKdwJ = f("version", &itqDY, nil, nil, ks, &eKdwJ)
+var sC08A = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &eC08A)
+var sFp49 = f("updatedAt", &i3KHP, nil, &t53, kt, &eFp49)
+var sUuvp = s(&iUuvp, &mUuvp, nil, kL, &eUuvp)
+var sAmhW = f("member", &iEAG6, &mEAG6, nil, kT, &eAmhW)
+var szJ7b = s(&izJ7b, &mzJ7b, nil, kT, &ezJ7b)
+var syGKb = f("code", &pString, nil, nil, ks, &eyGKb)
+var s6lt9 = f("policyArn", &iE8uE, nil, nil, ks, &e6lt9)
+var sYopw = f("message", &pString, nil, nil, ks, &eYopw)
+var sf5lM = s(&if5lM, &mf5lM, nil, kL, &ef5lM)
+var sfeaS = f("member", &izJ7b, &mzJ7b, nil, kT, &efeaS)
+var saKgY = s(&iaKgY, nil, nil, ks, &eaKgY)
+var sca18 = s(&ica18, nil, nil, kz, &eca18)
+var sB6xH = s(&iB6xH, &mB6xH, nil, ke, &eB6xH)
+var stllW = f("DRAFT", &pUnit, nil, nil, kT, &etllW)
+var sGGm1 = f("ACTIVE", &pUnit, nil, nil, kT, &eGGm1)
+var s1wcU = f("DISABLED", &pUnit, nil, nil, kT, &e1wcU)
+var skBl0 = s(&ikBl0, &mkBl0, nil, ke, &ekBl0)
+var sIaSl = f("ACTIVE", &pUnit, nil, nil, kT, &eIaSl)
+var smmCo = f("DRAFT", &pUnit, nil, nil, kT, &emmCo)
+var sasnt = f("DISABLED", &pUnit, nil, nil, kT, &easnt)
+var stqDY = s(&itqDY, nil, nil, ks, &etqDY)
+var sLRjZ = s(&iLRjZ, &mLRjZ, nil, ke, &eLRjZ)
+var sYf4i = f("RETROFIT", &pUnit, nil, nil, kT, &eYf4i)
+var sRgHM = f("OVERRIDE_ASSOCIATION", &pUnit, nil, nil, kT, &eRgHM)
+var sCQmJ = f("NO_REMEDIATION", &pUnit, nil, nil, kT, &eCQmJ)
+var sghNI = s(&ighNI, &mghNI, nil, kU, &eghNI)
+var ssgZ0 = f("missingFirewall", &pString, nil, nil, ks, &esgZ0)
+var sgUOC = f("invalidFirewall", &iVU4c, &mVU4c, nil, kT, &egUOC)
+var s8B1Z = f("invalidResource", &iHOlr, &mHOlr, nil, kM, &e8B1Z)
+var sgJkG = s(&igJkG, &mgJkG, nil, kL, &egJkG)
+var sdHzD = f("member", &ig8Qd, &mg8Qd, nil, ke, &edHzD)
+var sWxYO = s(&iWxYO, nil, nil, kz, &eWxYO)
+var seXvk = s(&ieXvk, nil, nil, ks, &eeXvk)
+var siveH = s(&iiveH, &miveH, nil, kT, &eiveH)
+var sfCob = f("defaultSubnetConnectivity", &i9MUv, &m9MUv, nil, ke, &efCob)
+var sHc5m = f("subnetConnectivityOverrides", &iItvE, &mItvE, nil, kL, &eHc5m)
+var sw1MU = s(&iw1MU, &mw1MU, &t54, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sVU4c = s(&iVU4c, &mVU4c, nil, kT, &eVU4c)
+var sqpPy = f("incorrectSingleValueConfigurations", &iw6d2, &mw6d2, nil, kL, &eqpPy)
+var s4TnR = f("missingAppendableConfigurationValues", &iw6d2, &mw6d2, nil, kL, &e4TnR)
+var simbQ = f("unexpectedAppendableConfigurationValues", &iw6d2, &mw6d2, nil, kL, &eimbQ)
+var sam5a = f("incorrectAppendableConfigurationOrder", &iw6d2, &mw6d2, nil, kL, &eam5a)
+var sR780 = f("missingMergeableConfigurationValues", &iw6d2, &mw6d2, nil, kL, &eR780)
+var s2y9T = f("unexpectedMergeableConfigurationValues", &iw6d2, &mw6d2, nil, kL, &e2y9T)
+var sWRfA = s(&iWRfA, &mWRfA, nil, kT, &eWRfA)
+var sRmNS = f("resourceId", &pString, nil, nil, ks, &eRmNS)
+var sFGPa = f("expectedValue", &pString, nil, nil, ks, &eFGPa)
+var s2ydZ = f("actualValue", &pString, nil, nil, ks, &e2ydZ)
+var s3rLx = s(&i3rLx, &m3rLx, nil, kL, &e3rLx)
+var sntve = f("member", &iWRfA, &mWRfA, nil, kT, &entve)
+var sHOlr = s(&iHOlr, &mHOlr, nil, kM, &eHOlr)
+var sTeoY = f("key", &iZPaF, &mZPaF, nil, ke, &eTeoY)
+var sGerj = f("value", &i3rLx, &m3rLx, nil, kL, &eGerj)
+var s13cx = s(&i13cx, &m13cx, nil, ke, &e13cx)
+var sl5bP = f("IPV4", &pUnit, nil, nil, kT, &el5bP)
+var sJk9K = f("DUALSTACK", &pUnit, nil, nil, kT, &eJk9K)
+var sne7a = f("DUALSTACK_WITHOUT_PUBLIC_IPV4", &pUnit, nil, nil, kT, &ene7a)
+var sDttQ = s(&iDttQ, nil, nil, kz, &eDttQ)
+var sLwCB = s(&iLwCB, nil, nil, kz, &eLwCB)
+var sy0H2 = s(&iy0H2, nil, nil, kd, &ey0H2)
+var sXYwW = s(&iXYwW, nil, nil, ki, &eXYwW)
+var sEW8R = s(&iEW8R, nil, nil, ks, &eEW8R)
+var sBnvg = s(&iBnvg, &mBnvg, nil, kT, &eBnvg)
+var s0eMZ = f("reason", &pString, nil, nil, ks, &e0eMZ)
+var soxxJ = s(&ioxxJ, nil, nil, ks, &eoxxJ)
+var s7sZe = s(&i7sZe, nil, nil, ks, &e7sZe)
+var sKc4p = s(&iKc4p, &mKc4p, nil, kL, &eKc4p)
+var sbevF = f("member", &i7sZe, nil, nil, ks, &ebevF)
+var s1gjB = s(&i1gjB, &m1gjB, nil, kL, &e1gjB)
+var sARIP = f("member", &ioxxJ, nil, nil, ks, &eARIP)
+var szCWr = s(&izCWr, &mzCWr, nil, kT, &ezCWr)
+var siTWl = f("ouId", &i7sZe, nil, nil, ks, &eiTWl)
+var sreux = f("name", &pString, nil, nil, ks, &ereux)
+var sTMve = s(&iTMve, &mTMve, nil, kL, &eTMve)
+var sxOst = f("member", &izCWr, &mzCWr, nil, kT, &exOst)
+var sTij4 = s(&iTij4, &mTij4, nil, kM, &eTij4)
+var se7CO = f("key", &ig8Qd, &mg8Qd, nil, ke, &ee7CO)
+var sLnTu = f("value", &ighNI, &mghNI, nil, kU, &eLnTu)
+var sB7wm = s(&iB7wm, &mB7wm, nil, kU, &eB7wm)
+var sbPsF = f("reasons", &iTij4, &mTij4, nil, kM, &ebPsF)
+var suW61 = f("notVisible", &iBnvg, &mBnvg, nil, kT, &euW61)
+var sE8uE = s(&iE8uE, nil, nil, ks, &eE8uE)
+var sPkMm = s(&iPkMm, &mPkMm, nil, kT, &ePkMm)
+var soHyr = f("remediationEnabled", &iS9rV, nil, nil, kz, &eoHyr)
+var stxfo = f("resourcesCleanUp", &ie2tk, nil, nil, kz, &etxfo)
+var sWVwb = f("wafConfig", &ixIak, &mxIak, nil, kT, &eWVwb)
+var s5kOz = f("igwFirewallConfig", &iiveH, &miveH, nil, kT, &e5kOz)
+var sg8Qd = s(&ig8Qd, &mg8Qd, nil, ke, &eg8Qd)
+var stSJe = f("WAF", &pUnit, nil, nil, kT, &etSJe)
+var ssUk9 = f("SHIELD_ADVANCED", &pUnit, nil, nil, kT, &esUk9)
+var sS4Je = f("IGW_FIREWALL", &pUnit, nil, nil, kT, &eS4Je)
+var sIkLb = s(&iIkLb, nil, nil, ks, &eIkLb)
+var svnhA = s(&ivnhA, nil, nil, ks, &evnhA)
+var s6xO3 = s(&i6xO3, nil, nil, ks, &e6xO3)
+var sYgwU = s(&iYgwU, &mYgwU, nil, kT, &eYgwU)
+var sGcqb = f("policyIdentifier", &ivnhA, nil, nil, ks, &eGcqb)
+var seb35 = s(&ieb35, &meb35, nil, kL, &eeb35)
+var sdj7w = f("member", &iYgwU, &mYgwU, nil, kT, &edj7w)
+var sz3El = s(&iz3El, &mz3El, nil, kT, &ez3El)
+var sXzLW = f("policyId", &iIkLb, nil, nil, ks, &eXzLW)
+var sra2t = f("policyArn", &iE8uE, nil, nil, ks, &era2t)
+var swHfE = f("policyName", &i6xO3, nil, nil, ks, &ewHfE)
+var s8WIg = f("status", &iB6xH, &mB6xH, nil, ke, &e8WIg)
+var sImw8 = f("version", &itqDY, nil, nil, ks, &eImw8)
+var sbt3T = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &ebt3T)
+var ssR5H = f("firewallType", &ig8Qd, &mg8Qd, nil, ke, &esR5H)
+var sV9Ps = f("priority", &i4Jsi, nil, nil, ki, &eV9Ps)
+var sVs0d = f("updatedAt", &i3KHP, nil, &t53, kt, &eVs0d)
+var sVYWU = s(&iVYWU, &mVYWU, nil, kL, &eVYWU)
+var sEgPk = f("member", &iz3El, &mz3El, nil, kT, &eEgPk)
+var s4Jsi = s(&i4Jsi, nil, nil, ki, &e4Jsi)
+var sS9rV = s(&iS9rV, nil, nil, kz, &eS9rV)
+var sCxtS = s(&iCxtS, &mCxtS, nil, kT, &eCxtS)
+var slbh8 = f("issueType", &pString, nil, nil, ks, &elbh8)
+var sW36F = f("message", &pString, nil, nil, ks, &eW36F)
+var s8VAq = f("correctiveAction", &pString, nil, nil, ks, &e8VAq)
+var srEj2 = s(&irEj2, &mrEj2, nil, kM, &erEj2)
+var sqent = f("key", &ig8Qd, &mg8Qd, nil, ke, &eqent)
+var sYhtD = f("value", &iCxtS, &mCxtS, nil, kT, &eYhtD)
+var s0NZF = s(&i0NZF, &m0NZF, nil, kU, &e0NZF)
+var s9ZTm = f("issues", &irEj2, &mrEj2, nil, kM, &e9ZTm)
+var skl0R = f("notVisible", &iBnvg, &mBnvg, nil, kT, &ekl0R)
+var s2wrj = s(&i2wrj, &m2wrj, nil, kL, &e2wrj)
+var sl0QT = f("member", &ic9eP, nil, nil, ks, &el0QT)
+var sVljc = s(&iVljc, &mVljc, nil, kT, &eVljc)
+var s3mQQ = f("arn", &ic9eP, nil, nil, ks, &e3mQQ)
+var seH6w = f("resourceType", &iHHFt, &mHHFt, nil, ke, &eeH6w)
+var sCly4 = s(&iCly4, &mCly4, nil, kL, &eCly4)
+var sgnsa = f("member", &iVljc, &mVljc, nil, kT, &egnsa)
+var sbkpm = s(&ibkpm, &mbkpm, nil, kT, &ebkpm)
+var srrIJ = f("resourceArn", &ic9eP, nil, nil, ks, &errIJ)
+var smAou = f("entityType", &iHHFt, &mHHFt, nil, ke, &emAou)
+var s0ga0 = f("entityArn", &ic9eP, nil, nil, ks, &e0ga0)
+var sA6Rm = f("resourceOwnerAccountId", &iB6R6, nil, nil, ks, &eA6Rm)
+var sihco = f("resourceType", &iZPaF, &mZPaF, nil, ke, &eihco)
+var sUzrQ = f("firewallType", &ig8Qd, &mg8Qd, nil, ke, &eUzrQ)
+var sRIdc = f("coverageStatus", &iYWVz, &mYWVz, nil, ke, &eRIdc)
+var sS4bQ = f("deploymentArns", &ij6ur, &mj6ur, nil, kL, &eS4bQ)
+var sMXFo = f("updatedAt", &i3KHP, nil, &t53, kt, &eMXFo)
+var sptGu = s(&iptGu, &mptGu, nil, kL, &eptGu)
+var sCroG = f("member", &ibkpm, &mbkpm, nil, kT, &eCroG)
+var sTJRK = s(&iTJRK, &mTJRK, nil, kU, &eTJRK)
+var spu5P = f("tags", &i5fqj, &m5fqj, nil, kM, &epu5P)
+var spWTP = f("albConfig", &iK0KK, &mK0KK, nil, kT, &epWTP)
+var sPXC9 = s(&iPXC9, nil, nil, ks, &ePXC9)
+var sjfcX = s(&ijfcX, &mjfcX, nil, kU, &ejfcX)
+var s3x4n = f("criteria", &iTJRK, &mTJRK, nil, kU, &e3x4n)
+var smQaV = f("and", &iJiab, &mJiab, nil, kL, &emQaV)
+var sHY2I = f("or", &iJiab, &mJiab, nil, kL, &eHY2I)
+var sClhd = f("not", &ijfcX, nil, nil, kU, &eClhd)
+var sJiab = s(&iJiab, &mJiab, nil, kL, &eJiab)
+var sMR1J = f("member", &ijfcX, nil, nil, kU, &eMR1J)
+var svunP = s(&ivunP, &mvunP, &t55, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &pString, nil, nil, ks, &eZmpz)
+var sG52Y = f("resourceType", &pString, nil, nil, ks, &eG52Y)
+var se2tk = s(&ie2tk, nil, nil, kz, &ee2tk)
+var sqzqr = s(&iqzqr, &mqzqr, nil, kT, &eqzqr)
+var sUrgo = f("includeAll", &pBoolean, nil, nil, kz, &eUrgo)
+var sYA1F = f("include", &ir0AV, &mr0AV, nil, kT, &eYA1F)
+var s9F3A = f("exclude", &ir0AV, &mr0AV, nil, kT, &e9F3A)
+var ssGBd = s(&isGBd, &msGBd, nil, kM, &esGBd)
+var sg4ox = f("key", &iZPaF, &mZPaF, nil, ke, &eg4ox)
+var srifF = f("value", &iqzqr, &mqzqr, nil, kT, &erifF)
+var sr0AV = s(&ir0AV, &mr0AV, nil, kT, &er0AV)
+var s6nPg = f("explicitArns", &i2wrj, &m2wrj, nil, kL, &e6nPg)
+var spzyw = f("expression", &ijfcX, &mjfcX, nil, kU, &epzyw)
+var sT7Vz = s(&iT7Vz, &mT7Vz, nil, kT, &eT7Vz)
+var sS0Tl = f("synchronizationStatus", &iMg2r, &mMg2r, nil, ke, &eS0Tl)
+var scP55 = f("accountId", &iB6R6, nil, nil, ks, &ecP55)
+var sr5u6 = f("resourceArn", &ic9eP, nil, nil, ks, &er5u6)
+var slsKC = f("deploymentArn", &i0wPH, nil, nil, ks, &elsKC)
+var sUUhK = f("resourceType", &i7i0o, &m7i0o, nil, ke, &eUUhK)
+var sy0PD = f("updatedAt", &i3KHP, nil, &t53, kt, &ey0PD)
+var soikH = f("outOfSyncReasons", &iB7wm, &mB7wm, nil, kU, &eoikH)
+var sJgoS = f("remediationIssues", &i0NZF, &m0NZF, nil, kU, &eJgoS)
+var sAHda = f("evaluatedAt", &i3KHP, nil, &t53, kt, &eAHda)
+var snMDL = s(&inMDL, &mnMDL, nil, kL, &enMDL)
+var sgEo7 = f("member", &iT7Vz, &mT7Vz, nil, kT, &egEo7)
+var s7i0o = s(&i7i0o, &m7i0o, nil, ke, &e7i0o)
+var sletW = f("APIGW", &pUnit, nil, nil, kT, &eletW)
+var sxY5Z = f("CFD", &pUnit, nil, nil, kT, &exY5Z)
+var sA0rZ = f("EIP", &pUnit, nil, nil, kT, &eA0rZ)
+var s9y1O = f("ALB", &pUnit, nil, nil, kT, &e9y1O)
+var siWGj = f("CLB", &pUnit, nil, nil, kT, &eiWGj)
+var sbqAv = f("WAF_V2_WEBACL", &pUnit, nil, nil, kT, &ebqAv)
+var sICJV = f("SHIELD_PROTECTION", &pUnit, nil, nil, kT, &eICJV)
+var s7z6E = f("SHIELDREGIONAL_PROTECTION", &pUnit, nil, nil, kT, &e7z6E)
+var seYk8 = f("VPC", &pUnit, nil, nil, kT, &eeYk8)
+var sT5Y6 = s(&iT5Y6, nil, nil, ks, &eT5Y6)
+var sTs3C = s(&iTs3C, &mTs3C, nil, ke, &eTs3C)
+var sZTui = f("WAF", &pUnit, nil, nil, kT, &eZTui)
+var sIf66 = f("IGW_FIREWALL", &pUnit, nil, nil, kT, &eIf66)
+var s64TD = s(&i64TD, nil, nil, ks, &e64TD)
+var slcnI = s(&ilcnI, nil, nil, ks, &elcnI)
+var sTzsn = s(&iTzsn, nil, nil, ks, &eTzsn)
+var sxrYB = s(&ixrYB, &mxrYB, nil, kT, &exrYB)
+var sNeDd = f("ruleIdentifier", &ilcnI, nil, nil, ks, &eNeDd)
+var soiFh = s(&ioiFh, &moiFh, nil, kL, &eoiFh)
+var sEYi6 = f("member", &ixrYB, &mxrYB, nil, kT, &eEYi6)
+var s0uSj = s(&i0uSj, &m0uSj, nil, kT, &e0uSj)
+var sb014 = f("ruleId", &i64TD, nil, nil, ks, &eb014)
+var swrJu = f("ruleArn", &iT5Y6, nil, nil, ks, &ewrJu)
+var sE4uK = f("ruleName", &iTzsn, nil, nil, ks, &eE4uK)
+var scEj2 = f("firewallType", &iTs3C, &mTs3C, nil, ke, &ecEj2)
+var sUZ7o = f("ruleType", &iHlDO, &mHlDO, nil, ke, &eUZ7o)
+var srIBS = f("status", &iB6xH, &mB6xH, nil, ke, &erIBS)
+var sC2yw = f("version", &itqDY, nil, nil, ks, &eC2yw)
+var saBQi = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &eaBQi)
+var sYad1 = f("updatedAt", &i3KHP, nil, &t53, kt, &eYad1)
+var sSXzu = s(&iSXzu, &mSXzu, nil, kL, &eSXzu)
+var seRq2 = f("member", &i0uSj, &m0uSj, nil, kT, &eeRq2)
+var sHlDO = s(&iHlDO, &mHlDO, nil, ke, &eHlDO)
+var sawm3 = f("CONFIGURATION", &pUnit, nil, nil, kT, &eawm3)
+var sG8nl = f("INSPECTION", &pUnit, nil, nil, kT, &eG8nl)
+var so9Op = s(&io9Op, &mo9Op, nil, ke, &eo9Op)
+var spmoq = f("INTERNET_FACING", &pUnit, nil, nil, kT, &epmoq)
+var sSkCx = f("INTERNAL", &pUnit, nil, nil, kT, &eSkCx)
+var s37Jd = s(&i37Jd, nil, nil, ks, &e37Jd)
+var sOdPl = s(&iOdPl, &mOdPl, nil, kT, &eOdPl)
+var sNnNF = f("accountFilter", &iMQWz, &mMQWz, nil, kU, &eNnNF)
+var snfU9 = f("resourceScopes", &isGBd, &msGBd, nil, kM, &enfU9)
+var s7uEO = s(&i7uEO, nil, nil, ks, &e7uEO)
+var sogCX = s(&iogCX, nil, nil, ks, &eogCX)
+var sWlAH = s(&iWlAH, nil, nil, ks, &eWlAH)
+var stDlI = s(&itDlI, &mtDlI, nil, kT, &etDlI)
+var sGBeF = f("scopeIdentifier", &iogCX, nil, nil, ks, &eGBeF)
+var sKr0G = s(&iKr0G, &mKr0G, nil, kL, &eKr0G)
+var svFCe = f("member", &itDlI, &mtDlI, nil, kT, &evFCe)
+var sZPaF = s(&iZPaF, &mZPaF, nil, ke, &eZPaF)
+var s8rSZ = f("APIGW", &pUnit, nil, nil, kT, &e8rSZ)
+var soQtW = f("CFD", &pUnit, nil, nil, kT, &eoQtW)
+var sB5Uf = f("EIP", &pUnit, nil, nil, kT, &eB5Uf)
+var s8Mht = f("ALB", &pUnit, nil, nil, kT, &e8Mht)
+var sphjh = f("CLB", &pUnit, nil, nil, kT, &ephjh)
+var sCU4E = f("VPC", &pUnit, nil, nil, kT, &eCU4E)
+var sq3cO = f("SUBNET", &pUnit, nil, nil, kT, &eq3cO)
+var srNiW = s(&irNiW, &mrNiW, nil, kT, &erNiW)
+var sdzaR = f("scopeId", &i7uEO, nil, nil, ks, &edzaR)
+var smbBh = f("scopeArn", &i37Jd, nil, nil, ks, &embBh)
+var sTww8 = f("scopeName", &iWlAH, nil, nil, ks, &eTww8)
+var sSVmG = f("specializedScopeType", &iKS5N, &mKS5N, nil, ke, &eSVmG)
+var sMoFa = f("status", &iB6xH, &mB6xH, nil, ke, &eMoFa)
+var sde9l = f("version", &itqDY, nil, nil, ks, &ede9l)
+var spXRJ = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &epXRJ)
+var sZCcS = f("updatedAt", &i3KHP, nil, &t53, kt, &eZCcS)
+var scLRk = s(&icLRk, &mcLRk, nil, kL, &ecLRk)
+var sQzKc = f("member", &irNiW, &mrNiW, nil, kT, &eQzKc)
+var srCZ3 = s(&irCZ3, nil, &t56, ks, &erCZ3)
+var ssR7g = s(&isR7g, nil, &t56, ks, &esR7g)
+var sBE5R = s(&iBE5R, nil, &t56, ks, &eBE5R)
+var scsYl = s(&icsYl, nil, &t56, ks, &ecsYl)
+var soSOf = s(&ioSOf, nil, &t56, ks, &eoSOf)
+var s0a0b = s(&i0a0b, &m0a0b, &t57, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var sIfFT = f("quotaCode", &pString, nil, nil, ks, &eIfFT)
+var scihz = f("serviceCode", &pString, nil, nil, ks, &ecihz)
+var se4zS = f("resourceId", &pString, nil, nil, ks, &ee4zS)
+var ss6ug = f("resourceType", &pString, nil, nil, ks, &es6ug)
+var sHHFt = s(&iHHFt, &mHHFt, nil, ke, &eHHFt)
+var sv3Nx = f("RULE", &pUnit, nil, nil, kT, &ev3Nx)
+var smzCC = f("TEMPLATE", &pUnit, nil, nil, kT, &emzCC)
+var sHNZZ = f("POLICY", &pUnit, nil, nil, kT, &eHNZZ)
+var sgiRZ = f("DEPLOYMENT", &pUnit, nil, nil, kT, &egiRZ)
+var suv3i = f("SCOPE", &pUnit, nil, nil, kT, &euv3i)
+var sywKk = s(&iywKk, &mywKk, &t58, kT, &eywKk)
+var slNco = f("message", &pString, nil, nil, ks, &elNco)
+var sqDxi = f("retryAfterSeconds", &pInteger, nil, nil, ki, &eqDxi)
+var sKS5N = s(&iKS5N, &mKS5N, nil, ke, &eKS5N)
+var sLrF6 = f("IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE", &pUnit, nil, nil, kT, &eLrF6)
+var s5fqj = s(&i5fqj, &m5fqj, nil, kM, &e5fqj)
+var sitSt = f("key", &pString, nil, nil, ks, &eitSt)
+var sSF18 = f("value", &pString, nil, nil, ks, &eSF18)
+var s6iPM = s(&i6iPM, &m6iPM, nil, ke, &e6iPM)
+var sa3Dc = f("FLEXIBLE", &pUnit, nil, nil, kT, &ea3Dc)
+var sdWdf = f("BIDIRECTIONAL", &pUnit, nil, nil, kT, &edWdf)
+var s1GJm = f("OUTBOUND_ONLY", &pUnit, nil, nil, kT, &e1GJm)
+var sTiKe = f("EXCLUDE", &pUnit, nil, nil, kT, &eTiKe)
+var sfcN9 = s(&ifcN9, &mfcN9, nil, kT, &efcN9)
+var srXvR = f("connectivityType", &i6iPM, &m6iPM, nil, ke, &erXvR)
+var sHOp4 = f("scopes", &iQy3t, &mQy3t, nil, kL, &eHOp4)
+var sItvE = s(&iItvE, &mItvE, nil, kL, &eItvE)
+var sb50j = f("member", &ifcN9, &mfcN9, nil, kT, &eb50j)
+var sQy3t = s(&iQy3t, &mQy3t, nil, kL, &eQy3t)
+var stYoj = f("member", &ic9eP, nil, nil, ks, &etYoj)
+var sMg2r = s(&iMg2r, &mMg2r, nil, ke, &eMg2r)
+var soqe4 = f("IN_SYNC", &pUnit, nil, nil, kT, &eoqe4)
+var sM82Q = f("OUT_OF_SYNC", &pUnit, nil, nil, kT, &eM82Q)
+var sPDBo = f("NOT_APPLICABLE", &pUnit, nil, nil, kT, &ePDBo)
+var snU9A = s(&inU9A, nil, nil, ks, &enU9A)
+var sB7IJ = s(&iB7IJ, &mB7IJ, nil, kL, &eB7IJ)
+var suv5f = f("member", &inU9A, nil, nil, ks, &euv5f)
+var s3suJ = s(&i3suJ, &m3suJ, nil, kM, &e3suJ)
+var sKVhH = f("key", &inU9A, nil, nil, ks, &eKVhH)
+var sC7qN = f("value", &iH8rv, nil, nil, ks, &eC7qN)
+var sC7qp = s(&iC7qp, &mC7qp, &t59, kT, &eC7qp)
+var sebA9 = f("message", &pString, nil, nil, ks, &eebA9)
+var sH8rv = s(&iH8rv, nil, nil, ks, &eH8rv)
+var sPpRm = s(&iPpRm, &mPpRm, nil, kL, &ePpRm)
+var sAvGq = f("member", &iiXs4, &miXs4, nil, kU, &eAvGq)
+var sLgdn = s(&iLgdn, nil, nil, ks, &eLgdn)
+var sruBJ = s(&iruBJ, &mruBJ, nil, ke, &eruBJ)
+var sPtpn = f("WAF", &pUnit, nil, nil, kT, &ePtpn)
+var suf0j = f("IGW_FIREWALL", &pUnit, nil, nil, kT, &euf0j)
+var sMpzX = s(&iMpzX, nil, nil, ks, &eMpzX)
+var spzNS = s(&ipzNS, nil, nil, ks, &epzNS)
+var skExS = s(&ikExS, nil, nil, ks, &ekExS)
+var siXs4 = s(&iiXs4, &miXs4, nil, kU, &eiXs4)
+var sViGK = f("templateIdentifier", &ipzNS, nil, nil, ks, &eViGK)
+var s1Sti = f("ruleIdentifier", &ilcnI, nil, nil, ks, &e1Sti)
+var sWZrf = s(&iWZrf, &mWZrf, nil, ke, &eWZrf)
+var s08Iw = f("CUSTOMER", &pUnit, nil, nil, kT, &e08Iw)
+var sMzI9 = f("AWS", &pUnit, nil, nil, kT, &eMzI9)
+var s9t5S = s(&i9t5S, &m9t5S, nil, kT, &e9t5S)
+var sNm2G = f("templateId", &iMpzX, nil, nil, ks, &eNm2G)
+var sSzoJ = f("templateArn", &iLgdn, nil, nil, ks, &eSzoJ)
+var sW6n1 = f("templateName", &ikExS, nil, nil, ks, &eW6n1)
+var ssuyG = f("templateOwner", &iWZrf, &mWZrf, nil, ke, &esuyG)
+var sW3bb = f("status", &iB6xH, &mB6xH, nil, ke, &eW3bb)
+var s2a3f = f("version", &itqDY, nil, nil, ks, &e2a3f)
+var sqVV7 = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &eqVV7)
+var sSXV6 = f("firewallType", &iruBJ, &mruBJ, nil, ke, &eSXV6)
+var smJH8 = f("updatedAt", &i3KHP, nil, &t53, kt, &emJH8)
+var sfOWT = s(&ifOWT, &mfOWT, nil, kL, &efOWT)
+var sdrgl = f("member", &i9t5S, &m9t5S, nil, kT, &edrgl)
+var sOkKV = s(&iOkKV, &mOkKV, &t60, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var szMF9 = f("retryAfterSeconds", &pInteger, nil, nil, ki, &ezMF9)
+var s1AuW = s(&i1AuW, nil, nil, ks, &e1AuW)
+var sOfYK = s(&iOfYK, &mOfYK, &t59, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var spjkU = f("reason", &iKUWJ, &mKUWJ, nil, ke, &epjkU)
+var sgzqr = f("fieldList", &iin10, &min10, nil, kL, &egzqr)
+var saupK = s(&iaupK, &maupK, nil, kT, &eaupK)
+var sAgyP = f("name", &pString, nil, nil, ks, &eAgyP)
+var sfV2R = f("message", &pString, nil, nil, ks, &efV2R)
+var sin10 = s(&iin10, &min10, nil, kL, &ein10)
+var sfRly = f("member", &iaupK, &maupK, nil, kT, &efRly)
+var sKUWJ = s(&iKUWJ, &mKUWJ, nil, ke, &eKUWJ)
+var skWR2 = f("ACCOUNT_NOT_ONBOARDED", &pUnit, nil, nil, kT, &ekWR2)
+var sY0BF = f("FIELD_VALIDATION_FAILED", &pUnit, nil, nil, kT, &eY0BF)
+var saUct = f("OTHER", &pUnit, nil, nil, kT, &eaUct)
+var sxIak = s(&ixIak, &mxIak, nil, kT, &exIak)
+var sk9Jw = f("existingCustomerWebACLResolution", &iLRjZ, &mLRjZ, nil, ke, &ek9Jw)
+var soLsL = f("conflictResolution", &iJsEZ, &mJsEZ, nil, ke, &eoLsL)
+var sWNGa = s(&iWNGa, &mWNGa, nil, ke, &eWNGa)
+var sD6fG = f("DEFAULT_ACTION", &pUnit, nil, nil, kT, &eD6fG)
+var syTkO = f("VISIBILITY_CONFIG", &pUnit, nil, nil, kT, &eyTkO)
+var sKiXe = f("CAPTCHA_CONFIG", &pUnit, nil, nil, kT, &eKiXe)
+var st60u = f("CHALLENGE_CONFIG", &pUnit, nil, nil, kT, &et60u)
+var s6PMO = f("CUSTOM_RESPONSE_BODIES", &pUnit, nil, nil, kT, &e6PMO)
+var s5CPQ = f("LOGGING_CONFIGURATION", &pUnit, nil, nil, kT, &e5CPQ)
+var sHAYh = f("DATA_PROTECTION_CONFIG", &pUnit, nil, nil, kT, &eHAYh)
+var sSSTD = f("ASSOCIATION_CONFIG", &pUnit, nil, nil, kT, &eSSTD)
+var sD7Lv = f("ON_SOURCE_DDOS_PROTECTION_CONFIG", &pUnit, nil, nil, kT, &eD7Lv)
+var sMXsx = f("TOKEN_DOMAINS", &pUnit, nil, nil, kT, &eMXsx)
+var sJsEZ = s(&iJsEZ, &mJsEZ, nil, ke, &eJsEZ)
+var swIpZ = f("MERGE_WHERE_APPLICABLE", &pUnit, nil, nil, kT, &ewIpZ)
+var sRJcQ = s(&iRJcQ, &mRJcQ, nil, kT, &eRJcQ)
+var sxUyM = f("clientToken", &ieXvk, nil, nil, ks, &exUyM)
+var se4By = f("deploymentName", &il7SW, nil, nil, ks, &ee4By)
+var sZ7Td = f("deploymentDescription", &iaKgY, nil, nil, ks, &eZ7Td)
+var sR0W8 = f("deploymentConfiguration", &i6RCV, &m6RCV, nil, kT, &eR0W8)
+var sQxWG = f("associatedPolicyList", &ieb35, &meb35, nil, kL, &eQxWG)
+var srovw = f("associatedScopeList", &iKr0G, &mKr0G, nil, kL, &erovw)
+var sS8yW = f("isPublished", &iDttQ, nil, nil, kz, &eS8yW)
+var s8enh = f("tags", &i3suJ, &m3suJ, nil, kM, &e8enh)
+var sWtjP = s(&iWtjP, &mWtjP, nil, kT, &eWtjP)
+var sj6KQ = f("deploymentId", &i0tVl, nil, nil, ks, &ej6KQ)
+var s4Nl7 = f("deploymentArn", &i0wPH, nil, nil, ks, &e4Nl7)
+var sxIUp = f("deploymentName", &il7SW, nil, nil, ks, &exIUp)
+var s8roQ = f("deploymentDescription", &iaKgY, nil, nil, ks, &e8roQ)
+var s9PK4 = f("status", &iB6xH, &mB6xH, nil, ke, &e9PK4)
+var stEGu = f("deploymentConfiguration", &i6RCV, &m6RCV, nil, kT, &etEGu)
+var sVPvr = f("associatedPolicyList", &ie88B, &me88B, nil, kL, &eVPvr)
+var ss2CC = f("associatedScopeList", &iz8P4, &mz8P4, nil, kL, &es2CC)
+var sn0N7 = f("version", &itqDY, nil, nil, ks, &en0N7)
+var sD0Ev = f("updateToken", &i1AuW, nil, nil, ks, &eD0Ev)
+var s0W1T = f("isSnapshot", &iLwCB, nil, nil, kz, &e0W1T)
+var sngur = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &engur)
+var sIrvS = f("deploymentCoverage", &iNMfk, &mNMfk, nil, kL, &eIrvS)
+var sa7f6 = f("warnings", &if5lM, &mf5lM, nil, kL, &ea7f6)
+var swtov = f("updatedAt", &i3KHP, nil, &t53, kt, &ewtov)
+var sqsLr = s(&iqsLr, &mqsLr, nil, kT, &eqsLr)
+var sr4kA = f("deploymentIdentifier", &ikEu1, nil, &t61, ks, &er4kA)
+var sD4M7 = f("clientToken", &ieXvk, nil, nil, ks, &eD4M7)
+var sgYFg = f("tags", &i3suJ, &m3suJ, nil, kM, &egYFg)
+var s9bQx = s(&i9bQx, &m9bQx, nil, kT, &e9bQx)
+var sK1XZ = f("deploymentId", &i0tVl, nil, nil, ks, &eK1XZ)
+var srGsg = f("deploymentArn", &i0wPH, nil, nil, ks, &erGsg)
+var slc02 = f("deploymentName", &il7SW, nil, nil, ks, &elc02)
+var sWfTm = f("deploymentDescription", &iaKgY, nil, nil, ks, &eWfTm)
+var sgKy6 = f("status", &iB6xH, &mB6xH, nil, ke, &egKy6)
+var sbV89 = f("deploymentConfiguration", &i6RCV, &m6RCV, nil, kT, &ebV89)
+var sTUFs = f("associatedPolicyList", &ie88B, &me88B, nil, kL, &eTUFs)
+var sA1s7 = f("associatedScopeList", &iz8P4, &mz8P4, nil, kL, &eA1s7)
+var sU8qF = f("version", &itqDY, nil, nil, ks, &eU8qF)
+var sdO6j = f("updateToken", &i1AuW, nil, nil, ks, &edO6j)
+var s1LlU = f("isSnapshot", &iLwCB, nil, nil, kz, &e1LlU)
+var sI0N5 = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &eI0N5)
+var sPdNj = f("updatedAt", &i3KHP, nil, &t53, kt, &ePdNj)
+var sz6wq = s(&iz6wq, &mz6wq, nil, kT, &ez6wq)
+var slSUr = f("clientToken", &ieXvk, nil, nil, ks, &elSUr)
+var sbTSw = f("policyName", &i6xO3, nil, nil, ks, &ebTSw)
+var sEdgJ = f("policyDescription", &iaKgY, nil, nil, ks, &eEdgJ)
+var sr2mX = f("priority", &i4Jsi, nil, nil, ki, &er2mX)
+var sJRb0 = f("associatedTemplateAndRuleList", &iPpRm, &mPpRm, nil, kL, &eJRb0)
+var sQXKN = f("firewallType", &ig8Qd, &mg8Qd, nil, ke, &eQXKN)
+var sfppC = f("policyConfiguration", &iPkMm, &mPkMm, nil, kT, &efppC)
+var sO2uK = f("isPublished", &iDttQ, nil, nil, kz, &eO2uK)
+var s4JOy = f("tags", &i3suJ, &m3suJ, nil, kM, &e4JOy)
+var s1V8o = s(&i1V8o, &m1V8o, nil, kT, &e1V8o)
+var s6PvY = f("policyId", &iIkLb, nil, nil, ks, &e6PvY)
+var szGRg = f("policyArn", &iE8uE, nil, nil, ks, &ezGRg)
+var sSBGf = f("policyName", &i6xO3, nil, nil, ks, &eSBGf)
+var s5l1G = f("policyDescription", &iaKgY, nil, nil, ks, &e5l1G)
+var sUBNG = f("status", &iB6xH, &mB6xH, nil, ke, &eUBNG)
+var sRF2H = f("priority", &i4Jsi, nil, nil, ki, &eRF2H)
+var sqf6G = f("associatedTemplateAndRuleList", &iNE7J, &mNE7J, nil, kL, &eqf6G)
+var smei6 = f("version", &itqDY, nil, nil, ks, &emei6)
+var sy4zt = f("updateToken", &i1AuW, nil, nil, ks, &ey4zt)
+var sRaKy = f("isSnapshot", &iLwCB, nil, nil, kz, &eRaKy)
+var sbXZC = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &ebXZC)
+var snTnx = f("firewallType", &ig8Qd, &mg8Qd, nil, ke, &enTnx)
+var sUQzC = f("policyConfiguration", &iPkMm, &mPkMm, nil, kT, &eUQzC)
+var sj0B8 = f("updatedAt", &i3KHP, nil, &t53, kt, &ej0B8)
+var sgPjx = s(&igPjx, &mgPjx, nil, kT, &egPjx)
+var sKzpL = f("policyIdentifier", &ivnhA, nil, &t61, ks, &eKzpL)
+var sQ0qM = f("clientToken", &ieXvk, nil, nil, ks, &eQ0qM)
+var snkHT = f("tags", &i3suJ, &m3suJ, nil, kM, &enkHT)
+var stquK = s(&itquK, &mtquK, nil, kT, &etquK)
+var sX6aI = f("policyId", &iIkLb, nil, nil, ks, &eX6aI)
+var sj74q = f("policyArn", &iE8uE, nil, nil, ks, &ej74q)
+var sr5Dt = f("policyName", &i6xO3, nil, nil, ks, &er5Dt)
+var sTepY = f("policyDescription", &iaKgY, nil, nil, ks, &eTepY)
+var sSg8Q = f("status", &iB6xH, &mB6xH, nil, ke, &eSg8Q)
+var s2h8q = f("priority", &i4Jsi, nil, nil, ki, &e2h8q)
+var sgcb4 = f("associatedTemplateAndRuleList", &iNE7J, &mNE7J, nil, kL, &egcb4)
+var s0xhn = f("version", &itqDY, nil, nil, ks, &e0xhn)
+var srv0I = f("updateToken", &i1AuW, nil, nil, ks, &erv0I)
+var smX6h = f("isSnapshot", &iLwCB, nil, nil, kz, &emX6h)
+var sA3yX = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &eA3yX)
+var scb8X = f("firewallType", &ig8Qd, &mg8Qd, nil, ke, &ecb8X)
+var s11Ly = f("policyConfiguration", &iPkMm, &mPkMm, nil, kT, &e11Ly)
+var sKr45 = f("updatedAt", &i3KHP, nil, &t53, kt, &eKr45)
+var sAHoD = s(&iAHoD, &mAHoD, nil, kT, &eAHoD)
+var sw9rZ = f("clientToken", &ieXvk, nil, nil, ks, &ew9rZ)
+var sPkbj = f("ruleName", &iTzsn, nil, nil, ks, &ePkbj)
+var sCmFX = f("firewallType", &iTs3C, &mTs3C, nil, ke, &eCmFX)
+var sbOOw = f("ruleType", &iHlDO, &mHlDO, nil, ke, &ebOOw)
+var su672 = f("ruleDescription", &iaKgY, nil, nil, ks, &eu672)
+var sUFGP = f("configuration", &iy0H2, nil, nil, kd, &eUFGP)
+var sJ3fQ = f("isPublished", &iDttQ, nil, nil, kz, &eJ3fQ)
+var skzVw = f("tags", &i3suJ, &m3suJ, nil, kM, &ekzVw)
+var sp7ZC = s(&ip7ZC, &mp7ZC, nil, kT, &ep7ZC)
+var sDEUe = f("ruleId", &i64TD, nil, nil, ks, &eDEUe)
+var sQzXw = f("ruleArn", &iT5Y6, nil, nil, ks, &eQzXw)
+var sDEEY = f("ruleName", &iTzsn, nil, nil, ks, &eDEEY)
+var s6qLv = f("firewallType", &iTs3C, &mTs3C, nil, ke, &e6qLv)
+var soiDN = f("ruleType", &iHlDO, &mHlDO, nil, ke, &eoiDN)
+var sUnY5 = f("ruleDescription", &iaKgY, nil, nil, ks, &eUnY5)
+var swFXv = f("configuration", &iy0H2, nil, nil, kd, &ewFXv)
+var syBrC = f("status", &iB6xH, &mB6xH, nil, ke, &eyBrC)
+var sYagy = f("version", &itqDY, nil, nil, ks, &eYagy)
+var s3wyA = f("updateToken", &i1AuW, nil, nil, ks, &e3wyA)
+var sgKii = f("isSnapshot", &iLwCB, nil, nil, kz, &egKii)
+var sepzS = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &eepzS)
+var sm9Zh = f("updatedAt", &i3KHP, nil, &t53, kt, &em9Zh)
+var sAlRu = s(&iAlRu, &mAlRu, nil, kT, &eAlRu)
+var s1YHR = f("ruleIdentifier", &ilcnI, nil, &t61, ks, &e1YHR)
+var sIRjG = f("clientToken", &ieXvk, nil, nil, ks, &eIRjG)
+var s4MGb = f("tags", &i3suJ, &m3suJ, nil, kM, &e4MGb)
+var s5koY = s(&i5koY, &m5koY, nil, kT, &e5koY)
+var sZreG = f("ruleId", &i64TD, nil, nil, ks, &eZreG)
+var siNBX = f("ruleArn", &iT5Y6, nil, nil, ks, &eiNBX)
+var shl3x = f("ruleName", &iTzsn, nil, nil, ks, &ehl3x)
+var s2F9h = f("firewallType", &iTs3C, &mTs3C, nil, ke, &e2F9h)
+var swUoW = f("ruleType", &iHlDO, &mHlDO, nil, ke, &ewUoW)
+var sZGX5 = f("ruleDescription", &iaKgY, nil, nil, ks, &eZGX5)
+var sLffz = f("configuration", &iy0H2, nil, nil, kd, &eLffz)
+var sZcwP = f("status", &iB6xH, &mB6xH, nil, ke, &eZcwP)
+var sMBei = f("version", &itqDY, nil, nil, ks, &eMBei)
+var shKbB = f("updateToken", &i1AuW, nil, nil, ks, &ehKbB)
+var sg8X7 = f("isSnapshot", &iLwCB, nil, nil, kz, &eg8X7)
+var sYP4m = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &eYP4m)
+var sLwUx = f("updatedAt", &i3KHP, nil, &t53, kt, &eLwUx)
+var s9X5Q = s(&i9X5Q, &m9X5Q, nil, kT, &e9X5Q)
+var skOHP = f("clientToken", &ieXvk, nil, nil, ks, &ekOHP)
+var sUh5z = f("scopeName", &iWlAH, nil, nil, ks, &eUh5z)
+var s8c1w = f("scopeDescription", &iaKgY, nil, nil, ks, &e8c1w)
+var sXE6F = f("scopeConfiguration", &iOdPl, &mOdPl, nil, kT, &eXE6F)
+var sJvpO = f("specializedScopeType", &iKS5N, &mKS5N, nil, ke, &eJvpO)
+var sOH59 = f("isPublished", &iDttQ, nil, nil, kz, &eOH59)
+var sethH = f("tags", &i3suJ, &m3suJ, nil, kM, &eethH)
+var sApco = s(&iApco, &mApco, nil, kT, &eApco)
+var sArFV = f("scopeId", &i7uEO, nil, nil, ks, &eArFV)
+var sp0KY = f("scopeArn", &i37Jd, nil, nil, ks, &ep0KY)
+var sVdFS = f("scopeName", &iWlAH, nil, nil, ks, &eVdFS)
+var shzMm = f("scopeDescription", &iaKgY, nil, nil, ks, &ehzMm)
+var sFwwV = f("scopeConfiguration", &iOdPl, &mOdPl, nil, kT, &eFwwV)
+var sU9J1 = f("specializedScopeType", &iKS5N, &mKS5N, nil, ke, &eU9J1)
+var scSE0 = f("status", &iB6xH, &mB6xH, nil, ke, &ecSE0)
+var spd62 = f("version", &itqDY, nil, nil, ks, &epd62)
+var sVXaZ = f("updateToken", &i1AuW, nil, nil, ks, &eVXaZ)
+var s73uX = f("isSnapshot", &iLwCB, nil, nil, kz, &e73uX)
+var s2mKK = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &e2mKK)
+var sWva7 = f("updatedAt", &i3KHP, nil, &t53, kt, &eWva7)
+var seNNn = s(&ieNNn, &meNNn, nil, kT, &eeNNn)
+var s77KL = f("scopeIdentifier", &iogCX, nil, &t61, ks, &e77KL)
+var s4KLi = f("clientToken", &ieXvk, nil, nil, ks, &e4KLi)
+var s6Lge = f("tags", &i3suJ, &m3suJ, nil, kM, &e6Lge)
+var sc2N3 = s(&ic2N3, &mc2N3, nil, kT, &ec2N3)
+var skEFL = f("scopeId", &i7uEO, nil, nil, ks, &ekEFL)
+var siiWu = f("scopeArn", &i37Jd, nil, nil, ks, &eiiWu)
+var snrxq = f("scopeName", &iWlAH, nil, nil, ks, &enrxq)
+var sS38H = f("scopeDescription", &iaKgY, nil, nil, ks, &eS38H)
+var sGuj2 = f("scopeConfiguration", &iOdPl, &mOdPl, nil, kT, &eGuj2)
+var sNsQe = f("specializedScopeType", &iKS5N, &mKS5N, nil, ke, &eNsQe)
+var sH9xf = f("status", &iB6xH, &mB6xH, nil, ke, &eH9xf)
+var sadhA = f("version", &itqDY, nil, nil, ks, &eadhA)
+var sPxlH = f("updateToken", &i1AuW, nil, nil, ks, &ePxlH)
+var sLFhY = f("isSnapshot", &iLwCB, nil, nil, kz, &eLFhY)
+var sEqpX = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &eEqpX)
+var sNWGQ = f("updatedAt", &i3KHP, nil, &t53, kt, &eNWGQ)
+var sDDJv = s(&iDDJv, &mDDJv, nil, kT, &eDDJv)
+var sg0dd = f("clientToken", &ieXvk, nil, nil, ks, &eg0dd)
+var s4RIr = f("templateName", &ikExS, nil, nil, ks, &e4RIr)
+var s8nRC = f("templateDescription", &iaKgY, nil, nil, ks, &e8nRC)
+var sN04U = f("associatedRuleList", &ioiFh, &moiFh, nil, kL, &eN04U)
+var sPLSv = f("firewallType", &iruBJ, &mruBJ, nil, ke, &ePLSv)
+var s6eBq = f("isPublished", &iDttQ, nil, nil, kz, &e6eBq)
+var sHZgi = f("tags", &i3suJ, &m3suJ, nil, kM, &eHZgi)
+var sqWAS = s(&iqWAS, &mqWAS, nil, kT, &eqWAS)
+var sRPdf = f("templateId", &iMpzX, nil, nil, ks, &eRPdf)
+var scaVr = f("templateArn", &iLgdn, nil, nil, ks, &ecaVr)
+var sKyfW = f("templateName", &ikExS, nil, nil, ks, &eKyfW)
+var sWD4C = f("templateDescription", &iaKgY, nil, nil, ks, &eWD4C)
+var sPT4M = f("status", &iB6xH, &mB6xH, nil, ke, &ePT4M)
+var sFECF = f("version", &itqDY, nil, nil, ks, &eFECF)
+var s5HxH = f("associatedRuleList", &i1REb, &m1REb, nil, kL, &e5HxH)
+var smPdF = f("updateToken", &i1AuW, nil, nil, ks, &emPdF)
+var sspDv = f("isSnapshot", &iLwCB, nil, nil, kz, &espDv)
+var sXUSg = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &eXUSg)
+var ssm8q = f("firewallType", &iruBJ, &mruBJ, nil, ke, &esm8q)
+var shBgJ = f("updatedAt", &i3KHP, nil, &t53, kt, &ehBgJ)
+var s1o09 = s(&i1o09, &m1o09, nil, kT, &e1o09)
+var s2Lwk = f("templateIdentifier", &ipzNS, nil, &t61, ks, &e2Lwk)
+var sulw7 = f("clientToken", &ieXvk, nil, nil, ks, &eulw7)
+var stqqK = f("tags", &i3suJ, &m3suJ, nil, kM, &etqqK)
+var stsPq = s(&itsPq, &mtsPq, nil, kT, &etsPq)
+var stcUX = f("templateId", &iMpzX, nil, nil, ks, &etcUX)
+var suUL0 = f("templateArn", &iLgdn, nil, nil, ks, &euUL0)
+var sivsP = f("templateName", &ikExS, nil, nil, ks, &eivsP)
+var sX0El = f("templateDescription", &iaKgY, nil, nil, ks, &eX0El)
+var sLbLT = f("status", &iB6xH, &mB6xH, nil, ke, &eLbLT)
+var sALTd = f("version", &itqDY, nil, nil, ks, &eALTd)
+var s9ctK = f("associatedRuleList", &i1REb, &m1REb, nil, kL, &e9ctK)
+var sk48X = f("updateToken", &i1AuW, nil, nil, ks, &ek48X)
+var syeW0 = f("isSnapshot", &iLwCB, nil, nil, kz, &eyeW0)
+var snZTH = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &enZTH)
+var sVPvC = f("firewallType", &iruBJ, &mruBJ, nil, ke, &eVPvC)
+var svqlx = f("updatedAt", &i3KHP, nil, &t53, kt, &evqlx)
+var s23SK = s(&i23SK, &m23SK, nil, kT, &e23SK)
+var sKdo1 = f("accountId", &iB6R6, nil, &t61, ks, &eKdo1)
+var sKWU9 = s(&iKWU9, &mKWU9, nil, kT, &eKWU9)
+var srOX9 = f("deploymentIdentifier", &ikEu1, nil, &t61, ks, &erOX9)
+var shm39 = s(&ihm39, &mhm39, nil, kT, &ehm39)
+var sQ5Ea = f("policyIdentifier", &ivnhA, nil, &t61, ks, &eQ5Ea)
+var suKUp = s(&iuKUp, &muKUp, nil, kT, &euKUp)
+var smhCv = f("ruleIdentifier", &ilcnI, nil, &t61, ks, &emhCv)
+var s4kXn = s(&i4kXn, &m4kXn, nil, kT, &e4kXn)
+var sU45R = f("scopeIdentifier", &iogCX, nil, &t61, ks, &eU45R)
+var sI4iA = s(&iI4iA, &mI4iA, nil, kT, &eI4iA)
+var s62N3 = f("templateIdentifier", &ipzNS, nil, &t61, ks, &e62N3)
+var sRAG1 = s(&iRAG1, &mRAG1, nil, kT, &eRAG1)
+var so1ay = f("prompt", &ioSOf, nil, &t50, ks, &eo1ay)
+var sMS4k = f("ruleFirewallType", &iTs3C, &mTs3C, nil, ke, &eMS4k)
+var smeQm = f("ruleType", &iHlDO, &mHlDO, nil, ke, &emeQm)
+var s04j0 = f("wafConfigDataType", &iWNGa, &mWNGa, nil, ke, &e04j0)
+var svjqc = f("currentConfiguration", &pString, nil, nil, ks, &evjqc)
+var slojw = f("clientToken", &ieXvk, nil, nil, ks, &elojw)
+var sAQod = s(&iAQod, &mAQod, nil, kT, &eAQod)
+var spGHn = f("configuration", &pString, nil, nil, ks, &epGHn)
+var sp18y = f("description", &pString, nil, nil, ks, &ep18y)
+var sb7Vb = s(&ib7Vb, &mb7Vb, nil, kT, &eb7Vb)
+var sFzk1 = f("accountId", &iB6R6, nil, &t61, ks, &eFzk1)
+var sWrh6 = s(&iWrh6, &mWrh6, nil, kT, &eWrh6)
+var sNvMw = f("adminAccountDetails", &i0gW0, &m0gW0, nil, kT, &eNvMw)
+var sj3dT = s(&ij3dT, &mj3dT, nil, kT, &ej3dT)
+var scewo = f("deploymentIdentifier", &ikEu1, nil, &t61, ks, &ecewo)
+var srGqI = s(&irGqI, &mrGqI, nil, kT, &erGqI)
+var sMVBG = f("deploymentId", &i0tVl, nil, nil, ks, &eMVBG)
+var sFULg = f("deploymentArn", &i0wPH, nil, nil, ks, &eFULg)
+var szWRn = f("deploymentName", &il7SW, nil, nil, ks, &ezWRn)
+var sbmsL = f("deploymentDescription", &iaKgY, nil, nil, ks, &ebmsL)
+var skeEX = f("status", &iB6xH, &mB6xH, nil, ke, &ekeEX)
+var s0WJy = f("deploymentConfiguration", &i6RCV, &m6RCV, nil, kT, &e0WJy)
+var sbY6a = f("associatedPolicyList", &ie88B, &me88B, nil, kL, &ebY6a)
+var sHFTO = f("associatedScopeList", &iz8P4, &mz8P4, nil, kL, &eHFTO)
+var s8CT1 = f("version", &itqDY, nil, nil, ks, &e8CT1)
+var sSJ73 = f("updateToken", &i1AuW, nil, nil, ks, &eSJ73)
+var sMhCW = f("isSnapshot", &iLwCB, nil, nil, kz, &eMhCW)
+var s1pxn = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &e1pxn)
+var swqpE = f("updatedAt", &i3KHP, nil, &t53, kt, &ewqpE)
+var sqvWt = f("deploymentCoverage", &iNMfk, &mNMfk, nil, kL, &eqvWt)
+var s5Fwa = f("warnings", &if5lM, &mf5lM, nil, kL, &e5Fwa)
+var slpzs = s(&ilpzs, &mlpzs, nil, kT, &elpzs)
+var suy2T = f("policyIdentifier", &ivnhA, nil, &t61, ks, &euy2T)
+var sC1Vr = s(&iC1Vr, &mC1Vr, nil, kT, &eC1Vr)
+var sIg6h = f("policyId", &iIkLb, nil, nil, ks, &eIg6h)
+var sGVQD = f("policyArn", &iE8uE, nil, nil, ks, &eGVQD)
+var sAabE = f("policyName", &i6xO3, nil, nil, ks, &eAabE)
+var s1FzU = f("policyDescription", &iaKgY, nil, nil, ks, &e1FzU)
+var sacy1 = f("status", &iB6xH, &mB6xH, nil, ke, &eacy1)
+var soh1v = f("priority", &i4Jsi, nil, nil, ki, &eoh1v)
+var sUO4V = f("associatedTemplateAndRuleList", &iNE7J, &mNE7J, nil, kL, &eUO4V)
+var sQoHM = f("version", &itqDY, nil, nil, ks, &eQoHM)
+var sbvjw = f("updateToken", &i1AuW, nil, nil, ks, &ebvjw)
+var srbk9 = f("isSnapshot", &iLwCB, nil, nil, kz, &erbk9)
+var sJOKx = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &eJOKx)
+var sPX4p = f("firewallType", &ig8Qd, &mg8Qd, nil, ke, &ePX4p)
+var sFSOr = f("policyConfiguration", &iPkMm, &mPkMm, nil, kT, &eFSOr)
+var sSAUb = f("updatedAt", &i3KHP, nil, &t53, kt, &eSAUb)
+var suOph = s(&iuOph, &muOph, nil, kT, &euOph)
+var sCrQw = f("ruleIdentifier", &ilcnI, nil, &t61, ks, &eCrQw)
+var sVr2t = s(&iVr2t, &mVr2t, nil, kT, &eVr2t)
+var sNg6r = f("ruleId", &i64TD, nil, nil, ks, &eNg6r)
+var sIomB = f("ruleArn", &iT5Y6, nil, nil, ks, &eIomB)
+var sxY3t = f("ruleName", &iTzsn, nil, nil, ks, &exY3t)
+var sxyrL = f("firewallType", &iTs3C, &mTs3C, nil, ke, &exyrL)
+var soQ65 = f("ruleType", &iHlDO, &mHlDO, nil, ke, &eoQ65)
+var s7hE0 = f("ruleDescription", &iaKgY, nil, nil, ks, &e7hE0)
+var sBNmK = f("configuration", &iy0H2, nil, nil, kd, &eBNmK)
+var sNfBh = f("status", &iB6xH, &mB6xH, nil, ke, &eNfBh)
+var sKCoD = f("version", &itqDY, nil, nil, ks, &eKCoD)
+var s52Ol = f("updateToken", &i1AuW, nil, nil, ks, &e52Ol)
+var sBLXa = f("isSnapshot", &iLwCB, nil, nil, kz, &eBLXa)
+var sBByl = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &eBByl)
+var sIFFo = f("updatedAt", &i3KHP, nil, &t53, kt, &eIFFo)
+var sg2xk = s(&ig2xk, &mg2xk, nil, kT, &eg2xk)
+var sZEOA = f("scopeIdentifier", &iogCX, nil, &t61, ks, &eZEOA)
+var slVhf = s(&ilVhf, &mlVhf, nil, kT, &elVhf)
+var snjDs = f("scopeId", &i7uEO, nil, nil, ks, &enjDs)
+var spNvQ = f("scopeArn", &i37Jd, nil, nil, ks, &epNvQ)
+var shS1j = f("scopeName", &iWlAH, nil, nil, ks, &ehS1j)
+var szPWd = f("scopeDescription", &iaKgY, nil, nil, ks, &ezPWd)
+var sfJIF = f("scopeConfiguration", &iOdPl, &mOdPl, nil, kT, &efJIF)
+var sJarg = f("specializedScopeType", &iKS5N, &mKS5N, nil, ke, &eJarg)
+var sDvRt = f("status", &iB6xH, &mB6xH, nil, ke, &eDvRt)
+var srOl8 = f("version", &itqDY, nil, nil, ks, &erOl8)
+var sMwqU = f("updateToken", &i1AuW, nil, nil, ks, &eMwqU)
+var sXPD4 = f("isSnapshot", &iLwCB, nil, nil, kz, &eXPD4)
+var sGyIi = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &eGyIi)
+var sExba = f("updatedAt", &i3KHP, nil, &t53, kt, &eExba)
+var sxPPk = s(&ixPPk, &mxPPk, nil, kT, &exPPk)
+var smSkO = f("templateIdentifier", &ipzNS, nil, &t61, ks, &emSkO)
+var sS5QH = s(&iS5QH, &mS5QH, nil, kT, &eS5QH)
+var sx50O = f("templateId", &iMpzX, nil, nil, ks, &ex50O)
+var sOzDu = f("templateArn", &iLgdn, nil, nil, ks, &eOzDu)
+var sxrnY = f("templateName", &ikExS, nil, nil, ks, &exrnY)
+var swbdu = f("templateDescription", &iaKgY, nil, nil, ks, &ewbdu)
+var sWyGL = f("status", &iB6xH, &mB6xH, nil, ke, &eWyGL)
+var sMU10 = f("version", &itqDY, nil, nil, ks, &eMU10)
+var sWdf7 = f("associatedRuleList", &i1REb, &m1REb, nil, kL, &eWdf7)
+var sqATL = f("updateToken", &i1AuW, nil, nil, ks, &eqATL)
+var sM32P = f("isSnapshot", &iLwCB, nil, nil, kz, &eM32P)
+var sqVrY = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &eqVrY)
+var sHvoP = f("firewallType", &iruBJ, &mruBJ, nil, ke, &eHvoP)
+var s8Kud = f("updatedAt", &i3KHP, nil, &t53, kt, &e8Kud)
+var srfZN = s(&irfZN, &mrfZN, nil, kT, &erfZN)
+var sRYKe = f("maxResults", &iXYwW, nil, &t62, ki, &eRYKe)
+var sZT8M = f("nextToken", &iEW8R, nil, &t63, ks, &eZT8M)
+var sJiOQ = s(&iJiOQ, &mJiOQ, nil, kT, &eJiOQ)
+var sRU9O = f("nextToken", &iEW8R, nil, nil, ks, &eRU9O)
+var s2DqQ = f("adminAccounts", &iNaN6, &mNaN6, nil, kL, &e2DqQ)
+var sOKqe = s(&iOKqe, &mOKqe, nil, kT, &eOKqe)
+var sIIGz = f("synchronizationStatus", &iMg2r, &mMg2r, &t64, ke, &eIIGz)
+var sFXD6 = f("maxResults", &iXYwW, nil, &t62, ki, &eFXD6)
+var sZJpf = f("nextToken", &iEW8R, nil, &t63, ks, &eZJpf)
+var saj2R = s(&iaj2R, &maj2R, nil, kT, &eaj2R)
+var swmAb = f("nextToken", &iEW8R, nil, nil, ks, &ewmAb)
+var sIgWk = f("resourceSynchronizationStatuses", &inMDL, &mnMDL, nil, kL, &eIgWk)
+var s93YD = s(&i93YD, &m93YD, nil, kT, &e93YD)
+var sffij = f("maxResults", &iXYwW, nil, &t62, ki, &effij)
+var sKwpZ = f("nextToken", &iEW8R, nil, &t63, ks, &eKwpZ)
+var swqtp = f("status", &ikBl0, &mkBl0, &t65, ke, &ewqtp)
+var sHdij = s(&iHdij, &mHdij, nil, kT, &eHdij)
+var sIM4t = f("deploymentIdentifier", &ikEu1, nil, &t61, ks, &eIM4t)
+var sSXPX = f("maxResults", &iXYwW, nil, &t62, ki, &eSXPX)
+var sQPib = f("nextToken", &iEW8R, nil, &t63, ks, &eQPib)
+var sfNVq = s(&ifNVq, &mfNVq, nil, kT, &efNVq)
+var sY8M3 = f("nextToken", &iEW8R, nil, nil, ks, &eY8M3)
+var slBgm = f("snapshots", &iUuvp, &mUuvp, nil, kL, &elBgm)
+var sWBAd = s(&iWBAd, &mWBAd, nil, kT, &eWBAd)
+var snhy9 = f("nextToken", &iEW8R, nil, nil, ks, &enhy9)
+var sXv4G = f("deployments", &iUuvp, &mUuvp, nil, kL, &eXv4G)
+var sIMpd = s(&iIMpd, &mIMpd, nil, kT, &eIMpd)
+var sucic = f("entityArn", &ic9eP, nil, &t66, ks, &eucic)
+var sEjh5 = f("resourceOwnerAccountId", &iB6R6, nil, &t67, ks, &eEjh5)
+var sYd6S = f("maxResults", &iXYwW, nil, &t62, ki, &eYd6S)
+var s55Xv = f("nextToken", &iEW8R, nil, &t63, ks, &e55Xv)
+var snN8T = s(&inN8T, &mnN8T, nil, kT, &enN8T)
+var sKJxg = f("nextToken", &iEW8R, nil, nil, ks, &eKJxg)
+var sLYmX = f("resourceCoverages", &iptGu, &mptGu, nil, kL, &eLYmX)
+var s7D4f = s(&i7D4f, &m7D4f, nil, kT, &e7D4f)
+var sLKhx = f("maxResults", &iXYwW, nil, &t62, ki, &eLKhx)
+var s6U74 = f("nextToken", &iEW8R, nil, &t63, ks, &e6U74)
+var sPuuy = f("status", &ikBl0, &mkBl0, &t65, ke, &ePuuy)
+var s7R88 = s(&i7R88, &m7R88, nil, kT, &e7R88)
+var sSATd = f("nextToken", &iEW8R, nil, nil, ks, &eSATd)
+var sISht = f("policies", &iVYWU, &mVYWU, nil, kL, &eISht)
+var slCr2 = s(&ilCr2, &mlCr2, nil, kT, &elCr2)
+var sbU8E = f("policyIdentifier", &ivnhA, nil, &t61, ks, &ebU8E)
+var sQGAQ = f("maxResults", &iXYwW, nil, &t62, ki, &eQGAQ)
+var sn0im = f("nextToken", &iEW8R, nil, &t63, ks, &en0im)
+var sGonE = s(&iGonE, &mGonE, nil, kT, &eGonE)
+var srE1g = f("nextToken", &iEW8R, nil, nil, ks, &erE1g)
+var stp4B = f("snapshots", &iVYWU, &mVYWU, nil, kL, &etp4B)
+var sMZv1 = s(&iMZv1, &mMZv1, nil, kT, &eMZv1)
+var se1Lf = f("resourceArn", &ic9eP, nil, &t68, ks, &ee1Lf)
+var sFLtQ = f("entityType", &iHHFt, &mHHFt, &t69, ke, &eFLtQ)
+var sQvoq = f("maxResults", &iXYwW, nil, &t62, ki, &eQvoq)
+var s3Qwg = f("nextToken", &iEW8R, nil, &t63, ks, &e3Qwg)
+var sXi4H = s(&iXi4H, &mXi4H, nil, kT, &eXi4H)
+var sznLR = f("nextToken", &iEW8R, nil, nil, ks, &eznLR)
+var sqzMC = f("resourceCoverages", &iptGu, &mptGu, nil, kL, &eqzMC)
+var sdXL1 = s(&idXL1, &mdXL1, nil, kT, &edXL1)
+var shV51 = f("resourceIdentifier", &iPXC9, nil, &t70, ks, &ehV51)
+var sOsfZ = f("maxResults", &iXYwW, nil, &t62, ki, &eOsfZ)
+var sb9XY = f("nextToken", &iEW8R, nil, &t63, ks, &eb9XY)
+var sTJ6g = s(&iTJ6g, &mTJ6g, nil, kT, &eTJ6g)
+var sElpc = f("nextToken", &iEW8R, nil, nil, ks, &eElpc)
+var s7Oy8 = f("resourceAssociations", &iCly4, &mCly4, nil, kL, &e7Oy8)
+var sSXWd = s(&iSXWd, &mSXWd, nil, kT, &eSXWd)
+var sXmH4 = f("deploymentIdentifier", &ikEu1, nil, &t71, ks, &eXmH4)
+var smq11 = f("synchronizationStatus", &iMg2r, &mMg2r, &t64, ke, &emq11)
+var slUzF = f("maxResults", &iXYwW, nil, &t62, ki, &elUzF)
+var sb04m = f("nextToken", &iEW8R, nil, &t63, ks, &eb04m)
+var s6F3Y = s(&i6F3Y, &m6F3Y, nil, kT, &e6F3Y)
+var sfrFj = f("nextToken", &iEW8R, nil, nil, ks, &efrFj)
+var sO3Wb = f("resourceSynchronizationStatuses", &inMDL, &mnMDL, nil, kL, &eO3Wb)
+var sUhFz = s(&iUhFz, &mUhFz, nil, kT, &eUhFz)
+var sj0Uz = f("maxResults", &iXYwW, nil, &t62, ki, &ej0Uz)
+var sEn20 = f("nextToken", &iEW8R, nil, &t63, ks, &eEn20)
+var s79Hj = f("status", &ikBl0, &mkBl0, &t65, ke, &e79Hj)
+var ss8Uk = s(&is8Uk, &ms8Uk, nil, kT, &es8Uk)
+var sqZkj = f("ruleIdentifier", &ilcnI, nil, &t61, ks, &eqZkj)
+var sJmo1 = f("maxResults", &iXYwW, nil, &t62, ki, &eJmo1)
+var sH0yC = f("nextToken", &iEW8R, nil, &t63, ks, &eH0yC)
+var siUWo = s(&iiUWo, &miUWo, nil, kT, &eiUWo)
+var soqka = f("nextToken", &iEW8R, nil, nil, ks, &eoqka)
+var s0WrS = f("snapshots", &iSXzu, &mSXzu, nil, kL, &e0WrS)
+var sgufS = s(&igufS, &mgufS, nil, kT, &egufS)
+var s03yZ = f("nextToken", &iEW8R, nil, nil, ks, &e03yZ)
+var sTRrb = f("rules", &iSXzu, &mSXzu, nil, kL, &eTRrb)
+var syyJS = s(&iyyJS, &myyJS, nil, kT, &eyyJS)
+var sg94E = f("maxResults", &iXYwW, nil, &t62, ki, &eg94E)
+var sob2Q = f("nextToken", &iEW8R, nil, &t63, ks, &eob2Q)
+var senL3 = f("status", &ikBl0, &mkBl0, &t65, ke, &eenL3)
+var sDXML = s(&iDXML, &mDXML, nil, kT, &eDXML)
+var sTesA = f("scopeIdentifier", &iogCX, nil, &t61, ks, &eTesA)
+var syB2H = f("maxResults", &iXYwW, nil, &t62, ki, &eyB2H)
+var s4Jbp = f("nextToken", &iEW8R, nil, &t63, ks, &e4Jbp)
+var sMkoW = s(&iMkoW, &mMkoW, nil, kT, &eMkoW)
+var s6GtU = f("nextToken", &iEW8R, nil, nil, ks, &e6GtU)
+var s4cGO = f("snapshots", &icLRk, &mcLRk, nil, kL, &e4cGO)
+var s09m2 = s(&i09m2, &m09m2, nil, kT, &e09m2)
+var sMDUN = f("nextToken", &iEW8R, nil, nil, ks, &eMDUN)
+var s5cQk = f("scopes", &icLRk, &mcLRk, nil, kL, &e5cQk)
+var sICp0 = s(&iICp0, &mICp0, nil, kT, &eICp0)
+var sbcjk = f("resourceArn", &ic9eP, nil, &t61, ks, &ebcjk)
+var s1Zyj = s(&i1Zyj, &m1Zyj, nil, kT, &e1Zyj)
+var s1hHY = f("tags", &i3suJ, &m3suJ, nil, kM, &e1hHY)
+var sjhfl = s(&ijhfl, &mjhfl, nil, kT, &ejhfl)
+var sQBg8 = f("maxResults", &iXYwW, nil, &t62, ki, &eQBg8)
+var sfQmb = f("nextToken", &iEW8R, nil, &t63, ks, &efQmb)
+var sbDtH = f("status", &ikBl0, &mkBl0, &t65, ke, &ebDtH)
+var scRee = f("templateOwner", &iWZrf, &mWZrf, &t72, ke, &ecRee)
+var s1SQq = s(&i1SQq, &m1SQq, nil, kT, &e1SQq)
+var s35u6 = f("templateIdentifier", &ipzNS, nil, &t61, ks, &e35u6)
+var sY8af = f("maxResults", &iXYwW, nil, &t62, ki, &eY8af)
+var se9rx = f("nextToken", &iEW8R, nil, &t63, ks, &ee9rx)
+var sPTr7 = s(&iPTr7, &mPTr7, nil, kT, &ePTr7)
+var sfcCt = f("nextToken", &iEW8R, nil, nil, ks, &efcCt)
+var su0PF = f("snapshots", &ifOWT, &mfOWT, nil, kL, &eu0PF)
+var sE6G9 = s(&iE6G9, &mE6G9, nil, kT, &eE6G9)
+var sHvFK = f("nextToken", &iEW8R, nil, nil, ks, &eHvFK)
+var s6pAK = f("templates", &ifOWT, &mfOWT, nil, kL, &e6pAK)
+var skhyL = s(&ikhyL, &mkhyL, nil, kT, &ekhyL)
+var sJ3AP = f("accountId", &iB6R6, nil, nil, ks, &eJ3AP)
+var sP4oz = f("priority", &inES0, nil, nil, ki, &eP4oz)
+var soEC9 = f("adminScope", &ih075, &mh075, nil, kT, &eoEC9)
+var sWmBc = s(&iWmBc, &mWmBc, nil, kT, &eWmBc)
+var sO7oA = f("adminAccountDetails", &i0gW0, &m0gW0, nil, kT, &eO7oA)
+var sC116 = s(&iC116, &mC116, nil, kT, &eC116)
+var ssAPj = f("resourceArn", &ic9eP, nil, &t61, ks, &esAPj)
+var sYvO8 = f("tags", &i3suJ, &m3suJ, nil, kM, &eYvO8)
+var sSplO = s(&iSplO, nil, nil, kT, &eSplO)
+var ssgWv = s(&isgWv, &msgWv, nil, kT, &esgWv)
+var sra5Z = f("resourceArn", &ic9eP, nil, &t61, ks, &era5Z)
+var stH3x = f("tagKeys", &iB7IJ, &mB7IJ, &t73, kL, &etH3x)
+var sXYR6 = s(&iXYR6, nil, nil, kT, &eXYR6)
+var sk2aF = s(&ik2aF, &mk2aF, nil, kT, &ek2aF)
+var sFfVQ = f("deploymentIdentifier", &ikEu1, nil, &t61, ks, &eFfVQ)
+var sLJvL = f("updateToken", &i1AuW, nil, nil, ks, &eLJvL)
+var szzqj = f("deploymentDescription", &iaKgY, nil, nil, ks, &ezzqj)
+var sXcXD = f("deploymentConfiguration", &i6RCV, &m6RCV, nil, kT, &eXcXD)
+var s8ggO = f("associatedPolicyList", &ieb35, &meb35, nil, kL, &e8ggO)
+var spToQ = f("associatedScopeList", &iKr0G, &mKr0G, nil, kL, &epToQ)
+var sA0uK = f("isPublished", &iDttQ, nil, nil, kz, &eA0uK)
+var saqhl = f("clientToken", &ieXvk, nil, nil, ks, &eaqhl)
+var sqOuH = s(&iqOuH, &mqOuH, nil, kT, &eqOuH)
+var se6tn = f("deploymentId", &i0tVl, nil, nil, ks, &ee6tn)
+var sLNkO = f("deploymentArn", &i0wPH, nil, nil, ks, &eLNkO)
+var sFyoR = f("deploymentName", &il7SW, nil, nil, ks, &eFyoR)
+var sLzjN = f("deploymentDescription", &iaKgY, nil, nil, ks, &eLzjN)
+var srWXk = f("status", &iB6xH, &mB6xH, nil, ke, &erWXk)
+var s5YLy = f("deploymentConfiguration", &i6RCV, &m6RCV, nil, kT, &e5YLy)
+var smLwT = f("associatedPolicyList", &ie88B, &me88B, nil, kL, &emLwT)
+var skBet = f("associatedScopeList", &iz8P4, &mz8P4, nil, kL, &ekBet)
+var sOtmQ = f("version", &itqDY, nil, nil, ks, &eOtmQ)
+var sO49K = f("updateToken", &i1AuW, nil, nil, ks, &eO49K)
+var sytWx = f("isSnapshot", &iLwCB, nil, nil, kz, &eytWx)
+var sYaXN = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &eYaXN)
+var s7L8n = f("deploymentCoverage", &iNMfk, &mNMfk, nil, kL, &e7L8n)
+var shV2R = f("warnings", &if5lM, &mf5lM, nil, kL, &ehV2R)
+var sSHMl = f("updatedAt", &i3KHP, nil, &t53, kt, &eSHMl)
+var sx5rR = s(&ix5rR, &mx5rR, nil, kT, &ex5rR)
+var sKwpp = f("policyIdentifier", &ivnhA, nil, &t61, ks, &eKwpp)
+var sIHin = f("updateToken", &i1AuW, nil, nil, ks, &eIHin)
+var sOZBX = f("policyDescription", &iaKgY, nil, nil, ks, &eOZBX)
+var s8SZP = f("priority", &i4Jsi, nil, nil, ki, &e8SZP)
+var sVzuj = f("associatedTemplateAndRuleList", &iPpRm, &mPpRm, nil, kL, &eVzuj)
+var sOWvX = f("policyConfiguration", &iPkMm, &mPkMm, nil, kT, &eOWvX)
+var sHR1y = f("isPublished", &iDttQ, nil, nil, kz, &eHR1y)
+var sXpKI = f("clientToken", &ieXvk, nil, nil, ks, &eXpKI)
+var sOqbs = s(&iOqbs, &mOqbs, nil, kT, &eOqbs)
+var s01Yk = f("policyId", &iIkLb, nil, nil, ks, &e01Yk)
+var skFPu = f("policyArn", &iE8uE, nil, nil, ks, &ekFPu)
+var saVPd = f("policyName", &i6xO3, nil, nil, ks, &eaVPd)
+var sNDqB = f("policyDescription", &iaKgY, nil, nil, ks, &eNDqB)
+var sODHW = f("status", &iB6xH, &mB6xH, nil, ke, &eODHW)
+var spPT8 = f("priority", &i4Jsi, nil, nil, ki, &epPT8)
+var sHojb = f("associatedTemplateAndRuleList", &iNE7J, &mNE7J, nil, kL, &eHojb)
+var sU0Kx = f("version", &itqDY, nil, nil, ks, &eU0Kx)
+var s3Kz6 = f("updateToken", &i1AuW, nil, nil, ks, &e3Kz6)
+var s0Ngl = f("isSnapshot", &iLwCB, nil, nil, kz, &e0Ngl)
+var sWS2J = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &eWS2J)
+var sq8nL = f("firewallType", &ig8Qd, &mg8Qd, nil, ke, &eq8nL)
+var sqHaR = f("policyConfiguration", &iPkMm, &mPkMm, nil, kT, &eqHaR)
+var s0a7Y = f("updatedAt", &i3KHP, nil, &t53, kt, &e0a7Y)
+var shtCu = s(&ihtCu, &mhtCu, nil, kT, &ehtCu)
+var s96ZN = f("ruleIdentifier", &ilcnI, nil, &t61, ks, &e96ZN)
+var s89Bn = f("updateToken", &i1AuW, nil, nil, ks, &e89Bn)
+var sjb8Q = f("ruleType", &iHlDO, &mHlDO, nil, ke, &ejb8Q)
+var soGpY = f("ruleDescription", &iaKgY, nil, nil, ks, &eoGpY)
+var ssNOY = f("configuration", &iy0H2, nil, nil, kd, &esNOY)
+var s4d1t = f("isPublished", &iDttQ, nil, nil, kz, &e4d1t)
+var saiOD = f("clientToken", &ieXvk, nil, nil, ks, &eaiOD)
+var s0G29 = s(&i0G29, &m0G29, nil, kT, &e0G29)
+var s94f3 = f("ruleId", &i64TD, nil, nil, ks, &e94f3)
+var sEVMs = f("ruleArn", &iT5Y6, nil, nil, ks, &eEVMs)
+var sMNiX = f("ruleName", &iTzsn, nil, nil, ks, &eMNiX)
+var sblFZ = f("firewallType", &iTs3C, &mTs3C, nil, ke, &eblFZ)
+var s1doO = f("ruleType", &iHlDO, &mHlDO, nil, ke, &e1doO)
+var sK06V = f("ruleDescription", &iaKgY, nil, nil, ks, &eK06V)
+var sfi5c = f("configuration", &iy0H2, nil, nil, kd, &efi5c)
+var sTFsp = f("status", &iB6xH, &mB6xH, nil, ke, &eTFsp)
+var sdbyL = f("version", &itqDY, nil, nil, ks, &edbyL)
+var sdxvw = f("updateToken", &i1AuW, nil, nil, ks, &edxvw)
+var s6gZo = f("isSnapshot", &iLwCB, nil, nil, kz, &e6gZo)
+var sdZpM = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &edZpM)
+var ssU9k = f("updatedAt", &i3KHP, nil, &t53, kt, &esU9k)
+var snfGm = s(&infGm, &mnfGm, nil, kT, &enfGm)
+var s9Lo2 = f("scopeIdentifier", &iogCX, nil, &t61, ks, &e9Lo2)
+var sk8jI = f("updateToken", &i1AuW, nil, nil, ks, &ek8jI)
+var siEwY = f("scopeDescription", &iaKgY, nil, nil, ks, &eiEwY)
+var sjd71 = f("scopeConfiguration", &iOdPl, &mOdPl, nil, kT, &ejd71)
+var svIas = f("isPublished", &iDttQ, nil, nil, kz, &evIas)
+var sNNLr = f("clientToken", &ieXvk, nil, nil, ks, &eNNLr)
+var s9ms2 = s(&i9ms2, &m9ms2, nil, kT, &e9ms2)
+var sGJ8x = f("scopeId", &i7uEO, nil, nil, ks, &eGJ8x)
+var smCGg = f("scopeArn", &i37Jd, nil, nil, ks, &emCGg)
+var su9s4 = f("scopeName", &iWlAH, nil, nil, ks, &eu9s4)
+var snAvL = f("scopeDescription", &iaKgY, nil, nil, ks, &enAvL)
+var stBAE = f("scopeConfiguration", &iOdPl, &mOdPl, nil, kT, &etBAE)
+var sXclR = f("specializedScopeType", &iKS5N, &mKS5N, nil, ke, &eXclR)
+var swSeY = f("status", &iB6xH, &mB6xH, nil, ke, &ewSeY)
+var siujO = f("version", &itqDY, nil, nil, ks, &eiujO)
+var sh6ef = f("updateToken", &i1AuW, nil, nil, ks, &eh6ef)
+var sLNJM = f("isSnapshot", &iLwCB, nil, nil, kz, &eLNJM)
+var sjFUM = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &ejFUM)
+var sOHV1 = f("updatedAt", &i3KHP, nil, &t53, kt, &eOHV1)
+var s3x0U = s(&i3x0U, &m3x0U, nil, kT, &e3x0U)
+var shS3Y = f("templateIdentifier", &ipzNS, nil, &t61, ks, &ehS3Y)
+var s1nHW = f("updateToken", &i1AuW, nil, nil, ks, &e1nHW)
+var s1y1J = f("templateDescription", &iaKgY, nil, nil, ks, &e1y1J)
+var sbGGB = f("associatedRuleList", &ioiFh, &moiFh, nil, kL, &ebGGB)
+var sIOnm = f("isPublished", &iDttQ, nil, nil, kz, &eIOnm)
+var s1Gcn = f("clientToken", &ieXvk, nil, nil, ks, &e1Gcn)
+var su4Zg = s(&iu4Zg, &mu4Zg, nil, kT, &eu4Zg)
+var snMca = f("templateId", &iMpzX, nil, nil, ks, &enMca)
+var sD2P1 = f("templateArn", &iLgdn, nil, nil, ks, &eD2P1)
+var sCZA0 = f("templateName", &ikExS, nil, nil, ks, &eCZA0)
+var stSZs = f("templateDescription", &iaKgY, nil, nil, ks, &etSZs)
+var sz1JE = f("status", &iB6xH, &mB6xH, nil, ke, &ez1JE)
+var sDYbx = f("version", &itqDY, nil, nil, ks, &eDYbx)
+var snJd7 = f("associatedRuleList", &i1REb, &m1REb, nil, kL, &enJd7)
+var sC9AT = f("updateToken", &i1AuW, nil, nil, ks, &eC9AT)
+var sgcLf = f("isSnapshot", &iLwCB, nil, nil, kz, &egcLf)
+var siGay = f("hasPublishedVersion", &iWxYO, nil, nil, kz, &eiGay)
+var sdu66 = f("firewallType", &iruBJ, &mruBJ, nil, ke, &edu66)
+var sUy4Y = f("updatedAt", &i3KHP, nil, &t53, kt, &eUy4Y)
+
+// Members of recursive shapes would make the variables' initializers refer to
+// each other in a cycle, which Go rejects, so they are completed here.
+func init() {
+	sClhd = f("not", &ijfcX, &mjfcX, nil, kU, &eClhd)
+	sMR1J = f("member", &ijfcX, &mjfcX, nil, kU, &eMR1J)
+}
+
+var CreateDeployment = &sDay4
+
+var CreateDeploymentSnapshot = &sMPst
+
+var CreatePolicy = &sszvs
+
+var CreatePolicySnapshot = &sjUB4
+
+var CreateRule = &sbkne
+
+var CreateRuleSnapshot = &sCGCX
+
+var CreateScope = &sGowF
+
+var CreateScopeSnapshot = &sehCu
+
+var CreateTemplate = &swjq2
+
+var CreateTemplateSnapshot = &sUMPu
+
+var DeleteAdminAccount = &sF488
+
+var DeleteDeployment = &socYy
+
+var DeletePolicy = &ssmFW
+
+var DeleteRule = &slJYD
+
+var DeleteScope = &sPc73
+
+var DeleteTemplate = &sQq9W
+
+var GenerateRuleConfiguration = &s5weS
+
+var GetAdminAccount = &sBAAf
+
+var GetDeployment = &sE2Gq
+
+var GetPolicy = &sj9F0
+
+var GetRule = &slBfn
+
+var GetScope = &sqpgv
+
+var GetTemplate = &so39m
+
+var ListAdminAccounts = &sqHbm
+
+var ListAggregateResourceSynchronizationStatuses = &shYc3
+
+var ListDeployments = &sFl4J
+
+var ListDeploymentSnapshots = &sSth9
+
+var ListEntityCoverages = &sdixY
+
+var ListPolicies = &sA37y
+
+var ListPolicySnapshots = &syHNm
+
+var ListProtectedResourceCoverages = &spOmh
+
+var ListResourceAssociations = &snUAg
+
+var ListResourceSynchronizationStatuses = &sJQ7G
+
+var ListRules = &sFPIb
+
+var ListRuleSnapshots = &svzg0
+
+var ListScopes = &s72lC
+
+var ListScopeSnapshots = &sj63W
+
+var ListTagsForResource = &sM9Sf
+
+var ListTemplates = &sTT5D
+
+var ListTemplateSnapshots = &szo9M
+
+var PutAdminAccount = &sL8J2
+
+var TagResource = &sTF9d
+
+var UntagResource = &sdZFM
+
+var UpdateDeployment = &szbpW
+
+var UpdatePolicy = &shW3G
+
+var UpdateRule = &sHjA7
+
+var UpdateScope = &sGh6z
+
+var UpdateTemplate = &sSWRT
+
+var _PiccoloCustomerAPIService = &sMpDo
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var AccountFilter = &sMQWz
+var AccountFilter_includeAll = &sSiUb
+var AccountFilter_include = &s8Qiq
+var AccountFilter_exclude = &sonDx
+
+var _AccountId = &sB6R6
+
+var _AccountIdList = &se5n1
+var _AccountIdList_member = &s9Uku
+
+var _AccountList = &s7V3s
+var _AccountList_member = &scZuf
+
+var AccountReference = &sgqQa
+var AccountReference_accountId = &sZiFB
+var AccountReference_name = &s1wIB
+var AccountReference_email = &s6cRn
+
+var _AccountReferenceList = &s8e9U
+var _AccountReferenceList_member = &s8u1e
+
+var AccountSet = &sQtvW
+var AccountSet_accountIds = &s26BK
+var AccountSet_organizationalUnits = &sq2Wo
+
+var AdminAccountDetails = &s0gW0
+var AdminAccountDetails_adminAccount = &sxOVv
+var AdminAccountDetails_priority = &sfcnl
+var AdminAccountDetails_adminScope = &sMCmD
+var AdminAccountDetails_status = &sDyaL
+
+var AdminAccountStatus = &smJ5k
+var AdminAccountStatus_ONBOARDED = &sWRFV
+var AdminAccountStatus_OFFBOARDED = &sGVZl
+
+var AdminAccountSummary = &s7OXh
+var AdminAccountSummary_accountId = &sQWh8
+var AdminAccountSummary_priority = &sWxsz
+var AdminAccountSummary_name = &sGFgh
+var AdminAccountSummary_email = &s0u3d
+
+var _AdminAccountSummaryList = &sNaN6
+var _AdminAccountSummaryList_member = &sbvCH
+
+var AdminFirewallTypeScope = &sA3KC
+var AdminFirewallTypeScope_allFirewallTypesEnabled = &s61qv
+var AdminFirewallTypeScope_firewallTypes = &sQbPv
+
+var _AdminPriority = &snES0
+
+var AdminScope = &sVJRS
+var AdminScope_scopeFilter = &shLfS
+var AdminScope_firewallTypeScope = &sEnee
+
+var AdminScopeFilter = &sMxJz
+var AdminScopeFilter_includeAll = &swAOb
+var AdminScopeFilter_includeOnly = &sM9rM
+var AdminScopeFilter_excludeOnly = &sVZ5y
+
+var AdminScopeFilterInput = &scClP
+var AdminScopeFilterInput_includeAll = &smHEO
+var AdminScopeFilterInput_includeOnly = &szSgY
+var AdminScopeFilterInput_excludeOnly = &sr4xi
+
+var AdminScopeInput = &sh075
+var AdminScopeInput_scopeFilter = &siEXH
+var AdminScopeInput_firewallTypeScope = &sQMVw
+
+var AdminScopeSelection = &s693l
+var AdminScopeSelection_accounts = &sOwMC
+var AdminScopeSelection_organizationalUnits = &s0DMH
+
+var AdminScopeSelectionInput = &sRDY6
+var AdminScopeSelectionInput_accounts = &sbt5T
+var AdminScopeSelectionInput_organizationalUnits = &smbWN
+
+var AlbConfiguration = &sK0KK
+var AlbConfiguration_scheme = &smBf7
+var AlbConfiguration_ipAddressType = &szpbr
+
+var _Arn = &sc9eP
+
+var AssociatedPolicy = &sqDJv
+var AssociatedPolicy_policyArn = &sgJoZ
+
+var _AssociatedPolicyList = &se88B
+var _AssociatedPolicyList_member = &sltPf
+
+var AssociatedRule = &svhq9
+var AssociatedRule_ruleArn = &s2IgY
+
+var _AssociatedRuleList = &s1REb
+var _AssociatedRuleList_member = &skah3
+
+var AssociatedScope = &s4SnZ
+var AssociatedScope_scopeArn = &sR1Ty
+
+var _AssociatedScopeList = &sz8P4
+var _AssociatedScopeList_member = &sdAX0
+
+var _AssociatedTemplateAndRuleList = &sNE7J
+var _AssociatedTemplateAndRuleList_member = &sycuV
+
+var AssociatedTemplateOrRule = &sEtiT
+var AssociatedTemplateOrRule_templateArn = &sAIcM
+var AssociatedTemplateOrRule_ruleArn = &seepD
+
+var ConfigurationIssue = &sqT8Y
+var ConfigurationIssue_configurationName = &sZMCp
+var ConfigurationIssue_expectedValue = &sdF1i
+var ConfigurationIssue_actualValue = &sEbzm
+
+var _ConfigurationIssueList = &sw6d2
+var _ConfigurationIssueList_member = &suofO
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+var ConflictException_resourceType = &srLQn
+
+var CoverageStatus = &sYWVz
+var CoverageStatus_IN_EFFECT = &sorxw
+var CoverageStatus_SUPERSEDED = &sczYb
+
+var _DateTimestamp = &s3KHP
+
+var DefaultSubnetConnectivity = &s9MUv
+var DefaultSubnetConnectivity_FLEXIBLE = &seau6
+var DefaultSubnetConnectivity_BIDIRECTIONAL = &sAIMV
+var DefaultSubnetConnectivity_OUTBOUND_ONLY = &sIWnW
+
+var _DeploymentArn = &s0wPH
+
+var _DeploymentArnSet = &sj6ur
+var _DeploymentArnSet_member = &sQWeC
+
+var DeploymentConfiguration = &s6RCV
+var DeploymentConfiguration_enableCrossAccountVisibility = &sbQbZ
+
+var DeploymentCoverageEntry = &sGYTA
+var DeploymentCoverageEntry_firewallType = &sryy9
+var DeploymentCoverageEntry_policyArns = &sItjQ
+var DeploymentCoverageEntry_inScopeResourceTypes = &sEXwm
+
+var _DeploymentCoverageList = &sNMfk
+var _DeploymentCoverageList_member = &suEF0
+
+var _DeploymentId = &s0tVl
+
+var _DeploymentIdentifier = &skEu1
+
+var _DeploymentName = &sl7SW
+
+var _DeploymentPolicyArnList = &sIfJI
+var _DeploymentPolicyArnList_member = &sCeXF
+
+var _DeploymentResourceTypeList = &sFEvA
+var _DeploymentResourceTypeList_member = &sFna6
+
+var DeploymentSummary = &sEAG6
+var DeploymentSummary_deploymentId = &sxuUa
+var DeploymentSummary_deploymentArn = &sr9X0
+var DeploymentSummary_deploymentName = &sinip
+var DeploymentSummary_status = &sNCB3
+var DeploymentSummary_version = &sKdwJ
+var DeploymentSummary_hasPublishedVersion = &sC08A
+var DeploymentSummary_updatedAt = &sFp49
+
+var _DeploymentSummaryList = &sUuvp
+var _DeploymentSummaryList_member = &sAmhW
+
+var DeploymentWarningEntry = &szJ7b
+var DeploymentWarningEntry_code = &syGKb
+var DeploymentWarningEntry_policyArn = &s6lt9
+var DeploymentWarningEntry_message = &sYopw
+
+var _DeploymentWarningList = &sf5lM
+var _DeploymentWarningList_member = &sfeaS
+
+var _Description = &saKgY
+
+var _EnableCrossAccountVisibility = &sca18
+
+var EntityStatus = &sB6xH
+var EntityStatus_DRAFT = &stllW
+var EntityStatus_ACTIVE = &sGGm1
+var EntityStatus_DISABLED = &s1wcU
+
+var EntityStatusFilter = &skBl0
+var EntityStatusFilter_ACTIVE = &sIaSl
+var EntityStatusFilter_DRAFT = &smmCo
+var EntityStatusFilter_DISABLED = &sasnt
+
+var _EntityVersion = &stqDY
+
+var ExistingCustomerWebACLResolution = &sLRjZ
+var ExistingCustomerWebACLResolution_RETROFIT = &sYf4i
+var ExistingCustomerWebACLResolution_OVERRIDE_ASSOCIATION = &sRgHM
+var ExistingCustomerWebACLResolution_NO_REMEDIATION = &sCQmJ
+
+var FirewallSyncReason = &sghNI
+var FirewallSyncReason_missingFirewall = &ssgZ0
+var FirewallSyncReason_invalidFirewall = &sgUOC
+var FirewallSyncReason_invalidResource = &s8B1Z
+
+var _FirewallTypeList = &sgJkG
+var _FirewallTypeList_member = &sdHzD
+
+var _HasPublishedVersion = &sWxYO
+
+var _IdempotencyToken = &seXvk
+
+var IgwFirewallConfig = &siveH
+var IgwFirewallConfig_defaultSubnetConnectivity = &sfCob
+var IgwFirewallConfig_subnetConnectivityOverrides = &sHc5m
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var InvalidFirewallReasons = &sVU4c
+var InvalidFirewallReasons_incorrectSingleValueConfigurations = &sqpPy
+var InvalidFirewallReasons_missingAppendableConfigurationValues = &s4TnR
+var InvalidFirewallReasons_unexpectedAppendableConfigurationValues = &simbQ
+var InvalidFirewallReasons_incorrectAppendableConfigurationOrder = &sam5a
+var InvalidFirewallReasons_missingMergeableConfigurationValues = &sR780
+var InvalidFirewallReasons_unexpectedMergeableConfigurationValues = &s2y9T
+
+var InvalidResourceIssue = &sWRfA
+var InvalidResourceIssue_resourceId = &sRmNS
+var InvalidResourceIssue_expectedValue = &sFGPa
+var InvalidResourceIssue_actualValue = &s2ydZ
+
+var _InvalidResourceIssueList = &s3rLx
+var _InvalidResourceIssueList_member = &sntve
+
+var _InvalidResourcesByType = &sHOlr
+var _InvalidResourcesByType_key = &sTeoY
+var _InvalidResourcesByType_value = &sGerj
+
+var IpAddressType = &s13cx
+var IpAddressType_IPV4 = &sl5bP
+var IpAddressType_DUALSTACK = &sJk9K
+var IpAddressType_DUALSTACK_WITHOUT_PUBLIC_IPV4 = &sne7a
+
+var _IsPublished = &sDttQ
+
+var _IsSnapshot = &sLwCB
+
+var _JsonDocument = &sy0H2
+
+var _MaxResults = &sXYwW
+
+var _NextToken = &sEW8R
+
+var NotVisibleMarker = &sBnvg
+var NotVisibleMarker_reason = &s0eMZ
+
+var _OrganizationalUnit = &soxxJ
+
+var _OrganizationalUnitId = &s7sZe
+
+var _OrganizationalUnitIdList = &sKc4p
+var _OrganizationalUnitIdList_member = &sbevF
+
+var _OrganizationalUnitList = &s1gjB
+var _OrganizationalUnitList_member = &sARIP
+
+var OrganizationalUnitReference = &szCWr
+var OrganizationalUnitReference_ouId = &siTWl
+var OrganizationalUnitReference_name = &sreux
+
+var _OrganizationalUnitReferenceList = &sTMve
+var _OrganizationalUnitReferenceList_member = &sxOst
+
+var _OutOfSyncReasons = &sTij4
+var _OutOfSyncReasons_key = &se7CO
+var _OutOfSyncReasons_value = &sLnTu
+
+var OutOfSyncReasonsView = &sB7wm
+var OutOfSyncReasonsView_reasons = &sbPsF
+var OutOfSyncReasonsView_notVisible = &suW61
+
+var _PolicyArn = &sE8uE
+
+var PolicyConfiguration = &sPkMm
+var PolicyConfiguration_remediationEnabled = &soHyr
+var PolicyConfiguration_resourcesCleanUp = &stxfo
+var PolicyConfiguration_wafConfig = &sWVwb
+var PolicyConfiguration_igwFirewallConfig = &s5kOz
+
+var PolicyFirewallType = &sg8Qd
+var PolicyFirewallType_WAF = &stSJe
+var PolicyFirewallType_SHIELD_ADVANCED = &ssUk9
+var PolicyFirewallType_IGW_FIREWALL = &sS4Je
+
+var _PolicyId = &sIkLb
+
+var _PolicyIdentifier = &svnhA
+
+var _PolicyName = &s6xO3
+
+var PolicyReference = &sYgwU
+var PolicyReference_policyIdentifier = &sGcqb
+
+var _PolicyReferenceList = &seb35
+var _PolicyReferenceList_member = &sdj7w
+
+var PolicySummary = &sz3El
+var PolicySummary_policyId = &sXzLW
+var PolicySummary_policyArn = &sra2t
+var PolicySummary_policyName = &swHfE
+var PolicySummary_status = &s8WIg
+var PolicySummary_version = &sImw8
+var PolicySummary_hasPublishedVersion = &sbt3T
+var PolicySummary_firewallType = &ssR5H
+var PolicySummary_priority = &sV9Ps
+var PolicySummary_updatedAt = &sVs0d
+
+var _PolicySummaryList = &sVYWU
+var _PolicySummaryList_member = &sEgPk
+
+var _Priority = &s4Jsi
+
+var _RemediationEnabled = &sS9rV
+
+var RemediationIssueDetails = &sCxtS
+var RemediationIssueDetails_issueType = &slbh8
+var RemediationIssueDetails_message = &sW36F
+var RemediationIssueDetails_correctiveAction = &s8VAq
+
+var _RemediationIssues = &srEj2
+var _RemediationIssues_key = &sqent
+var _RemediationIssues_value = &sYhtD
+
+var RemediationIssuesView = &s0NZF
+var RemediationIssuesView_issues = &s9ZTm
+var RemediationIssuesView_notVisible = &skl0R
+
+var _ResourceArnList = &s2wrj
+var _ResourceArnList_member = &sl0QT
+
+var ResourceAssociation = &sVljc
+var ResourceAssociation_arn = &s3mQQ
+var ResourceAssociation_resourceType = &seH6w
+
+var _ResourceAssociationList = &sCly4
+var _ResourceAssociationList_member = &sgnsa
+
+var ResourceCoverageSummary = &sbkpm
+var ResourceCoverageSummary_resourceArn = &srrIJ
+var ResourceCoverageSummary_entityType = &smAou
+var ResourceCoverageSummary_entityArn = &s0ga0
+var ResourceCoverageSummary_resourceOwnerAccountId = &sA6Rm
+var ResourceCoverageSummary_resourceType = &sihco
+var ResourceCoverageSummary_firewallType = &sUzrQ
+var ResourceCoverageSummary_coverageStatus = &sRIdc
+var ResourceCoverageSummary_deploymentArns = &sS4bQ
+var ResourceCoverageSummary_updatedAt = &sMXFo
+
+var _ResourceCoverageSummaryList = &sptGu
+var _ResourceCoverageSummaryList_member = &sCroG
+
+var ResourceCriteria = &sTJRK
+var ResourceCriteria_tags = &spu5P
+var ResourceCriteria_albConfig = &spWTP
+
+var _ResourceIdentifier = &sPXC9
+
+var ResourceLogicalExpression = &sjfcX
+var ResourceLogicalExpression_criteria = &s3x4n
+var ResourceLogicalExpression_and = &smQaV
+var ResourceLogicalExpression_or = &sHY2I
+var ResourceLogicalExpression_not = &sClhd
+
+var _ResourceLogicalExpressionList = &sJiab
+var _ResourceLogicalExpressionList_member = &sMR1J
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+var ResourceNotFoundException_resourceType = &sG52Y
+
+var _ResourcesCleanUp = &se2tk
+
+var ResourceScope = &sqzqr
+var ResourceScope_includeAll = &sUrgo
+var ResourceScope_include = &sYA1F
+var ResourceScope_exclude = &s9F3A
+
+var _ResourceScopeMap = &ssGBd
+var _ResourceScopeMap_key = &sg4ox
+var _ResourceScopeMap_value = &srifF
+
+var ResourceSet = &sr0AV
+var ResourceSet_explicitArns = &s6nPg
+var ResourceSet_expression = &spzyw
+
+var ResourceSynchronizationStatusSummary = &sT7Vz
+var ResourceSynchronizationStatusSummary_synchronizationStatus = &sS0Tl
+var ResourceSynchronizationStatusSummary_accountId = &scP55
+var ResourceSynchronizationStatusSummary_resourceArn = &sr5u6
+var ResourceSynchronizationStatusSummary_deploymentArn = &slsKC
+var ResourceSynchronizationStatusSummary_resourceType = &sUUhK
+var ResourceSynchronizationStatusSummary_updatedAt = &sy0PD
+var ResourceSynchronizationStatusSummary_outOfSyncReasons = &soikH
+var ResourceSynchronizationStatusSummary_remediationIssues = &sJgoS
+var ResourceSynchronizationStatusSummary_evaluatedAt = &sAHda
+
+var _ResourceSynchronizationStatusSummaryList = &snMDL
+var _ResourceSynchronizationStatusSummaryList_member = &sgEo7
+
+var ResourceType = &s7i0o
+var ResourceType_APIGW = &sletW
+var ResourceType_CFD = &sxY5Z
+var ResourceType_EIP = &sA0rZ
+var ResourceType_ALB = &s9y1O
+var ResourceType_CLB = &siWGj
+var ResourceType_WAF_V2_WEBACL = &sbqAv
+var ResourceType_SHIELD_PROTECTION = &sICJV
+var ResourceType_SHIELDREGIONAL_PROTECTION = &s7z6E
+var ResourceType_VPC = &seYk8
+
+var _RuleArn = &sT5Y6
+
+var RuleFirewallType = &sTs3C
+var RuleFirewallType_WAF = &sZTui
+var RuleFirewallType_IGW_FIREWALL = &sIf66
+
+var _RuleId = &s64TD
+
+var _RuleIdentifier = &slcnI
+
+var _RuleName = &sTzsn
+
+var RuleReference = &sxrYB
+var RuleReference_ruleIdentifier = &sNeDd
+
+var _RuleReferenceList = &soiFh
+var _RuleReferenceList_member = &sEYi6
+
+var RuleSummary = &s0uSj
+var RuleSummary_ruleId = &sb014
+var RuleSummary_ruleArn = &swrJu
+var RuleSummary_ruleName = &sE4uK
+var RuleSummary_firewallType = &scEj2
+var RuleSummary_ruleType = &sUZ7o
+var RuleSummary_status = &srIBS
+var RuleSummary_version = &sC2yw
+var RuleSummary_hasPublishedVersion = &saBQi
+var RuleSummary_updatedAt = &sYad1
+
+var _RuleSummaryList = &sSXzu
+var _RuleSummaryList_member = &seRq2
+
+var RuleType = &sHlDO
+var RuleType_CONFIGURATION = &sawm3
+var RuleType_INSPECTION = &sG8nl
+
+var Scheme = &so9Op
+var Scheme_INTERNET_FACING = &spmoq
+var Scheme_INTERNAL = &sSkCx
+
+var _ScopeArn = &s37Jd
+
+var ScopeConfiguration = &sOdPl
+var ScopeConfiguration_accountFilter = &sNnNF
+var ScopeConfiguration_resourceScopes = &snfU9
+
+var _ScopeId = &s7uEO
+
+var _ScopeIdentifier = &sogCX
+
+var _ScopeName = &sWlAH
+
+var ScopeReference = &stDlI
+var ScopeReference_scopeIdentifier = &sGBeF
+
+var _ScopeReferenceList = &sKr0G
+var _ScopeReferenceList_member = &svFCe
+
+var ScopeResourceType = &sZPaF
+var ScopeResourceType_APIGW = &s8rSZ
+var ScopeResourceType_CFD = &soQtW
+var ScopeResourceType_EIP = &sB5Uf
+var ScopeResourceType_ALB = &s8Mht
+var ScopeResourceType_CLB = &sphjh
+var ScopeResourceType_VPC = &sCU4E
+var ScopeResourceType_SUBNET = &sq3cO
+
+var ScopeSummary = &srNiW
+var ScopeSummary_scopeId = &sdzaR
+var ScopeSummary_scopeArn = &smbBh
+var ScopeSummary_scopeName = &sTww8
+var ScopeSummary_specializedScopeType = &sSVmG
+var ScopeSummary_status = &sMoFa
+var ScopeSummary_version = &sde9l
+var ScopeSummary_hasPublishedVersion = &spXRJ
+var ScopeSummary_updatedAt = &sZCcS
+
+var _ScopeSummaryList = &scLRk
+var _ScopeSummaryList_member = &sQzKc
+
+var _SensitiveAccountEmail = &srCZ3
+
+var _SensitiveAccountName = &ssR7g
+
+var _SensitiveEmail = &sBE5R
+
+var _SensitiveName = &scsYl
+
+var _SensitiveString = &soSOf
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+var ServiceQuotaExceededException_quotaCode = &sIfFT
+var ServiceQuotaExceededException_serviceCode = &scihz
+var ServiceQuotaExceededException_resourceId = &se4zS
+var ServiceQuotaExceededException_resourceType = &ss6ug
+
+var ServiceResourceType = &sHHFt
+var ServiceResourceType_RULE = &sv3Nx
+var ServiceResourceType_TEMPLATE = &smzCC
+var ServiceResourceType_POLICY = &sHNZZ
+var ServiceResourceType_DEPLOYMENT = &sgiRZ
+var ServiceResourceType_SCOPE = &suv3i
+
+var ServiceUnavailableException = &sywKk
+var ServiceUnavailableException_message = &slNco
+var ServiceUnavailableException_retryAfterSeconds = &sqDxi
+
+var SpecializedScopeType = &sKS5N
+var SpecializedScopeType_IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE = &sLrF6
+
+var _StringMap = &s5fqj
+var _StringMap_key = &sitSt
+var _StringMap_value = &sSF18
+
+var SubnetConnectivity = &s6iPM
+var SubnetConnectivity_FLEXIBLE = &sa3Dc
+var SubnetConnectivity_BIDIRECTIONAL = &sdWdf
+var SubnetConnectivity_OUTBOUND_ONLY = &s1GJm
+var SubnetConnectivity_EXCLUDE = &sTiKe
+
+var SubnetConnectivityOverride = &sfcN9
+var SubnetConnectivityOverride_connectivityType = &srXvR
+var SubnetConnectivityOverride_scopes = &sHOp4
+
+var _SubnetConnectivityOverrideList = &sItvE
+var _SubnetConnectivityOverrideList_member = &sb50j
+
+var _SubnetConnectivityScopeArnList = &sQy3t
+var _SubnetConnectivityScopeArnList_member = &stYoj
+
+var SynchronizationStatus = &sMg2r
+var SynchronizationStatus_IN_SYNC = &soqe4
+var SynchronizationStatus_OUT_OF_SYNC = &sM82Q
+var SynchronizationStatus_NOT_APPLICABLE = &sPDBo
+
+var _TagKey = &snU9A
+
+var _TagKeyList = &sB7IJ
+var _TagKeyList_member = &suv5f
+
+var _TagMap = &s3suJ
+var _TagMap_key = &sKVhH
+var _TagMap_value = &sC7qN
+
+var TagPolicyViolationException = &sC7qp
+var TagPolicyViolationException_message = &sebA9
+
+var _TagValue = &sH8rv
+
+var _TemplateAndRuleReferenceList = &sPpRm
+var _TemplateAndRuleReferenceList_member = &sAvGq
+
+var _TemplateArn = &sLgdn
+
+var TemplateFirewallType = &sruBJ
+var TemplateFirewallType_WAF = &sPtpn
+var TemplateFirewallType_IGW_FIREWALL = &suf0j
+
+var _TemplateId = &sMpzX
+
+var _TemplateIdentifier = &spzNS
+
+var _TemplateName = &skExS
+
+var TemplateOrRuleReference = &siXs4
+var TemplateOrRuleReference_templateIdentifier = &sViGK
+var TemplateOrRuleReference_ruleIdentifier = &s1Sti
+
+var TemplateOwner = &sWZrf
+var TemplateOwner_CUSTOMER = &s08Iw
+var TemplateOwner_AWS = &sMzI9
+
+var TemplateSummary = &s9t5S
+var TemplateSummary_templateId = &sNm2G
+var TemplateSummary_templateArn = &sSzoJ
+var TemplateSummary_templateName = &sW6n1
+var TemplateSummary_templateOwner = &ssuyG
+var TemplateSummary_status = &sW3bb
+var TemplateSummary_version = &s2a3f
+var TemplateSummary_hasPublishedVersion = &sqVV7
+var TemplateSummary_firewallType = &sSXV6
+var TemplateSummary_updatedAt = &smJH8
+
+var _TemplateSummaryList = &sfOWT
+var _TemplateSummaryList_member = &sdrgl
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+var ThrottlingException_retryAfterSeconds = &szMF9
+
+var _UpdateToken = &s1AuW
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_reason = &spjkU
+var ValidationException_fieldList = &sgzqr
+
+var ValidationExceptionField = &saupK
+var ValidationExceptionField_name = &sAgyP
+var ValidationExceptionField_message = &sfV2R
+
+var _ValidationExceptionFieldList = &sin10
+var _ValidationExceptionFieldList_member = &sfRly
+
+var ValidationExceptionReason = &sKUWJ
+var ValidationExceptionReason_ACCOUNT_NOT_ONBOARDED = &skWR2
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sY0BF
+var ValidationExceptionReason_OTHER = &saUct
+
+var WafConfig = &sxIak
+var WafConfig_existingCustomerWebACLResolution = &sk9Jw
+var WafConfig_conflictResolution = &soLsL
+
+var WAFConfigDataType = &sWNGa
+var WAFConfigDataType_DEFAULT_ACTION = &sD6fG
+var WAFConfigDataType_VISIBILITY_CONFIG = &syTkO
+var WAFConfigDataType_CAPTCHA_CONFIG = &sKiXe
+var WAFConfigDataType_CHALLENGE_CONFIG = &st60u
+var WAFConfigDataType_CUSTOM_RESPONSE_BODIES = &s6PMO
+var WAFConfigDataType_LOGGING_CONFIGURATION = &s5CPQ
+var WAFConfigDataType_DATA_PROTECTION_CONFIG = &sHAYh
+var WAFConfigDataType_ASSOCIATION_CONFIG = &sSSTD
+var WAFConfigDataType_ON_SOURCE_DDOS_PROTECTION_CONFIG = &sD7Lv
+var WAFConfigDataType_TOKEN_DOMAINS = &sMXsx
+
+var WAFConflictResolutionOptions = &sJsEZ
+var WAFConflictResolutionOptions_MERGE_WHERE_APPLICABLE = &swIpZ
+
+var CreateDeploymentInput = &sRJcQ
+var CreateDeploymentInput_clientToken = &sxUyM
+var CreateDeploymentInput_deploymentName = &se4By
+var CreateDeploymentInput_deploymentDescription = &sZ7Td
+var CreateDeploymentInput_deploymentConfiguration = &sR0W8
+var CreateDeploymentInput_associatedPolicyList = &sQxWG
+var CreateDeploymentInput_associatedScopeList = &srovw
+var CreateDeploymentInput_isPublished = &sS8yW
+var CreateDeploymentInput_tags = &s8enh
+
+var CreateDeploymentOutput = &sWtjP
+var CreateDeploymentOutput_deploymentId = &sj6KQ
+var CreateDeploymentOutput_deploymentArn = &s4Nl7
+var CreateDeploymentOutput_deploymentName = &sxIUp
+var CreateDeploymentOutput_deploymentDescription = &s8roQ
+var CreateDeploymentOutput_status = &s9PK4
+var CreateDeploymentOutput_deploymentConfiguration = &stEGu
+var CreateDeploymentOutput_associatedPolicyList = &sVPvr
+var CreateDeploymentOutput_associatedScopeList = &ss2CC
+var CreateDeploymentOutput_version = &sn0N7
+var CreateDeploymentOutput_updateToken = &sD0Ev
+var CreateDeploymentOutput_isSnapshot = &s0W1T
+var CreateDeploymentOutput_hasPublishedVersion = &sngur
+var CreateDeploymentOutput_deploymentCoverage = &sIrvS
+var CreateDeploymentOutput_warnings = &sa7f6
+var CreateDeploymentOutput_updatedAt = &swtov
+
+var CreateDeploymentSnapshotInput = &sqsLr
+var CreateDeploymentSnapshotInput_deploymentIdentifier = &sr4kA
+var CreateDeploymentSnapshotInput_clientToken = &sD4M7
+var CreateDeploymentSnapshotInput_tags = &sgYFg
+
+var CreateDeploymentSnapshotOutput = &s9bQx
+var CreateDeploymentSnapshotOutput_deploymentId = &sK1XZ
+var CreateDeploymentSnapshotOutput_deploymentArn = &srGsg
+var CreateDeploymentSnapshotOutput_deploymentName = &slc02
+var CreateDeploymentSnapshotOutput_deploymentDescription = &sWfTm
+var CreateDeploymentSnapshotOutput_status = &sgKy6
+var CreateDeploymentSnapshotOutput_deploymentConfiguration = &sbV89
+var CreateDeploymentSnapshotOutput_associatedPolicyList = &sTUFs
+var CreateDeploymentSnapshotOutput_associatedScopeList = &sA1s7
+var CreateDeploymentSnapshotOutput_version = &sU8qF
+var CreateDeploymentSnapshotOutput_updateToken = &sdO6j
+var CreateDeploymentSnapshotOutput_isSnapshot = &s1LlU
+var CreateDeploymentSnapshotOutput_hasPublishedVersion = &sI0N5
+var CreateDeploymentSnapshotOutput_updatedAt = &sPdNj
+
+var CreatePolicyInput = &sz6wq
+var CreatePolicyInput_clientToken = &slSUr
+var CreatePolicyInput_policyName = &sbTSw
+var CreatePolicyInput_policyDescription = &sEdgJ
+var CreatePolicyInput_priority = &sr2mX
+var CreatePolicyInput_associatedTemplateAndRuleList = &sJRb0
+var CreatePolicyInput_firewallType = &sQXKN
+var CreatePolicyInput_policyConfiguration = &sfppC
+var CreatePolicyInput_isPublished = &sO2uK
+var CreatePolicyInput_tags = &s4JOy
+
+var CreatePolicyOutput = &s1V8o
+var CreatePolicyOutput_policyId = &s6PvY
+var CreatePolicyOutput_policyArn = &szGRg
+var CreatePolicyOutput_policyName = &sSBGf
+var CreatePolicyOutput_policyDescription = &s5l1G
+var CreatePolicyOutput_status = &sUBNG
+var CreatePolicyOutput_priority = &sRF2H
+var CreatePolicyOutput_associatedTemplateAndRuleList = &sqf6G
+var CreatePolicyOutput_version = &smei6
+var CreatePolicyOutput_updateToken = &sy4zt
+var CreatePolicyOutput_isSnapshot = &sRaKy
+var CreatePolicyOutput_hasPublishedVersion = &sbXZC
+var CreatePolicyOutput_firewallType = &snTnx
+var CreatePolicyOutput_policyConfiguration = &sUQzC
+var CreatePolicyOutput_updatedAt = &sj0B8
+
+var CreatePolicySnapshotInput = &sgPjx
+var CreatePolicySnapshotInput_policyIdentifier = &sKzpL
+var CreatePolicySnapshotInput_clientToken = &sQ0qM
+var CreatePolicySnapshotInput_tags = &snkHT
+
+var CreatePolicySnapshotOutput = &stquK
+var CreatePolicySnapshotOutput_policyId = &sX6aI
+var CreatePolicySnapshotOutput_policyArn = &sj74q
+var CreatePolicySnapshotOutput_policyName = &sr5Dt
+var CreatePolicySnapshotOutput_policyDescription = &sTepY
+var CreatePolicySnapshotOutput_status = &sSg8Q
+var CreatePolicySnapshotOutput_priority = &s2h8q
+var CreatePolicySnapshotOutput_associatedTemplateAndRuleList = &sgcb4
+var CreatePolicySnapshotOutput_version = &s0xhn
+var CreatePolicySnapshotOutput_updateToken = &srv0I
+var CreatePolicySnapshotOutput_isSnapshot = &smX6h
+var CreatePolicySnapshotOutput_hasPublishedVersion = &sA3yX
+var CreatePolicySnapshotOutput_firewallType = &scb8X
+var CreatePolicySnapshotOutput_policyConfiguration = &s11Ly
+var CreatePolicySnapshotOutput_updatedAt = &sKr45
+
+var CreateRuleInput = &sAHoD
+var CreateRuleInput_clientToken = &sw9rZ
+var CreateRuleInput_ruleName = &sPkbj
+var CreateRuleInput_firewallType = &sCmFX
+var CreateRuleInput_ruleType = &sbOOw
+var CreateRuleInput_ruleDescription = &su672
+var CreateRuleInput_configuration = &sUFGP
+var CreateRuleInput_isPublished = &sJ3fQ
+var CreateRuleInput_tags = &skzVw
+
+var CreateRuleOutput = &sp7ZC
+var CreateRuleOutput_ruleId = &sDEUe
+var CreateRuleOutput_ruleArn = &sQzXw
+var CreateRuleOutput_ruleName = &sDEEY
+var CreateRuleOutput_firewallType = &s6qLv
+var CreateRuleOutput_ruleType = &soiDN
+var CreateRuleOutput_ruleDescription = &sUnY5
+var CreateRuleOutput_configuration = &swFXv
+var CreateRuleOutput_status = &syBrC
+var CreateRuleOutput_version = &sYagy
+var CreateRuleOutput_updateToken = &s3wyA
+var CreateRuleOutput_isSnapshot = &sgKii
+var CreateRuleOutput_hasPublishedVersion = &sepzS
+var CreateRuleOutput_updatedAt = &sm9Zh
+
+var CreateRuleSnapshotInput = &sAlRu
+var CreateRuleSnapshotInput_ruleIdentifier = &s1YHR
+var CreateRuleSnapshotInput_clientToken = &sIRjG
+var CreateRuleSnapshotInput_tags = &s4MGb
+
+var CreateRuleSnapshotOutput = &s5koY
+var CreateRuleSnapshotOutput_ruleId = &sZreG
+var CreateRuleSnapshotOutput_ruleArn = &siNBX
+var CreateRuleSnapshotOutput_ruleName = &shl3x
+var CreateRuleSnapshotOutput_firewallType = &s2F9h
+var CreateRuleSnapshotOutput_ruleType = &swUoW
+var CreateRuleSnapshotOutput_ruleDescription = &sZGX5
+var CreateRuleSnapshotOutput_configuration = &sLffz
+var CreateRuleSnapshotOutput_status = &sZcwP
+var CreateRuleSnapshotOutput_version = &sMBei
+var CreateRuleSnapshotOutput_updateToken = &shKbB
+var CreateRuleSnapshotOutput_isSnapshot = &sg8X7
+var CreateRuleSnapshotOutput_hasPublishedVersion = &sYP4m
+var CreateRuleSnapshotOutput_updatedAt = &sLwUx
+
+var CreateScopeInput = &s9X5Q
+var CreateScopeInput_clientToken = &skOHP
+var CreateScopeInput_scopeName = &sUh5z
+var CreateScopeInput_scopeDescription = &s8c1w
+var CreateScopeInput_scopeConfiguration = &sXE6F
+var CreateScopeInput_specializedScopeType = &sJvpO
+var CreateScopeInput_isPublished = &sOH59
+var CreateScopeInput_tags = &sethH
+
+var CreateScopeOutput = &sApco
+var CreateScopeOutput_scopeId = &sArFV
+var CreateScopeOutput_scopeArn = &sp0KY
+var CreateScopeOutput_scopeName = &sVdFS
+var CreateScopeOutput_scopeDescription = &shzMm
+var CreateScopeOutput_scopeConfiguration = &sFwwV
+var CreateScopeOutput_specializedScopeType = &sU9J1
+var CreateScopeOutput_status = &scSE0
+var CreateScopeOutput_version = &spd62
+var CreateScopeOutput_updateToken = &sVXaZ
+var CreateScopeOutput_isSnapshot = &s73uX
+var CreateScopeOutput_hasPublishedVersion = &s2mKK
+var CreateScopeOutput_updatedAt = &sWva7
+
+var CreateScopeSnapshotInput = &seNNn
+var CreateScopeSnapshotInput_scopeIdentifier = &s77KL
+var CreateScopeSnapshotInput_clientToken = &s4KLi
+var CreateScopeSnapshotInput_tags = &s6Lge
+
+var CreateScopeSnapshotOutput = &sc2N3
+var CreateScopeSnapshotOutput_scopeId = &skEFL
+var CreateScopeSnapshotOutput_scopeArn = &siiWu
+var CreateScopeSnapshotOutput_scopeName = &snrxq
+var CreateScopeSnapshotOutput_scopeDescription = &sS38H
+var CreateScopeSnapshotOutput_scopeConfiguration = &sGuj2
+var CreateScopeSnapshotOutput_specializedScopeType = &sNsQe
+var CreateScopeSnapshotOutput_status = &sH9xf
+var CreateScopeSnapshotOutput_version = &sadhA
+var CreateScopeSnapshotOutput_updateToken = &sPxlH
+var CreateScopeSnapshotOutput_isSnapshot = &sLFhY
+var CreateScopeSnapshotOutput_hasPublishedVersion = &sEqpX
+var CreateScopeSnapshotOutput_updatedAt = &sNWGQ
+
+var CreateTemplateInput = &sDDJv
+var CreateTemplateInput_clientToken = &sg0dd
+var CreateTemplateInput_templateName = &s4RIr
+var CreateTemplateInput_templateDescription = &s8nRC
+var CreateTemplateInput_associatedRuleList = &sN04U
+var CreateTemplateInput_firewallType = &sPLSv
+var CreateTemplateInput_isPublished = &s6eBq
+var CreateTemplateInput_tags = &sHZgi
+
+var CreateTemplateOutput = &sqWAS
+var CreateTemplateOutput_templateId = &sRPdf
+var CreateTemplateOutput_templateArn = &scaVr
+var CreateTemplateOutput_templateName = &sKyfW
+var CreateTemplateOutput_templateDescription = &sWD4C
+var CreateTemplateOutput_status = &sPT4M
+var CreateTemplateOutput_version = &sFECF
+var CreateTemplateOutput_associatedRuleList = &s5HxH
+var CreateTemplateOutput_updateToken = &smPdF
+var CreateTemplateOutput_isSnapshot = &sspDv
+var CreateTemplateOutput_hasPublishedVersion = &sXUSg
+var CreateTemplateOutput_firewallType = &ssm8q
+var CreateTemplateOutput_updatedAt = &shBgJ
+
+var CreateTemplateSnapshotInput = &s1o09
+var CreateTemplateSnapshotInput_templateIdentifier = &s2Lwk
+var CreateTemplateSnapshotInput_clientToken = &sulw7
+var CreateTemplateSnapshotInput_tags = &stqqK
+
+var CreateTemplateSnapshotOutput = &stsPq
+var CreateTemplateSnapshotOutput_templateId = &stcUX
+var CreateTemplateSnapshotOutput_templateArn = &suUL0
+var CreateTemplateSnapshotOutput_templateName = &sivsP
+var CreateTemplateSnapshotOutput_templateDescription = &sX0El
+var CreateTemplateSnapshotOutput_status = &sLbLT
+var CreateTemplateSnapshotOutput_version = &sALTd
+var CreateTemplateSnapshotOutput_associatedRuleList = &s9ctK
+var CreateTemplateSnapshotOutput_updateToken = &sk48X
+var CreateTemplateSnapshotOutput_isSnapshot = &syeW0
+var CreateTemplateSnapshotOutput_hasPublishedVersion = &snZTH
+var CreateTemplateSnapshotOutput_firewallType = &sVPvC
+var CreateTemplateSnapshotOutput_updatedAt = &svqlx
+
+var DeleteAdminAccountRequest = &s23SK
+var DeleteAdminAccountRequest_accountId = &sKdo1
+
+var DeleteDeploymentInput = &sKWU9
+var DeleteDeploymentInput_deploymentIdentifier = &srOX9
+
+var DeletePolicyInput = &shm39
+var DeletePolicyInput_policyIdentifier = &sQ5Ea
+
+var DeleteRuleInput = &suKUp
+var DeleteRuleInput_ruleIdentifier = &smhCv
+
+var DeleteScopeInput = &s4kXn
+var DeleteScopeInput_scopeIdentifier = &sU45R
+
+var DeleteTemplateInput = &sI4iA
+var DeleteTemplateInput_templateIdentifier = &s62N3
+
+var GenerateRuleConfigurationRequest = &sRAG1
+var GenerateRuleConfigurationRequest_prompt = &so1ay
+var GenerateRuleConfigurationRequest_ruleFirewallType = &sMS4k
+var GenerateRuleConfigurationRequest_ruleType = &smeQm
+var GenerateRuleConfigurationRequest_wafConfigDataType = &s04j0
+var GenerateRuleConfigurationRequest_currentConfiguration = &svjqc
+var GenerateRuleConfigurationRequest_clientToken = &slojw
+
+var GenerateRuleConfigurationResponse = &sAQod
+var GenerateRuleConfigurationResponse_configuration = &spGHn
+var GenerateRuleConfigurationResponse_description = &sp18y
+
+var GetAdminAccountRequest = &sb7Vb
+var GetAdminAccountRequest_accountId = &sFzk1
+
+var GetAdminAccountResponse = &sWrh6
+var GetAdminAccountResponse_adminAccountDetails = &sNvMw
+
+var GetDeploymentInput = &sj3dT
+var GetDeploymentInput_deploymentIdentifier = &scewo
+
+var GetDeploymentOutput = &srGqI
+var GetDeploymentOutput_deploymentId = &sMVBG
+var GetDeploymentOutput_deploymentArn = &sFULg
+var GetDeploymentOutput_deploymentName = &szWRn
+var GetDeploymentOutput_deploymentDescription = &sbmsL
+var GetDeploymentOutput_status = &skeEX
+var GetDeploymentOutput_deploymentConfiguration = &s0WJy
+var GetDeploymentOutput_associatedPolicyList = &sbY6a
+var GetDeploymentOutput_associatedScopeList = &sHFTO
+var GetDeploymentOutput_version = &s8CT1
+var GetDeploymentOutput_updateToken = &sSJ73
+var GetDeploymentOutput_isSnapshot = &sMhCW
+var GetDeploymentOutput_hasPublishedVersion = &s1pxn
+var GetDeploymentOutput_updatedAt = &swqpE
+var GetDeploymentOutput_deploymentCoverage = &sqvWt
+var GetDeploymentOutput_warnings = &s5Fwa
+
+var GetPolicyInput = &slpzs
+var GetPolicyInput_policyIdentifier = &suy2T
+
+var GetPolicyOutput = &sC1Vr
+var GetPolicyOutput_policyId = &sIg6h
+var GetPolicyOutput_policyArn = &sGVQD
+var GetPolicyOutput_policyName = &sAabE
+var GetPolicyOutput_policyDescription = &s1FzU
+var GetPolicyOutput_status = &sacy1
+var GetPolicyOutput_priority = &soh1v
+var GetPolicyOutput_associatedTemplateAndRuleList = &sUO4V
+var GetPolicyOutput_version = &sQoHM
+var GetPolicyOutput_updateToken = &sbvjw
+var GetPolicyOutput_isSnapshot = &srbk9
+var GetPolicyOutput_hasPublishedVersion = &sJOKx
+var GetPolicyOutput_firewallType = &sPX4p
+var GetPolicyOutput_policyConfiguration = &sFSOr
+var GetPolicyOutput_updatedAt = &sSAUb
+
+var GetRuleInput = &suOph
+var GetRuleInput_ruleIdentifier = &sCrQw
+
+var GetRuleOutput = &sVr2t
+var GetRuleOutput_ruleId = &sNg6r
+var GetRuleOutput_ruleArn = &sIomB
+var GetRuleOutput_ruleName = &sxY3t
+var GetRuleOutput_firewallType = &sxyrL
+var GetRuleOutput_ruleType = &soQ65
+var GetRuleOutput_ruleDescription = &s7hE0
+var GetRuleOutput_configuration = &sBNmK
+var GetRuleOutput_status = &sNfBh
+var GetRuleOutput_version = &sKCoD
+var GetRuleOutput_updateToken = &s52Ol
+var GetRuleOutput_isSnapshot = &sBLXa
+var GetRuleOutput_hasPublishedVersion = &sBByl
+var GetRuleOutput_updatedAt = &sIFFo
+
+var GetScopeInput = &sg2xk
+var GetScopeInput_scopeIdentifier = &sZEOA
+
+var GetScopeOutput = &slVhf
+var GetScopeOutput_scopeId = &snjDs
+var GetScopeOutput_scopeArn = &spNvQ
+var GetScopeOutput_scopeName = &shS1j
+var GetScopeOutput_scopeDescription = &szPWd
+var GetScopeOutput_scopeConfiguration = &sfJIF
+var GetScopeOutput_specializedScopeType = &sJarg
+var GetScopeOutput_status = &sDvRt
+var GetScopeOutput_version = &srOl8
+var GetScopeOutput_updateToken = &sMwqU
+var GetScopeOutput_isSnapshot = &sXPD4
+var GetScopeOutput_hasPublishedVersion = &sGyIi
+var GetScopeOutput_updatedAt = &sExba
+
+var GetTemplateInput = &sxPPk
+var GetTemplateInput_templateIdentifier = &smSkO
+
+var GetTemplateOutput = &sS5QH
+var GetTemplateOutput_templateId = &sx50O
+var GetTemplateOutput_templateArn = &sOzDu
+var GetTemplateOutput_templateName = &sxrnY
+var GetTemplateOutput_templateDescription = &swbdu
+var GetTemplateOutput_status = &sWyGL
+var GetTemplateOutput_version = &sMU10
+var GetTemplateOutput_associatedRuleList = &sWdf7
+var GetTemplateOutput_updateToken = &sqATL
+var GetTemplateOutput_isSnapshot = &sM32P
+var GetTemplateOutput_hasPublishedVersion = &sqVrY
+var GetTemplateOutput_firewallType = &sHvoP
+var GetTemplateOutput_updatedAt = &s8Kud
+
+var ListAdminAccountsRequest = &srfZN
+var ListAdminAccountsRequest_maxResults = &sRYKe
+var ListAdminAccountsRequest_nextToken = &sZT8M
+
+var ListAdminAccountsResponse = &sJiOQ
+var ListAdminAccountsResponse_nextToken = &sRU9O
+var ListAdminAccountsResponse_adminAccounts = &s2DqQ
+
+var ListAggregateResourceSynchronizationStatusesInput = &sOKqe
+var ListAggregateResourceSynchronizationStatusesInput_synchronizationStatus = &sIIGz
+var ListAggregateResourceSynchronizationStatusesInput_maxResults = &sFXD6
+var ListAggregateResourceSynchronizationStatusesInput_nextToken = &sZJpf
+
+var ListAggregateResourceSynchronizationStatusesOutput = &saj2R
+var ListAggregateResourceSynchronizationStatusesOutput_nextToken = &swmAb
+var ListAggregateResourceSynchronizationStatusesOutput_resourceSynchronizationStatuses = &sIgWk
+
+var ListDeploymentsInput = &s93YD
+var ListDeploymentsInput_maxResults = &sffij
+var ListDeploymentsInput_nextToken = &sKwpZ
+var ListDeploymentsInput_status = &swqtp
+
+var ListDeploymentSnapshotsInput = &sHdij
+var ListDeploymentSnapshotsInput_deploymentIdentifier = &sIM4t
+var ListDeploymentSnapshotsInput_maxResults = &sSXPX
+var ListDeploymentSnapshotsInput_nextToken = &sQPib
+
+var ListDeploymentSnapshotsOutput = &sfNVq
+var ListDeploymentSnapshotsOutput_nextToken = &sY8M3
+var ListDeploymentSnapshotsOutput_snapshots = &slBgm
+
+var ListDeploymentsOutput = &sWBAd
+var ListDeploymentsOutput_nextToken = &snhy9
+var ListDeploymentsOutput_deployments = &sXv4G
+
+var ListEntityCoveragesInput = &sIMpd
+var ListEntityCoveragesInput_entityArn = &sucic
+var ListEntityCoveragesInput_resourceOwnerAccountId = &sEjh5
+var ListEntityCoveragesInput_maxResults = &sYd6S
+var ListEntityCoveragesInput_nextToken = &s55Xv
+
+var ListEntityCoveragesOutput = &snN8T
+var ListEntityCoveragesOutput_nextToken = &sKJxg
+var ListEntityCoveragesOutput_resourceCoverages = &sLYmX
+
+var ListPoliciesInput = &s7D4f
+var ListPoliciesInput_maxResults = &sLKhx
+var ListPoliciesInput_nextToken = &s6U74
+var ListPoliciesInput_status = &sPuuy
+
+var ListPoliciesOutput = &s7R88
+var ListPoliciesOutput_nextToken = &sSATd
+var ListPoliciesOutput_policies = &sISht
+
+var ListPolicySnapshotsInput = &slCr2
+var ListPolicySnapshotsInput_policyIdentifier = &sbU8E
+var ListPolicySnapshotsInput_maxResults = &sQGAQ
+var ListPolicySnapshotsInput_nextToken = &sn0im
+
+var ListPolicySnapshotsOutput = &sGonE
+var ListPolicySnapshotsOutput_nextToken = &srE1g
+var ListPolicySnapshotsOutput_snapshots = &stp4B
+
+var ListProtectedResourceCoveragesInput = &sMZv1
+var ListProtectedResourceCoveragesInput_resourceArn = &se1Lf
+var ListProtectedResourceCoveragesInput_entityType = &sFLtQ
+var ListProtectedResourceCoveragesInput_maxResults = &sQvoq
+var ListProtectedResourceCoveragesInput_nextToken = &s3Qwg
+
+var ListProtectedResourceCoveragesOutput = &sXi4H
+var ListProtectedResourceCoveragesOutput_nextToken = &sznLR
+var ListProtectedResourceCoveragesOutput_resourceCoverages = &sqzMC
+
+var ListResourceAssociationsInput = &sdXL1
+var ListResourceAssociationsInput_resourceIdentifier = &shV51
+var ListResourceAssociationsInput_maxResults = &sOsfZ
+var ListResourceAssociationsInput_nextToken = &sb9XY
+
+var ListResourceAssociationsOutput = &sTJ6g
+var ListResourceAssociationsOutput_nextToken = &sElpc
+var ListResourceAssociationsOutput_resourceAssociations = &s7Oy8
+
+var ListResourceSynchronizationStatusesInput = &sSXWd
+var ListResourceSynchronizationStatusesInput_deploymentIdentifier = &sXmH4
+var ListResourceSynchronizationStatusesInput_synchronizationStatus = &smq11
+var ListResourceSynchronizationStatusesInput_maxResults = &slUzF
+var ListResourceSynchronizationStatusesInput_nextToken = &sb04m
+
+var ListResourceSynchronizationStatusesOutput = &s6F3Y
+var ListResourceSynchronizationStatusesOutput_nextToken = &sfrFj
+var ListResourceSynchronizationStatusesOutput_resourceSynchronizationStatuses = &sO3Wb
+
+var ListRulesInput = &sUhFz
+var ListRulesInput_maxResults = &sj0Uz
+var ListRulesInput_nextToken = &sEn20
+var ListRulesInput_status = &s79Hj
+
+var ListRuleSnapshotsInput = &ss8Uk
+var ListRuleSnapshotsInput_ruleIdentifier = &sqZkj
+var ListRuleSnapshotsInput_maxResults = &sJmo1
+var ListRuleSnapshotsInput_nextToken = &sH0yC
+
+var ListRuleSnapshotsOutput = &siUWo
+var ListRuleSnapshotsOutput_nextToken = &soqka
+var ListRuleSnapshotsOutput_snapshots = &s0WrS
+
+var ListRulesOutput = &sgufS
+var ListRulesOutput_nextToken = &s03yZ
+var ListRulesOutput_rules = &sTRrb
+
+var ListScopesInput = &syyJS
+var ListScopesInput_maxResults = &sg94E
+var ListScopesInput_nextToken = &sob2Q
+var ListScopesInput_status = &senL3
+
+var ListScopeSnapshotsInput = &sDXML
+var ListScopeSnapshotsInput_scopeIdentifier = &sTesA
+var ListScopeSnapshotsInput_maxResults = &syB2H
+var ListScopeSnapshotsInput_nextToken = &s4Jbp
+
+var ListScopeSnapshotsOutput = &sMkoW
+var ListScopeSnapshotsOutput_nextToken = &s6GtU
+var ListScopeSnapshotsOutput_snapshots = &s4cGO
+
+var ListScopesOutput = &s09m2
+var ListScopesOutput_nextToken = &sMDUN
+var ListScopesOutput_scopes = &s5cQk
+
+var ListTagsForResourceInput = &sICp0
+var ListTagsForResourceInput_resourceArn = &sbcjk
+
+var ListTagsForResourceOutput = &s1Zyj
+var ListTagsForResourceOutput_tags = &s1hHY
+
+var ListTemplatesInput = &sjhfl
+var ListTemplatesInput_maxResults = &sQBg8
+var ListTemplatesInput_nextToken = &sfQmb
+var ListTemplatesInput_status = &sbDtH
+var ListTemplatesInput_templateOwner = &scRee
+
+var ListTemplateSnapshotsInput = &s1SQq
+var ListTemplateSnapshotsInput_templateIdentifier = &s35u6
+var ListTemplateSnapshotsInput_maxResults = &sY8af
+var ListTemplateSnapshotsInput_nextToken = &se9rx
+
+var ListTemplateSnapshotsOutput = &sPTr7
+var ListTemplateSnapshotsOutput_nextToken = &sfcCt
+var ListTemplateSnapshotsOutput_snapshots = &su0PF
+
+var ListTemplatesOutput = &sE6G9
+var ListTemplatesOutput_nextToken = &sHvFK
+var ListTemplatesOutput_templates = &s6pAK
+
+var PutAdminAccountRequest = &skhyL
+var PutAdminAccountRequest_accountId = &sJ3AP
+var PutAdminAccountRequest_priority = &sP4oz
+var PutAdminAccountRequest_adminScope = &soEC9
+
+var PutAdminAccountResponse = &sWmBc
+var PutAdminAccountResponse_adminAccountDetails = &sO7oA
+
+var TagResourceInput = &sC116
+var TagResourceInput_resourceArn = &ssAPj
+var TagResourceInput_tags = &sYvO8
+
+var TagResourceOutput = &sSplO
+
+var UntagResourceInput = &ssgWv
+var UntagResourceInput_resourceArn = &sra5Z
+var UntagResourceInput_tagKeys = &stH3x
+
+var UntagResourceOutput = &sXYR6
+
+var UpdateDeploymentInput = &sk2aF
+var UpdateDeploymentInput_deploymentIdentifier = &sFfVQ
+var UpdateDeploymentInput_updateToken = &sLJvL
+var UpdateDeploymentInput_deploymentDescription = &szzqj
+var UpdateDeploymentInput_deploymentConfiguration = &sXcXD
+var UpdateDeploymentInput_associatedPolicyList = &s8ggO
+var UpdateDeploymentInput_associatedScopeList = &spToQ
+var UpdateDeploymentInput_isPublished = &sA0uK
+var UpdateDeploymentInput_clientToken = &saqhl
+
+var UpdateDeploymentOutput = &sqOuH
+var UpdateDeploymentOutput_deploymentId = &se6tn
+var UpdateDeploymentOutput_deploymentArn = &sLNkO
+var UpdateDeploymentOutput_deploymentName = &sFyoR
+var UpdateDeploymentOutput_deploymentDescription = &sLzjN
+var UpdateDeploymentOutput_status = &srWXk
+var UpdateDeploymentOutput_deploymentConfiguration = &s5YLy
+var UpdateDeploymentOutput_associatedPolicyList = &smLwT
+var UpdateDeploymentOutput_associatedScopeList = &skBet
+var UpdateDeploymentOutput_version = &sOtmQ
+var UpdateDeploymentOutput_updateToken = &sO49K
+var UpdateDeploymentOutput_isSnapshot = &sytWx
+var UpdateDeploymentOutput_hasPublishedVersion = &sYaXN
+var UpdateDeploymentOutput_deploymentCoverage = &s7L8n
+var UpdateDeploymentOutput_warnings = &shV2R
+var UpdateDeploymentOutput_updatedAt = &sSHMl
+
+var UpdatePolicyInput = &sx5rR
+var UpdatePolicyInput_policyIdentifier = &sKwpp
+var UpdatePolicyInput_updateToken = &sIHin
+var UpdatePolicyInput_policyDescription = &sOZBX
+var UpdatePolicyInput_priority = &s8SZP
+var UpdatePolicyInput_associatedTemplateAndRuleList = &sVzuj
+var UpdatePolicyInput_policyConfiguration = &sOWvX
+var UpdatePolicyInput_isPublished = &sHR1y
+var UpdatePolicyInput_clientToken = &sXpKI
+
+var UpdatePolicyOutput = &sOqbs
+var UpdatePolicyOutput_policyId = &s01Yk
+var UpdatePolicyOutput_policyArn = &skFPu
+var UpdatePolicyOutput_policyName = &saVPd
+var UpdatePolicyOutput_policyDescription = &sNDqB
+var UpdatePolicyOutput_status = &sODHW
+var UpdatePolicyOutput_priority = &spPT8
+var UpdatePolicyOutput_associatedTemplateAndRuleList = &sHojb
+var UpdatePolicyOutput_version = &sU0Kx
+var UpdatePolicyOutput_updateToken = &s3Kz6
+var UpdatePolicyOutput_isSnapshot = &s0Ngl
+var UpdatePolicyOutput_hasPublishedVersion = &sWS2J
+var UpdatePolicyOutput_firewallType = &sq8nL
+var UpdatePolicyOutput_policyConfiguration = &sqHaR
+var UpdatePolicyOutput_updatedAt = &s0a7Y
+
+var UpdateRuleInput = &shtCu
+var UpdateRuleInput_ruleIdentifier = &s96ZN
+var UpdateRuleInput_updateToken = &s89Bn
+var UpdateRuleInput_ruleType = &sjb8Q
+var UpdateRuleInput_ruleDescription = &soGpY
+var UpdateRuleInput_configuration = &ssNOY
+var UpdateRuleInput_isPublished = &s4d1t
+var UpdateRuleInput_clientToken = &saiOD
+
+var UpdateRuleOutput = &s0G29
+var UpdateRuleOutput_ruleId = &s94f3
+var UpdateRuleOutput_ruleArn = &sEVMs
+var UpdateRuleOutput_ruleName = &sMNiX
+var UpdateRuleOutput_firewallType = &sblFZ
+var UpdateRuleOutput_ruleType = &s1doO
+var UpdateRuleOutput_ruleDescription = &sK06V
+var UpdateRuleOutput_configuration = &sfi5c
+var UpdateRuleOutput_status = &sTFsp
+var UpdateRuleOutput_version = &sdbyL
+var UpdateRuleOutput_updateToken = &sdxvw
+var UpdateRuleOutput_isSnapshot = &s6gZo
+var UpdateRuleOutput_hasPublishedVersion = &sdZpM
+var UpdateRuleOutput_updatedAt = &ssU9k
+
+var UpdateScopeInput = &snfGm
+var UpdateScopeInput_scopeIdentifier = &s9Lo2
+var UpdateScopeInput_updateToken = &sk8jI
+var UpdateScopeInput_scopeDescription = &siEwY
+var UpdateScopeInput_scopeConfiguration = &sjd71
+var UpdateScopeInput_isPublished = &svIas
+var UpdateScopeInput_clientToken = &sNNLr
+
+var UpdateScopeOutput = &s9ms2
+var UpdateScopeOutput_scopeId = &sGJ8x
+var UpdateScopeOutput_scopeArn = &smCGg
+var UpdateScopeOutput_scopeName = &su9s4
+var UpdateScopeOutput_scopeDescription = &snAvL
+var UpdateScopeOutput_scopeConfiguration = &stBAE
+var UpdateScopeOutput_specializedScopeType = &sXclR
+var UpdateScopeOutput_status = &swSeY
+var UpdateScopeOutput_version = &siujO
+var UpdateScopeOutput_updateToken = &sh6ef
+var UpdateScopeOutput_isSnapshot = &sLNJM
+var UpdateScopeOutput_hasPublishedVersion = &sjFUM
+var UpdateScopeOutput_updatedAt = &sOHV1
+
+var UpdateTemplateInput = &s3x0U
+var UpdateTemplateInput_templateIdentifier = &shS3Y
+var UpdateTemplateInput_updateToken = &s1nHW
+var UpdateTemplateInput_templateDescription = &s1y1J
+var UpdateTemplateInput_associatedRuleList = &sbGGB
+var UpdateTemplateInput_isPublished = &sIOnm
+var UpdateTemplateInput_clientToken = &s1Gcn
+
+var UpdateTemplateOutput = &su4Zg
+var UpdateTemplateOutput_templateId = &snMca
+var UpdateTemplateOutput_templateArn = &sD2P1
+var UpdateTemplateOutput_templateName = &sCZA0
+var UpdateTemplateOutput_templateDescription = &stSZs
+var UpdateTemplateOutput_status = &sz1JE
+var UpdateTemplateOutput_version = &sDYbx
+var UpdateTemplateOutput_associatedRuleList = &snJd7
+var UpdateTemplateOutput_updateToken = &sC9AT
+var UpdateTemplateOutput_isSnapshot = &sgcLf
+var UpdateTemplateOutput_hasPublishedVersion = &siGay
+var UpdateTemplateOutput_firewallType = &sdu66
+var UpdateTemplateOutput_updatedAt = &sUy4Y
+
+var PiccoloCustomerAPIService = &smithy.ServiceSchema{Schema: &sMpDo, Version: "2025-10-30"}

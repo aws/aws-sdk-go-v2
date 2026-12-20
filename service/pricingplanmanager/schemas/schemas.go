@@ -4,595 +4,534 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var ApprovePaidSubscription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "ApprovePaidSubscription",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/ApprovePaidSubscription",
-	Code: 200})
-
-var AssociateResourcesToSubscription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "AssociateResourcesToSubscription",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/AssociateResourcesToSubscription",
-	Code: 200})
-
-var CancelSubscription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "CancelSubscription",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/CancelSubscription",
-	Code: 200})
-
-var CancelSubscriptionChange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "CancelSubscriptionChange",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/CancelSubscriptionChange",
-	Code: 200})
-
-var CreateSubscription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "CreateSubscription",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/CreateSubscription",
-	Code: 200})
-
-var DisassociateResourcesFromSubscription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "DisassociateResourcesFromSubscription",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/DisassociateResourcesFromSubscription",
-	Code: 200})
-
-var GetSubscription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "GetSubscription",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/GetSubscription",
-	Code: 200})
-
-var ListSubscriptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "ListSubscriptions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/ListSubscriptions",
-	Code: 200})
-
-var UpdateSubscription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "UpdateSubscription",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v1/UpdateSubscription",
-	Code: 200})
-
-var _AWSPricingPlanManager = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "AWSPricingPlanManager",
-}, smithy.ShapeTypeService, 0)
-
-var AWSPricingPlanManager = smithy.NewServiceSchema(_AWSPricingPlanManager, "2025-08-05")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_message *smithy.Schema
-
-var ApprovalMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "ApprovalMode",
-}, smithy.ShapeTypeEnum, 2)
-var ApprovalMode_MANUAL *smithy.Schema
-
-var ApprovalMode_IMMEDIATE *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 409})
-var ConflictException_message *smithy.Schema
-
-var ConflictException_resourceId *smithy.Schema
-
-var _IdempotencyToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "IdempotencyToken",
-}, smithy.ShapeTypeString, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 500})
-var InternalServerException_message *smithy.Schema
-
-var _ResourceArns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "ResourceArns",
-}, smithy.ShapeTypeList, 1)
-var _ResourceArns_member *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var ResourceNotFoundException_resourceId *smithy.Schema
-
-var ScheduledChange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "ScheduledChange",
-}, smithy.ShapeTypeStructure, 4)
-var ScheduledChange_changeType *smithy.Schema
-
-var ScheduledChange_effectiveDate *smithy.Schema
-
-var ScheduledChange_planTier *smithy.Schema
-
-var ScheduledChange_usageLevel *smithy.Schema
-
-var ScheduledChangeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "ScheduledChangeType",
-}, smithy.ShapeTypeEnum, 2)
-var ScheduledChangeType_DOWNGRADE *smithy.Schema
-
-var ScheduledChangeType_CANCELLATION *smithy.Schema
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_message *smithy.Schema
-
-var Status = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "Status",
-}, smithy.ShapeTypeEnum, 4)
-var Status_PENDING_APPROVAL *smithy.Schema
-
-var Status_ACTIVE *smithy.Schema
-
-var Status_SYNC_IN_PROGRESS *smithy.Schema
-
-var Status_FAILED *smithy.Schema
-
-var Subscription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "Subscription",
-}, smithy.ShapeTypeStructure, 10)
-var Subscription_arn *smithy.Schema
-
-var Subscription_planFamily *smithy.Schema
-
-var Subscription_planTier *smithy.Schema
-
-var Subscription_usageLevel *smithy.Schema
-
-var Subscription_scheduledChange *smithy.Schema
-
-var Subscription_status *smithy.Schema
-
-var Subscription_statusReason *smithy.Schema
-
-var Subscription_resourceArns *smithy.Schema
-
-var Subscription_createdAt *smithy.Schema
-
-var Subscription_updatedAt *smithy.Schema
-
-var _SubscriptionArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "SubscriptionArn",
-}, smithy.ShapeTypeString, 0)
-
-var SubscriptionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "SubscriptionSummary",
-}, smithy.ShapeTypeStructure, 11)
-var SubscriptionSummary_arn *smithy.Schema
-
-var SubscriptionSummary_planFamily *smithy.Schema
-
-var SubscriptionSummary_planTier *smithy.Schema
-
-var SubscriptionSummary_usageLevel *smithy.Schema
-
-var SubscriptionSummary_scheduledChange *smithy.Schema
-
-var SubscriptionSummary_status *smithy.Schema
-
-var SubscriptionSummary_statusReason *smithy.Schema
-
-var SubscriptionSummary_resourceArns *smithy.Schema
-
-var SubscriptionSummary_createdAt *smithy.Schema
-
-var SubscriptionSummary_updatedAt *smithy.Schema
-
-var SubscriptionSummary_eTag *smithy.Schema
-
-var _SubscriptionSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "SubscriptionSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _SubscriptionSummaryList_member *smithy.Schema
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 429})
-var ThrottlingException_message *smithy.Schema
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.HTTPError{Code: 400})
-var ValidationException_message *smithy.Schema
-
-var ValidationException_resourceId *smithy.Schema
-
-var ApprovePaidSubscriptionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "ApprovePaidSubscriptionInput",
-}, smithy.ShapeTypeStructure, 3)
-var ApprovePaidSubscriptionInput_arn *smithy.Schema
-
-var ApprovePaidSubscriptionInput_ifMatch *smithy.Schema
-
-var ApprovePaidSubscriptionInput_clientToken *smithy.Schema
-
-var ApprovePaidSubscriptionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "ApprovePaidSubscriptionOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ApprovePaidSubscriptionOutput_subscription *smithy.Schema
-
-var ApprovePaidSubscriptionOutput_eTag *smithy.Schema
-
-var AssociateResourcesToSubscriptionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "AssociateResourcesToSubscriptionInput",
-}, smithy.ShapeTypeStructure, 4)
-var AssociateResourcesToSubscriptionInput_arn *smithy.Schema
-
-var AssociateResourcesToSubscriptionInput_resourceArns *smithy.Schema
-
-var AssociateResourcesToSubscriptionInput_ifMatch *smithy.Schema
-
-var AssociateResourcesToSubscriptionInput_clientToken *smithy.Schema
-
-var AssociateResourcesToSubscriptionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "AssociateResourcesToSubscriptionOutput",
-}, smithy.ShapeTypeStructure, 2)
-var AssociateResourcesToSubscriptionOutput_subscription *smithy.Schema
-
-var AssociateResourcesToSubscriptionOutput_eTag *smithy.Schema
-
-var CancelSubscriptionChangeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "CancelSubscriptionChangeInput",
-}, smithy.ShapeTypeStructure, 3)
-var CancelSubscriptionChangeInput_arn *smithy.Schema
-
-var CancelSubscriptionChangeInput_ifMatch *smithy.Schema
-
-var CancelSubscriptionChangeInput_clientToken *smithy.Schema
-
-var CancelSubscriptionChangeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "CancelSubscriptionChangeOutput",
-}, smithy.ShapeTypeStructure, 2)
-var CancelSubscriptionChangeOutput_subscription *smithy.Schema
-
-var CancelSubscriptionChangeOutput_eTag *smithy.Schema
-
-var CancelSubscriptionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "CancelSubscriptionInput",
-}, smithy.ShapeTypeStructure, 3)
-var CancelSubscriptionInput_arn *smithy.Schema
-
-var CancelSubscriptionInput_ifMatch *smithy.Schema
-
-var CancelSubscriptionInput_clientToken *smithy.Schema
-
-var CancelSubscriptionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "CancelSubscriptionOutput",
-}, smithy.ShapeTypeStructure, 2)
-var CancelSubscriptionOutput_subscription *smithy.Schema
-
-var CancelSubscriptionOutput_eTag *smithy.Schema
-
-var CreateSubscriptionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "CreateSubscriptionInput",
-}, smithy.ShapeTypeStructure, 6)
-var CreateSubscriptionInput_planFamily *smithy.Schema
-
-var CreateSubscriptionInput_planTier *smithy.Schema
-
-var CreateSubscriptionInput_usageLevel *smithy.Schema
-
-var CreateSubscriptionInput_resourceArns *smithy.Schema
-
-var CreateSubscriptionInput_approvalMode *smithy.Schema
-
-var CreateSubscriptionInput_clientToken *smithy.Schema
-
-var CreateSubscriptionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "CreateSubscriptionOutput",
-}, smithy.ShapeTypeStructure, 2)
-var CreateSubscriptionOutput_subscription *smithy.Schema
-
-var CreateSubscriptionOutput_eTag *smithy.Schema
-
-var DisassociateResourcesFromSubscriptionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "DisassociateResourcesFromSubscriptionInput",
-}, smithy.ShapeTypeStructure, 4)
-var DisassociateResourcesFromSubscriptionInput_arn *smithy.Schema
-
-var DisassociateResourcesFromSubscriptionInput_resourceArns *smithy.Schema
-
-var DisassociateResourcesFromSubscriptionInput_ifMatch *smithy.Schema
-
-var DisassociateResourcesFromSubscriptionInput_clientToken *smithy.Schema
-
-var DisassociateResourcesFromSubscriptionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "DisassociateResourcesFromSubscriptionOutput",
-}, smithy.ShapeTypeStructure, 2)
-var DisassociateResourcesFromSubscriptionOutput_subscription *smithy.Schema
-
-var DisassociateResourcesFromSubscriptionOutput_eTag *smithy.Schema
-
-var GetSubscriptionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "GetSubscriptionInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetSubscriptionInput_arn *smithy.Schema
-
-var GetSubscriptionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "GetSubscriptionOutput",
-}, smithy.ShapeTypeStructure, 2)
-var GetSubscriptionOutput_subscription *smithy.Schema
-
-var GetSubscriptionOutput_eTag *smithy.Schema
-
-var ListSubscriptionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "ListSubscriptionsInput",
-}, smithy.ShapeTypeStructure, 1)
-var ListSubscriptionsInput_nextToken *smithy.Schema
-
-var ListSubscriptionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "ListSubscriptionsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListSubscriptionsOutput_subscriptionSummaries *smithy.Schema
-
-var ListSubscriptionsOutput_nextToken *smithy.Schema
-
-var UpdateSubscriptionInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "UpdateSubscriptionInput",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateSubscriptionInput_arn *smithy.Schema
-
-var UpdateSubscriptionInput_planTier *smithy.Schema
-
-var UpdateSubscriptionInput_usageLevel *smithy.Schema
-
-var UpdateSubscriptionInput_ifMatch *smithy.Schema
-
-var UpdateSubscriptionInput_clientToken *smithy.Schema
-
-var UpdateSubscriptionOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.pricingplanmanager",
-	Name:      "UpdateSubscriptionOutput",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateSubscriptionOutput_subscription *smithy.Schema
-
-var UpdateSubscriptionOutput_eTag *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_message = AccessDeniedException.AddMember("message", smithyprelude.String)
-
-	ApprovalMode_MANUAL = ApprovalMode.AddMember("MANUAL", smithyprelude.Unit)
-
-	ApprovalMode_IMMEDIATE = ApprovalMode.AddMember("IMMEDIATE", smithyprelude.Unit)
-
-	ConflictException_message = ConflictException.AddMember("message", smithyprelude.String)
-
-	ConflictException_resourceId = ConflictException.AddMember("resourceId", smithyprelude.String)
-
-	InternalServerException_message = InternalServerException.AddMember("message", smithyprelude.String)
-
-	_ResourceArns_member = _ResourceArns.AddMember("member", smithyprelude.String)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", smithyprelude.String)
-
-	ResourceNotFoundException_resourceId = ResourceNotFoundException.AddMember("resourceId", smithyprelude.String)
-
-	ScheduledChangeType_DOWNGRADE = ScheduledChangeType.AddMember("DOWNGRADE", smithyprelude.Unit)
-
-	ScheduledChangeType_CANCELLATION = ScheduledChangeType.AddMember("CANCELLATION", smithyprelude.Unit)
-
-	ScheduledChange_changeType = ScheduledChange.AddMember("changeType", ScheduledChangeType)
-
-	ScheduledChange_effectiveDate = ScheduledChange.AddMember("effectiveDate", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	ScheduledChange_planTier = ScheduledChange.AddMember("planTier", smithyprelude.String)
-
-	ScheduledChange_usageLevel = ScheduledChange.AddMember("usageLevel", smithyprelude.String)
-
-	ServiceQuotaExceededException_message = ServiceQuotaExceededException.AddMember("message", smithyprelude.String)
-
-	Status_PENDING_APPROVAL = Status.AddMember("PENDING_APPROVAL", smithyprelude.Unit)
-
-	Status_ACTIVE = Status.AddMember("ACTIVE", smithyprelude.Unit)
-
-	Status_SYNC_IN_PROGRESS = Status.AddMember("SYNC_IN_PROGRESS", smithyprelude.Unit)
-
-	Status_FAILED = Status.AddMember("FAILED", smithyprelude.Unit)
-
-	Subscription_arn = Subscription.AddMember("arn", _SubscriptionArn)
-
-	Subscription_planFamily = Subscription.AddMember("planFamily", smithyprelude.String)
-
-	Subscription_planTier = Subscription.AddMember("planTier", smithyprelude.String)
-
-	Subscription_usageLevel = Subscription.AddMember("usageLevel", smithyprelude.String)
-
-	Subscription_scheduledChange = Subscription.AddMember("scheduledChange", ScheduledChange)
-
-	Subscription_status = Subscription.AddMember("status", Status)
-
-	Subscription_statusReason = Subscription.AddMember("statusReason", smithyprelude.String)
-
-	Subscription_resourceArns = Subscription.AddMember("resourceArns", _ResourceArns)
-
-	Subscription_createdAt = Subscription.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	Subscription_updatedAt = Subscription.AddMember("updatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	SubscriptionSummary_arn = SubscriptionSummary.AddMember("arn", _SubscriptionArn)
-
-	SubscriptionSummary_planFamily = SubscriptionSummary.AddMember("planFamily", smithyprelude.String)
-
-	SubscriptionSummary_planTier = SubscriptionSummary.AddMember("planTier", smithyprelude.String)
-
-	SubscriptionSummary_usageLevel = SubscriptionSummary.AddMember("usageLevel", smithyprelude.String)
-
-	SubscriptionSummary_scheduledChange = SubscriptionSummary.AddMember("scheduledChange", ScheduledChange)
-
-	SubscriptionSummary_status = SubscriptionSummary.AddMember("status", Status)
-
-	SubscriptionSummary_statusReason = SubscriptionSummary.AddMember("statusReason", smithyprelude.String)
-
-	SubscriptionSummary_resourceArns = SubscriptionSummary.AddMember("resourceArns", _ResourceArns)
-
-	SubscriptionSummary_createdAt = SubscriptionSummary.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	SubscriptionSummary_updatedAt = SubscriptionSummary.AddMember("updatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	SubscriptionSummary_eTag = SubscriptionSummary.AddMember("eTag", smithyprelude.String)
-
-	_SubscriptionSummaryList_member = _SubscriptionSummaryList.AddMember("member", SubscriptionSummary)
-
-	ThrottlingException_message = ThrottlingException.AddMember("message", smithyprelude.String)
-
-	ValidationException_message = ValidationException.AddMember("message", smithyprelude.String)
-
-	ValidationException_resourceId = ValidationException.AddMember("resourceId", smithyprelude.String)
-
-	ApprovePaidSubscriptionInput_arn = ApprovePaidSubscriptionInput.AddMember("arn", _SubscriptionArn)
-
-	ApprovePaidSubscriptionInput_ifMatch = ApprovePaidSubscriptionInput.AddMember("ifMatch", smithyprelude.String, &smithytraits.HTTPHeader{Name: "If-Match"})
-
-	ApprovePaidSubscriptionInput_clientToken = ApprovePaidSubscriptionInput.AddMember("clientToken", _IdempotencyToken)
-
-	ApprovePaidSubscriptionOutput_subscription = ApprovePaidSubscriptionOutput.AddMember("subscription", Subscription, &smithytraits.HTTPPayload{})
-
-	ApprovePaidSubscriptionOutput_eTag = ApprovePaidSubscriptionOutput.AddMember("eTag", smithyprelude.String, &smithytraits.HTTPHeader{Name: "ETag"})
-
-	AssociateResourcesToSubscriptionInput_arn = AssociateResourcesToSubscriptionInput.AddMember("arn", _SubscriptionArn)
-
-	AssociateResourcesToSubscriptionInput_resourceArns = AssociateResourcesToSubscriptionInput.AddMember("resourceArns", _ResourceArns)
-
-	AssociateResourcesToSubscriptionInput_ifMatch = AssociateResourcesToSubscriptionInput.AddMember("ifMatch", smithyprelude.String, &smithytraits.HTTPHeader{Name: "If-Match"})
-
-	AssociateResourcesToSubscriptionInput_clientToken = AssociateResourcesToSubscriptionInput.AddMember("clientToken", _IdempotencyToken)
-
-	AssociateResourcesToSubscriptionOutput_subscription = AssociateResourcesToSubscriptionOutput.AddMember("subscription", Subscription, &smithytraits.HTTPPayload{})
-
-	AssociateResourcesToSubscriptionOutput_eTag = AssociateResourcesToSubscriptionOutput.AddMember("eTag", smithyprelude.String, &smithytraits.HTTPHeader{Name: "ETag"})
-
-	CancelSubscriptionChangeInput_arn = CancelSubscriptionChangeInput.AddMember("arn", _SubscriptionArn)
-
-	CancelSubscriptionChangeInput_ifMatch = CancelSubscriptionChangeInput.AddMember("ifMatch", smithyprelude.String, &smithytraits.HTTPHeader{Name: "If-Match"})
-
-	CancelSubscriptionChangeInput_clientToken = CancelSubscriptionChangeInput.AddMember("clientToken", _IdempotencyToken)
-
-	CancelSubscriptionChangeOutput_subscription = CancelSubscriptionChangeOutput.AddMember("subscription", Subscription, &smithytraits.HTTPPayload{})
-
-	CancelSubscriptionChangeOutput_eTag = CancelSubscriptionChangeOutput.AddMember("eTag", smithyprelude.String, &smithytraits.HTTPHeader{Name: "ETag"})
-
-	CancelSubscriptionInput_arn = CancelSubscriptionInput.AddMember("arn", _SubscriptionArn)
-
-	CancelSubscriptionInput_ifMatch = CancelSubscriptionInput.AddMember("ifMatch", smithyprelude.String, &smithytraits.HTTPHeader{Name: "If-Match"})
-
-	CancelSubscriptionInput_clientToken = CancelSubscriptionInput.AddMember("clientToken", _IdempotencyToken)
-
-	CancelSubscriptionOutput_subscription = CancelSubscriptionOutput.AddMember("subscription", Subscription, &smithytraits.HTTPPayload{})
-
-	CancelSubscriptionOutput_eTag = CancelSubscriptionOutput.AddMember("eTag", smithyprelude.String, &smithytraits.HTTPHeader{Name: "ETag"})
-
-	CreateSubscriptionInput_planFamily = CreateSubscriptionInput.AddMember("planFamily", smithyprelude.String)
-
-	CreateSubscriptionInput_planTier = CreateSubscriptionInput.AddMember("planTier", smithyprelude.String)
-
-	CreateSubscriptionInput_usageLevel = CreateSubscriptionInput.AddMember("usageLevel", smithyprelude.String)
-
-	CreateSubscriptionInput_resourceArns = CreateSubscriptionInput.AddMember("resourceArns", _ResourceArns)
-
-	CreateSubscriptionInput_approvalMode = CreateSubscriptionInput.AddMember("approvalMode", ApprovalMode)
-
-	CreateSubscriptionInput_clientToken = CreateSubscriptionInput.AddMember("clientToken", _IdempotencyToken)
-
-	CreateSubscriptionOutput_subscription = CreateSubscriptionOutput.AddMember("subscription", Subscription, &smithytraits.HTTPPayload{})
-
-	CreateSubscriptionOutput_eTag = CreateSubscriptionOutput.AddMember("eTag", smithyprelude.String, &smithytraits.HTTPHeader{Name: "ETag"})
-
-	DisassociateResourcesFromSubscriptionInput_arn = DisassociateResourcesFromSubscriptionInput.AddMember("arn", _SubscriptionArn)
-
-	DisassociateResourcesFromSubscriptionInput_resourceArns = DisassociateResourcesFromSubscriptionInput.AddMember("resourceArns", _ResourceArns)
-
-	DisassociateResourcesFromSubscriptionInput_ifMatch = DisassociateResourcesFromSubscriptionInput.AddMember("ifMatch", smithyprelude.String, &smithytraits.HTTPHeader{Name: "If-Match"})
-
-	DisassociateResourcesFromSubscriptionInput_clientToken = DisassociateResourcesFromSubscriptionInput.AddMember("clientToken", _IdempotencyToken)
-
-	DisassociateResourcesFromSubscriptionOutput_subscription = DisassociateResourcesFromSubscriptionOutput.AddMember("subscription", Subscription, &smithytraits.HTTPPayload{})
-
-	DisassociateResourcesFromSubscriptionOutput_eTag = DisassociateResourcesFromSubscriptionOutput.AddMember("eTag", smithyprelude.String, &smithytraits.HTTPHeader{Name: "ETag"})
-
-	GetSubscriptionInput_arn = GetSubscriptionInput.AddMember("arn", _SubscriptionArn)
-
-	GetSubscriptionOutput_subscription = GetSubscriptionOutput.AddMember("subscription", Subscription, &smithytraits.HTTPPayload{})
-
-	GetSubscriptionOutput_eTag = GetSubscriptionOutput.AddMember("eTag", smithyprelude.String, &smithytraits.HTTPHeader{Name: "ETag"})
-
-	ListSubscriptionsInput_nextToken = ListSubscriptionsInput.AddMember("nextToken", smithyprelude.String)
-
-	ListSubscriptionsOutput_subscriptionSummaries = ListSubscriptionsOutput.AddMember("subscriptionSummaries", _SubscriptionSummaryList)
-
-	ListSubscriptionsOutput_nextToken = ListSubscriptionsOutput.AddMember("nextToken", smithyprelude.String)
-
-	UpdateSubscriptionInput_arn = UpdateSubscriptionInput.AddMember("arn", _SubscriptionArn)
-
-	UpdateSubscriptionInput_planTier = UpdateSubscriptionInput.AddMember("planTier", smithyprelude.String)
-
-	UpdateSubscriptionInput_usageLevel = UpdateSubscriptionInput.AddMember("usageLevel", smithyprelude.String)
-
-	UpdateSubscriptionInput_ifMatch = UpdateSubscriptionInput.AddMember("ifMatch", smithyprelude.String, &smithytraits.HTTPHeader{Name: "If-Match"})
-
-	UpdateSubscriptionInput_clientToken = UpdateSubscriptionInput.AddMember("clientToken", _IdempotencyToken)
-
-	UpdateSubscriptionOutput_subscription = UpdateSubscriptionOutput.AddMember("subscription", Subscription, &smithytraits.HTTPPayload{})
-
-	UpdateSubscriptionOutput_eTag = UpdateSubscriptionOutput.AddMember("eTag", smithyprelude.String, &smithytraits.HTTPHeader{Name: "ETag"})
-
+const ns = "com.amazonaws.pricingplanmanager"
+
+const (
+	ke = smithy.ShapeTypeEnum
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var exq1Y,
+	exBs2,
+	eViVW,
+	esdNi,
+	eD0Fn,
+	e3onZ,
+	emk8c,
+	eY03y,
+	ezgfZ,
+	eYeVC,
+	erhKV, eeVOu,
+	eNgnV, eA8hT, e7UyS,
+	erXRE, eXdI4, euFRI,
+	eeXvk,
+	ew1MU, eFXmQ,
+	eCmua, ekE7L,
+	evunP, ezfzD, eZmpz,
+	e28pJ, e6DPa, eoTDg, eNZit, e0tXl,
+	eaYtE, eeUmq, elRIK,
+	e0a0b, eqpX5,
+	ec8Ol, emAMc, ePmoZ, eQCuP, efTdt,
+	eBSvj, eHh4b, eHSsQ, et2Mm, efvch, eHOPt, ef1nM, eOozC, e9kop, eAMfF, eDdWh,
+	eFgIc,
+	efi4R, ebRmH, efJGV, eSn28, eFrjF, eO9N1, evpwY, enDwX, e3Z0T, eNGqm, eLXye, eetJW,
+	e2Nck, eUhNu,
+	eOkKV, eJb8b,
+	eOfYK, eCVAt, e1lHb,
+	efW95, erjbv, eKxyM, ernGl,
+	eT4y6, eA32r, ec38q,
+	eLj9o, eSr2c, ecnmP, exWEK, eO7dU,
+	eN696, e3dak, eAlT5,
+	eScin, eg5QT, eY9aV, ezrE3,
+	efqHT, ebwvt, eMbQX,
+	eEQ8G, eQvFc, eQswK, eko4f,
+	e1z29, esRra, e8jYL,
+	e4fPe, eYTMc, eGhjC, eGbYm, eXJo5, eMjY2, eLO4n,
+	ea6uL, enyfo, eYEsz,
+	ej2VF, etX4g, enqwp, eWYX5, ezxrx,
+	eibRc, eBqx0, eOSSx,
+	eSKxc, eizdY,
+	ej8av, etQt2, epuVG,
+	eUwPq, eADBE,
+	ebSWO, eyQbX, ehNu7,
+	e0fPr, eIbpJ, eNEj5, esUh8, eg0T9, eSJTL,
+	e1T2p, eFYDX, eUp4Y smithy.SchemaExtensions
+
+var ixq1Y = n("ApprovePaidSubscription")
+var ixBs2 = n("AssociateResourcesToSubscription")
+var iViVW = n("CancelSubscription")
+var isdNi = n("CancelSubscriptionChange")
+var iD0Fn = n("CreateSubscription")
+var i3onZ = n("DisassociateResourcesFromSubscription")
+var imk8c = n("GetSubscription")
+var iY03y = n("ListSubscriptions")
+var izgfZ = n("UpdateSubscription")
+var iYeVC = n("AWSPricingPlanManager")
+var irhKV = n("AccessDeniedException")
+var iNgnV = n("ApprovalMode")
+var irXRE = n("ConflictException")
+var ieXvk = n("IdempotencyToken")
+var iw1MU = n("InternalServerException")
+var iCmua = n("ResourceArns")
+var ivunP = n("ResourceNotFoundException")
+var i28pJ = n("ScheduledChange")
+var iaYtE = n("ScheduledChangeType")
+var i0a0b = n("ServiceQuotaExceededException")
+var ic8Ol = n("Status")
+var iBSvj = n("Subscription")
+var iFgIc = n("SubscriptionArn")
+var ifi4R = n("SubscriptionSummary")
+var i2Nck = n("SubscriptionSummaryList")
+var iOkKV = n("ThrottlingException")
+var iOfYK = n("ValidationException")
+var ifW95 = n("ApprovePaidSubscriptionInput")
+var iT4y6 = n("ApprovePaidSubscriptionOutput")
+var iLj9o = n("AssociateResourcesToSubscriptionInput")
+var iN696 = n("AssociateResourcesToSubscriptionOutput")
+var iScin = n("CancelSubscriptionChangeInput")
+var ifqHT = n("CancelSubscriptionChangeOutput")
+var iEQ8G = n("CancelSubscriptionInput")
+var i1z29 = n("CancelSubscriptionOutput")
+var i4fPe = n("CreateSubscriptionInput")
+var ia6uL = n("CreateSubscriptionOutput")
+var ij2VF = n("DisassociateResourcesFromSubscriptionInput")
+var iibRc = n("DisassociateResourcesFromSubscriptionOutput")
+var iSKxc = n("GetSubscriptionInput")
+var ij8av = n("GetSubscriptionOutput")
+var iUwPq = n("ListSubscriptionsInput")
+var ibSWO = n("ListSubscriptionsOutput")
+var i0fPr = n("UpdateSubscriptionInput")
+var i1T2p = n("UpdateSubscriptionOutput")
+var pString = p("String")
+var pUnit = p("Unit")
+var pTimestamp = p("Timestamp")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/ApprovePaidSubscription",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/AssociateResourcesToSubscription",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/CancelSubscription",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/CancelSubscriptionChange",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/CreateSubscription",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/DisassociateResourcesFromSubscription",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/GetSubscription",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/ListSubscriptions",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v1/UpdateSubscription",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "If-Match"}}, DirectMask: 0x80}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "ETag"}}, DirectMask: 0x80}
+
+var mrhKV = l(&seVOu)
+var mNgnV = l(&sA8hT, &s7UyS)
+var mrXRE = l(&sXdI4, &suFRI)
+var mw1MU = l(&sFXmQ)
+var mCmua = l(&skE7L)
+var mvunP = l(&szfzD, &sZmpz)
+var m28pJ = l(&s6DPa, &soTDg, &sNZit, &s0tXl)
+var maYtE = l(&seUmq, &slRIK)
+var m0a0b = l(&sqpX5)
+var mc8Ol = l(&smAMc, &sPmoZ, &sQCuP, &sfTdt)
+var mBSvj = lh(&hBSvj, &sHh4b, &sHSsQ, &st2Mm, &sfvch, &sHOPt, &sf1nM, &sOozC, &s9kop, &sAMfF, &sDdWh)
+var mfi4R = lh(&hfi4R, &sbRmH, &sfJGV, &sSn28, &sFrjF, &sO9N1, &svpwY, &snDwX, &s3Z0T, &sNGqm, &sLXye, &setJW)
+var m2Nck = l(&sUhNu)
+var mOkKV = l(&sJb8b)
+var mOfYK = l(&sCVAt, &s1lHb)
+var mfW95 = l(&srjbv, &sKxyM, &srnGl)
+var mT4y6 = l(&sA32r, &sc38q)
+var mLj9o = l(&sSr2c, &scnmP, &sxWEK, &sO7dU)
+var mN696 = l(&s3dak, &sAlT5)
+var mScin = l(&sg5QT, &sY9aV, &szrE3)
+var mfqHT = l(&sbwvt, &sMbQX)
+var mEQ8G = l(&sQvFc, &sQswK, &sko4f)
+var m1z29 = l(&ssRra, &s8jYL)
+var m4fPe = l(&sYTMc, &sGhjC, &sGbYm, &sXJo5, &sMjY2, &sLO4n)
+var ma6uL = l(&snyfo, &sYEsz)
+var mj2VF = l(&stX4g, &snqwp, &sWYX5, &szxrx)
+var mibRc = l(&sBqx0, &sOSSx)
+var mSKxc = l(&sizdY)
+var mj8av = l(&stQt2, &spuVG)
+var mUwPq = l(&sADBE)
+var mbSWO = l(&syQbX, &shNu7)
+var m0fPr = l(&sIbpJ, &sNEj5, &ssUh8, &sg0T9, &sSJTL)
+var m1T2p = l(&sFYDX, &sUp4Y)
+
+var hBSvj = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	5, 0, 0, 0, 10, 0, 0, 1, 0, 6, 8, 0, 0, 9, 3, 0, 4, 2, 0, 0, 0, 0, 0, 7,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hfi4R = smithy.MemberHash{Seed: 12, Slots: []uint16{
+	0, 0, 0, 11, 1, 0, 9, 0, 3, 0, 5, 4, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 7, 0, 0, 8, 10, 0, 2,
+}}
+
+var sxq1Y = s(&ixq1Y, nil, &t1, kO, &exq1Y)
+var sxBs2 = s(&ixBs2, nil, &t2, kO, &exBs2)
+var sViVW = s(&iViVW, nil, &t3, kO, &eViVW)
+var ssdNi = s(&isdNi, nil, &t4, kO, &esdNi)
+var sD0Fn = s(&iD0Fn, nil, &t5, kO, &eD0Fn)
+var s3onZ = s(&i3onZ, nil, &t6, kO, &e3onZ)
+var smk8c = s(&imk8c, nil, &t7, kO, &emk8c)
+var sY03y = s(&iY03y, nil, &t8, kO, &eY03y)
+var szgfZ = s(&izgfZ, nil, &t9, kO, &ezgfZ)
+var sYeVC = s(&iYeVC, nil, nil, kV, &eYeVC)
+var srhKV = s(&irhKV, &mrhKV, &t10, kT, &erhKV)
+var seVOu = f("message", &pString, nil, nil, ks, &eeVOu)
+var sNgnV = s(&iNgnV, &mNgnV, nil, ke, &eNgnV)
+var sA8hT = f("MANUAL", &pUnit, nil, nil, kT, &eA8hT)
+var s7UyS = f("IMMEDIATE", &pUnit, nil, nil, kT, &e7UyS)
+var srXRE = s(&irXRE, &mrXRE, &t11, kT, &erXRE)
+var sXdI4 = f("message", &pString, nil, nil, ks, &eXdI4)
+var suFRI = f("resourceId", &pString, nil, nil, ks, &euFRI)
+var seXvk = s(&ieXvk, nil, nil, ks, &eeXvk)
+var sw1MU = s(&iw1MU, &mw1MU, &t12, kT, &ew1MU)
+var sFXmQ = f("message", &pString, nil, nil, ks, &eFXmQ)
+var sCmua = s(&iCmua, &mCmua, nil, kL, &eCmua)
+var skE7L = f("member", &pString, nil, nil, ks, &ekE7L)
+var svunP = s(&ivunP, &mvunP, &t13, kT, &evunP)
+var szfzD = f("message", &pString, nil, nil, ks, &ezfzD)
+var sZmpz = f("resourceId", &pString, nil, nil, ks, &eZmpz)
+var s28pJ = s(&i28pJ, &m28pJ, nil, kT, &e28pJ)
+var s6DPa = f("changeType", &iaYtE, &maYtE, nil, ke, &e6DPa)
+var soTDg = f("effectiveDate", &pTimestamp, nil, &t14, kt, &eoTDg)
+var sNZit = f("planTier", &pString, nil, nil, ks, &eNZit)
+var s0tXl = f("usageLevel", &pString, nil, nil, ks, &e0tXl)
+var saYtE = s(&iaYtE, &maYtE, nil, ke, &eaYtE)
+var seUmq = f("DOWNGRADE", &pUnit, nil, nil, kT, &eeUmq)
+var slRIK = f("CANCELLATION", &pUnit, nil, nil, kT, &elRIK)
+var s0a0b = s(&i0a0b, &m0a0b, &t15, kT, &e0a0b)
+var sqpX5 = f("message", &pString, nil, nil, ks, &eqpX5)
+var sc8Ol = s(&ic8Ol, &mc8Ol, nil, ke, &ec8Ol)
+var smAMc = f("PENDING_APPROVAL", &pUnit, nil, nil, kT, &emAMc)
+var sPmoZ = f("ACTIVE", &pUnit, nil, nil, kT, &ePmoZ)
+var sQCuP = f("SYNC_IN_PROGRESS", &pUnit, nil, nil, kT, &eQCuP)
+var sfTdt = f("FAILED", &pUnit, nil, nil, kT, &efTdt)
+var sBSvj = s(&iBSvj, &mBSvj, nil, kT, &eBSvj)
+var sHh4b = f("arn", &iFgIc, nil, nil, ks, &eHh4b)
+var sHSsQ = f("planFamily", &pString, nil, nil, ks, &eHSsQ)
+var st2Mm = f("planTier", &pString, nil, nil, ks, &et2Mm)
+var sfvch = f("usageLevel", &pString, nil, nil, ks, &efvch)
+var sHOPt = f("scheduledChange", &i28pJ, &m28pJ, nil, kT, &eHOPt)
+var sf1nM = f("status", &ic8Ol, &mc8Ol, nil, ke, &ef1nM)
+var sOozC = f("statusReason", &pString, nil, nil, ks, &eOozC)
+var s9kop = f("resourceArns", &iCmua, &mCmua, nil, kL, &e9kop)
+var sAMfF = f("createdAt", &pTimestamp, nil, &t14, kt, &eAMfF)
+var sDdWh = f("updatedAt", &pTimestamp, nil, &t14, kt, &eDdWh)
+var sFgIc = s(&iFgIc, nil, nil, ks, &eFgIc)
+var sfi4R = s(&ifi4R, &mfi4R, nil, kT, &efi4R)
+var sbRmH = f("arn", &iFgIc, nil, nil, ks, &ebRmH)
+var sfJGV = f("planFamily", &pString, nil, nil, ks, &efJGV)
+var sSn28 = f("planTier", &pString, nil, nil, ks, &eSn28)
+var sFrjF = f("usageLevel", &pString, nil, nil, ks, &eFrjF)
+var sO9N1 = f("scheduledChange", &i28pJ, &m28pJ, nil, kT, &eO9N1)
+var svpwY = f("status", &ic8Ol, &mc8Ol, nil, ke, &evpwY)
+var snDwX = f("statusReason", &pString, nil, nil, ks, &enDwX)
+var s3Z0T = f("resourceArns", &iCmua, &mCmua, nil, kL, &e3Z0T)
+var sNGqm = f("createdAt", &pTimestamp, nil, &t14, kt, &eNGqm)
+var sLXye = f("updatedAt", &pTimestamp, nil, &t14, kt, &eLXye)
+var setJW = f("eTag", &pString, nil, nil, ks, &eetJW)
+var s2Nck = s(&i2Nck, &m2Nck, nil, kL, &e2Nck)
+var sUhNu = f("member", &ifi4R, &mfi4R, nil, kT, &eUhNu)
+var sOkKV = s(&iOkKV, &mOkKV, &t16, kT, &eOkKV)
+var sJb8b = f("message", &pString, nil, nil, ks, &eJb8b)
+var sOfYK = s(&iOfYK, &mOfYK, &t17, kT, &eOfYK)
+var sCVAt = f("message", &pString, nil, nil, ks, &eCVAt)
+var s1lHb = f("resourceId", &pString, nil, nil, ks, &e1lHb)
+var sfW95 = s(&ifW95, &mfW95, nil, kT, &efW95)
+var srjbv = f("arn", &iFgIc, nil, nil, ks, &erjbv)
+var sKxyM = f("ifMatch", &pString, nil, &t18, ks, &eKxyM)
+var srnGl = f("clientToken", &ieXvk, nil, nil, ks, &ernGl)
+var sT4y6 = s(&iT4y6, &mT4y6, nil, kT, &eT4y6)
+var sA32r = f("subscription", &iBSvj, &mBSvj, &t19, kT, &eA32r)
+var sc38q = f("eTag", &pString, nil, &t20, ks, &ec38q)
+var sLj9o = s(&iLj9o, &mLj9o, nil, kT, &eLj9o)
+var sSr2c = f("arn", &iFgIc, nil, nil, ks, &eSr2c)
+var scnmP = f("resourceArns", &iCmua, &mCmua, nil, kL, &ecnmP)
+var sxWEK = f("ifMatch", &pString, nil, &t18, ks, &exWEK)
+var sO7dU = f("clientToken", &ieXvk, nil, nil, ks, &eO7dU)
+var sN696 = s(&iN696, &mN696, nil, kT, &eN696)
+var s3dak = f("subscription", &iBSvj, &mBSvj, &t19, kT, &e3dak)
+var sAlT5 = f("eTag", &pString, nil, &t20, ks, &eAlT5)
+var sScin = s(&iScin, &mScin, nil, kT, &eScin)
+var sg5QT = f("arn", &iFgIc, nil, nil, ks, &eg5QT)
+var sY9aV = f("ifMatch", &pString, nil, &t18, ks, &eY9aV)
+var szrE3 = f("clientToken", &ieXvk, nil, nil, ks, &ezrE3)
+var sfqHT = s(&ifqHT, &mfqHT, nil, kT, &efqHT)
+var sbwvt = f("subscription", &iBSvj, &mBSvj, &t19, kT, &ebwvt)
+var sMbQX = f("eTag", &pString, nil, &t20, ks, &eMbQX)
+var sEQ8G = s(&iEQ8G, &mEQ8G, nil, kT, &eEQ8G)
+var sQvFc = f("arn", &iFgIc, nil, nil, ks, &eQvFc)
+var sQswK = f("ifMatch", &pString, nil, &t18, ks, &eQswK)
+var sko4f = f("clientToken", &ieXvk, nil, nil, ks, &eko4f)
+var s1z29 = s(&i1z29, &m1z29, nil, kT, &e1z29)
+var ssRra = f("subscription", &iBSvj, &mBSvj, &t19, kT, &esRra)
+var s8jYL = f("eTag", &pString, nil, &t20, ks, &e8jYL)
+var s4fPe = s(&i4fPe, &m4fPe, nil, kT, &e4fPe)
+var sYTMc = f("planFamily", &pString, nil, nil, ks, &eYTMc)
+var sGhjC = f("planTier", &pString, nil, nil, ks, &eGhjC)
+var sGbYm = f("usageLevel", &pString, nil, nil, ks, &eGbYm)
+var sXJo5 = f("resourceArns", &iCmua, &mCmua, nil, kL, &eXJo5)
+var sMjY2 = f("approvalMode", &iNgnV, &mNgnV, nil, ke, &eMjY2)
+var sLO4n = f("clientToken", &ieXvk, nil, nil, ks, &eLO4n)
+var sa6uL = s(&ia6uL, &ma6uL, nil, kT, &ea6uL)
+var snyfo = f("subscription", &iBSvj, &mBSvj, &t19, kT, &enyfo)
+var sYEsz = f("eTag", &pString, nil, &t20, ks, &eYEsz)
+var sj2VF = s(&ij2VF, &mj2VF, nil, kT, &ej2VF)
+var stX4g = f("arn", &iFgIc, nil, nil, ks, &etX4g)
+var snqwp = f("resourceArns", &iCmua, &mCmua, nil, kL, &enqwp)
+var sWYX5 = f("ifMatch", &pString, nil, &t18, ks, &eWYX5)
+var szxrx = f("clientToken", &ieXvk, nil, nil, ks, &ezxrx)
+var sibRc = s(&iibRc, &mibRc, nil, kT, &eibRc)
+var sBqx0 = f("subscription", &iBSvj, &mBSvj, &t19, kT, &eBqx0)
+var sOSSx = f("eTag", &pString, nil, &t20, ks, &eOSSx)
+var sSKxc = s(&iSKxc, &mSKxc, nil, kT, &eSKxc)
+var sizdY = f("arn", &iFgIc, nil, nil, ks, &eizdY)
+var sj8av = s(&ij8av, &mj8av, nil, kT, &ej8av)
+var stQt2 = f("subscription", &iBSvj, &mBSvj, &t19, kT, &etQt2)
+var spuVG = f("eTag", &pString, nil, &t20, ks, &epuVG)
+var sUwPq = s(&iUwPq, &mUwPq, nil, kT, &eUwPq)
+var sADBE = f("nextToken", &pString, nil, nil, ks, &eADBE)
+var sbSWO = s(&ibSWO, &mbSWO, nil, kT, &ebSWO)
+var syQbX = f("subscriptionSummaries", &i2Nck, &m2Nck, nil, kL, &eyQbX)
+var shNu7 = f("nextToken", &pString, nil, nil, ks, &ehNu7)
+var s0fPr = s(&i0fPr, &m0fPr, nil, kT, &e0fPr)
+var sIbpJ = f("arn", &iFgIc, nil, nil, ks, &eIbpJ)
+var sNEj5 = f("planTier", &pString, nil, nil, ks, &eNEj5)
+var ssUh8 = f("usageLevel", &pString, nil, nil, ks, &esUh8)
+var sg0T9 = f("ifMatch", &pString, nil, &t18, ks, &eg0T9)
+var sSJTL = f("clientToken", &ieXvk, nil, nil, ks, &eSJTL)
+var s1T2p = s(&i1T2p, &m1T2p, nil, kT, &e1T2p)
+var sFYDX = f("subscription", &iBSvj, &mBSvj, &t19, kT, &eFYDX)
+var sUp4Y = f("eTag", &pString, nil, &t20, ks, &eUp4Y)
+
+var ApprovePaidSubscription = &sxq1Y
+
+var AssociateResourcesToSubscription = &sxBs2
+
+var CancelSubscription = &sViVW
+
+var CancelSubscriptionChange = &ssdNi
+
+var CreateSubscription = &sD0Fn
+
+var DisassociateResourcesFromSubscription = &s3onZ
+
+var GetSubscription = &smk8c
+
+var ListSubscriptions = &sY03y
+
+var UpdateSubscription = &szgfZ
+
+var _AWSPricingPlanManager = &sYeVC
+
+var AccessDeniedException = &srhKV
+var AccessDeniedException_message = &seVOu
+
+var ApprovalMode = &sNgnV
+var ApprovalMode_MANUAL = &sA8hT
+var ApprovalMode_IMMEDIATE = &s7UyS
+
+var ConflictException = &srXRE
+var ConflictException_message = &sXdI4
+var ConflictException_resourceId = &suFRI
+
+var _IdempotencyToken = &seXvk
+
+var InternalServerException = &sw1MU
+var InternalServerException_message = &sFXmQ
+
+var _ResourceArns = &sCmua
+var _ResourceArns_member = &skE7L
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+var ResourceNotFoundException_resourceId = &sZmpz
+
+var ScheduledChange = &s28pJ
+var ScheduledChange_changeType = &s6DPa
+var ScheduledChange_effectiveDate = &soTDg
+var ScheduledChange_planTier = &sNZit
+var ScheduledChange_usageLevel = &s0tXl
+
+var ScheduledChangeType = &saYtE
+var ScheduledChangeType_DOWNGRADE = &seUmq
+var ScheduledChangeType_CANCELLATION = &slRIK
+
+var ServiceQuotaExceededException = &s0a0b
+var ServiceQuotaExceededException_message = &sqpX5
+
+var Status = &sc8Ol
+var Status_PENDING_APPROVAL = &smAMc
+var Status_ACTIVE = &sPmoZ
+var Status_SYNC_IN_PROGRESS = &sQCuP
+var Status_FAILED = &sfTdt
+
+var Subscription = &sBSvj
+var Subscription_arn = &sHh4b
+var Subscription_planFamily = &sHSsQ
+var Subscription_planTier = &st2Mm
+var Subscription_usageLevel = &sfvch
+var Subscription_scheduledChange = &sHOPt
+var Subscription_status = &sf1nM
+var Subscription_statusReason = &sOozC
+var Subscription_resourceArns = &s9kop
+var Subscription_createdAt = &sAMfF
+var Subscription_updatedAt = &sDdWh
+
+var _SubscriptionArn = &sFgIc
+
+var SubscriptionSummary = &sfi4R
+var SubscriptionSummary_arn = &sbRmH
+var SubscriptionSummary_planFamily = &sfJGV
+var SubscriptionSummary_planTier = &sSn28
+var SubscriptionSummary_usageLevel = &sFrjF
+var SubscriptionSummary_scheduledChange = &sO9N1
+var SubscriptionSummary_status = &svpwY
+var SubscriptionSummary_statusReason = &snDwX
+var SubscriptionSummary_resourceArns = &s3Z0T
+var SubscriptionSummary_createdAt = &sNGqm
+var SubscriptionSummary_updatedAt = &sLXye
+var SubscriptionSummary_eTag = &setJW
+
+var _SubscriptionSummaryList = &s2Nck
+var _SubscriptionSummaryList_member = &sUhNu
+
+var ThrottlingException = &sOkKV
+var ThrottlingException_message = &sJb8b
+
+var ValidationException = &sOfYK
+var ValidationException_message = &sCVAt
+var ValidationException_resourceId = &s1lHb
+
+var ApprovePaidSubscriptionInput = &sfW95
+var ApprovePaidSubscriptionInput_arn = &srjbv
+var ApprovePaidSubscriptionInput_ifMatch = &sKxyM
+var ApprovePaidSubscriptionInput_clientToken = &srnGl
+
+var ApprovePaidSubscriptionOutput = &sT4y6
+var ApprovePaidSubscriptionOutput_subscription = &sA32r
+var ApprovePaidSubscriptionOutput_eTag = &sc38q
+
+var AssociateResourcesToSubscriptionInput = &sLj9o
+var AssociateResourcesToSubscriptionInput_arn = &sSr2c
+var AssociateResourcesToSubscriptionInput_resourceArns = &scnmP
+var AssociateResourcesToSubscriptionInput_ifMatch = &sxWEK
+var AssociateResourcesToSubscriptionInput_clientToken = &sO7dU
+
+var AssociateResourcesToSubscriptionOutput = &sN696
+var AssociateResourcesToSubscriptionOutput_subscription = &s3dak
+var AssociateResourcesToSubscriptionOutput_eTag = &sAlT5
+
+var CancelSubscriptionChangeInput = &sScin
+var CancelSubscriptionChangeInput_arn = &sg5QT
+var CancelSubscriptionChangeInput_ifMatch = &sY9aV
+var CancelSubscriptionChangeInput_clientToken = &szrE3
+
+var CancelSubscriptionChangeOutput = &sfqHT
+var CancelSubscriptionChangeOutput_subscription = &sbwvt
+var CancelSubscriptionChangeOutput_eTag = &sMbQX
+
+var CancelSubscriptionInput = &sEQ8G
+var CancelSubscriptionInput_arn = &sQvFc
+var CancelSubscriptionInput_ifMatch = &sQswK
+var CancelSubscriptionInput_clientToken = &sko4f
+
+var CancelSubscriptionOutput = &s1z29
+var CancelSubscriptionOutput_subscription = &ssRra
+var CancelSubscriptionOutput_eTag = &s8jYL
+
+var CreateSubscriptionInput = &s4fPe
+var CreateSubscriptionInput_planFamily = &sYTMc
+var CreateSubscriptionInput_planTier = &sGhjC
+var CreateSubscriptionInput_usageLevel = &sGbYm
+var CreateSubscriptionInput_resourceArns = &sXJo5
+var CreateSubscriptionInput_approvalMode = &sMjY2
+var CreateSubscriptionInput_clientToken = &sLO4n
+
+var CreateSubscriptionOutput = &sa6uL
+var CreateSubscriptionOutput_subscription = &snyfo
+var CreateSubscriptionOutput_eTag = &sYEsz
+
+var DisassociateResourcesFromSubscriptionInput = &sj2VF
+var DisassociateResourcesFromSubscriptionInput_arn = &stX4g
+var DisassociateResourcesFromSubscriptionInput_resourceArns = &snqwp
+var DisassociateResourcesFromSubscriptionInput_ifMatch = &sWYX5
+var DisassociateResourcesFromSubscriptionInput_clientToken = &szxrx
+
+var DisassociateResourcesFromSubscriptionOutput = &sibRc
+var DisassociateResourcesFromSubscriptionOutput_subscription = &sBqx0
+var DisassociateResourcesFromSubscriptionOutput_eTag = &sOSSx
+
+var GetSubscriptionInput = &sSKxc
+var GetSubscriptionInput_arn = &sizdY
+
+var GetSubscriptionOutput = &sj8av
+var GetSubscriptionOutput_subscription = &stQt2
+var GetSubscriptionOutput_eTag = &spuVG
+
+var ListSubscriptionsInput = &sUwPq
+var ListSubscriptionsInput_nextToken = &sADBE
+
+var ListSubscriptionsOutput = &sbSWO
+var ListSubscriptionsOutput_subscriptionSummaries = &syQbX
+var ListSubscriptionsOutput_nextToken = &shNu7
+
+var UpdateSubscriptionInput = &s0fPr
+var UpdateSubscriptionInput_arn = &sIbpJ
+var UpdateSubscriptionInput_planTier = &sNEj5
+var UpdateSubscriptionInput_usageLevel = &ssUh8
+var UpdateSubscriptionInput_ifMatch = &sg0T9
+var UpdateSubscriptionInput_clientToken = &sSJTL
+
+var UpdateSubscriptionOutput = &s1T2p
+var UpdateSubscriptionOutput_subscription = &sFYDX
+var UpdateSubscriptionOutput_eTag = &sUp4Y
+
+var AWSPricingPlanManager = &smithy.ServiceSchema{Schema: &sYeVC, Version: "2025-08-05"}

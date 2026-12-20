@@ -4,7 +4,10 @@ package rtbfabric
 
 import (
 	"context"
+	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/rtbfabric/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/rtbfabric/types"
+	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	"time"
 )
@@ -55,7 +58,40 @@ type UpdateLinkRoutingRuleInput struct {
 	// This member is required.
 	RuleId *string
 
+	// A unique, case-sensitive identifier for the request. The SDK generates one when
+	// you don't.
+	ClientToken *string
+
 	noSmithyDocumentSerde
+}
+
+func (v *UpdateLinkRoutingRuleInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateLinkRoutingRuleRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateLinkRoutingRuleInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientToken != nil {
+		s.WriteString(schemas.UpdateLinkRoutingRuleRequest_clientToken, *v.ClientToken)
+	}
+	if v.Conditions != nil {
+		s.WriteStruct(schemas.UpdateLinkRoutingRuleRequest_conditions)
+		v.Conditions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.GatewayId != nil {
+		s.WriteString(schemas.UpdateLinkRoutingRuleRequest_gatewayId, *v.GatewayId)
+	}
+	if v.LinkId != nil {
+		s.WriteString(schemas.UpdateLinkRoutingRuleRequest_linkId, *v.LinkId)
+	}
+	if v.Priority != nil {
+		s.WriteInt32(schemas.UpdateLinkRoutingRuleRequest_priority, *v.Priority)
+	}
+	if v.RuleId != nil {
+		s.WriteString(schemas.UpdateLinkRoutingRuleRequest_ruleId, *v.RuleId)
+	}
 }
 
 type UpdateLinkRoutingRuleOutput struct {
@@ -70,6 +106,11 @@ type UpdateLinkRoutingRuleOutput struct {
 	// This member is required.
 	Status types.RuleStatus
 
+	// The ID of the update this call started.
+	//
+	// This member is required.
+	UpdateId *string
+
 	// The timestamp of when the routing rule was last updated.
 	//
 	// This member is required.
@@ -81,13 +122,54 @@ type UpdateLinkRoutingRuleOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *UpdateLinkRoutingRuleOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdateLinkRoutingRuleResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdateLinkRoutingRuleOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RuleId != nil {
+		s.WriteString(schemas.UpdateLinkRoutingRuleResponse_ruleId, *v.RuleId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.UpdateLinkRoutingRuleResponse_status, string(v.Status))
+	}
+	if v.UpdateId != nil {
+		s.WriteString(schemas.UpdateLinkRoutingRuleResponse_updateId, *v.UpdateId)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.UpdateLinkRoutingRuleResponse_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *UpdateLinkRoutingRuleOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdateLinkRoutingRuleResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdateLinkRoutingRuleResponse_ruleId:
+			v.RuleId = new(string)
+			return d.ReadString(schemas.UpdateLinkRoutingRuleResponse_ruleId, v.RuleId)
+		case schemas.UpdateLinkRoutingRuleResponse_status:
+			var ev string
+			if err := d.ReadString(schemas.UpdateLinkRoutingRuleResponse_status, &ev); err != nil {
+				return err
+			}
+			v.Status = types.RuleStatus(ev)
+			return nil
+		case schemas.UpdateLinkRoutingRuleResponse_updateId:
+			v.UpdateId = new(string)
+			return d.ReadString(schemas.UpdateLinkRoutingRuleResponse_updateId, v.UpdateId)
+		case schemas.UpdateLinkRoutingRuleResponse_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.UpdateLinkRoutingRuleResponse_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationUpdateLinkRoutingRuleMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsRestjson1_serializeOpUpdateLinkRoutingRule{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateLinkRoutingRule, schemas.UpdateLinkRoutingRuleRequest, schemas.UpdateLinkRoutingRuleResponse)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsRestjson1_deserializeOpUpdateLinkRoutingRule{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.UpdateLinkRoutingRule, schemas.UpdateLinkRoutingRuleRequest, schemas.UpdateLinkRoutingRuleResponse), output: &UpdateLinkRoutingRuleOutput{}}, middleware.After); err != nil {
 		return err
 	}
 
@@ -101,6 +183,9 @@ func (c *Client) addOperationUpdateLinkRoutingRuleMiddlewares(stack *middleware.
 		return err
 	}
 	if err = addCredentialSource(stack, options); err != nil {
+		return err
+	}
+	if err = addIdempotencyToken_opUpdateLinkRoutingRuleMiddleware(stack, options); err != nil {
 		return err
 	}
 	if err = addOpUpdateLinkRoutingRuleValidationMiddleware(stack); err != nil {
@@ -122,4 +207,37 @@ func (c *Client) addOperationUpdateLinkRoutingRuleMiddlewares(stack *middleware.
 		return err
 	}
 	return nil
+}
+
+type idempotencyToken_initializeOpUpdateLinkRoutingRule struct {
+	tokenProvider IdempotencyTokenProvider
+}
+
+func (*idempotencyToken_initializeOpUpdateLinkRoutingRule) ID() string {
+	return "OperationIdempotencyTokenAutoFill"
+}
+
+func (m *idempotencyToken_initializeOpUpdateLinkRoutingRule) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	if m.tokenProvider == nil {
+		return next.HandleInitialize(ctx, in)
+	}
+
+	input, ok := in.Parameters.(*UpdateLinkRoutingRuleInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("expected middleware input to be of type *UpdateLinkRoutingRuleInput ")
+	}
+
+	if input.ClientToken == nil {
+		t, err := m.tokenProvider.GetIdempotencyToken()
+		if err != nil {
+			return out, metadata, err
+		}
+		input.ClientToken = &t
+	}
+	return next.HandleInitialize(ctx, in)
+}
+func addIdempotencyToken_opUpdateLinkRoutingRuleMiddleware(stack *middleware.Stack, cfg Options) error {
+	return stack.Initialize.Add(&idempotencyToken_initializeOpUpdateLinkRoutingRule{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
 }

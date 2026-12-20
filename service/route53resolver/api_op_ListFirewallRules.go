@@ -19,7 +19,7 @@ import (
 // see MaxResults .
 //
 // For rules that require asynchronous provisioning, the response includes Status
-// (see FirewallRuleStatus) and, on failure, StatusMessage with the reason.
+// (see FirewallRule) and, on failure, StatusMessage with the reason.
 func (c *Client) ListFirewallRules(ctx context.Context, params *ListFirewallRulesInput, optFns ...func(*Options)) (*ListFirewallRulesOutput, error) {
 	if params == nil {
 		params = &ListFirewallRulesInput{}
@@ -136,7 +136,9 @@ func (v *ListFirewallRulesOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ListFirewallRulesOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeFirewallRules(s, schemas.ListFirewallRulesResponse_FirewallRules, v.FirewallRules)
+	if v.FirewallRules != nil {
+		serializeFirewallRules(s, schemas.ListFirewallRulesResponse_FirewallRules, v.FirewallRules)
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListFirewallRulesResponse_NextToken, *v.NextToken)
 	}

@@ -1,6 +1,5 @@
-POST /
+PATCH /named-queries/__NamedQueryId__
 
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.UpdateNamedQuery
+Content-Type: application/json
 
-{"Description":"__Description__","Name":"__Name__","NamedQueryId":"__NamedQueryId__","QueryString":"__QueryString__"}
+{"Description":"__Description__","Name":"__Name__","QueryString":"__QueryString__"}

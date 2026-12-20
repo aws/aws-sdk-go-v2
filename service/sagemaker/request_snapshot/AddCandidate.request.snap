@@ -1,0 +1,6 @@
+POST /
+
+Content-Type: application/x-amz-json-1.1
+X-Amz-Target: SageMaker.AddCandidate
+
+{"CandidateConfig":{"CustomerModelConfig":{"DatasetArn":"__DatasetArn__","Dimensions":[{"Key":"__Key__","Value":"__Value__"},{"Key":"__Key__","Value":"__Value__"}],"EvalCriteriaArn":"__EvalCriteriaArn__","ModelRef":"__ModelRef__","PromptTemplateArn":"__PromptTemplateArn__"}},"ClientToken":"__ClientToken__","DisplayName":"__DisplayName__","EvaluationResults":[{"CriterionName":"__CriterionName__","IngestedAt":946684800,"Metrics":{"key0":1},"Producer":"MLFLOW","RecordedAt":946684800,"References":{"key0":"__Value__"},"SourceId":"__SourceId__","SourceUrl":"__SourceUrl__"},{"CriterionName":"__CriterionName__","IngestedAt":946684800,"Metrics":{"key0":1},"Producer":"MLFLOW","RecordedAt":946684800,"References":{"key0":"__Value__"},"SourceId":"__SourceId__","SourceUrl":"__SourceUrl__"}],"Labels":{"key0":"__Value__"},"LeaderboardArn":"__LeaderboardArn__"}

@@ -1,0 +1,6 @@
+POST /
+
+Content-Type: application/x-amz-json-1.1
+X-Amz-Target: RedshiftServerless.UpdateExpressConfiguration
+
+{"configParameters":[{"parameterKey":"__ParameterKey__","parameterValue":"__ParameterValue__"},{"parameterKey":"__ParameterKey__","parameterValue":"__ParameterValue__"}],"loggingConfiguration":{"logDestinationType":"s3table","logExports":["useractivitylog","useractivitylog"],"s3TableAction":"Enable","s3TableGranularity":"workgroup","s3TableKmsKeyId":"__S3TableKmsKeyId__","s3TableNames":["__Member__","__Member__"]},"maxCapacity":1}

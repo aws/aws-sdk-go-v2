@@ -70,6 +70,12 @@ type CreateRegistryInput struct {
 	// after registry creation.
 	EncryptionConfiguration *types.EncryptionConfiguration
 
+	// The registry's record visibility configuration, as a stringified JSON object.
+	// It controls which records each caller can discover. To use this field, you must
+	// also have the agent-registry:PutRecordVisibilityConfiguration permission on
+	// registry/* .
+	RecordVisibilityConfiguration *string
+
 	// Tags to associate with the registry
 	Tags map[string]string
 
@@ -117,7 +123,12 @@ func (v *CreateRegistryInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.CreateRegistryRequest_name, *v.Name)
 	}
-	serializeTagsMap(s, schemas.CreateRegistryRequest_tags, v.Tags)
+	if v.RecordVisibilityConfiguration != nil {
+		s.WriteString(schemas.CreateRegistryRequest_recordVisibilityConfiguration, *v.RecordVisibilityConfiguration)
+	}
+	if v.Tags != nil {
+		serializeTagsMap(s, schemas.CreateRegistryRequest_tags, v.Tags)
+	}
 }
 
 // Response structure for creating a registry

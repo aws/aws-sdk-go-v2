@@ -1,0 +1,4 @@
+404
+Content-Type: application/json
+
+{"__type":"ResourceNotFoundException","identifier":"__Identifier__","message":"__Message__","resourceType":"__ResourceType__"}

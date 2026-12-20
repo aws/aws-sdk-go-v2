@@ -34,7 +34,7 @@ type DeleteApplicationSnapshotInput struct {
 	ApplicationName *string
 
 	// The creation timestamp of the application snapshot to delete. You can retrieve
-	// this value using or .
+	// this value using DescribeApplicationSnapshotor ListApplicationSnapshots.
 	//
 	// This member is required.
 	SnapshotCreationTimestamp *time.Time

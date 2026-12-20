@@ -18,6 +18,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/internal/timeouts"
 	"github.com/aws/aws-sdk-go-v2/service/agentregistry/schemas"
 	smithy "github.com/aws/smithy-go"
+	"github.com/aws/smithy-go/auth/bearer"
 	smithydocument "github.com/aws/smithy-go/document"
 	"github.com/aws/smithy-go/logging"
 	"github.com/aws/smithy-go/metrics"
@@ -206,6 +207,8 @@ func New(options Options, optFns ...func(*Options)) *Client {
 
 	resolveEndpointResolverV2(&options)
 
+	resolveBearerAuthSigner(&options)
+
 	resolveTracerProvider(&options)
 
 	resolveMeterProvider(&options)
@@ -221,6 +224,8 @@ func New(options Options, optFns ...func(*Options)) *Client {
 	finalizeRetryMaxAttempts(&options)
 
 	ignoreAnonymousAuth(&options)
+
+	wrapCredentialsCache(&options)
 
 	wrapWithAnonymousAuth(&options)
 
@@ -427,6 +432,7 @@ func resolveAuthSchemes(options *Options) {
 				Logger:     options.Logger,
 				LogSigning: options.ClientLogMode.IsSigning(),
 			}),
+			internalauth.NewHTTPAuthScheme("smithy.api#httpBearerAuth", &internalauthsmithy.BearerTokenSignerAdapter{Signer: options.BearerAuthSigner}),
 		}
 	}
 }
@@ -486,21 +492,33 @@ func (m *deserializeResponseMiddleware) HandleDeserialize(
 	middleware.DeserializeOutput, middleware.Metadata, error,
 ) {
 	out, md, err := next.HandleDeserialize(ctx, in)
-	if err != nil {
-		return out, md, err
-	}
 
 	resp, ok := out.RawResponse.(*smithyhttp.Response)
 	if !ok {
+		if err != nil {
+			// Transport-level failure with no HTTP response to close.
+			return out, md, err
+		}
 		return out, md, &smithy.DeserializationError{Err: fmt.Errorf("unknown transport type %T", out.RawResponse)}
 	}
 
-	// Event streams close their own body in the event stream deserializer.
+	// Close the response body on return. CloseResponseBody keeps the body
+	// open only for a successful caller-owned stream (a streaming payload
+	// with a nil error); on any error -- including one surfaced by an
+	// interceptor that runs after OperationDeserializer (after transmit or
+	// before deserialization) -- it closes the received body. Registering
+	// this before the error check below is what covers those interceptor
+	// aborts. Event streams close their own body in the event stream
+	// deserializer.
 	if !m.operationSchema.IsInputEventStream() && !m.operationSchema.IsOutputEventStream() {
 		_, isStreamingPayload := m.output.(smithy.StreamingOutput)
 		defer func() {
 			smithyhttp.CloseResponseBody(ctx, resp, isStreamingPayload, err)
 		}()
+	}
+
+	if err != nil {
+		return out, md, err
 	}
 
 	_, span := tracing.StartSpan(ctx, "OperationDeserializer")
@@ -552,6 +570,7 @@ func NewFromConfig(cfg aws.Config, optFns ...func(*Options)) *Client {
 		RuntimeEnvironment:         cfg.RuntimeEnvironment,
 		HTTPClient:                 cfg.HTTPClient,
 		Credentials:                cfg.Credentials,
+		BearerAuthTokenProvider:    cfg.BearerAuthTokenProvider,
 		APIOptions:                 cfg.APIOptions,
 		Logger:                     cfg.Logger,
 		ClientLogMode:              cfg.ClientLogMode,
@@ -842,6 +861,16 @@ func resolveUseFIPSEndpoint(cfg aws.Config, o *Options) error {
 		o.EndpointOptions.UseFIPSEndpoint = value
 	}
 	return nil
+}
+
+func resolveBearerAuthSigner(o *Options) {
+	if o.BearerAuthSigner != nil {
+		return
+	}
+	o.BearerAuthSigner = newDefaultBearerAuthSigner(*o)
+}
+func newDefaultBearerAuthSigner(o Options) bearer.Signer {
+	return bearer.NewSignHTTPSMessage()
 }
 
 func initializeTimeOffsetResolver(c *Client) {

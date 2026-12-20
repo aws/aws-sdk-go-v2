@@ -9,8 +9,9 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// List all current tags on the specified resource. Currently this supports Connection
-// resources.
+// List all current tags on the specified resource.
+//
+// Currently this only supports Connection resources.
 func (c *Client) ListTagsForResource(ctx context.Context, params *ListTagsForResourceInput, optFns ...func(*Options)) (*ListTagsForResourceOutput, error) {
 	if params == nil {
 		params = &ListTagsForResourceInput{}
@@ -29,6 +30,8 @@ func (c *Client) ListTagsForResource(ctx context.Context, params *ListTagsForRes
 type ListTagsForResourceInput struct {
 
 	// The resource ARN for which to list tags.
+	//
+	// Currently this must be an ARN for a Connection resource.
 	//
 	// This member is required.
 	Arn *string
@@ -66,7 +69,9 @@ func (v *ListTagsForResourceOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ListTagsForResourceOutput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeTagMap(s, schemas.ListTagsForResourceResponse_tags, v.Tags)
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.ListTagsForResourceResponse_tags, v.Tags)
+	}
 }
 func (v *ListTagsForResourceOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ListTagsForResourceResponse, func(s *smithy.Schema) error {

@@ -4,683 +4,623 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var DescribeStream = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "DescribeStream",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetRecords = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "GetRecords",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetShardIterator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "GetShardIterator",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListStreams = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "ListStreams",
-}, smithy.ShapeTypeOperation, 0)
-
-var _DynamoDBStreams_20120810 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "DynamoDBStreams_20120810",
-}, smithy.ShapeTypeService, 0, &smithytraits.XMLNamespace{URI: "http://dynamodb.amazonaws.com/doc/2012-08-10/"})
-
-var DynamoDBStreams_20120810 = smithy.NewServiceSchema(_DynamoDBStreams_20120810, "2012-08-10")
-
-var _AttributeMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "AttributeMap",
-}, smithy.ShapeTypeMap, 2)
-var _AttributeMap_key *smithy.Schema
-
-var _AttributeMap_value *smithy.Schema
-
-var _AttributeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "AttributeName",
-}, smithy.ShapeTypeString, 0)
-
-var AttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "AttributeValue",
-}, smithy.ShapeTypeUnion, 10)
-var AttributeValue_S *smithy.Schema
-
-var AttributeValue_N *smithy.Schema
-
-var AttributeValue_B *smithy.Schema
-
-var AttributeValue_SS *smithy.Schema
-
-var AttributeValue_NS *smithy.Schema
-
-var AttributeValue_BS *smithy.Schema
-
-var AttributeValue_M *smithy.Schema
-
-var AttributeValue_L *smithy.Schema
-
-var AttributeValue_NULL *smithy.Schema
-
-var AttributeValue_BOOL *smithy.Schema
-
-var _BinaryAttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "BinaryAttributeValue",
-}, smithy.ShapeTypeBlob, 0)
-
-var _BinarySetAttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "BinarySetAttributeValue",
-}, smithy.ShapeTypeList, 1)
-var _BinarySetAttributeValue_member *smithy.Schema
-
-var _BooleanAttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "BooleanAttributeValue",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _Date = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "Date",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var ExpiredIteratorException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "ExpiredIteratorException",
-}, smithy.ShapeTypeStructure, 1)
-var ExpiredIteratorException_message *smithy.Schema
-
-var Identity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "Identity",
-}, smithy.ShapeTypeStructure, 2)
-var Identity_PrincipalId *smithy.Schema
-
-var Identity_Type *smithy.Schema
-
-var InternalServerError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "InternalServerError",
-}, smithy.ShapeTypeStructure, 1)
-var InternalServerError_message *smithy.Schema
-
-var _KeySchema = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "KeySchema",
-}, smithy.ShapeTypeList, 1)
-var _KeySchema_member *smithy.Schema
-
-var _KeySchemaAttributeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "KeySchemaAttributeName",
-}, smithy.ShapeTypeString, 0)
-
-var KeySchemaElement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "KeySchemaElement",
-}, smithy.ShapeTypeStructure, 2)
-var KeySchemaElement_AttributeName *smithy.Schema
-
-var KeySchemaElement_KeyType *smithy.Schema
-
-var KeyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "KeyType",
-}, smithy.ShapeTypeEnum, 2)
-var KeyType_HASH *smithy.Schema
-
-var KeyType_RANGE *smithy.Schema
-
-var LimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "LimitExceededException",
-}, smithy.ShapeTypeStructure, 1)
-var LimitExceededException_message *smithy.Schema
-
-var _ListAttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "ListAttributeValue",
-}, smithy.ShapeTypeList, 1)
-var _ListAttributeValue_member *smithy.Schema
-
-var _MapAttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "MapAttributeValue",
-}, smithy.ShapeTypeMap, 2)
-var _MapAttributeValue_key *smithy.Schema
-
-var _MapAttributeValue_value *smithy.Schema
-
-var _NullAttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "NullAttributeValue",
-}, smithy.ShapeTypeBoolean, 0)
-
-var _NumberAttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "NumberAttributeValue",
-}, smithy.ShapeTypeString, 0)
-
-var _NumberSetAttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "NumberSetAttributeValue",
-}, smithy.ShapeTypeList, 1)
-var _NumberSetAttributeValue_member *smithy.Schema
-
-var OperationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "OperationType",
-}, smithy.ShapeTypeEnum, 3)
-var OperationType_INSERT *smithy.Schema
-
-var OperationType_MODIFY *smithy.Schema
-
-var OperationType_REMOVE *smithy.Schema
-
-var _PositiveIntegerObject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "PositiveIntegerObject",
-}, smithy.ShapeTypeInteger, 0)
-
-var _PositiveLongObject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "PositiveLongObject",
-}, smithy.ShapeTypeLong, 0)
-
-var Record = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "Record",
-}, smithy.ShapeTypeStructure, 7)
-var Record_eventID *smithy.Schema
-
-var Record_eventName *smithy.Schema
-
-var Record_eventVersion *smithy.Schema
-
-var Record_eventSource *smithy.Schema
-
-var Record_awsRegion *smithy.Schema
-
-var Record_dynamodb *smithy.Schema
-
-var Record_userIdentity *smithy.Schema
-
-var _RecordList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "RecordList",
-}, smithy.ShapeTypeList, 1)
-var _RecordList_member *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1)
-var ResourceNotFoundException_message *smithy.Schema
-
-var _SequenceNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "SequenceNumber",
-}, smithy.ShapeTypeString, 0)
-
-var SequenceNumberRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "SequenceNumberRange",
-}, smithy.ShapeTypeStructure, 2)
-var SequenceNumberRange_StartingSequenceNumber *smithy.Schema
-
-var SequenceNumberRange_EndingSequenceNumber *smithy.Schema
-
-var Shard = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "Shard",
-}, smithy.ShapeTypeStructure, 3)
-var Shard_ShardId *smithy.Schema
-
-var Shard_SequenceNumberRange *smithy.Schema
-
-var Shard_ParentShardId *smithy.Schema
-
-var _ShardDescriptionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "ShardDescriptionList",
-}, smithy.ShapeTypeList, 1)
-var _ShardDescriptionList_member *smithy.Schema
-
-var ShardFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "ShardFilter",
-}, smithy.ShapeTypeStructure, 2)
-var ShardFilter_Type *smithy.Schema
-
-var ShardFilter_ShardId *smithy.Schema
-
-var ShardFilterType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "ShardFilterType",
-}, smithy.ShapeTypeEnum, 1)
-var ShardFilterType_CHILD_SHARDS *smithy.Schema
-
-var _ShardId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "ShardId",
-}, smithy.ShapeTypeString, 0)
-
-var _ShardIterator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "ShardIterator",
-}, smithy.ShapeTypeString, 0)
-
-var ShardIteratorType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "ShardIteratorType",
-}, smithy.ShapeTypeEnum, 4)
-var ShardIteratorType_TRIM_HORIZON *smithy.Schema
-
-var ShardIteratorType_LATEST *smithy.Schema
-
-var ShardIteratorType_AT_SEQUENCE_NUMBER *smithy.Schema
-
-var ShardIteratorType_AFTER_SEQUENCE_NUMBER *smithy.Schema
-
-var Stream = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "Stream",
-}, smithy.ShapeTypeStructure, 3)
-var Stream_StreamArn *smithy.Schema
-
-var Stream_TableName *smithy.Schema
-
-var Stream_StreamLabel *smithy.Schema
-
-var _StreamArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "StreamArn",
-}, smithy.ShapeTypeString, 0)
-
-var StreamDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "StreamDescription",
-}, smithy.ShapeTypeStructure, 9)
-var StreamDescription_StreamArn *smithy.Schema
-
-var StreamDescription_StreamLabel *smithy.Schema
-
-var StreamDescription_StreamStatus *smithy.Schema
-
-var StreamDescription_StreamViewType *smithy.Schema
-
-var StreamDescription_CreationRequestDateTime *smithy.Schema
-
-var StreamDescription_TableName *smithy.Schema
-
-var StreamDescription_KeySchema *smithy.Schema
-
-var StreamDescription_Shards *smithy.Schema
-
-var StreamDescription_LastEvaluatedShardId *smithy.Schema
-
-var _StreamList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "StreamList",
-}, smithy.ShapeTypeList, 1)
-var _StreamList_member *smithy.Schema
-
-var StreamRecord = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "StreamRecord",
-}, smithy.ShapeTypeStructure, 7)
-var StreamRecord_ApproximateCreationDateTime *smithy.Schema
-
-var StreamRecord_Keys *smithy.Schema
-
-var StreamRecord_NewImage *smithy.Schema
-
-var StreamRecord_OldImage *smithy.Schema
-
-var StreamRecord_SequenceNumber *smithy.Schema
-
-var StreamRecord_SizeBytes *smithy.Schema
-
-var StreamRecord_StreamViewType *smithy.Schema
-
-var StreamStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "StreamStatus",
-}, smithy.ShapeTypeEnum, 4)
-var StreamStatus_ENABLING *smithy.Schema
-
-var StreamStatus_ENABLED *smithy.Schema
-
-var StreamStatus_DISABLING *smithy.Schema
-
-var StreamStatus_DISABLED *smithy.Schema
-
-var StreamViewType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "StreamViewType",
-}, smithy.ShapeTypeEnum, 4)
-var StreamViewType_NEW_IMAGE *smithy.Schema
-
-var StreamViewType_OLD_IMAGE *smithy.Schema
-
-var StreamViewType_NEW_AND_OLD_IMAGES *smithy.Schema
-
-var StreamViewType_KEYS_ONLY *smithy.Schema
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var _StringAttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "StringAttributeValue",
-}, smithy.ShapeTypeString, 0)
-
-var _StringSetAttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "StringSetAttributeValue",
-}, smithy.ShapeTypeList, 1)
-var _StringSetAttributeValue_member *smithy.Schema
-
-var _TableName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "TableName",
-}, smithy.ShapeTypeString, 0)
-
-var TrimmedDataAccessException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "TrimmedDataAccessException",
-}, smithy.ShapeTypeStructure, 1)
-var TrimmedDataAccessException_message *smithy.Schema
-
-var DescribeStreamInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "DescribeStreamInput",
-}, smithy.ShapeTypeStructure, 4)
-var DescribeStreamInput_StreamArn *smithy.Schema
-
-var DescribeStreamInput_Limit *smithy.Schema
-
-var DescribeStreamInput_ExclusiveStartShardId *smithy.Schema
-
-var DescribeStreamInput_ShardFilter *smithy.Schema
-
-var DescribeStreamOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "DescribeStreamOutput",
-}, smithy.ShapeTypeStructure, 1)
-var DescribeStreamOutput_StreamDescription *smithy.Schema
-
-var GetRecordsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "GetRecordsInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetRecordsInput_ShardIterator *smithy.Schema
-
-var GetRecordsInput_Limit *smithy.Schema
-
-var GetRecordsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "GetRecordsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var GetRecordsOutput_Records *smithy.Schema
-
-var GetRecordsOutput_NextShardIterator *smithy.Schema
-
-var GetShardIteratorInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "GetShardIteratorInput",
-}, smithy.ShapeTypeStructure, 4)
-var GetShardIteratorInput_StreamArn *smithy.Schema
-
-var GetShardIteratorInput_ShardId *smithy.Schema
-
-var GetShardIteratorInput_ShardIteratorType *smithy.Schema
-
-var GetShardIteratorInput_SequenceNumber *smithy.Schema
-
-var GetShardIteratorOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "GetShardIteratorOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetShardIteratorOutput_ShardIterator *smithy.Schema
-
-var ListStreamsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "ListStreamsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListStreamsInput_TableName *smithy.Schema
-
-var ListStreamsInput_Limit *smithy.Schema
-
-var ListStreamsInput_ExclusiveStartStreamArn *smithy.Schema
-
-var ListStreamsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.dynamodbstreams",
-	Name:      "ListStreamsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListStreamsOutput_Streams *smithy.Schema
-
-var ListStreamsOutput_LastEvaluatedStreamArn *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	_StringSetAttributeValue_member = _StringSetAttributeValue.AddMember("member", _StringAttributeValue)
-
-	_NumberSetAttributeValue_member = _NumberSetAttributeValue.AddMember("member", _NumberAttributeValue)
-
-	_BinarySetAttributeValue_member = _BinarySetAttributeValue.AddMember("member", _BinaryAttributeValue)
-
-	_MapAttributeValue_key = _MapAttributeValue.AddMember("key", _AttributeName)
-
-	_MapAttributeValue_value = _MapAttributeValue.AddMember("value", AttributeValue)
-
-	_ListAttributeValue_member = _ListAttributeValue.AddMember("member", AttributeValue)
-
-	AttributeValue_S = AttributeValue.AddMember("S", _StringAttributeValue)
-
-	AttributeValue_N = AttributeValue.AddMember("N", _NumberAttributeValue)
-
-	AttributeValue_B = AttributeValue.AddMember("B", _BinaryAttributeValue)
-
-	AttributeValue_SS = AttributeValue.AddMember("SS", _StringSetAttributeValue)
-
-	AttributeValue_NS = AttributeValue.AddMember("NS", _NumberSetAttributeValue)
-
-	AttributeValue_BS = AttributeValue.AddMember("BS", _BinarySetAttributeValue)
-
-	AttributeValue_M = AttributeValue.AddMember("M", _MapAttributeValue)
-
-	AttributeValue_L = AttributeValue.AddMember("L", _ListAttributeValue)
-
-	AttributeValue_NULL = AttributeValue.AddMember("NULL", _NullAttributeValue)
-
-	AttributeValue_BOOL = AttributeValue.AddMember("BOOL", _BooleanAttributeValue)
-
-	_AttributeMap_key = _AttributeMap.AddMember("key", _AttributeName)
-
-	_AttributeMap_value = _AttributeMap.AddMember("value", AttributeValue)
-
-	ExpiredIteratorException_message = ExpiredIteratorException.AddMember("message", _ErrorMessage)
-
-	Identity_PrincipalId = Identity.AddMember("PrincipalId", _String)
-
-	Identity_Type = Identity.AddMember("Type", _String)
-
-	InternalServerError_message = InternalServerError.AddMember("message", _ErrorMessage)
-
-	KeyType_HASH = KeyType.AddMember("HASH", smithyprelude.Unit)
-
-	KeyType_RANGE = KeyType.AddMember("RANGE", smithyprelude.Unit)
-
-	KeySchemaElement_AttributeName = KeySchemaElement.AddMember("AttributeName", _KeySchemaAttributeName)
-
-	KeySchemaElement_KeyType = KeySchemaElement.AddMember("KeyType", KeyType)
-
-	_KeySchema_member = _KeySchema.AddMember("member", KeySchemaElement)
-
-	LimitExceededException_message = LimitExceededException.AddMember("message", _ErrorMessage)
-
-	OperationType_INSERT = OperationType.AddMember("INSERT", smithyprelude.Unit)
-
-	OperationType_MODIFY = OperationType.AddMember("MODIFY", smithyprelude.Unit)
-
-	OperationType_REMOVE = OperationType.AddMember("REMOVE", smithyprelude.Unit)
-
-	StreamViewType_NEW_IMAGE = StreamViewType.AddMember("NEW_IMAGE", smithyprelude.Unit)
-
-	StreamViewType_OLD_IMAGE = StreamViewType.AddMember("OLD_IMAGE", smithyprelude.Unit)
-
-	StreamViewType_NEW_AND_OLD_IMAGES = StreamViewType.AddMember("NEW_AND_OLD_IMAGES", smithyprelude.Unit)
-
-	StreamViewType_KEYS_ONLY = StreamViewType.AddMember("KEYS_ONLY", smithyprelude.Unit)
-
-	StreamRecord_ApproximateCreationDateTime = StreamRecord.AddMember("ApproximateCreationDateTime", _Date)
-
-	StreamRecord_Keys = StreamRecord.AddMember("Keys", _AttributeMap)
-
-	StreamRecord_NewImage = StreamRecord.AddMember("NewImage", _AttributeMap)
-
-	StreamRecord_OldImage = StreamRecord.AddMember("OldImage", _AttributeMap)
-
-	StreamRecord_SequenceNumber = StreamRecord.AddMember("SequenceNumber", _SequenceNumber)
-
-	StreamRecord_SizeBytes = StreamRecord.AddMember("SizeBytes", _PositiveLongObject)
-
-	StreamRecord_StreamViewType = StreamRecord.AddMember("StreamViewType", StreamViewType)
-
-	Record_eventID = Record.AddMember("eventID", _String)
-
-	Record_eventName = Record.AddMember("eventName", OperationType)
-
-	Record_eventVersion = Record.AddMember("eventVersion", _String)
-
-	Record_eventSource = Record.AddMember("eventSource", _String)
-
-	Record_awsRegion = Record.AddMember("awsRegion", _String)
-
-	Record_dynamodb = Record.AddMember("dynamodb", StreamRecord)
-
-	Record_userIdentity = Record.AddMember("userIdentity", Identity)
-
-	_RecordList_member = _RecordList.AddMember("member", Record)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", _ErrorMessage)
-
-	SequenceNumberRange_StartingSequenceNumber = SequenceNumberRange.AddMember("StartingSequenceNumber", _SequenceNumber)
-
-	SequenceNumberRange_EndingSequenceNumber = SequenceNumberRange.AddMember("EndingSequenceNumber", _SequenceNumber)
-
-	Shard_ShardId = Shard.AddMember("ShardId", _ShardId)
-
-	Shard_SequenceNumberRange = Shard.AddMember("SequenceNumberRange", SequenceNumberRange)
-
-	Shard_ParentShardId = Shard.AddMember("ParentShardId", _ShardId)
-
-	_ShardDescriptionList_member = _ShardDescriptionList.AddMember("member", Shard)
-
-	ShardFilterType_CHILD_SHARDS = ShardFilterType.AddMember("CHILD_SHARDS", smithyprelude.Unit)
-
-	ShardFilter_Type = ShardFilter.AddMember("Type", ShardFilterType)
-
-	ShardFilter_ShardId = ShardFilter.AddMember("ShardId", _ShardId)
-
-	ShardIteratorType_TRIM_HORIZON = ShardIteratorType.AddMember("TRIM_HORIZON", smithyprelude.Unit)
-
-	ShardIteratorType_LATEST = ShardIteratorType.AddMember("LATEST", smithyprelude.Unit)
-
-	ShardIteratorType_AT_SEQUENCE_NUMBER = ShardIteratorType.AddMember("AT_SEQUENCE_NUMBER", smithyprelude.Unit)
-
-	ShardIteratorType_AFTER_SEQUENCE_NUMBER = ShardIteratorType.AddMember("AFTER_SEQUENCE_NUMBER", smithyprelude.Unit)
-
-	Stream_StreamArn = Stream.AddMember("StreamArn", _StreamArn)
-
-	Stream_TableName = Stream.AddMember("TableName", _TableName)
-
-	Stream_StreamLabel = Stream.AddMember("StreamLabel", _String)
-
-	StreamStatus_ENABLING = StreamStatus.AddMember("ENABLING", smithyprelude.Unit)
-
-	StreamStatus_ENABLED = StreamStatus.AddMember("ENABLED", smithyprelude.Unit)
-
-	StreamStatus_DISABLING = StreamStatus.AddMember("DISABLING", smithyprelude.Unit)
-
-	StreamStatus_DISABLED = StreamStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	StreamDescription_StreamArn = StreamDescription.AddMember("StreamArn", _StreamArn)
-
-	StreamDescription_StreamLabel = StreamDescription.AddMember("StreamLabel", _String)
-
-	StreamDescription_StreamStatus = StreamDescription.AddMember("StreamStatus", StreamStatus)
-
-	StreamDescription_StreamViewType = StreamDescription.AddMember("StreamViewType", StreamViewType)
-
-	StreamDescription_CreationRequestDateTime = StreamDescription.AddMember("CreationRequestDateTime", _Date)
-
-	StreamDescription_TableName = StreamDescription.AddMember("TableName", _TableName)
-
-	StreamDescription_KeySchema = StreamDescription.AddMember("KeySchema", _KeySchema)
-
-	StreamDescription_Shards = StreamDescription.AddMember("Shards", _ShardDescriptionList)
-
-	StreamDescription_LastEvaluatedShardId = StreamDescription.AddMember("LastEvaluatedShardId", _ShardId)
-
-	_StreamList_member = _StreamList.AddMember("member", Stream)
-
-	TrimmedDataAccessException_message = TrimmedDataAccessException.AddMember("message", _ErrorMessage)
-
-	DescribeStreamInput_StreamArn = DescribeStreamInput.AddMember("StreamArn", _StreamArn)
-
-	DescribeStreamInput_Limit = DescribeStreamInput.AddMember("Limit", _PositiveIntegerObject)
-
-	DescribeStreamInput_ExclusiveStartShardId = DescribeStreamInput.AddMember("ExclusiveStartShardId", _ShardId)
-
-	DescribeStreamInput_ShardFilter = DescribeStreamInput.AddMember("ShardFilter", ShardFilter)
-
-	DescribeStreamOutput_StreamDescription = DescribeStreamOutput.AddMember("StreamDescription", StreamDescription)
-
-	GetRecordsInput_ShardIterator = GetRecordsInput.AddMember("ShardIterator", _ShardIterator)
-
-	GetRecordsInput_Limit = GetRecordsInput.AddMember("Limit", _PositiveIntegerObject)
-
-	GetRecordsOutput_Records = GetRecordsOutput.AddMember("Records", _RecordList)
-
-	GetRecordsOutput_NextShardIterator = GetRecordsOutput.AddMember("NextShardIterator", _ShardIterator)
-
-	GetShardIteratorInput_StreamArn = GetShardIteratorInput.AddMember("StreamArn", _StreamArn)
-
-	GetShardIteratorInput_ShardId = GetShardIteratorInput.AddMember("ShardId", _ShardId)
-
-	GetShardIteratorInput_ShardIteratorType = GetShardIteratorInput.AddMember("ShardIteratorType", ShardIteratorType)
-
-	GetShardIteratorInput_SequenceNumber = GetShardIteratorInput.AddMember("SequenceNumber", _SequenceNumber)
-
-	GetShardIteratorOutput_ShardIterator = GetShardIteratorOutput.AddMember("ShardIterator", _ShardIterator)
-
-	ListStreamsInput_TableName = ListStreamsInput.AddMember("TableName", _TableName)
-
-	ListStreamsInput_Limit = ListStreamsInput.AddMember("Limit", _PositiveIntegerObject)
-
-	ListStreamsInput_ExclusiveStartStreamArn = ListStreamsInput.AddMember("ExclusiveStartStreamArn", _StreamArn)
-
-	ListStreamsOutput_Streams = ListStreamsOutput.AddMember("Streams", _StreamList)
-
-	ListStreamsOutput_LastEvaluatedStreamArn = ListStreamsOutput.AddMember("LastEvaluatedStreamArn", _StreamArn)
-
+const ns = "com.amazonaws.dynamodbstreams"
+
+const (
+	kb = smithy.ShapeTypeBlob
+	kz = smithy.ShapeTypeBoolean
+	ke = smithy.ShapeTypeEnum
+	ki = smithy.ShapeTypeInteger
+	kL = smithy.ShapeTypeList
+	kl = smithy.ShapeTypeLong
+	kM = smithy.ShapeTypeMap
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+	kU = smithy.ShapeTypeUnion
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+func p(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: "smithy.api", Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var exELc,
+	ezZcx,
+	evonl,
+	egfaK,
+	evboW,
+	ehv3r, eAo2R, e3s5C,
+	eZPlI,
+	eVNik, eZ7HO, eC0q3, eeXLm, e45t4, edM2A, eKtkA, eIvSf, ep5Et, eKDKZ, e2kyu,
+	egvm9,
+	eVFRL, eHFkX,
+	e6AJu,
+	eLagr,
+	euPT3,
+	eFkoI, eDxxW,
+	euNQb, eQ2TJ, e5rw5,
+	ez2Rg, e0HNz,
+	eN5Mc, e2P8o,
+	e7EKo,
+	ehGU8, eJXcE, e7fep,
+	efzFe, ewI0F, e1SMI,
+	eeC8n, ejZ9s,
+	eWf0R, emb2h,
+	eKOk3, eRFMR, eckt1,
+	eibFU,
+	eVY3s,
+	euwHL, enCJV,
+	e4xjI, ezwsS, e5JFX, esg69,
+	eSuWc,
+	eU22B,
+	e9XKP, eSisA, eTDeV, e5cs3, e85iw, ewqmj, eHq4C, ejWgL,
+	exGZd, eTb3M,
+	evunP, ezfzD,
+	eumV2,
+	etMnQ, ePmVN, efzYX,
+	eabN7, ezzOq, eqs4Z, eAB1u,
+	eIv25, e8yeq,
+	ecQHN, eezt5, e4Od4,
+	e11sW, eKfto,
+	elDWB,
+	e4Sjp,
+	eu8nS, e9Miw, eJpqr, eqUe2, eNNdN, e3zcs,
+	e9qRu, eC5SY, e9F5P, eAU6I,
+	eUMww,
+	eqDWl, efJp3, eKYrV, ePryE, eNSiN, ezKA8, e890g, eJ7vB, euCIt, e7hAS,
+	eWK4S, eYrTe,
+	emNOi, edfYG, ejuUN, eaR73, ehXTy, eR4KC, eLdqC, e3N7j,
+	esRad, eglGe, eJz5y, eRvue, e8v6H,
+	ezgmS, eEjSv, eSXpr, evicr, ebTag,
+	eLdlk,
+	ekobQ,
+	eEiFK, emYP7,
+	eOEXD,
+	enIVj,
+	ep2Mn, e1mLF,
+	eazKZ, e7iOI, eWC91, eErW1, eGdmQ,
+	eH7JV, eX3Q2,
+	eb49I, eDxSy, eyZSm,
+	etajL, eCQkW, eCUQx,
+	e4Ain, e4Laz, e16dl, e9AfD, epJtl, es0tM,
+	efQG1, e2FwR,
+	ebjUf, er7KU, e02EO, eLv16,
+	eBdgZ, e6nfy, eu6u0 smithy.SchemaExtensions
+
+var ixELc = n("DescribeStream")
+var izZcx = n("GetRecords")
+var ivonl = n("GetShardIterator")
+var igfaK = n("ListStreams")
+var ivboW = n("DynamoDBStreams_20120810")
+var ihv3r = n("AttributeMap")
+var iZPlI = n("AttributeName")
+var iVNik = n("AttributeValue")
+var igvm9 = n("BinaryAttributeValue")
+var iVFRL = n("BinarySetAttributeValue")
+var i6AJu = n("BooleanAttributeValue")
+var iLagr = n("Date")
+var iuPT3 = n("ErrorMessage")
+var iFkoI = n("ExpiredIteratorException")
+var iuNQb = n("Identity")
+var iz2Rg = n("InternalServerError")
+var iN5Mc = n("KeySchema")
+var i7EKo = n("KeySchemaAttributeName")
+var ihGU8 = n("KeySchemaElement")
+var ifzFe = n("KeyType")
+var ieC8n = n("LimitExceededException")
+var iWf0R = n("ListAttributeValue")
+var iKOk3 = n("MapAttributeValue")
+var iibFU = n("NullAttributeValue")
+var iVY3s = n("NumberAttributeValue")
+var iuwHL = n("NumberSetAttributeValue")
+var i4xjI = n("OperationType")
+var iSuWc = n("PositiveIntegerObject")
+var iU22B = n("PositiveLongObject")
+var i9XKP = n("Record")
+var ixGZd = n("RecordList")
+var ivunP = n("ResourceNotFoundException")
+var iumV2 = n("SequenceNumber")
+var itMnQ = n("SequenceNumberRange")
+var iabN7 = n("Shard")
+var iIv25 = n("ShardDescriptionList")
+var icQHN = n("ShardFilter")
+var i11sW = n("ShardFilterType")
+var ilDWB = n("ShardId")
+var i4Sjp = n("ShardIterator")
+var iu8nS = n("ShardIteratorType")
+var i9qRu = n("Stream")
+var iUMww = n("StreamArn")
+var iqDWl = n("StreamDescription")
+var iWK4S = n("StreamList")
+var imNOi = n("StreamRecord")
+var isRad = n("StreamStatus")
+var izgmS = n("StreamViewType")
+var iLdlk = n("String")
+var ikobQ = n("StringAttributeValue")
+var iEiFK = n("StringSetAttributeValue")
+var iOEXD = n("TableName")
+var inIVj = n("Timestamp")
+var ip2Mn = n("TrimmedDataAccessException")
+var iazKZ = n("DescribeStreamInput")
+var iH7JV = n("DescribeStreamOutput")
+var ib49I = n("GetRecordsInput")
+var itajL = n("GetRecordsOutput")
+var i4Ain = n("GetShardIteratorInput")
+var ifQG1 = n("GetShardIteratorOutput")
+var ibjUf = n("ListStreamsInput")
+var iBdgZ = n("ListStreamsOutput")
+var pUnit = p("Unit")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.XMLNamespace{URI: "http://dynamodb.amazonaws.com/doc/2012-08-10/"}}, DirectMask: 0x8000}
+var t2 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t3 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.ContextParam{}}, DirectMask: 0x1000}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.ContextParam{}}, DirectMask: 0x1000}
+
+var mhv3r = l(&sAo2R, &s3s5C)
+var mVNik = lh(&hVNik, &sZ7HO, &sC0q3, &seXLm, &s45t4, &sdM2A, &sKtkA, &sIvSf, &sp5Et, &sKDKZ, &s2kyu)
+var mVFRL = l(&sHFkX)
+var mFkoI = l(&sDxxW)
+var muNQb = l(&sQ2TJ, &s5rw5)
+var mz2Rg = l(&s0HNz)
+var mN5Mc = l(&s2P8o)
+var mhGU8 = l(&sJXcE, &s7fep)
+var mfzFe = l(&swI0F, &s1SMI)
+var meC8n = l(&sjZ9s)
+var mWf0R = l(&smb2h)
+var mKOk3 = l(&sRFMR, &sckt1)
+var muwHL = l(&snCJV)
+var m4xjI = l(&szwsS, &s5JFX, &ssg69)
+var m9XKP = l(&sSisA, &sTDeV, &s5cs3, &s85iw, &swqmj, &sHq4C, &sjWgL)
+var mxGZd = l(&sTb3M)
+var mvunP = l(&szfzD)
+var mtMnQ = l(&sPmVN, &sfzYX)
+var mabN7 = l(&szzOq, &sqs4Z, &sAB1u)
+var mIv25 = l(&s8yeq)
+var mcQHN = l(&sezt5, &s4Od4)
+var m11sW = l(&sKfto)
+var mu8nS = l(&s9Miw, &sJpqr, &sqUe2, &sNNdN, &s3zcs)
+var m9qRu = l(&sC5SY, &s9F5P, &sAU6I)
+var mqDWl = lh(&hqDWl, &sfJp3, &sKYrV, &sPryE, &sNSiN, &szKA8, &s890g, &sJ7vB, &suCIt, &s7hAS)
+var mWK4S = l(&sYrTe)
+var mmNOi = l(&sdfYG, &sjuUN, &saR73, &shXTy, &sR4KC, &sLdqC, &s3N7j)
+var msRad = l(&sglGe, &sJz5y, &sRvue, &s8v6H)
+var mzgmS = l(&sEjSv, &sSXpr, &svicr, &sbTag)
+var mEiFK = l(&smYP7)
+var mp2Mn = l(&s1mLF)
+var mazKZ = l(&s7iOI, &sWC91, &sErW1, &sGdmQ)
+var mH7JV = l(&sX3Q2)
+var mb49I = l(&sDxSy, &syZSm)
+var mtajL = l(&sCQkW, &sCUQx)
+var m4Ain = l(&s4Laz, &s16dl, &s9AfD, &spJtl, &ss0tM)
+var mfQG1 = l(&s2FwR)
+var mbjUf = l(&sr7KU, &s02EO, &sLv16)
+var mBdgZ = l(&s6nfy, &su6u0)
+
+var hVNik = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	9, 6, 10, 4, 0, 0, 8, 7, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0,
+	0, 0, 2, 0, 0, 0, 3, 0,
+}}
+var hqDWl = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	3, 0, 0, 9, 7, 0, 0, 0, 4, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 5, 0, 0, 6, 0,
+	0, 0, 0, 0, 0, 0, 8, 0,
+}}
+
+var sxELc = s(&ixELc, nil, nil, kO, &exELc)
+var szZcx = s(&izZcx, nil, nil, kO, &ezZcx)
+var svonl = s(&ivonl, nil, nil, kO, &evonl)
+var sgfaK = s(&igfaK, nil, nil, kO, &egfaK)
+var svboW = s(&ivboW, nil, &t1, kV, &evboW)
+var shv3r = s(&ihv3r, &mhv3r, nil, kM, &ehv3r)
+var sAo2R = f("key", &iZPlI, nil, nil, ks, &eAo2R)
+var s3s5C = f("value", &iVNik, &mVNik, nil, kU, &e3s5C)
+var sZPlI = s(&iZPlI, nil, nil, ks, &eZPlI)
+var sVNik = s(&iVNik, &mVNik, nil, kU, &eVNik)
+var sZ7HO = f("S", &ikobQ, nil, nil, ks, &eZ7HO)
+var sC0q3 = f("N", &iVY3s, nil, nil, ks, &eC0q3)
+var seXLm = f("B", &igvm9, nil, nil, kb, &eeXLm)
+var s45t4 = f("SS", &iEiFK, &mEiFK, nil, kL, &e45t4)
+var sdM2A = f("NS", &iuwHL, &muwHL, nil, kL, &edM2A)
+var sKtkA = f("BS", &iVFRL, &mVFRL, nil, kL, &eKtkA)
+var sIvSf = f("M", &iKOk3, &mKOk3, nil, kM, &eIvSf)
+var sp5Et = f("L", &iWf0R, &mWf0R, nil, kL, &ep5Et)
+var sKDKZ = f("NULL", &iibFU, nil, nil, kz, &eKDKZ)
+var s2kyu = f("BOOL", &i6AJu, nil, nil, kz, &e2kyu)
+var sgvm9 = s(&igvm9, nil, nil, kb, &egvm9)
+var sVFRL = s(&iVFRL, &mVFRL, nil, kL, &eVFRL)
+var sHFkX = f("member", &igvm9, nil, nil, kb, &eHFkX)
+var s6AJu = s(&i6AJu, nil, nil, kz, &e6AJu)
+var sLagr = s(&iLagr, nil, nil, kt, &eLagr)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var sFkoI = s(&iFkoI, &mFkoI, &t2, kT, &eFkoI)
+var sDxxW = f("message", &iuPT3, nil, nil, ks, &eDxxW)
+var suNQb = s(&iuNQb, &muNQb, nil, kT, &euNQb)
+var sQ2TJ = f("PrincipalId", &iLdlk, nil, nil, ks, &eQ2TJ)
+var s5rw5 = f("Type", &iLdlk, nil, nil, ks, &e5rw5)
+var sz2Rg = s(&iz2Rg, &mz2Rg, &t3, kT, &ez2Rg)
+var s0HNz = f("message", &iuPT3, nil, nil, ks, &e0HNz)
+var sN5Mc = s(&iN5Mc, &mN5Mc, nil, kL, &eN5Mc)
+var s2P8o = f("member", &ihGU8, &mhGU8, nil, kT, &e2P8o)
+var s7EKo = s(&i7EKo, nil, nil, ks, &e7EKo)
+var shGU8 = s(&ihGU8, &mhGU8, nil, kT, &ehGU8)
+var sJXcE = f("AttributeName", &i7EKo, nil, nil, ks, &eJXcE)
+var s7fep = f("KeyType", &ifzFe, &mfzFe, nil, ke, &e7fep)
+var sfzFe = s(&ifzFe, &mfzFe, nil, ke, &efzFe)
+var swI0F = f("HASH", &pUnit, nil, nil, kT, &ewI0F)
+var s1SMI = f("RANGE", &pUnit, nil, nil, kT, &e1SMI)
+var seC8n = s(&ieC8n, &meC8n, &t2, kT, &eeC8n)
+var sjZ9s = f("message", &iuPT3, nil, nil, ks, &ejZ9s)
+var sWf0R = s(&iWf0R, &mWf0R, nil, kL, &eWf0R)
+var smb2h = f("member", &iVNik, nil, nil, kU, &emb2h)
+var sKOk3 = s(&iKOk3, &mKOk3, nil, kM, &eKOk3)
+var sRFMR = f("key", &iZPlI, nil, nil, ks, &eRFMR)
+var sckt1 = f("value", &iVNik, nil, nil, kU, &eckt1)
+var sibFU = s(&iibFU, nil, nil, kz, &eibFU)
+var sVY3s = s(&iVY3s, nil, nil, ks, &eVY3s)
+var suwHL = s(&iuwHL, &muwHL, nil, kL, &euwHL)
+var snCJV = f("member", &iVY3s, nil, nil, ks, &enCJV)
+var s4xjI = s(&i4xjI, &m4xjI, nil, ke, &e4xjI)
+var szwsS = f("INSERT", &pUnit, nil, nil, kT, &ezwsS)
+var s5JFX = f("MODIFY", &pUnit, nil, nil, kT, &e5JFX)
+var ssg69 = f("REMOVE", &pUnit, nil, nil, kT, &esg69)
+var sSuWc = s(&iSuWc, nil, nil, ki, &eSuWc)
+var sU22B = s(&iU22B, nil, nil, kl, &eU22B)
+var s9XKP = s(&i9XKP, &m9XKP, nil, kT, &e9XKP)
+var sSisA = f("eventID", &iLdlk, nil, nil, ks, &eSisA)
+var sTDeV = f("eventName", &i4xjI, &m4xjI, nil, ke, &eTDeV)
+var s5cs3 = f("eventVersion", &iLdlk, nil, nil, ks, &e5cs3)
+var s85iw = f("eventSource", &iLdlk, nil, nil, ks, &e85iw)
+var swqmj = f("awsRegion", &iLdlk, nil, nil, ks, &ewqmj)
+var sHq4C = f("dynamodb", &imNOi, &mmNOi, nil, kT, &eHq4C)
+var sjWgL = f("userIdentity", &iuNQb, &muNQb, nil, kT, &ejWgL)
+var sxGZd = s(&ixGZd, &mxGZd, nil, kL, &exGZd)
+var sTb3M = f("member", &i9XKP, &m9XKP, nil, kT, &eTb3M)
+var svunP = s(&ivunP, &mvunP, &t2, kT, &evunP)
+var szfzD = f("message", &iuPT3, nil, nil, ks, &ezfzD)
+var sumV2 = s(&iumV2, nil, nil, ks, &eumV2)
+var stMnQ = s(&itMnQ, &mtMnQ, nil, kT, &etMnQ)
+var sPmVN = f("StartingSequenceNumber", &iumV2, nil, nil, ks, &ePmVN)
+var sfzYX = f("EndingSequenceNumber", &iumV2, nil, nil, ks, &efzYX)
+var sabN7 = s(&iabN7, &mabN7, nil, kT, &eabN7)
+var szzOq = f("ShardId", &ilDWB, nil, nil, ks, &ezzOq)
+var sqs4Z = f("SequenceNumberRange", &itMnQ, &mtMnQ, nil, kT, &eqs4Z)
+var sAB1u = f("ParentShardId", &ilDWB, nil, nil, ks, &eAB1u)
+var sIv25 = s(&iIv25, &mIv25, nil, kL, &eIv25)
+var s8yeq = f("member", &iabN7, &mabN7, nil, kT, &e8yeq)
+var scQHN = s(&icQHN, &mcQHN, nil, kT, &ecQHN)
+var sezt5 = f("Type", &i11sW, &m11sW, nil, ke, &eezt5)
+var s4Od4 = f("ShardId", &ilDWB, nil, nil, ks, &e4Od4)
+var s11sW = s(&i11sW, &m11sW, nil, ke, &e11sW)
+var sKfto = f("CHILD_SHARDS", &pUnit, nil, nil, kT, &eKfto)
+var slDWB = s(&ilDWB, nil, nil, ks, &elDWB)
+var s4Sjp = s(&i4Sjp, nil, nil, ks, &e4Sjp)
+var su8nS = s(&iu8nS, &mu8nS, nil, ke, &eu8nS)
+var s9Miw = f("TRIM_HORIZON", &pUnit, nil, nil, kT, &e9Miw)
+var sJpqr = f("LATEST", &pUnit, nil, nil, kT, &eJpqr)
+var sqUe2 = f("AT_SEQUENCE_NUMBER", &pUnit, nil, nil, kT, &eqUe2)
+var sNNdN = f("AFTER_SEQUENCE_NUMBER", &pUnit, nil, nil, kT, &eNNdN)
+var s3zcs = f("AT_TIMESTAMP", &pUnit, nil, nil, kT, &e3zcs)
+var s9qRu = s(&i9qRu, &m9qRu, nil, kT, &e9qRu)
+var sC5SY = f("StreamArn", &iUMww, nil, nil, ks, &eC5SY)
+var s9F5P = f("TableName", &iOEXD, nil, nil, ks, &e9F5P)
+var sAU6I = f("StreamLabel", &iLdlk, nil, nil, ks, &eAU6I)
+var sUMww = s(&iUMww, nil, nil, ks, &eUMww)
+var sqDWl = s(&iqDWl, &mqDWl, nil, kT, &eqDWl)
+var sfJp3 = f("StreamArn", &iUMww, nil, nil, ks, &efJp3)
+var sKYrV = f("StreamLabel", &iLdlk, nil, nil, ks, &eKYrV)
+var sPryE = f("StreamStatus", &isRad, &msRad, nil, ke, &ePryE)
+var sNSiN = f("StreamViewType", &izgmS, &mzgmS, nil, ke, &eNSiN)
+var szKA8 = f("CreationRequestDateTime", &iLagr, nil, nil, kt, &ezKA8)
+var s890g = f("TableName", &iOEXD, nil, nil, ks, &e890g)
+var sJ7vB = f("KeySchema", &iN5Mc, &mN5Mc, nil, kL, &eJ7vB)
+var suCIt = f("Shards", &iIv25, &mIv25, nil, kL, &euCIt)
+var s7hAS = f("LastEvaluatedShardId", &ilDWB, nil, nil, ks, &e7hAS)
+var sWK4S = s(&iWK4S, &mWK4S, nil, kL, &eWK4S)
+var sYrTe = f("member", &i9qRu, &m9qRu, nil, kT, &eYrTe)
+var smNOi = s(&imNOi, &mmNOi, nil, kT, &emNOi)
+var sdfYG = f("ApproximateCreationDateTime", &iLagr, nil, nil, kt, &edfYG)
+var sjuUN = f("Keys", &ihv3r, &mhv3r, nil, kM, &ejuUN)
+var saR73 = f("NewImage", &ihv3r, &mhv3r, nil, kM, &eaR73)
+var shXTy = f("OldImage", &ihv3r, &mhv3r, nil, kM, &ehXTy)
+var sR4KC = f("SequenceNumber", &iumV2, nil, nil, ks, &eR4KC)
+var sLdqC = f("SizeBytes", &iU22B, nil, nil, kl, &eLdqC)
+var s3N7j = f("StreamViewType", &izgmS, &mzgmS, nil, ke, &e3N7j)
+var ssRad = s(&isRad, &msRad, nil, ke, &esRad)
+var sglGe = f("ENABLING", &pUnit, nil, nil, kT, &eglGe)
+var sJz5y = f("ENABLED", &pUnit, nil, nil, kT, &eJz5y)
+var sRvue = f("DISABLING", &pUnit, nil, nil, kT, &eRvue)
+var s8v6H = f("DISABLED", &pUnit, nil, nil, kT, &e8v6H)
+var szgmS = s(&izgmS, &mzgmS, nil, ke, &ezgmS)
+var sEjSv = f("NEW_IMAGE", &pUnit, nil, nil, kT, &eEjSv)
+var sSXpr = f("OLD_IMAGE", &pUnit, nil, nil, kT, &eSXpr)
+var svicr = f("NEW_AND_OLD_IMAGES", &pUnit, nil, nil, kT, &evicr)
+var sbTag = f("KEYS_ONLY", &pUnit, nil, nil, kT, &ebTag)
+var sLdlk = s(&iLdlk, nil, nil, ks, &eLdlk)
+var skobQ = s(&ikobQ, nil, nil, ks, &ekobQ)
+var sEiFK = s(&iEiFK, &mEiFK, nil, kL, &eEiFK)
+var smYP7 = f("member", &ikobQ, nil, nil, ks, &emYP7)
+var sOEXD = s(&iOEXD, nil, nil, ks, &eOEXD)
+var snIVj = s(&inIVj, nil, nil, kt, &enIVj)
+var sp2Mn = s(&ip2Mn, &mp2Mn, &t2, kT, &ep2Mn)
+var s1mLF = f("message", &iuPT3, nil, nil, ks, &e1mLF)
+var sazKZ = s(&iazKZ, &mazKZ, nil, kT, &eazKZ)
+var s7iOI = f("StreamArn", &iUMww, nil, &t4, ks, &e7iOI)
+var sWC91 = f("Limit", &iSuWc, nil, nil, ki, &eWC91)
+var sErW1 = f("ExclusiveStartShardId", &ilDWB, nil, nil, ks, &eErW1)
+var sGdmQ = f("ShardFilter", &icQHN, &mcQHN, nil, kT, &eGdmQ)
+var sH7JV = s(&iH7JV, &mH7JV, nil, kT, &eH7JV)
+var sX3Q2 = f("StreamDescription", &iqDWl, &mqDWl, nil, kT, &eX3Q2)
+var sb49I = s(&ib49I, &mb49I, nil, kT, &eb49I)
+var sDxSy = f("ShardIterator", &i4Sjp, nil, &t5, ks, &eDxSy)
+var syZSm = f("Limit", &iSuWc, nil, nil, ki, &eyZSm)
+var stajL = s(&itajL, &mtajL, nil, kT, &etajL)
+var sCQkW = f("Records", &ixGZd, &mxGZd, nil, kL, &eCQkW)
+var sCUQx = f("NextShardIterator", &i4Sjp, nil, nil, ks, &eCUQx)
+var s4Ain = s(&i4Ain, &m4Ain, nil, kT, &e4Ain)
+var s4Laz = f("StreamArn", &iUMww, nil, &t4, ks, &e4Laz)
+var s16dl = f("ShardId", &ilDWB, nil, nil, ks, &e16dl)
+var s9AfD = f("ShardIteratorType", &iu8nS, &mu8nS, nil, ke, &e9AfD)
+var spJtl = f("SequenceNumber", &iumV2, nil, nil, ks, &epJtl)
+var ss0tM = f("Timestamp", &inIVj, nil, nil, kt, &es0tM)
+var sfQG1 = s(&ifQG1, &mfQG1, nil, kT, &efQG1)
+var s2FwR = f("ShardIterator", &i4Sjp, nil, nil, ks, &e2FwR)
+var sbjUf = s(&ibjUf, &mbjUf, nil, kT, &ebjUf)
+var sr7KU = f("TableName", &iOEXD, nil, nil, ks, &er7KU)
+var s02EO = f("Limit", &iSuWc, nil, nil, ki, &e02EO)
+var sLv16 = f("ExclusiveStartStreamArn", &iUMww, nil, nil, ks, &eLv16)
+var sBdgZ = s(&iBdgZ, &mBdgZ, nil, kT, &eBdgZ)
+var s6nfy = f("Streams", &iWK4S, &mWK4S, nil, kL, &e6nfy)
+var su6u0 = f("LastEvaluatedStreamArn", &iUMww, nil, nil, ks, &eu6u0)
+
+// Members of recursive shapes would make the variables' initializers refer to
+// each other in a cycle, which Go rejects, so they are completed here.
+func init() {
+	smb2h = f("member", &iVNik, &mVNik, nil, kU, &emb2h)
+	sckt1 = f("value", &iVNik, &mVNik, nil, kU, &eckt1)
+}
+
+var DescribeStream = &sxELc
+
+var GetRecords = &szZcx
+
+var GetShardIterator = &svonl
+
+var ListStreams = &sgfaK
+
+var _DynamoDBStreams_20120810 = &svboW
+
+var _AttributeMap = &shv3r
+var _AttributeMap_key = &sAo2R
+var _AttributeMap_value = &s3s5C
+
+var _AttributeName = &sZPlI
+
+var AttributeValue = &sVNik
+var AttributeValue_S = &sZ7HO
+var AttributeValue_N = &sC0q3
+var AttributeValue_B = &seXLm
+var AttributeValue_SS = &s45t4
+var AttributeValue_NS = &sdM2A
+var AttributeValue_BS = &sKtkA
+var AttributeValue_M = &sIvSf
+var AttributeValue_L = &sp5Et
+var AttributeValue_NULL = &sKDKZ
+var AttributeValue_BOOL = &s2kyu
+
+var _BinaryAttributeValue = &sgvm9
+
+var _BinarySetAttributeValue = &sVFRL
+var _BinarySetAttributeValue_member = &sHFkX
+
+var _BooleanAttributeValue = &s6AJu
+
+var _Date = &sLagr
+
+var _ErrorMessage = &suPT3
+
+var ExpiredIteratorException = &sFkoI
+var ExpiredIteratorException_message = &sDxxW
+
+var Identity = &suNQb
+var Identity_PrincipalId = &sQ2TJ
+var Identity_Type = &s5rw5
+
+var InternalServerError = &sz2Rg
+var InternalServerError_message = &s0HNz
+
+var _KeySchema = &sN5Mc
+var _KeySchema_member = &s2P8o
+
+var _KeySchemaAttributeName = &s7EKo
+
+var KeySchemaElement = &shGU8
+var KeySchemaElement_AttributeName = &sJXcE
+var KeySchemaElement_KeyType = &s7fep
+
+var KeyType = &sfzFe
+var KeyType_HASH = &swI0F
+var KeyType_RANGE = &s1SMI
+
+var LimitExceededException = &seC8n
+var LimitExceededException_message = &sjZ9s
+
+var _ListAttributeValue = &sWf0R
+var _ListAttributeValue_member = &smb2h
+
+var _MapAttributeValue = &sKOk3
+var _MapAttributeValue_key = &sRFMR
+var _MapAttributeValue_value = &sckt1
+
+var _NullAttributeValue = &sibFU
+
+var _NumberAttributeValue = &sVY3s
+
+var _NumberSetAttributeValue = &suwHL
+var _NumberSetAttributeValue_member = &snCJV
+
+var OperationType = &s4xjI
+var OperationType_INSERT = &szwsS
+var OperationType_MODIFY = &s5JFX
+var OperationType_REMOVE = &ssg69
+
+var _PositiveIntegerObject = &sSuWc
+
+var _PositiveLongObject = &sU22B
+
+var Record = &s9XKP
+var Record_eventID = &sSisA
+var Record_eventName = &sTDeV
+var Record_eventVersion = &s5cs3
+var Record_eventSource = &s85iw
+var Record_awsRegion = &swqmj
+var Record_dynamodb = &sHq4C
+var Record_userIdentity = &sjWgL
+
+var _RecordList = &sxGZd
+var _RecordList_member = &sTb3M
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var _SequenceNumber = &sumV2
+
+var SequenceNumberRange = &stMnQ
+var SequenceNumberRange_StartingSequenceNumber = &sPmVN
+var SequenceNumberRange_EndingSequenceNumber = &sfzYX
+
+var Shard = &sabN7
+var Shard_ShardId = &szzOq
+var Shard_SequenceNumberRange = &sqs4Z
+var Shard_ParentShardId = &sAB1u
+
+var _ShardDescriptionList = &sIv25
+var _ShardDescriptionList_member = &s8yeq
+
+var ShardFilter = &scQHN
+var ShardFilter_Type = &sezt5
+var ShardFilter_ShardId = &s4Od4
+
+var ShardFilterType = &s11sW
+var ShardFilterType_CHILD_SHARDS = &sKfto
+
+var _ShardId = &slDWB
+
+var _ShardIterator = &s4Sjp
+
+var ShardIteratorType = &su8nS
+var ShardIteratorType_TRIM_HORIZON = &s9Miw
+var ShardIteratorType_LATEST = &sJpqr
+var ShardIteratorType_AT_SEQUENCE_NUMBER = &sqUe2
+var ShardIteratorType_AFTER_SEQUENCE_NUMBER = &sNNdN
+var ShardIteratorType_AT_TIMESTAMP = &s3zcs
+
+var Stream = &s9qRu
+var Stream_StreamArn = &sC5SY
+var Stream_TableName = &s9F5P
+var Stream_StreamLabel = &sAU6I
+
+var _StreamArn = &sUMww
+
+var StreamDescription = &sqDWl
+var StreamDescription_StreamArn = &sfJp3
+var StreamDescription_StreamLabel = &sKYrV
+var StreamDescription_StreamStatus = &sPryE
+var StreamDescription_StreamViewType = &sNSiN
+var StreamDescription_CreationRequestDateTime = &szKA8
+var StreamDescription_TableName = &s890g
+var StreamDescription_KeySchema = &sJ7vB
+var StreamDescription_Shards = &suCIt
+var StreamDescription_LastEvaluatedShardId = &s7hAS
+
+var _StreamList = &sWK4S
+var _StreamList_member = &sYrTe
+
+var StreamRecord = &smNOi
+var StreamRecord_ApproximateCreationDateTime = &sdfYG
+var StreamRecord_Keys = &sjuUN
+var StreamRecord_NewImage = &saR73
+var StreamRecord_OldImage = &shXTy
+var StreamRecord_SequenceNumber = &sR4KC
+var StreamRecord_SizeBytes = &sLdqC
+var StreamRecord_StreamViewType = &s3N7j
+
+var StreamStatus = &ssRad
+var StreamStatus_ENABLING = &sglGe
+var StreamStatus_ENABLED = &sJz5y
+var StreamStatus_DISABLING = &sRvue
+var StreamStatus_DISABLED = &s8v6H
+
+var StreamViewType = &szgmS
+var StreamViewType_NEW_IMAGE = &sEjSv
+var StreamViewType_OLD_IMAGE = &sSXpr
+var StreamViewType_NEW_AND_OLD_IMAGES = &svicr
+var StreamViewType_KEYS_ONLY = &sbTag
+
+var _String = &sLdlk
+
+var _StringAttributeValue = &skobQ
+
+var _StringSetAttributeValue = &sEiFK
+var _StringSetAttributeValue_member = &smYP7
+
+var _TableName = &sOEXD
+
+var _Timestamp = &snIVj
+
+var TrimmedDataAccessException = &sp2Mn
+var TrimmedDataAccessException_message = &s1mLF
+
+var DescribeStreamInput = &sazKZ
+var DescribeStreamInput_StreamArn = &s7iOI
+var DescribeStreamInput_Limit = &sWC91
+var DescribeStreamInput_ExclusiveStartShardId = &sErW1
+var DescribeStreamInput_ShardFilter = &sGdmQ
+
+var DescribeStreamOutput = &sH7JV
+var DescribeStreamOutput_StreamDescription = &sX3Q2
+
+var GetRecordsInput = &sb49I
+var GetRecordsInput_ShardIterator = &sDxSy
+var GetRecordsInput_Limit = &syZSm
+
+var GetRecordsOutput = &stajL
+var GetRecordsOutput_Records = &sCQkW
+var GetRecordsOutput_NextShardIterator = &sCUQx
+
+var GetShardIteratorInput = &s4Ain
+var GetShardIteratorInput_StreamArn = &s4Laz
+var GetShardIteratorInput_ShardId = &s16dl
+var GetShardIteratorInput_ShardIteratorType = &s9AfD
+var GetShardIteratorInput_SequenceNumber = &spJtl
+var GetShardIteratorInput_Timestamp = &ss0tM
+
+var GetShardIteratorOutput = &sfQG1
+var GetShardIteratorOutput_ShardIterator = &s2FwR
+
+var ListStreamsInput = &sbjUf
+var ListStreamsInput_TableName = &sr7KU
+var ListStreamsInput_Limit = &s02EO
+var ListStreamsInput_ExclusiveStartStreamArn = &sLv16
+
+var ListStreamsOutput = &sBdgZ
+var ListStreamsOutput_Streams = &s6nfy
+var ListStreamsOutput_LastEvaluatedStreamArn = &su6u0
+
+var DynamoDBStreams_20120810 = &smithy.ServiceSchema{Schema: &svboW, Version: "2012-08-10"}

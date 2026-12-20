@@ -50,6 +50,13 @@ type PutBackupVaultNotificationsInput struct {
 	// This member is required.
 	SNSTopicArn *string
 
+	// The configuration for delivering file-level error reports to an Amazon S3
+	// bucket. A file-level error report lists the individual files that Backup could
+	// not back up or restore during a job.
+	//
+	// This parameter is supported only for local backup vaults.
+	ReportsInS3 *types.ReportsInS3Configuration
+
 	noSmithyDocumentSerde
 }
 
@@ -60,9 +67,16 @@ func (v *PutBackupVaultNotificationsInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *PutBackupVaultNotificationsInput) SerializeMembers(s smithy.ShapeSerializer) {
-	serializeBackupVaultEvents(s, schemas.PutBackupVaultNotificationsInput_BackupVaultEvents, v.BackupVaultEvents)
+	if v.BackupVaultEvents != nil {
+		serializeBackupVaultEvents(s, schemas.PutBackupVaultNotificationsInput_BackupVaultEvents, v.BackupVaultEvents)
+	}
 	if v.BackupVaultName != nil {
 		s.WriteString(schemas.PutBackupVaultNotificationsInput_BackupVaultName, *v.BackupVaultName)
+	}
+	if v.ReportsInS3 != nil {
+		s.WriteStruct(schemas.PutBackupVaultNotificationsInput_ReportsInS3)
+		v.ReportsInS3.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.SNSTopicArn != nil {
 		s.WriteString(schemas.PutBackupVaultNotificationsInput_SNSTopicArn, *v.SNSTopicArn)

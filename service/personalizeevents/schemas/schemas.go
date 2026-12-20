@@ -7,406 +7,392 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var PutActionInteractions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "PutActionInteractions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/action-interactions",
-	Code: 200})
-
-var PutActions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "PutActions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/actions",
-	Code: 200})
-
-var PutEvents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "PutEvents",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/events",
-	Code: 200})
-
-var PutItems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "PutItems",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/items",
-	Code: 200})
-
-var PutUsers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "PutUsers",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/users",
-	Code: 200})
-
-var _AmazonPersonalizeEvents = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "AmazonPersonalizeEvents",
-}, smithy.ShapeTypeService, 0)
-
-var AmazonPersonalizeEvents = smithy.NewServiceSchema(_AmazonPersonalizeEvents, "2018-03-22")
-
-var Action = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "Action",
-}, smithy.ShapeTypeStructure, 2)
-var Action_actionId *smithy.Schema
-
-var Action_properties *smithy.Schema
-
-var _ActionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "ActionId",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _ActionImpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "ActionImpression",
-}, smithy.ShapeTypeList, 1)
-var _ActionImpression_member *smithy.Schema
-
-var ActionInteraction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "ActionInteraction",
-}, smithy.ShapeTypeStructure, 9)
-var ActionInteraction_actionId *smithy.Schema
-
-var ActionInteraction_userId *smithy.Schema
-
-var ActionInteraction_sessionId *smithy.Schema
-
-var ActionInteraction_timestamp *smithy.Schema
-
-var ActionInteraction_eventType *smithy.Schema
-
-var ActionInteraction_eventId *smithy.Schema
-
-var ActionInteraction_recommendationId *smithy.Schema
-
-var ActionInteraction_impression *smithy.Schema
-
-var ActionInteraction_properties *smithy.Schema
-
-var _ActionInteractionsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "ActionInteractionsList",
-}, smithy.ShapeTypeList, 1)
-var _ActionInteractionsList_member *smithy.Schema
-
-var _ActionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "ActionList",
-}, smithy.ShapeTypeList, 1)
-var _ActionList_member *smithy.Schema
-
-var _Arn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "Arn",
-}, smithy.ShapeTypeString, 0)
-
-var _Date = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "Date",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var Event = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "Event",
-}, smithy.ShapeTypeStructure, 9, &smithytraits.Sensitive{})
-var Event_eventId *smithy.Schema
-
-var Event_eventType *smithy.Schema
-
-var Event_eventValue *smithy.Schema
-
-var Event_itemId *smithy.Schema
-
-var Event_properties *smithy.Schema
-
-var Event_sentAt *smithy.Schema
-
-var Event_recommendationId *smithy.Schema
-
-var Event_impression *smithy.Schema
-
-var Event_metricAttribution *smithy.Schema
-
-var _EventAttributionSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "EventAttributionSource",
-}, smithy.ShapeTypeString, 0)
-
-var _EventList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "EventList",
-}, smithy.ShapeTypeList, 1)
-var _EventList_member *smithy.Schema
-
-var _FloatType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "FloatType",
-}, smithy.ShapeTypeFloat, 0)
-
-var _Impression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "Impression",
-}, smithy.ShapeTypeList, 1)
-var _Impression_member *smithy.Schema
-
-var InvalidInputException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "InvalidInputException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 400})
-var InvalidInputException_message *smithy.Schema
-
-var Item = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "Item",
-}, smithy.ShapeTypeStructure, 2)
-var Item_itemId *smithy.Schema
-
-var Item_properties *smithy.Schema
-
-var _ItemId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "ItemId",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _ItemList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "ItemList",
-}, smithy.ShapeTypeList, 1)
-var _ItemList_member *smithy.Schema
-
-var MetricAttribution = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "MetricAttribution",
-}, smithy.ShapeTypeStructure, 1)
-var MetricAttribution_eventAttributionSource *smithy.Schema
-
-var _RecommendationId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "RecommendationId",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceInUseException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "ResourceInUseException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 409})
-var ResourceInUseException_message *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var _StringType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "StringType",
-}, smithy.ShapeTypeString, 0)
-
-var _SynthesizedJsonActionInteractionProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "SynthesizedJsonActionInteractionProperties",
-}, smithy.ShapeTypeString, 0, &smithytraits.MediaType{Type: "application/json"},
-
-	&smithytraits.Sensitive{})
-
-var _SynthesizedJsonActionProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "SynthesizedJsonActionProperties",
-}, smithy.ShapeTypeString, 0, &smithytraits.MediaType{Type: "application/json"},
-
-	&smithytraits.Sensitive{})
-
-var _SynthesizedJsonEventPropertiesJSON = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "SynthesizedJsonEventPropertiesJSON",
-}, smithy.ShapeTypeString, 0, &smithytraits.MediaType{Type: "application/json"},
-
-	&smithytraits.Sensitive{})
-
-var _SynthesizedJsonItemProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "SynthesizedJsonItemProperties",
-}, smithy.ShapeTypeString, 0, &smithytraits.MediaType{Type: "application/json"},
-
-	&smithytraits.Sensitive{})
-
-var _SynthesizedJsonUserProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "SynthesizedJsonUserProperties",
-}, smithy.ShapeTypeString, 0, &smithytraits.MediaType{Type: "application/json"},
-
-	&smithytraits.Sensitive{})
-
-var User = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "User",
-}, smithy.ShapeTypeStructure, 2)
-var User_userId *smithy.Schema
-
-var User_properties *smithy.Schema
-
-var _UserId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "UserId",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _UserList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "UserList",
-}, smithy.ShapeTypeList, 1)
-var _UserList_member *smithy.Schema
-
-var PutActionInteractionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "PutActionInteractionsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var PutActionInteractionsRequest_trackingId *smithy.Schema
-
-var PutActionInteractionsRequest_actionInteractions *smithy.Schema
-
-var PutActionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "PutActionsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var PutActionsRequest_datasetArn *smithy.Schema
-
-var PutActionsRequest_actions *smithy.Schema
-
-var PutEventsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "PutEventsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var PutEventsRequest_trackingId *smithy.Schema
-
-var PutEventsRequest_userId *smithy.Schema
-
-var PutEventsRequest_sessionId *smithy.Schema
-
-var PutEventsRequest_eventList *smithy.Schema
-
-var PutItemsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "PutItemsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var PutItemsRequest_datasetArn *smithy.Schema
-
-var PutItemsRequest_items *smithy.Schema
-
-var PutUsersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.personalizeevents",
-	Name:      "PutUsersRequest",
-}, smithy.ShapeTypeStructure, 2)
-var PutUsersRequest_datasetArn *smithy.Schema
-
-var PutUsersRequest_users *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	Action_actionId = Action.AddMember("actionId", _StringType)
-
-	Action_properties = Action.AddMember("properties", _SynthesizedJsonActionProperties)
-
-	_ActionImpression_member = _ActionImpression.AddMember("member", _ActionId)
-
-	ActionInteraction_actionId = ActionInteraction.AddMember("actionId", _ActionId)
-
-	ActionInteraction_userId = ActionInteraction.AddMember("userId", _UserId)
-
-	ActionInteraction_sessionId = ActionInteraction.AddMember("sessionId", _StringType)
-
-	ActionInteraction_timestamp = ActionInteraction.AddMember("timestamp", _Date)
-
-	ActionInteraction_eventType = ActionInteraction.AddMember("eventType", _StringType)
-
-	ActionInteraction_eventId = ActionInteraction.AddMember("eventId", _StringType)
-
-	ActionInteraction_recommendationId = ActionInteraction.AddMember("recommendationId", _RecommendationId)
-
-	ActionInteraction_impression = ActionInteraction.AddMember("impression", _ActionImpression)
-
-	ActionInteraction_properties = ActionInteraction.AddMember("properties", _SynthesizedJsonActionInteractionProperties)
-
-	_ActionInteractionsList_member = _ActionInteractionsList.AddMember("member", ActionInteraction)
-
-	_ActionList_member = _ActionList.AddMember("member", Action)
-
-	_Impression_member = _Impression.AddMember("member", _ItemId)
-
-	MetricAttribution_eventAttributionSource = MetricAttribution.AddMember("eventAttributionSource", _EventAttributionSource)
-
-	Event_eventId = Event.AddMember("eventId", _StringType)
-
-	Event_eventType = Event.AddMember("eventType", _StringType)
-
-	Event_eventValue = Event.AddMember("eventValue", _FloatType)
-
-	Event_itemId = Event.AddMember("itemId", _ItemId)
-
-	Event_properties = Event.AddMember("properties", _SynthesizedJsonEventPropertiesJSON)
-
-	Event_sentAt = Event.AddMember("sentAt", _Date)
-
-	Event_recommendationId = Event.AddMember("recommendationId", _RecommendationId)
-
-	Event_impression = Event.AddMember("impression", _Impression)
-
-	Event_metricAttribution = Event.AddMember("metricAttribution", MetricAttribution)
-
-	_EventList_member = _EventList.AddMember("member", Event)
-
-	InvalidInputException_message = InvalidInputException.AddMember("message", _ErrorMessage)
-
-	Item_itemId = Item.AddMember("itemId", _StringType)
-
-	Item_properties = Item.AddMember("properties", _SynthesizedJsonItemProperties)
-
-	_ItemList_member = _ItemList.AddMember("member", Item)
-
-	ResourceInUseException_message = ResourceInUseException.AddMember("message", _ErrorMessage)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", _ErrorMessage)
-
-	User_userId = User.AddMember("userId", _StringType)
-
-	User_properties = User.AddMember("properties", _SynthesizedJsonUserProperties)
-
-	_UserList_member = _UserList.AddMember("member", User)
-
-	PutActionInteractionsRequest_trackingId = PutActionInteractionsRequest.AddMember("trackingId", _StringType)
-
-	PutActionInteractionsRequest_actionInteractions = PutActionInteractionsRequest.AddMember("actionInteractions", _ActionInteractionsList)
-
-	PutActionsRequest_datasetArn = PutActionsRequest.AddMember("datasetArn", _Arn)
-
-	PutActionsRequest_actions = PutActionsRequest.AddMember("actions", _ActionList)
-
-	PutEventsRequest_trackingId = PutEventsRequest.AddMember("trackingId", _StringType)
-
-	PutEventsRequest_userId = PutEventsRequest.AddMember("userId", _UserId)
-
-	PutEventsRequest_sessionId = PutEventsRequest.AddMember("sessionId", _StringType)
-
-	PutEventsRequest_eventList = PutEventsRequest.AddMember("eventList", _EventList)
-
-	PutItemsRequest_datasetArn = PutItemsRequest.AddMember("datasetArn", _Arn)
-
-	PutItemsRequest_items = PutItemsRequest.AddMember("items", _ItemList)
-
-	PutUsersRequest_datasetArn = PutUsersRequest.AddMember("datasetArn", _Arn)
-
-	PutUsersRequest_users = PutUsersRequest.AddMember("users", _UserList)
-
+const ns = "com.amazonaws.personalizeevents"
+
+const (
+	kf = smithy.ShapeTypeFloat
+	kL = smithy.ShapeTypeList
+	kO = smithy.ShapeTypeOperation
+	kV = smithy.ShapeTypeService
+	ks = smithy.ShapeTypeString
+	kT = smithy.ShapeTypeStructure
+	kt = smithy.ShapeTypeTimestamp
+)
+
+func n(name string) smithy.ShapeName { return smithy.ShapeName{Namespace: ns, Name: name} }
+
+func s(id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
 }
+
+func f(member string, id *smithy.ShapeName, ms *smithy.SchemaMembers, ts *smithy.TraitSet, t smithy.ShapeType, e *smithy.SchemaExtensions) smithy.Schema {
+	return smithy.NewStaticSchema(smithy.StaticSchema{Member: member, ID: id, Members: ms, Traits: ts, Type: t, Ext: e})
+}
+
+func l(list ...*smithy.Schema) smithy.SchemaMembers { return smithy.SchemaMembers{List: list} }
+func lh(h *smithy.MemberHash, list ...*smithy.Schema) smithy.SchemaMembers {
+	return smithy.SchemaMembers{List: list, Hash: h}
+}
+
+var eRQGN,
+	eUkfn,
+	eMahm,
+	eggiM,
+	eQsni,
+	e3m1h,
+	ewjkT, ejxOl, eKw6M,
+	eGcjd,
+	ekHLp, e0qiT,
+	ettAe, ee93y, exqu3, eLTv2, e5JLr, ePR1T, eFrV0, eBPU1, eIOKN, eau6a,
+	e0rST, etZZs,
+	elTWH, e3IQv,
+	ec9eP,
+	eLagr,
+	euPT3,
+	eo44t, eZpSL, ed0RX, eoF0C, e3L2i, ejwx7, eLXZe, euxLj, esq21, eYG2O,
+	eCXbD,
+	erinv, eBhAA,
+	eGWSa,
+	eAp07, ekHDq,
+	eHciu, etWCw,
+	er3CN, enLRW, emxlS,
+	epCX9,
+	ec2F1, e6ORq,
+	eEuSW, egyMk,
+	eXqav,
+	eLBAp, esgjQ,
+	evunP, ezfzD,
+	eJAOs,
+	ejF6B,
+	efh67,
+	epD7N,
+	eVEYd,
+	eynKD,
+	ev4Z4, eRv2j, ezb7A,
+	eS4SE,
+	ePeUI, eqH6q,
+	e2i7V, eblCQ, eILRx,
+	eX5ow, eojAX, eeXpb,
+	eWB1J, epJG5, etv2p, eAmKQ, egvSH,
+	eck3v, elGJC, ea8zL,
+	erGam, esSxV, edbXb smithy.SchemaExtensions
+
+var iRQGN = n("PutActionInteractions")
+var iUkfn = n("PutActions")
+var iMahm = n("PutEvents")
+var iggiM = n("PutItems")
+var iQsni = n("PutUsers")
+var i3m1h = n("AmazonPersonalizeEvents")
+var iwjkT = n("Action")
+var iGcjd = n("ActionId")
+var ikHLp = n("ActionImpression")
+var ittAe = n("ActionInteraction")
+var i0rST = n("ActionInteractionsList")
+var ilTWH = n("ActionList")
+var ic9eP = n("Arn")
+var iLagr = n("Date")
+var iuPT3 = n("ErrorMessage")
+var io44t = n("Event")
+var iCXbD = n("EventAttributionSource")
+var irinv = n("EventList")
+var iGWSa = n("FloatType")
+var iAp07 = n("Impression")
+var iHciu = n("InvalidInputException")
+var ir3CN = n("Item")
+var ipCX9 = n("ItemId")
+var ic2F1 = n("ItemList")
+var iEuSW = n("MetricAttribution")
+var iXqav = n("RecommendationId")
+var iLBAp = n("ResourceInUseException")
+var ivunP = n("ResourceNotFoundException")
+var iJAOs = n("StringType")
+var ijF6B = n("SynthesizedJsonActionInteractionProperties")
+var ifh67 = n("SynthesizedJsonActionProperties")
+var ipD7N = n("SynthesizedJsonEventPropertiesJSON")
+var iVEYd = n("SynthesizedJsonItemProperties")
+var iynKD = n("SynthesizedJsonUserProperties")
+var iv4Z4 = n("User")
+var iS4SE = n("UserId")
+var iPeUI = n("UserList")
+var i2i7V = n("PutActionInteractionsRequest")
+var iX5ow = n("PutActionsRequest")
+var iWB1J = n("PutEventsRequest")
+var ick3v = n("PutItemsRequest")
+var irGam = n("PutUsersRequest")
+
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/action-interactions",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/actions",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/events",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/items",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/users",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x40100}
+
+var mwjkT = l(&sjxOl, &sKw6M)
+var mkHLp = l(&s0qiT)
+var mttAe = lh(&httAe, &se93y, &sxqu3, &sLTv2, &s5JLr, &sPR1T, &sFrV0, &sBPU1, &sIOKN, &sau6a)
+var m0rST = l(&stZZs)
+var mlTWH = l(&s3IQv)
+var mo44t = lh(&ho44t, &sZpSL, &sd0RX, &soF0C, &s3L2i, &sjwx7, &sLXZe, &suxLj, &ssq21, &sYG2O)
+var mrinv = l(&sBhAA)
+var mAp07 = l(&skHDq)
+var mHciu = l(&stWCw)
+var mr3CN = l(&snLRW, &smxlS)
+var mc2F1 = l(&s6ORq)
+var mEuSW = l(&sgyMk)
+var mLBAp = l(&ssgjQ)
+var mvunP = l(&szfzD)
+var mv4Z4 = l(&sRv2j, &szb7A)
+var mPeUI = l(&sqH6q)
+var m2i7V = l(&sblCQ, &sILRx)
+var mX5ow = l(&sojAX, &seXpb)
+var mWB1J = l(&spJG5, &stv2p, &sAmKQ, &sgvSH)
+var mck3v = l(&slGJC, &sa8zL)
+var mrGam = l(&ssSxV, &sdbXb)
+
+var httAe = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	0, 0, 0, 1, 0, 6, 0, 0, 3, 0, 0, 8, 0, 0, 5, 0, 0, 0, 4, 0, 0, 0, 7, 0,
+	0, 0, 9, 0, 0, 2, 0, 0,
+}}
+var ho44t = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	0, 0, 0, 0, 0, 9, 4, 0, 0, 0, 0, 0, 0, 8, 3, 2, 0, 0, 0, 5, 7, 0, 0, 6,
+	0, 0, 0, 0, 0, 0, 1, 0,
+}}
+
+var sRQGN = s(&iRQGN, nil, &t1, kO, &eRQGN)
+var sUkfn = s(&iUkfn, nil, &t2, kO, &eUkfn)
+var sMahm = s(&iMahm, nil, &t3, kO, &eMahm)
+var sggiM = s(&iggiM, nil, &t4, kO, &eggiM)
+var sQsni = s(&iQsni, nil, &t5, kO, &eQsni)
+var s3m1h = s(&i3m1h, nil, nil, kV, &e3m1h)
+var swjkT = s(&iwjkT, &mwjkT, nil, kT, &ewjkT)
+var sjxOl = f("actionId", &iJAOs, nil, nil, ks, &ejxOl)
+var sKw6M = f("properties", &ifh67, nil, &t6, ks, &eKw6M)
+var sGcjd = s(&iGcjd, nil, &t7, ks, &eGcjd)
+var skHLp = s(&ikHLp, &mkHLp, nil, kL, &ekHLp)
+var s0qiT = f("member", &iGcjd, nil, &t8, ks, &e0qiT)
+var sttAe = s(&ittAe, &mttAe, nil, kT, &ettAe)
+var se93y = f("actionId", &iGcjd, nil, &t8, ks, &ee93y)
+var sxqu3 = f("userId", &iS4SE, nil, &t8, ks, &exqu3)
+var sLTv2 = f("sessionId", &iJAOs, nil, nil, ks, &eLTv2)
+var s5JLr = f("timestamp", &iLagr, nil, nil, kt, &e5JLr)
+var sPR1T = f("eventType", &iJAOs, nil, nil, ks, &ePR1T)
+var sFrV0 = f("eventId", &iJAOs, nil, nil, ks, &eFrV0)
+var sBPU1 = f("recommendationId", &iXqav, nil, nil, ks, &eBPU1)
+var sIOKN = f("impression", &ikHLp, &mkHLp, nil, kL, &eIOKN)
+var sau6a = f("properties", &ijF6B, nil, &t6, ks, &eau6a)
+var s0rST = s(&i0rST, &m0rST, nil, kL, &e0rST)
+var stZZs = f("member", &ittAe, &mttAe, nil, kT, &etZZs)
+var slTWH = s(&ilTWH, &mlTWH, nil, kL, &elTWH)
+var s3IQv = f("member", &iwjkT, &mwjkT, nil, kT, &e3IQv)
+var sc9eP = s(&ic9eP, nil, nil, ks, &ec9eP)
+var sLagr = s(&iLagr, nil, nil, kt, &eLagr)
+var suPT3 = s(&iuPT3, nil, nil, ks, &euPT3)
+var so44t = s(&io44t, &mo44t, &t7, kT, &eo44t)
+var sZpSL = f("eventId", &iJAOs, nil, nil, ks, &eZpSL)
+var sd0RX = f("eventType", &iJAOs, nil, nil, ks, &ed0RX)
+var soF0C = f("eventValue", &iGWSa, nil, nil, kf, &eoF0C)
+var s3L2i = f("itemId", &ipCX9, nil, &t8, ks, &e3L2i)
+var sjwx7 = f("properties", &ipD7N, nil, &t6, ks, &ejwx7)
+var sLXZe = f("sentAt", &iLagr, nil, nil, kt, &eLXZe)
+var suxLj = f("recommendationId", &iXqav, nil, nil, ks, &euxLj)
+var ssq21 = f("impression", &iAp07, &mAp07, nil, kL, &esq21)
+var sYG2O = f("metricAttribution", &iEuSW, &mEuSW, nil, kT, &eYG2O)
+var sCXbD = s(&iCXbD, nil, nil, ks, &eCXbD)
+var srinv = s(&irinv, &mrinv, nil, kL, &erinv)
+var sBhAA = f("member", &io44t, &mo44t, &t8, kT, &eBhAA)
+var sGWSa = s(&iGWSa, nil, nil, kf, &eGWSa)
+var sAp07 = s(&iAp07, &mAp07, nil, kL, &eAp07)
+var skHDq = f("member", &ipCX9, nil, &t8, ks, &ekHDq)
+var sHciu = s(&iHciu, &mHciu, &t9, kT, &eHciu)
+var stWCw = f("message", &iuPT3, nil, nil, ks, &etWCw)
+var sr3CN = s(&ir3CN, &mr3CN, nil, kT, &er3CN)
+var snLRW = f("itemId", &iJAOs, nil, nil, ks, &enLRW)
+var smxlS = f("properties", &iVEYd, nil, &t6, ks, &emxlS)
+var spCX9 = s(&ipCX9, nil, &t7, ks, &epCX9)
+var sc2F1 = s(&ic2F1, &mc2F1, nil, kL, &ec2F1)
+var s6ORq = f("member", &ir3CN, &mr3CN, nil, kT, &e6ORq)
+var sEuSW = s(&iEuSW, &mEuSW, nil, kT, &eEuSW)
+var sgyMk = f("eventAttributionSource", &iCXbD, nil, nil, ks, &egyMk)
+var sXqav = s(&iXqav, nil, nil, ks, &eXqav)
+var sLBAp = s(&iLBAp, &mLBAp, &t10, kT, &eLBAp)
+var ssgjQ = f("message", &iuPT3, nil, nil, ks, &esgjQ)
+var svunP = s(&ivunP, &mvunP, &t11, kT, &evunP)
+var szfzD = f("message", &iuPT3, nil, nil, ks, &ezfzD)
+var sJAOs = s(&iJAOs, nil, nil, ks, &eJAOs)
+var sjF6B = s(&ijF6B, nil, &t12, ks, &ejF6B)
+var sfh67 = s(&ifh67, nil, &t12, ks, &efh67)
+var spD7N = s(&ipD7N, nil, &t12, ks, &epD7N)
+var sVEYd = s(&iVEYd, nil, &t12, ks, &eVEYd)
+var synKD = s(&iynKD, nil, &t12, ks, &eynKD)
+var sv4Z4 = s(&iv4Z4, &mv4Z4, nil, kT, &ev4Z4)
+var sRv2j = f("userId", &iJAOs, nil, nil, ks, &eRv2j)
+var szb7A = f("properties", &iynKD, nil, &t6, ks, &ezb7A)
+var sS4SE = s(&iS4SE, nil, &t7, ks, &eS4SE)
+var sPeUI = s(&iPeUI, &mPeUI, nil, kL, &ePeUI)
+var sqH6q = f("member", &iv4Z4, &mv4Z4, nil, kT, &eqH6q)
+var s2i7V = s(&i2i7V, &m2i7V, nil, kT, &e2i7V)
+var sblCQ = f("trackingId", &iJAOs, nil, nil, ks, &eblCQ)
+var sILRx = f("actionInteractions", &i0rST, &m0rST, nil, kL, &eILRx)
+var sX5ow = s(&iX5ow, &mX5ow, nil, kT, &eX5ow)
+var sojAX = f("datasetArn", &ic9eP, nil, nil, ks, &eojAX)
+var seXpb = f("actions", &ilTWH, &mlTWH, nil, kL, &eeXpb)
+var sWB1J = s(&iWB1J, &mWB1J, nil, kT, &eWB1J)
+var spJG5 = f("trackingId", &iJAOs, nil, nil, ks, &epJG5)
+var stv2p = f("userId", &iS4SE, nil, &t8, ks, &etv2p)
+var sAmKQ = f("sessionId", &iJAOs, nil, nil, ks, &eAmKQ)
+var sgvSH = f("eventList", &irinv, &mrinv, nil, kL, &egvSH)
+var sck3v = s(&ick3v, &mck3v, nil, kT, &eck3v)
+var slGJC = f("datasetArn", &ic9eP, nil, nil, ks, &elGJC)
+var sa8zL = f("items", &ic2F1, &mc2F1, nil, kL, &ea8zL)
+var srGam = s(&irGam, &mrGam, nil, kT, &erGam)
+var ssSxV = f("datasetArn", &ic9eP, nil, nil, ks, &esSxV)
+var sdbXb = f("users", &iPeUI, &mPeUI, nil, kL, &edbXb)
+
+var PutActionInteractions = &sRQGN
+
+var PutActions = &sUkfn
+
+var PutEvents = &sMahm
+
+var PutItems = &sggiM
+
+var PutUsers = &sQsni
+
+var _AmazonPersonalizeEvents = &s3m1h
+
+var Action = &swjkT
+var Action_actionId = &sjxOl
+var Action_properties = &sKw6M
+
+var _ActionId = &sGcjd
+
+var _ActionImpression = &skHLp
+var _ActionImpression_member = &s0qiT
+
+var ActionInteraction = &sttAe
+var ActionInteraction_actionId = &se93y
+var ActionInteraction_userId = &sxqu3
+var ActionInteraction_sessionId = &sLTv2
+var ActionInteraction_timestamp = &s5JLr
+var ActionInteraction_eventType = &sPR1T
+var ActionInteraction_eventId = &sFrV0
+var ActionInteraction_recommendationId = &sBPU1
+var ActionInteraction_impression = &sIOKN
+var ActionInteraction_properties = &sau6a
+
+var _ActionInteractionsList = &s0rST
+var _ActionInteractionsList_member = &stZZs
+
+var _ActionList = &slTWH
+var _ActionList_member = &s3IQv
+
+var _Arn = &sc9eP
+
+var _Date = &sLagr
+
+var _ErrorMessage = &suPT3
+
+var Event = &so44t
+var Event_eventId = &sZpSL
+var Event_eventType = &sd0RX
+var Event_eventValue = &soF0C
+var Event_itemId = &s3L2i
+var Event_properties = &sjwx7
+var Event_sentAt = &sLXZe
+var Event_recommendationId = &suxLj
+var Event_impression = &ssq21
+var Event_metricAttribution = &sYG2O
+
+var _EventAttributionSource = &sCXbD
+
+var _EventList = &srinv
+var _EventList_member = &sBhAA
+
+var _FloatType = &sGWSa
+
+var _Impression = &sAp07
+var _Impression_member = &skHDq
+
+var InvalidInputException = &sHciu
+var InvalidInputException_message = &stWCw
+
+var Item = &sr3CN
+var Item_itemId = &snLRW
+var Item_properties = &smxlS
+
+var _ItemId = &spCX9
+
+var _ItemList = &sc2F1
+var _ItemList_member = &s6ORq
+
+var MetricAttribution = &sEuSW
+var MetricAttribution_eventAttributionSource = &sgyMk
+
+var _RecommendationId = &sXqav
+
+var ResourceInUseException = &sLBAp
+var ResourceInUseException_message = &ssgjQ
+
+var ResourceNotFoundException = &svunP
+var ResourceNotFoundException_message = &szfzD
+
+var _StringType = &sJAOs
+
+var _SynthesizedJsonActionInteractionProperties = &sjF6B
+
+var _SynthesizedJsonActionProperties = &sfh67
+
+var _SynthesizedJsonEventPropertiesJSON = &spD7N
+
+var _SynthesizedJsonItemProperties = &sVEYd
+
+var _SynthesizedJsonUserProperties = &synKD
+
+var User = &sv4Z4
+var User_userId = &sRv2j
+var User_properties = &szb7A
+
+var _UserId = &sS4SE
+
+var _UserList = &sPeUI
+var _UserList_member = &sqH6q
+
+var PutActionInteractionsRequest = &s2i7V
+var PutActionInteractionsRequest_trackingId = &sblCQ
+var PutActionInteractionsRequest_actionInteractions = &sILRx
+
+var PutActionsRequest = &sX5ow
+var PutActionsRequest_datasetArn = &sojAX
+var PutActionsRequest_actions = &seXpb
+
+var PutEventsRequest = &sWB1J
+var PutEventsRequest_trackingId = &spJG5
+var PutEventsRequest_userId = &stv2p
+var PutEventsRequest_sessionId = &sAmKQ
+var PutEventsRequest_eventList = &sgvSH
+
+var PutItemsRequest = &sck3v
+var PutItemsRequest_datasetArn = &slGJC
+var PutItemsRequest_items = &sa8zL
+
+var PutUsersRequest = &srGam
+var PutUsersRequest_datasetArn = &ssSxV
+var PutUsersRequest_users = &sdbXb
+
+var AmazonPersonalizeEvents = &smithy.ServiceSchema{Schema: &s3m1h, Version: "2018-03-22"}

@@ -183,6 +183,35 @@ func serdeNewClient() *Client {
 func serdeBodyEqual(got, expected []byte) bool {
 	return bytes.Equal(got, expected)
 }
+func TestCheckRequestSnapshot_AddDBClusterToDBClusterGroup(t *testing.T) {
+	input := &AddDBClusterToDBClusterGroupInput{
+		DBClusterGroupIdentifier:  ptr.String("__DBClusterGroupIdentifier__"),
+		DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
+		DBClusterGroupUpgradeWave: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.AddDBClusterToDBClusterGroup(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AddDBClusterToDBClusterGroup"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_AddRoleToDBCluster(t *testing.T) {
 	input := &AddRoleToDBClusterInput{
 		DBClusterIdentifier: ptr.String("__DBClusterIdentifier__"),
@@ -396,6 +425,33 @@ func TestCheckRequestSnapshot_BacktrackDBCluster(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_CancelDBCapacityReservation(t *testing.T) {
+	input := &CancelDBCapacityReservationInput{
+		DBCapacityReservationIdentifier: ptr.String("__DBCapacityReservationIdentifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CancelDBCapacityReservation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CancelDBCapacityReservation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_CancelExportTask(t *testing.T) {
 	input := &CancelExportTaskInput{
 		ExportTaskIdentifier: ptr.String("__ExportTaskIdentifier__"),
@@ -566,8 +622,36 @@ func TestCheckRequestSnapshot_CopyDBSnapshot(t *testing.T) {
 		SnapshotTarget:               ptr.String("__SnapshotTarget__"),
 		CopyOptionGroup:              ptr.Bool(true),
 		SnapshotAvailabilityZone:     ptr.String("__SnapshotAvailabilityZone__"),
-		SourceRegion:                 ptr.String("__SourceRegion__"),
-		destinationRegion:            ptr.String("__destinationRegion__"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: ptr.String("__ResourceType__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: ptr.String("__ResourceType__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		SourceRegion:      ptr.String("__SourceRegion__"),
+		destinationRegion: ptr.String("__destinationRegion__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -654,6 +738,16 @@ func TestCheckRequestSnapshot_CreateBlueGreenDeployment(t *testing.T) {
 		TargetStorageType:          ptr.String("__TargetStorageType__"),
 		TargetAllocatedStorage:     ptr.Int32(1),
 		TargetStorageThroughput:    ptr.Int32(1),
+		TargetResourceConfigurations: []types.TargetResourceConfiguration{
+			{
+				SourceArn:      ptr.String("__SourceArn__"),
+				TargetKmsKeyId: ptr.String("__TargetKmsKeyId__"),
+			},
+			{
+				SourceArn:      ptr.String("__SourceArn__"),
+				TargetKmsKeyId: ptr.String("__TargetKmsKeyId__"),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -674,6 +768,50 @@ func TestCheckRequestSnapshot_CreateBlueGreenDeployment(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateBlueGreenDeployment"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateBranch(t *testing.T) {
+	input := &CreateBranchInput{
+		BranchName: ptr.String("__BranchName__"),
+		ScalingConfiguration: &types.BranchScalingConfiguration{
+			MaxCapacity:           ptr.Float64(1.0),
+			SecondsUntilAutoPause: ptr.Int32(1),
+		},
+		SourceBranchName:          ptr.String("__SourceBranchName__"),
+		SourceDBClusterIdentifier: ptr.String("__SourceDBClusterIdentifier__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		TtlSeconds: ptr.Int64(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateBranch(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateBranch"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -724,6 +862,98 @@ func TestCheckRequestSnapshot_CreateCustomDBEngineVersion(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateCustomDBEngineVersion"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateDataGroup(t *testing.T) {
+	input := &CreateDataGroupInput{
+		DBClusterIdentifier: ptr.String("__DBClusterIdentifier__"),
+		DataGroupName:       ptr.String("__DataGroupName__"),
+		KmsKeyId:            ptr.String("__KmsKeyId__"),
+		AdditionalEncryptionContext: map[string]string{
+			"key0": "__Value__",
+		},
+		EnableEndpoint:        ptr.Bool(true),
+		DataGroupEndpointName: ptr.String("__DataGroupEndpointName__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateDataGroup(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateDataGroup"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateDBCapacityReservation(t *testing.T) {
+	input := &CreateDBCapacityReservationInput{
+		DBCapacityReservationName:   ptr.String("__DBCapacityReservationName__"),
+		DBInstanceClass:             ptr.String("__DBInstanceClass__"),
+		Engine:                      ptr.String("__Engine__"),
+		CapacityPerAvailabilityZone: ptr.Int32(1),
+		AvailabilityZones: []string{
+			"__Member__",
+			"__Member__",
+		},
+		EndDate:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		StartDate:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CommitmentDuration: ptr.Int64(1),
+		LicenseModel:       ptr.String("__LicenseModel__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateDBCapacityReservation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateDBCapacityReservation"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -848,7 +1078,9 @@ func TestCheckRequestSnapshot_CreateDBCluster(t *testing.T) {
 			},
 		},
 		MasterUserAuthenticationType: types.MasterUserAuthenticationType("password"),
+		EnableVPCNetworking:          ptr.Bool(true),
 		WithExpressConfiguration:     ptr.Bool(true),
+		EnableInternetAccessGateway:  ptr.Bool(true),
 		AssociatedRoles: []types.DBClusterAssociatedRole{
 			{
 				RoleArn:     ptr.String("__RoleArn__"),
@@ -928,6 +1160,132 @@ func TestCheckRequestSnapshot_CreateDBClusterEndpoint(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateDBClusterEndpoint"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateDBClusterGroup(t *testing.T) {
+	input := &CreateDBClusterGroupInput{
+		DBClusterGroupIdentifier:   ptr.String("__DBClusterGroupIdentifier__"),
+		Engine:                     ptr.String("__Engine__"),
+		PreferredMaintenanceWindow: ptr.String("__PreferredMaintenanceWindow__"),
+		CopyTagsToSnapshot:         ptr.Bool(true),
+		PreferredBackupWindow:      ptr.String("__PreferredBackupWindow__"),
+		BackupRetentionPeriod:      ptr.Int32(1),
+		DeletionProtection:         ptr.Bool(true),
+		EnableRouting:              ptr.Bool(true),
+		RoutingEndpointConfiguration: &types.RoutingEndpointConfiguration{
+			VpcSubnetIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			VpcSecurityGroupIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			NetworkType: types.EndpointNetworkType("IPV4"),
+			Parameters: map[string]string{
+				"key0": "__Value__",
+			},
+		},
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: ptr.String("__ResourceType__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: ptr.String("__ResourceType__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		AdminUsername:     ptr.String("__AdminUsername__"),
+		AdminUserPassword: ptr.String("__AdminUserPassword__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateDBClusterGroup(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateDBClusterGroup"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateDBClusterGroupSnapshot(t *testing.T) {
+	input := &CreateDBClusterGroupSnapshotInput{
+		DBClusterGroupIdentifier:         ptr.String("__DBClusterGroupIdentifier__"),
+		DBClusterGroupSnapshotIdentifier: ptr.String("__DBClusterGroupSnapshotIdentifier__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateDBClusterGroupSnapshot(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateDBClusterGroupSnapshot"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1151,7 +1509,8 @@ func TestCheckRequestSnapshot_CreateDBInstance(t *testing.T) {
 				},
 			},
 		},
-		MasterUserAuthenticationType: types.MasterUserAuthenticationType("password"),
+		DBCapacityReservationIdentifier: ptr.String("__DBCapacityReservationIdentifier__"),
+		MasterUserAuthenticationType:    types.MasterUserAuthenticationType("password"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1298,8 +1657,9 @@ func TestCheckRequestSnapshot_CreateDBInstanceReadReplica(t *testing.T) {
 				},
 			},
 		},
-		SourceRegion:      ptr.String("__SourceRegion__"),
-		destinationRegion: ptr.String("__destinationRegion__"),
+		DBCapacityReservationIdentifier: ptr.String("__DBCapacityReservationIdentifier__"),
+		SourceRegion:                    ptr.String("__SourceRegion__"),
+		destinationRegion:               ptr.String("__destinationRegion__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1755,6 +2115,7 @@ func TestCheckRequestSnapshot_CreateIntegration(t *testing.T) {
 		},
 		DataFilter:  ptr.String("__DataFilter__"),
 		Description: ptr.String("__Description__"),
+		DataRules:   ptr.String("__DataRules__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1891,6 +2252,34 @@ func TestCheckRequestSnapshot_DeleteBlueGreenDeployment(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DeleteBranch(t *testing.T) {
+	input := &DeleteBranchInput{
+		BranchName:          ptr.String("__BranchName__"),
+		DBClusterIdentifier: ptr.String("__DBClusterIdentifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteBranch(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteBranch"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DeleteCustomDBEngineVersion(t *testing.T) {
 	input := &DeleteCustomDBEngineVersionInput{
 		Engine:        ptr.String("__Engine__"),
@@ -1919,12 +2308,40 @@ func TestCheckRequestSnapshot_DeleteCustomDBEngineVersion(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DeleteDataGroup(t *testing.T) {
+	input := &DeleteDataGroupInput{
+		DataGroupIdentifier: ptr.String("__DataGroupIdentifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteDataGroup(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteDataGroup"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DeleteDBCluster(t *testing.T) {
 	input := &DeleteDBClusterInput{
 		DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
 		SkipFinalSnapshot:         ptr.Bool(true),
 		FinalDBSnapshotIdentifier: ptr.String("__FinalDBSnapshotIdentifier__"),
 		DeleteAutomatedBackups:    ptr.Bool(true),
+		DeleteDBInstances:         ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1999,6 +2416,88 @@ func TestCheckRequestSnapshot_DeleteDBClusterEndpoint(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteDBClusterEndpoint"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteDBClusterGroup(t *testing.T) {
+	input := &DeleteDBClusterGroupInput{
+		DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+		DeleteAutomatedBackups:   ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteDBClusterGroup(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteDBClusterGroup"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteDBClusterGroupAutomatedBackup(t *testing.T) {
+	input := &DeleteDBClusterGroupAutomatedBackupInput{
+		DBClusterGroupResourceId: ptr.String("__DBClusterGroupResourceId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteDBClusterGroupAutomatedBackup(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteDBClusterGroupAutomatedBackup"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteDBClusterGroupSnapshot(t *testing.T) {
+	input := &DeleteDBClusterGroupSnapshotInput{
+		DBClusterGroupSnapshotIdentifier: ptr.String("__DBClusterGroupSnapshotIdentifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteDBClusterGroupSnapshot(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteDBClusterGroupSnapshot"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2548,6 +3047,52 @@ func TestCheckRequestSnapshot_DescribeBlueGreenDeployments(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DescribeBranches(t *testing.T) {
+	input := &DescribeBranchesInput{
+		BranchName:          ptr.String("__BranchName__"),
+		DBClusterIdentifier: ptr.String("__DBClusterIdentifier__"),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		Marker:     ptr.String("__Marker__"),
+		MaxRecords: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeBranches(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeBranches"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DescribeCertificates(t *testing.T) {
 	input := &DescribeCertificatesInput{
 		CertificateIdentifier: ptr.String("__CertificateIdentifier__"),
@@ -2589,6 +3134,128 @@ func TestCheckRequestSnapshot_DescribeCertificates(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeCertificates"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeDataGroupRestoreWindows(t *testing.T) {
+	input := &DescribeDataGroupRestoreWindowsInput{
+		DataGroupIdentifier:          ptr.String("__DataGroupIdentifier__"),
+		DBClusterAutomatedBackupsArn: ptr.String("__DBClusterAutomatedBackupsArn__"),
+		RestoreToTime:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		MaxRecords:                   ptr.Int32(1),
+		Marker:                       ptr.String("__Marker__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeDataGroupRestoreWindows(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeDataGroupRestoreWindows"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeDataGroups(t *testing.T) {
+	input := &DescribeDataGroupsInput{
+		DataGroupIdentifier: ptr.String("__DataGroupIdentifier__"),
+		DBClusterIdentifier: ptr.String("__DBClusterIdentifier__"),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxRecords: ptr.Int32(1),
+		Marker:     ptr.String("__Marker__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeDataGroups(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeDataGroups"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeDBCapacityReservations(t *testing.T) {
+	input := &DescribeDBCapacityReservationsInput{
+		DBCapacityReservationIdentifier: ptr.String("__DBCapacityReservationIdentifier__"),
+		Marker:                          ptr.String("__Marker__"),
+		MaxRecords:                      ptr.Int32(1),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeDBCapacityReservations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeDBCapacityReservations"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2727,6 +3394,176 @@ func TestCheckRequestSnapshot_DescribeDBClusterEndpoints(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeDBClusterEndpoints"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeDBClusterGroupAutomatedBackupMembers(t *testing.T) {
+	input := &DescribeDBClusterGroupAutomatedBackupMembersInput{
+		DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+		DBClusterGroupResourceId: ptr.String("__DBClusterGroupResourceId__"),
+		DBClusterResourceId:      ptr.String("__DBClusterResourceId__"),
+		RestoreToTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		MaxRecords:               ptr.Int32(1),
+		Marker:                   ptr.String("__Marker__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeDBClusterGroupAutomatedBackupMembers(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeDBClusterGroupAutomatedBackupMembers"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeDBClusterGroupAutomatedBackups(t *testing.T) {
+	input := &DescribeDBClusterGroupAutomatedBackupsInput{
+		DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+		DBClusterGroupResourceId: ptr.String("__DBClusterGroupResourceId__"),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxRecords: ptr.Int32(1),
+		Marker:     ptr.String("__Marker__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeDBClusterGroupAutomatedBackups(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeDBClusterGroupAutomatedBackups"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeDBClusterGroups(t *testing.T) {
+	input := &DescribeDBClusterGroupsInput{
+		DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxRecords: ptr.Int32(1),
+		Marker:     ptr.String("__Marker__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeDBClusterGroups(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeDBClusterGroups"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeDBClusterGroupSnapshots(t *testing.T) {
+	input := &DescribeDBClusterGroupSnapshotsInput{
+		DBClusterGroupIdentifier:         ptr.String("__DBClusterGroupIdentifier__"),
+		DBClusterGroupSnapshotIdentifier: ptr.String("__DBClusterGroupSnapshotIdentifier__"),
+		SnapshotType:                     types.DBClusterGroupSnapshotType("manual"),
+		MaxRecords:                       ptr.Int32(1),
+		Marker:                           ptr.String("__Marker__"),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeDBClusterGroupSnapshots(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeDBClusterGroupSnapshots"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2891,6 +3728,36 @@ func TestCheckRequestSnapshot_DescribeDBClusterSnapshotAttributes(t *testing.T) 
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeDBClusterSnapshotAttributes"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeDBClusterSnapshotDataGroups(t *testing.T) {
+	input := &DescribeDBClusterSnapshotDataGroupsInput{
+		DBClusterSnapshotIdentifier: ptr.String("__DBClusterSnapshotIdentifier__"),
+		DataGroupIdentifier:         ptr.String("__DataGroupIdentifier__"),
+		MaxRecords:                  ptr.Int32(1),
+		Marker:                      ptr.String("__Marker__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeDBClusterSnapshotDataGroups(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeDBClusterSnapshotDataGroups"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -4872,6 +5739,65 @@ func TestCheckRequestSnapshot_ModifyCustomDBEngineVersion(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ModifyDataGroup(t *testing.T) {
+	input := &ModifyDataGroupInput{
+		DataGroupIdentifier:   ptr.String("__DataGroupIdentifier__"),
+		EnableEndpoint:        ptr.Bool(true),
+		DataGroupEndpointName: ptr.String("__DataGroupEndpointName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ModifyDataGroup(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifyDataGroup"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ModifyDBCapacityReservation(t *testing.T) {
+	input := &ModifyDBCapacityReservationInput{
+		DBCapacityReservationIdentifier: ptr.String("__DBCapacityReservationIdentifier__"),
+		CapacityPerAvailabilityZone:     ptr.Int32(1),
+		EndDateType:                     types.EndDateType("unlimited"),
+		EndDate:                         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ModifyDBCapacityReservation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifyDBCapacityReservation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ModifyDBCluster(t *testing.T) {
 	input := &ModifyDBClusterInput{
 		DBClusterIdentifier:         ptr.String("__DBClusterIdentifier__"),
@@ -4945,6 +5871,10 @@ func TestCheckRequestSnapshot_ModifyDBCluster(t *testing.T) {
 		CACertificateIdentifier:            ptr.String("__CACertificateIdentifier__"),
 		MasterUserAuthenticationType:       types.MasterUserAuthenticationType("password"),
 		EngineLifecycleSupport:             ptr.String("__EngineLifecycleSupport__"),
+		EnableInternetAccessGateway:        ptr.Bool(true),
+		EnableVPCNetworking:                ptr.Bool(true),
+		DBSubnetGroupName:                  ptr.String("__DBSubnetGroupName__"),
+		DBClusterGroupUpgradeWave:          ptr.Int32(1),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -5001,6 +5931,57 @@ func TestCheckRequestSnapshot_ModifyDBClusterEndpoint(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifyDBClusterEndpoint"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ModifyDBClusterGroup(t *testing.T) {
+	input := &ModifyDBClusterGroupInput{
+		DBClusterGroupIdentifier:   ptr.String("__DBClusterGroupIdentifier__"),
+		PreferredMaintenanceWindow: ptr.String("__PreferredMaintenanceWindow__"),
+		PreferredBackupWindow:      ptr.String("__PreferredBackupWindow__"),
+		BackupRetentionPeriod:      ptr.Int32(1),
+		CopyTagsToSnapshot:         ptr.Bool(true),
+		DeletionProtection:         ptr.Bool(true),
+		EnableRouting:              ptr.Bool(true),
+		RoutingEndpointConfiguration: &types.RoutingEndpointConfiguration{
+			VpcSubnetIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			VpcSecurityGroupIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			NetworkType: types.EndpointNetworkType("IPV4"),
+			Parameters: map[string]string{
+				"key0": "__Value__",
+			},
+		},
+		EngineVersion:     ptr.String("__EngineVersion__"),
+		ApplyImmediately:  ptr.Bool(true),
+		AdminUsername:     ptr.String("__AdminUsername__"),
+		AdminUserPassword: ptr.String("__AdminUserPassword__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ModifyDBClusterGroup(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifyDBClusterGroup"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -5212,6 +6193,7 @@ func TestCheckRequestSnapshot_ModifyDBInstance(t *testing.T) {
 				SetForDelete:        ptr.Bool(true),
 			},
 		},
+		DBCapacityReservationIdentifier: ptr.String("__DBCapacityReservationIdentifier__"),
 		TagSpecifications: []types.TagSpecification{
 			{
 				ResourceType: ptr.String("__ResourceType__"),
@@ -5690,6 +6672,7 @@ func TestCheckRequestSnapshot_ModifyIntegration(t *testing.T) {
 		IntegrationName:       ptr.String("__IntegrationName__"),
 		DataFilter:            ptr.String("__DataFilter__"),
 		Description:           ptr.String("__Description__"),
+		DataRules:             ptr.String("__DataRules__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -5851,6 +6834,35 @@ func TestCheckRequestSnapshot_ModifyTenantDatabase(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifyTenantDatabase"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_MoveDataGroup(t *testing.T) {
+	input := &MoveDataGroupInput{
+		DataGroupIdentifier:       ptr.String("__DataGroupIdentifier__"),
+		MoveOperation:             types.MoveDataGroupOperation("prepare-move"),
+		TargetDBClusterIdentifier: ptr.String("__TargetDBClusterIdentifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.MoveDataGroup(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "MoveDataGroup"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -6092,6 +7104,34 @@ func TestCheckRequestSnapshot_RegisterDBProxyTargets(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RegisterDBProxyTargets"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_RemoveDBClusterFromDBClusterGroup(t *testing.T) {
+	input := &RemoveDBClusterFromDBClusterGroupInput{
+		DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+		DBClusterIdentifier:      ptr.String("__DBClusterIdentifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.RemoveDBClusterFromDBClusterGroup(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RemoveDBClusterFromDBClusterGroup"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -6600,6 +7640,22 @@ func TestCheckRequestSnapshot_RestoreDBClusterFromSnapshot(t *testing.T) {
 				FeatureName: ptr.String("__FeatureName__"),
 			},
 		},
+		DataGroupRestoreConfigurations: []types.DataGroupRestoreConfiguration{
+			{
+				DataGroupIdentifier: ptr.String("__DataGroupIdentifier__"),
+				AdditionalEncryptionContext: map[string]string{
+					"key0": "__Value__",
+				},
+				KmsKeyId: ptr.String("__KmsKeyId__"),
+			},
+			{
+				DataGroupIdentifier: ptr.String("__DataGroupIdentifier__"),
+				AdditionalEncryptionContext: map[string]string{
+					"key0": "__Value__",
+				},
+				KmsKeyId: ptr.String("__KmsKeyId__"),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -6620,6 +7676,475 @@ func TestCheckRequestSnapshot_RestoreDBClusterFromSnapshot(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RestoreDBClusterFromSnapshot"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_RestoreDBClusterGroupFromSnapshot(t *testing.T) {
+	input := &RestoreDBClusterGroupFromSnapshotInput{
+		DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+		MemberClusterProvisioningConfiguration: &types.MemberClusterProvisioningConfiguration{
+			CopyTagsToSnapshot:     ptr.Bool(true),
+			DBSubnetGroupName:      ptr.String("__DBSubnetGroupName__"),
+			DeletionProtection:     ptr.Bool(true),
+			EngineLifecycleSupport: ptr.String("__EngineLifecycleSupport__"),
+			KmsKeyId:               ptr.String("__KmsKeyId__"),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			TagSpecifications: []types.TagSpecification{
+				{
+					ResourceType: ptr.String("__ResourceType__"),
+					Tags: []types.Tag{
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+				},
+				{
+					ResourceType: ptr.String("__ResourceType__"),
+					Tags: []types.Tag{
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+				},
+			},
+		},
+		MemberClusterOverrides: []types.MemberClusterOverride{
+			{
+				SourceDBClusterResourceId: ptr.String("__SourceDBClusterResourceId__"),
+				DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
+				ProvisioningConfiguration: &types.MemberClusterProvisioningConfiguration{
+					CopyTagsToSnapshot:     ptr.Bool(true),
+					DBSubnetGroupName:      ptr.String("__DBSubnetGroupName__"),
+					DeletionProtection:     ptr.Bool(true),
+					EngineLifecycleSupport: ptr.String("__EngineLifecycleSupport__"),
+					KmsKeyId:               ptr.String("__KmsKeyId__"),
+					Tags: []types.Tag{
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+					TagSpecifications: []types.TagSpecification{
+						{
+							ResourceType: ptr.String("__ResourceType__"),
+							Tags: []types.Tag{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+						{
+							ResourceType: ptr.String("__ResourceType__"),
+							Tags: []types.Tag{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+					},
+				},
+			},
+			{
+				SourceDBClusterResourceId: ptr.String("__SourceDBClusterResourceId__"),
+				DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
+				ProvisioningConfiguration: &types.MemberClusterProvisioningConfiguration{
+					CopyTagsToSnapshot:     ptr.Bool(true),
+					DBSubnetGroupName:      ptr.String("__DBSubnetGroupName__"),
+					DeletionProtection:     ptr.Bool(true),
+					EngineLifecycleSupport: ptr.String("__EngineLifecycleSupport__"),
+					KmsKeyId:               ptr.String("__KmsKeyId__"),
+					Tags: []types.Tag{
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+					TagSpecifications: []types.TagSpecification{
+						{
+							ResourceType: ptr.String("__ResourceType__"),
+							Tags: []types.Tag{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+						{
+							ResourceType: ptr.String("__ResourceType__"),
+							Tags: []types.Tag{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		PreferredMaintenanceWindow: ptr.String("__PreferredMaintenanceWindow__"),
+		CopyTagsToSnapshot:         ptr.Bool(true),
+		PreferredBackupWindow:      ptr.String("__PreferredBackupWindow__"),
+		BackupRetentionPeriod:      ptr.Int32(1),
+		DeletionProtection:         ptr.Bool(true),
+		EnableRouting:              ptr.Bool(true),
+		RoutingEndpointConfiguration: &types.RoutingEndpointConfiguration{
+			VpcSubnetIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			VpcSecurityGroupIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			NetworkType: types.EndpointNetworkType("IPV4"),
+			Parameters: map[string]string{
+				"key0": "__Value__",
+			},
+		},
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: ptr.String("__ResourceType__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: ptr.String("__ResourceType__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		AdminUsername:                    ptr.String("__AdminUsername__"),
+		AdminUserPassword:                ptr.String("__AdminUserPassword__"),
+		DBClusterGroupSnapshotIdentifier: ptr.String("__DBClusterGroupSnapshotIdentifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.RestoreDBClusterGroupFromSnapshot(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RestoreDBClusterGroupFromSnapshot"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_RestoreDBClusterGroupToPointInTime(t *testing.T) {
+	input := &RestoreDBClusterGroupToPointInTimeInput{
+		DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+		MemberClusterProvisioningConfiguration: &types.MemberClusterProvisioningConfiguration{
+			CopyTagsToSnapshot:     ptr.Bool(true),
+			DBSubnetGroupName:      ptr.String("__DBSubnetGroupName__"),
+			DeletionProtection:     ptr.Bool(true),
+			EngineLifecycleSupport: ptr.String("__EngineLifecycleSupport__"),
+			KmsKeyId:               ptr.String("__KmsKeyId__"),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			TagSpecifications: []types.TagSpecification{
+				{
+					ResourceType: ptr.String("__ResourceType__"),
+					Tags: []types.Tag{
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+				},
+				{
+					ResourceType: ptr.String("__ResourceType__"),
+					Tags: []types.Tag{
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+				},
+			},
+		},
+		MemberClusterOverrides: []types.MemberClusterOverride{
+			{
+				SourceDBClusterResourceId: ptr.String("__SourceDBClusterResourceId__"),
+				DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
+				ProvisioningConfiguration: &types.MemberClusterProvisioningConfiguration{
+					CopyTagsToSnapshot:     ptr.Bool(true),
+					DBSubnetGroupName:      ptr.String("__DBSubnetGroupName__"),
+					DeletionProtection:     ptr.Bool(true),
+					EngineLifecycleSupport: ptr.String("__EngineLifecycleSupport__"),
+					KmsKeyId:               ptr.String("__KmsKeyId__"),
+					Tags: []types.Tag{
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+					TagSpecifications: []types.TagSpecification{
+						{
+							ResourceType: ptr.String("__ResourceType__"),
+							Tags: []types.Tag{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+						{
+							ResourceType: ptr.String("__ResourceType__"),
+							Tags: []types.Tag{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+					},
+				},
+			},
+			{
+				SourceDBClusterResourceId: ptr.String("__SourceDBClusterResourceId__"),
+				DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
+				ProvisioningConfiguration: &types.MemberClusterProvisioningConfiguration{
+					CopyTagsToSnapshot:     ptr.Bool(true),
+					DBSubnetGroupName:      ptr.String("__DBSubnetGroupName__"),
+					DeletionProtection:     ptr.Bool(true),
+					EngineLifecycleSupport: ptr.String("__EngineLifecycleSupport__"),
+					KmsKeyId:               ptr.String("__KmsKeyId__"),
+					Tags: []types.Tag{
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+					TagSpecifications: []types.TagSpecification{
+						{
+							ResourceType: ptr.String("__ResourceType__"),
+							Tags: []types.Tag{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+						{
+							ResourceType: ptr.String("__ResourceType__"),
+							Tags: []types.Tag{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		PreferredMaintenanceWindow: ptr.String("__PreferredMaintenanceWindow__"),
+		CopyTagsToSnapshot:         ptr.Bool(true),
+		PreferredBackupWindow:      ptr.String("__PreferredBackupWindow__"),
+		BackupRetentionPeriod:      ptr.Int32(1),
+		DeletionProtection:         ptr.Bool(true),
+		EnableRouting:              ptr.Bool(true),
+		RoutingEndpointConfiguration: &types.RoutingEndpointConfiguration{
+			VpcSubnetIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			VpcSecurityGroupIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			NetworkType: types.EndpointNetworkType("IPV4"),
+			Parameters: map[string]string{
+				"key0": "__Value__",
+			},
+		},
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: ptr.String("__ResourceType__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: ptr.String("__ResourceType__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		AdminUsername:                  ptr.String("__AdminUsername__"),
+		AdminUserPassword:              ptr.String("__AdminUserPassword__"),
+		SourceDBClusterGroupIdentifier: ptr.String("__SourceDBClusterGroupIdentifier__"),
+		SourceDBClusterGroupResourceId: ptr.String("__SourceDBClusterGroupResourceId__"),
+		RestoreToTime:                  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UseLatestRestorableTime:        ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.RestoreDBClusterGroupToPointInTime(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RestoreDBClusterGroupToPointInTime"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -6733,6 +8258,22 @@ func TestCheckRequestSnapshot_RestoreDBClusterToPointInTime(t *testing.T) {
 				FeatureName: ptr.String("__FeatureName__"),
 			},
 		},
+		DataGroupRestoreConfigurations: []types.DataGroupRestoreConfiguration{
+			{
+				DataGroupIdentifier: ptr.String("__DataGroupIdentifier__"),
+				AdditionalEncryptionContext: map[string]string{
+					"key0": "__Value__",
+				},
+				KmsKeyId: ptr.String("__KmsKeyId__"),
+			},
+			{
+				DataGroupIdentifier: ptr.String("__DataGroupIdentifier__"),
+				AdditionalEncryptionContext: map[string]string{
+					"key0": "__Value__",
+				},
+				KmsKeyId: ptr.String("__KmsKeyId__"),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -6816,20 +8357,21 @@ func TestCheckRequestSnapshot_RestoreDBInstanceFromDBSnapshot(t *testing.T) {
 				Value: ptr.String("__Value__"),
 			},
 		},
-		UseDefaultProcessorFeatures: ptr.Bool(true),
-		DBParameterGroupName:        ptr.String("__DBParameterGroupName__"),
-		DeletionProtection:          ptr.Bool(true),
-		EnableCustomerOwnedIp:       ptr.Bool(true),
-		NetworkType:                 ptr.String("__NetworkType__"),
-		BackupTarget:                ptr.String("__BackupTarget__"),
-		CustomIamInstanceProfile:    ptr.String("__CustomIamInstanceProfile__"),
-		AllocatedStorage:            ptr.Int32(1),
-		DBClusterSnapshotIdentifier: ptr.String("__DBClusterSnapshotIdentifier__"),
-		BackupRetentionPeriod:       ptr.Int32(1),
-		PreferredBackupWindow:       ptr.String("__PreferredBackupWindow__"),
-		DedicatedLogVolume:          ptr.Bool(true),
-		CACertificateIdentifier:     ptr.String("__CACertificateIdentifier__"),
-		EngineLifecycleSupport:      ptr.String("__EngineLifecycleSupport__"),
+		UseDefaultProcessorFeatures:     ptr.Bool(true),
+		DBParameterGroupName:            ptr.String("__DBParameterGroupName__"),
+		DeletionProtection:              ptr.Bool(true),
+		EnableCustomerOwnedIp:           ptr.Bool(true),
+		NetworkType:                     ptr.String("__NetworkType__"),
+		BackupTarget:                    ptr.String("__BackupTarget__"),
+		CustomIamInstanceProfile:        ptr.String("__CustomIamInstanceProfile__"),
+		AllocatedStorage:                ptr.Int32(1),
+		DBClusterSnapshotIdentifier:     ptr.String("__DBClusterSnapshotIdentifier__"),
+		BackupRetentionPeriod:           ptr.Int32(1),
+		PreferredBackupWindow:           ptr.String("__PreferredBackupWindow__"),
+		DBCapacityReservationIdentifier: ptr.String("__DBCapacityReservationIdentifier__"),
+		DedicatedLogVolume:              ptr.Bool(true),
+		CACertificateIdentifier:         ptr.String("__CACertificateIdentifier__"),
+		EngineLifecycleSupport:          ptr.String("__EngineLifecycleSupport__"),
 		AdditionalStorageVolumes: []types.AdditionalStorageVolume{
 			{
 				VolumeName:          ptr.String("__VolumeName__"),
@@ -6876,6 +8418,7 @@ func TestCheckRequestSnapshot_RestoreDBInstanceFromDBSnapshot(t *testing.T) {
 				},
 			},
 		},
+		KmsKeyId:                 ptr.String("__KmsKeyId__"),
 		ManageMasterUserPassword: ptr.Bool(true),
 		MasterUserSecretKmsKeyId: ptr.String("__MasterUserSecretKmsKeyId__"),
 	}
@@ -6974,15 +8517,16 @@ func TestCheckRequestSnapshot_RestoreDBInstanceFromS3(t *testing.T) {
 				Value: ptr.String("__Value__"),
 			},
 		},
-		UseDefaultProcessorFeatures: ptr.Bool(true),
-		DeletionProtection:          ptr.Bool(true),
-		MaxAllocatedStorage:         ptr.Int32(1),
-		NetworkType:                 ptr.String("__NetworkType__"),
-		ManageMasterUserPassword:    ptr.Bool(true),
-		MasterUserSecretKmsKeyId:    ptr.String("__MasterUserSecretKmsKeyId__"),
-		DedicatedLogVolume:          ptr.Bool(true),
-		CACertificateIdentifier:     ptr.String("__CACertificateIdentifier__"),
-		EngineLifecycleSupport:      ptr.String("__EngineLifecycleSupport__"),
+		UseDefaultProcessorFeatures:     ptr.Bool(true),
+		DeletionProtection:              ptr.Bool(true),
+		MaxAllocatedStorage:             ptr.Int32(1),
+		NetworkType:                     ptr.String("__NetworkType__"),
+		ManageMasterUserPassword:        ptr.Bool(true),
+		MasterUserSecretKmsKeyId:        ptr.String("__MasterUserSecretKmsKeyId__"),
+		DBCapacityReservationIdentifier: ptr.String("__DBCapacityReservationIdentifier__"),
+		DedicatedLogVolume:              ptr.Bool(true),
+		CACertificateIdentifier:         ptr.String("__CACertificateIdentifier__"),
+		EngineLifecycleSupport:          ptr.String("__EngineLifecycleSupport__"),
 		AdditionalStorageVolumes: []types.AdditionalStorageVolume{
 			{
 				VolumeName:          ptr.String("__VolumeName__"),
@@ -7127,6 +8671,7 @@ func TestCheckRequestSnapshot_RestoreDBInstanceToPointInTime(t *testing.T) {
 		AllocatedStorage:                    ptr.Int32(1),
 		BackupRetentionPeriod:               ptr.Int32(1),
 		PreferredBackupWindow:               ptr.String("__PreferredBackupWindow__"),
+		DBCapacityReservationIdentifier:     ptr.String("__DBCapacityReservationIdentifier__"),
 		DedicatedLogVolume:                  ptr.Bool(true),
 		CACertificateIdentifier:             ptr.String("__CACertificateIdentifier__"),
 		EngineLifecycleSupport:              ptr.String("__EngineLifecycleSupport__"),
@@ -7176,6 +8721,7 @@ func TestCheckRequestSnapshot_RestoreDBInstanceToPointInTime(t *testing.T) {
 				},
 			},
 		},
+		KmsKeyId:                 ptr.String("__KmsKeyId__"),
 		ManageMasterUserPassword: ptr.Bool(true),
 		MasterUserSecretKmsKeyId: ptr.String("__MasterUserSecretKmsKeyId__"),
 	}
@@ -7198,6 +8744,38 @@ func TestCheckRequestSnapshot_RestoreDBInstanceToPointInTime(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RestoreDBInstanceToPointInTime"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ResyncIntegration(t *testing.T) {
+	input := &ResyncIntegrationInput{
+		IntegrationIdentifier: ptr.String("__IntegrationIdentifier__"),
+		Tables: []string{
+			"__Member__",
+			"__Member__",
+		},
+		FullResync: ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ResyncIntegration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ResyncIntegration"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -7293,7 +8871,8 @@ func TestCheckRequestSnapshot_StartDBCluster(t *testing.T) {
 
 func TestCheckRequestSnapshot_StartDBInstance(t *testing.T) {
 	input := &StartDBInstanceInput{
-		DBInstanceIdentifier: ptr.String("__DBInstanceIdentifier__"),
+		DBInstanceIdentifier:            ptr.String("__DBInstanceIdentifier__"),
+		DBCapacityReservationIdentifier: ptr.String("__DBCapacityReservationIdentifier__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -7451,8 +9030,9 @@ func TestCheckRequestSnapshot_StopDBCluster(t *testing.T) {
 
 func TestCheckRequestSnapshot_StopDBInstance(t *testing.T) {
 	input := &StopDBInstanceInput{
-		DBInstanceIdentifier: ptr.String("__DBInstanceIdentifier__"),
-		DBSnapshotIdentifier: ptr.String("__DBSnapshotIdentifier__"),
+		DBInstanceIdentifier:            ptr.String("__DBInstanceIdentifier__"),
+		DBSnapshotIdentifier:            ptr.String("__DBSnapshotIdentifier__"),
+		DetachFromDBCapacityReservation: ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -7586,6 +9166,35 @@ func TestCheckRequestSnapshot_SwitchoverReadReplica(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+func TestUpdateRequestSnapshot_AddDBClusterToDBClusterGroup(t *testing.T) {
+	input := &AddDBClusterToDBClusterGroupInput{
+		DBClusterGroupIdentifier:  ptr.String("__DBClusterGroupIdentifier__"),
+		DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
+		DBClusterGroupUpgradeWave: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.AddDBClusterToDBClusterGroup(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AddDBClusterToDBClusterGroup"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_AddRoleToDBCluster(t *testing.T) {
 	input := &AddRoleToDBClusterInput{
 		DBClusterIdentifier: ptr.String("__DBClusterIdentifier__"),
@@ -7799,6 +9408,33 @@ func TestUpdateRequestSnapshot_BacktrackDBCluster(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_CancelDBCapacityReservation(t *testing.T) {
+	input := &CancelDBCapacityReservationInput{
+		DBCapacityReservationIdentifier: ptr.String("__DBCapacityReservationIdentifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CancelDBCapacityReservation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CancelDBCapacityReservation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_CancelExportTask(t *testing.T) {
 	input := &CancelExportTaskInput{
 		ExportTaskIdentifier: ptr.String("__ExportTaskIdentifier__"),
@@ -7969,8 +9605,36 @@ func TestUpdateRequestSnapshot_CopyDBSnapshot(t *testing.T) {
 		SnapshotTarget:               ptr.String("__SnapshotTarget__"),
 		CopyOptionGroup:              ptr.Bool(true),
 		SnapshotAvailabilityZone:     ptr.String("__SnapshotAvailabilityZone__"),
-		SourceRegion:                 ptr.String("__SourceRegion__"),
-		destinationRegion:            ptr.String("__destinationRegion__"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: ptr.String("__ResourceType__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: ptr.String("__ResourceType__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		SourceRegion:      ptr.String("__SourceRegion__"),
+		destinationRegion: ptr.String("__destinationRegion__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -8057,6 +9721,16 @@ func TestUpdateRequestSnapshot_CreateBlueGreenDeployment(t *testing.T) {
 		TargetStorageType:          ptr.String("__TargetStorageType__"),
 		TargetAllocatedStorage:     ptr.Int32(1),
 		TargetStorageThroughput:    ptr.Int32(1),
+		TargetResourceConfigurations: []types.TargetResourceConfiguration{
+			{
+				SourceArn:      ptr.String("__SourceArn__"),
+				TargetKmsKeyId: ptr.String("__TargetKmsKeyId__"),
+			},
+			{
+				SourceArn:      ptr.String("__SourceArn__"),
+				TargetKmsKeyId: ptr.String("__TargetKmsKeyId__"),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -8077,6 +9751,50 @@ func TestUpdateRequestSnapshot_CreateBlueGreenDeployment(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateBlueGreenDeployment"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateBranch(t *testing.T) {
+	input := &CreateBranchInput{
+		BranchName: ptr.String("__BranchName__"),
+		ScalingConfiguration: &types.BranchScalingConfiguration{
+			MaxCapacity:           ptr.Float64(1.0),
+			SecondsUntilAutoPause: ptr.Int32(1),
+		},
+		SourceBranchName:          ptr.String("__SourceBranchName__"),
+		SourceDBClusterIdentifier: ptr.String("__SourceDBClusterIdentifier__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		TtlSeconds: ptr.Int64(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateBranch(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateBranch"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -8127,6 +9845,98 @@ func TestUpdateRequestSnapshot_CreateCustomDBEngineVersion(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateCustomDBEngineVersion"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateDataGroup(t *testing.T) {
+	input := &CreateDataGroupInput{
+		DBClusterIdentifier: ptr.String("__DBClusterIdentifier__"),
+		DataGroupName:       ptr.String("__DataGroupName__"),
+		KmsKeyId:            ptr.String("__KmsKeyId__"),
+		AdditionalEncryptionContext: map[string]string{
+			"key0": "__Value__",
+		},
+		EnableEndpoint:        ptr.Bool(true),
+		DataGroupEndpointName: ptr.String("__DataGroupEndpointName__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateDataGroup(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateDataGroup"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateDBCapacityReservation(t *testing.T) {
+	input := &CreateDBCapacityReservationInput{
+		DBCapacityReservationName:   ptr.String("__DBCapacityReservationName__"),
+		DBInstanceClass:             ptr.String("__DBInstanceClass__"),
+		Engine:                      ptr.String("__Engine__"),
+		CapacityPerAvailabilityZone: ptr.Int32(1),
+		AvailabilityZones: []string{
+			"__Member__",
+			"__Member__",
+		},
+		EndDate:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		StartDate:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CommitmentDuration: ptr.Int64(1),
+		LicenseModel:       ptr.String("__LicenseModel__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateDBCapacityReservation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateDBCapacityReservation"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -8251,7 +10061,9 @@ func TestUpdateRequestSnapshot_CreateDBCluster(t *testing.T) {
 			},
 		},
 		MasterUserAuthenticationType: types.MasterUserAuthenticationType("password"),
+		EnableVPCNetworking:          ptr.Bool(true),
 		WithExpressConfiguration:     ptr.Bool(true),
+		EnableInternetAccessGateway:  ptr.Bool(true),
 		AssociatedRoles: []types.DBClusterAssociatedRole{
 			{
 				RoleArn:     ptr.String("__RoleArn__"),
@@ -8331,6 +10143,132 @@ func TestUpdateRequestSnapshot_CreateDBClusterEndpoint(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateDBClusterEndpoint"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateDBClusterGroup(t *testing.T) {
+	input := &CreateDBClusterGroupInput{
+		DBClusterGroupIdentifier:   ptr.String("__DBClusterGroupIdentifier__"),
+		Engine:                     ptr.String("__Engine__"),
+		PreferredMaintenanceWindow: ptr.String("__PreferredMaintenanceWindow__"),
+		CopyTagsToSnapshot:         ptr.Bool(true),
+		PreferredBackupWindow:      ptr.String("__PreferredBackupWindow__"),
+		BackupRetentionPeriod:      ptr.Int32(1),
+		DeletionProtection:         ptr.Bool(true),
+		EnableRouting:              ptr.Bool(true),
+		RoutingEndpointConfiguration: &types.RoutingEndpointConfiguration{
+			VpcSubnetIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			VpcSecurityGroupIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			NetworkType: types.EndpointNetworkType("IPV4"),
+			Parameters: map[string]string{
+				"key0": "__Value__",
+			},
+		},
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: ptr.String("__ResourceType__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: ptr.String("__ResourceType__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		AdminUsername:     ptr.String("__AdminUsername__"),
+		AdminUserPassword: ptr.String("__AdminUserPassword__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateDBClusterGroup(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateDBClusterGroup"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateDBClusterGroupSnapshot(t *testing.T) {
+	input := &CreateDBClusterGroupSnapshotInput{
+		DBClusterGroupIdentifier:         ptr.String("__DBClusterGroupIdentifier__"),
+		DBClusterGroupSnapshotIdentifier: ptr.String("__DBClusterGroupSnapshotIdentifier__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateDBClusterGroupSnapshot(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateDBClusterGroupSnapshot"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -8554,7 +10492,8 @@ func TestUpdateRequestSnapshot_CreateDBInstance(t *testing.T) {
 				},
 			},
 		},
-		MasterUserAuthenticationType: types.MasterUserAuthenticationType("password"),
+		DBCapacityReservationIdentifier: ptr.String("__DBCapacityReservationIdentifier__"),
+		MasterUserAuthenticationType:    types.MasterUserAuthenticationType("password"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -8701,8 +10640,9 @@ func TestUpdateRequestSnapshot_CreateDBInstanceReadReplica(t *testing.T) {
 				},
 			},
 		},
-		SourceRegion:      ptr.String("__SourceRegion__"),
-		destinationRegion: ptr.String("__destinationRegion__"),
+		DBCapacityReservationIdentifier: ptr.String("__DBCapacityReservationIdentifier__"),
+		SourceRegion:                    ptr.String("__SourceRegion__"),
+		destinationRegion:               ptr.String("__destinationRegion__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -9158,6 +11098,7 @@ func TestUpdateRequestSnapshot_CreateIntegration(t *testing.T) {
 		},
 		DataFilter:  ptr.String("__DataFilter__"),
 		Description: ptr.String("__Description__"),
+		DataRules:   ptr.String("__DataRules__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -9294,6 +11235,34 @@ func TestUpdateRequestSnapshot_DeleteBlueGreenDeployment(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DeleteBranch(t *testing.T) {
+	input := &DeleteBranchInput{
+		BranchName:          ptr.String("__BranchName__"),
+		DBClusterIdentifier: ptr.String("__DBClusterIdentifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteBranch(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteBranch"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DeleteCustomDBEngineVersion(t *testing.T) {
 	input := &DeleteCustomDBEngineVersionInput{
 		Engine:        ptr.String("__Engine__"),
@@ -9322,12 +11291,40 @@ func TestUpdateRequestSnapshot_DeleteCustomDBEngineVersion(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DeleteDataGroup(t *testing.T) {
+	input := &DeleteDataGroupInput{
+		DataGroupIdentifier: ptr.String("__DataGroupIdentifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteDataGroup(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteDataGroup"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DeleteDBCluster(t *testing.T) {
 	input := &DeleteDBClusterInput{
 		DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
 		SkipFinalSnapshot:         ptr.Bool(true),
 		FinalDBSnapshotIdentifier: ptr.String("__FinalDBSnapshotIdentifier__"),
 		DeleteAutomatedBackups:    ptr.Bool(true),
+		DeleteDBInstances:         ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -9402,6 +11399,88 @@ func TestUpdateRequestSnapshot_DeleteDBClusterEndpoint(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteDBClusterEndpoint"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteDBClusterGroup(t *testing.T) {
+	input := &DeleteDBClusterGroupInput{
+		DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+		DeleteAutomatedBackups:   ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteDBClusterGroup(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteDBClusterGroup"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteDBClusterGroupAutomatedBackup(t *testing.T) {
+	input := &DeleteDBClusterGroupAutomatedBackupInput{
+		DBClusterGroupResourceId: ptr.String("__DBClusterGroupResourceId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteDBClusterGroupAutomatedBackup(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteDBClusterGroupAutomatedBackup"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteDBClusterGroupSnapshot(t *testing.T) {
+	input := &DeleteDBClusterGroupSnapshotInput{
+		DBClusterGroupSnapshotIdentifier: ptr.String("__DBClusterGroupSnapshotIdentifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteDBClusterGroupSnapshot(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteDBClusterGroupSnapshot"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -9951,6 +12030,52 @@ func TestUpdateRequestSnapshot_DescribeBlueGreenDeployments(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DescribeBranches(t *testing.T) {
+	input := &DescribeBranchesInput{
+		BranchName:          ptr.String("__BranchName__"),
+		DBClusterIdentifier: ptr.String("__DBClusterIdentifier__"),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		Marker:     ptr.String("__Marker__"),
+		MaxRecords: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeBranches(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeBranches"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DescribeCertificates(t *testing.T) {
 	input := &DescribeCertificatesInput{
 		CertificateIdentifier: ptr.String("__CertificateIdentifier__"),
@@ -9992,6 +12117,128 @@ func TestUpdateRequestSnapshot_DescribeCertificates(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeCertificates"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeDataGroupRestoreWindows(t *testing.T) {
+	input := &DescribeDataGroupRestoreWindowsInput{
+		DataGroupIdentifier:          ptr.String("__DataGroupIdentifier__"),
+		DBClusterAutomatedBackupsArn: ptr.String("__DBClusterAutomatedBackupsArn__"),
+		RestoreToTime:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		MaxRecords:                   ptr.Int32(1),
+		Marker:                       ptr.String("__Marker__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeDataGroupRestoreWindows(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeDataGroupRestoreWindows"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeDataGroups(t *testing.T) {
+	input := &DescribeDataGroupsInput{
+		DataGroupIdentifier: ptr.String("__DataGroupIdentifier__"),
+		DBClusterIdentifier: ptr.String("__DBClusterIdentifier__"),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxRecords: ptr.Int32(1),
+		Marker:     ptr.String("__Marker__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeDataGroups(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeDataGroups"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeDBCapacityReservations(t *testing.T) {
+	input := &DescribeDBCapacityReservationsInput{
+		DBCapacityReservationIdentifier: ptr.String("__DBCapacityReservationIdentifier__"),
+		Marker:                          ptr.String("__Marker__"),
+		MaxRecords:                      ptr.Int32(1),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeDBCapacityReservations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeDBCapacityReservations"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -10130,6 +12377,176 @@ func TestUpdateRequestSnapshot_DescribeDBClusterEndpoints(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeDBClusterEndpoints"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeDBClusterGroupAutomatedBackupMembers(t *testing.T) {
+	input := &DescribeDBClusterGroupAutomatedBackupMembersInput{
+		DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+		DBClusterGroupResourceId: ptr.String("__DBClusterGroupResourceId__"),
+		DBClusterResourceId:      ptr.String("__DBClusterResourceId__"),
+		RestoreToTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		MaxRecords:               ptr.Int32(1),
+		Marker:                   ptr.String("__Marker__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeDBClusterGroupAutomatedBackupMembers(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeDBClusterGroupAutomatedBackupMembers"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeDBClusterGroupAutomatedBackups(t *testing.T) {
+	input := &DescribeDBClusterGroupAutomatedBackupsInput{
+		DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+		DBClusterGroupResourceId: ptr.String("__DBClusterGroupResourceId__"),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxRecords: ptr.Int32(1),
+		Marker:     ptr.String("__Marker__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeDBClusterGroupAutomatedBackups(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeDBClusterGroupAutomatedBackups"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeDBClusterGroups(t *testing.T) {
+	input := &DescribeDBClusterGroupsInput{
+		DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxRecords: ptr.Int32(1),
+		Marker:     ptr.String("__Marker__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeDBClusterGroups(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeDBClusterGroups"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeDBClusterGroupSnapshots(t *testing.T) {
+	input := &DescribeDBClusterGroupSnapshotsInput{
+		DBClusterGroupIdentifier:         ptr.String("__DBClusterGroupIdentifier__"),
+		DBClusterGroupSnapshotIdentifier: ptr.String("__DBClusterGroupSnapshotIdentifier__"),
+		SnapshotType:                     types.DBClusterGroupSnapshotType("manual"),
+		MaxRecords:                       ptr.Int32(1),
+		Marker:                           ptr.String("__Marker__"),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeDBClusterGroupSnapshots(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeDBClusterGroupSnapshots"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -10294,6 +12711,36 @@ func TestUpdateRequestSnapshot_DescribeDBClusterSnapshotAttributes(t *testing.T)
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeDBClusterSnapshotAttributes"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeDBClusterSnapshotDataGroups(t *testing.T) {
+	input := &DescribeDBClusterSnapshotDataGroupsInput{
+		DBClusterSnapshotIdentifier: ptr.String("__DBClusterSnapshotIdentifier__"),
+		DataGroupIdentifier:         ptr.String("__DataGroupIdentifier__"),
+		MaxRecords:                  ptr.Int32(1),
+		Marker:                      ptr.String("__Marker__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeDBClusterSnapshotDataGroups(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeDBClusterSnapshotDataGroups"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -12275,6 +14722,65 @@ func TestUpdateRequestSnapshot_ModifyCustomDBEngineVersion(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_ModifyDataGroup(t *testing.T) {
+	input := &ModifyDataGroupInput{
+		DataGroupIdentifier:   ptr.String("__DataGroupIdentifier__"),
+		EnableEndpoint:        ptr.Bool(true),
+		DataGroupEndpointName: ptr.String("__DataGroupEndpointName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ModifyDataGroup(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifyDataGroup"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ModifyDBCapacityReservation(t *testing.T) {
+	input := &ModifyDBCapacityReservationInput{
+		DBCapacityReservationIdentifier: ptr.String("__DBCapacityReservationIdentifier__"),
+		CapacityPerAvailabilityZone:     ptr.Int32(1),
+		EndDateType:                     types.EndDateType("unlimited"),
+		EndDate:                         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ModifyDBCapacityReservation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifyDBCapacityReservation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ModifyDBCluster(t *testing.T) {
 	input := &ModifyDBClusterInput{
 		DBClusterIdentifier:         ptr.String("__DBClusterIdentifier__"),
@@ -12348,6 +14854,10 @@ func TestUpdateRequestSnapshot_ModifyDBCluster(t *testing.T) {
 		CACertificateIdentifier:            ptr.String("__CACertificateIdentifier__"),
 		MasterUserAuthenticationType:       types.MasterUserAuthenticationType("password"),
 		EngineLifecycleSupport:             ptr.String("__EngineLifecycleSupport__"),
+		EnableInternetAccessGateway:        ptr.Bool(true),
+		EnableVPCNetworking:                ptr.Bool(true),
+		DBSubnetGroupName:                  ptr.String("__DBSubnetGroupName__"),
+		DBClusterGroupUpgradeWave:          ptr.Int32(1),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -12404,6 +14914,57 @@ func TestUpdateRequestSnapshot_ModifyDBClusterEndpoint(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifyDBClusterEndpoint"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ModifyDBClusterGroup(t *testing.T) {
+	input := &ModifyDBClusterGroupInput{
+		DBClusterGroupIdentifier:   ptr.String("__DBClusterGroupIdentifier__"),
+		PreferredMaintenanceWindow: ptr.String("__PreferredMaintenanceWindow__"),
+		PreferredBackupWindow:      ptr.String("__PreferredBackupWindow__"),
+		BackupRetentionPeriod:      ptr.Int32(1),
+		CopyTagsToSnapshot:         ptr.Bool(true),
+		DeletionProtection:         ptr.Bool(true),
+		EnableRouting:              ptr.Bool(true),
+		RoutingEndpointConfiguration: &types.RoutingEndpointConfiguration{
+			VpcSubnetIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			VpcSecurityGroupIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			NetworkType: types.EndpointNetworkType("IPV4"),
+			Parameters: map[string]string{
+				"key0": "__Value__",
+			},
+		},
+		EngineVersion:     ptr.String("__EngineVersion__"),
+		ApplyImmediately:  ptr.Bool(true),
+		AdminUsername:     ptr.String("__AdminUsername__"),
+		AdminUserPassword: ptr.String("__AdminUserPassword__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ModifyDBClusterGroup(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifyDBClusterGroup"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -12615,6 +15176,7 @@ func TestUpdateRequestSnapshot_ModifyDBInstance(t *testing.T) {
 				SetForDelete:        ptr.Bool(true),
 			},
 		},
+		DBCapacityReservationIdentifier: ptr.String("__DBCapacityReservationIdentifier__"),
 		TagSpecifications: []types.TagSpecification{
 			{
 				ResourceType: ptr.String("__ResourceType__"),
@@ -13093,6 +15655,7 @@ func TestUpdateRequestSnapshot_ModifyIntegration(t *testing.T) {
 		IntegrationName:       ptr.String("__IntegrationName__"),
 		DataFilter:            ptr.String("__DataFilter__"),
 		Description:           ptr.String("__Description__"),
+		DataRules:             ptr.String("__DataRules__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -13254,6 +15817,35 @@ func TestUpdateRequestSnapshot_ModifyTenantDatabase(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ModifyTenantDatabase"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_MoveDataGroup(t *testing.T) {
+	input := &MoveDataGroupInput{
+		DataGroupIdentifier:       ptr.String("__DataGroupIdentifier__"),
+		MoveOperation:             types.MoveDataGroupOperation("prepare-move"),
+		TargetDBClusterIdentifier: ptr.String("__TargetDBClusterIdentifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.MoveDataGroup(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "MoveDataGroup"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -13495,6 +16087,34 @@ func TestUpdateRequestSnapshot_RegisterDBProxyTargets(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RegisterDBProxyTargets"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_RemoveDBClusterFromDBClusterGroup(t *testing.T) {
+	input := &RemoveDBClusterFromDBClusterGroupInput{
+		DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+		DBClusterIdentifier:      ptr.String("__DBClusterIdentifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.RemoveDBClusterFromDBClusterGroup(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RemoveDBClusterFromDBClusterGroup"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -14003,6 +16623,22 @@ func TestUpdateRequestSnapshot_RestoreDBClusterFromSnapshot(t *testing.T) {
 				FeatureName: ptr.String("__FeatureName__"),
 			},
 		},
+		DataGroupRestoreConfigurations: []types.DataGroupRestoreConfiguration{
+			{
+				DataGroupIdentifier: ptr.String("__DataGroupIdentifier__"),
+				AdditionalEncryptionContext: map[string]string{
+					"key0": "__Value__",
+				},
+				KmsKeyId: ptr.String("__KmsKeyId__"),
+			},
+			{
+				DataGroupIdentifier: ptr.String("__DataGroupIdentifier__"),
+				AdditionalEncryptionContext: map[string]string{
+					"key0": "__Value__",
+				},
+				KmsKeyId: ptr.String("__KmsKeyId__"),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -14023,6 +16659,475 @@ func TestUpdateRequestSnapshot_RestoreDBClusterFromSnapshot(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RestoreDBClusterFromSnapshot"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_RestoreDBClusterGroupFromSnapshot(t *testing.T) {
+	input := &RestoreDBClusterGroupFromSnapshotInput{
+		DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+		MemberClusterProvisioningConfiguration: &types.MemberClusterProvisioningConfiguration{
+			CopyTagsToSnapshot:     ptr.Bool(true),
+			DBSubnetGroupName:      ptr.String("__DBSubnetGroupName__"),
+			DeletionProtection:     ptr.Bool(true),
+			EngineLifecycleSupport: ptr.String("__EngineLifecycleSupport__"),
+			KmsKeyId:               ptr.String("__KmsKeyId__"),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			TagSpecifications: []types.TagSpecification{
+				{
+					ResourceType: ptr.String("__ResourceType__"),
+					Tags: []types.Tag{
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+				},
+				{
+					ResourceType: ptr.String("__ResourceType__"),
+					Tags: []types.Tag{
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+				},
+			},
+		},
+		MemberClusterOverrides: []types.MemberClusterOverride{
+			{
+				SourceDBClusterResourceId: ptr.String("__SourceDBClusterResourceId__"),
+				DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
+				ProvisioningConfiguration: &types.MemberClusterProvisioningConfiguration{
+					CopyTagsToSnapshot:     ptr.Bool(true),
+					DBSubnetGroupName:      ptr.String("__DBSubnetGroupName__"),
+					DeletionProtection:     ptr.Bool(true),
+					EngineLifecycleSupport: ptr.String("__EngineLifecycleSupport__"),
+					KmsKeyId:               ptr.String("__KmsKeyId__"),
+					Tags: []types.Tag{
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+					TagSpecifications: []types.TagSpecification{
+						{
+							ResourceType: ptr.String("__ResourceType__"),
+							Tags: []types.Tag{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+						{
+							ResourceType: ptr.String("__ResourceType__"),
+							Tags: []types.Tag{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+					},
+				},
+			},
+			{
+				SourceDBClusterResourceId: ptr.String("__SourceDBClusterResourceId__"),
+				DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
+				ProvisioningConfiguration: &types.MemberClusterProvisioningConfiguration{
+					CopyTagsToSnapshot:     ptr.Bool(true),
+					DBSubnetGroupName:      ptr.String("__DBSubnetGroupName__"),
+					DeletionProtection:     ptr.Bool(true),
+					EngineLifecycleSupport: ptr.String("__EngineLifecycleSupport__"),
+					KmsKeyId:               ptr.String("__KmsKeyId__"),
+					Tags: []types.Tag{
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+					TagSpecifications: []types.TagSpecification{
+						{
+							ResourceType: ptr.String("__ResourceType__"),
+							Tags: []types.Tag{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+						{
+							ResourceType: ptr.String("__ResourceType__"),
+							Tags: []types.Tag{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		PreferredMaintenanceWindow: ptr.String("__PreferredMaintenanceWindow__"),
+		CopyTagsToSnapshot:         ptr.Bool(true),
+		PreferredBackupWindow:      ptr.String("__PreferredBackupWindow__"),
+		BackupRetentionPeriod:      ptr.Int32(1),
+		DeletionProtection:         ptr.Bool(true),
+		EnableRouting:              ptr.Bool(true),
+		RoutingEndpointConfiguration: &types.RoutingEndpointConfiguration{
+			VpcSubnetIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			VpcSecurityGroupIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			NetworkType: types.EndpointNetworkType("IPV4"),
+			Parameters: map[string]string{
+				"key0": "__Value__",
+			},
+		},
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: ptr.String("__ResourceType__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: ptr.String("__ResourceType__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		AdminUsername:                    ptr.String("__AdminUsername__"),
+		AdminUserPassword:                ptr.String("__AdminUserPassword__"),
+		DBClusterGroupSnapshotIdentifier: ptr.String("__DBClusterGroupSnapshotIdentifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.RestoreDBClusterGroupFromSnapshot(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RestoreDBClusterGroupFromSnapshot"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_RestoreDBClusterGroupToPointInTime(t *testing.T) {
+	input := &RestoreDBClusterGroupToPointInTimeInput{
+		DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+		MemberClusterProvisioningConfiguration: &types.MemberClusterProvisioningConfiguration{
+			CopyTagsToSnapshot:     ptr.Bool(true),
+			DBSubnetGroupName:      ptr.String("__DBSubnetGroupName__"),
+			DeletionProtection:     ptr.Bool(true),
+			EngineLifecycleSupport: ptr.String("__EngineLifecycleSupport__"),
+			KmsKeyId:               ptr.String("__KmsKeyId__"),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			TagSpecifications: []types.TagSpecification{
+				{
+					ResourceType: ptr.String("__ResourceType__"),
+					Tags: []types.Tag{
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+				},
+				{
+					ResourceType: ptr.String("__ResourceType__"),
+					Tags: []types.Tag{
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+				},
+			},
+		},
+		MemberClusterOverrides: []types.MemberClusterOverride{
+			{
+				SourceDBClusterResourceId: ptr.String("__SourceDBClusterResourceId__"),
+				DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
+				ProvisioningConfiguration: &types.MemberClusterProvisioningConfiguration{
+					CopyTagsToSnapshot:     ptr.Bool(true),
+					DBSubnetGroupName:      ptr.String("__DBSubnetGroupName__"),
+					DeletionProtection:     ptr.Bool(true),
+					EngineLifecycleSupport: ptr.String("__EngineLifecycleSupport__"),
+					KmsKeyId:               ptr.String("__KmsKeyId__"),
+					Tags: []types.Tag{
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+					TagSpecifications: []types.TagSpecification{
+						{
+							ResourceType: ptr.String("__ResourceType__"),
+							Tags: []types.Tag{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+						{
+							ResourceType: ptr.String("__ResourceType__"),
+							Tags: []types.Tag{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+					},
+				},
+			},
+			{
+				SourceDBClusterResourceId: ptr.String("__SourceDBClusterResourceId__"),
+				DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
+				ProvisioningConfiguration: &types.MemberClusterProvisioningConfiguration{
+					CopyTagsToSnapshot:     ptr.Bool(true),
+					DBSubnetGroupName:      ptr.String("__DBSubnetGroupName__"),
+					DeletionProtection:     ptr.Bool(true),
+					EngineLifecycleSupport: ptr.String("__EngineLifecycleSupport__"),
+					KmsKeyId:               ptr.String("__KmsKeyId__"),
+					Tags: []types.Tag{
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+					TagSpecifications: []types.TagSpecification{
+						{
+							ResourceType: ptr.String("__ResourceType__"),
+							Tags: []types.Tag{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+						{
+							ResourceType: ptr.String("__ResourceType__"),
+							Tags: []types.Tag{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		PreferredMaintenanceWindow: ptr.String("__PreferredMaintenanceWindow__"),
+		CopyTagsToSnapshot:         ptr.Bool(true),
+		PreferredBackupWindow:      ptr.String("__PreferredBackupWindow__"),
+		BackupRetentionPeriod:      ptr.Int32(1),
+		DeletionProtection:         ptr.Bool(true),
+		EnableRouting:              ptr.Bool(true),
+		RoutingEndpointConfiguration: &types.RoutingEndpointConfiguration{
+			VpcSubnetIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			VpcSecurityGroupIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			NetworkType: types.EndpointNetworkType("IPV4"),
+			Parameters: map[string]string{
+				"key0": "__Value__",
+			},
+		},
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: ptr.String("__ResourceType__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: ptr.String("__ResourceType__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		AdminUsername:                  ptr.String("__AdminUsername__"),
+		AdminUserPassword:              ptr.String("__AdminUserPassword__"),
+		SourceDBClusterGroupIdentifier: ptr.String("__SourceDBClusterGroupIdentifier__"),
+		SourceDBClusterGroupResourceId: ptr.String("__SourceDBClusterGroupResourceId__"),
+		RestoreToTime:                  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UseLatestRestorableTime:        ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.RestoreDBClusterGroupToPointInTime(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RestoreDBClusterGroupToPointInTime"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -14136,6 +17241,22 @@ func TestUpdateRequestSnapshot_RestoreDBClusterToPointInTime(t *testing.T) {
 				FeatureName: ptr.String("__FeatureName__"),
 			},
 		},
+		DataGroupRestoreConfigurations: []types.DataGroupRestoreConfiguration{
+			{
+				DataGroupIdentifier: ptr.String("__DataGroupIdentifier__"),
+				AdditionalEncryptionContext: map[string]string{
+					"key0": "__Value__",
+				},
+				KmsKeyId: ptr.String("__KmsKeyId__"),
+			},
+			{
+				DataGroupIdentifier: ptr.String("__DataGroupIdentifier__"),
+				AdditionalEncryptionContext: map[string]string{
+					"key0": "__Value__",
+				},
+				KmsKeyId: ptr.String("__KmsKeyId__"),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -14219,20 +17340,21 @@ func TestUpdateRequestSnapshot_RestoreDBInstanceFromDBSnapshot(t *testing.T) {
 				Value: ptr.String("__Value__"),
 			},
 		},
-		UseDefaultProcessorFeatures: ptr.Bool(true),
-		DBParameterGroupName:        ptr.String("__DBParameterGroupName__"),
-		DeletionProtection:          ptr.Bool(true),
-		EnableCustomerOwnedIp:       ptr.Bool(true),
-		NetworkType:                 ptr.String("__NetworkType__"),
-		BackupTarget:                ptr.String("__BackupTarget__"),
-		CustomIamInstanceProfile:    ptr.String("__CustomIamInstanceProfile__"),
-		AllocatedStorage:            ptr.Int32(1),
-		DBClusterSnapshotIdentifier: ptr.String("__DBClusterSnapshotIdentifier__"),
-		BackupRetentionPeriod:       ptr.Int32(1),
-		PreferredBackupWindow:       ptr.String("__PreferredBackupWindow__"),
-		DedicatedLogVolume:          ptr.Bool(true),
-		CACertificateIdentifier:     ptr.String("__CACertificateIdentifier__"),
-		EngineLifecycleSupport:      ptr.String("__EngineLifecycleSupport__"),
+		UseDefaultProcessorFeatures:     ptr.Bool(true),
+		DBParameterGroupName:            ptr.String("__DBParameterGroupName__"),
+		DeletionProtection:              ptr.Bool(true),
+		EnableCustomerOwnedIp:           ptr.Bool(true),
+		NetworkType:                     ptr.String("__NetworkType__"),
+		BackupTarget:                    ptr.String("__BackupTarget__"),
+		CustomIamInstanceProfile:        ptr.String("__CustomIamInstanceProfile__"),
+		AllocatedStorage:                ptr.Int32(1),
+		DBClusterSnapshotIdentifier:     ptr.String("__DBClusterSnapshotIdentifier__"),
+		BackupRetentionPeriod:           ptr.Int32(1),
+		PreferredBackupWindow:           ptr.String("__PreferredBackupWindow__"),
+		DBCapacityReservationIdentifier: ptr.String("__DBCapacityReservationIdentifier__"),
+		DedicatedLogVolume:              ptr.Bool(true),
+		CACertificateIdentifier:         ptr.String("__CACertificateIdentifier__"),
+		EngineLifecycleSupport:          ptr.String("__EngineLifecycleSupport__"),
 		AdditionalStorageVolumes: []types.AdditionalStorageVolume{
 			{
 				VolumeName:          ptr.String("__VolumeName__"),
@@ -14279,6 +17401,7 @@ func TestUpdateRequestSnapshot_RestoreDBInstanceFromDBSnapshot(t *testing.T) {
 				},
 			},
 		},
+		KmsKeyId:                 ptr.String("__KmsKeyId__"),
 		ManageMasterUserPassword: ptr.Bool(true),
 		MasterUserSecretKmsKeyId: ptr.String("__MasterUserSecretKmsKeyId__"),
 	}
@@ -14377,15 +17500,16 @@ func TestUpdateRequestSnapshot_RestoreDBInstanceFromS3(t *testing.T) {
 				Value: ptr.String("__Value__"),
 			},
 		},
-		UseDefaultProcessorFeatures: ptr.Bool(true),
-		DeletionProtection:          ptr.Bool(true),
-		MaxAllocatedStorage:         ptr.Int32(1),
-		NetworkType:                 ptr.String("__NetworkType__"),
-		ManageMasterUserPassword:    ptr.Bool(true),
-		MasterUserSecretKmsKeyId:    ptr.String("__MasterUserSecretKmsKeyId__"),
-		DedicatedLogVolume:          ptr.Bool(true),
-		CACertificateIdentifier:     ptr.String("__CACertificateIdentifier__"),
-		EngineLifecycleSupport:      ptr.String("__EngineLifecycleSupport__"),
+		UseDefaultProcessorFeatures:     ptr.Bool(true),
+		DeletionProtection:              ptr.Bool(true),
+		MaxAllocatedStorage:             ptr.Int32(1),
+		NetworkType:                     ptr.String("__NetworkType__"),
+		ManageMasterUserPassword:        ptr.Bool(true),
+		MasterUserSecretKmsKeyId:        ptr.String("__MasterUserSecretKmsKeyId__"),
+		DBCapacityReservationIdentifier: ptr.String("__DBCapacityReservationIdentifier__"),
+		DedicatedLogVolume:              ptr.Bool(true),
+		CACertificateIdentifier:         ptr.String("__CACertificateIdentifier__"),
+		EngineLifecycleSupport:          ptr.String("__EngineLifecycleSupport__"),
 		AdditionalStorageVolumes: []types.AdditionalStorageVolume{
 			{
 				VolumeName:          ptr.String("__VolumeName__"),
@@ -14530,6 +17654,7 @@ func TestUpdateRequestSnapshot_RestoreDBInstanceToPointInTime(t *testing.T) {
 		AllocatedStorage:                    ptr.Int32(1),
 		BackupRetentionPeriod:               ptr.Int32(1),
 		PreferredBackupWindow:               ptr.String("__PreferredBackupWindow__"),
+		DBCapacityReservationIdentifier:     ptr.String("__DBCapacityReservationIdentifier__"),
 		DedicatedLogVolume:                  ptr.Bool(true),
 		CACertificateIdentifier:             ptr.String("__CACertificateIdentifier__"),
 		EngineLifecycleSupport:              ptr.String("__EngineLifecycleSupport__"),
@@ -14579,6 +17704,7 @@ func TestUpdateRequestSnapshot_RestoreDBInstanceToPointInTime(t *testing.T) {
 				},
 			},
 		},
+		KmsKeyId:                 ptr.String("__KmsKeyId__"),
 		ManageMasterUserPassword: ptr.Bool(true),
 		MasterUserSecretKmsKeyId: ptr.String("__MasterUserSecretKmsKeyId__"),
 	}
@@ -14601,6 +17727,38 @@ func TestUpdateRequestSnapshot_RestoreDBInstanceToPointInTime(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RestoreDBInstanceToPointInTime"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ResyncIntegration(t *testing.T) {
+	input := &ResyncIntegrationInput{
+		IntegrationIdentifier: ptr.String("__IntegrationIdentifier__"),
+		Tables: []string{
+			"__Member__",
+			"__Member__",
+		},
+		FullResync: ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ResyncIntegration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ResyncIntegration"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -14696,7 +17854,8 @@ func TestUpdateRequestSnapshot_StartDBCluster(t *testing.T) {
 
 func TestUpdateRequestSnapshot_StartDBInstance(t *testing.T) {
 	input := &StartDBInstanceInput{
-		DBInstanceIdentifier: ptr.String("__DBInstanceIdentifier__"),
+		DBInstanceIdentifier:            ptr.String("__DBInstanceIdentifier__"),
+		DBCapacityReservationIdentifier: ptr.String("__DBCapacityReservationIdentifier__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -14854,8 +18013,9 @@ func TestUpdateRequestSnapshot_StopDBCluster(t *testing.T) {
 
 func TestUpdateRequestSnapshot_StopDBInstance(t *testing.T) {
 	input := &StopDBInstanceInput{
-		DBInstanceIdentifier: ptr.String("__DBInstanceIdentifier__"),
-		DBSnapshotIdentifier: ptr.String("__DBSnapshotIdentifier__"),
+		DBInstanceIdentifier:            ptr.String("__DBInstanceIdentifier__"),
+		DBSnapshotIdentifier:            ptr.String("__DBSnapshotIdentifier__"),
+		DetachFromDBCapacityReservation: ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""
